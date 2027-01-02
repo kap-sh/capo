@@ -21,13 +21,13 @@ class IntegerDefaultValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegerDefaultValues) -> dict:
+def _serialize_json(value: IntegerDefaultValues) -> dict:
     out: dict = {}
     if "dynamic_value" in value:
         import capo_quicksight.types.dynamic_default_value
 
         out["DynamicValue"] = (
-            capo_quicksight.types.dynamic_default_value.serialize_json(
+            capo_quicksight.types.dynamic_default_value._serialize_json(
                 value["dynamic_value"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: IntegerDefaultValues) -> dict:
         import capo_quicksight.types.integer_default_value_list
 
         out["StaticValues"] = (
-            capo_quicksight.types.integer_default_value_list.serialize_json(
+            capo_quicksight.types.integer_default_value_list._serialize_json(
                 value["static_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IntegerDefaultValues:
+def _deserialize_json(data: dict) -> IntegerDefaultValues:
     out: IntegerDefaultValues = {}  # type: ignore[typeddict-item]
     if data.get("DynamicValue") is not None:
         import capo_quicksight.types.dynamic_default_value
 
         out["dynamic_value"] = (
-            capo_quicksight.types.dynamic_default_value.deserialize_json(
+            capo_quicksight.types.dynamic_default_value._deserialize_json(
                 data["DynamicValue"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> IntegerDefaultValues:
         import capo_quicksight.types.integer_default_value_list
 
         out["static_values"] = (
-            capo_quicksight.types.integer_default_value_list.deserialize_json(
+            capo_quicksight.types.integer_default_value_list._deserialize_json(
                 data["StaticValues"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IntegerDefaultValues) -> dict[str, Any]:
+def _redact_sensitive(value: IntegerDefaultValues) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "static_values" in value:
         import capo_quicksight.types.integer_default_value_list
 
         out["static_values"] = (
-            capo_quicksight.types.integer_default_value_list.redact_sensitive(
+            capo_quicksight.types.integer_default_value_list._redact_sensitive(
                 value["static_values"]
             )
         )

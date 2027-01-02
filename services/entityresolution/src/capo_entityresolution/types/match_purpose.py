@@ -9,9 +9,9 @@ MatchPurpose: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchPurpose) -> str:
+def _serialize_json(value: MatchPurpose) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MatchPurpose:
+def _deserialize_json(data: str) -> MatchPurpose:
     return cast(MatchPurpose, data)

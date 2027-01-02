@@ -19,7 +19,7 @@ class ListApplicationAssignmentsForPrincipalResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListApplicationAssignmentsForPrincipalResponse:
     out: ListApplicationAssignmentsForPrincipalResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_sso_admin.types.application_assignment_list_for_principal
 
         out["application_assignments"] = (
-            capo_sso_admin.types.application_assignment_list_for_principal.deserialize_aws_json_1_1(
+            capo_sso_admin.types.application_assignment_list_for_principal._deserialize_aws_json_1_1(
                 data["ApplicationAssignments"]
             )
         )

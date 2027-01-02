@@ -19,13 +19,15 @@ class GetRemediationsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRemediationsV2Response:
+def _deserialize_json(data: dict) -> GetRemediationsV2Response:
     out: GetRemediationsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_securityhub.types.remediation_v2_item_list
 
-        out["items"] = capo_securityhub.types.remediation_v2_item_list.deserialize_json(
-            data["Items"]
+        out["items"] = (
+            capo_securityhub.types.remediation_v2_item_list._deserialize_json(
+                data["Items"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

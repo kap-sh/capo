@@ -13,19 +13,19 @@ SAMLProviderListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SAMLProviderListType:
+def _deserialize_query(el: Element) -> SAMLProviderListType:
     import capo_iam.types.saml_provider_list_entry
 
     out: SAMLProviderListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.saml_provider_list_entry.deserialize_query(child))
+        out.append(capo_iam.types.saml_provider_list_entry._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SAMLProviderListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> SAMLProviderListType:
     import capo_iam.types.saml_provider_list_entry
 
     out: SAMLProviderListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.saml_provider_list_entry.deserialize_query(child))
+        out.append(capo_iam.types.saml_provider_list_entry._deserialize_query(child))
     return out

@@ -11,7 +11,7 @@ class ExecuteGremlinQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteGremlinQueryInput) -> dict:
+def _serialize_json(value: ExecuteGremlinQueryInput) -> dict:
     out: dict = {}
     out["gremlin"] = value["gremlin_query"]
     return out

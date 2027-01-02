@@ -52,7 +52,7 @@ class CreateKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateKeyRequest) -> dict:
     out: dict = {}
     if "policy" in value:
         out["Policy"] = value["policy"]
@@ -61,27 +61,27 @@ def serialize_aws_json_1_1(value: CreateKeyRequest) -> dict:
     if "key_usage" in value:
         import capo_kms.types.key_usage_type
 
-        out["KeyUsage"] = capo_kms.types.key_usage_type.serialize_aws_json_1_1(
+        out["KeyUsage"] = capo_kms.types.key_usage_type._serialize_aws_json_1_1(
             value["key_usage"]
         )
     if "customer_master_key_spec" in value:
         import capo_kms.types.customer_master_key_spec
 
         out["CustomerMasterKeySpec"] = (
-            capo_kms.types.customer_master_key_spec.serialize_aws_json_1_1(
+            capo_kms.types.customer_master_key_spec._serialize_aws_json_1_1(
                 value["customer_master_key_spec"]
             )
         )
     if "key_spec" in value:
         import capo_kms.types.key_spec
 
-        out["KeySpec"] = capo_kms.types.key_spec.serialize_aws_json_1_1(
+        out["KeySpec"] = capo_kms.types.key_spec._serialize_aws_json_1_1(
             value["key_spec"]
         )
     if "origin" in value:
         import capo_kms.types.origin_type
 
-        out["Origin"] = capo_kms.types.origin_type.serialize_aws_json_1_1(
+        out["Origin"] = capo_kms.types.origin_type._serialize_aws_json_1_1(
             value["origin"]
         )
     if "custom_key_store_id" in value:
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: CreateKeyRequest) -> dict:
     if "tags" in value:
         import capo_kms.types.tag_list
 
-        out["Tags"] = capo_kms.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_kms.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "multi_region" in value:
         out["MultiRegion"] = value["multi_region"]
     if "xks_key_id" in value:

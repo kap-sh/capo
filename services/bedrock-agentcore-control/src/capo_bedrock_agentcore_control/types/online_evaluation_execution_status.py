@@ -9,9 +9,9 @@ OnlineEvaluationExecutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnlineEvaluationExecutionStatus) -> str:
+def _serialize_json(value: OnlineEvaluationExecutionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OnlineEvaluationExecutionStatus:
+def _deserialize_json(data: str) -> OnlineEvaluationExecutionStatus:
     return cast(OnlineEvaluationExecutionStatus, data)

@@ -16,26 +16,26 @@ class EnableKinesisStreamingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnableKinesisStreamingConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: EnableKinesisStreamingConfiguration) -> dict:
     out: dict = {}
     if "approximate_creation_date_time_precision" in value:
         import capo_dynamodb.types.approximate_creation_date_time_precision
 
         out["ApproximateCreationDateTimePrecision"] = (
-            capo_dynamodb.types.approximate_creation_date_time_precision.serialize_aws_json_1_0(
+            capo_dynamodb.types.approximate_creation_date_time_precision._serialize_aws_json_1_0(
                 value["approximate_creation_date_time_precision"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EnableKinesisStreamingConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> EnableKinesisStreamingConfiguration:
     out: EnableKinesisStreamingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ApproximateCreationDateTimePrecision") is not None:
         import capo_dynamodb.types.approximate_creation_date_time_precision
 
         out["approximate_creation_date_time_precision"] = (
-            capo_dynamodb.types.approximate_creation_date_time_precision.deserialize_aws_json_1_0(
+            capo_dynamodb.types.approximate_creation_date_time_precision._deserialize_aws_json_1_0(
                 data["ApproximateCreationDateTimePrecision"]
             )
         )

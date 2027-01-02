@@ -11,7 +11,7 @@ EffectiveLifecyclePolicyDetails: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EffectiveLifecyclePolicyDetails:
+def _deserialize_aws_json_1_0(data: list) -> EffectiveLifecyclePolicyDetails:
     import capo_opensearchserverless.types.effective_lifecycle_policy_detail
 
     out: EffectiveLifecyclePolicyDetails = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> EffectiveLifecyclePolicyDetails:
         if item is None:
             continue
         out.append(
-            capo_opensearchserverless.types.effective_lifecycle_policy_detail.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.effective_lifecycle_policy_detail._deserialize_aws_json_1_0(
                 item
             )
         )

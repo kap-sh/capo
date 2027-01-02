@@ -22,7 +22,7 @@ class PublishSchemaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishSchemaRequest) -> dict:
+def _serialize_json(value: PublishSchemaRequest) -> dict:
     out: dict = {}
     out["Version"] = value["version"]
     if "minor_version" in value:

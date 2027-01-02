@@ -28,7 +28,7 @@ class CreateForecastRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateForecastRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateForecastRequest) -> dict:
     out: dict = {}
     out["ForecastName"] = value["forecast_name"]
     out["PredictorArn"] = value["predictor_arn"]
@@ -36,29 +36,29 @@ def serialize_aws_json_1_1(value: CreateForecastRequest) -> dict:
         import capo_forecast.types.forecast_types
 
         out["ForecastTypes"] = (
-            capo_forecast.types.forecast_types.serialize_aws_json_1_1(
+            capo_forecast.types.forecast_types._serialize_aws_json_1_1(
                 value["forecast_types"]
             )
         )
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_forecast.types.tags._serialize_aws_json_1_1(value["tags"])
     if "time_series_selector" in value:
         import capo_forecast.types.time_series_selector
 
         out["TimeSeriesSelector"] = (
-            capo_forecast.types.time_series_selector.serialize_aws_json_1_1(
+            capo_forecast.types.time_series_selector._serialize_aws_json_1_1(
                 value["time_series_selector"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateForecastRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateForecastRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_forecast.types.tags._redact_sensitive(value["tags"])
     return out

@@ -15,9 +15,9 @@ RouteServerPeerState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> RouteServerPeerState:
+def _from_ec2_query_text(text: str) -> RouteServerPeerState:
     return cast(RouteServerPeerState, text)
 
 
-def deserialize_ec2_query(el: Element) -> RouteServerPeerState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> RouteServerPeerState:
+    return _from_ec2_query_text(el.text or "")

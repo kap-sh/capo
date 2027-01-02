@@ -16,7 +16,7 @@ class RoutingRuleTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoutingRuleTarget:
+def _deserialize_json(data: dict) -> RoutingRuleTarget:
     out: RoutingRuleTarget = {}  # type: ignore[typeddict-item]
     if data.get("linkId") is not None:
         out["link_id"] = data["linkId"]

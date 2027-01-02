@@ -13,14 +13,14 @@ TemplateParametersMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TemplateParametersMap) -> dict:
+def _serialize_json(input_to_serialize: TemplateParametersMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> TemplateParametersMap:
+def _deserialize_json(data: dict) -> TemplateParametersMap:
     out: TemplateParametersMap = {}
     for key, value in data.items():
         if value is None:
@@ -29,5 +29,5 @@ def deserialize_json(data: dict) -> TemplateParametersMap:
     return out
 
 
-def redact_sensitive(value: TemplateParametersMap) -> dict[str, Any]:
+def _redact_sensitive(value: TemplateParametersMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

@@ -21,7 +21,7 @@ class EmbeddedDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddedDestinationSettings) -> dict:
+def _serialize_json(value: EmbeddedDestinationSettings) -> dict:
     out: dict = {}
     if "destination608_channel_number" in value:
         out["destination608ChannelNumber"] = value["destination608_channel_number"]
@@ -30,7 +30,7 @@ def serialize_json(value: EmbeddedDestinationSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EmbeddedDestinationSettings:
+def _deserialize_json(data: dict) -> EmbeddedDestinationSettings:
     out: EmbeddedDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("destination608ChannelNumber") is not None:
         out["destination608_channel_number"] = data["destination608ChannelNumber"]

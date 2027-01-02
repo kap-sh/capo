@@ -14,7 +14,7 @@ class DeleteSegmentSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSegmentSubscriptionResponse:
+def _deserialize_json(data: dict) -> DeleteSegmentSubscriptionResponse:
     out: DeleteSegmentSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]

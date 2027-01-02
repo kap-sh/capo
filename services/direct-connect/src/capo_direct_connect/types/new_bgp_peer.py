@@ -35,7 +35,7 @@ class NewBGPPeer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NewBGPPeer) -> dict:
+def _serialize_aws_json_1_1(value: NewBGPPeer) -> dict:
     out: dict = {}
     out["asn"] = value.get("asn", 0)
     if "asn_long" in value:
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: NewBGPPeer) -> dict:
         import capo_direct_connect.types.address_family
 
         out["addressFamily"] = (
-            capo_direct_connect.types.address_family.serialize_aws_json_1_1(
+            capo_direct_connect.types.address_family._serialize_aws_json_1_1(
                 value["address_family"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: NewBGPPeer) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NewBGPPeer) -> dict:
+def _serialize_cbor(value: NewBGPPeer) -> dict:
     out: dict = {}
     out["asn"] = value.get("asn", 0)
     if "asn_long" in value:
@@ -68,7 +68,7 @@ def serialize_cbor(value: NewBGPPeer) -> dict:
     if "address_family" in value:
         import capo_direct_connect.types.address_family
 
-        out["addressFamily"] = capo_direct_connect.types.address_family.serialize_cbor(
+        out["addressFamily"] = capo_direct_connect.types.address_family._serialize_cbor(
             value["address_family"]
         )
     if "amazon_address" in value:

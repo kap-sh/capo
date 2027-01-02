@@ -61,7 +61,7 @@ class OrganizationCustomPolicyRuleMetadataNoPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> OrganizationCustomPolicyRuleMetadataNoPolicy:
     out: OrganizationCustomPolicyRuleMetadataNoPolicy = {}  # type: ignore[typeddict-item]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(
         import capo_config_service.types.organization_config_rule_trigger_type_no_s_ns
 
         out["organization_config_rule_trigger_types"] = (
-            capo_config_service.types.organization_config_rule_trigger_type_no_s_ns.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_config_rule_trigger_type_no_s_ns._deserialize_aws_json_1_1(
                 data["OrganizationConfigRuleTriggerTypes"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(
         import capo_config_service.types.maximum_execution_frequency
 
         out["maximum_execution_frequency"] = (
-            capo_config_service.types.maximum_execution_frequency.deserialize_aws_json_1_1(
+            capo_config_service.types.maximum_execution_frequency._deserialize_aws_json_1_1(
                 data["MaximumExecutionFrequency"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(
         import capo_config_service.types.resource_types_scope
 
         out["resource_types_scope"] = (
-            capo_config_service.types.resource_types_scope.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_types_scope._deserialize_aws_json_1_1(
                 data["ResourceTypesScope"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(
         import capo_config_service.types.debug_log_delivery_accounts
 
         out["debug_log_delivery_accounts"] = (
-            capo_config_service.types.debug_log_delivery_accounts.deserialize_aws_json_1_1(
+            capo_config_service.types.debug_log_delivery_accounts._deserialize_aws_json_1_1(
                 data["DebugLogDeliveryAccounts"]
             )
         )

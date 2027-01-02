@@ -42,39 +42,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DependencyTimeoutException":
-            raise capo_kms.errors.dependency_timeout_exception.DependencyTimeoutException.from_aws_json_1_1(
+            raise capo_kms.errors.dependency_timeout_exception.DependencyTimeoutException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DisabledException":
-            raise capo_kms.errors.disabled_exception.DisabledException.from_aws_json_1_1(
+            raise capo_kms.errors.disabled_exception.DisabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DryRunOperationException":
-            raise capo_kms.errors.dry_run_operation_exception.DryRunOperationException.from_aws_json_1_1(
+            raise capo_kms.errors.dry_run_operation_exception.DryRunOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidGrantTokenException":
-            raise capo_kms.errors.invalid_grant_token_exception.InvalidGrantTokenException.from_aws_json_1_1(
+            raise capo_kms.errors.invalid_grant_token_exception.InvalidGrantTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidKeyUsageException":
-            raise capo_kms.errors.invalid_key_usage_exception.InvalidKeyUsageException.from_aws_json_1_1(
+            raise capo_kms.errors.invalid_key_usage_exception.InvalidKeyUsageException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KeyUnavailableException":
-            raise capo_kms.errors.key_unavailable_exception.KeyUnavailableException.from_aws_json_1_1(
+            raise capo_kms.errors.key_unavailable_exception.KeyUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSInternalException":
-            raise capo_kms.errors.kms_internal_exception.KMSInternalException.from_aws_json_1_1(
+            raise capo_kms.errors.kms_internal_exception.KMSInternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSInvalidStateException":
-            raise capo_kms.errors.kms_invalid_state_exception.KMSInvalidStateException.from_aws_json_1_1(
+            raise capo_kms.errors.kms_invalid_state_exception.KMSInvalidStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_kms.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_kms.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -85,7 +85,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kms.types.sign_response.SignResponse:
     out: capo_kms.types.sign_response.SignResponse = (
-        capo_kms.types.sign_response.deserialize_aws_json_1_1(
+        capo_kms.types.sign_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -96,7 +96,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kms.types.sign_response.SignResponse:
     out: capo_kms.types.sign_response.SignResponse = (
-        capo_kms.types.sign_response.deserialize_aws_json_1_1(
+        capo_kms.types.sign_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -148,7 +148,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "TrentService.Sign"
     body: bytes | None = json.dumps(
-        capo_kms.types.sign_request.serialize_aws_json_1_1(input_), allow_nan=False
+        capo_kms.types.sign_request._serialize_aws_json_1_1(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"
     signer = (

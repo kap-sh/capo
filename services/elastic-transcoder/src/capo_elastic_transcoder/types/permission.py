@@ -20,7 +20,7 @@ class Permission(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Permission) -> dict:
+def _serialize_json(value: Permission) -> dict:
     out: dict = {}
     if "grantee_type" in value:
         out["GranteeType"] = value["grantee_type"]
@@ -29,13 +29,13 @@ def serialize_json(value: Permission) -> dict:
     if "access" in value:
         import capo_elastic_transcoder.types.access_controls
 
-        out["Access"] = capo_elastic_transcoder.types.access_controls.serialize_json(
+        out["Access"] = capo_elastic_transcoder.types.access_controls._serialize_json(
             value["access"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Permission:
+def _deserialize_json(data: dict) -> Permission:
     out: Permission = {}  # type: ignore[typeddict-item]
     if data.get("GranteeType") is not None:
         out["grantee_type"] = data["GranteeType"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> Permission:
     if data.get("Access") is not None:
         import capo_elastic_transcoder.types.access_controls
 
-        out["access"] = capo_elastic_transcoder.types.access_controls.deserialize_json(
+        out["access"] = capo_elastic_transcoder.types.access_controls._deserialize_json(
             data["Access"]
         )
     return out

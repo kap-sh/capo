@@ -22,7 +22,7 @@ class DeleteTapeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTapeInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTapeInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     out["TapeARN"] = value["tape_arn"]

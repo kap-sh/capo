@@ -38,7 +38,7 @@ class ReadOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReadOptions) -> dict:
+def _serialize_json(value: ReadOptions) -> dict:
     out: dict = {}
     if "sep" in value:
         out["sep"] = value["sep"]
@@ -58,7 +58,7 @@ def serialize_json(value: ReadOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ReadOptions:
+def _deserialize_json(data: dict) -> ReadOptions:
     out: ReadOptions = {}  # type: ignore[typeddict-item]
     if data.get("sep") is not None:
         out["sep"] = data["sep"]

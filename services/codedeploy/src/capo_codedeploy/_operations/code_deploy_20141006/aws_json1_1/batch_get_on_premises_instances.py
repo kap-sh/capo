@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BatchLimitExceededException":
-            raise capo_codedeploy.errors.batch_limit_exceeded_exception.BatchLimitExceededException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.batch_limit_exceeded_exception.BatchLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InstanceNameRequiredException":
-            raise capo_codedeploy.errors.instance_name_required_exception.InstanceNameRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.instance_name_required_exception.InstanceNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInstanceNameException":
-            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.batch_get_on_premises_instances_output.BatchGetOnPremisesInstancesOutput:
-    out: capo_codedeploy.types.batch_get_on_premises_instances_output.BatchGetOnPremisesInstancesOutput = capo_codedeploy.types.batch_get_on_premises_instances_output.deserialize_aws_json_1_1(
+    out: capo_codedeploy.types.batch_get_on_premises_instances_output.BatchGetOnPremisesInstancesOutput = capo_codedeploy.types.batch_get_on_premises_instances_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -60,7 +60,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.batch_get_on_premises_instances_output.BatchGetOnPremisesInstancesOutput:
-    out: capo_codedeploy.types.batch_get_on_premises_instances_output.BatchGetOnPremisesInstancesOutput = capo_codedeploy.types.batch_get_on_premises_instances_output.deserialize_aws_json_1_1(
+    out: capo_codedeploy.types.batch_get_on_premises_instances_output.BatchGetOnPremisesInstancesOutput = capo_codedeploy.types.batch_get_on_premises_instances_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.BatchGetOnPremisesInstances"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.batch_get_on_premises_instances_input.serialize_aws_json_1_1(
+        capo_codedeploy.types.batch_get_on_premises_instances_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

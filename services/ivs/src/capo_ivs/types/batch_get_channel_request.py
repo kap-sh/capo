@@ -14,9 +14,9 @@ class BatchGetChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetChannelRequest) -> dict:
+def _serialize_json(value: BatchGetChannelRequest) -> dict:
     out: dict = {}
     import capo_ivs.types.channel_arn_list
 
-    out["arns"] = capo_ivs.types.channel_arn_list.serialize_json(value["arns"])
+    out["arns"] = capo_ivs.types.channel_arn_list._serialize_json(value["arns"])
     return out

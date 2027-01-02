@@ -16,7 +16,7 @@ class PutHubConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutHubConfigurationResponse:
+def _deserialize_json(data: dict) -> PutHubConfigurationResponse:
     out: PutHubConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubTokenTimerExpirySettingInSeconds") is not None:
         out["hub_token_timer_expiry_setting_in_seconds"] = data[

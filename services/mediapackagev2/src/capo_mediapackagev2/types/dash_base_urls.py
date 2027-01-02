@@ -9,21 +9,21 @@ DashBaseUrls: TypeAlias = list["capo_mediapackagev2.types.dash_base_url.DashBase
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashBaseUrls) -> list:
+def _serialize_json(value: DashBaseUrls) -> list:
     import capo_mediapackagev2.types.dash_base_url
 
     out: list = []
     for item in value:
-        out.append(capo_mediapackagev2.types.dash_base_url.serialize_json(item))
+        out.append(capo_mediapackagev2.types.dash_base_url._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DashBaseUrls:
+def _deserialize_json(data: list) -> DashBaseUrls:
     import capo_mediapackagev2.types.dash_base_url
 
     out: DashBaseUrls = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackagev2.types.dash_base_url.deserialize_json(item))
+        out.append(capo_mediapackagev2.types.dash_base_url._deserialize_json(item))
     return out

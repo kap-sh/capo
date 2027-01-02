@@ -17,7 +17,7 @@ class GetOnClusterAppUIPresignedURLOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetOnClusterAppUIPresignedURLOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetOnClusterAppUIPresignedURLOutput:
     out: GetOnClusterAppUIPresignedURLOutput = {}  # type: ignore[typeddict-item]
     if data.get("PresignedURLReady") is not None:
         out["presigned_url_ready"] = data["PresignedURLReady"]

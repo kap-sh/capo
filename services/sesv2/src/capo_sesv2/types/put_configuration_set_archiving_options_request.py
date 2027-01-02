@@ -19,7 +19,7 @@ class PutConfigurationSetArchivingOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConfigurationSetArchivingOptionsRequest) -> dict:
+def _serialize_json(value: PutConfigurationSetArchivingOptionsRequest) -> dict:
     out: dict = {}
     if "archive_arn" in value:
         out["ArchiveArn"] = value["archive_arn"]

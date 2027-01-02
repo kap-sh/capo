@@ -42,7 +42,7 @@ class CreateBotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBotRequest) -> dict:
+def _serialize_json(value: CreateBotRequest) -> dict:
     out: dict = {}
     out["botName"] = value["bot_name"]
     if "description" in value:
@@ -50,39 +50,39 @@ def serialize_json(value: CreateBotRequest) -> dict:
     out["roleArn"] = value["role_arn"]
     import capo_lex_models_v2.types.data_privacy
 
-    out["dataPrivacy"] = capo_lex_models_v2.types.data_privacy.serialize_json(
+    out["dataPrivacy"] = capo_lex_models_v2.types.data_privacy._serialize_json(
         value["data_privacy"]
     )
     out["idleSessionTTLInSeconds"] = value["idle_session_ttl_in_seconds"]
     if "bot_tags" in value:
         import capo_lex_models_v2.types.tag_map
 
-        out["botTags"] = capo_lex_models_v2.types.tag_map.serialize_json(
+        out["botTags"] = capo_lex_models_v2.types.tag_map._serialize_json(
             value["bot_tags"]
         )
     if "test_bot_alias_tags" in value:
         import capo_lex_models_v2.types.tag_map
 
-        out["testBotAliasTags"] = capo_lex_models_v2.types.tag_map.serialize_json(
+        out["testBotAliasTags"] = capo_lex_models_v2.types.tag_map._serialize_json(
             value["test_bot_alias_tags"]
         )
     if "bot_type" in value:
         import capo_lex_models_v2.types.bot_type
 
-        out["botType"] = capo_lex_models_v2.types.bot_type.serialize_json(
+        out["botType"] = capo_lex_models_v2.types.bot_type._serialize_json(
             value["bot_type"]
         )
     if "bot_members" in value:
         import capo_lex_models_v2.types.bot_members
 
-        out["botMembers"] = capo_lex_models_v2.types.bot_members.serialize_json(
+        out["botMembers"] = capo_lex_models_v2.types.bot_members._serialize_json(
             value["bot_members"]
         )
     if "error_log_settings" in value:
         import capo_lex_models_v2.types.error_log_settings
 
         out["errorLogSettings"] = (
-            capo_lex_models_v2.types.error_log_settings.serialize_json(
+            capo_lex_models_v2.types.error_log_settings._serialize_json(
                 value["error_log_settings"]
             )
         )

@@ -17,6 +17,6 @@ class GetGraphSummaryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGraphSummaryInput) -> dict:
+def _serialize_json(value: GetGraphSummaryInput) -> dict:
     out: dict = {}
     return out

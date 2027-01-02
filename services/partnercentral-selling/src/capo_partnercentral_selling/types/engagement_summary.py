@@ -41,7 +41,7 @@ class EngagementSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EngagementSummary:
+def _deserialize_aws_json_1_0(data: dict) -> EngagementSummary:
     out: EngagementSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementSummary:
         import capo_partnercentral_selling.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementSummary:
         import capo_partnercentral_selling.types.date_time
 
         out["modified_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["ModifiedAt"]
             )
         )
@@ -75,14 +75,14 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementSummary:
         import capo_partnercentral_selling.types.engagement_context_type_list
 
         out["context_types"] = (
-            capo_partnercentral_selling.types.engagement_context_type_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_context_type_list._deserialize_aws_json_1_0(
                 data["ContextTypes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EngagementSummary) -> dict[str, Any]:
+def _redact_sensitive(value: EngagementSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "created_by" in value:
         out["created_by"] = "*** Sensitive Data Redacted ***"

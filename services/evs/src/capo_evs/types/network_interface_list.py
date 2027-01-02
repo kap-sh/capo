@@ -11,12 +11,12 @@ NetworkInterfaceList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> NetworkInterfaceList:
+def _deserialize_aws_json_1_0(data: list) -> NetworkInterfaceList:
     import capo_evs.types.network_interface
 
     out: NetworkInterfaceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_evs.types.network_interface.deserialize_aws_json_1_0(item))
+        out.append(capo_evs.types.network_interface._deserialize_aws_json_1_0(item))
     return out

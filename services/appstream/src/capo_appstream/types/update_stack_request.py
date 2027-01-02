@@ -87,7 +87,7 @@ class UpdateStackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["DisplayName"] = value["display_name"]
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.storage_connector_list
 
         out["StorageConnectors"] = (
-            capo_appstream.types.storage_connector_list.serialize_aws_json_1_1(
+            capo_appstream.types.storage_connector_list._serialize_aws_json_1_1(
                 value["storage_connectors"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.stack_attributes
 
         out["AttributesToDelete"] = (
-            capo_appstream.types.stack_attributes.serialize_aws_json_1_1(
+            capo_appstream.types.stack_attributes._serialize_aws_json_1_1(
                 value["attributes_to_delete"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.user_setting_list
 
         out["UserSettings"] = (
-            capo_appstream.types.user_setting_list.serialize_aws_json_1_1(
+            capo_appstream.types.user_setting_list._serialize_aws_json_1_1(
                 value["user_settings"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.application_settings
 
         out["ApplicationSettings"] = (
-            capo_appstream.types.application_settings.serialize_aws_json_1_1(
+            capo_appstream.types.application_settings._serialize_aws_json_1_1(
                 value["application_settings"]
             )
         )
@@ -137,7 +137,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.access_endpoint_list
 
         out["AccessEndpoints"] = (
-            capo_appstream.types.access_endpoint_list.serialize_aws_json_1_1(
+            capo_appstream.types.access_endpoint_list._serialize_aws_json_1_1(
                 value["access_endpoints"]
             )
         )
@@ -145,7 +145,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.embed_host_domains
 
         out["EmbedHostDomains"] = (
-            capo_appstream.types.embed_host_domains.serialize_aws_json_1_1(
+            capo_appstream.types.embed_host_domains._serialize_aws_json_1_1(
                 value["embed_host_domains"]
             )
         )
@@ -153,7 +153,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.streaming_experience_settings
 
         out["StreamingExperienceSettings"] = (
-            capo_appstream.types.streaming_experience_settings.serialize_aws_json_1_1(
+            capo_appstream.types.streaming_experience_settings._serialize_aws_json_1_1(
                 value["streaming_experience_settings"]
             )
         )
@@ -161,7 +161,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.content_redirection
 
         out["ContentRedirection"] = (
-            capo_appstream.types.content_redirection.serialize_aws_json_1_1(
+            capo_appstream.types.content_redirection._serialize_aws_json_1_1(
                 value["content_redirection"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.web_authn_redirection
 
         out["WebAuthnRedirection"] = (
-            capo_appstream.types.web_authn_redirection.serialize_aws_json_1_1(
+            capo_appstream.types.web_authn_redirection._serialize_aws_json_1_1(
                 value["web_authn_redirection"]
             )
         )
@@ -177,7 +177,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.agent_access_config_for_update
 
         out["AgentAccessConfig"] = (
-            capo_appstream.types.agent_access_config_for_update.serialize_aws_json_1_1(
+            capo_appstream.types.agent_access_config_for_update._serialize_aws_json_1_1(
                 value["agent_access_config"]
             )
         )
@@ -185,7 +185,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.storage_connector_authentication
 
         out["StorageConnectorAuthentication"] = (
-            capo_appstream.types.storage_connector_authentication.serialize_aws_json_1_1(
+            capo_appstream.types.storage_connector_authentication._serialize_aws_json_1_1(
                 value["storage_connector_authentication"]
             )
         )
@@ -193,7 +193,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.network_optimizer_configuration
 
         out["NetworkOptimizerConfiguration"] = (
-            capo_appstream.types.network_optimizer_configuration.serialize_aws_json_1_1(
+            capo_appstream.types.network_optimizer_configuration._serialize_aws_json_1_1(
                 value["network_optimizer_configuration"]
             )
         )
@@ -201,7 +201,7 @@ def serialize_aws_json_1_1(value: UpdateStackRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateStackRequest) -> dict:
+def _serialize_cbor(value: UpdateStackRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["DisplayName"] = value["display_name"]
@@ -213,7 +213,7 @@ def serialize_cbor(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.storage_connector_list
 
         out["StorageConnectors"] = (
-            capo_appstream.types.storage_connector_list.serialize_cbor(
+            capo_appstream.types.storage_connector_list._serialize_cbor(
                 value["storage_connectors"]
             )
         )
@@ -227,21 +227,21 @@ def serialize_cbor(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.stack_attributes
 
         out["AttributesToDelete"] = (
-            capo_appstream.types.stack_attributes.serialize_cbor(
+            capo_appstream.types.stack_attributes._serialize_cbor(
                 value["attributes_to_delete"]
             )
         )
     if "user_settings" in value:
         import capo_appstream.types.user_setting_list
 
-        out["UserSettings"] = capo_appstream.types.user_setting_list.serialize_cbor(
+        out["UserSettings"] = capo_appstream.types.user_setting_list._serialize_cbor(
             value["user_settings"]
         )
     if "application_settings" in value:
         import capo_appstream.types.application_settings
 
         out["ApplicationSettings"] = (
-            capo_appstream.types.application_settings.serialize_cbor(
+            capo_appstream.types.application_settings._serialize_cbor(
                 value["application_settings"]
             )
         )
@@ -249,7 +249,7 @@ def serialize_cbor(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.access_endpoint_list
 
         out["AccessEndpoints"] = (
-            capo_appstream.types.access_endpoint_list.serialize_cbor(
+            capo_appstream.types.access_endpoint_list._serialize_cbor(
                 value["access_endpoints"]
             )
         )
@@ -257,7 +257,7 @@ def serialize_cbor(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.embed_host_domains
 
         out["EmbedHostDomains"] = (
-            capo_appstream.types.embed_host_domains.serialize_cbor(
+            capo_appstream.types.embed_host_domains._serialize_cbor(
                 value["embed_host_domains"]
             )
         )
@@ -265,7 +265,7 @@ def serialize_cbor(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.streaming_experience_settings
 
         out["StreamingExperienceSettings"] = (
-            capo_appstream.types.streaming_experience_settings.serialize_cbor(
+            capo_appstream.types.streaming_experience_settings._serialize_cbor(
                 value["streaming_experience_settings"]
             )
         )
@@ -273,7 +273,7 @@ def serialize_cbor(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.content_redirection
 
         out["ContentRedirection"] = (
-            capo_appstream.types.content_redirection.serialize_cbor(
+            capo_appstream.types.content_redirection._serialize_cbor(
                 value["content_redirection"]
             )
         )
@@ -281,7 +281,7 @@ def serialize_cbor(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.web_authn_redirection
 
         out["WebAuthnRedirection"] = (
-            capo_appstream.types.web_authn_redirection.serialize_cbor(
+            capo_appstream.types.web_authn_redirection._serialize_cbor(
                 value["web_authn_redirection"]
             )
         )
@@ -289,7 +289,7 @@ def serialize_cbor(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.agent_access_config_for_update
 
         out["AgentAccessConfig"] = (
-            capo_appstream.types.agent_access_config_for_update.serialize_cbor(
+            capo_appstream.types.agent_access_config_for_update._serialize_cbor(
                 value["agent_access_config"]
             )
         )
@@ -297,7 +297,7 @@ def serialize_cbor(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.storage_connector_authentication
 
         out["StorageConnectorAuthentication"] = (
-            capo_appstream.types.storage_connector_authentication.serialize_cbor(
+            capo_appstream.types.storage_connector_authentication._serialize_cbor(
                 value["storage_connector_authentication"]
             )
         )
@@ -305,7 +305,7 @@ def serialize_cbor(value: UpdateStackRequest) -> dict:
         import capo_appstream.types.network_optimizer_configuration
 
         out["NetworkOptimizerConfiguration"] = (
-            capo_appstream.types.network_optimizer_configuration.serialize_cbor(
+            capo_appstream.types.network_optimizer_configuration._serialize_cbor(
                 value["network_optimizer_configuration"]
             )
         )

@@ -23,14 +23,14 @@ class CapacityReservationSpecification(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CapacityReservationSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "capacity_reservation_preference" in value:
         import capo_auto_scaling.types.capacity_reservation_preference
 
-        capo_auto_scaling.types.capacity_reservation_preference.serialize_query(
+        capo_auto_scaling.types.capacity_reservation_preference._serialize_query(
             value["capacity_reservation_preference"],
             pairs,
             f"{key_prefix}CapacityReservationPreference",
@@ -38,21 +38,21 @@ def serialize_query(
     if "capacity_reservation_target" in value:
         import capo_auto_scaling.types.capacity_reservation_target
 
-        capo_auto_scaling.types.capacity_reservation_target.serialize_query(
+        capo_auto_scaling.types.capacity_reservation_target._serialize_query(
             value["capacity_reservation_target"],
             pairs,
             f"{key_prefix}CapacityReservationTarget",
         )
 
 
-def deserialize_query(el: Element) -> CapacityReservationSpecification:
+def _deserialize_query(el: Element) -> CapacityReservationSpecification:
     out: CapacityReservationSpecification = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_preference = el.find("CapacityReservationPreference")
     if child_capacity_reservation_preference is not None:
         import capo_auto_scaling.types.capacity_reservation_preference
 
         out["capacity_reservation_preference"] = (
-            capo_auto_scaling.types.capacity_reservation_preference.deserialize_query(
+            capo_auto_scaling.types.capacity_reservation_preference._deserialize_query(
                 child_capacity_reservation_preference
             )
         )
@@ -61,7 +61,7 @@ def deserialize_query(el: Element) -> CapacityReservationSpecification:
         import capo_auto_scaling.types.capacity_reservation_target
 
         out["capacity_reservation_target"] = (
-            capo_auto_scaling.types.capacity_reservation_target.deserialize_query(
+            capo_auto_scaling.types.capacity_reservation_target._deserialize_query(
                 child_capacity_reservation_target
             )
         )

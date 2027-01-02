@@ -16,7 +16,7 @@ class AnomalyDateInterval(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnomalyDateInterval) -> dict:
+def _serialize_aws_json_1_1(value: AnomalyDateInterval) -> dict:
     out: dict = {}
     out["StartDate"] = value["start_date"]
     if "end_date" in value:

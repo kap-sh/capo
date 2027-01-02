@@ -13,12 +13,12 @@ WorkflowProfileParameterTemplates: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowProfileParameterTemplates:
+def _deserialize_json(data: dict) -> WorkflowProfileParameterTemplates:
     out: WorkflowProfileParameterTemplates = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_omics.types.workflow_parameter_template
 
-        out[key] = capo_omics.types.workflow_parameter_template.deserialize_json(value)
+        out[key] = capo_omics.types.workflow_parameter_template._deserialize_json(value)
     return out

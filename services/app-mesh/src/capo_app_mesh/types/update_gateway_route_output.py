@@ -16,12 +16,12 @@ class UpdateGatewayRouteOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGatewayRouteOutput:
+def _deserialize_json(data: dict) -> UpdateGatewayRouteOutput:
     out: UpdateGatewayRouteOutput = {}  # type: ignore[typeddict-item]
     if data.get("gatewayRoute") is not None:
         import capo_app_mesh.types.gateway_route_data
 
-        out["gateway_route"] = capo_app_mesh.types.gateway_route_data.deserialize_json(
+        out["gateway_route"] = capo_app_mesh.types.gateway_route_data._deserialize_json(
             data["gatewayRoute"]
         )
     else:

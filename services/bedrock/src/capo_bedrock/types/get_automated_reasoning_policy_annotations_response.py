@@ -31,7 +31,7 @@ class GetAutomatedReasoningPolicyAnnotationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyAnnotationsResponse:
+def _deserialize_json(data: dict) -> GetAutomatedReasoningPolicyAnnotationsResponse:
     out: GetAutomatedReasoningPolicyAnnotationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:
         out["policy_arn"] = data["policyArn"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyAnnotationsRespon
         import capo_bedrock.types.automated_reasoning_policy_annotation_list
 
         out["annotations"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotation_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_annotation_list._deserialize_json(
                 data["annotations"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyAnnotationsRespon
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyAnnotationsRespon
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GetAutomatedReasoningPolicyAnnotationsResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -82,7 +82,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_annotation_list
 
         out["annotations"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotation_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_annotation_list._redact_sensitive(
                 value["annotations"]
             )
         )

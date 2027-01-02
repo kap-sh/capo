@@ -11,9 +11,9 @@ StringSetAttributeValue: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringSetAttributeValue) -> list:
+def _serialize_json(value: StringSetAttributeValue) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> StringSetAttributeValue:
+def _deserialize_json(data: list) -> StringSetAttributeValue:
     return [item for item in data if item is not None]

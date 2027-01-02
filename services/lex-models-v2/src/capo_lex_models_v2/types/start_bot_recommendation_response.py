@@ -42,7 +42,7 @@ class StartBotRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartBotRecommendationResponse:
+def _deserialize_json(data: dict) -> StartBotRecommendationResponse:
     out: StartBotRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> StartBotRecommendationResponse:
         import capo_lex_models_v2.types.bot_recommendation_status
 
         out["bot_recommendation_status"] = (
-            capo_lex_models_v2.types.bot_recommendation_status.deserialize_json(
+            capo_lex_models_v2.types.bot_recommendation_status._deserialize_json(
                 data["botRecommendationStatus"]
             )
         )
@@ -63,14 +63,16 @@ def deserialize_json(data: dict) -> StartBotRecommendationResponse:
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("transcriptSourceSetting") is not None:
         import capo_lex_models_v2.types.transcript_source_setting
 
         out["transcript_source_setting"] = (
-            capo_lex_models_v2.types.transcript_source_setting.deserialize_json(
+            capo_lex_models_v2.types.transcript_source_setting._deserialize_json(
                 data["transcriptSourceSetting"]
             )
         )
@@ -78,20 +80,20 @@ def deserialize_json(data: dict) -> StartBotRecommendationResponse:
         import capo_lex_models_v2.types.encryption_setting
 
         out["encryption_setting"] = (
-            capo_lex_models_v2.types.encryption_setting.deserialize_json(
+            capo_lex_models_v2.types.encryption_setting._deserialize_json(
                 data["encryptionSetting"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartBotRecommendationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartBotRecommendationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encryption_setting" in value:
         import capo_lex_models_v2.types.encryption_setting
 
         out["encryption_setting"] = (
-            capo_lex_models_v2.types.encryption_setting.redact_sensitive(
+            capo_lex_models_v2.types.encryption_setting._redact_sensitive(
                 value["encryption_setting"]
             )
         )

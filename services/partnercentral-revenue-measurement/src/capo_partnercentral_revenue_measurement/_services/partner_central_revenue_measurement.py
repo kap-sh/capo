@@ -193,7 +193,7 @@ class PartnerCentralRevenueMeasurementClient:
         # resources
         self.catalog = Catalog(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -261,7 +261,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_partnercentral_revenue_measurement.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -311,7 +311,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_partnercentral_revenue_measurement.types.tag_resource_input.TagResourceInput = {
@@ -362,7 +362,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_partnercentral_revenue_measurement.types.untag_resource_input.UntagResourceInput = {
@@ -436,11 +436,11 @@ class PartnerCentralRevenueMeasurementClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_input
 
-            return capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_input.redact_sensitive(
+            return capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMarketplaceRevenueShare", redact_input=_redact_input
@@ -518,11 +518,11 @@ class PartnerCentralRevenueMeasurementClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_revenue_measurement.types.get_marketplace_revenue_share_output
 
-            return capo_partnercentral_revenue_measurement.types.get_marketplace_revenue_share_output.redact_sensitive(
+            return capo_partnercentral_revenue_measurement.types.get_marketplace_revenue_share_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetMarketplaceRevenueShare", redact_output=_redact_output
@@ -603,11 +603,11 @@ class PartnerCentralRevenueMeasurementClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_input
 
-            return capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_input.redact_sensitive(
+            return capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMarketplaceRevenueShare", redact_input=_redact_input
@@ -700,7 +700,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMarketplaceRevenueShares")
         )
         input_: capo_partnercentral_revenue_measurement.types.list_marketplace_revenue_shares_input.ListMarketplaceRevenueSharesInput = {
@@ -842,7 +842,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateMarketplaceRevenueShareAllocation"),
         )
@@ -921,7 +921,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMarketplaceRevenueShareAllocation")
         )
         input_: capo_partnercentral_revenue_measurement.types.get_marketplace_revenue_share_allocation_input.GetMarketplaceRevenueShareAllocationInput = {
@@ -1026,7 +1026,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMarketplaceRevenueShareAllocations")
         )
         input_: capo_partnercentral_revenue_measurement.types.list_marketplace_revenue_share_allocations_input.ListMarketplaceRevenueShareAllocationsInput = {
@@ -1191,7 +1191,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateMarketplaceRevenueShareAllocation"),
         )
@@ -1281,7 +1281,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRevenueAttribution")
         )
         input_: capo_partnercentral_revenue_measurement.types.create_revenue_attribution_input.CreateRevenueAttributionInput = {
@@ -1354,7 +1354,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRevenueAttribution")
         )
         input_: capo_partnercentral_revenue_measurement.types.get_revenue_attribution_input.GetRevenueAttributionInput = {
@@ -1426,7 +1426,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRevenueAttribution")
         )
         input_: capo_partnercentral_revenue_measurement.types.update_revenue_attribution_input.UpdateRevenueAttributionInput = {
@@ -1515,7 +1515,7 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRevenueAttributions")
         )
         input_: capo_partnercentral_revenue_measurement.types.list_revenue_attributions_input.ListRevenueAttributionsInput = {
@@ -1644,11 +1644,11 @@ class PartnerCentralRevenueMeasurementClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_revenue_measurement.types.get_revenue_attribution_allocation_output
 
-            return capo_partnercentral_revenue_measurement.types.get_revenue_attribution_allocation_output.redact_sensitive(
+            return capo_partnercentral_revenue_measurement.types.get_revenue_attribution_allocation_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetRevenueAttributionAllocation", redact_output=_redact_output
@@ -1716,11 +1716,11 @@ class PartnerCentralRevenueMeasurementClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_revenue_measurement.types.get_revenue_attribution_allocations_task_output
 
-            return capo_partnercentral_revenue_measurement.types.get_revenue_attribution_allocations_task_output.redact_sensitive(
+            return capo_partnercentral_revenue_measurement.types.get_revenue_attribution_allocations_task_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetRevenueAttributionAllocationsTask", redact_output=_redact_output
@@ -1835,7 +1835,7 @@ class PartnerCentralRevenueMeasurementClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_revenue_measurement.types.list_revenue_attribution_allocations_input
 
-            return capo_partnercentral_revenue_measurement.types.list_revenue_attribution_allocations_input.redact_sensitive(
+            return capo_partnercentral_revenue_measurement.types.list_revenue_attribution_allocations_input._redact_sensitive(
                 input_
             )
 
@@ -1844,11 +1844,11 @@ class PartnerCentralRevenueMeasurementClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_revenue_measurement.types.list_revenue_attribution_allocations_output
 
-            return capo_partnercentral_revenue_measurement.types.list_revenue_attribution_allocations_output.redact_sensitive(
+            return capo_partnercentral_revenue_measurement.types.list_revenue_attribution_allocations_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListRevenueAttributionAllocations",
@@ -2026,11 +2026,11 @@ class PartnerCentralRevenueMeasurementClient:
         ) -> dict[str, Any]:
             import capo_partnercentral_revenue_measurement.types.start_revenue_attribution_allocations_task_input
 
-            return capo_partnercentral_revenue_measurement.types.start_revenue_attribution_allocations_task_input.redact_sensitive(
+            return capo_partnercentral_revenue_measurement.types.start_revenue_attribution_allocations_task_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartRevenueAttributionAllocationsTask", redact_input=_redact_input

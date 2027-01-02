@@ -11,22 +11,22 @@ DeletableSamlPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletableSamlPropertiesList) -> list:
+def _serialize_aws_json_1_1(value: DeletableSamlPropertiesList) -> list:
     import capo_workspaces.types.deletable_saml_property
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.deletable_saml_property.serialize_aws_json_1_1(item)
+            capo_workspaces.types.deletable_saml_property._serialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeletableSamlPropertiesList) -> list:
+def _serialize_cbor(value: DeletableSamlPropertiesList) -> list:
     import capo_workspaces.types.deletable_saml_property
 
     out: list = []
     for item in value:
-        out.append(capo_workspaces.types.deletable_saml_property.serialize_cbor(item))
+        out.append(capo_workspaces.types.deletable_saml_property._serialize_cbor(item))
     return out

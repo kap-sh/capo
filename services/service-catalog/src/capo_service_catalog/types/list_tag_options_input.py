@@ -22,13 +22,13 @@ class ListTagOptionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagOptionsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListTagOptionsInput) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_service_catalog.types.list_tag_options_filters
 
         out["Filters"] = (
-            capo_service_catalog.types.list_tag_options_filters.serialize_aws_json_1_1(
+            capo_service_catalog.types.list_tag_options_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -40,13 +40,13 @@ def serialize_aws_json_1_1(value: ListTagOptionsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTagOptionsInput) -> dict:
+def _serialize_cbor(value: ListTagOptionsInput) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_service_catalog.types.list_tag_options_filters
 
         out["Filters"] = (
-            capo_service_catalog.types.list_tag_options_filters.serialize_cbor(
+            capo_service_catalog.types.list_tag_options_filters._serialize_cbor(
                 value["filters"]
             )
         )

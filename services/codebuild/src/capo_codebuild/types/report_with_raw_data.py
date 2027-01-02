@@ -17,7 +17,7 @@ class ReportWithRawData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReportWithRawData:
+def _deserialize_aws_json_1_1(data: dict) -> ReportWithRawData:
     out: ReportWithRawData = {}  # type: ignore[typeddict-item]
     if data.get("reportArn") is not None:
         out["report_arn"] = data["reportArn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportWithRawData:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReportWithRawData:
+def _deserialize_cbor(data: dict) -> ReportWithRawData:
     out: ReportWithRawData = {}  # type: ignore[typeddict-item]
     if data.get("reportArn") is not None:
         out["report_arn"] = data["reportArn"]

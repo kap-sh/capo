@@ -97,7 +97,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "SetIdentityMailFromDomain"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.set_identity_mail_from_domain_request.serialize_query(
+    capo_ses.types.set_identity_mail_from_domain_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

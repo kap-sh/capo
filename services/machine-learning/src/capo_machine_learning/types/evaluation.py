@@ -51,7 +51,7 @@ class Evaluation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Evaluation:
+def _deserialize_aws_json_1_1(data: dict) -> Evaluation:
     out: Evaluation = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationId") is not None:
         out["evaluation_id"] = data["EvaluationId"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> Evaluation:
         import capo_machine_learning.types.epoch_time
 
         out["created_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["CreatedAt"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> Evaluation:
         import capo_machine_learning.types.epoch_time
 
         out["last_updated_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["LastUpdatedAt"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> Evaluation:
         import capo_machine_learning.types.entity_status
 
         out["status"] = (
-            capo_machine_learning.types.entity_status.deserialize_aws_json_1_1(
+            capo_machine_learning.types.entity_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> Evaluation:
         import capo_machine_learning.types.performance_metrics
 
         out["performance_metrics"] = (
-            capo_machine_learning.types.performance_metrics.deserialize_aws_json_1_1(
+            capo_machine_learning.types.performance_metrics._deserialize_aws_json_1_1(
                 data["PerformanceMetrics"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> Evaluation:
         import capo_machine_learning.types.epoch_time
 
         out["finished_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["FinishedAt"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> Evaluation:
         import capo_machine_learning.types.epoch_time
 
         out["started_at"] = (
-            capo_machine_learning.types.epoch_time.deserialize_aws_json_1_1(
+            capo_machine_learning.types.epoch_time._deserialize_aws_json_1_1(
                 data["StartedAt"]
             )
         )

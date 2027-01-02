@@ -24,7 +24,7 @@ class Limitation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Limitation:
+def _deserialize_aws_json_1_1(data: dict) -> Limitation:
     out: Limitation = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseId") is not None:
         out["database_id"] = data["DatabaseId"]

@@ -19,13 +19,13 @@ class DescribeConnectClientAddInsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConnectClientAddInsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeConnectClientAddInsResult:
     out: DescribeConnectClientAddInsResult = {}  # type: ignore[typeddict-item]
     if data.get("AddIns") is not None:
         import capo_workspaces.types.connect_client_add_in_list
 
         out["add_ins"] = (
-            capo_workspaces.types.connect_client_add_in_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.connect_client_add_in_list._deserialize_aws_json_1_1(
                 data["AddIns"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectClientAddInsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeConnectClientAddInsResult:
+def _deserialize_cbor(data: dict) -> DescribeConnectClientAddInsResult:
     out: DescribeConnectClientAddInsResult = {}  # type: ignore[typeddict-item]
     if data.get("AddIns") is not None:
         import capo_workspaces.types.connect_client_add_in_list
 
         out["add_ins"] = (
-            capo_workspaces.types.connect_client_add_in_list.deserialize_cbor(
+            capo_workspaces.types.connect_client_add_in_list._deserialize_cbor(
                 data["AddIns"]
             )
         )

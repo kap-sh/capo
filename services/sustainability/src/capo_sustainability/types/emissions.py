@@ -16,7 +16,7 @@ class Emissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Emissions:
+def _deserialize_json(data: dict) -> Emissions:
     out: Emissions = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = float(data["Value"])
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> Emissions:
     if data.get("Unit") is not None:
         import capo_sustainability.types.emissions_unit
 
-        out["unit"] = capo_sustainability.types.emissions_unit.deserialize_json(
+        out["unit"] = capo_sustainability.types.emissions_unit._deserialize_json(
             data["Unit"]
         )
     else:

@@ -17,14 +17,14 @@ class AddHeaderAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AddHeaderAction) -> dict:
+def _serialize_aws_json_1_0(value: AddHeaderAction) -> dict:
     out: dict = {}
     out["HeaderName"] = value["header_name"]
     out["HeaderValue"] = value["header_value"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AddHeaderAction:
+def _deserialize_aws_json_1_0(data: dict) -> AddHeaderAction:
     out: AddHeaderAction = {}  # type: ignore[typeddict-item]
     if data.get("HeaderName") is not None:
         out["header_name"] = data["HeaderName"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_0(data: dict) -> AddHeaderAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AddHeaderAction) -> dict:
+def _serialize_cbor(value: AddHeaderAction) -> dict:
     out: dict = {}
     out["HeaderName"] = value["header_name"]
     out["HeaderValue"] = value["header_value"]
     return out
 
 
-def deserialize_cbor(data: dict) -> AddHeaderAction:
+def _deserialize_cbor(data: dict) -> AddHeaderAction:
     out: AddHeaderAction = {}  # type: ignore[typeddict-item]
     if data.get("HeaderName") is not None:
         out["header_name"] = data["HeaderName"]

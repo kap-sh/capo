@@ -51,7 +51,7 @@ class CreateBenefitApplicationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateBenefitApplicationInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateBenefitApplicationInput) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["ClientToken"] = value["client_token"]
@@ -64,7 +64,7 @@ def serialize_aws_json_1_0(value: CreateBenefitApplicationInput) -> dict:
         import capo_partnercentral_benefits.types.fulfillment_types
 
         out["FulfillmentTypes"] = (
-            capo_partnercentral_benefits.types.fulfillment_types.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.fulfillment_types._serialize_aws_json_1_0(
                 value["fulfillment_types"]
             )
         )
@@ -73,14 +73,14 @@ def serialize_aws_json_1_0(value: CreateBenefitApplicationInput) -> dict:
     if "tags" in value:
         import capo_partnercentral_benefits.types.tags
 
-        out["Tags"] = capo_partnercentral_benefits.types.tags.serialize_aws_json_1_0(
+        out["Tags"] = capo_partnercentral_benefits.types.tags._serialize_aws_json_1_0(
             value["tags"]
         )
     if "associated_resources" in value:
         import capo_partnercentral_benefits.types.arns
 
         out["AssociatedResources"] = (
-            capo_partnercentral_benefits.types.arns.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.arns._serialize_aws_json_1_0(
                 value["associated_resources"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_0(value: CreateBenefitApplicationInput) -> dict:
         import capo_partnercentral_benefits.types.contacts
 
         out["PartnerContacts"] = (
-            capo_partnercentral_benefits.types.contacts.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.contacts._serialize_aws_json_1_0(
                 value["partner_contacts"]
             )
         )
@@ -96,20 +96,20 @@ def serialize_aws_json_1_0(value: CreateBenefitApplicationInput) -> dict:
         import capo_partnercentral_benefits.types.file_input_details
 
         out["FileDetails"] = (
-            capo_partnercentral_benefits.types.file_input_details.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.file_input_details._serialize_aws_json_1_0(
                 value["file_details"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateBenefitApplicationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBenefitApplicationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "partner_contacts" in value:
         import capo_partnercentral_benefits.types.contacts
 
         out["partner_contacts"] = (
-            capo_partnercentral_benefits.types.contacts.redact_sensitive(
+            capo_partnercentral_benefits.types.contacts._redact_sensitive(
                 value["partner_contacts"]
             )
         )

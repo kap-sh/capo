@@ -17,6 +17,6 @@ class ListProtectedResourcesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProtectedResourcesInput) -> dict:
+def _serialize_json(value: ListProtectedResourcesInput) -> dict:
     out: dict = {}
     return out

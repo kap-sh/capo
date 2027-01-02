@@ -35,30 +35,30 @@ class PutInventoryConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutInventoryConfigurationInput) -> dict:
+def _serialize_aws_json_1_1(value: PutInventoryConfigurationInput) -> dict:
     out: dict = {}
     import capo_acm.types.regional_scope
 
-    out["RegionalScope"] = capo_acm.types.regional_scope.serialize_aws_json_1_1(
+    out["RegionalScope"] = capo_acm.types.regional_scope._serialize_aws_json_1_1(
         value["regional_scope"]
     )
     import capo_acm.types.account_scope
 
-    out["AccountScope"] = capo_acm.types.account_scope.serialize_aws_json_1_1(
+    out["AccountScope"] = capo_acm.types.account_scope._serialize_aws_json_1_1(
         value["account_scope"]
     )
     if "data_retention_days" in value:
         out["DataRetentionDays"] = value["data_retention_days"]
     import capo_acm.types.inventory_status
 
-    out["Status"] = capo_acm.types.inventory_status.serialize_aws_json_1_1(
+    out["Status"] = capo_acm.types.inventory_status._serialize_aws_json_1_1(
         value["status"]
     )
     if "lifecycle_management" in value:
         import capo_acm.types.lifecycle_management
 
         out["LifecycleManagement"] = (
-            capo_acm.types.lifecycle_management.serialize_aws_json_1_1(
+            capo_acm.types.lifecycle_management._serialize_aws_json_1_1(
                 value["lifecycle_management"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_aws_json_1_1(value: PutInventoryConfigurationInput) -> dict:
         import capo_acm.types.inventory_expiry_notification
 
         out["ExpiryNotification"] = (
-            capo_acm.types.inventory_expiry_notification.serialize_aws_json_1_1(
+            capo_acm.types.inventory_expiry_notification._serialize_aws_json_1_1(
                 value["expiry_notification"]
             )
         )
     if "inventory_tier" in value:
         import capo_acm.types.inventory_tier
 
-        out["InventoryTier"] = capo_acm.types.inventory_tier.serialize_aws_json_1_1(
+        out["InventoryTier"] = capo_acm.types.inventory_tier._serialize_aws_json_1_1(
             value["inventory_tier"]
         )
     return out

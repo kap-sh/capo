@@ -26,7 +26,7 @@ class ListReviewPolicyResultsForHITResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListReviewPolicyResultsForHITResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListReviewPolicyResultsForHITResponse:
     out: ListReviewPolicyResultsForHITResponse = {}  # type: ignore[typeddict-item]
     if data.get("HITId") is not None:
         out["hit_id"] = data["HITId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListReviewPolicyResultsForHITRespons
         import capo_mturk.types.review_policy
 
         out["assignment_review_policy"] = (
-            capo_mturk.types.review_policy.deserialize_aws_json_1_1(
+            capo_mturk.types.review_policy._deserialize_aws_json_1_1(
                 data["AssignmentReviewPolicy"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListReviewPolicyResultsForHITRespons
         import capo_mturk.types.review_policy
 
         out["hit_review_policy"] = (
-            capo_mturk.types.review_policy.deserialize_aws_json_1_1(
+            capo_mturk.types.review_policy._deserialize_aws_json_1_1(
                 data["HITReviewPolicy"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListReviewPolicyResultsForHITRespons
         import capo_mturk.types.review_report
 
         out["assignment_review_report"] = (
-            capo_mturk.types.review_report.deserialize_aws_json_1_1(
+            capo_mturk.types.review_report._deserialize_aws_json_1_1(
                 data["AssignmentReviewReport"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListReviewPolicyResultsForHITRespons
         import capo_mturk.types.review_report
 
         out["hit_review_report"] = (
-            capo_mturk.types.review_report.deserialize_aws_json_1_1(
+            capo_mturk.types.review_report._deserialize_aws_json_1_1(
                 data["HITReviewReport"]
             )
         )

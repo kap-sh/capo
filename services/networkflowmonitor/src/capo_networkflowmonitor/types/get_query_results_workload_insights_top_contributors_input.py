@@ -20,6 +20,6 @@ class GetQueryResultsWorkloadInsightsTopContributorsInput(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryResultsWorkloadInsightsTopContributorsInput) -> dict:
+def _serialize_json(value: GetQueryResultsWorkloadInsightsTopContributorsInput) -> dict:
     out: dict = {}
     return out

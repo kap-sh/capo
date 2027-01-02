@@ -38,7 +38,7 @@ class CreateRelationalDatabaseFromSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRelationalDatabaseFromSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRelationalDatabaseFromSnapshotRequest) -> dict:
     out: dict = {}
     out["relationalDatabaseName"] = value["relational_database_name"]
     if "availability_zone" in value:
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: CreateRelationalDatabaseFromSnapshotRequest) -
     if "restore_time" in value:
         import capo_lightsail.types.iso_date
 
-        out["restoreTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
+        out["restoreTime"] = capo_lightsail.types.iso_date._serialize_aws_json_1_1(
             value["restore_time"]
         )
     if "use_latest_restorable_time" in value:
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: CreateRelationalDatabaseFromSnapshotRequest) -
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

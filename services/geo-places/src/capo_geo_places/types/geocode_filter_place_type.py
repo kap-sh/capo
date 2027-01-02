@@ -17,5 +17,5 @@ GeocodeFilterPlaceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeocodeFilterPlaceType) -> str:
+def _serialize_json(value: GeocodeFilterPlaceType) -> str:
     return value

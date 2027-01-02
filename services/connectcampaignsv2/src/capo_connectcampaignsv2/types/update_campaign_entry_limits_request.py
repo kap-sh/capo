@@ -17,12 +17,12 @@ class UpdateCampaignEntryLimitsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCampaignEntryLimitsRequest) -> dict:
+def _serialize_json(value: UpdateCampaignEntryLimitsRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.entry_limits_config
 
     out["entryLimitsConfig"] = (
-        capo_connectcampaignsv2.types.entry_limits_config.serialize_json(
+        capo_connectcampaignsv2.types.entry_limits_config._serialize_json(
             value["entry_limits_config"]
         )
     )

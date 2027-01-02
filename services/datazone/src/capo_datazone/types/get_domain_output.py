@@ -59,7 +59,7 @@ class GetDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDomainOutput:
+def _deserialize_json(data: dict) -> GetDomainOutput:
     out: GetDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> GetDomainOutput:
     if data.get("singleSignOn") is not None:
         import capo_datazone.types.single_sign_on
 
-        out["single_sign_on"] = capo_datazone.types.single_sign_on.deserialize_json(
+        out["single_sign_on"] = capo_datazone.types.single_sign_on._deserialize_json(
             data["singleSignOn"]
         )
     if data.get("domainExecutionRole") is not None:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetDomainOutput:
     if data.get("status") is not None:
         import capo_datazone.types.domain_status
 
-        out["status"] = capo_datazone.types.domain_status.deserialize_json(
+        out["status"] = capo_datazone.types.domain_status._deserialize_json(
             data["status"]
         )
     else:
@@ -102,23 +102,23 @@ def deserialize_json(data: dict) -> GetDomainOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["last_updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["last_updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("tags") is not None:
         import capo_datazone.types.tags
 
-        out["tags"] = capo_datazone.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_datazone.types.tags._deserialize_json(data["tags"])
     if data.get("domainVersion") is not None:
         import capo_datazone.types.domain_version
 
-        out["domain_version"] = capo_datazone.types.domain_version.deserialize_json(
+        out["domain_version"] = capo_datazone.types.domain_version._deserialize_json(
             data["domainVersion"]
         )
     if data.get("serviceRole") is not None:
@@ -127,14 +127,14 @@ def deserialize_json(data: dict) -> GetDomainOutput:
         import capo_datazone.types.failure_reasons_list
 
         out["failure_reasons"] = (
-            capo_datazone.types.failure_reasons_list.deserialize_json(
+            capo_datazone.types.failure_reasons_list._deserialize_json(
                 data["failureReasons"]
             )
         )
     if data.get("deleteProgress") is not None:
         import capo_datazone.types.delete_progress
 
-        out["delete_progress"] = capo_datazone.types.delete_progress.deserialize_json(
+        out["delete_progress"] = capo_datazone.types.delete_progress._deserialize_json(
             data["deleteProgress"]
         )
     return out

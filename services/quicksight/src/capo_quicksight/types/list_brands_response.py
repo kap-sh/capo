@@ -17,14 +17,14 @@ class ListBrandsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBrandsResponse:
+def _deserialize_json(data: dict) -> ListBrandsResponse:
     out: ListBrandsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Brands") is not None:
         import capo_quicksight.types.brand_summary_list
 
-        out["brands"] = capo_quicksight.types.brand_summary_list.deserialize_json(
+        out["brands"] = capo_quicksight.types.brand_summary_list._deserialize_json(
             data["Brands"]
         )
     return out

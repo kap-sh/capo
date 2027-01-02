@@ -11,7 +11,7 @@ DataCollectionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataCollectionsList:
+def _deserialize_json(data: list) -> DataCollectionsList:
     import capo_sagemaker_geospatial.types.raster_data_collection_metadata
 
     out: DataCollectionsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DataCollectionsList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_geospatial.types.raster_data_collection_metadata.deserialize_json(
+            capo_sagemaker_geospatial.types.raster_data_collection_metadata._deserialize_json(
                 item
             )
         )

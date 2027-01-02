@@ -9,12 +9,12 @@ OSReleaseList: TypeAlias = list["capo_emr.types.os_release.OSRelease"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OSReleaseList:
+def _deserialize_aws_json_1_1(data: list) -> OSReleaseList:
     import capo_emr.types.os_release
 
     out: OSReleaseList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr.types.os_release.deserialize_aws_json_1_1(item))
+        out.append(capo_emr.types.os_release._deserialize_aws_json_1_1(item))
     return out

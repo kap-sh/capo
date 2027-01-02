@@ -14,7 +14,7 @@ class GetSystemInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSystemInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSystemInstanceRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     return out

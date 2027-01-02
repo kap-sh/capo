@@ -23,27 +23,27 @@ class DocumentAttributeTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAttributeTarget) -> dict:
+def _serialize_json(value: DocumentAttributeTarget) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     if "value" in value:
         import capo_qbusiness.types.document_attribute_value
 
-        out["value"] = capo_qbusiness.types.document_attribute_value.serialize_json(
+        out["value"] = capo_qbusiness.types.document_attribute_value._serialize_json(
             value["value"]
         )
     if "attribute_value_operator" in value:
         import capo_qbusiness.types.attribute_value_operator
 
         out["attributeValueOperator"] = (
-            capo_qbusiness.types.attribute_value_operator.serialize_json(
+            capo_qbusiness.types.attribute_value_operator._serialize_json(
                 value["attribute_value_operator"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentAttributeTarget:
+def _deserialize_json(data: dict) -> DocumentAttributeTarget:
     out: DocumentAttributeTarget = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -52,14 +52,14 @@ def deserialize_json(data: dict) -> DocumentAttributeTarget:
     if data.get("value") is not None:
         import capo_qbusiness.types.document_attribute_value
 
-        out["value"] = capo_qbusiness.types.document_attribute_value.deserialize_json(
+        out["value"] = capo_qbusiness.types.document_attribute_value._deserialize_json(
             data["value"]
         )
     if data.get("attributeValueOperator") is not None:
         import capo_qbusiness.types.attribute_value_operator
 
         out["attribute_value_operator"] = (
-            capo_qbusiness.types.attribute_value_operator.deserialize_json(
+            capo_qbusiness.types.attribute_value_operator._deserialize_json(
                 data["attributeValueOperator"]
             )
         )

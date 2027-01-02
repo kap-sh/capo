@@ -19,7 +19,7 @@ class DeleteGatewayRateLimitResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteGatewayRateLimitResponse:
+def _deserialize_json(data: dict) -> DeleteGatewayRateLimitResponse:
     out: DeleteGatewayRateLimitResponse = {}  # type: ignore[typeddict-item]
     if data.get("rateLimitId") is not None:
         out["rate_limit_id"] = data["rateLimitId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> DeleteGatewayRateLimitResponse:
         import capo_bedrock_agentcore_control.types.gateway_rate_limit_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.gateway_rate_limit_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_rate_limit_status._deserialize_json(
                 data["status"]
             )
         )

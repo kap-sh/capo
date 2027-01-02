@@ -20,7 +20,7 @@ class ListAppAssessmentResourceDriftsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppAssessmentResourceDriftsRequest) -> dict:
+def _serialize_json(value: ListAppAssessmentResourceDriftsRequest) -> dict:
     out: dict = {}
     out["assessmentArn"] = value["assessment_arn"]
     if "next_token" in value:

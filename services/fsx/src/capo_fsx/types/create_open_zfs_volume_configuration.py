@@ -52,7 +52,7 @@ class CreateOpenZFSVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateOpenZFSVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateOpenZFSVolumeConfiguration) -> dict:
     out: dict = {}
     if "parent_volume_id" in value:
         out["ParentVolumeId"] = value["parent_volume_id"]
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: CreateOpenZFSVolumeConfiguration) -> dict:
         import capo_fsx.types.open_zfs_data_compression_type
 
         out["DataCompressionType"] = (
-            capo_fsx.types.open_zfs_data_compression_type.serialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_data_compression_type._serialize_aws_json_1_1(
                 value["data_compression_type"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: CreateOpenZFSVolumeConfiguration) -> dict:
         import capo_fsx.types.create_open_zfs_origin_snapshot_configuration
 
         out["OriginSnapshot"] = (
-            capo_fsx.types.create_open_zfs_origin_snapshot_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_open_zfs_origin_snapshot_configuration._serialize_aws_json_1_1(
                 value["origin_snapshot"]
             )
         )
@@ -87,14 +87,14 @@ def serialize_aws_json_1_1(value: CreateOpenZFSVolumeConfiguration) -> dict:
     if "nfs_exports" in value:
         import capo_fsx.types.open_zfs_nfs_exports
 
-        out["NfsExports"] = capo_fsx.types.open_zfs_nfs_exports.serialize_aws_json_1_1(
+        out["NfsExports"] = capo_fsx.types.open_zfs_nfs_exports._serialize_aws_json_1_1(
             value["nfs_exports"]
         )
     if "user_and_group_quotas" in value:
         import capo_fsx.types.open_zfs_user_and_group_quotas
 
         out["UserAndGroupQuotas"] = (
-            capo_fsx.types.open_zfs_user_and_group_quotas.serialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_user_and_group_quotas._serialize_aws_json_1_1(
                 value["user_and_group_quotas"]
             )
         )

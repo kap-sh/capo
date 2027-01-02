@@ -15,13 +15,13 @@ class UpdateVoiceChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateVoiceChannelResponse:
+def _deserialize_json(data: dict) -> UpdateVoiceChannelResponse:
     out: UpdateVoiceChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("VoiceChannelResponse") is not None:
         import capo_pinpoint.types.voice_channel_response
 
         out["voice_channel_response"] = (
-            capo_pinpoint.types.voice_channel_response.deserialize_json(
+            capo_pinpoint.types.voice_channel_response._deserialize_json(
                 data["VoiceChannelResponse"]
             )
         )

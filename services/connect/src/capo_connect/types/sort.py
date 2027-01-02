@@ -17,14 +17,14 @@ class Sort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Sort) -> dict:
+def _serialize_json(value: Sort) -> dict:
     out: dict = {}
     import capo_connect.types.sortable_field_name
 
-    out["FieldName"] = capo_connect.types.sortable_field_name.serialize_json(
+    out["FieldName"] = capo_connect.types.sortable_field_name._serialize_json(
         value["field_name"]
     )
     import capo_connect.types.sort_order
 
-    out["Order"] = capo_connect.types.sort_order.serialize_json(value["order"])
+    out["Order"] = capo_connect.types.sort_order._serialize_json(value["order"])
     return out

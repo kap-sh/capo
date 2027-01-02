@@ -17,14 +17,14 @@ class SubSlotTypeComposition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubSlotTypeComposition) -> dict:
+def _serialize_json(value: SubSlotTypeComposition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["slotTypeId"] = value["slot_type_id"]
     return out
 
 
-def deserialize_json(data: dict) -> SubSlotTypeComposition:
+def _deserialize_json(data: dict) -> SubSlotTypeComposition:
     out: SubSlotTypeComposition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

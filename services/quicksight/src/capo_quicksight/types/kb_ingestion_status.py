@@ -15,5 +15,5 @@ KbIngestionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> KbIngestionStatus:
+def _deserialize_json(data: str) -> KbIngestionStatus:
     return cast(KbIngestionStatus, data)

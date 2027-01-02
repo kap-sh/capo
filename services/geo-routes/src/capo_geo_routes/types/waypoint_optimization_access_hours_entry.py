@@ -17,18 +17,18 @@ class WaypointOptimizationAccessHoursEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationAccessHoursEntry) -> dict:
+def _serialize_json(value: WaypointOptimizationAccessHoursEntry) -> dict:
     out: dict = {}
     import capo_geo_routes.types.day_of_week
 
-    out["DayOfWeek"] = capo_geo_routes.types.day_of_week.serialize_json(
+    out["DayOfWeek"] = capo_geo_routes.types.day_of_week._serialize_json(
         value["day_of_week"]
     )
     out["TimeOfDay"] = value["time_of_day"]
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationAccessHoursEntry) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationAccessHoursEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "day_of_week" in value:
         out["day_of_week"] = "*** Sensitive Data Redacted ***"

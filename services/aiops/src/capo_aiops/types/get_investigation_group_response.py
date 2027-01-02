@@ -60,7 +60,7 @@ class GetInvestigationGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInvestigationGroupResponse:
+def _deserialize_json(data: dict) -> GetInvestigationGroupResponse:
     out: GetInvestigationGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("createdBy") is not None:
         out["created_by"] = data["createdBy"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GetInvestigationGroupResponse:
         import capo_aiops.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_aiops.types.encryption_configuration.deserialize_json(
+            capo_aiops.types.encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> GetInvestigationGroupResponse:
         import capo_aiops.types.chatbot_notification_channel
 
         out["chatbot_notification_channel"] = (
-            capo_aiops.types.chatbot_notification_channel.deserialize_json(
+            capo_aiops.types.chatbot_notification_channel._deserialize_json(
                 data["chatbotNotificationChannel"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> GetInvestigationGroupResponse:
         import capo_aiops.types.tag_key_boundaries
 
         out["tag_key_boundaries"] = (
-            capo_aiops.types.tag_key_boundaries.deserialize_json(
+            capo_aiops.types.tag_key_boundaries._deserialize_json(
                 data["tagKeyBoundaries"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> GetInvestigationGroupResponse:
         import capo_aiops.types.cross_account_configurations
 
         out["cross_account_configurations"] = (
-            capo_aiops.types.cross_account_configurations.deserialize_json(
+            capo_aiops.types.cross_account_configurations._deserialize_json(
                 data["crossAccountConfigurations"]
             )
         )

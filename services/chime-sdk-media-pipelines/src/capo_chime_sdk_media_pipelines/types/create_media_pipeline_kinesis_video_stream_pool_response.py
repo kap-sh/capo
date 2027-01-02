@@ -16,20 +16,20 @@ class CreateMediaPipelineKinesisVideoStreamPoolResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMediaPipelineKinesisVideoStreamPoolResponse:
+def _deserialize_json(data: dict) -> CreateMediaPipelineKinesisVideoStreamPoolResponse:
     out: CreateMediaPipelineKinesisVideoStreamPoolResponse = {}  # type: ignore[typeddict-item]
     if data.get("KinesisVideoStreamPoolConfiguration") is not None:
         import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_configuration
 
         out["kinesis_video_stream_pool_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_configuration._deserialize_json(
                 data["KinesisVideoStreamPoolConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateMediaPipelineKinesisVideoStreamPoolResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -37,7 +37,7 @@ def redact_sensitive(
         import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_configuration
 
         out["kinesis_video_stream_pool_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.kinesis_video_stream_pool_configuration._redact_sensitive(
                 value["kinesis_video_stream_pool_configuration"]
             )
         )

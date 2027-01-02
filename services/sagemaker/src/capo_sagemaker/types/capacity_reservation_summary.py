@@ -56,7 +56,7 @@ class CapacityReservationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CapacityReservationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> CapacityReservationSummary:
     out: CapacityReservationSummary = {}  # type: ignore[typeddict-item]
     if data.get("SMCapacityReservationArn") is not None:
         out["sm_capacity_reservation_arn"] = data["SMCapacityReservationArn"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityReservationSummary:
         import capo_sagemaker.types.capacity_reservation_status
 
         out["status"] = (
-            capo_sagemaker.types.capacity_reservation_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -83,19 +83,19 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityReservationSummary:
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out

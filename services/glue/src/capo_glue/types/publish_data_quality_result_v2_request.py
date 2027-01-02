@@ -78,12 +78,12 @@ class PublishDataQualityResultV2Request(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PublishDataQualityResultV2Request) -> dict:
+def _serialize_aws_json_1_1(value: PublishDataQualityResultV2Request) -> dict:
     out: dict = {}
     import capo_glue.types.publish_data_quality_result_dimensions
 
     out["Dimensions"] = (
-        capo_glue.types.publish_data_quality_result_dimensions.serialize_aws_json_1_1(
+        capo_glue.types.publish_data_quality_result_dimensions._serialize_aws_json_1_1(
             value["dimensions"]
         )
     )
@@ -91,20 +91,20 @@ def serialize_aws_json_1_1(value: PublishDataQualityResultV2Request) -> dict:
         import capo_glue.types.publish_data_quality_result_tags
 
         out["Tags"] = (
-            capo_glue.types.publish_data_quality_result_tags.serialize_aws_json_1_1(
+            capo_glue.types.publish_data_quality_result_tags._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
     if "execution_started_on" in value:
         import capo_glue.types.timestamp
 
-        out["ExecutionStartedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["ExecutionStartedOn"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["execution_started_on"]
         )
     if "execution_completed_on" in value:
         import capo_glue.types.timestamp
 
-        out["ExecutionCompletedOn"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["ExecutionCompletedOn"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["execution_completed_on"]
         )
     out["Score"] = (
@@ -119,7 +119,7 @@ def serialize_aws_json_1_1(value: PublishDataQualityResultV2Request) -> dict:
     import capo_glue.types.data_quality_rule_results
 
     out["RuleResults"] = (
-        capo_glue.types.data_quality_rule_results.serialize_aws_json_1_1(
+        capo_glue.types.data_quality_rule_results._serialize_aws_json_1_1(
             value["rule_results"]
         )
     )
@@ -127,7 +127,7 @@ def serialize_aws_json_1_1(value: PublishDataQualityResultV2Request) -> dict:
         import capo_glue.types.data_quality_analyzer_results
 
         out["AnalyzerResults"] = (
-            capo_glue.types.data_quality_analyzer_results.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_analyzer_results._serialize_aws_json_1_1(
                 value["analyzer_results"]
             )
         )
@@ -135,7 +135,7 @@ def serialize_aws_json_1_1(value: PublishDataQualityResultV2Request) -> dict:
         import capo_glue.types.data_quality_observations
 
         out["Observations"] = (
-            capo_glue.types.data_quality_observations.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_observations._serialize_aws_json_1_1(
                 value["observations"]
             )
         )
@@ -143,7 +143,7 @@ def serialize_aws_json_1_1(value: PublishDataQualityResultV2Request) -> dict:
         import capo_glue.types.data_quality_aggregated_metrics
 
         out["AggregatedMetrics"] = (
-            capo_glue.types.data_quality_aggregated_metrics.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_aggregated_metrics._serialize_aws_json_1_1(
                 value["aggregated_metrics"]
             )
         )
@@ -151,7 +151,7 @@ def serialize_aws_json_1_1(value: PublishDataQualityResultV2Request) -> dict:
         import capo_glue.types.statistic_summary_list
 
         out["Statistics"] = (
-            capo_glue.types.statistic_summary_list.serialize_aws_json_1_1(
+            capo_glue.types.statistic_summary_list._serialize_aws_json_1_1(
                 value["statistics"]
             )
         )
@@ -159,7 +159,7 @@ def serialize_aws_json_1_1(value: PublishDataQualityResultV2Request) -> dict:
         import capo_glue.types.data_quality_configuration_v2
 
         out["RunConfiguration"] = (
-            capo_glue.types.data_quality_configuration_v2.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_configuration_v2._serialize_aws_json_1_1(
                 value["run_configuration"]
             )
         )
@@ -170,7 +170,7 @@ def serialize_aws_json_1_1(value: PublishDataQualityResultV2Request) -> dict:
         import capo_glue.types.publish_data_quality_result_descriptors
 
         out["Descriptors"] = (
-            capo_glue.types.publish_data_quality_result_descriptors.serialize_aws_json_1_1(
+            capo_glue.types.publish_data_quality_result_descriptors._serialize_aws_json_1_1(
                 value["descriptors"]
             )
         )
@@ -184,20 +184,20 @@ def serialize_aws_json_1_1(value: PublishDataQualityResultV2Request) -> dict:
         import capo_glue.types.data_quality_telemetry
 
         out["Telemetry"] = (
-            capo_glue.types.data_quality_telemetry.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_telemetry._serialize_aws_json_1_1(
                 value["telemetry"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PublishDataQualityResultV2Request) -> dict[str, Any]:
+def _redact_sensitive(value: PublishDataQualityResultV2Request) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rule_results" in value:
         import capo_glue.types.data_quality_rule_results
 
         out["rule_results"] = (
-            capo_glue.types.data_quality_rule_results.redact_sensitive(
+            capo_glue.types.data_quality_rule_results._redact_sensitive(
                 value["rule_results"]
             )
         )
@@ -205,7 +205,7 @@ def redact_sensitive(value: PublishDataQualityResultV2Request) -> dict[str, Any]
         import capo_glue.types.data_quality_analyzer_results
 
         out["analyzer_results"] = (
-            capo_glue.types.data_quality_analyzer_results.redact_sensitive(
+            capo_glue.types.data_quality_analyzer_results._redact_sensitive(
                 value["analyzer_results"]
             )
         )
@@ -213,14 +213,14 @@ def redact_sensitive(value: PublishDataQualityResultV2Request) -> dict[str, Any]
         import capo_glue.types.data_quality_observations
 
         out["observations"] = (
-            capo_glue.types.data_quality_observations.redact_sensitive(
+            capo_glue.types.data_quality_observations._redact_sensitive(
                 value["observations"]
             )
         )
     if "statistics" in value:
         import capo_glue.types.statistic_summary_list
 
-        out["statistics"] = capo_glue.types.statistic_summary_list.redact_sensitive(
+        out["statistics"] = capo_glue.types.statistic_summary_list._redact_sensitive(
             value["statistics"]
         )
     return out

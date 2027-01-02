@@ -16,25 +16,27 @@ class DescribeFraudsterRegistrationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeFraudsterRegistrationJobResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeFraudsterRegistrationJobResponse:
     out: DescribeFraudsterRegistrationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Job") is not None:
         import capo_voice_id.types.fraudster_registration_job
 
         out["job"] = (
-            capo_voice_id.types.fraudster_registration_job.deserialize_aws_json_1_0(
+            capo_voice_id.types.fraudster_registration_job._deserialize_aws_json_1_0(
                 data["Job"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeFraudsterRegistrationJobResponse) -> dict[str, Any]:
+def _redact_sensitive(
+    value: DescribeFraudsterRegistrationJobResponse,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job" in value:
         import capo_voice_id.types.fraudster_registration_job
 
-        out["job"] = capo_voice_id.types.fraudster_registration_job.redact_sensitive(
+        out["job"] = capo_voice_id.types.fraudster_registration_job._redact_sensitive(
             value["job"]
         )
     return out

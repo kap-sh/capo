@@ -53,7 +53,7 @@ class ProviderDeploymentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProviderDeploymentSummary:
+def _deserialize_json(data: dict) -> ProviderDeploymentSummary:
     out: ProviderDeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:
         out["deployment_id"] = data["DeploymentId"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ProviderDeploymentSummary:
         import capo_securityhub.types.deployment_status
 
         out["deployment_status"] = (
-            capo_securityhub.types.deployment_status.deserialize_json(
+            capo_securityhub.types.deployment_status._deserialize_json(
                 data["DeploymentStatus"]
             )
         )
@@ -79,26 +79,26 @@ def deserialize_json(data: dict) -> ProviderDeploymentSummary:
         import capo_securityhub.types.auto_deployment_mode
 
         out["auto_deployment_mode"] = (
-            capo_securityhub.types.auto_deployment_mode.deserialize_json(
+            capo_securityhub.types.auto_deployment_mode._deserialize_json(
                 data["AutoDeploymentMode"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["created_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["created_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("StartedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["started_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["started_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["StartedAt"]
         )
     return out

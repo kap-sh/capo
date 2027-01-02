@@ -107,11 +107,11 @@ class DataIntegrationFlowResource:
         ) -> dict[str, Any]:
             import capo_supplychain.types.create_data_integration_flow_request
 
-            return capo_supplychain.types.create_data_integration_flow_request.redact_sensitive(
+            return capo_supplychain.types.create_data_integration_flow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDataIntegrationFlow", redact_input=_redact_input),
         )
@@ -181,11 +181,11 @@ class DataIntegrationFlowResource:
         ) -> dict[str, Any]:
             import capo_supplychain.types.get_data_integration_flow_response
 
-            return capo_supplychain.types.get_data_integration_flow_response.redact_sensitive(
+            return capo_supplychain.types.get_data_integration_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDataIntegrationFlow", redact_output=_redact_output),
         )
@@ -265,7 +265,7 @@ class DataIntegrationFlowResource:
         ) -> dict[str, Any]:
             import capo_supplychain.types.update_data_integration_flow_request
 
-            return capo_supplychain.types.update_data_integration_flow_request.redact_sensitive(
+            return capo_supplychain.types.update_data_integration_flow_request._redact_sensitive(
                 input_
             )
 
@@ -274,11 +274,11 @@ class DataIntegrationFlowResource:
         ) -> dict[str, Any]:
             import capo_supplychain.types.update_data_integration_flow_response
 
-            return capo_supplychain.types.update_data_integration_flow_response.redact_sensitive(
+            return capo_supplychain.types.update_data_integration_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDataIntegrationFlow",
@@ -348,7 +348,7 @@ class DataIntegrationFlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataIntegrationFlow")
         )
         input_: capo_supplychain.types.delete_data_integration_flow_request.DeleteDataIntegrationFlowRequest = {
@@ -418,11 +418,11 @@ class DataIntegrationFlowResource:
         ) -> dict[str, Any]:
             import capo_supplychain.types.list_data_integration_flows_response
 
-            return capo_supplychain.types.list_data_integration_flows_response.redact_sensitive(
+            return capo_supplychain.types.list_data_integration_flows_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListDataIntegrationFlows", redact_output=_redact_output),
         )
@@ -507,11 +507,11 @@ class AsyncDataIntegrationFlowResource:
         ) -> dict[str, Any]:
             import capo_supplychain.types.create_data_integration_flow_request
 
-            return capo_supplychain.types.create_data_integration_flow_request.redact_sensitive(
+            return capo_supplychain.types.create_data_integration_flow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDataIntegrationFlow", redact_input=_redact_input),
         )
@@ -582,11 +582,11 @@ class AsyncDataIntegrationFlowResource:
         ) -> dict[str, Any]:
             import capo_supplychain.types.get_data_integration_flow_response
 
-            return capo_supplychain.types.get_data_integration_flow_response.redact_sensitive(
+            return capo_supplychain.types.get_data_integration_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDataIntegrationFlow", redact_output=_redact_output),
         )
@@ -667,7 +667,7 @@ class AsyncDataIntegrationFlowResource:
         ) -> dict[str, Any]:
             import capo_supplychain.types.update_data_integration_flow_request
 
-            return capo_supplychain.types.update_data_integration_flow_request.redact_sensitive(
+            return capo_supplychain.types.update_data_integration_flow_request._redact_sensitive(
                 input_
             )
 
@@ -676,11 +676,11 @@ class AsyncDataIntegrationFlowResource:
         ) -> dict[str, Any]:
             import capo_supplychain.types.update_data_integration_flow_response
 
-            return capo_supplychain.types.update_data_integration_flow_response.redact_sensitive(
+            return capo_supplychain.types.update_data_integration_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDataIntegrationFlow",
@@ -751,7 +751,7 @@ class AsyncDataIntegrationFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataIntegrationFlow")
         )
         input_: capo_supplychain.types.delete_data_integration_flow_request.DeleteDataIntegrationFlowRequest = {
@@ -822,11 +822,11 @@ class AsyncDataIntegrationFlowResource:
         ) -> dict[str, Any]:
             import capo_supplychain.types.list_data_integration_flows_response
 
-            return capo_supplychain.types.list_data_integration_flows_response.redact_sensitive(
+            return capo_supplychain.types.list_data_integration_flows_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListDataIntegrationFlows", redact_output=_redact_output),
         )

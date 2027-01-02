@@ -23,14 +23,14 @@ class ClientVpnTrustProvider(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClientVpnTrustProvider:
+def _deserialize_ec2_query(el: Element) -> ClientVpnTrustProvider:
     out: ClientVpnTrustProvider = {}  # type: ignore[typeddict-item]
     child_trust_provider_type = el.find("trustProviderType")
     if child_trust_provider_type is not None:
         import capo_ec2.types.client_vpn_device_trust_provider_type
 
         out["trust_provider_type"] = (
-            capo_ec2.types.client_vpn_device_trust_provider_type.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_device_trust_provider_type._deserialize_ec2_query(
                 child_trust_provider_type
             )
         )

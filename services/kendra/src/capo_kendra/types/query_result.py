@@ -38,7 +38,7 @@ class QueryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QueryResult:
+def _deserialize_aws_json_1_1(data: dict) -> QueryResult:
     out: QueryResult = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:
         out["query_id"] = data["QueryId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueryResult:
         import capo_kendra.types.query_result_item_list
 
         out["result_items"] = (
-            capo_kendra.types.query_result_item_list.deserialize_aws_json_1_1(
+            capo_kendra.types.query_result_item_list._deserialize_aws_json_1_1(
                 data["ResultItems"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueryResult:
         import capo_kendra.types.facet_result_list
 
         out["facet_results"] = (
-            capo_kendra.types.facet_result_list.deserialize_aws_json_1_1(
+            capo_kendra.types.facet_result_list._deserialize_aws_json_1_1(
                 data["FacetResults"]
             )
         )
@@ -63,14 +63,14 @@ def deserialize_aws_json_1_1(data: dict) -> QueryResult:
     if data.get("Warnings") is not None:
         import capo_kendra.types.warning_list
 
-        out["warnings"] = capo_kendra.types.warning_list.deserialize_aws_json_1_1(
+        out["warnings"] = capo_kendra.types.warning_list._deserialize_aws_json_1_1(
             data["Warnings"]
         )
     if data.get("SpellCorrectedQueries") is not None:
         import capo_kendra.types.spell_corrected_query_list
 
         out["spell_corrected_queries"] = (
-            capo_kendra.types.spell_corrected_query_list.deserialize_aws_json_1_1(
+            capo_kendra.types.spell_corrected_query_list._deserialize_aws_json_1_1(
                 data["SpellCorrectedQueries"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueryResult:
         import capo_kendra.types.featured_results_item_list
 
         out["featured_results_items"] = (
-            capo_kendra.types.featured_results_item_list.deserialize_aws_json_1_1(
+            capo_kendra.types.featured_results_item_list._deserialize_aws_json_1_1(
                 data["FeaturedResultsItems"]
             )
         )

@@ -17,26 +17,26 @@ class RestoreDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RestoreDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: RestoreDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "consent" in value:
         import capo_route_53_domains.types.consent
 
-        out["Consent"] = capo_route_53_domains.types.consent.serialize_aws_json_1_1(
+        out["Consent"] = capo_route_53_domains.types.consent._serialize_aws_json_1_1(
             value["consent"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RestoreDomainRequest) -> dict:
+def _serialize_cbor(value: RestoreDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "consent" in value:
         import capo_route_53_domains.types.consent
 
-        out["Consent"] = capo_route_53_domains.types.consent.serialize_cbor(
+        out["Consent"] = capo_route_53_domains.types.consent._serialize_cbor(
             value["consent"]
         )
     return out

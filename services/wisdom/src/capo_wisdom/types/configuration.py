@@ -19,7 +19,7 @@ Configuration: TypeAlias = ConfigurationConnectConfigurationMember | UnknownUnio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Configuration) -> dict:
+def _serialize_json(value: Configuration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Configuration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: Configuration) -> dict:
         import capo_wisdom.types.connect_configuration
 
         return {
-            "connectConfiguration": capo_wisdom.types.connect_configuration.serialize_json(
+            "connectConfiguration": capo_wisdom.types.connect_configuration._serialize_json(
                 value["connectConfiguration"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: Configuration) -> dict:
         raise SerializationError("Configuration: no variant present")
 
 
-def deserialize_json(data: dict) -> Configuration:
+def _deserialize_json(data: dict) -> Configuration:
     if data.get("connectConfiguration") is not None:
         import capo_wisdom.types.connect_configuration
 
         return {
-            "connectConfiguration": capo_wisdom.types.connect_configuration.deserialize_json(
+            "connectConfiguration": capo_wisdom.types.connect_configuration._deserialize_json(
                 data["connectConfiguration"]
             )
         }

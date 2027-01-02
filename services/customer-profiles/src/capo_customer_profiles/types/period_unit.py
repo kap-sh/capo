@@ -12,9 +12,9 @@ PeriodUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PeriodUnit) -> str:
+def _serialize_json(value: PeriodUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PeriodUnit:
+def _deserialize_json(data: str) -> PeriodUnit:
     return cast(PeriodUnit, data)

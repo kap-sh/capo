@@ -179,7 +179,7 @@ class CloudSearchClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CloudSearchClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -246,7 +246,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BuildSuggesters")
         )
         input_: capo_cloudsearch.types.build_suggesters_request.BuildSuggestersRequest = {
@@ -295,7 +295,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_cloudsearch.types.create_domain_request.CreateDomainRequest = {
@@ -343,7 +343,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DefineAnalysisScheme")
         )
         input_: capo_cloudsearch.types.define_analysis_scheme_request.DefineAnalysisSchemeRequest = {
@@ -392,7 +392,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DefineExpression")
         )
         input_: capo_cloudsearch.types.define_expression_request.DefineExpressionRequest = {
@@ -444,7 +444,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DefineIndexField")
         )
         input_: capo_cloudsearch.types.define_index_field_request.DefineIndexFieldRequest = {
@@ -493,7 +493,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DefineSuggester")
         )
         input_: capo_cloudsearch.types.define_suggester_request.DefineSuggesterRequest = {
@@ -544,7 +544,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnalysisScheme")
         )
         input_: capo_cloudsearch.types.delete_analysis_scheme_request.DeleteAnalysisSchemeRequest = {
@@ -591,7 +591,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_cloudsearch.types.delete_domain_request.DeleteDomainRequest = {
@@ -641,7 +641,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExpression")
         )
         input_: capo_cloudsearch.types.delete_expression_request.DeleteExpressionRequest = {
@@ -692,7 +692,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIndexField")
         )
         input_: capo_cloudsearch.types.delete_index_field_request.DeleteIndexFieldRequest = {
@@ -743,7 +743,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSuggester")
         )
         input_: capo_cloudsearch.types.delete_suggester_request.DeleteSuggesterRequest = {
@@ -797,7 +797,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAnalysisSchemes")
         )
         input_: capo_cloudsearch.types.describe_analysis_schemes_request.DescribeAnalysisSchemesRequest = {
@@ -853,7 +853,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAvailabilityOptions")
         )
         input_: capo_cloudsearch.types.describe_availability_options_request.DescribeAvailabilityOptionsRequest = {
@@ -906,7 +906,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomainEndpointOptions")
         )
         input_: capo_cloudsearch.types.describe_domain_endpoint_options_request.DescribeDomainEndpointOptionsRequest = {
@@ -956,7 +956,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomains")
         )
         input_: capo_cloudsearch.types.describe_domains_request.DescribeDomainsRequest = {}
@@ -1009,7 +1009,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExpressions")
         )
         input_: capo_cloudsearch.types.describe_expressions_request.DescribeExpressionsRequest = {
@@ -1066,7 +1066,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIndexFields")
         )
         input_: capo_cloudsearch.types.describe_index_fields_request.DescribeIndexFieldsRequest = {
@@ -1114,7 +1114,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScalingParameters")
         )
         input_: capo_cloudsearch.types.describe_scaling_parameters_request.DescribeScalingParametersRequest = {
@@ -1163,7 +1163,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceAccessPolicies")
         )
         input_: capo_cloudsearch.types.describe_service_access_policies_request.DescribeServiceAccessPoliciesRequest = {
@@ -1220,7 +1220,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSuggesters")
         )
         input_: capo_cloudsearch.types.describe_suggesters_request.DescribeSuggestersRequest = {
@@ -1269,7 +1269,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("IndexDocuments")
         )
         input_: capo_cloudsearch.types.index_documents_request.IndexDocumentsRequest = {
@@ -1308,7 +1308,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainNames")
         )
 
@@ -1357,7 +1357,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAvailabilityOptions")
         )
         input_: capo_cloudsearch.types.update_availability_options_request.UpdateAvailabilityOptionsRequest = {
@@ -1411,7 +1411,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomainEndpointOptions")
         )
         input_: capo_cloudsearch.types.update_domain_endpoint_options_request.UpdateDomainEndpointOptionsRequest = {
@@ -1460,7 +1460,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScalingParameters")
         )
         input_: capo_cloudsearch.types.update_scaling_parameters_request.UpdateScalingParametersRequest = {
@@ -1512,7 +1512,7 @@ class CloudSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceAccessPolicies")
         )
         input_: capo_cloudsearch.types.update_service_access_policies_request.UpdateServiceAccessPoliciesRequest = {

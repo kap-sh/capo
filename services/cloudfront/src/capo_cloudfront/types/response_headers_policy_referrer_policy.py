@@ -19,19 +19,19 @@ class ResponseHeadersPolicyReferrerPolicy(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyReferrerPolicy, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Override").text = "true" if value["override"] else "false"
     import capo_cloudfront.types.referrer_policy_list
 
-    capo_cloudfront.types.referrer_policy_list.serialize_xml(
+    capo_cloudfront.types.referrer_policy_list._serialize_xml(
         value["referrer_policy"], el, "ReferrerPolicy"
     )
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicyReferrerPolicy:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicyReferrerPolicy:
     out: ResponseHeadersPolicyReferrerPolicy = {}  # type: ignore[typeddict-item]
     child_override = el.find("Override")
     if child_override is not None:
@@ -43,7 +43,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyReferrerPolicy:
         import capo_cloudfront.types.referrer_policy_list
 
         out["referrer_policy"] = (
-            capo_cloudfront.types.referrer_policy_list.deserialize_xml(
+            capo_cloudfront.types.referrer_policy_list._deserialize_xml(
                 child_referrer_policy
             )
         )

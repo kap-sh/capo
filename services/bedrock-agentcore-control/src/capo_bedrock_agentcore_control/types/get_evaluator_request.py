@@ -19,6 +19,6 @@ class GetEvaluatorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEvaluatorRequest) -> dict:
+def _serialize_json(value: GetEvaluatorRequest) -> dict:
     out: dict = {}
     return out

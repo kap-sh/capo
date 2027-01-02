@@ -23,7 +23,7 @@ class AgenticRetrieveTraceEvent(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticRetrieveTraceEvent:
+def _deserialize_cbor(data: dict) -> AgenticRetrieveTraceEvent:
     out: AgenticRetrieveTraceEvent = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -32,7 +32,7 @@ def deserialize_cbor(data: dict) -> AgenticRetrieveTraceEvent:
     if data.get("occurredAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["occurred_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["occurred_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["occurredAt"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_cbor(data: dict) -> AgenticRetrieveTraceEvent:
         import capo_context.types.agentic_retrieve_trace_event_attributes
 
         out["attributes"] = (
-            capo_context.types.agentic_retrieve_trace_event_attributes.deserialize_cbor(
+            capo_context.types.agentic_retrieve_trace_event_attributes._deserialize_cbor(
                 data["attributes"]
             )
         )
@@ -54,13 +54,13 @@ def deserialize_cbor(data: dict) -> AgenticRetrieveTraceEvent:
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveTraceEvent) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveTraceEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:
         import capo_context.types.agentic_retrieve_trace_event_attributes
 
         out["attributes"] = (
-            capo_context.types.agentic_retrieve_trace_event_attributes.redact_sensitive(
+            capo_context.types.agentic_retrieve_trace_event_attributes._redact_sensitive(
                 value["attributes"]
             )
         )

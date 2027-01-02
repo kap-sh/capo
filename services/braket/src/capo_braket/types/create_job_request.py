@@ -57,32 +57,32 @@ class CreateJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobRequest) -> dict:
+def _serialize_json(value: CreateJobRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     import capo_braket.types.algorithm_specification
 
     out["algorithmSpecification"] = (
-        capo_braket.types.algorithm_specification.serialize_json(
+        capo_braket.types.algorithm_specification._serialize_json(
             value["algorithm_specification"]
         )
     )
     if "input_data_config" in value:
         import capo_braket.types.input_config_list
 
-        out["inputDataConfig"] = capo_braket.types.input_config_list.serialize_json(
+        out["inputDataConfig"] = capo_braket.types.input_config_list._serialize_json(
             value["input_data_config"]
         )
     import capo_braket.types.job_output_data_config
 
-    out["outputDataConfig"] = capo_braket.types.job_output_data_config.serialize_json(
+    out["outputDataConfig"] = capo_braket.types.job_output_data_config._serialize_json(
         value["output_data_config"]
     )
     if "checkpoint_config" in value:
         import capo_braket.types.job_checkpoint_config
 
         out["checkpointConfig"] = (
-            capo_braket.types.job_checkpoint_config.serialize_json(
+            capo_braket.types.job_checkpoint_config._serialize_json(
                 value["checkpoint_config"]
             )
         )
@@ -92,34 +92,34 @@ def serialize_json(value: CreateJobRequest) -> dict:
         import capo_braket.types.job_stopping_condition
 
         out["stoppingCondition"] = (
-            capo_braket.types.job_stopping_condition.serialize_json(
+            capo_braket.types.job_stopping_condition._serialize_json(
                 value["stopping_condition"]
             )
         )
     import capo_braket.types.instance_config
 
-    out["instanceConfig"] = capo_braket.types.instance_config.serialize_json(
+    out["instanceConfig"] = capo_braket.types.instance_config._serialize_json(
         value["instance_config"]
     )
     if "hyper_parameters" in value:
         import capo_braket.types.hyper_parameters
 
-        out["hyperParameters"] = capo_braket.types.hyper_parameters.serialize_json(
+        out["hyperParameters"] = capo_braket.types.hyper_parameters._serialize_json(
             value["hyper_parameters"]
         )
     import capo_braket.types.device_config
 
-    out["deviceConfig"] = capo_braket.types.device_config.serialize_json(
+    out["deviceConfig"] = capo_braket.types.device_config._serialize_json(
         value["device_config"]
     )
     if "tags" in value:
         import capo_braket.types.tags_map
 
-        out["tags"] = capo_braket.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_braket.types.tags_map._serialize_json(value["tags"])
     if "associations" in value:
         import capo_braket.types.associations
 
-        out["associations"] = capo_braket.types.associations.serialize_json(
+        out["associations"] = capo_braket.types.associations._serialize_json(
             value["associations"]
         )
     return out

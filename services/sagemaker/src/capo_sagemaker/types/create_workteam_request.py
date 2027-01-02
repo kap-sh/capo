@@ -38,7 +38,7 @@ class CreateWorkteamRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkteamRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWorkteamRequest) -> dict:
     out: dict = {}
     if "workteam_name" in value:
         out["WorkteamName"] = value["workteam_name"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: CreateWorkteamRequest) -> dict:
         import capo_sagemaker.types.member_definitions
 
         out["MemberDefinitions"] = (
-            capo_sagemaker.types.member_definitions.serialize_aws_json_1_1(
+            capo_sagemaker.types.member_definitions._serialize_aws_json_1_1(
                 value["member_definitions"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: CreateWorkteamRequest) -> dict:
         import capo_sagemaker.types.notification_configuration
 
         out["NotificationConfiguration"] = (
-            capo_sagemaker.types.notification_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.notification_configuration._serialize_aws_json_1_1(
                 value["notification_configuration"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_aws_json_1_1(value: CreateWorkteamRequest) -> dict:
         import capo_sagemaker.types.worker_access_configuration
 
         out["WorkerAccessConfiguration"] = (
-            capo_sagemaker.types.worker_access_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.worker_access_configuration._serialize_aws_json_1_1(
                 value["worker_access_configuration"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

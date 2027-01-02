@@ -17,7 +17,7 @@ class TruckWeight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TruckWeight) -> dict:
+def _serialize_json(value: TruckWeight) -> dict:
     out: dict = {}
     if "total" in value:
         out["Total"] = (
@@ -34,7 +34,7 @@ def serialize_json(value: TruckWeight) -> dict:
     return out
 
 
-def redact_sensitive(value: TruckWeight) -> dict[str, Any]:
+def _redact_sensitive(value: TruckWeight) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "total" in value:
         out["total"] = "*** Sensitive Data Redacted ***"

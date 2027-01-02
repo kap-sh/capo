@@ -26,7 +26,7 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
+def _serialize_json(value: Resource) -> dict:
     out: dict = {}
     if "component_id" in value:
         out["componentId"] = value["component_id"]
@@ -34,7 +34,7 @@ def serialize_json(value: Resource) -> dict:
         import capo_route53_recovery_readiness.types.dns_target_resource
 
         out["dnsTargetResource"] = (
-            capo_route53_recovery_readiness.types.dns_target_resource.serialize_json(
+            capo_route53_recovery_readiness.types.dns_target_resource._serialize_json(
                 value["dns_target_resource"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_json(value: Resource) -> dict:
         import capo_route53_recovery_readiness.types.__list_of__string
 
         out["readinessScopes"] = (
-            capo_route53_recovery_readiness.types.__list_of__string.serialize_json(
+            capo_route53_recovery_readiness.types.__list_of__string._serialize_json(
                 value["readiness_scopes"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: Resource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("componentId") is not None:
         out["component_id"] = data["componentId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_route53_recovery_readiness.types.dns_target_resource
 
         out["dns_target_resource"] = (
-            capo_route53_recovery_readiness.types.dns_target_resource.deserialize_json(
+            capo_route53_recovery_readiness.types.dns_target_resource._deserialize_json(
                 data["dnsTargetResource"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_route53_recovery_readiness.types.__list_of__string
 
         out["readiness_scopes"] = (
-            capo_route53_recovery_readiness.types.__list_of__string.deserialize_json(
+            capo_route53_recovery_readiness.types.__list_of__string._deserialize_json(
                 data["readinessScopes"]
             )
         )

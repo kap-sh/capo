@@ -11,19 +11,19 @@ NetworkTypeList: TypeAlias = list["capo_elasticache.types.network_type.NetworkTy
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NetworkTypeList:
+def _deserialize_query(el: Element) -> NetworkTypeList:
     import capo_elasticache.types.network_type
 
     out: NetworkTypeList = []
     for child in el.findall("member"):
-        out.append(capo_elasticache.types.network_type.deserialize_query(child))
+        out.append(capo_elasticache.types.network_type._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> NetworkTypeList:
+def _deserialize_query_flat(parent: Element, tag: str) -> NetworkTypeList:
     import capo_elasticache.types.network_type
 
     out: NetworkTypeList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.network_type.deserialize_query(child))
+        out.append(capo_elasticache.types.network_type._deserialize_query(child))
     return out

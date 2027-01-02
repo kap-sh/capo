@@ -13,5 +13,5 @@ RequirementComplianceStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> RequirementComplianceStatus:
+def _deserialize_cbor(data: str) -> RequirementComplianceStatus:
     return cast(RequirementComplianceStatus, data)

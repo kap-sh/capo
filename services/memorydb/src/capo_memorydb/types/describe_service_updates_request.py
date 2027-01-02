@@ -27,7 +27,7 @@ class DescribeServiceUpdatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeServiceUpdatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeServiceUpdatesRequest) -> dict:
     out: dict = {}
     if "service_update_name" in value:
         out["ServiceUpdateName"] = value["service_update_name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DescribeServiceUpdatesRequest) -> dict:
         import capo_memorydb.types.cluster_name_list
 
         out["ClusterNames"] = (
-            capo_memorydb.types.cluster_name_list.serialize_aws_json_1_1(
+            capo_memorydb.types.cluster_name_list._serialize_aws_json_1_1(
                 value["cluster_names"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: DescribeServiceUpdatesRequest) -> dict:
         import capo_memorydb.types.service_update_status_list
 
         out["Status"] = (
-            capo_memorydb.types.service_update_status_list.serialize_aws_json_1_1(
+            capo_memorydb.types.service_update_status_list._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -55,20 +55,20 @@ def serialize_aws_json_1_1(value: DescribeServiceUpdatesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeServiceUpdatesRequest) -> dict:
+def _serialize_cbor(value: DescribeServiceUpdatesRequest) -> dict:
     out: dict = {}
     if "service_update_name" in value:
         out["ServiceUpdateName"] = value["service_update_name"]
     if "cluster_names" in value:
         import capo_memorydb.types.cluster_name_list
 
-        out["ClusterNames"] = capo_memorydb.types.cluster_name_list.serialize_cbor(
+        out["ClusterNames"] = capo_memorydb.types.cluster_name_list._serialize_cbor(
             value["cluster_names"]
         )
     if "status" in value:
         import capo_memorydb.types.service_update_status_list
 
-        out["Status"] = capo_memorydb.types.service_update_status_list.serialize_cbor(
+        out["Status"] = capo_memorydb.types.service_update_status_list._serialize_cbor(
             value["status"]
         )
     if "max_results" in value:

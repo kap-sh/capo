@@ -19,14 +19,14 @@ class SuppressionPeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SuppressionPeriod) -> dict:
+def _serialize_aws_json_1_1(value: SuppressionPeriod) -> dict:
     out: dict = {}
     out["value"] = value.get("value", 0)
     if "suppression_unit" in value:
         import capo_cloudwatch_logs.types.suppression_unit
 
         out["suppressionUnit"] = (
-            capo_cloudwatch_logs.types.suppression_unit.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.suppression_unit._serialize_aws_json_1_1(
                 value["suppression_unit"]
             )
         )

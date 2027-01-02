@@ -18,7 +18,7 @@ class LastError(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LastError:
+def _deserialize_ec2_query(el: Element) -> LastError:
     out: LastError = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:

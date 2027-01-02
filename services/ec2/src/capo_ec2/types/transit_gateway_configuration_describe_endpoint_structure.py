@@ -33,7 +33,7 @@ class TransitGatewayConfigurationDescribeEndpointStructure(TypedDict, closed=Tru
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> TransitGatewayConfigurationDescribeEndpointStructure:
     out: TransitGatewayConfigurationDescribeEndpointStructure = {}  # type: ignore[typeddict-item]
@@ -50,7 +50,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.client_vpn_availability_zone_set
 
         out["availability_zones"] = (
-            capo_ec2.types.client_vpn_availability_zone_set.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_availability_zone_set._deserialize_ec2_query(
                 child_availability_zones
             )
         )
@@ -59,7 +59,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.client_vpn_availability_zone_id_set
 
         out["availability_zone_ids"] = (
-            capo_ec2.types.client_vpn_availability_zone_id_set.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_availability_zone_id_set._deserialize_ec2_query(
                 child_availability_zone_ids
             )
         )

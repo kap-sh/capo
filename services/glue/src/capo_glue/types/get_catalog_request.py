@@ -14,7 +14,7 @@ class GetCatalogRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCatalogRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCatalogRequest) -> dict:
     out: dict = {}
     out["CatalogId"] = value["catalog_id"]
     return out

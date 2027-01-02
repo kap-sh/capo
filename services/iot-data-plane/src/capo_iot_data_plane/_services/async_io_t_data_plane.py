@@ -160,7 +160,7 @@ class AsyncIoTDataPlaneClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncIoTDataPlaneClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -238,7 +238,7 @@ class AsyncIoTDataPlaneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_iot_data_plane.types.delete_connection_request.DeleteConnectionRequest = {
@@ -299,7 +299,7 @@ class AsyncIoTDataPlaneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteThingShadow")
         )
         input_: capo_iot_data_plane.types.delete_thing_shadow_request.DeleteThingShadowRequest = {
@@ -355,7 +355,7 @@ class AsyncIoTDataPlaneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnection")
         )
         input_: capo_iot_data_plane.types.get_connection_request.GetConnectionRequest = {
@@ -409,7 +409,7 @@ class AsyncIoTDataPlaneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRetainedMessage")
         )
         input_: capo_iot_data_plane.types.get_retained_message_request.GetRetainedMessageRequest = {
@@ -466,7 +466,7 @@ class AsyncIoTDataPlaneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetThingShadow")
         )
         input_: capo_iot_data_plane.types.get_thing_shadow_request.GetThingShadowRequest = {
@@ -524,7 +524,7 @@ class AsyncIoTDataPlaneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNamedShadowsForThing")
         )
         input_: capo_iot_data_plane.types.list_named_shadows_for_thing_request.ListNamedShadowsForThingRequest = {
@@ -583,7 +583,7 @@ class AsyncIoTDataPlaneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRetainedMessages")
         )
         input_: capo_iot_data_plane.types.list_retained_messages_request.ListRetainedMessagesRequest = {}
@@ -665,7 +665,7 @@ class AsyncIoTDataPlaneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubscriptions")
         )
         input_: capo_iot_data_plane.types.list_subscriptions_request.ListSubscriptionsRequest = {
@@ -773,7 +773,7 @@ class AsyncIoTDataPlaneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Publish")
         )
         input_: capo_iot_data_plane.types.publish_request.PublishRequest = {
@@ -876,7 +876,7 @@ class AsyncIoTDataPlaneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendDirectMessage")
         )
         input_: capo_iot_data_plane.types.send_direct_message_request.SendDirectMessageRequest = {
@@ -953,7 +953,7 @@ class AsyncIoTDataPlaneClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateThingShadow")
         )
         input_: capo_iot_data_plane.types.update_thing_shadow_request.UpdateThingShadowRequest = {

@@ -23,7 +23,7 @@ class UpdateDataSourcePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataSourcePermissionsResponse:
+def _deserialize_json(data: dict) -> UpdateDataSourcePermissionsResponse:
     out: UpdateDataSourcePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceArn") is not None:
         out["data_source_arn"] = data["DataSourceArn"]

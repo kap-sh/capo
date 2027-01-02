@@ -11,5 +11,5 @@ ListTrialComponentKey256: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTrialComponentKey256) -> list:
+def _serialize_aws_json_1_1(value: ListTrialComponentKey256) -> list:
     return list(value)

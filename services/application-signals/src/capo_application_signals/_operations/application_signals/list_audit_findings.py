@@ -37,11 +37,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ThrottlingException":
-            raise capo_application_signals.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_application_signals.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_application_signals.errors.validation_exception.ValidationException.from_json(
+            raise capo_application_signals.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_application_signals.types.list_audit_findings_output.ListAuditFindingsOutput:
-    out: capo_application_signals.types.list_audit_findings_output.ListAuditFindingsOutput = capo_application_signals.types.list_audit_findings_output.deserialize_json(
+    out: capo_application_signals.types.list_audit_findings_output.ListAuditFindingsOutput = capo_application_signals.types.list_audit_findings_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -60,7 +60,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_application_signals.types.list_audit_findings_output.ListAuditFindingsOutput:
-    out: capo_application_signals.types.list_audit_findings_output.ListAuditFindingsOutput = capo_application_signals.types.list_audit_findings_output.deserialize_json(
+    out: capo_application_signals.types.list_audit_findings_output.ListAuditFindingsOutput = capo_application_signals.types.list_audit_findings_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -129,7 +129,9 @@ def build_request(
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_application_signals.types.list_audit_findings_input.serialize_json(input_),
+        capo_application_signals.types.list_audit_findings_input._serialize_json(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

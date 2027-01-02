@@ -25,7 +25,7 @@ class Output(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Output:
+def _deserialize_query(el: Element) -> Output:
     out: Output = {}  # type: ignore[typeddict-item]
     child_output_key = el.find("OutputKey")
     if child_output_key is not None:

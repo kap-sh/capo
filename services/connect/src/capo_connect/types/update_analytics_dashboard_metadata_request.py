@@ -37,7 +37,7 @@ class UpdateAnalyticsDashboardMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAnalyticsDashboardMetadataRequest) -> dict:
+def _serialize_json(value: UpdateAnalyticsDashboardMetadataRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateAnalyticsDashboardMetadataRequest) -> dict:
     if "status" in value:
         import capo_connect.types.analytics_dashboard_status
 
-        out["Status"] = capo_connect.types.analytics_dashboard_status.serialize_json(
+        out["Status"] = capo_connect.types.analytics_dashboard_status._serialize_json(
             value["status"]
         )
     if "owner_id" in value:

@@ -20,12 +20,12 @@ class ListDataLakeExceptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataLakeExceptionsRequest) -> dict:
+def _serialize_json(value: ListDataLakeExceptionsRequest) -> dict:
     out: dict = {}
     if "regions" in value:
         import capo_securitylake.types.region_list
 
-        out["regions"] = capo_securitylake.types.region_list.serialize_json(
+        out["regions"] = capo_securitylake.types.region_list._serialize_json(
             value["regions"]
         )
     if "max_results" in value:

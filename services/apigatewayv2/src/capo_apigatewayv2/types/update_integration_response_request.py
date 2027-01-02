@@ -41,13 +41,13 @@ class UpdateIntegrationResponseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIntegrationResponseRequest) -> dict:
+def _serialize_json(value: UpdateIntegrationResponseRequest) -> dict:
     out: dict = {}
     if "content_handling_strategy" in value:
         import capo_apigatewayv2.types.content_handling_strategy
 
         out["contentHandlingStrategy"] = (
-            capo_apigatewayv2.types.content_handling_strategy.serialize_json(
+            capo_apigatewayv2.types.content_handling_strategy._serialize_json(
                 value["content_handling_strategy"]
             )
         )
@@ -57,14 +57,14 @@ def serialize_json(value: UpdateIntegrationResponseRequest) -> dict:
         import capo_apigatewayv2.types.integration_parameters
 
         out["responseParameters"] = (
-            capo_apigatewayv2.types.integration_parameters.serialize_json(
+            capo_apigatewayv2.types.integration_parameters._serialize_json(
                 value["response_parameters"]
             )
         )
     if "response_templates" in value:
         import capo_apigatewayv2.types.template_map
 
-        out["responseTemplates"] = capo_apigatewayv2.types.template_map.serialize_json(
+        out["responseTemplates"] = capo_apigatewayv2.types.template_map._serialize_json(
             value["response_templates"]
         )
     if "template_selection_expression" in value:

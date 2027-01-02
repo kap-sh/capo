@@ -29,7 +29,7 @@ class FunctionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionDefinition) -> dict:
+def _serialize_json(value: FunctionDefinition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: FunctionDefinition) -> dict:
         import capo_bedrock_agent_runtime.types.parameter_map
 
         out["parameters"] = (
-            capo_bedrock_agent_runtime.types.parameter_map.serialize_json(
+            capo_bedrock_agent_runtime.types.parameter_map._serialize_json(
                 value["parameters"]
             )
         )
@@ -46,14 +46,14 @@ def serialize_json(value: FunctionDefinition) -> dict:
         import capo_bedrock_agent_runtime.types.require_confirmation
 
         out["requireConfirmation"] = (
-            capo_bedrock_agent_runtime.types.require_confirmation.serialize_json(
+            capo_bedrock_agent_runtime.types.require_confirmation._serialize_json(
                 value["require_confirmation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: FunctionDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: FunctionDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

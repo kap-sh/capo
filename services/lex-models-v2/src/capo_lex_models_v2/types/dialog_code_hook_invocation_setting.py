@@ -24,7 +24,7 @@ class DialogCodeHookInvocationSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DialogCodeHookInvocationSetting) -> dict:
+def _serialize_json(value: DialogCodeHookInvocationSetting) -> dict:
     out: dict = {}
     out["enableCodeHookInvocation"] = value["enable_code_hook_invocation"]
     out["active"] = value["active"]
@@ -33,14 +33,14 @@ def serialize_json(value: DialogCodeHookInvocationSetting) -> dict:
     import capo_lex_models_v2.types.post_dialog_code_hook_invocation_specification
 
     out["postCodeHookSpecification"] = (
-        capo_lex_models_v2.types.post_dialog_code_hook_invocation_specification.serialize_json(
+        capo_lex_models_v2.types.post_dialog_code_hook_invocation_specification._serialize_json(
             value["post_code_hook_specification"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DialogCodeHookInvocationSetting:
+def _deserialize_json(data: dict) -> DialogCodeHookInvocationSetting:
     out: DialogCodeHookInvocationSetting = {}  # type: ignore[typeddict-item]
     if data.get("enableCodeHookInvocation") is not None:
         out["enable_code_hook_invocation"] = data["enableCodeHookInvocation"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DialogCodeHookInvocationSetting:
         import capo_lex_models_v2.types.post_dialog_code_hook_invocation_specification
 
         out["post_code_hook_specification"] = (
-            capo_lex_models_v2.types.post_dialog_code_hook_invocation_specification.deserialize_json(
+            capo_lex_models_v2.types.post_dialog_code_hook_invocation_specification._deserialize_json(
                 data["postCodeHookSpecification"]
             )
         )

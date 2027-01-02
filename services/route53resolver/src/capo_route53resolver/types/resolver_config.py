@@ -24,7 +24,7 @@ class ResolverConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolverConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ResolverConfig:
     out: ResolverConfig = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverConfig:
         import capo_route53resolver.types.resolver_autodefined_reverse_status
 
         out["autodefined_reverse"] = (
-            capo_route53resolver.types.resolver_autodefined_reverse_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_autodefined_reverse_status._deserialize_aws_json_1_1(
                 data["AutodefinedReverse"]
             )
         )

@@ -19,13 +19,13 @@ class AddFlowVpcInterfacesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddFlowVpcInterfacesRequest) -> dict:
+def _serialize_json(value: AddFlowVpcInterfacesRequest) -> dict:
     out: dict = {}
     if "vpc_interfaces" in value:
         import capo_mediaconnect.types.__list_of_vpc_interface_request
 
         out["vpcInterfaces"] = (
-            capo_mediaconnect.types.__list_of_vpc_interface_request.serialize_json(
+            capo_mediaconnect.types.__list_of_vpc_interface_request._serialize_json(
                 value["vpc_interfaces"]
             )
         )

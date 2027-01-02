@@ -22,30 +22,30 @@ class GenerateMatchIdInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateMatchIdInput) -> dict:
+def _serialize_json(value: GenerateMatchIdInput) -> dict:
     out: dict = {}
     import capo_entityresolution.types.record_list
 
-    out["records"] = capo_entityresolution.types.record_list.serialize_json(
+    out["records"] = capo_entityresolution.types.record_list._serialize_json(
         value["records"]
     )
     if "processing_type" in value:
         import capo_entityresolution.types.processing_type
 
         out["processingType"] = (
-            capo_entityresolution.types.processing_type.serialize_json(
+            capo_entityresolution.types.processing_type._serialize_json(
                 value["processing_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GenerateMatchIdInput) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateMatchIdInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "records" in value:
         import capo_entityresolution.types.record_list
 
-        out["records"] = capo_entityresolution.types.record_list.redact_sensitive(
+        out["records"] = capo_entityresolution.types.record_list._redact_sensitive(
             value["records"]
         )
     return out

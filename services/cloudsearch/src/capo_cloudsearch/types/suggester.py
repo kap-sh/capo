@@ -20,21 +20,21 @@ class Suggester(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: Suggester, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}SuggesterName", str(value["suggester_name"])))
     import capo_cloudsearch.types.document_suggester_options
 
-    capo_cloudsearch.types.document_suggester_options.serialize_query(
+    capo_cloudsearch.types.document_suggester_options._serialize_query(
         value["document_suggester_options"],
         pairs,
         f"{key_prefix}DocumentSuggesterOptions",
     )
 
 
-def deserialize_query(el: Element) -> Suggester:
+def _deserialize_query(el: Element) -> Suggester:
     out: Suggester = {}  # type: ignore[typeddict-item]
     child_suggester_name = el.find("SuggesterName")
     if child_suggester_name is not None:
@@ -46,7 +46,7 @@ def deserialize_query(el: Element) -> Suggester:
         import capo_cloudsearch.types.document_suggester_options
 
         out["document_suggester_options"] = (
-            capo_cloudsearch.types.document_suggester_options.deserialize_query(
+            capo_cloudsearch.types.document_suggester_options._deserialize_query(
                 child_document_suggester_options
             )
         )

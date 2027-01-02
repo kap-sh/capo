@@ -11,7 +11,7 @@ JobRunAttempts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> JobRunAttempts:
+def _deserialize_json(data: list) -> JobRunAttempts:
     import capo_emr_serverless.types.job_run_attempt_summary
 
     out: JobRunAttempts = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> JobRunAttempts:
         if item is None:
             continue
         out.append(
-            capo_emr_serverless.types.job_run_attempt_summary.deserialize_json(item)
+            capo_emr_serverless.types.job_run_attempt_summary._deserialize_json(item)
         )
     return out

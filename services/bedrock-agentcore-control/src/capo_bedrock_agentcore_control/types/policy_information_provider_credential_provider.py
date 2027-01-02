@@ -31,7 +31,7 @@ PolicyInformationProviderCredentialProvider: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyInformationProviderCredentialProvider) -> dict:
+def _serialize_json(value: PolicyInformationProviderCredentialProvider) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PolicyInformationProviderCredentialProvider: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: PolicyInformationProviderCredentialProvider) -> dict:
         import capo_bedrock_agentcore_control.types.policy_information_provider_api_key_credential_provider
 
         return {
-            "apiKey": capo_bedrock_agentcore_control.types.policy_information_provider_api_key_credential_provider.serialize_json(
+            "apiKey": capo_bedrock_agentcore_control.types.policy_information_provider_api_key_credential_provider._serialize_json(
                 value["apiKey"]
             )
         }
@@ -48,7 +48,7 @@ def serialize_json(value: PolicyInformationProviderCredentialProvider) -> dict:
         import capo_bedrock_agentcore_control.types.policy_information_provider_iam_credentials
 
         return {
-            "iam": capo_bedrock_agentcore_control.types.policy_information_provider_iam_credentials.serialize_json(
+            "iam": capo_bedrock_agentcore_control.types.policy_information_provider_iam_credentials._serialize_json(
                 value["iam"]
             )
         }
@@ -58,12 +58,12 @@ def serialize_json(value: PolicyInformationProviderCredentialProvider) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> PolicyInformationProviderCredentialProvider:
+def _deserialize_json(data: dict) -> PolicyInformationProviderCredentialProvider:
     if data.get("apiKey") is not None:
         import capo_bedrock_agentcore_control.types.policy_information_provider_api_key_credential_provider
 
         return {
-            "apiKey": capo_bedrock_agentcore_control.types.policy_information_provider_api_key_credential_provider.deserialize_json(
+            "apiKey": capo_bedrock_agentcore_control.types.policy_information_provider_api_key_credential_provider._deserialize_json(
                 data["apiKey"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> PolicyInformationProviderCredentialProvider:
         import capo_bedrock_agentcore_control.types.policy_information_provider_iam_credentials
 
         return {
-            "iam": capo_bedrock_agentcore_control.types.policy_information_provider_iam_credentials.deserialize_json(
+            "iam": capo_bedrock_agentcore_control.types.policy_information_provider_iam_credentials._deserialize_json(
                 data["iam"]
             )
         }

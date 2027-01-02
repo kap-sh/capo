@@ -14,6 +14,6 @@ class DeleteServiceLevelObjectiveInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteServiceLevelObjectiveInput) -> dict:
+def _serialize_json(value: DeleteServiceLevelObjectiveInput) -> dict:
     out: dict = {}
     return out

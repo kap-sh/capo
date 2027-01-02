@@ -24,19 +24,19 @@ class PutSynchronizationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSynchronizationConfigurationRequest) -> dict:
+def _serialize_json(value: PutSynchronizationConfigurationRequest) -> dict:
     out: dict = {}
     if "latest_version_number" in value:
         out["latestVersionNumber"] = value["latest_version_number"]
     import capo_s3files.types.import_data_rule_list
 
-    out["importDataRules"] = capo_s3files.types.import_data_rule_list.serialize_json(
+    out["importDataRules"] = capo_s3files.types.import_data_rule_list._serialize_json(
         value["import_data_rules"]
     )
     import capo_s3files.types.expiration_data_rule_list
 
     out["expirationDataRules"] = (
-        capo_s3files.types.expiration_data_rule_list.serialize_json(
+        capo_s3files.types.expiration_data_rule_list._serialize_json(
             value["expiration_data_rules"]
         )
     )

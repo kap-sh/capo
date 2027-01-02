@@ -37,7 +37,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BatchDeleteRequestSizeExceeded":
-            raise capo_redshift.errors.batch_delete_request_size_exceeded_fault.BatchDeleteRequestSizeExceededFault.from_query(
+            raise capo_redshift.errors.batch_delete_request_size_exceeded_fault.BatchDeleteRequestSizeExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
 ) -> capo_redshift.types.batch_delete_cluster_snapshots_result.BatchDeleteClusterSnapshotsResult:
     root = fromstring(response.read())
     result = root.find("BatchDeleteClusterSnapshotsResult")
-    out: capo_redshift.types.batch_delete_cluster_snapshots_result.BatchDeleteClusterSnapshotsResult = capo_redshift.types.batch_delete_cluster_snapshots_result.deserialize_query(
+    out: capo_redshift.types.batch_delete_cluster_snapshots_result.BatchDeleteClusterSnapshotsResult = capo_redshift.types.batch_delete_cluster_snapshots_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -60,7 +60,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.batch_delete_cluster_snapshots_result.BatchDeleteClusterSnapshotsResult:
     root = fromstring(await response.aread())
     result = root.find("BatchDeleteClusterSnapshotsResult")
-    out: capo_redshift.types.batch_delete_cluster_snapshots_result.BatchDeleteClusterSnapshotsResult = capo_redshift.types.batch_delete_cluster_snapshots_result.deserialize_query(
+    out: capo_redshift.types.batch_delete_cluster_snapshots_result.BatchDeleteClusterSnapshotsResult = capo_redshift.types.batch_delete_cluster_snapshots_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -112,7 +112,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "BatchDeleteClusterSnapshots"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.batch_delete_cluster_snapshots_request.serialize_query(
+    capo_redshift.types.batch_delete_cluster_snapshots_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

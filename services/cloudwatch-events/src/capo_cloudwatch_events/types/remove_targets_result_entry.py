@@ -22,7 +22,7 @@ class RemoveTargetsResultEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RemoveTargetsResultEntry:
+def _deserialize_aws_json_1_1(data: dict) -> RemoveTargetsResultEntry:
     out: RemoveTargetsResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("TargetId") is not None:
         out["target_id"] = data["TargetId"]

@@ -48,7 +48,7 @@ class MachineImageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MachineImageDetails:
+def _deserialize_json(data: dict) -> MachineImageDetails:
     out: MachineImageDetails = {}  # type: ignore[typeddict-item]
     if data.get("machineImageId") is not None:
         out["machine_image_id"] = data["machineImageId"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> MachineImageDetails:
         import capo_inspector2.types.date_time_timestamp
 
         out["creation_date"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
                 data["creationDate"]
             )
         )

@@ -11,9 +11,9 @@ HudiTargetCompressionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HudiTargetCompressionType) -> str:
+def _serialize_aws_json_1_1(value: HudiTargetCompressionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> HudiTargetCompressionType:
+def _deserialize_aws_json_1_1(data: str) -> HudiTargetCompressionType:
     return cast(HudiTargetCompressionType, data)

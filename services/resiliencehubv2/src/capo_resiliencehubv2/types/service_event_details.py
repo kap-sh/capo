@@ -19,7 +19,7 @@ class ServiceEventDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceEventDetails:
+def _deserialize_json(data: dict) -> ServiceEventDetails:
     out: ServiceEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ServiceEventDetails:
         import capo_resiliencehubv2.types.service_event_metadata
 
         out["event_metadata"] = (
-            capo_resiliencehubv2.types.service_event_metadata.deserialize_json(
+            capo_resiliencehubv2.types.service_event_metadata._deserialize_json(
                 data["eventMetadata"]
             )
         )

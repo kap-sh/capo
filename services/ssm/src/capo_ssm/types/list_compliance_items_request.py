@@ -32,13 +32,13 @@ class ListComplianceItemsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListComplianceItemsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListComplianceItemsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_ssm.types.compliance_string_filter_list
 
         out["Filters"] = (
-            capo_ssm.types.compliance_string_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.compliance_string_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: ListComplianceItemsRequest) -> dict:
         import capo_ssm.types.compliance_resource_id_list
 
         out["ResourceIds"] = (
-            capo_ssm.types.compliance_resource_id_list.serialize_aws_json_1_1(
+            capo_ssm.types.compliance_resource_id_list._serialize_aws_json_1_1(
                 value["resource_ids"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: ListComplianceItemsRequest) -> dict:
         import capo_ssm.types.compliance_resource_type_list
 
         out["ResourceTypes"] = (
-            capo_ssm.types.compliance_resource_type_list.serialize_aws_json_1_1(
+            capo_ssm.types.compliance_resource_type_list._serialize_aws_json_1_1(
                 value["resource_types"]
             )
         )

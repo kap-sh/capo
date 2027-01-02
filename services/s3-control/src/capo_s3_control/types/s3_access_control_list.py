@@ -20,24 +20,26 @@ class S3AccessControlList(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3AccessControlList, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3AccessControlList, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.s3_object_owner
 
-    capo_s3_control.types.s3_object_owner.serialize_xml(value["owner"], el, "Owner")
+    capo_s3_control.types.s3_object_owner._serialize_xml(value["owner"], el, "Owner")
     if "grants" in value:
         import capo_s3_control.types.s3_grant_list
 
-        capo_s3_control.types.s3_grant_list.serialize_xml(value["grants"], el, "Grants")
+        capo_s3_control.types.s3_grant_list._serialize_xml(
+            value["grants"], el, "Grants"
+        )
 
 
-def deserialize_xml(el: Element) -> S3AccessControlList:
+def _deserialize_xml(el: Element) -> S3AccessControlList:
     out: S3AccessControlList = {}  # type: ignore[typeddict-item]
     child_owner = el.find("Owner")
     if child_owner is not None:
         import capo_s3_control.types.s3_object_owner
 
-        out["owner"] = capo_s3_control.types.s3_object_owner.deserialize_xml(
+        out["owner"] = capo_s3_control.types.s3_object_owner._deserialize_xml(
             child_owner
         )
     else:
@@ -46,7 +48,7 @@ def deserialize_xml(el: Element) -> S3AccessControlList:
     if child_grants is not None:
         import capo_s3_control.types.s3_grant_list
 
-        out["grants"] = capo_s3_control.types.s3_grant_list.deserialize_xml(
+        out["grants"] = capo_s3_control.types.s3_grant_list._deserialize_xml(
             child_grants
         )
     return out

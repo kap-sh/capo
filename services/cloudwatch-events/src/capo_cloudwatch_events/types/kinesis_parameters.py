@@ -16,13 +16,13 @@ class KinesisParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KinesisParameters) -> dict:
+def _serialize_aws_json_1_1(value: KinesisParameters) -> dict:
     out: dict = {}
     out["PartitionKeyPath"] = value["partition_key_path"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KinesisParameters:
+def _deserialize_aws_json_1_1(data: dict) -> KinesisParameters:
     out: KinesisParameters = {}  # type: ignore[typeddict-item]
     if data.get("PartitionKeyPath") is not None:
         out["partition_key_path"] = data["PartitionKeyPath"]

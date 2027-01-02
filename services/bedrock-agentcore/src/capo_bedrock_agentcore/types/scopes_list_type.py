@@ -9,5 +9,5 @@ ScopesListType: TypeAlias = list["capo_bedrock_agentcore.types.scope_type.ScopeT
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopesListType) -> list:
+def _serialize_json(value: ScopesListType) -> list:
     return list(value)

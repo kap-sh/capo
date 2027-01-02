@@ -23,28 +23,28 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filter) -> dict:
+def _serialize_aws_json_1_1(value: Filter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     import capo_glue.types.filter_logical_operator
 
     out["LogicalOperator"] = (
-        capo_glue.types.filter_logical_operator.serialize_aws_json_1_1(
+        capo_glue.types.filter_logical_operator._serialize_aws_json_1_1(
             value["logical_operator"]
         )
     )
     import capo_glue.types.filter_expressions
 
-    out["Filters"] = capo_glue.types.filter_expressions.serialize_aws_json_1_1(
+    out["Filters"] = capo_glue.types.filter_expressions._serialize_aws_json_1_1(
         value["filters"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Filter:
+def _deserialize_aws_json_1_1(data: dict) -> Filter:
     out: Filter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> Filter:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> Filter:
         import capo_glue.types.filter_logical_operator
 
         out["logical_operator"] = (
-            capo_glue.types.filter_logical_operator.deserialize_aws_json_1_1(
+            capo_glue.types.filter_logical_operator._deserialize_aws_json_1_1(
                 data["LogicalOperator"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> Filter:
     if data.get("Filters") is not None:
         import capo_glue.types.filter_expressions
 
-        out["filters"] = capo_glue.types.filter_expressions.deserialize_aws_json_1_1(
+        out["filters"] = capo_glue.types.filter_expressions._deserialize_aws_json_1_1(
             data["Filters"]
         )
     else:

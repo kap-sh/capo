@@ -14,7 +14,7 @@ class CreateBatchInferenceJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateBatchInferenceJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateBatchInferenceJobResponse:
     out: CreateBatchInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchInferenceJobArn") is not None:
         out["batch_inference_job_arn"] = data["batchInferenceJobArn"]

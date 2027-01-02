@@ -23,22 +23,22 @@ class Merge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Merge) -> dict:
+def _serialize_aws_json_1_1(value: Merge) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.two_inputs
 
-    out["Inputs"] = capo_glue.types.two_inputs.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.two_inputs._serialize_aws_json_1_1(value["inputs"])
     out["Source"] = value["source"]
     import capo_glue.types.glue_studio_path_list
 
-    out["PrimaryKeys"] = capo_glue.types.glue_studio_path_list.serialize_aws_json_1_1(
+    out["PrimaryKeys"] = capo_glue.types.glue_studio_path_list._serialize_aws_json_1_1(
         value["primary_keys"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Merge:
+def _deserialize_aws_json_1_1(data: dict) -> Merge:
     out: Merge = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> Merge:
     if data.get("Inputs") is not None:
         import capo_glue.types.two_inputs
 
-        out["inputs"] = capo_glue.types.two_inputs.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.two_inputs._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> Merge:
         import capo_glue.types.glue_studio_path_list
 
         out["primary_keys"] = (
-            capo_glue.types.glue_studio_path_list.deserialize_aws_json_1_1(
+            capo_glue.types.glue_studio_path_list._deserialize_aws_json_1_1(
                 data["PrimaryKeys"]
             )
         )

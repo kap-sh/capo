@@ -28,7 +28,7 @@ RecordVisibilityConfigurationUpdate: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordVisibilityConfigurationUpdate) -> dict:
+def _serialize_json(value: RecordVisibilityConfigurationUpdate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RecordVisibilityConfigurationUpdate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: RecordVisibilityConfigurationUpdate) -> dict:
         import capo_agent_registry_control.types.record_visibility_configuration_put
 
         return {
-            "put": capo_agent_registry_control.types.record_visibility_configuration_put.serialize_json(
+            "put": capo_agent_registry_control.types.record_visibility_configuration_put._serialize_json(
                 value["put"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: RecordVisibilityConfigurationUpdate) -> dict:
         import capo_agent_registry_control.types.record_visibility_configuration_delete
 
         return {
-            "delete": capo_agent_registry_control.types.record_visibility_configuration_delete.serialize_json(
+            "delete": capo_agent_registry_control.types.record_visibility_configuration_delete._serialize_json(
                 value["delete"]
             )
         }
@@ -55,13 +55,13 @@ def serialize_json(value: RecordVisibilityConfigurationUpdate) -> dict:
         )
 
 
-def redact_sensitive(value: RecordVisibilityConfigurationUpdate) -> dict[str, Any]:
+def _redact_sensitive(value: RecordVisibilityConfigurationUpdate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "put" in value:
         import capo_agent_registry_control.types.record_visibility_configuration_put
 
         out["put"] = (
-            capo_agent_registry_control.types.record_visibility_configuration_put.redact_sensitive(
+            capo_agent_registry_control.types.record_visibility_configuration_put._redact_sensitive(
                 value["put"]
             )
         )

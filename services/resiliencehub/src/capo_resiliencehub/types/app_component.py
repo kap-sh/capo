@@ -24,7 +24,7 @@ class AppComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppComponent:
+def _deserialize_json(data: dict) -> AppComponent:
     out: AppComponent = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AppComponent:
         import capo_resiliencehub.types.additional_info_map
 
         out["additional_info"] = (
-            capo_resiliencehub.types.additional_info_map.deserialize_json(
+            capo_resiliencehub.types.additional_info_map._deserialize_json(
                 data["additionalInfo"]
             )
         )

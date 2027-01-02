@@ -19,27 +19,27 @@ class ScheduleCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleCondition) -> dict:
+def _serialize_json(value: ScheduleCondition) -> dict:
     out: dict = {}
     if "expression" in value:
         out["expression"] = value["expression"]
     if "spec" in value:
         import capo_devops_agent.types.schedule_spec
 
-        out["spec"] = capo_devops_agent.types.schedule_spec.serialize_json(
+        out["spec"] = capo_devops_agent.types.schedule_spec._serialize_json(
             value["spec"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScheduleCondition:
+def _deserialize_json(data: dict) -> ScheduleCondition:
     out: ScheduleCondition = {}  # type: ignore[typeddict-item]
     if data.get("expression") is not None:
         out["expression"] = data["expression"]
     if data.get("spec") is not None:
         import capo_devops_agent.types.schedule_spec
 
-        out["spec"] = capo_devops_agent.types.schedule_spec.deserialize_json(
+        out["spec"] = capo_devops_agent.types.schedule_spec._deserialize_json(
             data["spec"]
         )
     return out

@@ -7,5 +7,5 @@ ProxyUpdateType: TypeAlias = Literal["update-proxy-configuration",]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ProxyUpdateType:
+def _deserialize_cbor(data: str) -> ProxyUpdateType:
     return cast(ProxyUpdateType, data)

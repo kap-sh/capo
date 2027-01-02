@@ -18,19 +18,19 @@ class InstanceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstanceSummary:
+def _deserialize_json(data: dict) -> InstanceSummary:
     out: InstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("instance") is not None:
         import capo_snow_device_management.types.instance
 
-        out["instance"] = capo_snow_device_management.types.instance.deserialize_json(
+        out["instance"] = capo_snow_device_management.types.instance._deserialize_json(
             data["instance"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_snow_device_management.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_snow_device_management.types._prelude.timestamp.deserialize_json(
+            capo_snow_device_management.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

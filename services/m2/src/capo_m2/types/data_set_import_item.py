@@ -17,14 +17,14 @@ class DataSetImportItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetImportItem) -> dict:
+def _serialize_json(value: DataSetImportItem) -> dict:
     out: dict = {}
     import capo_m2.types.data_set
 
-    out["dataSet"] = capo_m2.types.data_set.serialize_json(value["data_set"])
+    out["dataSet"] = capo_m2.types.data_set._serialize_json(value["data_set"])
     import capo_m2.types.external_location
 
-    out["externalLocation"] = capo_m2.types.external_location.serialize_json(
+    out["externalLocation"] = capo_m2.types.external_location._serialize_json(
         value["external_location"]
     )
     return out

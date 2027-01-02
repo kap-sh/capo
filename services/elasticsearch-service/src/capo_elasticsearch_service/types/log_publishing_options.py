@@ -13,19 +13,21 @@ LogPublishingOptions: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: LogPublishingOptions) -> dict:
+def _serialize_json(input_to_serialize: LogPublishingOptions) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_elasticsearch_service.types.log_publishing_option
         import capo_elasticsearch_service.types.log_type
 
-        out[capo_elasticsearch_service.types.log_type.serialize_json(key)] = (
-            capo_elasticsearch_service.types.log_publishing_option.serialize_json(value)
+        out[capo_elasticsearch_service.types.log_type._serialize_json(key)] = (
+            capo_elasticsearch_service.types.log_publishing_option._serialize_json(
+                value
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LogPublishingOptions:
+def _deserialize_json(data: dict) -> LogPublishingOptions:
     out: LogPublishingOptions = {}
     for key, value in data.items():
         import capo_elasticsearch_service.types.log_type
@@ -34,8 +36,8 @@ def deserialize_json(data: dict) -> LogPublishingOptions:
             continue
         import capo_elasticsearch_service.types.log_publishing_option
 
-        out[capo_elasticsearch_service.types.log_type.deserialize_json(key)] = (
-            capo_elasticsearch_service.types.log_publishing_option.deserialize_json(
+        out[capo_elasticsearch_service.types.log_type._deserialize_json(key)] = (
+            capo_elasticsearch_service.types.log_publishing_option._deserialize_json(
                 value
             )
         )

@@ -28,11 +28,11 @@ class SearchFixturesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFixturesRequest) -> dict:
+def _serialize_json(value: SearchFixturesRequest) -> dict:
     out: dict = {}
     import capo_elementalinference.types.data_source_sport
 
-    out["sport"] = capo_elementalinference.types.data_source_sport.serialize_json(
+    out["sport"] = capo_elementalinference.types.data_source_sport._serialize_json(
         value["sport"]
     )
     out["startDate"] = value["start_date"]
@@ -42,7 +42,7 @@ def serialize_json(value: SearchFixturesRequest) -> dict:
         import capo_elementalinference.types.search_filter_list
 
         out["filters"] = (
-            capo_elementalinference.types.search_filter_list.serialize_json(
+            capo_elementalinference.types.search_filter_list._serialize_json(
                 value["filters"]
             )
         )

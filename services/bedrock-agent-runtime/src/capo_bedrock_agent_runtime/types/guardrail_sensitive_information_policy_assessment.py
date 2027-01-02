@@ -21,13 +21,13 @@ class GuardrailSensitiveInformationPolicyAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailSensitiveInformationPolicyAssessment:
+def _deserialize_json(data: dict) -> GuardrailSensitiveInformationPolicyAssessment:
     out: GuardrailSensitiveInformationPolicyAssessment = {}  # type: ignore[typeddict-item]
     if data.get("piiEntities") is not None:
         import capo_bedrock_agent_runtime.types.guardrail_pii_entity_filter_list
 
         out["pii_entities"] = (
-            capo_bedrock_agent_runtime.types.guardrail_pii_entity_filter_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_pii_entity_filter_list._deserialize_json(
                 data["piiEntities"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GuardrailSensitiveInformationPolicyAssessmen
         import capo_bedrock_agent_runtime.types.guardrail_regex_filter_list
 
         out["regexes"] = (
-            capo_bedrock_agent_runtime.types.guardrail_regex_filter_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_regex_filter_list._deserialize_json(
                 data["regexes"]
             )
         )

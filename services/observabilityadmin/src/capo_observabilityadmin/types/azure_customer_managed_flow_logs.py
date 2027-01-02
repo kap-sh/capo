@@ -14,25 +14,25 @@ class AzureCustomerManagedFlowLogs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureCustomerManagedFlowLogs) -> dict:
+def _serialize_json(value: AzureCustomerManagedFlowLogs) -> dict:
     out: dict = {}
     import capo_observabilityadmin.types.azure_flow_log_storage_account_scope_list
 
     out["StorageAccounts"] = (
-        capo_observabilityadmin.types.azure_flow_log_storage_account_scope_list.serialize_json(
+        capo_observabilityadmin.types.azure_flow_log_storage_account_scope_list._serialize_json(
             value["storage_accounts"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AzureCustomerManagedFlowLogs:
+def _deserialize_json(data: dict) -> AzureCustomerManagedFlowLogs:
     out: AzureCustomerManagedFlowLogs = {}  # type: ignore[typeddict-item]
     if data.get("StorageAccounts") is not None:
         import capo_observabilityadmin.types.azure_flow_log_storage_account_scope_list
 
         out["storage_accounts"] = (
-            capo_observabilityadmin.types.azure_flow_log_storage_account_scope_list.deserialize_json(
+            capo_observabilityadmin.types.azure_flow_log_storage_account_scope_list._deserialize_json(
                 data["StorageAccounts"]
             )
         )

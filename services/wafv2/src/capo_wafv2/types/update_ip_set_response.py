@@ -14,7 +14,7 @@ class UpdateIPSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateIPSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateIPSetResponse:
     out: UpdateIPSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextLockToken") is not None:
         out["next_lock_token"] = data["NextLockToken"]

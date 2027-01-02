@@ -24,20 +24,20 @@ class CreateScalingPlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateScalingPlanRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateScalingPlanRequest) -> dict:
     out: dict = {}
     out["ScalingPlanName"] = value["scaling_plan_name"]
     import capo_auto_scaling_plans.types.application_source
 
     out["ApplicationSource"] = (
-        capo_auto_scaling_plans.types.application_source.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.application_source._serialize_aws_json_1_1(
             value["application_source"]
         )
     )
     import capo_auto_scaling_plans.types.scaling_instructions
 
     out["ScalingInstructions"] = (
-        capo_auto_scaling_plans.types.scaling_instructions.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.scaling_instructions._serialize_aws_json_1_1(
             value["scaling_instructions"]
         )
     )

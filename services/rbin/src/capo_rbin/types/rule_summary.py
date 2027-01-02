@@ -26,7 +26,7 @@ class RuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuleSummary:
+def _deserialize_json(data: dict) -> RuleSummary:
     out: RuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]
@@ -35,13 +35,13 @@ def deserialize_json(data: dict) -> RuleSummary:
     if data.get("RetentionPeriod") is not None:
         import capo_rbin.types.retention_period
 
-        out["retention_period"] = capo_rbin.types.retention_period.deserialize_json(
+        out["retention_period"] = capo_rbin.types.retention_period._deserialize_json(
             data["RetentionPeriod"]
         )
     if data.get("LockState") is not None:
         import capo_rbin.types.lock_state
 
-        out["lock_state"] = capo_rbin.types.lock_state.deserialize_json(
+        out["lock_state"] = capo_rbin.types.lock_state._deserialize_json(
             data["LockState"]
         )
     if data.get("RuleArn") is not None:

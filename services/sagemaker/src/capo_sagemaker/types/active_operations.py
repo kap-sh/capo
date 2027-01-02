@@ -13,7 +13,7 @@ ActiveOperations: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ActiveOperations:
+def _deserialize_aws_json_1_1(data: dict) -> ActiveOperations:
     out: ActiveOperations = {}
     for key, value in data.items():
         import capo_sagemaker.types.active_cluster_operation_name
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActiveOperations:
         if value is None:
             continue
         out[
-            capo_sagemaker.types.active_cluster_operation_name.deserialize_aws_json_1_1(
+            capo_sagemaker.types.active_cluster_operation_name._deserialize_aws_json_1_1(
                 key
             )
         ] = value

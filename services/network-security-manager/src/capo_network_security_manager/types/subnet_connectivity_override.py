@@ -19,32 +19,32 @@ class SubnetConnectivityOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubnetConnectivityOverride) -> dict:
+def _serialize_json(value: SubnetConnectivityOverride) -> dict:
     out: dict = {}
     import capo_network_security_manager.types.subnet_connectivity
 
     out["connectivityType"] = (
-        capo_network_security_manager.types.subnet_connectivity.serialize_json(
+        capo_network_security_manager.types.subnet_connectivity._serialize_json(
             value["connectivity_type"]
         )
     )
     import capo_network_security_manager.types.subnet_connectivity_scope_arn_list
 
     out["scopes"] = (
-        capo_network_security_manager.types.subnet_connectivity_scope_arn_list.serialize_json(
+        capo_network_security_manager.types.subnet_connectivity_scope_arn_list._serialize_json(
             value["scopes"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SubnetConnectivityOverride:
+def _deserialize_json(data: dict) -> SubnetConnectivityOverride:
     out: SubnetConnectivityOverride = {}  # type: ignore[typeddict-item]
     if data.get("connectivityType") is not None:
         import capo_network_security_manager.types.subnet_connectivity
 
         out["connectivity_type"] = (
-            capo_network_security_manager.types.subnet_connectivity.deserialize_json(
+            capo_network_security_manager.types.subnet_connectivity._deserialize_json(
                 data["connectivityType"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> SubnetConnectivityOverride:
         import capo_network_security_manager.types.subnet_connectivity_scope_arn_list
 
         out["scopes"] = (
-            capo_network_security_manager.types.subnet_connectivity_scope_arn_list.deserialize_json(
+            capo_network_security_manager.types.subnet_connectivity_scope_arn_list._deserialize_json(
                 data["scopes"]
             )
         )

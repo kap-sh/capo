@@ -66,7 +66,7 @@ class CreateCustomKeyStoreRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCustomKeyStoreRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCustomKeyStoreRequest) -> dict:
     out: dict = {}
     out["CustomKeyStoreName"] = value["custom_key_store_name"]
     if "cloud_hsm_cluster_id" in value:
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: CreateCustomKeyStoreRequest) -> dict:
         import capo_kms.types.custom_key_store_type
 
         out["CustomKeyStoreType"] = (
-            capo_kms.types.custom_key_store_type.serialize_aws_json_1_1(
+            capo_kms.types.custom_key_store_type._serialize_aws_json_1_1(
                 value["custom_key_store_type"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: CreateCustomKeyStoreRequest) -> dict:
         import capo_kms.types.xks_proxy_authentication_credential_type
 
         out["XksProxyAuthenticationCredential"] = (
-            capo_kms.types.xks_proxy_authentication_credential_type.serialize_aws_json_1_1(
+            capo_kms.types.xks_proxy_authentication_credential_type._serialize_aws_json_1_1(
                 value["xks_proxy_authentication_credential"]
             )
         )
@@ -107,14 +107,14 @@ def serialize_aws_json_1_1(value: CreateCustomKeyStoreRequest) -> dict:
         import capo_kms.types.xks_proxy_connectivity_type
 
         out["XksProxyConnectivity"] = (
-            capo_kms.types.xks_proxy_connectivity_type.serialize_aws_json_1_1(
+            capo_kms.types.xks_proxy_connectivity_type._serialize_aws_json_1_1(
                 value["xks_proxy_connectivity"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateCustomKeyStoreRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCustomKeyStoreRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_store_password" in value:
         out["key_store_password"] = "*** Sensitive Data Redacted ***"
@@ -122,7 +122,7 @@ def redact_sensitive(value: CreateCustomKeyStoreRequest) -> dict[str, Any]:
         import capo_kms.types.xks_proxy_authentication_credential_type
 
         out["xks_proxy_authentication_credential"] = (
-            capo_kms.types.xks_proxy_authentication_credential_type.redact_sensitive(
+            capo_kms.types.xks_proxy_authentication_credential_type._redact_sensitive(
                 value["xks_proxy_authentication_credential"]
             )
         )

@@ -24,13 +24,13 @@ class ListTemplateVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTemplateVersionsResponse:
+def _deserialize_json(data: dict) -> ListTemplateVersionsResponse:
     out: ListTemplateVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TemplateVersionSummaryList") is not None:
         import capo_quicksight.types.template_version_summary_list
 
         out["template_version_summary_list"] = (
-            capo_quicksight.types.template_version_summary_list.deserialize_json(
+            capo_quicksight.types.template_version_summary_list._deserialize_json(
                 data["TemplateVersionSummaryList"]
             )
         )

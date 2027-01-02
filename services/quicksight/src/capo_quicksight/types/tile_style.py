@@ -23,14 +23,14 @@ class TileStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TileStyle) -> dict:
+def _serialize_json(value: TileStyle) -> dict:
     out: dict = {}
     if "background_color" in value:
         out["BackgroundColor"] = value["background_color"]
     if "border" in value:
         import capo_quicksight.types.border_style
 
-        out["Border"] = capo_quicksight.types.border_style.serialize_json(
+        out["Border"] = capo_quicksight.types.border_style._serialize_json(
             value["border"]
         )
     if "border_radius" in value:
@@ -40,14 +40,14 @@ def serialize_json(value: TileStyle) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TileStyle:
+def _deserialize_json(data: dict) -> TileStyle:
     out: TileStyle = {}  # type: ignore[typeddict-item]
     if data.get("BackgroundColor") is not None:
         out["background_color"] = data["BackgroundColor"]
     if data.get("Border") is not None:
         import capo_quicksight.types.border_style
 
-        out["border"] = capo_quicksight.types.border_style.deserialize_json(
+        out["border"] = capo_quicksight.types.border_style._deserialize_json(
             data["Border"]
         )
     if data.get("BorderRadius") is not None:

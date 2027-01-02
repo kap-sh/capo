@@ -16,14 +16,14 @@ class SnapshotOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotOptions) -> dict:
+def _serialize_json(value: SnapshotOptions) -> dict:
     out: dict = {}
     if "automated_snapshot_start_hour" in value:
         out["AutomatedSnapshotStartHour"] = value["automated_snapshot_start_hour"]
     return out
 
 
-def deserialize_json(data: dict) -> SnapshotOptions:
+def _deserialize_json(data: dict) -> SnapshotOptions:
     out: SnapshotOptions = {}  # type: ignore[typeddict-item]
     if data.get("AutomatedSnapshotStartHour") is not None:
         out["automated_snapshot_start_hour"] = data["AutomatedSnapshotStartHour"]

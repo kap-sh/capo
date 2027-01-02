@@ -9,9 +9,9 @@ TimeSeriesGranularity: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeSeriesGranularity) -> str:
+def _serialize_aws_json_1_1(value: TimeSeriesGranularity) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TimeSeriesGranularity:
+def _deserialize_aws_json_1_1(data: str) -> TimeSeriesGranularity:
     return cast(TimeSeriesGranularity, data)

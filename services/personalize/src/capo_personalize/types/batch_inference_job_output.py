@@ -16,25 +16,25 @@ class BatchInferenceJobOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchInferenceJobOutput) -> dict:
+def _serialize_aws_json_1_1(value: BatchInferenceJobOutput) -> dict:
     out: dict = {}
     import capo_personalize.types.s3_data_config
 
     out["s3DataDestination"] = (
-        capo_personalize.types.s3_data_config.serialize_aws_json_1_1(
+        capo_personalize.types.s3_data_config._serialize_aws_json_1_1(
             value["s3_data_destination"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchInferenceJobOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchInferenceJobOutput:
     out: BatchInferenceJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("s3DataDestination") is not None:
         import capo_personalize.types.s3_data_config
 
         out["s3_data_destination"] = (
-            capo_personalize.types.s3_data_config.deserialize_aws_json_1_1(
+            capo_personalize.types.s3_data_config._deserialize_aws_json_1_1(
                 data["s3DataDestination"]
             )
         )

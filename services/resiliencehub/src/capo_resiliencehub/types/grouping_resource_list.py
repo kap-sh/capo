@@ -11,12 +11,12 @@ GroupingResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroupingResourceList:
+def _deserialize_json(data: list) -> GroupingResourceList:
     import capo_resiliencehub.types.grouping_resource
 
     out: GroupingResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.grouping_resource.deserialize_json(item))
+        out.append(capo_resiliencehub.types.grouping_resource._deserialize_json(item))
     return out

@@ -8,6 +8,6 @@ class DeleteWorkGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWorkGroupOutput:
+def _deserialize_json(data: dict) -> DeleteWorkGroupOutput:
     out: DeleteWorkGroupOutput = {}  # type: ignore[typeddict-item]
     return out

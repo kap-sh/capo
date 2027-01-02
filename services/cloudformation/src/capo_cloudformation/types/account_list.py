@@ -11,7 +11,7 @@ AccountList: TypeAlias = list["capo_cloudformation.types.account.Account"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AccountList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -21,14 +21,14 @@ def serialize_query(
         pairs.append((f"{prefix}.member.{n}", str(item)))
 
 
-def deserialize_query(el: Element) -> AccountList:
+def _deserialize_query(el: Element) -> AccountList:
     out: AccountList = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: AccountList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -38,7 +38,7 @@ def serialize_query_flat(
         pairs.append((f"{prefix}.{n}", str(item)))
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> AccountList:
+def _deserialize_query_flat(parent: Element, tag: str) -> AccountList:
     out: AccountList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

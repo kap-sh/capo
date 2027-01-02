@@ -29,7 +29,7 @@ class IdentityNotificationAttributes(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> IdentityNotificationAttributes:
+def _deserialize_query(el: Element) -> IdentityNotificationAttributes:
     out: IdentityNotificationAttributes = {}  # type: ignore[typeddict-item]
     child_bounce_topic = el.find("BounceTopic")
     if child_bounce_topic is not None:

@@ -21,7 +21,7 @@ class ServerlessTrack(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServerlessTrack:
+def _deserialize_aws_json_1_1(data: dict) -> ServerlessTrack:
     out: ServerlessTrack = {}  # type: ignore[typeddict-item]
     if data.get("trackName") is not None:
         out["track_name"] = data["trackName"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServerlessTrack:
         import capo_redshift_serverless.types.update_targets_list
 
         out["update_targets"] = (
-            capo_redshift_serverless.types.update_targets_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.update_targets_list._deserialize_aws_json_1_1(
                 data["updateTargets"]
             )
         )

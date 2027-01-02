@@ -16,9 +16,9 @@ KnowledgeBaseStorageType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseStorageType) -> str:
+def _serialize_json(value: KnowledgeBaseStorageType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KnowledgeBaseStorageType:
+def _deserialize_json(data: str) -> KnowledgeBaseStorageType:
     return cast(KnowledgeBaseStorageType, data)

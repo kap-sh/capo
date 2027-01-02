@@ -121,23 +121,23 @@ class InstanceRequirementsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
+def _serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
     out: dict = {}
     import capo_ecs.types.v_cpu_count_range_request
 
-    out["vCpuCount"] = capo_ecs.types.v_cpu_count_range_request.serialize_aws_json_1_1(
+    out["vCpuCount"] = capo_ecs.types.v_cpu_count_range_request._serialize_aws_json_1_1(
         value["v_cpu_count"]
     )
     import capo_ecs.types.memory_mi_b_request
 
-    out["memoryMiB"] = capo_ecs.types.memory_mi_b_request.serialize_aws_json_1_1(
+    out["memoryMiB"] = capo_ecs.types.memory_mi_b_request._serialize_aws_json_1_1(
         value["memory_mi_b"]
     )
     if "cpu_manufacturers" in value:
         import capo_ecs.types.cpu_manufacturer_set
 
         out["cpuManufacturers"] = (
-            capo_ecs.types.cpu_manufacturer_set.serialize_aws_json_1_1(
+            capo_ecs.types.cpu_manufacturer_set._serialize_aws_json_1_1(
                 value["cpu_manufacturers"]
             )
         )
@@ -145,7 +145,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.memory_gi_b_per_v_cpu_request
 
         out["memoryGiBPerVCpu"] = (
-            capo_ecs.types.memory_gi_b_per_v_cpu_request.serialize_aws_json_1_1(
+            capo_ecs.types.memory_gi_b_per_v_cpu_request._serialize_aws_json_1_1(
                 value["memory_gi_b_per_v_cpu"]
             )
         )
@@ -153,7 +153,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.excluded_instance_type_set
 
         out["excludedInstanceTypes"] = (
-            capo_ecs.types.excluded_instance_type_set.serialize_aws_json_1_1(
+            capo_ecs.types.excluded_instance_type_set._serialize_aws_json_1_1(
                 value["excluded_instance_types"]
             )
         )
@@ -161,7 +161,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.instance_generation_set
 
         out["instanceGenerations"] = (
-            capo_ecs.types.instance_generation_set.serialize_aws_json_1_1(
+            capo_ecs.types.instance_generation_set._serialize_aws_json_1_1(
                 value["instance_generations"]
             )
         )
@@ -176,14 +176,14 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
     if "bare_metal" in value:
         import capo_ecs.types.bare_metal
 
-        out["bareMetal"] = capo_ecs.types.bare_metal.serialize_aws_json_1_1(
+        out["bareMetal"] = capo_ecs.types.bare_metal._serialize_aws_json_1_1(
             value["bare_metal"]
         )
     if "burstable_performance" in value:
         import capo_ecs.types.burstable_performance
 
         out["burstablePerformance"] = (
-            capo_ecs.types.burstable_performance.serialize_aws_json_1_1(
+            capo_ecs.types.burstable_performance._serialize_aws_json_1_1(
                 value["burstable_performance"]
             )
         )
@@ -193,21 +193,21 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.network_interface_count_request
 
         out["networkInterfaceCount"] = (
-            capo_ecs.types.network_interface_count_request.serialize_aws_json_1_1(
+            capo_ecs.types.network_interface_count_request._serialize_aws_json_1_1(
                 value["network_interface_count"]
             )
         )
     if "local_storage" in value:
         import capo_ecs.types.local_storage
 
-        out["localStorage"] = capo_ecs.types.local_storage.serialize_aws_json_1_1(
+        out["localStorage"] = capo_ecs.types.local_storage._serialize_aws_json_1_1(
             value["local_storage"]
         )
     if "local_storage_types" in value:
         import capo_ecs.types.local_storage_type_set
 
         out["localStorageTypes"] = (
-            capo_ecs.types.local_storage_type_set.serialize_aws_json_1_1(
+            capo_ecs.types.local_storage_type_set._serialize_aws_json_1_1(
                 value["local_storage_types"]
             )
         )
@@ -215,7 +215,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.total_local_storage_gb_request
 
         out["totalLocalStorageGB"] = (
-            capo_ecs.types.total_local_storage_gb_request.serialize_aws_json_1_1(
+            capo_ecs.types.total_local_storage_gb_request._serialize_aws_json_1_1(
                 value["total_local_storage_gb"]
             )
         )
@@ -223,7 +223,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.baseline_ebs_bandwidth_mbps_request
 
         out["baselineEbsBandwidthMbps"] = (
-            capo_ecs.types.baseline_ebs_bandwidth_mbps_request.serialize_aws_json_1_1(
+            capo_ecs.types.baseline_ebs_bandwidth_mbps_request._serialize_aws_json_1_1(
                 value["baseline_ebs_bandwidth_mbps"]
             )
         )
@@ -231,7 +231,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.accelerator_type_set
 
         out["acceleratorTypes"] = (
-            capo_ecs.types.accelerator_type_set.serialize_aws_json_1_1(
+            capo_ecs.types.accelerator_type_set._serialize_aws_json_1_1(
                 value["accelerator_types"]
             )
         )
@@ -239,7 +239,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.accelerator_count_request
 
         out["acceleratorCount"] = (
-            capo_ecs.types.accelerator_count_request.serialize_aws_json_1_1(
+            capo_ecs.types.accelerator_count_request._serialize_aws_json_1_1(
                 value["accelerator_count"]
             )
         )
@@ -247,7 +247,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.accelerator_manufacturer_set
 
         out["acceleratorManufacturers"] = (
-            capo_ecs.types.accelerator_manufacturer_set.serialize_aws_json_1_1(
+            capo_ecs.types.accelerator_manufacturer_set._serialize_aws_json_1_1(
                 value["accelerator_manufacturers"]
             )
         )
@@ -255,7 +255,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.accelerator_name_set
 
         out["acceleratorNames"] = (
-            capo_ecs.types.accelerator_name_set.serialize_aws_json_1_1(
+            capo_ecs.types.accelerator_name_set._serialize_aws_json_1_1(
                 value["accelerator_names"]
             )
         )
@@ -263,7 +263,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.accelerator_total_memory_mi_b_request
 
         out["acceleratorTotalMemoryMiB"] = (
-            capo_ecs.types.accelerator_total_memory_mi_b_request.serialize_aws_json_1_1(
+            capo_ecs.types.accelerator_total_memory_mi_b_request._serialize_aws_json_1_1(
                 value["accelerator_total_memory_mi_b"]
             )
         )
@@ -271,7 +271,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.network_bandwidth_gbps_request
 
         out["networkBandwidthGbps"] = (
-            capo_ecs.types.network_bandwidth_gbps_request.serialize_aws_json_1_1(
+            capo_ecs.types.network_bandwidth_gbps_request._serialize_aws_json_1_1(
                 value["network_bandwidth_gbps"]
             )
         )
@@ -279,7 +279,7 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
         import capo_ecs.types.allowed_instance_type_set
 
         out["allowedInstanceTypes"] = (
-            capo_ecs.types.allowed_instance_type_set.serialize_aws_json_1_1(
+            capo_ecs.types.allowed_instance_type_set._serialize_aws_json_1_1(
                 value["allowed_instance_types"]
             )
         )
@@ -290,13 +290,13 @@ def serialize_aws_json_1_1(value: InstanceRequirementsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
     out: InstanceRequirementsRequest = {}  # type: ignore[typeddict-item]
     if data.get("vCpuCount") is not None:
         import capo_ecs.types.v_cpu_count_range_request
 
         out["v_cpu_count"] = (
-            capo_ecs.types.v_cpu_count_range_request.deserialize_aws_json_1_1(
+            capo_ecs.types.v_cpu_count_range_request._deserialize_aws_json_1_1(
                 data["vCpuCount"]
             )
         )
@@ -306,7 +306,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.memory_mi_b_request
 
         out["memory_mi_b"] = (
-            capo_ecs.types.memory_mi_b_request.deserialize_aws_json_1_1(
+            capo_ecs.types.memory_mi_b_request._deserialize_aws_json_1_1(
                 data["memoryMiB"]
             )
         )
@@ -316,7 +316,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.cpu_manufacturer_set
 
         out["cpu_manufacturers"] = (
-            capo_ecs.types.cpu_manufacturer_set.deserialize_aws_json_1_1(
+            capo_ecs.types.cpu_manufacturer_set._deserialize_aws_json_1_1(
                 data["cpuManufacturers"]
             )
         )
@@ -324,7 +324,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.memory_gi_b_per_v_cpu_request
 
         out["memory_gi_b_per_v_cpu"] = (
-            capo_ecs.types.memory_gi_b_per_v_cpu_request.deserialize_aws_json_1_1(
+            capo_ecs.types.memory_gi_b_per_v_cpu_request._deserialize_aws_json_1_1(
                 data["memoryGiBPerVCpu"]
             )
         )
@@ -332,7 +332,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.excluded_instance_type_set
 
         out["excluded_instance_types"] = (
-            capo_ecs.types.excluded_instance_type_set.deserialize_aws_json_1_1(
+            capo_ecs.types.excluded_instance_type_set._deserialize_aws_json_1_1(
                 data["excludedInstanceTypes"]
             )
         )
@@ -340,7 +340,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.instance_generation_set
 
         out["instance_generations"] = (
-            capo_ecs.types.instance_generation_set.deserialize_aws_json_1_1(
+            capo_ecs.types.instance_generation_set._deserialize_aws_json_1_1(
                 data["instanceGenerations"]
             )
         )
@@ -355,14 +355,14 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
     if data.get("bareMetal") is not None:
         import capo_ecs.types.bare_metal
 
-        out["bare_metal"] = capo_ecs.types.bare_metal.deserialize_aws_json_1_1(
+        out["bare_metal"] = capo_ecs.types.bare_metal._deserialize_aws_json_1_1(
             data["bareMetal"]
         )
     if data.get("burstablePerformance") is not None:
         import capo_ecs.types.burstable_performance
 
         out["burstable_performance"] = (
-            capo_ecs.types.burstable_performance.deserialize_aws_json_1_1(
+            capo_ecs.types.burstable_performance._deserialize_aws_json_1_1(
                 data["burstablePerformance"]
             )
         )
@@ -372,21 +372,21 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.network_interface_count_request
 
         out["network_interface_count"] = (
-            capo_ecs.types.network_interface_count_request.deserialize_aws_json_1_1(
+            capo_ecs.types.network_interface_count_request._deserialize_aws_json_1_1(
                 data["networkInterfaceCount"]
             )
         )
     if data.get("localStorage") is not None:
         import capo_ecs.types.local_storage
 
-        out["local_storage"] = capo_ecs.types.local_storage.deserialize_aws_json_1_1(
+        out["local_storage"] = capo_ecs.types.local_storage._deserialize_aws_json_1_1(
             data["localStorage"]
         )
     if data.get("localStorageTypes") is not None:
         import capo_ecs.types.local_storage_type_set
 
         out["local_storage_types"] = (
-            capo_ecs.types.local_storage_type_set.deserialize_aws_json_1_1(
+            capo_ecs.types.local_storage_type_set._deserialize_aws_json_1_1(
                 data["localStorageTypes"]
             )
         )
@@ -394,7 +394,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.total_local_storage_gb_request
 
         out["total_local_storage_gb"] = (
-            capo_ecs.types.total_local_storage_gb_request.deserialize_aws_json_1_1(
+            capo_ecs.types.total_local_storage_gb_request._deserialize_aws_json_1_1(
                 data["totalLocalStorageGB"]
             )
         )
@@ -402,7 +402,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.baseline_ebs_bandwidth_mbps_request
 
         out["baseline_ebs_bandwidth_mbps"] = (
-            capo_ecs.types.baseline_ebs_bandwidth_mbps_request.deserialize_aws_json_1_1(
+            capo_ecs.types.baseline_ebs_bandwidth_mbps_request._deserialize_aws_json_1_1(
                 data["baselineEbsBandwidthMbps"]
             )
         )
@@ -410,7 +410,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.accelerator_type_set
 
         out["accelerator_types"] = (
-            capo_ecs.types.accelerator_type_set.deserialize_aws_json_1_1(
+            capo_ecs.types.accelerator_type_set._deserialize_aws_json_1_1(
                 data["acceleratorTypes"]
             )
         )
@@ -418,7 +418,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.accelerator_count_request
 
         out["accelerator_count"] = (
-            capo_ecs.types.accelerator_count_request.deserialize_aws_json_1_1(
+            capo_ecs.types.accelerator_count_request._deserialize_aws_json_1_1(
                 data["acceleratorCount"]
             )
         )
@@ -426,7 +426,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.accelerator_manufacturer_set
 
         out["accelerator_manufacturers"] = (
-            capo_ecs.types.accelerator_manufacturer_set.deserialize_aws_json_1_1(
+            capo_ecs.types.accelerator_manufacturer_set._deserialize_aws_json_1_1(
                 data["acceleratorManufacturers"]
             )
         )
@@ -434,7 +434,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.accelerator_name_set
 
         out["accelerator_names"] = (
-            capo_ecs.types.accelerator_name_set.deserialize_aws_json_1_1(
+            capo_ecs.types.accelerator_name_set._deserialize_aws_json_1_1(
                 data["acceleratorNames"]
             )
         )
@@ -442,7 +442,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.accelerator_total_memory_mi_b_request
 
         out["accelerator_total_memory_mi_b"] = (
-            capo_ecs.types.accelerator_total_memory_mi_b_request.deserialize_aws_json_1_1(
+            capo_ecs.types.accelerator_total_memory_mi_b_request._deserialize_aws_json_1_1(
                 data["acceleratorTotalMemoryMiB"]
             )
         )
@@ -450,7 +450,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.network_bandwidth_gbps_request
 
         out["network_bandwidth_gbps"] = (
-            capo_ecs.types.network_bandwidth_gbps_request.deserialize_aws_json_1_1(
+            capo_ecs.types.network_bandwidth_gbps_request._deserialize_aws_json_1_1(
                 data["networkBandwidthGbps"]
             )
         )
@@ -458,7 +458,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceRequirementsRequest:
         import capo_ecs.types.allowed_instance_type_set
 
         out["allowed_instance_types"] = (
-            capo_ecs.types.allowed_instance_type_set.deserialize_aws_json_1_1(
+            capo_ecs.types.allowed_instance_type_set._deserialize_aws_json_1_1(
                 data["allowedInstanceTypes"]
             )
         )

@@ -11,9 +11,9 @@ AuthorizationStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> AuthorizationStatus:
+def _from_query_text(text: str) -> AuthorizationStatus:
     return cast(AuthorizationStatus, text)
 
 
-def deserialize_query(el: Element) -> AuthorizationStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> AuthorizationStatus:
+    return _from_query_text(el.text or "")

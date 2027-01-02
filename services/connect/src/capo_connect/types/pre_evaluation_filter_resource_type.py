@@ -9,9 +9,9 @@ PreEvaluationFilterResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreEvaluationFilterResourceType) -> str:
+def _serialize_json(value: PreEvaluationFilterResourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PreEvaluationFilterResourceType:
+def _deserialize_json(data: str) -> PreEvaluationFilterResourceType:
     return cast(PreEvaluationFilterResourceType, data)

@@ -45,34 +45,38 @@ class GuardrailContentFilterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContentFilterConfig) -> dict:
+def _serialize_json(value: GuardrailContentFilterConfig) -> dict:
     out: dict = {}
     import capo_bedrock.types.guardrail_content_filter_type
 
-    out["type"] = capo_bedrock.types.guardrail_content_filter_type.serialize_json(
+    out["type"] = capo_bedrock.types.guardrail_content_filter_type._serialize_json(
         value["type"]
     )
     import capo_bedrock.types.guardrail_filter_strength
 
-    out["inputStrength"] = capo_bedrock.types.guardrail_filter_strength.serialize_json(
+    out["inputStrength"] = capo_bedrock.types.guardrail_filter_strength._serialize_json(
         value["input_strength"]
     )
     import capo_bedrock.types.guardrail_filter_strength
 
-    out["outputStrength"] = capo_bedrock.types.guardrail_filter_strength.serialize_json(
-        value["output_strength"]
+    out["outputStrength"] = (
+        capo_bedrock.types.guardrail_filter_strength._serialize_json(
+            value["output_strength"]
+        )
     )
     if "input_modalities" in value:
         import capo_bedrock.types.guardrail_modalities
 
-        out["inputModalities"] = capo_bedrock.types.guardrail_modalities.serialize_json(
-            value["input_modalities"]
+        out["inputModalities"] = (
+            capo_bedrock.types.guardrail_modalities._serialize_json(
+                value["input_modalities"]
+            )
         )
     if "output_modalities" in value:
         import capo_bedrock.types.guardrail_modalities
 
         out["outputModalities"] = (
-            capo_bedrock.types.guardrail_modalities.serialize_json(
+            capo_bedrock.types.guardrail_modalities._serialize_json(
                 value["output_modalities"]
             )
         )
@@ -80,7 +84,7 @@ def serialize_json(value: GuardrailContentFilterConfig) -> dict:
         import capo_bedrock.types.guardrail_content_filter_action
 
         out["inputAction"] = (
-            capo_bedrock.types.guardrail_content_filter_action.serialize_json(
+            capo_bedrock.types.guardrail_content_filter_action._serialize_json(
                 value["input_action"]
             )
         )
@@ -88,7 +92,7 @@ def serialize_json(value: GuardrailContentFilterConfig) -> dict:
         import capo_bedrock.types.guardrail_content_filter_action
 
         out["outputAction"] = (
-            capo_bedrock.types.guardrail_content_filter_action.serialize_json(
+            capo_bedrock.types.guardrail_content_filter_action._serialize_json(
                 value["output_action"]
             )
         )
@@ -99,13 +103,13 @@ def serialize_json(value: GuardrailContentFilterConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: GuardrailContentFilterConfig) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailContentFilterConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_modalities" in value:
         import capo_bedrock.types.guardrail_modalities
 
         out["input_modalities"] = (
-            capo_bedrock.types.guardrail_modalities.redact_sensitive(
+            capo_bedrock.types.guardrail_modalities._redact_sensitive(
                 value["input_modalities"]
             )
         )
@@ -113,7 +117,7 @@ def redact_sensitive(value: GuardrailContentFilterConfig) -> dict[str, Any]:
         import capo_bedrock.types.guardrail_modalities
 
         out["output_modalities"] = (
-            capo_bedrock.types.guardrail_modalities.redact_sensitive(
+            capo_bedrock.types.guardrail_modalities._redact_sensitive(
                 value["output_modalities"]
             )
         )

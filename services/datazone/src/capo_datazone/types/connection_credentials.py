@@ -20,7 +20,7 @@ class ConnectionCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectionCredentials:
+def _deserialize_json(data: dict) -> ConnectionCredentials:
     out: ConnectionCredentials = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]

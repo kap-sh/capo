@@ -9,12 +9,12 @@ __listOfReservation: TypeAlias = list["capo_medialive.types.reservation.Reservat
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfReservation:
+def _deserialize_json(data: list) -> __listOfReservation:
     import capo_medialive.types.reservation
 
     out: __listOfReservation = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.reservation.deserialize_json(item))
+        out.append(capo_medialive.types.reservation._deserialize_json(item))
     return out

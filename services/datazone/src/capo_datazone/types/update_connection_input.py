@@ -31,12 +31,12 @@ class UpdateConnectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectionInput) -> dict:
+def _serialize_json(value: UpdateConnectionInput) -> dict:
     out: dict = {}
     if "configurations" in value:
         import capo_datazone.types.configurations
 
-        out["configurations"] = capo_datazone.types.configurations.serialize_json(
+        out["configurations"] = capo_datazone.types.configurations._serialize_json(
             value["configurations"]
         )
     if "description" in value:
@@ -44,26 +44,28 @@ def serialize_json(value: UpdateConnectionInput) -> dict:
     if "aws_location" in value:
         import capo_datazone.types.aws_location
 
-        out["awsLocation"] = capo_datazone.types.aws_location.serialize_json(
+        out["awsLocation"] = capo_datazone.types.aws_location._serialize_json(
             value["aws_location"]
         )
     if "props" in value:
         import capo_datazone.types.connection_properties_patch
 
-        out["props"] = capo_datazone.types.connection_properties_patch.serialize_json(
+        out["props"] = capo_datazone.types.connection_properties_patch._serialize_json(
             value["props"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateConnectionInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateConnectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
     if "props" in value:
         import capo_datazone.types.connection_properties_patch
 
-        out["props"] = capo_datazone.types.connection_properties_patch.redact_sensitive(
-            value["props"]
+        out["props"] = (
+            capo_datazone.types.connection_properties_patch._redact_sensitive(
+                value["props"]
+            )
         )
     return out

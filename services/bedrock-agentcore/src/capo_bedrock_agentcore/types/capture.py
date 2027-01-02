@@ -34,7 +34,7 @@ class Capture(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Capture:
+def _deserialize_json(data: dict) -> Capture:
     out: Capture = {}  # type: ignore[typeddict-item]
     if data.get("captureId") is not None:
         out["capture_id"] = data["captureId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> Capture:
         import capo_bedrock_agentcore.types.payment_intent_amount
 
         out["capture_amount"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent_amount._deserialize_json(
                 data["captureAmount"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> Capture:
     if data.get("status") is not None:
         import capo_bedrock_agentcore.types.capture_status
 
-        out["status"] = capo_bedrock_agentcore.types.capture_status.deserialize_json(
+        out["status"] = capo_bedrock_agentcore.types.capture_status._deserialize_json(
             data["status"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> Capture:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> Capture:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

@@ -14,12 +14,12 @@ class DescribeTagsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeTagsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_elastic_load_balancing.types.load_balancer_names_max20
 
-    capo_elastic_load_balancing.types.load_balancer_names_max20.serialize_query(
+    capo_elastic_load_balancing.types.load_balancer_names_max20._serialize_query(
         value["load_balancer_names"], pairs, f"{key_prefix}LoadBalancerNames"
     )

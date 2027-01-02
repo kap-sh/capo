@@ -17,26 +17,28 @@ class VpcConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfiguration) -> dict:
+def _serialize_json(value: VpcConfiguration) -> dict:
     out: dict = {}
     import capo_grafana.types.security_group_ids
 
-    out["securityGroupIds"] = capo_grafana.types.security_group_ids.serialize_json(
+    out["securityGroupIds"] = capo_grafana.types.security_group_ids._serialize_json(
         value["security_group_ids"]
     )
     import capo_grafana.types.subnet_ids
 
-    out["subnetIds"] = capo_grafana.types.subnet_ids.serialize_json(value["subnet_ids"])
+    out["subnetIds"] = capo_grafana.types.subnet_ids._serialize_json(
+        value["subnet_ids"]
+    )
     return out
 
 
-def deserialize_json(data: dict) -> VpcConfiguration:
+def _deserialize_json(data: dict) -> VpcConfiguration:
     out: VpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("securityGroupIds") is not None:
         import capo_grafana.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_grafana.types.security_group_ids.deserialize_json(
+            capo_grafana.types.security_group_ids._deserialize_json(
                 data["securityGroupIds"]
             )
         )
@@ -45,7 +47,7 @@ def deserialize_json(data: dict) -> VpcConfiguration:
     if data.get("subnetIds") is not None:
         import capo_grafana.types.subnet_ids
 
-        out["subnet_ids"] = capo_grafana.types.subnet_ids.deserialize_json(
+        out["subnet_ids"] = capo_grafana.types.subnet_ids._deserialize_json(
             data["subnetIds"]
         )
     else:

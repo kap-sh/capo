@@ -57,7 +57,7 @@ class GlobalReplicationGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalReplicationGroup:
+def _deserialize_query(el: Element) -> GlobalReplicationGroup:
     out: GlobalReplicationGroup = {}  # type: ignore[typeddict-item]
     child_global_replication_group_id = el.find("GlobalReplicationGroupId")
     if child_global_replication_group_id is not None:
@@ -88,7 +88,7 @@ def deserialize_query(el: Element) -> GlobalReplicationGroup:
         import capo_elasticache.types.global_replication_group_member_list
 
         out["members"] = (
-            capo_elasticache.types.global_replication_group_member_list.deserialize_query(
+            capo_elasticache.types.global_replication_group_member_list._deserialize_query(
                 child_members
             )
         )
@@ -100,7 +100,7 @@ def deserialize_query(el: Element) -> GlobalReplicationGroup:
         import capo_elasticache.types.global_node_group_list
 
         out["global_node_groups"] = (
-            capo_elasticache.types.global_node_group_list.deserialize_query(
+            capo_elasticache.types.global_node_group_list._deserialize_query(
                 child_global_node_groups
             )
         )

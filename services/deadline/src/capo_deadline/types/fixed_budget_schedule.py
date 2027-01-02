@@ -17,23 +17,25 @@ class FixedBudgetSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FixedBudgetSchedule) -> dict:
+def _serialize_json(value: FixedBudgetSchedule) -> dict:
     out: dict = {}
     import capo_deadline.types.starts_at
 
-    out["startTime"] = capo_deadline.types.starts_at.serialize_json(value["start_time"])
+    out["startTime"] = capo_deadline.types.starts_at._serialize_json(
+        value["start_time"]
+    )
     import capo_deadline.types.ends_at
 
-    out["endTime"] = capo_deadline.types.ends_at.serialize_json(value["end_time"])
+    out["endTime"] = capo_deadline.types.ends_at._serialize_json(value["end_time"])
     return out
 
 
-def deserialize_json(data: dict) -> FixedBudgetSchedule:
+def _deserialize_json(data: dict) -> FixedBudgetSchedule:
     out: FixedBudgetSchedule = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_deadline.types.starts_at
 
-        out["start_time"] = capo_deadline.types.starts_at.deserialize_json(
+        out["start_time"] = capo_deadline.types.starts_at._deserialize_json(
             data["startTime"]
         )
     else:
@@ -43,7 +45,7 @@ def deserialize_json(data: dict) -> FixedBudgetSchedule:
     if data.get("endTime") is not None:
         import capo_deadline.types.ends_at
 
-        out["end_time"] = capo_deadline.types.ends_at.deserialize_json(data["endTime"])
+        out["end_time"] = capo_deadline.types.ends_at._deserialize_json(data["endTime"])
     else:
         import datetime
 

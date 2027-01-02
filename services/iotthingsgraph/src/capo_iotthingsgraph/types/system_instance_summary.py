@@ -43,7 +43,7 @@ class SystemInstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SystemInstanceSummary:
+def _deserialize_aws_json_1_1(data: dict) -> SystemInstanceSummary:
     out: SystemInstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> SystemInstanceSummary:
         import capo_iotthingsgraph.types.system_instance_deployment_status
 
         out["status"] = (
-            capo_iotthingsgraph.types.system_instance_deployment_status.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.system_instance_deployment_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> SystemInstanceSummary:
         import capo_iotthingsgraph.types.deployment_target
 
         out["target"] = (
-            capo_iotthingsgraph.types.deployment_target.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.deployment_target._deserialize_aws_json_1_1(
                 data["target"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> SystemInstanceSummary:
         import capo_iotthingsgraph.types.timestamp
 
         out["created_at"] = (
-            capo_iotthingsgraph.types.timestamp.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.timestamp._deserialize_aws_json_1_1(
                 data["createdAt"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> SystemInstanceSummary:
         import capo_iotthingsgraph.types.timestamp
 
         out["updated_at"] = (
-            capo_iotthingsgraph.types.timestamp.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.timestamp._deserialize_aws_json_1_1(
                 data["updatedAt"]
             )
         )

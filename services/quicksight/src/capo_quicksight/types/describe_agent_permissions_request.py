@@ -17,6 +17,6 @@ class DescribeAgentPermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAgentPermissionsRequest) -> dict:
+def _serialize_json(value: DescribeAgentPermissionsRequest) -> dict:
     out: dict = {}
     return out

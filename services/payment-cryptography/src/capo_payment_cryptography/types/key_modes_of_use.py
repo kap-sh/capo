@@ -25,7 +25,7 @@ class KeyModesOfUse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KeyModesOfUse) -> dict:
+def _serialize_aws_json_1_0(value: KeyModesOfUse) -> dict:
     out: dict = {}
     out["Encrypt"] = value.get("encrypt", False)
     out["Decrypt"] = value.get("decrypt", False)
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: KeyModesOfUse) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> KeyModesOfUse:
+def _deserialize_aws_json_1_0(data: dict) -> KeyModesOfUse:
     out: KeyModesOfUse = {}  # type: ignore[typeddict-item]
     if data.get("Encrypt") is not None:
         out["encrypt"] = data["Encrypt"]

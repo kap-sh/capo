@@ -27,7 +27,7 @@ class DescribeInstancePatchStatesForPatchGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeInstancePatchStatesForPatchGroupRequest,
 ) -> dict:
     out: dict = {}
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(
         import capo_ssm.types.instance_patch_state_filter_list
 
         out["Filters"] = (
-            capo_ssm.types.instance_patch_state_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.instance_patch_state_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

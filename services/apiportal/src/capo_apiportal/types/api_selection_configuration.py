@@ -16,29 +16,29 @@ class ApiSelectionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiSelectionConfiguration) -> dict:
+def _serialize_json(value: ApiSelectionConfiguration) -> dict:
     out: dict = {}
     import capo_apiportal.types.api_selection_mode
 
-    out["apiSelectionMode"] = capo_apiportal.types.api_selection_mode.serialize_json(
+    out["apiSelectionMode"] = capo_apiportal.types.api_selection_mode._serialize_json(
         value["api_selection_mode"]
     )
     if "rule_filters" in value:
         import capo_apiportal.types.rule_filter_list
 
-        out["ruleFilters"] = capo_apiportal.types.rule_filter_list.serialize_json(
+        out["ruleFilters"] = capo_apiportal.types.rule_filter_list._serialize_json(
             value["rule_filters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ApiSelectionConfiguration:
+def _deserialize_json(data: dict) -> ApiSelectionConfiguration:
     out: ApiSelectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("apiSelectionMode") is not None:
         import capo_apiportal.types.api_selection_mode
 
         out["api_selection_mode"] = (
-            capo_apiportal.types.api_selection_mode.deserialize_json(
+            capo_apiportal.types.api_selection_mode._deserialize_json(
                 data["apiSelectionMode"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ApiSelectionConfiguration:
     if data.get("ruleFilters") is not None:
         import capo_apiportal.types.rule_filter_list
 
-        out["rule_filters"] = capo_apiportal.types.rule_filter_list.deserialize_json(
+        out["rule_filters"] = capo_apiportal.types.rule_filter_list._deserialize_json(
             data["ruleFilters"]
         )
     return out

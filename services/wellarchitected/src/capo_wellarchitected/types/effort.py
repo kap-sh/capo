@@ -11,5 +11,5 @@ Effort: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Effort:
+def _deserialize_json(data: str) -> Effort:
     return cast(Effort, data)

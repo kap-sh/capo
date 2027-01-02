@@ -11,9 +11,9 @@ BrandProfileAttributeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrandProfileAttributeType) -> str:
+def _serialize_json(value: BrandProfileAttributeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BrandProfileAttributeType:
+def _deserialize_json(data: str) -> BrandProfileAttributeType:
     return cast(BrandProfileAttributeType, data)

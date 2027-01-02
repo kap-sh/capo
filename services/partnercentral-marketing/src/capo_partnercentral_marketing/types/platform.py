@@ -11,9 +11,9 @@ Platform: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Platform) -> str:
+def _serialize_cbor(value: Platform) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> Platform:
+def _deserialize_cbor(data: str) -> Platform:
     return cast(Platform, data)

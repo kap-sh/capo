@@ -18,7 +18,7 @@ class RejectChoice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectChoice) -> dict:
+def _serialize_json(value: RejectChoice) -> dict:
     out: dict = {}
     if "prediction_target" in value:
         out["predictionTarget"] = value["prediction_target"]
@@ -26,7 +26,7 @@ def serialize_json(value: RejectChoice) -> dict:
         import capo_datazone.types.prediction_choices
 
         out["predictionChoices"] = (
-            capo_datazone.types.prediction_choices.serialize_json(
+            capo_datazone.types.prediction_choices._serialize_json(
                 value["prediction_choices"]
             )
         )

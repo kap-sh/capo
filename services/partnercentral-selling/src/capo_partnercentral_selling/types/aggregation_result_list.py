@@ -11,7 +11,7 @@ AggregationResultList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AggregationResultList:
+def _deserialize_aws_json_1_0(data: list) -> AggregationResultList:
     import capo_partnercentral_selling.types.aggregation_result
 
     out: AggregationResultList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AggregationResultList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.aggregation_result.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aggregation_result._deserialize_aws_json_1_0(
                 item
             )
         )

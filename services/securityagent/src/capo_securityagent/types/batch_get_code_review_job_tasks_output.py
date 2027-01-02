@@ -19,20 +19,20 @@ class BatchGetCodeReviewJobTasksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetCodeReviewJobTasksOutput:
+def _deserialize_json(data: dict) -> BatchGetCodeReviewJobTasksOutput:
     out: BatchGetCodeReviewJobTasksOutput = {}  # type: ignore[typeddict-item]
     if data.get("codeReviewJobTasks") is not None:
         import capo_securityagent.types.code_review_job_task_list
 
         out["code_review_job_tasks"] = (
-            capo_securityagent.types.code_review_job_task_list.deserialize_json(
+            capo_securityagent.types.code_review_job_task_list._deserialize_json(
                 data["codeReviewJobTasks"]
             )
         )
     if data.get("notFound") is not None:
         import capo_securityagent.types.task_id_list
 
-        out["not_found"] = capo_securityagent.types.task_id_list.deserialize_json(
+        out["not_found"] = capo_securityagent.types.task_id_list._deserialize_json(
             data["notFound"]
         )
     return out

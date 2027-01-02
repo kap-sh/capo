@@ -9,5 +9,5 @@ EventDataList: TypeAlias = list["capo_rum.types.event_data.EventData"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EventDataList:
+def _deserialize_json(data: list) -> EventDataList:
     return [item for item in data if item is not None]

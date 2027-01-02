@@ -12,9 +12,9 @@ DrmSystem: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DrmSystem) -> str:
+def _serialize_json(value: DrmSystem) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DrmSystem:
+def _deserialize_json(data: str) -> DrmSystem:
     return cast(DrmSystem, data)

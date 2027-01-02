@@ -9,9 +9,9 @@ LogTypeList: TypeAlias = list["capo_emr_serverless.types.log_type_string.LogType
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogTypeList) -> list:
+def _serialize_json(value: LogTypeList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> LogTypeList:
+def _deserialize_json(data: list) -> LogTypeList:
     return [item for item in data if item is not None]

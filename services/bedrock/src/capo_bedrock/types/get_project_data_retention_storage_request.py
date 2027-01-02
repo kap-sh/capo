@@ -17,6 +17,6 @@ class GetProjectDataRetentionStorageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProjectDataRetentionStorageRequest) -> dict:
+def _serialize_json(value: GetProjectDataRetentionStorageRequest) -> dict:
     out: dict = {}
     return out

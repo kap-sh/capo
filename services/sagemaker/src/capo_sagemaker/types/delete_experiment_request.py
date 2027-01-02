@@ -16,7 +16,7 @@ class DeleteExperimentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteExperimentRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteExperimentRequest) -> dict:
     out: dict = {}
     if "experiment_name" in value:
         out["ExperimentName"] = value["experiment_name"]

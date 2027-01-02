@@ -24,7 +24,7 @@ class StripePrivyTokenRequestInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StripePrivyTokenRequestInput) -> dict:
+def _serialize_json(value: StripePrivyTokenRequestInput) -> dict:
     out: dict = {}
     if "request_host" in value:
         out["requestHost"] = value["request_host"]
@@ -36,7 +36,7 @@ def serialize_json(value: StripePrivyTokenRequestInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StripePrivyTokenRequestInput) -> dict[str, Any]:
+def _redact_sensitive(value: StripePrivyTokenRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_body" in value:
         out["request_body"] = "*** Sensitive Data Redacted ***"

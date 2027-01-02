@@ -6,5 +6,5 @@ GraphEntityType: TypeAlias = Literal["LINEAGE_NODE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GraphEntityType) -> str:
+def _serialize_json(value: GraphEntityType) -> str:
     return value

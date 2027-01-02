@@ -11,12 +11,14 @@ ExperimentDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExperimentDetailsList:
+def _deserialize_json(data: list) -> ExperimentDetailsList:
     import capo_resiliencehubv2.types.experiment_details
 
     out: ExperimentDetailsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehubv2.types.experiment_details.deserialize_json(item))
+        out.append(
+            capo_resiliencehubv2.types.experiment_details._deserialize_json(item)
+        )
     return out

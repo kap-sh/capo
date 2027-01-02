@@ -16,25 +16,25 @@ class ConnectivityInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConnectivityInfo) -> dict:
+def _serialize_aws_json_1_0(value: ConnectivityInfo) -> dict:
     out: dict = {}
     import capo_evs.types.route_server_peering_list
 
     out["privateRouteServerPeerings"] = (
-        capo_evs.types.route_server_peering_list.serialize_aws_json_1_0(
+        capo_evs.types.route_server_peering_list._serialize_aws_json_1_0(
             value["private_route_server_peerings"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ConnectivityInfo:
+def _deserialize_aws_json_1_0(data: dict) -> ConnectivityInfo:
     out: ConnectivityInfo = {}  # type: ignore[typeddict-item]
     if data.get("privateRouteServerPeerings") is not None:
         import capo_evs.types.route_server_peering_list
 
         out["private_route_server_peerings"] = (
-            capo_evs.types.route_server_peering_list.deserialize_aws_json_1_0(
+            capo_evs.types.route_server_peering_list._deserialize_aws_json_1_0(
                 data["privateRouteServerPeerings"]
             )
         )

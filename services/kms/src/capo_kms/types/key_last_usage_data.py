@@ -27,20 +27,20 @@ class KeyLastUsageData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> KeyLastUsageData:
+def _deserialize_aws_json_1_1(data: dict) -> KeyLastUsageData:
     out: KeyLastUsageData = {}  # type: ignore[typeddict-item]
     if data.get("Operation") is not None:
         import capo_kms.types.key_last_usage_tracking_operation
 
         out["operation"] = (
-            capo_kms.types.key_last_usage_tracking_operation.deserialize_aws_json_1_1(
+            capo_kms.types.key_last_usage_tracking_operation._deserialize_aws_json_1_1(
                 data["Operation"]
             )
         )
     if data.get("Timestamp") is not None:
         import capo_kms.types.date_type
 
-        out["timestamp"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["timestamp"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["Timestamp"]
         )
     if data.get("CloudTrailEventId") is not None:

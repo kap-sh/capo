@@ -14,7 +14,7 @@ class Contact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Contact) -> dict:
+def _serialize_json(value: Contact) -> dict:
     out: dict = {}
     out["contactArn"] = value["contact_arn"]
     return out

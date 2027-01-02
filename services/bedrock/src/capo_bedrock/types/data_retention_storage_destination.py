@@ -10,9 +10,9 @@ DataRetentionStorageDestination: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRetentionStorageDestination) -> str:
+def _serialize_json(value: DataRetentionStorageDestination) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataRetentionStorageDestination:
+def _deserialize_json(data: str) -> DataRetentionStorageDestination:
     return cast(DataRetentionStorageDestination, data)

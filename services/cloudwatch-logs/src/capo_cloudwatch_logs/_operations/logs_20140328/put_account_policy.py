@@ -38,27 +38,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_cloudwatch_logs.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cloudwatch_logs.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_cloudwatch_logs.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationAbortedException":
-            raise capo_cloudwatch_logs.errors.operation_aborted_exception.OperationAbortedException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.operation_aborted_exception.OperationAbortedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_cloudwatch_logs.errors.service_unavailable_exception.ServiceUnavailableException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.service_unavailable_exception.ServiceUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_cloudwatch_logs.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_cloudwatch_logs.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_logs.types.put_account_policy_response.PutAccountPolicyResponse:
-    out: capo_cloudwatch_logs.types.put_account_policy_response.PutAccountPolicyResponse = capo_cloudwatch_logs.types.put_account_policy_response.deserialize_aws_json_1_1(
+    out: capo_cloudwatch_logs.types.put_account_policy_response.PutAccountPolicyResponse = capo_cloudwatch_logs.types.put_account_policy_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -77,7 +77,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch_logs.types.put_account_policy_response.PutAccountPolicyResponse:
-    out: capo_cloudwatch_logs.types.put_account_policy_response.PutAccountPolicyResponse = capo_cloudwatch_logs.types.put_account_policy_response.deserialize_aws_json_1_1(
+    out: capo_cloudwatch_logs.types.put_account_policy_response.PutAccountPolicyResponse = capo_cloudwatch_logs.types.put_account_policy_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -128,7 +128,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Logs_20140328.PutAccountPolicy"
     body: bytes | None = json.dumps(
-        capo_cloudwatch_logs.types.put_account_policy_request.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.put_account_policy_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

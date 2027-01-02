@@ -9,21 +9,21 @@ Composition: TypeAlias = list["capo_elastic_transcoder.types.clip.Clip"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Composition) -> list:
+def _serialize_json(value: Composition) -> list:
     import capo_elastic_transcoder.types.clip
 
     out: list = []
     for item in value:
-        out.append(capo_elastic_transcoder.types.clip.serialize_json(item))
+        out.append(capo_elastic_transcoder.types.clip._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Composition:
+def _deserialize_json(data: list) -> Composition:
     import capo_elastic_transcoder.types.clip
 
     out: Composition = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elastic_transcoder.types.clip.deserialize_json(item))
+        out.append(capo_elastic_transcoder.types.clip._deserialize_json(item))
     return out

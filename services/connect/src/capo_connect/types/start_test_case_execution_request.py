@@ -20,7 +20,7 @@ class StartTestCaseExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTestCaseExecutionRequest) -> dict:
+def _serialize_json(value: StartTestCaseExecutionRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]

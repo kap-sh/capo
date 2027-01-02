@@ -21,14 +21,14 @@ class CreateVirtualEdgeNetworkGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateVirtualEdgeNetworkGatewayResult:
+def _deserialize_ec2_query(el: Element) -> CreateVirtualEdgeNetworkGatewayResult:
     out: CreateVirtualEdgeNetworkGatewayResult = {}  # type: ignore[typeddict-item]
     child_virtual_edge_network_gateway = el.find("virtualEdgeNetworkGateway")
     if child_virtual_edge_network_gateway is not None:
         import capo_ec2.types.virtual_edge_network_gateway
 
         out["virtual_edge_network_gateway"] = (
-            capo_ec2.types.virtual_edge_network_gateway.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway._deserialize_ec2_query(
                 child_virtual_edge_network_gateway
             )
         )

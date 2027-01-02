@@ -19,13 +19,13 @@ class ListImageSetVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListImageSetVersionsResponse:
+def _deserialize_json(data: dict) -> ListImageSetVersionsResponse:
     out: ListImageSetVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("imageSetPropertiesList") is not None:
         import capo_medical_imaging.types.image_set_properties_list
 
         out["image_set_properties_list"] = (
-            capo_medical_imaging.types.image_set_properties_list.deserialize_json(
+            capo_medical_imaging.types.image_set_properties_list._deserialize_json(
                 data["imageSetPropertiesList"]
             )
         )

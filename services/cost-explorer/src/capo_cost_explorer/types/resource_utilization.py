@@ -16,13 +16,13 @@ class ResourceUtilization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceUtilization:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceUtilization:
     out: ResourceUtilization = {}  # type: ignore[typeddict-item]
     if data.get("EC2ResourceUtilization") is not None:
         import capo_cost_explorer.types.ec2_resource_utilization
 
         out["ec2_resource_utilization"] = (
-            capo_cost_explorer.types.ec2_resource_utilization.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.ec2_resource_utilization._deserialize_aws_json_1_1(
                 data["EC2ResourceUtilization"]
             )
         )

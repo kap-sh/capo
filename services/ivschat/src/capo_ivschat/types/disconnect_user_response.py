@@ -8,6 +8,6 @@ class DisconnectUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisconnectUserResponse:
+def _deserialize_json(data: dict) -> DisconnectUserResponse:
     out: DisconnectUserResponse = {}  # type: ignore[typeddict-item]
     return out

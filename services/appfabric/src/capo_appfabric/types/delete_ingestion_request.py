@@ -16,6 +16,6 @@ class DeleteIngestionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIngestionRequest) -> dict:
+def _serialize_json(value: DeleteIngestionRequest) -> dict:
     out: dict = {}
     return out

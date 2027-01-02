@@ -16,35 +16,35 @@ class OcsfDateFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OcsfDateFilter) -> dict:
+def _serialize_json(value: OcsfDateFilter) -> dict:
     out: dict = {}
     if "field_name" in value:
         import capo_securityhub.types.ocsf_date_field
 
-        out["FieldName"] = capo_securityhub.types.ocsf_date_field.serialize_json(
+        out["FieldName"] = capo_securityhub.types.ocsf_date_field._serialize_json(
             value["field_name"]
         )
     if "filter" in value:
         import capo_securityhub.types.date_filter
 
-        out["Filter"] = capo_securityhub.types.date_filter.serialize_json(
+        out["Filter"] = capo_securityhub.types.date_filter._serialize_json(
             value["filter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OcsfDateFilter:
+def _deserialize_json(data: dict) -> OcsfDateFilter:
     out: OcsfDateFilter = {}  # type: ignore[typeddict-item]
     if data.get("FieldName") is not None:
         import capo_securityhub.types.ocsf_date_field
 
-        out["field_name"] = capo_securityhub.types.ocsf_date_field.deserialize_json(
+        out["field_name"] = capo_securityhub.types.ocsf_date_field._deserialize_json(
             data["FieldName"]
         )
     if data.get("Filter") is not None:
         import capo_securityhub.types.date_filter
 
-        out["filter"] = capo_securityhub.types.date_filter.deserialize_json(
+        out["filter"] = capo_securityhub.types.date_filter._deserialize_json(
             data["Filter"]
         )
     return out

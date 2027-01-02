@@ -22,7 +22,7 @@ class IntentClassificationTestResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntentClassificationTestResultItem:
+def _deserialize_json(data: dict) -> IntentClassificationTestResultItem:
     out: IntentClassificationTestResultItem = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:
         out["intent_name"] = data["intentName"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> IntentClassificationTestResultItem:
         import capo_lex_models_v2.types.intent_classification_test_result_item_counts
 
         out["result_counts"] = (
-            capo_lex_models_v2.types.intent_classification_test_result_item_counts.deserialize_json(
+            capo_lex_models_v2.types.intent_classification_test_result_item_counts._deserialize_json(
                 data["resultCounts"]
             )
         )

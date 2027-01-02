@@ -11,12 +11,12 @@ InboundIntegrationsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InboundIntegrationsList:
+def _deserialize_aws_json_1_1(data: list) -> InboundIntegrationsList:
     import capo_glue.types.inbound_integration
 
     out: InboundIntegrationsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.inbound_integration.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.inbound_integration._deserialize_aws_json_1_1(item))
     return out

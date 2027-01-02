@@ -17,6 +17,6 @@ class ListWirelessGatewaysRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWirelessGatewaysRequest) -> dict:
+def _serialize_json(value: ListWirelessGatewaysRequest) -> dict:
     out: dict = {}
     return out

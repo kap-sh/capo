@@ -31,19 +31,19 @@ class MonitoringConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitoringConfig) -> dict:
+def _serialize_json(value: MonitoringConfig) -> dict:
     out: dict = {}
     if "thumbnail_state" in value:
         import capo_mediaconnect.types.thumbnail_state
 
-        out["thumbnailState"] = capo_mediaconnect.types.thumbnail_state.serialize_json(
+        out["thumbnailState"] = capo_mediaconnect.types.thumbnail_state._serialize_json(
             value["thumbnail_state"]
         )
     if "audio_monitoring_settings" in value:
         import capo_mediaconnect.types.__list_of_audio_monitoring_setting
 
         out["audioMonitoringSettings"] = (
-            capo_mediaconnect.types.__list_of_audio_monitoring_setting.serialize_json(
+            capo_mediaconnect.types.__list_of_audio_monitoring_setting._serialize_json(
                 value["audio_monitoring_settings"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: MonitoringConfig) -> dict:
         import capo_mediaconnect.types.content_quality_analysis_state
 
         out["contentQualityAnalysisState"] = (
-            capo_mediaconnect.types.content_quality_analysis_state.serialize_json(
+            capo_mediaconnect.types.content_quality_analysis_state._serialize_json(
                 value["content_quality_analysis_state"]
             )
         )
@@ -59,20 +59,20 @@ def serialize_json(value: MonitoringConfig) -> dict:
         import capo_mediaconnect.types.__list_of_video_monitoring_setting
 
         out["videoMonitoringSettings"] = (
-            capo_mediaconnect.types.__list_of_video_monitoring_setting.serialize_json(
+            capo_mediaconnect.types.__list_of_video_monitoring_setting._serialize_json(
                 value["video_monitoring_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MonitoringConfig:
+def _deserialize_json(data: dict) -> MonitoringConfig:
     out: MonitoringConfig = {}  # type: ignore[typeddict-item]
     if data.get("thumbnailState") is not None:
         import capo_mediaconnect.types.thumbnail_state
 
         out["thumbnail_state"] = (
-            capo_mediaconnect.types.thumbnail_state.deserialize_json(
+            capo_mediaconnect.types.thumbnail_state._deserialize_json(
                 data["thumbnailState"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> MonitoringConfig:
         import capo_mediaconnect.types.__list_of_audio_monitoring_setting
 
         out["audio_monitoring_settings"] = (
-            capo_mediaconnect.types.__list_of_audio_monitoring_setting.deserialize_json(
+            capo_mediaconnect.types.__list_of_audio_monitoring_setting._deserialize_json(
                 data["audioMonitoringSettings"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> MonitoringConfig:
         import capo_mediaconnect.types.content_quality_analysis_state
 
         out["content_quality_analysis_state"] = (
-            capo_mediaconnect.types.content_quality_analysis_state.deserialize_json(
+            capo_mediaconnect.types.content_quality_analysis_state._deserialize_json(
                 data["contentQualityAnalysisState"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> MonitoringConfig:
         import capo_mediaconnect.types.__list_of_video_monitoring_setting
 
         out["video_monitoring_settings"] = (
-            capo_mediaconnect.types.__list_of_video_monitoring_setting.deserialize_json(
+            capo_mediaconnect.types.__list_of_video_monitoring_setting._deserialize_json(
                 data["videoMonitoringSettings"]
             )
         )

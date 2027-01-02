@@ -26,7 +26,7 @@ class ListPointInTimeRecoveriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPointInTimeRecoveriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPointInTimeRecoveriesRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     if "next_token" in value:

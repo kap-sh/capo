@@ -16,7 +16,7 @@ class UpdateDatasetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDatasetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDatasetRequest) -> dict:
     out: dict = {}
     out["datasetArn"] = value["dataset_arn"]
     out["schemaArn"] = value["schema_arn"]

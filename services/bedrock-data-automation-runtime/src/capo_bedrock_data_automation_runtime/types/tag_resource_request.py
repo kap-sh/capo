@@ -15,13 +15,13 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["resourceARN"] = value["resource_arn"]
     import capo_bedrock_data_automation_runtime.types.tag_list
 
     out["tags"] = (
-        capo_bedrock_data_automation_runtime.types.tag_list.serialize_aws_json_1_1(
+        capo_bedrock_data_automation_runtime.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     )

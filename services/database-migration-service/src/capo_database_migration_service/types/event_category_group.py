@@ -19,7 +19,7 @@ class EventCategoryGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventCategoryGroup:
+def _deserialize_aws_json_1_1(data: dict) -> EventCategoryGroup:
     out: EventCategoryGroup = {}  # type: ignore[typeddict-item]
     if data.get("SourceType") is not None:
         out["source_type"] = data["SourceType"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventCategoryGroup:
         import capo_database_migration_service.types.event_categories_list
 
         out["event_categories"] = (
-            capo_database_migration_service.types.event_categories_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.event_categories_list._deserialize_aws_json_1_1(
                 data["EventCategories"]
             )
         )

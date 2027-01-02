@@ -9,9 +9,9 @@ SmallMultiplesAxisPlacement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmallMultiplesAxisPlacement) -> str:
+def _serialize_json(value: SmallMultiplesAxisPlacement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SmallMultiplesAxisPlacement:
+def _deserialize_json(data: str) -> SmallMultiplesAxisPlacement:
     return cast(SmallMultiplesAxisPlacement, data)

@@ -11,19 +11,19 @@ InstanceCountList: TypeAlias = list["capo_ec2.types.instance_count.InstanceCount
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceCountList:
+def _deserialize_ec2_query(el: Element) -> InstanceCountList:
     import capo_ec2.types.instance_count
 
     out: InstanceCountList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.instance_count.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_count._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceCountList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceCountList:
     import capo_ec2.types.instance_count
 
     out: InstanceCountList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.instance_count.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_count._deserialize_ec2_query(child))
     return out

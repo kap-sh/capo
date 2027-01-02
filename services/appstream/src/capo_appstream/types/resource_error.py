@@ -20,13 +20,13 @@ class ResourceError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceError:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceError:
     out: ResourceError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_appstream.types.fleet_error_code
 
         out["error_code"] = (
-            capo_appstream.types.fleet_error_code.deserialize_aws_json_1_1(
+            capo_appstream.types.fleet_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceError:
         import capo_appstream.types.timestamp
 
         out["error_timestamp"] = (
-            capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+            capo_appstream.types.timestamp._deserialize_aws_json_1_1(
                 data["ErrorTimestamp"]
             )
         )
@@ -44,12 +44,12 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceError:
+def _deserialize_cbor(data: dict) -> ResourceError:
     out: ResourceError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_appstream.types.fleet_error_code
 
-        out["error_code"] = capo_appstream.types.fleet_error_code.deserialize_cbor(
+        out["error_code"] = capo_appstream.types.fleet_error_code._deserialize_cbor(
             data["ErrorCode"]
         )
     if data.get("ErrorMessage") is not None:
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> ResourceError:
     if data.get("ErrorTimestamp") is not None:
         import capo_appstream.types.timestamp
 
-        out["error_timestamp"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["error_timestamp"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["ErrorTimestamp"]
         )
     return out

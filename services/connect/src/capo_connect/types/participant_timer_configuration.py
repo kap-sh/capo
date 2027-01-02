@@ -20,23 +20,23 @@ class ParticipantTimerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantTimerConfiguration) -> dict:
+def _serialize_json(value: ParticipantTimerConfiguration) -> dict:
     out: dict = {}
     import capo_connect.types.timer_eligible_participant_roles
 
     out["ParticipantRole"] = (
-        capo_connect.types.timer_eligible_participant_roles.serialize_json(
+        capo_connect.types.timer_eligible_participant_roles._serialize_json(
             value["participant_role"]
         )
     )
     import capo_connect.types.participant_timer_type
 
-    out["TimerType"] = capo_connect.types.participant_timer_type.serialize_json(
+    out["TimerType"] = capo_connect.types.participant_timer_type._serialize_json(
         value["timer_type"]
     )
     import capo_connect.types.participant_timer_value
 
-    out["TimerValue"] = capo_connect.types.participant_timer_value.serialize_json(
+    out["TimerValue"] = capo_connect.types.participant_timer_value._serialize_json(
         value["timer_value"]
     )
     return out

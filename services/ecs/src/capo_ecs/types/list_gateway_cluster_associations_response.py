@@ -19,13 +19,13 @@ class ListGatewayClusterAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGatewayClusterAssociationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListGatewayClusterAssociationsResponse:
     out: ListGatewayClusterAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayClusterAssociations") is not None:
         import capo_ecs.types.gateway_cluster_association_summary_list
 
         out["gateway_cluster_associations"] = (
-            capo_ecs.types.gateway_cluster_association_summary_list.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_cluster_association_summary_list._deserialize_aws_json_1_1(
                 data["gatewayClusterAssociations"]
             )
         )

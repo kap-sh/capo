@@ -36,7 +36,7 @@ class Parameter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: Parameter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -55,7 +55,7 @@ def serialize_query(
     if "apply_type" in value:
         import capo_redshift.types.parameter_apply_type
 
-        capo_redshift.types.parameter_apply_type.serialize_query(
+        capo_redshift.types.parameter_apply_type._serialize_query(
             value["apply_type"], pairs, f"{key_prefix}ApplyType"
         )
     if "is_modifiable" in value:
@@ -68,7 +68,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> Parameter:
+def _deserialize_query(el: Element) -> Parameter:
     out: Parameter = {}  # type: ignore[typeddict-item]
     child_parameter_name = el.find("ParameterName")
     if child_parameter_name is not None:
@@ -92,7 +92,7 @@ def deserialize_query(el: Element) -> Parameter:
     if child_apply_type is not None:
         import capo_redshift.types.parameter_apply_type
 
-        out["apply_type"] = capo_redshift.types.parameter_apply_type.deserialize_query(
+        out["apply_type"] = capo_redshift.types.parameter_apply_type._deserialize_query(
             child_apply_type
         )
     child_is_modifiable = el.find("IsModifiable")

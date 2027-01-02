@@ -11,12 +11,12 @@ EksContainerDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EksContainerDetails:
+def _deserialize_json(data: list) -> EksContainerDetails:
     import capo_batch.types.eks_container_detail
 
     out: EksContainerDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.eks_container_detail.deserialize_json(item))
+        out.append(capo_batch.types.eks_container_detail._deserialize_json(item))
     return out

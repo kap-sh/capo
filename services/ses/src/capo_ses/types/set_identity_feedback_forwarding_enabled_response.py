@@ -10,6 +10,6 @@ class SetIdentityFeedbackForwardingEnabledResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetIdentityFeedbackForwardingEnabledResponse:
+def _deserialize_query(el: Element) -> SetIdentityFeedbackForwardingEnabledResponse:
     out: SetIdentityFeedbackForwardingEnabledResponse = {}  # type: ignore[typeddict-item]
     return out

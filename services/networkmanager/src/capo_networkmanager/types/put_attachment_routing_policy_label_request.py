@@ -25,7 +25,7 @@ class PutAttachmentRoutingPolicyLabelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAttachmentRoutingPolicyLabelRequest) -> dict:
+def _serialize_json(value: PutAttachmentRoutingPolicyLabelRequest) -> dict:
     out: dict = {}
     out["CoreNetworkId"] = value["core_network_id"]
     out["AttachmentId"] = value["attachment_id"]

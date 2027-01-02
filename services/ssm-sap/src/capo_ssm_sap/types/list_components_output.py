@@ -19,12 +19,12 @@ class ListComponentsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListComponentsOutput:
+def _deserialize_json(data: dict) -> ListComponentsOutput:
     out: ListComponentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Components") is not None:
         import capo_ssm_sap.types.component_summary_list
 
-        out["components"] = capo_ssm_sap.types.component_summary_list.deserialize_json(
+        out["components"] = capo_ssm_sap.types.component_summary_list._deserialize_json(
             data["Components"]
         )
     if data.get("NextToken") is not None:

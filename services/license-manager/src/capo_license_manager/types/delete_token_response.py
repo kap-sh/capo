@@ -8,6 +8,6 @@ class DeleteTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteTokenResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteTokenResponse:
     out: DeleteTokenResponse = {}  # type: ignore[typeddict-item]
     return out

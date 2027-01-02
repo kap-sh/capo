@@ -9,20 +9,20 @@ ExternalIds: TypeAlias = list["capo_identitystore.types.external_id.ExternalId"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExternalIds:
+def _deserialize_aws_json_1_1(data: list) -> ExternalIds:
     import capo_identitystore.types.external_id
 
     out: ExternalIds = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_identitystore.types.external_id.deserialize_aws_json_1_1(item))
+        out.append(capo_identitystore.types.external_id._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: ExternalIds) -> list[Any]:
+def _redact_sensitive(value: ExternalIds) -> list[Any]:
     import capo_identitystore.types.external_id
 
     return [
-        capo_identitystore.types.external_id.redact_sensitive(item) for item in value
+        capo_identitystore.types.external_id._redact_sensitive(item) for item in value
     ]

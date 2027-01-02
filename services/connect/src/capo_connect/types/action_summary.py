@@ -14,12 +14,12 @@ class ActionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionSummary:
+def _deserialize_json(data: dict) -> ActionSummary:
     out: ActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ActionType") is not None:
         import capo_connect.types.action_type
 
-        out["action_type"] = capo_connect.types.action_type.deserialize_json(
+        out["action_type"] = capo_connect.types.action_type._deserialize_json(
             data["ActionType"]
         )
     else:

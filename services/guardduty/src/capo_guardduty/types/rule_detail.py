@@ -65,7 +65,7 @@ class RuleDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuleDetail:
+def _deserialize_json(data: dict) -> RuleDetail:
     out: RuleDetail = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:
         out["rule_id"] = data["ruleId"]
@@ -78,14 +78,16 @@ def deserialize_json(data: dict) -> RuleDetail:
     if data.get("severity") is not None:
         import capo_guardduty.types.detection_rule_severity
 
-        out["severity"] = capo_guardduty.types.detection_rule_severity.deserialize_json(
-            data["severity"]
+        out["severity"] = (
+            capo_guardduty.types.detection_rule_severity._deserialize_json(
+                data["severity"]
+            )
         )
     if data.get("dataSource") is not None:
         import capo_guardduty.types.detection_rule_data_source
 
         out["data_source"] = (
-            capo_guardduty.types.detection_rule_data_source.deserialize_json(
+            capo_guardduty.types.detection_rule_data_source._deserialize_json(
                 data["dataSource"]
             )
         )
@@ -98,39 +100,39 @@ def deserialize_json(data: dict) -> RuleDetail:
     if data.get("definition") is not None:
         import capo_guardduty.types.rule_definition
 
-        out["definition"] = capo_guardduty.types.rule_definition.deserialize_json(
+        out["definition"] = capo_guardduty.types.rule_definition._deserialize_json(
             data["definition"]
         )
     if data.get("language") is not None:
         import capo_guardduty.types.rule_language
 
-        out["language"] = capo_guardduty.types.rule_language.deserialize_json(
+        out["language"] = capo_guardduty.types.rule_language._deserialize_json(
             data["language"]
         )
     if data.get("schema") is not None:
         import capo_guardduty.types.rule_schema
 
-        out["schema"] = capo_guardduty.types.rule_schema.deserialize_json(
+        out["schema"] = capo_guardduty.types.rule_schema._deserialize_json(
             data["schema"]
         )
     if data.get("runtimeMonitoringDetails") is not None:
         import capo_guardduty.types.detection_rule_runtime_monitoring_details
 
         out["runtime_monitoring_details"] = (
-            capo_guardduty.types.detection_rule_runtime_monitoring_details.deserialize_json(
+            capo_guardduty.types.detection_rule_runtime_monitoring_details._deserialize_json(
                 data["runtimeMonitoringDetails"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["created_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["created_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["updated_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

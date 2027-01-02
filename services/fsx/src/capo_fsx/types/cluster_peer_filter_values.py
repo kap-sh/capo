@@ -11,5 +11,5 @@ ClusterPeerFilterValues: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterPeerFilterValues) -> list:
+def _serialize_aws_json_1_1(value: ClusterPeerFilterValues) -> list:
     return list(value)

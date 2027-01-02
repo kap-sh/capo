@@ -15,7 +15,7 @@ class AccountQuotas(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountQuotas:
+def _deserialize_json(data: dict) -> AccountQuotas:
     out: AccountQuotas = {}  # type: ignore[typeddict-item]
     if data.get("maxTotalArmVCpus") is not None:
         out["max_total_arm_v_cpus"] = data["maxTotalArmVCpus"]

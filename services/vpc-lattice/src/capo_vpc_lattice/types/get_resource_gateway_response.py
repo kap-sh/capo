@@ -62,7 +62,7 @@ class GetResourceGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceGatewayResponse:
+def _deserialize_json(data: dict) -> GetResourceGatewayResponse:
     out: GetResourceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> GetResourceGatewayResponse:
     if data.get("subnetIds") is not None:
         import capo_vpc_lattice.types.subnet_list
 
-        out["subnet_ids"] = capo_vpc_lattice.types.subnet_list.deserialize_json(
+        out["subnet_ids"] = capo_vpc_lattice.types.subnet_list._deserialize_json(
             data["subnetIds"]
         )
     if data.get("serviceManaged") is not None:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetResourceGatewayResponse:
         import capo_vpc_lattice.types.security_group_list
 
         out["security_group_ids"] = (
-            capo_vpc_lattice.types.security_group_list.deserialize_json(
+            capo_vpc_lattice.types.security_group_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )
@@ -101,13 +101,13 @@ def deserialize_json(data: dict) -> GetResourceGatewayResponse:
     if data.get("createdAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["created_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["created_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["last_updated_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     return out

@@ -22,7 +22,7 @@ class ListProfileObjectsItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProfileObjectsItem:
+def _deserialize_json(data: dict) -> ListProfileObjectsItem:
     out: ListProfileObjectsItem = {}  # type: ignore[typeddict-item]
     if data.get("ObjectTypeName") is not None:
         out["object_type_name"] = data["ObjectTypeName"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ListProfileObjectsItem:
     return out
 
 
-def redact_sensitive(value: ListProfileObjectsItem) -> dict[str, Any]:
+def _redact_sensitive(value: ListProfileObjectsItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "object" in value:
         out["object"] = "*** Sensitive Data Redacted ***"

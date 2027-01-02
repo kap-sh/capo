@@ -32,7 +32,7 @@ class AgentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentSummary:
+def _deserialize_json(data: dict) -> AgentSummary:
     out: AgentSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> AgentSummary:
     if data.get("CreatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> AgentSummary:
     if data.get("UpdatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["updated_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:

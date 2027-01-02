@@ -21,13 +21,13 @@ class BatchGetServiceLevelObjectiveBudgetReportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetServiceLevelObjectiveBudgetReportOutput:
+def _deserialize_json(data: dict) -> BatchGetServiceLevelObjectiveBudgetReportOutput:
     out: BatchGetServiceLevelObjectiveBudgetReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_application_signals.types._prelude.timestamp
 
         out["timestamp"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["Timestamp"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> BatchGetServiceLevelObjectiveBudgetReportOut
         import capo_application_signals.types.service_level_objective_budget_reports
 
         out["reports"] = (
-            capo_application_signals.types.service_level_objective_budget_reports.deserialize_json(
+            capo_application_signals.types.service_level_objective_budget_reports._deserialize_json(
                 data["Reports"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> BatchGetServiceLevelObjectiveBudgetReportOut
         import capo_application_signals.types.service_level_objective_budget_report_errors
 
         out["errors"] = (
-            capo_application_signals.types.service_level_objective_budget_report_errors.deserialize_json(
+            capo_application_signals.types.service_level_objective_budget_report_errors._deserialize_json(
                 data["Errors"]
             )
         )

@@ -26,7 +26,7 @@ class FederatedCatalog(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FederatedCatalog) -> dict:
+def _serialize_aws_json_1_1(value: FederatedCatalog) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["Identifier"] = value["identifier"]
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: FederatedCatalog) -> dict:
         import capo_glue.types.sync_configuration
 
         out["SyncConfiguration"] = (
-            capo_glue.types.sync_configuration.serialize_aws_json_1_1(
+            capo_glue.types.sync_configuration._serialize_aws_json_1_1(
                 value["sync_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FederatedCatalog:
+def _deserialize_aws_json_1_1(data: dict) -> FederatedCatalog:
     out: FederatedCatalog = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> FederatedCatalog:
         import capo_glue.types.sync_configuration
 
         out["sync_configuration"] = (
-            capo_glue.types.sync_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.sync_configuration._deserialize_aws_json_1_1(
                 data["SyncConfiguration"]
             )
         )

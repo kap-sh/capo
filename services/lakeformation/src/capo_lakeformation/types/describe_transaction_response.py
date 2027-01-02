@@ -16,13 +16,13 @@ class DescribeTransactionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTransactionResponse:
+def _deserialize_json(data: dict) -> DescribeTransactionResponse:
     out: DescribeTransactionResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransactionDescription") is not None:
         import capo_lakeformation.types.transaction_description
 
         out["transaction_description"] = (
-            capo_lakeformation.types.transaction_description.deserialize_json(
+            capo_lakeformation.types.transaction_description._deserialize_json(
                 data["TransactionDescription"]
             )
         )

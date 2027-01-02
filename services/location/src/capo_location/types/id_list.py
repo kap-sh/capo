@@ -9,5 +9,5 @@ IdList: TypeAlias = list["capo_location.types.id.Id"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdList) -> list:
+def _serialize_json(value: IdList) -> list:
     return list(value)

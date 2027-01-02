@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceException":
-            raise capo_braket.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_braket.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_braket.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_braket.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_braket.errors.validation_exception.ValidationException.from_json(
+            raise capo_braket.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:

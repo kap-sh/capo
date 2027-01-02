@@ -16,7 +16,7 @@ class KinesisParameters(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: KinesisParameters) -> dict:
+def _serialize_cbor(value: KinesisParameters) -> dict:
     out: dict = {}
     if "partition_key" in value:
         out["PartitionKey"] = value["partition_key"]
@@ -25,7 +25,7 @@ def serialize_cbor(value: KinesisParameters) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> KinesisParameters:
+def _deserialize_cbor(data: dict) -> KinesisParameters:
     out: KinesisParameters = {}  # type: ignore[typeddict-item]
     if data.get("PartitionKey") is not None:
         out["partition_key"] = data["PartitionKey"]

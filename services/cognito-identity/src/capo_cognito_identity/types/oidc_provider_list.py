@@ -9,9 +9,9 @@ OIDCProviderList: TypeAlias = list["capo_cognito_identity.types.arn_string.ARNSt
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OIDCProviderList) -> list:
+def _serialize_aws_json_1_1(value: OIDCProviderList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> OIDCProviderList:
+def _deserialize_aws_json_1_1(data: list) -> OIDCProviderList:
     return [item for item in data if item is not None]

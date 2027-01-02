@@ -38,7 +38,7 @@ class ListedCertificate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListedCertificate:
+def _deserialize_aws_json_1_1(data: dict) -> ListedCertificate:
     out: ListedCertificate = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListedCertificate:
         import capo_transfer.types.certificate_usage_type
 
         out["usage"] = (
-            capo_transfer.types.certificate_usage_type.deserialize_aws_json_1_1(
+            capo_transfer.types.certificate_usage_type._deserialize_aws_json_1_1(
                 data["Usage"]
             )
         )
@@ -56,26 +56,26 @@ def deserialize_aws_json_1_1(data: dict) -> ListedCertificate:
         import capo_transfer.types.certificate_status_type
 
         out["status"] = (
-            capo_transfer.types.certificate_status_type.deserialize_aws_json_1_1(
+            capo_transfer.types.certificate_status_type._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("ActiveDate") is not None:
         import capo_transfer.types.cert_date
 
-        out["active_date"] = capo_transfer.types.cert_date.deserialize_aws_json_1_1(
+        out["active_date"] = capo_transfer.types.cert_date._deserialize_aws_json_1_1(
             data["ActiveDate"]
         )
     if data.get("InactiveDate") is not None:
         import capo_transfer.types.cert_date
 
-        out["inactive_date"] = capo_transfer.types.cert_date.deserialize_aws_json_1_1(
+        out["inactive_date"] = capo_transfer.types.cert_date._deserialize_aws_json_1_1(
             data["InactiveDate"]
         )
     if data.get("Type") is not None:
         import capo_transfer.types.certificate_type
 
-        out["type"] = capo_transfer.types.certificate_type.deserialize_aws_json_1_1(
+        out["type"] = capo_transfer.types.certificate_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Description") is not None:

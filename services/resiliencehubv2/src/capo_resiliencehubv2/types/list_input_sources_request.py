@@ -20,6 +20,6 @@ class ListInputSourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInputSourcesRequest) -> dict:
+def _serialize_json(value: ListInputSourcesRequest) -> dict:
     out: dict = {}
     return out

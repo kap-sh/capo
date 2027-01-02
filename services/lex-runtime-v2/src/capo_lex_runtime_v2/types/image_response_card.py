@@ -22,7 +22,7 @@ class ImageResponseCard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageResponseCard) -> dict:
+def _serialize_json(value: ImageResponseCard) -> dict:
     out: dict = {}
     out["title"] = value["title"]
     if "subtitle" in value:
@@ -32,13 +32,13 @@ def serialize_json(value: ImageResponseCard) -> dict:
     if "buttons" in value:
         import capo_lex_runtime_v2.types.buttons_list
 
-        out["buttons"] = capo_lex_runtime_v2.types.buttons_list.serialize_json(
+        out["buttons"] = capo_lex_runtime_v2.types.buttons_list._serialize_json(
             value["buttons"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImageResponseCard:
+def _deserialize_json(data: dict) -> ImageResponseCard:
     out: ImageResponseCard = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ImageResponseCard:
     if data.get("buttons") is not None:
         import capo_lex_runtime_v2.types.buttons_list
 
-        out["buttons"] = capo_lex_runtime_v2.types.buttons_list.deserialize_json(
+        out["buttons"] = capo_lex_runtime_v2.types.buttons_list._deserialize_json(
             data["buttons"]
         )
     return out

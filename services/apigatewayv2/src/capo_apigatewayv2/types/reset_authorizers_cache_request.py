@@ -16,6 +16,6 @@ class ResetAuthorizersCacheRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetAuthorizersCacheRequest) -> dict:
+def _serialize_json(value: ResetAuthorizersCacheRequest) -> dict:
     out: dict = {}
     return out

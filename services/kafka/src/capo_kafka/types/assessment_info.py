@@ -30,14 +30,14 @@ class AssessmentInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentInfo:
+def _deserialize_json(data: dict) -> AssessmentInfo:
     out: AssessmentInfo = {}  # type: ignore[typeddict-item]
     if data.get("assessmentArn") is not None:
         out["assessment_arn"] = data["assessmentArn"]
     if data.get("assessmentType") is not None:
         import capo_kafka.types.assessment_type
 
-        out["assessment_type"] = capo_kafka.types.assessment_type.deserialize_json(
+        out["assessment_type"] = capo_kafka.types.assessment_type._deserialize_json(
             data["assessmentType"]
         )
     if data.get("clusterArn") is not None:
@@ -45,17 +45,17 @@ def deserialize_json(data: dict) -> AssessmentInfo:
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("status") is not None:
         import capo_kafka.types.assessment_status
 
-        out["status"] = capo_kafka.types.assessment_status.deserialize_json(
+        out["status"] = capo_kafka.types.assessment_status._deserialize_json(
             data["status"]
         )
     if data.get("tags") is not None:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._deserialize_json(data["tags"])
     return out

@@ -20,7 +20,7 @@ class DataPathValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPathValue) -> dict:
+def _serialize_json(value: DataPathValue) -> dict:
     out: dict = {}
     if "field_id" in value:
         out["FieldId"] = value["field_id"]
@@ -29,13 +29,13 @@ def serialize_json(value: DataPathValue) -> dict:
     if "data_path_type" in value:
         import capo_quicksight.types.data_path_type
 
-        out["DataPathType"] = capo_quicksight.types.data_path_type.serialize_json(
+        out["DataPathType"] = capo_quicksight.types.data_path_type._serialize_json(
             value["data_path_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataPathValue:
+def _deserialize_json(data: dict) -> DataPathValue:
     out: DataPathValue = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -44,13 +44,13 @@ def deserialize_json(data: dict) -> DataPathValue:
     if data.get("DataPathType") is not None:
         import capo_quicksight.types.data_path_type
 
-        out["data_path_type"] = capo_quicksight.types.data_path_type.deserialize_json(
+        out["data_path_type"] = capo_quicksight.types.data_path_type._deserialize_json(
             data["DataPathType"]
         )
     return out
 
 
-def redact_sensitive(value: DataPathValue) -> dict[str, Any]:
+def _redact_sensitive(value: DataPathValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_value" in value:
         out["field_value"] = "*** Sensitive Data Redacted ***"

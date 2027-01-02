@@ -31,7 +31,7 @@ class StartSearchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSearchRequest) -> dict:
+def _serialize_json(value: StartSearchRequest) -> dict:
     out: dict = {}
     out["queryStatement"] = value["query_statement"]
     if "client_token" in value:
@@ -39,13 +39,13 @@ def serialize_json(value: StartSearchRequest) -> dict:
     if "search_type" in value:
         import capo_iotsitewise.types.search_type
 
-        out["searchType"] = capo_iotsitewise.types.search_type.serialize_json(
+        out["searchType"] = capo_iotsitewise.types.search_type._serialize_json(
             value["search_type"]
         )
     if "search_filters" in value:
         import capo_iotsitewise.types.search_filters
 
-        out["searchFilters"] = capo_iotsitewise.types.search_filters.serialize_json(
+        out["searchFilters"] = capo_iotsitewise.types.search_filters._serialize_json(
             value["search_filters"]
         )
     if "group_id" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: StartSearchRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartSearchRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartSearchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_statement" in value:
         out["query_statement"] = "*** Sensitive Data Redacted ***"

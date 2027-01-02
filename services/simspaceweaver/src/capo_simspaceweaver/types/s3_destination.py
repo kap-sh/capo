@@ -19,7 +19,7 @@ class S3Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Destination) -> dict:
+def _serialize_json(value: S3Destination) -> dict:
     out: dict = {}
     out["BucketName"] = value["bucket_name"]
     if "object_key_prefix" in value:

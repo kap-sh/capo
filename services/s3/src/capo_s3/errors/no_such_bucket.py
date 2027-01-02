@@ -12,7 +12,7 @@ class NoSuchBucket_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> NoSuchBucket_:
+def _deserialize_xml(el: Element) -> NoSuchBucket_:
     out: NoSuchBucket_ = {}  # type: ignore[typeddict-item]
     return out
 
@@ -40,7 +40,7 @@ class NoSuchBucket(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "NoSuchBucket":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

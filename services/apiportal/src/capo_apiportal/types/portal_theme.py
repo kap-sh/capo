@@ -20,28 +20,28 @@ class PortalTheme(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortalTheme) -> dict:
+def _serialize_json(value: PortalTheme) -> dict:
     out: dict = {}
     import capo_apiportal.types.custom_colors
 
-    out["customColors"] = capo_apiportal.types.custom_colors.serialize_json(
+    out["customColors"] = capo_apiportal.types.custom_colors._serialize_json(
         value["custom_colors"]
     )
     if "logo_uploaded_at" in value:
         import capo_apiportal.types._prelude.timestamp
 
-        out["logoUploadedAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
+        out["logoUploadedAt"] = capo_apiportal.types._prelude.timestamp._serialize_json(
             value["logo_uploaded_at"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PortalTheme:
+def _deserialize_json(data: dict) -> PortalTheme:
     out: PortalTheme = {}  # type: ignore[typeddict-item]
     if data.get("customColors") is not None:
         import capo_apiportal.types.custom_colors
 
-        out["custom_colors"] = capo_apiportal.types.custom_colors.deserialize_json(
+        out["custom_colors"] = capo_apiportal.types.custom_colors._deserialize_json(
             data["customColors"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> PortalTheme:
         import capo_apiportal.types._prelude.timestamp
 
         out["logo_uploaded_at"] = (
-            capo_apiportal.types._prelude.timestamp.deserialize_json(
+            capo_apiportal.types._prelude.timestamp._deserialize_json(
                 data["logoUploadedAt"]
             )
         )

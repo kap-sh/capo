@@ -14,6 +14,6 @@ class DeleteCloudWatchAlarmTemplateGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCloudWatchAlarmTemplateGroupRequest) -> dict:
+def _serialize_json(value: DeleteCloudWatchAlarmTemplateGroupRequest) -> dict:
     out: dict = {}
     return out

@@ -18,14 +18,14 @@ class GetAccessPointConfigurationForObjectLambdaResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetAccessPointConfigurationForObjectLambdaResult:
+def _deserialize_xml(el: Element) -> GetAccessPointConfigurationForObjectLambdaResult:
     out: GetAccessPointConfigurationForObjectLambdaResult = {}  # type: ignore[typeddict-item]
     child_configuration = el.find("Configuration")
     if child_configuration is not None:
         import capo_s3_control.types.object_lambda_configuration
 
         out["configuration"] = (
-            capo_s3_control.types.object_lambda_configuration.deserialize_xml(
+            capo_s3_control.types.object_lambda_configuration._deserialize_xml(
                 child_configuration
             )
         )

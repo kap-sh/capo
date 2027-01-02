@@ -19,7 +19,7 @@ class ScalingProcessQuery(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ScalingProcessQuery, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -30,6 +30,6 @@ def serialize_query(
     if "scaling_processes" in value:
         import capo_auto_scaling.types.process_names
 
-        capo_auto_scaling.types.process_names.serialize_query(
+        capo_auto_scaling.types.process_names._serialize_query(
             value["scaling_processes"], pairs, f"{key_prefix}ScalingProcesses"
         )

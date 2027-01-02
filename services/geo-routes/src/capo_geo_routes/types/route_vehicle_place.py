@@ -44,20 +44,20 @@ class RouteVehiclePlace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteVehiclePlace:
+def _deserialize_json(data: dict) -> RouteVehiclePlace:
     out: RouteVehiclePlace = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("OriginalPosition") is not None:
         import capo_geo_routes.types.position23
 
-        out["original_position"] = capo_geo_routes.types.position23.deserialize_json(
+        out["original_position"] = capo_geo_routes.types.position23._deserialize_json(
             data["OriginalPosition"]
         )
     if data.get("Position") is not None:
         import capo_geo_routes.types.position23
 
-        out["position"] = capo_geo_routes.types.position23.deserialize_json(
+        out["position"] = capo_geo_routes.types.position23._deserialize_json(
             data["Position"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> RouteVehiclePlace:
         import capo_geo_routes.types.route_side_of_street
 
         out["side_of_street"] = (
-            capo_geo_routes.types.route_side_of_street.deserialize_json(
+            capo_geo_routes.types.route_side_of_street._deserialize_json(
                 data["SideOfStreet"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> RouteVehiclePlace:
         import capo_geo_routes.types.route_access_point_details
 
         out["access_point_details"] = (
-            capo_geo_routes.types.route_access_point_details.deserialize_json(
+            capo_geo_routes.types.route_access_point_details._deserialize_json(
                 data["AccessPointDetails"]
             )
         )
@@ -84,20 +84,20 @@ def deserialize_json(data: dict) -> RouteVehiclePlace:
         import capo_geo_routes.types.route_station_details
 
         out["station_details"] = (
-            capo_geo_routes.types.route_station_details.deserialize_json(
+            capo_geo_routes.types.route_station_details._deserialize_json(
                 data["StationDetails"]
             )
         )
     if data.get("Type") is not None:
         import capo_geo_routes.types.route_vehicle_place_type
 
-        out["type"] = capo_geo_routes.types.route_vehicle_place_type.deserialize_json(
+        out["type"] = capo_geo_routes.types.route_vehicle_place_type._deserialize_json(
             data["Type"]
         )
     return out
 
 
-def redact_sensitive(value: RouteVehiclePlace) -> dict[str, Any]:
+def _redact_sensitive(value: RouteVehiclePlace) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -113,7 +113,7 @@ def redact_sensitive(value: RouteVehiclePlace) -> dict[str, Any]:
         import capo_geo_routes.types.route_station_details
 
         out["station_details"] = (
-            capo_geo_routes.types.route_station_details.redact_sensitive(
+            capo_geo_routes.types.route_station_details._redact_sensitive(
                 value["station_details"]
             )
         )

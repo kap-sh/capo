@@ -7,9 +7,9 @@ FuotaTaskType: TypeAlias = Literal["LoRaWAN",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FuotaTaskType) -> str:
+def _serialize_json(value: FuotaTaskType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FuotaTaskType:
+def _deserialize_json(data: str) -> FuotaTaskType:
     return cast(FuotaTaskType, data)

@@ -41,13 +41,13 @@ class PostFulfillmentStatusSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostFulfillmentStatusSpecification) -> dict:
+def _serialize_json(value: PostFulfillmentStatusSpecification) -> dict:
     out: dict = {}
     if "success_response" in value:
         import capo_lex_models_v2.types.response_specification
 
         out["successResponse"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["success_response"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: PostFulfillmentStatusSpecification) -> dict:
         import capo_lex_models_v2.types.response_specification
 
         out["failureResponse"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["failure_response"]
             )
         )
@@ -63,62 +63,62 @@ def serialize_json(value: PostFulfillmentStatusSpecification) -> dict:
         import capo_lex_models_v2.types.response_specification
 
         out["timeoutResponse"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["timeout_response"]
             )
         )
     if "success_next_step" in value:
         import capo_lex_models_v2.types.dialog_state
 
-        out["successNextStep"] = capo_lex_models_v2.types.dialog_state.serialize_json(
+        out["successNextStep"] = capo_lex_models_v2.types.dialog_state._serialize_json(
             value["success_next_step"]
         )
     if "success_conditional" in value:
         import capo_lex_models_v2.types.conditional_specification
 
         out["successConditional"] = (
-            capo_lex_models_v2.types.conditional_specification.serialize_json(
+            capo_lex_models_v2.types.conditional_specification._serialize_json(
                 value["success_conditional"]
             )
         )
     if "failure_next_step" in value:
         import capo_lex_models_v2.types.dialog_state
 
-        out["failureNextStep"] = capo_lex_models_v2.types.dialog_state.serialize_json(
+        out["failureNextStep"] = capo_lex_models_v2.types.dialog_state._serialize_json(
             value["failure_next_step"]
         )
     if "failure_conditional" in value:
         import capo_lex_models_v2.types.conditional_specification
 
         out["failureConditional"] = (
-            capo_lex_models_v2.types.conditional_specification.serialize_json(
+            capo_lex_models_v2.types.conditional_specification._serialize_json(
                 value["failure_conditional"]
             )
         )
     if "timeout_next_step" in value:
         import capo_lex_models_v2.types.dialog_state
 
-        out["timeoutNextStep"] = capo_lex_models_v2.types.dialog_state.serialize_json(
+        out["timeoutNextStep"] = capo_lex_models_v2.types.dialog_state._serialize_json(
             value["timeout_next_step"]
         )
     if "timeout_conditional" in value:
         import capo_lex_models_v2.types.conditional_specification
 
         out["timeoutConditional"] = (
-            capo_lex_models_v2.types.conditional_specification.serialize_json(
+            capo_lex_models_v2.types.conditional_specification._serialize_json(
                 value["timeout_conditional"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PostFulfillmentStatusSpecification:
+def _deserialize_json(data: dict) -> PostFulfillmentStatusSpecification:
     out: PostFulfillmentStatusSpecification = {}  # type: ignore[typeddict-item]
     if data.get("successResponse") is not None:
         import capo_lex_models_v2.types.response_specification
 
         out["success_response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["successResponse"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> PostFulfillmentStatusSpecification:
         import capo_lex_models_v2.types.response_specification
 
         out["failure_response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["failureResponse"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> PostFulfillmentStatusSpecification:
         import capo_lex_models_v2.types.response_specification
 
         out["timeout_response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["timeoutResponse"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> PostFulfillmentStatusSpecification:
         import capo_lex_models_v2.types.dialog_state
 
         out["success_next_step"] = (
-            capo_lex_models_v2.types.dialog_state.deserialize_json(
+            capo_lex_models_v2.types.dialog_state._deserialize_json(
                 data["successNextStep"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> PostFulfillmentStatusSpecification:
         import capo_lex_models_v2.types.conditional_specification
 
         out["success_conditional"] = (
-            capo_lex_models_v2.types.conditional_specification.deserialize_json(
+            capo_lex_models_v2.types.conditional_specification._deserialize_json(
                 data["successConditional"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> PostFulfillmentStatusSpecification:
         import capo_lex_models_v2.types.dialog_state
 
         out["failure_next_step"] = (
-            capo_lex_models_v2.types.dialog_state.deserialize_json(
+            capo_lex_models_v2.types.dialog_state._deserialize_json(
                 data["failureNextStep"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> PostFulfillmentStatusSpecification:
         import capo_lex_models_v2.types.conditional_specification
 
         out["failure_conditional"] = (
-            capo_lex_models_v2.types.conditional_specification.deserialize_json(
+            capo_lex_models_v2.types.conditional_specification._deserialize_json(
                 data["failureConditional"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> PostFulfillmentStatusSpecification:
         import capo_lex_models_v2.types.dialog_state
 
         out["timeout_next_step"] = (
-            capo_lex_models_v2.types.dialog_state.deserialize_json(
+            capo_lex_models_v2.types.dialog_state._deserialize_json(
                 data["timeoutNextStep"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> PostFulfillmentStatusSpecification:
         import capo_lex_models_v2.types.conditional_specification
 
         out["timeout_conditional"] = (
-            capo_lex_models_v2.types.conditional_specification.deserialize_json(
+            capo_lex_models_v2.types.conditional_specification._deserialize_json(
                 data["timeoutConditional"]
             )
         )

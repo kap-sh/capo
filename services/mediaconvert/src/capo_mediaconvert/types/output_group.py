@@ -30,13 +30,13 @@ class OutputGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputGroup) -> dict:
+def _serialize_json(value: OutputGroup) -> dict:
     out: dict = {}
     if "automated_encoding_settings" in value:
         import capo_mediaconvert.types.automated_encoding_settings
 
         out["automatedEncodingSettings"] = (
-            capo_mediaconvert.types.automated_encoding_settings.serialize_json(
+            capo_mediaconvert.types.automated_encoding_settings._serialize_json(
                 value["automated_encoding_settings"]
             )
         )
@@ -48,26 +48,26 @@ def serialize_json(value: OutputGroup) -> dict:
         import capo_mediaconvert.types.output_group_settings
 
         out["outputGroupSettings"] = (
-            capo_mediaconvert.types.output_group_settings.serialize_json(
+            capo_mediaconvert.types.output_group_settings._serialize_json(
                 value["output_group_settings"]
             )
         )
     if "outputs" in value:
         import capo_mediaconvert.types.__list_of_output
 
-        out["outputs"] = capo_mediaconvert.types.__list_of_output.serialize_json(
+        out["outputs"] = capo_mediaconvert.types.__list_of_output._serialize_json(
             value["outputs"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutputGroup:
+def _deserialize_json(data: dict) -> OutputGroup:
     out: OutputGroup = {}  # type: ignore[typeddict-item]
     if data.get("automatedEncodingSettings") is not None:
         import capo_mediaconvert.types.automated_encoding_settings
 
         out["automated_encoding_settings"] = (
-            capo_mediaconvert.types.automated_encoding_settings.deserialize_json(
+            capo_mediaconvert.types.automated_encoding_settings._deserialize_json(
                 data["automatedEncodingSettings"]
             )
         )
@@ -79,14 +79,14 @@ def deserialize_json(data: dict) -> OutputGroup:
         import capo_mediaconvert.types.output_group_settings
 
         out["output_group_settings"] = (
-            capo_mediaconvert.types.output_group_settings.deserialize_json(
+            capo_mediaconvert.types.output_group_settings._deserialize_json(
                 data["outputGroupSettings"]
             )
         )
     if data.get("outputs") is not None:
         import capo_mediaconvert.types.__list_of_output
 
-        out["outputs"] = capo_mediaconvert.types.__list_of_output.deserialize_json(
+        out["outputs"] = capo_mediaconvert.types.__list_of_output._deserialize_json(
             data["outputs"]
         )
     return out

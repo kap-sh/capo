@@ -11,12 +11,12 @@ InclusionAnnotationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InclusionAnnotationList) -> list:
+def _serialize_aws_json_1_1(value: InclusionAnnotationList) -> list:
     import capo_glue.types.datapoint_inclusion_annotation
 
     out: list = []
     for item in value:
         out.append(
-            capo_glue.types.datapoint_inclusion_annotation.serialize_aws_json_1_1(item)
+            capo_glue.types.datapoint_inclusion_annotation._serialize_aws_json_1_1(item)
         )
     return out

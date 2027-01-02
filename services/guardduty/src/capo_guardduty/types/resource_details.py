@@ -14,7 +14,7 @@ class ResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceDetails:
+def _deserialize_json(data: dict) -> ResourceDetails:
     out: ResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("instanceArn") is not None:
         out["instance_arn"] = data["instanceArn"]

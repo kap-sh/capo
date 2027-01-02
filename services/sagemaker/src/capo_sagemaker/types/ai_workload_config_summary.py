@@ -24,7 +24,7 @@ class AIWorkloadConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIWorkloadConfigSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AIWorkloadConfigSummary:
     out: AIWorkloadConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("AIWorkloadConfigName") is not None:
         out["ai_workload_config_name"] = data["AIWorkloadConfigName"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIWorkloadConfigSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out

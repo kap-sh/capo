@@ -14,7 +14,7 @@ class ValidateMatchmakingRuleSetInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidateMatchmakingRuleSetInput) -> dict:
+def _serialize_aws_json_1_1(value: ValidateMatchmakingRuleSetInput) -> dict:
     out: dict = {}
     if "rule_set_body" in value:
         out["RuleSetBody"] = value["rule_set_body"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: ValidateMatchmakingRuleSetInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ValidateMatchmakingRuleSetInput) -> dict:
+def _serialize_cbor(value: ValidateMatchmakingRuleSetInput) -> dict:
     out: dict = {}
     if "rule_set_body" in value:
         out["RuleSetBody"] = value["rule_set_body"]

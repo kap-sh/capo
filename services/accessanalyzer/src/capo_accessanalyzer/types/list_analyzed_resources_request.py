@@ -22,7 +22,7 @@ class ListAnalyzedResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnalyzedResourcesRequest) -> dict:
+def _serialize_json(value: ListAnalyzedResourcesRequest) -> dict:
     out: dict = {}
     out["analyzerArn"] = value["analyzer_arn"]
     if "resource_type" in value:

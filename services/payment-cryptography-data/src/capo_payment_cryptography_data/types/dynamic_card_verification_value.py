@@ -29,7 +29,7 @@ class DynamicCardVerificationValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamicCardVerificationValue) -> dict:
+def _serialize_json(value: DynamicCardVerificationValue) -> dict:
     out: dict = {}
     out["PanSequenceNumber"] = value["pan_sequence_number"]
     out["CardExpiryDate"] = value["card_expiry_date"]
@@ -38,7 +38,7 @@ def serialize_json(value: DynamicCardVerificationValue) -> dict:
     return out
 
 
-def redact_sensitive(value: DynamicCardVerificationValue) -> dict[str, Any]:
+def _redact_sensitive(value: DynamicCardVerificationValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "card_expiry_date" in value:
         out["card_expiry_date"] = "*** Sensitive Data Redacted ***"

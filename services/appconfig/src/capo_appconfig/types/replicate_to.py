@@ -9,9 +9,9 @@ ReplicateTo: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicateTo) -> str:
+def _serialize_json(value: ReplicateTo) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReplicateTo:
+def _deserialize_json(data: str) -> ReplicateTo:
     return cast(ReplicateTo, data)

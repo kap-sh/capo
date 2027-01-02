@@ -8,6 +8,6 @@ class StartClockOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartClockOutput:
+def _deserialize_json(data: dict) -> StartClockOutput:
     out: StartClockOutput = {}  # type: ignore[typeddict-item]
     return out

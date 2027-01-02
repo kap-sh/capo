@@ -14,6 +14,6 @@ class DeleteApiCacheRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteApiCacheRequest) -> dict:
+def _serialize_json(value: DeleteApiCacheRequest) -> dict:
     out: dict = {}
     return out

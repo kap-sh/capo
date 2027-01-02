@@ -9,9 +9,9 @@ ScopeTargets: TypeAlias = list["capo_lakeformation.types.scope_target.ScopeTarge
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeTargets) -> list:
+def _serialize_json(value: ScopeTargets) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ScopeTargets:
+def _deserialize_json(data: list) -> ScopeTargets:
     return [item for item in data if item is not None]

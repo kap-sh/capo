@@ -20,7 +20,7 @@ class UpdateRecommendationResourceExclusionError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRecommendationResourceExclusionError:
+def _deserialize_json(data: dict) -> UpdateRecommendationResourceExclusionError:
     out: UpdateRecommendationResourceExclusionError = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

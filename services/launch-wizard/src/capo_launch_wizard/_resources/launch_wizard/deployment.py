@@ -107,11 +107,11 @@ class Deployment:
         ) -> dict[str, Any]:
             import capo_launch_wizard.types.create_deployment_input
 
-            return capo_launch_wizard.types.create_deployment_input.redact_sensitive(
+            return capo_launch_wizard.types.create_deployment_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDeployment", redact_input=_redact_input),
         )
@@ -176,11 +176,11 @@ class Deployment:
         ) -> dict[str, Any]:
             import capo_launch_wizard.types.get_deployment_output
 
-            return capo_launch_wizard.types.get_deployment_output.redact_sensitive(
+            return capo_launch_wizard.types.get_deployment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDeployment", redact_output=_redact_output),
         )
@@ -256,11 +256,11 @@ class Deployment:
         ) -> dict[str, Any]:
             import capo_launch_wizard.types.update_deployment_input
 
-            return capo_launch_wizard.types.update_deployment_input.redact_sensitive(
+            return capo_launch_wizard.types.update_deployment_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateDeployment", redact_input=_redact_input),
         )
@@ -323,7 +323,7 @@ class Deployment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDeployment")
         )
         input_: capo_launch_wizard.types.delete_deployment_input.DeleteDeploymentInput = {
@@ -382,7 +382,7 @@ class Deployment:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_launch_wizard.types.list_deployments_input.ListDeploymentsInput = {}
@@ -463,11 +463,11 @@ class AsyncDeployment:
         ) -> dict[str, Any]:
             import capo_launch_wizard.types.create_deployment_input
 
-            return capo_launch_wizard.types.create_deployment_input.redact_sensitive(
+            return capo_launch_wizard.types.create_deployment_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDeployment", redact_input=_redact_input),
         )
@@ -533,11 +533,11 @@ class AsyncDeployment:
         ) -> dict[str, Any]:
             import capo_launch_wizard.types.get_deployment_output
 
-            return capo_launch_wizard.types.get_deployment_output.redact_sensitive(
+            return capo_launch_wizard.types.get_deployment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDeployment", redact_output=_redact_output),
         )
@@ -614,11 +614,11 @@ class AsyncDeployment:
         ) -> dict[str, Any]:
             import capo_launch_wizard.types.update_deployment_input
 
-            return capo_launch_wizard.types.update_deployment_input.redact_sensitive(
+            return capo_launch_wizard.types.update_deployment_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateDeployment", redact_input=_redact_input),
         )
@@ -682,7 +682,7 @@ class AsyncDeployment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDeployment")
         )
         input_: capo_launch_wizard.types.delete_deployment_input.DeleteDeploymentInput = {
@@ -742,7 +742,7 @@ class AsyncDeployment:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_launch_wizard.types.list_deployments_input.ListDeploymentsInput = {}

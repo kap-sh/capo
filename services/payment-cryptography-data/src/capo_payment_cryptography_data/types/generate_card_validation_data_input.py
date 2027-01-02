@@ -25,14 +25,14 @@ class GenerateCardValidationDataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateCardValidationDataInput) -> dict:
+def _serialize_json(value: GenerateCardValidationDataInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     out["PrimaryAccountNumber"] = value["primary_account_number"]
     import capo_payment_cryptography_data.types.card_generation_attributes
 
     out["GenerationAttributes"] = (
-        capo_payment_cryptography_data.types.card_generation_attributes.serialize_json(
+        capo_payment_cryptography_data.types.card_generation_attributes._serialize_json(
             value["generation_attributes"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_json(value: GenerateCardValidationDataInput) -> dict:
     return out
 
 
-def redact_sensitive(value: GenerateCardValidationDataInput) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateCardValidationDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:
         out["primary_account_number"] = "*** Sensitive Data Redacted ***"
@@ -49,7 +49,7 @@ def redact_sensitive(value: GenerateCardValidationDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.card_generation_attributes
 
         out["generation_attributes"] = (
-            capo_payment_cryptography_data.types.card_generation_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.card_generation_attributes._redact_sensitive(
                 value["generation_attributes"]
             )
         )

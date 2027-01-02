@@ -48,7 +48,7 @@ PluginAuthConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginAuthConfiguration) -> dict:
+def _serialize_json(value: PluginAuthConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PluginAuthConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -57,7 +57,7 @@ def serialize_json(value: PluginAuthConfiguration) -> dict:
         import capo_qbusiness.types.basic_auth_configuration
 
         return {
-            "basicAuthConfiguration": capo_qbusiness.types.basic_auth_configuration.serialize_json(
+            "basicAuthConfiguration": capo_qbusiness.types.basic_auth_configuration._serialize_json(
                 value["basicAuthConfiguration"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: PluginAuthConfiguration) -> dict:
         import capo_qbusiness.types.o_auth2_client_credential_configuration
 
         return {
-            "oAuth2ClientCredentialConfiguration": capo_qbusiness.types.o_auth2_client_credential_configuration.serialize_json(
+            "oAuth2ClientCredentialConfiguration": capo_qbusiness.types.o_auth2_client_credential_configuration._serialize_json(
                 value["oAuth2ClientCredentialConfiguration"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: PluginAuthConfiguration) -> dict:
         import capo_qbusiness.types.no_auth_configuration
 
         return {
-            "noAuthConfiguration": capo_qbusiness.types.no_auth_configuration.serialize_json(
+            "noAuthConfiguration": capo_qbusiness.types.no_auth_configuration._serialize_json(
                 value["noAuthConfiguration"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_json(value: PluginAuthConfiguration) -> dict:
         import capo_qbusiness.types.idc_auth_configuration
 
         return {
-            "idcAuthConfiguration": capo_qbusiness.types.idc_auth_configuration.serialize_json(
+            "idcAuthConfiguration": capo_qbusiness.types.idc_auth_configuration._serialize_json(
                 value["idcAuthConfiguration"]
             )
         }
@@ -89,12 +89,12 @@ def serialize_json(value: PluginAuthConfiguration) -> dict:
         raise SerializationError("PluginAuthConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> PluginAuthConfiguration:
+def _deserialize_json(data: dict) -> PluginAuthConfiguration:
     if data.get("basicAuthConfiguration") is not None:
         import capo_qbusiness.types.basic_auth_configuration
 
         return {
-            "basicAuthConfiguration": capo_qbusiness.types.basic_auth_configuration.deserialize_json(
+            "basicAuthConfiguration": capo_qbusiness.types.basic_auth_configuration._deserialize_json(
                 data["basicAuthConfiguration"]
             )
         }
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> PluginAuthConfiguration:
         import capo_qbusiness.types.o_auth2_client_credential_configuration
 
         return {
-            "oAuth2ClientCredentialConfiguration": capo_qbusiness.types.o_auth2_client_credential_configuration.deserialize_json(
+            "oAuth2ClientCredentialConfiguration": capo_qbusiness.types.o_auth2_client_credential_configuration._deserialize_json(
                 data["oAuth2ClientCredentialConfiguration"]
             )
         }
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> PluginAuthConfiguration:
         import capo_qbusiness.types.no_auth_configuration
 
         return {
-            "noAuthConfiguration": capo_qbusiness.types.no_auth_configuration.deserialize_json(
+            "noAuthConfiguration": capo_qbusiness.types.no_auth_configuration._deserialize_json(
                 data["noAuthConfiguration"]
             )
         }
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> PluginAuthConfiguration:
         import capo_qbusiness.types.idc_auth_configuration
 
         return {
-            "idcAuthConfiguration": capo_qbusiness.types.idc_auth_configuration.deserialize_json(
+            "idcAuthConfiguration": capo_qbusiness.types.idc_auth_configuration._deserialize_json(
                 data["idcAuthConfiguration"]
             )
         }

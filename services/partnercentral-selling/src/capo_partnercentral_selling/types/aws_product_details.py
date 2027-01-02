@@ -34,7 +34,7 @@ class AwsProductDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsProductDetails:
+def _deserialize_aws_json_1_0(data: dict) -> AwsProductDetails:
     out: AwsProductDetails = {}  # type: ignore[typeddict-item]
     if data.get("ProductCode") is not None:
         out["product_code"] = data["ProductCode"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsProductDetails:
         import capo_partnercentral_selling.types.string_list
 
         out["categories"] = (
-            capo_partnercentral_selling.types.string_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.string_list._deserialize_aws_json_1_0(
                 data["Categories"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsProductDetails:
         import capo_partnercentral_selling.types.aws_product_optimizations_list
 
         out["optimizations"] = (
-            capo_partnercentral_selling.types.aws_product_optimizations_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_product_optimizations_list._deserialize_aws_json_1_0(
                 data["Optimizations"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsProductDetails:
     return out
 
 
-def redact_sensitive(value: AwsProductDetails) -> dict[str, Any]:
+def _redact_sensitive(value: AwsProductDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "amount" in value:
         out["amount"] = "*** Sensitive Data Redacted ***"
@@ -83,7 +83,7 @@ def redact_sensitive(value: AwsProductDetails) -> dict[str, Any]:
         import capo_partnercentral_selling.types.aws_product_optimizations_list
 
         out["optimizations"] = (
-            capo_partnercentral_selling.types.aws_product_optimizations_list.redact_sensitive(
+            capo_partnercentral_selling.types.aws_product_optimizations_list._redact_sensitive(
                 value["optimizations"]
             )
         )

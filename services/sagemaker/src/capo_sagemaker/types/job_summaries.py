@@ -9,12 +9,12 @@ JobSummaries: TypeAlias = list["capo_sagemaker.types.job_summary.JobSummary"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> JobSummaries:
+def _deserialize_aws_json_1_1(data: list) -> JobSummaries:
     import capo_sagemaker.types.job_summary
 
     out: JobSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.job_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.job_summary._deserialize_aws_json_1_1(item))
     return out

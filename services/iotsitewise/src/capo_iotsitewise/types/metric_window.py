@@ -14,23 +14,23 @@ class MetricWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricWindow) -> dict:
+def _serialize_json(value: MetricWindow) -> dict:
     out: dict = {}
     if "tumbling" in value:
         import capo_iotsitewise.types.tumbling_window
 
-        out["tumbling"] = capo_iotsitewise.types.tumbling_window.serialize_json(
+        out["tumbling"] = capo_iotsitewise.types.tumbling_window._serialize_json(
             value["tumbling"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetricWindow:
+def _deserialize_json(data: dict) -> MetricWindow:
     out: MetricWindow = {}  # type: ignore[typeddict-item]
     if data.get("tumbling") is not None:
         import capo_iotsitewise.types.tumbling_window
 
-        out["tumbling"] = capo_iotsitewise.types.tumbling_window.deserialize_json(
+        out["tumbling"] = capo_iotsitewise.types.tumbling_window._deserialize_json(
             data["tumbling"]
         )
     return out

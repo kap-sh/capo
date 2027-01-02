@@ -19,13 +19,13 @@ class ListTopicRuleDestinationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTopicRuleDestinationsResponse:
+def _deserialize_json(data: dict) -> ListTopicRuleDestinationsResponse:
     out: ListTopicRuleDestinationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinationSummaries") is not None:
         import capo_iot.types.topic_rule_destination_summaries
 
         out["destination_summaries"] = (
-            capo_iot.types.topic_rule_destination_summaries.deserialize_json(
+            capo_iot.types.topic_rule_destination_summaries._deserialize_json(
                 data["destinationSummaries"]
             )
         )

@@ -30,12 +30,12 @@ PrivacyBudgetTemplateParametersOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrivacyBudgetTemplateParametersOutput:
+def _deserialize_json(data: dict) -> PrivacyBudgetTemplateParametersOutput:
     if data.get("differentialPrivacy") is not None:
         import capo_cleanrooms.types.differential_privacy_template_parameters_output
 
         return {
-            "differentialPrivacy": capo_cleanrooms.types.differential_privacy_template_parameters_output.deserialize_json(
+            "differentialPrivacy": capo_cleanrooms.types.differential_privacy_template_parameters_output._deserialize_json(
                 data["differentialPrivacy"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> PrivacyBudgetTemplateParametersOutput:
         import capo_cleanrooms.types.access_budgets_privacy_template_parameters_output
 
         return {
-            "accessBudget": capo_cleanrooms.types.access_budgets_privacy_template_parameters_output.deserialize_json(
+            "accessBudget": capo_cleanrooms.types.access_budgets_privacy_template_parameters_output._deserialize_json(
                 data["accessBudget"]
             )
         }

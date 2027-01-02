@@ -20,6 +20,6 @@ class DisassociateLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateLinkRequest) -> dict:
+def _serialize_json(value: DisassociateLinkRequest) -> dict:
     out: dict = {}
     return out

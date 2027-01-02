@@ -19,25 +19,27 @@ class Statement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Statement) -> dict:
+def _serialize_json(value: Statement) -> dict:
     out: dict = {}
     import capo_lex_model_building_service.types.message_list
 
-    out["messages"] = capo_lex_model_building_service.types.message_list.serialize_json(
-        value["messages"]
+    out["messages"] = (
+        capo_lex_model_building_service.types.message_list._serialize_json(
+            value["messages"]
+        )
     )
     if "response_card" in value:
         out["responseCard"] = value["response_card"]
     return out
 
 
-def deserialize_json(data: dict) -> Statement:
+def _deserialize_json(data: dict) -> Statement:
     out: Statement = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:
         import capo_lex_model_building_service.types.message_list
 
         out["messages"] = (
-            capo_lex_model_building_service.types.message_list.deserialize_json(
+            capo_lex_model_building_service.types.message_list._deserialize_json(
                 data["messages"]
             )
         )

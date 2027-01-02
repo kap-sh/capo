@@ -14,20 +14,20 @@ class LogDriverVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogDriverVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LogDriverVolumeConfiguration) -> dict:
     out: dict = {}
     import capo_ecs.types.log_driver
 
-    out["driver"] = capo_ecs.types.log_driver.serialize_aws_json_1_1(value["driver"])
+    out["driver"] = capo_ecs.types.log_driver._serialize_aws_json_1_1(value["driver"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LogDriverVolumeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LogDriverVolumeConfiguration:
     out: LogDriverVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("driver") is not None:
         import capo_ecs.types.log_driver
 
-        out["driver"] = capo_ecs.types.log_driver.deserialize_aws_json_1_1(
+        out["driver"] = capo_ecs.types.log_driver._deserialize_aws_json_1_1(
             data["driver"]
         )
     else:

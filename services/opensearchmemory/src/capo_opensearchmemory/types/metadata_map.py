@@ -13,14 +13,14 @@ MetadataMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: MetadataMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: MetadataMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MetadataMap:
+def _deserialize_aws_json_1_0(data: dict) -> MetadataMap:
     out: MetadataMap = {}
     for key, value in data.items():
         if value is None:

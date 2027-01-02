@@ -14,9 +14,9 @@ ReferenceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceStatus) -> str:
+def _serialize_json(value: ReferenceStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReferenceStatus:
+def _deserialize_json(data: str) -> ReferenceStatus:
     return cast(ReferenceStatus, data)

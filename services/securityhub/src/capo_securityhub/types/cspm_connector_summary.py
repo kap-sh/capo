@@ -35,7 +35,7 @@ class CspmConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CspmConnectorSummary:
+def _deserialize_json(data: dict) -> CspmConnectorSummary:
     out: CspmConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorArn") is not None:
         out["connector_arn"] = data["ConnectorArn"]
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> CspmConnectorSummary:
         import capo_securityhub.types.cspm_provider_summary
 
         out["provider_summary"] = (
-            capo_securityhub.types.cspm_provider_summary.deserialize_json(
+            capo_securityhub.types.cspm_provider_summary._deserialize_json(
                 data["ProviderSummary"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["created_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["created_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("CreatedBy") is not None:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> CspmConnectorSummary:
         import capo_securityhub.types.cspm_enablement_status
 
         out["enablement_status"] = (
-            capo_securityhub.types.cspm_enablement_status.deserialize_json(
+            capo_securityhub.types.cspm_enablement_status._deserialize_json(
                 data["EnablementStatus"]
             )
         )

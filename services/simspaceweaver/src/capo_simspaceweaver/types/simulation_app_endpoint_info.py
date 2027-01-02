@@ -19,7 +19,7 @@ class SimulationAppEndpointInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SimulationAppEndpointInfo:
+def _deserialize_json(data: dict) -> SimulationAppEndpointInfo:
     out: SimulationAppEndpointInfo = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
         out["address"] = data["Address"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> SimulationAppEndpointInfo:
         import capo_simspaceweaver.types.app_port_mappings
 
         out["ingress_port_mappings"] = (
-            capo_simspaceweaver.types.app_port_mappings.deserialize_json(
+            capo_simspaceweaver.types.app_port_mappings._deserialize_json(
                 data["IngressPortMappings"]
             )
         )

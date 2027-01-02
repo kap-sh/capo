@@ -16,25 +16,25 @@ class CapacityProviderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderConfig) -> dict:
+def _serialize_json(value: CapacityProviderConfig) -> dict:
     out: dict = {}
     import capo_lambda.types.lambda_managed_instances_capacity_provider_config
 
     out["LambdaManagedInstancesCapacityProviderConfig"] = (
-        capo_lambda.types.lambda_managed_instances_capacity_provider_config.serialize_json(
+        capo_lambda.types.lambda_managed_instances_capacity_provider_config._serialize_json(
             value["lambda_managed_instances_capacity_provider_config"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CapacityProviderConfig:
+def _deserialize_json(data: dict) -> CapacityProviderConfig:
     out: CapacityProviderConfig = {}  # type: ignore[typeddict-item]
     if data.get("LambdaManagedInstancesCapacityProviderConfig") is not None:
         import capo_lambda.types.lambda_managed_instances_capacity_provider_config
 
         out["lambda_managed_instances_capacity_provider_config"] = (
-            capo_lambda.types.lambda_managed_instances_capacity_provider_config.deserialize_json(
+            capo_lambda.types.lambda_managed_instances_capacity_provider_config._deserialize_json(
                 data["LambdaManagedInstancesCapacityProviderConfig"]
             )
         )

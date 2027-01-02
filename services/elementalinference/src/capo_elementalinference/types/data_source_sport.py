@@ -11,5 +11,5 @@ DataSourceSport: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceSport) -> str:
+def _serialize_json(value: DataSourceSport) -> str:
     return value

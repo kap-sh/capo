@@ -30,7 +30,7 @@ class OrganizationSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OrganizationSummary:
+def _deserialize_cbor(data: dict) -> OrganizationSummary:
     out: OrganizationSummary = {}  # type: ignore[typeddict-item]
     if data.get("totalAccounts") is not None:
         out["total_accounts"] = data["totalAccounts"]
@@ -50,20 +50,20 @@ def deserialize_cbor(data: dict) -> OrganizationSummary:
         import capo_assurance.types.account_outcome_list
 
         out["lowest_scoring_accounts"] = (
-            capo_assurance.types.account_outcome_list.deserialize_cbor(
+            capo_assurance.types.account_outcome_list._deserialize_cbor(
                 data["lowestScoringAccounts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OrganizationSummary) -> dict[str, Any]:
+def _redact_sensitive(value: OrganizationSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "lowest_scoring_accounts" in value:
         import capo_assurance.types.account_outcome_list
 
         out["lowest_scoring_accounts"] = (
-            capo_assurance.types.account_outcome_list.redact_sensitive(
+            capo_assurance.types.account_outcome_list._redact_sensitive(
                 value["lowest_scoring_accounts"]
             )
         )

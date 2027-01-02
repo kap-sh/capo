@@ -16,7 +16,7 @@ class CreateEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateEndpointResponse:
+def _deserialize_query(el: Element) -> CreateEndpointResponse:
     out: CreateEndpointResponse = {}  # type: ignore[typeddict-item]
     child_endpoint_arn = el.find("EndpointArn")
     if child_endpoint_arn is not None:

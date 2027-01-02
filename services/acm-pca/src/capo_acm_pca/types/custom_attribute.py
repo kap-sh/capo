@@ -19,14 +19,14 @@ class CustomAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomAttribute) -> dict:
+def _serialize_aws_json_1_1(value: CustomAttribute) -> dict:
     out: dict = {}
     out["ObjectIdentifier"] = value["object_identifier"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> CustomAttribute:
     out: CustomAttribute = {}  # type: ignore[typeddict-item]
     if data.get("ObjectIdentifier") is not None:
         out["object_identifier"] = data["ObjectIdentifier"]
@@ -40,14 +40,14 @@ def deserialize_aws_json_1_1(data: dict) -> CustomAttribute:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomAttribute) -> dict:
+def _serialize_cbor(value: CustomAttribute) -> dict:
     out: dict = {}
     out["ObjectIdentifier"] = value["object_identifier"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_cbor(data: dict) -> CustomAttribute:
+def _deserialize_cbor(data: dict) -> CustomAttribute:
     out: CustomAttribute = {}  # type: ignore[typeddict-item]
     if data.get("ObjectIdentifier") is not None:
         out["object_identifier"] = data["ObjectIdentifier"]

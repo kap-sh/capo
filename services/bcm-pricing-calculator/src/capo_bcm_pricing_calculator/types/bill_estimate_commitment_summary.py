@@ -42,7 +42,7 @@ class BillEstimateCommitmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BillEstimateCommitmentSummary:
+def _deserialize_aws_json_1_0(data: dict) -> BillEstimateCommitmentSummary:
     out: BillEstimateCommitmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillEstimateCommitmentSummary:
         import capo_bcm_pricing_calculator.types.purchase_agreement_type
 
         out["purchase_agreement_type"] = (
-            capo_bcm_pricing_calculator.types.purchase_agreement_type.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.purchase_agreement_type._deserialize_aws_json_1_0(
                 data["purchaseAgreementType"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillEstimateCommitmentSummary:
         import capo_bcm_pricing_calculator.types.cost_amount
 
         out["upfront_payment"] = (
-            capo_bcm_pricing_calculator.types.cost_amount.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.cost_amount._deserialize_aws_json_1_0(
                 data["upfrontPayment"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillEstimateCommitmentSummary:
         import capo_bcm_pricing_calculator.types.cost_amount
 
         out["monthly_payment"] = (
-            capo_bcm_pricing_calculator.types.cost_amount.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.cost_amount._deserialize_aws_json_1_0(
                 data["monthlyPayment"]
             )
         )

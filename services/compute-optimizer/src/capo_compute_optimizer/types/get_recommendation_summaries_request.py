@@ -20,13 +20,13 @@ class GetRecommendationSummariesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRecommendationSummariesRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetRecommendationSummariesRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer.types.account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.account_ids._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
@@ -38,12 +38,12 @@ def serialize_aws_json_1_0(value: GetRecommendationSummariesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetRecommendationSummariesRequest) -> dict:
+def _serialize_cbor(value: GetRecommendationSummariesRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
-        out["accountIds"] = capo_compute_optimizer.types.account_ids.serialize_cbor(
+        out["accountIds"] = capo_compute_optimizer.types.account_ids._serialize_cbor(
             value["account_ids"]
         )
     if "next_token" in value:

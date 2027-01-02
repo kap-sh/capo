@@ -43,7 +43,7 @@ class SourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceProperties:
+def _deserialize_json(data: dict) -> SourceProperties:
     out: SourceProperties = {}  # type: ignore[typeddict-item]
     if data.get("lastUpdatedDateTime") is not None:
         out["last_updated_date_time"] = data["lastUpdatedDateTime"]
@@ -53,24 +53,24 @@ def deserialize_json(data: dict) -> SourceProperties:
         import capo_mgn.types.identification_hints
 
         out["identification_hints"] = (
-            capo_mgn.types.identification_hints.deserialize_json(
+            capo_mgn.types.identification_hints._deserialize_json(
                 data["identificationHints"]
             )
         )
     if data.get("networkInterfaces") is not None:
         import capo_mgn.types.network_interfaces
 
-        out["network_interfaces"] = capo_mgn.types.network_interfaces.deserialize_json(
+        out["network_interfaces"] = capo_mgn.types.network_interfaces._deserialize_json(
             data["networkInterfaces"]
         )
     if data.get("disks") is not None:
         import capo_mgn.types.disks
 
-        out["disks"] = capo_mgn.types.disks.deserialize_json(data["disks"])
+        out["disks"] = capo_mgn.types.disks._deserialize_json(data["disks"])
     if data.get("cpus") is not None:
         import capo_mgn.types.cpus
 
-        out["cpus"] = capo_mgn.types.cpus.deserialize_json(data["cpus"])
+        out["cpus"] = capo_mgn.types.cpus._deserialize_json(data["cpus"])
     if data.get("ramBytes") is not None:
         out["ram_bytes"] = data["ramBytes"]
     else:
@@ -78,5 +78,5 @@ def deserialize_json(data: dict) -> SourceProperties:
     if data.get("os") is not None:
         import capo_mgn.types.os
 
-        out["os"] = capo_mgn.types.os.deserialize_json(data["os"])
+        out["os"] = capo_mgn.types.os._deserialize_json(data["os"])
     return out

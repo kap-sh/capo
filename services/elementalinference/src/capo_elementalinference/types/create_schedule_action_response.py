@@ -28,7 +28,7 @@ class CreateScheduleActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateScheduleActionResponse:
+def _deserialize_json(data: dict) -> CreateScheduleActionResponse:
     out: CreateScheduleActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> CreateScheduleActionResponse:
         import capo_elementalinference.types.schedule_action_start_configuration
 
         out["start_configuration"] = (
-            capo_elementalinference.types.schedule_action_start_configuration.deserialize_json(
+            capo_elementalinference.types.schedule_action_start_configuration._deserialize_json(
                 data["startConfiguration"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> CreateScheduleActionResponse:
         import capo_elementalinference.types.schedule_action_operations
 
         out["operations"] = (
-            capo_elementalinference.types.schedule_action_operations.deserialize_json(
+            capo_elementalinference.types.schedule_action_operations._deserialize_json(
                 data["operations"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> CreateScheduleActionResponse:
         import capo_elementalinference.types.schedule_action_status
 
         out["status"] = (
-            capo_elementalinference.types.schedule_action_status.deserialize_json(
+            capo_elementalinference.types.schedule_action_status._deserialize_json(
                 data["status"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> CreateScheduleActionResponse:
         import capo_elementalinference.types.schedule_action_error
 
         out["error"] = (
-            capo_elementalinference.types.schedule_action_error.deserialize_json(
+            capo_elementalinference.types.schedule_action_error._deserialize_json(
                 data["error"]
             )
         )

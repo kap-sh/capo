@@ -19,20 +19,20 @@ class PrivateEndpointOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateEndpointOverride) -> dict:
+def _serialize_json(value: PrivateEndpointOverride) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     import capo_bedrock_agentcore_control.types.private_endpoint
 
     out["privateEndpoint"] = (
-        capo_bedrock_agentcore_control.types.private_endpoint.serialize_json(
+        capo_bedrock_agentcore_control.types.private_endpoint._serialize_json(
             value["private_endpoint"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PrivateEndpointOverride:
+def _deserialize_json(data: dict) -> PrivateEndpointOverride:
     out: PrivateEndpointOverride = {}  # type: ignore[typeddict-item]
     if data.get("domain") is not None:
         out["domain"] = data["domain"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> PrivateEndpointOverride:
         import capo_bedrock_agentcore_control.types.private_endpoint
 
         out["private_endpoint"] = (
-            capo_bedrock_agentcore_control.types.private_endpoint.deserialize_json(
+            capo_bedrock_agentcore_control.types.private_endpoint._deserialize_json(
                 data["privateEndpoint"]
             )
         )

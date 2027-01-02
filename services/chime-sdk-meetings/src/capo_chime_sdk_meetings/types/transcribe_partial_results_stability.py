@@ -10,5 +10,5 @@ TranscribePartialResultsStability: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscribePartialResultsStability) -> str:
+def _serialize_json(value: TranscribePartialResultsStability) -> str:
     return value

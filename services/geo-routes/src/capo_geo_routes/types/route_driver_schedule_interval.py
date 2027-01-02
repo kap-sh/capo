@@ -16,14 +16,14 @@ class RouteDriverScheduleInterval(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteDriverScheduleInterval) -> dict:
+def _serialize_json(value: RouteDriverScheduleInterval) -> dict:
     out: dict = {}
     out["DriveDuration"] = value.get("drive_duration", 0)
     out["RestDuration"] = value.get("rest_duration", 0)
     return out
 
 
-def redact_sensitive(value: RouteDriverScheduleInterval) -> dict[str, Any]:
+def _redact_sensitive(value: RouteDriverScheduleInterval) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "drive_duration" in value:
         out["drive_duration"] = "*** Sensitive Data Redacted ***"

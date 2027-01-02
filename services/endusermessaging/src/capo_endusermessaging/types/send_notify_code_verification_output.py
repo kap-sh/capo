@@ -17,7 +17,7 @@ class SendNotifyCodeVerificationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendNotifyCodeVerificationOutput:
+def _deserialize_json(data: dict) -> SendNotifyCodeVerificationOutput:
     out: SendNotifyCodeVerificationOutput = {}  # type: ignore[typeddict-item]
     if data.get("verificationId") is not None:
         out["verification_id"] = data["verificationId"]

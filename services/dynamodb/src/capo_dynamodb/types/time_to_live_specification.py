@@ -19,14 +19,14 @@ class TimeToLiveSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimeToLiveSpecification) -> dict:
+def _serialize_aws_json_1_0(value: TimeToLiveSpecification) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     out["AttributeName"] = value["attribute_name"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TimeToLiveSpecification:
+def _deserialize_aws_json_1_0(data: dict) -> TimeToLiveSpecification:
     out: TimeToLiveSpecification = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

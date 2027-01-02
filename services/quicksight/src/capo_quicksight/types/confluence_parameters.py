@@ -14,13 +14,13 @@ class ConfluenceParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfluenceParameters) -> dict:
+def _serialize_json(value: ConfluenceParameters) -> dict:
     out: dict = {}
     out["ConfluenceUrl"] = value["confluence_url"]
     return out
 
 
-def deserialize_json(data: dict) -> ConfluenceParameters:
+def _deserialize_json(data: dict) -> ConfluenceParameters:
     out: ConfluenceParameters = {}  # type: ignore[typeddict-item]
     if data.get("ConfluenceUrl") is not None:
         out["confluence_url"] = data["ConfluenceUrl"]

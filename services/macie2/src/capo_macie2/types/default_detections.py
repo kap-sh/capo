@@ -11,12 +11,12 @@ DefaultDetections: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DefaultDetections:
+def _deserialize_json(data: list) -> DefaultDetections:
     import capo_macie2.types.default_detection
 
     out: DefaultDetections = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.default_detection.deserialize_json(item))
+        out.append(capo_macie2.types.default_detection._deserialize_json(item))
     return out

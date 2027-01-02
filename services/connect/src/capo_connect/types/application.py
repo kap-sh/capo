@@ -22,7 +22,7 @@ class Application(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Application) -> dict:
+def _serialize_json(value: Application) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -30,18 +30,18 @@ def serialize_json(value: Application) -> dict:
         import capo_connect.types.application_permissions
 
         out["ApplicationPermissions"] = (
-            capo_connect.types.application_permissions.serialize_json(
+            capo_connect.types.application_permissions._serialize_json(
                 value["application_permissions"]
             )
         )
     if "type" in value:
         import capo_connect.types.application_type
 
-        out["Type"] = capo_connect.types.application_type.serialize_json(value["type"])
+        out["Type"] = capo_connect.types.application_type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> Application:
+def _deserialize_json(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]
@@ -49,12 +49,14 @@ def deserialize_json(data: dict) -> Application:
         import capo_connect.types.application_permissions
 
         out["application_permissions"] = (
-            capo_connect.types.application_permissions.deserialize_json(
+            capo_connect.types.application_permissions._deserialize_json(
                 data["ApplicationPermissions"]
             )
         )
     if data.get("Type") is not None:
         import capo_connect.types.application_type
 
-        out["type"] = capo_connect.types.application_type.deserialize_json(data["Type"])
+        out["type"] = capo_connect.types.application_type._deserialize_json(
+            data["Type"]
+        )
     return out

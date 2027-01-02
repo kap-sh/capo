@@ -18,5 +18,5 @@ FindingDiscardReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FindingDiscardReason:
+def _deserialize_json(data: str) -> FindingDiscardReason:
     return cast(FindingDiscardReason, data)

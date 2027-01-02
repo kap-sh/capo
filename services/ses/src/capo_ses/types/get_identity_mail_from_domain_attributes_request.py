@@ -14,7 +14,7 @@ class GetIdentityMailFromDomainAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetIdentityMailFromDomainAttributesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -22,6 +22,6 @@ def serialize_query(
     key_prefix = f"{prefix}." if prefix else ""
     import capo_ses.types.identity_list
 
-    capo_ses.types.identity_list.serialize_query(
+    capo_ses.types.identity_list._serialize_query(
         value["identities"], pairs, f"{key_prefix}Identities"
     )

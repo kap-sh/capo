@@ -14,13 +14,13 @@ class BatchDeleteTaxRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteTaxRegistrationResponse:
+def _deserialize_json(data: dict) -> BatchDeleteTaxRegistrationResponse:
     out: BatchDeleteTaxRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_taxsettings.types.batch_delete_tax_registration_errors
 
         out["errors"] = (
-            capo_taxsettings.types.batch_delete_tax_registration_errors.deserialize_json(
+            capo_taxsettings.types.batch_delete_tax_registration_errors._deserialize_json(
                 data["errors"]
             )
         )
@@ -29,13 +29,13 @@ def deserialize_json(data: dict) -> BatchDeleteTaxRegistrationResponse:
     return out
 
 
-def redact_sensitive(value: BatchDeleteTaxRegistrationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchDeleteTaxRegistrationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "errors" in value:
         import capo_taxsettings.types.batch_delete_tax_registration_errors
 
         out["errors"] = (
-            capo_taxsettings.types.batch_delete_tax_registration_errors.redact_sensitive(
+            capo_taxsettings.types.batch_delete_tax_registration_errors._redact_sensitive(
                 value["errors"]
             )
         )

@@ -33,30 +33,30 @@ class LambdaFunctionAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaFunctionAggregation) -> dict:
+def _serialize_json(value: LambdaFunctionAggregation) -> dict:
     out: dict = {}
     if "resource_ids" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["resourceIds"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["resourceIds"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["resource_ids"]
         )
     if "function_names" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["functionNames"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["functionNames"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["function_names"]
         )
     if "runtimes" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["runtimes"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["runtimes"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["runtimes"]
         )
     if "function_tags" in value:
         import capo_inspector2.types.map_filter_list
 
-        out["functionTags"] = capo_inspector2.types.map_filter_list.serialize_json(
+        out["functionTags"] = capo_inspector2.types.map_filter_list._serialize_json(
             value["function_tags"]
         )
     if "sort_order" in value:

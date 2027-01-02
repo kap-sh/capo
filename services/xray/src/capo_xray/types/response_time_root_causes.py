@@ -11,12 +11,12 @@ ResponseTimeRootCauses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResponseTimeRootCauses:
+def _deserialize_json(data: list) -> ResponseTimeRootCauses:
     import capo_xray.types.response_time_root_cause
 
     out: ResponseTimeRootCauses = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.response_time_root_cause.deserialize_json(item))
+        out.append(capo_xray.types.response_time_root_cause._deserialize_json(item))
     return out

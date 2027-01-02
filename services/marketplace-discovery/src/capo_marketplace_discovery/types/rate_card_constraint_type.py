@@ -9,5 +9,5 @@ RateCardConstraintType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RateCardConstraintType:
+def _deserialize_json(data: str) -> RateCardConstraintType:
     return cast(RateCardConstraintType, data)

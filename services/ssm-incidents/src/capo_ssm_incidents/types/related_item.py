@@ -21,11 +21,11 @@ class RelatedItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedItem) -> dict:
+def _serialize_json(value: RelatedItem) -> dict:
     out: dict = {}
     import capo_ssm_incidents.types.item_identifier
 
-    out["identifier"] = capo_ssm_incidents.types.item_identifier.serialize_json(
+    out["identifier"] = capo_ssm_incidents.types.item_identifier._serialize_json(
         value["identifier"]
     )
     if "title" in value:
@@ -35,12 +35,12 @@ def serialize_json(value: RelatedItem) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RelatedItem:
+def _deserialize_json(data: dict) -> RelatedItem:
     out: RelatedItem = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         import capo_ssm_incidents.types.item_identifier
 
-        out["identifier"] = capo_ssm_incidents.types.item_identifier.deserialize_json(
+        out["identifier"] = capo_ssm_incidents.types.item_identifier._deserialize_json(
             data["identifier"]
         )
     else:

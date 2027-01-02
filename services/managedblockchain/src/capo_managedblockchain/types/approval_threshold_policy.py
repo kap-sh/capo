@@ -26,7 +26,7 @@ class ApprovalThresholdPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalThresholdPolicy) -> dict:
+def _serialize_json(value: ApprovalThresholdPolicy) -> dict:
     out: dict = {}
     if "threshold_percentage" in value:
         out["ThresholdPercentage"] = value["threshold_percentage"]
@@ -36,14 +36,14 @@ def serialize_json(value: ApprovalThresholdPolicy) -> dict:
         import capo_managedblockchain.types.threshold_comparator
 
         out["ThresholdComparator"] = (
-            capo_managedblockchain.types.threshold_comparator.serialize_json(
+            capo_managedblockchain.types.threshold_comparator._serialize_json(
                 value["threshold_comparator"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ApprovalThresholdPolicy:
+def _deserialize_json(data: dict) -> ApprovalThresholdPolicy:
     out: ApprovalThresholdPolicy = {}  # type: ignore[typeddict-item]
     if data.get("ThresholdPercentage") is not None:
         out["threshold_percentage"] = data["ThresholdPercentage"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ApprovalThresholdPolicy:
         import capo_managedblockchain.types.threshold_comparator
 
         out["threshold_comparator"] = (
-            capo_managedblockchain.types.threshold_comparator.deserialize_json(
+            capo_managedblockchain.types.threshold_comparator._deserialize_json(
                 data["ThresholdComparator"]
             )
         )

@@ -44,7 +44,7 @@ class IntrospectOAuth2TokenWithIAMResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntrospectOAuth2TokenWithIAMResponse:
+def _deserialize_json(data: dict) -> IntrospectOAuth2TokenWithIAMResponse:
     out: IntrospectOAuth2TokenWithIAMResponse = {}  # type: ignore[typeddict-item]
     if data.get("active") is not None:
         out["active"] = data["active"]

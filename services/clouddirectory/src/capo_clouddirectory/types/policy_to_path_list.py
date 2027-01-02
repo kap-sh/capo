@@ -11,12 +11,12 @@ PolicyToPathList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyToPathList:
+def _deserialize_json(data: list) -> PolicyToPathList:
     import capo_clouddirectory.types.policy_to_path
 
     out: PolicyToPathList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_clouddirectory.types.policy_to_path.deserialize_json(item))
+        out.append(capo_clouddirectory.types.policy_to_path._deserialize_json(item))
     return out

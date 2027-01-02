@@ -14,14 +14,14 @@ class HybridAdministratorAccountUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HybridAdministratorAccountUpdate) -> dict:
+def _serialize_aws_json_1_1(value: HybridAdministratorAccountUpdate) -> dict:
     out: dict = {}
     out["SecretArn"] = value["secret_arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HybridAdministratorAccountUpdate) -> dict:
+def _serialize_cbor(value: HybridAdministratorAccountUpdate) -> dict:
     out: dict = {}
     out["SecretArn"] = value["secret_arn"]
     return out

@@ -11,12 +11,12 @@ ListOfApplicationResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfApplicationResponse:
+def _deserialize_json(data: list) -> ListOfApplicationResponse:
     import capo_pinpoint.types.application_response
 
     out: ListOfApplicationResponse = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint.types.application_response.deserialize_json(item))
+        out.append(capo_pinpoint.types.application_response._deserialize_json(item))
     return out

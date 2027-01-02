@@ -11,12 +11,12 @@ LineageNodeReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LineageNodeReferenceList:
+def _deserialize_json(data: list) -> LineageNodeReferenceList:
     import capo_datazone.types.lineage_node_reference
 
     out: LineageNodeReferenceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.lineage_node_reference.deserialize_json(item))
+        out.append(capo_datazone.types.lineage_node_reference._deserialize_json(item))
     return out

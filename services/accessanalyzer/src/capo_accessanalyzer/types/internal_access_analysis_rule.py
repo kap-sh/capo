@@ -16,26 +16,26 @@ class InternalAccessAnalysisRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalAccessAnalysisRule) -> dict:
+def _serialize_json(value: InternalAccessAnalysisRule) -> dict:
     out: dict = {}
     if "inclusions" in value:
         import capo_accessanalyzer.types.internal_access_analysis_rule_criteria_list
 
         out["inclusions"] = (
-            capo_accessanalyzer.types.internal_access_analysis_rule_criteria_list.serialize_json(
+            capo_accessanalyzer.types.internal_access_analysis_rule_criteria_list._serialize_json(
                 value["inclusions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InternalAccessAnalysisRule:
+def _deserialize_json(data: dict) -> InternalAccessAnalysisRule:
     out: InternalAccessAnalysisRule = {}  # type: ignore[typeddict-item]
     if data.get("inclusions") is not None:
         import capo_accessanalyzer.types.internal_access_analysis_rule_criteria_list
 
         out["inclusions"] = (
-            capo_accessanalyzer.types.internal_access_analysis_rule_criteria_list.deserialize_json(
+            capo_accessanalyzer.types.internal_access_analysis_rule_criteria_list._deserialize_json(
                 data["inclusions"]
             )
         )

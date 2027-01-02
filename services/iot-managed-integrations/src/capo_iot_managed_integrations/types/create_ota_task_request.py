@@ -61,7 +61,7 @@ class CreateOtaTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOtaTaskRequest) -> dict:
+def _serialize_json(value: CreateOtaTaskRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -70,14 +70,14 @@ def serialize_json(value: CreateOtaTaskRequest) -> dict:
         import capo_iot_managed_integrations.types.ota_protocol
 
         out["Protocol"] = (
-            capo_iot_managed_integrations.types.ota_protocol.serialize_json(
+            capo_iot_managed_integrations.types.ota_protocol._serialize_json(
                 value["protocol"]
             )
         )
     if "target" in value:
         import capo_iot_managed_integrations.types.target
 
-        out["Target"] = capo_iot_managed_integrations.types.target.serialize_json(
+        out["Target"] = capo_iot_managed_integrations.types.target._serialize_json(
             value["target"]
         )
     if "task_configuration_id" in value:
@@ -86,13 +86,13 @@ def serialize_json(value: CreateOtaTaskRequest) -> dict:
         import capo_iot_managed_integrations.types.ota_mechanism
 
         out["OtaMechanism"] = (
-            capo_iot_managed_integrations.types.ota_mechanism.serialize_json(
+            capo_iot_managed_integrations.types.ota_mechanism._serialize_json(
                 value["ota_mechanism"]
             )
         )
     import capo_iot_managed_integrations.types.ota_type
 
-    out["OtaType"] = capo_iot_managed_integrations.types.ota_type.serialize_json(
+    out["OtaType"] = capo_iot_managed_integrations.types.ota_type._serialize_json(
         value["ota_type"]
     )
     if "ota_target_query_string" in value:
@@ -103,7 +103,7 @@ def serialize_json(value: CreateOtaTaskRequest) -> dict:
         import capo_iot_managed_integrations.types.ota_task_scheduling_config
 
         out["OtaSchedulingConfig"] = (
-            capo_iot_managed_integrations.types.ota_task_scheduling_config.serialize_json(
+            capo_iot_managed_integrations.types.ota_task_scheduling_config._serialize_json(
                 value["ota_scheduling_config"]
             )
         )
@@ -111,20 +111,20 @@ def serialize_json(value: CreateOtaTaskRequest) -> dict:
         import capo_iot_managed_integrations.types.ota_task_execution_retry_config
 
         out["OtaTaskExecutionRetryConfig"] = (
-            capo_iot_managed_integrations.types.ota_task_execution_retry_config.serialize_json(
+            capo_iot_managed_integrations.types.ota_task_execution_retry_config._serialize_json(
                 value["ota_task_execution_retry_config"]
             )
         )
     if "tags" in value:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
+        out["Tags"] = capo_iot_managed_integrations.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateOtaTaskRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOtaTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

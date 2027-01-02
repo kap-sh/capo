@@ -34,7 +34,7 @@ class UpdateEndpointInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEndpointInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateEndpointInput) -> dict:
     out: dict = {}
     if "endpoint_name" in value:
         out["EndpointName"] = value["endpoint_name"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: UpdateEndpointInput) -> dict:
         import capo_sagemaker.types.variant_property_list
 
         out["ExcludeRetainedVariantProperties"] = (
-            capo_sagemaker.types.variant_property_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.variant_property_list._serialize_aws_json_1_1(
                 value["exclude_retained_variant_properties"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: UpdateEndpointInput) -> dict:
         import capo_sagemaker.types.deployment_config
 
         out["DeploymentConfig"] = (
-            capo_sagemaker.types.deployment_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.deployment_config._serialize_aws_json_1_1(
                 value["deployment_config"]
             )
         )

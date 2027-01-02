@@ -11,7 +11,7 @@ class AudioSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AudioSegment:
+def _deserialize_json(data: dict) -> AudioSegment:
     out: AudioSegment = {}  # type: ignore[typeddict-item]
     if data.get("s3Uri") is not None:
         out["s3_uri"] = data["s3Uri"]

@@ -162,7 +162,7 @@ class AsyncMediaPackageVodClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMediaPackageVodClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -238,7 +238,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfigureLogs")
         )
         input_: capo_mediapackage_vod.types.configure_logs_request.ConfigureLogsRequest = {
@@ -304,7 +304,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAsset")
         )
         input_: capo_mediapackage_vod.types.create_asset_request.CreateAssetRequest = {}
@@ -382,7 +382,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePackagingConfiguration")
         )
         input_: capo_mediapackage_vod.types.create_packaging_configuration_request.CreatePackagingConfigurationRequest = {}
@@ -452,7 +452,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePackagingGroup")
         )
         input_: capo_mediapackage_vod.types.create_packaging_group_request.CreatePackagingGroupRequest = {}
@@ -509,7 +509,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAsset")
         )
         input_: capo_mediapackage_vod.types.delete_asset_request.DeleteAssetRequest = {
@@ -560,7 +560,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePackagingConfiguration")
         )
         input_: capo_mediapackage_vod.types.delete_packaging_configuration_request.DeletePackagingConfigurationRequest = {
@@ -611,7 +611,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePackagingGroup")
         )
         input_: capo_mediapackage_vod.types.delete_packaging_group_request.DeletePackagingGroupRequest = {
@@ -662,7 +662,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAsset")
         )
         input_: capo_mediapackage_vod.types.describe_asset_request.DescribeAssetRequest = {
@@ -713,7 +713,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePackagingConfiguration")
         )
         input_: capo_mediapackage_vod.types.describe_packaging_configuration_request.DescribePackagingConfigurationRequest = {
@@ -764,7 +764,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePackagingGroup")
         )
         input_: capo_mediapackage_vod.types.describe_packaging_group_request.DescribePackagingGroupRequest = {
@@ -823,7 +823,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssets")
         )
         input_: capo_mediapackage_vod.types.list_assets_request.ListAssetsRequest = {}
@@ -914,7 +914,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackagingConfigurations")
         )
         input_: capo_mediapackage_vod.types.list_packaging_configurations_request.ListPackagingConfigurationsRequest = {}
@@ -1001,7 +1001,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackagingGroups")
         )
         input_: capo_mediapackage_vod.types.list_packaging_groups_request.ListPackagingGroupsRequest = {}
@@ -1072,7 +1072,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_mediapackage_vod.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1119,7 +1119,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_mediapackage_vod.types.tag_resource_request.TagResourceRequest = {
@@ -1168,7 +1168,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_mediapackage_vod.types.untag_resource_request.UntagResourceRequest = {
@@ -1224,7 +1224,7 @@ class AsyncMediaPackageVodClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePackagingGroup")
         )
         input_: capo_mediapackage_vod.types.update_packaging_group_request.UpdatePackagingGroupRequest = {

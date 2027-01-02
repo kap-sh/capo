@@ -23,7 +23,7 @@ class AutomatedReasoningPolicyUpdateTypeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyUpdateTypeValue) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyUpdateTypeValue) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     if "new_value" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: AutomatedReasoningPolicyUpdateTypeValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateTypeValue:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateTypeValue:
     out: AutomatedReasoningPolicyUpdateTypeValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyUpdateTypeValue:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyUpdateTypeValue) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyUpdateTypeValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

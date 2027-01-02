@@ -21,7 +21,7 @@ class McpToolsDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: McpToolsDescriptor) -> dict:
+def _serialize_json(value: McpToolsDescriptor) -> dict:
     out: dict = {}
     if "data" in value:
         out["data"] = value["data"]
@@ -30,7 +30,7 @@ def serialize_json(value: McpToolsDescriptor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> McpToolsDescriptor:
+def _deserialize_json(data: dict) -> McpToolsDescriptor:
     out: McpToolsDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:
         out["data"] = data["data"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> McpToolsDescriptor:
     return out
 
 
-def redact_sensitive(value: McpToolsDescriptor) -> dict[str, Any]:
+def _redact_sensitive(value: McpToolsDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         out["data"] = "*** Sensitive Data Redacted ***"

@@ -22,6 +22,6 @@ class DescribeReservedElasticsearchInstancesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeReservedElasticsearchInstancesRequest) -> dict:
+def _serialize_json(value: DescribeReservedElasticsearchInstancesRequest) -> dict:
     out: dict = {}
     return out

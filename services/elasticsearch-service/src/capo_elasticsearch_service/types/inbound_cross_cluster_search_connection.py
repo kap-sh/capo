@@ -30,13 +30,13 @@ class InboundCrossClusterSearchConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InboundCrossClusterSearchConnection:
+def _deserialize_json(data: dict) -> InboundCrossClusterSearchConnection:
     out: InboundCrossClusterSearchConnection = {}  # type: ignore[typeddict-item]
     if data.get("SourceDomainInfo") is not None:
         import capo_elasticsearch_service.types.domain_information
 
         out["source_domain_info"] = (
-            capo_elasticsearch_service.types.domain_information.deserialize_json(
+            capo_elasticsearch_service.types.domain_information._deserialize_json(
                 data["SourceDomainInfo"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> InboundCrossClusterSearchConnection:
         import capo_elasticsearch_service.types.domain_information
 
         out["destination_domain_info"] = (
-            capo_elasticsearch_service.types.domain_information.deserialize_json(
+            capo_elasticsearch_service.types.domain_information._deserialize_json(
                 data["DestinationDomainInfo"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> InboundCrossClusterSearchConnection:
         import capo_elasticsearch_service.types.inbound_cross_cluster_search_connection_status
 
         out["connection_status"] = (
-            capo_elasticsearch_service.types.inbound_cross_cluster_search_connection_status.deserialize_json(
+            capo_elasticsearch_service.types.inbound_cross_cluster_search_connection_status._deserialize_json(
                 data["ConnectionStatus"]
             )
         )

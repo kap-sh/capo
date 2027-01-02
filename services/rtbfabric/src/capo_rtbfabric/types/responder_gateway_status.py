@@ -18,5 +18,5 @@ ResponderGatewayStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResponderGatewayStatus:
+def _deserialize_json(data: str) -> ResponderGatewayStatus:
     return cast(ResponderGatewayStatus, data)

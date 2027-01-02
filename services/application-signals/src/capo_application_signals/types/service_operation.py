@@ -19,7 +19,7 @@ class ServiceOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceOperation:
+def _deserialize_json(data: dict) -> ServiceOperation:
     out: ServiceOperation = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ServiceOperation:
         import capo_application_signals.types.metric_references
 
         out["metric_references"] = (
-            capo_application_signals.types.metric_references.deserialize_json(
+            capo_application_signals.types.metric_references._deserialize_json(
                 data["MetricReferences"]
             )
         )

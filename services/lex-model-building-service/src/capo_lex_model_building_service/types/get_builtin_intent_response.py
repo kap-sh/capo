@@ -26,7 +26,7 @@ class GetBuiltinIntentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBuiltinIntentResponse:
+def _deserialize_json(data: dict) -> GetBuiltinIntentResponse:
     out: GetBuiltinIntentResponse = {}  # type: ignore[typeddict-item]
     if data.get("signature") is not None:
         out["signature"] = data["signature"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> GetBuiltinIntentResponse:
         import capo_lex_model_building_service.types.locale_list
 
         out["supported_locales"] = (
-            capo_lex_model_building_service.types.locale_list.deserialize_json(
+            capo_lex_model_building_service.types.locale_list._deserialize_json(
                 data["supportedLocales"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GetBuiltinIntentResponse:
         import capo_lex_model_building_service.types.builtin_intent_slot_list
 
         out["slots"] = (
-            capo_lex_model_building_service.types.builtin_intent_slot_list.deserialize_json(
+            capo_lex_model_building_service.types.builtin_intent_slot_list._deserialize_json(
                 data["slots"]
             )
         )

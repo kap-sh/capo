@@ -26,7 +26,7 @@ class UpdateCommandResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCommandResponse:
+def _deserialize_json(data: dict) -> UpdateCommandResponse:
     out: UpdateCommandResponse = {}  # type: ignore[typeddict-item]
     if data.get("commandId") is not None:
         out["command_id"] = data["commandId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> UpdateCommandResponse:
     if data.get("lastUpdatedAt") is not None:
         import capo_iot.types.date_type
 
-        out["last_updated_at"] = capo_iot.types.date_type.deserialize_json(
+        out["last_updated_at"] = capo_iot.types.date_type._deserialize_json(
             data["lastUpdatedAt"]
         )
     return out

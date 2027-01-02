@@ -34,12 +34,12 @@ RecoveryPlanExecutionStepConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryPlanExecutionStepConfiguration:
+def _deserialize_json(data: dict) -> RecoveryPlanExecutionStepConfiguration:
     if data.get("executionServerStepConfiguration") is not None:
         import capo_drs.types.execution_server_step_configuration
 
         return {
-            "executionServerStepConfiguration": capo_drs.types.execution_server_step_configuration.deserialize_json(
+            "executionServerStepConfiguration": capo_drs.types.execution_server_step_configuration._deserialize_json(
                 data["executionServerStepConfiguration"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> RecoveryPlanExecutionStepConfiguration:
         import capo_drs.types.wait_step_configuration
 
         return {
-            "waitStepConfiguration": capo_drs.types.wait_step_configuration.deserialize_json(
+            "waitStepConfiguration": capo_drs.types.wait_step_configuration._deserialize_json(
                 data["waitStepConfiguration"]
             )
         }

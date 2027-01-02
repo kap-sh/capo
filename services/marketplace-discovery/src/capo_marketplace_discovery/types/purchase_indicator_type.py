@@ -10,5 +10,5 @@ PurchaseIndicatorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PurchaseIndicatorType:
+def _deserialize_json(data: str) -> PurchaseIndicatorType:
     return cast(PurchaseIndicatorType, data)

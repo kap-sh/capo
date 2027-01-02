@@ -19,20 +19,20 @@ class AccessControlAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessControlAttribute) -> dict:
+def _serialize_aws_json_1_1(value: AccessControlAttribute) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_sso_admin.types.access_control_attribute_value
 
     out["Value"] = (
-        capo_sso_admin.types.access_control_attribute_value.serialize_aws_json_1_1(
+        capo_sso_admin.types.access_control_attribute_value._serialize_aws_json_1_1(
             value["value"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccessControlAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> AccessControlAttribute:
     out: AccessControlAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccessControlAttribute:
         import capo_sso_admin.types.access_control_attribute_value
 
         out["value"] = (
-            capo_sso_admin.types.access_control_attribute_value.deserialize_aws_json_1_1(
+            capo_sso_admin.types.access_control_attribute_value._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )

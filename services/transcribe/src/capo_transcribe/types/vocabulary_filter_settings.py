@@ -21,19 +21,19 @@ class VocabularyFilterSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VocabularyFilterSettings) -> dict:
+def _serialize_aws_json_1_1(value: VocabularyFilterSettings) -> dict:
     out: dict = {}
     import capo_transcribe.types.vocabulary_filter_method
 
     out["VocabularyFilterMethod"] = (
-        capo_transcribe.types.vocabulary_filter_method.serialize_aws_json_1_1(
+        capo_transcribe.types.vocabulary_filter_method._serialize_aws_json_1_1(
             value["vocabulary_filter_method"]
         )
     )
     import capo_transcribe.types.vocabulary_filter_entry_list
 
     out["Filters"] = (
-        capo_transcribe.types.vocabulary_filter_entry_list.serialize_aws_json_1_1(
+        capo_transcribe.types.vocabulary_filter_entry_list._serialize_aws_json_1_1(
             value["filters"]
         )
     )
@@ -41,18 +41,18 @@ def serialize_aws_json_1_1(value: VocabularyFilterSettings) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VocabularyFilterSettings) -> dict:
+def _serialize_cbor(value: VocabularyFilterSettings) -> dict:
     out: dict = {}
     import capo_transcribe.types.vocabulary_filter_method
 
     out["VocabularyFilterMethod"] = (
-        capo_transcribe.types.vocabulary_filter_method.serialize_cbor(
+        capo_transcribe.types.vocabulary_filter_method._serialize_cbor(
             value["vocabulary_filter_method"]
         )
     )
     import capo_transcribe.types.vocabulary_filter_entry_list
 
-    out["Filters"] = capo_transcribe.types.vocabulary_filter_entry_list.serialize_cbor(
+    out["Filters"] = capo_transcribe.types.vocabulary_filter_entry_list._serialize_cbor(
         value["filters"]
     )
     return out

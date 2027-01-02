@@ -16,7 +16,7 @@ class UnlockSnapshotResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UnlockSnapshotResult:
+def _deserialize_ec2_query(el: Element) -> UnlockSnapshotResult:
     out: UnlockSnapshotResult = {}  # type: ignore[typeddict-item]
     child_snapshot_id = el.find("snapshotId")
     if child_snapshot_id is not None:

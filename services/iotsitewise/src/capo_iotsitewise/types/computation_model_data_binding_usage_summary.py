@@ -23,13 +23,13 @@ class ComputationModelDataBindingUsageSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComputationModelDataBindingUsageSummary:
+def _deserialize_json(data: dict) -> ComputationModelDataBindingUsageSummary:
     out: ComputationModelDataBindingUsageSummary = {}  # type: ignore[typeddict-item]
     if data.get("computationModelIds") is not None:
         import capo_iotsitewise.types.computation_model_id_list
 
         out["computation_model_ids"] = (
-            capo_iotsitewise.types.computation_model_id_list.deserialize_json(
+            capo_iotsitewise.types.computation_model_id_list._deserialize_json(
                 data["computationModelIds"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ComputationModelDataBindingUsageSummary:
         import capo_iotsitewise.types.matched_data_binding
 
         out["matched_data_binding"] = (
-            capo_iotsitewise.types.matched_data_binding.deserialize_json(
+            capo_iotsitewise.types.matched_data_binding._deserialize_json(
                 data["matchedDataBinding"]
             )
         )

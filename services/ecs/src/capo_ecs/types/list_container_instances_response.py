@@ -17,13 +17,13 @@ class ListContainerInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListContainerInstancesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListContainerInstancesResponse:
     out: ListContainerInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("containerInstanceArns") is not None:
         import capo_ecs.types.string_list
 
         out["container_instance_arns"] = (
-            capo_ecs.types.string_list.deserialize_aws_json_1_1(
+            capo_ecs.types.string_list._deserialize_aws_json_1_1(
                 data["containerInstanceArns"]
             )
         )

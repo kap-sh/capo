@@ -9,9 +9,9 @@ AggregationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationType) -> str:
+def _serialize_json(value: AggregationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AggregationType:
+def _deserialize_json(data: str) -> AggregationType:
     return cast(AggregationType, data)

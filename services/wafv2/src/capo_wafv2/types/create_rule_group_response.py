@@ -14,12 +14,12 @@ class CreateRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateRuleGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateRuleGroupResponse:
     out: CreateRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Summary") is not None:
         import capo_wafv2.types.rule_group_summary
 
-        out["summary"] = capo_wafv2.types.rule_group_summary.deserialize_aws_json_1_1(
+        out["summary"] = capo_wafv2.types.rule_group_summary._deserialize_aws_json_1_1(
             data["Summary"]
         )
     return out

@@ -19,13 +19,13 @@ class DescribeEntitledRepositoriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEntitledRepositoriesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEntitledRepositoriesResponse:
     out: DescribeEntitledRepositoriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("repositories") is not None:
         import capo_ecr_public.types.entitled_repository_list
 
         out["repositories"] = (
-            capo_ecr_public.types.entitled_repository_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.entitled_repository_list._deserialize_aws_json_1_1(
                 data["repositories"]
             )
         )

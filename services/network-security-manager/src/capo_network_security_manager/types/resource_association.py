@@ -19,7 +19,7 @@ class ResourceAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceAssociation:
+def _deserialize_json(data: dict) -> ResourceAssociation:
     out: ResourceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ResourceAssociation:
         import capo_network_security_manager.types.service_resource_type
 
         out["resource_type"] = (
-            capo_network_security_manager.types.service_resource_type.deserialize_json(
+            capo_network_security_manager.types.service_resource_type._deserialize_json(
                 data["resourceType"]
             )
         )

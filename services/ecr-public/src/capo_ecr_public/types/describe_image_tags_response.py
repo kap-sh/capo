@@ -19,13 +19,13 @@ class DescribeImageTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageTagsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeImageTagsResponse:
     out: DescribeImageTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("imageTagDetails") is not None:
         import capo_ecr_public.types.image_tag_detail_list
 
         out["image_tag_details"] = (
-            capo_ecr_public.types.image_tag_detail_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.image_tag_detail_list._deserialize_aws_json_1_1(
                 data["imageTagDetails"]
             )
         )

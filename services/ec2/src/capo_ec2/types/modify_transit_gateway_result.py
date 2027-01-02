@@ -16,13 +16,13 @@ class ModifyTransitGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyTransitGatewayResult:
+def _deserialize_ec2_query(el: Element) -> ModifyTransitGatewayResult:
     out: ModifyTransitGatewayResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway = el.find("transitGateway")
     if child_transit_gateway is not None:
         import capo_ec2.types.transit_gateway
 
-        out["transit_gateway"] = capo_ec2.types.transit_gateway.deserialize_ec2_query(
+        out["transit_gateway"] = capo_ec2.types.transit_gateway._deserialize_ec2_query(
             child_transit_gateway
         )
     return out

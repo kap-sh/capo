@@ -19,13 +19,13 @@ class ListLambdaFunctionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLambdaFunctionsResponse:
+def _deserialize_json(data: dict) -> ListLambdaFunctionsResponse:
     out: ListLambdaFunctionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LambdaFunctions") is not None:
         import capo_connect.types.function_arns_list
 
         out["lambda_functions"] = (
-            capo_connect.types.function_arns_list.deserialize_json(
+            capo_connect.types.function_arns_list._deserialize_json(
                 data["LambdaFunctions"]
             )
         )

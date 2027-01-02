@@ -22,7 +22,7 @@ class JobAttachmentSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobAttachmentSettings) -> dict:
+def _serialize_json(value: JobAttachmentSettings) -> dict:
     out: dict = {}
     out["s3BucketName"] = value["s3_bucket_name"]
     out["rootPrefix"] = value["root_prefix"]
@@ -30,14 +30,14 @@ def serialize_json(value: JobAttachmentSettings) -> dict:
         import capo_deadline.types.multi_region_job_attachment_settings
 
         out["multiRegionSettings"] = (
-            capo_deadline.types.multi_region_job_attachment_settings.serialize_json(
+            capo_deadline.types.multi_region_job_attachment_settings._serialize_json(
                 value["multi_region_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobAttachmentSettings:
+def _deserialize_json(data: dict) -> JobAttachmentSettings:
     out: JobAttachmentSettings = {}  # type: ignore[typeddict-item]
     if data.get("s3BucketName") is not None:
         out["s3_bucket_name"] = data["s3BucketName"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> JobAttachmentSettings:
         import capo_deadline.types.multi_region_job_attachment_settings
 
         out["multi_region_settings"] = (
-            capo_deadline.types.multi_region_job_attachment_settings.deserialize_json(
+            capo_deadline.types.multi_region_job_attachment_settings._deserialize_json(
                 data["multiRegionSettings"]
             )
         )

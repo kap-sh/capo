@@ -10,9 +10,9 @@ CmfcAudioDuration: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmfcAudioDuration) -> str:
+def _serialize_json(value: CmfcAudioDuration) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmfcAudioDuration:
+def _deserialize_json(data: str) -> CmfcAudioDuration:
     return cast(CmfcAudioDuration, data)

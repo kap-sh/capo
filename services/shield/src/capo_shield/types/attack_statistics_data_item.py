@@ -17,13 +17,15 @@ class AttackStatisticsDataItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AttackStatisticsDataItem:
+def _deserialize_aws_json_1_1(data: dict) -> AttackStatisticsDataItem:
     out: AttackStatisticsDataItem = {}  # type: ignore[typeddict-item]
     if data.get("AttackVolume") is not None:
         import capo_shield.types.attack_volume
 
-        out["attack_volume"] = capo_shield.types.attack_volume.deserialize_aws_json_1_1(
-            data["AttackVolume"]
+        out["attack_volume"] = (
+            capo_shield.types.attack_volume._deserialize_aws_json_1_1(
+                data["AttackVolume"]
+            )
         )
     if data.get("AttackCount") is not None:
         out["attack_count"] = data["AttackCount"]
@@ -33,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> AttackStatisticsDataItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AttackStatisticsDataItem:
+def _deserialize_cbor(data: dict) -> AttackStatisticsDataItem:
     out: AttackStatisticsDataItem = {}  # type: ignore[typeddict-item]
     if data.get("AttackVolume") is not None:
         import capo_shield.types.attack_volume
 
-        out["attack_volume"] = capo_shield.types.attack_volume.deserialize_cbor(
+        out["attack_volume"] = capo_shield.types.attack_volume._deserialize_cbor(
             data["AttackVolume"]
         )
     if data.get("AttackCount") is not None:

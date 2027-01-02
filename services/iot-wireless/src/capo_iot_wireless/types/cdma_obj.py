@@ -40,7 +40,7 @@ class CdmaObj(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CdmaObj) -> dict:
+def _serialize_json(value: CdmaObj) -> dict:
     out: dict = {}
     out["SystemId"] = value["system_id"]
     out["NetworkId"] = value["network_id"]
@@ -50,7 +50,7 @@ def serialize_json(value: CdmaObj) -> dict:
     if "cdma_local_id" in value:
         import capo_iot_wireless.types.cdma_local_id
 
-        out["CdmaLocalId"] = capo_iot_wireless.types.cdma_local_id.serialize_json(
+        out["CdmaLocalId"] = capo_iot_wireless.types.cdma_local_id._serialize_json(
             value["cdma_local_id"]
         )
     if "pilot_power" in value:
@@ -78,7 +78,7 @@ def serialize_json(value: CdmaObj) -> dict:
     if "cdma_nmr" in value:
         import capo_iot_wireless.types.cdma_nmr_list
 
-        out["CdmaNmr"] = capo_iot_wireless.types.cdma_nmr_list.serialize_json(
+        out["CdmaNmr"] = capo_iot_wireless.types.cdma_nmr_list._serialize_json(
             value["cdma_nmr"]
         )
     return out

@@ -11,7 +11,7 @@ ApplicationStateList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ApplicationStateList:
+def _deserialize_aws_json_1_1(data: list) -> ApplicationStateList:
     import capo_migration_hub.types.application_state
 
     out: ApplicationStateList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ApplicationStateList:
         if item is None:
             continue
         out.append(
-            capo_migration_hub.types.application_state.deserialize_aws_json_1_1(item)
+            capo_migration_hub.types.application_state._deserialize_aws_json_1_1(item)
         )
     return out

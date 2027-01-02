@@ -20,13 +20,13 @@ class GitLabResourceCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitLabResourceCapabilities) -> dict:
+def _serialize_json(value: GitLabResourceCapabilities) -> dict:
     out: dict = {}
     if "trigger_filter_groups" in value:
         import capo_securityagent.types.trigger_filter_groups
 
         out["triggerFilterGroups"] = (
-            capo_securityagent.types.trigger_filter_groups.serialize_json(
+            capo_securityagent.types.trigger_filter_groups._serialize_json(
                 value["trigger_filter_groups"]
             )
         )
@@ -37,13 +37,13 @@ def serialize_json(value: GitLabResourceCapabilities) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GitLabResourceCapabilities:
+def _deserialize_json(data: dict) -> GitLabResourceCapabilities:
     out: GitLabResourceCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("triggerFilterGroups") is not None:
         import capo_securityagent.types.trigger_filter_groups
 
         out["trigger_filter_groups"] = (
-            capo_securityagent.types.trigger_filter_groups.deserialize_json(
+            capo_securityagent.types.trigger_filter_groups._deserialize_json(
                 data["triggerFilterGroups"]
             )
         )

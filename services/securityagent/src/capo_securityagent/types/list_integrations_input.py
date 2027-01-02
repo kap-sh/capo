@@ -20,12 +20,12 @@ class ListIntegrationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIntegrationsInput) -> dict:
+def _serialize_json(value: ListIntegrationsInput) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_securityagent.types.integration_filter
 
-        out["filter"] = capo_securityagent.types.integration_filter.serialize_json(
+        out["filter"] = capo_securityagent.types.integration_filter._serialize_json(
             value["filter"]
         )
     if "next_token" in value:

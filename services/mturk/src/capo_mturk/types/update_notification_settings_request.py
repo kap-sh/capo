@@ -22,14 +22,14 @@ class UpdateNotificationSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateNotificationSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateNotificationSettingsRequest) -> dict:
     out: dict = {}
     out["HITTypeId"] = value["hit_type_id"]
     if "notification" in value:
         import capo_mturk.types.notification_specification
 
         out["Notification"] = (
-            capo_mturk.types.notification_specification.serialize_aws_json_1_1(
+            capo_mturk.types.notification_specification._serialize_aws_json_1_1(
                 value["notification"]
             )
         )

@@ -33,23 +33,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalException":
-            raise capo_securityhub.errors.internal_exception.InternalException.from_json(
+            raise capo_securityhub.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "InvalidAccessException":
-            raise capo_securityhub.errors.invalid_access_exception.InvalidAccessException.from_json(
+            raise capo_securityhub.errors.invalid_access_exception.InvalidAccessException._from_json(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_securityhub.errors.invalid_input_exception.InvalidInputException.from_json(
+            raise capo_securityhub.errors.invalid_input_exception.InvalidInputException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_securityhub.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_securityhub.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -114,7 +114,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_securityhub.types.accept_administrator_invitation_request.serialize_json(
+        capo_securityhub.types.accept_administrator_invitation_request._serialize_json(
             input_
         ),
         allow_nan=False,

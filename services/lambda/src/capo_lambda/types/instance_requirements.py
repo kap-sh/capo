@@ -23,19 +23,19 @@ class InstanceRequirements(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceRequirements) -> dict:
+def _serialize_json(value: InstanceRequirements) -> dict:
     out: dict = {}
     if "architectures" in value:
         import capo_lambda.types.architectures_list
 
-        out["Architectures"] = capo_lambda.types.architectures_list.serialize_json(
+        out["Architectures"] = capo_lambda.types.architectures_list._serialize_json(
             value["architectures"]
         )
     if "allowed_instance_types" in value:
         import capo_lambda.types.instance_type_set
 
         out["AllowedInstanceTypes"] = (
-            capo_lambda.types.instance_type_set.serialize_json(
+            capo_lambda.types.instance_type_set._serialize_json(
                 value["allowed_instance_types"]
             )
         )
@@ -43,26 +43,26 @@ def serialize_json(value: InstanceRequirements) -> dict:
         import capo_lambda.types.instance_type_set
 
         out["ExcludedInstanceTypes"] = (
-            capo_lambda.types.instance_type_set.serialize_json(
+            capo_lambda.types.instance_type_set._serialize_json(
                 value["excluded_instance_types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InstanceRequirements:
+def _deserialize_json(data: dict) -> InstanceRequirements:
     out: InstanceRequirements = {}  # type: ignore[typeddict-item]
     if data.get("Architectures") is not None:
         import capo_lambda.types.architectures_list
 
-        out["architectures"] = capo_lambda.types.architectures_list.deserialize_json(
+        out["architectures"] = capo_lambda.types.architectures_list._deserialize_json(
             data["Architectures"]
         )
     if data.get("AllowedInstanceTypes") is not None:
         import capo_lambda.types.instance_type_set
 
         out["allowed_instance_types"] = (
-            capo_lambda.types.instance_type_set.deserialize_json(
+            capo_lambda.types.instance_type_set._deserialize_json(
                 data["AllowedInstanceTypes"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> InstanceRequirements:
         import capo_lambda.types.instance_type_set
 
         out["excluded_instance_types"] = (
-            capo_lambda.types.instance_type_set.deserialize_json(
+            capo_lambda.types.instance_type_set._deserialize_json(
                 data["ExcludedInstanceTypes"]
             )
         )

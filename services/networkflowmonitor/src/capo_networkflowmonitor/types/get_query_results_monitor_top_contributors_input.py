@@ -20,6 +20,6 @@ class GetQueryResultsMonitorTopContributorsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueryResultsMonitorTopContributorsInput) -> dict:
+def _serialize_json(value: GetQueryResultsMonitorTopContributorsInput) -> dict:
     out: dict = {}
     return out

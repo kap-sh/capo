@@ -11,7 +11,7 @@ WorkspaceConnectionStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WorkspaceConnectionStatusList:
+def _deserialize_aws_json_1_1(data: list) -> WorkspaceConnectionStatusList:
     import capo_workspaces.types.workspace_connection_status
 
     out: WorkspaceConnectionStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkspaceConnectionStatusList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_connection_status.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_connection_status._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkspaceConnectionStatusList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> WorkspaceConnectionStatusList:
+def _deserialize_cbor(data: list) -> WorkspaceConnectionStatusList:
     import capo_workspaces.types.workspace_connection_status
 
     out: WorkspaceConnectionStatusList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> WorkspaceConnectionStatusList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_connection_status.deserialize_cbor(item)
+            capo_workspaces.types.workspace_connection_status._deserialize_cbor(item)
         )
     return out

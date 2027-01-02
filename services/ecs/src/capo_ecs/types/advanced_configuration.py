@@ -20,7 +20,7 @@ class AdvancedConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdvancedConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AdvancedConfiguration) -> dict:
     out: dict = {}
     if "alternate_target_group_arn" in value:
         out["alternateTargetGroupArn"] = value["alternate_target_group_arn"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: AdvancedConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdvancedConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AdvancedConfiguration:
     out: AdvancedConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("alternateTargetGroupArn") is not None:
         out["alternate_target_group_arn"] = data["alternateTargetGroupArn"]

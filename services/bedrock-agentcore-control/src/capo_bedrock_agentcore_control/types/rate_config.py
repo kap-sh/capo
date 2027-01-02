@@ -16,7 +16,7 @@ class RateConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RateConfig) -> dict:
+def _serialize_json(value: RateConfig) -> dict:
     out: dict = {}
     out["rate"] = (
         "NaN"
@@ -29,13 +29,13 @@ def serialize_json(value: RateConfig) -> dict:
     )
     import capo_bedrock_agentcore_control.types.period
 
-    out["period"] = capo_bedrock_agentcore_control.types.period.serialize_json(
+    out["period"] = capo_bedrock_agentcore_control.types.period._serialize_json(
         value["period"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RateConfig:
+def _deserialize_json(data: dict) -> RateConfig:
     out: RateConfig = {}  # type: ignore[typeddict-item]
     if data.get("rate") is not None:
         out["rate"] = float(data["rate"])
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> RateConfig:
     if data.get("period") is not None:
         import capo_bedrock_agentcore_control.types.period
 
-        out["period"] = capo_bedrock_agentcore_control.types.period.deserialize_json(
+        out["period"] = capo_bedrock_agentcore_control.types.period._deserialize_json(
             data["period"]
         )
     else:

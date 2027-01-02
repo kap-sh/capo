@@ -19,7 +19,7 @@ class ListServiceInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListServiceInstancesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListServiceInstancesOutput:
     out: ListServiceInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListServiceInstancesOutput:
         import capo_proton.types.service_instance_summary_list
 
         out["service_instances"] = (
-            capo_proton.types.service_instance_summary_list.deserialize_aws_json_1_0(
+            capo_proton.types.service_instance_summary_list._deserialize_aws_json_1_0(
                 data["serviceInstances"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListServiceInstancesOutput:
     return out
 
 
-def redact_sensitive(value: ListServiceInstancesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListServiceInstancesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_instances" in value:
         import capo_proton.types.service_instance_summary_list
 
         out["service_instances"] = (
-            capo_proton.types.service_instance_summary_list.redact_sensitive(
+            capo_proton.types.service_instance_summary_list._redact_sensitive(
                 value["service_instances"]
             )
         )

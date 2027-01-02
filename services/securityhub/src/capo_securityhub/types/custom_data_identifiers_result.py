@@ -19,13 +19,13 @@ class CustomDataIdentifiersResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomDataIdentifiersResult) -> dict:
+def _serialize_json(value: CustomDataIdentifiersResult) -> dict:
     out: dict = {}
     if "detections" in value:
         import capo_securityhub.types.custom_data_identifiers_detections_list
 
         out["Detections"] = (
-            capo_securityhub.types.custom_data_identifiers_detections_list.serialize_json(
+            capo_securityhub.types.custom_data_identifiers_detections_list._serialize_json(
                 value["detections"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: CustomDataIdentifiersResult) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomDataIdentifiersResult:
+def _deserialize_json(data: dict) -> CustomDataIdentifiersResult:
     out: CustomDataIdentifiersResult = {}  # type: ignore[typeddict-item]
     if data.get("Detections") is not None:
         import capo_securityhub.types.custom_data_identifiers_detections_list
 
         out["detections"] = (
-            capo_securityhub.types.custom_data_identifiers_detections_list.deserialize_json(
+            capo_securityhub.types.custom_data_identifiers_detections_list._deserialize_json(
                 data["Detections"]
             )
         )

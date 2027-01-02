@@ -46,11 +46,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "NoSuchFunctionExists":
-            raise capo_cloudfront.errors.no_such_function_exists.NoSuchFunctionExists.from_xml(
+            raise capo_cloudfront.errors.no_such_function_exists.NoSuchFunctionExists._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     out: capo_cloudfront.types.describe_function_result.DescribeFunctionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["function_summary"] = (
-            capo_cloudfront.types.function_summary.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.function_summary._deserialize_xml(fromstring(payload))
         )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
@@ -78,7 +78,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.describe_function_result.DescribeFunctionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["function_summary"] = (
-            capo_cloudfront.types.function_summary.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.function_summary._deserialize_xml(fromstring(payload))
         )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
@@ -132,7 +132,10 @@ def build_request(
     params: list[tuple[str, str]] = []
     if "stage" in input_:
         params.append(
-            ("Stage", capo_cloudfront.types.function_stage.to_xml_text(input_["stage"]))
+            (
+                "Stage",
+                capo_cloudfront.types.function_stage._to_xml_text(input_["stage"]),
+            )
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = None

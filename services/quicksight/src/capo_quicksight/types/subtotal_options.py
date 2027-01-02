@@ -45,12 +45,12 @@ class SubtotalOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubtotalOptions) -> dict:
+def _serialize_json(value: SubtotalOptions) -> dict:
     out: dict = {}
     if "totals_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["TotalsVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["TotalsVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["totals_visibility"]
         )
     if "custom_label" in value:
@@ -59,7 +59,7 @@ def serialize_json(value: SubtotalOptions) -> dict:
         import capo_quicksight.types.pivot_table_subtotal_level
 
         out["FieldLevel"] = (
-            capo_quicksight.types.pivot_table_subtotal_level.serialize_json(
+            capo_quicksight.types.pivot_table_subtotal_level._serialize_json(
                 value["field_level"]
             )
         )
@@ -67,27 +67,27 @@ def serialize_json(value: SubtotalOptions) -> dict:
         import capo_quicksight.types.pivot_table_field_subtotal_options_list
 
         out["FieldLevelOptions"] = (
-            capo_quicksight.types.pivot_table_field_subtotal_options_list.serialize_json(
+            capo_quicksight.types.pivot_table_field_subtotal_options_list._serialize_json(
                 value["field_level_options"]
             )
         )
     if "total_cell_style" in value:
         import capo_quicksight.types.table_cell_style
 
-        out["TotalCellStyle"] = capo_quicksight.types.table_cell_style.serialize_json(
+        out["TotalCellStyle"] = capo_quicksight.types.table_cell_style._serialize_json(
             value["total_cell_style"]
         )
     if "value_cell_style" in value:
         import capo_quicksight.types.table_cell_style
 
-        out["ValueCellStyle"] = capo_quicksight.types.table_cell_style.serialize_json(
+        out["ValueCellStyle"] = capo_quicksight.types.table_cell_style._serialize_json(
             value["value_cell_style"]
         )
     if "metric_header_cell_style" in value:
         import capo_quicksight.types.table_cell_style
 
         out["MetricHeaderCellStyle"] = (
-            capo_quicksight.types.table_cell_style.serialize_json(
+            capo_quicksight.types.table_cell_style._serialize_json(
                 value["metric_header_cell_style"]
             )
         )
@@ -95,19 +95,19 @@ def serialize_json(value: SubtotalOptions) -> dict:
         import capo_quicksight.types.table_style_target_list
 
         out["StyleTargets"] = (
-            capo_quicksight.types.table_style_target_list.serialize_json(
+            capo_quicksight.types.table_style_target_list._serialize_json(
                 value["style_targets"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SubtotalOptions:
+def _deserialize_json(data: dict) -> SubtotalOptions:
     out: SubtotalOptions = {}  # type: ignore[typeddict-item]
     if data.get("TotalsVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["totals_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["totals_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["TotalsVisibility"]
         )
     if data.get("CustomLabel") is not None:
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> SubtotalOptions:
         import capo_quicksight.types.pivot_table_subtotal_level
 
         out["field_level"] = (
-            capo_quicksight.types.pivot_table_subtotal_level.deserialize_json(
+            capo_quicksight.types.pivot_table_subtotal_level._deserialize_json(
                 data["FieldLevel"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> SubtotalOptions:
         import capo_quicksight.types.pivot_table_field_subtotal_options_list
 
         out["field_level_options"] = (
-            capo_quicksight.types.pivot_table_field_subtotal_options_list.deserialize_json(
+            capo_quicksight.types.pivot_table_field_subtotal_options_list._deserialize_json(
                 data["FieldLevelOptions"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> SubtotalOptions:
         import capo_quicksight.types.table_cell_style
 
         out["total_cell_style"] = (
-            capo_quicksight.types.table_cell_style.deserialize_json(
+            capo_quicksight.types.table_cell_style._deserialize_json(
                 data["TotalCellStyle"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> SubtotalOptions:
         import capo_quicksight.types.table_cell_style
 
         out["value_cell_style"] = (
-            capo_quicksight.types.table_cell_style.deserialize_json(
+            capo_quicksight.types.table_cell_style._deserialize_json(
                 data["ValueCellStyle"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> SubtotalOptions:
         import capo_quicksight.types.table_cell_style
 
         out["metric_header_cell_style"] = (
-            capo_quicksight.types.table_cell_style.deserialize_json(
+            capo_quicksight.types.table_cell_style._deserialize_json(
                 data["MetricHeaderCellStyle"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> SubtotalOptions:
         import capo_quicksight.types.table_style_target_list
 
         out["style_targets"] = (
-            capo_quicksight.types.table_style_target_list.deserialize_json(
+            capo_quicksight.types.table_style_target_list._deserialize_json(
                 data["StyleTargets"]
             )
         )

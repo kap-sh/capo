@@ -29,7 +29,7 @@ class InstanceGroupMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceGroupMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceGroupMetadata:
     out: InstanceGroupMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FailureMessage") is not None:
         out["failure_message"] = data["FailureMessage"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroupMetadata:
         import capo_sagemaker.types.capacity_reservation
 
         out["capacity_reservation"] = (
-            capo_sagemaker.types.capacity_reservation.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation._deserialize_aws_json_1_1(
                 data["CapacityReservation"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroupMetadata:
         import capo_sagemaker.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_sagemaker.types.security_group_ids.deserialize_aws_json_1_1(
+            capo_sagemaker.types.security_group_ids._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )

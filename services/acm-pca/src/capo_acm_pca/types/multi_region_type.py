@@ -9,10 +9,10 @@ MultiRegionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> MultiRegionType:
+def _deserialize_aws_json_1_1(data: str) -> MultiRegionType:
     return cast(MultiRegionType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> MultiRegionType:
+def _deserialize_cbor(data: str) -> MultiRegionType:
     return cast(MultiRegionType, data)

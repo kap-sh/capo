@@ -21,7 +21,7 @@ class UpdateDeviceInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDeviceInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDeviceInstanceRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "profile_arn" in value:
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: UpdateDeviceInstanceRequest) -> dict:
     if "labels" in value:
         import capo_device_farm.types.instance_labels
 
-        out["labels"] = capo_device_farm.types.instance_labels.serialize_aws_json_1_1(
+        out["labels"] = capo_device_farm.types.instance_labels._serialize_aws_json_1_1(
             value["labels"]
         )
     return out

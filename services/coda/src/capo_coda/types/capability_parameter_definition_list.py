@@ -11,18 +11,20 @@ CapabilityParameterDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapabilityParameterDefinitionList) -> list:
+def _serialize_aws_json_1_0(value: CapabilityParameterDefinitionList) -> list:
     import capo_coda.types.capability_parameter_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_coda.types.capability_parameter_definition.serialize_aws_json_1_0(item)
+            capo_coda.types.capability_parameter_definition._serialize_aws_json_1_0(
+                item
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> CapabilityParameterDefinitionList:
+def _deserialize_aws_json_1_0(data: list) -> CapabilityParameterDefinitionList:
     import capo_coda.types.capability_parameter_definition
 
     out: CapabilityParameterDefinitionList = []
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> CapabilityParameterDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_coda.types.capability_parameter_definition.deserialize_aws_json_1_0(
+            capo_coda.types.capability_parameter_definition._deserialize_aws_json_1_0(
                 item
             )
         )

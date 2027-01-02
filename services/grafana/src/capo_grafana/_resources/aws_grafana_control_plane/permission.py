@@ -82,7 +82,7 @@ class Permission:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPermissions")
         )
         input_: capo_grafana.types.list_permissions_request.ListPermissionsRequest = {
@@ -143,7 +143,7 @@ class Permission:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePermissions")
         )
         input_: capo_grafana.types.update_permissions_request.UpdatePermissionsRequest = {
@@ -211,7 +211,7 @@ class AsyncPermission:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPermissions")
         )
         input_: capo_grafana.types.list_permissions_request.ListPermissionsRequest = {
@@ -273,7 +273,7 @@ class AsyncPermission:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePermissions")
         )
         input_: capo_grafana.types.update_permissions_request.UpdatePermissionsRequest = {

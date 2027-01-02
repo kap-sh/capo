@@ -8,6 +8,6 @@ class UpdateInsightResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateInsightResponse:
+def _deserialize_json(data: dict) -> UpdateInsightResponse:
     out: UpdateInsightResponse = {}  # type: ignore[typeddict-item]
     return out

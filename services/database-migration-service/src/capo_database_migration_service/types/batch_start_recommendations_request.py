@@ -16,13 +16,13 @@ class BatchStartRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchStartRecommendationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchStartRecommendationsRequest) -> dict:
     out: dict = {}
     if "data" in value:
         import capo_database_migration_service.types.start_recommendations_request_entry_list
 
         out["Data"] = (
-            capo_database_migration_service.types.start_recommendations_request_entry_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.start_recommendations_request_entry_list._serialize_aws_json_1_1(
                 value["data"]
             )
         )

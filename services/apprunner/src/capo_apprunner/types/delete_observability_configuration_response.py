@@ -18,13 +18,13 @@ class DeleteObservabilityConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteObservabilityConfigurationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteObservabilityConfigurationResponse:
     out: DeleteObservabilityConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ObservabilityConfiguration") is not None:
         import capo_apprunner.types.observability_configuration
 
         out["observability_configuration"] = (
-            capo_apprunner.types.observability_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.observability_configuration._deserialize_aws_json_1_0(
                 data["ObservabilityConfiguration"]
             )
         )

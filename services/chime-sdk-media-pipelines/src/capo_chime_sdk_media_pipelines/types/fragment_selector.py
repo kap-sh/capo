@@ -21,32 +21,32 @@ class FragmentSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FragmentSelector) -> dict:
+def _serialize_json(value: FragmentSelector) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.fragment_selector_type
 
     out["FragmentSelectorType"] = (
-        capo_chime_sdk_media_pipelines.types.fragment_selector_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.fragment_selector_type._serialize_json(
             value["fragment_selector_type"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.timestamp_range
 
     out["TimestampRange"] = (
-        capo_chime_sdk_media_pipelines.types.timestamp_range.serialize_json(
+        capo_chime_sdk_media_pipelines.types.timestamp_range._serialize_json(
             value["timestamp_range"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> FragmentSelector:
+def _deserialize_json(data: dict) -> FragmentSelector:
     out: FragmentSelector = {}  # type: ignore[typeddict-item]
     if data.get("FragmentSelectorType") is not None:
         import capo_chime_sdk_media_pipelines.types.fragment_selector_type
 
         out["fragment_selector_type"] = (
-            capo_chime_sdk_media_pipelines.types.fragment_selector_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.fragment_selector_type._deserialize_json(
                 data["FragmentSelectorType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> FragmentSelector:
         import capo_chime_sdk_media_pipelines.types.timestamp_range
 
         out["timestamp_range"] = (
-            capo_chime_sdk_media_pipelines.types.timestamp_range.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.timestamp_range._deserialize_json(
                 data["TimestampRange"]
             )
         )

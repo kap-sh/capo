@@ -11,9 +11,9 @@ EvaluationType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> EvaluationType:
+def _from_query_text(text: str) -> EvaluationType:
     return cast(EvaluationType, text)
 
 
-def deserialize_query(el: Element) -> EvaluationType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> EvaluationType:
+    return _from_query_text(el.text or "")

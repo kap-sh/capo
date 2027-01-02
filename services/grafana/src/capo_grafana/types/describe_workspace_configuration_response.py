@@ -19,7 +19,7 @@ class DescribeWorkspaceConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeWorkspaceConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeWorkspaceConfigurationResponse:
     out: DescribeWorkspaceConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         out["configuration"] = data["configuration"]

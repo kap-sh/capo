@@ -43,7 +43,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeAccountAttributesResult")
     out: capo_redshift.types.account_attribute_list.AccountAttributeList = (
-        capo_redshift.types.account_attribute_list.deserialize_query(
+        capo_redshift.types.account_attribute_list._deserialize_query(
             result if result is not None else root
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeAccountAttributesResult")
     out: capo_redshift.types.account_attribute_list.AccountAttributeList = (
-        capo_redshift.types.account_attribute_list.deserialize_query(
+        capo_redshift.types.account_attribute_list._deserialize_query(
             result if result is not None else root
         )
     )
@@ -109,7 +109,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeAccountAttributes"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_account_attributes_message.serialize_query(
+    capo_redshift.types.describe_account_attributes_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

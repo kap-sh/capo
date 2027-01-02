@@ -36,7 +36,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_chatbot.types.list_associations_result.ListAssociationsResult:
     out: capo_chatbot.types.list_associations_result.ListAssociationsResult = (
-        capo_chatbot.types.list_associations_result.deserialize_json(
+        capo_chatbot.types.list_associations_result._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -47,7 +47,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_chatbot.types.list_associations_result.ListAssociationsResult:
     out: capo_chatbot.types.list_associations_result.ListAssociationsResult = (
-        capo_chatbot.types.list_associations_result.deserialize_json(
+        capo_chatbot.types.list_associations_result._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -98,7 +98,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_chatbot.types.list_associations_request.serialize_json(input_),
+        capo_chatbot.types.list_associations_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

@@ -25,12 +25,12 @@ class GetDocumentInsightsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDocumentInsightsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDocumentInsightsResponse:
     out: GetDocumentInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_textract.types.job_status
 
-        out["status"] = capo_textract.types.job_status.deserialize_aws_json_1_1(
+        out["status"] = capo_textract.types.job_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDocumentInsightsResponse:
         import capo_textract.types.output_configuration
 
         out["output_configuration"] = (
-            capo_textract.types.output_configuration.deserialize_aws_json_1_1(
+            capo_textract.types.output_configuration._deserialize_aws_json_1_1(
                 data["OutputConfiguration"]
             )
         )
@@ -53,12 +53,12 @@ def deserialize_aws_json_1_1(data: dict) -> GetDocumentInsightsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetDocumentInsightsResponse:
+def _deserialize_cbor(data: dict) -> GetDocumentInsightsResponse:
     out: GetDocumentInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_textract.types.job_status
 
-        out["status"] = capo_textract.types.job_status.deserialize_cbor(data["Status"])
+        out["status"] = capo_textract.types.job_status._deserialize_cbor(data["Status"])
     else:
         import typing
 
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> GetDocumentInsightsResponse:
         import capo_textract.types.output_configuration
 
         out["output_configuration"] = (
-            capo_textract.types.output_configuration.deserialize_cbor(
+            capo_textract.types.output_configuration._deserialize_cbor(
                 data["OutputConfiguration"]
             )
         )

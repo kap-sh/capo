@@ -9,9 +9,9 @@ CommentVisibilityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommentVisibilityType) -> str:
+def _serialize_json(value: CommentVisibilityType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CommentVisibilityType:
+def _deserialize_json(data: str) -> CommentVisibilityType:
     return cast(CommentVisibilityType, data)

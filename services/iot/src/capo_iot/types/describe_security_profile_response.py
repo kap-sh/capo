@@ -55,7 +55,7 @@ class DescribeSecurityProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeSecurityProfileResponse:
+def _deserialize_json(data: dict) -> DescribeSecurityProfileResponse:
     out: DescribeSecurityProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityProfileName") is not None:
         out["security_profile_name"] = data["securityProfileName"]
@@ -66,18 +66,18 @@ def deserialize_json(data: dict) -> DescribeSecurityProfileResponse:
     if data.get("behaviors") is not None:
         import capo_iot.types.behaviors
 
-        out["behaviors"] = capo_iot.types.behaviors.deserialize_json(data["behaviors"])
+        out["behaviors"] = capo_iot.types.behaviors._deserialize_json(data["behaviors"])
     if data.get("alertTargets") is not None:
         import capo_iot.types.alert_targets
 
-        out["alert_targets"] = capo_iot.types.alert_targets.deserialize_json(
+        out["alert_targets"] = capo_iot.types.alert_targets._deserialize_json(
             data["alertTargets"]
         )
     if data.get("additionalMetricsToRetain") is not None:
         import capo_iot.types.additional_metrics_to_retain_list
 
         out["additional_metrics_to_retain"] = (
-            capo_iot.types.additional_metrics_to_retain_list.deserialize_json(
+            capo_iot.types.additional_metrics_to_retain_list._deserialize_json(
                 data["additionalMetricsToRetain"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> DescribeSecurityProfileResponse:
         import capo_iot.types.additional_metrics_to_retain_v2_list
 
         out["additional_metrics_to_retain_v2"] = (
-            capo_iot.types.additional_metrics_to_retain_v2_list.deserialize_json(
+            capo_iot.types.additional_metrics_to_retain_v2_list._deserialize_json(
                 data["additionalMetricsToRetainV2"]
             )
         )
@@ -96,20 +96,20 @@ def deserialize_json(data: dict) -> DescribeSecurityProfileResponse:
     if data.get("creationDate") is not None:
         import capo_iot.types.timestamp
 
-        out["creation_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_iot.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.timestamp
 
-        out["last_modified_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.timestamp._deserialize_json(
             data["lastModifiedDate"]
         )
     if data.get("metricsExportConfig") is not None:
         import capo_iot.types.metrics_export_config
 
         out["metrics_export_config"] = (
-            capo_iot.types.metrics_export_config.deserialize_json(
+            capo_iot.types.metrics_export_config._deserialize_json(
                 data["metricsExportConfig"]
             )
         )

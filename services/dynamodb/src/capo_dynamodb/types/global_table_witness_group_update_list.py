@@ -11,13 +11,13 @@ GlobalTableWitnessGroupUpdateList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GlobalTableWitnessGroupUpdateList) -> list:
+def _serialize_aws_json_1_0(value: GlobalTableWitnessGroupUpdateList) -> list:
     import capo_dynamodb.types.global_table_witness_group_update
 
     out: list = []
     for item in value:
         out.append(
-            capo_dynamodb.types.global_table_witness_group_update.serialize_aws_json_1_0(
+            capo_dynamodb.types.global_table_witness_group_update._serialize_aws_json_1_0(
                 item
             )
         )

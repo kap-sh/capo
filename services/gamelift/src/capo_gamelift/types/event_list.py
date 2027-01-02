@@ -9,28 +9,28 @@ EventList: TypeAlias = list["capo_gamelift.types.event.Event"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EventList:
+def _deserialize_aws_json_1_1(data: list) -> EventList:
     import capo_gamelift.types.event
 
     out: EventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.event.deserialize_aws_json_1_1(item))
+        out.append(capo_gamelift.types.event._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EventList:
+def _deserialize_cbor(data: list) -> EventList:
     import capo_gamelift.types.event
 
     out: EventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.event.deserialize_cbor(item))
+        out.append(capo_gamelift.types.event._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: EventList) -> list[Any]:
+def _redact_sensitive(value: EventList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

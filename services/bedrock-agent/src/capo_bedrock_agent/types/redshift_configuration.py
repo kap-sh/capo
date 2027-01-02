@@ -24,19 +24,19 @@ class RedshiftConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftConfiguration) -> dict:
+def _serialize_json(value: RedshiftConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.redshift_query_engine_storage_configurations
 
     out["storageConfigurations"] = (
-        capo_bedrock_agent.types.redshift_query_engine_storage_configurations.serialize_json(
+        capo_bedrock_agent.types.redshift_query_engine_storage_configurations._serialize_json(
             value["storage_configurations"]
         )
     )
     import capo_bedrock_agent.types.redshift_query_engine_configuration
 
     out["queryEngineConfiguration"] = (
-        capo_bedrock_agent.types.redshift_query_engine_configuration.serialize_json(
+        capo_bedrock_agent.types.redshift_query_engine_configuration._serialize_json(
             value["query_engine_configuration"]
         )
     )
@@ -44,20 +44,20 @@ def serialize_json(value: RedshiftConfiguration) -> dict:
         import capo_bedrock_agent.types.query_generation_configuration
 
         out["queryGenerationConfiguration"] = (
-            capo_bedrock_agent.types.query_generation_configuration.serialize_json(
+            capo_bedrock_agent.types.query_generation_configuration._serialize_json(
                 value["query_generation_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftConfiguration:
+def _deserialize_json(data: dict) -> RedshiftConfiguration:
     out: RedshiftConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageConfigurations") is not None:
         import capo_bedrock_agent.types.redshift_query_engine_storage_configurations
 
         out["storage_configurations"] = (
-            capo_bedrock_agent.types.redshift_query_engine_storage_configurations.deserialize_json(
+            capo_bedrock_agent.types.redshift_query_engine_storage_configurations._deserialize_json(
                 data["storageConfigurations"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> RedshiftConfiguration:
         import capo_bedrock_agent.types.redshift_query_engine_configuration
 
         out["query_engine_configuration"] = (
-            capo_bedrock_agent.types.redshift_query_engine_configuration.deserialize_json(
+            capo_bedrock_agent.types.redshift_query_engine_configuration._deserialize_json(
                 data["queryEngineConfiguration"]
             )
         )
@@ -79,20 +79,20 @@ def deserialize_json(data: dict) -> RedshiftConfiguration:
         import capo_bedrock_agent.types.query_generation_configuration
 
         out["query_generation_configuration"] = (
-            capo_bedrock_agent.types.query_generation_configuration.deserialize_json(
+            capo_bedrock_agent.types.query_generation_configuration._deserialize_json(
                 data["queryGenerationConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RedshiftConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: RedshiftConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_generation_configuration" in value:
         import capo_bedrock_agent.types.query_generation_configuration
 
         out["query_generation_configuration"] = (
-            capo_bedrock_agent.types.query_generation_configuration.redact_sensitive(
+            capo_bedrock_agent.types.query_generation_configuration._redact_sensitive(
                 value["query_generation_configuration"]
             )
         )

@@ -16,13 +16,13 @@ class GetSipMediaApplicationLoggingConfigurationResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSipMediaApplicationLoggingConfigurationResponse:
+def _deserialize_json(data: dict) -> GetSipMediaApplicationLoggingConfigurationResponse:
     out: GetSipMediaApplicationLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SipMediaApplicationLoggingConfiguration") is not None:
         import capo_chime_sdk_voice.types.sip_media_application_logging_configuration
 
         out["sip_media_application_logging_configuration"] = (
-            capo_chime_sdk_voice.types.sip_media_application_logging_configuration.deserialize_json(
+            capo_chime_sdk_voice.types.sip_media_application_logging_configuration._deserialize_json(
                 data["SipMediaApplicationLoggingConfiguration"]
             )
         )

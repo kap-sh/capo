@@ -21,7 +21,7 @@ class UpdateAssessmentTargetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAssessmentTargetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAssessmentTargetRequest) -> dict:
     out: dict = {}
     out["assessmentTargetArn"] = value["assessment_target_arn"]
     out["assessmentTargetName"] = value["assessment_target_name"]

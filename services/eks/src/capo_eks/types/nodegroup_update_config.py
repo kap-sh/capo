@@ -24,7 +24,7 @@ class NodegroupUpdateConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodegroupUpdateConfig) -> dict:
+def _serialize_json(value: NodegroupUpdateConfig) -> dict:
     out: dict = {}
     if "max_unavailable" in value:
         out["maxUnavailable"] = value["max_unavailable"]
@@ -34,14 +34,14 @@ def serialize_json(value: NodegroupUpdateConfig) -> dict:
         import capo_eks.types.nodegroup_update_strategies
 
         out["updateStrategy"] = (
-            capo_eks.types.nodegroup_update_strategies.serialize_json(
+            capo_eks.types.nodegroup_update_strategies._serialize_json(
                 value["update_strategy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NodegroupUpdateConfig:
+def _deserialize_json(data: dict) -> NodegroupUpdateConfig:
     out: NodegroupUpdateConfig = {}  # type: ignore[typeddict-item]
     if data.get("maxUnavailable") is not None:
         out["max_unavailable"] = data["maxUnavailable"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> NodegroupUpdateConfig:
         import capo_eks.types.nodegroup_update_strategies
 
         out["update_strategy"] = (
-            capo_eks.types.nodegroup_update_strategies.deserialize_json(
+            capo_eks.types.nodegroup_update_strategies._deserialize_json(
                 data["updateStrategy"]
             )
         )

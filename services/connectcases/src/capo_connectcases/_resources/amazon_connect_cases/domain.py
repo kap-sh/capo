@@ -86,7 +86,7 @@ class Domain:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_connectcases.types.create_domain_request.CreateDomainRequest = {
@@ -135,7 +135,7 @@ class Domain:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDomain")
         )
         input_: capo_connectcases.types.get_domain_request.GetDomainRequest = {
@@ -185,7 +185,7 @@ class Domain:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_connectcases.types.delete_domain_request.DeleteDomainRequest = {
@@ -235,7 +235,7 @@ class Domain:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_connectcases.types.list_domains_request.ListDomainsRequest = {}
@@ -286,7 +286,7 @@ class Domain:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCaseEventConfiguration")
         )
         input_: capo_connectcases.types.get_case_event_configuration_request.GetCaseEventConfigurationRequest = {
@@ -338,7 +338,7 @@ class Domain:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutCaseEventConfiguration")
         )
         input_: capo_connectcases.types.put_case_event_configuration_request.PutCaseEventConfigurationRequest = {
@@ -405,7 +405,7 @@ class Domain:
         ) -> dict[str, Any]:
             import capo_connectcases.types.search_all_related_items_request
 
-            return capo_connectcases.types.search_all_related_items_request.redact_sensitive(
+            return capo_connectcases.types.search_all_related_items_request._redact_sensitive(
                 input_
             )
 
@@ -414,11 +414,11 @@ class Domain:
         ) -> dict[str, Any]:
             import capo_connectcases.types.search_all_related_items_response
 
-            return capo_connectcases.types.search_all_related_items_response.redact_sensitive(
+            return capo_connectcases.types.search_all_related_items_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchAllRelatedItems",
@@ -487,7 +487,7 @@ class AsyncDomain:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_connectcases.types.create_domain_request.CreateDomainRequest = {
@@ -537,7 +537,7 @@ class AsyncDomain:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDomain")
         )
         input_: capo_connectcases.types.get_domain_request.GetDomainRequest = {
@@ -588,7 +588,7 @@ class AsyncDomain:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_connectcases.types.delete_domain_request.DeleteDomainRequest = {
@@ -639,7 +639,7 @@ class AsyncDomain:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_connectcases.types.list_domains_request.ListDomainsRequest = {}
@@ -691,7 +691,7 @@ class AsyncDomain:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCaseEventConfiguration")
         )
         input_: capo_connectcases.types.get_case_event_configuration_request.GetCaseEventConfigurationRequest = {
@@ -744,7 +744,7 @@ class AsyncDomain:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutCaseEventConfiguration")
         )
         input_: capo_connectcases.types.put_case_event_configuration_request.PutCaseEventConfigurationRequest = {
@@ -812,7 +812,7 @@ class AsyncDomain:
         ) -> dict[str, Any]:
             import capo_connectcases.types.search_all_related_items_request
 
-            return capo_connectcases.types.search_all_related_items_request.redact_sensitive(
+            return capo_connectcases.types.search_all_related_items_request._redact_sensitive(
                 input_
             )
 
@@ -821,11 +821,11 @@ class AsyncDomain:
         ) -> dict[str, Any]:
             import capo_connectcases.types.search_all_related_items_response
 
-            return capo_connectcases.types.search_all_related_items_response.redact_sensitive(
+            return capo_connectcases.types.search_all_related_items_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchAllRelatedItems",

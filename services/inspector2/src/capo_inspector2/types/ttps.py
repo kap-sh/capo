@@ -9,5 +9,5 @@ Ttps: TypeAlias = list["capo_inspector2.types.ttp.Ttp"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Ttps:
+def _deserialize_json(data: list) -> Ttps:
     return [item for item in data if item is not None]

@@ -20,14 +20,14 @@ class DisassociateEntitiesFromExperienceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateEntitiesFromExperienceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateEntitiesFromExperienceRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["IndexId"] = value["index_id"]
     import capo_kendra.types.disassociate_entity_list
 
     out["EntityList"] = (
-        capo_kendra.types.disassociate_entity_list.serialize_aws_json_1_1(
+        capo_kendra.types.disassociate_entity_list._serialize_aws_json_1_1(
             value["entity_list"]
         )
     )

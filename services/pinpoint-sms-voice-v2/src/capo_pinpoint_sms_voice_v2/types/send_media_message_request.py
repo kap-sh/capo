@@ -54,7 +54,7 @@ class SendMediaMessageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendMediaMessageRequest) -> dict:
+def _serialize_aws_json_1_0(value: SendMediaMessageRequest) -> dict:
     out: dict = {}
     out["DestinationPhoneNumber"] = value["destination_phone_number"]
     out["OriginationIdentity"] = value["origination_identity"]
@@ -64,7 +64,7 @@ def serialize_aws_json_1_0(value: SendMediaMessageRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.media_url_list
 
         out["MediaUrls"] = (
-            capo_pinpoint_sms_voice_v2.types.media_url_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.media_url_list._serialize_aws_json_1_0(
                 value["media_urls"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_0(value: SendMediaMessageRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.context_map
 
         out["Context"] = (
-            capo_pinpoint_sms_voice_v2.types.context_map.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.context_map._serialize_aws_json_1_0(
                 value["context"]
             )
         )

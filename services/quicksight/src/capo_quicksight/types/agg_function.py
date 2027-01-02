@@ -27,26 +27,26 @@ class AggFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggFunction) -> dict:
+def _serialize_json(value: AggFunction) -> dict:
     out: dict = {}
     if "aggregation" in value:
         import capo_quicksight.types.agg_type
 
-        out["Aggregation"] = capo_quicksight.types.agg_type.serialize_json(
+        out["Aggregation"] = capo_quicksight.types.agg_type._serialize_json(
             value["aggregation"]
         )
     if "aggregation_function_parameters" in value:
         import capo_quicksight.types.agg_function_param_map
 
         out["AggregationFunctionParameters"] = (
-            capo_quicksight.types.agg_function_param_map.serialize_json(
+            capo_quicksight.types.agg_function_param_map._serialize_json(
                 value["aggregation_function_parameters"]
             )
         )
     if "period" in value:
         import capo_quicksight.types.topic_time_granularity
 
-        out["Period"] = capo_quicksight.types.topic_time_granularity.serialize_json(
+        out["Period"] = capo_quicksight.types.topic_time_granularity._serialize_json(
             value["period"]
         )
     if "period_field" in value:
@@ -54,26 +54,26 @@ def serialize_json(value: AggFunction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AggFunction:
+def _deserialize_json(data: dict) -> AggFunction:
     out: AggFunction = {}  # type: ignore[typeddict-item]
     if data.get("Aggregation") is not None:
         import capo_quicksight.types.agg_type
 
-        out["aggregation"] = capo_quicksight.types.agg_type.deserialize_json(
+        out["aggregation"] = capo_quicksight.types.agg_type._deserialize_json(
             data["Aggregation"]
         )
     if data.get("AggregationFunctionParameters") is not None:
         import capo_quicksight.types.agg_function_param_map
 
         out["aggregation_function_parameters"] = (
-            capo_quicksight.types.agg_function_param_map.deserialize_json(
+            capo_quicksight.types.agg_function_param_map._deserialize_json(
                 data["AggregationFunctionParameters"]
             )
         )
     if data.get("Period") is not None:
         import capo_quicksight.types.topic_time_granularity
 
-        out["period"] = capo_quicksight.types.topic_time_granularity.deserialize_json(
+        out["period"] = capo_quicksight.types.topic_time_granularity._deserialize_json(
             data["Period"]
         )
     if data.get("PeriodField") is not None:

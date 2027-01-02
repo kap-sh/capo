@@ -25,7 +25,7 @@ class OverrideStageConditionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OverrideStageConditionInput) -> dict:
+def _serialize_aws_json_1_1(value: OverrideStageConditionInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["stageName"] = value["stage_name"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: OverrideStageConditionInput) -> dict:
     import capo_codepipeline.types.condition_type
 
     out["conditionType"] = (
-        capo_codepipeline.types.condition_type.serialize_aws_json_1_1(
+        capo_codepipeline.types.condition_type._serialize_aws_json_1_1(
             value["condition_type"]
         )
     )
@@ -41,14 +41,14 @@ def serialize_aws_json_1_1(value: OverrideStageConditionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OverrideStageConditionInput) -> dict:
+def _serialize_cbor(value: OverrideStageConditionInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["stageName"] = value["stage_name"]
     out["pipelineExecutionId"] = value["pipeline_execution_id"]
     import capo_codepipeline.types.condition_type
 
-    out["conditionType"] = capo_codepipeline.types.condition_type.serialize_cbor(
+    out["conditionType"] = capo_codepipeline.types.condition_type._serialize_cbor(
         value["condition_type"]
     )
     return out

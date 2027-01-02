@@ -30,20 +30,20 @@ class ImportResourcesToDraftAppVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportResourcesToDraftAppVersionRequest) -> dict:
+def _serialize_json(value: ImportResourcesToDraftAppVersionRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "source_arns" in value:
         import capo_resiliencehub.types.arn_list
 
-        out["sourceArns"] = capo_resiliencehub.types.arn_list.serialize_json(
+        out["sourceArns"] = capo_resiliencehub.types.arn_list._serialize_json(
             value["source_arns"]
         )
     if "terraform_sources" in value:
         import capo_resiliencehub.types.terraform_source_list
 
         out["terraformSources"] = (
-            capo_resiliencehub.types.terraform_source_list.serialize_json(
+            capo_resiliencehub.types.terraform_source_list._serialize_json(
                 value["terraform_sources"]
             )
         )
@@ -51,14 +51,14 @@ def serialize_json(value: ImportResourcesToDraftAppVersionRequest) -> dict:
         import capo_resiliencehub.types.resource_import_strategy_type
 
         out["importStrategy"] = (
-            capo_resiliencehub.types.resource_import_strategy_type.serialize_json(
+            capo_resiliencehub.types.resource_import_strategy_type._serialize_json(
                 value["import_strategy"]
             )
         )
     if "eks_sources" in value:
         import capo_resiliencehub.types.eks_source_list
 
-        out["eksSources"] = capo_resiliencehub.types.eks_source_list.serialize_json(
+        out["eksSources"] = capo_resiliencehub.types.eks_source_list._serialize_json(
             value["eks_sources"]
         )
     return out

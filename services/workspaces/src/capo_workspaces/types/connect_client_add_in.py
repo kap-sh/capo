@@ -23,7 +23,7 @@ class ConnectClientAddIn(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConnectClientAddIn:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectClientAddIn:
     out: ConnectClientAddIn = {}  # type: ignore[typeddict-item]
     if data.get("AddInId") is not None:
         out["add_in_id"] = data["AddInId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectClientAddIn:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConnectClientAddIn:
+def _deserialize_cbor(data: dict) -> ConnectClientAddIn:
     out: ConnectClientAddIn = {}  # type: ignore[typeddict-item]
     if data.get("AddInId") is not None:
         out["add_in_id"] = data["AddInId"]

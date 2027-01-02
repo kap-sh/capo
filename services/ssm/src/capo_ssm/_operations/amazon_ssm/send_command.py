@@ -47,47 +47,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DuplicateInstanceId":
-            raise capo_ssm.errors.duplicate_instance_id.DuplicateInstanceId.from_aws_json_1_1(
+            raise capo_ssm.errors.duplicate_instance_id.DuplicateInstanceId._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDocument":
-            raise capo_ssm.errors.invalid_document.InvalidDocument.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_document.InvalidDocument._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDocumentVersion":
-            raise capo_ssm.errors.invalid_document_version.InvalidDocumentVersion.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_document_version.InvalidDocumentVersion._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInstanceId":
-            raise capo_ssm.errors.invalid_instance_id.InvalidInstanceId.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_instance_id.InvalidInstanceId._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNotificationConfig":
-            raise capo_ssm.errors.invalid_notification_config.InvalidNotificationConfig.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_notification_config.InvalidNotificationConfig._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidOutputFolder":
-            raise capo_ssm.errors.invalid_output_folder.InvalidOutputFolder.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_output_folder.InvalidOutputFolder._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameters":
-            raise capo_ssm.errors.invalid_parameters.InvalidParameters.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_parameters.InvalidParameters._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRole":
-            raise capo_ssm.errors.invalid_role.InvalidRole.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_role.InvalidRole._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MaxDocumentSizeExceeded":
-            raise capo_ssm.errors.max_document_size_exceeded.MaxDocumentSizeExceeded.from_aws_json_1_1(
+            raise capo_ssm.errors.max_document_size_exceeded.MaxDocumentSizeExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedPlatformType":
-            raise capo_ssm.errors.unsupported_platform_type.UnsupportedPlatformType.from_aws_json_1_1(
+            raise capo_ssm.errors.unsupported_platform_type.UnsupportedPlatformType._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -98,7 +98,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.send_command_result.SendCommandResult:
     out: capo_ssm.types.send_command_result.SendCommandResult = (
-        capo_ssm.types.send_command_result.deserialize_aws_json_1_1(
+        capo_ssm.types.send_command_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -109,7 +109,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ssm.types.send_command_result.SendCommandResult:
     out: capo_ssm.types.send_command_result.SendCommandResult = (
-        capo_ssm.types.send_command_result.deserialize_aws_json_1_1(
+        capo_ssm.types.send_command_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -161,7 +161,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.SendCommand"
     body: bytes | None = json.dumps(
-        capo_ssm.types.send_command_request.serialize_aws_json_1_1(input_),
+        capo_ssm.types.send_command_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

@@ -36,7 +36,7 @@ class RuntimeVersionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuntimeVersionInfo:
+def _deserialize_json(data: dict) -> RuntimeVersionInfo:
     out: RuntimeVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> RuntimeVersionInfo:
     if data.get("State") is not None:
         import capo_lambda_core.types.runtime_version_state
 
-        out["state"] = capo_lambda_core.types.runtime_version_state.deserialize_json(
+        out["state"] = capo_lambda_core.types.runtime_version_state._deserialize_json(
             data["State"]
         )
     else:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> RuntimeVersionInfo:
     if data.get("Compatibility") is not None:
         import capo_lambda_core.types.compatibility
 
-        out["compatibility"] = capo_lambda_core.types.compatibility.deserialize_json(
+        out["compatibility"] = capo_lambda_core.types.compatibility._deserialize_json(
             data["Compatibility"]
         )
     if data.get("Created") is not None:

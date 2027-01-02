@@ -12,5 +12,5 @@ RangeMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RangeMode) -> str:
+def _serialize_json(value: RangeMode) -> str:
     return value

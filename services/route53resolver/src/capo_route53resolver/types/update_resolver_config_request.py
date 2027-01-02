@@ -19,13 +19,13 @@ class UpdateResolverConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateResolverConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateResolverConfigRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_route53resolver.types.autodefined_reverse_flag
 
     out["AutodefinedReverseFlag"] = (
-        capo_route53resolver.types.autodefined_reverse_flag.serialize_aws_json_1_1(
+        capo_route53resolver.types.autodefined_reverse_flag._serialize_aws_json_1_1(
             value["autodefined_reverse_flag"]
         )
     )

@@ -22,7 +22,7 @@ class DescribeInboundIntegrationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInboundIntegrationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeInboundIntegrationsRequest) -> dict:
     out: dict = {}
     if "integration_arn" in value:
         out["IntegrationArn"] = value["integration_arn"]

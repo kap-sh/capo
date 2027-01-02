@@ -28,6 +28,6 @@ class ListDocumentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDocumentsRequest) -> dict:
+def _serialize_json(value: ListDocumentsRequest) -> dict:
     out: dict = {}
     return out

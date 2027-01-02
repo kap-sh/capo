@@ -11,7 +11,7 @@ __listOfPackagingConfiguration: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfPackagingConfiguration:
+def _deserialize_json(data: list) -> __listOfPackagingConfiguration:
     import capo_mediapackage_vod.types.packaging_configuration
 
     out: __listOfPackagingConfiguration = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfPackagingConfiguration:
         if item is None:
             continue
         out.append(
-            capo_mediapackage_vod.types.packaging_configuration.deserialize_json(item)
+            capo_mediapackage_vod.types.packaging_configuration._deserialize_json(item)
         )
     return out

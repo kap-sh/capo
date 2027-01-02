@@ -11,20 +11,20 @@ AwsBackupBackupPlanRuleCopyActionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBackupBackupPlanRuleCopyActionsList) -> list:
+def _serialize_json(value: AwsBackupBackupPlanRuleCopyActionsList) -> list:
     import capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_details.serialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsBackupBackupPlanRuleCopyActionsList:
+def _deserialize_json(data: list) -> AwsBackupBackupPlanRuleCopyActionsList:
     import capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_details
 
     out: AwsBackupBackupPlanRuleCopyActionsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsBackupBackupPlanRuleCopyActionsList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_details.deserialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_details._deserialize_json(
                 item
             )
         )

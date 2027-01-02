@@ -16,9 +16,9 @@ TransitionToArchiveRules: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransitionToArchiveRules) -> str:
+def _serialize_json(value: TransitionToArchiveRules) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TransitionToArchiveRules:
+def _deserialize_json(data: str) -> TransitionToArchiveRules:
     return cast(TransitionToArchiveRules, data)

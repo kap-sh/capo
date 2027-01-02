@@ -33,7 +33,7 @@ class TaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskSummary:
+def _deserialize_json(data: dict) -> TaskSummary:
     out: TaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskName") is not None:
         out["task_name"] = data["taskName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> TaskSummary:
     if data.get("status") is not None:
         import capo_iotsitewise.types.resource_status
 
-        out["status"] = capo_iotsitewise.types.resource_status.deserialize_json(
+        out["status"] = capo_iotsitewise.types.resource_status._deserialize_json(
             data["status"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> TaskSummary:
     if data.get("createdAt") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["created_at"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["created_at"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> TaskSummary:
     if data.get("updatedAt") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["updated_at"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

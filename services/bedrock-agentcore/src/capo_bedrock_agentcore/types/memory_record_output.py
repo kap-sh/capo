@@ -26,7 +26,7 @@ class MemoryRecordOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemoryRecordOutput:
+def _deserialize_json(data: dict) -> MemoryRecordOutput:
     out: MemoryRecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("memoryRecordId") is not None:
         out["memory_record_id"] = data["memoryRecordId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> MemoryRecordOutput:
         import capo_bedrock_agentcore.types.memory_record_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.memory_record_status.deserialize_json(
+            capo_bedrock_agentcore.types.memory_record_status._deserialize_json(
                 data["status"]
             )
         )

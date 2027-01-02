@@ -11,7 +11,7 @@ BatchGetCommitsErrorsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchGetCommitsErrorsList:
+def _deserialize_aws_json_1_1(data: list) -> BatchGetCommitsErrorsList:
     import capo_codecommit.types.batch_get_commits_error
 
     out: BatchGetCommitsErrorsList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> BatchGetCommitsErrorsList:
         if item is None:
             continue
         out.append(
-            capo_codecommit.types.batch_get_commits_error.deserialize_aws_json_1_1(item)
+            capo_codecommit.types.batch_get_commits_error._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

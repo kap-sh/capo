@@ -22,7 +22,7 @@ class S3ApplicationCodeLocationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3ApplicationCodeLocationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> S3ApplicationCodeLocationDescription:
     out: S3ApplicationCodeLocationDescription = {}  # type: ignore[typeddict-item]
     if data.get("BucketARN") is not None:
         out["bucket_arn"] = data["BucketARN"]

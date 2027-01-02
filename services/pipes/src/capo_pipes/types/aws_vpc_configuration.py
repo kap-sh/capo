@@ -20,15 +20,15 @@ class AwsVpcConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsVpcConfiguration) -> dict:
+def _serialize_json(value: AwsVpcConfiguration) -> dict:
     out: dict = {}
     import capo_pipes.types.subnets
 
-    out["Subnets"] = capo_pipes.types.subnets.serialize_json(value["subnets"])
+    out["Subnets"] = capo_pipes.types.subnets._serialize_json(value["subnets"])
     if "security_groups" in value:
         import capo_pipes.types.security_groups
 
-        out["SecurityGroups"] = capo_pipes.types.security_groups.serialize_json(
+        out["SecurityGroups"] = capo_pipes.types.security_groups._serialize_json(
             value["security_groups"]
         )
     if "assign_public_ip" in value:
@@ -36,18 +36,18 @@ def serialize_json(value: AwsVpcConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsVpcConfiguration:
+def _deserialize_json(data: dict) -> AwsVpcConfiguration:
     out: AwsVpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Subnets") is not None:
         import capo_pipes.types.subnets
 
-        out["subnets"] = capo_pipes.types.subnets.deserialize_json(data["Subnets"])
+        out["subnets"] = capo_pipes.types.subnets._deserialize_json(data["Subnets"])
     else:
         out["subnets"] = []
     if data.get("SecurityGroups") is not None:
         import capo_pipes.types.security_groups
 
-        out["security_groups"] = capo_pipes.types.security_groups.deserialize_json(
+        out["security_groups"] = capo_pipes.types.security_groups._deserialize_json(
             data["SecurityGroups"]
         )
     if data.get("AssignPublicIp") is not None:
@@ -55,16 +55,16 @@ def deserialize_json(data: dict) -> AwsVpcConfiguration:
     return out
 
 
-def redact_sensitive(value: AwsVpcConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: AwsVpcConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subnets" in value:
         import capo_pipes.types.subnets
 
-        out["subnets"] = capo_pipes.types.subnets.redact_sensitive(value["subnets"])
+        out["subnets"] = capo_pipes.types.subnets._redact_sensitive(value["subnets"])
     if "security_groups" in value:
         import capo_pipes.types.security_groups
 
-        out["security_groups"] = capo_pipes.types.security_groups.redact_sensitive(
+        out["security_groups"] = capo_pipes.types.security_groups._redact_sensitive(
             value["security_groups"]
         )
     return out

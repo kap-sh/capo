@@ -9,5 +9,5 @@ ChangeAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeAction) -> str:
+def _serialize_json(value: ChangeAction) -> str:
     return value

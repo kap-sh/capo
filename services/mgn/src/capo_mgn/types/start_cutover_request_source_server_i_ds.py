@@ -11,5 +11,5 @@ StartCutoverRequestSourceServerIDs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCutoverRequestSourceServerIDs) -> list:
+def _serialize_json(value: StartCutoverRequestSourceServerIDs) -> list:
     return list(value)

@@ -12,9 +12,9 @@ AlertState: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlertState) -> str:
+def _serialize_cbor(value: AlertState) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> AlertState:
+def _deserialize_cbor(data: str) -> AlertState:
     return cast(AlertState, data)

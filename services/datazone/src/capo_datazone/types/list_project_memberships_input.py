@@ -29,6 +29,6 @@ class ListProjectMembershipsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProjectMembershipsInput) -> dict:
+def _serialize_json(value: ListProjectMembershipsInput) -> dict:
     out: dict = {}
     return out

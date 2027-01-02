@@ -17,12 +17,12 @@ class ListSessionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSessionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListSessionsOutput:
     out: ListSessionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Sessions") is not None:
         import capo_emr.types.session_list
 
-        out["sessions"] = capo_emr.types.session_list.deserialize_aws_json_1_1(
+        out["sessions"] = capo_emr.types.session_list._deserialize_aws_json_1_1(
             data["Sessions"]
         )
     if data.get("NextToken") is not None:

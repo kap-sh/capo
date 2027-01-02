@@ -30,12 +30,12 @@ AccountConstraint: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountConstraint:
+def _deserialize_json(data: dict) -> AccountConstraint:
     if data.get("managementAccount") is not None:
         import capo_launch_wizard.types.management_account_constraint
 
         return {
-            "managementAccount": capo_launch_wizard.types.management_account_constraint.deserialize_json(
+            "managementAccount": capo_launch_wizard.types.management_account_constraint._deserialize_json(
                 data["managementAccount"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> AccountConstraint:
         import capo_launch_wizard.types.delegated_admin_constraint
 
         return {
-            "delegatedAdmin": capo_launch_wizard.types.delegated_admin_constraint.deserialize_json(
+            "delegatedAdmin": capo_launch_wizard.types.delegated_admin_constraint._deserialize_json(
                 data["delegatedAdmin"]
             )
         }

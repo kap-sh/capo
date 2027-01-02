@@ -19,7 +19,7 @@ class DocumentMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DocumentMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentMetadata:
     out: DocumentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Pages") is not None:
         out["pages"] = data["Pages"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentMetadata:
         import capo_comprehend.types.list_of_extracted_characters
 
         out["extracted_characters"] = (
-            capo_comprehend.types.list_of_extracted_characters.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_extracted_characters._deserialize_aws_json_1_1(
                 data["ExtractedCharacters"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DocumentMetadata:
+def _deserialize_cbor(data: dict) -> DocumentMetadata:
     out: DocumentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Pages") is not None:
         out["pages"] = data["Pages"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> DocumentMetadata:
         import capo_comprehend.types.list_of_extracted_characters
 
         out["extracted_characters"] = (
-            capo_comprehend.types.list_of_extracted_characters.deserialize_cbor(
+            capo_comprehend.types.list_of_extracted_characters._deserialize_cbor(
                 data["ExtractedCharacters"]
             )
         )

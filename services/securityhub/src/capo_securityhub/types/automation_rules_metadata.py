@@ -34,14 +34,14 @@ class AutomationRulesMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomationRulesMetadata:
+def _deserialize_json(data: dict) -> AutomationRulesMetadata:
     out: AutomationRulesMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RuleArn") is not None:
         out["rule_arn"] = data["RuleArn"]
     if data.get("RuleStatus") is not None:
         import capo_securityhub.types.rule_status
 
-        out["rule_status"] = capo_securityhub.types.rule_status.deserialize_json(
+        out["rule_status"] = capo_securityhub.types.rule_status._deserialize_json(
             data["RuleStatus"]
         )
     if data.get("RuleOrder") is not None:
@@ -55,13 +55,13 @@ def deserialize_json(data: dict) -> AutomationRulesMetadata:
     if data.get("CreatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["created_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["created_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("CreatedBy") is not None:

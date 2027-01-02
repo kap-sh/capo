@@ -56,7 +56,7 @@ class Workforce(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Workforce:
+def _deserialize_aws_json_1_1(data: dict) -> Workforce:
     out: Workforce = {}  # type: ignore[typeddict-item]
     if data.get("WorkforceName") is not None:
         out["workforce_name"] = data["WorkforceName"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workforce:
         import capo_sagemaker.types.timestamp
 
         out["last_updated_date"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedDate"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workforce:
         import capo_sagemaker.types.source_ip_config
 
         out["source_ip_config"] = (
-            capo_sagemaker.types.source_ip_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.source_ip_config._deserialize_aws_json_1_1(
                 data["SourceIpConfig"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workforce:
         import capo_sagemaker.types.cognito_config
 
         out["cognito_config"] = (
-            capo_sagemaker.types.cognito_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cognito_config._deserialize_aws_json_1_1(
                 data["CognitoConfig"]
             )
         )
@@ -92,28 +92,28 @@ def deserialize_aws_json_1_1(data: dict) -> Workforce:
         import capo_sagemaker.types.oidc_config_for_response
 
         out["oidc_config"] = (
-            capo_sagemaker.types.oidc_config_for_response.deserialize_aws_json_1_1(
+            capo_sagemaker.types.oidc_config_for_response._deserialize_aws_json_1_1(
                 data["OidcConfig"]
             )
         )
     if data.get("CreateDate") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["create_date"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["create_date"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreateDate"]
         )
     if data.get("WorkforceVpcConfig") is not None:
         import capo_sagemaker.types.workforce_vpc_config_response
 
         out["workforce_vpc_config"] = (
-            capo_sagemaker.types.workforce_vpc_config_response.deserialize_aws_json_1_1(
+            capo_sagemaker.types.workforce_vpc_config_response._deserialize_aws_json_1_1(
                 data["WorkforceVpcConfig"]
             )
         )
     if data.get("Status") is not None:
         import capo_sagemaker.types.workforce_status
 
-        out["status"] = capo_sagemaker.types.workforce_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.workforce_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("FailureReason") is not None:
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workforce:
         import capo_sagemaker.types.workforce_ip_address_type
 
         out["ip_address_type"] = (
-            capo_sagemaker.types.workforce_ip_address_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.workforce_ip_address_type._deserialize_aws_json_1_1(
                 data["IpAddressType"]
             )
         )

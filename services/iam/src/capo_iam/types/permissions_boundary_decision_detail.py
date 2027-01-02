@@ -16,7 +16,7 @@ class PermissionsBoundaryDecisionDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PermissionsBoundaryDecisionDetail:
+def _deserialize_query(el: Element) -> PermissionsBoundaryDecisionDetail:
     out: PermissionsBoundaryDecisionDetail = {}  # type: ignore[typeddict-item]
     child_allowed_by_permissions_boundary = el.find("AllowedByPermissionsBoundary")
     if child_allowed_by_permissions_boundary is not None:

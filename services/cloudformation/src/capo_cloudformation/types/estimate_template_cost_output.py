@@ -16,7 +16,7 @@ class EstimateTemplateCostOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EstimateTemplateCostOutput:
+def _deserialize_query(el: Element) -> EstimateTemplateCostOutput:
     out: EstimateTemplateCostOutput = {}  # type: ignore[typeddict-item]
     child_url = el.find("Url")
     if child_url is not None:

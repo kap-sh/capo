@@ -10,9 +10,9 @@ ActorTokenContentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActorTokenContentType) -> str:
+def _serialize_json(value: ActorTokenContentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ActorTokenContentType:
+def _deserialize_json(data: str) -> ActorTokenContentType:
     return cast(ActorTokenContentType, data)

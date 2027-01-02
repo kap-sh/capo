@@ -66,7 +66,7 @@ class ProductionVariantSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProductionVariantSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ProductionVariantSummary:
     out: ProductionVariantSummary = {}  # type: ignore[typeddict-item]
     if data.get("VariantName") is not None:
         out["variant_name"] = data["VariantName"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantSummary:
         import capo_sagemaker.types.deployed_images
 
         out["deployed_images"] = (
-            capo_sagemaker.types.deployed_images.deserialize_aws_json_1_1(
+            capo_sagemaker.types.deployed_images._deserialize_aws_json_1_1(
                 data["DeployedImages"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantSummary:
         import capo_sagemaker.types.instance_pool_summary_list
 
         out["instance_pools"] = (
-            capo_sagemaker.types.instance_pool_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_pool_summary_list._deserialize_aws_json_1_1(
                 data["InstancePools"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantSummary:
         import capo_sagemaker.types.production_variant_status_list
 
         out["variant_status"] = (
-            capo_sagemaker.types.production_variant_status_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_status_list._deserialize_aws_json_1_1(
                 data["VariantStatus"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantSummary:
         import capo_sagemaker.types.production_variant_serverless_config
 
         out["current_serverless_config"] = (
-            capo_sagemaker.types.production_variant_serverless_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_serverless_config._deserialize_aws_json_1_1(
                 data["CurrentServerlessConfig"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantSummary:
         import capo_sagemaker.types.production_variant_serverless_config
 
         out["desired_serverless_config"] = (
-            capo_sagemaker.types.production_variant_serverless_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_serverless_config._deserialize_aws_json_1_1(
                 data["DesiredServerlessConfig"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantSummary:
         import capo_sagemaker.types.production_variant_managed_instance_scaling
 
         out["managed_instance_scaling"] = (
-            capo_sagemaker.types.production_variant_managed_instance_scaling.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_managed_instance_scaling._deserialize_aws_json_1_1(
                 data["ManagedInstanceScaling"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantSummary:
         import capo_sagemaker.types.production_variant_routing_config
 
         out["routing_config"] = (
-            capo_sagemaker.types.production_variant_routing_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_routing_config._deserialize_aws_json_1_1(
                 data["RoutingConfig"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantSummary:
         import capo_sagemaker.types.production_variant_capacity_reservation_summary
 
         out["capacity_reservation_config"] = (
-            capo_sagemaker.types.production_variant_capacity_reservation_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_capacity_reservation_summary._deserialize_aws_json_1_1(
                 data["CapacityReservationConfig"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariantSummary:
         import capo_sagemaker.types.accelerator_partition_layouts
 
         out["accelerator_partition_layouts"] = (
-            capo_sagemaker.types.accelerator_partition_layouts.deserialize_aws_json_1_1(
+            capo_sagemaker.types.accelerator_partition_layouts._deserialize_aws_json_1_1(
                 data["AcceleratorPartitionLayouts"]
             )
         )

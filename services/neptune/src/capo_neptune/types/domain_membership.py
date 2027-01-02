@@ -22,7 +22,7 @@ class DomainMembership(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DomainMembership:
+def _deserialize_query(el: Element) -> DomainMembership:
     out: DomainMembership = {}  # type: ignore[typeddict-item]
     child_domain = el.find("Domain")
     if child_domain is not None:

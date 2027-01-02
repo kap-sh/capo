@@ -16,7 +16,7 @@ class BatchAttachToIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchAttachToIndexResponse:
+def _deserialize_json(data: dict) -> BatchAttachToIndexResponse:
     out: BatchAttachToIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttachedObjectIdentifier") is not None:
         out["attached_object_identifier"] = data["AttachedObjectIdentifier"]

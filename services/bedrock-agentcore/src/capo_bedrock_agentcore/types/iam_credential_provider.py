@@ -11,7 +11,7 @@ class IamCredentialProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IamCredentialProvider) -> dict:
+def _serialize_json(value: IamCredentialProvider) -> dict:
     out: dict = {}
     out["service"] = value["service"]
     if "region" in value:

@@ -16,7 +16,7 @@ class S3Exception_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3Exception_:
+def _deserialize_json(data: dict) -> S3Exception_:
     out: S3Exception_ = {}  # type: ignore[typeddict-item]
     if data.get("detailedMessage") is not None:
         out["detailed_message"] = data["detailedMessage"]
@@ -56,7 +56,7 @@ class S3Exception(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "S3Exception":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

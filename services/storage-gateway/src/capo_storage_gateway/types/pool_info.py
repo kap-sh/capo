@@ -35,7 +35,7 @@ class PoolInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PoolInfo:
+def _deserialize_aws_json_1_1(data: dict) -> PoolInfo:
     out: PoolInfo = {}  # type: ignore[typeddict-item]
     if data.get("PoolARN") is not None:
         out["pool_arn"] = data["PoolARN"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> PoolInfo:
         import capo_storage_gateway.types.tape_storage_class
 
         out["storage_class"] = (
-            capo_storage_gateway.types.tape_storage_class.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.tape_storage_class._deserialize_aws_json_1_1(
                 data["StorageClass"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> PoolInfo:
         import capo_storage_gateway.types.retention_lock_type
 
         out["retention_lock_type"] = (
-            capo_storage_gateway.types.retention_lock_type.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.retention_lock_type._deserialize_aws_json_1_1(
                 data["RetentionLockType"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> PoolInfo:
         import capo_storage_gateway.types.pool_status
 
         out["pool_status"] = (
-            capo_storage_gateway.types.pool_status.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.pool_status._deserialize_aws_json_1_1(
                 data["PoolStatus"]
             )
         )

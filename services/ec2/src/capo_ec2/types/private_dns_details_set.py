@@ -13,19 +13,19 @@ PrivateDnsDetailsSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PrivateDnsDetailsSet:
+def _deserialize_ec2_query(el: Element) -> PrivateDnsDetailsSet:
     import capo_ec2.types.private_dns_details
 
     out: PrivateDnsDetailsSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.private_dns_details.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.private_dns_details._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> PrivateDnsDetailsSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> PrivateDnsDetailsSet:
     import capo_ec2.types.private_dns_details
 
     out: PrivateDnsDetailsSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.private_dns_details.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.private_dns_details._deserialize_ec2_query(child))
     return out

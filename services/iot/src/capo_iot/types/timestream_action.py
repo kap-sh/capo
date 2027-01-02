@@ -26,26 +26,26 @@ class TimestreamAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimestreamAction) -> dict:
+def _serialize_json(value: TimestreamAction) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["databaseName"] = value["database_name"]
     out["tableName"] = value["table_name"]
     import capo_iot.types.timestream_dimension_list
 
-    out["dimensions"] = capo_iot.types.timestream_dimension_list.serialize_json(
+    out["dimensions"] = capo_iot.types.timestream_dimension_list._serialize_json(
         value["dimensions"]
     )
     if "timestamp" in value:
         import capo_iot.types.timestream_timestamp
 
-        out["timestamp"] = capo_iot.types.timestream_timestamp.serialize_json(
+        out["timestamp"] = capo_iot.types.timestream_timestamp._serialize_json(
             value["timestamp"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TimestreamAction:
+def _deserialize_json(data: dict) -> TimestreamAction:
     out: TimestreamAction = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> TimestreamAction:
     if data.get("dimensions") is not None:
         import capo_iot.types.timestream_dimension_list
 
-        out["dimensions"] = capo_iot.types.timestream_dimension_list.deserialize_json(
+        out["dimensions"] = capo_iot.types.timestream_dimension_list._deserialize_json(
             data["dimensions"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> TimestreamAction:
     if data.get("timestamp") is not None:
         import capo_iot.types.timestream_timestamp
 
-        out["timestamp"] = capo_iot.types.timestream_timestamp.deserialize_json(
+        out["timestamp"] = capo_iot.types.timestream_timestamp._deserialize_json(
             data["timestamp"]
         )
     return out

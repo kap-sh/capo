@@ -22,7 +22,7 @@ class AgentSpaceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentSpaceSummary:
+def _deserialize_json(data: dict) -> AgentSpaceSummary:
     out: AgentSpaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:
         out["agent_space_id"] = data["agentSpaceId"]

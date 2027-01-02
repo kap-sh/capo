@@ -48,7 +48,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "IdempotencyParameterMismatch":
-            raise capo_s3.errors.idempotency_parameter_mismatch.IdempotencyParameterMismatch.from_xml(
+            raise capo_s3.errors.idempotency_parameter_mismatch.IdempotencyParameterMismatch._from_xml(
                 error_el, message, response=response
             )
         case _:

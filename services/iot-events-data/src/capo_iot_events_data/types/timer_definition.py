@@ -17,7 +17,7 @@ class TimerDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimerDefinition) -> dict:
+def _serialize_json(value: TimerDefinition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["seconds"] = value["seconds"]

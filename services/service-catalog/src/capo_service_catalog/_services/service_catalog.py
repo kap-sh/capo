@@ -388,7 +388,7 @@ class ServiceCatalogClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ServiceCatalogClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -479,7 +479,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptPortfolioShare")
         )
         input_: capo_service_catalog.types.accept_portfolio_share_input.AcceptPortfolioShareInput = {
@@ -544,7 +544,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateBudgetWithResource")
         )
         input_: capo_service_catalog.types.associate_budget_with_resource_input.AssociateBudgetWithResourceInput = {
@@ -611,7 +611,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociatePrincipalWithPortfolio")
         )
         input_: capo_service_catalog.types.associate_principal_with_portfolio_input.AssociatePrincipalWithPortfolioInput = {
@@ -681,7 +681,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateProductWithPortfolio")
         )
         input_: capo_service_catalog.types.associate_product_with_portfolio_input.AssociateProductWithPortfolioInput = {
@@ -757,7 +757,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateServiceActionWithProvisioningArtifact"),
         )
@@ -828,7 +828,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateTagOptionWithResource")
         )
         input_: capo_service_catalog.types.associate_tag_option_with_resource_input.AssociateTagOptionWithResourceInput = {
@@ -889,7 +889,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchAssociateServiceActionWithProvisioningArtifact"),
         )
@@ -952,7 +952,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDisassociateServiceActionFromProvisioningArtifact"),
         )
@@ -1034,7 +1034,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyProduct")
         )
         input_: capo_service_catalog.types.copy_product_input.CopyProductInput = {
@@ -1126,7 +1126,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConstraint")
         )
         input_: capo_service_catalog.types.create_constraint_input.CreateConstraintInput = {
@@ -1210,7 +1210,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePortfolio")
         )
         input_: capo_service_catalog.types.create_portfolio_input.CreatePortfolioInput = {
@@ -1296,7 +1296,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePortfolioShare")
         )
         input_: capo_service_catalog.types.create_portfolio_share_input.CreatePortfolioShareInput = {
@@ -1406,7 +1406,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProduct")
         )
         input_: capo_service_catalog.types.create_product_input.CreateProductInput = {
@@ -1517,7 +1517,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProvisionedProductPlan")
         )
         input_: capo_service_catalog.types.create_provisioned_product_plan_input.CreateProvisionedProductPlanInput = {
@@ -1602,7 +1602,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProvisioningArtifact")
         )
         input_: capo_service_catalog.types.create_provisioning_artifact_input.CreateProvisioningArtifactInput = {
@@ -1681,7 +1681,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceAction")
         )
         input_: capo_service_catalog.types.create_service_action_input.CreateServiceActionInput = {
@@ -1750,7 +1750,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTagOption")
         )
         input_: capo_service_catalog.types.create_tag_option_input.CreateTagOptionInput = {
@@ -1812,7 +1812,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConstraint")
         )
         input_: capo_service_catalog.types.delete_constraint_input.DeleteConstraintInput = {
@@ -1877,7 +1877,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePortfolio")
         )
         input_: capo_service_catalog.types.delete_portfolio_input.DeletePortfolioInput = {
@@ -1948,7 +1948,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePortfolioShare")
         )
         input_: capo_service_catalog.types.delete_portfolio_share_input.DeletePortfolioShareInput = {
@@ -2017,7 +2017,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProduct")
         )
         input_: capo_service_catalog.types.delete_product_input.DeleteProductInput = {
@@ -2084,7 +2084,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProvisionedProductPlan")
         )
         input_: capo_service_catalog.types.delete_provisioned_product_plan_input.DeleteProvisionedProductPlanInput = {
@@ -2152,7 +2152,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProvisioningArtifact")
         )
         input_: capo_service_catalog.types.delete_provisioning_artifact_input.DeleteProvisioningArtifactInput = {
@@ -2221,7 +2221,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceAction")
         )
         input_: capo_service_catalog.types.delete_service_action_input.DeleteServiceActionInput = {
@@ -2284,7 +2284,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTagOption")
         )
         input_: capo_service_catalog.types.delete_tag_option_input.DeleteTagOptionInput = {
@@ -2346,7 +2346,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConstraint")
         )
         input_: capo_service_catalog.types.describe_constraint_input.DescribeConstraintInput = {
@@ -2408,7 +2408,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCopyProductStatus")
         )
         input_: capo_service_catalog.types.describe_copy_product_status_input.DescribeCopyProductStatusInput = {
@@ -2470,7 +2470,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePortfolio")
         )
         input_: capo_service_catalog.types.describe_portfolio_input.DescribePortfolioInput = {
@@ -2537,7 +2537,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePortfolioShares")
         )
         input_: capo_service_catalog.types.describe_portfolio_shares_input.DescribePortfolioSharesInput = {
@@ -2626,7 +2626,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePortfolioShareStatus")
         )
         input_: capo_service_catalog.types.describe_portfolio_share_status_input.DescribePortfolioShareStatusInput = {
@@ -2691,7 +2691,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProduct")
         )
         input_: capo_service_catalog.types.describe_product_input.DescribeProductInput = {}
@@ -2762,7 +2762,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProductAsAdmin")
         )
         input_: capo_service_catalog.types.describe_product_as_admin_input.DescribeProductAsAdminInput = {}
@@ -2829,7 +2829,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProductView")
         )
         input_: capo_service_catalog.types.describe_product_view_input.DescribeProductViewInput = {
@@ -2896,7 +2896,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProvisionedProduct")
         )
         input_: capo_service_catalog.types.describe_provisioned_product_input.DescribeProvisionedProductInput = {}
@@ -2965,7 +2965,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProvisionedProductPlan")
         )
         input_: capo_service_catalog.types.describe_provisioned_product_plan_input.DescribeProvisionedProductPlanInput = {
@@ -3048,7 +3048,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProvisioningArtifact")
         )
         input_: capo_service_catalog.types.describe_provisioning_artifact_input.DescribeProvisioningArtifactInput = {}
@@ -3139,7 +3139,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProvisioningParameters")
         )
         input_: capo_service_catalog.types.describe_provisioning_parameters_input.DescribeProvisioningParametersInput = {}
@@ -3215,7 +3215,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRecord")
         )
         input_: capo_service_catalog.types.describe_record_input.DescribeRecordInput = {
@@ -3281,7 +3281,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceAction")
         )
         input_: capo_service_catalog.types.describe_service_action_input.DescribeServiceActionInput = {
@@ -3346,7 +3346,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeServiceActionExecutionParameters"),
         )
@@ -3409,7 +3409,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTagOption")
         )
         input_: capo_service_catalog.types.describe_tag_option_input.DescribeTagOptionInput = {
@@ -3461,7 +3461,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableAWSOrganizationsAccess")
         )
         input_: capo_service_catalog.types.disable_aws_organizations_access_input.DisableAWSOrganizationsAccessInput = {}
@@ -3517,7 +3517,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateBudgetFromResource")
         )
         input_: capo_service_catalog.types.disassociate_budget_from_resource_input.DisassociateBudgetFromResourceInput = {
@@ -3585,7 +3585,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociatePrincipalFromPortfolio")
         )
         input_: capo_service_catalog.types.disassociate_principal_from_portfolio_input.DisassociatePrincipalFromPortfolioInput = {
@@ -3654,7 +3654,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateProductFromPortfolio")
         )
         input_: capo_service_catalog.types.disassociate_product_from_portfolio_input.DisassociateProductFromPortfolioInput = {
@@ -3726,7 +3726,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateServiceActionFromProvisioningArtifact"),
         )
@@ -3793,7 +3793,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateTagOptionFromResource")
         )
         input_: capo_service_catalog.types.disassociate_tag_option_from_resource_input.DisassociateTagOptionFromResourceInput = {
@@ -3846,7 +3846,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableAWSOrganizationsAccess")
         )
         input_: capo_service_catalog.types.enable_aws_organizations_access_input.EnableAWSOrganizationsAccessInput = {}
@@ -3910,7 +3910,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteProvisionedProductPlan")
         )
         input_: capo_service_catalog.types.execute_provisioned_product_plan_input.ExecuteProvisionedProductPlanInput = {
@@ -3987,7 +3987,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteProvisionedProductServiceAction")
         )
         input_: capo_service_catalog.types.execute_provisioned_product_service_action_input.ExecuteProvisionedProductServiceActionInput = {
@@ -4046,7 +4046,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAWSOrganizationsAccessStatus")
         )
         input_: capo_service_catalog.types.get_aws_organizations_access_status_input.GetAWSOrganizationsAccessStatusInput = {}
@@ -4117,7 +4117,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProvisionedProductOutputs")
         )
         input_: capo_service_catalog.types.get_provisioned_product_outputs_input.GetProvisionedProductOutputsInput = {}
@@ -4234,7 +4234,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportAsProvisionedProduct")
         )
         input_: capo_service_catalog.types.import_as_provisioned_product_input.ImportAsProvisionedProductInput = {
@@ -4311,7 +4311,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAcceptedPortfolioShares")
         )
         input_: capo_service_catalog.types.list_accepted_portfolio_shares_input.ListAcceptedPortfolioSharesInput = {}
@@ -4412,7 +4412,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBudgetsForResource")
         )
         input_: capo_service_catalog.types.list_budgets_for_resource_input.ListBudgetsForResourceInput = {
@@ -4511,7 +4511,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConstraintsForPortfolio")
         )
         input_: capo_service_catalog.types.list_constraints_for_portfolio_input.ListConstraintsForPortfolioInput = {
@@ -4612,7 +4612,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLaunchPaths")
         )
         input_: capo_service_catalog.types.list_launch_paths_input.ListLaunchPathsInput = {
@@ -4712,7 +4712,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationPortfolioAccess")
         )
         input_: capo_service_catalog.types.list_organization_portfolio_access_input.ListOrganizationPortfolioAccessInput = {
@@ -4816,7 +4816,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPortfolioAccess")
         )
         input_: capo_service_catalog.types.list_portfolio_access_input.ListPortfolioAccessInput = {
@@ -4918,7 +4918,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPortfolios")
         )
         input_: capo_service_catalog.types.list_portfolios_input.ListPortfoliosInput = {}
@@ -5015,7 +5015,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPortfoliosForProduct")
         )
         input_: capo_service_catalog.types.list_portfolios_for_product_input.ListPortfoliosForProductInput = {
@@ -5114,7 +5114,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPrincipalsForPortfolio")
         )
         input_: capo_service_catalog.types.list_principals_for_portfolio_input.ListPrincipalsForPortfolioInput = {
@@ -5215,7 +5215,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProvisionedProductPlans")
         )
         input_: capo_service_catalog.types.list_provisioned_product_plans_input.ListProvisionedProductPlansInput = {}
@@ -5316,7 +5316,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProvisioningArtifacts")
         )
         input_: capo_service_catalog.types.list_provisioning_artifacts_input.ListProvisioningArtifactsInput = {
@@ -5383,7 +5383,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListProvisioningArtifactsForServiceAction"),
         )
@@ -5488,7 +5488,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecordHistory")
         )
         input_: capo_service_catalog.types.list_record_history_input.ListRecordHistoryInput = {}
@@ -5596,7 +5596,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourcesForTagOption")
         )
         input_: capo_service_catalog.types.list_resources_for_tag_option_input.ListResourcesForTagOptionInput = {
@@ -5690,7 +5690,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceActions")
         )
         input_: capo_service_catalog.types.list_service_actions_input.ListServiceActionsInput = {}
@@ -5785,7 +5785,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServiceActionsForProvisioningArtifact"),
         )
@@ -5886,7 +5886,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListStackInstancesForProvisionedProduct"),
         )
@@ -5984,7 +5984,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagOptions")
         )
         input_: capo_service_catalog.types.list_tag_options_input.ListTagOptionsInput = {}
@@ -6089,7 +6089,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("NotifyProvisionProductEngineWorkflowResult"),
         )
@@ -6170,7 +6170,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("NotifyTerminateProvisionedProductEngineWorkflowResult"),
         )
@@ -6251,7 +6251,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("NotifyUpdateProvisionedProductEngineWorkflowResult"),
         )
@@ -6359,7 +6359,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ProvisionProduct")
         )
         input_: capo_service_catalog.types.provision_product_input.ProvisionProductInput = {
@@ -6448,7 +6448,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectPortfolioShare")
         )
         input_: capo_service_catalog.types.reject_portfolio_share_input.RejectPortfolioShareInput = {
@@ -6518,7 +6518,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ScanProvisionedProducts")
         )
         input_: capo_service_catalog.types.scan_provisioned_products_input.ScanProvisionedProductsInput = {}
@@ -6628,7 +6628,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchProducts")
         )
         input_: capo_service_catalog.types.search_products_input.SearchProductsInput = {}
@@ -6753,7 +6753,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchProductsAsAdmin")
         )
         input_: capo_service_catalog.types.search_products_as_admin_input.SearchProductsAsAdminInput = {}
@@ -6883,7 +6883,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchProvisionedProducts")
         )
         input_: capo_service_catalog.types.search_provisioned_products_input.SearchProvisionedProductsInput = {}
@@ -7009,7 +7009,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateProvisionedProduct")
         )
         input_: capo_service_catalog.types.terminate_provisioned_product_input.TerminateProvisionedProductInput = {
@@ -7090,7 +7090,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConstraint")
         )
         input_: capo_service_catalog.types.update_constraint_input.UpdateConstraintInput = {
@@ -7175,7 +7175,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePortfolio")
         )
         input_: capo_service_catalog.types.update_portfolio_input.UpdatePortfolioInput = {
@@ -7263,7 +7263,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePortfolioShare")
         )
         input_: capo_service_catalog.types.update_portfolio_share_input.UpdatePortfolioShareInput = {
@@ -7371,7 +7371,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProduct")
         )
         input_: capo_service_catalog.types.update_product_input.UpdateProductInput = {
@@ -7490,7 +7490,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProvisionedProduct")
         )
         input_: capo_service_catalog.types.update_provisioned_product_input.UpdateProvisionedProductInput = {
@@ -7584,7 +7584,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProvisionedProductProperties")
         )
         input_: capo_service_catalog.types.update_provisioned_product_properties_input.UpdateProvisionedProductPropertiesInput = {
@@ -7669,7 +7669,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProvisioningArtifact")
         )
         input_: capo_service_catalog.types.update_provisioning_artifact_input.UpdateProvisioningArtifactInput = {
@@ -7753,7 +7753,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceAction")
         )
         input_: capo_service_catalog.types.update_service_action_input.UpdateServiceActionInput = {
@@ -7828,7 +7828,7 @@ class ServiceCatalogClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTagOption")
         )
         input_: capo_service_catalog.types.update_tag_option_input.UpdateTagOptionInput = {

@@ -17,12 +17,12 @@ class ListAttachmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAttachmentsResponse:
+def _deserialize_json(data: dict) -> ListAttachmentsResponse:
     out: ListAttachmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachments") is not None:
         import capo_qbusiness.types.attachment_list
 
-        out["attachments"] = capo_qbusiness.types.attachment_list.deserialize_json(
+        out["attachments"] = capo_qbusiness.types.attachment_list._deserialize_json(
             data["attachments"]
         )
     if data.get("nextToken") is not None:

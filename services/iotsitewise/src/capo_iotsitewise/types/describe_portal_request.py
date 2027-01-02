@@ -14,6 +14,6 @@ class DescribePortalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePortalRequest) -> dict:
+def _serialize_json(value: DescribePortalRequest) -> dict:
     out: dict = {}
     return out

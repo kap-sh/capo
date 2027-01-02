@@ -10,9 +10,9 @@ CopyProtectionAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyProtectionAction) -> str:
+def _serialize_json(value: CopyProtectionAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CopyProtectionAction:
+def _deserialize_json(data: str) -> CopyProtectionAction:
     return cast(CopyProtectionAction, data)

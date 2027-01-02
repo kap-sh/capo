@@ -58,7 +58,7 @@ class RoleDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RoleDetail:
+def _deserialize_query(el: Element) -> RoleDetail:
     out: RoleDetail = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")
     if child_path is not None:
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> RoleDetail:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     child_assume_role_policy_document = el.find("AssumeRolePolicyDocument")
@@ -89,7 +89,7 @@ def deserialize_query(el: Element) -> RoleDetail:
         import capo_iam.types.instance_profile_list_type
 
         out["instance_profile_list"] = (
-            capo_iam.types.instance_profile_list_type.deserialize_query(
+            capo_iam.types.instance_profile_list_type._deserialize_query(
                 child_instance_profile_list
             )
         )
@@ -98,7 +98,7 @@ def deserialize_query(el: Element) -> RoleDetail:
         import capo_iam.types.policy_detail_list_type
 
         out["role_policy_list"] = (
-            capo_iam.types.policy_detail_list_type.deserialize_query(
+            capo_iam.types.policy_detail_list_type._deserialize_query(
                 child_role_policy_list
             )
         )
@@ -107,7 +107,7 @@ def deserialize_query(el: Element) -> RoleDetail:
         import capo_iam.types.attached_policies_list_type
 
         out["attached_managed_policies"] = (
-            capo_iam.types.attached_policies_list_type.deserialize_query(
+            capo_iam.types.attached_policies_list_type._deserialize_query(
                 child_attached_managed_policies
             )
         )
@@ -116,7 +116,7 @@ def deserialize_query(el: Element) -> RoleDetail:
         import capo_iam.types.attached_permissions_boundary
 
         out["permissions_boundary"] = (
-            capo_iam.types.attached_permissions_boundary.deserialize_query(
+            capo_iam.types.attached_permissions_boundary._deserialize_query(
                 child_permissions_boundary
             )
         )
@@ -124,12 +124,12 @@ def deserialize_query(el: Element) -> RoleDetail:
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     child_role_last_used = el.find("RoleLastUsed")
     if child_role_last_used is not None:
         import capo_iam.types.role_last_used
 
-        out["role_last_used"] = capo_iam.types.role_last_used.deserialize_query(
+        out["role_last_used"] = capo_iam.types.role_last_used._deserialize_query(
             child_role_last_used
         )
     return out

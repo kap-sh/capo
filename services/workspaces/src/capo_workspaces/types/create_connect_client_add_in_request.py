@@ -20,7 +20,7 @@ class CreateConnectClientAddInRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConnectClientAddInRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateConnectClientAddInRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     out["Name"] = value["name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: CreateConnectClientAddInRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateConnectClientAddInRequest) -> dict:
+def _serialize_cbor(value: CreateConnectClientAddInRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     out["Name"] = value["name"]

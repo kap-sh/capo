@@ -16,13 +16,13 @@ class ValidateTelemetryPipelineConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidateTelemetryPipelineConfigurationOutput:
+def _deserialize_json(data: dict) -> ValidateTelemetryPipelineConfigurationOutput:
     out: ValidateTelemetryPipelineConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_observabilityadmin.types.validation_errors
 
         out["errors"] = (
-            capo_observabilityadmin.types.validation_errors.deserialize_json(
+            capo_observabilityadmin.types.validation_errors._deserialize_json(
                 data["Errors"]
             )
         )

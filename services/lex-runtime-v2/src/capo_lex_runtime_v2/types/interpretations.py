@@ -11,12 +11,12 @@ Interpretations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Interpretations:
+def _deserialize_json(data: list) -> Interpretations:
     import capo_lex_runtime_v2.types.interpretation
 
     out: Interpretations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_runtime_v2.types.interpretation.deserialize_json(item))
+        out.append(capo_lex_runtime_v2.types.interpretation._deserialize_json(item))
     return out

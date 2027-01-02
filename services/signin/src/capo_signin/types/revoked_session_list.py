@@ -9,12 +9,12 @@ RevokedSessionList: TypeAlias = list["capo_signin.types.revoked_session.RevokedS
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RevokedSessionList:
+def _deserialize_json(data: list) -> RevokedSessionList:
     import capo_signin.types.revoked_session
 
     out: RevokedSessionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_signin.types.revoked_session.deserialize_json(item))
+        out.append(capo_signin.types.revoked_session._deserialize_json(item))
     return out

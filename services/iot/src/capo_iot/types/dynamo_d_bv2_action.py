@@ -19,16 +19,16 @@ class DynamoDBv2Action(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamoDBv2Action) -> dict:
+def _serialize_json(value: DynamoDBv2Action) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     import capo_iot.types.put_item_input
 
-    out["putItem"] = capo_iot.types.put_item_input.serialize_json(value["put_item"])
+    out["putItem"] = capo_iot.types.put_item_input._serialize_json(value["put_item"])
     return out
 
 
-def deserialize_json(data: dict) -> DynamoDBv2Action:
+def _deserialize_json(data: dict) -> DynamoDBv2Action:
     out: DynamoDBv2Action = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> DynamoDBv2Action:
     if data.get("putItem") is not None:
         import capo_iot.types.put_item_input
 
-        out["put_item"] = capo_iot.types.put_item_input.deserialize_json(
+        out["put_item"] = capo_iot.types.put_item_input._deserialize_json(
             data["putItem"]
         )
     else:

@@ -47,7 +47,7 @@ class ExperimentAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentAction:
+def _deserialize_json(data: dict) -> ExperimentAction:
     out: ExperimentAction = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:
         out["action_id"] = data["actionId"]
@@ -57,42 +57,42 @@ def deserialize_json(data: dict) -> ExperimentAction:
         import capo_fis.types.experiment_action_parameter_map
 
         out["parameters"] = (
-            capo_fis.types.experiment_action_parameter_map.deserialize_json(
+            capo_fis.types.experiment_action_parameter_map._deserialize_json(
                 data["parameters"]
             )
         )
     if data.get("targets") is not None:
         import capo_fis.types.experiment_action_target_map
 
-        out["targets"] = capo_fis.types.experiment_action_target_map.deserialize_json(
+        out["targets"] = capo_fis.types.experiment_action_target_map._deserialize_json(
             data["targets"]
         )
     if data.get("startAfter") is not None:
         import capo_fis.types.experiment_action_start_after_list
 
         out["start_after"] = (
-            capo_fis.types.experiment_action_start_after_list.deserialize_json(
+            capo_fis.types.experiment_action_start_after_list._deserialize_json(
                 data["startAfter"]
             )
         )
     if data.get("state") is not None:
         import capo_fis.types.experiment_action_state
 
-        out["state"] = capo_fis.types.experiment_action_state.deserialize_json(
+        out["state"] = capo_fis.types.experiment_action_state._deserialize_json(
             data["state"]
         )
     if data.get("startTime") is not None:
         import capo_fis.types.experiment_action_start_time
 
         out["start_time"] = (
-            capo_fis.types.experiment_action_start_time.deserialize_json(
+            capo_fis.types.experiment_action_start_time._deserialize_json(
                 data["startTime"]
             )
         )
     if data.get("endTime") is not None:
         import capo_fis.types.experiment_action_end_time
 
-        out["end_time"] = capo_fis.types.experiment_action_end_time.deserialize_json(
+        out["end_time"] = capo_fis.types.experiment_action_end_time._deserialize_json(
             data["endTime"]
         )
     return out

@@ -97,7 +97,7 @@ class SecretListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SecretListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> SecretListEntry:
     out: SecretListEntry = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecretListEntry:
         import capo_secrets_manager.types.rotation_rules_type
 
         out["rotation_rules"] = (
-            capo_secrets_manager.types.rotation_rules_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.rotation_rules_type._deserialize_aws_json_1_1(
                 data["RotationRules"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecretListEntry:
         import capo_secrets_manager.types.external_secret_rotation_metadata_type
 
         out["external_secret_rotation_metadata"] = (
-            capo_secrets_manager.types.external_secret_rotation_metadata_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.external_secret_rotation_metadata_type._deserialize_aws_json_1_1(
                 data["ExternalSecretRotationMetadata"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecretListEntry:
         import capo_secrets_manager.types.last_rotated_date_type
 
         out["last_rotated_date"] = (
-            capo_secrets_manager.types.last_rotated_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.last_rotated_date_type._deserialize_aws_json_1_1(
                 data["LastRotatedDate"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecretListEntry:
         import capo_secrets_manager.types.last_changed_date_type
 
         out["last_changed_date"] = (
-            capo_secrets_manager.types.last_changed_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.last_changed_date_type._deserialize_aws_json_1_1(
                 data["LastChangedDate"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecretListEntry:
         import capo_secrets_manager.types.last_accessed_date_type
 
         out["last_accessed_date"] = (
-            capo_secrets_manager.types.last_accessed_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.last_accessed_date_type._deserialize_aws_json_1_1(
                 data["LastAccessedDate"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecretListEntry:
         import capo_secrets_manager.types.deleted_date_type
 
         out["deleted_date"] = (
-            capo_secrets_manager.types.deleted_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.deleted_date_type._deserialize_aws_json_1_1(
                 data["DeletedDate"]
             )
         )
@@ -167,21 +167,23 @@ def deserialize_aws_json_1_1(data: dict) -> SecretListEntry:
         import capo_secrets_manager.types.next_rotation_date_type
 
         out["next_rotation_date"] = (
-            capo_secrets_manager.types.next_rotation_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.next_rotation_date_type._deserialize_aws_json_1_1(
                 data["NextRotationDate"]
             )
         )
     if data.get("Tags") is not None:
         import capo_secrets_manager.types.tag_list_type
 
-        out["tags"] = capo_secrets_manager.types.tag_list_type.deserialize_aws_json_1_1(
-            data["Tags"]
+        out["tags"] = (
+            capo_secrets_manager.types.tag_list_type._deserialize_aws_json_1_1(
+                data["Tags"]
+            )
         )
     if data.get("SecretVersionsToStages") is not None:
         import capo_secrets_manager.types.secret_versions_to_stages_map_type
 
         out["secret_versions_to_stages"] = (
-            capo_secrets_manager.types.secret_versions_to_stages_map_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_versions_to_stages_map_type._deserialize_aws_json_1_1(
                 data["SecretVersionsToStages"]
             )
         )
@@ -191,7 +193,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecretListEntry:
         import capo_secrets_manager.types.timestamp_type
 
         out["created_date"] = (
-            capo_secrets_manager.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.timestamp_type._deserialize_aws_json_1_1(
                 data["CreatedDate"]
             )
         )

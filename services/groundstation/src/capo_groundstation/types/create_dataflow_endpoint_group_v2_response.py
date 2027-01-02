@@ -14,7 +14,7 @@ class CreateDataflowEndpointGroupV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataflowEndpointGroupV2Response:
+def _deserialize_json(data: dict) -> CreateDataflowEndpointGroupV2Response:
     out: CreateDataflowEndpointGroupV2Response = {}  # type: ignore[typeddict-item]
     if data.get("dataflowEndpointGroupId") is not None:
         out["dataflow_endpoint_group_id"] = data["dataflowEndpointGroupId"]

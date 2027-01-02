@@ -14,7 +14,7 @@ class DeleteDomainInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteDomainInput) -> dict:
+def _serialize_cbor(value: DeleteDomainInput) -> dict:
     out: dict = {}
     out["domainId"] = value["domain_id"]
     return out

@@ -37,7 +37,7 @@ class LabelingJobForWorkteamSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LabelingJobForWorkteamSummary:
+def _deserialize_aws_json_1_1(data: dict) -> LabelingJobForWorkteamSummary:
     out: LabelingJobForWorkteamSummary = {}  # type: ignore[typeddict-item]
     if data.get("LabelingJobName") is not None:
         out["labeling_job_name"] = data["LabelingJobName"]
@@ -48,14 +48,14 @@ def deserialize_aws_json_1_1(data: dict) -> LabelingJobForWorkteamSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LabelCounters") is not None:
         import capo_sagemaker.types.label_counters_for_workteam
 
         out["label_counters"] = (
-            capo_sagemaker.types.label_counters_for_workteam.deserialize_aws_json_1_1(
+            capo_sagemaker.types.label_counters_for_workteam._deserialize_aws_json_1_1(
                 data["LabelCounters"]
             )
         )

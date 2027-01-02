@@ -24,14 +24,14 @@ class CidrCollectionChange(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CidrCollectionChange, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CidrCollectionChange, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "LocationName").text = str(value["location_name"])
     import capo_route_53.types.cidr_collection_change_action
 
-    capo_route_53.types.cidr_collection_change_action.serialize_xml(
+    capo_route_53.types.cidr_collection_change_action._serialize_xml(
         value["action"], el, "Action"
     )
     import capo_route_53.types.cidr_list
 
-    capo_route_53.types.cidr_list.serialize_xml(value["cidr_list"], el, "CidrList")
+    capo_route_53.types.cidr_list._serialize_xml(value["cidr_list"], el, "CidrList")

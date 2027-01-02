@@ -20,7 +20,7 @@ class ListExportErrorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExportErrorsRequest) -> dict:
+def _serialize_json(value: ListExportErrorsRequest) -> dict:
     out: dict = {}
     out["exportID"] = value["export_id"]
     if "max_results" in value:

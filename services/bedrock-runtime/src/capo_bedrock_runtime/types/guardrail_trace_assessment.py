@@ -26,19 +26,21 @@ class GuardrailTraceAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailTraceAssessment:
+def _deserialize_json(data: dict) -> GuardrailTraceAssessment:
     out: GuardrailTraceAssessment = {}  # type: ignore[typeddict-item]
     if data.get("modelOutput") is not None:
         import capo_bedrock_runtime.types.model_outputs
 
-        out["model_output"] = capo_bedrock_runtime.types.model_outputs.deserialize_json(
-            data["modelOutput"]
+        out["model_output"] = (
+            capo_bedrock_runtime.types.model_outputs._deserialize_json(
+                data["modelOutput"]
+            )
         )
     if data.get("inputAssessment") is not None:
         import capo_bedrock_runtime.types.guardrail_assessment_map
 
         out["input_assessment"] = (
-            capo_bedrock_runtime.types.guardrail_assessment_map.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_assessment_map._deserialize_json(
                 data["inputAssessment"]
             )
         )
@@ -46,7 +48,7 @@ def deserialize_json(data: dict) -> GuardrailTraceAssessment:
         import capo_bedrock_runtime.types.guardrail_assessment_list_map
 
         out["output_assessments"] = (
-            capo_bedrock_runtime.types.guardrail_assessment_list_map.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_assessment_list_map._deserialize_json(
                 data["outputAssessments"]
             )
         )
@@ -55,13 +57,13 @@ def deserialize_json(data: dict) -> GuardrailTraceAssessment:
     return out
 
 
-def redact_sensitive(value: GuardrailTraceAssessment) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailTraceAssessment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_assessment" in value:
         import capo_bedrock_runtime.types.guardrail_assessment_map
 
         out["input_assessment"] = (
-            capo_bedrock_runtime.types.guardrail_assessment_map.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_assessment_map._redact_sensitive(
                 value["input_assessment"]
             )
         )
@@ -69,7 +71,7 @@ def redact_sensitive(value: GuardrailTraceAssessment) -> dict[str, Any]:
         import capo_bedrock_runtime.types.guardrail_assessment_list_map
 
         out["output_assessments"] = (
-            capo_bedrock_runtime.types.guardrail_assessment_list_map.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_assessment_list_map._redact_sensitive(
                 value["output_assessments"]
             )
         )

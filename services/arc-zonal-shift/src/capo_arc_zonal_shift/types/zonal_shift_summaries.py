@@ -11,7 +11,7 @@ ZonalShiftSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ZonalShiftSummaries:
+def _deserialize_json(data: list) -> ZonalShiftSummaries:
     import capo_arc_zonal_shift.types.zonal_shift_summary
 
     out: ZonalShiftSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ZonalShiftSummaries:
         if item is None:
             continue
         out.append(
-            capo_arc_zonal_shift.types.zonal_shift_summary.deserialize_json(item)
+            capo_arc_zonal_shift.types.zonal_shift_summary._deserialize_json(item)
         )
     return out

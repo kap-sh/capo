@@ -8,6 +8,6 @@ class StopBulkDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopBulkDeploymentResponse:
+def _deserialize_json(data: dict) -> StopBulkDeploymentResponse:
     out: StopBulkDeploymentResponse = {}  # type: ignore[typeddict-item]
     return out

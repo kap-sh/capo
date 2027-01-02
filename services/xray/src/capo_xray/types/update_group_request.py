@@ -25,7 +25,7 @@ class UpdateGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGroupRequest) -> dict:
+def _serialize_json(value: UpdateGroupRequest) -> dict:
     out: dict = {}
     if "group_name" in value:
         out["GroupName"] = value["group_name"]
@@ -37,7 +37,7 @@ def serialize_json(value: UpdateGroupRequest) -> dict:
         import capo_xray.types.insights_configuration
 
         out["InsightsConfiguration"] = (
-            capo_xray.types.insights_configuration.serialize_json(
+            capo_xray.types.insights_configuration._serialize_json(
                 value["insights_configuration"]
             )
         )

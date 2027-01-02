@@ -13,15 +13,15 @@ MessageBodySystemAttributeMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: MessageBodySystemAttributeMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: MessageBodySystemAttributeMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_sqs.types.message_system_attribute_name_for_sends
         import capo_sqs.types.message_system_attribute_value
 
         out[
-            capo_sqs.types.message_system_attribute_name_for_sends.serialize_aws_json_1_0(
+            capo_sqs.types.message_system_attribute_name_for_sends._serialize_aws_json_1_0(
                 key
             )
-        ] = capo_sqs.types.message_system_attribute_value.serialize_aws_json_1_0(value)
+        ] = capo_sqs.types.message_system_attribute_value._serialize_aws_json_1_0(value)
     return out

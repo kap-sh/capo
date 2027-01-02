@@ -185,7 +185,7 @@ class KafkaConnectClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[KafkaConnectClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -298,11 +298,11 @@ class KafkaConnectClient:
         ) -> dict[str, Any]:
             import capo_kafkaconnect.types.create_connector_request
 
-            return capo_kafkaconnect.types.create_connector_request.redact_sensitive(
+            return capo_kafkaconnect.types.create_connector_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConnector", redact_input=_redact_input),
         )
@@ -383,7 +383,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomPlugin")
         )
         input_: capo_kafkaconnect.types.create_custom_plugin_request.CreateCustomPluginRequest = {
@@ -454,11 +454,11 @@ class KafkaConnectClient:
         ) -> dict[str, Any]:
             import capo_kafkaconnect.types.create_worker_configuration_request
 
-            return capo_kafkaconnect.types.create_worker_configuration_request.redact_sensitive(
+            return capo_kafkaconnect.types.create_worker_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWorkerConfiguration", redact_input=_redact_input),
         )
@@ -517,7 +517,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_kafkaconnect.types.delete_connector_request.DeleteConnectorRequest = {
@@ -570,7 +570,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomPlugin")
         )
         input_: capo_kafkaconnect.types.delete_custom_plugin_request.DeleteCustomPluginRequest = {
@@ -621,7 +621,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkerConfiguration")
         )
         input_: capo_kafkaconnect.types.delete_worker_configuration_request.DeleteWorkerConfigurationRequest = {
@@ -679,11 +679,13 @@ class KafkaConnectClient:
         ) -> dict[str, Any]:
             import capo_kafkaconnect.types.describe_connector_response
 
-            return capo_kafkaconnect.types.describe_connector_response.redact_sensitive(
-                output
+            return (
+                capo_kafkaconnect.types.describe_connector_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeConnector", redact_output=_redact_output),
         )
@@ -740,11 +742,11 @@ class KafkaConnectClient:
         ) -> dict[str, Any]:
             import capo_kafkaconnect.types.describe_connector_operation_response
 
-            return capo_kafkaconnect.types.describe_connector_operation_response.redact_sensitive(
+            return capo_kafkaconnect.types.describe_connector_operation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeConnectorOperation", redact_output=_redact_output
@@ -798,7 +800,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCustomPlugin")
         )
         input_: capo_kafkaconnect.types.describe_custom_plugin_request.DescribeCustomPluginRequest = {
@@ -854,11 +856,11 @@ class KafkaConnectClient:
         ) -> dict[str, Any]:
             import capo_kafkaconnect.types.describe_worker_configuration_response
 
-            return capo_kafkaconnect.types.describe_worker_configuration_response.redact_sensitive(
+            return capo_kafkaconnect.types.describe_worker_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeWorkerConfiguration", redact_output=_redact_output
@@ -916,7 +918,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectorOperations")
         )
         input_: capo_kafkaconnect.types.list_connector_operations_request.ListConnectorOperationsRequest = {
@@ -1001,7 +1003,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectors")
         )
         input_: capo_kafkaconnect.types.list_connectors_request.ListConnectorsRequest = {}
@@ -1088,7 +1090,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomPlugins")
         )
         input_: capo_kafkaconnect.types.list_custom_plugins_request.ListCustomPluginsRequest = {}
@@ -1167,7 +1169,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_kafkaconnect.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1222,7 +1224,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkerConfigurations")
         )
         input_: capo_kafkaconnect.types.list_worker_configurations_request.ListWorkerConfigurationsRequest = {}
@@ -1302,7 +1304,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PauseConnector")
         )
         input_: capo_kafkaconnect.types.pause_connector_request.PauseConnectorRequest = {
@@ -1357,7 +1359,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestartConnector")
         )
         input_: capo_kafkaconnect.types.restart_connector_request.RestartConnectorRequest = {
@@ -1411,7 +1413,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeConnector")
         )
         input_: capo_kafkaconnect.types.resume_connector_request.ResumeConnectorRequest = {
@@ -1465,7 +1467,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_kafkaconnect.types.tag_resource_request.TagResourceRequest = {
@@ -1519,7 +1521,7 @@ class KafkaConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_kafkaconnect.types.untag_resource_request.UntagResourceRequest = {
@@ -1602,11 +1604,11 @@ class KafkaConnectClient:
         ) -> dict[str, Any]:
             import capo_kafkaconnect.types.update_connector_request
 
-            return capo_kafkaconnect.types.update_connector_request.redact_sensitive(
+            return capo_kafkaconnect.types.update_connector_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConnector", redact_input=_redact_input),
         )

@@ -11,21 +11,21 @@ RegisteredServicesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RegisteredServicesList:
+def _deserialize_json(data: list) -> RegisteredServicesList:
     import capo_devops_agent.types.registered_service
 
     out: RegisteredServicesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_agent.types.registered_service.deserialize_json(item))
+        out.append(capo_devops_agent.types.registered_service._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RegisteredServicesList) -> list[Any]:
+def _redact_sensitive(value: RegisteredServicesList) -> list[Any]:
     import capo_devops_agent.types.registered_service
 
     return [
-        capo_devops_agent.types.registered_service.redact_sensitive(item)
+        capo_devops_agent.types.registered_service._redact_sensitive(item)
         for item in value
     ]

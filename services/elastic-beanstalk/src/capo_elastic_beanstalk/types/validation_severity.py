@@ -11,9 +11,9 @@ ValidationSeverity: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ValidationSeverity:
+def _from_query_text(text: str) -> ValidationSeverity:
     return cast(ValidationSeverity, text)
 
 
-def deserialize_query(el: Element) -> ValidationSeverity:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ValidationSeverity:
+    return _from_query_text(el.text or "")

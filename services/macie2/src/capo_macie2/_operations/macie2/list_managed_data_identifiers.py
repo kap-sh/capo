@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_macie2.types.list_managed_data_identifiers_response.ListManagedDataIdentifiersResponse:
-    out: capo_macie2.types.list_managed_data_identifiers_response.ListManagedDataIdentifiersResponse = capo_macie2.types.list_managed_data_identifiers_response.deserialize_json(
+    out: capo_macie2.types.list_managed_data_identifiers_response.ListManagedDataIdentifiersResponse = capo_macie2.types.list_managed_data_identifiers_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -44,7 +44,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_macie2.types.list_managed_data_identifiers_response.ListManagedDataIdentifiersResponse:
-    out: capo_macie2.types.list_managed_data_identifiers_response.ListManagedDataIdentifiersResponse = capo_macie2.types.list_managed_data_identifiers_response.deserialize_json(
+    out: capo_macie2.types.list_managed_data_identifiers_response.ListManagedDataIdentifiersResponse = capo_macie2.types.list_managed_data_identifiers_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -94,7 +94,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_macie2.types.list_managed_data_identifiers_request.serialize_json(input_),
+        capo_macie2.types.list_managed_data_identifiers_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

@@ -21,7 +21,7 @@ class ApplicationResourceLifecycleConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ApplicationResourceLifecycleConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -30,14 +30,14 @@ def serialize_query(
     if "version_lifecycle_config" in value:
         import capo_elastic_beanstalk.types.application_version_lifecycle_config
 
-        capo_elastic_beanstalk.types.application_version_lifecycle_config.serialize_query(
+        capo_elastic_beanstalk.types.application_version_lifecycle_config._serialize_query(
             value["version_lifecycle_config"],
             pairs,
             f"{key_prefix}VersionLifecycleConfig",
         )
 
 
-def deserialize_query(el: Element) -> ApplicationResourceLifecycleConfig:
+def _deserialize_query(el: Element) -> ApplicationResourceLifecycleConfig:
     out: ApplicationResourceLifecycleConfig = {}  # type: ignore[typeddict-item]
     child_service_role = el.find("ServiceRole")
     if child_service_role is not None:
@@ -47,7 +47,7 @@ def deserialize_query(el: Element) -> ApplicationResourceLifecycleConfig:
         import capo_elastic_beanstalk.types.application_version_lifecycle_config
 
         out["version_lifecycle_config"] = (
-            capo_elastic_beanstalk.types.application_version_lifecycle_config.deserialize_query(
+            capo_elastic_beanstalk.types.application_version_lifecycle_config._deserialize_query(
                 child_version_lifecycle_config
             )
         )

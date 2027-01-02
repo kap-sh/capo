@@ -18,13 +18,13 @@ class SendOTPMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendOTPMessageRequest) -> dict:
+def _serialize_json(value: SendOTPMessageRequest) -> dict:
     out: dict = {}
     if "send_otp_message_request_parameters" in value:
         import capo_pinpoint.types.send_otp_message_request_parameters
 
         out["SendOTPMessageRequestParameters"] = (
-            capo_pinpoint.types.send_otp_message_request_parameters.serialize_json(
+            capo_pinpoint.types.send_otp_message_request_parameters._serialize_json(
                 value["send_otp_message_request_parameters"]
             )
         )

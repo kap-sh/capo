@@ -16,25 +16,25 @@ class IngestionJobSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngestionJobSource) -> dict:
+def _serialize_aws_json_1_0(value: IngestionJobSource) -> dict:
     out: dict = {}
     import capo_opensearchserverless.types.ingestion_job_s3_source
 
     out["s3"] = (
-        capo_opensearchserverless.types.ingestion_job_s3_source.serialize_aws_json_1_0(
+        capo_opensearchserverless.types.ingestion_job_s3_source._serialize_aws_json_1_0(
             value["s3"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngestionJobSource:
+def _deserialize_aws_json_1_0(data: dict) -> IngestionJobSource:
     out: IngestionJobSource = {}  # type: ignore[typeddict-item]
     if data.get("s3") is not None:
         import capo_opensearchserverless.types.ingestion_job_s3_source
 
         out["s3"] = (
-            capo_opensearchserverless.types.ingestion_job_s3_source.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.ingestion_job_s3_source._deserialize_aws_json_1_0(
                 data["s3"]
             )
         )

@@ -9,9 +9,9 @@ DiversityCapType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiversityCapType) -> str:
+def _serialize_json(value: DiversityCapType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DiversityCapType:
+def _deserialize_json(data: str) -> DiversityCapType:
     return cast(DiversityCapType, data)

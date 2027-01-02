@@ -25,13 +25,13 @@ class VideoOverlayTransition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoOverlayTransition) -> dict:
+def _serialize_json(value: VideoOverlayTransition) -> dict:
     out: dict = {}
     if "end_position" in value:
         import capo_mediaconvert.types.video_overlay_position
 
         out["endPosition"] = (
-            capo_mediaconvert.types.video_overlay_position.serialize_json(
+            capo_mediaconvert.types.video_overlay_position._serialize_json(
                 value["end_position"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_json(value: VideoOverlayTransition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VideoOverlayTransition:
+def _deserialize_json(data: dict) -> VideoOverlayTransition:
     out: VideoOverlayTransition = {}  # type: ignore[typeddict-item]
     if data.get("endPosition") is not None:
         import capo_mediaconvert.types.video_overlay_position
 
         out["end_position"] = (
-            capo_mediaconvert.types.video_overlay_position.deserialize_json(
+            capo_mediaconvert.types.video_overlay_position._deserialize_json(
                 data["endPosition"]
             )
         )

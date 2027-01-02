@@ -24,7 +24,7 @@ class GetReservedInstancesExchangeQuoteRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetReservedInstancesExchangeQuoteRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -35,12 +35,12 @@ def serialize_ec2_query(
     if "reserved_instance_ids" in value:
         import capo_ec2.types.reserved_instance_id_set
 
-        capo_ec2.types.reserved_instance_id_set.serialize_ec2_query(
+        capo_ec2.types.reserved_instance_id_set._serialize_ec2_query(
             value["reserved_instance_ids"], pairs, f"{key_prefix}ReservedInstanceId"
         )
     if "target_configurations" in value:
         import capo_ec2.types.target_configuration_request_set
 
-        capo_ec2.types.target_configuration_request_set.serialize_ec2_query(
+        capo_ec2.types.target_configuration_request_set._serialize_ec2_query(
             value["target_configurations"], pairs, f"{key_prefix}TargetConfiguration"
         )

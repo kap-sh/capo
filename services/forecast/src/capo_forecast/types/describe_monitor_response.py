@@ -45,7 +45,7 @@ class DescribeMonitorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMonitorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMonitorResponse:
     out: DescribeMonitorResponse = {}  # type: ignore[typeddict-item]
     if data.get("MonitorName") is not None:
         out["monitor_name"] = data["MonitorName"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMonitorResponse:
         import capo_forecast.types.timestamp
 
         out["last_evaluation_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastEvaluationTime"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMonitorResponse:
     if data.get("Baseline") is not None:
         import capo_forecast.types.baseline
 
-        out["baseline"] = capo_forecast.types.baseline.deserialize_aws_json_1_1(
+        out["baseline"] = capo_forecast.types.baseline._deserialize_aws_json_1_1(
             data["Baseline"]
         )
     if data.get("Message") is not None:
@@ -76,14 +76,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMonitorResponse:
     if data.get("CreationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["creation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_forecast.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModificationTime") is not None:
         import capo_forecast.types.timestamp
 
         out["last_modification_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModificationTime"]
             )
         )

@@ -17,20 +17,20 @@ class ConnectedAccountConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectedAccountConfig) -> dict:
+def _serialize_aws_json_1_1(value: ConnectedAccountConfig) -> dict:
     out: dict = {}
     out["ConnectedAccountArn"] = value["connected_account_arn"]
     import capo_wafv2.types.connected_account_payment_networks
 
     out["PaymentNetworks"] = (
-        capo_wafv2.types.connected_account_payment_networks.serialize_aws_json_1_1(
+        capo_wafv2.types.connected_account_payment_networks._serialize_aws_json_1_1(
             value["payment_networks"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectedAccountConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectedAccountConfig:
     out: ConnectedAccountConfig = {}  # type: ignore[typeddict-item]
     if data.get("ConnectedAccountArn") is not None:
         out["connected_account_arn"] = data["ConnectedAccountArn"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectedAccountConfig:
         import capo_wafv2.types.connected_account_payment_networks
 
         out["payment_networks"] = (
-            capo_wafv2.types.connected_account_payment_networks.deserialize_aws_json_1_1(
+            capo_wafv2.types.connected_account_payment_networks._deserialize_aws_json_1_1(
                 data["PaymentNetworks"]
             )
         )

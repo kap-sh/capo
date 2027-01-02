@@ -19,13 +19,13 @@ class SearchGameSessionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchGameSessionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> SearchGameSessionsOutput:
     out: SearchGameSessionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessions") is not None:
         import capo_gamelift.types.game_session_list
 
         out["game_sessions"] = (
-            capo_gamelift.types.game_session_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_session_list._deserialize_aws_json_1_1(
                 data["GameSessions"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> SearchGameSessionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SearchGameSessionsOutput:
+def _deserialize_cbor(data: dict) -> SearchGameSessionsOutput:
     out: SearchGameSessionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessions") is not None:
         import capo_gamelift.types.game_session_list
 
-        out["game_sessions"] = capo_gamelift.types.game_session_list.deserialize_cbor(
+        out["game_sessions"] = capo_gamelift.types.game_session_list._deserialize_cbor(
             data["GameSessions"]
         )
     if data.get("NextToken") is not None:
@@ -48,12 +48,12 @@ def deserialize_cbor(data: dict) -> SearchGameSessionsOutput:
     return out
 
 
-def redact_sensitive(value: SearchGameSessionsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SearchGameSessionsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_sessions" in value:
         import capo_gamelift.types.game_session_list
 
-        out["game_sessions"] = capo_gamelift.types.game_session_list.redact_sensitive(
+        out["game_sessions"] = capo_gamelift.types.game_session_list._redact_sensitive(
             value["game_sessions"]
         )
     return out

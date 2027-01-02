@@ -43,7 +43,7 @@ class CreateBatchLoadTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateBatchLoadTaskRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateBatchLoadTaskRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -51,21 +51,21 @@ def serialize_aws_json_1_0(value: CreateBatchLoadTaskRequest) -> dict:
         import capo_timestream_write.types.data_model_configuration
 
         out["DataModelConfiguration"] = (
-            capo_timestream_write.types.data_model_configuration.serialize_aws_json_1_0(
+            capo_timestream_write.types.data_model_configuration._serialize_aws_json_1_0(
                 value["data_model_configuration"]
             )
         )
     import capo_timestream_write.types.data_source_configuration
 
     out["DataSourceConfiguration"] = (
-        capo_timestream_write.types.data_source_configuration.serialize_aws_json_1_0(
+        capo_timestream_write.types.data_source_configuration._serialize_aws_json_1_0(
             value["data_source_configuration"]
         )
     )
     import capo_timestream_write.types.report_configuration
 
     out["ReportConfiguration"] = (
-        capo_timestream_write.types.report_configuration.serialize_aws_json_1_0(
+        capo_timestream_write.types.report_configuration._serialize_aws_json_1_0(
             value["report_configuration"]
         )
     )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_0(value: CreateBatchLoadTaskRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateBatchLoadTaskRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBatchLoadTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

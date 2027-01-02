@@ -6,9 +6,9 @@ SetupFormat: TypeAlias = Literal["BICEP",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetupFormat) -> str:
+def _serialize_json(value: SetupFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SetupFormat:
+def _deserialize_json(data: str) -> SetupFormat:
     return cast(SetupFormat, data)

@@ -17,22 +17,22 @@ class UpdateBackupPlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackupPlanInput) -> dict:
+def _serialize_json(value: UpdateBackupPlanInput) -> dict:
     out: dict = {}
     import capo_backup.types.backup_plan_input
 
-    out["BackupPlan"] = capo_backup.types.backup_plan_input.serialize_json(
+    out["BackupPlan"] = capo_backup.types.backup_plan_input._serialize_json(
         value["backup_plan"]
     )
     return out
 
 
-def redact_sensitive(value: UpdateBackupPlanInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBackupPlanInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "backup_plan" in value:
         import capo_backup.types.backup_plan_input
 
-        out["backup_plan"] = capo_backup.types.backup_plan_input.redact_sensitive(
+        out["backup_plan"] = capo_backup.types.backup_plan_input._redact_sensitive(
             value["backup_plan"]
         )
     return out

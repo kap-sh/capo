@@ -27,13 +27,13 @@ class GetDataAccessResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetDataAccessResult:
+def _deserialize_xml(el: Element) -> GetDataAccessResult:
     out: GetDataAccessResult = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")
     if child_credentials is not None:
         import capo_s3_control.types.credentials
 
-        out["credentials"] = capo_s3_control.types.credentials.deserialize_xml(
+        out["credentials"] = capo_s3_control.types.credentials._deserialize_xml(
             child_credentials
         )
     child_matched_grant_target = el.find("MatchedGrantTarget")
@@ -43,14 +43,14 @@ def deserialize_xml(el: Element) -> GetDataAccessResult:
     if child_grantee is not None:
         import capo_s3_control.types.grantee
 
-        out["grantee"] = capo_s3_control.types.grantee.deserialize_xml(child_grantee)
+        out["grantee"] = capo_s3_control.types.grantee._deserialize_xml(child_grantee)
     child_matched_instance_arn = el.find("MatchedInstanceArn")
     if child_matched_instance_arn is not None:
         out["matched_instance_arn"] = str(child_matched_instance_arn.text or "")
     return out
 
 
-def redact_sensitive(value: GetDataAccessResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetDataAccessResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

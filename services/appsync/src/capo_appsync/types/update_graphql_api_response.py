@@ -14,12 +14,12 @@ class UpdateGraphqlApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGraphqlApiResponse:
+def _deserialize_json(data: dict) -> UpdateGraphqlApiResponse:
     out: UpdateGraphqlApiResponse = {}  # type: ignore[typeddict-item]
     if data.get("graphqlApi") is not None:
         import capo_appsync.types.graphql_api
 
-        out["graphql_api"] = capo_appsync.types.graphql_api.deserialize_json(
+        out["graphql_api"] = capo_appsync.types.graphql_api._deserialize_json(
             data["graphqlApi"]
         )
     return out

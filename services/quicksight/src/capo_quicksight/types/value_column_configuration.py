@@ -16,26 +16,26 @@ class ValueColumnConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValueColumnConfiguration) -> dict:
+def _serialize_json(value: ValueColumnConfiguration) -> dict:
     out: dict = {}
     if "aggregation_function" in value:
         import capo_quicksight.types.data_prep_aggregation_function
 
         out["AggregationFunction"] = (
-            capo_quicksight.types.data_prep_aggregation_function.serialize_json(
+            capo_quicksight.types.data_prep_aggregation_function._serialize_json(
                 value["aggregation_function"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ValueColumnConfiguration:
+def _deserialize_json(data: dict) -> ValueColumnConfiguration:
     out: ValueColumnConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AggregationFunction") is not None:
         import capo_quicksight.types.data_prep_aggregation_function
 
         out["aggregation_function"] = (
-            capo_quicksight.types.data_prep_aggregation_function.deserialize_json(
+            capo_quicksight.types.data_prep_aggregation_function._deserialize_json(
                 data["AggregationFunction"]
             )
         )

@@ -9,5 +9,5 @@ AccessDeniedExceptionReason: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AccessDeniedExceptionReason:
+def _deserialize_cbor(data: str) -> AccessDeniedExceptionReason:
     return cast(AccessDeniedExceptionReason, data)

@@ -20,7 +20,7 @@ class TestReportSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestReportSummary:
+def _deserialize_aws_json_1_1(data: dict) -> TestReportSummary:
     out: TestReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:
         out["total"] = data["total"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> TestReportSummary:
         import capo_codebuild.types.report_status_counts
 
         out["status_counts"] = (
-            capo_codebuild.types.report_status_counts.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_status_counts._deserialize_aws_json_1_1(
                 data["statusCounts"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> TestReportSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TestReportSummary:
+def _deserialize_cbor(data: dict) -> TestReportSummary:
     out: TestReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:
         out["total"] = data["total"]
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> TestReportSummary:
         import capo_codebuild.types.report_status_counts
 
         out["status_counts"] = (
-            capo_codebuild.types.report_status_counts.deserialize_cbor(
+            capo_codebuild.types.report_status_counts._deserialize_cbor(
                 data["statusCounts"]
             )
         )

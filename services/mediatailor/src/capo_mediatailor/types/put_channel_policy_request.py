@@ -16,7 +16,7 @@ class PutChannelPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutChannelPolicyRequest) -> dict:
+def _serialize_json(value: PutChannelPolicyRequest) -> dict:
     out: dict = {}
     out["Policy"] = value["policy"]
     return out

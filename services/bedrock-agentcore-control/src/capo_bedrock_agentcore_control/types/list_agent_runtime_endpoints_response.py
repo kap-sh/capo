@@ -17,13 +17,13 @@ class ListAgentRuntimeEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentRuntimeEndpointsResponse:
+def _deserialize_json(data: dict) -> ListAgentRuntimeEndpointsResponse:
     out: ListAgentRuntimeEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("runtimeEndpoints") is not None:
         import capo_bedrock_agentcore_control.types.agent_runtime_endpoints
 
         out["runtime_endpoints"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_endpoints.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_endpoints._deserialize_json(
                 data["runtimeEndpoints"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAgentRuntimeEndpointsResponse:
     return out
 
 
-def redact_sensitive(value: ListAgentRuntimeEndpointsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAgentRuntimeEndpointsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "runtime_endpoints" in value:
         import capo_bedrock_agentcore_control.types.agent_runtime_endpoints
 
         out["runtime_endpoints"] = (
-            capo_bedrock_agentcore_control.types.agent_runtime_endpoints.redact_sensitive(
+            capo_bedrock_agentcore_control.types.agent_runtime_endpoints._redact_sensitive(
                 value["runtime_endpoints"]
             )
         )

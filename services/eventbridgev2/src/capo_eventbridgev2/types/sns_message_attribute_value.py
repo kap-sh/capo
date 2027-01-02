@@ -18,7 +18,7 @@ class SnsMessageAttributeValue(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SnsMessageAttributeValue) -> dict:
+def _serialize_cbor(value: SnsMessageAttributeValue) -> dict:
     out: dict = {}
     out["DataType"] = value.get("data_type", "")
     if "string_value" in value:
@@ -28,7 +28,7 @@ def serialize_cbor(value: SnsMessageAttributeValue) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> SnsMessageAttributeValue:
+def _deserialize_cbor(data: dict) -> SnsMessageAttributeValue:
     out: SnsMessageAttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("DataType") is not None:
         out["data_type"] = data["DataType"]

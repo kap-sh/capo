@@ -30,67 +30,71 @@ class VirtualNodeSpec(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualNodeSpec) -> dict:
+def _serialize_json(value: VirtualNodeSpec) -> dict:
     out: dict = {}
     if "service_discovery" in value:
         import capo_app_mesh.types.service_discovery
 
-        out["serviceDiscovery"] = capo_app_mesh.types.service_discovery.serialize_json(
+        out["serviceDiscovery"] = capo_app_mesh.types.service_discovery._serialize_json(
             value["service_discovery"]
         )
     if "listeners" in value:
         import capo_app_mesh.types.listeners
 
-        out["listeners"] = capo_app_mesh.types.listeners.serialize_json(
+        out["listeners"] = capo_app_mesh.types.listeners._serialize_json(
             value["listeners"]
         )
     if "backends" in value:
         import capo_app_mesh.types.backends
 
-        out["backends"] = capo_app_mesh.types.backends.serialize_json(value["backends"])
+        out["backends"] = capo_app_mesh.types.backends._serialize_json(
+            value["backends"]
+        )
     if "backend_defaults" in value:
         import capo_app_mesh.types.backend_defaults
 
-        out["backendDefaults"] = capo_app_mesh.types.backend_defaults.serialize_json(
+        out["backendDefaults"] = capo_app_mesh.types.backend_defaults._serialize_json(
             value["backend_defaults"]
         )
     if "logging" in value:
         import capo_app_mesh.types.logging
 
-        out["logging"] = capo_app_mesh.types.logging.serialize_json(value["logging"])
+        out["logging"] = capo_app_mesh.types.logging._serialize_json(value["logging"])
     return out
 
 
-def deserialize_json(data: dict) -> VirtualNodeSpec:
+def _deserialize_json(data: dict) -> VirtualNodeSpec:
     out: VirtualNodeSpec = {}  # type: ignore[typeddict-item]
     if data.get("serviceDiscovery") is not None:
         import capo_app_mesh.types.service_discovery
 
         out["service_discovery"] = (
-            capo_app_mesh.types.service_discovery.deserialize_json(
+            capo_app_mesh.types.service_discovery._deserialize_json(
                 data["serviceDiscovery"]
             )
         )
     if data.get("listeners") is not None:
         import capo_app_mesh.types.listeners
 
-        out["listeners"] = capo_app_mesh.types.listeners.deserialize_json(
+        out["listeners"] = capo_app_mesh.types.listeners._deserialize_json(
             data["listeners"]
         )
     if data.get("backends") is not None:
         import capo_app_mesh.types.backends
 
-        out["backends"] = capo_app_mesh.types.backends.deserialize_json(
+        out["backends"] = capo_app_mesh.types.backends._deserialize_json(
             data["backends"]
         )
     if data.get("backendDefaults") is not None:
         import capo_app_mesh.types.backend_defaults
 
-        out["backend_defaults"] = capo_app_mesh.types.backend_defaults.deserialize_json(
-            data["backendDefaults"]
+        out["backend_defaults"] = (
+            capo_app_mesh.types.backend_defaults._deserialize_json(
+                data["backendDefaults"]
+            )
         )
     if data.get("logging") is not None:
         import capo_app_mesh.types.logging
 
-        out["logging"] = capo_app_mesh.types.logging.deserialize_json(data["logging"])
+        out["logging"] = capo_app_mesh.types.logging._deserialize_json(data["logging"])
     return out

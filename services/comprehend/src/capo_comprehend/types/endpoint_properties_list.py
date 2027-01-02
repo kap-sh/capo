@@ -11,7 +11,7 @@ EndpointPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EndpointPropertiesList:
+def _deserialize_aws_json_1_1(data: list) -> EndpointPropertiesList:
     import capo_comprehend.types.endpoint_properties
 
     out: EndpointPropertiesList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> EndpointPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.endpoint_properties.deserialize_aws_json_1_1(item)
+            capo_comprehend.types.endpoint_properties._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EndpointPropertiesList:
+def _deserialize_cbor(data: list) -> EndpointPropertiesList:
     import capo_comprehend.types.endpoint_properties
 
     out: EndpointPropertiesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.endpoint_properties.deserialize_cbor(item))
+        out.append(capo_comprehend.types.endpoint_properties._deserialize_cbor(item))
     return out

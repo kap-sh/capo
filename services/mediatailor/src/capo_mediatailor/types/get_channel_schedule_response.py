@@ -19,13 +19,15 @@ class GetChannelScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetChannelScheduleResponse:
+def _deserialize_json(data: dict) -> GetChannelScheduleResponse:
     out: GetChannelScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_mediatailor.types.__list_of_schedule_entry
 
-        out["items"] = capo_mediatailor.types.__list_of_schedule_entry.deserialize_json(
-            data["Items"]
+        out["items"] = (
+            capo_mediatailor.types.__list_of_schedule_entry._deserialize_json(
+                data["Items"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

@@ -19,7 +19,7 @@ class PutPortalProductSharingPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPortalProductSharingPolicyRequest) -> dict:
+def _serialize_json(value: PutPortalProductSharingPolicyRequest) -> dict:
     out: dict = {}
     if "policy_document" in value:
         out["policyDocument"] = value["policy_document"]

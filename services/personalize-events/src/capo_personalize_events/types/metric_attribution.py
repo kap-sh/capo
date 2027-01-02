@@ -16,7 +16,7 @@ class MetricAttribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricAttribution) -> dict:
+def _serialize_json(value: MetricAttribution) -> dict:
     out: dict = {}
     out["eventAttributionSource"] = value["event_attribution_source"]
     return out

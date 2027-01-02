@@ -14,20 +14,22 @@ class BoundingBoxConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BoundingBoxConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: BoundingBoxConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.state
 
-    out["State"] = capo_textract.types.state.serialize_aws_json_1_1(value["state"])
+    out["State"] = capo_textract.types.state._serialize_aws_json_1_1(value["state"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BoundingBoxConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> BoundingBoxConfiguration:
     out: BoundingBoxConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_textract.types.state
 
-        out["state"] = capo_textract.types.state.deserialize_aws_json_1_1(data["State"])
+        out["state"] = capo_textract.types.state._deserialize_aws_json_1_1(
+            data["State"]
+        )
     else:
         import typing
 
@@ -36,20 +38,20 @@ def deserialize_aws_json_1_1(data: dict) -> BoundingBoxConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BoundingBoxConfiguration) -> dict:
+def _serialize_cbor(value: BoundingBoxConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.state
 
-    out["State"] = capo_textract.types.state.serialize_cbor(value["state"])
+    out["State"] = capo_textract.types.state._serialize_cbor(value["state"])
     return out
 
 
-def deserialize_cbor(data: dict) -> BoundingBoxConfiguration:
+def _deserialize_cbor(data: dict) -> BoundingBoxConfiguration:
     out: BoundingBoxConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_textract.types.state
 
-        out["state"] = capo_textract.types.state.deserialize_cbor(data["State"])
+        out["state"] = capo_textract.types.state._deserialize_cbor(data["State"])
     else:
         import typing
 

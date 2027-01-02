@@ -18,13 +18,13 @@ class UpdateRepositoryLinkOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateRepositoryLinkOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateRepositoryLinkOutput:
     out: UpdateRepositoryLinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinkInfo") is not None:
         import capo_codestar_connections.types.repository_link_info
 
         out["repository_link_info"] = (
-            capo_codestar_connections.types.repository_link_info.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.repository_link_info._deserialize_aws_json_1_0(
                 data["RepositoryLinkInfo"]
             )
         )

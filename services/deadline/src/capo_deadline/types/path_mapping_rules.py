@@ -11,16 +11,16 @@ PathMappingRules: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PathMappingRules:
+def _deserialize_json(data: list) -> PathMappingRules:
     import capo_deadline.types.path_mapping_rule
 
     out: PathMappingRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.path_mapping_rule.deserialize_json(item))
+        out.append(capo_deadline.types.path_mapping_rule._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: PathMappingRules) -> list[Any]:
+def _redact_sensitive(value: PathMappingRules) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

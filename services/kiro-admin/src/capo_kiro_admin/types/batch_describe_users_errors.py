@@ -11,7 +11,7 @@ BatchDescribeUsersErrors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BatchDescribeUsersErrors:
+def _deserialize_aws_json_1_0(data: list) -> BatchDescribeUsersErrors:
     import capo_kiro_admin.types.batch_describe_users_error
 
     out: BatchDescribeUsersErrors = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BatchDescribeUsersErrors:
         if item is None:
             continue
         out.append(
-            capo_kiro_admin.types.batch_describe_users_error.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.batch_describe_users_error._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> BatchDescribeUsersErrors:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BatchDescribeUsersErrors:
+def _deserialize_cbor(data: list) -> BatchDescribeUsersErrors:
     import capo_kiro_admin.types.batch_describe_users_error
 
     out: BatchDescribeUsersErrors = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> BatchDescribeUsersErrors:
         if item is None:
             continue
         out.append(
-            capo_kiro_admin.types.batch_describe_users_error.deserialize_cbor(item)
+            capo_kiro_admin.types.batch_describe_users_error._deserialize_cbor(item)
         )
     return out

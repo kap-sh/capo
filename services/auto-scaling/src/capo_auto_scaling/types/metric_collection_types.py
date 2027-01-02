@@ -13,23 +13,23 @@ MetricCollectionTypes: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricCollectionTypes:
+def _deserialize_query(el: Element) -> MetricCollectionTypes:
     import capo_auto_scaling.types.metric_collection_type
 
     out: MetricCollectionTypes = []
     for child in el.findall("member"):
         out.append(
-            capo_auto_scaling.types.metric_collection_type.deserialize_query(child)
+            capo_auto_scaling.types.metric_collection_type._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> MetricCollectionTypes:
+def _deserialize_query_flat(parent: Element, tag: str) -> MetricCollectionTypes:
     import capo_auto_scaling.types.metric_collection_type
 
     out: MetricCollectionTypes = []
     for child in parent.findall(tag):
         out.append(
-            capo_auto_scaling.types.metric_collection_type.deserialize_query(child)
+            capo_auto_scaling.types.metric_collection_type._deserialize_query(child)
         )
     return out

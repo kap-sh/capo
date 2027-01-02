@@ -14,12 +14,12 @@ class CrawlerNodeDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CrawlerNodeDetails:
+def _deserialize_aws_json_1_1(data: dict) -> CrawlerNodeDetails:
     out: CrawlerNodeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Crawls") is not None:
         import capo_glue.types.crawl_list
 
-        out["crawls"] = capo_glue.types.crawl_list.deserialize_aws_json_1_1(
+        out["crawls"] = capo_glue.types.crawl_list._deserialize_aws_json_1_1(
             data["Crawls"]
         )
     return out

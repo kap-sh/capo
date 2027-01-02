@@ -10,9 +10,9 @@ Av1BitDepth: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1BitDepth) -> str:
+def _serialize_json(value: Av1BitDepth) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Av1BitDepth:
+def _deserialize_json(data: str) -> Av1BitDepth:
     return cast(Av1BitDepth, data)

@@ -21,7 +21,7 @@ class DescribeCreateCaseOptionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCreateCaseOptionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCreateCaseOptionsResponse:
     out: DescribeCreateCaseOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("languageAvailability") is not None:
         out["language_availability"] = data["languageAvailability"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCreateCaseOptionsResponse:
         import capo_support.types.communication_type_options_list
 
         out["communication_types"] = (
-            capo_support.types.communication_type_options_list.deserialize_aws_json_1_1(
+            capo_support.types.communication_type_options_list._deserialize_aws_json_1_1(
                 data["communicationTypes"]
             )
         )

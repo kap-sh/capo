@@ -45,20 +45,20 @@ class HostSharedAlbConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HostSharedAlbConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: HostSharedAlbConfiguration) -> dict:
     out: dict = {}
     if "network_configuration" in value:
         import capo_ecs.types.gateway_elb_network_configuration
 
         out["networkConfiguration"] = (
-            capo_ecs.types.gateway_elb_network_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_elb_network_configuration._serialize_aws_json_1_1(
                 value["network_configuration"]
             )
         )
     if "scheme" in value:
         import capo_ecs.types.gateway_elb_scheme
 
-        out["scheme"] = capo_ecs.types.gateway_elb_scheme.serialize_aws_json_1_1(
+        out["scheme"] = capo_ecs.types.gateway_elb_scheme._serialize_aws_json_1_1(
             value["scheme"]
         )
     if "web_acl_arn" in value:
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: HostSharedAlbConfiguration) -> dict:
         import capo_ecs.types.gateway_elb_access_log_configuration
 
         out["accessLogs"] = (
-            capo_ecs.types.gateway_elb_access_log_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_elb_access_log_configuration._serialize_aws_json_1_1(
                 value["access_logs"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: HostSharedAlbConfiguration) -> dict:
     if "protocol" in value:
         import capo_ecs.types.gateway_alb_protocol
 
-        out["protocol"] = capo_ecs.types.gateway_alb_protocol.serialize_aws_json_1_1(
+        out["protocol"] = capo_ecs.types.gateway_alb_protocol._serialize_aws_json_1_1(
             value["protocol"]
         )
     if "max_alb_count" in value:
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: HostSharedAlbConfiguration) -> dict:
         import capo_ecs.types.gateway_alb_desync_mitigation_mode
 
         out["httpDesync"] = (
-            capo_ecs.types.gateway_alb_desync_mitigation_mode.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_alb_desync_mitigation_mode._serialize_aws_json_1_1(
                 value["http_desync"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: HostSharedAlbConfiguration) -> dict:
         import capo_ecs.types.gateway_alb_test_traffic_rules
 
         out["testTrafficRules"] = (
-            capo_ecs.types.gateway_alb_test_traffic_rules.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_alb_test_traffic_rules._serialize_aws_json_1_1(
                 value["test_traffic_rules"]
             )
         )

@@ -17,7 +17,7 @@ class CreateSecurityConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateSecurityConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateSecurityConfigurationResponse:
     out: CreateSecurityConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateSecurityConfigurationResponse:
         import capo_glue.types.timestamp_value
 
         out["created_timestamp"] = (
-            capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
                 data["CreatedTimestamp"]
             )
         )

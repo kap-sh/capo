@@ -13,9 +13,9 @@ AttributeChangeType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> AttributeChangeType:
+def _from_query_text(text: str) -> AttributeChangeType:
     return cast(AttributeChangeType, text)
 
 
-def deserialize_query(el: Element) -> AttributeChangeType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> AttributeChangeType:
+    return _from_query_text(el.text or "")

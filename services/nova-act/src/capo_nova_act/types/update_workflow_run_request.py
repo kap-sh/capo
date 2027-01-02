@@ -22,11 +22,11 @@ class UpdateWorkflowRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkflowRunRequest) -> dict:
+def _serialize_json(value: UpdateWorkflowRunRequest) -> dict:
     out: dict = {}
     import capo_nova_act.types.workflow_run_status
 
-    out["status"] = capo_nova_act.types.workflow_run_status.serialize_json(
+    out["status"] = capo_nova_act.types.workflow_run_status._serialize_json(
         value["status"]
     )
     return out

@@ -34,13 +34,13 @@ class AutoMLJobConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLJobConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLJobConfig) -> dict:
     out: dict = {}
     if "completion_criteria" in value:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["CompletionCriteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._serialize_aws_json_1_1(
                 value["completion_criteria"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: AutoMLJobConfig) -> dict:
         import capo_sagemaker.types.auto_ml_security_config
 
         out["SecurityConfig"] = (
-            capo_sagemaker.types.auto_ml_security_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_security_config._serialize_aws_json_1_1(
                 value["security_config"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: AutoMLJobConfig) -> dict:
         import capo_sagemaker.types.auto_ml_candidate_generation_config
 
         out["CandidateGenerationConfig"] = (
-            capo_sagemaker.types.auto_ml_candidate_generation_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_candidate_generation_config._serialize_aws_json_1_1(
                 value["candidate_generation_config"]
             )
         )
@@ -64,26 +64,26 @@ def serialize_aws_json_1_1(value: AutoMLJobConfig) -> dict:
         import capo_sagemaker.types.auto_ml_data_split_config
 
         out["DataSplitConfig"] = (
-            capo_sagemaker.types.auto_ml_data_split_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_data_split_config._serialize_aws_json_1_1(
                 value["data_split_config"]
             )
         )
     if "mode" in value:
         import capo_sagemaker.types.auto_ml_mode
 
-        out["Mode"] = capo_sagemaker.types.auto_ml_mode.serialize_aws_json_1_1(
+        out["Mode"] = capo_sagemaker.types.auto_ml_mode._serialize_aws_json_1_1(
             value["mode"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLJobConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLJobConfig:
     out: AutoMLJobConfig = {}  # type: ignore[typeddict-item]
     if data.get("CompletionCriteria") is not None:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["completion_criteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._deserialize_aws_json_1_1(
                 data["CompletionCriteria"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLJobConfig:
         import capo_sagemaker.types.auto_ml_security_config
 
         out["security_config"] = (
-            capo_sagemaker.types.auto_ml_security_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_security_config._deserialize_aws_json_1_1(
                 data["SecurityConfig"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLJobConfig:
         import capo_sagemaker.types.auto_ml_candidate_generation_config
 
         out["candidate_generation_config"] = (
-            capo_sagemaker.types.auto_ml_candidate_generation_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_candidate_generation_config._deserialize_aws_json_1_1(
                 data["CandidateGenerationConfig"]
             )
         )
@@ -107,14 +107,14 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLJobConfig:
         import capo_sagemaker.types.auto_ml_data_split_config
 
         out["data_split_config"] = (
-            capo_sagemaker.types.auto_ml_data_split_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_data_split_config._deserialize_aws_json_1_1(
                 data["DataSplitConfig"]
             )
         )
     if data.get("Mode") is not None:
         import capo_sagemaker.types.auto_ml_mode
 
-        out["mode"] = capo_sagemaker.types.auto_ml_mode.deserialize_aws_json_1_1(
+        out["mode"] = capo_sagemaker.types.auto_ml_mode._deserialize_aws_json_1_1(
             data["Mode"]
         )
     return out

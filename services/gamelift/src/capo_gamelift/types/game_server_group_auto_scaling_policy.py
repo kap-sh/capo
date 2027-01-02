@@ -21,7 +21,7 @@ class GameServerGroupAutoScalingPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GameServerGroupAutoScalingPolicy) -> dict:
+def _serialize_aws_json_1_1(value: GameServerGroupAutoScalingPolicy) -> dict:
     out: dict = {}
     if "estimated_instance_warmup" in value:
         out["EstimatedInstanceWarmup"] = value["estimated_instance_warmup"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: GameServerGroupAutoScalingPolicy) -> dict:
         import capo_gamelift.types.target_tracking_configuration
 
         out["TargetTrackingConfiguration"] = (
-            capo_gamelift.types.target_tracking_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.target_tracking_configuration._serialize_aws_json_1_1(
                 value["target_tracking_configuration"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: GameServerGroupAutoScalingPolicy) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GameServerGroupAutoScalingPolicy) -> dict:
+def _serialize_cbor(value: GameServerGroupAutoScalingPolicy) -> dict:
     out: dict = {}
     if "estimated_instance_warmup" in value:
         out["EstimatedInstanceWarmup"] = value["estimated_instance_warmup"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: GameServerGroupAutoScalingPolicy) -> dict:
         import capo_gamelift.types.target_tracking_configuration
 
         out["TargetTrackingConfiguration"] = (
-            capo_gamelift.types.target_tracking_configuration.serialize_cbor(
+            capo_gamelift.types.target_tracking_configuration._serialize_cbor(
                 value["target_tracking_configuration"]
             )
         )

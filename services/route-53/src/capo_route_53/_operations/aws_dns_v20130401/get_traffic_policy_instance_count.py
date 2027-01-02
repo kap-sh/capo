@@ -39,7 +39,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_traffic_policy_instance_count_response.GetTrafficPolicyInstanceCountResponse:
-    out: capo_route_53.types.get_traffic_policy_instance_count_response.GetTrafficPolicyInstanceCountResponse = capo_route_53.types.get_traffic_policy_instance_count_response.deserialize_xml(
+    out: capo_route_53.types.get_traffic_policy_instance_count_response.GetTrafficPolicyInstanceCountResponse = capo_route_53.types.get_traffic_policy_instance_count_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -48,7 +48,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.get_traffic_policy_instance_count_response.GetTrafficPolicyInstanceCountResponse:
-    out: capo_route_53.types.get_traffic_policy_instance_count_response.GetTrafficPolicyInstanceCountResponse = capo_route_53.types.get_traffic_policy_instance_count_response.deserialize_xml(
+    out: capo_route_53.types.get_traffic_policy_instance_count_response.GetTrafficPolicyInstanceCountResponse = capo_route_53.types.get_traffic_policy_instance_count_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

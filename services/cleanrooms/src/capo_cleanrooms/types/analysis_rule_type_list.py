@@ -11,12 +11,12 @@ AnalysisRuleTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalysisRuleTypeList:
+def _deserialize_json(data: list) -> AnalysisRuleTypeList:
     import capo_cleanrooms.types.analysis_rule_type
 
     out: AnalysisRuleTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanrooms.types.analysis_rule_type.deserialize_json(item))
+        out.append(capo_cleanrooms.types.analysis_rule_type._deserialize_json(item))
     return out

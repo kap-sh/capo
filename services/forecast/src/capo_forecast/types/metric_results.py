@@ -9,12 +9,12 @@ MetricResults: TypeAlias = list["capo_forecast.types.metric_result.MetricResult"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MetricResults:
+def _deserialize_aws_json_1_1(data: list) -> MetricResults:
     import capo_forecast.types.metric_result
 
     out: MetricResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_forecast.types.metric_result.deserialize_aws_json_1_1(item))
+        out.append(capo_forecast.types.metric_result._deserialize_aws_json_1_1(item))
     return out

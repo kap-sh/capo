@@ -21,13 +21,13 @@ class AgentSkillsDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSkillsDescriptor) -> dict:
+def _serialize_json(value: AgentSkillsDescriptor) -> dict:
     out: dict = {}
     if "skill_md" in value:
         import capo_bedrock_agentcore_control.types.skill_md_definition
 
         out["skillMd"] = (
-            capo_bedrock_agentcore_control.types.skill_md_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.skill_md_definition._serialize_json(
                 value["skill_md"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AgentSkillsDescriptor) -> dict:
         import capo_bedrock_agentcore_control.types.skill_definition
 
         out["skillDefinition"] = (
-            capo_bedrock_agentcore_control.types.skill_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.skill_definition._serialize_json(
                 value["skill_definition"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AgentSkillsDescriptor:
+def _deserialize_json(data: dict) -> AgentSkillsDescriptor:
     out: AgentSkillsDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("skillMd") is not None:
         import capo_bedrock_agentcore_control.types.skill_md_definition
 
         out["skill_md"] = (
-            capo_bedrock_agentcore_control.types.skill_md_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.skill_md_definition._deserialize_json(
                 data["skillMd"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AgentSkillsDescriptor:
         import capo_bedrock_agentcore_control.types.skill_definition
 
         out["skill_definition"] = (
-            capo_bedrock_agentcore_control.types.skill_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.skill_definition._deserialize_json(
                 data["skillDefinition"]
             )
         )

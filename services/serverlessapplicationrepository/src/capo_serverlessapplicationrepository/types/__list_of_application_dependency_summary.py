@@ -11,7 +11,7 @@ __listOfApplicationDependencySummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfApplicationDependencySummary:
+def _deserialize_json(data: list) -> __listOfApplicationDependencySummary:
     import capo_serverlessapplicationrepository.types.application_dependency_summary
 
     out: __listOfApplicationDependencySummary = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfApplicationDependencySummary:
         if item is None:
             continue
         out.append(
-            capo_serverlessapplicationrepository.types.application_dependency_summary.deserialize_json(
+            capo_serverlessapplicationrepository.types.application_dependency_summary._deserialize_json(
                 item
             )
         )

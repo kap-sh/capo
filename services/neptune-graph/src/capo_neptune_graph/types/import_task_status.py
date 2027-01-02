@@ -18,5 +18,5 @@ ImportTaskStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ImportTaskStatus:
+def _deserialize_json(data: str) -> ImportTaskStatus:
     return cast(ImportTaskStatus, data)

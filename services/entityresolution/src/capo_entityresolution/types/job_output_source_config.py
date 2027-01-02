@@ -11,12 +11,14 @@ JobOutputSourceConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> JobOutputSourceConfig:
+def _deserialize_json(data: list) -> JobOutputSourceConfig:
     import capo_entityresolution.types.job_output_source
 
     out: JobOutputSourceConfig = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_entityresolution.types.job_output_source.deserialize_json(item))
+        out.append(
+            capo_entityresolution.types.job_output_source._deserialize_json(item)
+        )
     return out

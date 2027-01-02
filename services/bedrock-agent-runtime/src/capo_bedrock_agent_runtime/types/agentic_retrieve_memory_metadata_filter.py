@@ -22,19 +22,19 @@ class AgenticRetrieveMemoryMetadataFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMemoryMetadataFilter) -> dict:
+def _serialize_json(value: AgenticRetrieveMemoryMetadataFilter) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_left
 
     out["left"] = (
-        capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_left.serialize_json(
+        capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_left._serialize_json(
             value["left"]
         )
     )
     import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_operator
 
     out["operator"] = (
-        capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_operator.serialize_json(
+        capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_operator._serialize_json(
             value["operator"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_json(value: AgenticRetrieveMemoryMetadataFilter) -> dict:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_right
 
         out["right"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_right.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_filter_right._serialize_json(
                 value["right"]
             )
         )

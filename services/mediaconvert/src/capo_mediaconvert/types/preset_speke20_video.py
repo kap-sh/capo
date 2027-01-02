@@ -18,9 +18,9 @@ PresetSpeke20Video: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PresetSpeke20Video) -> str:
+def _serialize_json(value: PresetSpeke20Video) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PresetSpeke20Video:
+def _deserialize_json(data: str) -> PresetSpeke20Video:
     return cast(PresetSpeke20Video, data)

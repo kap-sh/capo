@@ -19,13 +19,13 @@ class ListPackageImportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPackageImportJobsResponse:
+def _deserialize_json(data: dict) -> ListPackageImportJobsResponse:
     out: ListPackageImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageImportJobs") is not None:
         import capo_panorama.types.package_import_job_list
 
         out["package_import_jobs"] = (
-            capo_panorama.types.package_import_job_list.deserialize_json(
+            capo_panorama.types.package_import_job_list._deserialize_json(
                 data["PackageImportJobs"]
             )
         )

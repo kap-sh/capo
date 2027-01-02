@@ -21,19 +21,21 @@ class ContactFlowAttributeAndCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlowAttributeAndCondition) -> dict:
+def _serialize_json(value: ContactFlowAttributeAndCondition) -> dict:
     out: dict = {}
     if "tag_conditions" in value:
         import capo_connect.types.tag_and_condition_list
 
-        out["TagConditions"] = capo_connect.types.tag_and_condition_list.serialize_json(
-            value["tag_conditions"]
+        out["TagConditions"] = (
+            capo_connect.types.tag_and_condition_list._serialize_json(
+                value["tag_conditions"]
+            )
         )
     if "contact_flow_type_condition" in value:
         import capo_connect.types.contact_flow_type_condition
 
         out["ContactFlowTypeCondition"] = (
-            capo_connect.types.contact_flow_type_condition.serialize_json(
+            capo_connect.types.contact_flow_type_condition._serialize_json(
                 value["contact_flow_type_condition"]
             )
         )

@@ -41,7 +41,7 @@ class DataAutomationLibraryIngestionJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataAutomationLibraryIngestionJob:
+def _deserialize_json(data: dict) -> DataAutomationLibraryIngestionJob:
     out: DataAutomationLibraryIngestionJob = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> DataAutomationLibraryIngestionJob:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["creation_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> DataAutomationLibraryIngestionJob:
         import capo_bedrock_data_automation.types.entity_type
 
         out["entity_type"] = (
-            capo_bedrock_data_automation.types.entity_type.deserialize_json(
+            capo_bedrock_data_automation.types.entity_type._deserialize_json(
                 data["entityType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> DataAutomationLibraryIngestionJob:
         import capo_bedrock_data_automation.types.library_ingestion_job_operation_type
 
         out["operation_type"] = (
-            capo_bedrock_data_automation.types.library_ingestion_job_operation_type.deserialize_json(
+            capo_bedrock_data_automation.types.library_ingestion_job_operation_type._deserialize_json(
                 data["operationType"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> DataAutomationLibraryIngestionJob:
         import capo_bedrock_data_automation.types.library_ingestion_job_status
 
         out["job_status"] = (
-            capo_bedrock_data_automation.types.library_ingestion_job_status.deserialize_json(
+            capo_bedrock_data_automation.types.library_ingestion_job_status._deserialize_json(
                 data["jobStatus"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> DataAutomationLibraryIngestionJob:
         import capo_bedrock_data_automation.types.output_configuration
 
         out["output_configuration"] = (
-            capo_bedrock_data_automation.types.output_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.output_configuration._deserialize_json(
                 data["outputConfiguration"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> DataAutomationLibraryIngestionJob:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["completion_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["completionTime"]
             )
         )

@@ -26,12 +26,12 @@ class CreateDataflowEndpointGroupV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataflowEndpointGroupV2Request) -> dict:
+def _serialize_json(value: CreateDataflowEndpointGroupV2Request) -> dict:
     out: dict = {}
     import capo_groundstation.types.create_endpoint_details_list
 
     out["endpoints"] = (
-        capo_groundstation.types.create_endpoint_details_list.serialize_json(
+        capo_groundstation.types.create_endpoint_details_list._serialize_json(
             value["endpoints"]
         )
     )
@@ -46,5 +46,5 @@ def serialize_json(value: CreateDataflowEndpointGroupV2Request) -> dict:
     if "tags" in value:
         import capo_groundstation.types.tags_map
 
-        out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_groundstation.types.tags_map._serialize_json(value["tags"])
     return out

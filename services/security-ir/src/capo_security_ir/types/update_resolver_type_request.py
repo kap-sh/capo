@@ -17,11 +17,11 @@ class UpdateResolverTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResolverTypeRequest) -> dict:
+def _serialize_json(value: UpdateResolverTypeRequest) -> dict:
     out: dict = {}
     import capo_security_ir.types.resolver_type
 
-    out["resolverType"] = capo_security_ir.types.resolver_type.serialize_json(
+    out["resolverType"] = capo_security_ir.types.resolver_type._serialize_json(
         value["resolver_type"]
     )
     return out

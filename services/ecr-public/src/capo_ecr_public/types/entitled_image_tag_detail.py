@@ -24,7 +24,7 @@ class EntitledImageTagDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntitledImageTagDetail:
+def _deserialize_aws_json_1_1(data: dict) -> EntitledImageTagDetail:
     out: EntitledImageTagDetail = {}  # type: ignore[typeddict-item]
     if data.get("imageTag") is not None:
         out["image_tag"] = data["imageTag"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntitledImageTagDetail:
         import capo_ecr_public.types.creation_timestamp
 
         out["created_at"] = (
-            capo_ecr_public.types.creation_timestamp.deserialize_aws_json_1_1(
+            capo_ecr_public.types.creation_timestamp._deserialize_aws_json_1_1(
                 data["createdAt"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntitledImageTagDetail:
         import capo_ecr_public.types.referenced_image_detail
 
         out["image_detail"] = (
-            capo_ecr_public.types.referenced_image_detail.deserialize_aws_json_1_1(
+            capo_ecr_public.types.referenced_image_detail._deserialize_aws_json_1_1(
                 data["imageDetail"]
             )
         )

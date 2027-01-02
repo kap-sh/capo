@@ -17,12 +17,12 @@ class ListChannelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChannelsResponse:
+def _deserialize_json(data: dict) -> ListChannelsResponse:
     out: ListChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("channels") is not None:
         import capo_mediapackage.types.__list_of_channel
 
-        out["channels"] = capo_mediapackage.types.__list_of_channel.deserialize_json(
+        out["channels"] = capo_mediapackage.types.__list_of_channel._deserialize_json(
             data["channels"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> ListChannelsResponse:
     return out
 
 
-def redact_sensitive(value: ListChannelsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListChannelsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channels" in value:
         import capo_mediapackage.types.__list_of_channel
 
-        out["channels"] = capo_mediapackage.types.__list_of_channel.redact_sensitive(
+        out["channels"] = capo_mediapackage.types.__list_of_channel._redact_sensitive(
             value["channels"]
         )
     return out

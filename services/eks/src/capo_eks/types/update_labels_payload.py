@@ -17,18 +17,18 @@ class UpdateLabelsPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLabelsPayload) -> dict:
+def _serialize_json(value: UpdateLabelsPayload) -> dict:
     out: dict = {}
     if "add_or_update_labels" in value:
         import capo_eks.types.labels_map
 
-        out["addOrUpdateLabels"] = capo_eks.types.labels_map.serialize_json(
+        out["addOrUpdateLabels"] = capo_eks.types.labels_map._serialize_json(
             value["add_or_update_labels"]
         )
     if "remove_labels" in value:
         import capo_eks.types.labels_key_list
 
-        out["removeLabels"] = capo_eks.types.labels_key_list.serialize_json(
+        out["removeLabels"] = capo_eks.types.labels_key_list._serialize_json(
             value["remove_labels"]
         )
     return out

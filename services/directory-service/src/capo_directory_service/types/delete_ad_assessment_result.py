@@ -16,7 +16,7 @@ class DeleteADAssessmentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteADAssessmentResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteADAssessmentResult:
     out: DeleteADAssessmentResult = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentId") is not None:
         out["assessment_id"] = data["AssessmentId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteADAssessmentResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteADAssessmentResult:
+def _deserialize_cbor(data: dict) -> DeleteADAssessmentResult:
     out: DeleteADAssessmentResult = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentId") is not None:
         out["assessment_id"] = data["AssessmentId"]

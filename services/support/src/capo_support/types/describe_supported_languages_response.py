@@ -16,13 +16,13 @@ class DescribeSupportedLanguagesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSupportedLanguagesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSupportedLanguagesResponse:
     out: DescribeSupportedLanguagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("supportedLanguages") is not None:
         import capo_support.types.supported_languages_list
 
         out["supported_languages"] = (
-            capo_support.types.supported_languages_list.deserialize_aws_json_1_1(
+            capo_support.types.supported_languages_list._deserialize_aws_json_1_1(
                 data["supportedLanguages"]
             )
         )

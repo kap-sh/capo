@@ -22,21 +22,21 @@ class DescribeAffectedEntitiesForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeAffectedEntitiesForOrganizationResponse:
     out: DescribeAffectedEntitiesForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:
         import capo_health.types.entity_list
 
-        out["entities"] = capo_health.types.entity_list.deserialize_aws_json_1_1(
+        out["entities"] = capo_health.types.entity_list._deserialize_aws_json_1_1(
             data["entities"]
         )
     if data.get("failedSet") is not None:
         import capo_health.types.describe_affected_entities_for_organization_failed_set
 
         out["failed_set"] = (
-            capo_health.types.describe_affected_entities_for_organization_failed_set.deserialize_aws_json_1_1(
+            capo_health.types.describe_affected_entities_for_organization_failed_set._deserialize_aws_json_1_1(
                 data["failedSet"]
             )
         )
@@ -46,19 +46,19 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAffectedEntitiesForOrganizationResponse:
+def _deserialize_cbor(data: dict) -> DescribeAffectedEntitiesForOrganizationResponse:
     out: DescribeAffectedEntitiesForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:
         import capo_health.types.entity_list
 
-        out["entities"] = capo_health.types.entity_list.deserialize_cbor(
+        out["entities"] = capo_health.types.entity_list._deserialize_cbor(
             data["entities"]
         )
     if data.get("failedSet") is not None:
         import capo_health.types.describe_affected_entities_for_organization_failed_set
 
         out["failed_set"] = (
-            capo_health.types.describe_affected_entities_for_organization_failed_set.deserialize_cbor(
+            capo_health.types.describe_affected_entities_for_organization_failed_set._deserialize_cbor(
                 data["failedSet"]
             )
         )

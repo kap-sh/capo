@@ -27,7 +27,7 @@ class FixtureSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FixtureSummary:
+def _deserialize_json(data: dict) -> FixtureSummary:
     out: FixtureSummary = {}  # type: ignore[typeddict-item]
     if data.get("fixtureId") is not None:
         out["fixture_id"] = data["fixtureId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> FixtureSummary:
         import capo_elementalinference.types.competitor_list
 
         out["competitors"] = (
-            capo_elementalinference.types.competitor_list.deserialize_json(
+            capo_elementalinference.types.competitor_list._deserialize_json(
                 data["competitors"]
             )
         )

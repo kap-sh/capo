@@ -19,18 +19,18 @@ class ColorCorrection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorCorrection) -> dict:
+def _serialize_json(value: ColorCorrection) -> dict:
     out: dict = {}
     if "input_color_space" in value:
         import capo_medialive.types.color_space
 
-        out["inputColorSpace"] = capo_medialive.types.color_space.serialize_json(
+        out["inputColorSpace"] = capo_medialive.types.color_space._serialize_json(
             value["input_color_space"]
         )
     if "output_color_space" in value:
         import capo_medialive.types.color_space
 
-        out["outputColorSpace"] = capo_medialive.types.color_space.serialize_json(
+        out["outputColorSpace"] = capo_medialive.types.color_space._serialize_json(
             value["output_color_space"]
         )
     if "uri" in value:
@@ -38,18 +38,18 @@ def serialize_json(value: ColorCorrection) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ColorCorrection:
+def _deserialize_json(data: dict) -> ColorCorrection:
     out: ColorCorrection = {}  # type: ignore[typeddict-item]
     if data.get("inputColorSpace") is not None:
         import capo_medialive.types.color_space
 
-        out["input_color_space"] = capo_medialive.types.color_space.deserialize_json(
+        out["input_color_space"] = capo_medialive.types.color_space._deserialize_json(
             data["inputColorSpace"]
         )
     if data.get("outputColorSpace") is not None:
         import capo_medialive.types.color_space
 
-        out["output_color_space"] = capo_medialive.types.color_space.deserialize_json(
+        out["output_color_space"] = capo_medialive.types.color_space._deserialize_json(
             data["outputColorSpace"]
         )
     if data.get("uri") is not None:

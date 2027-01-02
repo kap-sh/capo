@@ -19,7 +19,7 @@ class DataAutomationLibrarySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataAutomationLibrarySummary:
+def _deserialize_json(data: dict) -> DataAutomationLibrarySummary:
     out: DataAutomationLibrarySummary = {}  # type: ignore[typeddict-item]
     if data.get("libraryArn") is not None:
         out["library_arn"] = data["libraryArn"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> DataAutomationLibrarySummary:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["creation_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DataAutomationLibrarySummary:
     return out
 
 
-def redact_sensitive(value: DataAutomationLibrarySummary) -> dict[str, Any]:
+def _redact_sensitive(value: DataAutomationLibrarySummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "library_name" in value:
         out["library_name"] = "*** Sensitive Data Redacted ***"

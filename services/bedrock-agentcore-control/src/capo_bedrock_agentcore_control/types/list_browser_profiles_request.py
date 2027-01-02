@@ -24,7 +24,7 @@ class ListBrowserProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBrowserProfilesRequest) -> dict:
+def _serialize_json(value: ListBrowserProfilesRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]

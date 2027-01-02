@@ -17,6 +17,6 @@ class DeleteConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConnectionRequest) -> dict:
+def _serialize_json(value: DeleteConnectionRequest) -> dict:
     out: dict = {}
     return out

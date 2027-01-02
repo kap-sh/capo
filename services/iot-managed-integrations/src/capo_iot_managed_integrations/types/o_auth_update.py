@@ -18,7 +18,7 @@ class OAuthUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthUpdate) -> dict:
+def _serialize_json(value: OAuthUpdate) -> dict:
     out: dict = {}
     if "o_auth_complete_redirect_url" in value:
         out["oAuthCompleteRedirectUrl"] = value["o_auth_complete_redirect_url"]
@@ -26,7 +26,7 @@ def serialize_json(value: OAuthUpdate) -> dict:
         import capo_iot_managed_integrations.types.proactive_refresh_token_renewal
 
         out["proactiveRefreshTokenRenewal"] = (
-            capo_iot_managed_integrations.types.proactive_refresh_token_renewal.serialize_json(
+            capo_iot_managed_integrations.types.proactive_refresh_token_renewal._serialize_json(
                 value["proactive_refresh_token_renewal"]
             )
         )

@@ -36,7 +36,7 @@ class GetTranscriptRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTranscriptRequest) -> dict:
+def _serialize_json(value: GetTranscriptRequest) -> dict:
     out: dict = {}
     if "contact_id" in value:
         out["ContactId"] = value["contact_id"]
@@ -48,21 +48,21 @@ def serialize_json(value: GetTranscriptRequest) -> dict:
         import capo_connectparticipant.types.scan_direction
 
         out["ScanDirection"] = (
-            capo_connectparticipant.types.scan_direction.serialize_json(
+            capo_connectparticipant.types.scan_direction._serialize_json(
                 value["scan_direction"]
             )
         )
     if "sort_order" in value:
         import capo_connectparticipant.types.sort_key
 
-        out["SortOrder"] = capo_connectparticipant.types.sort_key.serialize_json(
+        out["SortOrder"] = capo_connectparticipant.types.sort_key._serialize_json(
             value["sort_order"]
         )
     if "start_position" in value:
         import capo_connectparticipant.types.start_position
 
         out["StartPosition"] = (
-            capo_connectparticipant.types.start_position.serialize_json(
+            capo_connectparticipant.types.start_position._serialize_json(
                 value["start_position"]
             )
         )

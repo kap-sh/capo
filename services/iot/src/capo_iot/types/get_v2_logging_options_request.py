@@ -14,6 +14,6 @@ class GetV2LoggingOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetV2LoggingOptionsRequest) -> dict:
+def _serialize_json(value: GetV2LoggingOptionsRequest) -> dict:
     out: dict = {}
     return out

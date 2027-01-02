@@ -26,7 +26,7 @@ class S3LogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3LogConfiguration) -> dict:
+def _serialize_json(value: S3LogConfiguration) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     if "key_prefix" in value:
@@ -35,18 +35,18 @@ def serialize_json(value: S3LogConfiguration) -> dict:
         out["bucketOwner"] = value["bucket_owner"]
     import capo_workspaces_web.types.log_file_format
 
-    out["logFileFormat"] = capo_workspaces_web.types.log_file_format.serialize_json(
+    out["logFileFormat"] = capo_workspaces_web.types.log_file_format._serialize_json(
         value["log_file_format"]
     )
     import capo_workspaces_web.types.folder_structure
 
-    out["folderStructure"] = capo_workspaces_web.types.folder_structure.serialize_json(
+    out["folderStructure"] = capo_workspaces_web.types.folder_structure._serialize_json(
         value["folder_structure"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> S3LogConfiguration:
+def _deserialize_json(data: dict) -> S3LogConfiguration:
     out: S3LogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> S3LogConfiguration:
         import capo_workspaces_web.types.log_file_format
 
         out["log_file_format"] = (
-            capo_workspaces_web.types.log_file_format.deserialize_json(
+            capo_workspaces_web.types.log_file_format._deserialize_json(
                 data["logFileFormat"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> S3LogConfiguration:
         import capo_workspaces_web.types.folder_structure
 
         out["folder_structure"] = (
-            capo_workspaces_web.types.folder_structure.deserialize_json(
+            capo_workspaces_web.types.folder_structure._deserialize_json(
                 data["folderStructure"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> S3LogConfiguration:
     return out
 
 
-def redact_sensitive(value: S3LogConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: S3LogConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bucket" in value:
         out["bucket"] = "*** Sensitive Data Redacted ***"

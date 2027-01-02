@@ -158,7 +158,7 @@ class BackupSearchClient:
         self.search_job = SearchJob(self)
         self.search_result_export_job = SearchResultExportJob(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[BackupSearchClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -230,7 +230,7 @@ class BackupSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSearchJobBackups")
         )
         input_: capo_backupsearch.types.list_search_job_backups_input.ListSearchJobBackupsInput = {
@@ -316,13 +316,11 @@ class BackupSearchClient:
         ) -> dict[str, Any]:
             import capo_backupsearch.types.list_search_job_results_output
 
-            return (
-                capo_backupsearch.types.list_search_job_results_output.redact_sensitive(
-                    output
-                )
+            return capo_backupsearch.types.list_search_job_results_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSearchJobResults", redact_output=_redact_output),
         )
@@ -400,7 +398,7 @@ class BackupSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_backupsearch.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -451,7 +449,7 @@ class BackupSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_backupsearch.types.tag_resource_request.TagResourceRequest = {
@@ -503,7 +501,7 @@ class BackupSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_backupsearch.types.untag_resource_request.UntagResourceRequest = {
@@ -569,7 +567,7 @@ class BackupSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSearchJob")
         )
         input_: capo_backupsearch.types.start_search_job_input.StartSearchJobInput = {
@@ -628,7 +626,7 @@ class BackupSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSearchJob")
         )
         input_: capo_backupsearch.types.get_search_job_input.GetSearchJobInput = {
@@ -678,7 +676,7 @@ class BackupSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopSearchJob")
         )
         input_: capo_backupsearch.types.stop_search_job_input.StopSearchJobInput = {
@@ -732,7 +730,7 @@ class BackupSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSearchJobs")
         )
         input_: capo_backupsearch.types.list_search_jobs_input.ListSearchJobsInput = {}
@@ -821,7 +819,7 @@ class BackupSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSearchResultExportJob")
         )
         input_: capo_backupsearch.types.start_search_result_export_job_input.StartSearchResultExportJobInput = {
@@ -877,7 +875,7 @@ class BackupSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSearchResultExportJob")
         )
         input_: capo_backupsearch.types.get_search_result_export_job_input.GetSearchResultExportJobInput = {
@@ -937,7 +935,7 @@ class BackupSearchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSearchResultExportJobs")
         )
         input_: capo_backupsearch.types.list_search_result_export_jobs_input.ListSearchResultExportJobsInput = {}

@@ -33,7 +33,7 @@ class ProtocolsListData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProtocolsListData) -> dict:
+def _serialize_aws_json_1_1(value: ProtocolsListData) -> dict:
     out: dict = {}
     if "list_id" in value:
         out["ListId"] = value["list_id"]
@@ -43,32 +43,32 @@ def serialize_aws_json_1_1(value: ProtocolsListData) -> dict:
     if "create_time" in value:
         import capo_fms.types.time_stamp
 
-        out["CreateTime"] = capo_fms.types.time_stamp.serialize_aws_json_1_1(
+        out["CreateTime"] = capo_fms.types.time_stamp._serialize_aws_json_1_1(
             value["create_time"]
         )
     if "last_update_time" in value:
         import capo_fms.types.time_stamp
 
-        out["LastUpdateTime"] = capo_fms.types.time_stamp.serialize_aws_json_1_1(
+        out["LastUpdateTime"] = capo_fms.types.time_stamp._serialize_aws_json_1_1(
             value["last_update_time"]
         )
     import capo_fms.types.protocols_list
 
-    out["ProtocolsList"] = capo_fms.types.protocols_list.serialize_aws_json_1_1(
+    out["ProtocolsList"] = capo_fms.types.protocols_list._serialize_aws_json_1_1(
         value["protocols_list"]
     )
     if "previous_protocols_list" in value:
         import capo_fms.types.previous_protocols_list
 
         out["PreviousProtocolsList"] = (
-            capo_fms.types.previous_protocols_list.serialize_aws_json_1_1(
+            capo_fms.types.previous_protocols_list._serialize_aws_json_1_1(
                 value["previous_protocols_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProtocolsListData:
+def _deserialize_aws_json_1_1(data: dict) -> ProtocolsListData:
     out: ProtocolsListData = {}  # type: ignore[typeddict-item]
     if data.get("ListId") is not None:
         out["list_id"] = data["ListId"]
@@ -81,19 +81,19 @@ def deserialize_aws_json_1_1(data: dict) -> ProtocolsListData:
     if data.get("CreateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["create_time"] = capo_fms.types.time_stamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_fms.types.time_stamp._deserialize_aws_json_1_1(
             data["CreateTime"]
         )
     if data.get("LastUpdateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["last_update_time"] = capo_fms.types.time_stamp.deserialize_aws_json_1_1(
+        out["last_update_time"] = capo_fms.types.time_stamp._deserialize_aws_json_1_1(
             data["LastUpdateTime"]
         )
     if data.get("ProtocolsList") is not None:
         import capo_fms.types.protocols_list
 
-        out["protocols_list"] = capo_fms.types.protocols_list.deserialize_aws_json_1_1(
+        out["protocols_list"] = capo_fms.types.protocols_list._deserialize_aws_json_1_1(
             data["ProtocolsList"]
         )
     else:
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProtocolsListData:
         import capo_fms.types.previous_protocols_list
 
         out["previous_protocols_list"] = (
-            capo_fms.types.previous_protocols_list.deserialize_aws_json_1_1(
+            capo_fms.types.previous_protocols_list._deserialize_aws_json_1_1(
                 data["PreviousProtocolsList"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProtocolsListData:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProtocolsListData) -> dict:
+def _serialize_cbor(value: ProtocolsListData) -> dict:
     out: dict = {}
     if "list_id" in value:
         out["ListId"] = value["list_id"]
@@ -120,32 +120,32 @@ def serialize_cbor(value: ProtocolsListData) -> dict:
     if "create_time" in value:
         import capo_fms.types.time_stamp
 
-        out["CreateTime"] = capo_fms.types.time_stamp.serialize_cbor(
+        out["CreateTime"] = capo_fms.types.time_stamp._serialize_cbor(
             value["create_time"]
         )
     if "last_update_time" in value:
         import capo_fms.types.time_stamp
 
-        out["LastUpdateTime"] = capo_fms.types.time_stamp.serialize_cbor(
+        out["LastUpdateTime"] = capo_fms.types.time_stamp._serialize_cbor(
             value["last_update_time"]
         )
     import capo_fms.types.protocols_list
 
-    out["ProtocolsList"] = capo_fms.types.protocols_list.serialize_cbor(
+    out["ProtocolsList"] = capo_fms.types.protocols_list._serialize_cbor(
         value["protocols_list"]
     )
     if "previous_protocols_list" in value:
         import capo_fms.types.previous_protocols_list
 
         out["PreviousProtocolsList"] = (
-            capo_fms.types.previous_protocols_list.serialize_cbor(
+            capo_fms.types.previous_protocols_list._serialize_cbor(
                 value["previous_protocols_list"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ProtocolsListData:
+def _deserialize_cbor(data: dict) -> ProtocolsListData:
     out: ProtocolsListData = {}  # type: ignore[typeddict-item]
     if data.get("ListId") is not None:
         out["list_id"] = data["ListId"]
@@ -158,19 +158,19 @@ def deserialize_cbor(data: dict) -> ProtocolsListData:
     if data.get("CreateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["create_time"] = capo_fms.types.time_stamp.deserialize_cbor(
+        out["create_time"] = capo_fms.types.time_stamp._deserialize_cbor(
             data["CreateTime"]
         )
     if data.get("LastUpdateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["last_update_time"] = capo_fms.types.time_stamp.deserialize_cbor(
+        out["last_update_time"] = capo_fms.types.time_stamp._deserialize_cbor(
             data["LastUpdateTime"]
         )
     if data.get("ProtocolsList") is not None:
         import capo_fms.types.protocols_list
 
-        out["protocols_list"] = capo_fms.types.protocols_list.deserialize_cbor(
+        out["protocols_list"] = capo_fms.types.protocols_list._deserialize_cbor(
             data["ProtocolsList"]
         )
     else:
@@ -179,7 +179,7 @@ def deserialize_cbor(data: dict) -> ProtocolsListData:
         import capo_fms.types.previous_protocols_list
 
         out["previous_protocols_list"] = (
-            capo_fms.types.previous_protocols_list.deserialize_cbor(
+            capo_fms.types.previous_protocols_list._deserialize_cbor(
                 data["PreviousProtocolsList"]
             )
         )

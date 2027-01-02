@@ -13,26 +13,26 @@ PolicyTypeDescriptions: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PolicyTypeDescriptions:
+def _deserialize_query(el: Element) -> PolicyTypeDescriptions:
     import capo_elastic_load_balancing.types.policy_type_description
 
     out: PolicyTypeDescriptions = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing.types.policy_type_description.deserialize_query(
+            capo_elastic_load_balancing.types.policy_type_description._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> PolicyTypeDescriptions:
+def _deserialize_query_flat(parent: Element, tag: str) -> PolicyTypeDescriptions:
     import capo_elastic_load_balancing.types.policy_type_description
 
     out: PolicyTypeDescriptions = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing.types.policy_type_description.deserialize_query(
+            capo_elastic_load_balancing.types.policy_type_description._deserialize_query(
                 child
             )
         )

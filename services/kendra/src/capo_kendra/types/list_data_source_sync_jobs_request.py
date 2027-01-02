@@ -33,7 +33,7 @@ class ListDataSourceSyncJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataSourceSyncJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDataSourceSyncJobsRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["IndexId"] = value["index_id"]
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: ListDataSourceSyncJobsRequest) -> dict:
     if "start_time_filter" in value:
         import capo_kendra.types.time_range
 
-        out["StartTimeFilter"] = capo_kendra.types.time_range.serialize_aws_json_1_1(
+        out["StartTimeFilter"] = capo_kendra.types.time_range._serialize_aws_json_1_1(
             value["start_time_filter"]
         )
     if "status_filter" in value:
         import capo_kendra.types.data_source_sync_job_status
 
         out["StatusFilter"] = (
-            capo_kendra.types.data_source_sync_job_status.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_sync_job_status._serialize_aws_json_1_1(
                 value["status_filter"]
             )
         )

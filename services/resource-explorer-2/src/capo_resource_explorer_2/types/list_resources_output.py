@@ -18,13 +18,13 @@ class ListResourcesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourcesOutput:
+def _deserialize_json(data: dict) -> ListResourcesOutput:
     out: ListResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Resources") is not None:
         import capo_resource_explorer_2.types.resource_list
 
         out["resources"] = (
-            capo_resource_explorer_2.types.resource_list.deserialize_json(
+            capo_resource_explorer_2.types.resource_list._deserialize_json(
                 data["Resources"]
             )
         )

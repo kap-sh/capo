@@ -19,31 +19,31 @@ class SuppressionConditionThreshold(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuppressionConditionThreshold) -> dict:
+def _serialize_json(value: SuppressionConditionThreshold) -> dict:
     out: dict = {}
     import capo_sesv2.types.feature_status
 
-    out["ConditionThresholdEnabled"] = capo_sesv2.types.feature_status.serialize_json(
+    out["ConditionThresholdEnabled"] = capo_sesv2.types.feature_status._serialize_json(
         value["condition_threshold_enabled"]
     )
     if "overall_confidence_threshold" in value:
         import capo_sesv2.types.suppression_confidence_threshold
 
         out["OverallConfidenceThreshold"] = (
-            capo_sesv2.types.suppression_confidence_threshold.serialize_json(
+            capo_sesv2.types.suppression_confidence_threshold._serialize_json(
                 value["overall_confidence_threshold"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SuppressionConditionThreshold:
+def _deserialize_json(data: dict) -> SuppressionConditionThreshold:
     out: SuppressionConditionThreshold = {}  # type: ignore[typeddict-item]
     if data.get("ConditionThresholdEnabled") is not None:
         import capo_sesv2.types.feature_status
 
         out["condition_threshold_enabled"] = (
-            capo_sesv2.types.feature_status.deserialize_json(
+            capo_sesv2.types.feature_status._deserialize_json(
                 data["ConditionThresholdEnabled"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> SuppressionConditionThreshold:
         import capo_sesv2.types.suppression_confidence_threshold
 
         out["overall_confidence_threshold"] = (
-            capo_sesv2.types.suppression_confidence_threshold.deserialize_json(
+            capo_sesv2.types.suppression_confidence_threshold._deserialize_json(
                 data["OverallConfidenceThreshold"]
             )
         )

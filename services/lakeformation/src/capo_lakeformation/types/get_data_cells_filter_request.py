@@ -21,7 +21,7 @@ class GetDataCellsFilterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataCellsFilterRequest) -> dict:
+def _serialize_json(value: GetDataCellsFilterRequest) -> dict:
     out: dict = {}
     out["TableCatalogId"] = value["table_catalog_id"]
     out["DatabaseName"] = value["database_name"]

@@ -16,7 +16,7 @@ class AwsRedshiftClusterIamRole(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterIamRole) -> dict:
+def _serialize_json(value: AwsRedshiftClusterIamRole) -> dict:
     out: dict = {}
     if "apply_status" in value:
         out["ApplyStatus"] = value["apply_status"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsRedshiftClusterIamRole) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterIamRole:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterIamRole:
     out: AwsRedshiftClusterIamRole = {}  # type: ignore[typeddict-item]
     if data.get("ApplyStatus") is not None:
         out["apply_status"] = data["ApplyStatus"]

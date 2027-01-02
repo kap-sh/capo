@@ -21,13 +21,13 @@ class BatchUpdateRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateRuleResponse:
+def _deserialize_json(data: dict) -> BatchUpdateRuleResponse:
     out: BatchUpdateRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("successful") is not None:
         import capo_vpc_lattice.types.rule_update_success_list
 
         out["successful"] = (
-            capo_vpc_lattice.types.rule_update_success_list.deserialize_json(
+            capo_vpc_lattice.types.rule_update_success_list._deserialize_json(
                 data["successful"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchUpdateRuleResponse:
         import capo_vpc_lattice.types.rule_update_failure_list
 
         out["unsuccessful"] = (
-            capo_vpc_lattice.types.rule_update_failure_list.deserialize_json(
+            capo_vpc_lattice.types.rule_update_failure_list._deserialize_json(
                 data["unsuccessful"]
             )
         )

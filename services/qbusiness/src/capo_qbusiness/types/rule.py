@@ -28,13 +28,13 @@ class Rule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rule) -> dict:
+def _serialize_json(value: Rule) -> dict:
     out: dict = {}
     if "included_users_and_groups" in value:
         import capo_qbusiness.types.users_and_groups
 
         out["includedUsersAndGroups"] = (
-            capo_qbusiness.types.users_and_groups.serialize_json(
+            capo_qbusiness.types.users_and_groups._serialize_json(
                 value["included_users_and_groups"]
             )
         )
@@ -42,31 +42,31 @@ def serialize_json(value: Rule) -> dict:
         import capo_qbusiness.types.users_and_groups
 
         out["excludedUsersAndGroups"] = (
-            capo_qbusiness.types.users_and_groups.serialize_json(
+            capo_qbusiness.types.users_and_groups._serialize_json(
                 value["excluded_users_and_groups"]
             )
         )
     import capo_qbusiness.types.rule_type
 
-    out["ruleType"] = capo_qbusiness.types.rule_type.serialize_json(value["rule_type"])
+    out["ruleType"] = capo_qbusiness.types.rule_type._serialize_json(value["rule_type"])
     if "rule_configuration" in value:
         import capo_qbusiness.types.rule_configuration
 
         out["ruleConfiguration"] = (
-            capo_qbusiness.types.rule_configuration.serialize_json(
+            capo_qbusiness.types.rule_configuration._serialize_json(
                 value["rule_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Rule:
+def _deserialize_json(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("includedUsersAndGroups") is not None:
         import capo_qbusiness.types.users_and_groups
 
         out["included_users_and_groups"] = (
-            capo_qbusiness.types.users_and_groups.deserialize_json(
+            capo_qbusiness.types.users_and_groups._deserialize_json(
                 data["includedUsersAndGroups"]
             )
         )
@@ -74,14 +74,14 @@ def deserialize_json(data: dict) -> Rule:
         import capo_qbusiness.types.users_and_groups
 
         out["excluded_users_and_groups"] = (
-            capo_qbusiness.types.users_and_groups.deserialize_json(
+            capo_qbusiness.types.users_and_groups._deserialize_json(
                 data["excludedUsersAndGroups"]
             )
         )
     if data.get("ruleType") is not None:
         import capo_qbusiness.types.rule_type
 
-        out["rule_type"] = capo_qbusiness.types.rule_type.deserialize_json(
+        out["rule_type"] = capo_qbusiness.types.rule_type._deserialize_json(
             data["ruleType"]
         )
     else:
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> Rule:
         import capo_qbusiness.types.rule_configuration
 
         out["rule_configuration"] = (
-            capo_qbusiness.types.rule_configuration.deserialize_json(
+            capo_qbusiness.types.rule_configuration._deserialize_json(
                 data["ruleConfiguration"]
             )
         )

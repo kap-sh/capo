@@ -17,7 +17,7 @@ class DeleteAccessRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAccessRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAccessRequest) -> dict:
     out: dict = {}
     out["ServerId"] = value["server_id"]
     out["ExternalId"] = value["external_id"]

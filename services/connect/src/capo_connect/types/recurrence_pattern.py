@@ -28,41 +28,43 @@ class RecurrencePattern(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecurrencePattern) -> dict:
+def _serialize_json(value: RecurrencePattern) -> dict:
     out: dict = {}
     import capo_connect.types.recurrence_frequency
 
-    out["Frequency"] = capo_connect.types.recurrence_frequency.serialize_json(
+    out["Frequency"] = capo_connect.types.recurrence_frequency._serialize_json(
         value["frequency"]
     )
     out["Interval"] = value["interval"]
     if "by_month" in value:
         import capo_connect.types.month_list
 
-        out["ByMonth"] = capo_connect.types.month_list.serialize_json(value["by_month"])
+        out["ByMonth"] = capo_connect.types.month_list._serialize_json(
+            value["by_month"]
+        )
     if "by_month_day" in value:
         import capo_connect.types.month_day_list
 
-        out["ByMonthDay"] = capo_connect.types.month_day_list.serialize_json(
+        out["ByMonthDay"] = capo_connect.types.month_day_list._serialize_json(
             value["by_month_day"]
         )
     if "by_weekday_occurrence" in value:
         import capo_connect.types.weekday_occurrence_list
 
         out["ByWeekdayOccurrence"] = (
-            capo_connect.types.weekday_occurrence_list.serialize_json(
+            capo_connect.types.weekday_occurrence_list._serialize_json(
                 value["by_weekday_occurrence"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecurrencePattern:
+def _deserialize_json(data: dict) -> RecurrencePattern:
     out: RecurrencePattern = {}  # type: ignore[typeddict-item]
     if data.get("Frequency") is not None:
         import capo_connect.types.recurrence_frequency
 
-        out["frequency"] = capo_connect.types.recurrence_frequency.deserialize_json(
+        out["frequency"] = capo_connect.types.recurrence_frequency._deserialize_json(
             data["Frequency"]
         )
     else:
@@ -78,20 +80,20 @@ def deserialize_json(data: dict) -> RecurrencePattern:
     if data.get("ByMonth") is not None:
         import capo_connect.types.month_list
 
-        out["by_month"] = capo_connect.types.month_list.deserialize_json(
+        out["by_month"] = capo_connect.types.month_list._deserialize_json(
             data["ByMonth"]
         )
     if data.get("ByMonthDay") is not None:
         import capo_connect.types.month_day_list
 
-        out["by_month_day"] = capo_connect.types.month_day_list.deserialize_json(
+        out["by_month_day"] = capo_connect.types.month_day_list._deserialize_json(
             data["ByMonthDay"]
         )
     if data.get("ByWeekdayOccurrence") is not None:
         import capo_connect.types.weekday_occurrence_list
 
         out["by_weekday_occurrence"] = (
-            capo_connect.types.weekday_occurrence_list.deserialize_json(
+            capo_connect.types.weekday_occurrence_list._deserialize_json(
                 data["ByWeekdayOccurrence"]
             )
         )

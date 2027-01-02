@@ -21,7 +21,7 @@ class ProjectPeriodicScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProjectPeriodicScanConfiguration:
+def _deserialize_json(data: dict) -> ProjectPeriodicScanConfiguration:
     out: ProjectPeriodicScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("frequencyExpression") is not None:
         out["frequency_expression"] = data["frequencyExpression"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ProjectPeriodicScanConfiguration:
         import capo_inspector2.types.rule_set_categories
 
         out["rule_set_categories"] = (
-            capo_inspector2.types.rule_set_categories.deserialize_json(
+            capo_inspector2.types.rule_set_categories._deserialize_json(
                 data["ruleSetCategories"]
             )
         )

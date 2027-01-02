@@ -40,7 +40,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "TooManyApplicationsException":
-            raise capo_elastic_beanstalk.errors.too_many_applications_exception.TooManyApplicationsException.from_query(
+            raise capo_elastic_beanstalk.errors.too_many_applications_exception.TooManyApplicationsException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.application_description_message.ApplicationDescriptionMessage:
     root = fromstring(response.read())
     result = root.find("CreateApplicationResult")
-    out: capo_elastic_beanstalk.types.application_description_message.ApplicationDescriptionMessage = capo_elastic_beanstalk.types.application_description_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.application_description_message.ApplicationDescriptionMessage = capo_elastic_beanstalk.types.application_description_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.application_description_message.ApplicationDescriptionMessage:
     root = fromstring(await response.aread())
     result = root.find("CreateApplicationResult")
-    out: capo_elastic_beanstalk.types.application_description_message.ApplicationDescriptionMessage = capo_elastic_beanstalk.types.application_description_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.application_description_message.ApplicationDescriptionMessage = capo_elastic_beanstalk.types.application_description_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateApplication"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.create_application_message.serialize_query(
+    capo_elastic_beanstalk.types.create_application_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -26,7 +26,7 @@ class ExecutionStartedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExecutionStartedEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ExecutionStartedEventDetails:
     out: ExecutionStartedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:
         out["input"] = data["input"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionStartedEventDetails:
         import capo_sfn.types.history_event_execution_data_details
 
         out["input_details"] = (
-            capo_sfn.types.history_event_execution_data_details.deserialize_aws_json_1_0(
+            capo_sfn.types.history_event_execution_data_details._deserialize_aws_json_1_0(
                 data["inputDetails"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionStartedEventDetails:
     return out
 
 
-def redact_sensitive(value: ExecutionStartedEventDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ExecutionStartedEventDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"

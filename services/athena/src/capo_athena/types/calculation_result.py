@@ -23,7 +23,7 @@ class CalculationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CalculationResult:
+def _deserialize_json(data: dict) -> CalculationResult:
     out: CalculationResult = {}  # type: ignore[typeddict-item]
     if data.get("StdOutS3Uri") is not None:
         out["std_out_s3_uri"] = data["StdOutS3Uri"]

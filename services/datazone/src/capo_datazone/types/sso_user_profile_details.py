@@ -20,7 +20,7 @@ class SsoUserProfileDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SsoUserProfileDetails:
+def _deserialize_json(data: dict) -> SsoUserProfileDetails:
     out: SsoUserProfileDetails = {}  # type: ignore[typeddict-item]
     if data.get("username") is not None:
         out["username"] = data["username"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> SsoUserProfileDetails:
     return out
 
 
-def redact_sensitive(value: SsoUserProfileDetails) -> dict[str, Any]:
+def _redact_sensitive(value: SsoUserProfileDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

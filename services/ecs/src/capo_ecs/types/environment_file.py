@@ -17,18 +17,18 @@ class EnvironmentFile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnvironmentFile) -> dict:
+def _serialize_aws_json_1_1(value: EnvironmentFile) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     import capo_ecs.types.environment_file_type
 
-    out["type"] = capo_ecs.types.environment_file_type.serialize_aws_json_1_1(
+    out["type"] = capo_ecs.types.environment_file_type._serialize_aws_json_1_1(
         value["type"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EnvironmentFile:
+def _deserialize_aws_json_1_1(data: dict) -> EnvironmentFile:
     out: EnvironmentFile = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> EnvironmentFile:
     if data.get("type") is not None:
         import capo_ecs.types.environment_file_type
 
-        out["type"] = capo_ecs.types.environment_file_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ecs.types.environment_file_type._deserialize_aws_json_1_1(
             data["type"]
         )
     else:

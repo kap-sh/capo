@@ -19,21 +19,21 @@ class DescriptorSourceFromUrl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescriptorSourceFromUrl) -> dict:
+def _serialize_json(value: DescriptorSourceFromUrl) -> dict:
     out: dict = {}
     out["url"] = value["url"]
     if "credential_provider_configurations" in value:
         import capo_agent_registry_control.types.registry_record_credential_provider_configuration_list
 
         out["credentialProviderConfigurations"] = (
-            capo_agent_registry_control.types.registry_record_credential_provider_configuration_list.serialize_json(
+            capo_agent_registry_control.types.registry_record_credential_provider_configuration_list._serialize_json(
                 value["credential_provider_configurations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DescriptorSourceFromUrl:
+def _deserialize_json(data: dict) -> DescriptorSourceFromUrl:
     out: DescriptorSourceFromUrl = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]
@@ -43,20 +43,20 @@ def deserialize_json(data: dict) -> DescriptorSourceFromUrl:
         import capo_agent_registry_control.types.registry_record_credential_provider_configuration_list
 
         out["credential_provider_configurations"] = (
-            capo_agent_registry_control.types.registry_record_credential_provider_configuration_list.deserialize_json(
+            capo_agent_registry_control.types.registry_record_credential_provider_configuration_list._deserialize_json(
                 data["credentialProviderConfigurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescriptorSourceFromUrl) -> dict[str, Any]:
+def _redact_sensitive(value: DescriptorSourceFromUrl) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credential_provider_configurations" in value:
         import capo_agent_registry_control.types.registry_record_credential_provider_configuration_list
 
         out["credential_provider_configurations"] = (
-            capo_agent_registry_control.types.registry_record_credential_provider_configuration_list.redact_sensitive(
+            capo_agent_registry_control.types.registry_record_credential_provider_configuration_list._redact_sensitive(
                 value["credential_provider_configurations"]
             )
         )

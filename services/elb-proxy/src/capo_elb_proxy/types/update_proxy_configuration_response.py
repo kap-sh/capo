@@ -28,13 +28,13 @@ class UpdateProxyConfigurationResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateProxyConfigurationResponse:
+def _deserialize_cbor(data: dict) -> UpdateProxyConfigurationResponse:
     out: UpdateProxyConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurationMetadata") is not None:
         import capo_elb_proxy.types.configuration_metadata
 
         out["configuration_metadata"] = (
-            capo_elb_proxy.types.configuration_metadata.deserialize_cbor(
+            capo_elb_proxy.types.configuration_metadata._deserialize_cbor(
                 data["configurationMetadata"]
             )
         )

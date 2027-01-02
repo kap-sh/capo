@@ -17,11 +17,11 @@ class PutRetentionSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRetentionSettingsRequest) -> dict:
+def _serialize_json(value: PutRetentionSettingsRequest) -> dict:
     out: dict = {}
     import capo_chime.types.retention_settings
 
-    out["RetentionSettings"] = capo_chime.types.retention_settings.serialize_json(
+    out["RetentionSettings"] = capo_chime.types.retention_settings._serialize_json(
         value["retention_settings"]
     )
     return out

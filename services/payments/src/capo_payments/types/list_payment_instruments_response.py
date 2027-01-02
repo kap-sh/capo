@@ -17,13 +17,13 @@ class ListPaymentInstrumentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListPaymentInstrumentsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListPaymentInstrumentsResponse:
     out: ListPaymentInstrumentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentInstrumentSummaries") is not None:
         import capo_payments.types.payment_instrument_summary_list
 
         out["payment_instrument_summaries"] = (
-            capo_payments.types.payment_instrument_summary_list.deserialize_aws_json_1_0(
+            capo_payments.types.payment_instrument_summary_list._deserialize_aws_json_1_0(
                 data["paymentInstrumentSummaries"]
             )
         )

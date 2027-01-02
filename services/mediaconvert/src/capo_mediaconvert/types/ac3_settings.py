@@ -57,7 +57,7 @@ class Ac3Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac3Settings) -> dict:
+def _serialize_json(value: Ac3Settings) -> dict:
     out: dict = {}
     if "bitrate" in value:
         out["bitrate"] = value["bitrate"]
@@ -65,14 +65,14 @@ def serialize_json(value: Ac3Settings) -> dict:
         import capo_mediaconvert.types.ac3_bitstream_mode
 
         out["bitstreamMode"] = (
-            capo_mediaconvert.types.ac3_bitstream_mode.serialize_json(
+            capo_mediaconvert.types.ac3_bitstream_mode._serialize_json(
                 value["bitstream_mode"]
             )
         )
     if "coding_mode" in value:
         import capo_mediaconvert.types.ac3_coding_mode
 
-        out["codingMode"] = capo_mediaconvert.types.ac3_coding_mode.serialize_json(
+        out["codingMode"] = capo_mediaconvert.types.ac3_coding_mode._serialize_json(
             value["coding_mode"]
         )
     if "dialnorm" in value:
@@ -81,7 +81,7 @@ def serialize_json(value: Ac3Settings) -> dict:
         import capo_mediaconvert.types.ac3_dynamic_range_compression_line
 
         out["dynamicRangeCompressionLine"] = (
-            capo_mediaconvert.types.ac3_dynamic_range_compression_line.serialize_json(
+            capo_mediaconvert.types.ac3_dynamic_range_compression_line._serialize_json(
                 value["dynamic_range_compression_line"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: Ac3Settings) -> dict:
         import capo_mediaconvert.types.ac3_dynamic_range_compression_profile
 
         out["dynamicRangeCompressionProfile"] = (
-            capo_mediaconvert.types.ac3_dynamic_range_compression_profile.serialize_json(
+            capo_mediaconvert.types.ac3_dynamic_range_compression_profile._serialize_json(
                 value["dynamic_range_compression_profile"]
             )
         )
@@ -97,21 +97,21 @@ def serialize_json(value: Ac3Settings) -> dict:
         import capo_mediaconvert.types.ac3_dynamic_range_compression_rf
 
         out["dynamicRangeCompressionRf"] = (
-            capo_mediaconvert.types.ac3_dynamic_range_compression_rf.serialize_json(
+            capo_mediaconvert.types.ac3_dynamic_range_compression_rf._serialize_json(
                 value["dynamic_range_compression_rf"]
             )
         )
     if "lfe_filter" in value:
         import capo_mediaconvert.types.ac3_lfe_filter
 
-        out["lfeFilter"] = capo_mediaconvert.types.ac3_lfe_filter.serialize_json(
+        out["lfeFilter"] = capo_mediaconvert.types.ac3_lfe_filter._serialize_json(
             value["lfe_filter"]
         )
     if "metadata_control" in value:
         import capo_mediaconvert.types.ac3_metadata_control
 
         out["metadataControl"] = (
-            capo_mediaconvert.types.ac3_metadata_control.serialize_json(
+            capo_mediaconvert.types.ac3_metadata_control._serialize_json(
                 value["metadata_control"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_json(value: Ac3Settings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Ac3Settings:
+def _deserialize_json(data: dict) -> Ac3Settings:
     out: Ac3Settings = {}  # type: ignore[typeddict-item]
     if data.get("bitrate") is not None:
         out["bitrate"] = data["bitrate"]
@@ -128,14 +128,14 @@ def deserialize_json(data: dict) -> Ac3Settings:
         import capo_mediaconvert.types.ac3_bitstream_mode
 
         out["bitstream_mode"] = (
-            capo_mediaconvert.types.ac3_bitstream_mode.deserialize_json(
+            capo_mediaconvert.types.ac3_bitstream_mode._deserialize_json(
                 data["bitstreamMode"]
             )
         )
     if data.get("codingMode") is not None:
         import capo_mediaconvert.types.ac3_coding_mode
 
-        out["coding_mode"] = capo_mediaconvert.types.ac3_coding_mode.deserialize_json(
+        out["coding_mode"] = capo_mediaconvert.types.ac3_coding_mode._deserialize_json(
             data["codingMode"]
         )
     if data.get("dialnorm") is not None:
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> Ac3Settings:
         import capo_mediaconvert.types.ac3_dynamic_range_compression_line
 
         out["dynamic_range_compression_line"] = (
-            capo_mediaconvert.types.ac3_dynamic_range_compression_line.deserialize_json(
+            capo_mediaconvert.types.ac3_dynamic_range_compression_line._deserialize_json(
                 data["dynamicRangeCompressionLine"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> Ac3Settings:
         import capo_mediaconvert.types.ac3_dynamic_range_compression_profile
 
         out["dynamic_range_compression_profile"] = (
-            capo_mediaconvert.types.ac3_dynamic_range_compression_profile.deserialize_json(
+            capo_mediaconvert.types.ac3_dynamic_range_compression_profile._deserialize_json(
                 data["dynamicRangeCompressionProfile"]
             )
         )
@@ -160,21 +160,21 @@ def deserialize_json(data: dict) -> Ac3Settings:
         import capo_mediaconvert.types.ac3_dynamic_range_compression_rf
 
         out["dynamic_range_compression_rf"] = (
-            capo_mediaconvert.types.ac3_dynamic_range_compression_rf.deserialize_json(
+            capo_mediaconvert.types.ac3_dynamic_range_compression_rf._deserialize_json(
                 data["dynamicRangeCompressionRf"]
             )
         )
     if data.get("lfeFilter") is not None:
         import capo_mediaconvert.types.ac3_lfe_filter
 
-        out["lfe_filter"] = capo_mediaconvert.types.ac3_lfe_filter.deserialize_json(
+        out["lfe_filter"] = capo_mediaconvert.types.ac3_lfe_filter._deserialize_json(
             data["lfeFilter"]
         )
     if data.get("metadataControl") is not None:
         import capo_mediaconvert.types.ac3_metadata_control
 
         out["metadata_control"] = (
-            capo_mediaconvert.types.ac3_metadata_control.deserialize_json(
+            capo_mediaconvert.types.ac3_metadata_control._deserialize_json(
                 data["metadataControl"]
             )
         )

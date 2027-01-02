@@ -23,7 +23,7 @@ class ApplyEnvironmentManagedActionResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ApplyEnvironmentManagedActionResult:
+def _deserialize_query(el: Element) -> ApplyEnvironmentManagedActionResult:
     out: ApplyEnvironmentManagedActionResult = {}  # type: ignore[typeddict-item]
     child_action_id = el.find("ActionId")
     if child_action_id is not None:
@@ -35,8 +35,10 @@ def deserialize_query(el: Element) -> ApplyEnvironmentManagedActionResult:
     if child_action_type is not None:
         import capo_elastic_beanstalk.types.action_type
 
-        out["action_type"] = capo_elastic_beanstalk.types.action_type.deserialize_query(
-            child_action_type
+        out["action_type"] = (
+            capo_elastic_beanstalk.types.action_type._deserialize_query(
+                child_action_type
+            )
         )
     child_status = el.find("Status")
     if child_status is not None:

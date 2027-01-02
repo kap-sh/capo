@@ -79,7 +79,7 @@ class DescribePartnerAppResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePartnerAppResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePartnerAppResponse:
     out: DescribePartnerAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -88,28 +88,28 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePartnerAppResponse:
     if data.get("Type") is not None:
         import capo_sagemaker.types.partner_app_type
 
-        out["type"] = capo_sagemaker.types.partner_app_type.deserialize_aws_json_1_1(
+        out["type"] = capo_sagemaker.types.partner_app_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Status") is not None:
         import capo_sagemaker.types.partner_app_status
 
         out["status"] = (
-            capo_sagemaker.types.partner_app_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePartnerAppResponse:
         import capo_sagemaker.types.partner_app_maintenance_config
 
         out["maintenance_config"] = (
-            capo_sagemaker.types.partner_app_maintenance_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_maintenance_config._deserialize_aws_json_1_1(
                 data["MaintenanceConfig"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePartnerAppResponse:
         import capo_sagemaker.types.partner_app_config
 
         out["application_config"] = (
-            capo_sagemaker.types.partner_app_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_config._deserialize_aws_json_1_1(
                 data["ApplicationConfig"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePartnerAppResponse:
         import capo_sagemaker.types.partner_app_auth_type
 
         out["auth_type"] = (
-            capo_sagemaker.types.partner_app_auth_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.partner_app_auth_type._deserialize_aws_json_1_1(
                 data["AuthType"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePartnerAppResponse:
     if data.get("Error") is not None:
         import capo_sagemaker.types.error_info
 
-        out["error"] = capo_sagemaker.types.error_info.deserialize_aws_json_1_1(
+        out["error"] = capo_sagemaker.types.error_info._deserialize_aws_json_1_1(
             data["Error"]
         )
     if data.get("EnableAutoMinorVersionUpgrade") is not None:
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePartnerAppResponse:
         import capo_sagemaker.types.timestamp
 
         out["current_version_eol_date"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["CurrentVersionEolDate"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePartnerAppResponse:
         import capo_sagemaker.types.available_upgrade
 
         out["available_upgrade"] = (
-            capo_sagemaker.types.available_upgrade.deserialize_aws_json_1_1(
+            capo_sagemaker.types.available_upgrade._deserialize_aws_json_1_1(
                 data["AvailableUpgrade"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePartnerAppResponse:
         import capo_sagemaker.types.idc_config_output
 
         out["idc_config"] = (
-            capo_sagemaker.types.idc_config_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.idc_config_output._deserialize_aws_json_1_1(
                 data["IdcConfig"]
             )
         )

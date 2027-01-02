@@ -32,12 +32,12 @@ ValidationChallenge: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ValidationChallenge:
+def _deserialize_aws_json_1_1(data: dict) -> ValidationChallenge:
     if data.get("EmailValidationChallenge") is not None:
         import capo_acm.types.email_validation_challenge
 
         return {
-            "EmailValidationChallenge": capo_acm.types.email_validation_challenge.deserialize_aws_json_1_1(
+            "EmailValidationChallenge": capo_acm.types.email_validation_challenge._deserialize_aws_json_1_1(
                 data["EmailValidationChallenge"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ValidationChallenge:
         import capo_acm.types.dns_validation_challenge
 
         return {
-            "DnsValidationChallenge": capo_acm.types.dns_validation_challenge.deserialize_aws_json_1_1(
+            "DnsValidationChallenge": capo_acm.types.dns_validation_challenge._deserialize_aws_json_1_1(
                 data["DnsValidationChallenge"]
             )
         }

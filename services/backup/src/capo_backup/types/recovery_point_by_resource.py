@@ -58,20 +58,20 @@ class RecoveryPointByResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryPointByResource:
+def _deserialize_json(data: dict) -> RecoveryPointByResource:
     out: RecoveryPointByResource = {}  # type: ignore[typeddict-item]
     if data.get("RecoveryPointArn") is not None:
         out["recovery_point_arn"] = data["RecoveryPointArn"]
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("Status") is not None:
         import capo_backup.types.recovery_point_status
 
-        out["status"] = capo_backup.types.recovery_point_status.deserialize_json(
+        out["status"] = capo_backup.types.recovery_point_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -93,13 +93,13 @@ def deserialize_json(data: dict) -> RecoveryPointByResource:
     if data.get("VaultType") is not None:
         import capo_backup.types.vault_type
 
-        out["vault_type"] = capo_backup.types.vault_type.deserialize_json(
+        out["vault_type"] = capo_backup.types.vault_type._deserialize_json(
             data["VaultType"]
         )
     if data.get("IndexStatus") is not None:
         import capo_backup.types.index_status
 
-        out["index_status"] = capo_backup.types.index_status.deserialize_json(
+        out["index_status"] = capo_backup.types.index_status._deserialize_json(
             data["IndexStatus"]
         )
     if data.get("IndexStatusMessage") is not None:
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> RecoveryPointByResource:
         import capo_backup.types.encryption_key_type
 
         out["encryption_key_type"] = (
-            capo_backup.types.encryption_key_type.deserialize_json(
+            capo_backup.types.encryption_key_type._deserialize_json(
                 data["EncryptionKeyType"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> RecoveryPointByResource:
         import capo_backup.types.aggregated_scan_result
 
         out["aggregated_scan_result"] = (
-            capo_backup.types.aggregated_scan_result.deserialize_json(
+            capo_backup.types.aggregated_scan_result._deserialize_json(
                 data["AggregatedScanResult"]
             )
         )

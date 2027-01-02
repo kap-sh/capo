@@ -11,17 +11,17 @@ ServeOn: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ServeOn) -> str:
+def _to_xml_text(value: ServeOn) -> str:
     return value
 
 
-def from_xml_text(text: str) -> ServeOn:
+def _from_xml_text(text: str) -> ServeOn:
     return cast(ServeOn, text)
 
 
-def serialize_xml(value: ServeOn, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: ServeOn, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> ServeOn:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ServeOn:
+    return _from_xml_text(el.text or "")

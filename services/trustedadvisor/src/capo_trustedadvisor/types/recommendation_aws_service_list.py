@@ -11,5 +11,5 @@ RecommendationAwsServiceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationAwsServiceList:
+def _deserialize_json(data: list) -> RecommendationAwsServiceList:
     return [item for item in data if item is not None]

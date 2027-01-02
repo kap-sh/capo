@@ -19,14 +19,14 @@ class IntuneConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntuneConfiguration) -> dict:
+def _serialize_json(value: IntuneConfiguration) -> dict:
     out: dict = {}
     out["AzureApplicationId"] = value["azure_application_id"]
     out["Domain"] = value["domain"]
     return out
 
 
-def deserialize_json(data: dict) -> IntuneConfiguration:
+def _deserialize_json(data: dict) -> IntuneConfiguration:
     out: IntuneConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AzureApplicationId") is not None:
         out["azure_application_id"] = data["AzureApplicationId"]

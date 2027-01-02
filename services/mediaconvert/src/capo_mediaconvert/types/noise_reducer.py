@@ -31,19 +31,19 @@ class NoiseReducer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoiseReducer) -> dict:
+def _serialize_json(value: NoiseReducer) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_mediaconvert.types.noise_reducer_filter
 
-        out["filter"] = capo_mediaconvert.types.noise_reducer_filter.serialize_json(
+        out["filter"] = capo_mediaconvert.types.noise_reducer_filter._serialize_json(
             value["filter"]
         )
     if "filter_settings" in value:
         import capo_mediaconvert.types.noise_reducer_filter_settings
 
         out["filterSettings"] = (
-            capo_mediaconvert.types.noise_reducer_filter_settings.serialize_json(
+            capo_mediaconvert.types.noise_reducer_filter_settings._serialize_json(
                 value["filter_settings"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: NoiseReducer) -> dict:
         import capo_mediaconvert.types.noise_reducer_spatial_filter_settings
 
         out["spatialFilterSettings"] = (
-            capo_mediaconvert.types.noise_reducer_spatial_filter_settings.serialize_json(
+            capo_mediaconvert.types.noise_reducer_spatial_filter_settings._serialize_json(
                 value["spatial_filter_settings"]
             )
         )
@@ -59,26 +59,26 @@ def serialize_json(value: NoiseReducer) -> dict:
         import capo_mediaconvert.types.noise_reducer_temporal_filter_settings
 
         out["temporalFilterSettings"] = (
-            capo_mediaconvert.types.noise_reducer_temporal_filter_settings.serialize_json(
+            capo_mediaconvert.types.noise_reducer_temporal_filter_settings._serialize_json(
                 value["temporal_filter_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NoiseReducer:
+def _deserialize_json(data: dict) -> NoiseReducer:
     out: NoiseReducer = {}  # type: ignore[typeddict-item]
     if data.get("filter") is not None:
         import capo_mediaconvert.types.noise_reducer_filter
 
-        out["filter"] = capo_mediaconvert.types.noise_reducer_filter.deserialize_json(
+        out["filter"] = capo_mediaconvert.types.noise_reducer_filter._deserialize_json(
             data["filter"]
         )
     if data.get("filterSettings") is not None:
         import capo_mediaconvert.types.noise_reducer_filter_settings
 
         out["filter_settings"] = (
-            capo_mediaconvert.types.noise_reducer_filter_settings.deserialize_json(
+            capo_mediaconvert.types.noise_reducer_filter_settings._deserialize_json(
                 data["filterSettings"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> NoiseReducer:
         import capo_mediaconvert.types.noise_reducer_spatial_filter_settings
 
         out["spatial_filter_settings"] = (
-            capo_mediaconvert.types.noise_reducer_spatial_filter_settings.deserialize_json(
+            capo_mediaconvert.types.noise_reducer_spatial_filter_settings._deserialize_json(
                 data["spatialFilterSettings"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> NoiseReducer:
         import capo_mediaconvert.types.noise_reducer_temporal_filter_settings
 
         out["temporal_filter_settings"] = (
-            capo_mediaconvert.types.noise_reducer_temporal_filter_settings.deserialize_json(
+            capo_mediaconvert.types.noise_reducer_temporal_filter_settings._deserialize_json(
                 data["temporalFilterSettings"]
             )
         )

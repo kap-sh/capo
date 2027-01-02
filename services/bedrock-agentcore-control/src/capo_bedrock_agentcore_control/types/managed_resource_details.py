@@ -24,7 +24,7 @@ class ManagedResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedResourceDetails:
+def _deserialize_json(data: dict) -> ManagedResourceDetails:
     out: ManagedResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("domain") is not None:
         out["domain"] = data["domain"]

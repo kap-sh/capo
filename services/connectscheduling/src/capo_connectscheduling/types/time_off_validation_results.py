@@ -11,7 +11,7 @@ TimeOffValidationResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TimeOffValidationResults:
+def _deserialize_json(data: list) -> TimeOffValidationResults:
     import capo_connectscheduling.types.time_off_validation_result
 
     out: TimeOffValidationResults = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TimeOffValidationResults:
         if item is None:
             continue
         out.append(
-            capo_connectscheduling.types.time_off_validation_result.deserialize_json(
+            capo_connectscheduling.types.time_off_validation_result._deserialize_json(
                 item
             )
         )

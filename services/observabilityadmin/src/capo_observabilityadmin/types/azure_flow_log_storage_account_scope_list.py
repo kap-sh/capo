@@ -11,20 +11,20 @@ AzureFlowLogStorageAccountScopeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureFlowLogStorageAccountScopeList) -> list:
+def _serialize_json(value: AzureFlowLogStorageAccountScopeList) -> list:
     import capo_observabilityadmin.types.azure_flow_log_storage_account_scope
 
     out: list = []
     for item in value:
         out.append(
-            capo_observabilityadmin.types.azure_flow_log_storage_account_scope.serialize_json(
+            capo_observabilityadmin.types.azure_flow_log_storage_account_scope._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AzureFlowLogStorageAccountScopeList:
+def _deserialize_json(data: list) -> AzureFlowLogStorageAccountScopeList:
     import capo_observabilityadmin.types.azure_flow_log_storage_account_scope
 
     out: AzureFlowLogStorageAccountScopeList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AzureFlowLogStorageAccountScopeList:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.azure_flow_log_storage_account_scope.deserialize_json(
+            capo_observabilityadmin.types.azure_flow_log_storage_account_scope._deserialize_json(
                 item
             )
         )

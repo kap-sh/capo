@@ -36,45 +36,45 @@ class Filters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filters) -> dict:
+def _serialize_json(value: Filters) -> dict:
     out: dict = {}
     if "queues" in value:
         import capo_connect.types.queues
 
-        out["Queues"] = capo_connect.types.queues.serialize_json(value["queues"])
+        out["Queues"] = capo_connect.types.queues._serialize_json(value["queues"])
     if "channels" in value:
         import capo_connect.types.channels
 
-        out["Channels"] = capo_connect.types.channels.serialize_json(value["channels"])
+        out["Channels"] = capo_connect.types.channels._serialize_json(value["channels"])
     if "routing_profiles" in value:
         import capo_connect.types.routing_profiles
 
-        out["RoutingProfiles"] = capo_connect.types.routing_profiles.serialize_json(
+        out["RoutingProfiles"] = capo_connect.types.routing_profiles._serialize_json(
             value["routing_profiles"]
         )
     if "routing_step_expressions" in value:
         import capo_connect.types.routing_expressions
 
         out["RoutingStepExpressions"] = (
-            capo_connect.types.routing_expressions.serialize_json(
+            capo_connect.types.routing_expressions._serialize_json(
                 value["routing_step_expressions"]
             )
         )
     if "agent_statuses" in value:
         import capo_connect.types.agent_statuses
 
-        out["AgentStatuses"] = capo_connect.types.agent_statuses.serialize_json(
+        out["AgentStatuses"] = capo_connect.types.agent_statuses._serialize_json(
             value["agent_statuses"]
         )
     if "subtypes" in value:
         import capo_connect.types.subtypes
 
-        out["Subtypes"] = capo_connect.types.subtypes.serialize_json(value["subtypes"])
+        out["Subtypes"] = capo_connect.types.subtypes._serialize_json(value["subtypes"])
     if "validation_test_types" in value:
         import capo_connect.types.validation_test_types
 
         out["ValidationTestTypes"] = (
-            capo_connect.types.validation_test_types.serialize_json(
+            capo_connect.types.validation_test_types._serialize_json(
                 value["validation_test_types"]
             )
         )

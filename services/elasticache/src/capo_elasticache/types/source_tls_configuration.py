@@ -17,14 +17,14 @@ class SourceTlsConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SourceTlsConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "source_tls_mode" in value:
         import capo_elasticache.types.tls_mode
 
-        capo_elasticache.types.tls_mode.serialize_query(
+        capo_elasticache.types.tls_mode._serialize_query(
             value["source_tls_mode"], pairs, f"{key_prefix}SourceTlsMode"
         )
     if "source_tls_certificate" in value:

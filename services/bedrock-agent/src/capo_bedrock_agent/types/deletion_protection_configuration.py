@@ -18,12 +18,12 @@ class DeletionProtectionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletionProtectionConfiguration) -> dict:
+def _serialize_json(value: DeletionProtectionConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.enabled_or_disabled_state
 
     out["deletionProtectionStatus"] = (
-        capo_bedrock_agent.types.enabled_or_disabled_state.serialize_json(
+        capo_bedrock_agent.types.enabled_or_disabled_state._serialize_json(
             value["deletion_protection_status"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_json(value: DeletionProtectionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeletionProtectionConfiguration:
+def _deserialize_json(data: dict) -> DeletionProtectionConfiguration:
     out: DeletionProtectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("deletionProtectionStatus") is not None:
         import capo_bedrock_agent.types.enabled_or_disabled_state
 
         out["deletion_protection_status"] = (
-            capo_bedrock_agent.types.enabled_or_disabled_state.deserialize_json(
+            capo_bedrock_agent.types.enabled_or_disabled_state._deserialize_json(
                 data["deletionProtectionStatus"]
             )
         )

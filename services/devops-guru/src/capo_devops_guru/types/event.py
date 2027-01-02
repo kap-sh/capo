@@ -36,13 +36,13 @@ class Event(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Event:
+def _deserialize_json(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("ResourceCollection") is not None:
         import capo_devops_guru.types.resource_collection
 
         out["resource_collection"] = (
-            capo_devops_guru.types.resource_collection.deserialize_json(
+            capo_devops_guru.types.resource_collection._deserialize_json(
                 data["ResourceCollection"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> Event:
     if data.get("Time") is not None:
         import capo_devops_guru.types.timestamp
 
-        out["time"] = capo_devops_guru.types.timestamp.deserialize_json(data["Time"])
+        out["time"] = capo_devops_guru.types.timestamp._deserialize_json(data["Time"])
     if data.get("EventSource") is not None:
         out["event_source"] = data["EventSource"]
     if data.get("Name") is not None:
@@ -59,19 +59,19 @@ def deserialize_json(data: dict) -> Event:
     if data.get("DataSource") is not None:
         import capo_devops_guru.types.event_data_source
 
-        out["data_source"] = capo_devops_guru.types.event_data_source.deserialize_json(
+        out["data_source"] = capo_devops_guru.types.event_data_source._deserialize_json(
             data["DataSource"]
         )
     if data.get("EventClass") is not None:
         import capo_devops_guru.types.event_class
 
-        out["event_class"] = capo_devops_guru.types.event_class.deserialize_json(
+        out["event_class"] = capo_devops_guru.types.event_class._deserialize_json(
             data["EventClass"]
         )
     if data.get("Resources") is not None:
         import capo_devops_guru.types.event_resources
 
-        out["resources"] = capo_devops_guru.types.event_resources.deserialize_json(
+        out["resources"] = capo_devops_guru.types.event_resources._deserialize_json(
             data["Resources"]
         )
     return out

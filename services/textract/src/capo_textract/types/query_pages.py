@@ -9,18 +9,18 @@ QueryPages: TypeAlias = list["capo_textract.types.query_page.QueryPage"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryPages) -> list:
+def _serialize_aws_json_1_1(value: QueryPages) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> QueryPages:
+def _deserialize_aws_json_1_1(data: list) -> QueryPages:
     return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: QueryPages) -> list:
+def _serialize_cbor(value: QueryPages) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> QueryPages:
+def _deserialize_cbor(data: list) -> QueryPages:
     return [item for item in data if item is not None]

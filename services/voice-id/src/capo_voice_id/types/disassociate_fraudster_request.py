@@ -20,7 +20,7 @@ class DisassociateFraudsterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisassociateFraudsterRequest) -> dict:
+def _serialize_aws_json_1_0(value: DisassociateFraudsterRequest) -> dict:
     out: dict = {}
     out["DomainId"] = value["domain_id"]
     out["WatchlistId"] = value["watchlist_id"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: DisassociateFraudsterRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: DisassociateFraudsterRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DisassociateFraudsterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fraudster_id" in value:
         out["fraudster_id"] = "*** Sensitive Data Redacted ***"

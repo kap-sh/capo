@@ -19,7 +19,7 @@ class DnsRequestAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsRequestAction) -> dict:
+def _serialize_json(value: DnsRequestAction) -> dict:
     out: dict = {}
     if "domain" in value:
         out["Domain"] = value["domain"]
@@ -30,7 +30,7 @@ def serialize_json(value: DnsRequestAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DnsRequestAction:
+def _deserialize_json(data: dict) -> DnsRequestAction:
     out: DnsRequestAction = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]

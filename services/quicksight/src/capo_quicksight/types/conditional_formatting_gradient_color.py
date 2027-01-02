@@ -19,16 +19,16 @@ class ConditionalFormattingGradientColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionalFormattingGradientColor) -> dict:
+def _serialize_json(value: ConditionalFormattingGradientColor) -> dict:
     out: dict = {}
     out["Expression"] = value["expression"]
     import capo_quicksight.types.gradient_color
 
-    out["Color"] = capo_quicksight.types.gradient_color.serialize_json(value["color"])
+    out["Color"] = capo_quicksight.types.gradient_color._serialize_json(value["color"])
     return out
 
 
-def deserialize_json(data: dict) -> ConditionalFormattingGradientColor:
+def _deserialize_json(data: dict) -> ConditionalFormattingGradientColor:
     out: ConditionalFormattingGradientColor = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ConditionalFormattingGradientColor:
     if data.get("Color") is not None:
         import capo_quicksight.types.gradient_color
 
-        out["color"] = capo_quicksight.types.gradient_color.deserialize_json(
+        out["color"] = capo_quicksight.types.gradient_color._deserialize_json(
             data["Color"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ConditionalFormattingGradientColor:
     return out
 
 
-def redact_sensitive(value: ConditionalFormattingGradientColor) -> dict[str, Any]:
+def _redact_sensitive(value: ConditionalFormattingGradientColor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

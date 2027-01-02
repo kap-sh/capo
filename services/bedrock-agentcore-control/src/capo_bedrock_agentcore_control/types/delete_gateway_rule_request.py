@@ -19,6 +19,6 @@ class DeleteGatewayRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGatewayRuleRequest) -> dict:
+def _serialize_json(value: DeleteGatewayRuleRequest) -> dict:
     out: dict = {}
     return out

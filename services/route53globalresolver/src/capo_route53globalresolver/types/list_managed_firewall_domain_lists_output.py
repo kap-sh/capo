@@ -16,7 +16,7 @@ class ListManagedFirewallDomainListsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedFirewallDomainListsOutput:
+def _deserialize_json(data: dict) -> ListManagedFirewallDomainListsOutput:
     out: ListManagedFirewallDomainListsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> ListManagedFirewallDomainListsOutput:
         import capo_route53globalresolver.types.managed_firewall_domain_lists
 
         out["managed_firewall_domain_lists"] = (
-            capo_route53globalresolver.types.managed_firewall_domain_lists.deserialize_json(
+            capo_route53globalresolver.types.managed_firewall_domain_lists._deserialize_json(
                 data["managedFirewallDomainLists"]
             )
         )

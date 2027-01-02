@@ -11,7 +11,7 @@ AnalyticsUtteranceAttributeResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyticsUtteranceAttributeResults:
+def _deserialize_json(data: list) -> AnalyticsUtteranceAttributeResults:
     import capo_lex_models_v2.types.analytics_utterance_attribute_result
 
     out: AnalyticsUtteranceAttributeResults = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AnalyticsUtteranceAttributeResults:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.analytics_utterance_attribute_result.deserialize_json(
+            capo_lex_models_v2.types.analytics_utterance_attribute_result._deserialize_json(
                 item
             )
         )

@@ -16,12 +16,12 @@ class FargateProfileHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FargateProfileHealth:
+def _deserialize_json(data: dict) -> FargateProfileHealth:
     out: FargateProfileHealth = {}  # type: ignore[typeddict-item]
     if data.get("issues") is not None:
         import capo_eks.types.fargate_profile_issue_list
 
-        out["issues"] = capo_eks.types.fargate_profile_issue_list.deserialize_json(
+        out["issues"] = capo_eks.types.fargate_profile_issue_list._deserialize_json(
             data["issues"]
         )
     return out

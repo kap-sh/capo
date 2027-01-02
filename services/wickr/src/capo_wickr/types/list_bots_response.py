@@ -17,12 +17,12 @@ class ListBotsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBotsResponse:
+def _deserialize_json(data: dict) -> ListBotsResponse:
     out: ListBotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("bots") is not None:
         import capo_wickr.types.bots
 
-        out["bots"] = capo_wickr.types.bots.deserialize_json(data["bots"])
+        out["bots"] = capo_wickr.types.bots._deserialize_json(data["bots"])
     else:
         out["bots"] = []
     if data.get("nextToken") is not None:

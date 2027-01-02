@@ -23,7 +23,7 @@ class UpdateRoleCustomPermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoleCustomPermissionRequest) -> dict:
+def _serialize_json(value: UpdateRoleCustomPermissionRequest) -> dict:
     out: dict = {}
     out["CustomPermissionsName"] = value["custom_permissions_name"]
     return out

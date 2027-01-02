@@ -13,20 +13,20 @@ PendingLogDeliveryConfigurationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PendingLogDeliveryConfigurationList:
+def _deserialize_query(el: Element) -> PendingLogDeliveryConfigurationList:
     import capo_elasticache.types.pending_log_delivery_configuration
 
     out: PendingLogDeliveryConfigurationList = []
     for child in el.findall("member"):
         out.append(
-            capo_elasticache.types.pending_log_delivery_configuration.deserialize_query(
+            capo_elasticache.types.pending_log_delivery_configuration._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> PendingLogDeliveryConfigurationList:
     import capo_elasticache.types.pending_log_delivery_configuration
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: PendingLogDeliveryConfigurationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elasticache.types.pending_log_delivery_configuration.deserialize_query(
+            capo_elasticache.types.pending_log_delivery_configuration._deserialize_query(
                 child
             )
         )

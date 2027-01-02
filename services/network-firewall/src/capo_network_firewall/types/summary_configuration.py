@@ -16,26 +16,26 @@ class SummaryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SummaryConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: SummaryConfiguration) -> dict:
     out: dict = {}
     if "rule_options" in value:
         import capo_network_firewall.types.summary_rule_options
 
         out["RuleOptions"] = (
-            capo_network_firewall.types.summary_rule_options.serialize_aws_json_1_0(
+            capo_network_firewall.types.summary_rule_options._serialize_aws_json_1_0(
                 value["rule_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SummaryConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> SummaryConfiguration:
     out: SummaryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RuleOptions") is not None:
         import capo_network_firewall.types.summary_rule_options
 
         out["rule_options"] = (
-            capo_network_firewall.types.summary_rule_options.deserialize_aws_json_1_0(
+            capo_network_firewall.types.summary_rule_options._deserialize_aws_json_1_0(
                 data["RuleOptions"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_0(data: dict) -> SummaryConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SummaryConfiguration) -> dict:
+def _serialize_cbor(value: SummaryConfiguration) -> dict:
     out: dict = {}
     if "rule_options" in value:
         import capo_network_firewall.types.summary_rule_options
 
         out["RuleOptions"] = (
-            capo_network_firewall.types.summary_rule_options.serialize_cbor(
+            capo_network_firewall.types.summary_rule_options._serialize_cbor(
                 value["rule_options"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SummaryConfiguration:
+def _deserialize_cbor(data: dict) -> SummaryConfiguration:
     out: SummaryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RuleOptions") is not None:
         import capo_network_firewall.types.summary_rule_options
 
         out["rule_options"] = (
-            capo_network_firewall.types.summary_rule_options.deserialize_cbor(
+            capo_network_firewall.types.summary_rule_options._deserialize_cbor(
                 data["RuleOptions"]
             )
         )

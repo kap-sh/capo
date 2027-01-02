@@ -20,7 +20,7 @@ class AddBridgeFlowSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddBridgeFlowSourceRequest) -> dict:
+def _serialize_json(value: AddBridgeFlowSourceRequest) -> dict:
     out: dict = {}
     if "flow_arn" in value:
         out["flowArn"] = value["flow_arn"]
@@ -28,7 +28,7 @@ def serialize_json(value: AddBridgeFlowSourceRequest) -> dict:
         import capo_mediaconnect.types.vpc_interface_attachment
 
         out["flowVpcInterfaceAttachment"] = (
-            capo_mediaconnect.types.vpc_interface_attachment.serialize_json(
+            capo_mediaconnect.types.vpc_interface_attachment._serialize_json(
                 value["flow_vpc_interface_attachment"]
             )
         )

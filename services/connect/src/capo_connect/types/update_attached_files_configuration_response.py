@@ -30,7 +30,7 @@ class UpdateAttachedFilesConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAttachedFilesConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateAttachedFilesConfigurationResponse:
     out: UpdateAttachedFilesConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> UpdateAttachedFilesConfigurationResponse:
     if data.get("AttachmentScope") is not None:
         import capo_connect.types.attachment_scope
 
-        out["attachment_scope"] = capo_connect.types.attachment_scope.deserialize_json(
+        out["attachment_scope"] = capo_connect.types.attachment_scope._deserialize_json(
             data["AttachmentScope"]
         )
     else:
@@ -54,14 +54,14 @@ def deserialize_json(data: dict) -> UpdateAttachedFilesConfigurationResponse:
         import capo_connect.types.extension_configuration
 
         out["extension_configuration"] = (
-            capo_connect.types.extension_configuration.deserialize_json(
+            capo_connect.types.extension_configuration._deserialize_json(
                 data["ExtensionConfiguration"]
             )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     return out

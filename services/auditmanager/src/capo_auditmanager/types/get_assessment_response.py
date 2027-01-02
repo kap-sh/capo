@@ -15,29 +15,29 @@ class GetAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAssessmentResponse:
+def _deserialize_json(data: dict) -> GetAssessmentResponse:
     out: GetAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessment") is not None:
         import capo_auditmanager.types.assessment
 
-        out["assessment"] = capo_auditmanager.types.assessment.deserialize_json(
+        out["assessment"] = capo_auditmanager.types.assessment._deserialize_json(
             data["assessment"]
         )
     if data.get("userRole") is not None:
         import capo_auditmanager.types.role
 
-        out["user_role"] = capo_auditmanager.types.role.deserialize_json(
+        out["user_role"] = capo_auditmanager.types.role._deserialize_json(
             data["userRole"]
         )
     return out
 
 
-def redact_sensitive(value: GetAssessmentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAssessmentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assessment" in value:
         import capo_auditmanager.types.assessment
 
-        out["assessment"] = capo_auditmanager.types.assessment.redact_sensitive(
+        out["assessment"] = capo_auditmanager.types.assessment._redact_sensitive(
             value["assessment"]
         )
     return out

@@ -60,7 +60,7 @@ class KeySigningKey(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> KeySigningKey:
+def _deserialize_xml(el: Element) -> KeySigningKey:
     out: KeySigningKey = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -120,14 +120,14 @@ def deserialize_xml(el: Element) -> KeySigningKey:
     if child_created_date is not None:
         import capo_route_53.types.time_stamp
 
-        out["created_date"] = capo_route_53.types.time_stamp.deserialize_xml(
+        out["created_date"] = capo_route_53.types.time_stamp._deserialize_xml(
             child_created_date
         )
     child_last_modified_date = el.find("LastModifiedDate")
     if child_last_modified_date is not None:
         import capo_route_53.types.time_stamp
 
-        out["last_modified_date"] = capo_route_53.types.time_stamp.deserialize_xml(
+        out["last_modified_date"] = capo_route_53.types.time_stamp._deserialize_xml(
             child_last_modified_date
         )
     return out

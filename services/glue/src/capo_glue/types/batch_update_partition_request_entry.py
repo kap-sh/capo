@@ -19,18 +19,18 @@ class BatchUpdatePartitionRequestEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchUpdatePartitionRequestEntry) -> dict:
+def _serialize_aws_json_1_1(value: BatchUpdatePartitionRequestEntry) -> dict:
     out: dict = {}
     import capo_glue.types.bounded_partition_value_list
 
     out["PartitionValueList"] = (
-        capo_glue.types.bounded_partition_value_list.serialize_aws_json_1_1(
+        capo_glue.types.bounded_partition_value_list._serialize_aws_json_1_1(
             value["partition_value_list"]
         )
     )
     import capo_glue.types.partition_input
 
-    out["PartitionInput"] = capo_glue.types.partition_input.serialize_aws_json_1_1(
+    out["PartitionInput"] = capo_glue.types.partition_input._serialize_aws_json_1_1(
         value["partition_input"]
     )
     return out

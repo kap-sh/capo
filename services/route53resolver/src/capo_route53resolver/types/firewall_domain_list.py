@@ -60,7 +60,7 @@ class FirewallDomainList(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FirewallDomainList:
+def _deserialize_aws_json_1_1(data: dict) -> FirewallDomainList:
     out: FirewallDomainList = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallDomainList:
         import capo_route53resolver.types.firewall_domain_list_status
 
         out["status"] = (
-            capo_route53resolver.types.firewall_domain_list_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_domain_list_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallDomainList:
         import capo_route53resolver.types.domain_list_type
 
         out["managed_list_type"] = (
-            capo_route53resolver.types.domain_list_type.deserialize_aws_json_1_1(
+            capo_route53resolver.types.domain_list_type._deserialize_aws_json_1_1(
                 data["ManagedListType"]
             )
         )

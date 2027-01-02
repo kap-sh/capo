@@ -31,7 +31,7 @@ class ManagedServicesAttestationSummaryDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ManagedServicesAttestationSummaryDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ManagedServicesAttestationSummaryDetails:
     out: ManagedServicesAttestationSummaryDetails = {}  # type: ignore[typeddict-item]
     if data.get("legalEntityName") is not None:
         out["legal_entity_name"] = data["legalEntityName"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedServicesAttestationSummaryDet
         import capo_partnercentral_channel.types.member_account_id_list
 
         out["member_account_ids"] = (
-            capo_partnercentral_channel.types.member_account_id_list.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.member_account_id_list._deserialize_aws_json_1_0(
                 data["memberAccountIds"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedServicesAttestationSummaryDet
         import capo_partnercentral_channel.types.date_time
 
         out["end_date"] = (
-            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.date_time._deserialize_aws_json_1_0(
                 data["endDate"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedServicesAttestationSummaryDet
         import capo_partnercentral_channel.types.managed_services_supported_service_list
 
         out["supported_services"] = (
-            capo_partnercentral_channel.types.managed_services_supported_service_list.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.managed_services_supported_service_list._deserialize_aws_json_1_0(
                 data["supportedServices"]
             )
         )
@@ -80,7 +80,9 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedServicesAttestationSummaryDet
     return out
 
 
-def redact_sensitive(value: ManagedServicesAttestationSummaryDetails) -> dict[str, Any]:
+def _redact_sensitive(
+    value: ManagedServicesAttestationSummaryDetails,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_entity_name" in value:
         out["legal_entity_name"] = "*** Sensitive Data Redacted ***"

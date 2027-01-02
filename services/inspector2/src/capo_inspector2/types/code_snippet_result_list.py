@@ -11,12 +11,12 @@ CodeSnippetResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeSnippetResultList:
+def _deserialize_json(data: list) -> CodeSnippetResultList:
     import capo_inspector2.types.code_snippet_result
 
     out: CodeSnippetResultList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.code_snippet_result.deserialize_json(item))
+        out.append(capo_inspector2.types.code_snippet_result._deserialize_json(item))
     return out

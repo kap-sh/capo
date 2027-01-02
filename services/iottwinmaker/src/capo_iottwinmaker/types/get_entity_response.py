@@ -50,7 +50,7 @@ class GetEntityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEntityResponse:
+def _deserialize_json(data: dict) -> GetEntityResponse:
     out: GetEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:
         out["entity_id"] = data["entityId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> GetEntityResponse:
     if data.get("status") is not None:
         import capo_iottwinmaker.types.status
 
-        out["status"] = capo_iottwinmaker.types.status.deserialize_json(data["status"])
+        out["status"] = capo_iottwinmaker.types.status._deserialize_json(data["status"])
     else:
         raise DeserializationError("GetEntityResponse.status required")
     if data.get("workspaceId") is not None:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetEntityResponse:
     if data.get("components") is not None:
         import capo_iottwinmaker.types.components_map
 
-        out["components"] = capo_iottwinmaker.types.components_map.deserialize_json(
+        out["components"] = capo_iottwinmaker.types.components_map._deserialize_json(
             data["components"]
         )
     if data.get("parentEntityId") is not None:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetEntityResponse:
     if data.get("creationDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["creation_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["creation_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["creationDateTime"]
         )
     else:
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> GetEntityResponse:
     if data.get("updateDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["update_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["update_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["updateDateTime"]
         )
     else:

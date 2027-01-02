@@ -19,13 +19,13 @@ class OfflineStoreStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OfflineStoreStatus:
+def _deserialize_aws_json_1_1(data: dict) -> OfflineStoreStatus:
     out: OfflineStoreStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sagemaker.types.offline_store_status_value
 
         out["status"] = (
-            capo_sagemaker.types.offline_store_status_value.deserialize_aws_json_1_1(
+            capo_sagemaker.types.offline_store_status_value._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

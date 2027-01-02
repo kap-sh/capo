@@ -21,7 +21,7 @@ class RuntimeVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuntimeVersion:
+def _deserialize_json(data: dict) -> RuntimeVersion:
     out: RuntimeVersion = {}  # type: ignore[typeddict-item]
     if data.get("VersionName") is not None:
         out["version_name"] = data["VersionName"]
@@ -30,13 +30,13 @@ def deserialize_json(data: dict) -> RuntimeVersion:
     if data.get("ReleaseDate") is not None:
         import capo_synthetics.types.timestamp
 
-        out["release_date"] = capo_synthetics.types.timestamp.deserialize_json(
+        out["release_date"] = capo_synthetics.types.timestamp._deserialize_json(
             data["ReleaseDate"]
         )
     if data.get("DeprecationDate") is not None:
         import capo_synthetics.types.timestamp
 
-        out["deprecation_date"] = capo_synthetics.types.timestamp.deserialize_json(
+        out["deprecation_date"] = capo_synthetics.types.timestamp._deserialize_json(
             data["DeprecationDate"]
         )
     return out

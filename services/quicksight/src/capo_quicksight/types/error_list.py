@@ -9,5 +9,5 @@ ErrorList: TypeAlias = list["capo_quicksight.types.error_message.ErrorMessage"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ErrorList:
+def _deserialize_json(data: list) -> ErrorList:
     return [item for item in data if item is not None]

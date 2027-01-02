@@ -17,7 +17,7 @@ class SourceServerConnectorAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceServerConnectorAction) -> dict:
+def _serialize_json(value: SourceServerConnectorAction) -> dict:
     out: dict = {}
     if "credentials_secret_arn" in value:
         out["credentialsSecretArn"] = value["credentials_secret_arn"]
@@ -26,7 +26,7 @@ def serialize_json(value: SourceServerConnectorAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SourceServerConnectorAction:
+def _deserialize_json(data: dict) -> SourceServerConnectorAction:
     out: SourceServerConnectorAction = {}  # type: ignore[typeddict-item]
     if data.get("credentialsSecretArn") is not None:
         out["credentials_secret_arn"] = data["credentialsSecretArn"]

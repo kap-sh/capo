@@ -10,9 +10,9 @@ InputPreference: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputPreference) -> str:
+def _serialize_json(value: InputPreference) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputPreference:
+def _deserialize_json(data: str) -> InputPreference:
     return cast(InputPreference, data)

@@ -20,11 +20,11 @@ class AssociateLexBotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateLexBotRequest) -> dict:
+def _serialize_json(value: AssociateLexBotRequest) -> dict:
     out: dict = {}
     import capo_connect.types.lex_bot
 
-    out["LexBot"] = capo_connect.types.lex_bot.serialize_json(value["lex_bot"])
+    out["LexBot"] = capo_connect.types.lex_bot._serialize_json(value["lex_bot"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

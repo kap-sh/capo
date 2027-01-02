@@ -27,7 +27,7 @@ class NotificationHubOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotificationHubOverview:
+def _deserialize_json(data: dict) -> NotificationHubOverview:
     out: NotificationHubOverview = {}  # type: ignore[typeddict-item]
     if data.get("notificationHubRegion") is not None:
         out["notification_hub_region"] = data["notificationHubRegion"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> NotificationHubOverview:
         import capo_notifications.types.notification_hub_status_summary
 
         out["status_summary"] = (
-            capo_notifications.types.notification_hub_status_summary.deserialize_json(
+            capo_notifications.types.notification_hub_status_summary._deserialize_json(
                 data["statusSummary"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> NotificationHubOverview:
     if data.get("creationTime") is not None:
         import capo_notifications.types.creation_time
 
-        out["creation_time"] = capo_notifications.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_notifications.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> NotificationHubOverview:
         import capo_notifications.types.last_activation_time
 
         out["last_activation_time"] = (
-            capo_notifications.types.last_activation_time.deserialize_json(
+            capo_notifications.types.last_activation_time._deserialize_json(
                 data["lastActivationTime"]
             )
         )

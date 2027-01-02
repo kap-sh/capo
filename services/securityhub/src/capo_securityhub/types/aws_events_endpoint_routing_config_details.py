@@ -16,26 +16,26 @@ class AwsEventsEndpointRoutingConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEventsEndpointRoutingConfigDetails) -> dict:
+def _serialize_json(value: AwsEventsEndpointRoutingConfigDetails) -> dict:
     out: dict = {}
     if "failover_config" in value:
         import capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_details
 
         out["FailoverConfig"] = (
-            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_details.serialize_json(
+            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_details._serialize_json(
                 value["failover_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEventsEndpointRoutingConfigDetails:
+def _deserialize_json(data: dict) -> AwsEventsEndpointRoutingConfigDetails:
     out: AwsEventsEndpointRoutingConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("FailoverConfig") is not None:
         import capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_details
 
         out["failover_config"] = (
-            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_details.deserialize_json(
+            capo_securityhub.types.aws_events_endpoint_routing_config_failover_config_details._deserialize_json(
                 data["FailoverConfig"]
             )
         )

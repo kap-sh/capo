@@ -52,7 +52,7 @@ class DomainStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DomainStatus:
+def _deserialize_query(el: Element) -> DomainStatus:
     out: DomainStatus = {}  # type: ignore[typeddict-item]
     child_domain_id = el.find("DomainId")
     if child_domain_id is not None:
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> DomainStatus:
     if child_doc_service is not None:
         import capo_cloudsearch.types.service_endpoint
 
-        out["doc_service"] = capo_cloudsearch.types.service_endpoint.deserialize_query(
+        out["doc_service"] = capo_cloudsearch.types.service_endpoint._deserialize_query(
             child_doc_service
         )
     child_search_service = el.find("SearchService")
@@ -85,7 +85,7 @@ def deserialize_query(el: Element) -> DomainStatus:
         import capo_cloudsearch.types.service_endpoint
 
         out["search_service"] = (
-            capo_cloudsearch.types.service_endpoint.deserialize_query(
+            capo_cloudsearch.types.service_endpoint._deserialize_query(
                 child_search_service
             )
         )
@@ -112,5 +112,5 @@ def deserialize_query(el: Element) -> DomainStatus:
     if child_limits is not None:
         import capo_cloudsearch.types.limits
 
-        out["limits"] = capo_cloudsearch.types.limits.deserialize_query(child_limits)
+        out["limits"] = capo_cloudsearch.types.limits._deserialize_query(child_limits)
     return out

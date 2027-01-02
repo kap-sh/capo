@@ -61,7 +61,7 @@ class UpdateApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateApplicationResponse:
+def _deserialize_json(data: dict) -> UpdateApplicationResponse:
     out: UpdateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> UpdateApplicationResponse:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["labels"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.deserialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._deserialize_json(
                 data["labels"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> UpdateApplicationResponse:
         import capo_serverlessapplicationrepository.types.version
 
         out["version"] = (
-            capo_serverlessapplicationrepository.types.version.deserialize_json(
+            capo_serverlessapplicationrepository.types.version._deserialize_json(
                 data["version"]
             )
         )

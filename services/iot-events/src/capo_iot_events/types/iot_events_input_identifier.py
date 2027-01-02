@@ -14,7 +14,7 @@ class IotEventsInputIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotEventsInputIdentifier) -> dict:
+def _serialize_json(value: IotEventsInputIdentifier) -> dict:
     out: dict = {}
     out["inputName"] = value["input_name"]
     return out

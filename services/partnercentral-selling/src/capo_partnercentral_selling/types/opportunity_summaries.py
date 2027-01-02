@@ -11,7 +11,7 @@ OpportunitySummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> OpportunitySummaries:
+def _deserialize_aws_json_1_0(data: list) -> OpportunitySummaries:
     import capo_partnercentral_selling.types.opportunity_summary
 
     out: OpportunitySummaries = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_0(data: list) -> OpportunitySummaries:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.opportunity_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_summary._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: OpportunitySummaries) -> list[Any]:
+def _redact_sensitive(value: OpportunitySummaries) -> list[Any]:
     import capo_partnercentral_selling.types.opportunity_summary
 
     return [
-        capo_partnercentral_selling.types.opportunity_summary.redact_sensitive(item)
+        capo_partnercentral_selling.types.opportunity_summary._redact_sensitive(item)
         for item in value
     ]

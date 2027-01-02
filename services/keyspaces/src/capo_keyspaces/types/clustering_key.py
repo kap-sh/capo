@@ -17,14 +17,14 @@ class ClusteringKey(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ClusteringKey) -> dict:
+def _serialize_aws_json_1_0(value: ClusteringKey) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["orderBy"] = value["order_by"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ClusteringKey:
+def _deserialize_aws_json_1_0(data: dict) -> ClusteringKey:
     out: ClusteringKey = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_0(data: dict) -> ClusteringKey:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClusteringKey) -> dict:
+def _serialize_cbor(value: ClusteringKey) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["orderBy"] = value["order_by"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ClusteringKey:
+def _deserialize_cbor(data: dict) -> ClusteringKey:
     out: ClusteringKey = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

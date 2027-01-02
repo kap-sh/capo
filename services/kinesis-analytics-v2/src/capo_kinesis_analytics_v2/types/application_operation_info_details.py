@@ -28,7 +28,7 @@ class ApplicationOperationInfoDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationOperationInfoDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationOperationInfoDetails:
     out: ApplicationOperationInfoDetails = {}  # type: ignore[typeddict-item]
     if data.get("Operation") is not None:
         out["operation"] = data["Operation"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.timestamp
 
         out["start_time"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.timestamp
 
         out["end_time"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["EndTime"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.operation_status
 
         out["operation_status"] = (
-            capo_kinesis_analytics_v2.types.operation_status.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.operation_status._deserialize_aws_json_1_1(
                 data["OperationStatus"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.application_version_change_details
 
         out["application_version_change_details"] = (
-            capo_kinesis_analytics_v2.types.application_version_change_details.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_version_change_details._deserialize_aws_json_1_1(
                 data["ApplicationVersionChangeDetails"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationOperationInfoDetails:
         import capo_kinesis_analytics_v2.types.operation_failure_details
 
         out["operation_failure_details"] = (
-            capo_kinesis_analytics_v2.types.operation_failure_details.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.operation_failure_details._deserialize_aws_json_1_1(
                 data["OperationFailureDetails"]
             )
         )

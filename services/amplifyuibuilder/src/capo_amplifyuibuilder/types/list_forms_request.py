@@ -22,6 +22,6 @@ class ListFormsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFormsRequest) -> dict:
+def _serialize_json(value: ListFormsRequest) -> dict:
     out: dict = {}
     return out

@@ -26,7 +26,7 @@ class GetExclusionsPreviewRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetExclusionsPreviewRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetExclusionsPreviewRequest) -> dict:
     out: dict = {}
     out["assessmentTemplateArn"] = value["assessment_template_arn"]
     out["previewToken"] = value["preview_token"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: GetExclusionsPreviewRequest) -> dict:
     if "locale" in value:
         import capo_inspector.types.locale
 
-        out["locale"] = capo_inspector.types.locale.serialize_aws_json_1_1(
+        out["locale"] = capo_inspector.types.locale._serialize_aws_json_1_1(
             value["locale"]
         )
     return out

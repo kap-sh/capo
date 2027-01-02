@@ -33,13 +33,15 @@ class GetServiceLastAccessedDetailsWithEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsWithEntitiesResponse:
+def _deserialize_query(
+    el: Element,
+) -> GetServiceLastAccessedDetailsWithEntitiesResponse:
     out: GetServiceLastAccessedDetailsWithEntitiesResponse = {}  # type: ignore[typeddict-item]
     child_job_status = el.find("JobStatus")
     if child_job_status is not None:
         import capo_iam.types.job_status_type
 
-        out["job_status"] = capo_iam.types.job_status_type.deserialize_query(
+        out["job_status"] = capo_iam.types.job_status_type._deserialize_query(
             child_job_status
         )
     else:
@@ -52,7 +54,7 @@ def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsWithEntitiesR
     if child_job_creation_date is not None:
         import capo_iam.types.date_type
 
-        out["job_creation_date"] = capo_iam.types.date_type.deserialize_query(
+        out["job_creation_date"] = capo_iam.types.date_type._deserialize_query(
             child_job_creation_date
         )
     else:
@@ -65,7 +67,7 @@ def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsWithEntitiesR
     if child_job_completion_date is not None:
         import capo_iam.types.date_type
 
-        out["job_completion_date"] = capo_iam.types.date_type.deserialize_query(
+        out["job_completion_date"] = capo_iam.types.date_type._deserialize_query(
             child_job_completion_date
         )
     else:
@@ -79,7 +81,7 @@ def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsWithEntitiesR
         import capo_iam.types.entity_details_list_type
 
         out["entity_details_list"] = (
-            capo_iam.types.entity_details_list_type.deserialize_query(
+            capo_iam.types.entity_details_list_type._deserialize_query(
                 child_entity_details_list
             )
         )
@@ -97,5 +99,5 @@ def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsWithEntitiesR
     if child_error is not None:
         import capo_iam.types.error_details
 
-        out["error"] = capo_iam.types.error_details.deserialize_query(child_error)
+        out["error"] = capo_iam.types.error_details._deserialize_query(child_error)
     return out

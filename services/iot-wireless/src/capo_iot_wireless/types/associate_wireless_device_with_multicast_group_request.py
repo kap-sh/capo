@@ -15,7 +15,7 @@ class AssociateWirelessDeviceWithMulticastGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateWirelessDeviceWithMulticastGroupRequest) -> dict:
+def _serialize_json(value: AssociateWirelessDeviceWithMulticastGroupRequest) -> dict:
     out: dict = {}
     out["WirelessDeviceId"] = value["wireless_device_id"]
     return out

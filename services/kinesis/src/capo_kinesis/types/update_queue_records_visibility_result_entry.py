@@ -14,7 +14,7 @@ class UpdateQueueRecordsVisibilityResultEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateQueueRecordsVisibilityResultEntry:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateQueueRecordsVisibilityResultEntry:
     out: UpdateQueueRecordsVisibilityResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("ReceiptHandle") is not None:
         out["receipt_handle"] = data["ReceiptHandle"]

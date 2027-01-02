@@ -25,7 +25,7 @@ class DataReplicationInitiation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataReplicationInitiation:
+def _deserialize_json(data: dict) -> DataReplicationInitiation:
     out: DataReplicationInitiation = {}  # type: ignore[typeddict-item]
     if data.get("startDateTime") is not None:
         out["start_date_time"] = data["startDateTime"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> DataReplicationInitiation:
         import capo_mgn.types.data_replication_initiation_steps
 
         out["steps"] = (
-            capo_mgn.types.data_replication_initiation_steps.deserialize_json(
+            capo_mgn.types.data_replication_initiation_steps._deserialize_json(
                 data["steps"]
             )
         )

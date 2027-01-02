@@ -14,14 +14,14 @@ class Metadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Metadata) -> dict:
+def _serialize_json(value: Metadata) -> dict:
     out: dict = {}
     if "source_arn" in value:
         out["SourceArn"] = value["source_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> Metadata:
+def _deserialize_json(data: dict) -> Metadata:
     out: Metadata = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:
         out["source_arn"] = data["SourceArn"]

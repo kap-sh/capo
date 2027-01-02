@@ -59,7 +59,7 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobSummary:
+def _deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> JobSummary:
         import capo_batch.types.job_capacity_usage_summary_list
 
         out["capacity_usage"] = (
-            capo_batch.types.job_capacity_usage_summary_list.deserialize_json(
+            capo_batch.types.job_capacity_usage_summary_list._deserialize_json(
                 data["capacityUsage"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("status") is not None:
         import capo_batch.types.job_status
 
-        out["status"] = capo_batch.types.job_status.deserialize_json(data["status"])
+        out["status"] = capo_batch.types.job_status._deserialize_json(data["status"])
     if data.get("statusReason") is not None:
         out["status_reason"] = data["statusReason"]
     if data.get("startedAt") is not None:
@@ -94,14 +94,14 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("container") is not None:
         import capo_batch.types.container_summary
 
-        out["container"] = capo_batch.types.container_summary.deserialize_json(
+        out["container"] = capo_batch.types.container_summary._deserialize_json(
             data["container"]
         )
     if data.get("arrayProperties") is not None:
         import capo_batch.types.array_properties_summary
 
         out["array_properties"] = (
-            capo_batch.types.array_properties_summary.deserialize_json(
+            capo_batch.types.array_properties_summary._deserialize_json(
                 data["arrayProperties"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> JobSummary:
         import capo_batch.types.node_properties_summary
 
         out["node_properties"] = (
-            capo_batch.types.node_properties_summary.deserialize_json(
+            capo_batch.types.node_properties_summary._deserialize_json(
                 data["nodeProperties"]
             )
         )

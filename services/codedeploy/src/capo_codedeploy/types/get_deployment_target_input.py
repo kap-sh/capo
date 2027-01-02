@@ -17,7 +17,7 @@ class GetDeploymentTargetInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDeploymentTargetInput) -> dict:
+def _serialize_aws_json_1_1(value: GetDeploymentTargetInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     out["targetId"] = value["target_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: GetDeploymentTargetInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDeploymentTargetInput) -> dict:
+def _serialize_cbor(value: GetDeploymentTargetInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     out["targetId"] = value["target_id"]

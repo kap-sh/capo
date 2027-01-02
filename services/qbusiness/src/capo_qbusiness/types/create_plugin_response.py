@@ -22,7 +22,7 @@ class CreatePluginResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePluginResponse:
+def _deserialize_json(data: dict) -> CreatePluginResponse:
     out: CreatePluginResponse = {}  # type: ignore[typeddict-item]
     if data.get("pluginId") is not None:
         out["plugin_id"] = data["pluginId"]
@@ -31,7 +31,9 @@ def deserialize_json(data: dict) -> CreatePluginResponse:
     if data.get("buildStatus") is not None:
         import capo_qbusiness.types.plugin_build_status
 
-        out["build_status"] = capo_qbusiness.types.plugin_build_status.deserialize_json(
-            data["buildStatus"]
+        out["build_status"] = (
+            capo_qbusiness.types.plugin_build_status._deserialize_json(
+                data["buildStatus"]
+            )
         )
     return out

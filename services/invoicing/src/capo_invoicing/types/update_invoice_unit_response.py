@@ -16,7 +16,7 @@ class UpdateInvoiceUnitResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateInvoiceUnitResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateInvoiceUnitResponse:
     out: UpdateInvoiceUnitResponse = {}  # type: ignore[typeddict-item]
     if data.get("InvoiceUnitArn") is not None:
         out["invoice_unit_arn"] = data["InvoiceUnitArn"]

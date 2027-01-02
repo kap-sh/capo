@@ -22,9 +22,9 @@ VideoCodec: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoCodec) -> str:
+def _serialize_json(value: VideoCodec) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VideoCodec:
+def _deserialize_json(data: str) -> VideoCodec:
     return cast(VideoCodec, data)

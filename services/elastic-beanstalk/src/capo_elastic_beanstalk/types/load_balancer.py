@@ -16,7 +16,7 @@ class LoadBalancer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadBalancer:
+def _deserialize_query(el: Element) -> LoadBalancer:
     out: LoadBalancer = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

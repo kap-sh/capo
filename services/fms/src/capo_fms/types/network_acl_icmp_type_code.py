@@ -16,7 +16,7 @@ class NetworkAclIcmpTypeCode(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkAclIcmpTypeCode) -> dict:
+def _serialize_aws_json_1_1(value: NetworkAclIcmpTypeCode) -> dict:
     out: dict = {}
     if "code" in value:
         out["Code"] = value["code"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: NetworkAclIcmpTypeCode) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NetworkAclIcmpTypeCode:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkAclIcmpTypeCode:
     out: NetworkAclIcmpTypeCode = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkAclIcmpTypeCode:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NetworkAclIcmpTypeCode) -> dict:
+def _serialize_cbor(value: NetworkAclIcmpTypeCode) -> dict:
     out: dict = {}
     if "code" in value:
         out["Code"] = value["code"]
@@ -44,7 +44,7 @@ def serialize_cbor(value: NetworkAclIcmpTypeCode) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> NetworkAclIcmpTypeCode:
+def _deserialize_cbor(data: dict) -> NetworkAclIcmpTypeCode:
     out: NetworkAclIcmpTypeCode = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

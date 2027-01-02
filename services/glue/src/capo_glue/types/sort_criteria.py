@@ -9,10 +9,10 @@ SortCriteria: TypeAlias = list["capo_glue.types.sort_criterion.SortCriterion"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SortCriteria) -> list:
+def _serialize_aws_json_1_1(value: SortCriteria) -> list:
     import capo_glue.types.sort_criterion
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.sort_criterion.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.sort_criterion._serialize_aws_json_1_1(item))
     return out

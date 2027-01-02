@@ -23,7 +23,7 @@ class OutboundCallConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutboundCallConfig) -> dict:
+def _serialize_json(value: OutboundCallConfig) -> dict:
     out: dict = {}
     out["connectContactFlowId"] = value["connect_contact_flow_id"]
     if "connect_source_phone_number" in value:
@@ -34,14 +34,14 @@ def serialize_json(value: OutboundCallConfig) -> dict:
         import capo_connectcampaigns.types.answer_machine_detection_config
 
         out["answerMachineDetectionConfig"] = (
-            capo_connectcampaigns.types.answer_machine_detection_config.serialize_json(
+            capo_connectcampaigns.types.answer_machine_detection_config._serialize_json(
                 value["answer_machine_detection_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutboundCallConfig:
+def _deserialize_json(data: dict) -> OutboundCallConfig:
     out: OutboundCallConfig = {}  # type: ignore[typeddict-item]
     if data.get("connectContactFlowId") is not None:
         out["connect_contact_flow_id"] = data["connectContactFlowId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> OutboundCallConfig:
         import capo_connectcampaigns.types.answer_machine_detection_config
 
         out["answer_machine_detection_config"] = (
-            capo_connectcampaigns.types.answer_machine_detection_config.deserialize_json(
+            capo_connectcampaigns.types.answer_machine_detection_config._deserialize_json(
                 data["answerMachineDetectionConfig"]
             )
         )

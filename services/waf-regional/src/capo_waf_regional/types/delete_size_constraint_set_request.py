@@ -17,7 +17,7 @@ class DeleteSizeConstraintSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSizeConstraintSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSizeConstraintSetRequest) -> dict:
     out: dict = {}
     out["SizeConstraintSetId"] = value["size_constraint_set_id"]
     out["ChangeToken"] = value["change_token"]

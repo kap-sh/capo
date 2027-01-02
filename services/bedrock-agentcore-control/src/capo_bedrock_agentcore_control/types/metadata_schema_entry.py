@@ -29,14 +29,14 @@ class MetadataSchemaEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataSchemaEntry) -> dict:
+def _serialize_json(value: MetadataSchemaEntry) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     if "type" in value:
         import capo_bedrock_agentcore_control.types.metadata_value_type
 
         out["type"] = (
-            capo_bedrock_agentcore_control.types.metadata_value_type.serialize_json(
+            capo_bedrock_agentcore_control.types.metadata_value_type._serialize_json(
                 value["type"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: MetadataSchemaEntry) -> dict:
         import capo_bedrock_agentcore_control.types.extraction_type
 
         out["extractionType"] = (
-            capo_bedrock_agentcore_control.types.extraction_type.serialize_json(
+            capo_bedrock_agentcore_control.types.extraction_type._serialize_json(
                 value["extraction_type"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_json(value: MetadataSchemaEntry) -> dict:
         import capo_bedrock_agentcore_control.types.extraction_config
 
         out["extractionConfig"] = (
-            capo_bedrock_agentcore_control.types.extraction_config.serialize_json(
+            capo_bedrock_agentcore_control.types.extraction_config._serialize_json(
                 value["extraction_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetadataSchemaEntry:
+def _deserialize_json(data: dict) -> MetadataSchemaEntry:
     out: MetadataSchemaEntry = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> MetadataSchemaEntry:
         import capo_bedrock_agentcore_control.types.metadata_value_type
 
         out["type"] = (
-            capo_bedrock_agentcore_control.types.metadata_value_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.metadata_value_type._deserialize_json(
                 data["type"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> MetadataSchemaEntry:
         import capo_bedrock_agentcore_control.types.extraction_type
 
         out["extraction_type"] = (
-            capo_bedrock_agentcore_control.types.extraction_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.extraction_type._deserialize_json(
                 data["extractionType"]
             )
         )
@@ -85,20 +85,20 @@ def deserialize_json(data: dict) -> MetadataSchemaEntry:
         import capo_bedrock_agentcore_control.types.extraction_config
 
         out["extraction_config"] = (
-            capo_bedrock_agentcore_control.types.extraction_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.extraction_config._deserialize_json(
                 data["extractionConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MetadataSchemaEntry) -> dict[str, Any]:
+def _redact_sensitive(value: MetadataSchemaEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extraction_config" in value:
         import capo_bedrock_agentcore_control.types.extraction_config
 
         out["extraction_config"] = (
-            capo_bedrock_agentcore_control.types.extraction_config.redact_sensitive(
+            capo_bedrock_agentcore_control.types.extraction_config._redact_sensitive(
                 value["extraction_config"]
             )
         )

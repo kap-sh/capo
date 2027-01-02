@@ -16,26 +16,26 @@ class Action(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Action) -> dict:
+def _serialize_json(value: Action) -> dict:
     out: dict = {}
     if "export_revision_to_s3" in value:
         import capo_dataexchange.types.auto_export_revision_to_s3_request_details
 
         out["ExportRevisionToS3"] = (
-            capo_dataexchange.types.auto_export_revision_to_s3_request_details.serialize_json(
+            capo_dataexchange.types.auto_export_revision_to_s3_request_details._serialize_json(
                 value["export_revision_to_s3"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Action:
+def _deserialize_json(data: dict) -> Action:
     out: Action = {}  # type: ignore[typeddict-item]
     if data.get("ExportRevisionToS3") is not None:
         import capo_dataexchange.types.auto_export_revision_to_s3_request_details
 
         out["export_revision_to_s3"] = (
-            capo_dataexchange.types.auto_export_revision_to_s3_request_details.deserialize_json(
+            capo_dataexchange.types.auto_export_revision_to_s3_request_details._deserialize_json(
                 data["ExportRevisionToS3"]
             )
         )

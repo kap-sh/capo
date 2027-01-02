@@ -14,13 +14,13 @@ class RevisionPublished(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevisionPublished) -> dict:
+def _serialize_json(value: RevisionPublished) -> dict:
     out: dict = {}
     out["DataSetId"] = value["data_set_id"]
     return out
 
 
-def deserialize_json(data: dict) -> RevisionPublished:
+def _deserialize_json(data: dict) -> RevisionPublished:
     out: RevisionPublished = {}  # type: ignore[typeddict-item]
     if data.get("DataSetId") is not None:
         out["data_set_id"] = data["DataSetId"]

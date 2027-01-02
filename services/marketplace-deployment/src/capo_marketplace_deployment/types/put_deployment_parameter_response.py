@@ -23,7 +23,7 @@ class PutDeploymentParameterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutDeploymentParameterResponse:
+def _deserialize_json(data: dict) -> PutDeploymentParameterResponse:
     out: PutDeploymentParameterResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> PutDeploymentParameterResponse:
     if data.get("tags") is not None:
         import capo_marketplace_deployment.types.tags_map
 
-        out["tags"] = capo_marketplace_deployment.types.tags_map.deserialize_json(
+        out["tags"] = capo_marketplace_deployment.types.tags_map._deserialize_json(
             data["tags"]
         )
     return out

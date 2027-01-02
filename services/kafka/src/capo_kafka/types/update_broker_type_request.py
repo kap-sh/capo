@@ -23,7 +23,7 @@ class UpdateBrokerTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrokerTypeRequest) -> dict:
+def _serialize_json(value: UpdateBrokerTypeRequest) -> dict:
     out: dict = {}
     if "current_version" in value:
         out["currentVersion"] = value["current_version"]
@@ -32,7 +32,7 @@ def serialize_json(value: UpdateBrokerTypeRequest) -> dict:
     if "topic_reassignment" in value:
         import capo_kafka.types.topic_reassignment
 
-        out["topicReassignment"] = capo_kafka.types.topic_reassignment.serialize_json(
+        out["topicReassignment"] = capo_kafka.types.topic_reassignment._serialize_json(
             value["topic_reassignment"]
         )
     return out

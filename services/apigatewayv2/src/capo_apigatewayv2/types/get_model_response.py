@@ -34,7 +34,7 @@ class GetModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetModelResponse:
+def _deserialize_json(data: dict) -> GetModelResponse:
     out: GetModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:
         out["content_type"] = data["contentType"]

@@ -31,13 +31,13 @@ class ChannelSubtypeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelSubtypeConfig) -> dict:
+def _serialize_json(value: ChannelSubtypeConfig) -> dict:
     out: dict = {}
     if "telephony" in value:
         import capo_connectcampaignsv2.types.telephony_channel_subtype_config
 
         out["telephony"] = (
-            capo_connectcampaignsv2.types.telephony_channel_subtype_config.serialize_json(
+            capo_connectcampaignsv2.types.telephony_channel_subtype_config._serialize_json(
                 value["telephony"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: ChannelSubtypeConfig) -> dict:
         import capo_connectcampaignsv2.types.sms_channel_subtype_config
 
         out["sms"] = (
-            capo_connectcampaignsv2.types.sms_channel_subtype_config.serialize_json(
+            capo_connectcampaignsv2.types.sms_channel_subtype_config._serialize_json(
                 value["sms"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: ChannelSubtypeConfig) -> dict:
         import capo_connectcampaignsv2.types.email_channel_subtype_config
 
         out["email"] = (
-            capo_connectcampaignsv2.types.email_channel_subtype_config.serialize_json(
+            capo_connectcampaignsv2.types.email_channel_subtype_config._serialize_json(
                 value["email"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: ChannelSubtypeConfig) -> dict:
         import capo_connectcampaignsv2.types.whats_app_channel_subtype_config
 
         out["whatsApp"] = (
-            capo_connectcampaignsv2.types.whats_app_channel_subtype_config.serialize_json(
+            capo_connectcampaignsv2.types.whats_app_channel_subtype_config._serialize_json(
                 value["whats_app"]
             )
         )
@@ -69,20 +69,20 @@ def serialize_json(value: ChannelSubtypeConfig) -> dict:
         import capo_connectcampaignsv2.types.task_channel_subtype_config
 
         out["task"] = (
-            capo_connectcampaignsv2.types.task_channel_subtype_config.serialize_json(
+            capo_connectcampaignsv2.types.task_channel_subtype_config._serialize_json(
                 value["task"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ChannelSubtypeConfig:
+def _deserialize_json(data: dict) -> ChannelSubtypeConfig:
     out: ChannelSubtypeConfig = {}  # type: ignore[typeddict-item]
     if data.get("telephony") is not None:
         import capo_connectcampaignsv2.types.telephony_channel_subtype_config
 
         out["telephony"] = (
-            capo_connectcampaignsv2.types.telephony_channel_subtype_config.deserialize_json(
+            capo_connectcampaignsv2.types.telephony_channel_subtype_config._deserialize_json(
                 data["telephony"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> ChannelSubtypeConfig:
         import capo_connectcampaignsv2.types.sms_channel_subtype_config
 
         out["sms"] = (
-            capo_connectcampaignsv2.types.sms_channel_subtype_config.deserialize_json(
+            capo_connectcampaignsv2.types.sms_channel_subtype_config._deserialize_json(
                 data["sms"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> ChannelSubtypeConfig:
         import capo_connectcampaignsv2.types.email_channel_subtype_config
 
         out["email"] = (
-            capo_connectcampaignsv2.types.email_channel_subtype_config.deserialize_json(
+            capo_connectcampaignsv2.types.email_channel_subtype_config._deserialize_json(
                 data["email"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> ChannelSubtypeConfig:
         import capo_connectcampaignsv2.types.whats_app_channel_subtype_config
 
         out["whats_app"] = (
-            capo_connectcampaignsv2.types.whats_app_channel_subtype_config.deserialize_json(
+            capo_connectcampaignsv2.types.whats_app_channel_subtype_config._deserialize_json(
                 data["whatsApp"]
             )
         )
@@ -114,20 +114,20 @@ def deserialize_json(data: dict) -> ChannelSubtypeConfig:
         import capo_connectcampaignsv2.types.task_channel_subtype_config
 
         out["task"] = (
-            capo_connectcampaignsv2.types.task_channel_subtype_config.deserialize_json(
+            capo_connectcampaignsv2.types.task_channel_subtype_config._deserialize_json(
                 data["task"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ChannelSubtypeConfig) -> dict[str, Any]:
+def _redact_sensitive(value: ChannelSubtypeConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         import capo_connectcampaignsv2.types.email_channel_subtype_config
 
         out["email"] = (
-            capo_connectcampaignsv2.types.email_channel_subtype_config.redact_sensitive(
+            capo_connectcampaignsv2.types.email_channel_subtype_config._redact_sensitive(
                 value["email"]
             )
         )

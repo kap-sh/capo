@@ -11,7 +11,7 @@ ExperimentReportConfigurationCloudWatchDashboardList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> ExperimentReportConfigurationCloudWatchDashboardList:
     import capo_fis.types.experiment_report_configuration_cloud_watch_dashboard
@@ -21,7 +21,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_fis.types.experiment_report_configuration_cloud_watch_dashboard.deserialize_json(
+            capo_fis.types.experiment_report_configuration_cloud_watch_dashboard._deserialize_json(
                 item
             )
         )

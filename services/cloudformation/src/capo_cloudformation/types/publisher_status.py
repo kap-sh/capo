@@ -11,9 +11,9 @@ PublisherStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> PublisherStatus:
+def _from_query_text(text: str) -> PublisherStatus:
     return cast(PublisherStatus, text)
 
 
-def deserialize_query(el: Element) -> PublisherStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> PublisherStatus:
+    return _from_query_text(el.text or "")

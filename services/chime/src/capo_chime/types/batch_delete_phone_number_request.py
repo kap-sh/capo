@@ -14,11 +14,11 @@ class BatchDeletePhoneNumberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeletePhoneNumberRequest) -> dict:
+def _serialize_json(value: BatchDeletePhoneNumberRequest) -> dict:
     out: dict = {}
     import capo_chime.types.non_empty_string_list
 
-    out["PhoneNumberIds"] = capo_chime.types.non_empty_string_list.serialize_json(
+    out["PhoneNumberIds"] = capo_chime.types.non_empty_string_list._serialize_json(
         value["phone_number_ids"]
     )
     return out

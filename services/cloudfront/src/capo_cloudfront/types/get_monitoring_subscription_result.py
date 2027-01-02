@@ -18,14 +18,14 @@ class GetMonitoringSubscriptionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetMonitoringSubscriptionResult:
+def _deserialize_xml(el: Element) -> GetMonitoringSubscriptionResult:
     out: GetMonitoringSubscriptionResult = {}  # type: ignore[typeddict-item]
     child_monitoring_subscription = el.find("MonitoringSubscription")
     if child_monitoring_subscription is not None:
         import capo_cloudfront.types.monitoring_subscription
 
         out["monitoring_subscription"] = (
-            capo_cloudfront.types.monitoring_subscription.deserialize_xml(
+            capo_cloudfront.types.monitoring_subscription._deserialize_xml(
                 child_monitoring_subscription
             )
         )

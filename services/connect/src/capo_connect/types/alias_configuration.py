@@ -14,13 +14,13 @@ class AliasConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AliasConfiguration) -> dict:
+def _serialize_json(value: AliasConfiguration) -> dict:
     out: dict = {}
     out["EmailAddressId"] = value["email_address_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AliasConfiguration:
+def _deserialize_json(data: dict) -> AliasConfiguration:
     out: AliasConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddressId") is not None:
         out["email_address_id"] = data["EmailAddressId"]

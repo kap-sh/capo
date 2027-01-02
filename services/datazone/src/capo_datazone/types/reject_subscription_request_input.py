@@ -22,14 +22,14 @@ class RejectSubscriptionRequestInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectSubscriptionRequestInput) -> dict:
+def _serialize_json(value: RejectSubscriptionRequestInput) -> dict:
     out: dict = {}
     if "decision_comment" in value:
         out["decisionComment"] = value["decision_comment"]
     return out
 
 
-def redact_sensitive(value: RejectSubscriptionRequestInput) -> dict[str, Any]:
+def _redact_sensitive(value: RejectSubscriptionRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "decision_comment" in value:
         out["decision_comment"] = "*** Sensitive Data Redacted ***"

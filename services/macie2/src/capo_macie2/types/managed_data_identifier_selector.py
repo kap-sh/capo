@@ -13,9 +13,9 @@ ManagedDataIdentifierSelector: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedDataIdentifierSelector) -> str:
+def _serialize_json(value: ManagedDataIdentifierSelector) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ManagedDataIdentifierSelector:
+def _deserialize_json(data: str) -> ManagedDataIdentifierSelector:
     return cast(ManagedDataIdentifierSelector, data)

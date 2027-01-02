@@ -11,5 +11,5 @@ TagKeyList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagKeyList) -> list:
+def _serialize_cbor(value: TagKeyList) -> list:
     return list(value)

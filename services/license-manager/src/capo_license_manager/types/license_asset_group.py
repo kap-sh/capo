@@ -48,7 +48,7 @@ class LicenseAssetGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroup:
+def _deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroup:
     out: LicenseAssetGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroup:
         import capo_license_manager.types.license_asset_group_configuration_list
 
         out["license_asset_group_configurations"] = (
-            capo_license_manager.types.license_asset_group_configuration_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_group_configuration_list._deserialize_aws_json_1_1(
                 data["LicenseAssetGroupConfigurations"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroup:
         import capo_license_manager.types.license_asset_ruleset_arn_list
 
         out["associated_license_asset_ruleset_ar_ns"] = (
-            capo_license_manager.types.license_asset_ruleset_arn_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_ruleset_arn_list._deserialize_aws_json_1_1(
                 data["AssociatedLicenseAssetRulesetARNs"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroup:
         import capo_license_manager.types.license_asset_group_property_list
 
         out["properties"] = (
-            capo_license_manager.types.license_asset_group_property_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_group_property_list._deserialize_aws_json_1_1(
                 data["Properties"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroup:
         import capo_license_manager.types.license_asset_group_status
 
         out["status"] = (
-            capo_license_manager.types.license_asset_group_status.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_group_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroup:
         import capo_license_manager.types.date_time
 
         out["latest_usage_analysis_time"] = (
-            capo_license_manager.types.date_time.deserialize_aws_json_1_1(
+            capo_license_manager.types.date_time._deserialize_aws_json_1_1(
                 data["LatestUsageAnalysisTime"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroup:
         import capo_license_manager.types.date_time
 
         out["latest_resource_discovery_time"] = (
-            capo_license_manager.types.date_time.deserialize_aws_json_1_1(
+            capo_license_manager.types.date_time._deserialize_aws_json_1_1(
                 data["LatestResourceDiscoveryTime"]
             )
         )

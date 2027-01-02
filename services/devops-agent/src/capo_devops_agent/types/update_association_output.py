@@ -18,12 +18,12 @@ class UpdateAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAssociationOutput:
+def _deserialize_json(data: dict) -> UpdateAssociationOutput:
     out: UpdateAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("association") is not None:
         import capo_devops_agent.types.association
 
-        out["association"] = capo_devops_agent.types.association.deserialize_json(
+        out["association"] = capo_devops_agent.types.association._deserialize_json(
             data["association"]
         )
     else:
@@ -31,24 +31,24 @@ def deserialize_json(data: dict) -> UpdateAssociationOutput:
     if data.get("webhook") is not None:
         import capo_devops_agent.types.generic_webhook
 
-        out["webhook"] = capo_devops_agent.types.generic_webhook.deserialize_json(
+        out["webhook"] = capo_devops_agent.types.generic_webhook._deserialize_json(
             data["webhook"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateAssociationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAssociationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "association" in value:
         import capo_devops_agent.types.association
 
-        out["association"] = capo_devops_agent.types.association.redact_sensitive(
+        out["association"] = capo_devops_agent.types.association._redact_sensitive(
             value["association"]
         )
     if "webhook" in value:
         import capo_devops_agent.types.generic_webhook
 
-        out["webhook"] = capo_devops_agent.types.generic_webhook.redact_sensitive(
+        out["webhook"] = capo_devops_agent.types.generic_webhook._redact_sensitive(
             value["webhook"]
         )
     return out

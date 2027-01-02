@@ -11,13 +11,13 @@ ReferenceDataSourceUpdates: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReferenceDataSourceUpdates) -> list:
+def _serialize_aws_json_1_1(value: ReferenceDataSourceUpdates) -> list:
     import capo_kinesis_analytics.types.reference_data_source_update
 
     out: list = []
     for item in value:
         out.append(
-            capo_kinesis_analytics.types.reference_data_source_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.reference_data_source_update._serialize_aws_json_1_1(
                 item
             )
         )

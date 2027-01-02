@@ -38,7 +38,7 @@ class CreateBusinessPlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateBusinessPlanRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateBusinessPlanRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "client_token" in value:
@@ -48,14 +48,14 @@ def serialize_aws_json_1_0(value: CreateBusinessPlanRequest) -> dict:
         import capo_partnercentral_account.types.date_time
 
         out["EndedAt"] = (
-            capo_partnercentral_account.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._serialize_aws_json_1_0(
                 value["ended_at"]
             )
         )
     import capo_partnercentral_account.types.business_plan_location
 
     out["Location"] = (
-        capo_partnercentral_account.types.business_plan_location.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.business_plan_location._serialize_aws_json_1_0(
             value["location"]
         )
     )
@@ -64,13 +64,15 @@ def serialize_aws_json_1_0(value: CreateBusinessPlanRequest) -> dict:
     if "tags" in value:
         import capo_partnercentral_account.types.tag_list
 
-        out["Tags"] = capo_partnercentral_account.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
+        out["Tags"] = (
+            capo_partnercentral_account.types.tag_list._serialize_aws_json_1_0(
+                value["tags"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: CreateBusinessPlanRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBusinessPlanRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "analysis_document" in value:
         out["analysis_document"] = "*** Sensitive Data Redacted ***"

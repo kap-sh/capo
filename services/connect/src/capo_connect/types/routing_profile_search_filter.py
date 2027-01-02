@@ -15,12 +15,12 @@ class RoutingProfileSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingProfileSearchFilter) -> dict:
+def _serialize_json(value: RoutingProfileSearchFilter) -> dict:
     out: dict = {}
     if "tag_filter" in value:
         import capo_connect.types.control_plane_tag_filter
 
-        out["TagFilter"] = capo_connect.types.control_plane_tag_filter.serialize_json(
+        out["TagFilter"] = capo_connect.types.control_plane_tag_filter._serialize_json(
             value["tag_filter"]
         )
     return out

@@ -11,12 +11,14 @@ AvailableModuleSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AvailableModuleSummaryList:
+def _deserialize_json(data: list) -> AvailableModuleSummaryList:
     import capo_rtbfabric.types.available_module_summary
 
     out: AvailableModuleSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rtbfabric.types.available_module_summary.deserialize_json(item))
+        out.append(
+            capo_rtbfabric.types.available_module_summary._deserialize_json(item)
+        )
     return out

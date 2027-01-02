@@ -17,12 +17,12 @@ class CreateAIAgentVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAIAgentVersionResponse:
+def _deserialize_json(data: dict) -> CreateAIAgentVersionResponse:
     out: CreateAIAgentVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("aiAgent") is not None:
         import capo_qconnect.types.ai_agent_data
 
-        out["ai_agent"] = capo_qconnect.types.ai_agent_data.deserialize_json(
+        out["ai_agent"] = capo_qconnect.types.ai_agent_data._deserialize_json(
             data["aiAgent"]
         )
     if data.get("versionNumber") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> CreateAIAgentVersionResponse:
     return out
 
 
-def redact_sensitive(value: CreateAIAgentVersionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAIAgentVersionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ai_agent" in value:
         import capo_qconnect.types.ai_agent_data
 
-        out["ai_agent"] = capo_qconnect.types.ai_agent_data.redact_sensitive(
+        out["ai_agent"] = capo_qconnect.types.ai_agent_data._redact_sensitive(
             value["ai_agent"]
         )
     return out

@@ -22,11 +22,11 @@ class AssociateAwsAccountWithPartnerAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateAwsAccountWithPartnerAccountRequest) -> dict:
+def _serialize_json(value: AssociateAwsAccountWithPartnerAccountRequest) -> dict:
     out: dict = {}
     import capo_iot_wireless.types.sidewalk_account_info
 
-    out["Sidewalk"] = capo_iot_wireless.types.sidewalk_account_info.serialize_json(
+    out["Sidewalk"] = capo_iot_wireless.types.sidewalk_account_info._serialize_json(
         value["sidewalk"]
     )
     if "client_request_token" in value:
@@ -34,11 +34,11 @@ def serialize_json(value: AssociateAwsAccountWithPartnerAccountRequest) -> dict:
     if "tags" in value:
         import capo_iot_wireless.types.tag_list
 
-        out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_iot_wireless.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AssociateAwsAccountWithPartnerAccountRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -46,7 +46,7 @@ def redact_sensitive(
         import capo_iot_wireless.types.sidewalk_account_info
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_account_info.redact_sensitive(
+            capo_iot_wireless.types.sidewalk_account_info._redact_sensitive(
                 value["sidewalk"]
             )
         )

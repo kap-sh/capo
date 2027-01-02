@@ -19,13 +19,13 @@ class UpdatePackageConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePackageConfigurationRequest) -> dict:
+def _serialize_json(value: UpdatePackageConfigurationRequest) -> dict:
     out: dict = {}
     if "version_update_by_jobs_config" in value:
         import capo_iot.types.version_update_by_jobs_config
 
         out["versionUpdateByJobsConfig"] = (
-            capo_iot.types.version_update_by_jobs_config.serialize_json(
+            capo_iot.types.version_update_by_jobs_config._serialize_json(
                 value["version_update_by_jobs_config"]
             )
         )

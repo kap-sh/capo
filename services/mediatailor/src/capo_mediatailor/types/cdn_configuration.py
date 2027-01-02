@@ -16,7 +16,7 @@ class CdnConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CdnConfiguration) -> dict:
+def _serialize_json(value: CdnConfiguration) -> dict:
     out: dict = {}
     if "ad_segment_url_prefix" in value:
         out["AdSegmentUrlPrefix"] = value["ad_segment_url_prefix"]
@@ -25,7 +25,7 @@ def serialize_json(value: CdnConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CdnConfiguration:
+def _deserialize_json(data: dict) -> CdnConfiguration:
     out: CdnConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AdSegmentUrlPrefix") is not None:
         out["ad_segment_url_prefix"] = data["AdSegmentUrlPrefix"]

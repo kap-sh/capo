@@ -23,7 +23,7 @@ class UpdateDataSetPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataSetPermissionsResponse:
+def _deserialize_json(data: dict) -> UpdateDataSetPermissionsResponse:
     out: UpdateDataSetPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSetArn") is not None:
         out["data_set_arn"] = data["DataSetArn"]

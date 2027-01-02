@@ -14,7 +14,7 @@ class FixedPercentage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FixedPercentage:
+def _deserialize_json(data: dict) -> FixedPercentage:
     out: FixedPercentage = {}  # type: ignore[typeddict-item]
     if data.get("percentageValue") is not None:
         out["percentage_value"] = data["percentageValue"]

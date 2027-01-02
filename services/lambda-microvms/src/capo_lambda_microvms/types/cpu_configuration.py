@@ -14,22 +14,22 @@ class CpuConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CpuConfiguration) -> dict:
+def _serialize_json(value: CpuConfiguration) -> dict:
     out: dict = {}
     import capo_lambda_microvms.types.architecture
 
-    out["architecture"] = capo_lambda_microvms.types.architecture.serialize_json(
+    out["architecture"] = capo_lambda_microvms.types.architecture._serialize_json(
         value["architecture"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> CpuConfiguration:
+def _deserialize_json(data: dict) -> CpuConfiguration:
     out: CpuConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("architecture") is not None:
         import capo_lambda_microvms.types.architecture
 
-        out["architecture"] = capo_lambda_microvms.types.architecture.deserialize_json(
+        out["architecture"] = capo_lambda_microvms.types.architecture._deserialize_json(
             data["architecture"]
         )
     else:

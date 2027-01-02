@@ -11,7 +11,7 @@ InventoryResultEntityList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InventoryResultEntityList:
+def _deserialize_aws_json_1_1(data: list) -> InventoryResultEntityList:
     import capo_ssm.types.inventory_result_entity
 
     out: InventoryResultEntityList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> InventoryResultEntityList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.inventory_result_entity.deserialize_aws_json_1_1(item)
+            capo_ssm.types.inventory_result_entity._deserialize_aws_json_1_1(item)
         )
     return out

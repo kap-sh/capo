@@ -18,13 +18,15 @@ class DescribeOrganizationsAccessOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeOrganizationsAccessOutput:
+def _deserialize_query(el: Element) -> DescribeOrganizationsAccessOutput:
     out: DescribeOrganizationsAccessOutput = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_cloudformation.types.organization_status
 
-        out["status"] = capo_cloudformation.types.organization_status.deserialize_query(
-            child_status
+        out["status"] = (
+            capo_cloudformation.types.organization_status._deserialize_query(
+                child_status
+            )
         )
     return out

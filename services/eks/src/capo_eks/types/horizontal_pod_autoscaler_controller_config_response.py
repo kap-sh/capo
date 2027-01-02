@@ -14,7 +14,7 @@ class HorizontalPodAutoscalerControllerConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HorizontalPodAutoscalerControllerConfigResponse:
+def _deserialize_json(data: dict) -> HorizontalPodAutoscalerControllerConfigResponse:
     out: HorizontalPodAutoscalerControllerConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("horizontalPodAutoscalerSyncPeriod") is not None:
         out["horizontal_pod_autoscaler_sync_period"] = data[

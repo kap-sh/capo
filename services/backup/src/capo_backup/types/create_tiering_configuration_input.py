@@ -22,19 +22,19 @@ class CreateTieringConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTieringConfigurationInput) -> dict:
+def _serialize_json(value: CreateTieringConfigurationInput) -> dict:
     out: dict = {}
     import capo_backup.types.tiering_configuration_input_for_create
 
     out["TieringConfiguration"] = (
-        capo_backup.types.tiering_configuration_input_for_create.serialize_json(
+        capo_backup.types.tiering_configuration_input_for_create._serialize_json(
             value["tiering_configuration"]
         )
     )
     if "tiering_configuration_tags" in value:
         import capo_backup.types.tags
 
-        out["TieringConfigurationTags"] = capo_backup.types.tags.serialize_json(
+        out["TieringConfigurationTags"] = capo_backup.types.tags._serialize_json(
             value["tiering_configuration_tags"]
         )
     if "creator_request_id" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: CreateTieringConfigurationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateTieringConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTieringConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tiering_configuration_tags" in value:
         out["tiering_configuration_tags"] = "*** Sensitive Data Redacted ***"

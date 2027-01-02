@@ -11,19 +11,19 @@ ServiceDetailSet: TypeAlias = list["capo_ec2.types.service_detail.ServiceDetail"
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ServiceDetailSet:
+def _deserialize_ec2_query(el: Element) -> ServiceDetailSet:
     import capo_ec2.types.service_detail
 
     out: ServiceDetailSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.service_detail.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.service_detail._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ServiceDetailSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ServiceDetailSet:
     import capo_ec2.types.service_detail
 
     out: ServiceDetailSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.service_detail.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.service_detail._deserialize_ec2_query(child))
     return out

@@ -17,7 +17,7 @@ class ExpenseCurrency(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpenseCurrency:
+def _deserialize_aws_json_1_1(data: dict) -> ExpenseCurrency:
     out: ExpenseCurrency = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseCurrency:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExpenseCurrency:
+def _deserialize_cbor(data: dict) -> ExpenseCurrency:
     out: ExpenseCurrency = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

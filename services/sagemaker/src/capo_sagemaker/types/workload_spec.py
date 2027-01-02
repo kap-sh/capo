@@ -19,7 +19,7 @@ WorkloadSpec: TypeAlias = WorkloadSpecInlineMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkloadSpec) -> dict:
+def _serialize_aws_json_1_1(value: WorkloadSpec) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"WorkloadSpec: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: WorkloadSpec) -> dict:
         raise SerializationError("WorkloadSpec: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkloadSpec:
+def _deserialize_aws_json_1_1(data: dict) -> WorkloadSpec:
     if data.get("Inline") is not None:
         return {"Inline": data["Inline"]}
     else:

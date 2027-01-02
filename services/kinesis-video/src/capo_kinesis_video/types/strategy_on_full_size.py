@@ -9,9 +9,9 @@ StrategyOnFullSize: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StrategyOnFullSize) -> str:
+def _serialize_json(value: StrategyOnFullSize) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StrategyOnFullSize:
+def _deserialize_json(data: str) -> StrategyOnFullSize:
     return cast(StrategyOnFullSize, data)

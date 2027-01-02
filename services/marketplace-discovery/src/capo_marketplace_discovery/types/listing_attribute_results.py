@@ -70,12 +70,12 @@ ListingAttributeResults: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingAttributeResults:
+def _deserialize_json(data: dict) -> ListingAttributeResults:
     if data.get("caseStudy") is not None:
         import capo_marketplace_discovery.types.case_study
 
         return {
-            "caseStudy": capo_marketplace_discovery.types.case_study.deserialize_json(
+            "caseStudy": capo_marketplace_discovery.types.case_study._deserialize_json(
                 data["caseStudy"]
             )
         }
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ListingAttributeResults:
         import capo_marketplace_discovery.types.specialization_detail
 
         return {
-            "specializationDetail": capo_marketplace_discovery.types.specialization_detail.deserialize_json(
+            "specializationDetail": capo_marketplace_discovery.types.specialization_detail._deserialize_json(
                 data["specializationDetail"]
             )
         }
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> ListingAttributeResults:
         import capo_marketplace_discovery.types.trust_center_source
 
         return {
-            "trustCenterSource": capo_marketplace_discovery.types.trust_center_source.deserialize_json(
+            "trustCenterSource": capo_marketplace_discovery.types.trust_center_source._deserialize_json(
                 data["trustCenterSource"]
             )
         }
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> ListingAttributeResults:
         import capo_marketplace_discovery.types.trust_center_certification_attribute
 
         return {
-            "trustCenterCertification": capo_marketplace_discovery.types.trust_center_certification_attribute.deserialize_json(
+            "trustCenterCertification": capo_marketplace_discovery.types.trust_center_certification_attribute._deserialize_json(
                 data["trustCenterCertification"]
             )
         }
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> ListingAttributeResults:
         import capo_marketplace_discovery.types.trust_center_document_attribute
 
         return {
-            "trustCenterDocument": capo_marketplace_discovery.types.trust_center_document_attribute.deserialize_json(
+            "trustCenterDocument": capo_marketplace_discovery.types.trust_center_document_attribute._deserialize_json(
                 data["trustCenterDocument"]
             )
         }
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> ListingAttributeResults:
         import capo_marketplace_discovery.types.trust_center_control
 
         return {
-            "trustCenterControl": capo_marketplace_discovery.types.trust_center_control.deserialize_json(
+            "trustCenterControl": capo_marketplace_discovery.types.trust_center_control._deserialize_json(
                 data["trustCenterControl"]
             )
         }
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> ListingAttributeResults:
         import capo_marketplace_discovery.types.trust_center_faq_attribute
 
         return {
-            "trustCenterFaq": capo_marketplace_discovery.types.trust_center_faq_attribute.deserialize_json(
+            "trustCenterFaq": capo_marketplace_discovery.types.trust_center_faq_attribute._deserialize_json(
                 data["trustCenterFaq"]
             )
         }
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> ListingAttributeResults:
         import capo_marketplace_discovery.types.trust_center_update_attribute
 
         return {
-            "trustCenterUpdate": capo_marketplace_discovery.types.trust_center_update_attribute.deserialize_json(
+            "trustCenterUpdate": capo_marketplace_discovery.types.trust_center_update_attribute._deserialize_json(
                 data["trustCenterUpdate"]
             )
         }

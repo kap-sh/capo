@@ -17,6 +17,6 @@ class GetMemoryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMemoryInput) -> dict:
+def _serialize_json(value: GetMemoryInput) -> dict:
     out: dict = {}
     return out

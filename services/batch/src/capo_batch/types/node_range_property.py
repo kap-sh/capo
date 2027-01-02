@@ -31,78 +31,78 @@ class NodeRangeProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeRangeProperty) -> dict:
+def _serialize_json(value: NodeRangeProperty) -> dict:
     out: dict = {}
     if "target_nodes" in value:
         out["targetNodes"] = value["target_nodes"]
     if "container" in value:
         import capo_batch.types.container_properties
 
-        out["container"] = capo_batch.types.container_properties.serialize_json(
+        out["container"] = capo_batch.types.container_properties._serialize_json(
             value["container"]
         )
     if "instance_types" in value:
         import capo_batch.types.string_list
 
-        out["instanceTypes"] = capo_batch.types.string_list.serialize_json(
+        out["instanceTypes"] = capo_batch.types.string_list._serialize_json(
             value["instance_types"]
         )
     if "ecs_properties" in value:
         import capo_batch.types.ecs_properties
 
-        out["ecsProperties"] = capo_batch.types.ecs_properties.serialize_json(
+        out["ecsProperties"] = capo_batch.types.ecs_properties._serialize_json(
             value["ecs_properties"]
         )
     if "eks_properties" in value:
         import capo_batch.types.eks_properties
 
-        out["eksProperties"] = capo_batch.types.eks_properties.serialize_json(
+        out["eksProperties"] = capo_batch.types.eks_properties._serialize_json(
             value["eks_properties"]
         )
     if "consumable_resource_properties" in value:
         import capo_batch.types.consumable_resource_properties
 
         out["consumableResourceProperties"] = (
-            capo_batch.types.consumable_resource_properties.serialize_json(
+            capo_batch.types.consumable_resource_properties._serialize_json(
                 value["consumable_resource_properties"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NodeRangeProperty:
+def _deserialize_json(data: dict) -> NodeRangeProperty:
     out: NodeRangeProperty = {}  # type: ignore[typeddict-item]
     if data.get("targetNodes") is not None:
         out["target_nodes"] = data["targetNodes"]
     if data.get("container") is not None:
         import capo_batch.types.container_properties
 
-        out["container"] = capo_batch.types.container_properties.deserialize_json(
+        out["container"] = capo_batch.types.container_properties._deserialize_json(
             data["container"]
         )
     if data.get("instanceTypes") is not None:
         import capo_batch.types.string_list
 
-        out["instance_types"] = capo_batch.types.string_list.deserialize_json(
+        out["instance_types"] = capo_batch.types.string_list._deserialize_json(
             data["instanceTypes"]
         )
     if data.get("ecsProperties") is not None:
         import capo_batch.types.ecs_properties
 
-        out["ecs_properties"] = capo_batch.types.ecs_properties.deserialize_json(
+        out["ecs_properties"] = capo_batch.types.ecs_properties._deserialize_json(
             data["ecsProperties"]
         )
     if data.get("eksProperties") is not None:
         import capo_batch.types.eks_properties
 
-        out["eks_properties"] = capo_batch.types.eks_properties.deserialize_json(
+        out["eks_properties"] = capo_batch.types.eks_properties._deserialize_json(
             data["eksProperties"]
         )
     if data.get("consumableResourceProperties") is not None:
         import capo_batch.types.consumable_resource_properties
 
         out["consumable_resource_properties"] = (
-            capo_batch.types.consumable_resource_properties.deserialize_json(
+            capo_batch.types.consumable_resource_properties._deserialize_json(
                 data["consumableResourceProperties"]
             )
         )

@@ -17,7 +17,7 @@ class UpdateEventIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventIntegrationRequest) -> dict:
+def _serialize_json(value: UpdateEventIntegrationRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]

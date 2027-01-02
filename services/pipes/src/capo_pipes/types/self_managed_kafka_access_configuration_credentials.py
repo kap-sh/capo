@@ -45,7 +45,7 @@ SelfManagedKafkaAccessConfigurationCredentials: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfManagedKafkaAccessConfigurationCredentials) -> dict:
+def _serialize_json(value: SelfManagedKafkaAccessConfigurationCredentials) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SelfManagedKafkaAccessConfigurationCredentials: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -64,7 +64,7 @@ def serialize_json(value: SelfManagedKafkaAccessConfigurationCredentials) -> dic
         )
 
 
-def deserialize_json(data: dict) -> SelfManagedKafkaAccessConfigurationCredentials:
+def _deserialize_json(data: dict) -> SelfManagedKafkaAccessConfigurationCredentials:
     if data.get("BasicAuth") is not None:
         return {"BasicAuth": data["BasicAuth"]}
     elif data.get("SaslScram512Auth") is not None:

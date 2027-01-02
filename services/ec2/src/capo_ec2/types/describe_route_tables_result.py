@@ -19,13 +19,13 @@ class DescribeRouteTablesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeRouteTablesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeRouteTablesResult:
     out: DescribeRouteTablesResult = {}  # type: ignore[typeddict-item]
     child_route_tables = el.find("routeTableSet")
     if child_route_tables is not None:
         import capo_ec2.types.route_table_list
 
-        out["route_tables"] = capo_ec2.types.route_table_list.deserialize_ec2_query(
+        out["route_tables"] = capo_ec2.types.route_table_list._deserialize_ec2_query(
             child_route_tables
         )
     child_next_token = el.find("nextToken")

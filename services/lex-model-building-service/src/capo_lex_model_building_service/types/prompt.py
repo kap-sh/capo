@@ -24,12 +24,14 @@ class Prompt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Prompt) -> dict:
+def _serialize_json(value: Prompt) -> dict:
     out: dict = {}
     import capo_lex_model_building_service.types.message_list
 
-    out["messages"] = capo_lex_model_building_service.types.message_list.serialize_json(
-        value["messages"]
+    out["messages"] = (
+        capo_lex_model_building_service.types.message_list._serialize_json(
+            value["messages"]
+        )
     )
     out["maxAttempts"] = value["max_attempts"]
     if "response_card" in value:
@@ -37,13 +39,13 @@ def serialize_json(value: Prompt) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Prompt:
+def _deserialize_json(data: dict) -> Prompt:
     out: Prompt = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:
         import capo_lex_model_building_service.types.message_list
 
         out["messages"] = (
-            capo_lex_model_building_service.types.message_list.deserialize_json(
+            capo_lex_model_building_service.types.message_list._deserialize_json(
                 data["messages"]
             )
         )

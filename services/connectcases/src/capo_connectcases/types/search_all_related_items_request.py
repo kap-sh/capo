@@ -29,7 +29,7 @@ class SearchAllRelatedItemsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchAllRelatedItemsRequest) -> dict:
+def _serialize_json(value: SearchAllRelatedItemsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -39,7 +39,7 @@ def serialize_json(value: SearchAllRelatedItemsRequest) -> dict:
         import capo_connectcases.types.related_item_filter_list
 
         out["filters"] = (
-            capo_connectcases.types.related_item_filter_list.serialize_json(
+            capo_connectcases.types.related_item_filter_list._serialize_json(
                 value["filters"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: SearchAllRelatedItemsRequest) -> dict:
         import capo_connectcases.types.search_all_related_items_sort_list
 
         out["sorts"] = (
-            capo_connectcases.types.search_all_related_items_sort_list.serialize_json(
+            capo_connectcases.types.search_all_related_items_sort_list._serialize_json(
                 value["sorts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchAllRelatedItemsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchAllRelatedItemsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         import capo_connectcases.types.related_item_filter_list
 
         out["filters"] = (
-            capo_connectcases.types.related_item_filter_list.redact_sensitive(
+            capo_connectcases.types.related_item_filter_list._redact_sensitive(
                 value["filters"]
             )
         )

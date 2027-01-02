@@ -20,7 +20,7 @@ class LegalTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LegalTerm:
+def _deserialize_json(data: dict) -> LegalTerm:
     out: LegalTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> LegalTerm:
     if data.get("type") is not None:
         import capo_marketplace_discovery.types.term_type
 
-        out["type"] = capo_marketplace_discovery.types.term_type.deserialize_json(
+        out["type"] = capo_marketplace_discovery.types.term_type._deserialize_json(
             data["type"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> LegalTerm:
         import capo_marketplace_discovery.types.document_list
 
         out["documents"] = (
-            capo_marketplace_discovery.types.document_list.deserialize_json(
+            capo_marketplace_discovery.types.document_list._deserialize_json(
                 data["documents"]
             )
         )

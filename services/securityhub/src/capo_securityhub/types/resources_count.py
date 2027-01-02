@@ -16,7 +16,7 @@ class ResourcesCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourcesCount:
+def _deserialize_json(data: dict) -> ResourcesCount:
     out: ResourcesCount = {}  # type: ignore[typeddict-item]
     if data.get("AllResources") is not None:
         out["all_resources"] = data["AllResources"]

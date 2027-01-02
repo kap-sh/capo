@@ -17,19 +17,19 @@ class OutputArtifact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputArtifact) -> dict:
+def _serialize_aws_json_1_1(value: OutputArtifact) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "files" in value:
         import capo_codepipeline.types.file_path_list
 
-        out["files"] = capo_codepipeline.types.file_path_list.serialize_aws_json_1_1(
+        out["files"] = capo_codepipeline.types.file_path_list._serialize_aws_json_1_1(
             value["files"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OutputArtifact:
+def _deserialize_aws_json_1_1(data: dict) -> OutputArtifact:
     out: OutputArtifact = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -38,26 +38,26 @@ def deserialize_aws_json_1_1(data: dict) -> OutputArtifact:
     if data.get("files") is not None:
         import capo_codepipeline.types.file_path_list
 
-        out["files"] = capo_codepipeline.types.file_path_list.deserialize_aws_json_1_1(
+        out["files"] = capo_codepipeline.types.file_path_list._deserialize_aws_json_1_1(
             data["files"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OutputArtifact) -> dict:
+def _serialize_cbor(value: OutputArtifact) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "files" in value:
         import capo_codepipeline.types.file_path_list
 
-        out["files"] = capo_codepipeline.types.file_path_list.serialize_cbor(
+        out["files"] = capo_codepipeline.types.file_path_list._serialize_cbor(
             value["files"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> OutputArtifact:
+def _deserialize_cbor(data: dict) -> OutputArtifact:
     out: OutputArtifact = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -66,7 +66,7 @@ def deserialize_cbor(data: dict) -> OutputArtifact:
     if data.get("files") is not None:
         import capo_codepipeline.types.file_path_list
 
-        out["files"] = capo_codepipeline.types.file_path_list.deserialize_cbor(
+        out["files"] = capo_codepipeline.types.file_path_list._deserialize_cbor(
             data["files"]
         )
     return out

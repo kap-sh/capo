@@ -27,12 +27,12 @@ class DescribeBudgetSpendForPrincipalRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBudgetSpendForPrincipalRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeBudgetSpendForPrincipalRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     import capo_budgets.types.spend_principal
 
-    out["Principal"] = capo_budgets.types.spend_principal.serialize_aws_json_1_1(
+    out["Principal"] = capo_budgets.types.spend_principal._serialize_aws_json_1_1(
         value["principal"]
     )
     if "max_results" in value:
@@ -42,12 +42,12 @@ def serialize_aws_json_1_1(value: DescribeBudgetSpendForPrincipalRequest) -> dic
     return out
 
 
-def redact_sensitive(value: DescribeBudgetSpendForPrincipalRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeBudgetSpendForPrincipalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal" in value:
         import capo_budgets.types.spend_principal
 
-        out["principal"] = capo_budgets.types.spend_principal.redact_sensitive(
+        out["principal"] = capo_budgets.types.spend_principal._redact_sensitive(
             value["principal"]
         )
     if "next_token" in value:

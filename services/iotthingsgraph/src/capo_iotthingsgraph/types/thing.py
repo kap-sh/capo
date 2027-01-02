@@ -17,7 +17,7 @@ class Thing(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Thing:
+def _deserialize_aws_json_1_1(data: dict) -> Thing:
     out: Thing = {}  # type: ignore[typeddict-item]
     if data.get("thingArn") is not None:
         out["thing_arn"] = data["thingArn"]

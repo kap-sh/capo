@@ -14,7 +14,7 @@ class GetCertificateSigningRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetCertificateSigningRequestOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetCertificateSigningRequestOutput:
     out: GetCertificateSigningRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("CertificateSigningRequest") is not None:
         out["certificate_signing_request"] = data["CertificateSigningRequest"]
@@ -23,7 +23,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCertificateSigningRequestOutput:
     return out
 
 
-def redact_sensitive(value: GetCertificateSigningRequestOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetCertificateSigningRequestOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate_signing_request" in value:
         out["certificate_signing_request"] = "*** Sensitive Data Redacted ***"

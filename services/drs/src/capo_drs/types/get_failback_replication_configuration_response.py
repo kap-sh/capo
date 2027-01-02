@@ -25,7 +25,7 @@ class GetFailbackReplicationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFailbackReplicationConfigurationResponse:
+def _deserialize_json(data: dict) -> GetFailbackReplicationConfigurationResponse:
     out: GetFailbackReplicationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("recoveryInstanceID") is not None:
         out["recovery_instance_id"] = data["recoveryInstanceID"]

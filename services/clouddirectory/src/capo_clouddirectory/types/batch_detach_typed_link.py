@@ -16,12 +16,12 @@ class BatchDetachTypedLink(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDetachTypedLink) -> dict:
+def _serialize_json(value: BatchDetachTypedLink) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.typed_link_specifier
 
     out["TypedLinkSpecifier"] = (
-        capo_clouddirectory.types.typed_link_specifier.serialize_json(
+        capo_clouddirectory.types.typed_link_specifier._serialize_json(
             value["typed_link_specifier"]
         )
     )

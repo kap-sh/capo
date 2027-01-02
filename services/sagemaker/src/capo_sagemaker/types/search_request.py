@@ -43,19 +43,19 @@ class SearchRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchRequest) -> dict:
     out: dict = {}
     if "resource" in value:
         import capo_sagemaker.types.resource_type
 
-        out["Resource"] = capo_sagemaker.types.resource_type.serialize_aws_json_1_1(
+        out["Resource"] = capo_sagemaker.types.resource_type._serialize_aws_json_1_1(
             value["resource"]
         )
     if "search_expression" in value:
         import capo_sagemaker.types.search_expression
 
         out["SearchExpression"] = (
-            capo_sagemaker.types.search_expression.serialize_aws_json_1_1(
+            capo_sagemaker.types.search_expression._serialize_aws_json_1_1(
                 value["search_expression"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: SearchRequest) -> dict:
         import capo_sagemaker.types.search_sort_order
 
         out["SortOrder"] = (
-            capo_sagemaker.types.search_sort_order.serialize_aws_json_1_1(
+            capo_sagemaker.types.search_sort_order._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: SearchRequest) -> dict:
         import capo_sagemaker.types.cross_account_filter_option
 
         out["CrossAccountFilterOption"] = (
-            capo_sagemaker.types.cross_account_filter_option.serialize_aws_json_1_1(
+            capo_sagemaker.types.cross_account_filter_option._serialize_aws_json_1_1(
                 value["cross_account_filter_option"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: SearchRequest) -> dict:
         import capo_sagemaker.types.visibility_conditions_list
 
         out["VisibilityConditions"] = (
-            capo_sagemaker.types.visibility_conditions_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.visibility_conditions_list._serialize_aws_json_1_1(
                 value["visibility_conditions"]
             )
         )

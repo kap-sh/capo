@@ -20,7 +20,7 @@ class CreatePolicyVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePolicyVersionRequest) -> dict:
+def _serialize_json(value: CreatePolicyVersionRequest) -> dict:
     out: dict = {}
     out["policyDocument"] = value["policy_document"]
     return out

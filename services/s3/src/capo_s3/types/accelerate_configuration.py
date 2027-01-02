@@ -16,11 +16,11 @@ class AccelerateConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AccelerateConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: AccelerateConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "status" in value:
         import capo_s3.types.bucket_accelerate_status
 
-        capo_s3.types.bucket_accelerate_status.serialize_xml(
+        capo_s3.types.bucket_accelerate_status._serialize_xml(
             value["status"], el, "Status"
         )

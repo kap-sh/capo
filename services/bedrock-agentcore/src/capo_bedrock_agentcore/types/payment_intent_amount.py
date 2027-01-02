@@ -19,20 +19,20 @@ class PaymentIntentAmount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentIntentAmount) -> dict:
+def _serialize_json(value: PaymentIntentAmount) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     import capo_bedrock_agentcore.types.payment_intent_currency
 
     out["currency"] = (
-        capo_bedrock_agentcore.types.payment_intent_currency.serialize_json(
+        capo_bedrock_agentcore.types.payment_intent_currency._serialize_json(
             value["currency"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PaymentIntentAmount:
+def _deserialize_json(data: dict) -> PaymentIntentAmount:
     out: PaymentIntentAmount = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> PaymentIntentAmount:
         import capo_bedrock_agentcore.types.payment_intent_currency
 
         out["currency"] = (
-            capo_bedrock_agentcore.types.payment_intent_currency.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent_currency._deserialize_json(
                 data["currency"]
             )
         )

@@ -19,33 +19,33 @@ class BatchCreateDelegationByAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchCreateDelegationByAssessmentResponse:
+def _deserialize_json(data: dict) -> BatchCreateDelegationByAssessmentResponse:
     out: BatchCreateDelegationByAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("delegations") is not None:
         import capo_auditmanager.types.delegations
 
-        out["delegations"] = capo_auditmanager.types.delegations.deserialize_json(
+        out["delegations"] = capo_auditmanager.types.delegations._deserialize_json(
             data["delegations"]
         )
     if data.get("errors") is not None:
         import capo_auditmanager.types.batch_create_delegation_by_assessment_errors
 
         out["errors"] = (
-            capo_auditmanager.types.batch_create_delegation_by_assessment_errors.deserialize_json(
+            capo_auditmanager.types.batch_create_delegation_by_assessment_errors._deserialize_json(
                 data["errors"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: BatchCreateDelegationByAssessmentResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "delegations" in value:
         import capo_auditmanager.types.delegations
 
-        out["delegations"] = capo_auditmanager.types.delegations.redact_sensitive(
+        out["delegations"] = capo_auditmanager.types.delegations._redact_sensitive(
             value["delegations"]
         )
     if "errors" in value:

@@ -16,13 +16,13 @@ class ResourceIntegrations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceIntegrations:
+def _deserialize_json(data: dict) -> ResourceIntegrations:
     out: ResourceIntegrations = {}  # type: ignore[typeddict-item]
     if data.get("resourceGroup") is not None:
         import capo_service_catalog_appregistry.types.resource_group
 
         out["resource_group"] = (
-            capo_service_catalog_appregistry.types.resource_group.deserialize_json(
+            capo_service_catalog_appregistry.types.resource_group._deserialize_json(
                 data["resourceGroup"]
             )
         )

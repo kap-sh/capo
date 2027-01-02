@@ -16,7 +16,7 @@ class GetBaselineOperationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBaselineOperationInput) -> dict:
+def _serialize_json(value: GetBaselineOperationInput) -> dict:
     out: dict = {}
     out["operationIdentifier"] = value["operation_identifier"]
     return out

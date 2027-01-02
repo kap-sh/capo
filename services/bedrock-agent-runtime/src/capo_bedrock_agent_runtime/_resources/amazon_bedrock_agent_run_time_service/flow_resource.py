@@ -100,7 +100,7 @@ class FlowResource:
             import capo_bedrock_agent_runtime.types.invoke_flow_request
 
             return (
-                capo_bedrock_agent_runtime.types.invoke_flow_request.redact_sensitive(
+                capo_bedrock_agent_runtime.types.invoke_flow_request._redact_sensitive(
                     input_
                 )
             )
@@ -111,12 +111,12 @@ class FlowResource:
             import capo_bedrock_agent_runtime.types.invoke_flow_response
 
             return (
-                capo_bedrock_agent_runtime.types.invoke_flow_response.redact_sensitive(
+                capo_bedrock_agent_runtime.types.invoke_flow_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeFlow", redact_input=_redact_input, redact_output=_redact_output
@@ -210,7 +210,7 @@ class AsyncFlowResource:
             import capo_bedrock_agent_runtime.types.invoke_flow_request
 
             return (
-                capo_bedrock_agent_runtime.types.invoke_flow_request.redact_sensitive(
+                capo_bedrock_agent_runtime.types.invoke_flow_request._redact_sensitive(
                     input_
                 )
             )
@@ -221,12 +221,12 @@ class AsyncFlowResource:
             import capo_bedrock_agent_runtime.types.invoke_flow_response
 
             return (
-                capo_bedrock_agent_runtime.types.invoke_flow_response.redact_sensitive(
+                capo_bedrock_agent_runtime.types.invoke_flow_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeFlow", redact_input=_redact_input, redact_output=_redact_output

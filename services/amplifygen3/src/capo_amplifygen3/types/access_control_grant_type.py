@@ -9,9 +9,9 @@ AccessControlGrantType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessControlGrantType) -> str:
+def _serialize_json(value: AccessControlGrantType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AccessControlGrantType:
+def _deserialize_json(data: str) -> AccessControlGrantType:
     return cast(AccessControlGrantType, data)

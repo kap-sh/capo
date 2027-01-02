@@ -11,7 +11,7 @@ class StopCodeReviewJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopCodeReviewJobInput) -> dict:
+def _serialize_json(value: StopCodeReviewJobInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     out["codeReviewJobId"] = value["code_review_job_id"]

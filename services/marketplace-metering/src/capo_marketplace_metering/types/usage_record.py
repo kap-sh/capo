@@ -45,12 +45,14 @@ class UsageRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageRecord) -> dict:
+def _serialize_aws_json_1_1(value: UsageRecord) -> dict:
     out: dict = {}
     import capo_marketplace_metering.types.timestamp
 
-    out["Timestamp"] = capo_marketplace_metering.types.timestamp.serialize_aws_json_1_1(
-        value["timestamp"]
+    out["Timestamp"] = (
+        capo_marketplace_metering.types.timestamp._serialize_aws_json_1_1(
+            value["timestamp"]
+        )
     )
     out["CustomerIdentifier"] = value.get("customer_identifier", "")
     out["Dimension"] = value["dimension"]
@@ -62,7 +64,7 @@ def serialize_aws_json_1_1(value: UsageRecord) -> dict:
         import capo_marketplace_metering.types.usage_allocations
 
         out["UsageAllocations"] = (
-            capo_marketplace_metering.types.usage_allocations.serialize_aws_json_1_1(
+            capo_marketplace_metering.types.usage_allocations._serialize_aws_json_1_1(
                 value["usage_allocations"]
             )
         )
@@ -73,13 +75,13 @@ def serialize_aws_json_1_1(value: UsageRecord) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UsageRecord:
+def _deserialize_aws_json_1_1(data: dict) -> UsageRecord:
     out: UsageRecord = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_marketplace_metering.types.timestamp
 
         out["timestamp"] = (
-            capo_marketplace_metering.types.timestamp.deserialize_aws_json_1_1(
+            capo_marketplace_metering.types.timestamp._deserialize_aws_json_1_1(
                 data["Timestamp"]
             )
         )
@@ -103,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> UsageRecord:
         import capo_marketplace_metering.types.usage_allocations
 
         out["usage_allocations"] = (
-            capo_marketplace_metering.types.usage_allocations.deserialize_aws_json_1_1(
+            capo_marketplace_metering.types.usage_allocations._deserialize_aws_json_1_1(
                 data["UsageAllocations"]
             )
         )

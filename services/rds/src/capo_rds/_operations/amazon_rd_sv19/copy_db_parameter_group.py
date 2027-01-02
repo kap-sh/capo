@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBParameterGroupAlreadyExists":
-            raise capo_rds.errors.db_parameter_group_already_exists_fault.DBParameterGroupAlreadyExistsFault.from_query(
+            raise capo_rds.errors.db_parameter_group_already_exists_fault.DBParameterGroupAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBParameterGroupNotFound":
-            raise capo_rds.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBParameterGroupQuotaExceeded":
-            raise capo_rds.errors.db_parameter_group_quota_exceeded_fault.DBParameterGroupQuotaExceededFault.from_query(
+            raise capo_rds.errors.db_parameter_group_quota_exceeded_fault.DBParameterGroupQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CopyDBParameterGroupResult")
     out: capo_rds.types.copy_db_parameter_group_result.CopyDBParameterGroupResult = (
-        capo_rds.types.copy_db_parameter_group_result.deserialize_query(
+        capo_rds.types.copy_db_parameter_group_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -72,7 +72,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CopyDBParameterGroupResult")
     out: capo_rds.types.copy_db_parameter_group_result.CopyDBParameterGroupResult = (
-        capo_rds.types.copy_db_parameter_group_result.deserialize_query(
+        capo_rds.types.copy_db_parameter_group_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -125,7 +125,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CopyDBParameterGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.copy_db_parameter_group_message.serialize_query(input_, pairs, "")
+    capo_rds.types.copy_db_parameter_group_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

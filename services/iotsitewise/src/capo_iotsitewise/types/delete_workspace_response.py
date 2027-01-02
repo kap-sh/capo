@@ -16,13 +16,13 @@ class DeleteWorkspaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWorkspaceResponse:
+def _deserialize_json(data: dict) -> DeleteWorkspaceResponse:
     out: DeleteWorkspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceStatus") is not None:
         import capo_iotsitewise.types.workspace_status
 
         out["workspace_status"] = (
-            capo_iotsitewise.types.workspace_status.deserialize_json(
+            capo_iotsitewise.types.workspace_status._deserialize_json(
                 data["workspaceStatus"]
             )
         )

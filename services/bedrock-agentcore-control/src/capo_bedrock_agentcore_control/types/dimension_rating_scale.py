@@ -31,7 +31,7 @@ DimensionRatingScale: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionRatingScale) -> dict:
+def _serialize_json(value: DimensionRatingScale) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DimensionRatingScale: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: DimensionRatingScale) -> dict:
         import capo_bedrock_agentcore_control.types.numerical_scale_definitions
 
         return {
-            "numerical": capo_bedrock_agentcore_control.types.numerical_scale_definitions.serialize_json(
+            "numerical": capo_bedrock_agentcore_control.types.numerical_scale_definitions._serialize_json(
                 value["numerical"]
             )
         }
@@ -48,7 +48,7 @@ def serialize_json(value: DimensionRatingScale) -> dict:
         import capo_bedrock_agentcore_control.types.categorical_scale_definitions
 
         return {
-            "categorical": capo_bedrock_agentcore_control.types.categorical_scale_definitions.serialize_json(
+            "categorical": capo_bedrock_agentcore_control.types.categorical_scale_definitions._serialize_json(
                 value["categorical"]
             )
         }
@@ -56,12 +56,12 @@ def serialize_json(value: DimensionRatingScale) -> dict:
         raise SerializationError("DimensionRatingScale: no variant present")
 
 
-def deserialize_json(data: dict) -> DimensionRatingScale:
+def _deserialize_json(data: dict) -> DimensionRatingScale:
     if data.get("numerical") is not None:
         import capo_bedrock_agentcore_control.types.numerical_scale_definitions
 
         return {
-            "numerical": capo_bedrock_agentcore_control.types.numerical_scale_definitions.deserialize_json(
+            "numerical": capo_bedrock_agentcore_control.types.numerical_scale_definitions._deserialize_json(
                 data["numerical"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DimensionRatingScale:
         import capo_bedrock_agentcore_control.types.categorical_scale_definitions
 
         return {
-            "categorical": capo_bedrock_agentcore_control.types.categorical_scale_definitions.deserialize_json(
+            "categorical": capo_bedrock_agentcore_control.types.categorical_scale_definitions._deserialize_json(
                 data["categorical"]
             )
         }

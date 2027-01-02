@@ -10,9 +10,9 @@ H265EndOfStreamMarkers: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265EndOfStreamMarkers) -> str:
+def _serialize_json(value: H265EndOfStreamMarkers) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265EndOfStreamMarkers:
+def _deserialize_json(data: str) -> H265EndOfStreamMarkers:
     return cast(H265EndOfStreamMarkers, data)

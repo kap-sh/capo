@@ -19,13 +19,13 @@ class ManagedDataIdentifierSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedDataIdentifierSummary:
+def _deserialize_json(data: dict) -> ManagedDataIdentifierSummary:
     out: ManagedDataIdentifierSummary = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_macie2.types.sensitive_data_item_category
 
         out["category"] = (
-            capo_macie2.types.sensitive_data_item_category.deserialize_json(
+            capo_macie2.types.sensitive_data_item_category._deserialize_json(
                 data["category"]
             )
         )

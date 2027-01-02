@@ -16,7 +16,7 @@ class StartingEventBatchCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartingEventBatchCondition:
+def _deserialize_aws_json_1_1(data: dict) -> StartingEventBatchCondition:
     out: StartingEventBatchCondition = {}  # type: ignore[typeddict-item]
     if data.get("BatchSize") is not None:
         out["batch_size"] = data["BatchSize"]

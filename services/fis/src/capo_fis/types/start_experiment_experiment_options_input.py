@@ -14,12 +14,12 @@ class StartExperimentExperimentOptionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartExperimentExperimentOptionsInput) -> dict:
+def _serialize_json(value: StartExperimentExperimentOptionsInput) -> dict:
     out: dict = {}
     if "actions_mode" in value:
         import capo_fis.types.actions_mode
 
-        out["actionsMode"] = capo_fis.types.actions_mode.serialize_json(
+        out["actionsMode"] = capo_fis.types.actions_mode._serialize_json(
             value["actions_mode"]
         )
     return out

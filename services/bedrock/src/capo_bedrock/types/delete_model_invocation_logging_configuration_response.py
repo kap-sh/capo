@@ -8,6 +8,6 @@ class DeleteModelInvocationLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteModelInvocationLoggingConfigurationResponse:
+def _deserialize_json(data: dict) -> DeleteModelInvocationLoggingConfigurationResponse:
     out: DeleteModelInvocationLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -21,13 +21,15 @@ class BatchAssociateCodeSecurityScanConfigurationResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchAssociateCodeSecurityScanConfigurationResponse:
+def _deserialize_json(
+    data: dict,
+) -> BatchAssociateCodeSecurityScanConfigurationResponse:
     out: BatchAssociateCodeSecurityScanConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("failedAssociations") is not None:
         import capo_inspector2.types.failed_association_result_list
 
         out["failed_associations"] = (
-            capo_inspector2.types.failed_association_result_list.deserialize_json(
+            capo_inspector2.types.failed_association_result_list._deserialize_json(
                 data["failedAssociations"]
             )
         )
@@ -35,7 +37,7 @@ def deserialize_json(data: dict) -> BatchAssociateCodeSecurityScanConfigurationR
         import capo_inspector2.types.successful_association_result_list
 
         out["successful_associations"] = (
-            capo_inspector2.types.successful_association_result_list.deserialize_json(
+            capo_inspector2.types.successful_association_result_list._deserialize_json(
                 data["successfulAssociations"]
             )
         )

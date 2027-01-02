@@ -81,7 +81,7 @@ class GetResponderGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResponderGatewayResponse:
+def _deserialize_json(data: dict) -> GetResponderGatewayResponse:
     out: GetResponderGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcId") is not None:
         out["vpc_id"] = data["vpcId"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> GetResponderGatewayResponse:
     if data.get("subnetIds") is not None:
         import capo_rtbfabric.types.subnet_id_list
 
-        out["subnet_ids"] = capo_rtbfabric.types.subnet_id_list.deserialize_json(
+        out["subnet_ids"] = capo_rtbfabric.types.subnet_id_list._deserialize_json(
             data["subnetIds"]
         )
     else:
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> GetResponderGatewayResponse:
         import capo_rtbfabric.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_rtbfabric.types.security_group_id_list.deserialize_json(
+            capo_rtbfabric.types.security_group_id_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> GetResponderGatewayResponse:
     if data.get("status") is not None:
         import capo_rtbfabric.types.responder_gateway_status
 
-        out["status"] = capo_rtbfabric.types.responder_gateway_status.deserialize_json(
+        out["status"] = capo_rtbfabric.types.responder_gateway_status._deserialize_json(
             data["status"]
         )
     else:
@@ -122,19 +122,19 @@ def deserialize_json(data: dict) -> GetResponderGatewayResponse:
     if data.get("createdAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["created_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("errorDetails") is not None:
         import capo_rtbfabric.types.error_details
 
-        out["error_details"] = capo_rtbfabric.types.error_details.deserialize_json(
+        out["error_details"] = capo_rtbfabric.types.error_details._deserialize_json(
             data["errorDetails"]
         )
     if data.get("domainName") is not None:
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> GetResponderGatewayResponse:
     if data.get("protocol") is not None:
         import capo_rtbfabric.types.protocol
 
-        out["protocol"] = capo_rtbfabric.types.protocol.deserialize_json(
+        out["protocol"] = capo_rtbfabric.types.protocol._deserialize_json(
             data["protocol"]
         )
     else:
@@ -156,14 +156,14 @@ def deserialize_json(data: dict) -> GetResponderGatewayResponse:
     if data.get("listenerConfig") is not None:
         import capo_rtbfabric.types.listener_config
 
-        out["listener_config"] = capo_rtbfabric.types.listener_config.deserialize_json(
+        out["listener_config"] = capo_rtbfabric.types.listener_config._deserialize_json(
             data["listenerConfig"]
         )
     if data.get("trustStoreConfiguration") is not None:
         import capo_rtbfabric.types.trust_store_configuration
 
         out["trust_store_configuration"] = (
-            capo_rtbfabric.types.trust_store_configuration.deserialize_json(
+            capo_rtbfabric.types.trust_store_configuration._deserialize_json(
                 data["trustStoreConfiguration"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> GetResponderGatewayResponse:
         import capo_rtbfabric.types.managed_endpoint_configuration
 
         out["managed_endpoint_configuration"] = (
-            capo_rtbfabric.types.managed_endpoint_configuration.deserialize_json(
+            capo_rtbfabric.types.managed_endpoint_configuration._deserialize_json(
                 data["managedEndpointConfiguration"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> GetResponderGatewayResponse:
     if data.get("tags") is not None:
         import capo_rtbfabric.types.tags_map
 
-        out["tags"] = capo_rtbfabric.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_rtbfabric.types.tags_map._deserialize_json(data["tags"])
     if data.get("activeLinksCount") is not None:
         out["active_links_count"] = data["activeLinksCount"]
     if data.get("totalLinksCount") is not None:
@@ -192,7 +192,7 @@ def deserialize_json(data: dict) -> GetResponderGatewayResponse:
     if data.get("gatewayType") is not None:
         import capo_rtbfabric.types.gateway_type
 
-        out["gateway_type"] = capo_rtbfabric.types.gateway_type.deserialize_json(
+        out["gateway_type"] = capo_rtbfabric.types.gateway_type._deserialize_json(
             data["gatewayType"]
         )
     if data.get("externalInboundEndpoint") is not None:
@@ -201,20 +201,20 @@ def deserialize_json(data: dict) -> GetResponderGatewayResponse:
         import capo_rtbfabric.types.client_routing_policy
 
         out["client_routing_policy"] = (
-            capo_rtbfabric.types.client_routing_policy.deserialize_json(
+            capo_rtbfabric.types.client_routing_policy._deserialize_json(
                 data["clientRoutingPolicy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetResponderGatewayResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetResponderGatewayResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trust_store_configuration" in value:
         import capo_rtbfabric.types.trust_store_configuration
 
         out["trust_store_configuration"] = (
-            capo_rtbfabric.types.trust_store_configuration.redact_sensitive(
+            capo_rtbfabric.types.trust_store_configuration._redact_sensitive(
                 value["trust_store_configuration"]
             )
         )
@@ -222,7 +222,7 @@ def redact_sensitive(value: GetResponderGatewayResponse) -> dict[str, Any]:
         import capo_rtbfabric.types.managed_endpoint_configuration
 
         out["managed_endpoint_configuration"] = (
-            capo_rtbfabric.types.managed_endpoint_configuration.redact_sensitive(
+            capo_rtbfabric.types.managed_endpoint_configuration._redact_sensitive(
                 value["managed_endpoint_configuration"]
             )
         )

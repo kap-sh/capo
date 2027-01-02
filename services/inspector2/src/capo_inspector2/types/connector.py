@@ -69,7 +69,7 @@ class Connector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Connector:
+def _deserialize_json(data: dict) -> Connector:
     out: Connector = {}  # type: ignore[typeddict-item]
     if data.get("connectorArn") is not None:
         out["connector_arn"] = data["connectorArn"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> Connector:
         import capo_inspector2.types.connector_cloud_provider
 
         out["provider"] = (
-            capo_inspector2.types.connector_cloud_provider.deserialize_json(
+            capo_inspector2.types.connector_cloud_provider._deserialize_json(
                 data["provider"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> Connector:
         import capo_inspector2.types.enablement_status
 
         out["enablement_status"] = (
-            capo_inspector2.types.enablement_status.deserialize_json(
+            capo_inspector2.types.enablement_status._deserialize_json(
                 data["enablementStatus"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> Connector:
     if data.get("health") is not None:
         import capo_inspector2.types.connector_health
 
-        out["health"] = capo_inspector2.types.connector_health.deserialize_json(
+        out["health"] = capo_inspector2.types.connector_health._deserialize_json(
             data["health"]
         )
     if data.get("createdAt") is not None:
@@ -132,8 +132,10 @@ def deserialize_json(data: dict) -> Connector:
     if data.get("azureRegions") is not None:
         import capo_inspector2.types.azure_region_list
 
-        out["azure_regions"] = capo_inspector2.types.azure_region_list.deserialize_json(
-            data["azureRegions"]
+        out["azure_regions"] = (
+            capo_inspector2.types.azure_region_list._deserialize_json(
+                data["azureRegions"]
+            )
         )
     if data.get("awsConfigConnectorArn") is not None:
         out["aws_config_connector_arn"] = data["awsConfigConnectorArn"]
@@ -141,14 +143,14 @@ def deserialize_json(data: dict) -> Connector:
         import capo_inspector2.types.azure_scope_configuration
 
         out["scope_configuration"] = (
-            capo_inspector2.types.azure_scope_configuration.deserialize_json(
+            capo_inspector2.types.azure_scope_configuration._deserialize_json(
                 data["scopeConfiguration"]
             )
         )
     if data.get("tags") is not None:
         import capo_inspector2.types.connector_tag_map
 
-        out["tags"] = capo_inspector2.types.connector_tag_map.deserialize_json(
+        out["tags"] = capo_inspector2.types.connector_tag_map._deserialize_json(
             data["tags"]
         )
     if data.get("autoInstallVMScanner") is not None:
@@ -156,14 +158,14 @@ def deserialize_json(data: dict) -> Connector:
     if data.get("gcpRegions") is not None:
         import capo_inspector2.types.gcp_region_list
 
-        out["gcp_regions"] = capo_inspector2.types.gcp_region_list.deserialize_json(
+        out["gcp_regions"] = capo_inspector2.types.gcp_region_list._deserialize_json(
             data["gcpRegions"]
         )
     if data.get("gcpScopeConfiguration") is not None:
         import capo_inspector2.types.gcp_scope_configuration
 
         out["gcp_scope_configuration"] = (
-            capo_inspector2.types.gcp_scope_configuration.deserialize_json(
+            capo_inspector2.types.gcp_scope_configuration._deserialize_json(
                 data["gcpScopeConfiguration"]
             )
         )

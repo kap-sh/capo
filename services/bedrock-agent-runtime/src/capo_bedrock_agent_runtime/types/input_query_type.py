@@ -6,5 +6,5 @@ InputQueryType: TypeAlias = Literal["TEXT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputQueryType) -> str:
+def _serialize_json(value: InputQueryType) -> str:
     return value

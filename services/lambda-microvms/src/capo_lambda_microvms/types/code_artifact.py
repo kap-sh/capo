@@ -19,7 +19,7 @@ CodeArtifact: TypeAlias = CodeArtifactUriMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeArtifact) -> dict:
+def _serialize_json(value: CodeArtifact) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CodeArtifact: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: CodeArtifact) -> dict:
         raise SerializationError("CodeArtifact: no variant present")
 
 
-def deserialize_json(data: dict) -> CodeArtifact:
+def _deserialize_json(data: dict) -> CodeArtifact:
     if data.get("uri") is not None:
         return {"uri": data["uri"]}
     else:

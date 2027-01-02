@@ -37,7 +37,7 @@ class ApiResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiResult) -> dict:
+def _serialize_json(value: ApiResult) -> dict:
     out: dict = {}
     out["actionGroup"] = value["action_group"]
     if "http_method" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: ApiResult) -> dict:
         import capo_bedrock_agent_runtime.types.confirmation_state
 
         out["confirmationState"] = (
-            capo_bedrock_agent_runtime.types.confirmation_state.serialize_json(
+            capo_bedrock_agent_runtime.types.confirmation_state._serialize_json(
                 value["confirmation_state"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: ApiResult) -> dict:
         import capo_bedrock_agent_runtime.types.response_state
 
         out["responseState"] = (
-            capo_bedrock_agent_runtime.types.response_state.serialize_json(
+            capo_bedrock_agent_runtime.types.response_state._serialize_json(
                 value["response_state"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: ApiResult) -> dict:
         import capo_bedrock_agent_runtime.types.response_body
 
         out["responseBody"] = (
-            capo_bedrock_agent_runtime.types.response_body.serialize_json(
+            capo_bedrock_agent_runtime.types.response_body._serialize_json(
                 value["response_body"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: ApiResult) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ApiResult:
+def _deserialize_json(data: dict) -> ApiResult:
     out: ApiResult = {}  # type: ignore[typeddict-item]
     if data.get("actionGroup") is not None:
         out["action_group"] = data["actionGroup"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> ApiResult:
         import capo_bedrock_agent_runtime.types.confirmation_state
 
         out["confirmation_state"] = (
-            capo_bedrock_agent_runtime.types.confirmation_state.deserialize_json(
+            capo_bedrock_agent_runtime.types.confirmation_state._deserialize_json(
                 data["confirmationState"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ApiResult:
         import capo_bedrock_agent_runtime.types.response_state
 
         out["response_state"] = (
-            capo_bedrock_agent_runtime.types.response_state.deserialize_json(
+            capo_bedrock_agent_runtime.types.response_state._deserialize_json(
                 data["responseState"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> ApiResult:
         import capo_bedrock_agent_runtime.types.response_body
 
         out["response_body"] = (
-            capo_bedrock_agent_runtime.types.response_body.deserialize_json(
+            capo_bedrock_agent_runtime.types.response_body._deserialize_json(
                 data["responseBody"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> ApiResult:
     return out
 
 
-def redact_sensitive(value: ApiResult) -> dict[str, Any]:
+def _redact_sensitive(value: ApiResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_path" in value:
         out["api_path"] = "*** Sensitive Data Redacted ***"

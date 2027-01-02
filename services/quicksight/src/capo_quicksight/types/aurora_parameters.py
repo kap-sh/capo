@@ -20,7 +20,7 @@ class AuroraParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuroraParameters) -> dict:
+def _serialize_json(value: AuroraParameters) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
@@ -28,7 +28,7 @@ def serialize_json(value: AuroraParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuroraParameters:
+def _deserialize_json(data: dict) -> AuroraParameters:
     out: AuroraParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

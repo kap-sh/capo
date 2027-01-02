@@ -10,9 +10,9 @@ NetworkAccessType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkAccessType) -> str:
+def _serialize_json(value: NetworkAccessType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NetworkAccessType:
+def _deserialize_json(data: str) -> NetworkAccessType:
     return cast(NetworkAccessType, data)

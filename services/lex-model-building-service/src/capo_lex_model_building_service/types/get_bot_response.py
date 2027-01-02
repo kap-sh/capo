@@ -78,7 +78,7 @@ class GetBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBotResponse:
+def _deserialize_json(data: dict) -> GetBotResponse:
     out: GetBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetBotResponse:
         import capo_lex_model_building_service.types.intent_list
 
         out["intents"] = (
-            capo_lex_model_building_service.types.intent_list.deserialize_json(
+            capo_lex_model_building_service.types.intent_list._deserialize_json(
                 data["intents"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> GetBotResponse:
         import capo_lex_model_building_service.types.prompt
 
         out["clarification_prompt"] = (
-            capo_lex_model_building_service.types.prompt.deserialize_json(
+            capo_lex_model_building_service.types.prompt._deserialize_json(
                 data["clarificationPrompt"]
             )
         )
@@ -110,14 +110,14 @@ def deserialize_json(data: dict) -> GetBotResponse:
         import capo_lex_model_building_service.types.statement
 
         out["abort_statement"] = (
-            capo_lex_model_building_service.types.statement.deserialize_json(
+            capo_lex_model_building_service.types.statement._deserialize_json(
                 data["abortStatement"]
             )
         )
     if data.get("status") is not None:
         import capo_lex_model_building_service.types.status
 
-        out["status"] = capo_lex_model_building_service.types.status.deserialize_json(
+        out["status"] = capo_lex_model_building_service.types.status._deserialize_json(
             data["status"]
         )
     if data.get("failureReason") is not None:
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> GetBotResponse:
         import capo_lex_model_building_service.types.timestamp
 
         out["last_updated_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["lastUpdatedDate"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> GetBotResponse:
         import capo_lex_model_building_service.types.timestamp
 
         out["created_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> GetBotResponse:
     if data.get("locale") is not None:
         import capo_lex_model_building_service.types.locale
 
-        out["locale"] = capo_lex_model_building_service.types.locale.deserialize_json(
+        out["locale"] = capo_lex_model_building_service.types.locale._deserialize_json(
             data["locale"]
         )
     if data.get("childDirected") is not None:

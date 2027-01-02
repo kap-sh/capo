@@ -41,13 +41,13 @@ class ProvisioningPreferences(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningPreferences) -> dict:
+def _serialize_aws_json_1_1(value: ProvisioningPreferences) -> dict:
     out: dict = {}
     if "stack_set_accounts" in value:
         import capo_service_catalog.types.stack_set_accounts
 
         out["StackSetAccounts"] = (
-            capo_service_catalog.types.stack_set_accounts.serialize_aws_json_1_1(
+            capo_service_catalog.types.stack_set_accounts._serialize_aws_json_1_1(
                 value["stack_set_accounts"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ProvisioningPreferences) -> dict:
         import capo_service_catalog.types.stack_set_regions
 
         out["StackSetRegions"] = (
-            capo_service_catalog.types.stack_set_regions.serialize_aws_json_1_1(
+            capo_service_catalog.types.stack_set_regions._serialize_aws_json_1_1(
                 value["stack_set_regions"]
             )
         )
@@ -77,13 +77,13 @@ def serialize_aws_json_1_1(value: ProvisioningPreferences) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisioningPreferences) -> dict:
+def _serialize_cbor(value: ProvisioningPreferences) -> dict:
     out: dict = {}
     if "stack_set_accounts" in value:
         import capo_service_catalog.types.stack_set_accounts
 
         out["StackSetAccounts"] = (
-            capo_service_catalog.types.stack_set_accounts.serialize_cbor(
+            capo_service_catalog.types.stack_set_accounts._serialize_cbor(
                 value["stack_set_accounts"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_cbor(value: ProvisioningPreferences) -> dict:
         import capo_service_catalog.types.stack_set_regions
 
         out["StackSetRegions"] = (
-            capo_service_catalog.types.stack_set_regions.serialize_cbor(
+            capo_service_catalog.types.stack_set_regions._serialize_cbor(
                 value["stack_set_regions"]
             )
         )

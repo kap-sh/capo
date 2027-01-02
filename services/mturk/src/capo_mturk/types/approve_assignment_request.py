@@ -20,7 +20,7 @@ class ApproveAssignmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApproveAssignmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: ApproveAssignmentRequest) -> dict:
     out: dict = {}
     out["AssignmentId"] = value["assignment_id"]
     if "requester_feedback" in value:

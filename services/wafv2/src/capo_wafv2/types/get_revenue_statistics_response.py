@@ -24,13 +24,13 @@ class GetRevenueStatisticsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRevenueStatisticsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRevenueStatisticsResponse:
     out: GetRevenueStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SourceStatistics") is not None:
         import capo_wafv2.types.source_statistics_list
 
         out["source_statistics"] = (
-            capo_wafv2.types.source_statistics_list.deserialize_aws_json_1_1(
+            capo_wafv2.types.source_statistics_list._deserialize_aws_json_1_1(
                 data["SourceStatistics"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetRevenueStatisticsResponse:
         import capo_wafv2.types.revenue_path_statistics_list
 
         out["revenue_path_statistics"] = (
-            capo_wafv2.types.revenue_path_statistics_list.deserialize_aws_json_1_1(
+            capo_wafv2.types.revenue_path_statistics_list._deserialize_aws_json_1_1(
                 data["RevenuePathStatistics"]
             )
         )

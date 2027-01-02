@@ -19,13 +19,13 @@ class ListCodeReviewJobTasksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCodeReviewJobTasksOutput:
+def _deserialize_json(data: dict) -> ListCodeReviewJobTasksOutput:
     out: ListCodeReviewJobTasksOutput = {}  # type: ignore[typeddict-item]
     if data.get("codeReviewJobTaskSummaries") is not None:
         import capo_securityagent.types.code_review_job_task_summary_list
 
         out["code_review_job_task_summaries"] = (
-            capo_securityagent.types.code_review_job_task_summary_list.deserialize_json(
+            capo_securityagent.types.code_review_job_task_summary_list._deserialize_json(
                 data["codeReviewJobTaskSummaries"]
             )
         )

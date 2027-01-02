@@ -27,7 +27,7 @@ class VisaAmexDerivationOutputs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VisaAmexDerivationOutputs:
+def _deserialize_json(data: dict) -> VisaAmexDerivationOutputs:
     out: VisaAmexDerivationOutputs = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizationRequestKeyArn") is not None:
         out["authorization_request_key_arn"] = data["AuthorizationRequestKeyArn"]

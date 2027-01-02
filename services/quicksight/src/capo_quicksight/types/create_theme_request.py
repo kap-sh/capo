@@ -42,7 +42,7 @@ class CreateThemeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateThemeRequest) -> dict:
+def _serialize_json(value: CreateThemeRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["BaseThemeId"] = value["base_theme_id"]
@@ -50,19 +50,19 @@ def serialize_json(value: CreateThemeRequest) -> dict:
         out["VersionDescription"] = value["version_description"]
     import capo_quicksight.types.theme_configuration
 
-    out["Configuration"] = capo_quicksight.types.theme_configuration.serialize_json(
+    out["Configuration"] = capo_quicksight.types.theme_configuration._serialize_json(
         value["configuration"]
     )
     if "permissions" in value:
         import capo_quicksight.types.resource_permission_list
 
         out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
+            capo_quicksight.types.resource_permission_list._serialize_json(
                 value["permissions"]
             )
         )
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     return out

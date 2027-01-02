@@ -14,13 +14,13 @@ class ValidateNotifyCodeVerificationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidateNotifyCodeVerificationOutput:
+def _deserialize_json(data: dict) -> ValidateNotifyCodeVerificationOutput:
     out: ValidateNotifyCodeVerificationOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_endusermessaging.types.verification_status
 
         out["status"] = (
-            capo_endusermessaging.types.verification_status.deserialize_json(
+            capo_endusermessaging.types.verification_status._deserialize_json(
                 data["status"]
             )
         )

@@ -17,13 +17,13 @@ class GetPropertyValueHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPropertyValueHistoryResponse:
+def _deserialize_json(data: dict) -> GetPropertyValueHistoryResponse:
     out: GetPropertyValueHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("propertyValues") is not None:
         import capo_iottwinmaker.types.property_value_list
 
         out["property_values"] = (
-            capo_iottwinmaker.types.property_value_list.deserialize_json(
+            capo_iottwinmaker.types.property_value_list._deserialize_json(
                 data["propertyValues"]
             )
         )

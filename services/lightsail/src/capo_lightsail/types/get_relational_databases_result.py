@@ -19,13 +19,13 @@ class GetRelationalDatabasesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabasesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabasesResult:
     out: GetRelationalDatabasesResult = {}  # type: ignore[typeddict-item]
     if data.get("relationalDatabases") is not None:
         import capo_lightsail.types.relational_database_list
 
         out["relational_databases"] = (
-            capo_lightsail.types.relational_database_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_list._deserialize_aws_json_1_1(
                 data["relationalDatabases"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabasesResult:
     return out
 
 
-def redact_sensitive(value: GetRelationalDatabasesResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetRelationalDatabasesResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "relational_databases" in value:
         import capo_lightsail.types.relational_database_list
 
         out["relational_databases"] = (
-            capo_lightsail.types.relational_database_list.redact_sensitive(
+            capo_lightsail.types.relational_database_list._redact_sensitive(
                 value["relational_databases"]
             )
         )

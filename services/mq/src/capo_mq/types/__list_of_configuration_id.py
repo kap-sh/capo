@@ -11,12 +11,12 @@ __listOfConfigurationId: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfConfigurationId:
+def _deserialize_json(data: list) -> __listOfConfigurationId:
     import capo_mq.types.configuration_id
 
     out: __listOfConfigurationId = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mq.types.configuration_id.deserialize_json(item))
+        out.append(capo_mq.types.configuration_id._deserialize_json(item))
     return out

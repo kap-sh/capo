@@ -19,7 +19,7 @@ class ResponseHeadersPolicyServerTimingHeadersConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyServerTimingHeadersConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -36,7 +36,7 @@ def serialize_xml(
         )
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicyServerTimingHeadersConfig:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicyServerTimingHeadersConfig:
     out: ResponseHeadersPolicyServerTimingHeadersConfig = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:

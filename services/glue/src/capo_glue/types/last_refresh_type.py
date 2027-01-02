@@ -9,9 +9,9 @@ LastRefreshType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LastRefreshType) -> str:
+def _serialize_aws_json_1_1(value: LastRefreshType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LastRefreshType:
+def _deserialize_aws_json_1_1(data: str) -> LastRefreshType:
     return cast(LastRefreshType, data)

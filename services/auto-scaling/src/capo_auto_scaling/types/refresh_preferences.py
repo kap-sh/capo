@@ -62,7 +62,7 @@ class RefreshPreferences(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RefreshPreferences, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -75,7 +75,7 @@ def serialize_query(
     if "checkpoint_percentages" in value:
         import capo_auto_scaling.types.checkpoint_percentages
 
-        capo_auto_scaling.types.checkpoint_percentages.serialize_query(
+        capo_auto_scaling.types.checkpoint_percentages._serialize_query(
             value["checkpoint_percentages"], pairs, f"{key_prefix}CheckpointPercentages"
         )
     if "checkpoint_delay" in value:
@@ -91,7 +91,7 @@ def serialize_query(
     if "scale_in_protected_instances" in value:
         import capo_auto_scaling.types.scale_in_protected_instances
 
-        capo_auto_scaling.types.scale_in_protected_instances.serialize_query(
+        capo_auto_scaling.types.scale_in_protected_instances._serialize_query(
             value["scale_in_protected_instances"],
             pairs,
             f"{key_prefix}ScaleInProtectedInstances",
@@ -99,13 +99,13 @@ def serialize_query(
     if "standby_instances" in value:
         import capo_auto_scaling.types.standby_instances
 
-        capo_auto_scaling.types.standby_instances.serialize_query(
+        capo_auto_scaling.types.standby_instances._serialize_query(
             value["standby_instances"], pairs, f"{key_prefix}StandbyInstances"
         )
     if "alarm_specification" in value:
         import capo_auto_scaling.types.alarm_specification
 
-        capo_auto_scaling.types.alarm_specification.serialize_query(
+        capo_auto_scaling.types.alarm_specification._serialize_query(
             value["alarm_specification"], pairs, f"{key_prefix}AlarmSpecification"
         )
     if "max_healthy_percentage" in value:
@@ -116,7 +116,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}BakeTime", str(value["bake_time"])))
 
 
-def deserialize_query(el: Element) -> RefreshPreferences:
+def _deserialize_query(el: Element) -> RefreshPreferences:
     out: RefreshPreferences = {}  # type: ignore[typeddict-item]
     child_min_healthy_percentage = el.find("MinHealthyPercentage")
     if child_min_healthy_percentage is not None:
@@ -129,7 +129,7 @@ def deserialize_query(el: Element) -> RefreshPreferences:
         import capo_auto_scaling.types.checkpoint_percentages
 
         out["checkpoint_percentages"] = (
-            capo_auto_scaling.types.checkpoint_percentages.deserialize_query(
+            capo_auto_scaling.types.checkpoint_percentages._deserialize_query(
                 child_checkpoint_percentages
             )
         )
@@ -147,7 +147,7 @@ def deserialize_query(el: Element) -> RefreshPreferences:
         import capo_auto_scaling.types.scale_in_protected_instances
 
         out["scale_in_protected_instances"] = (
-            capo_auto_scaling.types.scale_in_protected_instances.deserialize_query(
+            capo_auto_scaling.types.scale_in_protected_instances._deserialize_query(
                 child_scale_in_protected_instances
             )
         )
@@ -156,7 +156,7 @@ def deserialize_query(el: Element) -> RefreshPreferences:
         import capo_auto_scaling.types.standby_instances
 
         out["standby_instances"] = (
-            capo_auto_scaling.types.standby_instances.deserialize_query(
+            capo_auto_scaling.types.standby_instances._deserialize_query(
                 child_standby_instances
             )
         )
@@ -165,7 +165,7 @@ def deserialize_query(el: Element) -> RefreshPreferences:
         import capo_auto_scaling.types.alarm_specification
 
         out["alarm_specification"] = (
-            capo_auto_scaling.types.alarm_specification.deserialize_query(
+            capo_auto_scaling.types.alarm_specification._deserialize_query(
                 child_alarm_specification
             )
         )

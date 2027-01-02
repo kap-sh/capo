@@ -18,14 +18,14 @@ class EnableRouteServerPropagationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EnableRouteServerPropagationResult:
+def _deserialize_ec2_query(el: Element) -> EnableRouteServerPropagationResult:
     out: EnableRouteServerPropagationResult = {}  # type: ignore[typeddict-item]
     child_route_server_propagation = el.find("routeServerPropagation")
     if child_route_server_propagation is not None:
         import capo_ec2.types.route_server_propagation
 
         out["route_server_propagation"] = (
-            capo_ec2.types.route_server_propagation.deserialize_ec2_query(
+            capo_ec2.types.route_server_propagation._deserialize_ec2_query(
                 child_route_server_propagation
             )
         )

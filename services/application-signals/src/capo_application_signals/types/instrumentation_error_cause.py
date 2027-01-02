@@ -14,9 +14,9 @@ InstrumentationErrorCause: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstrumentationErrorCause) -> str:
+def _serialize_json(value: InstrumentationErrorCause) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InstrumentationErrorCause:
+def _deserialize_json(data: str) -> InstrumentationErrorCause:
     return cast(InstrumentationErrorCause, data)

@@ -17,11 +17,11 @@ class FieldsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldsConfiguration) -> dict:
+def _serialize_json(value: FieldsConfiguration) -> dict:
     out: dict = {}
     import capo_connectcases.types.field_identifier_list
 
-    out["fieldIds"] = capo_connectcases.types.field_identifier_list.serialize_json(
+    out["fieldIds"] = capo_connectcases.types.field_identifier_list._serialize_json(
         value["field_ids"]
     )
     out["sourceCaseId"] = value["source_case_id"]

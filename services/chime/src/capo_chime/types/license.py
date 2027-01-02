@@ -11,9 +11,9 @@ License: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: License) -> str:
+def _serialize_json(value: License) -> str:
     return value
 
 
-def deserialize_json(data: str) -> License:
+def _deserialize_json(data: str) -> License:
     return cast(License, data)

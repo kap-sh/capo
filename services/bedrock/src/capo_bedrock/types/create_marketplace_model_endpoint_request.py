@@ -33,12 +33,12 @@ class CreateMarketplaceModelEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMarketplaceModelEndpointRequest) -> dict:
+def _serialize_json(value: CreateMarketplaceModelEndpointRequest) -> dict:
     out: dict = {}
     out["modelSourceIdentifier"] = value["model_source_identifier"]
     import capo_bedrock.types.endpoint_config
 
-    out["endpointConfig"] = capo_bedrock.types.endpoint_config.serialize_json(
+    out["endpointConfig"] = capo_bedrock.types.endpoint_config._serialize_json(
         value["endpoint_config"]
     )
     if "accept_eula" in value:
@@ -49,5 +49,5 @@ def serialize_json(value: CreateMarketplaceModelEndpointRequest) -> dict:
     if "tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock.types.tag_list._serialize_json(value["tags"])
     return out

@@ -13,7 +13,7 @@ class IdlePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdlePolicy) -> dict:
+def _serialize_json(value: IdlePolicy) -> dict:
     out: dict = {}
     out["maxIdleDurationSeconds"] = value["max_idle_duration_seconds"]
     out["suspendedDurationSeconds"] = value["suspended_duration_seconds"]
@@ -21,7 +21,7 @@ def serialize_json(value: IdlePolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IdlePolicy:
+def _deserialize_json(data: dict) -> IdlePolicy:
     out: IdlePolicy = {}  # type: ignore[typeddict-item]
     if data.get("maxIdleDurationSeconds") is not None:
         out["max_idle_duration_seconds"] = data["maxIdleDurationSeconds"]

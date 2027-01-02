@@ -14,12 +14,14 @@ class DescribeIdentityUsageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeIdentityUsageResponse:
+def _deserialize_json(data: dict) -> DescribeIdentityUsageResponse:
     out: DescribeIdentityUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityUsage") is not None:
         import capo_cognito_sync.types.identity_usage
 
-        out["identity_usage"] = capo_cognito_sync.types.identity_usage.deserialize_json(
-            data["IdentityUsage"]
+        out["identity_usage"] = (
+            capo_cognito_sync.types.identity_usage._deserialize_json(
+                data["IdentityUsage"]
+            )
         )
     return out

@@ -29,7 +29,7 @@ class TestStateOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TestStateOutput:
+def _deserialize_aws_json_1_0(data: dict) -> TestStateOutput:
     out: TestStateOutput = {}  # type: ignore[typeddict-item]
     if data.get("output") is not None:
         out["output"] = data["output"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> TestStateOutput:
         import capo_sfn.types.inspection_data
 
         out["inspection_data"] = (
-            capo_sfn.types.inspection_data.deserialize_aws_json_1_0(
+            capo_sfn.types.inspection_data._deserialize_aws_json_1_0(
                 data["inspectionData"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_aws_json_1_0(data: dict) -> TestStateOutput:
     if data.get("status") is not None:
         import capo_sfn.types.test_execution_status
 
-        out["status"] = capo_sfn.types.test_execution_status.deserialize_aws_json_1_0(
+        out["status"] = capo_sfn.types.test_execution_status._deserialize_aws_json_1_0(
             data["status"]
         )
     return out
 
 
-def redact_sensitive(value: TestStateOutput) -> dict[str, Any]:
+def _redact_sensitive(value: TestStateOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "output" in value:
         out["output"] = "*** Sensitive Data Redacted ***"

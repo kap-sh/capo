@@ -14,9 +14,9 @@ ScalingBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScalingBehavior) -> str:
+def _serialize_json(value: ScalingBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ScalingBehavior:
+def _deserialize_json(data: str) -> ScalingBehavior:
     return cast(ScalingBehavior, data)

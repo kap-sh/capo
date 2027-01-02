@@ -13,20 +13,20 @@ Phase1IntegrityAlgorithmsList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Phase1IntegrityAlgorithmsList:
+def _deserialize_ec2_query(el: Element) -> Phase1IntegrityAlgorithmsList:
     import capo_ec2.types.phase1_integrity_algorithms_list_value
 
     out: Phase1IntegrityAlgorithmsList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.phase1_integrity_algorithms_list_value.deserialize_ec2_query(
+            capo_ec2.types.phase1_integrity_algorithms_list_value._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> Phase1IntegrityAlgorithmsList:
     import capo_ec2.types.phase1_integrity_algorithms_list_value
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: Phase1IntegrityAlgorithmsList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.phase1_integrity_algorithms_list_value.deserialize_ec2_query(
+            capo_ec2.types.phase1_integrity_algorithms_list_value._deserialize_ec2_query(
                 child
             )
         )

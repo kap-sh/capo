@@ -11,21 +11,21 @@ EvaluationFormItemsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemsList) -> list:
+def _serialize_json(value: EvaluationFormItemsList) -> list:
     import capo_connect.types.evaluation_form_item
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.evaluation_form_item.serialize_json(item))
+        out.append(capo_connect.types.evaluation_form_item._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EvaluationFormItemsList:
+def _deserialize_json(data: list) -> EvaluationFormItemsList:
     import capo_connect.types.evaluation_form_item
 
     out: EvaluationFormItemsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.evaluation_form_item.deserialize_json(item))
+        out.append(capo_connect.types.evaluation_form_item._deserialize_json(item))
     return out

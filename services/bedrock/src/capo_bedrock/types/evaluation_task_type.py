@@ -12,9 +12,9 @@ EvaluationTaskType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationTaskType) -> str:
+def _serialize_json(value: EvaluationTaskType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluationTaskType:
+def _deserialize_json(data: str) -> EvaluationTaskType:
     return cast(EvaluationTaskType, data)

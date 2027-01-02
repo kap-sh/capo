@@ -9,9 +9,9 @@ SseType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SseType) -> str:
+def _serialize_json(value: SseType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SseType:
+def _deserialize_json(data: str) -> SseType:
     return cast(SseType, data)

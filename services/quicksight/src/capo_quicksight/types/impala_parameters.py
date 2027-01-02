@@ -23,7 +23,7 @@ class ImpalaParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImpalaParameters) -> dict:
+def _serialize_json(value: ImpalaParameters) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
@@ -33,7 +33,7 @@ def serialize_json(value: ImpalaParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImpalaParameters:
+def _deserialize_json(data: dict) -> ImpalaParameters:
     out: ImpalaParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

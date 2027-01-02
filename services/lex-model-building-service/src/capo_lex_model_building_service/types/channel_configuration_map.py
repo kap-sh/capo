@@ -12,7 +12,7 @@ ChannelConfigurationMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelConfigurationMap:
+def _deserialize_json(data: dict) -> ChannelConfigurationMap:
     out: ChannelConfigurationMap = {}
     for key, value in data.items():
         if value is None:

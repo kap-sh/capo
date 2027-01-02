@@ -61,7 +61,7 @@ class ContainerDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
+def _serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
     out: dict = {}
     if "container_hostname" in value:
         out["ContainerHostname"] = value["container_hostname"]
@@ -70,13 +70,13 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
     if "image_config" in value:
         import capo_sagemaker.types.image_config
 
-        out["ImageConfig"] = capo_sagemaker.types.image_config.serialize_aws_json_1_1(
+        out["ImageConfig"] = capo_sagemaker.types.image_config._serialize_aws_json_1_1(
             value["image_config"]
         )
     if "mode" in value:
         import capo_sagemaker.types.container_mode
 
-        out["Mode"] = capo_sagemaker.types.container_mode.serialize_aws_json_1_1(
+        out["Mode"] = capo_sagemaker.types.container_mode._serialize_aws_json_1_1(
             value["mode"]
         )
     if "model_data_url" in value:
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
         import capo_sagemaker.types.model_data_source
 
         out["ModelDataSource"] = (
-            capo_sagemaker.types.model_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_data_source._serialize_aws_json_1_1(
                 value["model_data_source"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
         import capo_sagemaker.types.additional_model_data_sources
 
         out["AdditionalModelDataSources"] = (
-            capo_sagemaker.types.additional_model_data_sources.serialize_aws_json_1_1(
+            capo_sagemaker.types.additional_model_data_sources._serialize_aws_json_1_1(
                 value["additional_model_data_sources"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
         import capo_sagemaker.types.environment_map
 
         out["Environment"] = (
-            capo_sagemaker.types.environment_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.environment_map._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
         import capo_sagemaker.types.multi_model_config
 
         out["MultiModelConfig"] = (
-            capo_sagemaker.types.multi_model_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.multi_model_config._serialize_aws_json_1_1(
                 value["multi_model_config"]
             )
         )
@@ -121,14 +121,14 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
         import capo_sagemaker.types.container_metrics_config
 
         out["ContainerMetricsConfig"] = (
-            capo_sagemaker.types.container_metrics_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.container_metrics_config._serialize_aws_json_1_1(
                 value["container_metrics_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
     out: ContainerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ContainerHostname") is not None:
         out["container_hostname"] = data["ContainerHostname"]
@@ -138,14 +138,14 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_sagemaker.types.image_config
 
         out["image_config"] = (
-            capo_sagemaker.types.image_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.image_config._deserialize_aws_json_1_1(
                 data["ImageConfig"]
             )
         )
     if data.get("Mode") is not None:
         import capo_sagemaker.types.container_mode
 
-        out["mode"] = capo_sagemaker.types.container_mode.deserialize_aws_json_1_1(
+        out["mode"] = capo_sagemaker.types.container_mode._deserialize_aws_json_1_1(
             data["Mode"]
         )
     if data.get("ModelDataUrl") is not None:
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_sagemaker.types.model_data_source
 
         out["model_data_source"] = (
-            capo_sagemaker.types.model_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_data_source._deserialize_aws_json_1_1(
                 data["ModelDataSource"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_sagemaker.types.additional_model_data_sources
 
         out["additional_model_data_sources"] = (
-            capo_sagemaker.types.additional_model_data_sources.deserialize_aws_json_1_1(
+            capo_sagemaker.types.additional_model_data_sources._deserialize_aws_json_1_1(
                 data["AdditionalModelDataSources"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_sagemaker.types.environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_sagemaker.types.multi_model_config
 
         out["multi_model_config"] = (
-            capo_sagemaker.types.multi_model_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.multi_model_config._deserialize_aws_json_1_1(
                 data["MultiModelConfig"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_sagemaker.types.container_metrics_config
 
         out["container_metrics_config"] = (
-            capo_sagemaker.types.container_metrics_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.container_metrics_config._deserialize_aws_json_1_1(
                 data["ContainerMetricsConfig"]
             )
         )

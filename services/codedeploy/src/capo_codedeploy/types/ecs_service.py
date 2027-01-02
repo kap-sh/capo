@@ -17,7 +17,7 @@ class ECSService(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ECSService) -> dict:
+def _serialize_aws_json_1_1(value: ECSService) -> dict:
     out: dict = {}
     if "service_name" in value:
         out["serviceName"] = value["service_name"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: ECSService) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ECSService:
+def _deserialize_aws_json_1_1(data: dict) -> ECSService:
     out: ECSService = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:
         out["service_name"] = data["serviceName"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> ECSService:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ECSService) -> dict:
+def _serialize_cbor(value: ECSService) -> dict:
     out: dict = {}
     if "service_name" in value:
         out["serviceName"] = value["service_name"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: ECSService) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ECSService:
+def _deserialize_cbor(data: dict) -> ECSService:
     out: ECSService = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:
         out["service_name"] = data["serviceName"]

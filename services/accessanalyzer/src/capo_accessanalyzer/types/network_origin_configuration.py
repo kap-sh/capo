@@ -30,7 +30,7 @@ NetworkOriginConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkOriginConfiguration) -> dict:
+def _serialize_json(value: NetworkOriginConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"NetworkOriginConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: NetworkOriginConfiguration) -> dict:
         import capo_accessanalyzer.types.vpc_configuration
 
         return {
-            "vpcConfiguration": capo_accessanalyzer.types.vpc_configuration.serialize_json(
+            "vpcConfiguration": capo_accessanalyzer.types.vpc_configuration._serialize_json(
                 value["vpcConfiguration"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: NetworkOriginConfiguration) -> dict:
         import capo_accessanalyzer.types.internet_configuration
 
         return {
-            "internetConfiguration": capo_accessanalyzer.types.internet_configuration.serialize_json(
+            "internetConfiguration": capo_accessanalyzer.types.internet_configuration._serialize_json(
                 value["internetConfiguration"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: NetworkOriginConfiguration) -> dict:
         raise SerializationError("NetworkOriginConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> NetworkOriginConfiguration:
+def _deserialize_json(data: dict) -> NetworkOriginConfiguration:
     if data.get("vpcConfiguration") is not None:
         import capo_accessanalyzer.types.vpc_configuration
 
         return {
-            "vpcConfiguration": capo_accessanalyzer.types.vpc_configuration.deserialize_json(
+            "vpcConfiguration": capo_accessanalyzer.types.vpc_configuration._deserialize_json(
                 data["vpcConfiguration"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> NetworkOriginConfiguration:
         import capo_accessanalyzer.types.internet_configuration
 
         return {
-            "internetConfiguration": capo_accessanalyzer.types.internet_configuration.deserialize_json(
+            "internetConfiguration": capo_accessanalyzer.types.internet_configuration._deserialize_json(
                 data["internetConfiguration"]
             )
         }

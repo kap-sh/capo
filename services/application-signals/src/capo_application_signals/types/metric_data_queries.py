@@ -11,18 +11,18 @@ MetricDataQueries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDataQueries) -> list:
+def _serialize_json(value: MetricDataQueries) -> list:
     import capo_application_signals.types.metric_data_query
 
     out: list = []
     for item in value:
         out.append(
-            capo_application_signals.types.metric_data_query.serialize_json(item)
+            capo_application_signals.types.metric_data_query._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> MetricDataQueries:
+def _deserialize_json(data: list) -> MetricDataQueries:
     import capo_application_signals.types.metric_data_query
 
     out: MetricDataQueries = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> MetricDataQueries:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.metric_data_query.deserialize_json(item)
+            capo_application_signals.types.metric_data_query._deserialize_json(item)
         )
     return out

@@ -20,13 +20,13 @@ class KmsGrantConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KmsGrantConstraints) -> dict:
+def _serialize_json(value: KmsGrantConstraints) -> dict:
     out: dict = {}
     if "encryption_context_equals" in value:
         import capo_accessanalyzer.types.kms_constraints_map
 
         out["encryptionContextEquals"] = (
-            capo_accessanalyzer.types.kms_constraints_map.serialize_json(
+            capo_accessanalyzer.types.kms_constraints_map._serialize_json(
                 value["encryption_context_equals"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_json(value: KmsGrantConstraints) -> dict:
         import capo_accessanalyzer.types.kms_constraints_map
 
         out["encryptionContextSubset"] = (
-            capo_accessanalyzer.types.kms_constraints_map.serialize_json(
+            capo_accessanalyzer.types.kms_constraints_map._serialize_json(
                 value["encryption_context_subset"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KmsGrantConstraints:
+def _deserialize_json(data: dict) -> KmsGrantConstraints:
     out: KmsGrantConstraints = {}  # type: ignore[typeddict-item]
     if data.get("encryptionContextEquals") is not None:
         import capo_accessanalyzer.types.kms_constraints_map
 
         out["encryption_context_equals"] = (
-            capo_accessanalyzer.types.kms_constraints_map.deserialize_json(
+            capo_accessanalyzer.types.kms_constraints_map._deserialize_json(
                 data["encryptionContextEquals"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> KmsGrantConstraints:
         import capo_accessanalyzer.types.kms_constraints_map
 
         out["encryption_context_subset"] = (
-            capo_accessanalyzer.types.kms_constraints_map.deserialize_json(
+            capo_accessanalyzer.types.kms_constraints_map._deserialize_json(
                 data["encryptionContextSubset"]
             )
         )

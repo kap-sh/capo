@@ -14,7 +14,7 @@ class GetJobQueueSnapshotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJobQueueSnapshotRequest) -> dict:
+def _serialize_json(value: GetJobQueueSnapshotRequest) -> dict:
     out: dict = {}
     if "job_queue" in value:
         out["jobQueue"] = value["job_queue"]

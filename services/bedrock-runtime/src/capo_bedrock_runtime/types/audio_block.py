@@ -20,33 +20,33 @@ class AudioBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioBlock) -> dict:
+def _serialize_json(value: AudioBlock) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.audio_format
 
-    out["format"] = capo_bedrock_runtime.types.audio_format.serialize_json(
+    out["format"] = capo_bedrock_runtime.types.audio_format._serialize_json(
         value["format"]
     )
     import capo_bedrock_runtime.types.audio_source
 
-    out["source"] = capo_bedrock_runtime.types.audio_source.serialize_json(
+    out["source"] = capo_bedrock_runtime.types.audio_source._serialize_json(
         value["source"]
     )
     if "error" in value:
         import capo_bedrock_runtime.types.error_block
 
-        out["error"] = capo_bedrock_runtime.types.error_block.serialize_json(
+        out["error"] = capo_bedrock_runtime.types.error_block._serialize_json(
             value["error"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioBlock:
+def _deserialize_json(data: dict) -> AudioBlock:
     out: AudioBlock = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_bedrock_runtime.types.audio_format
 
-        out["format"] = capo_bedrock_runtime.types.audio_format.deserialize_json(
+        out["format"] = capo_bedrock_runtime.types.audio_format._deserialize_json(
             data["format"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> AudioBlock:
     if data.get("source") is not None:
         import capo_bedrock_runtime.types.audio_source
 
-        out["source"] = capo_bedrock_runtime.types.audio_source.deserialize_json(
+        out["source"] = capo_bedrock_runtime.types.audio_source._deserialize_json(
             data["source"]
         )
     else:
@@ -66,13 +66,13 @@ def deserialize_json(data: dict) -> AudioBlock:
     if data.get("error") is not None:
         import capo_bedrock_runtime.types.error_block
 
-        out["error"] = capo_bedrock_runtime.types.error_block.deserialize_json(
+        out["error"] = capo_bedrock_runtime.types.error_block._deserialize_json(
             data["error"]
         )
     return out
 
 
-def redact_sensitive(value: AudioBlock) -> dict[str, Any]:
+def _redact_sensitive(value: AudioBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         out["source"] = "*** Sensitive Data Redacted ***"

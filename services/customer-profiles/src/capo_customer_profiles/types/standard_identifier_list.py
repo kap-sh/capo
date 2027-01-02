@@ -11,18 +11,18 @@ StandardIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardIdentifierList) -> list:
+def _serialize_json(value: StandardIdentifierList) -> list:
     import capo_customer_profiles.types.standard_identifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_customer_profiles.types.standard_identifier.serialize_json(item)
+            capo_customer_profiles.types.standard_identifier._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> StandardIdentifierList:
+def _deserialize_json(data: list) -> StandardIdentifierList:
     import capo_customer_profiles.types.standard_identifier
 
     out: StandardIdentifierList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> StandardIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.standard_identifier.deserialize_json(item)
+            capo_customer_profiles.types.standard_identifier._deserialize_json(item)
         )
     return out

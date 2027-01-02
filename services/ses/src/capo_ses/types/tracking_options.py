@@ -18,7 +18,7 @@ class TrackingOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TrackingOptions, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,7 +28,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> TrackingOptions:
+def _deserialize_query(el: Element) -> TrackingOptions:
     out: TrackingOptions = {}  # type: ignore[typeddict-item]
     child_custom_redirect_domain = el.find("CustomRedirectDomain")
     if child_custom_redirect_domain is not None:

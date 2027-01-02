@@ -11,7 +11,7 @@ InvestmentMultipliers: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InvestmentMultipliers:
+def _deserialize_aws_json_1_0(data: list) -> InvestmentMultipliers:
     import capo_billing.types.investment_multiplier
 
     out: InvestmentMultipliers = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> InvestmentMultipliers:
         if item is None:
             continue
         out.append(
-            capo_billing.types.investment_multiplier.deserialize_aws_json_1_0(item)
+            capo_billing.types.investment_multiplier._deserialize_aws_json_1_0(item)
         )
     return out

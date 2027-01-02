@@ -13,5 +13,5 @@ PublishStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PublishStatus:
+def _deserialize_json(data: str) -> PublishStatus:
     return cast(PublishStatus, data)

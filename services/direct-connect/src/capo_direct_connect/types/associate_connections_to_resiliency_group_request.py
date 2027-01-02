@@ -26,12 +26,14 @@ class AssociateConnectionsToResiliencyGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateConnectionsToResiliencyGroupRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: AssociateConnectionsToResiliencyGroupRequest,
+) -> dict:
     out: dict = {}
     import capo_direct_connect.types.connection_identifier_list
 
     out["connectionIdentifiers"] = (
-        capo_direct_connect.types.connection_identifier_list.serialize_aws_json_1_1(
+        capo_direct_connect.types.connection_identifier_list._serialize_aws_json_1_1(
             value["connection_identifiers"]
         )
     )
@@ -42,12 +44,12 @@ def serialize_aws_json_1_1(value: AssociateConnectionsToResiliencyGroupRequest) 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateConnectionsToResiliencyGroupRequest) -> dict:
+def _serialize_cbor(value: AssociateConnectionsToResiliencyGroupRequest) -> dict:
     out: dict = {}
     import capo_direct_connect.types.connection_identifier_list
 
     out["connectionIdentifiers"] = (
-        capo_direct_connect.types.connection_identifier_list.serialize_cbor(
+        capo_direct_connect.types.connection_identifier_list._serialize_cbor(
             value["connection_identifiers"]
         )
     )

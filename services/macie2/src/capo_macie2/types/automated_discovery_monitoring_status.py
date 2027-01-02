@@ -10,5 +10,5 @@ AutomatedDiscoveryMonitoringStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AutomatedDiscoveryMonitoringStatus:
+def _deserialize_json(data: str) -> AutomatedDiscoveryMonitoringStatus:
     return cast(AutomatedDiscoveryMonitoringStatus, data)

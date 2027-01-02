@@ -22,7 +22,7 @@ class ListConnectionFunctionsRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ListConnectionFunctionsRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -33,4 +33,4 @@ def serialize_xml(
     if "stage" in value:
         import capo_cloudfront.types.function_stage
 
-        capo_cloudfront.types.function_stage.serialize_xml(value["stage"], el, "Stage")
+        capo_cloudfront.types.function_stage._serialize_xml(value["stage"], el, "Stage")

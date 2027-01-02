@@ -11,9 +11,9 @@ PhoneNumberList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberList) -> list:
+def _serialize_json(value: PhoneNumberList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PhoneNumberList:
+def _deserialize_json(data: list) -> PhoneNumberList:
     return [item for item in data if item is not None]

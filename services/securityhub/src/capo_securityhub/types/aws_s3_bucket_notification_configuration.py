@@ -16,26 +16,26 @@ class AwsS3BucketNotificationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketNotificationConfiguration) -> dict:
+def _serialize_json(value: AwsS3BucketNotificationConfiguration) -> dict:
     out: dict = {}
     if "configurations" in value:
         import capo_securityhub.types.aws_s3_bucket_notification_configuration_details
 
         out["Configurations"] = (
-            capo_securityhub.types.aws_s3_bucket_notification_configuration_details.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration_details._serialize_json(
                 value["configurations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketNotificationConfiguration:
+def _deserialize_json(data: dict) -> AwsS3BucketNotificationConfiguration:
     out: AwsS3BucketNotificationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Configurations") is not None:
         import capo_securityhub.types.aws_s3_bucket_notification_configuration_details
 
         out["configurations"] = (
-            capo_securityhub.types.aws_s3_bucket_notification_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration_details._deserialize_json(
                 data["Configurations"]
             )
         )

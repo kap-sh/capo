@@ -18,7 +18,7 @@ class RegisteredGitLabServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisteredGitLabServiceDetails:
+def _deserialize_json(data: dict) -> RegisteredGitLabServiceDetails:
     out: RegisteredGitLabServiceDetails = {}  # type: ignore[typeddict-item]
     if data.get("targetUrl") is not None:
         out["target_url"] = data["targetUrl"]
@@ -27,8 +27,10 @@ def deserialize_json(data: dict) -> RegisteredGitLabServiceDetails:
     if data.get("tokenType") is not None:
         import capo_devops_agent.types.git_lab_token_type
 
-        out["token_type"] = capo_devops_agent.types.git_lab_token_type.deserialize_json(
-            data["tokenType"]
+        out["token_type"] = (
+            capo_devops_agent.types.git_lab_token_type._deserialize_json(
+                data["tokenType"]
+            )
         )
     else:
         import typing

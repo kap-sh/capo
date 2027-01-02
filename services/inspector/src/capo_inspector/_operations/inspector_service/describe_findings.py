@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalException":
-            raise capo_inspector.errors.internal_exception.InternalException.from_aws_json_1_1(
+            raise capo_inspector.errors.internal_exception.InternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_inspector.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_inspector.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_inspector.types.describe_findings_response.DescribeFindingsResponse:
     out: capo_inspector.types.describe_findings_response.DescribeFindingsResponse = (
-        capo_inspector.types.describe_findings_response.deserialize_aws_json_1_1(
+        capo_inspector.types.describe_findings_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_inspector.types.describe_findings_response.DescribeFindingsResponse:
     out: capo_inspector.types.describe_findings_response.DescribeFindingsResponse = (
-        capo_inspector.types.describe_findings_response.deserialize_aws_json_1_1(
+        capo_inspector.types.describe_findings_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -112,7 +112,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "InspectorService.DescribeFindings"
     body: bytes | None = json.dumps(
-        capo_inspector.types.describe_findings_request.serialize_aws_json_1_1(input_),
+        capo_inspector.types.describe_findings_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

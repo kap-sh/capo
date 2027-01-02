@@ -28,7 +28,7 @@ CountTokensInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CountTokensInput) -> dict:
+def _serialize_json(value: CountTokensInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CountTokensInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: CountTokensInput) -> dict:
         import capo_bedrock_runtime.types.invoke_model_tokens_request
 
         return {
-            "invokeModel": capo_bedrock_runtime.types.invoke_model_tokens_request.serialize_json(
+            "invokeModel": capo_bedrock_runtime.types.invoke_model_tokens_request._serialize_json(
                 value["invokeModel"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: CountTokensInput) -> dict:
         import capo_bedrock_runtime.types.converse_tokens_request
 
         return {
-            "converse": capo_bedrock_runtime.types.converse_tokens_request.serialize_json(
+            "converse": capo_bedrock_runtime.types.converse_tokens_request._serialize_json(
                 value["converse"]
             )
         }
@@ -53,13 +53,13 @@ def serialize_json(value: CountTokensInput) -> dict:
         raise SerializationError("CountTokensInput: no variant present")
 
 
-def redact_sensitive(value: CountTokensInput) -> dict[str, Any]:
+def _redact_sensitive(value: CountTokensInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invokeModel" in value:
         import capo_bedrock_runtime.types.invoke_model_tokens_request
 
         out["invokeModel"] = (
-            capo_bedrock_runtime.types.invoke_model_tokens_request.redact_sensitive(
+            capo_bedrock_runtime.types.invoke_model_tokens_request._redact_sensitive(
                 value["invokeModel"]
             )
         )
@@ -67,7 +67,7 @@ def redact_sensitive(value: CountTokensInput) -> dict[str, Any]:
         import capo_bedrock_runtime.types.converse_tokens_request
 
         out["converse"] = (
-            capo_bedrock_runtime.types.converse_tokens_request.redact_sensitive(
+            capo_bedrock_runtime.types.converse_tokens_request._redact_sensitive(
                 value["converse"]
             )
         )

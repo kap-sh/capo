@@ -21,7 +21,7 @@ class CreateWebExperienceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWebExperienceResponse:
+def _deserialize_json(data: dict) -> CreateWebExperienceResponse:
     out: CreateWebExperienceResponse = {}  # type: ignore[typeddict-item]
     if data.get("webExperienceId") is not None:
         out["web_experience_id"] = data["webExperienceId"]

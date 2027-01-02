@@ -16,12 +16,12 @@ class GetMemoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetMemoryOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetMemoryOutput:
     out: GetMemoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:
         import capo_opensearchmemory.types.memory
 
-        out["memory"] = capo_opensearchmemory.types.memory.deserialize_aws_json_1_0(
+        out["memory"] = capo_opensearchmemory.types.memory._deserialize_aws_json_1_0(
             data["memory"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_aws_json_1_0(data: dict) -> GetMemoryOutput:
     return out
 
 
-def redact_sensitive(value: GetMemoryOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetMemoryOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "memory" in value:
         import capo_opensearchmemory.types.memory
 
-        out["memory"] = capo_opensearchmemory.types.memory.redact_sensitive(
+        out["memory"] = capo_opensearchmemory.types.memory._redact_sensitive(
             value["memory"]
         )
     return out

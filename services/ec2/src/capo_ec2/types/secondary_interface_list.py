@@ -13,19 +13,19 @@ SecondaryInterfaceList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondaryInterfaceList:
+def _deserialize_ec2_query(el: Element) -> SecondaryInterfaceList:
     import capo_ec2.types.secondary_interface
 
     out: SecondaryInterfaceList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.secondary_interface.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.secondary_interface._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SecondaryInterfaceList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SecondaryInterfaceList:
     import capo_ec2.types.secondary_interface
 
     out: SecondaryInterfaceList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.secondary_interface.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.secondary_interface._deserialize_ec2_query(child))
     return out

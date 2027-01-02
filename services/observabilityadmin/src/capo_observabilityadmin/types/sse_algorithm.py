@@ -9,9 +9,9 @@ SSEAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SSEAlgorithm) -> str:
+def _serialize_json(value: SSEAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SSEAlgorithm:
+def _deserialize_json(data: str) -> SSEAlgorithm:
     return cast(SSEAlgorithm, data)

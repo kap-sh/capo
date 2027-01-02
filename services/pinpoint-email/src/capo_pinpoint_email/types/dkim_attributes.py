@@ -20,7 +20,7 @@ class DkimAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DkimAttributes:
+def _deserialize_json(data: dict) -> DkimAttributes:
     out: DkimAttributes = {}  # type: ignore[typeddict-item]
     if data.get("SigningEnabled") is not None:
         out["signing_enabled"] = data["SigningEnabled"]
@@ -29,13 +29,13 @@ def deserialize_json(data: dict) -> DkimAttributes:
     if data.get("Status") is not None:
         import capo_pinpoint_email.types.dkim_status
 
-        out["status"] = capo_pinpoint_email.types.dkim_status.deserialize_json(
+        out["status"] = capo_pinpoint_email.types.dkim_status._deserialize_json(
             data["Status"]
         )
     if data.get("Tokens") is not None:
         import capo_pinpoint_email.types.dns_token_list
 
-        out["tokens"] = capo_pinpoint_email.types.dns_token_list.deserialize_json(
+        out["tokens"] = capo_pinpoint_email.types.dns_token_list._deserialize_json(
             data["Tokens"]
         )
     return out

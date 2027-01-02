@@ -11,5 +11,5 @@ KnowledgeBaseSearchOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseSearchOperator) -> str:
+def _serialize_json(value: KnowledgeBaseSearchOperator) -> str:
     return value

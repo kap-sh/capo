@@ -44,19 +44,19 @@ class UpdateNetworkAnalyzerConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkAnalyzerConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateNetworkAnalyzerConfigurationRequest) -> dict:
     out: dict = {}
     if "trace_content" in value:
         import capo_iot_wireless.types.trace_content
 
-        out["TraceContent"] = capo_iot_wireless.types.trace_content.serialize_json(
+        out["TraceContent"] = capo_iot_wireless.types.trace_content._serialize_json(
             value["trace_content"]
         )
     if "wireless_devices_to_add" in value:
         import capo_iot_wireless.types.wireless_device_list
 
         out["WirelessDevicesToAdd"] = (
-            capo_iot_wireless.types.wireless_device_list.serialize_json(
+            capo_iot_wireless.types.wireless_device_list._serialize_json(
                 value["wireless_devices_to_add"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: UpdateNetworkAnalyzerConfigurationRequest) -> dict:
         import capo_iot_wireless.types.wireless_device_list
 
         out["WirelessDevicesToRemove"] = (
-            capo_iot_wireless.types.wireless_device_list.serialize_json(
+            capo_iot_wireless.types.wireless_device_list._serialize_json(
                 value["wireless_devices_to_remove"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: UpdateNetworkAnalyzerConfigurationRequest) -> dict:
         import capo_iot_wireless.types.wireless_gateway_list
 
         out["WirelessGatewaysToAdd"] = (
-            capo_iot_wireless.types.wireless_gateway_list.serialize_json(
+            capo_iot_wireless.types.wireless_gateway_list._serialize_json(
                 value["wireless_gateways_to_add"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: UpdateNetworkAnalyzerConfigurationRequest) -> dict:
         import capo_iot_wireless.types.wireless_gateway_list
 
         out["WirelessGatewaysToRemove"] = (
-            capo_iot_wireless.types.wireless_gateway_list.serialize_json(
+            capo_iot_wireless.types.wireless_gateway_list._serialize_json(
                 value["wireless_gateways_to_remove"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: UpdateNetworkAnalyzerConfigurationRequest) -> dict:
         import capo_iot_wireless.types.network_analyzer_multicast_group_list
 
         out["MulticastGroupsToAdd"] = (
-            capo_iot_wireless.types.network_analyzer_multicast_group_list.serialize_json(
+            capo_iot_wireless.types.network_analyzer_multicast_group_list._serialize_json(
                 value["multicast_groups_to_add"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: UpdateNetworkAnalyzerConfigurationRequest) -> dict:
         import capo_iot_wireless.types.network_analyzer_multicast_group_list
 
         out["MulticastGroupsToRemove"] = (
-            capo_iot_wireless.types.network_analyzer_multicast_group_list.serialize_json(
+            capo_iot_wireless.types.network_analyzer_multicast_group_list._serialize_json(
                 value["multicast_groups_to_remove"]
             )
         )

@@ -14,13 +14,13 @@ class KMSEncryptionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KMSEncryptionConfig) -> dict:
+def _serialize_aws_json_1_1(value: KMSEncryptionConfig) -> dict:
     out: dict = {}
     out["AWSKMSKeyARN"] = value["awskms_key_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KMSEncryptionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> KMSEncryptionConfig:
     out: KMSEncryptionConfig = {}  # type: ignore[typeddict-item]
     if data.get("AWSKMSKeyARN") is not None:
         out["awskms_key_arn"] = data["AWSKMSKeyARN"]

@@ -19,14 +19,14 @@ class EntityNotExistsException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EntityNotExistsException_:
+def _deserialize_json(data: dict) -> EntityNotExistsException_:
     out: EntityNotExistsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
     if data.get("EntityIds") is not None:
         import capo_workdocs.types.entity_id_list
 
-        out["entity_ids"] = capo_workdocs.types.entity_id_list.deserialize_json(
+        out["entity_ids"] = capo_workdocs.types.entity_id_list._deserialize_json(
             data["EntityIds"]
         )
     return out
@@ -55,7 +55,7 @@ class EntityNotExistsException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "EntityNotExistsException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

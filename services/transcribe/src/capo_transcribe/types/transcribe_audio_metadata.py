@@ -39,13 +39,13 @@ class TranscribeAudioMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> TranscribeAudioMetadata:
     out: TranscribeAudioMetadata = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.sync_language_code
 
         out["language_code"] = (
-            capo_transcribe.types.sync_language_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.sync_language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioMetadata:
         import capo_transcribe.types.sync_language_code_list
 
         out["language_codes"] = (
-            capo_transcribe.types.sync_language_code_list.deserialize_aws_json_1_1(
+            capo_transcribe.types.sync_language_code_list._deserialize_aws_json_1_1(
                 data["LanguageCodes"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioMetadata:
         import capo_transcribe.types.media_format
 
         out["media_format"] = (
-            capo_transcribe.types.media_format.deserialize_aws_json_1_1(
+            capo_transcribe.types.media_format._deserialize_aws_json_1_1(
                 data["MediaFormat"]
             )
         )
@@ -75,13 +75,13 @@ def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TranscribeAudioMetadata:
+def _deserialize_cbor(data: dict) -> TranscribeAudioMetadata:
     out: TranscribeAudioMetadata = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.sync_language_code
 
         out["language_code"] = (
-            capo_transcribe.types.sync_language_code.deserialize_cbor(
+            capo_transcribe.types.sync_language_code._deserialize_cbor(
                 data["LanguageCode"]
             )
         )
@@ -89,14 +89,14 @@ def deserialize_cbor(data: dict) -> TranscribeAudioMetadata:
         import capo_transcribe.types.sync_language_code_list
 
         out["language_codes"] = (
-            capo_transcribe.types.sync_language_code_list.deserialize_cbor(
+            capo_transcribe.types.sync_language_code_list._deserialize_cbor(
                 data["LanguageCodes"]
             )
         )
     if data.get("MediaFormat") is not None:
         import capo_transcribe.types.media_format
 
-        out["media_format"] = capo_transcribe.types.media_format.deserialize_cbor(
+        out["media_format"] = capo_transcribe.types.media_format._deserialize_cbor(
             data["MediaFormat"]
         )
     if data.get("MediaSampleRateHertz") is not None:

@@ -20,20 +20,20 @@ class KxAttachedCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KxAttachedCluster:
+def _deserialize_json(data: dict) -> KxAttachedCluster:
     out: KxAttachedCluster = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]
     if data.get("clusterType") is not None:
         import capo_finspace.types.kx_cluster_type
 
-        out["cluster_type"] = capo_finspace.types.kx_cluster_type.deserialize_json(
+        out["cluster_type"] = capo_finspace.types.kx_cluster_type._deserialize_json(
             data["clusterType"]
         )
     if data.get("clusterStatus") is not None:
         import capo_finspace.types.kx_cluster_status
 
-        out["cluster_status"] = capo_finspace.types.kx_cluster_status.deserialize_json(
+        out["cluster_status"] = capo_finspace.types.kx_cluster_status._deserialize_json(
             data["clusterStatus"]
         )
     return out

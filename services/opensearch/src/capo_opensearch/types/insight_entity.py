@@ -17,11 +17,11 @@ class InsightEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightEntity) -> dict:
+def _serialize_json(value: InsightEntity) -> dict:
     out: dict = {}
     import capo_opensearch.types.insight_entity_type
 
-    out["Type"] = capo_opensearch.types.insight_entity_type.serialize_json(
+    out["Type"] = capo_opensearch.types.insight_entity_type._serialize_json(
         value["type"]
     )
     if "value" in value:

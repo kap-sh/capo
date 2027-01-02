@@ -17,18 +17,18 @@ class UpdateFPorts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFPorts) -> dict:
+def _serialize_json(value: UpdateFPorts) -> dict:
     out: dict = {}
     if "positioning" in value:
         import capo_iot_wireless.types.positioning
 
-        out["Positioning"] = capo_iot_wireless.types.positioning.serialize_json(
+        out["Positioning"] = capo_iot_wireless.types.positioning._serialize_json(
             value["positioning"]
         )
     if "applications" in value:
         import capo_iot_wireless.types.applications
 
-        out["Applications"] = capo_iot_wireless.types.applications.serialize_json(
+        out["Applications"] = capo_iot_wireless.types.applications._serialize_json(
             value["applications"]
         )
     return out

@@ -28,7 +28,7 @@ class ControlPlaneScalingTierInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlPlaneScalingTierInfo:
+def _deserialize_json(data: dict) -> ControlPlaneScalingTierInfo:
     out: ControlPlaneScalingTierInfo = {}  # type: ignore[typeddict-item]
     if data.get("tierName") is not None:
         out["tier_name"] = data["tierName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ControlPlaneScalingTierInfo:
         import capo_eks.types.control_plane_config_info
 
         out["control_plane_component_config_overrides"] = (
-            capo_eks.types.control_plane_config_info.deserialize_json(
+            capo_eks.types.control_plane_config_info._deserialize_json(
                 data["controlPlaneComponentConfigOverrides"]
             )
         )

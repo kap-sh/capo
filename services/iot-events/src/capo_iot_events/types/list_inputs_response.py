@@ -17,13 +17,15 @@ class ListInputsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInputsResponse:
+def _deserialize_json(data: dict) -> ListInputsResponse:
     out: ListInputsResponse = {}  # type: ignore[typeddict-item]
     if data.get("inputSummaries") is not None:
         import capo_iot_events.types.input_summaries
 
-        out["input_summaries"] = capo_iot_events.types.input_summaries.deserialize_json(
-            data["inputSummaries"]
+        out["input_summaries"] = (
+            capo_iot_events.types.input_summaries._deserialize_json(
+                data["inputSummaries"]
+            )
         )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]

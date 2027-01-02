@@ -78,7 +78,7 @@ class CreateInfrastructureConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInfrastructureConfigurationRequest) -> dict:
+def _serialize_json(value: CreateInfrastructureConfigurationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -87,7 +87,7 @@ def serialize_json(value: CreateInfrastructureConfigurationRequest) -> dict:
         import capo_imagebuilder.types.instance_type_list
 
         out["instanceTypes"] = (
-            capo_imagebuilder.types.instance_type_list.serialize_json(
+            capo_imagebuilder.types.instance_type_list._serialize_json(
                 value["instance_types"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: CreateInfrastructureConfigurationRequest) -> dict:
         import capo_imagebuilder.types.security_group_ids
 
         out["securityGroupIds"] = (
-            capo_imagebuilder.types.security_group_ids.serialize_json(
+            capo_imagebuilder.types.security_group_ids._serialize_json(
                 value["security_group_ids"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: CreateInfrastructureConfigurationRequest) -> dict:
     if "logging" in value:
         import capo_imagebuilder.types.logging
 
-        out["logging"] = capo_imagebuilder.types.logging.serialize_json(
+        out["logging"] = capo_imagebuilder.types.logging._serialize_json(
             value["logging"]
         )
     if "key_pair" in value:
@@ -119,32 +119,32 @@ def serialize_json(value: CreateInfrastructureConfigurationRequest) -> dict:
     if "resource_tags" in value:
         import capo_imagebuilder.types.resource_tag_map
 
-        out["resourceTags"] = capo_imagebuilder.types.resource_tag_map.serialize_json(
+        out["resourceTags"] = capo_imagebuilder.types.resource_tag_map._serialize_json(
             value["resource_tags"]
         )
     if "instance_metadata_options" in value:
         import capo_imagebuilder.types.instance_metadata_options
 
         out["instanceMetadataOptions"] = (
-            capo_imagebuilder.types.instance_metadata_options.serialize_json(
+            capo_imagebuilder.types.instance_metadata_options._serialize_json(
                 value["instance_metadata_options"]
             )
         )
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     if "placement" in value:
         import capo_imagebuilder.types.placement
 
-        out["placement"] = capo_imagebuilder.types.placement.serialize_json(
+        out["placement"] = capo_imagebuilder.types.placement._serialize_json(
             value["placement"]
         )
     if "parent_instance" in value:
         import capo_imagebuilder.types.parent_instance_configuration
 
         out["parentInstance"] = (
-            capo_imagebuilder.types.parent_instance_configuration.serialize_json(
+            capo_imagebuilder.types.parent_instance_configuration._serialize_json(
                 value["parent_instance"]
             )
         )

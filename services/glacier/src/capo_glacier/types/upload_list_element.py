@@ -23,7 +23,7 @@ class UploadListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UploadListElement:
+def _deserialize_json(data: dict) -> UploadListElement:
     out: UploadListElement = {}  # type: ignore[typeddict-item]
     if data.get("MultipartUploadId") is not None:
         out["multipart_upload_id"] = data["MultipartUploadId"]

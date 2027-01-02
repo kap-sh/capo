@@ -29,7 +29,7 @@ class ResourceTargetMetadataForVmwareVm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceTargetMetadataForVmwareVm:
+def _deserialize_json(data: dict) -> ResourceTargetMetadataForVmwareVm:
     out: ResourceTargetMetadataForVmwareVm = {}  # type: ignore[typeddict-item]
     if data.get("GuestOsType") is not None:
         out["guest_os_type"] = data["GuestOsType"]

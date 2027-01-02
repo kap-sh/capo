@@ -32,7 +32,7 @@ class ConfigureLogsForPlaybackConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigureLogsForPlaybackConfigurationRequest) -> dict:
+def _serialize_json(value: ConfigureLogsForPlaybackConfigurationRequest) -> dict:
     out: dict = {}
     out["PercentEnabled"] = value.get("percent_enabled", 0)
     out["PlaybackConfigurationName"] = value["playback_configuration_name"]
@@ -40,7 +40,7 @@ def serialize_json(value: ConfigureLogsForPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.__list_of_logging_strategies
 
         out["EnabledLoggingStrategies"] = (
-            capo_mediatailor.types.__list_of_logging_strategies.serialize_json(
+            capo_mediatailor.types.__list_of_logging_strategies._serialize_json(
                 value["enabled_logging_strategies"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: ConfigureLogsForPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.ads_interaction_log
 
         out["AdsInteractionLog"] = (
-            capo_mediatailor.types.ads_interaction_log.serialize_json(
+            capo_mediatailor.types.ads_interaction_log._serialize_json(
                 value["ads_interaction_log"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: ConfigureLogsForPlaybackConfigurationRequest) -> dict:
         import capo_mediatailor.types.manifest_service_interaction_log
 
         out["ManifestServiceInteractionLog"] = (
-            capo_mediatailor.types.manifest_service_interaction_log.serialize_json(
+            capo_mediatailor.types.manifest_service_interaction_log._serialize_json(
                 value["manifest_service_interaction_log"]
             )
         )

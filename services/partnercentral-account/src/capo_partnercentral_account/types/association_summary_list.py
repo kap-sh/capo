@@ -11,7 +11,7 @@ AssociationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AssociationSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> AssociationSummaryList:
     import capo_partnercentral_account.types.association_summary
 
     out: AssociationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AssociationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_account.types.association_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.association_summary._deserialize_aws_json_1_0(
                 item
             )
         )

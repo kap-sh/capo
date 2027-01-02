@@ -28,7 +28,7 @@ class SecondarySubnetIpv6CidrBlockAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondarySubnetIpv6CidrBlockAssociation:
+def _deserialize_ec2_query(el: Element) -> SecondarySubnetIpv6CidrBlockAssociation:
     out: SecondarySubnetIpv6CidrBlockAssociation = {}  # type: ignore[typeddict-item]
     child_association_id = el.find("associationId")
     if child_association_id is not None:
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> SecondarySubnetIpv6CidrBlockAssociatio
         import capo_ec2.types.secondary_subnet_cidr_block_association_state
 
         out["state"] = (
-            capo_ec2.types.secondary_subnet_cidr_block_association_state.deserialize_ec2_query(
+            capo_ec2.types.secondary_subnet_cidr_block_association_state._deserialize_ec2_query(
                 child_state
             )
         )

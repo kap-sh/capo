@@ -11,18 +11,18 @@ CacheBehaviorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CacheBehaviorList) -> list:
+def _serialize_aws_json_1_1(value: CacheBehaviorList) -> list:
     import capo_lightsail.types.cache_behavior_per_path
 
     out: list = []
     for item in value:
         out.append(
-            capo_lightsail.types.cache_behavior_per_path.serialize_aws_json_1_1(item)
+            capo_lightsail.types.cache_behavior_per_path._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> CacheBehaviorList:
+def _deserialize_aws_json_1_1(data: list) -> CacheBehaviorList:
     import capo_lightsail.types.cache_behavior_per_path
 
     out: CacheBehaviorList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> CacheBehaviorList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.cache_behavior_per_path.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.cache_behavior_per_path._deserialize_aws_json_1_1(item)
         )
     return out

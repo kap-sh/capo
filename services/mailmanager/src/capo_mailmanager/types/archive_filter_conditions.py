@@ -11,18 +11,20 @@ ArchiveFilterConditions: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ArchiveFilterConditions) -> list:
+def _serialize_aws_json_1_0(value: ArchiveFilterConditions) -> list:
     import capo_mailmanager.types.archive_filter_condition
 
     out: list = []
     for item in value:
         out.append(
-            capo_mailmanager.types.archive_filter_condition.serialize_aws_json_1_0(item)
+            capo_mailmanager.types.archive_filter_condition._serialize_aws_json_1_0(
+                item
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ArchiveFilterConditions:
+def _deserialize_aws_json_1_0(data: list) -> ArchiveFilterConditions:
     import capo_mailmanager.types.archive_filter_condition
 
     out: ArchiveFilterConditions = []
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> ArchiveFilterConditions:
         if item is None:
             continue
         out.append(
-            capo_mailmanager.types.archive_filter_condition.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_filter_condition._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -38,16 +40,18 @@ def deserialize_aws_json_1_0(data: list) -> ArchiveFilterConditions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArchiveFilterConditions) -> list:
+def _serialize_cbor(value: ArchiveFilterConditions) -> list:
     import capo_mailmanager.types.archive_filter_condition
 
     out: list = []
     for item in value:
-        out.append(capo_mailmanager.types.archive_filter_condition.serialize_cbor(item))
+        out.append(
+            capo_mailmanager.types.archive_filter_condition._serialize_cbor(item)
+        )
     return out
 
 
-def deserialize_cbor(data: list) -> ArchiveFilterConditions:
+def _deserialize_cbor(data: list) -> ArchiveFilterConditions:
     import capo_mailmanager.types.archive_filter_condition
 
     out: ArchiveFilterConditions = []
@@ -55,6 +59,6 @@ def deserialize_cbor(data: list) -> ArchiveFilterConditions:
         if item is None:
             continue
         out.append(
-            capo_mailmanager.types.archive_filter_condition.deserialize_cbor(item)
+            capo_mailmanager.types.archive_filter_condition._deserialize_cbor(item)
         )
     return out

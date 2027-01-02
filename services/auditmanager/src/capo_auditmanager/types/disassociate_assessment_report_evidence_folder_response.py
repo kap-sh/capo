@@ -8,6 +8,6 @@ class DisassociateAssessmentReportEvidenceFolderResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateAssessmentReportEvidenceFolderResponse:
+def _deserialize_json(data: dict) -> DisassociateAssessmentReportEvidenceFolderResponse:
     out: DisassociateAssessmentReportEvidenceFolderResponse = {}  # type: ignore[typeddict-item]
     return out

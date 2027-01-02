@@ -17,14 +17,14 @@ class AvailableFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AvailableFilter:
+def _deserialize_json(data: dict) -> AvailableFilter:
     out: AvailableFilter = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Type") is not None:
         import capo_connect.types.available_filter_type
 
-        out["type"] = capo_connect.types.available_filter_type.deserialize_json(
+        out["type"] = capo_connect.types.available_filter_type._deserialize_json(
             data["Type"]
         )
     return out

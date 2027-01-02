@@ -16,7 +16,7 @@ class AwsAthenaWorkGroupConfigurationResultConfigurationDetails(TypedDict, close
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsAthenaWorkGroupConfigurationResultConfigurationDetails,
 ) -> dict:
     out: dict = {}
@@ -24,14 +24,14 @@ def serialize_json(
         import capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_encryption_configuration_details
 
         out["EncryptionConfiguration"] = (
-            capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_encryption_configuration_details.serialize_json(
+            capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_encryption_configuration_details._serialize_json(
                 value["encryption_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsAthenaWorkGroupConfigurationResultConfigurationDetails:
     out: AwsAthenaWorkGroupConfigurationResultConfigurationDetails = {}  # type: ignore[typeddict-item]
@@ -39,7 +39,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_encryption_configuration_details
 
         out["encryption_configuration"] = (
-            capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_encryption_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_athena_work_group_configuration_result_configuration_encryption_configuration_details._deserialize_json(
                 data["EncryptionConfiguration"]
             )
         )

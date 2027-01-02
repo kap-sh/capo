@@ -61,13 +61,13 @@ class ApplicationConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationConfigurationDescription:
     out: ApplicationConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("SqlApplicationConfigurationDescription") is not None:
         import capo_kinesis_analytics_v2.types.sql_application_configuration_description
 
         out["sql_application_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.sql_application_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.sql_application_configuration_description._deserialize_aws_json_1_1(
                 data["SqlApplicationConfigurationDescription"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationConfigurationDescription:
         import capo_kinesis_analytics_v2.types.application_code_configuration_description
 
         out["application_code_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.application_code_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_code_configuration_description._deserialize_aws_json_1_1(
                 data["ApplicationCodeConfigurationDescription"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationConfigurationDescription:
         import capo_kinesis_analytics_v2.types.run_configuration_description
 
         out["run_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.run_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.run_configuration_description._deserialize_aws_json_1_1(
                 data["RunConfigurationDescription"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationConfigurationDescription:
         import capo_kinesis_analytics_v2.types.flink_application_configuration_description
 
         out["flink_application_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.flink_application_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.flink_application_configuration_description._deserialize_aws_json_1_1(
                 data["FlinkApplicationConfigurationDescription"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationConfigurationDescription:
         import capo_kinesis_analytics_v2.types.environment_property_descriptions
 
         out["environment_property_descriptions"] = (
-            capo_kinesis_analytics_v2.types.environment_property_descriptions.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.environment_property_descriptions._deserialize_aws_json_1_1(
                 data["EnvironmentPropertyDescriptions"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationConfigurationDescription:
         import capo_kinesis_analytics_v2.types.application_snapshot_configuration_description
 
         out["application_snapshot_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.application_snapshot_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_snapshot_configuration_description._deserialize_aws_json_1_1(
                 data["ApplicationSnapshotConfigurationDescription"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationConfigurationDescription:
         import capo_kinesis_analytics_v2.types.application_system_rollback_configuration_description
 
         out["application_system_rollback_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.application_system_rollback_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_system_rollback_configuration_description._deserialize_aws_json_1_1(
                 data["ApplicationSystemRollbackConfigurationDescription"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationConfigurationDescription:
         import capo_kinesis_analytics_v2.types.vpc_configuration_descriptions
 
         out["vpc_configuration_descriptions"] = (
-            capo_kinesis_analytics_v2.types.vpc_configuration_descriptions.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.vpc_configuration_descriptions._deserialize_aws_json_1_1(
                 data["VpcConfigurationDescriptions"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationConfigurationDescription:
         import capo_kinesis_analytics_v2.types.zeppelin_application_configuration_description
 
         out["zeppelin_application_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.zeppelin_application_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.zeppelin_application_configuration_description._deserialize_aws_json_1_1(
                 data["ZeppelinApplicationConfigurationDescription"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationConfigurationDescription:
         import capo_kinesis_analytics_v2.types.application_encryption_configuration_description
 
         out["application_encryption_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.application_encryption_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_encryption_configuration_description._deserialize_aws_json_1_1(
                 data["ApplicationEncryptionConfigurationDescription"]
             )
         )

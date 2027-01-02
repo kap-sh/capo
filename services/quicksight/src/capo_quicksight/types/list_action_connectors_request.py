@@ -19,6 +19,6 @@ class ListActionConnectorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListActionConnectorsRequest) -> dict:
+def _serialize_json(value: ListActionConnectorsRequest) -> dict:
     out: dict = {}
     return out

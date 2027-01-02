@@ -14,6 +14,6 @@ class DeleteCapacityReservationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCapacityReservationInput) -> dict:
+def _serialize_json(value: DeleteCapacityReservationInput) -> dict:
     out: dict = {}
     return out

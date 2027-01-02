@@ -13,19 +13,19 @@ ScannedResources: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScannedResources:
+def _deserialize_query(el: Element) -> ScannedResources:
     import capo_cloudformation.types.scanned_resource
 
     out: ScannedResources = []
     for child in el.findall("member"):
-        out.append(capo_cloudformation.types.scanned_resource.deserialize_query(child))
+        out.append(capo_cloudformation.types.scanned_resource._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ScannedResources:
+def _deserialize_query_flat(parent: Element, tag: str) -> ScannedResources:
     import capo_cloudformation.types.scanned_resource
 
     out: ScannedResources = []
     for child in parent.findall(tag):
-        out.append(capo_cloudformation.types.scanned_resource.deserialize_query(child))
+        out.append(capo_cloudformation.types.scanned_resource._deserialize_query(child))
     return out

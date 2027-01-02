@@ -14,7 +14,7 @@ class DescribeWhatIfAnalysisRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWhatIfAnalysisRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWhatIfAnalysisRequest) -> dict:
     out: dict = {}
     out["WhatIfAnalysisArn"] = value["what_if_analysis_arn"]
     return out

@@ -22,7 +22,7 @@ DataSourceConfig: TypeAlias = DataSourceConfigCloudWatchLogsMember | UnknownUnio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceConfig) -> dict:
+def _serialize_json(value: DataSourceConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DataSourceConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -31,7 +31,7 @@ def serialize_json(value: DataSourceConfig) -> dict:
         import capo_bedrock_agentcore_control.types.cloud_watch_logs_input_config
 
         return {
-            "cloudWatchLogs": capo_bedrock_agentcore_control.types.cloud_watch_logs_input_config.serialize_json(
+            "cloudWatchLogs": capo_bedrock_agentcore_control.types.cloud_watch_logs_input_config._serialize_json(
                 value["cloudWatchLogs"]
             )
         }
@@ -39,12 +39,12 @@ def serialize_json(value: DataSourceConfig) -> dict:
         raise SerializationError("DataSourceConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> DataSourceConfig:
+def _deserialize_json(data: dict) -> DataSourceConfig:
     if data.get("cloudWatchLogs") is not None:
         import capo_bedrock_agentcore_control.types.cloud_watch_logs_input_config
 
         return {
-            "cloudWatchLogs": capo_bedrock_agentcore_control.types.cloud_watch_logs_input_config.deserialize_json(
+            "cloudWatchLogs": capo_bedrock_agentcore_control.types.cloud_watch_logs_input_config._deserialize_json(
                 data["cloudWatchLogs"]
             )
         }

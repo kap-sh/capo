@@ -28,7 +28,7 @@ class JourneyLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneyLimits) -> dict:
+def _serialize_json(value: JourneyLimits) -> dict:
     out: dict = {}
     if "daily_cap" in value:
         out["DailyCap"] = value["daily_cap"]
@@ -41,7 +41,7 @@ def serialize_json(value: JourneyLimits) -> dict:
     if "timeframe_cap" in value:
         import capo_pinpoint.types.journey_timeframe_cap
 
-        out["TimeframeCap"] = capo_pinpoint.types.journey_timeframe_cap.serialize_json(
+        out["TimeframeCap"] = capo_pinpoint.types.journey_timeframe_cap._serialize_json(
             value["timeframe_cap"]
         )
     if "total_cap" in value:
@@ -49,7 +49,7 @@ def serialize_json(value: JourneyLimits) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> JourneyLimits:
+def _deserialize_json(data: dict) -> JourneyLimits:
     out: JourneyLimits = {}  # type: ignore[typeddict-item]
     if data.get("DailyCap") is not None:
         out["daily_cap"] = data["DailyCap"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> JourneyLimits:
         import capo_pinpoint.types.journey_timeframe_cap
 
         out["timeframe_cap"] = (
-            capo_pinpoint.types.journey_timeframe_cap.deserialize_json(
+            capo_pinpoint.types.journey_timeframe_cap._deserialize_json(
                 data["TimeframeCap"]
             )
         )

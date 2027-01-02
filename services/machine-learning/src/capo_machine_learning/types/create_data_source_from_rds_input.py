@@ -28,14 +28,14 @@ class CreateDataSourceFromRDSInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataSourceFromRDSInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateDataSourceFromRDSInput) -> dict:
     out: dict = {}
     out["DataSourceId"] = value["data_source_id"]
     if "data_source_name" in value:
         out["DataSourceName"] = value["data_source_name"]
     import capo_machine_learning.types.rds_data_spec
 
-    out["RDSData"] = capo_machine_learning.types.rds_data_spec.serialize_aws_json_1_1(
+    out["RDSData"] = capo_machine_learning.types.rds_data_spec._serialize_aws_json_1_1(
         value["rds_data"]
     )
     out["RoleARN"] = value["role_arn"]
@@ -44,12 +44,12 @@ def serialize_aws_json_1_1(value: CreateDataSourceFromRDSInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateDataSourceFromRDSInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataSourceFromRDSInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rds_data" in value:
         import capo_machine_learning.types.rds_data_spec
 
-        out["rds_data"] = capo_machine_learning.types.rds_data_spec.redact_sensitive(
+        out["rds_data"] = capo_machine_learning.types.rds_data_spec._redact_sensitive(
             value["rds_data"]
         )
     return out

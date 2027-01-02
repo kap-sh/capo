@@ -14,10 +14,10 @@ class RawEmail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RawEmail) -> dict:
+def _serialize_json(value: RawEmail) -> dict:
     out: dict = {}
     if "data" in value:
         import capo_pinpoint.types.__blob
 
-        out["Data"] = capo_pinpoint.types.__blob.serialize_json(value["data"])
+        out["Data"] = capo_pinpoint.types.__blob._serialize_json(value["data"])
     return out

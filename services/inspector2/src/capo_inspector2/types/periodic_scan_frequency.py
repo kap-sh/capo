@@ -10,9 +10,9 @@ PeriodicScanFrequency: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PeriodicScanFrequency) -> str:
+def _serialize_json(value: PeriodicScanFrequency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PeriodicScanFrequency:
+def _deserialize_json(data: str) -> PeriodicScanFrequency:
     return cast(PeriodicScanFrequency, data)

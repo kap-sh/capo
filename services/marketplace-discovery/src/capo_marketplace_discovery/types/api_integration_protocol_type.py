@@ -10,5 +10,5 @@ ApiIntegrationProtocolType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ApiIntegrationProtocolType:
+def _deserialize_json(data: str) -> ApiIntegrationProtocolType:
     return cast(ApiIntegrationProtocolType, data)

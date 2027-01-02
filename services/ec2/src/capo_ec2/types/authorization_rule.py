@@ -30,7 +30,7 @@ class AuthorizationRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AuthorizationRule:
+def _deserialize_ec2_query(el: Element) -> AuthorizationRule:
     out: AuthorizationRule = {}  # type: ignore[typeddict-item]
     child_client_vpn_endpoint_id = el.find("clientVpnEndpointId")
     if child_client_vpn_endpoint_id is not None:
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> AuthorizationRule:
         import capo_ec2.types.client_vpn_authorization_rule_status
 
         out["status"] = (
-            capo_ec2.types.client_vpn_authorization_rule_status.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_authorization_rule_status._deserialize_ec2_query(
                 child_status
             )
         )

@@ -17,6 +17,6 @@ class GetConfiguredModelAlgorithmAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfiguredModelAlgorithmAssociationRequest) -> dict:
+def _serialize_json(value: GetConfiguredModelAlgorithmAssociationRequest) -> dict:
     out: dict = {}
     return out

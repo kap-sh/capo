@@ -13,19 +13,19 @@ UserIdGroupPairSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UserIdGroupPairSet:
+def _deserialize_ec2_query(el: Element) -> UserIdGroupPairSet:
     import capo_ec2.types.user_id_group_pair
 
     out: UserIdGroupPairSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.user_id_group_pair.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.user_id_group_pair._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> UserIdGroupPairSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> UserIdGroupPairSet:
     import capo_ec2.types.user_id_group_pair
 
     out: UserIdGroupPairSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.user_id_group_pair.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.user_id_group_pair._deserialize_ec2_query(child))
     return out

@@ -9,12 +9,12 @@ UsageTotalList: TypeAlias = list["capo_inspector2.types.usage_total.UsageTotal"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UsageTotalList:
+def _deserialize_json(data: list) -> UsageTotalList:
     import capo_inspector2.types.usage_total
 
     out: UsageTotalList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.usage_total.deserialize_json(item))
+        out.append(capo_inspector2.types.usage_total._deserialize_json(item))
     return out

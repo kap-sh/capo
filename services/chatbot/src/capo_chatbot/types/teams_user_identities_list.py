@@ -11,12 +11,12 @@ TeamsUserIdentitiesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TeamsUserIdentitiesList:
+def _deserialize_json(data: list) -> TeamsUserIdentitiesList:
     import capo_chatbot.types.teams_user_identity
 
     out: TeamsUserIdentitiesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chatbot.types.teams_user_identity.deserialize_json(item))
+        out.append(capo_chatbot.types.teams_user_identity._deserialize_json(item))
     return out

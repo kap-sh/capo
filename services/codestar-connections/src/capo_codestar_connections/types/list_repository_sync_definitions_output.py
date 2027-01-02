@@ -19,13 +19,13 @@ class ListRepositorySyncDefinitionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRepositorySyncDefinitionsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListRepositorySyncDefinitionsOutput:
     out: ListRepositorySyncDefinitionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositorySyncDefinitions") is not None:
         import capo_codestar_connections.types.repository_sync_definition_list
 
         out["repository_sync_definitions"] = (
-            capo_codestar_connections.types.repository_sync_definition_list.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.repository_sync_definition_list._deserialize_aws_json_1_0(
                 data["RepositorySyncDefinitions"]
             )
         )

@@ -24,13 +24,13 @@ class UnprocessedStandardsControlAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessedStandardsControlAssociation:
+def _deserialize_json(data: dict) -> UnprocessedStandardsControlAssociation:
     out: UnprocessedStandardsControlAssociation = {}  # type: ignore[typeddict-item]
     if data.get("StandardsControlAssociationId") is not None:
         import capo_securityhub.types.standards_control_association_id
 
         out["standards_control_association_id"] = (
-            capo_securityhub.types.standards_control_association_id.deserialize_json(
+            capo_securityhub.types.standards_control_association_id._deserialize_json(
                 data["StandardsControlAssociationId"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> UnprocessedStandardsControlAssociation:
         import capo_securityhub.types.unprocessed_error_code
 
         out["error_code"] = (
-            capo_securityhub.types.unprocessed_error_code.deserialize_json(
+            capo_securityhub.types.unprocessed_error_code._deserialize_json(
                 data["ErrorCode"]
             )
         )

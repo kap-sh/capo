@@ -16,7 +16,7 @@ class FindingAggregator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingAggregator:
+def _deserialize_json(data: dict) -> FindingAggregator:
     out: FindingAggregator = {}  # type: ignore[typeddict-item]
     if data.get("FindingAggregatorArn") is not None:
         out["finding_aggregator_arn"] = data["FindingAggregatorArn"]

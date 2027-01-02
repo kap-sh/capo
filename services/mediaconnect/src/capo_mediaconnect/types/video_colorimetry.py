@@ -17,5 +17,5 @@ VideoColorimetry: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VideoColorimetry:
+def _deserialize_json(data: str) -> VideoColorimetry:
     return cast(VideoColorimetry, data)

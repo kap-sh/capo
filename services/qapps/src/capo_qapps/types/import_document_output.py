@@ -9,7 +9,7 @@ class ImportDocumentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportDocumentOutput:
+def _deserialize_json(data: dict) -> ImportDocumentOutput:
     out: ImportDocumentOutput = {}  # type: ignore[typeddict-item]
     if data.get("fileId") is not None:
         out["file_id"] = data["fileId"]

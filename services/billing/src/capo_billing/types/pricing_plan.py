@@ -34,7 +34,7 @@ class PricingPlan(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PricingPlan:
+def _deserialize_aws_json_1_0(data: dict) -> PricingPlan:
     out: PricingPlan = {}  # type: ignore[typeddict-item]
     if data.get("pricingPlanId") is not None:
         out["pricing_plan_id"] = data["pricingPlanId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> PricingPlan:
         import capo_billing.types._prelude.timestamp
 
         out["start_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["startDate"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> PricingPlan:
         import capo_billing.types._prelude.timestamp
 
         out["end_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["endDate"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> PricingPlan:
         import capo_billing.types.pricing_plan_tier_list
 
         out["tiers"] = (
-            capo_billing.types.pricing_plan_tier_list.deserialize_aws_json_1_0(
+            capo_billing.types.pricing_plan_tier_list._deserialize_aws_json_1_0(
                 data["tiers"]
             )
         )

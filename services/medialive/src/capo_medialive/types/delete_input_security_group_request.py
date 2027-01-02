@@ -14,6 +14,6 @@ class DeleteInputSecurityGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteInputSecurityGroupRequest) -> dict:
+def _serialize_json(value: DeleteInputSecurityGroupRequest) -> dict:
     out: dict = {}
     return out

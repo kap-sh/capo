@@ -20,16 +20,16 @@ class CreateEmailTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEmailTemplateRequest) -> dict:
+def _serialize_json(value: CreateEmailTemplateRequest) -> dict:
     out: dict = {}
     out["TemplateName"] = value["template_name"]
     import capo_sesv2.types.email_template_content
 
-    out["TemplateContent"] = capo_sesv2.types.email_template_content.serialize_json(
+    out["TemplateContent"] = capo_sesv2.types.email_template_content._serialize_json(
         value["template_content"]
     )
     if "tags" in value:
         import capo_sesv2.types.tag_list
 
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_sesv2.types.tag_list._serialize_json(value["tags"])
     return out

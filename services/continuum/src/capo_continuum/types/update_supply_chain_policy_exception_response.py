@@ -33,7 +33,7 @@ class UpdateSupplyChainPolicyExceptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSupplyChainPolicyExceptionResponse:
+def _deserialize_json(data: dict) -> UpdateSupplyChainPolicyExceptionResponse:
     out: UpdateSupplyChainPolicyExceptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> UpdateSupplyChainPolicyExceptionResponse:
         import capo_continuum.types.supply_chain_policy_exception
 
         out["exception"] = (
-            capo_continuum.types.supply_chain_policy_exception.deserialize_json(
+            capo_continuum.types.supply_chain_policy_exception._deserialize_json(
                 data["exception"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> UpdateSupplyChainPolicyExceptionResponse:
     if data.get("status") is not None:
         import capo_continuum.types.exception_status
 
-        out["status"] = capo_continuum.types.exception_status.deserialize_json(
+        out["status"] = capo_continuum.types.exception_status._deserialize_json(
             data["status"]
         )
     else:

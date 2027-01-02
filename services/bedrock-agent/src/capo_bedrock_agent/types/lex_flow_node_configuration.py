@@ -17,14 +17,14 @@ class LexFlowNodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LexFlowNodeConfiguration) -> dict:
+def _serialize_json(value: LexFlowNodeConfiguration) -> dict:
     out: dict = {}
     out["botAliasArn"] = value.get("bot_alias_arn", "")
     out["localeId"] = value.get("locale_id", "")
     return out
 
 
-def deserialize_json(data: dict) -> LexFlowNodeConfiguration:
+def _deserialize_json(data: dict) -> LexFlowNodeConfiguration:
     out: LexFlowNodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("botAliasArn") is not None:
         out["bot_alias_arn"] = data["botAliasArn"]

@@ -30,7 +30,7 @@ class Datum(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Datum:
+def _deserialize_aws_json_1_0(data: dict) -> Datum:
     out: Datum = {}  # type: ignore[typeddict-item]
     if data.get("ScalarValue") is not None:
         out["scalar_value"] = data["ScalarValue"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> Datum:
         import capo_timestream_query.types.time_series_data_point_list
 
         out["time_series_value"] = (
-            capo_timestream_query.types.time_series_data_point_list.deserialize_aws_json_1_0(
+            capo_timestream_query.types.time_series_data_point_list._deserialize_aws_json_1_0(
                 data["TimeSeriesValue"]
             )
         )
@@ -46,14 +46,14 @@ def deserialize_aws_json_1_0(data: dict) -> Datum:
         import capo_timestream_query.types.datum_list
 
         out["array_value"] = (
-            capo_timestream_query.types.datum_list.deserialize_aws_json_1_0(
+            capo_timestream_query.types.datum_list._deserialize_aws_json_1_0(
                 data["ArrayValue"]
             )
         )
     if data.get("RowValue") is not None:
         import capo_timestream_query.types.row
 
-        out["row_value"] = capo_timestream_query.types.row.deserialize_aws_json_1_0(
+        out["row_value"] = capo_timestream_query.types.row._deserialize_aws_json_1_0(
             data["RowValue"]
         )
     if data.get("NullValue") is not None:

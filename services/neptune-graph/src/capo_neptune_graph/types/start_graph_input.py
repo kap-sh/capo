@@ -14,6 +14,6 @@ class StartGraphInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartGraphInput) -> dict:
+def _serialize_json(value: StartGraphInput) -> dict:
     out: dict = {}
     return out

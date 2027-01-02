@@ -29,7 +29,7 @@ class DeleteIngestionStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteIngestionStreamResponse:
+def _deserialize_json(data: dict) -> DeleteIngestionStreamResponse:
     out: DeleteIngestionStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngestionStreamId") is not None:
         out["ingestion_stream_id"] = data["IngestionStreamId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> DeleteIngestionStreamResponse:
     if data.get("Status") is not None:
         import capo_opensearch.types.ingestion_stream_status
 
-        out["status"] = capo_opensearch.types.ingestion_stream_status.deserialize_json(
+        out["status"] = capo_opensearch.types.ingestion_stream_status._deserialize_json(
             data["Status"]
         )
     return out

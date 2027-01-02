@@ -18,26 +18,28 @@ class ObjectTypes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ObjectTypes:
+def _deserialize_aws_json_1_1(data: dict) -> ObjectTypes:
     out: ObjectTypes = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_codecommit.types.object_type_enum
 
-        out["source"] = capo_codecommit.types.object_type_enum.deserialize_aws_json_1_1(
-            data["source"]
+        out["source"] = (
+            capo_codecommit.types.object_type_enum._deserialize_aws_json_1_1(
+                data["source"]
+            )
         )
     if data.get("destination") is not None:
         import capo_codecommit.types.object_type_enum
 
         out["destination"] = (
-            capo_codecommit.types.object_type_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.object_type_enum._deserialize_aws_json_1_1(
                 data["destination"]
             )
         )
     if data.get("base") is not None:
         import capo_codecommit.types.object_type_enum
 
-        out["base"] = capo_codecommit.types.object_type_enum.deserialize_aws_json_1_1(
+        out["base"] = capo_codecommit.types.object_type_enum._deserialize_aws_json_1_1(
             data["base"]
         )
     return out

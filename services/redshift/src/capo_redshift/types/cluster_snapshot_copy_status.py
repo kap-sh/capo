@@ -24,7 +24,7 @@ class ClusterSnapshotCopyStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterSnapshotCopyStatus:
+def _deserialize_query(el: Element) -> ClusterSnapshotCopyStatus:
     out: ClusterSnapshotCopyStatus = {}  # type: ignore[typeddict-item]
     child_destination_region = el.find("DestinationRegion")
     if child_destination_region is not None:

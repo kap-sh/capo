@@ -18,7 +18,7 @@ class S3Object(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3Object:
+def _deserialize_json(data: dict) -> S3Object:
     out: S3Object = {}  # type: ignore[typeddict-item]
     if data.get("eTag") is not None:
         out["e_tag"] = data["eTag"]

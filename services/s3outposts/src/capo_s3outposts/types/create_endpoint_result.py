@@ -14,7 +14,7 @@ class CreateEndpointResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEndpointResult:
+def _deserialize_json(data: dict) -> CreateEndpointResult:
     out: CreateEndpointResult = {}  # type: ignore[typeddict-item]
     if data.get("EndpointArn") is not None:
         out["endpoint_arn"] = data["EndpointArn"]

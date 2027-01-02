@@ -14,6 +14,6 @@ class GetInstanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInstanceRequest) -> dict:
+def _serialize_json(value: GetInstanceRequest) -> dict:
     out: dict = {}
     return out

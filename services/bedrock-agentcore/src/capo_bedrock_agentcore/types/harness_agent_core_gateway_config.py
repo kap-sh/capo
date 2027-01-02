@@ -19,27 +19,27 @@ class HarnessAgentCoreGatewayConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessAgentCoreGatewayConfig) -> dict:
+def _serialize_json(value: HarnessAgentCoreGatewayConfig) -> dict:
     out: dict = {}
     out["gatewayArn"] = value["gateway_arn"]
     if "outbound_auth" in value:
         import capo_bedrock_agentcore.types.harness_gateway_outbound_auth
 
         out["outboundAuth"] = (
-            capo_bedrock_agentcore.types.harness_gateway_outbound_auth.serialize_json(
+            capo_bedrock_agentcore.types.harness_gateway_outbound_auth._serialize_json(
                 value["outbound_auth"]
             )
         )
     return out
 
 
-def redact_sensitive(value: HarnessAgentCoreGatewayConfig) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessAgentCoreGatewayConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "outbound_auth" in value:
         import capo_bedrock_agentcore.types.harness_gateway_outbound_auth
 
         out["outbound_auth"] = (
-            capo_bedrock_agentcore.types.harness_gateway_outbound_auth.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_gateway_outbound_auth._redact_sensitive(
                 value["outbound_auth"]
             )
         )

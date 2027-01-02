@@ -9,9 +9,9 @@ ClientTypeType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientTypeType) -> str:
+def _serialize_aws_json_1_1(value: ClientTypeType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ClientTypeType:
+def _deserialize_aws_json_1_1(data: str) -> ClientTypeType:
     return cast(ClientTypeType, data)

@@ -17,12 +17,12 @@ class TargetTrackingScalingPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetTrackingScalingPolicy) -> dict:
+def _serialize_json(value: TargetTrackingScalingPolicy) -> dict:
     out: dict = {}
     import capo_lambda.types.capacity_provider_predefined_metric_type
 
     out["PredefinedMetricType"] = (
-        capo_lambda.types.capacity_provider_predefined_metric_type.serialize_json(
+        capo_lambda.types.capacity_provider_predefined_metric_type._serialize_json(
             value["predefined_metric_type"]
         )
     )
@@ -38,13 +38,13 @@ def serialize_json(value: TargetTrackingScalingPolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TargetTrackingScalingPolicy:
+def _deserialize_json(data: dict) -> TargetTrackingScalingPolicy:
     out: TargetTrackingScalingPolicy = {}  # type: ignore[typeddict-item]
     if data.get("PredefinedMetricType") is not None:
         import capo_lambda.types.capacity_provider_predefined_metric_type
 
         out["predefined_metric_type"] = (
-            capo_lambda.types.capacity_provider_predefined_metric_type.deserialize_json(
+            capo_lambda.types.capacity_provider_predefined_metric_type._deserialize_json(
                 data["PredefinedMetricType"]
             )
         )

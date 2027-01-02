@@ -27,7 +27,7 @@ class CreateVolumeFromBackupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateVolumeFromBackupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateVolumeFromBackupRequest) -> dict:
     out: dict = {}
     if "backup_id" in value:
         out["BackupId"] = value["backup_id"]
@@ -39,12 +39,12 @@ def serialize_aws_json_1_1(value: CreateVolumeFromBackupRequest) -> dict:
         import capo_fsx.types.create_ontap_volume_configuration
 
         out["OntapConfiguration"] = (
-            capo_fsx.types.create_ontap_volume_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_ontap_volume_configuration._serialize_aws_json_1_1(
                 value["ontap_configuration"]
             )
         )
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

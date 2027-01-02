@@ -14,11 +14,11 @@ class UpdateDataCellsFilterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataCellsFilterRequest) -> dict:
+def _serialize_json(value: UpdateDataCellsFilterRequest) -> dict:
     out: dict = {}
     import capo_lakeformation.types.data_cells_filter
 
-    out["TableData"] = capo_lakeformation.types.data_cells_filter.serialize_json(
+    out["TableData"] = capo_lakeformation.types.data_cells_filter._serialize_json(
         value["table_data"]
     )
     return out

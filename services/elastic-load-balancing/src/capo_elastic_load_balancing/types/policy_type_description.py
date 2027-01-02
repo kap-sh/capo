@@ -28,7 +28,7 @@ class PolicyTypeDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PolicyTypeDescription:
+def _deserialize_query(el: Element) -> PolicyTypeDescription:
     out: PolicyTypeDescription = {}  # type: ignore[typeddict-item]
     child_policy_type_name = el.find("PolicyTypeName")
     if child_policy_type_name is not None:
@@ -43,7 +43,7 @@ def deserialize_query(el: Element) -> PolicyTypeDescription:
         import capo_elastic_load_balancing.types.policy_attribute_type_descriptions
 
         out["policy_attribute_type_descriptions"] = (
-            capo_elastic_load_balancing.types.policy_attribute_type_descriptions.deserialize_query(
+            capo_elastic_load_balancing.types.policy_attribute_type_descriptions._deserialize_query(
                 child_policy_attribute_type_descriptions
             )
         )

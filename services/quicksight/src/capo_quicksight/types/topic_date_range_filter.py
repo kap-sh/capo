@@ -22,27 +22,27 @@ class TopicDateRangeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicDateRangeFilter) -> dict:
+def _serialize_json(value: TopicDateRangeFilter) -> dict:
     out: dict = {}
     out["Inclusive"] = value.get("inclusive", False)
     if "constant" in value:
         import capo_quicksight.types.topic_range_filter_constant
 
         out["Constant"] = (
-            capo_quicksight.types.topic_range_filter_constant.serialize_json(
+            capo_quicksight.types.topic_range_filter_constant._serialize_json(
                 value["constant"]
             )
         )
     if "null_filter" in value:
         import capo_quicksight.types.null_filter_type
 
-        out["NullFilter"] = capo_quicksight.types.null_filter_type.serialize_json(
+        out["NullFilter"] = capo_quicksight.types.null_filter_type._serialize_json(
             value["null_filter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicDateRangeFilter:
+def _deserialize_json(data: dict) -> TopicDateRangeFilter:
     out: TopicDateRangeFilter = {}  # type: ignore[typeddict-item]
     if data.get("Inclusive") is not None:
         out["inclusive"] = data["Inclusive"]
@@ -52,20 +52,20 @@ def deserialize_json(data: dict) -> TopicDateRangeFilter:
         import capo_quicksight.types.topic_range_filter_constant
 
         out["constant"] = (
-            capo_quicksight.types.topic_range_filter_constant.deserialize_json(
+            capo_quicksight.types.topic_range_filter_constant._deserialize_json(
                 data["Constant"]
             )
         )
     if data.get("NullFilter") is not None:
         import capo_quicksight.types.null_filter_type
 
-        out["null_filter"] = capo_quicksight.types.null_filter_type.deserialize_json(
+        out["null_filter"] = capo_quicksight.types.null_filter_type._deserialize_json(
             data["NullFilter"]
         )
     return out
 
 
-def redact_sensitive(value: TopicDateRangeFilter) -> dict[str, Any]:
+def _redact_sensitive(value: TopicDateRangeFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "constant" in value:
         out["constant"] = "*** Sensitive Data Redacted ***"

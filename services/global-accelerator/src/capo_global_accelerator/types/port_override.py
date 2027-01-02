@@ -16,7 +16,7 @@ class PortOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PortOverride) -> dict:
+def _serialize_aws_json_1_1(value: PortOverride) -> dict:
     out: dict = {}
     if "listener_port" in value:
         out["ListenerPort"] = value["listener_port"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: PortOverride) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PortOverride:
+def _deserialize_aws_json_1_1(data: dict) -> PortOverride:
     out: PortOverride = {}  # type: ignore[typeddict-item]
     if data.get("ListenerPort") is not None:
         out["listener_port"] = data["ListenerPort"]

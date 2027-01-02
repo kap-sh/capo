@@ -18,7 +18,7 @@ class PlatformProgrammingLanguage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PlatformProgrammingLanguage:
+def _deserialize_query(el: Element) -> PlatformProgrammingLanguage:
     out: PlatformProgrammingLanguage = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

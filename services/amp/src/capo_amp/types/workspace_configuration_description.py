@@ -27,12 +27,12 @@ class WorkspaceConfigurationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkspaceConfigurationDescription:
+def _deserialize_json(data: dict) -> WorkspaceConfigurationDescription:
     out: WorkspaceConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_amp.types.workspace_configuration_status
 
-        out["status"] = capo_amp.types.workspace_configuration_status.deserialize_json(
+        out["status"] = capo_amp.types.workspace_configuration_status._deserialize_json(
             data["status"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> WorkspaceConfigurationDescription:
         import capo_amp.types.limits_per_label_set_list
 
         out["limits_per_label_set"] = (
-            capo_amp.types.limits_per_label_set_list.deserialize_json(
+            capo_amp.types.limits_per_label_set_list._deserialize_json(
                 data["limitsPerLabelSet"]
             )
         )

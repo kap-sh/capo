@@ -39,14 +39,14 @@ class SearchListingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchListingsInput) -> dict:
+def _serialize_json(value: SearchListingsInput) -> dict:
     out: dict = {}
     if "search_text" in value:
         out["searchText"] = value["search_text"]
     if "search_in" in value:
         import capo_datazone.types.search_in_list
 
-        out["searchIn"] = capo_datazone.types.search_in_list.serialize_json(
+        out["searchIn"] = capo_datazone.types.search_in_list._serialize_json(
             value["search_in"]
         )
     if "max_results" in value:
@@ -56,24 +56,24 @@ def serialize_json(value: SearchListingsInput) -> dict:
     if "filters" in value:
         import capo_datazone.types.filter_clause
 
-        out["filters"] = capo_datazone.types.filter_clause.serialize_json(
+        out["filters"] = capo_datazone.types.filter_clause._serialize_json(
             value["filters"]
         )
     if "aggregations" in value:
         import capo_datazone.types.aggregation_list
 
-        out["aggregations"] = capo_datazone.types.aggregation_list.serialize_json(
+        out["aggregations"] = capo_datazone.types.aggregation_list._serialize_json(
             value["aggregations"]
         )
     if "sort" in value:
         import capo_datazone.types.search_sort
 
-        out["sort"] = capo_datazone.types.search_sort.serialize_json(value["sort"])
+        out["sort"] = capo_datazone.types.search_sort._serialize_json(value["sort"])
     if "additional_attributes" in value:
         import capo_datazone.types.search_output_additional_attributes
 
         out["additionalAttributes"] = (
-            capo_datazone.types.search_output_additional_attributes.serialize_json(
+            capo_datazone.types.search_output_additional_attributes._serialize_json(
                 value["additional_attributes"]
             )
         )

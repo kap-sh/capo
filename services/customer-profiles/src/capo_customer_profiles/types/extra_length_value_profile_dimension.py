@@ -19,30 +19,30 @@ class ExtraLengthValueProfileDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtraLengthValueProfileDimension) -> dict:
+def _serialize_json(value: ExtraLengthValueProfileDimension) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.string_dimension_type
 
     out["DimensionType"] = (
-        capo_customer_profiles.types.string_dimension_type.serialize_json(
+        capo_customer_profiles.types.string_dimension_type._serialize_json(
             value["dimension_type"]
         )
     )
     import capo_customer_profiles.types.extra_length_values
 
-    out["Values"] = capo_customer_profiles.types.extra_length_values.serialize_json(
+    out["Values"] = capo_customer_profiles.types.extra_length_values._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ExtraLengthValueProfileDimension:
+def _deserialize_json(data: dict) -> ExtraLengthValueProfileDimension:
     out: ExtraLengthValueProfileDimension = {}  # type: ignore[typeddict-item]
     if data.get("DimensionType") is not None:
         import capo_customer_profiles.types.string_dimension_type
 
         out["dimension_type"] = (
-            capo_customer_profiles.types.string_dimension_type.deserialize_json(
+            capo_customer_profiles.types.string_dimension_type._deserialize_json(
                 data["DimensionType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ExtraLengthValueProfileDimension:
         import capo_customer_profiles.types.extra_length_values
 
         out["values"] = (
-            capo_customer_profiles.types.extra_length_values.deserialize_json(
+            capo_customer_profiles.types.extra_length_values._deserialize_json(
                 data["Values"]
             )
         )

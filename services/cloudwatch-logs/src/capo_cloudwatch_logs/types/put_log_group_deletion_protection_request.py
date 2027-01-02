@@ -19,7 +19,7 @@ class PutLogGroupDeletionProtectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutLogGroupDeletionProtectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutLogGroupDeletionProtectionRequest) -> dict:
     out: dict = {}
     out["logGroupIdentifier"] = value["log_group_identifier"]
     out["deletionProtectionEnabled"] = value["deletion_protection_enabled"]

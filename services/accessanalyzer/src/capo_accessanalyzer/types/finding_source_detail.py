@@ -11,7 +11,7 @@ class FindingSourceDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingSourceDetail:
+def _deserialize_json(data: dict) -> FindingSourceDetail:
     out: FindingSourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("accessPointArn") is not None:
         out["access_point_arn"] = data["accessPointArn"]

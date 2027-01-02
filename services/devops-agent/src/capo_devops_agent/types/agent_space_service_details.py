@@ -14,7 +14,7 @@ class AgentSpaceServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSpaceServiceDetails) -> dict:
+def _serialize_json(value: AgentSpaceServiceDetails) -> dict:
     out: dict = {}
     out["assumableRoleArn"] = value["assumable_role_arn"]
     return out

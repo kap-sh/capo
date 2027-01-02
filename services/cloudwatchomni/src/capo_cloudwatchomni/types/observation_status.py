@@ -10,9 +10,9 @@ ObservationStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ObservationStatus) -> str:
+def _serialize_cbor(value: ObservationStatus) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ObservationStatus:
+def _deserialize_cbor(data: str) -> ObservationStatus:
     return cast(ObservationStatus, data)

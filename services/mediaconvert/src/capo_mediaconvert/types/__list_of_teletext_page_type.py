@@ -11,21 +11,21 @@ __listOfTeletextPageType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfTeletextPageType) -> list:
+def _serialize_json(value: __listOfTeletextPageType) -> list:
     import capo_mediaconvert.types.teletext_page_type
 
     out: list = []
     for item in value:
-        out.append(capo_mediaconvert.types.teletext_page_type.serialize_json(item))
+        out.append(capo_mediaconvert.types.teletext_page_type._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfTeletextPageType:
+def _deserialize_json(data: list) -> __listOfTeletextPageType:
     import capo_mediaconvert.types.teletext_page_type
 
     out: __listOfTeletextPageType = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.teletext_page_type.deserialize_json(item))
+        out.append(capo_mediaconvert.types.teletext_page_type._deserialize_json(item))
     return out

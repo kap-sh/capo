@@ -60,7 +60,7 @@ class DescribeLocationSmbResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLocationSmbResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLocationSmbResponse:
     out: DescribeLocationSmbResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -69,8 +69,10 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationSmbResponse:
     if data.get("AgentArns") is not None:
         import capo_datasync.types.agent_arn_list
 
-        out["agent_arns"] = capo_datasync.types.agent_arn_list.deserialize_aws_json_1_1(
-            data["AgentArns"]
+        out["agent_arns"] = (
+            capo_datasync.types.agent_arn_list._deserialize_aws_json_1_1(
+                data["AgentArns"]
+            )
         )
     if data.get("User") is not None:
         out["user"] = data["User"]
@@ -80,21 +82,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationSmbResponse:
         import capo_datasync.types.smb_mount_options
 
         out["mount_options"] = (
-            capo_datasync.types.smb_mount_options.deserialize_aws_json_1_1(
+            capo_datasync.types.smb_mount_options._deserialize_aws_json_1_1(
                 data["MountOptions"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("DnsIpAddresses") is not None:
         import capo_datasync.types.dns_ip_list
 
         out["dns_ip_addresses"] = (
-            capo_datasync.types.dns_ip_list.deserialize_aws_json_1_1(
+            capo_datasync.types.dns_ip_list._deserialize_aws_json_1_1(
                 data["DnsIpAddresses"]
             )
         )
@@ -104,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationSmbResponse:
         import capo_datasync.types.smb_authentication_type
 
         out["authentication_type"] = (
-            capo_datasync.types.smb_authentication_type.deserialize_aws_json_1_1(
+            capo_datasync.types.smb_authentication_type._deserialize_aws_json_1_1(
                 data["AuthenticationType"]
             )
         )
@@ -112,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationSmbResponse:
         import capo_datasync.types.managed_secret_config
 
         out["managed_secret_config"] = (
-            capo_datasync.types.managed_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.managed_secret_config._deserialize_aws_json_1_1(
                 data["ManagedSecretConfig"]
             )
         )
@@ -120,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationSmbResponse:
         import capo_datasync.types.cmk_secret_config
 
         out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.cmk_secret_config._deserialize_aws_json_1_1(
                 data["CmkSecretConfig"]
             )
         )
@@ -128,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationSmbResponse:
         import capo_datasync.types.custom_secret_config
 
         out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.custom_secret_config._deserialize_aws_json_1_1(
                 data["CustomSecretConfig"]
             )
         )
@@ -136,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationSmbResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeLocationSmbResponse:
+def _deserialize_cbor(data: dict) -> DescribeLocationSmbResponse:
     out: DescribeLocationSmbResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -145,7 +147,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationSmbResponse:
     if data.get("AgentArns") is not None:
         import capo_datasync.types.agent_arn_list
 
-        out["agent_arns"] = capo_datasync.types.agent_arn_list.deserialize_cbor(
+        out["agent_arns"] = capo_datasync.types.agent_arn_list._deserialize_cbor(
             data["AgentArns"]
         )
     if data.get("User") is not None:
@@ -155,19 +157,19 @@ def deserialize_cbor(data: dict) -> DescribeLocationSmbResponse:
     if data.get("MountOptions") is not None:
         import capo_datasync.types.smb_mount_options
 
-        out["mount_options"] = capo_datasync.types.smb_mount_options.deserialize_cbor(
+        out["mount_options"] = capo_datasync.types.smb_mount_options._deserialize_cbor(
             data["MountOptions"]
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["creation_time"] = capo_datasync.types.time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("DnsIpAddresses") is not None:
         import capo_datasync.types.dns_ip_list
 
-        out["dns_ip_addresses"] = capo_datasync.types.dns_ip_list.deserialize_cbor(
+        out["dns_ip_addresses"] = capo_datasync.types.dns_ip_list._deserialize_cbor(
             data["DnsIpAddresses"]
         )
     if data.get("KerberosPrincipal") is not None:
@@ -176,7 +178,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationSmbResponse:
         import capo_datasync.types.smb_authentication_type
 
         out["authentication_type"] = (
-            capo_datasync.types.smb_authentication_type.deserialize_cbor(
+            capo_datasync.types.smb_authentication_type._deserialize_cbor(
                 data["AuthenticationType"]
             )
         )
@@ -184,7 +186,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationSmbResponse:
         import capo_datasync.types.managed_secret_config
 
         out["managed_secret_config"] = (
-            capo_datasync.types.managed_secret_config.deserialize_cbor(
+            capo_datasync.types.managed_secret_config._deserialize_cbor(
                 data["ManagedSecretConfig"]
             )
         )
@@ -192,7 +194,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationSmbResponse:
         import capo_datasync.types.cmk_secret_config
 
         out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_cbor(
+            capo_datasync.types.cmk_secret_config._deserialize_cbor(
                 data["CmkSecretConfig"]
             )
         )
@@ -200,7 +202,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationSmbResponse:
         import capo_datasync.types.custom_secret_config
 
         out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_cbor(
+            capo_datasync.types.custom_secret_config._deserialize_cbor(
                 data["CustomSecretConfig"]
             )
         )

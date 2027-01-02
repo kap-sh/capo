@@ -33,12 +33,12 @@ class CreateStreamGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStreamGroupInput) -> dict:
+def _serialize_json(value: CreateStreamGroupInput) -> dict:
     out: dict = {}
     out["Description"] = value["description"]
     import capo_gameliftstreams.types.stream_class
 
-    out["StreamClass"] = capo_gameliftstreams.types.stream_class.serialize_json(
+    out["StreamClass"] = capo_gameliftstreams.types.stream_class._serialize_json(
         value["stream_class"]
     )
     if "default_application_identifier" in value:
@@ -47,14 +47,14 @@ def serialize_json(value: CreateStreamGroupInput) -> dict:
         import capo_gameliftstreams.types.location_configurations
 
         out["LocationConfigurations"] = (
-            capo_gameliftstreams.types.location_configurations.serialize_json(
+            capo_gameliftstreams.types.location_configurations._serialize_json(
                 value["location_configurations"]
             )
         )
     if "tags" in value:
         import capo_gameliftstreams.types.tags
 
-        out["Tags"] = capo_gameliftstreams.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_gameliftstreams.types.tags._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

@@ -19,13 +19,13 @@ class BatchGetReportGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetReportGroupsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetReportGroupsOutput:
     out: BatchGetReportGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("reportGroups") is not None:
         import capo_codebuild.types.report_groups
 
         out["report_groups"] = (
-            capo_codebuild.types.report_groups.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_groups._deserialize_aws_json_1_1(
                 data["reportGroups"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetReportGroupsOutput:
         import capo_codebuild.types.report_group_arns
 
         out["report_groups_not_found"] = (
-            capo_codebuild.types.report_group_arns.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_group_arns._deserialize_aws_json_1_1(
                 data["reportGroupsNotFound"]
             )
         )
@@ -41,19 +41,19 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetReportGroupsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetReportGroupsOutput:
+def _deserialize_cbor(data: dict) -> BatchGetReportGroupsOutput:
     out: BatchGetReportGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("reportGroups") is not None:
         import capo_codebuild.types.report_groups
 
-        out["report_groups"] = capo_codebuild.types.report_groups.deserialize_cbor(
+        out["report_groups"] = capo_codebuild.types.report_groups._deserialize_cbor(
             data["reportGroups"]
         )
     if data.get("reportGroupsNotFound") is not None:
         import capo_codebuild.types.report_group_arns
 
         out["report_groups_not_found"] = (
-            capo_codebuild.types.report_group_arns.deserialize_cbor(
+            capo_codebuild.types.report_group_arns._deserialize_cbor(
                 data["reportGroupsNotFound"]
             )
         )

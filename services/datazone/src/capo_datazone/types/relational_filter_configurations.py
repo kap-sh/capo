@@ -11,18 +11,18 @@ RelationalFilterConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelationalFilterConfigurations) -> list:
+def _serialize_json(value: RelationalFilterConfigurations) -> list:
     import capo_datazone.types.relational_filter_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_datazone.types.relational_filter_configuration.serialize_json(item)
+            capo_datazone.types.relational_filter_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> RelationalFilterConfigurations:
+def _deserialize_json(data: list) -> RelationalFilterConfigurations:
     import capo_datazone.types.relational_filter_configuration
 
     out: RelationalFilterConfigurations = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> RelationalFilterConfigurations:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.relational_filter_configuration.deserialize_json(item)
+            capo_datazone.types.relational_filter_configuration._deserialize_json(item)
         )
     return out

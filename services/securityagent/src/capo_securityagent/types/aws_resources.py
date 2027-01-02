@@ -31,85 +31,87 @@ class AWSResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AWSResources) -> dict:
+def _serialize_json(value: AWSResources) -> dict:
     out: dict = {}
     if "vpcs" in value:
         import capo_securityagent.types.vpc_configs
 
-        out["vpcs"] = capo_securityagent.types.vpc_configs.serialize_json(value["vpcs"])
+        out["vpcs"] = capo_securityagent.types.vpc_configs._serialize_json(
+            value["vpcs"]
+        )
     if "log_groups" in value:
         import capo_securityagent.types.log_group_arns
 
-        out["logGroups"] = capo_securityagent.types.log_group_arns.serialize_json(
+        out["logGroups"] = capo_securityagent.types.log_group_arns._serialize_json(
             value["log_groups"]
         )
     if "s3_buckets" in value:
         import capo_securityagent.types.s3_bucket_arns
 
-        out["s3Buckets"] = capo_securityagent.types.s3_bucket_arns.serialize_json(
+        out["s3Buckets"] = capo_securityagent.types.s3_bucket_arns._serialize_json(
             value["s3_buckets"]
         )
     if "secret_arns" in value:
         import capo_securityagent.types.secret_arns
 
-        out["secretArns"] = capo_securityagent.types.secret_arns.serialize_json(
+        out["secretArns"] = capo_securityagent.types.secret_arns._serialize_json(
             value["secret_arns"]
         )
     if "lambda_function_arns" in value:
         import capo_securityagent.types.lambda_function_arns
 
         out["lambdaFunctionArns"] = (
-            capo_securityagent.types.lambda_function_arns.serialize_json(
+            capo_securityagent.types.lambda_function_arns._serialize_json(
                 value["lambda_function_arns"]
             )
         )
     if "iam_roles" in value:
         import capo_securityagent.types.iam_roles
 
-        out["iamRoles"] = capo_securityagent.types.iam_roles.serialize_json(
+        out["iamRoles"] = capo_securityagent.types.iam_roles._serialize_json(
             value["iam_roles"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AWSResources:
+def _deserialize_json(data: dict) -> AWSResources:
     out: AWSResources = {}  # type: ignore[typeddict-item]
     if data.get("vpcs") is not None:
         import capo_securityagent.types.vpc_configs
 
-        out["vpcs"] = capo_securityagent.types.vpc_configs.deserialize_json(
+        out["vpcs"] = capo_securityagent.types.vpc_configs._deserialize_json(
             data["vpcs"]
         )
     if data.get("logGroups") is not None:
         import capo_securityagent.types.log_group_arns
 
-        out["log_groups"] = capo_securityagent.types.log_group_arns.deserialize_json(
+        out["log_groups"] = capo_securityagent.types.log_group_arns._deserialize_json(
             data["logGroups"]
         )
     if data.get("s3Buckets") is not None:
         import capo_securityagent.types.s3_bucket_arns
 
-        out["s3_buckets"] = capo_securityagent.types.s3_bucket_arns.deserialize_json(
+        out["s3_buckets"] = capo_securityagent.types.s3_bucket_arns._deserialize_json(
             data["s3Buckets"]
         )
     if data.get("secretArns") is not None:
         import capo_securityagent.types.secret_arns
 
-        out["secret_arns"] = capo_securityagent.types.secret_arns.deserialize_json(
+        out["secret_arns"] = capo_securityagent.types.secret_arns._deserialize_json(
             data["secretArns"]
         )
     if data.get("lambdaFunctionArns") is not None:
         import capo_securityagent.types.lambda_function_arns
 
         out["lambda_function_arns"] = (
-            capo_securityagent.types.lambda_function_arns.deserialize_json(
+            capo_securityagent.types.lambda_function_arns._deserialize_json(
                 data["lambdaFunctionArns"]
             )
         )
     if data.get("iamRoles") is not None:
         import capo_securityagent.types.iam_roles
 
-        out["iam_roles"] = capo_securityagent.types.iam_roles.deserialize_json(
+        out["iam_roles"] = capo_securityagent.types.iam_roles._deserialize_json(
             data["iamRoles"]
         )
     return out

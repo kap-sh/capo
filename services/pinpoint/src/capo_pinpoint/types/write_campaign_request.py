@@ -64,13 +64,13 @@ class WriteCampaignRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WriteCampaignRequest) -> dict:
+def _serialize_json(value: WriteCampaignRequest) -> dict:
     out: dict = {}
     if "additional_treatments" in value:
         import capo_pinpoint.types.list_of_write_treatment_resource
 
         out["AdditionalTreatments"] = (
-            capo_pinpoint.types.list_of_write_treatment_resource.serialize_json(
+            capo_pinpoint.types.list_of_write_treatment_resource._serialize_json(
                 value["additional_treatments"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: WriteCampaignRequest) -> dict:
         import capo_pinpoint.types.custom_delivery_configuration
 
         out["CustomDeliveryConfiguration"] = (
-            capo_pinpoint.types.custom_delivery_configuration.serialize_json(
+            capo_pinpoint.types.custom_delivery_configuration._serialize_json(
                 value["custom_delivery_configuration"]
             )
         )
@@ -89,20 +89,20 @@ def serialize_json(value: WriteCampaignRequest) -> dict:
     if "hook" in value:
         import capo_pinpoint.types.campaign_hook
 
-        out["Hook"] = capo_pinpoint.types.campaign_hook.serialize_json(value["hook"])
+        out["Hook"] = capo_pinpoint.types.campaign_hook._serialize_json(value["hook"])
     if "is_paused" in value:
         out["IsPaused"] = value["is_paused"]
     if "limits" in value:
         import capo_pinpoint.types.campaign_limits
 
-        out["Limits"] = capo_pinpoint.types.campaign_limits.serialize_json(
+        out["Limits"] = capo_pinpoint.types.campaign_limits._serialize_json(
             value["limits"]
         )
     if "message_configuration" in value:
         import capo_pinpoint.types.message_configuration
 
         out["MessageConfiguration"] = (
-            capo_pinpoint.types.message_configuration.serialize_json(
+            capo_pinpoint.types.message_configuration._serialize_json(
                 value["message_configuration"]
             )
         )
@@ -111,7 +111,9 @@ def serialize_json(value: WriteCampaignRequest) -> dict:
     if "schedule" in value:
         import capo_pinpoint.types.schedule
 
-        out["Schedule"] = capo_pinpoint.types.schedule.serialize_json(value["schedule"])
+        out["Schedule"] = capo_pinpoint.types.schedule._serialize_json(
+            value["schedule"]
+        )
     if "segment_id" in value:
         out["SegmentId"] = value["segment_id"]
     if "segment_version" in value:
@@ -119,12 +121,12 @@ def serialize_json(value: WriteCampaignRequest) -> dict:
     if "tags" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._serialize_json(value["tags"])
     if "template_configuration" in value:
         import capo_pinpoint.types.template_configuration
 
         out["TemplateConfiguration"] = (
-            capo_pinpoint.types.template_configuration.serialize_json(
+            capo_pinpoint.types.template_configuration._serialize_json(
                 value["template_configuration"]
             )
         )

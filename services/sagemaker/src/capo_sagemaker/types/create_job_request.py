@@ -33,7 +33,7 @@ class CreateJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateJobRequest) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: CreateJobRequest) -> dict:
     if "job_category" in value:
         import capo_sagemaker.types.job_category
 
-        out["JobCategory"] = capo_sagemaker.types.job_category.serialize_aws_json_1_1(
+        out["JobCategory"] = capo_sagemaker.types.job_category._serialize_aws_json_1_1(
             value["job_category"]
         )
     if "job_config_schema_version" in value:
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: CreateJobRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

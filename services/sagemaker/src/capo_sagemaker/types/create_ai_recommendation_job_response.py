@@ -16,7 +16,7 @@ class CreateAIRecommendationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAIRecommendationJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAIRecommendationJobResponse:
     out: CreateAIRecommendationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIRecommendationJobArn") is not None:
         out["ai_recommendation_job_arn"] = data["AIRecommendationJobArn"]

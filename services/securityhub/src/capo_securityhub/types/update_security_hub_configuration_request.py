@@ -19,7 +19,7 @@ class UpdateSecurityHubConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSecurityHubConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateSecurityHubConfigurationRequest) -> dict:
     out: dict = {}
     if "auto_enable_controls" in value:
         out["AutoEnableControls"] = value["auto_enable_controls"]
@@ -27,7 +27,7 @@ def serialize_json(value: UpdateSecurityHubConfigurationRequest) -> dict:
         import capo_securityhub.types.control_finding_generator
 
         out["ControlFindingGenerator"] = (
-            capo_securityhub.types.control_finding_generator.serialize_json(
+            capo_securityhub.types.control_finding_generator._serialize_json(
                 value["control_finding_generator"]
             )
         )

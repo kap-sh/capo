@@ -11,16 +11,18 @@ GroundTruthFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroundTruthFieldList) -> list:
+def _serialize_json(value: GroundTruthFieldList) -> list:
     import capo_bedrock_agentcore.types.ground_truth_field
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agentcore.types.ground_truth_field.serialize_json(item))
+        out.append(
+            capo_bedrock_agentcore.types.ground_truth_field._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> GroundTruthFieldList:
+def _deserialize_json(data: list) -> GroundTruthFieldList:
     import capo_bedrock_agentcore.types.ground_truth_field
 
     out: GroundTruthFieldList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> GroundTruthFieldList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.ground_truth_field.deserialize_json(item)
+            capo_bedrock_agentcore.types.ground_truth_field._deserialize_json(item)
         )
     return out

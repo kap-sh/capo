@@ -16,14 +16,16 @@ class CertificateAuthorityValidity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CertificateAuthorityValidity:
+def _deserialize_json(data: dict) -> CertificateAuthorityValidity:
     out: CertificateAuthorityValidity = {}  # type: ignore[typeddict-item]
     if data.get("notBefore") is not None:
         import capo_eks.types.timestamp
 
-        out["not_before"] = capo_eks.types.timestamp.deserialize_json(data["notBefore"])
+        out["not_before"] = capo_eks.types.timestamp._deserialize_json(
+            data["notBefore"]
+        )
     if data.get("notAfter") is not None:
         import capo_eks.types.timestamp
 
-        out["not_after"] = capo_eks.types.timestamp.deserialize_json(data["notAfter"])
+        out["not_after"] = capo_eks.types.timestamp._deserialize_json(data["notAfter"])
     return out

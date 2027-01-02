@@ -17,7 +17,7 @@ class UpdateEvaluationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEvaluationInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateEvaluationInput) -> dict:
     out: dict = {}
     out["EvaluationId"] = value["evaluation_id"]
     out["EvaluationName"] = value["evaluation_name"]

@@ -19,19 +19,19 @@ class BatchGetNamedQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetNamedQueryOutput:
+def _deserialize_json(data: dict) -> BatchGetNamedQueryOutput:
     out: BatchGetNamedQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("NamedQueries") is not None:
         import capo_athena.types.named_query_list
 
-        out["named_queries"] = capo_athena.types.named_query_list.deserialize_json(
+        out["named_queries"] = capo_athena.types.named_query_list._deserialize_json(
             data["NamedQueries"]
         )
     if data.get("UnprocessedNamedQueryIds") is not None:
         import capo_athena.types.unprocessed_named_query_id_list
 
         out["unprocessed_named_query_ids"] = (
-            capo_athena.types.unprocessed_named_query_id_list.deserialize_json(
+            capo_athena.types.unprocessed_named_query_id_list._deserialize_json(
                 data["UnprocessedNamedQueryIds"]
             )
         )

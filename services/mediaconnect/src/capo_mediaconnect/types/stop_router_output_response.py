@@ -19,7 +19,7 @@ class StopRouterOutputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopRouterOutputResponse:
+def _deserialize_json(data: dict) -> StopRouterOutputResponse:
     out: StopRouterOutputResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> StopRouterOutputResponse:
     if data.get("state") is not None:
         import capo_mediaconnect.types.router_output_state
 
-        out["state"] = capo_mediaconnect.types.router_output_state.deserialize_json(
+        out["state"] = capo_mediaconnect.types.router_output_state._deserialize_json(
             data["state"]
         )
     else:

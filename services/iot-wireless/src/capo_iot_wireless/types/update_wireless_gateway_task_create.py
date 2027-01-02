@@ -25,7 +25,7 @@ class UpdateWirelessGatewayTaskCreate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWirelessGatewayTaskCreate) -> dict:
+def _serialize_json(value: UpdateWirelessGatewayTaskCreate) -> dict:
     out: dict = {}
     if "update_data_source" in value:
         out["UpdateDataSource"] = value["update_data_source"]
@@ -35,14 +35,14 @@ def serialize_json(value: UpdateWirelessGatewayTaskCreate) -> dict:
         import capo_iot_wireless.types.lo_ra_wan_update_gateway_task_create
 
         out["LoRaWAN"] = (
-            capo_iot_wireless.types.lo_ra_wan_update_gateway_task_create.serialize_json(
+            capo_iot_wireless.types.lo_ra_wan_update_gateway_task_create._serialize_json(
                 value["lo_ra_wan"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> UpdateWirelessGatewayTaskCreate:
+def _deserialize_json(data: dict) -> UpdateWirelessGatewayTaskCreate:
     out: UpdateWirelessGatewayTaskCreate = {}  # type: ignore[typeddict-item]
     if data.get("UpdateDataSource") is not None:
         out["update_data_source"] = data["UpdateDataSource"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> UpdateWirelessGatewayTaskCreate:
         import capo_iot_wireless.types.lo_ra_wan_update_gateway_task_create
 
         out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_update_gateway_task_create.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_update_gateway_task_create._deserialize_json(
                 data["LoRaWAN"]
             )
         )

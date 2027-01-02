@@ -70,7 +70,7 @@ class UpdateScheduledQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateScheduledQueryRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateScheduledQueryRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "description" in value:
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: UpdateScheduledQueryRequest) -> dict:
     import capo_cloudwatch_logs.types.query_language
 
     out["queryLanguage"] = (
-        capo_cloudwatch_logs.types.query_language.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.query_language._serialize_aws_json_1_1(
             value["query_language"]
         )
     )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: UpdateScheduledQueryRequest) -> dict:
         import capo_cloudwatch_logs.types.scheduled_query_log_group_identifiers
 
         out["logGroupIdentifiers"] = (
-            capo_cloudwatch_logs.types.scheduled_query_log_group_identifiers.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.scheduled_query_log_group_identifiers._serialize_aws_json_1_1(
                 value["log_group_identifiers"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_1(value: UpdateScheduledQueryRequest) -> dict:
         import capo_cloudwatch_logs.types.destination_configuration
 
         out["destinationConfiguration"] = (
-            capo_cloudwatch_logs.types.destination_configuration.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.destination_configuration._serialize_aws_json_1_1(
                 value["destination_configuration"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_aws_json_1_1(value: UpdateScheduledQueryRequest) -> dict:
         import capo_cloudwatch_logs.types.scheduled_query_state
 
         out["state"] = (
-            capo_cloudwatch_logs.types.scheduled_query_state.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.scheduled_query_state._serialize_aws_json_1_1(
                 value["state"]
             )
         )

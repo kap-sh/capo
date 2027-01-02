@@ -64,7 +64,7 @@ class Integration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Integration:
+def _deserialize_query(el: Element) -> Integration:
     out: Integration = {}  # type: ignore[typeddict-item]
     child_source_arn = el.find("SourceArn")
     if child_source_arn is not None:
@@ -86,7 +86,7 @@ def deserialize_query(el: Element) -> Integration:
         import capo_rds.types.encryption_context_map
 
         out["additional_encryption_context"] = (
-            capo_rds.types.encryption_context_map.deserialize_query(
+            capo_rds.types.encryption_context_map._deserialize_query(
                 child_additional_encryption_context
             )
         )
@@ -94,14 +94,14 @@ def deserialize_query(el: Element) -> Integration:
     if child_status is not None:
         import capo_rds.types.integration_status
 
-        out["status"] = capo_rds.types.integration_status.deserialize_query(
+        out["status"] = capo_rds.types.integration_status._deserialize_query(
             child_status
         )
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_rds.types.tag_list
 
-        out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_rds.types.tag_list._deserialize_query(child_tags)
     child_error_message = el.find("ErrorMessage")
     if child_error_message is not None:
         out["error_message"] = str(child_error_message.text or "")
@@ -109,7 +109,7 @@ def deserialize_query(el: Element) -> Integration:
     if child_integration_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["integration_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["integration_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_integration_create_time
         )
     child_data_filter = el.find("DataFilter")
@@ -125,19 +125,21 @@ def deserialize_query(el: Element) -> Integration:
     if child_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["create_time"] = capo_rds.types.t_stamp.deserialize_query(child_create_time)
+        out["create_time"] = capo_rds.types.t_stamp._deserialize_query(
+            child_create_time
+        )
     child_errors = el.find("Errors")
     if child_errors is not None:
         import capo_rds.types.integration_error_list
 
-        out["errors"] = capo_rds.types.integration_error_list.deserialize_query(
+        out["errors"] = capo_rds.types.integration_error_list._deserialize_query(
             child_errors
         )
     child_statistics = el.find("Statistics")
     if child_statistics is not None:
         import capo_rds.types.integration_statistics
 
-        out["statistics"] = capo_rds.types.integration_statistics.deserialize_query(
+        out["statistics"] = capo_rds.types.integration_statistics._deserialize_query(
             child_statistics
         )
     return out

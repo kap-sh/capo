@@ -11,18 +11,18 @@ MoveKeyEntries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MoveKeyEntries) -> list:
+def _serialize_aws_json_1_1(value: MoveKeyEntries) -> list:
     import capo_cloudwatch_logs.types.move_key_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch_logs.types.move_key_entry.serialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.move_key_entry._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> MoveKeyEntries:
+def _deserialize_aws_json_1_1(data: list) -> MoveKeyEntries:
     import capo_cloudwatch_logs.types.move_key_entry
 
     out: MoveKeyEntries = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> MoveKeyEntries:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.move_key_entry.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.move_key_entry._deserialize_aws_json_1_1(item)
         )
     return out

@@ -9,9 +9,9 @@ AutoAdjustType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoAdjustType) -> str:
+def _serialize_aws_json_1_1(value: AutoAdjustType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AutoAdjustType:
+def _deserialize_aws_json_1_1(data: str) -> AutoAdjustType:
     return cast(AutoAdjustType, data)

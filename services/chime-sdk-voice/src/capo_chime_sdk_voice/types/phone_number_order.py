@@ -48,7 +48,7 @@ class PhoneNumberOrder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PhoneNumberOrder:
+def _deserialize_json(data: dict) -> PhoneNumberOrder:
     out: PhoneNumberOrder = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberOrderId") is not None:
         out["phone_number_order_id"] = data["PhoneNumberOrderId"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> PhoneNumberOrder:
         import capo_chime_sdk_voice.types.phone_number_product_type
 
         out["product_type"] = (
-            capo_chime_sdk_voice.types.phone_number_product_type.deserialize_json(
+            capo_chime_sdk_voice.types.phone_number_product_type._deserialize_json(
                 data["ProductType"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> PhoneNumberOrder:
         import capo_chime_sdk_voice.types.phone_number_order_status
 
         out["status"] = (
-            capo_chime_sdk_voice.types.phone_number_order_status.deserialize_json(
+            capo_chime_sdk_voice.types.phone_number_order_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> PhoneNumberOrder:
         import capo_chime_sdk_voice.types.phone_number_order_type
 
         out["order_type"] = (
-            capo_chime_sdk_voice.types.phone_number_order_type.deserialize_json(
+            capo_chime_sdk_voice.types.phone_number_order_type._deserialize_json(
                 data["OrderType"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> PhoneNumberOrder:
         import capo_chime_sdk_voice.types.ordered_phone_number_list
 
         out["ordered_phone_numbers"] = (
-            capo_chime_sdk_voice.types.ordered_phone_number_list.deserialize_json(
+            capo_chime_sdk_voice.types.ordered_phone_number_list._deserialize_json(
                 data["OrderedPhoneNumbers"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> PhoneNumberOrder:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> PhoneNumberOrder:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
@@ -105,13 +105,13 @@ def deserialize_json(data: dict) -> PhoneNumberOrder:
     return out
 
 
-def redact_sensitive(value: PhoneNumberOrder) -> dict[str, Any]:
+def _redact_sensitive(value: PhoneNumberOrder) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ordered_phone_numbers" in value:
         import capo_chime_sdk_voice.types.ordered_phone_number_list
 
         out["ordered_phone_numbers"] = (
-            capo_chime_sdk_voice.types.ordered_phone_number_list.redact_sensitive(
+            capo_chime_sdk_voice.types.ordered_phone_number_list._redact_sensitive(
                 value["ordered_phone_numbers"]
             )
         )

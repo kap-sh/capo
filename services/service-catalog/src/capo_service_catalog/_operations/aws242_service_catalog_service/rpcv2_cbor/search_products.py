@@ -32,7 +32,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidParametersException":
-            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException.from_cbor(
+            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -43,7 +43,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.search_products_output.SearchProductsOutput:
     out: capo_service_catalog.types.search_products_output.SearchProductsOutput = (
-        capo_service_catalog.types.search_products_output.deserialize_cbor(
+        capo_service_catalog.types.search_products_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -54,7 +54,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.search_products_output.SearchProductsOutput:
     out: capo_service_catalog.types.search_products_output.SearchProductsOutput = (
-        capo_service_catalog.types.search_products_output.deserialize_cbor(
+        capo_service_catalog.types.search_products_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -110,7 +110,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_service_catalog.types.search_products_input.serialize_cbor(input_)
+        capo_service_catalog.types.search_products_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -8,6 +8,6 @@ class DeleteDynamicThingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDynamicThingGroupResponse:
+def _deserialize_json(data: dict) -> DeleteDynamicThingGroupResponse:
     out: DeleteDynamicThingGroupResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -28,7 +28,7 @@ PinData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PinData:
+def _deserialize_json(data: dict) -> PinData:
     if data.get("PinOffset") is not None:
         return {"PinOffset": data["PinOffset"]}
     elif data.get("VerificationValue") is not None:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> PinData:
         raise DeserializationError("PinData: no recognized variant key")
 
 
-def redact_sensitive(value: PinData) -> dict[str, Any]:
+def _redact_sensitive(value: PinData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "PinOffset" in value:
         out["PinOffset"] = "*** Sensitive Data Redacted ***"

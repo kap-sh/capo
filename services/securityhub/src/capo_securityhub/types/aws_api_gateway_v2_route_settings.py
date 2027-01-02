@@ -25,7 +25,7 @@ class AwsApiGatewayV2RouteSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiGatewayV2RouteSettings) -> dict:
+def _serialize_json(value: AwsApiGatewayV2RouteSettings) -> dict:
     out: dict = {}
     if "detailed_metrics_enabled" in value:
         out["DetailedMetricsEnabled"] = value["detailed_metrics_enabled"]
@@ -48,7 +48,7 @@ def serialize_json(value: AwsApiGatewayV2RouteSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsApiGatewayV2RouteSettings:
+def _deserialize_json(data: dict) -> AwsApiGatewayV2RouteSettings:
     out: AwsApiGatewayV2RouteSettings = {}  # type: ignore[typeddict-item]
     if data.get("DetailedMetricsEnabled") is not None:
         out["detailed_metrics_enabled"] = data["DetailedMetricsEnabled"]

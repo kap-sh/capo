@@ -17,14 +17,14 @@ class ValidatePipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidatePipelineResponse:
+def _deserialize_json(data: dict) -> ValidatePipelineResponse:
     out: ValidatePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("isValid") is not None:
         out["is_valid"] = data["isValid"]
     if data.get("Errors") is not None:
         import capo_osis.types.validation_message_list
 
-        out["errors"] = capo_osis.types.validation_message_list.deserialize_json(
+        out["errors"] = capo_osis.types.validation_message_list._deserialize_json(
             data["Errors"]
         )
     return out

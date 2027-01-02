@@ -59,7 +59,7 @@ class UpdateAgentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentRequest) -> dict:
+def _serialize_json(value: UpdateAgentRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_quicksight.types.starter_prompt_list
 
         out["StarterPrompts"] = (
-            capo_quicksight.types.starter_prompt_list.serialize_json(
+            capo_quicksight.types.starter_prompt_list._serialize_json(
                 value["starter_prompts"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_quicksight.types.custom_prompt_input
 
         out["CustomPromptInput"] = (
-            capo_quicksight.types.custom_prompt_input.serialize_json(
+            capo_quicksight.types.custom_prompt_input._serialize_json(
                 value["custom_prompt_input"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_quicksight.types.update_agent_request_spaces_to_add_list
 
         out["SpacesToAdd"] = (
-            capo_quicksight.types.update_agent_request_spaces_to_add_list.serialize_json(
+            capo_quicksight.types.update_agent_request_spaces_to_add_list._serialize_json(
                 value["spaces_to_add"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_quicksight.types.update_agent_request_spaces_to_remove_list
 
         out["SpacesToRemove"] = (
-            capo_quicksight.types.update_agent_request_spaces_to_remove_list.serialize_json(
+            capo_quicksight.types.update_agent_request_spaces_to_remove_list._serialize_json(
                 value["spaces_to_remove"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_quicksight.types.update_agent_request_action_connectors_to_add_list
 
         out["ActionConnectorsToAdd"] = (
-            capo_quicksight.types.update_agent_request_action_connectors_to_add_list.serialize_json(
+            capo_quicksight.types.update_agent_request_action_connectors_to_add_list._serialize_json(
                 value["action_connectors_to_add"]
             )
         )
@@ -112,14 +112,14 @@ def serialize_json(value: UpdateAgentRequest) -> dict:
         import capo_quicksight.types.update_agent_request_action_connectors_to_remove_list
 
         out["ActionConnectorsToRemove"] = (
-            capo_quicksight.types.update_agent_request_action_connectors_to_remove_list.serialize_json(
+            capo_quicksight.types.update_agent_request_action_connectors_to_remove_list._serialize_json(
                 value["action_connectors_to_remove"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateAgentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "starter_prompts" in value:
         out["starter_prompts"] = "*** Sensitive Data Redacted ***"

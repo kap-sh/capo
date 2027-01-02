@@ -17,12 +17,12 @@ class UpdateExportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateExportRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateExportRequest) -> dict:
     out: dict = {}
     out["ExportArn"] = value["export_arn"]
     import capo_bcm_data_exports.types.export
 
-    out["Export"] = capo_bcm_data_exports.types.export.serialize_aws_json_1_1(
+    out["Export"] = capo_bcm_data_exports.types.export._serialize_aws_json_1_1(
         value["export"]
     )
     return out

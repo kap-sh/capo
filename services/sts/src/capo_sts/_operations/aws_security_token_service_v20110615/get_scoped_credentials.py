@@ -40,19 +40,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InsufficientSessionLifetime":
-            raise capo_sts.errors.insufficient_session_lifetime_exception.InsufficientSessionLifetimeException.from_query(
+            raise capo_sts.errors.insufficient_session_lifetime_exception.InsufficientSessionLifetimeException._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubjectCredentials":
-            raise capo_sts.errors.invalid_subject_credentials_exception.InvalidSubjectCredentialsException.from_query(
+            raise capo_sts.errors.invalid_subject_credentials_exception.InvalidSubjectCredentialsException._from_query(
                 error_el, message, response=response
             )
         case "MalformedPolicyDocument":
-            raise capo_sts.errors.malformed_policy_document_exception.MalformedPolicyDocumentException.from_query(
+            raise capo_sts.errors.malformed_policy_document_exception.MalformedPolicyDocumentException._from_query(
                 error_el, message, response=response
             )
         case "PackedPolicyTooLarge":
-            raise capo_sts.errors.packed_policy_too_large_exception.PackedPolicyTooLargeException.from_query(
+            raise capo_sts.errors.packed_policy_too_large_exception.PackedPolicyTooLargeException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetScopedCredentialsResult")
     out: capo_sts.types.get_scoped_credentials_response.GetScopedCredentialsResponse = (
-        capo_sts.types.get_scoped_credentials_response.deserialize_query(
+        capo_sts.types.get_scoped_credentials_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -78,7 +78,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetScopedCredentialsResult")
     out: capo_sts.types.get_scoped_credentials_response.GetScopedCredentialsResponse = (
-        capo_sts.types.get_scoped_credentials_response.deserialize_query(
+        capo_sts.types.get_scoped_credentials_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -140,7 +140,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetScopedCredentials"))
     pairs.append(("Version", "2011-06-15"))
-    capo_sts.types.get_scoped_credentials_request.serialize_query(input_, pairs, "")
+    capo_sts.types.get_scoped_credentials_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

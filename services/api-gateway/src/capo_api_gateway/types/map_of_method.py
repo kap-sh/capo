@@ -12,12 +12,12 @@ MapOfMethod: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MapOfMethod:
+def _deserialize_json(data: dict) -> MapOfMethod:
     out: MapOfMethod = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_api_gateway.types.method
 
-        out[key] = capo_api_gateway.types.method.deserialize_json(value)
+        out[key] = capo_api_gateway.types.method._deserialize_json(value)
     return out

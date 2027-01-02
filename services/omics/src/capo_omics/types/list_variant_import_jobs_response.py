@@ -18,13 +18,13 @@ class ListVariantImportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVariantImportJobsResponse:
+def _deserialize_json(data: dict) -> ListVariantImportJobsResponse:
     out: ListVariantImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("variantImportJobs") is not None:
         import capo_omics.types.variant_import_job_items
 
         out["variant_import_jobs"] = (
-            capo_omics.types.variant_import_job_items.deserialize_json(
+            capo_omics.types.variant_import_job_items._deserialize_json(
                 data["variantImportJobs"]
             )
         )

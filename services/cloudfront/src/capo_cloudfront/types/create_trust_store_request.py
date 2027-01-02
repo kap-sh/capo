@@ -28,12 +28,12 @@ class CreateTrustStoreRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateTrustStoreRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CreateTrustStoreRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     import capo_cloudfront.types.ca_certificates_bundle_source
 
-    capo_cloudfront.types.ca_certificates_bundle_source.serialize_xml(
+    capo_cloudfront.types.ca_certificates_bundle_source._serialize_xml(
         value["ca_certificates_bundle_source"], el, "CaCertificatesBundleSource"
     )
     if "use_client_certificate_ocsp_endpoint" in value:
@@ -43,4 +43,4 @@ def serialize_xml(value: CreateTrustStoreRequest, parent: Element, tag: str) -> 
     if "tags" in value:
         import capo_cloudfront.types.tags
 
-        capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(value["tags"], el, "Tags")

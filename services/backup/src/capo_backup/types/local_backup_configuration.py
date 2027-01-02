@@ -19,7 +19,7 @@ class LocalBackupConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocalBackupConfiguration) -> dict:
+def _serialize_json(value: LocalBackupConfiguration) -> dict:
     out: dict = {}
     if "backup_to_local_vault_only" in value:
         out["BackupToLocalVaultOnly"] = value["backup_to_local_vault_only"]
@@ -29,7 +29,7 @@ def serialize_json(value: LocalBackupConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LocalBackupConfiguration:
+def _deserialize_json(data: dict) -> LocalBackupConfiguration:
     out: LocalBackupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BackupToLocalVaultOnly") is not None:
         out["backup_to_local_vault_only"] = data["BackupToLocalVaultOnly"]

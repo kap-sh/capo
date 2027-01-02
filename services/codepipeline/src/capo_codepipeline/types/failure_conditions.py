@@ -22,19 +22,19 @@ class FailureConditions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailureConditions) -> dict:
+def _serialize_aws_json_1_1(value: FailureConditions) -> dict:
     out: dict = {}
     if "result" in value:
         import capo_codepipeline.types.result
 
-        out["result"] = capo_codepipeline.types.result.serialize_aws_json_1_1(
+        out["result"] = capo_codepipeline.types.result._serialize_aws_json_1_1(
             value["result"]
         )
     if "retry_configuration" in value:
         import capo_codepipeline.types.retry_configuration
 
         out["retryConfiguration"] = (
-            capo_codepipeline.types.retry_configuration.serialize_aws_json_1_1(
+            capo_codepipeline.types.retry_configuration._serialize_aws_json_1_1(
                 value["retry_configuration"]
             )
         )
@@ -42,26 +42,26 @@ def serialize_aws_json_1_1(value: FailureConditions) -> dict:
         import capo_codepipeline.types.condition_list
 
         out["conditions"] = (
-            capo_codepipeline.types.condition_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.condition_list._serialize_aws_json_1_1(
                 value["conditions"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FailureConditions:
+def _deserialize_aws_json_1_1(data: dict) -> FailureConditions:
     out: FailureConditions = {}  # type: ignore[typeddict-item]
     if data.get("result") is not None:
         import capo_codepipeline.types.result
 
-        out["result"] = capo_codepipeline.types.result.deserialize_aws_json_1_1(
+        out["result"] = capo_codepipeline.types.result._deserialize_aws_json_1_1(
             data["result"]
         )
     if data.get("retryConfiguration") is not None:
         import capo_codepipeline.types.retry_configuration
 
         out["retry_configuration"] = (
-            capo_codepipeline.types.retry_configuration.deserialize_aws_json_1_1(
+            capo_codepipeline.types.retry_configuration._deserialize_aws_json_1_1(
                 data["retryConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> FailureConditions:
         import capo_codepipeline.types.condition_list
 
         out["conditions"] = (
-            capo_codepipeline.types.condition_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.condition_list._deserialize_aws_json_1_1(
                 data["conditions"]
             )
         )
@@ -77,47 +77,47 @@ def deserialize_aws_json_1_1(data: dict) -> FailureConditions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FailureConditions) -> dict:
+def _serialize_cbor(value: FailureConditions) -> dict:
     out: dict = {}
     if "result" in value:
         import capo_codepipeline.types.result
 
-        out["result"] = capo_codepipeline.types.result.serialize_cbor(value["result"])
+        out["result"] = capo_codepipeline.types.result._serialize_cbor(value["result"])
     if "retry_configuration" in value:
         import capo_codepipeline.types.retry_configuration
 
         out["retryConfiguration"] = (
-            capo_codepipeline.types.retry_configuration.serialize_cbor(
+            capo_codepipeline.types.retry_configuration._serialize_cbor(
                 value["retry_configuration"]
             )
         )
     if "conditions" in value:
         import capo_codepipeline.types.condition_list
 
-        out["conditions"] = capo_codepipeline.types.condition_list.serialize_cbor(
+        out["conditions"] = capo_codepipeline.types.condition_list._serialize_cbor(
             value["conditions"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> FailureConditions:
+def _deserialize_cbor(data: dict) -> FailureConditions:
     out: FailureConditions = {}  # type: ignore[typeddict-item]
     if data.get("result") is not None:
         import capo_codepipeline.types.result
 
-        out["result"] = capo_codepipeline.types.result.deserialize_cbor(data["result"])
+        out["result"] = capo_codepipeline.types.result._deserialize_cbor(data["result"])
     if data.get("retryConfiguration") is not None:
         import capo_codepipeline.types.retry_configuration
 
         out["retry_configuration"] = (
-            capo_codepipeline.types.retry_configuration.deserialize_cbor(
+            capo_codepipeline.types.retry_configuration._deserialize_cbor(
                 data["retryConfiguration"]
             )
         )
     if data.get("conditions") is not None:
         import capo_codepipeline.types.condition_list
 
-        out["conditions"] = capo_codepipeline.types.condition_list.deserialize_cbor(
+        out["conditions"] = capo_codepipeline.types.condition_list._deserialize_cbor(
             data["conditions"]
         )
     return out

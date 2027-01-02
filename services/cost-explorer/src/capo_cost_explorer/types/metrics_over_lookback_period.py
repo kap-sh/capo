@@ -11,7 +11,7 @@ MetricsOverLookbackPeriod: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MetricsOverLookbackPeriod:
+def _deserialize_aws_json_1_1(data: list) -> MetricsOverLookbackPeriod:
     import capo_cost_explorer.types.recommendation_detail_hourly_metrics
 
     out: MetricsOverLookbackPeriod = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MetricsOverLookbackPeriod:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.recommendation_detail_hourly_metrics.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.recommendation_detail_hourly_metrics._deserialize_aws_json_1_1(
                 item
             )
         )

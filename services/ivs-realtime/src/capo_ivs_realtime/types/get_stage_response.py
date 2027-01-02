@@ -14,10 +14,10 @@ class GetStageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetStageResponse:
+def _deserialize_json(data: dict) -> GetStageResponse:
     out: GetStageResponse = {}  # type: ignore[typeddict-item]
     if data.get("stage") is not None:
         import capo_ivs_realtime.types.stage
 
-        out["stage"] = capo_ivs_realtime.types.stage.deserialize_json(data["stage"])
+        out["stage"] = capo_ivs_realtime.types.stage._deserialize_json(data["stage"])
     return out

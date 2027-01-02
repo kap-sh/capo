@@ -14,13 +14,13 @@ class DescribeEventTopicsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventTopicsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEventTopicsResult:
     out: DescribeEventTopicsResult = {}  # type: ignore[typeddict-item]
     if data.get("EventTopics") is not None:
         import capo_directory_service.types.event_topics
 
         out["event_topics"] = (
-            capo_directory_service.types.event_topics.deserialize_aws_json_1_1(
+            capo_directory_service.types.event_topics._deserialize_aws_json_1_1(
                 data["EventTopics"]
             )
         )
@@ -28,13 +28,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventTopicsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEventTopicsResult:
+def _deserialize_cbor(data: dict) -> DescribeEventTopicsResult:
     out: DescribeEventTopicsResult = {}  # type: ignore[typeddict-item]
     if data.get("EventTopics") is not None:
         import capo_directory_service.types.event_topics
 
         out["event_topics"] = (
-            capo_directory_service.types.event_topics.deserialize_cbor(
+            capo_directory_service.types.event_topics._deserialize_cbor(
                 data["EventTopics"]
             )
         )

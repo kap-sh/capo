@@ -23,6 +23,6 @@ class DescribeDashboardSnapshotJobResultRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDashboardSnapshotJobResultRequest) -> dict:
+def _serialize_json(value: DescribeDashboardSnapshotJobResultRequest) -> dict:
     out: dict = {}
     return out

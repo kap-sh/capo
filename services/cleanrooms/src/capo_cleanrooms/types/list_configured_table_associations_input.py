@@ -22,6 +22,6 @@ class ListConfiguredTableAssociationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConfiguredTableAssociationsInput) -> dict:
+def _serialize_json(value: ListConfiguredTableAssociationsInput) -> dict:
     out: dict = {}
     return out

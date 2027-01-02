@@ -107,7 +107,7 @@ class MicrovmImage:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMicrovmImage")
         )
         input_: capo_lambda_microvms.types.get_microvm_image_input.GetMicrovmImageInput = {
@@ -157,7 +157,7 @@ class MicrovmImage:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMicrovmImage")
         )
         input_: capo_lambda_microvms.types.delete_microvm_image_input.DeleteMicrovmImageInput = {
@@ -211,7 +211,7 @@ class MicrovmImage:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMicrovmImages")
         )
         input_: capo_lambda_microvms.types.list_microvm_images_request.ListMicrovmImagesRequest = {}
@@ -267,7 +267,7 @@ class MicrovmImage:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMicrovmImageVersion")
         )
         input_: capo_lambda_microvms.types.delete_microvm_image_version_input.DeleteMicrovmImageVersionInput = {
@@ -321,7 +321,7 @@ class MicrovmImage:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMicrovmImageBuild")
         )
         input_: capo_lambda_microvms.types.get_microvm_image_build_input.GetMicrovmImageBuildInput = {
@@ -379,11 +379,11 @@ class MicrovmImage:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.get_microvm_image_version_output
 
-            return capo_lambda_microvms.types.get_microvm_image_version_output.redact_sensitive(
+            return capo_lambda_microvms.types.get_microvm_image_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetMicrovmImageVersion", redact_output=_redact_output),
         )
@@ -438,7 +438,7 @@ class MicrovmImage:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedMicrovmImageVersions")
         )
         input_: capo_lambda_microvms.types.list_managed_microvm_image_versions_input.ListManagedMicrovmImageVersionsInput = {
@@ -507,7 +507,7 @@ class MicrovmImage:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMicrovmImageBuilds")
         )
         input_: capo_lambda_microvms.types.list_microvm_image_builds_input.ListMicrovmImageBuildsInput = {
@@ -576,11 +576,11 @@ class MicrovmImage:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.list_microvm_image_versions_output
 
-            return capo_lambda_microvms.types.list_microvm_image_versions_output.redact_sensitive(
+            return capo_lambda_microvms.types.list_microvm_image_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListMicrovmImageVersions", redact_output=_redact_output),
         )
@@ -682,7 +682,7 @@ class MicrovmImage:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.update_microvm_image_request
 
-            return capo_lambda_microvms.types.update_microvm_image_request.redact_sensitive(
+            return capo_lambda_microvms.types.update_microvm_image_request._redact_sensitive(
                 input_
             )
 
@@ -691,11 +691,11 @@ class MicrovmImage:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.update_microvm_image_response
 
-            return capo_lambda_microvms.types.update_microvm_image_response.redact_sensitive(
+            return capo_lambda_microvms.types.update_microvm_image_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMicrovmImage",
@@ -785,11 +785,11 @@ class MicrovmImage:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.update_microvm_image_version_response
 
-            return capo_lambda_microvms.types.update_microvm_image_version_response.redact_sensitive(
+            return capo_lambda_microvms.types.update_microvm_image_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateMicrovmImageVersion", redact_output=_redact_output),
         )
@@ -847,7 +847,7 @@ class AsyncMicrovmImage:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMicrovmImage")
         )
         input_: capo_lambda_microvms.types.get_microvm_image_input.GetMicrovmImageInput = {
@@ -898,7 +898,7 @@ class AsyncMicrovmImage:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMicrovmImage")
         )
         input_: capo_lambda_microvms.types.delete_microvm_image_input.DeleteMicrovmImageInput = {
@@ -953,7 +953,7 @@ class AsyncMicrovmImage:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMicrovmImages")
         )
         input_: capo_lambda_microvms.types.list_microvm_images_request.ListMicrovmImagesRequest = {}
@@ -1010,7 +1010,7 @@ class AsyncMicrovmImage:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMicrovmImageVersion")
         )
         input_: capo_lambda_microvms.types.delete_microvm_image_version_input.DeleteMicrovmImageVersionInput = {
@@ -1065,7 +1065,7 @@ class AsyncMicrovmImage:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMicrovmImageBuild")
         )
         input_: capo_lambda_microvms.types.get_microvm_image_build_input.GetMicrovmImageBuildInput = {
@@ -1124,11 +1124,11 @@ class AsyncMicrovmImage:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.get_microvm_image_version_output
 
-            return capo_lambda_microvms.types.get_microvm_image_version_output.redact_sensitive(
+            return capo_lambda_microvms.types.get_microvm_image_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetMicrovmImageVersion", redact_output=_redact_output),
         )
@@ -1184,7 +1184,7 @@ class AsyncMicrovmImage:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedMicrovmImageVersions")
         )
         input_: capo_lambda_microvms.types.list_managed_microvm_image_versions_input.ListManagedMicrovmImageVersionsInput = {
@@ -1254,7 +1254,7 @@ class AsyncMicrovmImage:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMicrovmImageBuilds")
         )
         input_: capo_lambda_microvms.types.list_microvm_image_builds_input.ListMicrovmImageBuildsInput = {
@@ -1324,11 +1324,11 @@ class AsyncMicrovmImage:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.list_microvm_image_versions_output
 
-            return capo_lambda_microvms.types.list_microvm_image_versions_output.redact_sensitive(
+            return capo_lambda_microvms.types.list_microvm_image_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListMicrovmImageVersions", redact_output=_redact_output),
         )
@@ -1431,7 +1431,7 @@ class AsyncMicrovmImage:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.update_microvm_image_request
 
-            return capo_lambda_microvms.types.update_microvm_image_request.redact_sensitive(
+            return capo_lambda_microvms.types.update_microvm_image_request._redact_sensitive(
                 input_
             )
 
@@ -1440,11 +1440,11 @@ class AsyncMicrovmImage:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.update_microvm_image_response
 
-            return capo_lambda_microvms.types.update_microvm_image_response.redact_sensitive(
+            return capo_lambda_microvms.types.update_microvm_image_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMicrovmImage",
@@ -1535,11 +1535,11 @@ class AsyncMicrovmImage:
         ) -> dict[str, Any]:
             import capo_lambda_microvms.types.update_microvm_image_version_response
 
-            return capo_lambda_microvms.types.update_microvm_image_version_response.redact_sensitive(
+            return capo_lambda_microvms.types.update_microvm_image_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateMicrovmImageVersion", redact_output=_redact_output),
         )

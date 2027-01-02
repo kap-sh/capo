@@ -30,7 +30,7 @@ class SpeakerSearchTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpeakerSearchTask:
+def _deserialize_json(data: dict) -> SpeakerSearchTask:
     out: SpeakerSearchTask = {}  # type: ignore[typeddict-item]
     if data.get("SpeakerSearchTaskId") is not None:
         out["speaker_search_task_id"] = data["SpeakerSearchTaskId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> SpeakerSearchTask:
         import capo_chime_sdk_media_pipelines.types.media_pipeline_task_status
 
         out["speaker_search_task_status"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_task_status.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_pipeline_task_status._deserialize_json(
                 data["SpeakerSearchTaskStatus"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> SpeakerSearchTask:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> SpeakerSearchTask:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )

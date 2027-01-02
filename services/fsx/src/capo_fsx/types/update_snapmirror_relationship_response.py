@@ -16,13 +16,13 @@ class UpdateSnapmirrorRelationshipResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateSnapmirrorRelationshipResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateSnapmirrorRelationshipResponse:
     out: UpdateSnapmirrorRelationshipResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapmirrorRelationship") is not None:
         import capo_fsx.types.snapmirror_relationship
 
         out["snapmirror_relationship"] = (
-            capo_fsx.types.snapmirror_relationship.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_relationship._deserialize_aws_json_1_1(
                 data["SnapmirrorRelationship"]
             )
         )

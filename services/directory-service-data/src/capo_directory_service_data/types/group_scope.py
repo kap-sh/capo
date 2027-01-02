@@ -11,9 +11,9 @@ GroupScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupScope) -> str:
+def _serialize_json(value: GroupScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GroupScope:
+def _deserialize_json(data: str) -> GroupScope:
     return cast(GroupScope, data)

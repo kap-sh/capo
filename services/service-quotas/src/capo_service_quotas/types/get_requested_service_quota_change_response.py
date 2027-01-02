@@ -16,13 +16,13 @@ class GetRequestedServiceQuotaChangeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRequestedServiceQuotaChangeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRequestedServiceQuotaChangeResponse:
     out: GetRequestedServiceQuotaChangeResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestedQuota") is not None:
         import capo_service_quotas.types.requested_service_quota_change
 
         out["requested_quota"] = (
-            capo_service_quotas.types.requested_service_quota_change.deserialize_aws_json_1_1(
+            capo_service_quotas.types.requested_service_quota_change._deserialize_aws_json_1_1(
                 data["RequestedQuota"]
             )
         )

@@ -17,19 +17,19 @@ class GetUsageLinesEstimatedCostRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetUsageLinesEstimatedCostRequest) -> dict:
     out: dict = {}
     import capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_input_list
 
     out["usage"] = (
-        capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_input_list.serialize_aws_json_1_0(
+        capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_input_list._serialize_aws_json_1_0(
             value["usage"]
         )
     )
     import capo_bcm_pricing_calculator.types.rate_type
 
     out["rateType"] = (
-        capo_bcm_pricing_calculator.types.rate_type.serialize_aws_json_1_0(
+        capo_bcm_pricing_calculator.types.rate_type._serialize_aws_json_1_0(
             value["rate_type"]
         )
     )

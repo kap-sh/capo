@@ -11,7 +11,7 @@ ModelSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ModelSummaries:
+def _deserialize_aws_json_1_0(data: list) -> ModelSummaries:
     import capo_lookoutequipment.types.model_summary
 
     out: ModelSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> ModelSummaries:
         if item is None:
             continue
         out.append(
-            capo_lookoutequipment.types.model_summary.deserialize_aws_json_1_0(item)
+            capo_lookoutequipment.types.model_summary._deserialize_aws_json_1_0(item)
         )
     return out

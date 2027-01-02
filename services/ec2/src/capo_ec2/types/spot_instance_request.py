@@ -73,7 +73,7 @@ class SpotInstanceRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SpotInstanceRequest:
+def _deserialize_ec2_query(el: Element) -> SpotInstanceRequest:
     out: SpotInstanceRequest = {}  # type: ignore[typeddict-item]
     child_actual_block_hourly_price = el.find("actualBlockHourlyPrice")
     if child_actual_block_hourly_price is not None:
@@ -90,14 +90,14 @@ def deserialize_ec2_query(el: Element) -> SpotInstanceRequest:
     if child_create_time is not None:
         import capo_ec2.types.date_time
 
-        out["create_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_time
         )
     child_fault = el.find("fault")
     if child_fault is not None:
         import capo_ec2.types.spot_instance_state_fault
 
-        out["fault"] = capo_ec2.types.spot_instance_state_fault.deserialize_ec2_query(
+        out["fault"] = capo_ec2.types.spot_instance_state_fault._deserialize_ec2_query(
             child_fault
         )
     child_instance_id = el.find("instanceId")
@@ -111,7 +111,7 @@ def deserialize_ec2_query(el: Element) -> SpotInstanceRequest:
         import capo_ec2.types.launch_specification
 
         out["launch_specification"] = (
-            capo_ec2.types.launch_specification.deserialize_ec2_query(
+            capo_ec2.types.launch_specification._deserialize_ec2_query(
                 child_launch_specification
             )
         )
@@ -130,7 +130,7 @@ def deserialize_ec2_query(el: Element) -> SpotInstanceRequest:
         import capo_ec2.types.ri_product_description
 
         out["product_description"] = (
-            capo_ec2.types.ri_product_description.deserialize_ec2_query(
+            capo_ec2.types.ri_product_description._deserialize_ec2_query(
                 child_product_description
             )
         )
@@ -144,40 +144,40 @@ def deserialize_ec2_query(el: Element) -> SpotInstanceRequest:
     if child_state is not None:
         import capo_ec2.types.spot_instance_state
 
-        out["state"] = capo_ec2.types.spot_instance_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.spot_instance_state._deserialize_ec2_query(
             child_state
         )
     child_status = el.find("status")
     if child_status is not None:
         import capo_ec2.types.spot_instance_status
 
-        out["status"] = capo_ec2.types.spot_instance_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.spot_instance_status._deserialize_ec2_query(
             child_status
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_type = el.find("type")
     if child_type is not None:
         import capo_ec2.types.spot_instance_type
 
-        out["type"] = capo_ec2.types.spot_instance_type.deserialize_ec2_query(
+        out["type"] = capo_ec2.types.spot_instance_type._deserialize_ec2_query(
             child_type
         )
     child_valid_from = el.find("validFrom")
     if child_valid_from is not None:
         import capo_ec2.types.date_time
 
-        out["valid_from"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["valid_from"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_valid_from
         )
     child_valid_until = el.find("validUntil")
     if child_valid_until is not None:
         import capo_ec2.types.date_time
 
-        out["valid_until"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["valid_until"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_valid_until
         )
     child_instance_interruption_behavior = el.find("instanceInterruptionBehavior")
@@ -185,20 +185,20 @@ def deserialize_ec2_query(el: Element) -> SpotInstanceRequest:
         import capo_ec2.types.instance_interruption_behavior
 
         out["instance_interruption_behavior"] = (
-            capo_ec2.types.instance_interruption_behavior.deserialize_ec2_query(
+            capo_ec2.types.instance_interruption_behavior._deserialize_ec2_query(
                 child_instance_interruption_behavior
             )
         )
     return out
 
 
-def redact_sensitive(value: SpotInstanceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SpotInstanceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "launch_specification" in value:
         import capo_ec2.types.launch_specification
 
         out["launch_specification"] = (
-            capo_ec2.types.launch_specification.redact_sensitive(
+            capo_ec2.types.launch_specification._redact_sensitive(
                 value["launch_specification"]
             )
         )

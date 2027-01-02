@@ -26,12 +26,12 @@ class PathStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PathStatistics:
+def _deserialize_aws_json_1_1(data: dict) -> PathStatistics:
     out: PathStatistics = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         import capo_wafv2.types.filter_source
 
-        out["source"] = capo_wafv2.types.filter_source.deserialize_aws_json_1_1(
+        out["source"] = capo_wafv2.types.filter_source._deserialize_aws_json_1_1(
             data["Source"]
         )
     if data.get("Path") is not None:
@@ -49,7 +49,9 @@ def deserialize_aws_json_1_1(data: dict) -> PathStatistics:
     if data.get("TopBots") is not None:
         import capo_wafv2.types.bot_statistics_list
 
-        out["top_bots"] = capo_wafv2.types.bot_statistics_list.deserialize_aws_json_1_1(
-            data["TopBots"]
+        out["top_bots"] = (
+            capo_wafv2.types.bot_statistics_list._deserialize_aws_json_1_1(
+                data["TopBots"]
+            )
         )
     return out

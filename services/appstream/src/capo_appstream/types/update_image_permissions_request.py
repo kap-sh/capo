@@ -22,7 +22,7 @@ class UpdateImagePermissionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateImagePermissionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateImagePermissionsRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: UpdateImagePermissionsRequest) -> dict:
         import capo_appstream.types.image_permissions
 
         out["ImagePermissions"] = (
-            capo_appstream.types.image_permissions.serialize_aws_json_1_1(
+            capo_appstream.types.image_permissions._serialize_aws_json_1_1(
                 value["image_permissions"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: UpdateImagePermissionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateImagePermissionsRequest) -> dict:
+def _serialize_cbor(value: UpdateImagePermissionsRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -49,7 +49,9 @@ def serialize_cbor(value: UpdateImagePermissionsRequest) -> dict:
     if "image_permissions" in value:
         import capo_appstream.types.image_permissions
 
-        out["ImagePermissions"] = capo_appstream.types.image_permissions.serialize_cbor(
-            value["image_permissions"]
+        out["ImagePermissions"] = (
+            capo_appstream.types.image_permissions._serialize_cbor(
+                value["image_permissions"]
+            )
         )
     return out

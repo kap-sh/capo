@@ -11,7 +11,7 @@ SubscriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubscriptionList:
+def _deserialize_json(data: list) -> SubscriptionList:
     import capo_license_manager_linux_subscriptions.types.subscription
 
     out: SubscriptionList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SubscriptionList:
         if item is None:
             continue
         out.append(
-            capo_license_manager_linux_subscriptions.types.subscription.deserialize_json(
+            capo_license_manager_linux_subscriptions.types.subscription._deserialize_json(
                 item
             )
         )

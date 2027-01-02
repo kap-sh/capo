@@ -33,7 +33,7 @@ class SendEventRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendEventRequest) -> dict:
+def _serialize_aws_json_1_1(value: SendEventRequest) -> dict:
     out: dict = {}
     out["eventId"] = value["event_id"]
     out["eventTypeName"] = value["event_type_name"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: SendEventRequest) -> dict:
     import capo_frauddetector.types.event_variable_map
 
     out["eventVariables"] = (
-        capo_frauddetector.types.event_variable_map.serialize_aws_json_1_1(
+        capo_frauddetector.types.event_variable_map._serialize_aws_json_1_1(
             value["event_variables"]
         )
     )
@@ -51,26 +51,26 @@ def serialize_aws_json_1_1(value: SendEventRequest) -> dict:
         out["labelTimestamp"] = value["label_timestamp"]
     import capo_frauddetector.types.list_of_entities
 
-    out["entities"] = capo_frauddetector.types.list_of_entities.serialize_aws_json_1_1(
+    out["entities"] = capo_frauddetector.types.list_of_entities._serialize_aws_json_1_1(
         value["entities"]
     )
     return out
 
 
-def redact_sensitive(value: SendEventRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SendEventRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_variables" in value:
         import capo_frauddetector.types.event_variable_map
 
         out["event_variables"] = (
-            capo_frauddetector.types.event_variable_map.redact_sensitive(
+            capo_frauddetector.types.event_variable_map._redact_sensitive(
                 value["event_variables"]
             )
         )
     if "entities" in value:
         import capo_frauddetector.types.list_of_entities
 
-        out["entities"] = capo_frauddetector.types.list_of_entities.redact_sensitive(
+        out["entities"] = capo_frauddetector.types.list_of_entities._redact_sensitive(
             value["entities"]
         )
     return out

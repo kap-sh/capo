@@ -38,14 +38,14 @@ AdminScopeFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdminScopeFilter:
+def _deserialize_json(data: dict) -> AdminScopeFilter:
     if data.get("includeAll") is not None:
         return {"includeAll": None}
     elif data.get("includeOnly") is not None:
         import capo_network_security_manager.types.admin_scope_selection
 
         return {
-            "includeOnly": capo_network_security_manager.types.admin_scope_selection.deserialize_json(
+            "includeOnly": capo_network_security_manager.types.admin_scope_selection._deserialize_json(
                 data["includeOnly"]
             )
         }
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AdminScopeFilter:
         import capo_network_security_manager.types.admin_scope_selection
 
         return {
-            "excludeOnly": capo_network_security_manager.types.admin_scope_selection.deserialize_json(
+            "excludeOnly": capo_network_security_manager.types.admin_scope_selection._deserialize_json(
                 data["excludeOnly"]
             )
         }
@@ -66,13 +66,13 @@ def deserialize_json(data: dict) -> AdminScopeFilter:
         raise DeserializationError("AdminScopeFilter: no recognized variant key")
 
 
-def redact_sensitive(value: AdminScopeFilter) -> dict[str, Any]:
+def _redact_sensitive(value: AdminScopeFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "includeOnly" in value:
         import capo_network_security_manager.types.admin_scope_selection
 
         out["includeOnly"] = (
-            capo_network_security_manager.types.admin_scope_selection.redact_sensitive(
+            capo_network_security_manager.types.admin_scope_selection._redact_sensitive(
                 value["includeOnly"]
             )
         )
@@ -80,7 +80,7 @@ def redact_sensitive(value: AdminScopeFilter) -> dict[str, Any]:
         import capo_network_security_manager.types.admin_scope_selection
 
         out["excludeOnly"] = (
-            capo_network_security_manager.types.admin_scope_selection.redact_sensitive(
+            capo_network_security_manager.types.admin_scope_selection._redact_sensitive(
                 value["excludeOnly"]
             )
         )

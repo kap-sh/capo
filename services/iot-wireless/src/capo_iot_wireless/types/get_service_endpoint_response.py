@@ -22,13 +22,13 @@ class GetServiceEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetServiceEndpointResponse:
+def _deserialize_json(data: dict) -> GetServiceEndpointResponse:
     out: GetServiceEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceType") is not None:
         import capo_iot_wireless.types.wireless_gateway_service_type
 
         out["service_type"] = (
-            capo_iot_wireless.types.wireless_gateway_service_type.deserialize_json(
+            capo_iot_wireless.types.wireless_gateway_service_type._deserialize_json(
                 data["ServiceType"]
             )
         )

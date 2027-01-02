@@ -9,12 +9,12 @@ __listOfGroupCount: TypeAlias = list["capo_macie2.types.group_count.GroupCount"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfGroupCount:
+def _deserialize_json(data: list) -> __listOfGroupCount:
     import capo_macie2.types.group_count
 
     out: __listOfGroupCount = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.group_count.deserialize_json(item))
+        out.append(capo_macie2.types.group_count._deserialize_json(item))
     return out

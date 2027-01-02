@@ -17,18 +17,18 @@ class CampaignSort(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignSort) -> dict:
+def _serialize_cbor(value: CampaignSort) -> dict:
     out: dict = {}
     import capo_partnercentral_marketing.types.campaign_sort_name
 
     out["SortBy"] = (
-        capo_partnercentral_marketing.types.campaign_sort_name.serialize_cbor(
+        capo_partnercentral_marketing.types.campaign_sort_name._serialize_cbor(
             value["sort_by"]
         )
     )
     import capo_partnercentral_marketing.types.sort_order
 
-    out["SortOrder"] = capo_partnercentral_marketing.types.sort_order.serialize_cbor(
+    out["SortOrder"] = capo_partnercentral_marketing.types.sort_order._serialize_cbor(
         value["sort_order"]
     )
     return out

@@ -24,19 +24,21 @@ class ClinicalNoteGenerationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClinicalNoteGenerationResult:
+def _deserialize_json(data: dict) -> ClinicalNoteGenerationResult:
     out: ClinicalNoteGenerationResult = {}  # type: ignore[typeddict-item]
     if data.get("noteResult") is not None:
         import capo_connecthealth.types.artifact_details
 
-        out["note_result"] = capo_connecthealth.types.artifact_details.deserialize_json(
-            data["noteResult"]
+        out["note_result"] = (
+            capo_connecthealth.types.artifact_details._deserialize_json(
+                data["noteResult"]
+            )
         )
     if data.get("transcriptResult") is not None:
         import capo_connecthealth.types.artifact_details
 
         out["transcript_result"] = (
-            capo_connecthealth.types.artifact_details.deserialize_json(
+            capo_connecthealth.types.artifact_details._deserialize_json(
                 data["transcriptResult"]
             )
         )
@@ -44,7 +46,7 @@ def deserialize_json(data: dict) -> ClinicalNoteGenerationResult:
         import capo_connecthealth.types.artifact_details
 
         out["after_visit_summary_result"] = (
-            capo_connecthealth.types.artifact_details.deserialize_json(
+            capo_connecthealth.types.artifact_details._deserialize_json(
                 data["afterVisitSummaryResult"]
             )
         )

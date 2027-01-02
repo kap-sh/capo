@@ -59,7 +59,7 @@ class CreateFileSystemFromBackupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFileSystemFromBackupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFileSystemFromBackupRequest) -> dict:
     out: dict = {}
     if "backup_id" in value:
         out["BackupId"] = value["backup_id"]
@@ -68,26 +68,26 @@ def serialize_aws_json_1_1(value: CreateFileSystemFromBackupRequest) -> dict:
     if "subnet_ids" in value:
         import capo_fsx.types.subnet_ids
 
-        out["SubnetIds"] = capo_fsx.types.subnet_ids.serialize_aws_json_1_1(
+        out["SubnetIds"] = capo_fsx.types.subnet_ids._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_fsx.types.security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_fsx.types.security_group_ids.serialize_aws_json_1_1(
+            capo_fsx.types.security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     if "windows_configuration" in value:
         import capo_fsx.types.create_file_system_windows_configuration
 
         out["WindowsConfiguration"] = (
-            capo_fsx.types.create_file_system_windows_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_file_system_windows_configuration._serialize_aws_json_1_1(
                 value["windows_configuration"]
             )
         )
@@ -95,14 +95,14 @@ def serialize_aws_json_1_1(value: CreateFileSystemFromBackupRequest) -> dict:
         import capo_fsx.types.create_file_system_lustre_configuration
 
         out["LustreConfiguration"] = (
-            capo_fsx.types.create_file_system_lustre_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_file_system_lustre_configuration._serialize_aws_json_1_1(
                 value["lustre_configuration"]
             )
         )
     if "storage_type" in value:
         import capo_fsx.types.storage_type
 
-        out["StorageType"] = capo_fsx.types.storage_type.serialize_aws_json_1_1(
+        out["StorageType"] = capo_fsx.types.storage_type._serialize_aws_json_1_1(
             value["storage_type"]
         )
     if "kms_key_id" in value:
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: CreateFileSystemFromBackupRequest) -> dict:
         import capo_fsx.types.create_file_system_open_zfs_configuration
 
         out["OpenZFSConfiguration"] = (
-            capo_fsx.types.create_file_system_open_zfs_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_file_system_open_zfs_configuration._serialize_aws_json_1_1(
                 value["open_zfs_configuration"]
             )
         )
@@ -122,19 +122,19 @@ def serialize_aws_json_1_1(value: CreateFileSystemFromBackupRequest) -> dict:
     if "network_type" in value:
         import capo_fsx.types.network_type
 
-        out["NetworkType"] = capo_fsx.types.network_type.serialize_aws_json_1_1(
+        out["NetworkType"] = capo_fsx.types.network_type._serialize_aws_json_1_1(
             value["network_type"]
         )
     return out
 
 
-def redact_sensitive(value: CreateFileSystemFromBackupRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFileSystemFromBackupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "windows_configuration" in value:
         import capo_fsx.types.create_file_system_windows_configuration
 
         out["windows_configuration"] = (
-            capo_fsx.types.create_file_system_windows_configuration.redact_sensitive(
+            capo_fsx.types.create_file_system_windows_configuration._redact_sensitive(
                 value["windows_configuration"]
             )
         )

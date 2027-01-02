@@ -21,7 +21,7 @@ class DescribeStaleSecurityGroupsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeStaleSecurityGroupsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeStaleSecurityGroupsResult:
     out: DescribeStaleSecurityGroupsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> DescribeStaleSecurityGroupsResult:
         import capo_ec2.types.stale_security_group_set
 
         out["stale_security_group_set"] = (
-            capo_ec2.types.stale_security_group_set.deserialize_ec2_query(
+            capo_ec2.types.stale_security_group_set._deserialize_ec2_query(
                 child_stale_security_group_set
             )
         )

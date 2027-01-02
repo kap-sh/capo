@@ -19,7 +19,7 @@ class ListLicenseConfigurationsForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListLicenseConfigurationsForOrganizationResponse:
     out: ListLicenseConfigurationsForOrganizationResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_license_manager.types.license_configurations
 
         out["license_configurations"] = (
-            capo_license_manager.types.license_configurations.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_configurations._deserialize_aws_json_1_1(
                 data["LicenseConfigurations"]
             )
         )

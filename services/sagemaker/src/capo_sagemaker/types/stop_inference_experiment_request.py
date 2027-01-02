@@ -36,7 +36,7 @@ class StopInferenceExperimentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopInferenceExperimentRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopInferenceExperimentRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: StopInferenceExperimentRequest) -> dict:
         import capo_sagemaker.types.model_variant_action_map
 
         out["ModelVariantActions"] = (
-            capo_sagemaker.types.model_variant_action_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_variant_action_map._serialize_aws_json_1_1(
                 value["model_variant_actions"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: StopInferenceExperimentRequest) -> dict:
         import capo_sagemaker.types.model_variant_config_list
 
         out["DesiredModelVariants"] = (
-            capo_sagemaker.types.model_variant_config_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_variant_config_list._serialize_aws_json_1_1(
                 value["desired_model_variants"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: StopInferenceExperimentRequest) -> dict:
         import capo_sagemaker.types.inference_experiment_stop_desired_state
 
         out["DesiredState"] = (
-            capo_sagemaker.types.inference_experiment_stop_desired_state.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_stop_desired_state._serialize_aws_json_1_1(
                 value["desired_state"]
             )
         )

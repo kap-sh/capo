@@ -86,7 +86,7 @@ class DomainVerification:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartDomainVerification")
         )
         input_: capo_vpc_lattice.types.start_domain_verification_request.StartDomainVerificationRequest = {
@@ -140,7 +140,7 @@ class DomainVerification:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDomainVerification")
         )
         input_: capo_vpc_lattice.types.get_domain_verification_request.GetDomainVerificationRequest = {
@@ -189,7 +189,7 @@ class DomainVerification:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDomainVerification")
         )
         input_: capo_vpc_lattice.types.delete_domain_verification_request.DeleteDomainVerificationRequest = {
@@ -240,7 +240,7 @@ class DomainVerification:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDomainVerifications")
         )
         input_: capo_vpc_lattice.types.list_domain_verifications_request.ListDomainVerificationsRequest = {}
@@ -304,7 +304,7 @@ class AsyncDomainVerification:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartDomainVerification")
         )
         input_: capo_vpc_lattice.types.start_domain_verification_request.StartDomainVerificationRequest = {
@@ -359,7 +359,7 @@ class AsyncDomainVerification:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDomainVerification")
         )
         input_: capo_vpc_lattice.types.get_domain_verification_request.GetDomainVerificationRequest = {
@@ -409,7 +409,7 @@ class AsyncDomainVerification:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDomainVerification")
         )
         input_: capo_vpc_lattice.types.delete_domain_verification_request.DeleteDomainVerificationRequest = {
@@ -461,7 +461,7 @@ class AsyncDomainVerification:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDomainVerifications")
         )
         input_: capo_vpc_lattice.types.list_domain_verifications_request.ListDomainVerificationsRequest = {}

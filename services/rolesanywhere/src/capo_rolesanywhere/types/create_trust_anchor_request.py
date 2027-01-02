@@ -32,12 +32,12 @@ class CreateTrustAnchorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTrustAnchorRequest) -> dict:
+def _serialize_json(value: CreateTrustAnchorRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_rolesanywhere.types.source
 
-    out["source"] = capo_rolesanywhere.types.source.serialize_json(value["source"])
+    out["source"] = capo_rolesanywhere.types.source._serialize_json(value["source"])
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     if "crl_dp_revocation_enabled" in value:
@@ -45,12 +45,12 @@ def serialize_json(value: CreateTrustAnchorRequest) -> dict:
     if "tags" in value:
         import capo_rolesanywhere.types.tag_list
 
-        out["tags"] = capo_rolesanywhere.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_rolesanywhere.types.tag_list._serialize_json(value["tags"])
     if "notification_settings" in value:
         import capo_rolesanywhere.types.notification_settings
 
         out["notificationSettings"] = (
-            capo_rolesanywhere.types.notification_settings.serialize_json(
+            capo_rolesanywhere.types.notification_settings._serialize_json(
                 value["notification_settings"]
             )
         )
@@ -59,10 +59,10 @@ def serialize_json(value: CreateTrustAnchorRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateTrustAnchorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTrustAnchorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_rolesanywhere.types.tag_list
 
-        out["tags"] = capo_rolesanywhere.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_rolesanywhere.types.tag_list._redact_sensitive(value["tags"])
     return out

@@ -15,13 +15,13 @@ class DeleteBaiduChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBaiduChannelResponse:
+def _deserialize_json(data: dict) -> DeleteBaiduChannelResponse:
     out: DeleteBaiduChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("BaiduChannelResponse") is not None:
         import capo_pinpoint.types.baidu_channel_response
 
         out["baidu_channel_response"] = (
-            capo_pinpoint.types.baidu_channel_response.deserialize_json(
+            capo_pinpoint.types.baidu_channel_response._deserialize_json(
                 data["BaiduChannelResponse"]
             )
         )

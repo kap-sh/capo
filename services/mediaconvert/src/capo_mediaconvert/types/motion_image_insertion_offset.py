@@ -20,7 +20,7 @@ class MotionImageInsertionOffset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MotionImageInsertionOffset) -> dict:
+def _serialize_json(value: MotionImageInsertionOffset) -> dict:
     out: dict = {}
     if "image_x" in value:
         out["imageX"] = value["image_x"]
@@ -29,7 +29,7 @@ def serialize_json(value: MotionImageInsertionOffset) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MotionImageInsertionOffset:
+def _deserialize_json(data: dict) -> MotionImageInsertionOffset:
     out: MotionImageInsertionOffset = {}  # type: ignore[typeddict-item]
     if data.get("imageX") is not None:
         out["image_x"] = data["imageX"]

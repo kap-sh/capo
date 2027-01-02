@@ -93,7 +93,7 @@ class Job(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Job:
+def _deserialize_json(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> Job:
     if data.get("CreateDate") is not None:
         import capo_databrew.types.date
 
-        out["create_date"] = capo_databrew.types.date.deserialize_json(
+        out["create_date"] = capo_databrew.types.date._deserialize_json(
             data["CreateDate"]
         )
     if data.get("DatasetName") is not None:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> Job:
     if data.get("EncryptionMode") is not None:
         import capo_databrew.types.encryption_mode
 
-        out["encryption_mode"] = capo_databrew.types.encryption_mode.deserialize_json(
+        out["encryption_mode"] = capo_databrew.types.encryption_mode._deserialize_json(
             data["EncryptionMode"]
         )
     if data.get("Name") is not None:
@@ -122,20 +122,22 @@ def deserialize_json(data: dict) -> Job:
     if data.get("Type") is not None:
         import capo_databrew.types.job_type
 
-        out["type"] = capo_databrew.types.job_type.deserialize_json(data["Type"])
+        out["type"] = capo_databrew.types.job_type._deserialize_json(data["Type"])
     if data.get("LastModifiedBy") is not None:
         out["last_modified_by"] = data["LastModifiedBy"]
     if data.get("LastModifiedDate") is not None:
         import capo_databrew.types.date
 
-        out["last_modified_date"] = capo_databrew.types.date.deserialize_json(
+        out["last_modified_date"] = capo_databrew.types.date._deserialize_json(
             data["LastModifiedDate"]
         )
     if data.get("LogSubscription") is not None:
         import capo_databrew.types.log_subscription
 
-        out["log_subscription"] = capo_databrew.types.log_subscription.deserialize_json(
-            data["LogSubscription"]
+        out["log_subscription"] = (
+            capo_databrew.types.log_subscription._deserialize_json(
+                data["LogSubscription"]
+            )
         )
     if data.get("MaxCapacity") is not None:
         out["max_capacity"] = data["MaxCapacity"]
@@ -148,14 +150,14 @@ def deserialize_json(data: dict) -> Job:
     if data.get("Outputs") is not None:
         import capo_databrew.types.output_list
 
-        out["outputs"] = capo_databrew.types.output_list.deserialize_json(
+        out["outputs"] = capo_databrew.types.output_list._deserialize_json(
             data["Outputs"]
         )
     if data.get("DataCatalogOutputs") is not None:
         import capo_databrew.types.data_catalog_output_list
 
         out["data_catalog_outputs"] = (
-            capo_databrew.types.data_catalog_output_list.deserialize_json(
+            capo_databrew.types.data_catalog_output_list._deserialize_json(
                 data["DataCatalogOutputs"]
             )
         )
@@ -163,7 +165,7 @@ def deserialize_json(data: dict) -> Job:
         import capo_databrew.types.database_output_list
 
         out["database_outputs"] = (
-            capo_databrew.types.database_output_list.deserialize_json(
+            capo_databrew.types.database_output_list._deserialize_json(
                 data["DatabaseOutputs"]
             )
         )
@@ -172,8 +174,10 @@ def deserialize_json(data: dict) -> Job:
     if data.get("RecipeReference") is not None:
         import capo_databrew.types.recipe_reference
 
-        out["recipe_reference"] = capo_databrew.types.recipe_reference.deserialize_json(
-            data["RecipeReference"]
+        out["recipe_reference"] = (
+            capo_databrew.types.recipe_reference._deserialize_json(
+                data["RecipeReference"]
+            )
         )
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -186,18 +190,18 @@ def deserialize_json(data: dict) -> Job:
     if data.get("Tags") is not None:
         import capo_databrew.types.tag_map
 
-        out["tags"] = capo_databrew.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_databrew.types.tag_map._deserialize_json(data["Tags"])
     if data.get("JobSample") is not None:
         import capo_databrew.types.job_sample
 
-        out["job_sample"] = capo_databrew.types.job_sample.deserialize_json(
+        out["job_sample"] = capo_databrew.types.job_sample._deserialize_json(
             data["JobSample"]
         )
     if data.get("ValidationConfigurations") is not None:
         import capo_databrew.types.validation_configuration_list
 
         out["validation_configurations"] = (
-            capo_databrew.types.validation_configuration_list.deserialize_json(
+            capo_databrew.types.validation_configuration_list._deserialize_json(
                 data["ValidationConfigurations"]
             )
         )

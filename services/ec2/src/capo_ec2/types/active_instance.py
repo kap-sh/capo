@@ -25,7 +25,7 @@ class ActiveInstance(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ActiveInstance:
+def _deserialize_ec2_query(el: Element) -> ActiveInstance:
     out: ActiveInstance = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> ActiveInstance:
         import capo_ec2.types.instance_health_status
 
         out["instance_health"] = (
-            capo_ec2.types.instance_health_status.deserialize_ec2_query(
+            capo_ec2.types.instance_health_status._deserialize_ec2_query(
                 child_instance_health
             )
         )

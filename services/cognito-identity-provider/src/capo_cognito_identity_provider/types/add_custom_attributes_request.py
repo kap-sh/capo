@@ -19,13 +19,13 @@ class AddCustomAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddCustomAttributesRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddCustomAttributesRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     import capo_cognito_identity_provider.types.custom_attributes_list_type
 
     out["CustomAttributes"] = (
-        capo_cognito_identity_provider.types.custom_attributes_list_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.custom_attributes_list_type._serialize_aws_json_1_1(
             value["custom_attributes"]
         )
     )

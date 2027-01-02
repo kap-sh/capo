@@ -19,7 +19,7 @@ class TaskOutboundConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskOutboundConfig) -> dict:
+def _serialize_json(value: TaskOutboundConfig) -> dict:
     out: dict = {}
     if "contact_flow_id" in value:
         out["contactFlowId"] = value["contact_flow_id"]
@@ -28,7 +28,7 @@ def serialize_json(value: TaskOutboundConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TaskOutboundConfig:
+def _deserialize_json(data: dict) -> TaskOutboundConfig:
     out: TaskOutboundConfig = {}  # type: ignore[typeddict-item]
     if data.get("contactFlowId") is not None:
         out["contact_flow_id"] = data["contactFlowId"]

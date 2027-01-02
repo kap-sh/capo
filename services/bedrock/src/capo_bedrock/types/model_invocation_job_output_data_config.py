@@ -23,7 +23,7 @@ ModelInvocationJobOutputDataConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelInvocationJobOutputDataConfig) -> dict:
+def _serialize_json(value: ModelInvocationJobOutputDataConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ModelInvocationJobOutputDataConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ModelInvocationJobOutputDataConfig) -> dict:
         import capo_bedrock.types.model_invocation_job_s3_output_data_config
 
         return {
-            "s3OutputDataConfig": capo_bedrock.types.model_invocation_job_s3_output_data_config.serialize_json(
+            "s3OutputDataConfig": capo_bedrock.types.model_invocation_job_s3_output_data_config._serialize_json(
                 value["s3OutputDataConfig"]
             )
         }
@@ -42,12 +42,12 @@ def serialize_json(value: ModelInvocationJobOutputDataConfig) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> ModelInvocationJobOutputDataConfig:
+def _deserialize_json(data: dict) -> ModelInvocationJobOutputDataConfig:
     if data.get("s3OutputDataConfig") is not None:
         import capo_bedrock.types.model_invocation_job_s3_output_data_config
 
         return {
-            "s3OutputDataConfig": capo_bedrock.types.model_invocation_job_s3_output_data_config.deserialize_json(
+            "s3OutputDataConfig": capo_bedrock.types.model_invocation_job_s3_output_data_config._deserialize_json(
                 data["s3OutputDataConfig"]
             )
         }

@@ -17,14 +17,14 @@ class CreateBlueGreenDeploymentResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateBlueGreenDeploymentResponse:
+def _deserialize_query(el: Element) -> CreateBlueGreenDeploymentResponse:
     out: CreateBlueGreenDeploymentResponse = {}  # type: ignore[typeddict-item]
     child_blue_green_deployment = el.find("BlueGreenDeployment")
     if child_blue_green_deployment is not None:
         import capo_rds.types.blue_green_deployment
 
         out["blue_green_deployment"] = (
-            capo_rds.types.blue_green_deployment.deserialize_query(
+            capo_rds.types.blue_green_deployment._deserialize_query(
                 child_blue_green_deployment
             )
         )

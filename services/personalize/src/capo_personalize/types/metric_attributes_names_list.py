@@ -11,5 +11,5 @@ MetricAttributesNamesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricAttributesNamesList) -> list:
+def _serialize_aws_json_1_1(value: MetricAttributesNamesList) -> list:
     return list(value)

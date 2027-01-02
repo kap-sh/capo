@@ -11,32 +11,32 @@ ContainerFleetList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContainerFleetList:
+def _deserialize_aws_json_1_1(data: list) -> ContainerFleetList:
     import capo_gamelift.types.container_fleet
 
     out: ContainerFleetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.container_fleet.deserialize_aws_json_1_1(item))
+        out.append(capo_gamelift.types.container_fleet._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ContainerFleetList:
+def _deserialize_cbor(data: list) -> ContainerFleetList:
     import capo_gamelift.types.container_fleet
 
     out: ContainerFleetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.container_fleet.deserialize_cbor(item))
+        out.append(capo_gamelift.types.container_fleet._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: ContainerFleetList) -> list[Any]:
+def _redact_sensitive(value: ContainerFleetList) -> list[Any]:
     import capo_gamelift.types.container_fleet
 
     return [
-        capo_gamelift.types.container_fleet.redact_sensitive(item) for item in value
+        capo_gamelift.types.container_fleet._redact_sensitive(item) for item in value
     ]

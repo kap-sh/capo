@@ -17,12 +17,12 @@ class ListPipelinesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPipelinesResponse:
+def _deserialize_json(data: dict) -> ListPipelinesResponse:
     out: ListPipelinesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Pipelines") is not None:
         import capo_elastic_transcoder.types.pipelines
 
-        out["pipelines"] = capo_elastic_transcoder.types.pipelines.deserialize_json(
+        out["pipelines"] = capo_elastic_transcoder.types.pipelines._deserialize_json(
             data["Pipelines"]
         )
     if data.get("NextPageToken") is not None:

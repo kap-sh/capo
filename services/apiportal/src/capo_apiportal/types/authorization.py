@@ -20,32 +20,32 @@ class Authorization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Authorization) -> dict:
+def _serialize_json(value: Authorization) -> dict:
     out: dict = {}
     import capo_apiportal.types.authorization_config
 
     out["authorizationConfig"] = (
-        capo_apiportal.types.authorization_config.serialize_json(
+        capo_apiportal.types.authorization_config._serialize_json(
             value["authorization_config"]
         )
     )
     import capo_apiportal.types.fine_grained_access_control
 
     out["fineGrainedAccessControl"] = (
-        capo_apiportal.types.fine_grained_access_control.serialize_json(
+        capo_apiportal.types.fine_grained_access_control._serialize_json(
             value["fine_grained_access_control"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> Authorization:
+def _deserialize_json(data: dict) -> Authorization:
     out: Authorization = {}  # type: ignore[typeddict-item]
     if data.get("authorizationConfig") is not None:
         import capo_apiportal.types.authorization_config
 
         out["authorization_config"] = (
-            capo_apiportal.types.authorization_config.deserialize_json(
+            capo_apiportal.types.authorization_config._deserialize_json(
                 data["authorizationConfig"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> Authorization:
         import capo_apiportal.types.fine_grained_access_control
 
         out["fine_grained_access_control"] = (
-            capo_apiportal.types.fine_grained_access_control.deserialize_json(
+            capo_apiportal.types.fine_grained_access_control._deserialize_json(
                 data["fineGrainedAccessControl"]
             )
         )

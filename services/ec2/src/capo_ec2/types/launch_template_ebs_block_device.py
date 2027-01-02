@@ -43,7 +43,7 @@ class LaunchTemplateEbsBlockDevice(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateEbsBlockDevice:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateEbsBlockDevice:
     out: LaunchTemplateEbsBlockDevice = {}  # type: ignore[typeddict-item]
     child_encrypted = el.find("encrypted")
     if child_encrypted is not None:
@@ -69,7 +69,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateEbsBlockDevice:
     if child_volume_type is not None:
         import capo_ec2.types.volume_type
 
-        out["volume_type"] = capo_ec2.types.volume_type.deserialize_ec2_query(
+        out["volume_type"] = capo_ec2.types.volume_type._deserialize_ec2_query(
             child_volume_type
         )
     child_throughput = el.find("throughput")
@@ -90,7 +90,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateEbsBlockDevice:
         import capo_ec2.types.multi_availability_zone_volume_configuration
 
         out["multi_availability_zone_configuration"] = (
-            capo_ec2.types.multi_availability_zone_volume_configuration.deserialize_ec2_query(
+            capo_ec2.types.multi_availability_zone_volume_configuration._deserialize_ec2_query(
                 child_multi_availability_zone_configuration
             )
         )

@@ -9,21 +9,21 @@ __listOfAudioPid: TypeAlias = list["capo_medialive.types.audio_pid.AudioPid"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfAudioPid) -> list:
+def _serialize_json(value: __listOfAudioPid) -> list:
     import capo_medialive.types.audio_pid
 
     out: list = []
     for item in value:
-        out.append(capo_medialive.types.audio_pid.serialize_json(item))
+        out.append(capo_medialive.types.audio_pid._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfAudioPid:
+def _deserialize_json(data: list) -> __listOfAudioPid:
     import capo_medialive.types.audio_pid
 
     out: __listOfAudioPid = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.audio_pid.deserialize_json(item))
+        out.append(capo_medialive.types.audio_pid._deserialize_json(item))
     return out

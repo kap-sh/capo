@@ -17,7 +17,7 @@ class GetRateBasedRuleManagedKeysRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRateBasedRuleManagedKeysRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRateBasedRuleManagedKeysRequest) -> dict:
     out: dict = {}
     out["RuleId"] = value["rule_id"]
     if "next_marker" in value:

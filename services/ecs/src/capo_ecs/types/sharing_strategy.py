@@ -19,7 +19,7 @@ SharingStrategy: TypeAlias = SharingStrategyNvidiaMpsMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SharingStrategy) -> dict:
+def _serialize_aws_json_1_1(value: SharingStrategy) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SharingStrategy: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: SharingStrategy) -> dict:
         import capo_ecs.types.nvidia_mps_allocation
 
         return {
-            "nvidiaMps": capo_ecs.types.nvidia_mps_allocation.serialize_aws_json_1_1(
+            "nvidiaMps": capo_ecs.types.nvidia_mps_allocation._serialize_aws_json_1_1(
                 value["nvidiaMps"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: SharingStrategy) -> dict:
         raise SerializationError("SharingStrategy: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> SharingStrategy:
+def _deserialize_aws_json_1_1(data: dict) -> SharingStrategy:
     if data.get("nvidiaMps") is not None:
         import capo_ecs.types.nvidia_mps_allocation
 
         return {
-            "nvidiaMps": capo_ecs.types.nvidia_mps_allocation.deserialize_aws_json_1_1(
+            "nvidiaMps": capo_ecs.types.nvidia_mps_allocation._deserialize_aws_json_1_1(
                 data["nvidiaMps"]
             )
         }

@@ -19,12 +19,12 @@ class PutCaseEventConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutCaseEventConfigurationRequest) -> dict:
+def _serialize_json(value: PutCaseEventConfigurationRequest) -> dict:
     out: dict = {}
     import capo_connectcases.types.event_bridge_configuration
 
     out["eventBridge"] = (
-        capo_connectcases.types.event_bridge_configuration.serialize_json(
+        capo_connectcases.types.event_bridge_configuration._serialize_json(
             value["event_bridge"]
         )
     )

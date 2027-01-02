@@ -20,7 +20,7 @@ class ExpressionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExpressionFilter) -> dict:
+def _serialize_aws_json_1_0(value: ExpressionFilter) -> dict:
     out: dict = {}
     if "key" in value:
         out["key"] = value["key"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: ExpressionFilter) -> dict:
         import capo_bcm_pricing_calculator.types.string_list
 
         out["matchOptions"] = (
-            capo_bcm_pricing_calculator.types.string_list.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.string_list._serialize_aws_json_1_0(
                 value["match_options"]
             )
         )
@@ -36,14 +36,14 @@ def serialize_aws_json_1_0(value: ExpressionFilter) -> dict:
         import capo_bcm_pricing_calculator.types.string_list
 
         out["values"] = (
-            capo_bcm_pricing_calculator.types.string_list.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.string_list._serialize_aws_json_1_0(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ExpressionFilter:
+def _deserialize_aws_json_1_0(data: dict) -> ExpressionFilter:
     out: ExpressionFilter = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExpressionFilter:
         import capo_bcm_pricing_calculator.types.string_list
 
         out["match_options"] = (
-            capo_bcm_pricing_calculator.types.string_list.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.string_list._deserialize_aws_json_1_0(
                 data["matchOptions"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExpressionFilter:
         import capo_bcm_pricing_calculator.types.string_list
 
         out["values"] = (
-            capo_bcm_pricing_calculator.types.string_list.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.string_list._deserialize_aws_json_1_0(
                 data["values"]
             )
         )

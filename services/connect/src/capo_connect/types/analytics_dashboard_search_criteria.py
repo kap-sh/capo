@@ -28,13 +28,13 @@ class AnalyticsDashboardSearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsDashboardSearchCriteria) -> dict:
+def _serialize_json(value: AnalyticsDashboardSearchCriteria) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect.types.analytics_dashboard_search_criteria_list
 
         out["OrConditions"] = (
-            capo_connect.types.analytics_dashboard_search_criteria_list.serialize_json(
+            capo_connect.types.analytics_dashboard_search_criteria_list._serialize_json(
                 value["or_conditions"]
             )
         )
@@ -42,21 +42,21 @@ def serialize_json(value: AnalyticsDashboardSearchCriteria) -> dict:
         import capo_connect.types.analytics_dashboard_search_criteria_list
 
         out["AndConditions"] = (
-            capo_connect.types.analytics_dashboard_search_criteria_list.serialize_json(
+            capo_connect.types.analytics_dashboard_search_criteria_list._serialize_json(
                 value["and_conditions"]
             )
         )
     if "string_condition" in value:
         import capo_connect.types.string_condition
 
-        out["StringCondition"] = capo_connect.types.string_condition.serialize_json(
+        out["StringCondition"] = capo_connect.types.string_condition._serialize_json(
             value["string_condition"]
         )
     if "date_time_condition" in value:
         import capo_connect.types.date_time_condition
 
         out["DateTimeCondition"] = (
-            capo_connect.types.date_time_condition.serialize_json(
+            capo_connect.types.date_time_condition._serialize_json(
                 value["date_time_condition"]
             )
         )

@@ -10,9 +10,9 @@ MetricFilterBooleanConditionComparison: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricFilterBooleanConditionComparison) -> str:
+def _serialize_json(value: MetricFilterBooleanConditionComparison) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MetricFilterBooleanConditionComparison:
+def _deserialize_json(data: str) -> MetricFilterBooleanConditionComparison:
     return cast(MetricFilterBooleanConditionComparison, data)

@@ -19,37 +19,37 @@ class AnalysisRuleCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisRuleCriteria) -> dict:
+def _serialize_json(value: AnalysisRuleCriteria) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_accessanalyzer.types.account_ids_list
 
-        out["accountIds"] = capo_accessanalyzer.types.account_ids_list.serialize_json(
+        out["accountIds"] = capo_accessanalyzer.types.account_ids_list._serialize_json(
             value["account_ids"]
         )
     if "resource_tags" in value:
         import capo_accessanalyzer.types.tags_list
 
-        out["resourceTags"] = capo_accessanalyzer.types.tags_list.serialize_json(
+        out["resourceTags"] = capo_accessanalyzer.types.tags_list._serialize_json(
             value["resource_tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalysisRuleCriteria:
+def _deserialize_json(data: dict) -> AnalysisRuleCriteria:
     out: AnalysisRuleCriteria = {}  # type: ignore[typeddict-item]
     if data.get("accountIds") is not None:
         import capo_accessanalyzer.types.account_ids_list
 
         out["account_ids"] = (
-            capo_accessanalyzer.types.account_ids_list.deserialize_json(
+            capo_accessanalyzer.types.account_ids_list._deserialize_json(
                 data["accountIds"]
             )
         )
     if data.get("resourceTags") is not None:
         import capo_accessanalyzer.types.tags_list
 
-        out["resource_tags"] = capo_accessanalyzer.types.tags_list.deserialize_json(
+        out["resource_tags"] = capo_accessanalyzer.types.tags_list._deserialize_json(
             data["resourceTags"]
         )
     return out

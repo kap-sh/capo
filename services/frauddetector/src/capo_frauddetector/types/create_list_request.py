@@ -26,14 +26,16 @@ class CreateListRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateListRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateListRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "elements" in value:
         import capo_frauddetector.types.elements_list
 
-        out["elements"] = capo_frauddetector.types.elements_list.serialize_aws_json_1_1(
-            value["elements"]
+        out["elements"] = (
+            capo_frauddetector.types.elements_list._serialize_aws_json_1_1(
+                value["elements"]
+            )
         )
     if "variable_type" in value:
         out["variableType"] = value["variable_type"]
@@ -42,18 +44,18 @@ def serialize_aws_json_1_1(value: CreateListRequest) -> dict:
     if "tags" in value:
         import capo_frauddetector.types.tag_list
 
-        out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_frauddetector.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateListRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateListRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "elements" in value:
         import capo_frauddetector.types.elements_list
 
-        out["elements"] = capo_frauddetector.types.elements_list.redact_sensitive(
+        out["elements"] = capo_frauddetector.types.elements_list._redact_sensitive(
             value["elements"]
         )
     return out

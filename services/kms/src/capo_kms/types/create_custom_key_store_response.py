@@ -16,7 +16,7 @@ class CreateCustomKeyStoreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateCustomKeyStoreResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateCustomKeyStoreResponse:
     out: CreateCustomKeyStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomKeyStoreId") is not None:
         out["custom_key_store_id"] = data["CustomKeyStoreId"]

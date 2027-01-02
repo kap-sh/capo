@@ -20,7 +20,7 @@ class MapConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MapConfiguration) -> dict:
+def _serialize_json(value: MapConfiguration) -> dict:
     out: dict = {}
     out["Style"] = value["style"]
     if "political_view" in value:
@@ -28,13 +28,13 @@ def serialize_json(value: MapConfiguration) -> dict:
     if "custom_layers" in value:
         import capo_location.types.custom_layer_list
 
-        out["CustomLayers"] = capo_location.types.custom_layer_list.serialize_json(
+        out["CustomLayers"] = capo_location.types.custom_layer_list._serialize_json(
             value["custom_layers"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MapConfiguration:
+def _deserialize_json(data: dict) -> MapConfiguration:
     out: MapConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Style") is not None:
         out["style"] = data["Style"]
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> MapConfiguration:
     if data.get("CustomLayers") is not None:
         import capo_location.types.custom_layer_list
 
-        out["custom_layers"] = capo_location.types.custom_layer_list.deserialize_json(
+        out["custom_layers"] = capo_location.types.custom_layer_list._deserialize_json(
             data["CustomLayers"]
         )
     return out
 
 
-def redact_sensitive(value: MapConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: MapConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "political_view" in value:
         out["political_view"] = "*** Sensitive Data Redacted ***"

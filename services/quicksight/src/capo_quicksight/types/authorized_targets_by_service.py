@@ -19,19 +19,19 @@ class AuthorizedTargetsByService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthorizedTargetsByService:
+def _deserialize_json(data: dict) -> AuthorizedTargetsByService:
     out: AuthorizedTargetsByService = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:
         import capo_quicksight.types.service_type
 
-        out["service"] = capo_quicksight.types.service_type.deserialize_json(
+        out["service"] = capo_quicksight.types.service_type._deserialize_json(
             data["Service"]
         )
     if data.get("AuthorizedTargets") is not None:
         import capo_quicksight.types.authorized_targets_list
 
         out["authorized_targets"] = (
-            capo_quicksight.types.authorized_targets_list.deserialize_json(
+            capo_quicksight.types.authorized_targets_list._deserialize_json(
                 data["AuthorizedTargets"]
             )
         )

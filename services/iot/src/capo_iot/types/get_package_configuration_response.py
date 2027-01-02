@@ -16,13 +16,13 @@ class GetPackageConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPackageConfigurationResponse:
+def _deserialize_json(data: dict) -> GetPackageConfigurationResponse:
     out: GetPackageConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("versionUpdateByJobsConfig") is not None:
         import capo_iot.types.version_update_by_jobs_config
 
         out["version_update_by_jobs_config"] = (
-            capo_iot.types.version_update_by_jobs_config.deserialize_json(
+            capo_iot.types.version_update_by_jobs_config._deserialize_json(
                 data["versionUpdateByJobsConfig"]
             )
         )

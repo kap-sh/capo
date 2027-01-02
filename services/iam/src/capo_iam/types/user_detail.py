@@ -48,7 +48,7 @@ class UserDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UserDetail:
+def _deserialize_query(el: Element) -> UserDetail:
     out: UserDetail = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")
     if child_path is not None:
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> UserDetail:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     child_user_policy_list = el.find("UserPolicyList")
@@ -74,7 +74,7 @@ def deserialize_query(el: Element) -> UserDetail:
         import capo_iam.types.policy_detail_list_type
 
         out["user_policy_list"] = (
-            capo_iam.types.policy_detail_list_type.deserialize_query(
+            capo_iam.types.policy_detail_list_type._deserialize_query(
                 child_user_policy_list
             )
         )
@@ -82,7 +82,7 @@ def deserialize_query(el: Element) -> UserDetail:
     if child_group_list is not None:
         import capo_iam.types.group_name_list_type
 
-        out["group_list"] = capo_iam.types.group_name_list_type.deserialize_query(
+        out["group_list"] = capo_iam.types.group_name_list_type._deserialize_query(
             child_group_list
         )
     child_attached_managed_policies = el.find("AttachedManagedPolicies")
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> UserDetail:
         import capo_iam.types.attached_policies_list_type
 
         out["attached_managed_policies"] = (
-            capo_iam.types.attached_policies_list_type.deserialize_query(
+            capo_iam.types.attached_policies_list_type._deserialize_query(
                 child_attached_managed_policies
             )
         )
@@ -99,7 +99,7 @@ def deserialize_query(el: Element) -> UserDetail:
         import capo_iam.types.attached_permissions_boundary
 
         out["permissions_boundary"] = (
-            capo_iam.types.attached_permissions_boundary.deserialize_query(
+            capo_iam.types.attached_permissions_boundary._deserialize_query(
                 child_permissions_boundary
             )
         )
@@ -107,5 +107,5 @@ def deserialize_query(el: Element) -> UserDetail:
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     return out

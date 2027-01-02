@@ -11,5 +11,5 @@ MetricsExportStatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MetricsExportStatusType:
+def _deserialize_json(data: str) -> MetricsExportStatusType:
     return cast(MetricsExportStatusType, data)

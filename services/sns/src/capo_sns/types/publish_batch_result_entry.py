@@ -21,7 +21,7 @@ class PublishBatchResultEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PublishBatchResultEntry:
+def _deserialize_query(el: Element) -> PublishBatchResultEntry:
     out: PublishBatchResultEntry = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:

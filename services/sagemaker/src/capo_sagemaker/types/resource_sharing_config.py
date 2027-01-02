@@ -24,13 +24,13 @@ class ResourceSharingConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceSharingConfig) -> dict:
+def _serialize_aws_json_1_1(value: ResourceSharingConfig) -> dict:
     out: dict = {}
     if "strategy" in value:
         import capo_sagemaker.types.resource_sharing_strategy
 
         out["Strategy"] = (
-            capo_sagemaker.types.resource_sharing_strategy.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_sharing_strategy._serialize_aws_json_1_1(
                 value["strategy"]
             )
         )
@@ -40,20 +40,20 @@ def serialize_aws_json_1_1(value: ResourceSharingConfig) -> dict:
         import capo_sagemaker.types.absolute_borrow_limit_resource_list
 
         out["AbsoluteBorrowLimits"] = (
-            capo_sagemaker.types.absolute_borrow_limit_resource_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.absolute_borrow_limit_resource_list._serialize_aws_json_1_1(
                 value["absolute_borrow_limits"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceSharingConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceSharingConfig:
     out: ResourceSharingConfig = {}  # type: ignore[typeddict-item]
     if data.get("Strategy") is not None:
         import capo_sagemaker.types.resource_sharing_strategy
 
         out["strategy"] = (
-            capo_sagemaker.types.resource_sharing_strategy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_sharing_strategy._deserialize_aws_json_1_1(
                 data["Strategy"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceSharingConfig:
         import capo_sagemaker.types.absolute_borrow_limit_resource_list
 
         out["absolute_borrow_limits"] = (
-            capo_sagemaker.types.absolute_borrow_limit_resource_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.absolute_borrow_limit_resource_list._deserialize_aws_json_1_1(
                 data["AbsoluteBorrowLimits"]
             )
         )

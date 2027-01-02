@@ -11,7 +11,7 @@ InstancePortStateList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstancePortStateList:
+def _deserialize_aws_json_1_1(data: list) -> InstancePortStateList:
     import capo_lightsail.types.instance_port_state
 
     out: InstancePortStateList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> InstancePortStateList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.instance_port_state.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.instance_port_state._deserialize_aws_json_1_1(item)
         )
     return out

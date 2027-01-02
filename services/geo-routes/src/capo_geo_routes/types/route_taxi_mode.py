@@ -9,9 +9,9 @@ RouteTaxiMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTaxiMode) -> str:
+def _serialize_json(value: RouteTaxiMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RouteTaxiMode:
+def _deserialize_json(data: str) -> RouteTaxiMode:
     return cast(RouteTaxiMode, data)

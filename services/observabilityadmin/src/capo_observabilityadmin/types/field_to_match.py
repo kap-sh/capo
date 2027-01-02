@@ -22,13 +22,13 @@ class FieldToMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldToMatch) -> dict:
+def _serialize_json(value: FieldToMatch) -> dict:
     out: dict = {}
     if "single_header" in value:
         import capo_observabilityadmin.types.single_header
 
         out["SingleHeader"] = (
-            capo_observabilityadmin.types.single_header.serialize_json(
+            capo_observabilityadmin.types.single_header._serialize_json(
                 value["single_header"]
             )
         )
@@ -41,13 +41,13 @@ def serialize_json(value: FieldToMatch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FieldToMatch:
+def _deserialize_json(data: dict) -> FieldToMatch:
     out: FieldToMatch = {}  # type: ignore[typeddict-item]
     if data.get("SingleHeader") is not None:
         import capo_observabilityadmin.types.single_header
 
         out["single_header"] = (
-            capo_observabilityadmin.types.single_header.deserialize_json(
+            capo_observabilityadmin.types.single_header._deserialize_json(
                 data["SingleHeader"]
             )
         )

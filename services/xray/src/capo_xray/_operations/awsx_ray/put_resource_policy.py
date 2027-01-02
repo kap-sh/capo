@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidPolicyRevisionIdException":
-            raise capo_xray.errors.invalid_policy_revision_id_exception.InvalidPolicyRevisionIdException.from_json(
+            raise capo_xray.errors.invalid_policy_revision_id_exception.InvalidPolicyRevisionIdException._from_json(
                 data, message, response=response
             )
         case "LockoutPreventionException":
-            raise capo_xray.errors.lockout_prevention_exception.LockoutPreventionException.from_json(
+            raise capo_xray.errors.lockout_prevention_exception.LockoutPreventionException._from_json(
                 data, message, response=response
             )
         case "MalformedPolicyDocumentException":
-            raise capo_xray.errors.malformed_policy_document_exception.MalformedPolicyDocumentException.from_json(
+            raise capo_xray.errors.malformed_policy_document_exception.MalformedPolicyDocumentException._from_json(
                 data, message, response=response
             )
         case "PolicyCountLimitExceededException":
-            raise capo_xray.errors.policy_count_limit_exceeded_exception.PolicyCountLimitExceededException.from_json(
+            raise capo_xray.errors.policy_count_limit_exceeded_exception.PolicyCountLimitExceededException._from_json(
                 data, message, response=response
             )
         case "PolicySizeLimitExceededException":
-            raise capo_xray.errors.policy_size_limit_exceeded_exception.PolicySizeLimitExceededException.from_json(
+            raise capo_xray.errors.policy_size_limit_exceeded_exception.PolicySizeLimitExceededException._from_json(
                 data, message, response=response
             )
         case "ThrottledException":
-            raise capo_xray.errors.throttled_exception.ThrottledException.from_json(
+            raise capo_xray.errors.throttled_exception.ThrottledException._from_json(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_xray.types.put_resource_policy_result.PutResourcePolicyResult:
     out: capo_xray.types.put_resource_policy_result.PutResourcePolicyResult = (
-        capo_xray.types.put_resource_policy_result.deserialize_json(
+        capo_xray.types.put_resource_policy_result._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_xray.types.put_resource_policy_result.PutResourcePolicyResult:
     out: capo_xray.types.put_resource_policy_result.PutResourcePolicyResult = (
-        capo_xray.types.put_resource_policy_result.deserialize_json(
+        capo_xray.types.put_resource_policy_result._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -128,7 +128,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_xray.types.put_resource_policy_request.serialize_json(input_),
+        capo_xray.types.put_resource_policy_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

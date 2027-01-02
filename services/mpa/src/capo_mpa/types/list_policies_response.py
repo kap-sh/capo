@@ -17,12 +17,12 @@ class ListPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPoliciesResponse:
+def _deserialize_json(data: dict) -> ListPoliciesResponse:
     out: ListPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Policies") is not None:
         import capo_mpa.types.policies
 
-        out["policies"] = capo_mpa.types.policies.deserialize_json(data["Policies"])
+        out["policies"] = capo_mpa.types.policies._deserialize_json(data["Policies"])
     return out

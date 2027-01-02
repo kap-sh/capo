@@ -14,7 +14,7 @@ class StartAsyncInvokeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartAsyncInvokeResponse:
+def _deserialize_json(data: dict) -> StartAsyncInvokeResponse:
     out: StartAsyncInvokeResponse = {}  # type: ignore[typeddict-item]
     if data.get("invocationArn") is not None:
         out["invocation_arn"] = data["invocationArn"]

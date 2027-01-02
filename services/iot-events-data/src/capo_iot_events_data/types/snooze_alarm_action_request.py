@@ -26,7 +26,7 @@ class SnoozeAlarmActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnoozeAlarmActionRequest) -> dict:
+def _serialize_json(value: SnoozeAlarmActionRequest) -> dict:
     out: dict = {}
     out["requestId"] = value["request_id"]
     out["alarmModelName"] = value["alarm_model_name"]

@@ -45,7 +45,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeEventsResult")
     out: capo_rds.types.events_message.EventsMessage = (
-        capo_rds.types.events_message.deserialize_query(
+        capo_rds.types.events_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -58,7 +58,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeEventsResult")
     out: capo_rds.types.events_message.EventsMessage = (
-        capo_rds.types.events_message.deserialize_query(
+        capo_rds.types.events_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -111,7 +111,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeEvents"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_events_message.serialize_query(input_, pairs, "")
+    capo_rds.types.describe_events_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

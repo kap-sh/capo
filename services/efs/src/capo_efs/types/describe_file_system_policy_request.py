@@ -14,6 +14,6 @@ class DescribeFileSystemPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFileSystemPolicyRequest) -> dict:
+def _serialize_json(value: DescribeFileSystemPolicyRequest) -> dict:
     out: dict = {}
     return out

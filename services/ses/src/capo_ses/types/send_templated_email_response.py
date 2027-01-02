@@ -16,7 +16,7 @@ class SendTemplatedEmailResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SendTemplatedEmailResponse:
+def _deserialize_query(el: Element) -> SendTemplatedEmailResponse:
     out: SendTemplatedEmailResponse = {}  # type: ignore[typeddict-item]
     child_message_id = el.find("MessageId")
     if child_message_id is not None:

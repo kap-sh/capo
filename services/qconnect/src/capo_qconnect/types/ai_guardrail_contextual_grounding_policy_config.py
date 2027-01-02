@@ -14,25 +14,25 @@ class AIGuardrailContextualGroundingPolicyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIGuardrailContextualGroundingPolicyConfig) -> dict:
+def _serialize_json(value: AIGuardrailContextualGroundingPolicyConfig) -> dict:
     out: dict = {}
     import capo_qconnect.types.guardrail_contextual_grounding_filters_config
 
     out["filtersConfig"] = (
-        capo_qconnect.types.guardrail_contextual_grounding_filters_config.serialize_json(
+        capo_qconnect.types.guardrail_contextual_grounding_filters_config._serialize_json(
             value["filters_config"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AIGuardrailContextualGroundingPolicyConfig:
+def _deserialize_json(data: dict) -> AIGuardrailContextualGroundingPolicyConfig:
     out: AIGuardrailContextualGroundingPolicyConfig = {}  # type: ignore[typeddict-item]
     if data.get("filtersConfig") is not None:
         import capo_qconnect.types.guardrail_contextual_grounding_filters_config
 
         out["filters_config"] = (
-            capo_qconnect.types.guardrail_contextual_grounding_filters_config.deserialize_json(
+            capo_qconnect.types.guardrail_contextual_grounding_filters_config._deserialize_json(
                 data["filtersConfig"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AIGuardrailContextualGroundingPolicyConfig:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AIGuardrailContextualGroundingPolicyConfig,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -49,7 +49,7 @@ def redact_sensitive(
         import capo_qconnect.types.guardrail_contextual_grounding_filters_config
 
         out["filters_config"] = (
-            capo_qconnect.types.guardrail_contextual_grounding_filters_config.redact_sensitive(
+            capo_qconnect.types.guardrail_contextual_grounding_filters_config._redact_sensitive(
                 value["filters_config"]
             )
         )

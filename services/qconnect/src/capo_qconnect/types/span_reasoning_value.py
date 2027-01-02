@@ -14,7 +14,7 @@ class SpanReasoningValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpanReasoningValue:
+def _deserialize_json(data: dict) -> SpanReasoningValue:
     out: SpanReasoningValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -23,7 +23,7 @@ def deserialize_json(data: dict) -> SpanReasoningValue:
     return out
 
 
-def redact_sensitive(value: SpanReasoningValue) -> dict[str, Any]:
+def _redact_sensitive(value: SpanReasoningValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

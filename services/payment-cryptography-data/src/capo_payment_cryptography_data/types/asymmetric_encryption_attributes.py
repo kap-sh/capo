@@ -16,13 +16,13 @@ class AsymmetricEncryptionAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AsymmetricEncryptionAttributes) -> dict:
+def _serialize_json(value: AsymmetricEncryptionAttributes) -> dict:
     out: dict = {}
     if "padding_type" in value:
         import capo_payment_cryptography_data.types.padding_type
 
         out["PaddingType"] = (
-            capo_payment_cryptography_data.types.padding_type.serialize_json(
+            capo_payment_cryptography_data.types.padding_type._serialize_json(
                 value["padding_type"]
             )
         )

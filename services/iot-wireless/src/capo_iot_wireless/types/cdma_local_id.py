@@ -17,7 +17,7 @@ class CdmaLocalId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CdmaLocalId) -> dict:
+def _serialize_json(value: CdmaLocalId) -> dict:
     out: dict = {}
     out["PnOffset"] = value["pn_offset"]
     out["CdmaChannel"] = value["cdma_channel"]

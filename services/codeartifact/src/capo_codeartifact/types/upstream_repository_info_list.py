@@ -11,7 +11,7 @@ UpstreamRepositoryInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UpstreamRepositoryInfoList:
+def _deserialize_json(data: list) -> UpstreamRepositoryInfoList:
     import capo_codeartifact.types.upstream_repository_info
 
     out: UpstreamRepositoryInfoList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> UpstreamRepositoryInfoList:
         if item is None:
             continue
         out.append(
-            capo_codeartifact.types.upstream_repository_info.deserialize_json(item)
+            capo_codeartifact.types.upstream_repository_info._deserialize_json(item)
         )
     return out

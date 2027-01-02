@@ -13,23 +13,23 @@ class LayoutSections(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayoutSections) -> dict:
+def _serialize_json(value: LayoutSections) -> dict:
     out: dict = {}
     if "sections" in value:
         import capo_connectcases.types.sections_list
 
-        out["sections"] = capo_connectcases.types.sections_list.serialize_json(
+        out["sections"] = capo_connectcases.types.sections_list._serialize_json(
             value["sections"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LayoutSections:
+def _deserialize_json(data: dict) -> LayoutSections:
     out: LayoutSections = {}  # type: ignore[typeddict-item]
     if data.get("sections") is not None:
         import capo_connectcases.types.sections_list
 
-        out["sections"] = capo_connectcases.types.sections_list.deserialize_json(
+        out["sections"] = capo_connectcases.types.sections_list._deserialize_json(
             data["sections"]
         )
     return out

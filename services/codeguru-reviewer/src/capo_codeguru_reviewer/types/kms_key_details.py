@@ -19,7 +19,7 @@ class KMSKeyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KMSKeyDetails) -> dict:
+def _serialize_json(value: KMSKeyDetails) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["KMSKeyId"] = value["kms_key_id"]
@@ -27,14 +27,14 @@ def serialize_json(value: KMSKeyDetails) -> dict:
         import capo_codeguru_reviewer.types.encryption_option
 
         out["EncryptionOption"] = (
-            capo_codeguru_reviewer.types.encryption_option.serialize_json(
+            capo_codeguru_reviewer.types.encryption_option._serialize_json(
                 value["encryption_option"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KMSKeyDetails:
+def _deserialize_json(data: dict) -> KMSKeyDetails:
     out: KMSKeyDetails = {}  # type: ignore[typeddict-item]
     if data.get("KMSKeyId") is not None:
         out["kms_key_id"] = data["KMSKeyId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> KMSKeyDetails:
         import capo_codeguru_reviewer.types.encryption_option
 
         out["encryption_option"] = (
-            capo_codeguru_reviewer.types.encryption_option.deserialize_json(
+            capo_codeguru_reviewer.types.encryption_option._deserialize_json(
                 data["EncryptionOption"]
             )
         )

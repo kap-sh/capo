@@ -21,12 +21,12 @@ EventResourceData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventResourceData:
+def _deserialize_json(data: dict) -> EventResourceData:
     if data.get("sourceNetworkData") is not None:
         import capo_drs.types.source_network_data
 
         return {
-            "sourceNetworkData": capo_drs.types.source_network_data.deserialize_json(
+            "sourceNetworkData": capo_drs.types.source_network_data._deserialize_json(
                 data["sourceNetworkData"]
             )
         }

@@ -19,13 +19,13 @@ class ListEmailTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEmailTemplatesResponse:
+def _deserialize_json(data: dict) -> ListEmailTemplatesResponse:
     out: ListEmailTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TemplatesMetadata") is not None:
         import capo_sesv2.types.email_template_metadata_list
 
         out["templates_metadata"] = (
-            capo_sesv2.types.email_template_metadata_list.deserialize_json(
+            capo_sesv2.types.email_template_metadata_list._deserialize_json(
                 data["TemplatesMetadata"]
             )
         )

@@ -28,7 +28,7 @@ class ResourceDrift(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceDrift:
+def _deserialize_json(data: dict) -> ResourceDrift:
     out: ResourceDrift = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:
         out["app_arn"] = data["appArn"]
@@ -40,14 +40,14 @@ def deserialize_json(data: dict) -> ResourceDrift:
         import capo_resiliencehub.types.resource_identifier
 
         out["resource_identifier"] = (
-            capo_resiliencehub.types.resource_identifier.deserialize_json(
+            capo_resiliencehub.types.resource_identifier._deserialize_json(
                 data["resourceIdentifier"]
             )
         )
     if data.get("diffType") is not None:
         import capo_resiliencehub.types.difference_type
 
-        out["diff_type"] = capo_resiliencehub.types.difference_type.deserialize_json(
+        out["diff_type"] = capo_resiliencehub.types.difference_type._deserialize_json(
             data["diffType"]
         )
     return out

@@ -20,11 +20,11 @@ class ShardFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShardFilter) -> dict:
+def _serialize_aws_json_1_1(value: ShardFilter) -> dict:
     out: dict = {}
     import capo_kinesis.types.shard_filter_type
 
-    out["Type"] = capo_kinesis.types.shard_filter_type.serialize_aws_json_1_1(
+    out["Type"] = capo_kinesis.types.shard_filter_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "shard_id" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ShardFilter) -> dict:
     if "timestamp" in value:
         import capo_kinesis.types.timestamp
 
-        out["Timestamp"] = capo_kinesis.types.timestamp.serialize_aws_json_1_1(
+        out["Timestamp"] = capo_kinesis.types.timestamp._serialize_aws_json_1_1(
             value["timestamp"]
         )
     return out

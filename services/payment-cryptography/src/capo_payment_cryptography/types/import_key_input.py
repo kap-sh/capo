@@ -33,12 +33,12 @@ class ImportKeyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportKeyInput) -> dict:
+def _serialize_aws_json_1_0(value: ImportKeyInput) -> dict:
     out: dict = {}
     import capo_payment_cryptography.types.import_key_material
 
     out["KeyMaterial"] = (
-        capo_payment_cryptography.types.import_key_material.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.import_key_material._serialize_aws_json_1_0(
             value["key_material"]
         )
     )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: ImportKeyInput) -> dict:
         import capo_payment_cryptography.types.key_check_value_algorithm
 
         out["KeyCheckValueAlgorithm"] = (
-            capo_payment_cryptography.types.key_check_value_algorithm.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_check_value_algorithm._serialize_aws_json_1_0(
                 value["key_check_value_algorithm"]
             )
         )
@@ -55,14 +55,14 @@ def serialize_aws_json_1_0(value: ImportKeyInput) -> dict:
     if "tags" in value:
         import capo_payment_cryptography.types.tags
 
-        out["Tags"] = capo_payment_cryptography.types.tags.serialize_aws_json_1_0(
+        out["Tags"] = capo_payment_cryptography.types.tags._serialize_aws_json_1_0(
             value["tags"]
         )
     if "replication_regions" in value:
         import capo_payment_cryptography.types.regions
 
         out["ReplicationRegions"] = (
-            capo_payment_cryptography.types.regions.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.regions._serialize_aws_json_1_0(
                 value["replication_regions"]
             )
         )
@@ -71,13 +71,13 @@ def serialize_aws_json_1_0(value: ImportKeyInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ImportKeyInput) -> dict[str, Any]:
+def _redact_sensitive(value: ImportKeyInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_material" in value:
         import capo_payment_cryptography.types.import_key_material
 
         out["key_material"] = (
-            capo_payment_cryptography.types.import_key_material.redact_sensitive(
+            capo_payment_cryptography.types.import_key_material._redact_sensitive(
                 value["key_material"]
             )
         )

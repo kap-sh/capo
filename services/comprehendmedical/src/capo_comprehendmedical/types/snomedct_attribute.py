@@ -51,13 +51,13 @@ class SNOMEDCTAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> SNOMEDCTAttribute:
     out: SNOMEDCTAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         import capo_comprehendmedical.types.snomedct_entity_category
 
         out["category"] = (
-            capo_comprehendmedical.types.snomedct_entity_category.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.snomedct_entity_category._deserialize_aws_json_1_1(
                 data["Category"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTAttribute:
         import capo_comprehendmedical.types.snomedct_attribute_type
 
         out["type"] = (
-            capo_comprehendmedical.types.snomedct_attribute_type.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.snomedct_attribute_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTAttribute:
         import capo_comprehendmedical.types.snomedct_relationship_type
 
         out["relationship_type"] = (
-            capo_comprehendmedical.types.snomedct_relationship_type.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.snomedct_relationship_type._deserialize_aws_json_1_1(
                 data["RelationshipType"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTAttribute:
         import capo_comprehendmedical.types.snomedct_trait_list
 
         out["traits"] = (
-            capo_comprehendmedical.types.snomedct_trait_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.snomedct_trait_list._deserialize_aws_json_1_1(
                 data["Traits"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTAttribute:
         import capo_comprehendmedical.types.snomedct_concept_list
 
         out["snomedct_concepts"] = (
-            capo_comprehendmedical.types.snomedct_concept_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.snomedct_concept_list._deserialize_aws_json_1_1(
                 data["SNOMEDCTConcepts"]
             )
         )
@@ -109,13 +109,13 @@ def deserialize_aws_json_1_1(data: dict) -> SNOMEDCTAttribute:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SNOMEDCTAttribute:
+def _deserialize_cbor(data: dict) -> SNOMEDCTAttribute:
     out: SNOMEDCTAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         import capo_comprehendmedical.types.snomedct_entity_category
 
         out["category"] = (
-            capo_comprehendmedical.types.snomedct_entity_category.deserialize_cbor(
+            capo_comprehendmedical.types.snomedct_entity_category._deserialize_cbor(
                 data["Category"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_cbor(data: dict) -> SNOMEDCTAttribute:
         import capo_comprehendmedical.types.snomedct_attribute_type
 
         out["type"] = (
-            capo_comprehendmedical.types.snomedct_attribute_type.deserialize_cbor(
+            capo_comprehendmedical.types.snomedct_attribute_type._deserialize_cbor(
                 data["Type"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_cbor(data: dict) -> SNOMEDCTAttribute:
         import capo_comprehendmedical.types.snomedct_relationship_type
 
         out["relationship_type"] = (
-            capo_comprehendmedical.types.snomedct_relationship_type.deserialize_cbor(
+            capo_comprehendmedical.types.snomedct_relationship_type._deserialize_cbor(
                 data["RelationshipType"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_cbor(data: dict) -> SNOMEDCTAttribute:
         import capo_comprehendmedical.types.snomedct_trait_list
 
         out["traits"] = (
-            capo_comprehendmedical.types.snomedct_trait_list.deserialize_cbor(
+            capo_comprehendmedical.types.snomedct_trait_list._deserialize_cbor(
                 data["Traits"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_cbor(data: dict) -> SNOMEDCTAttribute:
         import capo_comprehendmedical.types.snomedct_concept_list
 
         out["snomedct_concepts"] = (
-            capo_comprehendmedical.types.snomedct_concept_list.deserialize_cbor(
+            capo_comprehendmedical.types.snomedct_concept_list._deserialize_cbor(
                 data["SNOMEDCTConcepts"]
             )
         )

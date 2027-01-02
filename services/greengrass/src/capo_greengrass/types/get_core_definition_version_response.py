@@ -27,7 +27,7 @@ class GetCoreDefinitionVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCoreDefinitionVersionResponse:
+def _deserialize_json(data: dict) -> GetCoreDefinitionVersionResponse:
     out: GetCoreDefinitionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GetCoreDefinitionVersionResponse:
         import capo_greengrass.types.core_definition_version
 
         out["definition"] = (
-            capo_greengrass.types.core_definition_version.deserialize_json(
+            capo_greengrass.types.core_definition_version._deserialize_json(
                 data["Definition"]
             )
         )

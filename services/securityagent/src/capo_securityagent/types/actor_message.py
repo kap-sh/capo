@@ -30,7 +30,7 @@ class ActorMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActorMessage:
+def _deserialize_json(data: dict) -> ActorMessage:
     out: ActorMessage = {}  # type: ignore[typeddict-item]
     if data.get("sender") is not None:
         out["sender"] = data["sender"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ActorMessage:
     return out
 
 
-def redact_sensitive(value: ActorMessage) -> dict[str, Any]:
+def _redact_sensitive(value: ActorMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sender" in value:
         out["sender"] = "*** Sensitive Data Redacted ***"

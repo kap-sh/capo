@@ -19,13 +19,13 @@ class ListMicrosoftTeamsUserIdentitiesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMicrosoftTeamsUserIdentitiesResult:
+def _deserialize_json(data: dict) -> ListMicrosoftTeamsUserIdentitiesResult:
     out: ListMicrosoftTeamsUserIdentitiesResult = {}  # type: ignore[typeddict-item]
     if data.get("TeamsUserIdentities") is not None:
         import capo_chatbot.types.teams_user_identities_list
 
         out["teams_user_identities"] = (
-            capo_chatbot.types.teams_user_identities_list.deserialize_json(
+            capo_chatbot.types.teams_user_identities_list._deserialize_json(
                 data["TeamsUserIdentities"]
             )
         )

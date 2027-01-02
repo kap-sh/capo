@@ -19,31 +19,33 @@ class RuleConditionProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleConditionProperties) -> dict:
+def _serialize_json(value: RuleConditionProperties) -> dict:
     out: dict = {}
     import capo_entityresolution.types.rule_condition_list
 
-    out["rules"] = capo_entityresolution.types.rule_condition_list.serialize_json(
+    out["rules"] = capo_entityresolution.types.rule_condition_list._serialize_json(
         value["rules"]
     )
     if "matching_config" in value:
         import capo_entityresolution.types.matching_config
 
         out["matchingConfig"] = (
-            capo_entityresolution.types.matching_config.serialize_json(
+            capo_entityresolution.types.matching_config._serialize_json(
                 value["matching_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleConditionProperties:
+def _deserialize_json(data: dict) -> RuleConditionProperties:
     out: RuleConditionProperties = {}  # type: ignore[typeddict-item]
     if data.get("rules") is not None:
         import capo_entityresolution.types.rule_condition_list
 
-        out["rules"] = capo_entityresolution.types.rule_condition_list.deserialize_json(
-            data["rules"]
+        out["rules"] = (
+            capo_entityresolution.types.rule_condition_list._deserialize_json(
+                data["rules"]
+            )
         )
     else:
         out["rules"] = []
@@ -51,7 +53,7 @@ def deserialize_json(data: dict) -> RuleConditionProperties:
         import capo_entityresolution.types.matching_config
 
         out["matching_config"] = (
-            capo_entityresolution.types.matching_config.deserialize_json(
+            capo_entityresolution.types.matching_config._deserialize_json(
                 data["matchingConfig"]
             )
         )

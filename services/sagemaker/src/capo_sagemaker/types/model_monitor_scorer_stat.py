@@ -32,7 +32,7 @@ class ModelMonitorScorerStat(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelMonitorScorerStat:
+def _deserialize_aws_json_1_1(data: dict) -> ModelMonitorScorerStat:
     out: ModelMonitorScorerStat = {}  # type: ignore[typeddict-item]
     if data.get("EvaluatorArn") is not None:
         out["evaluator_arn"] = data["EvaluatorArn"]

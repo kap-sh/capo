@@ -16,13 +16,13 @@ class ListPublicKeysResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListPublicKeysResult:
+def _deserialize_xml(el: Element) -> ListPublicKeysResult:
     out: ListPublicKeysResult = {}  # type: ignore[typeddict-item]
     child_public_key_list = el.find("PublicKeyList")
     if child_public_key_list is not None:
         import capo_cloudfront.types.public_key_list
 
-        out["public_key_list"] = capo_cloudfront.types.public_key_list.deserialize_xml(
+        out["public_key_list"] = capo_cloudfront.types.public_key_list._deserialize_xml(
             child_public_key_list
         )
     return out

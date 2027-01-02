@@ -69,7 +69,7 @@ class ElasticsearchDestinationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ElasticsearchDestinationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ElasticsearchDestinationUpdate) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["RoleARN"] = value["role_arn"]
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: ElasticsearchDestinationUpdate) -> dict:
         import capo_firehose.types.elasticsearch_index_rotation_period
 
         out["IndexRotationPeriod"] = (
-            capo_firehose.types.elasticsearch_index_rotation_period.serialize_aws_json_1_1(
+            capo_firehose.types.elasticsearch_index_rotation_period._serialize_aws_json_1_1(
                 value["index_rotation_period"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: ElasticsearchDestinationUpdate) -> dict:
         import capo_firehose.types.elasticsearch_buffering_hints
 
         out["BufferingHints"] = (
-            capo_firehose.types.elasticsearch_buffering_hints.serialize_aws_json_1_1(
+            capo_firehose.types.elasticsearch_buffering_hints._serialize_aws_json_1_1(
                 value["buffering_hints"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: ElasticsearchDestinationUpdate) -> dict:
         import capo_firehose.types.elasticsearch_retry_options
 
         out["RetryOptions"] = (
-            capo_firehose.types.elasticsearch_retry_options.serialize_aws_json_1_1(
+            capo_firehose.types.elasticsearch_retry_options._serialize_aws_json_1_1(
                 value["retry_options"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_aws_json_1_1(value: ElasticsearchDestinationUpdate) -> dict:
         import capo_firehose.types.s3_destination_update
 
         out["S3Update"] = (
-            capo_firehose.types.s3_destination_update.serialize_aws_json_1_1(
+            capo_firehose.types.s3_destination_update._serialize_aws_json_1_1(
                 value["s3_update"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_aws_json_1_1(value: ElasticsearchDestinationUpdate) -> dict:
         import capo_firehose.types.processing_configuration
 
         out["ProcessingConfiguration"] = (
-            capo_firehose.types.processing_configuration.serialize_aws_json_1_1(
+            capo_firehose.types.processing_configuration._serialize_aws_json_1_1(
                 value["processing_configuration"]
             )
         )
@@ -125,7 +125,7 @@ def serialize_aws_json_1_1(value: ElasticsearchDestinationUpdate) -> dict:
         import capo_firehose.types.cloud_watch_logging_options
 
         out["CloudWatchLoggingOptions"] = (
-            capo_firehose.types.cloud_watch_logging_options.serialize_aws_json_1_1(
+            capo_firehose.types.cloud_watch_logging_options._serialize_aws_json_1_1(
                 value["cloud_watch_logging_options"]
             )
         )
@@ -133,7 +133,7 @@ def serialize_aws_json_1_1(value: ElasticsearchDestinationUpdate) -> dict:
         import capo_firehose.types.document_id_options
 
         out["DocumentIdOptions"] = (
-            capo_firehose.types.document_id_options.serialize_aws_json_1_1(
+            capo_firehose.types.document_id_options._serialize_aws_json_1_1(
                 value["document_id_options"]
             )
         )

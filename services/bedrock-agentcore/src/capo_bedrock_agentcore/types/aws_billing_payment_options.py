@@ -14,12 +14,12 @@ class AwsBillingPaymentOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBillingPaymentOptions) -> dict:
+def _serialize_json(value: AwsBillingPaymentOptions) -> dict:
     out: dict = {}
     if "dpop_jwk" in value:
         import capo_bedrock_agentcore.types.dpop_jwk
 
-        out["dpopJwk"] = capo_bedrock_agentcore.types.dpop_jwk.serialize_json(
+        out["dpopJwk"] = capo_bedrock_agentcore.types.dpop_jwk._serialize_json(
             value["dpop_jwk"]
         )
     return out

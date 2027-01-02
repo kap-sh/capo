@@ -20,12 +20,12 @@ class CreateGraphSnapshotInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGraphSnapshotInput) -> dict:
+def _serialize_json(value: CreateGraphSnapshotInput) -> dict:
     out: dict = {}
     out["graphIdentifier"] = value["graph_identifier"]
     out["snapshotName"] = value["snapshot_name"]
     if "tags" in value:
         import capo_neptune_graph.types.tag_map
 
-        out["tags"] = capo_neptune_graph.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_neptune_graph.types.tag_map._serialize_json(value["tags"])
     return out

@@ -13,12 +13,12 @@ class UpdateTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateTemplateRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_ses.types.template
 
-    capo_ses.types.template.serialize_query(
+    capo_ses.types.template._serialize_query(
         value["template"], pairs, f"{key_prefix}Template"
     )

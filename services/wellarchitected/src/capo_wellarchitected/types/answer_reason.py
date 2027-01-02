@@ -12,9 +12,9 @@ AnswerReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnswerReason) -> str:
+def _serialize_json(value: AnswerReason) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnswerReason:
+def _deserialize_json(data: str) -> AnswerReason:
     return cast(AnswerReason, data)

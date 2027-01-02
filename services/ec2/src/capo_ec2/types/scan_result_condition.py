@@ -42,7 +42,7 @@ class ScanResultCondition(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ScanResultCondition:
+def _deserialize_ec2_query(el: Element) -> ScanResultCondition:
     out: ScanResultCondition = {}  # type: ignore[typeddict-item]
     child_max_days_since_last_finding_scan = el.find("maxDaysSinceLastFindingScan")
     if child_max_days_since_last_finding_scan is not None:
@@ -54,7 +54,7 @@ def deserialize_ec2_query(el: Element) -> ScanResultCondition:
         import capo_ec2.types.severity_label
 
         out["maximum_severity_label"] = (
-            capo_ec2.types.severity_label.deserialize_ec2_query(
+            capo_ec2.types.severity_label._deserialize_ec2_query(
                 child_maximum_severity_label
             )
         )

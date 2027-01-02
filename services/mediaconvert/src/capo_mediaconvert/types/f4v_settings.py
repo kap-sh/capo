@@ -16,26 +16,26 @@ class F4vSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: F4vSettings) -> dict:
+def _serialize_json(value: F4vSettings) -> dict:
     out: dict = {}
     if "moov_placement" in value:
         import capo_mediaconvert.types.f4v_moov_placement
 
         out["moovPlacement"] = (
-            capo_mediaconvert.types.f4v_moov_placement.serialize_json(
+            capo_mediaconvert.types.f4v_moov_placement._serialize_json(
                 value["moov_placement"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> F4vSettings:
+def _deserialize_json(data: dict) -> F4vSettings:
     out: F4vSettings = {}  # type: ignore[typeddict-item]
     if data.get("moovPlacement") is not None:
         import capo_mediaconvert.types.f4v_moov_placement
 
         out["moov_placement"] = (
-            capo_mediaconvert.types.f4v_moov_placement.deserialize_json(
+            capo_mediaconvert.types.f4v_moov_placement._deserialize_json(
                 data["moovPlacement"]
             )
         )

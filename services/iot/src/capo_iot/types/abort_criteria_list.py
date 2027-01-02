@@ -9,21 +9,21 @@ AbortCriteriaList: TypeAlias = list["capo_iot.types.abort_criteria.AbortCriteria
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbortCriteriaList) -> list:
+def _serialize_json(value: AbortCriteriaList) -> list:
     import capo_iot.types.abort_criteria
 
     out: list = []
     for item in value:
-        out.append(capo_iot.types.abort_criteria.serialize_json(item))
+        out.append(capo_iot.types.abort_criteria._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AbortCriteriaList:
+def _deserialize_json(data: list) -> AbortCriteriaList:
     import capo_iot.types.abort_criteria
 
     out: AbortCriteriaList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.abort_criteria.deserialize_json(item))
+        out.append(capo_iot.types.abort_criteria._deserialize_json(item))
     return out

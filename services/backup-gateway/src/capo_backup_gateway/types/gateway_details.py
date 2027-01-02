@@ -40,7 +40,7 @@ class GatewayDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GatewayDetails:
+def _deserialize_aws_json_1_0(data: dict) -> GatewayDetails:
     out: GatewayDetails = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]
@@ -53,14 +53,16 @@ def deserialize_aws_json_1_0(data: dict) -> GatewayDetails:
     if data.get("LastSeenTime") is not None:
         import capo_backup_gateway.types.time
 
-        out["last_seen_time"] = capo_backup_gateway.types.time.deserialize_aws_json_1_0(
-            data["LastSeenTime"]
+        out["last_seen_time"] = (
+            capo_backup_gateway.types.time._deserialize_aws_json_1_0(
+                data["LastSeenTime"]
+            )
         )
     if data.get("MaintenanceStartTime") is not None:
         import capo_backup_gateway.types.maintenance_start_time
 
         out["maintenance_start_time"] = (
-            capo_backup_gateway.types.maintenance_start_time.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.maintenance_start_time._deserialize_aws_json_1_0(
                 data["MaintenanceStartTime"]
             )
         )
@@ -68,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> GatewayDetails:
         import capo_backup_gateway.types.time
 
         out["next_update_availability_time"] = (
-            capo_backup_gateway.types.time.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.time._deserialize_aws_json_1_0(
                 data["NextUpdateAvailabilityTime"]
             )
         )
@@ -78,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> GatewayDetails:
         import capo_backup_gateway.types.time
 
         out["deprecation_date"] = (
-            capo_backup_gateway.types.time.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.time._deserialize_aws_json_1_0(
                 data["DeprecationDate"]
             )
         )
@@ -88,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> GatewayDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GatewayDetails:
+def _deserialize_cbor(data: dict) -> GatewayDetails:
     out: GatewayDetails = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]
@@ -101,14 +103,14 @@ def deserialize_cbor(data: dict) -> GatewayDetails:
     if data.get("LastSeenTime") is not None:
         import capo_backup_gateway.types.time
 
-        out["last_seen_time"] = capo_backup_gateway.types.time.deserialize_cbor(
+        out["last_seen_time"] = capo_backup_gateway.types.time._deserialize_cbor(
             data["LastSeenTime"]
         )
     if data.get("MaintenanceStartTime") is not None:
         import capo_backup_gateway.types.maintenance_start_time
 
         out["maintenance_start_time"] = (
-            capo_backup_gateway.types.maintenance_start_time.deserialize_cbor(
+            capo_backup_gateway.types.maintenance_start_time._deserialize_cbor(
                 data["MaintenanceStartTime"]
             )
         )
@@ -116,7 +118,7 @@ def deserialize_cbor(data: dict) -> GatewayDetails:
         import capo_backup_gateway.types.time
 
         out["next_update_availability_time"] = (
-            capo_backup_gateway.types.time.deserialize_cbor(
+            capo_backup_gateway.types.time._deserialize_cbor(
                 data["NextUpdateAvailabilityTime"]
             )
         )
@@ -125,7 +127,7 @@ def deserialize_cbor(data: dict) -> GatewayDetails:
     if data.get("DeprecationDate") is not None:
         import capo_backup_gateway.types.time
 
-        out["deprecation_date"] = capo_backup_gateway.types.time.deserialize_cbor(
+        out["deprecation_date"] = capo_backup_gateway.types.time._deserialize_cbor(
             data["DeprecationDate"]
         )
     if data.get("SoftwareVersion") is not None:

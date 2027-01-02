@@ -22,14 +22,14 @@ class TemporalStatisticsConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemporalStatisticsConfigInput) -> dict:
+def _serialize_json(value: TemporalStatisticsConfigInput) -> dict:
     out: dict = {}
     if "group_by" in value:
         out["GroupBy"] = value["group_by"]
     import capo_sagemaker_geospatial.types.temporal_statistics_list_input
 
     out["Statistics"] = (
-        capo_sagemaker_geospatial.types.temporal_statistics_list_input.serialize_json(
+        capo_sagemaker_geospatial.types.temporal_statistics_list_input._serialize_json(
             value["statistics"]
         )
     )
@@ -37,14 +37,14 @@ def serialize_json(value: TemporalStatisticsConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["TargetBands"] = (
-            capo_sagemaker_geospatial.types.string_list_input.serialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._serialize_json(
                 value["target_bands"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TemporalStatisticsConfigInput:
+def _deserialize_json(data: dict) -> TemporalStatisticsConfigInput:
     out: TemporalStatisticsConfigInput = {}  # type: ignore[typeddict-item]
     if data.get("GroupBy") is not None:
         out["group_by"] = data["GroupBy"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> TemporalStatisticsConfigInput:
         import capo_sagemaker_geospatial.types.temporal_statistics_list_input
 
         out["statistics"] = (
-            capo_sagemaker_geospatial.types.temporal_statistics_list_input.deserialize_json(
+            capo_sagemaker_geospatial.types.temporal_statistics_list_input._deserialize_json(
                 data["Statistics"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> TemporalStatisticsConfigInput:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["target_bands"] = (
-            capo_sagemaker_geospatial.types.string_list_input.deserialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._deserialize_json(
                 data["TargetBands"]
             )
         )

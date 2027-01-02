@@ -18,7 +18,7 @@ class GetDefaultCreditSpecificationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetDefaultCreditSpecificationResult:
+def _deserialize_ec2_query(el: Element) -> GetDefaultCreditSpecificationResult:
     out: GetDefaultCreditSpecificationResult = {}  # type: ignore[typeddict-item]
     child_instance_family_credit_specification = el.find(
         "instanceFamilyCreditSpecification"
@@ -27,7 +27,7 @@ def deserialize_ec2_query(el: Element) -> GetDefaultCreditSpecificationResult:
         import capo_ec2.types.instance_family_credit_specification
 
         out["instance_family_credit_specification"] = (
-            capo_ec2.types.instance_family_credit_specification.deserialize_ec2_query(
+            capo_ec2.types.instance_family_credit_specification._deserialize_ec2_query(
                 child_instance_family_credit_specification
             )
         )

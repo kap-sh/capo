@@ -30,7 +30,7 @@ class ListProvisionedProductPlansInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProvisionedProductPlansInput) -> dict:
+def _serialize_aws_json_1_1(value: ListProvisionedProductPlansInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ListProvisionedProductPlansInput) -> dict:
         import capo_service_catalog.types.access_level_filter
 
         out["AccessLevelFilter"] = (
-            capo_service_catalog.types.access_level_filter.serialize_aws_json_1_1(
+            capo_service_catalog.types.access_level_filter._serialize_aws_json_1_1(
                 value["access_level_filter"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ListProvisionedProductPlansInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListProvisionedProductPlansInput) -> dict:
+def _serialize_cbor(value: ListProvisionedProductPlansInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -66,7 +66,7 @@ def serialize_cbor(value: ListProvisionedProductPlansInput) -> dict:
         import capo_service_catalog.types.access_level_filter
 
         out["AccessLevelFilter"] = (
-            capo_service_catalog.types.access_level_filter.serialize_cbor(
+            capo_service_catalog.types.access_level_filter._serialize_cbor(
                 value["access_level_filter"]
             )
         )

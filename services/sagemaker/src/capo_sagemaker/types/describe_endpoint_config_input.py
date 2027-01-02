@@ -16,7 +16,7 @@ class DescribeEndpointConfigInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEndpointConfigInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEndpointConfigInput) -> dict:
     out: dict = {}
     if "endpoint_config_name" in value:
         out["EndpointConfigName"] = value["endpoint_config_name"]

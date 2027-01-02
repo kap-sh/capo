@@ -21,12 +21,12 @@ EnvironmentSourceConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentSourceConfig:
+def _deserialize_json(data: dict) -> EnvironmentSourceConfig:
     if data.get("GitSource") is not None:
         import capo_amplifygen3.types.environment_git_source
 
         return {
-            "GitSource": capo_amplifygen3.types.environment_git_source.deserialize_json(
+            "GitSource": capo_amplifygen3.types.environment_git_source._deserialize_json(
                 data["GitSource"]
             )
         }

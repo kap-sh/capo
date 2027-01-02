@@ -38,119 +38,119 @@ class ContainerSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerSettings) -> dict:
+def _serialize_json(value: ContainerSettings) -> dict:
     out: dict = {}
     if "cmfc_settings" in value:
         import capo_mediaconvert.types.cmfc_settings
 
-        out["cmfcSettings"] = capo_mediaconvert.types.cmfc_settings.serialize_json(
+        out["cmfcSettings"] = capo_mediaconvert.types.cmfc_settings._serialize_json(
             value["cmfc_settings"]
         )
     if "container" in value:
         import capo_mediaconvert.types.container_type
 
-        out["container"] = capo_mediaconvert.types.container_type.serialize_json(
+        out["container"] = capo_mediaconvert.types.container_type._serialize_json(
             value["container"]
         )
     if "f4v_settings" in value:
         import capo_mediaconvert.types.f4v_settings
 
-        out["f4vSettings"] = capo_mediaconvert.types.f4v_settings.serialize_json(
+        out["f4vSettings"] = capo_mediaconvert.types.f4v_settings._serialize_json(
             value["f4v_settings"]
         )
     if "m2ts_settings" in value:
         import capo_mediaconvert.types.m2ts_settings
 
-        out["m2tsSettings"] = capo_mediaconvert.types.m2ts_settings.serialize_json(
+        out["m2tsSettings"] = capo_mediaconvert.types.m2ts_settings._serialize_json(
             value["m2ts_settings"]
         )
     if "m3u8_settings" in value:
         import capo_mediaconvert.types.m3u8_settings
 
-        out["m3u8Settings"] = capo_mediaconvert.types.m3u8_settings.serialize_json(
+        out["m3u8Settings"] = capo_mediaconvert.types.m3u8_settings._serialize_json(
             value["m3u8_settings"]
         )
     if "mov_settings" in value:
         import capo_mediaconvert.types.mov_settings
 
-        out["movSettings"] = capo_mediaconvert.types.mov_settings.serialize_json(
+        out["movSettings"] = capo_mediaconvert.types.mov_settings._serialize_json(
             value["mov_settings"]
         )
     if "mp4_settings" in value:
         import capo_mediaconvert.types.mp4_settings
 
-        out["mp4Settings"] = capo_mediaconvert.types.mp4_settings.serialize_json(
+        out["mp4Settings"] = capo_mediaconvert.types.mp4_settings._serialize_json(
             value["mp4_settings"]
         )
     if "mpd_settings" in value:
         import capo_mediaconvert.types.mpd_settings
 
-        out["mpdSettings"] = capo_mediaconvert.types.mpd_settings.serialize_json(
+        out["mpdSettings"] = capo_mediaconvert.types.mpd_settings._serialize_json(
             value["mpd_settings"]
         )
     if "mxf_settings" in value:
         import capo_mediaconvert.types.mxf_settings
 
-        out["mxfSettings"] = capo_mediaconvert.types.mxf_settings.serialize_json(
+        out["mxfSettings"] = capo_mediaconvert.types.mxf_settings._serialize_json(
             value["mxf_settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContainerSettings:
+def _deserialize_json(data: dict) -> ContainerSettings:
     out: ContainerSettings = {}  # type: ignore[typeddict-item]
     if data.get("cmfcSettings") is not None:
         import capo_mediaconvert.types.cmfc_settings
 
-        out["cmfc_settings"] = capo_mediaconvert.types.cmfc_settings.deserialize_json(
+        out["cmfc_settings"] = capo_mediaconvert.types.cmfc_settings._deserialize_json(
             data["cmfcSettings"]
         )
     if data.get("container") is not None:
         import capo_mediaconvert.types.container_type
 
-        out["container"] = capo_mediaconvert.types.container_type.deserialize_json(
+        out["container"] = capo_mediaconvert.types.container_type._deserialize_json(
             data["container"]
         )
     if data.get("f4vSettings") is not None:
         import capo_mediaconvert.types.f4v_settings
 
-        out["f4v_settings"] = capo_mediaconvert.types.f4v_settings.deserialize_json(
+        out["f4v_settings"] = capo_mediaconvert.types.f4v_settings._deserialize_json(
             data["f4vSettings"]
         )
     if data.get("m2tsSettings") is not None:
         import capo_mediaconvert.types.m2ts_settings
 
-        out["m2ts_settings"] = capo_mediaconvert.types.m2ts_settings.deserialize_json(
+        out["m2ts_settings"] = capo_mediaconvert.types.m2ts_settings._deserialize_json(
             data["m2tsSettings"]
         )
     if data.get("m3u8Settings") is not None:
         import capo_mediaconvert.types.m3u8_settings
 
-        out["m3u8_settings"] = capo_mediaconvert.types.m3u8_settings.deserialize_json(
+        out["m3u8_settings"] = capo_mediaconvert.types.m3u8_settings._deserialize_json(
             data["m3u8Settings"]
         )
     if data.get("movSettings") is not None:
         import capo_mediaconvert.types.mov_settings
 
-        out["mov_settings"] = capo_mediaconvert.types.mov_settings.deserialize_json(
+        out["mov_settings"] = capo_mediaconvert.types.mov_settings._deserialize_json(
             data["movSettings"]
         )
     if data.get("mp4Settings") is not None:
         import capo_mediaconvert.types.mp4_settings
 
-        out["mp4_settings"] = capo_mediaconvert.types.mp4_settings.deserialize_json(
+        out["mp4_settings"] = capo_mediaconvert.types.mp4_settings._deserialize_json(
             data["mp4Settings"]
         )
     if data.get("mpdSettings") is not None:
         import capo_mediaconvert.types.mpd_settings
 
-        out["mpd_settings"] = capo_mediaconvert.types.mpd_settings.deserialize_json(
+        out["mpd_settings"] = capo_mediaconvert.types.mpd_settings._deserialize_json(
             data["mpdSettings"]
         )
     if data.get("mxfSettings") is not None:
         import capo_mediaconvert.types.mxf_settings
 
-        out["mxf_settings"] = capo_mediaconvert.types.mxf_settings.deserialize_json(
+        out["mxf_settings"] = capo_mediaconvert.types.mxf_settings._deserialize_json(
             data["mxfSettings"]
         )
     return out

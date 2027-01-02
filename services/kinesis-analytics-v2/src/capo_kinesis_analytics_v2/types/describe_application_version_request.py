@@ -19,7 +19,7 @@ class DescribeApplicationVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApplicationVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeApplicationVersionRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     out["ApplicationVersionId"] = value["application_version_id"]

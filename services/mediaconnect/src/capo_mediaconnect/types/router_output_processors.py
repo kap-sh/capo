@@ -16,26 +16,26 @@ class RouterOutputProcessors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterOutputProcessors) -> dict:
+def _serialize_json(value: RouterOutputProcessors) -> dict:
     out: dict = {}
     if "single_program_transport_stream_pid_map" in value:
         import capo_mediaconnect.types.single_program_transport_stream_pid_map_configuration
 
         out["singleProgramTransportStreamPidMap"] = (
-            capo_mediaconnect.types.single_program_transport_stream_pid_map_configuration.serialize_json(
+            capo_mediaconnect.types.single_program_transport_stream_pid_map_configuration._serialize_json(
                 value["single_program_transport_stream_pid_map"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RouterOutputProcessors:
+def _deserialize_json(data: dict) -> RouterOutputProcessors:
     out: RouterOutputProcessors = {}  # type: ignore[typeddict-item]
     if data.get("singleProgramTransportStreamPidMap") is not None:
         import capo_mediaconnect.types.single_program_transport_stream_pid_map_configuration
 
         out["single_program_transport_stream_pid_map"] = (
-            capo_mediaconnect.types.single_program_transport_stream_pid_map_configuration.deserialize_json(
+            capo_mediaconnect.types.single_program_transport_stream_pid_map_configuration._deserialize_json(
                 data["singleProgramTransportStreamPidMap"]
             )
         )

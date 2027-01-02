@@ -36,31 +36,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InstanceLimitExceededException":
-            raise capo_codedeploy.errors.instance_limit_exceeded_exception.InstanceLimitExceededException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.instance_limit_exceeded_exception.InstanceLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InstanceNameRequiredException":
-            raise capo_codedeploy.errors.instance_name_required_exception.InstanceNameRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.instance_name_required_exception.InstanceNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InstanceNotRegisteredException":
-            raise capo_codedeploy.errors.instance_not_registered_exception.InstanceNotRegisteredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.instance_not_registered_exception.InstanceNotRegisteredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInstanceNameException":
-            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagException":
-            raise capo_codedeploy.errors.invalid_tag_exception.InvalidTagException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_tag_exception.InvalidTagException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TagLimitExceededException":
-            raise capo_codedeploy.errors.tag_limit_exceeded_exception.TagLimitExceededException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.tag_limit_exceeded_exception.TagLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TagRequiredException":
-            raise capo_codedeploy.errors.tag_required_exception.TagRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.tag_required_exception.TagRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -112,7 +112,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.RemoveTagsFromOnPremisesInstances"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.remove_tags_from_on_premises_instances_input.serialize_aws_json_1_1(
+        capo_codedeploy.types.remove_tags_from_on_premises_instances_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

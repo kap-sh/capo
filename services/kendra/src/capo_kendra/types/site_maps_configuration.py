@@ -14,22 +14,22 @@ class SiteMapsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SiteMapsConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SiteMapsConfiguration) -> dict:
     out: dict = {}
     import capo_kendra.types.site_maps_list
 
-    out["SiteMaps"] = capo_kendra.types.site_maps_list.serialize_aws_json_1_1(
+    out["SiteMaps"] = capo_kendra.types.site_maps_list._serialize_aws_json_1_1(
         value["site_maps"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SiteMapsConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SiteMapsConfiguration:
     out: SiteMapsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SiteMaps") is not None:
         import capo_kendra.types.site_maps_list
 
-        out["site_maps"] = capo_kendra.types.site_maps_list.deserialize_aws_json_1_1(
+        out["site_maps"] = capo_kendra.types.site_maps_list._deserialize_aws_json_1_1(
             data["SiteMaps"]
         )
     else:

@@ -36,7 +36,7 @@ class StartRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartRunResponse:
+def _deserialize_json(data: dict) -> StartRunResponse:
     out: StartRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> StartRunResponse:
     if data.get("tags") is not None:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_omics.types.tag_map._deserialize_json(data["tags"])
     if data.get("uuid") is not None:
         out["uuid"] = data["uuid"]
     if data.get("runOutputUri") is not None:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> StartRunResponse:
     if data.get("configuration") is not None:
         import capo_omics.types.configuration_details
 
-        out["configuration"] = capo_omics.types.configuration_details.deserialize_json(
+        out["configuration"] = capo_omics.types.configuration_details._deserialize_json(
             data["configuration"]
         )
     if data.get("networkingMode") is not None:

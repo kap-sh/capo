@@ -7,5 +7,5 @@ BinaryBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BinaryBlob:
+def _deserialize_json(data: str) -> BinaryBlob:
     return base64.b64decode(data)

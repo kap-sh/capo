@@ -19,13 +19,13 @@ class UpdateResourceProfileDetectionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceProfileDetectionsRequest) -> dict:
+def _serialize_json(value: UpdateResourceProfileDetectionsRequest) -> dict:
     out: dict = {}
     if "suppress_data_identifiers" in value:
         import capo_macie2.types.__list_of_suppress_data_identifier
 
         out["suppressDataIdentifiers"] = (
-            capo_macie2.types.__list_of_suppress_data_identifier.serialize_json(
+            capo_macie2.types.__list_of_suppress_data_identifier._serialize_json(
                 value["suppress_data_identifiers"]
             )
         )

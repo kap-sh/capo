@@ -16,11 +16,11 @@ class GetJobTaggingResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetJobTaggingResult:
+def _deserialize_xml(el: Element) -> GetJobTaggingResult:
     out: GetJobTaggingResult = {}  # type: ignore[typeddict-item]
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_s3_control.types.s3_tag_set
 
-        out["tags"] = capo_s3_control.types.s3_tag_set.deserialize_xml(child_tags)
+        out["tags"] = capo_s3_control.types.s3_tag_set._deserialize_xml(child_tags)
     return out

@@ -31,7 +31,7 @@ class GatewayConnection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GatewayConnection:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayConnection:
     out: GatewayConnection = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:
         out["gateway_arn"] = data["gatewayArn"]
@@ -44,20 +44,20 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayConnection:
     if data.get("accessType") is not None:
         import capo_ecs.types.access_type
 
-        out["access_type"] = capo_ecs.types.access_type.deserialize_aws_json_1_1(
+        out["access_type"] = capo_ecs.types.access_type._deserialize_aws_json_1_1(
             data["accessType"]
         )
     if data.get("status") is not None:
         import capo_ecs.types.gateway_route_status
 
-        out["status"] = capo_ecs.types.gateway_route_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.gateway_route_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("resources") is not None:
         import capo_ecs.types.gateway_connection_resources
 
         out["resources"] = (
-            capo_ecs.types.gateway_connection_resources.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_connection_resources._deserialize_aws_json_1_1(
                 data["resources"]
             )
         )

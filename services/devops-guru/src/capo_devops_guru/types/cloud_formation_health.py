@@ -22,14 +22,14 @@ class CloudFormationHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CloudFormationHealth:
+def _deserialize_json(data: dict) -> CloudFormationHealth:
     out: CloudFormationHealth = {}  # type: ignore[typeddict-item]
     if data.get("StackName") is not None:
         out["stack_name"] = data["StackName"]
     if data.get("Insight") is not None:
         import capo_devops_guru.types.insight_health
 
-        out["insight"] = capo_devops_guru.types.insight_health.deserialize_json(
+        out["insight"] = capo_devops_guru.types.insight_health._deserialize_json(
             data["Insight"]
         )
     if data.get("AnalyzedResourceCount") is not None:

@@ -27,7 +27,7 @@ class CalculatedField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculatedField) -> dict:
+def _serialize_json(value: CalculatedField) -> dict:
     out: dict = {}
     out["DataSetIdentifier"] = value.get("data_set_identifier", "")
     if "topic_identifier" in value:
@@ -37,7 +37,7 @@ def serialize_json(value: CalculatedField) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CalculatedField:
+def _deserialize_json(data: dict) -> CalculatedField:
     out: CalculatedField = {}  # type: ignore[typeddict-item]
     if data.get("DataSetIdentifier") is not None:
         out["data_set_identifier"] = data["DataSetIdentifier"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CalculatedField:
     return out
 
 
-def redact_sensitive(value: CalculatedField) -> dict[str, Any]:
+def _redact_sensitive(value: CalculatedField) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

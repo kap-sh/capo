@@ -11,10 +11,10 @@ __listOfSuppressDataIdentifier: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfSuppressDataIdentifier) -> list:
+def _serialize_json(value: __listOfSuppressDataIdentifier) -> list:
     import capo_macie2.types.suppress_data_identifier
 
     out: list = []
     for item in value:
-        out.append(capo_macie2.types.suppress_data_identifier.serialize_json(item))
+        out.append(capo_macie2.types.suppress_data_identifier._serialize_json(item))
     return out

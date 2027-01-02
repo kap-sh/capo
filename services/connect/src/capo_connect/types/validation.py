@@ -43,7 +43,7 @@ class Validation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Validation) -> dict:
+def _serialize_json(value: Validation) -> dict:
     out: dict = {}
     out["MinLength"] = value.get("min_length", 0)
     out["MaxLength"] = value.get("max_length", 0)
@@ -98,11 +98,11 @@ def serialize_json(value: Validation) -> dict:
     if "enum" in value:
         import capo_connect.types.validation_enum
 
-        out["Enum"] = capo_connect.types.validation_enum.serialize_json(value["enum"])
+        out["Enum"] = capo_connect.types.validation_enum._serialize_json(value["enum"])
     return out
 
 
-def deserialize_json(data: dict) -> Validation:
+def _deserialize_json(data: dict) -> Validation:
     out: Validation = {}  # type: ignore[typeddict-item]
     if data.get("MinLength") is not None:
         out["min_length"] = data["MinLength"]
@@ -147,5 +147,5 @@ def deserialize_json(data: dict) -> Validation:
     if data.get("Enum") is not None:
         import capo_connect.types.validation_enum
 
-        out["enum"] = capo_connect.types.validation_enum.deserialize_json(data["Enum"])
+        out["enum"] = capo_connect.types.validation_enum._deserialize_json(data["Enum"])
     return out

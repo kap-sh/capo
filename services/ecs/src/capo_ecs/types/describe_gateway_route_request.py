@@ -14,7 +14,7 @@ class DescribeGatewayRouteRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGatewayRouteRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeGatewayRouteRequest) -> dict:
     out: dict = {}
     out["gatewayRouteArn"] = value["gateway_route_arn"]
     return out

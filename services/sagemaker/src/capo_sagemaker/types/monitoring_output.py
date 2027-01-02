@@ -16,26 +16,26 @@ class MonitoringOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringOutput) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringOutput) -> dict:
     out: dict = {}
     if "s3_output" in value:
         import capo_sagemaker.types.monitoring_s3_output
 
         out["S3Output"] = (
-            capo_sagemaker.types.monitoring_s3_output.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_s3_output._serialize_aws_json_1_1(
                 value["s3_output"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringOutput:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringOutput:
     out: MonitoringOutput = {}  # type: ignore[typeddict-item]
     if data.get("S3Output") is not None:
         import capo_sagemaker.types.monitoring_s3_output
 
         out["s3_output"] = (
-            capo_sagemaker.types.monitoring_s3_output.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_s3_output._deserialize_aws_json_1_1(
                 data["S3Output"]
             )
         )

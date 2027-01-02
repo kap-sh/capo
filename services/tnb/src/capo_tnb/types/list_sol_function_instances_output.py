@@ -19,7 +19,7 @@ class ListSolFunctionInstancesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSolFunctionInstancesOutput:
+def _deserialize_json(data: dict) -> ListSolFunctionInstancesOutput:
     out: ListSolFunctionInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListSolFunctionInstancesOutput:
         import capo_tnb.types.list_sol_function_instance_resources
 
         out["function_instances"] = (
-            capo_tnb.types.list_sol_function_instance_resources.deserialize_json(
+            capo_tnb.types.list_sol_function_instance_resources._deserialize_json(
                 data["functionInstances"]
             )
         )

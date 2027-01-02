@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthenticationProfileAlreadyExistsFault":
-            raise capo_redshift.errors.authentication_profile_already_exists_fault.AuthenticationProfileAlreadyExistsFault.from_query(
+            raise capo_redshift.errors.authentication_profile_already_exists_fault.AuthenticationProfileAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "AuthenticationProfileQuotaExceededFault":
-            raise capo_redshift.errors.authentication_profile_quota_exceeded_fault.AuthenticationProfileQuotaExceededFault.from_query(
+            raise capo_redshift.errors.authentication_profile_quota_exceeded_fault.AuthenticationProfileQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidAuthenticationProfileRequestFault":
-            raise capo_redshift.errors.invalid_authentication_profile_request_fault.InvalidAuthenticationProfileRequestFault.from_query(
+            raise capo_redshift.errors.invalid_authentication_profile_request_fault.InvalidAuthenticationProfileRequestFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
 ) -> capo_redshift.types.create_authentication_profile_result.CreateAuthenticationProfileResult:
     root = fromstring(response.read())
     result = root.find("CreateAuthenticationProfileResult")
-    out: capo_redshift.types.create_authentication_profile_result.CreateAuthenticationProfileResult = capo_redshift.types.create_authentication_profile_result.deserialize_query(
+    out: capo_redshift.types.create_authentication_profile_result.CreateAuthenticationProfileResult = capo_redshift.types.create_authentication_profile_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -67,7 +67,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.create_authentication_profile_result.CreateAuthenticationProfileResult:
     root = fromstring(await response.aread())
     result = root.find("CreateAuthenticationProfileResult")
-    out: capo_redshift.types.create_authentication_profile_result.CreateAuthenticationProfileResult = capo_redshift.types.create_authentication_profile_result.deserialize_query(
+    out: capo_redshift.types.create_authentication_profile_result.CreateAuthenticationProfileResult = capo_redshift.types.create_authentication_profile_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateAuthenticationProfile"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.create_authentication_profile_message.serialize_query(
+    capo_redshift.types.create_authentication_profile_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

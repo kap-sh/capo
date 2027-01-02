@@ -24,7 +24,7 @@ class CreateQuestionSetVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQuestionSetVersionRequest) -> dict:
+def _serialize_json(value: CreateQuestionSetVersionRequest) -> dict:
     out: dict = {}
     if "sha256" in value:
         out["sha256"] = value["sha256"]

@@ -14,7 +14,7 @@ class AddonNamespaceConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddonNamespaceConfigResponse:
+def _deserialize_json(data: dict) -> AddonNamespaceConfigResponse:
     out: AddonNamespaceConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:
         out["namespace"] = data["namespace"]

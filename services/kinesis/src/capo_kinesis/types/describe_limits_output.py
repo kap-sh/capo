@@ -33,7 +33,7 @@ class DescribeLimitsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLimitsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLimitsOutput:
     out: DescribeLimitsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ShardLimit") is not None:
         out["shard_limit"] = data["ShardLimit"]

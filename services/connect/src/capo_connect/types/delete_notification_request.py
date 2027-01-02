@@ -17,6 +17,6 @@ class DeleteNotificationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteNotificationRequest) -> dict:
+def _serialize_json(value: DeleteNotificationRequest) -> dict:
     out: dict = {}
     return out

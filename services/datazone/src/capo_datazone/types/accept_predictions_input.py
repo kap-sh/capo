@@ -29,18 +29,18 @@ class AcceptPredictionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptPredictionsInput) -> dict:
+def _serialize_json(value: AcceptPredictionsInput) -> dict:
     out: dict = {}
     if "accept_rule" in value:
         import capo_datazone.types.accept_rule
 
-        out["acceptRule"] = capo_datazone.types.accept_rule.serialize_json(
+        out["acceptRule"] = capo_datazone.types.accept_rule._serialize_json(
             value["accept_rule"]
         )
     if "accept_choices" in value:
         import capo_datazone.types.accept_choices
 
-        out["acceptChoices"] = capo_datazone.types.accept_choices.serialize_json(
+        out["acceptChoices"] = capo_datazone.types.accept_choices._serialize_json(
             value["accept_choices"]
         )
     if "client_token" in value:
@@ -48,12 +48,12 @@ def serialize_json(value: AcceptPredictionsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: AcceptPredictionsInput) -> dict[str, Any]:
+def _redact_sensitive(value: AcceptPredictionsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accept_choices" in value:
         import capo_datazone.types.accept_choices
 
-        out["accept_choices"] = capo_datazone.types.accept_choices.redact_sensitive(
+        out["accept_choices"] = capo_datazone.types.accept_choices._redact_sensitive(
             value["accept_choices"]
         )
     return out

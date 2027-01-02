@@ -52,7 +52,7 @@ class View(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> View:
+def _deserialize_json(data: dict) -> View:
     out: View = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -63,11 +63,11 @@ def deserialize_json(data: dict) -> View:
     if data.get("Status") is not None:
         import capo_connect.types.view_status
 
-        out["status"] = capo_connect.types.view_status.deserialize_json(data["Status"])
+        out["status"] = capo_connect.types.view_status._deserialize_json(data["Status"])
     if data.get("Type") is not None:
         import capo_connect.types.view_type
 
-        out["type"] = capo_connect.types.view_type.deserialize_json(data["Type"])
+        out["type"] = capo_connect.types.view_type._deserialize_json(data["Type"])
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("Version") is not None:
@@ -79,23 +79,23 @@ def deserialize_json(data: dict) -> View:
     if data.get("Content") is not None:
         import capo_connect.types.view_content
 
-        out["content"] = capo_connect.types.view_content.deserialize_json(
+        out["content"] = capo_connect.types.view_content._deserialize_json(
             data["Content"]
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("ViewContentSha256") is not None:
@@ -103,14 +103,14 @@ def deserialize_json(data: dict) -> View:
     return out
 
 
-def redact_sensitive(value: View) -> dict[str, Any]:
+def _redact_sensitive(value: View) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
     if "content" in value:
         import capo_connect.types.view_content
 
-        out["content"] = capo_connect.types.view_content.redact_sensitive(
+        out["content"] = capo_connect.types.view_content._redact_sensitive(
             value["content"]
         )
     return out

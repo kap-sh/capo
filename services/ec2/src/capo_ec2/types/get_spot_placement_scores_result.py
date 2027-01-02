@@ -21,14 +21,14 @@ class GetSpotPlacementScoresResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetSpotPlacementScoresResult:
+def _deserialize_ec2_query(el: Element) -> GetSpotPlacementScoresResult:
     out: GetSpotPlacementScoresResult = {}  # type: ignore[typeddict-item]
     child_spot_placement_scores = el.find("spotPlacementScoreSet")
     if child_spot_placement_scores is not None:
         import capo_ec2.types.spot_placement_scores
 
         out["spot_placement_scores"] = (
-            capo_ec2.types.spot_placement_scores.deserialize_ec2_query(
+            capo_ec2.types.spot_placement_scores._deserialize_ec2_query(
                 child_spot_placement_scores
             )
         )

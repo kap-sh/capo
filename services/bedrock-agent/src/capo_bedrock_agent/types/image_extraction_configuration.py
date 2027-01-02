@@ -16,25 +16,25 @@ class ImageExtractionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageExtractionConfiguration) -> dict:
+def _serialize_json(value: ImageExtractionConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.enabled_or_disabled_state
 
     out["imageExtractionStatus"] = (
-        capo_bedrock_agent.types.enabled_or_disabled_state.serialize_json(
+        capo_bedrock_agent.types.enabled_or_disabled_state._serialize_json(
             value["image_extraction_status"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ImageExtractionConfiguration:
+def _deserialize_json(data: dict) -> ImageExtractionConfiguration:
     out: ImageExtractionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("imageExtractionStatus") is not None:
         import capo_bedrock_agent.types.enabled_or_disabled_state
 
         out["image_extraction_status"] = (
-            capo_bedrock_agent.types.enabled_or_disabled_state.deserialize_json(
+            capo_bedrock_agent.types.enabled_or_disabled_state._deserialize_json(
                 data["imageExtractionStatus"]
             )
         )

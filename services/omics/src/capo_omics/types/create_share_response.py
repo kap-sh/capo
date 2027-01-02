@@ -19,7 +19,7 @@ class CreateShareResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateShareResponse:
+def _deserialize_json(data: dict) -> CreateShareResponse:
     out: CreateShareResponse = {}  # type: ignore[typeddict-item]
     if data.get("shareId") is not None:
         out["share_id"] = data["shareId"]

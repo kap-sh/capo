@@ -120,7 +120,7 @@ class JobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateJob")
         )
         input_: capo_braket.types.create_job_request.CreateJobRequest = {
@@ -189,7 +189,7 @@ class JobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetJob")
         )
         input_: capo_braket.types.get_job_request.GetJobRequest = {"job_arn": job_arn}
@@ -239,7 +239,7 @@ class JobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_braket.types.cancel_job_request.CancelJobRequest = {
@@ -291,7 +291,7 @@ class JobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SearchJobs")
         )
         input_: capo_braket.types.search_jobs_request.SearchJobsRequest = {
@@ -385,7 +385,7 @@ class AsyncJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateJob")
         )
         input_: capo_braket.types.create_job_request.CreateJobRequest = {
@@ -459,7 +459,7 @@ class AsyncJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetJob")
         )
         input_: capo_braket.types.get_job_request.GetJobRequest = {"job_arn": job_arn}
@@ -510,7 +510,7 @@ class AsyncJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_braket.types.cancel_job_request.CancelJobRequest = {
@@ -563,7 +563,7 @@ class AsyncJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SearchJobs")
         )
         input_: capo_braket.types.search_jobs_request.SearchJobsRequest = {

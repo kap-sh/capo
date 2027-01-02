@@ -60,7 +60,7 @@ class ApplicationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationInfo:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationInfo:
     out: ApplicationInfo = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationInfo:
         import capo_application_insights.types.discovery_type
 
         out["discovery_type"] = (
-            capo_application_insights.types.discovery_type.deserialize_aws_json_1_1(
+            capo_application_insights.types.discovery_type._deserialize_aws_json_1_1(
                 data["DiscoveryType"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ApplicationInfo:
+def _deserialize_cbor(data: dict) -> ApplicationInfo:
     out: ApplicationInfo = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -118,7 +118,7 @@ def deserialize_cbor(data: dict) -> ApplicationInfo:
         import capo_application_insights.types.discovery_type
 
         out["discovery_type"] = (
-            capo_application_insights.types.discovery_type.deserialize_cbor(
+            capo_application_insights.types.discovery_type._deserialize_cbor(
                 data["DiscoveryType"]
             )
         )

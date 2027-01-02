@@ -11,7 +11,7 @@ ContainerAssociations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ContainerAssociations:
+def _deserialize_aws_json_1_0(data: list) -> ContainerAssociations:
     import capo_network_firewall.types.container_association_summary
 
     out: ContainerAssociations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ContainerAssociations:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.container_association_summary.deserialize_aws_json_1_0(
+            capo_network_firewall.types.container_association_summary._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> ContainerAssociations:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ContainerAssociations:
+def _deserialize_cbor(data: list) -> ContainerAssociations:
     import capo_network_firewall.types.container_association_summary
 
     out: ContainerAssociations = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ContainerAssociations:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.container_association_summary.deserialize_cbor(
+            capo_network_firewall.types.container_association_summary._deserialize_cbor(
                 item
             )
         )

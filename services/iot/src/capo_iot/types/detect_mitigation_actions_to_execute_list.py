@@ -11,5 +11,5 @@ DetectMitigationActionsToExecuteList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectMitigationActionsToExecuteList) -> list:
+def _serialize_json(value: DetectMitigationActionsToExecuteList) -> list:
     return list(value)

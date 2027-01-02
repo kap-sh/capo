@@ -13,18 +13,18 @@ SqsMessageAttributeMap: TypeAlias = dict[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: SqsMessageAttributeMap) -> dict:
+def _serialize_cbor(input_to_serialize: SqsMessageAttributeMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_eventbridgev2.types.sqs_message_attribute_value
 
-        out[key] = capo_eventbridgev2.types.sqs_message_attribute_value.serialize_cbor(
+        out[key] = capo_eventbridgev2.types.sqs_message_attribute_value._serialize_cbor(
             value
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SqsMessageAttributeMap:
+def _deserialize_cbor(data: dict) -> SqsMessageAttributeMap:
     out: SqsMessageAttributeMap = {}
     for key, value in data.items():
         if value is None:
@@ -32,6 +32,8 @@ def deserialize_cbor(data: dict) -> SqsMessageAttributeMap:
         import capo_eventbridgev2.types.sqs_message_attribute_value
 
         out[key] = (
-            capo_eventbridgev2.types.sqs_message_attribute_value.deserialize_cbor(value)
+            capo_eventbridgev2.types.sqs_message_attribute_value._deserialize_cbor(
+                value
+            )
         )
     return out

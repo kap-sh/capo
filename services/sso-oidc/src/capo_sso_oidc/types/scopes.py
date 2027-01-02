@@ -9,9 +9,9 @@ Scopes: TypeAlias = list["capo_sso_oidc.types.scope.Scope"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scopes) -> list:
+def _serialize_json(value: Scopes) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> Scopes:
+def _deserialize_json(data: list) -> Scopes:
     return [item for item in data if item is not None]

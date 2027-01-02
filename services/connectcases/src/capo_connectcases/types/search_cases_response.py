@@ -20,7 +20,7 @@ class SearchCasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchCasesResponse:
+def _deserialize_json(data: dict) -> SearchCasesResponse:
     out: SearchCasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> SearchCasesResponse:
         import capo_connectcases.types.search_cases_response_item_list
 
         out["cases"] = (
-            capo_connectcases.types.search_cases_response_item_list.deserialize_json(
+            capo_connectcases.types.search_cases_response_item_list._deserialize_json(
                 data["cases"]
             )
         )

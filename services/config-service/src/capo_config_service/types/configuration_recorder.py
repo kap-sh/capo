@@ -51,7 +51,7 @@ class ConfigurationRecorder(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationRecorder) -> dict:
+def _serialize_aws_json_1_1(value: ConfigurationRecorder) -> dict:
     out: dict = {}
     if "arn" in value:
         out["arn"] = value["arn"]
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: ConfigurationRecorder) -> dict:
         import capo_config_service.types.recording_group
 
         out["recordingGroup"] = (
-            capo_config_service.types.recording_group.serialize_aws_json_1_1(
+            capo_config_service.types.recording_group._serialize_aws_json_1_1(
                 value["recording_group"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: ConfigurationRecorder) -> dict:
         import capo_config_service.types.recording_mode
 
         out["recordingMode"] = (
-            capo_config_service.types.recording_mode.serialize_aws_json_1_1(
+            capo_config_service.types.recording_mode._serialize_aws_json_1_1(
                 value["recording_mode"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: ConfigurationRecorder) -> dict:
         import capo_config_service.types.recording_scope
 
         out["recordingScope"] = (
-            capo_config_service.types.recording_scope.serialize_aws_json_1_1(
+            capo_config_service.types.recording_scope._serialize_aws_json_1_1(
                 value["recording_scope"]
             )
         )
@@ -91,14 +91,14 @@ def serialize_aws_json_1_1(value: ConfigurationRecorder) -> dict:
         import capo_config_service.types.scope_configuration
 
         out["scopeConfiguration"] = (
-            capo_config_service.types.scope_configuration.serialize_aws_json_1_1(
+            capo_config_service.types.scope_configuration._serialize_aws_json_1_1(
                 value["scope_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorder:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorder:
     out: ConfigurationRecorder = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorder:
         import capo_config_service.types.recording_group
 
         out["recording_group"] = (
-            capo_config_service.types.recording_group.deserialize_aws_json_1_1(
+            capo_config_service.types.recording_group._deserialize_aws_json_1_1(
                 data["recordingGroup"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorder:
         import capo_config_service.types.recording_mode
 
         out["recording_mode"] = (
-            capo_config_service.types.recording_mode.deserialize_aws_json_1_1(
+            capo_config_service.types.recording_mode._deserialize_aws_json_1_1(
                 data["recordingMode"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorder:
         import capo_config_service.types.recording_scope
 
         out["recording_scope"] = (
-            capo_config_service.types.recording_scope.deserialize_aws_json_1_1(
+            capo_config_service.types.recording_scope._deserialize_aws_json_1_1(
                 data["recordingScope"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorder:
         import capo_config_service.types.scope_configuration
 
         out["scope_configuration"] = (
-            capo_config_service.types.scope_configuration.deserialize_aws_json_1_1(
+            capo_config_service.types.scope_configuration._deserialize_aws_json_1_1(
                 data["scopeConfiguration"]
             )
         )

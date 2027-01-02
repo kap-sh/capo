@@ -31,7 +31,7 @@ class ListenerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListenerSummary:
+def _deserialize_json(data: dict) -> ListenerSummary:
     out: ListenerSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -46,13 +46,13 @@ def deserialize_json(data: dict) -> ListenerSummary:
     if data.get("createdAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["created_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["created_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["last_updated_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     return out

@@ -20,7 +20,7 @@ class CreateInvestigationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInvestigationRequest) -> dict:
+def _serialize_json(value: CreateInvestigationRequest) -> dict:
     out: dict = {}
     if "trigger_prompt" in value:
         out["triggerPrompt"] = value["trigger_prompt"]

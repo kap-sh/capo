@@ -9,7 +9,7 @@ class ExadbVmClusterStorageDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterStorageDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ExadbVmClusterStorageDetails:
     out: ExadbVmClusterStorageDetails = {}  # type: ignore[typeddict-item]
     if data.get("totalSizeInGBs") is not None:
         out["total_size_in_g_bs"] = data["totalSizeInGBs"]

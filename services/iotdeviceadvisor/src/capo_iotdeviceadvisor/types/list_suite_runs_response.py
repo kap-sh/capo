@@ -19,13 +19,13 @@ class ListSuiteRunsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSuiteRunsResponse:
+def _deserialize_json(data: dict) -> ListSuiteRunsResponse:
     out: ListSuiteRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("suiteRunsList") is not None:
         import capo_iotdeviceadvisor.types.suite_runs_list
 
         out["suite_runs_list"] = (
-            capo_iotdeviceadvisor.types.suite_runs_list.deserialize_json(
+            capo_iotdeviceadvisor.types.suite_runs_list._deserialize_json(
                 data["suiteRunsList"]
             )
         )

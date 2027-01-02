@@ -19,7 +19,9 @@ class ApplicationSnapshotConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationSnapshotConfigurationDescription:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> ApplicationSnapshotConfigurationDescription:
     out: ApplicationSnapshotConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotsEnabled") is not None:
         out["snapshots_enabled"] = data["SnapshotsEnabled"]
@@ -29,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationSnapshotConfigurationDesc
         import capo_kinesis_analytics_v2.types.snapshot_mode
 
         out["snapshot_mode"] = (
-            capo_kinesis_analytics_v2.types.snapshot_mode.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_mode._deserialize_aws_json_1_1(
                 data["SnapshotMode"]
             )
         )

@@ -22,20 +22,20 @@ class CreateSuiteDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSuiteDefinitionRequest) -> dict:
+def _serialize_json(value: CreateSuiteDefinitionRequest) -> dict:
     out: dict = {}
     if "suite_definition_configuration" in value:
         import capo_iotdeviceadvisor.types.suite_definition_configuration
 
         out["suiteDefinitionConfiguration"] = (
-            capo_iotdeviceadvisor.types.suite_definition_configuration.serialize_json(
+            capo_iotdeviceadvisor.types.suite_definition_configuration._serialize_json(
                 value["suite_definition_configuration"]
             )
         )
     if "tags" in value:
         import capo_iotdeviceadvisor.types.tag_map
 
-        out["tags"] = capo_iotdeviceadvisor.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotdeviceadvisor.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

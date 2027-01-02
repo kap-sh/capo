@@ -19,14 +19,14 @@ class GetInstanceAccessDetailsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetInstanceAccessDetailsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetInstanceAccessDetailsRequest) -> dict:
     out: dict = {}
     out["instanceName"] = value["instance_name"]
     if "protocol" in value:
         import capo_lightsail.types.instance_access_protocol
 
         out["protocol"] = (
-            capo_lightsail.types.instance_access_protocol.serialize_aws_json_1_1(
+            capo_lightsail.types.instance_access_protocol._serialize_aws_json_1_1(
                 value["protocol"]
             )
         )

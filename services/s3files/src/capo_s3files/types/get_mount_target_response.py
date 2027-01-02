@@ -51,7 +51,7 @@ class GetMountTargetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMountTargetResponse:
+def _deserialize_json(data: dict) -> GetMountTargetResponse:
     out: GetMountTargetResponse = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZoneId") is not None:
         out["availability_zone_id"] = data["availabilityZoneId"]
@@ -80,13 +80,13 @@ def deserialize_json(data: dict) -> GetMountTargetResponse:
     if data.get("securityGroups") is not None:
         import capo_s3files.types.security_groups
 
-        out["security_groups"] = capo_s3files.types.security_groups.deserialize_json(
+        out["security_groups"] = capo_s3files.types.security_groups._deserialize_json(
             data["securityGroups"]
         )
     if data.get("status") is not None:
         import capo_s3files.types.life_cycle_state
 
-        out["status"] = capo_s3files.types.life_cycle_state.deserialize_json(
+        out["status"] = capo_s3files.types.life_cycle_state._deserialize_json(
             data["status"]
         )
     if data.get("statusMessage") is not None:

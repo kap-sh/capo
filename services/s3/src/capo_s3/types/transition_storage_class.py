@@ -15,17 +15,17 @@ TransitionStorageClass: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: TransitionStorageClass) -> str:
+def _to_xml_text(value: TransitionStorageClass) -> str:
     return value
 
 
-def from_xml_text(text: str) -> TransitionStorageClass:
+def _from_xml_text(text: str) -> TransitionStorageClass:
     return cast(TransitionStorageClass, text)
 
 
-def serialize_xml(value: TransitionStorageClass, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: TransitionStorageClass, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> TransitionStorageClass:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> TransitionStorageClass:
+    return _from_xml_text(el.text or "")

@@ -24,7 +24,7 @@ class RouteServerAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RouteServerAssociation:
+def _deserialize_ec2_query(el: Element) -> RouteServerAssociation:
     out: RouteServerAssociation = {}  # type: ignore[typeddict-item]
     child_route_server_id = el.find("routeServerId")
     if child_route_server_id is not None:
@@ -37,7 +37,7 @@ def deserialize_ec2_query(el: Element) -> RouteServerAssociation:
         import capo_ec2.types.route_server_association_state
 
         out["state"] = (
-            capo_ec2.types.route_server_association_state.deserialize_ec2_query(
+            capo_ec2.types.route_server_association_state._deserialize_ec2_query(
                 child_state
             )
         )

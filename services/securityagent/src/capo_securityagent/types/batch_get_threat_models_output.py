@@ -21,13 +21,13 @@ class BatchGetThreatModelsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetThreatModelsOutput:
+def _deserialize_json(data: dict) -> BatchGetThreatModelsOutput:
     out: BatchGetThreatModelsOutput = {}  # type: ignore[typeddict-item]
     if data.get("threatModels") is not None:
         import capo_securityagent.types.threat_model_list
 
         out["threat_models"] = (
-            capo_securityagent.types.threat_model_list.deserialize_json(
+            capo_securityagent.types.threat_model_list._deserialize_json(
                 data["threatModels"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> BatchGetThreatModelsOutput:
         import capo_securityagent.types.threat_model_id_list
 
         out["not_found"] = (
-            capo_securityagent.types.threat_model_id_list.deserialize_json(
+            capo_securityagent.types.threat_model_id_list._deserialize_json(
                 data["notFound"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchGetThreatModelsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetThreatModelsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "threat_models" in value:
         import capo_securityagent.types.threat_model_list
 
         out["threat_models"] = (
-            capo_securityagent.types.threat_model_list.redact_sensitive(
+            capo_securityagent.types.threat_model_list._redact_sensitive(
                 value["threat_models"]
             )
         )

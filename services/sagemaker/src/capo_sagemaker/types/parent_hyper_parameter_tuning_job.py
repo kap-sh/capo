@@ -16,14 +16,14 @@ class ParentHyperParameterTuningJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParentHyperParameterTuningJob) -> dict:
+def _serialize_aws_json_1_1(value: ParentHyperParameterTuningJob) -> dict:
     out: dict = {}
     if "hyper_parameter_tuning_job_name" in value:
         out["HyperParameterTuningJobName"] = value["hyper_parameter_tuning_job_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParentHyperParameterTuningJob:
+def _deserialize_aws_json_1_1(data: dict) -> ParentHyperParameterTuningJob:
     out: ParentHyperParameterTuningJob = {}  # type: ignore[typeddict-item]
     if data.get("HyperParameterTuningJobName") is not None:
         out["hyper_parameter_tuning_job_name"] = data["HyperParameterTuningJobName"]

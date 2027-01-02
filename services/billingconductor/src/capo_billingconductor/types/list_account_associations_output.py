@@ -19,13 +19,13 @@ class ListAccountAssociationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccountAssociationsOutput:
+def _deserialize_json(data: dict) -> ListAccountAssociationsOutput:
     out: ListAccountAssociationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("LinkedAccounts") is not None:
         import capo_billingconductor.types.account_associations_list
 
         out["linked_accounts"] = (
-            capo_billingconductor.types.account_associations_list.deserialize_json(
+            capo_billingconductor.types.account_associations_list._deserialize_json(
                 data["LinkedAccounts"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAccountAssociationsOutput:
     return out
 
 
-def redact_sensitive(value: ListAccountAssociationsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListAccountAssociationsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "linked_accounts" in value:
         import capo_billingconductor.types.account_associations_list
 
         out["linked_accounts"] = (
-            capo_billingconductor.types.account_associations_list.redact_sensitive(
+            capo_billingconductor.types.account_associations_list._redact_sensitive(
                 value["linked_accounts"]
             )
         )

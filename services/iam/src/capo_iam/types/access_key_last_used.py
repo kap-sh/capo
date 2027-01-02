@@ -21,13 +21,13 @@ class AccessKeyLastUsed(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccessKeyLastUsed:
+def _deserialize_query(el: Element) -> AccessKeyLastUsed:
     out: AccessKeyLastUsed = {}  # type: ignore[typeddict-item]
     child_last_used_date = el.find("LastUsedDate")
     if child_last_used_date is not None:
         import capo_iam.types.date_type
 
-        out["last_used_date"] = capo_iam.types.date_type.deserialize_query(
+        out["last_used_date"] = capo_iam.types.date_type._deserialize_query(
             child_last_used_date
         )
     child_service_name = el.find("ServiceName")

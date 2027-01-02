@@ -21,7 +21,7 @@ class GetDeviceRegistrationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeviceRegistrationResult:
+def _deserialize_json(data: dict) -> GetDeviceRegistrationResult:
     out: GetDeviceRegistrationResult = {}  # type: ignore[typeddict-item]
     if data.get("DeviceRegistration") is not None:
         out["device_registration"] = data["DeviceRegistration"]

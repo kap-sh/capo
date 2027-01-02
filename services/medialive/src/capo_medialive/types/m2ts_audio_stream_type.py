@@ -10,9 +10,9 @@ M2tsAudioStreamType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M2tsAudioStreamType) -> str:
+def _serialize_json(value: M2tsAudioStreamType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M2tsAudioStreamType:
+def _deserialize_json(data: str) -> M2tsAudioStreamType:
     return cast(M2tsAudioStreamType, data)

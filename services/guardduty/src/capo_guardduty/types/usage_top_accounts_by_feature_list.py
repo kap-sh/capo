@@ -11,12 +11,14 @@ UsageTopAccountsByFeatureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UsageTopAccountsByFeatureList:
+def _deserialize_json(data: list) -> UsageTopAccountsByFeatureList:
     import capo_guardduty.types.usage_top_account_result
 
     out: UsageTopAccountsByFeatureList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.usage_top_account_result.deserialize_json(item))
+        out.append(
+            capo_guardduty.types.usage_top_account_result._deserialize_json(item)
+        )
     return out

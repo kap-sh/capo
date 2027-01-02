@@ -11,10 +11,10 @@ WafLogConfigRequestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafLogConfigRequestList) -> list:
+def _serialize_json(value: WafLogConfigRequestList) -> list:
     import capo_amplifygen3.types.waf_log_config_request
 
     out: list = []
     for item in value:
-        out.append(capo_amplifygen3.types.waf_log_config_request.serialize_json(item))
+        out.append(capo_amplifygen3.types.waf_log_config_request._serialize_json(item))
     return out

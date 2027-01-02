@@ -32,14 +32,14 @@ class WorkloadIdentityOutboundSigners(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WorkloadIdentityOutboundSigners:
+def _deserialize_query(el: Element) -> WorkloadIdentityOutboundSigners:
     out: WorkloadIdentityOutboundSigners = {}  # type: ignore[typeddict-item]
     child_x509 = el.find("X509")
     if child_x509 is not None:
         import capo_iam.types.workload_identity_x509_outbound_signer_list_type
 
         out["x509"] = (
-            capo_iam.types.workload_identity_x509_outbound_signer_list_type.deserialize_query(
+            capo_iam.types.workload_identity_x509_outbound_signer_list_type._deserialize_query(
                 child_x509
             )
         )
@@ -48,7 +48,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityOutboundSigners:
         import capo_iam.types.workload_identity_jwt_outbound_signer_list_type
 
         out["jwt"] = (
-            capo_iam.types.workload_identity_jwt_outbound_signer_list_type.deserialize_query(
+            capo_iam.types.workload_identity_jwt_outbound_signer_list_type._deserialize_query(
                 child_jwt
             )
         )

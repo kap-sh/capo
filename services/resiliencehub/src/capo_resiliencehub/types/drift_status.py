@@ -10,5 +10,5 @@ DriftStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DriftStatus:
+def _deserialize_json(data: str) -> DriftStatus:
     return cast(DriftStatus, data)

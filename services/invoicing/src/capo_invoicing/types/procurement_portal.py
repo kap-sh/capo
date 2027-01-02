@@ -27,7 +27,7 @@ class ProcurementPortal(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProcurementPortal:
+def _deserialize_aws_json_1_0(data: dict) -> ProcurementPortal:
     out: ProcurementPortal = {}  # type: ignore[typeddict-item]
     if data.get("PortalIdentifier") is not None:
         out["portal_identifier"] = data["PortalIdentifier"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortal:
         import capo_invoicing.types.procurement_portal_name
 
         out["portal_name"] = (
-            capo_invoicing.types.procurement_portal_name.deserialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_name._deserialize_aws_json_1_0(
                 data["PortalName"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortal:
         import capo_invoicing.types.feature_configurations
 
         out["default_feature_configurations"] = (
-            capo_invoicing.types.feature_configurations.deserialize_aws_json_1_0(
+            capo_invoicing.types.feature_configurations._deserialize_aws_json_1_0(
                 data["DefaultFeatureConfigurations"]
             )
         )

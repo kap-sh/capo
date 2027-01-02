@@ -20,18 +20,18 @@ class OpsFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsFilter) -> dict:
+def _serialize_aws_json_1_1(value: OpsFilter) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_ssm.types.ops_filter_value_list
 
-    out["Values"] = capo_ssm.types.ops_filter_value_list.serialize_aws_json_1_1(
+    out["Values"] = capo_ssm.types.ops_filter_value_list._serialize_aws_json_1_1(
         value["values"]
     )
     if "type" in value:
         import capo_ssm.types.ops_filter_operator_type
 
-        out["Type"] = capo_ssm.types.ops_filter_operator_type.serialize_aws_json_1_1(
+        out["Type"] = capo_ssm.types.ops_filter_operator_type._serialize_aws_json_1_1(
             value["type"]
         )
     return out

@@ -17,13 +17,13 @@ class ModifyClientPropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyClientPropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyClientPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_workspaces.types.client_properties
 
     out["ClientProperties"] = (
-        capo_workspaces.types.client_properties.serialize_aws_json_1_1(
+        capo_workspaces.types.client_properties._serialize_aws_json_1_1(
             value["client_properties"]
         )
     )
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: ModifyClientPropertiesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyClientPropertiesRequest) -> dict:
+def _serialize_cbor(value: ModifyClientPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_workspaces.types.client_properties
 
-    out["ClientProperties"] = capo_workspaces.types.client_properties.serialize_cbor(
+    out["ClientProperties"] = capo_workspaces.types.client_properties._serialize_cbor(
         value["client_properties"]
     )
     return out

@@ -11,9 +11,9 @@ Dimension: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Dimension) -> str:
+def _serialize_json(value: Dimension) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Dimension:
+def _deserialize_json(data: str) -> Dimension:
     return cast(Dimension, data)

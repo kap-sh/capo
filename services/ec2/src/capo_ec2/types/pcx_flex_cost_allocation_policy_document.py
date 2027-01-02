@@ -28,7 +28,7 @@ class PcxFlexCostAllocationPolicyDocument(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: PcxFlexCostAllocationPolicyDocument,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -37,33 +37,33 @@ def serialize_ec2_query(
     if "reporting_granularity" in value:
         import capo_ec2.types.flex_cost_allocation_reporting_granularity_list
 
-        capo_ec2.types.flex_cost_allocation_reporting_granularity_list.serialize_ec2_query(
+        capo_ec2.types.flex_cost_allocation_reporting_granularity_list._serialize_ec2_query(
             value["reporting_granularity"], pairs, f"{key_prefix}ReportingGranularity"
         )
     if "dimensions" in value:
         import capo_ec2.types.flex_cost_allocation_cost_dimension_list
 
-        capo_ec2.types.flex_cost_allocation_cost_dimension_list.serialize_ec2_query(
+        capo_ec2.types.flex_cost_allocation_cost_dimension_list._serialize_ec2_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
     if "cidr_range_specifications" in value:
         import capo_ec2.types.flex_cost_allocation_cidr_range_specifications
 
-        capo_ec2.types.flex_cost_allocation_cidr_range_specifications.serialize_ec2_query(
+        capo_ec2.types.flex_cost_allocation_cidr_range_specifications._serialize_ec2_query(
             value["cidr_range_specifications"],
             pairs,
             f"{key_prefix}CidrRangeSpecifications",
         )
 
 
-def deserialize_ec2_query(el: Element) -> PcxFlexCostAllocationPolicyDocument:
+def _deserialize_ec2_query(el: Element) -> PcxFlexCostAllocationPolicyDocument:
     out: PcxFlexCostAllocationPolicyDocument = {}  # type: ignore[typeddict-item]
     child_reporting_granularity = el.find("ReportingGranularity")
     if child_reporting_granularity is not None:
         import capo_ec2.types.flex_cost_allocation_reporting_granularity_list
 
         out["reporting_granularity"] = (
-            capo_ec2.types.flex_cost_allocation_reporting_granularity_list.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_reporting_granularity_list._deserialize_ec2_query(
                 child_reporting_granularity
             )
         )
@@ -72,7 +72,7 @@ def deserialize_ec2_query(el: Element) -> PcxFlexCostAllocationPolicyDocument:
         import capo_ec2.types.flex_cost_allocation_cost_dimension_list
 
         out["dimensions"] = (
-            capo_ec2.types.flex_cost_allocation_cost_dimension_list.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_cost_dimension_list._deserialize_ec2_query(
                 child_dimensions
             )
         )
@@ -81,7 +81,7 @@ def deserialize_ec2_query(el: Element) -> PcxFlexCostAllocationPolicyDocument:
         import capo_ec2.types.flex_cost_allocation_cidr_range_specifications
 
         out["cidr_range_specifications"] = (
-            capo_ec2.types.flex_cost_allocation_cidr_range_specifications.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_cidr_range_specifications._deserialize_ec2_query(
                 child_cidr_range_specifications
             )
         )

@@ -22,13 +22,13 @@ class UpdateVirtualClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVirtualClusterRequest) -> dict:
+def _serialize_json(value: UpdateVirtualClusterRequest) -> dict:
     out: dict = {}
     if "scheduler_configuration" in value:
         import capo_emr_containers.types.scheduler_configuration
 
         out["schedulerConfiguration"] = (
-            capo_emr_containers.types.scheduler_configuration.serialize_json(
+            capo_emr_containers.types.scheduler_configuration._serialize_json(
                 value["scheduler_configuration"]
             )
         )

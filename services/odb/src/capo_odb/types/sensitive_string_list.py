@@ -9,9 +9,9 @@ SensitiveStringList: TypeAlias = list["capo_odb.types.sensitive_string.Sensitive
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SensitiveStringList:
+def _deserialize_aws_json_1_0(data: list) -> SensitiveStringList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: SensitiveStringList) -> list[Any]:
+def _redact_sensitive(value: SensitiveStringList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

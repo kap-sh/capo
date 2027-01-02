@@ -26,7 +26,7 @@ class WcdmaNmrObj(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WcdmaNmrObj) -> dict:
+def _serialize_json(value: WcdmaNmrObj) -> dict:
     out: dict = {}
     out["Uarfcndl"] = value["uarfcndl"]
     out["Psc"] = value["psc"]

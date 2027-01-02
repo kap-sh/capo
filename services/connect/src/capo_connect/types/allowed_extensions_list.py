@@ -11,21 +11,21 @@ AllowedExtensionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedExtensionsList) -> list:
+def _serialize_json(value: AllowedExtensionsList) -> list:
     import capo_connect.types.allowed_extension
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.allowed_extension.serialize_json(item))
+        out.append(capo_connect.types.allowed_extension._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AllowedExtensionsList:
+def _deserialize_json(data: list) -> AllowedExtensionsList:
     import capo_connect.types.allowed_extension
 
     out: AllowedExtensionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.allowed_extension.deserialize_json(item))
+        out.append(capo_connect.types.allowed_extension._deserialize_json(item))
     return out

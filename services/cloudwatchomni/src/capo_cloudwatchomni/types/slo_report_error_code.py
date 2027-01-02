@@ -7,5 +7,5 @@ SloReportErrorCode: TypeAlias = Literal["NOT_FOUND",]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> SloReportErrorCode:
+def _deserialize_cbor(data: str) -> SloReportErrorCode:
     return cast(SloReportErrorCode, data)

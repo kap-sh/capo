@@ -11,10 +11,10 @@ LayerStateFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayerStateFilters) -> list:
+def _serialize_json(value: LayerStateFilters) -> list:
     import capo_lambda.types.layer_state_filter
 
     out: list = []
     for item in value:
-        out.append(capo_lambda.types.layer_state_filter.serialize_json(item))
+        out.append(capo_lambda.types.layer_state_filter._serialize_json(item))
     return out

@@ -22,12 +22,12 @@ class CompleteAttachmentUploadRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteAttachmentUploadRequest) -> dict:
+def _serialize_json(value: CompleteAttachmentUploadRequest) -> dict:
     out: dict = {}
     import capo_connectparticipant.types.attachment_id_list
 
     out["AttachmentIds"] = (
-        capo_connectparticipant.types.attachment_id_list.serialize_json(
+        capo_connectparticipant.types.attachment_id_list._serialize_json(
             value["attachment_ids"]
         )
     )

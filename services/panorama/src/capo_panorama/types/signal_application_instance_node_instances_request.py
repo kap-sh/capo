@@ -19,11 +19,11 @@ class SignalApplicationInstanceNodeInstancesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignalApplicationInstanceNodeInstancesRequest) -> dict:
+def _serialize_json(value: SignalApplicationInstanceNodeInstancesRequest) -> dict:
     out: dict = {}
     import capo_panorama.types.node_signal_list
 
-    out["NodeSignals"] = capo_panorama.types.node_signal_list.serialize_json(
+    out["NodeSignals"] = capo_panorama.types.node_signal_list._serialize_json(
         value["node_signals"]
     )
     return out

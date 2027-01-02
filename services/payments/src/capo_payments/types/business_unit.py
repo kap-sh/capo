@@ -17,7 +17,7 @@ class BusinessUnit(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BusinessUnit:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessUnit:
     out: BusinessUnit = {}  # type: ignore[typeddict-item]
     if data.get("merchantOfRecord") is not None:
         out["merchant_of_record"] = data["merchantOfRecord"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessUnit:
         import capo_payments.types.line_of_business
 
         out["line_of_business"] = (
-            capo_payments.types.line_of_business.deserialize_aws_json_1_0(
+            capo_payments.types.line_of_business._deserialize_aws_json_1_0(
                 data["lineOfBusiness"]
             )
         )

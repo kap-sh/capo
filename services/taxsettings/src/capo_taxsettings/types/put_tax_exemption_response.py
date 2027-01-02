@@ -14,7 +14,7 @@ class PutTaxExemptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutTaxExemptionResponse:
+def _deserialize_json(data: dict) -> PutTaxExemptionResponse:
     out: PutTaxExemptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:
         out["case_id"] = data["caseId"]

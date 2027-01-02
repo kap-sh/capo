@@ -37,7 +37,7 @@ class InstanceTypeConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceTypeConfig) -> dict:
+def _serialize_aws_json_1_1(value: InstanceTypeConfig) -> dict:
     out: dict = {}
     if "instance_type" in value:
         out["InstanceType"] = value["instance_type"]
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: InstanceTypeConfig) -> dict:
         import capo_emr.types.ebs_configuration
 
         out["EbsConfiguration"] = (
-            capo_emr.types.ebs_configuration.serialize_aws_json_1_1(
+            capo_emr.types.ebs_configuration._serialize_aws_json_1_1(
                 value["ebs_configuration"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: InstanceTypeConfig) -> dict:
         import capo_emr.types.configuration_list
 
         out["Configurations"] = (
-            capo_emr.types.configuration_list.serialize_aws_json_1_1(
+            capo_emr.types.configuration_list._serialize_aws_json_1_1(
                 value["configurations"]
             )
         )

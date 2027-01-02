@@ -11,7 +11,7 @@ ResourcesTrendsMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourcesTrendsMetrics:
+def _deserialize_json(data: list) -> ResourcesTrendsMetrics:
     import capo_securityhub.types.resources_trends_metrics_result
 
     out: ResourcesTrendsMetrics = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ResourcesTrendsMetrics:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.resources_trends_metrics_result.deserialize_json(
+            capo_securityhub.types.resources_trends_metrics_result._deserialize_json(
                 item
             )
         )

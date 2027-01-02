@@ -114,7 +114,7 @@ class InstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateInstance")
         )
         input_: capo_supplychain.types.create_instance_request.CreateInstanceRequest = {}
@@ -184,7 +184,7 @@ class InstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetInstance")
         )
         input_: capo_supplychain.types.get_instance_request.GetInstanceRequest = {
@@ -248,7 +248,7 @@ class InstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateInstance")
         )
         input_: capo_supplychain.types.update_instance_request.UpdateInstanceRequest = {
@@ -308,7 +308,7 @@ class InstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteInstance")
         )
         input_: capo_supplychain.types.delete_instance_request.DeleteInstanceRequest = {
@@ -387,7 +387,7 @@ class InstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListInstances")
         )
         input_: capo_supplychain.types.list_instances_request.ListInstancesRequest = {}
@@ -476,7 +476,7 @@ class AsyncInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateInstance")
         )
         input_: capo_supplychain.types.create_instance_request.CreateInstanceRequest = {}
@@ -547,7 +547,7 @@ class AsyncInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetInstance")
         )
         input_: capo_supplychain.types.get_instance_request.GetInstanceRequest = {
@@ -612,7 +612,7 @@ class AsyncInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateInstance")
         )
         input_: capo_supplychain.types.update_instance_request.UpdateInstanceRequest = {
@@ -673,7 +673,7 @@ class AsyncInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteInstance")
         )
         input_: capo_supplychain.types.delete_instance_request.DeleteInstanceRequest = {
@@ -753,7 +753,7 @@ class AsyncInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListInstances")
         )
         input_: capo_supplychain.types.list_instances_request.ListInstancesRequest = {}

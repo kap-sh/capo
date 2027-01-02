@@ -11,18 +11,18 @@ SharedColumnSemanticMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharedColumnSemanticMetadataList) -> list:
+def _serialize_json(value: SharedColumnSemanticMetadataList) -> list:
     import capo_quicksight.types.shared_column_semantic_metadata
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.shared_column_semantic_metadata.serialize_json(item)
+            capo_quicksight.types.shared_column_semantic_metadata._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> SharedColumnSemanticMetadataList:
+def _deserialize_json(data: list) -> SharedColumnSemanticMetadataList:
     import capo_quicksight.types.shared_column_semantic_metadata
 
     out: SharedColumnSemanticMetadataList = []
@@ -30,15 +30,17 @@ def deserialize_json(data: list) -> SharedColumnSemanticMetadataList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.shared_column_semantic_metadata.deserialize_json(item)
+            capo_quicksight.types.shared_column_semantic_metadata._deserialize_json(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: SharedColumnSemanticMetadataList) -> list[Any]:
+def _redact_sensitive(value: SharedColumnSemanticMetadataList) -> list[Any]:
     import capo_quicksight.types.shared_column_semantic_metadata
 
     return [
-        capo_quicksight.types.shared_column_semantic_metadata.redact_sensitive(item)
+        capo_quicksight.types.shared_column_semantic_metadata._redact_sensitive(item)
         for item in value
     ]

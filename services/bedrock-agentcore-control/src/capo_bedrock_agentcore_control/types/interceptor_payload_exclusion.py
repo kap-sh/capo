@@ -6,9 +6,9 @@ InterceptorPayloadExclusion: TypeAlias = Literal["RESPONSE_BODY",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterceptorPayloadExclusion) -> str:
+def _serialize_json(value: InterceptorPayloadExclusion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InterceptorPayloadExclusion:
+def _deserialize_json(data: str) -> InterceptorPayloadExclusion:
     return cast(InterceptorPayloadExclusion, data)

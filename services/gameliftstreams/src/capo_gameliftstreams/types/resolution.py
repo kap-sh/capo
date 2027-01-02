@@ -17,14 +17,14 @@ class Resolution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resolution) -> dict:
+def _serialize_json(value: Resolution) -> dict:
     out: dict = {}
     out["Width"] = value["width"]
     out["Height"] = value["height"]
     return out
 
 
-def deserialize_json(data: dict) -> Resolution:
+def _deserialize_json(data: dict) -> Resolution:
     out: Resolution = {}  # type: ignore[typeddict-item]
     if data.get("Width") is not None:
         out["width"] = data["Width"]

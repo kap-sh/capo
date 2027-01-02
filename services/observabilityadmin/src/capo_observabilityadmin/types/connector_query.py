@@ -19,7 +19,7 @@ ConnectorQuery: TypeAlias = ConnectorQueryAzureMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorQuery) -> dict:
+def _serialize_json(value: ConnectorQuery) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ConnectorQuery: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ConnectorQuery) -> dict:
         import capo_observabilityadmin.types.azure_connector_query
 
         return {
-            "Azure": capo_observabilityadmin.types.azure_connector_query.serialize_json(
+            "Azure": capo_observabilityadmin.types.azure_connector_query._serialize_json(
                 value["Azure"]
             )
         }

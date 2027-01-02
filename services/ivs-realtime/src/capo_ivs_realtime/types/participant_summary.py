@@ -57,7 +57,7 @@ class ParticipantSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParticipantSummary:
+def _deserialize_json(data: dict) -> ParticipantSummary:
     out: ParticipantSummary = {}  # type: ignore[typeddict-item]
     if data.get("participantId") is not None:
         out["participant_id"] = data["participantId"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ParticipantSummary:
     if data.get("firstJoinTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["first_join_time"] = capo_ivs_realtime.types.time.deserialize_json(
+        out["first_join_time"] = capo_ivs_realtime.types.time._deserialize_json(
             data["firstJoinTime"]
         )
     if data.get("published") is not None:

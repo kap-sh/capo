@@ -19,13 +19,13 @@ class AddDraftAppVersionResourceMappingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddDraftAppVersionResourceMappingsRequest) -> dict:
+def _serialize_json(value: AddDraftAppVersionResourceMappingsRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     import capo_resiliencehub.types.resource_mapping_list
 
     out["resourceMappings"] = (
-        capo_resiliencehub.types.resource_mapping_list.serialize_json(
+        capo_resiliencehub.types.resource_mapping_list._serialize_json(
             value["resource_mappings"]
         )
     )

@@ -17,7 +17,7 @@ class WidgetDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WidgetDestination) -> dict:
+def _serialize_json(value: WidgetDestination) -> dict:
     out: dict = {}
     out["WidgetId"] = value["widget_id"]
     out["ProfileId"] = value["profile_id"]

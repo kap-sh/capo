@@ -14,12 +14,12 @@ class DescribeOfferingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeOfferingResponse:
+def _deserialize_json(data: dict) -> DescribeOfferingResponse:
     out: DescribeOfferingResponse = {}  # type: ignore[typeddict-item]
     if data.get("offering") is not None:
         import capo_mediaconnect.types.offering
 
-        out["offering"] = capo_mediaconnect.types.offering.deserialize_json(
+        out["offering"] = capo_mediaconnect.types.offering._deserialize_json(
             data["offering"]
         )
     return out

@@ -26,7 +26,7 @@ class UpdateManagedInstancesProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateManagedInstancesProviderConfiguration) -> dict:
+def _serialize_json(value: UpdateManagedInstancesProviderConfiguration) -> dict:
     out: dict = {}
     if "propagate_tags" in value:
         out["propagateTags"] = value["propagate_tags"]
@@ -36,7 +36,7 @@ def serialize_json(value: UpdateManagedInstancesProviderConfiguration) -> dict:
         import capo_batch.types.instance_launch_template_update
 
         out["instanceLaunchTemplate"] = (
-            capo_batch.types.instance_launch_template_update.serialize_json(
+            capo_batch.types.instance_launch_template_update._serialize_json(
                 value["instance_launch_template"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateManagedInstancesProviderConfiguration) -> dict:
         import capo_batch.types.infrastructure_optimization
 
         out["infrastructureOptimization"] = (
-            capo_batch.types.infrastructure_optimization.serialize_json(
+            capo_batch.types.infrastructure_optimization._serialize_json(
                 value["infrastructure_optimization"]
             )
         )

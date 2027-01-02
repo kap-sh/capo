@@ -22,7 +22,7 @@ class DeleteApplicationOutputRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteApplicationOutputRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteApplicationOutputRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     out["CurrentApplicationVersionId"] = value["current_application_version_id"]

@@ -8,6 +8,6 @@ class GetPricingPlanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPricingPlanRequest) -> dict:
+def _serialize_json(value: GetPricingPlanRequest) -> dict:
     out: dict = {}
     return out

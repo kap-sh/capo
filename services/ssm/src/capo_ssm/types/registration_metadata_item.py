@@ -17,7 +17,7 @@ class RegistrationMetadataItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegistrationMetadataItem) -> dict:
+def _serialize_aws_json_1_1(value: RegistrationMetadataItem) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     out["Value"] = value["value"]

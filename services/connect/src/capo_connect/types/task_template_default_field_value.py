@@ -21,12 +21,12 @@ class TaskTemplateDefaultFieldValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateDefaultFieldValue) -> dict:
+def _serialize_json(value: TaskTemplateDefaultFieldValue) -> dict:
     out: dict = {}
     if "id" in value:
         import capo_connect.types.task_template_field_identifier
 
-        out["Id"] = capo_connect.types.task_template_field_identifier.serialize_json(
+        out["Id"] = capo_connect.types.task_template_field_identifier._serialize_json(
             value["id"]
         )
     if "default_value" in value:
@@ -34,12 +34,12 @@ def serialize_json(value: TaskTemplateDefaultFieldValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TaskTemplateDefaultFieldValue:
+def _deserialize_json(data: dict) -> TaskTemplateDefaultFieldValue:
     out: TaskTemplateDefaultFieldValue = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         import capo_connect.types.task_template_field_identifier
 
-        out["id"] = capo_connect.types.task_template_field_identifier.deserialize_json(
+        out["id"] = capo_connect.types.task_template_field_identifier._deserialize_json(
             data["Id"]
         )
     if data.get("DefaultValue") is not None:

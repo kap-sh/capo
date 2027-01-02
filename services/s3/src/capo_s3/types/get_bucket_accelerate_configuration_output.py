@@ -18,13 +18,13 @@ class GetBucketAccelerateConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketAccelerateConfigurationOutput:
+def _deserialize_xml(el: Element) -> GetBucketAccelerateConfigurationOutput:
     out: GetBucketAccelerateConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_s3.types.bucket_accelerate_status
 
-        out["status"] = capo_s3.types.bucket_accelerate_status.deserialize_xml(
+        out["status"] = capo_s3.types.bucket_accelerate_status._deserialize_xml(
             child_status
         )
     return out

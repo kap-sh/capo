@@ -29,7 +29,7 @@ class Rectangle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rectangle) -> dict:
+def _serialize_json(value: Rectangle) -> dict:
     out: dict = {}
     if "height" in value:
         out["height"] = value["height"]
@@ -42,7 +42,7 @@ def serialize_json(value: Rectangle) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Rectangle:
+def _deserialize_json(data: dict) -> Rectangle:
     out: Rectangle = {}  # type: ignore[typeddict-item]
     if data.get("height") is not None:
         out["height"] = data["height"]

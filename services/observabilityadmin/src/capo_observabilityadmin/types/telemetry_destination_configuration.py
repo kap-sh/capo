@@ -56,13 +56,13 @@ class TelemetryDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryDestinationConfiguration) -> dict:
+def _serialize_json(value: TelemetryDestinationConfiguration) -> dict:
     out: dict = {}
     if "destination_type" in value:
         import capo_observabilityadmin.types.destination_type
 
         out["DestinationType"] = (
-            capo_observabilityadmin.types.destination_type.serialize_json(
+            capo_observabilityadmin.types.destination_type._serialize_json(
                 value["destination_type"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: TelemetryDestinationConfiguration) -> dict:
         import capo_observabilityadmin.types.vpc_flow_log_parameters
 
         out["VPCFlowLogParameters"] = (
-            capo_observabilityadmin.types.vpc_flow_log_parameters.serialize_json(
+            capo_observabilityadmin.types.vpc_flow_log_parameters._serialize_json(
                 value["vpc_flow_log_parameters"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: TelemetryDestinationConfiguration) -> dict:
         import capo_observabilityadmin.types.cloudtrail_parameters
 
         out["CloudtrailParameters"] = (
-            capo_observabilityadmin.types.cloudtrail_parameters.serialize_json(
+            capo_observabilityadmin.types.cloudtrail_parameters._serialize_json(
                 value["cloudtrail_parameters"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: TelemetryDestinationConfiguration) -> dict:
         import capo_observabilityadmin.types.elb_load_balancer_logging_parameters
 
         out["ELBLoadBalancerLoggingParameters"] = (
-            capo_observabilityadmin.types.elb_load_balancer_logging_parameters.serialize_json(
+            capo_observabilityadmin.types.elb_load_balancer_logging_parameters._serialize_json(
                 value["elb_load_balancer_logging_parameters"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: TelemetryDestinationConfiguration) -> dict:
         import capo_observabilityadmin.types.waf_logging_parameters
 
         out["WAFLoggingParameters"] = (
-            capo_observabilityadmin.types.waf_logging_parameters.serialize_json(
+            capo_observabilityadmin.types.waf_logging_parameters._serialize_json(
                 value["waf_logging_parameters"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: TelemetryDestinationConfiguration) -> dict:
         import capo_observabilityadmin.types.log_delivery_parameters
 
         out["LogDeliveryParameters"] = (
-            capo_observabilityadmin.types.log_delivery_parameters.serialize_json(
+            capo_observabilityadmin.types.log_delivery_parameters._serialize_json(
                 value["log_delivery_parameters"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: TelemetryDestinationConfiguration) -> dict:
         import capo_observabilityadmin.types.msk_monitoring_parameters
 
         out["MskMonitoringParameters"] = (
-            capo_observabilityadmin.types.msk_monitoring_parameters.serialize_json(
+            capo_observabilityadmin.types.msk_monitoring_parameters._serialize_json(
                 value["msk_monitoring_parameters"]
             )
         )
@@ -123,13 +123,13 @@ def serialize_json(value: TelemetryDestinationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TelemetryDestinationConfiguration:
+def _deserialize_json(data: dict) -> TelemetryDestinationConfiguration:
     out: TelemetryDestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DestinationType") is not None:
         import capo_observabilityadmin.types.destination_type
 
         out["destination_type"] = (
-            capo_observabilityadmin.types.destination_type.deserialize_json(
+            capo_observabilityadmin.types.destination_type._deserialize_json(
                 data["DestinationType"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> TelemetryDestinationConfiguration:
         import capo_observabilityadmin.types.vpc_flow_log_parameters
 
         out["vpc_flow_log_parameters"] = (
-            capo_observabilityadmin.types.vpc_flow_log_parameters.deserialize_json(
+            capo_observabilityadmin.types.vpc_flow_log_parameters._deserialize_json(
                 data["VPCFlowLogParameters"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> TelemetryDestinationConfiguration:
         import capo_observabilityadmin.types.cloudtrail_parameters
 
         out["cloudtrail_parameters"] = (
-            capo_observabilityadmin.types.cloudtrail_parameters.deserialize_json(
+            capo_observabilityadmin.types.cloudtrail_parameters._deserialize_json(
                 data["CloudtrailParameters"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> TelemetryDestinationConfiguration:
         import capo_observabilityadmin.types.elb_load_balancer_logging_parameters
 
         out["elb_load_balancer_logging_parameters"] = (
-            capo_observabilityadmin.types.elb_load_balancer_logging_parameters.deserialize_json(
+            capo_observabilityadmin.types.elb_load_balancer_logging_parameters._deserialize_json(
                 data["ELBLoadBalancerLoggingParameters"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> TelemetryDestinationConfiguration:
         import capo_observabilityadmin.types.waf_logging_parameters
 
         out["waf_logging_parameters"] = (
-            capo_observabilityadmin.types.waf_logging_parameters.deserialize_json(
+            capo_observabilityadmin.types.waf_logging_parameters._deserialize_json(
                 data["WAFLoggingParameters"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_json(data: dict) -> TelemetryDestinationConfiguration:
         import capo_observabilityadmin.types.log_delivery_parameters
 
         out["log_delivery_parameters"] = (
-            capo_observabilityadmin.types.log_delivery_parameters.deserialize_json(
+            capo_observabilityadmin.types.log_delivery_parameters._deserialize_json(
                 data["LogDeliveryParameters"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> TelemetryDestinationConfiguration:
         import capo_observabilityadmin.types.msk_monitoring_parameters
 
         out["msk_monitoring_parameters"] = (
-            capo_observabilityadmin.types.msk_monitoring_parameters.deserialize_json(
+            capo_observabilityadmin.types.msk_monitoring_parameters._deserialize_json(
                 data["MskMonitoringParameters"]
             )
         )

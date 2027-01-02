@@ -23,7 +23,7 @@ UpdateWebAppIdentityProviderDetails: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWebAppIdentityProviderDetails) -> dict:
+def _serialize_aws_json_1_1(value: UpdateWebAppIdentityProviderDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UpdateWebAppIdentityProviderDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: UpdateWebAppIdentityProviderDetails) -> dict:
         import capo_transfer.types.update_web_app_identity_center_config
 
         return {
-            "IdentityCenterConfig": capo_transfer.types.update_web_app_identity_center_config.serialize_aws_json_1_1(
+            "IdentityCenterConfig": capo_transfer.types.update_web_app_identity_center_config._serialize_aws_json_1_1(
                 value["IdentityCenterConfig"]
             )
         }

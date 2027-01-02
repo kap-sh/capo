@@ -27,7 +27,7 @@ class ScheduledInstanceRecurrenceRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ScheduledInstanceRecurrenceRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -38,7 +38,7 @@ def serialize_ec2_query(
     if "occurrence_days" in value:
         import capo_ec2.types.occurrence_day_request_set
 
-        capo_ec2.types.occurrence_day_request_set.serialize_ec2_query(
+        capo_ec2.types.occurrence_day_request_set._serialize_ec2_query(
             value["occurrence_days"], pairs, f"{key_prefix}OccurrenceDay"
         )
     if "occurrence_relative_to_end" in value:

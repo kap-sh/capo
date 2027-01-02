@@ -24,7 +24,7 @@ class SourceDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SourceDocument:
+def _deserialize_aws_json_1_1(data: dict) -> SourceDocument:
     out: SourceDocument = {}  # type: ignore[typeddict-item]
     if data.get("DocumentId") is not None:
         out["document_id"] = data["DocumentId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceDocument:
         import capo_kendra.types.document_attribute_key_list
 
         out["suggestion_attributes"] = (
-            capo_kendra.types.document_attribute_key_list.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_key_list._deserialize_aws_json_1_1(
                 data["SuggestionAttributes"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceDocument:
         import capo_kendra.types.document_attribute_list
 
         out["additional_attributes"] = (
-            capo_kendra.types.document_attribute_list.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_list._deserialize_aws_json_1_1(
                 data["AdditionalAttributes"]
             )
         )

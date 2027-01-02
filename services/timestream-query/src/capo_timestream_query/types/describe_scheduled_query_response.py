@@ -16,13 +16,13 @@ class DescribeScheduledQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeScheduledQueryResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeScheduledQueryResponse:
     out: DescribeScheduledQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledQuery") is not None:
         import capo_timestream_query.types.scheduled_query_description
 
         out["scheduled_query"] = (
-            capo_timestream_query.types.scheduled_query_description.deserialize_aws_json_1_0(
+            capo_timestream_query.types.scheduled_query_description._deserialize_aws_json_1_0(
                 data["ScheduledQuery"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeScheduledQueryResponse:
     return out
 
 
-def redact_sensitive(value: DescribeScheduledQueryResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeScheduledQueryResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "scheduled_query" in value:
         import capo_timestream_query.types.scheduled_query_description
 
         out["scheduled_query"] = (
-            capo_timestream_query.types.scheduled_query_description.redact_sensitive(
+            capo_timestream_query.types.scheduled_query_description._redact_sensitive(
                 value["scheduled_query"]
             )
         )

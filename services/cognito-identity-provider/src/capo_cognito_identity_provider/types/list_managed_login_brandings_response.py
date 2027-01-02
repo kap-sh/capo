@@ -19,13 +19,13 @@ class ListManagedLoginBrandingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListManagedLoginBrandingsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListManagedLoginBrandingsResponse:
     out: ListManagedLoginBrandingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedLoginBrandings") is not None:
         import capo_cognito_identity_provider.types.managed_login_brandings_description_list_type
 
         out["managed_login_brandings"] = (
-            capo_cognito_identity_provider.types.managed_login_brandings_description_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.managed_login_brandings_description_list_type._deserialize_aws_json_1_1(
                 data["ManagedLoginBrandings"]
             )
         )

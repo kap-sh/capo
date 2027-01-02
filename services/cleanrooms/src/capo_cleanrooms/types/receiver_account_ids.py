@@ -9,5 +9,5 @@ ReceiverAccountIds: TypeAlias = list["capo_cleanrooms.types.account_id.AccountId
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReceiverAccountIds:
+def _deserialize_json(data: list) -> ReceiverAccountIds:
     return [item for item in data if item is not None]

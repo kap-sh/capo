@@ -18,7 +18,7 @@ class GpuDeviceMemoryInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GpuDeviceMemoryInfo:
+def _deserialize_ec2_query(el: Element) -> GpuDeviceMemoryInfo:
     out: GpuDeviceMemoryInfo = {}  # type: ignore[typeddict-item]
     child_size_in_mi_b = el.find("sizeInMiB")
     if child_size_in_mi_b is not None:

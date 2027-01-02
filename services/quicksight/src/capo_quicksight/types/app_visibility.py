@@ -10,9 +10,9 @@ AppVisibility: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppVisibility) -> str:
+def _serialize_json(value: AppVisibility) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AppVisibility:
+def _deserialize_json(data: str) -> AppVisibility:
     return cast(AppVisibility, data)

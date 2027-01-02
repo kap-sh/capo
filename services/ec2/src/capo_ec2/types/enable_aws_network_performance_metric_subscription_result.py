@@ -16,7 +16,7 @@ class EnableAwsNetworkPerformanceMetricSubscriptionResult(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> EnableAwsNetworkPerformanceMetricSubscriptionResult:
     out: EnableAwsNetworkPerformanceMetricSubscriptionResult = {}  # type: ignore[typeddict-item]

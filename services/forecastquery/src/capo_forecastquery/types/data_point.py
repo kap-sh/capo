@@ -17,7 +17,7 @@ class DataPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataPoint:
+def _deserialize_aws_json_1_1(data: dict) -> DataPoint:
     out: DataPoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         out["timestamp"] = data["Timestamp"]

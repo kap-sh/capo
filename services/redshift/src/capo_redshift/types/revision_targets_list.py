@@ -13,19 +13,19 @@ RevisionTargetsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RevisionTargetsList:
+def _deserialize_query(el: Element) -> RevisionTargetsList:
     import capo_redshift.types.revision_target
 
     out: RevisionTargetsList = []
     for child in el.findall("RevisionTarget"):
-        out.append(capo_redshift.types.revision_target.deserialize_query(child))
+        out.append(capo_redshift.types.revision_target._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> RevisionTargetsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> RevisionTargetsList:
     import capo_redshift.types.revision_target
 
     out: RevisionTargetsList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.revision_target.deserialize_query(child))
+        out.append(capo_redshift.types.revision_target._deserialize_query(child))
     return out

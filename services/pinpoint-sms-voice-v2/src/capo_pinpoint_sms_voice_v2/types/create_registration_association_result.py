@@ -36,7 +36,7 @@ class CreateRegistrationAssociationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateRegistrationAssociationResult:
+def _deserialize_aws_json_1_0(data: dict) -> CreateRegistrationAssociationResult:
     out: CreateRegistrationAssociationResult = {}  # type: ignore[typeddict-item]
     if data.get("RegistrationArn") is not None:
         out["registration_arn"] = data["RegistrationArn"]

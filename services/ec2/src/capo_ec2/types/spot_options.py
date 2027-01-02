@@ -41,14 +41,14 @@ class SpotOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SpotOptions:
+def _deserialize_ec2_query(el: Element) -> SpotOptions:
     out: SpotOptions = {}  # type: ignore[typeddict-item]
     child_allocation_strategy = el.find("allocationStrategy")
     if child_allocation_strategy is not None:
         import capo_ec2.types.spot_allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_ec2.types.spot_allocation_strategy.deserialize_ec2_query(
+            capo_ec2.types.spot_allocation_strategy._deserialize_ec2_query(
                 child_allocation_strategy
             )
         )
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> SpotOptions:
         import capo_ec2.types.fleet_spot_maintenance_strategies
 
         out["maintenance_strategies"] = (
-            capo_ec2.types.fleet_spot_maintenance_strategies.deserialize_ec2_query(
+            capo_ec2.types.fleet_spot_maintenance_strategies._deserialize_ec2_query(
                 child_maintenance_strategies
             )
         )
@@ -66,7 +66,7 @@ def deserialize_ec2_query(el: Element) -> SpotOptions:
         import capo_ec2.types.spot_instance_interruption_behavior
 
         out["instance_interruption_behavior"] = (
-            capo_ec2.types.spot_instance_interruption_behavior.deserialize_ec2_query(
+            capo_ec2.types.spot_instance_interruption_behavior._deserialize_ec2_query(
                 child_instance_interruption_behavior
             )
         )

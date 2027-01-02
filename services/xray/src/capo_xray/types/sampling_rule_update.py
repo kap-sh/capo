@@ -51,7 +51,7 @@ class SamplingRuleUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingRuleUpdate) -> dict:
+def _serialize_json(value: SamplingRuleUpdate) -> dict:
     out: dict = {}
     if "rule_name" in value:
         out["RuleName"] = value["rule_name"]
@@ -86,13 +86,13 @@ def serialize_json(value: SamplingRuleUpdate) -> dict:
     if "attributes" in value:
         import capo_xray.types.attribute_map
 
-        out["Attributes"] = capo_xray.types.attribute_map.serialize_json(
+        out["Attributes"] = capo_xray.types.attribute_map._serialize_json(
             value["attributes"]
         )
     if "sampling_rate_boost" in value:
         import capo_xray.types.sampling_rate_boost
 
-        out["SamplingRateBoost"] = capo_xray.types.sampling_rate_boost.serialize_json(
+        out["SamplingRateBoost"] = capo_xray.types.sampling_rate_boost._serialize_json(
             value["sampling_rate_boost"]
         )
     return out

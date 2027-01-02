@@ -19,13 +19,13 @@ class DescribeSenderIdsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeSenderIdsResult:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeSenderIdsResult:
     out: DescribeSenderIdsResult = {}  # type: ignore[typeddict-item]
     if data.get("SenderIds") is not None:
         import capo_pinpoint_sms_voice_v2.types.sender_id_information_list
 
         out["sender_ids"] = (
-            capo_pinpoint_sms_voice_v2.types.sender_id_information_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.sender_id_information_list._deserialize_aws_json_1_0(
                 data["SenderIds"]
             )
         )

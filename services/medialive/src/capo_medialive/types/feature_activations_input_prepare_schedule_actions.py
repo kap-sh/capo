@@ -10,9 +10,9 @@ FeatureActivationsInputPrepareScheduleActions: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FeatureActivationsInputPrepareScheduleActions) -> str:
+def _serialize_json(value: FeatureActivationsInputPrepareScheduleActions) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FeatureActivationsInputPrepareScheduleActions:
+def _deserialize_json(data: str) -> FeatureActivationsInputPrepareScheduleActions:
     return cast(FeatureActivationsInputPrepareScheduleActions, data)

@@ -11,5 +11,5 @@ SpaceDataAccessRoleManagedPolicy: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SpaceDataAccessRoleManagedPolicy) -> str:
+def _serialize_cbor(value: SpaceDataAccessRoleManagedPolicy) -> str:
     return value

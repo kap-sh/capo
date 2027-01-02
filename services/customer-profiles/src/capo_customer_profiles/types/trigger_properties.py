@@ -16,13 +16,13 @@ class TriggerProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerProperties) -> dict:
+def _serialize_json(value: TriggerProperties) -> dict:
     out: dict = {}
     if "scheduled" in value:
         import capo_customer_profiles.types.scheduled_trigger_properties
 
         out["Scheduled"] = (
-            capo_customer_profiles.types.scheduled_trigger_properties.serialize_json(
+            capo_customer_profiles.types.scheduled_trigger_properties._serialize_json(
                 value["scheduled"]
             )
         )

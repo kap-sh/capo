@@ -18,13 +18,13 @@ class QuickResponseContents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuickResponseContents:
+def _deserialize_json(data: dict) -> QuickResponseContents:
     out: QuickResponseContents = {}  # type: ignore[typeddict-item]
     if data.get("plainText") is not None:
         import capo_qconnect.types.quick_response_content_provider
 
         out["plain_text"] = (
-            capo_qconnect.types.quick_response_content_provider.deserialize_json(
+            capo_qconnect.types.quick_response_content_provider._deserialize_json(
                 data["plainText"]
             )
         )
@@ -32,20 +32,20 @@ def deserialize_json(data: dict) -> QuickResponseContents:
         import capo_qconnect.types.quick_response_content_provider
 
         out["markdown"] = (
-            capo_qconnect.types.quick_response_content_provider.deserialize_json(
+            capo_qconnect.types.quick_response_content_provider._deserialize_json(
                 data["markdown"]
             )
         )
     return out
 
 
-def redact_sensitive(value: QuickResponseContents) -> dict[str, Any]:
+def _redact_sensitive(value: QuickResponseContents) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "plain_text" in value:
         import capo_qconnect.types.quick_response_content_provider
 
         out["plain_text"] = (
-            capo_qconnect.types.quick_response_content_provider.redact_sensitive(
+            capo_qconnect.types.quick_response_content_provider._redact_sensitive(
                 value["plain_text"]
             )
         )
@@ -53,7 +53,7 @@ def redact_sensitive(value: QuickResponseContents) -> dict[str, Any]:
         import capo_qconnect.types.quick_response_content_provider
 
         out["markdown"] = (
-            capo_qconnect.types.quick_response_content_provider.redact_sensitive(
+            capo_qconnect.types.quick_response_content_provider._redact_sensitive(
                 value["markdown"]
             )
         )

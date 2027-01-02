@@ -301,7 +301,7 @@ class AsyncContextClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncContextClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -387,7 +387,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptCurationProposal")
         )
         input_: capo_context.types.accept_curation_proposal_request.AcceptCurationProposalRequest = {
@@ -466,16 +466,18 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.agentic_retrieve_request
 
-            return capo_context.types.agentic_retrieve_request.redact_sensitive(input_)
+            return capo_context.types.agentic_retrieve_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_context.types.agentic_retrieve_response.AgenticRetrieveResponse",
         ) -> dict[str, Any]:
             import capo_context.types.agentic_retrieve_response
 
-            return capo_context.types.agentic_retrieve_response.redact_sensitive(output)
+            return capo_context.types.agentic_retrieve_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AgenticRetrieve",
@@ -563,7 +565,7 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.agentic_retrieve_stream_request
 
-            return capo_context.types.agentic_retrieve_stream_request.redact_sensitive(
+            return capo_context.types.agentic_retrieve_stream_request._redact_sensitive(
                 input_
             )
 
@@ -572,11 +574,13 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.agentic_retrieve_stream_response
 
-            return capo_context.types.agentic_retrieve_stream_response.redact_sensitive(
-                output
+            return (
+                capo_context.types.agentic_retrieve_stream_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AgenticRetrieveStream",
@@ -649,7 +653,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateCurationPolicy")
         )
         input_: capo_context.types.associate_curation_policy_request.AssociateCurationPolicyRequest = {
@@ -707,7 +711,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelOntologyInduction")
         )
         input_: capo_context.types.cancel_ontology_induction_request.CancelOntologyInductionRequest = {
@@ -775,9 +779,9 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.cancel_task_response
 
-            return capo_context.types.cancel_task_response.redact_sensitive(output)
+            return capo_context.types.cancel_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelTask", redact_output=_redact_output),
         )
@@ -867,7 +871,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAgentContext")
         )
         input_: capo_context.types.create_agent_context_request.CreateAgentContextRequest = {
@@ -961,9 +965,11 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.create_change_set_request
 
-            return capo_context.types.create_change_set_request.redact_sensitive(input_)
+            return capo_context.types.create_change_set_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateChangeSet", redact_input=_redact_input),
         )
@@ -1052,7 +1058,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnection")
         )
         input_: capo_context.types.create_connection_request.CreateConnectionRequest = {
@@ -1142,7 +1148,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCurationPolicy")
         )
         input_: capo_context.types.create_curation_policy_request.CreateCurationPolicyRequest = {
@@ -1214,7 +1220,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCurationPolicyVersion")
         )
         input_: capo_context.types.create_curation_policy_version_request.CreateCurationPolicyVersionRequest = {
@@ -1292,16 +1298,16 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.create_ontology_request
 
-            return capo_context.types.create_ontology_request.redact_sensitive(input_)
+            return capo_context.types.create_ontology_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_context.types.create_ontology_response.CreateOntologyResponse",
         ) -> dict[str, Any]:
             import capo_context.types.create_ontology_response
 
-            return capo_context.types.create_ontology_response.redact_sensitive(output)
+            return capo_context.types.create_ontology_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateOntology",
@@ -1372,7 +1378,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgentContext")
         )
         input_: capo_context.types.delete_agent_context_request.DeleteAgentContextRequest = {
@@ -1430,7 +1436,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_context.types.delete_connection_request.DeleteConnectionRequest = {
@@ -1493,7 +1499,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCurationPolicy")
         )
         input_: capo_context.types.delete_curation_policy_request.DeleteCurationPolicyRequest = {
@@ -1554,7 +1560,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOntology")
         )
         input_: capo_context.types.delete_ontology_request.DeleteOntologyRequest = {
@@ -1615,7 +1621,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOntologyInduction")
         )
         input_: capo_context.types.delete_ontology_induction_request.DeleteOntologyInductionRequest = {
@@ -1676,7 +1682,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_context.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -1736,7 +1742,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateCurationPolicy")
         )
         input_: capo_context.types.disassociate_curation_policy_request.DisassociateCurationPolicyRequest = {
@@ -1807,16 +1813,16 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.execute_sql_request
 
-            return capo_context.types.execute_sql_request.redact_sensitive(input_)
+            return capo_context.types.execute_sql_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_context.types.execute_sql_response.ExecuteSqlResponse",
         ) -> dict[str, Any]:
             import capo_context.types.execute_sql_response
 
-            return capo_context.types.execute_sql_response.redact_sensitive(output)
+            return capo_context.types.execute_sql_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ExecuteSql", redact_input=_redact_input, redact_output=_redact_output
@@ -1877,7 +1883,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgentContext")
         )
         input_: capo_context.types.get_agent_context_request.GetAgentContextRequest = {
@@ -1935,7 +1941,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChangeSet")
         )
         input_: capo_context.types.get_change_set_request.GetChangeSetRequest = {
@@ -1992,7 +1998,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnection")
         )
         input_: capo_context.types.get_connection_request.GetConnectionRequest = {
@@ -2052,7 +2058,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCurationPolicy")
         )
         input_: capo_context.types.get_curation_policy_request.GetCurationPolicyRequest = {
@@ -2114,7 +2120,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCurationProposal")
         )
         input_: capo_context.types.get_curation_proposal_request.GetCurationProposalRequest = {
@@ -2184,9 +2190,9 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.get_ontology_response
 
-            return capo_context.types.get_ontology_response.redact_sensitive(output)
+            return capo_context.types.get_ontology_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetOntology", redact_output=_redact_output),
         )
@@ -2252,11 +2258,11 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.get_ontology_induction_response
 
-            return capo_context.types.get_ontology_induction_response.redact_sensitive(
+            return capo_context.types.get_ontology_induction_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetOntologyInduction", redact_output=_redact_output),
         )
@@ -2317,7 +2323,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_context.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -2380,9 +2386,9 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.get_task_response
 
-            return capo_context.types.get_task_response.redact_sensitive(output)
+            return capo_context.types.get_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTask", redact_output=_redact_output)
         )
         input_: capo_context.types.get_task_request.GetTaskRequest = {
@@ -2442,7 +2448,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgentContexts")
         )
         input_: capo_context.types.list_agent_contexts_request.ListAgentContextsRequest = {}
@@ -2537,13 +2543,11 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.list_change_set_operations_response
 
-            return (
-                capo_context.types.list_change_set_operations_response.redact_sensitive(
-                    output
-                )
+            return capo_context.types.list_change_set_operations_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListChangeSetOperations", redact_output=_redact_output),
         )
@@ -2647,7 +2651,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChangeSets")
         )
         input_: capo_context.types.list_change_sets_request.ListChangeSetsRequest = {
@@ -2749,7 +2753,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnections")
         )
         input_: capo_context.types.list_connections_request.ListConnectionsRequest = {}
@@ -2842,7 +2846,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCurationPolicies")
         )
         input_: capo_context.types.list_curation_policies_request.ListCurationPoliciesRequest = {}
@@ -2948,7 +2952,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCurationProposals")
         )
         input_: capo_context.types.list_curation_proposals_request.ListCurationProposalsRequest = {
@@ -3046,7 +3050,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOntologies")
         )
         input_: capo_context.types.list_ontologies_request.ListOntologiesRequest = {}
@@ -3131,7 +3135,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOntologyInductions")
         )
         input_: capo_context.types.list_ontology_inductions_request.ListOntologyInductionsRequest = {}
@@ -3215,7 +3219,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_context.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3286,9 +3290,9 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.list_tasks_response
 
-            return capo_context.types.list_tasks_response.redact_sensitive(output)
+            return capo_context.types.list_tasks_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTasks", redact_output=_redact_output),
         )
@@ -3394,7 +3398,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_context.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -3476,9 +3480,9 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.put_trace_request
 
-            return capo_context.types.put_trace_request.redact_sensitive(input_)
+            return capo_context.types.put_trace_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTrace", redact_input=_redact_input)
         )
         input_: capo_context.types.put_trace_request.PutTraceRequest = {
@@ -3552,7 +3556,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectCurationProposal")
         )
         input_: capo_context.types.reject_curation_proposal_request.RejectCurationProposalRequest = {
@@ -3629,7 +3633,7 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.search_agent_context_request
 
-            return capo_context.types.search_agent_context_request.redact_sensitive(
+            return capo_context.types.search_agent_context_request._redact_sensitive(
                 input_
             )
 
@@ -3638,11 +3642,11 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.search_agent_context_response
 
-            return capo_context.types.search_agent_context_response.redact_sensitive(
+            return capo_context.types.search_agent_context_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchAgentContext",
@@ -3768,11 +3772,13 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.start_ontology_induction_request
 
-            return capo_context.types.start_ontology_induction_request.redact_sensitive(
-                input_
+            return (
+                capo_context.types.start_ontology_induction_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartOntologyInduction", redact_input=_redact_input),
         )
@@ -3866,16 +3872,16 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.start_task_request
 
-            return capo_context.types.start_task_request.redact_sensitive(input_)
+            return capo_context.types.start_task_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_context.types.start_task_response.StartTaskResponse",
         ) -> dict[str, Any]:
             import capo_context.types.start_task_response
 
-            return capo_context.types.start_task_response.redact_sensitive(output)
+            return capo_context.types.start_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTask", redact_input=_redact_input, redact_output=_redact_output
@@ -3946,7 +3952,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_context.types.tag_resource_request.TagResourceRequest = {
@@ -4017,11 +4023,11 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.traverse_agent_context_response
 
-            return capo_context.types.traverse_agent_context_response.redact_sensitive(
+            return capo_context.types.traverse_agent_context_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TraverseAgentContext", redact_output=_redact_output),
         )
@@ -4115,7 +4121,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_context.types.untag_resource_request.UntagResourceRequest = {
@@ -4199,7 +4205,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAgentContext")
         )
         input_: capo_context.types.update_agent_context_request.UpdateAgentContextRequest = {
@@ -4287,9 +4293,11 @@ class AsyncContextClient:
         ) -> dict[str, Any]:
             import capo_context.types.update_change_set_request
 
-            return capo_context.types.update_change_set_request.redact_sensitive(input_)
+            return capo_context.types.update_change_set_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateChangeSet", redact_input=_redact_input),
         )
@@ -4370,7 +4378,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnection")
         )
         input_: capo_context.types.update_connection_request.UpdateConnectionRequest = {
@@ -4460,7 +4468,7 @@ class AsyncContextClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCurationPolicy")
         )
         input_: capo_context.types.update_curation_policy_request.UpdateCurationPolicyRequest = {

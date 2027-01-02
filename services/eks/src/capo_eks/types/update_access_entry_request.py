@@ -23,12 +23,12 @@ class UpdateAccessEntryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccessEntryRequest) -> dict:
+def _serialize_json(value: UpdateAccessEntryRequest) -> dict:
     out: dict = {}
     if "kubernetes_groups" in value:
         import capo_eks.types.string_list
 
-        out["kubernetesGroups"] = capo_eks.types.string_list.serialize_json(
+        out["kubernetesGroups"] = capo_eks.types.string_list._serialize_json(
             value["kubernetes_groups"]
         )
     if "client_request_token" in value:

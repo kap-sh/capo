@@ -11,16 +11,16 @@ InputArtifactList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputArtifactList) -> list:
+def _serialize_aws_json_1_1(value: InputArtifactList) -> list:
     import capo_codepipeline.types.input_artifact
 
     out: list = []
     for item in value:
-        out.append(capo_codepipeline.types.input_artifact.serialize_aws_json_1_1(item))
+        out.append(capo_codepipeline.types.input_artifact._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> InputArtifactList:
+def _deserialize_aws_json_1_1(data: list) -> InputArtifactList:
     import capo_codepipeline.types.input_artifact
 
     out: InputArtifactList = []
@@ -28,27 +28,27 @@ def deserialize_aws_json_1_1(data: list) -> InputArtifactList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.input_artifact.deserialize_aws_json_1_1(item)
+            capo_codepipeline.types.input_artifact._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InputArtifactList) -> list:
+def _serialize_cbor(value: InputArtifactList) -> list:
     import capo_codepipeline.types.input_artifact
 
     out: list = []
     for item in value:
-        out.append(capo_codepipeline.types.input_artifact.serialize_cbor(item))
+        out.append(capo_codepipeline.types.input_artifact._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> InputArtifactList:
+def _deserialize_cbor(data: list) -> InputArtifactList:
     import capo_codepipeline.types.input_artifact
 
     out: InputArtifactList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codepipeline.types.input_artifact.deserialize_cbor(item))
+        out.append(capo_codepipeline.types.input_artifact._deserialize_cbor(item))
     return out

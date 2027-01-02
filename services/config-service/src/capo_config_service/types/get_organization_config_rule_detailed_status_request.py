@@ -25,7 +25,7 @@ class GetOrganizationConfigRuleDetailedStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: GetOrganizationConfigRuleDetailedStatusRequest,
 ) -> dict:
     out: dict = {}
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(
         import capo_config_service.types.status_detail_filters
 
         out["Filters"] = (
-            capo_config_service.types.status_detail_filters.serialize_aws_json_1_1(
+            capo_config_service.types.status_detail_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

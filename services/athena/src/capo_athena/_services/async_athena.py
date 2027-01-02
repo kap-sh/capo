@@ -351,7 +351,7 @@ class AsyncAthenaClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAthenaClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -420,7 +420,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetNamedQuery")
         )
         input_: capo_athena.types.batch_get_named_query_input.BatchGetNamedQueryInput = {
@@ -469,7 +469,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetPreparedStatement")
         )
         input_: capo_athena.types.batch_get_prepared_statement_input.BatchGetPreparedStatementInput = {
@@ -517,7 +517,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetQueryExecution")
         )
         input_: capo_athena.types.batch_get_query_execution_input.BatchGetQueryExecutionInput = {
@@ -564,7 +564,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelCapacityReservation")
         )
         input_: capo_athena.types.cancel_capacity_reservation_input.CancelCapacityReservationInput = {
@@ -615,7 +615,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCapacityReservation")
         )
         input_: capo_athena.types.create_capacity_reservation_input.CreateCapacityReservationInput = {
@@ -675,7 +675,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataCatalog")
         )
         input_: capo_athena.types.create_data_catalog_input.CreateDataCatalogInput = {
@@ -743,7 +743,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNamedQuery")
         )
         input_: capo_athena.types.create_named_query_input.CreateNamedQueryInput = {
@@ -806,7 +806,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNotebook")
         )
         input_: capo_athena.types.create_notebook_input.CreateNotebookInput = {
@@ -864,7 +864,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePreparedStatement")
         )
         input_: capo_athena.types.create_prepared_statement_input.CreatePreparedStatementInput = {
@@ -921,11 +921,11 @@ class AsyncAthenaClient:
         ) -> dict[str, Any]:
             import capo_athena.types.create_presigned_notebook_url_response
 
-            return capo_athena.types.create_presigned_notebook_url_response.redact_sensitive(
+            return capo_athena.types.create_presigned_notebook_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePresignedNotebookUrl", redact_output=_redact_output
@@ -984,7 +984,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSystemTableConfiguration")
         )
         input_: capo_athena.types.create_system_table_configuration_input.CreateSystemTableConfigurationInput = {
@@ -1048,7 +1048,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkGroup")
         )
         input_: capo_athena.types.create_work_group_input.CreateWorkGroupInput = {
@@ -1101,7 +1101,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCapacityReservation")
         )
         input_: capo_athena.types.delete_capacity_reservation_input.DeleteCapacityReservationInput = {
@@ -1150,7 +1150,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataCatalog")
         )
         input_: capo_athena.types.delete_data_catalog_input.DeleteDataCatalogInput = {
@@ -1199,7 +1199,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNamedQuery")
         )
         input_: capo_athena.types.delete_named_query_input.DeleteNamedQueryInput = {
@@ -1249,7 +1249,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotebook")
         )
         input_: capo_athena.types.delete_notebook_input.DeleteNotebookInput = {
@@ -1299,7 +1299,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePreparedStatement")
         )
         input_: capo_athena.types.delete_prepared_statement_input.DeletePreparedStatementInput = {
@@ -1348,7 +1348,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSystemTableConfiguration")
         )
         input_: capo_athena.types.delete_system_table_configuration_input.DeleteSystemTableConfigurationInput = {
@@ -1399,7 +1399,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkGroup")
         )
         input_: capo_athena.types.delete_work_group_input.DeleteWorkGroupInput = {
@@ -1449,7 +1449,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportNotebook")
         )
         input_: capo_athena.types.export_notebook_input.ExportNotebookInput = {
@@ -1497,7 +1497,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCalculationExecution")
         )
         input_: capo_athena.types.get_calculation_execution_request.GetCalculationExecutionRequest = {
@@ -1545,7 +1545,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCalculationExecutionCode")
         )
         input_: capo_athena.types.get_calculation_execution_code_request.GetCalculationExecutionCodeRequest = {
@@ -1593,7 +1593,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCalculationExecutionStatus")
         )
         input_: capo_athena.types.get_calculation_execution_status_request.GetCalculationExecutionStatusRequest = {
@@ -1640,7 +1640,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapacityAssignmentConfiguration")
         )
         input_: capo_athena.types.get_capacity_assignment_configuration_input.GetCapacityAssignmentConfigurationInput = {
@@ -1689,7 +1689,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapacityReservation")
         )
         input_: capo_athena.types.get_capacity_reservation_input.GetCapacityReservationInput = {
@@ -1741,7 +1741,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDatabase")
         )
         input_: capo_athena.types.get_database_input.GetDatabaseInput = {
@@ -1793,7 +1793,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataCatalog")
         )
         input_: capo_athena.types.get_data_catalog_input.GetDataCatalogInput = {
@@ -1842,7 +1842,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNamedQuery")
         )
         input_: capo_athena.types.get_named_query_input.GetNamedQueryInput = {
@@ -1890,7 +1890,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNotebookMetadata")
         )
         input_: capo_athena.types.get_notebook_metadata_input.GetNotebookMetadataInput = {
@@ -1940,7 +1940,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPreparedStatement")
         )
         input_: capo_athena.types.get_prepared_statement_input.GetPreparedStatementInput = {
@@ -1988,7 +1988,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueryExecution")
         )
         input_: capo_athena.types.get_query_execution_input.GetQueryExecutionInput = {
@@ -2046,7 +2046,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueryResults")
         )
         input_: capo_athena.types.get_query_results_input.GetQueryResultsInput = {
@@ -2139,11 +2139,11 @@ class AsyncAthenaClient:
         ) -> dict[str, Any]:
             import capo_athena.types.get_query_result_stream_output
 
-            return capo_athena.types.get_query_result_stream_output.redact_sensitive(
+            return capo_athena.types.get_query_result_stream_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetQueryResultStream", redact_output=_redact_output),
         )
@@ -2195,7 +2195,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueryRuntimeStatistics")
         )
         input_: capo_athena.types.get_query_runtime_statistics_input.GetQueryRuntimeStatisticsInput = {
@@ -2245,7 +2245,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceDashboard")
         )
         input_: capo_athena.types.get_resource_dashboard_request.GetResourceDashboardRequest = {
@@ -2293,7 +2293,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSession")
         )
         input_: capo_athena.types.get_session_request.GetSessionRequest = {
@@ -2346,11 +2346,11 @@ class AsyncAthenaClient:
         ) -> dict[str, Any]:
             import capo_athena.types.get_session_endpoint_response
 
-            return capo_athena.types.get_session_endpoint_response.redact_sensitive(
+            return capo_athena.types.get_session_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSessionEndpoint", redact_output=_redact_output),
         )
@@ -2399,7 +2399,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSessionStatus")
         )
         input_: capo_athena.types.get_session_status_request.GetSessionStatusRequest = {
@@ -2448,7 +2448,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSystemTableConfiguration")
         )
         input_: capo_athena.types.get_system_table_configuration_input.GetSystemTableConfigurationInput = {
@@ -2502,7 +2502,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTableMetadata")
         )
         input_: capo_athena.types.get_table_metadata_input.GetTableMetadataInput = {
@@ -2553,7 +2553,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkGroup")
         )
         input_: capo_athena.types.get_work_group_input.GetWorkGroupInput = {
@@ -2613,7 +2613,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportNotebook")
         )
         input_: capo_athena.types.import_notebook_input.ImportNotebookInput = {
@@ -2673,7 +2673,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationDPUSizes")
         )
         input_: capo_athena.types.list_application_dpu_sizes_input.ListApplicationDPUSizesInput = {}
@@ -2757,7 +2757,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCalculationExecutions")
         )
         input_: capo_athena.types.list_calculation_executions_request.ListCalculationExecutionsRequest = {
@@ -2844,7 +2844,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCapacityReservations")
         )
         input_: capo_athena.types.list_capacity_reservations_input.ListCapacityReservationsInput = {}
@@ -2928,7 +2928,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatabases")
         )
         input_: capo_athena.types.list_databases_input.ListDatabasesInput = {
@@ -3021,7 +3021,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataCatalogs")
         )
         input_: capo_athena.types.list_data_catalogs_input.ListDataCatalogsInput = {}
@@ -3102,7 +3102,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEngineVersions")
         )
         input_: capo_athena.types.list_engine_versions_input.ListEngineVersionsInput = {}
@@ -3186,7 +3186,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExecutors")
         )
         input_: capo_athena.types.list_executors_request.ListExecutorsRequest = {
@@ -3277,7 +3277,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNamedQueries")
         )
         input_: capo_athena.types.list_named_queries_input.ListNamedQueriesInput = {}
@@ -3363,7 +3363,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotebookMetadata")
         )
         input_: capo_athena.types.list_notebook_metadata_input.ListNotebookMetadataInput = {
@@ -3425,7 +3425,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotebookSessions")
         )
         input_: capo_athena.types.list_notebook_sessions_request.ListNotebookSessionsRequest = {
@@ -3484,7 +3484,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPreparedStatements")
         )
         input_: capo_athena.types.list_prepared_statements_input.ListPreparedStatementsInput = {
@@ -3565,7 +3565,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueryExecutions")
         )
         input_: capo_athena.types.list_query_executions_input.ListQueryExecutionsInput = {}
@@ -3651,7 +3651,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_athena.types.list_sessions_request.ListSessionsRequest = {
@@ -3737,7 +3737,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSystemTableStatuses")
         )
         input_: capo_athena.types.list_system_table_statuses_input.ListSystemTableStatusesInput = {}
@@ -3829,7 +3829,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTableMetadata")
         )
         input_: capo_athena.types.list_table_metadata_input.ListTableMetadataInput = {
@@ -3930,7 +3930,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_athena.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -4009,7 +4009,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkGroups")
         )
         input_: capo_athena.types.list_work_groups_input.ListWorkGroupsInput = {}
@@ -4084,7 +4084,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutCapacityAssignmentConfiguration")
         )
         input_: capo_athena.types.put_capacity_assignment_configuration_input.PutCapacityAssignmentConfigurationInput = {
@@ -4147,7 +4147,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCalculationExecution")
         )
         input_: capo_athena.types.start_calculation_execution_request.StartCalculationExecutionRequest = {
@@ -4231,7 +4231,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartQueryExecution")
         )
         input_: capo_athena.types.start_query_execution_input.StartQueryExecutionInput = {
@@ -4326,7 +4326,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSession")
         )
         input_: capo_athena.types.start_session_request.StartSessionRequest = {
@@ -4391,7 +4391,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopCalculationExecution")
         )
         input_: capo_athena.types.stop_calculation_execution_request.StopCalculationExecutionRequest = {
@@ -4438,7 +4438,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopQueryExecution")
         )
         input_: capo_athena.types.stop_query_execution_input.StopQueryExecutionInput = {
@@ -4490,7 +4490,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_athena.types.tag_resource_input.TagResourceInput = {
@@ -4539,7 +4539,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateSession")
         )
         input_: capo_athena.types.terminate_session_request.TerminateSessionRequest = {
@@ -4589,7 +4589,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_athena.types.untag_resource_input.UntagResourceInput = {
@@ -4639,7 +4639,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCapacityReservation")
         )
         input_: capo_athena.types.update_capacity_reservation_input.UpdateCapacityReservationInput = {
@@ -4695,7 +4695,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataCatalog")
         )
         input_: capo_athena.types.update_data_catalog_input.UpdateDataCatalogInput = {
@@ -4755,7 +4755,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNamedQuery")
         )
         input_: capo_athena.types.update_named_query_input.UpdateNamedQueryInput = {
@@ -4817,7 +4817,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNotebook")
         )
         input_: capo_athena.types.update_notebook_input.UpdateNotebookInput = {
@@ -4879,7 +4879,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNotebookMetadata")
         )
         input_: capo_athena.types.update_notebook_metadata_input.UpdateNotebookMetadataInput = {
@@ -4938,7 +4938,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePreparedStatement")
         )
         input_: capo_athena.types.update_prepared_statement_input.UpdatePreparedStatementInput = {
@@ -4993,7 +4993,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSystemTableConfiguration")
         )
         input_: capo_athena.types.update_system_table_configuration_input.UpdateSystemTableConfigurationInput = {
@@ -5052,7 +5052,7 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkGroup")
         )
         input_: capo_athena.types.update_work_group_input.UpdateWorkGroupInput = {

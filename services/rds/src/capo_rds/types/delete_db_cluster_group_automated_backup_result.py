@@ -18,14 +18,14 @@ class DeleteDBClusterGroupAutomatedBackupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteDBClusterGroupAutomatedBackupResult:
+def _deserialize_query(el: Element) -> DeleteDBClusterGroupAutomatedBackupResult:
     out: DeleteDBClusterGroupAutomatedBackupResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_group_automated_backup = el.find("DBClusterGroupAutomatedBackup")
     if child_db_cluster_group_automated_backup is not None:
         import capo_rds.types.db_cluster_group_automated_backup
 
         out["db_cluster_group_automated_backup"] = (
-            capo_rds.types.db_cluster_group_automated_backup.deserialize_query(
+            capo_rds.types.db_cluster_group_automated_backup._deserialize_query(
                 child_db_cluster_group_automated_backup
             )
         )

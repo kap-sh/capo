@@ -75,7 +75,7 @@ class CallAnalyticsJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJob:
+def _deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJob:
     out: CallAnalyticsJob = {}  # type: ignore[typeddict-item]
     if data.get("CallAnalyticsJobName") is not None:
         out["call_analytics_job_name"] = data["CallAnalyticsJobName"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJob:
         import capo_transcribe.types.call_analytics_job_status
 
         out["call_analytics_job_status"] = (
-            capo_transcribe.types.call_analytics_job_status.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_job_status._deserialize_aws_json_1_1(
                 data["CallAnalyticsJobStatus"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJob:
         import capo_transcribe.types.call_analytics_job_details
 
         out["call_analytics_job_details"] = (
-            capo_transcribe.types.call_analytics_job_details.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_job_details._deserialize_aws_json_1_1(
                 data["CallAnalyticsJobDetails"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJob:
         import capo_transcribe.types.language_code
 
         out["language_code"] = (
-            capo_transcribe.types.language_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -109,39 +109,41 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJob:
         import capo_transcribe.types.media_format
 
         out["media_format"] = (
-            capo_transcribe.types.media_format.deserialize_aws_json_1_1(
+            capo_transcribe.types.media_format._deserialize_aws_json_1_1(
                 data["MediaFormat"]
             )
         )
     if data.get("Media") is not None:
         import capo_transcribe.types.media
 
-        out["media"] = capo_transcribe.types.media.deserialize_aws_json_1_1(
+        out["media"] = capo_transcribe.types.media._deserialize_aws_json_1_1(
             data["Media"]
         )
     if data.get("Transcript") is not None:
         import capo_transcribe.types.transcript
 
-        out["transcript"] = capo_transcribe.types.transcript.deserialize_aws_json_1_1(
+        out["transcript"] = capo_transcribe.types.transcript._deserialize_aws_json_1_1(
             data["Transcript"]
         )
     if data.get("StartTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["start_time"] = capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_transcribe.types.date_time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("CreationTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["creation_time"] = capo_transcribe.types.date_time.deserialize_aws_json_1_1(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_transcribe.types.date_time._deserialize_aws_json_1_1(
+                data["CreationTime"]
+            )
         )
     if data.get("CompletionTime") is not None:
         import capo_transcribe.types.date_time
 
         out["completion_time"] = (
-            capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+            capo_transcribe.types.date_time._deserialize_aws_json_1_1(
                 data["CompletionTime"]
             )
         )
@@ -155,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJob:
         import capo_transcribe.types.call_analytics_job_settings
 
         out["settings"] = (
-            capo_transcribe.types.call_analytics_job_settings.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_job_settings._deserialize_aws_json_1_1(
                 data["Settings"]
             )
         )
@@ -163,21 +165,21 @@ def deserialize_aws_json_1_1(data: dict) -> CallAnalyticsJob:
         import capo_transcribe.types.channel_definitions
 
         out["channel_definitions"] = (
-            capo_transcribe.types.channel_definitions.deserialize_aws_json_1_1(
+            capo_transcribe.types.channel_definitions._deserialize_aws_json_1_1(
                 data["ChannelDefinitions"]
             )
         )
     if data.get("Tags") is not None:
         import capo_transcribe.types.tag_list
 
-        out["tags"] = capo_transcribe.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_transcribe.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CallAnalyticsJob:
+def _deserialize_cbor(data: dict) -> CallAnalyticsJob:
     out: CallAnalyticsJob = {}  # type: ignore[typeddict-item]
     if data.get("CallAnalyticsJobName") is not None:
         out["call_analytics_job_name"] = data["CallAnalyticsJobName"]
@@ -185,7 +187,7 @@ def deserialize_cbor(data: dict) -> CallAnalyticsJob:
         import capo_transcribe.types.call_analytics_job_status
 
         out["call_analytics_job_status"] = (
-            capo_transcribe.types.call_analytics_job_status.deserialize_cbor(
+            capo_transcribe.types.call_analytics_job_status._deserialize_cbor(
                 data["CallAnalyticsJobStatus"]
             )
         )
@@ -193,14 +195,14 @@ def deserialize_cbor(data: dict) -> CallAnalyticsJob:
         import capo_transcribe.types.call_analytics_job_details
 
         out["call_analytics_job_details"] = (
-            capo_transcribe.types.call_analytics_job_details.deserialize_cbor(
+            capo_transcribe.types.call_analytics_job_details._deserialize_cbor(
                 data["CallAnalyticsJobDetails"]
             )
         )
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.language_code
 
-        out["language_code"] = capo_transcribe.types.language_code.deserialize_cbor(
+        out["language_code"] = capo_transcribe.types.language_code._deserialize_cbor(
             data["LanguageCode"]
         )
     if data.get("MediaSampleRateHertz") is not None:
@@ -208,35 +210,35 @@ def deserialize_cbor(data: dict) -> CallAnalyticsJob:
     if data.get("MediaFormat") is not None:
         import capo_transcribe.types.media_format
 
-        out["media_format"] = capo_transcribe.types.media_format.deserialize_cbor(
+        out["media_format"] = capo_transcribe.types.media_format._deserialize_cbor(
             data["MediaFormat"]
         )
     if data.get("Media") is not None:
         import capo_transcribe.types.media
 
-        out["media"] = capo_transcribe.types.media.deserialize_cbor(data["Media"])
+        out["media"] = capo_transcribe.types.media._deserialize_cbor(data["Media"])
     if data.get("Transcript") is not None:
         import capo_transcribe.types.transcript
 
-        out["transcript"] = capo_transcribe.types.transcript.deserialize_cbor(
+        out["transcript"] = capo_transcribe.types.transcript._deserialize_cbor(
             data["Transcript"]
         )
     if data.get("StartTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["start_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["start_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("CreationTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["creation_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["creation_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("CompletionTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["completion_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["completion_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["CompletionTime"]
         )
     if data.get("FailureReason") is not None:
@@ -249,7 +251,7 @@ def deserialize_cbor(data: dict) -> CallAnalyticsJob:
         import capo_transcribe.types.call_analytics_job_settings
 
         out["settings"] = (
-            capo_transcribe.types.call_analytics_job_settings.deserialize_cbor(
+            capo_transcribe.types.call_analytics_job_settings._deserialize_cbor(
                 data["Settings"]
             )
         )
@@ -257,12 +259,12 @@ def deserialize_cbor(data: dict) -> CallAnalyticsJob:
         import capo_transcribe.types.channel_definitions
 
         out["channel_definitions"] = (
-            capo_transcribe.types.channel_definitions.deserialize_cbor(
+            capo_transcribe.types.channel_definitions._deserialize_cbor(
                 data["ChannelDefinitions"]
             )
         )
     if data.get("Tags") is not None:
         import capo_transcribe.types.tag_list
 
-        out["tags"] = capo_transcribe.types.tag_list.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_transcribe.types.tag_list._deserialize_cbor(data["Tags"])
     return out

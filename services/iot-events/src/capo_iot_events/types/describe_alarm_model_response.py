@@ -71,12 +71,12 @@ class DescribeAlarmModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAlarmModelResponse:
+def _deserialize_json(data: dict) -> DescribeAlarmModelResponse:
     out: DescribeAlarmModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:
         import capo_iot_events.types.timestamp
 
-        out["creation_time"] = capo_iot_events.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_iot_events.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("alarmModelArn") is not None:
@@ -86,14 +86,14 @@ def deserialize_json(data: dict) -> DescribeAlarmModelResponse:
     if data.get("lastUpdateTime") is not None:
         import capo_iot_events.types.timestamp
 
-        out["last_update_time"] = capo_iot_events.types.timestamp.deserialize_json(
+        out["last_update_time"] = capo_iot_events.types.timestamp._deserialize_json(
             data["lastUpdateTime"]
         )
     if data.get("status") is not None:
         import capo_iot_events.types.alarm_model_version_status
 
         out["status"] = (
-            capo_iot_events.types.alarm_model_version_status.deserialize_json(
+            capo_iot_events.types.alarm_model_version_status._deserialize_json(
                 data["status"]
             )
         )
@@ -112,14 +112,14 @@ def deserialize_json(data: dict) -> DescribeAlarmModelResponse:
     if data.get("alarmRule") is not None:
         import capo_iot_events.types.alarm_rule
 
-        out["alarm_rule"] = capo_iot_events.types.alarm_rule.deserialize_json(
+        out["alarm_rule"] = capo_iot_events.types.alarm_rule._deserialize_json(
             data["alarmRule"]
         )
     if data.get("alarmNotification") is not None:
         import capo_iot_events.types.alarm_notification
 
         out["alarm_notification"] = (
-            capo_iot_events.types.alarm_notification.deserialize_json(
+            capo_iot_events.types.alarm_notification._deserialize_json(
                 data["alarmNotification"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> DescribeAlarmModelResponse:
         import capo_iot_events.types.alarm_event_actions
 
         out["alarm_event_actions"] = (
-            capo_iot_events.types.alarm_event_actions.deserialize_json(
+            capo_iot_events.types.alarm_event_actions._deserialize_json(
                 data["alarmEventActions"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> DescribeAlarmModelResponse:
         import capo_iot_events.types.alarm_capabilities
 
         out["alarm_capabilities"] = (
-            capo_iot_events.types.alarm_capabilities.deserialize_json(
+            capo_iot_events.types.alarm_capabilities._deserialize_json(
                 data["alarmCapabilities"]
             )
         )

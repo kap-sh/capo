@@ -28,14 +28,14 @@ class S3Storage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Storage) -> dict:
+def _serialize_json(value: S3Storage) -> dict:
     out: dict = {}
     if "bucket_arn" in value:
         out["bucketArn"] = value["bucket_arn"]
     if "compression_type" in value:
         import capo_kafka.types.s3_compression_type
 
-        out["compressionType"] = capo_kafka.types.s3_compression_type.serialize_json(
+        out["compressionType"] = capo_kafka.types.s3_compression_type._serialize_json(
             value["compression_type"]
         )
     if "output_prefix" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: S3Storage) -> dict:
     if "storage_class" in value:
         import capo_kafka.types.s3_storage_class
 
-        out["storageClass"] = capo_kafka.types.s3_storage_class.serialize_json(
+        out["storageClass"] = capo_kafka.types.s3_storage_class._serialize_json(
             value["storage_class"]
         )
     if "expected_bucket_owner" in value:
@@ -53,15 +53,17 @@ def serialize_json(value: S3Storage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3Storage:
+def _deserialize_json(data: dict) -> S3Storage:
     out: S3Storage = {}  # type: ignore[typeddict-item]
     if data.get("bucketArn") is not None:
         out["bucket_arn"] = data["bucketArn"]
     if data.get("compressionType") is not None:
         import capo_kafka.types.s3_compression_type
 
-        out["compression_type"] = capo_kafka.types.s3_compression_type.deserialize_json(
-            data["compressionType"]
+        out["compression_type"] = (
+            capo_kafka.types.s3_compression_type._deserialize_json(
+                data["compressionType"]
+            )
         )
     if data.get("outputPrefix") is not None:
         out["output_prefix"] = data["outputPrefix"]
@@ -70,7 +72,7 @@ def deserialize_json(data: dict) -> S3Storage:
     if data.get("storageClass") is not None:
         import capo_kafka.types.s3_storage_class
 
-        out["storage_class"] = capo_kafka.types.s3_storage_class.deserialize_json(
+        out["storage_class"] = capo_kafka.types.s3_storage_class._deserialize_json(
             data["storageClass"]
         )
     if data.get("expectedBucketOwner") is not None:

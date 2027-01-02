@@ -17,12 +17,12 @@ class SrtCallerDecryptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtCallerDecryptionRequest) -> dict:
+def _serialize_json(value: SrtCallerDecryptionRequest) -> dict:
     out: dict = {}
     if "algorithm" in value:
         import capo_medialive.types.algorithm
 
-        out["algorithm"] = capo_medialive.types.algorithm.serialize_json(
+        out["algorithm"] = capo_medialive.types.algorithm._serialize_json(
             value["algorithm"]
         )
     if "passphrase_secret_arn" in value:

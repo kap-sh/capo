@@ -32,7 +32,7 @@ ActionGroupExecutor: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionGroupExecutor) -> dict:
+def _serialize_json(value: ActionGroupExecutor) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ActionGroupExecutor: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: ActionGroupExecutor) -> dict:
         import capo_bedrock_agent.types.custom_control_method
 
         return {
-            "customControl": capo_bedrock_agent.types.custom_control_method.serialize_json(
+            "customControl": capo_bedrock_agent.types.custom_control_method._serialize_json(
                 value["customControl"]
             )
         }
@@ -51,14 +51,14 @@ def serialize_json(value: ActionGroupExecutor) -> dict:
         raise SerializationError("ActionGroupExecutor: no variant present")
 
 
-def deserialize_json(data: dict) -> ActionGroupExecutor:
+def _deserialize_json(data: dict) -> ActionGroupExecutor:
     if data.get("lambda") is not None:
         return {"lambda": data["lambda"]}
     elif data.get("customControl") is not None:
         import capo_bedrock_agent.types.custom_control_method
 
         return {
-            "customControl": capo_bedrock_agent.types.custom_control_method.deserialize_json(
+            "customControl": capo_bedrock_agent.types.custom_control_method._deserialize_json(
                 data["customControl"]
             )
         }

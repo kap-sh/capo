@@ -32,20 +32,20 @@ class ListEventsFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventsFilters) -> dict:
+def _serialize_json(value: ListEventsFilters) -> dict:
     out: dict = {}
     if "insight_id" in value:
         out["InsightId"] = value["insight_id"]
     if "event_time_range" in value:
         import capo_devops_guru.types.event_time_range
 
-        out["EventTimeRange"] = capo_devops_guru.types.event_time_range.serialize_json(
+        out["EventTimeRange"] = capo_devops_guru.types.event_time_range._serialize_json(
             value["event_time_range"]
         )
     if "event_class" in value:
         import capo_devops_guru.types.event_class
 
-        out["EventClass"] = capo_devops_guru.types.event_class.serialize_json(
+        out["EventClass"] = capo_devops_guru.types.event_class._serialize_json(
             value["event_class"]
         )
     if "event_source" in value:
@@ -53,14 +53,14 @@ def serialize_json(value: ListEventsFilters) -> dict:
     if "data_source" in value:
         import capo_devops_guru.types.event_data_source
 
-        out["DataSource"] = capo_devops_guru.types.event_data_source.serialize_json(
+        out["DataSource"] = capo_devops_guru.types.event_data_source._serialize_json(
             value["data_source"]
         )
     if "resource_collection" in value:
         import capo_devops_guru.types.resource_collection
 
         out["ResourceCollection"] = (
-            capo_devops_guru.types.resource_collection.serialize_json(
+            capo_devops_guru.types.resource_collection._serialize_json(
                 value["resource_collection"]
             )
         )

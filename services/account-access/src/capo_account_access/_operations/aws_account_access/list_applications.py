@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_account_access.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_account_access.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_account_access.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_account_access.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_account_access.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_account_access.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_account_access.errors.validation_exception.ValidationException.from_json(
+            raise capo_account_access.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_account_access.types.list_applications_response.ListApplicationsResponse:
-    out: capo_account_access.types.list_applications_response.ListApplicationsResponse = capo_account_access.types.list_applications_response.deserialize_json(
+    out: capo_account_access.types.list_applications_response.ListApplicationsResponse = capo_account_access.types.list_applications_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -64,7 +64,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_account_access.types.list_applications_response.ListApplicationsResponse:
-    out: capo_account_access.types.list_applications_response.ListApplicationsResponse = capo_account_access.types.list_applications_response.deserialize_json(
+    out: capo_account_access.types.list_applications_response.ListApplicationsResponse = capo_account_access.types.list_applications_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_account_access.types.list_applications_request.serialize_json(input_),
+        capo_account_access.types.list_applications_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

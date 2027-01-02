@@ -11,9 +11,9 @@ WorkloadNonAwsRegions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadNonAwsRegions) -> list:
+def _serialize_json(value: WorkloadNonAwsRegions) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> WorkloadNonAwsRegions:
+def _deserialize_json(data: list) -> WorkloadNonAwsRegions:
     return [item for item in data if item is not None]

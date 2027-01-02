@@ -9,5 +9,5 @@ RegistryPremiumStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> RegistryPremiumStatus:
+def _deserialize_aws_json_1_1(data: str) -> RegistryPremiumStatus:
     return cast(RegistryPremiumStatus, data)

@@ -19,7 +19,7 @@ class AudioTrack(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioTrack) -> dict:
+def _serialize_json(value: AudioTrack) -> dict:
     out: dict = {}
     if "track" in value:
         out["track"] = value["track"]
@@ -27,14 +27,14 @@ def serialize_json(value: AudioTrack) -> dict:
         import capo_medialive.types.audio_pre_mixer_settings
 
         out["premixSettings"] = (
-            capo_medialive.types.audio_pre_mixer_settings.serialize_json(
+            capo_medialive.types.audio_pre_mixer_settings._serialize_json(
                 value["premix_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioTrack:
+def _deserialize_json(data: dict) -> AudioTrack:
     out: AudioTrack = {}  # type: ignore[typeddict-item]
     if data.get("track") is not None:
         out["track"] = data["track"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AudioTrack:
         import capo_medialive.types.audio_pre_mixer_settings
 
         out["premix_settings"] = (
-            capo_medialive.types.audio_pre_mixer_settings.deserialize_json(
+            capo_medialive.types.audio_pre_mixer_settings._deserialize_json(
                 data["premixSettings"]
             )
         )

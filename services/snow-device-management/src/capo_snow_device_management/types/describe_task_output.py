@@ -37,7 +37,7 @@ class DescribeTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTaskOutput:
+def _deserialize_json(data: dict) -> DescribeTaskOutput:
     out: DescribeTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -46,8 +46,10 @@ def deserialize_json(data: dict) -> DescribeTaskOutput:
     if data.get("targets") is not None:
         import capo_snow_device_management.types.target_list
 
-        out["targets"] = capo_snow_device_management.types.target_list.deserialize_json(
-            data["targets"]
+        out["targets"] = (
+            capo_snow_device_management.types.target_list._deserialize_json(
+                data["targets"]
+            )
         )
     if data.get("state") is not None:
         out["state"] = data["state"]
@@ -55,7 +57,7 @@ def deserialize_json(data: dict) -> DescribeTaskOutput:
         import capo_snow_device_management.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_snow_device_management.types._prelude.timestamp.deserialize_json(
+            capo_snow_device_management.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -63,7 +65,7 @@ def deserialize_json(data: dict) -> DescribeTaskOutput:
         import capo_snow_device_management.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_snow_device_management.types._prelude.timestamp.deserialize_json(
+            capo_snow_device_management.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
@@ -71,7 +73,7 @@ def deserialize_json(data: dict) -> DescribeTaskOutput:
         import capo_snow_device_management.types._prelude.timestamp
 
         out["completed_at"] = (
-            capo_snow_device_management.types._prelude.timestamp.deserialize_json(
+            capo_snow_device_management.types._prelude.timestamp._deserialize_json(
                 data["completedAt"]
             )
         )
@@ -80,7 +82,7 @@ def deserialize_json(data: dict) -> DescribeTaskOutput:
     if data.get("tags") is not None:
         import capo_snow_device_management.types.tag_map
 
-        out["tags"] = capo_snow_device_management.types.tag_map.deserialize_json(
+        out["tags"] = capo_snow_device_management.types.tag_map._deserialize_json(
             data["tags"]
         )
     return out

@@ -127,13 +127,13 @@ class Job(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Job:
+def _deserialize_json(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("accelerationSettings") is not None:
         import capo_mediaconvert.types.acceleration_settings
 
         out["acceleration_settings"] = (
-            capo_mediaconvert.types.acceleration_settings.deserialize_json(
+            capo_mediaconvert.types.acceleration_settings._deserialize_json(
                 data["accelerationSettings"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> Job:
         import capo_mediaconvert.types.acceleration_status
 
         out["acceleration_status"] = (
-            capo_mediaconvert.types.acceleration_status.deserialize_json(
+            capo_mediaconvert.types.acceleration_status._deserialize_json(
                 data["accelerationStatus"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> Job:
         import capo_mediaconvert.types.billing_tags_source
 
         out["billing_tags_source"] = (
-            capo_mediaconvert.types.billing_tags_source.deserialize_json(
+            capo_mediaconvert.types.billing_tags_source._deserialize_json(
                 data["billingTagsSource"]
             )
         )
@@ -160,20 +160,20 @@ def deserialize_json(data: dict) -> Job:
     if data.get("createdAt") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["created_at"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
+        out["created_at"] = capo_mediaconvert.types.__timestamp_unix._deserialize_json(
             data["createdAt"]
         )
     if data.get("currentPhase") is not None:
         import capo_mediaconvert.types.job_phase
 
-        out["current_phase"] = capo_mediaconvert.types.job_phase.deserialize_json(
+        out["current_phase"] = capo_mediaconvert.types.job_phase._deserialize_json(
             data["currentPhase"]
         )
     if data.get("elementalInferenceConfiguration") is not None:
         import capo_mediaconvert.types.elemental_inference_configuration
 
         out["elemental_inference_configuration"] = (
-            capo_mediaconvert.types.elemental_inference_configuration.deserialize_json(
+            capo_mediaconvert.types.elemental_inference_configuration._deserialize_json(
                 data["elementalInferenceConfiguration"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> Job:
         import capo_mediaconvert.types.elemental_inference_settings
 
         out["elemental_inference_settings"] = (
-            capo_mediaconvert.types.elemental_inference_settings.deserialize_json(
+            capo_mediaconvert.types.elemental_inference_settings._deserialize_json(
                 data["elementalInferenceSettings"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_json(data: dict) -> Job:
         import capo_mediaconvert.types.__list_of_hop_destination
 
         out["hop_destinations"] = (
-            capo_mediaconvert.types.__list_of_hop_destination.deserialize_json(
+            capo_mediaconvert.types.__list_of_hop_destination._deserialize_json(
                 data["hopDestinations"]
             )
         )
@@ -212,14 +212,14 @@ def deserialize_json(data: dict) -> Job:
     if data.get("messages") is not None:
         import capo_mediaconvert.types.job_messages
 
-        out["messages"] = capo_mediaconvert.types.job_messages.deserialize_json(
+        out["messages"] = capo_mediaconvert.types.job_messages._deserialize_json(
             data["messages"]
         )
     if data.get("outputGroupDetails") is not None:
         import capo_mediaconvert.types.__list_of_output_group_detail
 
         out["output_group_details"] = (
-            capo_mediaconvert.types.__list_of_output_group_detail.deserialize_json(
+            capo_mediaconvert.types.__list_of_output_group_detail._deserialize_json(
                 data["outputGroupDetails"]
             )
         )
@@ -231,7 +231,7 @@ def deserialize_json(data: dict) -> Job:
         import capo_mediaconvert.types.__list_of_queue_transition
 
         out["queue_transitions"] = (
-            capo_mediaconvert.types.__list_of_queue_transition.deserialize_json(
+            capo_mediaconvert.types.__list_of_queue_transition._deserialize_json(
                 data["queueTransitions"]
             )
         )
@@ -242,46 +242,46 @@ def deserialize_json(data: dict) -> Job:
     if data.get("settings") is not None:
         import capo_mediaconvert.types.job_settings
 
-        out["settings"] = capo_mediaconvert.types.job_settings.deserialize_json(
+        out["settings"] = capo_mediaconvert.types.job_settings._deserialize_json(
             data["settings"]
         )
     if data.get("shareStatus") is not None:
         import capo_mediaconvert.types.share_status
 
-        out["share_status"] = capo_mediaconvert.types.share_status.deserialize_json(
+        out["share_status"] = capo_mediaconvert.types.share_status._deserialize_json(
             data["shareStatus"]
         )
     if data.get("simulateReservedQueue") is not None:
         import capo_mediaconvert.types.simulate_reserved_queue
 
         out["simulate_reserved_queue"] = (
-            capo_mediaconvert.types.simulate_reserved_queue.deserialize_json(
+            capo_mediaconvert.types.simulate_reserved_queue._deserialize_json(
                 data["simulateReservedQueue"]
             )
         )
     if data.get("status") is not None:
         import capo_mediaconvert.types.job_status
 
-        out["status"] = capo_mediaconvert.types.job_status.deserialize_json(
+        out["status"] = capo_mediaconvert.types.job_status._deserialize_json(
             data["status"]
         )
     if data.get("statusUpdateInterval") is not None:
         import capo_mediaconvert.types.status_update_interval
 
         out["status_update_interval"] = (
-            capo_mediaconvert.types.status_update_interval.deserialize_json(
+            capo_mediaconvert.types.status_update_interval._deserialize_json(
                 data["statusUpdateInterval"]
             )
         )
     if data.get("timing") is not None:
         import capo_mediaconvert.types.timing
 
-        out["timing"] = capo_mediaconvert.types.timing.deserialize_json(data["timing"])
+        out["timing"] = capo_mediaconvert.types.timing._deserialize_json(data["timing"])
     if data.get("userMetadata") is not None:
         import capo_mediaconvert.types.__map_of__string
 
         out["user_metadata"] = (
-            capo_mediaconvert.types.__map_of__string.deserialize_json(
+            capo_mediaconvert.types.__map_of__string._deserialize_json(
                 data["userMetadata"]
             )
         )
@@ -289,7 +289,7 @@ def deserialize_json(data: dict) -> Job:
         import capo_mediaconvert.types.__list_of_warning_group
 
         out["warnings"] = (
-            capo_mediaconvert.types.__list_of_warning_group.deserialize_json(
+            capo_mediaconvert.types.__list_of_warning_group._deserialize_json(
                 data["warnings"]
             )
         )

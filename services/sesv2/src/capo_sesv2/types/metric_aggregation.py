@@ -10,9 +10,9 @@ MetricAggregation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricAggregation) -> str:
+def _serialize_json(value: MetricAggregation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MetricAggregation:
+def _deserialize_json(data: str) -> MetricAggregation:
     return cast(MetricAggregation, data)

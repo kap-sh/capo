@@ -10,5 +10,5 @@ TaskSortField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskSortField) -> str:
+def _serialize_json(value: TaskSortField) -> str:
     return value

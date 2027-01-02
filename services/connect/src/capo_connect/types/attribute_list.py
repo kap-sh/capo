@@ -11,12 +11,12 @@ AttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttributeList:
+def _deserialize_json(data: list) -> AttributeList:
     import capo_connect.types.data_table_attribute
 
     out: AttributeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.data_table_attribute.deserialize_json(item))
+        out.append(capo_connect.types.data_table_attribute._deserialize_json(item))
     return out

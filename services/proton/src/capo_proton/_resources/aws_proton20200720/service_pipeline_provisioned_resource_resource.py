@@ -67,7 +67,7 @@ class ServicePipelineProvisionedResourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListServicePipelineProvisionedResources"),
         )
@@ -129,7 +129,7 @@ class AsyncServicePipelineProvisionedResourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListServicePipelineProvisionedResources"),
         )

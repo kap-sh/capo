@@ -17,12 +17,12 @@ class UpdateTopicRuleDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTopicRuleDestinationRequest) -> dict:
+def _serialize_json(value: UpdateTopicRuleDestinationRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     import capo_iot.types.topic_rule_destination_status
 
-    out["status"] = capo_iot.types.topic_rule_destination_status.serialize_json(
+    out["status"] = capo_iot.types.topic_rule_destination_status._serialize_json(
         value["status"]
     )
     return out

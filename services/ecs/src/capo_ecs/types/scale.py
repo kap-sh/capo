@@ -17,7 +17,7 @@ class Scale(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Scale) -> dict:
+def _serialize_aws_json_1_1(value: Scale) -> dict:
     out: dict = {}
     out["value"] = (
         "NaN"
@@ -31,11 +31,11 @@ def serialize_aws_json_1_1(value: Scale) -> dict:
     if "unit" in value:
         import capo_ecs.types.scale_unit
 
-        out["unit"] = capo_ecs.types.scale_unit.serialize_aws_json_1_1(value["unit"])
+        out["unit"] = capo_ecs.types.scale_unit._serialize_aws_json_1_1(value["unit"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Scale:
+def _deserialize_aws_json_1_1(data: dict) -> Scale:
     out: Scale = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = float(data["value"])
@@ -44,5 +44,5 @@ def deserialize_aws_json_1_1(data: dict) -> Scale:
     if data.get("unit") is not None:
         import capo_ecs.types.scale_unit
 
-        out["unit"] = capo_ecs.types.scale_unit.deserialize_aws_json_1_1(data["unit"])
+        out["unit"] = capo_ecs.types.scale_unit._deserialize_aws_json_1_1(data["unit"])
     return out

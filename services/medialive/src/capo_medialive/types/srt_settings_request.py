@@ -19,13 +19,13 @@ class SrtSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtSettingsRequest) -> dict:
+def _serialize_json(value: SrtSettingsRequest) -> dict:
     out: dict = {}
     if "srt_caller_sources" in value:
         import capo_medialive.types.__list_of_srt_caller_source_request
 
         out["srtCallerSources"] = (
-            capo_medialive.types.__list_of_srt_caller_source_request.serialize_json(
+            capo_medialive.types.__list_of_srt_caller_source_request._serialize_json(
                 value["srt_caller_sources"]
             )
         )
@@ -33,7 +33,7 @@ def serialize_json(value: SrtSettingsRequest) -> dict:
         import capo_medialive.types.srt_listener_settings_request
 
         out["srtListenerSettings"] = (
-            capo_medialive.types.srt_listener_settings_request.serialize_json(
+            capo_medialive.types.srt_listener_settings_request._serialize_json(
                 value["srt_listener_settings"]
             )
         )

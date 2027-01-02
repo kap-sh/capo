@@ -21,7 +21,7 @@ QuickResponseDataProvider: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickResponseDataProvider) -> dict:
+def _serialize_json(value: QuickResponseDataProvider) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"QuickResponseDataProvider: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: QuickResponseDataProvider) -> dict:
         raise SerializationError("QuickResponseDataProvider: no variant present")
 
 
-def redact_sensitive(value: QuickResponseDataProvider) -> dict[str, Any]:
+def _redact_sensitive(value: QuickResponseDataProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

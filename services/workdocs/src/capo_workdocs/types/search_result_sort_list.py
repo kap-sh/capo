@@ -11,10 +11,10 @@ SearchResultSortList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResultSortList) -> list:
+def _serialize_json(value: SearchResultSortList) -> list:
     import capo_workdocs.types.search_sort_result
 
     out: list = []
     for item in value:
-        out.append(capo_workdocs.types.search_sort_result.serialize_json(item))
+        out.append(capo_workdocs.types.search_sort_result._serialize_json(item))
     return out

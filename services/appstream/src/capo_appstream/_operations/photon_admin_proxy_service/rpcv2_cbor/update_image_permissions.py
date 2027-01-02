@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "LimitExceededException":
-            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotAvailableException":
-            raise capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException.from_cbor(
+            raise capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -108,7 +108,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_appstream.types.update_image_permissions_request.serialize_cbor(input_)
+        capo_appstream.types.update_image_permissions_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

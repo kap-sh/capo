@@ -16,11 +16,11 @@ class DeprovisionIpamByoasnResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeprovisionIpamByoasnResult:
+def _deserialize_ec2_query(el: Element) -> DeprovisionIpamByoasnResult:
     out: DeprovisionIpamByoasnResult = {}  # type: ignore[typeddict-item]
     child_byoasn = el.find("byoasn")
     if child_byoasn is not None:
         import capo_ec2.types.byoasn
 
-        out["byoasn"] = capo_ec2.types.byoasn.deserialize_ec2_query(child_byoasn)
+        out["byoasn"] = capo_ec2.types.byoasn._deserialize_ec2_query(child_byoasn)
     return out

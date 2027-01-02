@@ -19,7 +19,7 @@ class ListCustomModelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomModelsResponse:
+def _deserialize_json(data: dict) -> ListCustomModelsResponse:
     out: ListCustomModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListCustomModelsResponse:
         import capo_bedrock.types.custom_model_summary_list
 
         out["model_summaries"] = (
-            capo_bedrock.types.custom_model_summary_list.deserialize_json(
+            capo_bedrock.types.custom_model_summary_list._deserialize_json(
                 data["modelSummaries"]
             )
         )

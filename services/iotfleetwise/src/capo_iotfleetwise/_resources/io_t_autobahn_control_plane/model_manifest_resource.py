@@ -96,7 +96,7 @@ class ModelManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateModelManifest")
         )
         input_: capo_iotfleetwise.types.create_model_manifest_request.CreateModelManifestRequest = {
@@ -151,7 +151,7 @@ class ModelManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetModelManifest")
         )
         input_: capo_iotfleetwise.types.get_model_manifest_request.GetModelManifestRequest = {
@@ -214,7 +214,7 @@ class ModelManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateModelManifest")
         )
         input_: capo_iotfleetwise.types.update_model_manifest_request.UpdateModelManifestRequest = {
@@ -271,7 +271,7 @@ class ModelManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteModelManifest")
         )
         input_: capo_iotfleetwise.types.delete_model_manifest_request.DeleteModelManifestRequest = {
@@ -327,7 +327,7 @@ class ModelManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListModelManifests")
         )
         input_: capo_iotfleetwise.types.list_model_manifests_request.ListModelManifestsRequest = {}
@@ -387,7 +387,7 @@ class ModelManifestResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListModelManifestNodes")
         )
         input_: capo_iotfleetwise.types.list_model_manifest_nodes_request.ListModelManifestNodesRequest = {
@@ -457,7 +457,7 @@ class AsyncModelManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateModelManifest")
         )
         input_: capo_iotfleetwise.types.create_model_manifest_request.CreateModelManifestRequest = {
@@ -513,7 +513,7 @@ class AsyncModelManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetModelManifest")
         )
         input_: capo_iotfleetwise.types.get_model_manifest_request.GetModelManifestRequest = {
@@ -577,7 +577,7 @@ class AsyncModelManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateModelManifest")
         )
         input_: capo_iotfleetwise.types.update_model_manifest_request.UpdateModelManifestRequest = {
@@ -635,7 +635,7 @@ class AsyncModelManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteModelManifest")
         )
         input_: capo_iotfleetwise.types.delete_model_manifest_request.DeleteModelManifestRequest = {
@@ -692,7 +692,7 @@ class AsyncModelManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListModelManifests")
         )
         input_: capo_iotfleetwise.types.list_model_manifests_request.ListModelManifestsRequest = {}
@@ -753,7 +753,7 @@ class AsyncModelManifestResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListModelManifestNodes")
         )
         input_: capo_iotfleetwise.types.list_model_manifest_nodes_request.ListModelManifestNodesRequest = {

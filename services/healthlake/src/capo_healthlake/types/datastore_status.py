@@ -15,9 +15,9 @@ DatastoreStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DatastoreStatus) -> str:
+def _serialize_aws_json_1_0(value: DatastoreStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> DatastoreStatus:
+def _deserialize_aws_json_1_0(data: str) -> DatastoreStatus:
     return cast(DatastoreStatus, data)

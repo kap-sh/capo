@@ -22,7 +22,7 @@ class CreateDomainNameRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainNameRequest) -> dict:
+def _serialize_json(value: CreateDomainNameRequest) -> dict:
     out: dict = {}
     out["domainName"] = value["domain_name"]
     out["certificateArn"] = value["certificate_arn"]
@@ -31,5 +31,5 @@ def serialize_json(value: CreateDomainNameRequest) -> dict:
     if "tags" in value:
         import capo_appsync.types.tag_map
 
-        out["tags"] = capo_appsync.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_appsync.types.tag_map._serialize_json(value["tags"])
     return out

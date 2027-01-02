@@ -16,26 +16,26 @@ class TableFieldImageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableFieldImageConfiguration) -> dict:
+def _serialize_json(value: TableFieldImageConfiguration) -> dict:
     out: dict = {}
     if "sizing_options" in value:
         import capo_quicksight.types.table_cell_image_sizing_configuration
 
         out["SizingOptions"] = (
-            capo_quicksight.types.table_cell_image_sizing_configuration.serialize_json(
+            capo_quicksight.types.table_cell_image_sizing_configuration._serialize_json(
                 value["sizing_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableFieldImageConfiguration:
+def _deserialize_json(data: dict) -> TableFieldImageConfiguration:
     out: TableFieldImageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SizingOptions") is not None:
         import capo_quicksight.types.table_cell_image_sizing_configuration
 
         out["sizing_options"] = (
-            capo_quicksight.types.table_cell_image_sizing_configuration.deserialize_json(
+            capo_quicksight.types.table_cell_image_sizing_configuration._deserialize_json(
                 data["SizingOptions"]
             )
         )

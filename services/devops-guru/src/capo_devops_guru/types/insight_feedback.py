@@ -19,20 +19,22 @@ class InsightFeedback(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightFeedback) -> dict:
+def _serialize_json(value: InsightFeedback) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
     if "feedback" in value:
         import capo_devops_guru.types.insight_feedback_option
 
-        out["Feedback"] = capo_devops_guru.types.insight_feedback_option.serialize_json(
-            value["feedback"]
+        out["Feedback"] = (
+            capo_devops_guru.types.insight_feedback_option._serialize_json(
+                value["feedback"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InsightFeedback:
+def _deserialize_json(data: dict) -> InsightFeedback:
     out: InsightFeedback = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -40,7 +42,7 @@ def deserialize_json(data: dict) -> InsightFeedback:
         import capo_devops_guru.types.insight_feedback_option
 
         out["feedback"] = (
-            capo_devops_guru.types.insight_feedback_option.deserialize_json(
+            capo_devops_guru.types.insight_feedback_option._deserialize_json(
                 data["Feedback"]
             )
         )

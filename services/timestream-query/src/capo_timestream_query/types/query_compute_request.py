@@ -19,13 +19,13 @@ class QueryComputeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: QueryComputeRequest) -> dict:
+def _serialize_aws_json_1_0(value: QueryComputeRequest) -> dict:
     out: dict = {}
     if "compute_mode" in value:
         import capo_timestream_query.types.compute_mode
 
         out["ComputeMode"] = (
-            capo_timestream_query.types.compute_mode.serialize_aws_json_1_0(
+            capo_timestream_query.types.compute_mode._serialize_aws_json_1_0(
                 value["compute_mode"]
             )
         )
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: QueryComputeRequest) -> dict:
         import capo_timestream_query.types.provisioned_capacity_request
 
         out["ProvisionedCapacity"] = (
-            capo_timestream_query.types.provisioned_capacity_request.serialize_aws_json_1_0(
+            capo_timestream_query.types.provisioned_capacity_request._serialize_aws_json_1_0(
                 value["provisioned_capacity"]
             )
         )

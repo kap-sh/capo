@@ -10,9 +10,9 @@ SpotAllocationStrategy: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SpotAllocationStrategy) -> str:
+def _serialize_aws_json_1_0(value: SpotAllocationStrategy) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> SpotAllocationStrategy:
+def _deserialize_aws_json_1_0(data: str) -> SpotAllocationStrategy:
     return cast(SpotAllocationStrategy, data)

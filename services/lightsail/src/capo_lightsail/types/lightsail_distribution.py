@@ -90,7 +90,7 @@ class LightsailDistribution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LightsailDistribution:
+def _deserialize_aws_json_1_1(data: dict) -> LightsailDistribution:
     out: LightsailDistribution = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -101,14 +101,14 @@ def deserialize_aws_json_1_1(data: dict) -> LightsailDistribution:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("location") is not None:
         import capo_lightsail.types.resource_location
 
         out["location"] = (
-            capo_lightsail.types.resource_location.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> LightsailDistribution:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> LightsailDistribution:
         import capo_lightsail.types.string_list
 
         out["alternative_domain_names"] = (
-            capo_lightsail.types.string_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.string_list._deserialize_aws_json_1_1(
                 data["alternativeDomainNames"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> LightsailDistribution:
     if data.get("origin") is not None:
         import capo_lightsail.types.origin
 
-        out["origin"] = capo_lightsail.types.origin.deserialize_aws_json_1_1(
+        out["origin"] = capo_lightsail.types.origin._deserialize_aws_json_1_1(
             data["origin"]
         )
     if data.get("originPublicDNS") is not None:
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> LightsailDistribution:
         import capo_lightsail.types.cache_behavior
 
         out["default_cache_behavior"] = (
-            capo_lightsail.types.cache_behavior.deserialize_aws_json_1_1(
+            capo_lightsail.types.cache_behavior._deserialize_aws_json_1_1(
                 data["defaultCacheBehavior"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> LightsailDistribution:
         import capo_lightsail.types.cache_settings
 
         out["cache_behavior_settings"] = (
-            capo_lightsail.types.cache_settings.deserialize_aws_json_1_1(
+            capo_lightsail.types.cache_settings._deserialize_aws_json_1_1(
                 data["cacheBehaviorSettings"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> LightsailDistribution:
         import capo_lightsail.types.cache_behavior_list
 
         out["cache_behaviors"] = (
-            capo_lightsail.types.cache_behavior_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.cache_behavior_list._deserialize_aws_json_1_1(
                 data["cacheBehaviors"]
             )
         )
@@ -176,14 +176,14 @@ def deserialize_aws_json_1_1(data: dict) -> LightsailDistribution:
         import capo_lightsail.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_lightsail.types.ip_address_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.ip_address_type._deserialize_aws_json_1_1(
                 data["ipAddressType"]
             )
         )
     if data.get("tags") is not None:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("viewerMinimumTlsProtocolVersion") is not None:
@@ -196,21 +196,21 @@ def deserialize_aws_json_1_1(data: dict) -> LightsailDistribution:
         import capo_lightsail.types.distribution_custom_error_response_list
 
         out["custom_error_responses"] = (
-            capo_lightsail.types.distribution_custom_error_response_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.distribution_custom_error_response_list._deserialize_aws_json_1_1(
                 data["customErrorResponses"]
             )
         )
     if data.get("waf") is not None:
         import capo_lightsail.types.waf_config
 
-        out["waf"] = capo_lightsail.types.waf_config.deserialize_aws_json_1_1(
+        out["waf"] = capo_lightsail.types.waf_config._deserialize_aws_json_1_1(
             data["waf"]
         )
     if data.get("subdomain") is not None:
         import capo_lightsail.types.lightsail_distribution_subdomain
 
         out["subdomain"] = (
-            capo_lightsail.types.lightsail_distribution_subdomain.deserialize_aws_json_1_1(
+            capo_lightsail.types.lightsail_distribution_subdomain._deserialize_aws_json_1_1(
                 data["subdomain"]
             )
         )

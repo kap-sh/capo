@@ -24,7 +24,7 @@ class ClassificationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClassificationDetails:
+def _deserialize_json(data: dict) -> ClassificationDetails:
     out: ClassificationDetails = {}  # type: ignore[typeddict-item]
     if data.get("detailedResultsLocation") is not None:
         out["detailed_results_location"] = data["detailedResultsLocation"]
@@ -35,13 +35,13 @@ def deserialize_json(data: dict) -> ClassificationDetails:
     if data.get("originType") is not None:
         import capo_macie2.types.origin_type
 
-        out["origin_type"] = capo_macie2.types.origin_type.deserialize_json(
+        out["origin_type"] = capo_macie2.types.origin_type._deserialize_json(
             data["originType"]
         )
     if data.get("result") is not None:
         import capo_macie2.types.classification_result
 
-        out["result"] = capo_macie2.types.classification_result.deserialize_json(
+        out["result"] = capo_macie2.types.classification_result._deserialize_json(
             data["result"]
         )
     return out

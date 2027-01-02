@@ -11,5 +11,5 @@ SpanFinishReasonList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpanFinishReasonList:
+def _deserialize_json(data: list) -> SpanFinishReasonList:
     return [item for item in data if item is not None]

@@ -16,12 +16,12 @@ class ScreenshotArguments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScreenshotArguments) -> dict:
+def _serialize_json(value: ScreenshotArguments) -> dict:
     out: dict = {}
     if "format" in value:
         import capo_bedrock_agentcore.types.screenshot_format
 
-        out["format"] = capo_bedrock_agentcore.types.screenshot_format.serialize_json(
+        out["format"] = capo_bedrock_agentcore.types.screenshot_format._serialize_json(
             value["format"]
         )
     return out

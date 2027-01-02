@@ -24,7 +24,7 @@ HarnessEnvironmentArtifact: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessEnvironmentArtifact) -> dict:
+def _serialize_json(value: HarnessEnvironmentArtifact) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessEnvironmentArtifact: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: HarnessEnvironmentArtifact) -> dict:
         import capo_bedrock_agentcore_control.types.container_configuration
 
         return {
-            "containerConfiguration": capo_bedrock_agentcore_control.types.container_configuration.serialize_json(
+            "containerConfiguration": capo_bedrock_agentcore_control.types.container_configuration._serialize_json(
                 value["containerConfiguration"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: HarnessEnvironmentArtifact) -> dict:
         raise SerializationError("HarnessEnvironmentArtifact: no variant present")
 
 
-def deserialize_json(data: dict) -> HarnessEnvironmentArtifact:
+def _deserialize_json(data: dict) -> HarnessEnvironmentArtifact:
     if data.get("containerConfiguration") is not None:
         import capo_bedrock_agentcore_control.types.container_configuration
 
         return {
-            "containerConfiguration": capo_bedrock_agentcore_control.types.container_configuration.deserialize_json(
+            "containerConfiguration": capo_bedrock_agentcore_control.types.container_configuration._deserialize_json(
                 data["containerConfiguration"]
             )
         }

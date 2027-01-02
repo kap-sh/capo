@@ -30,7 +30,7 @@ class CreateAssessmentFrameworkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssessmentFrameworkRequest) -> dict:
+def _serialize_json(value: CreateAssessmentFrameworkRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -40,18 +40,18 @@ def serialize_json(value: CreateAssessmentFrameworkRequest) -> dict:
     import capo_auditmanager.types.create_assessment_framework_control_sets
 
     out["controlSets"] = (
-        capo_auditmanager.types.create_assessment_framework_control_sets.serialize_json(
+        capo_auditmanager.types.create_assessment_framework_control_sets._serialize_json(
             value["control_sets"]
         )
     )
     if "tags" in value:
         import capo_auditmanager.types.tag_map
 
-        out["tags"] = capo_auditmanager.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_auditmanager.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateAssessmentFrameworkRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAssessmentFrameworkRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "compliance_type" in value:
         out["compliance_type"] = "*** Sensitive Data Redacted ***"

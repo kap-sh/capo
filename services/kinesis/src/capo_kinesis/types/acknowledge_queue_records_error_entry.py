@@ -20,7 +20,7 @@ class AcknowledgeQueueRecordsErrorEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcknowledgeQueueRecordsErrorEntry:
+def _deserialize_aws_json_1_1(data: dict) -> AcknowledgeQueueRecordsErrorEntry:
     out: AcknowledgeQueueRecordsErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("ReceiptHandle") is not None:
         out["receipt_handle"] = data["ReceiptHandle"]

@@ -44,12 +44,12 @@ JobEntity: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobEntity:
+def _deserialize_json(data: dict) -> JobEntity:
     if data.get("jobDetails") is not None:
         import capo_deadline.types.job_details_entity
 
         return {
-            "jobDetails": capo_deadline.types.job_details_entity.deserialize_json(
+            "jobDetails": capo_deadline.types.job_details_entity._deserialize_json(
                 data["jobDetails"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> JobEntity:
         import capo_deadline.types.job_attachment_details_entity
 
         return {
-            "jobAttachmentDetails": capo_deadline.types.job_attachment_details_entity.deserialize_json(
+            "jobAttachmentDetails": capo_deadline.types.job_attachment_details_entity._deserialize_json(
                 data["jobAttachmentDetails"]
             )
         }
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> JobEntity:
         import capo_deadline.types.step_details_entity
 
         return {
-            "stepDetails": capo_deadline.types.step_details_entity.deserialize_json(
+            "stepDetails": capo_deadline.types.step_details_entity._deserialize_json(
                 data["stepDetails"]
             )
         }
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> JobEntity:
         import capo_deadline.types.environment_details_entity
 
         return {
-            "environmentDetails": capo_deadline.types.environment_details_entity.deserialize_json(
+            "environmentDetails": capo_deadline.types.environment_details_entity._deserialize_json(
                 data["environmentDetails"]
             )
         }
@@ -86,33 +86,33 @@ def deserialize_json(data: dict) -> JobEntity:
         raise DeserializationError("JobEntity: no recognized variant key")
 
 
-def redact_sensitive(value: JobEntity) -> dict[str, Any]:
+def _redact_sensitive(value: JobEntity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "jobDetails" in value:
         import capo_deadline.types.job_details_entity
 
-        out["jobDetails"] = capo_deadline.types.job_details_entity.redact_sensitive(
+        out["jobDetails"] = capo_deadline.types.job_details_entity._redact_sensitive(
             value["jobDetails"]
         )
     if "jobAttachmentDetails" in value:
         import capo_deadline.types.job_attachment_details_entity
 
         out["jobAttachmentDetails"] = (
-            capo_deadline.types.job_attachment_details_entity.redact_sensitive(
+            capo_deadline.types.job_attachment_details_entity._redact_sensitive(
                 value["jobAttachmentDetails"]
             )
         )
     if "stepDetails" in value:
         import capo_deadline.types.step_details_entity
 
-        out["stepDetails"] = capo_deadline.types.step_details_entity.redact_sensitive(
+        out["stepDetails"] = capo_deadline.types.step_details_entity._redact_sensitive(
             value["stepDetails"]
         )
     if "environmentDetails" in value:
         import capo_deadline.types.environment_details_entity
 
         out["environmentDetails"] = (
-            capo_deadline.types.environment_details_entity.redact_sensitive(
+            capo_deadline.types.environment_details_entity._redact_sensitive(
                 value["environmentDetails"]
             )
         )

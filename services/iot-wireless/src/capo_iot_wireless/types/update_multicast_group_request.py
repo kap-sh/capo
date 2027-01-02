@@ -21,7 +21,7 @@ class UpdateMulticastGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMulticastGroupRequest) -> dict:
+def _serialize_json(value: UpdateMulticastGroupRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -30,7 +30,7 @@ def serialize_json(value: UpdateMulticastGroupRequest) -> dict:
     if "lo_ra_wan" in value:
         import capo_iot_wireless.types.lo_ra_wan_multicast
 
-        out["LoRaWAN"] = capo_iot_wireless.types.lo_ra_wan_multicast.serialize_json(
+        out["LoRaWAN"] = capo_iot_wireless.types.lo_ra_wan_multicast._serialize_json(
             value["lo_ra_wan"]
         )
     return out

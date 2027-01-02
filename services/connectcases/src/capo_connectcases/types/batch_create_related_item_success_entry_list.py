@@ -11,7 +11,7 @@ BatchCreateRelatedItemSuccessEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchCreateRelatedItemSuccessEntryList:
+def _deserialize_json(data: list) -> BatchCreateRelatedItemSuccessEntryList:
     import capo_connectcases.types.batch_create_related_item_success_entry
 
     out: BatchCreateRelatedItemSuccessEntryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchCreateRelatedItemSuccessEntryList:
         if item is None:
             continue
         out.append(
-            capo_connectcases.types.batch_create_related_item_success_entry.deserialize_json(
+            capo_connectcases.types.batch_create_related_item_success_entry._deserialize_json(
                 item
             )
         )

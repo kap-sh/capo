@@ -339,13 +339,13 @@ class CodeGenConfigurationNode(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
+def _serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
     out: dict = {}
     if "athena_connector_source" in value:
         import capo_glue.types.athena_connector_source
 
         out["AthenaConnectorSource"] = (
-            capo_glue.types.athena_connector_source.serialize_aws_json_1_1(
+            capo_glue.types.athena_connector_source._serialize_aws_json_1_1(
                 value["athena_connector_source"]
             )
         )
@@ -353,7 +353,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.jdbc_connector_source
 
         out["JDBCConnectorSource"] = (
-            capo_glue.types.jdbc_connector_source.serialize_aws_json_1_1(
+            capo_glue.types.jdbc_connector_source._serialize_aws_json_1_1(
                 value["jdbc_connector_source"]
             )
         )
@@ -361,47 +361,47 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.spark_connector_source
 
         out["SparkConnectorSource"] = (
-            capo_glue.types.spark_connector_source.serialize_aws_json_1_1(
+            capo_glue.types.spark_connector_source._serialize_aws_json_1_1(
                 value["spark_connector_source"]
             )
         )
     if "catalog_source" in value:
         import capo_glue.types.catalog_source
 
-        out["CatalogSource"] = capo_glue.types.catalog_source.serialize_aws_json_1_1(
+        out["CatalogSource"] = capo_glue.types.catalog_source._serialize_aws_json_1_1(
             value["catalog_source"]
         )
     if "redshift_source" in value:
         import capo_glue.types.redshift_source
 
-        out["RedshiftSource"] = capo_glue.types.redshift_source.serialize_aws_json_1_1(
+        out["RedshiftSource"] = capo_glue.types.redshift_source._serialize_aws_json_1_1(
             value["redshift_source"]
         )
     if "s3_catalog_source" in value:
         import capo_glue.types.s3_catalog_source
 
         out["S3CatalogSource"] = (
-            capo_glue.types.s3_catalog_source.serialize_aws_json_1_1(
+            capo_glue.types.s3_catalog_source._serialize_aws_json_1_1(
                 value["s3_catalog_source"]
             )
         )
     if "s3_csv_source" in value:
         import capo_glue.types.s3_csv_source
 
-        out["S3CsvSource"] = capo_glue.types.s3_csv_source.serialize_aws_json_1_1(
+        out["S3CsvSource"] = capo_glue.types.s3_csv_source._serialize_aws_json_1_1(
             value["s3_csv_source"]
         )
     if "s3_json_source" in value:
         import capo_glue.types.s3_json_source
 
-        out["S3JsonSource"] = capo_glue.types.s3_json_source.serialize_aws_json_1_1(
+        out["S3JsonSource"] = capo_glue.types.s3_json_source._serialize_aws_json_1_1(
             value["s3_json_source"]
         )
     if "s3_parquet_source" in value:
         import capo_glue.types.s3_parquet_source
 
         out["S3ParquetSource"] = (
-            capo_glue.types.s3_parquet_source.serialize_aws_json_1_1(
+            capo_glue.types.s3_parquet_source._serialize_aws_json_1_1(
                 value["s3_parquet_source"]
             )
         )
@@ -409,7 +409,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.relational_catalog_source
 
         out["RelationalCatalogSource"] = (
-            capo_glue.types.relational_catalog_source.serialize_aws_json_1_1(
+            capo_glue.types.relational_catalog_source._serialize_aws_json_1_1(
                 value["relational_catalog_source"]
             )
         )
@@ -417,7 +417,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.dynamo_db_catalog_source
 
         out["DynamoDBCatalogSource"] = (
-            capo_glue.types.dynamo_db_catalog_source.serialize_aws_json_1_1(
+            capo_glue.types.dynamo_db_catalog_source._serialize_aws_json_1_1(
                 value["dynamo_db_catalog_source"]
             )
         )
@@ -425,7 +425,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.jdbc_connector_target
 
         out["JDBCConnectorTarget"] = (
-            capo_glue.types.jdbc_connector_target.serialize_aws_json_1_1(
+            capo_glue.types.jdbc_connector_target._serialize_aws_json_1_1(
                 value["jdbc_connector_target"]
             )
         )
@@ -433,7 +433,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.spark_connector_target
 
         out["SparkConnectorTarget"] = (
-            capo_glue.types.spark_connector_target.serialize_aws_json_1_1(
+            capo_glue.types.spark_connector_target._serialize_aws_json_1_1(
                 value["spark_connector_target"]
             )
         )
@@ -441,21 +441,21 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.basic_catalog_target
 
         out["CatalogTarget"] = (
-            capo_glue.types.basic_catalog_target.serialize_aws_json_1_1(
+            capo_glue.types.basic_catalog_target._serialize_aws_json_1_1(
                 value["catalog_target"]
             )
         )
     if "redshift_target" in value:
         import capo_glue.types.redshift_target
 
-        out["RedshiftTarget"] = capo_glue.types.redshift_target.serialize_aws_json_1_1(
+        out["RedshiftTarget"] = capo_glue.types.redshift_target._serialize_aws_json_1_1(
             value["redshift_target"]
         )
     if "s3_catalog_target" in value:
         import capo_glue.types.s3_catalog_target
 
         out["S3CatalogTarget"] = (
-            capo_glue.types.s3_catalog_target.serialize_aws_json_1_1(
+            capo_glue.types.s3_catalog_target._serialize_aws_json_1_1(
                 value["s3_catalog_target"]
             )
         )
@@ -463,59 +463,61 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.s3_glue_parquet_target
 
         out["S3GlueParquetTarget"] = (
-            capo_glue.types.s3_glue_parquet_target.serialize_aws_json_1_1(
+            capo_glue.types.s3_glue_parquet_target._serialize_aws_json_1_1(
                 value["s3_glue_parquet_target"]
             )
         )
     if "s3_direct_target" in value:
         import capo_glue.types.s3_direct_target
 
-        out["S3DirectTarget"] = capo_glue.types.s3_direct_target.serialize_aws_json_1_1(
-            value["s3_direct_target"]
+        out["S3DirectTarget"] = (
+            capo_glue.types.s3_direct_target._serialize_aws_json_1_1(
+                value["s3_direct_target"]
+            )
         )
     if "apply_mapping" in value:
         import capo_glue.types.apply_mapping
 
-        out["ApplyMapping"] = capo_glue.types.apply_mapping.serialize_aws_json_1_1(
+        out["ApplyMapping"] = capo_glue.types.apply_mapping._serialize_aws_json_1_1(
             value["apply_mapping"]
         )
     if "select_fields" in value:
         import capo_glue.types.select_fields
 
-        out["SelectFields"] = capo_glue.types.select_fields.serialize_aws_json_1_1(
+        out["SelectFields"] = capo_glue.types.select_fields._serialize_aws_json_1_1(
             value["select_fields"]
         )
     if "drop_fields" in value:
         import capo_glue.types.drop_fields
 
-        out["DropFields"] = capo_glue.types.drop_fields.serialize_aws_json_1_1(
+        out["DropFields"] = capo_glue.types.drop_fields._serialize_aws_json_1_1(
             value["drop_fields"]
         )
     if "rename_field" in value:
         import capo_glue.types.rename_field
 
-        out["RenameField"] = capo_glue.types.rename_field.serialize_aws_json_1_1(
+        out["RenameField"] = capo_glue.types.rename_field._serialize_aws_json_1_1(
             value["rename_field"]
         )
     if "spigot" in value:
         import capo_glue.types.spigot
 
-        out["Spigot"] = capo_glue.types.spigot.serialize_aws_json_1_1(value["spigot"])
+        out["Spigot"] = capo_glue.types.spigot._serialize_aws_json_1_1(value["spigot"])
     if "join" in value:
         import capo_glue.types.join
 
-        out["Join"] = capo_glue.types.join.serialize_aws_json_1_1(value["join"])
+        out["Join"] = capo_glue.types.join._serialize_aws_json_1_1(value["join"])
     if "split_fields" in value:
         import capo_glue.types.split_fields
 
-        out["SplitFields"] = capo_glue.types.split_fields.serialize_aws_json_1_1(
+        out["SplitFields"] = capo_glue.types.split_fields._serialize_aws_json_1_1(
             value["split_fields"]
         )
     if "select_from_collection" in value:
         import capo_glue.types.select_from_collection
 
         out["SelectFromCollection"] = (
-            capo_glue.types.select_from_collection.serialize_aws_json_1_1(
+            capo_glue.types.select_from_collection._serialize_aws_json_1_1(
                 value["select_from_collection"]
             )
         )
@@ -523,31 +525,31 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.fill_missing_values
 
         out["FillMissingValues"] = (
-            capo_glue.types.fill_missing_values.serialize_aws_json_1_1(
+            capo_glue.types.fill_missing_values._serialize_aws_json_1_1(
                 value["fill_missing_values"]
             )
         )
     if "filter" in value:
         import capo_glue.types.filter
 
-        out["Filter"] = capo_glue.types.filter.serialize_aws_json_1_1(value["filter"])
+        out["Filter"] = capo_glue.types.filter._serialize_aws_json_1_1(value["filter"])
     if "custom_code" in value:
         import capo_glue.types.custom_code
 
-        out["CustomCode"] = capo_glue.types.custom_code.serialize_aws_json_1_1(
+        out["CustomCode"] = capo_glue.types.custom_code._serialize_aws_json_1_1(
             value["custom_code"]
         )
     if "spark_sql" in value:
         import capo_glue.types.spark_sql
 
-        out["SparkSQL"] = capo_glue.types.spark_sql.serialize_aws_json_1_1(
+        out["SparkSQL"] = capo_glue.types.spark_sql._serialize_aws_json_1_1(
             value["spark_sql"]
         )
     if "direct_kinesis_source" in value:
         import capo_glue.types.direct_kinesis_source
 
         out["DirectKinesisSource"] = (
-            capo_glue.types.direct_kinesis_source.serialize_aws_json_1_1(
+            capo_glue.types.direct_kinesis_source._serialize_aws_json_1_1(
                 value["direct_kinesis_source"]
             )
         )
@@ -555,7 +557,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.direct_kafka_source
 
         out["DirectKafkaSource"] = (
-            capo_glue.types.direct_kafka_source.serialize_aws_json_1_1(
+            capo_glue.types.direct_kafka_source._serialize_aws_json_1_1(
                 value["direct_kafka_source"]
             )
         )
@@ -563,7 +565,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.catalog_kinesis_source
 
         out["CatalogKinesisSource"] = (
-            capo_glue.types.catalog_kinesis_source.serialize_aws_json_1_1(
+            capo_glue.types.catalog_kinesis_source._serialize_aws_json_1_1(
                 value["catalog_kinesis_source"]
             )
         )
@@ -571,47 +573,49 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.catalog_kafka_source
 
         out["CatalogKafkaSource"] = (
-            capo_glue.types.catalog_kafka_source.serialize_aws_json_1_1(
+            capo_glue.types.catalog_kafka_source._serialize_aws_json_1_1(
                 value["catalog_kafka_source"]
             )
         )
     if "drop_null_fields" in value:
         import capo_glue.types.drop_null_fields
 
-        out["DropNullFields"] = capo_glue.types.drop_null_fields.serialize_aws_json_1_1(
-            value["drop_null_fields"]
+        out["DropNullFields"] = (
+            capo_glue.types.drop_null_fields._serialize_aws_json_1_1(
+                value["drop_null_fields"]
+            )
         )
     if "merge" in value:
         import capo_glue.types.merge
 
-        out["Merge"] = capo_glue.types.merge.serialize_aws_json_1_1(value["merge"])
+        out["Merge"] = capo_glue.types.merge._serialize_aws_json_1_1(value["merge"])
     if "union" in value:
         import capo_glue.types.union
 
-        out["Union"] = capo_glue.types.union.serialize_aws_json_1_1(value["union"])
+        out["Union"] = capo_glue.types.union._serialize_aws_json_1_1(value["union"])
     if "pii_detection" in value:
         import capo_glue.types.pii_detection
 
-        out["PIIDetection"] = capo_glue.types.pii_detection.serialize_aws_json_1_1(
+        out["PIIDetection"] = capo_glue.types.pii_detection._serialize_aws_json_1_1(
             value["pii_detection"]
         )
     if "aggregate" in value:
         import capo_glue.types.aggregate
 
-        out["Aggregate"] = capo_glue.types.aggregate.serialize_aws_json_1_1(
+        out["Aggregate"] = capo_glue.types.aggregate._serialize_aws_json_1_1(
             value["aggregate"]
         )
     if "drop_duplicates" in value:
         import capo_glue.types.drop_duplicates
 
-        out["DropDuplicates"] = capo_glue.types.drop_duplicates.serialize_aws_json_1_1(
+        out["DropDuplicates"] = capo_glue.types.drop_duplicates._serialize_aws_json_1_1(
             value["drop_duplicates"]
         )
     if "governed_catalog_target" in value:
         import capo_glue.types.governed_catalog_target
 
         out["GovernedCatalogTarget"] = (
-            capo_glue.types.governed_catalog_target.serialize_aws_json_1_1(
+            capo_glue.types.governed_catalog_target._serialize_aws_json_1_1(
                 value["governed_catalog_target"]
             )
         )
@@ -619,7 +623,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.governed_catalog_source
 
         out["GovernedCatalogSource"] = (
-            capo_glue.types.governed_catalog_source.serialize_aws_json_1_1(
+            capo_glue.types.governed_catalog_source._serialize_aws_json_1_1(
                 value["governed_catalog_source"]
             )
         )
@@ -627,7 +631,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.microsoft_sql_server_catalog_source
 
         out["MicrosoftSQLServerCatalogSource"] = (
-            capo_glue.types.microsoft_sql_server_catalog_source.serialize_aws_json_1_1(
+            capo_glue.types.microsoft_sql_server_catalog_source._serialize_aws_json_1_1(
                 value["microsoft_sql_server_catalog_source"]
             )
         )
@@ -635,7 +639,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.my_sql_catalog_source
 
         out["MySQLCatalogSource"] = (
-            capo_glue.types.my_sql_catalog_source.serialize_aws_json_1_1(
+            capo_glue.types.my_sql_catalog_source._serialize_aws_json_1_1(
                 value["my_sql_catalog_source"]
             )
         )
@@ -643,7 +647,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.oracle_sql_catalog_source
 
         out["OracleSQLCatalogSource"] = (
-            capo_glue.types.oracle_sql_catalog_source.serialize_aws_json_1_1(
+            capo_glue.types.oracle_sql_catalog_source._serialize_aws_json_1_1(
                 value["oracle_sql_catalog_source"]
             )
         )
@@ -651,7 +655,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.postgre_sql_catalog_source
 
         out["PostgreSQLCatalogSource"] = (
-            capo_glue.types.postgre_sql_catalog_source.serialize_aws_json_1_1(
+            capo_glue.types.postgre_sql_catalog_source._serialize_aws_json_1_1(
                 value["postgre_sql_catalog_source"]
             )
         )
@@ -659,7 +663,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.microsoft_sql_server_catalog_target
 
         out["MicrosoftSQLServerCatalogTarget"] = (
-            capo_glue.types.microsoft_sql_server_catalog_target.serialize_aws_json_1_1(
+            capo_glue.types.microsoft_sql_server_catalog_target._serialize_aws_json_1_1(
                 value["microsoft_sql_server_catalog_target"]
             )
         )
@@ -667,7 +671,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.my_sql_catalog_target
 
         out["MySQLCatalogTarget"] = (
-            capo_glue.types.my_sql_catalog_target.serialize_aws_json_1_1(
+            capo_glue.types.my_sql_catalog_target._serialize_aws_json_1_1(
                 value["my_sql_catalog_target"]
             )
         )
@@ -675,7 +679,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.oracle_sql_catalog_target
 
         out["OracleSQLCatalogTarget"] = (
-            capo_glue.types.oracle_sql_catalog_target.serialize_aws_json_1_1(
+            capo_glue.types.oracle_sql_catalog_target._serialize_aws_json_1_1(
                 value["oracle_sql_catalog_target"]
             )
         )
@@ -683,19 +687,19 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.postgre_sql_catalog_target
 
         out["PostgreSQLCatalogTarget"] = (
-            capo_glue.types.postgre_sql_catalog_target.serialize_aws_json_1_1(
+            capo_glue.types.postgre_sql_catalog_target._serialize_aws_json_1_1(
                 value["postgre_sql_catalog_target"]
             )
         )
     if "route" in value:
         import capo_glue.types.route
 
-        out["Route"] = capo_glue.types.route.serialize_aws_json_1_1(value["route"])
+        out["Route"] = capo_glue.types.route._serialize_aws_json_1_1(value["route"])
     if "dynamic_transform" in value:
         import capo_glue.types.dynamic_transform
 
         out["DynamicTransform"] = (
-            capo_glue.types.dynamic_transform.serialize_aws_json_1_1(
+            capo_glue.types.dynamic_transform._serialize_aws_json_1_1(
                 value["dynamic_transform"]
             )
         )
@@ -703,7 +707,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.evaluate_data_quality
 
         out["EvaluateDataQuality"] = (
-            capo_glue.types.evaluate_data_quality.serialize_aws_json_1_1(
+            capo_glue.types.evaluate_data_quality._serialize_aws_json_1_1(
                 value["evaluate_data_quality"]
             )
         )
@@ -711,7 +715,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.s3_catalog_hudi_source
 
         out["S3CatalogHudiSource"] = (
-            capo_glue.types.s3_catalog_hudi_source.serialize_aws_json_1_1(
+            capo_glue.types.s3_catalog_hudi_source._serialize_aws_json_1_1(
                 value["s3_catalog_hudi_source"]
             )
         )
@@ -719,21 +723,21 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.catalog_hudi_source
 
         out["CatalogHudiSource"] = (
-            capo_glue.types.catalog_hudi_source.serialize_aws_json_1_1(
+            capo_glue.types.catalog_hudi_source._serialize_aws_json_1_1(
                 value["catalog_hudi_source"]
             )
         )
     if "s3_hudi_source" in value:
         import capo_glue.types.s3_hudi_source
 
-        out["S3HudiSource"] = capo_glue.types.s3_hudi_source.serialize_aws_json_1_1(
+        out["S3HudiSource"] = capo_glue.types.s3_hudi_source._serialize_aws_json_1_1(
             value["s3_hudi_source"]
         )
     if "s3_hudi_catalog_target" in value:
         import capo_glue.types.s3_hudi_catalog_target
 
         out["S3HudiCatalogTarget"] = (
-            capo_glue.types.s3_hudi_catalog_target.serialize_aws_json_1_1(
+            capo_glue.types.s3_hudi_catalog_target._serialize_aws_json_1_1(
                 value["s3_hudi_catalog_target"]
             )
         )
@@ -741,7 +745,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.s3_hudi_direct_target
 
         out["S3HudiDirectTarget"] = (
-            capo_glue.types.s3_hudi_direct_target.serialize_aws_json_1_1(
+            capo_glue.types.s3_hudi_direct_target._serialize_aws_json_1_1(
                 value["s3_hudi_direct_target"]
             )
         )
@@ -749,7 +753,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.direct_jdbc_source
 
         out["DirectJDBCSource"] = (
-            capo_glue.types.direct_jdbc_source.serialize_aws_json_1_1(
+            capo_glue.types.direct_jdbc_source._serialize_aws_json_1_1(
                 value["direct_jdbc_source"]
             )
         )
@@ -757,7 +761,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.s3_catalog_delta_source
 
         out["S3CatalogDeltaSource"] = (
-            capo_glue.types.s3_catalog_delta_source.serialize_aws_json_1_1(
+            capo_glue.types.s3_catalog_delta_source._serialize_aws_json_1_1(
                 value["s3_catalog_delta_source"]
             )
         )
@@ -765,21 +769,21 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.catalog_delta_source
 
         out["CatalogDeltaSource"] = (
-            capo_glue.types.catalog_delta_source.serialize_aws_json_1_1(
+            capo_glue.types.catalog_delta_source._serialize_aws_json_1_1(
                 value["catalog_delta_source"]
             )
         )
     if "s3_delta_source" in value:
         import capo_glue.types.s3_delta_source
 
-        out["S3DeltaSource"] = capo_glue.types.s3_delta_source.serialize_aws_json_1_1(
+        out["S3DeltaSource"] = capo_glue.types.s3_delta_source._serialize_aws_json_1_1(
             value["s3_delta_source"]
         )
     if "s3_delta_catalog_target" in value:
         import capo_glue.types.s3_delta_catalog_target
 
         out["S3DeltaCatalogTarget"] = (
-            capo_glue.types.s3_delta_catalog_target.serialize_aws_json_1_1(
+            capo_glue.types.s3_delta_catalog_target._serialize_aws_json_1_1(
                 value["s3_delta_catalog_target"]
             )
         )
@@ -787,7 +791,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.s3_delta_direct_target
 
         out["S3DeltaDirectTarget"] = (
-            capo_glue.types.s3_delta_direct_target.serialize_aws_json_1_1(
+            capo_glue.types.s3_delta_direct_target._serialize_aws_json_1_1(
                 value["s3_delta_direct_target"]
             )
         )
@@ -795,7 +799,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.amazon_redshift_source
 
         out["AmazonRedshiftSource"] = (
-            capo_glue.types.amazon_redshift_source.serialize_aws_json_1_1(
+            capo_glue.types.amazon_redshift_source._serialize_aws_json_1_1(
                 value["amazon_redshift_source"]
             )
         )
@@ -803,7 +807,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.amazon_redshift_target
 
         out["AmazonRedshiftTarget"] = (
-            capo_glue.types.amazon_redshift_target.serialize_aws_json_1_1(
+            capo_glue.types.amazon_redshift_target._serialize_aws_json_1_1(
                 value["amazon_redshift_target"]
             )
         )
@@ -811,19 +815,19 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.evaluate_data_quality_multi_frame
 
         out["EvaluateDataQualityMultiFrame"] = (
-            capo_glue.types.evaluate_data_quality_multi_frame.serialize_aws_json_1_1(
+            capo_glue.types.evaluate_data_quality_multi_frame._serialize_aws_json_1_1(
                 value["evaluate_data_quality_multi_frame"]
             )
         )
     if "recipe" in value:
         import capo_glue.types.recipe
 
-        out["Recipe"] = capo_glue.types.recipe.serialize_aws_json_1_1(value["recipe"])
+        out["Recipe"] = capo_glue.types.recipe._serialize_aws_json_1_1(value["recipe"])
     if "snowflake_source" in value:
         import capo_glue.types.snowflake_source
 
         out["SnowflakeSource"] = (
-            capo_glue.types.snowflake_source.serialize_aws_json_1_1(
+            capo_glue.types.snowflake_source._serialize_aws_json_1_1(
                 value["snowflake_source"]
             )
         )
@@ -831,7 +835,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.snowflake_target
 
         out["SnowflakeTarget"] = (
-            capo_glue.types.snowflake_target.serialize_aws_json_1_1(
+            capo_glue.types.snowflake_target._serialize_aws_json_1_1(
                 value["snowflake_target"]
             )
         )
@@ -839,7 +843,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.connector_data_source
 
         out["ConnectorDataSource"] = (
-            capo_glue.types.connector_data_source.serialize_aws_json_1_1(
+            capo_glue.types.connector_data_source._serialize_aws_json_1_1(
                 value["connector_data_source"]
             )
         )
@@ -847,7 +851,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.connector_data_target
 
         out["ConnectorDataTarget"] = (
-            capo_glue.types.connector_data_target.serialize_aws_json_1_1(
+            capo_glue.types.connector_data_target._serialize_aws_json_1_1(
                 value["connector_data_target"]
             )
         )
@@ -855,7 +859,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.s3_catalog_iceberg_source
 
         out["S3CatalogIcebergSource"] = (
-            capo_glue.types.s3_catalog_iceberg_source.serialize_aws_json_1_1(
+            capo_glue.types.s3_catalog_iceberg_source._serialize_aws_json_1_1(
                 value["s3_catalog_iceberg_source"]
             )
         )
@@ -863,7 +867,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.catalog_iceberg_source
 
         out["CatalogIcebergSource"] = (
-            capo_glue.types.catalog_iceberg_source.serialize_aws_json_1_1(
+            capo_glue.types.catalog_iceberg_source._serialize_aws_json_1_1(
                 value["catalog_iceberg_source"]
             )
         )
@@ -871,7 +875,7 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.s3_iceberg_catalog_target
 
         out["S3IcebergCatalogTarget"] = (
-            capo_glue.types.s3_iceberg_catalog_target.serialize_aws_json_1_1(
+            capo_glue.types.s3_iceberg_catalog_target._serialize_aws_json_1_1(
                 value["s3_iceberg_catalog_target"]
             )
         )
@@ -879,21 +883,21 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.s3_iceberg_direct_target
 
         out["S3IcebergDirectTarget"] = (
-            capo_glue.types.s3_iceberg_direct_target.serialize_aws_json_1_1(
+            capo_glue.types.s3_iceberg_direct_target._serialize_aws_json_1_1(
                 value["s3_iceberg_direct_target"]
             )
         )
     if "s3_excel_source" in value:
         import capo_glue.types.s3_excel_source
 
-        out["S3ExcelSource"] = capo_glue.types.s3_excel_source.serialize_aws_json_1_1(
+        out["S3ExcelSource"] = capo_glue.types.s3_excel_source._serialize_aws_json_1_1(
             value["s3_excel_source"]
         )
     if "s3_hyper_direct_target" in value:
         import capo_glue.types.s3_hyper_direct_target
 
         out["S3HyperDirectTarget"] = (
-            capo_glue.types.s3_hyper_direct_target.serialize_aws_json_1_1(
+            capo_glue.types.s3_hyper_direct_target._serialize_aws_json_1_1(
                 value["s3_hyper_direct_target"]
             )
         )
@@ -901,20 +905,20 @@ def serialize_aws_json_1_1(value: CodeGenConfigurationNode) -> dict:
         import capo_glue.types.dynamo_dbelt_connector_source
 
         out["DynamoDBELTConnectorSource"] = (
-            capo_glue.types.dynamo_dbelt_connector_source.serialize_aws_json_1_1(
+            capo_glue.types.dynamo_dbelt_connector_source._serialize_aws_json_1_1(
                 value["dynamo_dbelt_connector_source"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
+def _deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
     out: CodeGenConfigurationNode = {}  # type: ignore[typeddict-item]
     if data.get("AthenaConnectorSource") is not None:
         import capo_glue.types.athena_connector_source
 
         out["athena_connector_source"] = (
-            capo_glue.types.athena_connector_source.deserialize_aws_json_1_1(
+            capo_glue.types.athena_connector_source._deserialize_aws_json_1_1(
                 data["AthenaConnectorSource"]
             )
         )
@@ -922,7 +926,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.jdbc_connector_source
 
         out["jdbc_connector_source"] = (
-            capo_glue.types.jdbc_connector_source.deserialize_aws_json_1_1(
+            capo_glue.types.jdbc_connector_source._deserialize_aws_json_1_1(
                 data["JDBCConnectorSource"]
             )
         )
@@ -930,21 +934,23 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.spark_connector_source
 
         out["spark_connector_source"] = (
-            capo_glue.types.spark_connector_source.deserialize_aws_json_1_1(
+            capo_glue.types.spark_connector_source._deserialize_aws_json_1_1(
                 data["SparkConnectorSource"]
             )
         )
     if data.get("CatalogSource") is not None:
         import capo_glue.types.catalog_source
 
-        out["catalog_source"] = capo_glue.types.catalog_source.deserialize_aws_json_1_1(
-            data["CatalogSource"]
+        out["catalog_source"] = (
+            capo_glue.types.catalog_source._deserialize_aws_json_1_1(
+                data["CatalogSource"]
+            )
         )
     if data.get("RedshiftSource") is not None:
         import capo_glue.types.redshift_source
 
         out["redshift_source"] = (
-            capo_glue.types.redshift_source.deserialize_aws_json_1_1(
+            capo_glue.types.redshift_source._deserialize_aws_json_1_1(
                 data["RedshiftSource"]
             )
         )
@@ -952,27 +958,29 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_catalog_source
 
         out["s3_catalog_source"] = (
-            capo_glue.types.s3_catalog_source.deserialize_aws_json_1_1(
+            capo_glue.types.s3_catalog_source._deserialize_aws_json_1_1(
                 data["S3CatalogSource"]
             )
         )
     if data.get("S3CsvSource") is not None:
         import capo_glue.types.s3_csv_source
 
-        out["s3_csv_source"] = capo_glue.types.s3_csv_source.deserialize_aws_json_1_1(
+        out["s3_csv_source"] = capo_glue.types.s3_csv_source._deserialize_aws_json_1_1(
             data["S3CsvSource"]
         )
     if data.get("S3JsonSource") is not None:
         import capo_glue.types.s3_json_source
 
-        out["s3_json_source"] = capo_glue.types.s3_json_source.deserialize_aws_json_1_1(
-            data["S3JsonSource"]
+        out["s3_json_source"] = (
+            capo_glue.types.s3_json_source._deserialize_aws_json_1_1(
+                data["S3JsonSource"]
+            )
         )
     if data.get("S3ParquetSource") is not None:
         import capo_glue.types.s3_parquet_source
 
         out["s3_parquet_source"] = (
-            capo_glue.types.s3_parquet_source.deserialize_aws_json_1_1(
+            capo_glue.types.s3_parquet_source._deserialize_aws_json_1_1(
                 data["S3ParquetSource"]
             )
         )
@@ -980,7 +988,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.relational_catalog_source
 
         out["relational_catalog_source"] = (
-            capo_glue.types.relational_catalog_source.deserialize_aws_json_1_1(
+            capo_glue.types.relational_catalog_source._deserialize_aws_json_1_1(
                 data["RelationalCatalogSource"]
             )
         )
@@ -988,7 +996,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.dynamo_db_catalog_source
 
         out["dynamo_db_catalog_source"] = (
-            capo_glue.types.dynamo_db_catalog_source.deserialize_aws_json_1_1(
+            capo_glue.types.dynamo_db_catalog_source._deserialize_aws_json_1_1(
                 data["DynamoDBCatalogSource"]
             )
         )
@@ -996,7 +1004,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.jdbc_connector_target
 
         out["jdbc_connector_target"] = (
-            capo_glue.types.jdbc_connector_target.deserialize_aws_json_1_1(
+            capo_glue.types.jdbc_connector_target._deserialize_aws_json_1_1(
                 data["JDBCConnectorTarget"]
             )
         )
@@ -1004,7 +1012,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.spark_connector_target
 
         out["spark_connector_target"] = (
-            capo_glue.types.spark_connector_target.deserialize_aws_json_1_1(
+            capo_glue.types.spark_connector_target._deserialize_aws_json_1_1(
                 data["SparkConnectorTarget"]
             )
         )
@@ -1012,7 +1020,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.basic_catalog_target
 
         out["catalog_target"] = (
-            capo_glue.types.basic_catalog_target.deserialize_aws_json_1_1(
+            capo_glue.types.basic_catalog_target._deserialize_aws_json_1_1(
                 data["CatalogTarget"]
             )
         )
@@ -1020,7 +1028,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.redshift_target
 
         out["redshift_target"] = (
-            capo_glue.types.redshift_target.deserialize_aws_json_1_1(
+            capo_glue.types.redshift_target._deserialize_aws_json_1_1(
                 data["RedshiftTarget"]
             )
         )
@@ -1028,7 +1036,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_catalog_target
 
         out["s3_catalog_target"] = (
-            capo_glue.types.s3_catalog_target.deserialize_aws_json_1_1(
+            capo_glue.types.s3_catalog_target._deserialize_aws_json_1_1(
                 data["S3CatalogTarget"]
             )
         )
@@ -1036,7 +1044,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_glue_parquet_target
 
         out["s3_glue_parquet_target"] = (
-            capo_glue.types.s3_glue_parquet_target.deserialize_aws_json_1_1(
+            capo_glue.types.s3_glue_parquet_target._deserialize_aws_json_1_1(
                 data["S3GlueParquetTarget"]
             )
         )
@@ -1044,53 +1052,53 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_direct_target
 
         out["s3_direct_target"] = (
-            capo_glue.types.s3_direct_target.deserialize_aws_json_1_1(
+            capo_glue.types.s3_direct_target._deserialize_aws_json_1_1(
                 data["S3DirectTarget"]
             )
         )
     if data.get("ApplyMapping") is not None:
         import capo_glue.types.apply_mapping
 
-        out["apply_mapping"] = capo_glue.types.apply_mapping.deserialize_aws_json_1_1(
+        out["apply_mapping"] = capo_glue.types.apply_mapping._deserialize_aws_json_1_1(
             data["ApplyMapping"]
         )
     if data.get("SelectFields") is not None:
         import capo_glue.types.select_fields
 
-        out["select_fields"] = capo_glue.types.select_fields.deserialize_aws_json_1_1(
+        out["select_fields"] = capo_glue.types.select_fields._deserialize_aws_json_1_1(
             data["SelectFields"]
         )
     if data.get("DropFields") is not None:
         import capo_glue.types.drop_fields
 
-        out["drop_fields"] = capo_glue.types.drop_fields.deserialize_aws_json_1_1(
+        out["drop_fields"] = capo_glue.types.drop_fields._deserialize_aws_json_1_1(
             data["DropFields"]
         )
     if data.get("RenameField") is not None:
         import capo_glue.types.rename_field
 
-        out["rename_field"] = capo_glue.types.rename_field.deserialize_aws_json_1_1(
+        out["rename_field"] = capo_glue.types.rename_field._deserialize_aws_json_1_1(
             data["RenameField"]
         )
     if data.get("Spigot") is not None:
         import capo_glue.types.spigot
 
-        out["spigot"] = capo_glue.types.spigot.deserialize_aws_json_1_1(data["Spigot"])
+        out["spigot"] = capo_glue.types.spigot._deserialize_aws_json_1_1(data["Spigot"])
     if data.get("Join") is not None:
         import capo_glue.types.join
 
-        out["join"] = capo_glue.types.join.deserialize_aws_json_1_1(data["Join"])
+        out["join"] = capo_glue.types.join._deserialize_aws_json_1_1(data["Join"])
     if data.get("SplitFields") is not None:
         import capo_glue.types.split_fields
 
-        out["split_fields"] = capo_glue.types.split_fields.deserialize_aws_json_1_1(
+        out["split_fields"] = capo_glue.types.split_fields._deserialize_aws_json_1_1(
             data["SplitFields"]
         )
     if data.get("SelectFromCollection") is not None:
         import capo_glue.types.select_from_collection
 
         out["select_from_collection"] = (
-            capo_glue.types.select_from_collection.deserialize_aws_json_1_1(
+            capo_glue.types.select_from_collection._deserialize_aws_json_1_1(
                 data["SelectFromCollection"]
             )
         )
@@ -1098,31 +1106,31 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.fill_missing_values
 
         out["fill_missing_values"] = (
-            capo_glue.types.fill_missing_values.deserialize_aws_json_1_1(
+            capo_glue.types.fill_missing_values._deserialize_aws_json_1_1(
                 data["FillMissingValues"]
             )
         )
     if data.get("Filter") is not None:
         import capo_glue.types.filter
 
-        out["filter"] = capo_glue.types.filter.deserialize_aws_json_1_1(data["Filter"])
+        out["filter"] = capo_glue.types.filter._deserialize_aws_json_1_1(data["Filter"])
     if data.get("CustomCode") is not None:
         import capo_glue.types.custom_code
 
-        out["custom_code"] = capo_glue.types.custom_code.deserialize_aws_json_1_1(
+        out["custom_code"] = capo_glue.types.custom_code._deserialize_aws_json_1_1(
             data["CustomCode"]
         )
     if data.get("SparkSQL") is not None:
         import capo_glue.types.spark_sql
 
-        out["spark_sql"] = capo_glue.types.spark_sql.deserialize_aws_json_1_1(
+        out["spark_sql"] = capo_glue.types.spark_sql._deserialize_aws_json_1_1(
             data["SparkSQL"]
         )
     if data.get("DirectKinesisSource") is not None:
         import capo_glue.types.direct_kinesis_source
 
         out["direct_kinesis_source"] = (
-            capo_glue.types.direct_kinesis_source.deserialize_aws_json_1_1(
+            capo_glue.types.direct_kinesis_source._deserialize_aws_json_1_1(
                 data["DirectKinesisSource"]
             )
         )
@@ -1130,7 +1138,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.direct_kafka_source
 
         out["direct_kafka_source"] = (
-            capo_glue.types.direct_kafka_source.deserialize_aws_json_1_1(
+            capo_glue.types.direct_kafka_source._deserialize_aws_json_1_1(
                 data["DirectKafkaSource"]
             )
         )
@@ -1138,7 +1146,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.catalog_kinesis_source
 
         out["catalog_kinesis_source"] = (
-            capo_glue.types.catalog_kinesis_source.deserialize_aws_json_1_1(
+            capo_glue.types.catalog_kinesis_source._deserialize_aws_json_1_1(
                 data["CatalogKinesisSource"]
             )
         )
@@ -1146,7 +1154,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.catalog_kafka_source
 
         out["catalog_kafka_source"] = (
-            capo_glue.types.catalog_kafka_source.deserialize_aws_json_1_1(
+            capo_glue.types.catalog_kafka_source._deserialize_aws_json_1_1(
                 data["CatalogKafkaSource"]
             )
         )
@@ -1154,35 +1162,35 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.drop_null_fields
 
         out["drop_null_fields"] = (
-            capo_glue.types.drop_null_fields.deserialize_aws_json_1_1(
+            capo_glue.types.drop_null_fields._deserialize_aws_json_1_1(
                 data["DropNullFields"]
             )
         )
     if data.get("Merge") is not None:
         import capo_glue.types.merge
 
-        out["merge"] = capo_glue.types.merge.deserialize_aws_json_1_1(data["Merge"])
+        out["merge"] = capo_glue.types.merge._deserialize_aws_json_1_1(data["Merge"])
     if data.get("Union") is not None:
         import capo_glue.types.union
 
-        out["union"] = capo_glue.types.union.deserialize_aws_json_1_1(data["Union"])
+        out["union"] = capo_glue.types.union._deserialize_aws_json_1_1(data["Union"])
     if data.get("PIIDetection") is not None:
         import capo_glue.types.pii_detection
 
-        out["pii_detection"] = capo_glue.types.pii_detection.deserialize_aws_json_1_1(
+        out["pii_detection"] = capo_glue.types.pii_detection._deserialize_aws_json_1_1(
             data["PIIDetection"]
         )
     if data.get("Aggregate") is not None:
         import capo_glue.types.aggregate
 
-        out["aggregate"] = capo_glue.types.aggregate.deserialize_aws_json_1_1(
+        out["aggregate"] = capo_glue.types.aggregate._deserialize_aws_json_1_1(
             data["Aggregate"]
         )
     if data.get("DropDuplicates") is not None:
         import capo_glue.types.drop_duplicates
 
         out["drop_duplicates"] = (
-            capo_glue.types.drop_duplicates.deserialize_aws_json_1_1(
+            capo_glue.types.drop_duplicates._deserialize_aws_json_1_1(
                 data["DropDuplicates"]
             )
         )
@@ -1190,7 +1198,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.governed_catalog_target
 
         out["governed_catalog_target"] = (
-            capo_glue.types.governed_catalog_target.deserialize_aws_json_1_1(
+            capo_glue.types.governed_catalog_target._deserialize_aws_json_1_1(
                 data["GovernedCatalogTarget"]
             )
         )
@@ -1198,7 +1206,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.governed_catalog_source
 
         out["governed_catalog_source"] = (
-            capo_glue.types.governed_catalog_source.deserialize_aws_json_1_1(
+            capo_glue.types.governed_catalog_source._deserialize_aws_json_1_1(
                 data["GovernedCatalogSource"]
             )
         )
@@ -1206,7 +1214,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.microsoft_sql_server_catalog_source
 
         out["microsoft_sql_server_catalog_source"] = (
-            capo_glue.types.microsoft_sql_server_catalog_source.deserialize_aws_json_1_1(
+            capo_glue.types.microsoft_sql_server_catalog_source._deserialize_aws_json_1_1(
                 data["MicrosoftSQLServerCatalogSource"]
             )
         )
@@ -1214,7 +1222,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.my_sql_catalog_source
 
         out["my_sql_catalog_source"] = (
-            capo_glue.types.my_sql_catalog_source.deserialize_aws_json_1_1(
+            capo_glue.types.my_sql_catalog_source._deserialize_aws_json_1_1(
                 data["MySQLCatalogSource"]
             )
         )
@@ -1222,7 +1230,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.oracle_sql_catalog_source
 
         out["oracle_sql_catalog_source"] = (
-            capo_glue.types.oracle_sql_catalog_source.deserialize_aws_json_1_1(
+            capo_glue.types.oracle_sql_catalog_source._deserialize_aws_json_1_1(
                 data["OracleSQLCatalogSource"]
             )
         )
@@ -1230,7 +1238,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.postgre_sql_catalog_source
 
         out["postgre_sql_catalog_source"] = (
-            capo_glue.types.postgre_sql_catalog_source.deserialize_aws_json_1_1(
+            capo_glue.types.postgre_sql_catalog_source._deserialize_aws_json_1_1(
                 data["PostgreSQLCatalogSource"]
             )
         )
@@ -1238,7 +1246,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.microsoft_sql_server_catalog_target
 
         out["microsoft_sql_server_catalog_target"] = (
-            capo_glue.types.microsoft_sql_server_catalog_target.deserialize_aws_json_1_1(
+            capo_glue.types.microsoft_sql_server_catalog_target._deserialize_aws_json_1_1(
                 data["MicrosoftSQLServerCatalogTarget"]
             )
         )
@@ -1246,7 +1254,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.my_sql_catalog_target
 
         out["my_sql_catalog_target"] = (
-            capo_glue.types.my_sql_catalog_target.deserialize_aws_json_1_1(
+            capo_glue.types.my_sql_catalog_target._deserialize_aws_json_1_1(
                 data["MySQLCatalogTarget"]
             )
         )
@@ -1254,7 +1262,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.oracle_sql_catalog_target
 
         out["oracle_sql_catalog_target"] = (
-            capo_glue.types.oracle_sql_catalog_target.deserialize_aws_json_1_1(
+            capo_glue.types.oracle_sql_catalog_target._deserialize_aws_json_1_1(
                 data["OracleSQLCatalogTarget"]
             )
         )
@@ -1262,19 +1270,19 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.postgre_sql_catalog_target
 
         out["postgre_sql_catalog_target"] = (
-            capo_glue.types.postgre_sql_catalog_target.deserialize_aws_json_1_1(
+            capo_glue.types.postgre_sql_catalog_target._deserialize_aws_json_1_1(
                 data["PostgreSQLCatalogTarget"]
             )
         )
     if data.get("Route") is not None:
         import capo_glue.types.route
 
-        out["route"] = capo_glue.types.route.deserialize_aws_json_1_1(data["Route"])
+        out["route"] = capo_glue.types.route._deserialize_aws_json_1_1(data["Route"])
     if data.get("DynamicTransform") is not None:
         import capo_glue.types.dynamic_transform
 
         out["dynamic_transform"] = (
-            capo_glue.types.dynamic_transform.deserialize_aws_json_1_1(
+            capo_glue.types.dynamic_transform._deserialize_aws_json_1_1(
                 data["DynamicTransform"]
             )
         )
@@ -1282,7 +1290,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.evaluate_data_quality
 
         out["evaluate_data_quality"] = (
-            capo_glue.types.evaluate_data_quality.deserialize_aws_json_1_1(
+            capo_glue.types.evaluate_data_quality._deserialize_aws_json_1_1(
                 data["EvaluateDataQuality"]
             )
         )
@@ -1290,7 +1298,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_catalog_hudi_source
 
         out["s3_catalog_hudi_source"] = (
-            capo_glue.types.s3_catalog_hudi_source.deserialize_aws_json_1_1(
+            capo_glue.types.s3_catalog_hudi_source._deserialize_aws_json_1_1(
                 data["S3CatalogHudiSource"]
             )
         )
@@ -1298,21 +1306,23 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.catalog_hudi_source
 
         out["catalog_hudi_source"] = (
-            capo_glue.types.catalog_hudi_source.deserialize_aws_json_1_1(
+            capo_glue.types.catalog_hudi_source._deserialize_aws_json_1_1(
                 data["CatalogHudiSource"]
             )
         )
     if data.get("S3HudiSource") is not None:
         import capo_glue.types.s3_hudi_source
 
-        out["s3_hudi_source"] = capo_glue.types.s3_hudi_source.deserialize_aws_json_1_1(
-            data["S3HudiSource"]
+        out["s3_hudi_source"] = (
+            capo_glue.types.s3_hudi_source._deserialize_aws_json_1_1(
+                data["S3HudiSource"]
+            )
         )
     if data.get("S3HudiCatalogTarget") is not None:
         import capo_glue.types.s3_hudi_catalog_target
 
         out["s3_hudi_catalog_target"] = (
-            capo_glue.types.s3_hudi_catalog_target.deserialize_aws_json_1_1(
+            capo_glue.types.s3_hudi_catalog_target._deserialize_aws_json_1_1(
                 data["S3HudiCatalogTarget"]
             )
         )
@@ -1320,7 +1330,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_hudi_direct_target
 
         out["s3_hudi_direct_target"] = (
-            capo_glue.types.s3_hudi_direct_target.deserialize_aws_json_1_1(
+            capo_glue.types.s3_hudi_direct_target._deserialize_aws_json_1_1(
                 data["S3HudiDirectTarget"]
             )
         )
@@ -1328,7 +1338,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.direct_jdbc_source
 
         out["direct_jdbc_source"] = (
-            capo_glue.types.direct_jdbc_source.deserialize_aws_json_1_1(
+            capo_glue.types.direct_jdbc_source._deserialize_aws_json_1_1(
                 data["DirectJDBCSource"]
             )
         )
@@ -1336,7 +1346,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_catalog_delta_source
 
         out["s3_catalog_delta_source"] = (
-            capo_glue.types.s3_catalog_delta_source.deserialize_aws_json_1_1(
+            capo_glue.types.s3_catalog_delta_source._deserialize_aws_json_1_1(
                 data["S3CatalogDeltaSource"]
             )
         )
@@ -1344,7 +1354,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.catalog_delta_source
 
         out["catalog_delta_source"] = (
-            capo_glue.types.catalog_delta_source.deserialize_aws_json_1_1(
+            capo_glue.types.catalog_delta_source._deserialize_aws_json_1_1(
                 data["CatalogDeltaSource"]
             )
         )
@@ -1352,7 +1362,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_delta_source
 
         out["s3_delta_source"] = (
-            capo_glue.types.s3_delta_source.deserialize_aws_json_1_1(
+            capo_glue.types.s3_delta_source._deserialize_aws_json_1_1(
                 data["S3DeltaSource"]
             )
         )
@@ -1360,7 +1370,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_delta_catalog_target
 
         out["s3_delta_catalog_target"] = (
-            capo_glue.types.s3_delta_catalog_target.deserialize_aws_json_1_1(
+            capo_glue.types.s3_delta_catalog_target._deserialize_aws_json_1_1(
                 data["S3DeltaCatalogTarget"]
             )
         )
@@ -1368,7 +1378,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_delta_direct_target
 
         out["s3_delta_direct_target"] = (
-            capo_glue.types.s3_delta_direct_target.deserialize_aws_json_1_1(
+            capo_glue.types.s3_delta_direct_target._deserialize_aws_json_1_1(
                 data["S3DeltaDirectTarget"]
             )
         )
@@ -1376,7 +1386,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.amazon_redshift_source
 
         out["amazon_redshift_source"] = (
-            capo_glue.types.amazon_redshift_source.deserialize_aws_json_1_1(
+            capo_glue.types.amazon_redshift_source._deserialize_aws_json_1_1(
                 data["AmazonRedshiftSource"]
             )
         )
@@ -1384,7 +1394,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.amazon_redshift_target
 
         out["amazon_redshift_target"] = (
-            capo_glue.types.amazon_redshift_target.deserialize_aws_json_1_1(
+            capo_glue.types.amazon_redshift_target._deserialize_aws_json_1_1(
                 data["AmazonRedshiftTarget"]
             )
         )
@@ -1392,19 +1402,19 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.evaluate_data_quality_multi_frame
 
         out["evaluate_data_quality_multi_frame"] = (
-            capo_glue.types.evaluate_data_quality_multi_frame.deserialize_aws_json_1_1(
+            capo_glue.types.evaluate_data_quality_multi_frame._deserialize_aws_json_1_1(
                 data["EvaluateDataQualityMultiFrame"]
             )
         )
     if data.get("Recipe") is not None:
         import capo_glue.types.recipe
 
-        out["recipe"] = capo_glue.types.recipe.deserialize_aws_json_1_1(data["Recipe"])
+        out["recipe"] = capo_glue.types.recipe._deserialize_aws_json_1_1(data["Recipe"])
     if data.get("SnowflakeSource") is not None:
         import capo_glue.types.snowflake_source
 
         out["snowflake_source"] = (
-            capo_glue.types.snowflake_source.deserialize_aws_json_1_1(
+            capo_glue.types.snowflake_source._deserialize_aws_json_1_1(
                 data["SnowflakeSource"]
             )
         )
@@ -1412,7 +1422,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.snowflake_target
 
         out["snowflake_target"] = (
-            capo_glue.types.snowflake_target.deserialize_aws_json_1_1(
+            capo_glue.types.snowflake_target._deserialize_aws_json_1_1(
                 data["SnowflakeTarget"]
             )
         )
@@ -1420,7 +1430,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.connector_data_source
 
         out["connector_data_source"] = (
-            capo_glue.types.connector_data_source.deserialize_aws_json_1_1(
+            capo_glue.types.connector_data_source._deserialize_aws_json_1_1(
                 data["ConnectorDataSource"]
             )
         )
@@ -1428,7 +1438,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.connector_data_target
 
         out["connector_data_target"] = (
-            capo_glue.types.connector_data_target.deserialize_aws_json_1_1(
+            capo_glue.types.connector_data_target._deserialize_aws_json_1_1(
                 data["ConnectorDataTarget"]
             )
         )
@@ -1436,7 +1446,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_catalog_iceberg_source
 
         out["s3_catalog_iceberg_source"] = (
-            capo_glue.types.s3_catalog_iceberg_source.deserialize_aws_json_1_1(
+            capo_glue.types.s3_catalog_iceberg_source._deserialize_aws_json_1_1(
                 data["S3CatalogIcebergSource"]
             )
         )
@@ -1444,7 +1454,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.catalog_iceberg_source
 
         out["catalog_iceberg_source"] = (
-            capo_glue.types.catalog_iceberg_source.deserialize_aws_json_1_1(
+            capo_glue.types.catalog_iceberg_source._deserialize_aws_json_1_1(
                 data["CatalogIcebergSource"]
             )
         )
@@ -1452,7 +1462,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_iceberg_catalog_target
 
         out["s3_iceberg_catalog_target"] = (
-            capo_glue.types.s3_iceberg_catalog_target.deserialize_aws_json_1_1(
+            capo_glue.types.s3_iceberg_catalog_target._deserialize_aws_json_1_1(
                 data["S3IcebergCatalogTarget"]
             )
         )
@@ -1460,7 +1470,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_iceberg_direct_target
 
         out["s3_iceberg_direct_target"] = (
-            capo_glue.types.s3_iceberg_direct_target.deserialize_aws_json_1_1(
+            capo_glue.types.s3_iceberg_direct_target._deserialize_aws_json_1_1(
                 data["S3IcebergDirectTarget"]
             )
         )
@@ -1468,7 +1478,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_excel_source
 
         out["s3_excel_source"] = (
-            capo_glue.types.s3_excel_source.deserialize_aws_json_1_1(
+            capo_glue.types.s3_excel_source._deserialize_aws_json_1_1(
                 data["S3ExcelSource"]
             )
         )
@@ -1476,7 +1486,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.s3_hyper_direct_target
 
         out["s3_hyper_direct_target"] = (
-            capo_glue.types.s3_hyper_direct_target.deserialize_aws_json_1_1(
+            capo_glue.types.s3_hyper_direct_target._deserialize_aws_json_1_1(
                 data["S3HyperDirectTarget"]
             )
         )
@@ -1484,7 +1494,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeGenConfigurationNode:
         import capo_glue.types.dynamo_dbelt_connector_source
 
         out["dynamo_dbelt_connector_source"] = (
-            capo_glue.types.dynamo_dbelt_connector_source.deserialize_aws_json_1_1(
+            capo_glue.types.dynamo_dbelt_connector_source._deserialize_aws_json_1_1(
                 data["DynamoDBELTConnectorSource"]
             )
         )

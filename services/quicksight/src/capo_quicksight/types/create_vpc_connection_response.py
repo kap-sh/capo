@@ -35,7 +35,7 @@ class CreateVPCConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateVPCConnectionResponse:
+def _deserialize_json(data: dict) -> CreateVPCConnectionResponse:
     out: CreateVPCConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CreateVPCConnectionResponse:
         import capo_quicksight.types.vpc_connection_resource_status
 
         out["creation_status"] = (
-            capo_quicksight.types.vpc_connection_resource_status.deserialize_json(
+            capo_quicksight.types.vpc_connection_resource_status._deserialize_json(
                 data["CreationStatus"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> CreateVPCConnectionResponse:
         import capo_quicksight.types.vpc_connection_availability_status
 
         out["availability_status"] = (
-            capo_quicksight.types.vpc_connection_availability_status.deserialize_json(
+            capo_quicksight.types.vpc_connection_availability_status._deserialize_json(
                 data["AvailabilityStatus"]
             )
         )

@@ -17,9 +17,9 @@ GeneratedTemplateStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> GeneratedTemplateStatus:
+def _from_query_text(text: str) -> GeneratedTemplateStatus:
     return cast(GeneratedTemplateStatus, text)
 
 
-def deserialize_query(el: Element) -> GeneratedTemplateStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> GeneratedTemplateStatus:
+    return _from_query_text(el.text or "")

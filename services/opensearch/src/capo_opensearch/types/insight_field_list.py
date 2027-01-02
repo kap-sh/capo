@@ -9,12 +9,12 @@ InsightFieldList: TypeAlias = list["capo_opensearch.types.insight_field.InsightF
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InsightFieldList:
+def _deserialize_json(data: list) -> InsightFieldList:
     import capo_opensearch.types.insight_field
 
     out: InsightFieldList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.insight_field.deserialize_json(item))
+        out.append(capo_opensearch.types.insight_field._deserialize_json(item))
     return out

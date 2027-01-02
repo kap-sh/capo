@@ -11,7 +11,7 @@ BatchAddClusterNodesErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchAddClusterNodesErrorList:
+def _deserialize_aws_json_1_1(data: list) -> BatchAddClusterNodesErrorList:
     import capo_sagemaker.types.batch_add_cluster_nodes_error
 
     out: BatchAddClusterNodesErrorList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BatchAddClusterNodesErrorList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.batch_add_cluster_nodes_error.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_add_cluster_nodes_error._deserialize_aws_json_1_1(
                 item
             )
         )

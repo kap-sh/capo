@@ -17,32 +17,32 @@ class ResponseInspectionStatusCode(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseInspectionStatusCode) -> dict:
+def _serialize_aws_json_1_1(value: ResponseInspectionStatusCode) -> dict:
     out: dict = {}
     import capo_wafv2.types.response_inspection_status_code_success_codes
 
     out["SuccessCodes"] = (
-        capo_wafv2.types.response_inspection_status_code_success_codes.serialize_aws_json_1_1(
+        capo_wafv2.types.response_inspection_status_code_success_codes._serialize_aws_json_1_1(
             value["success_codes"]
         )
     )
     import capo_wafv2.types.response_inspection_status_code_failure_codes
 
     out["FailureCodes"] = (
-        capo_wafv2.types.response_inspection_status_code_failure_codes.serialize_aws_json_1_1(
+        capo_wafv2.types.response_inspection_status_code_failure_codes._serialize_aws_json_1_1(
             value["failure_codes"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResponseInspectionStatusCode:
+def _deserialize_aws_json_1_1(data: dict) -> ResponseInspectionStatusCode:
     out: ResponseInspectionStatusCode = {}  # type: ignore[typeddict-item]
     if data.get("SuccessCodes") is not None:
         import capo_wafv2.types.response_inspection_status_code_success_codes
 
         out["success_codes"] = (
-            capo_wafv2.types.response_inspection_status_code_success_codes.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_status_code_success_codes._deserialize_aws_json_1_1(
                 data["SuccessCodes"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponseInspectionStatusCode:
         import capo_wafv2.types.response_inspection_status_code_failure_codes
 
         out["failure_codes"] = (
-            capo_wafv2.types.response_inspection_status_code_failure_codes.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_status_code_failure_codes._deserialize_aws_json_1_1(
                 data["FailureCodes"]
             )
         )

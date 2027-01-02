@@ -81,13 +81,13 @@ class EngineTranscribeSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EngineTranscribeSettings) -> dict:
+def _serialize_json(value: EngineTranscribeSettings) -> dict:
     out: dict = {}
     if "language_code" in value:
         import capo_chime_sdk_meetings.types.transcribe_language_code
 
         out["LanguageCode"] = (
-            capo_chime_sdk_meetings.types.transcribe_language_code.serialize_json(
+            capo_chime_sdk_meetings.types.transcribe_language_code._serialize_json(
                 value["language_code"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: EngineTranscribeSettings) -> dict:
         import capo_chime_sdk_meetings.types.transcribe_vocabulary_filter_method
 
         out["VocabularyFilterMethod"] = (
-            capo_chime_sdk_meetings.types.transcribe_vocabulary_filter_method.serialize_json(
+            capo_chime_sdk_meetings.types.transcribe_vocabulary_filter_method._serialize_json(
                 value["vocabulary_filter_method"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: EngineTranscribeSettings) -> dict:
     if "region" in value:
         import capo_chime_sdk_meetings.types.transcribe_region
 
-        out["Region"] = capo_chime_sdk_meetings.types.transcribe_region.serialize_json(
+        out["Region"] = capo_chime_sdk_meetings.types.transcribe_region._serialize_json(
             value["region"]
         )
     out["EnablePartialResultsStabilization"] = value.get(
@@ -116,7 +116,7 @@ def serialize_json(value: EngineTranscribeSettings) -> dict:
         import capo_chime_sdk_meetings.types.transcribe_partial_results_stability
 
         out["PartialResultsStability"] = (
-            capo_chime_sdk_meetings.types.transcribe_partial_results_stability.serialize_json(
+            capo_chime_sdk_meetings.types.transcribe_partial_results_stability._serialize_json(
                 value["partial_results_stability"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_json(value: EngineTranscribeSettings) -> dict:
         import capo_chime_sdk_meetings.types.transcribe_content_identification_type
 
         out["ContentIdentificationType"] = (
-            capo_chime_sdk_meetings.types.transcribe_content_identification_type.serialize_json(
+            capo_chime_sdk_meetings.types.transcribe_content_identification_type._serialize_json(
                 value["content_identification_type"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_json(value: EngineTranscribeSettings) -> dict:
         import capo_chime_sdk_meetings.types.transcribe_content_redaction_type
 
         out["ContentRedactionType"] = (
-            capo_chime_sdk_meetings.types.transcribe_content_redaction_type.serialize_json(
+            capo_chime_sdk_meetings.types.transcribe_content_redaction_type._serialize_json(
                 value["content_redaction_type"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_json(value: EngineTranscribeSettings) -> dict:
         import capo_chime_sdk_meetings.types.transcribe_language_code
 
         out["PreferredLanguage"] = (
-            capo_chime_sdk_meetings.types.transcribe_language_code.serialize_json(
+            capo_chime_sdk_meetings.types.transcribe_language_code._serialize_json(
                 value["preferred_language"]
             )
         )

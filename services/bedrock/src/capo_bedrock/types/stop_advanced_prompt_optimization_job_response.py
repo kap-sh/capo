@@ -8,6 +8,6 @@ class StopAdvancedPromptOptimizationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopAdvancedPromptOptimizationJobResponse:
+def _deserialize_json(data: dict) -> StopAdvancedPromptOptimizationJobResponse:
     out: StopAdvancedPromptOptimizationJobResponse = {}  # type: ignore[typeddict-item]
     return out

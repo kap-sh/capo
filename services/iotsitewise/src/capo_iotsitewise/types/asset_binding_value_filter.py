@@ -14,7 +14,7 @@ class AssetBindingValueFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBindingValueFilter) -> dict:
+def _serialize_json(value: AssetBindingValueFilter) -> dict:
     out: dict = {}
     out["assetId"] = value["asset_id"]
     return out

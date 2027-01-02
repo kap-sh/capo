@@ -22,12 +22,12 @@ class ManagedScalingPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedScalingPolicy) -> dict:
+def _serialize_aws_json_1_1(value: ManagedScalingPolicy) -> dict:
     out: dict = {}
     if "compute_limits" in value:
         import capo_emr.types.compute_limits
 
-        out["ComputeLimits"] = capo_emr.types.compute_limits.serialize_aws_json_1_1(
+        out["ComputeLimits"] = capo_emr.types.compute_limits._serialize_aws_json_1_1(
             value["compute_limits"]
         )
     if "utilization_performance_index" in value:
@@ -35,18 +35,20 @@ def serialize_aws_json_1_1(value: ManagedScalingPolicy) -> dict:
     if "scaling_strategy" in value:
         import capo_emr.types.scaling_strategy
 
-        out["ScalingStrategy"] = capo_emr.types.scaling_strategy.serialize_aws_json_1_1(
-            value["scaling_strategy"]
+        out["ScalingStrategy"] = (
+            capo_emr.types.scaling_strategy._serialize_aws_json_1_1(
+                value["scaling_strategy"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedScalingPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedScalingPolicy:
     out: ManagedScalingPolicy = {}  # type: ignore[typeddict-item]
     if data.get("ComputeLimits") is not None:
         import capo_emr.types.compute_limits
 
-        out["compute_limits"] = capo_emr.types.compute_limits.deserialize_aws_json_1_1(
+        out["compute_limits"] = capo_emr.types.compute_limits._deserialize_aws_json_1_1(
             data["ComputeLimits"]
         )
     if data.get("UtilizationPerformanceIndex") is not None:
@@ -55,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedScalingPolicy:
         import capo_emr.types.scaling_strategy
 
         out["scaling_strategy"] = (
-            capo_emr.types.scaling_strategy.deserialize_aws_json_1_1(
+            capo_emr.types.scaling_strategy._deserialize_aws_json_1_1(
                 data["ScalingStrategy"]
             )
         )

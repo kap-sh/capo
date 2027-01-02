@@ -20,7 +20,7 @@ class RejectAgreementCancellationRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RejectAgreementCancellationRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: RejectAgreementCancellationRequestInput) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     out["agreementCancellationRequestId"] = value["agreement_cancellation_request_id"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_0(value: RejectAgreementCancellationRequestInput) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RejectAgreementCancellationRequestInput) -> dict:
+def _serialize_cbor(value: RejectAgreementCancellationRequestInput) -> dict:
     out: dict = {}
     out["agreementId"] = value["agreement_id"]
     out["agreementCancellationRequestId"] = value["agreement_cancellation_request_id"]
@@ -37,7 +37,7 @@ def serialize_cbor(value: RejectAgreementCancellationRequestInput) -> dict:
     return out
 
 
-def redact_sensitive(value: RejectAgreementCancellationRequestInput) -> dict[str, Any]:
+def _redact_sensitive(value: RejectAgreementCancellationRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rejection_reason" in value:
         out["rejection_reason"] = "*** Sensitive Data Redacted ***"

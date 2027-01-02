@@ -18,7 +18,7 @@ class MetricGranularityType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricGranularityType:
+def _deserialize_query(el: Element) -> MetricGranularityType:
     out: MetricGranularityType = {}  # type: ignore[typeddict-item]
     child_granularity = el.find("Granularity")
     if child_granularity is not None:

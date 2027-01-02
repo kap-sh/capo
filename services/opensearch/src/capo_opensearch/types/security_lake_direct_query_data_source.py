@@ -14,13 +14,13 @@ class SecurityLakeDirectQueryDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityLakeDirectQueryDataSource) -> dict:
+def _serialize_json(value: SecurityLakeDirectQueryDataSource) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> SecurityLakeDirectQueryDataSource:
+def _deserialize_json(data: dict) -> SecurityLakeDirectQueryDataSource:
     out: SecurityLakeDirectQueryDataSource = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

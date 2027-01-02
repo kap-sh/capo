@@ -21,20 +21,20 @@ class SigningRepositoryFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SigningRepositoryFilter) -> dict:
+def _serialize_aws_json_1_1(value: SigningRepositoryFilter) -> dict:
     out: dict = {}
     out["filter"] = value["filter"]
     import capo_ecr.types.signing_repository_filter_type
 
     out["filterType"] = (
-        capo_ecr.types.signing_repository_filter_type.serialize_aws_json_1_1(
+        capo_ecr.types.signing_repository_filter_type._serialize_aws_json_1_1(
             value["filter_type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SigningRepositoryFilter:
+def _deserialize_aws_json_1_1(data: dict) -> SigningRepositoryFilter:
     out: SigningRepositoryFilter = {}  # type: ignore[typeddict-item]
     if data.get("filter") is not None:
         out["filter"] = data["filter"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> SigningRepositoryFilter:
         import capo_ecr.types.signing_repository_filter_type
 
         out["filter_type"] = (
-            capo_ecr.types.signing_repository_filter_type.deserialize_aws_json_1_1(
+            capo_ecr.types.signing_repository_filter_type._deserialize_aws_json_1_1(
                 data["filterType"]
             )
         )

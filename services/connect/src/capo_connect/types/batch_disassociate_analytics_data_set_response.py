@@ -17,18 +17,18 @@ class BatchDisassociateAnalyticsDataSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDisassociateAnalyticsDataSetResponse:
+def _deserialize_json(data: dict) -> BatchDisassociateAnalyticsDataSetResponse:
     out: BatchDisassociateAnalyticsDataSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Deleted") is not None:
         import capo_connect.types.data_set_ids
 
-        out["deleted"] = capo_connect.types.data_set_ids.deserialize_json(
+        out["deleted"] = capo_connect.types.data_set_ids._deserialize_json(
             data["Deleted"]
         )
     if data.get("Errors") is not None:
         import capo_connect.types.error_results
 
-        out["errors"] = capo_connect.types.error_results.deserialize_json(
+        out["errors"] = capo_connect.types.error_results._deserialize_json(
             data["Errors"]
         )
     return out

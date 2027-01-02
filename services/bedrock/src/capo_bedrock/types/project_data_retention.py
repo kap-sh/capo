@@ -14,20 +14,20 @@ class ProjectDataRetention(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectDataRetention) -> dict:
+def _serialize_json(value: ProjectDataRetention) -> dict:
     out: dict = {}
     import capo_bedrock.types.data_retention_mode
 
-    out["mode"] = capo_bedrock.types.data_retention_mode.serialize_json(value["mode"])
+    out["mode"] = capo_bedrock.types.data_retention_mode._serialize_json(value["mode"])
     return out
 
 
-def deserialize_json(data: dict) -> ProjectDataRetention:
+def _deserialize_json(data: dict) -> ProjectDataRetention:
     out: ProjectDataRetention = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         import capo_bedrock.types.data_retention_mode
 
-        out["mode"] = capo_bedrock.types.data_retention_mode.deserialize_json(
+        out["mode"] = capo_bedrock.types.data_retention_mode._deserialize_json(
             data["mode"]
         )
     else:

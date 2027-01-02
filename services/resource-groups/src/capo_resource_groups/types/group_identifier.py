@@ -29,7 +29,7 @@ class GroupIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroupIdentifier:
+def _deserialize_json(data: dict) -> GroupIdentifier:
     out: GroupIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("GroupName") is not None:
         out["group_name"] = data["GroupName"]

@@ -19,7 +19,7 @@ class QueryStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> QueryStatus:
+def _deserialize_aws_json_1_0(data: dict) -> QueryStatus:
     out: QueryStatus = {}  # type: ignore[typeddict-item]
     if data.get("ProgressPercentage") is not None:
         out["progress_percentage"] = float(data["ProgressPercentage"])

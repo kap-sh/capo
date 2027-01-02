@@ -43,7 +43,7 @@ class CapacityBlock(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityBlock:
+def _deserialize_ec2_query(el: Element) -> CapacityBlock:
     out: CapacityBlock = {}  # type: ignore[typeddict-item]
     child_capacity_block_id = el.find("capacityBlockId")
     if child_capacity_block_id is not None:
@@ -62,7 +62,7 @@ def deserialize_ec2_query(el: Element) -> CapacityBlock:
         import capo_ec2.types.capacity_reservation_id_set
 
         out["capacity_reservation_ids"] = (
-            capo_ec2.types.capacity_reservation_id_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_id_set._deserialize_ec2_query(
                 child_capacity_reservation_ids
             )
         )
@@ -70,29 +70,31 @@ def deserialize_ec2_query(el: Element) -> CapacityBlock:
     if child_start_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_date
         )
     child_end_date = el.find("endDate")
     if child_end_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["end_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["end_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_end_date
         )
     child_create_date = el.find("createDate")
     if child_create_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["create_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_create_date
+        out["create_date"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_create_date
+            )
         )
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.capacity_block_resource_state
 
         out["state"] = (
-            capo_ec2.types.capacity_block_resource_state.deserialize_ec2_query(
+            capo_ec2.types.capacity_block_resource_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -100,5 +102,5 @@ def deserialize_ec2_query(el: Element) -> CapacityBlock:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

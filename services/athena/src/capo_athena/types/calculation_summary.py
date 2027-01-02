@@ -22,7 +22,7 @@ class CalculationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CalculationSummary:
+def _deserialize_json(data: dict) -> CalculationSummary:
     out: CalculationSummary = {}  # type: ignore[typeddict-item]
     if data.get("CalculationExecutionId") is not None:
         out["calculation_execution_id"] = data["CalculationExecutionId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> CalculationSummary:
     if data.get("Status") is not None:
         import capo_athena.types.calculation_status
 
-        out["status"] = capo_athena.types.calculation_status.deserialize_json(
+        out["status"] = capo_athena.types.calculation_status._deserialize_json(
             data["Status"]
         )
     return out

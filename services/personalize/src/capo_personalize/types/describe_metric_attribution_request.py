@@ -14,7 +14,7 @@ class DescribeMetricAttributionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMetricAttributionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeMetricAttributionRequest) -> dict:
     out: dict = {}
     out["metricAttributionArn"] = value["metric_attribution_arn"]
     return out

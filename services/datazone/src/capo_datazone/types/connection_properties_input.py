@@ -132,7 +132,7 @@ ConnectionPropertiesInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionPropertiesInput) -> dict:
+def _serialize_json(value: ConnectionPropertiesInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ConnectionPropertiesInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -141,7 +141,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.athena_properties_input
 
         return {
-            "athenaProperties": capo_datazone.types.athena_properties_input.serialize_json(
+            "athenaProperties": capo_datazone.types.athena_properties_input._serialize_json(
                 value["athenaProperties"]
             )
         }
@@ -149,7 +149,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.glue_properties_input
 
         return {
-            "glueProperties": capo_datazone.types.glue_properties_input.serialize_json(
+            "glueProperties": capo_datazone.types.glue_properties_input._serialize_json(
                 value["glueProperties"]
             )
         }
@@ -157,7 +157,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.hyper_pod_properties_input
 
         return {
-            "hyperPodProperties": capo_datazone.types.hyper_pod_properties_input.serialize_json(
+            "hyperPodProperties": capo_datazone.types.hyper_pod_properties_input._serialize_json(
                 value["hyperPodProperties"]
             )
         }
@@ -165,7 +165,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.iam_properties_input
 
         return {
-            "iamProperties": capo_datazone.types.iam_properties_input.serialize_json(
+            "iamProperties": capo_datazone.types.iam_properties_input._serialize_json(
                 value["iamProperties"]
             )
         }
@@ -173,7 +173,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.redshift_properties_input
 
         return {
-            "redshiftProperties": capo_datazone.types.redshift_properties_input.serialize_json(
+            "redshiftProperties": capo_datazone.types.redshift_properties_input._serialize_json(
                 value["redshiftProperties"]
             )
         }
@@ -181,7 +181,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.spark_emr_properties_input
 
         return {
-            "sparkEmrProperties": capo_datazone.types.spark_emr_properties_input.serialize_json(
+            "sparkEmrProperties": capo_datazone.types.spark_emr_properties_input._serialize_json(
                 value["sparkEmrProperties"]
             )
         }
@@ -189,7 +189,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.spark_glue_properties_input
 
         return {
-            "sparkGlueProperties": capo_datazone.types.spark_glue_properties_input.serialize_json(
+            "sparkGlueProperties": capo_datazone.types.spark_glue_properties_input._serialize_json(
                 value["sparkGlueProperties"]
             )
         }
@@ -197,7 +197,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.s3_properties_input
 
         return {
-            "s3Properties": capo_datazone.types.s3_properties_input.serialize_json(
+            "s3Properties": capo_datazone.types.s3_properties_input._serialize_json(
                 value["s3Properties"]
             )
         }
@@ -205,7 +205,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.snowflake_properties_input
 
         return {
-            "snowflakeProperties": capo_datazone.types.snowflake_properties_input.serialize_json(
+            "snowflakeProperties": capo_datazone.types.snowflake_properties_input._serialize_json(
                 value["snowflakeProperties"]
             )
         }
@@ -213,7 +213,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.amazon_q_properties_input
 
         return {
-            "amazonQProperties": capo_datazone.types.amazon_q_properties_input.serialize_json(
+            "amazonQProperties": capo_datazone.types.amazon_q_properties_input._serialize_json(
                 value["amazonQProperties"]
             )
         }
@@ -221,7 +221,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.mlflow_properties_input
 
         return {
-            "mlflowProperties": capo_datazone.types.mlflow_properties_input.serialize_json(
+            "mlflowProperties": capo_datazone.types.mlflow_properties_input._serialize_json(
                 value["mlflowProperties"]
             )
         }
@@ -229,7 +229,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.workflows_mwaa_properties_input
 
         return {
-            "workflowsMwaaProperties": capo_datazone.types.workflows_mwaa_properties_input.serialize_json(
+            "workflowsMwaaProperties": capo_datazone.types.workflows_mwaa_properties_input._serialize_json(
                 value["workflowsMwaaProperties"]
             )
         }
@@ -237,7 +237,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.workflows_serverless_properties_input
 
         return {
-            "workflowsServerlessProperties": capo_datazone.types.workflows_serverless_properties_input.serialize_json(
+            "workflowsServerlessProperties": capo_datazone.types.workflows_serverless_properties_input._serialize_json(
                 value["workflowsServerlessProperties"]
             )
         }
@@ -245,7 +245,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.lakehouse_properties_input
 
         return {
-            "lakehouseProperties": capo_datazone.types.lakehouse_properties_input.serialize_json(
+            "lakehouseProperties": capo_datazone.types.lakehouse_properties_input._serialize_json(
                 value["lakehouseProperties"]
             )
         }
@@ -253,7 +253,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.vpc_properties_input
 
         return {
-            "vpcProperties": capo_datazone.types.vpc_properties_input.serialize_json(
+            "vpcProperties": capo_datazone.types.vpc_properties_input._serialize_json(
                 value["vpcProperties"]
             )
         }
@@ -261,7 +261,7 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         import capo_datazone.types.git_properties_input
 
         return {
-            "gitProperties": capo_datazone.types.git_properties_input.serialize_json(
+            "gitProperties": capo_datazone.types.git_properties_input._serialize_json(
                 value["gitProperties"]
             )
         }
@@ -269,13 +269,13 @@ def serialize_json(value: ConnectionPropertiesInput) -> dict:
         raise SerializationError("ConnectionPropertiesInput: no variant present")
 
 
-def redact_sensitive(value: ConnectionPropertiesInput) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionPropertiesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "glueProperties" in value:
         import capo_datazone.types.glue_properties_input
 
         out["glueProperties"] = (
-            capo_datazone.types.glue_properties_input.redact_sensitive(
+            capo_datazone.types.glue_properties_input._redact_sensitive(
                 value["glueProperties"]
             )
         )
@@ -283,7 +283,7 @@ def redact_sensitive(value: ConnectionPropertiesInput) -> dict[str, Any]:
         import capo_datazone.types.redshift_properties_input
 
         out["redshiftProperties"] = (
-            capo_datazone.types.redshift_properties_input.redact_sensitive(
+            capo_datazone.types.redshift_properties_input._redact_sensitive(
                 value["redshiftProperties"]
             )
         )
@@ -291,7 +291,7 @@ def redact_sensitive(value: ConnectionPropertiesInput) -> dict[str, Any]:
         import capo_datazone.types.snowflake_properties_input
 
         out["snowflakeProperties"] = (
-            capo_datazone.types.snowflake_properties_input.redact_sensitive(
+            capo_datazone.types.snowflake_properties_input._redact_sensitive(
                 value["snowflakeProperties"]
             )
         )

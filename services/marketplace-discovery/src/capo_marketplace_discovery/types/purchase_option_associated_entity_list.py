@@ -11,7 +11,7 @@ PurchaseOptionAssociatedEntityList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PurchaseOptionAssociatedEntityList:
+def _deserialize_json(data: list) -> PurchaseOptionAssociatedEntityList:
     import capo_marketplace_discovery.types.purchase_option_associated_entity
 
     out: PurchaseOptionAssociatedEntityList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PurchaseOptionAssociatedEntityList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.purchase_option_associated_entity.deserialize_json(
+            capo_marketplace_discovery.types.purchase_option_associated_entity._deserialize_json(
                 item
             )
         )

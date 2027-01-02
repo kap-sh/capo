@@ -10,9 +10,9 @@ StandardsProvider: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsProvider) -> str:
+def _serialize_json(value: StandardsProvider) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StandardsProvider:
+def _deserialize_json(data: str) -> StandardsProvider:
     return cast(StandardsProvider, data)

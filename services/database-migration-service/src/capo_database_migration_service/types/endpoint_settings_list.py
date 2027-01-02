@@ -11,7 +11,7 @@ EndpointSettingsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EndpointSettingsList:
+def _deserialize_aws_json_1_1(data: list) -> EndpointSettingsList:
     import capo_database_migration_service.types.endpoint_setting
 
     out: EndpointSettingsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EndpointSettingsList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.endpoint_setting.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.endpoint_setting._deserialize_aws_json_1_1(
                 item
             )
         )

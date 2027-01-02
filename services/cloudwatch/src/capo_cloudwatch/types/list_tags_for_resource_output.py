@@ -16,33 +16,33 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_cloudwatch.types.tag_list
 
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_aws_json_1_0(
+        out["tags"] = capo_cloudwatch.types.tag_list._deserialize_aws_json_1_0(
             data["Tags"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListTagsForResourceOutput:
+def _deserialize_query(el: Element) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_cloudwatch.types.tag_list
 
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_cloudwatch.types.tag_list._deserialize_query(child_tags)
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTagsForResourceOutput:
+def _deserialize_cbor(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_cloudwatch.types.tag_list
 
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_cloudwatch.types.tag_list._deserialize_cbor(data["Tags"])
     return out

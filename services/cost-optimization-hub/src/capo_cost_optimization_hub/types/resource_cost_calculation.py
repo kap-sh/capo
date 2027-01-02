@@ -19,13 +19,13 @@ class ResourceCostCalculation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceCostCalculation:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceCostCalculation:
     out: ResourceCostCalculation = {}  # type: ignore[typeddict-item]
     if data.get("usages") is not None:
         import capo_cost_optimization_hub.types.usage_list
 
         out["usages"] = (
-            capo_cost_optimization_hub.types.usage_list.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.usage_list._deserialize_aws_json_1_0(
                 data["usages"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceCostCalculation:
         import capo_cost_optimization_hub.types.resource_pricing
 
         out["pricing"] = (
-            capo_cost_optimization_hub.types.resource_pricing.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.resource_pricing._deserialize_aws_json_1_0(
                 data["pricing"]
             )
         )

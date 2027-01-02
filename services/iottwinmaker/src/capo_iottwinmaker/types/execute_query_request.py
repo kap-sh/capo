@@ -25,7 +25,7 @@ class ExecuteQueryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteQueryRequest) -> dict:
+def _serialize_json(value: ExecuteQueryRequest) -> dict:
     out: dict = {}
     out["workspaceId"] = value["workspace_id"]
     out["queryStatement"] = value["query_statement"]

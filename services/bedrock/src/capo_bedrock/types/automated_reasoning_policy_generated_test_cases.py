@@ -14,13 +14,13 @@ class AutomatedReasoningPolicyGeneratedTestCases(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyGeneratedTestCases:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyGeneratedTestCases:
     out: AutomatedReasoningPolicyGeneratedTestCases = {}  # type: ignore[typeddict-item]
     if data.get("generatedTestCases") is not None:
         import capo_bedrock.types.automated_reasoning_policy_generated_test_case_list
 
         out["generated_test_cases"] = (
-            capo_bedrock.types.automated_reasoning_policy_generated_test_case_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_generated_test_case_list._deserialize_json(
                 data["generatedTestCases"]
             )
         )
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyGeneratedTestCases:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyGeneratedTestCases,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -37,7 +37,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_generated_test_case_list
 
         out["generated_test_cases"] = (
-            capo_bedrock.types.automated_reasoning_policy_generated_test_case_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_generated_test_case_list._redact_sensitive(
                 value["generated_test_cases"]
             )
         )

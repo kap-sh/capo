@@ -20,7 +20,7 @@ class AwsS3BucketWebsiteConfigurationRoutingRuleCondition(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketWebsiteConfigurationRoutingRuleCondition) -> dict:
+def _serialize_json(value: AwsS3BucketWebsiteConfigurationRoutingRuleCondition) -> dict:
     out: dict = {}
     if "http_error_code_returned_equals" in value:
         out["HttpErrorCodeReturnedEquals"] = value["http_error_code_returned_equals"]
@@ -29,7 +29,9 @@ def serialize_json(value: AwsS3BucketWebsiteConfigurationRoutingRuleCondition) -
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketWebsiteConfigurationRoutingRuleCondition:
+def _deserialize_json(
+    data: dict,
+) -> AwsS3BucketWebsiteConfigurationRoutingRuleCondition:
     out: AwsS3BucketWebsiteConfigurationRoutingRuleCondition = {}  # type: ignore[typeddict-item]
     if data.get("HttpErrorCodeReturnedEquals") is not None:
         out["http_error_code_returned_equals"] = data["HttpErrorCodeReturnedEquals"]

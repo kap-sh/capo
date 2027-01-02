@@ -11,7 +11,7 @@ AudienceModelList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AudienceModelList:
+def _deserialize_json(data: list) -> AudienceModelList:
     import capo_cleanroomsml.types.audience_model_summary
 
     out: AudienceModelList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AudienceModelList:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.audience_model_summary.deserialize_json(item)
+            capo_cleanroomsml.types.audience_model_summary._deserialize_json(item)
         )
     return out

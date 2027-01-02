@@ -19,13 +19,13 @@ class ListInferenceProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInferenceProfilesResponse:
+def _deserialize_json(data: dict) -> ListInferenceProfilesResponse:
     out: ListInferenceProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("inferenceProfileSummaries") is not None:
         import capo_bedrock.types.inference_profile_summaries
 
         out["inference_profile_summaries"] = (
-            capo_bedrock.types.inference_profile_summaries.deserialize_json(
+            capo_bedrock.types.inference_profile_summaries._deserialize_json(
                 data["inferenceProfileSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListInferenceProfilesResponse:
     return out
 
 
-def redact_sensitive(value: ListInferenceProfilesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListInferenceProfilesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inference_profile_summaries" in value:
         import capo_bedrock.types.inference_profile_summaries
 
         out["inference_profile_summaries"] = (
-            capo_bedrock.types.inference_profile_summaries.redact_sensitive(
+            capo_bedrock.types.inference_profile_summaries._redact_sensitive(
                 value["inference_profile_summaries"]
             )
         )

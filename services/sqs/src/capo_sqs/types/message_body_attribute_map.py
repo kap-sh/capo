@@ -13,23 +13,23 @@ MessageBodyAttributeMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: MessageBodyAttributeMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: MessageBodyAttributeMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_sqs.types.message_attribute_value
 
-        out[key] = capo_sqs.types.message_attribute_value.serialize_aws_json_1_0(value)
+        out[key] = capo_sqs.types.message_attribute_value._serialize_aws_json_1_0(value)
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MessageBodyAttributeMap:
+def _deserialize_aws_json_1_0(data: dict) -> MessageBodyAttributeMap:
     out: MessageBodyAttributeMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_sqs.types.message_attribute_value
 
-        out[key] = capo_sqs.types.message_attribute_value.deserialize_aws_json_1_0(
+        out[key] = capo_sqs.types.message_attribute_value._deserialize_aws_json_1_0(
             value
         )
     return out

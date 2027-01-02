@@ -26,12 +26,12 @@ class ExternalSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalSource) -> dict:
+def _serialize_json(value: ExternalSource) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.external_source_type
 
     out["sourceType"] = (
-        capo_bedrock_agent_runtime.types.external_source_type.serialize_json(
+        capo_bedrock_agent_runtime.types.external_source_type._serialize_json(
             value["source_type"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_json(value: ExternalSource) -> dict:
         import capo_bedrock_agent_runtime.types.s3_object_doc
 
         out["s3Location"] = (
-            capo_bedrock_agent_runtime.types.s3_object_doc.serialize_json(
+            capo_bedrock_agent_runtime.types.s3_object_doc._serialize_json(
                 value["s3_location"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: ExternalSource) -> dict:
         import capo_bedrock_agent_runtime.types.byte_content_doc
 
         out["byteContent"] = (
-            capo_bedrock_agent_runtime.types.byte_content_doc.serialize_json(
+            capo_bedrock_agent_runtime.types.byte_content_doc._serialize_json(
                 value["byte_content"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ExternalSource) -> dict[str, Any]:
+def _redact_sensitive(value: ExternalSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "byte_content" in value:
         import capo_bedrock_agent_runtime.types.byte_content_doc
 
         out["byte_content"] = (
-            capo_bedrock_agent_runtime.types.byte_content_doc.redact_sensitive(
+            capo_bedrock_agent_runtime.types.byte_content_doc._redact_sensitive(
                 value["byte_content"]
             )
         )

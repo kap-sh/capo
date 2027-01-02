@@ -24,18 +24,18 @@ class RedshiftQueryEngineConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftQueryEngineConfiguration) -> dict:
+def _serialize_json(value: RedshiftQueryEngineConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.redshift_query_engine_type
 
-    out["type"] = capo_bedrock_agent.types.redshift_query_engine_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.redshift_query_engine_type._serialize_json(
         value["type"]
     )
     if "serverless_configuration" in value:
         import capo_bedrock_agent.types.redshift_serverless_configuration
 
         out["serverlessConfiguration"] = (
-            capo_bedrock_agent.types.redshift_serverless_configuration.serialize_json(
+            capo_bedrock_agent.types.redshift_serverless_configuration._serialize_json(
                 value["serverless_configuration"]
             )
         )
@@ -43,20 +43,20 @@ def serialize_json(value: RedshiftQueryEngineConfiguration) -> dict:
         import capo_bedrock_agent.types.redshift_provisioned_configuration
 
         out["provisionedConfiguration"] = (
-            capo_bedrock_agent.types.redshift_provisioned_configuration.serialize_json(
+            capo_bedrock_agent.types.redshift_provisioned_configuration._serialize_json(
                 value["provisioned_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftQueryEngineConfiguration:
+def _deserialize_json(data: dict) -> RedshiftQueryEngineConfiguration:
     out: RedshiftQueryEngineConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.redshift_query_engine_type
 
         out["type"] = (
-            capo_bedrock_agent.types.redshift_query_engine_type.deserialize_json(
+            capo_bedrock_agent.types.redshift_query_engine_type._deserialize_json(
                 data["type"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> RedshiftQueryEngineConfiguration:
         import capo_bedrock_agent.types.redshift_serverless_configuration
 
         out["serverless_configuration"] = (
-            capo_bedrock_agent.types.redshift_serverless_configuration.deserialize_json(
+            capo_bedrock_agent.types.redshift_serverless_configuration._deserialize_json(
                 data["serverlessConfiguration"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> RedshiftQueryEngineConfiguration:
         import capo_bedrock_agent.types.redshift_provisioned_configuration
 
         out["provisioned_configuration"] = (
-            capo_bedrock_agent.types.redshift_provisioned_configuration.deserialize_json(
+            capo_bedrock_agent.types.redshift_provisioned_configuration._deserialize_json(
                 data["provisionedConfiguration"]
             )
         )

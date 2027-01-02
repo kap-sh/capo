@@ -86,9 +86,9 @@ class DeploymentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_deployment_output
 
-            return capo_proton.types.get_deployment_output.redact_sensitive(output)
+            return capo_proton.types.get_deployment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDeployment", redact_output=_redact_output),
         )
@@ -149,9 +149,9 @@ class DeploymentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_deployment_output
 
-            return capo_proton.types.delete_deployment_output.redact_sensitive(output)
+            return capo_proton.types.delete_deployment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteDeployment", redact_output=_redact_output),
         )
@@ -217,7 +217,7 @@ class DeploymentResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_proton.types.list_deployments_input.ListDeploymentsInput = {}
@@ -299,9 +299,9 @@ class AsyncDeploymentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_deployment_output
 
-            return capo_proton.types.get_deployment_output.redact_sensitive(output)
+            return capo_proton.types.get_deployment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDeployment", redact_output=_redact_output),
         )
@@ -363,9 +363,9 @@ class AsyncDeploymentResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_deployment_output
 
-            return capo_proton.types.delete_deployment_output.redact_sensitive(output)
+            return capo_proton.types.delete_deployment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteDeployment", redact_output=_redact_output),
         )
@@ -432,7 +432,7 @@ class AsyncDeploymentResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_proton.types.list_deployments_input.ListDeploymentsInput = {}

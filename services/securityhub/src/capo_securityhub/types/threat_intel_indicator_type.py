@@ -18,9 +18,9 @@ ThreatIntelIndicatorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatIntelIndicatorType) -> str:
+def _serialize_json(value: ThreatIntelIndicatorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThreatIntelIndicatorType:
+def _deserialize_json(data: str) -> ThreatIntelIndicatorType:
     return cast(ThreatIntelIndicatorType, data)

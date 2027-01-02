@@ -30,13 +30,13 @@ class CreateTapePoolInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTapePoolInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateTapePoolInput) -> dict:
     out: dict = {}
     out["PoolName"] = value["pool_name"]
     import capo_storage_gateway.types.tape_storage_class
 
     out["StorageClass"] = (
-        capo_storage_gateway.types.tape_storage_class.serialize_aws_json_1_1(
+        capo_storage_gateway.types.tape_storage_class._serialize_aws_json_1_1(
             value["storage_class"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: CreateTapePoolInput) -> dict:
         import capo_storage_gateway.types.retention_lock_type
 
         out["RetentionLockType"] = (
-            capo_storage_gateway.types.retention_lock_type.serialize_aws_json_1_1(
+            capo_storage_gateway.types.retention_lock_type._serialize_aws_json_1_1(
                 value["retention_lock_type"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: CreateTapePoolInput) -> dict:
     if "tags" in value:
         import capo_storage_gateway.types.tags
 
-        out["Tags"] = capo_storage_gateway.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_storage_gateway.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

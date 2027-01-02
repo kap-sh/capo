@@ -18,24 +18,24 @@ class InstanceTimeline(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceTimeline:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceTimeline:
     out: InstanceTimeline = {}  # type: ignore[typeddict-item]
     if data.get("CreationDateTime") is not None:
         import capo_emr.types.date
 
-        out["creation_date_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["creation_date_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["CreationDateTime"]
         )
     if data.get("ReadyDateTime") is not None:
         import capo_emr.types.date
 
-        out["ready_date_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["ready_date_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["ReadyDateTime"]
         )
     if data.get("EndDateTime") is not None:
         import capo_emr.types.date
 
-        out["end_date_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["end_date_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["EndDateTime"]
         )
     return out

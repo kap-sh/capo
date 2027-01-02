@@ -11,18 +11,20 @@ RecordAttribute: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: RecordAttribute) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: RecordAttribute) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_verifiedpermissions.types.attribute_value
 
         out[key] = (
-            capo_verifiedpermissions.types.attribute_value.serialize_aws_json_1_0(value)
+            capo_verifiedpermissions.types.attribute_value._serialize_aws_json_1_0(
+                value
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RecordAttribute:
+def _deserialize_aws_json_1_0(data: dict) -> RecordAttribute:
     out: RecordAttribute = {}
     for key, value in data.items():
         if value is None:
@@ -30,17 +32,17 @@ def deserialize_aws_json_1_0(data: dict) -> RecordAttribute:
         import capo_verifiedpermissions.types.attribute_value
 
         out[key] = (
-            capo_verifiedpermissions.types.attribute_value.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.attribute_value._deserialize_aws_json_1_0(
                 value
             )
         )
     return out
 
 
-def redact_sensitive(value: RecordAttribute) -> dict[str, Any]:
+def _redact_sensitive(value: RecordAttribute) -> dict[str, Any]:
     import capo_verifiedpermissions.types.attribute_value
 
     return {
-        key: capo_verifiedpermissions.types.attribute_value.redact_sensitive(item)
+        key: capo_verifiedpermissions.types.attribute_value._redact_sensitive(item)
         for key, item in value.items()
     }

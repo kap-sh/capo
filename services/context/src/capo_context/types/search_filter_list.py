@@ -9,14 +9,14 @@ SearchFilterList: TypeAlias = list["capo_context.types.search_filter.SearchFilte
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchFilterList) -> list:
+def _serialize_cbor(value: SearchFilterList) -> list:
     import capo_context.types.search_filter
 
     out: list = []
     for item in value:
-        out.append(capo_context.types.search_filter.serialize_cbor(item))
+        out.append(capo_context.types.search_filter._serialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: SearchFilterList) -> list[Any]:
+def _redact_sensitive(value: SearchFilterList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

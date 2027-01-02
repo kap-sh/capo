@@ -11,19 +11,19 @@ Rules: TypeAlias = list["capo_elastic_load_balancing_v2.types.rule.Rule"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Rules:
+def _deserialize_query(el: Element) -> Rules:
     import capo_elastic_load_balancing_v2.types.rule
 
     out: Rules = []
     for child in el.findall("member"):
-        out.append(capo_elastic_load_balancing_v2.types.rule.deserialize_query(child))
+        out.append(capo_elastic_load_balancing_v2.types.rule._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> Rules:
+def _deserialize_query_flat(parent: Element, tag: str) -> Rules:
     import capo_elastic_load_balancing_v2.types.rule
 
     out: Rules = []
     for child in parent.findall(tag):
-        out.append(capo_elastic_load_balancing_v2.types.rule.deserialize_query(child))
+        out.append(capo_elastic_load_balancing_v2.types.rule._deserialize_query(child))
     return out

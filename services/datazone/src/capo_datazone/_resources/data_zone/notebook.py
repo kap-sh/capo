@@ -110,16 +110,16 @@ class Notebook:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_notebook_input
 
-            return capo_datazone.types.create_notebook_input.redact_sensitive(input_)
+            return capo_datazone.types.create_notebook_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_notebook_output.CreateNotebookOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_notebook_output
 
-            return capo_datazone.types.create_notebook_output.redact_sensitive(output)
+            return capo_datazone.types.create_notebook_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNotebook",
@@ -194,9 +194,9 @@ class Notebook:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_notebook_output
 
-            return capo_datazone.types.get_notebook_output.redact_sensitive(output)
+            return capo_datazone.types.get_notebook_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetNotebook", redact_output=_redact_output),
         )
@@ -276,16 +276,16 @@ class Notebook:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_notebook_input
 
-            return capo_datazone.types.update_notebook_input.redact_sensitive(input_)
+            return capo_datazone.types.update_notebook_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.update_notebook_output.UpdateNotebookOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_notebook_output
 
-            return capo_datazone.types.update_notebook_output.redact_sensitive(output)
+            return capo_datazone.types.update_notebook_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNotebook",
@@ -362,7 +362,7 @@ class Notebook:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNotebook")
         )
         input_: capo_datazone.types.delete_notebook_input.DeleteNotebookInput = {
@@ -433,9 +433,9 @@ class Notebook:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_notebooks_output
 
-            return capo_datazone.types.list_notebooks_output.redact_sensitive(output)
+            return capo_datazone.types.list_notebooks_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListNotebooks", redact_output=_redact_output),
         )
@@ -526,16 +526,16 @@ class AsyncNotebook:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_notebook_input
 
-            return capo_datazone.types.create_notebook_input.redact_sensitive(input_)
+            return capo_datazone.types.create_notebook_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.create_notebook_output.CreateNotebookOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_notebook_output
 
-            return capo_datazone.types.create_notebook_output.redact_sensitive(output)
+            return capo_datazone.types.create_notebook_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNotebook",
@@ -611,9 +611,9 @@ class AsyncNotebook:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_notebook_output
 
-            return capo_datazone.types.get_notebook_output.redact_sensitive(output)
+            return capo_datazone.types.get_notebook_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetNotebook", redact_output=_redact_output),
         )
@@ -694,16 +694,16 @@ class AsyncNotebook:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_notebook_input
 
-            return capo_datazone.types.update_notebook_input.redact_sensitive(input_)
+            return capo_datazone.types.update_notebook_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.update_notebook_output.UpdateNotebookOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_notebook_output
 
-            return capo_datazone.types.update_notebook_output.redact_sensitive(output)
+            return capo_datazone.types.update_notebook_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNotebook",
@@ -781,7 +781,7 @@ class AsyncNotebook:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNotebook")
         )
         input_: capo_datazone.types.delete_notebook_input.DeleteNotebookInput = {
@@ -853,9 +853,9 @@ class AsyncNotebook:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_notebooks_output
 
-            return capo_datazone.types.list_notebooks_output.redact_sensitive(output)
+            return capo_datazone.types.list_notebooks_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListNotebooks", redact_output=_redact_output),
         )

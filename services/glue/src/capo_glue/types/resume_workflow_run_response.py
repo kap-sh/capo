@@ -17,14 +17,14 @@ class ResumeWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResumeWorkflowRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ResumeWorkflowRunResponse:
     out: ResumeWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("RunId") is not None:
         out["run_id"] = data["RunId"]
     if data.get("NodeIds") is not None:
         import capo_glue.types.node_id_list
 
-        out["node_ids"] = capo_glue.types.node_id_list.deserialize_aws_json_1_1(
+        out["node_ids"] = capo_glue.types.node_id_list._deserialize_aws_json_1_1(
             data["NodeIds"]
         )
     return out

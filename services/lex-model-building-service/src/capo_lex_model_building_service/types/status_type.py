@@ -9,5 +9,5 @@ StatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatusType) -> str:
+def _serialize_json(value: StatusType) -> str:
     return value

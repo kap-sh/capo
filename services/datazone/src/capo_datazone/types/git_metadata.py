@@ -33,7 +33,7 @@ class GitMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitMetadata) -> dict:
+def _serialize_json(value: GitMetadata) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     out["repository"] = value["repository"]
@@ -44,7 +44,7 @@ def serialize_json(value: GitMetadata) -> dict:
     if "committed_at" in value:
         import capo_datazone.types._prelude.timestamp
 
-        out["committedAt"] = capo_datazone.types._prelude.timestamp.serialize_json(
+        out["committedAt"] = capo_datazone.types._prelude.timestamp._serialize_json(
             value["committed_at"]
         )
     if "commit_message" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: GitMetadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GitMetadata:
+def _deserialize_json(data: dict) -> GitMetadata:
     out: GitMetadata = {}  # type: ignore[typeddict-item]
     if data.get("connectionId") is not None:
         out["connection_id"] = data["connectionId"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> GitMetadata:
     if data.get("committedAt") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["committed_at"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["committed_at"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["committedAt"]
         )
     if data.get("commitMessage") is not None:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> GitMetadata:
     return out
 
 
-def redact_sensitive(value: GitMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: GitMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "repository" in value:
         out["repository"] = "*** Sensitive Data Redacted ***"

@@ -23,13 +23,15 @@ class ListLanguageModelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLanguageModelsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLanguageModelsRequest) -> dict:
     out: dict = {}
     if "status_equals" in value:
         import capo_transcribe.types.model_status
 
-        out["StatusEquals"] = capo_transcribe.types.model_status.serialize_aws_json_1_1(
-            value["status_equals"]
+        out["StatusEquals"] = (
+            capo_transcribe.types.model_status._serialize_aws_json_1_1(
+                value["status_equals"]
+            )
         )
     if "name_contains" in value:
         out["NameContains"] = value["name_contains"]
@@ -41,12 +43,12 @@ def serialize_aws_json_1_1(value: ListLanguageModelsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListLanguageModelsRequest) -> dict:
+def _serialize_cbor(value: ListLanguageModelsRequest) -> dict:
     out: dict = {}
     if "status_equals" in value:
         import capo_transcribe.types.model_status
 
-        out["StatusEquals"] = capo_transcribe.types.model_status.serialize_cbor(
+        out["StatusEquals"] = capo_transcribe.types.model_status._serialize_cbor(
             value["status_equals"]
         )
     if "name_contains" in value:

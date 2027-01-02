@@ -11,7 +11,7 @@ SampledSequenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SampledSequenceList:
+def _deserialize_json(data: list) -> SampledSequenceList:
     import capo_sagemakertrainingsessionruntime.types.sampled_sequence
 
     out: SampledSequenceList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SampledSequenceList:
         if item is None:
             continue
         out.append(
-            capo_sagemakertrainingsessionruntime.types.sampled_sequence.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.sampled_sequence._deserialize_json(
                 item
             )
         )

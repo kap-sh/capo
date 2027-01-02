@@ -11,21 +11,21 @@ ConditionExpressionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConditionExpressionList) -> list:
+def _serialize_aws_json_1_1(value: ConditionExpressionList) -> list:
     import capo_glue.types.condition_expression
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.condition_expression.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.condition_expression._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConditionExpressionList:
+def _deserialize_aws_json_1_1(data: list) -> ConditionExpressionList:
     import capo_glue.types.condition_expression
 
     out: ConditionExpressionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.condition_expression.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.condition_expression._deserialize_aws_json_1_1(item))
     return out

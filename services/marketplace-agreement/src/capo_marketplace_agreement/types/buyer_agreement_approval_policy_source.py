@@ -22,7 +22,7 @@ class BuyerAgreementApprovalPolicySource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPolicySource:
+def _deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPolicySource:
     out: BuyerAgreementApprovalPolicySource = {}  # type: ignore[typeddict-item]
     if data.get("approvalPolicyId") is not None:
         out["approval_policy_id"] = data["approvalPolicyId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPolicySource:
         import capo_marketplace_agreement.types.buyer_agreement_approval_policy_rules
 
         out["matched_rules"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_policy_rules.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.buyer_agreement_approval_policy_rules._deserialize_aws_json_1_0(
                 data["matchedRules"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPolicySource:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPolicySource:
+def _deserialize_cbor(data: dict) -> BuyerAgreementApprovalPolicySource:
     out: BuyerAgreementApprovalPolicySource = {}  # type: ignore[typeddict-item]
     if data.get("approvalPolicyId") is not None:
         out["approval_policy_id"] = data["approvalPolicyId"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPolicySource:
         import capo_marketplace_agreement.types.buyer_agreement_approval_policy_rules
 
         out["matched_rules"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_policy_rules.deserialize_cbor(
+            capo_marketplace_agreement.types.buyer_agreement_approval_policy_rules._deserialize_cbor(
                 data["matchedRules"]
             )
         )

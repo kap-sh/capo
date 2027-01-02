@@ -34,24 +34,26 @@ class ListAuditFindingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAuditFindingsInput) -> dict:
+def _serialize_json(value: ListAuditFindingsInput) -> dict:
     out: dict = {}
     if "auditors" in value:
         import capo_application_signals.types.auditors
 
-        out["Auditors"] = capo_application_signals.types.auditors.serialize_json(
+        out["Auditors"] = capo_application_signals.types.auditors._serialize_json(
             value["auditors"]
         )
     import capo_application_signals.types.audit_targets
 
-    out["AuditTargets"] = capo_application_signals.types.audit_targets.serialize_json(
+    out["AuditTargets"] = capo_application_signals.types.audit_targets._serialize_json(
         value["audit_targets"]
     )
     if "detail_level" in value:
         import capo_application_signals.types.detail_level
 
-        out["DetailLevel"] = capo_application_signals.types.detail_level.serialize_json(
-            value["detail_level"]
+        out["DetailLevel"] = (
+            capo_application_signals.types.detail_level._serialize_json(
+                value["detail_level"]
+            )
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

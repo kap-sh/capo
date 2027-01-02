@@ -43,7 +43,7 @@ class AwsIamPolicyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamPolicyDetails) -> dict:
+def _serialize_json(value: AwsIamPolicyDetails) -> dict:
     out: dict = {}
     if "attachment_count" in value:
         out["AttachmentCount"] = value["attachment_count"]
@@ -67,7 +67,7 @@ def serialize_json(value: AwsIamPolicyDetails) -> dict:
         import capo_securityhub.types.aws_iam_policy_version_list
 
         out["PolicyVersionList"] = (
-            capo_securityhub.types.aws_iam_policy_version_list.serialize_json(
+            capo_securityhub.types.aws_iam_policy_version_list._serialize_json(
                 value["policy_version_list"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: AwsIamPolicyDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamPolicyDetails:
+def _deserialize_json(data: dict) -> AwsIamPolicyDetails:
     out: AwsIamPolicyDetails = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentCount") is not None:
         out["attachment_count"] = data["AttachmentCount"]
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> AwsIamPolicyDetails:
         import capo_securityhub.types.aws_iam_policy_version_list
 
         out["policy_version_list"] = (
-            capo_securityhub.types.aws_iam_policy_version_list.deserialize_json(
+            capo_securityhub.types.aws_iam_policy_version_list._deserialize_json(
                 data["PolicyVersionList"]
             )
         )

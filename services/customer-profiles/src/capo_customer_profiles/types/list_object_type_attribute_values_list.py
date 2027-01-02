@@ -11,7 +11,7 @@ ListObjectTypeAttributeValuesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListObjectTypeAttributeValuesList:
+def _deserialize_json(data: list) -> ListObjectTypeAttributeValuesList:
     import capo_customer_profiles.types.list_object_type_attribute_values_item
 
     out: ListObjectTypeAttributeValuesList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> ListObjectTypeAttributeValuesList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.list_object_type_attribute_values_item.deserialize_json(
+            capo_customer_profiles.types.list_object_type_attribute_values_item._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ListObjectTypeAttributeValuesList) -> list[Any]:
+def _redact_sensitive(value: ListObjectTypeAttributeValuesList) -> list[Any]:
     import capo_customer_profiles.types.list_object_type_attribute_values_item
 
     return [
-        capo_customer_profiles.types.list_object_type_attribute_values_item.redact_sensitive(
+        capo_customer_profiles.types.list_object_type_attribute_values_item._redact_sensitive(
             item
         )
         for item in value

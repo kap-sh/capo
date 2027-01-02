@@ -16,5 +16,5 @@ ExceptionResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ExceptionResourceType:
+def _deserialize_json(data: str) -> ExceptionResourceType:
     return cast(ExceptionResourceType, data)

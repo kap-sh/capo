@@ -19,12 +19,12 @@ class EndpointState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EndpointState:
+def _deserialize_json(data: dict) -> EndpointState:
     out: EndpointState = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_chime_sdk_identity.types.endpoint_status
 
-        out["status"] = capo_chime_sdk_identity.types.endpoint_status.deserialize_json(
+        out["status"] = capo_chime_sdk_identity.types.endpoint_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> EndpointState:
         import capo_chime_sdk_identity.types.endpoint_status_reason
 
         out["status_reason"] = (
-            capo_chime_sdk_identity.types.endpoint_status_reason.deserialize_json(
+            capo_chime_sdk_identity.types.endpoint_status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )

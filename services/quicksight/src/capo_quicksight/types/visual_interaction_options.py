@@ -21,13 +21,13 @@ class VisualInteractionOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualInteractionOptions) -> dict:
+def _serialize_json(value: VisualInteractionOptions) -> dict:
     out: dict = {}
     if "visual_menu_option" in value:
         import capo_quicksight.types.visual_menu_option
 
         out["VisualMenuOption"] = (
-            capo_quicksight.types.visual_menu_option.serialize_json(
+            capo_quicksight.types.visual_menu_option._serialize_json(
                 value["visual_menu_option"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: VisualInteractionOptions) -> dict:
         import capo_quicksight.types.context_menu_option
 
         out["ContextMenuOption"] = (
-            capo_quicksight.types.context_menu_option.serialize_json(
+            capo_quicksight.types.context_menu_option._serialize_json(
                 value["context_menu_option"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VisualInteractionOptions:
+def _deserialize_json(data: dict) -> VisualInteractionOptions:
     out: VisualInteractionOptions = {}  # type: ignore[typeddict-item]
     if data.get("VisualMenuOption") is not None:
         import capo_quicksight.types.visual_menu_option
 
         out["visual_menu_option"] = (
-            capo_quicksight.types.visual_menu_option.deserialize_json(
+            capo_quicksight.types.visual_menu_option._deserialize_json(
                 data["VisualMenuOption"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> VisualInteractionOptions:
         import capo_quicksight.types.context_menu_option
 
         out["context_menu_option"] = (
-            capo_quicksight.types.context_menu_option.deserialize_json(
+            capo_quicksight.types.context_menu_option._deserialize_json(
                 data["ContextMenuOption"]
             )
         )

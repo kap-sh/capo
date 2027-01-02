@@ -17,12 +17,12 @@ class QueryGraphOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryGraphOutput:
+def _deserialize_json(data: dict) -> QueryGraphOutput:
     out: QueryGraphOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.result_item_list
 
-        out["items"] = capo_datazone.types.result_item_list.deserialize_json(
+        out["items"] = capo_datazone.types.result_item_list._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> QueryGraphOutput:
     return out
 
 
-def redact_sensitive(value: QueryGraphOutput) -> dict[str, Any]:
+def _redact_sensitive(value: QueryGraphOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.result_item_list
 
-        out["items"] = capo_datazone.types.result_item_list.redact_sensitive(
+        out["items"] = capo_datazone.types.result_item_list._redact_sensitive(
             value["items"]
         )
     return out

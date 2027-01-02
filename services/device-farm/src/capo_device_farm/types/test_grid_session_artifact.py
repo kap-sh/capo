@@ -22,7 +22,7 @@ class TestGridSessionArtifact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestGridSessionArtifact:
+def _deserialize_aws_json_1_1(data: dict) -> TestGridSessionArtifact:
     out: TestGridSessionArtifact = {}  # type: ignore[typeddict-item]
     if data.get("filename") is not None:
         out["filename"] = data["filename"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> TestGridSessionArtifact:
         import capo_device_farm.types.test_grid_session_artifact_type
 
         out["type"] = (
-            capo_device_farm.types.test_grid_session_artifact_type.deserialize_aws_json_1_1(
+            capo_device_farm.types.test_grid_session_artifact_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> TestGridSessionArtifact:
     return out
 
 
-def redact_sensitive(value: TestGridSessionArtifact) -> dict[str, Any]:
+def _redact_sensitive(value: TestGridSessionArtifact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

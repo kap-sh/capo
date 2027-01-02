@@ -104,7 +104,7 @@ class BlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.create_blueprint_request
 
-            return capo_bedrock_data_automation.types.create_blueprint_request.redact_sensitive(
+            return capo_bedrock_data_automation.types.create_blueprint_request._redact_sensitive(
                 input_
             )
 
@@ -113,11 +113,11 @@ class BlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.create_blueprint_response
 
-            return capo_bedrock_data_automation.types.create_blueprint_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.create_blueprint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBlueprint",
@@ -197,11 +197,11 @@ class BlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.get_blueprint_response
 
-            return capo_bedrock_data_automation.types.get_blueprint_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.get_blueprint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBlueprint", redact_output=_redact_output),
         )
@@ -268,7 +268,7 @@ class BlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.update_blueprint_request
 
-            return capo_bedrock_data_automation.types.update_blueprint_request.redact_sensitive(
+            return capo_bedrock_data_automation.types.update_blueprint_request._redact_sensitive(
                 input_
             )
 
@@ -277,11 +277,11 @@ class BlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.update_blueprint_response
 
-            return capo_bedrock_data_automation.types.update_blueprint_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.update_blueprint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBlueprint",
@@ -344,7 +344,7 @@ class BlueprintResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBlueprint")
         )
         input_: capo_bedrock_data_automation.types.delete_blueprint_request.DeleteBlueprintRequest = {
@@ -414,11 +414,11 @@ class BlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.list_blueprints_response
 
-            return capo_bedrock_data_automation.types.list_blueprints_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.list_blueprints_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBlueprints", redact_output=_redact_output),
         )
@@ -499,7 +499,7 @@ class AsyncBlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.create_blueprint_request
 
-            return capo_bedrock_data_automation.types.create_blueprint_request.redact_sensitive(
+            return capo_bedrock_data_automation.types.create_blueprint_request._redact_sensitive(
                 input_
             )
 
@@ -508,11 +508,11 @@ class AsyncBlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.create_blueprint_response
 
-            return capo_bedrock_data_automation.types.create_blueprint_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.create_blueprint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBlueprint",
@@ -593,11 +593,11 @@ class AsyncBlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.get_blueprint_response
 
-            return capo_bedrock_data_automation.types.get_blueprint_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.get_blueprint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBlueprint", redact_output=_redact_output),
         )
@@ -665,7 +665,7 @@ class AsyncBlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.update_blueprint_request
 
-            return capo_bedrock_data_automation.types.update_blueprint_request.redact_sensitive(
+            return capo_bedrock_data_automation.types.update_blueprint_request._redact_sensitive(
                 input_
             )
 
@@ -674,11 +674,11 @@ class AsyncBlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.update_blueprint_response
 
-            return capo_bedrock_data_automation.types.update_blueprint_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.update_blueprint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBlueprint",
@@ -742,7 +742,7 @@ class AsyncBlueprintResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBlueprint")
         )
         input_: capo_bedrock_data_automation.types.delete_blueprint_request.DeleteBlueprintRequest = {
@@ -813,11 +813,11 @@ class AsyncBlueprintResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.list_blueprints_response
 
-            return capo_bedrock_data_automation.types.list_blueprints_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.list_blueprints_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBlueprints", redact_output=_redact_output),
         )

@@ -16,13 +16,13 @@ class UpdateValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateValue:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateValue:
     out: UpdateValue = {}  # type: ignore[typeddict-item]
     if data.get("OSUpdateSettings") is not None:
         import capo_directory_service.types.os_update_settings
 
         out["os_update_settings"] = (
-            capo_directory_service.types.os_update_settings.deserialize_aws_json_1_1(
+            capo_directory_service.types.os_update_settings._deserialize_aws_json_1_1(
                 data["OSUpdateSettings"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateValue:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateValue:
+def _deserialize_cbor(data: dict) -> UpdateValue:
     out: UpdateValue = {}  # type: ignore[typeddict-item]
     if data.get("OSUpdateSettings") is not None:
         import capo_directory_service.types.os_update_settings
 
         out["os_update_settings"] = (
-            capo_directory_service.types.os_update_settings.deserialize_cbor(
+            capo_directory_service.types.os_update_settings._deserialize_cbor(
                 data["OSUpdateSettings"]
             )
         )

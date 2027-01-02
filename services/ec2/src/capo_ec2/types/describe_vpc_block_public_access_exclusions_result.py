@@ -21,7 +21,7 @@ class DescribeVpcBlockPublicAccessExclusionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVpcBlockPublicAccessExclusionsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVpcBlockPublicAccessExclusionsResult:
     out: DescribeVpcBlockPublicAccessExclusionsResult = {}  # type: ignore[typeddict-item]
     child_vpc_block_public_access_exclusions = el.find(
         "vpcBlockPublicAccessExclusionSet"
@@ -30,7 +30,7 @@ def deserialize_ec2_query(el: Element) -> DescribeVpcBlockPublicAccessExclusions
         import capo_ec2.types.vpc_block_public_access_exclusion_list
 
         out["vpc_block_public_access_exclusions"] = (
-            capo_ec2.types.vpc_block_public_access_exclusion_list.deserialize_ec2_query(
+            capo_ec2.types.vpc_block_public_access_exclusion_list._deserialize_ec2_query(
                 child_vpc_block_public_access_exclusions
             )
         )

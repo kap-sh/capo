@@ -13,23 +13,25 @@ OrderableDBInstanceOptionsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OrderableDBInstanceOptionsList:
+def _deserialize_query(el: Element) -> OrderableDBInstanceOptionsList:
     import capo_docdb.types.orderable_db_instance_option
 
     out: OrderableDBInstanceOptionsList = []
     for child in el.findall("OrderableDBInstanceOption"):
         out.append(
-            capo_docdb.types.orderable_db_instance_option.deserialize_query(child)
+            capo_docdb.types.orderable_db_instance_option._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> OrderableDBInstanceOptionsList:
+def _deserialize_query_flat(
+    parent: Element, tag: str
+) -> OrderableDBInstanceOptionsList:
     import capo_docdb.types.orderable_db_instance_option
 
     out: OrderableDBInstanceOptionsList = []
     for child in parent.findall(tag):
         out.append(
-            capo_docdb.types.orderable_db_instance_option.deserialize_query(child)
+            capo_docdb.types.orderable_db_instance_option._deserialize_query(child)
         )
     return out

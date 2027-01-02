@@ -30,7 +30,7 @@ class UpdateContactRoutingDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateContactRoutingDataRequest) -> dict:
+def _serialize_json(value: UpdateContactRoutingDataRequest) -> dict:
     out: dict = {}
     if "queue_time_adjustment_seconds" in value:
         out["QueueTimeAdjustmentSeconds"] = value["queue_time_adjustment_seconds"]
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateContactRoutingDataRequest) -> dict:
         import capo_connect.types.routing_criteria_input
 
         out["RoutingCriteria"] = (
-            capo_connect.types.routing_criteria_input.serialize_json(
+            capo_connect.types.routing_criteria_input._serialize_json(
                 value["routing_criteria"]
             )
         )

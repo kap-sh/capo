@@ -24,21 +24,21 @@ class ModelTrainingDataChannel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelTrainingDataChannel) -> dict:
+def _serialize_json(value: ModelTrainingDataChannel) -> dict:
     out: dict = {}
     out["mlInputChannelArn"] = value["ml_input_channel_arn"]
     out["channelName"] = value["channel_name"]
     import capo_cleanroomsml.types.s3_data_distribution_type
 
     out["s3DataDistributionType"] = (
-        capo_cleanroomsml.types.s3_data_distribution_type.serialize_json(
+        capo_cleanroomsml.types.s3_data_distribution_type._serialize_json(
             value.get("s3_data_distribution_type", "FullyReplicated")
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ModelTrainingDataChannel:
+def _deserialize_json(data: dict) -> ModelTrainingDataChannel:
     out: ModelTrainingDataChannel = {}  # type: ignore[typeddict-item]
     if data.get("mlInputChannelArn") is not None:
         out["ml_input_channel_arn"] = data["mlInputChannelArn"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ModelTrainingDataChannel:
         import capo_cleanroomsml.types.s3_data_distribution_type
 
         out["s3_data_distribution_type"] = (
-            capo_cleanroomsml.types.s3_data_distribution_type.deserialize_json(
+            capo_cleanroomsml.types.s3_data_distribution_type._deserialize_json(
                 data["s3DataDistributionType"]
             )
         )

@@ -48,7 +48,7 @@ CustomConfigurationInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomConfigurationInput) -> dict:
+def _serialize_json(value: CustomConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CustomConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -57,7 +57,7 @@ def serialize_json(value: CustomConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.semantic_override_configuration_input
 
         return {
-            "semanticOverride": capo_bedrock_agentcore_control.types.semantic_override_configuration_input.serialize_json(
+            "semanticOverride": capo_bedrock_agentcore_control.types.semantic_override_configuration_input._serialize_json(
                 value["semanticOverride"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: CustomConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.summary_override_configuration_input
 
         return {
-            "summaryOverride": capo_bedrock_agentcore_control.types.summary_override_configuration_input.serialize_json(
+            "summaryOverride": capo_bedrock_agentcore_control.types.summary_override_configuration_input._serialize_json(
                 value["summaryOverride"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: CustomConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.user_preference_override_configuration_input
 
         return {
-            "userPreferenceOverride": capo_bedrock_agentcore_control.types.user_preference_override_configuration_input.serialize_json(
+            "userPreferenceOverride": capo_bedrock_agentcore_control.types.user_preference_override_configuration_input._serialize_json(
                 value["userPreferenceOverride"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_json(value: CustomConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.episodic_override_configuration_input
 
         return {
-            "episodicOverride": capo_bedrock_agentcore_control.types.episodic_override_configuration_input.serialize_json(
+            "episodicOverride": capo_bedrock_agentcore_control.types.episodic_override_configuration_input._serialize_json(
                 value["episodicOverride"]
             )
         }
@@ -89,7 +89,7 @@ def serialize_json(value: CustomConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.self_managed_configuration_input
 
         return {
-            "selfManagedConfiguration": capo_bedrock_agentcore_control.types.self_managed_configuration_input.serialize_json(
+            "selfManagedConfiguration": capo_bedrock_agentcore_control.types.self_managed_configuration_input._serialize_json(
                 value["selfManagedConfiguration"]
             )
         }
@@ -97,13 +97,13 @@ def serialize_json(value: CustomConfigurationInput) -> dict:
         raise SerializationError("CustomConfigurationInput: no variant present")
 
 
-def redact_sensitive(value: CustomConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CustomConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "semanticOverride" in value:
         import capo_bedrock_agentcore_control.types.semantic_override_configuration_input
 
         out["semanticOverride"] = (
-            capo_bedrock_agentcore_control.types.semantic_override_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.semantic_override_configuration_input._redact_sensitive(
                 value["semanticOverride"]
             )
         )
@@ -111,7 +111,7 @@ def redact_sensitive(value: CustomConfigurationInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.summary_override_configuration_input
 
         out["summaryOverride"] = (
-            capo_bedrock_agentcore_control.types.summary_override_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.summary_override_configuration_input._redact_sensitive(
                 value["summaryOverride"]
             )
         )
@@ -119,7 +119,7 @@ def redact_sensitive(value: CustomConfigurationInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.user_preference_override_configuration_input
 
         out["userPreferenceOverride"] = (
-            capo_bedrock_agentcore_control.types.user_preference_override_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.user_preference_override_configuration_input._redact_sensitive(
                 value["userPreferenceOverride"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: CustomConfigurationInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.episodic_override_configuration_input
 
         out["episodicOverride"] = (
-            capo_bedrock_agentcore_control.types.episodic_override_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_override_configuration_input._redact_sensitive(
                 value["episodicOverride"]
             )
         )

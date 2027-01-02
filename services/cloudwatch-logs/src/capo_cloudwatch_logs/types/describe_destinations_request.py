@@ -22,7 +22,7 @@ class DescribeDestinationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDestinationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDestinationsRequest) -> dict:
     out: dict = {}
     if "destination_name_prefix" in value:
         out["DestinationNamePrefix"] = value["destination_name_prefix"]

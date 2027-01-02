@@ -17,12 +17,12 @@ class TrainedModelArtifactMaxSize(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelArtifactMaxSize) -> dict:
+def _serialize_json(value: TrainedModelArtifactMaxSize) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.trained_model_artifact_max_size_unit_type
 
     out["unit"] = (
-        capo_cleanroomsml.types.trained_model_artifact_max_size_unit_type.serialize_json(
+        capo_cleanroomsml.types.trained_model_artifact_max_size_unit_type._serialize_json(
             value["unit"]
         )
     )
@@ -38,13 +38,13 @@ def serialize_json(value: TrainedModelArtifactMaxSize) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TrainedModelArtifactMaxSize:
+def _deserialize_json(data: dict) -> TrainedModelArtifactMaxSize:
     out: TrainedModelArtifactMaxSize = {}  # type: ignore[typeddict-item]
     if data.get("unit") is not None:
         import capo_cleanroomsml.types.trained_model_artifact_max_size_unit_type
 
         out["unit"] = (
-            capo_cleanroomsml.types.trained_model_artifact_max_size_unit_type.deserialize_json(
+            capo_cleanroomsml.types.trained_model_artifact_max_size_unit_type._deserialize_json(
                 data["unit"]
             )
         )

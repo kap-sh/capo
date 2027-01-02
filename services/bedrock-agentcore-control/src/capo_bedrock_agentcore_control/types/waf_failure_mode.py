@@ -9,9 +9,9 @@ WafFailureMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafFailureMode) -> str:
+def _serialize_json(value: WafFailureMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WafFailureMode:
+def _deserialize_json(data: str) -> WafFailureMode:
     return cast(WafFailureMode, data)

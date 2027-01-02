@@ -19,7 +19,7 @@ class RollingDateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RollingDateConfiguration) -> dict:
+def _serialize_json(value: RollingDateConfiguration) -> dict:
     out: dict = {}
     if "data_set_identifier" in value:
         out["DataSetIdentifier"] = value["data_set_identifier"]
@@ -27,7 +27,7 @@ def serialize_json(value: RollingDateConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RollingDateConfiguration:
+def _deserialize_json(data: dict) -> RollingDateConfiguration:
     out: RollingDateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DataSetIdentifier") is not None:
         out["data_set_identifier"] = data["DataSetIdentifier"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> RollingDateConfiguration:
     return out
 
 
-def redact_sensitive(value: RollingDateConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: RollingDateConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

@@ -19,28 +19,30 @@ class MCPServerSigV4Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPServerSigV4Configuration) -> dict:
+def _serialize_json(value: MCPServerSigV4Configuration) -> dict:
     out: dict = {}
     import capo_devops_agent.types.mcp_tools_list
 
-    out["tools"] = capo_devops_agent.types.mcp_tools_list.serialize_json(value["tools"])
+    out["tools"] = capo_devops_agent.types.mcp_tools_list._serialize_json(
+        value["tools"]
+    )
     if "tool_details" in value:
         import capo_devops_agent.types.mcp_tool_details_list
 
         out["toolDetails"] = (
-            capo_devops_agent.types.mcp_tool_details_list.serialize_json(
+            capo_devops_agent.types.mcp_tool_details_list._serialize_json(
                 value["tool_details"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MCPServerSigV4Configuration:
+def _deserialize_json(data: dict) -> MCPServerSigV4Configuration:
     out: MCPServerSigV4Configuration = {}  # type: ignore[typeddict-item]
     if data.get("tools") is not None:
         import capo_devops_agent.types.mcp_tools_list
 
-        out["tools"] = capo_devops_agent.types.mcp_tools_list.deserialize_json(
+        out["tools"] = capo_devops_agent.types.mcp_tools_list._deserialize_json(
             data["tools"]
         )
     else:
@@ -49,7 +51,7 @@ def deserialize_json(data: dict) -> MCPServerSigV4Configuration:
         import capo_devops_agent.types.mcp_tool_details_list
 
         out["tool_details"] = (
-            capo_devops_agent.types.mcp_tool_details_list.deserialize_json(
+            capo_devops_agent.types.mcp_tool_details_list._deserialize_json(
                 data["toolDetails"]
             )
         )

@@ -11,7 +11,7 @@ GatewayTargetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GatewayTargetList:
+def _deserialize_json(data: list) -> GatewayTargetList:
     import capo_bedrock_agentcore_control.types.gateway_target
 
     out: GatewayTargetList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> GatewayTargetList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.gateway_target.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.gateway_target._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: GatewayTargetList) -> list[Any]:
+def _redact_sensitive(value: GatewayTargetList) -> list[Any]:
     import capo_bedrock_agentcore_control.types.gateway_target
 
     return [
-        capo_bedrock_agentcore_control.types.gateway_target.redact_sensitive(item)
+        capo_bedrock_agentcore_control.types.gateway_target._redact_sensitive(item)
         for item in value
     ]

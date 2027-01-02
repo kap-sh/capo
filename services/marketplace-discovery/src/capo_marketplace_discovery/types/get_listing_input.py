@@ -17,7 +17,7 @@ class GetListingInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetListingInput) -> dict:
+def _serialize_json(value: GetListingInput) -> dict:
     out: dict = {}
     if "locale" in value:
         out["locale"] = value["locale"]

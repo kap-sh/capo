@@ -8,6 +8,6 @@ class AssociateWirelessDeviceWithMulticastGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateWirelessDeviceWithMulticastGroupResponse:
+def _deserialize_json(data: dict) -> AssociateWirelessDeviceWithMulticastGroupResponse:
     out: AssociateWirelessDeviceWithMulticastGroupResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -37,7 +37,7 @@ class DescribeScheduledActionsType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeScheduledActionsType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -48,19 +48,19 @@ def serialize_query(
     if "scheduled_action_names" in value:
         import capo_auto_scaling.types.scheduled_action_names
 
-        capo_auto_scaling.types.scheduled_action_names.serialize_query(
+        capo_auto_scaling.types.scheduled_action_names._serialize_query(
             value["scheduled_action_names"], pairs, f"{key_prefix}ScheduledActionNames"
         )
     if "start_time" in value:
         import capo_auto_scaling.types.timestamp_type
 
-        capo_auto_scaling.types.timestamp_type.serialize_query(
+        capo_auto_scaling.types.timestamp_type._serialize_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_auto_scaling.types.timestamp_type
 
-        capo_auto_scaling.types.timestamp_type.serialize_query(
+        capo_auto_scaling.types.timestamp_type._serialize_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
     if "include_managed_resources" in value:

@@ -13,20 +13,20 @@ S3AccessPointConfigurationsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: S3AccessPointConfigurationsMap) -> dict:
+def _serialize_json(input_to_serialize: S3AccessPointConfigurationsMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_accessanalyzer.types.s3_access_point_configuration
 
         out[key] = (
-            capo_accessanalyzer.types.s3_access_point_configuration.serialize_json(
+            capo_accessanalyzer.types.s3_access_point_configuration._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3AccessPointConfigurationsMap:
+def _deserialize_json(data: dict) -> S3AccessPointConfigurationsMap:
     out: S3AccessPointConfigurationsMap = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> S3AccessPointConfigurationsMap:
         import capo_accessanalyzer.types.s3_access_point_configuration
 
         out[key] = (
-            capo_accessanalyzer.types.s3_access_point_configuration.deserialize_json(
+            capo_accessanalyzer.types.s3_access_point_configuration._deserialize_json(
                 value
             )
         )

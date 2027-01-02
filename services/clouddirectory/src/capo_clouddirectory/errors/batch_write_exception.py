@@ -22,7 +22,7 @@ class BatchWriteException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchWriteException_:
+def _deserialize_json(data: dict) -> BatchWriteException_:
     out: BatchWriteException_ = {}  # type: ignore[typeddict-item]
     if data.get("Index") is not None:
         out["index"] = data["Index"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> BatchWriteException_:
         import capo_clouddirectory.types.batch_write_exception_type
 
         out["type"] = (
-            capo_clouddirectory.types.batch_write_exception_type.deserialize_json(
+            capo_clouddirectory.types.batch_write_exception_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -64,7 +64,7 @@ class BatchWriteException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "BatchWriteException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

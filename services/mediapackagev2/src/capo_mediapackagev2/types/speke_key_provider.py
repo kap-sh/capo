@@ -35,19 +35,19 @@ class SpekeKeyProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpekeKeyProvider) -> dict:
+def _serialize_json(value: SpekeKeyProvider) -> dict:
     out: dict = {}
     import capo_mediapackagev2.types.encryption_contract_configuration
 
     out["EncryptionContractConfiguration"] = (
-        capo_mediapackagev2.types.encryption_contract_configuration.serialize_json(
+        capo_mediapackagev2.types.encryption_contract_configuration._serialize_json(
             value["encryption_contract_configuration"]
         )
     )
     out["ResourceId"] = value["resource_id"]
     import capo_mediapackagev2.types.drm_systems
 
-    out["DrmSystems"] = capo_mediapackagev2.types.drm_systems.serialize_json(
+    out["DrmSystems"] = capo_mediapackagev2.types.drm_systems._serialize_json(
         value["drm_systems"]
     )
     out["RoleArn"] = value["role_arn"]
@@ -57,27 +57,27 @@ def serialize_json(value: SpekeKeyProvider) -> dict:
     if "speke_version" in value:
         import capo_mediapackagev2.types.speke_version
 
-        out["SpekeVersion"] = capo_mediapackagev2.types.speke_version.serialize_json(
+        out["SpekeVersion"] = capo_mediapackagev2.types.speke_version._serialize_json(
             value["speke_version"]
         )
     if "content_key_period_configuration" in value:
         import capo_mediapackagev2.types.content_key_period_configuration
 
         out["ContentKeyPeriodConfiguration"] = (
-            capo_mediapackagev2.types.content_key_period_configuration.serialize_json(
+            capo_mediapackagev2.types.content_key_period_configuration._serialize_json(
                 value["content_key_period_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SpekeKeyProvider:
+def _deserialize_json(data: dict) -> SpekeKeyProvider:
     out: SpekeKeyProvider = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionContractConfiguration") is not None:
         import capo_mediapackagev2.types.encryption_contract_configuration
 
         out["encryption_contract_configuration"] = (
-            capo_mediapackagev2.types.encryption_contract_configuration.deserialize_json(
+            capo_mediapackagev2.types.encryption_contract_configuration._deserialize_json(
                 data["EncryptionContractConfiguration"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> SpekeKeyProvider:
     if data.get("DrmSystems") is not None:
         import capo_mediapackagev2.types.drm_systems
 
-        out["drm_systems"] = capo_mediapackagev2.types.drm_systems.deserialize_json(
+        out["drm_systems"] = capo_mediapackagev2.types.drm_systems._deserialize_json(
             data["DrmSystems"]
         )
     else:
@@ -110,14 +110,16 @@ def deserialize_json(data: dict) -> SpekeKeyProvider:
     if data.get("SpekeVersion") is not None:
         import capo_mediapackagev2.types.speke_version
 
-        out["speke_version"] = capo_mediapackagev2.types.speke_version.deserialize_json(
-            data["SpekeVersion"]
+        out["speke_version"] = (
+            capo_mediapackagev2.types.speke_version._deserialize_json(
+                data["SpekeVersion"]
+            )
         )
     if data.get("ContentKeyPeriodConfiguration") is not None:
         import capo_mediapackagev2.types.content_key_period_configuration
 
         out["content_key_period_configuration"] = (
-            capo_mediapackagev2.types.content_key_period_configuration.deserialize_json(
+            capo_mediapackagev2.types.content_key_period_configuration._deserialize_json(
                 data["ContentKeyPeriodConfiguration"]
             )
         )

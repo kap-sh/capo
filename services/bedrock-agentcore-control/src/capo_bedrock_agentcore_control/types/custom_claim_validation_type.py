@@ -22,27 +22,27 @@ class CustomClaimValidationType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomClaimValidationType) -> dict:
+def _serialize_json(value: CustomClaimValidationType) -> dict:
     out: dict = {}
     out["inboundTokenClaimName"] = value["inbound_token_claim_name"]
     import capo_bedrock_agentcore_control.types.inbound_token_claim_value_type
 
     out["inboundTokenClaimValueType"] = (
-        capo_bedrock_agentcore_control.types.inbound_token_claim_value_type.serialize_json(
+        capo_bedrock_agentcore_control.types.inbound_token_claim_value_type._serialize_json(
             value["inbound_token_claim_value_type"]
         )
     )
     import capo_bedrock_agentcore_control.types.authorizing_claim_match_value_type
 
     out["authorizingClaimMatchValue"] = (
-        capo_bedrock_agentcore_control.types.authorizing_claim_match_value_type.serialize_json(
+        capo_bedrock_agentcore_control.types.authorizing_claim_match_value_type._serialize_json(
             value["authorizing_claim_match_value"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CustomClaimValidationType:
+def _deserialize_json(data: dict) -> CustomClaimValidationType:
     out: CustomClaimValidationType = {}  # type: ignore[typeddict-item]
     if data.get("inboundTokenClaimName") is not None:
         out["inbound_token_claim_name"] = data["inboundTokenClaimName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> CustomClaimValidationType:
         import capo_bedrock_agentcore_control.types.inbound_token_claim_value_type
 
         out["inbound_token_claim_value_type"] = (
-            capo_bedrock_agentcore_control.types.inbound_token_claim_value_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.inbound_token_claim_value_type._deserialize_json(
                 data["inboundTokenClaimValueType"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> CustomClaimValidationType:
         import capo_bedrock_agentcore_control.types.authorizing_claim_match_value_type
 
         out["authorizing_claim_match_value"] = (
-            capo_bedrock_agentcore_control.types.authorizing_claim_match_value_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.authorizing_claim_match_value_type._deserialize_json(
                 data["authorizingClaimMatchValue"]
             )
         )

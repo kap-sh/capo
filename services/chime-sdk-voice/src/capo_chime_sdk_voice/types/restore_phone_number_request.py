@@ -16,12 +16,12 @@ class RestorePhoneNumberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestorePhoneNumberRequest) -> dict:
+def _serialize_json(value: RestorePhoneNumberRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: RestorePhoneNumberRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RestorePhoneNumberRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number_id" in value:
         out["phone_number_id"] = "*** Sensitive Data Redacted ***"

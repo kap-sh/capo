@@ -11,5 +11,5 @@ OfferSetSolutionIdFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferSetSolutionIdFilterValueList) -> list:
+def _serialize_json(value: OfferSetSolutionIdFilterValueList) -> list:
     return list(value)

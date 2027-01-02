@@ -11,7 +11,7 @@ NodeOutputNextList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NodeOutputNextList:
+def _deserialize_json(data: list) -> NodeOutputNextList:
     import capo_bedrock_agent_runtime.types.node_output_next
 
     out: NodeOutputNextList = []
@@ -19,10 +19,10 @@ def deserialize_json(data: list) -> NodeOutputNextList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.node_output_next.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.node_output_next._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: NodeOutputNextList) -> list[Any]:
+def _redact_sensitive(value: NodeOutputNextList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

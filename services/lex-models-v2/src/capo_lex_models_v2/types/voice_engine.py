@@ -11,9 +11,9 @@ VoiceEngine: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceEngine) -> str:
+def _serialize_json(value: VoiceEngine) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VoiceEngine:
+def _deserialize_json(data: str) -> VoiceEngine:
     return cast(VoiceEngine, data)

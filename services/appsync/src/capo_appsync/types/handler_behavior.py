@@ -9,9 +9,9 @@ HandlerBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HandlerBehavior) -> str:
+def _serialize_json(value: HandlerBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HandlerBehavior:
+def _deserialize_json(data: str) -> HandlerBehavior:
     return cast(HandlerBehavior, data)

@@ -39,7 +39,7 @@ class UpdateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelRequest) -> dict:
+def _serialize_json(value: UpdateChannelRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -47,7 +47,7 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
         import capo_mediapackagev2.types.input_switch_configuration
 
         out["InputSwitchConfiguration"] = (
-            capo_mediapackagev2.types.input_switch_configuration.serialize_json(
+            capo_mediapackagev2.types.input_switch_configuration._serialize_json(
                 value["input_switch_configuration"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
         import capo_mediapackagev2.types.output_header_configuration
 
         out["OutputHeaderConfiguration"] = (
-            capo_mediapackagev2.types.output_header_configuration.serialize_json(
+            capo_mediapackagev2.types.output_header_configuration._serialize_json(
                 value["output_header_configuration"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
         import capo_mediapackagev2.types.multiview_configuration
 
         out["MultiviewConfiguration"] = (
-            capo_mediapackagev2.types.multiview_configuration.serialize_json(
+            capo_mediapackagev2.types.multiview_configuration._serialize_json(
                 value["multiview_configuration"]
             )
         )

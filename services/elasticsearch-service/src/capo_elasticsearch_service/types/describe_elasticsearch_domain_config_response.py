@@ -16,13 +16,13 @@ class DescribeElasticsearchDomainConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeElasticsearchDomainConfigResponse:
+def _deserialize_json(data: dict) -> DescribeElasticsearchDomainConfigResponse:
     out: DescribeElasticsearchDomainConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainConfig") is not None:
         import capo_elasticsearch_service.types.elasticsearch_domain_config
 
         out["domain_config"] = (
-            capo_elasticsearch_service.types.elasticsearch_domain_config.deserialize_json(
+            capo_elasticsearch_service.types.elasticsearch_domain_config._deserialize_json(
                 data["DomainConfig"]
             )
         )

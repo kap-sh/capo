@@ -16,13 +16,15 @@ class DeleteDirectConnectGatewayAssociationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteDirectConnectGatewayAssociationResult:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> DeleteDirectConnectGatewayAssociationResult:
     out: DeleteDirectConnectGatewayAssociationResult = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayAssociation") is not None:
         import capo_direct_connect.types.direct_connect_gateway_association
 
         out["direct_connect_gateway_association"] = (
-            capo_direct_connect.types.direct_connect_gateway_association.deserialize_aws_json_1_1(
+            capo_direct_connect.types.direct_connect_gateway_association._deserialize_aws_json_1_1(
                 data["directConnectGatewayAssociation"]
             )
         )
@@ -30,13 +32,13 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteDirectConnectGatewayAssociatio
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteDirectConnectGatewayAssociationResult:
+def _deserialize_cbor(data: dict) -> DeleteDirectConnectGatewayAssociationResult:
     out: DeleteDirectConnectGatewayAssociationResult = {}  # type: ignore[typeddict-item]
     if data.get("directConnectGatewayAssociation") is not None:
         import capo_direct_connect.types.direct_connect_gateway_association
 
         out["direct_connect_gateway_association"] = (
-            capo_direct_connect.types.direct_connect_gateway_association.deserialize_cbor(
+            capo_direct_connect.types.direct_connect_gateway_association._deserialize_cbor(
                 data["directConnectGatewayAssociation"]
             )
         )

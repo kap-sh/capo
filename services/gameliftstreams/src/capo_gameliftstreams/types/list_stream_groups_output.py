@@ -19,13 +19,13 @@ class ListStreamGroupsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListStreamGroupsOutput:
+def _deserialize_json(data: dict) -> ListStreamGroupsOutput:
     out: ListStreamGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_gameliftstreams.types.stream_group_summary_list
 
         out["items"] = (
-            capo_gameliftstreams.types.stream_group_summary_list.deserialize_json(
+            capo_gameliftstreams.types.stream_group_summary_list._deserialize_json(
                 data["Items"]
             )
         )

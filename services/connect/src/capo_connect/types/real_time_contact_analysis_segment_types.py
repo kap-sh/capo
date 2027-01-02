@@ -11,13 +11,13 @@ RealTimeContactAnalysisSegmentTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeContactAnalysisSegmentTypes) -> list:
+def _serialize_json(value: RealTimeContactAnalysisSegmentTypes) -> list:
     import capo_connect.types.real_time_contact_analysis_segment_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.real_time_contact_analysis_segment_type.serialize_json(
+            capo_connect.types.real_time_contact_analysis_segment_type._serialize_json(
                 item
             )
         )

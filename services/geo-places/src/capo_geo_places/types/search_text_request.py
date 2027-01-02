@@ -51,7 +51,7 @@ class SearchTextRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTextRequest) -> dict:
+def _serialize_json(value: SearchTextRequest) -> dict:
     out: dict = {}
     if "query_text" in value:
         out["QueryText"] = value["query_text"]
@@ -62,20 +62,20 @@ def serialize_json(value: SearchTextRequest) -> dict:
     if "bias_position" in value:
         import capo_geo_places.types.position
 
-        out["BiasPosition"] = capo_geo_places.types.position.serialize_json(
+        out["BiasPosition"] = capo_geo_places.types.position._serialize_json(
             value["bias_position"]
         )
     if "filter" in value:
         import capo_geo_places.types.search_text_filter
 
-        out["Filter"] = capo_geo_places.types.search_text_filter.serialize_json(
+        out["Filter"] = capo_geo_places.types.search_text_filter._serialize_json(
             value["filter"]
         )
     if "additional_features" in value:
         import capo_geo_places.types.search_text_additional_feature_list
 
         out["AdditionalFeatures"] = (
-            capo_geo_places.types.search_text_additional_feature_list.serialize_json(
+            capo_geo_places.types.search_text_additional_feature_list._serialize_json(
                 value["additional_features"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: SearchTextRequest) -> dict:
         import capo_geo_places.types.search_text_intended_use
 
         out["IntendedUse"] = (
-            capo_geo_places.types.search_text_intended_use.serialize_json(
+            capo_geo_places.types.search_text_intended_use._serialize_json(
                 value["intended_use"]
             )
         )
@@ -97,14 +97,14 @@ def serialize_json(value: SearchTextRequest) -> dict:
         import capo_geo_places.types.search_text_travel_mode
 
         out["TravelMode"] = (
-            capo_geo_places.types.search_text_travel_mode.serialize_json(
+            capo_geo_places.types.search_text_travel_mode._serialize_json(
                 value["travel_mode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchTextRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchTextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_text" in value:
         out["query_text"] = "*** Sensitive Data Redacted ***"
@@ -115,7 +115,7 @@ def redact_sensitive(value: SearchTextRequest) -> dict[str, Any]:
     if "filter" in value:
         import capo_geo_places.types.search_text_filter
 
-        out["filter"] = capo_geo_places.types.search_text_filter.redact_sensitive(
+        out["filter"] = capo_geo_places.types.search_text_filter._redact_sensitive(
             value["filter"]
         )
     if "political_view" in value:

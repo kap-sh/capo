@@ -24,7 +24,7 @@ class TableResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableResource) -> dict:
+def _serialize_json(value: TableResource) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -34,13 +34,13 @@ def serialize_json(value: TableResource) -> dict:
     if "table_wildcard" in value:
         import capo_lakeformation.types.table_wildcard
 
-        out["TableWildcard"] = capo_lakeformation.types.table_wildcard.serialize_json(
+        out["TableWildcard"] = capo_lakeformation.types.table_wildcard._serialize_json(
             value["table_wildcard"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableResource:
+def _deserialize_json(data: dict) -> TableResource:
     out: TableResource = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> TableResource:
         import capo_lakeformation.types.table_wildcard
 
         out["table_wildcard"] = (
-            capo_lakeformation.types.table_wildcard.deserialize_json(
+            capo_lakeformation.types.table_wildcard._deserialize_json(
                 data["TableWildcard"]
             )
         )

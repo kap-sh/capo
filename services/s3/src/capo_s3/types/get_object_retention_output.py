@@ -16,13 +16,13 @@ class GetObjectRetentionOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetObjectRetentionOutput:
+def _deserialize_xml(el: Element) -> GetObjectRetentionOutput:
     out: GetObjectRetentionOutput = {}  # type: ignore[typeddict-item]
     child_retention = el.find("Retention")
     if child_retention is not None:
         import capo_s3.types.object_lock_retention
 
-        out["retention"] = capo_s3.types.object_lock_retention.deserialize_xml(
+        out["retention"] = capo_s3.types.object_lock_retention._deserialize_xml(
             child_retention
         )
     return out

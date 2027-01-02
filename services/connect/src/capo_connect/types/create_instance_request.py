@@ -36,13 +36,13 @@ class CreateInstanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInstanceRequest) -> dict:
+def _serialize_json(value: CreateInstanceRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     import capo_connect.types.directory_type
 
-    out["IdentityManagementType"] = capo_connect.types.directory_type.serialize_json(
+    out["IdentityManagementType"] = capo_connect.types.directory_type._serialize_json(
         value["identity_management_type"]
     )
     if "instance_alias" in value:
@@ -54,11 +54,11 @@ def serialize_json(value: CreateInstanceRequest) -> dict:
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateInstanceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateInstanceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_alias" in value:
         out["instance_alias"] = "*** Sensitive Data Redacted ***"

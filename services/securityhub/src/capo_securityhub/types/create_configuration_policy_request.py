@@ -22,7 +22,7 @@ class CreateConfigurationPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationPolicyRequest) -> dict:
+def _serialize_json(value: CreateConfigurationPolicyRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -31,11 +31,11 @@ def serialize_json(value: CreateConfigurationPolicyRequest) -> dict:
     if "configuration_policy" in value:
         import capo_securityhub.types.policy
 
-        out["ConfigurationPolicy"] = capo_securityhub.types.policy.serialize_json(
+        out["ConfigurationPolicy"] = capo_securityhub.types.policy._serialize_json(
             value["configuration_policy"]
         )
     if "tags" in value:
         import capo_securityhub.types.tag_map
 
-        out["Tags"] = capo_securityhub.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_securityhub.types.tag_map._serialize_json(value["tags"])
     return out

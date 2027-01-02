@@ -47,7 +47,7 @@ class UpdateConnectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateConnectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateConnectorRequest) -> dict:
     out: dict = {}
     out["ConnectorId"] = value["connector_id"]
     if "url" in value:
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: UpdateConnectorRequest) -> dict:
         import capo_transfer.types.as2_connector_config
 
         out["As2Config"] = (
-            capo_transfer.types.as2_connector_config.serialize_aws_json_1_1(
+            capo_transfer.types.as2_connector_config._serialize_aws_json_1_1(
                 value["as2_config"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: UpdateConnectorRequest) -> dict:
         import capo_transfer.types.sftp_connector_config
 
         out["SftpConfig"] = (
-            capo_transfer.types.sftp_connector_config.serialize_aws_json_1_1(
+            capo_transfer.types.sftp_connector_config._serialize_aws_json_1_1(
                 value["sftp_config"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: UpdateConnectorRequest) -> dict:
         import capo_transfer.types.update_connector_egress_config
 
         out["EgressConfig"] = (
-            capo_transfer.types.update_connector_egress_config.serialize_aws_json_1_1(
+            capo_transfer.types.update_connector_egress_config._serialize_aws_json_1_1(
                 value["egress_config"]
             )
         )
@@ -86,19 +86,19 @@ def serialize_aws_json_1_1(value: UpdateConnectorRequest) -> dict:
         import capo_transfer.types.connectors_ip_address_type
 
         out["IpAddressType"] = (
-            capo_transfer.types.connectors_ip_address_type.serialize_aws_json_1_1(
+            capo_transfer.types.connectors_ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateConnectorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateConnectorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "as2_config" in value:
         import capo_transfer.types.as2_connector_config
 
-        out["as2_config"] = capo_transfer.types.as2_connector_config.redact_sensitive(
+        out["as2_config"] = capo_transfer.types.as2_connector_config._redact_sensitive(
             value["as2_config"]
         )
     return out

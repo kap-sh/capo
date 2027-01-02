@@ -9,5 +9,5 @@ OperationList: TypeAlias = list["capo_lex_models_v2.types.operation.Operation"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperationList) -> list:
+def _serialize_json(value: OperationList) -> list:
     return list(value)

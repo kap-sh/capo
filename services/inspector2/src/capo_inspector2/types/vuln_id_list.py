@@ -9,5 +9,5 @@ VulnIdList: TypeAlias = list["capo_inspector2.types.vuln_id.VulnId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VulnIdList) -> list:
+def _serialize_json(value: VulnIdList) -> list:
     return list(value)

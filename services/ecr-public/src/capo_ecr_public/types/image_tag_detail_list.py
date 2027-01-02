@@ -11,7 +11,7 @@ ImageTagDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ImageTagDetailList:
+def _deserialize_aws_json_1_1(data: list) -> ImageTagDetailList:
     import capo_ecr_public.types.image_tag_detail
 
     out: ImageTagDetailList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ImageTagDetailList:
         if item is None:
             continue
         out.append(
-            capo_ecr_public.types.image_tag_detail.deserialize_aws_json_1_1(item)
+            capo_ecr_public.types.image_tag_detail._deserialize_aws_json_1_1(item)
         )
     return out

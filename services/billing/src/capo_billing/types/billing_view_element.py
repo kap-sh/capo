@@ -52,7 +52,7 @@ class BillingViewElement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BillingViewElement:
+def _deserialize_aws_json_1_0(data: dict) -> BillingViewElement:
     out: BillingViewElement = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillingViewElement:
         import capo_billing.types.billing_view_type
 
         out["billing_view_type"] = (
-            capo_billing.types.billing_view_type.deserialize_aws_json_1_0(
+            capo_billing.types.billing_view_type._deserialize_aws_json_1_0(
                 data["billingViewType"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillingViewElement:
         import capo_billing.types.expression
 
         out["data_filter_expression"] = (
-            capo_billing.types.expression.deserialize_aws_json_1_0(
+            capo_billing.types.expression._deserialize_aws_json_1_0(
                 data["dataFilterExpression"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillingViewElement:
         import capo_billing.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillingViewElement:
         import capo_billing.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillingViewElement:
         import capo_billing.types._prelude.timestamp
 
         out["view_definition_last_updated_at"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["viewDefinitionLastUpdatedAt"]
             )
         )
@@ -112,14 +112,14 @@ def deserialize_aws_json_1_0(data: dict) -> BillingViewElement:
         import capo_billing.types.billing_view_health_status
 
         out["health_status"] = (
-            capo_billing.types.billing_view_health_status.deserialize_aws_json_1_0(
+            capo_billing.types.billing_view_health_status._deserialize_aws_json_1_0(
                 data["healthStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BillingViewElement) -> dict[str, Any]:
+def _redact_sensitive(value: BillingViewElement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

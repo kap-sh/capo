@@ -11,7 +11,7 @@ FindingTypeClassifications: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingTypeClassifications:
+def _deserialize_json(data: list) -> FindingTypeClassifications:
     import capo_guardduty.types.finding_type_classification
 
     out: FindingTypeClassifications = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FindingTypeClassifications:
         if item is None:
             continue
         out.append(
-            capo_guardduty.types.finding_type_classification.deserialize_json(item)
+            capo_guardduty.types.finding_type_classification._deserialize_json(item)
         )
     return out

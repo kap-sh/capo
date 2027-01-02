@@ -42,12 +42,14 @@ class Framework(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Framework:
+def _deserialize_cbor(data: dict) -> Framework:
     out: Framework = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_assurance.types.framework_type
 
-        out["type"] = capo_assurance.types.framework_type.deserialize_cbor(data["type"])
+        out["type"] = capo_assurance.types.framework_type._deserialize_cbor(
+            data["type"]
+        )
     else:
         import typing
 
@@ -67,19 +69,19 @@ def deserialize_cbor(data: dict) -> Framework:
     if data.get("status") is not None:
         import capo_assurance.types.release_status
 
-        out["status"] = capo_assurance.types.release_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.release_status._deserialize_cbor(
             data["status"]
         )
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     return out

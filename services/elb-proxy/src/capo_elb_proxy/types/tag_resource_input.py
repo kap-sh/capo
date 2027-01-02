@@ -17,10 +17,10 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagResourceInput) -> dict:
+def _serialize_cbor(value: TagResourceInput) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_elb_proxy.types.tag_map
 
-    out["tags"] = capo_elb_proxy.types.tag_map.serialize_cbor(value["tags"])
+    out["tags"] = capo_elb_proxy.types.tag_map._serialize_cbor(value["tags"])
     return out

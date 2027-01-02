@@ -17,12 +17,12 @@ class DescribeCanariesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeCanariesResponse:
+def _deserialize_json(data: dict) -> DescribeCanariesResponse:
     out: DescribeCanariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Canaries") is not None:
         import capo_synthetics.types.canaries
 
-        out["canaries"] = capo_synthetics.types.canaries.deserialize_json(
+        out["canaries"] = capo_synthetics.types.canaries._deserialize_json(
             data["Canaries"]
         )
     if data.get("NextToken") is not None:

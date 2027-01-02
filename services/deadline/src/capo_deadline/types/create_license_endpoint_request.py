@@ -26,21 +26,23 @@ class CreateLicenseEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLicenseEndpointRequest) -> dict:
+def _serialize_json(value: CreateLicenseEndpointRequest) -> dict:
     out: dict = {}
     out["vpcId"] = value["vpc_id"]
     import capo_deadline.types.subnet_id_list
 
-    out["subnetIds"] = capo_deadline.types.subnet_id_list.serialize_json(
+    out["subnetIds"] = capo_deadline.types.subnet_id_list._serialize_json(
         value["subnet_ids"]
     )
     import capo_deadline.types.security_group_id_list
 
-    out["securityGroupIds"] = capo_deadline.types.security_group_id_list.serialize_json(
-        value["security_group_ids"]
+    out["securityGroupIds"] = (
+        capo_deadline.types.security_group_id_list._serialize_json(
+            value["security_group_ids"]
+        )
     )
     if "tags" in value:
         import capo_deadline.types.tags
 
-        out["tags"] = capo_deadline.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_deadline.types.tags._serialize_json(value["tags"])
     return out

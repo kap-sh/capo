@@ -45,7 +45,7 @@ class DisplayFormatOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisplayFormatOptions) -> dict:
+def _serialize_json(value: DisplayFormatOptions) -> dict:
     out: dict = {}
     out["UseBlankCellFormat"] = value.get("use_blank_cell_format", False)
     if "blank_cell_format" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: DisplayFormatOptions) -> dict:
         import capo_quicksight.types.topic_numeric_separator_symbol
 
         out["DecimalSeparator"] = (
-            capo_quicksight.types.topic_numeric_separator_symbol.serialize_json(
+            capo_quicksight.types.topic_numeric_separator_symbol._serialize_json(
                 value["decimal_separator"]
             )
         )
@@ -71,13 +71,13 @@ def serialize_json(value: DisplayFormatOptions) -> dict:
     if "unit_scaler" in value:
         import capo_quicksight.types.number_scale
 
-        out["UnitScaler"] = capo_quicksight.types.number_scale.serialize_json(
+        out["UnitScaler"] = capo_quicksight.types.number_scale._serialize_json(
             value["unit_scaler"]
         )
     if "negative_format" in value:
         import capo_quicksight.types.negative_format
 
-        out["NegativeFormat"] = capo_quicksight.types.negative_format.serialize_json(
+        out["NegativeFormat"] = capo_quicksight.types.negative_format._serialize_json(
             value["negative_format"]
         )
     if "currency_symbol" in value:
@@ -85,7 +85,7 @@ def serialize_json(value: DisplayFormatOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DisplayFormatOptions:
+def _deserialize_json(data: dict) -> DisplayFormatOptions:
     out: DisplayFormatOptions = {}  # type: ignore[typeddict-item]
     if data.get("UseBlankCellFormat") is not None:
         out["use_blank_cell_format"] = data["UseBlankCellFormat"]
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> DisplayFormatOptions:
         import capo_quicksight.types.topic_numeric_separator_symbol
 
         out["decimal_separator"] = (
-            capo_quicksight.types.topic_numeric_separator_symbol.deserialize_json(
+            capo_quicksight.types.topic_numeric_separator_symbol._deserialize_json(
                 data["DecimalSeparator"]
             )
         )
@@ -120,14 +120,16 @@ def deserialize_json(data: dict) -> DisplayFormatOptions:
     if data.get("UnitScaler") is not None:
         import capo_quicksight.types.number_scale
 
-        out["unit_scaler"] = capo_quicksight.types.number_scale.deserialize_json(
+        out["unit_scaler"] = capo_quicksight.types.number_scale._deserialize_json(
             data["UnitScaler"]
         )
     if data.get("NegativeFormat") is not None:
         import capo_quicksight.types.negative_format
 
-        out["negative_format"] = capo_quicksight.types.negative_format.deserialize_json(
-            data["NegativeFormat"]
+        out["negative_format"] = (
+            capo_quicksight.types.negative_format._deserialize_json(
+                data["NegativeFormat"]
+            )
         )
     if data.get("CurrencySymbol") is not None:
         out["currency_symbol"] = data["CurrencySymbol"]

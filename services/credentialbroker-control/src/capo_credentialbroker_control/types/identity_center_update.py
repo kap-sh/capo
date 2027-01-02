@@ -29,7 +29,7 @@ IdentityCenterUpdate: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityCenterUpdate) -> dict:
+def _serialize_json(value: IdentityCenterUpdate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdentityCenterUpdate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_json(value: IdentityCenterUpdate) -> dict:
         import capo_credentialbroker_control.types.identity_center_configuration
 
         return {
-            "associate": capo_credentialbroker_control.types.identity_center_configuration.serialize_json(
+            "associate": capo_credentialbroker_control.types.identity_center_configuration._serialize_json(
                 value["associate"]
             )
         }

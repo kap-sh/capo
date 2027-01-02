@@ -11,12 +11,12 @@ StepAliasList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StepAliasList:
+def _deserialize_json(data: list) -> StepAliasList:
     import capo_quicksight.types.step_alias_mapping
 
     out: StepAliasList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.step_alias_mapping.deserialize_json(item))
+        out.append(capo_quicksight.types.step_alias_mapping._deserialize_json(item))
     return out

@@ -34,14 +34,14 @@ class CreateArtifactRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateArtifactRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateArtifactRequest) -> dict:
     out: dict = {}
     if "artifact_name" in value:
         out["ArtifactName"] = value["artifact_name"]
     if "source" in value:
         import capo_sagemaker.types.artifact_source
 
-        out["Source"] = capo_sagemaker.types.artifact_source.serialize_aws_json_1_1(
+        out["Source"] = capo_sagemaker.types.artifact_source._serialize_aws_json_1_1(
             value["source"]
         )
     if "artifact_type" in value:
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CreateArtifactRequest) -> dict:
         import capo_sagemaker.types.artifact_properties
 
         out["Properties"] = (
-            capo_sagemaker.types.artifact_properties.serialize_aws_json_1_1(
+            capo_sagemaker.types.artifact_properties._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
@@ -58,14 +58,14 @@ def serialize_aws_json_1_1(value: CreateArtifactRequest) -> dict:
         import capo_sagemaker.types.metadata_properties
 
         out["MetadataProperties"] = (
-            capo_sagemaker.types.metadata_properties.serialize_aws_json_1_1(
+            capo_sagemaker.types.metadata_properties._serialize_aws_json_1_1(
                 value["metadata_properties"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

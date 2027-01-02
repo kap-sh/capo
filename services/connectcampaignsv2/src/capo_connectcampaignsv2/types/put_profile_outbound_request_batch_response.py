@@ -19,13 +19,13 @@ class PutProfileOutboundRequestBatchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutProfileOutboundRequestBatchResponse:
+def _deserialize_json(data: dict) -> PutProfileOutboundRequestBatchResponse:
     out: PutProfileOutboundRequestBatchResponse = {}  # type: ignore[typeddict-item]
     if data.get("successfulRequests") is not None:
         import capo_connectcampaignsv2.types.successful_profile_outbound_request_list
 
         out["successful_requests"] = (
-            capo_connectcampaignsv2.types.successful_profile_outbound_request_list.deserialize_json(
+            capo_connectcampaignsv2.types.successful_profile_outbound_request_list._deserialize_json(
                 data["successfulRequests"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> PutProfileOutboundRequestBatchResponse:
         import capo_connectcampaignsv2.types.failed_profile_outbound_request_list
 
         out["failed_requests"] = (
-            capo_connectcampaignsv2.types.failed_profile_outbound_request_list.deserialize_json(
+            capo_connectcampaignsv2.types.failed_profile_outbound_request_list._deserialize_json(
                 data["failedRequests"]
             )
         )

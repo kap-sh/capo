@@ -11,21 +11,21 @@ AssociatedSystemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatedSystemList) -> list:
+def _serialize_json(value: AssociatedSystemList) -> list:
     import capo_resiliencehubv2.types.associated_system
 
     out: list = []
     for item in value:
-        out.append(capo_resiliencehubv2.types.associated_system.serialize_json(item))
+        out.append(capo_resiliencehubv2.types.associated_system._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AssociatedSystemList:
+def _deserialize_json(data: list) -> AssociatedSystemList:
     import capo_resiliencehubv2.types.associated_system
 
     out: AssociatedSystemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehubv2.types.associated_system.deserialize_json(item))
+        out.append(capo_resiliencehubv2.types.associated_system._deserialize_json(item))
     return out

@@ -11,7 +11,7 @@ RoutePassThroughWaypointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RoutePassThroughWaypointList:
+def _deserialize_json(data: list) -> RoutePassThroughWaypointList:
     import capo_geo_routes.types.route_pass_through_waypoint
 
     out: RoutePassThroughWaypointList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> RoutePassThroughWaypointList:
         if item is None:
             continue
         out.append(
-            capo_geo_routes.types.route_pass_through_waypoint.deserialize_json(item)
+            capo_geo_routes.types.route_pass_through_waypoint._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RoutePassThroughWaypointList) -> list[Any]:
+def _redact_sensitive(value: RoutePassThroughWaypointList) -> list[Any]:
     import capo_geo_routes.types.route_pass_through_waypoint
 
     return [
-        capo_geo_routes.types.route_pass_through_waypoint.redact_sensitive(item)
+        capo_geo_routes.types.route_pass_through_waypoint._redact_sensitive(item)
         for item in value
     ]

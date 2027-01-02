@@ -19,12 +19,12 @@ class TransformationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransformationConfiguration) -> dict:
+def _serialize_json(value: TransformationConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.query_transformation_mode
 
     out["mode"] = (
-        capo_bedrock_agent_runtime.types.query_transformation_mode.serialize_json(
+        capo_bedrock_agent_runtime.types.query_transformation_mode._serialize_json(
             value["mode"]
         )
     )
@@ -32,7 +32,7 @@ def serialize_json(value: TransformationConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.text_to_sql_configuration
 
         out["textToSqlConfiguration"] = (
-            capo_bedrock_agent_runtime.types.text_to_sql_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.text_to_sql_configuration._serialize_json(
                 value["text_to_sql_configuration"]
             )
         )

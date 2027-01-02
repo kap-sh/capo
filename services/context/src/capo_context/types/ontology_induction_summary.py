@@ -42,7 +42,7 @@ class OntologyInductionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OntologyInductionSummary:
+def _deserialize_cbor(data: dict) -> OntologyInductionSummary:
     out: OntologyInductionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> OntologyInductionSummary:
     if data.get("status") is not None:
         import capo_context.types.ontology_induction_status
 
-        out["status"] = capo_context.types.ontology_induction_status.deserialize_cbor(
+        out["status"] = capo_context.types.ontology_induction_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> OntologyInductionSummary:
     if data.get("createdAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["created_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_cbor(data: dict) -> OntologyInductionSummary:
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:

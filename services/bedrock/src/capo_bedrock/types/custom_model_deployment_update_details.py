@@ -17,7 +17,7 @@ class CustomModelDeploymentUpdateDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomModelDeploymentUpdateDetails:
+def _deserialize_json(data: dict) -> CustomModelDeploymentUpdateDetails:
     out: CustomModelDeploymentUpdateDetails = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> CustomModelDeploymentUpdateDetails:
         import capo_bedrock.types.custom_model_deployment_update_status
 
         out["update_status"] = (
-            capo_bedrock.types.custom_model_deployment_update_status.deserialize_json(
+            capo_bedrock.types.custom_model_deployment_update_status._deserialize_json(
                 data["updateStatus"]
             )
         )

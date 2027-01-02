@@ -19,7 +19,7 @@ class ClusterFsxOpenZfsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterFsxOpenZfsConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterFsxOpenZfsConfig) -> dict:
     out: dict = {}
     out["DnsName"] = value["dns_name"]
     if "mount_path" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ClusterFsxOpenZfsConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterFsxOpenZfsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterFsxOpenZfsConfig:
     out: ClusterFsxOpenZfsConfig = {}  # type: ignore[typeddict-item]
     if data.get("DnsName") is not None:
         out["dns_name"] = data["DnsName"]

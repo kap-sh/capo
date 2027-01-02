@@ -32,7 +32,7 @@ class CreatePublicDnsNamespaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePublicDnsNamespaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreatePublicDnsNamespaceRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "creator_request_id" in value:
@@ -42,14 +42,14 @@ def serialize_aws_json_1_1(value: CreatePublicDnsNamespaceRequest) -> dict:
     if "tags" in value:
         import capo_servicediscovery.types.tag_list
 
-        out["Tags"] = capo_servicediscovery.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_servicediscovery.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "properties" in value:
         import capo_servicediscovery.types.public_dns_namespace_properties
 
         out["Properties"] = (
-            capo_servicediscovery.types.public_dns_namespace_properties.serialize_aws_json_1_1(
+            capo_servicediscovery.types.public_dns_namespace_properties._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: CreatePublicDnsNamespaceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePublicDnsNamespaceRequest) -> dict:
+def _serialize_cbor(value: CreatePublicDnsNamespaceRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "creator_request_id" in value:
@@ -67,12 +67,14 @@ def serialize_cbor(value: CreatePublicDnsNamespaceRequest) -> dict:
     if "tags" in value:
         import capo_servicediscovery.types.tag_list
 
-        out["Tags"] = capo_servicediscovery.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_servicediscovery.types.tag_list._serialize_cbor(
+            value["tags"]
+        )
     if "properties" in value:
         import capo_servicediscovery.types.public_dns_namespace_properties
 
         out["Properties"] = (
-            capo_servicediscovery.types.public_dns_namespace_properties.serialize_cbor(
+            capo_servicediscovery.types.public_dns_namespace_properties._serialize_cbor(
                 value["properties"]
             )
         )

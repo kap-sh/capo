@@ -19,11 +19,11 @@ class PutProductSharingPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutProductSharingPolicyRequest) -> dict:
+def _serialize_json(value: PutProductSharingPolicyRequest) -> dict:
     out: dict = {}
     out["policyDocument"] = value["policy_document"]
     if "tags" in value:
         import capo_apiportal.types.tags
 
-        out["tags"] = capo_apiportal.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_apiportal.types.tags._serialize_json(value["tags"])
     return out

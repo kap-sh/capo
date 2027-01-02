@@ -34,7 +34,7 @@ class UpdateDictionaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDictionaryResponse:
+def _deserialize_json(data: dict) -> UpdateDictionaryResponse:
     out: UpdateDictionaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> UpdateDictionaryResponse:
         import capo_elementalinference.types.dictionary_language
 
         out["language"] = (
-            capo_elementalinference.types.dictionary_language.deserialize_json(
+            capo_elementalinference.types.dictionary_language._deserialize_json(
                 data["language"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> UpdateDictionaryResponse:
         import capo_elementalinference.types.dictionary_status
 
         out["status"] = (
-            capo_elementalinference.types.dictionary_status.deserialize_json(
+            capo_elementalinference.types.dictionary_status._deserialize_json(
                 data["status"]
             )
         )
@@ -80,14 +80,14 @@ def deserialize_json(data: dict) -> UpdateDictionaryResponse:
         import capo_elementalinference.types.feed_references
 
         out["references"] = (
-            capo_elementalinference.types.feed_references.deserialize_json(
+            capo_elementalinference.types.feed_references._deserialize_json(
                 data["references"]
             )
         )
     if data.get("tags") is not None:
         import capo_elementalinference.types.tag_map
 
-        out["tags"] = capo_elementalinference.types.tag_map.deserialize_json(
+        out["tags"] = capo_elementalinference.types.tag_map._deserialize_json(
             data["tags"]
         )
     return out

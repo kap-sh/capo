@@ -17,14 +17,14 @@ class DeleteConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteConfigurationResponse:
+def _deserialize_json(data: dict) -> DeleteConfigurationResponse:
     out: DeleteConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("state") is not None:
         import capo_kafka.types.configuration_state
 
-        out["state"] = capo_kafka.types.configuration_state.deserialize_json(
+        out["state"] = capo_kafka.types.configuration_state._deserialize_json(
             data["state"]
         )
     return out

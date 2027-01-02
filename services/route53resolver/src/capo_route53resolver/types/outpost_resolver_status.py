@@ -14,5 +14,5 @@ OutpostResolverStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> OutpostResolverStatus:
+def _deserialize_aws_json_1_1(data: str) -> OutpostResolverStatus:
     return cast(OutpostResolverStatus, data)

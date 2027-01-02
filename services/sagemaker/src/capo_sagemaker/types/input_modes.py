@@ -11,18 +11,18 @@ InputModes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputModes) -> list:
+def _serialize_aws_json_1_1(value: InputModes) -> list:
     import capo_sagemaker.types.training_input_mode
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.training_input_mode.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.training_input_mode._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> InputModes:
+def _deserialize_aws_json_1_1(data: list) -> InputModes:
     import capo_sagemaker.types.training_input_mode
 
     out: InputModes = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> InputModes:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.training_input_mode.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.training_input_mode._deserialize_aws_json_1_1(item)
         )
     return out

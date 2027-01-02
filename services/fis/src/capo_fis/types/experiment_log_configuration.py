@@ -26,13 +26,13 @@ class ExperimentLogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentLogConfiguration:
+def _deserialize_json(data: dict) -> ExperimentLogConfiguration:
     out: ExperimentLogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchLogsConfiguration") is not None:
         import capo_fis.types.experiment_cloud_watch_logs_log_configuration
 
         out["cloud_watch_logs_configuration"] = (
-            capo_fis.types.experiment_cloud_watch_logs_log_configuration.deserialize_json(
+            capo_fis.types.experiment_cloud_watch_logs_log_configuration._deserialize_json(
                 data["cloudWatchLogsConfiguration"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ExperimentLogConfiguration:
         import capo_fis.types.experiment_s3_log_configuration
 
         out["s3_configuration"] = (
-            capo_fis.types.experiment_s3_log_configuration.deserialize_json(
+            capo_fis.types.experiment_s3_log_configuration._deserialize_json(
                 data["s3Configuration"]
             )
         )

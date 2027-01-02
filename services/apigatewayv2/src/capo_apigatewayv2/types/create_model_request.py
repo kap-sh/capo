@@ -34,7 +34,7 @@ class CreateModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateModelRequest) -> dict:
+def _serialize_json(value: CreateModelRequest) -> dict:
     out: dict = {}
     if "content_type" in value:
         out["contentType"] = value["content_type"]

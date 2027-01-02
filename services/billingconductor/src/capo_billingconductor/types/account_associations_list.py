@@ -11,7 +11,7 @@ AccountAssociationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccountAssociationsList:
+def _deserialize_json(data: list) -> AccountAssociationsList:
     import capo_billingconductor.types.account_associations_list_element
 
     out: AccountAssociationsList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> AccountAssociationsList:
         if item is None:
             continue
         out.append(
-            capo_billingconductor.types.account_associations_list_element.deserialize_json(
+            capo_billingconductor.types.account_associations_list_element._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AccountAssociationsList) -> list[Any]:
+def _redact_sensitive(value: AccountAssociationsList) -> list[Any]:
     import capo_billingconductor.types.account_associations_list_element
 
     return [
-        capo_billingconductor.types.account_associations_list_element.redact_sensitive(
+        capo_billingconductor.types.account_associations_list_element._redact_sensitive(
             item
         )
         for item in value

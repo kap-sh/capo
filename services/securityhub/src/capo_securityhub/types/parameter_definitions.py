@@ -13,12 +13,12 @@ ParameterDefinitions: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParameterDefinitions:
+def _deserialize_json(data: dict) -> ParameterDefinitions:
     out: ParameterDefinitions = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_securityhub.types.parameter_definition
 
-        out[key] = capo_securityhub.types.parameter_definition.deserialize_json(value)
+        out[key] = capo_securityhub.types.parameter_definition._deserialize_json(value)
     return out

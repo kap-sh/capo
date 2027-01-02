@@ -16,13 +16,13 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceTags") is not None:
         import capo_bcm_dashboards.types.resource_tag_list
 
         out["resource_tags"] = (
-            capo_bcm_dashboards.types.resource_tag_list.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.resource_tag_list._deserialize_aws_json_1_0(
                 data["resourceTags"]
             )
         )

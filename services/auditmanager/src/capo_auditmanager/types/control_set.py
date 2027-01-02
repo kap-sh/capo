@@ -20,7 +20,7 @@ class ControlSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlSet:
+def _deserialize_json(data: dict) -> ControlSet:
     out: ControlSet = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -29,18 +29,18 @@ def deserialize_json(data: dict) -> ControlSet:
     if data.get("controls") is not None:
         import capo_auditmanager.types.controls
 
-        out["controls"] = capo_auditmanager.types.controls.deserialize_json(
+        out["controls"] = capo_auditmanager.types.controls._deserialize_json(
             data["controls"]
         )
     return out
 
 
-def redact_sensitive(value: ControlSet) -> dict[str, Any]:
+def _redact_sensitive(value: ControlSet) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "controls" in value:
         import capo_auditmanager.types.controls
 
-        out["controls"] = capo_auditmanager.types.controls.redact_sensitive(
+        out["controls"] = capo_auditmanager.types.controls._redact_sensitive(
             value["controls"]
         )
     return out

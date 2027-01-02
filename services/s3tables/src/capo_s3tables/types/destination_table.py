@@ -46,7 +46,7 @@ class DestinationTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationTable) -> dict:
+def _serialize_json(value: DestinationTable) -> dict:
     out: dict = {}
     out["tableBucketARN"] = value["table_bucket_arn"]
     out["namespace"] = value["namespace"]
@@ -55,7 +55,7 @@ def serialize_json(value: DestinationTable) -> dict:
         import capo_s3tables.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_s3tables.types.encryption_configuration.serialize_json(
+            capo_s3tables.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -63,32 +63,34 @@ def serialize_json(value: DestinationTable) -> dict:
         import capo_s3tables.types.storage_class_configuration
 
         out["storageClassConfiguration"] = (
-            capo_s3tables.types.storage_class_configuration.serialize_json(
+            capo_s3tables.types.storage_class_configuration._serialize_json(
                 value["storage_class_configuration"]
             )
         )
     if "tags" in value:
         import capo_s3tables.types.tags
 
-        out["tags"] = capo_s3tables.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_s3tables.types.tags._serialize_json(value["tags"])
     if "properties" in value:
         import capo_s3tables.types.migration_table_properties
 
         out["properties"] = (
-            capo_s3tables.types.migration_table_properties.serialize_json(
+            capo_s3tables.types.migration_table_properties._serialize_json(
                 value["properties"]
             )
         )
     if "schema" in value:
         import capo_s3tables.types.iceberg_schema_v2
 
-        out["schema"] = capo_s3tables.types.iceberg_schema_v2.serialize_json(
+        out["schema"] = capo_s3tables.types.iceberg_schema_v2._serialize_json(
             value["schema"]
         )
     if "iceberg_sort_order" in value:
         import capo_s3tables.types.iceberg_sort_order
 
-        out["icebergSortOrder"] = capo_s3tables.types.iceberg_sort_order.serialize_json(
-            value["iceberg_sort_order"]
+        out["icebergSortOrder"] = (
+            capo_s3tables.types.iceberg_sort_order._serialize_json(
+                value["iceberg_sort_order"]
+            )
         )
     return out

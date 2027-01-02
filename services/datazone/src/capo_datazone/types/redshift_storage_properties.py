@@ -24,7 +24,7 @@ RedshiftStorageProperties: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftStorageProperties) -> dict:
+def _serialize_json(value: RedshiftStorageProperties) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RedshiftStorageProperties: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: RedshiftStorageProperties) -> dict:
         raise SerializationError("RedshiftStorageProperties: no variant present")
 
 
-def deserialize_json(data: dict) -> RedshiftStorageProperties:
+def _deserialize_json(data: dict) -> RedshiftStorageProperties:
     if data.get("clusterName") is not None:
         return {"clusterName": data["clusterName"]}
     elif data.get("workgroupName") is not None:

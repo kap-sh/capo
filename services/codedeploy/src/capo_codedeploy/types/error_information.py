@@ -17,12 +17,12 @@ class ErrorInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ErrorInformation:
+def _deserialize_aws_json_1_1(data: dict) -> ErrorInformation:
     out: ErrorInformation = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_codedeploy.types.error_code
 
-        out["code"] = capo_codedeploy.types.error_code.deserialize_aws_json_1_1(
+        out["code"] = capo_codedeploy.types.error_code._deserialize_aws_json_1_1(
             data["code"]
         )
     if data.get("message") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ErrorInformation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ErrorInformation:
+def _deserialize_cbor(data: dict) -> ErrorInformation:
     out: ErrorInformation = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_codedeploy.types.error_code
 
-        out["code"] = capo_codedeploy.types.error_code.deserialize_cbor(data["code"])
+        out["code"] = capo_codedeploy.types.error_code._deserialize_cbor(data["code"])
     if data.get("message") is not None:
         out["message"] = data["message"]
     return out

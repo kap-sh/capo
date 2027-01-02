@@ -16,7 +16,7 @@ class VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter(TypedDict, close
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter:
     out: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter = {}  # type: ignore[typeddict-item]

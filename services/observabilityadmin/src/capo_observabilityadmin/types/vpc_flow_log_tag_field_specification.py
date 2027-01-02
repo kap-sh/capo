@@ -17,30 +17,32 @@ class VPCFlowLogTagFieldSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VPCFlowLogTagFieldSpecification) -> dict:
+def _serialize_json(value: VPCFlowLogTagFieldSpecification) -> dict:
     out: dict = {}
     import capo_observabilityadmin.types.vpc_flow_log_tag_field_resource_type
 
     out["ResourceType"] = (
-        capo_observabilityadmin.types.vpc_flow_log_tag_field_resource_type.serialize_json(
+        capo_observabilityadmin.types.vpc_flow_log_tag_field_resource_type._serialize_json(
             value["resource_type"]
         )
     )
     import capo_observabilityadmin.types.vpc_flow_log_tag_keys
 
-    out["TagKeys"] = capo_observabilityadmin.types.vpc_flow_log_tag_keys.serialize_json(
-        value["tag_keys"]
+    out["TagKeys"] = (
+        capo_observabilityadmin.types.vpc_flow_log_tag_keys._serialize_json(
+            value["tag_keys"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> VPCFlowLogTagFieldSpecification:
+def _deserialize_json(data: dict) -> VPCFlowLogTagFieldSpecification:
     out: VPCFlowLogTagFieldSpecification = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_observabilityadmin.types.vpc_flow_log_tag_field_resource_type
 
         out["resource_type"] = (
-            capo_observabilityadmin.types.vpc_flow_log_tag_field_resource_type.deserialize_json(
+            capo_observabilityadmin.types.vpc_flow_log_tag_field_resource_type._deserialize_json(
                 data["ResourceType"]
             )
         )
@@ -55,7 +57,7 @@ def deserialize_json(data: dict) -> VPCFlowLogTagFieldSpecification:
         import capo_observabilityadmin.types.vpc_flow_log_tag_keys
 
         out["tag_keys"] = (
-            capo_observabilityadmin.types.vpc_flow_log_tag_keys.deserialize_json(
+            capo_observabilityadmin.types.vpc_flow_log_tag_keys._deserialize_json(
                 data["TagKeys"]
             )
         )

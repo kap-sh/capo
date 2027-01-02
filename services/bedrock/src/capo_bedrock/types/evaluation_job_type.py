@@ -9,5 +9,5 @@ EvaluationJobType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EvaluationJobType:
+def _deserialize_json(data: str) -> EvaluationJobType:
     return cast(EvaluationJobType, data)

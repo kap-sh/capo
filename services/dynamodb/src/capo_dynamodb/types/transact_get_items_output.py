@@ -19,13 +19,13 @@ class TransactGetItemsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TransactGetItemsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> TransactGetItemsOutput:
     out: TransactGetItemsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConsumedCapacity") is not None:
         import capo_dynamodb.types.consumed_capacity_multiple
 
         out["consumed_capacity"] = (
-            capo_dynamodb.types.consumed_capacity_multiple.deserialize_aws_json_1_0(
+            capo_dynamodb.types.consumed_capacity_multiple._deserialize_aws_json_1_0(
                 data["ConsumedCapacity"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransactGetItemsOutput:
         import capo_dynamodb.types.item_response_list
 
         out["responses"] = (
-            capo_dynamodb.types.item_response_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.item_response_list._deserialize_aws_json_1_0(
                 data["Responses"]
             )
         )

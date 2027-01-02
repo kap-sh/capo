@@ -17,10 +17,10 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UntagResourceRequest) -> dict:
+def _serialize_aws_json_1_0(value: UntagResourceRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_evs.types.tag_keys
 
-    out["tagKeys"] = capo_evs.types.tag_keys.serialize_aws_json_1_0(value["tag_keys"])
+    out["tagKeys"] = capo_evs.types.tag_keys._serialize_aws_json_1_0(value["tag_keys"])
     return out

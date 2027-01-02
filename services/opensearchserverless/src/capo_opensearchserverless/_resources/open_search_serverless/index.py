@@ -77,7 +77,7 @@ class Index:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIndex")
         )
         input_: capo_opensearchserverless.types.create_index_request.CreateIndexRequest = {
@@ -129,7 +129,7 @@ class Index:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIndex")
         )
         input_: capo_opensearchserverless.types.get_index_request.GetIndexRequest = {
@@ -183,7 +183,7 @@ class Index:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateIndex")
         )
         input_: capo_opensearchserverless.types.update_index_request.UpdateIndexRequest = {
@@ -235,7 +235,7 @@ class Index:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIndex")
         )
         input_: capo_opensearchserverless.types.delete_index_request.DeleteIndexRequest = {
@@ -296,7 +296,7 @@ class AsyncIndex:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIndex")
         )
         input_: capo_opensearchserverless.types.create_index_request.CreateIndexRequest = {
@@ -349,7 +349,7 @@ class AsyncIndex:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIndex")
         )
         input_: capo_opensearchserverless.types.get_index_request.GetIndexRequest = {
@@ -404,7 +404,7 @@ class AsyncIndex:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateIndex")
         )
         input_: capo_opensearchserverless.types.update_index_request.UpdateIndexRequest = {
@@ -457,7 +457,7 @@ class AsyncIndex:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIndex")
         )
         input_: capo_opensearchserverless.types.delete_index_request.DeleteIndexRequest = {

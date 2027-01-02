@@ -28,7 +28,7 @@ class ListGroupMembersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupMembersRequest) -> dict:
+def _serialize_json(value: ListGroupMembersRequest) -> dict:
     out: dict = {}
     if "realm" in value:
         out["Realm"] = value["realm"]
@@ -42,7 +42,7 @@ def serialize_json(value: ListGroupMembersRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ListGroupMembersRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListGroupMembersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

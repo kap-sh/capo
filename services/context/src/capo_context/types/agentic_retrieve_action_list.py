@@ -11,21 +11,21 @@ AgenticRetrieveActionList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgenticRetrieveActionList:
+def _deserialize_cbor(data: list) -> AgenticRetrieveActionList:
     import capo_context.types.agentic_retrieve_action
 
     out: AgenticRetrieveActionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.agentic_retrieve_action.deserialize_cbor(item))
+        out.append(capo_context.types.agentic_retrieve_action._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveActionList) -> list[Any]:
+def _redact_sensitive(value: AgenticRetrieveActionList) -> list[Any]:
     import capo_context.types.agentic_retrieve_action
 
     return [
-        capo_context.types.agentic_retrieve_action.redact_sensitive(item)
+        capo_context.types.agentic_retrieve_action._redact_sensitive(item)
         for item in value
     ]

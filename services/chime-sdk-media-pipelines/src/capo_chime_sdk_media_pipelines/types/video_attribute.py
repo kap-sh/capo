@@ -31,7 +31,7 @@ class VideoAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoAttribute) -> dict:
+def _serialize_json(value: VideoAttribute) -> dict:
     out: dict = {}
     if "corner_radius" in value:
         out["CornerRadius"] = value["corner_radius"]
@@ -39,7 +39,7 @@ def serialize_json(value: VideoAttribute) -> dict:
         import capo_chime_sdk_media_pipelines.types.border_color
 
         out["BorderColor"] = (
-            capo_chime_sdk_media_pipelines.types.border_color.serialize_json(
+            capo_chime_sdk_media_pipelines.types.border_color._serialize_json(
                 value["border_color"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: VideoAttribute) -> dict:
         import capo_chime_sdk_media_pipelines.types.highlight_color
 
         out["HighlightColor"] = (
-            capo_chime_sdk_media_pipelines.types.highlight_color.serialize_json(
+            capo_chime_sdk_media_pipelines.types.highlight_color._serialize_json(
                 value["highlight_color"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: VideoAttribute) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VideoAttribute:
+def _deserialize_json(data: dict) -> VideoAttribute:
     out: VideoAttribute = {}  # type: ignore[typeddict-item]
     if data.get("CornerRadius") is not None:
         out["corner_radius"] = data["CornerRadius"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> VideoAttribute:
         import capo_chime_sdk_media_pipelines.types.border_color
 
         out["border_color"] = (
-            capo_chime_sdk_media_pipelines.types.border_color.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.border_color._deserialize_json(
                 data["BorderColor"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> VideoAttribute:
         import capo_chime_sdk_media_pipelines.types.highlight_color
 
         out["highlight_color"] = (
-            capo_chime_sdk_media_pipelines.types.highlight_color.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.highlight_color._deserialize_json(
                 data["HighlightColor"]
             )
         )

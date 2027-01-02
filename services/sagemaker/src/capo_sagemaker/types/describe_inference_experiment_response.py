@@ -79,7 +79,7 @@ class DescribeInferenceExperimentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentResponse:
     out: DescribeInferenceExperimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentResponse:
         import capo_sagemaker.types.inference_experiment_type
 
         out["type"] = (
-            capo_sagemaker.types.inference_experiment_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentResponse:
         import capo_sagemaker.types.inference_experiment_schedule
 
         out["schedule"] = (
-            capo_sagemaker.types.inference_experiment_schedule.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_schedule._deserialize_aws_json_1_1(
                 data["Schedule"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentResponse:
         import capo_sagemaker.types.inference_experiment_status
 
         out["status"] = (
-            capo_sagemaker.types.inference_experiment_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -116,14 +116,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentResponse:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("CompletionTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["completion_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["CompletionTime"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentResponse:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentResponse:
         import capo_sagemaker.types.endpoint_metadata
 
         out["endpoint_metadata"] = (
-            capo_sagemaker.types.endpoint_metadata.deserialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_metadata._deserialize_aws_json_1_1(
                 data["EndpointMetadata"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentResponse:
         import capo_sagemaker.types.model_variant_config_summary_list
 
         out["model_variants"] = (
-            capo_sagemaker.types.model_variant_config_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_variant_config_summary_list._deserialize_aws_json_1_1(
                 data["ModelVariants"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentResponse:
         import capo_sagemaker.types.inference_experiment_data_storage_config
 
         out["data_storage_config"] = (
-            capo_sagemaker.types.inference_experiment_data_storage_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_data_storage_config._deserialize_aws_json_1_1(
                 data["DataStorageConfig"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceExperimentResponse:
         import capo_sagemaker.types.shadow_mode_config
 
         out["shadow_mode_config"] = (
-            capo_sagemaker.types.shadow_mode_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.shadow_mode_config._deserialize_aws_json_1_1(
                 data["ShadowModeConfig"]
             )
         )

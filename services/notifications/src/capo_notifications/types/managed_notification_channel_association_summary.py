@@ -23,7 +23,7 @@ class ManagedNotificationChannelAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedNotificationChannelAssociationSummary:
+def _deserialize_json(data: dict) -> ManagedNotificationChannelAssociationSummary:
     out: ManagedNotificationChannelAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("channelIdentifier") is not None:
         out["channel_identifier"] = data["channelIdentifier"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ManagedNotificationChannelAssociationSummary
     if data.get("channelType") is not None:
         import capo_notifications.types.channel_type
 
-        out["channel_type"] = capo_notifications.types.channel_type.deserialize_json(
+        out["channel_type"] = capo_notifications.types.channel_type._deserialize_json(
             data["channelType"]
         )
     else:

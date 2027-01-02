@@ -13,21 +13,21 @@ AuditCheckConfigurations: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AuditCheckConfigurations) -> dict:
+def _serialize_json(input_to_serialize: AuditCheckConfigurations) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_iot.types.audit_check_configuration
 
-        out[key] = capo_iot.types.audit_check_configuration.serialize_json(value)
+        out[key] = capo_iot.types.audit_check_configuration._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> AuditCheckConfigurations:
+def _deserialize_json(data: dict) -> AuditCheckConfigurations:
     out: AuditCheckConfigurations = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_iot.types.audit_check_configuration
 
-        out[key] = capo_iot.types.audit_check_configuration.deserialize_json(value)
+        out[key] = capo_iot.types.audit_check_configuration._deserialize_json(value)
     return out

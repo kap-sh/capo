@@ -11,14 +11,14 @@ class QueryStringKeyValuePair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryStringKeyValuePair) -> dict:
+def _serialize_json(value: QueryStringKeyValuePair) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> QueryStringKeyValuePair:
+def _deserialize_json(data: dict) -> QueryStringKeyValuePair:
     out: QueryStringKeyValuePair = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

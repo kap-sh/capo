@@ -8,6 +8,6 @@ class DeleteCloudAutonomousVmClusterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteCloudAutonomousVmClusterOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteCloudAutonomousVmClusterOutput:
     out: DeleteCloudAutonomousVmClusterOutput = {}  # type: ignore[typeddict-item]
     return out

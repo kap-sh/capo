@@ -23,7 +23,7 @@ class MaintenanceStartTime(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MaintenanceStartTime:
+def _deserialize_aws_json_1_0(data: dict) -> MaintenanceStartTime:
     out: MaintenanceStartTime = {}  # type: ignore[typeddict-item]
     if data.get("DayOfMonth") is not None:
         out["day_of_month"] = data["DayOfMonth"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> MaintenanceStartTime:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MaintenanceStartTime:
+def _deserialize_cbor(data: dict) -> MaintenanceStartTime:
     out: MaintenanceStartTime = {}  # type: ignore[typeddict-item]
     if data.get("DayOfMonth") is not None:
         out["day_of_month"] = data["DayOfMonth"]

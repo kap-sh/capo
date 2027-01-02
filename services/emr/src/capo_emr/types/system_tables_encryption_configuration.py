@@ -14,14 +14,14 @@ class SystemTablesEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemTablesEncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SystemTablesEncryptionConfiguration) -> dict:
     out: dict = {}
     if "kms_key_arn" in value:
         out["KmsKeyArn"] = value["kms_key_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SystemTablesEncryptionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SystemTablesEncryptionConfiguration:
     out: SystemTablesEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyArn") is not None:
         out["kms_key_arn"] = data["KmsKeyArn"]

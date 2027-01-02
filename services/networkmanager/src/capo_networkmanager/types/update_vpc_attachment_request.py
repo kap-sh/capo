@@ -26,26 +26,28 @@ class UpdateVpcAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVpcAttachmentRequest) -> dict:
+def _serialize_json(value: UpdateVpcAttachmentRequest) -> dict:
     out: dict = {}
     if "add_subnet_arns" in value:
         import capo_networkmanager.types.subnet_arn_list
 
-        out["AddSubnetArns"] = capo_networkmanager.types.subnet_arn_list.serialize_json(
-            value["add_subnet_arns"]
+        out["AddSubnetArns"] = (
+            capo_networkmanager.types.subnet_arn_list._serialize_json(
+                value["add_subnet_arns"]
+            )
         )
     if "remove_subnet_arns" in value:
         import capo_networkmanager.types.subnet_arn_list
 
         out["RemoveSubnetArns"] = (
-            capo_networkmanager.types.subnet_arn_list.serialize_json(
+            capo_networkmanager.types.subnet_arn_list._serialize_json(
                 value["remove_subnet_arns"]
             )
         )
     if "options" in value:
         import capo_networkmanager.types.vpc_options
 
-        out["Options"] = capo_networkmanager.types.vpc_options.serialize_json(
+        out["Options"] = capo_networkmanager.types.vpc_options._serialize_json(
             value["options"]
         )
     return out

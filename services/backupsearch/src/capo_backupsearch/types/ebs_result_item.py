@@ -30,7 +30,7 @@ class EBSResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EBSResultItem:
+def _deserialize_json(data: dict) -> EBSResultItem:
     out: EBSResultItem = {}  # type: ignore[typeddict-item]
     if data.get("BackupResourceArn") is not None:
         out["backup_resource_arn"] = data["BackupResourceArn"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> EBSResultItem:
         import capo_backupsearch.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["CreationTime"]
             )
         )
@@ -56,14 +56,14 @@ def deserialize_json(data: dict) -> EBSResultItem:
         import capo_backupsearch.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["LastModifiedTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EBSResultItem) -> dict[str, Any]:
+def _redact_sensitive(value: EBSResultItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_path" in value:
         out["file_path"] = "*** Sensitive Data Redacted ***"

@@ -17,7 +17,7 @@ class DimensionGroupDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DimensionGroupDetail:
+def _deserialize_aws_json_1_1(data: dict) -> DimensionGroupDetail:
     out: DimensionGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:
         out["group"] = data["Group"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> DimensionGroupDetail:
         import capo_pi.types.dimension_detail_list
 
         out["dimensions"] = (
-            capo_pi.types.dimension_detail_list.deserialize_aws_json_1_1(
+            capo_pi.types.dimension_detail_list._deserialize_aws_json_1_1(
                 data["Dimensions"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> DimensionGroupDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DimensionGroupDetail:
+def _deserialize_cbor(data: dict) -> DimensionGroupDetail:
     out: DimensionGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:
         out["group"] = data["Group"]
     if data.get("Dimensions") is not None:
         import capo_pi.types.dimension_detail_list
 
-        out["dimensions"] = capo_pi.types.dimension_detail_list.deserialize_cbor(
+        out["dimensions"] = capo_pi.types.dimension_detail_list._deserialize_cbor(
             data["Dimensions"]
         )
     return out

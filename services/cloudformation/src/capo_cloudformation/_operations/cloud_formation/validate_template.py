@@ -43,7 +43,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ValidateTemplateResult")
     out: capo_cloudformation.types.validate_template_output.ValidateTemplateOutput = (
-        capo_cloudformation.types.validate_template_output.deserialize_query(
+        capo_cloudformation.types.validate_template_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ValidateTemplateResult")
     out: capo_cloudformation.types.validate_template_output.ValidateTemplateOutput = (
-        capo_cloudformation.types.validate_template_output.deserialize_query(
+        capo_cloudformation.types.validate_template_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -109,7 +109,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ValidateTemplate"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.validate_template_input.serialize_query(input_, pairs, "")
+    capo_cloudformation.types.validate_template_input._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

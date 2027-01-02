@@ -31,12 +31,12 @@ class PublisherSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PublisherSummary:
+def _deserialize_json(data: dict) -> PublisherSummary:
     out: PublisherSummary = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_agent_registry_control.types.identifier
 
-        out["value"] = capo_agent_registry_control.types.identifier.deserialize_json(
+        out["value"] = capo_agent_registry_control.types.identifier._deserialize_json(
             data["value"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> PublisherSummary:
         import capo_agent_registry_control.types.identifier_type
 
         out["identifier_type"] = (
-            capo_agent_registry_control.types.identifier_type.deserialize_json(
+            capo_agent_registry_control.types.identifier_type._deserialize_json(
                 data["identifierType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> PublisherSummary:
         import capo_agent_registry_control.types.verification_status
 
         out["status"] = (
-            capo_agent_registry_control.types.verification_status.deserialize_json(
+            capo_agent_registry_control.types.verification_status._deserialize_json(
                 data["status"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> PublisherSummary:
         import capo_agent_registry_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_agent_registry_control.types._prelude.timestamp.deserialize_json(
+            capo_agent_registry_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )

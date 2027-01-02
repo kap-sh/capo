@@ -14,13 +14,13 @@ class GetResourcePaymentTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourcePaymentTokenResponse:
+def _deserialize_json(data: dict) -> GetResourcePaymentTokenResponse:
     out: GetResourcePaymentTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentTokenResponse") is not None:
         import capo_bedrock_agentcore.types.payment_token_response_output
 
         out["payment_token_response"] = (
-            capo_bedrock_agentcore.types.payment_token_response_output.deserialize_json(
+            capo_bedrock_agentcore.types.payment_token_response_output._deserialize_json(
                 data["paymentTokenResponse"]
             )
         )
@@ -29,13 +29,13 @@ def deserialize_json(data: dict) -> GetResourcePaymentTokenResponse:
     return out
 
 
-def redact_sensitive(value: GetResourcePaymentTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourcePaymentTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payment_token_response" in value:
         import capo_bedrock_agentcore.types.payment_token_response_output
 
         out["payment_token_response"] = (
-            capo_bedrock_agentcore.types.payment_token_response_output.redact_sensitive(
+            capo_bedrock_agentcore.types.payment_token_response_output._redact_sensitive(
                 value["payment_token_response"]
             )
         )

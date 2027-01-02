@@ -59,7 +59,7 @@ class GetPaymentManagerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPaymentManagerResponse:
+def _deserialize_json(data: dict) -> GetPaymentManagerResponse:
     out: GetPaymentManagerResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentManagerArn") is not None:
         out["payment_manager_arn"] = data["paymentManagerArn"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetPaymentManagerResponse:
         import capo_bedrock_agentcore_control.types.payments_authorizer_type
 
         out["authorizer_type"] = (
-            capo_bedrock_agentcore_control.types.payments_authorizer_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.payments_authorizer_type._deserialize_json(
                 data["authorizerType"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> GetPaymentManagerResponse:
         import capo_bedrock_agentcore_control.types.authorizer_configuration
 
         out["authorizer_configuration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.authorizer_configuration._deserialize_json(
                 data["authorizerConfiguration"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> GetPaymentManagerResponse:
         import capo_bedrock_agentcore_control.types.workload_identity_details
 
         out["workload_identity_details"] = (
-            capo_bedrock_agentcore_control.types.workload_identity_details.deserialize_json(
+            capo_bedrock_agentcore_control.types.workload_identity_details._deserialize_json(
                 data["workloadIdentityDetails"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> GetPaymentManagerResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> GetPaymentManagerResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> GetPaymentManagerResponse:
         import capo_bedrock_agentcore_control.types.payment_manager_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.payment_manager_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.payment_manager_status._deserialize_json(
                 data["status"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> GetPaymentManagerResponse:
     if data.get("tags") is not None:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._deserialize_json(
             data["tags"]
         )
     if data.get("kmsKeyArn") is not None:

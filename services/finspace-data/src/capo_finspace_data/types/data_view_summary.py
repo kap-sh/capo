@@ -55,7 +55,7 @@ class DataViewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataViewSummary:
+def _deserialize_json(data: dict) -> DataViewSummary:
     out: DataViewSummary = {}  # type: ignore[typeddict-item]
     if data.get("dataViewId") is not None:
         out["data_view_id"] = data["dataViewId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DataViewSummary:
         import capo_finspace_data.types.partition_column_list
 
         out["partition_columns"] = (
-            capo_finspace_data.types.partition_column_list.deserialize_json(
+            capo_finspace_data.types.partition_column_list._deserialize_json(
                 data["partitionColumns"]
             )
         )
@@ -77,21 +77,21 @@ def deserialize_json(data: dict) -> DataViewSummary:
         import capo_finspace_data.types.sort_column_list
 
         out["sort_columns"] = (
-            capo_finspace_data.types.sort_column_list.deserialize_json(
+            capo_finspace_data.types.sort_column_list._deserialize_json(
                 data["sortColumns"]
             )
         )
     if data.get("status") is not None:
         import capo_finspace_data.types.data_view_status
 
-        out["status"] = capo_finspace_data.types.data_view_status.deserialize_json(
+        out["status"] = capo_finspace_data.types.data_view_status._deserialize_json(
             data["status"]
         )
     if data.get("errorInfo") is not None:
         import capo_finspace_data.types.data_view_error_info
 
         out["error_info"] = (
-            capo_finspace_data.types.data_view_error_info.deserialize_json(
+            capo_finspace_data.types.data_view_error_info._deserialize_json(
                 data["errorInfo"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> DataViewSummary:
         import capo_finspace_data.types.data_view_destination_type_params
 
         out["destination_type_properties"] = (
-            capo_finspace_data.types.data_view_destination_type_params.deserialize_json(
+            capo_finspace_data.types.data_view_destination_type_params._deserialize_json(
                 data["destinationTypeProperties"]
             )
         )

@@ -27,7 +27,7 @@ class ServiceResourceCost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceResourceCost:
+def _deserialize_json(data: dict) -> ServiceResourceCost:
     out: ServiceResourceCost = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ServiceResourceCost:
         import capo_devops_guru.types.cost_estimation_service_resource_state
 
         out["state"] = (
-            capo_devops_guru.types.cost_estimation_service_resource_state.deserialize_json(
+            capo_devops_guru.types.cost_estimation_service_resource_state._deserialize_json(
                 data["State"]
             )
         )

@@ -21,20 +21,20 @@ class RedshiftProvisionedConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftProvisionedConfiguration) -> dict:
+def _serialize_json(value: RedshiftProvisionedConfiguration) -> dict:
     out: dict = {}
     out["clusterIdentifier"] = value["cluster_identifier"]
     import capo_bedrock_agent.types.redshift_provisioned_auth_configuration
 
     out["authConfiguration"] = (
-        capo_bedrock_agent.types.redshift_provisioned_auth_configuration.serialize_json(
+        capo_bedrock_agent.types.redshift_provisioned_auth_configuration._serialize_json(
             value["auth_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftProvisionedConfiguration:
+def _deserialize_json(data: dict) -> RedshiftProvisionedConfiguration:
     out: RedshiftProvisionedConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("clusterIdentifier") is not None:
         out["cluster_identifier"] = data["clusterIdentifier"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> RedshiftProvisionedConfiguration:
         import capo_bedrock_agent.types.redshift_provisioned_auth_configuration
 
         out["auth_configuration"] = (
-            capo_bedrock_agent.types.redshift_provisioned_auth_configuration.deserialize_json(
+            capo_bedrock_agent.types.redshift_provisioned_auth_configuration._deserialize_json(
                 data["authConfiguration"]
             )
         )

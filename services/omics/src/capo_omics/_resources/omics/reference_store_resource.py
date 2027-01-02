@@ -101,7 +101,7 @@ class ReferenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateReferenceStore")
         )
         input_: capo_omics.types.create_reference_store_request.CreateReferenceStoreRequest = {
@@ -159,7 +159,7 @@ class ReferenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReferenceStore")
         )
         input_: capo_omics.types.get_reference_store_request.GetReferenceStoreRequest = {
@@ -212,7 +212,7 @@ class ReferenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteReferenceStore")
         )
         input_: capo_omics.types.delete_reference_store_request.DeleteReferenceStoreRequest = {
@@ -267,7 +267,7 @@ class ReferenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReferenceStores")
         )
         input_: capo_omics.types.list_reference_stores_request.ListReferenceStoresRequest = {}
@@ -323,7 +323,7 @@ class ReferenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReferenceImportJob")
         )
         input_: capo_omics.types.get_reference_import_job_request.GetReferenceImportJobRequest = {
@@ -382,7 +382,7 @@ class ReferenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReferenceImportJobs")
         )
         input_: capo_omics.types.list_reference_import_jobs_request.ListReferenceImportJobsRequest = {
@@ -445,7 +445,7 @@ class ReferenceStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartReferenceImportJob")
         )
         input_: capo_omics.types.start_reference_import_job_request.StartReferenceImportJobRequest = {
@@ -517,7 +517,7 @@ class AsyncReferenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateReferenceStore")
         )
         input_: capo_omics.types.create_reference_store_request.CreateReferenceStoreRequest = {
@@ -576,7 +576,7 @@ class AsyncReferenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReferenceStore")
         )
         input_: capo_omics.types.get_reference_store_request.GetReferenceStoreRequest = {
@@ -630,7 +630,7 @@ class AsyncReferenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteReferenceStore")
         )
         input_: capo_omics.types.delete_reference_store_request.DeleteReferenceStoreRequest = {
@@ -686,7 +686,7 @@ class AsyncReferenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReferenceStores")
         )
         input_: capo_omics.types.list_reference_stores_request.ListReferenceStoresRequest = {}
@@ -743,7 +743,7 @@ class AsyncReferenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetReferenceImportJob")
         )
         input_: capo_omics.types.get_reference_import_job_request.GetReferenceImportJobRequest = {
@@ -803,7 +803,7 @@ class AsyncReferenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListReferenceImportJobs")
         )
         input_: capo_omics.types.list_reference_import_jobs_request.ListReferenceImportJobsRequest = {
@@ -867,7 +867,7 @@ class AsyncReferenceStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartReferenceImportJob")
         )
         input_: capo_omics.types.start_reference_import_job_request.StartReferenceImportJobRequest = {

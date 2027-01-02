@@ -26,7 +26,7 @@ UserIdentifier: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserIdentifier) -> dict:
+def _serialize_json(value: UserIdentifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UserIdentifier: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: UserIdentifier) -> dict:
         raise SerializationError("UserIdentifier: no variant present")
 
 
-def redact_sensitive(value: UserIdentifier) -> dict[str, Any]:
+def _redact_sensitive(value: UserIdentifier) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "userToken" in value:
         out["userToken"] = "*** Sensitive Data Redacted ***"

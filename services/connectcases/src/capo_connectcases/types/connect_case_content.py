@@ -14,7 +14,7 @@ class ConnectCaseContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectCaseContent:
+def _deserialize_json(data: dict) -> ConnectCaseContent:
     out: ConnectCaseContent = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:
         out["case_id"] = data["caseId"]

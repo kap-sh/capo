@@ -33,7 +33,7 @@ class ListedUser(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListedUser:
+def _deserialize_aws_json_1_1(data: dict) -> ListedUser:
     out: ListedUser = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListedUser:
         import capo_transfer.types.home_directory_type
 
         out["home_directory_type"] = (
-            capo_transfer.types.home_directory_type.deserialize_aws_json_1_1(
+            capo_transfer.types.home_directory_type._deserialize_aws_json_1_1(
                 data["HomeDirectoryType"]
             )
         )

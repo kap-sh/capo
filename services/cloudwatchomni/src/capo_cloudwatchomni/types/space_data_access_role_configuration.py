@@ -16,13 +16,13 @@ class SpaceDataAccessRoleConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SpaceDataAccessRoleConfiguration) -> dict:
+def _serialize_cbor(value: SpaceDataAccessRoleConfiguration) -> dict:
     out: dict = {}
     if "include_policies" in value:
         import capo_cloudwatchomni.types.space_data_access_role_managed_policy_list
 
         out["includePolicies"] = (
-            capo_cloudwatchomni.types.space_data_access_role_managed_policy_list.serialize_cbor(
+            capo_cloudwatchomni.types.space_data_access_role_managed_policy_list._serialize_cbor(
                 value["include_policies"]
             )
         )

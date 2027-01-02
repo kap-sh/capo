@@ -82,7 +82,7 @@ Oauth2ProviderConfigInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
+def _serialize_json(value: Oauth2ProviderConfigInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Oauth2ProviderConfigInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -91,7 +91,7 @@ def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
         import capo_bedrock_agentcore_control.types.custom_oauth2_provider_config_input
 
         return {
-            "customOauth2ProviderConfig": capo_bedrock_agentcore_control.types.custom_oauth2_provider_config_input.serialize_json(
+            "customOauth2ProviderConfig": capo_bedrock_agentcore_control.types.custom_oauth2_provider_config_input._serialize_json(
                 value["customOauth2ProviderConfig"]
             )
         }
@@ -99,7 +99,7 @@ def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
         import capo_bedrock_agentcore_control.types.google_oauth2_provider_config_input
 
         return {
-            "googleOauth2ProviderConfig": capo_bedrock_agentcore_control.types.google_oauth2_provider_config_input.serialize_json(
+            "googleOauth2ProviderConfig": capo_bedrock_agentcore_control.types.google_oauth2_provider_config_input._serialize_json(
                 value["googleOauth2ProviderConfig"]
             )
         }
@@ -107,7 +107,7 @@ def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
         import capo_bedrock_agentcore_control.types.github_oauth2_provider_config_input
 
         return {
-            "githubOauth2ProviderConfig": capo_bedrock_agentcore_control.types.github_oauth2_provider_config_input.serialize_json(
+            "githubOauth2ProviderConfig": capo_bedrock_agentcore_control.types.github_oauth2_provider_config_input._serialize_json(
                 value["githubOauth2ProviderConfig"]
             )
         }
@@ -115,7 +115,7 @@ def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
         import capo_bedrock_agentcore_control.types.slack_oauth2_provider_config_input
 
         return {
-            "slackOauth2ProviderConfig": capo_bedrock_agentcore_control.types.slack_oauth2_provider_config_input.serialize_json(
+            "slackOauth2ProviderConfig": capo_bedrock_agentcore_control.types.slack_oauth2_provider_config_input._serialize_json(
                 value["slackOauth2ProviderConfig"]
             )
         }
@@ -123,7 +123,7 @@ def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
         import capo_bedrock_agentcore_control.types.salesforce_oauth2_provider_config_input
 
         return {
-            "salesforceOauth2ProviderConfig": capo_bedrock_agentcore_control.types.salesforce_oauth2_provider_config_input.serialize_json(
+            "salesforceOauth2ProviderConfig": capo_bedrock_agentcore_control.types.salesforce_oauth2_provider_config_input._serialize_json(
                 value["salesforceOauth2ProviderConfig"]
             )
         }
@@ -131,7 +131,7 @@ def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
         import capo_bedrock_agentcore_control.types.microsoft_oauth2_provider_config_input
 
         return {
-            "microsoftOauth2ProviderConfig": capo_bedrock_agentcore_control.types.microsoft_oauth2_provider_config_input.serialize_json(
+            "microsoftOauth2ProviderConfig": capo_bedrock_agentcore_control.types.microsoft_oauth2_provider_config_input._serialize_json(
                 value["microsoftOauth2ProviderConfig"]
             )
         }
@@ -139,7 +139,7 @@ def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
         import capo_bedrock_agentcore_control.types.atlassian_oauth2_provider_config_input
 
         return {
-            "atlassianOauth2ProviderConfig": capo_bedrock_agentcore_control.types.atlassian_oauth2_provider_config_input.serialize_json(
+            "atlassianOauth2ProviderConfig": capo_bedrock_agentcore_control.types.atlassian_oauth2_provider_config_input._serialize_json(
                 value["atlassianOauth2ProviderConfig"]
             )
         }
@@ -147,7 +147,7 @@ def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
         import capo_bedrock_agentcore_control.types.linkedin_oauth2_provider_config_input
 
         return {
-            "linkedinOauth2ProviderConfig": capo_bedrock_agentcore_control.types.linkedin_oauth2_provider_config_input.serialize_json(
+            "linkedinOauth2ProviderConfig": capo_bedrock_agentcore_control.types.linkedin_oauth2_provider_config_input._serialize_json(
                 value["linkedinOauth2ProviderConfig"]
             )
         }
@@ -155,7 +155,7 @@ def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
         import capo_bedrock_agentcore_control.types.included_oauth2_provider_config_input
 
         return {
-            "includedOauth2ProviderConfig": capo_bedrock_agentcore_control.types.included_oauth2_provider_config_input.serialize_json(
+            "includedOauth2ProviderConfig": capo_bedrock_agentcore_control.types.included_oauth2_provider_config_input._serialize_json(
                 value["includedOauth2ProviderConfig"]
             )
         }
@@ -163,13 +163,13 @@ def serialize_json(value: Oauth2ProviderConfigInput) -> dict:
         raise SerializationError("Oauth2ProviderConfigInput: no variant present")
 
 
-def redact_sensitive(value: Oauth2ProviderConfigInput) -> dict[str, Any]:
+def _redact_sensitive(value: Oauth2ProviderConfigInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customOauth2ProviderConfig" in value:
         import capo_bedrock_agentcore_control.types.custom_oauth2_provider_config_input
 
         out["customOauth2ProviderConfig"] = (
-            capo_bedrock_agentcore_control.types.custom_oauth2_provider_config_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.custom_oauth2_provider_config_input._redact_sensitive(
                 value["customOauth2ProviderConfig"]
             )
         )
@@ -177,7 +177,7 @@ def redact_sensitive(value: Oauth2ProviderConfigInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.google_oauth2_provider_config_input
 
         out["googleOauth2ProviderConfig"] = (
-            capo_bedrock_agentcore_control.types.google_oauth2_provider_config_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.google_oauth2_provider_config_input._redact_sensitive(
                 value["googleOauth2ProviderConfig"]
             )
         )
@@ -185,7 +185,7 @@ def redact_sensitive(value: Oauth2ProviderConfigInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.github_oauth2_provider_config_input
 
         out["githubOauth2ProviderConfig"] = (
-            capo_bedrock_agentcore_control.types.github_oauth2_provider_config_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.github_oauth2_provider_config_input._redact_sensitive(
                 value["githubOauth2ProviderConfig"]
             )
         )
@@ -193,7 +193,7 @@ def redact_sensitive(value: Oauth2ProviderConfigInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.slack_oauth2_provider_config_input
 
         out["slackOauth2ProviderConfig"] = (
-            capo_bedrock_agentcore_control.types.slack_oauth2_provider_config_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.slack_oauth2_provider_config_input._redact_sensitive(
                 value["slackOauth2ProviderConfig"]
             )
         )
@@ -201,7 +201,7 @@ def redact_sensitive(value: Oauth2ProviderConfigInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.salesforce_oauth2_provider_config_input
 
         out["salesforceOauth2ProviderConfig"] = (
-            capo_bedrock_agentcore_control.types.salesforce_oauth2_provider_config_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.salesforce_oauth2_provider_config_input._redact_sensitive(
                 value["salesforceOauth2ProviderConfig"]
             )
         )
@@ -209,7 +209,7 @@ def redact_sensitive(value: Oauth2ProviderConfigInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.microsoft_oauth2_provider_config_input
 
         out["microsoftOauth2ProviderConfig"] = (
-            capo_bedrock_agentcore_control.types.microsoft_oauth2_provider_config_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.microsoft_oauth2_provider_config_input._redact_sensitive(
                 value["microsoftOauth2ProviderConfig"]
             )
         )
@@ -217,7 +217,7 @@ def redact_sensitive(value: Oauth2ProviderConfigInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.atlassian_oauth2_provider_config_input
 
         out["atlassianOauth2ProviderConfig"] = (
-            capo_bedrock_agentcore_control.types.atlassian_oauth2_provider_config_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.atlassian_oauth2_provider_config_input._redact_sensitive(
                 value["atlassianOauth2ProviderConfig"]
             )
         )
@@ -225,7 +225,7 @@ def redact_sensitive(value: Oauth2ProviderConfigInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.linkedin_oauth2_provider_config_input
 
         out["linkedinOauth2ProviderConfig"] = (
-            capo_bedrock_agentcore_control.types.linkedin_oauth2_provider_config_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.linkedin_oauth2_provider_config_input._redact_sensitive(
                 value["linkedinOauth2ProviderConfig"]
             )
         )
@@ -233,7 +233,7 @@ def redact_sensitive(value: Oauth2ProviderConfigInput) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.included_oauth2_provider_config_input
 
         out["includedOauth2ProviderConfig"] = (
-            capo_bedrock_agentcore_control.types.included_oauth2_provider_config_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.included_oauth2_provider_config_input._redact_sensitive(
                 value["includedOauth2ProviderConfig"]
             )
         )

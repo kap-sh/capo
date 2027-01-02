@@ -14,25 +14,25 @@ class MultiPolygonGeometryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiPolygonGeometryInput) -> dict:
+def _serialize_json(value: MultiPolygonGeometryInput) -> dict:
     out: dict = {}
     import capo_sagemaker_geospatial.types.linear_rings_list
 
     out["Coordinates"] = (
-        capo_sagemaker_geospatial.types.linear_rings_list.serialize_json(
+        capo_sagemaker_geospatial.types.linear_rings_list._serialize_json(
             value["coordinates"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MultiPolygonGeometryInput:
+def _deserialize_json(data: dict) -> MultiPolygonGeometryInput:
     out: MultiPolygonGeometryInput = {}  # type: ignore[typeddict-item]
     if data.get("Coordinates") is not None:
         import capo_sagemaker_geospatial.types.linear_rings_list
 
         out["coordinates"] = (
-            capo_sagemaker_geospatial.types.linear_rings_list.deserialize_json(
+            capo_sagemaker_geospatial.types.linear_rings_list._deserialize_json(
                 data["Coordinates"]
             )
         )
@@ -41,13 +41,13 @@ def deserialize_json(data: dict) -> MultiPolygonGeometryInput:
     return out
 
 
-def redact_sensitive(value: MultiPolygonGeometryInput) -> dict[str, Any]:
+def _redact_sensitive(value: MultiPolygonGeometryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "coordinates" in value:
         import capo_sagemaker_geospatial.types.linear_rings_list
 
         out["coordinates"] = (
-            capo_sagemaker_geospatial.types.linear_rings_list.redact_sensitive(
+            capo_sagemaker_geospatial.types.linear_rings_list._redact_sensitive(
                 value["coordinates"]
             )
         )

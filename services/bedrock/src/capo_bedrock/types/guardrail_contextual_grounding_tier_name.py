@@ -9,9 +9,9 @@ GuardrailContextualGroundingTierName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContextualGroundingTierName) -> str:
+def _serialize_json(value: GuardrailContextualGroundingTierName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GuardrailContextualGroundingTierName:
+def _deserialize_json(data: str) -> GuardrailContextualGroundingTierName:
     return cast(GuardrailContextualGroundingTierName, data)

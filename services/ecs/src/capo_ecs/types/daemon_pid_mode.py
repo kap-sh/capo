@@ -9,9 +9,9 @@ DaemonPidMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonPidMode) -> str:
+def _serialize_aws_json_1_1(value: DaemonPidMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DaemonPidMode:
+def _deserialize_aws_json_1_1(data: str) -> DaemonPidMode:
     return cast(DaemonPidMode, data)

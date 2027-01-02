@@ -10,9 +10,9 @@ StorageLensOutputFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageLensOutputFormat) -> str:
+def _serialize_json(value: StorageLensOutputFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StorageLensOutputFormat:
+def _deserialize_json(data: str) -> StorageLensOutputFormat:
     return cast(StorageLensOutputFormat, data)

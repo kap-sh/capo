@@ -7,5 +7,5 @@ ManagedSearchRerankingConfigurationType: TypeAlias = Literal["BEDROCK_RERANKING_
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedSearchRerankingConfigurationType) -> str:
+def _serialize_json(value: ManagedSearchRerankingConfigurationType) -> str:
     return value

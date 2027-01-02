@@ -32,7 +32,7 @@ EvaluationPrecomputedRagSourceConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationPrecomputedRagSourceConfig) -> dict:
+def _serialize_json(value: EvaluationPrecomputedRagSourceConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationPrecomputedRagSourceConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: EvaluationPrecomputedRagSourceConfig) -> dict:
         import capo_bedrock.types.evaluation_precomputed_retrieve_source_config
 
         return {
-            "retrieveSourceConfig": capo_bedrock.types.evaluation_precomputed_retrieve_source_config.serialize_json(
+            "retrieveSourceConfig": capo_bedrock.types.evaluation_precomputed_retrieve_source_config._serialize_json(
                 value["retrieveSourceConfig"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: EvaluationPrecomputedRagSourceConfig) -> dict:
         import capo_bedrock.types.evaluation_precomputed_retrieve_and_generate_source_config
 
         return {
-            "retrieveAndGenerateSourceConfig": capo_bedrock.types.evaluation_precomputed_retrieve_and_generate_source_config.serialize_json(
+            "retrieveAndGenerateSourceConfig": capo_bedrock.types.evaluation_precomputed_retrieve_and_generate_source_config._serialize_json(
                 value["retrieveAndGenerateSourceConfig"]
             )
         }
@@ -59,12 +59,12 @@ def serialize_json(value: EvaluationPrecomputedRagSourceConfig) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> EvaluationPrecomputedRagSourceConfig:
+def _deserialize_json(data: dict) -> EvaluationPrecomputedRagSourceConfig:
     if data.get("retrieveSourceConfig") is not None:
         import capo_bedrock.types.evaluation_precomputed_retrieve_source_config
 
         return {
-            "retrieveSourceConfig": capo_bedrock.types.evaluation_precomputed_retrieve_source_config.deserialize_json(
+            "retrieveSourceConfig": capo_bedrock.types.evaluation_precomputed_retrieve_source_config._deserialize_json(
                 data["retrieveSourceConfig"]
             )
         }
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> EvaluationPrecomputedRagSourceConfig:
         import capo_bedrock.types.evaluation_precomputed_retrieve_and_generate_source_config
 
         return {
-            "retrieveAndGenerateSourceConfig": capo_bedrock.types.evaluation_precomputed_retrieve_and_generate_source_config.deserialize_json(
+            "retrieveAndGenerateSourceConfig": capo_bedrock.types.evaluation_precomputed_retrieve_and_generate_source_config._deserialize_json(
                 data["retrieveAndGenerateSourceConfig"]
             )
         }

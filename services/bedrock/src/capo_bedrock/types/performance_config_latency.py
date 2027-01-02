@@ -9,9 +9,9 @@ PerformanceConfigLatency: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceConfigLatency) -> str:
+def _serialize_json(value: PerformanceConfigLatency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PerformanceConfigLatency:
+def _deserialize_json(data: str) -> PerformanceConfigLatency:
     return cast(PerformanceConfigLatency, data)

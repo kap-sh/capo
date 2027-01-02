@@ -16,7 +16,7 @@ class GenerateDataSetResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GenerateDataSetResult:
+def _deserialize_aws_json_1_1(data: dict) -> GenerateDataSetResult:
     out: GenerateDataSetResult = {}  # type: ignore[typeddict-item]
     if data.get("dataSetRequestId") is not None:
         out["data_set_request_id"] = data["dataSetRequestId"]

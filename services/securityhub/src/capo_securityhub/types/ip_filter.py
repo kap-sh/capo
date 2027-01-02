@@ -14,14 +14,14 @@ class IpFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpFilter) -> dict:
+def _serialize_json(value: IpFilter) -> dict:
     out: dict = {}
     if "cidr" in value:
         out["Cidr"] = value["cidr"]
     return out
 
 
-def deserialize_json(data: dict) -> IpFilter:
+def _deserialize_json(data: dict) -> IpFilter:
     out: IpFilter = {}  # type: ignore[typeddict-item]
     if data.get("Cidr") is not None:
         out["cidr"] = data["Cidr"]

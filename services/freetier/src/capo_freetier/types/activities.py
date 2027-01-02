@@ -9,12 +9,12 @@ Activities: TypeAlias = list["capo_freetier.types.activity_summary.ActivitySumma
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> Activities:
+def _deserialize_aws_json_1_0(data: list) -> Activities:
     import capo_freetier.types.activity_summary
 
     out: Activities = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_freetier.types.activity_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_freetier.types.activity_summary._deserialize_aws_json_1_0(item))
     return out

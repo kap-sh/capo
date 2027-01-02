@@ -14,12 +14,12 @@ class StartDataCollectionByAgentIdsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartDataCollectionByAgentIdsRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartDataCollectionByAgentIdsRequest) -> dict:
     out: dict = {}
     import capo_application_discovery_service.types.agent_ids
 
     out["agentIds"] = (
-        capo_application_discovery_service.types.agent_ids.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.agent_ids._serialize_aws_json_1_1(
             value["agent_ids"]
         )
     )

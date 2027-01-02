@@ -14,7 +14,7 @@ class AddressFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AddressFilter) -> dict:
+def _serialize_aws_json_1_0(value: AddressFilter) -> dict:
     out: dict = {}
     if "address_prefix" in value:
         out["AddressPrefix"] = value["address_prefix"]
@@ -22,14 +22,14 @@ def serialize_aws_json_1_0(value: AddressFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AddressFilter) -> dict:
+def _serialize_cbor(value: AddressFilter) -> dict:
     out: dict = {}
     if "address_prefix" in value:
         out["AddressPrefix"] = value["address_prefix"]
     return out
 
 
-def redact_sensitive(value: AddressFilter) -> dict[str, Any]:
+def _redact_sensitive(value: AddressFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "address_prefix" in value:
         out["address_prefix"] = "*** Sensitive Data Redacted ***"

@@ -16,13 +16,13 @@ class GetSystemInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSystemInstanceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSystemInstanceResponse:
     out: GetSystemInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         import capo_iotthingsgraph.types.system_instance_description
 
         out["description"] = (
-            capo_iotthingsgraph.types.system_instance_description.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.system_instance_description._deserialize_aws_json_1_1(
                 data["description"]
             )
         )

@@ -86,7 +86,7 @@ class Mesh:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMesh")
         )
         input_: capo_app_mesh.types.create_mesh_input.CreateMeshInput = {
@@ -145,7 +145,7 @@ class Mesh:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeMesh")
         )
         input_: capo_app_mesh.types.describe_mesh_input.DescribeMeshInput = {
@@ -202,7 +202,7 @@ class Mesh:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMesh")
         )
         input_: capo_app_mesh.types.update_mesh_input.UpdateMeshInput = {
@@ -258,7 +258,7 @@ class Mesh:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMesh")
         )
         input_: capo_app_mesh.types.delete_mesh_input.DeleteMeshInput = {
@@ -310,7 +310,7 @@ class Mesh:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMeshes")
         )
         input_: capo_app_mesh.types.list_meshes_input.ListMeshesInput = {}
@@ -376,7 +376,7 @@ class AsyncMesh:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateMesh")
         )
         input_: capo_app_mesh.types.create_mesh_input.CreateMeshInput = {
@@ -436,7 +436,7 @@ class AsyncMesh:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeMesh")
         )
         input_: capo_app_mesh.types.describe_mesh_input.DescribeMeshInput = {
@@ -494,7 +494,7 @@ class AsyncMesh:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateMesh")
         )
         input_: capo_app_mesh.types.update_mesh_input.UpdateMeshInput = {
@@ -551,7 +551,7 @@ class AsyncMesh:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteMesh")
         )
         input_: capo_app_mesh.types.delete_mesh_input.DeleteMeshInput = {
@@ -604,7 +604,7 @@ class AsyncMesh:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListMeshes")
         )
         input_: capo_app_mesh.types.list_meshes_input.ListMeshesInput = {}

@@ -9,9 +9,9 @@ EvidenceIds: TypeAlias = list["capo_auditmanager.types.uuid.UUID"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvidenceIds) -> list:
+def _serialize_json(value: EvidenceIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EvidenceIds:
+def _deserialize_json(data: list) -> EvidenceIds:
     return [item for item in data if item is not None]

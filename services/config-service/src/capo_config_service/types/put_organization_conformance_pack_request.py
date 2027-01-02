@@ -45,7 +45,7 @@ class PutOrganizationConformancePackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutOrganizationConformancePackRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutOrganizationConformancePackRequest) -> dict:
     out: dict = {}
     out["OrganizationConformancePackName"] = value["organization_conformance_pack_name"]
     if "template_s3_uri" in value:
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: PutOrganizationConformancePackRequest) -> dict
         import capo_config_service.types.conformance_pack_input_parameters
 
         out["ConformancePackInputParameters"] = (
-            capo_config_service.types.conformance_pack_input_parameters.serialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_input_parameters._serialize_aws_json_1_1(
                 value["conformance_pack_input_parameters"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_aws_json_1_1(value: PutOrganizationConformancePackRequest) -> dict
         import capo_config_service.types.excluded_accounts
 
         out["ExcludedAccounts"] = (
-            capo_config_service.types.excluded_accounts.serialize_aws_json_1_1(
+            capo_config_service.types.excluded_accounts._serialize_aws_json_1_1(
                 value["excluded_accounts"]
             )
         )
     if "tags" in value:
         import capo_config_service.types.tags_list
 
-        out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

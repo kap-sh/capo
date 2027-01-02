@@ -470,7 +470,7 @@ class AsyncMediaConnectClient:
         self.router_output_resource = AsyncRouterOutputResource(self)
         self.source_endpoint_resource = AsyncSourceEndpointResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -543,7 +543,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntitlements")
         )
         input_: capo_mediaconnect.types.list_entitlements_request.ListEntitlementsRequest = {}
@@ -615,7 +615,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForGlobalResource")
         )
         input_: capo_mediaconnect.types.list_tags_for_global_resource_request.ListTagsForGlobalResourceRequest = {
@@ -663,7 +663,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_mediaconnect.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -711,7 +711,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagGlobalResource")
         )
         input_: capo_mediaconnect.types.tag_global_resource_request.TagGlobalResourceRequest = {
@@ -761,7 +761,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_mediaconnect.types.tag_resource_request.TagResourceRequest = {
@@ -813,7 +813,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagGlobalResource")
         )
         input_: capo_mediaconnect.types.untag_global_resource_request.UntagGlobalResourceRequest = {
@@ -865,7 +865,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_mediaconnect.types.untag_resource_request.UntagResourceRequest = {
@@ -941,7 +941,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBridge")
         )
         input_: capo_mediaconnect.types.create_bridge_request.CreateBridgeRequest = {}
@@ -1005,7 +1005,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBridge")
         )
         input_: capo_mediaconnect.types.describe_bridge_request.DescribeBridgeRequest = {
@@ -1069,7 +1069,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBridge")
         )
         input_: capo_mediaconnect.types.update_bridge_request.UpdateBridgeRequest = {
@@ -1127,7 +1127,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBridge")
         )
         input_: capo_mediaconnect.types.delete_bridge_request.DeleteBridgeRequest = {
@@ -1181,7 +1181,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBridges")
         )
         input_: capo_mediaconnect.types.list_bridges_request.ListBridgesRequest = {}
@@ -1265,7 +1265,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddBridgeOutputs")
         )
         input_: capo_mediaconnect.types.add_bridge_outputs_request.AddBridgeOutputsRequest = {
@@ -1323,7 +1323,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddBridgeSources")
         )
         input_: capo_mediaconnect.types.add_bridge_sources_request.AddBridgeSourcesRequest = {
@@ -1379,7 +1379,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveBridgeOutput")
         )
         input_: capo_mediaconnect.types.remove_bridge_output_request.RemoveBridgeOutputRequest = {
@@ -1434,7 +1434,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveBridgeSource")
         )
         input_: capo_mediaconnect.types.remove_bridge_source_request.RemoveBridgeSourceRequest = {
@@ -1493,7 +1493,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBridgeOutput")
         )
         input_: capo_mediaconnect.types.update_bridge_output_request.UpdateBridgeOutputRequest = {
@@ -1558,7 +1558,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBridgeSource")
         )
         input_: capo_mediaconnect.types.update_bridge_source_request.UpdateBridgeSourceRequest = {
@@ -1621,7 +1621,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBridgeState")
         )
         input_: capo_mediaconnect.types.update_bridge_state_request.UpdateBridgeStateRequest = {
@@ -1685,7 +1685,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.register_destination_endpoint_request.RegisterDestinationEndpointRequest = {
@@ -1746,7 +1746,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.get_destination_endpoint_request.GetDestinationEndpointRequest = {
@@ -2081,7 +2081,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.update_destination_endpoint_request.UpdateDestinationEndpointRequest = {
@@ -2137,7 +2137,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.deregister_destination_endpoint_request.DeregisterDestinationEndpointRequest = {
@@ -2193,7 +2193,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDestinationEndpoints")
         )
         input_: capo_mediaconnect.types.list_destination_endpoints_request.ListDestinationEndpointsRequest = {}
@@ -2277,7 +2277,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConnectEndpoints")
         )
         input_: capo_mediaconnect.types.connect_endpoints_request.ConnectEndpointsRequest = {
@@ -2332,7 +2332,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisconnectEndpoints")
         )
         input_: capo_mediaconnect.types.disconnect_endpoints_request.DisconnectEndpointsRequest = {
@@ -2383,7 +2383,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetDestinationEndpoint")
         )
         input_: capo_mediaconnect.types.batch_get_destination_endpoint_request.BatchGetDestinationEndpointRequest = {
@@ -2483,7 +2483,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFlow")
         )
         input_: capo_mediaconnect.types.create_flow_request.CreateFlowRequest = {}
@@ -2562,7 +2562,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFlow")
         )
         input_: capo_mediaconnect.types.describe_flow_request.DescribeFlowRequest = {
@@ -2833,7 +2833,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFlow")
         )
         input_: capo_mediaconnect.types.update_flow_request.UpdateFlowRequest = {
@@ -2896,7 +2896,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFlow")
         )
         input_: capo_mediaconnect.types.delete_flow_request.DeleteFlowRequest = {
@@ -2947,7 +2947,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlows")
         )
         input_: capo_mediaconnect.types.list_flows_request.ListFlowsRequest = {}
@@ -3026,7 +3026,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddFlowMediaStreams")
         )
         input_: capo_mediaconnect.types.add_flow_media_streams_request.AddFlowMediaStreamsRequest = {
@@ -3084,7 +3084,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddFlowOutputs")
         )
         input_: capo_mediaconnect.types.add_flow_outputs_request.AddFlowOutputsRequest = {
@@ -3141,7 +3141,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddFlowSources")
         )
         input_: capo_mediaconnect.types.add_flow_sources_request.AddFlowSourcesRequest = {
@@ -3198,7 +3198,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddFlowVpcInterfaces")
         )
         input_: capo_mediaconnect.types.add_flow_vpc_interfaces_request.AddFlowVpcInterfacesRequest = {
@@ -3251,7 +3251,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFlowSourceMetadata")
         )
         input_: capo_mediaconnect.types.describe_flow_source_metadata_request.DescribeFlowSourceMetadataRequest = {
@@ -3302,7 +3302,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFlowSourceThumbnail")
         )
         input_: capo_mediaconnect.types.describe_flow_source_thumbnail_request.DescribeFlowSourceThumbnailRequest = {
@@ -3358,7 +3358,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GrantFlowEntitlements")
         )
         input_: capo_mediaconnect.types.grant_flow_entitlements_request.GrantFlowEntitlementsRequest = {
@@ -3413,7 +3413,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveFlowMediaStream")
         )
         input_: capo_mediaconnect.types.remove_flow_media_stream_request.RemoveFlowMediaStreamRequest = {
@@ -3467,7 +3467,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveFlowOutput")
         )
         input_: capo_mediaconnect.types.remove_flow_output_request.RemoveFlowOutputRequest = {
@@ -3521,7 +3521,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveFlowSource")
         )
         input_: capo_mediaconnect.types.remove_flow_source_request.RemoveFlowSourceRequest = {
@@ -3575,7 +3575,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveFlowVpcInterface")
         )
         input_: capo_mediaconnect.types.remove_flow_vpc_interface_request.RemoveFlowVpcInterfaceRequest = {
@@ -3629,7 +3629,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeFlowEntitlement")
         )
         input_: capo_mediaconnect.types.revoke_flow_entitlement_request.RevokeFlowEntitlementRequest = {
@@ -3681,7 +3681,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFlow")
         )
         input_: capo_mediaconnect.types.start_flow_request.StartFlowRequest = {
@@ -3732,7 +3732,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopFlow")
         )
         input_: capo_mediaconnect.types.stop_flow_request.StopFlowRequest = {
@@ -3799,7 +3799,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFlowEntitlement")
         )
         input_: capo_mediaconnect.types.update_flow_entitlement_request.UpdateFlowEntitlementRequest = {
@@ -3875,7 +3875,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFlowMediaStream")
         )
         input_: capo_mediaconnect.types.update_flow_media_stream_request.UpdateFlowMediaStreamRequest = {
@@ -4004,7 +4004,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFlowOutput")
         )
         input_: capo_mediaconnect.types.update_flow_output_request.UpdateFlowOutputRequest = {
@@ -4166,7 +4166,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFlowSource")
         )
         input_: capo_mediaconnect.types.update_flow_source_request.UpdateFlowSourceRequest = {
@@ -4267,7 +4267,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGatewayInstance")
         )
         input_: capo_mediaconnect.types.describe_gateway_instance_request.DescribeGatewayInstanceRequest = {
@@ -4323,7 +4323,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGatewayInstance")
         )
         input_: capo_mediaconnect.types.update_gateway_instance_request.UpdateGatewayInstanceRequest = {
@@ -4379,7 +4379,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterGatewayInstance")
         )
         input_: capo_mediaconnect.types.deregister_gateway_instance_request.DeregisterGatewayInstanceRequest = {
@@ -4435,7 +4435,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGatewayInstances")
         )
         input_: capo_mediaconnect.types.list_gateway_instances_request.ListGatewayInstancesRequest = {}
@@ -4523,7 +4523,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGateway")
         )
         input_: capo_mediaconnect.types.create_gateway_request.CreateGatewayRequest = {}
@@ -4579,7 +4579,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGateway")
         )
         input_: capo_mediaconnect.types.describe_gateway_request.DescribeGatewayRequest = {
@@ -4631,7 +4631,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGateway")
         )
         input_: capo_mediaconnect.types.delete_gateway_request.DeleteGatewayRequest = {
@@ -4683,7 +4683,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGateways")
         )
         input_: capo_mediaconnect.types.list_gateways_request.ListGatewaysRequest = {}
@@ -4757,7 +4757,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOffering")
         )
         input_: capo_mediaconnect.types.describe_offering_request.DescribeOfferingRequest = {
@@ -4808,7 +4808,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOfferings")
         )
         input_: capo_mediaconnect.types.list_offerings_request.ListOfferingsRequest = {}
@@ -4887,7 +4887,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseOffering")
         )
         input_: capo_mediaconnect.types.purchase_offering_request.PurchaseOfferingRequest = {
@@ -4941,7 +4941,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservation")
         )
         input_: capo_mediaconnect.types.describe_reservation_request.DescribeReservationRequest = {
@@ -4992,7 +4992,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReservations")
         )
         input_: capo_mediaconnect.types.list_reservations_request.ListReservationsRequest = {}
@@ -5100,7 +5100,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRouterInput")
         )
         input_: capo_mediaconnect.types.create_router_input_request.CreateRouterInputRequest = {
@@ -5173,7 +5173,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRouterInput")
         )
         input_: capo_mediaconnect.types.get_router_input_request.GetRouterInputRequest = {
@@ -5473,7 +5473,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRouterInput")
         )
         input_: capo_mediaconnect.types.update_router_input_request.UpdateRouterInputRequest = {
@@ -5545,7 +5545,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRouterInput")
         )
         input_: capo_mediaconnect.types.delete_router_input_request.DeleteRouterInputRequest = {
@@ -5601,7 +5601,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRouterInputs")
         )
         input_: capo_mediaconnect.types.list_router_inputs_request.ListRouterInputsRequest = {}
@@ -5682,7 +5682,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRouterInputSourceMetadata")
         )
         input_: capo_mediaconnect.types.get_router_input_source_metadata_request.GetRouterInputSourceMetadataRequest = {
@@ -5733,7 +5733,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRouterInputThumbnail")
         )
         input_: capo_mediaconnect.types.get_router_input_thumbnail_request.GetRouterInputThumbnailRequest = {
@@ -5785,7 +5785,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestartRouterInput")
         )
         input_: capo_mediaconnect.types.restart_router_input_request.RestartRouterInputRequest = {
@@ -5837,7 +5837,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRouterInput")
         )
         input_: capo_mediaconnect.types.start_router_input_request.StartRouterInputRequest = {
@@ -5889,7 +5889,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopRouterInput")
         )
         input_: capo_mediaconnect.types.stop_router_input_request.StopRouterInputRequest = {
@@ -5939,7 +5939,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetRouterInput")
         )
         input_: capo_mediaconnect.types.batch_get_router_input_request.BatchGetRouterInputRequest = {
@@ -6001,7 +6001,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRouterNetworkInterface")
         )
         input_: capo_mediaconnect.types.create_router_network_interface_request.CreateRouterNetworkInterfaceRequest = {
@@ -6061,7 +6061,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRouterNetworkInterface")
         )
         input_: capo_mediaconnect.types.get_router_network_interface_request.GetRouterNetworkInterfaceRequest = {
@@ -6118,7 +6118,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRouterNetworkInterface")
         )
         input_: capo_mediaconnect.types.update_router_network_interface_request.UpdateRouterNetworkInterfaceRequest = {
@@ -6174,7 +6174,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRouterNetworkInterface")
         )
         input_: capo_mediaconnect.types.delete_router_network_interface_request.DeleteRouterNetworkInterfaceRequest = {
@@ -6230,7 +6230,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRouterNetworkInterfaces")
         )
         input_: capo_mediaconnect.types.list_router_network_interfaces_request.ListRouterNetworkInterfacesRequest = {}
@@ -6310,7 +6310,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetRouterNetworkInterface")
         )
         input_: capo_mediaconnect.types.batch_get_router_network_interface_request.BatchGetRouterNetworkInterfaceRequest = {
@@ -6392,7 +6392,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRouterOutput")
         )
         input_: capo_mediaconnect.types.create_router_output_request.CreateRouterOutputRequest = {
@@ -6463,7 +6463,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRouterOutput")
         )
         input_: capo_mediaconnect.types.get_router_output_request.GetRouterOutputRequest = {
@@ -6883,7 +6883,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRouterOutput")
         )
         input_: capo_mediaconnect.types.update_router_output_request.UpdateRouterOutputRequest = {
@@ -6951,7 +6951,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRouterOutput")
         )
         input_: capo_mediaconnect.types.delete_router_output_request.DeleteRouterOutputRequest = {
@@ -7009,7 +7009,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRouterOutputs")
         )
         input_: capo_mediaconnect.types.list_router_outputs_request.ListRouterOutputsRequest = {}
@@ -7093,7 +7093,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestartRouterOutput")
         )
         input_: capo_mediaconnect.types.restart_router_output_request.RestartRouterOutputRequest = {
@@ -7147,7 +7147,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRouterOutput")
         )
         input_: capo_mediaconnect.types.start_router_output_request.StartRouterOutputRequest = {
@@ -7199,7 +7199,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopRouterOutput")
         )
         input_: capo_mediaconnect.types.stop_router_output_request.StopRouterOutputRequest = {
@@ -7255,7 +7255,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TakeRouterInput")
         )
         input_: capo_mediaconnect.types.take_router_input_request.TakeRouterInputRequest = {
@@ -7307,7 +7307,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetRouterOutput")
         )
         input_: capo_mediaconnect.types.batch_get_router_output_request.BatchGetRouterOutputRequest = {
@@ -7369,7 +7369,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterSourceEndpoint")
         )
         input_: capo_mediaconnect.types.register_source_endpoint_request.RegisterSourceEndpointRequest = {
@@ -7431,7 +7431,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSourceEndpoint")
         )
         input_: capo_mediaconnect.types.get_source_endpoint_request.GetSourceEndpointRequest = {
@@ -7876,7 +7876,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSourceEndpoint")
         )
         input_: capo_mediaconnect.types.update_source_endpoint_request.UpdateSourceEndpointRequest = {
@@ -7932,7 +7932,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterSourceEndpoint")
         )
         input_: capo_mediaconnect.types.deregister_source_endpoint_request.DeregisterSourceEndpointRequest = {
@@ -7988,7 +7988,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourceEndpoints")
         )
         input_: capo_mediaconnect.types.list_source_endpoints_request.ListSourceEndpointsRequest = {}
@@ -8068,7 +8068,7 @@ class AsyncMediaConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetSourceEndpoint")
         )
         input_: capo_mediaconnect.types.batch_get_source_endpoint_request.BatchGetSourceEndpointRequest = {

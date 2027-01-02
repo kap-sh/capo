@@ -40,12 +40,12 @@ class CaptionDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionDescription) -> dict:
+def _serialize_json(value: CaptionDescription) -> dict:
     out: dict = {}
     if "accessibility" in value:
         import capo_medialive.types.accessibility_type
 
-        out["accessibility"] = capo_medialive.types.accessibility_type.serialize_json(
+        out["accessibility"] = capo_medialive.types.accessibility_type._serialize_json(
             value["accessibility"]
         )
     if "caption_selector_name" in value:
@@ -54,7 +54,7 @@ def serialize_json(value: CaptionDescription) -> dict:
         import capo_medialive.types.caption_destination_settings
 
         out["destinationSettings"] = (
-            capo_medialive.types.caption_destination_settings.serialize_json(
+            capo_medialive.types.caption_destination_settings._serialize_json(
                 value["destination_settings"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: CaptionDescription) -> dict:
         import capo_medialive.types.__list_of_dash_role_caption
 
         out["captionDashRoles"] = (
-            capo_medialive.types.__list_of_dash_role_caption.serialize_json(
+            capo_medialive.types.__list_of_dash_role_caption._serialize_json(
                 value["caption_dash_roles"]
             )
         )
@@ -76,20 +76,22 @@ def serialize_json(value: CaptionDescription) -> dict:
         import capo_medialive.types.dvb_dash_accessibility
 
         out["dvbDashAccessibility"] = (
-            capo_medialive.types.dvb_dash_accessibility.serialize_json(
+            capo_medialive.types.dvb_dash_accessibility._serialize_json(
                 value["dvb_dash_accessibility"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CaptionDescription:
+def _deserialize_json(data: dict) -> CaptionDescription:
     out: CaptionDescription = {}  # type: ignore[typeddict-item]
     if data.get("accessibility") is not None:
         import capo_medialive.types.accessibility_type
 
-        out["accessibility"] = capo_medialive.types.accessibility_type.deserialize_json(
-            data["accessibility"]
+        out["accessibility"] = (
+            capo_medialive.types.accessibility_type._deserialize_json(
+                data["accessibility"]
+            )
         )
     if data.get("captionSelectorName") is not None:
         out["caption_selector_name"] = data["captionSelectorName"]
@@ -97,7 +99,7 @@ def deserialize_json(data: dict) -> CaptionDescription:
         import capo_medialive.types.caption_destination_settings
 
         out["destination_settings"] = (
-            capo_medialive.types.caption_destination_settings.deserialize_json(
+            capo_medialive.types.caption_destination_settings._deserialize_json(
                 data["destinationSettings"]
             )
         )
@@ -111,7 +113,7 @@ def deserialize_json(data: dict) -> CaptionDescription:
         import capo_medialive.types.__list_of_dash_role_caption
 
         out["caption_dash_roles"] = (
-            capo_medialive.types.__list_of_dash_role_caption.deserialize_json(
+            capo_medialive.types.__list_of_dash_role_caption._deserialize_json(
                 data["captionDashRoles"]
             )
         )
@@ -119,7 +121,7 @@ def deserialize_json(data: dict) -> CaptionDescription:
         import capo_medialive.types.dvb_dash_accessibility
 
         out["dvb_dash_accessibility"] = (
-            capo_medialive.types.dvb_dash_accessibility.deserialize_json(
+            capo_medialive.types.dvb_dash_accessibility._deserialize_json(
                 data["dvbDashAccessibility"]
             )
         )

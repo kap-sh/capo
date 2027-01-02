@@ -33,7 +33,7 @@ class CreateHsmRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHsmRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateHsmRequest) -> dict:
     out: dict = {}
     out["SubnetId"] = value["subnet_id"]
     out["SshKey"] = value["ssh_key"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: CreateHsmRequest) -> dict:
     import capo_cloudhsm.types.subscription_type
 
     out["SubscriptionType"] = (
-        capo_cloudhsm.types.subscription_type.serialize_aws_json_1_1(
+        capo_cloudhsm.types.subscription_type._serialize_aws_json_1_1(
             value["subscription_type"]
         )
     )

@@ -11,9 +11,9 @@ AutomatedReasoningPolicyArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyArnList) -> list:
+def _serialize_json(value: AutomatedReasoningPolicyArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AutomatedReasoningPolicyArnList:
+def _deserialize_json(data: list) -> AutomatedReasoningPolicyArnList:
     return [item for item in data if item is not None]

@@ -11,16 +11,16 @@ CascadingControlSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CascadingControlSourceList) -> list:
+def _serialize_json(value: CascadingControlSourceList) -> list:
     import capo_quicksight.types.cascading_control_source
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.cascading_control_source.serialize_json(item))
+        out.append(capo_quicksight.types.cascading_control_source._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CascadingControlSourceList:
+def _deserialize_json(data: list) -> CascadingControlSourceList:
     import capo_quicksight.types.cascading_control_source
 
     out: CascadingControlSourceList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> CascadingControlSourceList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.cascading_control_source.deserialize_json(item)
+            capo_quicksight.types.cascading_control_source._deserialize_json(item)
         )
     return out

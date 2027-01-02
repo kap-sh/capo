@@ -13,9 +13,9 @@ TeletextPageType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TeletextPageType) -> str:
+def _serialize_json(value: TeletextPageType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TeletextPageType:
+def _deserialize_json(data: str) -> TeletextPageType:
     return cast(TeletextPageType, data)

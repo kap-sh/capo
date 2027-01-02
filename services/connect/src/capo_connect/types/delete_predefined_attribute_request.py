@@ -17,6 +17,6 @@ class DeletePredefinedAttributeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePredefinedAttributeRequest) -> dict:
+def _serialize_json(value: DeletePredefinedAttributeRequest) -> dict:
     out: dict = {}
     return out

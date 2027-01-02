@@ -22,12 +22,12 @@ class UpdateQueueOutboundCallerConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQueueOutboundCallerConfigRequest) -> dict:
+def _serialize_json(value: UpdateQueueOutboundCallerConfigRequest) -> dict:
     out: dict = {}
     import capo_connect.types.outbound_caller_config
 
     out["OutboundCallerConfig"] = (
-        capo_connect.types.outbound_caller_config.serialize_json(
+        capo_connect.types.outbound_caller_config._serialize_json(
             value["outbound_caller_config"]
         )
     )

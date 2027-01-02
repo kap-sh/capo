@@ -22,7 +22,7 @@ class AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityReservatio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityReservationTargetDetails,
 ) -> dict:
     out: dict = {}
@@ -35,7 +35,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityReservationTargetDetails:
     out: AwsEc2LaunchTemplateDataCapacityReservationSpecificationCapacityReservationTargetDetails = {}  # type: ignore[typeddict-item]

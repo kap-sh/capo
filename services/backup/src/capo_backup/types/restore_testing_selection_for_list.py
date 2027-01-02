@@ -26,12 +26,12 @@ class RestoreTestingSelectionForList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreTestingSelectionForList:
+def _deserialize_json(data: dict) -> RestoreTestingSelectionForList:
     out: RestoreTestingSelectionForList = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         import capo_backup.types._prelude.timestamp
 
-        out["creation_time"] = capo_backup.types._prelude.timestamp.deserialize_json(
+        out["creation_time"] = capo_backup.types._prelude.timestamp._deserialize_json(
             data["CreationTime"]
         )
     else:

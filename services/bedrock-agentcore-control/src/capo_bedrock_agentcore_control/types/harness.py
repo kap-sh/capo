@@ -95,7 +95,7 @@ class Harness(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Harness:
+def _deserialize_json(data: dict) -> Harness:
     out: Harness = {}  # type: ignore[typeddict-item]
     if data.get("harnessId") is not None:
         out["harness_id"] = data["harnessId"]
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.harness_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.harness_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_status._deserialize_json(
                 data["status"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.harness_model_configuration
 
         out["model"] = (
-            capo_bedrock_agentcore_control.types.harness_model_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_model_configuration._deserialize_json(
                 data["model"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.harness_system_prompt
 
         out["system_prompt"] = (
-            capo_bedrock_agentcore_control.types.harness_system_prompt.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_system_prompt._deserialize_json(
                 data["systemPrompt"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.harness_tools
 
         out["tools"] = (
-            capo_bedrock_agentcore_control.types.harness_tools.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_tools._deserialize_json(
                 data["tools"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.harness_skills
 
         out["skills"] = (
-            capo_bedrock_agentcore_control.types.harness_skills.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_skills._deserialize_json(
                 data["skills"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.harness_allowed_tools
 
         out["allowed_tools"] = (
-            capo_bedrock_agentcore_control.types.harness_allowed_tools.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_allowed_tools._deserialize_json(
                 data["allowedTools"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.harness_truncation_configuration
 
         out["truncation"] = (
-            capo_bedrock_agentcore_control.types.harness_truncation_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_truncation_configuration._deserialize_json(
                 data["truncation"]
             )
         )
@@ -217,7 +217,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.harness_environment_provider
 
         out["environment"] = (
-            capo_bedrock_agentcore_control.types.harness_environment_provider.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_environment_provider._deserialize_json(
                 data["environment"]
             )
         )
@@ -227,7 +227,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.harness_environment_artifact
 
         out["environment_artifact"] = (
-            capo_bedrock_agentcore_control.types.harness_environment_artifact.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_environment_artifact._deserialize_json(
                 data["environmentArtifact"]
             )
         )
@@ -235,7 +235,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.environment_variables_map
 
         out["environment_variables"] = (
-            capo_bedrock_agentcore_control.types.environment_variables_map.deserialize_json(
+            capo_bedrock_agentcore_control.types.environment_variables_map._deserialize_json(
                 data["environmentVariables"]
             )
         )
@@ -243,7 +243,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.authorizer_configuration
 
         out["authorizer_configuration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.authorizer_configuration._deserialize_json(
                 data["authorizerConfiguration"]
             )
         )
@@ -251,7 +251,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.harness_memory_configuration
 
         out["memory"] = (
-            capo_bedrock_agentcore_control.types.harness_memory_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_memory_configuration._deserialize_json(
                 data["memory"]
             )
         )
@@ -259,7 +259,7 @@ def deserialize_json(data: dict) -> Harness:
         import capo_bedrock_agentcore_control.types.harness_hooks
 
         out["hooks"] = (
-            capo_bedrock_agentcore_control.types.harness_hooks.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_hooks._deserialize_json(
                 data["hooks"]
             )
         )
@@ -274,13 +274,13 @@ def deserialize_json(data: dict) -> Harness:
     return out
 
 
-def redact_sensitive(value: Harness) -> dict[str, Any]:
+def _redact_sensitive(value: Harness) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "model" in value:
         import capo_bedrock_agentcore_control.types.harness_model_configuration
 
         out["model"] = (
-            capo_bedrock_agentcore_control.types.harness_model_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.harness_model_configuration._redact_sensitive(
                 value["model"]
             )
         )
@@ -288,7 +288,7 @@ def redact_sensitive(value: Harness) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.harness_system_prompt
 
         out["system_prompt"] = (
-            capo_bedrock_agentcore_control.types.harness_system_prompt.redact_sensitive(
+            capo_bedrock_agentcore_control.types.harness_system_prompt._redact_sensitive(
                 value["system_prompt"]
             )
         )
@@ -296,7 +296,7 @@ def redact_sensitive(value: Harness) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.harness_tools
 
         out["tools"] = (
-            capo_bedrock_agentcore_control.types.harness_tools.redact_sensitive(
+            capo_bedrock_agentcore_control.types.harness_tools._redact_sensitive(
                 value["tools"]
             )
         )

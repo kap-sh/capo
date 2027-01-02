@@ -14,5 +14,5 @@ MediaPipelineStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MediaPipelineStatus:
+def _deserialize_json(data: str) -> MediaPipelineStatus:
     return cast(MediaPipelineStatus, data)

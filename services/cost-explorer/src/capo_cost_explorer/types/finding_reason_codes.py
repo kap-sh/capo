@@ -11,7 +11,7 @@ FindingReasonCodes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FindingReasonCodes:
+def _deserialize_aws_json_1_1(data: list) -> FindingReasonCodes:
     import capo_cost_explorer.types.finding_reason_code
 
     out: FindingReasonCodes = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> FindingReasonCodes:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.finding_reason_code.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.finding_reason_code._deserialize_aws_json_1_1(item)
         )
     return out

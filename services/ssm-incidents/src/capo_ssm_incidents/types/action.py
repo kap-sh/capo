@@ -19,7 +19,7 @@ Action: TypeAlias = ActionSsmAutomationMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Action) -> dict:
+def _serialize_json(value: Action) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Action: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: Action) -> dict:
         import capo_ssm_incidents.types.ssm_automation
 
         return {
-            "ssmAutomation": capo_ssm_incidents.types.ssm_automation.serialize_json(
+            "ssmAutomation": capo_ssm_incidents.types.ssm_automation._serialize_json(
                 value["ssmAutomation"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: Action) -> dict:
         raise SerializationError("Action: no variant present")
 
 
-def deserialize_json(data: dict) -> Action:
+def _deserialize_json(data: dict) -> Action:
     if data.get("ssmAutomation") is not None:
         import capo_ssm_incidents.types.ssm_automation
 
         return {
-            "ssmAutomation": capo_ssm_incidents.types.ssm_automation.deserialize_json(
+            "ssmAutomation": capo_ssm_incidents.types.ssm_automation._deserialize_json(
                 data["ssmAutomation"]
             )
         }

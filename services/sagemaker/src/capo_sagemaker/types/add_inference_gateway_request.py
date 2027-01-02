@@ -31,7 +31,7 @@ class AddInferenceGatewayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddInferenceGatewayRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddInferenceGatewayRequest) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["Identifier"] = value["identifier"]

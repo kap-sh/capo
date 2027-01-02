@@ -27,24 +27,24 @@ class PutBucketInventoryConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutBucketInventoryConfigurationRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.inventory_configuration
 
-    capo_s3.types.inventory_configuration.serialize_xml(
+    capo_s3.types.inventory_configuration._serialize_xml(
         value["inventory_configuration"], el, "InventoryConfiguration"
     )
 
 
-def redact_sensitive(value: PutBucketInventoryConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutBucketInventoryConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inventory_configuration" in value:
         import capo_s3.types.inventory_configuration
 
         out["inventory_configuration"] = (
-            capo_s3.types.inventory_configuration.redact_sensitive(
+            capo_s3.types.inventory_configuration._redact_sensitive(
                 value["inventory_configuration"]
             )
         )

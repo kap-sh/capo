@@ -27,7 +27,7 @@ class SignalInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SignalInformation) -> dict:
+def _serialize_aws_json_1_0(value: SignalInformation) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "max_sample_count" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: SignalInformation) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SignalInformation:
+def _deserialize_aws_json_1_0(data: dict) -> SignalInformation:
     out: SignalInformation = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

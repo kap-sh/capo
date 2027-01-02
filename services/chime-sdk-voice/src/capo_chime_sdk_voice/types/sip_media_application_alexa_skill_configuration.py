@@ -17,32 +17,32 @@ class SipMediaApplicationAlexaSkillConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SipMediaApplicationAlexaSkillConfiguration) -> dict:
+def _serialize_json(value: SipMediaApplicationAlexaSkillConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_voice.types.alexa_skill_status
 
     out["AlexaSkillStatus"] = (
-        capo_chime_sdk_voice.types.alexa_skill_status.serialize_json(
+        capo_chime_sdk_voice.types.alexa_skill_status._serialize_json(
             value["alexa_skill_status"]
         )
     )
     import capo_chime_sdk_voice.types.alexa_skill_id_list
 
     out["AlexaSkillIds"] = (
-        capo_chime_sdk_voice.types.alexa_skill_id_list.serialize_json(
+        capo_chime_sdk_voice.types.alexa_skill_id_list._serialize_json(
             value["alexa_skill_ids"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SipMediaApplicationAlexaSkillConfiguration:
+def _deserialize_json(data: dict) -> SipMediaApplicationAlexaSkillConfiguration:
     out: SipMediaApplicationAlexaSkillConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AlexaSkillStatus") is not None:
         import capo_chime_sdk_voice.types.alexa_skill_status
 
         out["alexa_skill_status"] = (
-            capo_chime_sdk_voice.types.alexa_skill_status.deserialize_json(
+            capo_chime_sdk_voice.types.alexa_skill_status._deserialize_json(
                 data["AlexaSkillStatus"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> SipMediaApplicationAlexaSkillConfiguration:
         import capo_chime_sdk_voice.types.alexa_skill_id_list
 
         out["alexa_skill_ids"] = (
-            capo_chime_sdk_voice.types.alexa_skill_id_list.deserialize_json(
+            capo_chime_sdk_voice.types.alexa_skill_id_list._deserialize_json(
                 data["AlexaSkillIds"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> SipMediaApplicationAlexaSkillConfiguration:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: SipMediaApplicationAlexaSkillConfiguration,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -73,7 +73,7 @@ def redact_sensitive(
         import capo_chime_sdk_voice.types.alexa_skill_id_list
 
         out["alexa_skill_ids"] = (
-            capo_chime_sdk_voice.types.alexa_skill_id_list.redact_sensitive(
+            capo_chime_sdk_voice.types.alexa_skill_id_list._redact_sensitive(
                 value["alexa_skill_ids"]
             )
         )

@@ -22,26 +22,26 @@ class EksLabelSelectorRequirement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksLabelSelectorRequirement) -> dict:
+def _serialize_json(value: EksLabelSelectorRequirement) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_resiliencehubv2.types.eks_label_selector_operator
 
     out["operator"] = (
-        capo_resiliencehubv2.types.eks_label_selector_operator.serialize_json(
+        capo_resiliencehubv2.types.eks_label_selector_operator._serialize_json(
             value["operator"]
         )
     )
     if "values" in value:
         import capo_resiliencehubv2.types.eks_label_value_list
 
-        out["values"] = capo_resiliencehubv2.types.eks_label_value_list.serialize_json(
+        out["values"] = capo_resiliencehubv2.types.eks_label_value_list._serialize_json(
             value["values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksLabelSelectorRequirement:
+def _deserialize_json(data: dict) -> EksLabelSelectorRequirement:
     out: EksLabelSelectorRequirement = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> EksLabelSelectorRequirement:
         import capo_resiliencehubv2.types.eks_label_selector_operator
 
         out["operator"] = (
-            capo_resiliencehubv2.types.eks_label_selector_operator.deserialize_json(
+            capo_resiliencehubv2.types.eks_label_selector_operator._deserialize_json(
                 data["operator"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> EksLabelSelectorRequirement:
         import capo_resiliencehubv2.types.eks_label_value_list
 
         out["values"] = (
-            capo_resiliencehubv2.types.eks_label_value_list.deserialize_json(
+            capo_resiliencehubv2.types.eks_label_value_list._deserialize_json(
                 data["values"]
             )
         )

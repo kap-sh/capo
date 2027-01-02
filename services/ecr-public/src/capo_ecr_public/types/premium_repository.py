@@ -41,7 +41,7 @@ class PremiumRepository(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PremiumRepository:
+def _deserialize_aws_json_1_1(data: dict) -> PremiumRepository:
     out: PremiumRepository = {}  # type: ignore[typeddict-item]
     if data.get("repositoryArn") is not None:
         out["repository_arn"] = data["repositoryArn"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> PremiumRepository:
         import capo_ecr_public.types.creation_timestamp
 
         out["created_at"] = (
-            capo_ecr_public.types.creation_timestamp.deserialize_aws_json_1_1(
+            capo_ecr_public.types.creation_timestamp._deserialize_aws_json_1_1(
                 data["createdAt"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> PremiumRepository:
         import capo_ecr_public.types.marketplace_product_id_list
 
         out["marketplace_products"] = (
-            capo_ecr_public.types.marketplace_product_id_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.marketplace_product_id_list._deserialize_aws_json_1_1(
                 data["marketplaceProducts"]
             )
         )
@@ -71,14 +71,14 @@ def deserialize_aws_json_1_1(data: dict) -> PremiumRepository:
         import capo_ecr_public.types.associated_repository_list
 
         out["associated_repositories"] = (
-            capo_ecr_public.types.associated_repository_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.associated_repository_list._deserialize_aws_json_1_1(
                 data["associatedRepositories"]
             )
         )
     if data.get("state") is not None:
         import capo_ecr_public.types.repository_state
 
-        out["state"] = capo_ecr_public.types.repository_state.deserialize_aws_json_1_1(
+        out["state"] = capo_ecr_public.types.repository_state._deserialize_aws_json_1_1(
             data["state"]
         )
     return out

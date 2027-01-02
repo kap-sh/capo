@@ -18,14 +18,14 @@ class ModifyManagedResourceVisibilityResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyManagedResourceVisibilityResult:
+def _deserialize_ec2_query(el: Element) -> ModifyManagedResourceVisibilityResult:
     out: ModifyManagedResourceVisibilityResult = {}  # type: ignore[typeddict-item]
     child_visibility = el.find("visibility")
     if child_visibility is not None:
         import capo_ec2.types.managed_resource_visibility_settings
 
         out["visibility"] = (
-            capo_ec2.types.managed_resource_visibility_settings.deserialize_ec2_query(
+            capo_ec2.types.managed_resource_visibility_settings._deserialize_ec2_query(
                 child_visibility
             )
         )

@@ -16,5 +16,5 @@ AnalyticsIntentStageFilterName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsIntentStageFilterName) -> str:
+def _serialize_json(value: AnalyticsIntentStageFilterName) -> str:
     return value

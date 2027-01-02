@@ -21,17 +21,17 @@ class MigrationTableProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationTableProperties) -> dict:
+def _serialize_json(value: MigrationTableProperties) -> dict:
     out: dict = {}
     import capo_s3tables.types.data_file_format
 
-    out["writeFormat"] = capo_s3tables.types.data_file_format.serialize_json(
+    out["writeFormat"] = capo_s3tables.types.data_file_format._serialize_json(
         value.get("write_format", "parquet")
     )
     out["icebergFormatVersion"] = value.get("iceberg_format_version", 2)
     import capo_s3tables.types.compression_codec
 
-    out["compressionCodec"] = capo_s3tables.types.compression_codec.serialize_json(
+    out["compressionCodec"] = capo_s3tables.types.compression_codec._serialize_json(
         value.get("compression_codec", "zstd")
     )
     out["dictionaryEncoding"] = value.get("dictionary_encoding", True)

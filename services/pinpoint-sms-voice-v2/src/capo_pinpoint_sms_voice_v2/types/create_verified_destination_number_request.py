@@ -29,7 +29,7 @@ class CreateVerifiedDestinationNumberRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateVerifiedDestinationNumberRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateVerifiedDestinationNumberRequest) -> dict:
     out: dict = {}
     out["DestinationPhoneNumber"] = value["destination_phone_number"]
     if "rcs_agent_id" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: CreateVerifiedDestinationNumberRequest) -> dic
     if "tags" in value:
         import capo_pinpoint_sms_voice_v2.types.tag_list
 
-        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "client_token" in value:

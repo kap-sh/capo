@@ -30,40 +30,42 @@ class CreateTopicV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTopicV2Request) -> dict:
+def _serialize_json(value: CreateTopicV2Request) -> dict:
     out: dict = {}
     out["TopicId"] = value["topic_id"]
     import capo_quicksight.types.topic_v2_details
 
-    out["Topic"] = capo_quicksight.types.topic_v2_details.serialize_json(value["topic"])
+    out["Topic"] = capo_quicksight.types.topic_v2_details._serialize_json(
+        value["topic"]
+    )
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     if "folder_arns" in value:
         import capo_quicksight.types.folder_arn_list
 
-        out["FolderArns"] = capo_quicksight.types.folder_arn_list.serialize_json(
+        out["FolderArns"] = capo_quicksight.types.folder_arn_list._serialize_json(
             value["folder_arns"]
         )
     if "custom_instructions" in value:
         import capo_quicksight.types.custom_instructions
 
         out["CustomInstructions"] = (
-            capo_quicksight.types.custom_instructions.serialize_json(
+            capo_quicksight.types.custom_instructions._serialize_json(
                 value["custom_instructions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateTopicV2Request) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTopicV2Request) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_instructions" in value:
         import capo_quicksight.types.custom_instructions
 
         out["custom_instructions"] = (
-            capo_quicksight.types.custom_instructions.redact_sensitive(
+            capo_quicksight.types.custom_instructions._redact_sensitive(
                 value["custom_instructions"]
             )
         )

@@ -11,9 +11,9 @@ NetworkInterfaceType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NetworkInterfaceType) -> str:
+def _serialize_aws_json_1_0(value: NetworkInterfaceType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> NetworkInterfaceType:
+def _deserialize_aws_json_1_0(data: str) -> NetworkInterfaceType:
     return cast(NetworkInterfaceType, data)

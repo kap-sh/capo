@@ -16,7 +16,7 @@ CitationSourceContent: TypeAlias = CitationSourceContentTextMember | UnknownUnio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CitationSourceContent) -> dict:
+def _serialize_json(value: CitationSourceContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CitationSourceContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -27,7 +27,7 @@ def serialize_json(value: CitationSourceContent) -> dict:
         raise SerializationError("CitationSourceContent: no variant present")
 
 
-def deserialize_json(data: dict) -> CitationSourceContent:
+def _deserialize_json(data: dict) -> CitationSourceContent:
     if data.get("text") is not None:
         return {"text": data["text"]}
     else:

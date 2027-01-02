@@ -13,25 +13,25 @@ CustomAttributes: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: CustomAttributes) -> dict:
+def _serialize_json(input_to_serialize: CustomAttributes) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_customer_profiles.types.attribute_dimension
 
-        out[key] = capo_customer_profiles.types.attribute_dimension.serialize_json(
+        out[key] = capo_customer_profiles.types.attribute_dimension._serialize_json(
             value
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomAttributes:
+def _deserialize_json(data: dict) -> CustomAttributes:
     out: CustomAttributes = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_customer_profiles.types.attribute_dimension
 
-        out[key] = capo_customer_profiles.types.attribute_dimension.deserialize_json(
+        out[key] = capo_customer_profiles.types.attribute_dimension._deserialize_json(
             value
         )
     return out

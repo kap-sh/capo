@@ -22,23 +22,23 @@ class DataQualityRulesetEvaluationRunFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityRulesetEvaluationRunFilter) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityRulesetEvaluationRunFilter) -> dict:
     out: dict = {}
     import capo_glue.types.data_source
 
-    out["DataSource"] = capo_glue.types.data_source.serialize_aws_json_1_1(
+    out["DataSource"] = capo_glue.types.data_source._serialize_aws_json_1_1(
         value["data_source"]
     )
     if "started_before" in value:
         import capo_glue.types.timestamp
 
-        out["StartedBefore"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["StartedBefore"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["started_before"]
         )
     if "started_after" in value:
         import capo_glue.types.timestamp
 
-        out["StartedAfter"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["StartedAfter"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["started_after"]
         )
     if "ruleset_name" in value:

@@ -19,7 +19,7 @@ class CreateHoursOfOperationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateHoursOfOperationResponse:
+def _deserialize_json(data: dict) -> CreateHoursOfOperationResponse:
     out: CreateHoursOfOperationResponse = {}  # type: ignore[typeddict-item]
     if data.get("HoursOfOperationId") is not None:
         out["hours_of_operation_id"] = data["HoursOfOperationId"]

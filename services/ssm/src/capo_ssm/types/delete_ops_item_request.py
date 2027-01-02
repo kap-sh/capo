@@ -14,7 +14,7 @@ class DeleteOpsItemRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteOpsItemRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteOpsItemRequest) -> dict:
     out: dict = {}
     out["OpsItemId"] = value["ops_item_id"]
     return out

@@ -28,7 +28,7 @@ Source: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Source) -> dict:
+def _serialize_json(value: Source) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Source: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: Source) -> dict:
         import capo_connectcampaignsv2.types.event_trigger
 
         return {
-            "eventTrigger": capo_connectcampaignsv2.types.event_trigger.serialize_json(
+            "eventTrigger": capo_connectcampaignsv2.types.event_trigger._serialize_json(
                 value["eventTrigger"]
             )
         }
@@ -47,14 +47,14 @@ def serialize_json(value: Source) -> dict:
         raise SerializationError("Source: no variant present")
 
 
-def deserialize_json(data: dict) -> Source:
+def _deserialize_json(data: dict) -> Source:
     if data.get("customerProfilesSegmentArn") is not None:
         return {"customerProfilesSegmentArn": data["customerProfilesSegmentArn"]}
     elif data.get("eventTrigger") is not None:
         import capo_connectcampaignsv2.types.event_trigger
 
         return {
-            "eventTrigger": capo_connectcampaignsv2.types.event_trigger.deserialize_json(
+            "eventTrigger": capo_connectcampaignsv2.types.event_trigger._deserialize_json(
                 data["eventTrigger"]
             )
         }

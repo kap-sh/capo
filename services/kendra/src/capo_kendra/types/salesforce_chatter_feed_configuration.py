@@ -30,7 +30,7 @@ class SalesforceChatterFeedConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SalesforceChatterFeedConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SalesforceChatterFeedConfiguration) -> dict:
     out: dict = {}
     out["DocumentDataFieldName"] = value["document_data_field_name"]
     if "document_title_field_name" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: SalesforceChatterFeedConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["FieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["field_mappings"]
             )
         )
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: SalesforceChatterFeedConfiguration) -> dict:
         import capo_kendra.types.salesforce_chatter_feed_include_filter_types
 
         out["IncludeFilterTypes"] = (
-            capo_kendra.types.salesforce_chatter_feed_include_filter_types.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_chatter_feed_include_filter_types._serialize_aws_json_1_1(
                 value["include_filter_types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SalesforceChatterFeedConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SalesforceChatterFeedConfiguration:
     out: SalesforceChatterFeedConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DocumentDataFieldName") is not None:
         out["document_data_field_name"] = data["DocumentDataFieldName"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> SalesforceChatterFeedConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["FieldMappings"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> SalesforceChatterFeedConfiguration:
         import capo_kendra.types.salesforce_chatter_feed_include_filter_types
 
         out["include_filter_types"] = (
-            capo_kendra.types.salesforce_chatter_feed_include_filter_types.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_chatter_feed_include_filter_types._deserialize_aws_json_1_1(
                 data["IncludeFilterTypes"]
             )
         )

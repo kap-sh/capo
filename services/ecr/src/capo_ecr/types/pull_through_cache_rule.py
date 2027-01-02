@@ -43,7 +43,7 @@ class PullThroughCacheRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PullThroughCacheRule:
+def _deserialize_aws_json_1_1(data: dict) -> PullThroughCacheRule:
     out: PullThroughCacheRule = {}  # type: ignore[typeddict-item]
     if data.get("ecrRepositoryPrefix") is not None:
         out["ecr_repository_prefix"] = data["ecrRepositoryPrefix"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullThroughCacheRule:
     if data.get("createdAt") is not None:
         import capo_ecr.types.creation_timestamp
 
-        out["created_at"] = capo_ecr.types.creation_timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecr.types.creation_timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("registryId") is not None:
@@ -69,14 +69,14 @@ def deserialize_aws_json_1_1(data: dict) -> PullThroughCacheRule:
         import capo_ecr.types.upstream_registry
 
         out["upstream_registry"] = (
-            capo_ecr.types.upstream_registry.deserialize_aws_json_1_1(
+            capo_ecr.types.upstream_registry._deserialize_aws_json_1_1(
                 data["upstreamRegistry"]
             )
         )
     if data.get("updatedAt") is not None:
         import capo_ecr.types.updated_timestamp
 
-        out["updated_at"] = capo_ecr.types.updated_timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecr.types.updated_timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     return out

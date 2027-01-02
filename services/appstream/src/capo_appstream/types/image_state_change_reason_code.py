@@ -12,10 +12,10 @@ ImageStateChangeReasonCode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ImageStateChangeReasonCode:
+def _deserialize_aws_json_1_1(data: str) -> ImageStateChangeReasonCode:
     return cast(ImageStateChangeReasonCode, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ImageStateChangeReasonCode:
+def _deserialize_cbor(data: str) -> ImageStateChangeReasonCode:
     return cast(ImageStateChangeReasonCode, data)

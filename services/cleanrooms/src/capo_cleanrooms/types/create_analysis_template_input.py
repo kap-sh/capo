@@ -50,44 +50,44 @@ class CreateAnalysisTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnalysisTemplateInput) -> dict:
+def _serialize_json(value: CreateAnalysisTemplateInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     out["name"] = value["name"]
     import capo_cleanrooms.types.analysis_format
 
-    out["format"] = capo_cleanrooms.types.analysis_format.serialize_json(
+    out["format"] = capo_cleanrooms.types.analysis_format._serialize_json(
         value["format"]
     )
     import capo_cleanrooms.types.analysis_source
 
-    out["source"] = capo_cleanrooms.types.analysis_source.serialize_json(
+    out["source"] = capo_cleanrooms.types.analysis_source._serialize_json(
         value["source"]
     )
     if "tags" in value:
         import capo_cleanrooms.types.tag_map
 
-        out["tags"] = capo_cleanrooms.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanrooms.types.tag_map._serialize_json(value["tags"])
     if "analysis_parameters" in value:
         import capo_cleanrooms.types.analysis_parameter_list
 
         out["analysisParameters"] = (
-            capo_cleanrooms.types.analysis_parameter_list.serialize_json(
+            capo_cleanrooms.types.analysis_parameter_list._serialize_json(
                 value["analysis_parameters"]
             )
         )
     if "schema" in value:
         import capo_cleanrooms.types.analysis_schema
 
-        out["schema"] = capo_cleanrooms.types.analysis_schema.serialize_json(
+        out["schema"] = capo_cleanrooms.types.analysis_schema._serialize_json(
             value["schema"]
         )
     if "error_message_configuration" in value:
         import capo_cleanrooms.types.error_message_configuration
 
         out["errorMessageConfiguration"] = (
-            capo_cleanrooms.types.error_message_configuration.serialize_json(
+            capo_cleanrooms.types.error_message_configuration._serialize_json(
                 value["error_message_configuration"]
             )
         )
@@ -95,26 +95,26 @@ def serialize_json(value: CreateAnalysisTemplateInput) -> dict:
         import capo_cleanrooms.types.synthetic_data_parameters
 
         out["syntheticDataParameters"] = (
-            capo_cleanrooms.types.synthetic_data_parameters.serialize_json(
+            capo_cleanrooms.types.synthetic_data_parameters._serialize_json(
                 value["synthetic_data_parameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAnalysisTemplateInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAnalysisTemplateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         import capo_cleanrooms.types.analysis_source
 
-        out["source"] = capo_cleanrooms.types.analysis_source.redact_sensitive(
+        out["source"] = capo_cleanrooms.types.analysis_source._redact_sensitive(
             value["source"]
         )
     if "analysis_parameters" in value:
         import capo_cleanrooms.types.analysis_parameter_list
 
         out["analysis_parameters"] = (
-            capo_cleanrooms.types.analysis_parameter_list.redact_sensitive(
+            capo_cleanrooms.types.analysis_parameter_list._redact_sensitive(
                 value["analysis_parameters"]
             )
         )

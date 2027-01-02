@@ -11,12 +11,14 @@ PersistentAppUITypeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PersistentAppUITypeList:
+def _deserialize_aws_json_1_1(data: list) -> PersistentAppUITypeList:
     import capo_emr.types.persistent_app_ui_type
 
     out: PersistentAppUITypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr.types.persistent_app_ui_type.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_emr.types.persistent_app_ui_type._deserialize_aws_json_1_1(item)
+        )
     return out

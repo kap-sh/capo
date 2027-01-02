@@ -19,21 +19,21 @@ class InitialCapacityConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitialCapacityConfig) -> dict:
+def _serialize_json(value: InitialCapacityConfig) -> dict:
     out: dict = {}
     out["workerCount"] = value.get("worker_count", 0)
     if "worker_configuration" in value:
         import capo_emr_serverless.types.worker_resource_config
 
         out["workerConfiguration"] = (
-            capo_emr_serverless.types.worker_resource_config.serialize_json(
+            capo_emr_serverless.types.worker_resource_config._serialize_json(
                 value["worker_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InitialCapacityConfig:
+def _deserialize_json(data: dict) -> InitialCapacityConfig:
     out: InitialCapacityConfig = {}  # type: ignore[typeddict-item]
     if data.get("workerCount") is not None:
         out["worker_count"] = data["workerCount"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> InitialCapacityConfig:
         import capo_emr_serverless.types.worker_resource_config
 
         out["worker_configuration"] = (
-            capo_emr_serverless.types.worker_resource_config.deserialize_json(
+            capo_emr_serverless.types.worker_resource_config._deserialize_json(
                 data["workerConfiguration"]
             )
         )

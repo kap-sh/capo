@@ -16,14 +16,14 @@ class InputParallelism(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputParallelism) -> dict:
+def _serialize_aws_json_1_1(value: InputParallelism) -> dict:
     out: dict = {}
     if "count" in value:
         out["Count"] = value["count"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InputParallelism:
+def _deserialize_aws_json_1_1(data: dict) -> InputParallelism:
     out: InputParallelism = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:
         out["count"] = data["Count"]

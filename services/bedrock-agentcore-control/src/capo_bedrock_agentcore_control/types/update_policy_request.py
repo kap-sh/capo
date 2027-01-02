@@ -36,13 +36,13 @@ class UpdatePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePolicyRequest) -> dict:
+def _serialize_json(value: UpdatePolicyRequest) -> dict:
     out: dict = {}
     if "description" in value:
         import capo_bedrock_agentcore_control.types.updated_description
 
         out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_description._serialize_json(
                 value["description"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UpdatePolicyRequest) -> dict:
         import capo_bedrock_agentcore_control.types.policy_definition
 
         out["definition"] = (
-            capo_bedrock_agentcore_control.types.policy_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.policy_definition._serialize_json(
                 value["definition"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: UpdatePolicyRequest) -> dict:
         import capo_bedrock_agentcore_control.types.policy_validation_mode
 
         out["validationMode"] = (
-            capo_bedrock_agentcore_control.types.policy_validation_mode.serialize_json(
+            capo_bedrock_agentcore_control.types.policy_validation_mode._serialize_json(
                 value["validation_mode"]
             )
         )
@@ -66,20 +66,20 @@ def serialize_json(value: UpdatePolicyRequest) -> dict:
         import capo_bedrock_agentcore_control.types.enforcement_mode
 
         out["enforcementMode"] = (
-            capo_bedrock_agentcore_control.types.enforcement_mode.serialize_json(
+            capo_bedrock_agentcore_control.types.enforcement_mode._serialize_json(
                 value["enforcement_mode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatePolicyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         import capo_bedrock_agentcore_control.types.updated_description
 
         out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.redact_sensitive(
+            capo_bedrock_agentcore_control.types.updated_description._redact_sensitive(
                 value["description"]
             )
         )

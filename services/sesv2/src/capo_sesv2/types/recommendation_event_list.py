@@ -11,20 +11,20 @@ RecommendationEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationEventList:
+def _deserialize_json(data: list) -> RecommendationEventList:
     import capo_sesv2.types.recommendation_event
 
     out: RecommendationEventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.recommendation_event.deserialize_json(item))
+        out.append(capo_sesv2.types.recommendation_event._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RecommendationEventList) -> list[Any]:
+def _redact_sensitive(value: RecommendationEventList) -> list[Any]:
     import capo_sesv2.types.recommendation_event
 
     return [
-        capo_sesv2.types.recommendation_event.redact_sensitive(item) for item in value
+        capo_sesv2.types.recommendation_event._redact_sensitive(item) for item in value
     ]

@@ -58,7 +58,7 @@ class AutoMLCandidate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AutoMLCandidate:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLCandidate:
     out: AutoMLCandidate = {}  # type: ignore[typeddict-item]
     if data.get("CandidateName") is not None:
         out["candidate_name"] = data["CandidateName"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLCandidate:
         import capo_sagemaker.types.final_auto_ml_job_objective_metric
 
         out["final_auto_ml_job_objective_metric"] = (
-            capo_sagemaker.types.final_auto_ml_job_objective_metric.deserialize_aws_json_1_1(
+            capo_sagemaker.types.final_auto_ml_job_objective_metric._deserialize_aws_json_1_1(
                 data["FinalAutoMLJobObjectiveMetric"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLCandidate:
         import capo_sagemaker.types.objective_status
 
         out["objective_status"] = (
-            capo_sagemaker.types.objective_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.objective_status._deserialize_aws_json_1_1(
                 data["ObjectiveStatus"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLCandidate:
         import capo_sagemaker.types.candidate_steps
 
         out["candidate_steps"] = (
-            capo_sagemaker.types.candidate_steps.deserialize_aws_json_1_1(
+            capo_sagemaker.types.candidate_steps._deserialize_aws_json_1_1(
                 data["CandidateSteps"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLCandidate:
         import capo_sagemaker.types.candidate_status
 
         out["candidate_status"] = (
-            capo_sagemaker.types.candidate_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.candidate_status._deserialize_aws_json_1_1(
                 data["CandidateStatus"]
             )
         )
@@ -98,27 +98,27 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLCandidate:
         import capo_sagemaker.types.auto_ml_container_definitions
 
         out["inference_containers"] = (
-            capo_sagemaker.types.auto_ml_container_definitions.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_container_definitions._deserialize_aws_json_1_1(
                 data["InferenceContainers"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLCandidate:
         import capo_sagemaker.types.candidate_properties
 
         out["candidate_properties"] = (
-            capo_sagemaker.types.candidate_properties.deserialize_aws_json_1_1(
+            capo_sagemaker.types.candidate_properties._deserialize_aws_json_1_1(
                 data["CandidateProperties"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLCandidate:
         import capo_sagemaker.types.auto_ml_inference_container_definitions
 
         out["inference_container_definitions"] = (
-            capo_sagemaker.types.auto_ml_inference_container_definitions.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_inference_container_definitions._deserialize_aws_json_1_1(
                 data["InferenceContainerDefinitions"]
             )
         )

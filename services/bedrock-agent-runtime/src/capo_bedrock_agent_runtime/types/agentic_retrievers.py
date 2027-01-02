@@ -11,21 +11,21 @@ AgenticRetrievers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrievers) -> list:
+def _serialize_json(value: AgenticRetrievers) -> list:
     import capo_bedrock_agent_runtime.types.agentic_retriever
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent_runtime.types.agentic_retriever.serialize_json(item)
+            capo_bedrock_agent_runtime.types.agentic_retriever._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: AgenticRetrievers) -> list[Any]:
+def _redact_sensitive(value: AgenticRetrievers) -> list[Any]:
     import capo_bedrock_agent_runtime.types.agentic_retriever
 
     return [
-        capo_bedrock_agent_runtime.types.agentic_retriever.redact_sensitive(item)
+        capo_bedrock_agent_runtime.types.agentic_retriever._redact_sensitive(item)
         for item in value
     ]

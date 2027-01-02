@@ -36,7 +36,7 @@ class CreateDBProxyEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateDBProxyEndpointRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -49,30 +49,30 @@ def serialize_query(
     if "vpc_subnet_ids" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["vpc_subnet_ids"], pairs, f"{key_prefix}VpcSubnetIds"
         )
     if "vpc_security_group_ids" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
     if "target_role" in value:
         import capo_rds.types.db_proxy_endpoint_target_role
 
-        capo_rds.types.db_proxy_endpoint_target_role.serialize_query(
+        capo_rds.types.db_proxy_endpoint_target_role._serialize_query(
             value["target_role"], pairs, f"{key_prefix}TargetRole"
         )
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "endpoint_network_type" in value:
         import capo_rds.types.endpoint_network_type
 
-        capo_rds.types.endpoint_network_type.serialize_query(
+        capo_rds.types.endpoint_network_type._serialize_query(
             value["endpoint_network_type"], pairs, f"{key_prefix}EndpointNetworkType"
         )

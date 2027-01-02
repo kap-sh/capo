@@ -28,7 +28,7 @@ class SrtOutputDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtOutputDestinationSettings) -> dict:
+def _serialize_json(value: SrtOutputDestinationSettings) -> dict:
     out: dict = {}
     if "encryption_passphrase_secret_arn" in value:
         out["encryptionPassphraseSecretArn"] = value["encryption_passphrase_secret_arn"]
@@ -39,7 +39,7 @@ def serialize_json(value: SrtOutputDestinationSettings) -> dict:
     if "connection_mode" in value:
         import capo_medialive.types.connection_mode
 
-        out["connectionMode"] = capo_medialive.types.connection_mode.serialize_json(
+        out["connectionMode"] = capo_medialive.types.connection_mode._serialize_json(
             value["connection_mode"]
         )
     if "listener_port" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: SrtOutputDestinationSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SrtOutputDestinationSettings:
+def _deserialize_json(data: dict) -> SrtOutputDestinationSettings:
     out: SrtOutputDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("encryptionPassphraseSecretArn") is not None:
         out["encryption_passphrase_secret_arn"] = data["encryptionPassphraseSecretArn"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> SrtOutputDestinationSettings:
     if data.get("connectionMode") is not None:
         import capo_medialive.types.connection_mode
 
-        out["connection_mode"] = capo_medialive.types.connection_mode.deserialize_json(
+        out["connection_mode"] = capo_medialive.types.connection_mode._deserialize_json(
             data["connectionMode"]
         )
     if data.get("listenerPort") is not None:

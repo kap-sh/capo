@@ -11,7 +11,7 @@ PerformanceMonitorSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PerformanceMonitorSummaryList:
+def _deserialize_json(data: list) -> PerformanceMonitorSummaryList:
     import capo_networkflowmonitor.types.performance_monitor_summary
 
     out: PerformanceMonitorSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PerformanceMonitorSummaryList:
         if item is None:
             continue
         out.append(
-            capo_networkflowmonitor.types.performance_monitor_summary.deserialize_json(
+            capo_networkflowmonitor.types.performance_monitor_summary._deserialize_json(
                 item
             )
         )

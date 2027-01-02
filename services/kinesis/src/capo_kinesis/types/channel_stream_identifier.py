@@ -17,7 +17,7 @@ class ChannelStreamIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ChannelStreamIdentifier:
+def _deserialize_aws_json_1_1(data: dict) -> ChannelStreamIdentifier:
     out: ChannelStreamIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("StreamARN") is not None:
         out["stream_arn"] = data["StreamARN"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelStreamIdentifier:
         import capo_kinesis.types.timestamp
 
         out["stream_creation_timestamp"] = (
-            capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
                 data["StreamCreationTimestamp"]
             )
         )

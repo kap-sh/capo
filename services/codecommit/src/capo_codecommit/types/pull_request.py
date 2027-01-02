@@ -54,7 +54,7 @@ class PullRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PullRequest:
+def _deserialize_aws_json_1_1(data: dict) -> PullRequest:
     out: PullRequest = {}  # type: ignore[typeddict-item]
     if data.get("pullRequestId") is not None:
         out["pull_request_id"] = data["pullRequestId"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequest:
         import capo_codecommit.types.last_modified_date
 
         out["last_activity_date"] = (
-            capo_codecommit.types.last_modified_date.deserialize_aws_json_1_1(
+            capo_codecommit.types.last_modified_date._deserialize_aws_json_1_1(
                 data["lastActivityDate"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequest:
         import capo_codecommit.types.creation_date
 
         out["creation_date"] = (
-            capo_codecommit.types.creation_date.deserialize_aws_json_1_1(
+            capo_codecommit.types.creation_date._deserialize_aws_json_1_1(
                 data["creationDate"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequest:
         import capo_codecommit.types.pull_request_status_enum
 
         out["pull_request_status"] = (
-            capo_codecommit.types.pull_request_status_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_status_enum._deserialize_aws_json_1_1(
                 data["pullRequestStatus"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequest:
         import capo_codecommit.types.pull_request_target_list
 
         out["pull_request_targets"] = (
-            capo_codecommit.types.pull_request_target_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.pull_request_target_list._deserialize_aws_json_1_1(
                 data["pullRequestTargets"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequest:
         import capo_codecommit.types.approval_rules_list
 
         out["approval_rules"] = (
-            capo_codecommit.types.approval_rules_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.approval_rules_list._deserialize_aws_json_1_1(
                 data["approvalRules"]
             )
         )

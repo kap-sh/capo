@@ -17,13 +17,13 @@ class StopAssessmentRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopAssessmentRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopAssessmentRunRequest) -> dict:
     out: dict = {}
     out["assessmentRunArn"] = value["assessment_run_arn"]
     if "stop_action" in value:
         import capo_inspector.types.stop_action
 
-        out["stopAction"] = capo_inspector.types.stop_action.serialize_aws_json_1_1(
+        out["stopAction"] = capo_inspector.types.stop_action._serialize_aws_json_1_1(
             value["stop_action"]
         )
     return out

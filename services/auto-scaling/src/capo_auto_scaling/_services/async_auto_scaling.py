@@ -341,7 +341,7 @@ class AsyncAutoScalingClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAutoScalingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -420,7 +420,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachInstances")
         )
         input_: capo_auto_scaling.types.attach_instances_query.AttachInstancesQuery = {}
@@ -482,7 +482,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachLoadBalancers")
         )
         input_: capo_auto_scaling.types.attach_load_balancers_type.AttachLoadBalancersType = {}
@@ -544,7 +544,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachLoadBalancerTargetGroups")
         )
         input_: capo_auto_scaling.types.attach_load_balancer_target_groups_type.AttachLoadBalancerTargetGroupsType = {}
@@ -610,7 +610,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachTrafficSources")
         )
         input_: capo_auto_scaling.types.attach_traffic_sources_type.AttachTrafficSourcesType = {}
@@ -666,7 +666,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteScheduledAction")
         )
         input_: capo_auto_scaling.types.batch_delete_scheduled_action_type.BatchDeleteScheduledActionType = {}
@@ -722,7 +722,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutScheduledUpdateGroupAction")
         )
         input_: capo_auto_scaling.types.batch_put_scheduled_update_group_action_type.BatchPutScheduledUpdateGroupActionType = {}
@@ -784,7 +784,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelInstanceRefresh")
         )
         input_: capo_auto_scaling.types.cancel_instance_refresh_type.CancelInstanceRefreshType = {}
@@ -858,7 +858,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompleteLifecycleAction")
         )
         input_: capo_auto_scaling.types.complete_lifecycle_action_type.CompleteLifecycleActionType = {}
@@ -1069,7 +1069,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAutoScalingGroup")
         )
         input_: capo_auto_scaling.types.create_auto_scaling_group_type.CreateAutoScalingGroupType = {}
@@ -1271,7 +1271,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLaunchConfiguration")
         )
         input_: capo_auto_scaling.types.create_launch_configuration_type.CreateLaunchConfigurationType = {}
@@ -1362,7 +1362,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOrUpdateTags")
         )
         input_: capo_auto_scaling.types.create_or_update_tags_type.CreateOrUpdateTagsType = {}
@@ -1424,7 +1424,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAutoScalingGroup")
         )
         input_: capo_auto_scaling.types.delete_auto_scaling_group_type.DeleteAutoScalingGroupType = {}
@@ -1479,7 +1479,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLaunchConfiguration")
         )
         input_: capo_auto_scaling.types.launch_configuration_name_type.LaunchConfigurationNameType = {}
@@ -1539,7 +1539,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLifecycleHook")
         )
         input_: capo_auto_scaling.types.delete_lifecycle_hook_type.DeleteLifecycleHookType = {}
@@ -1597,7 +1597,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotificationConfiguration")
         )
         input_: capo_auto_scaling.types.delete_notification_configuration_type.DeleteNotificationConfigurationType = {}
@@ -1656,7 +1656,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicy")
         )
         input_: capo_auto_scaling.types.delete_policy_type.DeletePolicyType = {}
@@ -1714,7 +1714,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScheduledAction")
         )
         input_: capo_auto_scaling.types.delete_scheduled_action_type.DeleteScheduledActionType = {}
@@ -1767,7 +1767,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTags")
         )
         input_: capo_auto_scaling.types.delete_tags_type.DeleteTagsType = {}
@@ -1822,7 +1822,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWarmPool")
         )
         input_: capo_auto_scaling.types.delete_warm_pool_type.DeleteWarmPoolType = {}
@@ -1870,7 +1870,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountLimits")
         )
 
@@ -1919,7 +1919,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountSettings")
         )
         input_: capo_auto_scaling.types.describe_account_settings_type.DescribeAccountSettingsType = {}
@@ -1969,7 +1969,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAdjustmentTypes")
         )
 
@@ -2035,7 +2035,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAutoScalingGroups")
         )
         input_: capo_auto_scaling.types.auto_scaling_group_names_type.AutoScalingGroupNamesType = {}
@@ -2375,7 +2375,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAutoScalingInstances")
         )
         input_: capo_auto_scaling.types.describe_auto_scaling_instances_type.DescribeAutoScalingInstancesType = {}
@@ -2457,7 +2457,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAutoScalingNotificationTypes")
         )
 
@@ -2511,7 +2511,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceRefreshes")
         )
         input_: capo_auto_scaling.types.describe_instance_refreshes_type.DescribeInstanceRefreshesType = {}
@@ -2604,7 +2604,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLaunchConfigurations")
         )
         input_: capo_auto_scaling.types.launch_configuration_names_type.LaunchConfigurationNamesType = {}
@@ -2692,7 +2692,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLifecycleHooks")
         )
         input_: capo_auto_scaling.types.describe_lifecycle_hooks_type.DescribeLifecycleHooksType = {}
@@ -2740,7 +2740,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLifecycleHookTypes")
         )
 
@@ -2796,7 +2796,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoadBalancers")
         )
         input_: capo_auto_scaling.types.describe_load_balancers_request.DescribeLoadBalancersRequest = {}
@@ -2883,7 +2883,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoadBalancerTargetGroups")
         )
         input_: capo_auto_scaling.types.describe_load_balancer_target_groups_request.DescribeLoadBalancerTargetGroupsRequest = {}
@@ -2957,7 +2957,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetricCollectionTypes")
         )
 
@@ -3017,7 +3017,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNotificationConfigurations")
         )
         input_: capo_auto_scaling.types.describe_notification_configurations_type.DescribeNotificationConfigurationsType = {}
@@ -3125,7 +3125,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePolicies")
         )
         input_: capo_auto_scaling.types.describe_policies_type.DescribePoliciesType = {}
@@ -3246,7 +3246,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScalingActivities")
         )
         input_: capo_auto_scaling.types.describe_scaling_activities_type.DescribeScalingActivitiesType = {}
@@ -3344,7 +3344,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScalingProcessTypes")
         )
 
@@ -3416,7 +3416,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScheduledActions")
         )
         input_: capo_auto_scaling.types.describe_scheduled_actions_type.DescribeScheduledActionsType = {}
@@ -3529,7 +3529,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTags")
         )
         input_: capo_auto_scaling.types.describe_tags_type.DescribeTagsType = {}
@@ -3609,7 +3609,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTerminationPolicyTypes")
         )
 
@@ -3669,7 +3669,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrafficSources")
         )
         input_: capo_auto_scaling.types.describe_traffic_sources_request.DescribeTrafficSourcesRequest = {}
@@ -3757,7 +3757,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWarmPool")
         )
         input_: capo_auto_scaling.types.describe_warm_pool_type.DescribeWarmPoolType = {}
@@ -3849,7 +3849,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachInstances")
         )
         input_: capo_auto_scaling.types.detach_instances_query.DetachInstancesQuery = {}
@@ -3913,7 +3913,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachLoadBalancers")
         )
         input_: capo_auto_scaling.types.detach_load_balancers_type.DetachLoadBalancersType = {}
@@ -3973,7 +3973,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachLoadBalancerTargetGroups")
         )
         input_: capo_auto_scaling.types.detach_load_balancer_target_groups_type.DetachLoadBalancerTargetGroupsType = {}
@@ -4033,7 +4033,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachTrafficSources")
         )
         input_: capo_auto_scaling.types.detach_traffic_sources_type.DetachTrafficSourcesType = {}
@@ -4089,7 +4089,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableMetricsCollection")
         )
         input_: capo_auto_scaling.types.disable_metrics_collection_query.DisableMetricsCollectionQuery = {}
@@ -4149,7 +4149,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableMetricsCollection")
         )
         input_: capo_auto_scaling.types.enable_metrics_collection_query.EnableMetricsCollectionQuery = {}
@@ -4215,7 +4215,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnterStandby")
         )
         input_: capo_auto_scaling.types.enter_standby_query.EnterStandbyQuery = {}
@@ -4290,7 +4290,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecutePolicy")
         )
         input_: capo_auto_scaling.types.execute_policy_type.ExecutePolicyType = {}
@@ -4356,7 +4356,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExitStandby")
         )
         input_: capo_auto_scaling.types.exit_standby_query.ExitStandbyQuery = {}
@@ -4418,7 +4418,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPredictiveScalingForecast")
         )
         input_: capo_auto_scaling.types.get_predictive_scaling_forecast_type.GetPredictiveScalingForecastType = {}
@@ -4498,7 +4498,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("LaunchInstances")
         )
         input_: capo_auto_scaling.types.launch_instances_request.LaunchInstancesRequest = {}
@@ -4562,7 +4562,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountSetting")
         )
         input_: capo_auto_scaling.types.put_account_setting_type.PutAccountSettingType = {}
@@ -4647,7 +4647,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLifecycleHook")
         )
         input_: capo_auto_scaling.types.put_lifecycle_hook_type.PutLifecycleHookType = {}
@@ -4723,7 +4723,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutNotificationConfiguration")
         )
         input_: capo_auto_scaling.types.put_notification_configuration_type.PutNotificationConfigurationType = {}
@@ -4833,7 +4833,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutScalingPolicy")
         )
         input_: capo_auto_scaling.types.put_scaling_policy_type.PutScalingPolicyType = {}
@@ -4949,7 +4949,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutScheduledUpdateGroupAction")
         )
         input_: capo_auto_scaling.types.put_scheduled_update_group_action_type.PutScheduledUpdateGroupActionType = {}
@@ -5039,7 +5039,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutWarmPool")
         )
         input_: capo_auto_scaling.types.put_warm_pool_type.PutWarmPoolType = {}
@@ -5113,7 +5113,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RecordLifecycleActionHeartbeat")
         )
         input_: capo_auto_scaling.types.record_lifecycle_action_heartbeat_type.RecordLifecycleActionHeartbeatType = {}
@@ -5176,7 +5176,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeProcesses")
         )
         input_: capo_auto_scaling.types.scaling_process_query.ScalingProcessQuery = {}
@@ -5229,7 +5229,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RollbackInstanceRefresh")
         )
         input_: capo_auto_scaling.types.rollback_instance_refresh_type.RollbackInstanceRefreshType = {}
@@ -5290,7 +5290,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetDesiredCapacity")
         )
         input_: capo_auto_scaling.types.set_desired_capacity_type.SetDesiredCapacityType = {}
@@ -5354,7 +5354,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetInstanceHealth")
         )
         input_: capo_auto_scaling.types.set_instance_health_query.SetInstanceHealthQuery = {}
@@ -5425,7 +5425,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetInstanceProtection")
         )
         input_: capo_auto_scaling.types.set_instance_protection_query.SetInstanceProtectionQuery = {}
@@ -5497,7 +5497,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartInstanceRefresh")
         )
         input_: capo_auto_scaling.types.start_instance_refresh_type.StartInstanceRefreshType = {}
@@ -5560,7 +5560,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SuspendProcesses")
         )
         input_: capo_auto_scaling.types.scaling_process_query.ScalingProcessQuery = {}
@@ -5633,7 +5633,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateInstanceInAutoScalingGroup")
         )
         input_: capo_auto_scaling.types.terminate_instance_in_auto_scaling_group_type.TerminateInstanceInAutoScalingGroupType = {}
@@ -5803,7 +5803,7 @@ class AsyncAutoScalingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAutoScalingGroup")
         )
         input_: capo_auto_scaling.types.update_auto_scaling_group_type.UpdateAutoScalingGroupType = {}

@@ -81,7 +81,7 @@ class AliasResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAlias")
         )
         input_: capo_payment_cryptography.types.create_alias_input.CreateAliasInput = {
@@ -133,7 +133,7 @@ class AliasResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAlias")
         )
         input_: capo_payment_cryptography.types.get_alias_input.GetAliasInput = {
@@ -186,7 +186,7 @@ class AliasResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAlias")
         )
         input_: capo_payment_cryptography.types.update_alias_input.UpdateAliasInput = {
@@ -239,7 +239,7 @@ class AliasResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAlias")
         )
         input_: capo_payment_cryptography.types.delete_alias_input.DeleteAliasInput = {
@@ -297,7 +297,7 @@ class AliasResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAliases")
         )
         input_: capo_payment_cryptography.types.list_aliases_input.ListAliasesInput = {}
@@ -361,7 +361,7 @@ class AsyncAliasResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAlias")
         )
         input_: capo_payment_cryptography.types.create_alias_input.CreateAliasInput = {
@@ -414,7 +414,7 @@ class AsyncAliasResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAlias")
         )
         input_: capo_payment_cryptography.types.get_alias_input.GetAliasInput = {
@@ -468,7 +468,7 @@ class AsyncAliasResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAlias")
         )
         input_: capo_payment_cryptography.types.update_alias_input.UpdateAliasInput = {
@@ -522,7 +522,7 @@ class AsyncAliasResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAlias")
         )
         input_: capo_payment_cryptography.types.delete_alias_input.DeleteAliasInput = {
@@ -581,7 +581,7 @@ class AsyncAliasResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAliases")
         )
         input_: capo_payment_cryptography.types.list_aliases_input.ListAliasesInput = {}

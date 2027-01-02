@@ -8,6 +8,6 @@ class GetClassificationExportConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetClassificationExportConfigurationRequest) -> dict:
+def _serialize_json(value: GetClassificationExportConfigurationRequest) -> dict:
     out: dict = {}
     return out

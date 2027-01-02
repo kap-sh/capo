@@ -19,13 +19,13 @@ class AssetLinkFieldType(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssetLinkFieldType:
+def _deserialize_cbor(data: dict) -> AssetLinkFieldType:
     out: AssetLinkFieldType = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         import capo_partnercentral_marketing.types.campaign_asset_category
 
         out["category"] = (
-            capo_partnercentral_marketing.types.campaign_asset_category.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_category._deserialize_cbor(
                 data["Category"]
             )
         )

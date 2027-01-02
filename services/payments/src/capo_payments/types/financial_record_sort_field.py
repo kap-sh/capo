@@ -6,5 +6,5 @@ FinancialRecordSortField: TypeAlias = Literal["ISSUED_AT",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FinancialRecordSortField) -> str:
+def _serialize_aws_json_1_0(value: FinancialRecordSortField) -> str:
     return value

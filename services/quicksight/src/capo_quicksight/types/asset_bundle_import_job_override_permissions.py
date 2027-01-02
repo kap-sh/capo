@@ -46,13 +46,13 @@ class AssetBundleImportJobOverridePermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobOverridePermissions) -> dict:
+def _serialize_json(value: AssetBundleImportJobOverridePermissions) -> dict:
     out: dict = {}
     if "data_sources" in value:
         import capo_quicksight.types.asset_bundle_import_job_data_source_override_permissions_list
 
         out["DataSources"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_override_permissions_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_override_permissions_list._serialize_json(
                 value["data_sources"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: AssetBundleImportJobOverridePermissions) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_data_set_override_permissions_list
 
         out["DataSets"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_set_override_permissions_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_set_override_permissions_list._serialize_json(
                 value["data_sets"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: AssetBundleImportJobOverridePermissions) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_theme_override_permissions_list
 
         out["Themes"] = (
-            capo_quicksight.types.asset_bundle_import_job_theme_override_permissions_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_theme_override_permissions_list._serialize_json(
                 value["themes"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: AssetBundleImportJobOverridePermissions) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_analysis_override_permissions_list
 
         out["Analyses"] = (
-            capo_quicksight.types.asset_bundle_import_job_analysis_override_permissions_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_analysis_override_permissions_list._serialize_json(
                 value["analyses"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: AssetBundleImportJobOverridePermissions) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_dashboard_override_permissions_list
 
         out["Dashboards"] = (
-            capo_quicksight.types.asset_bundle_import_job_dashboard_override_permissions_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_dashboard_override_permissions_list._serialize_json(
                 value["dashboards"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: AssetBundleImportJobOverridePermissions) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_folder_override_permissions_list
 
         out["Folders"] = (
-            capo_quicksight.types.asset_bundle_import_job_folder_override_permissions_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_folder_override_permissions_list._serialize_json(
                 value["folders"]
             )
         )
@@ -100,20 +100,20 @@ def serialize_json(value: AssetBundleImportJobOverridePermissions) -> dict:
         import capo_quicksight.types.asset_bundle_import_job_topic_v2_override_permissions_list
 
         out["TopicsV2"] = (
-            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_permissions_list.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_permissions_list._serialize_json(
                 value["topics_v2"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobOverridePermissions:
+def _deserialize_json(data: dict) -> AssetBundleImportJobOverridePermissions:
     out: AssetBundleImportJobOverridePermissions = {}  # type: ignore[typeddict-item]
     if data.get("DataSources") is not None:
         import capo_quicksight.types.asset_bundle_import_job_data_source_override_permissions_list
 
         out["data_sources"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_source_override_permissions_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_source_override_permissions_list._deserialize_json(
                 data["DataSources"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverridePermissions:
         import capo_quicksight.types.asset_bundle_import_job_data_set_override_permissions_list
 
         out["data_sets"] = (
-            capo_quicksight.types.asset_bundle_import_job_data_set_override_permissions_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_data_set_override_permissions_list._deserialize_json(
                 data["DataSets"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverridePermissions:
         import capo_quicksight.types.asset_bundle_import_job_theme_override_permissions_list
 
         out["themes"] = (
-            capo_quicksight.types.asset_bundle_import_job_theme_override_permissions_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_theme_override_permissions_list._deserialize_json(
                 data["Themes"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverridePermissions:
         import capo_quicksight.types.asset_bundle_import_job_analysis_override_permissions_list
 
         out["analyses"] = (
-            capo_quicksight.types.asset_bundle_import_job_analysis_override_permissions_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_analysis_override_permissions_list._deserialize_json(
                 data["Analyses"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverridePermissions:
         import capo_quicksight.types.asset_bundle_import_job_dashboard_override_permissions_list
 
         out["dashboards"] = (
-            capo_quicksight.types.asset_bundle_import_job_dashboard_override_permissions_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_dashboard_override_permissions_list._deserialize_json(
                 data["Dashboards"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverridePermissions:
         import capo_quicksight.types.asset_bundle_import_job_folder_override_permissions_list
 
         out["folders"] = (
-            capo_quicksight.types.asset_bundle_import_job_folder_override_permissions_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_folder_override_permissions_list._deserialize_json(
                 data["Folders"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobOverridePermissions:
         import capo_quicksight.types.asset_bundle_import_job_topic_v2_override_permissions_list
 
         out["topics_v2"] = (
-            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_permissions_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_topic_v2_override_permissions_list._deserialize_json(
                 data["TopicsV2"]
             )
         )

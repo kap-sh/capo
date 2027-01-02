@@ -10,9 +10,9 @@ InputPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputPolicy) -> str:
+def _serialize_json(value: InputPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputPolicy:
+def _deserialize_json(data: str) -> InputPolicy:
     return cast(InputPolicy, data)

@@ -24,7 +24,7 @@ class DescribeTLSInspectionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeTLSInspectionConfigurationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeTLSInspectionConfigurationResponse:
     out: DescribeTLSInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeTLSInspectionConfigurationRe
         import capo_network_firewall.types.tls_inspection_configuration
 
         out["tls_inspection_configuration"] = (
-            capo_network_firewall.types.tls_inspection_configuration.deserialize_aws_json_1_0(
+            capo_network_firewall.types.tls_inspection_configuration._deserialize_aws_json_1_0(
                 data["TLSInspectionConfiguration"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeTLSInspectionConfigurationRe
         import capo_network_firewall.types.tls_inspection_configuration_response
 
         out["tls_inspection_configuration_response"] = (
-            capo_network_firewall.types.tls_inspection_configuration_response.deserialize_aws_json_1_0(
+            capo_network_firewall.types.tls_inspection_configuration_response._deserialize_aws_json_1_0(
                 data["TLSInspectionConfigurationResponse"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeTLSInspectionConfigurationRe
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeTLSInspectionConfigurationResponse:
+def _deserialize_cbor(data: dict) -> DescribeTLSInspectionConfigurationResponse:
     out: DescribeTLSInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> DescribeTLSInspectionConfigurationResponse:
         import capo_network_firewall.types.tls_inspection_configuration
 
         out["tls_inspection_configuration"] = (
-            capo_network_firewall.types.tls_inspection_configuration.deserialize_cbor(
+            capo_network_firewall.types.tls_inspection_configuration._deserialize_cbor(
                 data["TLSInspectionConfiguration"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_cbor(data: dict) -> DescribeTLSInspectionConfigurationResponse:
         import capo_network_firewall.types.tls_inspection_configuration_response
 
         out["tls_inspection_configuration_response"] = (
-            capo_network_firewall.types.tls_inspection_configuration_response.deserialize_cbor(
+            capo_network_firewall.types.tls_inspection_configuration_response._deserialize_cbor(
                 data["TLSInspectionConfigurationResponse"]
             )
         )

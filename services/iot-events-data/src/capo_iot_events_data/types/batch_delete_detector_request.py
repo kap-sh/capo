@@ -16,12 +16,12 @@ class BatchDeleteDetectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteDetectorRequest) -> dict:
+def _serialize_json(value: BatchDeleteDetectorRequest) -> dict:
     out: dict = {}
     import capo_iot_events_data.types.delete_detector_requests
 
     out["detectors"] = (
-        capo_iot_events_data.types.delete_detector_requests.serialize_json(
+        capo_iot_events_data.types.delete_detector_requests._serialize_json(
             value["detectors"]
         )
     )

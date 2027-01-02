@@ -35,12 +35,12 @@ class Datapoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Datapoint:
+def _deserialize_aws_json_1_0(data: dict) -> Datapoint:
     out: Datapoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
             data["Timestamp"]
         )
     if data.get("SampleCount") is not None:
@@ -56,14 +56,14 @@ def deserialize_aws_json_1_0(data: dict) -> Datapoint:
     if data.get("Unit") is not None:
         import capo_cloudwatch.types.standard_unit
 
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_aws_json_1_0(
+        out["unit"] = capo_cloudwatch.types.standard_unit._deserialize_aws_json_1_0(
             data["Unit"]
         )
     if data.get("ExtendedStatistics") is not None:
         import capo_cloudwatch.types.datapoint_value_map
 
         out["extended_statistics"] = (
-            capo_cloudwatch.types.datapoint_value_map.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.datapoint_value_map._deserialize_aws_json_1_0(
                 data["ExtendedStatistics"]
             )
         )
@@ -71,13 +71,13 @@ def deserialize_aws_json_1_0(data: dict) -> Datapoint:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Datapoint:
+def _deserialize_query(el: Element) -> Datapoint:
     out: Datapoint = {}  # type: ignore[typeddict-item]
     child_timestamp = el.find("Timestamp")
     if child_timestamp is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_query(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_query(
             child_timestamp
         )
     child_sample_count = el.find("SampleCount")
@@ -99,13 +99,13 @@ def deserialize_query(el: Element) -> Datapoint:
     if child_unit is not None:
         import capo_cloudwatch.types.standard_unit
 
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_query(child_unit)
+        out["unit"] = capo_cloudwatch.types.standard_unit._deserialize_query(child_unit)
     child_extended_statistics = el.find("ExtendedStatistics")
     if child_extended_statistics is not None:
         import capo_cloudwatch.types.datapoint_value_map
 
         out["extended_statistics"] = (
-            capo_cloudwatch.types.datapoint_value_map.deserialize_query(
+            capo_cloudwatch.types.datapoint_value_map._deserialize_query(
                 child_extended_statistics
             )
         )
@@ -113,12 +113,12 @@ def deserialize_query(el: Element) -> Datapoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Datapoint:
+def _deserialize_cbor(data: dict) -> Datapoint:
     out: Datapoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_cloudwatch.types.timestamp
 
-        out["timestamp"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
+        out["timestamp"] = capo_cloudwatch.types.timestamp._deserialize_cbor(
             data["Timestamp"]
         )
     if data.get("SampleCount") is not None:
@@ -134,12 +134,14 @@ def deserialize_cbor(data: dict) -> Datapoint:
     if data.get("Unit") is not None:
         import capo_cloudwatch.types.standard_unit
 
-        out["unit"] = capo_cloudwatch.types.standard_unit.deserialize_cbor(data["Unit"])
+        out["unit"] = capo_cloudwatch.types.standard_unit._deserialize_cbor(
+            data["Unit"]
+        )
     if data.get("ExtendedStatistics") is not None:
         import capo_cloudwatch.types.datapoint_value_map
 
         out["extended_statistics"] = (
-            capo_cloudwatch.types.datapoint_value_map.deserialize_cbor(
+            capo_cloudwatch.types.datapoint_value_map._deserialize_cbor(
                 data["ExtendedStatistics"]
             )
         )

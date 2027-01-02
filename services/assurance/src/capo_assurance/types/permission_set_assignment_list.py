@@ -11,7 +11,7 @@ PermissionSetAssignmentList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PermissionSetAssignmentList:
+def _deserialize_cbor(data: list) -> PermissionSetAssignmentList:
     import capo_assurance.types.permission_set_assignment
 
     out: PermissionSetAssignmentList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> PermissionSetAssignmentList:
         if item is None:
             continue
         out.append(
-            capo_assurance.types.permission_set_assignment.deserialize_cbor(item)
+            capo_assurance.types.permission_set_assignment._deserialize_cbor(item)
         )
     return out

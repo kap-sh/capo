@@ -59,7 +59,7 @@ class ReviewTemplateAnswer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReviewTemplateAnswer:
+def _deserialize_json(data: dict) -> ReviewTemplateAnswer:
     out: ReviewTemplateAnswer = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:
         out["question_id"] = data["QuestionId"]
@@ -78,14 +78,14 @@ def deserialize_json(data: dict) -> ReviewTemplateAnswer:
     if data.get("Choices") is not None:
         import capo_wellarchitected.types.choices
 
-        out["choices"] = capo_wellarchitected.types.choices.deserialize_json(
+        out["choices"] = capo_wellarchitected.types.choices._deserialize_json(
             data["Choices"]
         )
     if data.get("SelectedChoices") is not None:
         import capo_wellarchitected.types.selected_choices
 
         out["selected_choices"] = (
-            capo_wellarchitected.types.selected_choices.deserialize_json(
+            capo_wellarchitected.types.selected_choices._deserialize_json(
                 data["SelectedChoices"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> ReviewTemplateAnswer:
         import capo_wellarchitected.types.choice_answers
 
         out["choice_answers"] = (
-            capo_wellarchitected.types.choice_answers.deserialize_json(
+            capo_wellarchitected.types.choice_answers._deserialize_json(
                 data["ChoiceAnswers"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> ReviewTemplateAnswer:
         import capo_wellarchitected.types.review_template_answer_status
 
         out["answer_status"] = (
-            capo_wellarchitected.types.review_template_answer_status.deserialize_json(
+            capo_wellarchitected.types.review_template_answer_status._deserialize_json(
                 data["AnswerStatus"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> ReviewTemplateAnswer:
     if data.get("Reason") is not None:
         import capo_wellarchitected.types.answer_reason
 
-        out["reason"] = capo_wellarchitected.types.answer_reason.deserialize_json(
+        out["reason"] = capo_wellarchitected.types.answer_reason._deserialize_json(
             data["Reason"]
         )
     return out

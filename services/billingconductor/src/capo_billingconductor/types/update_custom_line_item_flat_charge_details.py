@@ -14,7 +14,7 @@ class UpdateCustomLineItemFlatChargeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCustomLineItemFlatChargeDetails) -> dict:
+def _serialize_json(value: UpdateCustomLineItemFlatChargeDetails) -> dict:
     out: dict = {}
     out["ChargeValue"] = (
         "NaN"

@@ -18,7 +18,7 @@ class DeleteRealtimeLogConfigRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DeleteRealtimeLogConfigRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)

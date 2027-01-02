@@ -18,7 +18,7 @@ class DisassociateResourceSharePermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateResourceSharePermissionRequest) -> dict:
+def _serialize_json(value: DisassociateResourceSharePermissionRequest) -> dict:
     out: dict = {}
     out["resourceShareArn"] = value["resource_share_arn"]
     out["permissionArn"] = value["permission_arn"]

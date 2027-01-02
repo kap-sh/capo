@@ -63,7 +63,7 @@ class DescribeInferenceComponentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceComponentOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInferenceComponentOutput:
     out: DescribeInferenceComponentOutput = {}  # type: ignore[typeddict-item]
     if data.get("InferenceComponentName") is not None:
         out["inference_component_name"] = data["InferenceComponentName"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceComponentOutput:
         import capo_sagemaker.types.inference_component_specification_summary
 
         out["specification"] = (
-            capo_sagemaker.types.inference_component_specification_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_specification_summary._deserialize_aws_json_1_1(
                 data["Specification"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceComponentOutput:
         import capo_sagemaker.types.inference_component_specification_summary_list
 
         out["specifications"] = (
-            capo_sagemaker.types.inference_component_specification_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_specification_summary_list._deserialize_aws_json_1_1(
                 data["Specifications"]
             )
         )
@@ -97,21 +97,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceComponentOutput:
         import capo_sagemaker.types.inference_component_runtime_config_summary
 
         out["runtime_config"] = (
-            capo_sagemaker.types.inference_component_runtime_config_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_runtime_config_summary._deserialize_aws_json_1_1(
                 data["RuntimeConfig"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceComponentOutput:
         import capo_sagemaker.types.inference_component_status
 
         out["inference_component_status"] = (
-            capo_sagemaker.types.inference_component_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_status._deserialize_aws_json_1_1(
                 data["InferenceComponentStatus"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInferenceComponentOutput:
         import capo_sagemaker.types.inference_component_deployment_config
 
         out["last_deployment_config"] = (
-            capo_sagemaker.types.inference_component_deployment_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_deployment_config._deserialize_aws_json_1_1(
                 data["LastDeploymentConfig"]
             )
         )

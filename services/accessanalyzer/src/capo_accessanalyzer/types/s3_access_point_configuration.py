@@ -26,7 +26,7 @@ class S3AccessPointConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3AccessPointConfiguration) -> dict:
+def _serialize_json(value: S3AccessPointConfiguration) -> dict:
     out: dict = {}
     if "access_point_policy" in value:
         out["accessPointPolicy"] = value["access_point_policy"]
@@ -34,7 +34,7 @@ def serialize_json(value: S3AccessPointConfiguration) -> dict:
         import capo_accessanalyzer.types.s3_public_access_block_configuration
 
         out["publicAccessBlock"] = (
-            capo_accessanalyzer.types.s3_public_access_block_configuration.serialize_json(
+            capo_accessanalyzer.types.s3_public_access_block_configuration._serialize_json(
                 value["public_access_block"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: S3AccessPointConfiguration) -> dict:
         import capo_accessanalyzer.types.network_origin_configuration
 
         out["networkOrigin"] = (
-            capo_accessanalyzer.types.network_origin_configuration.serialize_json(
+            capo_accessanalyzer.types.network_origin_configuration._serialize_json(
                 value["network_origin"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3AccessPointConfiguration:
+def _deserialize_json(data: dict) -> S3AccessPointConfiguration:
     out: S3AccessPointConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accessPointPolicy") is not None:
         out["access_point_policy"] = data["accessPointPolicy"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> S3AccessPointConfiguration:
         import capo_accessanalyzer.types.s3_public_access_block_configuration
 
         out["public_access_block"] = (
-            capo_accessanalyzer.types.s3_public_access_block_configuration.deserialize_json(
+            capo_accessanalyzer.types.s3_public_access_block_configuration._deserialize_json(
                 data["publicAccessBlock"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> S3AccessPointConfiguration:
         import capo_accessanalyzer.types.network_origin_configuration
 
         out["network_origin"] = (
-            capo_accessanalyzer.types.network_origin_configuration.deserialize_json(
+            capo_accessanalyzer.types.network_origin_configuration._deserialize_json(
                 data["networkOrigin"]
             )
         )

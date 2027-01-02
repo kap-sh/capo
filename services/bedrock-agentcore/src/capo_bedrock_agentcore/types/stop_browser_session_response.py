@@ -19,7 +19,7 @@ class StopBrowserSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopBrowserSessionResponse:
+def _deserialize_json(data: dict) -> StopBrowserSessionResponse:
     out: StopBrowserSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserIdentifier") is not None:
         out["browser_identifier"] = data["browserIdentifier"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> StopBrowserSessionResponse:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

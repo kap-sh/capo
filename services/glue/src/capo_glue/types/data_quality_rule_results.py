@@ -11,18 +11,18 @@ DataQualityRuleResults: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityRuleResults) -> list:
+def _serialize_aws_json_1_1(value: DataQualityRuleResults) -> list:
     import capo_glue.types.data_quality_rule_result
 
     out: list = []
     for item in value:
         out.append(
-            capo_glue.types.data_quality_rule_result.serialize_aws_json_1_1(item)
+            capo_glue.types.data_quality_rule_result._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DataQualityRuleResults:
+def _deserialize_aws_json_1_1(data: list) -> DataQualityRuleResults:
     import capo_glue.types.data_quality_rule_result
 
     out: DataQualityRuleResults = []
@@ -30,15 +30,15 @@ def deserialize_aws_json_1_1(data: list) -> DataQualityRuleResults:
         if item is None:
             continue
         out.append(
-            capo_glue.types.data_quality_rule_result.deserialize_aws_json_1_1(item)
+            capo_glue.types.data_quality_rule_result._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: DataQualityRuleResults) -> list[Any]:
+def _redact_sensitive(value: DataQualityRuleResults) -> list[Any]:
     import capo_glue.types.data_quality_rule_result
 
     return [
-        capo_glue.types.data_quality_rule_result.redact_sensitive(item)
+        capo_glue.types.data_quality_rule_result._redact_sensitive(item)
         for item in value
     ]

@@ -14,7 +14,7 @@ class CreateIpAccessSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIpAccessSettingsResponse:
+def _deserialize_json(data: dict) -> CreateIpAccessSettingsResponse:
     out: CreateIpAccessSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ipAccessSettingsArn") is not None:
         out["ip_access_settings_arn"] = data["ipAccessSettingsArn"]

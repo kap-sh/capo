@@ -19,7 +19,7 @@ class ListRepositoryLinksInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRepositoryLinksInput) -> dict:
+def _serialize_aws_json_1_0(value: ListRepositoryLinksInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

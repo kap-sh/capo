@@ -16,26 +16,26 @@ class Body(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Body) -> dict:
+def _serialize_aws_json_1_1(value: Body) -> dict:
     out: dict = {}
     if "oversize_handling" in value:
         import capo_wafv2.types.oversize_handling
 
         out["OversizeHandling"] = (
-            capo_wafv2.types.oversize_handling.serialize_aws_json_1_1(
+            capo_wafv2.types.oversize_handling._serialize_aws_json_1_1(
                 value["oversize_handling"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Body:
+def _deserialize_aws_json_1_1(data: dict) -> Body:
     out: Body = {}  # type: ignore[typeddict-item]
     if data.get("OversizeHandling") is not None:
         import capo_wafv2.types.oversize_handling
 
         out["oversize_handling"] = (
-            capo_wafv2.types.oversize_handling.deserialize_aws_json_1_1(
+            capo_wafv2.types.oversize_handling._deserialize_aws_json_1_1(
                 data["OversizeHandling"]
             )
         )

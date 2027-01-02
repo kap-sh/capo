@@ -17,12 +17,12 @@ class ListHostsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListHostsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListHostsOutput:
     out: ListHostsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hosts") is not None:
         import capo_codeconnections.types.host_list
 
-        out["hosts"] = capo_codeconnections.types.host_list.deserialize_aws_json_1_0(
+        out["hosts"] = capo_codeconnections.types.host_list._deserialize_aws_json_1_0(
             data["Hosts"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListHostsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListHostsOutput:
+def _deserialize_cbor(data: dict) -> ListHostsOutput:
     out: ListHostsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hosts") is not None:
         import capo_codeconnections.types.host_list
 
-        out["hosts"] = capo_codeconnections.types.host_list.deserialize_cbor(
+        out["hosts"] = capo_codeconnections.types.host_list._deserialize_cbor(
             data["Hosts"]
         )
     if data.get("NextToken") is not None:

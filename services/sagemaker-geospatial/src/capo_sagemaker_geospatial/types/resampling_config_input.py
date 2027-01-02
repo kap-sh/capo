@@ -26,12 +26,12 @@ class ResamplingConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResamplingConfigInput) -> dict:
+def _serialize_json(value: ResamplingConfigInput) -> dict:
     out: dict = {}
     import capo_sagemaker_geospatial.types.output_resolution_resampling_input
 
     out["OutputResolution"] = (
-        capo_sagemaker_geospatial.types.output_resolution_resampling_input.serialize_json(
+        capo_sagemaker_geospatial.types.output_resolution_resampling_input._serialize_json(
             value["output_resolution"]
         )
     )
@@ -41,20 +41,20 @@ def serialize_json(value: ResamplingConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["TargetBands"] = (
-            capo_sagemaker_geospatial.types.string_list_input.serialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._serialize_json(
                 value["target_bands"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResamplingConfigInput:
+def _deserialize_json(data: dict) -> ResamplingConfigInput:
     out: ResamplingConfigInput = {}  # type: ignore[typeddict-item]
     if data.get("OutputResolution") is not None:
         import capo_sagemaker_geospatial.types.output_resolution_resampling_input
 
         out["output_resolution"] = (
-            capo_sagemaker_geospatial.types.output_resolution_resampling_input.deserialize_json(
+            capo_sagemaker_geospatial.types.output_resolution_resampling_input._deserialize_json(
                 data["OutputResolution"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ResamplingConfigInput:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["target_bands"] = (
-            capo_sagemaker_geospatial.types.string_list_input.deserialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._deserialize_json(
                 data["TargetBands"]
             )
         )

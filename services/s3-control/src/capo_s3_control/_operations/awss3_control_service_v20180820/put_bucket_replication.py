@@ -95,7 +95,7 @@ def build_request(
     if "account_id" in input_:
         headers["x-amz-account-id"] = input_["account_id"]
     payload_root = Element("_")
-    capo_s3_control.types.replication_configuration.serialize_xml(
+    capo_s3_control.types.replication_configuration._serialize_xml(
         input_["replication_configuration"], payload_root, "ReplicationConfiguration"
     )
     body: bytes | None = tostring(payload_root[0])

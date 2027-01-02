@@ -14,7 +14,7 @@ class CreateArchiveResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateArchiveResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateArchiveResponse:
     out: CreateArchiveResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveId") is not None:
         out["archive_id"] = data["ArchiveId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateArchiveResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateArchiveResponse:
+def _deserialize_cbor(data: dict) -> CreateArchiveResponse:
     out: CreateArchiveResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveId") is not None:
         out["archive_id"] = data["ArchiveId"]

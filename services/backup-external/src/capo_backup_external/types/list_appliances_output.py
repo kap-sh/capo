@@ -18,13 +18,13 @@ class ListAppliancesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppliancesOutput:
+def _deserialize_json(data: dict) -> ListAppliancesOutput:
     out: ListAppliancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Appliances") is not None:
         import capo_backup_external.types.appliance_list_member_list
 
         out["appliances"] = (
-            capo_backup_external.types.appliance_list_member_list.deserialize_json(
+            capo_backup_external.types.appliance_list_member_list._deserialize_json(
                 data["Appliances"]
             )
         )

@@ -28,7 +28,7 @@ class UpdateMonitorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateMonitorOutput:
+def _deserialize_json(data: dict) -> UpdateMonitorOutput:
     out: UpdateMonitorOutput = {}  # type: ignore[typeddict-item]
     if data.get("monitorArn") is not None:
         out["monitor_arn"] = data["monitorArn"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> UpdateMonitorOutput:
     if data.get("state") is not None:
         import capo_networkmonitor.types.monitor_state
 
-        out["state"] = capo_networkmonitor.types.monitor_state.deserialize_json(
+        out["state"] = capo_networkmonitor.types.monitor_state._deserialize_json(
             data["state"]
         )
     else:
@@ -55,5 +55,5 @@ def deserialize_json(data: dict) -> UpdateMonitorOutput:
     if data.get("tags") is not None:
         import capo_networkmonitor.types.tag_map
 
-        out["tags"] = capo_networkmonitor.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_networkmonitor.types.tag_map._deserialize_json(data["tags"])
     return out

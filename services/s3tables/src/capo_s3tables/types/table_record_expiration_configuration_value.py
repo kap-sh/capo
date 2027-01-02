@@ -21,13 +21,13 @@ class TableRecordExpirationConfigurationValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableRecordExpirationConfigurationValue) -> dict:
+def _serialize_json(value: TableRecordExpirationConfigurationValue) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_s3tables.types.table_record_expiration_status
 
         out["status"] = (
-            capo_s3tables.types.table_record_expiration_status.serialize_json(
+            capo_s3tables.types.table_record_expiration_status._serialize_json(
                 value["status"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: TableRecordExpirationConfigurationValue) -> dict:
         import capo_s3tables.types.table_record_expiration_settings
 
         out["settings"] = (
-            capo_s3tables.types.table_record_expiration_settings.serialize_json(
+            capo_s3tables.types.table_record_expiration_settings._serialize_json(
                 value["settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableRecordExpirationConfigurationValue:
+def _deserialize_json(data: dict) -> TableRecordExpirationConfigurationValue:
     out: TableRecordExpirationConfigurationValue = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_s3tables.types.table_record_expiration_status
 
         out["status"] = (
-            capo_s3tables.types.table_record_expiration_status.deserialize_json(
+            capo_s3tables.types.table_record_expiration_status._deserialize_json(
                 data["status"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> TableRecordExpirationConfigurationValue:
         import capo_s3tables.types.table_record_expiration_settings
 
         out["settings"] = (
-            capo_s3tables.types.table_record_expiration_settings.deserialize_json(
+            capo_s3tables.types.table_record_expiration_settings._deserialize_json(
                 data["settings"]
             )
         )

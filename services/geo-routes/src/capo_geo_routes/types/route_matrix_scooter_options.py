@@ -24,13 +24,13 @@ class RouteMatrixScooterOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixScooterOptions) -> dict:
+def _serialize_json(value: RouteMatrixScooterOptions) -> dict:
     out: dict = {}
     if "license_plate" in value:
         import capo_geo_routes.types.route_matrix_vehicle_license_plate
 
         out["LicensePlate"] = (
-            capo_geo_routes.types.route_matrix_vehicle_license_plate.serialize_json(
+            capo_geo_routes.types.route_matrix_vehicle_license_plate._serialize_json(
                 value["license_plate"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: RouteMatrixScooterOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: RouteMatrixScooterOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixScooterOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "license_plate" in value:
         out["license_plate"] = "*** Sensitive Data Redacted ***"

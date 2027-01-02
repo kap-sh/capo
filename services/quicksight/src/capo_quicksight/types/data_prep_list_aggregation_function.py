@@ -20,7 +20,7 @@ class DataPrepListAggregationFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPrepListAggregationFunction) -> dict:
+def _serialize_json(value: DataPrepListAggregationFunction) -> dict:
     out: dict = {}
     if "input_column_name" in value:
         out["InputColumnName"] = value["input_column_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: DataPrepListAggregationFunction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataPrepListAggregationFunction:
+def _deserialize_json(data: dict) -> DataPrepListAggregationFunction:
     out: DataPrepListAggregationFunction = {}  # type: ignore[typeddict-item]
     if data.get("InputColumnName") is not None:
         out["input_column_name"] = data["InputColumnName"]

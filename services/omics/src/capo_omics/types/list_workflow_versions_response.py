@@ -19,12 +19,12 @@ class ListWorkflowVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkflowVersionsResponse:
+def _deserialize_json(data: dict) -> ListWorkflowVersionsResponse:
     out: ListWorkflowVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_omics.types.workflow_version_list
 
-        out["items"] = capo_omics.types.workflow_version_list.deserialize_json(
+        out["items"] = capo_omics.types.workflow_version_list._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

@@ -9,9 +9,9 @@ KafkaSchemaValidationAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaSchemaValidationAttribute) -> str:
+def _serialize_json(value: KafkaSchemaValidationAttribute) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KafkaSchemaValidationAttribute:
+def _deserialize_json(data: str) -> KafkaSchemaValidationAttribute:
     return cast(KafkaSchemaValidationAttribute, data)

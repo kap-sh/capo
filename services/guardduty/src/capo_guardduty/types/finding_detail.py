@@ -27,7 +27,7 @@ class FindingDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingDetail:
+def _deserialize_json(data: dict) -> FindingDetail:
     out: FindingDetail = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:
         out["finding_id"] = data["findingId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> FindingDetail:
     if data.get("activityWindow") is not None:
         import capo_guardduty.types.activity_window
 
-        out["activity_window"] = capo_guardduty.types.activity_window.deserialize_json(
+        out["activity_window"] = capo_guardduty.types.activity_window._deserialize_json(
             data["activityWindow"]
         )
     return out

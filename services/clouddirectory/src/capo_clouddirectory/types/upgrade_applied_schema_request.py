@@ -19,7 +19,7 @@ class UpgradeAppliedSchemaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpgradeAppliedSchemaRequest) -> dict:
+def _serialize_json(value: UpgradeAppliedSchemaRequest) -> dict:
     out: dict = {}
     out["PublishedSchemaArn"] = value["published_schema_arn"]
     out["DirectoryArn"] = value["directory_arn"]

@@ -20,7 +20,7 @@ class BatchDeleteEvaluationJobError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteEvaluationJobError:
+def _deserialize_json(data: dict) -> BatchDeleteEvaluationJobError:
     out: BatchDeleteEvaluationJobError = {}  # type: ignore[typeddict-item]
     if data.get("jobIdentifier") is not None:
         out["job_identifier"] = data["jobIdentifier"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchDeleteEvaluationJobError:
     return out
 
 
-def redact_sensitive(value: BatchDeleteEvaluationJobError) -> dict[str, Any]:
+def _redact_sensitive(value: BatchDeleteEvaluationJobError) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_identifier" in value:
         out["job_identifier"] = "*** Sensitive Data Redacted ***"

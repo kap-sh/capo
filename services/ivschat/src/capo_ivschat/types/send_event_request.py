@@ -20,14 +20,14 @@ class SendEventRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendEventRequest) -> dict:
+def _serialize_json(value: SendEventRequest) -> dict:
     out: dict = {}
     out["roomIdentifier"] = value["room_identifier"]
     out["eventName"] = value["event_name"]
     if "attributes" in value:
         import capo_ivschat.types.event_attributes
 
-        out["attributes"] = capo_ivschat.types.event_attributes.serialize_json(
+        out["attributes"] = capo_ivschat.types.event_attributes._serialize_json(
             value["attributes"]
         )
     return out

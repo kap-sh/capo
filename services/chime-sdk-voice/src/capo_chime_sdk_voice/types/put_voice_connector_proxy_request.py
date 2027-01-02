@@ -28,13 +28,13 @@ class PutVoiceConnectorProxyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVoiceConnectorProxyRequest) -> dict:
+def _serialize_json(value: PutVoiceConnectorProxyRequest) -> dict:
     out: dict = {}
     out["DefaultSessionExpiryMinutes"] = value["default_session_expiry_minutes"]
     import capo_chime_sdk_voice.types.country_list
 
     out["PhoneNumberPoolCountries"] = (
-        capo_chime_sdk_voice.types.country_list.serialize_json(
+        capo_chime_sdk_voice.types.country_list._serialize_json(
             value["phone_number_pool_countries"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_json(value: PutVoiceConnectorProxyRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutVoiceConnectorProxyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutVoiceConnectorProxyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fall_back_phone_number" in value:
         out["fall_back_phone_number"] = "*** Sensitive Data Redacted ***"

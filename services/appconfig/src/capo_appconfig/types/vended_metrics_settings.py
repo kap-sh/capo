@@ -14,14 +14,14 @@ class VendedMetricsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VendedMetricsSettings) -> dict:
+def _serialize_json(value: VendedMetricsSettings) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> VendedMetricsSettings:
+def _deserialize_json(data: dict) -> VendedMetricsSettings:
     out: VendedMetricsSettings = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

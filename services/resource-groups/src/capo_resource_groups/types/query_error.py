@@ -21,13 +21,13 @@ class QueryError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryError:
+def _deserialize_json(data: dict) -> QueryError:
     out: QueryError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_resource_groups.types.query_error_code
 
         out["error_code"] = (
-            capo_resource_groups.types.query_error_code.deserialize_json(
+            capo_resource_groups.types.query_error_code._deserialize_json(
                 data["ErrorCode"]
             )
         )

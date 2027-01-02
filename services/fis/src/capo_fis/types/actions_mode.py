@@ -9,9 +9,9 @@ ActionsMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionsMode) -> str:
+def _serialize_json(value: ActionsMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ActionsMode:
+def _deserialize_json(data: str) -> ActionsMode:
     return cast(ActionsMode, data)

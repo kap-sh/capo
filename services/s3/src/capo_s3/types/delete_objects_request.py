@@ -37,8 +37,8 @@ class DeleteObjectsRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DeleteObjectsRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: DeleteObjectsRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.delete
 
-    capo_s3.types.delete.serialize_xml(value["delete"], el, "Delete")
+    capo_s3.types.delete._serialize_xml(value["delete"], el, "Delete")

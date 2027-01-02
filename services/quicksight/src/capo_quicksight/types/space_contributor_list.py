@@ -11,12 +11,12 @@ SpaceContributorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpaceContributorList:
+def _deserialize_json(data: list) -> SpaceContributorList:
     import capo_quicksight.types.space_contributor
 
     out: SpaceContributorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.space_contributor.deserialize_json(item))
+        out.append(capo_quicksight.types.space_contributor._deserialize_json(item))
     return out

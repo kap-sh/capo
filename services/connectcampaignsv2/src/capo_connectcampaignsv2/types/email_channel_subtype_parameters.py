@@ -22,7 +22,7 @@ class EmailChannelSubtypeParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailChannelSubtypeParameters) -> dict:
+def _serialize_json(value: EmailChannelSubtypeParameters) -> dict:
     out: dict = {}
     out["destinationEmailAddress"] = value["destination_email_address"]
     if "connect_source_email_address" in value:
@@ -31,13 +31,15 @@ def serialize_json(value: EmailChannelSubtypeParameters) -> dict:
         out["templateArn"] = value["template_arn"]
     import capo_connectcampaignsv2.types.attributes
 
-    out["templateParameters"] = capo_connectcampaignsv2.types.attributes.serialize_json(
-        value["template_parameters"]
+    out["templateParameters"] = (
+        capo_connectcampaignsv2.types.attributes._serialize_json(
+            value["template_parameters"]
+        )
     )
     return out
 
 
-def redact_sensitive(value: EmailChannelSubtypeParameters) -> dict[str, Any]:
+def _redact_sensitive(value: EmailChannelSubtypeParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_email_address" in value:
         out["destination_email_address"] = "*** Sensitive Data Redacted ***"

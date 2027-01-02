@@ -16,12 +16,12 @@ class ListAttachedLinksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAttachedLinksOutput:
+def _deserialize_json(data: dict) -> ListAttachedLinksOutput:
     out: ListAttachedLinksOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_oam.types.list_attached_links_items
 
-        out["items"] = capo_oam.types.list_attached_links_items.deserialize_json(
+        out["items"] = capo_oam.types.list_attached_links_items._deserialize_json(
             data["Items"]
         )
     else:

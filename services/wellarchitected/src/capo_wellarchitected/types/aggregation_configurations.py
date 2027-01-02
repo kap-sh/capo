@@ -11,18 +11,18 @@ AggregationConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationConfigurations) -> list:
+def _serialize_json(value: AggregationConfigurations) -> list:
     import capo_wellarchitected.types.aggregation_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_wellarchitected.types.aggregation_configuration.serialize_json(item)
+            capo_wellarchitected.types.aggregation_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AggregationConfigurations:
+def _deserialize_json(data: list) -> AggregationConfigurations:
     import capo_wellarchitected.types.aggregation_configuration
 
     out: AggregationConfigurations = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AggregationConfigurations:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.aggregation_configuration.deserialize_json(item)
+            capo_wellarchitected.types.aggregation_configuration._deserialize_json(item)
         )
     return out

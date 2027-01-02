@@ -23,13 +23,13 @@ class Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Source:
+def _deserialize_json(data: dict) -> Source:
     out: Source = {}  # type: ignore[typeddict-item]
     if data.get("configType") is not None:
         import capo_groundstation.types.config_capability_type
 
         out["config_type"] = (
-            capo_groundstation.types.config_capability_type.deserialize_json(
+            capo_groundstation.types.config_capability_type._deserialize_json(
                 data["configType"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> Source:
         import capo_groundstation.types.config_details
 
         out["config_details"] = (
-            capo_groundstation.types.config_details.deserialize_json(
+            capo_groundstation.types.config_details._deserialize_json(
                 data["configDetails"]
             )
         )

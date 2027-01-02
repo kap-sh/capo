@@ -16,23 +16,23 @@ class OutputResolutionResamplingInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputResolutionResamplingInput) -> dict:
+def _serialize_json(value: OutputResolutionResamplingInput) -> dict:
     out: dict = {}
     import capo_sagemaker_geospatial.types.user_defined
 
-    out["UserDefined"] = capo_sagemaker_geospatial.types.user_defined.serialize_json(
+    out["UserDefined"] = capo_sagemaker_geospatial.types.user_defined._serialize_json(
         value["user_defined"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> OutputResolutionResamplingInput:
+def _deserialize_json(data: dict) -> OutputResolutionResamplingInput:
     out: OutputResolutionResamplingInput = {}  # type: ignore[typeddict-item]
     if data.get("UserDefined") is not None:
         import capo_sagemaker_geospatial.types.user_defined
 
         out["user_defined"] = (
-            capo_sagemaker_geospatial.types.user_defined.deserialize_json(
+            capo_sagemaker_geospatial.types.user_defined._deserialize_json(
                 data["UserDefined"]
             )
         )

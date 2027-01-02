@@ -17,16 +17,16 @@ class PolicyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyDetails:
+def _deserialize_json(data: dict) -> PolicyDetails:
     out: PolicyDetails = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_macie2.types.finding_action
 
-        out["action"] = capo_macie2.types.finding_action.deserialize_json(
+        out["action"] = capo_macie2.types.finding_action._deserialize_json(
             data["action"]
         )
     if data.get("actor") is not None:
         import capo_macie2.types.finding_actor
 
-        out["actor"] = capo_macie2.types.finding_actor.deserialize_json(data["actor"])
+        out["actor"] = capo_macie2.types.finding_actor._deserialize_json(data["actor"])
     return out

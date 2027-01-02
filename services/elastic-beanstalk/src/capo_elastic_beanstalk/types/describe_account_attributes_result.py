@@ -18,14 +18,14 @@ class DescribeAccountAttributesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAccountAttributesResult:
+def _deserialize_query(el: Element) -> DescribeAccountAttributesResult:
     out: DescribeAccountAttributesResult = {}  # type: ignore[typeddict-item]
     child_resource_quotas = el.find("ResourceQuotas")
     if child_resource_quotas is not None:
         import capo_elastic_beanstalk.types.resource_quotas
 
         out["resource_quotas"] = (
-            capo_elastic_beanstalk.types.resource_quotas.deserialize_query(
+            capo_elastic_beanstalk.types.resource_quotas._deserialize_query(
                 child_resource_quotas
             )
         )

@@ -9,9 +9,9 @@ ResponseTransferMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseTransferMode) -> str:
+def _serialize_json(value: ResponseTransferMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResponseTransferMode:
+def _deserialize_json(data: str) -> ResponseTransferMode:
     return cast(ResponseTransferMode, data)

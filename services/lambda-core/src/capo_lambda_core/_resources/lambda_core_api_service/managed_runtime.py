@@ -104,7 +104,7 @@ class ManagedRuntime:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRuntime")
         )
         input_: capo_lambda_core.types.create_runtime_request.CreateRuntimeRequest = {
@@ -166,7 +166,7 @@ class ManagedRuntime:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRuntime")
         )
         input_: capo_lambda_core.types.get_runtime_request.GetRuntimeRequest = {
@@ -233,7 +233,7 @@ class ManagedRuntime:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRuntime")
         )
         input_: capo_lambda_core.types.update_runtime_request.UpdateRuntimeRequest = {
@@ -296,7 +296,7 @@ class ManagedRuntime:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRuntime")
         )
         input_: capo_lambda_core.types.delete_runtime_request.DeleteRuntimeRequest = {
@@ -353,7 +353,7 @@ class ManagedRuntime:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRuntimes")
         )
         input_: capo_lambda_core.types.list_runtimes_request.ListRuntimesRequest = {}
@@ -422,7 +422,7 @@ class ManagedRuntime:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreRuntime")
         )
         input_: capo_lambda_core.types.restore_runtime_request.RestoreRuntimeRequest = {
@@ -501,7 +501,7 @@ class AsyncManagedRuntime:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRuntime")
         )
         input_: capo_lambda_core.types.create_runtime_request.CreateRuntimeRequest = {
@@ -564,7 +564,7 @@ class AsyncManagedRuntime:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRuntime")
         )
         input_: capo_lambda_core.types.get_runtime_request.GetRuntimeRequest = {
@@ -632,7 +632,7 @@ class AsyncManagedRuntime:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRuntime")
         )
         input_: capo_lambda_core.types.update_runtime_request.UpdateRuntimeRequest = {
@@ -696,7 +696,7 @@ class AsyncManagedRuntime:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRuntime")
         )
         input_: capo_lambda_core.types.delete_runtime_request.DeleteRuntimeRequest = {
@@ -754,7 +754,7 @@ class AsyncManagedRuntime:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRuntimes")
         )
         input_: capo_lambda_core.types.list_runtimes_request.ListRuntimesRequest = {}
@@ -824,7 +824,7 @@ class AsyncManagedRuntime:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreRuntime")
         )
         input_: capo_lambda_core.types.restore_runtime_request.RestoreRuntimeRequest = {

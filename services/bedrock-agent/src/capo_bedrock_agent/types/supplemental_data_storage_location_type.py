@@ -6,9 +6,9 @@ SupplementalDataStorageLocationType: TypeAlias = Literal["S3",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupplementalDataStorageLocationType) -> str:
+def _serialize_json(value: SupplementalDataStorageLocationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SupplementalDataStorageLocationType:
+def _deserialize_json(data: str) -> SupplementalDataStorageLocationType:
     return cast(SupplementalDataStorageLocationType, data)

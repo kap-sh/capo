@@ -18,6 +18,6 @@ class GetResourceLogLevelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceLogLevelRequest) -> dict:
+def _serialize_json(value: GetResourceLogLevelRequest) -> dict:
     out: dict = {}
     return out

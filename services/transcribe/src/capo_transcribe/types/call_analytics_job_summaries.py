@@ -11,7 +11,7 @@ CallAnalyticsJobSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CallAnalyticsJobSummaries:
+def _deserialize_aws_json_1_1(data: list) -> CallAnalyticsJobSummaries:
     import capo_transcribe.types.call_analytics_job_summary
 
     out: CallAnalyticsJobSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CallAnalyticsJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.call_analytics_job_summary.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_job_summary._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> CallAnalyticsJobSummaries:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CallAnalyticsJobSummaries:
+def _deserialize_cbor(data: list) -> CallAnalyticsJobSummaries:
     import capo_transcribe.types.call_analytics_job_summary
 
     out: CallAnalyticsJobSummaries = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> CallAnalyticsJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.call_analytics_job_summary.deserialize_cbor(item)
+            capo_transcribe.types.call_analytics_job_summary._deserialize_cbor(item)
         )
     return out

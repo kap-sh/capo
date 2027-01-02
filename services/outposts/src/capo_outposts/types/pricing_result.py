@@ -9,5 +9,5 @@ PricingResult: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PricingResult:
+def _deserialize_json(data: str) -> PricingResult:
     return cast(PricingResult, data)

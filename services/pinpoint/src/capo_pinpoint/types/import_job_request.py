@@ -30,7 +30,7 @@ class ImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportJobRequest) -> dict:
+def _serialize_json(value: ImportJobRequest) -> dict:
     out: dict = {}
     if "define_segment" in value:
         out["DefineSegment"] = value["define_segment"]
@@ -39,7 +39,7 @@ def serialize_json(value: ImportJobRequest) -> dict:
     if "format" in value:
         import capo_pinpoint.types.format
 
-        out["Format"] = capo_pinpoint.types.format.serialize_json(value["format"])
+        out["Format"] = capo_pinpoint.types.format._serialize_json(value["format"])
     if "register_endpoints" in value:
         out["RegisterEndpoints"] = value["register_endpoints"]
     if "role_arn" in value:

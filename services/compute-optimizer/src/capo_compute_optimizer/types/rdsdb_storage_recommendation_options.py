@@ -11,7 +11,7 @@ RDSDBStorageRecommendationOptions: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RDSDBStorageRecommendationOptions:
+def _deserialize_aws_json_1_0(data: list) -> RDSDBStorageRecommendationOptions:
     import capo_compute_optimizer.types.rdsdb_storage_recommendation_option
 
     out: RDSDBStorageRecommendationOptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RDSDBStorageRecommendationOptions:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.rdsdb_storage_recommendation_option.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rdsdb_storage_recommendation_option._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> RDSDBStorageRecommendationOptions:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RDSDBStorageRecommendationOptions:
+def _deserialize_cbor(data: list) -> RDSDBStorageRecommendationOptions:
     import capo_compute_optimizer.types.rdsdb_storage_recommendation_option
 
     out: RDSDBStorageRecommendationOptions = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> RDSDBStorageRecommendationOptions:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.rdsdb_storage_recommendation_option.deserialize_cbor(
+            capo_compute_optimizer.types.rdsdb_storage_recommendation_option._deserialize_cbor(
                 item
             )
         )

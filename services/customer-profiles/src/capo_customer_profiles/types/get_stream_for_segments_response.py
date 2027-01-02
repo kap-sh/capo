@@ -44,19 +44,19 @@ class GetStreamForSegmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetStreamForSegmentsResponse:
+def _deserialize_json(data: dict) -> GetStreamForSegmentsResponse:
     out: GetStreamForSegmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["associated_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["associated_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["AssociatedAt"]
         )
     if data.get("AssociatedSegments") is not None:
         import capo_customer_profiles.types.associated_segments_list
 
         out["associated_segments"] = (
-            capo_customer_profiles.types.associated_segments_list.deserialize_json(
+            capo_customer_profiles.types.associated_segments_list._deserialize_json(
                 data["AssociatedSegments"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetStreamForSegmentsResponse:
         import capo_customer_profiles.types.event_subscription_state
 
         out["state"] = (
-            capo_customer_profiles.types.event_subscription_state.deserialize_json(
+            capo_customer_profiles.types.event_subscription_state._deserialize_json(
                 data["State"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> GetStreamForSegmentsResponse:
         import capo_customer_profiles.types.timestamp
 
         out["disassociated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["DisassociatedAt"]
             )
         )

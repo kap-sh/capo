@@ -7,9 +7,9 @@ MigrationSourceType: TypeAlias = Literal["glueTable",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationSourceType) -> str:
+def _serialize_json(value: MigrationSourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MigrationSourceType:
+def _deserialize_json(data: str) -> MigrationSourceType:
     return cast(MigrationSourceType, data)

@@ -45,7 +45,7 @@ class HealthEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HealthEvent:
+def _deserialize_json(data: dict) -> HealthEvent:
     out: HealthEvent = {}  # type: ignore[typeddict-item]
     if data.get("EventArn") is not None:
         out["event_arn"] = data["EventArn"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> HealthEvent:
         import capo_internetmonitor.types.impacted_locations_list
 
         out["impacted_locations"] = (
-            capo_internetmonitor.types.impacted_locations_list.deserialize_json(
+            capo_internetmonitor.types.impacted_locations_list._deserialize_json(
                 data["ImpactedLocations"]
             )
         )

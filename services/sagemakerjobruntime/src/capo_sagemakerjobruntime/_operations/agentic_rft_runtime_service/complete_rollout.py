@@ -39,31 +39,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_sagemakerjobruntime.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_sagemakerjobruntime.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_sagemakerjobruntime.errors.conflict_exception.ConflictException.from_json(
+            raise capo_sagemakerjobruntime.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalServiceError":
-            raise capo_sagemakerjobruntime.errors.internal_service_error.InternalServiceError.from_json(
+            raise capo_sagemakerjobruntime.errors.internal_service_error.InternalServiceError._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_sagemakerjobruntime.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_sagemakerjobruntime.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_sagemakerjobruntime.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_sagemakerjobruntime.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_sagemakerjobruntime.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_sagemakerjobruntime.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_sagemakerjobruntime.errors.validation_exception.ValidationException.from_json(
+            raise capo_sagemakerjobruntime.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -129,7 +129,7 @@ def build_request(
     if "job_arn" in input_:
         headers["X-Amzn-SageMaker-Job-Arn"] = input_["job_arn"]
     body: bytes | None = json.dumps(
-        capo_sagemakerjobruntime.types.complete_rollout_request.serialize_json(input_),
+        capo_sagemakerjobruntime.types.complete_rollout_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

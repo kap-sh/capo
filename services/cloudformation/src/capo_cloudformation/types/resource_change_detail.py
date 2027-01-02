@@ -29,14 +29,14 @@ class ResourceChangeDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceChangeDetail:
+def _deserialize_query(el: Element) -> ResourceChangeDetail:
     out: ResourceChangeDetail = {}  # type: ignore[typeddict-item]
     child_target = el.find("Target")
     if child_target is not None:
         import capo_cloudformation.types.resource_target_definition
 
         out["target"] = (
-            capo_cloudformation.types.resource_target_definition.deserialize_query(
+            capo_cloudformation.types.resource_target_definition._deserialize_query(
                 child_target
             )
         )
@@ -44,15 +44,17 @@ def deserialize_query(el: Element) -> ResourceChangeDetail:
     if child_evaluation is not None:
         import capo_cloudformation.types.evaluation_type
 
-        out["evaluation"] = capo_cloudformation.types.evaluation_type.deserialize_query(
-            child_evaluation
+        out["evaluation"] = (
+            capo_cloudformation.types.evaluation_type._deserialize_query(
+                child_evaluation
+            )
         )
     child_change_source = el.find("ChangeSource")
     if child_change_source is not None:
         import capo_cloudformation.types.change_source
 
         out["change_source"] = (
-            capo_cloudformation.types.change_source.deserialize_query(
+            capo_cloudformation.types.change_source._deserialize_query(
                 child_change_source
             )
         )

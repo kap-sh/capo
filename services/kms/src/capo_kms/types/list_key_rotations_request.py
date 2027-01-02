@@ -25,14 +25,14 @@ class ListKeyRotationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListKeyRotationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListKeyRotationsRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     if "include_key_material" in value:
         import capo_kms.types.include_key_material
 
         out["IncludeKeyMaterial"] = (
-            capo_kms.types.include_key_material.serialize_aws_json_1_1(
+            capo_kms.types.include_key_material._serialize_aws_json_1_1(
                 value["include_key_material"]
             )
         )

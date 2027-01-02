@@ -18,7 +18,7 @@ class AcceptChoice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptChoice) -> dict:
+def _serialize_json(value: AcceptChoice) -> dict:
     out: dict = {}
     if "prediction_target" in value:
         out["predictionTarget"] = value["prediction_target"]
@@ -29,7 +29,7 @@ def serialize_json(value: AcceptChoice) -> dict:
     return out
 
 
-def redact_sensitive(value: AcceptChoice) -> dict[str, Any]:
+def _redact_sensitive(value: AcceptChoice) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "edited_value" in value:
         out["edited_value"] = "*** Sensitive Data Redacted ***"

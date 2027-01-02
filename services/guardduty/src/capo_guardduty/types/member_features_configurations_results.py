@@ -11,7 +11,7 @@ MemberFeaturesConfigurationsResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MemberFeaturesConfigurationsResults:
+def _deserialize_json(data: list) -> MemberFeaturesConfigurationsResults:
     import capo_guardduty.types.member_features_configuration_result
 
     out: MemberFeaturesConfigurationsResults = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> MemberFeaturesConfigurationsResults:
         if item is None:
             continue
         out.append(
-            capo_guardduty.types.member_features_configuration_result.deserialize_json(
+            capo_guardduty.types.member_features_configuration_result._deserialize_json(
                 item
             )
         )

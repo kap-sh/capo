@@ -35,20 +35,20 @@ class TransformFilterCriteria(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TransformFilterCriteria) -> dict:
+def _serialize_aws_json_1_1(value: TransformFilterCriteria) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "transform_type" in value:
         import capo_glue.types.transform_type
 
-        out["TransformType"] = capo_glue.types.transform_type.serialize_aws_json_1_1(
+        out["TransformType"] = capo_glue.types.transform_type._serialize_aws_json_1_1(
             value["transform_type"]
         )
     if "status" in value:
         import capo_glue.types.transform_status_type
 
-        out["Status"] = capo_glue.types.transform_status_type.serialize_aws_json_1_1(
+        out["Status"] = capo_glue.types.transform_status_type._serialize_aws_json_1_1(
             value["status"]
         )
     if "glue_version" in value:
@@ -56,31 +56,31 @@ def serialize_aws_json_1_1(value: TransformFilterCriteria) -> dict:
     if "created_before" in value:
         import capo_glue.types.timestamp
 
-        out["CreatedBefore"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedBefore"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["created_before"]
         )
     if "created_after" in value:
         import capo_glue.types.timestamp
 
-        out["CreatedAfter"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedAfter"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["created_after"]
         )
     if "last_modified_before" in value:
         import capo_glue.types.timestamp
 
-        out["LastModifiedBefore"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["LastModifiedBefore"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["last_modified_before"]
         )
     if "last_modified_after" in value:
         import capo_glue.types.timestamp
 
-        out["LastModifiedAfter"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["LastModifiedAfter"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["last_modified_after"]
         )
     if "schema" in value:
         import capo_glue.types.transform_schema
 
-        out["Schema"] = capo_glue.types.transform_schema.serialize_aws_json_1_1(
+        out["Schema"] = capo_glue.types.transform_schema._serialize_aws_json_1_1(
             value["schema"]
         )
     return out

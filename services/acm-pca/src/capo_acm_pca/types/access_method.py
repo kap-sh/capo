@@ -21,7 +21,7 @@ class AccessMethod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessMethod) -> dict:
+def _serialize_aws_json_1_1(value: AccessMethod) -> dict:
     out: dict = {}
     if "custom_object_identifier" in value:
         out["CustomObjectIdentifier"] = value["custom_object_identifier"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: AccessMethod) -> dict:
         import capo_acm_pca.types.access_method_type
 
         out["AccessMethodType"] = (
-            capo_acm_pca.types.access_method_type.serialize_aws_json_1_1(
+            capo_acm_pca.types.access_method_type._serialize_aws_json_1_1(
                 value["access_method_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccessMethod:
+def _deserialize_aws_json_1_1(data: dict) -> AccessMethod:
     out: AccessMethod = {}  # type: ignore[typeddict-item]
     if data.get("CustomObjectIdentifier") is not None:
         out["custom_object_identifier"] = data["CustomObjectIdentifier"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccessMethod:
         import capo_acm_pca.types.access_method_type
 
         out["access_method_type"] = (
-            capo_acm_pca.types.access_method_type.deserialize_aws_json_1_1(
+            capo_acm_pca.types.access_method_type._deserialize_aws_json_1_1(
                 data["AccessMethodType"]
             )
         )
@@ -52,20 +52,20 @@ def deserialize_aws_json_1_1(data: dict) -> AccessMethod:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessMethod) -> dict:
+def _serialize_cbor(value: AccessMethod) -> dict:
     out: dict = {}
     if "custom_object_identifier" in value:
         out["CustomObjectIdentifier"] = value["custom_object_identifier"]
     if "access_method_type" in value:
         import capo_acm_pca.types.access_method_type
 
-        out["AccessMethodType"] = capo_acm_pca.types.access_method_type.serialize_cbor(
+        out["AccessMethodType"] = capo_acm_pca.types.access_method_type._serialize_cbor(
             value["access_method_type"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AccessMethod:
+def _deserialize_cbor(data: dict) -> AccessMethod:
     out: AccessMethod = {}  # type: ignore[typeddict-item]
     if data.get("CustomObjectIdentifier") is not None:
         out["custom_object_identifier"] = data["CustomObjectIdentifier"]
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> AccessMethod:
         import capo_acm_pca.types.access_method_type
 
         out["access_method_type"] = (
-            capo_acm_pca.types.access_method_type.deserialize_cbor(
+            capo_acm_pca.types.access_method_type._deserialize_cbor(
                 data["AccessMethodType"]
             )
         )

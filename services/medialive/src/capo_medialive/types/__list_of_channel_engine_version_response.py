@@ -11,7 +11,7 @@ __listOfChannelEngineVersionResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfChannelEngineVersionResponse:
+def _deserialize_json(data: list) -> __listOfChannelEngineVersionResponse:
     import capo_medialive.types.channel_engine_version_response
 
     out: __listOfChannelEngineVersionResponse = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfChannelEngineVersionResponse:
         if item is None:
             continue
         out.append(
-            capo_medialive.types.channel_engine_version_response.deserialize_json(item)
+            capo_medialive.types.channel_engine_version_response._deserialize_json(item)
         )
     return out

@@ -11,9 +11,9 @@ WarmPoolResourceStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WarmPoolResourceStatus) -> str:
+def _serialize_aws_json_1_1(value: WarmPoolResourceStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> WarmPoolResourceStatus:
+def _deserialize_aws_json_1_1(data: str) -> WarmPoolResourceStatus:
     return cast(WarmPoolResourceStatus, data)

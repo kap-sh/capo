@@ -20,6 +20,6 @@ class DescribeReplicationConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeReplicationConfigurationsRequest) -> dict:
+def _serialize_json(value: DescribeReplicationConfigurationsRequest) -> dict:
     out: dict = {}
     return out

@@ -19,7 +19,7 @@ class FailedRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailedRecord:
+def _deserialize_json(data: dict) -> FailedRecord:
     out: FailedRecord = {}  # type: ignore[typeddict-item]
     if data.get("inputSourceARN") is not None:
         out["input_source_arn"] = data["inputSourceARN"]

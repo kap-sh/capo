@@ -108,7 +108,7 @@ class ChannelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateChannel")
         )
         input_: capo_mediatailor.types.create_channel_request.CreateChannelRequest = {
@@ -164,7 +164,7 @@ class ChannelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeChannel")
         )
         input_: capo_mediatailor.types.describe_channel_request.DescribeChannelRequest = {
@@ -220,7 +220,7 @@ class ChannelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateChannel")
         )
         input_: capo_mediatailor.types.update_channel_request.UpdateChannelRequest = {
@@ -271,7 +271,7 @@ class ChannelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteChannel")
         )
         input_: capo_mediatailor.types.delete_channel_request.DeleteChannelRequest = {
@@ -317,7 +317,7 @@ class ChannelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListChannels")
         )
         input_: capo_mediatailor.types.list_channels_request.ListChannelsRequest = {}
@@ -365,7 +365,7 @@ class ChannelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ConfigureLogsForChannel")
         )
         input_: capo_mediatailor.types.configure_logs_for_channel_request.ConfigureLogsForChannelRequest = {
@@ -430,7 +430,7 @@ class ChannelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateChannel")
         )
         input_: capo_mediatailor.types.create_channel_request.CreateChannelRequest = {
@@ -494,7 +494,7 @@ class ChannelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetChannelSchedule")
         )
         input_: capo_mediatailor.types.get_channel_schedule_request.GetChannelScheduleRequest = {
@@ -546,7 +546,7 @@ class ChannelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartChannel")
         )
         input_: capo_mediatailor.types.start_channel_request.StartChannelRequest = {
@@ -590,7 +590,7 @@ class ChannelResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopChannel")
         )
         input_: capo_mediatailor.types.stop_channel_request.StopChannelRequest = {
@@ -660,7 +660,7 @@ class AsyncChannelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateChannel")
         )
         input_: capo_mediatailor.types.create_channel_request.CreateChannelRequest = {
@@ -717,7 +717,7 @@ class AsyncChannelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeChannel")
         )
         input_: capo_mediatailor.types.describe_channel_request.DescribeChannelRequest = {
@@ -774,7 +774,7 @@ class AsyncChannelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateChannel")
         )
         input_: capo_mediatailor.types.update_channel_request.UpdateChannelRequest = {
@@ -826,7 +826,7 @@ class AsyncChannelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteChannel")
         )
         input_: capo_mediatailor.types.delete_channel_request.DeleteChannelRequest = {
@@ -873,7 +873,7 @@ class AsyncChannelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListChannels")
         )
         input_: capo_mediatailor.types.list_channels_request.ListChannelsRequest = {}
@@ -922,7 +922,7 @@ class AsyncChannelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ConfigureLogsForChannel")
         )
         input_: capo_mediatailor.types.configure_logs_for_channel_request.ConfigureLogsForChannelRequest = {
@@ -988,7 +988,7 @@ class AsyncChannelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateChannel")
         )
         input_: capo_mediatailor.types.create_channel_request.CreateChannelRequest = {
@@ -1053,7 +1053,7 @@ class AsyncChannelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetChannelSchedule")
         )
         input_: capo_mediatailor.types.get_channel_schedule_request.GetChannelScheduleRequest = {
@@ -1106,7 +1106,7 @@ class AsyncChannelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartChannel")
         )
         input_: capo_mediatailor.types.start_channel_request.StartChannelRequest = {
@@ -1151,7 +1151,7 @@ class AsyncChannelResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopChannel")
         )
         input_: capo_mediatailor.types.stop_channel_request.StopChannelRequest = {

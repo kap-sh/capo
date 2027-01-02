@@ -174,7 +174,7 @@ class AsyncDAXClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncDAXClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -292,7 +292,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_dax.types.create_cluster_request.CreateClusterRequest = {
@@ -372,7 +372,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateParameterGroup")
         )
         input_: capo_dax.types.create_parameter_group_request.CreateParameterGroupRequest = {
@@ -429,7 +429,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSubnetGroup")
         )
         input_: capo_dax.types.create_subnet_group_request.CreateSubnetGroupRequest = {
@@ -493,7 +493,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DecreaseReplicationFactor")
         )
         input_: capo_dax.types.decrease_replication_factor_request.DecreaseReplicationFactorRequest = {
@@ -548,7 +548,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_dax.types.delete_cluster_request.DeleteClusterRequest = {
@@ -598,7 +598,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteParameterGroup")
         )
         input_: capo_dax.types.delete_parameter_group_request.DeleteParameterGroupRequest = {
@@ -646,7 +646,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubnetGroup")
         )
         input_: capo_dax.types.delete_subnet_group_request.DeleteSubnetGroupRequest = {
@@ -701,7 +701,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusters")
         )
         input_: capo_dax.types.describe_clusters_request.DescribeClustersRequest = {}
@@ -755,7 +755,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDefaultParameters")
         )
         input_: capo_dax.types.describe_default_parameters_request.DescribeDefaultParametersRequest = {}
@@ -817,7 +817,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvents")
         )
         input_: capo_dax.types.describe_events_request.DescribeEventsRequest = {}
@@ -884,7 +884,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeParameterGroups")
         )
         input_: capo_dax.types.describe_parameter_groups_request.DescribeParameterGroupsRequest = {}
@@ -943,7 +943,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeParameters")
         )
         input_: capo_dax.types.describe_parameters_request.DescribeParametersRequest = {
@@ -1002,7 +1002,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSubnetGroups")
         )
         input_: capo_dax.types.describe_subnet_groups_request.DescribeSubnetGroupsRequest = {}
@@ -1066,7 +1066,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("IncreaseReplicationFactor")
         )
         input_: capo_dax.types.increase_replication_factor_request.IncreaseReplicationFactorRequest = {
@@ -1122,7 +1122,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_dax.types.list_tags_request.ListTagsRequest = {
@@ -1177,7 +1177,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootNode")
         )
         input_: capo_dax.types.reboot_node_request.RebootNodeRequest = {
@@ -1232,7 +1232,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_dax.types.tag_resource_request.TagResourceRequest = {
@@ -1287,7 +1287,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_dax.types.untag_resource_request.UntagResourceRequest = {
@@ -1354,7 +1354,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_dax.types.update_cluster_request.UpdateClusterRequest = {
@@ -1418,7 +1418,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateParameterGroup")
         )
         input_: capo_dax.types.update_parameter_group_request.UpdateParameterGroupRequest = {
@@ -1476,7 +1476,7 @@ class AsyncDAXClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSubnetGroup")
         )
         input_: capo_dax.types.update_subnet_group_request.UpdateSubnetGroupRequest = {

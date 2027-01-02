@@ -14,23 +14,23 @@ class QAppsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QAppsConfiguration) -> dict:
+def _serialize_json(value: QAppsConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.q_apps_control_mode
 
-    out["qAppsControlMode"] = capo_qbusiness.types.q_apps_control_mode.serialize_json(
+    out["qAppsControlMode"] = capo_qbusiness.types.q_apps_control_mode._serialize_json(
         value["q_apps_control_mode"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> QAppsConfiguration:
+def _deserialize_json(data: dict) -> QAppsConfiguration:
     out: QAppsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("qAppsControlMode") is not None:
         import capo_qbusiness.types.q_apps_control_mode
 
         out["q_apps_control_mode"] = (
-            capo_qbusiness.types.q_apps_control_mode.deserialize_json(
+            capo_qbusiness.types.q_apps_control_mode._deserialize_json(
                 data["qAppsControlMode"]
             )
         )

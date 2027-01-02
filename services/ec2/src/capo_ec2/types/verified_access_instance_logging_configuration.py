@@ -19,7 +19,7 @@ class VerifiedAccessInstanceLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessInstanceLoggingConfiguration:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessInstanceLoggingConfiguration:
     out: VerifiedAccessInstanceLoggingConfiguration = {}  # type: ignore[typeddict-item]
     child_verified_access_instance_id = el.find("verifiedAccessInstanceId")
     if child_verified_access_instance_id is not None:
@@ -30,7 +30,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessInstanceLoggingConfigura
     if child_access_logs is not None:
         import capo_ec2.types.verified_access_logs
 
-        out["access_logs"] = capo_ec2.types.verified_access_logs.deserialize_ec2_query(
+        out["access_logs"] = capo_ec2.types.verified_access_logs._deserialize_ec2_query(
             child_access_logs
         )
     return out

@@ -22,7 +22,7 @@ class PutMailboxPermissionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutMailboxPermissionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutMailboxPermissionsRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["EntityId"] = value["entity_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: PutMailboxPermissionsRequest) -> dict:
     import capo_workmail.types.permission_values
 
     out["PermissionValues"] = (
-        capo_workmail.types.permission_values.serialize_aws_json_1_1(
+        capo_workmail.types.permission_values._serialize_aws_json_1_1(
             value["permission_values"]
         )
     )

@@ -19,18 +19,18 @@ class BatchGetAttachedFileMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetAttachedFileMetadataResponse:
+def _deserialize_json(data: dict) -> BatchGetAttachedFileMetadataResponse:
     out: BatchGetAttachedFileMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Files") is not None:
         import capo_connect.types.attached_files_list
 
-        out["files"] = capo_connect.types.attached_files_list.deserialize_json(
+        out["files"] = capo_connect.types.attached_files_list._deserialize_json(
             data["Files"]
         )
     if data.get("Errors") is not None:
         import capo_connect.types.attached_file_errors_list
 
-        out["errors"] = capo_connect.types.attached_file_errors_list.deserialize_json(
+        out["errors"] = capo_connect.types.attached_file_errors_list._deserialize_json(
             data["Errors"]
         )
     return out

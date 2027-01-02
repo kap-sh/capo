@@ -16,13 +16,13 @@ class ListDevEnvironmentSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDevEnvironmentSessionsResponse:
+def _deserialize_json(data: dict) -> ListDevEnvironmentSessionsResponse:
     out: ListDevEnvironmentSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_codecatalyst.types.dev_environment_sessions_summary_list
 
         out["items"] = (
-            capo_codecatalyst.types.dev_environment_sessions_summary_list.deserialize_json(
+            capo_codecatalyst.types.dev_environment_sessions_summary_list._deserialize_json(
                 data["items"]
             )
         )

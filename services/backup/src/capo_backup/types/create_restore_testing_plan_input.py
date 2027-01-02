@@ -21,27 +21,27 @@ class CreateRestoreTestingPlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRestoreTestingPlanInput) -> dict:
+def _serialize_json(value: CreateRestoreTestingPlanInput) -> dict:
     out: dict = {}
     if "creator_request_id" in value:
         out["CreatorRequestId"] = value["creator_request_id"]
     import capo_backup.types.restore_testing_plan_for_create
 
     out["RestoreTestingPlan"] = (
-        capo_backup.types.restore_testing_plan_for_create.serialize_json(
+        capo_backup.types.restore_testing_plan_for_create._serialize_json(
             value["restore_testing_plan"]
         )
     )
     if "tags" in value:
         import capo_backup.types.sensitive_string_map
 
-        out["Tags"] = capo_backup.types.sensitive_string_map.serialize_json(
+        out["Tags"] = capo_backup.types.sensitive_string_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateRestoreTestingPlanInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRestoreTestingPlanInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

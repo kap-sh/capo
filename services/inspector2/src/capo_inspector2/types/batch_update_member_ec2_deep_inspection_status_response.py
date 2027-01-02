@@ -21,13 +21,13 @@ class BatchUpdateMemberEc2DeepInspectionStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateMemberEc2DeepInspectionStatusResponse:
+def _deserialize_json(data: dict) -> BatchUpdateMemberEc2DeepInspectionStatusResponse:
     out: BatchUpdateMemberEc2DeepInspectionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountIds") is not None:
         import capo_inspector2.types.member_account_ec2_deep_inspection_status_state_list
 
         out["account_ids"] = (
-            capo_inspector2.types.member_account_ec2_deep_inspection_status_state_list.deserialize_json(
+            capo_inspector2.types.member_account_ec2_deep_inspection_status_state_list._deserialize_json(
                 data["accountIds"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchUpdateMemberEc2DeepInspectionStatusResp
         import capo_inspector2.types.failed_member_account_ec2_deep_inspection_status_state_list
 
         out["failed_account_ids"] = (
-            capo_inspector2.types.failed_member_account_ec2_deep_inspection_status_state_list.deserialize_json(
+            capo_inspector2.types.failed_member_account_ec2_deep_inspection_status_state_list._deserialize_json(
                 data["failedAccountIds"]
             )
         )

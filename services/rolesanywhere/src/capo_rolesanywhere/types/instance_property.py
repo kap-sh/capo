@@ -22,7 +22,7 @@ class InstanceProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstanceProperty:
+def _deserialize_json(data: dict) -> InstanceProperty:
     out: InstanceProperty = {}  # type: ignore[typeddict-item]
     if data.get("seenAt") is not None:
         import datetime
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> InstanceProperty:
         import capo_rolesanywhere.types.instance_property_map
 
         out["properties"] = (
-            capo_rolesanywhere.types.instance_property_map.deserialize_json(
+            capo_rolesanywhere.types.instance_property_map._deserialize_json(
                 data["properties"]
             )
         )

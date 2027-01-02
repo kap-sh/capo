@@ -19,13 +19,13 @@ class ListAIPromptsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAIPromptsResponse:
+def _deserialize_json(data: dict) -> ListAIPromptsResponse:
     out: ListAIPromptsResponse = {}  # type: ignore[typeddict-item]
     if data.get("aiPromptSummaries") is not None:
         import capo_qconnect.types.ai_prompt_summary_list
 
         out["ai_prompt_summaries"] = (
-            capo_qconnect.types.ai_prompt_summary_list.deserialize_json(
+            capo_qconnect.types.ai_prompt_summary_list._deserialize_json(
                 data["aiPromptSummaries"]
             )
         )

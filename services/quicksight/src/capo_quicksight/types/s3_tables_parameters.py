@@ -16,14 +16,14 @@ class S3TablesParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3TablesParameters) -> dict:
+def _serialize_json(value: S3TablesParameters) -> dict:
     out: dict = {}
     if "table_bucket_arn" in value:
         out["TableBucketArn"] = value["table_bucket_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> S3TablesParameters:
+def _deserialize_json(data: dict) -> S3TablesParameters:
     out: S3TablesParameters = {}  # type: ignore[typeddict-item]
     if data.get("TableBucketArn") is not None:
         out["table_bucket_arn"] = data["TableBucketArn"]

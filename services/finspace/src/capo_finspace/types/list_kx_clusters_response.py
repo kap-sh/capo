@@ -17,12 +17,12 @@ class ListKxClustersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListKxClustersResponse:
+def _deserialize_json(data: dict) -> ListKxClustersResponse:
     out: ListKxClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("kxClusterSummaries") is not None:
         import capo_finspace.types.kx_clusters
 
-        out["kx_cluster_summaries"] = capo_finspace.types.kx_clusters.deserialize_json(
+        out["kx_cluster_summaries"] = capo_finspace.types.kx_clusters._deserialize_json(
             data["kxClusterSummaries"]
         )
     if data.get("nextToken") is not None:

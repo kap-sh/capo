@@ -17,7 +17,7 @@ class AddonPodIdentityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddonPodIdentityConfiguration:
+def _deserialize_json(data: dict) -> AddonPodIdentityConfiguration:
     out: AddonPodIdentityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("serviceAccount") is not None:
         out["service_account"] = data["serviceAccount"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> AddonPodIdentityConfiguration:
         import capo_eks.types.string_list
 
         out["recommended_managed_policies"] = (
-            capo_eks.types.string_list.deserialize_json(
+            capo_eks.types.string_list._deserialize_json(
                 data["recommendedManagedPolicies"]
             )
         )

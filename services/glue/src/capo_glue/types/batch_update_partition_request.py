@@ -22,7 +22,7 @@ class BatchUpdatePartitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchUpdatePartitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchUpdatePartitionRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: BatchUpdatePartitionRequest) -> dict:
     import capo_glue.types.batch_update_partition_request_entry_list
 
     out["Entries"] = (
-        capo_glue.types.batch_update_partition_request_entry_list.serialize_aws_json_1_1(
+        capo_glue.types.batch_update_partition_request_entry_list._serialize_aws_json_1_1(
             value["entries"]
         )
     )

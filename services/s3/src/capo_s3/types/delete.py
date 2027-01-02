@@ -19,11 +19,11 @@ class Delete(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Delete, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Delete, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.object_identifier_list
 
-    capo_s3.types.object_identifier_list.serialize_xml_flat(
+    capo_s3.types.object_identifier_list._serialize_xml_flat(
         value["objects"], el, "Object"
     )
     if "quiet" in value:

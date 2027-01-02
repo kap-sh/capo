@@ -16,25 +16,25 @@ class KnowledgeBaseRetrievalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseRetrievalConfiguration) -> dict:
+def _serialize_json(value: KnowledgeBaseRetrievalConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock.types.knowledge_base_vector_search_configuration
 
     out["vectorSearchConfiguration"] = (
-        capo_bedrock.types.knowledge_base_vector_search_configuration.serialize_json(
+        capo_bedrock.types.knowledge_base_vector_search_configuration._serialize_json(
             value["vector_search_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseRetrievalConfiguration:
+def _deserialize_json(data: dict) -> KnowledgeBaseRetrievalConfiguration:
     out: KnowledgeBaseRetrievalConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vectorSearchConfiguration") is not None:
         import capo_bedrock.types.knowledge_base_vector_search_configuration
 
         out["vector_search_configuration"] = (
-            capo_bedrock.types.knowledge_base_vector_search_configuration.deserialize_json(
+            capo_bedrock.types.knowledge_base_vector_search_configuration._deserialize_json(
                 data["vectorSearchConfiguration"]
             )
         )
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> KnowledgeBaseRetrievalConfiguration:
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseRetrievalConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseRetrievalConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "vector_search_configuration" in value:
         import capo_bedrock.types.knowledge_base_vector_search_configuration
 
         out["vector_search_configuration"] = (
-            capo_bedrock.types.knowledge_base_vector_search_configuration.redact_sensitive(
+            capo_bedrock.types.knowledge_base_vector_search_configuration._redact_sensitive(
                 value["vector_search_configuration"]
             )
         )

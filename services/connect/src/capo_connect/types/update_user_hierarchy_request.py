@@ -22,7 +22,7 @@ class UpdateUserHierarchyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserHierarchyRequest) -> dict:
+def _serialize_json(value: UpdateUserHierarchyRequest) -> dict:
     out: dict = {}
     if "hierarchy_group_id" in value:
         out["HierarchyGroupId"] = value["hierarchy_group_id"]

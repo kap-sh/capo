@@ -17,13 +17,13 @@ class BatchGetDevicePositionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetDevicePositionResponse:
+def _deserialize_json(data: dict) -> BatchGetDevicePositionResponse:
     out: BatchGetDevicePositionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_location.types.batch_get_device_position_error_list
 
         out["errors"] = (
-            capo_location.types.batch_get_device_position_error_list.deserialize_json(
+            capo_location.types.batch_get_device_position_error_list._deserialize_json(
                 data["Errors"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchGetDevicePositionResponse:
         import capo_location.types.device_position_list
 
         out["device_positions"] = (
-            capo_location.types.device_position_list.deserialize_json(
+            capo_location.types.device_position_list._deserialize_json(
                 data["DevicePositions"]
             )
         )
@@ -42,13 +42,13 @@ def deserialize_json(data: dict) -> BatchGetDevicePositionResponse:
     return out
 
 
-def redact_sensitive(value: BatchGetDevicePositionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetDevicePositionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "device_positions" in value:
         import capo_location.types.device_position_list
 
         out["device_positions"] = (
-            capo_location.types.device_position_list.redact_sensitive(
+            capo_location.types.device_position_list._redact_sensitive(
                 value["device_positions"]
             )
         )

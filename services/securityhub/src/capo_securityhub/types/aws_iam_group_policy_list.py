@@ -11,21 +11,21 @@ AwsIamGroupPolicyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamGroupPolicyList) -> list:
+def _serialize_json(value: AwsIamGroupPolicyList) -> list:
     import capo_securityhub.types.aws_iam_group_policy
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.aws_iam_group_policy.serialize_json(item))
+        out.append(capo_securityhub.types.aws_iam_group_policy._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AwsIamGroupPolicyList:
+def _deserialize_json(data: list) -> AwsIamGroupPolicyList:
     import capo_securityhub.types.aws_iam_group_policy
 
     out: AwsIamGroupPolicyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.aws_iam_group_policy.deserialize_json(item))
+        out.append(capo_securityhub.types.aws_iam_group_policy._deserialize_json(item))
     return out

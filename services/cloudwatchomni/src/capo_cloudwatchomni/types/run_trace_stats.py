@@ -39,12 +39,12 @@ class RunTraceStats(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RunTraceStats:
+def _deserialize_cbor(data: dict) -> RunTraceStats:
     out: RunTraceStats = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_cloudwatchomni.types.trace_stats_status
 
-        out["status"] = capo_cloudwatchomni.types.trace_stats_status.deserialize_cbor(
+        out["status"] = capo_cloudwatchomni.types.trace_stats_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> RunTraceStats:
         import capo_cloudwatchomni.types.trace_stats_status_reason
 
         out["status_reason"] = (
-            capo_cloudwatchomni.types.trace_stats_status_reason.deserialize_cbor(
+            capo_cloudwatchomni.types.trace_stats_status_reason._deserialize_cbor(
                 data["statusReason"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> RunTraceStats:
         import capo_cloudwatchomni.types.trace_attribute_stats_list
 
         out["attributes"] = (
-            capo_cloudwatchomni.types.trace_attribute_stats_list.deserialize_cbor(
+            capo_cloudwatchomni.types.trace_attribute_stats_list._deserialize_cbor(
                 data["attributes"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_cbor(data: dict) -> RunTraceStats:
         import capo_cloudwatchomni.types.trace_metric_stats_list
 
         out["metrics"] = (
-            capo_cloudwatchomni.types.trace_metric_stats_list.deserialize_cbor(
+            capo_cloudwatchomni.types.trace_metric_stats_list._deserialize_cbor(
                 data["metrics"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_cbor(data: dict) -> RunTraceStats:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["computed_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["computedAt"]
             )
         )

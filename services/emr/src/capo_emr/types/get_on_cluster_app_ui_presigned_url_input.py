@@ -29,7 +29,7 @@ class GetOnClusterAppUIPresignedURLInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOnClusterAppUIPresignedURLInput) -> dict:
+def _serialize_aws_json_1_1(value: GetOnClusterAppUIPresignedURLInput) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: GetOnClusterAppUIPresignedURLInput) -> dict:
         import capo_emr.types.on_cluster_app_ui_type
 
         out["OnClusterAppUIType"] = (
-            capo_emr.types.on_cluster_app_ui_type.serialize_aws_json_1_1(
+            capo_emr.types.on_cluster_app_ui_type._serialize_aws_json_1_1(
                 value["on_cluster_app_ui_type"]
             )
         )

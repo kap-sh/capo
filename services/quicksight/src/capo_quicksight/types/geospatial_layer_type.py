@@ -10,9 +10,9 @@ GeospatialLayerType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialLayerType) -> str:
+def _serialize_json(value: GeospatialLayerType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GeospatialLayerType:
+def _deserialize_json(data: str) -> GeospatialLayerType:
     return cast(GeospatialLayerType, data)

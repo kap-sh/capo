@@ -11,7 +11,7 @@ ResourceEndpointAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceEndpointAssociationList:
+def _deserialize_json(data: list) -> ResourceEndpointAssociationList:
     import capo_vpc_lattice.types.resource_endpoint_association_summary
 
     out: ResourceEndpointAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ResourceEndpointAssociationList:
         if item is None:
             continue
         out.append(
-            capo_vpc_lattice.types.resource_endpoint_association_summary.deserialize_json(
+            capo_vpc_lattice.types.resource_endpoint_association_summary._deserialize_json(
                 item
             )
         )

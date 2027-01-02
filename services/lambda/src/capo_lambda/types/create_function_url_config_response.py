@@ -29,7 +29,7 @@ class CreateFunctionUrlConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFunctionUrlConfigResponse:
+def _deserialize_json(data: dict) -> CreateFunctionUrlConfigResponse:
     out: CreateFunctionUrlConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("FunctionUrl") is not None:
         out["function_url"] = data["FunctionUrl"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> CreateFunctionUrlConfigResponse:
     if data.get("AuthType") is not None:
         import capo_lambda.types.function_url_auth_type
 
-        out["auth_type"] = capo_lambda.types.function_url_auth_type.deserialize_json(
+        out["auth_type"] = capo_lambda.types.function_url_auth_type._deserialize_json(
             data["AuthType"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CreateFunctionUrlConfigResponse:
     if data.get("Cors") is not None:
         import capo_lambda.types.cors
 
-        out["cors"] = capo_lambda.types.cors.deserialize_json(data["Cors"])
+        out["cors"] = capo_lambda.types.cors._deserialize_json(data["Cors"])
     if data.get("CreationTime") is not None:
         out["creation_time"] = data["CreationTime"]
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> CreateFunctionUrlConfigResponse:
     if data.get("InvokeMode") is not None:
         import capo_lambda.types.invoke_mode
 
-        out["invoke_mode"] = capo_lambda.types.invoke_mode.deserialize_json(
+        out["invoke_mode"] = capo_lambda.types.invoke_mode._deserialize_json(
             data["InvokeMode"]
         )
     return out

@@ -14,13 +14,13 @@ class SessionStorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionStorageConfiguration) -> dict:
+def _serialize_json(value: SessionStorageConfiguration) -> dict:
     out: dict = {}
     out["mountPath"] = value["mount_path"]
     return out
 
 
-def deserialize_json(data: dict) -> SessionStorageConfiguration:
+def _deserialize_json(data: dict) -> SessionStorageConfiguration:
     out: SessionStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("mountPath") is not None:
         out["mount_path"] = data["mountPath"]

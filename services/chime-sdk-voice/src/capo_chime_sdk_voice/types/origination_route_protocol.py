@@ -9,9 +9,9 @@ OriginationRouteProtocol: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OriginationRouteProtocol) -> str:
+def _serialize_json(value: OriginationRouteProtocol) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OriginationRouteProtocol:
+def _deserialize_json(data: str) -> OriginationRouteProtocol:
     return cast(OriginationRouteProtocol, data)

@@ -31,7 +31,7 @@ class AwsElasticsearchDomainServiceSoftwareOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElasticsearchDomainServiceSoftwareOptions) -> dict:
+def _serialize_json(value: AwsElasticsearchDomainServiceSoftwareOptions) -> dict:
     out: dict = {}
     if "automated_update_date" in value:
         out["AutomatedUpdateDate"] = value["automated_update_date"]
@@ -50,7 +50,7 @@ def serialize_json(value: AwsElasticsearchDomainServiceSoftwareOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElasticsearchDomainServiceSoftwareOptions:
+def _deserialize_json(data: dict) -> AwsElasticsearchDomainServiceSoftwareOptions:
     out: AwsElasticsearchDomainServiceSoftwareOptions = {}  # type: ignore[typeddict-item]
     if data.get("AutomatedUpdateDate") is not None:
         out["automated_update_date"] = data["AutomatedUpdateDate"]

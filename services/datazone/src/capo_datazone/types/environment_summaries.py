@@ -11,20 +11,21 @@ EnvironmentSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnvironmentSummaries:
+def _deserialize_json(data: list) -> EnvironmentSummaries:
     import capo_datazone.types.environment_summary
 
     out: EnvironmentSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.environment_summary.deserialize_json(item))
+        out.append(capo_datazone.types.environment_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: EnvironmentSummaries) -> list[Any]:
+def _redact_sensitive(value: EnvironmentSummaries) -> list[Any]:
     import capo_datazone.types.environment_summary
 
     return [
-        capo_datazone.types.environment_summary.redact_sensitive(item) for item in value
+        capo_datazone.types.environment_summary._redact_sensitive(item)
+        for item in value
     ]

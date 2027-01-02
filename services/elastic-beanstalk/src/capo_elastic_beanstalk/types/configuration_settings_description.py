@@ -55,7 +55,7 @@ class ConfigurationSettingsDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ConfigurationSettingsDescription:
+def _deserialize_query(el: Element) -> ConfigurationSettingsDescription:
     out: ConfigurationSettingsDescription = {}  # type: ignore[typeddict-item]
     child_solution_stack_name = el.find("SolutionStackName")
     if child_solution_stack_name is not None:
@@ -80,7 +80,7 @@ def deserialize_query(el: Element) -> ConfigurationSettingsDescription:
         import capo_elastic_beanstalk.types.configuration_deployment_status
 
         out["deployment_status"] = (
-            capo_elastic_beanstalk.types.configuration_deployment_status.deserialize_query(
+            capo_elastic_beanstalk.types.configuration_deployment_status._deserialize_query(
                 child_deployment_status
             )
         )
@@ -89,7 +89,7 @@ def deserialize_query(el: Element) -> ConfigurationSettingsDescription:
         import capo_elastic_beanstalk.types.creation_date
 
         out["date_created"] = (
-            capo_elastic_beanstalk.types.creation_date.deserialize_query(
+            capo_elastic_beanstalk.types.creation_date._deserialize_query(
                 child_date_created
             )
         )
@@ -98,7 +98,7 @@ def deserialize_query(el: Element) -> ConfigurationSettingsDescription:
         import capo_elastic_beanstalk.types.update_date
 
         out["date_updated"] = (
-            capo_elastic_beanstalk.types.update_date.deserialize_query(
+            capo_elastic_beanstalk.types.update_date._deserialize_query(
                 child_date_updated
             )
         )
@@ -107,7 +107,7 @@ def deserialize_query(el: Element) -> ConfigurationSettingsDescription:
         import capo_elastic_beanstalk.types.configuration_option_settings_list
 
         out["option_settings"] = (
-            capo_elastic_beanstalk.types.configuration_option_settings_list.deserialize_query(
+            capo_elastic_beanstalk.types.configuration_option_settings_list._deserialize_query(
                 child_option_settings
             )
         )

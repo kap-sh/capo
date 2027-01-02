@@ -111,10 +111,10 @@ def build_request(
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     payload_root = Element("_")
-    capo_s3.types.accelerate_configuration.serialize_xml(
+    capo_s3.types.accelerate_configuration._serialize_xml(
         input_["accelerate_configuration"], payload_root, "AccelerateConfiguration"
     )
     body: bytes | None = tostring(payload_root[0])

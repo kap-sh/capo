@@ -18,7 +18,7 @@ class DeleteKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteKeyResponse:
+def _deserialize_json(data: dict) -> DeleteKeyResponse:
     out: DeleteKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ItemCount") is not None:
         out["item_count"] = data["ItemCount"]

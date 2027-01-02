@@ -25,7 +25,7 @@ class CreatePolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreatePolicyInput) -> dict:
+def _serialize_aws_json_1_0(value: CreatePolicyInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: CreatePolicyInput) -> dict:
     import capo_verifiedpermissions.types.policy_definition
 
     out["definition"] = (
-        capo_verifiedpermissions.types.policy_definition.serialize_aws_json_1_0(
+        capo_verifiedpermissions.types.policy_definition._serialize_aws_json_1_0(
             value["definition"]
         )
     )
@@ -42,13 +42,13 @@ def serialize_aws_json_1_0(value: CreatePolicyInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreatePolicyInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePolicyInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         import capo_verifiedpermissions.types.policy_definition
 
         out["definition"] = (
-            capo_verifiedpermissions.types.policy_definition.redact_sensitive(
+            capo_verifiedpermissions.types.policy_definition._redact_sensitive(
                 value["definition"]
             )
         )

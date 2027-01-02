@@ -16,13 +16,13 @@ class CreateIntermediateTableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIntermediateTableOutput:
+def _deserialize_json(data: dict) -> CreateIntermediateTableOutput:
     out: CreateIntermediateTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("intermediateTable") is not None:
         import capo_cleanrooms.types.intermediate_table
 
         out["intermediate_table"] = (
-            capo_cleanrooms.types.intermediate_table.deserialize_json(
+            capo_cleanrooms.types.intermediate_table._deserialize_json(
                 data["intermediateTable"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> CreateIntermediateTableOutput:
     return out
 
 
-def redact_sensitive(value: CreateIntermediateTableOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIntermediateTableOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "intermediate_table" in value:
         import capo_cleanrooms.types.intermediate_table
 
         out["intermediate_table"] = (
-            capo_cleanrooms.types.intermediate_table.redact_sensitive(
+            capo_cleanrooms.types.intermediate_table._redact_sensitive(
                 value["intermediate_table"]
             )
         )

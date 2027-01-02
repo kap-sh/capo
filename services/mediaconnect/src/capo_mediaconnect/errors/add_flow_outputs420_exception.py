@@ -11,7 +11,7 @@ class AddFlowOutputs420Exception_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddFlowOutputs420Exception_:
+def _deserialize_json(data: dict) -> AddFlowOutputs420Exception_:
     out: AddFlowOutputs420Exception_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -41,7 +41,7 @@ class AddFlowOutputs420Exception(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "AddFlowOutputs420Exception":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

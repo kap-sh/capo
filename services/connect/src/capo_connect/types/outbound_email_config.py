@@ -16,14 +16,14 @@ class OutboundEmailConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutboundEmailConfig) -> dict:
+def _serialize_json(value: OutboundEmailConfig) -> dict:
     out: dict = {}
     if "outbound_email_address_id" in value:
         out["OutboundEmailAddressId"] = value["outbound_email_address_id"]
     return out
 
 
-def deserialize_json(data: dict) -> OutboundEmailConfig:
+def _deserialize_json(data: dict) -> OutboundEmailConfig:
     out: OutboundEmailConfig = {}  # type: ignore[typeddict-item]
     if data.get("OutboundEmailAddressId") is not None:
         out["outbound_email_address_id"] = data["OutboundEmailAddressId"]

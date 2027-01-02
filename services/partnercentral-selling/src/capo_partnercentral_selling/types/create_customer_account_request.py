@@ -34,13 +34,13 @@ class CreateCustomerAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateCustomerAccountRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateCustomerAccountRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     import capo_partnercentral_selling.types.customer_account_data
 
     out["Account"] = (
-        capo_partnercentral_selling.types.customer_account_data.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.customer_account_data._serialize_aws_json_1_0(
             value["account"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: CreateCustomerAccountRequest) -> dict:
         import capo_partnercentral_selling.types.customer_account_tag_list
 
         out["Tags"] = (
-            capo_partnercentral_selling.types.customer_account_tag_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_account_tag_list._serialize_aws_json_1_0(
                 value["tags"]
             )
         )
@@ -59,13 +59,13 @@ def serialize_aws_json_1_0(value: CreateCustomerAccountRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateCustomerAccountRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCustomerAccountRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account" in value:
         import capo_partnercentral_selling.types.customer_account_data
 
         out["account"] = (
-            capo_partnercentral_selling.types.customer_account_data.redact_sensitive(
+            capo_partnercentral_selling.types.customer_account_data._redact_sensitive(
                 value["account"]
             )
         )

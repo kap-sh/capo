@@ -20,21 +20,21 @@ class Suggestion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Suggestion:
+def _deserialize_aws_json_1_1(data: dict) -> Suggestion:
     out: Suggestion = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Value") is not None:
         import capo_kendra.types.suggestion_value
 
-        out["value"] = capo_kendra.types.suggestion_value.deserialize_aws_json_1_1(
+        out["value"] = capo_kendra.types.suggestion_value._deserialize_aws_json_1_1(
             data["Value"]
         )
     if data.get("SourceDocuments") is not None:
         import capo_kendra.types.source_documents
 
         out["source_documents"] = (
-            capo_kendra.types.source_documents.deserialize_aws_json_1_1(
+            capo_kendra.types.source_documents._deserialize_aws_json_1_1(
                 data["SourceDocuments"]
             )
         )

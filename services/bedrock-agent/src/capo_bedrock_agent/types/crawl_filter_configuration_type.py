@@ -6,9 +6,9 @@ CrawlFilterConfigurationType: TypeAlias = Literal["PATTERN",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrawlFilterConfigurationType) -> str:
+def _serialize_json(value: CrawlFilterConfigurationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CrawlFilterConfigurationType:
+def _deserialize_json(data: str) -> CrawlFilterConfigurationType:
     return cast(CrawlFilterConfigurationType, data)

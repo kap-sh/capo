@@ -16,26 +16,26 @@ class SignInPolicyType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SignInPolicyType) -> dict:
+def _serialize_aws_json_1_1(value: SignInPolicyType) -> dict:
     out: dict = {}
     if "allowed_first_auth_factors" in value:
         import capo_cognito_identity_provider.types.allowed_first_auth_factors_list_type
 
         out["AllowedFirstAuthFactors"] = (
-            capo_cognito_identity_provider.types.allowed_first_auth_factors_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.allowed_first_auth_factors_list_type._serialize_aws_json_1_1(
                 value["allowed_first_auth_factors"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SignInPolicyType:
+def _deserialize_aws_json_1_1(data: dict) -> SignInPolicyType:
     out: SignInPolicyType = {}  # type: ignore[typeddict-item]
     if data.get("AllowedFirstAuthFactors") is not None:
         import capo_cognito_identity_provider.types.allowed_first_auth_factors_list_type
 
         out["allowed_first_auth_factors"] = (
-            capo_cognito_identity_provider.types.allowed_first_auth_factors_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.allowed_first_auth_factors_list_type._deserialize_aws_json_1_1(
                 data["AllowedFirstAuthFactors"]
             )
         )

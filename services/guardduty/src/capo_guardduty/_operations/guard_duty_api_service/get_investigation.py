@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_guardduty.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_guardduty.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_guardduty.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_guardduty.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_guardduty.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_guardduty.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_guardduty.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_guardduty.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_guardduty.types.get_investigation_response.GetInvestigationResponse:
     out: capo_guardduty.types.get_investigation_response.GetInvestigationResponse = (
-        capo_guardduty.types.get_investigation_response.deserialize_json(
+        capo_guardduty.types.get_investigation_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_guardduty.types.get_investigation_response.GetInvestigationResponse:
     out: capo_guardduty.types.get_investigation_response.GetInvestigationResponse = (
-        capo_guardduty.types.get_investigation_response.deserialize_json(
+        capo_guardduty.types.get_investigation_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -129,7 +129,7 @@ def build_request(
         params.append(
             (
                 "summaryFormat",
-                capo_guardduty.types.summary_format.serialize_json(
+                capo_guardduty.types.summary_format._serialize_json(
                     input_["summary_format"]
                 ),
             )

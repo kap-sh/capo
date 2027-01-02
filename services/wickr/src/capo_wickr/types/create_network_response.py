@@ -19,7 +19,7 @@ class CreateNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateNetworkResponse:
+def _deserialize_json(data: dict) -> CreateNetworkResponse:
     out: CreateNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("networkId") is not None:
         out["network_id"] = data["networkId"]

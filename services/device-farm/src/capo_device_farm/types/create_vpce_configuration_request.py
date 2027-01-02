@@ -27,7 +27,7 @@ class CreateVPCEConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateVPCEConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateVPCEConfigurationRequest) -> dict:
     out: dict = {}
     out["vpceConfigurationName"] = value["vpce_configuration_name"]
     out["vpceServiceName"] = value["vpce_service_name"]

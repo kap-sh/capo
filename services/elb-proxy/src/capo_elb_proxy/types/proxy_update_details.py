@@ -21,12 +21,12 @@ ProxyUpdateDetails: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProxyUpdateDetails:
+def _deserialize_cbor(data: dict) -> ProxyUpdateDetails:
     if data.get("configuration") is not None:
         import capo_elb_proxy.types.proxy_configuration_update_details
 
         return {
-            "configuration": capo_elb_proxy.types.proxy_configuration_update_details.deserialize_cbor(
+            "configuration": capo_elb_proxy.types.proxy_configuration_update_details._deserialize_cbor(
                 data["configuration"]
             )
         }

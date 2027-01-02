@@ -22,7 +22,7 @@ class TransitGatewayConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransitGatewayConfiguration) -> dict:
+def _serialize_json(value: TransitGatewayConfiguration) -> dict:
     out: dict = {}
     out["transitGatewayID"] = value["transit_gateway_id"]
     out["routableCIDRSpace"] = value["routable_cidr_space"]
@@ -30,14 +30,14 @@ def serialize_json(value: TransitGatewayConfiguration) -> dict:
         import capo_finspace.types.network_acl_configuration
 
         out["attachmentNetworkAclConfiguration"] = (
-            capo_finspace.types.network_acl_configuration.serialize_json(
+            capo_finspace.types.network_acl_configuration._serialize_json(
                 value["attachment_network_acl_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TransitGatewayConfiguration:
+def _deserialize_json(data: dict) -> TransitGatewayConfiguration:
     out: TransitGatewayConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("transitGatewayID") is not None:
         out["transit_gateway_id"] = data["transitGatewayID"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> TransitGatewayConfiguration:
         import capo_finspace.types.network_acl_configuration
 
         out["attachment_network_acl_configuration"] = (
-            capo_finspace.types.network_acl_configuration.deserialize_json(
+            capo_finspace.types.network_acl_configuration._deserialize_json(
                 data["attachmentNetworkAclConfiguration"]
             )
         )

@@ -14,7 +14,7 @@ class StopEdgePackagingJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopEdgePackagingJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopEdgePackagingJobRequest) -> dict:
     out: dict = {}
     if "edge_packaging_job_name" in value:
         out["EdgePackagingJobName"] = value["edge_packaging_job_name"]

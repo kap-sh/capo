@@ -25,42 +25,42 @@ class KeyAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KeyAttributes) -> dict:
+def _serialize_aws_json_1_0(value: KeyAttributes) -> dict:
     out: dict = {}
     import capo_payment_cryptography.types.key_usage
 
-    out["KeyUsage"] = capo_payment_cryptography.types.key_usage.serialize_aws_json_1_0(
+    out["KeyUsage"] = capo_payment_cryptography.types.key_usage._serialize_aws_json_1_0(
         value["key_usage"]
     )
     import capo_payment_cryptography.types.key_class
 
-    out["KeyClass"] = capo_payment_cryptography.types.key_class.serialize_aws_json_1_0(
+    out["KeyClass"] = capo_payment_cryptography.types.key_class._serialize_aws_json_1_0(
         value["key_class"]
     )
     import capo_payment_cryptography.types.key_algorithm
 
     out["KeyAlgorithm"] = (
-        capo_payment_cryptography.types.key_algorithm.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.key_algorithm._serialize_aws_json_1_0(
             value["key_algorithm"]
         )
     )
     import capo_payment_cryptography.types.key_modes_of_use
 
     out["KeyModesOfUse"] = (
-        capo_payment_cryptography.types.key_modes_of_use.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.key_modes_of_use._serialize_aws_json_1_0(
             value["key_modes_of_use"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> KeyAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> KeyAttributes:
     out: KeyAttributes = {}  # type: ignore[typeddict-item]
     if data.get("KeyUsage") is not None:
         import capo_payment_cryptography.types.key_usage
 
         out["key_usage"] = (
-            capo_payment_cryptography.types.key_usage.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_usage._deserialize_aws_json_1_0(
                 data["KeyUsage"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyAttributes:
         import capo_payment_cryptography.types.key_class
 
         out["key_class"] = (
-            capo_payment_cryptography.types.key_class.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_class._deserialize_aws_json_1_0(
                 data["KeyClass"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyAttributes:
         import capo_payment_cryptography.types.key_algorithm
 
         out["key_algorithm"] = (
-            capo_payment_cryptography.types.key_algorithm.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_algorithm._deserialize_aws_json_1_0(
                 data["KeyAlgorithm"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyAttributes:
         import capo_payment_cryptography.types.key_modes_of_use
 
         out["key_modes_of_use"] = (
-            capo_payment_cryptography.types.key_modes_of_use.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_modes_of_use._deserialize_aws_json_1_0(
                 data["KeyModesOfUse"]
             )
         )

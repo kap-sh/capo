@@ -26,13 +26,13 @@ class ConfigurationOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationOverrides) -> dict:
+def _serialize_json(value: ConfigurationOverrides) -> dict:
     out: dict = {}
     if "application_configuration" in value:
         import capo_emr_serverless.types.configuration_list
 
         out["applicationConfiguration"] = (
-            capo_emr_serverless.types.configuration_list.serialize_json(
+            capo_emr_serverless.types.configuration_list._serialize_json(
                 value["application_configuration"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ConfigurationOverrides) -> dict:
         import capo_emr_serverless.types.monitoring_configuration
 
         out["monitoringConfiguration"] = (
-            capo_emr_serverless.types.monitoring_configuration.serialize_json(
+            capo_emr_serverless.types.monitoring_configuration._serialize_json(
                 value["monitoring_configuration"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: ConfigurationOverrides) -> dict:
         import capo_emr_serverless.types.disk_encryption_configuration
 
         out["diskEncryptionConfiguration"] = (
-            capo_emr_serverless.types.disk_encryption_configuration.serialize_json(
+            capo_emr_serverless.types.disk_encryption_configuration._serialize_json(
                 value["disk_encryption_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConfigurationOverrides:
+def _deserialize_json(data: dict) -> ConfigurationOverrides:
     out: ConfigurationOverrides = {}  # type: ignore[typeddict-item]
     if data.get("applicationConfiguration") is not None:
         import capo_emr_serverless.types.configuration_list
 
         out["application_configuration"] = (
-            capo_emr_serverless.types.configuration_list.deserialize_json(
+            capo_emr_serverless.types.configuration_list._deserialize_json(
                 data["applicationConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ConfigurationOverrides:
         import capo_emr_serverless.types.monitoring_configuration
 
         out["monitoring_configuration"] = (
-            capo_emr_serverless.types.monitoring_configuration.deserialize_json(
+            capo_emr_serverless.types.monitoring_configuration._deserialize_json(
                 data["monitoringConfiguration"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_json(data: dict) -> ConfigurationOverrides:
         import capo_emr_serverless.types.disk_encryption_configuration
 
         out["disk_encryption_configuration"] = (
-            capo_emr_serverless.types.disk_encryption_configuration.deserialize_json(
+            capo_emr_serverless.types.disk_encryption_configuration._deserialize_json(
                 data["diskEncryptionConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ConfigurationOverrides) -> dict[str, Any]:
+def _redact_sensitive(value: ConfigurationOverrides) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "application_configuration" in value:
         import capo_emr_serverless.types.configuration_list
 
         out["application_configuration"] = (
-            capo_emr_serverless.types.configuration_list.redact_sensitive(
+            capo_emr_serverless.types.configuration_list._redact_sensitive(
                 value["application_configuration"]
             )
         )

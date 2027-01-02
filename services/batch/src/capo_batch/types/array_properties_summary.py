@@ -24,7 +24,7 @@ class ArrayPropertiesSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ArrayPropertiesSummary:
+def _deserialize_json(data: dict) -> ArrayPropertiesSummary:
     out: ArrayPropertiesSummary = {}  # type: ignore[typeddict-item]
     if data.get("size") is not None:
         out["size"] = data["size"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ArrayPropertiesSummary:
         import capo_batch.types.array_job_status_summary
 
         out["status_summary"] = (
-            capo_batch.types.array_job_status_summary.deserialize_json(
+            capo_batch.types.array_job_status_summary._deserialize_json(
                 data["statusSummary"]
             )
         )

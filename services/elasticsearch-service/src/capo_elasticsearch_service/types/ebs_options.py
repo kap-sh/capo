@@ -28,15 +28,17 @@ class EBSOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EBSOptions) -> dict:
+def _serialize_json(value: EBSOptions) -> dict:
     out: dict = {}
     if "ebs_enabled" in value:
         out["EBSEnabled"] = value["ebs_enabled"]
     if "volume_type" in value:
         import capo_elasticsearch_service.types.volume_type
 
-        out["VolumeType"] = capo_elasticsearch_service.types.volume_type.serialize_json(
-            value["volume_type"]
+        out["VolumeType"] = (
+            capo_elasticsearch_service.types.volume_type._serialize_json(
+                value["volume_type"]
+            )
         )
     if "volume_size" in value:
         out["VolumeSize"] = value["volume_size"]
@@ -47,7 +49,7 @@ def serialize_json(value: EBSOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EBSOptions:
+def _deserialize_json(data: dict) -> EBSOptions:
     out: EBSOptions = {}  # type: ignore[typeddict-item]
     if data.get("EBSEnabled") is not None:
         out["ebs_enabled"] = data["EBSEnabled"]
@@ -55,7 +57,7 @@ def deserialize_json(data: dict) -> EBSOptions:
         import capo_elasticsearch_service.types.volume_type
 
         out["volume_type"] = (
-            capo_elasticsearch_service.types.volume_type.deserialize_json(
+            capo_elasticsearch_service.types.volume_type._deserialize_json(
                 data["VolumeType"]
             )
         )

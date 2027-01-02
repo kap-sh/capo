@@ -16,6 +16,6 @@ class DescribeProfilingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeProfilingGroupRequest) -> dict:
+def _serialize_json(value: DescribeProfilingGroupRequest) -> dict:
     out: dict = {}
     return out

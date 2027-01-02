@@ -11,7 +11,7 @@ CustomKeyStoresList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CustomKeyStoresList:
+def _deserialize_aws_json_1_1(data: list) -> CustomKeyStoresList:
     import capo_kms.types.custom_key_stores_list_entry
 
     out: CustomKeyStoresList = []
@@ -19,15 +19,15 @@ def deserialize_aws_json_1_1(data: list) -> CustomKeyStoresList:
         if item is None:
             continue
         out.append(
-            capo_kms.types.custom_key_stores_list_entry.deserialize_aws_json_1_1(item)
+            capo_kms.types.custom_key_stores_list_entry._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: CustomKeyStoresList) -> list[Any]:
+def _redact_sensitive(value: CustomKeyStoresList) -> list[Any]:
     import capo_kms.types.custom_key_stores_list_entry
 
     return [
-        capo_kms.types.custom_key_stores_list_entry.redact_sensitive(item)
+        capo_kms.types.custom_key_stores_list_entry._redact_sensitive(item)
         for item in value
     ]

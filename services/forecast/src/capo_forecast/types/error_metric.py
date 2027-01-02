@@ -23,7 +23,7 @@ class ErrorMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ErrorMetric:
+def _deserialize_aws_json_1_1(data: dict) -> ErrorMetric:
     out: ErrorMetric = {}  # type: ignore[typeddict-item]
     if data.get("ForecastType") is not None:
         out["forecast_type"] = data["ForecastType"]

@@ -14,12 +14,12 @@ class ModelInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelInput) -> dict:
+def _serialize_json(value: ModelInput) -> dict:
     out: dict = {}
     import capo_sagemakertrainingsessionruntime.types.encoded_text_chunk_list
 
     out["chunks"] = (
-        capo_sagemakertrainingsessionruntime.types.encoded_text_chunk_list.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.encoded_text_chunk_list._serialize_json(
             value["chunks"]
         )
     )

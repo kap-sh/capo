@@ -30,7 +30,7 @@ class CreateResponderGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateResponderGatewayResponse:
+def _deserialize_json(data: dict) -> CreateResponderGatewayResponse:
     out: CreateResponderGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:
         out["gateway_id"] = data["gatewayId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> CreateResponderGatewayResponse:
     if data.get("status") is not None:
         import capo_rtbfabric.types.responder_gateway_status
 
-        out["status"] = capo_rtbfabric.types.responder_gateway_status.deserialize_json(
+        out["status"] = capo_rtbfabric.types.responder_gateway_status._deserialize_json(
             data["status"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> CreateResponderGatewayResponse:
     if data.get("listenerConfig") is not None:
         import capo_rtbfabric.types.listener_config
 
-        out["listener_config"] = capo_rtbfabric.types.listener_config.deserialize_json(
+        out["listener_config"] = capo_rtbfabric.types.listener_config._deserialize_json(
             data["listenerConfig"]
         )
     if data.get("externalInboundEndpoint") is not None:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> CreateResponderGatewayResponse:
         import capo_rtbfabric.types.client_routing_policy
 
         out["client_routing_policy"] = (
-            capo_rtbfabric.types.client_routing_policy.deserialize_json(
+            capo_rtbfabric.types.client_routing_policy._deserialize_json(
                 data["clientRoutingPolicy"]
             )
         )

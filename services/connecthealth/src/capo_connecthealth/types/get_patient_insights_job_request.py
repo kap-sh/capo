@@ -17,6 +17,6 @@ class GetPatientInsightsJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPatientInsightsJobRequest) -> dict:
+def _serialize_json(value: GetPatientInsightsJobRequest) -> dict:
     out: dict = {}
     return out

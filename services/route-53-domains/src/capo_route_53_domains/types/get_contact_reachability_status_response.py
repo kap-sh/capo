@@ -19,7 +19,7 @@ class GetContactReachabilityStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetContactReachabilityStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetContactReachabilityStatusResponse:
     out: GetContactReachabilityStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContactReachabilityStatusResponse
         import capo_route_53_domains.types.reachability_status
 
         out["status"] = (
-            capo_route_53_domains.types.reachability_status.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.reachability_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContactReachabilityStatusResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetContactReachabilityStatusResponse:
+def _deserialize_cbor(data: dict) -> GetContactReachabilityStatusResponse:
     out: GetContactReachabilityStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> GetContactReachabilityStatusResponse:
         import capo_route_53_domains.types.reachability_status
 
         out["status"] = (
-            capo_route_53_domains.types.reachability_status.deserialize_cbor(
+            capo_route_53_domains.types.reachability_status._deserialize_cbor(
                 data["status"]
             )
         )

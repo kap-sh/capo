@@ -35,7 +35,7 @@ class WorkspaceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkspaceSummary:
+def _deserialize_json(data: dict) -> WorkspaceSummary:
     out: WorkspaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:
         out["workspace_id"] = data["workspaceId"]
@@ -50,13 +50,15 @@ def deserialize_json(data: dict) -> WorkspaceSummary:
     if data.get("status") is not None:
         import capo_amp.types.workspace_status
 
-        out["status"] = capo_amp.types.workspace_status.deserialize_json(data["status"])
+        out["status"] = capo_amp.types.workspace_status._deserialize_json(
+            data["status"]
+        )
     else:
         raise DeserializationError("WorkspaceSummary.status required")
     if data.get("createdAt") is not None:
         import capo_amp.types._prelude.timestamp
 
-        out["created_at"] = capo_amp.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amp.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -66,7 +68,7 @@ def deserialize_json(data: dict) -> WorkspaceSummary:
     if data.get("tags") is not None:
         import capo_amp.types.tag_map
 
-        out["tags"] = capo_amp.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_amp.types.tag_map._deserialize_json(data["tags"])
     if data.get("kmsKeyArn") is not None:
         out["kms_key_arn"] = data["kmsKeyArn"]
     return out

@@ -18,7 +18,7 @@ class DeleteKeyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteKeyInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteKeyInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     if "delete_key_in_days" in value:

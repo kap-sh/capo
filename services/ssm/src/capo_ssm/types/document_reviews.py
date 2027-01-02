@@ -19,18 +19,18 @@ class DocumentReviews(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentReviews) -> dict:
+def _serialize_aws_json_1_1(value: DocumentReviews) -> dict:
     out: dict = {}
     import capo_ssm.types.document_review_action
 
-    out["Action"] = capo_ssm.types.document_review_action.serialize_aws_json_1_1(
+    out["Action"] = capo_ssm.types.document_review_action._serialize_aws_json_1_1(
         value["action"]
     )
     if "comment" in value:
         import capo_ssm.types.document_review_comment_list
 
         out["Comment"] = (
-            capo_ssm.types.document_review_comment_list.serialize_aws_json_1_1(
+            capo_ssm.types.document_review_comment_list._serialize_aws_json_1_1(
                 value["comment"]
             )
         )

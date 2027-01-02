@@ -34,7 +34,7 @@ ListEntitiesFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEntitiesFilter) -> dict:
+def _serialize_json(value: ListEntitiesFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ListEntitiesFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"

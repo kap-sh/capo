@@ -32,7 +32,7 @@ class ModifyRuleInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyRuleInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -41,19 +41,19 @@ def serialize_query(
     if "conditions" in value:
         import capo_elastic_load_balancing_v2.types.rule_condition_list
 
-        capo_elastic_load_balancing_v2.types.rule_condition_list.serialize_query(
+        capo_elastic_load_balancing_v2.types.rule_condition_list._serialize_query(
             value["conditions"], pairs, f"{key_prefix}Conditions"
         )
     if "actions" in value:
         import capo_elastic_load_balancing_v2.types.actions
 
-        capo_elastic_load_balancing_v2.types.actions.serialize_query(
+        capo_elastic_load_balancing_v2.types.actions._serialize_query(
             value["actions"], pairs, f"{key_prefix}Actions"
         )
     if "transforms" in value:
         import capo_elastic_load_balancing_v2.types.rule_transform_list
 
-        capo_elastic_load_balancing_v2.types.rule_transform_list.serialize_query(
+        capo_elastic_load_balancing_v2.types.rule_transform_list._serialize_query(
             value["transforms"], pairs, f"{key_prefix}Transforms"
         )
     if "reset_transforms" in value:

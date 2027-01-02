@@ -10,18 +10,18 @@ VerifyMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VerifyMode) -> str:
+def _serialize_aws_json_1_1(value: VerifyMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> VerifyMode:
+def _deserialize_aws_json_1_1(data: str) -> VerifyMode:
     return cast(VerifyMode, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VerifyMode) -> str:
+def _serialize_cbor(value: VerifyMode) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> VerifyMode:
+def _deserialize_cbor(data: str) -> VerifyMode:
     return cast(VerifyMode, data)

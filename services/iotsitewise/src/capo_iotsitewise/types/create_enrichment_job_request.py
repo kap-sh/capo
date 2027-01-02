@@ -22,12 +22,12 @@ class CreateEnrichmentJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnrichmentJobRequest) -> dict:
+def _serialize_json(value: CreateEnrichmentJobRequest) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.enrichment_job_configuration
 
     out["jobConfiguration"] = (
-        capo_iotsitewise.types.enrichment_job_configuration.serialize_json(
+        capo_iotsitewise.types.enrichment_job_configuration._serialize_json(
             value["job_configuration"]
         )
     )

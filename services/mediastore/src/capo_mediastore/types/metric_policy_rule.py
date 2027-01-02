@@ -17,14 +17,14 @@ class MetricPolicyRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricPolicyRule) -> dict:
+def _serialize_aws_json_1_1(value: MetricPolicyRule) -> dict:
     out: dict = {}
     out["ObjectGroup"] = value["object_group"]
     out["ObjectGroupName"] = value["object_group_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetricPolicyRule:
+def _deserialize_aws_json_1_1(data: dict) -> MetricPolicyRule:
     out: MetricPolicyRule = {}  # type: ignore[typeddict-item]
     if data.get("ObjectGroup") is not None:
         out["object_group"] = data["ObjectGroup"]

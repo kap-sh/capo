@@ -6,5 +6,5 @@ InboundMessageSourceType: TypeAlias = Literal["RAW",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboundMessageSourceType) -> str:
+def _serialize_json(value: InboundMessageSourceType) -> str:
     return value

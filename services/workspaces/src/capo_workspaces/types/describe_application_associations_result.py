@@ -19,13 +19,13 @@ class DescribeApplicationAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationAssociationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeApplicationAssociationsResult:
     out: DescribeApplicationAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Associations") is not None:
         import capo_workspaces.types.application_resource_association_list
 
         out["associations"] = (
-            capo_workspaces.types.application_resource_association_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.application_resource_association_list._deserialize_aws_json_1_1(
                 data["Associations"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationAssociationsResul
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeApplicationAssociationsResult:
+def _deserialize_cbor(data: dict) -> DescribeApplicationAssociationsResult:
     out: DescribeApplicationAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Associations") is not None:
         import capo_workspaces.types.application_resource_association_list
 
         out["associations"] = (
-            capo_workspaces.types.application_resource_association_list.deserialize_cbor(
+            capo_workspaces.types.application_resource_association_list._deserialize_cbor(
                 data["Associations"]
             )
         )

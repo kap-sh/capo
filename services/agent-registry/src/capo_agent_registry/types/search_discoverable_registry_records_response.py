@@ -19,13 +19,13 @@ class SearchDiscoverableRegistryRecordsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchDiscoverableRegistryRecordsResponse:
+def _deserialize_json(data: dict) -> SearchDiscoverableRegistryRecordsResponse:
     out: SearchDiscoverableRegistryRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryRecords") is not None:
         import capo_agent_registry.types.registry_record_summary_list
 
         out["registry_records"] = (
-            capo_agent_registry.types.registry_record_summary_list.deserialize_json(
+            capo_agent_registry.types.registry_record_summary_list._deserialize_json(
                 data["registryRecords"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> SearchDiscoverableRegistryRecordsResponse:
     if data.get("searchType") is not None:
         import capo_agent_registry.types.search_type
 
-        out["search_type"] = capo_agent_registry.types.search_type.deserialize_json(
+        out["search_type"] = capo_agent_registry.types.search_type._deserialize_json(
             data["searchType"]
         )
     if data.get("nextToken") is not None:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> SearchDiscoverableRegistryRecordsResponse:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: SearchDiscoverableRegistryRecordsResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -50,7 +50,7 @@ def redact_sensitive(
         import capo_agent_registry.types.registry_record_summary_list
 
         out["registry_records"] = (
-            capo_agent_registry.types.registry_record_summary_list.redact_sensitive(
+            capo_agent_registry.types.registry_record_summary_list._redact_sensitive(
                 value["registry_records"]
             )
         )

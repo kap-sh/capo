@@ -36,7 +36,7 @@ class LaunchTemplateOverrides(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LaunchTemplateOverrides, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -47,7 +47,7 @@ def serialize_query(
     if "launch_template_specification" in value:
         import capo_auto_scaling.types.launch_template_specification
 
-        capo_auto_scaling.types.launch_template_specification.serialize_query(
+        capo_auto_scaling.types.launch_template_specification._serialize_query(
             value["launch_template_specification"],
             pairs,
             f"{key_prefix}LaunchTemplateSpecification",
@@ -55,14 +55,14 @@ def serialize_query(
     if "instance_requirements" in value:
         import capo_auto_scaling.types.instance_requirements
 
-        capo_auto_scaling.types.instance_requirements.serialize_query(
+        capo_auto_scaling.types.instance_requirements._serialize_query(
             value["instance_requirements"], pairs, f"{key_prefix}InstanceRequirements"
         )
     if "image_id" in value:
         pairs.append((f"{key_prefix}ImageId", str(value["image_id"])))
 
 
-def deserialize_query(el: Element) -> LaunchTemplateOverrides:
+def _deserialize_query(el: Element) -> LaunchTemplateOverrides:
     out: LaunchTemplateOverrides = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("InstanceType")
     if child_instance_type is not None:
@@ -75,7 +75,7 @@ def deserialize_query(el: Element) -> LaunchTemplateOverrides:
         import capo_auto_scaling.types.launch_template_specification
 
         out["launch_template_specification"] = (
-            capo_auto_scaling.types.launch_template_specification.deserialize_query(
+            capo_auto_scaling.types.launch_template_specification._deserialize_query(
                 child_launch_template_specification
             )
         )
@@ -84,7 +84,7 @@ def deserialize_query(el: Element) -> LaunchTemplateOverrides:
         import capo_auto_scaling.types.instance_requirements
 
         out["instance_requirements"] = (
-            capo_auto_scaling.types.instance_requirements.deserialize_query(
+            capo_auto_scaling.types.instance_requirements._deserialize_query(
                 child_instance_requirements
             )
         )

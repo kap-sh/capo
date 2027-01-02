@@ -21,14 +21,14 @@ class ConflictException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConflictException_:
+def _deserialize_json(data: dict) -> ConflictException_:
     out: ConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
     if data.get("Reason") is not None:
         import capo_rbin.types.conflict_exception_reason
 
-        out["reason"] = capo_rbin.types.conflict_exception_reason.deserialize_json(
+        out["reason"] = capo_rbin.types.conflict_exception_reason._deserialize_json(
             data["Reason"]
         )
     return out
@@ -57,7 +57,7 @@ class ConflictException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ConflictException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

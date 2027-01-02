@@ -65,7 +65,7 @@ class GetEarthObservationJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEarthObservationJobOutput:
+def _deserialize_json(data: dict) -> GetEarthObservationJobOutput:
     out: GetEarthObservationJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> GetEarthObservationJobOutput:
         import capo_sagemaker_geospatial.types.input_config_output
 
         out["input_config"] = (
-            capo_sagemaker_geospatial.types.input_config_output.deserialize_json(
+            capo_sagemaker_geospatial.types.input_config_output._deserialize_json(
                 data["InputConfig"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> GetEarthObservationJobOutput:
         import capo_sagemaker_geospatial.types.job_config_input
 
         out["job_config"] = (
-            capo_sagemaker_geospatial.types.job_config_input.deserialize_json(
+            capo_sagemaker_geospatial.types.job_config_input._deserialize_json(
                 data["JobConfig"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> GetEarthObservationJobOutput:
         import capo_sagemaker_geospatial.types.earth_observation_job_output_bands
 
         out["output_bands"] = (
-            capo_sagemaker_geospatial.types.earth_observation_job_output_bands.deserialize_json(
+            capo_sagemaker_geospatial.types.earth_observation_job_output_bands._deserialize_json(
                 data["OutputBands"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> GetEarthObservationJobOutput:
         import capo_sagemaker_geospatial.types.earth_observation_job_error_details
 
         out["error_details"] = (
-            capo_sagemaker_geospatial.types.earth_observation_job_error_details.deserialize_json(
+            capo_sagemaker_geospatial.types.earth_observation_job_error_details._deserialize_json(
                 data["ErrorDetails"]
             )
         )
@@ -141,26 +141,26 @@ def deserialize_json(data: dict) -> GetEarthObservationJobOutput:
         import capo_sagemaker_geospatial.types.export_error_details
 
         out["export_error_details"] = (
-            capo_sagemaker_geospatial.types.export_error_details.deserialize_json(
+            capo_sagemaker_geospatial.types.export_error_details._deserialize_json(
                 data["ExportErrorDetails"]
             )
         )
     if data.get("Tags") is not None:
         import capo_sagemaker_geospatial.types.tags
 
-        out["tags"] = capo_sagemaker_geospatial.types.tags.deserialize_json(
+        out["tags"] = capo_sagemaker_geospatial.types.tags._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: GetEarthObservationJobOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetEarthObservationJobOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_config" in value:
         import capo_sagemaker_geospatial.types.input_config_output
 
         out["input_config"] = (
-            capo_sagemaker_geospatial.types.input_config_output.redact_sensitive(
+            capo_sagemaker_geospatial.types.input_config_output._redact_sensitive(
                 value["input_config"]
             )
         )

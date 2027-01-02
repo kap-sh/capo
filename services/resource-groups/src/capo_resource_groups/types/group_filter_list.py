@@ -9,10 +9,10 @@ GroupFilterList: TypeAlias = list["capo_resource_groups.types.group_filter.Group
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupFilterList) -> list:
+def _serialize_json(value: GroupFilterList) -> list:
     import capo_resource_groups.types.group_filter
 
     out: list = []
     for item in value:
-        out.append(capo_resource_groups.types.group_filter.serialize_json(item))
+        out.append(capo_resource_groups.types.group_filter._serialize_json(item))
     return out

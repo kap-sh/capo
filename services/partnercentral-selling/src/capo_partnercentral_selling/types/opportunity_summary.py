@@ -51,7 +51,7 @@ class OpportunitySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpportunitySummary:
+def _deserialize_aws_json_1_0(data: dict) -> OpportunitySummary:
     out: OpportunitySummary = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySummary:
         import capo_partnercentral_selling.types.opportunity_type
 
         out["opportunity_type"] = (
-            capo_partnercentral_selling.types.opportunity_type.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_type._deserialize_aws_json_1_0(
                 data["OpportunityType"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySummary:
         import capo_partnercentral_selling.types.date_time
 
         out["last_modified_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["LastModifiedDate"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySummary:
         import capo_partnercentral_selling.types.date_time
 
         out["created_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedDate"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySummary:
         import capo_partnercentral_selling.types.life_cycle_summary
 
         out["life_cycle"] = (
-            capo_partnercentral_selling.types.life_cycle_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.life_cycle_summary._deserialize_aws_json_1_0(
                 data["LifeCycle"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySummary:
         import capo_partnercentral_selling.types.customer_summary
 
         out["customer"] = (
-            capo_partnercentral_selling.types.customer_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_summary._deserialize_aws_json_1_0(
                 data["Customer"]
             )
         )
@@ -107,20 +107,20 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySummary:
         import capo_partnercentral_selling.types.project_summary
 
         out["project"] = (
-            capo_partnercentral_selling.types.project_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.project_summary._deserialize_aws_json_1_0(
                 data["Project"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OpportunitySummary) -> dict[str, Any]:
+def _redact_sensitive(value: OpportunitySummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "life_cycle" in value:
         import capo_partnercentral_selling.types.life_cycle_summary
 
         out["life_cycle"] = (
-            capo_partnercentral_selling.types.life_cycle_summary.redact_sensitive(
+            capo_partnercentral_selling.types.life_cycle_summary._redact_sensitive(
                 value["life_cycle"]
             )
         )
@@ -128,7 +128,7 @@ def redact_sensitive(value: OpportunitySummary) -> dict[str, Any]:
         import capo_partnercentral_selling.types.customer_summary
 
         out["customer"] = (
-            capo_partnercentral_selling.types.customer_summary.redact_sensitive(
+            capo_partnercentral_selling.types.customer_summary._redact_sensitive(
                 value["customer"]
             )
         )
@@ -136,7 +136,7 @@ def redact_sensitive(value: OpportunitySummary) -> dict[str, Any]:
         import capo_partnercentral_selling.types.project_summary
 
         out["project"] = (
-            capo_partnercentral_selling.types.project_summary.redact_sensitive(
+            capo_partnercentral_selling.types.project_summary._redact_sensitive(
                 value["project"]
             )
         )

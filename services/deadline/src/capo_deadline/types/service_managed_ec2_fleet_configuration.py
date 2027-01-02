@@ -44,26 +44,26 @@ class ServiceManagedEc2FleetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceManagedEc2FleetConfiguration) -> dict:
+def _serialize_json(value: ServiceManagedEc2FleetConfiguration) -> dict:
     out: dict = {}
     import capo_deadline.types.service_managed_ec2_instance_capabilities
 
     out["instanceCapabilities"] = (
-        capo_deadline.types.service_managed_ec2_instance_capabilities.serialize_json(
+        capo_deadline.types.service_managed_ec2_instance_capabilities._serialize_json(
             value["instance_capabilities"]
         )
     )
     import capo_deadline.types.service_managed_ec2_instance_market_options
 
     out["instanceMarketOptions"] = (
-        capo_deadline.types.service_managed_ec2_instance_market_options.serialize_json(
+        capo_deadline.types.service_managed_ec2_instance_market_options._serialize_json(
             value["instance_market_options"]
         )
     )
     if "vpc_configuration" in value:
         import capo_deadline.types.vpc_configuration
 
-        out["vpcConfiguration"] = capo_deadline.types.vpc_configuration.serialize_json(
+        out["vpcConfiguration"] = capo_deadline.types.vpc_configuration._serialize_json(
             value["vpc_configuration"]
         )
     if "storage_profile_id" in value:
@@ -72,7 +72,7 @@ def serialize_json(value: ServiceManagedEc2FleetConfiguration) -> dict:
         import capo_deadline.types.persistent_volume_configuration
 
         out["persistentVolumeConfiguration"] = (
-            capo_deadline.types.persistent_volume_configuration.serialize_json(
+            capo_deadline.types.persistent_volume_configuration._serialize_json(
                 value["persistent_volume_configuration"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: ServiceManagedEc2FleetConfiguration) -> dict:
         import capo_deadline.types.service_managed_ec2_auto_scaling_configuration
 
         out["autoScalingConfiguration"] = (
-            capo_deadline.types.service_managed_ec2_auto_scaling_configuration.serialize_json(
+            capo_deadline.types.service_managed_ec2_auto_scaling_configuration._serialize_json(
                 value["auto_scaling_configuration"]
             )
         )
@@ -88,20 +88,20 @@ def serialize_json(value: ServiceManagedEc2FleetConfiguration) -> dict:
         import capo_deadline.types.multi_region_configuration
 
         out["multiRegionConfiguration"] = (
-            capo_deadline.types.multi_region_configuration.serialize_json(
+            capo_deadline.types.multi_region_configuration._serialize_json(
                 value["multi_region_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ServiceManagedEc2FleetConfiguration:
+def _deserialize_json(data: dict) -> ServiceManagedEc2FleetConfiguration:
     out: ServiceManagedEc2FleetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("instanceCapabilities") is not None:
         import capo_deadline.types.service_managed_ec2_instance_capabilities
 
         out["instance_capabilities"] = (
-            capo_deadline.types.service_managed_ec2_instance_capabilities.deserialize_json(
+            capo_deadline.types.service_managed_ec2_instance_capabilities._deserialize_json(
                 data["instanceCapabilities"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2FleetConfiguration:
         import capo_deadline.types.service_managed_ec2_instance_market_options
 
         out["instance_market_options"] = (
-            capo_deadline.types.service_managed_ec2_instance_market_options.deserialize_json(
+            capo_deadline.types.service_managed_ec2_instance_market_options._deserialize_json(
                 data["instanceMarketOptions"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2FleetConfiguration:
         import capo_deadline.types.vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_deadline.types.vpc_configuration.deserialize_json(
+            capo_deadline.types.vpc_configuration._deserialize_json(
                 data["vpcConfiguration"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2FleetConfiguration:
         import capo_deadline.types.persistent_volume_configuration
 
         out["persistent_volume_configuration"] = (
-            capo_deadline.types.persistent_volume_configuration.deserialize_json(
+            capo_deadline.types.persistent_volume_configuration._deserialize_json(
                 data["persistentVolumeConfiguration"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2FleetConfiguration:
         import capo_deadline.types.service_managed_ec2_auto_scaling_configuration
 
         out["auto_scaling_configuration"] = (
-            capo_deadline.types.service_managed_ec2_auto_scaling_configuration.deserialize_json(
+            capo_deadline.types.service_managed_ec2_auto_scaling_configuration._deserialize_json(
                 data["autoScalingConfiguration"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2FleetConfiguration:
         import capo_deadline.types.multi_region_configuration
 
         out["multi_region_configuration"] = (
-            capo_deadline.types.multi_region_configuration.deserialize_json(
+            capo_deadline.types.multi_region_configuration._deserialize_json(
                 data["multiRegionConfiguration"]
             )
         )

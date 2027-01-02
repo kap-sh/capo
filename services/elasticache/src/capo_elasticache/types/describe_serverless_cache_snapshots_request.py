@@ -23,7 +23,7 @@ class DescribeServerlessCacheSnapshotsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeServerlessCacheSnapshotsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

@@ -22,7 +22,7 @@ class ListRotationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRotationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListRotationsRequest) -> dict:
     out: dict = {}
     if "rotation_name_prefix" in value:
         out["RotationNamePrefix"] = value["rotation_name_prefix"]

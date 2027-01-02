@@ -53,13 +53,15 @@ class IsolineAvoidanceOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineAvoidanceOptions) -> dict:
+def _serialize_json(value: IsolineAvoidanceOptions) -> dict:
     out: dict = {}
     if "areas" in value:
         import capo_geo_routes.types.isoline_avoidance_area_list
 
-        out["Areas"] = capo_geo_routes.types.isoline_avoidance_area_list.serialize_json(
-            value["areas"]
+        out["Areas"] = (
+            capo_geo_routes.types.isoline_avoidance_area_list._serialize_json(
+                value["areas"]
+            )
         )
     if "car_shuttle_trains" in value:
         out["CarShuttleTrains"] = value["car_shuttle_trains"]
@@ -79,7 +81,7 @@ def serialize_json(value: IsolineAvoidanceOptions) -> dict:
         import capo_geo_routes.types.truck_road_type_list
 
         out["TruckRoadTypes"] = (
-            capo_geo_routes.types.truck_road_type_list.serialize_json(
+            capo_geo_routes.types.truck_road_type_list._serialize_json(
                 value["truck_road_types"]
             )
         )
@@ -91,20 +93,20 @@ def serialize_json(value: IsolineAvoidanceOptions) -> dict:
         import capo_geo_routes.types.isoline_avoidance_zone_category_list
 
         out["ZoneCategories"] = (
-            capo_geo_routes.types.isoline_avoidance_zone_category_list.serialize_json(
+            capo_geo_routes.types.isoline_avoidance_zone_category_list._serialize_json(
                 value["zone_categories"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IsolineAvoidanceOptions) -> dict[str, Any]:
+def _redact_sensitive(value: IsolineAvoidanceOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "areas" in value:
         import capo_geo_routes.types.isoline_avoidance_area_list
 
         out["areas"] = (
-            capo_geo_routes.types.isoline_avoidance_area_list.redact_sensitive(
+            capo_geo_routes.types.isoline_avoidance_area_list._redact_sensitive(
                 value["areas"]
             )
         )
@@ -126,7 +128,7 @@ def redact_sensitive(value: IsolineAvoidanceOptions) -> dict[str, Any]:
         import capo_geo_routes.types.truck_road_type_list
 
         out["truck_road_types"] = (
-            capo_geo_routes.types.truck_road_type_list.redact_sensitive(
+            capo_geo_routes.types.truck_road_type_list._redact_sensitive(
                 value["truck_road_types"]
             )
         )

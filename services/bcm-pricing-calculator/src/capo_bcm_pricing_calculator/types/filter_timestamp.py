@@ -16,13 +16,13 @@ class FilterTimestamp(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FilterTimestamp) -> dict:
+def _serialize_aws_json_1_0(value: FilterTimestamp) -> dict:
     out: dict = {}
     if "after_timestamp" in value:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["afterTimestamp"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["after_timestamp"]
             )
         )
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: FilterTimestamp) -> dict:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["beforeTimestamp"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["before_timestamp"]
             )
         )

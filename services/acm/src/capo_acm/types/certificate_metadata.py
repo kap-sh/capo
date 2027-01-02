@@ -23,12 +23,12 @@ CertificateMetadata: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CertificateMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> CertificateMetadata:
     if data.get("AcmCertificateMetadata") is not None:
         import capo_acm.types.acm_certificate_metadata
 
         return {
-            "AcmCertificateMetadata": capo_acm.types.acm_certificate_metadata.deserialize_aws_json_1_1(
+            "AcmCertificateMetadata": capo_acm.types.acm_certificate_metadata._deserialize_aws_json_1_1(
                 data["AcmCertificateMetadata"]
             )
         }

@@ -11,13 +11,13 @@ AnalyticsIntentGroupByList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsIntentGroupByList) -> list:
+def _serialize_json(value: AnalyticsIntentGroupByList) -> list:
     import capo_lex_models_v2.types.analytics_intent_group_by_specification
 
     out: list = []
     for item in value:
         out.append(
-            capo_lex_models_v2.types.analytics_intent_group_by_specification.serialize_json(
+            capo_lex_models_v2.types.analytics_intent_group_by_specification._serialize_json(
                 item
             )
         )

@@ -8,7 +8,7 @@ EventTimestamp: TypeAlias = datetime.datetime
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EventTimestamp) -> str:
+def _serialize_aws_json_1_0(value: EventTimestamp) -> str:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -17,5 +17,5 @@ def serialize_aws_json_1_0(value: EventTimestamp) -> str:
     return value.isoformat().replace("+00:00", "Z")
 
 
-def deserialize_aws_json_1_0(data: str) -> EventTimestamp:
+def _deserialize_aws_json_1_0(data: str) -> EventTimestamp:
     return datetime.datetime.fromisoformat(data.replace("Z", "+00:00"))

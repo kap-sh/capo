@@ -14,14 +14,14 @@ class KafkaClusterOAuthClientCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterOAuthClientCredentials) -> dict:
+def _serialize_json(value: KafkaClusterOAuthClientCredentials) -> dict:
     out: dict = {}
     if "token_request_secret_arn" in value:
         out["tokenRequestSecretArn"] = value["token_request_secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> KafkaClusterOAuthClientCredentials:
+def _deserialize_json(data: dict) -> KafkaClusterOAuthClientCredentials:
     out: KafkaClusterOAuthClientCredentials = {}  # type: ignore[typeddict-item]
     if data.get("tokenRequestSecretArn") is not None:
         out["token_request_secret_arn"] = data["tokenRequestSecretArn"]

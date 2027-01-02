@@ -16,13 +16,13 @@ class PutCustomChargesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutCustomChargesResponse:
+def _deserialize_json(data: dict) -> PutCustomChargesResponse:
     out: PutCustomChargesResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingPeriodStartAt") is not None:
         import capo_appmonetization.types.timestamp
 
         out["billing_period_start_at"] = (
-            capo_appmonetization.types.timestamp.deserialize_json(
+            capo_appmonetization.types.timestamp._deserialize_json(
                 data["billingPeriodStartAt"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> PutCustomChargesResponse:
         import capo_appmonetization.types.timestamp
 
         out["billing_period_end_at"] = (
-            capo_appmonetization.types.timestamp.deserialize_json(
+            capo_appmonetization.types.timestamp._deserialize_json(
                 data["billingPeriodEndAt"]
             )
         )

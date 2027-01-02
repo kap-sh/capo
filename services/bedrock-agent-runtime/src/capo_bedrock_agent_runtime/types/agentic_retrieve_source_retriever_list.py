@@ -11,7 +11,7 @@ AgenticRetrieveSourceRetrieverList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgenticRetrieveSourceRetrieverList:
+def _deserialize_json(data: list) -> AgenticRetrieveSourceRetrieverList:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever
 
     out: AgenticRetrieveSourceRetrieverList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AgenticRetrieveSourceRetrieverList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever._deserialize_json(
                 item
             )
         )

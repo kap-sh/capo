@@ -44,7 +44,7 @@ class UpdateServiceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceRequest) -> dict:
+def _serialize_json(value: UpdateServiceRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     if "description" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: UpdateServiceRequest) -> dict:
         import capo_resiliencehubv2.types.associated_system_list
 
         out["associatedSystems"] = (
-            capo_resiliencehubv2.types.associated_system_list.serialize_json(
+            capo_resiliencehubv2.types.associated_system_list._serialize_json(
                 value["associated_systems"]
             )
         )
@@ -62,14 +62,14 @@ def serialize_json(value: UpdateServiceRequest) -> dict:
     if "regions" in value:
         import capo_resiliencehubv2.types.region_list
 
-        out["regions"] = capo_resiliencehubv2.types.region_list.serialize_json(
+        out["regions"] = capo_resiliencehubv2.types.region_list._serialize_json(
             value["regions"]
         )
     if "permission_model" in value:
         import capo_resiliencehubv2.types.permission_model
 
         out["permissionModel"] = (
-            capo_resiliencehubv2.types.permission_model.serialize_json(
+            capo_resiliencehubv2.types.permission_model._serialize_json(
                 value["permission_model"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: UpdateServiceRequest) -> dict:
         import capo_resiliencehubv2.types.dependency_discovery_input
 
         out["dependencyDiscovery"] = (
-            capo_resiliencehubv2.types.dependency_discovery_input.serialize_json(
+            capo_resiliencehubv2.types.dependency_discovery_input._serialize_json(
                 value["dependency_discovery"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: UpdateServiceRequest) -> dict:
         import capo_resiliencehubv2.types.service_report_configuration
 
         out["reportConfiguration"] = (
-            capo_resiliencehubv2.types.service_report_configuration.serialize_json(
+            capo_resiliencehubv2.types.service_report_configuration._serialize_json(
                 value["report_configuration"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: UpdateServiceRequest) -> dict:
         import capo_resiliencehubv2.types.dev_ops_agent_configuration
 
         out["devOpsAgentConfiguration"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_configuration.serialize_json(
+            capo_resiliencehubv2.types.dev_ops_agent_configuration._serialize_json(
                 value["dev_ops_agent_configuration"]
             )
         )

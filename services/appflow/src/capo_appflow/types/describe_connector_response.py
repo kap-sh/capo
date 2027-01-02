@@ -16,13 +16,13 @@ class DescribeConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeConnectorResponse:
+def _deserialize_json(data: dict) -> DescribeConnectorResponse:
     out: DescribeConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorConfiguration") is not None:
         import capo_appflow.types.connector_configuration
 
         out["connector_configuration"] = (
-            capo_appflow.types.connector_configuration.deserialize_json(
+            capo_appflow.types.connector_configuration._deserialize_json(
                 data["connectorConfiguration"]
             )
         )

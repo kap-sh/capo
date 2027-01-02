@@ -14,7 +14,7 @@ class GetBillEstimateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetBillEstimateRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetBillEstimateRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     return out

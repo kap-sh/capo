@@ -18,7 +18,7 @@ class InsightsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightsConfiguration) -> dict:
+def _serialize_json(value: InsightsConfiguration) -> dict:
     out: dict = {}
     if "insights_enabled" in value:
         out["InsightsEnabled"] = value["insights_enabled"]
@@ -27,7 +27,7 @@ def serialize_json(value: InsightsConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InsightsConfiguration:
+def _deserialize_json(data: dict) -> InsightsConfiguration:
     out: InsightsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InsightsEnabled") is not None:
         out["insights_enabled"] = data["InsightsEnabled"]

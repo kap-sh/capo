@@ -183,14 +183,14 @@ class RunInstancesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: RunInstancesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "block_device_mappings" in value:
         import capo_ec2.types.block_device_mapping_request_list
 
-        capo_ec2.types.block_device_mapping_request_list.serialize_ec2_query(
+        capo_ec2.types.block_device_mapping_request_list._serialize_ec2_query(
             value["block_device_mappings"], pairs, f"{key_prefix}BlockDeviceMapping"
         )
     if "image_id" in value:
@@ -198,7 +198,7 @@ def serialize_ec2_query(
     if "instance_type" in value:
         import capo_ec2.types.instance_type
 
-        capo_ec2.types.instance_type.serialize_ec2_query(
+        capo_ec2.types.instance_type._serialize_ec2_query(
             value["instance_type"], pairs, f"{key_prefix}InstanceType"
         )
     if "ipv6_address_count" in value:
@@ -208,7 +208,7 @@ def serialize_ec2_query(
     if "ipv6_addresses" in value:
         import capo_ec2.types.instance_ipv6_address_list
 
-        capo_ec2.types.instance_ipv6_address_list.serialize_ec2_query(
+        capo_ec2.types.instance_ipv6_address_list._serialize_ec2_query(
             value["ipv6_addresses"], pairs, f"{key_prefix}Ipv6Address"
         )
     if "kernel_id" in value:
@@ -222,13 +222,13 @@ def serialize_ec2_query(
     if "monitoring" in value:
         import capo_ec2.types.run_instances_monitoring_enabled
 
-        capo_ec2.types.run_instances_monitoring_enabled.serialize_ec2_query(
+        capo_ec2.types.run_instances_monitoring_enabled._serialize_ec2_query(
             value["monitoring"], pairs, f"{key_prefix}Monitoring"
         )
     if "placement" in value:
         import capo_ec2.types.placement
 
-        capo_ec2.types.placement.serialize_ec2_query(
+        capo_ec2.types.placement._serialize_ec2_query(
             value["placement"], pairs, f"{key_prefix}Placement"
         )
     if "ramdisk_id" in value:
@@ -236,13 +236,13 @@ def serialize_ec2_query(
     if "security_group_ids" in value:
         import capo_ec2.types.security_group_id_string_list
 
-        capo_ec2.types.security_group_id_string_list.serialize_ec2_query(
+        capo_ec2.types.security_group_id_string_list._serialize_ec2_query(
             value["security_group_ids"], pairs, f"{key_prefix}SecurityGroupId"
         )
     if "security_groups" in value:
         import capo_ec2.types.security_group_string_list
 
-        capo_ec2.types.security_group_string_list.serialize_ec2_query(
+        capo_ec2.types.security_group_string_list._serialize_ec2_query(
             value["security_groups"], pairs, f"{key_prefix}SecurityGroup"
         )
     if "subnet_id" in value:
@@ -252,7 +252,7 @@ def serialize_ec2_query(
     if "elastic_gpu_specification" in value:
         import capo_ec2.types.elastic_gpu_specifications
 
-        capo_ec2.types.elastic_gpu_specifications.serialize_ec2_query(
+        capo_ec2.types.elastic_gpu_specifications._serialize_ec2_query(
             value["elastic_gpu_specification"],
             pairs,
             f"{key_prefix}ElasticGpuSpecification",
@@ -260,7 +260,7 @@ def serialize_ec2_query(
     if "elastic_inference_accelerators" in value:
         import capo_ec2.types.elastic_inference_accelerators
 
-        capo_ec2.types.elastic_inference_accelerators.serialize_ec2_query(
+        capo_ec2.types.elastic_inference_accelerators._serialize_ec2_query(
             value["elastic_inference_accelerators"],
             pairs,
             f"{key_prefix}ElasticInferenceAccelerator",
@@ -268,19 +268,19 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "launch_template" in value:
         import capo_ec2.types.launch_template_specification
 
-        capo_ec2.types.launch_template_specification.serialize_ec2_query(
+        capo_ec2.types.launch_template_specification._serialize_ec2_query(
             value["launch_template"], pairs, f"{key_prefix}LaunchTemplate"
         )
     if "instance_market_options" in value:
         import capo_ec2.types.instance_market_options_request
 
-        capo_ec2.types.instance_market_options_request.serialize_ec2_query(
+        capo_ec2.types.instance_market_options_request._serialize_ec2_query(
             value["instance_market_options"],
             pairs,
             f"{key_prefix}InstanceMarketOptions",
@@ -288,19 +288,19 @@ def serialize_ec2_query(
     if "credit_specification" in value:
         import capo_ec2.types.credit_specification_request
 
-        capo_ec2.types.credit_specification_request.serialize_ec2_query(
+        capo_ec2.types.credit_specification_request._serialize_ec2_query(
             value["credit_specification"], pairs, f"{key_prefix}CreditSpecification"
         )
     if "cpu_options" in value:
         import capo_ec2.types.cpu_options_request
 
-        capo_ec2.types.cpu_options_request.serialize_ec2_query(
+        capo_ec2.types.cpu_options_request._serialize_ec2_query(
             value["cpu_options"], pairs, f"{key_prefix}CpuOptions"
         )
     if "capacity_reservation_specification" in value:
         import capo_ec2.types.capacity_reservation_specification
 
-        capo_ec2.types.capacity_reservation_specification.serialize_ec2_query(
+        capo_ec2.types.capacity_reservation_specification._serialize_ec2_query(
             value["capacity_reservation_specification"],
             pairs,
             f"{key_prefix}CapacityReservationSpecification",
@@ -308,31 +308,31 @@ def serialize_ec2_query(
     if "hibernation_options" in value:
         import capo_ec2.types.hibernation_options_request
 
-        capo_ec2.types.hibernation_options_request.serialize_ec2_query(
+        capo_ec2.types.hibernation_options_request._serialize_ec2_query(
             value["hibernation_options"], pairs, f"{key_prefix}HibernationOptions"
         )
     if "license_specifications" in value:
         import capo_ec2.types.license_specification_list_request
 
-        capo_ec2.types.license_specification_list_request.serialize_ec2_query(
+        capo_ec2.types.license_specification_list_request._serialize_ec2_query(
             value["license_specifications"], pairs, f"{key_prefix}LicenseSpecification"
         )
     if "metadata_options" in value:
         import capo_ec2.types.instance_metadata_options_request
 
-        capo_ec2.types.instance_metadata_options_request.serialize_ec2_query(
+        capo_ec2.types.instance_metadata_options_request._serialize_ec2_query(
             value["metadata_options"], pairs, f"{key_prefix}MetadataOptions"
         )
     if "enclave_options" in value:
         import capo_ec2.types.enclave_options_request
 
-        capo_ec2.types.enclave_options_request.serialize_ec2_query(
+        capo_ec2.types.enclave_options_request._serialize_ec2_query(
             value["enclave_options"], pairs, f"{key_prefix}EnclaveOptions"
         )
     if "private_dns_name_options" in value:
         import capo_ec2.types.private_dns_name_options_request
 
-        capo_ec2.types.private_dns_name_options_request.serialize_ec2_query(
+        capo_ec2.types.private_dns_name_options_request._serialize_ec2_query(
             value["private_dns_name_options"],
             pairs,
             f"{key_prefix}PrivateDnsNameOptions",
@@ -340,7 +340,7 @@ def serialize_ec2_query(
     if "maintenance_options" in value:
         import capo_ec2.types.instance_maintenance_options_request
 
-        capo_ec2.types.instance_maintenance_options_request.serialize_ec2_query(
+        capo_ec2.types.instance_maintenance_options_request._serialize_ec2_query(
             value["maintenance_options"], pairs, f"{key_prefix}MaintenanceOptions"
         )
     if "disable_api_stop" in value:
@@ -360,7 +360,7 @@ def serialize_ec2_query(
     if "network_performance_options" in value:
         import capo_ec2.types.instance_network_performance_options_request
 
-        capo_ec2.types.instance_network_performance_options_request.serialize_ec2_query(
+        capo_ec2.types.instance_network_performance_options_request._serialize_ec2_query(
             value["network_performance_options"],
             pairs,
             f"{key_prefix}NetworkPerformanceOptions",
@@ -368,13 +368,13 @@ def serialize_ec2_query(
     if "operator" in value:
         import capo_ec2.types.operator_request
 
-        capo_ec2.types.operator_request.serialize_ec2_query(
+        capo_ec2.types.operator_request._serialize_ec2_query(
             value["operator"], pairs, f"{key_prefix}Operator"
         )
     if "secondary_interfaces" in value:
         import capo_ec2.types.instance_secondary_interface_specification_list_request
 
-        capo_ec2.types.instance_secondary_interface_specification_list_request.serialize_ec2_query(
+        capo_ec2.types.instance_secondary_interface_specification_list_request._serialize_ec2_query(
             value["secondary_interfaces"], pairs, f"{key_prefix}SecondaryInterface"
         )
     if "dry_run" in value:
@@ -389,7 +389,7 @@ def serialize_ec2_query(
     if "instance_initiated_shutdown_behavior" in value:
         import capo_ec2.types.shutdown_behavior
 
-        capo_ec2.types.shutdown_behavior.serialize_ec2_query(
+        capo_ec2.types.shutdown_behavior._serialize_ec2_query(
             value["instance_initiated_shutdown_behavior"],
             pairs,
             f"{key_prefix}InstanceInitiatedShutdownBehavior",
@@ -405,13 +405,13 @@ def serialize_ec2_query(
     if "network_interfaces" in value:
         import capo_ec2.types.instance_network_interface_specification_list
 
-        capo_ec2.types.instance_network_interface_specification_list.serialize_ec2_query(
+        capo_ec2.types.instance_network_interface_specification_list._serialize_ec2_query(
             value["network_interfaces"], pairs, f"{key_prefix}NetworkInterface"
         )
     if "iam_instance_profile" in value:
         import capo_ec2.types.iam_instance_profile_specification
 
-        capo_ec2.types.iam_instance_profile_specification.serialize_ec2_query(
+        capo_ec2.types.iam_instance_profile_specification._serialize_ec2_query(
             value["iam_instance_profile"], pairs, f"{key_prefix}IamInstanceProfile"
         )
     if "ebs_optimized" in value:
@@ -420,7 +420,7 @@ def serialize_ec2_query(
         )
 
 
-def redact_sensitive(value: RunInstancesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RunInstancesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_data" in value:
         out["user_data"] = "*** Sensitive Data Redacted ***"

@@ -33,7 +33,7 @@ class CopyProjectVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopyProjectVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CopyProjectVersionRequest) -> dict:
     out: dict = {}
     out["SourceProjectArn"] = value["source_project_arn"]
     out["SourceProjectVersionArn"] = value["source_project_version_arn"]
@@ -41,13 +41,13 @@ def serialize_aws_json_1_1(value: CopyProjectVersionRequest) -> dict:
     out["VersionName"] = value["version_name"]
     import capo_rekognition.types.output_config
 
-    out["OutputConfig"] = capo_rekognition.types.output_config.serialize_aws_json_1_1(
+    out["OutputConfig"] = capo_rekognition.types.output_config._serialize_aws_json_1_1(
         value["output_config"]
     )
     if "tags" in value:
         import capo_rekognition.types.tag_map
 
-        out["Tags"] = capo_rekognition.types.tag_map.serialize_aws_json_1_1(
+        out["Tags"] = capo_rekognition.types.tag_map._serialize_aws_json_1_1(
             value["tags"]
         )
     if "kms_key_id" in value:

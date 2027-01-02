@@ -16,12 +16,12 @@ class CancelComponentDeploymentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancelComponentDeploymentOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CancelComponentDeploymentOutput:
     out: CancelComponentDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("component") is not None:
         import capo_proton.types.component
 
-        out["component"] = capo_proton.types.component.deserialize_aws_json_1_0(
+        out["component"] = capo_proton.types.component._deserialize_aws_json_1_0(
             data["component"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_aws_json_1_0(data: dict) -> CancelComponentDeploymentOutput:
     return out
 
 
-def redact_sensitive(value: CancelComponentDeploymentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CancelComponentDeploymentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "component" in value:
         import capo_proton.types.component
 
-        out["component"] = capo_proton.types.component.redact_sensitive(
+        out["component"] = capo_proton.types.component._redact_sensitive(
             value["component"]
         )
     return out

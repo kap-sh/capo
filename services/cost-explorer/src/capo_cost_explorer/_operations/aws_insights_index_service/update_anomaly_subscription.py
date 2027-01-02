@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "LimitExceededException":
-            raise capo_cost_explorer.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_cost_explorer.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnknownMonitorException":
-            raise capo_cost_explorer.errors.unknown_monitor_exception.UnknownMonitorException.from_aws_json_1_1(
+            raise capo_cost_explorer.errors.unknown_monitor_exception.UnknownMonitorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnknownSubscriptionException":
-            raise capo_cost_explorer.errors.unknown_subscription_exception.UnknownSubscriptionException.from_aws_json_1_1(
+            raise capo_cost_explorer.errors.unknown_subscription_exception.UnknownSubscriptionException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cost_explorer.types.update_anomaly_subscription_response.UpdateAnomalySubscriptionResponse:
-    out: capo_cost_explorer.types.update_anomaly_subscription_response.UpdateAnomalySubscriptionResponse = capo_cost_explorer.types.update_anomaly_subscription_response.deserialize_aws_json_1_1(
+    out: capo_cost_explorer.types.update_anomaly_subscription_response.UpdateAnomalySubscriptionResponse = capo_cost_explorer.types.update_anomaly_subscription_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -62,7 +62,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cost_explorer.types.update_anomaly_subscription_response.UpdateAnomalySubscriptionResponse:
-    out: capo_cost_explorer.types.update_anomaly_subscription_response.UpdateAnomalySubscriptionResponse = capo_cost_explorer.types.update_anomaly_subscription_response.deserialize_aws_json_1_1(
+    out: capo_cost_explorer.types.update_anomaly_subscription_response.UpdateAnomalySubscriptionResponse = capo_cost_explorer.types.update_anomaly_subscription_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -113,7 +113,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSInsightsIndexService.UpdateAnomalySubscription"
     body: bytes | None = json.dumps(
-        capo_cost_explorer.types.update_anomaly_subscription_request.serialize_aws_json_1_1(
+        capo_cost_explorer.types.update_anomaly_subscription_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

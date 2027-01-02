@@ -16,13 +16,13 @@ class RuleEvaluation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuleEvaluation:
+def _deserialize_json(data: dict) -> RuleEvaluation:
     out: RuleEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("simpleRuleEvaluation") is not None:
         import capo_iot_events_data.types.simple_rule_evaluation
 
         out["simple_rule_evaluation"] = (
-            capo_iot_events_data.types.simple_rule_evaluation.deserialize_json(
+            capo_iot_events_data.types.simple_rule_evaluation._deserialize_json(
                 data["simpleRuleEvaluation"]
             )
         )

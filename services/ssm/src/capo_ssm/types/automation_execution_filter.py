@@ -17,17 +17,17 @@ class AutomationExecutionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutomationExecutionFilter) -> dict:
+def _serialize_aws_json_1_1(value: AutomationExecutionFilter) -> dict:
     out: dict = {}
     import capo_ssm.types.automation_execution_filter_key
 
-    out["Key"] = capo_ssm.types.automation_execution_filter_key.serialize_aws_json_1_1(
+    out["Key"] = capo_ssm.types.automation_execution_filter_key._serialize_aws_json_1_1(
         value["key"]
     )
     import capo_ssm.types.automation_execution_filter_value_list
 
     out["Values"] = (
-        capo_ssm.types.automation_execution_filter_value_list.serialize_aws_json_1_1(
+        capo_ssm.types.automation_execution_filter_value_list._serialize_aws_json_1_1(
             value["values"]
         )
     )

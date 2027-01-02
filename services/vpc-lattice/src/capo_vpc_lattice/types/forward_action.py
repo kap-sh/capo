@@ -16,25 +16,25 @@ class ForwardAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForwardAction) -> dict:
+def _serialize_json(value: ForwardAction) -> dict:
     out: dict = {}
     import capo_vpc_lattice.types.weighted_target_group_list
 
     out["targetGroups"] = (
-        capo_vpc_lattice.types.weighted_target_group_list.serialize_json(
+        capo_vpc_lattice.types.weighted_target_group_list._serialize_json(
             value["target_groups"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ForwardAction:
+def _deserialize_json(data: dict) -> ForwardAction:
     out: ForwardAction = {}  # type: ignore[typeddict-item]
     if data.get("targetGroups") is not None:
         import capo_vpc_lattice.types.weighted_target_group_list
 
         out["target_groups"] = (
-            capo_vpc_lattice.types.weighted_target_group_list.deserialize_json(
+            capo_vpc_lattice.types.weighted_target_group_list._deserialize_json(
                 data["targetGroups"]
             )
         )

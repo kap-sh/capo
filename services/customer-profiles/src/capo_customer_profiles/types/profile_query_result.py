@@ -19,7 +19,7 @@ class ProfileQueryResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileQueryResult:
+def _deserialize_json(data: dict) -> ProfileQueryResult:
     out: ProfileQueryResult = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:
         out["profile_id"] = data["ProfileId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ProfileQueryResult:
         import capo_customer_profiles.types.query_result
 
         out["query_result"] = (
-            capo_customer_profiles.types.query_result.deserialize_json(
+            capo_customer_profiles.types.query_result._deserialize_json(
                 data["QueryResult"]
             )
         )
@@ -42,18 +42,18 @@ def deserialize_json(data: dict) -> ProfileQueryResult:
     if data.get("Profile") is not None:
         import capo_customer_profiles.types.profile
 
-        out["profile"] = capo_customer_profiles.types.profile.deserialize_json(
+        out["profile"] = capo_customer_profiles.types.profile._deserialize_json(
             data["Profile"]
         )
     return out
 
 
-def redact_sensitive(value: ProfileQueryResult) -> dict[str, Any]:
+def _redact_sensitive(value: ProfileQueryResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "profile" in value:
         import capo_customer_profiles.types.profile
 
-        out["profile"] = capo_customer_profiles.types.profile.redact_sensitive(
+        out["profile"] = capo_customer_profiles.types.profile._redact_sensitive(
             value["profile"]
         )
     return out

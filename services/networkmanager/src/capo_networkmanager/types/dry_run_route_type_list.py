@@ -9,10 +9,10 @@ DryRunRouteTypeList: TypeAlias = list["capo_networkmanager.types.route_type.Rout
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DryRunRouteTypeList) -> list:
+def _serialize_json(value: DryRunRouteTypeList) -> list:
     import capo_networkmanager.types.route_type
 
     out: list = []
     for item in value:
-        out.append(capo_networkmanager.types.route_type.serialize_json(item))
+        out.append(capo_networkmanager.types.route_type._serialize_json(item))
     return out

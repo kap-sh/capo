@@ -18,7 +18,7 @@ class RejectTransitGatewaySseConnectAttachmentResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> RejectTransitGatewaySseConnectAttachmentResult:
     out: RejectTransitGatewaySseConnectAttachmentResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.transit_gateway_attachment
 
         out["transit_gateway_attachment"] = (
-            capo_ec2.types.transit_gateway_attachment.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment._deserialize_ec2_query(
                 child_transit_gateway_attachment
             )
         )

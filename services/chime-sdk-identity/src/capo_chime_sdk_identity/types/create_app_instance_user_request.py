@@ -36,7 +36,7 @@ class CreateAppInstanceUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppInstanceUserRequest) -> dict:
+def _serialize_json(value: CreateAppInstanceUserRequest) -> dict:
     out: dict = {}
     out["AppInstanceArn"] = value["app_instance_arn"]
     out["AppInstanceUserId"] = value["app_instance_user_id"]
@@ -47,21 +47,21 @@ def serialize_json(value: CreateAppInstanceUserRequest) -> dict:
     if "tags" in value:
         import capo_chime_sdk_identity.types.tag_list
 
-        out["Tags"] = capo_chime_sdk_identity.types.tag_list.serialize_json(
+        out["Tags"] = capo_chime_sdk_identity.types.tag_list._serialize_json(
             value["tags"]
         )
     if "expiration_settings" in value:
         import capo_chime_sdk_identity.types.expiration_settings
 
         out["ExpirationSettings"] = (
-            capo_chime_sdk_identity.types.expiration_settings.serialize_json(
+            capo_chime_sdk_identity.types.expiration_settings._serialize_json(
                 value["expiration_settings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAppInstanceUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAppInstanceUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_instance_user_id" in value:
         out["app_instance_user_id"] = "*** Sensitive Data Redacted ***"
@@ -72,7 +72,7 @@ def redact_sensitive(value: CreateAppInstanceUserRequest) -> dict[str, Any]:
     if "tags" in value:
         import capo_chime_sdk_identity.types.tag_list
 
-        out["tags"] = capo_chime_sdk_identity.types.tag_list.redact_sensitive(
+        out["tags"] = capo_chime_sdk_identity.types.tag_list._redact_sensitive(
             value["tags"]
         )
     return out

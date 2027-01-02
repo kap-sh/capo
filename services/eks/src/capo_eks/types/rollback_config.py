@@ -14,7 +14,7 @@ class RollbackConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RollbackConfig) -> dict:
+def _serialize_json(value: RollbackConfig) -> dict:
     out: dict = {}
     if "timeout_minutes" in value:
         out["timeoutMinutes"] = value["timeout_minutes"]

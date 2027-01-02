@@ -11,20 +11,20 @@ WhatsAppHolidayScheduleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppHolidayScheduleList) -> list:
+def _serialize_json(value: WhatsAppHolidayScheduleList) -> list:
     import capo_socialmessaging.types.whats_app_holiday_schedule_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_socialmessaging.types.whats_app_holiday_schedule_entry.serialize_json(
+            capo_socialmessaging.types.whats_app_holiday_schedule_entry._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> WhatsAppHolidayScheduleList:
+def _deserialize_json(data: list) -> WhatsAppHolidayScheduleList:
     import capo_socialmessaging.types.whats_app_holiday_schedule_entry
 
     out: WhatsAppHolidayScheduleList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> WhatsAppHolidayScheduleList:
         if item is None:
             continue
         out.append(
-            capo_socialmessaging.types.whats_app_holiday_schedule_entry.deserialize_json(
+            capo_socialmessaging.types.whats_app_holiday_schedule_entry._deserialize_json(
                 item
             )
         )

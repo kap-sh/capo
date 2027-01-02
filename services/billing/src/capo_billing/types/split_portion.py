@@ -16,7 +16,7 @@ class SplitPortion(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SplitPortion) -> dict:
+def _serialize_aws_json_1_0(value: SplitPortion) -> dict:
     out: dict = {}
     out["amount"] = value["amount"]
     if "description" in value:

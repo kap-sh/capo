@@ -11,12 +11,12 @@ IdentityCertificateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IdentityCertificateList:
+def _deserialize_json(data: list) -> IdentityCertificateList:
     import capo_sesv2.types.identity_certificate
 
     out: IdentityCertificateList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.identity_certificate.deserialize_json(item))
+        out.append(capo_sesv2.types.identity_certificate._deserialize_json(item))
     return out

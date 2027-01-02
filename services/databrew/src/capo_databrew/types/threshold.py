@@ -20,7 +20,7 @@ class Threshold(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Threshold) -> dict:
+def _serialize_json(value: Threshold) -> dict:
     out: dict = {}
     out["Value"] = (
         "NaN"
@@ -34,15 +34,15 @@ def serialize_json(value: Threshold) -> dict:
     if "type" in value:
         import capo_databrew.types.threshold_type
 
-        out["Type"] = capo_databrew.types.threshold_type.serialize_json(value["type"])
+        out["Type"] = capo_databrew.types.threshold_type._serialize_json(value["type"])
     if "unit" in value:
         import capo_databrew.types.threshold_unit
 
-        out["Unit"] = capo_databrew.types.threshold_unit.serialize_json(value["unit"])
+        out["Unit"] = capo_databrew.types.threshold_unit._serialize_json(value["unit"])
     return out
 
 
-def deserialize_json(data: dict) -> Threshold:
+def _deserialize_json(data: dict) -> Threshold:
     out: Threshold = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = float(data["Value"])
@@ -51,9 +51,9 @@ def deserialize_json(data: dict) -> Threshold:
     if data.get("Type") is not None:
         import capo_databrew.types.threshold_type
 
-        out["type"] = capo_databrew.types.threshold_type.deserialize_json(data["Type"])
+        out["type"] = capo_databrew.types.threshold_type._deserialize_json(data["Type"])
     if data.get("Unit") is not None:
         import capo_databrew.types.threshold_unit
 
-        out["unit"] = capo_databrew.types.threshold_unit.deserialize_json(data["Unit"])
+        out["unit"] = capo_databrew.types.threshold_unit._deserialize_json(data["Unit"])
     return out

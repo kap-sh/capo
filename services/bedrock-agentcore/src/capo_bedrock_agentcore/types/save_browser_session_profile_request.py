@@ -28,7 +28,7 @@ class SaveBrowserSessionProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaveBrowserSessionProfileRequest) -> dict:
+def _serialize_json(value: SaveBrowserSessionProfileRequest) -> dict:
     out: dict = {}
     out["browserIdentifier"] = value["browser_identifier"]
     out["sessionId"] = value["session_id"]

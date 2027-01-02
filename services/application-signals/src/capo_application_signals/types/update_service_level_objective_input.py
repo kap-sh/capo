@@ -39,7 +39,7 @@ class UpdateServiceLevelObjectiveInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceLevelObjectiveInput) -> dict:
+def _serialize_json(value: UpdateServiceLevelObjectiveInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -47,7 +47,7 @@ def serialize_json(value: UpdateServiceLevelObjectiveInput) -> dict:
         import capo_application_signals.types.service_level_indicator_config
 
         out["SliConfig"] = (
-            capo_application_signals.types.service_level_indicator_config.serialize_json(
+            capo_application_signals.types.service_level_indicator_config._serialize_json(
                 value["sli_config"]
             )
         )
@@ -55,19 +55,19 @@ def serialize_json(value: UpdateServiceLevelObjectiveInput) -> dict:
         import capo_application_signals.types.request_based_service_level_indicator_config
 
         out["RequestBasedSliConfig"] = (
-            capo_application_signals.types.request_based_service_level_indicator_config.serialize_json(
+            capo_application_signals.types.request_based_service_level_indicator_config._serialize_json(
                 value["request_based_sli_config"]
             )
         )
     if "goal" in value:
         import capo_application_signals.types.goal
 
-        out["Goal"] = capo_application_signals.types.goal.serialize_json(value["goal"])
+        out["Goal"] = capo_application_signals.types.goal._serialize_json(value["goal"])
     if "burn_rate_configurations" in value:
         import capo_application_signals.types.burn_rate_configurations
 
         out["BurnRateConfigurations"] = (
-            capo_application_signals.types.burn_rate_configurations.serialize_json(
+            capo_application_signals.types.burn_rate_configurations._serialize_json(
                 value["burn_rate_configurations"]
             )
         )

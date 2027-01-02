@@ -35,7 +35,7 @@ class ServiceSoftwareOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceSoftwareOptions:
+def _deserialize_json(data: dict) -> ServiceSoftwareOptions:
     out: ServiceSoftwareOptions = {}  # type: ignore[typeddict-item]
     if data.get("CurrentVersion") is not None:
         out["current_version"] = data["CurrentVersion"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ServiceSoftwareOptions:
         import capo_elasticsearch_service.types.deployment_status
 
         out["update_status"] = (
-            capo_elasticsearch_service.types.deployment_status.deserialize_json(
+            capo_elasticsearch_service.types.deployment_status._deserialize_json(
                 data["UpdateStatus"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ServiceSoftwareOptions:
         import capo_elasticsearch_service.types.deployment_close_date_time_stamp
 
         out["automated_update_date"] = (
-            capo_elasticsearch_service.types.deployment_close_date_time_stamp.deserialize_json(
+            capo_elasticsearch_service.types.deployment_close_date_time_stamp._deserialize_json(
                 data["AutomatedUpdateDate"]
             )
         )

@@ -11,7 +11,7 @@ ValidationExceptionFields: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ValidationExceptionFields:
+def _deserialize_json(data: list) -> ValidationExceptionFields:
     import capo_devops_guru.types.validation_exception_field
 
     out: ValidationExceptionFields = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ValidationExceptionFields:
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.validation_exception_field.deserialize_json(item)
+            capo_devops_guru.types.validation_exception_field._deserialize_json(item)
         )
     return out

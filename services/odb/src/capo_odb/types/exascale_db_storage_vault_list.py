@@ -11,7 +11,7 @@ ExascaleDbStorageVaultList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ExascaleDbStorageVaultList:
+def _deserialize_aws_json_1_0(data: list) -> ExascaleDbStorageVaultList:
     import capo_odb.types.exascale_db_storage_vault_summary
 
     out: ExascaleDbStorageVaultList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ExascaleDbStorageVaultList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.exascale_db_storage_vault_summary.deserialize_aws_json_1_0(
+            capo_odb.types.exascale_db_storage_vault_summary._deserialize_aws_json_1_0(
                 item
             )
         )

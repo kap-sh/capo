@@ -19,7 +19,7 @@ class ChangedBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangedBlock:
+def _deserialize_json(data: dict) -> ChangedBlock:
     out: ChangedBlock = {}  # type: ignore[typeddict-item]
     if data.get("BlockIndex") is not None:
         out["block_index"] = data["BlockIndex"]

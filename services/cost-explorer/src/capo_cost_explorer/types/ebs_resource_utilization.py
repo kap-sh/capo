@@ -28,7 +28,7 @@ class EBSResourceUtilization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EBSResourceUtilization:
+def _deserialize_aws_json_1_1(data: dict) -> EBSResourceUtilization:
     out: EBSResourceUtilization = {}  # type: ignore[typeddict-item]
     if data.get("EbsReadOpsPerSecond") is not None:
         out["ebs_read_ops_per_second"] = data["EbsReadOpsPerSecond"]

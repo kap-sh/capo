@@ -9,9 +9,9 @@ AllowedColumnList: TypeAlias = list["capo_cleanrooms.types.column_name.ColumnNam
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedColumnList) -> list:
+def _serialize_json(value: AllowedColumnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AllowedColumnList:
+def _deserialize_json(data: list) -> AllowedColumnList:
     return [item for item in data if item is not None]

@@ -37,13 +37,13 @@ class PostTextRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostTextRequest) -> dict:
+def _serialize_json(value: PostTextRequest) -> dict:
     out: dict = {}
     if "session_attributes" in value:
         import capo_lex_runtime_service.types.string_map
 
         out["sessionAttributes"] = (
-            capo_lex_runtime_service.types.string_map.serialize_json(
+            capo_lex_runtime_service.types.string_map._serialize_json(
                 value["session_attributes"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: PostTextRequest) -> dict:
         import capo_lex_runtime_service.types.string_map
 
         out["requestAttributes"] = (
-            capo_lex_runtime_service.types.string_map.serialize_json(
+            capo_lex_runtime_service.types.string_map._serialize_json(
                 value["request_attributes"]
             )
         )
@@ -60,14 +60,14 @@ def serialize_json(value: PostTextRequest) -> dict:
         import capo_lex_runtime_service.types.active_contexts_list
 
         out["activeContexts"] = (
-            capo_lex_runtime_service.types.active_contexts_list.serialize_json(
+            capo_lex_runtime_service.types.active_contexts_list._serialize_json(
                 value["active_contexts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PostTextRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PostTextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_attributes" in value:
         out["session_attributes"] = "*** Sensitive Data Redacted ***"

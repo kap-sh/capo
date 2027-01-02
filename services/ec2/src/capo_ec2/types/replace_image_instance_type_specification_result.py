@@ -16,7 +16,7 @@ class ReplaceImageInstanceTypeSpecificationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReplaceImageInstanceTypeSpecificationResult:
+def _deserialize_ec2_query(el: Element) -> ReplaceImageInstanceTypeSpecificationResult:
     out: ReplaceImageInstanceTypeSpecificationResult = {}  # type: ignore[typeddict-item]
     child_return_value = el.find("returnValue")
     if child_return_value is not None:

@@ -39,7 +39,7 @@ class UpdateAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAgentResponse:
+def _deserialize_json(data: dict) -> UpdateAgentResponse:
     out: UpdateAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> UpdateAgentResponse:
     if data.get("AgentStatus") is not None:
         import capo_quicksight.types.agent_status
 
-        out["agent_status"] = capo_quicksight.types.agent_status.deserialize_json(
+        out["agent_status"] = capo_quicksight.types.agent_status._deserialize_json(
             data["AgentStatus"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> UpdateAgentResponse:
         import capo_quicksight.types.failed_to_update_association_list
 
         out["failed_to_add_spaces"] = (
-            capo_quicksight.types.failed_to_update_association_list.deserialize_json(
+            capo_quicksight.types.failed_to_update_association_list._deserialize_json(
                 data["FailedToAddSpaces"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> UpdateAgentResponse:
         import capo_quicksight.types.failed_to_update_association_list
 
         out["failed_to_remove_spaces"] = (
-            capo_quicksight.types.failed_to_update_association_list.deserialize_json(
+            capo_quicksight.types.failed_to_update_association_list._deserialize_json(
                 data["FailedToRemoveSpaces"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> UpdateAgentResponse:
         import capo_quicksight.types.failed_to_update_association_list
 
         out["failed_to_add_action_connectors"] = (
-            capo_quicksight.types.failed_to_update_association_list.deserialize_json(
+            capo_quicksight.types.failed_to_update_association_list._deserialize_json(
                 data["FailedToAddActionConnectors"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> UpdateAgentResponse:
         import capo_quicksight.types.failed_to_update_association_list
 
         out["failed_to_remove_action_connectors"] = (
-            capo_quicksight.types.failed_to_update_association_list.deserialize_json(
+            capo_quicksight.types.failed_to_update_association_list._deserialize_json(
                 data["FailedToRemoveActionConnectors"]
             )
         )

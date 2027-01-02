@@ -47,27 +47,29 @@ class MonitoringExecutionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MonitoringExecutionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringExecutionSummary:
     out: MonitoringExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringScheduleName") is not None:
         out["monitoring_schedule_name"] = data["MonitoringScheduleName"]
     if data.get("ScheduledTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["scheduled_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
-            data["ScheduledTime"]
+        out["scheduled_time"] = (
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
+                data["ScheduledTime"]
+            )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -75,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringExecutionSummary:
         import capo_sagemaker.types.execution_status
 
         out["monitoring_execution_status"] = (
-            capo_sagemaker.types.execution_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.execution_status._deserialize_aws_json_1_1(
                 data["MonitoringExecutionStatus"]
             )
         )
@@ -91,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringExecutionSummary:
         import capo_sagemaker.types.monitoring_type
 
         out["monitoring_type"] = (
-            capo_sagemaker.types.monitoring_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_type._deserialize_aws_json_1_1(
                 data["MonitoringType"]
             )
         )

@@ -11,10 +11,10 @@ SizingWorkloadList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SizingWorkloadList) -> list:
+def _serialize_json(value: SizingWorkloadList) -> list:
     import capo_backup_external.types.sizing_workload
 
     out: list = []
     for item in value:
-        out.append(capo_backup_external.types.sizing_workload.serialize_json(item))
+        out.append(capo_backup_external.types.sizing_workload._serialize_json(item))
     return out

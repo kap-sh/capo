@@ -25,7 +25,7 @@ class AttachmentItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttachmentItem:
+def _deserialize_json(data: dict) -> AttachmentItem:
     out: AttachmentItem = {}  # type: ignore[typeddict-item]
     if data.get("ContentType") is not None:
         out["content_type"] = data["ContentType"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> AttachmentItem:
     if data.get("Status") is not None:
         import capo_connectparticipant.types.artifact_status
 
-        out["status"] = capo_connectparticipant.types.artifact_status.deserialize_json(
+        out["status"] = capo_connectparticipant.types.artifact_status._deserialize_json(
             data["Status"]
         )
     return out

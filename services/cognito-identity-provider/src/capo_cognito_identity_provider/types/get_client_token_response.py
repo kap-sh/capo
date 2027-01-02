@@ -16,26 +16,26 @@ class GetClientTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetClientTokenResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetClientTokenResponse:
     out: GetClientTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClientAuthenticationResult") is not None:
         import capo_cognito_identity_provider.types.client_authentication_result_type
 
         out["client_authentication_result"] = (
-            capo_cognito_identity_provider.types.client_authentication_result_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_authentication_result_type._deserialize_aws_json_1_1(
                 data["ClientAuthenticationResult"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetClientTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetClientTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_authentication_result" in value:
         import capo_cognito_identity_provider.types.client_authentication_result_type
 
         out["client_authentication_result"] = (
-            capo_cognito_identity_provider.types.client_authentication_result_type.redact_sensitive(
+            capo_cognito_identity_provider.types.client_authentication_result_type._redact_sensitive(
                 value["client_authentication_result"]
             )
         )

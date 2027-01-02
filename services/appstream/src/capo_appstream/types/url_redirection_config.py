@@ -19,7 +19,7 @@ class UrlRedirectionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UrlRedirectionConfig) -> dict:
+def _serialize_aws_json_1_1(value: UrlRedirectionConfig) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: UrlRedirectionConfig) -> dict:
         import capo_appstream.types.url_pattern_list
 
         out["AllowedUrls"] = (
-            capo_appstream.types.url_pattern_list.serialize_aws_json_1_1(
+            capo_appstream.types.url_pattern_list._serialize_aws_json_1_1(
                 value["allowed_urls"]
             )
         )
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: UrlRedirectionConfig) -> dict:
         import capo_appstream.types.url_pattern_list
 
         out["DeniedUrls"] = (
-            capo_appstream.types.url_pattern_list.serialize_aws_json_1_1(
+            capo_appstream.types.url_pattern_list._serialize_aws_json_1_1(
                 value["denied_urls"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UrlRedirectionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> UrlRedirectionConfig:
     out: UrlRedirectionConfig = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> UrlRedirectionConfig:
         import capo_appstream.types.url_pattern_list
 
         out["allowed_urls"] = (
-            capo_appstream.types.url_pattern_list.deserialize_aws_json_1_1(
+            capo_appstream.types.url_pattern_list._deserialize_aws_json_1_1(
                 data["AllowedUrls"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> UrlRedirectionConfig:
         import capo_appstream.types.url_pattern_list
 
         out["denied_urls"] = (
-            capo_appstream.types.url_pattern_list.deserialize_aws_json_1_1(
+            capo_appstream.types.url_pattern_list._deserialize_aws_json_1_1(
                 data["DeniedUrls"]
             )
         )
@@ -66,39 +66,39 @@ def deserialize_aws_json_1_1(data: dict) -> UrlRedirectionConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UrlRedirectionConfig) -> dict:
+def _serialize_cbor(value: UrlRedirectionConfig) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     if "allowed_urls" in value:
         import capo_appstream.types.url_pattern_list
 
-        out["AllowedUrls"] = capo_appstream.types.url_pattern_list.serialize_cbor(
+        out["AllowedUrls"] = capo_appstream.types.url_pattern_list._serialize_cbor(
             value["allowed_urls"]
         )
     if "denied_urls" in value:
         import capo_appstream.types.url_pattern_list
 
-        out["DeniedUrls"] = capo_appstream.types.url_pattern_list.serialize_cbor(
+        out["DeniedUrls"] = capo_appstream.types.url_pattern_list._serialize_cbor(
             value["denied_urls"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> UrlRedirectionConfig:
+def _deserialize_cbor(data: dict) -> UrlRedirectionConfig:
     out: UrlRedirectionConfig = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
     if data.get("AllowedUrls") is not None:
         import capo_appstream.types.url_pattern_list
 
-        out["allowed_urls"] = capo_appstream.types.url_pattern_list.deserialize_cbor(
+        out["allowed_urls"] = capo_appstream.types.url_pattern_list._deserialize_cbor(
             data["AllowedUrls"]
         )
     if data.get("DeniedUrls") is not None:
         import capo_appstream.types.url_pattern_list
 
-        out["denied_urls"] = capo_appstream.types.url_pattern_list.deserialize_cbor(
+        out["denied_urls"] = capo_appstream.types.url_pattern_list._deserialize_cbor(
             data["DeniedUrls"]
         )
     return out

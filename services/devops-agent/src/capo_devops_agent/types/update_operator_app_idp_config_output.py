@@ -18,7 +18,7 @@ class UpdateOperatorAppIdpConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateOperatorAppIdpConfigOutput:
+def _deserialize_json(data: dict) -> UpdateOperatorAppIdpConfigOutput:
     out: UpdateOperatorAppIdpConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:
         out["agent_space_id"] = data["agentSpaceId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> UpdateOperatorAppIdpConfigOutput:
     if data.get("idp") is not None:
         import capo_devops_agent.types.idp_auth_configuration
 
-        out["idp"] = capo_devops_agent.types.idp_auth_configuration.deserialize_json(
+        out["idp"] = capo_devops_agent.types.idp_auth_configuration._deserialize_json(
             data["idp"]
         )
     else:

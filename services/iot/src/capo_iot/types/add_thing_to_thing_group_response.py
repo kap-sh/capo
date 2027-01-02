@@ -8,6 +8,6 @@ class AddThingToThingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddThingToThingGroupResponse:
+def _deserialize_json(data: dict) -> AddThingToThingGroupResponse:
     out: AddThingToThingGroupResponse = {}  # type: ignore[typeddict-item]
     return out

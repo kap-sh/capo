@@ -29,14 +29,14 @@ class GitHubConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitHubConfiguration) -> dict:
+def _serialize_json(value: GitHubConfiguration) -> dict:
     out: dict = {}
     out["repoName"] = value["repo_name"]
     out["repoId"] = value["repo_id"]
     out["owner"] = value["owner"]
     import capo_devops_agent.types.github_repo_owner_type
 
-    out["ownerType"] = capo_devops_agent.types.github_repo_owner_type.serialize_json(
+    out["ownerType"] = capo_devops_agent.types.github_repo_owner_type._serialize_json(
         value["owner_type"]
     )
     if "instance_identifier" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: GitHubConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GitHubConfiguration:
+def _deserialize_json(data: dict) -> GitHubConfiguration:
     out: GitHubConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("repoName") is not None:
         out["repo_name"] = data["repoName"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> GitHubConfiguration:
         import capo_devops_agent.types.github_repo_owner_type
 
         out["owner_type"] = (
-            capo_devops_agent.types.github_repo_owner_type.deserialize_json(
+            capo_devops_agent.types.github_repo_owner_type._deserialize_json(
                 data["ownerType"]
             )
         )

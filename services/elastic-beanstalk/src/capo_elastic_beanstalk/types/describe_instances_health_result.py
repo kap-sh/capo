@@ -24,14 +24,14 @@ class DescribeInstancesHealthResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeInstancesHealthResult:
+def _deserialize_query(el: Element) -> DescribeInstancesHealthResult:
     out: DescribeInstancesHealthResult = {}  # type: ignore[typeddict-item]
     child_instance_health_list = el.find("InstanceHealthList")
     if child_instance_health_list is not None:
         import capo_elastic_beanstalk.types.instance_health_list
 
         out["instance_health_list"] = (
-            capo_elastic_beanstalk.types.instance_health_list.deserialize_query(
+            capo_elastic_beanstalk.types.instance_health_list._deserialize_query(
                 child_instance_health_list
             )
         )
@@ -40,7 +40,7 @@ def deserialize_query(el: Element) -> DescribeInstancesHealthResult:
         import capo_elastic_beanstalk.types.refreshed_at
 
         out["refreshed_at"] = (
-            capo_elastic_beanstalk.types.refreshed_at.deserialize_query(
+            capo_elastic_beanstalk.types.refreshed_at._deserialize_query(
                 child_refreshed_at
             )
         )

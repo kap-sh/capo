@@ -9,21 +9,21 @@ DeviceFilters: TypeAlias = list["capo_device_farm.types.device_filter.DeviceFilt
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceFilters) -> list:
+def _serialize_aws_json_1_1(value: DeviceFilters) -> list:
     import capo_device_farm.types.device_filter
 
     out: list = []
     for item in value:
-        out.append(capo_device_farm.types.device_filter.serialize_aws_json_1_1(item))
+        out.append(capo_device_farm.types.device_filter._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DeviceFilters:
+def _deserialize_aws_json_1_1(data: list) -> DeviceFilters:
     import capo_device_farm.types.device_filter
 
     out: DeviceFilters = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_device_farm.types.device_filter.deserialize_aws_json_1_1(item))
+        out.append(capo_device_farm.types.device_filter._deserialize_aws_json_1_1(item))
     return out

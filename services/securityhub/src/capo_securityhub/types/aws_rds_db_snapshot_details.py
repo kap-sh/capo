@@ -95,7 +95,7 @@ class AwsRdsDbSnapshotDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbSnapshotDetails) -> dict:
+def _serialize_json(value: AwsRdsDbSnapshotDetails) -> dict:
     out: dict = {}
     if "db_snapshot_identifier" in value:
         out["DbSnapshotIdentifier"] = value["db_snapshot_identifier"]
@@ -153,7 +153,7 @@ def serialize_json(value: AwsRdsDbSnapshotDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_processor_features
 
         out["ProcessorFeatures"] = (
-            capo_securityhub.types.aws_rds_db_processor_features.serialize_json(
+            capo_securityhub.types.aws_rds_db_processor_features._serialize_json(
                 value["processor_features"]
             )
         )
@@ -162,7 +162,7 @@ def serialize_json(value: AwsRdsDbSnapshotDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbSnapshotDetails:
+def _deserialize_json(data: dict) -> AwsRdsDbSnapshotDetails:
     out: AwsRdsDbSnapshotDetails = {}  # type: ignore[typeddict-item]
     if data.get("DbSnapshotIdentifier") is not None:
         out["db_snapshot_identifier"] = data["DbSnapshotIdentifier"]
@@ -220,7 +220,7 @@ def deserialize_json(data: dict) -> AwsRdsDbSnapshotDetails:
         import capo_securityhub.types.aws_rds_db_processor_features
 
         out["processor_features"] = (
-            capo_securityhub.types.aws_rds_db_processor_features.deserialize_json(
+            capo_securityhub.types.aws_rds_db_processor_features._deserialize_json(
                 data["ProcessorFeatures"]
             )
         )

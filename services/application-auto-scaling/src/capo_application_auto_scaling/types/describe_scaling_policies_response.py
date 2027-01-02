@@ -19,13 +19,13 @@ class DescribeScalingPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeScalingPoliciesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeScalingPoliciesResponse:
     out: DescribeScalingPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScalingPolicies") is not None:
         import capo_application_auto_scaling.types.scaling_policies
 
         out["scaling_policies"] = (
-            capo_application_auto_scaling.types.scaling_policies.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.scaling_policies._deserialize_aws_json_1_1(
                 data["ScalingPolicies"]
             )
         )

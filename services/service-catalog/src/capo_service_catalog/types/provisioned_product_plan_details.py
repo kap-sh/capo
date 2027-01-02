@@ -66,13 +66,13 @@ class ProvisionedProductPlanDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanDetails:
     out: ProvisionedProductPlanDetails = {}  # type: ignore[typeddict-item]
     if data.get("CreatedTime") is not None:
         import capo_service_catalog.types.created_time
 
         out["created_time"] = (
-            capo_service_catalog.types.created_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.created_time._deserialize_aws_json_1_1(
                 data["CreatedTime"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanDetails:
         import capo_service_catalog.types.provisioned_product_plan_type
 
         out["plan_type"] = (
-            capo_service_catalog.types.provisioned_product_plan_type.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioned_product_plan_type._deserialize_aws_json_1_1(
                 data["PlanType"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanDetails:
         import capo_service_catalog.types.provisioned_product_plan_status
 
         out["status"] = (
-            capo_service_catalog.types.provisioned_product_plan_status.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioned_product_plan_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanDetails:
         import capo_service_catalog.types.updated_time
 
         out["updated_time"] = (
-            capo_service_catalog.types.updated_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.updated_time._deserialize_aws_json_1_1(
                 data["UpdatedTime"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanDetails:
         import capo_service_catalog.types.notification_arns
 
         out["notification_arns"] = (
-            capo_service_catalog.types.notification_arns.deserialize_aws_json_1_1(
+            capo_service_catalog.types.notification_arns._deserialize_aws_json_1_1(
                 data["NotificationArns"]
             )
         )
@@ -126,14 +126,14 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanDetails:
         import capo_service_catalog.types.update_provisioning_parameters
 
         out["provisioning_parameters"] = (
-            capo_service_catalog.types.update_provisioning_parameters.deserialize_aws_json_1_1(
+            capo_service_catalog.types.update_provisioning_parameters._deserialize_aws_json_1_1(
                 data["ProvisioningParameters"]
             )
         )
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_service_catalog.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("StatusMessage") is not None:
@@ -142,12 +142,12 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisionedProductPlanDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProvisionedProductPlanDetails:
+def _deserialize_cbor(data: dict) -> ProvisionedProductPlanDetails:
     out: ProvisionedProductPlanDetails = {}  # type: ignore[typeddict-item]
     if data.get("CreatedTime") is not None:
         import capo_service_catalog.types.created_time
 
-        out["created_time"] = capo_service_catalog.types.created_time.deserialize_cbor(
+        out["created_time"] = capo_service_catalog.types.created_time._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("PathId") is not None:
@@ -166,7 +166,7 @@ def deserialize_cbor(data: dict) -> ProvisionedProductPlanDetails:
         import capo_service_catalog.types.provisioned_product_plan_type
 
         out["plan_type"] = (
-            capo_service_catalog.types.provisioned_product_plan_type.deserialize_cbor(
+            capo_service_catalog.types.provisioned_product_plan_type._deserialize_cbor(
                 data["PlanType"]
             )
         )
@@ -176,21 +176,21 @@ def deserialize_cbor(data: dict) -> ProvisionedProductPlanDetails:
         import capo_service_catalog.types.provisioned_product_plan_status
 
         out["status"] = (
-            capo_service_catalog.types.provisioned_product_plan_status.deserialize_cbor(
+            capo_service_catalog.types.provisioned_product_plan_status._deserialize_cbor(
                 data["Status"]
             )
         )
     if data.get("UpdatedTime") is not None:
         import capo_service_catalog.types.updated_time
 
-        out["updated_time"] = capo_service_catalog.types.updated_time.deserialize_cbor(
+        out["updated_time"] = capo_service_catalog.types.updated_time._deserialize_cbor(
             data["UpdatedTime"]
         )
     if data.get("NotificationArns") is not None:
         import capo_service_catalog.types.notification_arns
 
         out["notification_arns"] = (
-            capo_service_catalog.types.notification_arns.deserialize_cbor(
+            capo_service_catalog.types.notification_arns._deserialize_cbor(
                 data["NotificationArns"]
             )
         )
@@ -198,14 +198,14 @@ def deserialize_cbor(data: dict) -> ProvisionedProductPlanDetails:
         import capo_service_catalog.types.update_provisioning_parameters
 
         out["provisioning_parameters"] = (
-            capo_service_catalog.types.update_provisioning_parameters.deserialize_cbor(
+            capo_service_catalog.types.update_provisioning_parameters._deserialize_cbor(
                 data["ProvisioningParameters"]
             )
         )
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_service_catalog.types.tags._deserialize_cbor(data["Tags"])
     if data.get("StatusMessage") is not None:
         out["status_message"] = data["StatusMessage"]
     return out

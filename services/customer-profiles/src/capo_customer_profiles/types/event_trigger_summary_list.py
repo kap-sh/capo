@@ -11,7 +11,7 @@ EventTriggerSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EventTriggerSummaryList:
+def _deserialize_json(data: list) -> EventTriggerSummaryList:
     import capo_customer_profiles.types.event_trigger_summary_item
 
     out: EventTriggerSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> EventTriggerSummaryList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.event_trigger_summary_item.deserialize_json(
+            capo_customer_profiles.types.event_trigger_summary_item._deserialize_json(
                 item
             )
         )

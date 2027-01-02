@@ -11,12 +11,14 @@ SubscriptionGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubscriptionGroupList:
+def _deserialize_json(data: list) -> SubscriptionGroupList:
     import capo_appmonetization.types.subscription_group
 
     out: SubscriptionGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appmonetization.types.subscription_group.deserialize_json(item))
+        out.append(
+            capo_appmonetization.types.subscription_group._deserialize_json(item)
+        )
     return out

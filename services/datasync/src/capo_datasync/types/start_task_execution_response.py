@@ -16,7 +16,7 @@ class StartTaskExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartTaskExecutionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartTaskExecutionResponse:
     out: StartTaskExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutionArn") is not None:
         out["task_execution_arn"] = data["TaskExecutionArn"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartTaskExecutionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartTaskExecutionResponse:
+def _deserialize_cbor(data: dict) -> StartTaskExecutionResponse:
     out: StartTaskExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutionArn") is not None:
         out["task_execution_arn"] = data["TaskExecutionArn"]

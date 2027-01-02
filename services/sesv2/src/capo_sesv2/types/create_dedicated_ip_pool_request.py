@@ -20,17 +20,17 @@ class CreateDedicatedIpPoolRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDedicatedIpPoolRequest) -> dict:
+def _serialize_json(value: CreateDedicatedIpPoolRequest) -> dict:
     out: dict = {}
     out["PoolName"] = value["pool_name"]
     if "tags" in value:
         import capo_sesv2.types.tag_list
 
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_sesv2.types.tag_list._serialize_json(value["tags"])
     if "scaling_mode" in value:
         import capo_sesv2.types.scaling_mode
 
-        out["ScalingMode"] = capo_sesv2.types.scaling_mode.serialize_json(
+        out["ScalingMode"] = capo_sesv2.types.scaling_mode._serialize_json(
             value["scaling_mode"]
         )
     return out

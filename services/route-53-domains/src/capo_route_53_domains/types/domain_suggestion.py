@@ -22,7 +22,7 @@ class DomainSuggestion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DomainSuggestion:
+def _deserialize_aws_json_1_1(data: dict) -> DomainSuggestion:
     out: DomainSuggestion = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSuggestion:
         import capo_route_53_domains.types.price_with_currency
 
         out["price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.price_with_currency._deserialize_aws_json_1_1(
                 data["Price"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSuggestion:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DomainSuggestion:
+def _deserialize_cbor(data: dict) -> DomainSuggestion:
     out: DomainSuggestion = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -49,7 +49,9 @@ def deserialize_cbor(data: dict) -> DomainSuggestion:
     if data.get("Price") is not None:
         import capo_route_53_domains.types.price_with_currency
 
-        out["price"] = capo_route_53_domains.types.price_with_currency.deserialize_cbor(
-            data["Price"]
+        out["price"] = (
+            capo_route_53_domains.types.price_with_currency._deserialize_cbor(
+                data["Price"]
+            )
         )
     return out

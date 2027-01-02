@@ -43,7 +43,7 @@ class CreateTrustRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTrustRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTrustRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["RemoteDomainName"] = value["remote_domain_name"]
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: CreateTrustRequest) -> dict:
     import capo_directory_service.types.trust_direction
 
     out["TrustDirection"] = (
-        capo_directory_service.types.trust_direction.serialize_aws_json_1_1(
+        capo_directory_service.types.trust_direction._serialize_aws_json_1_1(
             value["trust_direction"]
         )
     )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: CreateTrustRequest) -> dict:
         import capo_directory_service.types.trust_type
 
         out["TrustType"] = (
-            capo_directory_service.types.trust_type.serialize_aws_json_1_1(
+            capo_directory_service.types.trust_type._serialize_aws_json_1_1(
                 value["trust_type"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: CreateTrustRequest) -> dict:
         import capo_directory_service.types.dns_ip_addrs
 
         out["ConditionalForwarderIpAddrs"] = (
-            capo_directory_service.types.dns_ip_addrs.serialize_aws_json_1_1(
+            capo_directory_service.types.dns_ip_addrs._serialize_aws_json_1_1(
                 value["conditional_forwarder_ip_addrs"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: CreateTrustRequest) -> dict:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["ConditionalForwarderIpv6Addrs"] = (
-            capo_directory_service.types.dns_ipv6_addrs.serialize_aws_json_1_1(
+            capo_directory_service.types.dns_ipv6_addrs._serialize_aws_json_1_1(
                 value["conditional_forwarder_ipv6_addrs"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: CreateTrustRequest) -> dict:
         import capo_directory_service.types.selective_auth
 
         out["SelectiveAuth"] = (
-            capo_directory_service.types.selective_auth.serialize_aws_json_1_1(
+            capo_directory_service.types.selective_auth._serialize_aws_json_1_1(
                 value["selective_auth"]
             )
         )
@@ -91,27 +91,29 @@ def serialize_aws_json_1_1(value: CreateTrustRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateTrustRequest) -> dict:
+def _serialize_cbor(value: CreateTrustRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["RemoteDomainName"] = value["remote_domain_name"]
     out["TrustPassword"] = value["trust_password"]
     import capo_directory_service.types.trust_direction
 
-    out["TrustDirection"] = capo_directory_service.types.trust_direction.serialize_cbor(
-        value["trust_direction"]
+    out["TrustDirection"] = (
+        capo_directory_service.types.trust_direction._serialize_cbor(
+            value["trust_direction"]
+        )
     )
     if "trust_type" in value:
         import capo_directory_service.types.trust_type
 
-        out["TrustType"] = capo_directory_service.types.trust_type.serialize_cbor(
+        out["TrustType"] = capo_directory_service.types.trust_type._serialize_cbor(
             value["trust_type"]
         )
     if "conditional_forwarder_ip_addrs" in value:
         import capo_directory_service.types.dns_ip_addrs
 
         out["ConditionalForwarderIpAddrs"] = (
-            capo_directory_service.types.dns_ip_addrs.serialize_cbor(
+            capo_directory_service.types.dns_ip_addrs._serialize_cbor(
                 value["conditional_forwarder_ip_addrs"]
             )
         )
@@ -119,7 +121,7 @@ def serialize_cbor(value: CreateTrustRequest) -> dict:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["ConditionalForwarderIpv6Addrs"] = (
-            capo_directory_service.types.dns_ipv6_addrs.serialize_cbor(
+            capo_directory_service.types.dns_ipv6_addrs._serialize_cbor(
                 value["conditional_forwarder_ipv6_addrs"]
             )
         )
@@ -127,14 +129,14 @@ def serialize_cbor(value: CreateTrustRequest) -> dict:
         import capo_directory_service.types.selective_auth
 
         out["SelectiveAuth"] = (
-            capo_directory_service.types.selective_auth.serialize_cbor(
+            capo_directory_service.types.selective_auth._serialize_cbor(
                 value["selective_auth"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateTrustRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTrustRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "trust_password" in value:
         out["trust_password"] = "*** Sensitive Data Redacted ***"

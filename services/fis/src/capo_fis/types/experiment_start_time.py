@@ -7,5 +7,5 @@ ExperimentStartTime: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: float) -> ExperimentStartTime:
+def _deserialize_json(data: float) -> ExperimentStartTime:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

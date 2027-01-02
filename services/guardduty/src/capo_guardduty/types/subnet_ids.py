@@ -9,5 +9,5 @@ SubnetIds: TypeAlias = list["capo_guardduty.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubnetIds:
+def _deserialize_json(data: list) -> SubnetIds:
     return [item for item in data if item is not None]

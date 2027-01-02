@@ -11,9 +11,9 @@ GlobalConfigurationOutputLockingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlobalConfigurationOutputLockingMode) -> str:
+def _serialize_json(value: GlobalConfigurationOutputLockingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GlobalConfigurationOutputLockingMode:
+def _deserialize_json(data: str) -> GlobalConfigurationOutputLockingMode:
     return cast(GlobalConfigurationOutputLockingMode, data)

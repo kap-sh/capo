@@ -17,13 +17,13 @@ class ListMemberAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMemberAccountsResponse:
+def _deserialize_json(data: dict) -> ListMemberAccountsResponse:
     out: ListMemberAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("memberAccounts") is not None:
         import capo_notifications.types.member_accounts
 
         out["member_accounts"] = (
-            capo_notifications.types.member_accounts.deserialize_json(
+            capo_notifications.types.member_accounts._deserialize_json(
                 data["memberAccounts"]
             )
         )

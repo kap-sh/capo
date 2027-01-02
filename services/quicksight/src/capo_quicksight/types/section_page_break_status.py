@@ -9,9 +9,9 @@ SectionPageBreakStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SectionPageBreakStatus) -> str:
+def _serialize_json(value: SectionPageBreakStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SectionPageBreakStatus:
+def _deserialize_json(data: str) -> SectionPageBreakStatus:
     return cast(SectionPageBreakStatus, data)

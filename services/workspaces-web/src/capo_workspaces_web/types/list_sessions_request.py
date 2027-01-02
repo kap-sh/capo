@@ -34,12 +34,12 @@ class ListSessionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionsRequest) -> dict:
+def _serialize_json(value: ListSessionsRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: ListSessionsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListSessionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

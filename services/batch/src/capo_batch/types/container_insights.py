@@ -11,9 +11,9 @@ ContainerInsights: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerInsights) -> str:
+def _serialize_json(value: ContainerInsights) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContainerInsights:
+def _deserialize_json(data: str) -> ContainerInsights:
     return cast(ContainerInsights, data)

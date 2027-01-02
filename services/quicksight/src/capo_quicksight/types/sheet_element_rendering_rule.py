@@ -19,20 +19,20 @@ class SheetElementRenderingRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetElementRenderingRule) -> dict:
+def _serialize_json(value: SheetElementRenderingRule) -> dict:
     out: dict = {}
     out["Expression"] = value["expression"]
     import capo_quicksight.types.sheet_element_configuration_overrides
 
     out["ConfigurationOverrides"] = (
-        capo_quicksight.types.sheet_element_configuration_overrides.serialize_json(
+        capo_quicksight.types.sheet_element_configuration_overrides._serialize_json(
             value["configuration_overrides"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SheetElementRenderingRule:
+def _deserialize_json(data: dict) -> SheetElementRenderingRule:
     out: SheetElementRenderingRule = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> SheetElementRenderingRule:
         import capo_quicksight.types.sheet_element_configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_quicksight.types.sheet_element_configuration_overrides.deserialize_json(
+            capo_quicksight.types.sheet_element_configuration_overrides._deserialize_json(
                 data["ConfigurationOverrides"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> SheetElementRenderingRule:
     return out
 
 
-def redact_sensitive(value: SheetElementRenderingRule) -> dict[str, Any]:
+def _redact_sensitive(value: SheetElementRenderingRule) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

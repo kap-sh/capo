@@ -20,7 +20,7 @@ class Cost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Cost:
+def _deserialize_json(data: dict) -> Cost:
     out: Cost = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:
         out["amount"] = float(data["amount"])
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> Cost:
     if data.get("frequency") is not None:
         import capo_resiliencehub.types.cost_frequency
 
-        out["frequency"] = capo_resiliencehub.types.cost_frequency.deserialize_json(
+        out["frequency"] = capo_resiliencehub.types.cost_frequency._deserialize_json(
             data["frequency"]
         )
     else:

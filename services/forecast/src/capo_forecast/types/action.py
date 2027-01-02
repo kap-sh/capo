@@ -20,12 +20,12 @@ class Action(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Action) -> dict:
+def _serialize_aws_json_1_1(value: Action) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     import capo_forecast.types.operation
 
-    out["Operation"] = capo_forecast.types.operation.serialize_aws_json_1_1(
+    out["Operation"] = capo_forecast.types.operation._serialize_aws_json_1_1(
         value["operation"]
     )
     out["Value"] = (
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: Action) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Action:
+def _deserialize_aws_json_1_1(data: dict) -> Action:
     out: Action = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> Action:
     if data.get("Operation") is not None:
         import capo_forecast.types.operation
 
-        out["operation"] = capo_forecast.types.operation.deserialize_aws_json_1_1(
+        out["operation"] = capo_forecast.types.operation._deserialize_aws_json_1_1(
             data["Operation"]
         )
     else:

@@ -17,7 +17,7 @@ class GetPullRequestOverrideStateOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPullRequestOverrideStateOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetPullRequestOverrideStateOutput:
     out: GetPullRequestOverrideStateOutput = {}  # type: ignore[typeddict-item]
     if data.get("overridden") is not None:
         out["overridden"] = data["overridden"]

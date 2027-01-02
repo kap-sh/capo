@@ -40,7 +40,7 @@ RequestMetadataFilters: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestMetadataFilters) -> dict:
+def _serialize_json(value: RequestMetadataFilters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RequestMetadataFilters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: RequestMetadataFilters) -> dict:
         import capo_bedrock.types.request_metadata_map
 
         return {
-            "equals": capo_bedrock.types.request_metadata_map.serialize_json(
+            "equals": capo_bedrock.types.request_metadata_map._serialize_json(
                 value["equals"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: RequestMetadataFilters) -> dict:
         import capo_bedrock.types.request_metadata_map
 
         return {
-            "notEquals": capo_bedrock.types.request_metadata_map.serialize_json(
+            "notEquals": capo_bedrock.types.request_metadata_map._serialize_json(
                 value["notEquals"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: RequestMetadataFilters) -> dict:
         import capo_bedrock.types.request_metadata_filters_list
 
         return {
-            "andAll": capo_bedrock.types.request_metadata_filters_list.serialize_json(
+            "andAll": capo_bedrock.types.request_metadata_filters_list._serialize_json(
                 value["andAll"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: RequestMetadataFilters) -> dict:
         import capo_bedrock.types.request_metadata_filters_list
 
         return {
-            "orAll": capo_bedrock.types.request_metadata_filters_list.serialize_json(
+            "orAll": capo_bedrock.types.request_metadata_filters_list._serialize_json(
                 value["orAll"]
             )
         }
@@ -81,12 +81,12 @@ def serialize_json(value: RequestMetadataFilters) -> dict:
         raise SerializationError("RequestMetadataFilters: no variant present")
 
 
-def deserialize_json(data: dict) -> RequestMetadataFilters:
+def _deserialize_json(data: dict) -> RequestMetadataFilters:
     if data.get("equals") is not None:
         import capo_bedrock.types.request_metadata_map
 
         return {
-            "equals": capo_bedrock.types.request_metadata_map.deserialize_json(
+            "equals": capo_bedrock.types.request_metadata_map._deserialize_json(
                 data["equals"]
             )
         }
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> RequestMetadataFilters:
         import capo_bedrock.types.request_metadata_map
 
         return {
-            "notEquals": capo_bedrock.types.request_metadata_map.deserialize_json(
+            "notEquals": capo_bedrock.types.request_metadata_map._deserialize_json(
                 data["notEquals"]
             )
         }
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> RequestMetadataFilters:
         import capo_bedrock.types.request_metadata_filters_list
 
         return {
-            "andAll": capo_bedrock.types.request_metadata_filters_list.deserialize_json(
+            "andAll": capo_bedrock.types.request_metadata_filters_list._deserialize_json(
                 data["andAll"]
             )
         }
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> RequestMetadataFilters:
         import capo_bedrock.types.request_metadata_filters_list
 
         return {
-            "orAll": capo_bedrock.types.request_metadata_filters_list.deserialize_json(
+            "orAll": capo_bedrock.types.request_metadata_filters_list._deserialize_json(
                 data["orAll"]
             )
         }
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> RequestMetadataFilters:
         raise DeserializationError("RequestMetadataFilters: no recognized variant key")
 
 
-def redact_sensitive(value: RequestMetadataFilters) -> dict[str, Any]:
+def _redact_sensitive(value: RequestMetadataFilters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "equals" in value:
         out["equals"] = "*** Sensitive Data Redacted ***"
@@ -133,7 +133,7 @@ def redact_sensitive(value: RequestMetadataFilters) -> dict[str, Any]:
         import capo_bedrock.types.request_metadata_filters_list
 
         out["andAll"] = (
-            capo_bedrock.types.request_metadata_filters_list.redact_sensitive(
+            capo_bedrock.types.request_metadata_filters_list._redact_sensitive(
                 value["andAll"]
             )
         )
@@ -141,7 +141,7 @@ def redact_sensitive(value: RequestMetadataFilters) -> dict[str, Any]:
         import capo_bedrock.types.request_metadata_filters_list
 
         out["orAll"] = (
-            capo_bedrock.types.request_metadata_filters_list.redact_sensitive(
+            capo_bedrock.types.request_metadata_filters_list._redact_sensitive(
                 value["orAll"]
             )
         )

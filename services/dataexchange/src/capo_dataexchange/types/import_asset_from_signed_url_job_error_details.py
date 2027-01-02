@@ -14,7 +14,7 @@ class ImportAssetFromSignedUrlJobErrorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportAssetFromSignedUrlJobErrorDetails:
+def _deserialize_json(data: dict) -> ImportAssetFromSignedUrlJobErrorDetails:
     out: ImportAssetFromSignedUrlJobErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssetName") is not None:
         out["asset_name"] = data["AssetName"]

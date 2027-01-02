@@ -14,23 +14,23 @@ class VectorBucketLoggingStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorBucketLoggingStatus) -> dict:
+def _serialize_json(value: VectorBucketLoggingStatus) -> dict:
     out: dict = {}
     if "logging_enabled" in value:
         import capo_s3vectors.types.logging_enabled
 
-        out["loggingEnabled"] = capo_s3vectors.types.logging_enabled.serialize_json(
+        out["loggingEnabled"] = capo_s3vectors.types.logging_enabled._serialize_json(
             value["logging_enabled"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VectorBucketLoggingStatus:
+def _deserialize_json(data: dict) -> VectorBucketLoggingStatus:
     out: VectorBucketLoggingStatus = {}  # type: ignore[typeddict-item]
     if data.get("loggingEnabled") is not None:
         import capo_s3vectors.types.logging_enabled
 
-        out["logging_enabled"] = capo_s3vectors.types.logging_enabled.deserialize_json(
+        out["logging_enabled"] = capo_s3vectors.types.logging_enabled._deserialize_json(
             data["loggingEnabled"]
         )
     return out

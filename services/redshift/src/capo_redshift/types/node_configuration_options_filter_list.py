@@ -11,7 +11,7 @@ NodeConfigurationOptionsFilterList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: NodeConfigurationOptionsFilterList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_redshift.types.node_configuration_options_filter
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_redshift.types.node_configuration_options_filter.serialize_query(
+        capo_redshift.types.node_configuration_options_filter._serialize_query(
             item, pairs, f"{prefix}.NodeConfigurationOptionsFilter.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: NodeConfigurationOptionsFilterList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_redshift.types.node_configuration_options_filter
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_redshift.types.node_configuration_options_filter.serialize_query(
+        capo_redshift.types.node_configuration_options_filter._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

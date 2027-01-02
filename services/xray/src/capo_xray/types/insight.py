@@ -50,7 +50,7 @@ class Insight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Insight:
+def _deserialize_json(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:
         out["insight_id"] = data["InsightId"]
@@ -61,36 +61,36 @@ def deserialize_json(data: dict) -> Insight:
     if data.get("RootCauseServiceId") is not None:
         import capo_xray.types.service_id
 
-        out["root_cause_service_id"] = capo_xray.types.service_id.deserialize_json(
+        out["root_cause_service_id"] = capo_xray.types.service_id._deserialize_json(
             data["RootCauseServiceId"]
         )
     if data.get("Categories") is not None:
         import capo_xray.types.insight_category_list
 
-        out["categories"] = capo_xray.types.insight_category_list.deserialize_json(
+        out["categories"] = capo_xray.types.insight_category_list._deserialize_json(
             data["Categories"]
         )
     if data.get("State") is not None:
         import capo_xray.types.insight_state
 
-        out["state"] = capo_xray.types.insight_state.deserialize_json(data["State"])
+        out["state"] = capo_xray.types.insight_state._deserialize_json(data["State"])
     if data.get("StartTime") is not None:
         import capo_xray.types.timestamp
 
-        out["start_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["start_time"] = capo_xray.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_xray.types.timestamp
 
-        out["end_time"] = capo_xray.types.timestamp.deserialize_json(data["EndTime"])
+        out["end_time"] = capo_xray.types.timestamp._deserialize_json(data["EndTime"])
     if data.get("Summary") is not None:
         out["summary"] = data["Summary"]
     if data.get("ClientRequestImpactStatistics") is not None:
         import capo_xray.types.request_impact_statistics
 
         out["client_request_impact_statistics"] = (
-            capo_xray.types.request_impact_statistics.deserialize_json(
+            capo_xray.types.request_impact_statistics._deserialize_json(
                 data["ClientRequestImpactStatistics"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> Insight:
         import capo_xray.types.request_impact_statistics
 
         out["root_cause_service_request_impact_statistics"] = (
-            capo_xray.types.request_impact_statistics.deserialize_json(
+            capo_xray.types.request_impact_statistics._deserialize_json(
                 data["RootCauseServiceRequestImpactStatistics"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> Insight:
         import capo_xray.types.anomalous_service_list
 
         out["top_anomalous_services"] = (
-            capo_xray.types.anomalous_service_list.deserialize_json(
+            capo_xray.types.anomalous_service_list._deserialize_json(
                 data["TopAnomalousServices"]
             )
         )

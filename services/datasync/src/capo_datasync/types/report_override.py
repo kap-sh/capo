@@ -14,46 +14,48 @@ class ReportOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportOverride) -> dict:
+def _serialize_aws_json_1_1(value: ReportOverride) -> dict:
     out: dict = {}
     if "report_level" in value:
         import capo_datasync.types.report_level
 
-        out["ReportLevel"] = capo_datasync.types.report_level.serialize_aws_json_1_1(
+        out["ReportLevel"] = capo_datasync.types.report_level._serialize_aws_json_1_1(
             value["report_level"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReportOverride:
+def _deserialize_aws_json_1_1(data: dict) -> ReportOverride:
     out: ReportOverride = {}  # type: ignore[typeddict-item]
     if data.get("ReportLevel") is not None:
         import capo_datasync.types.report_level
 
-        out["report_level"] = capo_datasync.types.report_level.deserialize_aws_json_1_1(
-            data["ReportLevel"]
+        out["report_level"] = (
+            capo_datasync.types.report_level._deserialize_aws_json_1_1(
+                data["ReportLevel"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReportOverride) -> dict:
+def _serialize_cbor(value: ReportOverride) -> dict:
     out: dict = {}
     if "report_level" in value:
         import capo_datasync.types.report_level
 
-        out["ReportLevel"] = capo_datasync.types.report_level.serialize_cbor(
+        out["ReportLevel"] = capo_datasync.types.report_level._serialize_cbor(
             value["report_level"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ReportOverride:
+def _deserialize_cbor(data: dict) -> ReportOverride:
     out: ReportOverride = {}  # type: ignore[typeddict-item]
     if data.get("ReportLevel") is not None:
         import capo_datasync.types.report_level
 
-        out["report_level"] = capo_datasync.types.report_level.deserialize_cbor(
+        out["report_level"] = capo_datasync.types.report_level._deserialize_cbor(
             data["ReportLevel"]
         )
     return out

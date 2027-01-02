@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecr_public.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedCommandException":
-            raise capo_ecr_public.errors.unsupported_command_exception.UnsupportedCommandException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.unsupported_command_exception.UnsupportedCommandException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> (
     capo_ecr_public.types.get_authorization_token_response.GetAuthorizationTokenResponse
 ):
-    out: capo_ecr_public.types.get_authorization_token_response.GetAuthorizationTokenResponse = capo_ecr_public.types.get_authorization_token_response.deserialize_aws_json_1_1(
+    out: capo_ecr_public.types.get_authorization_token_response.GetAuthorizationTokenResponse = capo_ecr_public.types.get_authorization_token_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> (
     capo_ecr_public.types.get_authorization_token_response.GetAuthorizationTokenResponse
 ):
-    out: capo_ecr_public.types.get_authorization_token_response.GetAuthorizationTokenResponse = capo_ecr_public.types.get_authorization_token_response.deserialize_aws_json_1_1(
+    out: capo_ecr_public.types.get_authorization_token_response.GetAuthorizationTokenResponse = capo_ecr_public.types.get_authorization_token_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SpencerFrontendService.GetAuthorizationToken"
     body: bytes | None = json.dumps(
-        capo_ecr_public.types.get_authorization_token_request.serialize_aws_json_1_1(
+        capo_ecr_public.types.get_authorization_token_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

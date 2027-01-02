@@ -37,19 +37,19 @@ class WorkflowStep(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkflowStep) -> dict:
+def _serialize_aws_json_1_1(value: WorkflowStep) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_transfer.types.workflow_step_type
 
-        out["Type"] = capo_transfer.types.workflow_step_type.serialize_aws_json_1_1(
+        out["Type"] = capo_transfer.types.workflow_step_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "copy_step_details" in value:
         import capo_transfer.types.copy_step_details
 
         out["CopyStepDetails"] = (
-            capo_transfer.types.copy_step_details.serialize_aws_json_1_1(
+            capo_transfer.types.copy_step_details._serialize_aws_json_1_1(
                 value["copy_step_details"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: WorkflowStep) -> dict:
         import capo_transfer.types.custom_step_details
 
         out["CustomStepDetails"] = (
-            capo_transfer.types.custom_step_details.serialize_aws_json_1_1(
+            capo_transfer.types.custom_step_details._serialize_aws_json_1_1(
                 value["custom_step_details"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: WorkflowStep) -> dict:
         import capo_transfer.types.delete_step_details
 
         out["DeleteStepDetails"] = (
-            capo_transfer.types.delete_step_details.serialize_aws_json_1_1(
+            capo_transfer.types.delete_step_details._serialize_aws_json_1_1(
                 value["delete_step_details"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: WorkflowStep) -> dict:
         import capo_transfer.types.tag_step_details
 
         out["TagStepDetails"] = (
-            capo_transfer.types.tag_step_details.serialize_aws_json_1_1(
+            capo_transfer.types.tag_step_details._serialize_aws_json_1_1(
                 value["tag_step_details"]
             )
         )
@@ -81,26 +81,26 @@ def serialize_aws_json_1_1(value: WorkflowStep) -> dict:
         import capo_transfer.types.decrypt_step_details
 
         out["DecryptStepDetails"] = (
-            capo_transfer.types.decrypt_step_details.serialize_aws_json_1_1(
+            capo_transfer.types.decrypt_step_details._serialize_aws_json_1_1(
                 value["decrypt_step_details"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkflowStep:
+def _deserialize_aws_json_1_1(data: dict) -> WorkflowStep:
     out: WorkflowStep = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_transfer.types.workflow_step_type
 
-        out["type"] = capo_transfer.types.workflow_step_type.deserialize_aws_json_1_1(
+        out["type"] = capo_transfer.types.workflow_step_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("CopyStepDetails") is not None:
         import capo_transfer.types.copy_step_details
 
         out["copy_step_details"] = (
-            capo_transfer.types.copy_step_details.deserialize_aws_json_1_1(
+            capo_transfer.types.copy_step_details._deserialize_aws_json_1_1(
                 data["CopyStepDetails"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkflowStep:
         import capo_transfer.types.custom_step_details
 
         out["custom_step_details"] = (
-            capo_transfer.types.custom_step_details.deserialize_aws_json_1_1(
+            capo_transfer.types.custom_step_details._deserialize_aws_json_1_1(
                 data["CustomStepDetails"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkflowStep:
         import capo_transfer.types.delete_step_details
 
         out["delete_step_details"] = (
-            capo_transfer.types.delete_step_details.deserialize_aws_json_1_1(
+            capo_transfer.types.delete_step_details._deserialize_aws_json_1_1(
                 data["DeleteStepDetails"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkflowStep:
         import capo_transfer.types.tag_step_details
 
         out["tag_step_details"] = (
-            capo_transfer.types.tag_step_details.deserialize_aws_json_1_1(
+            capo_transfer.types.tag_step_details._deserialize_aws_json_1_1(
                 data["TagStepDetails"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkflowStep:
         import capo_transfer.types.decrypt_step_details
 
         out["decrypt_step_details"] = (
-            capo_transfer.types.decrypt_step_details.deserialize_aws_json_1_1(
+            capo_transfer.types.decrypt_step_details._deserialize_aws_json_1_1(
                 data["DecryptStepDetails"]
             )
         )

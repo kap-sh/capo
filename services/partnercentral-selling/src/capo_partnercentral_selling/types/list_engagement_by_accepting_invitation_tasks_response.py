@@ -18,7 +18,7 @@ class ListEngagementByAcceptingInvitationTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListEngagementByAcceptingInvitationTasksResponse:
     out: ListEngagementByAcceptingInvitationTasksResponse = {}  # type: ignore[typeddict-item]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(
         import capo_partnercentral_selling.types.list_engagement_by_accepting_invitation_task_summaries
 
         out["task_summaries"] = (
-            capo_partnercentral_selling.types.list_engagement_by_accepting_invitation_task_summaries.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.list_engagement_by_accepting_invitation_task_summaries._deserialize_aws_json_1_0(
                 data["TaskSummaries"]
             )
         )

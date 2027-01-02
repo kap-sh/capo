@@ -13,21 +13,21 @@ PredictiveScalingForecastTimestamps: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PredictiveScalingForecastTimestamps:
+def _deserialize_query(el: Element) -> PredictiveScalingForecastTimestamps:
     import capo_auto_scaling.types.timestamp_type
 
     out: PredictiveScalingForecastTimestamps = []
     for child in el.findall("member"):
-        out.append(capo_auto_scaling.types.timestamp_type.deserialize_query(child))
+        out.append(capo_auto_scaling.types.timestamp_type._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> PredictiveScalingForecastTimestamps:
     import capo_auto_scaling.types.timestamp_type
 
     out: PredictiveScalingForecastTimestamps = []
     for child in parent.findall(tag):
-        out.append(capo_auto_scaling.types.timestamp_type.deserialize_query(child))
+        out.append(capo_auto_scaling.types.timestamp_type._deserialize_query(child))
     return out

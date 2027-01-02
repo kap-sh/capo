@@ -164,7 +164,7 @@ class TrustedAdvisorClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[TrustedAdvisorClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -240,7 +240,7 @@ class TrustedAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchUpdateRecommendationResourceExclusion"),
         )
@@ -300,11 +300,11 @@ class TrustedAdvisorClient:
         ) -> dict[str, Any]:
             import capo_trustedadvisor.types.get_organization_recommendation_response
 
-            return capo_trustedadvisor.types.get_organization_recommendation_response.redact_sensitive(
+            return capo_trustedadvisor.types.get_organization_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetOrganizationRecommendation", redact_output=_redact_output
@@ -371,12 +371,12 @@ class TrustedAdvisorClient:
             import capo_trustedadvisor.types.get_recommendation_response
 
             return (
-                capo_trustedadvisor.types.get_recommendation_response.redact_sensitive(
+                capo_trustedadvisor.types.get_recommendation_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRecommendation", redact_output=_redact_output),
         )
@@ -450,7 +450,7 @@ class TrustedAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChecks")
         )
         input_: capo_trustedadvisor.types.list_checks_request.ListChecksRequest = {}
@@ -565,11 +565,11 @@ class TrustedAdvisorClient:
         ) -> dict[str, Any]:
             import capo_trustedadvisor.types.list_organization_recommendation_accounts_response
 
-            return capo_trustedadvisor.types.list_organization_recommendation_accounts_response.redact_sensitive(
+            return capo_trustedadvisor.types.list_organization_recommendation_accounts_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListOrganizationRecommendationAccounts", redact_output=_redact_output
@@ -680,7 +680,7 @@ class TrustedAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListOrganizationRecommendationResources"),
         )
@@ -822,7 +822,7 @@ class TrustedAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationRecommendations")
         )
         input_: capo_trustedadvisor.types.list_organization_recommendations_request.ListOrganizationRecommendationsRequest = {}
@@ -962,7 +962,7 @@ class TrustedAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendationResources")
         )
         input_: capo_trustedadvisor.types.list_recommendation_resources_request.ListRecommendationResourcesRequest = {
@@ -1105,7 +1105,7 @@ class TrustedAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendations")
         )
         input_: capo_trustedadvisor.types.list_recommendations_request.ListRecommendationsRequest = {}
@@ -1250,7 +1250,7 @@ class TrustedAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendationsForResource")
         )
         input_: capo_trustedadvisor.types.list_recommendations_for_resource_request.ListRecommendationsForResourceRequest = {
@@ -1368,11 +1368,11 @@ class TrustedAdvisorClient:
         ) -> dict[str, Any]:
             import capo_trustedadvisor.types.update_organization_recommendation_lifecycle_request
 
-            return capo_trustedadvisor.types.update_organization_recommendation_lifecycle_request.redact_sensitive(
+            return capo_trustedadvisor.types.update_organization_recommendation_lifecycle_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateOrganizationRecommendationLifecycle", redact_input=_redact_input
@@ -1448,11 +1448,11 @@ class TrustedAdvisorClient:
         ) -> dict[str, Any]:
             import capo_trustedadvisor.types.update_recommendation_lifecycle_request
 
-            return capo_trustedadvisor.types.update_recommendation_lifecycle_request.redact_sensitive(
+            return capo_trustedadvisor.types.update_recommendation_lifecycle_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRecommendationLifecycle", redact_input=_redact_input

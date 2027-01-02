@@ -35,26 +35,26 @@ class InstanceStorageConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceStorageConfig) -> dict:
+def _serialize_json(value: InstanceStorageConfig) -> dict:
     out: dict = {}
     if "association_id" in value:
         out["AssociationId"] = value["association_id"]
     import capo_connect.types.storage_type
 
-    out["StorageType"] = capo_connect.types.storage_type.serialize_json(
+    out["StorageType"] = capo_connect.types.storage_type._serialize_json(
         value["storage_type"]
     )
     if "s3_config" in value:
         import capo_connect.types.s3_config
 
-        out["S3Config"] = capo_connect.types.s3_config.serialize_json(
+        out["S3Config"] = capo_connect.types.s3_config._serialize_json(
             value["s3_config"]
         )
     if "kinesis_video_stream_config" in value:
         import capo_connect.types.kinesis_video_stream_config
 
         out["KinesisVideoStreamConfig"] = (
-            capo_connect.types.kinesis_video_stream_config.serialize_json(
+            capo_connect.types.kinesis_video_stream_config._serialize_json(
                 value["kinesis_video_stream_config"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: InstanceStorageConfig) -> dict:
         import capo_connect.types.kinesis_stream_config
 
         out["KinesisStreamConfig"] = (
-            capo_connect.types.kinesis_stream_config.serialize_json(
+            capo_connect.types.kinesis_stream_config._serialize_json(
                 value["kinesis_stream_config"]
             )
         )
@@ -70,21 +70,21 @@ def serialize_json(value: InstanceStorageConfig) -> dict:
         import capo_connect.types.kinesis_firehose_config
 
         out["KinesisFirehoseConfig"] = (
-            capo_connect.types.kinesis_firehose_config.serialize_json(
+            capo_connect.types.kinesis_firehose_config._serialize_json(
                 value["kinesis_firehose_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InstanceStorageConfig:
+def _deserialize_json(data: dict) -> InstanceStorageConfig:
     out: InstanceStorageConfig = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]
     if data.get("StorageType") is not None:
         import capo_connect.types.storage_type
 
-        out["storage_type"] = capo_connect.types.storage_type.deserialize_json(
+        out["storage_type"] = capo_connect.types.storage_type._deserialize_json(
             data["StorageType"]
         )
     else:
@@ -96,14 +96,14 @@ def deserialize_json(data: dict) -> InstanceStorageConfig:
     if data.get("S3Config") is not None:
         import capo_connect.types.s3_config
 
-        out["s3_config"] = capo_connect.types.s3_config.deserialize_json(
+        out["s3_config"] = capo_connect.types.s3_config._deserialize_json(
             data["S3Config"]
         )
     if data.get("KinesisVideoStreamConfig") is not None:
         import capo_connect.types.kinesis_video_stream_config
 
         out["kinesis_video_stream_config"] = (
-            capo_connect.types.kinesis_video_stream_config.deserialize_json(
+            capo_connect.types.kinesis_video_stream_config._deserialize_json(
                 data["KinesisVideoStreamConfig"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> InstanceStorageConfig:
         import capo_connect.types.kinesis_stream_config
 
         out["kinesis_stream_config"] = (
-            capo_connect.types.kinesis_stream_config.deserialize_json(
+            capo_connect.types.kinesis_stream_config._deserialize_json(
                 data["KinesisStreamConfig"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> InstanceStorageConfig:
         import capo_connect.types.kinesis_firehose_config
 
         out["kinesis_firehose_config"] = (
-            capo_connect.types.kinesis_firehose_config.deserialize_json(
+            capo_connect.types.kinesis_firehose_config._deserialize_json(
                 data["KinesisFirehoseConfig"]
             )
         )

@@ -14,7 +14,7 @@ class CreateSessionLoggerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSessionLoggerResponse:
+def _deserialize_json(data: dict) -> CreateSessionLoggerResponse:
     out: CreateSessionLoggerResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionLoggerArn") is not None:
         out["session_logger_arn"] = data["sessionLoggerArn"]

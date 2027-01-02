@@ -22,7 +22,7 @@ class SearchSampleQueriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchSampleQueriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchSampleQueriesRequest) -> dict:
     out: dict = {}
     out["SearchPhrase"] = value["search_phrase"]
     if "max_results" in value:

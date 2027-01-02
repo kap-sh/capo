@@ -8,6 +8,6 @@ class DeleteIntegrationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteIntegrationOutput:
+def _deserialize_cbor(data: dict) -> DeleteIntegrationOutput:
     out: DeleteIntegrationOutput = {}  # type: ignore[typeddict-item]
     return out

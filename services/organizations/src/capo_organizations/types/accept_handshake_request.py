@@ -19,7 +19,7 @@ class AcceptHandshakeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceptHandshakeRequest) -> dict:
+def _serialize_aws_json_1_1(value: AcceptHandshakeRequest) -> dict:
     out: dict = {}
     out["HandshakeId"] = value["handshake_id"]
     if "one_time_passcode" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: AcceptHandshakeRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: AcceptHandshakeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AcceptHandshakeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "one_time_passcode" in value:
         out["one_time_passcode"] = "*** Sensitive Data Redacted ***"

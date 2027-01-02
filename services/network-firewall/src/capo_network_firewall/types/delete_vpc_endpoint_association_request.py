@@ -14,14 +14,14 @@ class DeleteVpcEndpointAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteVpcEndpointAssociationRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteVpcEndpointAssociationRequest) -> dict:
     out: dict = {}
     out["VpcEndpointAssociationArn"] = value["vpc_endpoint_association_arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteVpcEndpointAssociationRequest) -> dict:
+def _serialize_cbor(value: DeleteVpcEndpointAssociationRequest) -> dict:
     out: dict = {}
     out["VpcEndpointAssociationArn"] = value["vpc_endpoint_association_arn"]
     return out

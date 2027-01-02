@@ -19,12 +19,12 @@ class ListGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListGroupsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListGroupsResponse:
     out: ListGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("groups") is not None:
         import capo_kiro_admin.types.groups
 
-        out["groups"] = capo_kiro_admin.types.groups.deserialize_aws_json_1_0(
+        out["groups"] = capo_kiro_admin.types.groups._deserialize_aws_json_1_0(
             data["groups"]
         )
     else:
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListGroupsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListGroupsResponse:
+def _deserialize_cbor(data: dict) -> ListGroupsResponse:
     out: ListGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("groups") is not None:
         import capo_kiro_admin.types.groups
 
-        out["groups"] = capo_kiro_admin.types.groups.deserialize_cbor(data["groups"])
+        out["groups"] = capo_kiro_admin.types.groups._deserialize_cbor(data["groups"])
     else:
         out["groups"] = []
     if data.get("nextToken") is not None:

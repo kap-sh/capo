@@ -17,23 +17,23 @@ class TimePeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimePeriod) -> dict:
+def _serialize_aws_json_1_0(value: TimePeriod) -> dict:
     out: dict = {}
     import capo_iotfleetwise.types.time_unit
 
-    out["unit"] = capo_iotfleetwise.types.time_unit.serialize_aws_json_1_0(
+    out["unit"] = capo_iotfleetwise.types.time_unit._serialize_aws_json_1_0(
         value["unit"]
     )
     out["value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TimePeriod:
+def _deserialize_aws_json_1_0(data: dict) -> TimePeriod:
     out: TimePeriod = {}  # type: ignore[typeddict-item]
     if data.get("unit") is not None:
         import capo_iotfleetwise.types.time_unit
 
-        out["unit"] = capo_iotfleetwise.types.time_unit.deserialize_aws_json_1_0(
+        out["unit"] = capo_iotfleetwise.types.time_unit._deserialize_aws_json_1_0(
             data["unit"]
         )
     else:

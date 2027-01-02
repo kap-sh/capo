@@ -22,7 +22,7 @@ class TemplateAlias(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TemplateAlias:
+def _deserialize_json(data: dict) -> TemplateAlias:
     out: TemplateAlias = {}  # type: ignore[typeddict-item]
     if data.get("AliasName") is not None:
         out["alias_name"] = data["AliasName"]

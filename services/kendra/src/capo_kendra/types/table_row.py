@@ -14,12 +14,12 @@ class TableRow(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TableRow:
+def _deserialize_aws_json_1_1(data: dict) -> TableRow:
     out: TableRow = {}  # type: ignore[typeddict-item]
     if data.get("Cells") is not None:
         import capo_kendra.types.table_cell_list
 
-        out["cells"] = capo_kendra.types.table_cell_list.deserialize_aws_json_1_1(
+        out["cells"] = capo_kendra.types.table_cell_list._deserialize_aws_json_1_1(
             data["Cells"]
         )
     return out

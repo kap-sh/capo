@@ -17,13 +17,13 @@ class DescribeEntitlementsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEntitlementsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEntitlementsResult:
     out: DescribeEntitlementsResult = {}  # type: ignore[typeddict-item]
     if data.get("Entitlements") is not None:
         import capo_appstream.types.entitlement_list
 
         out["entitlements"] = (
-            capo_appstream.types.entitlement_list.deserialize_aws_json_1_1(
+            capo_appstream.types.entitlement_list._deserialize_aws_json_1_1(
                 data["Entitlements"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEntitlementsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEntitlementsResult:
+def _deserialize_cbor(data: dict) -> DescribeEntitlementsResult:
     out: DescribeEntitlementsResult = {}  # type: ignore[typeddict-item]
     if data.get("Entitlements") is not None:
         import capo_appstream.types.entitlement_list
 
-        out["entitlements"] = capo_appstream.types.entitlement_list.deserialize_cbor(
+        out["entitlements"] = capo_appstream.types.entitlement_list._deserialize_cbor(
             data["Entitlements"]
         )
     if data.get("NextToken") is not None:

@@ -42,7 +42,7 @@ class CreateModelMonitorConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateModelMonitorConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateModelMonitorConfigRequest) -> dict:
     out: dict = {}
     if "model_monitor_config_name" in value:
         out["ModelMonitorConfigName"] = value["model_monitor_config_name"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CreateModelMonitorConfigRequest) -> dict:
         import capo_sagemaker.types.monitoring_source
 
         out["MonitoringSource"] = (
-            capo_sagemaker.types.monitoring_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_source._serialize_aws_json_1_1(
                 value["monitoring_source"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: CreateModelMonitorConfigRequest) -> dict:
         import capo_sagemaker.types.evaluation_config
 
         out["EvaluationConfig"] = (
-            capo_sagemaker.types.evaluation_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.evaluation_config._serialize_aws_json_1_1(
                 value["evaluation_config"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateModelMonitorConfigRequest) -> dict:
         import capo_sagemaker.types.model_monitor_schedule_config
 
         out["ScheduleConfig"] = (
-            capo_sagemaker.types.model_monitor_schedule_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_schedule_config._serialize_aws_json_1_1(
                 value["schedule_config"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: CreateModelMonitorConfigRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "client_token" in value:

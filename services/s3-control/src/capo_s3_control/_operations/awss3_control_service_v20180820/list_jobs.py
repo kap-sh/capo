@@ -40,15 +40,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InternalServiceException":
-            raise capo_s3_control.errors.internal_service_exception.InternalServiceException.from_xml(
+            raise capo_s3_control.errors.internal_service_exception.InternalServiceException._from_xml(
                 error_el, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_s3_control.errors.invalid_next_token_exception.InvalidNextTokenException.from_xml(
+            raise capo_s3_control.errors.invalid_next_token_exception.InvalidNextTokenException._from_xml(
                 error_el, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_s3_control.errors.invalid_request_exception.InvalidRequestException.from_xml(
+            raise capo_s3_control.errors.invalid_request_exception.InvalidRequestException._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.list_jobs_result.ListJobsResult:
     out: capo_s3_control.types.list_jobs_result.ListJobsResult = (
-        capo_s3_control.types.list_jobs_result.deserialize_xml(
+        capo_s3_control.types.list_jobs_result._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.list_jobs_result.ListJobsResult:
     out: capo_s3_control.types.list_jobs_result.ListJobsResult = (
-        capo_s3_control.types.list_jobs_result.deserialize_xml(
+        capo_s3_control.types.list_jobs_result._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -132,7 +132,7 @@ def build_request(
     if "job_statuses" in input_:
         for item in input_["job_statuses"]:
             params.append(
-                ("jobStatuses", capo_s3_control.types.job_status.to_xml_text(item))
+                ("jobStatuses", capo_s3_control.types.job_status._to_xml_text(item))
             )
     if "next_token" in input_:
         params.append(("nextToken", input_["next_token"]))

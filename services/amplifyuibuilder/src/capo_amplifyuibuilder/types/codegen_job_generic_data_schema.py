@@ -25,46 +25,46 @@ class CodegenJobGenericDataSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodegenJobGenericDataSchema) -> dict:
+def _serialize_json(value: CodegenJobGenericDataSchema) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.codegen_job_generic_data_source_type
 
     out["dataSourceType"] = (
-        capo_amplifyuibuilder.types.codegen_job_generic_data_source_type.serialize_json(
+        capo_amplifyuibuilder.types.codegen_job_generic_data_source_type._serialize_json(
             value["data_source_type"]
         )
     )
     import capo_amplifyuibuilder.types.codegen_generic_data_models
 
     out["models"] = (
-        capo_amplifyuibuilder.types.codegen_generic_data_models.serialize_json(
+        capo_amplifyuibuilder.types.codegen_generic_data_models._serialize_json(
             value["models"]
         )
     )
     import capo_amplifyuibuilder.types.codegen_generic_data_enums
 
     out["enums"] = (
-        capo_amplifyuibuilder.types.codegen_generic_data_enums.serialize_json(
+        capo_amplifyuibuilder.types.codegen_generic_data_enums._serialize_json(
             value["enums"]
         )
     )
     import capo_amplifyuibuilder.types.codegen_generic_data_non_models
 
     out["nonModels"] = (
-        capo_amplifyuibuilder.types.codegen_generic_data_non_models.serialize_json(
+        capo_amplifyuibuilder.types.codegen_generic_data_non_models._serialize_json(
             value["non_models"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CodegenJobGenericDataSchema:
+def _deserialize_json(data: dict) -> CodegenJobGenericDataSchema:
     out: CodegenJobGenericDataSchema = {}  # type: ignore[typeddict-item]
     if data.get("dataSourceType") is not None:
         import capo_amplifyuibuilder.types.codegen_job_generic_data_source_type
 
         out["data_source_type"] = (
-            capo_amplifyuibuilder.types.codegen_job_generic_data_source_type.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_job_generic_data_source_type._deserialize_json(
                 data["dataSourceType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> CodegenJobGenericDataSchema:
         import capo_amplifyuibuilder.types.codegen_generic_data_models
 
         out["models"] = (
-            capo_amplifyuibuilder.types.codegen_generic_data_models.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_generic_data_models._deserialize_json(
                 data["models"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> CodegenJobGenericDataSchema:
         import capo_amplifyuibuilder.types.codegen_generic_data_enums
 
         out["enums"] = (
-            capo_amplifyuibuilder.types.codegen_generic_data_enums.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_generic_data_enums._deserialize_json(
                 data["enums"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> CodegenJobGenericDataSchema:
         import capo_amplifyuibuilder.types.codegen_generic_data_non_models
 
         out["non_models"] = (
-            capo_amplifyuibuilder.types.codegen_generic_data_non_models.deserialize_json(
+            capo_amplifyuibuilder.types.codegen_generic_data_non_models._deserialize_json(
                 data["nonModels"]
             )
         )

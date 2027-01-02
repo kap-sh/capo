@@ -16,13 +16,13 @@ class GetResolverDnssecConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetResolverDnssecConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetResolverDnssecConfigResponse:
     out: GetResolverDnssecConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResolverDNSSECConfig") is not None:
         import capo_route53resolver.types.resolver_dnssec_config
 
         out["resolver_dnssec_config"] = (
-            capo_route53resolver.types.resolver_dnssec_config.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_dnssec_config._deserialize_aws_json_1_1(
                 data["ResolverDNSSECConfig"]
             )
         )

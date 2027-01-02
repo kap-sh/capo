@@ -31,7 +31,7 @@ class CreateUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
     out: dict = {}
     if "user_name" in value:
         out["UserName"] = value["user_name"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
         import capo_appstream.types.message_action
 
         out["MessageAction"] = (
-            capo_appstream.types.message_action.serialize_aws_json_1_1(
+            capo_appstream.types.message_action._serialize_aws_json_1_1(
                 value["message_action"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
         import capo_appstream.types.authentication_type
 
         out["AuthenticationType"] = (
-            capo_appstream.types.authentication_type.serialize_aws_json_1_1(
+            capo_appstream.types.authentication_type._serialize_aws_json_1_1(
                 value["authentication_type"]
             )
         )
@@ -59,14 +59,14 @@ def serialize_aws_json_1_1(value: CreateUserRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateUserRequest) -> dict:
+def _serialize_cbor(value: CreateUserRequest) -> dict:
     out: dict = {}
     if "user_name" in value:
         out["UserName"] = value["user_name"]
     if "message_action" in value:
         import capo_appstream.types.message_action
 
-        out["MessageAction"] = capo_appstream.types.message_action.serialize_cbor(
+        out["MessageAction"] = capo_appstream.types.message_action._serialize_cbor(
             value["message_action"]
         )
     if "first_name" in value:
@@ -77,14 +77,14 @@ def serialize_cbor(value: CreateUserRequest) -> dict:
         import capo_appstream.types.authentication_type
 
         out["AuthenticationType"] = (
-            capo_appstream.types.authentication_type.serialize_cbor(
+            capo_appstream.types.authentication_type._serialize_cbor(
                 value["authentication_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_name" in value:
         out["user_name"] = "*** Sensitive Data Redacted ***"

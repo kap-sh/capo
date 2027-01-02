@@ -19,7 +19,7 @@ class DescribeAppLicenseUsageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAppLicenseUsageRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAppLicenseUsageRequest) -> dict:
     out: dict = {}
     if "billing_period" in value:
         out["BillingPeriod"] = value["billing_period"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: DescribeAppLicenseUsageRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAppLicenseUsageRequest) -> dict:
+def _serialize_cbor(value: DescribeAppLicenseUsageRequest) -> dict:
     out: dict = {}
     if "billing_period" in value:
         out["BillingPeriod"] = value["billing_period"]

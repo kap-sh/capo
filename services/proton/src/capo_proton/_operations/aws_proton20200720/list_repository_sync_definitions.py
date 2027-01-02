@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_proton.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_0(
+            raise capo_proton.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_proton.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_proton.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_proton.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_proton.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_proton.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_proton.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_proton.types.list_repository_sync_definitions_output.ListRepositorySyncDefinitionsOutput:
-    out: capo_proton.types.list_repository_sync_definitions_output.ListRepositorySyncDefinitionsOutput = capo_proton.types.list_repository_sync_definitions_output.deserialize_aws_json_1_0(
+    out: capo_proton.types.list_repository_sync_definitions_output.ListRepositorySyncDefinitionsOutput = capo_proton.types.list_repository_sync_definitions_output._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -64,7 +64,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_proton.types.list_repository_sync_definitions_output.ListRepositorySyncDefinitionsOutput:
-    out: capo_proton.types.list_repository_sync_definitions_output.ListRepositorySyncDefinitionsOutput = capo_proton.types.list_repository_sync_definitions_output.deserialize_aws_json_1_0(
+    out: capo_proton.types.list_repository_sync_definitions_output.ListRepositorySyncDefinitionsOutput = capo_proton.types.list_repository_sync_definitions_output._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AwsProton20200720.ListRepositorySyncDefinitions"
     body: bytes | None = json.dumps(
-        capo_proton.types.list_repository_sync_definitions_input.serialize_aws_json_1_0(
+        capo_proton.types.list_repository_sync_definitions_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

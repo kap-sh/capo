@@ -11,12 +11,12 @@ AttachmentErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttachmentErrorList:
+def _deserialize_json(data: list) -> AttachmentErrorList:
     import capo_networkmanager.types.attachment_error
 
     out: AttachmentErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkmanager.types.attachment_error.deserialize_json(item))
+        out.append(capo_networkmanager.types.attachment_error._deserialize_json(item))
     return out

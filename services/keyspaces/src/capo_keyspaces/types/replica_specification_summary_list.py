@@ -11,7 +11,7 @@ ReplicaSpecificationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ReplicaSpecificationSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> ReplicaSpecificationSummaryList:
     import capo_keyspaces.types.replica_specification_summary
 
     out: ReplicaSpecificationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ReplicaSpecificationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_keyspaces.types.replica_specification_summary.deserialize_aws_json_1_0(
+            capo_keyspaces.types.replica_specification_summary._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> ReplicaSpecificationSummaryList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ReplicaSpecificationSummaryList:
+def _deserialize_cbor(data: list) -> ReplicaSpecificationSummaryList:
     import capo_keyspaces.types.replica_specification_summary
 
     out: ReplicaSpecificationSummaryList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> ReplicaSpecificationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_keyspaces.types.replica_specification_summary.deserialize_cbor(item)
+            capo_keyspaces.types.replica_specification_summary._deserialize_cbor(item)
         )
     return out

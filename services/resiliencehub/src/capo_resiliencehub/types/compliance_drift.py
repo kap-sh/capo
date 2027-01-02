@@ -39,7 +39,7 @@ class ComplianceDrift(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComplianceDrift:
+def _deserialize_json(data: dict) -> ComplianceDrift:
     out: ComplianceDrift = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:
         out["entity_id"] = data["entityId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ComplianceDrift:
     if data.get("driftType") is not None:
         import capo_resiliencehub.types.drift_type
 
-        out["drift_type"] = capo_resiliencehub.types.drift_type.deserialize_json(
+        out["drift_type"] = capo_resiliencehub.types.drift_type._deserialize_json(
             data["driftType"]
         )
     if data.get("appId") is not None:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ComplianceDrift:
         import capo_resiliencehub.types.assessment_compliance
 
         out["expected_value"] = (
-            capo_resiliencehub.types.assessment_compliance.deserialize_json(
+            capo_resiliencehub.types.assessment_compliance._deserialize_json(
                 data["expectedValue"]
             )
         )
@@ -71,14 +71,14 @@ def deserialize_json(data: dict) -> ComplianceDrift:
         import capo_resiliencehub.types.assessment_compliance
 
         out["actual_value"] = (
-            capo_resiliencehub.types.assessment_compliance.deserialize_json(
+            capo_resiliencehub.types.assessment_compliance._deserialize_json(
                 data["actualValue"]
             )
         )
     if data.get("diffType") is not None:
         import capo_resiliencehub.types.difference_type
 
-        out["diff_type"] = capo_resiliencehub.types.difference_type.deserialize_json(
+        out["diff_type"] = capo_resiliencehub.types.difference_type._deserialize_json(
             data["diffType"]
         )
     return out

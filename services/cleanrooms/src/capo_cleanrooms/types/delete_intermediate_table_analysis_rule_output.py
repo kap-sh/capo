@@ -8,6 +8,6 @@ class DeleteIntermediateTableAnalysisRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteIntermediateTableAnalysisRuleOutput:
+def _deserialize_json(data: dict) -> DeleteIntermediateTableAnalysisRuleOutput:
     out: DeleteIntermediateTableAnalysisRuleOutput = {}  # type: ignore[typeddict-item]
     return out

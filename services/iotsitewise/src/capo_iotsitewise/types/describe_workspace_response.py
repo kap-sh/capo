@@ -35,7 +35,7 @@ class DescribeWorkspaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeWorkspaceResponse:
+def _deserialize_json(data: dict) -> DescribeWorkspaceResponse:
     out: DescribeWorkspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceArn") is not None:
         out["workspace_arn"] = data["workspaceArn"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> DescribeWorkspaceResponse:
         import capo_iotsitewise.types.workspace_status
 
         out["workspace_status"] = (
-            capo_iotsitewise.types.workspace_status.deserialize_json(
+            capo_iotsitewise.types.workspace_status._deserialize_json(
                 data["workspaceStatus"]
             )
         )
@@ -63,14 +63,14 @@ def deserialize_json(data: dict) -> DescribeWorkspaceResponse:
         import capo_iotsitewise.types.workspace_encryption_configuration_info
 
         out["encryption_configuration"] = (
-            capo_iotsitewise.types.workspace_encryption_configuration_info.deserialize_json(
+            capo_iotsitewise.types.workspace_encryption_configuration_info._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["created_at"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["created_at"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DescribeWorkspaceResponse:
     if data.get("updatedAt") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["updated_at"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

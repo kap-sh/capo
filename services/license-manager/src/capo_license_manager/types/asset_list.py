@@ -9,12 +9,12 @@ AssetList: TypeAlias = list["capo_license_manager.types.asset.Asset"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AssetList:
+def _deserialize_aws_json_1_1(data: list) -> AssetList:
     import capo_license_manager.types.asset
 
     out: AssetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_license_manager.types.asset.deserialize_aws_json_1_1(item))
+        out.append(capo_license_manager.types.asset._deserialize_aws_json_1_1(item))
     return out

@@ -17,12 +17,12 @@ class RemoveTagsFromResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTagsFromResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: RemoveTagsFromResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_cloudhsm.types.tag_key_list
 
-    out["TagKeyList"] = capo_cloudhsm.types.tag_key_list.serialize_aws_json_1_1(
+    out["TagKeyList"] = capo_cloudhsm.types.tag_key_list._serialize_aws_json_1_1(
         value["tag_key_list"]
     )
     return out

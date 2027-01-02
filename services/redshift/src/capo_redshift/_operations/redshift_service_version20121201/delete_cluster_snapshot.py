@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterSnapshotNotFound":
-            raise capo_redshift.errors.cluster_snapshot_not_found_fault.ClusterSnapshotNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_snapshot_not_found_fault.ClusterSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterSnapshotState":
-            raise capo_redshift.errors.invalid_cluster_snapshot_state_fault.InvalidClusterSnapshotStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_snapshot_state_fault.InvalidClusterSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_redshift.types.delete_cluster_snapshot_result.DeleteClusterSnapshotResult:
     root = fromstring(response.read())
     result = root.find("DeleteClusterSnapshotResult")
-    out: capo_redshift.types.delete_cluster_snapshot_result.DeleteClusterSnapshotResult = capo_redshift.types.delete_cluster_snapshot_result.deserialize_query(
+    out: capo_redshift.types.delete_cluster_snapshot_result.DeleteClusterSnapshotResult = capo_redshift.types.delete_cluster_snapshot_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.delete_cluster_snapshot_result.DeleteClusterSnapshotResult:
     root = fromstring(await response.aread())
     result = root.find("DeleteClusterSnapshotResult")
-    out: capo_redshift.types.delete_cluster_snapshot_result.DeleteClusterSnapshotResult = capo_redshift.types.delete_cluster_snapshot_result.deserialize_query(
+    out: capo_redshift.types.delete_cluster_snapshot_result.DeleteClusterSnapshotResult = capo_redshift.types.delete_cluster_snapshot_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteClusterSnapshot"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.delete_cluster_snapshot_message.serialize_query(
+    capo_redshift.types.delete_cluster_snapshot_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

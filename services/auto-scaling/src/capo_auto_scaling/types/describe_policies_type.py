@@ -33,7 +33,7 @@ class DescribePoliciesType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribePoliciesType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -44,13 +44,13 @@ def serialize_query(
     if "policy_names" in value:
         import capo_auto_scaling.types.policy_names
 
-        capo_auto_scaling.types.policy_names.serialize_query(
+        capo_auto_scaling.types.policy_names._serialize_query(
             value["policy_names"], pairs, f"{key_prefix}PolicyNames"
         )
     if "policy_types" in value:
         import capo_auto_scaling.types.policy_types
 
-        capo_auto_scaling.types.policy_types.serialize_query(
+        capo_auto_scaling.types.policy_types._serialize_query(
             value["policy_types"], pairs, f"{key_prefix}PolicyTypes"
         )
     if "include_managed_resources" in value:

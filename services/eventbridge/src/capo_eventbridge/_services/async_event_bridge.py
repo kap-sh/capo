@@ -284,7 +284,7 @@ class AsyncEventBridgeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncEventBridgeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -354,7 +354,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ActivateEventSource")
         )
         input_: capo_eventbridge.types.activate_event_source_request.ActivateEventSourceRequest = {
@@ -403,7 +403,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelReplay")
         )
         input_: capo_eventbridge.types.cancel_replay_request.CancelReplayRequest = {
@@ -466,7 +466,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApiDestination")
         )
         input_: capo_eventbridge.types.create_api_destination_request.CreateApiDestinationRequest = {
@@ -544,7 +544,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateArchive")
         )
         input_: capo_eventbridge.types.create_archive_request.CreateArchiveRequest = {
@@ -625,11 +625,11 @@ class AsyncEventBridgeClient:
         ) -> dict[str, Any]:
             import capo_eventbridge.types.create_connection_request
 
-            return capo_eventbridge.types.create_connection_request.redact_sensitive(
+            return capo_eventbridge.types.create_connection_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConnection", redact_input=_redact_input),
         )
@@ -702,7 +702,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEndpoint")
         )
         input_: capo_eventbridge.types.create_endpoint_request.CreateEndpointRequest = {
@@ -781,7 +781,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventBus")
         )
         input_: capo_eventbridge.types.create_event_bus_request.CreateEventBusRequest = {
@@ -845,7 +845,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePartnerEventSource")
         )
         input_: capo_eventbridge.types.create_partner_event_source_request.CreatePartnerEventSourceRequest = {
@@ -894,7 +894,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeactivateEventSource")
         )
         input_: capo_eventbridge.types.deactivate_event_source_request.DeactivateEventSourceRequest = {
@@ -942,7 +942,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeauthorizeConnection")
         )
         input_: capo_eventbridge.types.deauthorize_connection_request.DeauthorizeConnectionRequest = {
@@ -990,7 +990,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApiDestination")
         )
         input_: capo_eventbridge.types.delete_api_destination_request.DeleteApiDestinationRequest = {
@@ -1038,7 +1038,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteArchive")
         )
         input_: capo_eventbridge.types.delete_archive_request.DeleteArchiveRequest = {
@@ -1086,7 +1086,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_eventbridge.types.delete_connection_request.DeleteConnectionRequest = {
@@ -1134,7 +1134,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEndpoint")
         )
         input_: capo_eventbridge.types.delete_endpoint_request.DeleteEndpointRequest = {
@@ -1179,7 +1179,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventBus")
         )
         input_: capo_eventbridge.types.delete_event_bus_request.DeleteEventBusRequest = {
@@ -1227,7 +1227,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePartnerEventSource")
         )
         input_: capo_eventbridge.types.delete_partner_event_source_request.DeletePartnerEventSourceRequest = {
@@ -1281,7 +1281,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_eventbridge.types.delete_rule_request.DeleteRuleRequest = {
@@ -1332,7 +1332,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApiDestination")
         )
         input_: capo_eventbridge.types.describe_api_destination_request.DescribeApiDestinationRequest = {
@@ -1380,7 +1380,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeArchive")
         )
         input_: capo_eventbridge.types.describe_archive_request.DescribeArchiveRequest = {
@@ -1434,11 +1434,13 @@ class AsyncEventBridgeClient:
         ) -> dict[str, Any]:
             import capo_eventbridge.types.describe_connection_response
 
-            return capo_eventbridge.types.describe_connection_response.redact_sensitive(
-                output
+            return (
+                capo_eventbridge.types.describe_connection_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeConnection", redact_output=_redact_output),
         )
@@ -1488,7 +1490,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpoint")
         )
         input_: capo_eventbridge.types.describe_endpoint_request.DescribeEndpointRequest = {
@@ -1539,7 +1541,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventBus")
         )
         input_: capo_eventbridge.types.describe_event_bus_request.DescribeEventBusRequest = {}
@@ -1587,7 +1589,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventSource")
         )
         input_: capo_eventbridge.types.describe_event_source_request.DescribeEventSourceRequest = {
@@ -1635,7 +1637,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePartnerEventSource")
         )
         input_: capo_eventbridge.types.describe_partner_event_source_request.DescribePartnerEventSourceRequest = {
@@ -1682,7 +1684,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplay")
         )
         input_: capo_eventbridge.types.describe_replay_request.DescribeReplayRequest = {
@@ -1733,7 +1735,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRule")
         )
         input_: capo_eventbridge.types.describe_rule_request.DescribeRuleRequest = {
@@ -1786,7 +1788,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableRule")
         )
         input_: capo_eventbridge.types.disable_rule_request.DisableRuleRequest = {
@@ -1839,7 +1841,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableRule")
         )
         input_: capo_eventbridge.types.enable_rule_request.EnableRuleRequest = {
@@ -1897,7 +1899,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApiDestinations")
         )
         input_: capo_eventbridge.types.list_api_destinations_request.ListApiDestinationsRequest = {}
@@ -1960,7 +1962,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListArchives")
         )
         input_: capo_eventbridge.types.list_archives_request.ListArchivesRequest = {}
@@ -2024,7 +2026,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnections")
         )
         input_: capo_eventbridge.types.list_connections_request.ListConnectionsRequest = {}
@@ -2084,7 +2086,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEndpoints")
         )
         input_: capo_eventbridge.types.list_endpoints_request.ListEndpointsRequest = {}
@@ -2142,7 +2144,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventBuses")
         )
         input_: capo_eventbridge.types.list_event_buses_request.ListEventBusesRequest = {}
@@ -2199,7 +2201,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventSources")
         )
         input_: capo_eventbridge.types.list_event_sources_request.ListEventSourcesRequest = {}
@@ -2255,7 +2257,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPartnerEventSourceAccounts")
         )
         input_: capo_eventbridge.types.list_partner_event_source_accounts_request.ListPartnerEventSourceAccountsRequest = {
@@ -2310,7 +2312,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPartnerEventSources")
         )
         input_: capo_eventbridge.types.list_partner_event_sources_request.ListPartnerEventSourcesRequest = {
@@ -2370,7 +2372,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReplays")
         )
         input_: capo_eventbridge.types.list_replays_request.ListReplaysRequest = {}
@@ -2433,7 +2435,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleNamesByTarget")
         )
         input_: capo_eventbridge.types.list_rule_names_by_target_request.ListRuleNamesByTargetRequest = {
@@ -2494,7 +2496,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_eventbridge.types.list_rules_request.ListRulesRequest = {}
@@ -2547,7 +2549,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_eventbridge.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2610,12 +2612,12 @@ class AsyncEventBridgeClient:
             import capo_eventbridge.types.list_targets_by_rule_response
 
             return (
-                capo_eventbridge.types.list_targets_by_rule_response.redact_sensitive(
+                capo_eventbridge.types.list_targets_by_rule_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTargetsByRule", redact_output=_redact_output),
         )
@@ -2670,7 +2672,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEvents")
         )
         input_: capo_eventbridge.types.put_events_request.PutEventsRequest = {
@@ -2719,7 +2721,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPartnerEvents")
         )
         input_: capo_eventbridge.types.put_partner_events_request.PutPartnerEventsRequest = {
@@ -2781,7 +2783,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPermission")
         )
         input_: capo_eventbridge.types.put_permission_request.PutPermissionRequest = {}
@@ -2864,7 +2866,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRule")
         )
         input_: capo_eventbridge.types.put_rule_request.PutRuleRequest = {"name": name}
@@ -2937,9 +2939,9 @@ class AsyncEventBridgeClient:
         ) -> dict[str, Any]:
             import capo_eventbridge.types.put_targets_request
 
-            return capo_eventbridge.types.put_targets_request.redact_sensitive(input_)
+            return capo_eventbridge.types.put_targets_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTargets", redact_input=_redact_input)
         )
         input_: capo_eventbridge.types.put_targets_request.PutTargetsRequest = {
@@ -2999,7 +3001,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemovePermission")
         )
         input_: capo_eventbridge.types.remove_permission_request.RemovePermissionRequest = {}
@@ -3060,7 +3062,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTargets")
         )
         input_: capo_eventbridge.types.remove_targets_request.RemoveTargetsRequest = {
@@ -3127,7 +3129,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReplay")
         )
         input_: capo_eventbridge.types.start_replay_request.StartReplayRequest = {
@@ -3184,7 +3186,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_eventbridge.types.tag_resource_request.TagResourceRequest = {
@@ -3234,7 +3236,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestEventPattern")
         )
         input_: capo_eventbridge.types.test_event_pattern_request.TestEventPatternRequest = {
@@ -3286,7 +3288,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_eventbridge.types.untag_resource_request.UntagResourceRequest = {
@@ -3356,7 +3358,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApiDestination")
         )
         input_: capo_eventbridge.types.update_api_destination_request.UpdateApiDestinationRequest = {
@@ -3434,7 +3436,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateArchive")
         )
         input_: capo_eventbridge.types.update_archive_request.UpdateArchiveRequest = {
@@ -3518,11 +3520,11 @@ class AsyncEventBridgeClient:
         ) -> dict[str, Any]:
             import capo_eventbridge.types.update_connection_request
 
-            return capo_eventbridge.types.update_connection_request.redact_sensitive(
+            return capo_eventbridge.types.update_connection_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConnection", redact_input=_redact_input),
         )
@@ -3601,7 +3603,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEndpoint")
         )
         input_: capo_eventbridge.types.update_endpoint_request.UpdateEndpointRequest = {
@@ -3673,7 +3675,7 @@ class AsyncEventBridgeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventBus")
         )
         input_: capo_eventbridge.types.update_event_bus_request.UpdateEventBusRequest = {}

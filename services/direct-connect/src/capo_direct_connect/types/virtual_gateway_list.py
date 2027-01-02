@@ -11,7 +11,7 @@ VirtualGatewayList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> VirtualGatewayList:
+def _deserialize_aws_json_1_1(data: list) -> VirtualGatewayList:
     import capo_direct_connect.types.virtual_gateway
 
     out: VirtualGatewayList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> VirtualGatewayList:
         if item is None:
             continue
         out.append(
-            capo_direct_connect.types.virtual_gateway.deserialize_aws_json_1_1(item)
+            capo_direct_connect.types.virtual_gateway._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> VirtualGatewayList:
+def _deserialize_cbor(data: list) -> VirtualGatewayList:
     import capo_direct_connect.types.virtual_gateway
 
     out: VirtualGatewayList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_direct_connect.types.virtual_gateway.deserialize_cbor(item))
+        out.append(capo_direct_connect.types.virtual_gateway._deserialize_cbor(item))
     return out

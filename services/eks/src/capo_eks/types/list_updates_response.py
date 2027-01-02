@@ -17,12 +17,12 @@ class ListUpdatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListUpdatesResponse:
+def _deserialize_json(data: dict) -> ListUpdatesResponse:
     out: ListUpdatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("updateIds") is not None:
         import capo_eks.types.string_list
 
-        out["update_ids"] = capo_eks.types.string_list.deserialize_json(
+        out["update_ids"] = capo_eks.types.string_list._deserialize_json(
             data["updateIds"]
         )
     if data.get("nextToken") is not None:

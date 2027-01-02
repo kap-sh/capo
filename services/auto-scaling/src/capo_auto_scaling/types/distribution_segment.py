@@ -18,26 +18,26 @@ class DistributionSegment(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DistributionSegment, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "target_capacity_types" in value:
         import capo_auto_scaling.types.target_capacity_types
 
-        capo_auto_scaling.types.target_capacity_types.serialize_query(
+        capo_auto_scaling.types.target_capacity_types._serialize_query(
             value["target_capacity_types"], pairs, f"{key_prefix}TargetCapacityTypes"
         )
 
 
-def deserialize_query(el: Element) -> DistributionSegment:
+def _deserialize_query(el: Element) -> DistributionSegment:
     out: DistributionSegment = {}  # type: ignore[typeddict-item]
     child_target_capacity_types = el.find("TargetCapacityTypes")
     if child_target_capacity_types is not None:
         import capo_auto_scaling.types.target_capacity_types
 
         out["target_capacity_types"] = (
-            capo_auto_scaling.types.target_capacity_types.deserialize_query(
+            capo_auto_scaling.types.target_capacity_types._deserialize_query(
                 child_target_capacity_types
             )
         )

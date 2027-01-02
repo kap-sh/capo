@@ -9,5 +9,5 @@ OcsfFindingsList: TypeAlias = list["capo_securityhub.types.ocsf_finding.OcsfFind
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OcsfFindingsList:
+def _deserialize_json(data: list) -> OcsfFindingsList:
     return [item for item in data if item is not None]

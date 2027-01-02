@@ -16,24 +16,24 @@ class ModifyVpnTunnelOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyVpnTunnelOptionsResult:
+def _deserialize_ec2_query(el: Element) -> ModifyVpnTunnelOptionsResult:
     out: ModifyVpnTunnelOptionsResult = {}  # type: ignore[typeddict-item]
     child_vpn_connection = el.find("vpnConnection")
     if child_vpn_connection is not None:
         import capo_ec2.types.vpn_connection
 
-        out["vpn_connection"] = capo_ec2.types.vpn_connection.deserialize_ec2_query(
+        out["vpn_connection"] = capo_ec2.types.vpn_connection._deserialize_ec2_query(
             child_vpn_connection
         )
     return out
 
 
-def redact_sensitive(value: ModifyVpnTunnelOptionsResult) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyVpnTunnelOptionsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "vpn_connection" in value:
         import capo_ec2.types.vpn_connection
 
-        out["vpn_connection"] = capo_ec2.types.vpn_connection.redact_sensitive(
+        out["vpn_connection"] = capo_ec2.types.vpn_connection._redact_sensitive(
             value["vpn_connection"]
         )
     return out

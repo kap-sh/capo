@@ -25,7 +25,7 @@ class ListRecoveryPlanExecutionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecoveryPlanExecutionsRequest) -> dict:
+def _serialize_json(value: ListRecoveryPlanExecutionsRequest) -> dict:
     out: dict = {}
     if "recovery_plan_arn" in value:
         out["recoveryPlanArn"] = value["recovery_plan_arn"]

@@ -30,7 +30,7 @@ class RouteTollPass(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTollPass:
+def _deserialize_json(data: dict) -> RouteTollPass:
     out: RouteTollPass = {}  # type: ignore[typeddict-item]
     if data.get("IncludesReturnTrip") is not None:
         out["includes_return_trip"] = data["IncludesReturnTrip"]
@@ -44,14 +44,14 @@ def deserialize_json(data: dict) -> RouteTollPass:
         import capo_geo_routes.types.route_toll_pass_validity_period
 
         out["validity_period"] = (
-            capo_geo_routes.types.route_toll_pass_validity_period.deserialize_json(
+            capo_geo_routes.types.route_toll_pass_validity_period._deserialize_json(
                 data["ValidityPeriod"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteTollPass) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTollPass) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "includes_return_trip" in value:
         out["includes_return_trip"] = "*** Sensitive Data Redacted ***"
@@ -65,7 +65,7 @@ def redact_sensitive(value: RouteTollPass) -> dict[str, Any]:
         import capo_geo_routes.types.route_toll_pass_validity_period
 
         out["validity_period"] = (
-            capo_geo_routes.types.route_toll_pass_validity_period.redact_sensitive(
+            capo_geo_routes.types.route_toll_pass_validity_period._redact_sensitive(
                 value["validity_period"]
             )
         )

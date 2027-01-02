@@ -10,5 +10,5 @@ BounceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BounceType:
+def _deserialize_json(data: str) -> BounceType:
     return cast(BounceType, data)

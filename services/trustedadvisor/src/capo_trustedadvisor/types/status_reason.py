@@ -6,5 +6,5 @@ StatusReason: TypeAlias = Literal["no_data_ok",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> StatusReason:
+def _deserialize_json(data: str) -> StatusReason:
     return cast(StatusReason, data)

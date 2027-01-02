@@ -30,30 +30,32 @@ class CreatePrivacyBudgetTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePrivacyBudgetTemplateInput) -> dict:
+def _serialize_json(value: CreatePrivacyBudgetTemplateInput) -> dict:
     out: dict = {}
     if "auto_refresh" in value:
         import capo_cleanrooms.types.privacy_budget_template_auto_refresh
 
         out["autoRefresh"] = (
-            capo_cleanrooms.types.privacy_budget_template_auto_refresh.serialize_json(
+            capo_cleanrooms.types.privacy_budget_template_auto_refresh._serialize_json(
                 value["auto_refresh"]
             )
         )
     import capo_cleanrooms.types.privacy_budget_type
 
-    out["privacyBudgetType"] = capo_cleanrooms.types.privacy_budget_type.serialize_json(
-        value["privacy_budget_type"]
+    out["privacyBudgetType"] = (
+        capo_cleanrooms.types.privacy_budget_type._serialize_json(
+            value["privacy_budget_type"]
+        )
     )
     import capo_cleanrooms.types.privacy_budget_template_parameters_input
 
     out["parameters"] = (
-        capo_cleanrooms.types.privacy_budget_template_parameters_input.serialize_json(
+        capo_cleanrooms.types.privacy_budget_template_parameters_input._serialize_json(
             value["parameters"]
         )
     )
     if "tags" in value:
         import capo_cleanrooms.types.tag_map
 
-        out["tags"] = capo_cleanrooms.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanrooms.types.tag_map._serialize_json(value["tags"])
     return out

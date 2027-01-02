@@ -31,7 +31,7 @@ class PipeTargetRedshiftDataParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetRedshiftDataParameters) -> dict:
+def _serialize_json(value: PipeTargetRedshiftDataParameters) -> dict:
     out: dict = {}
     if "secret_manager_arn" in value:
         out["SecretManagerArn"] = value["secret_manager_arn"]
@@ -43,11 +43,11 @@ def serialize_json(value: PipeTargetRedshiftDataParameters) -> dict:
     out["WithEvent"] = value.get("with_event", False)
     import capo_pipes.types.sqls
 
-    out["Sqls"] = capo_pipes.types.sqls.serialize_json(value["sqls"])
+    out["Sqls"] = capo_pipes.types.sqls._serialize_json(value["sqls"])
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetRedshiftDataParameters:
+def _deserialize_json(data: dict) -> PipeTargetRedshiftDataParameters:
     out: PipeTargetRedshiftDataParameters = {}  # type: ignore[typeddict-item]
     if data.get("SecretManagerArn") is not None:
         out["secret_manager_arn"] = data["SecretManagerArn"]
@@ -66,13 +66,13 @@ def deserialize_json(data: dict) -> PipeTargetRedshiftDataParameters:
     if data.get("Sqls") is not None:
         import capo_pipes.types.sqls
 
-        out["sqls"] = capo_pipes.types.sqls.deserialize_json(data["Sqls"])
+        out["sqls"] = capo_pipes.types.sqls._deserialize_json(data["Sqls"])
     else:
         out["sqls"] = []
     return out
 
 
-def redact_sensitive(value: PipeTargetRedshiftDataParameters) -> dict[str, Any]:
+def _redact_sensitive(value: PipeTargetRedshiftDataParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "database" in value:
         out["database"] = "*** Sensitive Data Redacted ***"
@@ -83,5 +83,5 @@ def redact_sensitive(value: PipeTargetRedshiftDataParameters) -> dict[str, Any]:
     if "sqls" in value:
         import capo_pipes.types.sqls
 
-        out["sqls"] = capo_pipes.types.sqls.redact_sensitive(value["sqls"])
+        out["sqls"] = capo_pipes.types.sqls._redact_sensitive(value["sqls"])
     return out

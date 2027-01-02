@@ -13,19 +13,19 @@ LastOperations: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LastOperations:
+def _deserialize_query(el: Element) -> LastOperations:
     import capo_cloudformation.types.operation_entry
 
     out: LastOperations = []
     for child in el.findall("member"):
-        out.append(capo_cloudformation.types.operation_entry.deserialize_query(child))
+        out.append(capo_cloudformation.types.operation_entry._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> LastOperations:
+def _deserialize_query_flat(parent: Element, tag: str) -> LastOperations:
     import capo_cloudformation.types.operation_entry
 
     out: LastOperations = []
     for child in parent.findall(tag):
-        out.append(capo_cloudformation.types.operation_entry.deserialize_query(child))
+        out.append(capo_cloudformation.types.operation_entry._deserialize_query(child))
     return out

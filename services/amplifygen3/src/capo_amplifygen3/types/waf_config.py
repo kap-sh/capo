@@ -24,14 +24,14 @@ class WafConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WafConfig:
+def _deserialize_json(data: dict) -> WafConfig:
     out: WafConfig = {}  # type: ignore[typeddict-item]
     if data.get("WebAclArn") is not None:
         out["web_acl_arn"] = data["WebAclArn"]
     if data.get("WafStatus") is not None:
         import capo_amplifygen3.types.waf_status
 
-        out["waf_status"] = capo_amplifygen3.types.waf_status.deserialize_json(
+        out["waf_status"] = capo_amplifygen3.types.waf_status._deserialize_json(
             data["WafStatus"]
         )
     if data.get("StatusReason") is not None:
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> WafConfig:
         import capo_amplifygen3.types.waf_status_reason_code
 
         out["status_reason_code"] = (
-            capo_amplifygen3.types.waf_status_reason_code.deserialize_json(
+            capo_amplifygen3.types.waf_status_reason_code._deserialize_json(
                 data["StatusReasonCode"]
             )
         )

@@ -46,7 +46,7 @@ class CancelAgreementCancellationRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancelAgreementCancellationRequestOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CancelAgreementCancellationRequestOutput:
     out: CancelAgreementCancellationRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementCancellationRequestId") is not None:
         out["agreement_cancellation_request_id"] = data[
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelAgreementCancellationRequestOu
         import capo_marketplace_agreement.types.agreement_cancellation_request_reason_code
 
         out["reason_code"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_cancellation_request_reason_code._deserialize_aws_json_1_0(
                 data["reasonCode"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelAgreementCancellationRequestOu
         import capo_marketplace_agreement.types.agreement_cancellation_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_status.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_cancellation_request_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelAgreementCancellationRequestOu
         import capo_marketplace_agreement.types.timestamp
 
         out["created_at"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelAgreementCancellationRequestOu
         import capo_marketplace_agreement.types.timestamp
 
         out["updated_at"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelAgreementCancellationRequestOu
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CancelAgreementCancellationRequestOutput:
+def _deserialize_cbor(data: dict) -> CancelAgreementCancellationRequestOutput:
     out: CancelAgreementCancellationRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementCancellationRequestId") is not None:
         out["agreement_cancellation_request_id"] = data[
@@ -106,7 +106,7 @@ def deserialize_cbor(data: dict) -> CancelAgreementCancellationRequestOutput:
         import capo_marketplace_agreement.types.agreement_cancellation_request_reason_code
 
         out["reason_code"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_reason_code.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_cancellation_request_reason_code._deserialize_cbor(
                 data["reasonCode"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_cbor(data: dict) -> CancelAgreementCancellationRequestOutput:
         import capo_marketplace_agreement.types.agreement_cancellation_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_status.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_cancellation_request_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -125,19 +125,25 @@ def deserialize_cbor(data: dict) -> CancelAgreementCancellationRequestOutput:
     if data.get("createdAt") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["created_at"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["createdAt"]
+            )
         )
     if data.get("updatedAt") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["updated_at"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["updatedAt"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: CancelAgreementCancellationRequestOutput) -> dict[str, Any]:
+def _redact_sensitive(
+    value: CancelAgreementCancellationRequestOutput,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

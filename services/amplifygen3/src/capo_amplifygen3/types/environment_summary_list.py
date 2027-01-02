@@ -11,12 +11,12 @@ EnvironmentSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnvironmentSummaryList:
+def _deserialize_json(data: list) -> EnvironmentSummaryList:
     import capo_amplifygen3.types.environment_summary
 
     out: EnvironmentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.environment_summary.deserialize_json(item))
+        out.append(capo_amplifygen3.types.environment_summary._deserialize_json(item))
     return out

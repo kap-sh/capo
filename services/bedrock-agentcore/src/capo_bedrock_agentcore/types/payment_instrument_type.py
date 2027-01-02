@@ -7,9 +7,9 @@ PaymentInstrumentType: TypeAlias = Literal["EMBEDDED_CRYPTO_WALLET",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentInstrumentType) -> str:
+def _serialize_json(value: PaymentInstrumentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PaymentInstrumentType:
+def _deserialize_json(data: str) -> PaymentInstrumentType:
     return cast(PaymentInstrumentType, data)

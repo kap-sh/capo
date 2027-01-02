@@ -11,10 +11,12 @@ CurrentMetricSortCriteriaMaxOne: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CurrentMetricSortCriteriaMaxOne) -> list:
+def _serialize_json(value: CurrentMetricSortCriteriaMaxOne) -> list:
     import capo_connect.types.current_metric_sort_criteria
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.current_metric_sort_criteria.serialize_json(item))
+        out.append(
+            capo_connect.types.current_metric_sort_criteria._serialize_json(item)
+        )
     return out

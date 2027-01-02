@@ -24,7 +24,7 @@ class ImageReference(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageReference:
+def _deserialize_ec2_query(el: Element) -> ImageReference:
     out: ImageReference = {}  # type: ignore[typeddict-item]
     child_image_id = el.find("imageId")
     if child_image_id is not None:
@@ -34,7 +34,7 @@ def deserialize_ec2_query(el: Element) -> ImageReference:
         import capo_ec2.types.image_reference_resource_type
 
         out["resource_type"] = (
-            capo_ec2.types.image_reference_resource_type.deserialize_ec2_query(
+            capo_ec2.types.image_reference_resource_type._deserialize_ec2_query(
                 child_resource_type
             )
         )

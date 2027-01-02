@@ -43,14 +43,14 @@ class CloudWatchAlarmTemplateGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CloudWatchAlarmTemplateGroupSummary:
+def _deserialize_json(data: dict) -> CloudWatchAlarmTemplateGroupSummary:
     out: CloudWatchAlarmTemplateGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("createdAt") is not None:
         import capo_medialive.types.__timestamp_iso8601
 
-        out["created_at"] = capo_medialive.types.__timestamp_iso8601.deserialize_json(
+        out["created_at"] = capo_medialive.types.__timestamp_iso8601._deserialize_json(
             data["createdAt"]
         )
     if data.get("description") is not None:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> CloudWatchAlarmTemplateGroupSummary:
     if data.get("modifiedAt") is not None:
         import capo_medialive.types.__timestamp_iso8601
 
-        out["modified_at"] = capo_medialive.types.__timestamp_iso8601.deserialize_json(
+        out["modified_at"] = capo_medialive.types.__timestamp_iso8601._deserialize_json(
             data["modifiedAt"]
         )
     if data.get("name") is not None:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> CloudWatchAlarmTemplateGroupSummary:
     if data.get("tags") is not None:
         import capo_medialive.types.tag_map
 
-        out["tags"] = capo_medialive.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_medialive.types.tag_map._deserialize_json(data["tags"])
     if data.get("templateCount") is not None:
         out["template_count"] = data["templateCount"]
     return out

@@ -16,14 +16,16 @@ class CertificateValidity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CertificateValidity:
+def _deserialize_json(data: dict) -> CertificateValidity:
     out: CertificateValidity = {}  # type: ignore[typeddict-item]
     if data.get("notBefore") is not None:
         import capo_iot.types.date_type
 
-        out["not_before"] = capo_iot.types.date_type.deserialize_json(data["notBefore"])
+        out["not_before"] = capo_iot.types.date_type._deserialize_json(
+            data["notBefore"]
+        )
     if data.get("notAfter") is not None:
         import capo_iot.types.date_type
 
-        out["not_after"] = capo_iot.types.date_type.deserialize_json(data["notAfter"])
+        out["not_after"] = capo_iot.types.date_type._deserialize_json(data["notAfter"])
     return out

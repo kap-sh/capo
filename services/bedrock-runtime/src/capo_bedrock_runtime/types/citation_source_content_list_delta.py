@@ -11,7 +11,7 @@ CitationSourceContentListDelta: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CitationSourceContentListDelta:
+def _deserialize_json(data: list) -> CitationSourceContentListDelta:
     import capo_bedrock_runtime.types.citation_source_content_delta
 
     out: CitationSourceContentListDelta = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CitationSourceContentListDelta:
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.citation_source_content_delta.deserialize_json(
+            capo_bedrock_runtime.types.citation_source_content_delta._deserialize_json(
                 item
             )
         )

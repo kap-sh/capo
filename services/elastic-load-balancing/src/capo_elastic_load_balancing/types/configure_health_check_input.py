@@ -19,13 +19,13 @@ class ConfigureHealthCheckInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ConfigureHealthCheckInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}LoadBalancerName", str(value["load_balancer_name"])))
     import capo_elastic_load_balancing.types.health_check
 
-    capo_elastic_load_balancing.types.health_check.serialize_query(
+    capo_elastic_load_balancing.types.health_check._serialize_query(
         value["health_check"], pairs, f"{key_prefix}HealthCheck"
     )

@@ -11,12 +11,12 @@ AggregationResponseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AggregationResponseList:
+def _deserialize_json(data: list) -> AggregationResponseList:
     import capo_inspector2.types.aggregation_response
 
     out: AggregationResponseList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.aggregation_response.deserialize_json(item))
+        out.append(capo_inspector2.types.aggregation_response._deserialize_json(item))
     return out

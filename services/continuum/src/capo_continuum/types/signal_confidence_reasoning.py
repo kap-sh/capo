@@ -17,7 +17,7 @@ class SignalConfidenceReasoning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SignalConfidenceReasoning:
+def _deserialize_json(data: dict) -> SignalConfidenceReasoning:
     out: SignalConfidenceReasoning = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:
         out["summary"] = data["summary"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> SignalConfidenceReasoning:
     if data.get("factors") is not None:
         import capo_continuum.types.artifact_citations
 
-        out["factors"] = capo_continuum.types.artifact_citations.deserialize_json(
+        out["factors"] = capo_continuum.types.artifact_citations._deserialize_json(
             data["factors"]
         )
     return out

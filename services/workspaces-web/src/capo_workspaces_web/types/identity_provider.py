@@ -29,7 +29,7 @@ class IdentityProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentityProvider:
+def _deserialize_json(data: dict) -> IdentityProvider:
     out: IdentityProvider = {}  # type: ignore[typeddict-item]
     if data.get("identityProviderArn") is not None:
         out["identity_provider_arn"] = data["identityProviderArn"]
@@ -43,14 +43,14 @@ def deserialize_json(data: dict) -> IdentityProvider:
         import capo_workspaces_web.types.identity_provider_details
 
         out["identity_provider_details"] = (
-            capo_workspaces_web.types.identity_provider_details.deserialize_json(
+            capo_workspaces_web.types.identity_provider_details._deserialize_json(
                 data["identityProviderDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IdentityProvider) -> dict[str, Any]:
+def _redact_sensitive(value: IdentityProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_provider_name" in value:
         out["identity_provider_name"] = "*** Sensitive Data Redacted ***"

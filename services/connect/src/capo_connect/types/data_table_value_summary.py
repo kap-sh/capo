@@ -43,7 +43,7 @@ class DataTableValueSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataTableValueSummary:
+def _deserialize_json(data: dict) -> DataTableValueSummary:
     out: DataTableValueSummary = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:
         out["record_id"] = data["RecordId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DataTableValueSummary:
         import capo_connect.types.primary_values_response_set
 
         out["primary_values"] = (
-            capo_connect.types.primary_values_response_set.deserialize_json(
+            capo_connect.types.primary_values_response_set._deserialize_json(
                 data["PrimaryValues"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> DataTableValueSummary:
         import capo_connect.types.data_table_attribute_value_type
 
         out["value_type"] = (
-            capo_connect.types.data_table_attribute_value_type.deserialize_json(
+            capo_connect.types.data_table_attribute_value_type._deserialize_json(
                 data["ValueType"]
             )
         )
@@ -86,14 +86,14 @@ def deserialize_json(data: dict) -> DataTableValueSummary:
         import capo_connect.types.data_table_lock_version
 
         out["lock_version"] = (
-            capo_connect.types.data_table_lock_version.deserialize_json(
+            capo_connect.types.data_table_lock_version._deserialize_json(
                 data["LockVersion"]
             )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

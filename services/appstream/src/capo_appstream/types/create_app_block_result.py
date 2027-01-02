@@ -14,24 +14,24 @@ class CreateAppBlockResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAppBlockResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAppBlockResult:
     out: CreateAppBlockResult = {}  # type: ignore[typeddict-item]
     if data.get("AppBlock") is not None:
         import capo_appstream.types.app_block
 
-        out["app_block"] = capo_appstream.types.app_block.deserialize_aws_json_1_1(
+        out["app_block"] = capo_appstream.types.app_block._deserialize_aws_json_1_1(
             data["AppBlock"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateAppBlockResult:
+def _deserialize_cbor(data: dict) -> CreateAppBlockResult:
     out: CreateAppBlockResult = {}  # type: ignore[typeddict-item]
     if data.get("AppBlock") is not None:
         import capo_appstream.types.app_block
 
-        out["app_block"] = capo_appstream.types.app_block.deserialize_cbor(
+        out["app_block"] = capo_appstream.types.app_block._deserialize_cbor(
             data["AppBlock"]
         )
     return out

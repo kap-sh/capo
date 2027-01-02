@@ -32,7 +32,7 @@ class PutEventConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutEventConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutEventConfigurationResponse:
     out: PutEventConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrailARN") is not None:
         out["trail_arn"] = data["TrailARN"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutEventConfigurationResponse:
         import capo_cloudtrail.types.max_event_size
 
         out["max_event_size"] = (
-            capo_cloudtrail.types.max_event_size.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.max_event_size._deserialize_aws_json_1_1(
                 data["MaxEventSize"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutEventConfigurationResponse:
         import capo_cloudtrail.types.context_key_selectors
 
         out["context_key_selectors"] = (
-            capo_cloudtrail.types.context_key_selectors.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.context_key_selectors._deserialize_aws_json_1_1(
                 data["ContextKeySelectors"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutEventConfigurationResponse:
         import capo_cloudtrail.types.aggregation_configurations
 
         out["aggregation_configurations"] = (
-            capo_cloudtrail.types.aggregation_configurations.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.aggregation_configurations._deserialize_aws_json_1_1(
                 data["AggregationConfigurations"]
             )
         )

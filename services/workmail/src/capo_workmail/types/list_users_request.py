@@ -23,7 +23,7 @@ class ListUsersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUsersRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListUsersRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     if "next_token" in value:
@@ -33,18 +33,18 @@ def serialize_aws_json_1_1(value: ListUsersRequest) -> dict:
     if "filters" in value:
         import capo_workmail.types.list_users_filters
 
-        out["Filters"] = capo_workmail.types.list_users_filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_workmail.types.list_users_filters._serialize_aws_json_1_1(
             value["filters"]
         )
     return out
 
 
-def redact_sensitive(value: ListUsersRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListUsersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         import capo_workmail.types.list_users_filters
 
-        out["filters"] = capo_workmail.types.list_users_filters.redact_sensitive(
+        out["filters"] = capo_workmail.types.list_users_filters._redact_sensitive(
             value["filters"]
         )
     return out

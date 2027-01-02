@@ -10,9 +10,9 @@ ToolClassification: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolClassification) -> str:
+def _serialize_json(value: ToolClassification) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ToolClassification:
+def _deserialize_json(data: str) -> ToolClassification:
     return cast(ToolClassification, data)

@@ -45,7 +45,7 @@ class ConnectPeerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectPeerSummary:
+def _deserialize_json(data: dict) -> ConnectPeerSummary:
     out: ConnectPeerSummary = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:
         out["core_network_id"] = data["CoreNetworkId"]
@@ -59,20 +59,20 @@ def deserialize_json(data: dict) -> ConnectPeerSummary:
         import capo_networkmanager.types.connect_peer_state
 
         out["connect_peer_state"] = (
-            capo_networkmanager.types.connect_peer_state.deserialize_json(
+            capo_networkmanager.types.connect_peer_state._deserialize_json(
                 data["ConnectPeerState"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     if data.get("SubnetArn") is not None:
         out["subnet_arn"] = data["SubnetArn"]
     return out

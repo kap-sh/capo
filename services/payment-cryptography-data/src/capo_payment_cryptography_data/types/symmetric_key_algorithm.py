@@ -16,5 +16,5 @@ SymmetricKeyAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SymmetricKeyAlgorithm) -> str:
+def _serialize_json(value: SymmetricKeyAlgorithm) -> str:
     return value

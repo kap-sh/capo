@@ -32,24 +32,24 @@ class CreateSystemInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSystemInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSystemInstanceRequest) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_iotthingsgraph.types.tag_list
 
-        out["tags"] = capo_iotthingsgraph.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_iotthingsgraph.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     import capo_iotthingsgraph.types.definition_document
 
     out["definition"] = (
-        capo_iotthingsgraph.types.definition_document.serialize_aws_json_1_1(
+        capo_iotthingsgraph.types.definition_document._serialize_aws_json_1_1(
             value["definition"]
         )
     )
     import capo_iotthingsgraph.types.deployment_target
 
-    out["target"] = capo_iotthingsgraph.types.deployment_target.serialize_aws_json_1_1(
+    out["target"] = capo_iotthingsgraph.types.deployment_target._serialize_aws_json_1_1(
         value["target"]
     )
     if "greengrass_group_name" in value:
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: CreateSystemInstanceRequest) -> dict:
         import capo_iotthingsgraph.types.metrics_configuration
 
         out["metricsConfiguration"] = (
-            capo_iotthingsgraph.types.metrics_configuration.serialize_aws_json_1_1(
+            capo_iotthingsgraph.types.metrics_configuration._serialize_aws_json_1_1(
                 value["metrics_configuration"]
             )
         )

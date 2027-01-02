@@ -11,21 +11,21 @@ SelectedActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectedActionList) -> list:
+def _serialize_json(value: SelectedActionList) -> list:
     import capo_rtbfabric.types.configurable_action
 
     out: list = []
     for item in value:
-        out.append(capo_rtbfabric.types.configurable_action.serialize_json(item))
+        out.append(capo_rtbfabric.types.configurable_action._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SelectedActionList:
+def _deserialize_json(data: list) -> SelectedActionList:
     import capo_rtbfabric.types.configurable_action
 
     out: SelectedActionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rtbfabric.types.configurable_action.deserialize_json(item))
+        out.append(capo_rtbfabric.types.configurable_action._deserialize_json(item))
     return out

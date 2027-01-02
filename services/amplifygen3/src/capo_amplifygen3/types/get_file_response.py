@@ -15,7 +15,7 @@ class GetFileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFileResponse:
+def _deserialize_json(data: dict) -> GetFileResponse:
     out: GetFileResponse = {}  # type: ignore[typeddict-item]
     if data.get("FilePath") is not None:
         out["file_path"] = data["FilePath"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> GetFileResponse:
     if data.get("Content") is not None:
         import capo_amplifygen3.types._prelude.blob
 
-        out["content"] = capo_amplifygen3.types._prelude.blob.deserialize_json(
+        out["content"] = capo_amplifygen3.types._prelude.blob._deserialize_json(
             data["Content"]
         )
     else:

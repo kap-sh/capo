@@ -21,13 +21,13 @@ class GetBlockPublicAccessConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetBlockPublicAccessConfigurationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetBlockPublicAccessConfigurationOutput:
     out: GetBlockPublicAccessConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("BlockPublicAccessConfiguration") is not None:
         import capo_emr.types.block_public_access_configuration
 
         out["block_public_access_configuration"] = (
-            capo_emr.types.block_public_access_configuration.deserialize_aws_json_1_1(
+            capo_emr.types.block_public_access_configuration._deserialize_aws_json_1_1(
                 data["BlockPublicAccessConfiguration"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetBlockPublicAccessConfigurationOut
         import capo_emr.types.block_public_access_configuration_metadata
 
         out["block_public_access_configuration_metadata"] = (
-            capo_emr.types.block_public_access_configuration_metadata.deserialize_aws_json_1_1(
+            capo_emr.types.block_public_access_configuration_metadata._deserialize_aws_json_1_1(
                 data["BlockPublicAccessConfigurationMetadata"]
             )
         )

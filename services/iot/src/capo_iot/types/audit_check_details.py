@@ -40,13 +40,13 @@ class AuditCheckDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuditCheckDetails:
+def _deserialize_json(data: dict) -> AuditCheckDetails:
     out: AuditCheckDetails = {}  # type: ignore[typeddict-item]
     if data.get("checkRunStatus") is not None:
         import capo_iot.types.audit_check_run_status
 
         out["check_run_status"] = (
-            capo_iot.types.audit_check_run_status.deserialize_json(
+            capo_iot.types.audit_check_run_status._deserialize_json(
                 data["checkRunStatus"]
             )
         )

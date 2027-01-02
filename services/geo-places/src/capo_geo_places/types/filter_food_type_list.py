@@ -11,9 +11,9 @@ FilterFoodTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterFoodTypeList) -> list:
+def _serialize_json(value: FilterFoodTypeList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: FilterFoodTypeList) -> list[Any]:
+def _redact_sensitive(value: FilterFoodTypeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

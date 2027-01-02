@@ -69,7 +69,7 @@ class ExperimentTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTemplate:
+def _deserialize_json(data: dict) -> ExperimentTemplate:
     out: ExperimentTemplate = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -80,33 +80,37 @@ def deserialize_json(data: dict) -> ExperimentTemplate:
     if data.get("targets") is not None:
         import capo_fis.types.experiment_template_target_map
 
-        out["targets"] = capo_fis.types.experiment_template_target_map.deserialize_json(
-            data["targets"]
+        out["targets"] = (
+            capo_fis.types.experiment_template_target_map._deserialize_json(
+                data["targets"]
+            )
         )
     if data.get("actions") is not None:
         import capo_fis.types.experiment_template_action_map
 
-        out["actions"] = capo_fis.types.experiment_template_action_map.deserialize_json(
-            data["actions"]
+        out["actions"] = (
+            capo_fis.types.experiment_template_action_map._deserialize_json(
+                data["actions"]
+            )
         )
     if data.get("stopConditions") is not None:
         import capo_fis.types.experiment_template_stop_condition_list
 
         out["stop_conditions"] = (
-            capo_fis.types.experiment_template_stop_condition_list.deserialize_json(
+            capo_fis.types.experiment_template_stop_condition_list._deserialize_json(
                 data["stopConditions"]
             )
         )
     if data.get("creationTime") is not None:
         import capo_fis.types.creation_time
 
-        out["creation_time"] = capo_fis.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_fis.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_fis.types.last_update_time
 
-        out["last_update_time"] = capo_fis.types.last_update_time.deserialize_json(
+        out["last_update_time"] = capo_fis.types.last_update_time._deserialize_json(
             data["lastUpdateTime"]
         )
     if data.get("roleArn") is not None:
@@ -114,12 +118,12 @@ def deserialize_json(data: dict) -> ExperimentTemplate:
     if data.get("tags") is not None:
         import capo_fis.types.tag_map
 
-        out["tags"] = capo_fis.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_fis.types.tag_map._deserialize_json(data["tags"])
     if data.get("logConfiguration") is not None:
         import capo_fis.types.experiment_template_log_configuration
 
         out["log_configuration"] = (
-            capo_fis.types.experiment_template_log_configuration.deserialize_json(
+            capo_fis.types.experiment_template_log_configuration._deserialize_json(
                 data["logConfiguration"]
             )
         )
@@ -127,7 +131,7 @@ def deserialize_json(data: dict) -> ExperimentTemplate:
         import capo_fis.types.experiment_template_experiment_options
 
         out["experiment_options"] = (
-            capo_fis.types.experiment_template_experiment_options.deserialize_json(
+            capo_fis.types.experiment_template_experiment_options._deserialize_json(
                 data["experimentOptions"]
             )
         )
@@ -139,7 +143,7 @@ def deserialize_json(data: dict) -> ExperimentTemplate:
         import capo_fis.types.experiment_template_report_configuration
 
         out["experiment_report_configuration"] = (
-            capo_fis.types.experiment_template_report_configuration.deserialize_json(
+            capo_fis.types.experiment_template_report_configuration._deserialize_json(
                 data["experimentReportConfiguration"]
             )
         )

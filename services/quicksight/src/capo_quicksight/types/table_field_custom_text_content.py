@@ -19,19 +19,19 @@ class TableFieldCustomTextContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableFieldCustomTextContent) -> dict:
+def _serialize_json(value: TableFieldCustomTextContent) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = value["value"]
     import capo_quicksight.types.font_configuration
 
-    out["FontConfiguration"] = capo_quicksight.types.font_configuration.serialize_json(
+    out["FontConfiguration"] = capo_quicksight.types.font_configuration._serialize_json(
         value["font_configuration"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TableFieldCustomTextContent:
+def _deserialize_json(data: dict) -> TableFieldCustomTextContent:
     out: TableFieldCustomTextContent = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> TableFieldCustomTextContent:
         import capo_quicksight.types.font_configuration
 
         out["font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["FontConfiguration"]
             )
         )

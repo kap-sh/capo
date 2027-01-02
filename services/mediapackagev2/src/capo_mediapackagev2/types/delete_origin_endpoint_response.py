@@ -8,6 +8,6 @@ class DeleteOriginEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteOriginEndpointResponse:
+def _deserialize_json(data: dict) -> DeleteOriginEndpointResponse:
     out: DeleteOriginEndpointResponse = {}  # type: ignore[typeddict-item]
     return out

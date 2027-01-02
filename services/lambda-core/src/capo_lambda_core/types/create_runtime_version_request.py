@@ -23,7 +23,7 @@ class CreateRuntimeVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRuntimeVersionRequest) -> dict:
+def _serialize_json(value: CreateRuntimeVersionRequest) -> dict:
     out: dict = {}
     out["ImageUri"] = value["image_uri"]
     out["Name"] = value["name"]

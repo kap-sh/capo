@@ -11,16 +11,16 @@ ComponentPropertyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentPropertyList) -> list:
+def _serialize_json(value: ComponentPropertyList) -> list:
     import capo_amplifyuibuilder.types.component_property
 
     out: list = []
     for item in value:
-        out.append(capo_amplifyuibuilder.types.component_property.serialize_json(item))
+        out.append(capo_amplifyuibuilder.types.component_property._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ComponentPropertyList:
+def _deserialize_json(data: list) -> ComponentPropertyList:
     import capo_amplifyuibuilder.types.component_property
 
     out: ComponentPropertyList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> ComponentPropertyList:
         if item is None:
             continue
         out.append(
-            capo_amplifyuibuilder.types.component_property.deserialize_json(item)
+            capo_amplifyuibuilder.types.component_property._deserialize_json(item)
         )
     return out

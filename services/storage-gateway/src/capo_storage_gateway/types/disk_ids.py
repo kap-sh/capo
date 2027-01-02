@@ -9,9 +9,9 @@ DiskIds: TypeAlias = list["capo_storage_gateway.types.disk_id.DiskId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiskIds) -> list:
+def _serialize_aws_json_1_1(value: DiskIds) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> DiskIds:
+def _deserialize_aws_json_1_1(data: list) -> DiskIds:
     return [item for item in data if item is not None]

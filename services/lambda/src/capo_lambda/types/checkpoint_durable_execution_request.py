@@ -23,13 +23,13 @@ class CheckpointDurableExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckpointDurableExecutionRequest) -> dict:
+def _serialize_json(value: CheckpointDurableExecutionRequest) -> dict:
     out: dict = {}
     out["CheckpointToken"] = value["checkpoint_token"]
     if "updates" in value:
         import capo_lambda.types.operation_updates
 
-        out["Updates"] = capo_lambda.types.operation_updates.serialize_json(
+        out["Updates"] = capo_lambda.types.operation_updates._serialize_json(
             value["updates"]
         )
     if "client_token" in value:
@@ -37,12 +37,12 @@ def serialize_json(value: CheckpointDurableExecutionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CheckpointDurableExecutionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CheckpointDurableExecutionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "updates" in value:
         import capo_lambda.types.operation_updates
 
-        out["updates"] = capo_lambda.types.operation_updates.redact_sensitive(
+        out["updates"] = capo_lambda.types.operation_updates._redact_sensitive(
             value["updates"]
         )
     return out

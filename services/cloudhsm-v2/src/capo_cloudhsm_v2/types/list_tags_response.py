@@ -17,12 +17,12 @@ class ListTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTagsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTagsResponse:
     out: ListTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TagList") is not None:
         import capo_cloudhsm_v2.types.tag_list
 
-        out["tag_list"] = capo_cloudhsm_v2.types.tag_list.deserialize_aws_json_1_1(
+        out["tag_list"] = capo_cloudhsm_v2.types.tag_list._deserialize_aws_json_1_1(
             data["TagList"]
         )
     else:
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListTagsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListTagsResponse:
+def _deserialize_cbor(data: dict) -> ListTagsResponse:
     out: ListTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TagList") is not None:
         import capo_cloudhsm_v2.types.tag_list
 
-        out["tag_list"] = capo_cloudhsm_v2.types.tag_list.deserialize_cbor(
+        out["tag_list"] = capo_cloudhsm_v2.types.tag_list._deserialize_cbor(
             data["TagList"]
         )
     else:

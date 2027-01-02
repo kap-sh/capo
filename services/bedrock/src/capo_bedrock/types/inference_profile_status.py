@@ -6,5 +6,5 @@ InferenceProfileStatus: TypeAlias = Literal["ACTIVE",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InferenceProfileStatus:
+def _deserialize_json(data: str) -> InferenceProfileStatus:
     return cast(InferenceProfileStatus, data)

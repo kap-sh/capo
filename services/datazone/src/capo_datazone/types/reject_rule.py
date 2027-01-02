@@ -16,12 +16,12 @@ class RejectRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectRule) -> dict:
+def _serialize_json(value: RejectRule) -> dict:
     out: dict = {}
     if "rule" in value:
         import capo_datazone.types.reject_rule_behavior
 
-        out["rule"] = capo_datazone.types.reject_rule_behavior.serialize_json(
+        out["rule"] = capo_datazone.types.reject_rule_behavior._serialize_json(
             value["rule"]
         )
     if "threshold" in value:

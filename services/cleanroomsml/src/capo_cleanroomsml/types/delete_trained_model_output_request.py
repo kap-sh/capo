@@ -19,6 +19,6 @@ class DeleteTrainedModelOutputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTrainedModelOutputRequest) -> dict:
+def _serialize_json(value: DeleteTrainedModelOutputRequest) -> dict:
     out: dict = {}
     return out

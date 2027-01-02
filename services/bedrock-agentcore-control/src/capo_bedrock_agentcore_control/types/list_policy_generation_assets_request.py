@@ -24,6 +24,6 @@ class ListPolicyGenerationAssetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPolicyGenerationAssetsRequest) -> dict:
+def _serialize_json(value: ListPolicyGenerationAssetsRequest) -> dict:
     out: dict = {}
     return out

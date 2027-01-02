@@ -20,12 +20,12 @@ class UpdateTemplateAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTemplateAliasResponse:
+def _deserialize_json(data: dict) -> UpdateTemplateAliasResponse:
     out: UpdateTemplateAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("TemplateAlias") is not None:
         import capo_quicksight.types.template_alias
 
-        out["template_alias"] = capo_quicksight.types.template_alias.deserialize_json(
+        out["template_alias"] = capo_quicksight.types.template_alias._deserialize_json(
             data["TemplateAlias"]
         )
     if data.get("RequestId") is not None:

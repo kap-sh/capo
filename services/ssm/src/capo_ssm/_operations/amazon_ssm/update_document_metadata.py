@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDocument":
-            raise capo_ssm.errors.invalid_document.InvalidDocument.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_document.InvalidDocument._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDocumentOperation":
-            raise capo_ssm.errors.invalid_document_operation.InvalidDocumentOperation.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_document_operation.InvalidDocumentOperation._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDocumentVersion":
-            raise capo_ssm.errors.invalid_document_version.InvalidDocumentVersion.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_document_version.InvalidDocumentVersion._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyUpdates":
-            raise capo_ssm.errors.too_many_updates.TooManyUpdates.from_aws_json_1_1(
+            raise capo_ssm.errors.too_many_updates.TooManyUpdates._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -116,7 +116,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.UpdateDocumentMetadata"
     body: bytes | None = json.dumps(
-        capo_ssm.types.update_document_metadata_request.serialize_aws_json_1_1(input_),
+        capo_ssm.types.update_document_metadata_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

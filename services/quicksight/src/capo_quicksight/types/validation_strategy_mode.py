@@ -9,5 +9,5 @@ ValidationStrategyMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationStrategyMode) -> str:
+def _serialize_json(value: ValidationStrategyMode) -> str:
     return value

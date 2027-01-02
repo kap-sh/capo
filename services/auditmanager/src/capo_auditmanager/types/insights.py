@@ -39,7 +39,7 @@ class Insights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Insights:
+def _deserialize_json(data: dict) -> Insights:
     out: Insights = {}  # type: ignore[typeddict-item]
     if data.get("activeAssessmentsCount") is not None:
         out["active_assessments_count"] = data["activeAssessmentsCount"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Insights:
     if data.get("lastUpdated") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["last_updated"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["last_updated"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["lastUpdated"]
         )
     return out

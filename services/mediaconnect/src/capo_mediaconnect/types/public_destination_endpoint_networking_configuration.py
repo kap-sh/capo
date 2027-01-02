@@ -14,25 +14,25 @@ class PublicDestinationEndpointNetworkingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicDestinationEndpointNetworkingConfiguration) -> dict:
+def _serialize_json(value: PublicDestinationEndpointNetworkingConfiguration) -> dict:
     out: dict = {}
     import capo_mediaconnect.types.public_destination_endpoint_networking_configuration_allow_rule_list
 
     out["destinationAllowRules"] = (
-        capo_mediaconnect.types.public_destination_endpoint_networking_configuration_allow_rule_list.serialize_json(
+        capo_mediaconnect.types.public_destination_endpoint_networking_configuration_allow_rule_list._serialize_json(
             value["destination_allow_rules"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PublicDestinationEndpointNetworkingConfiguration:
+def _deserialize_json(data: dict) -> PublicDestinationEndpointNetworkingConfiguration:
     out: PublicDestinationEndpointNetworkingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationAllowRules") is not None:
         import capo_mediaconnect.types.public_destination_endpoint_networking_configuration_allow_rule_list
 
         out["destination_allow_rules"] = (
-            capo_mediaconnect.types.public_destination_endpoint_networking_configuration_allow_rule_list.deserialize_json(
+            capo_mediaconnect.types.public_destination_endpoint_networking_configuration_allow_rule_list._deserialize_json(
                 data["destinationAllowRules"]
             )
         )

@@ -17,7 +17,7 @@ class SearchRelatedItemsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchRelatedItemsResponse:
+def _deserialize_json(data: dict) -> SearchRelatedItemsResponse:
     out: SearchRelatedItemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> SearchRelatedItemsResponse:
         import capo_connectcases.types.search_related_items_response_item_list
 
         out["related_items"] = (
-            capo_connectcases.types.search_related_items_response_item_list.deserialize_json(
+            capo_connectcases.types.search_related_items_response_item_list._deserialize_json(
                 data["relatedItems"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> SearchRelatedItemsResponse:
     return out
 
 
-def redact_sensitive(value: SearchRelatedItemsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchRelatedItemsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "related_items" in value:
         import capo_connectcases.types.search_related_items_response_item_list
 
         out["related_items"] = (
-            capo_connectcases.types.search_related_items_response_item_list.redact_sensitive(
+            capo_connectcases.types.search_related_items_response_item_list._redact_sensitive(
                 value["related_items"]
             )
         )

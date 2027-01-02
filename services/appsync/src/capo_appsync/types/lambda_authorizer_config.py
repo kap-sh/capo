@@ -19,7 +19,7 @@ class LambdaAuthorizerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaAuthorizerConfig) -> dict:
+def _serialize_json(value: LambdaAuthorizerConfig) -> dict:
     out: dict = {}
     out["authorizerResultTtlInSeconds"] = value.get(
         "authorizer_result_ttl_in_seconds", 0
@@ -30,7 +30,7 @@ def serialize_json(value: LambdaAuthorizerConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LambdaAuthorizerConfig:
+def _deserialize_json(data: dict) -> LambdaAuthorizerConfig:
     out: LambdaAuthorizerConfig = {}  # type: ignore[typeddict-item]
     if data.get("authorizerResultTtlInSeconds") is not None:
         out["authorizer_result_ttl_in_seconds"] = data["authorizerResultTtlInSeconds"]

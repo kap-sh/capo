@@ -9,9 +9,9 @@ GuardrailTopicAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTopicAction) -> str:
+def _serialize_json(value: GuardrailTopicAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GuardrailTopicAction:
+def _deserialize_json(data: str) -> GuardrailTopicAction:
     return cast(GuardrailTopicAction, data)

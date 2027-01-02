@@ -18,7 +18,7 @@ class AwsCertificateManagerCertificateResourceRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCertificateManagerCertificateResourceRecord) -> dict:
+def _serialize_json(value: AwsCertificateManagerCertificateResourceRecord) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsCertificateManagerCertificateResourceRecord) -> dic
     return out
 
 
-def deserialize_json(data: dict) -> AwsCertificateManagerCertificateResourceRecord:
+def _deserialize_json(data: dict) -> AwsCertificateManagerCertificateResourceRecord:
     out: AwsCertificateManagerCertificateResourceRecord = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

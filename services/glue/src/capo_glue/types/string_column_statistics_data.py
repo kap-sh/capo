@@ -21,7 +21,7 @@ class StringColumnStatisticsData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StringColumnStatisticsData) -> dict:
+def _serialize_aws_json_1_1(value: StringColumnStatisticsData) -> dict:
     out: dict = {}
     out["MaximumLength"] = value.get("maximum_length", 0)
     out["AverageLength"] = (
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: StringColumnStatisticsData) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StringColumnStatisticsData:
+def _deserialize_aws_json_1_1(data: dict) -> StringColumnStatisticsData:
     out: StringColumnStatisticsData = {}  # type: ignore[typeddict-item]
     if data.get("MaximumLength") is not None:
         out["maximum_length"] = data["MaximumLength"]

@@ -9,9 +9,9 @@ RoomMembershipRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoomMembershipRole) -> str:
+def _serialize_json(value: RoomMembershipRole) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RoomMembershipRole:
+def _deserialize_json(data: str) -> RoomMembershipRole:
     return cast(RoomMembershipRole, data)

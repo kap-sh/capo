@@ -21,13 +21,13 @@ class NumericalAggregationFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumericalAggregationFunction) -> dict:
+def _serialize_json(value: NumericalAggregationFunction) -> dict:
     out: dict = {}
     if "simple_numerical_aggregation" in value:
         import capo_quicksight.types.simple_numerical_aggregation_function
 
         out["SimpleNumericalAggregation"] = (
-            capo_quicksight.types.simple_numerical_aggregation_function.serialize_json(
+            capo_quicksight.types.simple_numerical_aggregation_function._serialize_json(
                 value["simple_numerical_aggregation"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: NumericalAggregationFunction) -> dict:
         import capo_quicksight.types.percentile_aggregation
 
         out["PercentileAggregation"] = (
-            capo_quicksight.types.percentile_aggregation.serialize_json(
+            capo_quicksight.types.percentile_aggregation._serialize_json(
                 value["percentile_aggregation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NumericalAggregationFunction:
+def _deserialize_json(data: dict) -> NumericalAggregationFunction:
     out: NumericalAggregationFunction = {}  # type: ignore[typeddict-item]
     if data.get("SimpleNumericalAggregation") is not None:
         import capo_quicksight.types.simple_numerical_aggregation_function
 
         out["simple_numerical_aggregation"] = (
-            capo_quicksight.types.simple_numerical_aggregation_function.deserialize_json(
+            capo_quicksight.types.simple_numerical_aggregation_function._deserialize_json(
                 data["SimpleNumericalAggregation"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> NumericalAggregationFunction:
         import capo_quicksight.types.percentile_aggregation
 
         out["percentile_aggregation"] = (
-            capo_quicksight.types.percentile_aggregation.deserialize_json(
+            capo_quicksight.types.percentile_aggregation._deserialize_json(
                 data["PercentileAggregation"]
             )
         )

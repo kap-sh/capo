@@ -26,27 +26,27 @@ class CreateDataDeletionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataDeletionJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDataDeletionJobRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     out["datasetGroupArn"] = value["dataset_group_arn"]
     import capo_personalize.types.data_source
 
-    out["dataSource"] = capo_personalize.types.data_source.serialize_aws_json_1_1(
+    out["dataSource"] = capo_personalize.types.data_source._serialize_aws_json_1_1(
         value["data_source"]
     )
     out["roleArn"] = value["role_arn"]
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_personalize.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateDataDeletionJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataDeletionJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_personalize.types.tags._redact_sensitive(value["tags"])
     return out

@@ -29,7 +29,7 @@ class ListServiceDeploymentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListServiceDeploymentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListServiceDeploymentsRequest) -> dict:
     out: dict = {}
     out["service"] = value["service"]
     if "cluster" in value:
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: ListServiceDeploymentsRequest) -> dict:
         import capo_ecs.types.service_deployment_status_list
 
         out["status"] = (
-            capo_ecs.types.service_deployment_status_list.serialize_aws_json_1_1(
+            capo_ecs.types.service_deployment_status_list._serialize_aws_json_1_1(
                 value["status"]
             )
         )
     if "created_at" in value:
         import capo_ecs.types.created_at
 
-        out["createdAt"] = capo_ecs.types.created_at.serialize_aws_json_1_1(
+        out["createdAt"] = capo_ecs.types.created_at._serialize_aws_json_1_1(
             value["created_at"]
         )
     if "next_token" in value:

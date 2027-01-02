@@ -11,12 +11,12 @@ CancelStepsInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CancelStepsInfoList:
+def _deserialize_aws_json_1_1(data: list) -> CancelStepsInfoList:
     import capo_emr.types.cancel_steps_info
 
     out: CancelStepsInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr.types.cancel_steps_info.deserialize_aws_json_1_1(item))
+        out.append(capo_emr.types.cancel_steps_info._deserialize_aws_json_1_1(item))
     return out

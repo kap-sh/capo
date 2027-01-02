@@ -19,7 +19,7 @@ class AutomatedReasoningPolicyDefinitionTypeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyDefinitionTypeValue) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyDefinitionTypeValue) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     if "description" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: AutomatedReasoningPolicyDefinitionTypeValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionTypeValue:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionTypeValue:
     out: AutomatedReasoningPolicyDefinitionTypeValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionTypeValue:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyDefinitionTypeValue,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

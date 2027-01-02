@@ -58,7 +58,7 @@ class Vpc(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Vpc:
+def _deserialize_ec2_query(el: Element) -> Vpc:
     out: Vpc = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
@@ -67,7 +67,7 @@ def deserialize_ec2_query(el: Element) -> Vpc:
     if child_instance_tenancy is not None:
         import capo_ec2.types.tenancy
 
-        out["instance_tenancy"] = capo_ec2.types.tenancy.deserialize_ec2_query(
+        out["instance_tenancy"] = capo_ec2.types.tenancy._deserialize_ec2_query(
             child_instance_tenancy
         )
     child_ipv6_cidr_block_association_set = el.find("ipv6CidrBlockAssociationSet")
@@ -75,7 +75,7 @@ def deserialize_ec2_query(el: Element) -> Vpc:
         import capo_ec2.types.vpc_ipv6_cidr_block_association_set
 
         out["ipv6_cidr_block_association_set"] = (
-            capo_ec2.types.vpc_ipv6_cidr_block_association_set.deserialize_ec2_query(
+            capo_ec2.types.vpc_ipv6_cidr_block_association_set._deserialize_ec2_query(
                 child_ipv6_cidr_block_association_set
             )
         )
@@ -84,7 +84,7 @@ def deserialize_ec2_query(el: Element) -> Vpc:
         import capo_ec2.types.vpc_cidr_block_association_set
 
         out["cidr_block_association_set"] = (
-            capo_ec2.types.vpc_cidr_block_association_set.deserialize_ec2_query(
+            capo_ec2.types.vpc_cidr_block_association_set._deserialize_ec2_query(
                 child_cidr_block_association_set
             )
         )
@@ -96,7 +96,7 @@ def deserialize_ec2_query(el: Element) -> Vpc:
         import capo_ec2.types.vpc_encryption_control
 
         out["encryption_control"] = (
-            capo_ec2.types.vpc_encryption_control.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control._deserialize_ec2_query(
                 child_encryption_control
             )
         )
@@ -104,13 +104,13 @@ def deserialize_ec2_query(el: Element) -> Vpc:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_block_public_access_states = el.find("blockPublicAccessStates")
     if child_block_public_access_states is not None:
         import capo_ec2.types.block_public_access_states
 
         out["block_public_access_states"] = (
-            capo_ec2.types.block_public_access_states.deserialize_ec2_query(
+            capo_ec2.types.block_public_access_states._deserialize_ec2_query(
                 child_block_public_access_states
             )
         )
@@ -119,7 +119,7 @@ def deserialize_ec2_query(el: Element) -> Vpc:
         import capo_ec2.types.network_firewall_association_set
 
         out["network_firewall_associations"] = (
-            capo_ec2.types.network_firewall_association_set.deserialize_ec2_query(
+            capo_ec2.types.network_firewall_association_set._deserialize_ec2_query(
                 child_network_firewall_associations
             )
         )
@@ -130,7 +130,7 @@ def deserialize_ec2_query(el: Element) -> Vpc:
     if child_state is not None:
         import capo_ec2.types.vpc_state
 
-        out["state"] = capo_ec2.types.vpc_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.vpc_state._deserialize_ec2_query(child_state)
     child_cidr_block = el.find("cidrBlock")
     if child_cidr_block is not None:
         out["cidr_block"] = str(child_cidr_block.text or "")

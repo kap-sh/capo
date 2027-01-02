@@ -17,16 +17,18 @@ class ConversionSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConversionSource) -> dict:
+def _serialize_aws_json_1_0(value: ConversionSource) -> dict:
     out: dict = {}
     import capo_b2bi.types.conversion_source_format
 
-    out["fileFormat"] = capo_b2bi.types.conversion_source_format.serialize_aws_json_1_0(
-        value["file_format"]
+    out["fileFormat"] = (
+        capo_b2bi.types.conversion_source_format._serialize_aws_json_1_0(
+            value["file_format"]
+        )
     )
     import capo_b2bi.types.input_file_source
 
-    out["inputFile"] = capo_b2bi.types.input_file_source.serialize_aws_json_1_0(
+    out["inputFile"] = capo_b2bi.types.input_file_source._serialize_aws_json_1_0(
         value["input_file"]
     )
     return out

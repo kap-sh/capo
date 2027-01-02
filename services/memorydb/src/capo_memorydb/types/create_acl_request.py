@@ -22,36 +22,38 @@ class CreateACLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateACLRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateACLRequest) -> dict:
     out: dict = {}
     out["ACLName"] = value["acl_name"]
     if "user_names" in value:
         import capo_memorydb.types.user_name_list_input
 
         out["UserNames"] = (
-            capo_memorydb.types.user_name_list_input.serialize_aws_json_1_1(
+            capo_memorydb.types.user_name_list_input._serialize_aws_json_1_1(
                 value["user_names"]
             )
         )
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateACLRequest) -> dict:
+def _serialize_cbor(value: CreateACLRequest) -> dict:
     out: dict = {}
     out["ACLName"] = value["acl_name"]
     if "user_names" in value:
         import capo_memorydb.types.user_name_list_input
 
-        out["UserNames"] = capo_memorydb.types.user_name_list_input.serialize_cbor(
+        out["UserNames"] = capo_memorydb.types.user_name_list_input._serialize_cbor(
             value["user_names"]
         )
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_cbor(value["tags"])
     return out

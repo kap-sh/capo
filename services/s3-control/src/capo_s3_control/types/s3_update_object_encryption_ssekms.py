@@ -21,7 +21,7 @@ class S3UpdateObjectEncryptionSSEKMS(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: S3UpdateObjectEncryptionSSEKMS, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -32,7 +32,7 @@ def serialize_xml(
         )
 
 
-def deserialize_xml(el: Element) -> S3UpdateObjectEncryptionSSEKMS:
+def _deserialize_xml(el: Element) -> S3UpdateObjectEncryptionSSEKMS:
     out: S3UpdateObjectEncryptionSSEKMS = {}  # type: ignore[typeddict-item]
     child_kms_key_arn = el.find("KMSKeyArn")
     if child_kms_key_arn is not None:

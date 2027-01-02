@@ -18,7 +18,7 @@ class AwsCloudFormationStackOutputsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFormationStackOutputsDetails) -> dict:
+def _serialize_json(value: AwsCloudFormationStackOutputsDetails) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsCloudFormationStackOutputsDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFormationStackOutputsDetails:
+def _deserialize_json(data: dict) -> AwsCloudFormationStackOutputsDetails:
     out: AwsCloudFormationStackOutputsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]

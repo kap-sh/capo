@@ -22,7 +22,7 @@ class FieldConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FieldConstraint:
+def _deserialize_json(data: dict) -> FieldConstraint:
     out: FieldConstraint = {}  # type: ignore[typeddict-item]
     if data.get("field") is not None:
         out["field"] = data["field"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> FieldConstraint:
         import capo_cloudextensions.types.constraint_value_sources
 
         out["constraint_values_from"] = (
-            capo_cloudextensions.types.constraint_value_sources.deserialize_json(
+            capo_cloudextensions.types.constraint_value_sources._deserialize_json(
                 data["constraintValuesFrom"]
             )
         )

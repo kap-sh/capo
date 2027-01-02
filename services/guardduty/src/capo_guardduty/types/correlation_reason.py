@@ -10,5 +10,5 @@ CorrelationReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CorrelationReason:
+def _deserialize_json(data: str) -> CorrelationReason:
     return cast(CorrelationReason, data)

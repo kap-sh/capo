@@ -21,7 +21,7 @@ class CacheSubnetGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheSubnetGroupMessage:
+def _deserialize_query(el: Element) -> CacheSubnetGroupMessage:
     out: CacheSubnetGroupMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> CacheSubnetGroupMessage:
         import capo_elasticache.types.cache_subnet_groups
 
         out["cache_subnet_groups"] = (
-            capo_elasticache.types.cache_subnet_groups.deserialize_query(
+            capo_elasticache.types.cache_subnet_groups._deserialize_query(
                 child_cache_subnet_groups
             )
         )

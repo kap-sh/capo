@@ -25,13 +25,13 @@ class OnlineStoreConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnlineStoreConfig) -> dict:
+def _serialize_aws_json_1_1(value: OnlineStoreConfig) -> dict:
     out: dict = {}
     if "security_config" in value:
         import capo_sagemaker.types.online_store_security_config
 
         out["SecurityConfig"] = (
-            capo_sagemaker.types.online_store_security_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.online_store_security_config._serialize_aws_json_1_1(
                 value["security_config"]
             )
         )
@@ -40,25 +40,25 @@ def serialize_aws_json_1_1(value: OnlineStoreConfig) -> dict:
     if "ttl_duration" in value:
         import capo_sagemaker.types.ttl_duration
 
-        out["TtlDuration"] = capo_sagemaker.types.ttl_duration.serialize_aws_json_1_1(
+        out["TtlDuration"] = capo_sagemaker.types.ttl_duration._serialize_aws_json_1_1(
             value["ttl_duration"]
         )
     if "storage_type" in value:
         import capo_sagemaker.types.storage_type
 
-        out["StorageType"] = capo_sagemaker.types.storage_type.serialize_aws_json_1_1(
+        out["StorageType"] = capo_sagemaker.types.storage_type._serialize_aws_json_1_1(
             value["storage_type"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OnlineStoreConfig:
+def _deserialize_aws_json_1_1(data: dict) -> OnlineStoreConfig:
     out: OnlineStoreConfig = {}  # type: ignore[typeddict-item]
     if data.get("SecurityConfig") is not None:
         import capo_sagemaker.types.online_store_security_config
 
         out["security_config"] = (
-            capo_sagemaker.types.online_store_security_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.online_store_security_config._deserialize_aws_json_1_1(
                 data["SecurityConfig"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> OnlineStoreConfig:
         import capo_sagemaker.types.ttl_duration
 
         out["ttl_duration"] = (
-            capo_sagemaker.types.ttl_duration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ttl_duration._deserialize_aws_json_1_1(
                 data["TtlDuration"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> OnlineStoreConfig:
         import capo_sagemaker.types.storage_type
 
         out["storage_type"] = (
-            capo_sagemaker.types.storage_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.storage_type._deserialize_aws_json_1_1(
                 data["StorageType"]
             )
         )

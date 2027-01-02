@@ -31,7 +31,7 @@ class OutputS3Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OutputS3Configuration) -> dict:
+def _serialize_aws_json_1_0(value: OutputS3Configuration) -> dict:
     out: dict = {}
     if "s3_bucket_owner" in value:
         out["S3BucketOwner"] = value["s3_bucket_owner"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: OutputS3Configuration) -> dict:
         import capo_dynamodb.types.s3_sse_algorithm
 
         out["S3SseAlgorithm"] = (
-            capo_dynamodb.types.s3_sse_algorithm.serialize_aws_json_1_0(
+            capo_dynamodb.types.s3_sse_algorithm._serialize_aws_json_1_0(
                 value["s3_sse_algorithm"]
             )
         )
@@ -51,13 +51,13 @@ def serialize_aws_json_1_0(value: OutputS3Configuration) -> dict:
         out["S3SseKmsKeyId"] = value["s3_sse_kms_key_id"]
     import capo_dynamodb.types.output_type_list
 
-    out["OutputType"] = capo_dynamodb.types.output_type_list.serialize_aws_json_1_0(
+    out["OutputType"] = capo_dynamodb.types.output_type_list._serialize_aws_json_1_0(
         value["output_type"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OutputS3Configuration:
+def _deserialize_aws_json_1_0(data: dict) -> OutputS3Configuration:
     out: OutputS3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketOwner") is not None:
         out["s3_bucket_owner"] = data["S3BucketOwner"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> OutputS3Configuration:
         import capo_dynamodb.types.s3_sse_algorithm
 
         out["s3_sse_algorithm"] = (
-            capo_dynamodb.types.s3_sse_algorithm.deserialize_aws_json_1_0(
+            capo_dynamodb.types.s3_sse_algorithm._deserialize_aws_json_1_0(
                 data["S3SseAlgorithm"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> OutputS3Configuration:
         import capo_dynamodb.types.output_type_list
 
         out["output_type"] = (
-            capo_dynamodb.types.output_type_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.output_type_list._deserialize_aws_json_1_0(
                 data["OutputType"]
             )
         )

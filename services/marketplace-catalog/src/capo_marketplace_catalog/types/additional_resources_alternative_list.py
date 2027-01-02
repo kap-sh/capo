@@ -11,7 +11,7 @@ AdditionalResourcesAlternativeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AdditionalResourcesAlternativeList:
+def _deserialize_json(data: list) -> AdditionalResourcesAlternativeList:
     import capo_marketplace_catalog.types.additional_resources_alternative
 
     out: AdditionalResourcesAlternativeList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AdditionalResourcesAlternativeList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_catalog.types.additional_resources_alternative.deserialize_json(
+            capo_marketplace_catalog.types.additional_resources_alternative._deserialize_json(
                 item
             )
         )

@@ -14,9 +14,9 @@ DvbSubDestinationFontColor: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubDestinationFontColor) -> str:
+def _serialize_json(value: DvbSubDestinationFontColor) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DvbSubDestinationFontColor:
+def _deserialize_json(data: str) -> DvbSubDestinationFontColor:
     return cast(DvbSubDestinationFontColor, data)

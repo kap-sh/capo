@@ -21,7 +21,7 @@ class DBClusterSnapshotAttributesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterSnapshotAttributesResult:
+def _deserialize_query(el: Element) -> DBClusterSnapshotAttributesResult:
     out: DBClusterSnapshotAttributesResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_snapshot_identifier = el.find("DBClusterSnapshotIdentifier")
     if child_db_cluster_snapshot_identifier is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> DBClusterSnapshotAttributesResult:
         import capo_neptune.types.db_cluster_snapshot_attribute_list
 
         out["db_cluster_snapshot_attributes"] = (
-            capo_neptune.types.db_cluster_snapshot_attribute_list.deserialize_query(
+            capo_neptune.types.db_cluster_snapshot_attribute_list._deserialize_query(
                 child_db_cluster_snapshot_attributes
             )
         )

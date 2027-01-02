@@ -17,13 +17,15 @@ class RouteResponseNotice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteResponseNotice:
+def _deserialize_json(data: dict) -> RouteResponseNotice:
     out: RouteResponseNotice = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_geo_routes.types.route_response_notice_code
 
-        out["code"] = capo_geo_routes.types.route_response_notice_code.deserialize_json(
-            data["Code"]
+        out["code"] = (
+            capo_geo_routes.types.route_response_notice_code._deserialize_json(
+                data["Code"]
+            )
         )
     else:
         import typing
@@ -35,7 +37,7 @@ def deserialize_json(data: dict) -> RouteResponseNotice:
     if data.get("Impact") is not None:
         import capo_geo_routes.types.route_notice_impact
 
-        out["impact"] = capo_geo_routes.types.route_notice_impact.deserialize_json(
+        out["impact"] = capo_geo_routes.types.route_notice_impact._deserialize_json(
             data["Impact"]
         )
     return out

@@ -19,13 +19,13 @@ class GetFindingHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingHistoryResponse:
+def _deserialize_json(data: dict) -> GetFindingHistoryResponse:
     out: GetFindingHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:
         import capo_securityhub.types.finding_history_record_list
 
         out["records"] = (
-            capo_securityhub.types.finding_history_record_list.deserialize_json(
+            capo_securityhub.types.finding_history_record_list._deserialize_json(
                 data["Records"]
             )
         )

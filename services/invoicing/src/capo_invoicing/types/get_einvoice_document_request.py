@@ -17,12 +17,14 @@ class GetEinvoiceDocumentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEinvoiceDocumentRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetEinvoiceDocumentRequest) -> dict:
     out: dict = {}
     out["EinvoiceId"] = value["einvoice_id"]
     import capo_invoicing.types.document_format
 
-    out["DocumentFormat"] = capo_invoicing.types.document_format.serialize_aws_json_1_0(
-        value["document_format"]
+    out["DocumentFormat"] = (
+        capo_invoicing.types.document_format._serialize_aws_json_1_0(
+            value["document_format"]
+        )
     )
     return out

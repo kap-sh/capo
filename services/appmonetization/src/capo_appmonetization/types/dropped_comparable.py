@@ -22,7 +22,7 @@ class DroppedComparable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DroppedComparable:
+def _deserialize_json(data: dict) -> DroppedComparable:
     out: DroppedComparable = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> DroppedComparable:
     if data.get("price") is not None:
         import capo_appmonetization.types.price
 
-        out["price"] = capo_appmonetization.types.price.deserialize_json(data["price"])
+        out["price"] = capo_appmonetization.types.price._deserialize_json(data["price"])
     else:
         raise DeserializationError("DroppedComparable.price required")
     if data.get("reason") is not None:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> DroppedComparable:
     return out
 
 
-def redact_sensitive(value: DroppedComparable) -> dict[str, Any]:
+def _redact_sensitive(value: DroppedComparable) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "reason" in value:
         out["reason"] = "*** Sensitive Data Redacted ***"

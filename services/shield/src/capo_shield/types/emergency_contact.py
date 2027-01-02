@@ -20,7 +20,7 @@ class EmergencyContact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EmergencyContact) -> dict:
+def _serialize_aws_json_1_1(value: EmergencyContact) -> dict:
     out: dict = {}
     out["EmailAddress"] = value["email_address"]
     if "phone_number" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: EmergencyContact) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EmergencyContact:
+def _deserialize_aws_json_1_1(data: dict) -> EmergencyContact:
     out: EmergencyContact = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddress") is not None:
         out["email_address"] = data["EmailAddress"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> EmergencyContact:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EmergencyContact) -> dict:
+def _serialize_cbor(value: EmergencyContact) -> dict:
     out: dict = {}
     out["EmailAddress"] = value["email_address"]
     if "phone_number" in value:
@@ -54,7 +54,7 @@ def serialize_cbor(value: EmergencyContact) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> EmergencyContact:
+def _deserialize_cbor(data: dict) -> EmergencyContact:
     out: EmergencyContact = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddress") is not None:
         out["email_address"] = data["EmailAddress"]

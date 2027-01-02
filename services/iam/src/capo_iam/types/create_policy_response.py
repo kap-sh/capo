@@ -16,11 +16,11 @@ class CreatePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreatePolicyResponse:
+def _deserialize_query(el: Element) -> CreatePolicyResponse:
     out: CreatePolicyResponse = {}  # type: ignore[typeddict-item]
     child_policy = el.find("Policy")
     if child_policy is not None:
         import capo_iam.types.policy
 
-        out["policy"] = capo_iam.types.policy.deserialize_query(child_policy)
+        out["policy"] = capo_iam.types.policy._deserialize_query(child_policy)
     return out

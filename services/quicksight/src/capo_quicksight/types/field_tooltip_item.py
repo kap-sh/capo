@@ -23,7 +23,7 @@ class FieldTooltipItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldTooltipItem) -> dict:
+def _serialize_json(value: FieldTooltipItem) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     if "label" in value:
@@ -31,19 +31,19 @@ def serialize_json(value: FieldTooltipItem) -> dict:
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "tooltip_target" in value:
         import capo_quicksight.types.tooltip_target
 
-        out["TooltipTarget"] = capo_quicksight.types.tooltip_target.serialize_json(
+        out["TooltipTarget"] = capo_quicksight.types.tooltip_target._serialize_json(
             value["tooltip_target"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FieldTooltipItem:
+def _deserialize_json(data: dict) -> FieldTooltipItem:
     out: FieldTooltipItem = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -54,13 +54,13 @@ def deserialize_json(data: dict) -> FieldTooltipItem:
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("TooltipTarget") is not None:
         import capo_quicksight.types.tooltip_target
 
-        out["tooltip_target"] = capo_quicksight.types.tooltip_target.deserialize_json(
+        out["tooltip_target"] = capo_quicksight.types.tooltip_target._deserialize_json(
             data["TooltipTarget"]
         )
     return out

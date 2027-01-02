@@ -8,6 +8,6 @@ class GetFindingsPublicationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingsPublicationConfigurationRequest) -> dict:
+def _serialize_json(value: GetFindingsPublicationConfigurationRequest) -> dict:
     out: dict = {}
     return out

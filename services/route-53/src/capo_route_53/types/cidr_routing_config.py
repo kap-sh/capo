@@ -19,13 +19,13 @@ class CidrRoutingConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CidrRoutingConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CidrRoutingConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "CollectionId").text = str(value["collection_id"])
     SubElement(el, "LocationName").text = str(value["location_name"])
 
 
-def deserialize_xml(el: Element) -> CidrRoutingConfig:
+def _deserialize_xml(el: Element) -> CidrRoutingConfig:
     out: CidrRoutingConfig = {}  # type: ignore[typeddict-item]
     child_collection_id = el.find("CollectionId")
     if child_collection_id is not None:

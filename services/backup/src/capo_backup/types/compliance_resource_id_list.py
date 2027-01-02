@@ -9,9 +9,9 @@ ComplianceResourceIdList: TypeAlias = list["capo_backup.types.string.string"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComplianceResourceIdList) -> list:
+def _serialize_json(value: ComplianceResourceIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ComplianceResourceIdList:
+def _deserialize_json(data: list) -> ComplianceResourceIdList:
     return [item for item in data if item is not None]

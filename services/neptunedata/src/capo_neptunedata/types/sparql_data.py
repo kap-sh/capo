@@ -9,7 +9,7 @@ class SparqlData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SparqlData:
+def _deserialize_json(data: dict) -> SparqlData:
     out: SparqlData = {}  # type: ignore[typeddict-item]
     if data.get("stmt") is not None:
         out["stmt"] = data["stmt"]

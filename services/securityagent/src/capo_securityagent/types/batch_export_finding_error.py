@@ -18,7 +18,7 @@ class BatchExportFindingError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchExportFindingError:
+def _deserialize_json(data: dict) -> BatchExportFindingError:
     out: BatchExportFindingError = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:
         out["finding_id"] = data["findingId"]
@@ -27,7 +27,9 @@ def deserialize_json(data: dict) -> BatchExportFindingError:
     if data.get("code") is not None:
         import capo_securityagent.types.error_code
 
-        out["code"] = capo_securityagent.types.error_code.deserialize_json(data["code"])
+        out["code"] = capo_securityagent.types.error_code._deserialize_json(
+            data["code"]
+        )
     else:
         import typing
 

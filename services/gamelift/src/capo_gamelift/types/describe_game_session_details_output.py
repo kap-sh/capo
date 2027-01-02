@@ -21,13 +21,13 @@ class DescribeGameSessionDetailsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeGameSessionDetailsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeGameSessionDetailsOutput:
     out: DescribeGameSessionDetailsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionDetails") is not None:
         import capo_gamelift.types.game_session_detail_list
 
         out["game_session_details"] = (
-            capo_gamelift.types.game_session_detail_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_session_detail_list._deserialize_aws_json_1_1(
                 data["GameSessionDetails"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGameSessionDetailsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeGameSessionDetailsOutput:
+def _deserialize_cbor(data: dict) -> DescribeGameSessionDetailsOutput:
     out: DescribeGameSessionDetailsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionDetails") is not None:
         import capo_gamelift.types.game_session_detail_list
 
         out["game_session_details"] = (
-            capo_gamelift.types.game_session_detail_list.deserialize_cbor(
+            capo_gamelift.types.game_session_detail_list._deserialize_cbor(
                 data["GameSessionDetails"]
             )
         )
@@ -52,13 +52,13 @@ def deserialize_cbor(data: dict) -> DescribeGameSessionDetailsOutput:
     return out
 
 
-def redact_sensitive(value: DescribeGameSessionDetailsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeGameSessionDetailsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_session_details" in value:
         import capo_gamelift.types.game_session_detail_list
 
         out["game_session_details"] = (
-            capo_gamelift.types.game_session_detail_list.redact_sensitive(
+            capo_gamelift.types.game_session_detail_list._redact_sensitive(
                 value["game_session_details"]
             )
         )

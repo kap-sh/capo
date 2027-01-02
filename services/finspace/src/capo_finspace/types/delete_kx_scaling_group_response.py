@@ -8,6 +8,6 @@ class DeleteKxScalingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteKxScalingGroupResponse:
+def _deserialize_json(data: dict) -> DeleteKxScalingGroupResponse:
     out: DeleteKxScalingGroupResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -20,7 +20,7 @@ class ATIMetricDataPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ATIMetricDataPoint:
+def _deserialize_aws_json_1_1(data: dict) -> ATIMetricDataPoint:
     out: ATIMetricDataPoint = {}  # type: ignore[typeddict-item]
     if data.get("cr") is not None:
         out["cr"] = float(data["cr"])

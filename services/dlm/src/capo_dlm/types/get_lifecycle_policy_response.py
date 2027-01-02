@@ -14,10 +14,12 @@ class GetLifecyclePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLifecyclePolicyResponse:
+def _deserialize_json(data: dict) -> GetLifecyclePolicyResponse:
     out: GetLifecyclePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         import capo_dlm.types.lifecycle_policy
 
-        out["policy"] = capo_dlm.types.lifecycle_policy.deserialize_json(data["Policy"])
+        out["policy"] = capo_dlm.types.lifecycle_policy._deserialize_json(
+            data["Policy"]
+        )
     return out

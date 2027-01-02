@@ -25,7 +25,7 @@ class CognitoUserPoolConfigurationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CognitoUserPoolConfigurationDetail:
+def _deserialize_aws_json_1_0(data: dict) -> CognitoUserPoolConfigurationDetail:
     out: CognitoUserPoolConfigurationDetail = {}  # type: ignore[typeddict-item]
     if data.get("userPoolArn") is not None:
         out["user_pool_arn"] = data["userPoolArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> CognitoUserPoolConfigurationDetail:
         import capo_verifiedpermissions.types.client_ids
 
         out["client_ids"] = (
-            capo_verifiedpermissions.types.client_ids.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.client_ids._deserialize_aws_json_1_0(
                 data["clientIds"]
             )
         )
@@ -49,26 +49,26 @@ def deserialize_aws_json_1_0(data: dict) -> CognitoUserPoolConfigurationDetail:
         import capo_verifiedpermissions.types.cognito_group_configuration_detail
 
         out["group_configuration"] = (
-            capo_verifiedpermissions.types.cognito_group_configuration_detail.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.cognito_group_configuration_detail._deserialize_aws_json_1_0(
                 data["groupConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CognitoUserPoolConfigurationDetail) -> dict[str, Any]:
+def _redact_sensitive(value: CognitoUserPoolConfigurationDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_ids" in value:
         import capo_verifiedpermissions.types.client_ids
 
-        out["client_ids"] = capo_verifiedpermissions.types.client_ids.redact_sensitive(
+        out["client_ids"] = capo_verifiedpermissions.types.client_ids._redact_sensitive(
             value["client_ids"]
         )
     if "group_configuration" in value:
         import capo_verifiedpermissions.types.cognito_group_configuration_detail
 
         out["group_configuration"] = (
-            capo_verifiedpermissions.types.cognito_group_configuration_detail.redact_sensitive(
+            capo_verifiedpermissions.types.cognito_group_configuration_detail._redact_sensitive(
                 value["group_configuration"]
             )
         )

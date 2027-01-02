@@ -21,7 +21,7 @@ class ClusterSubnetGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterSubnetGroupMessage:
+def _deserialize_query(el: Element) -> ClusterSubnetGroupMessage:
     out: ClusterSubnetGroupMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> ClusterSubnetGroupMessage:
         import capo_redshift.types.cluster_subnet_groups
 
         out["cluster_subnet_groups"] = (
-            capo_redshift.types.cluster_subnet_groups.deserialize_query(
+            capo_redshift.types.cluster_subnet_groups._deserialize_query(
                 child_cluster_subnet_groups
             )
         )

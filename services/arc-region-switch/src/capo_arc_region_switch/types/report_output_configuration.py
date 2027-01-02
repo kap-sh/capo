@@ -21,7 +21,7 @@ ReportOutputConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReportOutputConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ReportOutputConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ReportOutputConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: ReportOutputConfiguration) -> dict:
         import capo_arc_region_switch.types.s3_report_output_configuration
 
         return {
-            "s3Configuration": capo_arc_region_switch.types.s3_report_output_configuration.serialize_aws_json_1_0(
+            "s3Configuration": capo_arc_region_switch.types.s3_report_output_configuration._serialize_aws_json_1_0(
                 value["s3Configuration"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_aws_json_1_0(value: ReportOutputConfiguration) -> dict:
         raise SerializationError("ReportOutputConfiguration: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> ReportOutputConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ReportOutputConfiguration:
     if data.get("s3Configuration") is not None:
         import capo_arc_region_switch.types.s3_report_output_configuration
 
         return {
-            "s3Configuration": capo_arc_region_switch.types.s3_report_output_configuration.deserialize_aws_json_1_0(
+            "s3Configuration": capo_arc_region_switch.types.s3_report_output_configuration._deserialize_aws_json_1_0(
                 data["s3Configuration"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReportOutputConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReportOutputConfiguration) -> dict:
+def _serialize_cbor(value: ReportOutputConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ReportOutputConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -68,7 +68,7 @@ def serialize_cbor(value: ReportOutputConfiguration) -> dict:
         import capo_arc_region_switch.types.s3_report_output_configuration
 
         return {
-            "s3Configuration": capo_arc_region_switch.types.s3_report_output_configuration.serialize_cbor(
+            "s3Configuration": capo_arc_region_switch.types.s3_report_output_configuration._serialize_cbor(
                 value["s3Configuration"]
             )
         }
@@ -76,12 +76,12 @@ def serialize_cbor(value: ReportOutputConfiguration) -> dict:
         raise SerializationError("ReportOutputConfiguration: no variant present")
 
 
-def deserialize_cbor(data: dict) -> ReportOutputConfiguration:
+def _deserialize_cbor(data: dict) -> ReportOutputConfiguration:
     if data.get("s3Configuration") is not None:
         import capo_arc_region_switch.types.s3_report_output_configuration
 
         return {
-            "s3Configuration": capo_arc_region_switch.types.s3_report_output_configuration.deserialize_cbor(
+            "s3Configuration": capo_arc_region_switch.types.s3_report_output_configuration._deserialize_cbor(
                 data["s3Configuration"]
             )
         }

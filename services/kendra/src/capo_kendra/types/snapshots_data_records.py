@@ -11,7 +11,7 @@ SnapshotsDataRecords: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SnapshotsDataRecords:
+def _deserialize_aws_json_1_1(data: list) -> SnapshotsDataRecords:
     import capo_kendra.types.snapshots_data_record
 
     out: SnapshotsDataRecords = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SnapshotsDataRecords:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.snapshots_data_record.deserialize_aws_json_1_1(item)
+            capo_kendra.types.snapshots_data_record._deserialize_aws_json_1_1(item)
         )
     return out

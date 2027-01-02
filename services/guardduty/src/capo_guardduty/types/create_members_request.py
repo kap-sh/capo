@@ -17,23 +17,23 @@ class CreateMembersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMembersRequest) -> dict:
+def _serialize_json(value: CreateMembersRequest) -> dict:
     out: dict = {}
     if "account_details" in value:
         import capo_guardduty.types.account_details
 
-        out["accountDetails"] = capo_guardduty.types.account_details.serialize_json(
+        out["accountDetails"] = capo_guardduty.types.account_details._serialize_json(
             value["account_details"]
         )
     return out
 
 
-def redact_sensitive(value: CreateMembersRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMembersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_details" in value:
         import capo_guardduty.types.account_details
 
-        out["account_details"] = capo_guardduty.types.account_details.redact_sensitive(
+        out["account_details"] = capo_guardduty.types.account_details._redact_sensitive(
             value["account_details"]
         )
     return out

@@ -11,7 +11,7 @@ ProspectingTaskSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ProspectingTaskSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> ProspectingTaskSummaryList:
     import capo_partnercentral_selling.types.prospecting_task_summary
 
     out: ProspectingTaskSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ProspectingTaskSummaryList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.prospecting_task_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_task_summary._deserialize_aws_json_1_0(
                 item
             )
         )

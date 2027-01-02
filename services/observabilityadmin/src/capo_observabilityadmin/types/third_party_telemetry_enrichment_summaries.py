@@ -11,7 +11,7 @@ ThirdPartyTelemetryEnrichmentSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ThirdPartyTelemetryEnrichmentSummaries:
+def _deserialize_json(data: list) -> ThirdPartyTelemetryEnrichmentSummaries:
     import capo_observabilityadmin.types.third_party_telemetry_enrichment_summary
 
     out: ThirdPartyTelemetryEnrichmentSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ThirdPartyTelemetryEnrichmentSummaries:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.third_party_telemetry_enrichment_summary.deserialize_json(
+            capo_observabilityadmin.types.third_party_telemetry_enrichment_summary._deserialize_json(
                 item
             )
         )

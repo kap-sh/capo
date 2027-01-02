@@ -39,19 +39,19 @@ class Compliance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Compliance) -> dict:
+def _serialize_json(value: Compliance) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_securityhub.types.compliance_status
 
-        out["Status"] = capo_securityhub.types.compliance_status.serialize_json(
+        out["Status"] = capo_securityhub.types.compliance_status._serialize_json(
             value["status"]
         )
     if "related_requirements" in value:
         import capo_securityhub.types.related_requirements_list
 
         out["RelatedRequirements"] = (
-            capo_securityhub.types.related_requirements_list.serialize_json(
+            capo_securityhub.types.related_requirements_list._serialize_json(
                 value["related_requirements"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: Compliance) -> dict:
         import capo_securityhub.types.status_reasons_list
 
         out["StatusReasons"] = (
-            capo_securityhub.types.status_reasons_list.serialize_json(
+            capo_securityhub.types.status_reasons_list._serialize_json(
                 value["status_reasons"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: Compliance) -> dict:
         import capo_securityhub.types.associated_standards_list
 
         out["AssociatedStandards"] = (
-            capo_securityhub.types.associated_standards_list.serialize_json(
+            capo_securityhub.types.associated_standards_list._serialize_json(
                 value["associated_standards"]
             )
         )
@@ -77,26 +77,26 @@ def serialize_json(value: Compliance) -> dict:
         import capo_securityhub.types.security_control_parameters_list
 
         out["SecurityControlParameters"] = (
-            capo_securityhub.types.security_control_parameters_list.serialize_json(
+            capo_securityhub.types.security_control_parameters_list._serialize_json(
                 value["security_control_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Compliance:
+def _deserialize_json(data: dict) -> Compliance:
     out: Compliance = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_securityhub.types.compliance_status
 
-        out["status"] = capo_securityhub.types.compliance_status.deserialize_json(
+        out["status"] = capo_securityhub.types.compliance_status._deserialize_json(
             data["Status"]
         )
     if data.get("RelatedRequirements") is not None:
         import capo_securityhub.types.related_requirements_list
 
         out["related_requirements"] = (
-            capo_securityhub.types.related_requirements_list.deserialize_json(
+            capo_securityhub.types.related_requirements_list._deserialize_json(
                 data["RelatedRequirements"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> Compliance:
         import capo_securityhub.types.status_reasons_list
 
         out["status_reasons"] = (
-            capo_securityhub.types.status_reasons_list.deserialize_json(
+            capo_securityhub.types.status_reasons_list._deserialize_json(
                 data["StatusReasons"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> Compliance:
         import capo_securityhub.types.associated_standards_list
 
         out["associated_standards"] = (
-            capo_securityhub.types.associated_standards_list.deserialize_json(
+            capo_securityhub.types.associated_standards_list._deserialize_json(
                 data["AssociatedStandards"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> Compliance:
         import capo_securityhub.types.security_control_parameters_list
 
         out["security_control_parameters"] = (
-            capo_securityhub.types.security_control_parameters_list.deserialize_json(
+            capo_securityhub.types.security_control_parameters_list._deserialize_json(
                 data["SecurityControlParameters"]
             )
         )

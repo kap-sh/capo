@@ -17,14 +17,14 @@ class ExasolParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExasolParameters) -> dict:
+def _serialize_json(value: ExasolParameters) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
     return out
 
 
-def deserialize_json(data: dict) -> ExasolParameters:
+def _deserialize_json(data: dict) -> ExasolParameters:
     out: ExasolParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

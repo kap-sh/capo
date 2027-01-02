@@ -14,7 +14,7 @@ class DeletePatchBaselineRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletePatchBaselineRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeletePatchBaselineRequest) -> dict:
     out: dict = {}
     out["BaselineId"] = value["baseline_id"]
     return out

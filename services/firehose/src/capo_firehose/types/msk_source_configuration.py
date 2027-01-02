@@ -27,14 +27,14 @@ class MSKSourceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MSKSourceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: MSKSourceConfiguration) -> dict:
     out: dict = {}
     out["MSKClusterARN"] = value["msk_cluster_arn"]
     out["TopicName"] = value["topic_name"]
     import capo_firehose.types.authentication_configuration
 
     out["AuthenticationConfiguration"] = (
-        capo_firehose.types.authentication_configuration.serialize_aws_json_1_1(
+        capo_firehose.types.authentication_configuration._serialize_aws_json_1_1(
             value["authentication_configuration"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: MSKSourceConfiguration) -> dict:
         import capo_firehose.types.read_from_timestamp
 
         out["ReadFromTimestamp"] = (
-            capo_firehose.types.read_from_timestamp.serialize_aws_json_1_1(
+            capo_firehose.types.read_from_timestamp._serialize_aws_json_1_1(
                 value["read_from_timestamp"]
             )
         )

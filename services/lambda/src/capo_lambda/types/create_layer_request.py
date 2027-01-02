@@ -20,7 +20,7 @@ class CreateLayerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLayerRequest) -> dict:
+def _serialize_json(value: CreateLayerRequest) -> dict:
     out: dict = {}
     out["LayerName"] = value["layer_name"]
     if "description" in value:
@@ -28,5 +28,5 @@ def serialize_json(value: CreateLayerRequest) -> dict:
     if "tags" in value:
         import capo_lambda.types.tags
 
-        out["Tags"] = capo_lambda.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_lambda.types.tags._serialize_json(value["tags"])
     return out

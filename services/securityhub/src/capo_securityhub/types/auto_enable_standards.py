@@ -9,9 +9,9 @@ AutoEnableStandards: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoEnableStandards) -> str:
+def _serialize_json(value: AutoEnableStandards) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoEnableStandards:
+def _deserialize_json(data: str) -> AutoEnableStandards:
     return cast(AutoEnableStandards, data)

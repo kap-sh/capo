@@ -12,5 +12,5 @@ Ownership: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ownership) -> str:
+def _serialize_json(value: Ownership) -> str:
     return value

@@ -16,26 +16,26 @@ class DeepHealthChecks(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeepHealthChecks) -> dict:
+def _serialize_aws_json_1_0(value: DeepHealthChecks) -> dict:
     out: dict = {}
     if "on_start" in value:
         import capo_pcs.types.deep_health_check_on_start
 
         out["onStart"] = (
-            capo_pcs.types.deep_health_check_on_start.serialize_aws_json_1_0(
+            capo_pcs.types.deep_health_check_on_start._serialize_aws_json_1_0(
                 value["on_start"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DeepHealthChecks:
+def _deserialize_aws_json_1_0(data: dict) -> DeepHealthChecks:
     out: DeepHealthChecks = {}  # type: ignore[typeddict-item]
     if data.get("onStart") is not None:
         import capo_pcs.types.deep_health_check_on_start
 
         out["on_start"] = (
-            capo_pcs.types.deep_health_check_on_start.deserialize_aws_json_1_0(
+            capo_pcs.types.deep_health_check_on_start._deserialize_aws_json_1_0(
                 data["onStart"]
             )
         )

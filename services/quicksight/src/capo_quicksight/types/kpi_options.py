@@ -55,25 +55,25 @@ class KPIOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KPIOptions) -> dict:
+def _serialize_json(value: KPIOptions) -> dict:
     out: dict = {}
     if "progress_bar" in value:
         import capo_quicksight.types.progress_bar_options
 
-        out["ProgressBar"] = capo_quicksight.types.progress_bar_options.serialize_json(
+        out["ProgressBar"] = capo_quicksight.types.progress_bar_options._serialize_json(
             value["progress_bar"]
         )
     if "trend_arrows" in value:
         import capo_quicksight.types.trend_arrow_options
 
-        out["TrendArrows"] = capo_quicksight.types.trend_arrow_options.serialize_json(
+        out["TrendArrows"] = capo_quicksight.types.trend_arrow_options._serialize_json(
             value["trend_arrows"]
         )
     if "secondary_value" in value:
         import capo_quicksight.types.secondary_value_options
 
         out["SecondaryValue"] = (
-            capo_quicksight.types.secondary_value_options.serialize_json(
+            capo_quicksight.types.secondary_value_options._serialize_json(
                 value["secondary_value"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: KPIOptions) -> dict:
         import capo_quicksight.types.comparison_configuration
 
         out["Comparison"] = (
-            capo_quicksight.types.comparison_configuration.serialize_json(
+            capo_quicksight.types.comparison_configuration._serialize_json(
                 value["comparison"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: KPIOptions) -> dict:
         import capo_quicksight.types.primary_value_display_type
 
         out["PrimaryValueDisplayType"] = (
-            capo_quicksight.types.primary_value_display_type.serialize_json(
+            capo_quicksight.types.primary_value_display_type._serialize_json(
                 value["primary_value_display_type"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: KPIOptions) -> dict:
         import capo_quicksight.types.font_configuration
 
         out["PrimaryValueFontConfiguration"] = (
-            capo_quicksight.types.font_configuration.serialize_json(
+            capo_quicksight.types.font_configuration._serialize_json(
                 value["primary_value_font_configuration"]
             )
         )
@@ -105,34 +105,34 @@ def serialize_json(value: KPIOptions) -> dict:
         import capo_quicksight.types.font_configuration
 
         out["SecondaryValueFontConfiguration"] = (
-            capo_quicksight.types.font_configuration.serialize_json(
+            capo_quicksight.types.font_configuration._serialize_json(
                 value["secondary_value_font_configuration"]
             )
         )
     if "sparkline" in value:
         import capo_quicksight.types.kpi_sparkline_options
 
-        out["Sparkline"] = capo_quicksight.types.kpi_sparkline_options.serialize_json(
+        out["Sparkline"] = capo_quicksight.types.kpi_sparkline_options._serialize_json(
             value["sparkline"]
         )
     if "visual_layout_options" in value:
         import capo_quicksight.types.kpi_visual_layout_options
 
         out["VisualLayoutOptions"] = (
-            capo_quicksight.types.kpi_visual_layout_options.serialize_json(
+            capo_quicksight.types.kpi_visual_layout_options._serialize_json(
                 value["visual_layout_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KPIOptions:
+def _deserialize_json(data: dict) -> KPIOptions:
     out: KPIOptions = {}  # type: ignore[typeddict-item]
     if data.get("ProgressBar") is not None:
         import capo_quicksight.types.progress_bar_options
 
         out["progress_bar"] = (
-            capo_quicksight.types.progress_bar_options.deserialize_json(
+            capo_quicksight.types.progress_bar_options._deserialize_json(
                 data["ProgressBar"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> KPIOptions:
         import capo_quicksight.types.trend_arrow_options
 
         out["trend_arrows"] = (
-            capo_quicksight.types.trend_arrow_options.deserialize_json(
+            capo_quicksight.types.trend_arrow_options._deserialize_json(
                 data["TrendArrows"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> KPIOptions:
         import capo_quicksight.types.secondary_value_options
 
         out["secondary_value"] = (
-            capo_quicksight.types.secondary_value_options.deserialize_json(
+            capo_quicksight.types.secondary_value_options._deserialize_json(
                 data["SecondaryValue"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> KPIOptions:
         import capo_quicksight.types.comparison_configuration
 
         out["comparison"] = (
-            capo_quicksight.types.comparison_configuration.deserialize_json(
+            capo_quicksight.types.comparison_configuration._deserialize_json(
                 data["Comparison"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> KPIOptions:
         import capo_quicksight.types.primary_value_display_type
 
         out["primary_value_display_type"] = (
-            capo_quicksight.types.primary_value_display_type.deserialize_json(
+            capo_quicksight.types.primary_value_display_type._deserialize_json(
                 data["PrimaryValueDisplayType"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> KPIOptions:
         import capo_quicksight.types.font_configuration
 
         out["primary_value_font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["PrimaryValueFontConfiguration"]
             )
         )
@@ -180,34 +180,36 @@ def deserialize_json(data: dict) -> KPIOptions:
         import capo_quicksight.types.font_configuration
 
         out["secondary_value_font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["SecondaryValueFontConfiguration"]
             )
         )
     if data.get("Sparkline") is not None:
         import capo_quicksight.types.kpi_sparkline_options
 
-        out["sparkline"] = capo_quicksight.types.kpi_sparkline_options.deserialize_json(
-            data["Sparkline"]
+        out["sparkline"] = (
+            capo_quicksight.types.kpi_sparkline_options._deserialize_json(
+                data["Sparkline"]
+            )
         )
     if data.get("VisualLayoutOptions") is not None:
         import capo_quicksight.types.kpi_visual_layout_options
 
         out["visual_layout_options"] = (
-            capo_quicksight.types.kpi_visual_layout_options.deserialize_json(
+            capo_quicksight.types.kpi_visual_layout_options._deserialize_json(
                 data["VisualLayoutOptions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KPIOptions) -> dict[str, Any]:
+def _redact_sensitive(value: KPIOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comparison" in value:
         import capo_quicksight.types.comparison_configuration
 
         out["comparison"] = (
-            capo_quicksight.types.comparison_configuration.redact_sensitive(
+            capo_quicksight.types.comparison_configuration._redact_sensitive(
                 value["comparison"]
             )
         )

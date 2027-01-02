@@ -37,7 +37,7 @@ PolicyDefinition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyDefinition) -> dict:
+def _serialize_json(value: PolicyDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PolicyDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -46,7 +46,7 @@ def serialize_json(value: PolicyDefinition) -> dict:
         import capo_bedrock_agentcore_control.types.cedar_policy
 
         return {
-            "cedar": capo_bedrock_agentcore_control.types.cedar_policy.serialize_json(
+            "cedar": capo_bedrock_agentcore_control.types.cedar_policy._serialize_json(
                 value["cedar"]
             )
         }
@@ -54,7 +54,7 @@ def serialize_json(value: PolicyDefinition) -> dict:
         import capo_bedrock_agentcore_control.types.policy_generation_details
 
         return {
-            "policyGeneration": capo_bedrock_agentcore_control.types.policy_generation_details.serialize_json(
+            "policyGeneration": capo_bedrock_agentcore_control.types.policy_generation_details._serialize_json(
                 value["policyGeneration"]
             )
         }
@@ -62,7 +62,7 @@ def serialize_json(value: PolicyDefinition) -> dict:
         import capo_bedrock_agentcore_control.types.policy_statement
 
         return {
-            "policy": capo_bedrock_agentcore_control.types.policy_statement.serialize_json(
+            "policy": capo_bedrock_agentcore_control.types.policy_statement._serialize_json(
                 value["policy"]
             )
         }
@@ -70,12 +70,12 @@ def serialize_json(value: PolicyDefinition) -> dict:
         raise SerializationError("PolicyDefinition: no variant present")
 
 
-def deserialize_json(data: dict) -> PolicyDefinition:
+def _deserialize_json(data: dict) -> PolicyDefinition:
     if data.get("cedar") is not None:
         import capo_bedrock_agentcore_control.types.cedar_policy
 
         return {
-            "cedar": capo_bedrock_agentcore_control.types.cedar_policy.deserialize_json(
+            "cedar": capo_bedrock_agentcore_control.types.cedar_policy._deserialize_json(
                 data["cedar"]
             )
         }
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> PolicyDefinition:
         import capo_bedrock_agentcore_control.types.policy_generation_details
 
         return {
-            "policyGeneration": capo_bedrock_agentcore_control.types.policy_generation_details.deserialize_json(
+            "policyGeneration": capo_bedrock_agentcore_control.types.policy_generation_details._deserialize_json(
                 data["policyGeneration"]
             )
         }
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> PolicyDefinition:
         import capo_bedrock_agentcore_control.types.policy_statement
 
         return {
-            "policy": capo_bedrock_agentcore_control.types.policy_statement.deserialize_json(
+            "policy": capo_bedrock_agentcore_control.types.policy_statement._deserialize_json(
                 data["policy"]
             )
         }

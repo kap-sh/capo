@@ -10,6 +10,6 @@ class SetIdentityDkimEnabledResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetIdentityDkimEnabledResponse:
+def _deserialize_query(el: Element) -> SetIdentityDkimEnabledResponse:
     out: SetIdentityDkimEnabledResponse = {}  # type: ignore[typeddict-item]
     return out

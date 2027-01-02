@@ -21,13 +21,13 @@ class ListBulkOperationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBulkOperationsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListBulkOperationsOutput:
     out: ListBulkOperationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BulkOperationsSummaryList") is not None:
         import capo_dynamodb.types.bulk_operations_summary_list
 
         out["bulk_operations_summary_list"] = (
-            capo_dynamodb.types.bulk_operations_summary_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operations_summary_list._deserialize_aws_json_1_0(
                 data["BulkOperationsSummaryList"]
             )
         )

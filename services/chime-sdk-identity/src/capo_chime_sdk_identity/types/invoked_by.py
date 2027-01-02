@@ -21,32 +21,32 @@ class InvokedBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokedBy) -> dict:
+def _serialize_json(value: InvokedBy) -> dict:
     out: dict = {}
     import capo_chime_sdk_identity.types.standard_messages
 
     out["StandardMessages"] = (
-        capo_chime_sdk_identity.types.standard_messages.serialize_json(
+        capo_chime_sdk_identity.types.standard_messages._serialize_json(
             value["standard_messages"]
         )
     )
     import capo_chime_sdk_identity.types.targeted_messages
 
     out["TargetedMessages"] = (
-        capo_chime_sdk_identity.types.targeted_messages.serialize_json(
+        capo_chime_sdk_identity.types.targeted_messages._serialize_json(
             value["targeted_messages"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> InvokedBy:
+def _deserialize_json(data: dict) -> InvokedBy:
     out: InvokedBy = {}  # type: ignore[typeddict-item]
     if data.get("StandardMessages") is not None:
         import capo_chime_sdk_identity.types.standard_messages
 
         out["standard_messages"] = (
-            capo_chime_sdk_identity.types.standard_messages.deserialize_json(
+            capo_chime_sdk_identity.types.standard_messages._deserialize_json(
                 data["StandardMessages"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> InvokedBy:
         import capo_chime_sdk_identity.types.targeted_messages
 
         out["targeted_messages"] = (
-            capo_chime_sdk_identity.types.targeted_messages.deserialize_json(
+            capo_chime_sdk_identity.types.targeted_messages._deserialize_json(
                 data["TargetedMessages"]
             )
         )

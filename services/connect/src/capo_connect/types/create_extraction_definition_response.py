@@ -19,7 +19,7 @@ class CreateExtractionDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateExtractionDefinitionResponse:
+def _deserialize_json(data: dict) -> CreateExtractionDefinitionResponse:
     out: CreateExtractionDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExtractionDefinitionArn") is not None:
         out["extraction_definition_arn"] = data["ExtractionDefinitionArn"]

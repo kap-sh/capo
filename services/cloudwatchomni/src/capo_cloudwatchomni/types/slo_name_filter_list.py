@@ -9,5 +9,5 @@ SloNameFilterList: TypeAlias = list["capo_cloudwatchomni.types.slo_name.SloName"
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloNameFilterList) -> list:
+def _serialize_cbor(value: SloNameFilterList) -> list:
     return list(value)

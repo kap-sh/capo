@@ -33,7 +33,7 @@ class VerifiedAccessEndpointEniOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointEniOptions:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointEniOptions:
     out: VerifiedAccessEndpointEniOptions = {}  # type: ignore[typeddict-item]
     child_network_interface_id = el.find("networkInterfaceId")
     if child_network_interface_id is not None:
@@ -43,7 +43,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointEniOptions:
         import capo_ec2.types.verified_access_endpoint_protocol
 
         out["protocol"] = (
-            capo_ec2.types.verified_access_endpoint_protocol.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_protocol._deserialize_ec2_query(
                 child_protocol
             )
         )
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessEndpointEniOptions:
         import capo_ec2.types.verified_access_endpoint_port_range_list
 
         out["port_ranges"] = (
-            capo_ec2.types.verified_access_endpoint_port_range_list.deserialize_ec2_query(
+            capo_ec2.types.verified_access_endpoint_port_range_list._deserialize_ec2_query(
                 child_port_ranges
             )
         )

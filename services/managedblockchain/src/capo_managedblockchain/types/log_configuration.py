@@ -14,14 +14,14 @@ class LogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogConfiguration) -> dict:
+def _serialize_json(value: LogConfiguration) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> LogConfiguration:
+def _deserialize_json(data: dict) -> LogConfiguration:
     out: LogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

@@ -52,7 +52,7 @@ class DBEngineVersion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBEngineVersion:
+def _deserialize_query(el: Element) -> DBEngineVersion:
     out: DBEngineVersion = {}  # type: ignore[typeddict-item]
     child_engine = el.find("Engine")
     if child_engine is not None:
@@ -78,7 +78,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_docdb.types.valid_upgrade_target_list
 
         out["valid_upgrade_target"] = (
-            capo_docdb.types.valid_upgrade_target_list.deserialize_query(
+            capo_docdb.types.valid_upgrade_target_list._deserialize_query(
                 child_valid_upgrade_target
             )
         )
@@ -86,7 +86,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
     if child_exportable_log_types is not None:
         import capo_docdb.types.log_type_list
 
-        out["exportable_log_types"] = capo_docdb.types.log_type_list.deserialize_query(
+        out["exportable_log_types"] = capo_docdb.types.log_type_list._deserialize_query(
             child_exportable_log_types
         )
     child_supports_log_exports_to_cloudwatch_logs = el.find(
@@ -103,7 +103,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_docdb.types.ca_certificate_identifiers_list
 
         out["supported_ca_certificate_identifiers"] = (
-            capo_docdb.types.ca_certificate_identifiers_list.deserialize_query(
+            capo_docdb.types.ca_certificate_identifiers_list._deserialize_query(
                 child_supported_ca_certificate_identifiers
             )
         )
@@ -119,7 +119,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_docdb.types.serverless_v2_features_support
 
         out["serverless_v2_features_support"] = (
-            capo_docdb.types.serverless_v2_features_support.deserialize_query(
+            capo_docdb.types.serverless_v2_features_support._deserialize_query(
                 child_serverless_v2_features_support
             )
         )

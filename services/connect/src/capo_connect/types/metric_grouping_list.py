@@ -9,5 +9,5 @@ MetricGroupingList: TypeAlias = list["capo_connect.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetricGroupingList:
+def _deserialize_json(data: list) -> MetricGroupingList:
     return [item for item in data if item is not None]

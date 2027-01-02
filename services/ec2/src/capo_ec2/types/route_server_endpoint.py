@@ -43,7 +43,7 @@ class RouteServerEndpoint(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RouteServerEndpoint:
+def _deserialize_ec2_query(el: Element) -> RouteServerEndpoint:
     out: RouteServerEndpoint = {}  # type: ignore[typeddict-item]
     child_route_server_id = el.find("routeServerId")
     if child_route_server_id is not None:
@@ -67,8 +67,10 @@ def deserialize_ec2_query(el: Element) -> RouteServerEndpoint:
     if child_state is not None:
         import capo_ec2.types.route_server_endpoint_state
 
-        out["state"] = capo_ec2.types.route_server_endpoint_state.deserialize_ec2_query(
-            child_state
+        out["state"] = (
+            capo_ec2.types.route_server_endpoint_state._deserialize_ec2_query(
+                child_state
+            )
         )
     child_failure_reason = el.find("failureReason")
     if child_failure_reason is not None:
@@ -77,5 +79,5 @@ def deserialize_ec2_query(el: Element) -> RouteServerEndpoint:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

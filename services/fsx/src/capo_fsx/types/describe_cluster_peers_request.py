@@ -21,18 +21,18 @@ class DescribeClusterPeersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClusterPeersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeClusterPeersRequest) -> dict:
     out: dict = {}
     if "cluster_peer_ids" in value:
         import capo_fsx.types.cluster_peer_ids
 
-        out["ClusterPeerIds"] = capo_fsx.types.cluster_peer_ids.serialize_aws_json_1_1(
+        out["ClusterPeerIds"] = capo_fsx.types.cluster_peer_ids._serialize_aws_json_1_1(
             value["cluster_peer_ids"]
         )
     if "filters" in value:
         import capo_fsx.types.cluster_peer_filters
 
-        out["Filters"] = capo_fsx.types.cluster_peer_filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_fsx.types.cluster_peer_filters._serialize_aws_json_1_1(
             value["filters"]
         )
     if "max_results" in value:

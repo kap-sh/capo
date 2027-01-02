@@ -28,14 +28,14 @@ class InstanceMetadataOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: InstanceMetadataOptions, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "http_tokens" in value:
         import capo_auto_scaling.types.instance_metadata_http_tokens_state
 
-        capo_auto_scaling.types.instance_metadata_http_tokens_state.serialize_query(
+        capo_auto_scaling.types.instance_metadata_http_tokens_state._serialize_query(
             value["http_tokens"], pairs, f"{key_prefix}HttpTokens"
         )
     if "http_put_response_hop_limit" in value:
@@ -48,19 +48,19 @@ def serialize_query(
     if "http_endpoint" in value:
         import capo_auto_scaling.types.instance_metadata_endpoint_state
 
-        capo_auto_scaling.types.instance_metadata_endpoint_state.serialize_query(
+        capo_auto_scaling.types.instance_metadata_endpoint_state._serialize_query(
             value["http_endpoint"], pairs, f"{key_prefix}HttpEndpoint"
         )
 
 
-def deserialize_query(el: Element) -> InstanceMetadataOptions:
+def _deserialize_query(el: Element) -> InstanceMetadataOptions:
     out: InstanceMetadataOptions = {}  # type: ignore[typeddict-item]
     child_http_tokens = el.find("HttpTokens")
     if child_http_tokens is not None:
         import capo_auto_scaling.types.instance_metadata_http_tokens_state
 
         out["http_tokens"] = (
-            capo_auto_scaling.types.instance_metadata_http_tokens_state.deserialize_query(
+            capo_auto_scaling.types.instance_metadata_http_tokens_state._deserialize_query(
                 child_http_tokens
             )
         )
@@ -74,7 +74,7 @@ def deserialize_query(el: Element) -> InstanceMetadataOptions:
         import capo_auto_scaling.types.instance_metadata_endpoint_state
 
         out["http_endpoint"] = (
-            capo_auto_scaling.types.instance_metadata_endpoint_state.deserialize_query(
+            capo_auto_scaling.types.instance_metadata_endpoint_state._deserialize_query(
                 child_http_endpoint
             )
         )

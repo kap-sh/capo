@@ -16,7 +16,7 @@ class Adjustment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Adjustment) -> dict:
+def _serialize_json(value: Adjustment) -> dict:
     out: dict = {}
     if "metric" in value:
         out["Metric"] = value["metric"]
@@ -25,7 +25,7 @@ def serialize_json(value: Adjustment) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Adjustment:
+def _deserialize_json(data: dict) -> Adjustment:
     out: Adjustment = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         out["metric"] = data["Metric"]

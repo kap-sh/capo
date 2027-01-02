@@ -19,6 +19,6 @@ class SyncResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyncResourceRequest) -> dict:
+def _serialize_json(value: SyncResourceRequest) -> dict:
     out: dict = {}
     return out

@@ -50,7 +50,7 @@ class DescribeChangeSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeChangeSetResponse:
+def _deserialize_json(data: dict) -> DescribeChangeSetResponse:
     out: DescribeChangeSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChangeSetId") is not None:
         out["change_set_id"] = data["ChangeSetId"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DescribeChangeSetResponse:
     if data.get("Intent") is not None:
         import capo_marketplace_catalog.types.intent
 
-        out["intent"] = capo_marketplace_catalog.types.intent.deserialize_json(
+        out["intent"] = capo_marketplace_catalog.types.intent._deserialize_json(
             data["Intent"]
         )
     if data.get("StartTime") is not None:
@@ -71,14 +71,14 @@ def deserialize_json(data: dict) -> DescribeChangeSetResponse:
     if data.get("Status") is not None:
         import capo_marketplace_catalog.types.change_status
 
-        out["status"] = capo_marketplace_catalog.types.change_status.deserialize_json(
+        out["status"] = capo_marketplace_catalog.types.change_status._deserialize_json(
             data["Status"]
         )
     if data.get("FailureCode") is not None:
         import capo_marketplace_catalog.types.failure_code
 
         out["failure_code"] = (
-            capo_marketplace_catalog.types.failure_code.deserialize_json(
+            capo_marketplace_catalog.types.failure_code._deserialize_json(
                 data["FailureCode"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> DescribeChangeSetResponse:
         import capo_marketplace_catalog.types.change_set_description
 
         out["change_set"] = (
-            capo_marketplace_catalog.types.change_set_description.deserialize_json(
+            capo_marketplace_catalog.types.change_set_description._deserialize_json(
                 data["ChangeSet"]
             )
         )

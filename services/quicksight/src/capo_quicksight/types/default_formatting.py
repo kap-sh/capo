@@ -19,38 +19,38 @@ class DefaultFormatting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultFormatting) -> dict:
+def _serialize_json(value: DefaultFormatting) -> dict:
     out: dict = {}
     if "display_format" in value:
         import capo_quicksight.types.display_format
 
-        out["DisplayFormat"] = capo_quicksight.types.display_format.serialize_json(
+        out["DisplayFormat"] = capo_quicksight.types.display_format._serialize_json(
             value["display_format"]
         )
     if "display_format_options" in value:
         import capo_quicksight.types.display_format_options
 
         out["DisplayFormatOptions"] = (
-            capo_quicksight.types.display_format_options.serialize_json(
+            capo_quicksight.types.display_format_options._serialize_json(
                 value["display_format_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DefaultFormatting:
+def _deserialize_json(data: dict) -> DefaultFormatting:
     out: DefaultFormatting = {}  # type: ignore[typeddict-item]
     if data.get("DisplayFormat") is not None:
         import capo_quicksight.types.display_format
 
-        out["display_format"] = capo_quicksight.types.display_format.deserialize_json(
+        out["display_format"] = capo_quicksight.types.display_format._deserialize_json(
             data["DisplayFormat"]
         )
     if data.get("DisplayFormatOptions") is not None:
         import capo_quicksight.types.display_format_options
 
         out["display_format_options"] = (
-            capo_quicksight.types.display_format_options.deserialize_json(
+            capo_quicksight.types.display_format_options._deserialize_json(
                 data["DisplayFormatOptions"]
             )
         )

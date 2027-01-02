@@ -14,6 +14,6 @@ class StartJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartJobRequest) -> dict:
+def _serialize_json(value: StartJobRequest) -> dict:
     out: dict = {}
     return out

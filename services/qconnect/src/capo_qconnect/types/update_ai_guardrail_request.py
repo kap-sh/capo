@@ -62,7 +62,7 @@ class UpdateAIGuardrailRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAIGuardrailRequest) -> dict:
+def _serialize_json(value: UpdateAIGuardrailRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -75,7 +75,7 @@ def serialize_json(value: UpdateAIGuardrailRequest) -> dict:
         import capo_qconnect.types.ai_guardrail_topic_policy_config
 
         out["topicPolicyConfig"] = (
-            capo_qconnect.types.ai_guardrail_topic_policy_config.serialize_json(
+            capo_qconnect.types.ai_guardrail_topic_policy_config._serialize_json(
                 value["topic_policy_config"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: UpdateAIGuardrailRequest) -> dict:
         import capo_qconnect.types.ai_guardrail_content_policy_config
 
         out["contentPolicyConfig"] = (
-            capo_qconnect.types.ai_guardrail_content_policy_config.serialize_json(
+            capo_qconnect.types.ai_guardrail_content_policy_config._serialize_json(
                 value["content_policy_config"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: UpdateAIGuardrailRequest) -> dict:
         import capo_qconnect.types.ai_guardrail_word_policy_config
 
         out["wordPolicyConfig"] = (
-            capo_qconnect.types.ai_guardrail_word_policy_config.serialize_json(
+            capo_qconnect.types.ai_guardrail_word_policy_config._serialize_json(
                 value["word_policy_config"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: UpdateAIGuardrailRequest) -> dict:
         import capo_qconnect.types.ai_guardrail_sensitive_information_policy_config
 
         out["sensitiveInformationPolicyConfig"] = (
-            capo_qconnect.types.ai_guardrail_sensitive_information_policy_config.serialize_json(
+            capo_qconnect.types.ai_guardrail_sensitive_information_policy_config._serialize_json(
                 value["sensitive_information_policy_config"]
             )
         )
@@ -107,14 +107,14 @@ def serialize_json(value: UpdateAIGuardrailRequest) -> dict:
         import capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config
 
         out["contextualGroundingPolicyConfig"] = (
-            capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config.serialize_json(
+            capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config._serialize_json(
                 value["contextual_grounding_policy_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateAIGuardrailRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAIGuardrailRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "blocked_input_messaging" in value:
         out["blocked_input_messaging"] = "*** Sensitive Data Redacted ***"
@@ -126,7 +126,7 @@ def redact_sensitive(value: UpdateAIGuardrailRequest) -> dict[str, Any]:
         import capo_qconnect.types.ai_guardrail_topic_policy_config
 
         out["topic_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_topic_policy_config.redact_sensitive(
+            capo_qconnect.types.ai_guardrail_topic_policy_config._redact_sensitive(
                 value["topic_policy_config"]
             )
         )
@@ -134,7 +134,7 @@ def redact_sensitive(value: UpdateAIGuardrailRequest) -> dict[str, Any]:
         import capo_qconnect.types.ai_guardrail_content_policy_config
 
         out["content_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_content_policy_config.redact_sensitive(
+            capo_qconnect.types.ai_guardrail_content_policy_config._redact_sensitive(
                 value["content_policy_config"]
             )
         )
@@ -142,7 +142,7 @@ def redact_sensitive(value: UpdateAIGuardrailRequest) -> dict[str, Any]:
         import capo_qconnect.types.ai_guardrail_word_policy_config
 
         out["word_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_word_policy_config.redact_sensitive(
+            capo_qconnect.types.ai_guardrail_word_policy_config._redact_sensitive(
                 value["word_policy_config"]
             )
         )
@@ -150,7 +150,7 @@ def redact_sensitive(value: UpdateAIGuardrailRequest) -> dict[str, Any]:
         import capo_qconnect.types.ai_guardrail_sensitive_information_policy_config
 
         out["sensitive_information_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_sensitive_information_policy_config.redact_sensitive(
+            capo_qconnect.types.ai_guardrail_sensitive_information_policy_config._redact_sensitive(
                 value["sensitive_information_policy_config"]
             )
         )
@@ -158,7 +158,7 @@ def redact_sensitive(value: UpdateAIGuardrailRequest) -> dict[str, Any]:
         import capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config
 
         out["contextual_grounding_policy_config"] = (
-            capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config.redact_sensitive(
+            capo_qconnect.types.ai_guardrail_contextual_grounding_policy_config._redact_sensitive(
                 value["contextual_grounding_policy_config"]
             )
         )

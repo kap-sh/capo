@@ -81,14 +81,14 @@ class InstanceNetworkInterface(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceNetworkInterface:
+def _deserialize_ec2_query(el: Element) -> InstanceNetworkInterface:
     out: InstanceNetworkInterface = {}  # type: ignore[typeddict-item]
     child_association = el.find("association")
     if child_association is not None:
         import capo_ec2.types.instance_network_interface_association
 
         out["association"] = (
-            capo_ec2.types.instance_network_interface_association.deserialize_ec2_query(
+            capo_ec2.types.instance_network_interface_association._deserialize_ec2_query(
                 child_association
             )
         )
@@ -97,7 +97,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterface:
         import capo_ec2.types.instance_network_interface_attachment
 
         out["attachment"] = (
-            capo_ec2.types.instance_network_interface_attachment.deserialize_ec2_query(
+            capo_ec2.types.instance_network_interface_attachment._deserialize_ec2_query(
                 child_attachment
             )
         )
@@ -108,7 +108,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterface:
     if child_groups is not None:
         import capo_ec2.types.group_identifier_list
 
-        out["groups"] = capo_ec2.types.group_identifier_list.deserialize_ec2_query(
+        out["groups"] = capo_ec2.types.group_identifier_list._deserialize_ec2_query(
             child_groups
         )
     child_ipv6_addresses = el.find("ipv6AddressesSet")
@@ -116,7 +116,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterface:
         import capo_ec2.types.instance_ipv6_address_list
 
         out["ipv6_addresses"] = (
-            capo_ec2.types.instance_ipv6_address_list.deserialize_ec2_query(
+            capo_ec2.types.instance_ipv6_address_list._deserialize_ec2_query(
                 child_ipv6_addresses
             )
         )
@@ -140,7 +140,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterface:
         import capo_ec2.types.instance_private_ip_address_list
 
         out["private_ip_addresses"] = (
-            capo_ec2.types.instance_private_ip_address_list.deserialize_ec2_query(
+            capo_ec2.types.instance_private_ip_address_list._deserialize_ec2_query(
                 child_private_ip_addresses
             )
         )
@@ -153,7 +153,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterface:
     if child_status is not None:
         import capo_ec2.types.network_interface_status
 
-        out["status"] = capo_ec2.types.network_interface_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.network_interface_status._deserialize_ec2_query(
             child_status
         )
     child_subnet_id = el.find("subnetId")
@@ -170,7 +170,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterface:
         import capo_ec2.types.instance_ipv4_prefix_list
 
         out["ipv4_prefixes"] = (
-            capo_ec2.types.instance_ipv4_prefix_list.deserialize_ec2_query(
+            capo_ec2.types.instance_ipv4_prefix_list._deserialize_ec2_query(
                 child_ipv4_prefixes
             )
         )
@@ -179,7 +179,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterface:
         import capo_ec2.types.instance_ipv6_prefix_list
 
         out["ipv6_prefixes"] = (
-            capo_ec2.types.instance_ipv6_prefix_list.deserialize_ec2_query(
+            capo_ec2.types.instance_ipv6_prefix_list._deserialize_ec2_query(
                 child_ipv6_prefixes
             )
         )
@@ -188,7 +188,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterface:
         import capo_ec2.types.connection_tracking_specification_response
 
         out["connection_tracking_configuration"] = (
-            capo_ec2.types.connection_tracking_specification_response.deserialize_ec2_query(
+            capo_ec2.types.connection_tracking_specification_response._deserialize_ec2_query(
                 child_connection_tracking_configuration
             )
         )
@@ -196,7 +196,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterface:
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     return out

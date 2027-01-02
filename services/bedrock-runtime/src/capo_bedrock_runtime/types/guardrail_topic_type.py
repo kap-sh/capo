@@ -6,5 +6,5 @@ GuardrailTopicType: TypeAlias = Literal["DENY",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GuardrailTopicType:
+def _deserialize_json(data: str) -> GuardrailTopicType:
     return cast(GuardrailTopicType, data)

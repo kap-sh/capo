@@ -25,7 +25,7 @@ class RetryStageMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RetryStageMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> RetryStageMetadata:
     out: RetryStageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("autoStageRetryAttempt") is not None:
         out["auto_stage_retry_attempt"] = data["autoStageRetryAttempt"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> RetryStageMetadata:
         import capo_codepipeline.types.retry_trigger
 
         out["latest_retry_trigger"] = (
-            capo_codepipeline.types.retry_trigger.deserialize_aws_json_1_1(
+            capo_codepipeline.types.retry_trigger._deserialize_aws_json_1_1(
                 data["latestRetryTrigger"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> RetryStageMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RetryStageMetadata:
+def _deserialize_cbor(data: dict) -> RetryStageMetadata:
     out: RetryStageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("autoStageRetryAttempt") is not None:
         out["auto_stage_retry_attempt"] = data["autoStageRetryAttempt"]
@@ -53,7 +53,7 @@ def deserialize_cbor(data: dict) -> RetryStageMetadata:
         import capo_codepipeline.types.retry_trigger
 
         out["latest_retry_trigger"] = (
-            capo_codepipeline.types.retry_trigger.deserialize_cbor(
+            capo_codepipeline.types.retry_trigger._deserialize_cbor(
                 data["latestRetryTrigger"]
             )
         )

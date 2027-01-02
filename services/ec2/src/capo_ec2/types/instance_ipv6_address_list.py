@@ -13,7 +13,7 @@ InstanceIpv6AddressList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: InstanceIpv6AddressList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -21,24 +21,24 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.instance_ipv6_address
 
-        capo_ec2.types.instance_ipv6_address.serialize_ec2_query(
+        capo_ec2.types.instance_ipv6_address._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(el: Element) -> InstanceIpv6AddressList:
+def _deserialize_ec2_query(el: Element) -> InstanceIpv6AddressList:
     import capo_ec2.types.instance_ipv6_address
 
     out: InstanceIpv6AddressList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.instance_ipv6_address.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_ipv6_address._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceIpv6AddressList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceIpv6AddressList:
     import capo_ec2.types.instance_ipv6_address
 
     out: InstanceIpv6AddressList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.instance_ipv6_address.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_ipv6_address._deserialize_ec2_query(child))
     return out

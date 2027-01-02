@@ -11,7 +11,7 @@ TrustCenterControlDomainList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TrustCenterControlDomainList:
+def _deserialize_json(data: list) -> TrustCenterControlDomainList:
     import capo_marketplace_discovery.types.trust_center_control_domain
 
     out: TrustCenterControlDomainList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TrustCenterControlDomainList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.trust_center_control_domain.deserialize_json(
+            capo_marketplace_discovery.types.trust_center_control_domain._deserialize_json(
                 item
             )
         )

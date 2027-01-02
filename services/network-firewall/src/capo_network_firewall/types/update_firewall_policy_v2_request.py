@@ -40,7 +40,7 @@ class UpdateFirewallPolicyV2Request(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateFirewallPolicyV2Request) -> dict:
+def _serialize_aws_json_1_0(value: UpdateFirewallPolicyV2Request) -> dict:
     out: dict = {}
     out["UpdateToken"] = value["update_token"]
     if "firewall_policy_v2_arn" in value:
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: UpdateFirewallPolicyV2Request) -> dict:
     import capo_network_firewall.types.firewall_policy_v2
 
     out["FirewallPolicyV2"] = (
-        capo_network_firewall.types.firewall_policy_v2.serialize_aws_json_1_0(
+        capo_network_firewall.types.firewall_policy_v2._serialize_aws_json_1_0(
             value["firewall_policy_v2"]
         )
     )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: UpdateFirewallPolicyV2Request) -> dict:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_aws_json_1_0(
+            capo_network_firewall.types.encryption_configuration._serialize_aws_json_1_0(
                 value["encryption_configuration"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_0(value: UpdateFirewallPolicyV2Request) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateFirewallPolicyV2Request) -> dict:
+def _serialize_cbor(value: UpdateFirewallPolicyV2Request) -> dict:
     out: dict = {}
     out["UpdateToken"] = value["update_token"]
     if "firewall_policy_v2_arn" in value:
@@ -80,7 +80,7 @@ def serialize_cbor(value: UpdateFirewallPolicyV2Request) -> dict:
     import capo_network_firewall.types.firewall_policy_v2
 
     out["FirewallPolicyV2"] = (
-        capo_network_firewall.types.firewall_policy_v2.serialize_cbor(
+        capo_network_firewall.types.firewall_policy_v2._serialize_cbor(
             value["firewall_policy_v2"]
         )
     )
@@ -92,7 +92,7 @@ def serialize_cbor(value: UpdateFirewallPolicyV2Request) -> dict:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_cbor(
+            capo_network_firewall.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )

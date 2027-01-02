@@ -11,7 +11,7 @@ AdapterVersionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AdapterVersionList:
+def _deserialize_aws_json_1_1(data: list) -> AdapterVersionList:
     import capo_textract.types.adapter_version_overview
 
     out: AdapterVersionList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> AdapterVersionList:
         if item is None:
             continue
         out.append(
-            capo_textract.types.adapter_version_overview.deserialize_aws_json_1_1(item)
+            capo_textract.types.adapter_version_overview._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AdapterVersionList:
+def _deserialize_cbor(data: list) -> AdapterVersionList:
     import capo_textract.types.adapter_version_overview
 
     out: AdapterVersionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_textract.types.adapter_version_overview.deserialize_cbor(item))
+        out.append(capo_textract.types.adapter_version_overview._deserialize_cbor(item))
     return out

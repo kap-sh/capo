@@ -11,21 +11,23 @@ PromptRouterTargetModels: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptRouterTargetModels) -> list:
+def _serialize_json(value: PromptRouterTargetModels) -> list:
     import capo_bedrock.types.prompt_router_target_model
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock.types.prompt_router_target_model.serialize_json(item))
+        out.append(capo_bedrock.types.prompt_router_target_model._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PromptRouterTargetModels:
+def _deserialize_json(data: list) -> PromptRouterTargetModels:
     import capo_bedrock.types.prompt_router_target_model
 
     out: PromptRouterTargetModels = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.prompt_router_target_model.deserialize_json(item))
+        out.append(
+            capo_bedrock.types.prompt_router_target_model._deserialize_json(item)
+        )
     return out

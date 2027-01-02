@@ -68,7 +68,7 @@ class ResourcePolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_bedrock.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -117,7 +117,7 @@ class ResourcePolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_bedrock.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -168,7 +168,7 @@ class ResourcePolicyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_bedrock.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -224,7 +224,7 @@ class AsyncResourcePolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_bedrock.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -274,7 +274,7 @@ class AsyncResourcePolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_bedrock.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -326,7 +326,7 @@ class AsyncResourcePolicyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_bedrock.types.put_resource_policy_request.PutResourcePolicyRequest = {

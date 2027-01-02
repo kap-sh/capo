@@ -87,7 +87,7 @@ class GetBenefitApplicationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetBenefitApplicationOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetBenefitApplicationOutput:
     out: GetBenefitApplicationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitApplicationOutput:
         import capo_partnercentral_benefits.types.fulfillment_types
 
         out["fulfillment_types"] = (
-            capo_partnercentral_benefits.types.fulfillment_types.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.fulfillment_types._deserialize_aws_json_1_0(
                 data["FulfillmentTypes"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitApplicationOutput:
         import capo_partnercentral_benefits.types.programs
 
         out["programs"] = (
-            capo_partnercentral_benefits.types.programs.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.programs._deserialize_aws_json_1_0(
                 data["Programs"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitApplicationOutput:
         import capo_partnercentral_benefits.types.benefit_application_status
 
         out["status"] = (
-            capo_partnercentral_benefits.types.benefit_application_status.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_application_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitApplicationOutput:
         import capo_partnercentral_benefits.types.status_reason_codes
 
         out["status_reason_codes"] = (
-            capo_partnercentral_benefits.types.status_reason_codes.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.status_reason_codes._deserialize_aws_json_1_0(
                 data["StatusReasonCodes"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitApplicationOutput:
         import capo_partnercentral_benefits.types.timestamp
 
         out["created_at"] = (
-            capo_partnercentral_benefits.types.timestamp.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitApplicationOutput:
         import capo_partnercentral_benefits.types.timestamp
 
         out["updated_at"] = (
-            capo_partnercentral_benefits.types.timestamp.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.timestamp._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitApplicationOutput:
         import capo_partnercentral_benefits.types.arns
 
         out["associated_resources"] = (
-            capo_partnercentral_benefits.types.arns.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.arns._deserialize_aws_json_1_0(
                 data["AssociatedResources"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitApplicationOutput:
         import capo_partnercentral_benefits.types.contacts
 
         out["partner_contacts"] = (
-            capo_partnercentral_benefits.types.contacts.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.contacts._deserialize_aws_json_1_0(
                 data["PartnerContacts"]
             )
         )
@@ -179,20 +179,20 @@ def deserialize_aws_json_1_0(data: dict) -> GetBenefitApplicationOutput:
         import capo_partnercentral_benefits.types.file_details
 
         out["file_details"] = (
-            capo_partnercentral_benefits.types.file_details.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.file_details._deserialize_aws_json_1_0(
                 data["FileDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetBenefitApplicationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetBenefitApplicationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "partner_contacts" in value:
         import capo_partnercentral_benefits.types.contacts
 
         out["partner_contacts"] = (
-            capo_partnercentral_benefits.types.contacts.redact_sensitive(
+            capo_partnercentral_benefits.types.contacts._redact_sensitive(
                 value["partner_contacts"]
             )
         )

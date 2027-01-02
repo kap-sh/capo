@@ -17,7 +17,7 @@ class CreateWorkerBlockRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkerBlockRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWorkerBlockRequest) -> dict:
     out: dict = {}
     out["WorkerId"] = value["worker_id"]
     out["Reason"] = value["reason"]

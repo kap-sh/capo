@@ -34,12 +34,12 @@ class Card(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Card:
+def _deserialize_aws_json_1_0(data: dict) -> Card:
     out: Card = {}  # type: ignore[typeddict-item]
     if data.get("brand") is not None:
         import capo_payments.types.card_brand
 
-        out["brand"] = capo_payments.types.card_brand.deserialize_aws_json_1_0(
+        out["brand"] = capo_payments.types.card_brand._deserialize_aws_json_1_0(
             data["brand"]
         )
     if data.get("last4") is not None:
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> Card:
     if data.get("cardType") is not None:
         import capo_payments.types.card_type
 
-        out["card_type"] = capo_payments.types.card_type.deserialize_aws_json_1_0(
+        out["card_type"] = capo_payments.types.card_type._deserialize_aws_json_1_0(
             data["cardType"]
         )
     if data.get("issuingBank") is not None:
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> Card:
     return out
 
 
-def redact_sensitive(value: Card) -> dict[str, Any]:
+def _redact_sensitive(value: Card) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "last4" in value:
         out["last4"] = "*** Sensitive Data Redacted ***"

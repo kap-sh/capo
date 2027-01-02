@@ -20,13 +20,13 @@ class ABTestResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ABTestResults:
+def _deserialize_json(data: dict) -> ABTestResults:
     out: ABTestResults = {}  # type: ignore[typeddict-item]
     if data.get("analysisTimestamp") is not None:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["analysis_timestamp"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["analysisTimestamp"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ABTestResults:
         import capo_bedrock_agentcore.types.evaluator_metric_list
 
         out["evaluator_metrics"] = (
-            capo_bedrock_agentcore.types.evaluator_metric_list.deserialize_json(
+            capo_bedrock_agentcore.types.evaluator_metric_list._deserialize_json(
                 data["evaluatorMetrics"]
             )
         )

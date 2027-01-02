@@ -89,7 +89,7 @@ class DescribeHyperParameterTuningJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobResponse:
     out: DescribeHyperParameterTuningJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("HyperParameterTuningJobName") is not None:
         out["hyper_parameter_tuning_job_name"] = data["HyperParameterTuningJobName"]
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.hyper_parameter_tuning_job_config
 
         out["hyper_parameter_tuning_job_config"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_config._deserialize_aws_json_1_1(
                 data["HyperParameterTuningJobConfig"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.hyper_parameter_training_job_definition
 
         out["training_job_definition"] = (
-            capo_sagemaker.types.hyper_parameter_training_job_definition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_training_job_definition._deserialize_aws_json_1_1(
                 data["TrainingJobDefinition"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.hyper_parameter_training_job_definitions
 
         out["training_job_definitions"] = (
-            capo_sagemaker.types.hyper_parameter_training_job_definitions.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_training_job_definitions._deserialize_aws_json_1_1(
                 data["TrainingJobDefinitions"]
             )
         )
@@ -123,21 +123,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.hyper_parameter_tuning_job_status
 
         out["hyper_parameter_tuning_job_status"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_status._deserialize_aws_json_1_1(
                 data["HyperParameterTuningJobStatus"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("HyperParameterTuningEndTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["hyper_parameter_tuning_end_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["HyperParameterTuningEndTime"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.training_job_status_counters
 
         out["training_job_status_counters"] = (
-            capo_sagemaker.types.training_job_status_counters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_job_status_counters._deserialize_aws_json_1_1(
                 data["TrainingJobStatusCounters"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.objective_status_counters
 
         out["objective_status_counters"] = (
-            capo_sagemaker.types.objective_status_counters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.objective_status_counters._deserialize_aws_json_1_1(
                 data["ObjectiveStatusCounters"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.hyper_parameter_training_job_summary
 
         out["best_training_job"] = (
-            capo_sagemaker.types.hyper_parameter_training_job_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_training_job_summary._deserialize_aws_json_1_1(
                 data["BestTrainingJob"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.hyper_parameter_training_job_summary
 
         out["overall_best_training_job"] = (
-            capo_sagemaker.types.hyper_parameter_training_job_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_training_job_summary._deserialize_aws_json_1_1(
                 data["OverallBestTrainingJob"]
             )
         )
@@ -185,14 +185,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_config
 
         out["warm_start_config"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_config._deserialize_aws_json_1_1(
                 data["WarmStartConfig"]
             )
         )
     if data.get("Autotune") is not None:
         import capo_sagemaker.types.autotune
 
-        out["autotune"] = capo_sagemaker.types.autotune.deserialize_aws_json_1_1(
+        out["autotune"] = capo_sagemaker.types.autotune._deserialize_aws_json_1_1(
             data["Autotune"]
         )
     if data.get("FailureReason") is not None:
@@ -201,7 +201,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.hyper_parameter_tuning_job_completion_details
 
         out["tuning_job_completion_details"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_completion_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_completion_details._deserialize_aws_json_1_1(
                 data["TuningJobCompletionDetails"]
             )
         )
@@ -209,7 +209,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeHyperParameterTuningJobRespo
         import capo_sagemaker.types.hyper_parameter_tuning_job_consumed_resources
 
         out["consumed_resources"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_consumed_resources.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_consumed_resources._deserialize_aws_json_1_1(
                 data["ConsumedResources"]
             )
         )

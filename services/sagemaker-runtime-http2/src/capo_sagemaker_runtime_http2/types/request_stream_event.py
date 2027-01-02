@@ -21,7 +21,7 @@ _RequestStreamEvent: TypeAlias = RequestStreamEventPayloadPartMember | UnknownEv
 RequestStreamEvent: TypeAlias = AnyIterator[_RequestStreamEvent]
 
 
-def serialize_event_json(value: _RequestStreamEvent) -> bytes:
+def _serialize_event_json(value: _RequestStreamEvent) -> bytes:
     match value:
         case {"$unknown": {"name": name}}:
             raise ValueError(
@@ -30,7 +30,7 @@ def serialize_event_json(value: _RequestStreamEvent) -> bytes:
         case {"PayloadPart": payload}:
             import capo_sagemaker_runtime_http2.types.request_payload_part
 
-            return capo_sagemaker_runtime_http2.types.request_payload_part.serialize_event_json(
+            return capo_sagemaker_runtime_http2.types.request_payload_part._serialize_event_json(
                 payload
             )
         case _:

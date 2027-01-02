@@ -16,26 +16,26 @@ class PackageAssociationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageAssociationConfiguration) -> dict:
+def _serialize_json(value: PackageAssociationConfiguration) -> dict:
     out: dict = {}
     if "key_store_access_option" in value:
         import capo_opensearch.types.key_store_access_option
 
         out["KeyStoreAccessOption"] = (
-            capo_opensearch.types.key_store_access_option.serialize_json(
+            capo_opensearch.types.key_store_access_option._serialize_json(
                 value["key_store_access_option"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PackageAssociationConfiguration:
+def _deserialize_json(data: dict) -> PackageAssociationConfiguration:
     out: PackageAssociationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KeyStoreAccessOption") is not None:
         import capo_opensearch.types.key_store_access_option
 
         out["key_store_access_option"] = (
-            capo_opensearch.types.key_store_access_option.deserialize_json(
+            capo_opensearch.types.key_store_access_option._deserialize_json(
                 data["KeyStoreAccessOption"]
             )
         )

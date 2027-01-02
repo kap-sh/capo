@@ -19,13 +19,13 @@ class GetConnectPeerAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConnectPeerAssociationsResponse:
+def _deserialize_json(data: dict) -> GetConnectPeerAssociationsResponse:
     out: GetConnectPeerAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectPeerAssociations") is not None:
         import capo_networkmanager.types.connect_peer_association_list
 
         out["connect_peer_associations"] = (
-            capo_networkmanager.types.connect_peer_association_list.deserialize_json(
+            capo_networkmanager.types.connect_peer_association_list._deserialize_json(
                 data["ConnectPeerAssociations"]
             )
         )

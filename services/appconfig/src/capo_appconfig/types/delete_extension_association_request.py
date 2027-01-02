@@ -14,6 +14,6 @@ class DeleteExtensionAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteExtensionAssociationRequest) -> dict:
+def _serialize_json(value: DeleteExtensionAssociationRequest) -> dict:
     out: dict = {}
     return out

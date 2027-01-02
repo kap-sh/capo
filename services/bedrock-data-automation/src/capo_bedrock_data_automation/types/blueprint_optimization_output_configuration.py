@@ -16,23 +16,23 @@ class BlueprintOptimizationOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlueprintOptimizationOutputConfiguration) -> dict:
+def _serialize_json(value: BlueprintOptimizationOutputConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.s3_object
 
-    out["s3Object"] = capo_bedrock_data_automation.types.s3_object.serialize_json(
+    out["s3Object"] = capo_bedrock_data_automation.types.s3_object._serialize_json(
         value["s3_object"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> BlueprintOptimizationOutputConfiguration:
+def _deserialize_json(data: dict) -> BlueprintOptimizationOutputConfiguration:
     out: BlueprintOptimizationOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("s3Object") is not None:
         import capo_bedrock_data_automation.types.s3_object
 
         out["s3_object"] = (
-            capo_bedrock_data_automation.types.s3_object.deserialize_json(
+            capo_bedrock_data_automation.types.s3_object._deserialize_json(
                 data["s3Object"]
             )
         )

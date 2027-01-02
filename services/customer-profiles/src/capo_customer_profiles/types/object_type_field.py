@@ -21,7 +21,7 @@ class ObjectTypeField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectTypeField) -> dict:
+def _serialize_json(value: ObjectTypeField) -> dict:
     out: dict = {}
     if "source" in value:
         out["Source"] = value["source"]
@@ -31,14 +31,14 @@ def serialize_json(value: ObjectTypeField) -> dict:
         import capo_customer_profiles.types.field_content_type
 
         out["ContentType"] = (
-            capo_customer_profiles.types.field_content_type.serialize_json(
+            capo_customer_profiles.types.field_content_type._serialize_json(
                 value["content_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ObjectTypeField:
+def _deserialize_json(data: dict) -> ObjectTypeField:
     out: ObjectTypeField = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         out["source"] = data["Source"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ObjectTypeField:
         import capo_customer_profiles.types.field_content_type
 
         out["content_type"] = (
-            capo_customer_profiles.types.field_content_type.deserialize_json(
+            capo_customer_profiles.types.field_content_type._deserialize_json(
                 data["ContentType"]
             )
         )

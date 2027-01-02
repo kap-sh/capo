@@ -20,7 +20,7 @@ class IpRoute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpRoute) -> dict:
+def _serialize_aws_json_1_1(value: IpRoute) -> dict:
     out: dict = {}
     if "cidr_ip" in value:
         out["CidrIp"] = value["cidr_ip"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: IpRoute) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IpRoute) -> dict:
+def _serialize_cbor(value: IpRoute) -> dict:
     out: dict = {}
     if "cidr_ip" in value:
         out["CidrIp"] = value["cidr_ip"]

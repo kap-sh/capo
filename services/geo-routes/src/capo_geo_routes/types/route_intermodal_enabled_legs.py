@@ -11,5 +11,5 @@ RouteIntermodalEnabledLegs: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteIntermodalEnabledLegs) -> str:
+def _serialize_json(value: RouteIntermodalEnabledLegs) -> str:
     return value

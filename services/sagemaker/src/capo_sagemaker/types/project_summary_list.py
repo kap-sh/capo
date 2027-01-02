@@ -11,12 +11,12 @@ ProjectSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProjectSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ProjectSummaryList:
     import capo_sagemaker.types.project_summary
 
     out: ProjectSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.project_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.project_summary._deserialize_aws_json_1_1(item))
     return out

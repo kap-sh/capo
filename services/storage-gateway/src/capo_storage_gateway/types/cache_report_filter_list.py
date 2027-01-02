@@ -11,18 +11,18 @@ CacheReportFilterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CacheReportFilterList) -> list:
+def _serialize_aws_json_1_1(value: CacheReportFilterList) -> list:
     import capo_storage_gateway.types.cache_report_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_storage_gateway.types.cache_report_filter.serialize_aws_json_1_1(item)
+            capo_storage_gateway.types.cache_report_filter._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> CacheReportFilterList:
+def _deserialize_aws_json_1_1(data: list) -> CacheReportFilterList:
     import capo_storage_gateway.types.cache_report_filter
 
     out: CacheReportFilterList = []
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: list) -> CacheReportFilterList:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.cache_report_filter.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_report_filter._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -25,7 +25,7 @@ class WorkflowExecutionOpenCounts(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionOpenCounts:
+def _deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionOpenCounts:
     out: WorkflowExecutionOpenCounts = {}  # type: ignore[typeddict-item]
     if data.get("openActivityTasks") is not None:
         out["open_activity_tasks"] = data["openActivityTasks"]

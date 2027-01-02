@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.start_code_review_job_output.StartCodeReviewJobOutput:
-    out: capo_securityagent.types.start_code_review_job_output.StartCodeReviewJobOutput = capo_securityagent.types.start_code_review_job_output.deserialize_json(
+    out: capo_securityagent.types.start_code_review_job_output.StartCodeReviewJobOutput = capo_securityagent.types.start_code_review_job_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -45,7 +45,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityagent.types.start_code_review_job_output.StartCodeReviewJobOutput:
-    out: capo_securityagent.types.start_code_review_job_output.StartCodeReviewJobOutput = capo_securityagent.types.start_code_review_job_output.deserialize_json(
+    out: capo_securityagent.types.start_code_review_job_output.StartCodeReviewJobOutput = capo_securityagent.types.start_code_review_job_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -92,7 +92,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_securityagent.types.start_code_review_job_input.serialize_json(input_),
+        capo_securityagent.types.start_code_review_job_input._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

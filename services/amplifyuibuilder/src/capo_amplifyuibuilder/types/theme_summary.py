@@ -21,7 +21,7 @@ class ThemeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThemeSummary:
+def _deserialize_json(data: dict) -> ThemeSummary:
     out: ThemeSummary = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]

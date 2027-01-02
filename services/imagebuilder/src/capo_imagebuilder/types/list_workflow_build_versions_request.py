@@ -24,7 +24,7 @@ class ListWorkflowBuildVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkflowBuildVersionsRequest) -> dict:
+def _serialize_json(value: ListWorkflowBuildVersionsRequest) -> dict:
     out: dict = {}
     if "workflow_version_arn" in value:
         out["workflowVersionArn"] = value["workflow_version_arn"]

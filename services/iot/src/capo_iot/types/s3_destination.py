@@ -17,7 +17,7 @@ class S3Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Destination) -> dict:
+def _serialize_json(value: S3Destination) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["bucket"] = value["bucket"]
@@ -26,7 +26,7 @@ def serialize_json(value: S3Destination) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3Destination:
+def _deserialize_json(data: dict) -> S3Destination:
     out: S3Destination = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]

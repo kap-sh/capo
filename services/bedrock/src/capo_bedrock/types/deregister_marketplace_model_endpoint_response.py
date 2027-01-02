@@ -8,6 +8,6 @@ class DeregisterMarketplaceModelEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeregisterMarketplaceModelEndpointResponse:
+def _deserialize_json(data: dict) -> DeregisterMarketplaceModelEndpointResponse:
     out: DeregisterMarketplaceModelEndpointResponse = {}  # type: ignore[typeddict-item]
     return out

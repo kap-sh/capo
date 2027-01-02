@@ -27,7 +27,7 @@ class IpSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IpSet:
+def _deserialize_aws_json_1_1(data: dict) -> IpSet:
     out: IpSet = {}  # type: ignore[typeddict-item]
     if data.get("IpFamily") is not None:
         out["ip_family"] = data["IpFamily"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> IpSet:
         import capo_global_accelerator.types.ip_addresses
 
         out["ip_addresses"] = (
-            capo_global_accelerator.types.ip_addresses.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.ip_addresses._deserialize_aws_json_1_1(
                 data["IpAddresses"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> IpSet:
         import capo_global_accelerator.types.ip_address_family
 
         out["ip_address_family"] = (
-            capo_global_accelerator.types.ip_address_family.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.ip_address_family._deserialize_aws_json_1_1(
                 data["IpAddressFamily"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> IpSet:
         import capo_global_accelerator.types.ip_address_details
 
         out["ip_address_details"] = (
-            capo_global_accelerator.types.ip_address_details.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.ip_address_details._deserialize_aws_json_1_1(
                 data["IpAddressDetails"]
             )
         )

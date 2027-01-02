@@ -30,6 +30,6 @@ class ListSuppressedDestinationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSuppressedDestinationsRequest) -> dict:
+def _serialize_json(value: ListSuppressedDestinationsRequest) -> dict:
     out: dict = {}
     return out

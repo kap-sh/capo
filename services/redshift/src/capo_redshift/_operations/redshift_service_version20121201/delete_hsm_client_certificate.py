@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "HsmClientCertificateNotFoundFault":
-            raise capo_redshift.errors.hsm_client_certificate_not_found_fault.HsmClientCertificateNotFoundFault.from_query(
+            raise capo_redshift.errors.hsm_client_certificate_not_found_fault.HsmClientCertificateNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidHsmClientCertificateStateFault":
-            raise capo_redshift.errors.invalid_hsm_client_certificate_state_fault.InvalidHsmClientCertificateStateFault.from_query(
+            raise capo_redshift.errors.invalid_hsm_client_certificate_state_fault.InvalidHsmClientCertificateStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteHsmClientCertificate"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.delete_hsm_client_certificate_message.serialize_query(
+    capo_redshift.types.delete_hsm_client_certificate_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

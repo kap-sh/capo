@@ -14,6 +14,6 @@ class GetAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountRequest) -> dict:
+def _serialize_json(value: GetAccountRequest) -> dict:
     out: dict = {}
     return out

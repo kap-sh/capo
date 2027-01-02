@@ -40,7 +40,7 @@ class ModifyIpamRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyIpamRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -53,13 +53,13 @@ def serialize_ec2_query(
     if "add_operating_regions" in value:
         import capo_ec2.types.add_ipam_operating_region_set
 
-        capo_ec2.types.add_ipam_operating_region_set.serialize_ec2_query(
+        capo_ec2.types.add_ipam_operating_region_set._serialize_ec2_query(
             value["add_operating_regions"], pairs, f"{key_prefix}AddOperatingRegion"
         )
     if "remove_operating_regions" in value:
         import capo_ec2.types.remove_ipam_operating_region_set
 
-        capo_ec2.types.remove_ipam_operating_region_set.serialize_ec2_query(
+        capo_ec2.types.remove_ipam_operating_region_set._serialize_ec2_query(
             value["remove_operating_regions"],
             pairs,
             f"{key_prefix}RemoveOperatingRegion",
@@ -67,7 +67,7 @@ def serialize_ec2_query(
     if "tier" in value:
         import capo_ec2.types.ipam_tier
 
-        capo_ec2.types.ipam_tier.serialize_ec2_query(
+        capo_ec2.types.ipam_tier._serialize_ec2_query(
             value["tier"], pairs, f"{key_prefix}Tier"
         )
     if "enable_private_gua" in value:
@@ -80,6 +80,6 @@ def serialize_ec2_query(
     if "metered_account" in value:
         import capo_ec2.types.ipam_metered_account
 
-        capo_ec2.types.ipam_metered_account.serialize_ec2_query(
+        capo_ec2.types.ipam_metered_account._serialize_ec2_query(
             value["metered_account"], pairs, f"{key_prefix}MeteredAccount"
         )

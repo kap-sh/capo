@@ -25,7 +25,7 @@ class ListDataIngestionJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDataIngestionJobsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListDataIngestionJobsRequest) -> dict:
     out: dict = {}
     if "dataset_name" in value:
         out["DatasetName"] = value["dataset_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: ListDataIngestionJobsRequest) -> dict:
         import capo_lookoutequipment.types.ingestion_job_status
 
         out["Status"] = (
-            capo_lookoutequipment.types.ingestion_job_status.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.ingestion_job_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )

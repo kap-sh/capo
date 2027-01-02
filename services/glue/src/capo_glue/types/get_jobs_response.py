@@ -17,21 +17,21 @@ class GetJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetJobsResponse:
     out: GetJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Jobs") is not None:
         import capo_glue.types.job_list
 
-        out["jobs"] = capo_glue.types.job_list.deserialize_aws_json_1_1(data["Jobs"])
+        out["jobs"] = capo_glue.types.job_list._deserialize_aws_json_1_1(data["Jobs"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out
 
 
-def redact_sensitive(value: GetJobsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetJobsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "jobs" in value:
         import capo_glue.types.job_list
 
-        out["jobs"] = capo_glue.types.job_list.redact_sensitive(value["jobs"])
+        out["jobs"] = capo_glue.types.job_list._redact_sensitive(value["jobs"])
     return out

@@ -27,7 +27,7 @@ class CampaignAssetLayoutOption(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CampaignAssetLayoutOption:
+def _deserialize_cbor(data: dict) -> CampaignAssetLayoutOption:
     out: CampaignAssetLayoutOption = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -39,7 +39,7 @@ def deserialize_cbor(data: dict) -> CampaignAssetLayoutOption:
         import capo_partnercentral_marketing.types.template_field_id_list
 
         out["field_ids"] = (
-            capo_partnercentral_marketing.types.template_field_id_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.template_field_id_list._deserialize_cbor(
                 data["FieldIds"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> CampaignAssetLayoutOption:
         import capo_partnercentral_marketing.types.layout_preview_list
 
         out["layout_previews"] = (
-            capo_partnercentral_marketing.types.layout_preview_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.layout_preview_list._deserialize_cbor(
                 data["LayoutPreviews"]
             )
         )

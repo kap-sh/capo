@@ -16,12 +16,12 @@ class Image(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Image) -> dict:
+def _serialize_json(value: Image) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
     if "file" in value:
         import capo_iotsitewise.types.image_file
 
-        out["file"] = capo_iotsitewise.types.image_file.serialize_json(value["file"])
+        out["file"] = capo_iotsitewise.types.image_file._serialize_json(value["file"])
     return out

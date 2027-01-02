@@ -16,7 +16,7 @@ class SpotFleetMonitoring(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: SpotFleetMonitoring, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -24,7 +24,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
 
 
-def deserialize_ec2_query(el: Element) -> SpotFleetMonitoring:
+def _deserialize_ec2_query(el: Element) -> SpotFleetMonitoring:
     out: SpotFleetMonitoring = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("enabled")
     if child_enabled is not None:

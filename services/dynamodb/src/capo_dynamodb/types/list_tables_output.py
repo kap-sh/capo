@@ -17,13 +17,13 @@ class ListTablesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTablesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListTablesOutput:
     out: ListTablesOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableNames") is not None:
         import capo_dynamodb.types.table_name_list
 
         out["table_names"] = (
-            capo_dynamodb.types.table_name_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.table_name_list._deserialize_aws_json_1_0(
                 data["TableNames"]
             )
         )

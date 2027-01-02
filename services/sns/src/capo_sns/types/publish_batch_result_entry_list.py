@@ -13,19 +13,19 @@ PublishBatchResultEntryList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PublishBatchResultEntryList:
+def _deserialize_query(el: Element) -> PublishBatchResultEntryList:
     import capo_sns.types.publish_batch_result_entry
 
     out: PublishBatchResultEntryList = []
     for child in el.findall("member"):
-        out.append(capo_sns.types.publish_batch_result_entry.deserialize_query(child))
+        out.append(capo_sns.types.publish_batch_result_entry._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> PublishBatchResultEntryList:
+def _deserialize_query_flat(parent: Element, tag: str) -> PublishBatchResultEntryList:
     import capo_sns.types.publish_batch_result_entry
 
     out: PublishBatchResultEntryList = []
     for child in parent.findall(tag):
-        out.append(capo_sns.types.publish_batch_result_entry.deserialize_query(child))
+        out.append(capo_sns.types.publish_batch_result_entry._deserialize_query(child))
     return out

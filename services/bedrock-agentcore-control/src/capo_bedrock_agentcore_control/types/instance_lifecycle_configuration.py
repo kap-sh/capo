@@ -11,7 +11,7 @@ class InstanceLifecycleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceLifecycleConfiguration) -> dict:
+def _serialize_json(value: InstanceLifecycleConfiguration) -> dict:
     out: dict = {}
     if "idle_instance_timeout" in value:
         out["idleInstanceTimeout"] = value["idle_instance_timeout"]
@@ -20,7 +20,7 @@ def serialize_json(value: InstanceLifecycleConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InstanceLifecycleConfiguration:
+def _deserialize_json(data: dict) -> InstanceLifecycleConfiguration:
     out: InstanceLifecycleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("idleInstanceTimeout") is not None:
         out["idle_instance_timeout"] = data["idleInstanceTimeout"]

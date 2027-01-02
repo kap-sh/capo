@@ -16,7 +16,7 @@ class ExecuteFastResetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecuteFastResetOutput:
+def _deserialize_json(data: dict) -> ExecuteFastResetOutput:
     out: ExecuteFastResetOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ExecuteFastResetOutput:
     if data.get("payload") is not None:
         import capo_neptunedata.types.fast_reset_token
 
-        out["payload"] = capo_neptunedata.types.fast_reset_token.deserialize_json(
+        out["payload"] = capo_neptunedata.types.fast_reset_token._deserialize_json(
             data["payload"]
         )
     return out

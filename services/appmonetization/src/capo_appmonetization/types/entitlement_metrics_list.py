@@ -11,7 +11,7 @@ EntitlementMetricsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EntitlementMetricsList:
+def _deserialize_json(data: list) -> EntitlementMetricsList:
     import capo_appmonetization.types.entitlement_metric_status
 
     out: EntitlementMetricsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EntitlementMetricsList:
         if item is None:
             continue
         out.append(
-            capo_appmonetization.types.entitlement_metric_status.deserialize_json(item)
+            capo_appmonetization.types.entitlement_metric_status._deserialize_json(item)
         )
     return out

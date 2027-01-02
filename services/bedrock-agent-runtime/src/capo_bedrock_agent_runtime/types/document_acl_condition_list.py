@@ -11,7 +11,7 @@ DocumentAclConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DocumentAclConditionList:
+def _deserialize_json(data: list) -> DocumentAclConditionList:
     import capo_bedrock_agent_runtime.types.document_acl_condition
 
     out: DocumentAclConditionList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DocumentAclConditionList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.document_acl_condition.deserialize_json(
+            capo_bedrock_agent_runtime.types.document_acl_condition._deserialize_json(
                 item
             )
         )

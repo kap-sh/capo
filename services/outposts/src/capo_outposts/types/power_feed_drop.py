@@ -9,9 +9,9 @@ PowerFeedDrop: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PowerFeedDrop) -> str:
+def _serialize_json(value: PowerFeedDrop) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PowerFeedDrop:
+def _deserialize_json(data: str) -> PowerFeedDrop:
     return cast(PowerFeedDrop, data)

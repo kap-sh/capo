@@ -9,12 +9,12 @@ Replicas: TypeAlias = list["capo_synthetics.types.replica.Replica"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Replicas:
+def _deserialize_json(data: list) -> Replicas:
     import capo_synthetics.types.replica
 
     out: Replicas = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_synthetics.types.replica.deserialize_json(item))
+        out.append(capo_synthetics.types.replica._deserialize_json(item))
     return out

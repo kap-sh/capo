@@ -24,7 +24,7 @@ class Node(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Node:
+def _deserialize_aws_json_1_1(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -35,20 +35,20 @@ def deserialize_aws_json_1_1(data: dict) -> Node:
     if data.get("CreateTime") is not None:
         import capo_memorydb.types.t_stamp
 
-        out["create_time"] = capo_memorydb.types.t_stamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_memorydb.types.t_stamp._deserialize_aws_json_1_1(
             data["CreateTime"]
         )
     if data.get("Endpoint") is not None:
         import capo_memorydb.types.endpoint
 
-        out["endpoint"] = capo_memorydb.types.endpoint.deserialize_aws_json_1_1(
+        out["endpoint"] = capo_memorydb.types.endpoint._deserialize_aws_json_1_1(
             data["Endpoint"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Node:
+def _deserialize_cbor(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -59,13 +59,13 @@ def deserialize_cbor(data: dict) -> Node:
     if data.get("CreateTime") is not None:
         import capo_memorydb.types.t_stamp
 
-        out["create_time"] = capo_memorydb.types.t_stamp.deserialize_cbor(
+        out["create_time"] = capo_memorydb.types.t_stamp._deserialize_cbor(
             data["CreateTime"]
         )
     if data.get("Endpoint") is not None:
         import capo_memorydb.types.endpoint
 
-        out["endpoint"] = capo_memorydb.types.endpoint.deserialize_cbor(
+        out["endpoint"] = capo_memorydb.types.endpoint._deserialize_cbor(
             data["Endpoint"]
         )
     return out

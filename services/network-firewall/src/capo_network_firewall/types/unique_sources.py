@@ -14,7 +14,7 @@ class UniqueSources(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UniqueSources:
+def _deserialize_aws_json_1_0(data: dict) -> UniqueSources:
     out: UniqueSources = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:
         out["count"] = data["Count"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> UniqueSources:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UniqueSources:
+def _deserialize_cbor(data: dict) -> UniqueSources:
     out: UniqueSources = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:
         out["count"] = data["Count"]

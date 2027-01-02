@@ -14,7 +14,7 @@ class PutAccountDedicatedIpWarmupAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAccountDedicatedIpWarmupAttributesRequest) -> dict:
+def _serialize_json(value: PutAccountDedicatedIpWarmupAttributesRequest) -> dict:
     out: dict = {}
     if "auto_warmup_enabled" in value:
         out["AutoWarmupEnabled"] = value["auto_warmup_enabled"]

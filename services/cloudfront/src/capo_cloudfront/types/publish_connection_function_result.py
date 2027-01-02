@@ -18,14 +18,14 @@ class PublishConnectionFunctionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PublishConnectionFunctionResult:
+def _deserialize_xml(el: Element) -> PublishConnectionFunctionResult:
     out: PublishConnectionFunctionResult = {}  # type: ignore[typeddict-item]
     child_connection_function_summary = el.find("ConnectionFunctionSummary")
     if child_connection_function_summary is not None:
         import capo_cloudfront.types.connection_function_summary
 
         out["connection_function_summary"] = (
-            capo_cloudfront.types.connection_function_summary.deserialize_xml(
+            capo_cloudfront.types.connection_function_summary._deserialize_xml(
                 child_connection_function_summary
             )
         )

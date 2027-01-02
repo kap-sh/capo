@@ -34,7 +34,7 @@ class CopyJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CopyJobSummary:
+def _deserialize_json(data: dict) -> CopyJobSummary:
     out: CopyJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
@@ -43,7 +43,9 @@ def deserialize_json(data: dict) -> CopyJobSummary:
     if data.get("State") is not None:
         import capo_backup.types.copy_job_status
 
-        out["state"] = capo_backup.types.copy_job_status.deserialize_json(data["State"])
+        out["state"] = capo_backup.types.copy_job_status._deserialize_json(
+            data["State"]
+        )
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
     if data.get("MessageCategory") is not None:
@@ -55,11 +57,11 @@ def deserialize_json(data: dict) -> CopyJobSummary:
     if data.get("StartTime") is not None:
         import capo_backup.types.timestamp
 
-        out["start_time"] = capo_backup.types.timestamp.deserialize_json(
+        out["start_time"] = capo_backup.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_backup.types.timestamp
 
-        out["end_time"] = capo_backup.types.timestamp.deserialize_json(data["EndTime"])
+        out["end_time"] = capo_backup.types.timestamp._deserialize_json(data["EndTime"])
     return out

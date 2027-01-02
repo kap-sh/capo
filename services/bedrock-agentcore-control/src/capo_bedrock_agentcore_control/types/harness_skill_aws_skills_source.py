@@ -16,26 +16,26 @@ class HarnessSkillAwsSkillsSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessSkillAwsSkillsSource) -> dict:
+def _serialize_json(value: HarnessSkillAwsSkillsSource) -> dict:
     out: dict = {}
     if "paths" in value:
         import capo_bedrock_agentcore_control.types.harness_aws_skill_paths
 
         out["paths"] = (
-            capo_bedrock_agentcore_control.types.harness_aws_skill_paths.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_aws_skill_paths._serialize_json(
                 value["paths"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HarnessSkillAwsSkillsSource:
+def _deserialize_json(data: dict) -> HarnessSkillAwsSkillsSource:
     out: HarnessSkillAwsSkillsSource = {}  # type: ignore[typeddict-item]
     if data.get("paths") is not None:
         import capo_bedrock_agentcore_control.types.harness_aws_skill_paths
 
         out["paths"] = (
-            capo_bedrock_agentcore_control.types.harness_aws_skill_paths.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_aws_skill_paths._deserialize_json(
                 data["paths"]
             )
         )

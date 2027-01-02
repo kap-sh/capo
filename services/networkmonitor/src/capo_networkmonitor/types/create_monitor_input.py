@@ -29,14 +29,14 @@ class CreateMonitorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMonitorInput) -> dict:
+def _serialize_json(value: CreateMonitorInput) -> dict:
     out: dict = {}
     out["monitorName"] = value["monitor_name"]
     if "probes" in value:
         import capo_networkmonitor.types.create_monitor_probe_input_list
 
         out["probes"] = (
-            capo_networkmonitor.types.create_monitor_probe_input_list.serialize_json(
+            capo_networkmonitor.types.create_monitor_probe_input_list._serialize_json(
                 value["probes"]
             )
         )
@@ -47,5 +47,5 @@ def serialize_json(value: CreateMonitorInput) -> dict:
     if "tags" in value:
         import capo_networkmonitor.types.tag_map
 
-        out["tags"] = capo_networkmonitor.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_networkmonitor.types.tag_map._serialize_json(value["tags"])
     return out

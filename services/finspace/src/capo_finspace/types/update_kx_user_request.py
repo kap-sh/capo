@@ -23,7 +23,7 @@ class UpdateKxUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKxUserRequest) -> dict:
+def _serialize_json(value: UpdateKxUserRequest) -> dict:
     out: dict = {}
     out["iamRole"] = value["iam_role"]
     if "client_token" in value:

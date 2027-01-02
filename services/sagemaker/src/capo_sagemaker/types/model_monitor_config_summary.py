@@ -32,7 +32,7 @@ class ModelMonitorConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelMonitorConfigSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ModelMonitorConfigSummary:
     out: ModelMonitorConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelMonitorConfigArn") is not None:
         out["model_monitor_config_arn"] = data["ModelMonitorConfigArn"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelMonitorConfigSummary:
         import capo_sagemaker.types.model_monitor_config_status
 
         out["status"] = (
-            capo_sagemaker.types.model_monitor_config_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_config_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -50,14 +50,14 @@ def deserialize_aws_json_1_1(data: dict) -> ModelMonitorConfigSummary:
         import capo_sagemaker.types.model_monitor_target
 
         out["target"] = (
-            capo_sagemaker.types.model_monitor_target.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_target._deserialize_aws_json_1_1(
                 data["Target"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["created_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     return out

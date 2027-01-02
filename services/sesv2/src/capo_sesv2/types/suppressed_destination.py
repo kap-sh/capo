@@ -28,7 +28,7 @@ class SuppressedDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuppressedDestination:
+def _deserialize_json(data: dict) -> SuppressedDestination:
     out: SuppressedDestination = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddress") is not None:
         out["email_address"] = data["EmailAddress"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> SuppressedDestination:
     if data.get("Reason") is not None:
         import capo_sesv2.types.suppression_list_reason
 
-        out["reason"] = capo_sesv2.types.suppression_list_reason.deserialize_json(
+        out["reason"] = capo_sesv2.types.suppression_list_reason._deserialize_json(
             data["Reason"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> SuppressedDestination:
     if data.get("LastUpdateTime") is not None:
         import capo_sesv2.types.timestamp
 
-        out["last_update_time"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["last_update_time"] = capo_sesv2.types.timestamp._deserialize_json(
             data["LastUpdateTime"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> SuppressedDestination:
         import capo_sesv2.types.suppressed_destination_attributes
 
         out["attributes"] = (
-            capo_sesv2.types.suppressed_destination_attributes.deserialize_json(
+            capo_sesv2.types.suppressed_destination_attributes._deserialize_json(
                 data["Attributes"]
             )
         )

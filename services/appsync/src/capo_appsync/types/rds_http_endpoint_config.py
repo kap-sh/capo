@@ -22,7 +22,7 @@ class RdsHttpEndpointConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsHttpEndpointConfig) -> dict:
+def _serialize_json(value: RdsHttpEndpointConfig) -> dict:
     out: dict = {}
     if "aws_region" in value:
         out["awsRegion"] = value["aws_region"]
@@ -37,7 +37,7 @@ def serialize_json(value: RdsHttpEndpointConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RdsHttpEndpointConfig:
+def _deserialize_json(data: dict) -> RdsHttpEndpointConfig:
     out: RdsHttpEndpointConfig = {}  # type: ignore[typeddict-item]
     if data.get("awsRegion") is not None:
         out["aws_region"] = data["awsRegion"]

@@ -13,14 +13,14 @@ AggFunctionParamMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AggFunctionParamMap) -> dict:
+def _serialize_json(input_to_serialize: AggFunctionParamMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> AggFunctionParamMap:
+def _deserialize_json(data: dict) -> AggFunctionParamMap:
     out: AggFunctionParamMap = {}
     for key, value in data.items():
         if value is None:

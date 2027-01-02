@@ -36,7 +36,7 @@ class CreatePackageVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePackageVersionResponse:
+def _deserialize_json(data: dict) -> CreatePackageVersionResponse:
     out: CreatePackageVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageVersionArn") is not None:
         out["package_version_arn"] = data["packageVersionArn"]
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> CreatePackageVersionResponse:
     if data.get("attributes") is not None:
         import capo_iot.types.resource_attributes
 
-        out["attributes"] = capo_iot.types.resource_attributes.deserialize_json(
+        out["attributes"] = capo_iot.types.resource_attributes._deserialize_json(
             data["attributes"]
         )
     if data.get("status") is not None:
         import capo_iot.types.package_version_status
 
-        out["status"] = capo_iot.types.package_version_status.deserialize_json(
+        out["status"] = capo_iot.types.package_version_status._deserialize_json(
             data["status"]
         )
     if data.get("errorReason") is not None:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> CreatePackageVersionResponse:
     return out
 
 
-def redact_sensitive(value: CreatePackageVersionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePackageVersionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

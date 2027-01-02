@@ -29,13 +29,13 @@ class AudioPreMixerSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioPreMixerSettings) -> dict:
+def _serialize_json(value: AudioPreMixerSettings) -> dict:
     out: dict = {}
     if "audio_normalization_settings" in value:
         import capo_medialive.types.audio_normalization_settings
 
         out["audioNormalizationSettings"] = (
-            capo_medialive.types.audio_normalization_settings.serialize_json(
+            capo_medialive.types.audio_normalization_settings._serialize_json(
                 value["audio_normalization_settings"]
             )
         )
@@ -54,19 +54,19 @@ def serialize_json(value: AudioPreMixerSettings) -> dict:
     if "remix_settings" in value:
         import capo_medialive.types.remix_settings
 
-        out["remixSettings"] = capo_medialive.types.remix_settings.serialize_json(
+        out["remixSettings"] = capo_medialive.types.remix_settings._serialize_json(
             value["remix_settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioPreMixerSettings:
+def _deserialize_json(data: dict) -> AudioPreMixerSettings:
     out: AudioPreMixerSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioNormalizationSettings") is not None:
         import capo_medialive.types.audio_normalization_settings
 
         out["audio_normalization_settings"] = (
-            capo_medialive.types.audio_normalization_settings.deserialize_json(
+            capo_medialive.types.audio_normalization_settings._deserialize_json(
                 data["audioNormalizationSettings"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> AudioPreMixerSettings:
     if data.get("remixSettings") is not None:
         import capo_medialive.types.remix_settings
 
-        out["remix_settings"] = capo_medialive.types.remix_settings.deserialize_json(
+        out["remix_settings"] = capo_medialive.types.remix_settings._deserialize_json(
             data["remixSettings"]
         )
     return out

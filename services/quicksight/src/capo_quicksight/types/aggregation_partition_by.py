@@ -19,20 +19,20 @@ class AggregationPartitionBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationPartitionBy) -> dict:
+def _serialize_json(value: AggregationPartitionBy) -> dict:
     out: dict = {}
     if "field_name" in value:
         out["FieldName"] = value["field_name"]
     if "time_granularity" in value:
         import capo_quicksight.types.time_granularity
 
-        out["TimeGranularity"] = capo_quicksight.types.time_granularity.serialize_json(
+        out["TimeGranularity"] = capo_quicksight.types.time_granularity._serialize_json(
             value["time_granularity"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AggregationPartitionBy:
+def _deserialize_json(data: dict) -> AggregationPartitionBy:
     out: AggregationPartitionBy = {}  # type: ignore[typeddict-item]
     if data.get("FieldName") is not None:
         out["field_name"] = data["FieldName"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AggregationPartitionBy:
         import capo_quicksight.types.time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )

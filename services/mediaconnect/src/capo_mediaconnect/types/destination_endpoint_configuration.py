@@ -28,7 +28,7 @@ DestinationEndpointConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationEndpointConfiguration) -> dict:
+def _serialize_json(value: DestinationEndpointConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DestinationEndpointConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: DestinationEndpointConfiguration) -> dict:
         import capo_mediaconnect.types.standard_destination_endpoint_configuration
 
         return {
-            "standard": capo_mediaconnect.types.standard_destination_endpoint_configuration.serialize_json(
+            "standard": capo_mediaconnect.types.standard_destination_endpoint_configuration._serialize_json(
                 value["Standard"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: DestinationEndpointConfiguration) -> dict:
         import capo_mediaconnect.types.router_input_destination_endpoint_configuration
 
         return {
-            "routerInput": capo_mediaconnect.types.router_input_destination_endpoint_configuration.serialize_json(
+            "routerInput": capo_mediaconnect.types.router_input_destination_endpoint_configuration._serialize_json(
                 value["RouterInput"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: DestinationEndpointConfiguration) -> dict:
         raise SerializationError("DestinationEndpointConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> DestinationEndpointConfiguration:
+def _deserialize_json(data: dict) -> DestinationEndpointConfiguration:
     if data.get("standard") is not None:
         import capo_mediaconnect.types.standard_destination_endpoint_configuration
 
         return {
-            "Standard": capo_mediaconnect.types.standard_destination_endpoint_configuration.deserialize_json(
+            "Standard": capo_mediaconnect.types.standard_destination_endpoint_configuration._deserialize_json(
                 data["standard"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> DestinationEndpointConfiguration:
         import capo_mediaconnect.types.router_input_destination_endpoint_configuration
 
         return {
-            "RouterInput": capo_mediaconnect.types.router_input_destination_endpoint_configuration.deserialize_json(
+            "RouterInput": capo_mediaconnect.types.router_input_destination_endpoint_configuration._deserialize_json(
                 data["routerInput"]
             )
         }

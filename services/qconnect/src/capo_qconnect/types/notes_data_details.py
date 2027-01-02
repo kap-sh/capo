@@ -16,14 +16,14 @@ class NotesDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotesDataDetails:
+def _deserialize_json(data: dict) -> NotesDataDetails:
     out: NotesDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("completion") is not None:
         out["completion"] = data["completion"]
     return out
 
 
-def redact_sensitive(value: NotesDataDetails) -> dict[str, Any]:
+def _redact_sensitive(value: NotesDataDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "completion" in value:
         out["completion"] = "*** Sensitive Data Redacted ***"

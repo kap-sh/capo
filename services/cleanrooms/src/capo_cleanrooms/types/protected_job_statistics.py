@@ -18,7 +18,7 @@ class ProtectedJobStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedJobStatistics:
+def _deserialize_json(data: dict) -> ProtectedJobStatistics:
     out: ProtectedJobStatistics = {}  # type: ignore[typeddict-item]
     if data.get("totalDurationInMillis") is not None:
         out["total_duration_in_millis"] = data["totalDurationInMillis"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ProtectedJobStatistics:
         import capo_cleanrooms.types.billed_job_resource_utilization
 
         out["billed_resource_utilization"] = (
-            capo_cleanrooms.types.billed_job_resource_utilization.deserialize_json(
+            capo_cleanrooms.types.billed_job_resource_utilization._deserialize_json(
                 data["billedResourceUtilization"]
             )
         )

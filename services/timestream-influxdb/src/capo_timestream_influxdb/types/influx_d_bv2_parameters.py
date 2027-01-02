@@ -92,7 +92,7 @@ class InfluxDBv2Parameters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
+def _serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
     out: dict = {}
     if "flux_log_enabled" in value:
         out["fluxLogEnabled"] = value["flux_log_enabled"]
@@ -100,7 +100,7 @@ def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
         import capo_timestream_influxdb.types.log_level
 
         out["logLevel"] = (
-            capo_timestream_influxdb.types.log_level.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.log_level._serialize_aws_json_1_0(
                 value["log_level"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
         import capo_timestream_influxdb.types.tracing_type
 
         out["tracingType"] = (
-            capo_timestream_influxdb.types.tracing_type.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.tracing_type._serialize_aws_json_1_0(
                 value["tracing_type"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["httpIdleTimeout"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["http_idle_timeout"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["httpReadHeaderTimeout"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["http_read_header_timeout"]
             )
         )
@@ -140,7 +140,7 @@ def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["httpReadTimeout"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["http_read_timeout"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["httpWriteTimeout"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["http_write_timeout"]
             )
         )
@@ -180,7 +180,7 @@ def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["storageCacheSnapshotWriteColdDuration"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["storage_cache_snapshot_write_cold_duration"]
             )
         )
@@ -188,7 +188,7 @@ def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["storageCompactFullWriteColdDuration"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["storage_compact_full_write_cold_duration"]
             )
         )
@@ -206,7 +206,7 @@ def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["storageRetentionCheckInterval"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["storage_retention_check_interval"]
             )
         )
@@ -224,7 +224,7 @@ def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["storageWalMaxWriteDelay"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["storage_wal_max_write_delay"]
             )
         )
@@ -233,7 +233,7 @@ def serialize_aws_json_1_0(value: InfluxDBv2Parameters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
+def _deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
     out: InfluxDBv2Parameters = {}  # type: ignore[typeddict-item]
     if data.get("fluxLogEnabled") is not None:
         out["flux_log_enabled"] = data["fluxLogEnabled"]
@@ -241,7 +241,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
         import capo_timestream_influxdb.types.log_level
 
         out["log_level"] = (
-            capo_timestream_influxdb.types.log_level.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.log_level._deserialize_aws_json_1_0(
                 data["logLevel"]
             )
         )
@@ -255,7 +255,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
         import capo_timestream_influxdb.types.tracing_type
 
         out["tracing_type"] = (
-            capo_timestream_influxdb.types.tracing_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.tracing_type._deserialize_aws_json_1_0(
                 data["tracingType"]
             )
         )
@@ -265,7 +265,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
         import capo_timestream_influxdb.types.duration
 
         out["http_idle_timeout"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["httpIdleTimeout"]
             )
         )
@@ -273,7 +273,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
         import capo_timestream_influxdb.types.duration
 
         out["http_read_header_timeout"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["httpReadHeaderTimeout"]
             )
         )
@@ -281,7 +281,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
         import capo_timestream_influxdb.types.duration
 
         out["http_read_timeout"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["httpReadTimeout"]
             )
         )
@@ -289,7 +289,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
         import capo_timestream_influxdb.types.duration
 
         out["http_write_timeout"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["httpWriteTimeout"]
             )
         )
@@ -321,7 +321,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
         import capo_timestream_influxdb.types.duration
 
         out["storage_cache_snapshot_write_cold_duration"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["storageCacheSnapshotWriteColdDuration"]
             )
         )
@@ -329,7 +329,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
         import capo_timestream_influxdb.types.duration
 
         out["storage_compact_full_write_cold_duration"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["storageCompactFullWriteColdDuration"]
             )
         )
@@ -347,7 +347,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
         import capo_timestream_influxdb.types.duration
 
         out["storage_retention_check_interval"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["storageRetentionCheckInterval"]
             )
         )
@@ -363,7 +363,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv2Parameters:
         import capo_timestream_influxdb.types.duration
 
         out["storage_wal_max_write_delay"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["storageWalMaxWriteDelay"]
             )
         )

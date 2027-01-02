@@ -16,7 +16,7 @@ class Phase1EncryptionAlgorithmsListValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Phase1EncryptionAlgorithmsListValue:
+def _deserialize_ec2_query(el: Element) -> Phase1EncryptionAlgorithmsListValue:
     out: Phase1EncryptionAlgorithmsListValue = {}  # type: ignore[typeddict-item]
     child_value = el.find("value")
     if child_value is not None:

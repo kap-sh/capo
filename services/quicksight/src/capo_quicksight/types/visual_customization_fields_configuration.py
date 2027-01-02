@@ -21,13 +21,13 @@ class VisualCustomizationFieldsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualCustomizationFieldsConfiguration) -> dict:
+def _serialize_json(value: VisualCustomizationFieldsConfiguration) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_quicksight.types.dashboard_customization_status
 
         out["Status"] = (
-            capo_quicksight.types.dashboard_customization_status.serialize_json(
+            capo_quicksight.types.dashboard_customization_status._serialize_json(
                 value["status"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: VisualCustomizationFieldsConfiguration) -> dict:
         import capo_quicksight.types.visual_customization_additional_fields_list
 
         out["AdditionalFields"] = (
-            capo_quicksight.types.visual_customization_additional_fields_list.serialize_json(
+            capo_quicksight.types.visual_customization_additional_fields_list._serialize_json(
                 value["additional_fields"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VisualCustomizationFieldsConfiguration:
+def _deserialize_json(data: dict) -> VisualCustomizationFieldsConfiguration:
     out: VisualCustomizationFieldsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_quicksight.types.dashboard_customization_status
 
         out["status"] = (
-            capo_quicksight.types.dashboard_customization_status.deserialize_json(
+            capo_quicksight.types.dashboard_customization_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> VisualCustomizationFieldsConfiguration:
         import capo_quicksight.types.visual_customization_additional_fields_list
 
         out["additional_fields"] = (
-            capo_quicksight.types.visual_customization_additional_fields_list.deserialize_json(
+            capo_quicksight.types.visual_customization_additional_fields_list._deserialize_json(
                 data["AdditionalFields"]
             )
         )

@@ -46,51 +46,51 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_glue.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_glue.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_glue.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_glue.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityNotFoundException":
-            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException.from_aws_json_1_1(
+            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IntegrationConflictOperationFault":
-            raise capo_glue.errors.integration_conflict_operation_fault.IntegrationConflictOperationFault.from_aws_json_1_1(
+            raise capo_glue.errors.integration_conflict_operation_fault.IntegrationConflictOperationFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IntegrationQuotaExceededFault":
-            raise capo_glue.errors.integration_quota_exceeded_fault.IntegrationQuotaExceededFault.from_aws_json_1_1(
+            raise capo_glue.errors.integration_quota_exceeded_fault.IntegrationQuotaExceededFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_glue.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_glue.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_glue.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_glue.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_glue.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_glue.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSKeyNotAccessibleFault":
-            raise capo_glue.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault.from_aws_json_1_1(
+            raise capo_glue.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_glue.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_glue.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNumberLimitExceededException":
-            raise capo_glue.errors.resource_number_limit_exceeded_exception.ResourceNumberLimitExceededException.from_aws_json_1_1(
+            raise capo_glue.errors.resource_number_limit_exceeded_exception.ResourceNumberLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_glue.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_glue.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -101,7 +101,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.create_integration_response.CreateIntegrationResponse:
     out: capo_glue.types.create_integration_response.CreateIntegrationResponse = (
-        capo_glue.types.create_integration_response.deserialize_aws_json_1_1(
+        capo_glue.types.create_integration_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -112,7 +112,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_glue.types.create_integration_response.CreateIntegrationResponse:
     out: capo_glue.types.create_integration_response.CreateIntegrationResponse = (
-        capo_glue.types.create_integration_response.deserialize_aws_json_1_1(
+        capo_glue.types.create_integration_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -164,7 +164,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSGlue.CreateIntegration"
     body: bytes | None = json.dumps(
-        capo_glue.types.create_integration_request.serialize_aws_json_1_1(input_),
+        capo_glue.types.create_integration_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

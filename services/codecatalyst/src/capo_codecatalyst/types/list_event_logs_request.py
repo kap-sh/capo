@@ -25,7 +25,7 @@ class ListEventLogsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEventLogsRequest) -> dict:
+def _serialize_json(value: ListEventLogsRequest) -> dict:
     out: dict = {}
     import capo_codecatalyst._protocol.serialize
 

@@ -32,13 +32,13 @@ class LoggingConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingConfigurationInput) -> dict:
+def _serialize_json(value: LoggingConfigurationInput) -> dict:
     out: dict = {}
     if "dag_processing_logs" in value:
         import capo_mwaa.types.module_logging_configuration_input
 
         out["DagProcessingLogs"] = (
-            capo_mwaa.types.module_logging_configuration_input.serialize_json(
+            capo_mwaa.types.module_logging_configuration_input._serialize_json(
                 value["dag_processing_logs"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: LoggingConfigurationInput) -> dict:
         import capo_mwaa.types.module_logging_configuration_input
 
         out["SchedulerLogs"] = (
-            capo_mwaa.types.module_logging_configuration_input.serialize_json(
+            capo_mwaa.types.module_logging_configuration_input._serialize_json(
                 value["scheduler_logs"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: LoggingConfigurationInput) -> dict:
         import capo_mwaa.types.module_logging_configuration_input
 
         out["WebserverLogs"] = (
-            capo_mwaa.types.module_logging_configuration_input.serialize_json(
+            capo_mwaa.types.module_logging_configuration_input._serialize_json(
                 value["webserver_logs"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: LoggingConfigurationInput) -> dict:
         import capo_mwaa.types.module_logging_configuration_input
 
         out["WorkerLogs"] = (
-            capo_mwaa.types.module_logging_configuration_input.serialize_json(
+            capo_mwaa.types.module_logging_configuration_input._serialize_json(
                 value["worker_logs"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: LoggingConfigurationInput) -> dict:
         import capo_mwaa.types.module_logging_configuration_input
 
         out["TaskLogs"] = (
-            capo_mwaa.types.module_logging_configuration_input.serialize_json(
+            capo_mwaa.types.module_logging_configuration_input._serialize_json(
                 value["task_logs"]
             )
         )

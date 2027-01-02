@@ -21,7 +21,7 @@ class DetachTrafficSourcesType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DetachTrafficSourcesType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,6 +32,6 @@ def serialize_query(
     if "traffic_sources" in value:
         import capo_auto_scaling.types.traffic_sources
 
-        capo_auto_scaling.types.traffic_sources.serialize_query(
+        capo_auto_scaling.types.traffic_sources._serialize_query(
             value["traffic_sources"], pairs, f"{key_prefix}TrafficSources"
         )

@@ -11,13 +11,13 @@ ExportableAutoScalingGroupFields: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportableAutoScalingGroupFields) -> list:
+def _serialize_aws_json_1_0(value: ExportableAutoScalingGroupFields) -> list:
     import capo_compute_optimizer.types.exportable_auto_scaling_group_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_compute_optimizer.types.exportable_auto_scaling_group_field.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.exportable_auto_scaling_group_field._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_0(value: ExportableAutoScalingGroupFields) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportableAutoScalingGroupFields) -> list:
+def _serialize_cbor(value: ExportableAutoScalingGroupFields) -> list:
     import capo_compute_optimizer.types.exportable_auto_scaling_group_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_compute_optimizer.types.exportable_auto_scaling_group_field.serialize_cbor(
+            capo_compute_optimizer.types.exportable_auto_scaling_group_field._serialize_cbor(
                 item
             )
         )

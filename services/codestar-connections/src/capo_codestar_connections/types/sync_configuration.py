@@ -54,7 +54,7 @@ class SyncConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
     out: SyncConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Branch") is not None:
         out["branch"] = data["Branch"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
         import capo_codestar_connections.types.provider_type
 
         out["provider_type"] = (
-            capo_codestar_connections.types.provider_type.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.provider_type._deserialize_aws_json_1_0(
                 data["ProviderType"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
         import capo_codestar_connections.types.sync_configuration_type
 
         out["sync_type"] = (
-            capo_codestar_connections.types.sync_configuration_type.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.sync_configuration_type._deserialize_aws_json_1_0(
                 data["SyncType"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
         import capo_codestar_connections.types.publish_deployment_status
 
         out["publish_deployment_status"] = (
-            capo_codestar_connections.types.publish_deployment_status.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.publish_deployment_status._deserialize_aws_json_1_0(
                 data["PublishDeploymentStatus"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
         import capo_codestar_connections.types.trigger_resource_update_on
 
         out["trigger_resource_update_on"] = (
-            capo_codestar_connections.types.trigger_resource_update_on.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.trigger_resource_update_on._deserialize_aws_json_1_0(
                 data["TriggerResourceUpdateOn"]
             )
         )

@@ -28,7 +28,7 @@ class ConfiguredModelAlgorithmSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfiguredModelAlgorithmSummary:
+def _deserialize_json(data: dict) -> ConfiguredModelAlgorithmSummary:
     out: ConfiguredModelAlgorithmSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime

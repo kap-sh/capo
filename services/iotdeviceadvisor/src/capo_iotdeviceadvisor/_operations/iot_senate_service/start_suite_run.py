@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_iotdeviceadvisor.errors.conflict_exception.ConflictException.from_json(
+            raise capo_iotdeviceadvisor.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_iotdeviceadvisor.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_iotdeviceadvisor.errors.validation_exception.ValidationException.from_json(
+            raise capo_iotdeviceadvisor.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iotdeviceadvisor.types.start_suite_run_response.StartSuiteRunResponse:
     out: capo_iotdeviceadvisor.types.start_suite_run_response.StartSuiteRunResponse = (
-        capo_iotdeviceadvisor.types.start_suite_run_response.deserialize_json(
+        capo_iotdeviceadvisor.types.start_suite_run_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iotdeviceadvisor.types.start_suite_run_response.StartSuiteRunResponse:
     out: capo_iotdeviceadvisor.types.start_suite_run_response.StartSuiteRunResponse = (
-        capo_iotdeviceadvisor.types.start_suite_run_response.deserialize_json(
+        capo_iotdeviceadvisor.types.start_suite_run_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -122,7 +122,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_iotdeviceadvisor.types.start_suite_run_request.serialize_json(input_),
+        capo_iotdeviceadvisor.types.start_suite_run_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

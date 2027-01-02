@@ -9,13 +9,13 @@ AwsS3BucketNotificationConfigurationS3KeyFilterRuleName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsS3BucketNotificationConfigurationS3KeyFilterRuleName,
 ) -> str:
     return value
 
 
-def deserialize_json(
+def _deserialize_json(
     data: str,
 ) -> AwsS3BucketNotificationConfigurationS3KeyFilterRuleName:
     return cast(AwsS3BucketNotificationConfigurationS3KeyFilterRuleName, data)

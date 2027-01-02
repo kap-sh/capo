@@ -93,7 +93,7 @@ class TemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTemplate")
         )
         input_: capo_pca_connector_ad.types.create_template_request.CreateTemplateRequest = {
@@ -149,7 +149,7 @@ class TemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_pca_connector_ad.types.get_template_request.GetTemplateRequest = {
@@ -203,7 +203,7 @@ class TemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTemplate")
         )
         input_: capo_pca_connector_ad.types.update_template_request.UpdateTemplateRequest = {
@@ -257,7 +257,7 @@ class TemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_pca_connector_ad.types.delete_template_request.DeleteTemplateRequest = {
@@ -312,7 +312,7 @@ class TemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_pca_connector_ad.types.list_templates_request.ListTemplatesRequest = {
@@ -383,7 +383,7 @@ class AsyncTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTemplate")
         )
         input_: capo_pca_connector_ad.types.create_template_request.CreateTemplateRequest = {
@@ -440,7 +440,7 @@ class AsyncTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_pca_connector_ad.types.get_template_request.GetTemplateRequest = {
@@ -495,7 +495,7 @@ class AsyncTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTemplate")
         )
         input_: capo_pca_connector_ad.types.update_template_request.UpdateTemplateRequest = {
@@ -550,7 +550,7 @@ class AsyncTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_pca_connector_ad.types.delete_template_request.DeleteTemplateRequest = {
@@ -606,7 +606,7 @@ class AsyncTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_pca_connector_ad.types.list_templates_request.ListTemplatesRequest = {

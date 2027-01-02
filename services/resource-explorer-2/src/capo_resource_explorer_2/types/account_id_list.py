@@ -9,5 +9,5 @@ AccountIdList: TypeAlias = list["capo_resource_explorer_2.types.account_id.Accou
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountIdList) -> list:
+def _serialize_json(value: AccountIdList) -> list:
     return list(value)

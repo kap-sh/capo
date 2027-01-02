@@ -21,13 +21,13 @@ class VectorIngestionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorIngestionConfiguration) -> dict:
+def _serialize_json(value: VectorIngestionConfiguration) -> dict:
     out: dict = {}
     if "chunking_configuration" in value:
         import capo_qconnect.types.chunking_configuration
 
         out["chunkingConfiguration"] = (
-            capo_qconnect.types.chunking_configuration.serialize_json(
+            capo_qconnect.types.chunking_configuration._serialize_json(
                 value["chunking_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: VectorIngestionConfiguration) -> dict:
         import capo_qconnect.types.parsing_configuration
 
         out["parsingConfiguration"] = (
-            capo_qconnect.types.parsing_configuration.serialize_json(
+            capo_qconnect.types.parsing_configuration._serialize_json(
                 value["parsing_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VectorIngestionConfiguration:
+def _deserialize_json(data: dict) -> VectorIngestionConfiguration:
     out: VectorIngestionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("chunkingConfiguration") is not None:
         import capo_qconnect.types.chunking_configuration
 
         out["chunking_configuration"] = (
-            capo_qconnect.types.chunking_configuration.deserialize_json(
+            capo_qconnect.types.chunking_configuration._deserialize_json(
                 data["chunkingConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> VectorIngestionConfiguration:
         import capo_qconnect.types.parsing_configuration
 
         out["parsing_configuration"] = (
-            capo_qconnect.types.parsing_configuration.deserialize_json(
+            capo_qconnect.types.parsing_configuration._deserialize_json(
                 data["parsingConfiguration"]
             )
         )

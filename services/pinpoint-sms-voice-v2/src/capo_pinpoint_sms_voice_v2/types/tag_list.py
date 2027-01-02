@@ -9,21 +9,21 @@ TagList: TypeAlias = list["capo_pinpoint_sms_voice_v2.types.tag.Tag"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagList) -> list:
+def _serialize_aws_json_1_0(value: TagList) -> list:
     import capo_pinpoint_sms_voice_v2.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_pinpoint_sms_voice_v2.types.tag.serialize_aws_json_1_0(item))
+        out.append(capo_pinpoint_sms_voice_v2.types.tag._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> TagList:
+def _deserialize_aws_json_1_0(data: list) -> TagList:
     import capo_pinpoint_sms_voice_v2.types.tag
 
     out: TagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint_sms_voice_v2.types.tag.deserialize_aws_json_1_0(item))
+        out.append(capo_pinpoint_sms_voice_v2.types.tag._deserialize_aws_json_1_0(item))
     return out

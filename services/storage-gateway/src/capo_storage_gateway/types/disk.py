@@ -34,7 +34,7 @@ class Disk(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Disk:
+def _deserialize_aws_json_1_1(data: dict) -> Disk:
     out: Disk = {}  # type: ignore[typeddict-item]
     if data.get("DiskId") is not None:
         out["disk_id"] = data["DiskId"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> Disk:
         import capo_storage_gateway.types.disk_attribute_list
 
         out["disk_attribute_list"] = (
-            capo_storage_gateway.types.disk_attribute_list.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.disk_attribute_list._deserialize_aws_json_1_1(
                 data["DiskAttributeList"]
             )
         )

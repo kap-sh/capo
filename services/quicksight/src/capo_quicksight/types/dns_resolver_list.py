@@ -9,9 +9,9 @@ DnsResolverList: TypeAlias = list["capo_quicksight.types.i_pv4_address.IPv4Addre
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsResolverList) -> list:
+def _serialize_json(value: DnsResolverList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DnsResolverList:
+def _deserialize_json(data: list) -> DnsResolverList:
     return [item for item in data if item is not None]

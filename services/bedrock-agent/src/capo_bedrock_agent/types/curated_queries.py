@@ -9,21 +9,21 @@ CuratedQueries: TypeAlias = list["capo_bedrock_agent.types.curated_query.Curated
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CuratedQueries) -> list:
+def _serialize_json(value: CuratedQueries) -> list:
     import capo_bedrock_agent.types.curated_query
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.curated_query.serialize_json(item))
+        out.append(capo_bedrock_agent.types.curated_query._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CuratedQueries:
+def _deserialize_json(data: list) -> CuratedQueries:
     import capo_bedrock_agent.types.curated_query
 
     out: CuratedQueries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agent.types.curated_query.deserialize_json(item))
+        out.append(capo_bedrock_agent.types.curated_query._deserialize_json(item))
     return out

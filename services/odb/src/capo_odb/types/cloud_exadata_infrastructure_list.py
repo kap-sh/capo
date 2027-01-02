@@ -11,7 +11,7 @@ CloudExadataInfrastructureList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CloudExadataInfrastructureList:
+def _deserialize_aws_json_1_0(data: list) -> CloudExadataInfrastructureList:
     import capo_odb.types.cloud_exadata_infrastructure_summary
 
     out: CloudExadataInfrastructureList = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_0(data: list) -> CloudExadataInfrastructureList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.cloud_exadata_infrastructure_summary.deserialize_aws_json_1_0(
+            capo_odb.types.cloud_exadata_infrastructure_summary._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: CloudExadataInfrastructureList) -> list[Any]:
+def _redact_sensitive(value: CloudExadataInfrastructureList) -> list[Any]:
     import capo_odb.types.cloud_exadata_infrastructure_summary
 
     return [
-        capo_odb.types.cloud_exadata_infrastructure_summary.redact_sensitive(item)
+        capo_odb.types.cloud_exadata_infrastructure_summary._redact_sensitive(item)
         for item in value
     ]

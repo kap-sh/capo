@@ -19,13 +19,13 @@ class DescribeRemediationExecutionStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRemediationExecutionStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRemediationExecutionStatusResponse:
     out: DescribeRemediationExecutionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("RemediationExecutionStatuses") is not None:
         import capo_config_service.types.remediation_execution_statuses
 
         out["remediation_execution_statuses"] = (
-            capo_config_service.types.remediation_execution_statuses.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_execution_statuses._deserialize_aws_json_1_1(
                 data["RemediationExecutionStatuses"]
             )
         )

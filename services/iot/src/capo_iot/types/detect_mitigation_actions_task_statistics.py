@@ -18,7 +18,7 @@ class DetectMitigationActionsTaskStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectMitigationActionsTaskStatistics:
+def _deserialize_json(data: dict) -> DetectMitigationActionsTaskStatistics:
     out: DetectMitigationActionsTaskStatistics = {}  # type: ignore[typeddict-item]
     if data.get("actionsExecuted") is not None:
         out["actions_executed"] = data["actionsExecuted"]

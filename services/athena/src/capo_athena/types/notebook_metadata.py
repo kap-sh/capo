@@ -28,7 +28,7 @@ class NotebookMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotebookMetadata:
+def _deserialize_json(data: dict) -> NotebookMetadata:
     out: NotebookMetadata = {}  # type: ignore[typeddict-item]
     if data.get("NotebookId") is not None:
         out["notebook_id"] = data["NotebookId"]
@@ -39,17 +39,17 @@ def deserialize_json(data: dict) -> NotebookMetadata:
     if data.get("CreationTime") is not None:
         import capo_athena.types.date
 
-        out["creation_time"] = capo_athena.types.date.deserialize_json(
+        out["creation_time"] = capo_athena.types.date._deserialize_json(
             data["CreationTime"]
         )
     if data.get("Type") is not None:
         import capo_athena.types.notebook_type
 
-        out["type"] = capo_athena.types.notebook_type.deserialize_json(data["Type"])
+        out["type"] = capo_athena.types.notebook_type._deserialize_json(data["Type"])
     if data.get("LastModifiedTime") is not None:
         import capo_athena.types.date
 
-        out["last_modified_time"] = capo_athena.types.date.deserialize_json(
+        out["last_modified_time"] = capo_athena.types.date._deserialize_json(
             data["LastModifiedTime"]
         )
     return out

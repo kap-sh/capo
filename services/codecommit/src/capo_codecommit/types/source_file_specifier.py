@@ -17,7 +17,7 @@ class SourceFileSpecifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceFileSpecifier) -> dict:
+def _serialize_aws_json_1_1(value: SourceFileSpecifier) -> dict:
     out: dict = {}
     out["filePath"] = value["file_path"]
     out["isMove"] = value.get("is_move", False)

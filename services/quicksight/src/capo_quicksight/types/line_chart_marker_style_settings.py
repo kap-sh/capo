@@ -25,19 +25,19 @@ class LineChartMarkerStyleSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineChartMarkerStyleSettings) -> dict:
+def _serialize_json(value: LineChartMarkerStyleSettings) -> dict:
     out: dict = {}
     if "marker_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["MarkerVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["MarkerVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["marker_visibility"]
         )
     if "marker_shape" in value:
         import capo_quicksight.types.line_chart_marker_shape
 
         out["MarkerShape"] = (
-            capo_quicksight.types.line_chart_marker_shape.serialize_json(
+            capo_quicksight.types.line_chart_marker_shape._serialize_json(
                 value["marker_shape"]
             )
         )
@@ -48,19 +48,19 @@ def serialize_json(value: LineChartMarkerStyleSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LineChartMarkerStyleSettings:
+def _deserialize_json(data: dict) -> LineChartMarkerStyleSettings:
     out: LineChartMarkerStyleSettings = {}  # type: ignore[typeddict-item]
     if data.get("MarkerVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["marker_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["marker_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["MarkerVisibility"]
         )
     if data.get("MarkerShape") is not None:
         import capo_quicksight.types.line_chart_marker_shape
 
         out["marker_shape"] = (
-            capo_quicksight.types.line_chart_marker_shape.deserialize_json(
+            capo_quicksight.types.line_chart_marker_shape._deserialize_json(
                 data["MarkerShape"]
             )
         )

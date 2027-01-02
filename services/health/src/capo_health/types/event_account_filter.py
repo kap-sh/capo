@@ -17,7 +17,7 @@ class EventAccountFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventAccountFilter) -> dict:
+def _serialize_aws_json_1_1(value: EventAccountFilter) -> dict:
     out: dict = {}
     out["eventArn"] = value["event_arn"]
     if "aws_account_id" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: EventAccountFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventAccountFilter) -> dict:
+def _serialize_cbor(value: EventAccountFilter) -> dict:
     out: dict = {}
     out["eventArn"] = value["event_arn"]
     if "aws_account_id" in value:

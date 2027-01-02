@@ -21,13 +21,13 @@ class DomainEndpointOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainEndpointOptionsStatus:
+def _deserialize_json(data: dict) -> DomainEndpointOptionsStatus:
     out: DomainEndpointOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_elasticsearch_service.types.domain_endpoint_options
 
         out["options"] = (
-            capo_elasticsearch_service.types.domain_endpoint_options.deserialize_json(
+            capo_elasticsearch_service.types.domain_endpoint_options._deserialize_json(
                 data["Options"]
             )
         )
@@ -36,8 +36,10 @@ def deserialize_json(data: dict) -> DomainEndpointOptionsStatus:
     if data.get("Status") is not None:
         import capo_elasticsearch_service.types.option_status
 
-        out["status"] = capo_elasticsearch_service.types.option_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_elasticsearch_service.types.option_status._deserialize_json(
+                data["Status"]
+            )
         )
     else:
         raise DeserializationError("DomainEndpointOptionsStatus.status required")

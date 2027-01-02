@@ -14,14 +14,14 @@ class WafOverrideAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafOverrideAction) -> dict:
+def _serialize_json(value: WafOverrideAction) -> dict:
     out: dict = {}
     if "type" in value:
         out["Type"] = value["type"]
     return out
 
 
-def deserialize_json(data: dict) -> WafOverrideAction:
+def _deserialize_json(data: dict) -> WafOverrideAction:
     out: WafOverrideAction = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

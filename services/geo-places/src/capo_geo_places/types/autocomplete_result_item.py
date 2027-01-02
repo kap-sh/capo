@@ -41,7 +41,7 @@ class AutocompleteResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutocompleteResultItem:
+def _deserialize_json(data: dict) -> AutocompleteResultItem:
     out: AutocompleteResultItem = {}  # type: ignore[typeddict-item]
     if data.get("PlaceId") is not None:
         out["place_id"] = data["PlaceId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> AutocompleteResultItem:
     if data.get("PlaceType") is not None:
         import capo_geo_places.types.place_type
 
-        out["place_type"] = capo_geo_places.types.place_type.deserialize_json(
+        out["place_type"] = capo_geo_places.types.place_type._deserialize_json(
             data["PlaceType"]
         )
     else:
@@ -66,7 +66,9 @@ def deserialize_json(data: dict) -> AutocompleteResultItem:
     if data.get("Address") is not None:
         import capo_geo_places.types.address
 
-        out["address"] = capo_geo_places.types.address.deserialize_json(data["Address"])
+        out["address"] = capo_geo_places.types.address._deserialize_json(
+            data["Address"]
+        )
     if data.get("Distance") is not None:
         out["distance"] = data["Distance"]
     else:
@@ -79,7 +81,7 @@ def deserialize_json(data: dict) -> AutocompleteResultItem:
         import capo_geo_places.types.autocomplete_highlights
 
         out["highlights"] = (
-            capo_geo_places.types.autocomplete_highlights.deserialize_json(
+            capo_geo_places.types.autocomplete_highlights._deserialize_json(
                 data["Highlights"]
             )
         )
@@ -88,7 +90,7 @@ def deserialize_json(data: dict) -> AutocompleteResultItem:
     return out
 
 
-def redact_sensitive(value: AutocompleteResultItem) -> dict[str, Any]:
+def _redact_sensitive(value: AutocompleteResultItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "place_id" in value:
         out["place_id"] = "*** Sensitive Data Redacted ***"
@@ -99,7 +101,7 @@ def redact_sensitive(value: AutocompleteResultItem) -> dict[str, Any]:
     if "address" in value:
         import capo_geo_places.types.address
 
-        out["address"] = capo_geo_places.types.address.redact_sensitive(
+        out["address"] = capo_geo_places.types.address._redact_sensitive(
             value["address"]
         )
     if "distance" in value:
@@ -110,7 +112,7 @@ def redact_sensitive(value: AutocompleteResultItem) -> dict[str, Any]:
         import capo_geo_places.types.autocomplete_highlights
 
         out["highlights"] = (
-            capo_geo_places.types.autocomplete_highlights.redact_sensitive(
+            capo_geo_places.types.autocomplete_highlights._redact_sensitive(
                 value["highlights"]
             )
         )

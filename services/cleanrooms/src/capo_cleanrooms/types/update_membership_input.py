@@ -41,13 +41,13 @@ class UpdateMembershipInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMembershipInput) -> dict:
+def _serialize_json(value: UpdateMembershipInput) -> dict:
     out: dict = {}
     if "query_log_status" in value:
         import capo_cleanrooms.types.membership_query_log_status
 
         out["queryLogStatus"] = (
-            capo_cleanrooms.types.membership_query_log_status.serialize_json(
+            capo_cleanrooms.types.membership_query_log_status._serialize_json(
                 value["query_log_status"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: UpdateMembershipInput) -> dict:
         import capo_cleanrooms.types.membership_job_log_status
 
         out["jobLogStatus"] = (
-            capo_cleanrooms.types.membership_job_log_status.serialize_json(
+            capo_cleanrooms.types.membership_job_log_status._serialize_json(
                 value["job_log_status"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: UpdateMembershipInput) -> dict:
         import capo_cleanrooms.types.membership_protected_query_result_configuration
 
         out["defaultResultConfiguration"] = (
-            capo_cleanrooms.types.membership_protected_query_result_configuration.serialize_json(
+            capo_cleanrooms.types.membership_protected_query_result_configuration._serialize_json(
                 value["default_result_configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: UpdateMembershipInput) -> dict:
         import capo_cleanrooms.types.membership_protected_job_result_configuration
 
         out["defaultJobResultConfiguration"] = (
-            capo_cleanrooms.types.membership_protected_job_result_configuration.serialize_json(
+            capo_cleanrooms.types.membership_protected_job_result_configuration._serialize_json(
                 value["default_job_result_configuration"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: UpdateMembershipInput) -> dict:
         import capo_cleanrooms.types.update_membership_payment_configuration
 
         out["membershipPaymentConfiguration"] = (
-            capo_cleanrooms.types.update_membership_payment_configuration.serialize_json(
+            capo_cleanrooms.types.update_membership_payment_configuration._serialize_json(
                 value["membership_payment_configuration"]
             )
         )

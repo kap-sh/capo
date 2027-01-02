@@ -14,12 +14,14 @@ class DeletePackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePackageResponse:
+def _deserialize_json(data: dict) -> DeletePackageResponse:
     out: DeletePackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageDetails") is not None:
         import capo_opensearch.types.package_details
 
-        out["package_details"] = capo_opensearch.types.package_details.deserialize_json(
-            data["PackageDetails"]
+        out["package_details"] = (
+            capo_opensearch.types.package_details._deserialize_json(
+                data["PackageDetails"]
+            )
         )
     return out

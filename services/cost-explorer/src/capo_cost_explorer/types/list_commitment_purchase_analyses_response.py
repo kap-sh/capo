@@ -21,13 +21,13 @@ class ListCommitmentPurchaseAnalysesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCommitmentPurchaseAnalysesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCommitmentPurchaseAnalysesResponse:
     out: ListCommitmentPurchaseAnalysesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisSummaryList") is not None:
         import capo_cost_explorer.types.analysis_summary_list
 
         out["analysis_summary_list"] = (
-            capo_cost_explorer.types.analysis_summary_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.analysis_summary_list._deserialize_aws_json_1_1(
                 data["AnalysisSummaryList"]
             )
         )

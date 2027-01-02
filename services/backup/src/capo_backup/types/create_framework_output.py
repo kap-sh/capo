@@ -17,7 +17,7 @@ class CreateFrameworkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFrameworkOutput:
+def _deserialize_json(data: dict) -> CreateFrameworkOutput:
     out: CreateFrameworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("FrameworkName") is not None:
         out["framework_name"] = data["FrameworkName"]

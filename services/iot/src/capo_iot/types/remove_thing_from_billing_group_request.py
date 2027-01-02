@@ -25,7 +25,7 @@ class RemoveThingFromBillingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveThingFromBillingGroupRequest) -> dict:
+def _serialize_json(value: RemoveThingFromBillingGroupRequest) -> dict:
     out: dict = {}
     if "billing_group_name" in value:
         out["billingGroupName"] = value["billing_group_name"]

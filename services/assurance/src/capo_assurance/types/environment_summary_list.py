@@ -11,12 +11,12 @@ EnvironmentSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EnvironmentSummaryList:
+def _deserialize_cbor(data: list) -> EnvironmentSummaryList:
     import capo_assurance.types.environment_summary
 
     out: EnvironmentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.environment_summary.deserialize_cbor(item))
+        out.append(capo_assurance.types.environment_summary._deserialize_cbor(item))
     return out

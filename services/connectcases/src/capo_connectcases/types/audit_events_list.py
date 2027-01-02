@@ -11,7 +11,7 @@ AuditEventsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuditEventsList:
+def _deserialize_json(data: list) -> AuditEventsList:
     import capo_connectcases.types.audit_event
 
     out: AuditEventsList = []
@@ -19,16 +19,16 @@ def deserialize_json(data: list) -> AuditEventsList:
         if item is None:
             out.append(None)
             continue
-        out.append(capo_connectcases.types.audit_event.deserialize_json(item))
+        out.append(capo_connectcases.types.audit_event._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: AuditEventsList) -> list[Any]:
+def _redact_sensitive(value: AuditEventsList) -> list[Any]:
     import capo_connectcases.types.audit_event
 
     return [
         None
         if item is None
-        else capo_connectcases.types.audit_event.redact_sensitive(item)
+        else capo_connectcases.types.audit_event._redact_sensitive(item)
         for item in value
     ]

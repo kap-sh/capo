@@ -6,9 +6,9 @@ ManagedPolicyList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedPolicyList) -> list:
+def _serialize_json(value: ManagedPolicyList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ManagedPolicyList:
+def _deserialize_json(data: list) -> ManagedPolicyList:
     return [item for item in data if item is not None]

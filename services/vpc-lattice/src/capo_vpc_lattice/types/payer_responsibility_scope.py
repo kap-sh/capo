@@ -6,5 +6,5 @@ PayerResponsibilityScope: TypeAlias = Literal["ResourceGatewayCharges",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PayerResponsibilityScope:
+def _deserialize_json(data: str) -> PayerResponsibilityScope:
     return cast(PayerResponsibilityScope, data)

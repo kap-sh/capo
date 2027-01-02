@@ -19,7 +19,7 @@ class AmazonManagedKafkaEventSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonManagedKafkaEventSourceConfig) -> dict:
+def _serialize_json(value: AmazonManagedKafkaEventSourceConfig) -> dict:
     out: dict = {}
     if "consumer_group_id" in value:
         out["ConsumerGroupId"] = value["consumer_group_id"]
@@ -27,14 +27,14 @@ def serialize_json(value: AmazonManagedKafkaEventSourceConfig) -> dict:
         import capo_lambda.types.kafka_schema_registry_config
 
         out["SchemaRegistryConfig"] = (
-            capo_lambda.types.kafka_schema_registry_config.serialize_json(
+            capo_lambda.types.kafka_schema_registry_config._serialize_json(
                 value["schema_registry_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AmazonManagedKafkaEventSourceConfig:
+def _deserialize_json(data: dict) -> AmazonManagedKafkaEventSourceConfig:
     out: AmazonManagedKafkaEventSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("ConsumerGroupId") is not None:
         out["consumer_group_id"] = data["ConsumerGroupId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AmazonManagedKafkaEventSourceConfig:
         import capo_lambda.types.kafka_schema_registry_config
 
         out["schema_registry_config"] = (
-            capo_lambda.types.kafka_schema_registry_config.deserialize_json(
+            capo_lambda.types.kafka_schema_registry_config._deserialize_json(
                 data["SchemaRegistryConfig"]
             )
         )

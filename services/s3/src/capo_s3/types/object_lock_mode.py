@@ -11,17 +11,17 @@ ObjectLockMode: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ObjectLockMode) -> str:
+def _to_xml_text(value: ObjectLockMode) -> str:
     return value
 
 
-def from_xml_text(text: str) -> ObjectLockMode:
+def _from_xml_text(text: str) -> ObjectLockMode:
     return cast(ObjectLockMode, text)
 
 
-def serialize_xml(value: ObjectLockMode, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: ObjectLockMode, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> ObjectLockMode:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ObjectLockMode:
+    return _from_xml_text(el.text or "")

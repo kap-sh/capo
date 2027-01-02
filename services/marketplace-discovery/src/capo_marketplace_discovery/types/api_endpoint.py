@@ -45,7 +45,7 @@ class ApiEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiEndpoint:
+def _deserialize_json(data: dict) -> ApiEndpoint:
     out: ApiEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ApiEndpoint:
         import capo_marketplace_discovery.types.api_endpoint_type
 
         out["endpoint_type"] = (
-            capo_marketplace_discovery.types.api_endpoint_type.deserialize_json(
+            capo_marketplace_discovery.types.api_endpoint_type._deserialize_json(
                 data["endpointType"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ApiEndpoint:
         import capo_marketplace_discovery.types.api_authorization_type_list
 
         out["authorization_types"] = (
-            capo_marketplace_discovery.types.api_authorization_type_list.deserialize_json(
+            capo_marketplace_discovery.types.api_authorization_type_list._deserialize_json(
                 data["authorizationTypes"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> ApiEndpoint:
         import capo_marketplace_discovery.types.api_integration_protocol_list
 
         out["integration_protocols"] = (
-            capo_marketplace_discovery.types.api_integration_protocol_list.deserialize_json(
+            capo_marketplace_discovery.types.api_integration_protocol_list._deserialize_json(
                 data["integrationProtocols"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> ApiEndpoint:
         import capo_marketplace_discovery.types.api_endpoint_schema_list
 
         out["schemas"] = (
-            capo_marketplace_discovery.types.api_endpoint_schema_list.deserialize_json(
+            capo_marketplace_discovery.types.api_endpoint_schema_list._deserialize_json(
                 data["schemas"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> ApiEndpoint:
         import capo_marketplace_discovery.types.api_endpoint_url_parameter_list
 
         out["endpoint_url_parameters"] = (
-            capo_marketplace_discovery.types.api_endpoint_url_parameter_list.deserialize_json(
+            capo_marketplace_discovery.types.api_endpoint_url_parameter_list._deserialize_json(
                 data["endpointUrlParameters"]
             )
         )

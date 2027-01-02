@@ -11,12 +11,12 @@ VideoConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VideoConfigurationList:
+def _deserialize_json(data: list) -> VideoConfigurationList:
     import capo_ivs.types.video_configuration
 
     out: VideoConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ivs.types.video_configuration.deserialize_json(item))
+        out.append(capo_ivs.types.video_configuration._deserialize_json(item))
     return out

@@ -74,7 +74,7 @@ class DescribeApplicationInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeApplicationInstanceResponse:
+def _deserialize_json(data: dict) -> DescribeApplicationInstanceResponse:
     out: DescribeApplicationInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -101,13 +101,13 @@ def deserialize_json(data: dict) -> DescribeApplicationInstanceResponse:
     if data.get("CreatedTime") is not None:
         import capo_panorama.types.time_stamp
 
-        out["created_time"] = capo_panorama.types.time_stamp.deserialize_json(
+        out["created_time"] = capo_panorama.types.time_stamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_panorama.types.time_stamp
 
-        out["last_updated_time"] = capo_panorama.types.time_stamp.deserialize_json(
+        out["last_updated_time"] = capo_panorama.types.time_stamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("ApplicationInstanceId") is not None:
@@ -117,12 +117,12 @@ def deserialize_json(data: dict) -> DescribeApplicationInstanceResponse:
     if data.get("Tags") is not None:
         import capo_panorama.types.tag_map
 
-        out["tags"] = capo_panorama.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_panorama.types.tag_map._deserialize_json(data["Tags"])
     if data.get("RuntimeContextStates") is not None:
         import capo_panorama.types.reported_runtime_context_states
 
         out["runtime_context_states"] = (
-            capo_panorama.types.reported_runtime_context_states.deserialize_json(
+            capo_panorama.types.reported_runtime_context_states._deserialize_json(
                 data["RuntimeContextStates"]
             )
         )

@@ -17,13 +17,15 @@ class ListTablesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTablesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListTablesResponse:
     out: ListTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tables") is not None:
         import capo_timestream_write.types.table_list
 
-        out["tables"] = capo_timestream_write.types.table_list.deserialize_aws_json_1_0(
-            data["Tables"]
+        out["tables"] = (
+            capo_timestream_write.types.table_list._deserialize_aws_json_1_0(
+                data["Tables"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

@@ -11,7 +11,7 @@ DeploymentStageStatusSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DeploymentStageStatusSummaries:
+def _deserialize_aws_json_1_1(data: list) -> DeploymentStageStatusSummaries:
     import capo_sagemaker.types.deployment_stage_status_summary
 
     out: DeploymentStageStatusSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DeploymentStageStatusSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.deployment_stage_status_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.deployment_stage_status_summary._deserialize_aws_json_1_1(
                 item
             )
         )

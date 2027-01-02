@@ -13,13 +13,13 @@ class DataAutomationLibraryItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAutomationLibraryItem) -> dict:
+def _serialize_json(value: DataAutomationLibraryItem) -> dict:
     out: dict = {}
     out["libraryArn"] = value["library_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> DataAutomationLibraryItem:
+def _deserialize_json(data: dict) -> DataAutomationLibraryItem:
     out: DataAutomationLibraryItem = {}  # type: ignore[typeddict-item]
     if data.get("libraryArn") is not None:
         out["library_arn"] = data["libraryArn"]

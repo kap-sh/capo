@@ -16,7 +16,7 @@ class AnalysisResultLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisResultLocation:
+def _deserialize_json(data: dict) -> AnalysisResultLocation:
     out: AnalysisResultLocation = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]

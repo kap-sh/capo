@@ -42,7 +42,7 @@ class GetIpamResourceCidrsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetIpamResourceCidrsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -51,7 +51,7 @@ def serialize_ec2_query(
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
     if "max_results" in value:
@@ -67,13 +67,13 @@ def serialize_ec2_query(
     if "resource_type" in value:
         import capo_ec2.types.ipam_resource_type
 
-        capo_ec2.types.ipam_resource_type.serialize_ec2_query(
+        capo_ec2.types.ipam_resource_type._serialize_ec2_query(
             value["resource_type"], pairs, f"{key_prefix}ResourceType"
         )
     if "resource_tag" in value:
         import capo_ec2.types.request_ipam_resource_tag
 
-        capo_ec2.types.request_ipam_resource_tag.serialize_ec2_query(
+        capo_ec2.types.request_ipam_resource_tag._serialize_ec2_query(
             value["resource_tag"], pairs, f"{key_prefix}ResourceTag"
         )
     if "resource_owner" in value:

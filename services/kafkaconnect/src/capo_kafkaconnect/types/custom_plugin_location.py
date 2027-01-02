@@ -14,11 +14,11 @@ class CustomPluginLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomPluginLocation) -> dict:
+def _serialize_json(value: CustomPluginLocation) -> dict:
     out: dict = {}
     import capo_kafkaconnect.types.s3_location
 
-    out["s3Location"] = capo_kafkaconnect.types.s3_location.serialize_json(
+    out["s3Location"] = capo_kafkaconnect.types.s3_location._serialize_json(
         value["s3_location"]
     )
     return out

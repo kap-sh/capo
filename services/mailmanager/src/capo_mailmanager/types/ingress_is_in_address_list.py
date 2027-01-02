@@ -19,32 +19,32 @@ class IngressIsInAddressList(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngressIsInAddressList) -> dict:
+def _serialize_aws_json_1_0(value: IngressIsInAddressList) -> dict:
     out: dict = {}
     import capo_mailmanager.types.ingress_address_list_email_attribute
 
     out["Attribute"] = (
-        capo_mailmanager.types.ingress_address_list_email_attribute.serialize_aws_json_1_0(
+        capo_mailmanager.types.ingress_address_list_email_attribute._serialize_aws_json_1_0(
             value["attribute"]
         )
     )
     import capo_mailmanager.types.ingress_address_list_arn_list
 
     out["AddressLists"] = (
-        capo_mailmanager.types.ingress_address_list_arn_list.serialize_aws_json_1_0(
+        capo_mailmanager.types.ingress_address_list_arn_list._serialize_aws_json_1_0(
             value["address_lists"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngressIsInAddressList:
+def _deserialize_aws_json_1_0(data: dict) -> IngressIsInAddressList:
     out: IngressIsInAddressList = {}  # type: ignore[typeddict-item]
     if data.get("Attribute") is not None:
         import capo_mailmanager.types.ingress_address_list_email_attribute
 
         out["attribute"] = (
-            capo_mailmanager.types.ingress_address_list_email_attribute.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_address_list_email_attribute._deserialize_aws_json_1_0(
                 data["Attribute"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressIsInAddressList:
         import capo_mailmanager.types.ingress_address_list_arn_list
 
         out["address_lists"] = (
-            capo_mailmanager.types.ingress_address_list_arn_list.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_address_list_arn_list._deserialize_aws_json_1_0(
                 data["AddressLists"]
             )
         )
@@ -69,32 +69,32 @@ def deserialize_aws_json_1_0(data: dict) -> IngressIsInAddressList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IngressIsInAddressList) -> dict:
+def _serialize_cbor(value: IngressIsInAddressList) -> dict:
     out: dict = {}
     import capo_mailmanager.types.ingress_address_list_email_attribute
 
     out["Attribute"] = (
-        capo_mailmanager.types.ingress_address_list_email_attribute.serialize_cbor(
+        capo_mailmanager.types.ingress_address_list_email_attribute._serialize_cbor(
             value["attribute"]
         )
     )
     import capo_mailmanager.types.ingress_address_list_arn_list
 
     out["AddressLists"] = (
-        capo_mailmanager.types.ingress_address_list_arn_list.serialize_cbor(
+        capo_mailmanager.types.ingress_address_list_arn_list._serialize_cbor(
             value["address_lists"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> IngressIsInAddressList:
+def _deserialize_cbor(data: dict) -> IngressIsInAddressList:
     out: IngressIsInAddressList = {}  # type: ignore[typeddict-item]
     if data.get("Attribute") is not None:
         import capo_mailmanager.types.ingress_address_list_email_attribute
 
         out["attribute"] = (
-            capo_mailmanager.types.ingress_address_list_email_attribute.deserialize_cbor(
+            capo_mailmanager.types.ingress_address_list_email_attribute._deserialize_cbor(
                 data["Attribute"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> IngressIsInAddressList:
         import capo_mailmanager.types.ingress_address_list_arn_list
 
         out["address_lists"] = (
-            capo_mailmanager.types.ingress_address_list_arn_list.deserialize_cbor(
+            capo_mailmanager.types.ingress_address_list_arn_list._deserialize_cbor(
                 data["AddressLists"]
             )
         )

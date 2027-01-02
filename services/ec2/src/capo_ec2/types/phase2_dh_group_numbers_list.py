@@ -13,26 +13,26 @@ Phase2DHGroupNumbersList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Phase2DHGroupNumbersList:
+def _deserialize_ec2_query(el: Element) -> Phase2DHGroupNumbersList:
     import capo_ec2.types.phase2_dh_group_numbers_list_value
 
     out: Phase2DHGroupNumbersList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.phase2_dh_group_numbers_list_value.deserialize_ec2_query(
+            capo_ec2.types.phase2_dh_group_numbers_list_value._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> Phase2DHGroupNumbersList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> Phase2DHGroupNumbersList:
     import capo_ec2.types.phase2_dh_group_numbers_list_value
 
     out: Phase2DHGroupNumbersList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.phase2_dh_group_numbers_list_value.deserialize_ec2_query(
+            capo_ec2.types.phase2_dh_group_numbers_list_value._deserialize_ec2_query(
                 child
             )
         )

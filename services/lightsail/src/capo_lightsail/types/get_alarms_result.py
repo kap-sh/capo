@@ -17,12 +17,12 @@ class GetAlarmsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAlarmsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetAlarmsResult:
     out: GetAlarmsResult = {}  # type: ignore[typeddict-item]
     if data.get("alarms") is not None:
         import capo_lightsail.types.alarms_list
 
-        out["alarms"] = capo_lightsail.types.alarms_list.deserialize_aws_json_1_1(
+        out["alarms"] = capo_lightsail.types.alarms_list._deserialize_aws_json_1_1(
             data["alarms"]
         )
     if data.get("nextPageToken") is not None:

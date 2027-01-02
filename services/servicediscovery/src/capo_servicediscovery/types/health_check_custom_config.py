@@ -16,14 +16,14 @@ class HealthCheckCustomConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HealthCheckCustomConfig) -> dict:
+def _serialize_aws_json_1_1(value: HealthCheckCustomConfig) -> dict:
     out: dict = {}
     if "failure_threshold" in value:
         out["FailureThreshold"] = value["failure_threshold"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HealthCheckCustomConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HealthCheckCustomConfig:
     out: HealthCheckCustomConfig = {}  # type: ignore[typeddict-item]
     if data.get("FailureThreshold") is not None:
         out["failure_threshold"] = data["FailureThreshold"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> HealthCheckCustomConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HealthCheckCustomConfig) -> dict:
+def _serialize_cbor(value: HealthCheckCustomConfig) -> dict:
     out: dict = {}
     if "failure_threshold" in value:
         out["FailureThreshold"] = value["failure_threshold"]
     return out
 
 
-def deserialize_cbor(data: dict) -> HealthCheckCustomConfig:
+def _deserialize_cbor(data: dict) -> HealthCheckCustomConfig:
     out: HealthCheckCustomConfig = {}  # type: ignore[typeddict-item]
     if data.get("FailureThreshold") is not None:
         out["failure_threshold"] = data["FailureThreshold"]

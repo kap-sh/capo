@@ -18,14 +18,14 @@ class CapacityReservationOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationOptions:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationOptions:
     out: CapacityReservationOptions = {}  # type: ignore[typeddict-item]
     child_usage_strategy = el.find("usageStrategy")
     if child_usage_strategy is not None:
         import capo_ec2.types.fleet_capacity_reservation_usage_strategy
 
         out["usage_strategy"] = (
-            capo_ec2.types.fleet_capacity_reservation_usage_strategy.deserialize_ec2_query(
+            capo_ec2.types.fleet_capacity_reservation_usage_strategy._deserialize_ec2_query(
                 child_usage_strategy
             )
         )

@@ -24,7 +24,7 @@ class VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest(TypedDict, closed=True)
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -35,7 +35,7 @@ def serialize_ec2_query(
     if "peer_liveness_detection" in value:
         import capo_ec2.types.virtual_edge_network_route_server_peer_liveness_detection
 
-        capo_ec2.types.virtual_edge_network_route_server_peer_liveness_detection.serialize_ec2_query(
+        capo_ec2.types.virtual_edge_network_route_server_peer_liveness_detection._serialize_ec2_query(
             value["peer_liveness_detection"],
             pairs,
             f"{key_prefix}PeerLivenessDetection",
@@ -43,6 +43,6 @@ def serialize_ec2_query(
     if "bfd_configuration" in value:
         import capo_ec2.types.virtual_edge_network_route_server_peer_bfd_configuration_request
 
-        capo_ec2.types.virtual_edge_network_route_server_peer_bfd_configuration_request.serialize_ec2_query(
+        capo_ec2.types.virtual_edge_network_route_server_peer_bfd_configuration_request._serialize_ec2_query(
             value["bfd_configuration"], pairs, f"{key_prefix}BfdConfiguration"
         )

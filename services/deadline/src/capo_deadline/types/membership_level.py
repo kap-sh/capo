@@ -11,9 +11,9 @@ MembershipLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipLevel) -> str:
+def _serialize_json(value: MembershipLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MembershipLevel:
+def _deserialize_json(data: str) -> MembershipLevel:
     return cast(MembershipLevel, data)

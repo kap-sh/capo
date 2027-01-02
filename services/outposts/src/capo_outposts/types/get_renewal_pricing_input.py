@@ -14,6 +14,6 @@ class GetRenewalPricingInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRenewalPricingInput) -> dict:
+def _serialize_json(value: GetRenewalPricingInput) -> dict:
     out: dict = {}
     return out

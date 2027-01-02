@@ -75,7 +75,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SageMaker.StopEdgePackagingJob"
     body: bytes | None = json.dumps(
-        capo_sagemaker.types.stop_edge_packaging_job_request.serialize_aws_json_1_1(
+        capo_sagemaker.types.stop_edge_packaging_job_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

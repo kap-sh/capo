@@ -19,13 +19,13 @@ class ListFunctionEventInvokeConfigsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFunctionEventInvokeConfigsResponse:
+def _deserialize_json(data: dict) -> ListFunctionEventInvokeConfigsResponse:
     out: ListFunctionEventInvokeConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FunctionEventInvokeConfigs") is not None:
         import capo_lambda.types.function_event_invoke_config_list
 
         out["function_event_invoke_configs"] = (
-            capo_lambda.types.function_event_invoke_config_list.deserialize_json(
+            capo_lambda.types.function_event_invoke_config_list._deserialize_json(
                 data["FunctionEventInvokeConfigs"]
             )
         )

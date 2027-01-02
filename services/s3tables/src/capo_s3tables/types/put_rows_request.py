@@ -27,9 +27,9 @@ class PutRowsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRowsRequest) -> dict:
+def _serialize_json(value: PutRowsRequest) -> dict:
     out: dict = {}
     import capo_s3tables.types._prelude.blob
 
-    out["payload"] = capo_s3tables.types._prelude.blob.serialize_json(value["payload"])
+    out["payload"] = capo_s3tables.types._prelude.blob._serialize_json(value["payload"])
     return out

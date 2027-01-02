@@ -16,7 +16,7 @@ class DescribeKeyValueStoreRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DescribeKeyValueStoreRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)

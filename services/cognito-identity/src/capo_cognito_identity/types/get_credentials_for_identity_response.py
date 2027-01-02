@@ -17,7 +17,7 @@ class GetCredentialsForIdentityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCredentialsForIdentityResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCredentialsForIdentityResponse:
     out: GetCredentialsForIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityId") is not None:
         out["identity_id"] = data["IdentityId"]
@@ -25,19 +25,19 @@ def deserialize_aws_json_1_1(data: dict) -> GetCredentialsForIdentityResponse:
         import capo_cognito_identity.types.credentials
 
         out["credentials"] = (
-            capo_cognito_identity.types.credentials.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.credentials._deserialize_aws_json_1_1(
                 data["Credentials"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetCredentialsForIdentityResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCredentialsForIdentityResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         import capo_cognito_identity.types.credentials
 
-        out["credentials"] = capo_cognito_identity.types.credentials.redact_sensitive(
+        out["credentials"] = capo_cognito_identity.types.credentials._redact_sensitive(
             value["credentials"]
         )
     return out

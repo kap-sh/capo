@@ -14,13 +14,13 @@ class IncomingZkaPekDerivationAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncomingZkaPekDerivationAttributes) -> dict:
+def _serialize_json(value: IncomingZkaPekDerivationAttributes) -> dict:
     out: dict = {}
     out["RandomValue"] = value["random_value"]
     return out
 
 
-def redact_sensitive(value: IncomingZkaPekDerivationAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: IncomingZkaPekDerivationAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "random_value" in value:
         out["random_value"] = "*** Sensitive Data Redacted ***"

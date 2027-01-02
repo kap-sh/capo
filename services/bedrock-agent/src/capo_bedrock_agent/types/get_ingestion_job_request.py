@@ -18,6 +18,6 @@ class GetIngestionJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIngestionJobRequest) -> dict:
+def _serialize_json(value: GetIngestionJobRequest) -> dict:
     out: dict = {}
     return out

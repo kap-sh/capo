@@ -13,23 +13,23 @@ OpenIDConnectProviderListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OpenIDConnectProviderListType:
+def _deserialize_query(el: Element) -> OpenIDConnectProviderListType:
     import capo_iam.types.open_id_connect_provider_list_entry
 
     out: OpenIDConnectProviderListType = []
     for child in el.findall("member"):
         out.append(
-            capo_iam.types.open_id_connect_provider_list_entry.deserialize_query(child)
+            capo_iam.types.open_id_connect_provider_list_entry._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> OpenIDConnectProviderListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> OpenIDConnectProviderListType:
     import capo_iam.types.open_id_connect_provider_list_entry
 
     out: OpenIDConnectProviderListType = []
     for child in parent.findall(tag):
         out.append(
-            capo_iam.types.open_id_connect_provider_list_entry.deserialize_query(child)
+            capo_iam.types.open_id_connect_provider_list_entry._deserialize_query(child)
         )
     return out

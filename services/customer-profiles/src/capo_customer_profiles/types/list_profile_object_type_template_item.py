@@ -18,7 +18,7 @@ class ListProfileObjectTypeTemplateItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProfileObjectTypeTemplateItem:
+def _deserialize_json(data: dict) -> ListProfileObjectTypeTemplateItem:
     out: ListProfileObjectTypeTemplateItem = {}  # type: ignore[typeddict-item]
     if data.get("TemplateId") is not None:
         out["template_id"] = data["TemplateId"]

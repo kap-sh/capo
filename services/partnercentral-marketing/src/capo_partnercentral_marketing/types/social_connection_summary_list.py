@@ -11,7 +11,7 @@ SocialConnectionSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SocialConnectionSummaryList:
+def _deserialize_cbor(data: list) -> SocialConnectionSummaryList:
     import capo_partnercentral_marketing.types.social_connection_summary
 
     out: SocialConnectionSummaryList = []
@@ -19,18 +19,18 @@ def deserialize_cbor(data: list) -> SocialConnectionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_marketing.types.social_connection_summary.deserialize_cbor(
+            capo_partnercentral_marketing.types.social_connection_summary._deserialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: SocialConnectionSummaryList) -> list[Any]:
+def _redact_sensitive(value: SocialConnectionSummaryList) -> list[Any]:
     import capo_partnercentral_marketing.types.social_connection_summary
 
     return [
-        capo_partnercentral_marketing.types.social_connection_summary.redact_sensitive(
+        capo_partnercentral_marketing.types.social_connection_summary._redact_sensitive(
             item
         )
         for item in value

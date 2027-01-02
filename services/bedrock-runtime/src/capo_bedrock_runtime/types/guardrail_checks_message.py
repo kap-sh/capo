@@ -17,30 +17,30 @@ class GuardrailChecksMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksMessage) -> dict:
+def _serialize_json(value: GuardrailChecksMessage) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.guardrail_checks_role
 
-    out["role"] = capo_bedrock_runtime.types.guardrail_checks_role.serialize_json(
+    out["role"] = capo_bedrock_runtime.types.guardrail_checks_role._serialize_json(
         value["role"]
     )
     import capo_bedrock_runtime.types.guardrail_checks_content_block_list
 
     out["content"] = (
-        capo_bedrock_runtime.types.guardrail_checks_content_block_list.serialize_json(
+        capo_bedrock_runtime.types.guardrail_checks_content_block_list._serialize_json(
             value["content"]
         )
     )
     return out
 
 
-def redact_sensitive(value: GuardrailChecksMessage) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailChecksMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock_runtime.types.guardrail_checks_content_block_list
 
         out["content"] = (
-            capo_bedrock_runtime.types.guardrail_checks_content_block_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_checks_content_block_list._redact_sensitive(
                 value["content"]
             )
         )

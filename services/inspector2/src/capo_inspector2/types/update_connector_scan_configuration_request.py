@@ -21,13 +21,13 @@ class UpdateConnectorScanConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectorScanConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateConnectorScanConfigurationRequest) -> dict:
     out: dict = {}
     out["awsConfigConnectorArn"] = value["aws_config_connector_arn"]
     import capo_inspector2.types.connector_scan_configuration
 
     out["scanConfiguration"] = (
-        capo_inspector2.types.connector_scan_configuration.serialize_json(
+        capo_inspector2.types.connector_scan_configuration._serialize_json(
             value["scan_configuration"]
         )
     )

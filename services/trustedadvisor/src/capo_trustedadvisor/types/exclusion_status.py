@@ -9,9 +9,9 @@ ExclusionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExclusionStatus) -> str:
+def _serialize_json(value: ExclusionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExclusionStatus:
+def _deserialize_json(data: str) -> ExclusionStatus:
     return cast(ExclusionStatus, data)

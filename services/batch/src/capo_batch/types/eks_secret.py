@@ -17,7 +17,7 @@ class EksSecret(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksSecret) -> dict:
+def _serialize_json(value: EksSecret) -> dict:
     out: dict = {}
     if "secret_name" in value:
         out["secretName"] = value["secret_name"]
@@ -26,7 +26,7 @@ def serialize_json(value: EksSecret) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EksSecret:
+def _deserialize_json(data: dict) -> EksSecret:
     out: EksSecret = {}  # type: ignore[typeddict-item]
     if data.get("secretName") is not None:
         out["secret_name"] = data["secretName"]

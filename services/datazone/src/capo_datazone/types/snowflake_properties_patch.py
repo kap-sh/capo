@@ -22,13 +22,13 @@ class SnowflakePropertiesPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnowflakePropertiesPatch) -> dict:
+def _serialize_json(value: SnowflakePropertiesPatch) -> dict:
     out: dict = {}
     if "connectivity_properties_patch" in value:
         import capo_datazone.types.connectivity_properties_patch
 
         out["connectivityPropertiesPatch"] = (
-            capo_datazone.types.connectivity_properties_patch.serialize_json(
+            capo_datazone.types.connectivity_properties_patch._serialize_json(
                 value["connectivity_properties_patch"]
             )
         )
@@ -37,19 +37,19 @@ def serialize_json(value: SnowflakePropertiesPatch) -> dict:
     if "lineage_sync" in value:
         import capo_datazone.types.lineage_sync_input
 
-        out["lineageSync"] = capo_datazone.types.lineage_sync_input.serialize_json(
+        out["lineageSync"] = capo_datazone.types.lineage_sync_input._serialize_json(
             value["lineage_sync"]
         )
     return out
 
 
-def redact_sensitive(value: SnowflakePropertiesPatch) -> dict[str, Any]:
+def _redact_sensitive(value: SnowflakePropertiesPatch) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connectivity_properties_patch" in value:
         import capo_datazone.types.connectivity_properties_patch
 
         out["connectivity_properties_patch"] = (
-            capo_datazone.types.connectivity_properties_patch.redact_sensitive(
+            capo_datazone.types.connectivity_properties_patch._redact_sensitive(
                 value["connectivity_properties_patch"]
             )
         )

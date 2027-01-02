@@ -23,13 +23,13 @@ class PutFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutFeedbackRequest) -> dict:
+def _serialize_json(value: PutFeedbackRequest) -> dict:
     out: dict = {}
     out["targetId"] = value["target_id"]
     out["targetType"] = value["target_type"]
     import capo_qconnect.types.content_feedback_data
 
-    out["contentFeedback"] = capo_qconnect.types.content_feedback_data.serialize_json(
+    out["contentFeedback"] = capo_qconnect.types.content_feedback_data._serialize_json(
         value["content_feedback"]
     )
     return out

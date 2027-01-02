@@ -27,7 +27,7 @@ class ListSecretVersionIdsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSecretVersionIdsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListSecretVersionIdsRequest) -> dict:
     out: dict = {}
     out["SecretId"] = value["secret_id"]
     if "max_results" in value:

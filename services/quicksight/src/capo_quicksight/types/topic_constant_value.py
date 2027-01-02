@@ -32,12 +32,12 @@ class TopicConstantValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicConstantValue) -> dict:
+def _serialize_json(value: TopicConstantValue) -> dict:
     out: dict = {}
     if "constant_type" in value:
         import capo_quicksight.types.constant_type
 
-        out["ConstantType"] = capo_quicksight.types.constant_type.serialize_json(
+        out["ConstantType"] = capo_quicksight.types.constant_type._serialize_json(
             value["constant_type"]
         )
     if "value" in value:
@@ -50,19 +50,19 @@ def serialize_json(value: TopicConstantValue) -> dict:
         import capo_quicksight.types.collective_constant_entry_list
 
         out["ValueList"] = (
-            capo_quicksight.types.collective_constant_entry_list.serialize_json(
+            capo_quicksight.types.collective_constant_entry_list._serialize_json(
                 value["value_list"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicConstantValue:
+def _deserialize_json(data: dict) -> TopicConstantValue:
     out: TopicConstantValue = {}  # type: ignore[typeddict-item]
     if data.get("ConstantType") is not None:
         import capo_quicksight.types.constant_type
 
-        out["constant_type"] = capo_quicksight.types.constant_type.deserialize_json(
+        out["constant_type"] = capo_quicksight.types.constant_type._deserialize_json(
             data["ConstantType"]
         )
     if data.get("Value") is not None:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> TopicConstantValue:
         import capo_quicksight.types.collective_constant_entry_list
 
         out["value_list"] = (
-            capo_quicksight.types.collective_constant_entry_list.deserialize_json(
+            capo_quicksight.types.collective_constant_entry_list._deserialize_json(
                 data["ValueList"]
             )
         )

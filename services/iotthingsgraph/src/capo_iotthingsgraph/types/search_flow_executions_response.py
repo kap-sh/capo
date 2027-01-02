@@ -19,13 +19,13 @@ class SearchFlowExecutionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchFlowExecutionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SearchFlowExecutionsResponse:
     out: SearchFlowExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("summaries") is not None:
         import capo_iotthingsgraph.types.flow_execution_summaries
 
         out["summaries"] = (
-            capo_iotthingsgraph.types.flow_execution_summaries.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.flow_execution_summaries._deserialize_aws_json_1_1(
                 data["summaries"]
             )
         )

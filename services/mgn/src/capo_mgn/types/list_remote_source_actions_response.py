@@ -19,12 +19,12 @@ class ListRemoteSourceActionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRemoteSourceActionsResponse:
+def _deserialize_json(data: dict) -> ListRemoteSourceActionsResponse:
     out: ListRemoteSourceActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.remote_source_actions_list
 
-        out["items"] = capo_mgn.types.remote_source_actions_list.deserialize_json(
+        out["items"] = capo_mgn.types.remote_source_actions_list._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListRemoteSourceActionsResponse:
     return out
 
 
-def redact_sensitive(value: ListRemoteSourceActionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListRemoteSourceActionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_mgn.types.remote_source_actions_list
 
-        out["items"] = capo_mgn.types.remote_source_actions_list.redact_sensitive(
+        out["items"] = capo_mgn.types.remote_source_actions_list._redact_sensitive(
             value["items"]
         )
     return out

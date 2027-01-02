@@ -11,9 +11,9 @@ Category: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Category) -> str:
+def _serialize_json(value: Category) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Category:
+def _deserialize_json(data: str) -> Category:
     return cast(Category, data)

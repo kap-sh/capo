@@ -100,7 +100,7 @@ class Ephemeris:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEphemeris")
         )
         input_: capo_groundstation.types.create_ephemeris_request.CreateEphemerisRequest = {
@@ -163,7 +163,7 @@ class Ephemeris:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeEphemeris")
         )
         input_: capo_groundstation.types.describe_ephemeris_request.DescribeEphemerisRequest = {
@@ -218,7 +218,7 @@ class Ephemeris:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEphemeris")
         )
         input_: capo_groundstation.types.update_ephemeris_request.UpdateEphemerisRequest = {
@@ -271,7 +271,7 @@ class Ephemeris:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEphemeris")
         )
         input_: capo_groundstation.types.delete_ephemeris_request.DeleteEphemerisRequest = {
@@ -338,7 +338,7 @@ class Ephemeris:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEphemerides")
         )
         input_: capo_groundstation.types.list_ephemerides_request.ListEphemeridesRequest = {
@@ -420,7 +420,7 @@ class AsyncEphemeris:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEphemeris")
         )
         input_: capo_groundstation.types.create_ephemeris_request.CreateEphemerisRequest = {
@@ -484,7 +484,7 @@ class AsyncEphemeris:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeEphemeris")
         )
         input_: capo_groundstation.types.describe_ephemeris_request.DescribeEphemerisRequest = {
@@ -540,7 +540,7 @@ class AsyncEphemeris:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEphemeris")
         )
         input_: capo_groundstation.types.update_ephemeris_request.UpdateEphemerisRequest = {
@@ -594,7 +594,7 @@ class AsyncEphemeris:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEphemeris")
         )
         input_: capo_groundstation.types.delete_ephemeris_request.DeleteEphemerisRequest = {
@@ -662,7 +662,7 @@ class AsyncEphemeris:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEphemerides")
         )
         input_: capo_groundstation.types.list_ephemerides_request.ListEphemeridesRequest = {

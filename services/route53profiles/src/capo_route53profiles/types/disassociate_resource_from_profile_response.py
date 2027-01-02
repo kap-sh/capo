@@ -16,13 +16,13 @@ class DisassociateResourceFromProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateResourceFromProfileResponse:
+def _deserialize_json(data: dict) -> DisassociateResourceFromProfileResponse:
     out: DisassociateResourceFromProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileResourceAssociation") is not None:
         import capo_route53profiles.types.profile_resource_association
 
         out["profile_resource_association"] = (
-            capo_route53profiles.types.profile_resource_association.deserialize_json(
+            capo_route53profiles.types.profile_resource_association._deserialize_json(
                 data["ProfileResourceAssociation"]
             )
         )

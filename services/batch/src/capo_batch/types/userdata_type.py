@@ -9,9 +9,9 @@ UserdataType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserdataType) -> str:
+def _serialize_json(value: UserdataType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UserdataType:
+def _deserialize_json(data: str) -> UserdataType:
     return cast(UserdataType, data)

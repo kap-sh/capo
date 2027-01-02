@@ -19,38 +19,38 @@ class AccessConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessConfiguration) -> dict:
+def _serialize_json(value: AccessConfiguration) -> dict:
     out: dict = {}
     if "access_type" in value:
         import capo_mediatailor.types.access_type
 
-        out["AccessType"] = capo_mediatailor.types.access_type.serialize_json(
+        out["AccessType"] = capo_mediatailor.types.access_type._serialize_json(
             value["access_type"]
         )
     if "secrets_manager_access_token_configuration" in value:
         import capo_mediatailor.types.secrets_manager_access_token_configuration
 
         out["SecretsManagerAccessTokenConfiguration"] = (
-            capo_mediatailor.types.secrets_manager_access_token_configuration.serialize_json(
+            capo_mediatailor.types.secrets_manager_access_token_configuration._serialize_json(
                 value["secrets_manager_access_token_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AccessConfiguration:
+def _deserialize_json(data: dict) -> AccessConfiguration:
     out: AccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AccessType") is not None:
         import capo_mediatailor.types.access_type
 
-        out["access_type"] = capo_mediatailor.types.access_type.deserialize_json(
+        out["access_type"] = capo_mediatailor.types.access_type._deserialize_json(
             data["AccessType"]
         )
     if data.get("SecretsManagerAccessTokenConfiguration") is not None:
         import capo_mediatailor.types.secrets_manager_access_token_configuration
 
         out["secrets_manager_access_token_configuration"] = (
-            capo_mediatailor.types.secrets_manager_access_token_configuration.deserialize_json(
+            capo_mediatailor.types.secrets_manager_access_token_configuration._deserialize_json(
                 data["SecretsManagerAccessTokenConfiguration"]
             )
         )

@@ -17,18 +17,20 @@ class AgentInputMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgentInputMessage) -> dict:
+def _serialize_aws_json_1_0(value: AgentInputMessage) -> dict:
     out: dict = {}
     out["Body"] = value["body"]
     import capo_healthlake.types.agent_input_message_type
 
-    out["Type"] = capo_healthlake.types.agent_input_message_type.serialize_aws_json_1_0(
-        value["type"]
+    out["Type"] = (
+        capo_healthlake.types.agent_input_message_type._serialize_aws_json_1_0(
+            value["type"]
+        )
     )
     return out
 
 
-def redact_sensitive(value: AgentInputMessage) -> dict[str, Any]:
+def _redact_sensitive(value: AgentInputMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

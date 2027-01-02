@@ -22,7 +22,7 @@ class ListFindingAggregationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFindingAggregationsResponse:
+def _deserialize_json(data: dict) -> ListFindingAggregationsResponse:
     out: ListFindingAggregationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("aggregationType") is not None:
         out["aggregation_type"] = data["aggregationType"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ListFindingAggregationsResponse:
         import capo_inspector2.types.aggregation_response_list
 
         out["responses"] = (
-            capo_inspector2.types.aggregation_response_list.deserialize_json(
+            capo_inspector2.types.aggregation_response_list._deserialize_json(
                 data["responses"]
             )
         )

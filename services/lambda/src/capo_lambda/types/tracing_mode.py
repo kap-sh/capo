@@ -9,9 +9,9 @@ TracingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TracingMode) -> str:
+def _serialize_json(value: TracingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TracingMode:
+def _deserialize_json(data: str) -> TracingMode:
     return cast(TracingMode, data)

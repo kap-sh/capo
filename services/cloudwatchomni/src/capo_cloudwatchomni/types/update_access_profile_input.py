@@ -22,7 +22,7 @@ class UpdateAccessProfileInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAccessProfileInput) -> dict:
+def _serialize_cbor(value: UpdateAccessProfileInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["profileId"] = value["profile_id"]

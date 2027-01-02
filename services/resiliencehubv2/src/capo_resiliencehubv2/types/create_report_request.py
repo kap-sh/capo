@@ -21,12 +21,12 @@ class CreateReportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateReportRequest) -> dict:
+def _serialize_json(value: CreateReportRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     import capo_resiliencehubv2.types.report_type
 
-    out["reportType"] = capo_resiliencehubv2.types.report_type.serialize_json(
+    out["reportType"] = capo_resiliencehubv2.types.report_type._serialize_json(
         value["report_type"]
     )
     if "test_run_id" in value:

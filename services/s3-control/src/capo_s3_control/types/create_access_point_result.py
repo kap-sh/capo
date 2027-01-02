@@ -21,7 +21,7 @@ class CreateAccessPointResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateAccessPointResult:
+def _deserialize_xml(el: Element) -> CreateAccessPointResult:
     out: CreateAccessPointResult = {}  # type: ignore[typeddict-item]
     child_access_point_arn = el.find("AccessPointArn")
     if child_access_point_arn is not None:

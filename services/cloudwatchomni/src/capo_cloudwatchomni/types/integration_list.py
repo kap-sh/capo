@@ -9,12 +9,12 @@ IntegrationList: TypeAlias = list["capo_cloudwatchomni.types.integration.Integra
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> IntegrationList:
+def _deserialize_cbor(data: list) -> IntegrationList:
     import capo_cloudwatchomni.types.integration
 
     out: IntegrationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.integration.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.integration._deserialize_cbor(item))
     return out

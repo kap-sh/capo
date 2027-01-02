@@ -11,7 +11,7 @@ ApplicationResourceAssociationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ApplicationResourceAssociationList:
+def _deserialize_aws_json_1_1(data: list) -> ApplicationResourceAssociationList:
     import capo_workspaces.types.application_resource_association
 
     out: ApplicationResourceAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ApplicationResourceAssociationList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.application_resource_association.deserialize_aws_json_1_1(
+            capo_workspaces.types.application_resource_association._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ApplicationResourceAssociationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ApplicationResourceAssociationList:
+def _deserialize_cbor(data: list) -> ApplicationResourceAssociationList:
     import capo_workspaces.types.application_resource_association
 
     out: ApplicationResourceAssociationList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ApplicationResourceAssociationList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.application_resource_association.deserialize_cbor(
+            capo_workspaces.types.application_resource_association._deserialize_cbor(
                 item
             )
         )

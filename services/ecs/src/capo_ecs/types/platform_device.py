@@ -17,12 +17,12 @@ class PlatformDevice(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlatformDevice) -> dict:
+def _serialize_aws_json_1_1(value: PlatformDevice) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     import capo_ecs.types.platform_device_type
 
-    out["type"] = capo_ecs.types.platform_device_type.serialize_aws_json_1_1(
+    out["type"] = capo_ecs.types.platform_device_type._serialize_aws_json_1_1(
         value["type"]
     )
     return out

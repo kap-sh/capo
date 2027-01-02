@@ -22,7 +22,7 @@ class VersionEntryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VersionEntryResponse:
+def _deserialize_json(data: dict) -> VersionEntryResponse:
     out: VersionEntryResponse = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> VersionEntryResponse:
     if data.get("action") is not None:
         import capo_dsql.types.version_action
 
-        out["action"] = capo_dsql.types.version_action.deserialize_json(data["action"])
+        out["action"] = capo_dsql.types.version_action._deserialize_json(data["action"])
     else:
         import typing
 
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> VersionEntryResponse:
     if data.get("status") is not None:
         import capo_dsql.types.version_status
 
-        out["status"] = capo_dsql.types.version_status.deserialize_json(data["status"])
+        out["status"] = capo_dsql.types.version_status._deserialize_json(data["status"])
     else:
         import typing
 

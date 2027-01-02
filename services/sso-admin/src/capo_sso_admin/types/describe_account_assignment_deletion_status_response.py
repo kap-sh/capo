@@ -16,7 +16,7 @@ class DescribeAccountAssignmentDeletionStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeAccountAssignmentDeletionStatusResponse:
     out: DescribeAccountAssignmentDeletionStatusResponse = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(
         import capo_sso_admin.types.account_assignment_operation_status
 
         out["account_assignment_deletion_status"] = (
-            capo_sso_admin.types.account_assignment_operation_status.deserialize_aws_json_1_1(
+            capo_sso_admin.types.account_assignment_operation_status._deserialize_aws_json_1_1(
                 data["AccountAssignmentDeletionStatus"]
             )
         )

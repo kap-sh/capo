@@ -22,7 +22,7 @@ ResourceStatus = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceStatus:
+def _deserialize_json(data: dict) -> ResourceStatus:
     out: ResourceStatus = {}  # type: ignore[typeddict-item]
     if data.get("ec2") is not None:
         out["ec2"] = data["ec2"]

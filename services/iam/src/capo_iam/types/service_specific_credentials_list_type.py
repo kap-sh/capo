@@ -13,18 +13,20 @@ ServiceSpecificCredentialsListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServiceSpecificCredentialsListType:
+def _deserialize_query(el: Element) -> ServiceSpecificCredentialsListType:
     import capo_iam.types.service_specific_credential_metadata
 
     out: ServiceSpecificCredentialsListType = []
     for child in el.findall("member"):
         out.append(
-            capo_iam.types.service_specific_credential_metadata.deserialize_query(child)
+            capo_iam.types.service_specific_credential_metadata._deserialize_query(
+                child
+            )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> ServiceSpecificCredentialsListType:
     import capo_iam.types.service_specific_credential_metadata
@@ -32,6 +34,8 @@ def deserialize_query_flat(
     out: ServiceSpecificCredentialsListType = []
     for child in parent.findall(tag):
         out.append(
-            capo_iam.types.service_specific_credential_metadata.deserialize_query(child)
+            capo_iam.types.service_specific_credential_metadata._deserialize_query(
+                child
+            )
         )
     return out

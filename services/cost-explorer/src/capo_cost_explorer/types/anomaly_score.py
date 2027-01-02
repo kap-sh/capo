@@ -16,7 +16,7 @@ class AnomalyScore(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AnomalyScore:
+def _deserialize_aws_json_1_1(data: dict) -> AnomalyScore:
     out: AnomalyScore = {}  # type: ignore[typeddict-item]
     if data.get("MaxScore") is not None:
         out["max_score"] = float(data["MaxScore"])

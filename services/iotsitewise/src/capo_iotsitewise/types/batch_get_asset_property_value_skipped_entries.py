@@ -11,7 +11,7 @@ BatchGetAssetPropertyValueSkippedEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetAssetPropertyValueSkippedEntries:
+def _deserialize_json(data: list) -> BatchGetAssetPropertyValueSkippedEntries:
     import capo_iotsitewise.types.batch_get_asset_property_value_skipped_entry
 
     out: BatchGetAssetPropertyValueSkippedEntries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchGetAssetPropertyValueSkippedEntries:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.batch_get_asset_property_value_skipped_entry.deserialize_json(
+            capo_iotsitewise.types.batch_get_asset_property_value_skipped_entry._deserialize_json(
                 item
             )
         )

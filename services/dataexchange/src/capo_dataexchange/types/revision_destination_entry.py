@@ -19,7 +19,7 @@ class RevisionDestinationEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevisionDestinationEntry) -> dict:
+def _serialize_json(value: RevisionDestinationEntry) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     if "key_pattern" in value:
@@ -28,7 +28,7 @@ def serialize_json(value: RevisionDestinationEntry) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RevisionDestinationEntry:
+def _deserialize_json(data: dict) -> RevisionDestinationEntry:
     out: RevisionDestinationEntry = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

@@ -17,13 +17,13 @@ class ListTargetsForPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTargetsForPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTargetsForPolicyResponse:
     out: ListTargetsForPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Targets") is not None:
         import capo_organizations.types.policy_targets
 
         out["targets"] = (
-            capo_organizations.types.policy_targets.deserialize_aws_json_1_1(
+            capo_organizations.types.policy_targets._deserialize_aws_json_1_1(
                 data["Targets"]
             )
         )

@@ -22,7 +22,7 @@ class CreateStateMachineAliasInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateStateMachineAliasInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateStateMachineAliasInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -30,14 +30,14 @@ def serialize_aws_json_1_0(value: CreateStateMachineAliasInput) -> dict:
     import capo_sfn.types.routing_configuration_list
 
     out["routingConfiguration"] = (
-        capo_sfn.types.routing_configuration_list.serialize_aws_json_1_0(
+        capo_sfn.types.routing_configuration_list._serialize_aws_json_1_0(
             value["routing_configuration"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CreateStateMachineAliasInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateStateMachineAliasInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -19,13 +19,13 @@ class ListScheduledAuditsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListScheduledAuditsResponse:
+def _deserialize_json(data: dict) -> ListScheduledAuditsResponse:
     out: ListScheduledAuditsResponse = {}  # type: ignore[typeddict-item]
     if data.get("scheduledAudits") is not None:
         import capo_iot.types.scheduled_audit_metadata_list
 
         out["scheduled_audits"] = (
-            capo_iot.types.scheduled_audit_metadata_list.deserialize_json(
+            capo_iot.types.scheduled_audit_metadata_list._deserialize_json(
                 data["scheduledAudits"]
             )
         )

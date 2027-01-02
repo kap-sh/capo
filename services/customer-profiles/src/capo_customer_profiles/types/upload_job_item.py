@@ -37,7 +37,7 @@ class UploadJobItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UploadJobItem:
+def _deserialize_json(data: dict) -> UploadJobItem:
     out: UploadJobItem = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -46,27 +46,29 @@ def deserialize_json(data: dict) -> UploadJobItem:
     if data.get("Status") is not None:
         import capo_customer_profiles.types.upload_job_status
 
-        out["status"] = capo_customer_profiles.types.upload_job_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_customer_profiles.types.upload_job_status._deserialize_json(
+                data["Status"]
+            )
         )
     if data.get("StatusReason") is not None:
         import capo_customer_profiles.types.status_reason
 
         out["status_reason"] = (
-            capo_customer_profiles.types.status_reason.deserialize_json(
+            capo_customer_profiles.types.status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("CompletedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["completed_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["completed_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CompletedAt"]
         )
     if data.get("DataExpiry") is not None:

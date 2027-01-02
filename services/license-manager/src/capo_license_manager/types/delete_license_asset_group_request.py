@@ -14,7 +14,7 @@ class DeleteLicenseAssetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLicenseAssetGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLicenseAssetGroupRequest) -> dict:
     out: dict = {}
     out["LicenseAssetGroupArn"] = value["license_asset_group_arn"]
     return out

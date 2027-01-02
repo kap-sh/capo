@@ -9,5 +9,5 @@ AvailabilityZoneList: TypeAlias = list["capo_dax.types.string.String"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AvailabilityZoneList) -> list:
+def _serialize_aws_json_1_1(value: AvailabilityZoneList) -> list:
     return list(value)

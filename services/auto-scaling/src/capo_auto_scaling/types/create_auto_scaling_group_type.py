@@ -180,7 +180,7 @@ class CreateAutoScalingGroupType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateAutoScalingGroupType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -198,13 +198,13 @@ def serialize_query(
     if "launch_template" in value:
         import capo_auto_scaling.types.launch_template_specification
 
-        capo_auto_scaling.types.launch_template_specification.serialize_query(
+        capo_auto_scaling.types.launch_template_specification._serialize_query(
             value["launch_template"], pairs, f"{key_prefix}LaunchTemplate"
         )
     if "mixed_instances_policy" in value:
         import capo_auto_scaling.types.mixed_instances_policy
 
-        capo_auto_scaling.types.mixed_instances_policy.serialize_query(
+        capo_auto_scaling.types.mixed_instances_policy._serialize_query(
             value["mixed_instances_policy"], pairs, f"{key_prefix}MixedInstancesPolicy"
         )
     if "instance_id" in value:
@@ -220,25 +220,25 @@ def serialize_query(
     if "availability_zones" in value:
         import capo_auto_scaling.types.availability_zones
 
-        capo_auto_scaling.types.availability_zones.serialize_query(
+        capo_auto_scaling.types.availability_zones._serialize_query(
             value["availability_zones"], pairs, f"{key_prefix}AvailabilityZones"
         )
     if "availability_zone_ids" in value:
         import capo_auto_scaling.types.availability_zone_ids
 
-        capo_auto_scaling.types.availability_zone_ids.serialize_query(
+        capo_auto_scaling.types.availability_zone_ids._serialize_query(
             value["availability_zone_ids"], pairs, f"{key_prefix}AvailabilityZoneIds"
         )
     if "load_balancer_names" in value:
         import capo_auto_scaling.types.load_balancer_names
 
-        capo_auto_scaling.types.load_balancer_names.serialize_query(
+        capo_auto_scaling.types.load_balancer_names._serialize_query(
             value["load_balancer_names"], pairs, f"{key_prefix}LoadBalancerNames"
         )
     if "target_group_ar_ns" in value:
         import capo_auto_scaling.types.target_group_ar_ns
 
-        capo_auto_scaling.types.target_group_ar_ns.serialize_query(
+        capo_auto_scaling.types.target_group_ar_ns._serialize_query(
             value["target_group_ar_ns"], pairs, f"{key_prefix}TargetGroupARNs"
         )
     if "health_check_type" in value:
@@ -259,7 +259,7 @@ def serialize_query(
     if "termination_policies" in value:
         import capo_auto_scaling.types.termination_policies
 
-        capo_auto_scaling.types.termination_policies.serialize_query(
+        capo_auto_scaling.types.termination_policies._serialize_query(
             value["termination_policies"], pairs, f"{key_prefix}TerminationPolicies"
         )
     if "new_instances_protected_from_scale_in" in value:
@@ -279,7 +279,7 @@ def serialize_query(
     if "lifecycle_hook_specification_list" in value:
         import capo_auto_scaling.types.lifecycle_hook_specifications
 
-        capo_auto_scaling.types.lifecycle_hook_specifications.serialize_query(
+        capo_auto_scaling.types.lifecycle_hook_specifications._serialize_query(
             value["lifecycle_hook_specification_list"],
             pairs,
             f"{key_prefix}LifecycleHookSpecificationList",
@@ -287,13 +287,13 @@ def serialize_query(
     if "deletion_protection" in value:
         import capo_auto_scaling.types.deletion_protection
 
-        capo_auto_scaling.types.deletion_protection.serialize_query(
+        capo_auto_scaling.types.deletion_protection._serialize_query(
             value["deletion_protection"], pairs, f"{key_prefix}DeletionProtection"
         )
     if "tags" in value:
         import capo_auto_scaling.types.tags
 
-        capo_auto_scaling.types.tags.serialize_query(
+        capo_auto_scaling.types.tags._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "service_linked_role_arn" in value:
@@ -320,13 +320,13 @@ def serialize_query(
     if "traffic_sources" in value:
         import capo_auto_scaling.types.traffic_sources
 
-        capo_auto_scaling.types.traffic_sources.serialize_query(
+        capo_auto_scaling.types.traffic_sources._serialize_query(
             value["traffic_sources"], pairs, f"{key_prefix}TrafficSources"
         )
     if "instance_maintenance_policy" in value:
         import capo_auto_scaling.types.instance_maintenance_policy
 
-        capo_auto_scaling.types.instance_maintenance_policy.serialize_query(
+        capo_auto_scaling.types.instance_maintenance_policy._serialize_query(
             value["instance_maintenance_policy"],
             pairs,
             f"{key_prefix}InstanceMaintenancePolicy",
@@ -334,7 +334,7 @@ def serialize_query(
     if "availability_zone_distribution" in value:
         import capo_auto_scaling.types.availability_zone_distribution
 
-        capo_auto_scaling.types.availability_zone_distribution.serialize_query(
+        capo_auto_scaling.types.availability_zone_distribution._serialize_query(
             value["availability_zone_distribution"],
             pairs,
             f"{key_prefix}AvailabilityZoneDistribution",
@@ -342,7 +342,7 @@ def serialize_query(
     if "availability_zone_impairment_policy" in value:
         import capo_auto_scaling.types.availability_zone_impairment_policy
 
-        capo_auto_scaling.types.availability_zone_impairment_policy.serialize_query(
+        capo_auto_scaling.types.availability_zone_impairment_policy._serialize_query(
             value["availability_zone_impairment_policy"],
             pairs,
             f"{key_prefix}AvailabilityZoneImpairmentPolicy",
@@ -357,7 +357,7 @@ def serialize_query(
     if "capacity_reservation_specification" in value:
         import capo_auto_scaling.types.capacity_reservation_specification
 
-        capo_auto_scaling.types.capacity_reservation_specification.serialize_query(
+        capo_auto_scaling.types.capacity_reservation_specification._serialize_query(
             value["capacity_reservation_specification"],
             pairs,
             f"{key_prefix}CapacityReservationSpecification",
@@ -365,7 +365,7 @@ def serialize_query(
     if "instance_lifecycle_policy" in value:
         import capo_auto_scaling.types.instance_lifecycle_policy
 
-        capo_auto_scaling.types.instance_lifecycle_policy.serialize_query(
+        capo_auto_scaling.types.instance_lifecycle_policy._serialize_query(
             value["instance_lifecycle_policy"],
             pairs,
             f"{key_prefix}InstanceLifecyclePolicy",
@@ -373,6 +373,6 @@ def serialize_query(
     if "operator" in value:
         import capo_auto_scaling.types.operator
 
-        capo_auto_scaling.types.operator.serialize_query(
+        capo_auto_scaling.types.operator._serialize_query(
             value["operator"], pairs, f"{key_prefix}Operator"
         )

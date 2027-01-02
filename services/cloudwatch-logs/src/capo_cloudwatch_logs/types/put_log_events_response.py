@@ -26,7 +26,7 @@ class PutLogEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutLogEventsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutLogEventsResponse:
     out: PutLogEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextSequenceToken") is not None:
         out["next_sequence_token"] = data["nextSequenceToken"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutLogEventsResponse:
         import capo_cloudwatch_logs.types.rejected_log_events_info
 
         out["rejected_log_events_info"] = (
-            capo_cloudwatch_logs.types.rejected_log_events_info.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.rejected_log_events_info._deserialize_aws_json_1_1(
                 data["rejectedLogEventsInfo"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutLogEventsResponse:
         import capo_cloudwatch_logs.types.rejected_entity_info
 
         out["rejected_entity_info"] = (
-            capo_cloudwatch_logs.types.rejected_entity_info.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.rejected_entity_info._deserialize_aws_json_1_1(
                 data["rejectedEntityInfo"]
             )
         )

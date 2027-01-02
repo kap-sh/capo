@@ -7,5 +7,5 @@ LastModificationDate: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: float) -> LastModificationDate:
+def _deserialize_json(data: float) -> LastModificationDate:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

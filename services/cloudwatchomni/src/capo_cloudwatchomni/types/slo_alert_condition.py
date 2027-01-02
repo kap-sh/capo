@@ -30,7 +30,7 @@ SloAlertCondition: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloAlertCondition) -> dict:
+def _serialize_cbor(value: SloAlertCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SloAlertCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_cbor(value: SloAlertCondition) -> dict:
         import capo_cloudwatchomni.types.slo_burn_rate_condition
 
         return {
-            "burnRate": capo_cloudwatchomni.types.slo_burn_rate_condition.serialize_cbor(
+            "burnRate": capo_cloudwatchomni.types.slo_burn_rate_condition._serialize_cbor(
                 value["burnRate"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_cbor(value: SloAlertCondition) -> dict:
         import capo_cloudwatchomni.types.slo_error_budget_condition
 
         return {
-            "errorBudget": capo_cloudwatchomni.types.slo_error_budget_condition.serialize_cbor(
+            "errorBudget": capo_cloudwatchomni.types.slo_error_budget_condition._serialize_cbor(
                 value["errorBudget"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_cbor(value: SloAlertCondition) -> dict:
         raise SerializationError("SloAlertCondition: no variant present")
 
 
-def deserialize_cbor(data: dict) -> SloAlertCondition:
+def _deserialize_cbor(data: dict) -> SloAlertCondition:
     if data.get("burnRate") is not None:
         import capo_cloudwatchomni.types.slo_burn_rate_condition
 
         return {
-            "burnRate": capo_cloudwatchomni.types.slo_burn_rate_condition.deserialize_cbor(
+            "burnRate": capo_cloudwatchomni.types.slo_burn_rate_condition._deserialize_cbor(
                 data["burnRate"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> SloAlertCondition:
         import capo_cloudwatchomni.types.slo_error_budget_condition
 
         return {
-            "errorBudget": capo_cloudwatchomni.types.slo_error_budget_condition.deserialize_cbor(
+            "errorBudget": capo_cloudwatchomni.types.slo_error_budget_condition._deserialize_cbor(
                 data["errorBudget"]
             )
         }

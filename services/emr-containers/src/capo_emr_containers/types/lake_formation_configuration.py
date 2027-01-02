@@ -26,7 +26,7 @@ class LakeFormationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LakeFormationConfiguration) -> dict:
+def _serialize_json(value: LakeFormationConfiguration) -> dict:
     out: dict = {}
     if "authorized_session_tag_value" in value:
         out["authorizedSessionTagValue"] = value["authorized_session_tag_value"]
@@ -34,7 +34,7 @@ def serialize_json(value: LakeFormationConfiguration) -> dict:
         import capo_emr_containers.types.secure_namespace_info
 
         out["secureNamespaceInfo"] = (
-            capo_emr_containers.types.secure_namespace_info.serialize_json(
+            capo_emr_containers.types.secure_namespace_info._serialize_json(
                 value["secure_namespace_info"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: LakeFormationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LakeFormationConfiguration:
+def _deserialize_json(data: dict) -> LakeFormationConfiguration:
     out: LakeFormationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("authorizedSessionTagValue") is not None:
         out["authorized_session_tag_value"] = data["authorizedSessionTagValue"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> LakeFormationConfiguration:
         import capo_emr_containers.types.secure_namespace_info
 
         out["secure_namespace_info"] = (
-            capo_emr_containers.types.secure_namespace_info.deserialize_json(
+            capo_emr_containers.types.secure_namespace_info._deserialize_json(
                 data["secureNamespaceInfo"]
             )
         )

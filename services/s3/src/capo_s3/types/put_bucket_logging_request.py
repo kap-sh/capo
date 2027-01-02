@@ -30,10 +30,10 @@ class PutBucketLoggingRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutBucketLoggingRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PutBucketLoggingRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.bucket_logging_status
 
-    capo_s3.types.bucket_logging_status.serialize_xml(
+    capo_s3.types.bucket_logging_status._serialize_xml(
         value["bucket_logging_status"], el, "BucketLoggingStatus"
     )

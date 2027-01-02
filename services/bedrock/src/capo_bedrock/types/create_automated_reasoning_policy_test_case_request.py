@@ -37,7 +37,7 @@ class CreateAutomatedReasoningPolicyTestCaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAutomatedReasoningPolicyTestCaseRequest) -> dict:
+def _serialize_json(value: CreateAutomatedReasoningPolicyTestCaseRequest) -> dict:
     out: dict = {}
     out["guardContent"] = value["guard_content"]
     if "query_content" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: CreateAutomatedReasoningPolicyTestCaseRequest) -> dict
     import capo_bedrock.types.automated_reasoning_check_result
 
     out["expectedAggregatedFindingsResult"] = (
-        capo_bedrock.types.automated_reasoning_check_result.serialize_json(
+        capo_bedrock.types.automated_reasoning_check_result._serialize_json(
             value["expected_aggregated_findings_result"]
         )
     )
@@ -64,7 +64,7 @@ def serialize_json(value: CreateAutomatedReasoningPolicyTestCaseRequest) -> dict
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateAutomatedReasoningPolicyTestCaseRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

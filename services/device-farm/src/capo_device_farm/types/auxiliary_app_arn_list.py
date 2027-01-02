@@ -11,5 +11,5 @@ AuxiliaryAppArnList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuxiliaryAppArnList) -> list:
+def _serialize_aws_json_1_1(value: AuxiliaryAppArnList) -> list:
     return list(value)

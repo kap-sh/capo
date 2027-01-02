@@ -19,11 +19,11 @@ class TieringConfigurationInputForUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TieringConfigurationInputForUpdate) -> dict:
+def _serialize_json(value: TieringConfigurationInputForUpdate) -> dict:
     out: dict = {}
     import capo_backup.types.resource_selections
 
-    out["ResourceSelection"] = capo_backup.types.resource_selections.serialize_json(
+    out["ResourceSelection"] = capo_backup.types.resource_selections._serialize_json(
         value["resource_selection"]
     )
     out["BackupVaultName"] = value["backup_vault_name"]

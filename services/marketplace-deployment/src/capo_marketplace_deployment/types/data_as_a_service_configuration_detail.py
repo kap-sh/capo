@@ -14,13 +14,13 @@ class DataAsAServiceConfigurationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAsAServiceConfigurationDetail) -> dict:
+def _serialize_json(value: DataAsAServiceConfigurationDetail) -> dict:
     out: dict = {}
     out["fulfillmentUrl"] = value["fulfillment_url"]
     return out
 
 
-def deserialize_json(data: dict) -> DataAsAServiceConfigurationDetail:
+def _deserialize_json(data: dict) -> DataAsAServiceConfigurationDetail:
     out: DataAsAServiceConfigurationDetail = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentUrl") is not None:
         out["fulfillment_url"] = data["fulfillmentUrl"]

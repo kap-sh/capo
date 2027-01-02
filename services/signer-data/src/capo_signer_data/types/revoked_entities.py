@@ -9,5 +9,5 @@ RevokedEntities: TypeAlias = list["capo_signer_data.types.revoked_entity.Revoked
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RevokedEntities:
+def _deserialize_json(data: list) -> RevokedEntities:
     return [item for item in data if item is not None]

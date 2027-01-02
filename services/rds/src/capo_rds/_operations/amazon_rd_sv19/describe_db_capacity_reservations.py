@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBCapacityReservationNotFound":
-            raise capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault.from_query(
+            raise capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_rds.types.describe_db_capacity_reservations_response.DescribeDBCapacityReservationsResponse:
     root = fromstring(response.read())
     result = root.find("DescribeDBCapacityReservationsResult")
-    out: capo_rds.types.describe_db_capacity_reservations_response.DescribeDBCapacityReservationsResponse = capo_rds.types.describe_db_capacity_reservations_response.deserialize_query(
+    out: capo_rds.types.describe_db_capacity_reservations_response.DescribeDBCapacityReservationsResponse = capo_rds.types.describe_db_capacity_reservations_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_rds.types.describe_db_capacity_reservations_response.DescribeDBCapacityReservationsResponse:
     root = fromstring(await response.aread())
     result = root.find("DescribeDBCapacityReservationsResult")
-    out: capo_rds.types.describe_db_capacity_reservations_response.DescribeDBCapacityReservationsResponse = capo_rds.types.describe_db_capacity_reservations_response.deserialize_query(
+    out: capo_rds.types.describe_db_capacity_reservations_response.DescribeDBCapacityReservationsResponse = capo_rds.types.describe_db_capacity_reservations_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBCapacityReservations"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_db_capacity_reservations_request.serialize_query(
+    capo_rds.types.describe_db_capacity_reservations_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

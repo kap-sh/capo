@@ -23,7 +23,7 @@ class DescribeConnectionProposalResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeConnectionProposalResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeConnectionProposalResponse:
     out: DescribeConnectionProposalResponse = {}  # type: ignore[typeddict-item]
     if data.get("bandwidth") is not None:
         out["bandwidth"] = data["bandwidth"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeConnectionProposalResponse:
     if data.get("provider") is not None:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.deserialize_aws_json_1_0(
+        out["provider"] = capo_interconnect.types.provider._deserialize_aws_json_1_0(
             data["provider"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeConnectionProposalResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeConnectionProposalResponse:
+def _deserialize_cbor(data: dict) -> DescribeConnectionProposalResponse:
     out: DescribeConnectionProposalResponse = {}  # type: ignore[typeddict-item]
     if data.get("bandwidth") is not None:
         out["bandwidth"] = data["bandwidth"]
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> DescribeConnectionProposalResponse:
     if data.get("provider") is not None:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.deserialize_cbor(
+        out["provider"] = capo_interconnect.types.provider._deserialize_cbor(
             data["provider"]
         )
     else:

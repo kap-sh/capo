@@ -34,7 +34,7 @@ class ServiceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ServiceSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ServiceSummary:
     out: ServiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceSummary:
         import capo_proton.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceSummary:
         import capo_proton.types._prelude.timestamp
 
         out["last_modified_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastModifiedAt"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceSummary:
     return out
 
 
-def redact_sensitive(value: ServiceSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

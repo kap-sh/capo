@@ -16,7 +16,7 @@ class AnnotationConsolidationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnnotationConsolidationConfig) -> dict:
+def _serialize_aws_json_1_1(value: AnnotationConsolidationConfig) -> dict:
     out: dict = {}
     if "annotation_consolidation_lambda_arn" in value:
         out["AnnotationConsolidationLambdaArn"] = value[
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: AnnotationConsolidationConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AnnotationConsolidationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AnnotationConsolidationConfig:
     out: AnnotationConsolidationConfig = {}  # type: ignore[typeddict-item]
     if data.get("AnnotationConsolidationLambdaArn") is not None:
         out["annotation_consolidation_lambda_arn"] = data[

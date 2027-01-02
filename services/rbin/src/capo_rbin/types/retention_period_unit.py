@@ -6,9 +6,9 @@ RetentionPeriodUnit: TypeAlias = Literal["DAYS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetentionPeriodUnit) -> str:
+def _serialize_json(value: RetentionPeriodUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RetentionPeriodUnit:
+def _deserialize_json(data: str) -> RetentionPeriodUnit:
     return cast(RetentionPeriodUnit, data)

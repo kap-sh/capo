@@ -16,13 +16,13 @@ class SheetImageStaticFileSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetImageStaticFileSource) -> dict:
+def _serialize_json(value: SheetImageStaticFileSource) -> dict:
     out: dict = {}
     out["StaticFileId"] = value["static_file_id"]
     return out
 
 
-def deserialize_json(data: dict) -> SheetImageStaticFileSource:
+def _deserialize_json(data: dict) -> SheetImageStaticFileSource:
     out: SheetImageStaticFileSource = {}  # type: ignore[typeddict-item]
     if data.get("StaticFileId") is not None:
         out["static_file_id"] = data["StaticFileId"]

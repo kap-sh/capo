@@ -10,9 +10,9 @@ H265Deblocking: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265Deblocking) -> str:
+def _serialize_json(value: H265Deblocking) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265Deblocking:
+def _deserialize_json(data: str) -> H265Deblocking:
     return cast(H265Deblocking, data)

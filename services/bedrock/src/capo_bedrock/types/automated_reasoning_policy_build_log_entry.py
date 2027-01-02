@@ -20,13 +20,13 @@ class AutomatedReasoningPolicyBuildLogEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildLogEntry:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildLogEntry:
     out: AutomatedReasoningPolicyBuildLogEntry = {}  # type: ignore[typeddict-item]
     if data.get("annotation") is not None:
         import capo_bedrock.types.automated_reasoning_policy_annotation
 
         out["annotation"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotation.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_annotation._deserialize_json(
                 data["annotation"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildLogEntry:
         import capo_bedrock.types.automated_reasoning_policy_annotation_status
 
         out["status"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotation_status.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_annotation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildLogEntry:
         import capo_bedrock.types.automated_reasoning_policy_build_step_list
 
         out["build_steps"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_step_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_step_list._deserialize_json(
                 data["buildSteps"]
             )
         )
@@ -60,13 +60,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildLogEntry:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyBuildLogEntry) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyBuildLogEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "annotation" in value:
         import capo_bedrock.types.automated_reasoning_policy_annotation
 
         out["annotation"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_annotation._redact_sensitive(
                 value["annotation"]
             )
         )
@@ -74,7 +74,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyBuildLogEntry) -> dict[str, 
         import capo_bedrock.types.automated_reasoning_policy_build_step_list
 
         out["build_steps"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_step_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_build_step_list._redact_sensitive(
                 value["build_steps"]
             )
         )

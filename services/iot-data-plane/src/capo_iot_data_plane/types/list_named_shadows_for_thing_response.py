@@ -20,12 +20,12 @@ class ListNamedShadowsForThingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNamedShadowsForThingResponse:
+def _deserialize_json(data: dict) -> ListNamedShadowsForThingResponse:
     out: ListNamedShadowsForThingResponse = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_iot_data_plane.types.named_shadow_list
 
-        out["results"] = capo_iot_data_plane.types.named_shadow_list.deserialize_json(
+        out["results"] = capo_iot_data_plane.types.named_shadow_list._deserialize_json(
             data["results"]
         )
     if data.get("nextToken") is not None:

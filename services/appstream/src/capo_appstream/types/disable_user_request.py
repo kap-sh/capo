@@ -19,7 +19,7 @@ class DisableUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisableUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisableUserRequest) -> dict:
     out: dict = {}
     if "user_name" in value:
         out["UserName"] = value["user_name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: DisableUserRequest) -> dict:
         import capo_appstream.types.authentication_type
 
         out["AuthenticationType"] = (
-            capo_appstream.types.authentication_type.serialize_aws_json_1_1(
+            capo_appstream.types.authentication_type._serialize_aws_json_1_1(
                 value["authentication_type"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DisableUserRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisableUserRequest) -> dict:
+def _serialize_cbor(value: DisableUserRequest) -> dict:
     out: dict = {}
     if "user_name" in value:
         out["UserName"] = value["user_name"]
@@ -43,14 +43,14 @@ def serialize_cbor(value: DisableUserRequest) -> dict:
         import capo_appstream.types.authentication_type
 
         out["AuthenticationType"] = (
-            capo_appstream.types.authentication_type.serialize_cbor(
+            capo_appstream.types.authentication_type._serialize_cbor(
                 value["authentication_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DisableUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DisableUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_name" in value:
         out["user_name"] = "*** Sensitive Data Redacted ***"

@@ -14,9 +14,9 @@ DataSourceSyncJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceSyncJobStatus) -> str:
+def _serialize_json(value: DataSourceSyncJobStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataSourceSyncJobStatus:
+def _deserialize_json(data: str) -> DataSourceSyncJobStatus:
     return cast(DataSourceSyncJobStatus, data)

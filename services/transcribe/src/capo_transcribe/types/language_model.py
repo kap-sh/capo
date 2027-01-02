@@ -46,21 +46,21 @@ class LanguageModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LanguageModel:
+def _deserialize_aws_json_1_1(data: dict) -> LanguageModel:
     out: LanguageModel = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
     if data.get("CreateTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["create_time"] = capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+        out["create_time"] = capo_transcribe.types.date_time._deserialize_aws_json_1_1(
             data["CreateTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_transcribe.types.date_time
 
         out["last_modified_time"] = (
-            capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+            capo_transcribe.types.date_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> LanguageModel:
         import capo_transcribe.types.clm_language_code
 
         out["language_code"] = (
-            capo_transcribe.types.clm_language_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.clm_language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> LanguageModel:
         import capo_transcribe.types.base_model_name
 
         out["base_model_name"] = (
-            capo_transcribe.types.base_model_name.deserialize_aws_json_1_1(
+            capo_transcribe.types.base_model_name._deserialize_aws_json_1_1(
                 data["BaseModelName"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> LanguageModel:
         import capo_transcribe.types.model_status
 
         out["model_status"] = (
-            capo_transcribe.types.model_status.deserialize_aws_json_1_1(
+            capo_transcribe.types.model_status._deserialize_aws_json_1_1(
                 data["ModelStatus"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> LanguageModel:
         import capo_transcribe.types.input_data_config
 
         out["input_data_config"] = (
-            capo_transcribe.types.input_data_config.deserialize_aws_json_1_1(
+            capo_transcribe.types.input_data_config._deserialize_aws_json_1_1(
                 data["InputDataConfig"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> LanguageModel:
         import capo_transcribe.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_transcribe.types.encryption_configuration.deserialize_aws_json_1_1(
+            capo_transcribe.types.encryption_configuration._deserialize_aws_json_1_1(
                 data["EncryptionConfiguration"]
             )
         )
@@ -112,38 +112,42 @@ def deserialize_aws_json_1_1(data: dict) -> LanguageModel:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LanguageModel:
+def _deserialize_cbor(data: dict) -> LanguageModel:
     out: LanguageModel = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
     if data.get("CreateTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["create_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["create_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["CreateTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["last_modified_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["last_modified_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["LastModifiedTime"]
         )
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.clm_language_code
 
-        out["language_code"] = capo_transcribe.types.clm_language_code.deserialize_cbor(
-            data["LanguageCode"]
+        out["language_code"] = (
+            capo_transcribe.types.clm_language_code._deserialize_cbor(
+                data["LanguageCode"]
+            )
         )
     if data.get("BaseModelName") is not None:
         import capo_transcribe.types.base_model_name
 
-        out["base_model_name"] = capo_transcribe.types.base_model_name.deserialize_cbor(
-            data["BaseModelName"]
+        out["base_model_name"] = (
+            capo_transcribe.types.base_model_name._deserialize_cbor(
+                data["BaseModelName"]
+            )
         )
     if data.get("ModelStatus") is not None:
         import capo_transcribe.types.model_status
 
-        out["model_status"] = capo_transcribe.types.model_status.deserialize_cbor(
+        out["model_status"] = capo_transcribe.types.model_status._deserialize_cbor(
             data["ModelStatus"]
         )
     if data.get("UpgradeAvailability") is not None:
@@ -154,7 +158,7 @@ def deserialize_cbor(data: dict) -> LanguageModel:
         import capo_transcribe.types.input_data_config
 
         out["input_data_config"] = (
-            capo_transcribe.types.input_data_config.deserialize_cbor(
+            capo_transcribe.types.input_data_config._deserialize_cbor(
                 data["InputDataConfig"]
             )
         )
@@ -162,7 +166,7 @@ def deserialize_cbor(data: dict) -> LanguageModel:
         import capo_transcribe.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_transcribe.types.encryption_configuration.deserialize_cbor(
+            capo_transcribe.types.encryption_configuration._deserialize_cbor(
                 data["EncryptionConfiguration"]
             )
         )

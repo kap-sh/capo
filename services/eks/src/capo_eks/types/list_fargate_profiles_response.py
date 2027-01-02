@@ -17,12 +17,12 @@ class ListFargateProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFargateProfilesResponse:
+def _deserialize_json(data: dict) -> ListFargateProfilesResponse:
     out: ListFargateProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("fargateProfileNames") is not None:
         import capo_eks.types.string_list
 
-        out["fargate_profile_names"] = capo_eks.types.string_list.deserialize_json(
+        out["fargate_profile_names"] = capo_eks.types.string_list._deserialize_json(
             data["fargateProfileNames"]
         )
     if data.get("nextToken") is not None:

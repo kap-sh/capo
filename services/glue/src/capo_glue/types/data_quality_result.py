@@ -68,7 +68,7 @@ class DataQualityResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataQualityResult:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityResult:
     out: DataQualityResult = {}  # type: ignore[typeddict-item]
     if data.get("ResultId") is not None:
         out["result_id"] = data["ResultId"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityResult:
         import capo_glue.types.data_quality_evaluation_run_mode
 
         out["evaluation_run_mode"] = (
-            capo_glue.types.data_quality_evaluation_run_mode.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_run_mode._deserialize_aws_json_1_1(
                 data["EvaluationRunMode"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityResult:
     if data.get("DataSource") is not None:
         import capo_glue.types.data_source
 
-        out["data_source"] = capo_glue.types.data_source.deserialize_aws_json_1_1(
+        out["data_source"] = capo_glue.types.data_source._deserialize_aws_json_1_1(
             data["DataSource"]
         )
     if data.get("RulesetName") is not None:
@@ -99,13 +99,13 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityResult:
     if data.get("StartedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["started_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["started_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["StartedOn"]
         )
     if data.get("CompletedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["completed_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["completed_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CompletedOn"]
         )
     if data.get("JobName") is not None:
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityResult:
         import capo_glue.types.data_quality_rule_results
 
         out["rule_results"] = (
-            capo_glue.types.data_quality_rule_results.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_rule_results._deserialize_aws_json_1_1(
                 data["RuleResults"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityResult:
         import capo_glue.types.data_quality_analyzer_results
 
         out["analyzer_results"] = (
-            capo_glue.types.data_quality_analyzer_results.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_analyzer_results._deserialize_aws_json_1_1(
                 data["AnalyzerResults"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityResult:
         import capo_glue.types.data_quality_observations
 
         out["observations"] = (
-            capo_glue.types.data_quality_observations.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_observations._deserialize_aws_json_1_1(
                 data["Observations"]
             )
         )
@@ -142,20 +142,20 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityResult:
         import capo_glue.types.data_quality_aggregated_metrics
 
         out["aggregated_metrics"] = (
-            capo_glue.types.data_quality_aggregated_metrics.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_aggregated_metrics._deserialize_aws_json_1_1(
                 data["AggregatedMetrics"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataQualityResult) -> dict[str, Any]:
+def _redact_sensitive(value: DataQualityResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rule_results" in value:
         import capo_glue.types.data_quality_rule_results
 
         out["rule_results"] = (
-            capo_glue.types.data_quality_rule_results.redact_sensitive(
+            capo_glue.types.data_quality_rule_results._redact_sensitive(
                 value["rule_results"]
             )
         )
@@ -163,7 +163,7 @@ def redact_sensitive(value: DataQualityResult) -> dict[str, Any]:
         import capo_glue.types.data_quality_analyzer_results
 
         out["analyzer_results"] = (
-            capo_glue.types.data_quality_analyzer_results.redact_sensitive(
+            capo_glue.types.data_quality_analyzer_results._redact_sensitive(
                 value["analyzer_results"]
             )
         )
@@ -171,7 +171,7 @@ def redact_sensitive(value: DataQualityResult) -> dict[str, Any]:
         import capo_glue.types.data_quality_observations
 
         out["observations"] = (
-            capo_glue.types.data_quality_observations.redact_sensitive(
+            capo_glue.types.data_quality_observations._redact_sensitive(
                 value["observations"]
             )
         )

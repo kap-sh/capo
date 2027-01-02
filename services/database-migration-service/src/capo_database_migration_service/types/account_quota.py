@@ -21,7 +21,7 @@ class AccountQuota(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccountQuota:
+def _deserialize_aws_json_1_1(data: dict) -> AccountQuota:
     out: AccountQuota = {}  # type: ignore[typeddict-item]
     if data.get("AccountQuotaName") is not None:
         out["account_quota_name"] = data["AccountQuotaName"]

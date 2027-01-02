@@ -46,7 +46,7 @@ class DomainSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DomainSummary:
+def _deserialize_aws_json_1_0(data: dict) -> DomainSummary:
     out: DomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainId") is not None:
         out["domain_id"] = data["DomainId"]
@@ -62,27 +62,27 @@ def deserialize_aws_json_1_0(data: dict) -> DomainSummary:
         import capo_voice_id.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_voice_id.types.server_side_encryption_configuration.deserialize_aws_json_1_0(
+            capo_voice_id.types.server_side_encryption_configuration._deserialize_aws_json_1_0(
                 data["ServerSideEncryptionConfiguration"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_voice_id.types.timestamp
 
-        out["created_at"] = capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_voice_id.types.timestamp
 
-        out["updated_at"] = capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     if data.get("ServerSideEncryptionUpdateDetails") is not None:
         import capo_voice_id.types.server_side_encryption_update_details
 
         out["server_side_encryption_update_details"] = (
-            capo_voice_id.types.server_side_encryption_update_details.deserialize_aws_json_1_0(
+            capo_voice_id.types.server_side_encryption_update_details._deserialize_aws_json_1_0(
                 data["ServerSideEncryptionUpdateDetails"]
             )
         )
@@ -90,14 +90,14 @@ def deserialize_aws_json_1_0(data: dict) -> DomainSummary:
         import capo_voice_id.types.watchlist_details
 
         out["watchlist_details"] = (
-            capo_voice_id.types.watchlist_details.deserialize_aws_json_1_0(
+            capo_voice_id.types.watchlist_details._deserialize_aws_json_1_0(
                 data["WatchlistDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DomainSummary) -> dict[str, Any]:
+def _redact_sensitive(value: DomainSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

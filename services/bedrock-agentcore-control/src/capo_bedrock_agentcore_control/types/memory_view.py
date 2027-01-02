@@ -9,5 +9,5 @@ MemoryView: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryView) -> str:
+def _serialize_json(value: MemoryView) -> str:
     return value

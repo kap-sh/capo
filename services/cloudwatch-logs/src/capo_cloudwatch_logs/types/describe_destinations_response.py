@@ -16,13 +16,13 @@ class DescribeDestinationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDestinationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDestinationsResponse:
     out: DescribeDestinationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinations") is not None:
         import capo_cloudwatch_logs.types.destinations
 
         out["destinations"] = (
-            capo_cloudwatch_logs.types.destinations.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.destinations._deserialize_aws_json_1_1(
                 data["destinations"]
             )
         )

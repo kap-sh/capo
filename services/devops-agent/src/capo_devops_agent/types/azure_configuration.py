@@ -9,13 +9,13 @@ class AzureConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureConfiguration) -> dict:
+def _serialize_json(value: AzureConfiguration) -> dict:
     out: dict = {}
     out["subscriptionId"] = value["subscription_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AzureConfiguration:
+def _deserialize_json(data: dict) -> AzureConfiguration:
     out: AzureConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("subscriptionId") is not None:
         out["subscription_id"] = data["subscriptionId"]

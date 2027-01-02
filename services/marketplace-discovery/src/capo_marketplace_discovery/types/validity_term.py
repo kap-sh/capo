@@ -28,7 +28,7 @@ class ValidityTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidityTerm:
+def _deserialize_json(data: dict) -> ValidityTerm:
     out: ValidityTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ValidityTerm:
     if data.get("type") is not None:
         import capo_marketplace_discovery.types.term_type
 
-        out["type"] = capo_marketplace_discovery.types.term_type.deserialize_json(
+        out["type"] = capo_marketplace_discovery.types.term_type._deserialize_json(
             data["type"]
         )
     else:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ValidityTerm:
         import capo_marketplace_discovery.types._prelude.timestamp
 
         out["agreement_end_date"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_discovery.types._prelude.timestamp._deserialize_json(
                 data["agreementEndDate"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ValidityTerm:
         import capo_marketplace_discovery.types._prelude.timestamp
 
         out["agreement_start_date"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_discovery.types._prelude.timestamp._deserialize_json(
                 data["agreementStartDate"]
             )
         )

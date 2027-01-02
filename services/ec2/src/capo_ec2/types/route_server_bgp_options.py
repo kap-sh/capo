@@ -21,7 +21,7 @@ class RouteServerBgpOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RouteServerBgpOptions:
+def _deserialize_ec2_query(el: Element) -> RouteServerBgpOptions:
     out: RouteServerBgpOptions = {}  # type: ignore[typeddict-item]
     child_peer_asn = el.find("peerAsn")
     if child_peer_asn is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> RouteServerBgpOptions:
         import capo_ec2.types.route_server_peer_liveness_mode
 
         out["peer_liveness_detection"] = (
-            capo_ec2.types.route_server_peer_liveness_mode.deserialize_ec2_query(
+            capo_ec2.types.route_server_peer_liveness_mode._deserialize_ec2_query(
                 child_peer_liveness_detection
             )
         )

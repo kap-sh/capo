@@ -28,7 +28,7 @@ class GetQAppSessionMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetQAppSessionMetadataOutput:
+def _deserialize_json(data: dict) -> GetQAppSessionMetadataOutput:
     out: GetQAppSessionMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GetQAppSessionMetadataOutput:
         import capo_qapps.types.session_sharing_configuration
 
         out["sharing_configuration"] = (
-            capo_qapps.types.session_sharing_configuration.deserialize_json(
+            capo_qapps.types.session_sharing_configuration._deserialize_json(
                 data["sharingConfiguration"]
             )
         )

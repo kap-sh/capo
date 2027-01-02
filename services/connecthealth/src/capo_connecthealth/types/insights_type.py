@@ -6,9 +6,9 @@ InsightsType: TypeAlias = Literal["PRE_VISIT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightsType) -> str:
+def _serialize_json(value: InsightsType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InsightsType:
+def _deserialize_json(data: str) -> InsightsType:
     return cast(InsightsType, data)

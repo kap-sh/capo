@@ -21,7 +21,7 @@ class JourneyRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JourneyRunResponse:
+def _deserialize_json(data: dict) -> JourneyRunResponse:
     out: JourneyRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         out["creation_time"] = data["CreationTime"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> JourneyRunResponse:
     if data.get("Status") is not None:
         import capo_pinpoint.types.journey_run_status
 
-        out["status"] = capo_pinpoint.types.journey_run_status.deserialize_json(
+        out["status"] = capo_pinpoint.types.journey_run_status._deserialize_json(
             data["Status"]
         )
     return out

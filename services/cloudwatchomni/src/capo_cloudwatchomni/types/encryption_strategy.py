@@ -10,9 +10,9 @@ EncryptionStrategy: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EncryptionStrategy) -> str:
+def _serialize_cbor(value: EncryptionStrategy) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> EncryptionStrategy:
+def _deserialize_cbor(data: str) -> EncryptionStrategy:
     return cast(EncryptionStrategy, data)

@@ -19,39 +19,39 @@ class VpcConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcConfig) -> dict:
+def _serialize_aws_json_1_1(value: VpcConfig) -> dict:
     out: dict = {}
     if "security_group_ids" in value:
         import capo_sagemaker.types.vpc_security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_sagemaker.types.vpc_security_group_ids.serialize_aws_json_1_1(
+            capo_sagemaker.types.vpc_security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
     if "subnets" in value:
         import capo_sagemaker.types.subnets
 
-        out["Subnets"] = capo_sagemaker.types.subnets.serialize_aws_json_1_1(
+        out["Subnets"] = capo_sagemaker.types.subnets._serialize_aws_json_1_1(
             value["subnets"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VpcConfig:
+def _deserialize_aws_json_1_1(data: dict) -> VpcConfig:
     out: VpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("SecurityGroupIds") is not None:
         import capo_sagemaker.types.vpc_security_group_ids
 
         out["security_group_ids"] = (
-            capo_sagemaker.types.vpc_security_group_ids.deserialize_aws_json_1_1(
+            capo_sagemaker.types.vpc_security_group_ids._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )
     if data.get("Subnets") is not None:
         import capo_sagemaker.types.subnets
 
-        out["subnets"] = capo_sagemaker.types.subnets.deserialize_aws_json_1_1(
+        out["subnets"] = capo_sagemaker.types.subnets._deserialize_aws_json_1_1(
             data["Subnets"]
         )
     return out

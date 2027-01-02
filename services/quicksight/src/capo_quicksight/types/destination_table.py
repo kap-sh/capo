@@ -19,18 +19,18 @@ class DestinationTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationTable) -> dict:
+def _serialize_json(value: DestinationTable) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     import capo_quicksight.types.destination_table_source
 
-    out["Source"] = capo_quicksight.types.destination_table_source.serialize_json(
+    out["Source"] = capo_quicksight.types.destination_table_source._serialize_json(
         value["source"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationTable:
+def _deserialize_json(data: dict) -> DestinationTable:
     out: DestinationTable = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -39,8 +39,10 @@ def deserialize_json(data: dict) -> DestinationTable:
     if data.get("Source") is not None:
         import capo_quicksight.types.destination_table_source
 
-        out["source"] = capo_quicksight.types.destination_table_source.deserialize_json(
-            data["Source"]
+        out["source"] = (
+            capo_quicksight.types.destination_table_source._deserialize_json(
+                data["Source"]
+            )
         )
     else:
         raise DeserializationError("DestinationTable.source required")

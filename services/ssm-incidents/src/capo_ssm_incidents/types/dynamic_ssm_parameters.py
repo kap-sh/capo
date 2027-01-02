@@ -12,18 +12,18 @@ DynamicSsmParameters: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: DynamicSsmParameters) -> dict:
+def _serialize_json(input_to_serialize: DynamicSsmParameters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_ssm_incidents.types.dynamic_ssm_parameter_value
 
-        out[key] = capo_ssm_incidents.types.dynamic_ssm_parameter_value.serialize_json(
+        out[key] = capo_ssm_incidents.types.dynamic_ssm_parameter_value._serialize_json(
             value
         )
     return out
 
 
-def deserialize_json(data: dict) -> DynamicSsmParameters:
+def _deserialize_json(data: dict) -> DynamicSsmParameters:
     out: DynamicSsmParameters = {}
     for key, value in data.items():
         if value is None:
@@ -31,6 +31,8 @@ def deserialize_json(data: dict) -> DynamicSsmParameters:
         import capo_ssm_incidents.types.dynamic_ssm_parameter_value
 
         out[key] = (
-            capo_ssm_incidents.types.dynamic_ssm_parameter_value.deserialize_json(value)
+            capo_ssm_incidents.types.dynamic_ssm_parameter_value._deserialize_json(
+                value
+            )
         )
     return out

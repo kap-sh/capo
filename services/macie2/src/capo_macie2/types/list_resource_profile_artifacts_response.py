@@ -19,13 +19,13 @@ class ListResourceProfileArtifactsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourceProfileArtifactsResponse:
+def _deserialize_json(data: dict) -> ListResourceProfileArtifactsResponse:
     out: ListResourceProfileArtifactsResponse = {}  # type: ignore[typeddict-item]
     if data.get("artifacts") is not None:
         import capo_macie2.types.__list_of_resource_profile_artifact
 
         out["artifacts"] = (
-            capo_macie2.types.__list_of_resource_profile_artifact.deserialize_json(
+            capo_macie2.types.__list_of_resource_profile_artifact._deserialize_json(
                 data["artifacts"]
             )
         )

@@ -17,14 +17,14 @@ class ListEventRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEventRulesResponse:
+def _deserialize_json(data: dict) -> ListEventRulesResponse:
     out: ListEventRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("eventRules") is not None:
         import capo_notifications.types.event_rules
 
-        out["event_rules"] = capo_notifications.types.event_rules.deserialize_json(
+        out["event_rules"] = capo_notifications.types.event_rules._deserialize_json(
             data["eventRules"]
         )
     else:

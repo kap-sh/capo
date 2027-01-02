@@ -49,13 +49,13 @@ class InferenceComponentSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentSpecification) -> dict:
+def _serialize_aws_json_1_1(value: InferenceComponentSpecification) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_sagemaker.types.production_variant_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.production_variant_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: InferenceComponentSpecification) -> dict:
         import capo_sagemaker.types.inference_component_container_specification
 
         out["Container"] = (
-            capo_sagemaker.types.inference_component_container_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_container_specification._serialize_aws_json_1_1(
                 value["container"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: InferenceComponentSpecification) -> dict:
         import capo_sagemaker.types.inference_component_startup_parameters
 
         out["StartupParameters"] = (
-            capo_sagemaker.types.inference_component_startup_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_startup_parameters._serialize_aws_json_1_1(
                 value["startup_parameters"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: InferenceComponentSpecification) -> dict:
         import capo_sagemaker.types.inference_component_compute_resource_requirements
 
         out["ComputeResourceRequirements"] = (
-            capo_sagemaker.types.inference_component_compute_resource_requirements.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_compute_resource_requirements._serialize_aws_json_1_1(
                 value["compute_resource_requirements"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: InferenceComponentSpecification) -> dict:
         import capo_sagemaker.types.inference_component_data_cache_config
 
         out["DataCacheConfig"] = (
-            capo_sagemaker.types.inference_component_data_cache_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_data_cache_config._serialize_aws_json_1_1(
                 value["data_cache_config"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: InferenceComponentSpecification) -> dict:
         import capo_sagemaker.types.inference_component_scheduling_config
 
         out["SchedulingConfig"] = (
-            capo_sagemaker.types.inference_component_scheduling_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_scheduling_config._serialize_aws_json_1_1(
                 value["scheduling_config"]
             )
         )

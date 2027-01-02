@@ -16,13 +16,13 @@ class AccountSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountSettings:
+def _deserialize_json(data: dict) -> AccountSettings:
     out: AccountSettings = {}  # type: ignore[typeddict-item]
     if data.get("notificationSubscriptionStatus") is not None:
         import capo_artifact.types.notification_subscription_status
 
         out["notification_subscription_status"] = (
-            capo_artifact.types.notification_subscription_status.deserialize_json(
+            capo_artifact.types.notification_subscription_status._deserialize_json(
                 data["notificationSubscriptionStatus"]
             )
         )

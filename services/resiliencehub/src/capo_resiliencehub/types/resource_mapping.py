@@ -37,7 +37,7 @@ class ResourceMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceMapping) -> dict:
+def _serialize_json(value: ResourceMapping) -> dict:
     out: dict = {}
     if "resource_name" in value:
         out["resourceName"] = value["resource_name"]
@@ -49,13 +49,13 @@ def serialize_json(value: ResourceMapping) -> dict:
         out["resourceGroupName"] = value["resource_group_name"]
     import capo_resiliencehub.types.resource_mapping_type
 
-    out["mappingType"] = capo_resiliencehub.types.resource_mapping_type.serialize_json(
+    out["mappingType"] = capo_resiliencehub.types.resource_mapping_type._serialize_json(
         value["mapping_type"]
     )
     import capo_resiliencehub.types.physical_resource_id
 
     out["physicalResourceId"] = (
-        capo_resiliencehub.types.physical_resource_id.serialize_json(
+        capo_resiliencehub.types.physical_resource_id._serialize_json(
             value["physical_resource_id"]
         )
     )
@@ -66,7 +66,7 @@ def serialize_json(value: ResourceMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResourceMapping:
+def _deserialize_json(data: dict) -> ResourceMapping:
     out: ResourceMapping = {}  # type: ignore[typeddict-item]
     if data.get("resourceName") is not None:
         out["resource_name"] = data["resourceName"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> ResourceMapping:
         import capo_resiliencehub.types.resource_mapping_type
 
         out["mapping_type"] = (
-            capo_resiliencehub.types.resource_mapping_type.deserialize_json(
+            capo_resiliencehub.types.resource_mapping_type._deserialize_json(
                 data["mappingType"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ResourceMapping:
         import capo_resiliencehub.types.physical_resource_id
 
         out["physical_resource_id"] = (
-            capo_resiliencehub.types.physical_resource_id.deserialize_json(
+            capo_resiliencehub.types.physical_resource_id._deserialize_json(
                 data["physicalResourceId"]
             )
         )

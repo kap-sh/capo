@@ -43,7 +43,7 @@ class CreatePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePolicyRequest) -> dict:
+def _serialize_json(value: CreatePolicyRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -52,21 +52,21 @@ def serialize_json(value: CreatePolicyRequest) -> dict:
         import capo_resiliencehubv2.types.availability_slo
 
         out["availabilitySlo"] = (
-            capo_resiliencehubv2.types.availability_slo.serialize_json(
+            capo_resiliencehubv2.types.availability_slo._serialize_json(
                 value["availability_slo"]
             )
         )
     if "multi_az" in value:
         import capo_resiliencehubv2.types.multi_az_targets
 
-        out["multiAz"] = capo_resiliencehubv2.types.multi_az_targets.serialize_json(
+        out["multiAz"] = capo_resiliencehubv2.types.multi_az_targets._serialize_json(
             value["multi_az"]
         )
     if "multi_region" in value:
         import capo_resiliencehubv2.types.multi_region_targets
 
         out["multiRegion"] = (
-            capo_resiliencehubv2.types.multi_region_targets.serialize_json(
+            capo_resiliencehubv2.types.multi_region_targets._serialize_json(
                 value["multi_region"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: CreatePolicyRequest) -> dict:
         import capo_resiliencehubv2.types.data_recovery_targets
 
         out["dataRecovery"] = (
-            capo_resiliencehubv2.types.data_recovery_targets.serialize_json(
+            capo_resiliencehubv2.types.data_recovery_targets._serialize_json(
                 value["data_recovery"]
             )
         )
@@ -85,13 +85,13 @@ def serialize_json(value: CreatePolicyRequest) -> dict:
     if "tags" in value:
         import capo_resiliencehubv2.types.tag_map
 
-        out["tags"] = capo_resiliencehubv2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_resiliencehubv2.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreatePolicyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

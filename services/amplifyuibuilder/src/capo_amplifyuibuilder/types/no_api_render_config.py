@@ -8,11 +8,11 @@ class NoApiRenderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoApiRenderConfig) -> dict:
+def _serialize_json(value: NoApiRenderConfig) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> NoApiRenderConfig:
+def _deserialize_json(data: dict) -> NoApiRenderConfig:
     out: NoApiRenderConfig = {}  # type: ignore[typeddict-item]
     return out

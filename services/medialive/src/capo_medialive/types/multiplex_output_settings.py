@@ -20,38 +20,38 @@ class MultiplexOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexOutputSettings) -> dict:
+def _serialize_json(value: MultiplexOutputSettings) -> dict:
     out: dict = {}
     if "destination" in value:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.serialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._serialize_json(
             value["destination"]
         )
     if "container_settings" in value:
         import capo_medialive.types.multiplex_container_settings
 
         out["containerSettings"] = (
-            capo_medialive.types.multiplex_container_settings.serialize_json(
+            capo_medialive.types.multiplex_container_settings._serialize_json(
                 value["container_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MultiplexOutputSettings:
+def _deserialize_json(data: dict) -> MultiplexOutputSettings:
     out: MultiplexOutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("destination") is not None:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.deserialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._deserialize_json(
             data["destination"]
         )
     if data.get("containerSettings") is not None:
         import capo_medialive.types.multiplex_container_settings
 
         out["container_settings"] = (
-            capo_medialive.types.multiplex_container_settings.deserialize_json(
+            capo_medialive.types.multiplex_container_settings._deserialize_json(
                 data["containerSettings"]
             )
         )

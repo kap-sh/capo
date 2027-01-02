@@ -25,7 +25,7 @@ class IpamPoolSourceResource(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPoolSourceResource:
+def _deserialize_ec2_query(el: Element) -> IpamPoolSourceResource:
     out: IpamPoolSourceResource = {}  # type: ignore[typeddict-item]
     child_resource_id = el.find("resourceId")
     if child_resource_id is not None:
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> IpamPoolSourceResource:
         import capo_ec2.types.ipam_pool_source_resource_type
 
         out["resource_type"] = (
-            capo_ec2.types.ipam_pool_source_resource_type.deserialize_ec2_query(
+            capo_ec2.types.ipam_pool_source_resource_type._deserialize_ec2_query(
                 child_resource_type
             )
         )

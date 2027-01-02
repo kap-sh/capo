@@ -95,7 +95,7 @@ class EngagementGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEngagementGroups")
         )
         input_: capo_partnercentral_selling.types.list_engagement_groups_request.ListEngagementGroupsRequest = {
@@ -185,7 +185,7 @@ class AsyncEngagementGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEngagementGroups")
         )
         input_: capo_partnercentral_selling.types.list_engagement_groups_request.ListEngagementGroupsRequest = {

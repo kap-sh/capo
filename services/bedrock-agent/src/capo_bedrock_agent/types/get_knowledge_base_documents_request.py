@@ -21,12 +21,12 @@ class GetKnowledgeBaseDocumentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetKnowledgeBaseDocumentsRequest) -> dict:
+def _serialize_json(value: GetKnowledgeBaseDocumentsRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.document_identifiers
 
     out["documentIdentifiers"] = (
-        capo_bedrock_agent.types.document_identifiers.serialize_json(
+        capo_bedrock_agent.types.document_identifiers._serialize_json(
             value["document_identifiers"]
         )
     )

@@ -22,7 +22,7 @@ class ListingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingSummary:
+def _deserialize_json(data: dict) -> ListingSummary:
     out: ListingSummary = {}  # type: ignore[typeddict-item]
     if data.get("listingId") is not None:
         out["listing_id"] = data["listingId"]
@@ -32,20 +32,20 @@ def deserialize_json(data: dict) -> ListingSummary:
         import capo_datazone.types.detailed_glossary_terms
 
         out["glossary_terms"] = (
-            capo_datazone.types.detailed_glossary_terms.deserialize_json(
+            capo_datazone.types.detailed_glossary_terms._deserialize_json(
                 data["glossaryTerms"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListingSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ListingSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "glossary_terms" in value:
         import capo_datazone.types.detailed_glossary_terms
 
         out["glossary_terms"] = (
-            capo_datazone.types.detailed_glossary_terms.redact_sensitive(
+            capo_datazone.types.detailed_glossary_terms._redact_sensitive(
                 value["glossary_terms"]
             )
         )

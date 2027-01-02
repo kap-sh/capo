@@ -11,18 +11,20 @@ EnumerationValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnumerationValues) -> list:
+def _serialize_json(value: EnumerationValues) -> list:
     import capo_lex_model_building_service.types.enumeration_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_lex_model_building_service.types.enumeration_value.serialize_json(item)
+            capo_lex_model_building_service.types.enumeration_value._serialize_json(
+                item
+            )
         )
     return out
 
 
-def deserialize_json(data: list) -> EnumerationValues:
+def _deserialize_json(data: list) -> EnumerationValues:
     import capo_lex_model_building_service.types.enumeration_value
 
     out: EnumerationValues = []
@@ -30,7 +32,7 @@ def deserialize_json(data: list) -> EnumerationValues:
         if item is None:
             continue
         out.append(
-            capo_lex_model_building_service.types.enumeration_value.deserialize_json(
+            capo_lex_model_building_service.types.enumeration_value._deserialize_json(
                 item
             )
         )

@@ -27,19 +27,19 @@ class UpdateMemberDetectorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMemberDetectorsRequest) -> dict:
+def _serialize_json(value: UpdateMemberDetectorsRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_guardduty.types.account_ids
 
-        out["accountIds"] = capo_guardduty.types.account_ids.serialize_json(
+        out["accountIds"] = capo_guardduty.types.account_ids._serialize_json(
             value["account_ids"]
         )
     if "data_sources" in value:
         import capo_guardduty.types.data_source_configurations
 
         out["dataSources"] = (
-            capo_guardduty.types.data_source_configurations.serialize_json(
+            capo_guardduty.types.data_source_configurations._serialize_json(
                 value["data_sources"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: UpdateMemberDetectorsRequest) -> dict:
         import capo_guardduty.types.member_features_configurations
 
         out["features"] = (
-            capo_guardduty.types.member_features_configurations.serialize_json(
+            capo_guardduty.types.member_features_configurations._serialize_json(
                 value["features"]
             )
         )

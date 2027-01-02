@@ -14,7 +14,7 @@ class ExportLabelsTaskRunProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportLabelsTaskRunProperties:
+def _deserialize_aws_json_1_1(data: dict) -> ExportLabelsTaskRunProperties:
     out: ExportLabelsTaskRunProperties = {}  # type: ignore[typeddict-item]
     if data.get("OutputS3Path") is not None:
         out["output_s3_path"] = data["OutputS3Path"]

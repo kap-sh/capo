@@ -15,7 +15,7 @@ class AwsEnrichmentInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsEnrichmentInsights:
+def _deserialize_aws_json_1_0(data: dict) -> AwsEnrichmentInsights:
     out: AwsEnrichmentInsights = {}  # type: ignore[typeddict-item]
     if data.get("MarketplaceEngagementScore") is not None:
         out["marketplace_engagement_score"] = data["MarketplaceEngagementScore"]

@@ -21,13 +21,13 @@ class GetContentModerationRequestMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetContentModerationRequestMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> GetContentModerationRequestMetadata:
     out: GetContentModerationRequestMetadata = {}  # type: ignore[typeddict-item]
     if data.get("SortBy") is not None:
         import capo_rekognition.types.content_moderation_sort_by
 
         out["sort_by"] = (
-            capo_rekognition.types.content_moderation_sort_by.deserialize_aws_json_1_1(
+            capo_rekognition.types.content_moderation_sort_by._deserialize_aws_json_1_1(
                 data["SortBy"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContentModerationRequestMetadata:
         import capo_rekognition.types.content_moderation_aggregate_by
 
         out["aggregate_by"] = (
-            capo_rekognition.types.content_moderation_aggregate_by.deserialize_aws_json_1_1(
+            capo_rekognition.types.content_moderation_aggregate_by._deserialize_aws_json_1_1(
                 data["AggregateBy"]
             )
         )

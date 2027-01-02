@@ -11,12 +11,12 @@ RecurringChargeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecurringChargeList:
+def _deserialize_json(data: list) -> RecurringChargeList:
     import capo_opensearch.types.recurring_charge
 
     out: RecurringChargeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.recurring_charge.deserialize_json(item))
+        out.append(capo_opensearch.types.recurring_charge._deserialize_json(item))
     return out

@@ -16,7 +16,7 @@ class InvalidGrantIdException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InvalidGrantIdException_:
+def _deserialize_aws_json_1_1(data: dict) -> InvalidGrantIdException_:
     out: InvalidGrantIdException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -46,7 +46,7 @@ class InvalidGrantIdException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidGrantIdException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

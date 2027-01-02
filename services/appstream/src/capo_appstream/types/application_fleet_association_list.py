@@ -11,7 +11,7 @@ ApplicationFleetAssociationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ApplicationFleetAssociationList:
+def _deserialize_aws_json_1_1(data: list) -> ApplicationFleetAssociationList:
     import capo_appstream.types.application_fleet_association
 
     out: ApplicationFleetAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ApplicationFleetAssociationList:
         if item is None:
             continue
         out.append(
-            capo_appstream.types.application_fleet_association.deserialize_aws_json_1_1(
+            capo_appstream.types.application_fleet_association._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ApplicationFleetAssociationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ApplicationFleetAssociationList:
+def _deserialize_cbor(data: list) -> ApplicationFleetAssociationList:
     import capo_appstream.types.application_fleet_association
 
     out: ApplicationFleetAssociationList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> ApplicationFleetAssociationList:
         if item is None:
             continue
         out.append(
-            capo_appstream.types.application_fleet_association.deserialize_cbor(item)
+            capo_appstream.types.application_fleet_association._deserialize_cbor(item)
         )
     return out

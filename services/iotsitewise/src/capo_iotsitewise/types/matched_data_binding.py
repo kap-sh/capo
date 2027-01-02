@@ -16,12 +16,12 @@ class MatchedDataBinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MatchedDataBinding:
+def _deserialize_json(data: dict) -> MatchedDataBinding:
     out: MatchedDataBinding = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_iotsitewise.types.data_binding_value
 
-        out["value"] = capo_iotsitewise.types.data_binding_value.deserialize_json(
+        out["value"] = capo_iotsitewise.types.data_binding_value._deserialize_json(
             data["value"]
         )
     else:

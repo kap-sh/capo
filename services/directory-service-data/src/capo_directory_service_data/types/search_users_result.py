@@ -25,7 +25,7 @@ class SearchUsersResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchUsersResult:
+def _deserialize_json(data: dict) -> SearchUsersResult:
     out: SearchUsersResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> SearchUsersResult:
     if data.get("Users") is not None:
         import capo_directory_service_data.types.user_list
 
-        out["users"] = capo_directory_service_data.types.user_list.deserialize_json(
+        out["users"] = capo_directory_service_data.types.user_list._deserialize_json(
             data["Users"]
         )
     if data.get("NextToken") is not None:
@@ -42,12 +42,12 @@ def deserialize_json(data: dict) -> SearchUsersResult:
     return out
 
 
-def redact_sensitive(value: SearchUsersResult) -> dict[str, Any]:
+def _redact_sensitive(value: SearchUsersResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:
         import capo_directory_service_data.types.user_list
 
-        out["users"] = capo_directory_service_data.types.user_list.redact_sensitive(
+        out["users"] = capo_directory_service_data.types.user_list._redact_sensitive(
             value["users"]
         )
     if "next_token" in value:

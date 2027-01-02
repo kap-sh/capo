@@ -17,12 +17,12 @@ class ListPeeringsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPeeringsResponse:
+def _deserialize_json(data: dict) -> ListPeeringsResponse:
     out: ListPeeringsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Peerings") is not None:
         import capo_networkmanager.types.peering_list
 
-        out["peerings"] = capo_networkmanager.types.peering_list.deserialize_json(
+        out["peerings"] = capo_networkmanager.types.peering_list._deserialize_json(
             data["Peerings"]
         )
     if data.get("NextToken") is not None:

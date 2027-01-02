@@ -40,19 +40,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_codeguru_reviewer.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_codeguru_reviewer.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_codeguru_reviewer.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_codeguru_reviewer.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_codeguru_reviewer.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_codeguru_reviewer.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codeguru_reviewer.errors.validation_exception.ValidationException.from_json(
+            raise capo_codeguru_reviewer.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codeguru_reviewer.types.list_code_reviews_response.ListCodeReviewsResponse:
-    out: capo_codeguru_reviewer.types.list_code_reviews_response.ListCodeReviewsResponse = capo_codeguru_reviewer.types.list_code_reviews_response.deserialize_json(
+    out: capo_codeguru_reviewer.types.list_code_reviews_response.ListCodeReviewsResponse = capo_codeguru_reviewer.types.list_code_reviews_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -71,7 +71,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codeguru_reviewer.types.list_code_reviews_response.ListCodeReviewsResponse:
-    out: capo_codeguru_reviewer.types.list_code_reviews_response.ListCodeReviewsResponse = capo_codeguru_reviewer.types.list_code_reviews_response.deserialize_json(
+    out: capo_codeguru_reviewer.types.list_code_reviews_response.ListCodeReviewsResponse = capo_codeguru_reviewer.types.list_code_reviews_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -128,20 +128,20 @@ def build_request(
             params.append(
                 (
                     "ProviderTypes",
-                    capo_codeguru_reviewer.types.provider_type.serialize_json(item),
+                    capo_codeguru_reviewer.types.provider_type._serialize_json(item),
                 )
             )
     if "states" in input_:
         for item in input_["states"]:
             params.append(
-                ("States", capo_codeguru_reviewer.types.job_state.serialize_json(item))
+                ("States", capo_codeguru_reviewer.types.job_state._serialize_json(item))
             )
     if "repository_names" in input_:
         for item in input_["repository_names"]:
             params.append(("RepositoryNames", item))
     if "type" in input_:
         params.append(
-            ("Type", capo_codeguru_reviewer.types.type.serialize_json(input_["type"]))
+            ("Type", capo_codeguru_reviewer.types.type._serialize_json(input_["type"]))
         )
     if "max_results" in input_:
         params.append(("MaxResults", str(input_["max_results"])))

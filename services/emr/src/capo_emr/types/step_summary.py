@@ -35,7 +35,7 @@ class StepSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StepSummary:
+def _deserialize_aws_json_1_1(data: dict) -> StepSummary:
     out: StepSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -44,21 +44,21 @@ def deserialize_aws_json_1_1(data: dict) -> StepSummary:
     if data.get("Config") is not None:
         import capo_emr.types.hadoop_step_config
 
-        out["config"] = capo_emr.types.hadoop_step_config.deserialize_aws_json_1_1(
+        out["config"] = capo_emr.types.hadoop_step_config._deserialize_aws_json_1_1(
             data["Config"]
         )
     if data.get("ActionOnFailure") is not None:
         import capo_emr.types.action_on_failure
 
         out["action_on_failure"] = (
-            capo_emr.types.action_on_failure.deserialize_aws_json_1_1(
+            capo_emr.types.action_on_failure._deserialize_aws_json_1_1(
                 data["ActionOnFailure"]
             )
         )
     if data.get("Status") is not None:
         import capo_emr.types.step_status
 
-        out["status"] = capo_emr.types.step_status.deserialize_aws_json_1_1(
+        out["status"] = capo_emr.types.step_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("LogUri") is not None:
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> StepSummary:
         import capo_emr.types.step_additional_info
 
         out["additional_info"] = (
-            capo_emr.types.step_additional_info.deserialize_aws_json_1_1(
+            capo_emr.types.step_additional_info._deserialize_aws_json_1_1(
                 data["AdditionalInfo"]
             )
         )

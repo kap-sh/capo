@@ -17,7 +17,7 @@ class DeleteTimelineEventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTimelineEventInput) -> dict:
+def _serialize_json(value: DeleteTimelineEventInput) -> dict:
     out: dict = {}
     out["incidentRecordArn"] = value["incident_record_arn"]
     out["eventId"] = value["event_id"]

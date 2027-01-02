@@ -58,7 +58,7 @@ class GetSigningProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSigningProfileResponse:
+def _deserialize_json(data: dict) -> GetSigningProfileResponse:
     out: GetSigningProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileName") is not None:
         out["profile_name"] = data["profileName"]
@@ -70,14 +70,14 @@ def deserialize_json(data: dict) -> GetSigningProfileResponse:
         import capo_signer.types.signing_profile_revocation_record
 
         out["revocation_record"] = (
-            capo_signer.types.signing_profile_revocation_record.deserialize_json(
+            capo_signer.types.signing_profile_revocation_record._deserialize_json(
                 data["revocationRecord"]
             )
         )
     if data.get("signingMaterial") is not None:
         import capo_signer.types.signing_material
 
-        out["signing_material"] = capo_signer.types.signing_material.deserialize_json(
+        out["signing_material"] = capo_signer.types.signing_material._deserialize_json(
             data["signingMaterial"]
         )
     if data.get("platformId") is not None:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetSigningProfileResponse:
         import capo_signer.types.signature_validity_period
 
         out["signature_validity_period"] = (
-            capo_signer.types.signature_validity_period.deserialize_json(
+            capo_signer.types.signature_validity_period._deserialize_json(
                 data["signatureValidityPeriod"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> GetSigningProfileResponse:
         import capo_signer.types.signing_platform_overrides
 
         out["overrides"] = (
-            capo_signer.types.signing_platform_overrides.deserialize_json(
+            capo_signer.types.signing_platform_overrides._deserialize_json(
                 data["overrides"]
             )
         )
@@ -104,14 +104,14 @@ def deserialize_json(data: dict) -> GetSigningProfileResponse:
         import capo_signer.types.signing_parameters
 
         out["signing_parameters"] = (
-            capo_signer.types.signing_parameters.deserialize_json(
+            capo_signer.types.signing_parameters._deserialize_json(
                 data["signingParameters"]
             )
         )
     if data.get("status") is not None:
         import capo_signer.types.signing_profile_status
 
-        out["status"] = capo_signer.types.signing_profile_status.deserialize_json(
+        out["status"] = capo_signer.types.signing_profile_status._deserialize_json(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -121,5 +121,5 @@ def deserialize_json(data: dict) -> GetSigningProfileResponse:
     if data.get("tags") is not None:
         import capo_signer.types.tag_map
 
-        out["tags"] = capo_signer.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_signer.types.tag_map._deserialize_json(data["tags"])
     return out

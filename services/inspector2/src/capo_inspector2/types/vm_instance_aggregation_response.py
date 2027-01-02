@@ -50,7 +50,7 @@ class VmInstanceAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VmInstanceAggregationResponse:
+def _deserialize_json(data: dict) -> VmInstanceAggregationResponse:
     out: VmInstanceAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:
         out["resource_id"] = data["resourceId"]
@@ -73,14 +73,16 @@ def deserialize_json(data: dict) -> VmInstanceAggregationResponse:
     if data.get("tags") is not None:
         import capo_inspector2.types.tag_map
 
-        out["tags"] = capo_inspector2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_inspector2.types.tag_map._deserialize_json(data["tags"])
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
     if data.get("severityCounts") is not None:
         import capo_inspector2.types.severity_counts
 
-        out["severity_counts"] = capo_inspector2.types.severity_counts.deserialize_json(
-            data["severityCounts"]
+        out["severity_counts"] = (
+            capo_inspector2.types.severity_counts._deserialize_json(
+                data["severityCounts"]
+            )
         )
     if data.get("networkFindings") is not None:
         out["network_findings"] = data["networkFindings"]

@@ -21,19 +21,21 @@ class GetTraceSegmentDestinationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTraceSegmentDestinationResult:
+def _deserialize_json(data: dict) -> GetTraceSegmentDestinationResult:
     out: GetTraceSegmentDestinationResult = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:
         import capo_xray.types.trace_segment_destination
 
-        out["destination"] = capo_xray.types.trace_segment_destination.deserialize_json(
-            data["Destination"]
+        out["destination"] = (
+            capo_xray.types.trace_segment_destination._deserialize_json(
+                data["Destination"]
+            )
         )
     if data.get("Status") is not None:
         import capo_xray.types.trace_segment_destination_status
 
         out["status"] = (
-            capo_xray.types.trace_segment_destination_status.deserialize_json(
+            capo_xray.types.trace_segment_destination_status._deserialize_json(
                 data["Status"]
             )
         )

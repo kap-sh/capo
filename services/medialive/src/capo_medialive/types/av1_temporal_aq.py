@@ -10,9 +10,9 @@ Av1TemporalAq: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1TemporalAq) -> str:
+def _serialize_json(value: Av1TemporalAq) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Av1TemporalAq:
+def _deserialize_json(data: str) -> Av1TemporalAq:
     return cast(Av1TemporalAq, data)

@@ -27,7 +27,7 @@ class UpdatePlaceIndexRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePlaceIndexRequest) -> dict:
+def _serialize_json(value: UpdatePlaceIndexRequest) -> dict:
     out: dict = {}
     if "pricing_plan" in value:
         out["PricingPlan"] = value["pricing_plan"]
@@ -37,7 +37,7 @@ def serialize_json(value: UpdatePlaceIndexRequest) -> dict:
         import capo_location.types.data_source_configuration
 
         out["DataSourceConfiguration"] = (
-            capo_location.types.data_source_configuration.serialize_json(
+            capo_location.types.data_source_configuration._serialize_json(
                 value["data_source_configuration"]
             )
         )

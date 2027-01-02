@@ -6,9 +6,9 @@ PackageType: TypeAlias = Literal["TXT-DICTIONARY",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageType) -> str:
+def _serialize_json(value: PackageType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PackageType:
+def _deserialize_json(data: str) -> PackageType:
     return cast(PackageType, data)

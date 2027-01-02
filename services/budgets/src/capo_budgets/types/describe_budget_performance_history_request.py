@@ -22,14 +22,14 @@ class DescribeBudgetPerformanceHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBudgetPerformanceHistoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeBudgetPerformanceHistoryRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     out["BudgetName"] = value["budget_name"]
     if "time_period" in value:
         import capo_budgets.types.time_period
 
-        out["TimePeriod"] = capo_budgets.types.time_period.serialize_aws_json_1_1(
+        out["TimePeriod"] = capo_budgets.types.time_period._serialize_aws_json_1_1(
             value["time_period"]
         )
     if "max_results" in value:

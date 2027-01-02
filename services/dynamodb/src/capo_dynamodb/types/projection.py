@@ -19,13 +19,13 @@ class Projection(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Projection) -> dict:
+def _serialize_aws_json_1_0(value: Projection) -> dict:
     out: dict = {}
     if "projection_type" in value:
         import capo_dynamodb.types.projection_type
 
         out["ProjectionType"] = (
-            capo_dynamodb.types.projection_type.serialize_aws_json_1_0(
+            capo_dynamodb.types.projection_type._serialize_aws_json_1_0(
                 value["projection_type"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_0(value: Projection) -> dict:
         import capo_dynamodb.types.non_key_attribute_name_list
 
         out["NonKeyAttributes"] = (
-            capo_dynamodb.types.non_key_attribute_name_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.non_key_attribute_name_list._serialize_aws_json_1_0(
                 value["non_key_attributes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Projection:
+def _deserialize_aws_json_1_0(data: dict) -> Projection:
     out: Projection = {}  # type: ignore[typeddict-item]
     if data.get("ProjectionType") is not None:
         import capo_dynamodb.types.projection_type
 
         out["projection_type"] = (
-            capo_dynamodb.types.projection_type.deserialize_aws_json_1_0(
+            capo_dynamodb.types.projection_type._deserialize_aws_json_1_0(
                 data["ProjectionType"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> Projection:
         import capo_dynamodb.types.non_key_attribute_name_list
 
         out["non_key_attributes"] = (
-            capo_dynamodb.types.non_key_attribute_name_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.non_key_attribute_name_list._deserialize_aws_json_1_0(
                 data["NonKeyAttributes"]
             )
         )

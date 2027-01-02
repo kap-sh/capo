@@ -20,14 +20,14 @@ class BatchDeleteScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteScope) -> dict:
+def _serialize_json(value: BatchDeleteScope) -> dict:
     out: dict = {}
     out["Service"] = value["service"]
     out["Environment"] = value["environment"]
     import capo_application_signals.types.instrumentation_type
 
     out["InstrumentationType"] = (
-        capo_application_signals.types.instrumentation_type.serialize_json(
+        capo_application_signals.types.instrumentation_type._serialize_json(
             value["instrumentation_type"]
         )
     )

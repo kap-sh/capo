@@ -9,12 +9,12 @@ SpaceSummaries: TypeAlias = list["capo_codecatalyst.types.space_summary.SpaceSum
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpaceSummaries:
+def _deserialize_json(data: list) -> SpaceSummaries:
     import capo_codecatalyst.types.space_summary
 
     out: SpaceSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codecatalyst.types.space_summary.deserialize_json(item))
+        out.append(capo_codecatalyst.types.space_summary._deserialize_json(item))
     return out

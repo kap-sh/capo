@@ -16,6 +16,6 @@ class GetResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetResourcePolicyRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: GetResourcePolicyRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "ResourceArn").text = str(value["resource_arn"])

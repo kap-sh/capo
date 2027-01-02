@@ -25,7 +25,7 @@ class StartAssessmentFrameworkShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAssessmentFrameworkShareRequest) -> dict:
+def _serialize_json(value: StartAssessmentFrameworkShareRequest) -> dict:
     out: dict = {}
     out["destinationAccount"] = value["destination_account"]
     out["destinationRegion"] = value["destination_region"]

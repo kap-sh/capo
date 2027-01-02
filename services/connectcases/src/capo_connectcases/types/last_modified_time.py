@@ -7,5 +7,5 @@ LastModifiedTime: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LastModifiedTime:
+def _deserialize_json(data: str) -> LastModifiedTime:
     return datetime.datetime.fromisoformat(data.replace("Z", "+00:00"))

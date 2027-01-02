@@ -38,7 +38,7 @@ class ConnectorSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConnectorSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectorSummary:
     out: ConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectorSummary:
     if data.get("provider") is not None:
         import capo_config_service.types.provider
 
-        out["provider"] = capo_config_service.types.provider.deserialize_aws_json_1_1(
+        out["provider"] = capo_config_service.types.provider._deserialize_aws_json_1_1(
             data["provider"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectorSummary:
     if data.get("createdTime") is not None:
         import capo_config_service.types.date
 
-        out["created_time"] = capo_config_service.types.date.deserialize_aws_json_1_1(
+        out["created_time"] = capo_config_service.types.date._deserialize_aws_json_1_1(
             data["createdTime"]
         )
     else:

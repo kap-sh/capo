@@ -74,7 +74,7 @@ class RemediationAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
+def _deserialize_aws_json_1_1(data: dict) -> RemediationAction:
     out: RemediationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_create_route_action
 
         out["ec2_create_route_action"] = (
-            capo_fms.types.ec2_create_route_action.deserialize_aws_json_1_1(
+            capo_fms.types.ec2_create_route_action._deserialize_aws_json_1_1(
                 data["EC2CreateRouteAction"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_replace_route_action
 
         out["ec2_replace_route_action"] = (
-            capo_fms.types.ec2_replace_route_action.deserialize_aws_json_1_1(
+            capo_fms.types.ec2_replace_route_action._deserialize_aws_json_1_1(
                 data["EC2ReplaceRouteAction"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_delete_route_action
 
         out["ec2_delete_route_action"] = (
-            capo_fms.types.ec2_delete_route_action.deserialize_aws_json_1_1(
+            capo_fms.types.ec2_delete_route_action._deserialize_aws_json_1_1(
                 data["EC2DeleteRouteAction"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_copy_route_table_action
 
         out["ec2_copy_route_table_action"] = (
-            capo_fms.types.ec2_copy_route_table_action.deserialize_aws_json_1_1(
+            capo_fms.types.ec2_copy_route_table_action._deserialize_aws_json_1_1(
                 data["EC2CopyRouteTableAction"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_replace_route_table_association_action
 
         out["ec2_replace_route_table_association_action"] = (
-            capo_fms.types.ec2_replace_route_table_association_action.deserialize_aws_json_1_1(
+            capo_fms.types.ec2_replace_route_table_association_action._deserialize_aws_json_1_1(
                 data["EC2ReplaceRouteTableAssociationAction"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_associate_route_table_action
 
         out["ec2_associate_route_table_action"] = (
-            capo_fms.types.ec2_associate_route_table_action.deserialize_aws_json_1_1(
+            capo_fms.types.ec2_associate_route_table_action._deserialize_aws_json_1_1(
                 data["EC2AssociateRouteTableAction"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_create_route_table_action
 
         out["ec2_create_route_table_action"] = (
-            capo_fms.types.ec2_create_route_table_action.deserialize_aws_json_1_1(
+            capo_fms.types.ec2_create_route_table_action._deserialize_aws_json_1_1(
                 data["EC2CreateRouteTableAction"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.fms_policy_update_firewall_creation_config_action
 
         out["fms_policy_update_firewall_creation_config_action"] = (
-            capo_fms.types.fms_policy_update_firewall_creation_config_action.deserialize_aws_json_1_1(
+            capo_fms.types.fms_policy_update_firewall_creation_config_action._deserialize_aws_json_1_1(
                 data["FMSPolicyUpdateFirewallCreationConfigAction"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.create_network_acl_action
 
         out["create_network_acl_action"] = (
-            capo_fms.types.create_network_acl_action.deserialize_aws_json_1_1(
+            capo_fms.types.create_network_acl_action._deserialize_aws_json_1_1(
                 data["CreateNetworkAclAction"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.replace_network_acl_association_action
 
         out["replace_network_acl_association_action"] = (
-            capo_fms.types.replace_network_acl_association_action.deserialize_aws_json_1_1(
+            capo_fms.types.replace_network_acl_association_action._deserialize_aws_json_1_1(
                 data["ReplaceNetworkAclAssociationAction"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.create_network_acl_entries_action
 
         out["create_network_acl_entries_action"] = (
-            capo_fms.types.create_network_acl_entries_action.deserialize_aws_json_1_1(
+            capo_fms.types.create_network_acl_entries_action._deserialize_aws_json_1_1(
                 data["CreateNetworkAclEntriesAction"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
         import capo_fms.types.delete_network_acl_entries_action
 
         out["delete_network_acl_entries_action"] = (
-            capo_fms.types.delete_network_acl_entries_action.deserialize_aws_json_1_1(
+            capo_fms.types.delete_network_acl_entries_action._deserialize_aws_json_1_1(
                 data["DeleteNetworkAclEntriesAction"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RemediationAction:
+def _deserialize_cbor(data: dict) -> RemediationAction:
     out: RemediationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -186,7 +186,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_create_route_action
 
         out["ec2_create_route_action"] = (
-            capo_fms.types.ec2_create_route_action.deserialize_cbor(
+            capo_fms.types.ec2_create_route_action._deserialize_cbor(
                 data["EC2CreateRouteAction"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_replace_route_action
 
         out["ec2_replace_route_action"] = (
-            capo_fms.types.ec2_replace_route_action.deserialize_cbor(
+            capo_fms.types.ec2_replace_route_action._deserialize_cbor(
                 data["EC2ReplaceRouteAction"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_delete_route_action
 
         out["ec2_delete_route_action"] = (
-            capo_fms.types.ec2_delete_route_action.deserialize_cbor(
+            capo_fms.types.ec2_delete_route_action._deserialize_cbor(
                 data["EC2DeleteRouteAction"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_copy_route_table_action
 
         out["ec2_copy_route_table_action"] = (
-            capo_fms.types.ec2_copy_route_table_action.deserialize_cbor(
+            capo_fms.types.ec2_copy_route_table_action._deserialize_cbor(
                 data["EC2CopyRouteTableAction"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_replace_route_table_association_action
 
         out["ec2_replace_route_table_association_action"] = (
-            capo_fms.types.ec2_replace_route_table_association_action.deserialize_cbor(
+            capo_fms.types.ec2_replace_route_table_association_action._deserialize_cbor(
                 data["EC2ReplaceRouteTableAssociationAction"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_associate_route_table_action
 
         out["ec2_associate_route_table_action"] = (
-            capo_fms.types.ec2_associate_route_table_action.deserialize_cbor(
+            capo_fms.types.ec2_associate_route_table_action._deserialize_cbor(
                 data["EC2AssociateRouteTableAction"]
             )
         )
@@ -234,7 +234,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.ec2_create_route_table_action
 
         out["ec2_create_route_table_action"] = (
-            capo_fms.types.ec2_create_route_table_action.deserialize_cbor(
+            capo_fms.types.ec2_create_route_table_action._deserialize_cbor(
                 data["EC2CreateRouteTableAction"]
             )
         )
@@ -242,7 +242,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.fms_policy_update_firewall_creation_config_action
 
         out["fms_policy_update_firewall_creation_config_action"] = (
-            capo_fms.types.fms_policy_update_firewall_creation_config_action.deserialize_cbor(
+            capo_fms.types.fms_policy_update_firewall_creation_config_action._deserialize_cbor(
                 data["FMSPolicyUpdateFirewallCreationConfigAction"]
             )
         )
@@ -250,7 +250,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.create_network_acl_action
 
         out["create_network_acl_action"] = (
-            capo_fms.types.create_network_acl_action.deserialize_cbor(
+            capo_fms.types.create_network_acl_action._deserialize_cbor(
                 data["CreateNetworkAclAction"]
             )
         )
@@ -258,7 +258,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.replace_network_acl_association_action
 
         out["replace_network_acl_association_action"] = (
-            capo_fms.types.replace_network_acl_association_action.deserialize_cbor(
+            capo_fms.types.replace_network_acl_association_action._deserialize_cbor(
                 data["ReplaceNetworkAclAssociationAction"]
             )
         )
@@ -266,7 +266,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.create_network_acl_entries_action
 
         out["create_network_acl_entries_action"] = (
-            capo_fms.types.create_network_acl_entries_action.deserialize_cbor(
+            capo_fms.types.create_network_acl_entries_action._deserialize_cbor(
                 data["CreateNetworkAclEntriesAction"]
             )
         )
@@ -274,7 +274,7 @@ def deserialize_cbor(data: dict) -> RemediationAction:
         import capo_fms.types.delete_network_acl_entries_action
 
         out["delete_network_acl_entries_action"] = (
-            capo_fms.types.delete_network_acl_entries_action.deserialize_cbor(
+            capo_fms.types.delete_network_acl_entries_action._deserialize_cbor(
                 data["DeleteNetworkAclEntriesAction"]
             )
         )

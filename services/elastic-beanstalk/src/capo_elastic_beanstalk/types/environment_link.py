@@ -18,7 +18,7 @@ class EnvironmentLink(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnvironmentLink:
+def _deserialize_query(el: Element) -> EnvironmentLink:
     out: EnvironmentLink = {}  # type: ignore[typeddict-item]
     child_link_name = el.find("LinkName")
     if child_link_name is not None:

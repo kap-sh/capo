@@ -17,12 +17,12 @@ class ListEndpointsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEndpointsResult:
+def _deserialize_json(data: dict) -> ListEndpointsResult:
     out: ListEndpointsResult = {}  # type: ignore[typeddict-item]
     if data.get("Endpoints") is not None:
         import capo_s3outposts.types.endpoints
 
-        out["endpoints"] = capo_s3outposts.types.endpoints.deserialize_json(
+        out["endpoints"] = capo_s3outposts.types.endpoints._deserialize_json(
             data["Endpoints"]
         )
     if data.get("NextToken") is not None:

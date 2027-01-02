@@ -35,7 +35,7 @@ class AudioParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioParameters) -> dict:
+def _serialize_json(value: AudioParameters) -> dict:
     out: dict = {}
     if "codec" in value:
         out["Codec"] = value["codec"]
@@ -51,14 +51,14 @@ def serialize_json(value: AudioParameters) -> dict:
         import capo_elastic_transcoder.types.audio_codec_options
 
         out["CodecOptions"] = (
-            capo_elastic_transcoder.types.audio_codec_options.serialize_json(
+            capo_elastic_transcoder.types.audio_codec_options._serialize_json(
                 value["codec_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioParameters:
+def _deserialize_json(data: dict) -> AudioParameters:
     out: AudioParameters = {}  # type: ignore[typeddict-item]
     if data.get("Codec") is not None:
         out["codec"] = data["Codec"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AudioParameters:
         import capo_elastic_transcoder.types.audio_codec_options
 
         out["codec_options"] = (
-            capo_elastic_transcoder.types.audio_codec_options.deserialize_json(
+            capo_elastic_transcoder.types.audio_codec_options._deserialize_json(
                 data["CodecOptions"]
             )
         )

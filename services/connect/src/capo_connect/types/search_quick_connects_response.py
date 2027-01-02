@@ -24,13 +24,13 @@ class SearchQuickConnectsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchQuickConnectsResponse:
+def _deserialize_json(data: dict) -> SearchQuickConnectsResponse:
     out: SearchQuickConnectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("QuickConnects") is not None:
         import capo_connect.types.quick_connect_search_summary_list
 
         out["quick_connects"] = (
-            capo_connect.types.quick_connect_search_summary_list.deserialize_json(
+            capo_connect.types.quick_connect_search_summary_list._deserialize_json(
                 data["QuickConnects"]
             )
         )

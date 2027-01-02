@@ -11,7 +11,7 @@ class IssueDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssueDestination) -> dict:
+def _serialize_json(value: IssueDestination) -> dict:
     out: dict = {}
     out["integrationId"] = value["integration_id"]
     out["projectKey"] = value["project_key"]

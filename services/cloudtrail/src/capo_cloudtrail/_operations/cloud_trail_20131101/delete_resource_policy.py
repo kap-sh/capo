@@ -35,31 +35,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_cloudtrail.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceARNNotValidException":
-            raise capo_cloudtrail.errors.resource_arn_not_valid_exception.ResourceARNNotValidException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.resource_arn_not_valid_exception.ResourceARNNotValidException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cloudtrail.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourcePolicyNotFoundException":
-            raise capo_cloudtrail.errors.resource_policy_not_found_exception.ResourcePolicyNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.resource_policy_not_found_exception.ResourcePolicyNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceTypeNotSupportedException":
-            raise capo_cloudtrail.errors.resource_type_not_supported_exception.ResourceTypeNotSupportedException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.resource_type_not_supported_exception.ResourceTypeNotSupportedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CloudTrail_20131101.DeleteResourcePolicy"
     body: bytes | None = json.dumps(
-        capo_cloudtrail.types.delete_resource_policy_request.serialize_aws_json_1_1(
+        capo_cloudtrail.types.delete_resource_policy_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

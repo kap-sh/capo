@@ -16,6 +16,6 @@ class DeleteMemberInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMemberInput) -> dict:
+def _serialize_json(value: DeleteMemberInput) -> dict:
     out: dict = {}
     return out

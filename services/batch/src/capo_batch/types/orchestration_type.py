@@ -9,5 +9,5 @@ OrchestrationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OrchestrationType:
+def _deserialize_json(data: str) -> OrchestrationType:
     return cast(OrchestrationType, data)

@@ -28,7 +28,7 @@ class ListRecoveryPointsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRecoveryPointsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListRecoveryPointsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ListRecoveryPointsRequest) -> dict:
         import capo_redshift_serverless.types._prelude.timestamp
 
         out["startTime"] = (
-            capo_redshift_serverless.types._prelude.timestamp.serialize_aws_json_1_1(
+            capo_redshift_serverless.types._prelude.timestamp._serialize_aws_json_1_1(
                 value["start_time"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: ListRecoveryPointsRequest) -> dict:
         import capo_redshift_serverless.types._prelude.timestamp
 
         out["endTime"] = (
-            capo_redshift_serverless.types._prelude.timestamp.serialize_aws_json_1_1(
+            capo_redshift_serverless.types._prelude.timestamp._serialize_aws_json_1_1(
                 value["end_time"]
             )
         )

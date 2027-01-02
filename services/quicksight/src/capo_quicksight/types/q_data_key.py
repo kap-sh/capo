@@ -17,14 +17,16 @@ class QDataKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QDataKey:
+def _deserialize_json(data: dict) -> QDataKey:
     out: QDataKey = {}  # type: ignore[typeddict-item]
     if data.get("QDataKeyArn") is not None:
         out["q_data_key_arn"] = data["QDataKeyArn"]
     if data.get("QDataKeyType") is not None:
         import capo_quicksight.types.q_data_key_type
 
-        out["q_data_key_type"] = capo_quicksight.types.q_data_key_type.deserialize_json(
-            data["QDataKeyType"]
+        out["q_data_key_type"] = (
+            capo_quicksight.types.q_data_key_type._deserialize_json(
+                data["QDataKeyType"]
+            )
         )
     return out

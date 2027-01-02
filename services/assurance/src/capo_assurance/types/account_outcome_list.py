@@ -11,20 +11,20 @@ AccountOutcomeList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AccountOutcomeList:
+def _deserialize_cbor(data: list) -> AccountOutcomeList:
     import capo_assurance.types.account_outcome
 
     out: AccountOutcomeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.account_outcome.deserialize_cbor(item))
+        out.append(capo_assurance.types.account_outcome._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: AccountOutcomeList) -> list[Any]:
+def _redact_sensitive(value: AccountOutcomeList) -> list[Any]:
     import capo_assurance.types.account_outcome
 
     return [
-        capo_assurance.types.account_outcome.redact_sensitive(item) for item in value
+        capo_assurance.types.account_outcome._redact_sensitive(item) for item in value
     ]

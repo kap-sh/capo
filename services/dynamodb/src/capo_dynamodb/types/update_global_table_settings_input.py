@@ -39,14 +39,14 @@ class UpdateGlobalTableSettingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateGlobalTableSettingsInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateGlobalTableSettingsInput) -> dict:
     out: dict = {}
     out["GlobalTableName"] = value["global_table_name"]
     if "global_table_billing_mode" in value:
         import capo_dynamodb.types.billing_mode
 
         out["GlobalTableBillingMode"] = (
-            capo_dynamodb.types.billing_mode.serialize_aws_json_1_0(
+            capo_dynamodb.types.billing_mode._serialize_aws_json_1_0(
                 value["global_table_billing_mode"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: UpdateGlobalTableSettingsInput) -> dict:
         import capo_dynamodb.types.auto_scaling_settings_update
 
         out["GlobalTableProvisionedWriteCapacityAutoScalingSettingsUpdate"] = (
-            capo_dynamodb.types.auto_scaling_settings_update.serialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_settings_update._serialize_aws_json_1_0(
                 value[
                     "global_table_provisioned_write_capacity_auto_scaling_settings_update"
                 ]
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: UpdateGlobalTableSettingsInput) -> dict:
         import capo_dynamodb.types.global_table_global_secondary_index_settings_update_list
 
         out["GlobalTableGlobalSecondaryIndexSettingsUpdate"] = (
-            capo_dynamodb.types.global_table_global_secondary_index_settings_update_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.global_table_global_secondary_index_settings_update_list._serialize_aws_json_1_0(
                 value["global_table_global_secondary_index_settings_update"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_0(value: UpdateGlobalTableSettingsInput) -> dict:
         import capo_dynamodb.types.replica_settings_update_list
 
         out["ReplicaSettingsUpdate"] = (
-            capo_dynamodb.types.replica_settings_update_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.replica_settings_update_list._serialize_aws_json_1_0(
                 value["replica_settings_update"]
             )
         )

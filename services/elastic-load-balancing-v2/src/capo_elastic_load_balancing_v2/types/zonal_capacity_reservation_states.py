@@ -13,26 +13,28 @@ ZonalCapacityReservationStates: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ZonalCapacityReservationStates:
+def _deserialize_query(el: Element) -> ZonalCapacityReservationStates:
     import capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_state
 
     out: ZonalCapacityReservationStates = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_state.deserialize_query(
+            capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_state._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ZonalCapacityReservationStates:
+def _deserialize_query_flat(
+    parent: Element, tag: str
+) -> ZonalCapacityReservationStates:
     import capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_state
 
     out: ZonalCapacityReservationStates = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_state.deserialize_query(
+            capo_elastic_load_balancing_v2.types.zonal_capacity_reservation_state._deserialize_query(
                 child
             )
         )

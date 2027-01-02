@@ -9,9 +9,9 @@ PortSet: TypeAlias = list["capo_app_mesh.types.port_number.PortNumber"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortSet) -> list:
+def _serialize_json(value: PortSet) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PortSet:
+def _deserialize_json(data: list) -> PortSet:
     return [item for item in data if item is not None]

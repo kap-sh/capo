@@ -9,5 +9,5 @@ TagKeyList: TypeAlias = list["capo_bedrock_agentcore_control.types.tag_key.TagKe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagKeyList) -> list:
+def _serialize_json(value: TagKeyList) -> list:
     return list(value)

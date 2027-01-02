@@ -20,7 +20,7 @@ class ListActivatedRulesInRuleGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListActivatedRulesInRuleGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListActivatedRulesInRuleGroupRequest) -> dict:
     out: dict = {}
     if "rule_group_id" in value:
         out["RuleGroupId"] = value["rule_group_id"]

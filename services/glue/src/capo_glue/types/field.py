@@ -57,7 +57,7 @@ class Field(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Field:
+def _deserialize_aws_json_1_1(data: dict) -> Field:
     out: Field = {}  # type: ignore[typeddict-item]
     if data.get("FieldName") is not None:
         out["field_name"] = data["FieldName"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> Field:
     if data.get("FieldType") is not None:
         import capo_glue.types.field_data_type
 
-        out["field_type"] = capo_glue.types.field_data_type.deserialize_aws_json_1_1(
+        out["field_type"] = capo_glue.types.field_data_type._deserialize_aws_json_1_1(
             data["FieldType"]
         )
     if data.get("IsPrimaryKey") is not None:
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> Field:
         import capo_glue.types.list_of_string
 
         out["supported_values"] = (
-            capo_glue.types.list_of_string.deserialize_aws_json_1_1(
+            capo_glue.types.list_of_string._deserialize_aws_json_1_1(
                 data["SupportedValues"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> Field:
         import capo_glue.types.field_filter_operators_list
 
         out["supported_filter_operators"] = (
-            capo_glue.types.field_filter_operators_list.deserialize_aws_json_1_1(
+            capo_glue.types.field_filter_operators_list._deserialize_aws_json_1_1(
                 data["SupportedFilterOperators"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> Field:
         import capo_glue.types.custom_properties
 
         out["custom_properties"] = (
-            capo_glue.types.custom_properties.deserialize_aws_json_1_1(
+            capo_glue.types.custom_properties._deserialize_aws_json_1_1(
                 data["CustomProperties"]
             )
         )

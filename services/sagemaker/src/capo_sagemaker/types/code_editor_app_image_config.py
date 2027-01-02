@@ -19,13 +19,13 @@ class CodeEditorAppImageConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CodeEditorAppImageConfig) -> dict:
+def _serialize_aws_json_1_1(value: CodeEditorAppImageConfig) -> dict:
     out: dict = {}
     if "file_system_config" in value:
         import capo_sagemaker.types.file_system_config
 
         out["FileSystemConfig"] = (
-            capo_sagemaker.types.file_system_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.file_system_config._serialize_aws_json_1_1(
                 value["file_system_config"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_1(value: CodeEditorAppImageConfig) -> dict:
         import capo_sagemaker.types.container_config
 
         out["ContainerConfig"] = (
-            capo_sagemaker.types.container_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.container_config._serialize_aws_json_1_1(
                 value["container_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CodeEditorAppImageConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CodeEditorAppImageConfig:
     out: CodeEditorAppImageConfig = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemConfig") is not None:
         import capo_sagemaker.types.file_system_config
 
         out["file_system_config"] = (
-            capo_sagemaker.types.file_system_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.file_system_config._deserialize_aws_json_1_1(
                 data["FileSystemConfig"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeEditorAppImageConfig:
         import capo_sagemaker.types.container_config
 
         out["container_config"] = (
-            capo_sagemaker.types.container_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.container_config._deserialize_aws_json_1_1(
                 data["ContainerConfig"]
             )
         )

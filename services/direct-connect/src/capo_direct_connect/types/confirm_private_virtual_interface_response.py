@@ -16,13 +16,13 @@ class ConfirmPrivateVirtualInterfaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfirmPrivateVirtualInterfaceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ConfirmPrivateVirtualInterfaceResponse:
     out: ConfirmPrivateVirtualInterfaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceState") is not None:
         import capo_direct_connect.types.virtual_interface_state
 
         out["virtual_interface_state"] = (
-            capo_direct_connect.types.virtual_interface_state.deserialize_aws_json_1_1(
+            capo_direct_connect.types.virtual_interface_state._deserialize_aws_json_1_1(
                 data["virtualInterfaceState"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> ConfirmPrivateVirtualInterfaceRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConfirmPrivateVirtualInterfaceResponse:
+def _deserialize_cbor(data: dict) -> ConfirmPrivateVirtualInterfaceResponse:
     out: ConfirmPrivateVirtualInterfaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualInterfaceState") is not None:
         import capo_direct_connect.types.virtual_interface_state
 
         out["virtual_interface_state"] = (
-            capo_direct_connect.types.virtual_interface_state.deserialize_cbor(
+            capo_direct_connect.types.virtual_interface_state._deserialize_cbor(
                 data["virtualInterfaceState"]
             )
         )

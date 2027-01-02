@@ -9,12 +9,12 @@ PackageSummaryList: TypeAlias = list["capo_coda.types.package_summary.PackageSum
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> PackageSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> PackageSummaryList:
     import capo_coda.types.package_summary
 
     out: PackageSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_coda.types.package_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_coda.types.package_summary._deserialize_aws_json_1_0(item))
     return out

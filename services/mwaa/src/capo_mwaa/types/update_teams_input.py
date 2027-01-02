@@ -17,16 +17,16 @@ class UpdateTeamsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTeamsInput) -> dict:
+def _serialize_json(value: UpdateTeamsInput) -> dict:
     out: dict = {}
     if "add_or_update" in value:
         import capo_mwaa.types.team_map
 
-        out["AddOrUpdate"] = capo_mwaa.types.team_map.serialize_json(
+        out["AddOrUpdate"] = capo_mwaa.types.team_map._serialize_json(
             value["add_or_update"]
         )
     if "remove" in value:
         import capo_mwaa.types.team_name_list
 
-        out["Remove"] = capo_mwaa.types.team_name_list.serialize_json(value["remove"])
+        out["Remove"] = capo_mwaa.types.team_name_list._serialize_json(value["remove"])
     return out

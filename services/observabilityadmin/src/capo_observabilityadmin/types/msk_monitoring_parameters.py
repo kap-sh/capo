@@ -16,26 +16,26 @@ class MskMonitoringParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MskMonitoringParameters) -> dict:
+def _serialize_json(value: MskMonitoringParameters) -> dict:
     out: dict = {}
     if "enhanced_monitoring" in value:
         import capo_observabilityadmin.types.msk_enhanced_monitoring_level
 
         out["EnhancedMonitoring"] = (
-            capo_observabilityadmin.types.msk_enhanced_monitoring_level.serialize_json(
+            capo_observabilityadmin.types.msk_enhanced_monitoring_level._serialize_json(
                 value["enhanced_monitoring"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MskMonitoringParameters:
+def _deserialize_json(data: dict) -> MskMonitoringParameters:
     out: MskMonitoringParameters = {}  # type: ignore[typeddict-item]
     if data.get("EnhancedMonitoring") is not None:
         import capo_observabilityadmin.types.msk_enhanced_monitoring_level
 
         out["enhanced_monitoring"] = (
-            capo_observabilityadmin.types.msk_enhanced_monitoring_level.deserialize_json(
+            capo_observabilityadmin.types.msk_enhanced_monitoring_level._deserialize_json(
                 data["EnhancedMonitoring"]
             )
         )

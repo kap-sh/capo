@@ -25,7 +25,7 @@ class InferenceComponentContainerSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentContainerSpecification) -> dict:
+def _serialize_aws_json_1_1(value: InferenceComponentContainerSpecification) -> dict:
     out: dict = {}
     if "image" in value:
         out["Image"] = value["image"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: InferenceComponentContainerSpecification) -> d
         import capo_sagemaker.types.environment_map
 
         out["Environment"] = (
-            capo_sagemaker.types.environment_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.environment_map._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: InferenceComponentContainerSpecification) -> d
         import capo_sagemaker.types.container_metrics_config
 
         out["ContainerMetricsConfig"] = (
-            capo_sagemaker.types.container_metrics_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.container_metrics_config._serialize_aws_json_1_1(
                 value["container_metrics_config"]
             )
         )

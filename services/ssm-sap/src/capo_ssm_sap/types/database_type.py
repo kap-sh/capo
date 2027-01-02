@@ -9,5 +9,5 @@ DatabaseType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DatabaseType:
+def _deserialize_json(data: str) -> DatabaseType:
     return cast(DatabaseType, data)

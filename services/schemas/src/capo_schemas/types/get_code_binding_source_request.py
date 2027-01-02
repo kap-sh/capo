@@ -20,6 +20,6 @@ class GetCodeBindingSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCodeBindingSourceRequest) -> dict:
+def _serialize_json(value: GetCodeBindingSourceRequest) -> dict:
     out: dict = {}
     return out

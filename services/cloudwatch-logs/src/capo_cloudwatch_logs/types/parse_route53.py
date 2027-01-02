@@ -14,14 +14,14 @@ class ParseRoute53(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParseRoute53) -> dict:
+def _serialize_aws_json_1_1(value: ParseRoute53) -> dict:
     out: dict = {}
     if "source" in value:
         out["source"] = value["source"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParseRoute53:
+def _deserialize_aws_json_1_1(data: dict) -> ParseRoute53:
     out: ParseRoute53 = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]

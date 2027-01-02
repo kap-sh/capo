@@ -29,7 +29,7 @@ class CodeInterpreterSessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeInterpreterSessionSummary:
+def _deserialize_json(data: dict) -> CodeInterpreterSessionSummary:
     out: CodeInterpreterSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("codeInterpreterIdentifier") is not None:
         out["code_interpreter_identifier"] = data["codeInterpreterIdentifier"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CodeInterpreterSessionSummary:
         import capo_bedrock_agentcore.types.code_interpreter_session_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.code_interpreter_session_status.deserialize_json(
+            capo_bedrock_agentcore.types.code_interpreter_session_status._deserialize_json(
                 data["status"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> CodeInterpreterSessionSummary:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> CodeInterpreterSessionSummary:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

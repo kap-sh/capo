@@ -11,5 +11,5 @@ AgentContextOnlyArnList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentContextOnlyArnList) -> list:
+def _serialize_cbor(value: AgentContextOnlyArnList) -> list:
     return list(value)

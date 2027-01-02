@@ -18,13 +18,13 @@ class DescribeConfigurationTemplatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConfigurationTemplatesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeConfigurationTemplatesResponse:
     out: DescribeConfigurationTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurationTemplates") is not None:
         import capo_cloudwatch_logs.types.configuration_templates
 
         out["configuration_templates"] = (
-            capo_cloudwatch_logs.types.configuration_templates.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.configuration_templates._deserialize_aws_json_1_1(
                 data["configurationTemplates"]
             )
         )

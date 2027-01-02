@@ -47,13 +47,13 @@ class StartSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSessionRequest) -> dict:
+def _serialize_json(value: StartSessionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     import capo_athena.types.engine_configuration
 
-    out["EngineConfiguration"] = capo_athena.types.engine_configuration.serialize_json(
+    out["EngineConfiguration"] = capo_athena.types.engine_configuration._serialize_json(
         value["engine_configuration"]
     )
     if "execution_role" in value:
@@ -62,7 +62,7 @@ def serialize_json(value: StartSessionRequest) -> dict:
         import capo_athena.types.monitoring_configuration
 
         out["MonitoringConfiguration"] = (
-            capo_athena.types.monitoring_configuration.serialize_json(
+            capo_athena.types.monitoring_configuration._serialize_json(
                 value["monitoring_configuration"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: StartSessionRequest) -> dict:
     if "tags" in value:
         import capo_athena.types.tag_list
 
-        out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_athena.types.tag_list._serialize_json(value["tags"])
     if "copy_work_group_tags" in value:
         out["CopyWorkGroupTags"] = value["copy_work_group_tags"]
     return out

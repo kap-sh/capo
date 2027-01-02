@@ -8,6 +8,6 @@ class PutRecommendationFeedbackResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutRecommendationFeedbackResponse:
+def _deserialize_json(data: dict) -> PutRecommendationFeedbackResponse:
     out: PutRecommendationFeedbackResponse = {}  # type: ignore[typeddict-item]
     return out

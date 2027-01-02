@@ -21,13 +21,13 @@ class AquaConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AquaConfiguration:
+def _deserialize_query(el: Element) -> AquaConfiguration:
     out: AquaConfiguration = {}  # type: ignore[typeddict-item]
     child_aqua_status = el.find("AquaStatus")
     if child_aqua_status is not None:
         import capo_redshift.types.aqua_status
 
-        out["aqua_status"] = capo_redshift.types.aqua_status.deserialize_query(
+        out["aqua_status"] = capo_redshift.types.aqua_status._deserialize_query(
             child_aqua_status
         )
     child_aqua_configuration_status = el.find("AquaConfigurationStatus")
@@ -35,7 +35,7 @@ def deserialize_query(el: Element) -> AquaConfiguration:
         import capo_redshift.types.aqua_configuration_status
 
         out["aqua_configuration_status"] = (
-            capo_redshift.types.aqua_configuration_status.deserialize_query(
+            capo_redshift.types.aqua_configuration_status._deserialize_query(
                 child_aqua_configuration_status
             )
         )

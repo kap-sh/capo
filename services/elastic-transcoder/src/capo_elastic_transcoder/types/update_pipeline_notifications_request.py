@@ -17,11 +17,11 @@ class UpdatePipelineNotificationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePipelineNotificationsRequest) -> dict:
+def _serialize_json(value: UpdatePipelineNotificationsRequest) -> dict:
     out: dict = {}
     import capo_elastic_transcoder.types.notifications
 
-    out["Notifications"] = capo_elastic_transcoder.types.notifications.serialize_json(
+    out["Notifications"] = capo_elastic_transcoder.types.notifications._serialize_json(
         value["notifications"]
     )
     return out

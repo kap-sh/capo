@@ -26,13 +26,13 @@ class AccountSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountSettings:
+def _deserialize_json(data: dict) -> AccountSettings:
     out: AccountSettings = {}  # type: ignore[typeddict-item]
     if data.get("GroupLifecycleEventsDesiredStatus") is not None:
         import capo_resource_groups.types.group_lifecycle_events_desired_status
 
         out["group_lifecycle_events_desired_status"] = (
-            capo_resource_groups.types.group_lifecycle_events_desired_status.deserialize_json(
+            capo_resource_groups.types.group_lifecycle_events_desired_status._deserialize_json(
                 data["GroupLifecycleEventsDesiredStatus"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AccountSettings:
         import capo_resource_groups.types.group_lifecycle_events_status
 
         out["group_lifecycle_events_status"] = (
-            capo_resource_groups.types.group_lifecycle_events_status.deserialize_json(
+            capo_resource_groups.types.group_lifecycle_events_status._deserialize_json(
                 data["GroupLifecycleEventsStatus"]
             )
         )

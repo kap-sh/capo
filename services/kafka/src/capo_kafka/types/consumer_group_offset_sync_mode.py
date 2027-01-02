@@ -10,9 +10,9 @@ ConsumerGroupOffsetSyncMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsumerGroupOffsetSyncMode) -> str:
+def _serialize_json(value: ConsumerGroupOffsetSyncMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConsumerGroupOffsetSyncMode:
+def _deserialize_json(data: str) -> ConsumerGroupOffsetSyncMode:
     return cast(ConsumerGroupOffsetSyncMode, data)

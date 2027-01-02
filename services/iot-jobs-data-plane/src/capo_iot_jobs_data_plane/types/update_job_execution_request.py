@@ -48,18 +48,18 @@ class UpdateJobExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateJobExecutionRequest) -> dict:
+def _serialize_json(value: UpdateJobExecutionRequest) -> dict:
     out: dict = {}
     import capo_iot_jobs_data_plane.types.job_execution_status
 
-    out["status"] = capo_iot_jobs_data_plane.types.job_execution_status.serialize_json(
+    out["status"] = capo_iot_jobs_data_plane.types.job_execution_status._serialize_json(
         value["status"]
     )
     if "status_details" in value:
         import capo_iot_jobs_data_plane.types.details_map
 
         out["statusDetails"] = (
-            capo_iot_jobs_data_plane.types.details_map.serialize_json(
+            capo_iot_jobs_data_plane.types.details_map._serialize_json(
                 value["status_details"]
             )
         )

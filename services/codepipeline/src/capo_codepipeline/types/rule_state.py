@@ -27,7 +27,7 @@ class RuleState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RuleState:
+def _deserialize_aws_json_1_1(data: dict) -> RuleState:
     out: RuleState = {}  # type: ignore[typeddict-item]
     if data.get("ruleName") is not None:
         out["rule_name"] = data["ruleName"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleState:
         import capo_codepipeline.types.rule_revision
 
         out["current_revision"] = (
-            capo_codepipeline.types.rule_revision.deserialize_aws_json_1_1(
+            capo_codepipeline.types.rule_revision._deserialize_aws_json_1_1(
                 data["currentRevision"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleState:
         import capo_codepipeline.types.rule_execution
 
         out["latest_execution"] = (
-            capo_codepipeline.types.rule_execution.deserialize_aws_json_1_1(
+            capo_codepipeline.types.rule_execution._deserialize_aws_json_1_1(
                 data["latestExecution"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleState:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RuleState:
+def _deserialize_cbor(data: dict) -> RuleState:
     out: RuleState = {}  # type: ignore[typeddict-item]
     if data.get("ruleName") is not None:
         out["rule_name"] = data["ruleName"]
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> RuleState:
         import capo_codepipeline.types.rule_revision
 
         out["current_revision"] = (
-            capo_codepipeline.types.rule_revision.deserialize_cbor(
+            capo_codepipeline.types.rule_revision._deserialize_cbor(
                 data["currentRevision"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> RuleState:
         import capo_codepipeline.types.rule_execution
 
         out["latest_execution"] = (
-            capo_codepipeline.types.rule_execution.deserialize_cbor(
+            capo_codepipeline.types.rule_execution._deserialize_cbor(
                 data["latestExecution"]
             )
         )

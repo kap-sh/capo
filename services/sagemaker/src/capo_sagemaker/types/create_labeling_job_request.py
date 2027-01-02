@@ -55,7 +55,7 @@ class CreateLabelingJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLabelingJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLabelingJobRequest) -> dict:
     out: dict = {}
     if "labeling_job_name" in value:
         out["LabelingJobName"] = value["labeling_job_name"]
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: CreateLabelingJobRequest) -> dict:
         import capo_sagemaker.types.labeling_job_input_config
 
         out["InputConfig"] = (
-            capo_sagemaker.types.labeling_job_input_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_input_config._serialize_aws_json_1_1(
                 value["input_config"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: CreateLabelingJobRequest) -> dict:
         import capo_sagemaker.types.labeling_job_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.labeling_job_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: CreateLabelingJobRequest) -> dict:
         import capo_sagemaker.types.labeling_job_stopping_conditions
 
         out["StoppingConditions"] = (
-            capo_sagemaker.types.labeling_job_stopping_conditions.serialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_stopping_conditions._serialize_aws_json_1_1(
                 value["stopping_conditions"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: CreateLabelingJobRequest) -> dict:
         import capo_sagemaker.types.labeling_job_algorithms_config
 
         out["LabelingJobAlgorithmsConfig"] = (
-            capo_sagemaker.types.labeling_job_algorithms_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_algorithms_config._serialize_aws_json_1_1(
                 value["labeling_job_algorithms_config"]
             )
         )
@@ -101,14 +101,14 @@ def serialize_aws_json_1_1(value: CreateLabelingJobRequest) -> dict:
         import capo_sagemaker.types.human_task_config
 
         out["HumanTaskConfig"] = (
-            capo_sagemaker.types.human_task_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.human_task_config._serialize_aws_json_1_1(
                 value["human_task_config"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

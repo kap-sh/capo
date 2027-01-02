@@ -17,7 +17,7 @@ class ListPerformanceAnalysisReportRecommendationsResponse(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListPerformanceAnalysisReportRecommendationsResponse:
     out: ListPerformanceAnalysisReportRecommendationsResponse = {}  # type: ignore[typeddict-item]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(
         import capo_pi.types.recommendation_list
 
         out["recommendations"] = (
-            capo_pi.types.recommendation_list.deserialize_aws_json_1_1(
+            capo_pi.types.recommendation_list._deserialize_aws_json_1_1(
                 data["Recommendations"]
             )
         )
@@ -35,14 +35,14 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(
+def _deserialize_cbor(
     data: dict,
 ) -> ListPerformanceAnalysisReportRecommendationsResponse:
     out: ListPerformanceAnalysisReportRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Recommendations") is not None:
         import capo_pi.types.recommendation_list
 
-        out["recommendations"] = capo_pi.types.recommendation_list.deserialize_cbor(
+        out["recommendations"] = capo_pi.types.recommendation_list._deserialize_cbor(
             data["Recommendations"]
         )
     if data.get("NextToken") is not None:
@@ -50,14 +50,14 @@ def deserialize_cbor(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListPerformanceAnalysisReportRecommendationsResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommendations" in value:
         import capo_pi.types.recommendation_list
 
-        out["recommendations"] = capo_pi.types.recommendation_list.redact_sensitive(
+        out["recommendations"] = capo_pi.types.recommendation_list._redact_sensitive(
             value["recommendations"]
         )
     return out

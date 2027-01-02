@@ -23,14 +23,14 @@ class DeploymentConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeploymentConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "mode" in value:
         import capo_cloudformation.types.deployment_config_mode
 
-        capo_cloudformation.types.deployment_config_mode.serialize_query(
+        capo_cloudformation.types.deployment_config_mode._serialize_query(
             value["mode"], pairs, f"{key_prefix}Mode"
         )
     if "disable_rollback" in value:
@@ -42,14 +42,14 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> DeploymentConfig:
+def _deserialize_query(el: Element) -> DeploymentConfig:
     out: DeploymentConfig = {}  # type: ignore[typeddict-item]
     child_mode = el.find("Mode")
     if child_mode is not None:
         import capo_cloudformation.types.deployment_config_mode
 
         out["mode"] = (
-            capo_cloudformation.types.deployment_config_mode.deserialize_query(
+            capo_cloudformation.types.deployment_config_mode._deserialize_query(
                 child_mode
             )
         )

@@ -38,12 +38,12 @@ class GetPlaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPlaceRequest) -> dict:
+def _serialize_json(value: GetPlaceRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: GetPlaceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetPlaceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "place_id" in value:
         out["place_id"] = "*** Sensitive Data Redacted ***"

@@ -26,7 +26,7 @@ class KnowledgeBaseRefreshScheduleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBaseRefreshScheduleSummary:
+def _deserialize_json(data: dict) -> KnowledgeBaseRefreshScheduleSummary:
     out: KnowledgeBaseRefreshScheduleSummary = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleId") is not None:
         out["schedule_id"] = data["ScheduleId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseRefreshScheduleSummary:
         import capo_quicksight.types.knowledge_base_refresh_frequency
 
         out["schedule_frequency"] = (
-            capo_quicksight.types.knowledge_base_refresh_frequency.deserialize_json(
+            capo_quicksight.types.knowledge_base_refresh_frequency._deserialize_json(
                 data["ScheduleFrequency"]
             )
         )
@@ -47,13 +47,13 @@ def deserialize_json(data: dict) -> KnowledgeBaseRefreshScheduleSummary:
     if data.get("StartTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["start_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["start_time"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("State") is not None:
         import capo_quicksight.types.schedule_state
 
-        out["state"] = capo_quicksight.types.schedule_state.deserialize_json(
+        out["state"] = capo_quicksight.types.schedule_state._deserialize_json(
             data["State"]
         )
     return out

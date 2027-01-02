@@ -23,7 +23,7 @@ class CreateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserRequest) -> dict:
+def _serialize_json(value: CreateUserRequest) -> dict:
     out: dict = {}
     if "username" in value:
         out["Username"] = value["username"]
@@ -32,11 +32,11 @@ def serialize_json(value: CreateUserRequest) -> dict:
     if "user_type" in value:
         import capo_chime.types.user_type
 
-        out["UserType"] = capo_chime.types.user_type.serialize_json(value["user_type"])
+        out["UserType"] = capo_chime.types.user_type._serialize_json(value["user_type"])
     return out
 
 
-def redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

@@ -25,26 +25,26 @@ class UpdateWorkerScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkerScheduleRequest) -> dict:
+def _serialize_json(value: UpdateWorkerScheduleRequest) -> dict:
     out: dict = {}
     if "updated_session_actions" in value:
         import capo_deadline.types.updated_session_actions
 
         out["updatedSessionActions"] = (
-            capo_deadline.types.updated_session_actions.serialize_json(
+            capo_deadline.types.updated_session_actions._serialize_json(
                 value["updated_session_actions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateWorkerScheduleRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateWorkerScheduleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "updated_session_actions" in value:
         import capo_deadline.types.updated_session_actions
 
         out["updated_session_actions"] = (
-            capo_deadline.types.updated_session_actions.redact_sensitive(
+            capo_deadline.types.updated_session_actions._redact_sensitive(
                 value["updated_session_actions"]
             )
         )

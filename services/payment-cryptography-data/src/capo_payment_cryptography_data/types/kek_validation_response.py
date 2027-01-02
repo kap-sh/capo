@@ -14,13 +14,13 @@ class KekValidationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KekValidationResponse) -> dict:
+def _serialize_json(value: KekValidationResponse) -> dict:
     out: dict = {}
     out["RandomKeySend"] = value["random_key_send"]
     return out
 
 
-def redact_sensitive(value: KekValidationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: KekValidationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "random_key_send" in value:
         out["random_key_send"] = "*** Sensitive Data Redacted ***"

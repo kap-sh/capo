@@ -9,21 +9,21 @@ SynonymList: TypeAlias = list["capo_lex_models_v2.types.sample_value.SampleValue
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SynonymList) -> list:
+def _serialize_json(value: SynonymList) -> list:
     import capo_lex_models_v2.types.sample_value
 
     out: list = []
     for item in value:
-        out.append(capo_lex_models_v2.types.sample_value.serialize_json(item))
+        out.append(capo_lex_models_v2.types.sample_value._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SynonymList:
+def _deserialize_json(data: list) -> SynonymList:
     import capo_lex_models_v2.types.sample_value
 
     out: SynonymList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_models_v2.types.sample_value.deserialize_json(item))
+        out.append(capo_lex_models_v2.types.sample_value._deserialize_json(item))
     return out

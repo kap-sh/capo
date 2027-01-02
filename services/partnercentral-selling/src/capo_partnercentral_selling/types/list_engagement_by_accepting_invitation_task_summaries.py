@@ -11,7 +11,7 @@ ListEngagementByAcceptingInvitationTaskSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: list,
 ) -> ListEngagementByAcceptingInvitationTaskSummaries:
     import capo_partnercentral_selling.types.list_engagement_by_accepting_invitation_task_summary
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.list_engagement_by_accepting_invitation_task_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.list_engagement_by_accepting_invitation_task_summary._deserialize_aws_json_1_0(
                 item
             )
         )

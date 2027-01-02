@@ -17,7 +17,7 @@ class ListServiceTemplatesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListServiceTemplatesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListServiceTemplatesInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

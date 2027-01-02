@@ -17,7 +17,7 @@ class PutDedicatedIpWarmupAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDedicatedIpWarmupAttributesRequest) -> dict:
+def _serialize_json(value: PutDedicatedIpWarmupAttributesRequest) -> dict:
     out: dict = {}
     out["WarmupPercentage"] = value["warmup_percentage"]
     return out

@@ -37,11 +37,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BatchModifyClusterSnapshotsLimitExceededFault":
-            raise capo_redshift.errors.batch_modify_cluster_snapshots_limit_exceeded_fault.BatchModifyClusterSnapshotsLimitExceededFault.from_query(
+            raise capo_redshift.errors.batch_modify_cluster_snapshots_limit_exceeded_fault.BatchModifyClusterSnapshotsLimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidRetentionPeriodFault":
-            raise capo_redshift.errors.invalid_retention_period_fault.InvalidRetentionPeriodFault.from_query(
+            raise capo_redshift.errors.invalid_retention_period_fault.InvalidRetentionPeriodFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
 ) -> capo_redshift.types.batch_modify_cluster_snapshots_output_message.BatchModifyClusterSnapshotsOutputMessage:
     root = fromstring(response.read())
     result = root.find("BatchModifyClusterSnapshotsResult")
-    out: capo_redshift.types.batch_modify_cluster_snapshots_output_message.BatchModifyClusterSnapshotsOutputMessage = capo_redshift.types.batch_modify_cluster_snapshots_output_message.deserialize_query(
+    out: capo_redshift.types.batch_modify_cluster_snapshots_output_message.BatchModifyClusterSnapshotsOutputMessage = capo_redshift.types.batch_modify_cluster_snapshots_output_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.batch_modify_cluster_snapshots_output_message.BatchModifyClusterSnapshotsOutputMessage:
     root = fromstring(await response.aread())
     result = root.find("BatchModifyClusterSnapshotsResult")
-    out: capo_redshift.types.batch_modify_cluster_snapshots_output_message.BatchModifyClusterSnapshotsOutputMessage = capo_redshift.types.batch_modify_cluster_snapshots_output_message.deserialize_query(
+    out: capo_redshift.types.batch_modify_cluster_snapshots_output_message.BatchModifyClusterSnapshotsOutputMessage = capo_redshift.types.batch_modify_cluster_snapshots_output_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -116,7 +116,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "BatchModifyClusterSnapshots"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.batch_modify_cluster_snapshots_message.serialize_query(
+    capo_redshift.types.batch_modify_cluster_snapshots_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

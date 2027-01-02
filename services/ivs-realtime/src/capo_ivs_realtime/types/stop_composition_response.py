@@ -8,6 +8,6 @@ class StopCompositionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopCompositionResponse:
+def _deserialize_json(data: dict) -> StopCompositionResponse:
     out: StopCompositionResponse = {}  # type: ignore[typeddict-item]
     return out

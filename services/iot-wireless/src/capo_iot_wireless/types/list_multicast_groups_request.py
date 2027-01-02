@@ -16,6 +16,6 @@ class ListMulticastGroupsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMulticastGroupsRequest) -> dict:
+def _serialize_json(value: ListMulticastGroupsRequest) -> dict:
     out: dict = {}
     return out

@@ -24,7 +24,7 @@ class SaveBrowserSessionProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SaveBrowserSessionProfileResponse:
+def _deserialize_json(data: dict) -> SaveBrowserSessionProfileResponse:
     out: SaveBrowserSessionProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileIdentifier") is not None:
         out["profile_identifier"] = data["profileIdentifier"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> SaveBrowserSessionProfileResponse:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

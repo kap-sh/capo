@@ -11,13 +11,13 @@ RDSDBRecommendationFilters: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RDSDBRecommendationFilters) -> list:
+def _serialize_aws_json_1_0(value: RDSDBRecommendationFilters) -> list:
     import capo_compute_optimizer.types.rdsdb_recommendation_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_compute_optimizer.types.rdsdb_recommendation_filter.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.rdsdb_recommendation_filter._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_0(value: RDSDBRecommendationFilters) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RDSDBRecommendationFilters) -> list:
+def _serialize_cbor(value: RDSDBRecommendationFilters) -> list:
     import capo_compute_optimizer.types.rdsdb_recommendation_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_compute_optimizer.types.rdsdb_recommendation_filter.serialize_cbor(
+            capo_compute_optimizer.types.rdsdb_recommendation_filter._serialize_cbor(
                 item
             )
         )

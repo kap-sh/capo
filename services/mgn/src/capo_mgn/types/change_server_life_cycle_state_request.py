@@ -20,13 +20,13 @@ class ChangeServerLifeCycleStateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeServerLifeCycleStateRequest) -> dict:
+def _serialize_json(value: ChangeServerLifeCycleStateRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     import capo_mgn.types.change_server_life_cycle_state_source_server_lifecycle
 
     out["lifeCycle"] = (
-        capo_mgn.types.change_server_life_cycle_state_source_server_lifecycle.serialize_json(
+        capo_mgn.types.change_server_life_cycle_state_source_server_lifecycle._serialize_json(
             value["life_cycle"]
         )
     )

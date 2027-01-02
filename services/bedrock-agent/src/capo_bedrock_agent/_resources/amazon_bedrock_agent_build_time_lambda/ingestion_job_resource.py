@@ -84,7 +84,7 @@ class IngestionJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIngestionJob")
         )
         input_: capo_bedrock_agent.types.get_ingestion_job_request.GetIngestionJobRequest = {
@@ -149,7 +149,7 @@ class IngestionJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIngestionJobs")
         )
         input_: capo_bedrock_agent.types.list_ingestion_jobs_request.ListIngestionJobsRequest = {
@@ -219,7 +219,7 @@ class IngestionJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartIngestionJob")
         )
         input_: capo_bedrock_agent.types.start_ingestion_job_request.StartIngestionJobRequest = {
@@ -281,7 +281,7 @@ class IngestionJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopIngestionJob")
         )
         input_: capo_bedrock_agent.types.stop_ingestion_job_request.StopIngestionJobRequest = {
@@ -342,7 +342,7 @@ class AsyncIngestionJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIngestionJob")
         )
         input_: capo_bedrock_agent.types.get_ingestion_job_request.GetIngestionJobRequest = {
@@ -408,7 +408,7 @@ class AsyncIngestionJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIngestionJobs")
         )
         input_: capo_bedrock_agent.types.list_ingestion_jobs_request.ListIngestionJobsRequest = {
@@ -479,7 +479,7 @@ class AsyncIngestionJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartIngestionJob")
         )
         input_: capo_bedrock_agent.types.start_ingestion_job_request.StartIngestionJobRequest = {
@@ -542,7 +542,7 @@ class AsyncIngestionJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopIngestionJob")
         )
         input_: capo_bedrock_agent.types.stop_ingestion_job_request.StopIngestionJobRequest = {

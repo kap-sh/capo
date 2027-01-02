@@ -17,14 +17,14 @@ class DeleteImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteImportResponse:
+def _deserialize_json(data: dict) -> DeleteImportResponse:
     out: DeleteImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("importId") is not None:
         out["import_id"] = data["importId"]
     if data.get("importStatus") is not None:
         import capo_lex_models_v2.types.import_status
 
-        out["import_status"] = capo_lex_models_v2.types.import_status.deserialize_json(
+        out["import_status"] = capo_lex_models_v2.types.import_status._deserialize_json(
             data["importStatus"]
         )
     return out

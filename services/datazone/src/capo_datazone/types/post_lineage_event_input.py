@@ -20,15 +20,15 @@ class PostLineageEventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostLineageEventInput) -> dict:
+def _serialize_json(value: PostLineageEventInput) -> dict:
     out: dict = {}
     import capo_datazone.types.lineage_event
 
-    out["event"] = capo_datazone.types.lineage_event.serialize_json(value["event"])
+    out["event"] = capo_datazone.types.lineage_event._serialize_json(value["event"])
     return out
 
 
-def redact_sensitive(value: PostLineageEventInput) -> dict[str, Any]:
+def _redact_sensitive(value: PostLineageEventInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event" in value:
         out["event"] = "*** Sensitive Data Redacted ***"

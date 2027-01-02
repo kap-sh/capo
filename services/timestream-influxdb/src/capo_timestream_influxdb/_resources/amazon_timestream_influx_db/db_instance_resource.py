@@ -161,11 +161,11 @@ class DbInstanceResource:
         ) -> dict[str, Any]:
             import capo_timestream_influxdb.types.create_db_instance_input
 
-            return capo_timestream_influxdb.types.create_db_instance_input.redact_sensitive(
+            return capo_timestream_influxdb.types.create_db_instance_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDbInstance", redact_input=_redact_input),
         )
@@ -248,7 +248,7 @@ class DbInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDbInstance")
         )
         input_: capo_timestream_influxdb.types.get_db_instance_input.GetDbInstanceInput = {
@@ -332,7 +332,7 @@ class DbInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDbInstance")
         )
         input_: capo_timestream_influxdb.types.update_db_instance_input.UpdateDbInstanceInput = {
@@ -402,7 +402,7 @@ class DbInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDbInstance")
         )
         input_: capo_timestream_influxdb.types.delete_db_instance_input.DeleteDbInstanceInput = {
@@ -461,7 +461,7 @@ class DbInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbInstances")
         )
         input_: capo_timestream_influxdb.types.list_db_instances_input.ListDbInstancesInput = {}
@@ -513,7 +513,7 @@ class DbInstanceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RebootDbInstance")
         )
         input_: capo_timestream_influxdb.types.reboot_db_instance_input.RebootDbInstanceInput = {
@@ -633,11 +633,11 @@ class AsyncDbInstanceResource:
         ) -> dict[str, Any]:
             import capo_timestream_influxdb.types.create_db_instance_input
 
-            return capo_timestream_influxdb.types.create_db_instance_input.redact_sensitive(
+            return capo_timestream_influxdb.types.create_db_instance_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDbInstance", redact_input=_redact_input),
         )
@@ -721,7 +721,7 @@ class AsyncDbInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDbInstance")
         )
         input_: capo_timestream_influxdb.types.get_db_instance_input.GetDbInstanceInput = {
@@ -806,7 +806,7 @@ class AsyncDbInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDbInstance")
         )
         input_: capo_timestream_influxdb.types.update_db_instance_input.UpdateDbInstanceInput = {
@@ -877,7 +877,7 @@ class AsyncDbInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDbInstance")
         )
         input_: capo_timestream_influxdb.types.delete_db_instance_input.DeleteDbInstanceInput = {
@@ -937,7 +937,7 @@ class AsyncDbInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbInstances")
         )
         input_: capo_timestream_influxdb.types.list_db_instances_input.ListDbInstancesInput = {}
@@ -990,7 +990,7 @@ class AsyncDbInstanceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RebootDbInstance")
         )
         input_: capo_timestream_influxdb.types.reboot_db_instance_input.RebootDbInstanceInput = {

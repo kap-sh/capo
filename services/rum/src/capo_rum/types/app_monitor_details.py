@@ -13,7 +13,7 @@ class AppMonitorDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppMonitorDetails) -> dict:
+def _serialize_json(value: AppMonitorDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]

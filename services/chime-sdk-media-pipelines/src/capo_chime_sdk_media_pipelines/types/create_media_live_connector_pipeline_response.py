@@ -16,26 +16,28 @@ class CreateMediaLiveConnectorPipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMediaLiveConnectorPipelineResponse:
+def _deserialize_json(data: dict) -> CreateMediaLiveConnectorPipelineResponse:
     out: CreateMediaLiveConnectorPipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("MediaLiveConnectorPipeline") is not None:
         import capo_chime_sdk_media_pipelines.types.media_live_connector_pipeline
 
         out["media_live_connector_pipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_live_connector_pipeline.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_live_connector_pipeline._deserialize_json(
                 data["MediaLiveConnectorPipeline"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateMediaLiveConnectorPipelineResponse) -> dict[str, Any]:
+def _redact_sensitive(
+    value: CreateMediaLiveConnectorPipelineResponse,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "media_live_connector_pipeline" in value:
         import capo_chime_sdk_media_pipelines.types.media_live_connector_pipeline
 
         out["media_live_connector_pipeline"] = (
-            capo_chime_sdk_media_pipelines.types.media_live_connector_pipeline.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.media_live_connector_pipeline._redact_sensitive(
                 value["media_live_connector_pipeline"]
             )
         )

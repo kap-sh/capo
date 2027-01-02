@@ -13,20 +13,20 @@ AvailableAdditionalStorageVolumesOptionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AvailableAdditionalStorageVolumesOptionList:
+def _deserialize_query(el: Element) -> AvailableAdditionalStorageVolumesOptionList:
     import capo_rds.types.available_additional_storage_volumes_option
 
     out: AvailableAdditionalStorageVolumesOptionList = []
     for child in el.findall("AvailableAdditionalStorageVolumesOption"):
         out.append(
-            capo_rds.types.available_additional_storage_volumes_option.deserialize_query(
+            capo_rds.types.available_additional_storage_volumes_option._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> AvailableAdditionalStorageVolumesOptionList:
     import capo_rds.types.available_additional_storage_volumes_option
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: AvailableAdditionalStorageVolumesOptionList = []
     for child in parent.findall(tag):
         out.append(
-            capo_rds.types.available_additional_storage_volumes_option.deserialize_query(
+            capo_rds.types.available_additional_storage_volumes_option._deserialize_query(
                 child
             )
         )

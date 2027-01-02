@@ -397,7 +397,7 @@ class AsyncPinpointClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncPinpointClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -470,7 +470,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApp")
         )
         input_: capo_pinpoint.types.create_app_request.CreateAppRequest = {}
@@ -525,7 +525,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCampaign")
         )
         input_: capo_pinpoint.types.create_campaign_request.CreateCampaignRequest = {
@@ -582,7 +582,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEmailTemplate")
         )
         input_: capo_pinpoint.types.create_email_template_request.CreateEmailTemplateRequest = {
@@ -639,7 +639,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExportJob")
         )
         input_: capo_pinpoint.types.create_export_job_request.CreateExportJobRequest = {
@@ -696,7 +696,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateImportJob")
         )
         input_: capo_pinpoint.types.create_import_job_request.CreateImportJobRequest = {
@@ -751,7 +751,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInAppTemplate")
         )
         input_: capo_pinpoint.types.create_in_app_template_request.CreateInAppTemplateRequest = {
@@ -808,7 +808,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJourney")
         )
         input_: capo_pinpoint.types.create_journey_request.CreateJourneyRequest = {
@@ -863,7 +863,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePushTemplate")
         )
         input_: capo_pinpoint.types.create_push_template_request.CreatePushTemplateRequest = {
@@ -918,7 +918,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRecommenderConfiguration")
         )
         input_: capo_pinpoint.types.create_recommender_configuration_request.CreateRecommenderConfigurationRequest = {}
@@ -975,7 +975,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSegment")
         )
         input_: capo_pinpoint.types.create_segment_request.CreateSegmentRequest = {
@@ -1030,7 +1030,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSmsTemplate")
         )
         input_: capo_pinpoint.types.create_sms_template_request.CreateSmsTemplateRequest = {
@@ -1087,7 +1087,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVoiceTemplate")
         )
         input_: capo_pinpoint.types.create_voice_template_request.CreateVoiceTemplateRequest = {
@@ -1141,7 +1141,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAdmChannel")
         )
         input_: capo_pinpoint.types.delete_adm_channel_request.DeleteAdmChannelRequest = {
@@ -1193,7 +1193,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApnsChannel")
         )
         input_: capo_pinpoint.types.delete_apns_channel_request.DeleteApnsChannelRequest = {
@@ -1245,7 +1245,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApnsSandboxChannel")
         )
         input_: capo_pinpoint.types.delete_apns_sandbox_channel_request.DeleteApnsSandboxChannelRequest = {
@@ -1297,7 +1297,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApnsVoipChannel")
         )
         input_: capo_pinpoint.types.delete_apns_voip_channel_request.DeleteApnsVoipChannelRequest = {
@@ -1349,7 +1349,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApnsVoipSandboxChannel")
         )
         input_: capo_pinpoint.types.delete_apns_voip_sandbox_channel_request.DeleteApnsVoipSandboxChannelRequest = {
@@ -1401,7 +1401,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApp")
         )
         input_: capo_pinpoint.types.delete_app_request.DeleteAppRequest = {
@@ -1453,7 +1453,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBaiduChannel")
         )
         input_: capo_pinpoint.types.delete_baidu_channel_request.DeleteBaiduChannelRequest = {
@@ -1507,7 +1507,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCampaign")
         )
         input_: capo_pinpoint.types.delete_campaign_request.DeleteCampaignRequest = {
@@ -1560,7 +1560,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEmailChannel")
         )
         input_: capo_pinpoint.types.delete_email_channel_request.DeleteEmailChannelRequest = {
@@ -1616,7 +1616,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEmailTemplate")
         )
         input_: capo_pinpoint.types.delete_email_template_request.DeleteEmailTemplateRequest = {
@@ -1672,7 +1672,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEndpoint")
         )
         input_: capo_pinpoint.types.delete_endpoint_request.DeleteEndpointRequest = {
@@ -1725,7 +1725,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventStream")
         )
         input_: capo_pinpoint.types.delete_event_stream_request.DeleteEventStreamRequest = {
@@ -1777,7 +1777,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGcmChannel")
         )
         input_: capo_pinpoint.types.delete_gcm_channel_request.DeleteGcmChannelRequest = {
@@ -1831,7 +1831,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInAppTemplate")
         )
         input_: capo_pinpoint.types.delete_in_app_template_request.DeleteInAppTemplateRequest = {
@@ -1887,7 +1887,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteJourney")
         )
         input_: capo_pinpoint.types.delete_journey_request.DeleteJourneyRequest = {
@@ -1942,7 +1942,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePushTemplate")
         )
         input_: capo_pinpoint.types.delete_push_template_request.DeletePushTemplateRequest = {
@@ -1996,7 +1996,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecommenderConfiguration")
         )
         input_: capo_pinpoint.types.delete_recommender_configuration_request.DeleteRecommenderConfigurationRequest = {
@@ -2050,7 +2050,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSegment")
         )
         input_: capo_pinpoint.types.delete_segment_request.DeleteSegmentRequest = {
@@ -2103,7 +2103,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSmsChannel")
         )
         input_: capo_pinpoint.types.delete_sms_channel_request.DeleteSmsChannelRequest = {
@@ -2157,7 +2157,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSmsTemplate")
         )
         input_: capo_pinpoint.types.delete_sms_template_request.DeleteSmsTemplateRequest = {
@@ -2215,7 +2215,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserEndpoints")
         )
         input_: capo_pinpoint.types.delete_user_endpoints_request.DeleteUserEndpointsRequest = {
@@ -2268,7 +2268,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVoiceChannel")
         )
         input_: capo_pinpoint.types.delete_voice_channel_request.DeleteVoiceChannelRequest = {
@@ -2324,7 +2324,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVoiceTemplate")
         )
         input_: capo_pinpoint.types.delete_voice_template_request.DeleteVoiceTemplateRequest = {
@@ -2378,7 +2378,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAdmChannel")
         )
         input_: capo_pinpoint.types.get_adm_channel_request.GetAdmChannelRequest = {
@@ -2430,7 +2430,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApnsChannel")
         )
         input_: capo_pinpoint.types.get_apns_channel_request.GetApnsChannelRequest = {
@@ -2482,7 +2482,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApnsSandboxChannel")
         )
         input_: capo_pinpoint.types.get_apns_sandbox_channel_request.GetApnsSandboxChannelRequest = {
@@ -2536,7 +2536,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApnsVoipChannel")
         )
         input_: capo_pinpoint.types.get_apns_voip_channel_request.GetApnsVoipChannelRequest = {
@@ -2588,7 +2588,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApnsVoipSandboxChannel")
         )
         input_: capo_pinpoint.types.get_apns_voip_sandbox_channel_request.GetApnsVoipSandboxChannelRequest = {
@@ -2640,7 +2640,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApp")
         )
         input_: capo_pinpoint.types.get_app_request.GetAppRequest = {
@@ -2706,7 +2706,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationDateRangeKpi")
         )
         input_: capo_pinpoint.types.get_application_date_range_kpi_request.GetApplicationDateRangeKpiRequest = {
@@ -2767,7 +2767,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationSettings")
         )
         input_: capo_pinpoint.types.get_application_settings_request.GetApplicationSettingsRequest = {
@@ -2821,7 +2821,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApps")
         )
         input_: capo_pinpoint.types.get_apps_request.GetAppsRequest = {}
@@ -2875,7 +2875,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBaiduChannel")
         )
         input_: capo_pinpoint.types.get_baidu_channel_request.GetBaiduChannelRequest = {
@@ -2929,7 +2929,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaign")
         )
         input_: capo_pinpoint.types.get_campaign_request.GetCampaignRequest = {
@@ -2988,7 +2988,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaignActivities")
         )
         input_: capo_pinpoint.types.get_campaign_activities_request.GetCampaignActivitiesRequest = {
@@ -3061,7 +3061,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaignDateRangeKpi")
         )
         input_: capo_pinpoint.types.get_campaign_date_range_kpi_request.GetCampaignDateRangeKpiRequest = {
@@ -3127,7 +3127,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaigns")
         )
         input_: capo_pinpoint.types.get_campaigns_request.GetCampaignsRequest = {
@@ -3187,7 +3187,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaignVersion")
         )
         input_: capo_pinpoint.types.get_campaign_version_request.GetCampaignVersionRequest = {
@@ -3249,7 +3249,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCampaignVersions")
         )
         input_: capo_pinpoint.types.get_campaign_versions_request.GetCampaignVersionsRequest = {
@@ -3306,7 +3306,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChannels")
         )
         input_: capo_pinpoint.types.get_channels_request.GetChannelsRequest = {
@@ -3358,7 +3358,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEmailChannel")
         )
         input_: capo_pinpoint.types.get_email_channel_request.GetEmailChannelRequest = {
@@ -3412,7 +3412,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEmailTemplate")
         )
         input_: capo_pinpoint.types.get_email_template_request.GetEmailTemplateRequest = {
@@ -3468,7 +3468,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEndpoint")
         )
         input_: capo_pinpoint.types.get_endpoint_request.GetEndpointRequest = {
@@ -3521,7 +3521,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventStream")
         )
         input_: capo_pinpoint.types.get_event_stream_request.GetEventStreamRequest = {
@@ -3575,7 +3575,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExportJob")
         )
         input_: capo_pinpoint.types.get_export_job_request.GetExportJobRequest = {
@@ -3632,7 +3632,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExportJobs")
         )
         input_: capo_pinpoint.types.get_export_jobs_request.GetExportJobsRequest = {
@@ -3688,7 +3688,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGcmChannel")
         )
         input_: capo_pinpoint.types.get_gcm_channel_request.GetGcmChannelRequest = {
@@ -3742,7 +3742,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImportJob")
         )
         input_: capo_pinpoint.types.get_import_job_request.GetImportJobRequest = {
@@ -3799,7 +3799,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImportJobs")
         )
         input_: capo_pinpoint.types.get_import_jobs_request.GetImportJobsRequest = {
@@ -3857,7 +3857,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInAppMessages")
         )
         input_: capo_pinpoint.types.get_in_app_messages_request.GetInAppMessagesRequest = {
@@ -3912,7 +3912,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInAppTemplate")
         )
         input_: capo_pinpoint.types.get_in_app_template_request.GetInAppTemplateRequest = {
@@ -3968,7 +3968,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJourney")
         )
         input_: capo_pinpoint.types.get_journey_request.GetJourneyRequest = {
@@ -4037,7 +4037,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJourneyDateRangeKpi")
         )
         input_: capo_pinpoint.types.get_journey_date_range_kpi_request.GetJourneyDateRangeKpiRequest = {
@@ -4107,7 +4107,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJourneyExecutionActivityMetrics")
         )
         input_: capo_pinpoint.types.get_journey_execution_activity_metrics_request.GetJourneyExecutionActivityMetricsRequest = {
@@ -4171,7 +4171,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJourneyExecutionMetrics")
         )
         input_: capo_pinpoint.types.get_journey_execution_metrics_request.GetJourneyExecutionMetricsRequest = {
@@ -4244,7 +4244,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJourneyRunExecutionActivityMetrics")
         )
         input_: capo_pinpoint.types.get_journey_run_execution_activity_metrics_request.GetJourneyRunExecutionActivityMetricsRequest = {
@@ -4317,7 +4317,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJourneyRunExecutionMetrics")
         )
         input_: capo_pinpoint.types.get_journey_run_execution_metrics_request.GetJourneyRunExecutionMetricsRequest = {
@@ -4387,7 +4387,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJourneyRuns")
         )
         input_: capo_pinpoint.types.get_journey_runs_request.GetJourneyRunsRequest = {
@@ -4446,7 +4446,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPushTemplate")
         )
         input_: capo_pinpoint.types.get_push_template_request.GetPushTemplateRequest = {
@@ -4500,7 +4500,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecommenderConfiguration")
         )
         input_: capo_pinpoint.types.get_recommender_configuration_request.GetRecommenderConfigurationRequest = {
@@ -4554,7 +4554,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecommenderConfigurations")
         )
         input_: capo_pinpoint.types.get_recommender_configurations_request.GetRecommenderConfigurationsRequest = {}
@@ -4610,7 +4610,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSegment")
         )
         input_: capo_pinpoint.types.get_segment_request.GetSegmentRequest = {
@@ -4669,7 +4669,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSegmentExportJobs")
         )
         input_: capo_pinpoint.types.get_segment_export_jobs_request.GetSegmentExportJobsRequest = {
@@ -4732,7 +4732,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSegmentImportJobs")
         )
         input_: capo_pinpoint.types.get_segment_import_jobs_request.GetSegmentImportJobsRequest = {
@@ -4793,7 +4793,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSegments")
         )
         input_: capo_pinpoint.types.get_segments_request.GetSegmentsRequest = {
@@ -4853,7 +4853,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSegmentVersion")
         )
         input_: capo_pinpoint.types.get_segment_version_request.GetSegmentVersionRequest = {
@@ -4913,7 +4913,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSegmentVersions")
         )
         input_: capo_pinpoint.types.get_segment_versions_request.GetSegmentVersionsRequest = {
@@ -4970,7 +4970,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSmsChannel")
         )
         input_: capo_pinpoint.types.get_sms_channel_request.GetSmsChannelRequest = {
@@ -5024,7 +5024,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSmsTemplate")
         )
         input_: capo_pinpoint.types.get_sms_template_request.GetSmsTemplateRequest = {
@@ -5080,7 +5080,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUserEndpoints")
         )
         input_: capo_pinpoint.types.get_user_endpoints_request.GetUserEndpointsRequest = {
@@ -5133,7 +5133,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVoiceChannel")
         )
         input_: capo_pinpoint.types.get_voice_channel_request.GetVoiceChannelRequest = {
@@ -5187,7 +5187,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVoiceTemplate")
         )
         input_: capo_pinpoint.types.get_voice_template_request.GetVoiceTemplateRequest = {
@@ -5245,7 +5245,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJourneys")
         )
         input_: capo_pinpoint.types.list_journeys_request.ListJourneysRequest = {
@@ -5294,7 +5294,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_pinpoint.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -5350,7 +5350,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_pinpoint.types.list_templates_request.ListTemplatesRequest = {}
@@ -5414,7 +5414,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplateVersions")
         )
         input_: capo_pinpoint.types.list_template_versions_request.ListTemplateVersionsRequest = {
@@ -5472,7 +5472,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PhoneNumberValidate")
         )
         input_: capo_pinpoint.types.phone_number_validate_request.PhoneNumberValidateRequest = {}
@@ -5527,7 +5527,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEvents")
         )
         input_: capo_pinpoint.types.put_events_request.PutEventsRequest = {
@@ -5584,7 +5584,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEventStream")
         )
         input_: capo_pinpoint.types.put_event_stream_request.PutEventStreamRequest = {
@@ -5643,7 +5643,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveAttributes")
         )
         input_: capo_pinpoint.types.remove_attributes_request.RemoveAttributesRequest = {
@@ -5701,7 +5701,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendMessages")
         )
         input_: capo_pinpoint.types.send_messages_request.SendMessagesRequest = {
@@ -5758,7 +5758,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendOTPMessage")
         )
         input_: capo_pinpoint.types.send_otp_message_request.SendOTPMessageRequest = {
@@ -5817,7 +5817,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendUsersMessages")
         )
         input_: capo_pinpoint.types.send_users_messages_request.SendUsersMessagesRequest = {
@@ -5863,7 +5863,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_pinpoint.types.tag_resource_request.TagResourceRequest = {
@@ -5910,7 +5910,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_pinpoint.types.untag_resource_request.UntagResourceRequest = {
@@ -5967,7 +5967,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAdmChannel")
         )
         input_: capo_pinpoint.types.update_adm_channel_request.UpdateAdmChannelRequest = {
@@ -6024,7 +6024,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApnsChannel")
         )
         input_: capo_pinpoint.types.update_apns_channel_request.UpdateApnsChannelRequest = {
@@ -6081,7 +6081,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApnsSandboxChannel")
         )
         input_: capo_pinpoint.types.update_apns_sandbox_channel_request.UpdateApnsSandboxChannelRequest = {
@@ -6138,7 +6138,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApnsVoipChannel")
         )
         input_: capo_pinpoint.types.update_apns_voip_channel_request.UpdateApnsVoipChannelRequest = {
@@ -6195,7 +6195,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApnsVoipSandboxChannel")
         )
         input_: capo_pinpoint.types.update_apns_voip_sandbox_channel_request.UpdateApnsVoipSandboxChannelRequest = {
@@ -6254,7 +6254,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplicationSettings")
         )
         input_: capo_pinpoint.types.update_application_settings_request.UpdateApplicationSettingsRequest = {
@@ -6313,7 +6313,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBaiduChannel")
         )
         input_: capo_pinpoint.types.update_baidu_channel_request.UpdateBaiduChannelRequest = {
@@ -6372,7 +6372,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaign")
         )
         input_: capo_pinpoint.types.update_campaign_request.UpdateCampaignRequest = {
@@ -6430,7 +6430,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEmailChannel")
         )
         input_: capo_pinpoint.types.update_email_channel_request.UpdateEmailChannelRequest = {
@@ -6493,7 +6493,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEmailTemplate")
         )
         input_: capo_pinpoint.types.update_email_template_request.UpdateEmailTemplateRequest = {
@@ -6556,7 +6556,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEndpoint")
         )
         input_: capo_pinpoint.types.update_endpoint_request.UpdateEndpointRequest = {
@@ -6614,7 +6614,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEndpointsBatch")
         )
         input_: capo_pinpoint.types.update_endpoints_batch_request.UpdateEndpointsBatchRequest = {
@@ -6671,7 +6671,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGcmChannel")
         )
         input_: capo_pinpoint.types.update_gcm_channel_request.UpdateGcmChannelRequest = {
@@ -6732,7 +6732,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInAppTemplate")
         )
         input_: capo_pinpoint.types.update_in_app_template_request.UpdateInAppTemplateRequest = {
@@ -6796,7 +6796,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJourney")
         )
         input_: capo_pinpoint.types.update_journey_request.UpdateJourneyRequest = {
@@ -6856,7 +6856,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJourneyState")
         )
         input_: capo_pinpoint.types.update_journey_state_request.UpdateJourneyStateRequest = {
@@ -6918,7 +6918,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePushTemplate")
         )
         input_: capo_pinpoint.types.update_push_template_request.UpdatePushTemplateRequest = {
@@ -6981,7 +6981,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRecommenderConfiguration")
         )
         input_: capo_pinpoint.types.update_recommender_configuration_request.UpdateRecommenderConfigurationRequest = {
@@ -7042,7 +7042,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSegment")
         )
         input_: capo_pinpoint.types.update_segment_request.UpdateSegmentRequest = {
@@ -7100,7 +7100,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSmsChannel")
         )
         input_: capo_pinpoint.types.update_sms_channel_request.UpdateSmsChannelRequest = {
@@ -7161,7 +7161,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSmsTemplate")
         )
         input_: capo_pinpoint.types.update_sms_template_request.UpdateSmsTemplateRequest = {
@@ -7224,7 +7224,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTemplateActiveVersion")
         )
         input_: capo_pinpoint.types.update_template_active_version_request.UpdateTemplateActiveVersionRequest = {
@@ -7282,7 +7282,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVoiceChannel")
         )
         input_: capo_pinpoint.types.update_voice_channel_request.UpdateVoiceChannelRequest = {
@@ -7345,7 +7345,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVoiceTemplate")
         )
         input_: capo_pinpoint.types.update_voice_template_request.UpdateVoiceTemplateRequest = {
@@ -7406,7 +7406,7 @@ class AsyncPinpointClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyOTPMessage")
         )
         input_: capo_pinpoint.types.verify_otp_message_request.VerifyOTPMessageRequest = {

@@ -17,11 +17,11 @@ class CheckSchemaVersionValidityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckSchemaVersionValidityInput) -> dict:
+def _serialize_aws_json_1_1(value: CheckSchemaVersionValidityInput) -> dict:
     out: dict = {}
     import capo_glue.types.data_format
 
-    out["DataFormat"] = capo_glue.types.data_format.serialize_aws_json_1_1(
+    out["DataFormat"] = capo_glue.types.data_format._serialize_aws_json_1_1(
         value["data_format"]
     )
     out["SchemaDefinition"] = value["schema_definition"]

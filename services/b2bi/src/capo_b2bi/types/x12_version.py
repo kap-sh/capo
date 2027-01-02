@@ -13,9 +13,9 @@ X12Version: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12Version) -> str:
+def _serialize_aws_json_1_0(value: X12Version) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> X12Version:
+def _deserialize_aws_json_1_0(data: str) -> X12Version:
     return cast(X12Version, data)

@@ -25,26 +25,28 @@ class S3DestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3DestinationConfiguration) -> dict:
+def _serialize_json(value: S3DestinationConfiguration) -> dict:
     out: dict = {}
     if "data_freshness_in_seconds" in value:
         out["dataFreshnessInSeconds"] = value["data_freshness_in_seconds"]
     if "dead_letter_queue_s3" in value:
         import capo_kafka.types.dead_letter_queue_s3
 
-        out["deadLetterQueueS3"] = capo_kafka.types.dead_letter_queue_s3.serialize_json(
-            value["dead_letter_queue_s3"]
+        out["deadLetterQueueS3"] = (
+            capo_kafka.types.dead_letter_queue_s3._serialize_json(
+                value["dead_letter_queue_s3"]
+            )
         )
     if "service_execution_role_arn" in value:
         out["serviceExecutionRoleArn"] = value["service_execution_role_arn"]
     if "storage" in value:
         import capo_kafka.types.s3_storage
 
-        out["storage"] = capo_kafka.types.s3_storage.serialize_json(value["storage"])
+        out["storage"] = capo_kafka.types.s3_storage._serialize_json(value["storage"])
     return out
 
 
-def deserialize_json(data: dict) -> S3DestinationConfiguration:
+def _deserialize_json(data: dict) -> S3DestinationConfiguration:
     out: S3DestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("dataFreshnessInSeconds") is not None:
         out["data_freshness_in_seconds"] = data["dataFreshnessInSeconds"]
@@ -52,7 +54,7 @@ def deserialize_json(data: dict) -> S3DestinationConfiguration:
         import capo_kafka.types.dead_letter_queue_s3
 
         out["dead_letter_queue_s3"] = (
-            capo_kafka.types.dead_letter_queue_s3.deserialize_json(
+            capo_kafka.types.dead_letter_queue_s3._deserialize_json(
                 data["deadLetterQueueS3"]
             )
         )
@@ -61,5 +63,5 @@ def deserialize_json(data: dict) -> S3DestinationConfiguration:
     if data.get("storage") is not None:
         import capo_kafka.types.s3_storage
 
-        out["storage"] = capo_kafka.types.s3_storage.deserialize_json(data["storage"])
+        out["storage"] = capo_kafka.types.s3_storage._deserialize_json(data["storage"])
     return out

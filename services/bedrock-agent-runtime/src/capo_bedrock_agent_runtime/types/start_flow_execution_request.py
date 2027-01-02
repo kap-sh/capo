@@ -32,32 +32,32 @@ class StartFlowExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartFlowExecutionRequest) -> dict:
+def _serialize_json(value: StartFlowExecutionRequest) -> dict:
     out: dict = {}
     if "flow_execution_name" in value:
         out["flowExecutionName"] = value["flow_execution_name"]
     import capo_bedrock_agent_runtime.types.flow_inputs
 
-    out["inputs"] = capo_bedrock_agent_runtime.types.flow_inputs.serialize_json(
+    out["inputs"] = capo_bedrock_agent_runtime.types.flow_inputs._serialize_json(
         value["inputs"]
     )
     if "model_performance_configuration" in value:
         import capo_bedrock_agent_runtime.types.model_performance_configuration
 
         out["modelPerformanceConfiguration"] = (
-            capo_bedrock_agent_runtime.types.model_performance_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.model_performance_configuration._serialize_json(
                 value["model_performance_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartFlowExecutionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartFlowExecutionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inputs" in value:
         import capo_bedrock_agent_runtime.types.flow_inputs
 
-        out["inputs"] = capo_bedrock_agent_runtime.types.flow_inputs.redact_sensitive(
+        out["inputs"] = capo_bedrock_agent_runtime.types.flow_inputs._redact_sensitive(
             value["inputs"]
         )
     return out

@@ -14,20 +14,20 @@ class ImpactedAwsRegion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImpactedAwsRegion) -> dict:
+def _serialize_json(value: ImpactedAwsRegion) -> dict:
     out: dict = {}
     import capo_security_ir.types.aws_region
 
-    out["region"] = capo_security_ir.types.aws_region.serialize_json(value["region"])
+    out["region"] = capo_security_ir.types.aws_region._serialize_json(value["region"])
     return out
 
 
-def deserialize_json(data: dict) -> ImpactedAwsRegion:
+def _deserialize_json(data: dict) -> ImpactedAwsRegion:
     out: ImpactedAwsRegion = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         import capo_security_ir.types.aws_region
 
-        out["region"] = capo_security_ir.types.aws_region.deserialize_json(
+        out["region"] = capo_security_ir.types.aws_region._deserialize_json(
             data["region"]
         )
     else:

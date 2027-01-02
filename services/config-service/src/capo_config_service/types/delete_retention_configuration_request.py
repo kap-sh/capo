@@ -14,7 +14,7 @@ class DeleteRetentionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRetentionConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRetentionConfigurationRequest) -> dict:
     out: dict = {}
     out["RetentionConfigurationName"] = value["retention_configuration_name"]
     return out

@@ -23,7 +23,7 @@ class Rule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Rule:
+def _deserialize_aws_json_1_1(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("RuleId") is not None:
         out["rule_id"] = data["RuleId"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> Rule:
     if data.get("Predicates") is not None:
         import capo_waf.types.predicates
 
-        out["predicates"] = capo_waf.types.predicates.deserialize_aws_json_1_1(
+        out["predicates"] = capo_waf.types.predicates._deserialize_aws_json_1_1(
             data["Predicates"]
         )
     else:

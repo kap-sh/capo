@@ -19,20 +19,20 @@ class UpdateClippingDataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClippingDataSourceConfiguration) -> dict:
+def _serialize_json(value: UpdateClippingDataSourceConfiguration) -> dict:
     out: dict = {}
     out["outputName"] = value["output_name"]
     import capo_elementalinference.types.data_source_configuration
 
     out["dataSourceConfiguration"] = (
-        capo_elementalinference.types.data_source_configuration.serialize_json(
+        capo_elementalinference.types.data_source_configuration._serialize_json(
             value["data_source_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> UpdateClippingDataSourceConfiguration:
+def _deserialize_json(data: dict) -> UpdateClippingDataSourceConfiguration:
     out: UpdateClippingDataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("outputName") is not None:
         out["output_name"] = data["outputName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> UpdateClippingDataSourceConfiguration:
         import capo_elementalinference.types.data_source_configuration
 
         out["data_source_configuration"] = (
-            capo_elementalinference.types.data_source_configuration.deserialize_json(
+            capo_elementalinference.types.data_source_configuration._deserialize_json(
                 data["dataSourceConfiguration"]
             )
         )

@@ -11,13 +11,13 @@ EntryPointArguments: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntryPointArguments) -> list:
+def _serialize_json(value: EntryPointArguments) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EntryPointArguments:
+def _deserialize_json(data: list) -> EntryPointArguments:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: EntryPointArguments) -> list[Any]:
+def _redact_sensitive(value: EntryPointArguments) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

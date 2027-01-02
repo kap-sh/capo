@@ -16,7 +16,7 @@ class VerifyDomainIdentityResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> VerifyDomainIdentityResponse:
+def _deserialize_query(el: Element) -> VerifyDomainIdentityResponse:
     out: VerifyDomainIdentityResponse = {}  # type: ignore[typeddict-item]
     child_verification_token = el.find("VerificationToken")
     if child_verification_token is not None:

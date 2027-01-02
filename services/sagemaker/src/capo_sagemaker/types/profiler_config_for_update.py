@@ -29,7 +29,7 @@ class ProfilerConfigForUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProfilerConfigForUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ProfilerConfigForUpdate) -> dict:
     out: dict = {}
     if "s3_output_path" in value:
         out["S3OutputPath"] = value["s3_output_path"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: ProfilerConfigForUpdate) -> dict:
         import capo_sagemaker.types.profiling_parameters
 
         out["ProfilingParameters"] = (
-            capo_sagemaker.types.profiling_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.profiling_parameters._serialize_aws_json_1_1(
                 value["profiling_parameters"]
             )
         )

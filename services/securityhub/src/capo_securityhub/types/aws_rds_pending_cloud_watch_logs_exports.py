@@ -16,30 +16,30 @@ class AwsRdsPendingCloudWatchLogsExports(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsPendingCloudWatchLogsExports) -> dict:
+def _serialize_json(value: AwsRdsPendingCloudWatchLogsExports) -> dict:
     out: dict = {}
     if "log_types_to_enable" in value:
         import capo_securityhub.types.string_list
 
-        out["LogTypesToEnable"] = capo_securityhub.types.string_list.serialize_json(
+        out["LogTypesToEnable"] = capo_securityhub.types.string_list._serialize_json(
             value["log_types_to_enable"]
         )
     if "log_types_to_disable" in value:
         import capo_securityhub.types.string_list
 
-        out["LogTypesToDisable"] = capo_securityhub.types.string_list.serialize_json(
+        out["LogTypesToDisable"] = capo_securityhub.types.string_list._serialize_json(
             value["log_types_to_disable"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsPendingCloudWatchLogsExports:
+def _deserialize_json(data: dict) -> AwsRdsPendingCloudWatchLogsExports:
     out: AwsRdsPendingCloudWatchLogsExports = {}  # type: ignore[typeddict-item]
     if data.get("LogTypesToEnable") is not None:
         import capo_securityhub.types.string_list
 
         out["log_types_to_enable"] = (
-            capo_securityhub.types.string_list.deserialize_json(
+            capo_securityhub.types.string_list._deserialize_json(
                 data["LogTypesToEnable"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AwsRdsPendingCloudWatchLogsExports:
         import capo_securityhub.types.string_list
 
         out["log_types_to_disable"] = (
-            capo_securityhub.types.string_list.deserialize_json(
+            capo_securityhub.types.string_list._deserialize_json(
                 data["LogTypesToDisable"]
             )
         )

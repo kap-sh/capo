@@ -11,7 +11,7 @@ BatchDeleteTaxRegistrationErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeleteTaxRegistrationErrors:
+def _deserialize_json(data: list) -> BatchDeleteTaxRegistrationErrors:
     import capo_taxsettings.types.batch_delete_tax_registration_error
 
     out: BatchDeleteTaxRegistrationErrors = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> BatchDeleteTaxRegistrationErrors:
         if item is None:
             continue
         out.append(
-            capo_taxsettings.types.batch_delete_tax_registration_error.deserialize_json(
+            capo_taxsettings.types.batch_delete_tax_registration_error._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchDeleteTaxRegistrationErrors) -> list[Any]:
+def _redact_sensitive(value: BatchDeleteTaxRegistrationErrors) -> list[Any]:
     import capo_taxsettings.types.batch_delete_tax_registration_error
 
     return [
-        capo_taxsettings.types.batch_delete_tax_registration_error.redact_sensitive(
+        capo_taxsettings.types.batch_delete_tax_registration_error._redact_sensitive(
             item
         )
         for item in value

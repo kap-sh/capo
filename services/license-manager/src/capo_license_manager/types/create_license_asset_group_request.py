@@ -36,7 +36,7 @@ class CreateLicenseAssetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLicenseAssetGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLicenseAssetGroupRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: CreateLicenseAssetGroupRequest) -> dict:
     import capo_license_manager.types.license_asset_group_configuration_list
 
     out["LicenseAssetGroupConfigurations"] = (
-        capo_license_manager.types.license_asset_group_configuration_list.serialize_aws_json_1_1(
+        capo_license_manager.types.license_asset_group_configuration_list._serialize_aws_json_1_1(
             value["license_asset_group_configurations"]
         )
     )
     import capo_license_manager.types.license_asset_ruleset_arn_list
 
     out["AssociatedLicenseAssetRulesetARNs"] = (
-        capo_license_manager.types.license_asset_ruleset_arn_list.serialize_aws_json_1_1(
+        capo_license_manager.types.license_asset_ruleset_arn_list._serialize_aws_json_1_1(
             value["associated_license_asset_ruleset_ar_ns"]
         )
     )
@@ -59,14 +59,14 @@ def serialize_aws_json_1_1(value: CreateLicenseAssetGroupRequest) -> dict:
         import capo_license_manager.types.license_asset_group_property_list
 
         out["Properties"] = (
-            capo_license_manager.types.license_asset_group_property_list.serialize_aws_json_1_1(
+            capo_license_manager.types.license_asset_group_property_list._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
     if "tags" in value:
         import capo_license_manager.types.tag_list
 
-        out["Tags"] = capo_license_manager.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_license_manager.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     out["ClientToken"] = value["client_token"]

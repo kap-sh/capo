@@ -22,31 +22,33 @@ class ValueMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValueMapping) -> dict:
+def _serialize_json(value: ValueMapping) -> dict:
     out: dict = {}
     if "display_value" in value:
         import capo_amplifyuibuilder.types.form_input_value_property
 
         out["displayValue"] = (
-            capo_amplifyuibuilder.types.form_input_value_property.serialize_json(
+            capo_amplifyuibuilder.types.form_input_value_property._serialize_json(
                 value["display_value"]
             )
         )
     import capo_amplifyuibuilder.types.form_input_value_property
 
-    out["value"] = capo_amplifyuibuilder.types.form_input_value_property.serialize_json(
-        value["value"]
+    out["value"] = (
+        capo_amplifyuibuilder.types.form_input_value_property._serialize_json(
+            value["value"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ValueMapping:
+def _deserialize_json(data: dict) -> ValueMapping:
     out: ValueMapping = {}  # type: ignore[typeddict-item]
     if data.get("displayValue") is not None:
         import capo_amplifyuibuilder.types.form_input_value_property
 
         out["display_value"] = (
-            capo_amplifyuibuilder.types.form_input_value_property.deserialize_json(
+            capo_amplifyuibuilder.types.form_input_value_property._deserialize_json(
                 data["displayValue"]
             )
         )
@@ -54,7 +56,7 @@ def deserialize_json(data: dict) -> ValueMapping:
         import capo_amplifyuibuilder.types.form_input_value_property
 
         out["value"] = (
-            capo_amplifyuibuilder.types.form_input_value_property.deserialize_json(
+            capo_amplifyuibuilder.types.form_input_value_property._deserialize_json(
                 data["value"]
             )
         )

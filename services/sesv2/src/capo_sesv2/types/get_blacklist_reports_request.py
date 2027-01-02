@@ -14,6 +14,6 @@ class GetBlacklistReportsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBlacklistReportsRequest) -> dict:
+def _serialize_json(value: GetBlacklistReportsRequest) -> dict:
     out: dict = {}
     return out

@@ -17,21 +17,21 @@ class ListNodesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListNodesResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListNodesResult:
     out: ListNodesResult = {}  # type: ignore[typeddict-item]
     if data.get("Nodes") is not None:
         import capo_ssm.types.node_list
 
-        out["nodes"] = capo_ssm.types.node_list.deserialize_aws_json_1_1(data["Nodes"])
+        out["nodes"] = capo_ssm.types.node_list._deserialize_aws_json_1_1(data["Nodes"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out
 
 
-def redact_sensitive(value: ListNodesResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListNodesResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "nodes" in value:
         import capo_ssm.types.node_list
 
-        out["nodes"] = capo_ssm.types.node_list.redact_sensitive(value["nodes"])
+        out["nodes"] = capo_ssm.types.node_list._redact_sensitive(value["nodes"])
     return out

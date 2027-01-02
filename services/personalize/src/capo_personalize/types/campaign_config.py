@@ -30,13 +30,13 @@ class CampaignConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CampaignConfig) -> dict:
+def _serialize_aws_json_1_1(value: CampaignConfig) -> dict:
     out: dict = {}
     if "item_exploration_config" in value:
         import capo_personalize.types.hyper_parameters
 
         out["itemExplorationConfig"] = (
-            capo_personalize.types.hyper_parameters.serialize_aws_json_1_1(
+            capo_personalize.types.hyper_parameters._serialize_aws_json_1_1(
                 value["item_exploration_config"]
             )
         )
@@ -52,20 +52,20 @@ def serialize_aws_json_1_1(value: CampaignConfig) -> dict:
         import capo_personalize.types.ranking_influence
 
         out["rankingInfluence"] = (
-            capo_personalize.types.ranking_influence.serialize_aws_json_1_1(
+            capo_personalize.types.ranking_influence._serialize_aws_json_1_1(
                 value["ranking_influence"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CampaignConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CampaignConfig:
     out: CampaignConfig = {}  # type: ignore[typeddict-item]
     if data.get("itemExplorationConfig") is not None:
         import capo_personalize.types.hyper_parameters
 
         out["item_exploration_config"] = (
-            capo_personalize.types.hyper_parameters.deserialize_aws_json_1_1(
+            capo_personalize.types.hyper_parameters._deserialize_aws_json_1_1(
                 data["itemExplorationConfig"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> CampaignConfig:
         import capo_personalize.types.ranking_influence
 
         out["ranking_influence"] = (
-            capo_personalize.types.ranking_influence.deserialize_aws_json_1_1(
+            capo_personalize.types.ranking_influence._deserialize_aws_json_1_1(
                 data["rankingInfluence"]
             )
         )

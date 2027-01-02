@@ -29,7 +29,7 @@ class SnapshotCopyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapshotCopyConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotCopyConfiguration:
     out: SnapshotCopyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("snapshotCopyConfigurationId") is not None:
         out["snapshot_copy_configuration_id"] = data["snapshotCopyConfigurationId"]

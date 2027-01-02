@@ -14,23 +14,23 @@ class AwsSsmPatchComplianceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSsmPatchComplianceDetails) -> dict:
+def _serialize_json(value: AwsSsmPatchComplianceDetails) -> dict:
     out: dict = {}
     if "patch" in value:
         import capo_securityhub.types.aws_ssm_patch
 
-        out["Patch"] = capo_securityhub.types.aws_ssm_patch.serialize_json(
+        out["Patch"] = capo_securityhub.types.aws_ssm_patch._serialize_json(
             value["patch"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsSsmPatchComplianceDetails:
+def _deserialize_json(data: dict) -> AwsSsmPatchComplianceDetails:
     out: AwsSsmPatchComplianceDetails = {}  # type: ignore[typeddict-item]
     if data.get("Patch") is not None:
         import capo_securityhub.types.aws_ssm_patch
 
-        out["patch"] = capo_securityhub.types.aws_ssm_patch.deserialize_json(
+        out["patch"] = capo_securityhub.types.aws_ssm_patch._deserialize_json(
             data["Patch"]
         )
     return out

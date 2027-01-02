@@ -14,13 +14,13 @@ class VirtualRouterServiceProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualRouterServiceProvider) -> dict:
+def _serialize_json(value: VirtualRouterServiceProvider) -> dict:
     out: dict = {}
     out["virtualRouterName"] = value["virtual_router_name"]
     return out
 
 
-def deserialize_json(data: dict) -> VirtualRouterServiceProvider:
+def _deserialize_json(data: dict) -> VirtualRouterServiceProvider:
     out: VirtualRouterServiceProvider = {}  # type: ignore[typeddict-item]
     if data.get("virtualRouterName") is not None:
         out["virtual_router_name"] = data["virtualRouterName"]

@@ -34,14 +34,14 @@ class PutJobSuccessResultInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutJobSuccessResultInput) -> dict:
+def _serialize_aws_json_1_1(value: PutJobSuccessResultInput) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     if "current_revision" in value:
         import capo_codepipeline.types.current_revision
 
         out["currentRevision"] = (
-            capo_codepipeline.types.current_revision.serialize_aws_json_1_1(
+            capo_codepipeline.types.current_revision._serialize_aws_json_1_1(
                 value["current_revision"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: PutJobSuccessResultInput) -> dict:
         import capo_codepipeline.types.execution_details
 
         out["executionDetails"] = (
-            capo_codepipeline.types.execution_details.serialize_aws_json_1_1(
+            capo_codepipeline.types.execution_details._serialize_aws_json_1_1(
                 value["execution_details"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: PutJobSuccessResultInput) -> dict:
         import capo_codepipeline.types.output_variables_map
 
         out["outputVariables"] = (
-            capo_codepipeline.types.output_variables_map.serialize_aws_json_1_1(
+            capo_codepipeline.types.output_variables_map._serialize_aws_json_1_1(
                 value["output_variables"]
             )
         )
@@ -67,14 +67,14 @@ def serialize_aws_json_1_1(value: PutJobSuccessResultInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutJobSuccessResultInput) -> dict:
+def _serialize_cbor(value: PutJobSuccessResultInput) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     if "current_revision" in value:
         import capo_codepipeline.types.current_revision
 
         out["currentRevision"] = (
-            capo_codepipeline.types.current_revision.serialize_cbor(
+            capo_codepipeline.types.current_revision._serialize_cbor(
                 value["current_revision"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_cbor(value: PutJobSuccessResultInput) -> dict:
         import capo_codepipeline.types.execution_details
 
         out["executionDetails"] = (
-            capo_codepipeline.types.execution_details.serialize_cbor(
+            capo_codepipeline.types.execution_details._serialize_cbor(
                 value["execution_details"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_cbor(value: PutJobSuccessResultInput) -> dict:
         import capo_codepipeline.types.output_variables_map
 
         out["outputVariables"] = (
-            capo_codepipeline.types.output_variables_map.serialize_cbor(
+            capo_codepipeline.types.output_variables_map._serialize_cbor(
                 value["output_variables"]
             )
         )

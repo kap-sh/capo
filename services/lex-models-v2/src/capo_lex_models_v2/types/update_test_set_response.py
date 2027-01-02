@@ -42,7 +42,7 @@ class UpdateTestSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTestSetResponse:
+def _deserialize_json(data: dict) -> UpdateTestSetResponse:
     out: UpdateTestSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("testSetId") is not None:
         out["test_set_id"] = data["testSetId"]
@@ -53,13 +53,13 @@ def deserialize_json(data: dict) -> UpdateTestSetResponse:
     if data.get("modality") is not None:
         import capo_lex_models_v2.types.test_set_modality
 
-        out["modality"] = capo_lex_models_v2.types.test_set_modality.deserialize_json(
+        out["modality"] = capo_lex_models_v2.types.test_set_modality._deserialize_json(
             data["modality"]
         )
     if data.get("status") is not None:
         import capo_lex_models_v2.types.test_set_status
 
-        out["status"] = capo_lex_models_v2.types.test_set_status.deserialize_json(
+        out["status"] = capo_lex_models_v2.types.test_set_status._deserialize_json(
             data["status"]
         )
     if data.get("roleArn") is not None:
@@ -70,21 +70,23 @@ def deserialize_json(data: dict) -> UpdateTestSetResponse:
         import capo_lex_models_v2.types.test_set_storage_location
 
         out["storage_location"] = (
-            capo_lex_models_v2.types.test_set_storage_location.deserialize_json(
+            capo_lex_models_v2.types.test_set_storage_location._deserialize_json(
                 data["storageLocation"]
             )
         )
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("lastUpdatedDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )

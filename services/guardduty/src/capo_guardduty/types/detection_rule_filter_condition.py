@@ -9,5 +9,5 @@ DetectionRuleFilterCondition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectionRuleFilterCondition) -> str:
+def _serialize_json(value: DetectionRuleFilterCondition) -> str:
     return value

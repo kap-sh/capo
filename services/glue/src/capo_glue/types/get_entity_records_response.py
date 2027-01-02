@@ -17,12 +17,12 @@ class GetEntityRecordsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetEntityRecordsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetEntityRecordsResponse:
     out: GetEntityRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:
         import capo_glue.types.records
 
-        out["records"] = capo_glue.types.records.deserialize_aws_json_1_1(
+        out["records"] = capo_glue.types.records._deserialize_aws_json_1_1(
             data["Records"]
         )
     if data.get("NextToken") is not None:
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetEntityRecordsResponse:
     return out
 
 
-def redact_sensitive(value: GetEntityRecordsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetEntityRecordsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "records" in value:
         out["records"] = "*** Sensitive Data Redacted ***"

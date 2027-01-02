@@ -11,7 +11,7 @@ AwsEcsTaskDefinitionContainerDefinitionsVolumesFromList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsVolumesFromList,
 ) -> list:
     import capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_details
@@ -19,14 +19,14 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsVolumesFromList:
     import capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_details
@@ -36,7 +36,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_details._deserialize_json(
                 item
             )
         )

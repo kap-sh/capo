@@ -21,14 +21,14 @@ class ListSnapshotsInRecycleBinResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ListSnapshotsInRecycleBinResult:
+def _deserialize_ec2_query(el: Element) -> ListSnapshotsInRecycleBinResult:
     out: ListSnapshotsInRecycleBinResult = {}  # type: ignore[typeddict-item]
     child_snapshots = el.find("snapshotSet")
     if child_snapshots is not None:
         import capo_ec2.types.snapshot_recycle_bin_info_list
 
         out["snapshots"] = (
-            capo_ec2.types.snapshot_recycle_bin_info_list.deserialize_ec2_query(
+            capo_ec2.types.snapshot_recycle_bin_info_list._deserialize_ec2_query(
                 child_snapshots
             )
         )

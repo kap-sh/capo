@@ -38,7 +38,7 @@ class PartnerIntegrationInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PartnerIntegrationInfo:
+def _deserialize_query(el: Element) -> PartnerIntegrationInfo:
     out: PartnerIntegrationInfo = {}  # type: ignore[typeddict-item]
     child_database_name = el.find("DatabaseName")
     if child_database_name is not None:
@@ -51,7 +51,7 @@ def deserialize_query(el: Element) -> PartnerIntegrationInfo:
         import capo_redshift.types.partner_integration_status
 
         out["status"] = (
-            capo_redshift.types.partner_integration_status.deserialize_query(
+            capo_redshift.types.partner_integration_status._deserialize_query(
                 child_status
             )
         )
@@ -62,14 +62,14 @@ def deserialize_query(el: Element) -> PartnerIntegrationInfo:
     if child_created_at is not None:
         import capo_redshift.types.t_stamp
 
-        out["created_at"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["created_at"] = capo_redshift.types.t_stamp._deserialize_query(
             child_created_at
         )
     child_updated_at = el.find("UpdatedAt")
     if child_updated_at is not None:
         import capo_redshift.types.t_stamp
 
-        out["updated_at"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["updated_at"] = capo_redshift.types.t_stamp._deserialize_query(
             child_updated_at
         )
     return out

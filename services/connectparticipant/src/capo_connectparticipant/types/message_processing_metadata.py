@@ -16,13 +16,13 @@ class MessageProcessingMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MessageProcessingMetadata:
+def _deserialize_json(data: dict) -> MessageProcessingMetadata:
     out: MessageProcessingMetadata = {}  # type: ignore[typeddict-item]
     if data.get("MessageProcessingStatus") is not None:
         import capo_connectparticipant.types.message_processing_status
 
         out["message_processing_status"] = (
-            capo_connectparticipant.types.message_processing_status.deserialize_json(
+            capo_connectparticipant.types.message_processing_status._deserialize_json(
                 data["MessageProcessingStatus"]
             )
         )

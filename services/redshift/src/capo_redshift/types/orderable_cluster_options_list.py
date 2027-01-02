@@ -13,23 +13,23 @@ OrderableClusterOptionsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OrderableClusterOptionsList:
+def _deserialize_query(el: Element) -> OrderableClusterOptionsList:
     import capo_redshift.types.orderable_cluster_option
 
     out: OrderableClusterOptionsList = []
     for child in el.findall("OrderableClusterOption"):
         out.append(
-            capo_redshift.types.orderable_cluster_option.deserialize_query(child)
+            capo_redshift.types.orderable_cluster_option._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> OrderableClusterOptionsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> OrderableClusterOptionsList:
     import capo_redshift.types.orderable_cluster_option
 
     out: OrderableClusterOptionsList = []
     for child in parent.findall(tag):
         out.append(
-            capo_redshift.types.orderable_cluster_option.deserialize_query(child)
+            capo_redshift.types.orderable_cluster_option._deserialize_query(child)
         )
     return out

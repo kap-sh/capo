@@ -19,7 +19,7 @@ class UpdateAccessLogSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccessLogSubscriptionRequest) -> dict:
+def _serialize_json(value: UpdateAccessLogSubscriptionRequest) -> dict:
     out: dict = {}
     out["destinationArn"] = value["destination_arn"]
     return out

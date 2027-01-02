@@ -53,7 +53,7 @@ class GetVolumeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetVolumeResponse:
+def _deserialize_json(data: dict) -> GetVolumeResponse:
     out: GetVolumeResponse = {}  # type: ignore[typeddict-item]
     if data.get("volumeId") is not None:
         out["volume_id"] = data["volumeId"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetVolumeResponse:
     if data.get("state") is not None:
         import capo_deadline.types.volume_state
 
-        out["state"] = capo_deadline.types.volume_state.deserialize_json(data["state"])
+        out["state"] = capo_deadline.types.volume_state._deserialize_json(data["state"])
     else:
         import typing
 
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetVolumeResponse:
     if data.get("volumeType") is not None:
         import capo_deadline.types.ebs_volume_type
 
-        out["volume_type"] = capo_deadline.types.ebs_volume_type.deserialize_json(
+        out["volume_type"] = capo_deadline.types.ebs_volume_type._deserialize_json(
             data["volumeType"]
         )
     else:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> GetVolumeResponse:
     if data.get("createdAt") is not None:
         import capo_deadline.types.created_at
 
-        out["created_at"] = capo_deadline.types.created_at.deserialize_json(
+        out["created_at"] = capo_deadline.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -114,19 +114,19 @@ def deserialize_json(data: dict) -> GetVolumeResponse:
     if data.get("lastAssignedAt") is not None:
         import capo_deadline.types.timestamp
 
-        out["last_assigned_at"] = capo_deadline.types.timestamp.deserialize_json(
+        out["last_assigned_at"] = capo_deadline.types.timestamp._deserialize_json(
             data["lastAssignedAt"]
         )
     if data.get("lastReleasedAt") is not None:
         import capo_deadline.types.timestamp
 
-        out["last_released_at"] = capo_deadline.types.timestamp.deserialize_json(
+        out["last_released_at"] = capo_deadline.types.timestamp._deserialize_json(
             data["lastReleasedAt"]
         )
     if data.get("expiresAt") is not None:
         import capo_deadline.types.timestamp
 
-        out["expires_at"] = capo_deadline.types.timestamp.deserialize_json(
+        out["expires_at"] = capo_deadline.types.timestamp._deserialize_json(
             data["expiresAt"]
         )
     return out

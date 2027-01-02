@@ -21,7 +21,7 @@ class RichTextFieldType(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RichTextFieldType:
+def _deserialize_cbor(data: dict) -> RichTextFieldType:
     out: RichTextFieldType = {}  # type: ignore[typeddict-item]
     if data.get("MaxLength") is not None:
         out["max_length"] = data["MaxLength"]
@@ -29,7 +29,7 @@ def deserialize_cbor(data: dict) -> RichTextFieldType:
         import capo_partnercentral_marketing.types.allowed_tag_list
 
         out["allowed_tags"] = (
-            capo_partnercentral_marketing.types.allowed_tag_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.allowed_tag_list._deserialize_cbor(
                 data["AllowedTags"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_cbor(data: dict) -> RichTextFieldType:
     return out
 
 
-def redact_sensitive(value: RichTextFieldType) -> dict[str, Any]:
+def _redact_sensitive(value: RichTextFieldType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "placeholder" in value:
         out["placeholder"] = "*** Sensitive Data Redacted ***"

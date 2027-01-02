@@ -11,7 +11,7 @@ ServiceSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceSummaries:
+def _deserialize_json(data: list) -> ServiceSummaries:
     import capo_application_signals.types.service_summary
 
     out: ServiceSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ServiceSummaries:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.service_summary.deserialize_json(item)
+            capo_application_signals.types.service_summary._deserialize_json(item)
         )
     return out

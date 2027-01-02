@@ -14,13 +14,13 @@ class LambdaConnectorProvisioningConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaConnectorProvisioningConfig) -> dict:
+def _serialize_json(value: LambdaConnectorProvisioningConfig) -> dict:
     out: dict = {}
     out["lambdaArn"] = value["lambda_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> LambdaConnectorProvisioningConfig:
+def _deserialize_json(data: dict) -> LambdaConnectorProvisioningConfig:
     out: LambdaConnectorProvisioningConfig = {}  # type: ignore[typeddict-item]
     if data.get("lambdaArn") is not None:
         out["lambda_arn"] = data["lambdaArn"]

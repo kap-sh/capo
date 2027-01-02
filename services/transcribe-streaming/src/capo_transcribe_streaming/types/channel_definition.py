@@ -17,13 +17,13 @@ class ChannelDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelDefinition) -> dict:
+def _serialize_json(value: ChannelDefinition) -> dict:
     out: dict = {}
     out["ChannelId"] = value.get("channel_id", 0)
     import capo_transcribe_streaming.types.participant_role
 
     out["ParticipantRole"] = (
-        capo_transcribe_streaming.types.participant_role.serialize_json(
+        capo_transcribe_streaming.types.participant_role._serialize_json(
             value["participant_role"]
         )
     )

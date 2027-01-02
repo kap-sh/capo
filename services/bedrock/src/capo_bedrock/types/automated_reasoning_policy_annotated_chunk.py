@@ -16,7 +16,7 @@ class AutomatedReasoningPolicyAnnotatedChunk(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedChunk:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedChunk:
     out: AutomatedReasoningPolicyAnnotatedChunk = {}  # type: ignore[typeddict-item]
     if data.get("pageNumber") is not None:
         out["page_number"] = data["pageNumber"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedChunk:
         import capo_bedrock.types.automated_reasoning_policy_annotated_content_list
 
         out["content"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotated_content_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_annotated_content_list._deserialize_json(
                 data["content"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedChunk:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyAnnotatedChunk) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyAnnotatedChunk) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock.types.automated_reasoning_policy_annotated_content_list
 
         out["content"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotated_content_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_annotated_content_list._redact_sensitive(
                 value["content"]
             )
         )

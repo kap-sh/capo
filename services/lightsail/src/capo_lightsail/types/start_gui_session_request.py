@@ -14,7 +14,7 @@ class StartGUISessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartGUISessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartGUISessionRequest) -> dict:
     out: dict = {}
     out["resourceName"] = value["resource_name"]
     return out

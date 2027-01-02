@@ -19,7 +19,7 @@ EmailOutboundMode: TypeAlias = EmailOutboundModeAgentlessMember | UnknownUnionMe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailOutboundMode) -> dict:
+def _serialize_json(value: EmailOutboundMode) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EmailOutboundMode: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: EmailOutboundMode) -> dict:
         import capo_connectcampaignsv2.types.agentless_config
 
         return {
-            "agentless": capo_connectcampaignsv2.types.agentless_config.serialize_json(
+            "agentless": capo_connectcampaignsv2.types.agentless_config._serialize_json(
                 value["agentless"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: EmailOutboundMode) -> dict:
         raise SerializationError("EmailOutboundMode: no variant present")
 
 
-def deserialize_json(data: dict) -> EmailOutboundMode:
+def _deserialize_json(data: dict) -> EmailOutboundMode:
     if data.get("agentless") is not None:
         import capo_connectcampaignsv2.types.agentless_config
 
         return {
-            "agentless": capo_connectcampaignsv2.types.agentless_config.deserialize_json(
+            "agentless": capo_connectcampaignsv2.types.agentless_config._deserialize_json(
                 data["agentless"]
             )
         }

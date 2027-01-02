@@ -26,7 +26,7 @@ class TraverseAgentContextRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TraverseAgentContextRequest) -> dict:
+def _serialize_cbor(value: TraverseAgentContextRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -36,7 +36,7 @@ def serialize_cbor(value: TraverseAgentContextRequest) -> dict:
     out["nodeId"] = value["node_id"]
     import capo_context.types.traversal_strategy
 
-    out["traversalStrategy"] = capo_context.types.traversal_strategy.serialize_cbor(
+    out["traversalStrategy"] = capo_context.types.traversal_strategy._serialize_cbor(
         value["traversal_strategy"]
     )
     return out

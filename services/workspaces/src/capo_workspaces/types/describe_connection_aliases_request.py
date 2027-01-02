@@ -25,13 +25,13 @@ class DescribeConnectionAliasesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectionAliasesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConnectionAliasesRequest) -> dict:
     out: dict = {}
     if "alias_ids" in value:
         import capo_workspaces.types.connection_alias_id_list
 
         out["AliasIds"] = (
-            capo_workspaces.types.connection_alias_id_list.serialize_aws_json_1_1(
+            capo_workspaces.types.connection_alias_id_list._serialize_aws_json_1_1(
                 value["alias_ids"]
             )
         )
@@ -45,13 +45,15 @@ def serialize_aws_json_1_1(value: DescribeConnectionAliasesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeConnectionAliasesRequest) -> dict:
+def _serialize_cbor(value: DescribeConnectionAliasesRequest) -> dict:
     out: dict = {}
     if "alias_ids" in value:
         import capo_workspaces.types.connection_alias_id_list
 
-        out["AliasIds"] = capo_workspaces.types.connection_alias_id_list.serialize_cbor(
-            value["alias_ids"]
+        out["AliasIds"] = (
+            capo_workspaces.types.connection_alias_id_list._serialize_cbor(
+                value["alias_ids"]
+            )
         )
     if "resource_id" in value:
         out["ResourceId"] = value["resource_id"]

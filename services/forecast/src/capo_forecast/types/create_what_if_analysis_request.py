@@ -25,7 +25,7 @@ class CreateWhatIfAnalysisRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWhatIfAnalysisRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWhatIfAnalysisRequest) -> dict:
     out: dict = {}
     out["WhatIfAnalysisName"] = value["what_if_analysis_name"]
     out["ForecastArn"] = value["forecast_arn"]
@@ -33,21 +33,21 @@ def serialize_aws_json_1_1(value: CreateWhatIfAnalysisRequest) -> dict:
         import capo_forecast.types.time_series_selector
 
         out["TimeSeriesSelector"] = (
-            capo_forecast.types.time_series_selector.serialize_aws_json_1_1(
+            capo_forecast.types.time_series_selector._serialize_aws_json_1_1(
                 value["time_series_selector"]
             )
         )
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_forecast.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateWhatIfAnalysisRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateWhatIfAnalysisRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_forecast.types.tags._redact_sensitive(value["tags"])
     return out

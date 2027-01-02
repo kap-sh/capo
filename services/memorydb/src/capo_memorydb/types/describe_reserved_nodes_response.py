@@ -19,7 +19,7 @@ class DescribeReservedNodesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeReservedNodesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeReservedNodesResponse:
     out: DescribeReservedNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReservedNodesResponse:
         import capo_memorydb.types.reserved_node_list
 
         out["reserved_nodes"] = (
-            capo_memorydb.types.reserved_node_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.reserved_node_list._deserialize_aws_json_1_1(
                 data["ReservedNodes"]
             )
         )
@@ -35,14 +35,16 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReservedNodesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeReservedNodesResponse:
+def _deserialize_cbor(data: dict) -> DescribeReservedNodesResponse:
     out: DescribeReservedNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("ReservedNodes") is not None:
         import capo_memorydb.types.reserved_node_list
 
-        out["reserved_nodes"] = capo_memorydb.types.reserved_node_list.deserialize_cbor(
-            data["ReservedNodes"]
+        out["reserved_nodes"] = (
+            capo_memorydb.types.reserved_node_list._deserialize_cbor(
+                data["ReservedNodes"]
+            )
         )
     return out

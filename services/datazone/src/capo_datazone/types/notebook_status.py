@@ -12,9 +12,9 @@ NotebookStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotebookStatus) -> str:
+def _serialize_json(value: NotebookStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NotebookStatus:
+def _deserialize_json(data: str) -> NotebookStatus:
     return cast(NotebookStatus, data)

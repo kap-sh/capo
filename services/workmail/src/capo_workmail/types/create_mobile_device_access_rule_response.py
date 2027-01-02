@@ -16,7 +16,7 @@ class CreateMobileDeviceAccessRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateMobileDeviceAccessRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateMobileDeviceAccessRuleResponse:
     out: CreateMobileDeviceAccessRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("MobileDeviceAccessRuleId") is not None:
         out["mobile_device_access_rule_id"] = data["MobileDeviceAccessRuleId"]

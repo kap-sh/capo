@@ -9,13 +9,13 @@ class RedshiftCredentialConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftCredentialConfiguration) -> dict:
+def _serialize_json(value: RedshiftCredentialConfiguration) -> dict:
     out: dict = {}
     out["secretManagerArn"] = value["secret_manager_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftCredentialConfiguration:
+def _deserialize_json(data: dict) -> RedshiftCredentialConfiguration:
     out: RedshiftCredentialConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("secretManagerArn") is not None:
         out["secret_manager_arn"] = data["secretManagerArn"]

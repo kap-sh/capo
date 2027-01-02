@@ -22,12 +22,12 @@ class BatchUpdateDataTableValueSuccessResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateDataTableValueSuccessResult:
+def _deserialize_json(data: dict) -> BatchUpdateDataTableValueSuccessResult:
     out: BatchUpdateDataTableValueSuccessResult = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryValues") is not None:
         import capo_connect.types.primary_values_set
 
-        out["primary_values"] = capo_connect.types.primary_values_set.deserialize_json(
+        out["primary_values"] = capo_connect.types.primary_values_set._deserialize_json(
             data["PrimaryValues"]
         )
     else:
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> BatchUpdateDataTableValueSuccessResult:
         import capo_connect.types.data_table_lock_version
 
         out["lock_version"] = (
-            capo_connect.types.data_table_lock_version.deserialize_json(
+            capo_connect.types.data_table_lock_version._deserialize_json(
                 data["LockVersion"]
             )
         )

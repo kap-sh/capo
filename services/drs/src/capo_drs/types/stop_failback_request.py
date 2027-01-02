@@ -14,7 +14,7 @@ class StopFailbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopFailbackRequest) -> dict:
+def _serialize_json(value: StopFailbackRequest) -> dict:
     out: dict = {}
     out["recoveryInstanceID"] = value["recovery_instance_id"]
     return out

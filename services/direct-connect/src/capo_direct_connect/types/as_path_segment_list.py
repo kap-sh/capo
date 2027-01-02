@@ -11,7 +11,7 @@ AsPathSegmentList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AsPathSegmentList:
+def _deserialize_aws_json_1_1(data: list) -> AsPathSegmentList:
     import capo_direct_connect.types.as_path_segment
 
     out: AsPathSegmentList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> AsPathSegmentList:
         if item is None:
             continue
         out.append(
-            capo_direct_connect.types.as_path_segment.deserialize_aws_json_1_1(item)
+            capo_direct_connect.types.as_path_segment._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AsPathSegmentList:
+def _deserialize_cbor(data: list) -> AsPathSegmentList:
     import capo_direct_connect.types.as_path_segment
 
     out: AsPathSegmentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_direct_connect.types.as_path_segment.deserialize_cbor(item))
+        out.append(capo_direct_connect.types.as_path_segment._deserialize_cbor(item))
     return out

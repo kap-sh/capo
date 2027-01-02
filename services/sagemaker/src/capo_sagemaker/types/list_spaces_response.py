@@ -17,12 +17,12 @@ class ListSpacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSpacesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSpacesResponse:
     out: ListSpacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Spaces") is not None:
         import capo_sagemaker.types.space_list
 
-        out["spaces"] = capo_sagemaker.types.space_list.deserialize_aws_json_1_1(
+        out["spaces"] = capo_sagemaker.types.space_list._deserialize_aws_json_1_1(
             data["Spaces"]
         )
     if data.get("NextToken") is not None:

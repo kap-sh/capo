@@ -11,12 +11,12 @@ IngestionIssues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IngestionIssues:
+def _deserialize_json(data: list) -> IngestionIssues:
     import capo_opensearch.types.ingestion_issue
 
     out: IngestionIssues = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.ingestion_issue.deserialize_json(item))
+        out.append(capo_opensearch.types.ingestion_issue._deserialize_json(item))
     return out

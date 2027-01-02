@@ -19,21 +19,21 @@ class ActionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionConfiguration) -> dict:
+def _serialize_json(value: ActionConfiguration) -> dict:
     out: dict = {}
     out["action"] = value["action"]
     if "filter_configuration" in value:
         import capo_qbusiness.types.action_filter_configuration
 
         out["filterConfiguration"] = (
-            capo_qbusiness.types.action_filter_configuration.serialize_json(
+            capo_qbusiness.types.action_filter_configuration._serialize_json(
                 value["filter_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ActionConfiguration:
+def _deserialize_json(data: dict) -> ActionConfiguration:
     out: ActionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         out["action"] = data["action"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ActionConfiguration:
         import capo_qbusiness.types.action_filter_configuration
 
         out["filter_configuration"] = (
-            capo_qbusiness.types.action_filter_configuration.deserialize_json(
+            capo_qbusiness.types.action_filter_configuration._deserialize_json(
                 data["filterConfiguration"]
             )
         )

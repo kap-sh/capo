@@ -21,7 +21,7 @@ class ListDataAutomationLibrariesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataAutomationLibrariesRequest) -> dict:
+def _serialize_json(value: ListDataAutomationLibrariesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -31,7 +31,7 @@ def serialize_json(value: ListDataAutomationLibrariesRequest) -> dict:
         import capo_bedrock_data_automation.types.data_automation_project_filter
 
         out["projectFilter"] = (
-            capo_bedrock_data_automation.types.data_automation_project_filter.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_filter._serialize_json(
                 value["project_filter"]
             )
         )

@@ -20,11 +20,11 @@ class StartDomainMaintenanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDomainMaintenanceRequest) -> dict:
+def _serialize_json(value: StartDomainMaintenanceRequest) -> dict:
     out: dict = {}
     import capo_opensearch.types.maintenance_type
 
-    out["Action"] = capo_opensearch.types.maintenance_type.serialize_json(
+    out["Action"] = capo_opensearch.types.maintenance_type._serialize_json(
         value["action"]
     )
     if "node_id" in value:

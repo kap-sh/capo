@@ -16,13 +16,13 @@ class MultiplexOutputDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MultiplexOutputDestination:
+def _deserialize_json(data: dict) -> MultiplexOutputDestination:
     out: MultiplexOutputDestination = {}  # type: ignore[typeddict-item]
     if data.get("mediaConnectSettings") is not None:
         import capo_medialive.types.multiplex_media_connect_output_destination_settings
 
         out["media_connect_settings"] = (
-            capo_medialive.types.multiplex_media_connect_output_destination_settings.deserialize_json(
+            capo_medialive.types.multiplex_media_connect_output_destination_settings._deserialize_json(
                 data["mediaConnectSettings"]
             )
         )

@@ -16,7 +16,7 @@ class AutoScalingGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AutoScalingGroup:
+def _deserialize_query(el: Element) -> AutoScalingGroup:
     out: AutoScalingGroup = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

@@ -14,23 +14,23 @@ class MessageSecurityOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageSecurityOptions) -> dict:
+def _serialize_json(value: MessageSecurityOptions) -> dict:
     out: dict = {}
     if "signing_scheme" in value:
         import capo_sesv2.types.signing_scheme
 
-        out["SigningScheme"] = capo_sesv2.types.signing_scheme.serialize_json(
+        out["SigningScheme"] = capo_sesv2.types.signing_scheme._serialize_json(
             value["signing_scheme"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MessageSecurityOptions:
+def _deserialize_json(data: dict) -> MessageSecurityOptions:
     out: MessageSecurityOptions = {}  # type: ignore[typeddict-item]
     if data.get("SigningScheme") is not None:
         import capo_sesv2.types.signing_scheme
 
-        out["signing_scheme"] = capo_sesv2.types.signing_scheme.deserialize_json(
+        out["signing_scheme"] = capo_sesv2.types.signing_scheme._deserialize_json(
             data["SigningScheme"]
         )
     return out

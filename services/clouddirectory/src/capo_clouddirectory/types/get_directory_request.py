@@ -14,6 +14,6 @@ class GetDirectoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDirectoryRequest) -> dict:
+def _serialize_json(value: GetDirectoryRequest) -> dict:
     out: dict = {}
     return out

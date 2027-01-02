@@ -17,7 +17,7 @@ class ResetUserPasswordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResetUserPasswordResponse:
+def _deserialize_json(data: dict) -> ResetUserPasswordResponse:
     out: ResetUserPasswordResponse = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:
         out["user_id"] = data["userId"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ResetUserPasswordResponse:
     return out
 
 
-def redact_sensitive(value: ResetUserPasswordResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ResetUserPasswordResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "temporary_password" in value:
         out["temporary_password"] = "*** Sensitive Data Redacted ***"

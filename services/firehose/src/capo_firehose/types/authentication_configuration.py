@@ -17,18 +17,18 @@ class AuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthenticationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AuthenticationConfiguration) -> dict:
     out: dict = {}
     out["RoleARN"] = value["role_arn"]
     import capo_firehose.types.connectivity
 
-    out["Connectivity"] = capo_firehose.types.connectivity.serialize_aws_json_1_1(
+    out["Connectivity"] = capo_firehose.types.connectivity._serialize_aws_json_1_1(
         value["connectivity"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AuthenticationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AuthenticationConfiguration:
     out: AuthenticationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RoleARN") is not None:
         out["role_arn"] = data["RoleARN"]
@@ -37,8 +37,10 @@ def deserialize_aws_json_1_1(data: dict) -> AuthenticationConfiguration:
     if data.get("Connectivity") is not None:
         import capo_firehose.types.connectivity
 
-        out["connectivity"] = capo_firehose.types.connectivity.deserialize_aws_json_1_1(
-            data["Connectivity"]
+        out["connectivity"] = (
+            capo_firehose.types.connectivity._deserialize_aws_json_1_1(
+                data["Connectivity"]
+            )
         )
     else:
         import typing

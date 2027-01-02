@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "WAFInternalErrorException":
-            raise capo_waf_regional.errors.waf_internal_error_exception.WAFInternalErrorException.from_aws_json_1_1(
+            raise capo_waf_regional.errors.waf_internal_error_exception.WAFInternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFInvalidAccountException":
-            raise capo_waf_regional.errors.waf_invalid_account_exception.WAFInvalidAccountException.from_aws_json_1_1(
+            raise capo_waf_regional.errors.waf_invalid_account_exception.WAFInvalidAccountException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "WAFNonexistentItemException":
-            raise capo_waf_regional.errors.waf_nonexistent_item_exception.WAFNonexistentItemException.from_aws_json_1_1(
+            raise capo_waf_regional.errors.waf_nonexistent_item_exception.WAFNonexistentItemException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_waf_regional.types.get_byte_match_set_response.GetByteMatchSetResponse:
     out: capo_waf_regional.types.get_byte_match_set_response.GetByteMatchSetResponse = (
-        capo_waf_regional.types.get_byte_match_set_response.deserialize_aws_json_1_1(
+        capo_waf_regional.types.get_byte_match_set_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_waf_regional.types.get_byte_match_set_response.GetByteMatchSetResponse:
     out: capo_waf_regional.types.get_byte_match_set_response.GetByteMatchSetResponse = (
-        capo_waf_regional.types.get_byte_match_set_response.deserialize_aws_json_1_1(
+        capo_waf_regional.types.get_byte_match_set_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSWAF_Regional_20161128.GetByteMatchSet"
     body: bytes | None = json.dumps(
-        capo_waf_regional.types.get_byte_match_set_request.serialize_aws_json_1_1(
+        capo_waf_regional.types.get_byte_match_set_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

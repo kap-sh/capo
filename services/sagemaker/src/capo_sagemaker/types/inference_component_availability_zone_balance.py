@@ -21,13 +21,13 @@ class InferenceComponentAvailabilityZoneBalance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentAvailabilityZoneBalance) -> dict:
+def _serialize_aws_json_1_1(value: InferenceComponentAvailabilityZoneBalance) -> dict:
     out: dict = {}
     if "enforcement_mode" in value:
         import capo_sagemaker.types.availability_zone_balance_enforcement_mode
 
         out["EnforcementMode"] = (
-            capo_sagemaker.types.availability_zone_balance_enforcement_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.availability_zone_balance_enforcement_mode._serialize_aws_json_1_1(
                 value["enforcement_mode"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: InferenceComponentAvailabilityZoneBalance) -> 
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentAvailabilityZoneBalance:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceComponentAvailabilityZoneBalance:
     out: InferenceComponentAvailabilityZoneBalance = {}  # type: ignore[typeddict-item]
     if data.get("EnforcementMode") is not None:
         import capo_sagemaker.types.availability_zone_balance_enforcement_mode
 
         out["enforcement_mode"] = (
-            capo_sagemaker.types.availability_zone_balance_enforcement_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.availability_zone_balance_enforcement_mode._deserialize_aws_json_1_1(
                 data["EnforcementMode"]
             )
         )

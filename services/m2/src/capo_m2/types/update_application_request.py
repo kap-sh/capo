@@ -23,7 +23,7 @@ class UpdateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApplicationRequest) -> dict:
+def _serialize_json(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -31,5 +31,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
     if "definition" in value:
         import capo_m2.types.definition
 
-        out["definition"] = capo_m2.types.definition.serialize_json(value["definition"])
+        out["definition"] = capo_m2.types.definition._serialize_json(
+            value["definition"]
+        )
     return out

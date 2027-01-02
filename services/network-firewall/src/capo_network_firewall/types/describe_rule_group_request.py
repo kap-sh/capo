@@ -30,7 +30,7 @@ class DescribeRuleGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRuleGroupRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeRuleGroupRequest) -> dict:
     out: dict = {}
     if "rule_group_name" in value:
         out["RuleGroupName"] = value["rule_group_name"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: DescribeRuleGroupRequest) -> dict:
         import capo_network_firewall.types.rule_group_type
 
         out["Type"] = (
-            capo_network_firewall.types.rule_group_type.serialize_aws_json_1_0(
+            capo_network_firewall.types.rule_group_type._serialize_aws_json_1_0(
                 value["type"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: DescribeRuleGroupRequest) -> dict:
         import capo_network_firewall.types.rule_output_format
 
         out["RuleOutputFormat"] = (
-            capo_network_firewall.types.rule_output_format.serialize_aws_json_1_0(
+            capo_network_firewall.types.rule_output_format._serialize_aws_json_1_0(
                 value["rule_output_format"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: DescribeRuleGroupRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeRuleGroupRequest) -> dict:
+def _serialize_cbor(value: DescribeRuleGroupRequest) -> dict:
     out: dict = {}
     if "rule_group_name" in value:
         out["RuleGroupName"] = value["rule_group_name"]
@@ -67,7 +67,7 @@ def serialize_cbor(value: DescribeRuleGroupRequest) -> dict:
     if "type" in value:
         import capo_network_firewall.types.rule_group_type
 
-        out["Type"] = capo_network_firewall.types.rule_group_type.serialize_cbor(
+        out["Type"] = capo_network_firewall.types.rule_group_type._serialize_cbor(
             value["type"]
         )
     if "analyze_rule_group" in value:
@@ -76,7 +76,7 @@ def serialize_cbor(value: DescribeRuleGroupRequest) -> dict:
         import capo_network_firewall.types.rule_output_format
 
         out["RuleOutputFormat"] = (
-            capo_network_firewall.types.rule_output_format.serialize_cbor(
+            capo_network_firewall.types.rule_output_format._serialize_cbor(
                 value["rule_output_format"]
             )
         )

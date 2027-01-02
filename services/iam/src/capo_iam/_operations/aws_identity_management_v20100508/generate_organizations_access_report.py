@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ReportGenerationLimitExceeded":
-            raise capo_iam.errors.report_generation_limit_exceeded_exception.ReportGenerationLimitExceededException.from_query(
+            raise capo_iam.errors.report_generation_limit_exceeded_exception.ReportGenerationLimitExceededException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
 ) -> capo_iam.types.generate_organizations_access_report_response.GenerateOrganizationsAccessReportResponse:
     root = fromstring(response.read())
     result = root.find("GenerateOrganizationsAccessReportResult")
-    out: capo_iam.types.generate_organizations_access_report_response.GenerateOrganizationsAccessReportResponse = capo_iam.types.generate_organizations_access_report_response.deserialize_query(
+    out: capo_iam.types.generate_organizations_access_report_response.GenerateOrganizationsAccessReportResponse = capo_iam.types.generate_organizations_access_report_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -57,7 +57,7 @@ async def async_handle_response(
 ) -> capo_iam.types.generate_organizations_access_report_response.GenerateOrganizationsAccessReportResponse:
     root = fromstring(await response.aread())
     result = root.find("GenerateOrganizationsAccessReportResult")
-    out: capo_iam.types.generate_organizations_access_report_response.GenerateOrganizationsAccessReportResponse = capo_iam.types.generate_organizations_access_report_response.deserialize_query(
+    out: capo_iam.types.generate_organizations_access_report_response.GenerateOrganizationsAccessReportResponse = capo_iam.types.generate_organizations_access_report_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -109,7 +109,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GenerateOrganizationsAccessReport"))
     pairs.append(("Version", "2010-05-08"))
-    capo_iam.types.generate_organizations_access_report_request.serialize_query(
+    capo_iam.types.generate_organizations_access_report_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

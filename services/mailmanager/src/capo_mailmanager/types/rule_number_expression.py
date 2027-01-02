@@ -19,19 +19,19 @@ class RuleNumberExpression(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleNumberExpression) -> dict:
+def _serialize_aws_json_1_0(value: RuleNumberExpression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.rule_number_to_evaluate
 
     out["Evaluate"] = (
-        capo_mailmanager.types.rule_number_to_evaluate.serialize_aws_json_1_0(
+        capo_mailmanager.types.rule_number_to_evaluate._serialize_aws_json_1_0(
             value["evaluate"]
         )
     )
     import capo_mailmanager.types.rule_number_operator
 
     out["Operator"] = (
-        capo_mailmanager.types.rule_number_operator.serialize_aws_json_1_0(
+        capo_mailmanager.types.rule_number_operator._serialize_aws_json_1_0(
             value["operator"]
         )
     )
@@ -47,13 +47,13 @@ def serialize_aws_json_1_0(value: RuleNumberExpression) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleNumberExpression:
+def _deserialize_aws_json_1_0(data: dict) -> RuleNumberExpression:
     out: RuleNumberExpression = {}  # type: ignore[typeddict-item]
     if data.get("Evaluate") is not None:
         import capo_mailmanager.types.rule_number_to_evaluate
 
         out["evaluate"] = (
-            capo_mailmanager.types.rule_number_to_evaluate.deserialize_aws_json_1_0(
+            capo_mailmanager.types.rule_number_to_evaluate._deserialize_aws_json_1_0(
                 data["Evaluate"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleNumberExpression:
         import capo_mailmanager.types.rule_number_operator
 
         out["operator"] = (
-            capo_mailmanager.types.rule_number_operator.deserialize_aws_json_1_0(
+            capo_mailmanager.types.rule_number_operator._deserialize_aws_json_1_0(
                 data["Operator"]
             )
         )
@@ -81,29 +81,29 @@ def deserialize_aws_json_1_0(data: dict) -> RuleNumberExpression:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleNumberExpression) -> dict:
+def _serialize_cbor(value: RuleNumberExpression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.rule_number_to_evaluate
 
-    out["Evaluate"] = capo_mailmanager.types.rule_number_to_evaluate.serialize_cbor(
+    out["Evaluate"] = capo_mailmanager.types.rule_number_to_evaluate._serialize_cbor(
         value["evaluate"]
     )
     import capo_mailmanager.types.rule_number_operator
 
-    out["Operator"] = capo_mailmanager.types.rule_number_operator.serialize_cbor(
+    out["Operator"] = capo_mailmanager.types.rule_number_operator._serialize_cbor(
         value["operator"]
     )
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_cbor(data: dict) -> RuleNumberExpression:
+def _deserialize_cbor(data: dict) -> RuleNumberExpression:
     out: RuleNumberExpression = {}  # type: ignore[typeddict-item]
     if data.get("Evaluate") is not None:
         import capo_mailmanager.types.rule_number_to_evaluate
 
         out["evaluate"] = (
-            capo_mailmanager.types.rule_number_to_evaluate.deserialize_cbor(
+            capo_mailmanager.types.rule_number_to_evaluate._deserialize_cbor(
                 data["Evaluate"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_cbor(data: dict) -> RuleNumberExpression:
     if data.get("Operator") is not None:
         import capo_mailmanager.types.rule_number_operator
 
-        out["operator"] = capo_mailmanager.types.rule_number_operator.deserialize_cbor(
+        out["operator"] = capo_mailmanager.types.rule_number_operator._deserialize_cbor(
             data["Operator"]
         )
     else:

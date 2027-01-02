@@ -9,9 +9,9 @@ QualificationTypeStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QualificationTypeStatus) -> str:
+def _serialize_aws_json_1_1(value: QualificationTypeStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> QualificationTypeStatus:
+def _deserialize_aws_json_1_1(data: str) -> QualificationTypeStatus:
     return cast(QualificationTypeStatus, data)

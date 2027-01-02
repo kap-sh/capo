@@ -17,27 +17,27 @@ class NameCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NameCriteria) -> dict:
+def _serialize_json(value: NameCriteria) -> dict:
     out: dict = {}
     import capo_connect.types.search_text_list
 
-    out["SearchText"] = capo_connect.types.search_text_list.serialize_json(
+    out["SearchText"] = capo_connect.types.search_text_list._serialize_json(
         value["search_text"]
     )
     import capo_connect.types.search_contacts_match_type
 
-    out["MatchType"] = capo_connect.types.search_contacts_match_type.serialize_json(
+    out["MatchType"] = capo_connect.types.search_contacts_match_type._serialize_json(
         value["match_type"]
     )
     return out
 
 
-def redact_sensitive(value: NameCriteria) -> dict[str, Any]:
+def _redact_sensitive(value: NameCriteria) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_text" in value:
         import capo_connect.types.search_text_list
 
-        out["search_text"] = capo_connect.types.search_text_list.redact_sensitive(
+        out["search_text"] = capo_connect.types.search_text_list._redact_sensitive(
             value["search_text"]
         )
     return out

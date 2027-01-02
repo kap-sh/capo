@@ -21,14 +21,14 @@ class PendingMaintenanceActionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PendingMaintenanceActionsMessage:
+def _deserialize_query(el: Element) -> PendingMaintenanceActionsMessage:
     out: PendingMaintenanceActionsMessage = {}  # type: ignore[typeddict-item]
     child_pending_maintenance_actions = el.find("PendingMaintenanceActions")
     if child_pending_maintenance_actions is not None:
         import capo_rds.types.pending_maintenance_actions
 
         out["pending_maintenance_actions"] = (
-            capo_rds.types.pending_maintenance_actions.deserialize_query(
+            capo_rds.types.pending_maintenance_actions._deserialize_query(
                 child_pending_maintenance_actions
             )
         )

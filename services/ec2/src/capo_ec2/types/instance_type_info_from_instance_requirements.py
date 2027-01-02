@@ -16,7 +16,7 @@ class InstanceTypeInfoFromInstanceRequirements(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceTypeInfoFromInstanceRequirements:
+def _deserialize_ec2_query(el: Element) -> InstanceTypeInfoFromInstanceRequirements:
     out: InstanceTypeInfoFromInstanceRequirements = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("instanceType")
     if child_instance_type is not None:

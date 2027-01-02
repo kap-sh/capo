@@ -16,7 +16,7 @@ class CreateClassificationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateClassificationJobResponse:
+def _deserialize_json(data: dict) -> CreateClassificationJobResponse:
     out: CreateClassificationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]

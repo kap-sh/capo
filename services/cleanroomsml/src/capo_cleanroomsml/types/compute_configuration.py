@@ -19,7 +19,7 @@ ComputeConfiguration: TypeAlias = ComputeConfigurationWorkerMember | UnknownUnio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeConfiguration) -> dict:
+def _serialize_json(value: ComputeConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ComputeConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ComputeConfiguration) -> dict:
         import capo_cleanroomsml.types.worker_compute_configuration
 
         return {
-            "worker": capo_cleanroomsml.types.worker_compute_configuration.serialize_json(
+            "worker": capo_cleanroomsml.types.worker_compute_configuration._serialize_json(
                 value["worker"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: ComputeConfiguration) -> dict:
         raise SerializationError("ComputeConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ComputeConfiguration:
+def _deserialize_json(data: dict) -> ComputeConfiguration:
     if data.get("worker") is not None:
         import capo_cleanroomsml.types.worker_compute_configuration
 
         return {
-            "worker": capo_cleanroomsml.types.worker_compute_configuration.deserialize_json(
+            "worker": capo_cleanroomsml.types.worker_compute_configuration._deserialize_json(
                 data["worker"]
             )
         }

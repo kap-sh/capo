@@ -14,19 +14,19 @@ class ComponentConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentConfig) -> dict:
+def _serialize_json(value: ComponentConfig) -> dict:
     out: dict = {}
     if "options" in value:
         import capo_amp.types.string_map
 
-        out["options"] = capo_amp.types.string_map.serialize_json(value["options"])
+        out["options"] = capo_amp.types.string_map._serialize_json(value["options"])
     return out
 
 
-def deserialize_json(data: dict) -> ComponentConfig:
+def _deserialize_json(data: dict) -> ComponentConfig:
     out: ComponentConfig = {}  # type: ignore[typeddict-item]
     if data.get("options") is not None:
         import capo_amp.types.string_map
 
-        out["options"] = capo_amp.types.string_map.deserialize_json(data["options"])
+        out["options"] = capo_amp.types.string_map._deserialize_json(data["options"])
     return out

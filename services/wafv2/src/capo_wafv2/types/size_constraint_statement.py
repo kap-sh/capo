@@ -30,17 +30,17 @@ class SizeConstraintStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SizeConstraintStatement) -> dict:
+def _serialize_aws_json_1_1(value: SizeConstraintStatement) -> dict:
     out: dict = {}
     import capo_wafv2.types.field_to_match
 
-    out["FieldToMatch"] = capo_wafv2.types.field_to_match.serialize_aws_json_1_1(
+    out["FieldToMatch"] = capo_wafv2.types.field_to_match._serialize_aws_json_1_1(
         value["field_to_match"]
     )
     import capo_wafv2.types.comparison_operator
 
     out["ComparisonOperator"] = (
-        capo_wafv2.types.comparison_operator.serialize_aws_json_1_1(
+        capo_wafv2.types.comparison_operator._serialize_aws_json_1_1(
             value["comparison_operator"]
         )
     )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: SizeConstraintStatement) -> dict:
     import capo_wafv2.types.text_transformations
 
     out["TextTransformations"] = (
-        capo_wafv2.types.text_transformations.serialize_aws_json_1_1(
+        capo_wafv2.types.text_transformations._serialize_aws_json_1_1(
             value["text_transformations"]
         )
     )
@@ -56,20 +56,20 @@ def serialize_aws_json_1_1(value: SizeConstraintStatement) -> dict:
         import capo_wafv2.types.pre_parse_text_transformations
 
         out["PreParseTextTransformations"] = (
-            capo_wafv2.types.pre_parse_text_transformations.serialize_aws_json_1_1(
+            capo_wafv2.types.pre_parse_text_transformations._serialize_aws_json_1_1(
                 value["pre_parse_text_transformations"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SizeConstraintStatement:
+def _deserialize_aws_json_1_1(data: dict) -> SizeConstraintStatement:
     out: SizeConstraintStatement = {}  # type: ignore[typeddict-item]
     if data.get("FieldToMatch") is not None:
         import capo_wafv2.types.field_to_match
 
         out["field_to_match"] = (
-            capo_wafv2.types.field_to_match.deserialize_aws_json_1_1(
+            capo_wafv2.types.field_to_match._deserialize_aws_json_1_1(
                 data["FieldToMatch"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> SizeConstraintStatement:
         import capo_wafv2.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_wafv2.types.comparison_operator.deserialize_aws_json_1_1(
+            capo_wafv2.types.comparison_operator._deserialize_aws_json_1_1(
                 data["ComparisonOperator"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> SizeConstraintStatement:
         import capo_wafv2.types.text_transformations
 
         out["text_transformations"] = (
-            capo_wafv2.types.text_transformations.deserialize_aws_json_1_1(
+            capo_wafv2.types.text_transformations._deserialize_aws_json_1_1(
                 data["TextTransformations"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> SizeConstraintStatement:
         import capo_wafv2.types.pre_parse_text_transformations
 
         out["pre_parse_text_transformations"] = (
-            capo_wafv2.types.pre_parse_text_transformations.deserialize_aws_json_1_1(
+            capo_wafv2.types.pre_parse_text_transformations._deserialize_aws_json_1_1(
                 data["PreParseTextTransformations"]
             )
         )

@@ -17,13 +17,13 @@ class ListAttachmentNatConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAttachmentNatConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListAttachmentNatConfigurationsResponse:
     out: ListAttachmentNatConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentNatConfigurations") is not None:
         import capo_networkmanager.types.attachment_nat_configuration_list
 
         out["attachment_nat_configurations"] = (
-            capo_networkmanager.types.attachment_nat_configuration_list.deserialize_json(
+            capo_networkmanager.types.attachment_nat_configuration_list._deserialize_json(
                 data["AttachmentNatConfigurations"]
             )
         )

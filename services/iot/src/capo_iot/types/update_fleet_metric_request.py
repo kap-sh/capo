@@ -43,14 +43,14 @@ class UpdateFleetMetricRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFleetMetricRequest) -> dict:
+def _serialize_json(value: UpdateFleetMetricRequest) -> dict:
     out: dict = {}
     if "query_string" in value:
         out["queryString"] = value["query_string"]
     if "aggregation_type" in value:
         import capo_iot.types.aggregation_type
 
-        out["aggregationType"] = capo_iot.types.aggregation_type.serialize_json(
+        out["aggregationType"] = capo_iot.types.aggregation_type._serialize_json(
             value["aggregation_type"]
         )
     if "period" in value:
@@ -65,7 +65,7 @@ def serialize_json(value: UpdateFleetMetricRequest) -> dict:
     if "unit" in value:
         import capo_iot.types.fleet_metric_unit
 
-        out["unit"] = capo_iot.types.fleet_metric_unit.serialize_json(value["unit"])
+        out["unit"] = capo_iot.types.fleet_metric_unit._serialize_json(value["unit"])
     if "expected_version" in value:
         out["expectedVersion"] = value["expected_version"]
     return out

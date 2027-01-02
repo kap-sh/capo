@@ -16,13 +16,13 @@ class UpdateEventSourcesConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventSourcesConfigRequest) -> dict:
+def _serialize_json(value: UpdateEventSourcesConfigRequest) -> dict:
     out: dict = {}
     if "event_sources" in value:
         import capo_devops_guru.types.event_sources_config
 
         out["EventSources"] = (
-            capo_devops_guru.types.event_sources_config.serialize_json(
+            capo_devops_guru.types.event_sources_config._serialize_json(
                 value["event_sources"]
             )
         )

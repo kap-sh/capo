@@ -23,14 +23,14 @@ class Stages(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Stages:
+def _deserialize_query(el: Element) -> Stages:
     out: Stages = {}  # type: ignore[typeddict-item]
     child_role_provisioning = el.find("RoleProvisioning")
     if child_role_provisioning is not None:
         import capo_cloudformation.types.role_provisioning
 
         out["role_provisioning"] = (
-            capo_cloudformation.types.role_provisioning.deserialize_query(
+            capo_cloudformation.types.role_provisioning._deserialize_query(
                 child_role_provisioning
             )
         )
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> Stages:
         import capo_cloudformation.types.stack_instances_deployment
 
         out["stack_instances_deployment"] = (
-            capo_cloudformation.types.stack_instances_deployment.deserialize_query(
+            capo_cloudformation.types.stack_instances_deployment._deserialize_query(
                 child_stack_instances_deployment
             )
         )

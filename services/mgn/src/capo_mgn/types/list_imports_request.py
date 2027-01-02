@@ -22,12 +22,12 @@ class ListImportsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImportsRequest) -> dict:
+def _serialize_json(value: ListImportsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_mgn.types.list_imports_request_filters
 
-        out["filters"] = capo_mgn.types.list_imports_request_filters.serialize_json(
+        out["filters"] = capo_mgn.types.list_imports_request_filters._serialize_json(
             value["filters"]
         )
     if "max_results" in value:

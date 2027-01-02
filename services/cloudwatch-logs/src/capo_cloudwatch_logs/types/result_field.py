@@ -17,7 +17,7 @@ class ResultField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResultField:
+def _deserialize_aws_json_1_1(data: dict) -> ResultField:
     out: ResultField = {}  # type: ignore[typeddict-item]
     if data.get("field") is not None:
         out["field"] = data["field"]

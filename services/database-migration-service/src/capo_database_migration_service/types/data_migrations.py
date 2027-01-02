@@ -11,7 +11,7 @@ DataMigrations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataMigrations:
+def _deserialize_aws_json_1_1(data: list) -> DataMigrations:
     import capo_database_migration_service.types.data_migration
 
     out: DataMigrations = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_1(data: list) -> DataMigrations:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.data_migration.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_migration._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: DataMigrations) -> list[Any]:
+def _redact_sensitive(value: DataMigrations) -> list[Any]:
     import capo_database_migration_service.types.data_migration
 
     return [
-        capo_database_migration_service.types.data_migration.redact_sensitive(item)
+        capo_database_migration_service.types.data_migration._redact_sensitive(item)
         for item in value
     ]

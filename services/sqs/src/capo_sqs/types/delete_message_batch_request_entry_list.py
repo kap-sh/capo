@@ -11,13 +11,13 @@ DeleteMessageBatchRequestEntryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteMessageBatchRequestEntryList) -> list:
+def _serialize_aws_json_1_0(value: DeleteMessageBatchRequestEntryList) -> list:
     import capo_sqs.types.delete_message_batch_request_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_sqs.types.delete_message_batch_request_entry.serialize_aws_json_1_0(
+            capo_sqs.types.delete_message_batch_request_entry._serialize_aws_json_1_0(
                 item
             )
         )

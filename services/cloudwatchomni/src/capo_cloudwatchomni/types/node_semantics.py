@@ -17,7 +17,7 @@ class NodeSemantics(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NodeSemantics:
+def _deserialize_cbor(data: dict) -> NodeSemantics:
     out: NodeSemantics = {}  # type: ignore[typeddict-item]
     if data.get("purpose") is not None:
         out["purpose"] = data["purpose"]

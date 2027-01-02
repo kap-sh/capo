@@ -21,13 +21,13 @@ class Remediation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Remediation:
+def _deserialize_json(data: dict) -> Remediation:
     out: Remediation = {}  # type: ignore[typeddict-item]
     if data.get("recommendation") is not None:
         import capo_codeguru_security.types.recommendation
 
         out["recommendation"] = (
-            capo_codeguru_security.types.recommendation.deserialize_json(
+            capo_codeguru_security.types.recommendation._deserialize_json(
                 data["recommendation"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> Remediation:
         import capo_codeguru_security.types.suggested_fixes
 
         out["suggested_fixes"] = (
-            capo_codeguru_security.types.suggested_fixes.deserialize_json(
+            capo_codeguru_security.types.suggested_fixes._deserialize_json(
                 data["suggestedFixes"]
             )
         )

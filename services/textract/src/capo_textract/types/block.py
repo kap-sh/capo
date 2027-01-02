@@ -54,12 +54,12 @@ class Block(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Block:
+def _deserialize_aws_json_1_1(data: dict) -> Block:
     out: Block = {}  # type: ignore[typeddict-item]
     if data.get("BlockType") is not None:
         import capo_textract.types.block_type
 
-        out["block_type"] = capo_textract.types.block_type.deserialize_aws_json_1_1(
+        out["block_type"] = capo_textract.types.block_type._deserialize_aws_json_1_1(
             data["BlockType"]
         )
     if data.get("Confidence") is not None:
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> Block:
     if data.get("TextType") is not None:
         import capo_textract.types.text_type
 
-        out["text_type"] = capo_textract.types.text_type.deserialize_aws_json_1_1(
+        out["text_type"] = capo_textract.types.text_type._deserialize_aws_json_1_1(
             data["TextType"]
         )
     if data.get("RowIndex") is not None:
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> Block:
     if data.get("Geometry") is not None:
         import capo_textract.types.geometry
 
-        out["geometry"] = capo_textract.types.geometry.deserialize_aws_json_1_1(
+        out["geometry"] = capo_textract.types.geometry._deserialize_aws_json_1_1(
             data["Geometry"]
         )
     if data.get("Id") is not None:
@@ -92,21 +92,23 @@ def deserialize_aws_json_1_1(data: dict) -> Block:
         import capo_textract.types.relationship_list
 
         out["relationships"] = (
-            capo_textract.types.relationship_list.deserialize_aws_json_1_1(
+            capo_textract.types.relationship_list._deserialize_aws_json_1_1(
                 data["Relationships"]
             )
         )
     if data.get("EntityTypes") is not None:
         import capo_textract.types.entity_types
 
-        out["entity_types"] = capo_textract.types.entity_types.deserialize_aws_json_1_1(
-            data["EntityTypes"]
+        out["entity_types"] = (
+            capo_textract.types.entity_types._deserialize_aws_json_1_1(
+                data["EntityTypes"]
+            )
         )
     if data.get("SelectionStatus") is not None:
         import capo_textract.types.selection_status
 
         out["selection_status"] = (
-            capo_textract.types.selection_status.deserialize_aws_json_1_1(
+            capo_textract.types.selection_status._deserialize_aws_json_1_1(
                 data["SelectionStatus"]
             )
         )
@@ -115,17 +117,19 @@ def deserialize_aws_json_1_1(data: dict) -> Block:
     if data.get("Query") is not None:
         import capo_textract.types.query
 
-        out["query"] = capo_textract.types.query.deserialize_aws_json_1_1(data["Query"])
+        out["query"] = capo_textract.types.query._deserialize_aws_json_1_1(
+            data["Query"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Block:
+def _deserialize_cbor(data: dict) -> Block:
     out: Block = {}  # type: ignore[typeddict-item]
     if data.get("BlockType") is not None:
         import capo_textract.types.block_type
 
-        out["block_type"] = capo_textract.types.block_type.deserialize_cbor(
+        out["block_type"] = capo_textract.types.block_type._deserialize_cbor(
             data["BlockType"]
         )
     if data.get("Confidence") is not None:
@@ -135,7 +139,7 @@ def deserialize_cbor(data: dict) -> Block:
     if data.get("TextType") is not None:
         import capo_textract.types.text_type
 
-        out["text_type"] = capo_textract.types.text_type.deserialize_cbor(
+        out["text_type"] = capo_textract.types.text_type._deserialize_cbor(
             data["TextType"]
         )
     if data.get("RowIndex") is not None:
@@ -149,7 +153,7 @@ def deserialize_cbor(data: dict) -> Block:
     if data.get("Geometry") is not None:
         import capo_textract.types.geometry
 
-        out["geometry"] = capo_textract.types.geometry.deserialize_cbor(
+        out["geometry"] = capo_textract.types.geometry._deserialize_cbor(
             data["Geometry"]
         )
     if data.get("Id") is not None:
@@ -157,25 +161,27 @@ def deserialize_cbor(data: dict) -> Block:
     if data.get("Relationships") is not None:
         import capo_textract.types.relationship_list
 
-        out["relationships"] = capo_textract.types.relationship_list.deserialize_cbor(
+        out["relationships"] = capo_textract.types.relationship_list._deserialize_cbor(
             data["Relationships"]
         )
     if data.get("EntityTypes") is not None:
         import capo_textract.types.entity_types
 
-        out["entity_types"] = capo_textract.types.entity_types.deserialize_cbor(
+        out["entity_types"] = capo_textract.types.entity_types._deserialize_cbor(
             data["EntityTypes"]
         )
     if data.get("SelectionStatus") is not None:
         import capo_textract.types.selection_status
 
-        out["selection_status"] = capo_textract.types.selection_status.deserialize_cbor(
-            data["SelectionStatus"]
+        out["selection_status"] = (
+            capo_textract.types.selection_status._deserialize_cbor(
+                data["SelectionStatus"]
+            )
         )
     if data.get("Page") is not None:
         out["page"] = data["Page"]
     if data.get("Query") is not None:
         import capo_textract.types.query
 
-        out["query"] = capo_textract.types.query.deserialize_cbor(data["Query"])
+        out["query"] = capo_textract.types.query._deserialize_cbor(data["Query"])
     return out

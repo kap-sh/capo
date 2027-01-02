@@ -9,9 +9,9 @@ KPISparklineType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KPISparklineType) -> str:
+def _serialize_json(value: KPISparklineType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KPISparklineType:
+def _deserialize_json(data: str) -> KPISparklineType:
     return cast(KPISparklineType, data)

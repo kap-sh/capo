@@ -11,13 +11,13 @@ EncodedTextChunkList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncodedTextChunkList) -> list:
+def _serialize_json(value: EncodedTextChunkList) -> list:
     import capo_sagemakertrainingsessionruntime.types.encoded_text_chunk
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemakertrainingsessionruntime.types.encoded_text_chunk.serialize_json(
+            capo_sagemakertrainingsessionruntime.types.encoded_text_chunk._serialize_json(
                 item
             )
         )

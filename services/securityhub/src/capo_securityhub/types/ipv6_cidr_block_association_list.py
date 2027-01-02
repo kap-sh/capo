@@ -11,18 +11,18 @@ Ipv6CidrBlockAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ipv6CidrBlockAssociationList) -> list:
+def _serialize_json(value: Ipv6CidrBlockAssociationList) -> list:
     import capo_securityhub.types.ipv6_cidr_block_association
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.ipv6_cidr_block_association.serialize_json(item)
+            capo_securityhub.types.ipv6_cidr_block_association._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> Ipv6CidrBlockAssociationList:
+def _deserialize_json(data: list) -> Ipv6CidrBlockAssociationList:
     import capo_securityhub.types.ipv6_cidr_block_association
 
     out: Ipv6CidrBlockAssociationList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> Ipv6CidrBlockAssociationList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.ipv6_cidr_block_association.deserialize_json(item)
+            capo_securityhub.types.ipv6_cidr_block_association._deserialize_json(item)
         )
     return out

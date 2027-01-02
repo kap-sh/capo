@@ -17,12 +17,12 @@ class StartMonitoringMembersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMonitoringMembersRequest) -> dict:
+def _serialize_json(value: StartMonitoringMembersRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_guardduty.types.account_ids
 
-        out["accountIds"] = capo_guardduty.types.account_ids.serialize_json(
+        out["accountIds"] = capo_guardduty.types.account_ids._serialize_json(
             value["account_ids"]
         )
     return out

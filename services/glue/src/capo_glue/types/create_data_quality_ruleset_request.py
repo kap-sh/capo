@@ -35,7 +35,7 @@ class CreateDataQualityRulesetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataQualityRulesetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDataQualityRulesetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -44,12 +44,12 @@ def serialize_aws_json_1_1(value: CreateDataQualityRulesetRequest) -> dict:
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     if "target_table" in value:
         import capo_glue.types.data_quality_target_table
 
         out["TargetTable"] = (
-            capo_glue.types.data_quality_target_table.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_target_table._serialize_aws_json_1_1(
                 value["target_table"]
             )
         )

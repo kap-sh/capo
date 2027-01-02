@@ -17,7 +17,7 @@ class AwsAmazonMqBrokerEncryptionOptionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAmazonMqBrokerEncryptionOptionsDetails) -> dict:
+def _serialize_json(value: AwsAmazonMqBrokerEncryptionOptionsDetails) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
@@ -26,7 +26,7 @@ def serialize_json(value: AwsAmazonMqBrokerEncryptionOptionsDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsAmazonMqBrokerEncryptionOptionsDetails:
+def _deserialize_json(data: dict) -> AwsAmazonMqBrokerEncryptionOptionsDetails:
     out: AwsAmazonMqBrokerEncryptionOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyId") is not None:
         out["kms_key_id"] = data["KmsKeyId"]

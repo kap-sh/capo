@@ -72,7 +72,7 @@ class ApplicationGrantResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutApplicationGrant")
         )
         input_: capo_sso_admin.types.put_application_grant_request.PutApplicationGrantRequest = {
@@ -125,7 +125,7 @@ class ApplicationGrantResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetApplicationGrant")
         )
         input_: capo_sso_admin.types.get_application_grant_request.GetApplicationGrantRequest = {
@@ -176,7 +176,7 @@ class ApplicationGrantResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApplicationGrant")
         )
         input_: capo_sso_admin.types.delete_application_grant_request.DeleteApplicationGrantRequest = {
@@ -228,7 +228,7 @@ class ApplicationGrantResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApplicationGrants")
         )
         input_: capo_sso_admin.types.list_application_grants_request.ListApplicationGrantsRequest = {
@@ -288,7 +288,7 @@ class AsyncApplicationGrantResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutApplicationGrant")
         )
         input_: capo_sso_admin.types.put_application_grant_request.PutApplicationGrantRequest = {
@@ -342,7 +342,7 @@ class AsyncApplicationGrantResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetApplicationGrant")
         )
         input_: capo_sso_admin.types.get_application_grant_request.GetApplicationGrantRequest = {
@@ -394,7 +394,7 @@ class AsyncApplicationGrantResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApplicationGrant")
         )
         input_: capo_sso_admin.types.delete_application_grant_request.DeleteApplicationGrantRequest = {
@@ -447,7 +447,7 @@ class AsyncApplicationGrantResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApplicationGrants")
         )
         input_: capo_sso_admin.types.list_application_grants_request.ListApplicationGrantsRequest = {

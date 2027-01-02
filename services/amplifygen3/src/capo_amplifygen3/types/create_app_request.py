@@ -33,38 +33,38 @@ class CreateAppRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppRequest) -> dict:
+def _serialize_json(value: CreateAppRequest) -> dict:
     out: dict = {}
     out["AppName"] = value["app_name"]
     if "source_config" in value:
         import capo_amplifygen3.types.app_source_config_request
 
         out["SourceConfig"] = (
-            capo_amplifygen3.types.app_source_config_request.serialize_json(
+            capo_amplifygen3.types.app_source_config_request._serialize_json(
                 value["source_config"]
             )
         )
     if "web" in value:
         import capo_amplifygen3.types.app_web_config_request
 
-        out["Web"] = capo_amplifygen3.types.app_web_config_request.serialize_json(
+        out["Web"] = capo_amplifygen3.types.app_web_config_request._serialize_json(
             value["web"]
         )
     if "backend" in value:
         import capo_amplifygen3.types.app_backend_request
 
-        out["Backend"] = capo_amplifygen3.types.app_backend_request.serialize_json(
+        out["Backend"] = capo_amplifygen3.types.app_backend_request._serialize_json(
             value["backend"]
         )
     import capo_amplifygen3.types.default_environments_configuration
 
     out["DefaultEnvironmentsConfiguration"] = (
-        capo_amplifygen3.types.default_environments_configuration.serialize_json(
+        capo_amplifygen3.types.default_environments_configuration._serialize_json(
             value["default_environments_configuration"]
         )
     )
     if "tags" in value:
         import capo_amplifygen3.types.tag_map
 
-        out["Tags"] = capo_amplifygen3.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_amplifygen3.types.tag_map._serialize_json(value["tags"])
     return out

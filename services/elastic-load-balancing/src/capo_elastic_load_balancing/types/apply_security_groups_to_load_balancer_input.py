@@ -19,7 +19,7 @@ class ApplySecurityGroupsToLoadBalancerInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ApplySecurityGroupsToLoadBalancerInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -28,6 +28,6 @@ def serialize_query(
     pairs.append((f"{key_prefix}LoadBalancerName", str(value["load_balancer_name"])))
     import capo_elastic_load_balancing.types.security_groups
 
-    capo_elastic_load_balancing.types.security_groups.serialize_query(
+    capo_elastic_load_balancing.types.security_groups._serialize_query(
         value["security_groups"], pairs, f"{key_prefix}SecurityGroups"
     )

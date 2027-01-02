@@ -28,31 +28,31 @@ class AuthResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthResult:
+def _deserialize_json(data: dict) -> AuthResult:
     out: AuthResult = {}  # type: ignore[typeddict-item]
     if data.get("authInfo") is not None:
         import capo_iot.types.auth_info
 
-        out["auth_info"] = capo_iot.types.auth_info.deserialize_json(data["authInfo"])
+        out["auth_info"] = capo_iot.types.auth_info._deserialize_json(data["authInfo"])
     if data.get("allowed") is not None:
         import capo_iot.types.allowed
 
-        out["allowed"] = capo_iot.types.allowed.deserialize_json(data["allowed"])
+        out["allowed"] = capo_iot.types.allowed._deserialize_json(data["allowed"])
     if data.get("denied") is not None:
         import capo_iot.types.denied
 
-        out["denied"] = capo_iot.types.denied.deserialize_json(data["denied"])
+        out["denied"] = capo_iot.types.denied._deserialize_json(data["denied"])
     if data.get("authDecision") is not None:
         import capo_iot.types.auth_decision
 
-        out["auth_decision"] = capo_iot.types.auth_decision.deserialize_json(
+        out["auth_decision"] = capo_iot.types.auth_decision._deserialize_json(
             data["authDecision"]
         )
     if data.get("missingContextValues") is not None:
         import capo_iot.types.missing_context_values
 
         out["missing_context_values"] = (
-            capo_iot.types.missing_context_values.deserialize_json(
+            capo_iot.types.missing_context_values._deserialize_json(
                 data["missingContextValues"]
             )
         )

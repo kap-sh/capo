@@ -29,13 +29,13 @@ class CustomLineItemChargeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLineItemChargeDetails) -> dict:
+def _serialize_json(value: CustomLineItemChargeDetails) -> dict:
     out: dict = {}
     if "flat" in value:
         import capo_billingconductor.types.custom_line_item_flat_charge_details
 
         out["Flat"] = (
-            capo_billingconductor.types.custom_line_item_flat_charge_details.serialize_json(
+            capo_billingconductor.types.custom_line_item_flat_charge_details._serialize_json(
                 value["flat"]
             )
         )
@@ -43,20 +43,20 @@ def serialize_json(value: CustomLineItemChargeDetails) -> dict:
         import capo_billingconductor.types.custom_line_item_percentage_charge_details
 
         out["Percentage"] = (
-            capo_billingconductor.types.custom_line_item_percentage_charge_details.serialize_json(
+            capo_billingconductor.types.custom_line_item_percentage_charge_details._serialize_json(
                 value["percentage"]
             )
         )
     import capo_billingconductor.types.custom_line_item_type
 
-    out["Type"] = capo_billingconductor.types.custom_line_item_type.serialize_json(
+    out["Type"] = capo_billingconductor.types.custom_line_item_type._serialize_json(
         value["type"]
     )
     if "line_item_filters" in value:
         import capo_billingconductor.types.line_item_filters_list
 
         out["LineItemFilters"] = (
-            capo_billingconductor.types.line_item_filters_list.serialize_json(
+            capo_billingconductor.types.line_item_filters_list._serialize_json(
                 value["line_item_filters"]
             )
         )

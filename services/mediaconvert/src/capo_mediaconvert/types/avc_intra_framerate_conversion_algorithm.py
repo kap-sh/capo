@@ -12,9 +12,9 @@ AvcIntraFramerateConversionAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvcIntraFramerateConversionAlgorithm) -> str:
+def _serialize_json(value: AvcIntraFramerateConversionAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AvcIntraFramerateConversionAlgorithm:
+def _deserialize_json(data: str) -> AvcIntraFramerateConversionAlgorithm:
     return cast(AvcIntraFramerateConversionAlgorithm, data)

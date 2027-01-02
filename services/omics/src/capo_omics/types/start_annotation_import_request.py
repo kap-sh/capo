@@ -36,13 +36,13 @@ class StartAnnotationImportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAnnotationImportRequest) -> dict:
+def _serialize_json(value: StartAnnotationImportRequest) -> dict:
     out: dict = {}
     out["destinationName"] = value["destination_name"]
     out["roleArn"] = value["role_arn"]
     import capo_omics.types.annotation_import_item_sources
 
-    out["items"] = capo_omics.types.annotation_import_item_sources.serialize_json(
+    out["items"] = capo_omics.types.annotation_import_item_sources._serialize_json(
         value["items"]
     )
     if "version_name" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: StartAnnotationImportRequest) -> dict:
     if "format_options" in value:
         import capo_omics.types.format_options
 
-        out["formatOptions"] = capo_omics.types.format_options.serialize_json(
+        out["formatOptions"] = capo_omics.types.format_options._serialize_json(
             value["format_options"]
         )
     if "run_left_normalization" in value:
@@ -58,7 +58,7 @@ def serialize_json(value: StartAnnotationImportRequest) -> dict:
     if "annotation_fields" in value:
         import capo_omics.types.annotation_field_map
 
-        out["annotationFields"] = capo_omics.types.annotation_field_map.serialize_json(
+        out["annotationFields"] = capo_omics.types.annotation_field_map._serialize_json(
             value["annotation_fields"]
         )
     return out

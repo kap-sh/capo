@@ -20,7 +20,7 @@ class ClientCredentialsGrantDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientCredentialsGrantDetails) -> dict:
+def _serialize_json(value: ClientCredentialsGrantDetails) -> dict:
     out: dict = {}
     out["ClientId"] = value["client_id"]
     out["ClientSecret"] = value["client_secret"]
@@ -28,7 +28,7 @@ def serialize_json(value: ClientCredentialsGrantDetails) -> dict:
     return out
 
 
-def redact_sensitive(value: ClientCredentialsGrantDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ClientCredentialsGrantDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

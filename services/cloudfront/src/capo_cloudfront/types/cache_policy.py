@@ -23,7 +23,7 @@ class CachePolicy(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CachePolicy:
+def _deserialize_xml(el: Element) -> CachePolicy:
     out: CachePolicy = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -34,7 +34,7 @@ def deserialize_xml(el: Element) -> CachePolicy:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_xml(el: Element) -> CachePolicy:
         import capo_cloudfront.types.cache_policy_config
 
         out["cache_policy_config"] = (
-            capo_cloudfront.types.cache_policy_config.deserialize_xml(
+            capo_cloudfront.types.cache_policy_config._deserialize_xml(
                 child_cache_policy_config
             )
         )

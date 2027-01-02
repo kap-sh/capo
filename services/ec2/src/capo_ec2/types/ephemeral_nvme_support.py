@@ -12,9 +12,9 @@ EphemeralNvmeSupport: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> EphemeralNvmeSupport:
+def _from_ec2_query_text(text: str) -> EphemeralNvmeSupport:
     return cast(EphemeralNvmeSupport, text)
 
 
-def deserialize_ec2_query(el: Element) -> EphemeralNvmeSupport:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> EphemeralNvmeSupport:
+    return _from_ec2_query_text(el.text or "")

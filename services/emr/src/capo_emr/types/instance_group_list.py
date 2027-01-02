@@ -9,12 +9,12 @@ InstanceGroupList: TypeAlias = list["capo_emr.types.instance_group.InstanceGroup
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstanceGroupList:
+def _deserialize_aws_json_1_1(data: list) -> InstanceGroupList:
     import capo_emr.types.instance_group
 
     out: InstanceGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr.types.instance_group.deserialize_aws_json_1_1(item))
+        out.append(capo_emr.types.instance_group._deserialize_aws_json_1_1(item))
     return out

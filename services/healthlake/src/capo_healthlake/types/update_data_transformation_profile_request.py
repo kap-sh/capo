@@ -22,13 +22,13 @@ class UpdateDataTransformationProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateDataTransformationProfileRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateDataTransformationProfileRequest) -> dict:
     out: dict = {}
     out["ProfileId"] = value["profile_id"]
     import capo_healthlake.types.profile_mapping
 
     out["ProfileMapping"] = (
-        capo_healthlake.types.profile_mapping.serialize_aws_json_1_0(
+        capo_healthlake.types.profile_mapping._serialize_aws_json_1_0(
             value["profile_mapping"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: UpdateDataTransformationProfileRequest) -> dic
     return out
 
 
-def redact_sensitive(value: UpdateDataTransformationProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDataTransformationProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "profile_mapping" in value:
         out["profile_mapping"] = "*** Sensitive Data Redacted ***"

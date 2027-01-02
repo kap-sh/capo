@@ -24,7 +24,7 @@ class ExportVectorEnrichmentJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportVectorEnrichmentJobInput) -> dict:
+def _serialize_json(value: ExportVectorEnrichmentJobInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     if "client_token" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: ExportVectorEnrichmentJobInput) -> dict:
     import capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config
 
     out["OutputConfig"] = (
-        capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config.serialize_json(
+        capo_sagemaker_geospatial.types.export_vector_enrichment_job_output_config._serialize_json(
             value["output_config"]
         )
     )

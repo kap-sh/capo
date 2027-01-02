@@ -65,7 +65,7 @@ class UpdateAgentContextResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateAgentContextResponse:
+def _deserialize_cbor(data: dict) -> UpdateAgentContextResponse:
     out: UpdateAgentContextResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -84,7 +84,7 @@ def deserialize_cbor(data: dict) -> UpdateAgentContextResponse:
     if data.get("status") is not None:
         import capo_context.types.agent_context_status
 
-        out["status"] = capo_context.types.agent_context_status.deserialize_cbor(
+        out["status"] = capo_context.types.agent_context_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -96,7 +96,7 @@ def deserialize_cbor(data: dict) -> UpdateAgentContextResponse:
     if data.get("createdAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["created_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_cbor(data: dict) -> UpdateAgentContextResponse:
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -117,7 +117,7 @@ def deserialize_cbor(data: dict) -> UpdateAgentContextResponse:
         import capo_context.types.connection_mapping_list
 
         out["connection_mappings"] = (
-            capo_context.types.connection_mapping_list.deserialize_cbor(
+            capo_context.types.connection_mapping_list._deserialize_cbor(
                 data["connectionMappings"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_cbor(data: dict) -> UpdateAgentContextResponse:
         import capo_context.types.encryption_config
 
         out["encryption_config"] = (
-            capo_context.types.encryption_config.deserialize_cbor(
+            capo_context.types.encryption_config._deserialize_cbor(
                 data["encryptionConfig"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_cbor(data: dict) -> UpdateAgentContextResponse:
         import capo_context.types.trace_analysis_config
 
         out["trace_analysis_config"] = (
-            capo_context.types.trace_analysis_config.deserialize_cbor(
+            capo_context.types.trace_analysis_config._deserialize_cbor(
                 data["traceAnalysisConfig"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_cbor(data: dict) -> UpdateAgentContextResponse:
         import capo_context.types.workforce_sign_in_config
 
         out["workforce_sign_in_config"] = (
-            capo_context.types.workforce_sign_in_config.deserialize_cbor(
+            capo_context.types.workforce_sign_in_config._deserialize_cbor(
                 data["workforceSignInConfig"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_cbor(data: dict) -> UpdateAgentContextResponse:
         import capo_context.types.entity_resolution_config
 
         out["entity_resolution_config"] = (
-            capo_context.types.entity_resolution_config.deserialize_cbor(
+            capo_context.types.entity_resolution_config._deserialize_cbor(
                 data["entityResolutionConfig"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_cbor(data: dict) -> UpdateAgentContextResponse:
         import capo_context.types.trusted_identity_source_list
 
         out["trusted_identity_sources"] = (
-            capo_context.types.trusted_identity_source_list.deserialize_cbor(
+            capo_context.types.trusted_identity_source_list._deserialize_cbor(
                 data["trustedIdentitySources"]
             )
         )

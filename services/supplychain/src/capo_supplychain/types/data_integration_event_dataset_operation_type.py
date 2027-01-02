@@ -10,9 +10,9 @@ DataIntegrationEventDatasetOperationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationEventDatasetOperationType) -> str:
+def _serialize_json(value: DataIntegrationEventDatasetOperationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataIntegrationEventDatasetOperationType:
+def _deserialize_json(data: str) -> DataIntegrationEventDatasetOperationType:
     return cast(DataIntegrationEventDatasetOperationType, data)

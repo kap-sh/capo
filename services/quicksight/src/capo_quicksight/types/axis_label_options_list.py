@@ -11,21 +11,21 @@ AxisLabelOptionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisLabelOptionsList) -> list:
+def _serialize_json(value: AxisLabelOptionsList) -> list:
     import capo_quicksight.types.axis_label_options
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.axis_label_options.serialize_json(item))
+        out.append(capo_quicksight.types.axis_label_options._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AxisLabelOptionsList:
+def _deserialize_json(data: list) -> AxisLabelOptionsList:
     import capo_quicksight.types.axis_label_options
 
     out: AxisLabelOptionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.axis_label_options.deserialize_json(item))
+        out.append(capo_quicksight.types.axis_label_options._deserialize_json(item))
     return out

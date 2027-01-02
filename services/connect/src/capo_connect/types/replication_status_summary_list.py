@@ -11,12 +11,14 @@ ReplicationStatusSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReplicationStatusSummaryList:
+def _deserialize_json(data: list) -> ReplicationStatusSummaryList:
     import capo_connect.types.replication_status_summary
 
     out: ReplicationStatusSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.replication_status_summary.deserialize_json(item))
+        out.append(
+            capo_connect.types.replication_status_summary._deserialize_json(item)
+        )
     return out

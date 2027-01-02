@@ -37,7 +37,7 @@ class NodeRepairConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeRepairConfig) -> dict:
+def _serialize_json(value: NodeRepairConfig) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -61,14 +61,14 @@ def serialize_json(value: NodeRepairConfig) -> dict:
         import capo_eks.types.node_repair_config_overrides_list
 
         out["nodeRepairConfigOverrides"] = (
-            capo_eks.types.node_repair_config_overrides_list.serialize_json(
+            capo_eks.types.node_repair_config_overrides_list._serialize_json(
                 value["node_repair_config_overrides"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NodeRepairConfig:
+def _deserialize_json(data: dict) -> NodeRepairConfig:
     out: NodeRepairConfig = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> NodeRepairConfig:
         import capo_eks.types.node_repair_config_overrides_list
 
         out["node_repair_config_overrides"] = (
-            capo_eks.types.node_repair_config_overrides_list.deserialize_json(
+            capo_eks.types.node_repair_config_overrides_list._deserialize_json(
                 data["nodeRepairConfigOverrides"]
             )
         )

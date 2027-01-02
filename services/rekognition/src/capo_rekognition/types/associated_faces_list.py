@@ -11,7 +11,7 @@ AssociatedFacesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AssociatedFacesList:
+def _deserialize_aws_json_1_1(data: list) -> AssociatedFacesList:
     import capo_rekognition.types.associated_face
 
     out: AssociatedFacesList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AssociatedFacesList:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.associated_face.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.associated_face._deserialize_aws_json_1_1(item)
         )
     return out

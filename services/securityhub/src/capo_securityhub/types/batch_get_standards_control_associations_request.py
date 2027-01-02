@@ -16,13 +16,13 @@ class BatchGetStandardsControlAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetStandardsControlAssociationsRequest) -> dict:
+def _serialize_json(value: BatchGetStandardsControlAssociationsRequest) -> dict:
     out: dict = {}
     if "standards_control_association_ids" in value:
         import capo_securityhub.types.standards_control_association_ids
 
         out["StandardsControlAssociationIds"] = (
-            capo_securityhub.types.standards_control_association_ids.serialize_json(
+            capo_securityhub.types.standards_control_association_ids._serialize_json(
                 value["standards_control_association_ids"]
             )
         )

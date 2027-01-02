@@ -20,7 +20,7 @@ class FailedCustomVocabularyItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailedCustomVocabularyItem:
+def _deserialize_json(data: dict) -> FailedCustomVocabularyItem:
     out: FailedCustomVocabularyItem = {}  # type: ignore[typeddict-item]
     if data.get("itemId") is not None:
         out["item_id"] = data["itemId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> FailedCustomVocabularyItem:
     if data.get("errorCode") is not None:
         import capo_lex_models_v2.types.error_code
 
-        out["error_code"] = capo_lex_models_v2.types.error_code.deserialize_json(
+        out["error_code"] = capo_lex_models_v2.types.error_code._deserialize_json(
             data["errorCode"]
         )
     return out

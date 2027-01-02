@@ -11,6 +11,6 @@ class ListRuntimesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRuntimesRequest) -> dict:
+def _serialize_json(value: ListRuntimesRequest) -> dict:
     out: dict = {}
     return out

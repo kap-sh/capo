@@ -16,14 +16,14 @@ class MediaTailorPlaybackConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaTailorPlaybackConfiguration) -> dict:
+def _serialize_json(value: MediaTailorPlaybackConfiguration) -> dict:
     out: dict = {}
     if "playback_configuration_arn" in value:
         out["playbackConfigurationArn"] = value["playback_configuration_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> MediaTailorPlaybackConfiguration:
+def _deserialize_json(data: dict) -> MediaTailorPlaybackConfiguration:
     out: MediaTailorPlaybackConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("playbackConfigurationArn") is not None:
         out["playback_configuration_arn"] = data["playbackConfigurationArn"]

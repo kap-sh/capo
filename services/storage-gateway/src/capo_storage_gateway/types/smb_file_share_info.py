@@ -107,7 +107,7 @@ class SMBFileShareInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SMBFileShareInfo:
+def _deserialize_aws_json_1_1(data: dict) -> SMBFileShareInfo:
     out: SMBFileShareInfo = {}  # type: ignore[typeddict-item]
     if data.get("FileShareARN") is not None:
         out["file_share_arn"] = data["FileShareARN"]
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> SMBFileShareInfo:
         import capo_storage_gateway.types.encryption_type
 
         out["encryption_type"] = (
-            capo_storage_gateway.types.encryption_type.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.encryption_type._deserialize_aws_json_1_1(
                 data["EncryptionType"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> SMBFileShareInfo:
         import capo_storage_gateway.types.object_acl
 
         out["object_acl"] = (
-            capo_storage_gateway.types.object_acl.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.object_acl._deserialize_aws_json_1_1(
                 data["ObjectACL"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> SMBFileShareInfo:
         import capo_storage_gateway.types.user_list
 
         out["admin_user_list"] = (
-            capo_storage_gateway.types.user_list.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.user_list._deserialize_aws_json_1_1(
                 data["AdminUserList"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> SMBFileShareInfo:
         import capo_storage_gateway.types.user_list
 
         out["valid_user_list"] = (
-            capo_storage_gateway.types.user_list.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.user_list._deserialize_aws_json_1_1(
                 data["ValidUserList"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_aws_json_1_1(data: dict) -> SMBFileShareInfo:
         import capo_storage_gateway.types.user_list
 
         out["invalid_user_list"] = (
-            capo_storage_gateway.types.user_list.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.user_list._deserialize_aws_json_1_1(
                 data["InvalidUserList"]
             )
         )
@@ -189,14 +189,14 @@ def deserialize_aws_json_1_1(data: dict) -> SMBFileShareInfo:
         import capo_storage_gateway.types.case_sensitivity
 
         out["case_sensitivity"] = (
-            capo_storage_gateway.types.case_sensitivity.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.case_sensitivity._deserialize_aws_json_1_1(
                 data["CaseSensitivity"]
             )
         )
     if data.get("Tags") is not None:
         import capo_storage_gateway.types.tags
 
-        out["tags"] = capo_storage_gateway.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_storage_gateway.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("FileShareName") is not None:
@@ -205,7 +205,7 @@ def deserialize_aws_json_1_1(data: dict) -> SMBFileShareInfo:
         import capo_storage_gateway.types.cache_attributes
 
         out["cache_attributes"] = (
-            capo_storage_gateway.types.cache_attributes.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_attributes._deserialize_aws_json_1_1(
                 data["CacheAttributes"]
             )
         )

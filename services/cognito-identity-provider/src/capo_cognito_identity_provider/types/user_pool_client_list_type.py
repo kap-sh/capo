@@ -11,7 +11,7 @@ UserPoolClientListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UserPoolClientListType:
+def _deserialize_aws_json_1_1(data: list) -> UserPoolClientListType:
     import capo_cognito_identity_provider.types.user_pool_client_description
 
     out: UserPoolClientListType = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> UserPoolClientListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.user_pool_client_description.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_client_description._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: UserPoolClientListType) -> list[Any]:
+def _redact_sensitive(value: UserPoolClientListType) -> list[Any]:
     import capo_cognito_identity_provider.types.user_pool_client_description
 
     return [
-        capo_cognito_identity_provider.types.user_pool_client_description.redact_sensitive(
+        capo_cognito_identity_provider.types.user_pool_client_description._redact_sensitive(
             item
         )
         for item in value

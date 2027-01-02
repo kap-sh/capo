@@ -14,13 +14,13 @@ class TableCreationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableCreationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TableCreationConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TableCreationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> TableCreationConfiguration:
     out: TableCreationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

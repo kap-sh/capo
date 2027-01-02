@@ -32,7 +32,7 @@ IotSiteWiseSourceConfigurationFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotSiteWiseSourceConfigurationFilter) -> dict:
+def _serialize_json(value: IotSiteWiseSourceConfigurationFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IotSiteWiseSourceConfigurationFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: IotSiteWiseSourceConfigurationFilter) -> dict:
         import capo_iottwinmaker.types.filter_by_asset_model
 
         return {
-            "filterByAssetModel": capo_iottwinmaker.types.filter_by_asset_model.serialize_json(
+            "filterByAssetModel": capo_iottwinmaker.types.filter_by_asset_model._serialize_json(
                 value["filterByAssetModel"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: IotSiteWiseSourceConfigurationFilter) -> dict:
         import capo_iottwinmaker.types.filter_by_asset
 
         return {
-            "filterByAsset": capo_iottwinmaker.types.filter_by_asset.serialize_json(
+            "filterByAsset": capo_iottwinmaker.types.filter_by_asset._serialize_json(
                 value["filterByAsset"]
             )
         }
@@ -59,12 +59,12 @@ def serialize_json(value: IotSiteWiseSourceConfigurationFilter) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> IotSiteWiseSourceConfigurationFilter:
+def _deserialize_json(data: dict) -> IotSiteWiseSourceConfigurationFilter:
     if data.get("filterByAssetModel") is not None:
         import capo_iottwinmaker.types.filter_by_asset_model
 
         return {
-            "filterByAssetModel": capo_iottwinmaker.types.filter_by_asset_model.deserialize_json(
+            "filterByAssetModel": capo_iottwinmaker.types.filter_by_asset_model._deserialize_json(
                 data["filterByAssetModel"]
             )
         }
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> IotSiteWiseSourceConfigurationFilter:
         import capo_iottwinmaker.types.filter_by_asset
 
         return {
-            "filterByAsset": capo_iottwinmaker.types.filter_by_asset.deserialize_json(
+            "filterByAsset": capo_iottwinmaker.types.filter_by_asset._deserialize_json(
                 data["filterByAsset"]
             )
         }

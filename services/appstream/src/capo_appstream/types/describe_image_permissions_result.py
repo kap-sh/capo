@@ -22,7 +22,7 @@ class DescribeImagePermissionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeImagePermissionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeImagePermissionsResult:
     out: DescribeImagePermissionsResult = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImagePermissionsResult:
         import capo_appstream.types.shared_image_permissions_list
 
         out["shared_image_permissions_list"] = (
-            capo_appstream.types.shared_image_permissions_list.deserialize_aws_json_1_1(
+            capo_appstream.types.shared_image_permissions_list._deserialize_aws_json_1_1(
                 data["SharedImagePermissionsList"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImagePermissionsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeImagePermissionsResult:
+def _deserialize_cbor(data: dict) -> DescribeImagePermissionsResult:
     out: DescribeImagePermissionsResult = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -48,7 +48,7 @@ def deserialize_cbor(data: dict) -> DescribeImagePermissionsResult:
         import capo_appstream.types.shared_image_permissions_list
 
         out["shared_image_permissions_list"] = (
-            capo_appstream.types.shared_image_permissions_list.deserialize_cbor(
+            capo_appstream.types.shared_image_permissions_list._deserialize_cbor(
                 data["SharedImagePermissionsList"]
             )
         )

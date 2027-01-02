@@ -21,13 +21,13 @@ class DescribeConfigRulesFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConfigRulesFilters) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConfigRulesFilters) -> dict:
     out: dict = {}
     if "evaluation_mode" in value:
         import capo_config_service.types.evaluation_mode
 
         out["EvaluationMode"] = (
-            capo_config_service.types.evaluation_mode.serialize_aws_json_1_1(
+            capo_config_service.types.evaluation_mode._serialize_aws_json_1_1(
                 value["evaluation_mode"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DescribeConfigRulesFilters) -> dict:
         import capo_config_service.types.rule_evaluation_visibility
 
         out["RuleEvaluationVisibility"] = (
-            capo_config_service.types.rule_evaluation_visibility.serialize_aws_json_1_1(
+            capo_config_service.types.rule_evaluation_visibility._serialize_aws_json_1_1(
                 value["rule_evaluation_visibility"]
             )
         )

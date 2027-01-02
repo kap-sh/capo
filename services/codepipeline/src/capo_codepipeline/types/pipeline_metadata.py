@@ -21,27 +21,27 @@ class PipelineMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PipelineMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineMetadata:
     out: PipelineMetadata = {}  # type: ignore[typeddict-item]
     if data.get("pipelineArn") is not None:
         out["pipeline_arn"] = data["pipelineArn"]
     if data.get("created") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["created"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("updated") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["updated"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+        out["updated"] = capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
             data["updated"]
         )
     if data.get("pollingDisabledAt") is not None:
         import capo_codepipeline.types.timestamp
 
         out["polling_disabled_at"] = (
-            capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+            capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
                 data["pollingDisabledAt"]
             )
         )
@@ -49,26 +49,28 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PipelineMetadata:
+def _deserialize_cbor(data: dict) -> PipelineMetadata:
     out: PipelineMetadata = {}  # type: ignore[typeddict-item]
     if data.get("pipelineArn") is not None:
         out["pipeline_arn"] = data["pipelineArn"]
     if data.get("created") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["created"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["created"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["created"]
         )
     if data.get("updated") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["updated"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["updated"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["updated"]
         )
     if data.get("pollingDisabledAt") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["polling_disabled_at"] = capo_codepipeline.types.timestamp.deserialize_cbor(
-            data["pollingDisabledAt"]
+        out["polling_disabled_at"] = (
+            capo_codepipeline.types.timestamp._deserialize_cbor(
+                data["pollingDisabledAt"]
+            )
         )
     return out

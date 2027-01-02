@@ -27,13 +27,13 @@ class ProposalSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProposalSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ProposalSummary:
     out: ProposalSummary = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:
         import capo_marketplace_agreement.types.resources
 
         out["resources"] = (
-            capo_marketplace_agreement.types.resources.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.resources._deserialize_aws_json_1_0(
                 data["resources"]
             )
         )
@@ -47,12 +47,12 @@ def deserialize_aws_json_1_0(data: dict) -> ProposalSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProposalSummary:
+def _deserialize_cbor(data: dict) -> ProposalSummary:
     out: ProposalSummary = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:
         import capo_marketplace_agreement.types.resources
 
-        out["resources"] = capo_marketplace_agreement.types.resources.deserialize_cbor(
+        out["resources"] = capo_marketplace_agreement.types.resources._deserialize_cbor(
             data["resources"]
         )
     if data.get("offerId") is not None:

@@ -36,7 +36,7 @@ class Handshake(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Handshake:
+def _deserialize_aws_json_1_1(data: dict) -> Handshake:
     out: Handshake = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> Handshake:
         import capo_organizations.types.handshake_parties
 
         out["parties"] = (
-            capo_organizations.types.handshake_parties.deserialize_aws_json_1_1(
+            capo_organizations.types.handshake_parties._deserialize_aws_json_1_1(
                 data["Parties"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Handshake:
         import capo_organizations.types.handshake_state
 
         out["state"] = (
-            capo_organizations.types.handshake_state.deserialize_aws_json_1_1(
+            capo_organizations.types.handshake_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> Handshake:
         import capo_organizations.types.timestamp
 
         out["requested_timestamp"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
+            capo_organizations.types.timestamp._deserialize_aws_json_1_1(
                 data["RequestedTimestamp"]
             )
         )
@@ -70,40 +70,40 @@ def deserialize_aws_json_1_1(data: dict) -> Handshake:
         import capo_organizations.types.timestamp
 
         out["expiration_timestamp"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
+            capo_organizations.types.timestamp._deserialize_aws_json_1_1(
                 data["ExpirationTimestamp"]
             )
         )
     if data.get("Action") is not None:
         import capo_organizations.types.action_type
 
-        out["action"] = capo_organizations.types.action_type.deserialize_aws_json_1_1(
+        out["action"] = capo_organizations.types.action_type._deserialize_aws_json_1_1(
             data["Action"]
         )
     if data.get("Resources") is not None:
         import capo_organizations.types.handshake_resources
 
         out["resources"] = (
-            capo_organizations.types.handshake_resources.deserialize_aws_json_1_1(
+            capo_organizations.types.handshake_resources._deserialize_aws_json_1_1(
                 data["Resources"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Handshake) -> dict[str, Any]:
+def _redact_sensitive(value: Handshake) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parties" in value:
         import capo_organizations.types.handshake_parties
 
-        out["parties"] = capo_organizations.types.handshake_parties.redact_sensitive(
+        out["parties"] = capo_organizations.types.handshake_parties._redact_sensitive(
             value["parties"]
         )
     if "resources" in value:
         import capo_organizations.types.handshake_resources
 
         out["resources"] = (
-            capo_organizations.types.handshake_resources.redact_sensitive(
+            capo_organizations.types.handshake_resources._redact_sensitive(
                 value["resources"]
             )
         )

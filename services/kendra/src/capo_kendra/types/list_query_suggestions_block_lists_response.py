@@ -19,13 +19,13 @@ class ListQuerySuggestionsBlockListsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListQuerySuggestionsBlockListsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListQuerySuggestionsBlockListsResponse:
     out: ListQuerySuggestionsBlockListsResponse = {}  # type: ignore[typeddict-item]
     if data.get("BlockListSummaryItems") is not None:
         import capo_kendra.types.query_suggestions_block_list_summary_items
 
         out["block_list_summary_items"] = (
-            capo_kendra.types.query_suggestions_block_list_summary_items.deserialize_aws_json_1_1(
+            capo_kendra.types.query_suggestions_block_list_summary_items._deserialize_aws_json_1_1(
                 data["BlockListSummaryItems"]
             )
         )

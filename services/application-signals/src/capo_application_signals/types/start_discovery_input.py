@@ -8,6 +8,6 @@ class StartDiscoveryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDiscoveryInput) -> dict:
+def _serialize_json(value: StartDiscoveryInput) -> dict:
     out: dict = {}
     return out

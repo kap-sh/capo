@@ -27,14 +27,14 @@ class AssociateCreatedArtifactRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateCreatedArtifactRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateCreatedArtifactRequest) -> dict:
     out: dict = {}
     out["ProgressUpdateStream"] = value["progress_update_stream"]
     out["MigrationTaskName"] = value["migration_task_name"]
     import capo_migration_hub.types.created_artifact
 
     out["CreatedArtifact"] = (
-        capo_migration_hub.types.created_artifact.serialize_aws_json_1_1(
+        capo_migration_hub.types.created_artifact._serialize_aws_json_1_1(
             value["created_artifact"]
         )
     )

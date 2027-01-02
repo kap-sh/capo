@@ -22,18 +22,18 @@ class TrainingMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrainingMetrics:
+def _deserialize_json(data: dict) -> TrainingMetrics:
     out: TrainingMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Time") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["time"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["time"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["Time"]
         )
     if data.get("Metrics") is not None:
         import capo_customer_profiles.types.metrics
 
-        out["metrics"] = capo_customer_profiles.types.metrics.deserialize_json(
+        out["metrics"] = capo_customer_profiles.types.metrics._deserialize_json(
             data["Metrics"]
         )
     if data.get("RecommenderVersionName") is not None:

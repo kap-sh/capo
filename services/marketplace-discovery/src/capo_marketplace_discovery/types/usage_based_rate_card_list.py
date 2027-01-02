@@ -11,7 +11,7 @@ UsageBasedRateCardList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UsageBasedRateCardList:
+def _deserialize_json(data: list) -> UsageBasedRateCardList:
     import capo_marketplace_discovery.types.usage_based_rate_card_item
 
     out: UsageBasedRateCardList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> UsageBasedRateCardList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.usage_based_rate_card_item.deserialize_json(
+            capo_marketplace_discovery.types.usage_based_rate_card_item._deserialize_json(
                 item
             )
         )

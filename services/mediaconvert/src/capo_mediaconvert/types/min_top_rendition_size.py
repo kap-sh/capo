@@ -20,7 +20,7 @@ class MinTopRenditionSize(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MinTopRenditionSize) -> dict:
+def _serialize_json(value: MinTopRenditionSize) -> dict:
     out: dict = {}
     if "height" in value:
         out["height"] = value["height"]
@@ -29,7 +29,7 @@ def serialize_json(value: MinTopRenditionSize) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MinTopRenditionSize:
+def _deserialize_json(data: dict) -> MinTopRenditionSize:
     out: MinTopRenditionSize = {}  # type: ignore[typeddict-item]
     if data.get("height") is not None:
         out["height"] = data["height"]

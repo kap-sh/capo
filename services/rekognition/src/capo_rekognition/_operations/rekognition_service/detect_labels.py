@@ -42,35 +42,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_rekognition.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_rekognition.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ImageTooLargeException":
-            raise capo_rekognition.errors.image_too_large_exception.ImageTooLargeException.from_aws_json_1_1(
+            raise capo_rekognition.errors.image_too_large_exception.ImageTooLargeException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_rekognition.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_rekognition.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidImageFormatException":
-            raise capo_rekognition.errors.invalid_image_format_exception.InvalidImageFormatException.from_aws_json_1_1(
+            raise capo_rekognition.errors.invalid_image_format_exception.InvalidImageFormatException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_rekognition.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_rekognition.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidS3ObjectException":
-            raise capo_rekognition.errors.invalid_s3_object_exception.InvalidS3ObjectException.from_aws_json_1_1(
+            raise capo_rekognition.errors.invalid_s3_object_exception.InvalidS3ObjectException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ProvisionedThroughputExceededException":
-            raise capo_rekognition.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException.from_aws_json_1_1(
+            raise capo_rekognition.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_rekognition.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_rekognition.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -81,7 +81,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_rekognition.types.detect_labels_response.DetectLabelsResponse:
     out: capo_rekognition.types.detect_labels_response.DetectLabelsResponse = (
-        capo_rekognition.types.detect_labels_response.deserialize_aws_json_1_1(
+        capo_rekognition.types.detect_labels_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -92,7 +92,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_rekognition.types.detect_labels_response.DetectLabelsResponse:
     out: capo_rekognition.types.detect_labels_response.DetectLabelsResponse = (
-        capo_rekognition.types.detect_labels_response.deserialize_aws_json_1_1(
+        capo_rekognition.types.detect_labels_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -144,7 +144,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "RekognitionService.DetectLabels"
     body: bytes | None = json.dumps(
-        capo_rekognition.types.detect_labels_request.serialize_aws_json_1_1(input_),
+        capo_rekognition.types.detect_labels_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

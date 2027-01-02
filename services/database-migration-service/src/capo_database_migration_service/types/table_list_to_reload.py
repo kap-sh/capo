@@ -11,13 +11,13 @@ TableListToReload: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableListToReload) -> list:
+def _serialize_aws_json_1_1(value: TableListToReload) -> list:
     import capo_database_migration_service.types.table_to_reload
 
     out: list = []
     for item in value:
         out.append(
-            capo_database_migration_service.types.table_to_reload.serialize_aws_json_1_1(
+            capo_database_migration_service.types.table_to_reload._serialize_aws_json_1_1(
                 item
             )
         )

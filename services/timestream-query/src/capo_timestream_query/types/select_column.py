@@ -24,14 +24,14 @@ class SelectColumn(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SelectColumn:
+def _deserialize_aws_json_1_0(data: dict) -> SelectColumn:
     out: SelectColumn = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Type") is not None:
         import capo_timestream_query.types.type
 
-        out["type"] = capo_timestream_query.types.type.deserialize_aws_json_1_0(
+        out["type"] = capo_timestream_query.types.type._deserialize_aws_json_1_0(
             data["Type"]
         )
     if data.get("DatabaseName") is not None:

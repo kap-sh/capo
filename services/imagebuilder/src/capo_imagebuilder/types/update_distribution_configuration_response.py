@@ -22,7 +22,7 @@ class UpdateDistributionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDistributionConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateDistributionConfigurationResponse:
     out: UpdateDistributionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]

@@ -21,7 +21,7 @@ class ConfirmTransitVirtualInterfaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfirmTransitVirtualInterfaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: ConfirmTransitVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     out["directConnectGatewayId"] = value["direct_connect_gateway_id"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ConfirmTransitVirtualInterfaceRequest) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfirmTransitVirtualInterfaceRequest) -> dict:
+def _serialize_cbor(value: ConfirmTransitVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     out["directConnectGatewayId"] = value["direct_connect_gateway_id"]

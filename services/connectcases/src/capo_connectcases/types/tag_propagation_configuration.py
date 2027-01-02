@@ -17,18 +17,18 @@ class TagPropagationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagPropagationConfiguration) -> dict:
+def _serialize_json(value: TagPropagationConfiguration) -> dict:
     out: dict = {}
     out["resourceType"] = value["resource_type"]
     import capo_connectcases.types.mutable_tags
 
-    out["tagMap"] = capo_connectcases.types.mutable_tags.serialize_json(
+    out["tagMap"] = capo_connectcases.types.mutable_tags._serialize_json(
         value["tag_map"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TagPropagationConfiguration:
+def _deserialize_json(data: dict) -> TagPropagationConfiguration:
     out: TagPropagationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> TagPropagationConfiguration:
     if data.get("tagMap") is not None:
         import capo_connectcases.types.mutable_tags
 
-        out["tag_map"] = capo_connectcases.types.mutable_tags.deserialize_json(
+        out["tag_map"] = capo_connectcases.types.mutable_tags._deserialize_json(
             data["tagMap"]
         )
     else:

@@ -6,9 +6,9 @@ CustomControlMethod: TypeAlias = Literal["RETURN_CONTROL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomControlMethod) -> str:
+def _serialize_json(value: CustomControlMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CustomControlMethod:
+def _deserialize_json(data: str) -> CustomControlMethod:
     return cast(CustomControlMethod, data)

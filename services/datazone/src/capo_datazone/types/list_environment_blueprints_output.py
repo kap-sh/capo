@@ -17,13 +17,13 @@ class ListEnvironmentBlueprintsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnvironmentBlueprintsOutput:
+def _deserialize_json(data: dict) -> ListEnvironmentBlueprintsOutput:
     out: ListEnvironmentBlueprintsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.environment_blueprint_summaries
 
         out["items"] = (
-            capo_datazone.types.environment_blueprint_summaries.deserialize_json(
+            capo_datazone.types.environment_blueprint_summaries._deserialize_json(
                 data["items"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListEnvironmentBlueprintsOutput:
     return out
 
 
-def redact_sensitive(value: ListEnvironmentBlueprintsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListEnvironmentBlueprintsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.environment_blueprint_summaries
 
         out["items"] = (
-            capo_datazone.types.environment_blueprint_summaries.redact_sensitive(
+            capo_datazone.types.environment_blueprint_summaries._redact_sensitive(
                 value["items"]
             )
         )

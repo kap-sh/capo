@@ -21,7 +21,7 @@ class ResourcePendingMaintenanceActions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourcePendingMaintenanceActions:
+def _deserialize_query(el: Element) -> ResourcePendingMaintenanceActions:
     out: ResourcePendingMaintenanceActions = {}  # type: ignore[typeddict-item]
     child_resource_identifier = el.find("ResourceIdentifier")
     if child_resource_identifier is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> ResourcePendingMaintenanceActions:
         import capo_neptune.types.pending_maintenance_action_details
 
         out["pending_maintenance_action_details"] = (
-            capo_neptune.types.pending_maintenance_action_details.deserialize_query(
+            capo_neptune.types.pending_maintenance_action_details._deserialize_query(
                 child_pending_maintenance_action_details
             )
         )

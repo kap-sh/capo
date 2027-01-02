@@ -9,5 +9,5 @@ ListOfDedicatedIpPools: TypeAlias = list["capo_pinpoint_email.types.pool_name.Po
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfDedicatedIpPools:
+def _deserialize_json(data: list) -> ListOfDedicatedIpPools:
     return [item for item in data if item is not None]

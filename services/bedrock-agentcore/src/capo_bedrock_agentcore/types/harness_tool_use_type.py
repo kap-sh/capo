@@ -10,9 +10,9 @@ HarnessToolUseType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessToolUseType) -> str:
+def _serialize_json(value: HarnessToolUseType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HarnessToolUseType:
+def _deserialize_json(data: str) -> HarnessToolUseType:
     return cast(HarnessToolUseType, data)

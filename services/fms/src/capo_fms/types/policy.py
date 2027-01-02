@@ -74,7 +74,7 @@ class Policy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Policy) -> dict:
+def _serialize_aws_json_1_1(value: Policy) -> dict:
     out: dict = {}
     if "policy_id" in value:
         out["PolicyId"] = value["policy_id"]
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: Policy) -> dict:
     import capo_fms.types.security_service_policy_data
 
     out["SecurityServicePolicyData"] = (
-        capo_fms.types.security_service_policy_data.serialize_aws_json_1_1(
+        capo_fms.types.security_service_policy_data._serialize_aws_json_1_1(
             value["security_service_policy_data"]
         )
     )
@@ -93,14 +93,14 @@ def serialize_aws_json_1_1(value: Policy) -> dict:
         import capo_fms.types.resource_type_list
 
         out["ResourceTypeList"] = (
-            capo_fms.types.resource_type_list.serialize_aws_json_1_1(
+            capo_fms.types.resource_type_list._serialize_aws_json_1_1(
                 value["resource_type_list"]
             )
         )
     if "resource_tags" in value:
         import capo_fms.types.resource_tags
 
-        out["ResourceTags"] = capo_fms.types.resource_tags.serialize_aws_json_1_1(
+        out["ResourceTags"] = capo_fms.types.resource_tags._serialize_aws_json_1_1(
             value["resource_tags"]
         )
     out["ExcludeResourceTags"] = value.get("exclude_resource_tags", False)
@@ -112,7 +112,7 @@ def serialize_aws_json_1_1(value: Policy) -> dict:
         import capo_fms.types.customer_policy_scope_map
 
         out["IncludeMap"] = (
-            capo_fms.types.customer_policy_scope_map.serialize_aws_json_1_1(
+            capo_fms.types.customer_policy_scope_map._serialize_aws_json_1_1(
                 value["include_map"]
             )
         )
@@ -120,14 +120,14 @@ def serialize_aws_json_1_1(value: Policy) -> dict:
         import capo_fms.types.customer_policy_scope_map
 
         out["ExcludeMap"] = (
-            capo_fms.types.customer_policy_scope_map.serialize_aws_json_1_1(
+            capo_fms.types.customer_policy_scope_map._serialize_aws_json_1_1(
                 value["exclude_map"]
             )
         )
     if "resource_set_ids" in value:
         import capo_fms.types.resource_set_ids
 
-        out["ResourceSetIds"] = capo_fms.types.resource_set_ids.serialize_aws_json_1_1(
+        out["ResourceSetIds"] = capo_fms.types.resource_set_ids._serialize_aws_json_1_1(
             value["resource_set_ids"]
         )
     if "policy_description" in value:
@@ -136,7 +136,7 @@ def serialize_aws_json_1_1(value: Policy) -> dict:
         import capo_fms.types.customer_policy_status
 
         out["PolicyStatus"] = (
-            capo_fms.types.customer_policy_status.serialize_aws_json_1_1(
+            capo_fms.types.customer_policy_status._serialize_aws_json_1_1(
                 value["policy_status"]
             )
         )
@@ -144,14 +144,14 @@ def serialize_aws_json_1_1(value: Policy) -> dict:
         import capo_fms.types.resource_tag_logical_operator
 
         out["ResourceTagLogicalOperator"] = (
-            capo_fms.types.resource_tag_logical_operator.serialize_aws_json_1_1(
+            capo_fms.types.resource_tag_logical_operator._serialize_aws_json_1_1(
                 value["resource_tag_logical_operator"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Policy:
+def _deserialize_aws_json_1_1(data: dict) -> Policy:
     out: Policy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
         out["policy_id"] = data["PolicyId"]
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> Policy:
         import capo_fms.types.security_service_policy_data
 
         out["security_service_policy_data"] = (
-            capo_fms.types.security_service_policy_data.deserialize_aws_json_1_1(
+            capo_fms.types.security_service_policy_data._deserialize_aws_json_1_1(
                 data["SecurityServicePolicyData"]
             )
         )
@@ -179,14 +179,14 @@ def deserialize_aws_json_1_1(data: dict) -> Policy:
         import capo_fms.types.resource_type_list
 
         out["resource_type_list"] = (
-            capo_fms.types.resource_type_list.deserialize_aws_json_1_1(
+            capo_fms.types.resource_type_list._deserialize_aws_json_1_1(
                 data["ResourceTypeList"]
             )
         )
     if data.get("ResourceTags") is not None:
         import capo_fms.types.resource_tags
 
-        out["resource_tags"] = capo_fms.types.resource_tags.deserialize_aws_json_1_1(
+        out["resource_tags"] = capo_fms.types.resource_tags._deserialize_aws_json_1_1(
             data["ResourceTags"]
         )
     if data.get("ExcludeResourceTags") is not None:
@@ -207,7 +207,7 @@ def deserialize_aws_json_1_1(data: dict) -> Policy:
         import capo_fms.types.customer_policy_scope_map
 
         out["include_map"] = (
-            capo_fms.types.customer_policy_scope_map.deserialize_aws_json_1_1(
+            capo_fms.types.customer_policy_scope_map._deserialize_aws_json_1_1(
                 data["IncludeMap"]
             )
         )
@@ -215,7 +215,7 @@ def deserialize_aws_json_1_1(data: dict) -> Policy:
         import capo_fms.types.customer_policy_scope_map
 
         out["exclude_map"] = (
-            capo_fms.types.customer_policy_scope_map.deserialize_aws_json_1_1(
+            capo_fms.types.customer_policy_scope_map._deserialize_aws_json_1_1(
                 data["ExcludeMap"]
             )
         )
@@ -223,7 +223,7 @@ def deserialize_aws_json_1_1(data: dict) -> Policy:
         import capo_fms.types.resource_set_ids
 
         out["resource_set_ids"] = (
-            capo_fms.types.resource_set_ids.deserialize_aws_json_1_1(
+            capo_fms.types.resource_set_ids._deserialize_aws_json_1_1(
                 data["ResourceSetIds"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_aws_json_1_1(data: dict) -> Policy:
         import capo_fms.types.customer_policy_status
 
         out["policy_status"] = (
-            capo_fms.types.customer_policy_status.deserialize_aws_json_1_1(
+            capo_fms.types.customer_policy_status._deserialize_aws_json_1_1(
                 data["PolicyStatus"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_aws_json_1_1(data: dict) -> Policy:
         import capo_fms.types.resource_tag_logical_operator
 
         out["resource_tag_logical_operator"] = (
-            capo_fms.types.resource_tag_logical_operator.deserialize_aws_json_1_1(
+            capo_fms.types.resource_tag_logical_operator._deserialize_aws_json_1_1(
                 data["ResourceTagLogicalOperator"]
             )
         )
@@ -249,7 +249,7 @@ def deserialize_aws_json_1_1(data: dict) -> Policy:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Policy) -> dict:
+def _serialize_cbor(value: Policy) -> dict:
     out: dict = {}
     if "policy_id" in value:
         out["PolicyId"] = value["policy_id"]
@@ -259,7 +259,7 @@ def serialize_cbor(value: Policy) -> dict:
     import capo_fms.types.security_service_policy_data
 
     out["SecurityServicePolicyData"] = (
-        capo_fms.types.security_service_policy_data.serialize_cbor(
+        capo_fms.types.security_service_policy_data._serialize_cbor(
             value["security_service_policy_data"]
         )
     )
@@ -267,13 +267,13 @@ def serialize_cbor(value: Policy) -> dict:
     if "resource_type_list" in value:
         import capo_fms.types.resource_type_list
 
-        out["ResourceTypeList"] = capo_fms.types.resource_type_list.serialize_cbor(
+        out["ResourceTypeList"] = capo_fms.types.resource_type_list._serialize_cbor(
             value["resource_type_list"]
         )
     if "resource_tags" in value:
         import capo_fms.types.resource_tags
 
-        out["ResourceTags"] = capo_fms.types.resource_tags.serialize_cbor(
+        out["ResourceTags"] = capo_fms.types.resource_tags._serialize_cbor(
             value["resource_tags"]
         )
     out["ExcludeResourceTags"] = value.get("exclude_resource_tags", False)
@@ -284,19 +284,19 @@ def serialize_cbor(value: Policy) -> dict:
     if "include_map" in value:
         import capo_fms.types.customer_policy_scope_map
 
-        out["IncludeMap"] = capo_fms.types.customer_policy_scope_map.serialize_cbor(
+        out["IncludeMap"] = capo_fms.types.customer_policy_scope_map._serialize_cbor(
             value["include_map"]
         )
     if "exclude_map" in value:
         import capo_fms.types.customer_policy_scope_map
 
-        out["ExcludeMap"] = capo_fms.types.customer_policy_scope_map.serialize_cbor(
+        out["ExcludeMap"] = capo_fms.types.customer_policy_scope_map._serialize_cbor(
             value["exclude_map"]
         )
     if "resource_set_ids" in value:
         import capo_fms.types.resource_set_ids
 
-        out["ResourceSetIds"] = capo_fms.types.resource_set_ids.serialize_cbor(
+        out["ResourceSetIds"] = capo_fms.types.resource_set_ids._serialize_cbor(
             value["resource_set_ids"]
         )
     if "policy_description" in value:
@@ -304,21 +304,21 @@ def serialize_cbor(value: Policy) -> dict:
     if "policy_status" in value:
         import capo_fms.types.customer_policy_status
 
-        out["PolicyStatus"] = capo_fms.types.customer_policy_status.serialize_cbor(
+        out["PolicyStatus"] = capo_fms.types.customer_policy_status._serialize_cbor(
             value["policy_status"]
         )
     if "resource_tag_logical_operator" in value:
         import capo_fms.types.resource_tag_logical_operator
 
         out["ResourceTagLogicalOperator"] = (
-            capo_fms.types.resource_tag_logical_operator.serialize_cbor(
+            capo_fms.types.resource_tag_logical_operator._serialize_cbor(
                 value["resource_tag_logical_operator"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> Policy:
+def _deserialize_cbor(data: dict) -> Policy:
     out: Policy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyId") is not None:
         out["policy_id"] = data["PolicyId"]
@@ -332,7 +332,7 @@ def deserialize_cbor(data: dict) -> Policy:
         import capo_fms.types.security_service_policy_data
 
         out["security_service_policy_data"] = (
-            capo_fms.types.security_service_policy_data.deserialize_cbor(
+            capo_fms.types.security_service_policy_data._deserialize_cbor(
                 data["SecurityServicePolicyData"]
             )
         )
@@ -345,13 +345,13 @@ def deserialize_cbor(data: dict) -> Policy:
     if data.get("ResourceTypeList") is not None:
         import capo_fms.types.resource_type_list
 
-        out["resource_type_list"] = capo_fms.types.resource_type_list.deserialize_cbor(
+        out["resource_type_list"] = capo_fms.types.resource_type_list._deserialize_cbor(
             data["ResourceTypeList"]
         )
     if data.get("ResourceTags") is not None:
         import capo_fms.types.resource_tags
 
-        out["resource_tags"] = capo_fms.types.resource_tags.deserialize_cbor(
+        out["resource_tags"] = capo_fms.types.resource_tags._deserialize_cbor(
             data["ResourceTags"]
         )
     if data.get("ExcludeResourceTags") is not None:
@@ -371,19 +371,19 @@ def deserialize_cbor(data: dict) -> Policy:
     if data.get("IncludeMap") is not None:
         import capo_fms.types.customer_policy_scope_map
 
-        out["include_map"] = capo_fms.types.customer_policy_scope_map.deserialize_cbor(
+        out["include_map"] = capo_fms.types.customer_policy_scope_map._deserialize_cbor(
             data["IncludeMap"]
         )
     if data.get("ExcludeMap") is not None:
         import capo_fms.types.customer_policy_scope_map
 
-        out["exclude_map"] = capo_fms.types.customer_policy_scope_map.deserialize_cbor(
+        out["exclude_map"] = capo_fms.types.customer_policy_scope_map._deserialize_cbor(
             data["ExcludeMap"]
         )
     if data.get("ResourceSetIds") is not None:
         import capo_fms.types.resource_set_ids
 
-        out["resource_set_ids"] = capo_fms.types.resource_set_ids.deserialize_cbor(
+        out["resource_set_ids"] = capo_fms.types.resource_set_ids._deserialize_cbor(
             data["ResourceSetIds"]
         )
     if data.get("PolicyDescription") is not None:
@@ -391,14 +391,14 @@ def deserialize_cbor(data: dict) -> Policy:
     if data.get("PolicyStatus") is not None:
         import capo_fms.types.customer_policy_status
 
-        out["policy_status"] = capo_fms.types.customer_policy_status.deserialize_cbor(
+        out["policy_status"] = capo_fms.types.customer_policy_status._deserialize_cbor(
             data["PolicyStatus"]
         )
     if data.get("ResourceTagLogicalOperator") is not None:
         import capo_fms.types.resource_tag_logical_operator
 
         out["resource_tag_logical_operator"] = (
-            capo_fms.types.resource_tag_logical_operator.deserialize_cbor(
+            capo_fms.types.resource_tag_logical_operator._deserialize_cbor(
                 data["ResourceTagLogicalOperator"]
             )
         )

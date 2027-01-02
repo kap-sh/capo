@@ -11,5 +11,5 @@ ImportResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ImportResourceType:
+def _deserialize_json(data: str) -> ImportResourceType:
     return cast(ImportResourceType, data)

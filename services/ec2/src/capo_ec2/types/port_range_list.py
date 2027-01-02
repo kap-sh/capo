@@ -11,19 +11,19 @@ PortRangeList: TypeAlias = list["capo_ec2.types.port_range.PortRange"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PortRangeList:
+def _deserialize_ec2_query(el: Element) -> PortRangeList:
     import capo_ec2.types.port_range
 
     out: PortRangeList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.port_range.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.port_range._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> PortRangeList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> PortRangeList:
     import capo_ec2.types.port_range
 
     out: PortRangeList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.port_range.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.port_range._deserialize_ec2_query(child))
     return out

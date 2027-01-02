@@ -17,7 +17,7 @@ class DimensionValuesWithAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DimensionValuesWithAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> DimensionValuesWithAttributes:
     out: DimensionValuesWithAttributes = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> DimensionValuesWithAttributes:
         import capo_cost_explorer.types.attributes
 
         out["attributes"] = (
-            capo_cost_explorer.types.attributes.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.attributes._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )

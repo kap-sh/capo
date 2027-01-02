@@ -14,25 +14,25 @@ class RateLimitUriPath(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RateLimitUriPath) -> dict:
+def _serialize_aws_json_1_1(value: RateLimitUriPath) -> dict:
     out: dict = {}
     import capo_wafv2.types.text_transformations
 
     out["TextTransformations"] = (
-        capo_wafv2.types.text_transformations.serialize_aws_json_1_1(
+        capo_wafv2.types.text_transformations._serialize_aws_json_1_1(
             value["text_transformations"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RateLimitUriPath:
+def _deserialize_aws_json_1_1(data: dict) -> RateLimitUriPath:
     out: RateLimitUriPath = {}  # type: ignore[typeddict-item]
     if data.get("TextTransformations") is not None:
         import capo_wafv2.types.text_transformations
 
         out["text_transformations"] = (
-            capo_wafv2.types.text_transformations.deserialize_aws_json_1_1(
+            capo_wafv2.types.text_transformations._deserialize_aws_json_1_1(
                 data["TextTransformations"]
             )
         )

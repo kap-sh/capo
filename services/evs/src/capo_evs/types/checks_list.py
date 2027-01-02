@@ -9,12 +9,12 @@ ChecksList: TypeAlias = list["capo_evs.types.check.Check"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ChecksList:
+def _deserialize_aws_json_1_0(data: list) -> ChecksList:
     import capo_evs.types.check
 
     out: ChecksList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_evs.types.check.deserialize_aws_json_1_0(item))
+        out.append(capo_evs.types.check._deserialize_aws_json_1_0(item))
     return out

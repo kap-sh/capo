@@ -25,19 +25,19 @@ class ListSharedReportGroupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSharedReportGroupsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListSharedReportGroupsInput) -> dict:
     out: dict = {}
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_aws_json_1_1(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "sort_by" in value:
         import capo_codebuild.types.shared_resource_sort_by_type
 
         out["sortBy"] = (
-            capo_codebuild.types.shared_resource_sort_by_type.serialize_aws_json_1_1(
+            capo_codebuild.types.shared_resource_sort_by_type._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
@@ -49,19 +49,19 @@ def serialize_aws_json_1_1(value: ListSharedReportGroupsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSharedReportGroupsInput) -> dict:
+def _serialize_cbor(value: ListSharedReportGroupsInput) -> dict:
     out: dict = {}
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_cbor(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_cbor(
             value["sort_order"]
         )
     if "sort_by" in value:
         import capo_codebuild.types.shared_resource_sort_by_type
 
         out["sortBy"] = (
-            capo_codebuild.types.shared_resource_sort_by_type.serialize_cbor(
+            capo_codebuild.types.shared_resource_sort_by_type._serialize_cbor(
                 value["sort_by"]
             )
         )

@@ -34,7 +34,7 @@ class InterruptibleCapacityAllocation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InterruptibleCapacityAllocation:
+def _deserialize_ec2_query(el: Element) -> InterruptibleCapacityAllocation:
     out: InterruptibleCapacityAllocation = {}  # type: ignore[typeddict-item]
     child_instance_count = el.find("instanceCount")
     if child_instance_count is not None:
@@ -47,7 +47,7 @@ def deserialize_ec2_query(el: Element) -> InterruptibleCapacityAllocation:
         import capo_ec2.types.interruptible_capacity_reservation_allocation_status
 
         out["status"] = (
-            capo_ec2.types.interruptible_capacity_reservation_allocation_status.deserialize_ec2_query(
+            capo_ec2.types.interruptible_capacity_reservation_allocation_status._deserialize_ec2_query(
                 child_status
             )
         )
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> InterruptibleCapacityAllocation:
         import capo_ec2.types.interruption_type
 
         out["interruption_type"] = (
-            capo_ec2.types.interruption_type.deserialize_ec2_query(
+            capo_ec2.types.interruption_type._deserialize_ec2_query(
                 child_interruption_type
             )
         )
@@ -72,7 +72,7 @@ def deserialize_ec2_query(el: Element) -> InterruptibleCapacityAllocation:
         import capo_ec2.types.zero_size_preference
 
         out["zero_size_preference"] = (
-            capo_ec2.types.zero_size_preference.deserialize_ec2_query(
+            capo_ec2.types.zero_size_preference._deserialize_ec2_query(
                 child_zero_size_preference
             )
         )

@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidAttestationDocument":
-            raise capo_sts.errors.invalid_attestation_document_exception.InvalidAttestationDocumentException.from_query(
+            raise capo_sts.errors.invalid_attestation_document_exception.InvalidAttestationDocumentException._from_query(
                 error_el, message, response=response
             )
         case "InvalidWorkloadIdentityConfiguration":
-            raise capo_sts.errors.invalid_workload_identity_configuration_exception.InvalidWorkloadIdentityConfigurationException.from_query(
+            raise capo_sts.errors.invalid_workload_identity_configuration_exception.InvalidWorkloadIdentityConfigurationException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
 ) -> capo_sts.types.issue_workload_identity_context_response.IssueWorkloadIdentityContextResponse:
     root = fromstring(response.read())
     result = root.find("IssueWorkloadIdentityContextResult")
-    out: capo_sts.types.issue_workload_identity_context_response.IssueWorkloadIdentityContextResponse = capo_sts.types.issue_workload_identity_context_response.deserialize_query(
+    out: capo_sts.types.issue_workload_identity_context_response.IssueWorkloadIdentityContextResponse = capo_sts.types.issue_workload_identity_context_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
 ) -> capo_sts.types.issue_workload_identity_context_response.IssueWorkloadIdentityContextResponse:
     root = fromstring(await response.aread())
     result = root.find("IssueWorkloadIdentityContextResult")
-    out: capo_sts.types.issue_workload_identity_context_response.IssueWorkloadIdentityContextResponse = capo_sts.types.issue_workload_identity_context_response.deserialize_query(
+    out: capo_sts.types.issue_workload_identity_context_response.IssueWorkloadIdentityContextResponse = capo_sts.types.issue_workload_identity_context_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -126,7 +126,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "IssueWorkloadIdentityContext"))
     pairs.append(("Version", "2011-06-15"))
-    capo_sts.types.issue_workload_identity_context_request.serialize_query(
+    capo_sts.types.issue_workload_identity_context_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

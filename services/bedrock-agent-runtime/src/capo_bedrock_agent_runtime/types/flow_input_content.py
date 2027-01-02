@@ -16,7 +16,7 @@ FlowInputContent: TypeAlias = FlowInputContentDocumentMember | UnknownUnionMembe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowInputContent) -> dict:
+def _serialize_json(value: FlowInputContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FlowInputContent: cannot serialize unknown variant {value['$unknown']['name']!r}"

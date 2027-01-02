@@ -9,7 +9,7 @@ class AssociateDefaultViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateDefaultViewOutput:
+def _deserialize_json(data: dict) -> AssociateDefaultViewOutput:
     out: AssociateDefaultViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("ViewArn") is not None:
         out["view_arn"] = data["ViewArn"]

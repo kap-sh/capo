@@ -34,7 +34,7 @@ class ExportTask(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ExportTask:
+def _deserialize_ec2_query(el: Element) -> ExportTask:
     out: ExportTask = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")
     if child_description is not None:
@@ -47,7 +47,7 @@ def deserialize_ec2_query(el: Element) -> ExportTask:
         import capo_ec2.types.export_to_s3_task
 
         out["export_to_s3_task"] = (
-            capo_ec2.types.export_to_s3_task.deserialize_ec2_query(
+            capo_ec2.types.export_to_s3_task._deserialize_ec2_query(
                 child_export_to_s3_task
             )
         )
@@ -56,7 +56,7 @@ def deserialize_ec2_query(el: Element) -> ExportTask:
         import capo_ec2.types.instance_export_details
 
         out["instance_export_details"] = (
-            capo_ec2.types.instance_export_details.deserialize_ec2_query(
+            capo_ec2.types.instance_export_details._deserialize_ec2_query(
                 child_instance_export_details
             )
         )
@@ -64,7 +64,7 @@ def deserialize_ec2_query(el: Element) -> ExportTask:
     if child_state is not None:
         import capo_ec2.types.export_task_state
 
-        out["state"] = capo_ec2.types.export_task_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.export_task_state._deserialize_ec2_query(
             child_state
         )
     child_status_message = el.find("statusMessage")
@@ -74,5 +74,5 @@ def deserialize_ec2_query(el: Element) -> ExportTask:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

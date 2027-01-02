@@ -29,12 +29,12 @@ class RealTimeAlertRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RealTimeAlertRule) -> dict:
+def _serialize_json(value: RealTimeAlertRule) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.real_time_alert_rule_type
 
     out["Type"] = (
-        capo_chime_sdk_media_pipelines.types.real_time_alert_rule_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.real_time_alert_rule_type._serialize_json(
             value["type"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_json(value: RealTimeAlertRule) -> dict:
         import capo_chime_sdk_media_pipelines.types.keyword_match_configuration
 
         out["KeywordMatchConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.keyword_match_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.keyword_match_configuration._serialize_json(
                 value["keyword_match_configuration"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: RealTimeAlertRule) -> dict:
         import capo_chime_sdk_media_pipelines.types.sentiment_configuration
 
         out["SentimentConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.sentiment_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.sentiment_configuration._serialize_json(
                 value["sentiment_configuration"]
             )
         )
@@ -58,20 +58,20 @@ def serialize_json(value: RealTimeAlertRule) -> dict:
         import capo_chime_sdk_media_pipelines.types.issue_detection_configuration
 
         out["IssueDetectionConfiguration"] = (
-            capo_chime_sdk_media_pipelines.types.issue_detection_configuration.serialize_json(
+            capo_chime_sdk_media_pipelines.types.issue_detection_configuration._serialize_json(
                 value["issue_detection_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RealTimeAlertRule:
+def _deserialize_json(data: dict) -> RealTimeAlertRule:
     out: RealTimeAlertRule = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_chime_sdk_media_pipelines.types.real_time_alert_rule_type
 
         out["type"] = (
-            capo_chime_sdk_media_pipelines.types.real_time_alert_rule_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.real_time_alert_rule_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> RealTimeAlertRule:
         import capo_chime_sdk_media_pipelines.types.keyword_match_configuration
 
         out["keyword_match_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.keyword_match_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.keyword_match_configuration._deserialize_json(
                 data["KeywordMatchConfiguration"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> RealTimeAlertRule:
         import capo_chime_sdk_media_pipelines.types.sentiment_configuration
 
         out["sentiment_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.sentiment_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.sentiment_configuration._deserialize_json(
                 data["SentimentConfiguration"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> RealTimeAlertRule:
         import capo_chime_sdk_media_pipelines.types.issue_detection_configuration
 
         out["issue_detection_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.issue_detection_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.issue_detection_configuration._deserialize_json(
                 data["IssueDetectionConfiguration"]
             )
         )

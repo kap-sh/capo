@@ -32,13 +32,13 @@ class ConfigurationTag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfigurationTag:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigurationTag:
     out: ConfigurationTag = {}  # type: ignore[typeddict-item]
     if data.get("configurationType") is not None:
         import capo_application_discovery_service.types.configuration_item_type
 
         out["configuration_type"] = (
-            capo_application_discovery_service.types.configuration_item_type.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.configuration_item_type._deserialize_aws_json_1_1(
                 data["configurationType"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationTag:
         import capo_application_discovery_service.types.time_stamp
 
         out["time_of_creation"] = (
-            capo_application_discovery_service.types.time_stamp.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._deserialize_aws_json_1_1(
                 data["timeOfCreation"]
             )
         )

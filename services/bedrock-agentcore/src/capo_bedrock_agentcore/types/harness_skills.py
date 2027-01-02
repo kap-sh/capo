@@ -11,10 +11,10 @@ HarnessSkills: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessSkills) -> list:
+def _serialize_json(value: HarnessSkills) -> list:
     import capo_bedrock_agentcore.types.harness_skill
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agentcore.types.harness_skill.serialize_json(item))
+        out.append(capo_bedrock_agentcore.types.harness_skill._serialize_json(item))
     return out

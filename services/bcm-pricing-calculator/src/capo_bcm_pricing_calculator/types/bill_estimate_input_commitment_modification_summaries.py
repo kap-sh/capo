@@ -11,7 +11,7 @@ BillEstimateInputCommitmentModificationSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: list,
 ) -> BillEstimateInputCommitmentModificationSummaries:
     import capo_bcm_pricing_calculator.types.bill_estimate_input_commitment_modification_summary
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(
         if item is None:
             continue
         out.append(
-            capo_bcm_pricing_calculator.types.bill_estimate_input_commitment_modification_summary.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.bill_estimate_input_commitment_modification_summary._deserialize_aws_json_1_0(
                 item
             )
         )

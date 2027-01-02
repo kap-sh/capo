@@ -17,19 +17,21 @@ class AdditionalDataset(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdditionalDataset) -> dict:
+def _serialize_aws_json_1_1(value: AdditionalDataset) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "configuration" in value:
         import capo_forecast.types.configuration
 
-        out["Configuration"] = capo_forecast.types.configuration.serialize_aws_json_1_1(
-            value["configuration"]
+        out["Configuration"] = (
+            capo_forecast.types.configuration._serialize_aws_json_1_1(
+                value["configuration"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdditionalDataset:
+def _deserialize_aws_json_1_1(data: dict) -> AdditionalDataset:
     out: AdditionalDataset = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -39,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdditionalDataset:
         import capo_forecast.types.configuration
 
         out["configuration"] = (
-            capo_forecast.types.configuration.deserialize_aws_json_1_1(
+            capo_forecast.types.configuration._deserialize_aws_json_1_1(
                 data["Configuration"]
             )
         )

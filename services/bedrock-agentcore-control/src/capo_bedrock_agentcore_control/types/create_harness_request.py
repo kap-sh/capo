@@ -90,7 +90,7 @@ class CreateHarnessRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateHarnessRequest) -> dict:
+def _serialize_json(value: CreateHarnessRequest) -> dict:
     out: dict = {}
     out["harnessName"] = value["harness_name"]
     if "client_token" in value:
@@ -100,7 +100,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.harness_environment_provider_request
 
         out["environment"] = (
-            capo_bedrock_agentcore_control.types.harness_environment_provider_request.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_environment_provider_request._serialize_json(
                 value["environment"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.harness_environment_artifact
 
         out["environmentArtifact"] = (
-            capo_bedrock_agentcore_control.types.harness_environment_artifact.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_environment_artifact._serialize_json(
                 value["environment_artifact"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.environment_variables_map
 
         out["environmentVariables"] = (
-            capo_bedrock_agentcore_control.types.environment_variables_map.serialize_json(
+            capo_bedrock_agentcore_control.types.environment_variables_map._serialize_json(
                 value["environment_variables"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.authorizer_configuration
 
         out["authorizerConfiguration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.authorizer_configuration._serialize_json(
                 value["authorizer_configuration"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.harness_model_configuration
 
         out["model"] = (
-            capo_bedrock_agentcore_control.types.harness_model_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_model_configuration._serialize_json(
                 value["model"]
             )
         )
@@ -140,7 +140,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.harness_system_prompt
 
         out["systemPrompt"] = (
-            capo_bedrock_agentcore_control.types.harness_system_prompt.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_system_prompt._serialize_json(
                 value["system_prompt"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.harness_tools
 
         out["tools"] = (
-            capo_bedrock_agentcore_control.types.harness_tools.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_tools._serialize_json(
                 value["tools"]
             )
         )
@@ -156,7 +156,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.harness_skills
 
         out["skills"] = (
-            capo_bedrock_agentcore_control.types.harness_skills.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_skills._serialize_json(
                 value["skills"]
             )
         )
@@ -164,7 +164,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.harness_allowed_tools
 
         out["allowedTools"] = (
-            capo_bedrock_agentcore_control.types.harness_allowed_tools.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_allowed_tools._serialize_json(
                 value["allowed_tools"]
             )
         )
@@ -172,7 +172,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.harness_memory_configuration
 
         out["memory"] = (
-            capo_bedrock_agentcore_control.types.harness_memory_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_memory_configuration._serialize_json(
                 value["memory"]
             )
         )
@@ -180,7 +180,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.harness_truncation_configuration
 
         out["truncation"] = (
-            capo_bedrock_agentcore_control.types.harness_truncation_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_truncation_configuration._serialize_json(
                 value["truncation"]
             )
         )
@@ -188,7 +188,7 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
         import capo_bedrock_agentcore_control.types.harness_hooks
 
         out["hooks"] = (
-            capo_bedrock_agentcore_control.types.harness_hooks.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_hooks._serialize_json(
                 value["hooks"]
             )
         )
@@ -201,13 +201,13 @@ def serialize_json(value: CreateHarnessRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateHarnessRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateHarnessRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         out["environment_variables"] = "*** Sensitive Data Redacted ***"
@@ -215,7 +215,7 @@ def redact_sensitive(value: CreateHarnessRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.harness_model_configuration
 
         out["model"] = (
-            capo_bedrock_agentcore_control.types.harness_model_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.harness_model_configuration._redact_sensitive(
                 value["model"]
             )
         )
@@ -223,7 +223,7 @@ def redact_sensitive(value: CreateHarnessRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.harness_system_prompt
 
         out["system_prompt"] = (
-            capo_bedrock_agentcore_control.types.harness_system_prompt.redact_sensitive(
+            capo_bedrock_agentcore_control.types.harness_system_prompt._redact_sensitive(
                 value["system_prompt"]
             )
         )
@@ -231,7 +231,7 @@ def redact_sensitive(value: CreateHarnessRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.harness_tools
 
         out["tools"] = (
-            capo_bedrock_agentcore_control.types.harness_tools.redact_sensitive(
+            capo_bedrock_agentcore_control.types.harness_tools._redact_sensitive(
                 value["tools"]
             )
         )

@@ -37,7 +37,7 @@ class StartJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartJobRequest) -> dict:
+def _serialize_json(value: StartJobRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -45,24 +45,24 @@ def serialize_json(value: StartJobRequest) -> dict:
     if "action_options" in value:
         import capo_location.types.job_action_options
 
-        out["ActionOptions"] = capo_location.types.job_action_options.serialize_json(
+        out["ActionOptions"] = capo_location.types.job_action_options._serialize_json(
             value["action_options"]
         )
     out["ExecutionRoleArn"] = value["execution_role_arn"]
     import capo_location.types.job_input_options
 
-    out["InputOptions"] = capo_location.types.job_input_options.serialize_json(
+    out["InputOptions"] = capo_location.types.job_input_options._serialize_json(
         value["input_options"]
     )
     if "name" in value:
         out["Name"] = value["name"]
     import capo_location.types.job_output_options
 
-    out["OutputOptions"] = capo_location.types.job_output_options.serialize_json(
+    out["OutputOptions"] = capo_location.types.job_output_options._serialize_json(
         value["output_options"]
     )
     if "tags" in value:
         import capo_location.types.tag_map
 
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_location.types.tag_map._serialize_json(value["tags"])
     return out

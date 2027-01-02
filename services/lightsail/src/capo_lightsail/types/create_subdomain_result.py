@@ -17,18 +17,18 @@ class CreateSubdomainResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateSubdomainResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateSubdomainResult:
     out: CreateSubdomainResult = {}  # type: ignore[typeddict-item]
     if data.get("subdomain") is not None:
         import capo_lightsail.types.subdomain
 
-        out["subdomain"] = capo_lightsail.types.subdomain.deserialize_aws_json_1_1(
+        out["subdomain"] = capo_lightsail.types.subdomain._deserialize_aws_json_1_1(
             data["subdomain"]
         )
     if data.get("operation") is not None:
         import capo_lightsail.types.operation
 
-        out["operation"] = capo_lightsail.types.operation.deserialize_aws_json_1_1(
+        out["operation"] = capo_lightsail.types.operation._deserialize_aws_json_1_1(
             data["operation"]
         )
     return out

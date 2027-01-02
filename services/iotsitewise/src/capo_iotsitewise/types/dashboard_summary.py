@@ -25,7 +25,7 @@ class DashboardSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DashboardSummary:
+def _deserialize_json(data: dict) -> DashboardSummary:
     out: DashboardSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -40,13 +40,13 @@ def deserialize_json(data: dict) -> DashboardSummary:
     if data.get("creationDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["creation_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastUpdateDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["last_update_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["last_update_date"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["lastUpdateDate"]
         )
     return out

@@ -20,13 +20,13 @@ class ListHandshakesForOrganizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListHandshakesForOrganizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListHandshakesForOrganizationRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_organizations.types.handshake_filter
 
         out["Filter"] = (
-            capo_organizations.types.handshake_filter.serialize_aws_json_1_1(
+            capo_organizations.types.handshake_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )

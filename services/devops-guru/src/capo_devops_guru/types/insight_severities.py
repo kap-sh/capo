@@ -11,21 +11,21 @@ InsightSeverities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightSeverities) -> list:
+def _serialize_json(value: InsightSeverities) -> list:
     import capo_devops_guru.types.insight_severity
 
     out: list = []
     for item in value:
-        out.append(capo_devops_guru.types.insight_severity.serialize_json(item))
+        out.append(capo_devops_guru.types.insight_severity._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> InsightSeverities:
+def _deserialize_json(data: list) -> InsightSeverities:
     import capo_devops_guru.types.insight_severity
 
     out: InsightSeverities = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_guru.types.insight_severity.deserialize_json(item))
+        out.append(capo_devops_guru.types.insight_severity._deserialize_json(item))
     return out

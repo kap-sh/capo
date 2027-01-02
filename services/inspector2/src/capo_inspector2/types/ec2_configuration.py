@@ -16,7 +16,7 @@ class Ec2Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ec2Configuration) -> dict:
+def _serialize_json(value: Ec2Configuration) -> dict:
     out: dict = {}
     out["scanMode"] = value["scan_mode"]
     if "activate_vm_scanner" in value:

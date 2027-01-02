@@ -18,7 +18,7 @@ class GetBucketDefaultStorageClassOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketDefaultStorageClassOutput:
+def _deserialize_xml(el: Element) -> GetBucketDefaultStorageClassOutput:
     out: GetBucketDefaultStorageClassOutput = {}  # type: ignore[typeddict-item]
     child_default_storage_class_configuration = el.find(
         "DefaultStorageClassConfiguration"
@@ -27,7 +27,7 @@ def deserialize_xml(el: Element) -> GetBucketDefaultStorageClassOutput:
         import capo_s3.types.default_storage_class_configuration
 
         out["default_storage_class_configuration"] = (
-            capo_s3.types.default_storage_class_configuration.deserialize_xml(
+            capo_s3.types.default_storage_class_configuration._deserialize_xml(
                 child_default_storage_class_configuration
             )
         )

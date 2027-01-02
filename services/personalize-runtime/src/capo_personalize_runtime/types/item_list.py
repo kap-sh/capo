@@ -11,21 +11,23 @@ ItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ItemList:
+def _deserialize_json(data: list) -> ItemList:
     import capo_personalize_runtime.types.predicted_item
 
     out: ItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_personalize_runtime.types.predicted_item.deserialize_json(item))
+        out.append(
+            capo_personalize_runtime.types.predicted_item._deserialize_json(item)
+        )
     return out
 
 
-def redact_sensitive(value: ItemList) -> list[Any]:
+def _redact_sensitive(value: ItemList) -> list[Any]:
     import capo_personalize_runtime.types.predicted_item
 
     return [
-        capo_personalize_runtime.types.predicted_item.redact_sensitive(item)
+        capo_personalize_runtime.types.predicted_item._redact_sensitive(item)
         for item in value
     ]

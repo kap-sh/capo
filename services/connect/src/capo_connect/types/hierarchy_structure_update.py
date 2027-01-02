@@ -32,36 +32,36 @@ class HierarchyStructureUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyStructureUpdate) -> dict:
+def _serialize_json(value: HierarchyStructureUpdate) -> dict:
     out: dict = {}
     if "level_one" in value:
         import capo_connect.types.hierarchy_level_update
 
-        out["LevelOne"] = capo_connect.types.hierarchy_level_update.serialize_json(
+        out["LevelOne"] = capo_connect.types.hierarchy_level_update._serialize_json(
             value["level_one"]
         )
     if "level_two" in value:
         import capo_connect.types.hierarchy_level_update
 
-        out["LevelTwo"] = capo_connect.types.hierarchy_level_update.serialize_json(
+        out["LevelTwo"] = capo_connect.types.hierarchy_level_update._serialize_json(
             value["level_two"]
         )
     if "level_three" in value:
         import capo_connect.types.hierarchy_level_update
 
-        out["LevelThree"] = capo_connect.types.hierarchy_level_update.serialize_json(
+        out["LevelThree"] = capo_connect.types.hierarchy_level_update._serialize_json(
             value["level_three"]
         )
     if "level_four" in value:
         import capo_connect.types.hierarchy_level_update
 
-        out["LevelFour"] = capo_connect.types.hierarchy_level_update.serialize_json(
+        out["LevelFour"] = capo_connect.types.hierarchy_level_update._serialize_json(
             value["level_four"]
         )
     if "level_five" in value:
         import capo_connect.types.hierarchy_level_update
 
-        out["LevelFive"] = capo_connect.types.hierarchy_level_update.serialize_json(
+        out["LevelFive"] = capo_connect.types.hierarchy_level_update._serialize_json(
             value["level_five"]
         )
     return out

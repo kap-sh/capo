@@ -30,7 +30,7 @@ class TopicDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicDetails) -> dict:
+def _serialize_json(value: TopicDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -40,28 +40,28 @@ def serialize_json(value: TopicDetails) -> dict:
         import capo_quicksight.types.topic_user_experience_version
 
         out["UserExperienceVersion"] = (
-            capo_quicksight.types.topic_user_experience_version.serialize_json(
+            capo_quicksight.types.topic_user_experience_version._serialize_json(
                 value["user_experience_version"]
             )
         )
     if "data_sets" in value:
         import capo_quicksight.types.datasets
 
-        out["DataSets"] = capo_quicksight.types.datasets.serialize_json(
+        out["DataSets"] = capo_quicksight.types.datasets._serialize_json(
             value["data_sets"]
         )
     if "config_options" in value:
         import capo_quicksight.types.topic_config_options
 
         out["ConfigOptions"] = (
-            capo_quicksight.types.topic_config_options.serialize_json(
+            capo_quicksight.types.topic_config_options._serialize_json(
                 value["config_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicDetails:
+def _deserialize_json(data: dict) -> TopicDetails:
     out: TopicDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -71,33 +71,33 @@ def deserialize_json(data: dict) -> TopicDetails:
         import capo_quicksight.types.topic_user_experience_version
 
         out["user_experience_version"] = (
-            capo_quicksight.types.topic_user_experience_version.deserialize_json(
+            capo_quicksight.types.topic_user_experience_version._deserialize_json(
                 data["UserExperienceVersion"]
             )
         )
     if data.get("DataSets") is not None:
         import capo_quicksight.types.datasets
 
-        out["data_sets"] = capo_quicksight.types.datasets.deserialize_json(
+        out["data_sets"] = capo_quicksight.types.datasets._deserialize_json(
             data["DataSets"]
         )
     if data.get("ConfigOptions") is not None:
         import capo_quicksight.types.topic_config_options
 
         out["config_options"] = (
-            capo_quicksight.types.topic_config_options.deserialize_json(
+            capo_quicksight.types.topic_config_options._deserialize_json(
                 data["ConfigOptions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TopicDetails) -> dict[str, Any]:
+def _redact_sensitive(value: TopicDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_sets" in value:
         import capo_quicksight.types.datasets
 
-        out["data_sets"] = capo_quicksight.types.datasets.redact_sensitive(
+        out["data_sets"] = capo_quicksight.types.datasets._redact_sensitive(
             value["data_sets"]
         )
     return out

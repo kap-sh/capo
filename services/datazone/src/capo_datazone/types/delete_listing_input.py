@@ -17,6 +17,6 @@ class DeleteListingInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteListingInput) -> dict:
+def _serialize_json(value: DeleteListingInput) -> dict:
     out: dict = {}
     return out

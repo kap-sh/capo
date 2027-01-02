@@ -8,6 +8,6 @@ class UpdateDataIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataIntegrationResponse:
+def _deserialize_json(data: dict) -> UpdateDataIntegrationResponse:
     out: UpdateDataIntegrationResponse = {}  # type: ignore[typeddict-item]
     return out

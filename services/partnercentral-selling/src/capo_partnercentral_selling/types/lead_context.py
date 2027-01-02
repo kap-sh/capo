@@ -29,13 +29,13 @@ class LeadContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LeadContext) -> dict:
+def _serialize_aws_json_1_0(value: LeadContext) -> dict:
     out: dict = {}
     if "insights" in value:
         import capo_partnercentral_selling.types.lead_insights
 
         out["Insights"] = (
-            capo_partnercentral_selling.types.lead_insights.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.lead_insights._serialize_aws_json_1_0(
                 value["insights"]
             )
         )
@@ -43,27 +43,27 @@ def serialize_aws_json_1_0(value: LeadContext) -> dict:
     import capo_partnercentral_selling.types.lead_customer
 
     out["Customer"] = (
-        capo_partnercentral_selling.types.lead_customer.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.lead_customer._serialize_aws_json_1_0(
             value["customer"]
         )
     )
     import capo_partnercentral_selling.types.lead_interaction_list
 
     out["Interactions"] = (
-        capo_partnercentral_selling.types.lead_interaction_list.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.lead_interaction_list._serialize_aws_json_1_0(
             value["interactions"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LeadContext:
+def _deserialize_aws_json_1_0(data: dict) -> LeadContext:
     out: LeadContext = {}  # type: ignore[typeddict-item]
     if data.get("Insights") is not None:
         import capo_partnercentral_selling.types.lead_insights
 
         out["insights"] = (
-            capo_partnercentral_selling.types.lead_insights.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.lead_insights._deserialize_aws_json_1_0(
                 data["Insights"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> LeadContext:
         import capo_partnercentral_selling.types.lead_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.lead_customer.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.lead_customer._deserialize_aws_json_1_0(
                 data["Customer"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> LeadContext:
         import capo_partnercentral_selling.types.lead_interaction_list
 
         out["interactions"] = (
-            capo_partnercentral_selling.types.lead_interaction_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.lead_interaction_list._deserialize_aws_json_1_0(
                 data["Interactions"]
             )
         )
@@ -94,13 +94,13 @@ def deserialize_aws_json_1_0(data: dict) -> LeadContext:
     return out
 
 
-def redact_sensitive(value: LeadContext) -> dict[str, Any]:
+def _redact_sensitive(value: LeadContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer" in value:
         import capo_partnercentral_selling.types.lead_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.lead_customer.redact_sensitive(
+            capo_partnercentral_selling.types.lead_customer._redact_sensitive(
                 value["customer"]
             )
         )
@@ -108,7 +108,7 @@ def redact_sensitive(value: LeadContext) -> dict[str, Any]:
         import capo_partnercentral_selling.types.lead_interaction_list
 
         out["interactions"] = (
-            capo_partnercentral_selling.types.lead_interaction_list.redact_sensitive(
+            capo_partnercentral_selling.types.lead_interaction_list._redact_sensitive(
                 value["interactions"]
             )
         )

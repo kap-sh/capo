@@ -27,7 +27,7 @@ class ModifyCustomDBEngineVersionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyCustomDBEngineVersionMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,6 +40,6 @@ def serialize_query(
     if "status" in value:
         import capo_rds.types.custom_engine_version_status
 
-        capo_rds.types.custom_engine_version_status.serialize_query(
+        capo_rds.types.custom_engine_version_status._serialize_query(
             value["status"], pairs, f"{key_prefix}Status"
         )

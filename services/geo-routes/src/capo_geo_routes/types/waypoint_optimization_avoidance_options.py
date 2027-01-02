@@ -35,13 +35,13 @@ class WaypointOptimizationAvoidanceOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationAvoidanceOptions) -> dict:
+def _serialize_json(value: WaypointOptimizationAvoidanceOptions) -> dict:
     out: dict = {}
     if "areas" in value:
         import capo_geo_routes.types.waypoint_optimization_avoidance_area_list
 
         out["Areas"] = (
-            capo_geo_routes.types.waypoint_optimization_avoidance_area_list.serialize_json(
+            capo_geo_routes.types.waypoint_optimization_avoidance_area_list._serialize_json(
                 value["areas"]
             )
         )
@@ -62,13 +62,13 @@ def serialize_json(value: WaypointOptimizationAvoidanceOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationAvoidanceOptions) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationAvoidanceOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "areas" in value:
         import capo_geo_routes.types.waypoint_optimization_avoidance_area_list
 
         out["areas"] = (
-            capo_geo_routes.types.waypoint_optimization_avoidance_area_list.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_avoidance_area_list._redact_sensitive(
                 value["areas"]
             )
         )

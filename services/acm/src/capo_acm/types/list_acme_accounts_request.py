@@ -18,7 +18,7 @@ class ListAcmeAccountsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAcmeAccountsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAcmeAccountsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

@@ -9,9 +9,9 @@ CacheConfigType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CacheConfigType) -> str:
+def _serialize_json(value: CacheConfigType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CacheConfigType:
+def _deserialize_json(data: str) -> CacheConfigType:
     return cast(CacheConfigType, data)

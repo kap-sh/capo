@@ -19,13 +19,13 @@ class ListAccessPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccessPoliciesResponse:
+def _deserialize_json(data: dict) -> ListAccessPoliciesResponse:
     out: ListAccessPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessPolicySummaries") is not None:
         import capo_iotsitewise.types.access_policy_summaries
 
         out["access_policy_summaries"] = (
-            capo_iotsitewise.types.access_policy_summaries.deserialize_json(
+            capo_iotsitewise.types.access_policy_summaries._deserialize_json(
                 data["accessPolicySummaries"]
             )
         )

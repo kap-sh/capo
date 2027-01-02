@@ -11,16 +11,18 @@ PropertyFiltersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyFiltersList) -> list:
+def _serialize_json(value: PropertyFiltersList) -> list:
     import capo_sagemaker_geospatial.types.property_filter
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker_geospatial.types.property_filter.serialize_json(item))
+        out.append(
+            capo_sagemaker_geospatial.types.property_filter._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> PropertyFiltersList:
+def _deserialize_json(data: list) -> PropertyFiltersList:
     import capo_sagemaker_geospatial.types.property_filter
 
     out: PropertyFiltersList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> PropertyFiltersList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_geospatial.types.property_filter.deserialize_json(item)
+            capo_sagemaker_geospatial.types.property_filter._deserialize_json(item)
         )
     return out

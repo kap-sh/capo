@@ -17,14 +17,14 @@ class CreateDBClusterSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateDBClusterSnapshotResult:
+def _deserialize_query(el: Element) -> CreateDBClusterSnapshotResult:
     out: CreateDBClusterSnapshotResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_snapshot = el.find("DBClusterSnapshot")
     if child_db_cluster_snapshot is not None:
         import capo_rds.types.db_cluster_snapshot
 
         out["db_cluster_snapshot"] = (
-            capo_rds.types.db_cluster_snapshot.deserialize_query(
+            capo_rds.types.db_cluster_snapshot._deserialize_query(
                 child_db_cluster_snapshot
             )
         )

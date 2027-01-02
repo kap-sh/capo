@@ -11,7 +11,7 @@ BatchDescribeMergeConflictsErrors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchDescribeMergeConflictsErrors:
+def _deserialize_aws_json_1_1(data: list) -> BatchDescribeMergeConflictsErrors:
     import capo_codecommit.types.batch_describe_merge_conflicts_error
 
     out: BatchDescribeMergeConflictsErrors = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BatchDescribeMergeConflictsErrors:
         if item is None:
             continue
         out.append(
-            capo_codecommit.types.batch_describe_merge_conflicts_error.deserialize_aws_json_1_1(
+            capo_codecommit.types.batch_describe_merge_conflicts_error._deserialize_aws_json_1_1(
                 item
             )
         )

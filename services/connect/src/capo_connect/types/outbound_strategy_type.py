@@ -6,9 +6,9 @@ OutboundStrategyType: TypeAlias = Literal["AGENT_FIRST",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutboundStrategyType) -> str:
+def _serialize_json(value: OutboundStrategyType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OutboundStrategyType:
+def _deserialize_json(data: str) -> OutboundStrategyType:
     return cast(OutboundStrategyType, data)

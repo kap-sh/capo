@@ -16,26 +16,26 @@ class MonitoringResources(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringResources) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringResources) -> dict:
     out: dict = {}
     if "cluster_config" in value:
         import capo_sagemaker.types.monitoring_cluster_config
 
         out["ClusterConfig"] = (
-            capo_sagemaker.types.monitoring_cluster_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_cluster_config._serialize_aws_json_1_1(
                 value["cluster_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringResources:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringResources:
     out: MonitoringResources = {}  # type: ignore[typeddict-item]
     if data.get("ClusterConfig") is not None:
         import capo_sagemaker.types.monitoring_cluster_config
 
         out["cluster_config"] = (
-            capo_sagemaker.types.monitoring_cluster_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_cluster_config._deserialize_aws_json_1_1(
                 data["ClusterConfig"]
             )
         )

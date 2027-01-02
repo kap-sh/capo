@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput:
-    out: capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput = capo_cloudwatch.types.list_metric_data_query_definitions_output.deserialize_aws_json_1_0(
+    out: capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput = capo_cloudwatch.types.list_metric_data_query_definitions_output._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -44,7 +44,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput:
-    out: capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput = capo_cloudwatch.types.list_metric_data_query_definitions_output.deserialize_aws_json_1_0(
+    out: capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput = capo_cloudwatch.types.list_metric_data_query_definitions_output._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -97,7 +97,7 @@ def build_request(
         "GraniteServiceVersion20100801.ListMetricDataQueryDefinitions"
     )
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.list_metric_data_query_definitions_input.serialize_aws_json_1_0(
+        capo_cloudwatch.types.list_metric_data_query_definitions_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

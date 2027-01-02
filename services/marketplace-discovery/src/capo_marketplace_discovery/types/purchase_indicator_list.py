@@ -11,7 +11,7 @@ PurchaseIndicatorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PurchaseIndicatorList:
+def _deserialize_json(data: list) -> PurchaseIndicatorList:
     import capo_marketplace_discovery.types.purchase_indicator
 
     out: PurchaseIndicatorList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PurchaseIndicatorList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.purchase_indicator.deserialize_json(item)
+            capo_marketplace_discovery.types.purchase_indicator._deserialize_json(item)
         )
     return out

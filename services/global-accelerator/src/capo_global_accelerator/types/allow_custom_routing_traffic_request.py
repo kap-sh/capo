@@ -31,7 +31,7 @@ class AllowCustomRoutingTrafficRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllowCustomRoutingTrafficRequest) -> dict:
+def _serialize_aws_json_1_1(value: AllowCustomRoutingTrafficRequest) -> dict:
     out: dict = {}
     out["EndpointGroupArn"] = value["endpoint_group_arn"]
     out["EndpointId"] = value["endpoint_id"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: AllowCustomRoutingTrafficRequest) -> dict:
         import capo_global_accelerator.types.destination_addresses
 
         out["DestinationAddresses"] = (
-            capo_global_accelerator.types.destination_addresses.serialize_aws_json_1_1(
+            capo_global_accelerator.types.destination_addresses._serialize_aws_json_1_1(
                 value["destination_addresses"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: AllowCustomRoutingTrafficRequest) -> dict:
         import capo_global_accelerator.types.destination_ports
 
         out["DestinationPorts"] = (
-            capo_global_accelerator.types.destination_ports.serialize_aws_json_1_1(
+            capo_global_accelerator.types.destination_ports._serialize_aws_json_1_1(
                 value["destination_ports"]
             )
         )

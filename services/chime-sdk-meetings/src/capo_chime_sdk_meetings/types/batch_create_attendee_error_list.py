@@ -11,7 +11,7 @@ BatchCreateAttendeeErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchCreateAttendeeErrorList:
+def _deserialize_json(data: list) -> BatchCreateAttendeeErrorList:
     import capo_chime_sdk_meetings.types.create_attendee_error
 
     out: BatchCreateAttendeeErrorList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> BatchCreateAttendeeErrorList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_meetings.types.create_attendee_error.deserialize_json(item)
+            capo_chime_sdk_meetings.types.create_attendee_error._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: BatchCreateAttendeeErrorList) -> list[Any]:
+def _redact_sensitive(value: BatchCreateAttendeeErrorList) -> list[Any]:
     import capo_chime_sdk_meetings.types.create_attendee_error
 
     return [
-        capo_chime_sdk_meetings.types.create_attendee_error.redact_sensitive(item)
+        capo_chime_sdk_meetings.types.create_attendee_error._redact_sensitive(item)
         for item in value
     ]

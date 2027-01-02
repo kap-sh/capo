@@ -24,26 +24,26 @@ class LogicalTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogicalTable) -> dict:
+def _serialize_json(value: LogicalTable) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     if "data_transforms" in value:
         import capo_quicksight.types.transform_operation_list
 
         out["DataTransforms"] = (
-            capo_quicksight.types.transform_operation_list.serialize_json(
+            capo_quicksight.types.transform_operation_list._serialize_json(
                 value["data_transforms"]
             )
         )
     import capo_quicksight.types.logical_table_source
 
-    out["Source"] = capo_quicksight.types.logical_table_source.serialize_json(
+    out["Source"] = capo_quicksight.types.logical_table_source._serialize_json(
         value["source"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> LogicalTable:
+def _deserialize_json(data: dict) -> LogicalTable:
     out: LogicalTable = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -53,14 +53,14 @@ def deserialize_json(data: dict) -> LogicalTable:
         import capo_quicksight.types.transform_operation_list
 
         out["data_transforms"] = (
-            capo_quicksight.types.transform_operation_list.deserialize_json(
+            capo_quicksight.types.transform_operation_list._deserialize_json(
                 data["DataTransforms"]
             )
         )
     if data.get("Source") is not None:
         import capo_quicksight.types.logical_table_source
 
-        out["source"] = capo_quicksight.types.logical_table_source.deserialize_json(
+        out["source"] = capo_quicksight.types.logical_table_source._deserialize_json(
             data["Source"]
         )
     else:
@@ -68,13 +68,13 @@ def deserialize_json(data: dict) -> LogicalTable:
     return out
 
 
-def redact_sensitive(value: LogicalTable) -> dict[str, Any]:
+def _redact_sensitive(value: LogicalTable) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_transforms" in value:
         import capo_quicksight.types.transform_operation_list
 
         out["data_transforms"] = (
-            capo_quicksight.types.transform_operation_list.redact_sensitive(
+            capo_quicksight.types.transform_operation_list._redact_sensitive(
                 value["data_transforms"]
             )
         )

@@ -19,20 +19,20 @@ class RegistryCredential(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegistryCredential) -> dict:
+def _serialize_aws_json_1_1(value: RegistryCredential) -> dict:
     out: dict = {}
     out["credential"] = value["credential"]
     import capo_codebuild.types.credential_provider_type
 
     out["credentialProvider"] = (
-        capo_codebuild.types.credential_provider_type.serialize_aws_json_1_1(
+        capo_codebuild.types.credential_provider_type._serialize_aws_json_1_1(
             value["credential_provider"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RegistryCredential:
+def _deserialize_aws_json_1_1(data: dict) -> RegistryCredential:
     out: RegistryCredential = {}  # type: ignore[typeddict-item]
     if data.get("credential") is not None:
         out["credential"] = data["credential"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegistryCredential:
         import capo_codebuild.types.credential_provider_type
 
         out["credential_provider"] = (
-            capo_codebuild.types.credential_provider_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.credential_provider_type._deserialize_aws_json_1_1(
                 data["credentialProvider"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_aws_json_1_1(data: dict) -> RegistryCredential:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegistryCredential) -> dict:
+def _serialize_cbor(value: RegistryCredential) -> dict:
     out: dict = {}
     out["credential"] = value["credential"]
     import capo_codebuild.types.credential_provider_type
 
     out["credentialProvider"] = (
-        capo_codebuild.types.credential_provider_type.serialize_cbor(
+        capo_codebuild.types.credential_provider_type._serialize_cbor(
             value["credential_provider"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> RegistryCredential:
+def _deserialize_cbor(data: dict) -> RegistryCredential:
     out: RegistryCredential = {}  # type: ignore[typeddict-item]
     if data.get("credential") is not None:
         out["credential"] = data["credential"]
@@ -79,7 +79,7 @@ def deserialize_cbor(data: dict) -> RegistryCredential:
         import capo_codebuild.types.credential_provider_type
 
         out["credential_provider"] = (
-            capo_codebuild.types.credential_provider_type.deserialize_cbor(
+            capo_codebuild.types.credential_provider_type._deserialize_cbor(
                 data["credentialProvider"]
             )
         )

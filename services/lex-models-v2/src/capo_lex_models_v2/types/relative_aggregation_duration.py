@@ -17,24 +17,24 @@ class RelativeAggregationDuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelativeAggregationDuration) -> dict:
+def _serialize_json(value: RelativeAggregationDuration) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.time_dimension
 
-    out["timeDimension"] = capo_lex_models_v2.types.time_dimension.serialize_json(
+    out["timeDimension"] = capo_lex_models_v2.types.time_dimension._serialize_json(
         value["time_dimension"]
     )
     out["timeValue"] = value["time_value"]
     return out
 
 
-def deserialize_json(data: dict) -> RelativeAggregationDuration:
+def _deserialize_json(data: dict) -> RelativeAggregationDuration:
     out: RelativeAggregationDuration = {}  # type: ignore[typeddict-item]
     if data.get("timeDimension") is not None:
         import capo_lex_models_v2.types.time_dimension
 
         out["time_dimension"] = (
-            capo_lex_models_v2.types.time_dimension.deserialize_json(
+            capo_lex_models_v2.types.time_dimension._deserialize_json(
                 data["timeDimension"]
             )
         )

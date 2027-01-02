@@ -11,7 +11,7 @@ InsightRootCauseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InsightRootCauseList:
+def _deserialize_json(data: list) -> InsightRootCauseList:
     import capo_bedrock_agentcore.types.insight_root_cause
 
     out: InsightRootCauseList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> InsightRootCauseList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.insight_root_cause.deserialize_json(item)
+            capo_bedrock_agentcore.types.insight_root_cause._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: InsightRootCauseList) -> list[Any]:
+def _redact_sensitive(value: InsightRootCauseList) -> list[Any]:
     import capo_bedrock_agentcore.types.insight_root_cause
 
     return [
-        capo_bedrock_agentcore.types.insight_root_cause.redact_sensitive(item)
+        capo_bedrock_agentcore.types.insight_root_cause._redact_sensitive(item)
         for item in value
     ]

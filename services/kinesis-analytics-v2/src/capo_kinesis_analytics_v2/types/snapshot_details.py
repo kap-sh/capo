@@ -37,7 +37,7 @@ class SnapshotDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapshotDetails:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotDetails:
     out: SnapshotDetails = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotName") is not None:
         out["snapshot_name"] = data["SnapshotName"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotDetails:
         import capo_kinesis_analytics_v2.types.snapshot_status
 
         out["snapshot_status"] = (
-            capo_kinesis_analytics_v2.types.snapshot_status.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_status._deserialize_aws_json_1_1(
                 data["SnapshotStatus"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotDetails:
         import capo_kinesis_analytics_v2.types.timestamp
 
         out["snapshot_creation_timestamp"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["SnapshotCreationTimestamp"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotDetails:
         import capo_kinesis_analytics_v2.types.runtime_environment
 
         out["runtime_environment"] = (
-            capo_kinesis_analytics_v2.types.runtime_environment.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.runtime_environment._deserialize_aws_json_1_1(
                 data["RuntimeEnvironment"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotDetails:
         import capo_kinesis_analytics_v2.types.application_encryption_configuration_description
 
         out["application_encryption_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.application_encryption_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_encryption_configuration_description._deserialize_aws_json_1_1(
                 data["ApplicationEncryptionConfigurationDescription"]
             )
         )

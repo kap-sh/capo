@@ -31,15 +31,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessPointNotFound":
-            raise capo_efs.errors.access_point_not_found.AccessPointNotFound.from_json(
+            raise capo_efs.errors.access_point_not_found.AccessPointNotFound._from_json(
                 data, message, response=response
             )
         case "BadRequest":
-            raise capo_efs.errors.bad_request.BadRequest.from_json(
+            raise capo_efs.errors.bad_request.BadRequest._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_efs.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_efs.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case _:

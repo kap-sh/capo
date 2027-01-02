@@ -17,7 +17,7 @@ class Alarm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Alarm:
+def _deserialize_json(data: dict) -> Alarm:
     out: Alarm = {}  # type: ignore[typeddict-item]
     if data.get("alarmArn") is not None:
         out["alarm_arn"] = data["alarmArn"]

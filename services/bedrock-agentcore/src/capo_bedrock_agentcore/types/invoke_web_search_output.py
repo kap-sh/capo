@@ -14,13 +14,13 @@ class InvokeWebSearchOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokeWebSearchOutput:
+def _deserialize_json(data: dict) -> InvokeWebSearchOutput:
     out: InvokeWebSearchOutput = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_bedrock_agentcore.types.web_search_result_list
 
         out["results"] = (
-            capo_bedrock_agentcore.types.web_search_result_list.deserialize_json(
+            capo_bedrock_agentcore.types.web_search_result_list._deserialize_json(
                 data["results"]
             )
         )

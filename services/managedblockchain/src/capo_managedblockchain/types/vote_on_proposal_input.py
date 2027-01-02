@@ -21,10 +21,10 @@ class VoteOnProposalInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoteOnProposalInput) -> dict:
+def _serialize_json(value: VoteOnProposalInput) -> dict:
     out: dict = {}
     out["VoterMemberId"] = value["voter_member_id"]
     import capo_managedblockchain.types.vote_value
 
-    out["Vote"] = capo_managedblockchain.types.vote_value.serialize_json(value["vote"])
+    out["Vote"] = capo_managedblockchain.types.vote_value._serialize_json(value["vote"])
     return out

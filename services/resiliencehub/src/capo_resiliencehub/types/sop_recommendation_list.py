@@ -11,12 +11,12 @@ SopRecommendationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SopRecommendationList:
+def _deserialize_json(data: list) -> SopRecommendationList:
     import capo_resiliencehub.types.sop_recommendation
 
     out: SopRecommendationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.sop_recommendation.deserialize_json(item))
+        out.append(capo_resiliencehub.types.sop_recommendation._deserialize_json(item))
     return out

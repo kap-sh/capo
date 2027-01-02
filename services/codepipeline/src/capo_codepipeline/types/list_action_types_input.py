@@ -20,13 +20,13 @@ class ListActionTypesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListActionTypesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListActionTypesInput) -> dict:
     out: dict = {}
     if "action_owner_filter" in value:
         import capo_codepipeline.types.action_owner
 
         out["actionOwnerFilter"] = (
-            capo_codepipeline.types.action_owner.serialize_aws_json_1_1(
+            capo_codepipeline.types.action_owner._serialize_aws_json_1_1(
                 value["action_owner_filter"]
             )
         )
@@ -38,12 +38,12 @@ def serialize_aws_json_1_1(value: ListActionTypesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListActionTypesInput) -> dict:
+def _serialize_cbor(value: ListActionTypesInput) -> dict:
     out: dict = {}
     if "action_owner_filter" in value:
         import capo_codepipeline.types.action_owner
 
-        out["actionOwnerFilter"] = capo_codepipeline.types.action_owner.serialize_cbor(
+        out["actionOwnerFilter"] = capo_codepipeline.types.action_owner._serialize_cbor(
             value["action_owner_filter"]
         )
     if "next_token" in value:

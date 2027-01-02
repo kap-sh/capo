@@ -8,6 +8,6 @@ class UpdatePartnerAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdatePartnerAccountResponse:
+def _deserialize_json(data: dict) -> UpdatePartnerAccountResponse:
     out: UpdatePartnerAccountResponse = {}  # type: ignore[typeddict-item]
     return out

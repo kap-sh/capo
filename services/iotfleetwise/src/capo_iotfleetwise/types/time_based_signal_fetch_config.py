@@ -14,13 +14,13 @@ class TimeBasedSignalFetchConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimeBasedSignalFetchConfig) -> dict:
+def _serialize_aws_json_1_0(value: TimeBasedSignalFetchConfig) -> dict:
     out: dict = {}
     out["executionFrequencyMs"] = value["execution_frequency_ms"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TimeBasedSignalFetchConfig:
+def _deserialize_aws_json_1_0(data: dict) -> TimeBasedSignalFetchConfig:
     out: TimeBasedSignalFetchConfig = {}  # type: ignore[typeddict-item]
     if data.get("executionFrequencyMs") is not None:
         out["execution_frequency_ms"] = data["executionFrequencyMs"]

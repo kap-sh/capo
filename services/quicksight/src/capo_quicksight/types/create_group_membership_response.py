@@ -20,12 +20,12 @@ class CreateGroupMembershipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateGroupMembershipResponse:
+def _deserialize_json(data: dict) -> CreateGroupMembershipResponse:
     out: CreateGroupMembershipResponse = {}  # type: ignore[typeddict-item]
     if data.get("GroupMember") is not None:
         import capo_quicksight.types.group_member
 
-        out["group_member"] = capo_quicksight.types.group_member.deserialize_json(
+        out["group_member"] = capo_quicksight.types.group_member._deserialize_json(
             data["GroupMember"]
         )
     if data.get("RequestId") is not None:

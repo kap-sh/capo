@@ -14,12 +14,12 @@ class CreateAssistantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAssistantResponse:
+def _deserialize_json(data: dict) -> CreateAssistantResponse:
     out: CreateAssistantResponse = {}  # type: ignore[typeddict-item]
     if data.get("assistant") is not None:
         import capo_qconnect.types.assistant_data
 
-        out["assistant"] = capo_qconnect.types.assistant_data.deserialize_json(
+        out["assistant"] = capo_qconnect.types.assistant_data._deserialize_json(
             data["assistant"]
         )
     return out

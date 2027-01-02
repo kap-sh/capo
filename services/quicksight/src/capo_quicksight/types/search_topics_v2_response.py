@@ -24,13 +24,13 @@ class SearchTopicsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchTopicsV2Response:
+def _deserialize_json(data: dict) -> SearchTopicsV2Response:
     out: SearchTopicsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("TopicSummaryList") is not None:
         import capo_quicksight.types.topic_v2_summaries
 
         out["topic_summary_list"] = (
-            capo_quicksight.types.topic_v2_summaries.deserialize_json(
+            capo_quicksight.types.topic_v2_summaries._deserialize_json(
                 data["TopicSummaryList"]
             )
         )

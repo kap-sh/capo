@@ -25,7 +25,7 @@ class IncreaseNodeGroupsInGlobalReplicationGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: IncreaseNodeGroupsInGlobalReplicationGroupMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -43,7 +43,7 @@ def serialize_query(
     if "regional_configurations" in value:
         import capo_elasticache.types.regional_configuration_list
 
-        capo_elasticache.types.regional_configuration_list.serialize_query(
+        capo_elasticache.types.regional_configuration_list._serialize_query(
             value["regional_configurations"],
             pairs,
             f"{key_prefix}RegionalConfigurations",

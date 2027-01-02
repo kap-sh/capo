@@ -11,7 +11,7 @@ ConfigurationCheckOperationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfigurationCheckOperationList:
+def _deserialize_json(data: list) -> ConfigurationCheckOperationList:
     import capo_ssm_sap.types.configuration_check_operation
 
     out: ConfigurationCheckOperationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ConfigurationCheckOperationList:
         if item is None:
             continue
         out.append(
-            capo_ssm_sap.types.configuration_check_operation.deserialize_json(item)
+            capo_ssm_sap.types.configuration_check_operation._deserialize_json(item)
         )
     return out

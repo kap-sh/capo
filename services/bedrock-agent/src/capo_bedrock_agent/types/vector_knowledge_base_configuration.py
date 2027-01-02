@@ -26,14 +26,14 @@ class VectorKnowledgeBaseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorKnowledgeBaseConfiguration) -> dict:
+def _serialize_json(value: VectorKnowledgeBaseConfiguration) -> dict:
     out: dict = {}
     out["embeddingModelArn"] = value["embedding_model_arn"]
     if "embedding_model_configuration" in value:
         import capo_bedrock_agent.types.embedding_model_configuration
 
         out["embeddingModelConfiguration"] = (
-            capo_bedrock_agent.types.embedding_model_configuration.serialize_json(
+            capo_bedrock_agent.types.embedding_model_configuration._serialize_json(
                 value["embedding_model_configuration"]
             )
         )
@@ -41,14 +41,14 @@ def serialize_json(value: VectorKnowledgeBaseConfiguration) -> dict:
         import capo_bedrock_agent.types.supplemental_data_storage_configuration
 
         out["supplementalDataStorageConfiguration"] = (
-            capo_bedrock_agent.types.supplemental_data_storage_configuration.serialize_json(
+            capo_bedrock_agent.types.supplemental_data_storage_configuration._serialize_json(
                 value["supplemental_data_storage_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VectorKnowledgeBaseConfiguration:
+def _deserialize_json(data: dict) -> VectorKnowledgeBaseConfiguration:
     out: VectorKnowledgeBaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("embeddingModelArn") is not None:
         out["embedding_model_arn"] = data["embeddingModelArn"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> VectorKnowledgeBaseConfiguration:
         import capo_bedrock_agent.types.embedding_model_configuration
 
         out["embedding_model_configuration"] = (
-            capo_bedrock_agent.types.embedding_model_configuration.deserialize_json(
+            capo_bedrock_agent.types.embedding_model_configuration._deserialize_json(
                 data["embeddingModelConfiguration"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> VectorKnowledgeBaseConfiguration:
         import capo_bedrock_agent.types.supplemental_data_storage_configuration
 
         out["supplemental_data_storage_configuration"] = (
-            capo_bedrock_agent.types.supplemental_data_storage_configuration.deserialize_json(
+            capo_bedrock_agent.types.supplemental_data_storage_configuration._deserialize_json(
                 data["supplementalDataStorageConfiguration"]
             )
         )

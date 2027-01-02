@@ -22,18 +22,18 @@ class CreateTenantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTenantRequest) -> dict:
+def _serialize_json(value: CreateTenantRequest) -> dict:
     out: dict = {}
     out["TenantName"] = value["tenant_name"]
     if "tags" in value:
         import capo_sesv2.types.tag_list
 
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_sesv2.types.tag_list._serialize_json(value["tags"])
     if "suppression_attributes" in value:
         import capo_sesv2.types.tenant_suppression_attributes
 
         out["SuppressionAttributes"] = (
-            capo_sesv2.types.tenant_suppression_attributes.serialize_json(
+            capo_sesv2.types.tenant_suppression_attributes._serialize_json(
                 value["suppression_attributes"]
             )
         )

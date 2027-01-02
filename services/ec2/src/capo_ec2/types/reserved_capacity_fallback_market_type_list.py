@@ -13,7 +13,7 @@ ReservedCapacityFallbackMarketTypeList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ReservedCapacityFallbackMarketTypeList,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -23,25 +23,25 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.reserved_capacity_fallback_market_type
 
-        capo_ec2.types.reserved_capacity_fallback_market_type.serialize_ec2_query(
+        capo_ec2.types.reserved_capacity_fallback_market_type._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(el: Element) -> ReservedCapacityFallbackMarketTypeList:
+def _deserialize_ec2_query(el: Element) -> ReservedCapacityFallbackMarketTypeList:
     import capo_ec2.types.reserved_capacity_fallback_market_type
 
     out: ReservedCapacityFallbackMarketTypeList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.reserved_capacity_fallback_market_type.deserialize_ec2_query(
+            capo_ec2.types.reserved_capacity_fallback_market_type._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> ReservedCapacityFallbackMarketTypeList:
     import capo_ec2.types.reserved_capacity_fallback_market_type
@@ -49,7 +49,7 @@ def deserialize_ec2_query_flat(
     out: ReservedCapacityFallbackMarketTypeList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.reserved_capacity_fallback_market_type.deserialize_ec2_query(
+            capo_ec2.types.reserved_capacity_fallback_market_type._deserialize_ec2_query(
                 child
             )
         )

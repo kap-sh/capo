@@ -17,26 +17,26 @@ class DnsProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DnsProperties:
+def _deserialize_aws_json_1_1(data: dict) -> DnsProperties:
     out: DnsProperties = {}  # type: ignore[typeddict-item]
     if data.get("HostedZoneId") is not None:
         out["hosted_zone_id"] = data["HostedZoneId"]
     if data.get("SOA") is not None:
         import capo_servicediscovery.types.soa
 
-        out["soa"] = capo_servicediscovery.types.soa.deserialize_aws_json_1_1(
+        out["soa"] = capo_servicediscovery.types.soa._deserialize_aws_json_1_1(
             data["SOA"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DnsProperties:
+def _deserialize_cbor(data: dict) -> DnsProperties:
     out: DnsProperties = {}  # type: ignore[typeddict-item]
     if data.get("HostedZoneId") is not None:
         out["hosted_zone_id"] = data["HostedZoneId"]
     if data.get("SOA") is not None:
         import capo_servicediscovery.types.soa
 
-        out["soa"] = capo_servicediscovery.types.soa.deserialize_cbor(data["SOA"])
+        out["soa"] = capo_servicediscovery.types.soa._deserialize_cbor(data["SOA"])
     return out

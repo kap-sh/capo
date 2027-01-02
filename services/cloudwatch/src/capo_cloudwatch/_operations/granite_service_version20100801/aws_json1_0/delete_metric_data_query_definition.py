@@ -92,7 +92,7 @@ def build_request(
         "GraniteServiceVersion20100801.DeleteMetricDataQueryDefinition"
     )
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.delete_metric_data_query_definition_input.serialize_aws_json_1_0(
+        capo_cloudwatch.types.delete_metric_data_query_definition_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

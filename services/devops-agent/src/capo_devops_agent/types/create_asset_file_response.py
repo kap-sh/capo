@@ -16,12 +16,12 @@ class CreateAssetFileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAssetFileResponse:
+def _deserialize_json(data: dict) -> CreateAssetFileResponse:
     out: CreateAssetFileResponse = {}  # type: ignore[typeddict-item]
     if data.get("file") is not None:
         import capo_devops_agent.types.asset_file
 
-        out["file"] = capo_devops_agent.types.asset_file.deserialize_json(data["file"])
+        out["file"] = capo_devops_agent.types.asset_file._deserialize_json(data["file"])
     else:
         raise DeserializationError("CreateAssetFileResponse.file required")
     return out

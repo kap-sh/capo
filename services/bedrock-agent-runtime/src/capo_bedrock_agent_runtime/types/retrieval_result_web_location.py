@@ -9,7 +9,7 @@ class RetrievalResultWebLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievalResultWebLocation:
+def _deserialize_json(data: dict) -> RetrievalResultWebLocation:
     out: RetrievalResultWebLocation = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]

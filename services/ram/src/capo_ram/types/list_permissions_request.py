@@ -30,14 +30,14 @@ class ListPermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPermissionsRequest) -> dict:
+def _serialize_json(value: ListPermissionsRequest) -> dict:
     out: dict = {}
     if "resource_type" in value:
         out["resourceType"] = value["resource_type"]
     if "resource_owner" in value:
         import capo_ram.types.resource_owner
 
-        out["resourceOwner"] = capo_ram.types.resource_owner.serialize_json(
+        out["resourceOwner"] = capo_ram.types.resource_owner._serialize_json(
             value["resource_owner"]
         )
     if "next_token" in value:
@@ -47,13 +47,13 @@ def serialize_json(value: ListPermissionsRequest) -> dict:
     if "permission_type" in value:
         import capo_ram.types.permission_type_filter
 
-        out["permissionType"] = capo_ram.types.permission_type_filter.serialize_json(
+        out["permissionType"] = capo_ram.types.permission_type_filter._serialize_json(
             value["permission_type"]
         )
     if "permission_status" in value:
         import capo_ram.types.permission_status
 
-        out["permissionStatus"] = capo_ram.types.permission_status.serialize_json(
+        out["permissionStatus"] = capo_ram.types.permission_status._serialize_json(
             value["permission_status"]
         )
     return out

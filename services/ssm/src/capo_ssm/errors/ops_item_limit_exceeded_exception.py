@@ -23,13 +23,13 @@ class OpsItemLimitExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpsItemLimitExceededException_:
+def _deserialize_aws_json_1_1(data: dict) -> OpsItemLimitExceededException_:
     out: OpsItemLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("ResourceTypes") is not None:
         import capo_ssm.types.ops_item_parameter_names_list
 
         out["resource_types"] = (
-            capo_ssm.types.ops_item_parameter_names_list.deserialize_aws_json_1_1(
+            capo_ssm.types.ops_item_parameter_names_list._deserialize_aws_json_1_1(
                 data["ResourceTypes"]
             )
         )
@@ -67,7 +67,7 @@ class OpsItemLimitExceededException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "OpsItemLimitExceededException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

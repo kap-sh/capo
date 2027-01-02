@@ -11,7 +11,7 @@ UnprocessedClusterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UnprocessedClusterList:
+def _deserialize_aws_json_1_1(data: list) -> UnprocessedClusterList:
     import capo_memorydb.types.unprocessed_cluster
 
     out: UnprocessedClusterList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> UnprocessedClusterList:
         if item is None:
             continue
         out.append(
-            capo_memorydb.types.unprocessed_cluster.deserialize_aws_json_1_1(item)
+            capo_memorydb.types.unprocessed_cluster._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> UnprocessedClusterList:
+def _deserialize_cbor(data: list) -> UnprocessedClusterList:
     import capo_memorydb.types.unprocessed_cluster
 
     out: UnprocessedClusterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.unprocessed_cluster.deserialize_cbor(item))
+        out.append(capo_memorydb.types.unprocessed_cluster._deserialize_cbor(item))
     return out

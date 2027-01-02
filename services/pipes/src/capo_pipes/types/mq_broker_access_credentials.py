@@ -21,7 +21,7 @@ MQBrokerAccessCredentials: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MQBrokerAccessCredentials) -> dict:
+def _serialize_json(value: MQBrokerAccessCredentials) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MQBrokerAccessCredentials: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: MQBrokerAccessCredentials) -> dict:
         raise SerializationError("MQBrokerAccessCredentials: no variant present")
 
 
-def deserialize_json(data: dict) -> MQBrokerAccessCredentials:
+def _deserialize_json(data: dict) -> MQBrokerAccessCredentials:
     if data.get("BasicAuth") is not None:
         return {"BasicAuth": data["BasicAuth"]}
     else:

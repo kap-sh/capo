@@ -11,7 +11,7 @@ CallAnalyticsLanguageIdentification: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CallAnalyticsLanguageIdentification:
+def _deserialize_json(data: list) -> CallAnalyticsLanguageIdentification:
     import capo_transcribe_streaming.types.call_analytics_language_with_score
 
     out: CallAnalyticsLanguageIdentification = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CallAnalyticsLanguageIdentification:
         if item is None:
             continue
         out.append(
-            capo_transcribe_streaming.types.call_analytics_language_with_score.deserialize_json(
+            capo_transcribe_streaming.types.call_analytics_language_with_score._deserialize_json(
                 item
             )
         )

@@ -23,18 +23,20 @@ class DescribeBackupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBackupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeBackupsRequest) -> dict:
     out: dict = {}
     if "backup_ids" in value:
         import capo_fsx.types.backup_ids
 
-        out["BackupIds"] = capo_fsx.types.backup_ids.serialize_aws_json_1_1(
+        out["BackupIds"] = capo_fsx.types.backup_ids._serialize_aws_json_1_1(
             value["backup_ids"]
         )
     if "filters" in value:
         import capo_fsx.types.filters
 
-        out["Filters"] = capo_fsx.types.filters.serialize_aws_json_1_1(value["filters"])
+        out["Filters"] = capo_fsx.types.filters._serialize_aws_json_1_1(
+            value["filters"]
+        )
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:

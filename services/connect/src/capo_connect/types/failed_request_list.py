@@ -9,12 +9,12 @@ FailedRequestList: TypeAlias = list["capo_connect.types.failed_request.FailedReq
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailedRequestList:
+def _deserialize_json(data: list) -> FailedRequestList:
     import capo_connect.types.failed_request
 
     out: FailedRequestList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.failed_request.deserialize_json(item))
+        out.append(capo_connect.types.failed_request._deserialize_json(item))
     return out

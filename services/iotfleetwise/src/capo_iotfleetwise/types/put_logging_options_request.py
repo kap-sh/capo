@@ -14,12 +14,12 @@ class PutLoggingOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutLoggingOptionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutLoggingOptionsRequest) -> dict:
     out: dict = {}
     import capo_iotfleetwise.types.cloud_watch_log_delivery_options
 
     out["cloudWatchLogDelivery"] = (
-        capo_iotfleetwise.types.cloud_watch_log_delivery_options.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.cloud_watch_log_delivery_options._serialize_aws_json_1_0(
             value["cloud_watch_log_delivery"]
         )
     )

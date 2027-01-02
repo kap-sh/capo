@@ -16,7 +16,7 @@ class ServiceAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceAdditionalInfo:
+def _deserialize_json(data: dict) -> ServiceAdditionalInfo:
     out: ServiceAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

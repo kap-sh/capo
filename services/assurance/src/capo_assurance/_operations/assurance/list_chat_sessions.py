@@ -32,23 +32,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_assurance.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_assurance.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_assurance.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_assurance.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_assurance.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_assurance.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_assurance.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_assurance.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_assurance.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_assurance.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_assurance.types.list_chat_sessions_output.ListChatSessionsOutput:
     out: capo_assurance.types.list_chat_sessions_output.ListChatSessionsOutput = (
-        capo_assurance.types.list_chat_sessions_output.deserialize_cbor(
+        capo_assurance.types.list_chat_sessions_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_assurance.types.list_chat_sessions_output.ListChatSessionsOutput:
     out: capo_assurance.types.list_chat_sessions_output.ListChatSessionsOutput = (
-        capo_assurance.types.list_chat_sessions_output.deserialize_cbor(
+        capo_assurance.types.list_chat_sessions_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -120,7 +120,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_assurance.types.list_chat_sessions_input.serialize_cbor(input_)
+        capo_assurance.types.list_chat_sessions_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

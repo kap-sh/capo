@@ -11,7 +11,7 @@ RetrievalInstructionSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RetrievalInstructionSummaries:
+def _deserialize_json(data: list) -> RetrievalInstructionSummaries:
     import capo_bedrock_agent.types.retrieval_instruction_summary
 
     out: RetrievalInstructionSummaries = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> RetrievalInstructionSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.retrieval_instruction_summary.deserialize_json(
+            capo_bedrock_agent.types.retrieval_instruction_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: RetrievalInstructionSummaries) -> list[Any]:
+def _redact_sensitive(value: RetrievalInstructionSummaries) -> list[Any]:
     import capo_bedrock_agent.types.retrieval_instruction_summary
 
     return [
-        capo_bedrock_agent.types.retrieval_instruction_summary.redact_sensitive(item)
+        capo_bedrock_agent.types.retrieval_instruction_summary._redact_sensitive(item)
         for item in value
     ]

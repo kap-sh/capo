@@ -19,13 +19,13 @@ class ListFeaturedResultsSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFeaturedResultsSetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFeaturedResultsSetsResponse:
     out: ListFeaturedResultsSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeaturedResultsSetSummaryItems") is not None:
         import capo_kendra.types.featured_results_set_summary_items
 
         out["featured_results_set_summary_items"] = (
-            capo_kendra.types.featured_results_set_summary_items.deserialize_aws_json_1_1(
+            capo_kendra.types.featured_results_set_summary_items._deserialize_aws_json_1_1(
                 data["FeaturedResultsSetSummaryItems"]
             )
         )

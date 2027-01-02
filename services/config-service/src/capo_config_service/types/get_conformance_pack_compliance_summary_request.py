@@ -20,12 +20,12 @@ class GetConformancePackComplianceSummaryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetConformancePackComplianceSummaryRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetConformancePackComplianceSummaryRequest) -> dict:
     out: dict = {}
     import capo_config_service.types.conformance_pack_names_to_summarize_list
 
     out["ConformancePackNames"] = (
-        capo_config_service.types.conformance_pack_names_to_summarize_list.serialize_aws_json_1_1(
+        capo_config_service.types.conformance_pack_names_to_summarize_list._serialize_aws_json_1_1(
             value["conformance_pack_names"]
         )
     )

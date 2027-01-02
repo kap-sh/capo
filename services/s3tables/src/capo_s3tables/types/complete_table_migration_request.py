@@ -14,6 +14,6 @@ class CompleteTableMigrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteTableMigrationRequest) -> dict:
+def _serialize_json(value: CompleteTableMigrationRequest) -> dict:
     out: dict = {}
     return out

@@ -16,7 +16,7 @@ class CancelOntologyInductionRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CancelOntologyInductionRequest) -> dict:
+def _serialize_cbor(value: CancelOntologyInductionRequest) -> dict:
     out: dict = {}
     out["ontologyInductionId"] = value["ontology_induction_id"]
     return out

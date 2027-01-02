@@ -30,7 +30,7 @@ class ListInferenceSchedulersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListInferenceSchedulersRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListInferenceSchedulersRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: ListInferenceSchedulersRequest) -> dict:
         import capo_lookoutequipment.types.inference_scheduler_status
 
         out["Status"] = (
-            capo_lookoutequipment.types.inference_scheduler_status.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_scheduler_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )

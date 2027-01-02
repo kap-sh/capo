@@ -11,12 +11,14 @@ CisScanResultDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CisScanResultDetailsList:
+def _deserialize_json(data: list) -> CisScanResultDetailsList:
     import capo_inspector2.types.cis_scan_result_details
 
     out: CisScanResultDetailsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.cis_scan_result_details.deserialize_json(item))
+        out.append(
+            capo_inspector2.types.cis_scan_result_details._deserialize_json(item)
+        )
     return out

@@ -10,5 +10,5 @@ ChannelAlertState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ChannelAlertState:
+def _deserialize_json(data: str) -> ChannelAlertState:
     return cast(ChannelAlertState, data)

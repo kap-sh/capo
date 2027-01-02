@@ -21,7 +21,7 @@ class S3DestinationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: S3DestinationConfig) -> dict:
+def _serialize_aws_json_1_0(value: S3DestinationConfig) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["bucket"] = value["bucket"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: S3DestinationConfig) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3DestinationConfig) -> dict:
+def _serialize_cbor(value: S3DestinationConfig) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["bucket"] = value["bucket"]

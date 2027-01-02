@@ -23,18 +23,18 @@ class VpcDestinationProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcDestinationProperties:
+def _deserialize_json(data: dict) -> VpcDestinationProperties:
     out: VpcDestinationProperties = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:
         import capo_iot.types.subnet_id_list
 
-        out["subnet_ids"] = capo_iot.types.subnet_id_list.deserialize_json(
+        out["subnet_ids"] = capo_iot.types.subnet_id_list._deserialize_json(
             data["subnetIds"]
         )
     if data.get("securityGroups") is not None:
         import capo_iot.types.security_group_list
 
-        out["security_groups"] = capo_iot.types.security_group_list.deserialize_json(
+        out["security_groups"] = capo_iot.types.security_group_list._deserialize_json(
             data["securityGroups"]
         )
     if data.get("vpcId") is not None:

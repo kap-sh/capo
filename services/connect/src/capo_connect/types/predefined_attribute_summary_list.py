@@ -11,7 +11,7 @@ PredefinedAttributeSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PredefinedAttributeSummaryList:
+def _deserialize_json(data: list) -> PredefinedAttributeSummaryList:
     import capo_connect.types.predefined_attribute_summary
 
     out: PredefinedAttributeSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PredefinedAttributeSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.predefined_attribute_summary.deserialize_json(item)
+            capo_connect.types.predefined_attribute_summary._deserialize_json(item)
         )
     return out

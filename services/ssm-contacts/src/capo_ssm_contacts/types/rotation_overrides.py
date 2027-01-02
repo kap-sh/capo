@@ -11,7 +11,7 @@ RotationOverrides: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RotationOverrides:
+def _deserialize_aws_json_1_1(data: list) -> RotationOverrides:
     import capo_ssm_contacts.types.rotation_override
 
     out: RotationOverrides = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> RotationOverrides:
         if item is None:
             continue
         out.append(
-            capo_ssm_contacts.types.rotation_override.deserialize_aws_json_1_1(item)
+            capo_ssm_contacts.types.rotation_override._deserialize_aws_json_1_1(item)
         )
     return out

@@ -11,7 +11,7 @@ class MetricSemantics(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MetricSemantics:
+def _deserialize_cbor(data: dict) -> MetricSemantics:
     out: MetricSemantics = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]

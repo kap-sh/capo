@@ -38,7 +38,7 @@ class ApplicationComponent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationComponent:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationComponent:
     out: ApplicationComponent = {}  # type: ignore[typeddict-item]
     if data.get("ComponentName") is not None:
         out["component_name"] = data["ComponentName"]
@@ -50,14 +50,14 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationComponent:
         import capo_application_insights.types.os_type
 
         out["os_type"] = (
-            capo_application_insights.types.os_type.deserialize_aws_json_1_1(
+            capo_application_insights.types.os_type._deserialize_aws_json_1_1(
                 data["OsType"]
             )
         )
     if data.get("Tier") is not None:
         import capo_application_insights.types.tier
 
-        out["tier"] = capo_application_insights.types.tier.deserialize_aws_json_1_1(
+        out["tier"] = capo_application_insights.types.tier._deserialize_aws_json_1_1(
             data["Tier"]
         )
     if data.get("Monitor") is not None:
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationComponent:
         import capo_application_insights.types.detected_workload
 
         out["detected_workload"] = (
-            capo_application_insights.types.detected_workload.deserialize_aws_json_1_1(
+            capo_application_insights.types.detected_workload._deserialize_aws_json_1_1(
                 data["DetectedWorkload"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationComponent:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ApplicationComponent:
+def _deserialize_cbor(data: dict) -> ApplicationComponent:
     out: ApplicationComponent = {}  # type: ignore[typeddict-item]
     if data.get("ComponentName") is not None:
         out["component_name"] = data["ComponentName"]
@@ -85,13 +85,13 @@ def deserialize_cbor(data: dict) -> ApplicationComponent:
     if data.get("OsType") is not None:
         import capo_application_insights.types.os_type
 
-        out["os_type"] = capo_application_insights.types.os_type.deserialize_cbor(
+        out["os_type"] = capo_application_insights.types.os_type._deserialize_cbor(
             data["OsType"]
         )
     if data.get("Tier") is not None:
         import capo_application_insights.types.tier
 
-        out["tier"] = capo_application_insights.types.tier.deserialize_cbor(
+        out["tier"] = capo_application_insights.types.tier._deserialize_cbor(
             data["Tier"]
         )
     if data.get("Monitor") is not None:
@@ -100,7 +100,7 @@ def deserialize_cbor(data: dict) -> ApplicationComponent:
         import capo_application_insights.types.detected_workload
 
         out["detected_workload"] = (
-            capo_application_insights.types.detected_workload.deserialize_cbor(
+            capo_application_insights.types.detected_workload._deserialize_cbor(
                 data["DetectedWorkload"]
             )
         )

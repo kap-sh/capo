@@ -19,7 +19,7 @@ class IssueGrantContextInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IssueGrantContextInput) -> dict:
+def _serialize_aws_json_1_0(value: IssueGrantContextInput) -> dict:
     out: dict = {}
     out["AccessGroupArn"] = value["access_group_arn"]
     out["CapabilityGrantArn"] = value["capability_grant_arn"]

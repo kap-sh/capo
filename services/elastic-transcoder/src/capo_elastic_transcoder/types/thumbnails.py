@@ -40,7 +40,7 @@ class Thumbnails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Thumbnails) -> dict:
+def _serialize_json(value: Thumbnails) -> dict:
     out: dict = {}
     if "format" in value:
         out["Format"] = value["format"]
@@ -61,7 +61,7 @@ def serialize_json(value: Thumbnails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Thumbnails:
+def _deserialize_json(data: dict) -> Thumbnails:
     out: Thumbnails = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:
         out["format"] = data["Format"]

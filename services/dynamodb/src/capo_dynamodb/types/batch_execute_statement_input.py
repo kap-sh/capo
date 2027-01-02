@@ -18,12 +18,12 @@ class BatchExecuteStatementInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchExecuteStatementInput) -> dict:
+def _serialize_aws_json_1_0(value: BatchExecuteStatementInput) -> dict:
     out: dict = {}
     import capo_dynamodb.types.parti_ql_batch_request
 
     out["Statements"] = (
-        capo_dynamodb.types.parti_ql_batch_request.serialize_aws_json_1_0(
+        capo_dynamodb.types.parti_ql_batch_request._serialize_aws_json_1_0(
             value["statements"]
         )
     )
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: BatchExecuteStatementInput) -> dict:
         import capo_dynamodb.types.return_consumed_capacity
 
         out["ReturnConsumedCapacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_consumed_capacity._serialize_aws_json_1_0(
                 value["return_consumed_capacity"]
             )
         )

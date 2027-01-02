@@ -16,26 +16,26 @@ class Mqtt5Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mqtt5Configuration) -> dict:
+def _serialize_json(value: Mqtt5Configuration) -> dict:
     out: dict = {}
     if "propagating_attributes" in value:
         import capo_iot.types.propagating_attribute_list
 
         out["propagatingAttributes"] = (
-            capo_iot.types.propagating_attribute_list.serialize_json(
+            capo_iot.types.propagating_attribute_list._serialize_json(
                 value["propagating_attributes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Mqtt5Configuration:
+def _deserialize_json(data: dict) -> Mqtt5Configuration:
     out: Mqtt5Configuration = {}  # type: ignore[typeddict-item]
     if data.get("propagatingAttributes") is not None:
         import capo_iot.types.propagating_attribute_list
 
         out["propagating_attributes"] = (
-            capo_iot.types.propagating_attribute_list.deserialize_json(
+            capo_iot.types.propagating_attribute_list._deserialize_json(
                 data["propagatingAttributes"]
             )
         )

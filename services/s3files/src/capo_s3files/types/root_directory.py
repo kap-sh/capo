@@ -19,7 +19,7 @@ class RootDirectory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RootDirectory) -> dict:
+def _serialize_json(value: RootDirectory) -> dict:
     out: dict = {}
     if "path" in value:
         out["path"] = value["path"]
@@ -27,14 +27,14 @@ def serialize_json(value: RootDirectory) -> dict:
         import capo_s3files.types.creation_permissions
 
         out["creationPermissions"] = (
-            capo_s3files.types.creation_permissions.serialize_json(
+            capo_s3files.types.creation_permissions._serialize_json(
                 value["creation_permissions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RootDirectory:
+def _deserialize_json(data: dict) -> RootDirectory:
     out: RootDirectory = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RootDirectory:
         import capo_s3files.types.creation_permissions
 
         out["creation_permissions"] = (
-            capo_s3files.types.creation_permissions.deserialize_json(
+            capo_s3files.types.creation_permissions._deserialize_json(
                 data["creationPermissions"]
             )
         )

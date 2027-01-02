@@ -43,7 +43,7 @@ class CreateDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDomainOutput:
+def _deserialize_json(data: dict) -> CreateDomainOutput:
     out: CreateDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -63,14 +63,14 @@ def deserialize_json(data: dict) -> CreateDomainOutput:
         import capo_connecthealth.types.encryption_context
 
         out["encryption_context"] = (
-            capo_connecthealth.types.encryption_context.deserialize_json(
+            capo_connecthealth.types.encryption_context._deserialize_json(
                 data["encryptionContext"]
             )
         )
     if data.get("status") is not None:
         import capo_connecthealth.types.domain_status
 
-        out["status"] = capo_connecthealth.types.domain_status.deserialize_json(
+        out["status"] = capo_connecthealth.types.domain_status._deserialize_json(
             data["status"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> CreateDomainOutput:
         import capo_connecthealth.types.web_app_configuration
 
         out["web_app_configuration"] = (
-            capo_connecthealth.types.web_app_configuration.deserialize_json(
+            capo_connecthealth.types.web_app_configuration._deserialize_json(
                 data["webAppConfiguration"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> CreateDomainOutput:
         import capo_connecthealth.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_connecthealth.types._prelude.timestamp.deserialize_json(
+            capo_connecthealth.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )

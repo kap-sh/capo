@@ -18,9 +18,9 @@ RevocationReason: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevocationReason) -> str:
+def _serialize_aws_json_1_1(value: RevocationReason) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RevocationReason:
+def _deserialize_aws_json_1_1(data: str) -> RevocationReason:
     return cast(RevocationReason, data)

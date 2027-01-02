@@ -34,31 +34,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidAddress":
-            raise capo_sqs.errors.invalid_address.InvalidAddress.from_aws_json_1_0(
+            raise capo_sqs.errors.invalid_address.InvalidAddress._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidIdFormat":
-            raise capo_sqs.errors.invalid_id_format.InvalidIdFormat.from_aws_json_1_0(
+            raise capo_sqs.errors.invalid_id_format.InvalidIdFormat._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidSecurity":
-            raise capo_sqs.errors.invalid_security.InvalidSecurity.from_aws_json_1_0(
+            raise capo_sqs.errors.invalid_security.InvalidSecurity._from_aws_json_1_0(
                 data, message, response=response
             )
         case "QueueDoesNotExist":
-            raise capo_sqs.errors.queue_does_not_exist.QueueDoesNotExist.from_aws_json_1_0(
+            raise capo_sqs.errors.queue_does_not_exist.QueueDoesNotExist._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ReceiptHandleIsInvalid":
-            raise capo_sqs.errors.receipt_handle_is_invalid.ReceiptHandleIsInvalid.from_aws_json_1_0(
+            raise capo_sqs.errors.receipt_handle_is_invalid.ReceiptHandleIsInvalid._from_aws_json_1_0(
                 data, message, response=response
             )
         case "RequestThrottled":
-            raise capo_sqs.errors.request_throttled.RequestThrottled.from_aws_json_1_0(
+            raise capo_sqs.errors.request_throttled.RequestThrottled._from_aws_json_1_0(
                 data, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_sqs.errors.unsupported_operation.UnsupportedOperation.from_aws_json_1_0(
+            raise capo_sqs.errors.unsupported_operation.UnsupportedOperation._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSQS.DeleteMessage"
     body: bytes | None = json.dumps(
-        capo_sqs.types.delete_message_request.serialize_aws_json_1_0(input_),
+        capo_sqs.types.delete_message_request._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

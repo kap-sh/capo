@@ -19,7 +19,7 @@ EphemerisFilter: TypeAlias = EphemerisFilterAzElMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EphemerisFilter) -> dict:
+def _serialize_json(value: EphemerisFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EphemerisFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: EphemerisFilter) -> dict:
         import capo_groundstation.types.az_el_ephemeris_filter
 
         return {
-            "azEl": capo_groundstation.types.az_el_ephemeris_filter.serialize_json(
+            "azEl": capo_groundstation.types.az_el_ephemeris_filter._serialize_json(
                 value["azEl"]
             )
         }

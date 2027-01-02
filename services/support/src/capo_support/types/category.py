@@ -17,7 +17,7 @@ class Category(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Category:
+def _deserialize_aws_json_1_1(data: dict) -> Category:
     out: Category = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]

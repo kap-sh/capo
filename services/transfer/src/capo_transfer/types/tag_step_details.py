@@ -22,27 +22,29 @@ class TagStepDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagStepDetails) -> dict:
+def _serialize_aws_json_1_1(value: TagStepDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "tags" in value:
         import capo_transfer.types.s3_tags
 
-        out["Tags"] = capo_transfer.types.s3_tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_transfer.types.s3_tags._serialize_aws_json_1_1(value["tags"])
     if "source_file_location" in value:
         out["SourceFileLocation"] = value["source_file_location"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TagStepDetails:
+def _deserialize_aws_json_1_1(data: dict) -> TagStepDetails:
     out: TagStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Tags") is not None:
         import capo_transfer.types.s3_tags
 
-        out["tags"] = capo_transfer.types.s3_tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_transfer.types.s3_tags._deserialize_aws_json_1_1(
+            data["Tags"]
+        )
     if data.get("SourceFileLocation") is not None:
         out["source_file_location"] = data["SourceFileLocation"]
     return out

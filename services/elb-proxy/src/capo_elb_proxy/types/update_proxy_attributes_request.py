@@ -17,12 +17,12 @@ class UpdateProxyAttributesRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProxyAttributesRequest) -> dict:
+def _serialize_cbor(value: UpdateProxyAttributesRequest) -> dict:
     out: dict = {}
     out["proxyIdentifier"] = value["proxy_identifier"]
     import capo_elb_proxy.types.proxy_attribute_list
 
-    out["attributes"] = capo_elb_proxy.types.proxy_attribute_list.serialize_cbor(
+    out["attributes"] = capo_elb_proxy.types.proxy_attribute_list._serialize_cbor(
         value["attributes"]
     )
     return out

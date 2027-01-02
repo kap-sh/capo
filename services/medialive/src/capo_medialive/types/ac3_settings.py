@@ -43,7 +43,7 @@ class Ac3Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac3Settings) -> dict:
+def _serialize_json(value: Ac3Settings) -> dict:
     out: dict = {}
     if "bitrate" in value:
         out["bitrate"] = (
@@ -58,13 +58,13 @@ def serialize_json(value: Ac3Settings) -> dict:
     if "bitstream_mode" in value:
         import capo_medialive.types.ac3_bitstream_mode
 
-        out["bitstreamMode"] = capo_medialive.types.ac3_bitstream_mode.serialize_json(
+        out["bitstreamMode"] = capo_medialive.types.ac3_bitstream_mode._serialize_json(
             value["bitstream_mode"]
         )
     if "coding_mode" in value:
         import capo_medialive.types.ac3_coding_mode
 
-        out["codingMode"] = capo_medialive.types.ac3_coding_mode.serialize_json(
+        out["codingMode"] = capo_medialive.types.ac3_coding_mode._serialize_json(
             value["coding_mode"]
         )
     if "dialnorm" in value:
@@ -72,20 +72,20 @@ def serialize_json(value: Ac3Settings) -> dict:
     if "drc_profile" in value:
         import capo_medialive.types.ac3_drc_profile
 
-        out["drcProfile"] = capo_medialive.types.ac3_drc_profile.serialize_json(
+        out["drcProfile"] = capo_medialive.types.ac3_drc_profile._serialize_json(
             value["drc_profile"]
         )
     if "lfe_filter" in value:
         import capo_medialive.types.ac3_lfe_filter
 
-        out["lfeFilter"] = capo_medialive.types.ac3_lfe_filter.serialize_json(
+        out["lfeFilter"] = capo_medialive.types.ac3_lfe_filter._serialize_json(
             value["lfe_filter"]
         )
     if "metadata_control" in value:
         import capo_medialive.types.ac3_metadata_control
 
         out["metadataControl"] = (
-            capo_medialive.types.ac3_metadata_control.serialize_json(
+            capo_medialive.types.ac3_metadata_control._serialize_json(
                 value["metadata_control"]
             )
         )
@@ -93,14 +93,14 @@ def serialize_json(value: Ac3Settings) -> dict:
         import capo_medialive.types.ac3_attenuation_control
 
         out["attenuationControl"] = (
-            capo_medialive.types.ac3_attenuation_control.serialize_json(
+            capo_medialive.types.ac3_attenuation_control._serialize_json(
                 value["attenuation_control"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Ac3Settings:
+def _deserialize_json(data: dict) -> Ac3Settings:
     out: Ac3Settings = {}  # type: ignore[typeddict-item]
     if data.get("bitrate") is not None:
         out["bitrate"] = float(data["bitrate"])
@@ -108,14 +108,14 @@ def deserialize_json(data: dict) -> Ac3Settings:
         import capo_medialive.types.ac3_bitstream_mode
 
         out["bitstream_mode"] = (
-            capo_medialive.types.ac3_bitstream_mode.deserialize_json(
+            capo_medialive.types.ac3_bitstream_mode._deserialize_json(
                 data["bitstreamMode"]
             )
         )
     if data.get("codingMode") is not None:
         import capo_medialive.types.ac3_coding_mode
 
-        out["coding_mode"] = capo_medialive.types.ac3_coding_mode.deserialize_json(
+        out["coding_mode"] = capo_medialive.types.ac3_coding_mode._deserialize_json(
             data["codingMode"]
         )
     if data.get("dialnorm") is not None:
@@ -123,20 +123,20 @@ def deserialize_json(data: dict) -> Ac3Settings:
     if data.get("drcProfile") is not None:
         import capo_medialive.types.ac3_drc_profile
 
-        out["drc_profile"] = capo_medialive.types.ac3_drc_profile.deserialize_json(
+        out["drc_profile"] = capo_medialive.types.ac3_drc_profile._deserialize_json(
             data["drcProfile"]
         )
     if data.get("lfeFilter") is not None:
         import capo_medialive.types.ac3_lfe_filter
 
-        out["lfe_filter"] = capo_medialive.types.ac3_lfe_filter.deserialize_json(
+        out["lfe_filter"] = capo_medialive.types.ac3_lfe_filter._deserialize_json(
             data["lfeFilter"]
         )
     if data.get("metadataControl") is not None:
         import capo_medialive.types.ac3_metadata_control
 
         out["metadata_control"] = (
-            capo_medialive.types.ac3_metadata_control.deserialize_json(
+            capo_medialive.types.ac3_metadata_control._deserialize_json(
                 data["metadataControl"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> Ac3Settings:
         import capo_medialive.types.ac3_attenuation_control
 
         out["attenuation_control"] = (
-            capo_medialive.types.ac3_attenuation_control.deserialize_json(
+            capo_medialive.types.ac3_attenuation_control._deserialize_json(
                 data["attenuationControl"]
             )
         )

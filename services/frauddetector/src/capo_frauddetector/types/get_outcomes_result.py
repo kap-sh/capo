@@ -17,13 +17,13 @@ class GetOutcomesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetOutcomesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetOutcomesResult:
     out: GetOutcomesResult = {}  # type: ignore[typeddict-item]
     if data.get("outcomes") is not None:
         import capo_frauddetector.types.outcome_list
 
         out["outcomes"] = (
-            capo_frauddetector.types.outcome_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.outcome_list._deserialize_aws_json_1_1(
                 data["outcomes"]
             )
         )

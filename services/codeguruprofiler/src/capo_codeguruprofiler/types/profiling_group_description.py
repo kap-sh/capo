@@ -44,7 +44,7 @@ class ProfilingGroupDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfilingGroupDescription:
+def _deserialize_json(data: dict) -> ProfilingGroupDescription:
     out: ProfilingGroupDescription = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ProfilingGroupDescription:
         import capo_codeguruprofiler.types.agent_orchestration_config
 
         out["agent_orchestration_config"] = (
-            capo_codeguruprofiler.types.agent_orchestration_config.deserialize_json(
+            capo_codeguruprofiler.types.agent_orchestration_config._deserialize_json(
                 data["agentOrchestrationConfig"]
             )
         )
@@ -61,20 +61,20 @@ def deserialize_json(data: dict) -> ProfilingGroupDescription:
     if data.get("createdAt") is not None:
         import capo_codeguruprofiler.types.timestamp
 
-        out["created_at"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+        out["created_at"] = capo_codeguruprofiler.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_codeguruprofiler.types.timestamp
 
-        out["updated_at"] = capo_codeguruprofiler.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_codeguruprofiler.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("profilingStatus") is not None:
         import capo_codeguruprofiler.types.profiling_status
 
         out["profiling_status"] = (
-            capo_codeguruprofiler.types.profiling_status.deserialize_json(
+            capo_codeguruprofiler.types.profiling_status._deserialize_json(
                 data["profilingStatus"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ProfilingGroupDescription:
     if data.get("tags") is not None:
         import capo_codeguruprofiler.types.tags_map
 
-        out["tags"] = capo_codeguruprofiler.types.tags_map.deserialize_json(
+        out["tags"] = capo_codeguruprofiler.types.tags_map._deserialize_json(
             data["tags"]
         )
     return out

@@ -17,13 +17,13 @@ class ListTimelineEventsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTimelineEventsOutput:
+def _deserialize_json(data: dict) -> ListTimelineEventsOutput:
     out: ListTimelineEventsOutput = {}  # type: ignore[typeddict-item]
     if data.get("eventSummaries") is not None:
         import capo_ssm_incidents.types.event_summary_list
 
         out["event_summaries"] = (
-            capo_ssm_incidents.types.event_summary_list.deserialize_json(
+            capo_ssm_incidents.types.event_summary_list._deserialize_json(
                 data["eventSummaries"]
             )
         )

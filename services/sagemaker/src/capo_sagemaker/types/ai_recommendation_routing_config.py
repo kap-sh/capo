@@ -16,13 +16,13 @@ class AIRecommendationRoutingConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationRoutingConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationRoutingConfig:
     out: AIRecommendationRoutingConfig = {}  # type: ignore[typeddict-item]
     if data.get("RoutingStrategy") is not None:
         import capo_sagemaker.types.ai_recommendation_routing_strategy
 
         out["routing_strategy"] = (
-            capo_sagemaker.types.ai_recommendation_routing_strategy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_routing_strategy._deserialize_aws_json_1_1(
                 data["RoutingStrategy"]
             )
         )

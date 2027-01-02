@@ -7,9 +7,9 @@ ThirdPartyCostFrequency: TypeAlias = Literal["MONTHLY",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThirdPartyCostFrequency) -> str:
+def _serialize_json(value: ThirdPartyCostFrequency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThirdPartyCostFrequency:
+def _deserialize_json(data: str) -> ThirdPartyCostFrequency:
     return cast(ThirdPartyCostFrequency, data)

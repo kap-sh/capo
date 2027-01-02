@@ -16,7 +16,7 @@ class OwnershipSettingsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OwnershipSettingsSummary:
+def _deserialize_aws_json_1_1(data: dict) -> OwnershipSettingsSummary:
     out: OwnershipSettingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("OwnerUserProfileName") is not None:
         out["owner_user_profile_name"] = data["OwnerUserProfileName"]

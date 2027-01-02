@@ -34,7 +34,7 @@ class ListActionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListActionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListActionsRequest) -> dict:
     out: dict = {}
     if "source_uri" in value:
         out["SourceUri"] = value["source_uri"]
@@ -43,25 +43,25 @@ def serialize_aws_json_1_1(value: ListActionsRequest) -> dict:
     if "created_after" in value:
         import capo_sagemaker.types.timestamp
 
-        out["CreatedAfter"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedAfter"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["created_after"]
         )
     if "created_before" in value:
         import capo_sagemaker.types.timestamp
 
-        out["CreatedBefore"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedBefore"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["created_before"]
         )
     if "sort_by" in value:
         import capo_sagemaker.types.sort_actions_by
 
-        out["SortBy"] = capo_sagemaker.types.sort_actions_by.serialize_aws_json_1_1(
+        out["SortBy"] = capo_sagemaker.types.sort_actions_by._serialize_aws_json_1_1(
             value["sort_by"]
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "next_token" in value:

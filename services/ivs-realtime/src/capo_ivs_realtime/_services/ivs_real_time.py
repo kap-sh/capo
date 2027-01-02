@@ -254,7 +254,7 @@ class IVSRealTimeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[IVSRealTimeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -333,7 +333,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEncoderConfiguration")
         )
         input_: capo_ivs_realtime.types.create_encoder_configuration_request.CreateEncoderConfigurationRequest = {}
@@ -414,11 +414,11 @@ class IVSRealTimeClient:
         ) -> dict[str, Any]:
             import capo_ivs_realtime.types.create_ingest_configuration_response
 
-            return capo_ivs_realtime.types.create_ingest_configuration_response.redact_sensitive(
+            return capo_ivs_realtime.types.create_ingest_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateIngestConfiguration", redact_output=_redact_output),
         )
@@ -503,11 +503,11 @@ class IVSRealTimeClient:
         ) -> dict[str, Any]:
             import capo_ivs_realtime.types.create_participant_token_response
 
-            return capo_ivs_realtime.types.create_participant_token_response.redact_sensitive(
+            return capo_ivs_realtime.types.create_participant_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateParticipantToken", redact_output=_redact_output),
         )
@@ -579,11 +579,11 @@ class IVSRealTimeClient:
         ) -> dict[str, Any]:
             import capo_ivs_realtime.types.create_stage_response
 
-            return capo_ivs_realtime.types.create_stage_response.redact_sensitive(
+            return capo_ivs_realtime.types.create_stage_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateStage", redact_output=_redact_output),
         )
@@ -651,7 +651,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStorageConfiguration")
         )
         input_: capo_ivs_realtime.types.create_storage_configuration_request.CreateStorageConfigurationRequest = {
@@ -705,7 +705,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEncoderConfiguration")
         )
         input_: capo_ivs_realtime.types.delete_encoder_configuration_request.DeleteEncoderConfigurationRequest = {
@@ -756,7 +756,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIngestConfiguration")
         )
         input_: capo_ivs_realtime.types.delete_ingest_configuration_request.DeleteIngestConfigurationRequest = {
@@ -807,7 +807,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePublicKey")
         )
         input_: capo_ivs_realtime.types.delete_public_key_request.DeletePublicKeyRequest = {
@@ -856,7 +856,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStage")
         )
         input_: capo_ivs_realtime.types.delete_stage_request.DeleteStageRequest = {
@@ -906,7 +906,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStorageConfiguration")
         )
         input_: capo_ivs_realtime.types.delete_storage_configuration_request.DeleteStorageConfigurationRequest = {
@@ -960,7 +960,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisconnectParticipant")
         )
         input_: capo_ivs_realtime.types.disconnect_participant_request.DisconnectParticipantRequest = {
@@ -1013,7 +1013,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComposition")
         )
         input_: capo_ivs_realtime.types.get_composition_request.GetCompositionRequest = {
@@ -1063,7 +1063,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEncoderConfiguration")
         )
         input_: capo_ivs_realtime.types.get_encoder_configuration_request.GetEncoderConfigurationRequest = {
@@ -1115,11 +1115,11 @@ class IVSRealTimeClient:
         ) -> dict[str, Any]:
             import capo_ivs_realtime.types.get_ingest_configuration_response
 
-            return capo_ivs_realtime.types.get_ingest_configuration_response.redact_sensitive(
+            return capo_ivs_realtime.types.get_ingest_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetIngestConfiguration", redact_output=_redact_output),
         )
@@ -1171,7 +1171,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetParticipant")
         )
         input_: capo_ivs_realtime.types.get_participant_request.GetParticipantRequest = {
@@ -1220,7 +1220,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPublicKey")
         )
         input_: capo_ivs_realtime.types.get_public_key_request.GetPublicKeyRequest = {
@@ -1267,7 +1267,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStage")
         )
         input_: capo_ivs_realtime.types.get_stage_request.GetStageRequest = {"arn": arn}
@@ -1314,7 +1314,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStageSession")
         )
         input_: capo_ivs_realtime.types.get_stage_session_request.GetStageSessionRequest = {
@@ -1365,7 +1365,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStorageConfiguration")
         )
         input_: capo_ivs_realtime.types.get_storage_configuration_request.GetStorageConfigurationRequest = {
@@ -1418,7 +1418,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportPublicKey")
         )
         input_: capo_ivs_realtime.types.import_public_key_request.ImportPublicKeyRequest = {
@@ -1485,7 +1485,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCompositions")
         )
         input_: capo_ivs_realtime.types.list_compositions_request.ListCompositionsRequest = {}
@@ -1580,7 +1580,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEncoderConfigurations")
         )
         input_: capo_ivs_realtime.types.list_encoder_configurations_request.ListEncoderConfigurationsRequest = {}
@@ -1666,7 +1666,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIngestConfigurations")
         )
         input_: capo_ivs_realtime.types.list_ingest_configurations_request.ListIngestConfigurationsRequest = {}
@@ -1764,7 +1764,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListParticipantEvents")
         )
         input_: capo_ivs_realtime.types.list_participant_events_request.ListParticipantEventsRequest = {
@@ -1856,7 +1856,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListParticipantReplicas")
         )
         input_: capo_ivs_realtime.types.list_participant_replicas_request.ListParticipantReplicasRequest = {
@@ -1961,7 +1961,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListParticipants")
         )
         input_: capo_ivs_realtime.types.list_participants_request.ListParticipantsRequest = {
@@ -2068,7 +2068,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPublicKeys")
         )
         input_: capo_ivs_realtime.types.list_public_keys_request.ListPublicKeysRequest = {}
@@ -2149,7 +2149,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStages")
         )
         input_: capo_ivs_realtime.types.list_stages_request.ListStagesRequest = {}
@@ -2231,7 +2231,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStageSessions")
         )
         input_: capo_ivs_realtime.types.list_stage_sessions_request.ListStageSessionsRequest = {
@@ -2316,7 +2316,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStorageConfigurations")
         )
         input_: capo_ivs_realtime.types.list_storage_configurations_request.ListStorageConfigurationsRequest = {}
@@ -2389,7 +2389,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_ivs_realtime.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2436,7 +2436,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeConnectionToken")
         )
         input_: capo_ivs_realtime.types.revoke_connection_token_request.RevokeConnectionTokenRequest = {
@@ -2499,7 +2499,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartComposition")
         )
         input_: capo_ivs_realtime.types.start_composition_request.StartCompositionRequest = {
@@ -2570,7 +2570,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartParticipantReplication")
         )
         input_: capo_ivs_realtime.types.start_participant_replication_request.StartParticipantReplicationRequest = {
@@ -2626,7 +2626,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopComposition")
         )
         input_: capo_ivs_realtime.types.stop_composition_request.StopCompositionRequest = {
@@ -2678,7 +2678,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopParticipantReplication")
         )
         input_: capo_ivs_realtime.types.stop_participant_replication_request.StopParticipantReplicationRequest = {
@@ -2729,7 +2729,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_ivs_realtime.types.tag_resource_request.TagResourceRequest = {
@@ -2779,7 +2779,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_ivs_realtime.types.untag_resource_request.UntagResourceRequest = {
@@ -2842,11 +2842,11 @@ class IVSRealTimeClient:
         ) -> dict[str, Any]:
             import capo_ivs_realtime.types.update_ingest_configuration_response
 
-            return capo_ivs_realtime.types.update_ingest_configuration_response.redact_sensitive(
+            return capo_ivs_realtime.types.update_ingest_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateIngestConfiguration", redact_output=_redact_output),
         )
@@ -2907,7 +2907,7 @@ class IVSRealTimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStage")
         )
         input_: capo_ivs_realtime.types.update_stage_request.UpdateStageRequest = {

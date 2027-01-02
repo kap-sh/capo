@@ -6,9 +6,9 @@ CryptoCurrency: TypeAlias = Literal["USDC",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CryptoCurrency) -> str:
+def _serialize_aws_json_1_1(value: CryptoCurrency) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CryptoCurrency:
+def _deserialize_aws_json_1_1(data: str) -> CryptoCurrency:
     return cast(CryptoCurrency, data)

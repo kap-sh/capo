@@ -29,7 +29,7 @@ class ChildWorkflowExecutionTimedOutEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ChildWorkflowExecutionTimedOutEventAttributes:
     out: ChildWorkflowExecutionTimedOutEventAttributes = {}  # type: ignore[typeddict-item]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(
         import capo_swf.types.workflow_execution
 
         out["workflow_execution"] = (
-            capo_swf.types.workflow_execution.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution._deserialize_aws_json_1_0(
                 data["workflowExecution"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(
     if data.get("workflowType") is not None:
         import capo_swf.types.workflow_type
 
-        out["workflow_type"] = capo_swf.types.workflow_type.deserialize_aws_json_1_0(
+        out["workflow_type"] = capo_swf.types.workflow_type._deserialize_aws_json_1_0(
             data["workflowType"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(
         import capo_swf.types.workflow_execution_timeout_type
 
         out["timeout_type"] = (
-            capo_swf.types.workflow_execution_timeout_type.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution_timeout_type._deserialize_aws_json_1_0(
                 data["timeoutType"]
             )
         )

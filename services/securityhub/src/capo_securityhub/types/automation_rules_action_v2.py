@@ -31,13 +31,13 @@ class AutomationRulesActionV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationRulesActionV2) -> dict:
+def _serialize_json(value: AutomationRulesActionV2) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_securityhub.types.automation_rules_action_type_v2
 
         out["Type"] = (
-            capo_securityhub.types.automation_rules_action_type_v2.serialize_json(
+            capo_securityhub.types.automation_rules_action_type_v2._serialize_json(
                 value["type"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: AutomationRulesActionV2) -> dict:
         import capo_securityhub.types.automation_rules_finding_fields_update_v2
 
         out["FindingFieldsUpdate"] = (
-            capo_securityhub.types.automation_rules_finding_fields_update_v2.serialize_json(
+            capo_securityhub.types.automation_rules_finding_fields_update_v2._serialize_json(
                 value["finding_fields_update"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: AutomationRulesActionV2) -> dict:
         import capo_securityhub.types.external_integration_configuration
 
         out["ExternalIntegrationConfiguration"] = (
-            capo_securityhub.types.external_integration_configuration.serialize_json(
+            capo_securityhub.types.external_integration_configuration._serialize_json(
                 value["external_integration_configuration"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: AutomationRulesActionV2) -> dict:
         import capo_securityhub.types.automation_rules_resource_fields_update_v2
 
         out["ResourceFieldsUpdate"] = (
-            capo_securityhub.types.automation_rules_resource_fields_update_v2.serialize_json(
+            capo_securityhub.types.automation_rules_resource_fields_update_v2._serialize_json(
                 value["resource_fields_update"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutomationRulesActionV2:
+def _deserialize_json(data: dict) -> AutomationRulesActionV2:
     out: AutomationRulesActionV2 = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_securityhub.types.automation_rules_action_type_v2
 
         out["type"] = (
-            capo_securityhub.types.automation_rules_action_type_v2.deserialize_json(
+            capo_securityhub.types.automation_rules_action_type_v2._deserialize_json(
                 data["Type"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AutomationRulesActionV2:
         import capo_securityhub.types.automation_rules_finding_fields_update_v2
 
         out["finding_fields_update"] = (
-            capo_securityhub.types.automation_rules_finding_fields_update_v2.deserialize_json(
+            capo_securityhub.types.automation_rules_finding_fields_update_v2._deserialize_json(
                 data["FindingFieldsUpdate"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AutomationRulesActionV2:
         import capo_securityhub.types.external_integration_configuration
 
         out["external_integration_configuration"] = (
-            capo_securityhub.types.external_integration_configuration.deserialize_json(
+            capo_securityhub.types.external_integration_configuration._deserialize_json(
                 data["ExternalIntegrationConfiguration"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AutomationRulesActionV2:
         import capo_securityhub.types.automation_rules_resource_fields_update_v2
 
         out["resource_fields_update"] = (
-            capo_securityhub.types.automation_rules_resource_fields_update_v2.deserialize_json(
+            capo_securityhub.types.automation_rules_resource_fields_update_v2._deserialize_json(
                 data["ResourceFieldsUpdate"]
             )
         )

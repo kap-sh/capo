@@ -11,12 +11,12 @@ FindingSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingSourceList:
+def _deserialize_json(data: list) -> FindingSourceList:
     import capo_accessanalyzer.types.finding_source
 
     out: FindingSourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_accessanalyzer.types.finding_source.deserialize_json(item))
+        out.append(capo_accessanalyzer.types.finding_source._deserialize_json(item))
     return out

@@ -19,7 +19,7 @@ class VerifyMacOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VerifyMacOutput:
+def _deserialize_json(data: dict) -> VerifyMacOutput:
     out: VerifyMacOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:
         out["key_arn"] = data["KeyArn"]

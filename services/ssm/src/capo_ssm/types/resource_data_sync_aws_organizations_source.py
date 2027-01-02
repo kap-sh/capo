@@ -19,21 +19,21 @@ class ResourceDataSyncAwsOrganizationsSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceDataSyncAwsOrganizationsSource) -> dict:
+def _serialize_aws_json_1_1(value: ResourceDataSyncAwsOrganizationsSource) -> dict:
     out: dict = {}
     out["OrganizationSourceType"] = value["organization_source_type"]
     if "organizational_units" in value:
         import capo_ssm.types.resource_data_sync_organizational_unit_list
 
         out["OrganizationalUnits"] = (
-            capo_ssm.types.resource_data_sync_organizational_unit_list.serialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_organizational_unit_list._serialize_aws_json_1_1(
                 value["organizational_units"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncAwsOrganizationsSource:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncAwsOrganizationsSource:
     out: ResourceDataSyncAwsOrganizationsSource = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationSourceType") is not None:
         out["organization_source_type"] = data["OrganizationSourceType"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncAwsOrganizationsSour
         import capo_ssm.types.resource_data_sync_organizational_unit_list
 
         out["organizational_units"] = (
-            capo_ssm.types.resource_data_sync_organizational_unit_list.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_organizational_unit_list._deserialize_aws_json_1_1(
                 data["OrganizationalUnits"]
             )
         )

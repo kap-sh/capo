@@ -24,7 +24,7 @@ class AffectedSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AffectedSession:
+def _deserialize_json(data: dict) -> AffectedSession:
     out: AffectedSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AffectedSession:
         import capo_bedrock_agentcore.types.failure_span_detail_list
 
         out["failure_spans"] = (
-            capo_bedrock_agentcore.types.failure_span_detail_list.deserialize_json(
+            capo_bedrock_agentcore.types.failure_span_detail_list._deserialize_json(
                 data["failureSpans"]
             )
         )

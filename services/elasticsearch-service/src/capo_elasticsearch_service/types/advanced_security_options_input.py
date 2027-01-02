@@ -32,7 +32,7 @@ class AdvancedSecurityOptionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedSecurityOptionsInput) -> dict:
+def _serialize_json(value: AdvancedSecurityOptionsInput) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -42,7 +42,7 @@ def serialize_json(value: AdvancedSecurityOptionsInput) -> dict:
         import capo_elasticsearch_service.types.master_user_options
 
         out["MasterUserOptions"] = (
-            capo_elasticsearch_service.types.master_user_options.serialize_json(
+            capo_elasticsearch_service.types.master_user_options._serialize_json(
                 value["master_user_options"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: AdvancedSecurityOptionsInput) -> dict:
         import capo_elasticsearch_service.types.saml_options_input
 
         out["SAMLOptions"] = (
-            capo_elasticsearch_service.types.saml_options_input.serialize_json(
+            capo_elasticsearch_service.types.saml_options_input._serialize_json(
                 value["saml_options"]
             )
         )
@@ -59,13 +59,13 @@ def serialize_json(value: AdvancedSecurityOptionsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: AdvancedSecurityOptionsInput) -> dict[str, Any]:
+def _redact_sensitive(value: AdvancedSecurityOptionsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_options" in value:
         import capo_elasticsearch_service.types.master_user_options
 
         out["master_user_options"] = (
-            capo_elasticsearch_service.types.master_user_options.redact_sensitive(
+            capo_elasticsearch_service.types.master_user_options._redact_sensitive(
                 value["master_user_options"]
             )
         )
@@ -73,7 +73,7 @@ def redact_sensitive(value: AdvancedSecurityOptionsInput) -> dict[str, Any]:
         import capo_elasticsearch_service.types.saml_options_input
 
         out["saml_options"] = (
-            capo_elasticsearch_service.types.saml_options_input.redact_sensitive(
+            capo_elasticsearch_service.types.saml_options_input._redact_sensitive(
                 value["saml_options"]
             )
         )

@@ -11,5 +11,5 @@ __listOf__stringMax100: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOf__stringMax100) -> list:
+def _serialize_json(value: __listOf__stringMax100) -> list:
     return list(value)

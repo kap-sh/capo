@@ -21,7 +21,7 @@ class DescribeCapacityReservationBillingRequestsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DescribeCapacityReservationBillingRequestsResult:
     out: DescribeCapacityReservationBillingRequestsResult = {}  # type: ignore[typeddict-item]
@@ -35,7 +35,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.capacity_reservation_billing_request_set
 
         out["capacity_reservation_billing_requests"] = (
-            capo_ec2.types.capacity_reservation_billing_request_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_billing_request_set._deserialize_ec2_query(
                 child_capacity_reservation_billing_requests
             )
         )

@@ -24,13 +24,13 @@ class SearchTestCasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchTestCasesResponse:
+def _deserialize_json(data: dict) -> SearchTestCasesResponse:
     out: SearchTestCasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TestCases") is not None:
         import capo_connect.types.test_case_search_summary_list
 
         out["test_cases"] = (
-            capo_connect.types.test_case_search_summary_list.deserialize_json(
+            capo_connect.types.test_case_search_summary_list._deserialize_json(
                 data["TestCases"]
             )
         )
@@ -41,13 +41,13 @@ def deserialize_json(data: dict) -> SearchTestCasesResponse:
     return out
 
 
-def redact_sensitive(value: SearchTestCasesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchTestCasesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "test_cases" in value:
         import capo_connect.types.test_case_search_summary_list
 
         out["test_cases"] = (
-            capo_connect.types.test_case_search_summary_list.redact_sensitive(
+            capo_connect.types.test_case_search_summary_list._redact_sensitive(
                 value["test_cases"]
             )
         )

@@ -14,7 +14,7 @@ class InferenceComponentDataCacheConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentDataCacheConfig) -> dict:
+def _serialize_aws_json_1_1(value: InferenceComponentDataCacheConfig) -> dict:
     out: dict = {}
     if "enable_caching" in value:
         out["EnableCaching"] = value["enable_caching"]

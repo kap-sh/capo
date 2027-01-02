@@ -34,7 +34,7 @@ class ListDevicesForWirelessDeviceImportTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDevicesForWirelessDeviceImportTaskResponse:
+def _deserialize_json(data: dict) -> ListDevicesForWirelessDeviceImportTaskResponse:
     out: ListDevicesForWirelessDeviceImportTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ListDevicesForWirelessDeviceImportTaskRespon
         import capo_iot_wireless.types.positioning_config_status
 
         out["positioning"] = (
-            capo_iot_wireless.types.positioning_config_status.deserialize_json(
+            capo_iot_wireless.types.positioning_config_status._deserialize_json(
                 data["Positioning"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ListDevicesForWirelessDeviceImportTaskRespon
         import capo_iot_wireless.types.sidewalk_list_devices_for_import_info
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_list_devices_for_import_info.deserialize_json(
+            capo_iot_wireless.types.sidewalk_list_devices_for_import_info._deserialize_json(
                 data["Sidewalk"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ListDevicesForWirelessDeviceImportTaskRespon
         import capo_iot_wireless.types.imported_wireless_device_list
 
         out["imported_wireless_device_list"] = (
-            capo_iot_wireless.types.imported_wireless_device_list.deserialize_json(
+            capo_iot_wireless.types.imported_wireless_device_list._deserialize_json(
                 data["ImportedWirelessDeviceList"]
             )
         )

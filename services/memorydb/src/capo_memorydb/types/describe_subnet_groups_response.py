@@ -17,7 +17,7 @@ class DescribeSubnetGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSubnetGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSubnetGroupsResponse:
     out: DescribeSubnetGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSubnetGroupsResponse:
         import capo_memorydb.types.subnet_group_list
 
         out["subnet_groups"] = (
-            capo_memorydb.types.subnet_group_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.subnet_group_list._deserialize_aws_json_1_1(
                 data["SubnetGroups"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSubnetGroupsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeSubnetGroupsResponse:
+def _deserialize_cbor(data: dict) -> DescribeSubnetGroupsResponse:
     out: DescribeSubnetGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("SubnetGroups") is not None:
         import capo_memorydb.types.subnet_group_list
 
-        out["subnet_groups"] = capo_memorydb.types.subnet_group_list.deserialize_cbor(
+        out["subnet_groups"] = capo_memorydb.types.subnet_group_list._deserialize_cbor(
             data["SubnetGroups"]
         )
     return out

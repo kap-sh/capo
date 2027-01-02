@@ -20,35 +20,35 @@ class DeviceFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceFilter) -> dict:
+def _serialize_aws_json_1_1(value: DeviceFilter) -> dict:
     out: dict = {}
     import capo_device_farm.types.device_filter_attribute
 
     out["attribute"] = (
-        capo_device_farm.types.device_filter_attribute.serialize_aws_json_1_1(
+        capo_device_farm.types.device_filter_attribute._serialize_aws_json_1_1(
             value["attribute"]
         )
     )
     import capo_device_farm.types.rule_operator
 
-    out["operator"] = capo_device_farm.types.rule_operator.serialize_aws_json_1_1(
+    out["operator"] = capo_device_farm.types.rule_operator._serialize_aws_json_1_1(
         value["operator"]
     )
     import capo_device_farm.types.device_filter_values
 
-    out["values"] = capo_device_farm.types.device_filter_values.serialize_aws_json_1_1(
+    out["values"] = capo_device_farm.types.device_filter_values._serialize_aws_json_1_1(
         value["values"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeviceFilter:
+def _deserialize_aws_json_1_1(data: dict) -> DeviceFilter:
     out: DeviceFilter = {}  # type: ignore[typeddict-item]
     if data.get("attribute") is not None:
         import capo_device_farm.types.device_filter_attribute
 
         out["attribute"] = (
-            capo_device_farm.types.device_filter_attribute.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_filter_attribute._deserialize_aws_json_1_1(
                 data["attribute"]
             )
         )
@@ -61,8 +61,10 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceFilter:
     if data.get("operator") is not None:
         import capo_device_farm.types.rule_operator
 
-        out["operator"] = capo_device_farm.types.rule_operator.deserialize_aws_json_1_1(
-            data["operator"]
+        out["operator"] = (
+            capo_device_farm.types.rule_operator._deserialize_aws_json_1_1(
+                data["operator"]
+            )
         )
     else:
         import typing
@@ -74,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceFilter:
         import capo_device_farm.types.device_filter_values
 
         out["values"] = (
-            capo_device_farm.types.device_filter_values.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_filter_values._deserialize_aws_json_1_1(
                 data["values"]
             )
         )

@@ -24,7 +24,7 @@ class PutVectorBucketDefaultIndexModeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVectorBucketDefaultIndexModeInput) -> dict:
+def _serialize_json(value: PutVectorBucketDefaultIndexModeInput) -> dict:
     out: dict = {}
     if "vector_bucket_name" in value:
         out["vectorBucketName"] = value["vector_bucket_name"]
@@ -32,7 +32,7 @@ def serialize_json(value: PutVectorBucketDefaultIndexModeInput) -> dict:
         out["vectorBucketArn"] = value["vector_bucket_arn"]
     import capo_s3vectors.types.index_mode
 
-    out["defaultIndexMode"] = capo_s3vectors.types.index_mode.serialize_json(
+    out["defaultIndexMode"] = capo_s3vectors.types.index_mode._serialize_json(
         value["default_index_mode"]
     )
     return out

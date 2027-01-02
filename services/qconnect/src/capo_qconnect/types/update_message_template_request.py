@@ -35,13 +35,13 @@ class UpdateMessageTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMessageTemplateRequest) -> dict:
+def _serialize_json(value: UpdateMessageTemplateRequest) -> dict:
     out: dict = {}
     if "content" in value:
         import capo_qconnect.types.message_template_content_provider
 
         out["content"] = (
-            capo_qconnect.types.message_template_content_provider.serialize_json(
+            capo_qconnect.types.message_template_content_provider._serialize_json(
                 value["content"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: UpdateMessageTemplateRequest) -> dict:
         import capo_qconnect.types.message_template_source_configuration
 
         out["sourceConfiguration"] = (
-            capo_qconnect.types.message_template_source_configuration.serialize_json(
+            capo_qconnect.types.message_template_source_configuration._serialize_json(
                 value["source_configuration"]
             )
         )
@@ -59,20 +59,20 @@ def serialize_json(value: UpdateMessageTemplateRequest) -> dict:
         import capo_qconnect.types.message_template_attributes
 
         out["defaultAttributes"] = (
-            capo_qconnect.types.message_template_attributes.serialize_json(
+            capo_qconnect.types.message_template_attributes._serialize_json(
                 value["default_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateMessageTemplateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMessageTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_qconnect.types.message_template_content_provider
 
         out["content"] = (
-            capo_qconnect.types.message_template_content_provider.redact_sensitive(
+            capo_qconnect.types.message_template_content_provider._redact_sensitive(
                 value["content"]
             )
         )
@@ -80,7 +80,7 @@ def redact_sensitive(value: UpdateMessageTemplateRequest) -> dict[str, Any]:
         import capo_qconnect.types.message_template_attributes
 
         out["default_attributes"] = (
-            capo_qconnect.types.message_template_attributes.redact_sensitive(
+            capo_qconnect.types.message_template_attributes._redact_sensitive(
                 value["default_attributes"]
             )
         )

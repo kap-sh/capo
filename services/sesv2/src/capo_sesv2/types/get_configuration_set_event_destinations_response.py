@@ -16,13 +16,13 @@ class GetConfigurationSetEventDestinationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfigurationSetEventDestinationsResponse:
+def _deserialize_json(data: dict) -> GetConfigurationSetEventDestinationsResponse:
     out: GetConfigurationSetEventDestinationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventDestinations") is not None:
         import capo_sesv2.types.event_destinations
 
         out["event_destinations"] = (
-            capo_sesv2.types.event_destinations.deserialize_json(
+            capo_sesv2.types.event_destinations._deserialize_json(
                 data["EventDestinations"]
             )
         )

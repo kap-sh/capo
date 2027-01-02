@@ -26,20 +26,20 @@ class ToolResultBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolResultBlock) -> dict:
+def _serialize_json(value: ToolResultBlock) -> dict:
     out: dict = {}
     out["toolUseId"] = value["tool_use_id"]
     import capo_bedrock_runtime.types.tool_result_content_blocks
 
     out["content"] = (
-        capo_bedrock_runtime.types.tool_result_content_blocks.serialize_json(
+        capo_bedrock_runtime.types.tool_result_content_blocks._serialize_json(
             value["content"]
         )
     )
     if "status" in value:
         import capo_bedrock_runtime.types.tool_result_status
 
-        out["status"] = capo_bedrock_runtime.types.tool_result_status.serialize_json(
+        out["status"] = capo_bedrock_runtime.types.tool_result_status._serialize_json(
             value["status"]
         )
     if "type" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: ToolResultBlock) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ToolResultBlock:
+def _deserialize_json(data: dict) -> ToolResultBlock:
     out: ToolResultBlock = {}  # type: ignore[typeddict-item]
     if data.get("toolUseId") is not None:
         out["tool_use_id"] = data["toolUseId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ToolResultBlock:
         import capo_bedrock_runtime.types.tool_result_content_blocks
 
         out["content"] = (
-            capo_bedrock_runtime.types.tool_result_content_blocks.deserialize_json(
+            capo_bedrock_runtime.types.tool_result_content_blocks._deserialize_json(
                 data["content"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ToolResultBlock:
     if data.get("status") is not None:
         import capo_bedrock_runtime.types.tool_result_status
 
-        out["status"] = capo_bedrock_runtime.types.tool_result_status.deserialize_json(
+        out["status"] = capo_bedrock_runtime.types.tool_result_status._deserialize_json(
             data["status"]
         )
     if data.get("type") is not None:
@@ -74,13 +74,13 @@ def deserialize_json(data: dict) -> ToolResultBlock:
     return out
 
 
-def redact_sensitive(value: ToolResultBlock) -> dict[str, Any]:
+def _redact_sensitive(value: ToolResultBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock_runtime.types.tool_result_content_blocks
 
         out["content"] = (
-            capo_bedrock_runtime.types.tool_result_content_blocks.redact_sensitive(
+            capo_bedrock_runtime.types.tool_result_content_blocks._redact_sensitive(
                 value["content"]
             )
         )

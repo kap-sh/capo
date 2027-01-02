@@ -32,7 +32,7 @@ class SearchCasesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchCasesRequest) -> dict:
+def _serialize_json(value: SearchCasesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -43,17 +43,17 @@ def serialize_json(value: SearchCasesRequest) -> dict:
     if "filter" in value:
         import capo_connectcases.types.case_filter
 
-        out["filter"] = capo_connectcases.types.case_filter.serialize_json(
+        out["filter"] = capo_connectcases.types.case_filter._serialize_json(
             value["filter"]
         )
     if "sorts" in value:
         import capo_connectcases.types.sort_list
 
-        out["sorts"] = capo_connectcases.types.sort_list.serialize_json(value["sorts"])
+        out["sorts"] = capo_connectcases.types.sort_list._serialize_json(value["sorts"])
     if "fields" in value:
         import capo_connectcases.types.field_identifier_list
 
-        out["fields"] = capo_connectcases.types.field_identifier_list.serialize_json(
+        out["fields"] = capo_connectcases.types.field_identifier_list._serialize_json(
             value["fields"]
         )
     return out

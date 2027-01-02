@@ -103,7 +103,7 @@ class SecurityConfig:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSecurityConfig")
         )
         input_: capo_opensearchserverless.types.create_security_config_request.CreateSecurityConfigRequest = {
@@ -162,7 +162,7 @@ class SecurityConfig:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSecurityConfig")
         )
         input_: capo_opensearchserverless.types.get_security_config_request.GetSecurityConfigRequest = {
@@ -232,7 +232,7 @@ class SecurityConfig:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSecurityConfig")
         )
         input_: capo_opensearchserverless.types.update_security_config_request.UpdateSecurityConfigRequest = {
@@ -298,7 +298,7 @@ class SecurityConfig:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSecurityConfig")
         )
         input_: capo_opensearchserverless.types.delete_security_config_request.DeleteSecurityConfigRequest = {
@@ -351,7 +351,7 @@ class SecurityConfig:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSecurityConfigs")
         )
         input_: capo_opensearchserverless.types.list_security_configs_request.ListSecurityConfigsRequest = {
@@ -431,7 +431,7 @@ class AsyncSecurityConfig:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSecurityConfig")
         )
         input_: capo_opensearchserverless.types.create_security_config_request.CreateSecurityConfigRequest = {
@@ -491,7 +491,7 @@ class AsyncSecurityConfig:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSecurityConfig")
         )
         input_: capo_opensearchserverless.types.get_security_config_request.GetSecurityConfigRequest = {
@@ -562,7 +562,7 @@ class AsyncSecurityConfig:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSecurityConfig")
         )
         input_: capo_opensearchserverless.types.update_security_config_request.UpdateSecurityConfigRequest = {
@@ -629,7 +629,7 @@ class AsyncSecurityConfig:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSecurityConfig")
         )
         input_: capo_opensearchserverless.types.delete_security_config_request.DeleteSecurityConfigRequest = {
@@ -683,7 +683,7 @@ class AsyncSecurityConfig:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSecurityConfigs")
         )
         input_: capo_opensearchserverless.types.list_security_configs_request.ListSecurityConfigsRequest = {

@@ -19,7 +19,7 @@ class DescribeRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRecommendationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRecommendationsResponse:
     out: DescribeRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeRecommendationsResponse:
         import capo_database_migration_service.types.recommendation_list
 
         out["recommendations"] = (
-            capo_database_migration_service.types.recommendation_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.recommendation_list._deserialize_aws_json_1_1(
                 data["Recommendations"]
             )
         )

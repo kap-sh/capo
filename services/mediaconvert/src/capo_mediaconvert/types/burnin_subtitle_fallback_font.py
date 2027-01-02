@@ -13,9 +13,9 @@ BurninSubtitleFallbackFont: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurninSubtitleFallbackFont) -> str:
+def _serialize_json(value: BurninSubtitleFallbackFont) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BurninSubtitleFallbackFont:
+def _deserialize_json(data: str) -> BurninSubtitleFallbackFont:
     return cast(BurninSubtitleFallbackFont, data)

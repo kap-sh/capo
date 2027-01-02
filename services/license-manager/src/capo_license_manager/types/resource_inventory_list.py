@@ -11,7 +11,7 @@ ResourceInventoryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceInventoryList:
+def _deserialize_aws_json_1_1(data: list) -> ResourceInventoryList:
     import capo_license_manager.types.resource_inventory
 
     out: ResourceInventoryList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> ResourceInventoryList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.resource_inventory.deserialize_aws_json_1_1(item)
+            capo_license_manager.types.resource_inventory._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

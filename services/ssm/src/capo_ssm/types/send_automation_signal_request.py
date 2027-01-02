@@ -24,18 +24,20 @@ class SendAutomationSignalRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendAutomationSignalRequest) -> dict:
+def _serialize_aws_json_1_1(value: SendAutomationSignalRequest) -> dict:
     out: dict = {}
     out["AutomationExecutionId"] = value["automation_execution_id"]
     import capo_ssm.types.signal_type
 
-    out["SignalType"] = capo_ssm.types.signal_type.serialize_aws_json_1_1(
+    out["SignalType"] = capo_ssm.types.signal_type._serialize_aws_json_1_1(
         value["signal_type"]
     )
     if "payload" in value:
         import capo_ssm.types.automation_parameter_map
 
-        out["Payload"] = capo_ssm.types.automation_parameter_map.serialize_aws_json_1_1(
-            value["payload"]
+        out["Payload"] = (
+            capo_ssm.types.automation_parameter_map._serialize_aws_json_1_1(
+                value["payload"]
+            )
         )
     return out

@@ -19,13 +19,13 @@ class DescribeBranchesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeBranchesResponse:
+def _deserialize_query(el: Element) -> DescribeBranchesResponse:
     out: DescribeBranchesResponse = {}  # type: ignore[typeddict-item]
     child_branches = el.find("Branches")
     if child_branches is not None:
         import capo_rds.types.branch_list
 
-        out["branches"] = capo_rds.types.branch_list.deserialize_query(child_branches)
+        out["branches"] = capo_rds.types.branch_list._deserialize_query(child_branches)
     child_marker = el.find("Marker")
     if child_marker is not None:
         out["marker"] = str(child_marker.text or "")

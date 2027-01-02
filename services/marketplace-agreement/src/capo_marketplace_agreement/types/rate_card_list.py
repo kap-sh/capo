@@ -11,7 +11,7 @@ RateCardList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RateCardList:
+def _deserialize_aws_json_1_0(data: list) -> RateCardList:
     import capo_marketplace_agreement.types.rate_card_item
 
     out: RateCardList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RateCardList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.rate_card_item.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.rate_card_item._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> RateCardList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RateCardList:
+def _deserialize_cbor(data: list) -> RateCardList:
     import capo_marketplace_agreement.types.rate_card_item
 
     out: RateCardList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> RateCardList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.rate_card_item.deserialize_cbor(item)
+            capo_marketplace_agreement.types.rate_card_item._deserialize_cbor(item)
         )
     return out

@@ -14,6 +14,6 @@ class DeleteAccessTokenInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAccessTokenInput) -> dict:
+def _serialize_json(value: DeleteAccessTokenInput) -> dict:
     out: dict = {}
     return out

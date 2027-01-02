@@ -14,7 +14,7 @@ class CreateS3TableIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateS3TableIntegrationOutput:
+def _deserialize_json(data: dict) -> CreateS3TableIntegrationOutput:
     out: CreateS3TableIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

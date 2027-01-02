@@ -16,26 +16,26 @@ class TriggerProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerProperties) -> dict:
+def _serialize_json(value: TriggerProperties) -> dict:
     out: dict = {}
     if "scheduled" in value:
         import capo_appflow.types.scheduled_trigger_properties
 
         out["Scheduled"] = (
-            capo_appflow.types.scheduled_trigger_properties.serialize_json(
+            capo_appflow.types.scheduled_trigger_properties._serialize_json(
                 value["scheduled"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TriggerProperties:
+def _deserialize_json(data: dict) -> TriggerProperties:
     out: TriggerProperties = {}  # type: ignore[typeddict-item]
     if data.get("Scheduled") is not None:
         import capo_appflow.types.scheduled_trigger_properties
 
         out["scheduled"] = (
-            capo_appflow.types.scheduled_trigger_properties.deserialize_json(
+            capo_appflow.types.scheduled_trigger_properties._deserialize_json(
                 data["Scheduled"]
             )
         )

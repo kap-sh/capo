@@ -21,13 +21,13 @@ class ListProposalVotesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProposalVotesOutput:
+def _deserialize_json(data: dict) -> ListProposalVotesOutput:
     out: ListProposalVotesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProposalVotes") is not None:
         import capo_managedblockchain.types.proposal_vote_list
 
         out["proposal_votes"] = (
-            capo_managedblockchain.types.proposal_vote_list.deserialize_json(
+            capo_managedblockchain.types.proposal_vote_list._deserialize_json(
                 data["ProposalVotes"]
             )
         )

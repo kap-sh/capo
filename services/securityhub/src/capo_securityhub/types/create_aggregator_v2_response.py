@@ -27,7 +27,7 @@ class CreateAggregatorV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAggregatorV2Response:
+def _deserialize_json(data: dict) -> CreateAggregatorV2Response:
     out: CreateAggregatorV2Response = {}  # type: ignore[typeddict-item]
     if data.get("AggregatorV2Arn") is not None:
         out["aggregator_v2_arn"] = data["AggregatorV2Arn"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> CreateAggregatorV2Response:
     if data.get("LinkedRegions") is not None:
         import capo_securityhub.types.string_list
 
-        out["linked_regions"] = capo_securityhub.types.string_list.deserialize_json(
+        out["linked_regions"] = capo_securityhub.types.string_list._deserialize_json(
             data["LinkedRegions"]
         )
     return out

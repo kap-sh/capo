@@ -16,13 +16,13 @@ class UpdateEmergencyContactSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEmergencyContactSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateEmergencyContactSettingsRequest) -> dict:
     out: dict = {}
     if "emergency_contact_list" in value:
         import capo_shield.types.emergency_contact_list
 
         out["EmergencyContactList"] = (
-            capo_shield.types.emergency_contact_list.serialize_aws_json_1_1(
+            capo_shield.types.emergency_contact_list._serialize_aws_json_1_1(
                 value["emergency_contact_list"]
             )
         )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: UpdateEmergencyContactSettingsRequest) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateEmergencyContactSettingsRequest) -> dict:
+def _serialize_cbor(value: UpdateEmergencyContactSettingsRequest) -> dict:
     out: dict = {}
     if "emergency_contact_list" in value:
         import capo_shield.types.emergency_contact_list
 
         out["EmergencyContactList"] = (
-            capo_shield.types.emergency_contact_list.serialize_cbor(
+            capo_shield.types.emergency_contact_list._serialize_cbor(
                 value["emergency_contact_list"]
             )
         )

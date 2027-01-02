@@ -16,14 +16,14 @@ class DynamodbTableConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamodbTableConfiguration) -> dict:
+def _serialize_json(value: DynamodbTableConfiguration) -> dict:
     out: dict = {}
     if "table_policy" in value:
         out["tablePolicy"] = value["table_policy"]
     return out
 
 
-def deserialize_json(data: dict) -> DynamodbTableConfiguration:
+def _deserialize_json(data: dict) -> DynamodbTableConfiguration:
     out: DynamodbTableConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("tablePolicy") is not None:
         out["table_policy"] = data["tablePolicy"]

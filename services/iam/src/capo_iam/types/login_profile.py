@@ -27,7 +27,7 @@ class LoginProfile(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoginProfile:
+def _deserialize_query(el: Element) -> LoginProfile:
     out: LoginProfile = {}  # type: ignore[typeddict-item]
     child_user_name = el.find("UserName")
     if child_user_name is not None:
@@ -38,7 +38,7 @@ def deserialize_query(el: Element) -> LoginProfile:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     else:

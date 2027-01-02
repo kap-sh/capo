@@ -9,9 +9,9 @@ SearchTextList: TypeAlias = list["capo_connect.types.search_text.SearchText"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTextList) -> list:
+def _serialize_json(value: SearchTextList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: SearchTextList) -> list[Any]:
+def _redact_sensitive(value: SearchTextList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

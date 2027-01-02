@@ -18,14 +18,14 @@ class DescribeSecurityGroupReferencesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSecurityGroupReferencesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeSecurityGroupReferencesResult:
     out: DescribeSecurityGroupReferencesResult = {}  # type: ignore[typeddict-item]
     child_security_group_reference_set = el.find("securityGroupReferenceSet")
     if child_security_group_reference_set is not None:
         import capo_ec2.types.security_group_references
 
         out["security_group_reference_set"] = (
-            capo_ec2.types.security_group_references.deserialize_ec2_query(
+            capo_ec2.types.security_group_references._deserialize_ec2_query(
                 child_security_group_reference_set
             )
         )

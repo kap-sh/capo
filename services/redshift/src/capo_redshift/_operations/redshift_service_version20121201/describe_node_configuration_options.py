@@ -41,23 +41,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AccessToSnapshotDenied":
-            raise capo_redshift.errors.access_to_snapshot_denied_fault.AccessToSnapshotDeniedFault.from_query(
+            raise capo_redshift.errors.access_to_snapshot_denied_fault.AccessToSnapshotDeniedFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterSnapshotNotFound":
-            raise capo_redshift.errors.cluster_snapshot_not_found_fault.ClusterSnapshotNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_snapshot_not_found_fault.ClusterSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterSnapshotState":
-            raise capo_redshift.errors.invalid_cluster_snapshot_state_fault.InvalidClusterSnapshotStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_snapshot_state_fault.InvalidClusterSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_response(
 ) -> capo_redshift.types.node_configuration_options_message.NodeConfigurationOptionsMessage:
     root = fromstring(response.read())
     result = root.find("DescribeNodeConfigurationOptionsResult")
-    out: capo_redshift.types.node_configuration_options_message.NodeConfigurationOptionsMessage = capo_redshift.types.node_configuration_options_message.deserialize_query(
+    out: capo_redshift.types.node_configuration_options_message.NodeConfigurationOptionsMessage = capo_redshift.types.node_configuration_options_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -80,7 +80,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.node_configuration_options_message.NodeConfigurationOptionsMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeNodeConfigurationOptionsResult")
-    out: capo_redshift.types.node_configuration_options_message.NodeConfigurationOptionsMessage = capo_redshift.types.node_configuration_options_message.deserialize_query(
+    out: capo_redshift.types.node_configuration_options_message.NodeConfigurationOptionsMessage = capo_redshift.types.node_configuration_options_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -132,7 +132,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeNodeConfigurationOptions"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_node_configuration_options_message.serialize_query(
+    capo_redshift.types.describe_node_configuration_options_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

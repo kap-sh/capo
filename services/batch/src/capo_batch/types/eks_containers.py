@@ -9,21 +9,21 @@ EksContainers: TypeAlias = list["capo_batch.types.eks_container.EksContainer"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksContainers) -> list:
+def _serialize_json(value: EksContainers) -> list:
     import capo_batch.types.eks_container
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.eks_container.serialize_json(item))
+        out.append(capo_batch.types.eks_container._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EksContainers:
+def _deserialize_json(data: list) -> EksContainers:
     import capo_batch.types.eks_container
 
     out: EksContainers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.eks_container.deserialize_json(item))
+        out.append(capo_batch.types.eks_container._deserialize_json(item))
     return out

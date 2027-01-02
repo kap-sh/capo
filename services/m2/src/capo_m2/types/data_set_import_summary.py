@@ -22,7 +22,7 @@ class DataSetImportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSetImportSummary:
+def _deserialize_json(data: dict) -> DataSetImportSummary:
     out: DataSetImportSummary = {}  # type: ignore[typeddict-item]
     if data.get("total") is not None:
         out["total"] = data["total"]

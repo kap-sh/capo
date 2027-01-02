@@ -25,7 +25,7 @@ class MedicalScribeTranscriptSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalScribeTranscriptSegment:
+def _deserialize_json(data: dict) -> MedicalScribeTranscriptSegment:
     out: MedicalScribeTranscriptSegment = {}  # type: ignore[typeddict-item]
     if data.get("segmentId") is not None:
         out["segment_id"] = data["segmentId"]

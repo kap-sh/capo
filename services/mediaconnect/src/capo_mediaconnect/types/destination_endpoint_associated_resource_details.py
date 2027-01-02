@@ -32,12 +32,12 @@ DestinationEndpointAssociatedResourceDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DestinationEndpointAssociatedResourceDetails:
+def _deserialize_json(data: dict) -> DestinationEndpointAssociatedResourceDetails:
     if data.get("standard") is not None:
         import capo_mediaconnect.types.standard_destination_endpoint_associated_resource_details
 
         return {
-            "Standard": capo_mediaconnect.types.standard_destination_endpoint_associated_resource_details.deserialize_json(
+            "Standard": capo_mediaconnect.types.standard_destination_endpoint_associated_resource_details._deserialize_json(
                 data["standard"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DestinationEndpointAssociatedResourceDetails
         import capo_mediaconnect.types.router_input_destination_endpoint_associated_resource_details
 
         return {
-            "RouterInput": capo_mediaconnect.types.router_input_destination_endpoint_associated_resource_details.deserialize_json(
+            "RouterInput": capo_mediaconnect.types.router_input_destination_endpoint_associated_resource_details._deserialize_json(
                 data["routerInput"]
             )
         }

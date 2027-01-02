@@ -16,13 +16,13 @@ class DeleteDataProviderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteDataProviderResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteDataProviderResponse:
     out: DeleteDataProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataProvider") is not None:
         import capo_database_migration_service.types.data_provider
 
         out["data_provider"] = (
-            capo_database_migration_service.types.data_provider.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_provider._deserialize_aws_json_1_1(
                 data["DataProvider"]
             )
         )

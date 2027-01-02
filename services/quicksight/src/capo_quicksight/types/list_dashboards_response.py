@@ -24,13 +24,13 @@ class ListDashboardsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDashboardsResponse:
+def _deserialize_json(data: dict) -> ListDashboardsResponse:
     out: ListDashboardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardSummaryList") is not None:
         import capo_quicksight.types.dashboard_summary_list
 
         out["dashboard_summary_list"] = (
-            capo_quicksight.types.dashboard_summary_list.deserialize_json(
+            capo_quicksight.types.dashboard_summary_list._deserialize_json(
                 data["DashboardSummaryList"]
             )
         )

@@ -11,21 +11,21 @@ CapacityAssignmentsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityAssignmentsList) -> list:
+def _serialize_json(value: CapacityAssignmentsList) -> list:
     import capo_athena.types.capacity_assignment
 
     out: list = []
     for item in value:
-        out.append(capo_athena.types.capacity_assignment.serialize_json(item))
+        out.append(capo_athena.types.capacity_assignment._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CapacityAssignmentsList:
+def _deserialize_json(data: list) -> CapacityAssignmentsList:
     import capo_athena.types.capacity_assignment
 
     out: CapacityAssignmentsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.capacity_assignment.deserialize_json(item))
+        out.append(capo_athena.types.capacity_assignment._deserialize_json(item))
     return out

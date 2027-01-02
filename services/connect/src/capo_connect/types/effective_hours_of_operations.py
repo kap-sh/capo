@@ -21,7 +21,7 @@ class EffectiveHoursOfOperations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EffectiveHoursOfOperations:
+def _deserialize_json(data: dict) -> EffectiveHoursOfOperations:
     out: EffectiveHoursOfOperations = {}  # type: ignore[typeddict-item]
     if data.get("Date") is not None:
         out["date"] = data["Date"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> EffectiveHoursOfOperations:
         import capo_connect.types.operational_hours
 
         out["operational_hours"] = (
-            capo_connect.types.operational_hours.deserialize_json(
+            capo_connect.types.operational_hours._deserialize_json(
                 data["OperationalHours"]
             )
         )

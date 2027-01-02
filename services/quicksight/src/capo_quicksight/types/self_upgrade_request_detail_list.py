@@ -11,7 +11,7 @@ SelfUpgradeRequestDetailList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SelfUpgradeRequestDetailList:
+def _deserialize_json(data: list) -> SelfUpgradeRequestDetailList:
     import capo_quicksight.types.self_upgrade_request_detail
 
     out: SelfUpgradeRequestDetailList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SelfUpgradeRequestDetailList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.self_upgrade_request_detail.deserialize_json(item)
+            capo_quicksight.types.self_upgrade_request_detail._deserialize_json(item)
         )
     return out

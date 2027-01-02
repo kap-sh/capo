@@ -33,7 +33,7 @@ class CreateIdMappingTableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIdMappingTableInput) -> dict:
+def _serialize_json(value: CreateIdMappingTableInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -41,14 +41,14 @@ def serialize_json(value: CreateIdMappingTableInput) -> dict:
     import capo_cleanrooms.types.id_mapping_table_input_reference_config
 
     out["inputReferenceConfig"] = (
-        capo_cleanrooms.types.id_mapping_table_input_reference_config.serialize_json(
+        capo_cleanrooms.types.id_mapping_table_input_reference_config._serialize_json(
             value["input_reference_config"]
         )
     )
     if "tags" in value:
         import capo_cleanrooms.types.tag_map
 
-        out["tags"] = capo_cleanrooms.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanrooms.types.tag_map._serialize_json(value["tags"])
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
     return out

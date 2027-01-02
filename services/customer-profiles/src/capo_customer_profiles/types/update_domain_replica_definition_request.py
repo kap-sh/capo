@@ -20,7 +20,7 @@ class UpdateDomainReplicaDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainReplicaDefinitionRequest) -> dict:
+def _serialize_json(value: UpdateDomainReplicaDefinitionRequest) -> dict:
     out: dict = {}
     out["DeadLetterQueueUrl"] = value["dead_letter_queue_url"]
     return out

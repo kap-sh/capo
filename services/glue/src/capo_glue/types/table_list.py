@@ -9,12 +9,12 @@ TableList: TypeAlias = list["capo_glue.types.table.Table"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TableList:
+def _deserialize_aws_json_1_1(data: list) -> TableList:
     import capo_glue.types.table
 
     out: TableList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.table.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.table._deserialize_aws_json_1_1(item))
     return out

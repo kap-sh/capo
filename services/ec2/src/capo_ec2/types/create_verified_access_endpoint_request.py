@@ -78,7 +78,7 @@ class CreateVerifiedAccessEndpointRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateVerifiedAccessEndpointRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -94,13 +94,13 @@ def serialize_ec2_query(
     if "endpoint_type" in value:
         import capo_ec2.types.verified_access_endpoint_type
 
-        capo_ec2.types.verified_access_endpoint_type.serialize_ec2_query(
+        capo_ec2.types.verified_access_endpoint_type._serialize_ec2_query(
             value["endpoint_type"], pairs, f"{key_prefix}EndpointType"
         )
     if "attachment_type" in value:
         import capo_ec2.types.verified_access_endpoint_attachment_type
 
-        capo_ec2.types.verified_access_endpoint_attachment_type.serialize_ec2_query(
+        capo_ec2.types.verified_access_endpoint_attachment_type._serialize_ec2_query(
             value["attachment_type"], pairs, f"{key_prefix}AttachmentType"
         )
     if "domain_certificate_arn" in value:
@@ -118,19 +118,19 @@ def serialize_ec2_query(
     if "security_group_ids" in value:
         import capo_ec2.types.security_group_id_list
 
-        capo_ec2.types.security_group_id_list.serialize_ec2_query(
+        capo_ec2.types.security_group_id_list._serialize_ec2_query(
             value["security_group_ids"], pairs, f"{key_prefix}SecurityGroupId"
         )
     if "load_balancer_options" in value:
         import capo_ec2.types.create_verified_access_endpoint_load_balancer_options
 
-        capo_ec2.types.create_verified_access_endpoint_load_balancer_options.serialize_ec2_query(
+        capo_ec2.types.create_verified_access_endpoint_load_balancer_options._serialize_ec2_query(
             value["load_balancer_options"], pairs, f"{key_prefix}LoadBalancerOptions"
         )
     if "network_interface_options" in value:
         import capo_ec2.types.create_verified_access_endpoint_eni_options
 
-        capo_ec2.types.create_verified_access_endpoint_eni_options.serialize_ec2_query(
+        capo_ec2.types.create_verified_access_endpoint_eni_options._serialize_ec2_query(
             value["network_interface_options"],
             pairs,
             f"{key_prefix}NetworkInterfaceOptions",
@@ -142,7 +142,7 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "client_token" in value:
@@ -152,18 +152,18 @@ def serialize_ec2_query(
     if "sse_specification" in value:
         import capo_ec2.types.verified_access_sse_specification_request
 
-        capo_ec2.types.verified_access_sse_specification_request.serialize_ec2_query(
+        capo_ec2.types.verified_access_sse_specification_request._serialize_ec2_query(
             value["sse_specification"], pairs, f"{key_prefix}SseSpecification"
         )
     if "rds_options" in value:
         import capo_ec2.types.create_verified_access_endpoint_rds_options
 
-        capo_ec2.types.create_verified_access_endpoint_rds_options.serialize_ec2_query(
+        capo_ec2.types.create_verified_access_endpoint_rds_options._serialize_ec2_query(
             value["rds_options"], pairs, f"{key_prefix}RdsOptions"
         )
     if "cidr_options" in value:
         import capo_ec2.types.create_verified_access_endpoint_cidr_options
 
-        capo_ec2.types.create_verified_access_endpoint_cidr_options.serialize_ec2_query(
+        capo_ec2.types.create_verified_access_endpoint_cidr_options._serialize_ec2_query(
             value["cidr_options"], pairs, f"{key_prefix}CidrOptions"
         )

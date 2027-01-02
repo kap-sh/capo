@@ -11,7 +11,7 @@ class UpdateSnapshotCopyConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSnapshotCopyConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSnapshotCopyConfigurationRequest) -> dict:
     out: dict = {}
     out["snapshotCopyConfigurationId"] = value["snapshot_copy_configuration_id"]
     if "snapshot_retention_period" in value:

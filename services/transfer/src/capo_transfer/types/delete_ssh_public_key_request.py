@@ -20,7 +20,7 @@ class DeleteSshPublicKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSshPublicKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSshPublicKeyRequest) -> dict:
     out: dict = {}
     out["ServerId"] = value["server_id"]
     out["SshPublicKeyId"] = value["ssh_public_key_id"]

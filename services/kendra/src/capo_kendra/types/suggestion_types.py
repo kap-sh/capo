@@ -9,10 +9,10 @@ SuggestionTypes: TypeAlias = list["capo_kendra.types.suggestion_type.SuggestionT
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SuggestionTypes) -> list:
+def _serialize_aws_json_1_1(value: SuggestionTypes) -> list:
     import capo_kendra.types.suggestion_type
 
     out: list = []
     for item in value:
-        out.append(capo_kendra.types.suggestion_type.serialize_aws_json_1_1(item))
+        out.append(capo_kendra.types.suggestion_type._serialize_aws_json_1_1(item))
     return out

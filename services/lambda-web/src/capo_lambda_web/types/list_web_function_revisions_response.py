@@ -17,13 +17,13 @@ class ListWebFunctionRevisionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWebFunctionRevisionsResponse:
+def _deserialize_json(data: dict) -> ListWebFunctionRevisionsResponse:
     out: ListWebFunctionRevisionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("revisions") is not None:
         import capo_lambda_web.types.function_revision_summary_list
 
         out["revisions"] = (
-            capo_lambda_web.types.function_revision_summary_list.deserialize_json(
+            capo_lambda_web.types.function_revision_summary_list._deserialize_json(
                 data["revisions"]
             )
         )

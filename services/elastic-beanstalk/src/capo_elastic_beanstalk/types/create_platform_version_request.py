@@ -33,7 +33,7 @@ class CreatePlatformVersionRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreatePlatformVersionRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -41,7 +41,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}PlatformVersion", str(value["platform_version"])))
     import capo_elastic_beanstalk.types.s3_location
 
-    capo_elastic_beanstalk.types.s3_location.serialize_query(
+    capo_elastic_beanstalk.types.s3_location._serialize_query(
         value["platform_definition_bundle"],
         pairs,
         f"{key_prefix}PlatformDefinitionBundle",
@@ -51,12 +51,12 @@ def serialize_query(
     if "option_settings" in value:
         import capo_elastic_beanstalk.types.configuration_option_settings_list
 
-        capo_elastic_beanstalk.types.configuration_option_settings_list.serialize_query(
+        capo_elastic_beanstalk.types.configuration_option_settings_list._serialize_query(
             value["option_settings"], pairs, f"{key_prefix}OptionSettings"
         )
     if "tags" in value:
         import capo_elastic_beanstalk.types.tags
 
-        capo_elastic_beanstalk.types.tags.serialize_query(
+        capo_elastic_beanstalk.types.tags._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )

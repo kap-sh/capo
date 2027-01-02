@@ -95,7 +95,7 @@ class MonitorTopContributorsRow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MonitorTopContributorsRow:
+def _deserialize_json(data: dict) -> MonitorTopContributorsRow:
     out: MonitorTopContributorsRow = {}  # type: ignore[typeddict-item]
     if data.get("localIp") is not None:
         out["local_ip"] = data["localIp"]
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> MonitorTopContributorsRow:
         import capo_networkflowmonitor.types.destination_category
 
         out["destination_category"] = (
-            capo_networkflowmonitor.types.destination_category.deserialize_json(
+            capo_networkflowmonitor.types.destination_category._deserialize_json(
                 data["destinationCategory"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> MonitorTopContributorsRow:
         import capo_networkflowmonitor.types.traversed_constructs_list
 
         out["traversed_constructs"] = (
-            capo_networkflowmonitor.types.traversed_constructs_list.deserialize_json(
+            capo_networkflowmonitor.types.traversed_constructs_list._deserialize_json(
                 data["traversedConstructs"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> MonitorTopContributorsRow:
         import capo_networkflowmonitor.types.kubernetes_metadata
 
         out["kubernetes_metadata"] = (
-            capo_networkflowmonitor.types.kubernetes_metadata.deserialize_json(
+            capo_networkflowmonitor.types.kubernetes_metadata._deserialize_json(
                 data["kubernetesMetadata"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> MonitorTopContributorsRow:
         import capo_networkflowmonitor.types.additional_flow_info
 
         out["additional_flow_info"] = (
-            capo_networkflowmonitor.types.additional_flow_info.deserialize_json(
+            capo_networkflowmonitor.types.additional_flow_info._deserialize_json(
                 data["additionalFlowInfo"]
             )
         )

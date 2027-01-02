@@ -11,12 +11,12 @@ SubscriptionRecordList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubscriptionRecordList:
+def _deserialize_json(data: list) -> SubscriptionRecordList:
     import capo_appmonetization.types.subscription
 
     out: SubscriptionRecordList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appmonetization.types.subscription.deserialize_json(item))
+        out.append(capo_appmonetization.types.subscription._deserialize_json(item))
     return out

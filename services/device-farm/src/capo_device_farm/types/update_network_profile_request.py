@@ -45,7 +45,7 @@ class UpdateNetworkProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateNetworkProfileRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateNetworkProfileRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "name" in value:
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: UpdateNetworkProfileRequest) -> dict:
         import capo_device_farm.types.network_profile_type
 
         out["type"] = (
-            capo_device_farm.types.network_profile_type.serialize_aws_json_1_1(
+            capo_device_farm.types.network_profile_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )

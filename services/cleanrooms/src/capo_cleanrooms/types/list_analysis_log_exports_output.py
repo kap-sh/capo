@@ -17,7 +17,7 @@ class ListAnalysisLogExportsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAnalysisLogExportsOutput:
+def _deserialize_json(data: dict) -> ListAnalysisLogExportsOutput:
     out: ListAnalysisLogExportsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListAnalysisLogExportsOutput:
         import capo_cleanrooms.types.analysis_log_export_summary_list
 
         out["analysis_log_exports"] = (
-            capo_cleanrooms.types.analysis_log_export_summary_list.deserialize_json(
+            capo_cleanrooms.types.analysis_log_export_summary_list._deserialize_json(
                 data["analysisLogExports"]
             )
         )

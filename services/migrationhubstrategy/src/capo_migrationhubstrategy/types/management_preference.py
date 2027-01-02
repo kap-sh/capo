@@ -38,7 +38,7 @@ ManagementPreference: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagementPreference) -> dict:
+def _serialize_json(value: ManagementPreference) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ManagementPreference: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_json(value: ManagementPreference) -> dict:
         import capo_migrationhubstrategy.types.aws_managed_resources
 
         return {
-            "awsManagedResources": capo_migrationhubstrategy.types.aws_managed_resources.serialize_json(
+            "awsManagedResources": capo_migrationhubstrategy.types.aws_managed_resources._serialize_json(
                 value["awsManagedResources"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_json(value: ManagementPreference) -> dict:
         import capo_migrationhubstrategy.types.self_manage_resources
 
         return {
-            "selfManageResources": capo_migrationhubstrategy.types.self_manage_resources.serialize_json(
+            "selfManageResources": capo_migrationhubstrategy.types.self_manage_resources._serialize_json(
                 value["selfManageResources"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: ManagementPreference) -> dict:
         import capo_migrationhubstrategy.types.no_management_preference
 
         return {
-            "noPreference": capo_migrationhubstrategy.types.no_management_preference.serialize_json(
+            "noPreference": capo_migrationhubstrategy.types.no_management_preference._serialize_json(
                 value["noPreference"]
             )
         }
@@ -71,12 +71,12 @@ def serialize_json(value: ManagementPreference) -> dict:
         raise SerializationError("ManagementPreference: no variant present")
 
 
-def deserialize_json(data: dict) -> ManagementPreference:
+def _deserialize_json(data: dict) -> ManagementPreference:
     if data.get("awsManagedResources") is not None:
         import capo_migrationhubstrategy.types.aws_managed_resources
 
         return {
-            "awsManagedResources": capo_migrationhubstrategy.types.aws_managed_resources.deserialize_json(
+            "awsManagedResources": capo_migrationhubstrategy.types.aws_managed_resources._deserialize_json(
                 data["awsManagedResources"]
             )
         }
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> ManagementPreference:
         import capo_migrationhubstrategy.types.self_manage_resources
 
         return {
-            "selfManageResources": capo_migrationhubstrategy.types.self_manage_resources.deserialize_json(
+            "selfManageResources": capo_migrationhubstrategy.types.self_manage_resources._deserialize_json(
                 data["selfManageResources"]
             )
         }
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> ManagementPreference:
         import capo_migrationhubstrategy.types.no_management_preference
 
         return {
-            "noPreference": capo_migrationhubstrategy.types.no_management_preference.deserialize_json(
+            "noPreference": capo_migrationhubstrategy.types.no_management_preference._deserialize_json(
                 data["noPreference"]
             )
         }

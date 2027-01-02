@@ -19,14 +19,14 @@ class ManagedSearchBedrockRerankingModelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedSearchBedrockRerankingModelConfiguration) -> dict:
+def _serialize_json(value: ManagedSearchBedrockRerankingModelConfiguration) -> dict:
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     if "additional_model_request_fields" in value:
         import capo_bedrock_agent_runtime.types.additional_model_request_fields
 
         out["additionalModelRequestFields"] = (
-            capo_bedrock_agent_runtime.types.additional_model_request_fields.serialize_json(
+            capo_bedrock_agent_runtime.types.additional_model_request_fields._serialize_json(
                 value["additional_model_request_fields"]
             )
         )

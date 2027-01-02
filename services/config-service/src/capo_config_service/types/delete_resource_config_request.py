@@ -17,7 +17,7 @@ class DeleteResourceConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteResourceConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteResourceConfigRequest) -> dict:
     out: dict = {}
     out["ResourceType"] = value["resource_type"]
     out["ResourceId"] = value["resource_id"]

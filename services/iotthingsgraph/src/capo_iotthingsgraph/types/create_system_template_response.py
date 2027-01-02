@@ -16,13 +16,13 @@ class CreateSystemTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateSystemTemplateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateSystemTemplateResponse:
     out: CreateSystemTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("summary") is not None:
         import capo_iotthingsgraph.types.system_template_summary
 
         out["summary"] = (
-            capo_iotthingsgraph.types.system_template_summary.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.system_template_summary._deserialize_aws_json_1_1(
                 data["summary"]
             )
         )

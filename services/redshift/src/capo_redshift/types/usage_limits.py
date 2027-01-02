@@ -11,19 +11,19 @@ UsageLimits: TypeAlias = list["capo_redshift.types.usage_limit.UsageLimit"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UsageLimits:
+def _deserialize_query(el: Element) -> UsageLimits:
     import capo_redshift.types.usage_limit
 
     out: UsageLimits = []
     for child in el.findall("member"):
-        out.append(capo_redshift.types.usage_limit.deserialize_query(child))
+        out.append(capo_redshift.types.usage_limit._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> UsageLimits:
+def _deserialize_query_flat(parent: Element, tag: str) -> UsageLimits:
     import capo_redshift.types.usage_limit
 
     out: UsageLimits = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.usage_limit.deserialize_query(child))
+        out.append(capo_redshift.types.usage_limit._deserialize_query(child))
     return out

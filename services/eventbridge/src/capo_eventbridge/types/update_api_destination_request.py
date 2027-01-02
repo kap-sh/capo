@@ -37,7 +37,7 @@ class UpdateApiDestinationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateApiDestinationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateApiDestinationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: UpdateApiDestinationRequest) -> dict:
         import capo_eventbridge.types.api_destination_http_method
 
         out["HttpMethod"] = (
-            capo_eventbridge.types.api_destination_http_method.serialize_aws_json_1_1(
+            capo_eventbridge.types.api_destination_http_method._serialize_aws_json_1_1(
                 value["http_method"]
             )
         )

@@ -15,10 +15,10 @@ AttackPropertyIdentifier: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> AttackPropertyIdentifier:
+def _deserialize_aws_json_1_1(data: str) -> AttackPropertyIdentifier:
     return cast(AttackPropertyIdentifier, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AttackPropertyIdentifier:
+def _deserialize_cbor(data: str) -> AttackPropertyIdentifier:
     return cast(AttackPropertyIdentifier, data)

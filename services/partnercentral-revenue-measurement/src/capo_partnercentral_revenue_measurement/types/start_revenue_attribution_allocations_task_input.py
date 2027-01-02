@@ -32,12 +32,12 @@ class StartRevenueAttributionAllocationsTaskInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartRevenueAttributionAllocationsTaskInput) -> dict:
+def _serialize_cbor(value: StartRevenueAttributionAllocationsTaskInput) -> dict:
     out: dict = {}
     import capo_partnercentral_revenue_measurement.types.catalog_name
 
     out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.catalog_name._serialize_cbor(
             value["catalog"]
         )
     )
@@ -46,7 +46,7 @@ def serialize_cbor(value: StartRevenueAttributionAllocationsTaskInput) -> dict:
     import capo_partnercentral_revenue_measurement.types.revenue_share_allocation_change_list
 
     out["RevenueShareAllocations"] = (
-        capo_partnercentral_revenue_measurement.types.revenue_share_allocation_change_list.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.revenue_share_allocation_change_list._serialize_cbor(
             value["revenue_share_allocations"]
         )
     )
@@ -57,7 +57,7 @@ def serialize_cbor(value: StartRevenueAttributionAllocationsTaskInput) -> dict:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: StartRevenueAttributionAllocationsTaskInput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -65,7 +65,7 @@ def redact_sensitive(
         import capo_partnercentral_revenue_measurement.types.revenue_share_allocation_change_list
 
         out["revenue_share_allocations"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_allocation_change_list.redact_sensitive(
+            capo_partnercentral_revenue_measurement.types.revenue_share_allocation_change_list._redact_sensitive(
                 value["revenue_share_allocations"]
             )
         )

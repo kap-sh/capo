@@ -26,7 +26,7 @@ class RemediationStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationStep:
+def _deserialize_json(data: dict) -> RemediationStep:
     out: RemediationStep = {}  # type: ignore[typeddict-item]
     if data.get("Phase") is not None:
         out["phase"] = data["Phase"]

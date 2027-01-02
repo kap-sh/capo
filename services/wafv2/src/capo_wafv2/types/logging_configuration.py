@@ -34,45 +34,47 @@ class LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoggingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LoggingConfiguration) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_wafv2.types.log_destination_configs
 
     out["LogDestinationConfigs"] = (
-        capo_wafv2.types.log_destination_configs.serialize_aws_json_1_1(
+        capo_wafv2.types.log_destination_configs._serialize_aws_json_1_1(
             value["log_destination_configs"]
         )
     )
     if "redacted_fields" in value:
         import capo_wafv2.types.redacted_fields
 
-        out["RedactedFields"] = capo_wafv2.types.redacted_fields.serialize_aws_json_1_1(
-            value["redacted_fields"]
+        out["RedactedFields"] = (
+            capo_wafv2.types.redacted_fields._serialize_aws_json_1_1(
+                value["redacted_fields"]
+            )
         )
     out["ManagedByFirewallManager"] = value.get("managed_by_firewall_manager", False)
     if "logging_filter" in value:
         import capo_wafv2.types.logging_filter
 
-        out["LoggingFilter"] = capo_wafv2.types.logging_filter.serialize_aws_json_1_1(
+        out["LoggingFilter"] = capo_wafv2.types.logging_filter._serialize_aws_json_1_1(
             value["logging_filter"]
         )
     if "log_type" in value:
         import capo_wafv2.types.log_type
 
-        out["LogType"] = capo_wafv2.types.log_type.serialize_aws_json_1_1(
+        out["LogType"] = capo_wafv2.types.log_type._serialize_aws_json_1_1(
             value["log_type"]
         )
     if "log_scope" in value:
         import capo_wafv2.types.log_scope
 
-        out["LogScope"] = capo_wafv2.types.log_scope.serialize_aws_json_1_1(
+        out["LogScope"] = capo_wafv2.types.log_scope._serialize_aws_json_1_1(
             value["log_scope"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LoggingConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LoggingConfiguration:
     out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -82,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoggingConfiguration:
         import capo_wafv2.types.log_destination_configs
 
         out["log_destination_configs"] = (
-            capo_wafv2.types.log_destination_configs.deserialize_aws_json_1_1(
+            capo_wafv2.types.log_destination_configs._deserialize_aws_json_1_1(
                 data["LogDestinationConfigs"]
             )
         )
@@ -92,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoggingConfiguration:
         import capo_wafv2.types.redacted_fields
 
         out["redacted_fields"] = (
-            capo_wafv2.types.redacted_fields.deserialize_aws_json_1_1(
+            capo_wafv2.types.redacted_fields._deserialize_aws_json_1_1(
                 data["RedactedFields"]
             )
         )
@@ -104,20 +106,20 @@ def deserialize_aws_json_1_1(data: dict) -> LoggingConfiguration:
         import capo_wafv2.types.logging_filter
 
         out["logging_filter"] = (
-            capo_wafv2.types.logging_filter.deserialize_aws_json_1_1(
+            capo_wafv2.types.logging_filter._deserialize_aws_json_1_1(
                 data["LoggingFilter"]
             )
         )
     if data.get("LogType") is not None:
         import capo_wafv2.types.log_type
 
-        out["log_type"] = capo_wafv2.types.log_type.deserialize_aws_json_1_1(
+        out["log_type"] = capo_wafv2.types.log_type._deserialize_aws_json_1_1(
             data["LogType"]
         )
     if data.get("LogScope") is not None:
         import capo_wafv2.types.log_scope
 
-        out["log_scope"] = capo_wafv2.types.log_scope.deserialize_aws_json_1_1(
+        out["log_scope"] = capo_wafv2.types.log_scope._deserialize_aws_json_1_1(
             data["LogScope"]
         )
     return out

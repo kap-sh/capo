@@ -34,15 +34,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LimitExceeded":
-            raise capo_iam.errors.limit_exceeded_exception.LimitExceededException.from_query(
+            raise capo_iam.errors.limit_exceeded_exception.LimitExceededException._from_query(
                 error_el, message, response=response
             )
         case "NoSuchEntity":
-            raise capo_iam.errors.no_such_entity_exception.NoSuchEntityException.from_query(
+            raise capo_iam.errors.no_such_entity_exception.NoSuchEntityException._from_query(
                 error_el, message, response=response
             )
         case "ServiceFailure":
-            raise capo_iam.errors.service_failure_exception.ServiceFailureException.from_query(
+            raise capo_iam.errors.service_failure_exception.ServiceFailureException._from_query(
                 error_el, message, response=response
             )
         case _:

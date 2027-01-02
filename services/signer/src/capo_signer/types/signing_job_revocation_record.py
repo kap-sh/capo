@@ -19,14 +19,14 @@ class SigningJobRevocationRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SigningJobRevocationRecord:
+def _deserialize_json(data: dict) -> SigningJobRevocationRecord:
     out: SigningJobRevocationRecord = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
         out["reason"] = data["reason"]
     if data.get("revokedAt") is not None:
         import capo_signer.types.timestamp
 
-        out["revoked_at"] = capo_signer.types.timestamp.deserialize_json(
+        out["revoked_at"] = capo_signer.types.timestamp._deserialize_json(
             data["revokedAt"]
         )
     if data.get("revokedBy") is not None:

@@ -24,7 +24,7 @@ Rule: TypeAlias = RuleTelemetryRuleMember | RuleSloRuleMember | UnknownUnionMemb
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Rule) -> dict:
+def _serialize_cbor(value: Rule) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Rule: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_cbor(value: Rule) -> dict:
         import capo_cloudwatchomni.types.telemetry_rule
 
         return {
-            "telemetryRule": capo_cloudwatchomni.types.telemetry_rule.serialize_cbor(
+            "telemetryRule": capo_cloudwatchomni.types.telemetry_rule._serialize_cbor(
                 value["telemetryRule"]
             )
         }
@@ -41,7 +41,7 @@ def serialize_cbor(value: Rule) -> dict:
         import capo_cloudwatchomni.types.slo_rule
 
         return {
-            "sloRule": capo_cloudwatchomni.types.slo_rule.serialize_cbor(
+            "sloRule": capo_cloudwatchomni.types.slo_rule._serialize_cbor(
                 value["sloRule"]
             )
         }
@@ -49,12 +49,12 @@ def serialize_cbor(value: Rule) -> dict:
         raise SerializationError("Rule: no variant present")
 
 
-def deserialize_cbor(data: dict) -> Rule:
+def _deserialize_cbor(data: dict) -> Rule:
     if data.get("telemetryRule") is not None:
         import capo_cloudwatchomni.types.telemetry_rule
 
         return {
-            "telemetryRule": capo_cloudwatchomni.types.telemetry_rule.deserialize_cbor(
+            "telemetryRule": capo_cloudwatchomni.types.telemetry_rule._deserialize_cbor(
                 data["telemetryRule"]
             )
         }
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> Rule:
         import capo_cloudwatchomni.types.slo_rule
 
         return {
-            "sloRule": capo_cloudwatchomni.types.slo_rule.deserialize_cbor(
+            "sloRule": capo_cloudwatchomni.types.slo_rule._deserialize_cbor(
                 data["sloRule"]
             )
         }

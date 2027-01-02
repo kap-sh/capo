@@ -14,7 +14,7 @@ class UserJobsFirst(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserJobsFirst) -> dict:
+def _serialize_json(value: UserJobsFirst) -> dict:
     out: dict = {}
     out["userIdentityId"] = value["user_identity_id"]
     return out

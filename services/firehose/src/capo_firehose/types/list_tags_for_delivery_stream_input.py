@@ -22,7 +22,7 @@ class ListTagsForDeliveryStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForDeliveryStreamInput) -> dict:
+def _serialize_aws_json_1_1(value: ListTagsForDeliveryStreamInput) -> dict:
     out: dict = {}
     out["DeliveryStreamName"] = value["delivery_stream_name"]
     if "exclusive_start_tag_key" in value:

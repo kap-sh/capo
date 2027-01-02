@@ -12,5 +12,5 @@ IndexStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IndexStatus:
+def _deserialize_json(data: str) -> IndexStatus:
     return cast(IndexStatus, data)

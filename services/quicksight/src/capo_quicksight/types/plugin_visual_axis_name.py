@@ -9,9 +9,9 @@ PluginVisualAxisName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginVisualAxisName) -> str:
+def _serialize_json(value: PluginVisualAxisName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PluginVisualAxisName:
+def _deserialize_json(data: str) -> PluginVisualAxisName:
     return cast(PluginVisualAxisName, data)

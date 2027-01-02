@@ -17,14 +17,14 @@ class CurrentPinAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CurrentPinAttributes) -> dict:
+def _serialize_json(value: CurrentPinAttributes) -> dict:
     out: dict = {}
     out["CurrentPinPekIdentifier"] = value["current_pin_pek_identifier"]
     out["CurrentEncryptedPinBlock"] = value["current_encrypted_pin_block"]
     return out
 
 
-def redact_sensitive(value: CurrentPinAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: CurrentPinAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "current_encrypted_pin_block" in value:
         out["current_encrypted_pin_block"] = "*** Sensitive Data Redacted ***"

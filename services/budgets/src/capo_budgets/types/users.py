@@ -9,9 +9,9 @@ Users: TypeAlias = list["capo_budgets.types.user.User"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Users) -> list:
+def _serialize_aws_json_1_1(value: Users) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> Users:
+def _deserialize_aws_json_1_1(data: list) -> Users:
     return [item for item in data if item is not None]

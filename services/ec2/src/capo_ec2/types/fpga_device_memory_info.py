@@ -18,7 +18,7 @@ class FpgaDeviceMemoryInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FpgaDeviceMemoryInfo:
+def _deserialize_ec2_query(el: Element) -> FpgaDeviceMemoryInfo:
     out: FpgaDeviceMemoryInfo = {}  # type: ignore[typeddict-item]
     child_size_in_mi_b = el.find("sizeInMiB")
     if child_size_in_mi_b is not None:

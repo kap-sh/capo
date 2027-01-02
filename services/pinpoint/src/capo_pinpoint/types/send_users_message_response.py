@@ -21,7 +21,7 @@ class SendUsersMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendUsersMessageResponse:
+def _deserialize_json(data: dict) -> SendUsersMessageResponse:
     out: SendUsersMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> SendUsersMessageResponse:
         import capo_pinpoint.types.map_of_map_of_endpoint_message_result
 
         out["result"] = (
-            capo_pinpoint.types.map_of_map_of_endpoint_message_result.deserialize_json(
+            capo_pinpoint.types.map_of_map_of_endpoint_message_result._deserialize_json(
                 data["Result"]
             )
         )

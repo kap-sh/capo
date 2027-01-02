@@ -26,7 +26,7 @@ class Ipv6Pool(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Ipv6Pool:
+def _deserialize_ec2_query(el: Element) -> Ipv6Pool:
     out: Ipv6Pool = {}  # type: ignore[typeddict-item]
     child_pool_id = el.find("poolId")
     if child_pool_id is not None:
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> Ipv6Pool:
         import capo_ec2.types.pool_cidr_blocks_set
 
         out["pool_cidr_blocks"] = (
-            capo_ec2.types.pool_cidr_blocks_set.deserialize_ec2_query(
+            capo_ec2.types.pool_cidr_blocks_set._deserialize_ec2_query(
                 child_pool_cidr_blocks
             )
         )
@@ -47,5 +47,5 @@ def deserialize_ec2_query(el: Element) -> Ipv6Pool:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

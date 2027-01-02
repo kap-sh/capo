@@ -9,10 +9,10 @@ __listOfTag: TypeAlias = list["capo_serverlessapplicationrepository.types.tag.Ta
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfTag) -> list:
+def _serialize_json(value: __listOfTag) -> list:
     import capo_serverlessapplicationrepository.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_serverlessapplicationrepository.types.tag.serialize_json(item))
+        out.append(capo_serverlessapplicationrepository.types.tag._serialize_json(item))
     return out

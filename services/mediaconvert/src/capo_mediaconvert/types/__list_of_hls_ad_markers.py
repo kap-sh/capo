@@ -11,21 +11,21 @@ __listOfHlsAdMarkers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfHlsAdMarkers) -> list:
+def _serialize_json(value: __listOfHlsAdMarkers) -> list:
     import capo_mediaconvert.types.hls_ad_markers
 
     out: list = []
     for item in value:
-        out.append(capo_mediaconvert.types.hls_ad_markers.serialize_json(item))
+        out.append(capo_mediaconvert.types.hls_ad_markers._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfHlsAdMarkers:
+def _deserialize_json(data: list) -> __listOfHlsAdMarkers:
     import capo_mediaconvert.types.hls_ad_markers
 
     out: __listOfHlsAdMarkers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.hls_ad_markers.deserialize_json(item))
+        out.append(capo_mediaconvert.types.hls_ad_markers._deserialize_json(item))
     return out

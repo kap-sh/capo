@@ -22,7 +22,7 @@ class SendMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendMessageResponse:
+def _deserialize_json(data: dict) -> SendMessageResponse:
     out: SendMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestMessageId") is not None:
         out["request_message_id"] = data["requestMessageId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> SendMessageResponse:
         import capo_qconnect.types.message_configuration
 
         out["configuration"] = (
-            capo_qconnect.types.message_configuration.deserialize_json(
+            capo_qconnect.types.message_configuration._deserialize_json(
                 data["configuration"]
             )
         )

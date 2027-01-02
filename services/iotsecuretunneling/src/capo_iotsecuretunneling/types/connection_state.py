@@ -19,13 +19,13 @@ class ConnectionState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConnectionState:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionState:
     out: ConnectionState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_iotsecuretunneling.types.connection_status
 
         out["status"] = (
-            capo_iotsecuretunneling.types.connection_status.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.connection_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionState:
         import capo_iotsecuretunneling.types.date_type
 
         out["last_updated_at"] = (
-            capo_iotsecuretunneling.types.date_type.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.date_type._deserialize_aws_json_1_1(
                 data["lastUpdatedAt"]
             )
         )

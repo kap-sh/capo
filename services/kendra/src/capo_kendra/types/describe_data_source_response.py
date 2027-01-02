@@ -61,7 +61,7 @@ class DescribeDataSourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDataSourceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDataSourceResponse:
     out: DescribeDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -72,14 +72,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDataSourceResponse:
     if data.get("Type") is not None:
         import capo_kendra.types.data_source_type
 
-        out["type"] = capo_kendra.types.data_source_type.deserialize_aws_json_1_1(
+        out["type"] = capo_kendra.types.data_source_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Configuration") is not None:
         import capo_kendra.types.data_source_configuration
 
         out["configuration"] = (
-            capo_kendra.types.data_source_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_configuration._deserialize_aws_json_1_1(
                 data["Configuration"]
             )
         )
@@ -87,20 +87,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDataSourceResponse:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_kendra.types.data_source_vpc_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._deserialize_aws_json_1_1(
                 data["VpcConfiguration"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["created_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["updated_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("Description") is not None:
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDataSourceResponse:
     if data.get("Status") is not None:
         import capo_kendra.types.data_source_status
 
-        out["status"] = capo_kendra.types.data_source_status.deserialize_aws_json_1_1(
+        out["status"] = capo_kendra.types.data_source_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Schedule") is not None:
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDataSourceResponse:
         import capo_kendra.types.custom_document_enrichment_configuration
 
         out["custom_document_enrichment_configuration"] = (
-            capo_kendra.types.custom_document_enrichment_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.custom_document_enrichment_configuration._deserialize_aws_json_1_1(
                 data["CustomDocumentEnrichmentConfiguration"]
             )
         )

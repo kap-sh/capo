@@ -17,12 +17,12 @@ class DescribeSourceNetworksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeSourceNetworksResponse:
+def _deserialize_json(data: dict) -> DescribeSourceNetworksResponse:
     out: DescribeSourceNetworksResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_drs.types.source_networks_list
 
-        out["items"] = capo_drs.types.source_networks_list.deserialize_json(
+        out["items"] = capo_drs.types.source_networks_list._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> DescribeSourceNetworksResponse:
     return out
 
 
-def redact_sensitive(value: DescribeSourceNetworksResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeSourceNetworksResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_drs.types.source_networks_list
 
-        out["items"] = capo_drs.types.source_networks_list.redact_sensitive(
+        out["items"] = capo_drs.types.source_networks_list._redact_sensitive(
             value["items"]
         )
     return out

@@ -21,7 +21,7 @@ class RegionSetupInProgressException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegionSetupInProgressException_:
+def _deserialize_aws_json_1_1(data: dict) -> RegionSetupInProgressException_:
     out: RegionSetupInProgressException_ = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]
@@ -57,7 +57,7 @@ class RegionSetupInProgressException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "RegionSetupInProgressException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

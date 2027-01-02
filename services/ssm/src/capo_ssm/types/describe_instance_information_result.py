@@ -19,13 +19,13 @@ class DescribeInstanceInformationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceInformationResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInstanceInformationResult:
     out: DescribeInstanceInformationResult = {}  # type: ignore[typeddict-item]
     if data.get("InstanceInformationList") is not None:
         import capo_ssm.types.instance_information_list
 
         out["instance_information_list"] = (
-            capo_ssm.types.instance_information_list.deserialize_aws_json_1_1(
+            capo_ssm.types.instance_information_list._deserialize_aws_json_1_1(
                 data["InstanceInformationList"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceInformationResult:
     return out
 
 
-def redact_sensitive(value: DescribeInstanceInformationResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeInstanceInformationResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_information_list" in value:
         import capo_ssm.types.instance_information_list
 
         out["instance_information_list"] = (
-            capo_ssm.types.instance_information_list.redact_sensitive(
+            capo_ssm.types.instance_information_list._redact_sensitive(
                 value["instance_information_list"]
             )
         )

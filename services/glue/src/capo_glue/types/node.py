@@ -32,12 +32,12 @@ class Node(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Node:
+def _deserialize_aws_json_1_1(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_glue.types.node_type
 
-        out["type"] = capo_glue.types.node_type.deserialize_aws_json_1_1(data["Type"])
+        out["type"] = capo_glue.types.node_type._deserialize_aws_json_1_1(data["Type"])
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("UniqueId") is not None:
@@ -46,21 +46,21 @@ def deserialize_aws_json_1_1(data: dict) -> Node:
         import capo_glue.types.trigger_node_details
 
         out["trigger_details"] = (
-            capo_glue.types.trigger_node_details.deserialize_aws_json_1_1(
+            capo_glue.types.trigger_node_details._deserialize_aws_json_1_1(
                 data["TriggerDetails"]
             )
         )
     if data.get("JobDetails") is not None:
         import capo_glue.types.job_node_details
 
-        out["job_details"] = capo_glue.types.job_node_details.deserialize_aws_json_1_1(
+        out["job_details"] = capo_glue.types.job_node_details._deserialize_aws_json_1_1(
             data["JobDetails"]
         )
     if data.get("CrawlerDetails") is not None:
         import capo_glue.types.crawler_node_details
 
         out["crawler_details"] = (
-            capo_glue.types.crawler_node_details.deserialize_aws_json_1_1(
+            capo_glue.types.crawler_node_details._deserialize_aws_json_1_1(
                 data["CrawlerDetails"]
             )
         )

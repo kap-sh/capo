@@ -49,7 +49,7 @@ class PutScalingPolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutScalingPolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: PutScalingPolicyInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: PutScalingPolicyInput) -> dict:
         import capo_gamelift.types.scaling_adjustment_type
 
         out["ScalingAdjustmentType"] = (
-            capo_gamelift.types.scaling_adjustment_type.serialize_aws_json_1_1(
+            capo_gamelift.types.scaling_adjustment_type._serialize_aws_json_1_1(
                 value["scaling_adjustment_type"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: PutScalingPolicyInput) -> dict:
         import capo_gamelift.types.comparison_operator_type
 
         out["ComparisonOperator"] = (
-            capo_gamelift.types.comparison_operator_type.serialize_aws_json_1_1(
+            capo_gamelift.types.comparison_operator_type._serialize_aws_json_1_1(
                 value["comparison_operator"]
             )
         )
@@ -88,20 +88,20 @@ def serialize_aws_json_1_1(value: PutScalingPolicyInput) -> dict:
     if "metric_name" in value:
         import capo_gamelift.types.metric_name
 
-        out["MetricName"] = capo_gamelift.types.metric_name.serialize_aws_json_1_1(
+        out["MetricName"] = capo_gamelift.types.metric_name._serialize_aws_json_1_1(
             value["metric_name"]
         )
     if "policy_type" in value:
         import capo_gamelift.types.policy_type
 
-        out["PolicyType"] = capo_gamelift.types.policy_type.serialize_aws_json_1_1(
+        out["PolicyType"] = capo_gamelift.types.policy_type._serialize_aws_json_1_1(
             value["policy_type"]
         )
     if "target_configuration" in value:
         import capo_gamelift.types.target_configuration
 
         out["TargetConfiguration"] = (
-            capo_gamelift.types.target_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.target_configuration._serialize_aws_json_1_1(
                 value["target_configuration"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_aws_json_1_1(value: PutScalingPolicyInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutScalingPolicyInput) -> dict:
+def _serialize_cbor(value: PutScalingPolicyInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -121,7 +121,7 @@ def serialize_cbor(value: PutScalingPolicyInput) -> dict:
         import capo_gamelift.types.scaling_adjustment_type
 
         out["ScalingAdjustmentType"] = (
-            capo_gamelift.types.scaling_adjustment_type.serialize_cbor(
+            capo_gamelift.types.scaling_adjustment_type._serialize_cbor(
                 value["scaling_adjustment_type"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_cbor(value: PutScalingPolicyInput) -> dict:
         import capo_gamelift.types.comparison_operator_type
 
         out["ComparisonOperator"] = (
-            capo_gamelift.types.comparison_operator_type.serialize_cbor(
+            capo_gamelift.types.comparison_operator_type._serialize_cbor(
                 value["comparison_operator"]
             )
         )
@@ -140,20 +140,20 @@ def serialize_cbor(value: PutScalingPolicyInput) -> dict:
     if "metric_name" in value:
         import capo_gamelift.types.metric_name
 
-        out["MetricName"] = capo_gamelift.types.metric_name.serialize_cbor(
+        out["MetricName"] = capo_gamelift.types.metric_name._serialize_cbor(
             value["metric_name"]
         )
     if "policy_type" in value:
         import capo_gamelift.types.policy_type
 
-        out["PolicyType"] = capo_gamelift.types.policy_type.serialize_cbor(
+        out["PolicyType"] = capo_gamelift.types.policy_type._serialize_cbor(
             value["policy_type"]
         )
     if "target_configuration" in value:
         import capo_gamelift.types.target_configuration
 
         out["TargetConfiguration"] = (
-            capo_gamelift.types.target_configuration.serialize_cbor(
+            capo_gamelift.types.target_configuration._serialize_cbor(
                 value["target_configuration"]
             )
         )

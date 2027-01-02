@@ -29,7 +29,7 @@ class RegistrationVersionInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionInformation:
+def _deserialize_aws_json_1_0(data: dict) -> RegistrationVersionInformation:
     out: RegistrationVersionInformation = {}  # type: ignore[typeddict-item]
     if data.get("VersionNumber") is not None:
         out["version_number"] = data["VersionNumber"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionInformation:
         import capo_pinpoint_sms_voice_v2.types.registration_version_status_history
 
         out["registration_version_status_history"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_version_status_history.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_version_status_history._deserialize_aws_json_1_0(
                 data["RegistrationVersionStatusHistory"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationVersionInformation:
         import capo_pinpoint_sms_voice_v2.types.registration_denied_reason_information_list
 
         out["denied_reasons"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_denied_reason_information_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_denied_reason_information_list._deserialize_aws_json_1_0(
                 data["DeniedReasons"]
             )
         )

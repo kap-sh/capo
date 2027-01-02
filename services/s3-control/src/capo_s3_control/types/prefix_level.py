@@ -19,23 +19,23 @@ class PrefixLevel(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PrefixLevel, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PrefixLevel, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.prefix_level_storage_metrics
 
-    capo_s3_control.types.prefix_level_storage_metrics.serialize_xml(
+    capo_s3_control.types.prefix_level_storage_metrics._serialize_xml(
         value["storage_metrics"], el, "StorageMetrics"
     )
 
 
-def deserialize_xml(el: Element) -> PrefixLevel:
+def _deserialize_xml(el: Element) -> PrefixLevel:
     out: PrefixLevel = {}  # type: ignore[typeddict-item]
     child_storage_metrics = el.find("StorageMetrics")
     if child_storage_metrics is not None:
         import capo_s3_control.types.prefix_level_storage_metrics
 
         out["storage_metrics"] = (
-            capo_s3_control.types.prefix_level_storage_metrics.deserialize_xml(
+            capo_s3_control.types.prefix_level_storage_metrics._deserialize_xml(
                 child_storage_metrics
             )
         )

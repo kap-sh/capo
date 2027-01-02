@@ -14,7 +14,7 @@ class GetSecurityRequirementPackInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSecurityRequirementPackInput) -> dict:
+def _serialize_json(value: GetSecurityRequirementPackInput) -> dict:
     out: dict = {}
     out["packId"] = value["pack_id"]
     return out

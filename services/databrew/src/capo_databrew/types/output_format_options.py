@@ -14,21 +14,23 @@ class OutputFormatOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputFormatOptions) -> dict:
+def _serialize_json(value: OutputFormatOptions) -> dict:
     out: dict = {}
     if "csv" in value:
         import capo_databrew.types.csv_output_options
 
-        out["Csv"] = capo_databrew.types.csv_output_options.serialize_json(value["csv"])
+        out["Csv"] = capo_databrew.types.csv_output_options._serialize_json(
+            value["csv"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> OutputFormatOptions:
+def _deserialize_json(data: dict) -> OutputFormatOptions:
     out: OutputFormatOptions = {}  # type: ignore[typeddict-item]
     if data.get("Csv") is not None:
         import capo_databrew.types.csv_output_options
 
-        out["csv"] = capo_databrew.types.csv_output_options.deserialize_json(
+        out["csv"] = capo_databrew.types.csv_output_options._deserialize_json(
             data["Csv"]
         )
     return out

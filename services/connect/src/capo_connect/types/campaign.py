@@ -14,14 +14,14 @@ class Campaign(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Campaign) -> dict:
+def _serialize_json(value: Campaign) -> dict:
     out: dict = {}
     if "campaign_id" in value:
         out["CampaignId"] = value["campaign_id"]
     return out
 
 
-def deserialize_json(data: dict) -> Campaign:
+def _deserialize_json(data: dict) -> Campaign:
     out: Campaign = {}  # type: ignore[typeddict-item]
     if data.get("CampaignId") is not None:
         out["campaign_id"] = data["CampaignId"]

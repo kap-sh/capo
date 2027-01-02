@@ -19,13 +19,13 @@ class ListEksAnywhereSubscriptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEksAnywhereSubscriptionsResponse:
+def _deserialize_json(data: dict) -> ListEksAnywhereSubscriptionsResponse:
     out: ListEksAnywhereSubscriptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriptions") is not None:
         import capo_eks.types.eks_anywhere_subscription_list
 
         out["subscriptions"] = (
-            capo_eks.types.eks_anywhere_subscription_list.deserialize_json(
+            capo_eks.types.eks_anywhere_subscription_list._deserialize_json(
                 data["subscriptions"]
             )
         )

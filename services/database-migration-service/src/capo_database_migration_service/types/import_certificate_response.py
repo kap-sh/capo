@@ -16,13 +16,13 @@ class ImportCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImportCertificateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ImportCertificateResponse:
     out: ImportCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
         import capo_database_migration_service.types.certificate
 
         out["certificate"] = (
-            capo_database_migration_service.types.certificate.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.certificate._deserialize_aws_json_1_1(
                 data["Certificate"]
             )
         )

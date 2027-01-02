@@ -9,21 +9,21 @@ JobTagsList: TypeAlias = list["capo_panorama.types.job_resource_tags.JobResource
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobTagsList) -> list:
+def _serialize_json(value: JobTagsList) -> list:
     import capo_panorama.types.job_resource_tags
 
     out: list = []
     for item in value:
-        out.append(capo_panorama.types.job_resource_tags.serialize_json(item))
+        out.append(capo_panorama.types.job_resource_tags._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> JobTagsList:
+def _deserialize_json(data: list) -> JobTagsList:
     import capo_panorama.types.job_resource_tags
 
     out: JobTagsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_panorama.types.job_resource_tags.deserialize_json(item))
+        out.append(capo_panorama.types.job_resource_tags._deserialize_json(item))
     return out

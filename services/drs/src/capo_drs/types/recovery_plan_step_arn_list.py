@@ -9,5 +9,5 @@ RecoveryPlanStepArnList: TypeAlias = list["capo_drs.types.strict_drsarn.StrictDR
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPlanStepArnList) -> list:
+def _serialize_json(value: RecoveryPlanStepArnList) -> list:
     return list(value)

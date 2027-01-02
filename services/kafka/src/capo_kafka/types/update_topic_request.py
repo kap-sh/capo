@@ -21,7 +21,7 @@ class UpdateTopicRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTopicRequest) -> dict:
+def _serialize_json(value: UpdateTopicRequest) -> dict:
     out: dict = {}
     if "configs" in value:
         out["configs"] = value["configs"]

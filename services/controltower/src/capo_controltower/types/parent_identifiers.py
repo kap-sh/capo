@@ -11,5 +11,5 @@ ParentIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParentIdentifiers) -> list:
+def _serialize_json(value: ParentIdentifiers) -> list:
     return list(value)

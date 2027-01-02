@@ -16,39 +16,39 @@ class PivotTableSortConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableSortConfiguration) -> dict:
+def _serialize_json(value: PivotTableSortConfiguration) -> dict:
     out: dict = {}
     if "field_sort_options" in value:
         import capo_quicksight.types.pivot_field_sort_options_list
 
         out["FieldSortOptions"] = (
-            capo_quicksight.types.pivot_field_sort_options_list.serialize_json(
+            capo_quicksight.types.pivot_field_sort_options_list._serialize_json(
                 value["field_sort_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableSortConfiguration:
+def _deserialize_json(data: dict) -> PivotTableSortConfiguration:
     out: PivotTableSortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FieldSortOptions") is not None:
         import capo_quicksight.types.pivot_field_sort_options_list
 
         out["field_sort_options"] = (
-            capo_quicksight.types.pivot_field_sort_options_list.deserialize_json(
+            capo_quicksight.types.pivot_field_sort_options_list._deserialize_json(
                 data["FieldSortOptions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PivotTableSortConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PivotTableSortConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_sort_options" in value:
         import capo_quicksight.types.pivot_field_sort_options_list
 
         out["field_sort_options"] = (
-            capo_quicksight.types.pivot_field_sort_options_list.redact_sensitive(
+            capo_quicksight.types.pivot_field_sort_options_list._redact_sensitive(
                 value["field_sort_options"]
             )
         )

@@ -27,7 +27,7 @@ RevokeSecurityGroupEgressResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RevokeSecurityGroupEgressResult:
+def _deserialize_ec2_query(el: Element) -> RevokeSecurityGroupEgressResult:
     out: RevokeSecurityGroupEgressResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:
@@ -37,7 +37,7 @@ def deserialize_ec2_query(el: Element) -> RevokeSecurityGroupEgressResult:
         import capo_ec2.types.ip_permission_list
 
         out["unknown_ip_permissions"] = (
-            capo_ec2.types.ip_permission_list.deserialize_ec2_query(
+            capo_ec2.types.ip_permission_list._deserialize_ec2_query(
                 child_unknown_ip_permissions
             )
         )
@@ -46,7 +46,7 @@ def deserialize_ec2_query(el: Element) -> RevokeSecurityGroupEgressResult:
         import capo_ec2.types.revoked_security_group_rule_list
 
         out["revoked_security_group_rules"] = (
-            capo_ec2.types.revoked_security_group_rule_list.deserialize_ec2_query(
+            capo_ec2.types.revoked_security_group_rule_list._deserialize_ec2_query(
                 child_revoked_security_group_rules
             )
         )

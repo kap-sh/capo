@@ -11,7 +11,7 @@ DataDeletionJobs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataDeletionJobs:
+def _deserialize_aws_json_1_1(data: list) -> DataDeletionJobs:
     import capo_personalize.types.data_deletion_job_summary
 
     out: DataDeletionJobs = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DataDeletionJobs:
         if item is None:
             continue
         out.append(
-            capo_personalize.types.data_deletion_job_summary.deserialize_aws_json_1_1(
+            capo_personalize.types.data_deletion_job_summary._deserialize_aws_json_1_1(
                 item
             )
         )

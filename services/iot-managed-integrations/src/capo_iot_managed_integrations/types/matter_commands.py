@@ -13,12 +13,12 @@ MatterCommands: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MatterCommands) -> dict:
+def _serialize_json(input_to_serialize: MatterCommands) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def redact_sensitive(value: MatterCommands) -> dict[str, Any]:
+def _redact_sensitive(value: MatterCommands) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

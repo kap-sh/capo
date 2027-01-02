@@ -30,7 +30,7 @@ class AIRecommendationEstimatedCost(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationEstimatedCost:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationEstimatedCost:
     out: AIRecommendationEstimatedCost = {}  # type: ignore[typeddict-item]
     if data.get("HourlyPrice") is not None:
         out["hourly_price"] = float(data["HourlyPrice"])
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationEstimatedCost:
         import capo_sagemaker.types.ai_recommendation_currency
 
         out["currency"] = (
-            capo_sagemaker.types.ai_recommendation_currency.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_currency._deserialize_aws_json_1_1(
                 data["Currency"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationEstimatedCost:
         import capo_sagemaker.types.ai_recommendation_price_source
 
         out["price_source"] = (
-            capo_sagemaker.types.ai_recommendation_price_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_price_source._deserialize_aws_json_1_1(
                 data["PriceSource"]
             )
         )

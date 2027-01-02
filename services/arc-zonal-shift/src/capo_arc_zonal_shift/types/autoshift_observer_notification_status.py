@@ -9,9 +9,9 @@ AutoshiftObserverNotificationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoshiftObserverNotificationStatus) -> str:
+def _serialize_json(value: AutoshiftObserverNotificationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoshiftObserverNotificationStatus:
+def _deserialize_json(data: str) -> AutoshiftObserverNotificationStatus:
     return cast(AutoshiftObserverNotificationStatus, data)

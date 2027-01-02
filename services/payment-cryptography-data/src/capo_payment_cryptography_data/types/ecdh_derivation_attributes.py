@@ -33,7 +33,7 @@ class EcdhDerivationAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcdhDerivationAttributes) -> dict:
+def _serialize_json(value: EcdhDerivationAttributes) -> dict:
     out: dict = {}
     out["CertificateAuthorityPublicKeyIdentifier"] = value[
         "certificate_authority_public_key_identifier"
@@ -42,21 +42,21 @@ def serialize_json(value: EcdhDerivationAttributes) -> dict:
     import capo_payment_cryptography_data.types.symmetric_key_algorithm
 
     out["KeyAlgorithm"] = (
-        capo_payment_cryptography_data.types.symmetric_key_algorithm.serialize_json(
+        capo_payment_cryptography_data.types.symmetric_key_algorithm._serialize_json(
             value["key_algorithm"]
         )
     )
     import capo_payment_cryptography_data.types.key_derivation_function
 
     out["KeyDerivationFunction"] = (
-        capo_payment_cryptography_data.types.key_derivation_function.serialize_json(
+        capo_payment_cryptography_data.types.key_derivation_function._serialize_json(
             value["key_derivation_function"]
         )
     )
     import capo_payment_cryptography_data.types.key_derivation_hash_algorithm
 
     out["KeyDerivationHashAlgorithm"] = (
-        capo_payment_cryptography_data.types.key_derivation_hash_algorithm.serialize_json(
+        capo_payment_cryptography_data.types.key_derivation_hash_algorithm._serialize_json(
             value["key_derivation_hash_algorithm"]
         )
     )

@@ -14,12 +14,12 @@ class GetAppMonitorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAppMonitorResponse:
+def _deserialize_json(data: dict) -> GetAppMonitorResponse:
     out: GetAppMonitorResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppMonitor") is not None:
         import capo_rum.types.app_monitor
 
-        out["app_monitor"] = capo_rum.types.app_monitor.deserialize_json(
+        out["app_monitor"] = capo_rum.types.app_monitor._deserialize_json(
             data["AppMonitor"]
         )
     return out

@@ -21,13 +21,13 @@ class ClusterConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ClusterConfiguration) -> dict:
     out: dict = {}
     if "execute_command_configuration" in value:
         import capo_ecs.types.execute_command_configuration
 
         out["executeCommandConfiguration"] = (
-            capo_ecs.types.execute_command_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.execute_command_configuration._serialize_aws_json_1_1(
                 value["execute_command_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: ClusterConfiguration) -> dict:
         import capo_ecs.types.managed_storage_configuration
 
         out["managedStorageConfiguration"] = (
-            capo_ecs.types.managed_storage_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.managed_storage_configuration._serialize_aws_json_1_1(
                 value["managed_storage_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterConfiguration:
     out: ClusterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("executeCommandConfiguration") is not None:
         import capo_ecs.types.execute_command_configuration
 
         out["execute_command_configuration"] = (
-            capo_ecs.types.execute_command_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.execute_command_configuration._deserialize_aws_json_1_1(
                 data["executeCommandConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterConfiguration:
         import capo_ecs.types.managed_storage_configuration
 
         out["managed_storage_configuration"] = (
-            capo_ecs.types.managed_storage_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_storage_configuration._deserialize_aws_json_1_1(
                 data["managedStorageConfiguration"]
             )
         )

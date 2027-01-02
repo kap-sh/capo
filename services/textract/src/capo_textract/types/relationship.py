@@ -17,32 +17,32 @@ class Relationship(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Relationship:
+def _deserialize_aws_json_1_1(data: dict) -> Relationship:
     out: Relationship = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_textract.types.relationship_type
 
-        out["type"] = capo_textract.types.relationship_type.deserialize_aws_json_1_1(
+        out["type"] = capo_textract.types.relationship_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Ids") is not None:
         import capo_textract.types.id_list
 
-        out["ids"] = capo_textract.types.id_list.deserialize_aws_json_1_1(data["Ids"])
+        out["ids"] = capo_textract.types.id_list._deserialize_aws_json_1_1(data["Ids"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Relationship:
+def _deserialize_cbor(data: dict) -> Relationship:
     out: Relationship = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_textract.types.relationship_type
 
-        out["type"] = capo_textract.types.relationship_type.deserialize_cbor(
+        out["type"] = capo_textract.types.relationship_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Ids") is not None:
         import capo_textract.types.id_list
 
-        out["ids"] = capo_textract.types.id_list.deserialize_cbor(data["Ids"])
+        out["ids"] = capo_textract.types.id_list._deserialize_cbor(data["Ids"])
     return out

@@ -47,7 +47,7 @@ class AwsIamRoleDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamRoleDetails) -> dict:
+def _serialize_json(value: AwsIamRoleDetails) -> dict:
     out: dict = {}
     if "assume_role_policy_document" in value:
         out["AssumeRolePolicyDocument"] = value["assume_role_policy_document"]
@@ -55,7 +55,7 @@ def serialize_json(value: AwsIamRoleDetails) -> dict:
         import capo_securityhub.types.aws_iam_attached_managed_policy_list
 
         out["AttachedManagedPolicies"] = (
-            capo_securityhub.types.aws_iam_attached_managed_policy_list.serialize_json(
+            capo_securityhub.types.aws_iam_attached_managed_policy_list._serialize_json(
                 value["attached_managed_policies"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: AwsIamRoleDetails) -> dict:
         import capo_securityhub.types.aws_iam_instance_profile_list
 
         out["InstanceProfileList"] = (
-            capo_securityhub.types.aws_iam_instance_profile_list.serialize_json(
+            capo_securityhub.types.aws_iam_instance_profile_list._serialize_json(
                 value["instance_profile_list"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: AwsIamRoleDetails) -> dict:
         import capo_securityhub.types.aws_iam_permissions_boundary
 
         out["PermissionsBoundary"] = (
-            capo_securityhub.types.aws_iam_permissions_boundary.serialize_json(
+            capo_securityhub.types.aws_iam_permissions_boundary._serialize_json(
                 value["permissions_boundary"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: AwsIamRoleDetails) -> dict:
         import capo_securityhub.types.aws_iam_role_policy_list
 
         out["RolePolicyList"] = (
-            capo_securityhub.types.aws_iam_role_policy_list.serialize_json(
+            capo_securityhub.types.aws_iam_role_policy_list._serialize_json(
                 value["role_policy_list"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: AwsIamRoleDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamRoleDetails:
+def _deserialize_json(data: dict) -> AwsIamRoleDetails:
     out: AwsIamRoleDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssumeRolePolicyDocument") is not None:
         out["assume_role_policy_document"] = data["AssumeRolePolicyDocument"]
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> AwsIamRoleDetails:
         import capo_securityhub.types.aws_iam_attached_managed_policy_list
 
         out["attached_managed_policies"] = (
-            capo_securityhub.types.aws_iam_attached_managed_policy_list.deserialize_json(
+            capo_securityhub.types.aws_iam_attached_managed_policy_list._deserialize_json(
                 data["AttachedManagedPolicies"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> AwsIamRoleDetails:
         import capo_securityhub.types.aws_iam_instance_profile_list
 
         out["instance_profile_list"] = (
-            capo_securityhub.types.aws_iam_instance_profile_list.deserialize_json(
+            capo_securityhub.types.aws_iam_instance_profile_list._deserialize_json(
                 data["InstanceProfileList"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> AwsIamRoleDetails:
         import capo_securityhub.types.aws_iam_permissions_boundary
 
         out["permissions_boundary"] = (
-            capo_securityhub.types.aws_iam_permissions_boundary.deserialize_json(
+            capo_securityhub.types.aws_iam_permissions_boundary._deserialize_json(
                 data["PermissionsBoundary"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> AwsIamRoleDetails:
         import capo_securityhub.types.aws_iam_role_policy_list
 
         out["role_policy_list"] = (
-            capo_securityhub.types.aws_iam_role_policy_list.deserialize_json(
+            capo_securityhub.types.aws_iam_role_policy_list._deserialize_json(
                 data["RolePolicyList"]
             )
         )

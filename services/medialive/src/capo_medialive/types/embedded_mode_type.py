@@ -11,9 +11,9 @@ EmbeddedModeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddedModeType) -> str:
+def _serialize_json(value: EmbeddedModeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EmbeddedModeType:
+def _deserialize_json(data: str) -> EmbeddedModeType:
     return cast(EmbeddedModeType, data)

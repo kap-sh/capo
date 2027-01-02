@@ -16,12 +16,12 @@ class CreateWebhookResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWebhookResult:
+def _deserialize_json(data: dict) -> CreateWebhookResult:
     out: CreateWebhookResult = {}  # type: ignore[typeddict-item]
     if data.get("webhook") is not None:
         import capo_amplify.types.webhook
 
-        out["webhook"] = capo_amplify.types.webhook.deserialize_json(data["webhook"])
+        out["webhook"] = capo_amplify.types.webhook._deserialize_json(data["webhook"])
     else:
         raise DeserializationError("CreateWebhookResult.webhook required")
     return out

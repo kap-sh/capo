@@ -16,26 +16,26 @@ class CreateParticipantTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateParticipantTokenResponse:
+def _deserialize_json(data: dict) -> CreateParticipantTokenResponse:
     out: CreateParticipantTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("participantToken") is not None:
         import capo_ivs_realtime.types.participant_token
 
         out["participant_token"] = (
-            capo_ivs_realtime.types.participant_token.deserialize_json(
+            capo_ivs_realtime.types.participant_token._deserialize_json(
                 data["participantToken"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateParticipantTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateParticipantTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "participant_token" in value:
         import capo_ivs_realtime.types.participant_token
 
         out["participant_token"] = (
-            capo_ivs_realtime.types.participant_token.redact_sensitive(
+            capo_ivs_realtime.types.participant_token._redact_sensitive(
                 value["participant_token"]
             )
         )

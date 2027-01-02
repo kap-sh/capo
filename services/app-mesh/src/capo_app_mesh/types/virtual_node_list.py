@@ -9,12 +9,12 @@ VirtualNodeList: TypeAlias = list["capo_app_mesh.types.virtual_node_ref.VirtualN
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VirtualNodeList:
+def _deserialize_json(data: list) -> VirtualNodeList:
     import capo_app_mesh.types.virtual_node_ref
 
     out: VirtualNodeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_app_mesh.types.virtual_node_ref.deserialize_json(item))
+        out.append(capo_app_mesh.types.virtual_node_ref._deserialize_json(item))
     return out

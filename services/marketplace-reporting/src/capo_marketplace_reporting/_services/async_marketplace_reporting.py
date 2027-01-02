@@ -158,7 +158,7 @@ class AsyncMarketplaceReportingClient:
         self.data_subscription = AsyncDataSubscription(self)
         self.seller_dataset = AsyncSellerDataset(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMarketplaceReportingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -237,7 +237,7 @@ class AsyncMarketplaceReportingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_marketplace_reporting.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -296,7 +296,7 @@ class AsyncMarketplaceReportingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_marketplace_reporting.types.tag_resource_input.TagResourceInput = {
@@ -356,7 +356,7 @@ class AsyncMarketplaceReportingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_marketplace_reporting.types.untag_resource_input.UntagResourceInput = {
@@ -418,7 +418,7 @@ class AsyncMarketplaceReportingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBuyerDashboard")
         )
         input_: capo_marketplace_reporting.types.get_buyer_dashboard_input.GetBuyerDashboardInput = {
@@ -496,7 +496,7 @@ class AsyncMarketplaceReportingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSubscription")
         )
         input_: capo_marketplace_reporting.types.create_data_subscription_input.CreateDataSubscriptionInput = {
@@ -560,7 +560,7 @@ class AsyncMarketplaceReportingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSubscription")
         )
         input_: capo_marketplace_reporting.types.get_data_subscription_input.GetDataSubscriptionInput = {
@@ -617,7 +617,7 @@ class AsyncMarketplaceReportingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSubscription")
         )
         input_: capo_marketplace_reporting.types.delete_data_subscription_input.DeleteDataSubscriptionInput = {
@@ -677,7 +677,7 @@ class AsyncMarketplaceReportingClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSubscriptions")
         )
         input_: capo_marketplace_reporting.types.list_data_subscriptions_input.ListDataSubscriptionsInput = {}

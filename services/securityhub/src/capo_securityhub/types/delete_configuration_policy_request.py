@@ -14,6 +14,6 @@ class DeleteConfigurationPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConfigurationPolicyRequest) -> dict:
+def _serialize_json(value: DeleteConfigurationPolicyRequest) -> dict:
     out: dict = {}
     return out

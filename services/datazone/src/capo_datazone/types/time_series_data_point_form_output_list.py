@@ -11,7 +11,7 @@ TimeSeriesDataPointFormOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TimeSeriesDataPointFormOutputList:
+def _deserialize_json(data: list) -> TimeSeriesDataPointFormOutputList:
     import capo_datazone.types.time_series_data_point_form_output
 
     out: TimeSeriesDataPointFormOutputList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TimeSeriesDataPointFormOutputList:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.time_series_data_point_form_output.deserialize_json(
+            capo_datazone.types.time_series_data_point_form_output._deserialize_json(
                 item
             )
         )

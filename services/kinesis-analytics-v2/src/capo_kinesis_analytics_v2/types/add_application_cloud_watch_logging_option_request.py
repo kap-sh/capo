@@ -27,7 +27,9 @@ class AddApplicationCloudWatchLoggingOptionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddApplicationCloudWatchLoggingOptionRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: AddApplicationCloudWatchLoggingOptionRequest,
+) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     if "current_application_version_id" in value:
@@ -35,7 +37,7 @@ def serialize_aws_json_1_1(value: AddApplicationCloudWatchLoggingOptionRequest) 
     import capo_kinesis_analytics_v2.types.cloud_watch_logging_option
 
     out["CloudWatchLoggingOption"] = (
-        capo_kinesis_analytics_v2.types.cloud_watch_logging_option.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.cloud_watch_logging_option._serialize_aws_json_1_1(
             value["cloud_watch_logging_option"]
         )
     )

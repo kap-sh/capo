@@ -14,7 +14,7 @@ class GetPlaybackRestrictionPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPlaybackRestrictionPolicyRequest) -> dict:
+def _serialize_json(value: GetPlaybackRestrictionPolicyRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

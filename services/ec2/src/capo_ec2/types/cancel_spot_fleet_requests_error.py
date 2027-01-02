@@ -19,13 +19,13 @@ class CancelSpotFleetRequestsError(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CancelSpotFleetRequestsError:
+def _deserialize_ec2_query(el: Element) -> CancelSpotFleetRequestsError:
     out: CancelSpotFleetRequestsError = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:
         import capo_ec2.types.cancel_batch_error_code
 
-        out["code"] = capo_ec2.types.cancel_batch_error_code.deserialize_ec2_query(
+        out["code"] = capo_ec2.types.cancel_batch_error_code._deserialize_ec2_query(
             child_code
         )
     child_message = el.find("message")

@@ -14,7 +14,7 @@ class CancelWorkflowExecutionDecisionAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelWorkflowExecutionDecisionAttributes) -> dict:
+def _serialize_aws_json_1_0(value: CancelWorkflowExecutionDecisionAttributes) -> dict:
     out: dict = {}
     if "details" in value:
         out["details"] = value["details"]

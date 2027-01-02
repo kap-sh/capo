@@ -36,13 +36,13 @@ class CreateVirtualClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVirtualClusterRequest) -> dict:
+def _serialize_json(value: CreateVirtualClusterRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_emr_containers.types.container_provider
 
     out["containerProvider"] = (
-        capo_emr_containers.types.container_provider.serialize_json(
+        capo_emr_containers.types.container_provider._serialize_json(
             value["container_provider"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_json(value: CreateVirtualClusterRequest) -> dict:
     if "tags" in value:
         import capo_emr_containers.types.tag_map
 
-        out["tags"] = capo_emr_containers.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_emr_containers.types.tag_map._serialize_json(value["tags"])
     if "security_configuration_id" in value:
         out["securityConfigurationId"] = value["security_configuration_id"]
     if "session_enabled" in value:
@@ -59,7 +59,7 @@ def serialize_json(value: CreateVirtualClusterRequest) -> dict:
         import capo_emr_containers.types.scheduler_configuration
 
         out["schedulerConfiguration"] = (
-            capo_emr_containers.types.scheduler_configuration.serialize_json(
+            capo_emr_containers.types.scheduler_configuration._serialize_json(
                 value["scheduler_configuration"]
             )
         )

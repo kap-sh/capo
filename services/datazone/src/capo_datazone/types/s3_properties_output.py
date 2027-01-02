@@ -26,7 +26,7 @@ class S3PropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3PropertiesOutput:
+def _deserialize_json(data: dict) -> S3PropertiesOutput:
     out: S3PropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("s3Uri") is not None:
         out["s3_uri"] = data["s3Uri"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> S3PropertiesOutput:
     if data.get("status") is not None:
         import capo_datazone.types.connection_status
 
-        out["status"] = capo_datazone.types.connection_status.deserialize_json(
+        out["status"] = capo_datazone.types.connection_status._deserialize_json(
             data["status"]
         )
     if data.get("errorMessage") is not None:

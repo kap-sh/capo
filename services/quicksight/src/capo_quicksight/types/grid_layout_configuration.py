@@ -18,31 +18,31 @@ class GridLayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GridLayoutConfiguration) -> dict:
+def _serialize_json(value: GridLayoutConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.grid_layout_element_list
 
-    out["Elements"] = capo_quicksight.types.grid_layout_element_list.serialize_json(
+    out["Elements"] = capo_quicksight.types.grid_layout_element_list._serialize_json(
         value["elements"]
     )
     if "canvas_size_options" in value:
         import capo_quicksight.types.grid_layout_canvas_size_options
 
         out["CanvasSizeOptions"] = (
-            capo_quicksight.types.grid_layout_canvas_size_options.serialize_json(
+            capo_quicksight.types.grid_layout_canvas_size_options._serialize_json(
                 value["canvas_size_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GridLayoutConfiguration:
+def _deserialize_json(data: dict) -> GridLayoutConfiguration:
     out: GridLayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Elements") is not None:
         import capo_quicksight.types.grid_layout_element_list
 
         out["elements"] = (
-            capo_quicksight.types.grid_layout_element_list.deserialize_json(
+            capo_quicksight.types.grid_layout_element_list._deserialize_json(
                 data["Elements"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> GridLayoutConfiguration:
         import capo_quicksight.types.grid_layout_canvas_size_options
 
         out["canvas_size_options"] = (
-            capo_quicksight.types.grid_layout_canvas_size_options.deserialize_json(
+            capo_quicksight.types.grid_layout_canvas_size_options._deserialize_json(
                 data["CanvasSizeOptions"]
             )
         )

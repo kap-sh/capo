@@ -22,13 +22,13 @@ class ResourceRecordSetProtectionConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResourceRecordSetProtectionConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "RecordName").text = str(value["record_name"])
     import capo_route_53.types.rr_type
 
-    capo_route_53.types.rr_type.serialize_xml(value["record_type"], el, "RecordType")
+    capo_route_53.types.rr_type._serialize_xml(value["record_type"], el, "RecordType")
     if "comment" in value:
         SubElement(el, "Comment").text = str(value["comment"])

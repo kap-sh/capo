@@ -29,14 +29,14 @@ class InvestigationRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvestigationRecord:
+def _deserialize_json(data: dict) -> InvestigationRecord:
     out: InvestigationRecord = {}  # type: ignore[typeddict-item]
     if data.get("recordId") is not None:
         out["record_id"] = data["recordId"]
     if data.get("type") is not None:
         import capo_guardduty.types.record_type
 
-        out["type"] = capo_guardduty.types.record_type.deserialize_json(data["type"])
+        out["type"] = capo_guardduty.types.record_type._deserialize_json(data["type"])
     if data.get("title") is not None:
         out["title"] = data["title"]
     if data.get("narrative") is not None:
@@ -44,24 +44,24 @@ def deserialize_json(data: dict) -> InvestigationRecord:
     if data.get("createdAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["created_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["created_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("supportingData") is not None:
         import capo_guardduty.types.supporting_data
 
-        out["supporting_data"] = capo_guardduty.types.supporting_data.deserialize_json(
+        out["supporting_data"] = capo_guardduty.types.supporting_data._deserialize_json(
             data["supportingData"]
         )
     return out
 
 
-def redact_sensitive(value: InvestigationRecord) -> dict[str, Any]:
+def _redact_sensitive(value: InvestigationRecord) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "supporting_data" in value:
         import capo_guardduty.types.supporting_data
 
-        out["supporting_data"] = capo_guardduty.types.supporting_data.redact_sensitive(
+        out["supporting_data"] = capo_guardduty.types.supporting_data._redact_sensitive(
             value["supporting_data"]
         )
     return out

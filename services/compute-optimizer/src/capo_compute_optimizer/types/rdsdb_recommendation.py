@@ -111,7 +111,7 @@ class RDSDBRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
+def _deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
     out: RDSDBRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.db_storage_configuration
 
         out["current_storage_configuration"] = (
-            capo_compute_optimizer.types.db_storage_configuration.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.db_storage_configuration._deserialize_aws_json_1_0(
                 data["currentStorageConfiguration"]
             )
         )
@@ -138,14 +138,14 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
     if data.get("idle") is not None:
         import capo_compute_optimizer.types.idle
 
-        out["idle"] = capo_compute_optimizer.types.idle.deserialize_aws_json_1_0(
+        out["idle"] = capo_compute_optimizer.types.idle._deserialize_aws_json_1_0(
             data["idle"]
         )
     if data.get("instanceFinding") is not None:
         import capo_compute_optimizer.types.rds_instance_finding
 
         out["instance_finding"] = (
-            capo_compute_optimizer.types.rds_instance_finding.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_instance_finding._deserialize_aws_json_1_0(
                 data["instanceFinding"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_storage_finding
 
         out["storage_finding"] = (
-            capo_compute_optimizer.types.rds_storage_finding.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_storage_finding._deserialize_aws_json_1_0(
                 data["storageFinding"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_instance_finding_reason_codes
 
         out["instance_finding_reason_codes"] = (
-            capo_compute_optimizer.types.rds_instance_finding_reason_codes.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_instance_finding_reason_codes._deserialize_aws_json_1_0(
                 data["instanceFindingReasonCodes"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_current_instance_performance_risk
 
         out["current_instance_performance_risk"] = (
-            capo_compute_optimizer.types.rds_current_instance_performance_risk.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_current_instance_performance_risk._deserialize_aws_json_1_0(
                 data["currentInstancePerformanceRisk"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation
 
         out["current_storage_estimated_monthly_volume_io_ps_cost_variation"] = (
-            capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation._deserialize_aws_json_1_0(
                 data["currentStorageEstimatedMonthlyVolumeIOPsCostVariation"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_storage_finding_reason_codes
 
         out["storage_finding_reason_codes"] = (
-            capo_compute_optimizer.types.rds_storage_finding_reason_codes.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_storage_finding_reason_codes._deserialize_aws_json_1_0(
                 data["storageFindingReasonCodes"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rdsdb_instance_recommendation_options
 
         out["instance_recommendation_options"] = (
-            capo_compute_optimizer.types.rdsdb_instance_recommendation_options.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rdsdb_instance_recommendation_options._deserialize_aws_json_1_0(
                 data["instanceRecommendationOptions"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rdsdb_storage_recommendation_options
 
         out["storage_recommendation_options"] = (
-            capo_compute_optimizer.types.rdsdb_storage_recommendation_options.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rdsdb_storage_recommendation_options._deserialize_aws_json_1_0(
                 data["storageRecommendationOptions"]
             )
         )
@@ -209,7 +209,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rdsdb_utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.rdsdb_utilization_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rdsdb_utilization_metrics._deserialize_aws_json_1_0(
                 data["utilizationMetrics"]
             )
         )
@@ -217,7 +217,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_effective_recommendation_preferences
 
         out["effective_recommendation_preferences"] = (
-            capo_compute_optimizer.types.rds_effective_recommendation_preferences.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_effective_recommendation_preferences._deserialize_aws_json_1_0(
                 data["effectiveRecommendationPreferences"]
             )
         )
@@ -229,21 +229,21 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_aws_json_1_0(
                 data["lastRefreshTimestamp"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_aws_json_1_0(
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_aws_json_1_0(
             data["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RDSDBRecommendation:
+def _deserialize_cbor(data: dict) -> RDSDBRecommendation:
     out: RDSDBRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -261,7 +261,7 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.db_storage_configuration
 
         out["current_storage_configuration"] = (
-            capo_compute_optimizer.types.db_storage_configuration.deserialize_cbor(
+            capo_compute_optimizer.types.db_storage_configuration._deserialize_cbor(
                 data["currentStorageConfiguration"]
             )
         )
@@ -270,12 +270,12 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
     if data.get("idle") is not None:
         import capo_compute_optimizer.types.idle
 
-        out["idle"] = capo_compute_optimizer.types.idle.deserialize_cbor(data["idle"])
+        out["idle"] = capo_compute_optimizer.types.idle._deserialize_cbor(data["idle"])
     if data.get("instanceFinding") is not None:
         import capo_compute_optimizer.types.rds_instance_finding
 
         out["instance_finding"] = (
-            capo_compute_optimizer.types.rds_instance_finding.deserialize_cbor(
+            capo_compute_optimizer.types.rds_instance_finding._deserialize_cbor(
                 data["instanceFinding"]
             )
         )
@@ -283,7 +283,7 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_storage_finding
 
         out["storage_finding"] = (
-            capo_compute_optimizer.types.rds_storage_finding.deserialize_cbor(
+            capo_compute_optimizer.types.rds_storage_finding._deserialize_cbor(
                 data["storageFinding"]
             )
         )
@@ -291,7 +291,7 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_instance_finding_reason_codes
 
         out["instance_finding_reason_codes"] = (
-            capo_compute_optimizer.types.rds_instance_finding_reason_codes.deserialize_cbor(
+            capo_compute_optimizer.types.rds_instance_finding_reason_codes._deserialize_cbor(
                 data["instanceFindingReasonCodes"]
             )
         )
@@ -299,7 +299,7 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_current_instance_performance_risk
 
         out["current_instance_performance_risk"] = (
-            capo_compute_optimizer.types.rds_current_instance_performance_risk.deserialize_cbor(
+            capo_compute_optimizer.types.rds_current_instance_performance_risk._deserialize_cbor(
                 data["currentInstancePerformanceRisk"]
             )
         )
@@ -307,7 +307,7 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation
 
         out["current_storage_estimated_monthly_volume_io_ps_cost_variation"] = (
-            capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation.deserialize_cbor(
+            capo_compute_optimizer.types.rds_estimated_monthly_volume_io_ps_cost_variation._deserialize_cbor(
                 data["currentStorageEstimatedMonthlyVolumeIOPsCostVariation"]
             )
         )
@@ -315,7 +315,7 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_storage_finding_reason_codes
 
         out["storage_finding_reason_codes"] = (
-            capo_compute_optimizer.types.rds_storage_finding_reason_codes.deserialize_cbor(
+            capo_compute_optimizer.types.rds_storage_finding_reason_codes._deserialize_cbor(
                 data["storageFindingReasonCodes"]
             )
         )
@@ -323,7 +323,7 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rdsdb_instance_recommendation_options
 
         out["instance_recommendation_options"] = (
-            capo_compute_optimizer.types.rdsdb_instance_recommendation_options.deserialize_cbor(
+            capo_compute_optimizer.types.rdsdb_instance_recommendation_options._deserialize_cbor(
                 data["instanceRecommendationOptions"]
             )
         )
@@ -331,7 +331,7 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rdsdb_storage_recommendation_options
 
         out["storage_recommendation_options"] = (
-            capo_compute_optimizer.types.rdsdb_storage_recommendation_options.deserialize_cbor(
+            capo_compute_optimizer.types.rdsdb_storage_recommendation_options._deserialize_cbor(
                 data["storageRecommendationOptions"]
             )
         )
@@ -339,7 +339,7 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rdsdb_utilization_metrics
 
         out["utilization_metrics"] = (
-            capo_compute_optimizer.types.rdsdb_utilization_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.rdsdb_utilization_metrics._deserialize_cbor(
                 data["utilizationMetrics"]
             )
         )
@@ -347,7 +347,7 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.rds_effective_recommendation_preferences
 
         out["effective_recommendation_preferences"] = (
-            capo_compute_optimizer.types.rds_effective_recommendation_preferences.deserialize_cbor(
+            capo_compute_optimizer.types.rds_effective_recommendation_preferences._deserialize_cbor(
                 data["effectiveRecommendationPreferences"]
             )
         )
@@ -359,12 +359,12 @@ def deserialize_cbor(data: dict) -> RDSDBRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_cbor(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_cbor(
                 data["lastRefreshTimestamp"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_cbor(data["tags"])
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_cbor(data["tags"])
     return out

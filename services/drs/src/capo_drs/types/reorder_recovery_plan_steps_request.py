@@ -19,12 +19,12 @@ class ReorderRecoveryPlanStepsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReorderRecoveryPlanStepsRequest) -> dict:
+def _serialize_json(value: ReorderRecoveryPlanStepsRequest) -> dict:
     out: dict = {}
     out["recoveryPlanArn"] = value["recovery_plan_arn"]
     import capo_drs.types.recovery_plan_step_arn_list
 
-    out["orderedStepArns"] = capo_drs.types.recovery_plan_step_arn_list.serialize_json(
+    out["orderedStepArns"] = capo_drs.types.recovery_plan_step_arn_list._serialize_json(
         value["ordered_step_arns"]
     )
     return out

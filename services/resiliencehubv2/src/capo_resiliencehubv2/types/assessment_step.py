@@ -16,5 +16,5 @@ AssessmentStep: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AssessmentStep:
+def _deserialize_json(data: str) -> AssessmentStep:
     return cast(AssessmentStep, data)

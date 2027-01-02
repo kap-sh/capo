@@ -48,7 +48,7 @@ class CapacityManagerDataExportResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityManagerDataExportResponse:
+def _deserialize_ec2_query(el: Element) -> CapacityManagerDataExportResponse:
     out: CapacityManagerDataExportResponse = {}  # type: ignore[typeddict-item]
     child_capacity_manager_data_export_id = el.find("capacityManagerDataExportId")
     if child_capacity_manager_data_export_id is not None:
@@ -65,27 +65,29 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerDataExportResponse:
     if child_schedule is not None:
         import capo_ec2.types.schedule
 
-        out["schedule"] = capo_ec2.types.schedule.deserialize_ec2_query(child_schedule)
+        out["schedule"] = capo_ec2.types.schedule._deserialize_ec2_query(child_schedule)
     child_output_format = el.find("outputFormat")
     if child_output_format is not None:
         import capo_ec2.types.output_format
 
-        out["output_format"] = capo_ec2.types.output_format.deserialize_ec2_query(
+        out["output_format"] = capo_ec2.types.output_format._deserialize_ec2_query(
             child_output_format
         )
     child_create_time = el.find("createTime")
     if child_create_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["create_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_create_time
+        out["create_time"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_create_time
+            )
         )
     child_latest_delivery_status = el.find("latestDeliveryStatus")
     if child_latest_delivery_status is not None:
         import capo_ec2.types.capacity_manager_data_export_status
 
         out["latest_delivery_status"] = (
-            capo_ec2.types.capacity_manager_data_export_status.deserialize_ec2_query(
+            capo_ec2.types.capacity_manager_data_export_status._deserialize_ec2_query(
                 child_latest_delivery_status
             )
         )
@@ -104,7 +106,7 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerDataExportResponse:
         import capo_ec2.types.millisecond_date_time
 
         out["latest_delivery_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_latest_delivery_time
             )
         )
@@ -112,5 +114,5 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerDataExportResponse:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

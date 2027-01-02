@@ -11,7 +11,7 @@ ServerStrategies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServerStrategies:
+def _deserialize_json(data: list) -> ServerStrategies:
     import capo_migrationhubstrategy.types.server_strategy
 
     out: ServerStrategies = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ServerStrategies:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.server_strategy.deserialize_json(item)
+            capo_migrationhubstrategy.types.server_strategy._deserialize_json(item)
         )
     return out

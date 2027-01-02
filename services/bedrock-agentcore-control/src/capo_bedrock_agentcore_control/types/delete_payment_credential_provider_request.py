@@ -14,7 +14,7 @@ class DeletePaymentCredentialProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePaymentCredentialProviderRequest) -> dict:
+def _serialize_json(value: DeletePaymentCredentialProviderRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

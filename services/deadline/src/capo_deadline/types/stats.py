@@ -20,7 +20,7 @@ class Stats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Stats:
+def _deserialize_json(data: dict) -> Stats:
     out: Stats = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = float(data["min"])

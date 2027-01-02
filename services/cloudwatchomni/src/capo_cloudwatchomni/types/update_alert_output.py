@@ -8,6 +8,6 @@ class UpdateAlertOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateAlertOutput:
+def _deserialize_cbor(data: dict) -> UpdateAlertOutput:
     out: UpdateAlertOutput = {}  # type: ignore[typeddict-item]
     return out

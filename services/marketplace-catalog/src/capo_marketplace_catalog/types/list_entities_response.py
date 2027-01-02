@@ -19,13 +19,13 @@ class ListEntitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEntitiesResponse:
+def _deserialize_json(data: dict) -> ListEntitiesResponse:
     out: ListEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntitySummaryList") is not None:
         import capo_marketplace_catalog.types.entity_summary_list
 
         out["entity_summary_list"] = (
-            capo_marketplace_catalog.types.entity_summary_list.deserialize_json(
+            capo_marketplace_catalog.types.entity_summary_list._deserialize_json(
                 data["EntitySummaryList"]
             )
         )

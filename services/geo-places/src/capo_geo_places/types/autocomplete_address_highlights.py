@@ -48,187 +48,187 @@ class AutocompleteAddressHighlights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutocompleteAddressHighlights:
+def _deserialize_json(data: dict) -> AutocompleteAddressHighlights:
     out: AutocompleteAddressHighlights = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["label"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["label"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["Label"]
         )
     if data.get("Country") is not None:
         import capo_geo_places.types.country_highlights
 
-        out["country"] = capo_geo_places.types.country_highlights.deserialize_json(
+        out["country"] = capo_geo_places.types.country_highlights._deserialize_json(
             data["Country"]
         )
     if data.get("Region") is not None:
         import capo_geo_places.types.region_highlights
 
-        out["region"] = capo_geo_places.types.region_highlights.deserialize_json(
+        out["region"] = capo_geo_places.types.region_highlights._deserialize_json(
             data["Region"]
         )
     if data.get("SubRegion") is not None:
         import capo_geo_places.types.sub_region_highlights
 
         out["sub_region"] = (
-            capo_geo_places.types.sub_region_highlights.deserialize_json(
+            capo_geo_places.types.sub_region_highlights._deserialize_json(
                 data["SubRegion"]
             )
         )
     if data.get("Locality") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["locality"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["locality"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["Locality"]
         )
     if data.get("District") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["district"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["district"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["District"]
         )
     if data.get("SubDistrict") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["sub_district"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["sub_district"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["SubDistrict"]
         )
     if data.get("Street") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["street"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["street"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["Street"]
         )
     if data.get("Block") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["block"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["block"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["Block"]
         )
     if data.get("SubBlock") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["sub_block"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["sub_block"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["SubBlock"]
         )
     if data.get("Intersection") is not None:
         import capo_geo_places.types.intersection_highlights_list
 
         out["intersection"] = (
-            capo_geo_places.types.intersection_highlights_list.deserialize_json(
+            capo_geo_places.types.intersection_highlights_list._deserialize_json(
                 data["Intersection"]
             )
         )
     if data.get("PostalCode") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["postal_code"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["postal_code"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["PostalCode"]
         )
     if data.get("AddressNumber") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["address_number"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["address_number"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["AddressNumber"]
         )
     if data.get("Building") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["building"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["building"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["Building"]
         )
     return out
 
 
-def redact_sensitive(value: AutocompleteAddressHighlights) -> dict[str, Any]:
+def _redact_sensitive(value: AutocompleteAddressHighlights) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "label" in value:
         import capo_geo_places.types.highlight_list
 
-        out["label"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["label"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["label"]
         )
     if "country" in value:
         import capo_geo_places.types.country_highlights
 
-        out["country"] = capo_geo_places.types.country_highlights.redact_sensitive(
+        out["country"] = capo_geo_places.types.country_highlights._redact_sensitive(
             value["country"]
         )
     if "region" in value:
         import capo_geo_places.types.region_highlights
 
-        out["region"] = capo_geo_places.types.region_highlights.redact_sensitive(
+        out["region"] = capo_geo_places.types.region_highlights._redact_sensitive(
             value["region"]
         )
     if "sub_region" in value:
         import capo_geo_places.types.sub_region_highlights
 
         out["sub_region"] = (
-            capo_geo_places.types.sub_region_highlights.redact_sensitive(
+            capo_geo_places.types.sub_region_highlights._redact_sensitive(
                 value["sub_region"]
             )
         )
     if "locality" in value:
         import capo_geo_places.types.highlight_list
 
-        out["locality"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["locality"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["locality"]
         )
     if "district" in value:
         import capo_geo_places.types.highlight_list
 
-        out["district"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["district"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["district"]
         )
     if "sub_district" in value:
         import capo_geo_places.types.highlight_list
 
-        out["sub_district"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["sub_district"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["sub_district"]
         )
     if "street" in value:
         import capo_geo_places.types.highlight_list
 
-        out["street"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["street"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["street"]
         )
     if "block" in value:
         import capo_geo_places.types.highlight_list
 
-        out["block"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["block"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["block"]
         )
     if "sub_block" in value:
         import capo_geo_places.types.highlight_list
 
-        out["sub_block"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["sub_block"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["sub_block"]
         )
     if "intersection" in value:
         import capo_geo_places.types.intersection_highlights_list
 
         out["intersection"] = (
-            capo_geo_places.types.intersection_highlights_list.redact_sensitive(
+            capo_geo_places.types.intersection_highlights_list._redact_sensitive(
                 value["intersection"]
             )
         )
     if "postal_code" in value:
         import capo_geo_places.types.highlight_list
 
-        out["postal_code"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["postal_code"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["postal_code"]
         )
     if "address_number" in value:
         import capo_geo_places.types.highlight_list
 
-        out["address_number"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["address_number"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["address_number"]
         )
     if "building" in value:
         import capo_geo_places.types.highlight_list
 
-        out["building"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["building"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["building"]
         )
     return out

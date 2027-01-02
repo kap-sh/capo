@@ -21,7 +21,7 @@ class GetTrustStoreRevocationContentInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetTrustStoreRevocationContentInput,
     pairs: list[tuple[str, str]],
     prefix: str,

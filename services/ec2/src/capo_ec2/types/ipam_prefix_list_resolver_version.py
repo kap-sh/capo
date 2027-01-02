@@ -16,7 +16,7 @@ class IpamPrefixListResolverVersion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverVersion:
+def _deserialize_ec2_query(el: Element) -> IpamPrefixListResolverVersion:
     out: IpamPrefixListResolverVersion = {}  # type: ignore[typeddict-item]
     child_version = el.find("version")
     if child_version is not None:

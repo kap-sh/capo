@@ -10,6 +10,6 @@ class PutIdentityPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PutIdentityPolicyResponse:
+def _deserialize_query(el: Element) -> PutIdentityPolicyResponse:
     out: PutIdentityPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

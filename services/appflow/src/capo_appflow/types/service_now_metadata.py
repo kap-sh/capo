@@ -8,6 +8,6 @@ class ServiceNowMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceNowMetadata:
+def _deserialize_json(data: dict) -> ServiceNowMetadata:
     out: ServiceNowMetadata = {}  # type: ignore[typeddict-item]
     return out

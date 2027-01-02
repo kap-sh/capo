@@ -33,7 +33,7 @@ class ComponentTypeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentTypeSummary:
+def _deserialize_json(data: dict) -> ComponentTypeSummary:
     out: ComponentTypeSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ComponentTypeSummary:
     if data.get("creationDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["creation_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["creation_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["creationDateTime"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ComponentTypeSummary:
     if data.get("updateDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["update_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["update_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["updateDateTime"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ComponentTypeSummary:
     if data.get("status") is not None:
         import capo_iottwinmaker.types.status
 
-        out["status"] = capo_iottwinmaker.types.status.deserialize_json(data["status"])
+        out["status"] = capo_iottwinmaker.types.status._deserialize_json(data["status"])
     if data.get("componentTypeName") is not None:
         out["component_type_name"] = data["componentTypeName"]
     return out

@@ -11,5 +11,5 @@ QuickConnectsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickConnectsList) -> list:
+def _serialize_json(value: QuickConnectsList) -> list:
     return list(value)

@@ -92,7 +92,7 @@ class LoRaWANGetServiceProfileInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoRaWANGetServiceProfileInfo:
+def _deserialize_json(data: dict) -> LoRaWANGetServiceProfileInfo:
     out: LoRaWANGetServiceProfileInfo = {}  # type: ignore[typeddict-item]
     if data.get("UlRate") is not None:
         out["ul_rate"] = data["UlRate"]

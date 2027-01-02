@@ -32,13 +32,13 @@ class Task(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Task) -> dict:
+def _serialize_json(value: Task) -> dict:
     out: dict = {}
     if "connector_operator" in value:
         import capo_customer_profiles.types.connector_operator
 
         out["ConnectorOperator"] = (
-            capo_customer_profiles.types.connector_operator.serialize_json(
+            capo_customer_profiles.types.connector_operator._serialize_json(
                 value["connector_operator"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_json(value: Task) -> dict:
         out["DestinationField"] = value["destination_field"]
     import capo_customer_profiles.types.source_fields
 
-    out["SourceFields"] = capo_customer_profiles.types.source_fields.serialize_json(
+    out["SourceFields"] = capo_customer_profiles.types.source_fields._serialize_json(
         value["source_fields"]
     )
     if "task_properties" in value:
         import capo_customer_profiles.types.task_properties_map
 
         out["TaskProperties"] = (
-            capo_customer_profiles.types.task_properties_map.serialize_json(
+            capo_customer_profiles.types.task_properties_map._serialize_json(
                 value["task_properties"]
             )
         )
     import capo_customer_profiles.types.task_type
 
-    out["TaskType"] = capo_customer_profiles.types.task_type.serialize_json(
+    out["TaskType"] = capo_customer_profiles.types.task_type._serialize_json(
         value["task_type"]
     )
     return out

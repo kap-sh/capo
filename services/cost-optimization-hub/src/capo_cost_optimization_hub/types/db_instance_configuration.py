@@ -9,7 +9,7 @@ class DbInstanceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DbInstanceConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> DbInstanceConfiguration:
     out: DbInstanceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("dbInstanceClass") is not None:
         out["db_instance_class"] = data["dbInstanceClass"]

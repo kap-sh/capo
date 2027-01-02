@@ -12,5 +12,5 @@ IssueStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IssueStatus:
+def _deserialize_json(data: str) -> IssueStatus:
     return cast(IssueStatus, data)

@@ -11,7 +11,7 @@ MemoryStrategyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MemoryStrategyList:
+def _deserialize_json(data: list) -> MemoryStrategyList:
     import capo_bedrock_agentcore_control.types.memory_strategy
 
     out: MemoryStrategyList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> MemoryStrategyList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.memory_strategy.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.memory_strategy._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: MemoryStrategyList) -> list[Any]:
+def _redact_sensitive(value: MemoryStrategyList) -> list[Any]:
     import capo_bedrock_agentcore_control.types.memory_strategy
 
     return [
-        capo_bedrock_agentcore_control.types.memory_strategy.redact_sensitive(item)
+        capo_bedrock_agentcore_control.types.memory_strategy._redact_sensitive(item)
         for item in value
     ]

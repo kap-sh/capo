@@ -14,7 +14,7 @@ class CreateFleetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFleetResponse:
+def _deserialize_json(data: dict) -> CreateFleetResponse:
     out: CreateFleetResponse = {}  # type: ignore[typeddict-item]
     if data.get("fleetId") is not None:
         out["fleet_id"] = data["fleetId"]

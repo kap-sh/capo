@@ -20,7 +20,7 @@ class CreateTrackerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTrackerResponse:
+def _deserialize_json(data: dict) -> CreateTrackerResponse:
     out: CreateTrackerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrackerName") is not None:
         out["tracker_name"] = data["TrackerName"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> CreateTrackerResponse:
     if data.get("CreateTime") is not None:
         import capo_location.types.timestamp
 
-        out["create_time"] = capo_location.types.timestamp.deserialize_json(
+        out["create_time"] = capo_location.types.timestamp._deserialize_json(
             data["CreateTime"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CreateTrackerResponse:
     return out
 
 
-def redact_sensitive(value: CreateTrackerResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTrackerResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "create_time" in value:
         out["create_time"] = "*** Sensitive Data Redacted ***"

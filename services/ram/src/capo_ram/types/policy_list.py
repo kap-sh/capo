@@ -9,5 +9,5 @@ PolicyList: TypeAlias = list["capo_ram.types.policy.Policy"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyList:
+def _deserialize_json(data: list) -> PolicyList:
     return [item for item in data if item is not None]

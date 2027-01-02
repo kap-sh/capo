@@ -43,47 +43,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_clouddirectory.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_clouddirectory.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "DirectoryNotEnabledException":
-            raise capo_clouddirectory.errors.directory_not_enabled_exception.DirectoryNotEnabledException.from_json(
+            raise capo_clouddirectory.errors.directory_not_enabled_exception.DirectoryNotEnabledException._from_json(
                 data, message, response=response
             )
         case "FacetValidationException":
-            raise capo_clouddirectory.errors.facet_validation_exception.FacetValidationException.from_json(
+            raise capo_clouddirectory.errors.facet_validation_exception.FacetValidationException._from_json(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_clouddirectory.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_clouddirectory.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_clouddirectory.errors.invalid_arn_exception.InvalidArnException.from_json(
+            raise capo_clouddirectory.errors.invalid_arn_exception.InvalidArnException._from_json(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_clouddirectory.errors.invalid_next_token_exception.InvalidNextTokenException.from_json(
+            raise capo_clouddirectory.errors.invalid_next_token_exception.InvalidNextTokenException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_clouddirectory.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_clouddirectory.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "NotIndexException":
-            raise capo_clouddirectory.errors.not_index_exception.NotIndexException.from_json(
+            raise capo_clouddirectory.errors.not_index_exception.NotIndexException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_clouddirectory.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_clouddirectory.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "RetryableConflictException":
-            raise capo_clouddirectory.errors.retryable_conflict_exception.RetryableConflictException.from_json(
+            raise capo_clouddirectory.errors.retryable_conflict_exception.RetryableConflictException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_clouddirectory.errors.validation_exception.ValidationException.from_json(
+            raise capo_clouddirectory.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -94,7 +94,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_clouddirectory.types.list_index_response.ListIndexResponse:
     out: capo_clouddirectory.types.list_index_response.ListIndexResponse = (
-        capo_clouddirectory.types.list_index_response.deserialize_json(
+        capo_clouddirectory.types.list_index_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -105,7 +105,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_clouddirectory.types.list_index_response.ListIndexResponse:
     out: capo_clouddirectory.types.list_index_response.ListIndexResponse = (
-        capo_clouddirectory.types.list_index_response.deserialize_json(
+        capo_clouddirectory.types.list_index_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -161,12 +161,12 @@ def build_request(
         headers["x-amz-data-partition"] = input_["directory_arn"]
     if "consistency_level" in input_:
         headers["x-amz-consistency-level"] = (
-            capo_clouddirectory.types.consistency_level.serialize_json(
+            capo_clouddirectory.types.consistency_level._serialize_json(
                 input_["consistency_level"]
             )
         )
     body: bytes | None = json.dumps(
-        capo_clouddirectory.types.list_index_request.serialize_json(input_),
+        capo_clouddirectory.types.list_index_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

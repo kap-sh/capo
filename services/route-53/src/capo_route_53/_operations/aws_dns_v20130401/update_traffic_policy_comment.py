@@ -48,15 +48,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "ConcurrentModification":
-            raise capo_route_53.errors.concurrent_modification.ConcurrentModification.from_xml(
+            raise capo_route_53.errors.concurrent_modification.ConcurrentModification._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchTrafficPolicy":
-            raise capo_route_53.errors.no_such_traffic_policy.NoSuchTrafficPolicy.from_xml(
+            raise capo_route_53.errors.no_such_traffic_policy.NoSuchTrafficPolicy._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.update_traffic_policy_comment_response.UpdateTrafficPolicyCommentResponse:
-    out: capo_route_53.types.update_traffic_policy_comment_response.UpdateTrafficPolicyCommentResponse = capo_route_53.types.update_traffic_policy_comment_response.deserialize_xml(
+    out: capo_route_53.types.update_traffic_policy_comment_response.UpdateTrafficPolicyCommentResponse = capo_route_53.types.update_traffic_policy_comment_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -75,7 +75,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.update_traffic_policy_comment_response.UpdateTrafficPolicyCommentResponse:
-    out: capo_route_53.types.update_traffic_policy_comment_response.UpdateTrafficPolicyCommentResponse = capo_route_53.types.update_traffic_policy_comment_response.deserialize_xml(
+    out: capo_route_53.types.update_traffic_policy_comment_response.UpdateTrafficPolicyCommentResponse = capo_route_53.types.update_traffic_policy_comment_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

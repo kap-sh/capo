@@ -39,13 +39,13 @@ class HyperParameterTuningResourceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperParameterTuningResourceConfig) -> dict:
+def _serialize_aws_json_1_1(value: HyperParameterTuningResourceConfig) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_sagemaker.types.training_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.training_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: HyperParameterTuningResourceConfig) -> dict:
         import capo_sagemaker.types.hyper_parameter_tuning_allocation_strategy
 
         out["AllocationStrategy"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_allocation_strategy.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_allocation_strategy._serialize_aws_json_1_1(
                 value["allocation_strategy"]
             )
         )
@@ -67,20 +67,20 @@ def serialize_aws_json_1_1(value: HyperParameterTuningResourceConfig) -> dict:
         import capo_sagemaker.types.hyper_parameter_tuning_instance_configs
 
         out["InstanceConfigs"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_instance_configs.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_instance_configs._serialize_aws_json_1_1(
                 value["instance_configs"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningResourceConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningResourceConfig:
     out: HyperParameterTuningResourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_sagemaker.types.training_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.training_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningResourceConfig:
         import capo_sagemaker.types.hyper_parameter_tuning_allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_allocation_strategy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_allocation_strategy._deserialize_aws_json_1_1(
                 data["AllocationStrategy"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningResourceConfig:
         import capo_sagemaker.types.hyper_parameter_tuning_instance_configs
 
         out["instance_configs"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_instance_configs.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_instance_configs._deserialize_aws_json_1_1(
                 data["InstanceConfigs"]
             )
         )

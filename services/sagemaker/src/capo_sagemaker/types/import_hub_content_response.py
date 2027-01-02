@@ -17,7 +17,7 @@ class ImportHubContentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImportHubContentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ImportHubContentResponse:
     out: ImportHubContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubArn") is not None:
         out["hub_arn"] = data["HubArn"]

@@ -40,7 +40,7 @@ class AppAuthorization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppAuthorization:
+def _deserialize_json(data: dict) -> AppAuthorization:
     out: AppAuthorization = {}  # type: ignore[typeddict-item]
     if data.get("appAuthorizationArn") is not None:
         out["app_authorization_arn"] = data["appAuthorizationArn"]
@@ -57,13 +57,13 @@ def deserialize_json(data: dict) -> AppAuthorization:
     if data.get("tenant") is not None:
         import capo_appfabric.types.tenant
 
-        out["tenant"] = capo_appfabric.types.tenant.deserialize_json(data["tenant"])
+        out["tenant"] = capo_appfabric.types.tenant._deserialize_json(data["tenant"])
     else:
         raise DeserializationError("AppAuthorization.tenant required")
     if data.get("authType") is not None:
         import capo_appfabric.types.auth_type
 
-        out["auth_type"] = capo_appfabric.types.auth_type.deserialize_json(
+        out["auth_type"] = capo_appfabric.types.auth_type._deserialize_json(
             data["authType"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> AppAuthorization:
     if data.get("status") is not None:
         import capo_appfabric.types.app_authorization_status
 
-        out["status"] = capo_appfabric.types.app_authorization_status.deserialize_json(
+        out["status"] = capo_appfabric.types.app_authorization_status._deserialize_json(
             data["status"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> AppAuthorization:
     if data.get("createdAt") is not None:
         import capo_appfabric.types.date_time
 
-        out["created_at"] = capo_appfabric.types.date_time.deserialize_json(
+        out["created_at"] = capo_appfabric.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> AppAuthorization:
     if data.get("updatedAt") is not None:
         import capo_appfabric.types.date_time
 
-        out["updated_at"] = capo_appfabric.types.date_time.deserialize_json(
+        out["updated_at"] = capo_appfabric.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> AppAuthorization:
     if data.get("persona") is not None:
         import capo_appfabric.types.persona
 
-        out["persona"] = capo_appfabric.types.persona.deserialize_json(data["persona"])
+        out["persona"] = capo_appfabric.types.persona._deserialize_json(data["persona"])
     if data.get("authUrl") is not None:
         out["auth_url"] = data["authUrl"]
     return out

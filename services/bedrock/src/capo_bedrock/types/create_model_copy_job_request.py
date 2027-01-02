@@ -28,7 +28,7 @@ class CreateModelCopyJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateModelCopyJobRequest) -> dict:
+def _serialize_json(value: CreateModelCopyJobRequest) -> dict:
     out: dict = {}
     out["sourceModelArn"] = value["source_model_arn"]
     out["targetModelName"] = value["target_model_name"]
@@ -37,7 +37,7 @@ def serialize_json(value: CreateModelCopyJobRequest) -> dict:
     if "target_model_tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["targetModelTags"] = capo_bedrock.types.tag_list.serialize_json(
+        out["targetModelTags"] = capo_bedrock.types.tag_list._serialize_json(
             value["target_model_tags"]
         )
     if "client_request_token" in value:

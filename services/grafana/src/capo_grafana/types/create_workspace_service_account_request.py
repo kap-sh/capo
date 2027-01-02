@@ -20,7 +20,7 @@ class CreateWorkspaceServiceAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkspaceServiceAccountRequest) -> dict:
+def _serialize_json(value: CreateWorkspaceServiceAccountRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["grafanaRole"] = value["grafana_role"]

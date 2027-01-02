@@ -11,12 +11,12 @@ ListedAgreements: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListedAgreements:
+def _deserialize_aws_json_1_1(data: list) -> ListedAgreements:
     import capo_transfer.types.listed_agreement
 
     out: ListedAgreements = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transfer.types.listed_agreement.deserialize_aws_json_1_1(item))
+        out.append(capo_transfer.types.listed_agreement._deserialize_aws_json_1_1(item))
     return out

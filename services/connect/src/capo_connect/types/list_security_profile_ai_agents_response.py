@@ -25,13 +25,13 @@ class ListSecurityProfileAIAgentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSecurityProfileAIAgentsResponse:
+def _deserialize_json(data: dict) -> ListSecurityProfileAIAgentsResponse:
     out: ListSecurityProfileAIAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AllowedAIAgents") is not None:
         import capo_connect.types.allowed_ai_agents
 
         out["allowed_ai_agents"] = (
-            capo_connect.types.allowed_ai_agents.deserialize_json(
+            capo_connect.types.allowed_ai_agents._deserialize_json(
                 data["AllowedAIAgents"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ListSecurityProfileAIAgentsResponse:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

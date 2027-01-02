@@ -36,7 +36,7 @@ class PersonalAccessTokenSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PersonalAccessTokenSummary:
+def _deserialize_aws_json_1_1(data: dict) -> PersonalAccessTokenSummary:
     out: PersonalAccessTokenSummary = {}  # type: ignore[typeddict-item]
     if data.get("PersonalAccessTokenId") is not None:
         out["personal_access_token_id"] = data["PersonalAccessTokenId"]
@@ -47,26 +47,26 @@ def deserialize_aws_json_1_1(data: dict) -> PersonalAccessTokenSummary:
     if data.get("DateCreated") is not None:
         import capo_workmail.types.timestamp
 
-        out["date_created"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["date_created"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DateCreated"]
         )
     if data.get("DateLastUsed") is not None:
         import capo_workmail.types.timestamp
 
-        out["date_last_used"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["date_last_used"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DateLastUsed"]
         )
     if data.get("ExpiresTime") is not None:
         import capo_workmail.types.timestamp
 
-        out["expires_time"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["expires_time"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["ExpiresTime"]
         )
     if data.get("Scopes") is not None:
         import capo_workmail.types.personal_access_token_scope_list
 
         out["scopes"] = (
-            capo_workmail.types.personal_access_token_scope_list.deserialize_aws_json_1_1(
+            capo_workmail.types.personal_access_token_scope_list._deserialize_aws_json_1_1(
                 data["Scopes"]
             )
         )

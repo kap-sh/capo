@@ -54,12 +54,12 @@ class WorkspaceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkspaceSummary:
+def _deserialize_json(data: dict) -> WorkspaceSummary:
     out: WorkspaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("created") is not None:
         import capo_grafana.types._prelude.timestamp
 
-        out["created"] = capo_grafana.types._prelude.timestamp.deserialize_json(
+        out["created"] = capo_grafana.types._prelude.timestamp._deserialize_json(
             data["created"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> WorkspaceSummary:
     if data.get("modified") is not None:
         import capo_grafana.types._prelude.timestamp
 
-        out["modified"] = capo_grafana.types._prelude.timestamp.deserialize_json(
+        out["modified"] = capo_grafana.types._prelude.timestamp._deserialize_json(
             data["modified"]
         )
     else:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> WorkspaceSummary:
         import capo_grafana.types.notification_destinations_list
 
         out["notification_destinations"] = (
-            capo_grafana.types.notification_destinations_list.deserialize_json(
+            capo_grafana.types.notification_destinations_list._deserialize_json(
                 data["notificationDestinations"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> WorkspaceSummary:
         import capo_grafana.types.authentication_summary
 
         out["authentication"] = (
-            capo_grafana.types.authentication_summary.deserialize_json(
+            capo_grafana.types.authentication_summary._deserialize_json(
                 data["authentication"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> WorkspaceSummary:
     if data.get("tags") is not None:
         import capo_grafana.types.tag_map
 
-        out["tags"] = capo_grafana.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_grafana.types.tag_map._deserialize_json(data["tags"])
     if data.get("licenseType") is not None:
         out["license_type"] = data["licenseType"]
     if data.get("grafanaToken") is not None:
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> WorkspaceSummary:
     return out
 
 
-def redact_sensitive(value: WorkspaceSummary) -> dict[str, Any]:
+def _redact_sensitive(value: WorkspaceSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -22,7 +22,7 @@ class GetStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetStreamInput) -> dict:
+def _serialize_aws_json_1_0(value: GetStreamInput) -> dict:
     out: dict = {}
     out["streamArn"] = value["stream_arn"]
     if "max_results" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: GetStreamInput) -> dict:
         import capo_keyspacesstreams.types.shard_filter
 
         out["shardFilter"] = (
-            capo_keyspacesstreams.types.shard_filter.serialize_aws_json_1_0(
+            capo_keyspacesstreams.types.shard_filter._serialize_aws_json_1_0(
                 value["shard_filter"]
             )
         )

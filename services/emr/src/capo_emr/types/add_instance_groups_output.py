@@ -22,7 +22,7 @@ class AddInstanceGroupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AddInstanceGroupsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> AddInstanceGroupsOutput:
     out: AddInstanceGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("JobFlowId") is not None:
         out["job_flow_id"] = data["JobFlowId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> AddInstanceGroupsOutput:
         import capo_emr.types.instance_group_ids_list
 
         out["instance_group_ids"] = (
-            capo_emr.types.instance_group_ids_list.deserialize_aws_json_1_1(
+            capo_emr.types.instance_group_ids_list._deserialize_aws_json_1_1(
                 data["InstanceGroupIds"]
             )
         )

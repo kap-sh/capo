@@ -43,7 +43,7 @@ class UpdateAlarmModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAlarmModelRequest) -> dict:
+def _serialize_json(value: UpdateAlarmModelRequest) -> dict:
     out: dict = {}
     if "alarm_model_description" in value:
         out["alarmModelDescription"] = value["alarm_model_description"]
@@ -52,14 +52,14 @@ def serialize_json(value: UpdateAlarmModelRequest) -> dict:
         out["severity"] = value["severity"]
     import capo_iot_events.types.alarm_rule
 
-    out["alarmRule"] = capo_iot_events.types.alarm_rule.serialize_json(
+    out["alarmRule"] = capo_iot_events.types.alarm_rule._serialize_json(
         value["alarm_rule"]
     )
     if "alarm_notification" in value:
         import capo_iot_events.types.alarm_notification
 
         out["alarmNotification"] = (
-            capo_iot_events.types.alarm_notification.serialize_json(
+            capo_iot_events.types.alarm_notification._serialize_json(
                 value["alarm_notification"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: UpdateAlarmModelRequest) -> dict:
         import capo_iot_events.types.alarm_event_actions
 
         out["alarmEventActions"] = (
-            capo_iot_events.types.alarm_event_actions.serialize_json(
+            capo_iot_events.types.alarm_event_actions._serialize_json(
                 value["alarm_event_actions"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: UpdateAlarmModelRequest) -> dict:
         import capo_iot_events.types.alarm_capabilities
 
         out["alarmCapabilities"] = (
-            capo_iot_events.types.alarm_capabilities.serialize_json(
+            capo_iot_events.types.alarm_capabilities._serialize_json(
                 value["alarm_capabilities"]
             )
         )

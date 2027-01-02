@@ -17,12 +17,12 @@ class KeyValuesPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyValuesPair) -> dict:
+def _serialize_json(value: KeyValuesPair) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "values" in value:
         import capo_batch.types.string_list
 
-        out["values"] = capo_batch.types.string_list.serialize_json(value["values"])
+        out["values"] = capo_batch.types.string_list._serialize_json(value["values"])
     return out

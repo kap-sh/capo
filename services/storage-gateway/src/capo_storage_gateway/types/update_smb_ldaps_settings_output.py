@@ -14,7 +14,7 @@ class UpdateSMBLdapsSettingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateSMBLdapsSettingsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateSMBLdapsSettingsOutput:
     out: UpdateSMBLdapsSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]

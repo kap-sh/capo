@@ -17,10 +17,10 @@ class RoutingProfileQueueReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingProfileQueueReference) -> dict:
+def _serialize_json(value: RoutingProfileQueueReference) -> dict:
     out: dict = {}
     out["QueueId"] = value["queue_id"]
     import capo_connect.types.channel
 
-    out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
+    out["Channel"] = capo_connect.types.channel._serialize_json(value["channel"])
     return out

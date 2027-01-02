@@ -16,26 +16,26 @@ class ClinicalNoteGenerationSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClinicalNoteGenerationSettings) -> dict:
+def _serialize_aws_json_1_1(value: ClinicalNoteGenerationSettings) -> dict:
     out: dict = {}
     if "note_template" in value:
         import capo_transcribe.types.medical_scribe_note_template
 
         out["NoteTemplate"] = (
-            capo_transcribe.types.medical_scribe_note_template.serialize_aws_json_1_1(
+            capo_transcribe.types.medical_scribe_note_template._serialize_aws_json_1_1(
                 value["note_template"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClinicalNoteGenerationSettings:
+def _deserialize_aws_json_1_1(data: dict) -> ClinicalNoteGenerationSettings:
     out: ClinicalNoteGenerationSettings = {}  # type: ignore[typeddict-item]
     if data.get("NoteTemplate") is not None:
         import capo_transcribe.types.medical_scribe_note_template
 
         out["note_template"] = (
-            capo_transcribe.types.medical_scribe_note_template.deserialize_aws_json_1_1(
+            capo_transcribe.types.medical_scribe_note_template._deserialize_aws_json_1_1(
                 data["NoteTemplate"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_1(data: dict) -> ClinicalNoteGenerationSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClinicalNoteGenerationSettings) -> dict:
+def _serialize_cbor(value: ClinicalNoteGenerationSettings) -> dict:
     out: dict = {}
     if "note_template" in value:
         import capo_transcribe.types.medical_scribe_note_template
 
         out["NoteTemplate"] = (
-            capo_transcribe.types.medical_scribe_note_template.serialize_cbor(
+            capo_transcribe.types.medical_scribe_note_template._serialize_cbor(
                 value["note_template"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ClinicalNoteGenerationSettings:
+def _deserialize_cbor(data: dict) -> ClinicalNoteGenerationSettings:
     out: ClinicalNoteGenerationSettings = {}  # type: ignore[typeddict-item]
     if data.get("NoteTemplate") is not None:
         import capo_transcribe.types.medical_scribe_note_template
 
         out["note_template"] = (
-            capo_transcribe.types.medical_scribe_note_template.deserialize_cbor(
+            capo_transcribe.types.medical_scribe_note_template._deserialize_cbor(
                 data["NoteTemplate"]
             )
         )

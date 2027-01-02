@@ -37,7 +37,7 @@ class UpdateDevEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDevEnvironmentResponse:
+def _deserialize_json(data: dict) -> UpdateDevEnvironmentResponse:
     out: UpdateDevEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> UpdateDevEnvironmentResponse:
     if data.get("ides") is not None:
         import capo_codecatalyst.types.ide_configuration_list
 
-        out["ides"] = capo_codecatalyst.types.ide_configuration_list.deserialize_json(
+        out["ides"] = capo_codecatalyst.types.ide_configuration_list._deserialize_json(
             data["ides"]
         )
     if data.get("instanceType") is not None:

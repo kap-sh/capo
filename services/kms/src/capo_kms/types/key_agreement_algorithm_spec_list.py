@@ -11,7 +11,7 @@ KeyAgreementAlgorithmSpecList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> KeyAgreementAlgorithmSpecList:
+def _deserialize_aws_json_1_1(data: list) -> KeyAgreementAlgorithmSpecList:
     import capo_kms.types.key_agreement_algorithm_spec
 
     out: KeyAgreementAlgorithmSpecList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> KeyAgreementAlgorithmSpecList:
         if item is None:
             continue
         out.append(
-            capo_kms.types.key_agreement_algorithm_spec.deserialize_aws_json_1_1(item)
+            capo_kms.types.key_agreement_algorithm_spec._deserialize_aws_json_1_1(item)
         )
     return out

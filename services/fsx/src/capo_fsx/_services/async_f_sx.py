@@ -391,7 +391,7 @@ class AsyncFSxClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncFSxClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -468,7 +468,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateFileSystemAliases")
         )
         input_: capo_fsx.types.associate_file_system_aliases_request.AssociateFileSystemAliasesRequest = {}
@@ -523,7 +523,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelDataRepositoryTask")
         )
         input_: capo_fsx.types.cancel_data_repository_task_request.CancelDataRepositoryTaskRequest = {}
@@ -601,9 +601,9 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.copy_backup_response
 
-            return capo_fsx.types.copy_backup_response.redact_sensitive(output)
+            return capo_fsx.types.copy_backup_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CopyBackup", redact_output=_redact_output),
         )
@@ -681,11 +681,11 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.copy_snapshot_and_update_volume_response
 
-            return capo_fsx.types.copy_snapshot_and_update_volume_response.redact_sensitive(
+            return capo_fsx.types.copy_snapshot_and_update_volume_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CopySnapshotAndUpdateVolume", redact_output=_redact_output
@@ -771,7 +771,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAndAttachS3AccessPoint")
         )
         input_: capo_fsx.types.create_and_attach_s3_access_point_request.CreateAndAttachS3AccessPointRequest = {}
@@ -848,9 +848,9 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.create_backup_response
 
-            return capo_fsx.types.create_backup_response.redact_sensitive(output)
+            return capo_fsx.types.create_backup_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBackup", redact_output=_redact_output),
         )
@@ -931,7 +931,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClusterPeer")
         )
         input_: capo_fsx.types.create_cluster_peer_request.CreateClusterPeerRequest = {}
@@ -1016,7 +1016,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataRepositoryAssociation")
         )
         input_: capo_fsx.types.create_data_repository_association_request.CreateDataRepositoryAssociationRequest = {}
@@ -1106,7 +1106,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataRepositoryTask")
         )
         input_: capo_fsx.types.create_data_repository_task_request.CreateDataRepositoryTaskRequest = {}
@@ -1207,7 +1207,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFileCache")
         )
         input_: capo_fsx.types.create_file_cache_request.CreateFileCacheRequest = {}
@@ -1331,16 +1331,16 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.create_file_system_request
 
-            return capo_fsx.types.create_file_system_request.redact_sensitive(input_)
+            return capo_fsx.types.create_file_system_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_fsx.types.create_file_system_response.CreateFileSystemResponse",
         ) -> dict[str, Any]:
             import capo_fsx.types.create_file_system_response
 
-            return capo_fsx.types.create_file_system_response.redact_sensitive(output)
+            return capo_fsx.types.create_file_system_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFileSystem",
@@ -1467,7 +1467,7 @@ class AsyncFSxClient:
             import capo_fsx.types.create_file_system_from_backup_request
 
             return (
-                capo_fsx.types.create_file_system_from_backup_request.redact_sensitive(
+                capo_fsx.types.create_file_system_from_backup_request._redact_sensitive(
                     input_
                 )
             )
@@ -1477,13 +1477,11 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.create_file_system_from_backup_response
 
-            return (
-                capo_fsx.types.create_file_system_from_backup_response.redact_sensitive(
-                    output
-                )
+            return capo_fsx.types.create_file_system_from_backup_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFileSystemFromBackup",
@@ -1594,7 +1592,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapmirrorPolicy")
         )
         input_: capo_fsx.types.create_snapmirror_policy_request.CreateSnapmirrorPolicyRequest = {}
@@ -1686,7 +1684,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapmirrorRelationship")
         )
         input_: capo_fsx.types.create_snapmirror_relationship_request.CreateSnapmirrorRelationshipRequest = {}
@@ -1764,9 +1762,9 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.create_snapshot_response
 
-            return capo_fsx.types.create_snapshot_response.redact_sensitive(output)
+            return capo_fsx.types.create_snapshot_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSnapshot", redact_output=_redact_output),
         )
@@ -1843,7 +1841,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshotPolicy")
         )
         input_: capo_fsx.types.create_snapshot_policy_request.CreateSnapshotPolicyRequest = {}
@@ -1933,12 +1931,12 @@ class AsyncFSxClient:
             import capo_fsx.types.create_storage_virtual_machine_request
 
             return (
-                capo_fsx.types.create_storage_virtual_machine_request.redact_sensitive(
+                capo_fsx.types.create_storage_virtual_machine_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateStorageVirtualMachine", redact_input=_redact_input),
         )
@@ -2021,7 +2019,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStorageVirtualMachinePeer")
         )
         input_: capo_fsx.types.create_storage_virtual_machine_peer_request.CreateStorageVirtualMachinePeerRequest = {}
@@ -2107,9 +2105,9 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.create_volume_response
 
-            return capo_fsx.types.create_volume_response.redact_sensitive(output)
+            return capo_fsx.types.create_volume_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateVolume", redact_output=_redact_output),
         )
@@ -2188,11 +2186,11 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.create_volume_from_backup_response
 
-            return capo_fsx.types.create_volume_from_backup_response.redact_sensitive(
+            return capo_fsx.types.create_volume_from_backup_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateVolumeFromBackup", redact_output=_redact_output),
         )
@@ -2264,7 +2262,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackup")
         )
         input_: capo_fsx.types.delete_backup_request.DeleteBackupRequest = {}
@@ -2321,7 +2319,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClusterPeer")
         )
         input_: capo_fsx.types.delete_cluster_peer_request.DeleteClusterPeerRequest = {}
@@ -2383,7 +2381,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataRepositoryAssociation")
         )
         input_: capo_fsx.types.delete_data_repository_association_request.DeleteDataRepositoryAssociationRequest = {}
@@ -2441,7 +2439,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFileCache")
         )
         input_: capo_fsx.types.delete_file_cache_request.DeleteFileCacheRequest = {}
@@ -2514,7 +2512,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFileSystem")
         )
         input_: capo_fsx.types.delete_file_system_request.DeleteFileSystemRequest = {}
@@ -2577,7 +2575,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapmirrorPolicy")
         )
         input_: capo_fsx.types.delete_snapmirror_policy_request.DeleteSnapmirrorPolicyRequest = {}
@@ -2634,7 +2632,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapmirrorRelationship")
         )
         input_: capo_fsx.types.delete_snapmirror_relationship_request.DeleteSnapmirrorRelationshipRequest = {}
@@ -2689,7 +2687,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshot")
         )
         input_: capo_fsx.types.delete_snapshot_request.DeleteSnapshotRequest = {}
@@ -2746,7 +2744,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshotPolicy")
         )
         input_: capo_fsx.types.delete_snapshot_policy_request.DeleteSnapshotPolicyRequest = {}
@@ -2803,7 +2801,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStorageVirtualMachine")
         )
         input_: capo_fsx.types.delete_storage_virtual_machine_request.DeleteStorageVirtualMachineRequest = {}
@@ -2860,7 +2858,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStorageVirtualMachinePeer")
         )
         input_: capo_fsx.types.delete_storage_virtual_machine_peer_request.DeleteStorageVirtualMachinePeerRequest = {}
@@ -2924,7 +2922,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVolume")
         )
         input_: capo_fsx.types.delete_volume_request.DeleteVolumeRequest = {}
@@ -2992,9 +2990,9 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.describe_backups_response
 
-            return capo_fsx.types.describe_backups_response.redact_sensitive(output)
+            return capo_fsx.types.describe_backups_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeBackups", redact_output=_redact_output),
         )
@@ -3082,7 +3080,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterPeers")
         )
         input_: capo_fsx.types.describe_cluster_peers_request.DescribeClusterPeersRequest = {}
@@ -3176,7 +3174,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataRepositoryAssociations")
         )
         input_: capo_fsx.types.describe_data_repository_associations_request.DescribeDataRepositoryAssociationsRequest = {}
@@ -3265,7 +3263,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataRepositoryTasks")
         )
         input_: capo_fsx.types.describe_data_repository_tasks_request.DescribeDataRepositoryTasksRequest = {}
@@ -3347,7 +3345,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFileCaches")
         )
         input_: capo_fsx.types.describe_file_caches_request.DescribeFileCachesRequest = {}
@@ -3428,7 +3426,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFileSystemAliases")
         )
         input_: capo_fsx.types.describe_file_system_aliases_request.DescribeFileSystemAliasesRequest = {}
@@ -3520,11 +3518,11 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.describe_file_systems_response
 
-            return capo_fsx.types.describe_file_systems_response.redact_sensitive(
+            return capo_fsx.types.describe_file_systems_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeFileSystems", redact_output=_redact_output),
         )
@@ -3610,7 +3608,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeS3AccessPointAttachments")
         )
         input_: capo_fsx.types.describe_s3_access_point_attachments_request.DescribeS3AccessPointAttachmentsRequest = {}
@@ -3687,7 +3685,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSharedVpcConfiguration")
         )
         input_: capo_fsx.types.describe_shared_vpc_configuration_request.DescribeSharedVpcConfigurationRequest = {}
@@ -3741,7 +3739,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapmirrorPolicies")
         )
         input_: capo_fsx.types.describe_snapmirror_policies_request.DescribeSnapmirrorPoliciesRequest = {}
@@ -3834,7 +3832,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapmirrorRelationships")
         )
         input_: capo_fsx.types.describe_snapmirror_relationships_request.DescribeSnapmirrorRelationshipsRequest = {}
@@ -3926,7 +3924,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshotPolicies")
         )
         input_: capo_fsx.types.describe_snapshot_policies_request.DescribeSnapshotPoliciesRequest = {}
@@ -4021,9 +4019,9 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.describe_snapshots_response
 
-            return capo_fsx.types.describe_snapshots_response.redact_sensitive(output)
+            return capo_fsx.types.describe_snapshots_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeSnapshots", redact_output=_redact_output),
         )
@@ -4118,7 +4116,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStorageVirtualMachinePeers")
         )
         input_: capo_fsx.types.describe_storage_virtual_machine_peers_request.DescribeStorageVirtualMachinePeersRequest = {}
@@ -4212,7 +4210,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStorageVirtualMachines")
         )
         input_: capo_fsx.types.describe_storage_virtual_machines_request.DescribeStorageVirtualMachinesRequest = {}
@@ -4305,9 +4303,9 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.describe_volumes_response
 
-            return capo_fsx.types.describe_volumes_response.redact_sensitive(output)
+            return capo_fsx.types.describe_volumes_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVolumes", redact_output=_redact_output),
         )
@@ -4395,7 +4393,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachAndDeleteS3AccessPoint")
         )
         input_: capo_fsx.types.detach_and_delete_s3_access_point_request.DetachAndDeleteS3AccessPointRequest = {}
@@ -4453,7 +4451,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFileSystemAliases")
         )
         input_: capo_fsx.types.disassociate_file_system_aliases_request.DisassociateFileSystemAliasesRequest = {}
@@ -4518,7 +4516,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_fsx.types.list_tags_for_resource_request.ListTagsForResourceRequest = {}
@@ -4599,11 +4597,11 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.release_file_system_nfs_v3_locks_response
 
-            return capo_fsx.types.release_file_system_nfs_v3_locks_response.redact_sensitive(
+            return capo_fsx.types.release_file_system_nfs_v3_locks_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ReleaseFileSystemNfsV3Locks", redact_output=_redact_output
@@ -4672,12 +4670,12 @@ class AsyncFSxClient:
             import capo_fsx.types.restore_volume_from_snapshot_response
 
             return (
-                capo_fsx.types.restore_volume_from_snapshot_response.redact_sensitive(
+                capo_fsx.types.restore_volume_from_snapshot_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RestoreVolumeFromSnapshot", redact_output=_redact_output),
         )
@@ -4738,11 +4736,11 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.start_misconfigured_state_recovery_response
 
-            return capo_fsx.types.start_misconfigured_state_recovery_response.redact_sensitive(
+            return capo_fsx.types.start_misconfigured_state_recovery_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartMisconfiguredStateRecovery", redact_output=_redact_output
@@ -4806,7 +4804,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_fsx.types.tag_resource_request.TagResourceRequest = {}
@@ -4866,7 +4864,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_fsx.types.untag_resource_request.UntagResourceRequest = {}
@@ -4928,7 +4926,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClusterPeer")
         )
         input_: capo_fsx.types.update_cluster_peer_request.UpdateClusterPeerRequest = {}
@@ -4996,7 +4994,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataRepositoryAssociation")
         )
         input_: capo_fsx.types.update_data_repository_association_request.UpdateDataRepositoryAssociationRequest = {}
@@ -5062,7 +5060,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFileCache")
         )
         input_: capo_fsx.types.update_file_cache_request.UpdateFileCacheRequest = {}
@@ -5154,16 +5152,16 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.update_file_system_request
 
-            return capo_fsx.types.update_file_system_request.redact_sensitive(input_)
+            return capo_fsx.types.update_file_system_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_fsx.types.update_file_system_response.UpdateFileSystemResponse",
         ) -> dict[str, Any]:
             import capo_fsx.types.update_file_system_response
 
-            return capo_fsx.types.update_file_system_response.redact_sensitive(output)
+            return capo_fsx.types.update_file_system_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateFileSystem",
@@ -5240,7 +5238,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSharedVpcConfiguration")
         )
         input_: capo_fsx.types.update_shared_vpc_configuration_request.UpdateSharedVpcConfigurationRequest = {}
@@ -5313,7 +5311,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSnapmirrorPolicy")
         )
         input_: capo_fsx.types.update_snapmirror_policy_request.UpdateSnapmirrorPolicyRequest = {}
@@ -5394,7 +5392,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSnapmirrorRelationship")
         )
         input_: capo_fsx.types.update_snapmirror_relationship_request.UpdateSnapmirrorRelationshipRequest = {}
@@ -5468,9 +5466,9 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.update_snapshot_response
 
-            return capo_fsx.types.update_snapshot_response.redact_sensitive(output)
+            return capo_fsx.types.update_snapshot_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSnapshot", redact_output=_redact_output),
         )
@@ -5534,7 +5532,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSnapshotPolicy")
         )
         input_: capo_fsx.types.update_snapshot_policy_request.UpdateSnapshotPolicyRequest = {}
@@ -5608,12 +5606,12 @@ class AsyncFSxClient:
             import capo_fsx.types.update_storage_virtual_machine_request
 
             return (
-                capo_fsx.types.update_storage_virtual_machine_request.redact_sensitive(
+                capo_fsx.types.update_storage_virtual_machine_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateStorageVirtualMachine", redact_input=_redact_input),
         )
@@ -5685,7 +5683,7 @@ class AsyncFSxClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStorageVirtualMachinePeer")
         )
         input_: capo_fsx.types.update_storage_virtual_machine_peer_request.UpdateStorageVirtualMachinePeerRequest = {}
@@ -5762,9 +5760,9 @@ class AsyncFSxClient:
         ) -> dict[str, Any]:
             import capo_fsx.types.update_volume_response
 
-            return capo_fsx.types.update_volume_response.redact_sensitive(output)
+            return capo_fsx.types.update_volume_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateVolume", redact_output=_redact_output),
         )

@@ -13,7 +13,7 @@ CreateLimitsProfileRequestResourceLimitsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     input_to_serialize: CreateLimitsProfileRequestResourceLimitsMap,
 ) -> dict:
     out: dict = {}
@@ -21,7 +21,7 @@ def serialize_json(
         import capo_quicksight.types.profile_limit_value
         import capo_quicksight.types.resource_type
 
-        out[capo_quicksight.types.resource_type.serialize_json(key)] = (
-            capo_quicksight.types.profile_limit_value.serialize_json(value)
+        out[capo_quicksight.types.resource_type._serialize_json(key)] = (
+            capo_quicksight.types.profile_limit_value._serialize_json(value)
         )
     return out

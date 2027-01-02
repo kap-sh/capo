@@ -58,7 +58,7 @@ class UpdateNetworkMigrationDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkMigrationDefinitionRequest) -> dict:
+def _serialize_json(value: UpdateNetworkMigrationDefinitionRequest) -> dict:
     out: dict = {}
     out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
     if "name" in value:
@@ -69,7 +69,7 @@ def serialize_json(value: UpdateNetworkMigrationDefinitionRequest) -> dict:
         import capo_mgn.types.source_configuration_list
 
         out["sourceConfigurations"] = (
-            capo_mgn.types.source_configuration_list.serialize_json(
+            capo_mgn.types.source_configuration_list._serialize_json(
                 value["source_configurations"]
             )
         )
@@ -77,14 +77,14 @@ def serialize_json(value: UpdateNetworkMigrationDefinitionRequest) -> dict:
         import capo_mgn.types.target_s3_configuration_update
 
         out["targetS3Configuration"] = (
-            capo_mgn.types.target_s3_configuration_update.serialize_json(
+            capo_mgn.types.target_s3_configuration_update._serialize_json(
                 value["target_s3_configuration"]
             )
         )
     if "target_network" in value:
         import capo_mgn.types.target_network_update
 
-        out["targetNetwork"] = capo_mgn.types.target_network_update.serialize_json(
+        out["targetNetwork"] = capo_mgn.types.target_network_update._serialize_json(
             value["target_network"]
         )
     if "target_deployment" in value:
@@ -94,13 +94,13 @@ def serialize_json(value: UpdateNetworkMigrationDefinitionRequest) -> dict:
     if "cidr_mappings" in value:
         import capo_mgn.types.cidr_mappings_list
 
-        out["cidrMappings"] = capo_mgn.types.cidr_mappings_list.serialize_json(
+        out["cidrMappings"] = capo_mgn.types.cidr_mappings_list._serialize_json(
             value["cidr_mappings"]
         )
     if "scope_tags" in value:
         import capo_mgn.types.scope_tags_map
 
-        out["scopeTags"] = capo_mgn.types.scope_tags_map.serialize_json(
+        out["scopeTags"] = capo_mgn.types.scope_tags_map._serialize_json(
             value["scope_tags"]
         )
     if "definition_type" in value:
@@ -108,7 +108,7 @@ def serialize_json(value: UpdateNetworkMigrationDefinitionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateNetworkMigrationDefinitionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateNetworkMigrationDefinitionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "scope_tags" in value:
         out["scope_tags"] = "*** Sensitive Data Redacted ***"

@@ -42,7 +42,7 @@ class RouteWaypoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteWaypoint) -> dict:
+def _serialize_json(value: RouteWaypoint) -> dict:
     out: dict = {}
     out["AvoidActionsForDistance"] = value.get("avoid_actions_for_distance", 0)
     if "avoid_u_turns" in value:
@@ -59,19 +59,19 @@ def serialize_json(value: RouteWaypoint) -> dict:
     if "matching" in value:
         import capo_geo_routes.types.route_matching_options
 
-        out["Matching"] = capo_geo_routes.types.route_matching_options.serialize_json(
+        out["Matching"] = capo_geo_routes.types.route_matching_options._serialize_json(
             value["matching"]
         )
     if "pass_through" in value:
         out["PassThrough"] = value["pass_through"]
     import capo_geo_routes.types.position
 
-    out["Position"] = capo_geo_routes.types.position.serialize_json(value["position"])
+    out["Position"] = capo_geo_routes.types.position._serialize_json(value["position"])
     if "side_of_street" in value:
         import capo_geo_routes.types.route_side_of_street_options
 
         out["SideOfStreet"] = (
-            capo_geo_routes.types.route_side_of_street_options.serialize_json(
+            capo_geo_routes.types.route_side_of_street_options._serialize_json(
                 value["side_of_street"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: RouteWaypoint) -> dict:
     return out
 
 
-def redact_sensitive(value: RouteWaypoint) -> dict[str, Any]:
+def _redact_sensitive(value: RouteWaypoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "avoid_actions_for_distance" in value:
         out["avoid_actions_for_distance"] = "*** Sensitive Data Redacted ***"
@@ -90,8 +90,10 @@ def redact_sensitive(value: RouteWaypoint) -> dict[str, Any]:
     if "matching" in value:
         import capo_geo_routes.types.route_matching_options
 
-        out["matching"] = capo_geo_routes.types.route_matching_options.redact_sensitive(
-            value["matching"]
+        out["matching"] = (
+            capo_geo_routes.types.route_matching_options._redact_sensitive(
+                value["matching"]
+            )
         )
     if "pass_through" in value:
         out["pass_through"] = "*** Sensitive Data Redacted ***"
@@ -101,7 +103,7 @@ def redact_sensitive(value: RouteWaypoint) -> dict[str, Any]:
         import capo_geo_routes.types.route_side_of_street_options
 
         out["side_of_street"] = (
-            capo_geo_routes.types.route_side_of_street_options.redact_sensitive(
+            capo_geo_routes.types.route_side_of_street_options._redact_sensitive(
                 value["side_of_street"]
             )
         )

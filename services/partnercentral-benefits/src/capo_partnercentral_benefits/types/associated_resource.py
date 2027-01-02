@@ -21,13 +21,13 @@ class AssociatedResource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociatedResource) -> dict:
+def _serialize_aws_json_1_0(value: AssociatedResource) -> dict:
     out: dict = {}
     if "resource_type" in value:
         import capo_partnercentral_benefits.types.resource_type
 
         out["ResourceType"] = (
-            capo_partnercentral_benefits.types.resource_type.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.resource_type._serialize_aws_json_1_0(
                 value["resource_type"]
             )
         )

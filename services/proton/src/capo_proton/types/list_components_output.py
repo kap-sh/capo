@@ -17,7 +17,7 @@ class ListComponentsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListComponentsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListComponentsOutput:
     out: ListComponentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListComponentsOutput:
         import capo_proton.types.component_summary_list
 
         out["components"] = (
-            capo_proton.types.component_summary_list.deserialize_aws_json_1_0(
+            capo_proton.types.component_summary_list._deserialize_aws_json_1_0(
                 data["components"]
             )
         )
@@ -34,12 +34,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListComponentsOutput:
     return out
 
 
-def redact_sensitive(value: ListComponentsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListComponentsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "components" in value:
         import capo_proton.types.component_summary_list
 
-        out["components"] = capo_proton.types.component_summary_list.redact_sensitive(
+        out["components"] = capo_proton.types.component_summary_list._redact_sensitive(
             value["components"]
         )
     return out

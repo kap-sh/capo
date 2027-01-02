@@ -17,12 +17,12 @@ class DeleteTagsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTagsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTagsRequest) -> dict:
     out: dict = {}
     import capo_application_discovery_service.types.configuration_id_list
 
     out["configurationIds"] = (
-        capo_application_discovery_service.types.configuration_id_list.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.configuration_id_list._serialize_aws_json_1_1(
             value["configuration_ids"]
         )
     )
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: DeleteTagsRequest) -> dict:
         import capo_application_discovery_service.types.tag_set
 
         out["tags"] = (
-            capo_application_discovery_service.types.tag_set.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.tag_set._serialize_aws_json_1_1(
                 value["tags"]
             )
         )

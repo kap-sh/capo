@@ -48,12 +48,12 @@ class AgentInsightSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentInsightSummary:
+def _deserialize_json(data: dict) -> AgentInsightSummary:
     out: AgentInsightSummary = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agentcore.types.insight_type
 
-        out["type"] = capo_bedrock_agentcore.types.insight_type.deserialize_json(
+        out["type"] = capo_bedrock_agentcore.types.insight_type._deserialize_json(
             data["type"]
         )
     else:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> AgentInsightSummary:
         import capo_bedrock_agentcore.types.agent_insight_customer_metadata_status
 
         out["customer_metadata_status"] = (
-            capo_bedrock_agentcore.types.agent_insight_customer_metadata_status.deserialize_json(
+            capo_bedrock_agentcore.types.agent_insight_customer_metadata_status._deserialize_json(
                 data["customerMetadataStatus"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> AgentInsightSummary:
         import capo_bedrock_agentcore.types.agent_insight_archive_status
 
         out["archive_status"] = (
-            capo_bedrock_agentcore.types.agent_insight_archive_status.deserialize_json(
+            capo_bedrock_agentcore.types.agent_insight_archive_status._deserialize_json(
                 data["archiveStatus"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> AgentInsightSummary:
     return out
 
 
-def redact_sensitive(value: AgentInsightSummary) -> dict[str, Any]:
+def _redact_sensitive(value: AgentInsightSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

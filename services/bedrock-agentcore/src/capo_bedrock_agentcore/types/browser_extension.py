@@ -14,23 +14,23 @@ class BrowserExtension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserExtension) -> dict:
+def _serialize_json(value: BrowserExtension) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.resource_location
 
-    out["location"] = capo_bedrock_agentcore.types.resource_location.serialize_json(
+    out["location"] = capo_bedrock_agentcore.types.resource_location._serialize_json(
         value["location"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> BrowserExtension:
+def _deserialize_json(data: dict) -> BrowserExtension:
     out: BrowserExtension = {}  # type: ignore[typeddict-item]
     if data.get("location") is not None:
         import capo_bedrock_agentcore.types.resource_location
 
         out["location"] = (
-            capo_bedrock_agentcore.types.resource_location.deserialize_json(
+            capo_bedrock_agentcore.types.resource_location._deserialize_json(
                 data["location"]
             )
         )

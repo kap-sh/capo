@@ -53,7 +53,7 @@ class GetAssessmentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAssessmentOutput:
+def _deserialize_cbor(data: dict) -> GetAssessmentOutput:
     out: GetAssessmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("assessmentId") is not None:
         out["assessment_id"] = data["assessmentId"]
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> GetAssessmentOutput:
     if data.get("status") is not None:
         import capo_assurance.types.assessment_status
 
-        out["status"] = capo_assurance.types.assessment_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.assessment_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -100,7 +100,7 @@ def deserialize_cbor(data: dict) -> GetAssessmentOutput:
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -110,7 +110,7 @@ def deserialize_cbor(data: dict) -> GetAssessmentOutput:
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -121,20 +121,20 @@ def deserialize_cbor(data: dict) -> GetAssessmentOutput:
         import capo_assurance.types.organization_summary
 
         out["organization_summary"] = (
-            capo_assurance.types.organization_summary.deserialize_cbor(
+            capo_assurance.types.organization_summary._deserialize_cbor(
                 data["organizationSummary"]
             )
         )
     if data.get("trigger") is not None:
         import capo_assurance.types.assessment_trigger
 
-        out["trigger"] = capo_assurance.types.assessment_trigger.deserialize_cbor(
+        out["trigger"] = capo_assurance.types.assessment_trigger._deserialize_cbor(
             data["trigger"]
         )
     return out
 
 
-def redact_sensitive(value: GetAssessmentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAssessmentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "result" in value:
         out["result"] = "*** Sensitive Data Redacted ***"
@@ -142,7 +142,7 @@ def redact_sensitive(value: GetAssessmentOutput) -> dict[str, Any]:
         import capo_assurance.types.organization_summary
 
         out["organization_summary"] = (
-            capo_assurance.types.organization_summary.redact_sensitive(
+            capo_assurance.types.organization_summary._redact_sensitive(
                 value["organization_summary"]
             )
         )

@@ -27,7 +27,7 @@ class ClassifyDocumentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClassifyDocumentRequest) -> dict:
+def _serialize_aws_json_1_1(value: ClassifyDocumentRequest) -> dict:
     out: dict = {}
     if "text" in value:
         out["Text"] = value["text"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ClassifyDocumentRequest) -> dict:
         import capo_comprehend.types.semi_structured_document_blob
 
         out["Bytes"] = (
-            capo_comprehend.types.semi_structured_document_blob.serialize_aws_json_1_1(
+            capo_comprehend.types.semi_structured_document_blob._serialize_aws_json_1_1(
                 value["bytes"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ClassifyDocumentRequest) -> dict:
         import capo_comprehend.types.document_reader_config
 
         out["DocumentReaderConfig"] = (
-            capo_comprehend.types.document_reader_config.serialize_aws_json_1_1(
+            capo_comprehend.types.document_reader_config._serialize_aws_json_1_1(
                 value["document_reader_config"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ClassifyDocumentRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClassifyDocumentRequest) -> dict:
+def _serialize_cbor(value: ClassifyDocumentRequest) -> dict:
     out: dict = {}
     if "text" in value:
         out["Text"] = value["text"]
@@ -61,7 +61,7 @@ def serialize_cbor(value: ClassifyDocumentRequest) -> dict:
         import capo_comprehend.types.semi_structured_document_blob
 
         out["Bytes"] = (
-            capo_comprehend.types.semi_structured_document_blob.serialize_cbor(
+            capo_comprehend.types.semi_structured_document_blob._serialize_cbor(
                 value["bytes"]
             )
         )
@@ -69,14 +69,14 @@ def serialize_cbor(value: ClassifyDocumentRequest) -> dict:
         import capo_comprehend.types.document_reader_config
 
         out["DocumentReaderConfig"] = (
-            capo_comprehend.types.document_reader_config.serialize_cbor(
+            capo_comprehend.types.document_reader_config._serialize_cbor(
                 value["document_reader_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ClassifyDocumentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ClassifyDocumentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

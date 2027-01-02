@@ -11,7 +11,7 @@ LoggingConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LoggingConfigurations:
+def _deserialize_aws_json_1_1(data: list) -> LoggingConfigurations:
     import capo_waf_regional.types.logging_configuration
 
     out: LoggingConfigurations = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> LoggingConfigurations:
         if item is None:
             continue
         out.append(
-            capo_waf_regional.types.logging_configuration.deserialize_aws_json_1_1(item)
+            capo_waf_regional.types.logging_configuration._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

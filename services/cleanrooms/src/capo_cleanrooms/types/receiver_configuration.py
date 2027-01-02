@@ -19,12 +19,12 @@ class ReceiverConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReceiverConfiguration:
+def _deserialize_json(data: dict) -> ReceiverConfiguration:
     out: ReceiverConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("analysisType") is not None:
         import capo_cleanrooms.types.analysis_type
 
-        out["analysis_type"] = capo_cleanrooms.types.analysis_type.deserialize_json(
+        out["analysis_type"] = capo_cleanrooms.types.analysis_type._deserialize_json(
             data["analysisType"]
         )
     else:
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ReceiverConfiguration:
         import capo_cleanrooms.types.configuration_details
 
         out["configuration_details"] = (
-            capo_cleanrooms.types.configuration_details.deserialize_json(
+            capo_cleanrooms.types.configuration_details._deserialize_json(
                 data["configurationDetails"]
             )
         )

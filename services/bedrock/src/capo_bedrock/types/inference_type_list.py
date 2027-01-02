@@ -9,12 +9,12 @@ InferenceTypeList: TypeAlias = list["capo_bedrock.types.inference_type.Inference
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InferenceTypeList:
+def _deserialize_json(data: list) -> InferenceTypeList:
     import capo_bedrock.types.inference_type
 
     out: InferenceTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.inference_type.deserialize_json(item))
+        out.append(capo_bedrock.types.inference_type._deserialize_json(item))
     return out

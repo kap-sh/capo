@@ -19,7 +19,7 @@ class LimitExceededException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LimitExceededException_:
+def _deserialize_query(el: Element) -> LimitExceededException_:
     out: LimitExceededException_ = {}  # type: ignore[typeddict-item]
     child_code = el.find("Code")
     if child_code is not None:
@@ -53,7 +53,7 @@ class LimitExceededException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "LimitExceededException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

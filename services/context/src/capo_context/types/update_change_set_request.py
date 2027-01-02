@@ -32,7 +32,7 @@ class UpdateChangeSetRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateChangeSetRequest) -> dict:
+def _serialize_cbor(value: UpdateChangeSetRequest) -> dict:
     out: dict = {}
     out["changeSetId"] = value["change_set_id"]
     out["agentContextId"] = value["agent_context_id"]
@@ -42,20 +42,20 @@ def serialize_cbor(value: UpdateChangeSetRequest) -> dict:
     import capo_context.types.change_set_operation_list
 
     out["operationsToRemove"] = (
-        capo_context.types.change_set_operation_list.serialize_cbor(
+        capo_context.types.change_set_operation_list._serialize_cbor(
             value["operations_to_remove"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateChangeSetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateChangeSetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "operations_to_remove" in value:
         import capo_context.types.change_set_operation_list
 
         out["operations_to_remove"] = (
-            capo_context.types.change_set_operation_list.redact_sensitive(
+            capo_context.types.change_set_operation_list._redact_sensitive(
                 value["operations_to_remove"]
             )
         )

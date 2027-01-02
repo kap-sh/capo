@@ -16,24 +16,24 @@ class RoutingRuleMatchBasePaths(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingRuleMatchBasePaths) -> dict:
+def _serialize_json(value: RoutingRuleMatchBasePaths) -> dict:
     out: dict = {}
     if "any_of" in value:
         import capo_apigatewayv2.types.__list_of_selection_key
 
-        out["anyOf"] = capo_apigatewayv2.types.__list_of_selection_key.serialize_json(
+        out["anyOf"] = capo_apigatewayv2.types.__list_of_selection_key._serialize_json(
             value["any_of"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RoutingRuleMatchBasePaths:
+def _deserialize_json(data: dict) -> RoutingRuleMatchBasePaths:
     out: RoutingRuleMatchBasePaths = {}  # type: ignore[typeddict-item]
     if data.get("anyOf") is not None:
         import capo_apigatewayv2.types.__list_of_selection_key
 
         out["any_of"] = (
-            capo_apigatewayv2.types.__list_of_selection_key.deserialize_json(
+            capo_apigatewayv2.types.__list_of_selection_key._deserialize_json(
                 data["anyOf"]
             )
         )

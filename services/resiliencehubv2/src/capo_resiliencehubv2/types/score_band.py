@@ -11,5 +11,5 @@ ScoreBand: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ScoreBand:
+def _deserialize_json(data: str) -> ScoreBand:
     return cast(ScoreBand, data)

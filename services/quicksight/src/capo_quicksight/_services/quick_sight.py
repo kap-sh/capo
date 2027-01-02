@@ -1091,7 +1091,7 @@ class QuickSightClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[QuickSightClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -1171,11 +1171,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.batch_create_topic_reviewed_answer_request
 
-            return capo_quicksight.types.batch_create_topic_reviewed_answer_request.redact_sensitive(
+            return capo_quicksight.types.batch_create_topic_reviewed_answer_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchCreateTopicReviewedAnswer", redact_input=_redact_input
@@ -1233,7 +1233,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteKnowledgeBase")
         )
         input_: capo_quicksight.types.batch_delete_knowledge_base_request.BatchDeleteKnowledgeBaseRequest = {
@@ -1287,7 +1287,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeletePolicyAssignmentByPolicy")
         )
         input_: capo_quicksight.types.batch_delete_policy_assignment_by_policy_request.BatchDeletePolicyAssignmentByPolicyRequest = {
@@ -1343,7 +1343,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteTopicReviewedAnswer")
         )
         input_: capo_quicksight.types.batch_delete_topic_reviewed_answer_request.BatchDeleteTopicReviewedAnswerRequest = {
@@ -1402,7 +1402,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDescribeUserLimits")
         )
         input_: capo_quicksight.types.batch_describe_user_limits_request.BatchDescribeUserLimitsRequest = {
@@ -1459,7 +1459,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutPolicyAssignmentByPolicy")
         )
         input_: capo_quicksight.types.batch_put_policy_assignment_by_policy_request.BatchPutPolicyAssignmentByPolicyRequest = {
@@ -1515,7 +1515,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelIngestion")
         )
         input_: capo_quicksight.types.cancel_ingestion_request.CancelIngestionRequest = {
@@ -1586,7 +1586,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessControlApplication")
         )
         input_: capo_quicksight.types.create_access_control_application_request.CreateAccessControlApplicationRequest = {
@@ -1655,7 +1655,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessControlApplicationSecret")
         )
         input_: capo_quicksight.types.create_access_control_application_secret_request.CreateAccessControlApplicationSecretRequest = {
@@ -1717,7 +1717,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccountCustomization")
         )
         input_: capo_quicksight.types.create_account_customization_request.CreateAccountCustomizationRequest = {
@@ -1819,7 +1819,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccountSubscription")
         )
         input_: capo_quicksight.types.create_account_subscription_request.CreateAccountSubscriptionRequest = {
@@ -1930,12 +1930,12 @@ class QuickSightClient:
             import capo_quicksight.types.create_action_connector_request
 
             return (
-                capo_quicksight.types.create_action_connector_request.redact_sensitive(
+                capo_quicksight.types.create_action_connector_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateActionConnector", redact_input=_redact_input),
         )
@@ -2039,9 +2039,9 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_agent_request
 
-            return capo_quicksight.types.create_agent_request.redact_sensitive(input_)
+            return capo_quicksight.types.create_agent_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAgent", redact_input=_redact_input),
         )
@@ -2147,11 +2147,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_analysis_request
 
-            return capo_quicksight.types.create_analysis_request.redact_sensitive(
+            return capo_quicksight.types.create_analysis_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAnalysis", redact_input=_redact_input),
         )
@@ -2235,7 +2235,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApprovalPolicy")
         )
         input_: capo_quicksight.types.create_approval_policy_request.CreateApprovalPolicyRequest = {
@@ -2300,7 +2300,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBrand")
         )
         input_: capo_quicksight.types.create_brand_request.CreateBrandRequest = {
@@ -2369,7 +2369,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomPermissions")
         )
         input_: capo_quicksight.types.create_custom_permissions_request.CreateCustomPermissionsRequest = {
@@ -2479,11 +2479,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_dashboard_request
 
-            return capo_quicksight.types.create_dashboard_request.redact_sensitive(
+            return capo_quicksight.types.create_dashboard_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDashboard", redact_input=_redact_input),
         )
@@ -2636,11 +2636,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_data_set_request
 
-            return capo_quicksight.types.create_data_set_request.redact_sensitive(
+            return capo_quicksight.types.create_data_set_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDataSet", redact_input=_redact_input),
         )
@@ -2771,11 +2771,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_data_source_request
 
-            return capo_quicksight.types.create_data_source_request.redact_sensitive(
+            return capo_quicksight.types.create_data_source_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDataSource", redact_input=_redact_input),
         )
@@ -2858,7 +2858,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDlpSetting")
         )
         input_: capo_quicksight.types.create_dlp_setting_request.CreateDlpSettingRequest = {
@@ -2939,9 +2939,9 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_flow_request
 
-            return capo_quicksight.types.create_flow_request.redact_sensitive(input_)
+            return capo_quicksight.types.create_flow_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFlow", redact_input=_redact_input)
         )
         input_: capo_quicksight.types.create_flow_request.CreateFlowRequest = {
@@ -3021,7 +3021,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFolder")
         )
         input_: capo_quicksight.types.create_folder_request.CreateFolderRequest = {
@@ -3092,7 +3092,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFolderMembership")
         )
         input_: capo_quicksight.types.create_folder_membership_request.CreateFolderMembershipRequest = {
@@ -3156,7 +3156,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGroup")
         )
         input_: capo_quicksight.types.create_group_request.CreateGroupRequest = {
@@ -3217,7 +3217,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGroupMembership")
         )
         input_: capo_quicksight.types.create_group_membership_request.CreateGroupMembershipRequest = {
@@ -3281,7 +3281,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIAMPolicyAssignment")
         )
         input_: capo_quicksight.types.create_iam_policy_assignment_request.CreateIAMPolicyAssignmentRequest = {
@@ -3351,7 +3351,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInboundConnector")
         )
         input_: capo_quicksight.types.create_inbound_connector_request.CreateInboundConnectorRequest = {
@@ -3417,7 +3417,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIngestion")
         )
         input_: capo_quicksight.types.create_ingestion_request.CreateIngestionRequest = {
@@ -3505,11 +3505,13 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_knowledge_base_request
 
-            return capo_quicksight.types.create_knowledge_base_request.redact_sensitive(
-                input_
+            return (
+                capo_quicksight.types.create_knowledge_base_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateKnowledgeBase", redact_input=_redact_input),
         )
@@ -3589,7 +3591,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKnowledgeBaseRefreshSchedule")
         )
         input_: capo_quicksight.types.create_knowledge_base_refresh_schedule_request.CreateKnowledgeBaseRefreshScheduleRequest = {
@@ -3656,7 +3658,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLimitsProfile")
         )
         input_: capo_quicksight.types.create_limits_profile_request.CreateLimitsProfileRequest = {
@@ -3721,7 +3723,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNamespace")
         )
         input_: capo_quicksight.types.create_namespace_request.CreateNamespaceRequest = {
@@ -3811,11 +3813,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_o_auth_client_application_request
 
-            return capo_quicksight.types.create_o_auth_client_application_request.redact_sensitive(
+            return capo_quicksight.types.create_o_auth_client_application_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateOAuthClientApplication", redact_input=_redact_input
@@ -3894,7 +3896,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRefreshSchedule")
         )
         input_: capo_quicksight.types.create_refresh_schedule_request.CreateRefreshScheduleRequest = {
@@ -3953,7 +3955,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRoleMembership")
         )
         input_: capo_quicksight.types.create_role_membership_request.CreateRoleMembershipRequest = {
@@ -4020,9 +4022,9 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_space_request
 
-            return capo_quicksight.types.create_space_request.redact_sensitive(input_)
+            return capo_quicksight.types.create_space_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSpace", redact_input=_redact_input),
         )
@@ -4111,11 +4113,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_template_request
 
-            return capo_quicksight.types.create_template_request.redact_sensitive(
+            return capo_quicksight.types.create_template_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTemplate", redact_input=_redact_input),
         )
@@ -4188,7 +4190,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTemplateAlias")
         )
         input_: capo_quicksight.types.create_template_alias_request.CreateTemplateAliasRequest = {
@@ -4261,7 +4263,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTheme")
         )
         input_: capo_quicksight.types.create_theme_request.CreateThemeRequest = {
@@ -4329,7 +4331,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateThemeAlias")
         )
         input_: capo_quicksight.types.create_theme_alias_request.CreateThemeAliasRequest = {
@@ -4403,9 +4405,9 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_topic_request
 
-            return capo_quicksight.types.create_topic_request.redact_sensitive(input_)
+            return capo_quicksight.types.create_topic_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTopic", redact_input=_redact_input),
         )
@@ -4474,7 +4476,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTopicRefreshSchedule")
         )
         input_: capo_quicksight.types.create_topic_refresh_schedule_request.CreateTopicRefreshScheduleRequest = {
@@ -4549,11 +4551,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.create_topic_v2_request
 
-            return capo_quicksight.types.create_topic_v2_request.redact_sensitive(
+            return capo_quicksight.types.create_topic_v2_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTopicV2", redact_input=_redact_input),
         )
@@ -4630,7 +4632,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVPCConnection")
         )
         input_: capo_quicksight.types.create_vpc_connection_request.CreateVPCConnectionRequest = {
@@ -4695,7 +4697,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessControlApplication")
         )
         input_: capo_quicksight.types.delete_access_control_application_request.DeleteAccessControlApplicationRequest = {
@@ -4753,7 +4755,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessControlApplicationSecret")
         )
         input_: capo_quicksight.types.delete_access_control_application_secret_request.DeleteAccessControlApplicationSecretRequest = {
@@ -4810,7 +4812,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountCustomization")
         )
         input_: capo_quicksight.types.delete_account_customization_request.DeleteAccountCustomizationRequest = {
@@ -4861,7 +4863,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountCustomPermission")
         )
         input_: capo_quicksight.types.delete_account_custom_permission_request.DeleteAccountCustomPermissionRequest = {
@@ -4912,7 +4914,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountSubscription")
         )
         input_: capo_quicksight.types.delete_account_subscription_request.DeleteAccountSubscriptionRequest = {
@@ -4963,7 +4965,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteActionConnector")
         )
         input_: capo_quicksight.types.delete_action_connector_request.DeleteActionConnectorRequest = {
@@ -5016,7 +5018,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgent")
         )
         input_: capo_quicksight.types.delete_agent_request.DeleteAgentRequest = {
@@ -5077,7 +5079,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnalysis")
         )
         input_: capo_quicksight.types.delete_analysis_request.DeleteAnalysisRequest = {
@@ -5133,7 +5135,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApp")
         )
         input_: capo_quicksight.types.delete_app_request.DeleteAppRequest = {
@@ -5183,7 +5185,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApprovalPolicy")
         )
         input_: capo_quicksight.types.delete_approval_policy_request.DeleteApprovalPolicyRequest = {
@@ -5235,7 +5237,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBrand")
         )
         input_: capo_quicksight.types.delete_brand_request.DeleteBrandRequest = {
@@ -5286,7 +5288,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBrandAssignment")
         )
         input_: capo_quicksight.types.delete_brand_assignment_request.DeleteBrandAssignmentRequest = {
@@ -5341,7 +5343,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomPermissions")
         )
         input_: capo_quicksight.types.delete_custom_permissions_request.DeleteCustomPermissionsRequest = {
@@ -5398,7 +5400,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDashboard")
         )
         input_: capo_quicksight.types.delete_dashboard_request.DeleteDashboardRequest = {
@@ -5452,7 +5454,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSet")
         )
         input_: capo_quicksight.types.delete_data_set_request.DeleteDataSetRequest = {
@@ -5506,7 +5508,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSetRefreshProperties")
         )
         input_: capo_quicksight.types.delete_data_set_refresh_properties_request.DeleteDataSetRefreshPropertiesRequest = {
@@ -5558,7 +5560,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSource")
         )
         input_: capo_quicksight.types.delete_data_source_request.DeleteDataSourceRequest = {
@@ -5610,7 +5612,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDefaultQBusinessApplication")
         )
         input_: capo_quicksight.types.delete_default_q_business_application_request.DeleteDefaultQBusinessApplicationRequest = {
@@ -5663,7 +5665,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDlpSetting")
         )
         input_: capo_quicksight.types.delete_dlp_setting_request.DeleteDlpSettingRequest = {
@@ -5716,7 +5718,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFlow")
         )
         input_: capo_quicksight.types.delete_flow_request.DeleteFlowRequest = {
@@ -5771,7 +5773,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFolder")
         )
         input_: capo_quicksight.types.delete_folder_request.DeleteFolderRequest = {
@@ -5828,7 +5830,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFolderMembership")
         )
         input_: capo_quicksight.types.delete_folder_membership_request.DeleteFolderMembershipRequest = {
@@ -5886,7 +5888,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_quicksight.types.delete_group_request.DeleteGroupRequest = {
@@ -5945,7 +5947,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroupMembership")
         )
         input_: capo_quicksight.types.delete_group_membership_request.DeleteGroupMembershipRequest = {
@@ -6003,7 +6005,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIAMPolicyAssignment")
         )
         input_: capo_quicksight.types.delete_iam_policy_assignment_request.DeleteIAMPolicyAssignmentRequest = {
@@ -6056,7 +6058,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdentityPropagationConfig")
         )
         input_: capo_quicksight.types.delete_identity_propagation_config_request.DeleteIdentityPropagationConfigRequest = {
@@ -6109,7 +6111,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInboundConnector")
         )
         input_: capo_quicksight.types.delete_inbound_connector_request.DeleteInboundConnectorRequest = {
@@ -6165,7 +6167,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKnowledgeBase")
         )
         input_: capo_quicksight.types.delete_knowledge_base_request.DeleteKnowledgeBaseRequest = {
@@ -6221,7 +6223,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKnowledgeBaseRefreshSchedule")
         )
         input_: capo_quicksight.types.delete_knowledge_base_refresh_schedule_request.DeleteKnowledgeBaseRefreshScheduleRequest = {
@@ -6275,7 +6277,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLimitsProfile")
         )
         input_: capo_quicksight.types.delete_limits_profile_request.DeleteLimitsProfileRequest = {
@@ -6329,7 +6331,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNamespace")
         )
         input_: capo_quicksight.types.delete_namespace_request.DeleteNamespaceRequest = {
@@ -6382,7 +6384,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOAuthClientApplication")
         )
         input_: capo_quicksight.types.delete_o_auth_client_application_request.DeleteOAuthClientApplicationRequest = {
@@ -6439,7 +6441,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicyAssignment")
         )
         input_: capo_quicksight.types.delete_policy_assignment_request.DeletePolicyAssignmentRequest = {
@@ -6497,7 +6499,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRefreshSchedule")
         )
         input_: capo_quicksight.types.delete_refresh_schedule_request.DeleteRefreshScheduleRequest = {
@@ -6554,7 +6556,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoleCustomPermission")
         )
         input_: capo_quicksight.types.delete_role_custom_permission_request.DeleteRoleCustomPermissionRequest = {
@@ -6613,7 +6615,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoleMembership")
         )
         input_: capo_quicksight.types.delete_role_membership_request.DeleteRoleMembershipRequest = {
@@ -6667,7 +6669,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSpace")
         )
         input_: capo_quicksight.types.delete_space_request.DeleteSpaceRequest = {
@@ -6725,7 +6727,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_quicksight.types.delete_template_request.DeleteTemplateRequest = {
@@ -6781,7 +6783,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTemplateAlias")
         )
         input_: capo_quicksight.types.delete_template_alias_request.DeleteTemplateAliasRequest = {
@@ -6840,7 +6842,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTheme")
         )
         input_: capo_quicksight.types.delete_theme_request.DeleteThemeRequest = {
@@ -6897,7 +6899,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteThemeAlias")
         )
         input_: capo_quicksight.types.delete_theme_alias_request.DeleteThemeAliasRequest = {
@@ -6951,7 +6953,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTopic")
         )
         input_: capo_quicksight.types.delete_topic_request.DeleteTopicRequest = {
@@ -7008,7 +7010,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTopicRefreshSchedule")
         )
         input_: capo_quicksight.types.delete_topic_refresh_schedule_request.DeleteTopicRefreshScheduleRequest = {
@@ -7062,7 +7064,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTopicV2")
         )
         input_: capo_quicksight.types.delete_topic_v2_request.DeleteTopicV2Request = {
@@ -7118,7 +7120,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_quicksight.types.delete_user_request.DeleteUserRequest = {
@@ -7175,7 +7177,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserByPrincipalId")
         )
         input_: capo_quicksight.types.delete_user_by_principal_id_request.DeleteUserByPrincipalIdRequest = {
@@ -7233,7 +7235,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserCustomPermission")
         )
         input_: capo_quicksight.types.delete_user_custom_permission_request.DeleteUserCustomPermissionRequest = {
@@ -7288,7 +7290,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVPCConnection")
         )
         input_: capo_quicksight.types.delete_vpc_connection_request.DeleteVPCConnectionRequest = {
@@ -7340,7 +7342,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccessControlApplication")
         )
         input_: capo_quicksight.types.describe_access_control_application_request.DescribeAccessControlApplicationRequest = {
@@ -7395,7 +7397,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountCustomization")
         )
         input_: capo_quicksight.types.describe_account_customization_request.DescribeAccountCustomizationRequest = {
@@ -7448,7 +7450,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountCustomPermission")
         )
         input_: capo_quicksight.types.describe_account_custom_permission_request.DescribeAccountCustomPermissionRequest = {
@@ -7498,7 +7500,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountSettings")
         )
         input_: capo_quicksight.types.describe_account_settings_request.DescribeAccountSettingsRequest = {
@@ -7548,7 +7550,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountSubscription")
         )
         input_: capo_quicksight.types.describe_account_subscription_request.DescribeAccountSubscriptionRequest = {
@@ -7604,11 +7606,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_action_connector_response
 
-            return capo_quicksight.types.describe_action_connector_response.redact_sensitive(
+            return capo_quicksight.types.describe_action_connector_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeActionConnector", redact_output=_redact_output),
         )
@@ -7661,7 +7663,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeActionConnectorPermissions")
         )
         input_: capo_quicksight.types.describe_action_connector_permissions_request.DescribeActionConnectorPermissionsRequest = {
@@ -7719,11 +7721,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_agent_response
 
-            return capo_quicksight.types.describe_agent_response.redact_sensitive(
+            return capo_quicksight.types.describe_agent_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAgent", redact_output=_redact_output),
         )
@@ -7777,7 +7779,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAgentPermissions")
         )
         input_: capo_quicksight.types.describe_agent_permissions_request.DescribeAgentPermissionsRequest = {
@@ -7835,11 +7837,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_analysis_response
 
-            return capo_quicksight.types.describe_analysis_response.redact_sensitive(
+            return capo_quicksight.types.describe_analysis_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAnalysis", redact_output=_redact_output),
         )
@@ -7900,11 +7902,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_analysis_definition_response
 
-            return capo_quicksight.types.describe_analysis_definition_response.redact_sensitive(
+            return capo_quicksight.types.describe_analysis_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeAnalysisDefinition", redact_output=_redact_output
@@ -7959,7 +7961,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAnalysisPermissions")
         )
         input_: capo_quicksight.types.describe_analysis_permissions_request.DescribeAnalysisPermissionsRequest = {
@@ -8011,7 +8013,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApp")
         )
         input_: capo_quicksight.types.describe_app_request.DescribeAppRequest = {
@@ -8063,7 +8065,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAppPermissions")
         )
         input_: capo_quicksight.types.describe_app_permissions_request.DescribeAppPermissionsRequest = {
@@ -8113,7 +8115,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApprovalPolicy")
         )
         input_: capo_quicksight.types.describe_approval_policy_request.DescribeApprovalPolicyRequest = {
@@ -8167,11 +8169,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_asset_bundle_export_job_response
 
-            return capo_quicksight.types.describe_asset_bundle_export_job_response.redact_sensitive(
+            return capo_quicksight.types.describe_asset_bundle_export_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeAssetBundleExportJob", redact_output=_redact_output
@@ -8229,11 +8231,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_asset_bundle_import_job_response
 
-            return capo_quicksight.types.describe_asset_bundle_import_job_response.redact_sensitive(
+            return capo_quicksight.types.describe_asset_bundle_import_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeAssetBundleImportJob", redact_output=_redact_output
@@ -8303,13 +8305,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_automation_job_response
 
-            return (
-                capo_quicksight.types.describe_automation_job_response.redact_sensitive(
-                    output
-                )
+            return capo_quicksight.types.describe_automation_job_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAutomationJob", redact_output=_redact_output),
         )
@@ -8373,7 +8373,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBrand")
         )
         input_: capo_quicksight.types.describe_brand_request.DescribeBrandRequest = {
@@ -8426,7 +8426,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBrandAssignment")
         )
         input_: capo_quicksight.types.describe_brand_assignment_request.DescribeBrandAssignmentRequest = {
@@ -8478,7 +8478,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBrandPublishedVersion")
         )
         input_: capo_quicksight.types.describe_brand_published_version_request.DescribeBrandPublishedVersionRequest = {
@@ -8532,7 +8532,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCustomPermissions")
         )
         input_: capo_quicksight.types.describe_custom_permissions_request.DescribeCustomPermissionsRequest = {
@@ -8596,11 +8596,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_dashboard_response
 
-            return capo_quicksight.types.describe_dashboard_response.redact_sensitive(
+            return capo_quicksight.types.describe_dashboard_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDashboard", redact_output=_redact_output),
         )
@@ -8671,11 +8671,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_dashboard_definition_response
 
-            return capo_quicksight.types.describe_dashboard_definition_response.redact_sensitive(
+            return capo_quicksight.types.describe_dashboard_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeDashboardDefinition", redact_output=_redact_output
@@ -8734,7 +8734,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDashboardPermissions")
         )
         input_: capo_quicksight.types.describe_dashboard_permissions_request.DescribeDashboardPermissionsRequest = {
@@ -8793,11 +8793,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_dashboard_snapshot_job_response
 
-            return capo_quicksight.types.describe_dashboard_snapshot_job_response.redact_sensitive(
+            return capo_quicksight.types.describe_dashboard_snapshot_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeDashboardSnapshotJob", redact_output=_redact_output
@@ -8862,11 +8862,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_dashboard_snapshot_job_result_response
 
-            return capo_quicksight.types.describe_dashboard_snapshot_job_result_response.redact_sensitive(
+            return capo_quicksight.types.describe_dashboard_snapshot_job_result_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeDashboardSnapshotJobResult", redact_output=_redact_output
@@ -8921,7 +8921,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDashboardsQAConfiguration")
         )
         input_: capo_quicksight.types.describe_dashboards_qa_configuration_request.DescribeDashboardsQAConfigurationRequest = {
@@ -8977,11 +8977,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_data_set_response
 
-            return capo_quicksight.types.describe_data_set_response.redact_sensitive(
+            return capo_quicksight.types.describe_data_set_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDataSet", redact_output=_redact_output),
         )
@@ -9034,7 +9034,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataSetPermissions")
         )
         input_: capo_quicksight.types.describe_data_set_permissions_request.DescribeDataSetPermissionsRequest = {
@@ -9088,7 +9088,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataSetRefreshProperties")
         )
         input_: capo_quicksight.types.describe_data_set_refresh_properties_request.DescribeDataSetRefreshPropertiesRequest = {
@@ -9142,7 +9142,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataSource")
         )
         input_: capo_quicksight.types.describe_data_source_request.DescribeDataSourceRequest = {
@@ -9194,7 +9194,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataSourcePermissions")
         )
         input_: capo_quicksight.types.describe_data_source_permissions_request.DescribeDataSourcePermissionsRequest = {
@@ -9246,7 +9246,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDefaultQBusinessApplication")
         )
         input_: capo_quicksight.types.describe_default_q_business_application_request.DescribeDefaultQBusinessApplicationRequest = {
@@ -9301,7 +9301,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDlpSetting")
         )
         input_: capo_quicksight.types.describe_dlp_setting_request.DescribeDlpSettingRequest = {
@@ -9360,9 +9360,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_flow_response
 
-            return capo_quicksight.types.describe_flow_response.redact_sensitive(output)
+            return capo_quicksight.types.describe_flow_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeFlow", redact_output=_redact_output),
         )
@@ -9417,7 +9419,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFolder")
         )
         input_: capo_quicksight.types.describe_folder_request.DescribeFolderRequest = {
@@ -9477,7 +9479,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFolderPermissions")
         )
         input_: capo_quicksight.types.describe_folder_permissions_request.DescribeFolderPermissionsRequest = {
@@ -9571,7 +9573,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFolderResolvedPermissions")
         )
         input_: capo_quicksight.types.describe_folder_resolved_permissions_request.DescribeFolderResolvedPermissionsRequest = {
@@ -9661,7 +9663,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGroup")
         )
         input_: capo_quicksight.types.describe_group_request.DescribeGroupRequest = {
@@ -9720,7 +9722,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGroupMembership")
         )
         input_: capo_quicksight.types.describe_group_membership_request.DescribeGroupMembershipRequest = {
@@ -9777,7 +9779,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIAMPolicyAssignment")
         )
         input_: capo_quicksight.types.describe_iam_policy_assignment_request.DescribeIAMPolicyAssignmentRequest = {
@@ -9830,7 +9832,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInboundConnector")
         )
         input_: capo_quicksight.types.describe_inbound_connector_request.DescribeInboundConnectorRequest = {
@@ -9885,7 +9887,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIngestion")
         )
         input_: capo_quicksight.types.describe_ingestion_request.DescribeIngestionRequest = {
@@ -9936,7 +9938,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpRestriction")
         )
         input_: capo_quicksight.types.describe_ip_restriction_request.DescribeIpRestrictionRequest = {
@@ -9986,7 +9988,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeKeyRegistration")
         )
         input_: capo_quicksight.types.describe_key_registration_request.DescribeKeyRegistrationRequest = {
@@ -10047,13 +10049,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_knowledge_base_response
 
-            return (
-                capo_quicksight.types.describe_knowledge_base_response.redact_sensitive(
-                    output
-                )
+            return capo_quicksight.types.describe_knowledge_base_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeKnowledgeBase", redact_output=_redact_output),
         )
@@ -10109,7 +10109,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeKnowledgeBasePermissions")
         )
         input_: capo_quicksight.types.describe_knowledge_base_permissions_request.DescribeKnowledgeBasePermissionsRequest = {
@@ -10166,7 +10166,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeKnowledgeBaseRefreshSchedule")
         )
         input_: capo_quicksight.types.describe_knowledge_base_refresh_schedule_request.DescribeKnowledgeBaseRefreshScheduleRequest = {
@@ -10219,7 +10219,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLimitsProfile")
         )
         input_: capo_quicksight.types.describe_limits_profile_request.DescribeLimitsProfileRequest = {
@@ -10272,7 +10272,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNamespace")
         )
         input_: capo_quicksight.types.describe_namespace_request.DescribeNamespaceRequest = {
@@ -10329,11 +10329,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_o_auth_client_application_response
 
-            return capo_quicksight.types.describe_o_auth_client_application_response.redact_sensitive(
+            return capo_quicksight.types.describe_o_auth_client_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeOAuthClientApplication", redact_output=_redact_output
@@ -10387,7 +10387,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQPersonalizationConfiguration")
         )
         input_: capo_quicksight.types.describe_q_personalization_configuration_request.DescribeQPersonalizationConfigurationRequest = {
@@ -10437,7 +10437,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQuickSightQSearchConfiguration")
         )
         input_: capo_quicksight.types.describe_quick_sight_q_search_configuration_request.DescribeQuickSightQSearchConfigurationRequest = {
@@ -10491,7 +10491,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRefreshSchedule")
         )
         input_: capo_quicksight.types.describe_refresh_schedule_request.DescribeRefreshScheduleRequest = {
@@ -10542,7 +10542,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourcePermissions")
         )
         input_: capo_quicksight.types.describe_resource_permissions_request.DescribeResourcePermissionsRequest = {
@@ -10597,7 +10597,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRoleCustomPermission")
         )
         input_: capo_quicksight.types.describe_role_custom_permission_request.DescribeRoleCustomPermissionRequest = {
@@ -10653,7 +10653,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSelfUpgradeConfiguration")
         )
         input_: capo_quicksight.types.describe_self_upgrade_configuration_request.DescribeSelfUpgradeConfigurationRequest = {
@@ -10714,11 +10714,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_space_response
 
-            return capo_quicksight.types.describe_space_response.redact_sensitive(
+            return capo_quicksight.types.describe_space_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeSpace", redact_output=_redact_output),
         )
@@ -10773,7 +10773,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSpacePermissions")
         )
         input_: capo_quicksight.types.describe_space_permissions_request.DescribeSpacePermissionsRequest = {
@@ -10839,11 +10839,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_template_response
 
-            return capo_quicksight.types.describe_template_response.redact_sensitive(
+            return capo_quicksight.types.describe_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTemplate", redact_output=_redact_output),
         )
@@ -10901,7 +10901,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTemplateAlias")
         )
         input_: capo_quicksight.types.describe_template_alias_request.DescribeTemplateAliasRequest = {
@@ -10968,11 +10968,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_template_definition_response
 
-            return capo_quicksight.types.describe_template_definition_response.redact_sensitive(
+            return capo_quicksight.types.describe_template_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeTemplateDefinition", redact_output=_redact_output
@@ -11032,7 +11032,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTemplatePermissions")
         )
         input_: capo_quicksight.types.describe_template_permissions_request.DescribeTemplatePermissionsRequest = {
@@ -11092,7 +11092,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTheme")
         )
         input_: capo_quicksight.types.describe_theme_request.DescribeThemeRequest = {
@@ -11153,7 +11153,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeThemeAlias")
         )
         input_: capo_quicksight.types.describe_theme_alias_request.DescribeThemeAliasRequest = {
@@ -11207,7 +11207,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeThemePermissions")
         )
         input_: capo_quicksight.types.describe_theme_permissions_request.DescribeThemePermissionsRequest = {
@@ -11264,11 +11264,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_topic_response
 
-            return capo_quicksight.types.describe_topic_response.redact_sensitive(
+            return capo_quicksight.types.describe_topic_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTopic", redact_output=_redact_output),
         )
@@ -11321,7 +11321,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTopicPermissions")
         )
         input_: capo_quicksight.types.describe_topic_permissions_request.DescribeTopicPermissionsRequest = {
@@ -11373,7 +11373,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTopicPermissionsV2")
         )
         input_: capo_quicksight.types.describe_topic_permissions_v2_request.DescribeTopicPermissionsV2Request = {
@@ -11427,7 +11427,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTopicRefresh")
         )
         input_: capo_quicksight.types.describe_topic_refresh_request.DescribeTopicRefreshRequest = {
@@ -11485,7 +11485,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTopicRefreshSchedule")
         )
         input_: capo_quicksight.types.describe_topic_refresh_schedule_request.DescribeTopicRefreshScheduleRequest = {
@@ -11543,11 +11543,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.describe_topic_v2_response
 
-            return capo_quicksight.types.describe_topic_v2_response.redact_sensitive(
+            return capo_quicksight.types.describe_topic_v2_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTopicV2", redact_output=_redact_output),
         )
@@ -11604,7 +11604,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUser")
         )
         input_: capo_quicksight.types.describe_user_request.DescribeUserRequest = {
@@ -11658,7 +11658,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVPCConnection")
         )
         input_: capo_quicksight.types.describe_vpc_connection_request.DescribeVPCConnectionRequest = {
@@ -11734,7 +11734,7 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.generate_embed_url_for_anonymous_user_request
 
-            return capo_quicksight.types.generate_embed_url_for_anonymous_user_request.redact_sensitive(
+            return capo_quicksight.types.generate_embed_url_for_anonymous_user_request._redact_sensitive(
                 input_
             )
 
@@ -11743,11 +11743,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.generate_embed_url_for_anonymous_user_response
 
-            return capo_quicksight.types.generate_embed_url_for_anonymous_user_response.redact_sensitive(
+            return capo_quicksight.types.generate_embed_url_for_anonymous_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GenerateEmbedUrlForAnonymousUser",
@@ -11831,11 +11831,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.generate_embed_url_for_registered_user_response
 
-            return capo_quicksight.types.generate_embed_url_for_registered_user_response.redact_sensitive(
+            return capo_quicksight.types.generate_embed_url_for_registered_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GenerateEmbedUrlForRegisteredUser", redact_output=_redact_output
@@ -11911,11 +11911,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.generate_embed_url_for_registered_user_with_identity_response
 
-            return capo_quicksight.types.generate_embed_url_for_registered_user_with_identity_response.redact_sensitive(
+            return capo_quicksight.types.generate_embed_url_for_registered_user_with_identity_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GenerateEmbedUrlForRegisteredUserWithIdentity",
@@ -12009,13 +12009,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.get_dashboard_embed_url_response
 
-            return (
-                capo_quicksight.types.get_dashboard_embed_url_response.redact_sensitive(
-                    output
-                )
+            return capo_quicksight.types.get_dashboard_embed_url_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDashboardEmbedUrl", redact_output=_redact_output),
         )
@@ -12082,7 +12080,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFlowMetadata")
         )
         input_: capo_quicksight.types.get_flow_metadata_input.GetFlowMetadataInput = {
@@ -12133,7 +12131,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFlowPermissions")
         )
         input_: capo_quicksight.types.get_flow_permissions_input.GetFlowPermissionsInput = {
@@ -12199,11 +12197,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.get_identity_context_request
 
-            return capo_quicksight.types.get_identity_context_request.redact_sensitive(
+            return capo_quicksight.types.get_identity_context_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetIdentityContext", redact_input=_redact_input),
         )
@@ -12264,7 +12262,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicyAssignment")
         )
         input_: capo_quicksight.types.get_policy_assignment_request.GetPolicyAssignmentRequest = {
@@ -12333,12 +12331,12 @@ class QuickSightClient:
             import capo_quicksight.types.get_session_embed_url_response
 
             return (
-                capo_quicksight.types.get_session_embed_url_response.redact_sensitive(
+                capo_quicksight.types.get_session_embed_url_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSessionEmbedUrl", redact_output=_redact_output),
         )
@@ -12402,7 +12400,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessControlApplications")
         )
         input_: capo_quicksight.types.list_access_control_applications_request.ListAccessControlApplicationsRequest = {
@@ -12495,12 +12493,12 @@ class QuickSightClient:
             import capo_quicksight.types.list_action_connectors_response
 
             return (
-                capo_quicksight.types.list_action_connectors_response.redact_sensitive(
+                capo_quicksight.types.list_action_connectors_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListActionConnectors", redact_output=_redact_output),
         )
@@ -12586,7 +12584,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAgents")
         )
         input_: capo_quicksight.types.list_agents_request.ListAgentsRequest = {
@@ -12642,7 +12640,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnalyses")
         )
         input_: capo_quicksight.types.list_analyses_request.ListAnalysesRequest = {
@@ -12723,7 +12721,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApprovalPolicies")
         )
         input_: capo_quicksight.types.list_approval_policies_request.ListApprovalPoliciesRequest = {}
@@ -12801,7 +12799,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApps")
         )
         input_: capo_quicksight.types.list_apps_request.ListAppsRequest = {
@@ -12882,7 +12880,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssetBundleExportJobs")
         )
         input_: capo_quicksight.types.list_asset_bundle_export_jobs_request.ListAssetBundleExportJobsRequest = {
@@ -12963,7 +12961,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssetBundleImportJobs")
         )
         input_: capo_quicksight.types.list_asset_bundle_import_jobs_request.ListAssetBundleImportJobsRequest = {
@@ -13043,7 +13041,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBrands")
         )
         input_: capo_quicksight.types.list_brands_request.ListBrandsRequest = {
@@ -13126,7 +13124,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomPermissions")
         )
         input_: capo_quicksight.types.list_custom_permissions_request.ListCustomPermissionsRequest = {
@@ -13206,7 +13204,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDashboards")
         )
         input_: capo_quicksight.types.list_dashboards_request.ListDashboardsRequest = {
@@ -13290,7 +13288,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDashboardVersions")
         )
         input_: capo_quicksight.types.list_dashboard_versions_request.ListDashboardVersionsRequest = {
@@ -13374,7 +13372,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSets")
         )
         input_: capo_quicksight.types.list_data_sets_request.ListDataSetsRequest = {
@@ -13455,7 +13453,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSources")
         )
         input_: capo_quicksight.types.list_data_sources_request.ListDataSourcesRequest = {
@@ -13537,7 +13535,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDlpSettings")
         )
         input_: capo_quicksight.types.list_dlp_settings_request.ListDlpSettingsRequest = {
@@ -13621,7 +13619,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlows")
         )
         input_: capo_quicksight.types.list_flows_input.ListFlowsInput = {
@@ -13708,7 +13706,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFolderMembers")
         )
         input_: capo_quicksight.types.list_folder_members_request.ListFolderMembersRequest = {
@@ -13794,7 +13792,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFolders")
         )
         input_: capo_quicksight.types.list_folders_request.ListFoldersRequest = {
@@ -13879,7 +13877,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFoldersForResource")
         )
         input_: capo_quicksight.types.list_folders_for_resource_request.ListFoldersForResourceRequest = {
@@ -13970,7 +13968,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupMemberships")
         )
         input_: capo_quicksight.types.list_group_memberships_request.ListGroupMembershipsRequest = {
@@ -14062,7 +14060,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroups")
         )
         input_: capo_quicksight.types.list_groups_request.ListGroupsRequest = {
@@ -14153,7 +14151,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIAMPolicyAssignments")
         )
         input_: capo_quicksight.types.list_iam_policy_assignments_request.ListIAMPolicyAssignmentsRequest = {
@@ -14249,7 +14247,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIAMPolicyAssignmentsForUser")
         )
         input_: capo_quicksight.types.list_iam_policy_assignments_for_user_request.ListIAMPolicyAssignmentsForUserRequest = {
@@ -14338,7 +14336,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentityPropagationConfigs")
         )
         input_: capo_quicksight.types.list_identity_propagation_configs_request.ListIdentityPropagationConfigsRequest = {
@@ -14399,7 +14397,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListInboundConnectorApplicationAssociations"),
         )
@@ -14492,7 +14490,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInboundConnectors")
         )
         input_: capo_quicksight.types.list_inbound_connectors_request.ListInboundConnectorsRequest = {
@@ -14587,7 +14585,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIngestions")
         )
         input_: capo_quicksight.types.list_ingestions_request.ListIngestionsRequest = {
@@ -14678,7 +14676,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKnowledgeBaseRefreshSchedules")
         )
         input_: capo_quicksight.types.list_knowledge_base_refresh_schedules_request.ListKnowledgeBaseRefreshSchedulesRequest = {
@@ -14770,11 +14768,13 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.list_knowledge_bases_response
 
-            return capo_quicksight.types.list_knowledge_bases_response.redact_sensitive(
-                output
+            return (
+                capo_quicksight.types.list_knowledge_bases_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListKnowledgeBases", redact_output=_redact_output),
         )
@@ -14863,7 +14863,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLimitsProfiles")
         )
         input_: capo_quicksight.types.list_limits_profiles_request.ListLimitsProfilesRequest = {
@@ -14955,7 +14955,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNamespaces")
         )
         input_: capo_quicksight.types.list_namespaces_request.ListNamespacesRequest = {
@@ -15037,7 +15037,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOAuthClientApplications")
         )
         input_: capo_quicksight.types.list_o_auth_client_applications_request.ListOAuthClientApplicationsRequest = {
@@ -15128,7 +15128,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPrincipalsForPolicy")
         )
         input_: capo_quicksight.types.list_principals_for_policy_request.ListPrincipalsForPolicyRequest = {
@@ -15221,7 +15221,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRefreshSchedules")
         )
         input_: capo_quicksight.types.list_refresh_schedules_request.ListRefreshSchedulesRequest = {
@@ -15283,7 +15283,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoleMemberships")
         )
         input_: capo_quicksight.types.list_role_memberships_request.ListRoleMembershipsRequest = {
@@ -15376,7 +15376,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSelfUpgrades")
         )
         input_: capo_quicksight.types.list_self_upgrades_request.ListSelfUpgradesRequest = {
@@ -15434,7 +15434,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSpaceResources")
         )
         input_: capo_quicksight.types.list_space_resources_request.ListSpaceResourcesRequest = {
@@ -15495,9 +15495,9 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.list_spaces_response
 
-            return capo_quicksight.types.list_spaces_response.redact_sensitive(output)
+            return capo_quicksight.types.list_spaces_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSpaces", redact_output=_redact_output),
         )
@@ -15551,7 +15551,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_quicksight.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -15606,7 +15606,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplateAliases")
         )
         input_: capo_quicksight.types.list_template_aliases_request.ListTemplateAliasesRequest = {
@@ -15691,7 +15691,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_quicksight.types.list_templates_request.ListTemplatesRequest = {
@@ -15775,7 +15775,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplateVersions")
         )
         input_: capo_quicksight.types.list_template_versions_request.ListTemplateVersionsRequest = {
@@ -15863,7 +15863,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThemeAliases")
         )
         input_: capo_quicksight.types.list_theme_aliases_request.ListThemeAliasesRequest = {
@@ -15925,7 +15925,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThemes")
         )
         input_: capo_quicksight.types.list_themes_request.ListThemesRequest = {
@@ -16014,7 +16014,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThemeVersions")
         )
         input_: capo_quicksight.types.list_theme_versions_request.ListThemeVersionsRequest = {
@@ -16099,7 +16099,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTopicRefreshSchedules")
         )
         input_: capo_quicksight.types.list_topic_refresh_schedules_request.ListTopicRefreshSchedulesRequest = {
@@ -16156,11 +16156,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.list_topic_reviewed_answers_response
 
-            return capo_quicksight.types.list_topic_reviewed_answers_response.redact_sensitive(
+            return capo_quicksight.types.list_topic_reviewed_answers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTopicReviewedAnswers", redact_output=_redact_output),
         )
@@ -16215,7 +16215,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTopics")
         )
         input_: capo_quicksight.types.list_topics_request.ListTopicsRequest = {
@@ -16294,7 +16294,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTopicsV2")
         )
         input_: capo_quicksight.types.list_topics_v2_request.ListTopicsV2Request = {
@@ -16381,7 +16381,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserGroups")
         )
         input_: capo_quicksight.types.list_user_groups_request.ListUserGroupsRequest = {
@@ -16473,7 +16473,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsers")
         )
         input_: capo_quicksight.types.list_users_request.ListUsersRequest = {
@@ -16574,7 +16574,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsersIndexCapacity")
         )
         input_: capo_quicksight.types.list_users_index_capacity_request.ListUsersIndexCapacityRequest = {
@@ -16642,7 +16642,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVPCConnections")
         )
         input_: capo_quicksight.types.list_vpc_connections_request.ListVPCConnectionsRequest = {
@@ -16735,7 +16735,7 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.predict_qa_results_request
 
-            return capo_quicksight.types.predict_qa_results_request.redact_sensitive(
+            return capo_quicksight.types.predict_qa_results_request._redact_sensitive(
                 input_
             )
 
@@ -16744,11 +16744,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.predict_qa_results_response
 
-            return capo_quicksight.types.predict_qa_results_response.redact_sensitive(
+            return capo_quicksight.types.predict_qa_results_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PredictQAResults",
@@ -16816,7 +16816,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDataSetRefreshProperties")
         )
         input_: capo_quicksight.types.put_data_set_refresh_properties_request.PutDataSetRefreshPropertiesRequest = {
@@ -16878,7 +16878,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPolicyAssignment")
         )
         input_: capo_quicksight.types.put_policy_assignment_request.PutPolicyAssignmentRequest = {
@@ -16969,7 +16969,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterUser")
         )
         input_: capo_quicksight.types.register_user_request.RegisterUserRequest = {
@@ -17047,7 +17047,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreAnalysis")
         )
         input_: capo_quicksight.types.restore_analysis_request.RestoreAnalysisRequest = {
@@ -17111,11 +17111,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.search_action_connectors_response
 
-            return capo_quicksight.types.search_action_connectors_response.redact_sensitive(
+            return capo_quicksight.types.search_action_connectors_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchActionConnectors", redact_output=_redact_output),
         )
@@ -17207,7 +17207,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchAgents")
         )
         input_: capo_quicksight.types.search_agents_request.SearchAgentsRequest = {
@@ -17268,7 +17268,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchAnalyses")
         )
         input_: capo_quicksight.types.search_analyses_request.SearchAnalysesRequest = {
@@ -17353,7 +17353,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchApps")
         )
         input_: capo_quicksight.types.search_apps_request.SearchAppsRequest = {
@@ -17440,7 +17440,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchDashboards")
         )
         input_: capo_quicksight.types.search_dashboards_request.SearchDashboardsRequest = {
@@ -17527,7 +17527,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchDataSets")
         )
         input_: capo_quicksight.types.search_data_sets_request.SearchDataSetsRequest = {
@@ -17614,7 +17614,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchDataSources")
         )
         input_: capo_quicksight.types.search_data_sources_request.SearchDataSourcesRequest = {
@@ -17701,7 +17701,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchFlows")
         )
         input_: capo_quicksight.types.search_flows_input.SearchFlowsInput = {
@@ -17792,7 +17792,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchFolders")
         )
         input_: capo_quicksight.types.search_folders_request.SearchFoldersRequest = {
@@ -17883,7 +17883,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchGroups")
         )
         input_: capo_quicksight.types.search_groups_request.SearchGroupsRequest = {
@@ -17986,12 +17986,12 @@ class QuickSightClient:
             import capo_quicksight.types.search_knowledge_bases_response
 
             return (
-                capo_quicksight.types.search_knowledge_bases_response.redact_sensitive(
+                capo_quicksight.types.search_knowledge_bases_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchKnowledgeBases", redact_output=_redact_output),
         )
@@ -18094,9 +18094,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.search_spaces_response
 
-            return capo_quicksight.types.search_spaces_response.redact_sensitive(output)
+            return capo_quicksight.types.search_spaces_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchSpaces", redact_output=_redact_output),
         )
@@ -18164,9 +18166,9 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.search_topics_request
 
-            return capo_quicksight.types.search_topics_request.redact_sensitive(input_)
+            return capo_quicksight.types.search_topics_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchTopics", redact_input=_redact_input),
         )
@@ -18259,11 +18261,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.search_topics_v2_request
 
-            return capo_quicksight.types.search_topics_v2_request.redact_sensitive(
+            return capo_quicksight.types.search_topics_v2_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchTopicsV2", redact_input=_redact_input),
         )
@@ -18376,7 +18378,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAssetBundleExportJob")
         )
         input_: capo_quicksight.types.start_asset_bundle_export_job_request.StartAssetBundleExportJobRequest = {
@@ -18475,11 +18477,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.start_asset_bundle_import_job_request
 
-            return capo_quicksight.types.start_asset_bundle_import_job_request.redact_sensitive(
+            return capo_quicksight.types.start_asset_bundle_import_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartAssetBundleImportJob", redact_input=_redact_input),
         )
@@ -18557,11 +18559,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.start_automation_job_request
 
-            return capo_quicksight.types.start_automation_job_request.redact_sensitive(
+            return capo_quicksight.types.start_automation_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartAutomationJob", redact_input=_redact_input),
         )
@@ -18634,11 +18636,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.start_dashboard_snapshot_job_request
 
-            return capo_quicksight.types.start_dashboard_snapshot_job_request.redact_sensitive(
+            return capo_quicksight.types.start_dashboard_snapshot_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartDashboardSnapshotJob", redact_input=_redact_input),
         )
@@ -18699,7 +18701,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDashboardSnapshotJobSchedule")
         )
         input_: capo_quicksight.types.start_dashboard_snapshot_job_schedule_request.StartDashboardSnapshotJobScheduleRequest = {
@@ -18753,7 +18755,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_quicksight.types.tag_resource_request.TagResourceRequest = {
@@ -18805,7 +18807,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_quicksight.types.untag_resource_request.UntagResourceRequest = {
@@ -18876,7 +18878,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessControlApplication")
         )
         input_: capo_quicksight.types.update_access_control_application_request.UpdateAccessControlApplicationRequest = {
@@ -18951,7 +18953,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessControlApplicationSecret")
         )
         input_: capo_quicksight.types.update_access_control_application_secret_request.UpdateAccessControlApplicationSecretRequest = {
@@ -19016,7 +19018,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountCustomization")
         )
         input_: capo_quicksight.types.update_account_customization_request.UpdateAccountCustomizationRequest = {
@@ -19070,7 +19072,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountCustomPermission")
         )
         input_: capo_quicksight.types.update_account_custom_permission_request.UpdateAccountCustomPermissionRequest = {
@@ -19129,7 +19131,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountSettings")
         )
         input_: capo_quicksight.types.update_account_settings_request.UpdateAccountSettingsRequest = {
@@ -19202,12 +19204,12 @@ class QuickSightClient:
             import capo_quicksight.types.update_action_connector_request
 
             return (
-                capo_quicksight.types.update_action_connector_request.redact_sensitive(
+                capo_quicksight.types.update_action_connector_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateActionConnector", redact_input=_redact_input),
         )
@@ -19277,7 +19279,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateActionConnectorPermissions")
         )
         input_: capo_quicksight.types.update_action_connector_permissions_request.UpdateActionConnectorPermissionsRequest = {
@@ -19377,9 +19379,9 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_agent_request
 
-            return capo_quicksight.types.update_agent_request.redact_sensitive(input_)
+            return capo_quicksight.types.update_agent_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAgent", redact_input=_redact_input),
         )
@@ -19463,7 +19465,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAgentPermissions")
         )
         input_: capo_quicksight.types.update_agent_permissions_request.UpdateAgentPermissionsRequest = {
@@ -19544,11 +19546,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_analysis_request
 
-            return capo_quicksight.types.update_analysis_request.redact_sensitive(
+            return capo_quicksight.types.update_analysis_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAnalysis", redact_input=_redact_input),
         )
@@ -19622,7 +19624,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAnalysisPermissions")
         )
         input_: capo_quicksight.types.update_analysis_permissions_request.UpdateAnalysisPermissionsRequest = {
@@ -19680,7 +19682,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateApplicationWithTokenExchangeGrant"),
         )
@@ -19746,7 +19748,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAppPermissions")
         )
         input_: capo_quicksight.types.update_app_permissions_request.UpdateAppPermissionsRequest = {
@@ -19825,7 +19827,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApprovalPolicy")
         )
         input_: capo_quicksight.types.update_approval_policy_request.UpdateApprovalPolicyRequest = {
@@ -19893,7 +19895,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBrand")
         )
         input_: capo_quicksight.types.update_brand_request.UpdateBrandRequest = {
@@ -19948,7 +19950,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBrandAssignment")
         )
         input_: capo_quicksight.types.update_brand_assignment_request.UpdateBrandAssignmentRequest = {
@@ -20003,7 +20005,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBrandPublishedVersion")
         )
         input_: capo_quicksight.types.update_brand_published_version_request.UpdateBrandPublishedVersionRequest = {
@@ -20065,7 +20067,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCustomPermissions")
         )
         input_: capo_quicksight.types.update_custom_permissions_request.UpdateCustomPermissionsRequest = {
@@ -20154,11 +20156,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_dashboard_request
 
-            return capo_quicksight.types.update_dashboard_request.redact_sensitive(
+            return capo_quicksight.types.update_dashboard_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDashboard", redact_input=_redact_input),
         )
@@ -20230,7 +20232,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDashboardLinks")
         )
         input_: capo_quicksight.types.update_dashboard_links_request.UpdateDashboardLinksRequest = {
@@ -20301,7 +20303,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDashboardPermissions")
         )
         input_: capo_quicksight.types.update_dashboard_permissions_request.UpdateDashboardPermissionsRequest = {
@@ -20364,7 +20366,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDashboardPublishedVersion")
         )
         input_: capo_quicksight.types.update_dashboard_published_version_request.UpdateDashboardPublishedVersionRequest = {
@@ -20418,7 +20420,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDashboardsQAConfiguration")
         )
         input_: capo_quicksight.types.update_dashboards_qa_configuration_request.UpdateDashboardsQAConfigurationRequest = {
@@ -20532,11 +20534,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_data_set_request
 
-            return capo_quicksight.types.update_data_set_request.redact_sensitive(
+            return capo_quicksight.types.update_data_set_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDataSet", redact_input=_redact_input),
         )
@@ -20629,7 +20631,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataSetPermissions")
         )
         input_: capo_quicksight.types.update_data_set_permissions_request.UpdateDataSetPermissionsRequest = {
@@ -20710,11 +20712,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_data_source_request
 
-            return capo_quicksight.types.update_data_source_request.redact_sensitive(
+            return capo_quicksight.types.update_data_source_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDataSource", redact_input=_redact_input),
         )
@@ -20785,7 +20787,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataSourcePermissions")
         )
         input_: capo_quicksight.types.update_data_source_permissions_request.UpdateDataSourcePermissionsRequest = {
@@ -20844,7 +20846,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDefaultQBusinessApplication")
         )
         input_: capo_quicksight.types.update_default_q_business_application_request.UpdateDefaultQBusinessApplicationRequest = {
@@ -20915,7 +20917,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDlpSetting")
         )
         input_: capo_quicksight.types.update_dlp_setting_request.UpdateDlpSettingRequest = {
@@ -20998,9 +21000,9 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_flow_request
 
-            return capo_quicksight.types.update_flow_request.redact_sensitive(input_)
+            return capo_quicksight.types.update_flow_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFlow", redact_input=_redact_input)
         )
         input_: capo_quicksight.types.update_flow_request.UpdateFlowRequest = {
@@ -21068,7 +21070,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFlowPermissions")
         )
         input_: capo_quicksight.types.update_flow_permissions_input.UpdateFlowPermissionsInput = {
@@ -21129,7 +21131,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFolder")
         )
         input_: capo_quicksight.types.update_folder_request.UpdateFolderRequest = {
@@ -21192,7 +21194,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFolderPermissions")
         )
         input_: capo_quicksight.types.update_folder_permissions_request.UpdateFolderPermissionsRequest = {
@@ -21256,7 +21258,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGroup")
         )
         input_: capo_quicksight.types.update_group_request.UpdateGroupRequest = {
@@ -21323,7 +21325,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIAMPolicyAssignment")
         )
         input_: capo_quicksight.types.update_iam_policy_assignment_request.UpdateIAMPolicyAssignmentRequest = {
@@ -21386,7 +21388,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIdentityPropagationConfig")
         )
         input_: capo_quicksight.types.update_identity_propagation_config_request.UpdateIdentityPropagationConfigRequest = {
@@ -21455,7 +21457,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInboundConnector")
         )
         input_: capo_quicksight.types.update_inbound_connector_request.UpdateInboundConnectorRequest = {
@@ -21525,7 +21527,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateInboundConnectorApplicationAssociations"),
         )
@@ -21601,7 +21603,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIpRestriction")
         )
         input_: capo_quicksight.types.update_ip_restriction_request.UpdateIpRestrictionRequest = {
@@ -21661,7 +21663,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKeyRegistration")
         )
         input_: capo_quicksight.types.update_key_registration_request.UpdateKeyRegistrationRequest = {
@@ -21744,11 +21746,13 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_knowledge_base_request
 
-            return capo_quicksight.types.update_knowledge_base_request.redact_sensitive(
-                input_
+            return (
+                capo_quicksight.types.update_knowledge_base_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateKnowledgeBase", redact_input=_redact_input),
         )
@@ -21827,7 +21831,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKnowledgeBasePermissions")
         )
         input_: capo_quicksight.types.update_knowledge_base_permissions_request.UpdateKnowledgeBasePermissionsRequest = {
@@ -21896,7 +21900,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKnowledgeBaseRefreshSchedule")
         )
         input_: capo_quicksight.types.update_knowledge_base_refresh_schedule_request.UpdateKnowledgeBaseRefreshScheduleRequest = {
@@ -21966,7 +21970,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLimitsProfile")
         )
         input_: capo_quicksight.types.update_limits_profile_request.UpdateLimitsProfileRequest = {
@@ -22060,11 +22064,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_o_auth_client_application_request
 
-            return capo_quicksight.types.update_o_auth_client_application_request.redact_sensitive(
+            return capo_quicksight.types.update_o_auth_client_application_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateOAuthClientApplication", redact_input=_redact_input
@@ -22141,7 +22145,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePublicSharingSettings")
         )
         input_: capo_quicksight.types.update_public_sharing_settings_request.UpdatePublicSharingSettingsRequest = {
@@ -22196,7 +22200,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQPersonalizationConfiguration")
         )
         input_: capo_quicksight.types.update_q_personalization_configuration_request.UpdateQPersonalizationConfigurationRequest = {
@@ -22249,7 +22253,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQuickSightQSearchConfiguration")
         )
         input_: capo_quicksight.types.update_quick_sight_q_search_configuration_request.UpdateQuickSightQSearchConfigurationRequest = {
@@ -22305,7 +22309,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRefreshSchedule")
         )
         input_: capo_quicksight.types.update_refresh_schedule_request.UpdateRefreshScheduleRequest = {
@@ -22360,7 +22364,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourcePermissions")
         )
         input_: capo_quicksight.types.update_resource_permissions_request.UpdateResourcePermissionsRequest = {
@@ -22419,7 +22423,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRoleCustomPermission")
         )
         input_: capo_quicksight.types.update_role_custom_permission_request.UpdateRoleCustomPermissionRequest = {
@@ -22481,7 +22485,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSelfUpgrade")
         )
         input_: capo_quicksight.types.update_self_upgrade_request.UpdateSelfUpgradeRequest = {
@@ -22540,7 +22544,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSelfUpgradeConfiguration")
         )
         input_: capo_quicksight.types.update_self_upgrade_configuration_request.UpdateSelfUpgradeConfigurationRequest = {
@@ -22605,9 +22609,9 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_space_request
 
-            return capo_quicksight.types.update_space_request.redact_sensitive(input_)
+            return capo_quicksight.types.update_space_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSpace", redact_input=_redact_input),
         )
@@ -22675,7 +22679,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSpacePermissions")
         )
         input_: capo_quicksight.types.update_space_permissions_request.UpdateSpacePermissionsRequest = {
@@ -22742,7 +22746,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSpaceResources")
         )
         input_: capo_quicksight.types.update_space_resources_request.UpdateSpaceResourcesRequest = {
@@ -22798,7 +22802,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSPICECapacityConfiguration")
         )
         input_: capo_quicksight.types.update_spice_capacity_configuration_request.UpdateSPICECapacityConfigurationRequest = {
@@ -22876,11 +22880,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_template_request
 
-            return capo_quicksight.types.update_template_request.redact_sensitive(
+            return capo_quicksight.types.update_template_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateTemplate", redact_input=_redact_input),
         )
@@ -22947,7 +22951,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTemplateAlias")
         )
         input_: capo_quicksight.types.update_template_alias_request.UpdateTemplateAliasRequest = {
@@ -23011,7 +23015,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTemplatePermissions")
         )
         input_: capo_quicksight.types.update_template_permissions_request.UpdateTemplatePermissionsRequest = {
@@ -23082,7 +23086,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTheme")
         )
         input_: capo_quicksight.types.update_theme_request.UpdateThemeRequest = {
@@ -23147,7 +23151,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateThemeAlias")
         )
         input_: capo_quicksight.types.update_theme_alias_request.UpdateThemeAliasRequest = {
@@ -23211,7 +23215,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateThemePermissions")
         )
         input_: capo_quicksight.types.update_theme_permissions_request.UpdateThemePermissionsRequest = {
@@ -23281,9 +23285,9 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_topic_request
 
-            return capo_quicksight.types.update_topic_request.redact_sensitive(input_)
+            return capo_quicksight.types.update_topic_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateTopic", redact_input=_redact_input),
         )
@@ -23350,7 +23354,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTopicPermissions")
         )
         input_: capo_quicksight.types.update_topic_permissions_request.UpdateTopicPermissionsRequest = {
@@ -23417,7 +23421,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTopicPermissionsV2")
         )
         input_: capo_quicksight.types.update_topic_permissions_v2_request.UpdateTopicPermissionsV2Request = {
@@ -23480,7 +23484,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTopicRefreshSchedule")
         )
         input_: capo_quicksight.types.update_topic_refresh_schedule_request.UpdateTopicRefreshScheduleRequest = {
@@ -23551,11 +23555,11 @@ class QuickSightClient:
         ) -> dict[str, Any]:
             import capo_quicksight.types.update_topic_v2_request
 
-            return capo_quicksight.types.update_topic_v2_request.redact_sensitive(
+            return capo_quicksight.types.update_topic_v2_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateTopicV2", redact_input=_redact_input),
         )
@@ -23639,7 +23643,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUser")
         )
         input_: capo_quicksight.types.update_user_request.UpdateUserRequest = {
@@ -23713,7 +23717,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserCustomPermission")
         )
         input_: capo_quicksight.types.update_user_custom_permission_request.UpdateUserCustomPermissionRequest = {
@@ -23782,7 +23786,7 @@ class QuickSightClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVPCConnection")
         )
         input_: capo_quicksight.types.update_vpc_connection_request.UpdateVPCConnectionRequest = {

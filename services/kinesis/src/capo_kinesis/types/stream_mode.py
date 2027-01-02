@@ -9,9 +9,9 @@ StreamMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamMode) -> str:
+def _serialize_aws_json_1_1(value: StreamMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> StreamMode:
+def _deserialize_aws_json_1_1(data: str) -> StreamMode:
     return cast(StreamMode, data)

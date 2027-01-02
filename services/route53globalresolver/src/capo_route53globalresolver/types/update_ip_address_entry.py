@@ -35,12 +35,12 @@ class UpdateIpAddressEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIpAddressEntry) -> dict:
+def _serialize_json(value: UpdateIpAddressEntry) -> dict:
     out: dict = {}
     import capo_route53globalresolver.types.update_ip_address_operation
 
     out["operation"] = (
-        capo_route53globalresolver.types.update_ip_address_operation.serialize_json(
+        capo_route53globalresolver.types.update_ip_address_operation._serialize_json(
             value["operation"]
         )
     )
@@ -54,14 +54,14 @@ def serialize_json(value: UpdateIpAddressEntry) -> dict:
         import capo_route53globalresolver.types.region_scope_type
 
         out["regionScope"] = (
-            capo_route53globalresolver.types.region_scope_type.serialize_json(
+            capo_route53globalresolver.types.region_scope_type._serialize_json(
                 value["region_scope"]
             )
         )
     if "regions" in value:
         import capo_route53globalresolver.types.regions
 
-        out["regions"] = capo_route53globalresolver.types.regions.serialize_json(
+        out["regions"] = capo_route53globalresolver.types.regions._serialize_json(
             value["regions"]
         )
     return out

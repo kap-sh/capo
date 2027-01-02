@@ -16,6 +16,6 @@ class GetContainerRecipeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContainerRecipeRequest) -> dict:
+def _serialize_json(value: GetContainerRecipeRequest) -> dict:
     out: dict = {}
     return out

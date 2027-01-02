@@ -31,13 +31,13 @@ class EmbeddedSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddedSourceSettings) -> dict:
+def _serialize_json(value: EmbeddedSourceSettings) -> dict:
     out: dict = {}
     if "convert608_to708" in value:
         import capo_medialive.types.embedded_convert608_to708
 
         out["convert608To708"] = (
-            capo_medialive.types.embedded_convert608_to708.serialize_json(
+            capo_medialive.types.embedded_convert608_to708._serialize_json(
                 value["convert608_to708"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: EmbeddedSourceSettings) -> dict:
         import capo_medialive.types.embedded_scte20_detection
 
         out["scte20Detection"] = (
-            capo_medialive.types.embedded_scte20_detection.serialize_json(
+            capo_medialive.types.embedded_scte20_detection._serialize_json(
                 value["scte20_detection"]
             )
         )
@@ -56,13 +56,13 @@ def serialize_json(value: EmbeddedSourceSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EmbeddedSourceSettings:
+def _deserialize_json(data: dict) -> EmbeddedSourceSettings:
     out: EmbeddedSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("convert608To708") is not None:
         import capo_medialive.types.embedded_convert608_to708
 
         out["convert608_to708"] = (
-            capo_medialive.types.embedded_convert608_to708.deserialize_json(
+            capo_medialive.types.embedded_convert608_to708._deserialize_json(
                 data["convert608To708"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> EmbeddedSourceSettings:
         import capo_medialive.types.embedded_scte20_detection
 
         out["scte20_detection"] = (
-            capo_medialive.types.embedded_scte20_detection.deserialize_json(
+            capo_medialive.types.embedded_scte20_detection._deserialize_json(
                 data["scte20Detection"]
             )
         )

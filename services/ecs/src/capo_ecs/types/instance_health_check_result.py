@@ -29,13 +29,13 @@ class InstanceHealthCheckResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceHealthCheckResult:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceHealthCheckResult:
     out: InstanceHealthCheckResult = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_ecs.types.instance_health_check_type
 
         out["type"] = (
-            capo_ecs.types.instance_health_check_type.deserialize_aws_json_1_1(
+            capo_ecs.types.instance_health_check_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceHealthCheckResult:
         import capo_ecs.types.instance_health_check_state
 
         out["status"] = (
-            capo_ecs.types.instance_health_check_state.deserialize_aws_json_1_1(
+            capo_ecs.types.instance_health_check_state._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -52,13 +52,13 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceHealthCheckResult:
     if data.get("lastUpdated") is not None:
         import capo_ecs.types.timestamp
 
-        out["last_updated"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["last_updated"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["lastUpdated"]
         )
     if data.get("lastStatusChange") is not None:
         import capo_ecs.types.timestamp
 
-        out["last_status_change"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["last_status_change"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["lastStatusChange"]
         )
     return out

@@ -21,13 +21,13 @@ class ListContainerFleetsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListContainerFleetsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListContainerFleetsOutput:
     out: ListContainerFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerFleets") is not None:
         import capo_gamelift.types.container_fleet_list
 
         out["container_fleets"] = (
-            capo_gamelift.types.container_fleet_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_fleet_list._deserialize_aws_json_1_1(
                 data["ContainerFleets"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListContainerFleetsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListContainerFleetsOutput:
+def _deserialize_cbor(data: dict) -> ListContainerFleetsOutput:
     out: ListContainerFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContainerFleets") is not None:
         import capo_gamelift.types.container_fleet_list
 
         out["container_fleets"] = (
-            capo_gamelift.types.container_fleet_list.deserialize_cbor(
+            capo_gamelift.types.container_fleet_list._deserialize_cbor(
                 data["ContainerFleets"]
             )
         )
@@ -52,13 +52,13 @@ def deserialize_cbor(data: dict) -> ListContainerFleetsOutput:
     return out
 
 
-def redact_sensitive(value: ListContainerFleetsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListContainerFleetsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "container_fleets" in value:
         import capo_gamelift.types.container_fleet_list
 
         out["container_fleets"] = (
-            capo_gamelift.types.container_fleet_list.redact_sensitive(
+            capo_gamelift.types.container_fleet_list._redact_sensitive(
                 value["container_fleets"]
             )
         )

@@ -21,13 +21,13 @@ class DescribeAnomalyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAnomalyResponse:
+def _deserialize_json(data: dict) -> DescribeAnomalyResponse:
     out: DescribeAnomalyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProactiveAnomaly") is not None:
         import capo_devops_guru.types.proactive_anomaly
 
         out["proactive_anomaly"] = (
-            capo_devops_guru.types.proactive_anomaly.deserialize_json(
+            capo_devops_guru.types.proactive_anomaly._deserialize_json(
                 data["ProactiveAnomaly"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> DescribeAnomalyResponse:
         import capo_devops_guru.types.reactive_anomaly
 
         out["reactive_anomaly"] = (
-            capo_devops_guru.types.reactive_anomaly.deserialize_json(
+            capo_devops_guru.types.reactive_anomaly._deserialize_json(
                 data["ReactiveAnomaly"]
             )
         )

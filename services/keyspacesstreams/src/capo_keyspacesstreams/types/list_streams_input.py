@@ -24,7 +24,7 @@ class ListStreamsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListStreamsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListStreamsInput) -> dict:
     out: dict = {}
     if "keyspace_name" in value:
         out["keyspaceName"] = value["keyspace_name"]

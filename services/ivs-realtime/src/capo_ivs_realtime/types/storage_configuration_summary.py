@@ -27,7 +27,7 @@ class StorageConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StorageConfigurationSummary:
+def _deserialize_json(data: dict) -> StorageConfigurationSummary:
     out: StorageConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -38,11 +38,11 @@ def deserialize_json(data: dict) -> StorageConfigurationSummary:
     if data.get("s3") is not None:
         import capo_ivs_realtime.types.s3_storage_configuration
 
-        out["s3"] = capo_ivs_realtime.types.s3_storage_configuration.deserialize_json(
+        out["s3"] = capo_ivs_realtime.types.s3_storage_configuration._deserialize_json(
             data["s3"]
         )
     if data.get("tags") is not None:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._deserialize_json(data["tags"])
     return out

@@ -20,22 +20,22 @@ class AccessControlEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessControlEntry) -> dict:
+def _serialize_cbor(value: AccessControlEntry) -> dict:
     out: dict = {}
     import capo_context.types.access_effect
 
-    out["access"] = capo_context.types.access_effect.serialize_cbor(value["access"])
+    out["access"] = capo_context.types.access_effect._serialize_cbor(value["access"])
     out["principalId"] = value["principal_id"]
     if "principal_type" in value:
         import capo_context.types.principal_type
 
-        out["principalType"] = capo_context.types.principal_type.serialize_cbor(
+        out["principalType"] = capo_context.types.principal_type._serialize_cbor(
             value["principal_type"]
         )
     return out
 
 
-def redact_sensitive(value: AccessControlEntry) -> dict[str, Any]:
+def _redact_sensitive(value: AccessControlEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal_id" in value:
         out["principal_id"] = "*** Sensitive Data Redacted ***"

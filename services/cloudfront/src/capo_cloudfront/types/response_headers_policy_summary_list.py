@@ -13,23 +13,29 @@ ResponseHeadersPolicySummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ResponseHeadersPolicySummaryList:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicySummaryList:
     import capo_cloudfront.types.response_headers_policy_summary
 
     out: ResponseHeadersPolicySummaryList = []
     for child in el.findall("ResponseHeadersPolicySummary"):
         out.append(
-            capo_cloudfront.types.response_headers_policy_summary.deserialize_xml(child)
+            capo_cloudfront.types.response_headers_policy_summary._deserialize_xml(
+                child
+            )
         )
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> ResponseHeadersPolicySummaryList:
+def _deserialize_xml_flat(
+    parent: Element, tag: str
+) -> ResponseHeadersPolicySummaryList:
     import capo_cloudfront.types.response_headers_policy_summary
 
     out: ResponseHeadersPolicySummaryList = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudfront.types.response_headers_policy_summary.deserialize_xml(child)
+            capo_cloudfront.types.response_headers_policy_summary._deserialize_xml(
+                child
+            )
         )
     return out

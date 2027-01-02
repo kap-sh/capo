@@ -38,7 +38,7 @@ class Origin(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Origin:
+def _deserialize_aws_json_1_1(data: dict) -> Origin:
     out: Origin = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -46,21 +46,21 @@ def deserialize_aws_json_1_1(data: dict) -> Origin:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
     if data.get("regionName") is not None:
         import capo_lightsail.types.region_name
 
-        out["region_name"] = capo_lightsail.types.region_name.deserialize_aws_json_1_1(
+        out["region_name"] = capo_lightsail.types.region_name._deserialize_aws_json_1_1(
             data["regionName"]
         )
     if data.get("protocolPolicy") is not None:
         import capo_lightsail.types.origin_protocol_policy_enum
 
         out["protocol_policy"] = (
-            capo_lightsail.types.origin_protocol_policy_enum.deserialize_aws_json_1_1(
+            capo_lightsail.types.origin_protocol_policy_enum._deserialize_aws_json_1_1(
                 data["protocolPolicy"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> Origin:
         import capo_lightsail.types.origin_ip_address_type_enum
 
         out["ip_address_type"] = (
-            capo_lightsail.types.origin_ip_address_type_enum.deserialize_aws_json_1_1(
+            capo_lightsail.types.origin_ip_address_type_enum._deserialize_aws_json_1_1(
                 data["ipAddressType"]
             )
         )

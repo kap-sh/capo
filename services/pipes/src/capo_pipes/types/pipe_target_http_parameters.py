@@ -26,40 +26,42 @@ class PipeTargetHttpParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetHttpParameters) -> dict:
+def _serialize_json(value: PipeTargetHttpParameters) -> dict:
     out: dict = {}
     if "path_parameter_values" in value:
         import capo_pipes.types.path_parameter_list
 
         out["PathParameterValues"] = (
-            capo_pipes.types.path_parameter_list.serialize_json(
+            capo_pipes.types.path_parameter_list._serialize_json(
                 value["path_parameter_values"]
             )
         )
     if "header_parameters" in value:
         import capo_pipes.types.header_parameters_map
 
-        out["HeaderParameters"] = capo_pipes.types.header_parameters_map.serialize_json(
-            value["header_parameters"]
+        out["HeaderParameters"] = (
+            capo_pipes.types.header_parameters_map._serialize_json(
+                value["header_parameters"]
+            )
         )
     if "query_string_parameters" in value:
         import capo_pipes.types.query_string_parameters_map
 
         out["QueryStringParameters"] = (
-            capo_pipes.types.query_string_parameters_map.serialize_json(
+            capo_pipes.types.query_string_parameters_map._serialize_json(
                 value["query_string_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetHttpParameters:
+def _deserialize_json(data: dict) -> PipeTargetHttpParameters:
     out: PipeTargetHttpParameters = {}  # type: ignore[typeddict-item]
     if data.get("PathParameterValues") is not None:
         import capo_pipes.types.path_parameter_list
 
         out["path_parameter_values"] = (
-            capo_pipes.types.path_parameter_list.deserialize_json(
+            capo_pipes.types.path_parameter_list._deserialize_json(
                 data["PathParameterValues"]
             )
         )
@@ -67,7 +69,7 @@ def deserialize_json(data: dict) -> PipeTargetHttpParameters:
         import capo_pipes.types.header_parameters_map
 
         out["header_parameters"] = (
-            capo_pipes.types.header_parameters_map.deserialize_json(
+            capo_pipes.types.header_parameters_map._deserialize_json(
                 data["HeaderParameters"]
             )
         )
@@ -75,20 +77,20 @@ def deserialize_json(data: dict) -> PipeTargetHttpParameters:
         import capo_pipes.types.query_string_parameters_map
 
         out["query_string_parameters"] = (
-            capo_pipes.types.query_string_parameters_map.deserialize_json(
+            capo_pipes.types.query_string_parameters_map._deserialize_json(
                 data["QueryStringParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PipeTargetHttpParameters) -> dict[str, Any]:
+def _redact_sensitive(value: PipeTargetHttpParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "path_parameter_values" in value:
         import capo_pipes.types.path_parameter_list
 
         out["path_parameter_values"] = (
-            capo_pipes.types.path_parameter_list.redact_sensitive(
+            capo_pipes.types.path_parameter_list._redact_sensitive(
                 value["path_parameter_values"]
             )
         )
@@ -96,7 +98,7 @@ def redact_sensitive(value: PipeTargetHttpParameters) -> dict[str, Any]:
         import capo_pipes.types.header_parameters_map
 
         out["header_parameters"] = (
-            capo_pipes.types.header_parameters_map.redact_sensitive(
+            capo_pipes.types.header_parameters_map._redact_sensitive(
                 value["header_parameters"]
             )
         )
@@ -104,7 +106,7 @@ def redact_sensitive(value: PipeTargetHttpParameters) -> dict[str, Any]:
         import capo_pipes.types.query_string_parameters_map
 
         out["query_string_parameters"] = (
-            capo_pipes.types.query_string_parameters_map.redact_sensitive(
+            capo_pipes.types.query_string_parameters_map._redact_sensitive(
                 value["query_string_parameters"]
             )
         )

@@ -266,7 +266,7 @@ class OrganizationsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[OrganizationsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -354,7 +354,7 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.accept_handshake_request
 
-            return capo_organizations.types.accept_handshake_request.redact_sensitive(
+            return capo_organizations.types.accept_handshake_request._redact_sensitive(
                 input_
             )
 
@@ -363,11 +363,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.accept_handshake_response
 
-            return capo_organizations.types.accept_handshake_response.redact_sensitive(
+            return capo_organizations.types.accept_handshake_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AcceptHandshake",
@@ -443,7 +443,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachPolicy")
         )
         input_: capo_organizations.types.attach_policy_request.AttachPolicyRequest = {
@@ -501,11 +501,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.cancel_handshake_response
 
-            return capo_organizations.types.cancel_handshake_response.redact_sensitive(
+            return capo_organizations.types.cancel_handshake_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelHandshake", redact_output=_redact_output),
         )
@@ -559,7 +559,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CloseAccount")
         )
         input_: capo_organizations.types.close_account_request.CloseAccountRequest = {
@@ -635,7 +635,7 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.create_account_request
 
-            return capo_organizations.types.create_account_request.redact_sensitive(
+            return capo_organizations.types.create_account_request._redact_sensitive(
                 input_
             )
 
@@ -644,11 +644,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.create_account_response
 
-            return capo_organizations.types.create_account_response.redact_sensitive(
+            return capo_organizations.types.create_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAccount",
@@ -728,7 +728,7 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.create_gov_cloud_account_request
 
-            return capo_organizations.types.create_gov_cloud_account_request.redact_sensitive(
+            return capo_organizations.types.create_gov_cloud_account_request._redact_sensitive(
                 input_
             )
 
@@ -737,11 +737,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.create_gov_cloud_account_response
 
-            return capo_organizations.types.create_gov_cloud_account_response.redact_sensitive(
+            return capo_organizations.types.create_gov_cloud_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGovCloudAccount",
@@ -827,12 +827,12 @@ class OrganizationsClient:
             import capo_organizations.types.create_organization_response
 
             return (
-                capo_organizations.types.create_organization_response.redact_sensitive(
+                capo_organizations.types.create_organization_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateOrganization", redact_output=_redact_output),
         )
@@ -898,7 +898,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOrganizationalUnit")
         )
         input_: capo_organizations.types.create_organizational_unit_request.CreateOrganizationalUnitRequest = {
@@ -972,7 +972,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePolicy")
         )
         input_: capo_organizations.types.create_policy_request.CreatePolicyRequest = {
@@ -1040,11 +1040,13 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.decline_handshake_response
 
-            return capo_organizations.types.decline_handshake_response.redact_sensitive(
-                output
+            return (
+                capo_organizations.types.decline_handshake_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeclineHandshake", redact_output=_redact_output),
         )
@@ -1087,7 +1089,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOrganization")
         )
 
@@ -1142,7 +1144,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOrganizationalUnit")
         )
         input_: capo_organizations.types.delete_organizational_unit_request.DeleteOrganizationalUnitRequest = {
@@ -1201,7 +1203,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicy")
         )
         input_: capo_organizations.types.delete_policy_request.DeletePolicyRequest = {
@@ -1243,7 +1245,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
 
@@ -1294,7 +1296,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterDelegatedAdministrator")
         )
         input_: capo_organizations.types.deregister_delegated_administrator_request.DeregisterDelegatedAdministratorRequest = {
@@ -1356,11 +1358,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.describe_account_response
 
-            return capo_organizations.types.describe_account_response.redact_sensitive(
+            return capo_organizations.types.describe_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAccount", redact_output=_redact_output),
         )
@@ -1423,11 +1425,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.describe_create_account_status_response
 
-            return capo_organizations.types.describe_create_account_status_response.redact_sensitive(
+            return capo_organizations.types.describe_create_account_status_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeCreateAccountStatus", redact_output=_redact_output
@@ -1487,7 +1489,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEffectivePolicy")
         )
         input_: capo_organizations.types.describe_effective_policy_request.DescribeEffectivePolicyRequest = {
@@ -1553,12 +1555,12 @@ class OrganizationsClient:
             import capo_organizations.types.describe_handshake_response
 
             return (
-                capo_organizations.types.describe_handshake_response.redact_sensitive(
+                capo_organizations.types.describe_handshake_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeHandshake", redact_output=_redact_output),
         )
@@ -1613,11 +1615,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.describe_organization_response
 
-            return capo_organizations.types.describe_organization_response.redact_sensitive(
+            return capo_organizations.types.describe_organization_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeOrganization", redact_output=_redact_output),
         )
@@ -1671,7 +1673,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationalUnit")
         )
         input_: capo_organizations.types.describe_organizational_unit_request.DescribeOrganizationalUnitRequest = {
@@ -1728,7 +1730,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePolicy")
         )
         input_: capo_organizations.types.describe_policy_request.DescribePolicyRequest = {
@@ -1773,7 +1775,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourcePolicy")
         )
 
@@ -1826,11 +1828,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.describe_responsibility_transfer_response
 
-            return capo_organizations.types.describe_responsibility_transfer_response.redact_sensitive(
+            return capo_organizations.types.describe_responsibility_transfer_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeResponsibilityTransfer", redact_output=_redact_output
@@ -1895,7 +1897,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachPolicy")
         )
         input_: capo_organizations.types.detach_policy_request.DetachPolicyRequest = {
@@ -1946,7 +1948,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableAWSServiceAccess")
         )
         input_: capo_organizations.types.disable_aws_service_access_request.DisableAWSServiceAccessRequest = {
@@ -2009,7 +2011,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisablePolicyType")
         )
         input_: capo_organizations.types.disable_policy_type_request.DisablePolicyTypeRequest = {
@@ -2068,12 +2070,12 @@ class OrganizationsClient:
             import capo_organizations.types.enable_all_features_response
 
             return (
-                capo_organizations.types.enable_all_features_response.redact_sensitive(
+                capo_organizations.types.enable_all_features_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableAllFeatures", redact_output=_redact_output),
         )
@@ -2122,7 +2124,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableAWSServiceAccess")
         )
         input_: capo_organizations.types.enable_aws_service_access_request.EnableAWSServiceAccessRequest = {
@@ -2188,7 +2190,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnablePolicyType")
         )
         input_: capo_organizations.types.enable_policy_type_request.EnablePolicyTypeRequest = {
@@ -2261,7 +2263,7 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.invite_account_to_organization_request
 
-            return capo_organizations.types.invite_account_to_organization_request.redact_sensitive(
+            return capo_organizations.types.invite_account_to_organization_request._redact_sensitive(
                 input_
             )
 
@@ -2270,11 +2272,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.invite_account_to_organization_response
 
-            return capo_organizations.types.invite_account_to_organization_response.redact_sensitive(
+            return capo_organizations.types.invite_account_to_organization_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InviteAccountToOrganization",
@@ -2354,7 +2356,7 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.invite_organization_to_transfer_responsibility_request
 
-            return capo_organizations.types.invite_organization_to_transfer_responsibility_request.redact_sensitive(
+            return capo_organizations.types.invite_organization_to_transfer_responsibility_request._redact_sensitive(
                 input_
             )
 
@@ -2363,11 +2365,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.invite_organization_to_transfer_responsibility_response
 
-            return capo_organizations.types.invite_organization_to_transfer_responsibility_response.redact_sensitive(
+            return capo_organizations.types.invite_organization_to_transfer_responsibility_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InviteOrganizationToTransferResponsibility",
@@ -2428,7 +2430,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("LeaveOrganization")
         )
 
@@ -2481,11 +2483,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.list_accounts_response
 
-            return capo_organizations.types.list_accounts_response.redact_sensitive(
+            return capo_organizations.types.list_accounts_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAccounts", redact_output=_redact_output),
         )
@@ -2575,11 +2577,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.list_accounts_for_parent_response
 
-            return capo_organizations.types.list_accounts_for_parent_response.redact_sensitive(
+            return capo_organizations.types.list_accounts_for_parent_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAccountsForParent", redact_output=_redact_output),
         )
@@ -2673,11 +2675,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.list_accounts_with_invalid_effective_policy_response
 
-            return capo_organizations.types.list_accounts_with_invalid_effective_policy_response.redact_sensitive(
+            return capo_organizations.types.list_accounts_with_invalid_effective_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAccountsWithInvalidEffectivePolicy", redact_output=_redact_output
@@ -2761,7 +2763,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAWSServiceAccessForOrganization")
         )
         input_: capo_organizations.types.list_aws_service_access_for_organization_request.ListAWSServiceAccessForOrganizationRequest = {}
@@ -2845,7 +2847,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChildren")
         )
         input_: capo_organizations.types.list_children_request.ListChildrenRequest = {
@@ -2947,11 +2949,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.list_create_account_status_response
 
-            return capo_organizations.types.list_create_account_status_response.redact_sensitive(
+            return capo_organizations.types.list_create_account_status_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCreateAccountStatus", redact_output=_redact_output),
         )
@@ -3042,11 +3044,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.list_delegated_administrators_response
 
-            return capo_organizations.types.list_delegated_administrators_response.redact_sensitive(
+            return capo_organizations.types.list_delegated_administrators_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDelegatedAdministrators", redact_output=_redact_output
@@ -3136,7 +3138,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDelegatedServicesForAccount")
         )
         input_: capo_organizations.types.list_delegated_services_for_account_request.ListDelegatedServicesForAccountRequest = {
@@ -3223,7 +3225,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEffectivePolicyValidationErrors")
         )
         input_: capo_organizations.types.list_effective_policy_validation_errors_request.ListEffectivePolicyValidationErrorsRequest = {
@@ -3320,11 +3322,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.list_handshakes_for_account_response
 
-            return capo_organizations.types.list_handshakes_for_account_response.redact_sensitive(
+            return capo_organizations.types.list_handshakes_for_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListHandshakesForAccount", redact_output=_redact_output),
         )
@@ -3420,11 +3422,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.list_handshakes_for_organization_response
 
-            return capo_organizations.types.list_handshakes_for_organization_response.redact_sensitive(
+            return capo_organizations.types.list_handshakes_for_organization_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListHandshakesForOrganization", redact_output=_redact_output
@@ -3520,11 +3522,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.list_inbound_responsibility_transfers_response
 
-            return capo_organizations.types.list_inbound_responsibility_transfers_response.redact_sensitive(
+            return capo_organizations.types.list_inbound_responsibility_transfers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListInboundResponsibilityTransfers", redact_output=_redact_output
@@ -3593,7 +3595,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationalUnitsForParent")
         )
         input_: capo_organizations.types.list_organizational_units_for_parent_request.ListOrganizationalUnitsForParentRequest = {
@@ -3679,11 +3681,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.list_outbound_responsibility_transfers_response
 
-            return capo_organizations.types.list_outbound_responsibility_transfers_response.redact_sensitive(
+            return capo_organizations.types.list_outbound_responsibility_transfers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListOutboundResponsibilityTransfers", redact_output=_redact_output
@@ -3750,7 +3752,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListParents")
         )
         input_: capo_organizations.types.list_parents_request.ListParentsRequest = {
@@ -3836,7 +3838,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicies")
         )
         input_: capo_organizations.types.list_policies_request.ListPoliciesRequest = {
@@ -3927,7 +3929,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPoliciesForTarget")
         )
         input_: capo_organizations.types.list_policies_for_target_request.ListPoliciesForTargetRequest = {
@@ -4013,7 +4015,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoots")
         )
         input_: capo_organizations.types.list_roots_request.ListRootsRequest = {}
@@ -4087,7 +4089,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_organizations.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -4172,7 +4174,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTargetsForPolicy")
         )
         input_: capo_organizations.types.list_targets_for_policy_request.ListTargetsForPolicyRequest = {
@@ -4260,7 +4262,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MoveAccount")
         )
         input_: capo_organizations.types.move_account_request.MoveAccountRequest = {
@@ -4316,7 +4318,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_organizations.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -4372,7 +4374,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterDelegatedAdministrator")
         )
         input_: capo_organizations.types.register_delegated_administrator_request.RegisterDelegatedAdministratorRequest = {
@@ -4430,7 +4432,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveAccountFromOrganization")
         )
         input_: capo_organizations.types.remove_account_from_organization_request.RemoveAccountFromOrganizationRequest = {
@@ -4489,7 +4491,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResendOneTimePasscode")
         )
         input_: capo_organizations.types.resend_one_time_passcode_request.ResendOneTimePasscodeRequest = {
@@ -4541,7 +4543,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_organizations.types.tag_resource_request.TagResourceRequest = {
@@ -4604,11 +4606,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.terminate_responsibility_transfer_response
 
-            return capo_organizations.types.terminate_responsibility_transfer_response.redact_sensitive(
+            return capo_organizations.types.terminate_responsibility_transfer_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "TerminateResponsibilityTransfer", redact_output=_redact_output
@@ -4665,7 +4667,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_organizations.types.untag_resource_request.UntagResourceRequest = {
@@ -4728,7 +4730,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOrganizationalUnit")
         )
         input_: capo_organizations.types.update_organizational_unit_request.UpdateOrganizationalUnitRequest = {
@@ -4806,7 +4808,7 @@ class OrganizationsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePolicy")
         )
         input_: capo_organizations.types.update_policy_request.UpdatePolicyRequest = {
@@ -4871,7 +4873,7 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.update_responsibility_transfer_request
 
-            return capo_organizations.types.update_responsibility_transfer_request.redact_sensitive(
+            return capo_organizations.types.update_responsibility_transfer_request._redact_sensitive(
                 input_
             )
 
@@ -4880,11 +4882,11 @@ class OrganizationsClient:
         ) -> dict[str, Any]:
             import capo_organizations.types.update_responsibility_transfer_response
 
-            return capo_organizations.types.update_responsibility_transfer_response.redact_sensitive(
+            return capo_organizations.types.update_responsibility_transfer_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateResponsibilityTransfer",

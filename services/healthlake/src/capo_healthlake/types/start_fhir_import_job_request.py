@@ -54,21 +54,21 @@ class StartFHIRImportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartFHIRImportJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartFHIRImportJobRequest) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
     import capo_healthlake.types.input_data_config
 
     out["InputDataConfig"] = (
-        capo_healthlake.types.input_data_config.serialize_aws_json_1_0(
+        capo_healthlake.types.input_data_config._serialize_aws_json_1_0(
             value["input_data_config"]
         )
     )
     import capo_healthlake.types.output_data_config
 
     out["JobOutputDataConfig"] = (
-        capo_healthlake.types.output_data_config.serialize_aws_json_1_0(
+        capo_healthlake.types.output_data_config._serialize_aws_json_1_0(
             value["job_output_data_config"]
         )
     )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_0(value: StartFHIRImportJobRequest) -> dict:
         import capo_healthlake.types.validation_level
 
         out["ValidationLevel"] = (
-            capo_healthlake.types.validation_level.serialize_aws_json_1_0(
+            capo_healthlake.types.validation_level._serialize_aws_json_1_0(
                 value["validation_level"]
             )
         )

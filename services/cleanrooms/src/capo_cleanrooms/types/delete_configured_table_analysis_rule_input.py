@@ -19,6 +19,6 @@ class DeleteConfiguredTableAnalysisRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConfiguredTableAnalysisRuleInput) -> dict:
+def _serialize_json(value: DeleteConfiguredTableAnalysisRuleInput) -> dict:
     out: dict = {}
     return out

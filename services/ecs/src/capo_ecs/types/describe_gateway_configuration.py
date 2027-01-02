@@ -21,12 +21,12 @@ DescribeGatewayConfiguration: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeGatewayConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeGatewayConfiguration:
     if data.get("hostSharedAlb") is not None:
         import capo_ecs.types.describe_gateway_alb_configuration
 
         return {
-            "hostSharedAlb": capo_ecs.types.describe_gateway_alb_configuration.deserialize_aws_json_1_1(
+            "hostSharedAlb": capo_ecs.types.describe_gateway_alb_configuration._deserialize_aws_json_1_1(
                 data["hostSharedAlb"]
             )
         }

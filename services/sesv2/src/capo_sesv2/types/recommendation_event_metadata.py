@@ -13,7 +13,7 @@ RecommendationEventMetadata: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationEventMetadata:
+def _deserialize_json(data: dict) -> RecommendationEventMetadata:
     out: RecommendationEventMetadata = {}
     for key, value in data.items():
         if value is None:
@@ -21,18 +21,18 @@ def deserialize_json(data: dict) -> RecommendationEventMetadata:
         import capo_sesv2.types.recommendation_event_metadata_values
 
         out[key] = (
-            capo_sesv2.types.recommendation_event_metadata_values.deserialize_json(
+            capo_sesv2.types.recommendation_event_metadata_values._deserialize_json(
                 value
             )
         )
     return out
 
 
-def redact_sensitive(value: RecommendationEventMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: RecommendationEventMetadata) -> dict[str, Any]:
     import capo_sesv2.types.recommendation_event_metadata_values
 
     return {
-        key: capo_sesv2.types.recommendation_event_metadata_values.redact_sensitive(
+        key: capo_sesv2.types.recommendation_event_metadata_values._redact_sensitive(
             item
         )
         for key, item in value.items()

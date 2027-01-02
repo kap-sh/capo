@@ -9,5 +9,5 @@ EnabledBaselineBaselineIdentifiers: TypeAlias = list["capo_controltower.types.ar
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledBaselineBaselineIdentifiers) -> list:
+def _serialize_json(value: EnabledBaselineBaselineIdentifiers) -> list:
     return list(value)

@@ -52,7 +52,7 @@ class UpdateExperimentTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateExperimentTemplateRequest) -> dict:
+def _serialize_json(value: UpdateExperimentTemplateRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -60,7 +60,7 @@ def serialize_json(value: UpdateExperimentTemplateRequest) -> dict:
         import capo_fis.types.update_experiment_template_stop_condition_input_list
 
         out["stopConditions"] = (
-            capo_fis.types.update_experiment_template_stop_condition_input_list.serialize_json(
+            capo_fis.types.update_experiment_template_stop_condition_input_list._serialize_json(
                 value["stop_conditions"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: UpdateExperimentTemplateRequest) -> dict:
         import capo_fis.types.update_experiment_template_target_input_map
 
         out["targets"] = (
-            capo_fis.types.update_experiment_template_target_input_map.serialize_json(
+            capo_fis.types.update_experiment_template_target_input_map._serialize_json(
                 value["targets"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: UpdateExperimentTemplateRequest) -> dict:
         import capo_fis.types.update_experiment_template_action_input_map
 
         out["actions"] = (
-            capo_fis.types.update_experiment_template_action_input_map.serialize_json(
+            capo_fis.types.update_experiment_template_action_input_map._serialize_json(
                 value["actions"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: UpdateExperimentTemplateRequest) -> dict:
         import capo_fis.types.update_experiment_template_log_configuration_input
 
         out["logConfiguration"] = (
-            capo_fis.types.update_experiment_template_log_configuration_input.serialize_json(
+            capo_fis.types.update_experiment_template_log_configuration_input._serialize_json(
                 value["log_configuration"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: UpdateExperimentTemplateRequest) -> dict:
         import capo_fis.types.update_experiment_template_experiment_options_input
 
         out["experimentOptions"] = (
-            capo_fis.types.update_experiment_template_experiment_options_input.serialize_json(
+            capo_fis.types.update_experiment_template_experiment_options_input._serialize_json(
                 value["experiment_options"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: UpdateExperimentTemplateRequest) -> dict:
         import capo_fis.types.update_experiment_template_report_configuration_input
 
         out["experimentReportConfiguration"] = (
-            capo_fis.types.update_experiment_template_report_configuration_input.serialize_json(
+            capo_fis.types.update_experiment_template_report_configuration_input._serialize_json(
                 value["experiment_report_configuration"]
             )
         )

@@ -14,11 +14,11 @@ class BatchGetAgentSpacesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAgentSpacesInput) -> dict:
+def _serialize_json(value: BatchGetAgentSpacesInput) -> dict:
     out: dict = {}
     import capo_securityagent.types.agent_space_id_list
 
-    out["agentSpaceIds"] = capo_securityagent.types.agent_space_id_list.serialize_json(
+    out["agentSpaceIds"] = capo_securityagent.types.agent_space_id_list._serialize_json(
         value["agent_space_ids"]
     )
     return out

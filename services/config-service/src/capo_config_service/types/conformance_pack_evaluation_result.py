@@ -26,13 +26,13 @@ class ConformancePackEvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConformancePackEvaluationResult:
+def _deserialize_aws_json_1_1(data: dict) -> ConformancePackEvaluationResult:
     out: ConformancePackEvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceType") is not None:
         import capo_config_service.types.conformance_pack_compliance_type
 
         out["compliance_type"] = (
-            capo_config_service.types.conformance_pack_compliance_type.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_compliance_type._deserialize_aws_json_1_1(
                 data["ComplianceType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackEvaluationResult:
         import capo_config_service.types.evaluation_result_identifier
 
         out["evaluation_result_identifier"] = (
-            capo_config_service.types.evaluation_result_identifier.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluation_result_identifier._deserialize_aws_json_1_1(
                 data["EvaluationResultIdentifier"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackEvaluationResult:
         import capo_config_service.types.date
 
         out["config_rule_invoked_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["ConfigRuleInvokedTime"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackEvaluationResult:
         import capo_config_service.types.date
 
         out["result_recorded_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["ResultRecordedTime"]
             )
         )

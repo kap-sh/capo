@@ -14,13 +14,13 @@ class FirehoseStream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirehoseStream) -> dict:
+def _serialize_json(value: FirehoseStream) -> dict:
     out: dict = {}
     out["streamName"] = value["stream_name"]
     return out
 
 
-def deserialize_json(data: dict) -> FirehoseStream:
+def _deserialize_json(data: dict) -> FirehoseStream:
     out: FirehoseStream = {}  # type: ignore[typeddict-item]
     if data.get("streamName") is not None:
         out["stream_name"] = data["streamName"]

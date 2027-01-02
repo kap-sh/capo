@@ -20,14 +20,14 @@ class AddTagsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddTagsInput) -> dict:
+def _serialize_aws_json_1_1(value: AddTagsInput) -> dict:
     out: dict = {}
     if "resource_id" in value:
         out["ResourceId"] = value["resource_id"]
     if "tags" in value:
         import capo_emr.types.tag_list
 
-        out["Tags"] = capo_emr.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_emr.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
     return out

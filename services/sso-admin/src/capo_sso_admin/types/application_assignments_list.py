@@ -11,7 +11,7 @@ ApplicationAssignmentsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ApplicationAssignmentsList:
+def _deserialize_aws_json_1_1(data: list) -> ApplicationAssignmentsList:
     import capo_sso_admin.types.application_assignment
 
     out: ApplicationAssignmentsList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ApplicationAssignmentsList:
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.application_assignment.deserialize_aws_json_1_1(item)
+            capo_sso_admin.types.application_assignment._deserialize_aws_json_1_1(item)
         )
     return out

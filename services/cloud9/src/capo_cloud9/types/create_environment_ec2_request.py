@@ -50,7 +50,7 @@ class CreateEnvironmentEC2Request(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEnvironmentEC2Request) -> dict:
+def _serialize_aws_json_1_1(value: CreateEnvironmentEC2Request) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -68,12 +68,12 @@ def serialize_aws_json_1_1(value: CreateEnvironmentEC2Request) -> dict:
     if "tags" in value:
         import capo_cloud9.types.tag_list
 
-        out["tags"] = capo_cloud9.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_cloud9.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "connection_type" in value:
         import capo_cloud9.types.connection_type
 
         out["connectionType"] = (
-            capo_cloud9.types.connection_type.serialize_aws_json_1_1(
+            capo_cloud9.types.connection_type._serialize_aws_json_1_1(
                 value["connection_type"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: CreateEnvironmentEC2Request) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentEC2Request) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentEC2Request) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

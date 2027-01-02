@@ -16,7 +16,7 @@ class AwsProductOptimization(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsProductOptimization:
+def _deserialize_aws_json_1_0(data: dict) -> AwsProductOptimization:
     out: AwsProductOptimization = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsProductOptimization:
     return out
 
 
-def redact_sensitive(value: AwsProductOptimization) -> dict[str, Any]:
+def _redact_sensitive(value: AwsProductOptimization) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "savings_amount" in value:
         out["savings_amount"] = "*** Sensitive Data Redacted ***"

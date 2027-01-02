@@ -58,7 +58,7 @@ class MediaAnalysisJobDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobDescription:
+def _deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobDescription:
     out: MediaAnalysisJobDescription = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobDescription:
         import capo_rekognition.types.media_analysis_operations_config
 
         out["operations_config"] = (
-            capo_rekognition.types.media_analysis_operations_config.deserialize_aws_json_1_1(
+            capo_rekognition.types.media_analysis_operations_config._deserialize_aws_json_1_1(
                 data["OperationsConfig"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobDescription:
         import capo_rekognition.types.media_analysis_job_status
 
         out["status"] = (
-            capo_rekognition.types.media_analysis_job_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.media_analysis_job_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobDescription:
         import capo_rekognition.types.media_analysis_job_failure_details
 
         out["failure_details"] = (
-            capo_rekognition.types.media_analysis_job_failure_details.deserialize_aws_json_1_1(
+            capo_rekognition.types.media_analysis_job_failure_details._deserialize_aws_json_1_1(
                 data["FailureDetails"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobDescription:
         import capo_rekognition.types.date_time
 
         out["creation_timestamp"] = (
-            capo_rekognition.types.date_time.deserialize_aws_json_1_1(
+            capo_rekognition.types.date_time._deserialize_aws_json_1_1(
                 data["CreationTimestamp"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobDescription:
         import capo_rekognition.types.date_time
 
         out["completion_timestamp"] = (
-            capo_rekognition.types.date_time.deserialize_aws_json_1_1(
+            capo_rekognition.types.date_time._deserialize_aws_json_1_1(
                 data["CompletionTimestamp"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobDescription:
         import capo_rekognition.types.media_analysis_input
 
         out["input"] = (
-            capo_rekognition.types.media_analysis_input.deserialize_aws_json_1_1(
+            capo_rekognition.types.media_analysis_input._deserialize_aws_json_1_1(
                 data["Input"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobDescription:
         import capo_rekognition.types.media_analysis_output_config
 
         out["output_config"] = (
-            capo_rekognition.types.media_analysis_output_config.deserialize_aws_json_1_1(
+            capo_rekognition.types.media_analysis_output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobDescription:
         import capo_rekognition.types.media_analysis_results
 
         out["results"] = (
-            capo_rekognition.types.media_analysis_results.deserialize_aws_json_1_1(
+            capo_rekognition.types.media_analysis_results._deserialize_aws_json_1_1(
                 data["Results"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisJobDescription:
         import capo_rekognition.types.media_analysis_manifest_summary
 
         out["manifest_summary"] = (
-            capo_rekognition.types.media_analysis_manifest_summary.deserialize_aws_json_1_1(
+            capo_rekognition.types.media_analysis_manifest_summary._deserialize_aws_json_1_1(
                 data["ManifestSummary"]
             )
         )

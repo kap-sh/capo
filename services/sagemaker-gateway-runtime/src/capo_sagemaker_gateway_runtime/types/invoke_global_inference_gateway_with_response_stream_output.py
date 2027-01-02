@@ -15,7 +15,7 @@ class InvokeGlobalInferenceGatewayWithResponseStreamOutput(TypedDict, closed=Tru
     """The response as an AWS event stream (application/vnd.amazon.eventstream)."""
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: InvokeGlobalInferenceGatewayWithResponseStreamOutput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

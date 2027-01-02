@@ -23,7 +23,7 @@ TemplateSource: TypeAlias = TemplateSourceWorkflowIdMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateSource) -> dict:
+def _serialize_json(value: TemplateSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TemplateSource: cannot serialize unknown variant {value['$unknown']['name']!r}"

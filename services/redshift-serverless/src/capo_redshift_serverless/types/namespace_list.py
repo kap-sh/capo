@@ -9,7 +9,7 @@ NamespaceList: TypeAlias = list["capo_redshift_serverless.types.namespace.Namesp
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NamespaceList:
+def _deserialize_aws_json_1_1(data: list) -> NamespaceList:
     import capo_redshift_serverless.types.namespace
 
     out: NamespaceList = []
@@ -17,15 +17,15 @@ def deserialize_aws_json_1_1(data: list) -> NamespaceList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.namespace.deserialize_aws_json_1_1(item)
+            capo_redshift_serverless.types.namespace._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: NamespaceList) -> list[Any]:
+def _redact_sensitive(value: NamespaceList) -> list[Any]:
     import capo_redshift_serverless.types.namespace
 
     return [
-        capo_redshift_serverless.types.namespace.redact_sensitive(item)
+        capo_redshift_serverless.types.namespace._redact_sensitive(item)
         for item in value
     ]

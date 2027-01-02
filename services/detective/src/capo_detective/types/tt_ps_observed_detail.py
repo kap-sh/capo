@@ -32,7 +32,7 @@ class TTPsObservedDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TTPsObservedDetail:
+def _deserialize_json(data: dict) -> TTPsObservedDetail:
     out: TTPsObservedDetail = {}  # type: ignore[typeddict-item]
     if data.get("Tactic") is not None:
         out["tactic"] = data["Tactic"]

@@ -11,20 +11,20 @@ RemediationConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemediationConfigurations) -> list:
+def _serialize_aws_json_1_1(value: RemediationConfigurations) -> list:
     import capo_config_service.types.remediation_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_config_service.types.remediation_configuration.serialize_aws_json_1_1(
+            capo_config_service.types.remediation_configuration._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RemediationConfigurations:
+def _deserialize_aws_json_1_1(data: list) -> RemediationConfigurations:
     import capo_config_service.types.remediation_configuration
 
     out: RemediationConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> RemediationConfigurations:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.remediation_configuration.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

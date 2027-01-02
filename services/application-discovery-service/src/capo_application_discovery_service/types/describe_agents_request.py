@@ -27,13 +27,13 @@ class DescribeAgentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAgentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAgentsRequest) -> dict:
     out: dict = {}
     if "agent_ids" in value:
         import capo_application_discovery_service.types.agent_ids
 
         out["agentIds"] = (
-            capo_application_discovery_service.types.agent_ids.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.agent_ids._serialize_aws_json_1_1(
                 value["agent_ids"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: DescribeAgentsRequest) -> dict:
         import capo_application_discovery_service.types.filters
 
         out["filters"] = (
-            capo_application_discovery_service.types.filters.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

@@ -30,13 +30,13 @@ class RegisterAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RegisterAccountResponse:
+def _deserialize_aws_json_1_0(data: dict) -> RegisterAccountResponse:
     out: RegisterAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("registerAccountStatus") is not None:
         import capo_iotfleetwise.types.registration_status
 
         out["register_account_status"] = (
-            capo_iotfleetwise.types.registration_status.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.registration_status._deserialize_aws_json_1_0(
                 data["registerAccountStatus"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegisterAccountResponse:
         import capo_iotfleetwise.types.timestream_resources
 
         out["timestream_resources"] = (
-            capo_iotfleetwise.types.timestream_resources.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestream_resources._deserialize_aws_json_1_0(
                 data["timestreamResources"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegisterAccountResponse:
         import capo_iotfleetwise.types.iam_resources
 
         out["iam_resources"] = (
-            capo_iotfleetwise.types.iam_resources.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.iam_resources._deserialize_aws_json_1_0(
                 data["iamResources"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegisterAccountResponse:
         import capo_iotfleetwise.types.timestamp
 
         out["creation_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["creationTime"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegisterAccountResponse:
         import capo_iotfleetwise.types.timestamp
 
         out["last_modification_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["lastModificationTime"]
             )
         )

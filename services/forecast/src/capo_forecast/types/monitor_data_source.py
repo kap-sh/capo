@@ -18,7 +18,7 @@ class MonitorDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MonitorDataSource:
+def _deserialize_aws_json_1_1(data: dict) -> MonitorDataSource:
     out: MonitorDataSource = {}  # type: ignore[typeddict-item]
     if data.get("DatasetImportJobArn") is not None:
         out["dataset_import_job_arn"] = data["DatasetImportJobArn"]

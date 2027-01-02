@@ -21,13 +21,13 @@ class SvidCredentialProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SvidCredentialProvider) -> dict:
+def _serialize_json(value: SvidCredentialProvider) -> dict:
     out: dict = {}
     if "audiences" in value:
         import capo_bedrock_agentcore_control.types.jwt_svid_audience_list
 
         out["audiences"] = (
-            capo_bedrock_agentcore_control.types.jwt_svid_audience_list.serialize_json(
+            capo_bedrock_agentcore_control.types.jwt_svid_audience_list._serialize_json(
                 value["audiences"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: SvidCredentialProvider) -> dict:
         import capo_bedrock_agentcore_control.types.svid_signing_algorithm
 
         out["signingAlgorithm"] = (
-            capo_bedrock_agentcore_control.types.svid_signing_algorithm.serialize_json(
+            capo_bedrock_agentcore_control.types.svid_signing_algorithm._serialize_json(
                 value["signing_algorithm"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SvidCredentialProvider:
+def _deserialize_json(data: dict) -> SvidCredentialProvider:
     out: SvidCredentialProvider = {}  # type: ignore[typeddict-item]
     if data.get("audiences") is not None:
         import capo_bedrock_agentcore_control.types.jwt_svid_audience_list
 
         out["audiences"] = (
-            capo_bedrock_agentcore_control.types.jwt_svid_audience_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.jwt_svid_audience_list._deserialize_json(
                 data["audiences"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> SvidCredentialProvider:
         import capo_bedrock_agentcore_control.types.svid_signing_algorithm
 
         out["signing_algorithm"] = (
-            capo_bedrock_agentcore_control.types.svid_signing_algorithm.deserialize_json(
+            capo_bedrock_agentcore_control.types.svid_signing_algorithm._deserialize_json(
                 data["signingAlgorithm"]
             )
         )

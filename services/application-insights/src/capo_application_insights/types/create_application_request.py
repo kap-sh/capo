@@ -57,7 +57,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     if "resource_group_name" in value:
         out["ResourceGroupName"] = value["resource_group_name"]
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     if "tags" in value:
         import capo_application_insights.types.tag_list
 
-        out["Tags"] = capo_application_insights.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_application_insights.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "auto_config_enabled" in value:
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
         import capo_application_insights.types.grouping_type
 
         out["GroupingType"] = (
-            capo_application_insights.types.grouping_type.serialize_aws_json_1_1(
+            capo_application_insights.types.grouping_type._serialize_aws_json_1_1(
                 value["grouping_type"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateApplicationRequest) -> dict:
+def _serialize_cbor(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     if "resource_group_name" in value:
         out["ResourceGroupName"] = value["resource_group_name"]
@@ -108,7 +108,7 @@ def serialize_cbor(value: CreateApplicationRequest) -> dict:
     if "tags" in value:
         import capo_application_insights.types.tag_list
 
-        out["Tags"] = capo_application_insights.types.tag_list.serialize_cbor(
+        out["Tags"] = capo_application_insights.types.tag_list._serialize_cbor(
             value["tags"]
         )
     if "auto_config_enabled" in value:
@@ -119,7 +119,7 @@ def serialize_cbor(value: CreateApplicationRequest) -> dict:
         import capo_application_insights.types.grouping_type
 
         out["GroupingType"] = (
-            capo_application_insights.types.grouping_type.serialize_cbor(
+            capo_application_insights.types.grouping_type._serialize_cbor(
                 value["grouping_type"]
             )
         )

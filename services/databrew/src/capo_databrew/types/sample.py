@@ -17,24 +17,24 @@ class Sample(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Sample) -> dict:
+def _serialize_json(value: Sample) -> dict:
     out: dict = {}
     if "size" in value:
         out["Size"] = value["size"]
     import capo_databrew.types.sample_type
 
-    out["Type"] = capo_databrew.types.sample_type.serialize_json(value["type"])
+    out["Type"] = capo_databrew.types.sample_type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> Sample:
+def _deserialize_json(data: dict) -> Sample:
     out: Sample = {}  # type: ignore[typeddict-item]
     if data.get("Size") is not None:
         out["size"] = data["Size"]
     if data.get("Type") is not None:
         import capo_databrew.types.sample_type
 
-        out["type"] = capo_databrew.types.sample_type.deserialize_json(data["Type"])
+        out["type"] = capo_databrew.types.sample_type._deserialize_json(data["Type"])
     else:
         import typing
 

@@ -16,7 +16,7 @@ class WebvttSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebvttSourceSettings) -> dict:
+def _serialize_json(value: WebvttSourceSettings) -> dict:
     out: dict = {}
     if "group_id" in value:
         out["groupId"] = value["group_id"]
@@ -25,7 +25,7 @@ def serialize_json(value: WebvttSourceSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WebvttSourceSettings:
+def _deserialize_json(data: dict) -> WebvttSourceSettings:
     out: WebvttSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("groupId") is not None:
         out["group_id"] = data["groupId"]

@@ -94,7 +94,7 @@ class CreateEnvironmentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEnvironmentOutput:
+def _deserialize_json(data: dict) -> CreateEnvironmentOutput:
     out: CreateEnvironmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("projectId") is not None:
         out["project_id"] = data["projectId"]
@@ -144,49 +144,49 @@ def deserialize_json(data: dict) -> CreateEnvironmentOutput:
         import capo_datazone.types.resource_list
 
         out["provisioned_resources"] = (
-            capo_datazone.types.resource_list.deserialize_json(
+            capo_datazone.types.resource_list._deserialize_json(
                 data["provisionedResources"]
             )
         )
     if data.get("status") is not None:
         import capo_datazone.types.environment_status
 
-        out["status"] = capo_datazone.types.environment_status.deserialize_json(
+        out["status"] = capo_datazone.types.environment_status._deserialize_json(
             data["status"]
         )
     if data.get("environmentActions") is not None:
         import capo_datazone.types.environment_action_list
 
         out["environment_actions"] = (
-            capo_datazone.types.environment_action_list.deserialize_json(
+            capo_datazone.types.environment_action_list._deserialize_json(
                 data["environmentActions"]
             )
         )
     if data.get("glossaryTerms") is not None:
         import capo_datazone.types.glossary_terms
 
-        out["glossary_terms"] = capo_datazone.types.glossary_terms.deserialize_json(
+        out["glossary_terms"] = capo_datazone.types.glossary_terms._deserialize_json(
             data["glossaryTerms"]
         )
     if data.get("userParameters") is not None:
         import capo_datazone.types.custom_parameter_list
 
         out["user_parameters"] = (
-            capo_datazone.types.custom_parameter_list.deserialize_json(
+            capo_datazone.types.custom_parameter_list._deserialize_json(
                 data["userParameters"]
             )
         )
     if data.get("lastDeployment") is not None:
         import capo_datazone.types.deployment
 
-        out["last_deployment"] = capo_datazone.types.deployment.deserialize_json(
+        out["last_deployment"] = capo_datazone.types.deployment._deserialize_json(
             data["lastDeployment"]
         )
     if data.get("provisioningProperties") is not None:
         import capo_datazone.types.provisioning_properties
 
         out["provisioning_properties"] = (
-            capo_datazone.types.provisioning_properties.deserialize_json(
+            capo_datazone.types.provisioning_properties._deserialize_json(
                 data["provisioningProperties"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> CreateEnvironmentOutput:
         import capo_datazone.types.deployment_properties
 
         out["deployment_properties"] = (
-            capo_datazone.types.deployment_properties.deserialize_json(
+            capo_datazone.types.deployment_properties._deserialize_json(
                 data["deploymentProperties"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_json(data: dict) -> CreateEnvironmentOutput:
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -217,7 +217,7 @@ def redact_sensitive(value: CreateEnvironmentOutput) -> dict[str, Any]:
         import capo_datazone.types.custom_parameter_list
 
         out["user_parameters"] = (
-            capo_datazone.types.custom_parameter_list.redact_sensitive(
+            capo_datazone.types.custom_parameter_list._redact_sensitive(
                 value["user_parameters"]
             )
         )

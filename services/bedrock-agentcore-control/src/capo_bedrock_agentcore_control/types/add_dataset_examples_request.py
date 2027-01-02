@@ -22,27 +22,27 @@ class AddDatasetExamplesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddDatasetExamplesRequest) -> dict:
+def _serialize_json(value: AddDatasetExamplesRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_bedrock_agentcore_control.types.data_source_type
 
     out["source"] = (
-        capo_bedrock_agentcore_control.types.data_source_type.serialize_json(
+        capo_bedrock_agentcore_control.types.data_source_type._serialize_json(
             value["source"]
         )
     )
     return out
 
 
-def redact_sensitive(value: AddDatasetExamplesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AddDatasetExamplesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         import capo_bedrock_agentcore_control.types.data_source_type
 
         out["source"] = (
-            capo_bedrock_agentcore_control.types.data_source_type.redact_sensitive(
+            capo_bedrock_agentcore_control.types.data_source_type._redact_sensitive(
                 value["source"]
             )
         )

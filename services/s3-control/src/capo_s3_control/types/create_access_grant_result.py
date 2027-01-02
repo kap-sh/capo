@@ -50,13 +50,13 @@ class CreateAccessGrantResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateAccessGrantResult:
+def _deserialize_xml(el: Element) -> CreateAccessGrantResult:
     out: CreateAccessGrantResult = {}  # type: ignore[typeddict-item]
     child_created_at = el.find("CreatedAt")
     if child_created_at is not None:
         import capo_s3_control.types.creation_timestamp
 
-        out["created_at"] = capo_s3_control.types.creation_timestamp.deserialize_xml(
+        out["created_at"] = capo_s3_control.types.creation_timestamp._deserialize_xml(
             child_created_at
         )
     child_access_grant_id = el.find("AccessGrantId")
@@ -69,7 +69,7 @@ def deserialize_xml(el: Element) -> CreateAccessGrantResult:
     if child_grantee is not None:
         import capo_s3_control.types.grantee
 
-        out["grantee"] = capo_s3_control.types.grantee.deserialize_xml(child_grantee)
+        out["grantee"] = capo_s3_control.types.grantee._deserialize_xml(child_grantee)
     child_access_grants_location_id = el.find("AccessGrantsLocationId")
     if child_access_grants_location_id is not None:
         out["access_grants_location_id"] = str(
@@ -82,7 +82,7 @@ def deserialize_xml(el: Element) -> CreateAccessGrantResult:
         import capo_s3_control.types.access_grants_location_configuration
 
         out["access_grants_location_configuration"] = (
-            capo_s3_control.types.access_grants_location_configuration.deserialize_xml(
+            capo_s3_control.types.access_grants_location_configuration._deserialize_xml(
                 child_access_grants_location_configuration
             )
         )
@@ -90,7 +90,7 @@ def deserialize_xml(el: Element) -> CreateAccessGrantResult:
     if child_permission is not None:
         import capo_s3_control.types.permission
 
-        out["permission"] = capo_s3_control.types.permission.deserialize_xml(
+        out["permission"] = capo_s3_control.types.permission._deserialize_xml(
             child_permission
         )
     child_application_arn = el.find("ApplicationArn")

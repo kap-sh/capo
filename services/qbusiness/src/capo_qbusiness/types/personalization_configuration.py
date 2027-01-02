@@ -16,25 +16,25 @@ class PersonalizationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PersonalizationConfiguration) -> dict:
+def _serialize_json(value: PersonalizationConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.personalization_control_mode
 
     out["personalizationControlMode"] = (
-        capo_qbusiness.types.personalization_control_mode.serialize_json(
+        capo_qbusiness.types.personalization_control_mode._serialize_json(
             value["personalization_control_mode"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PersonalizationConfiguration:
+def _deserialize_json(data: dict) -> PersonalizationConfiguration:
     out: PersonalizationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("personalizationControlMode") is not None:
         import capo_qbusiness.types.personalization_control_mode
 
         out["personalization_control_mode"] = (
-            capo_qbusiness.types.personalization_control_mode.deserialize_json(
+            capo_qbusiness.types.personalization_control_mode._deserialize_json(
                 data["personalizationControlMode"]
             )
         )

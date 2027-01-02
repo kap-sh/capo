@@ -17,13 +17,15 @@ class ListMailDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMailDomainsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMailDomainsResponse:
     out: ListMailDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MailDomains") is not None:
         import capo_workmail.types.mail_domains
 
-        out["mail_domains"] = capo_workmail.types.mail_domains.deserialize_aws_json_1_1(
-            data["MailDomains"]
+        out["mail_domains"] = (
+            capo_workmail.types.mail_domains._deserialize_aws_json_1_1(
+                data["MailDomains"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

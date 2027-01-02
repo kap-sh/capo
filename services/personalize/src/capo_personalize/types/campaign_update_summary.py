@@ -34,7 +34,7 @@ class CampaignUpdateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CampaignUpdateSummary:
+def _deserialize_aws_json_1_1(data: dict) -> CampaignUpdateSummary:
     out: CampaignUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("solutionVersionArn") is not None:
         out["solution_version_arn"] = data["solutionVersionArn"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> CampaignUpdateSummary:
         import capo_personalize.types.campaign_config
 
         out["campaign_config"] = (
-            capo_personalize.types.campaign_config.deserialize_aws_json_1_1(
+            capo_personalize.types.campaign_config._deserialize_aws_json_1_1(
                 data["campaignConfig"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> CampaignUpdateSummary:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> CampaignUpdateSummary:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )

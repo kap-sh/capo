@@ -17,14 +17,14 @@ class EngineConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EngineConfig:
+def _deserialize_json(data: dict) -> EngineConfig:
     out: EngineConfig = {}  # type: ignore[typeddict-item]
     if data.get("EngineArn") is not None:
         out["engine_arn"] = data["EngineArn"]
     if data.get("BrowserType") is not None:
         import capo_synthetics.types.browser_type
 
-        out["browser_type"] = capo_synthetics.types.browser_type.deserialize_json(
+        out["browser_type"] = capo_synthetics.types.browser_type._deserialize_json(
             data["BrowserType"]
         )
     return out

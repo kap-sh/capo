@@ -22,7 +22,7 @@ class ListBillEstimateCommitmentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBillEstimateCommitmentsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListBillEstimateCommitmentsRequest) -> dict:
     out: dict = {}
     out["billEstimateId"] = value["bill_estimate_id"]
     if "next_token" in value:

@@ -22,12 +22,12 @@ class Message(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Message) -> dict:
+def _serialize_json(value: Message) -> dict:
     out: dict = {}
     import capo_lex_model_building_service.types.content_type
 
     out["contentType"] = (
-        capo_lex_model_building_service.types.content_type.serialize_json(
+        capo_lex_model_building_service.types.content_type._serialize_json(
             value["content_type"]
         )
     )
@@ -37,13 +37,13 @@ def serialize_json(value: Message) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Message:
+def _deserialize_json(data: dict) -> Message:
     out: Message = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:
         import capo_lex_model_building_service.types.content_type
 
         out["content_type"] = (
-            capo_lex_model_building_service.types.content_type.deserialize_json(
+            capo_lex_model_building_service.types.content_type._deserialize_json(
                 data["contentType"]
             )
         )

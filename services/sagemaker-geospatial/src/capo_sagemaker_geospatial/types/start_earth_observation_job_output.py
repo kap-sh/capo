@@ -43,7 +43,7 @@ class StartEarthObservationJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartEarthObservationJobOutput:
+def _deserialize_json(data: dict) -> StartEarthObservationJobOutput:
     out: StartEarthObservationJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> StartEarthObservationJobOutput:
         import capo_sagemaker_geospatial.types.input_config_output
 
         out["input_config"] = (
-            capo_sagemaker_geospatial.types.input_config_output.deserialize_json(
+            capo_sagemaker_geospatial.types.input_config_output._deserialize_json(
                 data["InputConfig"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> StartEarthObservationJobOutput:
         import capo_sagemaker_geospatial.types.job_config_input
 
         out["job_config"] = (
-            capo_sagemaker_geospatial.types.job_config_input.deserialize_json(
+            capo_sagemaker_geospatial.types.job_config_input._deserialize_json(
                 data["JobConfig"]
             )
         )
@@ -100,19 +100,19 @@ def deserialize_json(data: dict) -> StartEarthObservationJobOutput:
     if data.get("Tags") is not None:
         import capo_sagemaker_geospatial.types.tags
 
-        out["tags"] = capo_sagemaker_geospatial.types.tags.deserialize_json(
+        out["tags"] = capo_sagemaker_geospatial.types.tags._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: StartEarthObservationJobOutput) -> dict[str, Any]:
+def _redact_sensitive(value: StartEarthObservationJobOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_config" in value:
         import capo_sagemaker_geospatial.types.input_config_output
 
         out["input_config"] = (
-            capo_sagemaker_geospatial.types.input_config_output.redact_sensitive(
+            capo_sagemaker_geospatial.types.input_config_output._redact_sensitive(
                 value["input_config"]
             )
         )

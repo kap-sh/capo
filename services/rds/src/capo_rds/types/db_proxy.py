@@ -64,7 +64,7 @@ class DBProxy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBProxy:
+def _deserialize_query(el: Element) -> DBProxy:
     out: DBProxy = {}  # type: ignore[typeddict-item]
     child_db_proxy_name = el.find("DBProxyName")
     if child_db_proxy_name is not None:
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> DBProxy:
     if child_status is not None:
         import capo_rds.types.db_proxy_status
 
-        out["status"] = capo_rds.types.db_proxy_status.deserialize_query(child_status)
+        out["status"] = capo_rds.types.db_proxy_status._deserialize_query(child_status)
     child_engine_family = el.find("EngineFamily")
     if child_engine_family is not None:
         out["engine_family"] = str(child_engine_family.text or "")
@@ -87,14 +87,14 @@ def deserialize_query(el: Element) -> DBProxy:
     if child_vpc_security_group_ids is not None:
         import capo_rds.types.string_list
 
-        out["vpc_security_group_ids"] = capo_rds.types.string_list.deserialize_query(
+        out["vpc_security_group_ids"] = capo_rds.types.string_list._deserialize_query(
             child_vpc_security_group_ids
         )
     child_vpc_subnet_ids = el.find("VpcSubnetIds")
     if child_vpc_subnet_ids is not None:
         import capo_rds.types.string_list
 
-        out["vpc_subnet_ids"] = capo_rds.types.string_list.deserialize_query(
+        out["vpc_subnet_ids"] = capo_rds.types.string_list._deserialize_query(
             child_vpc_subnet_ids
         )
     child_default_auth_scheme = el.find("DefaultAuthScheme")
@@ -104,7 +104,7 @@ def deserialize_query(el: Element) -> DBProxy:
     if child_auth is not None:
         import capo_rds.types.user_auth_config_info_list
 
-        out["auth"] = capo_rds.types.user_auth_config_info_list.deserialize_query(
+        out["auth"] = capo_rds.types.user_auth_config_info_list._deserialize_query(
             child_auth
         )
     child_role_arn = el.find("RoleArn")
@@ -126,14 +126,14 @@ def deserialize_query(el: Element) -> DBProxy:
     if child_created_date is not None:
         import capo_rds.types.t_stamp
 
-        out["created_date"] = capo_rds.types.t_stamp.deserialize_query(
+        out["created_date"] = capo_rds.types.t_stamp._deserialize_query(
             child_created_date
         )
     child_updated_date = el.find("UpdatedDate")
     if child_updated_date is not None:
         import capo_rds.types.t_stamp
 
-        out["updated_date"] = capo_rds.types.t_stamp.deserialize_query(
+        out["updated_date"] = capo_rds.types.t_stamp._deserialize_query(
             child_updated_date
         )
     child_endpoint_network_type = el.find("EndpointNetworkType")
@@ -141,7 +141,7 @@ def deserialize_query(el: Element) -> DBProxy:
         import capo_rds.types.endpoint_network_type
 
         out["endpoint_network_type"] = (
-            capo_rds.types.endpoint_network_type.deserialize_query(
+            capo_rds.types.endpoint_network_type._deserialize_query(
                 child_endpoint_network_type
             )
         )
@@ -150,7 +150,7 @@ def deserialize_query(el: Element) -> DBProxy:
         import capo_rds.types.target_connection_network_type
 
         out["target_connection_network_type"] = (
-            capo_rds.types.target_connection_network_type.deserialize_query(
+            capo_rds.types.target_connection_network_type._deserialize_query(
                 child_target_connection_network_type
             )
         )

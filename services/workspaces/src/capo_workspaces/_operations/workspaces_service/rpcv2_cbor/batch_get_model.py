@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_workspaces.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_workspaces.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_workspaces.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_workspaces.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.batch_get_model_result.BatchGetModelResult:
     out: capo_workspaces.types.batch_get_model_result.BatchGetModelResult = (
-        capo_workspaces.types.batch_get_model_result.deserialize_cbor(
+        capo_workspaces.types.batch_get_model_result._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.batch_get_model_result.BatchGetModelResult:
     out: capo_workspaces.types.batch_get_model_result.BatchGetModelResult = (
-        capo_workspaces.types.batch_get_model_result.deserialize_cbor(
+        capo_workspaces.types.batch_get_model_result._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -117,7 +117,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_workspaces.types.batch_get_model_request.serialize_cbor(input_)
+        capo_workspaces.types.batch_get_model_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

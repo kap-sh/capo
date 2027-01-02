@@ -19,19 +19,19 @@ class JwtConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JwtConfiguration:
+def _deserialize_json(data: dict) -> JwtConfiguration:
     out: JwtConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("issuers") is not None:
         import capo_api_gateway.types.list_of_jwt_issuer
 
-        out["issuers"] = capo_api_gateway.types.list_of_jwt_issuer.deserialize_json(
+        out["issuers"] = capo_api_gateway.types.list_of_jwt_issuer._deserialize_json(
             data["issuers"]
         )
     if data.get("defaultAlgorithms") is not None:
         import capo_api_gateway.types.list_of_jwt_signing_algorithm
 
         out["default_algorithms"] = (
-            capo_api_gateway.types.list_of_jwt_signing_algorithm.deserialize_json(
+            capo_api_gateway.types.list_of_jwt_signing_algorithm._deserialize_json(
                 data["defaultAlgorithms"]
             )
         )

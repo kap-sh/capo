@@ -30,11 +30,11 @@ class PromptSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptSpecification) -> dict:
+def _serialize_json(value: PromptSpecification) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.message_groups_list
 
-    out["messageGroups"] = capo_lex_models_v2.types.message_groups_list.serialize_json(
+    out["messageGroups"] = capo_lex_models_v2.types.message_groups_list._serialize_json(
         value["message_groups"]
     )
     out["maxRetries"] = value["max_retries"]
@@ -44,7 +44,7 @@ def serialize_json(value: PromptSpecification) -> dict:
         import capo_lex_models_v2.types.message_selection_strategy
 
         out["messageSelectionStrategy"] = (
-            capo_lex_models_v2.types.message_selection_strategy.serialize_json(
+            capo_lex_models_v2.types.message_selection_strategy._serialize_json(
                 value["message_selection_strategy"]
             )
         )
@@ -52,20 +52,20 @@ def serialize_json(value: PromptSpecification) -> dict:
         import capo_lex_models_v2.types.prompt_attempts_specification_map
 
         out["promptAttemptsSpecification"] = (
-            capo_lex_models_v2.types.prompt_attempts_specification_map.serialize_json(
+            capo_lex_models_v2.types.prompt_attempts_specification_map._serialize_json(
                 value["prompt_attempts_specification"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PromptSpecification:
+def _deserialize_json(data: dict) -> PromptSpecification:
     out: PromptSpecification = {}  # type: ignore[typeddict-item]
     if data.get("messageGroups") is not None:
         import capo_lex_models_v2.types.message_groups_list
 
         out["message_groups"] = (
-            capo_lex_models_v2.types.message_groups_list.deserialize_json(
+            capo_lex_models_v2.types.message_groups_list._deserialize_json(
                 data["messageGroups"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> PromptSpecification:
         import capo_lex_models_v2.types.message_selection_strategy
 
         out["message_selection_strategy"] = (
-            capo_lex_models_v2.types.message_selection_strategy.deserialize_json(
+            capo_lex_models_v2.types.message_selection_strategy._deserialize_json(
                 data["messageSelectionStrategy"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> PromptSpecification:
         import capo_lex_models_v2.types.prompt_attempts_specification_map
 
         out["prompt_attempts_specification"] = (
-            capo_lex_models_v2.types.prompt_attempts_specification_map.deserialize_json(
+            capo_lex_models_v2.types.prompt_attempts_specification_map._deserialize_json(
                 data["promptAttemptsSpecification"]
             )
         )

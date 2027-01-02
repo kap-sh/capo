@@ -9,5 +9,5 @@ Logs: TypeAlias = list["capo_appsync.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Logs:
+def _deserialize_json(data: list) -> Logs:
     return [item for item in data if item is not None]

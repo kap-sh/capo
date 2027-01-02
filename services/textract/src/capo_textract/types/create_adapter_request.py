@@ -33,7 +33,7 @@ class CreateAdapterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAdapterRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAdapterRequest) -> dict:
     out: dict = {}
     out["AdapterName"] = value["adapter_name"]
     if "client_request_token" in value:
@@ -42,24 +42,24 @@ def serialize_aws_json_1_1(value: CreateAdapterRequest) -> dict:
         out["Description"] = value["description"]
     import capo_textract.types.feature_types
 
-    out["FeatureTypes"] = capo_textract.types.feature_types.serialize_aws_json_1_1(
+    out["FeatureTypes"] = capo_textract.types.feature_types._serialize_aws_json_1_1(
         value["feature_types"]
     )
     if "auto_update" in value:
         import capo_textract.types.auto_update
 
-        out["AutoUpdate"] = capo_textract.types.auto_update.serialize_aws_json_1_1(
+        out["AutoUpdate"] = capo_textract.types.auto_update._serialize_aws_json_1_1(
             value["auto_update"]
         )
     if "tags" in value:
         import capo_textract.types.tag_map
 
-        out["Tags"] = capo_textract.types.tag_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_textract.types.tag_map._serialize_aws_json_1_1(value["tags"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAdapterRequest) -> dict:
+def _serialize_cbor(value: CreateAdapterRequest) -> dict:
     out: dict = {}
     out["AdapterName"] = value["adapter_name"]
     if "client_request_token" in value:
@@ -68,17 +68,17 @@ def serialize_cbor(value: CreateAdapterRequest) -> dict:
         out["Description"] = value["description"]
     import capo_textract.types.feature_types
 
-    out["FeatureTypes"] = capo_textract.types.feature_types.serialize_cbor(
+    out["FeatureTypes"] = capo_textract.types.feature_types._serialize_cbor(
         value["feature_types"]
     )
     if "auto_update" in value:
         import capo_textract.types.auto_update
 
-        out["AutoUpdate"] = capo_textract.types.auto_update.serialize_cbor(
+        out["AutoUpdate"] = capo_textract.types.auto_update._serialize_cbor(
             value["auto_update"]
         )
     if "tags" in value:
         import capo_textract.types.tag_map
 
-        out["Tags"] = capo_textract.types.tag_map.serialize_cbor(value["tags"])
+        out["Tags"] = capo_textract.types.tag_map._serialize_cbor(value["tags"])
     return out

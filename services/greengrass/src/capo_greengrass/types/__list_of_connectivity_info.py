@@ -11,21 +11,21 @@ __listOfConnectivityInfo: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfConnectivityInfo) -> list:
+def _serialize_json(value: __listOfConnectivityInfo) -> list:
     import capo_greengrass.types.connectivity_info
 
     out: list = []
     for item in value:
-        out.append(capo_greengrass.types.connectivity_info.serialize_json(item))
+        out.append(capo_greengrass.types.connectivity_info._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfConnectivityInfo:
+def _deserialize_json(data: list) -> __listOfConnectivityInfo:
     import capo_greengrass.types.connectivity_info
 
     out: __listOfConnectivityInfo = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_greengrass.types.connectivity_info.deserialize_json(item))
+        out.append(capo_greengrass.types.connectivity_info._deserialize_json(item))
     return out

@@ -34,7 +34,7 @@ class ChannelInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelInfo:
+def _deserialize_json(data: dict) -> ChannelInfo:
     out: ChannelInfo = {}  # type: ignore[typeddict-item]
     if data.get("ChannelName") is not None:
         out["channel_name"] = data["ChannelName"]
@@ -43,26 +43,26 @@ def deserialize_json(data: dict) -> ChannelInfo:
     if data.get("ChannelType") is not None:
         import capo_kinesis_video.types.channel_type
 
-        out["channel_type"] = capo_kinesis_video.types.channel_type.deserialize_json(
+        out["channel_type"] = capo_kinesis_video.types.channel_type._deserialize_json(
             data["ChannelType"]
         )
     if data.get("ChannelStatus") is not None:
         import capo_kinesis_video.types.status
 
-        out["channel_status"] = capo_kinesis_video.types.status.deserialize_json(
+        out["channel_status"] = capo_kinesis_video.types.status._deserialize_json(
             data["ChannelStatus"]
         )
     if data.get("CreationTime") is not None:
         import capo_kinesis_video.types.timestamp
 
-        out["creation_time"] = capo_kinesis_video.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_kinesis_video.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("SingleMasterConfiguration") is not None:
         import capo_kinesis_video.types.single_master_configuration
 
         out["single_master_configuration"] = (
-            capo_kinesis_video.types.single_master_configuration.deserialize_json(
+            capo_kinesis_video.types.single_master_configuration._deserialize_json(
                 data["SingleMasterConfiguration"]
             )
         )

@@ -94,7 +94,7 @@ class SearchJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartSearchJob")
         )
         input_: capo_backupsearch.types.start_search_job_input.StartSearchJobInput = {
@@ -153,7 +153,7 @@ class SearchJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSearchJob")
         )
         input_: capo_backupsearch.types.get_search_job_input.GetSearchJobInput = {
@@ -203,7 +203,7 @@ class SearchJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopSearchJob")
         )
         input_: capo_backupsearch.types.stop_search_job_input.StopSearchJobInput = {
@@ -257,7 +257,7 @@ class SearchJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSearchJobs")
         )
         input_: capo_backupsearch.types.list_search_jobs_input.ListSearchJobsInput = {}
@@ -332,7 +332,7 @@ class AsyncSearchJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartSearchJob")
         )
         input_: capo_backupsearch.types.start_search_job_input.StartSearchJobInput = {
@@ -392,7 +392,7 @@ class AsyncSearchJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSearchJob")
         )
         input_: capo_backupsearch.types.get_search_job_input.GetSearchJobInput = {
@@ -443,7 +443,7 @@ class AsyncSearchJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopSearchJob")
         )
         input_: capo_backupsearch.types.stop_search_job_input.StopSearchJobInput = {
@@ -498,7 +498,7 @@ class AsyncSearchJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSearchJobs")
         )
         input_: capo_backupsearch.types.list_search_jobs_input.ListSearchJobsInput = {}

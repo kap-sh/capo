@@ -10,9 +10,9 @@ HlsTsFileMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsTsFileMode) -> str:
+def _serialize_json(value: HlsTsFileMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsTsFileMode:
+def _deserialize_json(data: str) -> HlsTsFileMode:
     return cast(HlsTsFileMode, data)

@@ -54,7 +54,7 @@ class HarvestJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarvestJob:
+def _deserialize_json(data: dict) -> HarvestJob:
     out: HarvestJob = {}  # type: ignore[typeddict-item]
     if data.get("ChannelGroupName") is not None:
         out["channel_group_name"] = data["ChannelGroupName"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> HarvestJob:
     if data.get("Destination") is not None:
         import capo_mediapackagev2.types.destination
 
-        out["destination"] = capo_mediapackagev2.types.destination.deserialize_json(
+        out["destination"] = capo_mediapackagev2.types.destination._deserialize_json(
             data["Destination"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> HarvestJob:
         import capo_mediapackagev2.types.harvested_manifests
 
         out["harvested_manifests"] = (
-            capo_mediapackagev2.types.harvested_manifests.deserialize_json(
+            capo_mediapackagev2.types.harvested_manifests._deserialize_json(
                 data["HarvestedManifests"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> HarvestJob:
         import capo_mediapackagev2.types.harvester_schedule_configuration
 
         out["schedule_configuration"] = (
-            capo_mediapackagev2.types.harvester_schedule_configuration.deserialize_json(
+            capo_mediapackagev2.types.harvester_schedule_configuration._deserialize_json(
                 data["ScheduleConfiguration"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> HarvestJob:
         import capo_mediapackagev2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> HarvestJob:
         import capo_mediapackagev2.types._prelude.timestamp
 
         out["modified_at"] = (
-            capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
                 data["ModifiedAt"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> HarvestJob:
     if data.get("Status") is not None:
         import capo_mediapackagev2.types.harvest_job_status
 
-        out["status"] = capo_mediapackagev2.types.harvest_job_status.deserialize_json(
+        out["status"] = capo_mediapackagev2.types.harvest_job_status._deserialize_json(
             data["Status"]
         )
     else:

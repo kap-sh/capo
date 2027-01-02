@@ -25,13 +25,13 @@ class CreateConnectionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateConnectionInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateConnectionInput) -> dict:
     out: dict = {}
     if "provider_type" in value:
         import capo_codestar_connections.types.provider_type
 
         out["ProviderType"] = (
-            capo_codestar_connections.types.provider_type.serialize_aws_json_1_0(
+            capo_codestar_connections.types.provider_type._serialize_aws_json_1_0(
                 value["provider_type"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: CreateConnectionInput) -> dict:
     if "tags" in value:
         import capo_codestar_connections.types.tag_list
 
-        out["Tags"] = capo_codestar_connections.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_codestar_connections.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "host_arn" in value:

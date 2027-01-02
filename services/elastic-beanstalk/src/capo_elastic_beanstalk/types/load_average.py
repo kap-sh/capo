@@ -13,14 +13,14 @@ LoadAverage: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadAverage:
+def _deserialize_query(el: Element) -> LoadAverage:
     out: LoadAverage = []
     for child in el.findall("member"):
         out.append(float(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> LoadAverage:
+def _deserialize_query_flat(parent: Element, tag: str) -> LoadAverage:
     out: LoadAverage = []
     for child in parent.findall(tag):
         out.append(float(child.text or ""))

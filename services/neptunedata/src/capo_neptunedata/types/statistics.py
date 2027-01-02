@@ -28,7 +28,7 @@ class Statistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Statistics:
+def _deserialize_json(data: dict) -> Statistics:
     out: Statistics = {}  # type: ignore[typeddict-item]
     if data.get("autoCompute") is not None:
         out["auto_compute"] = data["autoCompute"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> Statistics:
         import capo_neptunedata.types.statistics_summary
 
         out["signature_info"] = (
-            capo_neptunedata.types.statistics_summary.deserialize_json(
+            capo_neptunedata.types.statistics_summary._deserialize_json(
                 data["signatureInfo"]
             )
         )

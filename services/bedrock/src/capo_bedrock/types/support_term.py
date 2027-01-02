@@ -9,7 +9,7 @@ class SupportTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SupportTerm:
+def _deserialize_json(data: dict) -> SupportTerm:
     out: SupportTerm = {}  # type: ignore[typeddict-item]
     if data.get("refundPolicyDescription") is not None:
         out["refund_policy_description"] = data["refundPolicyDescription"]

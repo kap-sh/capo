@@ -24,19 +24,19 @@ class StartRouteAnalysisRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRouteAnalysisRequest) -> dict:
+def _serialize_json(value: StartRouteAnalysisRequest) -> dict:
     out: dict = {}
     import capo_networkmanager.types.route_analysis_endpoint_options_specification
 
     out["Source"] = (
-        capo_networkmanager.types.route_analysis_endpoint_options_specification.serialize_json(
+        capo_networkmanager.types.route_analysis_endpoint_options_specification._serialize_json(
             value["source"]
         )
     )
     import capo_networkmanager.types.route_analysis_endpoint_options_specification
 
     out["Destination"] = (
-        capo_networkmanager.types.route_analysis_endpoint_options_specification.serialize_json(
+        capo_networkmanager.types.route_analysis_endpoint_options_specification._serialize_json(
             value["destination"]
         )
     )

@@ -8,7 +8,7 @@ GenericTimestamp: TypeAlias = datetime.datetime
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenericTimestamp) -> float:
+def _serialize_aws_json_1_1(value: GenericTimestamp) -> float:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -17,5 +17,5 @@ def serialize_aws_json_1_1(value: GenericTimestamp) -> float:
     return value.timestamp()
 
 
-def deserialize_aws_json_1_1(data: float) -> GenericTimestamp:
+def _deserialize_aws_json_1_1(data: float) -> GenericTimestamp:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

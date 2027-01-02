@@ -65,7 +65,7 @@ class ImageScanFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageScanFinding:
+def _deserialize_json(data: dict) -> ImageScanFinding:
     out: ImageScanFinding = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountId") is not None:
         out["aws_account_id"] = data["awsAccountId"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ImageScanFinding:
     if data.get("remediation") is not None:
         import capo_imagebuilder.types.remediation
 
-        out["remediation"] = capo_imagebuilder.types.remediation.deserialize_json(
+        out["remediation"] = capo_imagebuilder.types.remediation._deserialize_json(
             data["remediation"]
         )
     if data.get("severity") is not None:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> ImageScanFinding:
         import capo_imagebuilder.types.date_time_timestamp
 
         out["first_observed_at"] = (
-            capo_imagebuilder.types.date_time_timestamp.deserialize_json(
+            capo_imagebuilder.types.date_time_timestamp._deserialize_json(
                 data["firstObservedAt"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> ImageScanFinding:
         import capo_imagebuilder.types.date_time_timestamp
 
         out["updated_at"] = (
-            capo_imagebuilder.types.date_time_timestamp.deserialize_json(
+            capo_imagebuilder.types.date_time_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> ImageScanFinding:
         import capo_imagebuilder.types.inspector_score_details
 
         out["inspector_score_details"] = (
-            capo_imagebuilder.types.inspector_score_details.deserialize_json(
+            capo_imagebuilder.types.inspector_score_details._deserialize_json(
                 data["inspectorScoreDetails"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> ImageScanFinding:
         import capo_imagebuilder.types.package_vulnerability_details
 
         out["package_vulnerability_details"] = (
-            capo_imagebuilder.types.package_vulnerability_details.deserialize_json(
+            capo_imagebuilder.types.package_vulnerability_details._deserialize_json(
                 data["packageVulnerabilityDetails"]
             )
         )

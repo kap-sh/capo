@@ -24,7 +24,7 @@ class IdentityDkimAttributes(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> IdentityDkimAttributes:
+def _deserialize_query(el: Element) -> IdentityDkimAttributes:
     out: IdentityDkimAttributes = {}  # type: ignore[typeddict-item]
     child_dkim_enabled = el.find("DkimEnabled")
     if child_dkim_enabled is not None:
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> IdentityDkimAttributes:
         import capo_ses.types.verification_status
 
         out["dkim_verification_status"] = (
-            capo_ses.types.verification_status.deserialize_query(
+            capo_ses.types.verification_status._deserialize_query(
                 child_dkim_verification_status
             )
         )
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> IdentityDkimAttributes:
     if child_dkim_tokens is not None:
         import capo_ses.types.verification_token_list
 
-        out["dkim_tokens"] = capo_ses.types.verification_token_list.deserialize_query(
+        out["dkim_tokens"] = capo_ses.types.verification_token_list._deserialize_query(
             child_dkim_tokens
         )
     return out

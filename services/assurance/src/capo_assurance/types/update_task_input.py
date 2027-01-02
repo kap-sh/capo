@@ -42,7 +42,7 @@ class UpdateTaskInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateTaskInput) -> dict:
+def _serialize_cbor(value: UpdateTaskInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]
@@ -55,17 +55,19 @@ def serialize_cbor(value: UpdateTaskInput) -> dict:
     if "status" in value:
         import capo_assurance.types.task_status
 
-        out["status"] = capo_assurance.types.task_status.serialize_cbor(value["status"])
+        out["status"] = capo_assurance.types.task_status._serialize_cbor(
+            value["status"]
+        )
     if "due_at" in value:
         import capo_assurance.types._prelude.timestamp
 
-        out["dueAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
+        out["dueAt"] = capo_assurance.types._prelude.timestamp._serialize_cbor(
             value["due_at"]
         )
     if "priority" in value:
         import capo_assurance.types.task_priority
 
-        out["priority"] = capo_assurance.types.task_priority.serialize_cbor(
+        out["priority"] = capo_assurance.types.task_priority._serialize_cbor(
             value["priority"]
         )
     return out

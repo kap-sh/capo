@@ -54,7 +54,7 @@ class GetTrustedAccessProgramResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTrustedAccessProgramResponse:
+def _deserialize_json(data: dict) -> GetTrustedAccessProgramResponse:
     out: GetTrustedAccessProgramResponse = {}  # type: ignore[typeddict-item]
     if data.get("programId") is not None:
         out["program_id"] = data["programId"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> GetTrustedAccessProgramResponse:
         import capo_bedrock.types.trusted_access_program_status
 
         out["status"] = (
-            capo_bedrock.types.trusted_access_program_status.deserialize_json(
+            capo_bedrock.types.trusted_access_program_status._deserialize_json(
                 data["status"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> GetTrustedAccessProgramResponse:
         import capo_bedrock.types.trusted_access_program_scope
 
         out["source"] = (
-            capo_bedrock.types.trusted_access_program_scope.deserialize_json(
+            capo_bedrock.types.trusted_access_program_scope._deserialize_json(
                 data["source"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> GetTrustedAccessProgramResponse:
         import capo_bedrock.types.trusted_access_program_scope
 
         out["eligibility_scope"] = (
-            capo_bedrock.types.trusted_access_program_scope.deserialize_json(
+            capo_bedrock.types.trusted_access_program_scope._deserialize_json(
                 data["eligibilityScope"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> GetTrustedAccessProgramResponse:
         import capo_bedrock.types.trusted_access_resolution_context
 
         out["resolved_for"] = (
-            capo_bedrock.types.trusted_access_resolution_context.deserialize_json(
+            capo_bedrock.types.trusted_access_resolution_context._deserialize_json(
                 data["resolvedFor"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> GetTrustedAccessProgramResponse:
         import capo_bedrock.types.trusted_access_program_opt_in
 
         out["opt_in"] = (
-            capo_bedrock.types.trusted_access_program_opt_in.deserialize_json(
+            capo_bedrock.types.trusted_access_program_opt_in._deserialize_json(
                 data["optIn"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> GetTrustedAccessProgramResponse:
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

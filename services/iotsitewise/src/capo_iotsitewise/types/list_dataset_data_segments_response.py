@@ -17,13 +17,13 @@ class ListDatasetDataSegmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDatasetDataSegmentsResponse:
+def _deserialize_json(data: dict) -> ListDatasetDataSegmentsResponse:
     out: ListDatasetDataSegmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSegments") is not None:
         import capo_iotsitewise.types.data_segment_summaries
 
         out["data_segments"] = (
-            capo_iotsitewise.types.data_segment_summaries.deserialize_json(
+            capo_iotsitewise.types.data_segment_summaries._deserialize_json(
                 data["dataSegments"]
             )
         )

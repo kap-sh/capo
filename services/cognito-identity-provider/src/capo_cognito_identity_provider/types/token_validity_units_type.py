@@ -24,13 +24,13 @@ class TokenValidityUnitsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TokenValidityUnitsType) -> dict:
+def _serialize_aws_json_1_1(value: TokenValidityUnitsType) -> dict:
     out: dict = {}
     if "access_token" in value:
         import capo_cognito_identity_provider.types.time_units_type
 
         out["AccessToken"] = (
-            capo_cognito_identity_provider.types.time_units_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.time_units_type._serialize_aws_json_1_1(
                 value["access_token"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: TokenValidityUnitsType) -> dict:
         import capo_cognito_identity_provider.types.time_units_type
 
         out["IdToken"] = (
-            capo_cognito_identity_provider.types.time_units_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.time_units_type._serialize_aws_json_1_1(
                 value["id_token"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_aws_json_1_1(value: TokenValidityUnitsType) -> dict:
         import capo_cognito_identity_provider.types.time_units_type
 
         out["RefreshToken"] = (
-            capo_cognito_identity_provider.types.time_units_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.time_units_type._serialize_aws_json_1_1(
                 value["refresh_token"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TokenValidityUnitsType:
+def _deserialize_aws_json_1_1(data: dict) -> TokenValidityUnitsType:
     out: TokenValidityUnitsType = {}  # type: ignore[typeddict-item]
     if data.get("AccessToken") is not None:
         import capo_cognito_identity_provider.types.time_units_type
 
         out["access_token"] = (
-            capo_cognito_identity_provider.types.time_units_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.time_units_type._deserialize_aws_json_1_1(
                 data["AccessToken"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> TokenValidityUnitsType:
         import capo_cognito_identity_provider.types.time_units_type
 
         out["id_token"] = (
-            capo_cognito_identity_provider.types.time_units_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.time_units_type._deserialize_aws_json_1_1(
                 data["IdToken"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> TokenValidityUnitsType:
         import capo_cognito_identity_provider.types.time_units_type
 
         out["refresh_token"] = (
-            capo_cognito_identity_provider.types.time_units_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.time_units_type._deserialize_aws_json_1_1(
                 data["RefreshToken"]
             )
         )

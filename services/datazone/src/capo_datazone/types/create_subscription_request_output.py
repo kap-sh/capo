@@ -63,7 +63,7 @@ class CreateSubscriptionRequestOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSubscriptionRequestOutput:
+def _deserialize_json(data: dict) -> CreateSubscriptionRequestOutput:
     out: CreateSubscriptionRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> CreateSubscriptionRequestOutput:
         import capo_datazone.types.subscription_request_status
 
         out["status"] = (
-            capo_datazone.types.subscription_request_status.deserialize_json(
+            capo_datazone.types.subscription_request_status._deserialize_json(
                 data["status"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> CreateSubscriptionRequestOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> CreateSubscriptionRequestOutput:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> CreateSubscriptionRequestOutput:
         import capo_datazone.types.subscribed_principals
 
         out["subscribed_principals"] = (
-            capo_datazone.types.subscribed_principals.deserialize_json(
+            capo_datazone.types.subscribed_principals._deserialize_json(
                 data["subscribedPrincipals"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> CreateSubscriptionRequestOutput:
         import capo_datazone.types.subscribed_listings
 
         out["subscribed_listings"] = (
-            capo_datazone.types.subscribed_listings.deserialize_json(
+            capo_datazone.types.subscribed_listings._deserialize_json(
                 data["subscribedListings"]
             )
         )
@@ -147,21 +147,21 @@ def deserialize_json(data: dict) -> CreateSubscriptionRequestOutput:
     if data.get("metadataForms") is not None:
         import capo_datazone.types.metadata_forms
 
-        out["metadata_forms"] = capo_datazone.types.metadata_forms.deserialize_json(
+        out["metadata_forms"] = capo_datazone.types.metadata_forms._deserialize_json(
             data["metadataForms"]
         )
     if data.get("defaultSubscribedLocation") is not None:
         import capo_datazone.types.subscribed_location
 
         out["default_subscribed_location"] = (
-            capo_datazone.types.subscribed_location.deserialize_json(
+            capo_datazone.types.subscribed_location._deserialize_json(
                 data["defaultSubscribedLocation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateSubscriptionRequestOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSubscriptionRequestOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_reason" in value:
         out["request_reason"] = "*** Sensitive Data Redacted ***"
@@ -169,7 +169,7 @@ def redact_sensitive(value: CreateSubscriptionRequestOutput) -> dict[str, Any]:
         import capo_datazone.types.subscribed_principals
 
         out["subscribed_principals"] = (
-            capo_datazone.types.subscribed_principals.redact_sensitive(
+            capo_datazone.types.subscribed_principals._redact_sensitive(
                 value["subscribed_principals"]
             )
         )
@@ -177,7 +177,7 @@ def redact_sensitive(value: CreateSubscriptionRequestOutput) -> dict[str, Any]:
         import capo_datazone.types.subscribed_listings
 
         out["subscribed_listings"] = (
-            capo_datazone.types.subscribed_listings.redact_sensitive(
+            capo_datazone.types.subscribed_listings._redact_sensitive(
                 value["subscribed_listings"]
             )
         )
@@ -186,7 +186,7 @@ def redact_sensitive(value: CreateSubscriptionRequestOutput) -> dict[str, Any]:
     if "metadata_forms" in value:
         import capo_datazone.types.metadata_forms
 
-        out["metadata_forms"] = capo_datazone.types.metadata_forms.redact_sensitive(
+        out["metadata_forms"] = capo_datazone.types.metadata_forms._redact_sensitive(
             value["metadata_forms"]
         )
     return out

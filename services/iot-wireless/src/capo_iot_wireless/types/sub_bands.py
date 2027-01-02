@@ -9,9 +9,9 @@ SubBands: TypeAlias = list["capo_iot_wireless.types.sub_band.SubBand"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubBands) -> list:
+def _serialize_json(value: SubBands) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SubBands:
+def _deserialize_json(data: list) -> SubBands:
     return [item for item in data if item is not None]

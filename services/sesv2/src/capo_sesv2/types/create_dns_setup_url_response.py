@@ -22,14 +22,14 @@ class CreateDnsSetupUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDnsSetupUrlResponse:
+def _deserialize_json(data: dict) -> CreateDnsSetupUrlResponse:
     out: CreateDnsSetupUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("SetupUrl") is not None:
         out["setup_url"] = data["SetupUrl"]
     if data.get("SetupRecords") is not None:
         import capo_sesv2.types.dns_setup_records
 
-        out["setup_records"] = capo_sesv2.types.dns_setup_records.deserialize_json(
+        out["setup_records"] = capo_sesv2.types.dns_setup_records._deserialize_json(
             data["SetupRecords"]
         )
     else:
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> CreateDnsSetupUrlResponse:
     return out
 
 
-def redact_sensitive(value: CreateDnsSetupUrlResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDnsSetupUrlResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "setup_url" in value:
         out["setup_url"] = "*** Sensitive Data Redacted ***"

@@ -23,49 +23,51 @@ class FileFormat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileFormat) -> dict:
+def _serialize_json(value: FileFormat) -> dict:
     out: dict = {}
     if "csv" in value:
         import capo_iotsitewise.types.csv
 
-        out["csv"] = capo_iotsitewise.types.csv.serialize_json(value["csv"])
+        out["csv"] = capo_iotsitewise.types.csv._serialize_json(value["csv"])
     if "parquet" in value:
         import capo_iotsitewise.types.parquet
 
-        out["parquet"] = capo_iotsitewise.types.parquet.serialize_json(value["parquet"])
+        out["parquet"] = capo_iotsitewise.types.parquet._serialize_json(
+            value["parquet"]
+        )
     if "mp4" in value:
         import capo_iotsitewise.types.mp4
 
-        out["mp4"] = capo_iotsitewise.types.mp4.serialize_json(value["mp4"])
+        out["mp4"] = capo_iotsitewise.types.mp4._serialize_json(value["mp4"])
     if "annotation" in value:
         import capo_iotsitewise.types.annotation
 
-        out["annotation"] = capo_iotsitewise.types.annotation.serialize_json(
+        out["annotation"] = capo_iotsitewise.types.annotation._serialize_json(
             value["annotation"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FileFormat:
+def _deserialize_json(data: dict) -> FileFormat:
     out: FileFormat = {}  # type: ignore[typeddict-item]
     if data.get("csv") is not None:
         import capo_iotsitewise.types.csv
 
-        out["csv"] = capo_iotsitewise.types.csv.deserialize_json(data["csv"])
+        out["csv"] = capo_iotsitewise.types.csv._deserialize_json(data["csv"])
     if data.get("parquet") is not None:
         import capo_iotsitewise.types.parquet
 
-        out["parquet"] = capo_iotsitewise.types.parquet.deserialize_json(
+        out["parquet"] = capo_iotsitewise.types.parquet._deserialize_json(
             data["parquet"]
         )
     if data.get("mp4") is not None:
         import capo_iotsitewise.types.mp4
 
-        out["mp4"] = capo_iotsitewise.types.mp4.deserialize_json(data["mp4"])
+        out["mp4"] = capo_iotsitewise.types.mp4._deserialize_json(data["mp4"])
     if data.get("annotation") is not None:
         import capo_iotsitewise.types.annotation
 
-        out["annotation"] = capo_iotsitewise.types.annotation.deserialize_json(
+        out["annotation"] = capo_iotsitewise.types.annotation._deserialize_json(
             data["annotation"]
         )
     return out

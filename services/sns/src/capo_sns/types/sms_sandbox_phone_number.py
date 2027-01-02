@@ -21,7 +21,7 @@ class SMSSandboxPhoneNumber(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SMSSandboxPhoneNumber:
+def _deserialize_query(el: Element) -> SMSSandboxPhoneNumber:
     out: SMSSandboxPhoneNumber = {}  # type: ignore[typeddict-item]
     child_phone_number = el.find("PhoneNumber")
     if child_phone_number is not None:
@@ -31,14 +31,14 @@ def deserialize_query(el: Element) -> SMSSandboxPhoneNumber:
         import capo_sns.types.sms_sandbox_phone_number_verification_status
 
         out["status"] = (
-            capo_sns.types.sms_sandbox_phone_number_verification_status.deserialize_query(
+            capo_sns.types.sms_sandbox_phone_number_verification_status._deserialize_query(
                 child_status
             )
         )
     return out
 
 
-def redact_sensitive(value: SMSSandboxPhoneNumber) -> dict[str, Any]:
+def _redact_sensitive(value: SMSSandboxPhoneNumber) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number" in value:
         out["phone_number"] = "*** Sensitive Data Redacted ***"

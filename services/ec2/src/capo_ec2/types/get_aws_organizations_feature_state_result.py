@@ -23,21 +23,23 @@ class GetAwsOrganizationsFeatureStateResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetAwsOrganizationsFeatureStateResult:
+def _deserialize_ec2_query(el: Element) -> GetAwsOrganizationsFeatureStateResult:
     out: GetAwsOrganizationsFeatureStateResult = {}  # type: ignore[typeddict-item]
     child_feature = el.find("feature")
     if child_feature is not None:
         import capo_ec2.types.aws_organizations_feature
 
-        out["feature"] = capo_ec2.types.aws_organizations_feature.deserialize_ec2_query(
-            child_feature
+        out["feature"] = (
+            capo_ec2.types.aws_organizations_feature._deserialize_ec2_query(
+                child_feature
+            )
         )
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.aws_organizations_feature_state_value
 
         out["state"] = (
-            capo_ec2.types.aws_organizations_feature_state_value.deserialize_ec2_query(
+            capo_ec2.types.aws_organizations_feature_state_value._deserialize_ec2_query(
                 child_state
             )
         )

@@ -31,6 +31,6 @@ class ListAllowedRepositoriesForGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAllowedRepositoriesForGroupRequest) -> dict:
+def _serialize_json(value: ListAllowedRepositoriesForGroupRequest) -> dict:
     out: dict = {}
     return out

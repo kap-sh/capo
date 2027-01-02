@@ -11,12 +11,14 @@ SbomValidationResultSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SbomValidationResultSummaryList:
+def _deserialize_json(data: list) -> SbomValidationResultSummaryList:
     import capo_iot.types.sbom_validation_result_summary
 
     out: SbomValidationResultSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.sbom_validation_result_summary.deserialize_json(item))
+        out.append(
+            capo_iot.types.sbom_validation_result_summary._deserialize_json(item)
+        )
     return out

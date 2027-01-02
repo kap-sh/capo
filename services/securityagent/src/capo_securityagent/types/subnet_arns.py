@@ -9,9 +9,9 @@ SubnetArns: TypeAlias = list["capo_securityagent.types.subnet_arn.SubnetArn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubnetArns) -> list:
+def _serialize_json(value: SubnetArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SubnetArns:
+def _deserialize_json(data: list) -> SubnetArns:
     return [item for item in data if item is not None]

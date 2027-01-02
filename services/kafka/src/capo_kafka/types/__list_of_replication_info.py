@@ -11,10 +11,10 @@ __listOfReplicationInfo: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfReplicationInfo) -> list:
+def _serialize_json(value: __listOfReplicationInfo) -> list:
     import capo_kafka.types.replication_info
 
     out: list = []
     for item in value:
-        out.append(capo_kafka.types.replication_info.serialize_json(item))
+        out.append(capo_kafka.types.replication_info._serialize_json(item))
     return out

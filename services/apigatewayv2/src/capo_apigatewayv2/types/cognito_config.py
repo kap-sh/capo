@@ -25,7 +25,7 @@ class CognitoConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CognitoConfig) -> dict:
+def _serialize_json(value: CognitoConfig) -> dict:
     out: dict = {}
     if "app_client_id" in value:
         out["appClientId"] = value["app_client_id"]
@@ -36,7 +36,7 @@ def serialize_json(value: CognitoConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CognitoConfig:
+def _deserialize_json(data: dict) -> CognitoConfig:
     out: CognitoConfig = {}  # type: ignore[typeddict-item]
     if data.get("appClientId") is not None:
         out["app_client_id"] = data["appClientId"]

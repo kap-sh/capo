@@ -18,6 +18,6 @@ class GetStagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStagesRequest) -> dict:
+def _serialize_json(value: GetStagesRequest) -> dict:
     out: dict = {}
     return out

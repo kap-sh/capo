@@ -31,7 +31,7 @@ class DescribeDatasetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDatasetGroupResponse:
     out: DescribeDatasetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetGroupName") is not None:
         out["dataset_group_name"] = data["DatasetGroupName"]
@@ -40,13 +40,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetGroupResponse:
     if data.get("DatasetArns") is not None:
         import capo_forecast.types.arn_list
 
-        out["dataset_arns"] = capo_forecast.types.arn_list.deserialize_aws_json_1_1(
+        out["dataset_arns"] = capo_forecast.types.arn_list._deserialize_aws_json_1_1(
             data["DatasetArns"]
         )
     if data.get("Domain") is not None:
         import capo_forecast.types.domain
 
-        out["domain"] = capo_forecast.types.domain.deserialize_aws_json_1_1(
+        out["domain"] = capo_forecast.types.domain._deserialize_aws_json_1_1(
             data["Domain"]
         )
     if data.get("Status") is not None:
@@ -54,14 +54,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetGroupResponse:
     if data.get("CreationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["creation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_forecast.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModificationTime") is not None:
         import capo_forecast.types.timestamp
 
         out["last_modification_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModificationTime"]
             )
         )

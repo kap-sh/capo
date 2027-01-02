@@ -26,42 +26,42 @@ class Customizations(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Customizations, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Customizations, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "web_acl" in value:
         import capo_cloudfront.types.web_acl_customization
 
-        capo_cloudfront.types.web_acl_customization.serialize_xml(
+        capo_cloudfront.types.web_acl_customization._serialize_xml(
             value["web_acl"], el, "WebAcl"
         )
     if "certificate" in value:
         import capo_cloudfront.types.certificate
 
-        capo_cloudfront.types.certificate.serialize_xml(
+        capo_cloudfront.types.certificate._serialize_xml(
             value["certificate"], el, "Certificate"
         )
     if "geo_restrictions" in value:
         import capo_cloudfront.types.geo_restriction_customization
 
-        capo_cloudfront.types.geo_restriction_customization.serialize_xml(
+        capo_cloudfront.types.geo_restriction_customization._serialize_xml(
             value["geo_restrictions"], el, "GeoRestrictions"
         )
 
 
-def deserialize_xml(el: Element) -> Customizations:
+def _deserialize_xml(el: Element) -> Customizations:
     out: Customizations = {}  # type: ignore[typeddict-item]
     child_web_acl = el.find("WebAcl")
     if child_web_acl is not None:
         import capo_cloudfront.types.web_acl_customization
 
-        out["web_acl"] = capo_cloudfront.types.web_acl_customization.deserialize_xml(
+        out["web_acl"] = capo_cloudfront.types.web_acl_customization._deserialize_xml(
             child_web_acl
         )
     child_certificate = el.find("Certificate")
     if child_certificate is not None:
         import capo_cloudfront.types.certificate
 
-        out["certificate"] = capo_cloudfront.types.certificate.deserialize_xml(
+        out["certificate"] = capo_cloudfront.types.certificate._deserialize_xml(
             child_certificate
         )
     child_geo_restrictions = el.find("GeoRestrictions")
@@ -69,7 +69,7 @@ def deserialize_xml(el: Element) -> Customizations:
         import capo_cloudfront.types.geo_restriction_customization
 
         out["geo_restrictions"] = (
-            capo_cloudfront.types.geo_restriction_customization.deserialize_xml(
+            capo_cloudfront.types.geo_restriction_customization._deserialize_xml(
                 child_geo_restrictions
             )
         )

@@ -11,20 +11,20 @@ RoadSnapNoticeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RoadSnapNoticeList:
+def _deserialize_json(data: list) -> RoadSnapNoticeList:
     import capo_geo_routes.types.road_snap_notice
 
     out: RoadSnapNoticeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_routes.types.road_snap_notice.deserialize_json(item))
+        out.append(capo_geo_routes.types.road_snap_notice._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RoadSnapNoticeList) -> list[Any]:
+def _redact_sensitive(value: RoadSnapNoticeList) -> list[Any]:
     import capo_geo_routes.types.road_snap_notice
 
     return [
-        capo_geo_routes.types.road_snap_notice.redact_sensitive(item) for item in value
+        capo_geo_routes.types.road_snap_notice._redact_sensitive(item) for item in value
     ]

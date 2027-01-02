@@ -22,7 +22,7 @@ class SnapshotErrorMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SnapshotErrorMessage:
+def _deserialize_query(el: Element) -> SnapshotErrorMessage:
     out: SnapshotErrorMessage = {}  # type: ignore[typeddict-item]
     child_snapshot_identifier = el.find("SnapshotIdentifier")
     if child_snapshot_identifier is not None:

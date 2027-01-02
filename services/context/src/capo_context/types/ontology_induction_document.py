@@ -20,27 +20,27 @@ class OntologyInductionDocument(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyInductionDocument) -> dict:
+def _serialize_cbor(value: OntologyInductionDocument) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_context.types.ontology_induction_document_content_type
 
     out["contentType"] = (
-        capo_context.types.ontology_induction_document_content_type.serialize_cbor(
+        capo_context.types.ontology_induction_document_content_type._serialize_cbor(
             value["content_type"]
         )
     )
     import capo_context.types.ontology_induction_document_content
 
     out["content"] = (
-        capo_context.types.ontology_induction_document_content.serialize_cbor(
+        capo_context.types.ontology_induction_document_content._serialize_cbor(
             value["content"]
         )
     )
     return out
 
 
-def redact_sensitive(value: OntologyInductionDocument) -> dict[str, Any]:
+def _redact_sensitive(value: OntologyInductionDocument) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

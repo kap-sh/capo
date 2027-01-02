@@ -156,7 +156,7 @@ class IotDeviceAdvisorClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[IotDeviceAdvisorClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -232,7 +232,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSuiteDefinition")
         )
         input_: capo_iotdeviceadvisor.types.create_suite_definition_request.CreateSuiteDefinitionRequest = {}
@@ -283,7 +283,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSuiteDefinition")
         )
         input_: capo_iotdeviceadvisor.types.delete_suite_definition_request.DeleteSuiteDefinitionRequest = {
@@ -344,7 +344,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEndpoint")
         )
         input_: capo_iotdeviceadvisor.types.get_endpoint_request.GetEndpointRequest = {}
@@ -401,7 +401,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSuiteDefinition")
         )
         input_: capo_iotdeviceadvisor.types.get_suite_definition_request.GetSuiteDefinitionRequest = {
@@ -452,7 +452,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSuiteRun")
         )
         input_: capo_iotdeviceadvisor.types.get_suite_run_request.GetSuiteRunRequest = {
@@ -502,7 +502,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSuiteRunReport")
         )
         input_: capo_iotdeviceadvisor.types.get_suite_run_report_request.GetSuiteRunReportRequest = {
@@ -553,7 +553,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSuiteDefinitions")
         )
         input_: capo_iotdeviceadvisor.types.list_suite_definitions_request.ListSuiteDefinitionsRequest = {}
@@ -633,7 +633,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSuiteRuns")
         )
         input_: capo_iotdeviceadvisor.types.list_suite_runs_request.ListSuiteRunsRequest = {}
@@ -714,7 +714,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_iotdeviceadvisor.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -771,7 +771,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSuiteRun")
         )
         input_: capo_iotdeviceadvisor.types.start_suite_run_request.StartSuiteRunRequest = {
@@ -826,7 +826,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopSuiteRun")
         )
         input_: capo_iotdeviceadvisor.types.stop_suite_run_request.StopSuiteRunRequest = {
@@ -876,7 +876,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_iotdeviceadvisor.types.tag_resource_request.TagResourceRequest = {
@@ -929,7 +929,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_iotdeviceadvisor.types.untag_resource_request.UntagResourceRequest = {
@@ -981,7 +981,7 @@ class IotDeviceAdvisorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSuiteDefinition")
         )
         input_: capo_iotdeviceadvisor.types.update_suite_definition_request.UpdateSuiteDefinitionRequest = {

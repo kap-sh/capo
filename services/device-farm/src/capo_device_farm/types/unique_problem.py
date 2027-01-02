@@ -17,14 +17,14 @@ class UniqueProblem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UniqueProblem:
+def _deserialize_aws_json_1_1(data: dict) -> UniqueProblem:
     out: UniqueProblem = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("problems") is not None:
         import capo_device_farm.types.problems
 
-        out["problems"] = capo_device_farm.types.problems.deserialize_aws_json_1_1(
+        out["problems"] = capo_device_farm.types.problems._deserialize_aws_json_1_1(
             data["problems"]
         )
     return out

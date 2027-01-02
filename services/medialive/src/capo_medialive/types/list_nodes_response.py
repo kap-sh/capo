@@ -19,7 +19,7 @@ class ListNodesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNodesResponse:
+def _deserialize_json(data: dict) -> ListNodesResponse:
     out: ListNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListNodesResponse:
         import capo_medialive.types.__list_of_describe_node_summary
 
         out["nodes"] = (
-            capo_medialive.types.__list_of_describe_node_summary.deserialize_json(
+            capo_medialive.types.__list_of_describe_node_summary._deserialize_json(
                 data["nodes"]
             )
         )

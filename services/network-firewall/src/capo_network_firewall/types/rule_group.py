@@ -31,13 +31,13 @@ class RuleGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleGroup) -> dict:
+def _serialize_aws_json_1_0(value: RuleGroup) -> dict:
     out: dict = {}
     if "rule_variables" in value:
         import capo_network_firewall.types.rule_variables
 
         out["RuleVariables"] = (
-            capo_network_firewall.types.rule_variables.serialize_aws_json_1_0(
+            capo_network_firewall.types.rule_variables._serialize_aws_json_1_0(
                 value["rule_variables"]
             )
         )
@@ -45,14 +45,14 @@ def serialize_aws_json_1_0(value: RuleGroup) -> dict:
         import capo_network_firewall.types.reference_sets
 
         out["ReferenceSets"] = (
-            capo_network_firewall.types.reference_sets.serialize_aws_json_1_0(
+            capo_network_firewall.types.reference_sets._serialize_aws_json_1_0(
                 value["reference_sets"]
             )
         )
     import capo_network_firewall.types.rules_source
 
     out["RulesSource"] = (
-        capo_network_firewall.types.rules_source.serialize_aws_json_1_0(
+        capo_network_firewall.types.rules_source._serialize_aws_json_1_0(
             value["rules_source"]
         )
     )
@@ -60,20 +60,20 @@ def serialize_aws_json_1_0(value: RuleGroup) -> dict:
         import capo_network_firewall.types.stateful_rule_options
 
         out["StatefulRuleOptions"] = (
-            capo_network_firewall.types.stateful_rule_options.serialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_rule_options._serialize_aws_json_1_0(
                 value["stateful_rule_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleGroup:
+def _deserialize_aws_json_1_0(data: dict) -> RuleGroup:
     out: RuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("RuleVariables") is not None:
         import capo_network_firewall.types.rule_variables
 
         out["rule_variables"] = (
-            capo_network_firewall.types.rule_variables.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_variables._deserialize_aws_json_1_0(
                 data["RuleVariables"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroup:
         import capo_network_firewall.types.reference_sets
 
         out["reference_sets"] = (
-            capo_network_firewall.types.reference_sets.deserialize_aws_json_1_0(
+            capo_network_firewall.types.reference_sets._deserialize_aws_json_1_0(
                 data["ReferenceSets"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroup:
         import capo_network_firewall.types.rules_source
 
         out["rules_source"] = (
-            capo_network_firewall.types.rules_source.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rules_source._deserialize_aws_json_1_0(
                 data["RulesSource"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroup:
         import capo_network_firewall.types.stateful_rule_options
 
         out["stateful_rule_options"] = (
-            capo_network_firewall.types.stateful_rule_options.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_rule_options._deserialize_aws_json_1_0(
                 data["StatefulRuleOptions"]
             )
         )
@@ -107,13 +107,13 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleGroup) -> dict:
+def _serialize_cbor(value: RuleGroup) -> dict:
     out: dict = {}
     if "rule_variables" in value:
         import capo_network_firewall.types.rule_variables
 
         out["RuleVariables"] = (
-            capo_network_firewall.types.rule_variables.serialize_cbor(
+            capo_network_firewall.types.rule_variables._serialize_cbor(
                 value["rule_variables"]
             )
         )
@@ -121,33 +121,33 @@ def serialize_cbor(value: RuleGroup) -> dict:
         import capo_network_firewall.types.reference_sets
 
         out["ReferenceSets"] = (
-            capo_network_firewall.types.reference_sets.serialize_cbor(
+            capo_network_firewall.types.reference_sets._serialize_cbor(
                 value["reference_sets"]
             )
         )
     import capo_network_firewall.types.rules_source
 
-    out["RulesSource"] = capo_network_firewall.types.rules_source.serialize_cbor(
+    out["RulesSource"] = capo_network_firewall.types.rules_source._serialize_cbor(
         value["rules_source"]
     )
     if "stateful_rule_options" in value:
         import capo_network_firewall.types.stateful_rule_options
 
         out["StatefulRuleOptions"] = (
-            capo_network_firewall.types.stateful_rule_options.serialize_cbor(
+            capo_network_firewall.types.stateful_rule_options._serialize_cbor(
                 value["stateful_rule_options"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RuleGroup:
+def _deserialize_cbor(data: dict) -> RuleGroup:
     out: RuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("RuleVariables") is not None:
         import capo_network_firewall.types.rule_variables
 
         out["rule_variables"] = (
-            capo_network_firewall.types.rule_variables.deserialize_cbor(
+            capo_network_firewall.types.rule_variables._deserialize_cbor(
                 data["RuleVariables"]
             )
         )
@@ -155,15 +155,17 @@ def deserialize_cbor(data: dict) -> RuleGroup:
         import capo_network_firewall.types.reference_sets
 
         out["reference_sets"] = (
-            capo_network_firewall.types.reference_sets.deserialize_cbor(
+            capo_network_firewall.types.reference_sets._deserialize_cbor(
                 data["ReferenceSets"]
             )
         )
     if data.get("RulesSource") is not None:
         import capo_network_firewall.types.rules_source
 
-        out["rules_source"] = capo_network_firewall.types.rules_source.deserialize_cbor(
-            data["RulesSource"]
+        out["rules_source"] = (
+            capo_network_firewall.types.rules_source._deserialize_cbor(
+                data["RulesSource"]
+            )
         )
     else:
         raise DeserializationError("RuleGroup.rules_source required")
@@ -171,7 +173,7 @@ def deserialize_cbor(data: dict) -> RuleGroup:
         import capo_network_firewall.types.stateful_rule_options
 
         out["stateful_rule_options"] = (
-            capo_network_firewall.types.stateful_rule_options.deserialize_cbor(
+            capo_network_firewall.types.stateful_rule_options._deserialize_cbor(
                 data["StatefulRuleOptions"]
             )
         )

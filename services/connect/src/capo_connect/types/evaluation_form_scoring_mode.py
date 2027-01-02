@@ -10,9 +10,9 @@ EvaluationFormScoringMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormScoringMode) -> str:
+def _serialize_json(value: EvaluationFormScoringMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluationFormScoringMode:
+def _deserialize_json(data: str) -> EvaluationFormScoringMode:
     return cast(EvaluationFormScoringMode, data)

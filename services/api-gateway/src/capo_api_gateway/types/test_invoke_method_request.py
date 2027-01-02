@@ -38,7 +38,7 @@ class TestInvokeMethodRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestInvokeMethodRequest) -> dict:
+def _serialize_json(value: TestInvokeMethodRequest) -> dict:
     out: dict = {}
     if "path_with_query_string" in value:
         out["pathWithQueryString"] = value["path_with_query_string"]
@@ -47,14 +47,14 @@ def serialize_json(value: TestInvokeMethodRequest) -> dict:
     if "headers" in value:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["headers"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
+        out["headers"] = capo_api_gateway.types.map_of_string_to_string._serialize_json(
             value["headers"]
         )
     if "multi_value_headers" in value:
         import capo_api_gateway.types.map_of_string_to_list
 
         out["multiValueHeaders"] = (
-            capo_api_gateway.types.map_of_string_to_list.serialize_json(
+            capo_api_gateway.types.map_of_string_to_list._serialize_json(
                 value["multi_value_headers"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: TestInvokeMethodRequest) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["stageVariables"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["stage_variables"]
             )
         )

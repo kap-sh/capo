@@ -11,7 +11,7 @@ PackageDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PackageDetailsList:
+def _deserialize_json(data: list) -> PackageDetailsList:
     import capo_elasticsearch_service.types.package_details
 
     out: PackageDetailsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PackageDetailsList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.package_details.deserialize_json(item)
+            capo_elasticsearch_service.types.package_details._deserialize_json(item)
         )
     return out

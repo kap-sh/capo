@@ -18,13 +18,13 @@ class ListInstancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInstancesResponse:
+def _deserialize_json(data: dict) -> ListInstancesResponse:
     out: ListInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceSummaries") is not None:
         import capo_license_manager_user_subscriptions.types.instance_summary_list
 
         out["instance_summaries"] = (
-            capo_license_manager_user_subscriptions.types.instance_summary_list.deserialize_json(
+            capo_license_manager_user_subscriptions.types.instance_summary_list._deserialize_json(
                 data["InstanceSummaries"]
             )
         )

@@ -34,7 +34,7 @@ class StartSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSessionRequest) -> dict:
+def _serialize_json(value: StartSessionRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     out["executionRoleArn"] = value["execution_role_arn"]
@@ -42,14 +42,14 @@ def serialize_json(value: StartSessionRequest) -> dict:
         import capo_emr_serverless.types.session_configuration_overrides
 
         out["configurationOverrides"] = (
-            capo_emr_serverless.types.session_configuration_overrides.serialize_json(
+            capo_emr_serverless.types.session_configuration_overrides._serialize_json(
                 value["configuration_overrides"]
             )
         )
     if "tags" in value:
         import capo_emr_serverless.types.tag_map
 
-        out["tags"] = capo_emr_serverless.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_emr_serverless.types.tag_map._serialize_json(value["tags"])
     if "idle_timeout_minutes" in value:
         out["idleTimeoutMinutes"] = value["idle_timeout_minutes"]
     if "name" in value:
@@ -57,13 +57,13 @@ def serialize_json(value: StartSessionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartSessionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartSessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_overrides" in value:
         import capo_emr_serverless.types.session_configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_serverless.types.session_configuration_overrides.redact_sensitive(
+            capo_emr_serverless.types.session_configuration_overrides._redact_sensitive(
                 value["configuration_overrides"]
             )
         )

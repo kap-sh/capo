@@ -11,18 +11,18 @@ CloudWatchDimensionConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchDimensionConfigurations) -> list:
+def _serialize_json(value: CloudWatchDimensionConfigurations) -> list:
     import capo_sesv2.types.cloud_watch_dimension_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_sesv2.types.cloud_watch_dimension_configuration.serialize_json(item)
+            capo_sesv2.types.cloud_watch_dimension_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> CloudWatchDimensionConfigurations:
+def _deserialize_json(data: list) -> CloudWatchDimensionConfigurations:
     import capo_sesv2.types.cloud_watch_dimension_configuration
 
     out: CloudWatchDimensionConfigurations = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> CloudWatchDimensionConfigurations:
         if item is None:
             continue
         out.append(
-            capo_sesv2.types.cloud_watch_dimension_configuration.deserialize_json(item)
+            capo_sesv2.types.cloud_watch_dimension_configuration._deserialize_json(item)
         )
     return out

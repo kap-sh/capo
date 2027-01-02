@@ -20,7 +20,7 @@ class CreatePlaceIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePlaceIndexResponse:
+def _deserialize_json(data: dict) -> CreatePlaceIndexResponse:
     out: CreatePlaceIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:
         out["index_name"] = data["IndexName"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> CreatePlaceIndexResponse:
     if data.get("CreateTime") is not None:
         import capo_location.types.timestamp
 
-        out["create_time"] = capo_location.types.timestamp.deserialize_json(
+        out["create_time"] = capo_location.types.timestamp._deserialize_json(
             data["CreateTime"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CreatePlaceIndexResponse:
     return out
 
 
-def redact_sensitive(value: CreatePlaceIndexResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePlaceIndexResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "create_time" in value:
         out["create_time"] = "*** Sensitive Data Redacted ***"

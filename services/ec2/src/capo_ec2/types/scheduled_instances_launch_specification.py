@@ -64,7 +64,7 @@ class ScheduledInstancesLaunchSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ScheduledInstancesLaunchSpecification,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -73,7 +73,7 @@ def serialize_ec2_query(
     if "block_device_mappings" in value:
         import capo_ec2.types.scheduled_instances_block_device_mapping_set
 
-        capo_ec2.types.scheduled_instances_block_device_mapping_set.serialize_ec2_query(
+        capo_ec2.types.scheduled_instances_block_device_mapping_set._serialize_ec2_query(
             value["block_device_mappings"], pairs, f"{key_prefix}BlockDeviceMapping"
         )
     if "ebs_optimized" in value:
@@ -83,7 +83,7 @@ def serialize_ec2_query(
     if "iam_instance_profile" in value:
         import capo_ec2.types.scheduled_instances_iam_instance_profile
 
-        capo_ec2.types.scheduled_instances_iam_instance_profile.serialize_ec2_query(
+        capo_ec2.types.scheduled_instances_iam_instance_profile._serialize_ec2_query(
             value["iam_instance_profile"], pairs, f"{key_prefix}IamInstanceProfile"
         )
     if "image_id" in value:
@@ -97,19 +97,19 @@ def serialize_ec2_query(
     if "monitoring" in value:
         import capo_ec2.types.scheduled_instances_monitoring
 
-        capo_ec2.types.scheduled_instances_monitoring.serialize_ec2_query(
+        capo_ec2.types.scheduled_instances_monitoring._serialize_ec2_query(
             value["monitoring"], pairs, f"{key_prefix}Monitoring"
         )
     if "network_interfaces" in value:
         import capo_ec2.types.scheduled_instances_network_interface_set
 
-        capo_ec2.types.scheduled_instances_network_interface_set.serialize_ec2_query(
+        capo_ec2.types.scheduled_instances_network_interface_set._serialize_ec2_query(
             value["network_interfaces"], pairs, f"{key_prefix}NetworkInterface"
         )
     if "placement" in value:
         import capo_ec2.types.scheduled_instances_placement
 
-        capo_ec2.types.scheduled_instances_placement.serialize_ec2_query(
+        capo_ec2.types.scheduled_instances_placement._serialize_ec2_query(
             value["placement"], pairs, f"{key_prefix}Placement"
         )
     if "ramdisk_id" in value:
@@ -117,7 +117,7 @@ def serialize_ec2_query(
     if "security_group_ids" in value:
         import capo_ec2.types.scheduled_instances_security_group_id_set
 
-        capo_ec2.types.scheduled_instances_security_group_id_set.serialize_ec2_query(
+        capo_ec2.types.scheduled_instances_security_group_id_set._serialize_ec2_query(
             value["security_group_ids"], pairs, f"{key_prefix}SecurityGroupId"
         )
     if "subnet_id" in value:

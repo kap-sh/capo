@@ -81,7 +81,7 @@ _CodeInterpreterStreamOutput: TypeAlias = (
 CodeInterpreterStreamOutput: TypeAlias = AnyIterator[_CodeInterpreterStreamOutput]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _CodeInterpreterStreamOutput:
     headers = message.headers
@@ -92,7 +92,7 @@ def deserialize_event_json(
             case "accessDeniedException":
                 import capo_bedrock_agentcore.errors.access_denied_exception
 
-                data = capo_bedrock_agentcore.errors.access_denied_exception.deserialize_event_json(
+                data = capo_bedrock_agentcore.errors.access_denied_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agentcore.errors.access_denied_exception.AccessDeniedException(
@@ -101,7 +101,7 @@ def deserialize_event_json(
             case "conflictException":
                 import capo_bedrock_agentcore.errors.conflict_exception
 
-                data = capo_bedrock_agentcore.errors.conflict_exception.deserialize_event_json(
+                data = capo_bedrock_agentcore.errors.conflict_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agentcore.errors.conflict_exception.ConflictException(
@@ -110,7 +110,7 @@ def deserialize_event_json(
             case "internalServerException":
                 import capo_bedrock_agentcore.errors.internal_server_exception
 
-                data = capo_bedrock_agentcore.errors.internal_server_exception.deserialize_event_json(
+                data = capo_bedrock_agentcore.errors.internal_server_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agentcore.errors.internal_server_exception.InternalServerException(
@@ -119,7 +119,7 @@ def deserialize_event_json(
             case "resourceNotFoundException":
                 import capo_bedrock_agentcore.errors.resource_not_found_exception
 
-                data = capo_bedrock_agentcore.errors.resource_not_found_exception.deserialize_event_json(
+                data = capo_bedrock_agentcore.errors.resource_not_found_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agentcore.errors.resource_not_found_exception.ResourceNotFoundException(
@@ -128,7 +128,7 @@ def deserialize_event_json(
             case "serviceQuotaExceededException":
                 import capo_bedrock_agentcore.errors.service_quota_exceeded_exception
 
-                data = capo_bedrock_agentcore.errors.service_quota_exceeded_exception.deserialize_event_json(
+                data = capo_bedrock_agentcore.errors.service_quota_exceeded_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agentcore.errors.service_quota_exceeded_exception.ServiceQuotaExceededException(
@@ -137,7 +137,7 @@ def deserialize_event_json(
             case "throttlingException":
                 import capo_bedrock_agentcore.errors.throttling_exception
 
-                data = capo_bedrock_agentcore.errors.throttling_exception.deserialize_event_json(
+                data = capo_bedrock_agentcore.errors.throttling_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agentcore.errors.throttling_exception.ThrottlingException(
@@ -146,7 +146,7 @@ def deserialize_event_json(
             case "validationException":
                 import capo_bedrock_agentcore.errors.validation_exception
 
-                data = capo_bedrock_agentcore.errors.validation_exception.deserialize_event_json(
+                data = capo_bedrock_agentcore.errors.validation_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agentcore.errors.validation_exception.ValidationException(
@@ -169,7 +169,7 @@ def deserialize_event_json(
             import capo_bedrock_agentcore.types.code_interpreter_result
 
             return {
-                "result": capo_bedrock_agentcore.types.code_interpreter_result.deserialize_event_json(
+                "result": capo_bedrock_agentcore.types.code_interpreter_result._deserialize_event_json(
                     message
                 )
             }

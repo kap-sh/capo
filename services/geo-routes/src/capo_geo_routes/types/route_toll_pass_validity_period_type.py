@@ -12,5 +12,5 @@ RouteTollPassValidityPeriodType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteTollPassValidityPeriodType:
+def _deserialize_json(data: str) -> RouteTollPassValidityPeriodType:
     return cast(RouteTollPassValidityPeriodType, data)

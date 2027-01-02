@@ -29,7 +29,7 @@ class StreamingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamingConfiguration) -> dict:
+def _serialize_json(value: StreamingConfiguration) -> dict:
     out: dict = {}
     out["DataRetentionInHours"] = value["data_retention_in_hours"]
     out["Disabled"] = value["disabled"]
@@ -37,7 +37,7 @@ def serialize_json(value: StreamingConfiguration) -> dict:
         import capo_chime_sdk_voice.types.streaming_notification_target_list
 
         out["StreamingNotificationTargets"] = (
-            capo_chime_sdk_voice.types.streaming_notification_target_list.serialize_json(
+            capo_chime_sdk_voice.types.streaming_notification_target_list._serialize_json(
                 value["streaming_notification_targets"]
             )
         )
@@ -45,14 +45,14 @@ def serialize_json(value: StreamingConfiguration) -> dict:
         import capo_chime_sdk_voice.types.media_insights_configuration
 
         out["MediaInsightsConfiguration"] = (
-            capo_chime_sdk_voice.types.media_insights_configuration.serialize_json(
+            capo_chime_sdk_voice.types.media_insights_configuration._serialize_json(
                 value["media_insights_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StreamingConfiguration:
+def _deserialize_json(data: dict) -> StreamingConfiguration:
     out: StreamingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DataRetentionInHours") is not None:
         out["data_retention_in_hours"] = data["DataRetentionInHours"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> StreamingConfiguration:
         import capo_chime_sdk_voice.types.streaming_notification_target_list
 
         out["streaming_notification_targets"] = (
-            capo_chime_sdk_voice.types.streaming_notification_target_list.deserialize_json(
+            capo_chime_sdk_voice.types.streaming_notification_target_list._deserialize_json(
                 data["StreamingNotificationTargets"]
             )
         )
@@ -74,20 +74,20 @@ def deserialize_json(data: dict) -> StreamingConfiguration:
         import capo_chime_sdk_voice.types.media_insights_configuration
 
         out["media_insights_configuration"] = (
-            capo_chime_sdk_voice.types.media_insights_configuration.deserialize_json(
+            capo_chime_sdk_voice.types.media_insights_configuration._deserialize_json(
                 data["MediaInsightsConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StreamingConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: StreamingConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "media_insights_configuration" in value:
         import capo_chime_sdk_voice.types.media_insights_configuration
 
         out["media_insights_configuration"] = (
-            capo_chime_sdk_voice.types.media_insights_configuration.redact_sensitive(
+            capo_chime_sdk_voice.types.media_insights_configuration._redact_sensitive(
                 value["media_insights_configuration"]
             )
         )

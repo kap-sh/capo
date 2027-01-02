@@ -34,7 +34,7 @@ SchedulingConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchedulingConfiguration) -> dict:
+def _serialize_json(value: SchedulingConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SchedulingConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: SchedulingConfiguration) -> dict:
         import capo_deadline.types.priority_fifo_scheduling_configuration
 
         return {
-            "priorityFifo": capo_deadline.types.priority_fifo_scheduling_configuration.serialize_json(
+            "priorityFifo": capo_deadline.types.priority_fifo_scheduling_configuration._serialize_json(
                 value["priorityFifo"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: SchedulingConfiguration) -> dict:
         import capo_deadline.types.priority_balanced_scheduling_configuration
 
         return {
-            "priorityBalanced": capo_deadline.types.priority_balanced_scheduling_configuration.serialize_json(
+            "priorityBalanced": capo_deadline.types.priority_balanced_scheduling_configuration._serialize_json(
                 value["priorityBalanced"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: SchedulingConfiguration) -> dict:
         import capo_deadline.types.weighted_balanced_scheduling_configuration
 
         return {
-            "weightedBalanced": capo_deadline.types.weighted_balanced_scheduling_configuration.serialize_json(
+            "weightedBalanced": capo_deadline.types.weighted_balanced_scheduling_configuration._serialize_json(
                 value["weightedBalanced"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: SchedulingConfiguration) -> dict:
         raise SerializationError("SchedulingConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> SchedulingConfiguration:
+def _deserialize_json(data: dict) -> SchedulingConfiguration:
     if data.get("priorityFifo") is not None:
         import capo_deadline.types.priority_fifo_scheduling_configuration
 
         return {
-            "priorityFifo": capo_deadline.types.priority_fifo_scheduling_configuration.deserialize_json(
+            "priorityFifo": capo_deadline.types.priority_fifo_scheduling_configuration._deserialize_json(
                 data["priorityFifo"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> SchedulingConfiguration:
         import capo_deadline.types.priority_balanced_scheduling_configuration
 
         return {
-            "priorityBalanced": capo_deadline.types.priority_balanced_scheduling_configuration.deserialize_json(
+            "priorityBalanced": capo_deadline.types.priority_balanced_scheduling_configuration._deserialize_json(
                 data["priorityBalanced"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> SchedulingConfiguration:
         import capo_deadline.types.weighted_balanced_scheduling_configuration
 
         return {
-            "weightedBalanced": capo_deadline.types.weighted_balanced_scheduling_configuration.deserialize_json(
+            "weightedBalanced": capo_deadline.types.weighted_balanced_scheduling_configuration._deserialize_json(
                 data["weightedBalanced"]
             )
         }

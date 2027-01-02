@@ -49,7 +49,7 @@ class DescribeComputationModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeComputationModelResponse:
+def _deserialize_json(data: dict) -> DescribeComputationModelResponse:
     out: DescribeComputationModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("computationModelId") is not None:
         out["computation_model_id"] = data["computationModelId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DescribeComputationModelResponse:
         import capo_iotsitewise.types.computation_model_configuration
 
         out["computation_model_configuration"] = (
-            capo_iotsitewise.types.computation_model_configuration.deserialize_json(
+            capo_iotsitewise.types.computation_model_configuration._deserialize_json(
                 data["computationModelConfiguration"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> DescribeComputationModelResponse:
         import capo_iotsitewise.types.computation_model_data_binding
 
         out["computation_model_data_binding"] = (
-            capo_iotsitewise.types.computation_model_data_binding.deserialize_json(
+            capo_iotsitewise.types.computation_model_data_binding._deserialize_json(
                 data["computationModelDataBinding"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> DescribeComputationModelResponse:
         import capo_iotsitewise.types.timestamp
 
         out["computation_model_creation_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["computationModelCreationDate"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> DescribeComputationModelResponse:
         import capo_iotsitewise.types.timestamp
 
         out["computation_model_last_update_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["computationModelLastUpdateDate"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> DescribeComputationModelResponse:
         import capo_iotsitewise.types.computation_model_status
 
         out["computation_model_status"] = (
-            capo_iotsitewise.types.computation_model_status.deserialize_json(
+            capo_iotsitewise.types.computation_model_status._deserialize_json(
                 data["computationModelStatus"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> DescribeComputationModelResponse:
         import capo_iotsitewise.types.action_definitions
 
         out["action_definitions"] = (
-            capo_iotsitewise.types.action_definitions.deserialize_json(
+            capo_iotsitewise.types.action_definitions._deserialize_json(
                 data["actionDefinitions"]
             )
         )

@@ -14,13 +14,13 @@ class SpaceSharingSettingsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SpaceSharingSettingsSummary:
+def _deserialize_aws_json_1_1(data: dict) -> SpaceSharingSettingsSummary:
     out: SpaceSharingSettingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("SharingType") is not None:
         import capo_sagemaker.types.sharing_type
 
         out["sharing_type"] = (
-            capo_sagemaker.types.sharing_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.sharing_type._deserialize_aws_json_1_1(
                 data["SharingType"]
             )
         )

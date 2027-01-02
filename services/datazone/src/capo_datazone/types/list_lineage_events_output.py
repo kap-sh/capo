@@ -19,12 +19,12 @@ class ListLineageEventsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLineageEventsOutput:
+def _deserialize_json(data: dict) -> ListLineageEventsOutput:
     out: ListLineageEventsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.lineage_event_summaries
 
-        out["items"] = capo_datazone.types.lineage_event_summaries.deserialize_json(
+        out["items"] = capo_datazone.types.lineage_event_summaries._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

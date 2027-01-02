@@ -19,32 +19,32 @@ class CentralizationRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CentralizationRule) -> dict:
+def _serialize_json(value: CentralizationRule) -> dict:
     out: dict = {}
     import capo_observabilityadmin.types.centralization_rule_source
 
     out["Source"] = (
-        capo_observabilityadmin.types.centralization_rule_source.serialize_json(
+        capo_observabilityadmin.types.centralization_rule_source._serialize_json(
             value["source"]
         )
     )
     import capo_observabilityadmin.types.centralization_rule_destination
 
     out["Destination"] = (
-        capo_observabilityadmin.types.centralization_rule_destination.serialize_json(
+        capo_observabilityadmin.types.centralization_rule_destination._serialize_json(
             value["destination"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CentralizationRule:
+def _deserialize_json(data: dict) -> CentralizationRule:
     out: CentralizationRule = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         import capo_observabilityadmin.types.centralization_rule_source
 
         out["source"] = (
-            capo_observabilityadmin.types.centralization_rule_source.deserialize_json(
+            capo_observabilityadmin.types.centralization_rule_source._deserialize_json(
                 data["Source"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CentralizationRule:
         import capo_observabilityadmin.types.centralization_rule_destination
 
         out["destination"] = (
-            capo_observabilityadmin.types.centralization_rule_destination.deserialize_json(
+            capo_observabilityadmin.types.centralization_rule_destination._deserialize_json(
                 data["Destination"]
             )
         )

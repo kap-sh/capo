@@ -16,13 +16,13 @@ class UpdateAccountSettingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccountSettingsInput) -> dict:
+def _serialize_json(value: UpdateAccountSettingsInput) -> dict:
     out: dict = {}
     if "group_lifecycle_events_desired_status" in value:
         import capo_resource_groups.types.group_lifecycle_events_desired_status
 
         out["GroupLifecycleEventsDesiredStatus"] = (
-            capo_resource_groups.types.group_lifecycle_events_desired_status.serialize_json(
+            capo_resource_groups.types.group_lifecycle_events_desired_status._serialize_json(
                 value["group_lifecycle_events_desired_status"]
             )
         )

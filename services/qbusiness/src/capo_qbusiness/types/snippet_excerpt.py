@@ -14,7 +14,7 @@ class SnippetExcerpt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SnippetExcerpt:
+def _deserialize_json(data: dict) -> SnippetExcerpt:
     out: SnippetExcerpt = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]

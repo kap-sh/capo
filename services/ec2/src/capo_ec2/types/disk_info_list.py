@@ -11,19 +11,19 @@ DiskInfoList: TypeAlias = list["capo_ec2.types.disk_info.DiskInfo"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DiskInfoList:
+def _deserialize_ec2_query(el: Element) -> DiskInfoList:
     import capo_ec2.types.disk_info
 
     out: DiskInfoList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.disk_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.disk_info._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> DiskInfoList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> DiskInfoList:
     import capo_ec2.types.disk_info
 
     out: DiskInfoList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.disk_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.disk_info._deserialize_ec2_query(child))
     return out

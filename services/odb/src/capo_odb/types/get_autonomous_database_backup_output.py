@@ -16,13 +16,13 @@ class GetAutonomousDatabaseBackupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetAutonomousDatabaseBackupOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetAutonomousDatabaseBackupOutput:
     out: GetAutonomousDatabaseBackupOutput = {}  # type: ignore[typeddict-item]
     if data.get("autonomousDatabaseBackup") is not None:
         import capo_odb.types.autonomous_database_backup
 
         out["autonomous_database_backup"] = (
-            capo_odb.types.autonomous_database_backup.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_backup._deserialize_aws_json_1_0(
                 data["autonomousDatabaseBackup"]
             )
         )

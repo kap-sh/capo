@@ -11,7 +11,7 @@ ChannelGroupsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChannelGroupsList:
+def _deserialize_json(data: list) -> ChannelGroupsList:
     import capo_mediapackagev2.types.channel_group_list_configuration
 
     out: ChannelGroupsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ChannelGroupsList:
         if item is None:
             continue
         out.append(
-            capo_mediapackagev2.types.channel_group_list_configuration.deserialize_json(
+            capo_mediapackagev2.types.channel_group_list_configuration._deserialize_json(
                 item
             )
         )

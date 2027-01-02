@@ -11,20 +11,20 @@ FlowAliasRoutingConfiguration: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowAliasRoutingConfiguration) -> list:
+def _serialize_json(value: FlowAliasRoutingConfiguration) -> list:
     import capo_bedrock_agent.types.flow_alias_routing_configuration_list_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent.types.flow_alias_routing_configuration_list_item.serialize_json(
+            capo_bedrock_agent.types.flow_alias_routing_configuration_list_item._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> FlowAliasRoutingConfiguration:
+def _deserialize_json(data: list) -> FlowAliasRoutingConfiguration:
     import capo_bedrock_agent.types.flow_alias_routing_configuration_list_item
 
     out: FlowAliasRoutingConfiguration = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> FlowAliasRoutingConfiguration:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.flow_alias_routing_configuration_list_item.deserialize_json(
+            capo_bedrock_agent.types.flow_alias_routing_configuration_list_item._deserialize_json(
                 item
             )
         )

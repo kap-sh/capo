@@ -21,32 +21,34 @@ class SupportedEmailDomainsParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportedEmailDomainsParameters) -> dict:
+def _serialize_json(value: SupportedEmailDomainsParameters) -> dict:
     out: dict = {}
     if "enabled" in value:
         import capo_repostspace.types.feature_enable_parameter
 
-        out["enabled"] = capo_repostspace.types.feature_enable_parameter.serialize_json(
-            value["enabled"]
+        out["enabled"] = (
+            capo_repostspace.types.feature_enable_parameter._serialize_json(
+                value["enabled"]
+            )
         )
     if "allowed_domains" in value:
         import capo_repostspace.types.allowed_domains_list
 
         out["allowedDomains"] = (
-            capo_repostspace.types.allowed_domains_list.serialize_json(
+            capo_repostspace.types.allowed_domains_list._serialize_json(
                 value["allowed_domains"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SupportedEmailDomainsParameters) -> dict[str, Any]:
+def _redact_sensitive(value: SupportedEmailDomainsParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "allowed_domains" in value:
         import capo_repostspace.types.allowed_domains_list
 
         out["allowed_domains"] = (
-            capo_repostspace.types.allowed_domains_list.redact_sensitive(
+            capo_repostspace.types.allowed_domains_list._redact_sensitive(
                 value["allowed_domains"]
             )
         )

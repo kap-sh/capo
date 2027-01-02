@@ -19,13 +19,13 @@ class ListLicenseEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLicenseEndpointsResponse:
+def _deserialize_json(data: dict) -> ListLicenseEndpointsResponse:
     out: ListLicenseEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("licenseEndpoints") is not None:
         import capo_deadline.types.license_endpoint_summaries
 
         out["license_endpoints"] = (
-            capo_deadline.types.license_endpoint_summaries.deserialize_json(
+            capo_deadline.types.license_endpoint_summaries._deserialize_json(
                 data["licenseEndpoints"]
             )
         )

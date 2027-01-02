@@ -53,7 +53,7 @@ class MigrationProject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MigrationProject:
+def _deserialize_aws_json_1_1(data: dict) -> MigrationProject:
     out: MigrationProject = {}  # type: ignore[typeddict-item]
     if data.get("MigrationProjectName") is not None:
         out["migration_project_name"] = data["MigrationProjectName"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> MigrationProject:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["migration_project_creation_time"] = (
-            capo_database_migration_service.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["MigrationProjectCreationTime"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> MigrationProject:
         import capo_database_migration_service.types.data_provider_descriptor_list
 
         out["source_data_provider_descriptors"] = (
-            capo_database_migration_service.types.data_provider_descriptor_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_provider_descriptor_list._deserialize_aws_json_1_1(
                 data["SourceDataProviderDescriptors"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> MigrationProject:
         import capo_database_migration_service.types.data_provider_descriptor_list
 
         out["target_data_provider_descriptors"] = (
-            capo_database_migration_service.types.data_provider_descriptor_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_provider_descriptor_list._deserialize_aws_json_1_1(
                 data["TargetDataProviderDescriptors"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> MigrationProject:
         import capo_database_migration_service.types.sc_application_attributes
 
         out["schema_conversion_application_attributes"] = (
-            capo_database_migration_service.types.sc_application_attributes.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.sc_application_attributes._deserialize_aws_json_1_1(
                 data["SchemaConversionApplicationAttributes"]
             )
         )

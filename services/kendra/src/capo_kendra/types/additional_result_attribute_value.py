@@ -16,13 +16,13 @@ class AdditionalResultAttributeValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdditionalResultAttributeValue:
+def _deserialize_aws_json_1_1(data: dict) -> AdditionalResultAttributeValue:
     out: AdditionalResultAttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("TextWithHighlightsValue") is not None:
         import capo_kendra.types.text_with_highlights
 
         out["text_with_highlights_value"] = (
-            capo_kendra.types.text_with_highlights.deserialize_aws_json_1_1(
+            capo_kendra.types.text_with_highlights._deserialize_aws_json_1_1(
                 data["TextWithHighlightsValue"]
             )
         )

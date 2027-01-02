@@ -21,6 +21,6 @@ class ListComplianceInquiriesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComplianceInquiriesRequest) -> dict:
+def _serialize_json(value: ListComplianceInquiriesRequest) -> dict:
     out: dict = {}
     return out

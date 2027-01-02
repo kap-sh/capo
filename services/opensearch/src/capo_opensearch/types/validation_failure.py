@@ -21,7 +21,7 @@ class ValidationFailure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationFailure:
+def _deserialize_json(data: dict) -> ValidationFailure:
     out: ValidationFailure = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ValidationFailure:
         import capo_opensearch.types.validation_failure_severity
 
         out["severity"] = (
-            capo_opensearch.types.validation_failure_severity.deserialize_json(
+            capo_opensearch.types.validation_failure_severity._deserialize_json(
                 data["Severity"]
             )
         )

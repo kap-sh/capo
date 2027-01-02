@@ -23,7 +23,7 @@ class UpdateCommandRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCommandRequest) -> dict:
+def _serialize_json(value: UpdateCommandRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]

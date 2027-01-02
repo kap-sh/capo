@@ -20,13 +20,13 @@ class UnlabelParameterVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnlabelParameterVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UnlabelParameterVersionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["ParameterVersion"] = value["parameter_version"]
     import capo_ssm.types.parameter_label_list
 
-    out["Labels"] = capo_ssm.types.parameter_label_list.serialize_aws_json_1_1(
+    out["Labels"] = capo_ssm.types.parameter_label_list._serialize_aws_json_1_1(
         value["labels"]
     )
     return out

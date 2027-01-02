@@ -40,25 +40,25 @@ class HlsManifestCreateOrUpdateParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsManifestCreateOrUpdateParameters) -> dict:
+def _serialize_json(value: HlsManifestCreateOrUpdateParameters) -> dict:
     out: dict = {}
     if "ad_markers" in value:
         import capo_mediapackage.types.ad_markers
 
-        out["adMarkers"] = capo_mediapackage.types.ad_markers.serialize_json(
+        out["adMarkers"] = capo_mediapackage.types.ad_markers._serialize_json(
             value["ad_markers"]
         )
     if "ad_triggers" in value:
         import capo_mediapackage.types.ad_triggers
 
-        out["adTriggers"] = capo_mediapackage.types.ad_triggers.serialize_json(
+        out["adTriggers"] = capo_mediapackage.types.ad_triggers._serialize_json(
             value["ad_triggers"]
         )
     if "ads_on_delivery_restrictions" in value:
         import capo_mediapackage.types.ads_on_delivery_restrictions
 
         out["adsOnDeliveryRestrictions"] = (
-            capo_mediapackage.types.ads_on_delivery_restrictions.serialize_json(
+            capo_mediapackage.types.ads_on_delivery_restrictions._serialize_json(
                 value["ads_on_delivery_restrictions"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: HlsManifestCreateOrUpdateParameters) -> dict:
     if "playlist_type" in value:
         import capo_mediapackage.types.playlist_type
 
-        out["playlistType"] = capo_mediapackage.types.playlist_type.serialize_json(
+        out["playlistType"] = capo_mediapackage.types.playlist_type._serialize_json(
             value["playlist_type"]
         )
     if "playlist_window_seconds" in value:

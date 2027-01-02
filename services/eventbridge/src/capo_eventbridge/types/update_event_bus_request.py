@@ -31,7 +31,7 @@ class UpdateEventBusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEventBusRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateEventBusRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: UpdateEventBusRequest) -> dict:
         import capo_eventbridge.types.dead_letter_config
 
         out["DeadLetterConfig"] = (
-            capo_eventbridge.types.dead_letter_config.serialize_aws_json_1_1(
+            capo_eventbridge.types.dead_letter_config._serialize_aws_json_1_1(
                 value["dead_letter_config"]
             )
         )
     if "log_config" in value:
         import capo_eventbridge.types.log_config
 
-        out["LogConfig"] = capo_eventbridge.types.log_config.serialize_aws_json_1_1(
+        out["LogConfig"] = capo_eventbridge.types.log_config._serialize_aws_json_1_1(
             value["log_config"]
         )
     return out

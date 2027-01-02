@@ -22,7 +22,7 @@ class ListAppInstanceBotsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppInstanceBotsResponse:
+def _deserialize_json(data: dict) -> ListAppInstanceBotsResponse:
     out: ListAppInstanceBotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceArn") is not None:
         out["app_instance_arn"] = data["AppInstanceArn"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ListAppInstanceBotsResponse:
         import capo_chime_sdk_identity.types.app_instance_bot_list
 
         out["app_instance_bots"] = (
-            capo_chime_sdk_identity.types.app_instance_bot_list.deserialize_json(
+            capo_chime_sdk_identity.types.app_instance_bot_list._deserialize_json(
                 data["AppInstanceBots"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_json(data: dict) -> ListAppInstanceBotsResponse:
     return out
 
 
-def redact_sensitive(value: ListAppInstanceBotsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAppInstanceBotsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_instance_bots" in value:
         import capo_chime_sdk_identity.types.app_instance_bot_list
 
         out["app_instance_bots"] = (
-            capo_chime_sdk_identity.types.app_instance_bot_list.redact_sensitive(
+            capo_chime_sdk_identity.types.app_instance_bot_list._redact_sensitive(
                 value["app_instance_bots"]
             )
         )

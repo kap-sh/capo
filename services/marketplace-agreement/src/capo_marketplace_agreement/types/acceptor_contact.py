@@ -27,7 +27,7 @@ class AcceptorContact(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AcceptorContact) -> dict:
+def _serialize_aws_json_1_0(value: AcceptorContact) -> dict:
     out: dict = {}
     out["firstName"] = value["first_name"]
     out["lastName"] = value["last_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: AcceptorContact) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AcceptorContact:
+def _deserialize_aws_json_1_0(data: dict) -> AcceptorContact:
     out: AcceptorContact = {}  # type: ignore[typeddict-item]
     if data.get("firstName") is not None:
         out["first_name"] = data["firstName"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptorContact:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptorContact) -> dict:
+def _serialize_cbor(value: AcceptorContact) -> dict:
     out: dict = {}
     out["firstName"] = value["first_name"]
     out["lastName"] = value["last_name"]
@@ -73,7 +73,7 @@ def serialize_cbor(value: AcceptorContact) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AcceptorContact:
+def _deserialize_cbor(data: dict) -> AcceptorContact:
     out: AcceptorContact = {}  # type: ignore[typeddict-item]
     if data.get("firstName") is not None:
         out["first_name"] = data["firstName"]

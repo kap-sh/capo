@@ -23,13 +23,13 @@ class RunDetailSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RunDetailSummary:
+def _deserialize_aws_json_1_0(data: dict) -> RunDetailSummary:
     out: RunDetailSummary = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_mwaa_serverless.types.workflow_run_status
 
         out["status"] = (
-            capo_mwaa_serverless.types.workflow_run_status.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.workflow_run_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> RunDetailSummary:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["created_on"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["CreatedOn"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> RunDetailSummary:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["started_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["StartedAt"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> RunDetailSummary:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["ended_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["EndedAt"]
             )
         )

@@ -38,7 +38,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.describe_orderable_replication_instances_response.DescribeOrderableReplicationInstancesResponse:
-    out: capo_database_migration_service.types.describe_orderable_replication_instances_response.DescribeOrderableReplicationInstancesResponse = capo_database_migration_service.types.describe_orderable_replication_instances_response.deserialize_aws_json_1_1(
+    out: capo_database_migration_service.types.describe_orderable_replication_instances_response.DescribeOrderableReplicationInstancesResponse = capo_database_migration_service.types.describe_orderable_replication_instances_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -47,7 +47,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.describe_orderable_replication_instances_response.DescribeOrderableReplicationInstancesResponse:
-    out: capo_database_migration_service.types.describe_orderable_replication_instances_response.DescribeOrderableReplicationInstancesResponse = capo_database_migration_service.types.describe_orderable_replication_instances_response.deserialize_aws_json_1_1(
+    out: capo_database_migration_service.types.describe_orderable_replication_instances_response.DescribeOrderableReplicationInstancesResponse = capo_database_migration_service.types.describe_orderable_replication_instances_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -100,7 +100,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonDMSv20160101.DescribeOrderableReplicationInstances"
     body: bytes | None = json.dumps(
-        capo_database_migration_service.types.describe_orderable_replication_instances_message.serialize_aws_json_1_1(
+        capo_database_migration_service.types.describe_orderable_replication_instances_message._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -11,7 +11,7 @@ InvocationStepSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InvocationStepSummaries:
+def _deserialize_json(data: list) -> InvocationStepSummaries:
     import capo_bedrock_agent_runtime.types.invocation_step_summary
 
     out: InvocationStepSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> InvocationStepSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.invocation_step_summary.deserialize_json(
+            capo_bedrock_agent_runtime.types.invocation_step_summary._deserialize_json(
                 item
             )
         )

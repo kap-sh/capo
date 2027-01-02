@@ -20,7 +20,7 @@ class PutOutcomeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutOutcomeRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutOutcomeRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: PutOutcomeRequest) -> dict:
     if "tags" in value:
         import capo_frauddetector.types.tag_list
 
-        out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_frauddetector.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

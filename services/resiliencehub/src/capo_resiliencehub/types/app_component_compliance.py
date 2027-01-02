@@ -33,19 +33,19 @@ class AppComponentCompliance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppComponentCompliance:
+def _deserialize_json(data: dict) -> AppComponentCompliance:
     out: AppComponentCompliance = {}  # type: ignore[typeddict-item]
     if data.get("cost") is not None:
         import capo_resiliencehub.types.cost
 
-        out["cost"] = capo_resiliencehub.types.cost.deserialize_json(data["cost"])
+        out["cost"] = capo_resiliencehub.types.cost._deserialize_json(data["cost"])
     if data.get("appComponentName") is not None:
         out["app_component_name"] = data["appComponentName"]
     if data.get("compliance") is not None:
         import capo_resiliencehub.types.assessment_compliance
 
         out["compliance"] = (
-            capo_resiliencehub.types.assessment_compliance.deserialize_json(
+            capo_resiliencehub.types.assessment_compliance._deserialize_json(
                 data["compliance"]
             )
         )
@@ -54,14 +54,14 @@ def deserialize_json(data: dict) -> AppComponentCompliance:
     if data.get("status") is not None:
         import capo_resiliencehub.types.compliance_status
 
-        out["status"] = capo_resiliencehub.types.compliance_status.deserialize_json(
+        out["status"] = capo_resiliencehub.types.compliance_status._deserialize_json(
             data["status"]
         )
     if data.get("resiliencyScore") is not None:
         import capo_resiliencehub.types.resiliency_score
 
         out["resiliency_score"] = (
-            capo_resiliencehub.types.resiliency_score.deserialize_json(
+            capo_resiliencehub.types.resiliency_score._deserialize_json(
                 data["resiliencyScore"]
             )
         )

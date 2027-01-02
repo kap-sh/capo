@@ -27,13 +27,13 @@ class ListFreeTrialStatusesV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFreeTrialStatusesV2Request) -> dict:
+def _serialize_json(value: ListFreeTrialStatusesV2Request) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_securityhub.types.free_trial_account_id_list
 
         out["AccountIds"] = (
-            capo_securityhub.types.free_trial_account_id_list.serialize_json(
+            capo_securityhub.types.free_trial_account_id_list._serialize_json(
                 value["account_ids"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: ListFreeTrialStatusesV2Request) -> dict:
         import capo_securityhub.types.free_trial_status_value_list
 
         out["Statuses"] = (
-            capo_securityhub.types.free_trial_status_value_list.serialize_json(
+            capo_securityhub.types.free_trial_status_value_list._serialize_json(
                 value["statuses"]
             )
         )

@@ -21,14 +21,14 @@ class GetStreamingDistributionConfigResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetStreamingDistributionConfigResult:
+def _deserialize_xml(el: Element) -> GetStreamingDistributionConfigResult:
     out: GetStreamingDistributionConfigResult = {}  # type: ignore[typeddict-item]
     child_streaming_distribution_config = el.find("StreamingDistributionConfig")
     if child_streaming_distribution_config is not None:
         import capo_cloudfront.types.streaming_distribution_config
 
         out["streaming_distribution_config"] = (
-            capo_cloudfront.types.streaming_distribution_config.deserialize_xml(
+            capo_cloudfront.types.streaming_distribution_config._deserialize_xml(
                 child_streaming_distribution_config
             )
         )

@@ -24,7 +24,7 @@ DataAccessorAuthenticationConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAccessorAuthenticationConfiguration) -> dict:
+def _serialize_json(value: DataAccessorAuthenticationConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DataAccessorAuthenticationConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: DataAccessorAuthenticationConfiguration) -> dict:
         import capo_qbusiness.types.data_accessor_idc_trusted_token_issuer_configuration
 
         return {
-            "idcTrustedTokenIssuerConfiguration": capo_qbusiness.types.data_accessor_idc_trusted_token_issuer_configuration.serialize_json(
+            "idcTrustedTokenIssuerConfiguration": capo_qbusiness.types.data_accessor_idc_trusted_token_issuer_configuration._serialize_json(
                 value["idcTrustedTokenIssuerConfiguration"]
             )
         }
@@ -43,12 +43,12 @@ def serialize_json(value: DataAccessorAuthenticationConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> DataAccessorAuthenticationConfiguration:
+def _deserialize_json(data: dict) -> DataAccessorAuthenticationConfiguration:
     if data.get("idcTrustedTokenIssuerConfiguration") is not None:
         import capo_qbusiness.types.data_accessor_idc_trusted_token_issuer_configuration
 
         return {
-            "idcTrustedTokenIssuerConfiguration": capo_qbusiness.types.data_accessor_idc_trusted_token_issuer_configuration.deserialize_json(
+            "idcTrustedTokenIssuerConfiguration": capo_qbusiness.types.data_accessor_idc_trusted_token_issuer_configuration._deserialize_json(
                 data["idcTrustedTokenIssuerConfiguration"]
             )
         }

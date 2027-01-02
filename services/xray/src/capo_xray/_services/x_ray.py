@@ -244,7 +244,7 @@ class XRayClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[XRayClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -314,7 +314,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetTraces")
         )
         input_: capo_xray.types.batch_get_traces_request.BatchGetTracesRequest = {
@@ -385,7 +385,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelTraceRetrieval")
         )
         input_: capo_xray.types.cancel_trace_retrieval_request.CancelTraceRetrievalRequest = {
@@ -439,7 +439,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGroup")
         )
         input_: capo_xray.types.create_group_request.CreateGroupRequest = {
@@ -494,7 +494,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSamplingRule")
         )
         input_: capo_xray.types.create_sampling_rule_request.CreateSamplingRuleRequest = {
@@ -542,7 +542,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_xray.types.delete_group_request.DeleteGroupRequest = {}
@@ -595,7 +595,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_xray.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -645,7 +645,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSamplingRule")
         )
         input_: capo_xray.types.delete_sampling_rule_request.DeleteSamplingRuleRequest = {}
@@ -687,7 +687,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEncryptionConfig")
         )
         input_: capo_xray.types.get_encryption_config_request.GetEncryptionConfigRequest = {}
@@ -729,7 +729,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroup")
         )
         input_: capo_xray.types.get_group_request.GetGroupRequest = {}
@@ -777,7 +777,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroups")
         )
         input_: capo_xray.types.get_groups_request.GetGroupsRequest = {}
@@ -845,7 +845,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIndexingRules")
         )
         input_: capo_xray.types.get_indexing_rules_request.GetIndexingRulesRequest = {}
@@ -889,7 +889,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInsight")
         )
         input_: capo_xray.types.get_insight_request.GetInsightRequest = {
@@ -941,7 +941,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInsightEvents")
         )
         input_: capo_xray.types.get_insight_events_request.GetInsightEventsRequest = {
@@ -1021,7 +1021,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInsightImpactGraph")
         )
         input_: capo_xray.types.get_insight_impact_graph_request.GetInsightImpactGraphRequest = {
@@ -1085,7 +1085,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInsightSummaries")
         )
         input_: capo_xray.types.get_insight_summaries_request.GetInsightSummariesRequest = {
@@ -1177,7 +1177,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRetrievedTracesGraph")
         )
         input_: capo_xray.types.get_retrieved_traces_graph_request.GetRetrievedTracesGraphRequest = {
@@ -1225,7 +1225,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSamplingRules")
         )
         input_: capo_xray.types.get_sampling_rules_request.GetSamplingRulesRequest = {}
@@ -1291,7 +1291,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSamplingStatisticSummaries")
         )
         input_: capo_xray.types.get_sampling_statistic_summaries_request.GetSamplingStatisticSummariesRequest = {}
@@ -1363,7 +1363,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSamplingTargets")
         )
         input_: capo_xray.types.get_sampling_targets_request.GetSamplingTargetsRequest = {
@@ -1421,7 +1421,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceGraph")
         )
         input_: capo_xray.types.get_service_graph_request.GetServiceGraphRequest = {
@@ -1520,7 +1520,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTimeSeriesServiceStatistics")
         )
         input_: capo_xray.types.get_time_series_service_statistics_request.GetTimeSeriesServiceStatisticsRequest = {
@@ -1619,7 +1619,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTraceGraph")
         )
         input_: capo_xray.types.get_trace_graph_request.GetTraceGraphRequest = {
@@ -1683,7 +1683,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTraceSegmentDestination")
         )
         input_: capo_xray.types.get_trace_segment_destination_request.GetTraceSegmentDestinationRequest = {}
@@ -1745,7 +1745,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTraceSummaries")
         )
         input_: capo_xray.types.get_trace_summaries_request.GetTraceSummariesRequest = {
@@ -1842,7 +1842,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourcePolicies")
         )
         input_: capo_xray.types.list_resource_policies_request.ListResourcePoliciesRequest = {}
@@ -1917,7 +1917,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRetrievedTraces")
         )
         input_: capo_xray.types.list_retrieved_traces_request.ListRetrievedTracesRequest = {
@@ -1970,7 +1970,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_xray.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2042,7 +2042,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEncryptionConfig")
         )
         input_: capo_xray.types.put_encryption_config_request.PutEncryptionConfigRequest = {
@@ -2102,7 +2102,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_xray.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -2161,7 +2161,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTelemetryRecords")
         )
         input_: capo_xray.types.put_telemetry_records_request.PutTelemetryRecordsRequest = {
@@ -2213,7 +2213,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTraceSegments")
         )
         input_: capo_xray.types.put_trace_segments_request.PutTraceSegmentsRequest = {
@@ -2264,7 +2264,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTraceRetrieval")
         )
         input_: capo_xray.types.start_trace_retrieval_request.StartTraceRetrievalRequest = {
@@ -2316,7 +2316,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_xray.types.tag_resource_request.TagResourceRequest = {
@@ -2366,7 +2366,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_xray.types.untag_resource_request.UntagResourceRequest = {
@@ -2421,7 +2421,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGroup")
         )
         input_: capo_xray.types.update_group_request.UpdateGroupRequest = {}
@@ -2476,7 +2476,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIndexingRule")
         )
         input_: capo_xray.types.update_indexing_rule_request.UpdateIndexingRuleRequest = {
@@ -2523,7 +2523,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSamplingRule")
         )
         input_: capo_xray.types.update_sampling_rule_request.UpdateSamplingRuleRequest = {
@@ -2575,7 +2575,7 @@ class XRayClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTraceSegmentDestination")
         )
         input_: capo_xray.types.update_trace_segment_destination_request.UpdateTraceSegmentDestinationRequest = {}

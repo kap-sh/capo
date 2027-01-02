@@ -26,7 +26,7 @@ class DataSourceIntrospectionModelFieldType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceIntrospectionModelFieldType:
+def _deserialize_json(data: dict) -> DataSourceIntrospectionModelFieldType:
     out: DataSourceIntrospectionModelFieldType = {}  # type: ignore[typeddict-item]
     if data.get("kind") is not None:
         out["kind"] = data["kind"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> DataSourceIntrospectionModelFieldType:
         import capo_appsync.types.data_source_introspection_model_field_type
 
         out["type"] = (
-            capo_appsync.types.data_source_introspection_model_field_type.deserialize_json(
+            capo_appsync.types.data_source_introspection_model_field_type._deserialize_json(
                 data["type"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DataSourceIntrospectionModelFieldType:
         import capo_appsync.types.data_source_introspection_model_field_type_values
 
         out["values"] = (
-            capo_appsync.types.data_source_introspection_model_field_type_values.deserialize_json(
+            capo_appsync.types.data_source_introspection_model_field_type_values._deserialize_json(
                 data["values"]
             )
         )

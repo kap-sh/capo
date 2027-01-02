@@ -25,7 +25,7 @@ class GetManagedNotificationChildEventResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetManagedNotificationChildEventResponse:
+def _deserialize_json(data: dict) -> GetManagedNotificationChildEventResponse:
     out: GetManagedNotificationChildEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetManagedNotificationChildEventResponse:
     if data.get("creationTime") is not None:
         import capo_notifications.types.creation_time
 
-        out["creation_time"] = capo_notifications.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_notifications.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> GetManagedNotificationChildEventResponse:
         import capo_notifications.types.managed_notification_child_event
 
         out["content"] = (
-            capo_notifications.types.managed_notification_child_event.deserialize_json(
+            capo_notifications.types.managed_notification_child_event._deserialize_json(
                 data["content"]
             )
         )

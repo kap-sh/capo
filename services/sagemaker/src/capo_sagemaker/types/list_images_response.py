@@ -17,12 +17,12 @@ class ListImagesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListImagesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListImagesResponse:
     out: ListImagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Images") is not None:
         import capo_sagemaker.types.images
 
-        out["images"] = capo_sagemaker.types.images.deserialize_aws_json_1_1(
+        out["images"] = capo_sagemaker.types.images._deserialize_aws_json_1_1(
             data["Images"]
         )
     if data.get("NextToken") is not None:

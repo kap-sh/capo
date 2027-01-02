@@ -21,21 +21,21 @@ class DisassociatePhoneNumbersFromVoiceConnectorGroupRequest(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: DisassociatePhoneNumbersFromVoiceConnectorGroupRequest,
 ) -> dict:
     out: dict = {}
     import capo_chime_sdk_voice.types.e164_phone_number_list
 
     out["E164PhoneNumbers"] = (
-        capo_chime_sdk_voice.types.e164_phone_number_list.serialize_json(
+        capo_chime_sdk_voice.types.e164_phone_number_list._serialize_json(
             value["e164_phone_numbers"]
         )
     )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: DisassociatePhoneNumbersFromVoiceConnectorGroupRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -43,7 +43,7 @@ def redact_sensitive(
         import capo_chime_sdk_voice.types.e164_phone_number_list
 
         out["e164_phone_numbers"] = (
-            capo_chime_sdk_voice.types.e164_phone_number_list.redact_sensitive(
+            capo_chime_sdk_voice.types.e164_phone_number_list._redact_sensitive(
                 value["e164_phone_numbers"]
             )
         )

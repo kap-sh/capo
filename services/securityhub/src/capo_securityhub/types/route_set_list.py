@@ -11,21 +11,21 @@ RouteSetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteSetList) -> list:
+def _serialize_json(value: RouteSetList) -> list:
     import capo_securityhub.types.route_set_details
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.route_set_details.serialize_json(item))
+        out.append(capo_securityhub.types.route_set_details._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RouteSetList:
+def _deserialize_json(data: list) -> RouteSetList:
     import capo_securityhub.types.route_set_details
 
     out: RouteSetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.route_set_details.deserialize_json(item))
+        out.append(capo_securityhub.types.route_set_details._deserialize_json(item))
     return out

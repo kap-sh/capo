@@ -25,7 +25,7 @@ class RoadSnapTracePoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoadSnapTracePoint) -> dict:
+def _serialize_json(value: RoadSnapTracePoint) -> dict:
     out: dict = {}
     out["Heading"] = (
         "NaN"
@@ -38,7 +38,7 @@ def serialize_json(value: RoadSnapTracePoint) -> dict:
     )
     import capo_geo_routes.types.position
 
-    out["Position"] = capo_geo_routes.types.position.serialize_json(value["position"])
+    out["Position"] = capo_geo_routes.types.position._serialize_json(value["position"])
     out["Speed"] = (
         "NaN"
         if value.get("speed", 0) != value.get("speed", 0)
@@ -53,7 +53,7 @@ def serialize_json(value: RoadSnapTracePoint) -> dict:
     return out
 
 
-def redact_sensitive(value: RoadSnapTracePoint) -> dict[str, Any]:
+def _redact_sensitive(value: RoadSnapTracePoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "heading" in value:
         out["heading"] = "*** Sensitive Data Redacted ***"

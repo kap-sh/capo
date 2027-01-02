@@ -19,21 +19,21 @@ class SubmitAutoEvaluationActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubmitAutoEvaluationActionDefinition) -> dict:
+def _serialize_json(value: SubmitAutoEvaluationActionDefinition) -> dict:
     out: dict = {}
     out["EvaluationFormId"] = value["evaluation_form_id"]
     if "participant_selection" in value:
         import capo_connect.types.auto_evaluation_participant_selection
 
         out["ParticipantSelection"] = (
-            capo_connect.types.auto_evaluation_participant_selection.serialize_json(
+            capo_connect.types.auto_evaluation_participant_selection._serialize_json(
                 value["participant_selection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SubmitAutoEvaluationActionDefinition:
+def _deserialize_json(data: dict) -> SubmitAutoEvaluationActionDefinition:
     out: SubmitAutoEvaluationActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationFormId") is not None:
         out["evaluation_form_id"] = data["EvaluationFormId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> SubmitAutoEvaluationActionDefinition:
         import capo_connect.types.auto_evaluation_participant_selection
 
         out["participant_selection"] = (
-            capo_connect.types.auto_evaluation_participant_selection.deserialize_json(
+            capo_connect.types.auto_evaluation_participant_selection._deserialize_json(
                 data["ParticipantSelection"]
             )
         )

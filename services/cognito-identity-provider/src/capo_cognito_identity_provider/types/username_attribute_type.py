@@ -9,9 +9,9 @@ UsernameAttributeType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsernameAttributeType) -> str:
+def _serialize_aws_json_1_1(value: UsernameAttributeType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> UsernameAttributeType:
+def _deserialize_aws_json_1_1(data: str) -> UsernameAttributeType:
     return cast(UsernameAttributeType, data)

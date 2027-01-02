@@ -14,23 +14,23 @@ class AIGuardrailTopicPolicyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIGuardrailTopicPolicyConfig) -> dict:
+def _serialize_json(value: AIGuardrailTopicPolicyConfig) -> dict:
     out: dict = {}
     import capo_qconnect.types.guardrail_topics_config
 
-    out["topicsConfig"] = capo_qconnect.types.guardrail_topics_config.serialize_json(
+    out["topicsConfig"] = capo_qconnect.types.guardrail_topics_config._serialize_json(
         value["topics_config"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AIGuardrailTopicPolicyConfig:
+def _deserialize_json(data: dict) -> AIGuardrailTopicPolicyConfig:
     out: AIGuardrailTopicPolicyConfig = {}  # type: ignore[typeddict-item]
     if data.get("topicsConfig") is not None:
         import capo_qconnect.types.guardrail_topics_config
 
         out["topics_config"] = (
-            capo_qconnect.types.guardrail_topics_config.deserialize_json(
+            capo_qconnect.types.guardrail_topics_config._deserialize_json(
                 data["topicsConfig"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_json(data: dict) -> AIGuardrailTopicPolicyConfig:
     return out
 
 
-def redact_sensitive(value: AIGuardrailTopicPolicyConfig) -> dict[str, Any]:
+def _redact_sensitive(value: AIGuardrailTopicPolicyConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "topics_config" in value:
         import capo_qconnect.types.guardrail_topics_config
 
         out["topics_config"] = (
-            capo_qconnect.types.guardrail_topics_config.redact_sensitive(
+            capo_qconnect.types.guardrail_topics_config._redact_sensitive(
                 value["topics_config"]
             )
         )

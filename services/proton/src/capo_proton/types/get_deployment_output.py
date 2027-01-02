@@ -14,23 +14,23 @@ class GetDeploymentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetDeploymentOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetDeploymentOutput:
     out: GetDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("deployment") is not None:
         import capo_proton.types.deployment
 
-        out["deployment"] = capo_proton.types.deployment.deserialize_aws_json_1_0(
+        out["deployment"] = capo_proton.types.deployment._deserialize_aws_json_1_0(
             data["deployment"]
         )
     return out
 
 
-def redact_sensitive(value: GetDeploymentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetDeploymentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "deployment" in value:
         import capo_proton.types.deployment
 
-        out["deployment"] = capo_proton.types.deployment.redact_sensitive(
+        out["deployment"] = capo_proton.types.deployment._redact_sensitive(
             value["deployment"]
         )
     return out

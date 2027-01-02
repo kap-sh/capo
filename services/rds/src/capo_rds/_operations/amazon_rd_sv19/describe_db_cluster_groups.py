@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterGroupNotFound":
-            raise capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_rds.types.describe_db_cluster_groups_response.DescribeDBClusterGroupsResponse:
     root = fromstring(response.read())
     result = root.find("DescribeDBClusterGroupsResult")
-    out: capo_rds.types.describe_db_cluster_groups_response.DescribeDBClusterGroupsResponse = capo_rds.types.describe_db_cluster_groups_response.deserialize_query(
+    out: capo_rds.types.describe_db_cluster_groups_response.DescribeDBClusterGroupsResponse = capo_rds.types.describe_db_cluster_groups_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_rds.types.describe_db_cluster_groups_response.DescribeDBClusterGroupsResponse:
     root = fromstring(await response.aread())
     result = root.find("DescribeDBClusterGroupsResult")
-    out: capo_rds.types.describe_db_cluster_groups_response.DescribeDBClusterGroupsResponse = capo_rds.types.describe_db_cluster_groups_response.deserialize_query(
+    out: capo_rds.types.describe_db_cluster_groups_response.DescribeDBClusterGroupsResponse = capo_rds.types.describe_db_cluster_groups_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -111,7 +111,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBClusterGroups"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_db_cluster_groups_message.serialize_query(input_, pairs, "")
+    capo_rds.types.describe_db_cluster_groups_message._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

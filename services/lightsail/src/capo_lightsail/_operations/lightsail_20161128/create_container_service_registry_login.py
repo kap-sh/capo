@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_lightsail.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_lightsail.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_lightsail.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_lightsail.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_lightsail.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_lightsail.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RegionSetupInProgressException":
-            raise capo_lightsail.errors.region_setup_in_progress_exception.RegionSetupInProgressException.from_aws_json_1_1(
+            raise capo_lightsail.errors.region_setup_in_progress_exception.RegionSetupInProgressException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_lightsail.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_lightsail.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnauthenticatedException":
-            raise capo_lightsail.errors.unauthenticated_exception.UnauthenticatedException.from_aws_json_1_1(
+            raise capo_lightsail.errors.unauthenticated_exception.UnauthenticatedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_lightsail.types.create_container_service_registry_login_result.CreateContainerServiceRegistryLoginResult:
-    out: capo_lightsail.types.create_container_service_registry_login_result.CreateContainerServiceRegistryLoginResult = capo_lightsail.types.create_container_service_registry_login_result.deserialize_aws_json_1_1(
+    out: capo_lightsail.types.create_container_service_registry_login_result.CreateContainerServiceRegistryLoginResult = capo_lightsail.types.create_container_service_registry_login_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -74,7 +74,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lightsail.types.create_container_service_registry_login_result.CreateContainerServiceRegistryLoginResult:
-    out: capo_lightsail.types.create_container_service_registry_login_result.CreateContainerServiceRegistryLoginResult = capo_lightsail.types.create_container_service_registry_login_result.deserialize_aws_json_1_1(
+    out: capo_lightsail.types.create_container_service_registry_login_result.CreateContainerServiceRegistryLoginResult = capo_lightsail.types.create_container_service_registry_login_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Lightsail_20161128.CreateContainerServiceRegistryLogin"
     body: bytes | None = json.dumps(
-        capo_lightsail.types.create_container_service_registry_login_request.serialize_aws_json_1_1(
+        capo_lightsail.types.create_container_service_registry_login_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

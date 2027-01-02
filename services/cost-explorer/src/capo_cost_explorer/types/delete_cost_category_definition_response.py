@@ -17,7 +17,7 @@ class DeleteCostCategoryDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteCostCategoryDefinitionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteCostCategoryDefinitionResponse:
     out: DeleteCostCategoryDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CostCategoryArn") is not None:
         out["cost_category_arn"] = data["CostCategoryArn"]

@@ -16,13 +16,13 @@ class InstanceNetworkPerformanceOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceNetworkPerformanceOptionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: InstanceNetworkPerformanceOptionsRequest) -> dict:
     out: dict = {}
     if "bandwidth_weighting" in value:
         import capo_workspaces_instances.types.bandwidth_weighting_enum
 
         out["BandwidthWeighting"] = (
-            capo_workspaces_instances.types.bandwidth_weighting_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.bandwidth_weighting_enum._serialize_aws_json_1_0(
                 value["bandwidth_weighting"]
             )
         )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_0(value: InstanceNetworkPerformanceOptionsRequest) -> d
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstanceNetworkPerformanceOptionsRequest) -> dict:
+def _serialize_cbor(value: InstanceNetworkPerformanceOptionsRequest) -> dict:
     out: dict = {}
     if "bandwidth_weighting" in value:
         import capo_workspaces_instances.types.bandwidth_weighting_enum
 
         out["BandwidthWeighting"] = (
-            capo_workspaces_instances.types.bandwidth_weighting_enum.serialize_cbor(
+            capo_workspaces_instances.types.bandwidth_weighting_enum._serialize_cbor(
                 value["bandwidth_weighting"]
             )
         )

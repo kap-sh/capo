@@ -19,13 +19,13 @@ class GetPartnerAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPartnerAccountResponse:
+def _deserialize_json(data: dict) -> GetPartnerAccountResponse:
     out: GetPartnerAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Sidewalk") is not None:
         import capo_iot_wireless.types.sidewalk_account_info_with_fingerprint
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_account_info_with_fingerprint.deserialize_json(
+            capo_iot_wireless.types.sidewalk_account_info_with_fingerprint._deserialize_json(
                 data["Sidewalk"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> GetPartnerAccountResponse:
     return out
 
 
-def redact_sensitive(value: GetPartnerAccountResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPartnerAccountResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sidewalk" in value:
         import capo_iot_wireless.types.sidewalk_account_info_with_fingerprint
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_account_info_with_fingerprint.redact_sensitive(
+            capo_iot_wireless.types.sidewalk_account_info_with_fingerprint._redact_sensitive(
                 value["sidewalk"]
             )
         )

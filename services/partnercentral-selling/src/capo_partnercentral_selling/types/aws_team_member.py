@@ -24,7 +24,7 @@ class AwsTeamMember(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsTeamMember:
+def _deserialize_aws_json_1_0(data: dict) -> AwsTeamMember:
     out: AwsTeamMember = {}  # type: ignore[typeddict-item]
     if data.get("Email") is not None:
         out["email"] = data["Email"]
@@ -36,14 +36,14 @@ def deserialize_aws_json_1_0(data: dict) -> AwsTeamMember:
         import capo_partnercentral_selling.types.aws_member_business_title
 
         out["business_title"] = (
-            capo_partnercentral_selling.types.aws_member_business_title.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_member_business_title._deserialize_aws_json_1_0(
                 data["BusinessTitle"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AwsTeamMember) -> dict[str, Any]:
+def _redact_sensitive(value: AwsTeamMember) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

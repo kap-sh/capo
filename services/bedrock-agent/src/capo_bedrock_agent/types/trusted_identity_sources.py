@@ -11,18 +11,18 @@ TrustedIdentitySources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustedIdentitySources) -> list:
+def _serialize_json(value: TrustedIdentitySources) -> list:
     import capo_bedrock_agent.types.trusted_identity_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent.types.trusted_identity_source.serialize_json(item)
+            capo_bedrock_agent.types.trusted_identity_source._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> TrustedIdentitySources:
+def _deserialize_json(data: list) -> TrustedIdentitySources:
     import capo_bedrock_agent.types.trusted_identity_source
 
     out: TrustedIdentitySources = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> TrustedIdentitySources:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.trusted_identity_source.deserialize_json(item)
+            capo_bedrock_agent.types.trusted_identity_source._deserialize_json(item)
         )
     return out

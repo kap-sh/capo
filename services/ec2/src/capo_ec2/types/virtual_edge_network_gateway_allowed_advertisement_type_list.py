@@ -13,7 +13,7 @@ VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -23,12 +23,12 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type
 
-        capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type.serialize_ec2_query(
+        capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList:
     import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type
@@ -36,14 +36,14 @@ def deserialize_ec2_query(
     out: VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList:
     import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type
@@ -51,7 +51,7 @@ def deserialize_ec2_query_flat(
     out: VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type._deserialize_ec2_query(
                 child
             )
         )

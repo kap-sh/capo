@@ -14,14 +14,14 @@ class KbTemplateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KbTemplateConfiguration) -> dict:
+def _serialize_json(value: KbTemplateConfiguration) -> dict:
     out: dict = {}
     if "template" in value:
         out["template"] = value["template"]
     return out
 
 
-def deserialize_json(data: dict) -> KbTemplateConfiguration:
+def _deserialize_json(data: dict) -> KbTemplateConfiguration:
     out: KbTemplateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("template") is not None:
         out["template"] = data["template"]

@@ -14,12 +14,12 @@ class RdsSalSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsSalSettings) -> dict:
+def _serialize_json(value: RdsSalSettings) -> dict:
     out: dict = {}
     import capo_license_manager_user_subscriptions.types.credentials_provider
 
     out["RdsSalCredentialsProvider"] = (
-        capo_license_manager_user_subscriptions.types.credentials_provider.serialize_json(
+        capo_license_manager_user_subscriptions.types.credentials_provider._serialize_json(
             value["rds_sal_credentials_provider"]
         )
     )

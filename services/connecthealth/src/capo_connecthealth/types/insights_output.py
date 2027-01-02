@@ -14,7 +14,7 @@ class InsightsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightsOutput:
+def _deserialize_json(data: dict) -> InsightsOutput:
     out: InsightsOutput = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:
         out["uri"] = data["uri"]

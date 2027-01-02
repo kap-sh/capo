@@ -26,13 +26,13 @@ class TestIdentityProviderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestIdentityProviderRequest) -> dict:
+def _serialize_aws_json_1_1(value: TestIdentityProviderRequest) -> dict:
     out: dict = {}
     out["ServerId"] = value["server_id"]
     if "server_protocol" in value:
         import capo_transfer.types.protocol
 
-        out["ServerProtocol"] = capo_transfer.types.protocol.serialize_aws_json_1_1(
+        out["ServerProtocol"] = capo_transfer.types.protocol._serialize_aws_json_1_1(
             value["server_protocol"]
         )
     if "source_ip" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: TestIdentityProviderRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: TestIdentityProviderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: TestIdentityProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_password" in value:
         out["user_password"] = "*** Sensitive Data Redacted ***"

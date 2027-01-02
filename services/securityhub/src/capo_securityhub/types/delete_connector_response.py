@@ -16,13 +16,13 @@ class DeleteConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteConnectorResponse:
+def _deserialize_json(data: dict) -> DeleteConnectorResponse:
     out: DeleteConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("EnablementStatus") is not None:
         import capo_securityhub.types.cspm_enablement_status
 
         out["enablement_status"] = (
-            capo_securityhub.types.cspm_enablement_status.deserialize_json(
+            capo_securityhub.types.cspm_enablement_status._deserialize_json(
                 data["EnablementStatus"]
             )
         )

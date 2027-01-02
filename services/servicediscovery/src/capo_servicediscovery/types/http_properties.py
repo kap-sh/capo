@@ -14,7 +14,7 @@ class HttpProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HttpProperties:
+def _deserialize_aws_json_1_1(data: dict) -> HttpProperties:
     out: HttpProperties = {}  # type: ignore[typeddict-item]
     if data.get("HttpName") is not None:
         out["http_name"] = data["HttpName"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> HttpProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> HttpProperties:
+def _deserialize_cbor(data: dict) -> HttpProperties:
     out: HttpProperties = {}  # type: ignore[typeddict-item]
     if data.get("HttpName") is not None:
         out["http_name"] = data["HttpName"]

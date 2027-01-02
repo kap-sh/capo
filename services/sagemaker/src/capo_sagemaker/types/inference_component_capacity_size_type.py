@@ -9,9 +9,9 @@ InferenceComponentCapacitySizeType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentCapacitySizeType) -> str:
+def _serialize_aws_json_1_1(value: InferenceComponentCapacitySizeType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InferenceComponentCapacitySizeType:
+def _deserialize_aws_json_1_1(data: str) -> InferenceComponentCapacitySizeType:
     return cast(InferenceComponentCapacitySizeType, data)

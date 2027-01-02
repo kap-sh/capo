@@ -11,20 +11,20 @@ InferenceOperationConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceOperationConfigurations) -> list:
+def _serialize_json(value: InferenceOperationConfigurations) -> list:
     import capo_bedrock_agentcore_control.types.inference_operation_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.inference_operation_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.inference_operation_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> InferenceOperationConfigurations:
+def _deserialize_json(data: list) -> InferenceOperationConfigurations:
     import capo_bedrock_agentcore_control.types.inference_operation_configuration
 
     out: InferenceOperationConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> InferenceOperationConfigurations:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.inference_operation_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.inference_operation_configuration._deserialize_json(
                 item
             )
         )

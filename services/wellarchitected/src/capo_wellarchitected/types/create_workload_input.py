@@ -89,7 +89,7 @@ class CreateWorkloadInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkloadInput) -> dict:
+def _serialize_json(value: CreateWorkloadInput) -> dict:
     out: dict = {}
     if "workload_name" in value:
         out["WorkloadName"] = value["workload_name"]
@@ -99,7 +99,7 @@ def serialize_json(value: CreateWorkloadInput) -> dict:
         import capo_wellarchitected.types.workload_environment
 
         out["Environment"] = (
-            capo_wellarchitected.types.workload_environment.serialize_json(
+            capo_wellarchitected.types.workload_environment._serialize_json(
                 value["environment"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: CreateWorkloadInput) -> dict:
         import capo_wellarchitected.types.workload_account_ids
 
         out["AccountIds"] = (
-            capo_wellarchitected.types.workload_account_ids.serialize_json(
+            capo_wellarchitected.types.workload_account_ids._serialize_json(
                 value["account_ids"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: CreateWorkloadInput) -> dict:
         import capo_wellarchitected.types.workload_aws_regions
 
         out["AwsRegions"] = (
-            capo_wellarchitected.types.workload_aws_regions.serialize_json(
+            capo_wellarchitected.types.workload_aws_regions._serialize_json(
                 value["aws_regions"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: CreateWorkloadInput) -> dict:
         import capo_wellarchitected.types.workload_non_aws_regions
 
         out["NonAwsRegions"] = (
-            capo_wellarchitected.types.workload_non_aws_regions.serialize_json(
+            capo_wellarchitected.types.workload_non_aws_regions._serialize_json(
                 value["non_aws_regions"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: CreateWorkloadInput) -> dict:
         import capo_wellarchitected.types.workload_pillar_priorities
 
         out["PillarPriorities"] = (
-            capo_wellarchitected.types.workload_pillar_priorities.serialize_json(
+            capo_wellarchitected.types.workload_pillar_priorities._serialize_json(
                 value["pillar_priorities"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_json(value: CreateWorkloadInput) -> dict:
     if "lenses" in value:
         import capo_wellarchitected.types.workload_lenses
 
-        out["Lenses"] = capo_wellarchitected.types.workload_lenses.serialize_json(
+        out["Lenses"] = capo_wellarchitected.types.workload_lenses._serialize_json(
             value["lenses"]
         )
     if "notes" in value:
@@ -156,12 +156,12 @@ def serialize_json(value: CreateWorkloadInput) -> dict:
     if "tags" in value:
         import capo_wellarchitected.types.tag_map
 
-        out["Tags"] = capo_wellarchitected.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_wellarchitected.types.tag_map._serialize_json(value["tags"])
     if "discovery_config" in value:
         import capo_wellarchitected.types.workload_discovery_config
 
         out["DiscoveryConfig"] = (
-            capo_wellarchitected.types.workload_discovery_config.serialize_json(
+            capo_wellarchitected.types.workload_discovery_config._serialize_json(
                 value["discovery_config"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_json(value: CreateWorkloadInput) -> dict:
         import capo_wellarchitected.types.workload_applications
 
         out["Applications"] = (
-            capo_wellarchitected.types.workload_applications.serialize_json(
+            capo_wellarchitected.types.workload_applications._serialize_json(
                 value["applications"]
             )
         )
@@ -177,7 +177,7 @@ def serialize_json(value: CreateWorkloadInput) -> dict:
         import capo_wellarchitected.types.workload_profile_arns
 
         out["ProfileArns"] = (
-            capo_wellarchitected.types.workload_profile_arns.serialize_json(
+            capo_wellarchitected.types.workload_profile_arns._serialize_json(
                 value["profile_arns"]
             )
         )
@@ -185,7 +185,7 @@ def serialize_json(value: CreateWorkloadInput) -> dict:
         import capo_wellarchitected.types.review_template_arns
 
         out["ReviewTemplateArns"] = (
-            capo_wellarchitected.types.review_template_arns.serialize_json(
+            capo_wellarchitected.types.review_template_arns._serialize_json(
                 value["review_template_arns"]
             )
         )
@@ -193,7 +193,7 @@ def serialize_json(value: CreateWorkloadInput) -> dict:
         import capo_wellarchitected.types.workload_jira_configuration_input
 
         out["JiraConfiguration"] = (
-            capo_wellarchitected.types.workload_jira_configuration_input.serialize_json(
+            capo_wellarchitected.types.workload_jira_configuration_input._serialize_json(
                 value["jira_configuration"]
             )
         )

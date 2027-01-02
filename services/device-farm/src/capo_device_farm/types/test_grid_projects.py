@@ -11,7 +11,7 @@ TestGridProjects: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TestGridProjects:
+def _deserialize_aws_json_1_1(data: list) -> TestGridProjects:
     import capo_device_farm.types.test_grid_project
 
     out: TestGridProjects = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> TestGridProjects:
         if item is None:
             continue
         out.append(
-            capo_device_farm.types.test_grid_project.deserialize_aws_json_1_1(item)
+            capo_device_farm.types.test_grid_project._deserialize_aws_json_1_1(item)
         )
     return out

@@ -32,7 +32,7 @@ class GlobalClusterMember(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalClusterMember:
+def _deserialize_query(el: Element) -> GlobalClusterMember:
     out: GlobalClusterMember = {}  # type: ignore[typeddict-item]
     child_db_cluster_arn = el.find("DBClusterArn")
     if child_db_cluster_arn is not None:
@@ -41,7 +41,7 @@ def deserialize_query(el: Element) -> GlobalClusterMember:
     if child_readers is not None:
         import capo_rds.types.readers_arn_list
 
-        out["readers"] = capo_rds.types.readers_arn_list.deserialize_query(
+        out["readers"] = capo_rds.types.readers_arn_list._deserialize_query(
             child_readers
         )
     child_is_writer = el.find("IsWriter")
@@ -52,7 +52,7 @@ def deserialize_query(el: Element) -> GlobalClusterMember:
         import capo_rds.types.write_forwarding_status
 
         out["global_write_forwarding_status"] = (
-            capo_rds.types.write_forwarding_status.deserialize_query(
+            capo_rds.types.write_forwarding_status._deserialize_query(
                 child_global_write_forwarding_status
             )
         )
@@ -61,7 +61,7 @@ def deserialize_query(el: Element) -> GlobalClusterMember:
         import capo_rds.types.global_cluster_member_synchronization_status
 
         out["synchronization_status"] = (
-            capo_rds.types.global_cluster_member_synchronization_status.deserialize_query(
+            capo_rds.types.global_cluster_member_synchronization_status._deserialize_query(
                 child_synchronization_status
             )
         )

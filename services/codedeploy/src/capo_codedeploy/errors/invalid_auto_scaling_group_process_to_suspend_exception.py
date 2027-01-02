@@ -17,7 +17,7 @@ class InvalidAutoScalingGroupProcessToSuspendException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> InvalidAutoScalingGroupProcessToSuspendException_:
     out: InvalidAutoScalingGroupProcessToSuspendException_ = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InvalidAutoScalingGroupProcessToSuspendException_:
+def _deserialize_cbor(data: dict) -> InvalidAutoScalingGroupProcessToSuspendException_:
     out: InvalidAutoScalingGroupProcessToSuspendException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -57,13 +57,13 @@ class InvalidAutoScalingGroupProcessToSuspendException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidAutoScalingGroupProcessToSuspendException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidAutoScalingGroupProcessToSuspendException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

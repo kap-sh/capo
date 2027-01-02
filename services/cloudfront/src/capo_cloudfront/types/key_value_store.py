@@ -27,7 +27,7 @@ class KeyValueStore(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> KeyValueStore:
+def _deserialize_xml(el: Element) -> KeyValueStore:
     out: KeyValueStore = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -56,7 +56,7 @@ def deserialize_xml(el: Element) -> KeyValueStore:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:

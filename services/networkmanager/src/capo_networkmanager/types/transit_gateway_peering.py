@@ -24,12 +24,12 @@ class TransitGatewayPeering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransitGatewayPeering:
+def _deserialize_json(data: dict) -> TransitGatewayPeering:
     out: TransitGatewayPeering = {}  # type: ignore[typeddict-item]
     if data.get("Peering") is not None:
         import capo_networkmanager.types.peering
 
-        out["peering"] = capo_networkmanager.types.peering.deserialize_json(
+        out["peering"] = capo_networkmanager.types.peering._deserialize_json(
             data["Peering"]
         )
     if data.get("TransitGatewayArn") is not None:

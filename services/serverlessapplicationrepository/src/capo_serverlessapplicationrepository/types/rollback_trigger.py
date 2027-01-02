@@ -16,7 +16,7 @@ class RollbackTrigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RollbackTrigger) -> dict:
+def _serialize_json(value: RollbackTrigger) -> dict:
     out: dict = {}
     if "arn" in value:
         out["arn"] = value["arn"]

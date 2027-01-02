@@ -28,7 +28,7 @@ class GetRecordsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRecordsInput) -> dict:
+def _serialize_aws_json_1_1(value: GetRecordsInput) -> dict:
     out: dict = {}
     out["ShardIterator"] = value["shard_iterator"]
     if "limit" in value:

@@ -17,12 +17,12 @@ class DescribeUsersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeUsersResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeUsersResult:
     out: DescribeUsersResult = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:
         import capo_appstream.types.user_list
 
-        out["users"] = capo_appstream.types.user_list.deserialize_aws_json_1_1(
+        out["users"] = capo_appstream.types.user_list._deserialize_aws_json_1_1(
             data["Users"]
         )
     if data.get("NextToken") is not None:
@@ -31,21 +31,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUsersResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeUsersResult:
+def _deserialize_cbor(data: dict) -> DescribeUsersResult:
     out: DescribeUsersResult = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:
         import capo_appstream.types.user_list
 
-        out["users"] = capo_appstream.types.user_list.deserialize_cbor(data["Users"])
+        out["users"] = capo_appstream.types.user_list._deserialize_cbor(data["Users"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out
 
 
-def redact_sensitive(value: DescribeUsersResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeUsersResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:
         import capo_appstream.types.user_list
 
-        out["users"] = capo_appstream.types.user_list.redact_sensitive(value["users"])
+        out["users"] = capo_appstream.types.user_list._redact_sensitive(value["users"])
     return out

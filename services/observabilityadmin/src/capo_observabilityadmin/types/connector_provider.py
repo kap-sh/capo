@@ -6,5 +6,5 @@ ConnectorProvider: TypeAlias = Literal["AZURE",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ConnectorProvider:
+def _deserialize_json(data: str) -> ConnectorProvider:
     return cast(ConnectorProvider, data)

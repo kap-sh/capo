@@ -17,7 +17,7 @@ class CreateTimelineEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTimelineEventOutput:
+def _deserialize_json(data: dict) -> CreateTimelineEventOutput:
     out: CreateTimelineEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("incidentRecordArn") is not None:
         out["incident_record_arn"] = data["incidentRecordArn"]

@@ -11,20 +11,20 @@ MediaInsightsPipelineConfigurationElements: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaInsightsPipelineConfigurationElements) -> list:
+def _serialize_json(value: MediaInsightsPipelineConfigurationElements) -> list:
     import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element
 
     out: list = []
     for item in value:
         out.append(
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element.serialize_json(
+            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> MediaInsightsPipelineConfigurationElements:
+def _deserialize_json(data: list) -> MediaInsightsPipelineConfigurationElements:
     import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element
 
     out: MediaInsightsPipelineConfigurationElements = []
@@ -32,18 +32,18 @@ def deserialize_json(data: list) -> MediaInsightsPipelineConfigurationElements:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: MediaInsightsPipelineConfigurationElements) -> list[Any]:
+def _redact_sensitive(value: MediaInsightsPipelineConfigurationElements) -> list[Any]:
     import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element
 
     return [
-        capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element.redact_sensitive(
+        capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_element._redact_sensitive(
             item
         )
         for item in value

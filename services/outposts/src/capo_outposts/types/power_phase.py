@@ -9,9 +9,9 @@ PowerPhase: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PowerPhase) -> str:
+def _serialize_json(value: PowerPhase) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PowerPhase:
+def _deserialize_json(data: str) -> PowerPhase:
     return cast(PowerPhase, data)

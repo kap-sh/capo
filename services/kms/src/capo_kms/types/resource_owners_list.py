@@ -11,10 +11,10 @@ ResourceOwnersList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceOwnersList) -> list:
+def _serialize_aws_json_1_1(value: ResourceOwnersList) -> list:
     import capo_kms.types.resource_owner_type
 
     out: list = []
     for item in value:
-        out.append(capo_kms.types.resource_owner_type.serialize_aws_json_1_1(item))
+        out.append(capo_kms.types.resource_owner_type._serialize_aws_json_1_1(item))
     return out

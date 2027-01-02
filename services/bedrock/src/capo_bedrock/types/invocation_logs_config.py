@@ -24,13 +24,13 @@ class InvocationLogsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationLogsConfig) -> dict:
+def _serialize_json(value: InvocationLogsConfig) -> dict:
     out: dict = {}
     out["usePromptResponse"] = value.get("use_prompt_response", False)
     import capo_bedrock.types.invocation_log_source
 
     out["invocationLogSource"] = (
-        capo_bedrock.types.invocation_log_source.serialize_json(
+        capo_bedrock.types.invocation_log_source._serialize_json(
             value["invocation_log_source"]
         )
     )
@@ -38,14 +38,14 @@ def serialize_json(value: InvocationLogsConfig) -> dict:
         import capo_bedrock.types.request_metadata_filters
 
         out["requestMetadataFilters"] = (
-            capo_bedrock.types.request_metadata_filters.serialize_json(
+            capo_bedrock.types.request_metadata_filters._serialize_json(
                 value["request_metadata_filters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InvocationLogsConfig:
+def _deserialize_json(data: dict) -> InvocationLogsConfig:
     out: InvocationLogsConfig = {}  # type: ignore[typeddict-item]
     if data.get("usePromptResponse") is not None:
         out["use_prompt_response"] = data["usePromptResponse"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> InvocationLogsConfig:
         import capo_bedrock.types.invocation_log_source
 
         out["invocation_log_source"] = (
-            capo_bedrock.types.invocation_log_source.deserialize_json(
+            capo_bedrock.types.invocation_log_source._deserialize_json(
                 data["invocationLogSource"]
             )
         )
@@ -65,20 +65,20 @@ def deserialize_json(data: dict) -> InvocationLogsConfig:
         import capo_bedrock.types.request_metadata_filters
 
         out["request_metadata_filters"] = (
-            capo_bedrock.types.request_metadata_filters.deserialize_json(
+            capo_bedrock.types.request_metadata_filters._deserialize_json(
                 data["requestMetadataFilters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InvocationLogsConfig) -> dict[str, Any]:
+def _redact_sensitive(value: InvocationLogsConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_metadata_filters" in value:
         import capo_bedrock.types.request_metadata_filters
 
         out["request_metadata_filters"] = (
-            capo_bedrock.types.request_metadata_filters.redact_sensitive(
+            capo_bedrock.types.request_metadata_filters._redact_sensitive(
                 value["request_metadata_filters"]
             )
         )

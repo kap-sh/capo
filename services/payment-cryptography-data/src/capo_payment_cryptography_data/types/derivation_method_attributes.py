@@ -50,7 +50,7 @@ DerivationMethodAttributes: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DerivationMethodAttributes) -> dict:
+def _serialize_json(value: DerivationMethodAttributes) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DerivationMethodAttributes: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -59,7 +59,7 @@ def serialize_json(value: DerivationMethodAttributes) -> dict:
         import capo_payment_cryptography_data.types.emv_common_attributes
 
         return {
-            "EmvCommon": capo_payment_cryptography_data.types.emv_common_attributes.serialize_json(
+            "EmvCommon": capo_payment_cryptography_data.types.emv_common_attributes._serialize_json(
                 value["EmvCommon"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: DerivationMethodAttributes) -> dict:
         import capo_payment_cryptography_data.types.amex_attributes
 
         return {
-            "Amex": capo_payment_cryptography_data.types.amex_attributes.serialize_json(
+            "Amex": capo_payment_cryptography_data.types.amex_attributes._serialize_json(
                 value["Amex"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: DerivationMethodAttributes) -> dict:
         import capo_payment_cryptography_data.types.visa_attributes
 
         return {
-            "Visa": capo_payment_cryptography_data.types.visa_attributes.serialize_json(
+            "Visa": capo_payment_cryptography_data.types.visa_attributes._serialize_json(
                 value["Visa"]
             )
         }
@@ -83,7 +83,7 @@ def serialize_json(value: DerivationMethodAttributes) -> dict:
         import capo_payment_cryptography_data.types.emv2000_attributes
 
         return {
-            "Emv2000": capo_payment_cryptography_data.types.emv2000_attributes.serialize_json(
+            "Emv2000": capo_payment_cryptography_data.types.emv2000_attributes._serialize_json(
                 value["Emv2000"]
             )
         }
@@ -91,7 +91,7 @@ def serialize_json(value: DerivationMethodAttributes) -> dict:
         import capo_payment_cryptography_data.types.master_card_attributes
 
         return {
-            "Mastercard": capo_payment_cryptography_data.types.master_card_attributes.serialize_json(
+            "Mastercard": capo_payment_cryptography_data.types.master_card_attributes._serialize_json(
                 value["Mastercard"]
             )
         }
@@ -99,13 +99,13 @@ def serialize_json(value: DerivationMethodAttributes) -> dict:
         raise SerializationError("DerivationMethodAttributes: no variant present")
 
 
-def redact_sensitive(value: DerivationMethodAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: DerivationMethodAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "EmvCommon" in value:
         import capo_payment_cryptography_data.types.emv_common_attributes
 
         out["EmvCommon"] = (
-            capo_payment_cryptography_data.types.emv_common_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.emv_common_attributes._redact_sensitive(
                 value["EmvCommon"]
             )
         )
@@ -113,7 +113,7 @@ def redact_sensitive(value: DerivationMethodAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.amex_attributes
 
         out["Amex"] = (
-            capo_payment_cryptography_data.types.amex_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.amex_attributes._redact_sensitive(
                 value["Amex"]
             )
         )
@@ -121,7 +121,7 @@ def redact_sensitive(value: DerivationMethodAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.visa_attributes
 
         out["Visa"] = (
-            capo_payment_cryptography_data.types.visa_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.visa_attributes._redact_sensitive(
                 value["Visa"]
             )
         )
@@ -129,7 +129,7 @@ def redact_sensitive(value: DerivationMethodAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.emv2000_attributes
 
         out["Emv2000"] = (
-            capo_payment_cryptography_data.types.emv2000_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.emv2000_attributes._redact_sensitive(
                 value["Emv2000"]
             )
         )
@@ -137,7 +137,7 @@ def redact_sensitive(value: DerivationMethodAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.master_card_attributes
 
         out["Mastercard"] = (
-            capo_payment_cryptography_data.types.master_card_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.master_card_attributes._redact_sensitive(
                 value["Mastercard"]
             )
         )

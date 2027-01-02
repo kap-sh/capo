@@ -10,9 +10,9 @@ GlobalConfigurationInputEndAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlobalConfigurationInputEndAction) -> str:
+def _serialize_json(value: GlobalConfigurationInputEndAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GlobalConfigurationInputEndAction:
+def _deserialize_json(data: str) -> GlobalConfigurationInputEndAction:
     return cast(GlobalConfigurationInputEndAction, data)

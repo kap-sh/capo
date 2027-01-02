@@ -9,21 +9,21 @@ SchemaFacetList: TypeAlias = list["capo_clouddirectory.types.schema_facet.Schema
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaFacetList) -> list:
+def _serialize_json(value: SchemaFacetList) -> list:
     import capo_clouddirectory.types.schema_facet
 
     out: list = []
     for item in value:
-        out.append(capo_clouddirectory.types.schema_facet.serialize_json(item))
+        out.append(capo_clouddirectory.types.schema_facet._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SchemaFacetList:
+def _deserialize_json(data: list) -> SchemaFacetList:
     import capo_clouddirectory.types.schema_facet
 
     out: SchemaFacetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_clouddirectory.types.schema_facet.deserialize_json(item))
+        out.append(capo_clouddirectory.types.schema_facet._deserialize_json(item))
     return out

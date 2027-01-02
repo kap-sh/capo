@@ -35,12 +35,12 @@ class EmvEncryptionAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmvEncryptionAttributes) -> dict:
+def _serialize_json(value: EmvEncryptionAttributes) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.emv_major_key_derivation_mode
 
     out["MajorKeyDerivationMode"] = (
-        capo_payment_cryptography_data.types.emv_major_key_derivation_mode.serialize_json(
+        capo_payment_cryptography_data.types.emv_major_key_derivation_mode._serialize_json(
             value["major_key_derivation_mode"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_json(value: EmvEncryptionAttributes) -> dict:
         import capo_payment_cryptography_data.types.emv_encryption_mode
 
         out["Mode"] = (
-            capo_payment_cryptography_data.types.emv_encryption_mode.serialize_json(
+            capo_payment_cryptography_data.types.emv_encryption_mode._serialize_json(
                 value["mode"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: EmvEncryptionAttributes) -> dict:
     return out
 
 
-def redact_sensitive(value: EmvEncryptionAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: EmvEncryptionAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:
         out["primary_account_number"] = "*** Sensitive Data Redacted ***"

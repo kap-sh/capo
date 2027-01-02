@@ -8,6 +8,6 @@ class DeleteMembershipOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteMembershipOutput:
+def _deserialize_json(data: dict) -> DeleteMembershipOutput:
     out: DeleteMembershipOutput = {}  # type: ignore[typeddict-item]
     return out

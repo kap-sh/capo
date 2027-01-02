@@ -17,16 +17,16 @@ class SearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFilter) -> dict:
+def _serialize_json(value: SearchFilter) -> dict:
     out: dict = {}
     import capo_elementalinference.types.filter_name
 
-    out["name"] = capo_elementalinference.types.filter_name.serialize_json(
+    out["name"] = capo_elementalinference.types.filter_name._serialize_json(
         value["name"]
     )
     import capo_elementalinference.types.filter_value_list
 
-    out["values"] = capo_elementalinference.types.filter_value_list.serialize_json(
+    out["values"] = capo_elementalinference.types.filter_value_list._serialize_json(
         value["values"]
     )
     return out

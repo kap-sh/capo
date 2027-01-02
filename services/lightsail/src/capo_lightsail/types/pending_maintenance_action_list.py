@@ -11,7 +11,7 @@ PendingMaintenanceActionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PendingMaintenanceActionList:
+def _deserialize_aws_json_1_1(data: list) -> PendingMaintenanceActionList:
     import capo_lightsail.types.pending_maintenance_action
 
     out: PendingMaintenanceActionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PendingMaintenanceActionList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.pending_maintenance_action.deserialize_aws_json_1_1(
+            capo_lightsail.types.pending_maintenance_action._deserialize_aws_json_1_1(
                 item
             )
         )

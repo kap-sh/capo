@@ -29,7 +29,7 @@ class CreateOntologyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateOntologyRequest) -> dict:
+def _serialize_cbor(value: CreateOntologyRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -38,18 +38,18 @@ def serialize_cbor(value: CreateOntologyRequest) -> dict:
         out["description"] = value["description"]
     import capo_context.types.ontology_source_format
 
-    out["sourceFormat"] = capo_context.types.ontology_source_format.serialize_cbor(
+    out["sourceFormat"] = capo_context.types.ontology_source_format._serialize_cbor(
         value["source_format"]
     )
     out["source"] = value["source"]
     if "tags" in value:
         import capo_context.types.tag_map
 
-        out["tags"] = capo_context.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_context.types.tag_map._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateOntologyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOntologyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         out["source"] = "*** Sensitive Data Redacted ***"

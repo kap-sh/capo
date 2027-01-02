@@ -24,21 +24,21 @@ class S3TablesDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3TablesDestinationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: S3TablesDestinationConfiguration) -> dict:
     out: dict = {}
     if "data_freshness_in_seconds" in value:
         out["DataFreshnessInSeconds"] = value["data_freshness_in_seconds"]
     import capo_kinesis.types.dead_letter_queue_s3_configuration
 
     out["DeadLetterQueueS3Configuration"] = (
-        capo_kinesis.types.dead_letter_queue_s3_configuration.serialize_aws_json_1_1(
+        capo_kinesis.types.dead_letter_queue_s3_configuration._serialize_aws_json_1_1(
             value["dead_letter_queue_s3_configuration"]
         )
     )
     import capo_kinesis.types.s3_tables_configuration_list
 
     out["S3TablesConfigurationList"] = (
-        capo_kinesis.types.s3_tables_configuration_list.serialize_aws_json_1_1(
+        capo_kinesis.types.s3_tables_configuration_list._serialize_aws_json_1_1(
             value["s3_tables_configuration_list"]
         )
     )

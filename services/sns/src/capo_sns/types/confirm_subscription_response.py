@@ -16,7 +16,7 @@ class ConfirmSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ConfirmSubscriptionResponse:
+def _deserialize_query(el: Element) -> ConfirmSubscriptionResponse:
     out: ConfirmSubscriptionResponse = {}  # type: ignore[typeddict-item]
     child_subscription_arn = el.find("SubscriptionArn")
     if child_subscription_arn is not None:

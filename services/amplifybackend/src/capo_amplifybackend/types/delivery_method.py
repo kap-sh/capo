@@ -10,9 +10,9 @@ DeliveryMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeliveryMethod) -> str:
+def _serialize_json(value: DeliveryMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DeliveryMethod:
+def _deserialize_json(data: str) -> DeliveryMethod:
     return cast(DeliveryMethod, data)

@@ -11,7 +11,7 @@ StudioLifecycleConfigsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> StudioLifecycleConfigsList:
+def _deserialize_aws_json_1_1(data: list) -> StudioLifecycleConfigsList:
     import capo_sagemaker.types.studio_lifecycle_config_details
 
     out: StudioLifecycleConfigsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> StudioLifecycleConfigsList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.studio_lifecycle_config_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.studio_lifecycle_config_details._deserialize_aws_json_1_1(
                 item
             )
         )

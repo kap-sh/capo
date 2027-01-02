@@ -11,12 +11,12 @@ VariantImportJobItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VariantImportJobItems:
+def _deserialize_json(data: list) -> VariantImportJobItems:
     import capo_omics.types.variant_import_job_item
 
     out: VariantImportJobItems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.variant_import_job_item.deserialize_json(item))
+        out.append(capo_omics.types.variant_import_job_item._deserialize_json(item))
     return out

@@ -11,12 +11,12 @@ ExportJobSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExportJobSummaries:
+def _deserialize_json(data: list) -> ExportJobSummaries:
     import capo_backupsearch.types.export_job_summary
 
     out: ExportJobSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backupsearch.types.export_job_summary.deserialize_json(item))
+        out.append(capo_backupsearch.types.export_job_summary._deserialize_json(item))
     return out

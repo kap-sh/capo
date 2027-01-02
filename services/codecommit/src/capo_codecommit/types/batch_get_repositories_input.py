@@ -14,12 +14,12 @@ class BatchGetRepositoriesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetRepositoriesInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetRepositoriesInput) -> dict:
     out: dict = {}
     import capo_codecommit.types.repository_name_list
 
     out["repositoryNames"] = (
-        capo_codecommit.types.repository_name_list.serialize_aws_json_1_1(
+        capo_codecommit.types.repository_name_list._serialize_aws_json_1_1(
             value["repository_names"]
         )
     )

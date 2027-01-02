@@ -31,7 +31,7 @@ class TopicReviewedAnswer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TopicReviewedAnswer:
+def _deserialize_json(data: dict) -> TopicReviewedAnswer:
     out: TopicReviewedAnswer = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -50,34 +50,34 @@ def deserialize_json(data: dict) -> TopicReviewedAnswer:
     if data.get("Mir") is not None:
         import capo_quicksight.types.topic_ir
 
-        out["mir"] = capo_quicksight.types.topic_ir.deserialize_json(data["Mir"])
+        out["mir"] = capo_quicksight.types.topic_ir._deserialize_json(data["Mir"])
     if data.get("PrimaryVisual") is not None:
         import capo_quicksight.types.topic_visual
 
-        out["primary_visual"] = capo_quicksight.types.topic_visual.deserialize_json(
+        out["primary_visual"] = capo_quicksight.types.topic_visual._deserialize_json(
             data["PrimaryVisual"]
         )
     if data.get("Template") is not None:
         import capo_quicksight.types.topic_template
 
-        out["template"] = capo_quicksight.types.topic_template.deserialize_json(
+        out["template"] = capo_quicksight.types.topic_template._deserialize_json(
             data["Template"]
         )
     return out
 
 
-def redact_sensitive(value: TopicReviewedAnswer) -> dict[str, Any]:
+def _redact_sensitive(value: TopicReviewedAnswer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "question" in value:
         out["question"] = "*** Sensitive Data Redacted ***"
     if "mir" in value:
         import capo_quicksight.types.topic_ir
 
-        out["mir"] = capo_quicksight.types.topic_ir.redact_sensitive(value["mir"])
+        out["mir"] = capo_quicksight.types.topic_ir._redact_sensitive(value["mir"])
     if "primary_visual" in value:
         import capo_quicksight.types.topic_visual
 
-        out["primary_visual"] = capo_quicksight.types.topic_visual.redact_sensitive(
+        out["primary_visual"] = capo_quicksight.types.topic_visual._redact_sensitive(
             value["primary_visual"]
         )
     return out

@@ -17,13 +17,13 @@ class ListServiceQuotaWarningsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListServiceQuotaWarningsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListServiceQuotaWarningsResponse:
     out: ListServiceQuotaWarningsResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceQuotaWarningSummaries") is not None:
         import capo_arc_region_switch.types.service_quota_warning_summary_list
 
         out["service_quota_warning_summaries"] = (
-            capo_arc_region_switch.types.service_quota_warning_summary_list.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.service_quota_warning_summary_list._deserialize_aws_json_1_0(
                 data["serviceQuotaWarningSummaries"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListServiceQuotaWarningsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListServiceQuotaWarningsResponse:
+def _deserialize_cbor(data: dict) -> ListServiceQuotaWarningsResponse:
     out: ListServiceQuotaWarningsResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceQuotaWarningSummaries") is not None:
         import capo_arc_region_switch.types.service_quota_warning_summary_list
 
         out["service_quota_warning_summaries"] = (
-            capo_arc_region_switch.types.service_quota_warning_summary_list.deserialize_cbor(
+            capo_arc_region_switch.types.service_quota_warning_summary_list._deserialize_cbor(
                 data["serviceQuotaWarningSummaries"]
             )
         )

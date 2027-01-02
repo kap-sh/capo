@@ -49,7 +49,7 @@ class ConformancePackStatusDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConformancePackStatusDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ConformancePackStatusDetail:
     out: ConformancePackStatusDetail = {}  # type: ignore[typeddict-item]
     if data.get("ConformancePackName") is not None:
         out["conformance_pack_name"] = data["ConformancePackName"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackStatusDetail:
         import capo_config_service.types.conformance_pack_state
 
         out["conformance_pack_state"] = (
-            capo_config_service.types.conformance_pack_state.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_state._deserialize_aws_json_1_1(
                 data["ConformancePackState"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackStatusDetail:
         import capo_config_service.types.date
 
         out["last_update_requested_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastUpdateRequestedTime"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackStatusDetail:
         import capo_config_service.types.date
 
         out["last_update_completed_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastUpdateCompletedTime"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConformancePackStatusDetail:
         import capo_config_service.types.conformance_pack_type
 
         out["type"] = (
-            capo_config_service.types.conformance_pack_type.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )

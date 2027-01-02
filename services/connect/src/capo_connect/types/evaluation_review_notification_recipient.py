@@ -19,32 +19,32 @@ class EvaluationReviewNotificationRecipient(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationReviewNotificationRecipient) -> dict:
+def _serialize_json(value: EvaluationReviewNotificationRecipient) -> dict:
     out: dict = {}
     import capo_connect.types.evaluation_review_notification_recipient_type
 
     out["Type"] = (
-        capo_connect.types.evaluation_review_notification_recipient_type.serialize_json(
+        capo_connect.types.evaluation_review_notification_recipient_type._serialize_json(
             value["type"]
         )
     )
     import capo_connect.types.evaluation_review_notification_recipient_value
 
     out["Value"] = (
-        capo_connect.types.evaluation_review_notification_recipient_value.serialize_json(
+        capo_connect.types.evaluation_review_notification_recipient_value._serialize_json(
             value["value"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationReviewNotificationRecipient:
+def _deserialize_json(data: dict) -> EvaluationReviewNotificationRecipient:
     out: EvaluationReviewNotificationRecipient = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_connect.types.evaluation_review_notification_recipient_type
 
         out["type"] = (
-            capo_connect.types.evaluation_review_notification_recipient_type.deserialize_json(
+            capo_connect.types.evaluation_review_notification_recipient_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> EvaluationReviewNotificationRecipient:
         import capo_connect.types.evaluation_review_notification_recipient_value
 
         out["value"] = (
-            capo_connect.types.evaluation_review_notification_recipient_value.deserialize_json(
+            capo_connect.types.evaluation_review_notification_recipient_value._deserialize_json(
                 data["Value"]
             )
         )

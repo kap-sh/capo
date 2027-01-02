@@ -9,19 +9,19 @@ Tags: TypeAlias = list["capo_elastic_beanstalk.types.tag.Tag"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Tags, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Tags, pairs: list[tuple[str, str]], prefix: str) -> None:
     import capo_elastic_beanstalk.types.tag
 
     if not value:
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.tag.serialize_query(
+        capo_elastic_beanstalk.types.tag._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: Tags, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_beanstalk.types.tag
@@ -30,4 +30,4 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_beanstalk.types.tag.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_elastic_beanstalk.types.tag._serialize_query(item, pairs, f"{prefix}.{n}")

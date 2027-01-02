@@ -11,7 +11,7 @@ ComplianceSummariesByResourceType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ComplianceSummariesByResourceType:
+def _deserialize_aws_json_1_1(data: list) -> ComplianceSummariesByResourceType:
     import capo_config_service.types.compliance_summary_by_resource_type
 
     out: ComplianceSummariesByResourceType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ComplianceSummariesByResourceType:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.compliance_summary_by_resource_type.deserialize_aws_json_1_1(
+            capo_config_service.types.compliance_summary_by_resource_type._deserialize_aws_json_1_1(
                 item
             )
         )

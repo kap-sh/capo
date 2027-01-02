@@ -28,12 +28,12 @@ class SourceAwsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceAwsConfiguration) -> dict:
+def _serialize_json(value: SourceAwsConfiguration) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     import capo_devops_agent.types.source_account_type
 
-    out["accountType"] = capo_devops_agent.types.source_account_type.serialize_json(
+    out["accountType"] = capo_devops_agent.types.source_account_type._serialize_json(
         value["account_type"]
     )
     out["assumableRoleArn"] = value["assumable_role_arn"]
@@ -45,14 +45,14 @@ def serialize_json(value: SourceAwsConfiguration) -> dict:
         import capo_devops_agent.types.validation_status
 
         out["agentElevatedRoleArnStatus"] = (
-            capo_devops_agent.types.validation_status.serialize_json(
+            capo_devops_agent.types.validation_status._serialize_json(
                 value["agent_elevated_role_arn_status"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SourceAwsConfiguration:
+def _deserialize_json(data: dict) -> SourceAwsConfiguration:
     out: SourceAwsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> SourceAwsConfiguration:
         import capo_devops_agent.types.source_account_type
 
         out["account_type"] = (
-            capo_devops_agent.types.source_account_type.deserialize_json(
+            capo_devops_agent.types.source_account_type._deserialize_json(
                 data["accountType"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> SourceAwsConfiguration:
         import capo_devops_agent.types.validation_status
 
         out["agent_elevated_role_arn_status"] = (
-            capo_devops_agent.types.validation_status.deserialize_json(
+            capo_devops_agent.types.validation_status._deserialize_json(
                 data["agentElevatedRoleArnStatus"]
             )
         )

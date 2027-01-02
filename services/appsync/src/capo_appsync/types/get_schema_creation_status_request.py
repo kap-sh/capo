@@ -14,6 +14,6 @@ class GetSchemaCreationStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSchemaCreationStatusRequest) -> dict:
+def _serialize_json(value: GetSchemaCreationStatusRequest) -> dict:
     out: dict = {}
     return out

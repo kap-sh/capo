@@ -11,9 +11,9 @@ IntelligenceNotificationServiceNameList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IntelligenceNotificationServiceNameList) -> list:
+def _serialize_cbor(value: IntelligenceNotificationServiceNameList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> IntelligenceNotificationServiceNameList:
+def _deserialize_cbor(data: list) -> IntelligenceNotificationServiceNameList:
     return [item for item in data if item is not None]

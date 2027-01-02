@@ -17,15 +17,15 @@ class RemoveTagsFromOnPremisesInstancesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTagsFromOnPremisesInstancesInput) -> dict:
+def _serialize_aws_json_1_1(value: RemoveTagsFromOnPremisesInstancesInput) -> dict:
     out: dict = {}
     import capo_codedeploy.types.tag_list
 
-    out["tags"] = capo_codedeploy.types.tag_list.serialize_aws_json_1_1(value["tags"])
+    out["tags"] = capo_codedeploy.types.tag_list._serialize_aws_json_1_1(value["tags"])
     import capo_codedeploy.types.instance_name_list
 
     out["instanceNames"] = (
-        capo_codedeploy.types.instance_name_list.serialize_aws_json_1_1(
+        capo_codedeploy.types.instance_name_list._serialize_aws_json_1_1(
             value["instance_names"]
         )
     )
@@ -33,14 +33,14 @@ def serialize_aws_json_1_1(value: RemoveTagsFromOnPremisesInstancesInput) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RemoveTagsFromOnPremisesInstancesInput) -> dict:
+def _serialize_cbor(value: RemoveTagsFromOnPremisesInstancesInput) -> dict:
     out: dict = {}
     import capo_codedeploy.types.tag_list
 
-    out["tags"] = capo_codedeploy.types.tag_list.serialize_cbor(value["tags"])
+    out["tags"] = capo_codedeploy.types.tag_list._serialize_cbor(value["tags"])
     import capo_codedeploy.types.instance_name_list
 
-    out["instanceNames"] = capo_codedeploy.types.instance_name_list.serialize_cbor(
+    out["instanceNames"] = capo_codedeploy.types.instance_name_list._serialize_cbor(
         value["instance_names"]
     )
     return out

@@ -9,5 +9,5 @@ ArnList: TypeAlias = list["capo_securityhub.types.non_empty_string.NonEmptyStrin
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArnList) -> list:
+def _serialize_json(value: ArnList) -> list:
     return list(value)

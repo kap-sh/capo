@@ -16,9 +16,9 @@ ContactState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactState) -> str:
+def _serialize_json(value: ContactState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContactState:
+def _deserialize_json(data: str) -> ContactState:
     return cast(ContactState, data)

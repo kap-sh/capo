@@ -25,7 +25,7 @@ IdpMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdpMetadata) -> dict:
+def _serialize_json(value: IdpMetadata) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdpMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_json(value: IdpMetadata) -> dict:
         raise SerializationError("IdpMetadata: no variant present")
 
 
-def deserialize_json(data: dict) -> IdpMetadata:
+def _deserialize_json(data: dict) -> IdpMetadata:
     if data.get("url") is not None:
         return {"url": data["url"]}
     elif data.get("xml") is not None:

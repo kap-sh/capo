@@ -21,7 +21,7 @@ class BatchPutPropertyError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutPropertyError:
+def _deserialize_json(data: dict) -> BatchPutPropertyError:
     out: BatchPutPropertyError = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         out["error_code"] = data["errorCode"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> BatchPutPropertyError:
     if data.get("entry") is not None:
         import capo_iottwinmaker.types.property_value_entry
 
-        out["entry"] = capo_iottwinmaker.types.property_value_entry.deserialize_json(
+        out["entry"] = capo_iottwinmaker.types.property_value_entry._deserialize_json(
             data["entry"]
         )
     else:

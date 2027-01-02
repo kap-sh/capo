@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BranchNotFound":
-            raise capo_rds.errors.branch_not_found_fault.BranchNotFoundFault.from_query(
+            raise capo_rds.errors.branch_not_found_fault.BranchNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidBranchState":
-            raise capo_rds.errors.invalid_branch_state_fault.InvalidBranchStateFault.from_query(
+            raise capo_rds.errors.invalid_branch_state_fault.InvalidBranchStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DeleteBranchResult")
     out: capo_rds.types.delete_branch_result.DeleteBranchResult = (
-        capo_rds.types.delete_branch_result.deserialize_query(
+        capo_rds.types.delete_branch_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -71,7 +71,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DeleteBranchResult")
     out: capo_rds.types.delete_branch_result.DeleteBranchResult = (
-        capo_rds.types.delete_branch_result.deserialize_query(
+        capo_rds.types.delete_branch_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -124,7 +124,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteBranch"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.delete_branch_message.serialize_query(input_, pairs, "")
+    capo_rds.types.delete_branch_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

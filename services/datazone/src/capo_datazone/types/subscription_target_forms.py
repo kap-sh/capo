@@ -11,21 +11,21 @@ SubscriptionTargetForms: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionTargetForms) -> list:
+def _serialize_json(value: SubscriptionTargetForms) -> list:
     import capo_datazone.types.subscription_target_form
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.subscription_target_form.serialize_json(item))
+        out.append(capo_datazone.types.subscription_target_form._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SubscriptionTargetForms:
+def _deserialize_json(data: list) -> SubscriptionTargetForms:
     import capo_datazone.types.subscription_target_form
 
     out: SubscriptionTargetForms = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.subscription_target_form.deserialize_json(item))
+        out.append(capo_datazone.types.subscription_target_form._deserialize_json(item))
     return out

@@ -11,7 +11,7 @@ ServiceNetworkResourceAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceNetworkResourceAssociationList:
+def _deserialize_json(data: list) -> ServiceNetworkResourceAssociationList:
     import capo_vpc_lattice.types.service_network_resource_association_summary
 
     out: ServiceNetworkResourceAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ServiceNetworkResourceAssociationList:
         if item is None:
             continue
         out.append(
-            capo_vpc_lattice.types.service_network_resource_association_summary.deserialize_json(
+            capo_vpc_lattice.types.service_network_resource_association_summary._deserialize_json(
                 item
             )
         )

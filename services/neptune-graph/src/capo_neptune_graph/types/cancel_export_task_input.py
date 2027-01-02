@@ -14,6 +14,6 @@ class CancelExportTaskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelExportTaskInput) -> dict:
+def _serialize_json(value: CancelExportTaskInput) -> dict:
     out: dict = {}
     return out

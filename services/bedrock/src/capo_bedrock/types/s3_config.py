@@ -17,7 +17,7 @@ class S3Config(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Config) -> dict:
+def _serialize_json(value: S3Config) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     if "key_prefix" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: S3Config) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3Config:
+def _deserialize_json(data: dict) -> S3Config:
     out: S3Config = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]

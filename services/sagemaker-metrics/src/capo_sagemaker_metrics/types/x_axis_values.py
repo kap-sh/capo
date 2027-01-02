@@ -9,5 +9,5 @@ XAxisValues: TypeAlias = list["capo_sagemaker_metrics.types.long.Long"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> XAxisValues:
+def _deserialize_json(data: list) -> XAxisValues:
     return [item for item in data if item is not None]

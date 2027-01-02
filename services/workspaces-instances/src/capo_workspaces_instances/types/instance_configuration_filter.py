@@ -20,26 +20,26 @@ class InstanceConfigurationFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceConfigurationFilter) -> dict:
+def _serialize_aws_json_1_0(value: InstanceConfigurationFilter) -> dict:
     out: dict = {}
     import capo_workspaces_instances.types.billing_mode
 
     out["BillingMode"] = (
-        capo_workspaces_instances.types.billing_mode.serialize_aws_json_1_0(
+        capo_workspaces_instances.types.billing_mode._serialize_aws_json_1_0(
             value["billing_mode"]
         )
     )
     import capo_workspaces_instances.types.platform_type_enum
 
     out["PlatformType"] = (
-        capo_workspaces_instances.types.platform_type_enum.serialize_aws_json_1_0(
+        capo_workspaces_instances.types.platform_type_enum._serialize_aws_json_1_0(
             value["platform_type"]
         )
     )
     import capo_workspaces_instances.types.instance_configuration_tenancy_enum
 
     out["Tenancy"] = (
-        capo_workspaces_instances.types.instance_configuration_tenancy_enum.serialize_aws_json_1_0(
+        capo_workspaces_instances.types.instance_configuration_tenancy_enum._serialize_aws_json_1_0(
             value["tenancy"]
         )
     )
@@ -47,24 +47,24 @@ def serialize_aws_json_1_0(value: InstanceConfigurationFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstanceConfigurationFilter) -> dict:
+def _serialize_cbor(value: InstanceConfigurationFilter) -> dict:
     out: dict = {}
     import capo_workspaces_instances.types.billing_mode
 
-    out["BillingMode"] = capo_workspaces_instances.types.billing_mode.serialize_cbor(
+    out["BillingMode"] = capo_workspaces_instances.types.billing_mode._serialize_cbor(
         value["billing_mode"]
     )
     import capo_workspaces_instances.types.platform_type_enum
 
     out["PlatformType"] = (
-        capo_workspaces_instances.types.platform_type_enum.serialize_cbor(
+        capo_workspaces_instances.types.platform_type_enum._serialize_cbor(
             value["platform_type"]
         )
     )
     import capo_workspaces_instances.types.instance_configuration_tenancy_enum
 
     out["Tenancy"] = (
-        capo_workspaces_instances.types.instance_configuration_tenancy_enum.serialize_cbor(
+        capo_workspaces_instances.types.instance_configuration_tenancy_enum._serialize_cbor(
             value["tenancy"]
         )
     )

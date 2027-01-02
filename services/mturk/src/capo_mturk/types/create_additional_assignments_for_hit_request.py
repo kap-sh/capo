@@ -22,7 +22,7 @@ class CreateAdditionalAssignmentsForHITRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAdditionalAssignmentsForHITRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAdditionalAssignmentsForHITRequest) -> dict:
     out: dict = {}
     out["HITId"] = value["hit_id"]
     out["NumberOfAdditionalAssignments"] = value["number_of_additional_assignments"]

@@ -19,7 +19,7 @@ class CreateRoutingProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRoutingProfileResponse:
+def _deserialize_json(data: dict) -> CreateRoutingProfileResponse:
     out: CreateRoutingProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoutingProfileArn") is not None:
         out["routing_profile_arn"] = data["RoutingProfileArn"]

@@ -17,7 +17,7 @@ class ListKeysResponseListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListKeysResponseListItem:
+def _deserialize_json(data: dict) -> ListKeysResponseListItem:
     out: ListKeysResponseListItem = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ListKeysResponseListItem:
     return out
 
 
-def redact_sensitive(value: ListKeysResponseListItem) -> dict[str, Any]:
+def _redact_sensitive(value: ListKeysResponseListItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

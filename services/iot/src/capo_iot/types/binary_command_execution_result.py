@@ -7,5 +7,5 @@ BinaryCommandExecutionResult: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BinaryCommandExecutionResult:
+def _deserialize_json(data: str) -> BinaryCommandExecutionResult:
     return base64.b64decode(data)

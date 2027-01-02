@@ -34,22 +34,22 @@ class RestoreObjectRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: RestoreObjectRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: RestoreObjectRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "restore_request" in value:
         import capo_s3.types.restore_request
 
-        capo_s3.types.restore_request.serialize_xml(
+        capo_s3.types.restore_request._serialize_xml(
             value["restore_request"], el, "RestoreRequest"
         )
 
 
-def redact_sensitive(value: RestoreObjectRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RestoreObjectRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "restore_request" in value:
         import capo_s3.types.restore_request
 
-        out["restore_request"] = capo_s3.types.restore_request.redact_sensitive(
+        out["restore_request"] = capo_s3.types.restore_request._redact_sensitive(
             value["restore_request"]
         )
     return out

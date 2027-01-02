@@ -9,9 +9,9 @@ AccountPoolList: TypeAlias = list["capo_datazone.types.account_pool_id.AccountPo
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountPoolList) -> list:
+def _serialize_json(value: AccountPoolList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AccountPoolList:
+def _deserialize_json(data: list) -> AccountPoolList:
     return [item for item in data if item is not None]

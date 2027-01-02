@@ -16,23 +16,23 @@ class SilentAudio(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SilentAudio) -> dict:
+def _serialize_json(value: SilentAudio) -> dict:
     out: dict = {}
     if "state" in value:
         import capo_mediaconnect.types.state
 
-        out["state"] = capo_mediaconnect.types.state.serialize_json(value["state"])
+        out["state"] = capo_mediaconnect.types.state._serialize_json(value["state"])
     if "threshold_seconds" in value:
         out["thresholdSeconds"] = value["threshold_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> SilentAudio:
+def _deserialize_json(data: dict) -> SilentAudio:
     out: SilentAudio = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_mediaconnect.types.state
 
-        out["state"] = capo_mediaconnect.types.state.deserialize_json(data["state"])
+        out["state"] = capo_mediaconnect.types.state._deserialize_json(data["state"])
     if data.get("thresholdSeconds") is not None:
         out["threshold_seconds"] = data["thresholdSeconds"]
     return out

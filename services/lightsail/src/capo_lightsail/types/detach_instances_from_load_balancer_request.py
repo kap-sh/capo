@@ -17,13 +17,13 @@ class DetachInstancesFromLoadBalancerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetachInstancesFromLoadBalancerRequest) -> dict:
+def _serialize_aws_json_1_1(value: DetachInstancesFromLoadBalancerRequest) -> dict:
     out: dict = {}
     out["loadBalancerName"] = value["load_balancer_name"]
     import capo_lightsail.types.resource_name_list
 
     out["instanceNames"] = (
-        capo_lightsail.types.resource_name_list.serialize_aws_json_1_1(
+        capo_lightsail.types.resource_name_list._serialize_aws_json_1_1(
             value["instance_names"]
         )
     )

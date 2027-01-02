@@ -9,24 +9,24 @@ Backups: TypeAlias = list["capo_cloudhsm_v2.types.backup.Backup"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Backups:
+def _deserialize_aws_json_1_1(data: list) -> Backups:
     import capo_cloudhsm_v2.types.backup
 
     out: Backups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudhsm_v2.types.backup.deserialize_aws_json_1_1(item))
+        out.append(capo_cloudhsm_v2.types.backup._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> Backups:
+def _deserialize_cbor(data: list) -> Backups:
     import capo_cloudhsm_v2.types.backup
 
     out: Backups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudhsm_v2.types.backup.deserialize_cbor(item))
+        out.append(capo_cloudhsm_v2.types.backup._deserialize_cbor(item))
     return out

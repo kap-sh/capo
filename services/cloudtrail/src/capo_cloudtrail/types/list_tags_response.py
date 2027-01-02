@@ -19,13 +19,13 @@ class ListTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTagsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTagsResponse:
     out: ListTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceTagList") is not None:
         import capo_cloudtrail.types.resource_tag_list
 
         out["resource_tag_list"] = (
-            capo_cloudtrail.types.resource_tag_list.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.resource_tag_list._deserialize_aws_json_1_1(
                 data["ResourceTagList"]
             )
         )

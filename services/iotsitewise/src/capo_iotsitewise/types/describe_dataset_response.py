@@ -58,7 +58,7 @@ class DescribeDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDatasetResponse:
+def _deserialize_json(data: dict) -> DescribeDatasetResponse:
     out: DescribeDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:
         out["dataset_id"] = data["datasetId"]
@@ -79,13 +79,15 @@ def deserialize_json(data: dict) -> DescribeDatasetResponse:
     if data.get("datasetType") is not None:
         import capo_iotsitewise.types.dataset_type_enum
 
-        out["dataset_type"] = capo_iotsitewise.types.dataset_type_enum.deserialize_json(
-            data["datasetType"]
+        out["dataset_type"] = (
+            capo_iotsitewise.types.dataset_type_enum._deserialize_json(
+                data["datasetType"]
+            )
         )
     if data.get("datasetConfig") is not None:
         import capo_iotsitewise.types.dataset_config
 
-        out["dataset_config"] = capo_iotsitewise.types.dataset_config.deserialize_json(
+        out["dataset_config"] = capo_iotsitewise.types.dataset_config._deserialize_json(
             data["datasetConfig"]
         )
     if data.get("workspaceName") is not None:
@@ -93,13 +95,13 @@ def deserialize_json(data: dict) -> DescribeDatasetResponse:
     if data.get("metadata") is not None:
         import capo_iotsitewise.types.metadata
 
-        out["metadata"] = capo_iotsitewise.types.metadata.deserialize_json(
+        out["metadata"] = capo_iotsitewise.types.metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("datasetSource") is not None:
         import capo_iotsitewise.types.dataset_source
 
-        out["dataset_source"] = capo_iotsitewise.types.dataset_source.deserialize_json(
+        out["dataset_source"] = capo_iotsitewise.types.dataset_source._deserialize_json(
             data["datasetSource"]
         )
     else:
@@ -107,7 +109,7 @@ def deserialize_json(data: dict) -> DescribeDatasetResponse:
     if data.get("datasetStatus") is not None:
         import capo_iotsitewise.types.dataset_status
 
-        out["dataset_status"] = capo_iotsitewise.types.dataset_status.deserialize_json(
+        out["dataset_status"] = capo_iotsitewise.types.dataset_status._deserialize_json(
             data["datasetStatus"]
         )
     else:
@@ -116,7 +118,7 @@ def deserialize_json(data: dict) -> DescribeDatasetResponse:
         import capo_iotsitewise.types.timestamp
 
         out["dataset_creation_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["datasetCreationDate"]
             )
         )
@@ -130,7 +132,7 @@ def deserialize_json(data: dict) -> DescribeDatasetResponse:
         import capo_iotsitewise.types.timestamp
 
         out["dataset_last_update_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["datasetLastUpdateDate"]
             )
         )
@@ -146,7 +148,7 @@ def deserialize_json(data: dict) -> DescribeDatasetResponse:
         import capo_iotsitewise.types.dataset_enrichment
 
         out["enrichment_status"] = (
-            capo_iotsitewise.types.dataset_enrichment.deserialize_json(
+            capo_iotsitewise.types.dataset_enrichment._deserialize_json(
                 data["enrichmentStatus"]
             )
         )

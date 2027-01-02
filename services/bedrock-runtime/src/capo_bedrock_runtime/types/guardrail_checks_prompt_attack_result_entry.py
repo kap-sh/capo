@@ -16,13 +16,13 @@ class GuardrailChecksPromptAttackResultEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailChecksPromptAttackResultEntry:
+def _deserialize_json(data: dict) -> GuardrailChecksPromptAttackResultEntry:
     out: GuardrailChecksPromptAttackResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_bedrock_runtime.types.guardrail_checks_prompt_attack_category
 
         out["category"] = (
-            capo_bedrock_runtime.types.guardrail_checks_prompt_attack_category.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_prompt_attack_category._deserialize_json(
                 data["category"]
             )
         )

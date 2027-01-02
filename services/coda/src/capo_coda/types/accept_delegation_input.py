@@ -27,7 +27,7 @@ class AcceptDelegationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AcceptDelegationInput) -> dict:
+def _serialize_aws_json_1_0(value: AcceptDelegationInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: AcceptDelegationInput) -> dict:
     import capo_coda.types.delegation_acknowledgment_list
 
     out["Acknowledgments"] = (
-        capo_coda.types.delegation_acknowledgment_list.serialize_aws_json_1_0(
+        capo_coda.types.delegation_acknowledgment_list._serialize_aws_json_1_0(
             value["acknowledgments"]
         )
     )
@@ -43,20 +43,20 @@ def serialize_aws_json_1_0(value: AcceptDelegationInput) -> dict:
         import capo_coda.types.delegation_capability_parameter_list
 
         out["CapabilityParameters"] = (
-            capo_coda.types.delegation_capability_parameter_list.serialize_aws_json_1_0(
+            capo_coda.types.delegation_capability_parameter_list._serialize_aws_json_1_0(
                 value["capability_parameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AcceptDelegationInput) -> dict[str, Any]:
+def _redact_sensitive(value: AcceptDelegationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "capability_parameters" in value:
         import capo_coda.types.delegation_capability_parameter_list
 
         out["capability_parameters"] = (
-            capo_coda.types.delegation_capability_parameter_list.redact_sensitive(
+            capo_coda.types.delegation_capability_parameter_list._redact_sensitive(
                 value["capability_parameters"]
             )
         )

@@ -54,27 +54,27 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "CidrBlockInUseException":
-            raise capo_route_53.errors.cidr_block_in_use_exception.CidrBlockInUseException.from_xml(
+            raise capo_route_53.errors.cidr_block_in_use_exception.CidrBlockInUseException._from_xml(
                 error_el, message, response=response
             )
         case "CidrCollectionVersionMismatchException":
-            raise capo_route_53.errors.cidr_collection_version_mismatch_exception.CidrCollectionVersionMismatchException.from_xml(
+            raise capo_route_53.errors.cidr_collection_version_mismatch_exception.CidrCollectionVersionMismatchException._from_xml(
                 error_el, message, response=response
             )
         case "ConcurrentModification":
-            raise capo_route_53.errors.concurrent_modification.ConcurrentModification.from_xml(
+            raise capo_route_53.errors.concurrent_modification.ConcurrentModification._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "LimitsExceeded":
-            raise capo_route_53.errors.limits_exceeded.LimitsExceeded.from_xml(
+            raise capo_route_53.errors.limits_exceeded.LimitsExceeded._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchCidrCollectionException":
-            raise capo_route_53.errors.no_such_cidr_collection_exception.NoSuchCidrCollectionException.from_xml(
+            raise capo_route_53.errors.no_such_cidr_collection_exception.NoSuchCidrCollectionException._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -84,7 +84,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.change_cidr_collection_response.ChangeCidrCollectionResponse:
-    out: capo_route_53.types.change_cidr_collection_response.ChangeCidrCollectionResponse = capo_route_53.types.change_cidr_collection_response.deserialize_xml(
+    out: capo_route_53.types.change_cidr_collection_response.ChangeCidrCollectionResponse = capo_route_53.types.change_cidr_collection_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -93,7 +93,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.change_cidr_collection_response.ChangeCidrCollectionResponse:
-    out: capo_route_53.types.change_cidr_collection_response.ChangeCidrCollectionResponse = capo_route_53.types.change_cidr_collection_response.deserialize_xml(
+    out: capo_route_53.types.change_cidr_collection_response.ChangeCidrCollectionResponse = capo_route_53.types.change_cidr_collection_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -149,7 +149,7 @@ def build_request(
     if "collection_version" in input_:
         SubElement(root, "CollectionVersion").text = str(input_["collection_version"])
     if "changes" in input_:
-        capo_route_53.types.cidr_collection_changes.serialize_xml(
+        capo_route_53.types.cidr_collection_changes._serialize_xml(
             input_["changes"], root, "Changes"
         )
     body: bytes | None = tostring(root)

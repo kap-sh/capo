@@ -11,7 +11,7 @@ AssetInDataProductListingItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetInDataProductListingItems:
+def _deserialize_json(data: list) -> AssetInDataProductListingItems:
     import capo_datazone.types.asset_in_data_product_listing_item
 
     out: AssetInDataProductListingItems = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AssetInDataProductListingItems:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.asset_in_data_product_listing_item.deserialize_json(
+            capo_datazone.types.asset_in_data_product_listing_item._deserialize_json(
                 item
             )
         )

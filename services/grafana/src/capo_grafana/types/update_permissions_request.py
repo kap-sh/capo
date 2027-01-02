@@ -19,12 +19,12 @@ class UpdatePermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePermissionsRequest) -> dict:
+def _serialize_json(value: UpdatePermissionsRequest) -> dict:
     out: dict = {}
     import capo_grafana.types.update_instruction_batch
 
     out["updateInstructionBatch"] = (
-        capo_grafana.types.update_instruction_batch.serialize_json(
+        capo_grafana.types.update_instruction_batch._serialize_json(
             value["update_instruction_batch"]
         )
     )

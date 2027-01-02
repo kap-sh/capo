@@ -16,31 +16,31 @@ class ManagedInstancesNetworkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedInstancesNetworkConfiguration) -> dict:
+def _serialize_json(value: ManagedInstancesNetworkConfiguration) -> dict:
     out: dict = {}
     if "subnets" in value:
         import capo_batch.types.string_list
 
-        out["subnets"] = capo_batch.types.string_list.serialize_json(value["subnets"])
+        out["subnets"] = capo_batch.types.string_list._serialize_json(value["subnets"])
     if "security_groups" in value:
         import capo_batch.types.string_list
 
-        out["securityGroups"] = capo_batch.types.string_list.serialize_json(
+        out["securityGroups"] = capo_batch.types.string_list._serialize_json(
             value["security_groups"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ManagedInstancesNetworkConfiguration:
+def _deserialize_json(data: dict) -> ManagedInstancesNetworkConfiguration:
     out: ManagedInstancesNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("subnets") is not None:
         import capo_batch.types.string_list
 
-        out["subnets"] = capo_batch.types.string_list.deserialize_json(data["subnets"])
+        out["subnets"] = capo_batch.types.string_list._deserialize_json(data["subnets"])
     if data.get("securityGroups") is not None:
         import capo_batch.types.string_list
 
-        out["security_groups"] = capo_batch.types.string_list.deserialize_json(
+        out["security_groups"] = capo_batch.types.string_list._deserialize_json(
             data["securityGroups"]
         )
     return out

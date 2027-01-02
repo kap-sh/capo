@@ -25,7 +25,7 @@ class KxUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KxUser:
+def _deserialize_json(data: dict) -> KxUser:
     out: KxUser = {}  # type: ignore[typeddict-item]
     if data.get("userArn") is not None:
         out["user_arn"] = data["userArn"]
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> KxUser:
     if data.get("createTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["create_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["create_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["createTimestamp"]
         )
     if data.get("updateTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["update_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["update_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["updateTimestamp"]
         )
     return out

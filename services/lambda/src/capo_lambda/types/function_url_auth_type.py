@@ -9,9 +9,9 @@ FunctionUrlAuthType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionUrlAuthType) -> str:
+def _serialize_json(value: FunctionUrlAuthType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FunctionUrlAuthType:
+def _deserialize_json(data: str) -> FunctionUrlAuthType:
     return cast(FunctionUrlAuthType, data)

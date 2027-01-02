@@ -20,7 +20,7 @@ class CreateVpcPeeringAuthorizationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateVpcPeeringAuthorizationInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateVpcPeeringAuthorizationInput) -> dict:
     out: dict = {}
     if "game_lift_aws_account_id" in value:
         out["GameLiftAwsAccountId"] = value["game_lift_aws_account_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: CreateVpcPeeringAuthorizationInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateVpcPeeringAuthorizationInput) -> dict:
+def _serialize_cbor(value: CreateVpcPeeringAuthorizationInput) -> dict:
     out: dict = {}
     if "game_lift_aws_account_id" in value:
         out["GameLiftAwsAccountId"] = value["game_lift_aws_account_id"]

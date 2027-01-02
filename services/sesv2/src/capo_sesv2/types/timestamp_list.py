@@ -9,12 +9,12 @@ TimestampList: TypeAlias = list["capo_sesv2.types.timestamp.Timestamp"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TimestampList:
+def _deserialize_json(data: list) -> TimestampList:
     import capo_sesv2.types.timestamp
 
     out: TimestampList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.timestamp.deserialize_json(item))
+        out.append(capo_sesv2.types.timestamp._deserialize_json(item))
     return out

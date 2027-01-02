@@ -25,11 +25,11 @@ class SearchAnalysesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchAnalysesRequest) -> dict:
+def _serialize_json(value: SearchAnalysesRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.analysis_search_filter_list
 
-    out["Filters"] = capo_quicksight.types.analysis_search_filter_list.serialize_json(
+    out["Filters"] = capo_quicksight.types.analysis_search_filter_list._serialize_json(
         value["filters"]
     )
     if "next_token" in value:

@@ -25,7 +25,7 @@ class AddressAttribute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AddressAttribute:
+def _deserialize_ec2_query(el: Element) -> AddressAttribute:
     out: AddressAttribute = {}  # type: ignore[typeddict-item]
     child_public_ip = el.find("publicIp")
     if child_public_ip is not None:
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> AddressAttribute:
         import capo_ec2.types.ptr_update_status
 
         out["ptr_record_update"] = (
-            capo_ec2.types.ptr_update_status.deserialize_ec2_query(
+            capo_ec2.types.ptr_update_status._deserialize_ec2_query(
                 child_ptr_record_update
             )
         )

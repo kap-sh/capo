@@ -9,9 +9,9 @@ ConnectorsIpAddressType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectorsIpAddressType) -> str:
+def _serialize_aws_json_1_1(value: ConnectorsIpAddressType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ConnectorsIpAddressType:
+def _deserialize_aws_json_1_1(data: str) -> ConnectorsIpAddressType:
     return cast(ConnectorsIpAddressType, data)

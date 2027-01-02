@@ -46,7 +46,7 @@ class CreateNetworkInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkInput) -> dict:
+def _serialize_json(value: CreateNetworkInput) -> dict:
     out: dict = {}
     out["ClientRequestToken"] = value["client_request_token"]
     out["Name"] = value["name"]
@@ -54,7 +54,7 @@ def serialize_json(value: CreateNetworkInput) -> dict:
         out["Description"] = value["description"]
     import capo_managedblockchain.types.framework
 
-    out["Framework"] = capo_managedblockchain.types.framework.serialize_json(
+    out["Framework"] = capo_managedblockchain.types.framework._serialize_json(
         value["framework"]
     )
     out["FrameworkVersion"] = value["framework_version"]
@@ -62,38 +62,38 @@ def serialize_json(value: CreateNetworkInput) -> dict:
         import capo_managedblockchain.types.network_framework_configuration
 
         out["FrameworkConfiguration"] = (
-            capo_managedblockchain.types.network_framework_configuration.serialize_json(
+            capo_managedblockchain.types.network_framework_configuration._serialize_json(
                 value["framework_configuration"]
             )
         )
     import capo_managedblockchain.types.voting_policy
 
-    out["VotingPolicy"] = capo_managedblockchain.types.voting_policy.serialize_json(
+    out["VotingPolicy"] = capo_managedblockchain.types.voting_policy._serialize_json(
         value["voting_policy"]
     )
     import capo_managedblockchain.types.member_configuration
 
     out["MemberConfiguration"] = (
-        capo_managedblockchain.types.member_configuration.serialize_json(
+        capo_managedblockchain.types.member_configuration._serialize_json(
             value["member_configuration"]
         )
     )
     if "tags" in value:
         import capo_managedblockchain.types.input_tag_map
 
-        out["Tags"] = capo_managedblockchain.types.input_tag_map.serialize_json(
+        out["Tags"] = capo_managedblockchain.types.input_tag_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateNetworkInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateNetworkInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "member_configuration" in value:
         import capo_managedblockchain.types.member_configuration
 
         out["member_configuration"] = (
-            capo_managedblockchain.types.member_configuration.redact_sensitive(
+            capo_managedblockchain.types.member_configuration._redact_sensitive(
                 value["member_configuration"]
             )
         )

@@ -9,9 +9,9 @@ AutoRefreshMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoRefreshMode) -> str:
+def _serialize_json(value: AutoRefreshMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoRefreshMode:
+def _deserialize_json(data: str) -> AutoRefreshMode:
     return cast(AutoRefreshMode, data)

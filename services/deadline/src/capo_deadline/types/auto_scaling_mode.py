@@ -9,9 +9,9 @@ AutoScalingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoScalingMode) -> str:
+def _serialize_json(value: AutoScalingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoScalingMode:
+def _deserialize_json(data: str) -> AutoScalingMode:
     return cast(AutoScalingMode, data)

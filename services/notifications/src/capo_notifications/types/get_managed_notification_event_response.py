@@ -27,7 +27,7 @@ class GetManagedNotificationEventResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetManagedNotificationEventResponse:
+def _deserialize_json(data: dict) -> GetManagedNotificationEventResponse:
     out: GetManagedNotificationEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GetManagedNotificationEventResponse:
     if data.get("creationTime") is not None:
         import capo_notifications.types.creation_time
 
-        out["creation_time"] = capo_notifications.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_notifications.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GetManagedNotificationEventResponse:
         import capo_notifications.types.managed_notification_event
 
         out["content"] = (
-            capo_notifications.types.managed_notification_event.deserialize_json(
+            capo_notifications.types.managed_notification_event._deserialize_json(
                 data["content"]
             )
         )
@@ -66,13 +66,13 @@ def deserialize_json(data: dict) -> GetManagedNotificationEventResponse:
     return out
 
 
-def redact_sensitive(value: GetManagedNotificationEventResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetManagedNotificationEventResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_notifications.types.managed_notification_event
 
         out["content"] = (
-            capo_notifications.types.managed_notification_event.redact_sensitive(
+            capo_notifications.types.managed_notification_event._redact_sensitive(
                 value["content"]
             )
         )

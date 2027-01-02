@@ -22,7 +22,7 @@ class DescribeAnalysisSchemesRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeAnalysisSchemesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -30,7 +30,7 @@ def serialize_query(
     if "analysis_scheme_names" in value:
         import capo_cloudsearch.types.standard_name_list
 
-        capo_cloudsearch.types.standard_name_list.serialize_query(
+        capo_cloudsearch.types.standard_name_list._serialize_query(
             value["analysis_scheme_names"], pairs, f"{key_prefix}AnalysisSchemeNames"
         )
     if "deployed" in value:

@@ -30,53 +30,55 @@ class ApiKeyRestrictions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKeyRestrictions) -> dict:
+def _serialize_json(value: ApiKeyRestrictions) -> dict:
     out: dict = {}
     import capo_location.types.api_key_action_list
 
-    out["AllowActions"] = capo_location.types.api_key_action_list.serialize_json(
+    out["AllowActions"] = capo_location.types.api_key_action_list._serialize_json(
         value["allow_actions"]
     )
     import capo_location.types.geo_arn_list
 
-    out["AllowResources"] = capo_location.types.geo_arn_list.serialize_json(
+    out["AllowResources"] = capo_location.types.geo_arn_list._serialize_json(
         value["allow_resources"]
     )
     if "allow_referers" in value:
         import capo_location.types.referer_pattern_list
 
-        out["AllowReferers"] = capo_location.types.referer_pattern_list.serialize_json(
+        out["AllowReferers"] = capo_location.types.referer_pattern_list._serialize_json(
             value["allow_referers"]
         )
     if "allow_android_apps" in value:
         import capo_location.types.android_app_list
 
-        out["AllowAndroidApps"] = capo_location.types.android_app_list.serialize_json(
+        out["AllowAndroidApps"] = capo_location.types.android_app_list._serialize_json(
             value["allow_android_apps"]
         )
     if "allow_apple_apps" in value:
         import capo_location.types.apple_app_list
 
-        out["AllowAppleApps"] = capo_location.types.apple_app_list.serialize_json(
+        out["AllowAppleApps"] = capo_location.types.apple_app_list._serialize_json(
             value["allow_apple_apps"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ApiKeyRestrictions:
+def _deserialize_json(data: dict) -> ApiKeyRestrictions:
     out: ApiKeyRestrictions = {}  # type: ignore[typeddict-item]
     if data.get("AllowActions") is not None:
         import capo_location.types.api_key_action_list
 
-        out["allow_actions"] = capo_location.types.api_key_action_list.deserialize_json(
-            data["AllowActions"]
+        out["allow_actions"] = (
+            capo_location.types.api_key_action_list._deserialize_json(
+                data["AllowActions"]
+            )
         )
     else:
         out["allow_actions"] = []
     if data.get("AllowResources") is not None:
         import capo_location.types.geo_arn_list
 
-        out["allow_resources"] = capo_location.types.geo_arn_list.deserialize_json(
+        out["allow_resources"] = capo_location.types.geo_arn_list._deserialize_json(
             data["AllowResources"]
         )
     else:
@@ -85,7 +87,7 @@ def deserialize_json(data: dict) -> ApiKeyRestrictions:
         import capo_location.types.referer_pattern_list
 
         out["allow_referers"] = (
-            capo_location.types.referer_pattern_list.deserialize_json(
+            capo_location.types.referer_pattern_list._deserialize_json(
                 data["AllowReferers"]
             )
         )
@@ -93,26 +95,26 @@ def deserialize_json(data: dict) -> ApiKeyRestrictions:
         import capo_location.types.android_app_list
 
         out["allow_android_apps"] = (
-            capo_location.types.android_app_list.deserialize_json(
+            capo_location.types.android_app_list._deserialize_json(
                 data["AllowAndroidApps"]
             )
         )
     if data.get("AllowAppleApps") is not None:
         import capo_location.types.apple_app_list
 
-        out["allow_apple_apps"] = capo_location.types.apple_app_list.deserialize_json(
+        out["allow_apple_apps"] = capo_location.types.apple_app_list._deserialize_json(
             data["AllowAppleApps"]
         )
     return out
 
 
-def redact_sensitive(value: ApiKeyRestrictions) -> dict[str, Any]:
+def _redact_sensitive(value: ApiKeyRestrictions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "allow_referers" in value:
         import capo_location.types.referer_pattern_list
 
         out["allow_referers"] = (
-            capo_location.types.referer_pattern_list.redact_sensitive(
+            capo_location.types.referer_pattern_list._redact_sensitive(
                 value["allow_referers"]
             )
         )

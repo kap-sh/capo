@@ -24,7 +24,7 @@ class CaptionRectangle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionRectangle) -> dict:
+def _serialize_json(value: CaptionRectangle) -> dict:
     out: dict = {}
     if "height" in value:
         out["height"] = (
@@ -69,7 +69,7 @@ def serialize_json(value: CaptionRectangle) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CaptionRectangle:
+def _deserialize_json(data: dict) -> CaptionRectangle:
     out: CaptionRectangle = {}  # type: ignore[typeddict-item]
     if data.get("height") is not None:
         out["height"] = float(data["height"])

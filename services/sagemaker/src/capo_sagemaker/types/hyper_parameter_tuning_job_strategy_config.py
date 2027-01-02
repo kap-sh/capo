@@ -16,26 +16,26 @@ class HyperParameterTuningJobStrategyConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperParameterTuningJobStrategyConfig) -> dict:
+def _serialize_aws_json_1_1(value: HyperParameterTuningJobStrategyConfig) -> dict:
     out: dict = {}
     if "hyperband_strategy_config" in value:
         import capo_sagemaker.types.hyperband_strategy_config
 
         out["HyperbandStrategyConfig"] = (
-            capo_sagemaker.types.hyperband_strategy_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyperband_strategy_config._serialize_aws_json_1_1(
                 value["hyperband_strategy_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobStrategyConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobStrategyConfig:
     out: HyperParameterTuningJobStrategyConfig = {}  # type: ignore[typeddict-item]
     if data.get("HyperbandStrategyConfig") is not None:
         import capo_sagemaker.types.hyperband_strategy_config
 
         out["hyperband_strategy_config"] = (
-            capo_sagemaker.types.hyperband_strategy_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyperband_strategy_config._deserialize_aws_json_1_1(
                 data["HyperbandStrategyConfig"]
             )
         )

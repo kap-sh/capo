@@ -14,7 +14,7 @@ class CreateMemberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMemberResponse:
+def _deserialize_json(data: dict) -> CreateMemberResponse:
     out: CreateMemberResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

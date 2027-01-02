@@ -17,6 +17,6 @@ class ListBrandProfilesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBrandProfilesInput) -> dict:
+def _serialize_json(value: ListBrandProfilesInput) -> dict:
     out: dict = {}
     return out

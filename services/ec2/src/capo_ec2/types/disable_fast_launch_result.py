@@ -47,7 +47,7 @@ class DisableFastLaunchResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DisableFastLaunchResult:
+def _deserialize_ec2_query(el: Element) -> DisableFastLaunchResult:
     out: DisableFastLaunchResult = {}  # type: ignore[typeddict-item]
     child_image_id = el.find("imageId")
     if child_image_id is not None:
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> DisableFastLaunchResult:
         import capo_ec2.types.fast_launch_resource_type
 
         out["resource_type"] = (
-            capo_ec2.types.fast_launch_resource_type.deserialize_ec2_query(
+            capo_ec2.types.fast_launch_resource_type._deserialize_ec2_query(
                 child_resource_type
             )
         )
@@ -66,7 +66,7 @@ def deserialize_ec2_query(el: Element) -> DisableFastLaunchResult:
         import capo_ec2.types.fast_launch_snapshot_configuration_response
 
         out["snapshot_configuration"] = (
-            capo_ec2.types.fast_launch_snapshot_configuration_response.deserialize_ec2_query(
+            capo_ec2.types.fast_launch_snapshot_configuration_response._deserialize_ec2_query(
                 child_snapshot_configuration
             )
         )
@@ -75,7 +75,7 @@ def deserialize_ec2_query(el: Element) -> DisableFastLaunchResult:
         import capo_ec2.types.fast_launch_launch_template_specification_response
 
         out["launch_template"] = (
-            capo_ec2.types.fast_launch_launch_template_specification_response.deserialize_ec2_query(
+            capo_ec2.types.fast_launch_launch_template_specification_response._deserialize_ec2_query(
                 child_launch_template
             )
         )
@@ -89,7 +89,7 @@ def deserialize_ec2_query(el: Element) -> DisableFastLaunchResult:
     if child_state is not None:
         import capo_ec2.types.fast_launch_state_code
 
-        out["state"] = capo_ec2.types.fast_launch_state_code.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.fast_launch_state_code._deserialize_ec2_query(
             child_state
         )
     child_state_transition_reason = el.find("stateTransitionReason")
@@ -100,7 +100,7 @@ def deserialize_ec2_query(el: Element) -> DisableFastLaunchResult:
         import capo_ec2.types.millisecond_date_time
 
         out["state_transition_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_state_transition_time
             )
         )

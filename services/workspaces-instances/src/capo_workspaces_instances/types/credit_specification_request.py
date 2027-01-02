@@ -16,13 +16,13 @@ class CreditSpecificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreditSpecificationRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreditSpecificationRequest) -> dict:
     out: dict = {}
     if "cpu_credits" in value:
         import capo_workspaces_instances.types.cpu_credits_enum
 
         out["CpuCredits"] = (
-            capo_workspaces_instances.types.cpu_credits_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.cpu_credits_enum._serialize_aws_json_1_0(
                 value["cpu_credits"]
             )
         )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_0(value: CreditSpecificationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreditSpecificationRequest) -> dict:
+def _serialize_cbor(value: CreditSpecificationRequest) -> dict:
     out: dict = {}
     if "cpu_credits" in value:
         import capo_workspaces_instances.types.cpu_credits_enum
 
         out["CpuCredits"] = (
-            capo_workspaces_instances.types.cpu_credits_enum.serialize_cbor(
+            capo_workspaces_instances.types.cpu_credits_enum._serialize_cbor(
                 value["cpu_credits"]
             )
         )

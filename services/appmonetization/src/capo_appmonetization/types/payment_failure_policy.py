@@ -18,7 +18,7 @@ class PaymentFailurePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentFailurePolicy) -> dict:
+def _serialize_json(value: PaymentFailurePolicy) -> dict:
     out: dict = {}
     if "retry_attempts" in value:
         out["retryAttempts"] = value["retry_attempts"]
@@ -29,7 +29,7 @@ def serialize_json(value: PaymentFailurePolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PaymentFailurePolicy:
+def _deserialize_json(data: dict) -> PaymentFailurePolicy:
     out: PaymentFailurePolicy = {}  # type: ignore[typeddict-item]
     if data.get("retryAttempts") is not None:
         out["retry_attempts"] = data["retryAttempts"]

@@ -16,13 +16,13 @@ class GetContactMethodsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetContactMethodsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetContactMethodsResult:
     out: GetContactMethodsResult = {}  # type: ignore[typeddict-item]
     if data.get("contactMethods") is not None:
         import capo_lightsail.types.contact_methods_list
 
         out["contact_methods"] = (
-            capo_lightsail.types.contact_methods_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.contact_methods_list._deserialize_aws_json_1_1(
                 data["contactMethods"]
             )
         )

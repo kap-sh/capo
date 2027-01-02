@@ -11,21 +11,21 @@ CedarTagSetAttribute: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CedarTagSetAttribute) -> list:
+def _serialize_aws_json_1_0(value: CedarTagSetAttribute) -> list:
     import capo_verifiedpermissions.types.cedar_tag_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_verifiedpermissions.types.cedar_tag_value.serialize_aws_json_1_0(item)
+            capo_verifiedpermissions.types.cedar_tag_value._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def redact_sensitive(value: CedarTagSetAttribute) -> list[Any]:
+def _redact_sensitive(value: CedarTagSetAttribute) -> list[Any]:
     import capo_verifiedpermissions.types.cedar_tag_value
 
     return [
-        capo_verifiedpermissions.types.cedar_tag_value.redact_sensitive(item)
+        capo_verifiedpermissions.types.cedar_tag_value._redact_sensitive(item)
         for item in value
     ]

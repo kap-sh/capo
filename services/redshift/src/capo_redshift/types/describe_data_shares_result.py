@@ -19,13 +19,13 @@ class DescribeDataSharesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDataSharesResult:
+def _deserialize_query(el: Element) -> DescribeDataSharesResult:
     out: DescribeDataSharesResult = {}  # type: ignore[typeddict-item]
     child_data_shares = el.find("DataShares")
     if child_data_shares is not None:
         import capo_redshift.types.data_share_list
 
-        out["data_shares"] = capo_redshift.types.data_share_list.deserialize_query(
+        out["data_shares"] = capo_redshift.types.data_share_list._deserialize_query(
             child_data_shares
         )
     child_marker = el.find("Marker")

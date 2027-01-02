@@ -16,7 +16,7 @@ class DescribeInferenceRouterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInferenceRouterInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeInferenceRouterInput) -> dict:
     out: dict = {}
     if "inference_router_name" in value:
         out["InferenceRouterName"] = value["inference_router_name"]

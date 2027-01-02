@@ -37,7 +37,7 @@ class GetAccountActivityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetAccountActivityResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetAccountActivityResponse:
     out: GetAccountActivityResponse = {}  # type: ignore[typeddict-item]
     if data.get("activityId") is not None:
         out["activity_id"] = data["activityId"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetAccountActivityResponse:
     if data.get("status") is not None:
         import capo_freetier.types.activity_status
 
-        out["status"] = capo_freetier.types.activity_status.deserialize_aws_json_1_0(
+        out["status"] = capo_freetier.types.activity_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetAccountActivityResponse:
     if data.get("reward") is not None:
         import capo_freetier.types.activity_reward
 
-        out["reward"] = capo_freetier.types.activity_reward.deserialize_aws_json_1_0(
+        out["reward"] = capo_freetier.types.activity_reward._deserialize_aws_json_1_0(
             data["reward"]
         )
     else:

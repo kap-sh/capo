@@ -43,7 +43,7 @@ class SourceApiAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceApiAssociation:
+def _deserialize_json(data: dict) -> SourceApiAssociation:
     out: SourceApiAssociation = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:
         out["association_id"] = data["associationId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> SourceApiAssociation:
         import capo_appsync.types.source_api_association_config
 
         out["source_api_association_config"] = (
-            capo_appsync.types.source_api_association_config.deserialize_json(
+            capo_appsync.types.source_api_association_config._deserialize_json(
                 data["sourceApiAssociationConfig"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> SourceApiAssociation:
         import capo_appsync.types.source_api_association_status
 
         out["source_api_association_status"] = (
-            capo_appsync.types.source_api_association_status.deserialize_json(
+            capo_appsync.types.source_api_association_status._deserialize_json(
                 data["sourceApiAssociationStatus"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> SourceApiAssociation:
     if data.get("lastSuccessfulMergeDate") is not None:
         import capo_appsync.types.date
 
-        out["last_successful_merge_date"] = capo_appsync.types.date.deserialize_json(
+        out["last_successful_merge_date"] = capo_appsync.types.date._deserialize_json(
             data["lastSuccessfulMergeDate"]
         )
     return out

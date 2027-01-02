@@ -524,7 +524,7 @@ class AsyncdeadlineClient:
         self.license_endpoint_resource = AsyncLicenseEndpointResource(self)
         self.monitor_resource = AsyncMonitorResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncdeadlineClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -605,9 +605,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.batch_get_job_response
 
-            return capo_deadline.types.batch_get_job_response.redact_sensitive(output)
+            return capo_deadline.types.batch_get_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetJob", redact_output=_redact_output),
         )
@@ -662,7 +662,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetSession")
         )
         input_: capo_deadline.types.batch_get_session_request.BatchGetSessionRequest = {
@@ -722,12 +722,12 @@ class AsyncdeadlineClient:
             import capo_deadline.types.batch_get_session_action_response
 
             return (
-                capo_deadline.types.batch_get_session_action_response.redact_sensitive(
+                capo_deadline.types.batch_get_session_action_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetSessionAction", redact_output=_redact_output),
         )
@@ -787,9 +787,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.batch_get_step_response
 
-            return capo_deadline.types.batch_get_step_response.redact_sensitive(output)
+            return capo_deadline.types.batch_get_step_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetStep", redact_output=_redact_output),
         )
@@ -849,9 +849,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.batch_get_task_response
 
-            return capo_deadline.types.batch_get_task_response.redact_sensitive(output)
+            return capo_deadline.types.batch_get_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetTask", redact_output=_redact_output),
         )
@@ -906,7 +906,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetWorker")
         )
         input_: capo_deadline.types.batch_get_worker_request.BatchGetWorkerRequest = {
@@ -967,9 +967,11 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.batch_update_job_request
 
-            return capo_deadline.types.batch_update_job_request.redact_sensitive(input_)
+            return capo_deadline.types.batch_update_job_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchUpdateJob", redact_input=_redact_input),
         )
@@ -1029,7 +1031,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateTask")
         )
         input_: capo_deadline.types.batch_update_task_request.BatchUpdateTaskRequest = {
@@ -1086,7 +1088,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQueueFleetAssociation")
         )
         input_: capo_deadline.types.create_queue_fleet_association_request.CreateQueueFleetAssociationRequest = {
@@ -1142,7 +1144,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQueueLimitAssociation")
         )
         input_: capo_deadline.types.create_queue_limit_association_request.CreateQueueLimitAssociationRequest = {
@@ -1199,7 +1201,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueueFleetAssociation")
         )
         input_: capo_deadline.types.delete_queue_fleet_association_request.DeleteQueueFleetAssociationRequest = {
@@ -1256,7 +1258,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueueLimitAssociation")
         )
         input_: capo_deadline.types.delete_queue_limit_association_request.DeleteQueueLimitAssociationRequest = {
@@ -1312,7 +1314,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueueFleetAssociation")
         )
         input_: capo_deadline.types.get_queue_fleet_association_request.GetQueueFleetAssociationRequest = {
@@ -1422,7 +1424,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueueLimitAssociation")
         )
         input_: capo_deadline.types.get_queue_limit_association_request.GetQueueLimitAssociationRequest = {
@@ -1534,7 +1536,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSessionsStatisticsAggregation")
         )
         input_: capo_deadline.types.get_sessions_statistics_aggregation_request.GetSessionsStatisticsAggregationRequest = {
@@ -1614,7 +1616,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAvailableMeteredProducts")
         )
         input_: capo_deadline.types.list_available_metered_products_request.ListAvailableMeteredProductsRequest = {}
@@ -1710,7 +1712,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMemberships")
         )
         input_: capo_deadline.types.list_memberships_request.ListMembershipsRequest = {
@@ -1811,7 +1813,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueueFleetAssociations")
         )
         input_: capo_deadline.types.list_queue_fleet_associations_request.ListQueueFleetAssociationsRequest = {
@@ -1904,7 +1906,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueueLimitAssociations")
         )
         input_: capo_deadline.types.list_queue_limit_associations_request.ListQueueLimitAssociationsRequest = {
@@ -1990,7 +1992,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_deadline.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2059,9 +2061,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.search_jobs_response
 
-            return capo_deadline.types.search_jobs_response.redact_sensitive(output)
+            return capo_deadline.types.search_jobs_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchJobs", redact_output=_redact_output),
         )
@@ -2136,7 +2138,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchSteps")
         )
         input_: capo_deadline.types.search_steps_request.SearchStepsRequest = {
@@ -2217,9 +2219,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.search_tasks_response
 
-            return capo_deadline.types.search_tasks_response.redact_sensitive(output)
+            return capo_deadline.types.search_tasks_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchTasks", redact_output=_redact_output),
         )
@@ -2294,7 +2296,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchWorkers")
         )
         input_: capo_deadline.types.search_workers_request.SearchWorkersRequest = {
@@ -2366,7 +2368,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSessionsStatisticsAggregation")
         )
         input_: capo_deadline.types.start_sessions_statistics_aggregation_request.StartSessionsStatisticsAggregationRequest = {
@@ -2428,7 +2430,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_deadline.types.tag_resource_request.TagResourceRequest = {
@@ -2483,7 +2485,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_deadline.types.untag_resource_request.UntagResourceRequest = {
@@ -2540,7 +2542,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueueFleetAssociation")
         )
         input_: capo_deadline.types.update_queue_fleet_association_request.UpdateQueueFleetAssociationRequest = {
@@ -2599,7 +2601,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueueLimitAssociation")
         )
         input_: capo_deadline.types.update_queue_limit_association_request.UpdateQueueLimitAssociationRequest = {
@@ -2670,9 +2672,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_farm_request
 
-            return capo_deadline.types.create_farm_request.redact_sensitive(input_)
+            return capo_deadline.types.create_farm_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFarm", redact_input=_redact_input)
         )
         input_: capo_deadline.types.create_farm_request.CreateFarmRequest = {
@@ -2738,9 +2740,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_farm_response
 
-            return capo_deadline.types.get_farm_response.redact_sensitive(output)
+            return capo_deadline.types.get_farm_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFarm", redact_output=_redact_output)
         )
         input_: capo_deadline.types.get_farm_request.GetFarmRequest = {
@@ -2803,9 +2805,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_farm_request
 
-            return capo_deadline.types.update_farm_request.redact_sensitive(input_)
+            return capo_deadline.types.update_farm_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFarm", redact_input=_redact_input)
         )
         input_: capo_deadline.types.update_farm_request.UpdateFarmRequest = {
@@ -2861,7 +2863,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFarm")
         )
         input_: capo_deadline.types.delete_farm_request.DeleteFarmRequest = {
@@ -2916,7 +2918,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFarms")
         )
         input_: capo_deadline.types.list_farms_request.ListFarmsRequest = {}
@@ -3007,7 +3009,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateMemberToFarm")
         )
         input_: capo_deadline.types.associate_member_to_farm_request.AssociateMemberToFarmRequest = {
@@ -3079,9 +3081,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_limit_request
 
-            return capo_deadline.types.create_limit_request.redact_sensitive(input_)
+            return capo_deadline.types.create_limit_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLimit", redact_input=_redact_input),
         )
@@ -3156,11 +3158,11 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_storage_profile_request
 
-            return capo_deadline.types.create_storage_profile_request.redact_sensitive(
+            return capo_deadline.types.create_storage_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateStorageProfile", redact_input=_redact_input),
         )
@@ -3219,7 +3221,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLimit")
         )
         input_: capo_deadline.types.delete_limit_request.DeleteLimitRequest = {
@@ -3271,7 +3273,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStorageProfile")
         )
         input_: capo_deadline.types.delete_storage_profile_request.DeleteStorageProfileRequest = {
@@ -3324,7 +3326,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMemberFromFarm")
         )
         input_: capo_deadline.types.disassociate_member_from_farm_request.DisassociateMemberFromFarmRequest = {
@@ -3382,9 +3384,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_limit_response
 
-            return capo_deadline.types.get_limit_response.redact_sensitive(output)
+            return capo_deadline.types.get_limit_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLimit", redact_output=_redact_output)
         )
         input_: capo_deadline.types.get_limit_request.GetLimitRequest = {
@@ -3442,11 +3444,11 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_storage_profile_response
 
-            return capo_deadline.types.get_storage_profile_response.redact_sensitive(
+            return capo_deadline.types.get_storage_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetStorageProfile", redact_output=_redact_output),
         )
@@ -3502,7 +3504,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFarmMembers")
         )
         input_: capo_deadline.types.list_farm_members_request.ListFarmMembersRequest = {
@@ -3584,7 +3586,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLimits")
         )
         input_: capo_deadline.types.list_limits_request.ListLimitsRequest = {
@@ -3668,7 +3670,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStorageProfiles")
         )
         input_: capo_deadline.types.list_storage_profiles_request.ListStorageProfilesRequest = {
@@ -3759,9 +3761,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_limit_request
 
-            return capo_deadline.types.update_limit_request.redact_sensitive(input_)
+            return capo_deadline.types.update_limit_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateLimit", redact_input=_redact_input),
         )
@@ -3842,11 +3844,11 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_storage_profile_request
 
-            return capo_deadline.types.update_storage_profile_request.redact_sensitive(
+            return capo_deadline.types.update_storage_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateStorageProfile", redact_input=_redact_input),
         )
@@ -3931,9 +3933,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_budget_request
 
-            return capo_deadline.types.create_budget_request.redact_sensitive(input_)
+            return capo_deadline.types.create_budget_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBudget", redact_input=_redact_input),
         )
@@ -4003,9 +4005,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_budget_response
 
-            return capo_deadline.types.get_budget_response.redact_sensitive(output)
+            return capo_deadline.types.get_budget_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBudget", redact_output=_redact_output),
         )
@@ -4086,9 +4088,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_budget_request
 
-            return capo_deadline.types.update_budget_request.redact_sensitive(input_)
+            return capo_deadline.types.update_budget_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateBudget", redact_input=_redact_input),
         )
@@ -4159,7 +4161,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBudget")
         )
         input_: capo_deadline.types.delete_budget_request.DeleteBudgetRequest = {
@@ -4221,9 +4223,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.list_budgets_response
 
-            return capo_deadline.types.list_budgets_response.redact_sensitive(output)
+            return capo_deadline.types.list_budgets_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBudgets", redact_output=_redact_output),
         )
@@ -4334,9 +4336,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_fleet_request
 
-            return capo_deadline.types.create_fleet_request.redact_sensitive(input_)
+            return capo_deadline.types.create_fleet_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateFleet", redact_input=_redact_input),
         )
@@ -4409,9 +4411,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_fleet_response
 
-            return capo_deadline.types.get_fleet_response.redact_sensitive(output)
+            return capo_deadline.types.get_fleet_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFleet", redact_output=_redact_output)
         )
         input_: capo_deadline.types.get_fleet_request.GetFleetRequest = {
@@ -4557,9 +4559,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_fleet_request
 
-            return capo_deadline.types.update_fleet_request.redact_sensitive(input_)
+            return capo_deadline.types.update_fleet_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateFleet", redact_input=_redact_input),
         )
@@ -4633,7 +4635,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFleet")
         )
         input_: capo_deadline.types.delete_fleet_request.DeleteFleetRequest = {
@@ -4699,7 +4701,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFleets")
         )
         input_: capo_deadline.types.list_fleets_request.ListFleetsRequest = {
@@ -4804,7 +4806,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateMemberToFleet")
         )
         input_: capo_deadline.types.associate_member_to_fleet_request.AssociateMemberToFleetRequest = {
@@ -4863,7 +4865,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssumeFleetRoleForRead")
         )
         input_: capo_deadline.types.assume_fleet_role_for_read_request.AssumeFleetRoleForReadRequest = {
@@ -4919,7 +4921,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMemberFromFleet")
         )
         input_: capo_deadline.types.disassociate_member_from_fleet_request.DisassociateMemberFromFleetRequest = {
@@ -4977,7 +4979,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFleetMembers")
         )
         input_: capo_deadline.types.list_fleet_members_request.ListFleetMembersRequest = {
@@ -5067,7 +5069,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVolume")
         )
         input_: capo_deadline.types.get_volume_request.GetVolumeRequest = {
@@ -5129,7 +5131,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVolume")
         )
         input_: capo_deadline.types.delete_volume_request.DeleteVolumeRequest = {
@@ -5192,7 +5194,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVolumes")
         )
         input_: capo_deadline.types.list_volumes_request.ListVolumesRequest = {
@@ -5284,7 +5286,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorker")
         )
         input_: capo_deadline.types.create_worker_request.CreateWorkerRequest = {
@@ -5346,7 +5348,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorker")
         )
         input_: capo_deadline.types.get_worker_request.GetWorkerRequest = {
@@ -5420,9 +5422,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_worker_response
 
-            return capo_deadline.types.update_worker_response.redact_sensitive(output)
+            return capo_deadline.types.update_worker_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateWorker", redact_output=_redact_output),
         )
@@ -5486,7 +5488,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorker")
         )
         input_: capo_deadline.types.delete_worker_request.DeleteWorkerRequest = {
@@ -5544,7 +5546,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkers")
         )
         input_: capo_deadline.types.list_workers_request.ListWorkersRequest = {
@@ -5630,7 +5632,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssumeFleetRoleForWorker")
         )
         input_: capo_deadline.types.assume_fleet_role_for_worker_request.AssumeFleetRoleForWorkerRequest = {
@@ -5689,7 +5691,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssumeQueueRoleForWorker")
         )
         input_: capo_deadline.types.assume_queue_role_for_worker_request.AssumeQueueRoleForWorkerRequest = {
@@ -5753,11 +5755,11 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.batch_get_job_entity_response
 
-            return capo_deadline.types.batch_get_job_entity_response.redact_sensitive(
+            return capo_deadline.types.batch_get_job_entity_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetJobEntity", redact_output=_redact_output),
         )
@@ -5819,7 +5821,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessionsForWorker")
         )
         input_: capo_deadline.types.list_sessions_for_worker_request.ListSessionsForWorkerRequest = {
@@ -5919,7 +5921,7 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_worker_schedule_request
 
-            return capo_deadline.types.update_worker_schedule_request.redact_sensitive(
+            return capo_deadline.types.update_worker_schedule_request._redact_sensitive(
                 input_
             )
 
@@ -5928,11 +5930,13 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_worker_schedule_response
 
-            return capo_deadline.types.update_worker_schedule_response.redact_sensitive(
-                output
+            return (
+                capo_deadline.types.update_worker_schedule_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateWorkerSchedule",
@@ -6031,9 +6035,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_queue_request
 
-            return capo_deadline.types.create_queue_request.redact_sensitive(input_)
+            return capo_deadline.types.create_queue_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateQueue", redact_input=_redact_input),
         )
@@ -6115,9 +6119,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_queue_response
 
-            return capo_deadline.types.get_queue_response.redact_sensitive(output)
+            return capo_deadline.types.get_queue_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueue", redact_output=_redact_output)
         )
         input_: capo_deadline.types.get_queue_request.GetQueueRequest = {
@@ -6315,9 +6319,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_queue_request
 
-            return capo_deadline.types.update_queue_request.redact_sensitive(input_)
+            return capo_deadline.types.update_queue_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateQueue", redact_input=_redact_input),
         )
@@ -6405,7 +6409,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueue")
         )
         input_: capo_deadline.types.delete_queue_request.DeleteQueueRequest = {
@@ -6466,7 +6470,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueues")
         )
         input_: capo_deadline.types.list_queues_request.ListQueuesRequest = {
@@ -6567,7 +6571,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateMemberToQueue")
         )
         input_: capo_deadline.types.associate_member_to_queue_request.AssociateMemberToQueueRequest = {
@@ -6626,7 +6630,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssumeQueueRoleForRead")
         )
         input_: capo_deadline.types.assume_queue_role_for_read_request.AssumeQueueRoleForReadRequest = {
@@ -6679,7 +6683,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssumeQueueRoleForUser")
         )
         input_: capo_deadline.types.assume_queue_role_for_user_request.AssumeQueueRoleForUserRequest = {
@@ -6747,12 +6751,12 @@ class AsyncdeadlineClient:
             import capo_deadline.types.create_queue_environment_request
 
             return (
-                capo_deadline.types.create_queue_environment_request.redact_sensitive(
+                capo_deadline.types.create_queue_environment_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateQueueEnvironment", redact_input=_redact_input),
         )
@@ -6813,7 +6817,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueueEnvironment")
         )
         input_: capo_deadline.types.delete_queue_environment_request.DeleteQueueEnvironmentRequest = {
@@ -6870,7 +6874,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMemberFromQueue")
         )
         input_: capo_deadline.types.disassociate_member_from_queue_request.DisassociateMemberFromQueueRequest = {
@@ -6933,11 +6937,11 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_queue_environment_response
 
-            return capo_deadline.types.get_queue_environment_response.redact_sensitive(
+            return capo_deadline.types.get_queue_environment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetQueueEnvironment", redact_output=_redact_output),
         )
@@ -6999,11 +7003,11 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_storage_profile_for_queue_response
 
-            return capo_deadline.types.get_storage_profile_for_queue_response.redact_sensitive(
+            return capo_deadline.types.get_storage_profile_for_queue_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetStorageProfileForQueue", redact_output=_redact_output),
         )
@@ -7062,7 +7066,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueueEnvironments")
         )
         input_: capo_deadline.types.list_queue_environments_request.ListQueueEnvironmentsRequest = {
@@ -7149,7 +7153,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueueMembers")
         )
         input_: capo_deadline.types.list_queue_members_request.ListQueueMembersRequest = {
@@ -7236,7 +7240,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStorageProfilesForQueue")
         )
         input_: capo_deadline.types.list_storage_profiles_for_queue_request.ListStorageProfilesForQueueRequest = {
@@ -7339,12 +7343,12 @@ class AsyncdeadlineClient:
             import capo_deadline.types.update_queue_environment_request
 
             return (
-                capo_deadline.types.update_queue_environment_request.redact_sensitive(
+                capo_deadline.types.update_queue_environment_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateQueueEnvironment", redact_input=_redact_input),
         )
@@ -7458,9 +7462,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_job_request
 
-            return capo_deadline.types.create_job_request.redact_sensitive(input_)
+            return capo_deadline.types.create_job_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJob", redact_input=_redact_input)
         )
         input_: capo_deadline.types.create_job_request.CreateJobRequest = {
@@ -7550,9 +7554,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_job_response
 
-            return capo_deadline.types.get_job_response.redact_sensitive(output)
+            return capo_deadline.types.get_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJob", redact_output=_redact_output)
         )
         input_: capo_deadline.types.get_job_request.GetJobRequest = {
@@ -7919,9 +7923,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_job_request
 
-            return capo_deadline.types.update_job_request.redact_sensitive(input_)
+            return capo_deadline.types.update_job_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJob", redact_input=_redact_input)
         )
         input_: capo_deadline.types.update_job_request.UpdateJobRequest = {
@@ -8002,7 +8006,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_deadline.types.list_jobs_request.ListJobsRequest = {
@@ -8104,7 +8108,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateMemberToJob")
         )
         input_: capo_deadline.types.associate_member_to_job_request.AssociateMemberToJobRequest = {
@@ -8168,7 +8172,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyJobTemplate")
         )
         input_: capo_deadline.types.copy_job_template_request.CopyJobTemplateRequest = {
@@ -8227,7 +8231,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMemberFromJob")
         )
         input_: capo_deadline.types.disassociate_member_from_job_request.DisassociateMemberFromJobRequest = {
@@ -8286,7 +8290,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSession")
         )
         input_: capo_deadline.types.get_session_request.GetSessionRequest = {
@@ -8350,11 +8354,11 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_session_action_response
 
-            return capo_deadline.types.get_session_action_response.redact_sensitive(
+            return capo_deadline.types.get_session_action_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSessionAction", redact_output=_redact_output),
         )
@@ -8419,9 +8423,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_step_response
 
-            return capo_deadline.types.get_step_response.redact_sensitive(output)
+            return capo_deadline.types.get_step_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStep", redact_output=_redact_output)
         )
         input_: capo_deadline.types.get_step_request.GetStepRequest = {
@@ -8487,9 +8491,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_task_response
 
-            return capo_deadline.types.get_task_response.redact_sensitive(output)
+            return capo_deadline.types.get_task_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTask", redact_output=_redact_output)
         )
         input_: capo_deadline.types.get_task_request.GetTaskRequest = {
@@ -8551,7 +8555,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobMembers")
         )
         input_: capo_deadline.types.list_job_members_request.ListJobMembersRequest = {
@@ -8643,7 +8647,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobParameterDefinitions")
         )
         input_: capo_deadline.types.list_job_parameter_definitions_request.ListJobParameterDefinitionsRequest = {
@@ -8744,11 +8748,11 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.list_session_actions_response
 
-            return capo_deadline.types.list_session_actions_response.redact_sensitive(
+            return capo_deadline.types.list_session_actions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSessionActions", redact_output=_redact_output),
         )
@@ -8851,7 +8855,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_deadline.types.list_sessions_request.ListSessionsRequest = {
@@ -8945,7 +8949,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStepConsumers")
         )
         input_: capo_deadline.types.list_step_consumers_request.ListStepConsumersRequest = {
@@ -9042,7 +9046,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStepDependencies")
         )
         input_: capo_deadline.types.list_step_dependencies_request.ListStepDependenciesRequest = {
@@ -9137,7 +9141,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSteps")
         )
         input_: capo_deadline.types.list_steps_request.ListStepsRequest = {
@@ -9236,9 +9240,9 @@ class AsyncdeadlineClient:
         ) -> dict[str, Any]:
             import capo_deadline.types.list_tasks_response
 
-            return capo_deadline.types.list_tasks_response.redact_sensitive(output)
+            return capo_deadline.types.list_tasks_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTasks", redact_output=_redact_output),
         )
@@ -9337,7 +9341,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSession")
         )
         input_: capo_deadline.types.update_session_request.UpdateSessionRequest = {
@@ -9405,7 +9409,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStep")
         )
         input_: capo_deadline.types.update_step_request.UpdateStepRequest = {
@@ -9475,7 +9479,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTask")
         )
         input_: capo_deadline.types.update_task_request.UpdateTaskRequest = {
@@ -9542,7 +9546,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseEndpoint")
         )
         input_: capo_deadline.types.create_license_endpoint_request.CreateLicenseEndpointRequest = {
@@ -9599,7 +9603,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseEndpoint")
         )
         input_: capo_deadline.types.get_license_endpoint_request.GetLicenseEndpointRequest = {
@@ -9754,7 +9758,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicenseEndpoint")
         )
         input_: capo_deadline.types.delete_license_endpoint_request.DeleteLicenseEndpointRequest = {
@@ -9806,7 +9810,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseEndpoints")
         )
         input_: capo_deadline.types.list_license_endpoints_request.ListLicenseEndpointsRequest = {}
@@ -9882,7 +9886,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMeteredProduct")
         )
         input_: capo_deadline.types.delete_metered_product_request.DeleteMeteredProductRequest = {
@@ -9939,7 +9943,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMeteredProducts")
         )
         input_: capo_deadline.types.list_metered_products_request.ListMeteredProductsRequest = {
@@ -10019,7 +10023,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutMeteredProduct")
         )
         input_: capo_deadline.types.put_metered_product_request.PutMeteredProductRequest = {
@@ -10082,7 +10086,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMonitor")
         )
         input_: capo_deadline.types.create_monitor_request.CreateMonitorRequest = {
@@ -10142,7 +10146,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMonitor")
         )
         input_: capo_deadline.types.get_monitor_request.GetMonitorRequest = {
@@ -10198,7 +10202,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMonitor")
         )
         input_: capo_deadline.types.update_monitor_request.UpdateMonitorRequest = {
@@ -10254,7 +10258,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMonitor")
         )
         input_: capo_deadline.types.delete_monitor_request.DeleteMonitorRequest = {
@@ -10305,7 +10309,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMonitors")
         )
         input_: capo_deadline.types.list_monitors_request.ListMonitorsRequest = {}
@@ -10384,7 +10388,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMonitorSettings")
         )
         input_: capo_deadline.types.get_monitor_settings_request.GetMonitorSettingsRequest = {
@@ -10441,7 +10445,7 @@ class AsyncdeadlineClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMonitorSettings")
         )
         input_: capo_deadline.types.update_monitor_settings_request.UpdateMonitorSettingsRequest = {

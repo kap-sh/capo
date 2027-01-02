@@ -83,7 +83,7 @@ class CreateWorkflowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkflowRequest) -> dict:
+def _serialize_json(value: CreateWorkflowRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -94,7 +94,7 @@ def serialize_json(value: CreateWorkflowRequest) -> dict:
     if "definition_zip" in value:
         import capo_omics.types._prelude.blob
 
-        out["definitionZip"] = capo_omics.types._prelude.blob.serialize_json(
+        out["definitionZip"] = capo_omics.types._prelude.blob._serialize_json(
             value["definition_zip"]
         )
     if "definition_uri" in value:
@@ -105,7 +105,7 @@ def serialize_json(value: CreateWorkflowRequest) -> dict:
         import capo_omics.types.workflow_parameter_template
 
         out["parameterTemplate"] = (
-            capo_omics.types.workflow_parameter_template.serialize_json(
+            capo_omics.types.workflow_parameter_template._serialize_json(
                 value["parameter_template"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: CreateWorkflowRequest) -> dict:
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     out["requestId"] = value["request_id"]
     if "accelerators" in value:
         out["accelerators"] = value["accelerators"]
@@ -124,7 +124,7 @@ def serialize_json(value: CreateWorkflowRequest) -> dict:
         import capo_omics.types.container_registry_map
 
         out["containerRegistryMap"] = (
-            capo_omics.types.container_registry_map.serialize_json(
+            capo_omics.types.container_registry_map._serialize_json(
                 value["container_registry_map"]
             )
         )
@@ -140,7 +140,7 @@ def serialize_json(value: CreateWorkflowRequest) -> dict:
         import capo_omics.types.definition_repository
 
         out["definitionRepository"] = (
-            capo_omics.types.definition_repository.serialize_json(
+            capo_omics.types.definition_repository._serialize_json(
                 value["definition_repository"]
             )
         )

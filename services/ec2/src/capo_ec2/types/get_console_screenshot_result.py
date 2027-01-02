@@ -18,7 +18,7 @@ class GetConsoleScreenshotResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetConsoleScreenshotResult:
+def _deserialize_ec2_query(el: Element) -> GetConsoleScreenshotResult:
     out: GetConsoleScreenshotResult = {}  # type: ignore[typeddict-item]
     child_image_data = el.find("imageData")
     if child_image_data is not None:

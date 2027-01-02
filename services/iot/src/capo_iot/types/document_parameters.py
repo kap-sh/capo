@@ -11,12 +11,12 @@ DocumentParameters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DocumentParameters:
+def _deserialize_json(data: list) -> DocumentParameters:
     import capo_iot.types.document_parameter
 
     out: DocumentParameters = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.document_parameter.deserialize_json(item))
+        out.append(capo_iot.types.document_parameter._deserialize_json(item))
     return out

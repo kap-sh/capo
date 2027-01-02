@@ -31,7 +31,7 @@ class UpdateDependencyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDependencyResponse:
+def _deserialize_json(data: dict) -> UpdateDependencyResponse:
     out: UpdateDependencyResponse = {}  # type: ignore[typeddict-item]
     if data.get("dependencyId") is not None:
         out["dependency_id"] = data["dependencyId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> UpdateDependencyResponse:
         import capo_resiliencehubv2.types.dependency_criticality
 
         out["criticality"] = (
-            capo_resiliencehubv2.types.dependency_criticality.deserialize_json(
+            capo_resiliencehubv2.types.dependency_criticality._deserialize_json(
                 data["criticality"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> UpdateDependencyResponse:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

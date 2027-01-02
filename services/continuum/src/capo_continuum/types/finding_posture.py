@@ -53,7 +53,7 @@ class FindingPosture(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingPosture:
+def _deserialize_json(data: dict) -> FindingPosture:
     out: FindingPosture = {}  # type: ignore[typeddict-item]
     if data.get("application") is not None:
         out["application"] = data["application"]
@@ -68,20 +68,22 @@ def deserialize_json(data: dict) -> FindingPosture:
     if data.get("standards") is not None:
         import capo_continuum.types.finding_string_list
 
-        out["standards"] = capo_continuum.types.finding_string_list.deserialize_json(
+        out["standards"] = capo_continuum.types.finding_string_list._deserialize_json(
             data["standards"]
         )
     if data.get("requirements") is not None:
         import capo_continuum.types.finding_string_list
 
-        out["requirements"] = capo_continuum.types.finding_string_list.deserialize_json(
-            data["requirements"]
+        out["requirements"] = (
+            capo_continuum.types.finding_string_list._deserialize_json(
+                data["requirements"]
+            )
         )
     if data.get("checks") is not None:
         import capo_continuum.types.finding_compliance_check_list
 
         out["checks"] = (
-            capo_continuum.types.finding_compliance_check_list.deserialize_json(
+            capo_continuum.types.finding_compliance_check_list._deserialize_json(
                 data["checks"]
             )
         )
@@ -95,7 +97,7 @@ def deserialize_json(data: dict) -> FindingPosture:
         import capo_continuum.types.finding_string_list
 
         out["remediation_references"] = (
-            capo_continuum.types.finding_string_list.deserialize_json(
+            capo_continuum.types.finding_string_list._deserialize_json(
                 data["remediationReferences"]
             )
         )

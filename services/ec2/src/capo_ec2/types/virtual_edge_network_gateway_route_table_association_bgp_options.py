@@ -21,7 +21,7 @@ class VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions(TypedDict, closed
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions:
     out: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions = {}  # type: ignore[typeddict-item]
@@ -35,7 +35,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.virtual_edge_network_gateway_route_table_association_route_filter
 
         out["route_filter"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_table_association_route_filter.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_table_association_route_filter._deserialize_ec2_query(
                 child_route_filter
             )
         )

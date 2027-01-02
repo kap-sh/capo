@@ -72,13 +72,15 @@ class ConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorSummary:
+def _deserialize_json(data: dict) -> ConnectorSummary:
     out: ConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("capacity") is not None:
         import capo_kafkaconnect.types.capacity_description
 
-        out["capacity"] = capo_kafkaconnect.types.capacity_description.deserialize_json(
-            data["capacity"]
+        out["capacity"] = (
+            capo_kafkaconnect.types.capacity_description._deserialize_json(
+                data["capacity"]
+            )
         )
     if data.get("connectorArn") is not None:
         out["connector_arn"] = data["connectorArn"]
@@ -92,7 +94,7 @@ def deserialize_json(data: dict) -> ConnectorSummary:
         import capo_kafkaconnect.types.__timestamp_iso8601
 
         out["creation_time"] = (
-            capo_kafkaconnect.types.__timestamp_iso8601.deserialize_json(
+            capo_kafkaconnect.types.__timestamp_iso8601._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -102,7 +104,7 @@ def deserialize_json(data: dict) -> ConnectorSummary:
         import capo_kafkaconnect.types.kafka_cluster_description
 
         out["kafka_cluster"] = (
-            capo_kafkaconnect.types.kafka_cluster_description.deserialize_json(
+            capo_kafkaconnect.types.kafka_cluster_description._deserialize_json(
                 data["kafkaCluster"]
             )
         )
@@ -110,7 +112,7 @@ def deserialize_json(data: dict) -> ConnectorSummary:
         import capo_kafkaconnect.types.kafka_cluster_client_authentication_description
 
         out["kafka_cluster_client_authentication"] = (
-            capo_kafkaconnect.types.kafka_cluster_client_authentication_description.deserialize_json(
+            capo_kafkaconnect.types.kafka_cluster_client_authentication_description._deserialize_json(
                 data["kafkaClusterClientAuthentication"]
             )
         )
@@ -118,7 +120,7 @@ def deserialize_json(data: dict) -> ConnectorSummary:
         import capo_kafkaconnect.types.kafka_cluster_encryption_in_transit_description
 
         out["kafka_cluster_encryption_in_transit"] = (
-            capo_kafkaconnect.types.kafka_cluster_encryption_in_transit_description.deserialize_json(
+            capo_kafkaconnect.types.kafka_cluster_encryption_in_transit_description._deserialize_json(
                 data["kafkaClusterEncryptionInTransit"]
             )
         )
@@ -128,7 +130,7 @@ def deserialize_json(data: dict) -> ConnectorSummary:
         import capo_kafkaconnect.types.log_delivery_description
 
         out["log_delivery"] = (
-            capo_kafkaconnect.types.log_delivery_description.deserialize_json(
+            capo_kafkaconnect.types.log_delivery_description._deserialize_json(
                 data["logDelivery"]
             )
         )
@@ -138,7 +140,7 @@ def deserialize_json(data: dict) -> ConnectorSummary:
         import capo_kafkaconnect.types.__list_of_plugin_description
 
         out["plugins"] = (
-            capo_kafkaconnect.types.__list_of_plugin_description.deserialize_json(
+            capo_kafkaconnect.types.__list_of_plugin_description._deserialize_json(
                 data["plugins"]
             )
         )
@@ -148,7 +150,7 @@ def deserialize_json(data: dict) -> ConnectorSummary:
         import capo_kafkaconnect.types.worker_configuration_description
 
         out["worker_configuration"] = (
-            capo_kafkaconnect.types.worker_configuration_description.deserialize_json(
+            capo_kafkaconnect.types.worker_configuration_description._deserialize_json(
                 data["workerConfiguration"]
             )
         )

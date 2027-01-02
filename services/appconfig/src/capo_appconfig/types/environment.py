@@ -28,7 +28,7 @@ class Environment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Environment:
+def _deserialize_json(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -41,13 +41,13 @@ def deserialize_json(data: dict) -> Environment:
     if data.get("State") is not None:
         import capo_appconfig.types.environment_state
 
-        out["state"] = capo_appconfig.types.environment_state.deserialize_json(
+        out["state"] = capo_appconfig.types.environment_state._deserialize_json(
             data["State"]
         )
     if data.get("Monitors") is not None:
         import capo_appconfig.types.monitor_list
 
-        out["monitors"] = capo_appconfig.types.monitor_list.deserialize_json(
+        out["monitors"] = capo_appconfig.types.monitor_list._deserialize_json(
             data["Monitors"]
         )
     return out

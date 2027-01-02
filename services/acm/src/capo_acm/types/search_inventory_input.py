@@ -26,26 +26,26 @@ class SearchInventoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchInventoryInput) -> dict:
+def _serialize_aws_json_1_1(value: SearchInventoryInput) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_acm.types.inventory_filter_statement
 
         out["Filter"] = (
-            capo_acm.types.inventory_filter_statement.serialize_aws_json_1_1(
+            capo_acm.types.inventory_filter_statement._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
     if "sort_by" in value:
         import capo_acm.types.sort_field
 
-        out["SortBy"] = capo_acm.types.sort_field.serialize_aws_json_1_1(
+        out["SortBy"] = capo_acm.types.sort_field._serialize_aws_json_1_1(
             value["sort_by"]
         )
     if "sort_order" in value:
         import capo_acm.types.inventory_sort_order
 
-        out["SortOrder"] = capo_acm.types.inventory_sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_acm.types.inventory_sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "max_results" in value:

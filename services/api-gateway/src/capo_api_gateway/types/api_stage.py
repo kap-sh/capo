@@ -21,7 +21,7 @@ class ApiStage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiStage) -> dict:
+def _serialize_json(value: ApiStage) -> dict:
     out: dict = {}
     if "api_id" in value:
         out["apiId"] = value["api_id"]
@@ -31,14 +31,14 @@ def serialize_json(value: ApiStage) -> dict:
         import capo_api_gateway.types.map_of_api_stage_throttle_settings
 
         out["throttle"] = (
-            capo_api_gateway.types.map_of_api_stage_throttle_settings.serialize_json(
+            capo_api_gateway.types.map_of_api_stage_throttle_settings._serialize_json(
                 value["throttle"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ApiStage:
+def _deserialize_json(data: dict) -> ApiStage:
     out: ApiStage = {}  # type: ignore[typeddict-item]
     if data.get("apiId") is not None:
         out["api_id"] = data["apiId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ApiStage:
         import capo_api_gateway.types.map_of_api_stage_throttle_settings
 
         out["throttle"] = (
-            capo_api_gateway.types.map_of_api_stage_throttle_settings.deserialize_json(
+            capo_api_gateway.types.map_of_api_stage_throttle_settings._deserialize_json(
                 data["throttle"]
             )
         )

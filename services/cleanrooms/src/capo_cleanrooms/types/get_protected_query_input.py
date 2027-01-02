@@ -21,6 +21,6 @@ class GetProtectedQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProtectedQueryInput) -> dict:
+def _serialize_json(value: GetProtectedQueryInput) -> dict:
     out: dict = {}
     return out

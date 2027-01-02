@@ -38,7 +38,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ec2.types.detach_image_watermark_result.DetachImageWatermarkResult:
     out: capo_ec2.types.detach_image_watermark_result.DetachImageWatermarkResult = (
-        capo_ec2.types.detach_image_watermark_result.deserialize_ec2_query(
+        capo_ec2.types.detach_image_watermark_result._deserialize_ec2_query(
             fromstring(response.read())
         )
     )
@@ -49,7 +49,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ec2.types.detach_image_watermark_result.DetachImageWatermarkResult:
     out: capo_ec2.types.detach_image_watermark_result.DetachImageWatermarkResult = (
-        capo_ec2.types.detach_image_watermark_result.deserialize_ec2_query(
+        capo_ec2.types.detach_image_watermark_result._deserialize_ec2_query(
             fromstring(await response.aread())
         )
     )
@@ -102,7 +102,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DetachImageWatermark"))
     pairs.append(("Version", "2016-11-15"))
-    capo_ec2.types.detach_image_watermark_request.serialize_ec2_query(input_, pairs, "")
+    capo_ec2.types.detach_image_watermark_request._serialize_ec2_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

@@ -16,7 +16,7 @@ class ResetDeploymentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResetDeploymentsResponse:
+def _deserialize_json(data: dict) -> ResetDeploymentsResponse:
     out: ResetDeploymentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentArn") is not None:
         out["deployment_arn"] = data["DeploymentArn"]

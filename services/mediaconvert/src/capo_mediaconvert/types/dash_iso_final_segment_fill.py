@@ -11,9 +11,9 @@ DashIsoFinalSegmentFill: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoFinalSegmentFill) -> str:
+def _serialize_json(value: DashIsoFinalSegmentFill) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoFinalSegmentFill:
+def _deserialize_json(data: str) -> DashIsoFinalSegmentFill:
     return cast(DashIsoFinalSegmentFill, data)

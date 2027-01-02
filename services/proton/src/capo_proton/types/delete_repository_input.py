@@ -17,7 +17,7 @@ class DeleteRepositoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteRepositoryInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteRepositoryInput) -> dict:
     out: dict = {}
     out["provider"] = value["provider"]
     out["name"] = value["name"]

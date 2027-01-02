@@ -9,9 +9,9 @@ ReferenceIdList: TypeAlias = list["capo_connect.types.reference_id.ReferenceId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceIdList) -> list:
+def _serialize_json(value: ReferenceIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ReferenceIdList:
+def _deserialize_json(data: list) -> ReferenceIdList:
     return [item for item in data if item is not None]

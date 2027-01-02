@@ -31,7 +31,7 @@ class DescribePublisherOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribePublisherOutput:
+def _deserialize_query(el: Element) -> DescribePublisherOutput:
     out: DescribePublisherOutput = {}  # type: ignore[typeddict-item]
     child_publisher_id = el.find("PublisherId")
     if child_publisher_id is not None:
@@ -41,7 +41,7 @@ def deserialize_query(el: Element) -> DescribePublisherOutput:
         import capo_cloudformation.types.publisher_status
 
         out["publisher_status"] = (
-            capo_cloudformation.types.publisher_status.deserialize_query(
+            capo_cloudformation.types.publisher_status._deserialize_query(
                 child_publisher_status
             )
         )
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> DescribePublisherOutput:
         import capo_cloudformation.types.identity_provider
 
         out["identity_provider"] = (
-            capo_cloudformation.types.identity_provider.deserialize_query(
+            capo_cloudformation.types.identity_provider._deserialize_query(
                 child_identity_provider
             )
         )

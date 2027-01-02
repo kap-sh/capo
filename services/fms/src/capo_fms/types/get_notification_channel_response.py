@@ -16,7 +16,7 @@ class GetNotificationChannelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetNotificationChannelResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetNotificationChannelResponse:
     out: GetNotificationChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnsTopicArn") is not None:
         out["sns_topic_arn"] = data["SnsTopicArn"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetNotificationChannelResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetNotificationChannelResponse:
+def _deserialize_cbor(data: dict) -> GetNotificationChannelResponse:
     out: GetNotificationChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnsTopicArn") is not None:
         out["sns_topic_arn"] = data["SnsTopicArn"]

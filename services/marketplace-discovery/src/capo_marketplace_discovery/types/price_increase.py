@@ -28,12 +28,12 @@ PriceIncrease: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PriceIncrease:
+def _deserialize_json(data: dict) -> PriceIncrease:
     if data.get("fixedPercentage") is not None:
         import capo_marketplace_discovery.types.fixed_percentage
 
         return {
-            "fixedPercentage": capo_marketplace_discovery.types.fixed_percentage.deserialize_json(
+            "fixedPercentage": capo_marketplace_discovery.types.fixed_percentage._deserialize_json(
                 data["fixedPercentage"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> PriceIncrease:
         import capo_marketplace_discovery.types.percentage_range
 
         return {
-            "percentageRange": capo_marketplace_discovery.types.percentage_range.deserialize_json(
+            "percentageRange": capo_marketplace_discovery.types.percentage_range._deserialize_json(
                 data["percentageRange"]
             )
         }

@@ -24,12 +24,12 @@ class PolicyInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyInfo:
+def _deserialize_json(data: dict) -> PolicyInfo:
     out: PolicyInfo = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_iam_toolbox.types.policy_type
 
-        out["type"] = capo_iam_toolbox.types.policy_type.deserialize_json(data["type"])
+        out["type"] = capo_iam_toolbox.types.policy_type._deserialize_json(data["type"])
     if data.get("inline") is not None:
         out["inline"] = data["inline"]
     if data.get("uri") is not None:
@@ -37,13 +37,13 @@ def deserialize_json(data: dict) -> PolicyInfo:
     if data.get("attachedTo") is not None:
         import capo_iam_toolbox.types.attached_to_list
 
-        out["attached_to"] = capo_iam_toolbox.types.attached_to_list.deserialize_json(
+        out["attached_to"] = capo_iam_toolbox.types.attached_to_list._deserialize_json(
             data["attachedTo"]
         )
     if data.get("policySource") is not None:
         import capo_iam_toolbox.types.policy_source
 
-        out["policy_source"] = capo_iam_toolbox.types.policy_source.deserialize_json(
+        out["policy_source"] = capo_iam_toolbox.types.policy_source._deserialize_json(
             data["policySource"]
         )
     return out

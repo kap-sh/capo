@@ -14,6 +14,6 @@ class GetRunGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRunGroupRequest) -> dict:
+def _serialize_json(value: GetRunGroupRequest) -> dict:
     out: dict = {}
     return out

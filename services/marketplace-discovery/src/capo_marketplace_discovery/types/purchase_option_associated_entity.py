@@ -24,13 +24,13 @@ class PurchaseOptionAssociatedEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PurchaseOptionAssociatedEntity:
+def _deserialize_json(data: dict) -> PurchaseOptionAssociatedEntity:
     out: PurchaseOptionAssociatedEntity = {}  # type: ignore[typeddict-item]
     if data.get("product") is not None:
         import capo_marketplace_discovery.types.product_information
 
         out["product"] = (
-            capo_marketplace_discovery.types.product_information.deserialize_json(
+            capo_marketplace_discovery.types.product_information._deserialize_json(
                 data["product"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> PurchaseOptionAssociatedEntity:
         import capo_marketplace_discovery.types.offer_information
 
         out["offer"] = (
-            capo_marketplace_discovery.types.offer_information.deserialize_json(
+            capo_marketplace_discovery.types.offer_information._deserialize_json(
                 data["offer"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> PurchaseOptionAssociatedEntity:
         import capo_marketplace_discovery.types.offer_set_information
 
         out["offer_set"] = (
-            capo_marketplace_discovery.types.offer_set_information.deserialize_json(
+            capo_marketplace_discovery.types.offer_set_information._deserialize_json(
                 data["offerSet"]
             )
         )

@@ -14,7 +14,7 @@ class DeleteRelationalDatabaseSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRelationalDatabaseSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRelationalDatabaseSnapshotRequest) -> dict:
     out: dict = {}
     out["relationalDatabaseSnapshotName"] = value["relational_database_snapshot_name"]
     return out

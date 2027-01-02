@@ -19,13 +19,13 @@ class DescribeMappedResourceConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeMappedResourceConfigurationOutput:
+def _deserialize_json(data: dict) -> DescribeMappedResourceConfigurationOutput:
     out: DescribeMappedResourceConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("MappedResourceConfigurationList") is not None:
         import capo_kinesis_video.types.mapped_resource_configuration_list
 
         out["mapped_resource_configuration_list"] = (
-            capo_kinesis_video.types.mapped_resource_configuration_list.deserialize_json(
+            capo_kinesis_video.types.mapped_resource_configuration_list._deserialize_json(
                 data["MappedResourceConfigurationList"]
             )
         )

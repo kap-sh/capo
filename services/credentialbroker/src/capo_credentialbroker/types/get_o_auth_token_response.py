@@ -23,7 +23,7 @@ class GetOAuthTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOAuthTokenResponse:
+def _deserialize_json(data: dict) -> GetOAuthTokenResponse:
     out: GetOAuthTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessToken") is not None:
         out["access_token"] = data["accessToken"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> GetOAuthTokenResponse:
         import capo_credentialbroker.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_credentialbroker.types._prelude.timestamp.deserialize_json(
+            capo_credentialbroker.types._prelude.timestamp._deserialize_json(
                 data["expiresAt"]
             )
         )
@@ -39,14 +39,14 @@ def deserialize_json(data: dict) -> GetOAuthTokenResponse:
         import capo_credentialbroker.types.session_status
 
         out["session_status"] = (
-            capo_credentialbroker.types.session_status.deserialize_json(
+            capo_credentialbroker.types.session_status._deserialize_json(
                 data["sessionStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetOAuthTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetOAuthTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

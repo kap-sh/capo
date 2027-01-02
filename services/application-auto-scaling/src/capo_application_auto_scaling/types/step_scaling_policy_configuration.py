@@ -34,13 +34,13 @@ class StepScalingPolicyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StepScalingPolicyConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: StepScalingPolicyConfiguration) -> dict:
     out: dict = {}
     if "adjustment_type" in value:
         import capo_application_auto_scaling.types.adjustment_type
 
         out["AdjustmentType"] = (
-            capo_application_auto_scaling.types.adjustment_type.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.adjustment_type._serialize_aws_json_1_1(
                 value["adjustment_type"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: StepScalingPolicyConfiguration) -> dict:
         import capo_application_auto_scaling.types.step_adjustments
 
         out["StepAdjustments"] = (
-            capo_application_auto_scaling.types.step_adjustments.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.step_adjustments._serialize_aws_json_1_1(
                 value["step_adjustments"]
             )
         )
@@ -60,20 +60,20 @@ def serialize_aws_json_1_1(value: StepScalingPolicyConfiguration) -> dict:
         import capo_application_auto_scaling.types.metric_aggregation_type
 
         out["MetricAggregationType"] = (
-            capo_application_auto_scaling.types.metric_aggregation_type.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.metric_aggregation_type._serialize_aws_json_1_1(
                 value["metric_aggregation_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StepScalingPolicyConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> StepScalingPolicyConfiguration:
     out: StepScalingPolicyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AdjustmentType") is not None:
         import capo_application_auto_scaling.types.adjustment_type
 
         out["adjustment_type"] = (
-            capo_application_auto_scaling.types.adjustment_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.adjustment_type._deserialize_aws_json_1_1(
                 data["AdjustmentType"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> StepScalingPolicyConfiguration:
         import capo_application_auto_scaling.types.step_adjustments
 
         out["step_adjustments"] = (
-            capo_application_auto_scaling.types.step_adjustments.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.step_adjustments._deserialize_aws_json_1_1(
                 data["StepAdjustments"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> StepScalingPolicyConfiguration:
         import capo_application_auto_scaling.types.metric_aggregation_type
 
         out["metric_aggregation_type"] = (
-            capo_application_auto_scaling.types.metric_aggregation_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.metric_aggregation_type._deserialize_aws_json_1_1(
                 data["MetricAggregationType"]
             )
         )

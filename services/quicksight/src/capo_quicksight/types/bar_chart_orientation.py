@@ -9,9 +9,9 @@ BarChartOrientation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BarChartOrientation) -> str:
+def _serialize_json(value: BarChartOrientation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BarChartOrientation:
+def _deserialize_json(data: str) -> BarChartOrientation:
     return cast(BarChartOrientation, data)

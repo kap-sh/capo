@@ -23,13 +23,13 @@ class CreateGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGatewayRequest) -> dict:
+def _serialize_json(value: CreateGatewayRequest) -> dict:
     out: dict = {}
     if "egress_cidr_blocks" in value:
         import capo_mediaconnect.types.__list_of_string
 
         out["egressCidrBlocks"] = (
-            capo_mediaconnect.types.__list_of_string.serialize_json(
+            capo_mediaconnect.types.__list_of_string._serialize_json(
                 value["egress_cidr_blocks"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: CreateGatewayRequest) -> dict:
         import capo_mediaconnect.types.__list_of_gateway_network
 
         out["networks"] = (
-            capo_mediaconnect.types.__list_of_gateway_network.serialize_json(
+            capo_mediaconnect.types.__list_of_gateway_network._serialize_json(
                 value["networks"]
             )
         )

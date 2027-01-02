@@ -20,6 +20,6 @@ class ListHoursOfOperationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHoursOfOperationsRequest) -> dict:
+def _serialize_json(value: ListHoursOfOperationsRequest) -> dict:
     out: dict = {}
     return out

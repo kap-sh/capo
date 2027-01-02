@@ -17,7 +17,7 @@ class CurrentRecordVisibilityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CurrentRecordVisibilityConfiguration:
+def _deserialize_json(data: dict) -> CurrentRecordVisibilityConfiguration:
     out: CurrentRecordVisibilityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("document") is not None:
         out["document"] = data["document"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> CurrentRecordVisibilityConfiguration:
     return out
 
 
-def redact_sensitive(value: CurrentRecordVisibilityConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CurrentRecordVisibilityConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document" in value:
         out["document"] = "*** Sensitive Data Redacted ***"

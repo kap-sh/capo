@@ -9,18 +9,18 @@ FleetProxyRuleType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetProxyRuleType) -> str:
+def _serialize_aws_json_1_1(value: FleetProxyRuleType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FleetProxyRuleType:
+def _deserialize_aws_json_1_1(data: str) -> FleetProxyRuleType:
     return cast(FleetProxyRuleType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FleetProxyRuleType) -> str:
+def _serialize_cbor(value: FleetProxyRuleType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> FleetProxyRuleType:
+def _deserialize_cbor(data: str) -> FleetProxyRuleType:
     return cast(FleetProxyRuleType, data)

@@ -35,18 +35,18 @@ class GetSavingsPlansCoverageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSavingsPlansCoverageRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSavingsPlansCoverageRequest) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.date_interval
 
-    out["TimePeriod"] = capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
+    out["TimePeriod"] = capo_cost_explorer.types.date_interval._serialize_aws_json_1_1(
         value["time_period"]
     )
     if "group_by" in value:
         import capo_cost_explorer.types.group_definitions
 
         out["GroupBy"] = (
-            capo_cost_explorer.types.group_definitions.serialize_aws_json_1_1(
+            capo_cost_explorer.types.group_definitions._serialize_aws_json_1_1(
                 value["group_by"]
             )
         )
@@ -54,20 +54,20 @@ def serialize_aws_json_1_1(value: GetSavingsPlansCoverageRequest) -> dict:
         import capo_cost_explorer.types.granularity
 
         out["Granularity"] = (
-            capo_cost_explorer.types.granularity.serialize_aws_json_1_1(
+            capo_cost_explorer.types.granularity._serialize_aws_json_1_1(
                 value["granularity"]
             )
         )
     if "filter" in value:
         import capo_cost_explorer.types.expression
 
-        out["Filter"] = capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+        out["Filter"] = capo_cost_explorer.types.expression._serialize_aws_json_1_1(
             value["filter"]
         )
     if "metrics" in value:
         import capo_cost_explorer.types.metric_names
 
-        out["Metrics"] = capo_cost_explorer.types.metric_names.serialize_aws_json_1_1(
+        out["Metrics"] = capo_cost_explorer.types.metric_names._serialize_aws_json_1_1(
             value["metrics"]
         )
     if "next_token" in value:
@@ -77,7 +77,9 @@ def serialize_aws_json_1_1(value: GetSavingsPlansCoverageRequest) -> dict:
     if "sort_by" in value:
         import capo_cost_explorer.types.sort_definition
 
-        out["SortBy"] = capo_cost_explorer.types.sort_definition.serialize_aws_json_1_1(
-            value["sort_by"]
+        out["SortBy"] = (
+            capo_cost_explorer.types.sort_definition._serialize_aws_json_1_1(
+                value["sort_by"]
+            )
         )
     return out

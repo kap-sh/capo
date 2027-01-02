@@ -28,21 +28,23 @@ class ListEntityEventsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEntityEventsInput) -> dict:
+def _serialize_json(value: ListEntityEventsInput) -> dict:
     out: dict = {}
     import capo_application_signals.types.attributes
 
-    out["Entity"] = capo_application_signals.types.attributes.serialize_json(
+    out["Entity"] = capo_application_signals.types.attributes._serialize_json(
         value["entity"]
     )
     import capo_application_signals.types._prelude.timestamp
 
-    out["StartTime"] = capo_application_signals.types._prelude.timestamp.serialize_json(
-        value["start_time"]
+    out["StartTime"] = (
+        capo_application_signals.types._prelude.timestamp._serialize_json(
+            value["start_time"]
+        )
     )
     import capo_application_signals.types._prelude.timestamp
 
-    out["EndTime"] = capo_application_signals.types._prelude.timestamp.serialize_json(
+    out["EndTime"] = capo_application_signals.types._prelude.timestamp._serialize_json(
         value["end_time"]
     )
     return out

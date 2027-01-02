@@ -23,7 +23,7 @@ class InsightResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightResults:
+def _deserialize_json(data: dict) -> InsightResults:
     out: InsightResults = {}  # type: ignore[typeddict-item]
     if data.get("InsightArn") is not None:
         out["insight_arn"] = data["InsightArn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> InsightResults:
         import capo_securityhub.types.insight_result_value_list
 
         out["result_values"] = (
-            capo_securityhub.types.insight_result_value_list.deserialize_json(
+            capo_securityhub.types.insight_result_value_list._deserialize_json(
                 data["ResultValues"]
             )
         )

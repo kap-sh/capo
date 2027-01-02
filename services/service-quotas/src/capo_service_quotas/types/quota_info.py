@@ -17,7 +17,7 @@ class QuotaInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QuotaInfo:
+def _deserialize_aws_json_1_1(data: dict) -> QuotaInfo:
     out: QuotaInfo = {}  # type: ignore[typeddict-item]
     if data.get("QuotaCode") is not None:
         out["quota_code"] = data["QuotaCode"]

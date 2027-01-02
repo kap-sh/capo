@@ -11,7 +11,7 @@ ContactAttributeNumberValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeNumberValues) -> list:
+def _serialize_json(value: ContactAttributeNumberValues) -> list:
     return [
         (
             "NaN"
@@ -26,5 +26,5 @@ def serialize_json(value: ContactAttributeNumberValues) -> list:
     ]
 
 
-def redact_sensitive(value: ContactAttributeNumberValues) -> list[Any]:
+def _redact_sensitive(value: ContactAttributeNumberValues) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

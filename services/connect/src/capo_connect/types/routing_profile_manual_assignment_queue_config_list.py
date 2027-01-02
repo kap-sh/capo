@@ -11,13 +11,13 @@ RoutingProfileManualAssignmentQueueConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingProfileManualAssignmentQueueConfigList) -> list:
+def _serialize_json(value: RoutingProfileManualAssignmentQueueConfigList) -> list:
     import capo_connect.types.routing_profile_manual_assignment_queue_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.routing_profile_manual_assignment_queue_config.serialize_json(
+            capo_connect.types.routing_profile_manual_assignment_queue_config._serialize_json(
                 item
             )
         )

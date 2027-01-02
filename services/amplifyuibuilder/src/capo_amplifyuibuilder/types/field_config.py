@@ -28,14 +28,14 @@ class FieldConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldConfig) -> dict:
+def _serialize_json(value: FieldConfig) -> dict:
     out: dict = {}
     if "label" in value:
         out["label"] = value["label"]
     if "position" in value:
         import capo_amplifyuibuilder.types.field_position
 
-        out["position"] = capo_amplifyuibuilder.types.field_position.serialize_json(
+        out["position"] = capo_amplifyuibuilder.types.field_position._serialize_json(
             value["position"]
         )
     if "excluded" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: FieldConfig) -> dict:
         import capo_amplifyuibuilder.types.field_input_config
 
         out["inputType"] = (
-            capo_amplifyuibuilder.types.field_input_config.serialize_json(
+            capo_amplifyuibuilder.types.field_input_config._serialize_json(
                 value["input_type"]
             )
         )
@@ -52,21 +52,21 @@ def serialize_json(value: FieldConfig) -> dict:
         import capo_amplifyuibuilder.types.validations_list
 
         out["validations"] = (
-            capo_amplifyuibuilder.types.validations_list.serialize_json(
+            capo_amplifyuibuilder.types.validations_list._serialize_json(
                 value["validations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FieldConfig:
+def _deserialize_json(data: dict) -> FieldConfig:
     out: FieldConfig = {}  # type: ignore[typeddict-item]
     if data.get("label") is not None:
         out["label"] = data["label"]
     if data.get("position") is not None:
         import capo_amplifyuibuilder.types.field_position
 
-        out["position"] = capo_amplifyuibuilder.types.field_position.deserialize_json(
+        out["position"] = capo_amplifyuibuilder.types.field_position._deserialize_json(
             data["position"]
         )
     if data.get("excluded") is not None:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> FieldConfig:
         import capo_amplifyuibuilder.types.field_input_config
 
         out["input_type"] = (
-            capo_amplifyuibuilder.types.field_input_config.deserialize_json(
+            capo_amplifyuibuilder.types.field_input_config._deserialize_json(
                 data["inputType"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> FieldConfig:
         import capo_amplifyuibuilder.types.validations_list
 
         out["validations"] = (
-            capo_amplifyuibuilder.types.validations_list.deserialize_json(
+            capo_amplifyuibuilder.types.validations_list._deserialize_json(
                 data["validations"]
             )
         )

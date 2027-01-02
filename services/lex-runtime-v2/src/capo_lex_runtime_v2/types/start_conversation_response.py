@@ -15,7 +15,7 @@ class StartConversationResponse(TypedDict, closed=True):
     """<p>Represents the stream of events from Amazon Lex V2 to your application. The events are encoded as HTTP/2 data frames.</p>"""
 
 
-def redact_sensitive(value: StartConversationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartConversationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "response_event_stream" in value:
         out["response_event_stream"] = "*** Streaming Data Redacted ***"

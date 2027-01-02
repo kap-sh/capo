@@ -20,33 +20,33 @@ class UpdateOauth2CredentialProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOauth2CredentialProviderRequest) -> dict:
+def _serialize_json(value: UpdateOauth2CredentialProviderRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_bedrock_agentcore_control.types.credential_provider_vendor_type
 
     out["credentialProviderVendor"] = (
-        capo_bedrock_agentcore_control.types.credential_provider_vendor_type.serialize_json(
+        capo_bedrock_agentcore_control.types.credential_provider_vendor_type._serialize_json(
             value["credential_provider_vendor"]
         )
     )
     import capo_bedrock_agentcore_control.types.oauth2_provider_config_input
 
     out["oauth2ProviderConfigInput"] = (
-        capo_bedrock_agentcore_control.types.oauth2_provider_config_input.serialize_json(
+        capo_bedrock_agentcore_control.types.oauth2_provider_config_input._serialize_json(
             value["oauth2_provider_config_input"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateOauth2CredentialProviderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateOauth2CredentialProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauth2_provider_config_input" in value:
         import capo_bedrock_agentcore_control.types.oauth2_provider_config_input
 
         out["oauth2_provider_config_input"] = (
-            capo_bedrock_agentcore_control.types.oauth2_provider_config_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.oauth2_provider_config_input._redact_sensitive(
                 value["oauth2_provider_config_input"]
             )
         )

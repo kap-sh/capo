@@ -24,7 +24,7 @@ class AssociateCollectorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateCollectorOutput:
+def _deserialize_json(data: dict) -> AssociateCollectorOutput:
     out: AssociateCollectorOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> AssociateCollectorOutput:
         import capo_continuum.types.associated_collector
 
         out["associated_collector"] = (
-            capo_continuum.types.associated_collector.deserialize_json(
+            capo_continuum.types.associated_collector._deserialize_json(
                 data["associatedCollector"]
             )
         )

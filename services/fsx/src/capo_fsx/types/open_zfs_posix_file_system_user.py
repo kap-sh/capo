@@ -22,7 +22,7 @@ class OpenZFSPosixFileSystemUser(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenZFSPosixFileSystemUser) -> dict:
+def _serialize_aws_json_1_1(value: OpenZFSPosixFileSystemUser) -> dict:
     out: dict = {}
     if "uid" in value:
         out["Uid"] = value["uid"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: OpenZFSPosixFileSystemUser) -> dict:
         import capo_fsx.types.file_system_secondary_gi_ds
 
         out["SecondaryGids"] = (
-            capo_fsx.types.file_system_secondary_gi_ds.serialize_aws_json_1_1(
+            capo_fsx.types.file_system_secondary_gi_ds._serialize_aws_json_1_1(
                 value["secondary_gids"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OpenZFSPosixFileSystemUser:
+def _deserialize_aws_json_1_1(data: dict) -> OpenZFSPosixFileSystemUser:
     out: OpenZFSPosixFileSystemUser = {}  # type: ignore[typeddict-item]
     if data.get("Uid") is not None:
         out["uid"] = data["Uid"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenZFSPosixFileSystemUser:
         import capo_fsx.types.file_system_secondary_gi_ds
 
         out["secondary_gids"] = (
-            capo_fsx.types.file_system_secondary_gi_ds.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system_secondary_gi_ds._deserialize_aws_json_1_1(
                 data["SecondaryGids"]
             )
         )

@@ -11,10 +11,10 @@ AgenticConnectorToolNames: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AgenticConnectorToolNames:
+def _deserialize_aws_json_1_1(data: list) -> AgenticConnectorToolNames:
     return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgenticConnectorToolNames:
+def _deserialize_cbor(data: list) -> AgenticConnectorToolNames:
     return [item for item in data if item is not None]

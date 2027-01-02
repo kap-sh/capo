@@ -48,7 +48,7 @@ class SourceTableDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SourceTableDetails:
+def _deserialize_aws_json_1_0(data: dict) -> SourceTableDetails:
     out: SourceTableDetails = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> SourceTableDetails:
     if data.get("KeySchema") is not None:
         import capo_dynamodb.types.key_schema
 
-        out["key_schema"] = capo_dynamodb.types.key_schema.deserialize_aws_json_1_0(
+        out["key_schema"] = capo_dynamodb.types.key_schema._deserialize_aws_json_1_0(
             data["KeySchema"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> SourceTableDetails:
         import capo_dynamodb.types.table_creation_date_time
 
         out["table_creation_date_time"] = (
-            capo_dynamodb.types.table_creation_date_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.table_creation_date_time._deserialize_aws_json_1_0(
                 data["TableCreationDateTime"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> SourceTableDetails:
         import capo_dynamodb.types.provisioned_throughput
 
         out["provisioned_throughput"] = (
-            capo_dynamodb.types.provisioned_throughput.deserialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput._deserialize_aws_json_1_0(
                 data["ProvisionedThroughput"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> SourceTableDetails:
         import capo_dynamodb.types.on_demand_throughput
 
         out["on_demand_throughput"] = (
-            capo_dynamodb.types.on_demand_throughput.deserialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput._deserialize_aws_json_1_0(
                 data["OnDemandThroughput"]
             )
         )
@@ -107,7 +107,9 @@ def deserialize_aws_json_1_0(data: dict) -> SourceTableDetails:
     if data.get("BillingMode") is not None:
         import capo_dynamodb.types.billing_mode
 
-        out["billing_mode"] = capo_dynamodb.types.billing_mode.deserialize_aws_json_1_0(
-            data["BillingMode"]
+        out["billing_mode"] = (
+            capo_dynamodb.types.billing_mode._deserialize_aws_json_1_0(
+                data["BillingMode"]
+            )
         )
     return out

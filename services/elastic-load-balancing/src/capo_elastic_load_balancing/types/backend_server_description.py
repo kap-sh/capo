@@ -23,7 +23,7 @@ class BackendServerDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BackendServerDescription:
+def _deserialize_query(el: Element) -> BackendServerDescription:
     out: BackendServerDescription = {}  # type: ignore[typeddict-item]
     child_instance_port = el.find("InstancePort")
     if child_instance_port is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> BackendServerDescription:
         import capo_elastic_load_balancing.types.policy_names
 
         out["policy_names"] = (
-            capo_elastic_load_balancing.types.policy_names.deserialize_query(
+            capo_elastic_load_balancing.types.policy_names._deserialize_query(
                 child_policy_names
             )
         )

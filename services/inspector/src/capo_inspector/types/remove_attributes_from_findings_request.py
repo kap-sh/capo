@@ -17,19 +17,19 @@ class RemoveAttributesFromFindingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveAttributesFromFindingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: RemoveAttributesFromFindingsRequest) -> dict:
     out: dict = {}
     import capo_inspector.types.add_remove_attributes_finding_arn_list
 
     out["findingArns"] = (
-        capo_inspector.types.add_remove_attributes_finding_arn_list.serialize_aws_json_1_1(
+        capo_inspector.types.add_remove_attributes_finding_arn_list._serialize_aws_json_1_1(
             value["finding_arns"]
         )
     )
     import capo_inspector.types.user_attribute_key_list
 
     out["attributeKeys"] = (
-        capo_inspector.types.user_attribute_key_list.serialize_aws_json_1_1(
+        capo_inspector.types.user_attribute_key_list._serialize_aws_json_1_1(
             value["attribute_keys"]
         )
     )

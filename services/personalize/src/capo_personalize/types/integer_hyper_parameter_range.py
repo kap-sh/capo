@@ -20,7 +20,7 @@ class IntegerHyperParameterRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IntegerHyperParameterRange) -> dict:
+def _serialize_aws_json_1_1(value: IntegerHyperParameterRange) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: IntegerHyperParameterRange) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IntegerHyperParameterRange:
+def _deserialize_aws_json_1_1(data: dict) -> IntegerHyperParameterRange:
     out: IntegerHyperParameterRange = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

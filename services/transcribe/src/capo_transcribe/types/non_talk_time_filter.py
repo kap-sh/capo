@@ -29,7 +29,7 @@ class NonTalkTimeFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NonTalkTimeFilter) -> dict:
+def _serialize_aws_json_1_1(value: NonTalkTimeFilter) -> dict:
     out: dict = {}
     if "threshold" in value:
         out["Threshold"] = value["threshold"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: NonTalkTimeFilter) -> dict:
         import capo_transcribe.types.absolute_time_range
 
         out["AbsoluteTimeRange"] = (
-            capo_transcribe.types.absolute_time_range.serialize_aws_json_1_1(
+            capo_transcribe.types.absolute_time_range._serialize_aws_json_1_1(
                 value["absolute_time_range"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: NonTalkTimeFilter) -> dict:
         import capo_transcribe.types.relative_time_range
 
         out["RelativeTimeRange"] = (
-            capo_transcribe.types.relative_time_range.serialize_aws_json_1_1(
+            capo_transcribe.types.relative_time_range._serialize_aws_json_1_1(
                 value["relative_time_range"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: NonTalkTimeFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NonTalkTimeFilter:
+def _deserialize_aws_json_1_1(data: dict) -> NonTalkTimeFilter:
     out: NonTalkTimeFilter = {}  # type: ignore[typeddict-item]
     if data.get("Threshold") is not None:
         out["threshold"] = data["Threshold"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> NonTalkTimeFilter:
         import capo_transcribe.types.absolute_time_range
 
         out["absolute_time_range"] = (
-            capo_transcribe.types.absolute_time_range.deserialize_aws_json_1_1(
+            capo_transcribe.types.absolute_time_range._deserialize_aws_json_1_1(
                 data["AbsoluteTimeRange"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> NonTalkTimeFilter:
         import capo_transcribe.types.relative_time_range
 
         out["relative_time_range"] = (
-            capo_transcribe.types.relative_time_range.deserialize_aws_json_1_1(
+            capo_transcribe.types.relative_time_range._deserialize_aws_json_1_1(
                 data["RelativeTimeRange"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> NonTalkTimeFilter:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NonTalkTimeFilter) -> dict:
+def _serialize_cbor(value: NonTalkTimeFilter) -> dict:
     out: dict = {}
     if "threshold" in value:
         out["Threshold"] = value["threshold"]
@@ -88,7 +88,7 @@ def serialize_cbor(value: NonTalkTimeFilter) -> dict:
         import capo_transcribe.types.absolute_time_range
 
         out["AbsoluteTimeRange"] = (
-            capo_transcribe.types.absolute_time_range.serialize_cbor(
+            capo_transcribe.types.absolute_time_range._serialize_cbor(
                 value["absolute_time_range"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_cbor(value: NonTalkTimeFilter) -> dict:
         import capo_transcribe.types.relative_time_range
 
         out["RelativeTimeRange"] = (
-            capo_transcribe.types.relative_time_range.serialize_cbor(
+            capo_transcribe.types.relative_time_range._serialize_cbor(
                 value["relative_time_range"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_cbor(value: NonTalkTimeFilter) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> NonTalkTimeFilter:
+def _deserialize_cbor(data: dict) -> NonTalkTimeFilter:
     out: NonTalkTimeFilter = {}  # type: ignore[typeddict-item]
     if data.get("Threshold") is not None:
         out["threshold"] = data["Threshold"]
@@ -113,7 +113,7 @@ def deserialize_cbor(data: dict) -> NonTalkTimeFilter:
         import capo_transcribe.types.absolute_time_range
 
         out["absolute_time_range"] = (
-            capo_transcribe.types.absolute_time_range.deserialize_cbor(
+            capo_transcribe.types.absolute_time_range._deserialize_cbor(
                 data["AbsoluteTimeRange"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_cbor(data: dict) -> NonTalkTimeFilter:
         import capo_transcribe.types.relative_time_range
 
         out["relative_time_range"] = (
-            capo_transcribe.types.relative_time_range.deserialize_cbor(
+            capo_transcribe.types.relative_time_range._deserialize_cbor(
                 data["RelativeTimeRange"]
             )
         )

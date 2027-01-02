@@ -16,7 +16,7 @@ class AssociatedApplication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedApplication:
+def _deserialize_json(data: dict) -> AssociatedApplication:
     out: AssociatedApplication = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

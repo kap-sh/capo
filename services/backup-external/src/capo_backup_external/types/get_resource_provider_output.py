@@ -86,13 +86,13 @@ class GetResourceProviderOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceProviderOutput:
+def _deserialize_json(data: dict) -> GetResourceProviderOutput:
     out: GetResourceProviderOutput = {}  # type: ignore[typeddict-item]
     if data.get("AgentComplianceStatus") is not None:
         import capo_backup_external.types.resource_provider_agent_compliance_status
 
         out["agent_compliance_status"] = (
-            capo_backup_external.types.resource_provider_agent_compliance_status.deserialize_json(
+            capo_backup_external.types.resource_provider_agent_compliance_status._deserialize_json(
                 data["AgentComplianceStatus"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types.resource_provider_agent_upgrade_status
 
         out["agent_upgrade_status"] = (
-            capo_backup_external.types.resource_provider_agent_upgrade_status.deserialize_json(
+            capo_backup_external.types.resource_provider_agent_upgrade_status._deserialize_json(
                 data["AgentUpgradeStatus"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types._prelude.timestamp
 
         out["last_sync_started_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["LastSyncStartedAt"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types._prelude.timestamp
 
         out["last_sync_completed_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["LastSyncCompletedAt"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types.resource_provider_configuration
 
         out["provider_configuration"] = (
-            capo_backup_external.types.resource_provider_configuration.deserialize_json(
+            capo_backup_external.types.resource_provider_configuration._deserialize_json(
                 data["ProviderConfiguration"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types.resource_provider_metadata
 
         out["provider_metadata"] = (
-            capo_backup_external.types.resource_provider_metadata.deserialize_json(
+            capo_backup_external.types.resource_provider_metadata._deserialize_json(
                 data["ProviderMetadata"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types.resource_provider_type
 
         out["provider_type"] = (
-            capo_backup_external.types.resource_provider_type.deserialize_json(
+            capo_backup_external.types.resource_provider_type._deserialize_json(
                 data["ProviderType"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types.resource_provider_status
 
         out["status"] = (
-            capo_backup_external.types.resource_provider_status.deserialize_json(
+            capo_backup_external.types.resource_provider_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -203,7 +203,7 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types.resource_target_configurations
 
         out["target_configuration"] = (
-            capo_backup_external.types.resource_target_configurations.deserialize_json(
+            capo_backup_external.types.resource_target_configurations._deserialize_json(
                 data["TargetConfiguration"]
             )
         )
@@ -215,7 +215,7 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types.resource_target_tags_on_create
 
         out["target_tags_on_create"] = (
-            capo_backup_external.types.resource_target_tags_on_create.deserialize_json(
+            capo_backup_external.types.resource_target_tags_on_create._deserialize_json(
                 data["TargetTagsOnCreate"]
             )
         )
@@ -223,7 +223,7 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types.resource_target_tag_key_to_sync_list
 
         out["target_tag_keys_to_sync"] = (
-            capo_backup_external.types.resource_target_tag_key_to_sync_list.deserialize_json(
+            capo_backup_external.types.resource_target_tag_key_to_sync_list._deserialize_json(
                 data["TargetTagKeysToSync"]
             )
         )
@@ -235,20 +235,20 @@ def deserialize_json(data: dict) -> GetResourceProviderOutput:
         import capo_backup_external.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetResourceProviderOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourceProviderOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_configuration" in value:
         import capo_backup_external.types.resource_target_configurations
 
         out["target_configuration"] = (
-            capo_backup_external.types.resource_target_configurations.redact_sensitive(
+            capo_backup_external.types.resource_target_configurations._redact_sensitive(
                 value["target_configuration"]
             )
         )

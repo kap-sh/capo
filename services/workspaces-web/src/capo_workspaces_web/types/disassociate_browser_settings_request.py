@@ -14,6 +14,6 @@ class DisassociateBrowserSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateBrowserSettingsRequest) -> dict:
+def _serialize_json(value: DisassociateBrowserSettingsRequest) -> dict:
     out: dict = {}
     return out

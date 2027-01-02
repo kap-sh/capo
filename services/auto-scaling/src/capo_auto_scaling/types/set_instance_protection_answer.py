@@ -10,6 +10,6 @@ class SetInstanceProtectionAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetInstanceProtectionAnswer:
+def _deserialize_query(el: Element) -> SetInstanceProtectionAnswer:
     out: SetInstanceProtectionAnswer = {}  # type: ignore[typeddict-item]
     return out

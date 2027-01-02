@@ -24,7 +24,7 @@ class TopicRefreshScheduleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TopicRefreshScheduleSummary:
+def _deserialize_json(data: dict) -> TopicRefreshScheduleSummary:
     out: TopicRefreshScheduleSummary = {}  # type: ignore[typeddict-item]
     if data.get("DatasetId") is not None:
         out["dataset_id"] = data["DatasetId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> TopicRefreshScheduleSummary:
         import capo_quicksight.types.topic_refresh_schedule
 
         out["refresh_schedule"] = (
-            capo_quicksight.types.topic_refresh_schedule.deserialize_json(
+            capo_quicksight.types.topic_refresh_schedule._deserialize_json(
                 data["RefreshSchedule"]
             )
         )

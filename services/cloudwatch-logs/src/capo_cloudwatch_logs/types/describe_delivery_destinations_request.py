@@ -21,7 +21,7 @@ class DescribeDeliveryDestinationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDeliveryDestinationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDeliveryDestinationsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: DescribeDeliveryDestinationsRequest) -> dict:
         import capo_cloudwatch_logs.types.delivery_destination_names
 
         out["names"] = (
-            capo_cloudwatch_logs.types.delivery_destination_names.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_destination_names._serialize_aws_json_1_1(
                 value["names"]
             )
         )

@@ -340,7 +340,7 @@ class AsyncElastiCacheClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncElastiCacheClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -433,7 +433,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToResource")
         )
         input_: capo_elasticache.types.add_tags_to_resource_message.AddTagsToResourceMessage = {}
@@ -501,7 +501,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeCacheSecurityGroupIngress")
         )
         input_: capo_elasticache.types.authorize_cache_security_group_ingress_message.AuthorizeCacheSecurityGroupIngressMessage = {}
@@ -560,7 +560,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchApplyUpdateAction")
         )
         input_: capo_elasticache.types.batch_apply_update_action_message.BatchApplyUpdateActionMessage = {}
@@ -619,7 +619,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchStopUpdateAction")
         )
         input_: capo_elasticache.types.batch_stop_update_action_message.BatchStopUpdateActionMessage = {}
@@ -682,7 +682,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompleteMigration")
         )
         input_: capo_elasticache.types.complete_migration_message.CompleteMigrationMessage = {}
@@ -749,7 +749,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyServerlessCacheSnapshot")
         )
         input_: capo_elasticache.types.copy_serverless_cache_snapshot_request.CopyServerlessCacheSnapshotRequest = {}
@@ -825,7 +825,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopySnapshot")
         )
         input_: capo_elasticache.types.copy_snapshot_message.CopySnapshotMessage = {}
@@ -996,7 +996,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCacheCluster")
         )
         input_: capo_elasticache.types.create_cache_cluster_message.CreateCacheClusterMessage = {}
@@ -1121,7 +1121,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCacheParameterGroup")
         )
         input_: capo_elasticache.types.create_cache_parameter_group_message.CreateCacheParameterGroupMessage = {}
@@ -1189,7 +1189,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCacheSecurityGroup")
         )
         input_: capo_elasticache.types.create_cache_security_group_message.CreateCacheSecurityGroupMessage = {}
@@ -1262,7 +1262,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCacheSubnetGroup")
         )
         input_: capo_elasticache.types.create_cache_subnet_group_message.CreateCacheSubnetGroupMessage = {}
@@ -1331,7 +1331,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGlobalReplicationGroup")
         )
         input_: capo_elasticache.types.create_global_replication_group_message.CreateGlobalReplicationGroupMessage = {}
@@ -1549,7 +1549,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReplicationGroup")
         )
         input_: capo_elasticache.types.create_replication_group_message.CreateReplicationGroupMessage = {}
@@ -1729,7 +1729,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServerlessCache")
         )
         input_: capo_elasticache.types.create_serverless_cache_request.CreateServerlessCacheRequest = {}
@@ -1820,7 +1820,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServerlessCacheSnapshot")
         )
         input_: capo_elasticache.types.create_serverless_cache_snapshot_request.CreateServerlessCacheSnapshotRequest = {}
@@ -1903,7 +1903,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshot")
         )
         input_: capo_elasticache.types.create_snapshot_message.CreateSnapshotMessage = {}
@@ -1983,7 +1983,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser")
         )
         input_: capo_elasticache.types.create_user_message.CreateUserMessage = {}
@@ -2056,7 +2056,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUserGroup")
         )
         input_: capo_elasticache.types.create_user_group_message.CreateUserGroupMessage = {}
@@ -2125,7 +2125,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DecreaseNodeGroupsInGlobalReplicationGroup"),
         )
@@ -2205,7 +2205,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DecreaseReplicaCount")
         )
         input_: capo_elasticache.types.decrease_replica_count_message.DecreaseReplicaCountMessage = {}
@@ -2275,7 +2275,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCacheCluster")
         )
         input_: capo_elasticache.types.delete_cache_cluster_message.DeleteCacheClusterMessage = {}
@@ -2332,7 +2332,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCacheParameterGroup")
         )
         input_: capo_elasticache.types.delete_cache_parameter_group_message.DeleteCacheParameterGroupMessage = {}
@@ -2387,7 +2387,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCacheSecurityGroup")
         )
         input_: capo_elasticache.types.delete_cache_security_group_message.DeleteCacheSecurityGroupMessage = {}
@@ -2440,7 +2440,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCacheSubnetGroup")
         )
         input_: capo_elasticache.types.delete_cache_subnet_group_message.DeleteCacheSubnetGroupMessage = {}
@@ -2494,7 +2494,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGlobalReplicationGroup")
         )
         input_: capo_elasticache.types.delete_global_replication_group_message.DeleteGlobalReplicationGroupMessage = {}
@@ -2564,7 +2564,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReplicationGroup")
         )
         input_: capo_elasticache.types.delete_replication_group_message.DeleteReplicationGroupMessage = {}
@@ -2622,7 +2622,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServerlessCache")
         )
         input_: capo_elasticache.types.delete_serverless_cache_request.DeleteServerlessCacheRequest = {}
@@ -2675,7 +2675,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServerlessCacheSnapshot")
         )
         input_: capo_elasticache.types.delete_serverless_cache_snapshot_request.DeleteServerlessCacheSnapshotRequest = {}
@@ -2730,7 +2730,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshot")
         )
         input_: capo_elasticache.types.delete_snapshot_message.DeleteSnapshotMessage = {}
@@ -2778,7 +2778,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_elasticache.types.delete_user_message.DeleteUserMessage = {}
@@ -2825,7 +2825,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserGroup")
         )
         input_: capo_elasticache.types.delete_user_group_message.DeleteUserGroupMessage = {}
@@ -2897,7 +2897,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCacheClusters")
         )
         input_: capo_elasticache.types.describe_cache_clusters_message.DescribeCacheClustersMessage = {}
@@ -3236,7 +3236,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCacheEngineVersions")
         )
         input_: capo_elasticache.types.describe_cache_engine_versions_message.DescribeCacheEngineVersionsMessage = {}
@@ -3344,7 +3344,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCacheParameterGroups")
         )
         input_: capo_elasticache.types.describe_cache_parameter_groups_message.DescribeCacheParameterGroupsMessage = {}
@@ -3440,7 +3440,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCacheParameters")
         )
         input_: capo_elasticache.types.describe_cache_parameters_message.DescribeCacheParametersMessage = {}
@@ -3540,7 +3540,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCacheSecurityGroups")
         )
         input_: capo_elasticache.types.describe_cache_security_groups_message.DescribeCacheSecurityGroupsMessage = {}
@@ -3634,7 +3634,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCacheSubnetGroups")
         )
         input_: capo_elasticache.types.describe_cache_subnet_groups_message.DescribeCacheSubnetGroupsMessage = {}
@@ -3727,7 +3727,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEngineDefaultParameters")
         )
         input_: capo_elasticache.types.describe_engine_default_parameters_message.DescribeEngineDefaultParametersMessage = {}
@@ -3832,7 +3832,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvents")
         )
         input_: capo_elasticache.types.describe_events_message.DescribeEventsMessage = {}
@@ -3940,7 +3940,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGlobalReplicationGroups")
         )
         input_: capo_elasticache.types.describe_global_replication_groups_message.DescribeGlobalReplicationGroupsMessage = {}
@@ -4038,7 +4038,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplicationGroups")
         )
         input_: capo_elasticache.types.describe_replication_groups_message.DescribeReplicationGroupsMessage = {}
@@ -4275,7 +4275,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedCacheNodes")
         )
         input_: capo_elasticache.types.describe_reserved_cache_nodes_message.DescribeReservedCacheNodesMessage = {}
@@ -4407,7 +4407,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedCacheNodesOfferings")
         )
         input_: capo_elasticache.types.describe_reserved_cache_nodes_offerings_message.DescribeReservedCacheNodesOfferingsMessage = {}
@@ -4511,7 +4511,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServerlessCaches")
         )
         input_: capo_elasticache.types.describe_serverless_caches_request.DescribeServerlessCachesRequest = {}
@@ -4602,7 +4602,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServerlessCacheSnapshots")
         )
         input_: capo_elasticache.types.describe_serverless_cache_snapshots_request.DescribeServerlessCacheSnapshotsRequest = {}
@@ -4700,7 +4700,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceUpdates")
         )
         input_: capo_elasticache.types.describe_service_updates_message.DescribeServiceUpdatesMessage = {}
@@ -4807,7 +4807,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshots")
         )
         input_: capo_elasticache.types.describe_snapshots_message.DescribeSnapshotsMessage = {}
@@ -4934,7 +4934,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUpdateActions")
         )
         input_: capo_elasticache.types.describe_update_actions_message.DescribeUpdateActionsMessage = {}
@@ -5058,7 +5058,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUserGroups")
         )
         input_: capo_elasticache.types.describe_user_groups_message.DescribeUserGroupsMessage = {}
@@ -5146,7 +5146,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUsers")
         )
         input_: capo_elasticache.types.describe_users_message.DescribeUsersMessage = {}
@@ -5241,7 +5241,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateGlobalReplicationGroup")
         )
         input_: capo_elasticache.types.disassociate_global_replication_group_message.DisassociateGlobalReplicationGroupMessage = {}
@@ -5298,7 +5298,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportServerlessCacheSnapshot")
         )
         input_: capo_elasticache.types.export_serverless_cache_snapshot_request.ExportServerlessCacheSnapshotRequest = {}
@@ -5357,7 +5357,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FailoverGlobalReplicationGroup")
         )
         input_: capo_elasticache.types.failover_global_replication_group_message.FailoverGlobalReplicationGroupMessage = {}
@@ -5419,7 +5419,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("IncreaseNodeGroupsInGlobalReplicationGroup"),
         )
@@ -5493,7 +5493,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("IncreaseReplicaCount")
         )
         input_: capo_elasticache.types.increase_replica_count_message.IncreaseReplicaCountMessage = {}
@@ -5560,7 +5560,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAllowedNodeTypeModifications")
         )
         input_: capo_elasticache.types.list_allowed_node_type_modifications_message.ListAllowedNodeTypeModificationsMessage = {}
@@ -5630,7 +5630,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_elasticache.types.list_tags_for_resource_message.ListTagsForResourceMessage = {}
@@ -5764,7 +5764,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCacheCluster")
         )
         input_: capo_elasticache.types.modify_cache_cluster_message.ModifyCacheClusterMessage = {}
@@ -5870,7 +5870,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCacheParameterGroup")
         )
         input_: capo_elasticache.types.modify_cache_parameter_group_message.ModifyCacheParameterGroupMessage = {}
@@ -5938,7 +5938,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCacheSubnetGroup")
         )
         input_: capo_elasticache.types.modify_cache_subnet_group_message.ModifyCacheSubnetGroupMessage = {}
@@ -6012,7 +6012,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyGlobalReplicationGroup")
         )
         input_: capo_elasticache.types.modify_global_replication_group_message.ModifyGlobalReplicationGroupMessage = {}
@@ -6194,7 +6194,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyReplicationGroup")
         )
         input_: capo_elasticache.types.modify_replication_group_message.ModifyReplicationGroupMessage = {}
@@ -6325,7 +6325,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyReplicationGroupShardConfiguration"),
         )
@@ -6415,7 +6415,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyServerlessCache")
         )
         input_: capo_elasticache.types.modify_serverless_cache_request.ModifyServerlessCacheRequest = {}
@@ -6503,7 +6503,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyUser")
         )
         input_: capo_elasticache.types.modify_user_message.ModifyUserMessage = {}
@@ -6576,7 +6576,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyUserGroup")
         )
         input_: capo_elasticache.types.modify_user_group_message.ModifyUserGroupMessage = {}
@@ -6643,7 +6643,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PrepareMigration")
         )
         input_: capo_elasticache.types.prepare_migration_request.PrepareMigrationRequest = {}
@@ -6718,7 +6718,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseReservedCacheNodesOffering")
         )
         input_: capo_elasticache.types.purchase_reserved_cache_nodes_offering_message.PurchaseReservedCacheNodesOfferingMessage = {}
@@ -6778,7 +6778,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebalanceSlotsInGlobalReplicationGroup")
         )
         input_: capo_elasticache.types.rebalance_slots_in_global_replication_group_message.RebalanceSlotsInGlobalReplicationGroupMessage = {}
@@ -6837,7 +6837,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootCacheCluster")
         )
         input_: capo_elasticache.types.reboot_cache_cluster_message.RebootCacheClusterMessage = {}
@@ -6910,7 +6910,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromResource")
         )
         input_: capo_elasticache.types.remove_tags_from_resource_message.RemoveTagsFromResourceMessage = {}
@@ -6976,7 +6976,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetCacheParameterGroup")
         )
         input_: capo_elasticache.types.reset_cache_parameter_group_message.ResetCacheParameterGroupMessage = {}
@@ -7046,7 +7046,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeCacheSecurityGroupIngress")
         )
         input_: capo_elasticache.types.revoke_cache_security_group_ingress_message.RevokeCacheSecurityGroupIngressMessage = {}
@@ -7119,7 +7119,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMigration")
         )
         input_: capo_elasticache.types.start_migration_message.StartMigrationMessage = {}
@@ -7176,7 +7176,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopMigration")
         )
         input_: capo_elasticache.types.stop_migration_request.StopMigrationRequest = {}
@@ -7234,7 +7234,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestFailover")
         )
         input_: capo_elasticache.types.test_failover_message.TestFailoverMessage = {}
@@ -7291,7 +7291,7 @@ class AsyncElastiCacheClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestMigration")
         )
         input_: capo_elasticache.types.test_migration_message.TestMigrationMessage = {}

@@ -13,19 +13,19 @@ KeyGroupSummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> KeyGroupSummaryList:
+def _deserialize_xml(el: Element) -> KeyGroupSummaryList:
     import capo_cloudfront.types.key_group_summary
 
     out: KeyGroupSummaryList = []
     for child in el.findall("KeyGroupSummary"):
-        out.append(capo_cloudfront.types.key_group_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.key_group_summary._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> KeyGroupSummaryList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> KeyGroupSummaryList:
     import capo_cloudfront.types.key_group_summary
 
     out: KeyGroupSummaryList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.key_group_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.key_group_summary._deserialize_xml(child))
     return out

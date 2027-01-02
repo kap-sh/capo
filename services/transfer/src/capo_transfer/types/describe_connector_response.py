@@ -16,13 +16,13 @@ class DescribeConnectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConnectorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeConnectorResponse:
     out: DescribeConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connector") is not None:
         import capo_transfer.types.described_connector
 
         out["connector"] = (
-            capo_transfer.types.described_connector.deserialize_aws_json_1_1(
+            capo_transfer.types.described_connector._deserialize_aws_json_1_1(
                 data["Connector"]
             )
         )
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectorResponse:
     return out
 
 
-def redact_sensitive(value: DescribeConnectorResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeConnectorResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connector" in value:
         import capo_transfer.types.described_connector
 
-        out["connector"] = capo_transfer.types.described_connector.redact_sensitive(
+        out["connector"] = capo_transfer.types.described_connector._redact_sensitive(
             value["connector"]
         )
     return out

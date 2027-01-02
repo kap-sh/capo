@@ -17,12 +17,12 @@ class DescribeBackupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeBackupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeBackupsResponse:
     out: DescribeBackupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Backups") is not None:
         import capo_fsx.types.backups
 
-        out["backups"] = capo_fsx.types.backups.deserialize_aws_json_1_1(
+        out["backups"] = capo_fsx.types.backups._deserialize_aws_json_1_1(
             data["Backups"]
         )
     if data.get("NextToken") is not None:
@@ -30,10 +30,10 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeBackupsResponse:
     return out
 
 
-def redact_sensitive(value: DescribeBackupsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeBackupsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "backups" in value:
         import capo_fsx.types.backups
 
-        out["backups"] = capo_fsx.types.backups.redact_sensitive(value["backups"])
+        out["backups"] = capo_fsx.types.backups._redact_sensitive(value["backups"])
     return out

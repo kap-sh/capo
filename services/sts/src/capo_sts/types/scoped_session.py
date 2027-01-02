@@ -19,7 +19,7 @@ class ScopedSession(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScopedSession:
+def _deserialize_query(el: Element) -> ScopedSession:
     out: ScopedSession = {}  # type: ignore[typeddict-item]
     child_scoped_session_id = el.find("ScopedSessionId")
     if child_scoped_session_id is not None:

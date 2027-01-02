@@ -21,7 +21,7 @@ class DeleteAutomationRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteAutomationRuleRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteAutomationRuleRequest) -> dict:
     out: dict = {}
     out["ruleArn"] = value["rule_arn"]
     out["ruleRevision"] = value["rule_revision"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: DeleteAutomationRuleRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAutomationRuleRequest) -> dict:
+def _serialize_cbor(value: DeleteAutomationRuleRequest) -> dict:
     out: dict = {}
     out["ruleArn"] = value["rule_arn"]
     out["ruleRevision"] = value["rule_revision"]

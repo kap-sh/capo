@@ -9,13 +9,13 @@ class MembershipJobComputePaymentConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipJobComputePaymentConfig) -> dict:
+def _serialize_json(value: MembershipJobComputePaymentConfig) -> dict:
     out: dict = {}
     out["isResponsible"] = value["is_responsible"]
     return out
 
 
-def deserialize_json(data: dict) -> MembershipJobComputePaymentConfig:
+def _deserialize_json(data: dict) -> MembershipJobComputePaymentConfig:
     out: MembershipJobComputePaymentConfig = {}  # type: ignore[typeddict-item]
     if data.get("isResponsible") is not None:
         out["is_responsible"] = data["isResponsible"]

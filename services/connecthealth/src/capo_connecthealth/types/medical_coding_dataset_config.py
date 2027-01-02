@@ -16,14 +16,14 @@ class MedicalCodingDatasetConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalCodingDatasetConfig) -> dict:
+def _serialize_json(value: MedicalCodingDatasetConfig) -> dict:
     out: dict = {}
     out["s3InputPath"] = value["s3_input_path"]
     out["s3OutputPath"] = value["s3_output_path"]
     return out
 
 
-def deserialize_json(data: dict) -> MedicalCodingDatasetConfig:
+def _deserialize_json(data: dict) -> MedicalCodingDatasetConfig:
     out: MedicalCodingDatasetConfig = {}  # type: ignore[typeddict-item]
     if data.get("s3InputPath") is not None:
         out["s3_input_path"] = data["s3InputPath"]

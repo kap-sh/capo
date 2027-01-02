@@ -19,7 +19,7 @@ class RegistryRecordArtifactDownload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegistryRecordArtifactDownload:
+def _deserialize_json(data: dict) -> RegistryRecordArtifactDownload:
     out: RegistryRecordArtifactDownload = {}  # type: ignore[typeddict-item]
     if data.get("sha256") is not None:
         out["sha256"] = data["sha256"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> RegistryRecordArtifactDownload:
     return out
 
 
-def redact_sensitive(value: RegistryRecordArtifactDownload) -> dict[str, Any]:
+def _redact_sensitive(value: RegistryRecordArtifactDownload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "download_url" in value:
         out["download_url"] = "*** Sensitive Data Redacted ***"

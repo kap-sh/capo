@@ -11,7 +11,7 @@ DetectMitigationActionExecutionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DetectMitigationActionExecutionList:
+def _deserialize_json(data: list) -> DetectMitigationActionExecutionList:
     import capo_iot.types.detect_mitigation_action_execution
 
     out: DetectMitigationActionExecutionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DetectMitigationActionExecutionList:
         if item is None:
             continue
         out.append(
-            capo_iot.types.detect_mitigation_action_execution.deserialize_json(item)
+            capo_iot.types.detect_mitigation_action_execution._deserialize_json(item)
         )
     return out

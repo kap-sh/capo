@@ -19,20 +19,20 @@ class ContextChange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContextChange:
+def _deserialize_json(data: dict) -> ContextChange:
     out: ContextChange = {}  # type: ignore[typeddict-item]
     if data.get("ChangeType") is not None:
         import capo_networkmanager.types.context_change_type
 
         out["change_type"] = (
-            capo_networkmanager.types.context_change_type.deserialize_json(
+            capo_networkmanager.types.context_change_type._deserialize_json(
                 data["ChangeType"]
             )
         )
     if data.get("Context") is not None:
         import capo_networkmanager.types.context_entry
 
-        out["context"] = capo_networkmanager.types.context_entry.deserialize_json(
+        out["context"] = capo_networkmanager.types.context_entry._deserialize_json(
             data["Context"]
         )
     return out

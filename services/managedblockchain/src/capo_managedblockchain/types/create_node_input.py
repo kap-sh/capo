@@ -29,7 +29,7 @@ class CreateNodeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNodeInput) -> dict:
+def _serialize_json(value: CreateNodeInput) -> dict:
     out: dict = {}
     out["ClientRequestToken"] = value["client_request_token"]
     if "member_id" in value:
@@ -37,14 +37,14 @@ def serialize_json(value: CreateNodeInput) -> dict:
     import capo_managedblockchain.types.node_configuration
 
     out["NodeConfiguration"] = (
-        capo_managedblockchain.types.node_configuration.serialize_json(
+        capo_managedblockchain.types.node_configuration._serialize_json(
             value["node_configuration"]
         )
     )
     if "tags" in value:
         import capo_managedblockchain.types.input_tag_map
 
-        out["Tags"] = capo_managedblockchain.types.input_tag_map.serialize_json(
+        out["Tags"] = capo_managedblockchain.types.input_tag_map._serialize_json(
             value["tags"]
         )
     return out

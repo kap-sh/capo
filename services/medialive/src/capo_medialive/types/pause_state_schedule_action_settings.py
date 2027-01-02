@@ -15,26 +15,26 @@ class PauseStateScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PauseStateScheduleActionSettings) -> dict:
+def _serialize_json(value: PauseStateScheduleActionSettings) -> dict:
     out: dict = {}
     if "pipelines" in value:
         import capo_medialive.types.__list_of_pipeline_pause_state_settings
 
         out["pipelines"] = (
-            capo_medialive.types.__list_of_pipeline_pause_state_settings.serialize_json(
+            capo_medialive.types.__list_of_pipeline_pause_state_settings._serialize_json(
                 value["pipelines"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PauseStateScheduleActionSettings:
+def _deserialize_json(data: dict) -> PauseStateScheduleActionSettings:
     out: PauseStateScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("pipelines") is not None:
         import capo_medialive.types.__list_of_pipeline_pause_state_settings
 
         out["pipelines"] = (
-            capo_medialive.types.__list_of_pipeline_pause_state_settings.deserialize_json(
+            capo_medialive.types.__list_of_pipeline_pause_state_settings._deserialize_json(
                 data["pipelines"]
             )
         )

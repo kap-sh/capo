@@ -17,6 +17,6 @@ class DeletePreparedStatementInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePreparedStatementInput) -> dict:
+def _serialize_json(value: DeletePreparedStatementInput) -> dict:
     out: dict = {}
     return out

@@ -14,12 +14,12 @@ class ScanResultDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScanResultDetails:
+def _deserialize_json(data: dict) -> ScanResultDetails:
     out: ScanResultDetails = {}  # type: ignore[typeddict-item]
     if data.get("scanResult") is not None:
         import capo_guardduty.types.scan_result
 
-        out["scan_result"] = capo_guardduty.types.scan_result.deserialize_json(
+        out["scan_result"] = capo_guardduty.types.scan_result._deserialize_json(
             data["scanResult"]
         )
     return out

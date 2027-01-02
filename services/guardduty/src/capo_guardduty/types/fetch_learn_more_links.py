@@ -11,5 +11,5 @@ FetchLearnMoreLinks: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FetchLearnMoreLinks:
+def _deserialize_json(data: list) -> FetchLearnMoreLinks:
     return [item for item in data if item is not None]

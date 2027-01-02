@@ -90,7 +90,7 @@ class FlowExecutionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExecutionFlowSnapshot")
         )
         input_: capo_bedrock_agent_runtime.types.get_execution_flow_snapshot_request.GetExecutionFlowSnapshotRequest = {
@@ -145,7 +145,7 @@ class FlowExecutionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFlowExecution")
         )
         input_: capo_bedrock_agent_runtime.types.get_flow_execution_request.GetFlowExecutionRequest = {
@@ -215,11 +215,11 @@ class FlowExecutionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.list_flow_execution_events_response
 
-            return capo_bedrock_agent_runtime.types.list_flow_execution_events_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.list_flow_execution_events_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListFlowExecutionEvents", redact_output=_redact_output),
         )
@@ -288,7 +288,7 @@ class FlowExecutionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFlowExecutions")
         )
         input_: capo_bedrock_agent_runtime.types.list_flow_executions_request.ListFlowExecutionsRequest = {
@@ -364,11 +364,11 @@ class FlowExecutionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.start_flow_execution_request
 
-            return capo_bedrock_agent_runtime.types.start_flow_execution_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.start_flow_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartFlowExecution", redact_input=_redact_input),
         )
@@ -431,7 +431,7 @@ class FlowExecutionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopFlowExecution")
         )
         input_: capo_bedrock_agent_runtime.types.stop_flow_execution_request.StopFlowExecutionRequest = {
@@ -492,7 +492,7 @@ class AsyncFlowExecutionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExecutionFlowSnapshot")
         )
         input_: capo_bedrock_agent_runtime.types.get_execution_flow_snapshot_request.GetExecutionFlowSnapshotRequest = {
@@ -548,7 +548,7 @@ class AsyncFlowExecutionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFlowExecution")
         )
         input_: capo_bedrock_agent_runtime.types.get_flow_execution_request.GetFlowExecutionRequest = {
@@ -619,11 +619,11 @@ class AsyncFlowExecutionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.list_flow_execution_events_response
 
-            return capo_bedrock_agent_runtime.types.list_flow_execution_events_response.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.list_flow_execution_events_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListFlowExecutionEvents", redact_output=_redact_output),
         )
@@ -693,7 +693,7 @@ class AsyncFlowExecutionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFlowExecutions")
         )
         input_: capo_bedrock_agent_runtime.types.list_flow_executions_request.ListFlowExecutionsRequest = {
@@ -770,11 +770,11 @@ class AsyncFlowExecutionResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent_runtime.types.start_flow_execution_request
 
-            return capo_bedrock_agent_runtime.types.start_flow_execution_request.redact_sensitive(
+            return capo_bedrock_agent_runtime.types.start_flow_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartFlowExecution", redact_input=_redact_input),
         )
@@ -838,7 +838,7 @@ class AsyncFlowExecutionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopFlowExecution")
         )
         input_: capo_bedrock_agent_runtime.types.stop_flow_execution_request.StopFlowExecutionRequest = {

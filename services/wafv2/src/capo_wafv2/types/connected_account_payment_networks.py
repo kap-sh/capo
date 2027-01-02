@@ -11,18 +11,20 @@ ConnectedAccountPaymentNetworks: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectedAccountPaymentNetworks) -> list:
+def _serialize_aws_json_1_1(value: ConnectedAccountPaymentNetworks) -> list:
     import capo_wafv2.types.connected_account_chain_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_wafv2.types.connected_account_chain_config.serialize_aws_json_1_1(item)
+            capo_wafv2.types.connected_account_chain_config._serialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConnectedAccountPaymentNetworks:
+def _deserialize_aws_json_1_1(data: list) -> ConnectedAccountPaymentNetworks:
     import capo_wafv2.types.connected_account_chain_config
 
     out: ConnectedAccountPaymentNetworks = []
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ConnectedAccountPaymentNetworks:
         if item is None:
             continue
         out.append(
-            capo_wafv2.types.connected_account_chain_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.connected_account_chain_config._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -16,7 +16,7 @@ class GetAccountSendingEnabledResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetAccountSendingEnabledResponse:
+def _deserialize_query(el: Element) -> GetAccountSendingEnabledResponse:
     out: GetAccountSendingEnabledResponse = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:

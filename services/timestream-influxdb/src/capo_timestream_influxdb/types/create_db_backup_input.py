@@ -25,7 +25,7 @@ class CreateDbBackupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDbBackupInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateDbBackupInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["dbResourceId"] = value["db_resource_id"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: CreateDbBackupInput) -> dict:
         import capo_timestream_influxdb.types.request_tag_map
 
         out["tags"] = (
-            capo_timestream_influxdb.types.request_tag_map.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.request_tag_map._serialize_aws_json_1_0(
                 value["tags"]
             )
         )

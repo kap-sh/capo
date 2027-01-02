@@ -31,7 +31,7 @@ class ListVectorEnrichmentJobOutputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVectorEnrichmentJobOutputConfig:
+def _deserialize_json(data: dict) -> ListVectorEnrichmentJobOutputConfig:
     out: ListVectorEnrichmentJobOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ListVectorEnrichmentJobOutputConfig:
     if data.get("Tags") is not None:
         import capo_sagemaker_geospatial.types.tags
 
-        out["tags"] = capo_sagemaker_geospatial.types.tags.deserialize_json(
+        out["tags"] = capo_sagemaker_geospatial.types.tags._deserialize_json(
             data["Tags"]
         )
     return out

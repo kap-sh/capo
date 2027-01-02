@@ -17,13 +17,13 @@ class ListControlResourcesOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListControlResourcesOutput:
+def _deserialize_cbor(data: dict) -> ListControlResourcesOutput:
     out: ListControlResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:
         import capo_assurance.types.discovered_resource_list
 
         out["resources"] = (
-            capo_assurance.types.discovered_resource_list.deserialize_cbor(
+            capo_assurance.types.discovered_resource_list._deserialize_cbor(
                 data["resources"]
             )
         )

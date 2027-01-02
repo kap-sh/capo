@@ -14,22 +14,22 @@ class NtpPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NtpPayload) -> dict:
+def _serialize_json(value: NtpPayload) -> dict:
     out: dict = {}
     import capo_panorama.types.ntp_server_list
 
-    out["NtpServers"] = capo_panorama.types.ntp_server_list.serialize_json(
+    out["NtpServers"] = capo_panorama.types.ntp_server_list._serialize_json(
         value["ntp_servers"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> NtpPayload:
+def _deserialize_json(data: dict) -> NtpPayload:
     out: NtpPayload = {}  # type: ignore[typeddict-item]
     if data.get("NtpServers") is not None:
         import capo_panorama.types.ntp_server_list
 
-        out["ntp_servers"] = capo_panorama.types.ntp_server_list.deserialize_json(
+        out["ntp_servers"] = capo_panorama.types.ntp_server_list._deserialize_json(
             data["NtpServers"]
         )
     else:

@@ -23,7 +23,7 @@ class PartnerAvailabilitySearchSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchSummary:
+def _deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchSummary:
     out: PartnerAvailabilitySearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchSummary:
     if data.get("status") is not None:
         import capo_interconnect.types.search_status
 
-        out["status"] = capo_interconnect.types.search_status.deserialize_aws_json_1_0(
+        out["status"] = capo_interconnect.types.search_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchSummary:
         import capo_interconnect.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_interconnect.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_interconnect.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchSummary:
         import capo_interconnect.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_interconnect.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_interconnect.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchSummary:
+def _deserialize_cbor(data: dict) -> PartnerAvailabilitySearchSummary:
     out: PartnerAvailabilitySearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchSummary:
     if data.get("status") is not None:
         import capo_interconnect.types.search_status
 
-        out["status"] = capo_interconnect.types.search_status.deserialize_cbor(
+        out["status"] = capo_interconnect.types.search_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -90,8 +90,10 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchSummary:
     if data.get("createdAt") is not None:
         import capo_interconnect.types._prelude.timestamp
 
-        out["created_at"] = capo_interconnect.types._prelude.timestamp.deserialize_cbor(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_interconnect.types._prelude.timestamp._deserialize_cbor(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -100,8 +102,10 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchSummary:
     if data.get("updatedAt") is not None:
         import capo_interconnect.types._prelude.timestamp
 
-        out["updated_at"] = capo_interconnect.types._prelude.timestamp.deserialize_cbor(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_interconnect.types._prelude.timestamp._deserialize_cbor(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime

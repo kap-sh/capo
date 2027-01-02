@@ -9,5 +9,5 @@ PlanTier: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlanTier) -> str:
+def _serialize_json(value: PlanTier) -> str:
     return value

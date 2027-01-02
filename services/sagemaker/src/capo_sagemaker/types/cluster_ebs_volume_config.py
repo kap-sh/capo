@@ -22,7 +22,7 @@ class ClusterEbsVolumeConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterEbsVolumeConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterEbsVolumeConfig) -> dict:
     out: dict = {}
     if "volume_size_in_gb" in value:
         out["VolumeSizeInGB"] = value["volume_size_in_gb"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: ClusterEbsVolumeConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterEbsVolumeConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterEbsVolumeConfig:
     out: ClusterEbsVolumeConfig = {}  # type: ignore[typeddict-item]
     if data.get("VolumeSizeInGB") is not None:
         out["volume_size_in_gb"] = data["VolumeSizeInGB"]

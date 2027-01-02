@@ -40,31 +40,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_polly.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_polly.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InvalidTagParameterException":
-            raise capo_polly.errors.invalid_tag_parameter_exception.InvalidTagParameterException.from_json(
+            raise capo_polly.errors.invalid_tag_parameter_exception.InvalidTagParameterException._from_json(
                 data, message, response=response
             )
         case "ServiceFailureException":
-            raise capo_polly.errors.service_failure_exception.ServiceFailureException.from_json(
+            raise capo_polly.errors.service_failure_exception.ServiceFailureException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_polly.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_polly.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_polly.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_polly.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_polly.errors.too_many_tags_exception.TooManyTagsException.from_json(
+            raise capo_polly.errors.too_many_tags_exception.TooManyTagsException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_polly.errors.validation_exception.ValidationException.from_json(
+            raise capo_polly.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_polly.types.create_voice_output.CreateVoiceOutput:
     out: capo_polly.types.create_voice_output.CreateVoiceOutput = (
-        capo_polly.types.create_voice_output.deserialize_json(
+        capo_polly.types.create_voice_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_polly.types.create_voice_output.CreateVoiceOutput:
     out: capo_polly.types.create_voice_output.CreateVoiceOutput = (
-        capo_polly.types.create_voice_output.deserialize_json(
+        capo_polly.types.create_voice_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -137,7 +137,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_polly.types.create_voice_input.serialize_json(input_), allow_nan=False
+        capo_polly.types.create_voice_input._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

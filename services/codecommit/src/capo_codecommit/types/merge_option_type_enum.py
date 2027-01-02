@@ -10,9 +10,9 @@ MergeOptionTypeEnum: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MergeOptionTypeEnum) -> str:
+def _serialize_aws_json_1_1(value: MergeOptionTypeEnum) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MergeOptionTypeEnum:
+def _deserialize_aws_json_1_1(data: str) -> MergeOptionTypeEnum:
     return cast(MergeOptionTypeEnum, data)

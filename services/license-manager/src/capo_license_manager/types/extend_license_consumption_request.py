@@ -17,7 +17,7 @@ class ExtendLicenseConsumptionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtendLicenseConsumptionRequest) -> dict:
+def _serialize_aws_json_1_1(value: ExtendLicenseConsumptionRequest) -> dict:
     out: dict = {}
     out["LicenseConsumptionToken"] = value["license_consumption_token"]
     if "dry_run" in value:

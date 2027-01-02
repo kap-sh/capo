@@ -19,13 +19,13 @@ class MinimumHealthyHosts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MinimumHealthyHosts) -> dict:
+def _serialize_aws_json_1_1(value: MinimumHealthyHosts) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_codedeploy.types.minimum_healthy_hosts_type
 
         out["type"] = (
-            capo_codedeploy.types.minimum_healthy_hosts_type.serialize_aws_json_1_1(
+            capo_codedeploy.types.minimum_healthy_hosts_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: MinimumHealthyHosts) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MinimumHealthyHosts:
+def _deserialize_aws_json_1_1(data: dict) -> MinimumHealthyHosts:
     out: MinimumHealthyHosts = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codedeploy.types.minimum_healthy_hosts_type
 
         out["type"] = (
-            capo_codedeploy.types.minimum_healthy_hosts_type.deserialize_aws_json_1_1(
+            capo_codedeploy.types.minimum_healthy_hosts_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -51,25 +51,27 @@ def deserialize_aws_json_1_1(data: dict) -> MinimumHealthyHosts:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MinimumHealthyHosts) -> dict:
+def _serialize_cbor(value: MinimumHealthyHosts) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_codedeploy.types.minimum_healthy_hosts_type
 
-        out["type"] = capo_codedeploy.types.minimum_healthy_hosts_type.serialize_cbor(
+        out["type"] = capo_codedeploy.types.minimum_healthy_hosts_type._serialize_cbor(
             value["type"]
         )
     out["value"] = value.get("value", 0)
     return out
 
 
-def deserialize_cbor(data: dict) -> MinimumHealthyHosts:
+def _deserialize_cbor(data: dict) -> MinimumHealthyHosts:
     out: MinimumHealthyHosts = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codedeploy.types.minimum_healthy_hosts_type
 
-        out["type"] = capo_codedeploy.types.minimum_healthy_hosts_type.deserialize_cbor(
-            data["type"]
+        out["type"] = (
+            capo_codedeploy.types.minimum_healthy_hosts_type._deserialize_cbor(
+                data["type"]
+            )
         )
     if data.get("value") is not None:
         out["value"] = data["value"]

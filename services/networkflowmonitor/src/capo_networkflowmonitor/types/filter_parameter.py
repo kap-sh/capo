@@ -19,17 +19,17 @@ class FilterParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterParameter) -> dict:
+def _serialize_json(value: FilterParameter) -> dict:
     out: dict = {}
     out["field"] = value["field"]
     import capo_networkflowmonitor.types.filter_operator
 
-    out["operator"] = capo_networkflowmonitor.types.filter_operator.serialize_json(
+    out["operator"] = capo_networkflowmonitor.types.filter_operator._serialize_json(
         value["operator"]
     )
     import capo_networkflowmonitor.types.filter_values
 
-    out["values"] = capo_networkflowmonitor.types.filter_values.serialize_json(
+    out["values"] = capo_networkflowmonitor.types.filter_values._serialize_json(
         value["values"]
     )
     return out

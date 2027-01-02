@@ -11,10 +11,10 @@ EksContainerOverrideList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksContainerOverrideList) -> list:
+def _serialize_json(value: EksContainerOverrideList) -> list:
     import capo_batch.types.eks_container_override
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.eks_container_override.serialize_json(item))
+        out.append(capo_batch.types.eks_container_override._serialize_json(item))
     return out

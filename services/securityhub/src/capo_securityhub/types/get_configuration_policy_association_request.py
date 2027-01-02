@@ -14,10 +14,10 @@ class GetConfigurationPolicyAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfigurationPolicyAssociationRequest) -> dict:
+def _serialize_json(value: GetConfigurationPolicyAssociationRequest) -> dict:
     out: dict = {}
     if "target" in value:
         import capo_securityhub.types.target
 
-        out["Target"] = capo_securityhub.types.target.serialize_json(value["target"])
+        out["Target"] = capo_securityhub.types.target._serialize_json(value["target"])
     return out

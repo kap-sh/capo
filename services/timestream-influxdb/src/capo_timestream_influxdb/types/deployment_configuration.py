@@ -21,7 +21,7 @@ DeploymentConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeploymentConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: DeploymentConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DeploymentConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: DeploymentConfiguration) -> dict:
         import capo_timestream_influxdb.types.influx_d_bv3_enterprise_deployment_configuration
 
         return {
-            "InfluxDBv3Enterprise": capo_timestream_influxdb.types.influx_d_bv3_enterprise_deployment_configuration.serialize_aws_json_1_0(
+            "InfluxDBv3Enterprise": capo_timestream_influxdb.types.influx_d_bv3_enterprise_deployment_configuration._serialize_aws_json_1_0(
                 value["InfluxDBv3Enterprise"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_aws_json_1_0(value: DeploymentConfiguration) -> dict:
         raise SerializationError("DeploymentConfiguration: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> DeploymentConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> DeploymentConfiguration:
     if data.get("InfluxDBv3Enterprise") is not None:
         import capo_timestream_influxdb.types.influx_d_bv3_enterprise_deployment_configuration
 
         return {
-            "InfluxDBv3Enterprise": capo_timestream_influxdb.types.influx_d_bv3_enterprise_deployment_configuration.deserialize_aws_json_1_0(
+            "InfluxDBv3Enterprise": capo_timestream_influxdb.types.influx_d_bv3_enterprise_deployment_configuration._deserialize_aws_json_1_0(
                 data["InfluxDBv3Enterprise"]
             )
         }

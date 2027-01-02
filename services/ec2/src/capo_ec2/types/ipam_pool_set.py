@@ -11,19 +11,19 @@ IpamPoolSet: TypeAlias = list["capo_ec2.types.ipam_pool.IpamPool"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPoolSet:
+def _deserialize_ec2_query(el: Element) -> IpamPoolSet:
     import capo_ec2.types.ipam_pool
 
     out: IpamPoolSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.ipam_pool.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipam_pool._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> IpamPoolSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> IpamPoolSet:
     import capo_ec2.types.ipam_pool
 
     out: IpamPoolSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.ipam_pool.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipam_pool._deserialize_ec2_query(child))
     return out

@@ -9,27 +9,27 @@ CustomerContacts: TypeAlias = list["capo_odb.types.customer_contact.CustomerCont
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerContacts) -> list:
+def _serialize_aws_json_1_0(value: CustomerContacts) -> list:
     import capo_odb.types.customer_contact
 
     out: list = []
     for item in value:
-        out.append(capo_odb.types.customer_contact.serialize_aws_json_1_0(item))
+        out.append(capo_odb.types.customer_contact._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> CustomerContacts:
+def _deserialize_aws_json_1_0(data: list) -> CustomerContacts:
     import capo_odb.types.customer_contact
 
     out: CustomerContacts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_odb.types.customer_contact.deserialize_aws_json_1_0(item))
+        out.append(capo_odb.types.customer_contact._deserialize_aws_json_1_0(item))
     return out
 
 
-def redact_sensitive(value: CustomerContacts) -> list[Any]:
+def _redact_sensitive(value: CustomerContacts) -> list[Any]:
     import capo_odb.types.customer_contact
 
-    return [capo_odb.types.customer_contact.redact_sensitive(item) for item in value]
+    return [capo_odb.types.customer_contact._redact_sensitive(item) for item in value]

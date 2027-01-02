@@ -20,12 +20,12 @@ class ParameterFilterExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterFilterExpression) -> dict:
+def _serialize_json(value: ParameterFilterExpression) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_deadline.types.comparison_operator
 
-    out["operator"] = capo_deadline.types.comparison_operator.serialize_json(
+    out["operator"] = capo_deadline.types.comparison_operator._serialize_json(
         value["operator"]
     )
     out["value"] = value["value"]

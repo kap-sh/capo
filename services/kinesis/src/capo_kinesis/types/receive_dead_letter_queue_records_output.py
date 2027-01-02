@@ -14,13 +14,13 @@ class ReceiveDeadLetterQueueRecordsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReceiveDeadLetterQueueRecordsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ReceiveDeadLetterQueueRecordsOutput:
     out: ReceiveDeadLetterQueueRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueueRecords") is not None:
         import capo_kinesis.types.queue_record_list
 
         out["queue_records"] = (
-            capo_kinesis.types.queue_record_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.queue_record_list._deserialize_aws_json_1_1(
                 data["QueueRecords"]
             )
         )

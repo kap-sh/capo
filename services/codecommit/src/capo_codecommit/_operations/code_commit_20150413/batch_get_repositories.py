@@ -40,35 +40,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "EncryptionIntegrityChecksFailedException":
-            raise capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_integrity_checks_failed_exception.EncryptionIntegrityChecksFailedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyAccessDeniedException":
-            raise capo_codecommit.errors.encryption_key_access_denied_exception.EncryptionKeyAccessDeniedException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_access_denied_exception.EncryptionKeyAccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyDisabledException":
-            raise capo_codecommit.errors.encryption_key_disabled_exception.EncryptionKeyDisabledException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_disabled_exception.EncryptionKeyDisabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyNotFoundException":
-            raise capo_codecommit.errors.encryption_key_not_found_exception.EncryptionKeyNotFoundException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_not_found_exception.EncryptionKeyNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EncryptionKeyUnavailableException":
-            raise capo_codecommit.errors.encryption_key_unavailable_exception.EncryptionKeyUnavailableException.from_aws_json_1_1(
+            raise capo_codecommit.errors.encryption_key_unavailable_exception.EncryptionKeyUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRepositoryNameException":
-            raise capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_repository_name_exception.InvalidRepositoryNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MaximumRepositoryNamesExceededException":
-            raise capo_codecommit.errors.maximum_repository_names_exceeded_exception.MaximumRepositoryNamesExceededException.from_aws_json_1_1(
+            raise capo_codecommit.errors.maximum_repository_names_exceeded_exception.MaximumRepositoryNamesExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryNamesRequiredException":
-            raise capo_codecommit.errors.repository_names_required_exception.RepositoryNamesRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.repository_names_required_exception.RepositoryNamesRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -78,7 +78,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.batch_get_repositories_output.BatchGetRepositoriesOutput:
-    out: capo_codecommit.types.batch_get_repositories_output.BatchGetRepositoriesOutput = capo_codecommit.types.batch_get_repositories_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.batch_get_repositories_output.BatchGetRepositoriesOutput = capo_codecommit.types.batch_get_repositories_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -87,7 +87,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.batch_get_repositories_output.BatchGetRepositoriesOutput:
-    out: capo_codecommit.types.batch_get_repositories_output.BatchGetRepositoriesOutput = capo_codecommit.types.batch_get_repositories_output.deserialize_aws_json_1_1(
+    out: capo_codecommit.types.batch_get_repositories_output.BatchGetRepositoriesOutput = capo_codecommit.types.batch_get_repositories_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -138,7 +138,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeCommit_20150413.BatchGetRepositories"
     body: bytes | None = json.dumps(
-        capo_codecommit.types.batch_get_repositories_input.serialize_aws_json_1_1(
+        capo_codecommit.types.batch_get_repositories_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

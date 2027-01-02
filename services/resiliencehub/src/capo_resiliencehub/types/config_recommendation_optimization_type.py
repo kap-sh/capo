@@ -13,5 +13,5 @@ ConfigRecommendationOptimizationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ConfigRecommendationOptimizationType:
+def _deserialize_json(data: str) -> ConfigRecommendationOptimizationType:
     return cast(ConfigRecommendationOptimizationType, data)

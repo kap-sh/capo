@@ -8,11 +8,11 @@ class Parquet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Parquet) -> dict:
+def _serialize_json(value: Parquet) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> Parquet:
+def _deserialize_json(data: dict) -> Parquet:
     out: Parquet = {}  # type: ignore[typeddict-item]
     return out

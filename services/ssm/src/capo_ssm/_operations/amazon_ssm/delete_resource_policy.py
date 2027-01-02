@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MalformedResourcePolicyDocumentException":
-            raise capo_ssm.errors.malformed_resource_policy_document_exception.MalformedResourcePolicyDocumentException.from_aws_json_1_1(
+            raise capo_ssm.errors.malformed_resource_policy_document_exception.MalformedResourcePolicyDocumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_ssm.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_ssm.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourcePolicyConflictException":
-            raise capo_ssm.errors.resource_policy_conflict_exception.ResourcePolicyConflictException.from_aws_json_1_1(
+            raise capo_ssm.errors.resource_policy_conflict_exception.ResourcePolicyConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourcePolicyInvalidParameterException":
-            raise capo_ssm.errors.resource_policy_invalid_parameter_exception.ResourcePolicyInvalidParameterException.from_aws_json_1_1(
+            raise capo_ssm.errors.resource_policy_invalid_parameter_exception.ResourcePolicyInvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourcePolicyNotFoundException":
-            raise capo_ssm.errors.resource_policy_not_found_exception.ResourcePolicyNotFoundException.from_aws_json_1_1(
+            raise capo_ssm.errors.resource_policy_not_found_exception.ResourcePolicyNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.DeleteResourcePolicy"
     body: bytes | None = json.dumps(
-        capo_ssm.types.delete_resource_policy_request.serialize_aws_json_1_1(input_),
+        capo_ssm.types.delete_resource_policy_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

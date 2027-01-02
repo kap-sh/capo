@@ -11,7 +11,7 @@ AssociatedTranscriptList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedTranscriptList:
+def _deserialize_json(data: list) -> AssociatedTranscriptList:
     import capo_lex_models_v2.types.associated_transcript
 
     out: AssociatedTranscriptList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AssociatedTranscriptList:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.associated_transcript.deserialize_json(item)
+            capo_lex_models_v2.types.associated_transcript._deserialize_json(item)
         )
     return out

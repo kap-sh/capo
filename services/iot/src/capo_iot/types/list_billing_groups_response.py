@@ -19,13 +19,13 @@ class ListBillingGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBillingGroupsResponse:
+def _deserialize_json(data: dict) -> ListBillingGroupsResponse:
     out: ListBillingGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingGroups") is not None:
         import capo_iot.types.billing_group_name_and_arn_list
 
         out["billing_groups"] = (
-            capo_iot.types.billing_group_name_and_arn_list.deserialize_json(
+            capo_iot.types.billing_group_name_and_arn_list._deserialize_json(
                 data["billingGroups"]
             )
         )

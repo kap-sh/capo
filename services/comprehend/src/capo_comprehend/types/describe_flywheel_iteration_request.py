@@ -19,7 +19,7 @@ class DescribeFlywheelIterationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFlywheelIterationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFlywheelIterationRequest) -> dict:
     out: dict = {}
     out["FlywheelArn"] = value["flywheel_arn"]
     out["FlywheelIterationId"] = value["flywheel_iteration_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: DescribeFlywheelIterationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFlywheelIterationRequest) -> dict:
+def _serialize_cbor(value: DescribeFlywheelIterationRequest) -> dict:
     out: dict = {}
     out["FlywheelArn"] = value["flywheel_arn"]
     out["FlywheelIterationId"] = value["flywheel_iteration_id"]

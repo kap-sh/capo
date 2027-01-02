@@ -18,14 +18,14 @@ class DescribeAvailabilityOptionsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAvailabilityOptionsResponse:
+def _deserialize_query(el: Element) -> DescribeAvailabilityOptionsResponse:
     out: DescribeAvailabilityOptionsResponse = {}  # type: ignore[typeddict-item]
     child_availability_options = el.find("AvailabilityOptions")
     if child_availability_options is not None:
         import capo_cloudsearch.types.availability_options_status
 
         out["availability_options"] = (
-            capo_cloudsearch.types.availability_options_status.deserialize_query(
+            capo_cloudsearch.types.availability_options_status._deserialize_query(
                 child_availability_options
             )
         )

@@ -61,7 +61,7 @@ class VirtualEdgeNetworkRouteServerPeer(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkRouteServerPeer:
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkRouteServerPeer:
     out: VirtualEdgeNetworkRouteServerPeer = {}  # type: ignore[typeddict-item]
     child_virtual_edge_network_route_server_peer_id = el.find(
         "virtualEdgeNetworkRouteServerPeerId"
@@ -103,7 +103,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkRouteServerPeer:
         import capo_ec2.types.virtual_edge_network_route_server_peer_bgp_options
 
         out["bgp_options"] = (
-            capo_ec2.types.virtual_edge_network_route_server_peer_bgp_options.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_route_server_peer_bgp_options._deserialize_ec2_query(
                 child_bgp_options
             )
         )
@@ -112,7 +112,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkRouteServerPeer:
         import capo_ec2.types.virtual_edge_network_route_server_peer_state
 
         out["state"] = (
-            capo_ec2.types.virtual_edge_network_route_server_peer_state.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_route_server_peer_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -123,13 +123,13 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkRouteServerPeer:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_route_server_endpoint = el.find("routeServerEndpoint")
     if child_route_server_endpoint is not None:
         import capo_ec2.types.virtual_edge_network_route_server_peer_endpoint
 
         out["route_server_endpoint"] = (
-            capo_ec2.types.virtual_edge_network_route_server_peer_endpoint.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_route_server_peer_endpoint._deserialize_ec2_query(
                 child_route_server_endpoint
             )
         )

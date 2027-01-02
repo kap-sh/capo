@@ -74,13 +74,13 @@ class ProresSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProresSettings) -> dict:
+def _serialize_json(value: ProresSettings) -> dict:
     out: dict = {}
     if "chroma_sampling" in value:
         import capo_mediaconvert.types.prores_chroma_sampling
 
         out["chromaSampling"] = (
-            capo_mediaconvert.types.prores_chroma_sampling.serialize_json(
+            capo_mediaconvert.types.prores_chroma_sampling._serialize_json(
                 value["chroma_sampling"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: ProresSettings) -> dict:
         import capo_mediaconvert.types.prores_codec_profile
 
         out["codecProfile"] = (
-            capo_mediaconvert.types.prores_codec_profile.serialize_json(
+            capo_mediaconvert.types.prores_codec_profile._serialize_json(
                 value["codec_profile"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: ProresSettings) -> dict:
         import capo_mediaconvert.types.prores_framerate_control
 
         out["framerateControl"] = (
-            capo_mediaconvert.types.prores_framerate_control.serialize_json(
+            capo_mediaconvert.types.prores_framerate_control._serialize_json(
                 value["framerate_control"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_json(value: ProresSettings) -> dict:
         import capo_mediaconvert.types.prores_framerate_conversion_algorithm
 
         out["framerateConversionAlgorithm"] = (
-            capo_mediaconvert.types.prores_framerate_conversion_algorithm.serialize_json(
+            capo_mediaconvert.types.prores_framerate_conversion_algorithm._serialize_json(
                 value["framerate_conversion_algorithm"]
             )
         )
@@ -116,14 +116,14 @@ def serialize_json(value: ProresSettings) -> dict:
         import capo_mediaconvert.types.prores_interlace_mode
 
         out["interlaceMode"] = (
-            capo_mediaconvert.types.prores_interlace_mode.serialize_json(
+            capo_mediaconvert.types.prores_interlace_mode._serialize_json(
                 value["interlace_mode"]
             )
         )
     if "par_control" in value:
         import capo_mediaconvert.types.prores_par_control
 
-        out["parControl"] = capo_mediaconvert.types.prores_par_control.serialize_json(
+        out["parControl"] = capo_mediaconvert.types.prores_par_control._serialize_json(
             value["par_control"]
         )
     if "par_denominator" in value:
@@ -134,7 +134,7 @@ def serialize_json(value: ProresSettings) -> dict:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["perFrameMetrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.serialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._serialize_json(
                 value["per_frame_metrics"]
             )
         )
@@ -142,32 +142,32 @@ def serialize_json(value: ProresSettings) -> dict:
         import capo_mediaconvert.types.prores_scan_type_conversion_mode
 
         out["scanTypeConversionMode"] = (
-            capo_mediaconvert.types.prores_scan_type_conversion_mode.serialize_json(
+            capo_mediaconvert.types.prores_scan_type_conversion_mode._serialize_json(
                 value["scan_type_conversion_mode"]
             )
         )
     if "slow_pal" in value:
         import capo_mediaconvert.types.prores_slow_pal
 
-        out["slowPal"] = capo_mediaconvert.types.prores_slow_pal.serialize_json(
+        out["slowPal"] = capo_mediaconvert.types.prores_slow_pal._serialize_json(
             value["slow_pal"]
         )
     if "telecine" in value:
         import capo_mediaconvert.types.prores_telecine
 
-        out["telecine"] = capo_mediaconvert.types.prores_telecine.serialize_json(
+        out["telecine"] = capo_mediaconvert.types.prores_telecine._serialize_json(
             value["telecine"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProresSettings:
+def _deserialize_json(data: dict) -> ProresSettings:
     out: ProresSettings = {}  # type: ignore[typeddict-item]
     if data.get("chromaSampling") is not None:
         import capo_mediaconvert.types.prores_chroma_sampling
 
         out["chroma_sampling"] = (
-            capo_mediaconvert.types.prores_chroma_sampling.deserialize_json(
+            capo_mediaconvert.types.prores_chroma_sampling._deserialize_json(
                 data["chromaSampling"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> ProresSettings:
         import capo_mediaconvert.types.prores_codec_profile
 
         out["codec_profile"] = (
-            capo_mediaconvert.types.prores_codec_profile.deserialize_json(
+            capo_mediaconvert.types.prores_codec_profile._deserialize_json(
                 data["codecProfile"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_json(data: dict) -> ProresSettings:
         import capo_mediaconvert.types.prores_framerate_control
 
         out["framerate_control"] = (
-            capo_mediaconvert.types.prores_framerate_control.deserialize_json(
+            capo_mediaconvert.types.prores_framerate_control._deserialize_json(
                 data["framerateControl"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_json(data: dict) -> ProresSettings:
         import capo_mediaconvert.types.prores_framerate_conversion_algorithm
 
         out["framerate_conversion_algorithm"] = (
-            capo_mediaconvert.types.prores_framerate_conversion_algorithm.deserialize_json(
+            capo_mediaconvert.types.prores_framerate_conversion_algorithm._deserialize_json(
                 data["framerateConversionAlgorithm"]
             )
         )
@@ -203,7 +203,7 @@ def deserialize_json(data: dict) -> ProresSettings:
         import capo_mediaconvert.types.prores_interlace_mode
 
         out["interlace_mode"] = (
-            capo_mediaconvert.types.prores_interlace_mode.deserialize_json(
+            capo_mediaconvert.types.prores_interlace_mode._deserialize_json(
                 data["interlaceMode"]
             )
         )
@@ -211,7 +211,7 @@ def deserialize_json(data: dict) -> ProresSettings:
         import capo_mediaconvert.types.prores_par_control
 
         out["par_control"] = (
-            capo_mediaconvert.types.prores_par_control.deserialize_json(
+            capo_mediaconvert.types.prores_par_control._deserialize_json(
                 data["parControl"]
             )
         )
@@ -223,7 +223,7 @@ def deserialize_json(data: dict) -> ProresSettings:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["per_frame_metrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.deserialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._deserialize_json(
                 data["perFrameMetrics"]
             )
         )
@@ -231,20 +231,20 @@ def deserialize_json(data: dict) -> ProresSettings:
         import capo_mediaconvert.types.prores_scan_type_conversion_mode
 
         out["scan_type_conversion_mode"] = (
-            capo_mediaconvert.types.prores_scan_type_conversion_mode.deserialize_json(
+            capo_mediaconvert.types.prores_scan_type_conversion_mode._deserialize_json(
                 data["scanTypeConversionMode"]
             )
         )
     if data.get("slowPal") is not None:
         import capo_mediaconvert.types.prores_slow_pal
 
-        out["slow_pal"] = capo_mediaconvert.types.prores_slow_pal.deserialize_json(
+        out["slow_pal"] = capo_mediaconvert.types.prores_slow_pal._deserialize_json(
             data["slowPal"]
         )
     if data.get("telecine") is not None:
         import capo_mediaconvert.types.prores_telecine
 
-        out["telecine"] = capo_mediaconvert.types.prores_telecine.deserialize_json(
+        out["telecine"] = capo_mediaconvert.types.prores_telecine._deserialize_json(
             data["telecine"]
         )
     return out

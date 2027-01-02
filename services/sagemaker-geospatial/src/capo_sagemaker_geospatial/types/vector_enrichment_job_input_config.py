@@ -17,20 +17,20 @@ class VectorEnrichmentJobInputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorEnrichmentJobInputConfig) -> dict:
+def _serialize_json(value: VectorEnrichmentJobInputConfig) -> dict:
     out: dict = {}
     out["DocumentType"] = value["document_type"]
     import capo_sagemaker_geospatial.types.vector_enrichment_job_data_source_config_input
 
     out["DataSourceConfig"] = (
-        capo_sagemaker_geospatial.types.vector_enrichment_job_data_source_config_input.serialize_json(
+        capo_sagemaker_geospatial.types.vector_enrichment_job_data_source_config_input._serialize_json(
             value["data_source_config"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> VectorEnrichmentJobInputConfig:
+def _deserialize_json(data: dict) -> VectorEnrichmentJobInputConfig:
     out: VectorEnrichmentJobInputConfig = {}  # type: ignore[typeddict-item]
     if data.get("DocumentType") is not None:
         out["document_type"] = data["DocumentType"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> VectorEnrichmentJobInputConfig:
         import capo_sagemaker_geospatial.types.vector_enrichment_job_data_source_config_input
 
         out["data_source_config"] = (
-            capo_sagemaker_geospatial.types.vector_enrichment_job_data_source_config_input.deserialize_json(
+            capo_sagemaker_geospatial.types.vector_enrichment_job_data_source_config_input._deserialize_json(
                 data["DataSourceConfig"]
             )
         )

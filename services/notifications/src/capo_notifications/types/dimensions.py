@@ -9,12 +9,12 @@ Dimensions: TypeAlias = list["capo_notifications.types.dimension.Dimension"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Dimensions:
+def _deserialize_json(data: list) -> Dimensions:
     import capo_notifications.types.dimension
 
     out: Dimensions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_notifications.types.dimension.deserialize_json(item))
+        out.append(capo_notifications.types.dimension._deserialize_json(item))
     return out

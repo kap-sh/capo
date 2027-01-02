@@ -19,34 +19,34 @@ class ConversationLogsDataSourceFilterBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationLogsDataSourceFilterBy) -> dict:
+def _serialize_json(value: ConversationLogsDataSourceFilterBy) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.timestamp
 
-    out["startTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
+    out["startTime"] = capo_lex_models_v2.types.timestamp._serialize_json(
         value["start_time"]
     )
     import capo_lex_models_v2.types.timestamp
 
-    out["endTime"] = capo_lex_models_v2.types.timestamp.serialize_json(
+    out["endTime"] = capo_lex_models_v2.types.timestamp._serialize_json(
         value["end_time"]
     )
     import capo_lex_models_v2.types.conversation_logs_input_mode_filter
 
     out["inputMode"] = (
-        capo_lex_models_v2.types.conversation_logs_input_mode_filter.serialize_json(
+        capo_lex_models_v2.types.conversation_logs_input_mode_filter._serialize_json(
             value["input_mode"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ConversationLogsDataSourceFilterBy:
+def _deserialize_json(data: dict) -> ConversationLogsDataSourceFilterBy:
     out: ConversationLogsDataSourceFilterBy = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["start_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
+        out["start_time"] = capo_lex_models_v2.types.timestamp._deserialize_json(
             data["startTime"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ConversationLogsDataSourceFilterBy:
     if data.get("endTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["end_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
+        out["end_time"] = capo_lex_models_v2.types.timestamp._deserialize_json(
             data["endTime"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> ConversationLogsDataSourceFilterBy:
         import capo_lex_models_v2.types.conversation_logs_input_mode_filter
 
         out["input_mode"] = (
-            capo_lex_models_v2.types.conversation_logs_input_mode_filter.deserialize_json(
+            capo_lex_models_v2.types.conversation_logs_input_mode_filter._deserialize_json(
                 data["inputMode"]
             )
         )

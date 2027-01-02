@@ -37,13 +37,13 @@ class GetIdentitySourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIdentitySourceResponse:
+def _deserialize_json(data: dict) -> GetIdentitySourceResponse:
     out: GetIdentitySourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentitySourceType") is not None:
         import capo_mpa.types.identity_source_type
 
         out["identity_source_type"] = (
-            capo_mpa.types.identity_source_type.deserialize_json(
+            capo_mpa.types.identity_source_type._deserialize_json(
                 data["IdentitySourceType"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetIdentitySourceResponse:
         import capo_mpa.types.identity_source_parameters_for_get
 
         out["identity_source_parameters"] = (
-            capo_mpa.types.identity_source_parameters_for_get.deserialize_json(
+            capo_mpa.types.identity_source_parameters_for_get._deserialize_json(
                 data["IdentitySourceParameters"]
             )
         )
@@ -60,20 +60,20 @@ def deserialize_json(data: dict) -> GetIdentitySourceResponse:
     if data.get("CreationTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["creation_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["creation_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("Status") is not None:
         import capo_mpa.types.identity_source_status
 
-        out["status"] = capo_mpa.types.identity_source_status.deserialize_json(
+        out["status"] = capo_mpa.types.identity_source_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusCode") is not None:
         import capo_mpa.types.identity_source_status_code
 
         out["status_code"] = (
-            capo_mpa.types.identity_source_status_code.deserialize_json(
+            capo_mpa.types.identity_source_status_code._deserialize_json(
                 data["StatusCode"]
             )
         )

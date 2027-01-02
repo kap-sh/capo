@@ -17,7 +17,7 @@ class CustomPlugin(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomPlugin) -> dict:
+def _serialize_json(value: CustomPlugin) -> dict:
     out: dict = {}
     out["customPluginArn"] = value["custom_plugin_arn"]
     out["revision"] = value.get("revision", 0)

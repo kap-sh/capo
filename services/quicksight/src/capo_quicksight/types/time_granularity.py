@@ -16,9 +16,9 @@ TimeGranularity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeGranularity) -> str:
+def _serialize_json(value: TimeGranularity) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TimeGranularity:
+def _deserialize_json(data: str) -> TimeGranularity:
     return cast(TimeGranularity, data)

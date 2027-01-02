@@ -32,7 +32,7 @@ class Detector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Detector:
+def _deserialize_json(data: dict) -> Detector:
     out: Detector = {}  # type: ignore[typeddict-item]
     if data.get("detectorModelName") is not None:
         out["detector_model_name"] = data["detectorModelName"]
@@ -43,19 +43,21 @@ def deserialize_json(data: dict) -> Detector:
     if data.get("state") is not None:
         import capo_iot_events_data.types.detector_state
 
-        out["state"] = capo_iot_events_data.types.detector_state.deserialize_json(
+        out["state"] = capo_iot_events_data.types.detector_state._deserialize_json(
             data["state"]
         )
     if data.get("creationTime") is not None:
         import capo_iot_events_data.types.timestamp
 
-        out["creation_time"] = capo_iot_events_data.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_iot_events_data.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_iot_events_data.types.timestamp
 
-        out["last_update_time"] = capo_iot_events_data.types.timestamp.deserialize_json(
-            data["lastUpdateTime"]
+        out["last_update_time"] = (
+            capo_iot_events_data.types.timestamp._deserialize_json(
+                data["lastUpdateTime"]
+            )
         )
     return out

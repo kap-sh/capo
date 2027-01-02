@@ -25,7 +25,7 @@ class LicenseServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LicenseServer:
+def _deserialize_json(data: dict) -> LicenseServer:
     out: LicenseServer = {}  # type: ignore[typeddict-item]
     if data.get("ProvisioningStatus") is not None:
         out["provisioning_status"] = data["ProvisioningStatus"]

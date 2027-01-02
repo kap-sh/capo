@@ -21,7 +21,7 @@ class AssociateSoftwareTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociateSoftwareTokenResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AssociateSoftwareTokenResponse:
     out: AssociateSoftwareTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecretCode") is not None:
         out["secret_code"] = data["SecretCode"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociateSoftwareTokenResponse:
     return out
 
 
-def redact_sensitive(value: AssociateSoftwareTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AssociateSoftwareTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_code" in value:
         out["secret_code"] = "*** Sensitive Data Redacted ***"

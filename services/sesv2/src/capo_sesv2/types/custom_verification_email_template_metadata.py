@@ -32,7 +32,7 @@ class CustomVerificationEmailTemplateMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomVerificationEmailTemplateMetadata:
+def _deserialize_json(data: dict) -> CustomVerificationEmailTemplateMetadata:
     out: CustomVerificationEmailTemplateMetadata = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:
         out["template_name"] = data["TemplateName"]

@@ -20,7 +20,7 @@ class ApplicationVersionChangeDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationVersionChangeDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationVersionChangeDetails:
     out: ApplicationVersionChangeDetails = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationVersionUpdatedFrom") is not None:
         out["application_version_updated_from"] = data["ApplicationVersionUpdatedFrom"]

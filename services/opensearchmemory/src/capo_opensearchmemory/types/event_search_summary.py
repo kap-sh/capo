@@ -29,7 +29,7 @@ class EventSearchSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EventSearchSummary:
+def _deserialize_aws_json_1_0(data: dict) -> EventSearchSummary:
     out: EventSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> EventSearchSummary:
         import capo_opensearchmemory.types.system_metadata
 
         out["system_metadata"] = (
-            capo_opensearchmemory.types.system_metadata.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.system_metadata._deserialize_aws_json_1_0(
                 data["systemMetadata"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> EventSearchSummary:
         import capo_opensearchmemory.types.metadata_map
 
         out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.metadata_map._deserialize_aws_json_1_0(
                 data["metadata"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> EventSearchSummary:
     return out
 
 
-def redact_sensitive(value: EventSearchSummary) -> dict[str, Any]:
+def _redact_sensitive(value: EventSearchSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "matched_content" in value:
         out["matched_content"] = "*** Sensitive Data Redacted ***"

@@ -19,7 +19,7 @@ class AccessPoliciesStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessPoliciesStatus:
+def _deserialize_json(data: dict) -> AccessPoliciesStatus:
     out: AccessPoliciesStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         out["options"] = data["Options"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> AccessPoliciesStatus:
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     else:

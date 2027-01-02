@@ -17,7 +17,7 @@ class UpdateDatabaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateDatabaseRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateDatabaseRequest) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     out["KmsKeyId"] = value["kms_key_id"]

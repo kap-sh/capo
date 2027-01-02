@@ -19,17 +19,17 @@ class UpdateBillingPreferencesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateBillingPreferencesRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateBillingPreferencesRequest) -> dict:
     out: dict = {}
     import capo_billing.types.billing_feature
 
-    out["feature"] = capo_billing.types.billing_feature.serialize_aws_json_1_0(
+    out["feature"] = capo_billing.types.billing_feature._serialize_aws_json_1_0(
         value["feature"]
     )
     import capo_billing.types.billing_preferences_per_key
 
     out["billingPreferencesPerKey"] = (
-        capo_billing.types.billing_preferences_per_key.serialize_aws_json_1_0(
+        capo_billing.types.billing_preferences_per_key._serialize_aws_json_1_0(
             value["billing_preferences_per_key"]
         )
     )

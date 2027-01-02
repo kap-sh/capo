@@ -33,11 +33,11 @@ class StartFaceSearchRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartFaceSearchRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartFaceSearchRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.video
 
-    out["Video"] = capo_rekognition.types.video.serialize_aws_json_1_1(value["video"])
+    out["Video"] = capo_rekognition.types.video._serialize_aws_json_1_1(value["video"])
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     if "face_match_threshold" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: StartFaceSearchRequest) -> dict:
         import capo_rekognition.types.notification_channel
 
         out["NotificationChannel"] = (
-            capo_rekognition.types.notification_channel.serialize_aws_json_1_1(
+            capo_rekognition.types.notification_channel._serialize_aws_json_1_1(
                 value["notification_channel"]
             )
         )

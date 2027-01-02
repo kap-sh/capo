@@ -56,7 +56,7 @@ class CreateAutomationRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateAutomationRuleResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateAutomationRuleResponse:
     out: CreateAutomationRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleArn") is not None:
         out["rule_arn"] = data["ruleArn"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.rule_type
 
         out["rule_type"] = (
-            capo_compute_optimizer_automation.types.rule_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.rule_type._deserialize_aws_json_1_0(
                 data["ruleType"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.organization_configuration
 
         out["organization_configuration"] = (
-            capo_compute_optimizer_automation.types.organization_configuration.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration._deserialize_aws_json_1_0(
                 data["organizationConfiguration"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.recommended_action_type_list
 
         out["recommended_action_types"] = (
-            capo_compute_optimizer_automation.types.recommended_action_type_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.recommended_action_type_list._deserialize_aws_json_1_0(
                 data["recommendedActionTypes"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.criteria
 
         out["criteria"] = (
-            capo_compute_optimizer_automation.types.criteria.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.criteria._deserialize_aws_json_1_0(
                 data["criteria"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.schedule
 
         out["schedule"] = (
-            capo_compute_optimizer_automation.types.schedule.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.schedule._deserialize_aws_json_1_0(
                 data["schedule"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.rule_status
 
         out["status"] = (
-            capo_compute_optimizer_automation.types.rule_status.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.rule_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.tag_list
 
         out["tags"] = (
-            capo_compute_optimizer_automation.types.tag_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.tag_list._deserialize_aws_json_1_0(
                 data["tags"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdTimestamp"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAutomationRuleResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateAutomationRuleResponse:
+def _deserialize_cbor(data: dict) -> CreateAutomationRuleResponse:
     out: CreateAutomationRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleArn") is not None:
         out["rule_arn"] = data["ruleArn"]
@@ -152,7 +152,7 @@ def deserialize_cbor(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.rule_type
 
         out["rule_type"] = (
-            capo_compute_optimizer_automation.types.rule_type.deserialize_cbor(
+            capo_compute_optimizer_automation.types.rule_type._deserialize_cbor(
                 data["ruleType"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_cbor(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.organization_configuration
 
         out["organization_configuration"] = (
-            capo_compute_optimizer_automation.types.organization_configuration.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration._deserialize_cbor(
                 data["organizationConfiguration"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_cbor(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.recommended_action_type_list
 
         out["recommended_action_types"] = (
-            capo_compute_optimizer_automation.types.recommended_action_type_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.recommended_action_type_list._deserialize_cbor(
                 data["recommendedActionTypes"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_cbor(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.criteria
 
         out["criteria"] = (
-            capo_compute_optimizer_automation.types.criteria.deserialize_cbor(
+            capo_compute_optimizer_automation.types.criteria._deserialize_cbor(
                 data["criteria"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_cbor(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.schedule
 
         out["schedule"] = (
-            capo_compute_optimizer_automation.types.schedule.deserialize_cbor(
+            capo_compute_optimizer_automation.types.schedule._deserialize_cbor(
                 data["schedule"]
             )
         )
@@ -196,21 +196,23 @@ def deserialize_cbor(data: dict) -> CreateAutomationRuleResponse:
         import capo_compute_optimizer_automation.types.rule_status
 
         out["status"] = (
-            capo_compute_optimizer_automation.types.rule_status.deserialize_cbor(
+            capo_compute_optimizer_automation.types.rule_status._deserialize_cbor(
                 data["status"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer_automation.types.tag_list
 
-        out["tags"] = capo_compute_optimizer_automation.types.tag_list.deserialize_cbor(
-            data["tags"]
+        out["tags"] = (
+            capo_compute_optimizer_automation.types.tag_list._deserialize_cbor(
+                data["tags"]
+            )
         )
     if data.get("createdTimestamp") is not None:
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_cbor(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_cbor(
                 data["createdTimestamp"]
             )
         )

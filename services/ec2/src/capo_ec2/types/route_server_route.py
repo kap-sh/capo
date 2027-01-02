@@ -44,7 +44,7 @@ class RouteServerRoute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RouteServerRoute:
+def _deserialize_ec2_query(el: Element) -> RouteServerRoute:
     out: RouteServerRoute = {}  # type: ignore[typeddict-item]
     child_route_server_endpoint_id = el.find("routeServerEndpointId")
     if child_route_server_endpoint_id is not None:
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> RouteServerRoute:
         import capo_ec2.types.route_server_route_installation_details
 
         out["route_installation_details"] = (
-            capo_ec2.types.route_server_route_installation_details.deserialize_ec2_query(
+            capo_ec2.types.route_server_route_installation_details._deserialize_ec2_query(
                 child_route_installation_details
             )
         )
@@ -66,7 +66,7 @@ def deserialize_ec2_query(el: Element) -> RouteServerRoute:
         import capo_ec2.types.route_server_route_status
 
         out["route_status"] = (
-            capo_ec2.types.route_server_route_status.deserialize_ec2_query(
+            capo_ec2.types.route_server_route_status._deserialize_ec2_query(
                 child_route_status
             )
         )
@@ -77,7 +77,7 @@ def deserialize_ec2_query(el: Element) -> RouteServerRoute:
     if child_as_paths is not None:
         import capo_ec2.types.as_path
 
-        out["as_paths"] = capo_ec2.types.as_path.deserialize_ec2_query(child_as_paths)
+        out["as_paths"] = capo_ec2.types.as_path._deserialize_ec2_query(child_as_paths)
     child_med = el.find("med")
     if child_med is not None:
         out["med"] = int(child_med.text or "")

@@ -16,7 +16,7 @@ class GatewayConnectorHealthCheckMatcher(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayConnectorHealthCheckMatcher) -> dict:
+def _serialize_aws_json_1_1(value: GatewayConnectorHealthCheckMatcher) -> dict:
     out: dict = {}
     if "http_code" in value:
         out["httpCode"] = value["http_code"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: GatewayConnectorHealthCheckMatcher) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GatewayConnectorHealthCheckMatcher:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayConnectorHealthCheckMatcher:
     out: GatewayConnectorHealthCheckMatcher = {}  # type: ignore[typeddict-item]
     if data.get("httpCode") is not None:
         out["http_code"] = data["httpCode"]

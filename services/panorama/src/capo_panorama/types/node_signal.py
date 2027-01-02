@@ -17,7 +17,7 @@ class NodeSignal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeSignal) -> dict:
+def _serialize_json(value: NodeSignal) -> dict:
     out: dict = {}
     out["NodeInstanceId"] = value["node_instance_id"]
     out["Signal"] = value["signal"]

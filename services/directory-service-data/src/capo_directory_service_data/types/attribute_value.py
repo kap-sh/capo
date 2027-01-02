@@ -40,7 +40,7 @@ AttributeValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeValue) -> dict:
+def _serialize_json(value: AttributeValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AttributeValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: AttributeValue) -> dict:
         import capo_directory_service_data.types.string_set_attribute_value
 
         return {
-            "SS": capo_directory_service_data.types.string_set_attribute_value.serialize_json(
+            "SS": capo_directory_service_data.types.string_set_attribute_value._serialize_json(
                 value["SS"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: AttributeValue) -> dict:
         raise SerializationError("AttributeValue: no variant present")
 
 
-def deserialize_json(data: dict) -> AttributeValue:
+def _deserialize_json(data: dict) -> AttributeValue:
     if data.get("S") is not None:
         return {"S": data["S"]}
     elif data.get("N") is not None:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AttributeValue:
         import capo_directory_service_data.types.string_set_attribute_value
 
         return {
-            "SS": capo_directory_service_data.types.string_set_attribute_value.deserialize_json(
+            "SS": capo_directory_service_data.types.string_set_attribute_value._deserialize_json(
                 data["SS"]
             )
         }
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> AttributeValue:
         raise DeserializationError("AttributeValue: no recognized variant key")
 
 
-def redact_sensitive(value: AttributeValue) -> dict[str, Any]:
+def _redact_sensitive(value: AttributeValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "S" in value:
         out["S"] = "*** Sensitive Data Redacted ***"

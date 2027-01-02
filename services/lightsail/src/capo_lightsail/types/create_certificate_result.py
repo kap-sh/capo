@@ -19,13 +19,13 @@ class CreateCertificateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateCertificateResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateCertificateResult:
     out: CreateCertificateResult = {}  # type: ignore[typeddict-item]
     if data.get("certificate") is not None:
         import capo_lightsail.types.certificate_summary
 
         out["certificate"] = (
-            capo_lightsail.types.certificate_summary.deserialize_aws_json_1_1(
+            capo_lightsail.types.certificate_summary._deserialize_aws_json_1_1(
                 data["certificate"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateCertificateResult:
         import capo_lightsail.types.operation_list
 
         out["operations"] = (
-            capo_lightsail.types.operation_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.operation_list._deserialize_aws_json_1_1(
                 data["operations"]
             )
         )

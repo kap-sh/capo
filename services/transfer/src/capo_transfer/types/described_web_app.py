@@ -51,7 +51,7 @@ class DescribedWebApp(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedWebApp:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedWebApp:
     out: DescribedWebApp = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedWebApp:
         import capo_transfer.types.described_web_app_identity_provider_details
 
         out["described_identity_provider_details"] = (
-            capo_transfer.types.described_web_app_identity_provider_details.deserialize_aws_json_1_1(
+            capo_transfer.types.described_web_app_identity_provider_details._deserialize_aws_json_1_1(
                 data["DescribedIdentityProviderDetails"]
             )
         )
@@ -77,19 +77,19 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedWebApp:
         import capo_transfer.types.web_app_units
 
         out["web_app_units"] = (
-            capo_transfer.types.web_app_units.deserialize_aws_json_1_1(
+            capo_transfer.types.web_app_units._deserialize_aws_json_1_1(
                 data["WebAppUnits"]
             )
         )
     if data.get("Tags") is not None:
         import capo_transfer.types.tags
 
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_transfer.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("WebAppEndpointPolicy") is not None:
         import capo_transfer.types.web_app_endpoint_policy
 
         out["web_app_endpoint_policy"] = (
-            capo_transfer.types.web_app_endpoint_policy.deserialize_aws_json_1_1(
+            capo_transfer.types.web_app_endpoint_policy._deserialize_aws_json_1_1(
                 data["WebAppEndpointPolicy"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedWebApp:
         import capo_transfer.types.web_app_endpoint_type
 
         out["endpoint_type"] = (
-            capo_transfer.types.web_app_endpoint_type.deserialize_aws_json_1_1(
+            capo_transfer.types.web_app_endpoint_type._deserialize_aws_json_1_1(
                 data["EndpointType"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedWebApp:
         import capo_transfer.types.described_web_app_endpoint_details
 
         out["described_endpoint_details"] = (
-            capo_transfer.types.described_web_app_endpoint_details.deserialize_aws_json_1_1(
+            capo_transfer.types.described_web_app_endpoint_details._deserialize_aws_json_1_1(
                 data["DescribedEndpointDetails"]
             )
         )

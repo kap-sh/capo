@@ -29,18 +29,18 @@ class EvaluationReferenceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationReferenceInput) -> dict:
+def _serialize_json(value: EvaluationReferenceInput) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.context
 
-    out["context"] = capo_bedrock_agentcore.types.context.serialize_json(
+    out["context"] = capo_bedrock_agentcore.types.context._serialize_json(
         value["context"]
     )
     if "expected_response" in value:
         import capo_bedrock_agentcore.types.evaluation_content
 
         out["expectedResponse"] = (
-            capo_bedrock_agentcore.types.evaluation_content.serialize_json(
+            capo_bedrock_agentcore.types.evaluation_content._serialize_json(
                 value["expected_response"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: EvaluationReferenceInput) -> dict:
         import capo_bedrock_agentcore.types.evaluation_content_list
 
         out["assertions"] = (
-            capo_bedrock_agentcore.types.evaluation_content_list.serialize_json(
+            capo_bedrock_agentcore.types.evaluation_content_list._serialize_json(
                 value["assertions"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: EvaluationReferenceInput) -> dict:
         import capo_bedrock_agentcore.types.evaluation_expected_trajectory
 
         out["expectedTrajectory"] = (
-            capo_bedrock_agentcore.types.evaluation_expected_trajectory.serialize_json(
+            capo_bedrock_agentcore.types.evaluation_expected_trajectory._serialize_json(
                 value["expected_trajectory"]
             )
         )

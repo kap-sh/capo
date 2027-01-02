@@ -19,12 +19,12 @@ class ClusterSlurmConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterSlurmConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterSlurmConfig) -> dict:
     out: dict = {}
     import capo_sagemaker.types.cluster_slurm_node_type
 
     out["NodeType"] = (
-        capo_sagemaker.types.cluster_slurm_node_type.serialize_aws_json_1_1(
+        capo_sagemaker.types.cluster_slurm_node_type._serialize_aws_json_1_1(
             value["node_type"]
         )
     )
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ClusterSlurmConfig) -> dict:
         import capo_sagemaker.types.cluster_partition_names
 
         out["PartitionNames"] = (
-            capo_sagemaker.types.cluster_partition_names.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_partition_names._serialize_aws_json_1_1(
                 value["partition_names"]
             )
         )

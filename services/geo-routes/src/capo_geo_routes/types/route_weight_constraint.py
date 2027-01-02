@@ -17,13 +17,13 @@ class RouteWeightConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteWeightConstraint:
+def _deserialize_json(data: dict) -> RouteWeightConstraint:
     out: RouteWeightConstraint = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_geo_routes.types.route_weight_constraint_type
 
         out["type"] = (
-            capo_geo_routes.types.route_weight_constraint_type.deserialize_json(
+            capo_geo_routes.types.route_weight_constraint_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> RouteWeightConstraint:
     return out
 
 
-def redact_sensitive(value: RouteWeightConstraint) -> dict[str, Any]:
+def _redact_sensitive(value: RouteWeightConstraint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

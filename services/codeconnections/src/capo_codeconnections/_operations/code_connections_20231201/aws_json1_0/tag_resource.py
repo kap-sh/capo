@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "LimitExceededException":
-            raise capo_codeconnections.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_0(
+            raise capo_codeconnections.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -101,7 +101,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeConnections_20231201.TagResource"
     body: bytes | None = json.dumps(
-        capo_codeconnections.types.tag_resource_input.serialize_aws_json_1_0(input_),
+        capo_codeconnections.types.tag_resource_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

@@ -39,12 +39,12 @@ class WebhookEventsSourceConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookEventsSourceConfiguration) -> dict:
+def _serialize_cbor(value: WebhookEventsSourceConfiguration) -> dict:
     out: dict = {}
     import capo_eventbridgev2.types.webhook_auth_configuration
 
     out["AuthConfiguration"] = (
-        capo_eventbridgev2.types.webhook_auth_configuration.serialize_cbor(
+        capo_eventbridgev2.types.webhook_auth_configuration._serialize_cbor(
             value["auth_configuration"]
         )
     )
@@ -55,7 +55,7 @@ def serialize_cbor(value: WebhookEventsSourceConfiguration) -> dict:
         import capo_eventbridgev2.types.webhook_metadata_http_header_list
 
         out["MetadataHttpHeaders"] = (
-            capo_eventbridgev2.types.webhook_metadata_http_header_list.serialize_cbor(
+            capo_eventbridgev2.types.webhook_metadata_http_header_list._serialize_cbor(
                 value["metadata_http_headers"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_cbor(value: WebhookEventsSourceConfiguration) -> dict:
         import capo_eventbridgev2.types.webhook_deduplication_configuration
 
         out["DeduplicationConfiguration"] = (
-            capo_eventbridgev2.types.webhook_deduplication_configuration.serialize_cbor(
+            capo_eventbridgev2.types.webhook_deduplication_configuration._serialize_cbor(
                 value["deduplication_configuration"]
             )
         )
@@ -71,20 +71,20 @@ def serialize_cbor(value: WebhookEventsSourceConfiguration) -> dict:
         import capo_eventbridgev2.types.log_configuration
 
         out["LogConfiguration"] = (
-            capo_eventbridgev2.types.log_configuration.serialize_cbor(
+            capo_eventbridgev2.types.log_configuration._serialize_cbor(
                 value["log_configuration"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> WebhookEventsSourceConfiguration:
+def _deserialize_cbor(data: dict) -> WebhookEventsSourceConfiguration:
     out: WebhookEventsSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AuthConfiguration") is not None:
         import capo_eventbridgev2.types.webhook_auth_configuration
 
         out["auth_configuration"] = (
-            capo_eventbridgev2.types.webhook_auth_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.webhook_auth_configuration._deserialize_cbor(
                 data["AuthConfiguration"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_cbor(data: dict) -> WebhookEventsSourceConfiguration:
         import capo_eventbridgev2.types.webhook_metadata_http_header_list
 
         out["metadata_http_headers"] = (
-            capo_eventbridgev2.types.webhook_metadata_http_header_list.deserialize_cbor(
+            capo_eventbridgev2.types.webhook_metadata_http_header_list._deserialize_cbor(
                 data["MetadataHttpHeaders"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_cbor(data: dict) -> WebhookEventsSourceConfiguration:
         import capo_eventbridgev2.types.webhook_deduplication_configuration
 
         out["deduplication_configuration"] = (
-            capo_eventbridgev2.types.webhook_deduplication_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.webhook_deduplication_configuration._deserialize_cbor(
                 data["DeduplicationConfiguration"]
             )
         )
@@ -116,20 +116,20 @@ def deserialize_cbor(data: dict) -> WebhookEventsSourceConfiguration:
         import capo_eventbridgev2.types.log_configuration
 
         out["log_configuration"] = (
-            capo_eventbridgev2.types.log_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.log_configuration._deserialize_cbor(
                 data["LogConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WebhookEventsSourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: WebhookEventsSourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_configuration" in value:
         import capo_eventbridgev2.types.webhook_auth_configuration
 
         out["auth_configuration"] = (
-            capo_eventbridgev2.types.webhook_auth_configuration.redact_sensitive(
+            capo_eventbridgev2.types.webhook_auth_configuration._redact_sensitive(
                 value["auth_configuration"]
             )
         )

@@ -28,7 +28,7 @@ class ListGroupsForEntityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGroupsForEntityRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListGroupsForEntityRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["EntityId"] = value["entity_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ListGroupsForEntityRequest) -> dict:
         import capo_workmail.types.list_groups_for_entity_filters
 
         out["Filters"] = (
-            capo_workmail.types.list_groups_for_entity_filters.serialize_aws_json_1_1(
+            capo_workmail.types.list_groups_for_entity_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

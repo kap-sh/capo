@@ -14,6 +14,6 @@ class DeleteS3AccessPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteS3AccessPolicyRequest) -> dict:
+def _serialize_json(value: DeleteS3AccessPolicyRequest) -> dict:
     out: dict = {}
     return out

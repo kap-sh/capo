@@ -16,7 +16,7 @@ class SidewalkUpdateImportInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SidewalkUpdateImportInfo) -> dict:
+def _serialize_json(value: SidewalkUpdateImportInfo) -> dict:
     out: dict = {}
     if "device_creation_file" in value:
         out["DeviceCreationFile"] = value["device_creation_file"]

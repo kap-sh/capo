@@ -11,9 +11,9 @@ UnlabeledEventsTreatment: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnlabeledEventsTreatment) -> str:
+def _serialize_aws_json_1_1(value: UnlabeledEventsTreatment) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> UnlabeledEventsTreatment:
+def _deserialize_aws_json_1_1(data: str) -> UnlabeledEventsTreatment:
     return cast(UnlabeledEventsTreatment, data)

@@ -23,20 +23,20 @@ class DescribeSnapshotPoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSnapshotPoliciesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSnapshotPoliciesRequest) -> dict:
     out: dict = {}
     if "snapshot_policy_ids" in value:
         import capo_fsx.types.snapshot_policy_ids
 
         out["SnapshotPolicyIds"] = (
-            capo_fsx.types.snapshot_policy_ids.serialize_aws_json_1_1(
+            capo_fsx.types.snapshot_policy_ids._serialize_aws_json_1_1(
                 value["snapshot_policy_ids"]
             )
         )
     if "filters" in value:
         import capo_fsx.types.snapshot_policy_filters
 
-        out["Filters"] = capo_fsx.types.snapshot_policy_filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_fsx.types.snapshot_policy_filters._serialize_aws_json_1_1(
             value["filters"]
         )
     if "max_results" in value:

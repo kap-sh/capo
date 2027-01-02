@@ -24,13 +24,13 @@ class CreateDomainNameAccessAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainNameAccessAssociationRequest) -> dict:
+def _serialize_json(value: CreateDomainNameAccessAssociationRequest) -> dict:
     out: dict = {}
     out["domainNameArn"] = value["domain_name_arn"]
     import capo_api_gateway.types.access_association_source_type
 
     out["accessAssociationSourceType"] = (
-        capo_api_gateway.types.access_association_source_type.serialize_json(
+        capo_api_gateway.types.access_association_source_type._serialize_json(
             value["access_association_source_type"]
         )
     )
@@ -38,7 +38,7 @@ def serialize_json(value: CreateDomainNameAccessAssociationRequest) -> dict:
     if "tags" in value:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._serialize_json(
             value["tags"]
         )
     return out

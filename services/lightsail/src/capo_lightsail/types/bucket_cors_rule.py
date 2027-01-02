@@ -37,21 +37,21 @@ class BucketCorsRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BucketCorsRule) -> dict:
+def _serialize_aws_json_1_1(value: BucketCorsRule) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
     import capo_lightsail.types.bucket_cors_allowed_methods
 
     out["allowedMethods"] = (
-        capo_lightsail.types.bucket_cors_allowed_methods.serialize_aws_json_1_1(
+        capo_lightsail.types.bucket_cors_allowed_methods._serialize_aws_json_1_1(
             value["allowed_methods"]
         )
     )
     import capo_lightsail.types.bucket_cors_allowed_origins
 
     out["allowedOrigins"] = (
-        capo_lightsail.types.bucket_cors_allowed_origins.serialize_aws_json_1_1(
+        capo_lightsail.types.bucket_cors_allowed_origins._serialize_aws_json_1_1(
             value["allowed_origins"]
         )
     )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: BucketCorsRule) -> dict:
         import capo_lightsail.types.bucket_cors_allowed_headers
 
         out["allowedHeaders"] = (
-            capo_lightsail.types.bucket_cors_allowed_headers.serialize_aws_json_1_1(
+            capo_lightsail.types.bucket_cors_allowed_headers._serialize_aws_json_1_1(
                 value["allowed_headers"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: BucketCorsRule) -> dict:
         import capo_lightsail.types.bucket_cors_expose_headers
 
         out["exposeHeaders"] = (
-            capo_lightsail.types.bucket_cors_expose_headers.serialize_aws_json_1_1(
+            capo_lightsail.types.bucket_cors_expose_headers._serialize_aws_json_1_1(
                 value["expose_headers"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: BucketCorsRule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BucketCorsRule:
+def _deserialize_aws_json_1_1(data: dict) -> BucketCorsRule:
     out: BucketCorsRule = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> BucketCorsRule:
         import capo_lightsail.types.bucket_cors_allowed_methods
 
         out["allowed_methods"] = (
-            capo_lightsail.types.bucket_cors_allowed_methods.deserialize_aws_json_1_1(
+            capo_lightsail.types.bucket_cors_allowed_methods._deserialize_aws_json_1_1(
                 data["allowedMethods"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> BucketCorsRule:
         import capo_lightsail.types.bucket_cors_allowed_origins
 
         out["allowed_origins"] = (
-            capo_lightsail.types.bucket_cors_allowed_origins.deserialize_aws_json_1_1(
+            capo_lightsail.types.bucket_cors_allowed_origins._deserialize_aws_json_1_1(
                 data["allowedOrigins"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> BucketCorsRule:
         import capo_lightsail.types.bucket_cors_allowed_headers
 
         out["allowed_headers"] = (
-            capo_lightsail.types.bucket_cors_allowed_headers.deserialize_aws_json_1_1(
+            capo_lightsail.types.bucket_cors_allowed_headers._deserialize_aws_json_1_1(
                 data["allowedHeaders"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> BucketCorsRule:
         import capo_lightsail.types.bucket_cors_expose_headers
 
         out["expose_headers"] = (
-            capo_lightsail.types.bucket_cors_expose_headers.deserialize_aws_json_1_1(
+            capo_lightsail.types.bucket_cors_expose_headers._deserialize_aws_json_1_1(
                 data["exposeHeaders"]
             )
         )

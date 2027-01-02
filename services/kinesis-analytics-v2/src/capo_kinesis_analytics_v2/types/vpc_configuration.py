@@ -19,19 +19,19 @@ class VpcConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: VpcConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis_analytics_v2.types.subnet_ids
 
     out["SubnetIds"] = (
-        capo_kinesis_analytics_v2.types.subnet_ids.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.subnet_ids._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     )
     import capo_kinesis_analytics_v2.types.security_group_ids
 
     out["SecurityGroupIds"] = (
-        capo_kinesis_analytics_v2.types.security_group_ids.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.security_group_ids._serialize_aws_json_1_1(
             value["security_group_ids"]
         )
     )

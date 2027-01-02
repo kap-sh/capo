@@ -17,12 +17,12 @@ class CustomDataIdentifiers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomDataIdentifiers:
+def _deserialize_json(data: dict) -> CustomDataIdentifiers:
     out: CustomDataIdentifiers = {}  # type: ignore[typeddict-item]
     if data.get("detections") is not None:
         import capo_macie2.types.custom_detections
 
-        out["detections"] = capo_macie2.types.custom_detections.deserialize_json(
+        out["detections"] = capo_macie2.types.custom_detections._deserialize_json(
             data["detections"]
         )
     if data.get("totalCount") is not None:

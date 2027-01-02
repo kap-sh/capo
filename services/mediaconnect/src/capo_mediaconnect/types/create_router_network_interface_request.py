@@ -24,13 +24,13 @@ class CreateRouterNetworkInterfaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRouterNetworkInterfaceRequest) -> dict:
+def _serialize_json(value: CreateRouterNetworkInterfaceRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_mediaconnect.types.router_network_interface_configuration
 
     out["configuration"] = (
-        capo_mediaconnect.types.router_network_interface_configuration.serialize_json(
+        capo_mediaconnect.types.router_network_interface_configuration._serialize_json(
             value["configuration"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_json(value: CreateRouterNetworkInterfaceRequest) -> dict:
     if "tags" in value:
         import capo_mediaconnect.types.__map_of_string
 
-        out["tags"] = capo_mediaconnect.types.__map_of_string.serialize_json(
+        out["tags"] = capo_mediaconnect.types.__map_of_string._serialize_json(
             value["tags"]
         )
     if "client_token" in value:

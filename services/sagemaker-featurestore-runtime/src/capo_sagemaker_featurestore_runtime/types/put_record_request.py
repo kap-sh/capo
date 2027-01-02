@@ -27,19 +27,21 @@ class PutRecordRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRecordRequest) -> dict:
+def _serialize_json(value: PutRecordRequest) -> dict:
     out: dict = {}
     if "record" in value:
         import capo_sagemaker_featurestore_runtime.types.record
 
-        out["Record"] = capo_sagemaker_featurestore_runtime.types.record.serialize_json(
-            value["record"]
+        out["Record"] = (
+            capo_sagemaker_featurestore_runtime.types.record._serialize_json(
+                value["record"]
+            )
         )
     if "target_stores" in value:
         import capo_sagemaker_featurestore_runtime.types.target_stores
 
         out["TargetStores"] = (
-            capo_sagemaker_featurestore_runtime.types.target_stores.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.target_stores._serialize_json(
                 value["target_stores"]
             )
         )
@@ -47,7 +49,7 @@ def serialize_json(value: PutRecordRequest) -> dict:
         import capo_sagemaker_featurestore_runtime.types.ttl_duration
 
         out["TtlDuration"] = (
-            capo_sagemaker_featurestore_runtime.types.ttl_duration.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.ttl_duration._serialize_json(
                 value["ttl_duration"]
             )
         )

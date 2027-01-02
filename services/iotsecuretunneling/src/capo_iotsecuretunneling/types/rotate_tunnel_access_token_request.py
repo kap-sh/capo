@@ -21,13 +21,13 @@ class RotateTunnelAccessTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RotateTunnelAccessTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: RotateTunnelAccessTokenRequest) -> dict:
     out: dict = {}
     out["tunnelId"] = value["tunnel_id"]
     import capo_iotsecuretunneling.types.client_mode
 
     out["clientMode"] = (
-        capo_iotsecuretunneling.types.client_mode.serialize_aws_json_1_1(
+        capo_iotsecuretunneling.types.client_mode._serialize_aws_json_1_1(
             value["client_mode"]
         )
     )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: RotateTunnelAccessTokenRequest) -> dict:
         import capo_iotsecuretunneling.types.destination_config
 
         out["destinationConfig"] = (
-            capo_iotsecuretunneling.types.destination_config.serialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.destination_config._serialize_aws_json_1_1(
                 value["destination_config"]
             )
         )

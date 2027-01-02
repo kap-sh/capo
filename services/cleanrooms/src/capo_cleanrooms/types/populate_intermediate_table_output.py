@@ -20,7 +20,7 @@ class PopulateIntermediateTableOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PopulateIntermediateTableOutput:
+def _deserialize_json(data: dict) -> PopulateIntermediateTableOutput:
     out: PopulateIntermediateTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("analysisId") is not None:
         out["analysis_id"] = data["analysisId"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> PopulateIntermediateTableOutput:
         import capo_cleanrooms.types.populate_intermediate_table_analysis_type
 
         out["analysis_type"] = (
-            capo_cleanrooms.types.populate_intermediate_table_analysis_type.deserialize_json(
+            capo_cleanrooms.types.populate_intermediate_table_analysis_type._deserialize_json(
                 data["analysisType"]
             )
         )

@@ -8,11 +8,11 @@ class AutoFilterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoFilterSettings) -> dict:
+def _serialize_json(value: AutoFilterSettings) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> AutoFilterSettings:
+def _deserialize_json(data: dict) -> AutoFilterSettings:
     out: AutoFilterSettings = {}  # type: ignore[typeddict-item]
     return out

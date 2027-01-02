@@ -19,13 +19,13 @@ class ListChannelPlacementGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChannelPlacementGroupsResponse:
+def _deserialize_json(data: dict) -> ListChannelPlacementGroupsResponse:
     out: ListChannelPlacementGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelPlacementGroups") is not None:
         import capo_medialive.types.__list_of_describe_channel_placement_group_summary
 
         out["channel_placement_groups"] = (
-            capo_medialive.types.__list_of_describe_channel_placement_group_summary.deserialize_json(
+            capo_medialive.types.__list_of_describe_channel_placement_group_summary._deserialize_json(
                 data["channelPlacementGroups"]
             )
         )

@@ -20,13 +20,13 @@ class RemoveAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveAttributesRequest) -> dict:
+def _serialize_json(value: RemoveAttributesRequest) -> dict:
     out: dict = {}
     if "update_attributes_request" in value:
         import capo_pinpoint.types.update_attributes_request
 
         out["UpdateAttributesRequest"] = (
-            capo_pinpoint.types.update_attributes_request.serialize_json(
+            capo_pinpoint.types.update_attributes_request._serialize_json(
                 value["update_attributes_request"]
             )
         )

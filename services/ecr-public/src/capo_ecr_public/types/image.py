@@ -36,7 +36,7 @@ class Image(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Image:
+def _deserialize_aws_json_1_1(data: dict) -> Image:
     out: Image = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
         import capo_ecr_public.types.repository_type
 
         out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_type._deserialize_aws_json_1_1(
                 data["repositoryType"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Image:
         import capo_ecr_public.types.image_identifier
 
         out["image_id"] = (
-            capo_ecr_public.types.image_identifier.deserialize_aws_json_1_1(
+            capo_ecr_public.types.image_identifier._deserialize_aws_json_1_1(
                 data["imageId"]
             )
         )

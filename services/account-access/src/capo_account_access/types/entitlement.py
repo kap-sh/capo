@@ -21,7 +21,7 @@ Entitlement: TypeAlias = EntitlementPrincipalRoleMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Entitlement) -> dict:
+def _serialize_json(value: Entitlement) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Entitlement: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: Entitlement) -> dict:
         import capo_account_access.types.principal_role_entitlement
 
         return {
-            "principalRole": capo_account_access.types.principal_role_entitlement.serialize_json(
+            "principalRole": capo_account_access.types.principal_role_entitlement._serialize_json(
                 value["principalRole"]
             )
         }

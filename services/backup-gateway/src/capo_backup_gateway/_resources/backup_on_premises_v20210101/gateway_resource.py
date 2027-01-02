@@ -112,7 +112,7 @@ class GatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGateway")
         )
         input_: capo_backup_gateway.types.create_gateway_input.CreateGatewayInput = {
@@ -175,7 +175,7 @@ class GatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetGateway")
         )
         input_: capo_backup_gateway.types.get_gateway_input.GetGatewayInput = {
@@ -237,7 +237,7 @@ class GatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateGatewayInformation")
         )
         input_: capo_backup_gateway.types.update_gateway_information_input.UpdateGatewayInformationInput = {
@@ -298,7 +298,7 @@ class GatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGateway")
         )
         input_: capo_backup_gateway.types.delete_gateway_input.DeleteGatewayInput = {
@@ -360,7 +360,7 @@ class GatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGateways")
         )
         input_: capo_backup_gateway.types.list_gateways_input.ListGatewaysInput = {}
@@ -423,7 +423,7 @@ class GatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateGatewayToServer")
         )
         input_: capo_backup_gateway.types.associate_gateway_to_server_input.AssociateGatewayToServerInput = {
@@ -484,7 +484,7 @@ class GatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateGatewayFromServer")
         )
         input_: capo_backup_gateway.types.disassociate_gateway_from_server_input.DisassociateGatewayFromServerInput = {
@@ -554,7 +554,7 @@ class GatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutMaintenanceStartTime")
         )
         input_: capo_backup_gateway.types.put_maintenance_start_time_input.PutMaintenanceStartTimeInput = {
@@ -631,11 +631,11 @@ class GatewayResource:
         ) -> dict[str, Any]:
             import capo_backup_gateway.types.test_hypervisor_configuration_input
 
-            return capo_backup_gateway.types.test_hypervisor_configuration_input.redact_sensitive(
+            return capo_backup_gateway.types.test_hypervisor_configuration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("TestHypervisorConfiguration", redact_input=_redact_input),
         )
@@ -700,7 +700,7 @@ class GatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateGatewaySoftwareNow")
         )
         input_: capo_backup_gateway.types.update_gateway_software_now_input.UpdateGatewaySoftwareNowInput = {
@@ -771,7 +771,7 @@ class AsyncGatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGateway")
         )
         input_: capo_backup_gateway.types.create_gateway_input.CreateGatewayInput = {
@@ -836,7 +836,7 @@ class AsyncGatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetGateway")
         )
         input_: capo_backup_gateway.types.get_gateway_input.GetGatewayInput = {
@@ -900,7 +900,7 @@ class AsyncGatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateGatewayInformation")
         )
         input_: capo_backup_gateway.types.update_gateway_information_input.UpdateGatewayInformationInput = {
@@ -963,7 +963,7 @@ class AsyncGatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGateway")
         )
         input_: capo_backup_gateway.types.delete_gateway_input.DeleteGatewayInput = {
@@ -1027,7 +1027,7 @@ class AsyncGatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGateways")
         )
         input_: capo_backup_gateway.types.list_gateways_input.ListGatewaysInput = {}
@@ -1092,7 +1092,7 @@ class AsyncGatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateGatewayToServer")
         )
         input_: capo_backup_gateway.types.associate_gateway_to_server_input.AssociateGatewayToServerInput = {
@@ -1155,7 +1155,7 @@ class AsyncGatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateGatewayFromServer")
         )
         input_: capo_backup_gateway.types.disassociate_gateway_from_server_input.DisassociateGatewayFromServerInput = {
@@ -1227,7 +1227,7 @@ class AsyncGatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutMaintenanceStartTime")
         )
         input_: capo_backup_gateway.types.put_maintenance_start_time_input.PutMaintenanceStartTimeInput = {
@@ -1306,11 +1306,11 @@ class AsyncGatewayResource:
         ) -> dict[str, Any]:
             import capo_backup_gateway.types.test_hypervisor_configuration_input
 
-            return capo_backup_gateway.types.test_hypervisor_configuration_input.redact_sensitive(
+            return capo_backup_gateway.types.test_hypervisor_configuration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("TestHypervisorConfiguration", redact_input=_redact_input),
         )
@@ -1377,7 +1377,7 @@ class AsyncGatewayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateGatewaySoftwareNow")
         )
         input_: capo_backup_gateway.types.update_gateway_software_now_input.UpdateGatewaySoftwareNowInput = {

@@ -8,6 +8,6 @@ class CompleteRolloutResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CompleteRolloutResponse:
+def _deserialize_json(data: dict) -> CompleteRolloutResponse:
     out: CompleteRolloutResponse = {}  # type: ignore[typeddict-item]
     return out

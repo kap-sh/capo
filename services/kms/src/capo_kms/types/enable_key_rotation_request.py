@@ -19,7 +19,7 @@ class EnableKeyRotationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnableKeyRotationRequest) -> dict:
+def _serialize_aws_json_1_1(value: EnableKeyRotationRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     if "rotation_period_in_days" in value:

@@ -16,7 +16,7 @@ class UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput:
     out: UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput = {}  # type: ignore[typeddict-item]

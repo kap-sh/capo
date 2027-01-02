@@ -16,12 +16,12 @@ class GetAssetContractInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssetContractInput) -> dict:
+def _serialize_json(value: GetAssetContractInput) -> dict:
     out: dict = {}
     import capo_managedblockchain_query.types.contract_identifier
 
     out["contractIdentifier"] = (
-        capo_managedblockchain_query.types.contract_identifier.serialize_json(
+        capo_managedblockchain_query.types.contract_identifier._serialize_json(
             value["contract_identifier"]
         )
     )

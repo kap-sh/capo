@@ -50,20 +50,20 @@ class CreateDocumentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDocumentRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDocumentRequest) -> dict:
     out: dict = {}
     out["Content"] = value["content"]
     if "requires" in value:
         import capo_ssm.types.document_requires_list
 
-        out["Requires"] = capo_ssm.types.document_requires_list.serialize_aws_json_1_1(
+        out["Requires"] = capo_ssm.types.document_requires_list._serialize_aws_json_1_1(
             value["requires"]
         )
     if "attachments" in value:
         import capo_ssm.types.attachments_source_list
 
         out["Attachments"] = (
-            capo_ssm.types.attachments_source_list.serialize_aws_json_1_1(
+            capo_ssm.types.attachments_source_list._serialize_aws_json_1_1(
                 value["attachments"]
             )
         )
@@ -75,13 +75,13 @@ def serialize_aws_json_1_1(value: CreateDocumentRequest) -> dict:
     if "document_type" in value:
         import capo_ssm.types.document_type
 
-        out["DocumentType"] = capo_ssm.types.document_type.serialize_aws_json_1_1(
+        out["DocumentType"] = capo_ssm.types.document_type._serialize_aws_json_1_1(
             value["document_type"]
         )
     if "document_format" in value:
         import capo_ssm.types.document_format
 
-        out["DocumentFormat"] = capo_ssm.types.document_format.serialize_aws_json_1_1(
+        out["DocumentFormat"] = capo_ssm.types.document_format._serialize_aws_json_1_1(
             value["document_format"]
         )
     if "target_type" in value:
@@ -89,12 +89,12 @@ def serialize_aws_json_1_1(value: CreateDocumentRequest) -> dict:
     if "tags" in value:
         import capo_ssm.types.tag_list
 
-        out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_ssm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "cloud_providers" in value:
         import capo_ssm.types.cloud_provider_list
 
         out["CloudProviders"] = (
-            capo_ssm.types.cloud_provider_list.serialize_aws_json_1_1(
+            capo_ssm.types.cloud_provider_list._serialize_aws_json_1_1(
                 value["cloud_providers"]
             )
         )

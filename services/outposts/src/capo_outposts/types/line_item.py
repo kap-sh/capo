@@ -38,7 +38,7 @@ class LineItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LineItem:
+def _deserialize_json(data: dict) -> LineItem:
     out: LineItem = {}  # type: ignore[typeddict-item]
     if data.get("CatalogItemId") is not None:
         out["catalog_item_id"] = data["CatalogItemId"]
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> LineItem:
     if data.get("Status") is not None:
         import capo_outposts.types.line_item_status
 
-        out["status"] = capo_outposts.types.line_item_status.deserialize_json(
+        out["status"] = capo_outposts.types.line_item_status._deserialize_json(
             data["Status"]
         )
     if data.get("ShipmentInformation") is not None:
         import capo_outposts.types.shipment_information
 
         out["shipment_information"] = (
-            capo_outposts.types.shipment_information.deserialize_json(
+            capo_outposts.types.shipment_information._deserialize_json(
                 data["ShipmentInformation"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> LineItem:
         import capo_outposts.types.line_item_asset_information_list
 
         out["asset_information_list"] = (
-            capo_outposts.types.line_item_asset_information_list.deserialize_json(
+            capo_outposts.types.line_item_asset_information_list._deserialize_json(
                 data["AssetInformationList"]
             )
         )

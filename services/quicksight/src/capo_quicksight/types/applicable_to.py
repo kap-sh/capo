@@ -17,26 +17,28 @@ class ApplicableTo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicableTo) -> dict:
+def _serialize_json(value: ApplicableTo) -> dict:
     out: dict = {}
     import capo_quicksight.types.applicable_to_type
 
-    out["Type"] = capo_quicksight.types.applicable_to_type.serialize_json(value["type"])
+    out["Type"] = capo_quicksight.types.applicable_to_type._serialize_json(
+        value["type"]
+    )
     if "group_arns" in value:
         import capo_quicksight.types.group_arn_list
 
-        out["GroupArns"] = capo_quicksight.types.group_arn_list.serialize_json(
+        out["GroupArns"] = capo_quicksight.types.group_arn_list._serialize_json(
             value["group_arns"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ApplicableTo:
+def _deserialize_json(data: dict) -> ApplicableTo:
     out: ApplicableTo = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_quicksight.types.applicable_to_type
 
-        out["type"] = capo_quicksight.types.applicable_to_type.deserialize_json(
+        out["type"] = capo_quicksight.types.applicable_to_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -48,7 +50,7 @@ def deserialize_json(data: dict) -> ApplicableTo:
     if data.get("GroupArns") is not None:
         import capo_quicksight.types.group_arn_list
 
-        out["group_arns"] = capo_quicksight.types.group_arn_list.deserialize_json(
+        out["group_arns"] = capo_quicksight.types.group_arn_list._deserialize_json(
             data["GroupArns"]
         )
     return out

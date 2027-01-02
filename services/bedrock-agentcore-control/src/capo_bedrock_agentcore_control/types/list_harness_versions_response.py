@@ -17,13 +17,13 @@ class ListHarnessVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListHarnessVersionsResponse:
+def _deserialize_json(data: dict) -> ListHarnessVersionsResponse:
     out: ListHarnessVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("harnessVersions") is not None:
         import capo_bedrock_agentcore_control.types.harness_version_summaries
 
         out["harness_versions"] = (
-            capo_bedrock_agentcore_control.types.harness_version_summaries.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_version_summaries._deserialize_json(
                 data["harnessVersions"]
             )
         )

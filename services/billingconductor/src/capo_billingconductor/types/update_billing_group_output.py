@@ -51,7 +51,7 @@ class UpdateBillingGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBillingGroupOutput:
+def _deserialize_json(data: dict) -> UpdateBillingGroupOutput:
     out: UpdateBillingGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> UpdateBillingGroupOutput:
         import capo_billingconductor.types.billing_group_status
 
         out["status"] = (
-            capo_billingconductor.types.billing_group_status.deserialize_json(
+            capo_billingconductor.types.billing_group_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -85,14 +85,14 @@ def deserialize_json(data: dict) -> UpdateBillingGroupOutput:
         import capo_billingconductor.types.update_billing_group_account_grouping
 
         out["account_grouping"] = (
-            capo_billingconductor.types.update_billing_group_account_grouping.deserialize_json(
+            capo_billingconductor.types.update_billing_group_account_grouping._deserialize_json(
                 data["AccountGrouping"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateBillingGroupOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBillingGroupOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

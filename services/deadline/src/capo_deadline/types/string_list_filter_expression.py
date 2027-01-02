@@ -20,17 +20,17 @@ class StringListFilterExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringListFilterExpression) -> dict:
+def _serialize_json(value: StringListFilterExpression) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_deadline.types.comparison_operator
 
-    out["operator"] = capo_deadline.types.comparison_operator.serialize_json(
+    out["operator"] = capo_deadline.types.comparison_operator._serialize_json(
         value["operator"]
     )
     import capo_deadline.types.string_filter_list
 
-    out["values"] = capo_deadline.types.string_filter_list.serialize_json(
+    out["values"] = capo_deadline.types.string_filter_list._serialize_json(
         value["values"]
     )
     return out

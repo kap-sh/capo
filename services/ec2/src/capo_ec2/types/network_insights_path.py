@@ -54,7 +54,7 @@ class NetworkInsightsPath(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInsightsPath:
+def _deserialize_ec2_query(el: Element) -> NetworkInsightsPath:
     out: NetworkInsightsPath = {}  # type: ignore[typeddict-item]
     child_network_insights_path_id = el.find("networkInsightsPathId")
     if child_network_insights_path_id is not None:
@@ -69,7 +69,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsPath:
         import capo_ec2.types.millisecond_date_time
 
         out["created_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_created_date
             )
         )
@@ -95,7 +95,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsPath:
     if child_protocol is not None:
         import capo_ec2.types.protocol
 
-        out["protocol"] = capo_ec2.types.protocol.deserialize_ec2_query(child_protocol)
+        out["protocol"] = capo_ec2.types.protocol._deserialize_ec2_query(child_protocol)
     child_destination_port = el.find("destinationPort")
     if child_destination_port is not None:
         out["destination_port"] = int(child_destination_port.text or "")
@@ -103,19 +103,21 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsPath:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_filter_at_source = el.find("filterAtSource")
     if child_filter_at_source is not None:
         import capo_ec2.types.path_filter
 
-        out["filter_at_source"] = capo_ec2.types.path_filter.deserialize_ec2_query(
+        out["filter_at_source"] = capo_ec2.types.path_filter._deserialize_ec2_query(
             child_filter_at_source
         )
     child_filter_at_destination = el.find("filterAtDestination")
     if child_filter_at_destination is not None:
         import capo_ec2.types.path_filter
 
-        out["filter_at_destination"] = capo_ec2.types.path_filter.deserialize_ec2_query(
-            child_filter_at_destination
+        out["filter_at_destination"] = (
+            capo_ec2.types.path_filter._deserialize_ec2_query(
+                child_filter_at_destination
+            )
         )
     return out

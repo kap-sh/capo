@@ -19,12 +19,12 @@ class ImplicitFilterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImplicitFilterConfiguration) -> dict:
+def _serialize_json(value: ImplicitFilterConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock.types.metadata_attribute_schema_list
 
     out["metadataAttributes"] = (
-        capo_bedrock.types.metadata_attribute_schema_list.serialize_json(
+        capo_bedrock.types.metadata_attribute_schema_list._serialize_json(
             value["metadata_attributes"]
         )
     )
@@ -32,13 +32,13 @@ def serialize_json(value: ImplicitFilterConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImplicitFilterConfiguration:
+def _deserialize_json(data: dict) -> ImplicitFilterConfiguration:
     out: ImplicitFilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("metadataAttributes") is not None:
         import capo_bedrock.types.metadata_attribute_schema_list
 
         out["metadata_attributes"] = (
-            capo_bedrock.types.metadata_attribute_schema_list.deserialize_json(
+            capo_bedrock.types.metadata_attribute_schema_list._deserialize_json(
                 data["metadataAttributes"]
             )
         )
@@ -51,13 +51,13 @@ def deserialize_json(data: dict) -> ImplicitFilterConfiguration:
     return out
 
 
-def redact_sensitive(value: ImplicitFilterConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ImplicitFilterConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata_attributes" in value:
         import capo_bedrock.types.metadata_attribute_schema_list
 
         out["metadata_attributes"] = (
-            capo_bedrock.types.metadata_attribute_schema_list.redact_sensitive(
+            capo_bedrock.types.metadata_attribute_schema_list._redact_sensitive(
                 value["metadata_attributes"]
             )
         )

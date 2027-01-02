@@ -14,7 +14,7 @@ class JiraCloudUpdateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JiraCloudUpdateConfiguration) -> dict:
+def _serialize_json(value: JiraCloudUpdateConfiguration) -> dict:
     out: dict = {}
     if "project_key" in value:
         out["ProjectKey"] = value["project_key"]

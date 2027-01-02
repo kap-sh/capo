@@ -17,7 +17,7 @@ class AuthorizedUrl(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AuthorizedUrl:
+def _deserialize_aws_json_1_1(data: dict) -> AuthorizedUrl:
     out: AuthorizedUrl = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]

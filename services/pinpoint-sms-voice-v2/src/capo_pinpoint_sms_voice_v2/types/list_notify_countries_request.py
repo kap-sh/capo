@@ -32,13 +32,13 @@ class ListNotifyCountriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListNotifyCountriesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListNotifyCountriesRequest) -> dict:
     out: dict = {}
     if "channels" in value:
         import capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list
 
         out["Channels"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list._serialize_aws_json_1_0(
                 value["channels"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: ListNotifyCountriesRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.notify_use_case_list
 
         out["UseCases"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_use_case_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_use_case_list._serialize_aws_json_1_0(
                 value["use_cases"]
             )
         )

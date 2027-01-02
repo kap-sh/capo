@@ -16,26 +16,26 @@ class ContainerPortConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerPortConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ContainerPortConfiguration) -> dict:
     out: dict = {}
     if "container_port_ranges" in value:
         import capo_gamelift.types.container_port_range_list
 
         out["ContainerPortRanges"] = (
-            capo_gamelift.types.container_port_range_list.serialize_aws_json_1_1(
+            capo_gamelift.types.container_port_range_list._serialize_aws_json_1_1(
                 value["container_port_ranges"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerPortConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerPortConfiguration:
     out: ContainerPortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ContainerPortRanges") is not None:
         import capo_gamelift.types.container_port_range_list
 
         out["container_port_ranges"] = (
-            capo_gamelift.types.container_port_range_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_port_range_list._deserialize_aws_json_1_1(
                 data["ContainerPortRanges"]
             )
         )
@@ -43,39 +43,39 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerPortConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerPortConfiguration) -> dict:
+def _serialize_cbor(value: ContainerPortConfiguration) -> dict:
     out: dict = {}
     if "container_port_ranges" in value:
         import capo_gamelift.types.container_port_range_list
 
         out["ContainerPortRanges"] = (
-            capo_gamelift.types.container_port_range_list.serialize_cbor(
+            capo_gamelift.types.container_port_range_list._serialize_cbor(
                 value["container_port_ranges"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ContainerPortConfiguration:
+def _deserialize_cbor(data: dict) -> ContainerPortConfiguration:
     out: ContainerPortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ContainerPortRanges") is not None:
         import capo_gamelift.types.container_port_range_list
 
         out["container_port_ranges"] = (
-            capo_gamelift.types.container_port_range_list.deserialize_cbor(
+            capo_gamelift.types.container_port_range_list._deserialize_cbor(
                 data["ContainerPortRanges"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ContainerPortConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ContainerPortConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "container_port_ranges" in value:
         import capo_gamelift.types.container_port_range_list
 
         out["container_port_ranges"] = (
-            capo_gamelift.types.container_port_range_list.redact_sensitive(
+            capo_gamelift.types.container_port_range_list._redact_sensitive(
                 value["container_port_ranges"]
             )
         )

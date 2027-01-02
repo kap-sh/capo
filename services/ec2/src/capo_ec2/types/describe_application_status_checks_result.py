@@ -21,14 +21,14 @@ class DescribeApplicationStatusChecksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeApplicationStatusChecksResult:
+def _deserialize_ec2_query(el: Element) -> DescribeApplicationStatusChecksResult:
     out: DescribeApplicationStatusChecksResult = {}  # type: ignore[typeddict-item]
     child_application_status_checks = el.find("applicationStatusCheckSet")
     if child_application_status_checks is not None:
         import capo_ec2.types.application_status_check_response_set
 
         out["application_status_checks"] = (
-            capo_ec2.types.application_status_check_response_set.deserialize_ec2_query(
+            capo_ec2.types.application_status_check_response_set._deserialize_ec2_query(
                 child_application_status_checks
             )
         )

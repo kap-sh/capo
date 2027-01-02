@@ -18,7 +18,7 @@ class SoftwareUpdateOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareUpdateOptions) -> dict:
+def _serialize_json(value: SoftwareUpdateOptions) -> dict:
     out: dict = {}
     if "auto_software_update_enabled" in value:
         out["AutoSoftwareUpdateEnabled"] = value["auto_software_update_enabled"]
@@ -29,7 +29,7 @@ def serialize_json(value: SoftwareUpdateOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SoftwareUpdateOptions:
+def _deserialize_json(data: dict) -> SoftwareUpdateOptions:
     out: SoftwareUpdateOptions = {}  # type: ignore[typeddict-item]
     if data.get("AutoSoftwareUpdateEnabled") is not None:
         out["auto_software_update_enabled"] = data["AutoSoftwareUpdateEnabled"]

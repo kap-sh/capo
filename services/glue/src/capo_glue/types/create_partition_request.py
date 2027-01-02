@@ -22,7 +22,7 @@ class CreatePartitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePartitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreatePartitionRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: CreatePartitionRequest) -> dict:
     out["TableName"] = value["table_name"]
     import capo_glue.types.partition_input
 
-    out["PartitionInput"] = capo_glue.types.partition_input.serialize_aws_json_1_1(
+    out["PartitionInput"] = capo_glue.types.partition_input._serialize_aws_json_1_1(
         value["partition_input"]
     )
     return out

@@ -38,7 +38,7 @@ class TransportStream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransportStream:
+def _deserialize_json(data: dict) -> TransportStream:
     out: TransportStream = {}  # type: ignore[typeddict-item]
     if data.get("channels") is not None:
         out["channels"] = data["channels"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> TransportStream:
     if data.get("color") is not None:
         import capo_mediaconnect.types.color_information
 
-        out["color"] = capo_mediaconnect.types.color_information.deserialize_json(
+        out["color"] = capo_mediaconnect.types.color_information._deserialize_json(
             data["color"]
         )
     if data.get("frameRate") is not None:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> TransportStream:
         import capo_mediaconnect.types.frame_resolution
 
         out["frame_resolution"] = (
-            capo_mediaconnect.types.frame_resolution.deserialize_json(
+            capo_mediaconnect.types.frame_resolution._deserialize_json(
                 data["frameResolution"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> TransportStream:
     if data.get("scanMode") is not None:
         import capo_mediaconnect.types.scan_mode
 
-        out["scan_mode"] = capo_mediaconnect.types.scan_mode.deserialize_json(
+        out["scan_mode"] = capo_mediaconnect.types.scan_mode._deserialize_json(
             data["scanMode"]
         )
     if data.get("streamType") is not None:

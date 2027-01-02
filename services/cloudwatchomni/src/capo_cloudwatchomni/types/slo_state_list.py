@@ -9,10 +9,10 @@ SloStateList: TypeAlias = list["capo_cloudwatchomni.types.slo_state.SloState"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloStateList) -> list:
+def _serialize_cbor(value: SloStateList) -> list:
     import capo_cloudwatchomni.types.slo_state
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatchomni.types.slo_state.serialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.slo_state._serialize_cbor(item))
     return out

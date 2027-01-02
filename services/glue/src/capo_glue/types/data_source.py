@@ -19,38 +19,38 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSource) -> dict:
+def _serialize_aws_json_1_1(value: DataSource) -> dict:
     out: dict = {}
     if "glue_table" in value:
         import capo_glue.types.glue_table
 
-        out["GlueTable"] = capo_glue.types.glue_table.serialize_aws_json_1_1(
+        out["GlueTable"] = capo_glue.types.glue_table._serialize_aws_json_1_1(
             value["glue_table"]
         )
     if "data_quality_glue_table" in value:
         import capo_glue.types.data_quality_glue_table
 
         out["DataQualityGlueTable"] = (
-            capo_glue.types.data_quality_glue_table.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_glue_table._serialize_aws_json_1_1(
                 value["data_quality_glue_table"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataSource:
+def _deserialize_aws_json_1_1(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("GlueTable") is not None:
         import capo_glue.types.glue_table
 
-        out["glue_table"] = capo_glue.types.glue_table.deserialize_aws_json_1_1(
+        out["glue_table"] = capo_glue.types.glue_table._deserialize_aws_json_1_1(
             data["GlueTable"]
         )
     if data.get("DataQualityGlueTable") is not None:
         import capo_glue.types.data_quality_glue_table
 
         out["data_quality_glue_table"] = (
-            capo_glue.types.data_quality_glue_table.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_glue_table._deserialize_aws_json_1_1(
                 data["DataQualityGlueTable"]
             )
         )

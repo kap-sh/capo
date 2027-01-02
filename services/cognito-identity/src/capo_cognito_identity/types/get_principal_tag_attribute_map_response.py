@@ -29,7 +29,7 @@ class GetPrincipalTagAttributeMapResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPrincipalTagAttributeMapResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetPrincipalTagAttributeMapResponse:
     out: GetPrincipalTagAttributeMapResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityPoolId") is not None:
         out["identity_pool_id"] = data["IdentityPoolId"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPrincipalTagAttributeMapResponse:
         import capo_cognito_identity.types.principal_tags
 
         out["principal_tags"] = (
-            capo_cognito_identity.types.principal_tags.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.principal_tags._deserialize_aws_json_1_1(
                 data["PrincipalTags"]
             )
         )

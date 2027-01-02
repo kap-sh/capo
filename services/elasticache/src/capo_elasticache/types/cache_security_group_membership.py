@@ -18,7 +18,7 @@ class CacheSecurityGroupMembership(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheSecurityGroupMembership:
+def _deserialize_query(el: Element) -> CacheSecurityGroupMembership:
     out: CacheSecurityGroupMembership = {}  # type: ignore[typeddict-item]
     child_cache_security_group_name = el.find("CacheSecurityGroupName")
     if child_cache_security_group_name is not None:

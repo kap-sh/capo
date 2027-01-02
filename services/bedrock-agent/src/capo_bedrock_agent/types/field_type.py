@@ -10,9 +10,9 @@ FieldType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldType) -> str:
+def _serialize_json(value: FieldType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FieldType:
+def _deserialize_json(data: str) -> FieldType:
     return cast(FieldType, data)

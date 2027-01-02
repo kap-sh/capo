@@ -25,17 +25,17 @@ class StartAuditMitigationActionsTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAuditMitigationActionsTaskRequest) -> dict:
+def _serialize_json(value: StartAuditMitigationActionsTaskRequest) -> dict:
     out: dict = {}
     import capo_iot.types.audit_mitigation_actions_task_target
 
-    out["target"] = capo_iot.types.audit_mitigation_actions_task_target.serialize_json(
+    out["target"] = capo_iot.types.audit_mitigation_actions_task_target._serialize_json(
         value["target"]
     )
     import capo_iot.types.audit_check_to_actions_mapping
 
     out["auditCheckToActionsMapping"] = (
-        capo_iot.types.audit_check_to_actions_mapping.serialize_json(
+        capo_iot.types.audit_check_to_actions_mapping._serialize_json(
             value["audit_check_to_actions_mapping"]
         )
     )

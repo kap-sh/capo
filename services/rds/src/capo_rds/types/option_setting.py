@@ -36,7 +36,7 @@ class OptionSetting(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: OptionSetting, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -64,7 +64,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> OptionSetting:
+def _deserialize_query(el: Element) -> OptionSetting:
     out: OptionSetting = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -96,7 +96,7 @@ def deserialize_query(el: Element) -> OptionSetting:
     return out
 
 
-def redact_sensitive(value: OptionSetting) -> dict[str, Any]:
+def _redact_sensitive(value: OptionSetting) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

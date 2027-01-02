@@ -9,9 +9,9 @@ ResourceTargetConfigurationSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetConfigurationSource) -> str:
+def _serialize_json(value: ResourceTargetConfigurationSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResourceTargetConfigurationSource:
+def _deserialize_json(data: str) -> ResourceTargetConfigurationSource:
     return cast(ResourceTargetConfigurationSource, data)

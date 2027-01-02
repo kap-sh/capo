@@ -14,14 +14,14 @@ class VaultAccessPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VaultAccessPolicy) -> dict:
+def _serialize_json(value: VaultAccessPolicy) -> dict:
     out: dict = {}
     if "policy" in value:
         out["Policy"] = value["policy"]
     return out
 
 
-def deserialize_json(data: dict) -> VaultAccessPolicy:
+def _deserialize_json(data: dict) -> VaultAccessPolicy:
     out: VaultAccessPolicy = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         out["policy"] = data["Policy"]

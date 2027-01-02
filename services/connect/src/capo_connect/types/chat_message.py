@@ -17,7 +17,7 @@ class ChatMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatMessage) -> dict:
+def _serialize_json(value: ChatMessage) -> dict:
     out: dict = {}
     out["ContentType"] = value["content_type"]
     out["Content"] = value["content"]

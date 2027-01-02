@@ -14,12 +14,12 @@ class BatchGetVpcEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetVpcEndpointRequest) -> dict:
+def _serialize_aws_json_1_0(value: BatchGetVpcEndpointRequest) -> dict:
     out: dict = {}
     import capo_opensearchserverless.types.vpc_endpoint_ids
 
     out["ids"] = (
-        capo_opensearchserverless.types.vpc_endpoint_ids.serialize_aws_json_1_0(
+        capo_opensearchserverless.types.vpc_endpoint_ids._serialize_aws_json_1_0(
             value["ids"]
         )
     )

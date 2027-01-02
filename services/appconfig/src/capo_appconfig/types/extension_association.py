@@ -29,7 +29,7 @@ class ExtensionAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExtensionAssociation:
+def _deserialize_json(data: dict) -> ExtensionAssociation:
     out: ExtensionAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ExtensionAssociation:
     if data.get("Parameters") is not None:
         import capo_appconfig.types.parameter_value_map
 
-        out["parameters"] = capo_appconfig.types.parameter_value_map.deserialize_json(
+        out["parameters"] = capo_appconfig.types.parameter_value_map._deserialize_json(
             data["Parameters"]
         )
     if data.get("ExtensionVersionNumber") is not None:

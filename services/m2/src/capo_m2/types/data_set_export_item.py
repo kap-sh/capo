@@ -17,12 +17,12 @@ class DataSetExportItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetExportItem) -> dict:
+def _serialize_json(value: DataSetExportItem) -> dict:
     out: dict = {}
     out["datasetName"] = value["dataset_name"]
     import capo_m2.types.external_location
 
-    out["externalLocation"] = capo_m2.types.external_location.serialize_json(
+    out["externalLocation"] = capo_m2.types.external_location._serialize_json(
         value["external_location"]
     )
     return out

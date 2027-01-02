@@ -19,14 +19,14 @@ class FolderMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FolderMember:
+def _deserialize_json(data: dict) -> FolderMember:
     out: FolderMember = {}  # type: ignore[typeddict-item]
     if data.get("MemberId") is not None:
         out["member_id"] = data["MemberId"]
     if data.get("MemberType") is not None:
         import capo_quicksight.types.member_type
 
-        out["member_type"] = capo_quicksight.types.member_type.deserialize_json(
+        out["member_type"] = capo_quicksight.types.member_type._deserialize_json(
             data["MemberType"]
         )
     return out

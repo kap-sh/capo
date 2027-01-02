@@ -31,7 +31,7 @@ TokenExchangeRequesterConfigurationInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenExchangeRequesterConfigurationInput) -> dict:
+def _serialize_json(value: TokenExchangeRequesterConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TokenExchangeRequesterConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: TokenExchangeRequesterConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.client_authentication_configuration_input
 
         return {
-            "requesterClientAuthenticationConfiguration": capo_credentialbroker_control.types.client_authentication_configuration_input.serialize_json(
+            "requesterClientAuthenticationConfiguration": capo_credentialbroker_control.types.client_authentication_configuration_input._serialize_json(
                 value["requesterClientAuthenticationConfiguration"]
             )
         }
@@ -52,13 +52,15 @@ def serialize_json(value: TokenExchangeRequesterConfigurationInput) -> dict:
         )
 
 
-def redact_sensitive(value: TokenExchangeRequesterConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(
+    value: TokenExchangeRequesterConfigurationInput,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "requesterClientAuthenticationConfiguration" in value:
         import capo_credentialbroker_control.types.client_authentication_configuration_input
 
         out["requesterClientAuthenticationConfiguration"] = (
-            capo_credentialbroker_control.types.client_authentication_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.client_authentication_configuration_input._redact_sensitive(
                 value["requesterClientAuthenticationConfiguration"]
             )
         )

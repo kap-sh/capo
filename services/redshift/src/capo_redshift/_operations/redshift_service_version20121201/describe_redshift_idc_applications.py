@@ -38,19 +38,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DependentServiceAccessDenied":
-            raise capo_redshift.errors.dependent_service_access_denied_fault.DependentServiceAccessDeniedFault.from_query(
+            raise capo_redshift.errors.dependent_service_access_denied_fault.DependentServiceAccessDeniedFault._from_query(
                 error_el, message, response=response
             )
         case "DependentServiceUnavailableFault":
-            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault.from_query(
+            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault._from_query(
                 error_el, message, response=response
             )
         case "RedshiftIdcApplicationNotExists":
-            raise capo_redshift.errors.redshift_idc_application_not_exists_fault.RedshiftIdcApplicationNotExistsFault.from_query(
+            raise capo_redshift.errors.redshift_idc_application_not_exists_fault.RedshiftIdcApplicationNotExistsFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_redshift.types.describe_redshift_idc_applications_result.DescribeRedshiftIdcApplicationsResult:
     root = fromstring(response.read())
     result = root.find("DescribeRedshiftIdcApplicationsResult")
-    out: capo_redshift.types.describe_redshift_idc_applications_result.DescribeRedshiftIdcApplicationsResult = capo_redshift.types.describe_redshift_idc_applications_result.deserialize_query(
+    out: capo_redshift.types.describe_redshift_idc_applications_result.DescribeRedshiftIdcApplicationsResult = capo_redshift.types.describe_redshift_idc_applications_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.describe_redshift_idc_applications_result.DescribeRedshiftIdcApplicationsResult:
     root = fromstring(await response.aread())
     result = root.find("DescribeRedshiftIdcApplicationsResult")
-    out: capo_redshift.types.describe_redshift_idc_applications_result.DescribeRedshiftIdcApplicationsResult = capo_redshift.types.describe_redshift_idc_applications_result.deserialize_query(
+    out: capo_redshift.types.describe_redshift_idc_applications_result.DescribeRedshiftIdcApplicationsResult = capo_redshift.types.describe_redshift_idc_applications_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeRedshiftIdcApplications"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_redshift_idc_applications_message.serialize_query(
+    capo_redshift.types.describe_redshift_idc_applications_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

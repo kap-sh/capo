@@ -10,9 +10,9 @@ ProxySessionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProxySessionStatus) -> str:
+def _serialize_json(value: ProxySessionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProxySessionStatus:
+def _deserialize_json(data: str) -> ProxySessionStatus:
     return cast(ProxySessionStatus, data)

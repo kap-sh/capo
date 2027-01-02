@@ -17,14 +17,14 @@ class ActionIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActionIdentifier) -> dict:
+def _serialize_aws_json_1_0(value: ActionIdentifier) -> dict:
     out: dict = {}
     out["actionType"] = value["action_type"]
     out["actionId"] = value["action_id"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ActionIdentifier:
+def _deserialize_aws_json_1_0(data: dict) -> ActionIdentifier:
     out: ActionIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("actionType") is not None:
         out["action_type"] = data["actionType"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActionIdentifier:
     return out
 
 
-def redact_sensitive(value: ActionIdentifier) -> dict[str, Any]:
+def _redact_sensitive(value: ActionIdentifier) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action_type" in value:
         out["action_type"] = "*** Sensitive Data Redacted ***"

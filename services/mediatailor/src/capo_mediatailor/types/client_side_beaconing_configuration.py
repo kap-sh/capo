@@ -21,12 +21,12 @@ class ClientSideBeaconingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientSideBeaconingConfiguration) -> dict:
+def _serialize_json(value: ClientSideBeaconingConfiguration) -> dict:
     out: dict = {}
     import capo_mediatailor.types.client_side_beaconing_mode
 
     out["ReportingMode"] = (
-        capo_mediatailor.types.client_side_beaconing_mode.serialize_json(
+        capo_mediatailor.types.client_side_beaconing_mode._serialize_json(
             value["reporting_mode"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_json(value: ClientSideBeaconingConfiguration) -> dict:
         import capo_mediatailor.types.beacon_event_type_list
 
         out["AdditionalEventTypes"] = (
-            capo_mediatailor.types.beacon_event_type_list.serialize_json(
+            capo_mediatailor.types.beacon_event_type_list._serialize_json(
                 value["additional_event_types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ClientSideBeaconingConfiguration:
+def _deserialize_json(data: dict) -> ClientSideBeaconingConfiguration:
     out: ClientSideBeaconingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ReportingMode") is not None:
         import capo_mediatailor.types.client_side_beaconing_mode
 
         out["reporting_mode"] = (
-            capo_mediatailor.types.client_side_beaconing_mode.deserialize_json(
+            capo_mediatailor.types.client_side_beaconing_mode._deserialize_json(
                 data["ReportingMode"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ClientSideBeaconingConfiguration:
         import capo_mediatailor.types.beacon_event_type_list
 
         out["additional_event_types"] = (
-            capo_mediatailor.types.beacon_event_type_list.deserialize_json(
+            capo_mediatailor.types.beacon_event_type_list._deserialize_json(
                 data["AdditionalEventTypes"]
             )
         )

@@ -19,13 +19,13 @@ class SearchSystemInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchSystemInstancesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SearchSystemInstancesResponse:
     out: SearchSystemInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("summaries") is not None:
         import capo_iotthingsgraph.types.system_instance_summaries
 
         out["summaries"] = (
-            capo_iotthingsgraph.types.system_instance_summaries.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.system_instance_summaries._deserialize_aws_json_1_1(
                 data["summaries"]
             )
         )

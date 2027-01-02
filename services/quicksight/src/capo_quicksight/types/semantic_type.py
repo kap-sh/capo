@@ -37,7 +37,7 @@ class SemanticType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SemanticType) -> dict:
+def _serialize_json(value: SemanticType) -> dict:
     out: dict = {}
     if "type_name" in value:
         out["TypeName"] = value["type_name"]
@@ -46,7 +46,7 @@ def serialize_json(value: SemanticType) -> dict:
     if "type_parameters" in value:
         import capo_quicksight.types.type_parameters
 
-        out["TypeParameters"] = capo_quicksight.types.type_parameters.serialize_json(
+        out["TypeParameters"] = capo_quicksight.types.type_parameters._serialize_json(
             value["type_parameters"]
         )
     if "truthy_cell_value" in value:
@@ -55,7 +55,7 @@ def serialize_json(value: SemanticType) -> dict:
         import capo_quicksight.types.sensitive_string_list
 
         out["TruthyCellValueSynonyms"] = (
-            capo_quicksight.types.sensitive_string_list.serialize_json(
+            capo_quicksight.types.sensitive_string_list._serialize_json(
                 value["truthy_cell_value_synonyms"]
             )
         )
@@ -65,14 +65,14 @@ def serialize_json(value: SemanticType) -> dict:
         import capo_quicksight.types.sensitive_string_list
 
         out["FalseyCellValueSynonyms"] = (
-            capo_quicksight.types.sensitive_string_list.serialize_json(
+            capo_quicksight.types.sensitive_string_list._serialize_json(
                 value["falsey_cell_value_synonyms"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SemanticType:
+def _deserialize_json(data: dict) -> SemanticType:
     out: SemanticType = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:
         out["type_name"] = data["TypeName"]
@@ -81,8 +81,10 @@ def deserialize_json(data: dict) -> SemanticType:
     if data.get("TypeParameters") is not None:
         import capo_quicksight.types.type_parameters
 
-        out["type_parameters"] = capo_quicksight.types.type_parameters.deserialize_json(
-            data["TypeParameters"]
+        out["type_parameters"] = (
+            capo_quicksight.types.type_parameters._deserialize_json(
+                data["TypeParameters"]
+            )
         )
     if data.get("TruthyCellValue") is not None:
         out["truthy_cell_value"] = data["TruthyCellValue"]
@@ -90,7 +92,7 @@ def deserialize_json(data: dict) -> SemanticType:
         import capo_quicksight.types.sensitive_string_list
 
         out["truthy_cell_value_synonyms"] = (
-            capo_quicksight.types.sensitive_string_list.deserialize_json(
+            capo_quicksight.types.sensitive_string_list._deserialize_json(
                 data["TruthyCellValueSynonyms"]
             )
         )
@@ -100,14 +102,14 @@ def deserialize_json(data: dict) -> SemanticType:
         import capo_quicksight.types.sensitive_string_list
 
         out["falsey_cell_value_synonyms"] = (
-            capo_quicksight.types.sensitive_string_list.deserialize_json(
+            capo_quicksight.types.sensitive_string_list._deserialize_json(
                 data["FalseyCellValueSynonyms"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SemanticType) -> dict[str, Any]:
+def _redact_sensitive(value: SemanticType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "truthy_cell_value" in value:
         out["truthy_cell_value"] = "*** Sensitive Data Redacted ***"
@@ -115,7 +117,7 @@ def redact_sensitive(value: SemanticType) -> dict[str, Any]:
         import capo_quicksight.types.sensitive_string_list
 
         out["truthy_cell_value_synonyms"] = (
-            capo_quicksight.types.sensitive_string_list.redact_sensitive(
+            capo_quicksight.types.sensitive_string_list._redact_sensitive(
                 value["truthy_cell_value_synonyms"]
             )
         )
@@ -125,7 +127,7 @@ def redact_sensitive(value: SemanticType) -> dict[str, Any]:
         import capo_quicksight.types.sensitive_string_list
 
         out["falsey_cell_value_synonyms"] = (
-            capo_quicksight.types.sensitive_string_list.redact_sensitive(
+            capo_quicksight.types.sensitive_string_list._redact_sensitive(
                 value["falsey_cell_value_synonyms"]
             )
         )

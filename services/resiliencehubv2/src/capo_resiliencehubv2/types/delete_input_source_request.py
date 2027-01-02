@@ -16,7 +16,7 @@ class DeleteInputSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteInputSourceRequest) -> dict:
+def _serialize_json(value: DeleteInputSourceRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     out["inputSourceId"] = value["input_source_id"]

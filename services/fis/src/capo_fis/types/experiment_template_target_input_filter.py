@@ -17,13 +17,13 @@ class ExperimentTemplateTargetInputFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentTemplateTargetInputFilter) -> dict:
+def _serialize_json(value: ExperimentTemplateTargetInputFilter) -> dict:
     out: dict = {}
     out["path"] = value["path"]
     import capo_fis.types.experiment_template_target_filter_values
 
     out["values"] = (
-        capo_fis.types.experiment_template_target_filter_values.serialize_json(
+        capo_fis.types.experiment_template_target_filter_values._serialize_json(
             value["values"]
         )
     )

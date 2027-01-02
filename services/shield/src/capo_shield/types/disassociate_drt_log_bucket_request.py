@@ -14,14 +14,14 @@ class DisassociateDRTLogBucketRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateDRTLogBucketRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateDRTLogBucketRequest) -> dict:
     out: dict = {}
     out["LogBucket"] = value["log_bucket"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateDRTLogBucketRequest) -> dict:
+def _serialize_cbor(value: DisassociateDRTLogBucketRequest) -> dict:
     out: dict = {}
     out["LogBucket"] = value["log_bucket"]
     return out

@@ -21,7 +21,7 @@ class ReservedCacheNodesOfferingMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedCacheNodesOfferingMessage:
+def _deserialize_query(el: Element) -> ReservedCacheNodesOfferingMessage:
     out: ReservedCacheNodesOfferingMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> ReservedCacheNodesOfferingMessage:
         import capo_elasticache.types.reserved_cache_nodes_offering_list
 
         out["reserved_cache_nodes_offerings"] = (
-            capo_elasticache.types.reserved_cache_nodes_offering_list.deserialize_query(
+            capo_elasticache.types.reserved_cache_nodes_offering_list._deserialize_query(
                 child_reserved_cache_nodes_offerings
             )
         )

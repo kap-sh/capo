@@ -135,7 +135,7 @@ class RDSDataClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[RDSDataClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -230,7 +230,7 @@ class RDSDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchExecuteStatement")
         )
         input_: capo_rds_data.types.batch_execute_statement_request.BatchExecuteStatementRequest = {
@@ -305,7 +305,7 @@ class RDSDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BeginTransaction")
         )
         input_: capo_rds_data.types.begin_transaction_request.BeginTransactionRequest = {
@@ -373,7 +373,7 @@ class RDSDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CommitTransaction")
         )
         input_: capo_rds_data.types.commit_transaction_request.CommitTransactionRequest = {
@@ -432,7 +432,7 @@ class RDSDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteSql")
         )
         input_: capo_rds_data.types.execute_sql_request.ExecuteSqlRequest = {
@@ -524,7 +524,7 @@ class RDSDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteStatement")
         )
         input_: capo_rds_data.types.execute_statement_request.ExecuteStatementRequest = {
@@ -607,7 +607,7 @@ class RDSDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RollbackTransaction")
         )
         input_: capo_rds_data.types.rollback_transaction_request.RollbackTransactionRequest = {

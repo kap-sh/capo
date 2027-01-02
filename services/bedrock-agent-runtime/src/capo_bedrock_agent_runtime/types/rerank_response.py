@@ -17,13 +17,13 @@ class RerankResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RerankResponse:
+def _deserialize_json(data: dict) -> RerankResponse:
     out: RerankResponse = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_bedrock_agent_runtime.types.rerank_results_list
 
         out["results"] = (
-            capo_bedrock_agent_runtime.types.rerank_results_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.rerank_results_list._deserialize_json(
                 data["results"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> RerankResponse:
     return out
 
 
-def redact_sensitive(value: RerankResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RerankResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "results" in value:
         import capo_bedrock_agent_runtime.types.rerank_results_list
 
         out["results"] = (
-            capo_bedrock_agent_runtime.types.rerank_results_list.redact_sensitive(
+            capo_bedrock_agent_runtime.types.rerank_results_list._redact_sensitive(
                 value["results"]
             )
         )

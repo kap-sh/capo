@@ -13,29 +13,29 @@ ComputeNodeEnvironmentVariablesMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ComputeNodeEnvironmentVariablesMap) -> dict:
+def _serialize_json(input_to_serialize: ComputeNodeEnvironmentVariablesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_iotsitewise.types.environment_variables_map
 
-        out[key] = capo_iotsitewise.types.environment_variables_map.serialize_json(
+        out[key] = capo_iotsitewise.types.environment_variables_map._serialize_json(
             value
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComputeNodeEnvironmentVariablesMap:
+def _deserialize_json(data: dict) -> ComputeNodeEnvironmentVariablesMap:
     out: ComputeNodeEnvironmentVariablesMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_iotsitewise.types.environment_variables_map
 
-        out[key] = capo_iotsitewise.types.environment_variables_map.deserialize_json(
+        out[key] = capo_iotsitewise.types.environment_variables_map._deserialize_json(
             value
         )
     return out
 
 
-def redact_sensitive(value: ComputeNodeEnvironmentVariablesMap) -> dict[str, Any]:
+def _redact_sensitive(value: ComputeNodeEnvironmentVariablesMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

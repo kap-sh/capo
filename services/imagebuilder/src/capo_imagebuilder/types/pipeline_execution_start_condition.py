@@ -9,9 +9,9 @@ PipelineExecutionStartCondition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineExecutionStartCondition) -> str:
+def _serialize_json(value: PipelineExecutionStartCondition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PipelineExecutionStartCondition:
+def _deserialize_json(data: str) -> PipelineExecutionStartCondition:
     return cast(PipelineExecutionStartCondition, data)

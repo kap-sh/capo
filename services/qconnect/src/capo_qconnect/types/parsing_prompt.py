@@ -14,13 +14,13 @@ class ParsingPrompt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParsingPrompt) -> dict:
+def _serialize_json(value: ParsingPrompt) -> dict:
     out: dict = {}
     out["parsingPromptText"] = value["parsing_prompt_text"]
     return out
 
 
-def deserialize_json(data: dict) -> ParsingPrompt:
+def _deserialize_json(data: dict) -> ParsingPrompt:
     out: ParsingPrompt = {}  # type: ignore[typeddict-item]
     if data.get("parsingPromptText") is not None:
         out["parsing_prompt_text"] = data["parsingPromptText"]

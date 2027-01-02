@@ -16,12 +16,12 @@ class GetSchemaOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSchemaOutput:
+def _deserialize_json(data: dict) -> GetSchemaOutput:
     out: GetSchemaOutput = {}  # type: ignore[typeddict-item]
     if data.get("schema") is not None:
         import capo_cleanrooms.types.schema
 
-        out["schema"] = capo_cleanrooms.types.schema.deserialize_json(data["schema"])
+        out["schema"] = capo_cleanrooms.types.schema._deserialize_json(data["schema"])
     else:
         raise DeserializationError("GetSchemaOutput.schema required")
     return out

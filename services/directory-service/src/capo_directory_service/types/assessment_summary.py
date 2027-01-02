@@ -47,7 +47,7 @@ class AssessmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssessmentSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentId") is not None:
         out["assessment_id"] = data["AssessmentId"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentSummary:
         import capo_directory_service.types.assessment_start_time
 
         out["start_time"] = (
-            capo_directory_service.types.assessment_start_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessment_start_time._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentSummary:
         import capo_directory_service.types.last_update_date_time
 
         out["last_update_date_time"] = (
-            capo_directory_service.types.last_update_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.last_update_date_time._deserialize_aws_json_1_1(
                 data["LastUpdateDateTime"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentSummary:
         import capo_directory_service.types.customer_dns_ips
 
         out["customer_dns_ips"] = (
-            capo_directory_service.types.customer_dns_ips.deserialize_aws_json_1_1(
+            capo_directory_service.types.customer_dns_ips._deserialize_aws_json_1_1(
                 data["CustomerDnsIps"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssessmentSummary:
+def _deserialize_cbor(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentId") is not None:
         out["assessment_id"] = data["AssessmentId"]
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> AssessmentSummary:
         import capo_directory_service.types.assessment_start_time
 
         out["start_time"] = (
-            capo_directory_service.types.assessment_start_time.deserialize_cbor(
+            capo_directory_service.types.assessment_start_time._deserialize_cbor(
                 data["StartTime"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_cbor(data: dict) -> AssessmentSummary:
         import capo_directory_service.types.last_update_date_time
 
         out["last_update_date_time"] = (
-            capo_directory_service.types.last_update_date_time.deserialize_cbor(
+            capo_directory_service.types.last_update_date_time._deserialize_cbor(
                 data["LastUpdateDateTime"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_cbor(data: dict) -> AssessmentSummary:
         import capo_directory_service.types.customer_dns_ips
 
         out["customer_dns_ips"] = (
-            capo_directory_service.types.customer_dns_ips.deserialize_cbor(
+            capo_directory_service.types.customer_dns_ips._deserialize_cbor(
                 data["CustomerDnsIps"]
             )
         )

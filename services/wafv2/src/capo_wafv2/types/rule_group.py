@@ -52,7 +52,7 @@ class RuleGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RuleGroup:
+def _deserialize_aws_json_1_1(data: dict) -> RuleGroup:
     out: RuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -75,12 +75,12 @@ def deserialize_aws_json_1_1(data: dict) -> RuleGroup:
     if data.get("Rules") is not None:
         import capo_wafv2.types.rules
 
-        out["rules"] = capo_wafv2.types.rules.deserialize_aws_json_1_1(data["Rules"])
+        out["rules"] = capo_wafv2.types.rules._deserialize_aws_json_1_1(data["Rules"])
     if data.get("VisibilityConfig") is not None:
         import capo_wafv2.types.visibility_config
 
         out["visibility_config"] = (
-            capo_wafv2.types.visibility_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.visibility_config._deserialize_aws_json_1_1(
                 data["VisibilityConfig"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleGroup:
         import capo_wafv2.types.custom_response_bodies
 
         out["custom_response_bodies"] = (
-            capo_wafv2.types.custom_response_bodies.deserialize_aws_json_1_1(
+            capo_wafv2.types.custom_response_bodies._deserialize_aws_json_1_1(
                 data["CustomResponseBodies"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleGroup:
         import capo_wafv2.types.label_summaries
 
         out["available_labels"] = (
-            capo_wafv2.types.label_summaries.deserialize_aws_json_1_1(
+            capo_wafv2.types.label_summaries._deserialize_aws_json_1_1(
                 data["AvailableLabels"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleGroup:
         import capo_wafv2.types.label_summaries
 
         out["consumed_labels"] = (
-            capo_wafv2.types.label_summaries.deserialize_aws_json_1_1(
+            capo_wafv2.types.label_summaries._deserialize_aws_json_1_1(
                 data["ConsumedLabels"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleGroup:
         import capo_wafv2.types.monetization_config
 
         out["monetization_config"] = (
-            capo_wafv2.types.monetization_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.monetization_config._deserialize_aws_json_1_1(
                 data["MonetizationConfig"]
             )
         )

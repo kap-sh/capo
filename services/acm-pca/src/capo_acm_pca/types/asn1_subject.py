@@ -56,7 +56,7 @@ class ASN1Subject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ASN1Subject) -> dict:
+def _serialize_aws_json_1_1(value: ASN1Subject) -> dict:
     out: dict = {}
     if "country" in value:
         out["Country"] = value["country"]
@@ -90,14 +90,14 @@ def serialize_aws_json_1_1(value: ASN1Subject) -> dict:
         import capo_acm_pca.types.custom_attribute_list
 
         out["CustomAttributes"] = (
-            capo_acm_pca.types.custom_attribute_list.serialize_aws_json_1_1(
+            capo_acm_pca.types.custom_attribute_list._serialize_aws_json_1_1(
                 value["custom_attributes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ASN1Subject:
+def _deserialize_aws_json_1_1(data: dict) -> ASN1Subject:
     out: ASN1Subject = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:
         out["country"] = data["Country"]
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> ASN1Subject:
         import capo_acm_pca.types.custom_attribute_list
 
         out["custom_attributes"] = (
-            capo_acm_pca.types.custom_attribute_list.deserialize_aws_json_1_1(
+            capo_acm_pca.types.custom_attribute_list._deserialize_aws_json_1_1(
                 data["CustomAttributes"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> ASN1Subject:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ASN1Subject) -> dict:
+def _serialize_cbor(value: ASN1Subject) -> dict:
     out: dict = {}
     if "country" in value:
         out["Country"] = value["country"]
@@ -173,14 +173,14 @@ def serialize_cbor(value: ASN1Subject) -> dict:
         import capo_acm_pca.types.custom_attribute_list
 
         out["CustomAttributes"] = (
-            capo_acm_pca.types.custom_attribute_list.serialize_cbor(
+            capo_acm_pca.types.custom_attribute_list._serialize_cbor(
                 value["custom_attributes"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ASN1Subject:
+def _deserialize_cbor(data: dict) -> ASN1Subject:
     out: ASN1Subject = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:
         out["country"] = data["Country"]
@@ -214,7 +214,7 @@ def deserialize_cbor(data: dict) -> ASN1Subject:
         import capo_acm_pca.types.custom_attribute_list
 
         out["custom_attributes"] = (
-            capo_acm_pca.types.custom_attribute_list.deserialize_cbor(
+            capo_acm_pca.types.custom_attribute_list._deserialize_cbor(
                 data["CustomAttributes"]
             )
         )

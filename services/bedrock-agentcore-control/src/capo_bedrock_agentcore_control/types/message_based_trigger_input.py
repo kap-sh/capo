@@ -9,7 +9,7 @@ class MessageBasedTriggerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageBasedTriggerInput) -> dict:
+def _serialize_json(value: MessageBasedTriggerInput) -> dict:
     out: dict = {}
     out["messageCount"] = value.get("message_count", 6)
     return out

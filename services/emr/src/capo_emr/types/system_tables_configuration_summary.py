@@ -27,13 +27,13 @@ class SystemTablesConfigurationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SystemTablesConfigurationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> SystemTablesConfigurationSummary:
     out: SystemTablesConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Platform") is not None:
         import capo_emr.types.system_tables_platform
 
         out["platform"] = (
-            capo_emr.types.system_tables_platform.deserialize_aws_json_1_1(
+            capo_emr.types.system_tables_platform._deserialize_aws_json_1_1(
                 data["Platform"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> SystemTablesConfigurationSummary:
         import capo_emr.types.system_tables_selection
 
         out["system_tables"] = (
-            capo_emr.types.system_tables_selection.deserialize_aws_json_1_1(
+            capo_emr.types.system_tables_selection._deserialize_aws_json_1_1(
                 data["SystemTables"]
             )
         )
@@ -49,14 +49,14 @@ def deserialize_aws_json_1_1(data: dict) -> SystemTablesConfigurationSummary:
         import capo_emr.types.system_tables_encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_emr.types.system_tables_encryption_configuration.deserialize_aws_json_1_1(
+            capo_emr.types.system_tables_encryption_configuration._deserialize_aws_json_1_1(
                 data["EncryptionConfiguration"]
             )
         )
     if data.get("Tables") is not None:
         import capo_emr.types.system_table_list
 
-        out["tables"] = capo_emr.types.system_table_list.deserialize_aws_json_1_1(
+        out["tables"] = capo_emr.types.system_table_list._deserialize_aws_json_1_1(
             data["Tables"]
         )
     return out

@@ -26,7 +26,7 @@ StorageConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageConfiguration) -> dict:
+def _serialize_json(value: StorageConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"StorageConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,30 +35,34 @@ def serialize_json(value: StorageConfiguration) -> dict:
         import capo_m2.types.efs_storage_configuration
 
         return {
-            "efs": capo_m2.types.efs_storage_configuration.serialize_json(value["efs"])
+            "efs": capo_m2.types.efs_storage_configuration._serialize_json(value["efs"])
         }
     elif "fsx" in value:
         import capo_m2.types.fsx_storage_configuration
 
         return {
-            "fsx": capo_m2.types.fsx_storage_configuration.serialize_json(value["fsx"])
+            "fsx": capo_m2.types.fsx_storage_configuration._serialize_json(value["fsx"])
         }
     else:
         raise SerializationError("StorageConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> StorageConfiguration:
+def _deserialize_json(data: dict) -> StorageConfiguration:
     if data.get("efs") is not None:
         import capo_m2.types.efs_storage_configuration
 
         return {
-            "efs": capo_m2.types.efs_storage_configuration.deserialize_json(data["efs"])
+            "efs": capo_m2.types.efs_storage_configuration._deserialize_json(
+                data["efs"]
+            )
         }
     elif data.get("fsx") is not None:
         import capo_m2.types.fsx_storage_configuration
 
         return {
-            "fsx": capo_m2.types.fsx_storage_configuration.deserialize_json(data["fsx"])
+            "fsx": capo_m2.types.fsx_storage_configuration._deserialize_json(
+                data["fsx"]
+            )
         }
     else:
         name = next(

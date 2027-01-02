@@ -11,20 +11,20 @@ SheetVisualScopingConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetVisualScopingConfigurations) -> list:
+def _serialize_json(value: SheetVisualScopingConfigurations) -> list:
     import capo_quicksight.types.sheet_visual_scoping_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.sheet_visual_scoping_configuration.serialize_json(
+            capo_quicksight.types.sheet_visual_scoping_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> SheetVisualScopingConfigurations:
+def _deserialize_json(data: list) -> SheetVisualScopingConfigurations:
     import capo_quicksight.types.sheet_visual_scoping_configuration
 
     out: SheetVisualScopingConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> SheetVisualScopingConfigurations:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.sheet_visual_scoping_configuration.deserialize_json(
+            capo_quicksight.types.sheet_visual_scoping_configuration._deserialize_json(
                 item
             )
         )

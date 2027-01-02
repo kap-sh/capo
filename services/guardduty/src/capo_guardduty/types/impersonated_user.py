@@ -17,12 +17,12 @@ class ImpersonatedUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImpersonatedUser:
+def _deserialize_json(data: dict) -> ImpersonatedUser:
     out: ImpersonatedUser = {}  # type: ignore[typeddict-item]
     if data.get("username") is not None:
         out["username"] = data["username"]
     if data.get("groups") is not None:
         import capo_guardduty.types.groups
 
-        out["groups"] = capo_guardduty.types.groups.deserialize_json(data["groups"])
+        out["groups"] = capo_guardduty.types.groups._deserialize_json(data["groups"])
     return out

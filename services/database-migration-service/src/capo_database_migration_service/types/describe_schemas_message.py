@@ -21,7 +21,7 @@ class DescribeSchemasMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSchemasMessage) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSchemasMessage) -> dict:
     out: dict = {}
     out["EndpointArn"] = value["endpoint_arn"]
     if "max_records" in value:

@@ -36,19 +36,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterRoleAlreadyExists":
-            raise capo_rds.errors.db_cluster_role_already_exists_fault.DBClusterRoleAlreadyExistsFault.from_query(
+            raise capo_rds.errors.db_cluster_role_already_exists_fault.DBClusterRoleAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterRoleQuotaExceeded":
-            raise capo_rds.errors.db_cluster_role_quota_exceeded_fault.DBClusterRoleQuotaExceededFault.from_query(
+            raise capo_rds.errors.db_cluster_role_quota_exceeded_fault.DBClusterRoleQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -101,7 +101,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "AddRoleToDBCluster"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.add_role_to_db_cluster_message.serialize_query(input_, pairs, "")
+    capo_rds.types.add_role_to_db_cluster_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

@@ -14,7 +14,7 @@ class GetProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetProfileRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetProfileRequest) -> dict:
     out: dict = {}
     out["profileId"] = value["profile_id"]
     return out

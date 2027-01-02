@@ -17,13 +17,13 @@ class ListProjectsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProjectsResponse:
+def _deserialize_json(data: dict) -> ListProjectsResponse:
     out: ListProjectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("projectSummaries") is not None:
         import capo_bedrock.types.project_summary_list
 
         out["project_summaries"] = (
-            capo_bedrock.types.project_summary_list.deserialize_json(
+            capo_bedrock.types.project_summary_list._deserialize_json(
                 data["projectSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListProjectsResponse:
     return out
 
 
-def redact_sensitive(value: ListProjectsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListProjectsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "project_summaries" in value:
         import capo_bedrock.types.project_summary_list
 
         out["project_summaries"] = (
-            capo_bedrock.types.project_summary_list.redact_sensitive(
+            capo_bedrock.types.project_summary_list._redact_sensitive(
                 value["project_summaries"]
             )
         )

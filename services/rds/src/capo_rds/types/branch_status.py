@@ -15,9 +15,9 @@ BranchStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> BranchStatus:
+def _from_query_text(text: str) -> BranchStatus:
     return cast(BranchStatus, text)
 
 
-def deserialize_query(el: Element) -> BranchStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> BranchStatus:
+    return _from_query_text(el.text or "")

@@ -11,5 +11,5 @@ TrafficSplitStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TrafficSplitStatus:
+def _deserialize_json(data: str) -> TrafficSplitStatus:
     return cast(TrafficSplitStatus, data)

@@ -8,6 +8,6 @@ class PutModelInvocationLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutModelInvocationLoggingConfigurationResponse:
+def _deserialize_json(data: dict) -> PutModelInvocationLoggingConfigurationResponse:
     out: PutModelInvocationLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

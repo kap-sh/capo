@@ -16,13 +16,13 @@ class ListSupportedPhoneNumberCountriesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSupportedPhoneNumberCountriesResponse:
+def _deserialize_json(data: dict) -> ListSupportedPhoneNumberCountriesResponse:
     out: ListSupportedPhoneNumberCountriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberCountries") is not None:
         import capo_chime.types.phone_number_countries_list
 
         out["phone_number_countries"] = (
-            capo_chime.types.phone_number_countries_list.deserialize_json(
+            capo_chime.types.phone_number_countries_list._deserialize_json(
                 data["PhoneNumberCountries"]
             )
         )

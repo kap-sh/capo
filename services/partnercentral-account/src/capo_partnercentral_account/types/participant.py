@@ -36,12 +36,12 @@ Participant: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Participant:
+def _deserialize_aws_json_1_0(data: dict) -> Participant:
     if data.get("PartnerProfile") is not None:
         import capo_partnercentral_account.types.partner_profile_summary
 
         return {
-            "PartnerProfile": capo_partnercentral_account.types.partner_profile_summary.deserialize_aws_json_1_0(
+            "PartnerProfile": capo_partnercentral_account.types.partner_profile_summary._deserialize_aws_json_1_0(
                 data["PartnerProfile"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> Participant:
         import capo_partnercentral_account.types.seller_profile_summary
 
         return {
-            "SellerProfile": capo_partnercentral_account.types.seller_profile_summary.deserialize_aws_json_1_0(
+            "SellerProfile": capo_partnercentral_account.types.seller_profile_summary._deserialize_aws_json_1_0(
                 data["SellerProfile"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> Participant:
         import capo_partnercentral_account.types.account_summary
 
         return {
-            "Account": capo_partnercentral_account.types.account_summary.deserialize_aws_json_1_0(
+            "Account": capo_partnercentral_account.types.account_summary._deserialize_aws_json_1_0(
                 data["Account"]
             )
         }

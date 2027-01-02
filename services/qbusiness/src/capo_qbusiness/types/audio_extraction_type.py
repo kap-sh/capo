@@ -9,5 +9,5 @@ AudioExtractionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AudioExtractionType:
+def _deserialize_json(data: str) -> AudioExtractionType:
     return cast(AudioExtractionType, data)

@@ -25,7 +25,7 @@ class VocabularyEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VocabularyEntity:
+def _deserialize_json(data: dict) -> VocabularyEntity:
     out: VocabularyEntity = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:
         out["entity_id"] = data["entityId"]
@@ -34,14 +34,14 @@ def deserialize_json(data: dict) -> VocabularyEntity:
     if data.get("language") is not None:
         import capo_bedrock_data_automation.types.language
 
-        out["language"] = capo_bedrock_data_automation.types.language.deserialize_json(
+        out["language"] = capo_bedrock_data_automation.types.language._deserialize_json(
             data["language"]
         )
     if data.get("phrases") is not None:
         import capo_bedrock_data_automation.types.phrase_list
 
         out["phrases"] = (
-            capo_bedrock_data_automation.types.phrase_list.deserialize_json(
+            capo_bedrock_data_automation.types.phrase_list._deserialize_json(
                 data["phrases"]
             )
         )
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> VocabularyEntity:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["last_modified_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: VocabularyEntity) -> dict[str, Any]:
+def _redact_sensitive(value: VocabularyEntity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -64,7 +64,7 @@ def redact_sensitive(value: VocabularyEntity) -> dict[str, Any]:
         import capo_bedrock_data_automation.types.phrase_list
 
         out["phrases"] = (
-            capo_bedrock_data_automation.types.phrase_list.redact_sensitive(
+            capo_bedrock_data_automation.types.phrase_list._redact_sensitive(
                 value["phrases"]
             )
         )

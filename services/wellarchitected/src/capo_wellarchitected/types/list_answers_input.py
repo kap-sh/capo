@@ -31,6 +31,6 @@ class ListAnswersInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnswersInput) -> dict:
+def _serialize_json(value: ListAnswersInput) -> dict:
     out: dict = {}
     return out

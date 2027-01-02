@@ -17,35 +17,35 @@ class SegmentLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentLocation) -> dict:
+def _serialize_json(value: SegmentLocation) -> dict:
     out: dict = {}
     if "country" in value:
         import capo_pinpoint.types.set_dimension
 
-        out["Country"] = capo_pinpoint.types.set_dimension.serialize_json(
+        out["Country"] = capo_pinpoint.types.set_dimension._serialize_json(
             value["country"]
         )
     if "gps_point" in value:
         import capo_pinpoint.types.gps_point_dimension
 
-        out["GPSPoint"] = capo_pinpoint.types.gps_point_dimension.serialize_json(
+        out["GPSPoint"] = capo_pinpoint.types.gps_point_dimension._serialize_json(
             value["gps_point"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SegmentLocation:
+def _deserialize_json(data: dict) -> SegmentLocation:
     out: SegmentLocation = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:
         import capo_pinpoint.types.set_dimension
 
-        out["country"] = capo_pinpoint.types.set_dimension.deserialize_json(
+        out["country"] = capo_pinpoint.types.set_dimension._deserialize_json(
             data["Country"]
         )
     if data.get("GPSPoint") is not None:
         import capo_pinpoint.types.gps_point_dimension
 
-        out["gps_point"] = capo_pinpoint.types.gps_point_dimension.deserialize_json(
+        out["gps_point"] = capo_pinpoint.types.gps_point_dimension._deserialize_json(
             data["GPSPoint"]
         )
     return out

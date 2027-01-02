@@ -22,7 +22,7 @@ class NetworkMigrationFailedResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkMigrationFailedResourceDetails:
+def _deserialize_json(data: dict) -> NetworkMigrationFailedResourceDetails:
     out: NetworkMigrationFailedResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("logicalID") is not None:
         out["logical_id"] = data["logicalID"]

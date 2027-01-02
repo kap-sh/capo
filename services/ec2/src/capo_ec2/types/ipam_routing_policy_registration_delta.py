@@ -25,7 +25,7 @@ class IpamRoutingPolicyRegistrationDelta(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamRoutingPolicyRegistrationDelta:
+def _deserialize_ec2_query(el: Element) -> IpamRoutingPolicyRegistrationDelta:
     out: IpamRoutingPolicyRegistrationDelta = {}  # type: ignore[typeddict-item]
     child_delta_id = el.find("deltaId")
     if child_delta_id is not None:
@@ -38,7 +38,7 @@ def deserialize_ec2_query(el: Element) -> IpamRoutingPolicyRegistrationDelta:
         import capo_ec2.types.ipam_routing_policy_registration_delta_state
 
         out["state"] = (
-            capo_ec2.types.ipam_routing_policy_registration_delta_state.deserialize_ec2_query(
+            capo_ec2.types.ipam_routing_policy_registration_delta_state._deserialize_ec2_query(
                 child_state
             )
         )

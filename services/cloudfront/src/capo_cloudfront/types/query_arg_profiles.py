@@ -21,18 +21,18 @@ class QueryArgProfiles(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: QueryArgProfiles, parent: Element, tag: str) -> None:
+def _serialize_xml(value: QueryArgProfiles, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Quantity").text = str(value["quantity"])
     if "items" in value:
         import capo_cloudfront.types.query_arg_profile_list
 
-        capo_cloudfront.types.query_arg_profile_list.serialize_xml(
+        capo_cloudfront.types.query_arg_profile_list._serialize_xml(
             value["items"], el, "Items"
         )
 
 
-def deserialize_xml(el: Element) -> QueryArgProfiles:
+def _deserialize_xml(el: Element) -> QueryArgProfiles:
     out: QueryArgProfiles = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")
     if child_quantity is not None:
@@ -43,7 +43,7 @@ def deserialize_xml(el: Element) -> QueryArgProfiles:
     if child_items is not None:
         import capo_cloudfront.types.query_arg_profile_list
 
-        out["items"] = capo_cloudfront.types.query_arg_profile_list.deserialize_xml(
+        out["items"] = capo_cloudfront.types.query_arg_profile_list._deserialize_xml(
             child_items
         )
     return out

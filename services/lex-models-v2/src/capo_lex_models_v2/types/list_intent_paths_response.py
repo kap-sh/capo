@@ -16,13 +16,13 @@ class ListIntentPathsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIntentPathsResponse:
+def _deserialize_json(data: dict) -> ListIntentPathsResponse:
     out: ListIntentPathsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nodeSummaries") is not None:
         import capo_lex_models_v2.types.analytics_intent_node_summaries
 
         out["node_summaries"] = (
-            capo_lex_models_v2.types.analytics_intent_node_summaries.deserialize_json(
+            capo_lex_models_v2.types.analytics_intent_node_summaries._deserialize_json(
                 data["nodeSummaries"]
             )
         )

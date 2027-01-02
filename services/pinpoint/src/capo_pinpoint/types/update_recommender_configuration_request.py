@@ -18,13 +18,13 @@ class UpdateRecommenderConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecommenderConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateRecommenderConfigurationRequest) -> dict:
     out: dict = {}
     if "update_recommender_configuration" in value:
         import capo_pinpoint.types.update_recommender_configuration_shape
 
         out["UpdateRecommenderConfiguration"] = (
-            capo_pinpoint.types.update_recommender_configuration_shape.serialize_json(
+            capo_pinpoint.types.update_recommender_configuration_shape._serialize_json(
                 value["update_recommender_configuration"]
             )
         )

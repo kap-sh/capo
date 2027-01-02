@@ -11,7 +11,7 @@ RemediationExecutionStatuses: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RemediationExecutionStatuses:
+def _deserialize_aws_json_1_1(data: list) -> RemediationExecutionStatuses:
     import capo_config_service.types.remediation_execution_status
 
     out: RemediationExecutionStatuses = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RemediationExecutionStatuses:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.remediation_execution_status.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_execution_status._deserialize_aws_json_1_1(
                 item
             )
         )

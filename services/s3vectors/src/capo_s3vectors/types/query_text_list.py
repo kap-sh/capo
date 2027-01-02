@@ -9,14 +9,14 @@ QueryTextList: TypeAlias = list["capo_s3vectors.types.query_text.QueryText"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryTextList) -> list:
+def _serialize_json(value: QueryTextList) -> list:
     import capo_s3vectors.types.query_text
 
     out: list = []
     for item in value:
-        out.append(capo_s3vectors.types.query_text.serialize_json(item))
+        out.append(capo_s3vectors.types.query_text._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: QueryTextList) -> list[Any]:
+def _redact_sensitive(value: QueryTextList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

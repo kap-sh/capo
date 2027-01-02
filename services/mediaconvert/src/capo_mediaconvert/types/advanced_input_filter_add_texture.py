@@ -10,9 +10,9 @@ AdvancedInputFilterAddTexture: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedInputFilterAddTexture) -> str:
+def _serialize_json(value: AdvancedInputFilterAddTexture) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AdvancedInputFilterAddTexture:
+def _deserialize_json(data: str) -> AdvancedInputFilterAddTexture:
     return cast(AdvancedInputFilterAddTexture, data)

@@ -17,7 +17,7 @@ class DisassociateQAppFromUserInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateQAppFromUserInput) -> dict:
+def _serialize_json(value: DisassociateQAppFromUserInput) -> dict:
     out: dict = {}
     out["appId"] = value["app_id"]
     return out

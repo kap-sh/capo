@@ -21,13 +21,15 @@ class MetadataGenerationRunTypeStat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetadataGenerationRunTypeStat:
+def _deserialize_json(data: dict) -> MetadataGenerationRunTypeStat:
     out: MetadataGenerationRunTypeStat = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_datazone.types.metadata_generation_run_type
 
-        out["type"] = capo_datazone.types.metadata_generation_run_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_datazone.types.metadata_generation_run_type._deserialize_json(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -40,7 +42,7 @@ def deserialize_json(data: dict) -> MetadataGenerationRunTypeStat:
         import capo_datazone.types.metadata_generation_run_status
 
         out["status"] = (
-            capo_datazone.types.metadata_generation_run_status.deserialize_json(
+            capo_datazone.types.metadata_generation_run_status._deserialize_json(
                 data["status"]
             )
         )

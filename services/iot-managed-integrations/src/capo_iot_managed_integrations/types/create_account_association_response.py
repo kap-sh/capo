@@ -27,7 +27,7 @@ class CreateAccountAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAccountAssociationResponse:
+def _deserialize_json(data: dict) -> CreateAccountAssociationResponse:
     out: CreateAccountAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OAuthAuthorizationUrl") is not None:
         out["o_auth_authorization_url"] = data["OAuthAuthorizationUrl"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> CreateAccountAssociationResponse:
         import capo_iot_managed_integrations.types.association_state
 
         out["association_state"] = (
-            capo_iot_managed_integrations.types.association_state.deserialize_json(
+            capo_iot_managed_integrations.types.association_state._deserialize_json(
                 data["AssociationState"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CreateAccountAssociationResponse:
     return out
 
 
-def redact_sensitive(value: CreateAccountAssociationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAccountAssociationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "o_auth_authorization_url" in value:
         out["o_auth_authorization_url"] = "*** Sensitive Data Redacted ***"

@@ -9,21 +9,21 @@ Fields: TypeAlias = list["capo_iot.types.field.Field"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Fields) -> list:
+def _serialize_json(value: Fields) -> list:
     import capo_iot.types.field
 
     out: list = []
     for item in value:
-        out.append(capo_iot.types.field.serialize_json(item))
+        out.append(capo_iot.types.field._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Fields:
+def _deserialize_json(data: list) -> Fields:
     import capo_iot.types.field
 
     out: Fields = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.field.deserialize_json(item))
+        out.append(capo_iot.types.field._deserialize_json(item))
     return out

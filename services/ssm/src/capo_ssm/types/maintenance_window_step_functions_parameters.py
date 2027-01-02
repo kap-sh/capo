@@ -21,7 +21,7 @@ class MaintenanceWindowStepFunctionsParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceWindowStepFunctionsParameters) -> dict:
+def _serialize_aws_json_1_1(value: MaintenanceWindowStepFunctionsParameters) -> dict:
     out: dict = {}
     if "input" in value:
         out["Input"] = value["input"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: MaintenanceWindowStepFunctionsParameters) -> d
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowStepFunctionsParameters:
+def _deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowStepFunctionsParameters:
     out: MaintenanceWindowStepFunctionsParameters = {}  # type: ignore[typeddict-item]
     if data.get("Input") is not None:
         out["input"] = data["Input"]
@@ -39,7 +39,9 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowStepFunctionsParame
     return out
 
 
-def redact_sensitive(value: MaintenanceWindowStepFunctionsParameters) -> dict[str, Any]:
+def _redact_sensitive(
+    value: MaintenanceWindowStepFunctionsParameters,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"

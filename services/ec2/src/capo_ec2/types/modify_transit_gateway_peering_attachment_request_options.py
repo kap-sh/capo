@@ -19,7 +19,7 @@ class ModifyTransitGatewayPeeringAttachmentRequestOptions(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyTransitGatewayPeeringAttachmentRequestOptions,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -35,7 +35,7 @@ def serialize_ec2_query(
     if "multipath_resilience_mode" in value:
         import capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode
 
-        capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_peering_attachment_multipath_resilience_mode._serialize_ec2_query(
             value["multipath_resilience_mode"],
             pairs,
             f"{key_prefix}MultipathResilienceMode",

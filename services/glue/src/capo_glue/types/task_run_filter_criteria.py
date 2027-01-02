@@ -22,30 +22,30 @@ class TaskRunFilterCriteria(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskRunFilterCriteria) -> dict:
+def _serialize_aws_json_1_1(value: TaskRunFilterCriteria) -> dict:
     out: dict = {}
     if "task_run_type" in value:
         import capo_glue.types.task_type
 
-        out["TaskRunType"] = capo_glue.types.task_type.serialize_aws_json_1_1(
+        out["TaskRunType"] = capo_glue.types.task_type._serialize_aws_json_1_1(
             value["task_run_type"]
         )
     if "status" in value:
         import capo_glue.types.task_status_type
 
-        out["Status"] = capo_glue.types.task_status_type.serialize_aws_json_1_1(
+        out["Status"] = capo_glue.types.task_status_type._serialize_aws_json_1_1(
             value["status"]
         )
     if "started_before" in value:
         import capo_glue.types.timestamp
 
-        out["StartedBefore"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["StartedBefore"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["started_before"]
         )
     if "started_after" in value:
         import capo_glue.types.timestamp
 
-        out["StartedAfter"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["StartedAfter"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["started_after"]
         )
     return out

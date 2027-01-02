@@ -9,9 +9,9 @@ PersonalizationControlMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PersonalizationControlMode) -> str:
+def _serialize_json(value: PersonalizationControlMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PersonalizationControlMode:
+def _deserialize_json(data: str) -> PersonalizationControlMode:
     return cast(PersonalizationControlMode, data)

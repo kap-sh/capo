@@ -19,13 +19,13 @@ class ListInvocationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInvocationsResponse:
+def _deserialize_json(data: dict) -> ListInvocationsResponse:
     out: ListInvocationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("invocationSummaries") is not None:
         import capo_bedrock_agent_runtime.types.invocation_summaries
 
         out["invocation_summaries"] = (
-            capo_bedrock_agent_runtime.types.invocation_summaries.deserialize_json(
+            capo_bedrock_agent_runtime.types.invocation_summaries._deserialize_json(
                 data["invocationSummaries"]
             )
         )

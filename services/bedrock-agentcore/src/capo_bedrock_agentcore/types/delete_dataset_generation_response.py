@@ -21,7 +21,7 @@ class DeleteDatasetGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDatasetGenerationResponse:
+def _deserialize_json(data: dict) -> DeleteDatasetGenerationResponse:
     out: DeleteDatasetGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("generationId") is not None:
         out["generation_id"] = data["generationId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> DeleteDatasetGenerationResponse:
         import capo_bedrock_agentcore.types.dataset_generation_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.dataset_generation_status.deserialize_json(
+            capo_bedrock_agentcore.types.dataset_generation_status._deserialize_json(
                 data["status"]
             )
         )

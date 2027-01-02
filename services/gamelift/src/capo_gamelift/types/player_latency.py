@@ -22,7 +22,7 @@ class PlayerLatency(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlayerLatency) -> dict:
+def _serialize_aws_json_1_1(value: PlayerLatency) -> dict:
     out: dict = {}
     if "player_id" in value:
         out["PlayerId"] = value["player_id"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: PlayerLatency) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PlayerLatency:
+def _deserialize_aws_json_1_1(data: dict) -> PlayerLatency:
     out: PlayerLatency = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:
         out["player_id"] = data["PlayerId"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerLatency:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PlayerLatency) -> dict:
+def _serialize_cbor(value: PlayerLatency) -> dict:
     out: dict = {}
     if "player_id" in value:
         out["PlayerId"] = value["player_id"]
@@ -64,7 +64,7 @@ def serialize_cbor(value: PlayerLatency) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> PlayerLatency:
+def _deserialize_cbor(data: dict) -> PlayerLatency:
     out: PlayerLatency = {}  # type: ignore[typeddict-item]
     if data.get("PlayerId") is not None:
         out["player_id"] = data["PlayerId"]
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> PlayerLatency:
     return out
 
 
-def redact_sensitive(value: PlayerLatency) -> dict[str, Any]:
+def _redact_sensitive(value: PlayerLatency) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "player_id" in value:
         out["player_id"] = "*** Sensitive Data Redacted ***"

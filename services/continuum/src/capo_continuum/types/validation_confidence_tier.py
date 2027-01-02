@@ -12,5 +12,5 @@ ValidationConfidenceTier: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ValidationConfidenceTier:
+def _deserialize_json(data: str) -> ValidationConfidenceTier:
     return cast(ValidationConfidenceTier, data)

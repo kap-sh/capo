@@ -16,26 +16,26 @@ class IntegrationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegrationConfig) -> dict:
+def _serialize_json(value: IntegrationConfig) -> dict:
     out: dict = {}
     if "appflow_integration" in value:
         import capo_customer_profiles.types.appflow_integration
 
         out["AppflowIntegration"] = (
-            capo_customer_profiles.types.appflow_integration.serialize_json(
+            capo_customer_profiles.types.appflow_integration._serialize_json(
                 value["appflow_integration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IntegrationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: IntegrationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "appflow_integration" in value:
         import capo_customer_profiles.types.appflow_integration
 
         out["appflow_integration"] = (
-            capo_customer_profiles.types.appflow_integration.redact_sensitive(
+            capo_customer_profiles.types.appflow_integration._redact_sensitive(
                 value["appflow_integration"]
             )
         )

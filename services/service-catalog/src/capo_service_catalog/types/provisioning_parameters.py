@@ -11,13 +11,13 @@ ProvisioningParameters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisioningParameters) -> list:
+def _serialize_aws_json_1_1(value: ProvisioningParameters) -> list:
     import capo_service_catalog.types.provisioning_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_service_catalog.types.provisioning_parameter.serialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_parameter._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,12 +25,12 @@ def serialize_aws_json_1_1(value: ProvisioningParameters) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisioningParameters) -> list:
+def _serialize_cbor(value: ProvisioningParameters) -> list:
     import capo_service_catalog.types.provisioning_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_service_catalog.types.provisioning_parameter.serialize_cbor(item)
+            capo_service_catalog.types.provisioning_parameter._serialize_cbor(item)
         )
     return out

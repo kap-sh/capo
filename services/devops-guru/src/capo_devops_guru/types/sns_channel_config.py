@@ -14,14 +14,14 @@ class SnsChannelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnsChannelConfig) -> dict:
+def _serialize_json(value: SnsChannelConfig) -> dict:
     out: dict = {}
     if "topic_arn" in value:
         out["TopicArn"] = value["topic_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> SnsChannelConfig:
+def _deserialize_json(data: dict) -> SnsChannelConfig:
     out: SnsChannelConfig = {}  # type: ignore[typeddict-item]
     if data.get("TopicArn") is not None:
         out["topic_arn"] = data["TopicArn"]

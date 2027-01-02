@@ -28,13 +28,13 @@ class HostInfoForCreate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: HostInfoForCreate) -> dict:
+def _serialize_aws_json_1_0(value: HostInfoForCreate) -> dict:
     out: dict = {}
     out["hostName"] = value["host_name"]
     out["keyName"] = value["key_name"]
     import capo_evs.types.instance_type
 
-    out["instanceType"] = capo_evs.types.instance_type.serialize_aws_json_1_0(
+    out["instanceType"] = capo_evs.types.instance_type._serialize_aws_json_1_0(
         value["instance_type"]
     )
     if "placement_group_id" in value:

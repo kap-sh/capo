@@ -22,7 +22,7 @@ class GetPasswordDataResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetPasswordDataResult:
+def _deserialize_ec2_query(el: Element) -> GetPasswordDataResult:
     out: GetPasswordDataResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> GetPasswordDataResult:
     if child_timestamp is not None:
         import capo_ec2.types.date_time
 
-        out["timestamp"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["timestamp"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_timestamp
         )
     child_password_data = el.find("passwordData")
@@ -40,7 +40,7 @@ def deserialize_ec2_query(el: Element) -> GetPasswordDataResult:
     return out
 
 
-def redact_sensitive(value: GetPasswordDataResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetPasswordDataResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password_data" in value:
         out["password_data"] = "*** Sensitive Data Redacted ***"

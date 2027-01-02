@@ -18,25 +18,25 @@ class ShapeConditionalFormat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShapeConditionalFormat) -> dict:
+def _serialize_json(value: ShapeConditionalFormat) -> dict:
     out: dict = {}
     import capo_quicksight.types.conditional_formatting_color
 
     out["BackgroundColor"] = (
-        capo_quicksight.types.conditional_formatting_color.serialize_json(
+        capo_quicksight.types.conditional_formatting_color._serialize_json(
             value["background_color"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ShapeConditionalFormat:
+def _deserialize_json(data: dict) -> ShapeConditionalFormat:
     out: ShapeConditionalFormat = {}  # type: ignore[typeddict-item]
     if data.get("BackgroundColor") is not None:
         import capo_quicksight.types.conditional_formatting_color
 
         out["background_color"] = (
-            capo_quicksight.types.conditional_formatting_color.deserialize_json(
+            capo_quicksight.types.conditional_formatting_color._deserialize_json(
                 data["BackgroundColor"]
             )
         )
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> ShapeConditionalFormat:
     return out
 
 
-def redact_sensitive(value: ShapeConditionalFormat) -> dict[str, Any]:
+def _redact_sensitive(value: ShapeConditionalFormat) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "background_color" in value:
         import capo_quicksight.types.conditional_formatting_color
 
         out["background_color"] = (
-            capo_quicksight.types.conditional_formatting_color.redact_sensitive(
+            capo_quicksight.types.conditional_formatting_color._redact_sensitive(
                 value["background_color"]
             )
         )

@@ -36,13 +36,13 @@ class ManagedKnowledgeBaseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedKnowledgeBaseConfiguration) -> dict:
+def _serialize_json(value: ManagedKnowledgeBaseConfiguration) -> dict:
     out: dict = {}
     if "embedding_model_type" in value:
         import capo_bedrock_agent.types.embedding_model_type
 
         out["embeddingModelType"] = (
-            capo_bedrock_agent.types.embedding_model_type.serialize_json(
+            capo_bedrock_agent.types.embedding_model_type._serialize_json(
                 value["embedding_model_type"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: ManagedKnowledgeBaseConfiguration) -> dict:
         import capo_bedrock_agent.types.embedding_model_configuration
 
         out["embeddingModelConfiguration"] = (
-            capo_bedrock_agent.types.embedding_model_configuration.serialize_json(
+            capo_bedrock_agent.types.embedding_model_configuration._serialize_json(
                 value["embedding_model_configuration"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: ManagedKnowledgeBaseConfiguration) -> dict:
         import capo_bedrock_agent.types.server_side_encryption_configuration
 
         out["serverSideEncryptionConfiguration"] = (
-            capo_bedrock_agent.types.server_side_encryption_configuration.serialize_json(
+            capo_bedrock_agent.types.server_side_encryption_configuration._serialize_json(
                 value["server_side_encryption_configuration"]
             )
         )
@@ -68,20 +68,20 @@ def serialize_json(value: ManagedKnowledgeBaseConfiguration) -> dict:
         import capo_bedrock_agent.types.supplemental_data_storage_configuration
 
         out["supplementalDataStorageConfiguration"] = (
-            capo_bedrock_agent.types.supplemental_data_storage_configuration.serialize_json(
+            capo_bedrock_agent.types.supplemental_data_storage_configuration._serialize_json(
                 value["supplemental_data_storage_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ManagedKnowledgeBaseConfiguration:
+def _deserialize_json(data: dict) -> ManagedKnowledgeBaseConfiguration:
     out: ManagedKnowledgeBaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("embeddingModelType") is not None:
         import capo_bedrock_agent.types.embedding_model_type
 
         out["embedding_model_type"] = (
-            capo_bedrock_agent.types.embedding_model_type.deserialize_json(
+            capo_bedrock_agent.types.embedding_model_type._deserialize_json(
                 data["embeddingModelType"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> ManagedKnowledgeBaseConfiguration:
         import capo_bedrock_agent.types.embedding_model_configuration
 
         out["embedding_model_configuration"] = (
-            capo_bedrock_agent.types.embedding_model_configuration.deserialize_json(
+            capo_bedrock_agent.types.embedding_model_configuration._deserialize_json(
                 data["embeddingModelConfiguration"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> ManagedKnowledgeBaseConfiguration:
         import capo_bedrock_agent.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_bedrock_agent.types.server_side_encryption_configuration.deserialize_json(
+            capo_bedrock_agent.types.server_side_encryption_configuration._deserialize_json(
                 data["serverSideEncryptionConfiguration"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> ManagedKnowledgeBaseConfiguration:
         import capo_bedrock_agent.types.supplemental_data_storage_configuration
 
         out["supplemental_data_storage_configuration"] = (
-            capo_bedrock_agent.types.supplemental_data_storage_configuration.deserialize_json(
+            capo_bedrock_agent.types.supplemental_data_storage_configuration._deserialize_json(
                 data["supplementalDataStorageConfiguration"]
             )
         )

@@ -36,13 +36,13 @@ class AIRecommendationTargetEvaluation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationTargetEvaluation:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationTargetEvaluation:
     out: AIRecommendationTargetEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         import capo_sagemaker.types.ai_recommendation_target_evaluation_metric
 
         out["metric"] = (
-            capo_sagemaker.types.ai_recommendation_target_evaluation_metric.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_target_evaluation_metric._deserialize_aws_json_1_1(
                 data["Metric"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationTargetEvaluation:
         import capo_sagemaker.types.ai_recommendation_stat
 
         out["stat"] = (
-            capo_sagemaker.types.ai_recommendation_stat.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_stat._deserialize_aws_json_1_1(
                 data["Stat"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationTargetEvaluation:
         import capo_sagemaker.types.ai_recommendation_target_result
 
         out["result"] = (
-            capo_sagemaker.types.ai_recommendation_target_result.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_target_result._deserialize_aws_json_1_1(
                 data["Result"]
             )
         )

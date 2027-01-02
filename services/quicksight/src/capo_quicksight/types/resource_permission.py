@@ -17,16 +17,16 @@ class ResourcePermission(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcePermission) -> dict:
+def _serialize_json(value: ResourcePermission) -> dict:
     out: dict = {}
     out["Principal"] = value["principal"]
     import capo_quicksight.types.action_list
 
-    out["Actions"] = capo_quicksight.types.action_list.serialize_json(value["actions"])
+    out["Actions"] = capo_quicksight.types.action_list._serialize_json(value["actions"])
     return out
 
 
-def deserialize_json(data: dict) -> ResourcePermission:
+def _deserialize_json(data: dict) -> ResourcePermission:
     out: ResourcePermission = {}  # type: ignore[typeddict-item]
     if data.get("Principal") is not None:
         out["principal"] = data["Principal"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ResourcePermission:
     if data.get("Actions") is not None:
         import capo_quicksight.types.action_list
 
-        out["actions"] = capo_quicksight.types.action_list.deserialize_json(
+        out["actions"] = capo_quicksight.types.action_list._deserialize_json(
             data["Actions"]
         )
     else:

@@ -16,26 +16,26 @@ class UpdatedDescriptors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedDescriptors) -> dict:
+def _serialize_json(value: UpdatedDescriptors) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_agent_registry_control.types.updated_descriptors_fields
 
         out["optionalValue"] = (
-            capo_agent_registry_control.types.updated_descriptors_fields.serialize_json(
+            capo_agent_registry_control.types.updated_descriptors_fields._serialize_json(
                 value["optional_value"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatedDescriptors) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedDescriptors) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optional_value" in value:
         import capo_agent_registry_control.types.updated_descriptors_fields
 
         out["optional_value"] = (
-            capo_agent_registry_control.types.updated_descriptors_fields.redact_sensitive(
+            capo_agent_registry_control.types.updated_descriptors_fields._redact_sensitive(
                 value["optional_value"]
             )
         )

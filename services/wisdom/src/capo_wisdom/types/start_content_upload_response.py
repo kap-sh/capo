@@ -24,7 +24,7 @@ class StartContentUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartContentUploadResponse:
+def _deserialize_json(data: dict) -> StartContentUploadResponse:
     out: StartContentUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("uploadId") is not None:
         out["upload_id"] = data["uploadId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> StartContentUploadResponse:
     if data.get("headersToInclude") is not None:
         import capo_wisdom.types.headers
 
-        out["headers_to_include"] = capo_wisdom.types.headers.deserialize_json(
+        out["headers_to_include"] = capo_wisdom.types.headers._deserialize_json(
             data["headersToInclude"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> StartContentUploadResponse:
     return out
 
 
-def redact_sensitive(value: StartContentUploadResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartContentUploadResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

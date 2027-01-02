@@ -43,16 +43,16 @@ class Activity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Activity:
+def _deserialize_json(data: dict) -> Activity:
     out: Activity = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_workdocs.types.activity_type
 
-        out["type"] = capo_workdocs.types.activity_type.deserialize_json(data["Type"])
+        out["type"] = capo_workdocs.types.activity_type._deserialize_json(data["Type"])
     if data.get("TimeStamp") is not None:
         import capo_workdocs.types.timestamp_type
 
-        out["time_stamp"] = capo_workdocs.types.timestamp_type.deserialize_json(
+        out["time_stamp"] = capo_workdocs.types.timestamp_type._deserialize_json(
             data["TimeStamp"]
         )
     if data.get("IsIndirectActivity") is not None:
@@ -64,70 +64,78 @@ def deserialize_json(data: dict) -> Activity:
     if data.get("Initiator") is not None:
         import capo_workdocs.types.user_metadata
 
-        out["initiator"] = capo_workdocs.types.user_metadata.deserialize_json(
+        out["initiator"] = capo_workdocs.types.user_metadata._deserialize_json(
             data["Initiator"]
         )
     if data.get("Participants") is not None:
         import capo_workdocs.types.participants
 
-        out["participants"] = capo_workdocs.types.participants.deserialize_json(
+        out["participants"] = capo_workdocs.types.participants._deserialize_json(
             data["Participants"]
         )
     if data.get("ResourceMetadata") is not None:
         import capo_workdocs.types.resource_metadata
 
         out["resource_metadata"] = (
-            capo_workdocs.types.resource_metadata.deserialize_json(
+            capo_workdocs.types.resource_metadata._deserialize_json(
                 data["ResourceMetadata"]
             )
         )
     if data.get("OriginalParent") is not None:
         import capo_workdocs.types.resource_metadata
 
-        out["original_parent"] = capo_workdocs.types.resource_metadata.deserialize_json(
-            data["OriginalParent"]
+        out["original_parent"] = (
+            capo_workdocs.types.resource_metadata._deserialize_json(
+                data["OriginalParent"]
+            )
         )
     if data.get("CommentMetadata") is not None:
         import capo_workdocs.types.comment_metadata
 
-        out["comment_metadata"] = capo_workdocs.types.comment_metadata.deserialize_json(
-            data["CommentMetadata"]
+        out["comment_metadata"] = (
+            capo_workdocs.types.comment_metadata._deserialize_json(
+                data["CommentMetadata"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: Activity) -> dict[str, Any]:
+def _redact_sensitive(value: Activity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "initiator" in value:
         import capo_workdocs.types.user_metadata
 
-        out["initiator"] = capo_workdocs.types.user_metadata.redact_sensitive(
+        out["initiator"] = capo_workdocs.types.user_metadata._redact_sensitive(
             value["initiator"]
         )
     if "participants" in value:
         import capo_workdocs.types.participants
 
-        out["participants"] = capo_workdocs.types.participants.redact_sensitive(
+        out["participants"] = capo_workdocs.types.participants._redact_sensitive(
             value["participants"]
         )
     if "resource_metadata" in value:
         import capo_workdocs.types.resource_metadata
 
         out["resource_metadata"] = (
-            capo_workdocs.types.resource_metadata.redact_sensitive(
+            capo_workdocs.types.resource_metadata._redact_sensitive(
                 value["resource_metadata"]
             )
         )
     if "original_parent" in value:
         import capo_workdocs.types.resource_metadata
 
-        out["original_parent"] = capo_workdocs.types.resource_metadata.redact_sensitive(
-            value["original_parent"]
+        out["original_parent"] = (
+            capo_workdocs.types.resource_metadata._redact_sensitive(
+                value["original_parent"]
+            )
         )
     if "comment_metadata" in value:
         import capo_workdocs.types.comment_metadata
 
-        out["comment_metadata"] = capo_workdocs.types.comment_metadata.redact_sensitive(
-            value["comment_metadata"]
+        out["comment_metadata"] = (
+            capo_workdocs.types.comment_metadata._redact_sensitive(
+                value["comment_metadata"]
+            )
         )
     return out

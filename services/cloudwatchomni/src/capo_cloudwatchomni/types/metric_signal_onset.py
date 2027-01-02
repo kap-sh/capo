@@ -11,7 +11,7 @@ class MetricSignalOnset(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MetricSignalOnset:
+def _deserialize_cbor(data: dict) -> MetricSignalOnset:
     out: MetricSignalOnset = {}  # type: ignore[typeddict-item]
     if data.get("firstValue") is not None:
         out["first_value"] = float(data["firstValue"])

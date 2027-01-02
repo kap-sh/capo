@@ -21,6 +21,6 @@ class ListLinkRoutingRulesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLinkRoutingRulesRequest) -> dict:
+def _serialize_json(value: ListLinkRoutingRulesRequest) -> dict:
     out: dict = {}
     return out

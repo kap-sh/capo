@@ -44,7 +44,7 @@ class GetSchemaVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSchemaVersionResponse:
+def _deserialize_json(data: dict) -> GetSchemaVersionResponse:
     out: GetSchemaVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaId") is not None:
         out["schema_id"] = data["SchemaId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> GetSchemaVersionResponse:
         import capo_iot_managed_integrations.types.schema_version_type
 
         out["type"] = (
-            capo_iot_managed_integrations.types.schema_version_type.deserialize_json(
+            capo_iot_managed_integrations.types.schema_version_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> GetSchemaVersionResponse:
         import capo_iot_managed_integrations.types.schema_version_visibility
 
         out["visibility"] = (
-            capo_iot_managed_integrations.types.schema_version_visibility.deserialize_json(
+            capo_iot_managed_integrations.types.schema_version_visibility._deserialize_json(
                 data["Visibility"]
             )
         )

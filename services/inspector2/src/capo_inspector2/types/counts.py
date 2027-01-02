@@ -17,7 +17,7 @@ class Counts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Counts:
+def _deserialize_json(data: dict) -> Counts:
     out: Counts = {}  # type: ignore[typeddict-item]
     if data.get("count") is not None:
         out["count"] = data["count"]

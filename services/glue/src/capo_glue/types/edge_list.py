@@ -9,12 +9,12 @@ EdgeList: TypeAlias = list["capo_glue.types.edge.Edge"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EdgeList:
+def _deserialize_aws_json_1_1(data: list) -> EdgeList:
     import capo_glue.types.edge
 
     out: EdgeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.edge.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.edge._deserialize_aws_json_1_1(item))
     return out

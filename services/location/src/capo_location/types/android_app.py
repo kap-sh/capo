@@ -19,14 +19,14 @@ class AndroidApp(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AndroidApp) -> dict:
+def _serialize_json(value: AndroidApp) -> dict:
     out: dict = {}
     out["Package"] = value["package"]
     out["CertificateFingerprint"] = value["certificate_fingerprint"]
     return out
 
 
-def deserialize_json(data: dict) -> AndroidApp:
+def _deserialize_json(data: dict) -> AndroidApp:
     out: AndroidApp = {}  # type: ignore[typeddict-item]
     if data.get("Package") is not None:
         out["package"] = data["Package"]

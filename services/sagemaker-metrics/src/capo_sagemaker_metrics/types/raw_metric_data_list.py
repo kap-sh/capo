@@ -11,10 +11,10 @@ RawMetricDataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RawMetricDataList) -> list:
+def _serialize_json(value: RawMetricDataList) -> list:
     import capo_sagemaker_metrics.types.raw_metric_data
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker_metrics.types.raw_metric_data.serialize_json(item))
+        out.append(capo_sagemaker_metrics.types.raw_metric_data._serialize_json(item))
     return out

@@ -54,7 +54,7 @@ class PresetWatermark(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PresetWatermark) -> dict:
+def _serialize_json(value: PresetWatermark) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -79,7 +79,7 @@ def serialize_json(value: PresetWatermark) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PresetWatermark:
+def _deserialize_json(data: dict) -> PresetWatermark:
     out: PresetWatermark = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

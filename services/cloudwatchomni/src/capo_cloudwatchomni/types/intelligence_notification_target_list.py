@@ -11,20 +11,20 @@ IntelligenceNotificationTargetList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IntelligenceNotificationTargetList) -> list:
+def _serialize_cbor(value: IntelligenceNotificationTargetList) -> list:
     import capo_cloudwatchomni.types.intelligence_notification_target_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatchomni.types.intelligence_notification_target_entry.serialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_target_entry._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> IntelligenceNotificationTargetList:
+def _deserialize_cbor(data: list) -> IntelligenceNotificationTargetList:
     import capo_cloudwatchomni.types.intelligence_notification_target_entry
 
     out: IntelligenceNotificationTargetList = []
@@ -32,7 +32,7 @@ def deserialize_cbor(data: list) -> IntelligenceNotificationTargetList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatchomni.types.intelligence_notification_target_entry.deserialize_cbor(
+            capo_cloudwatchomni.types.intelligence_notification_target_entry._deserialize_cbor(
                 item
             )
         )

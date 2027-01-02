@@ -70,19 +70,19 @@ class CalculateRouteMatrixRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateRouteMatrixRequest) -> dict:
+def _serialize_json(value: CalculateRouteMatrixRequest) -> dict:
     out: dict = {}
     if "allow" in value:
         import capo_geo_routes.types.route_matrix_allow_options
 
-        out["Allow"] = capo_geo_routes.types.route_matrix_allow_options.serialize_json(
+        out["Allow"] = capo_geo_routes.types.route_matrix_allow_options._serialize_json(
             value["allow"]
         )
     if "avoid" in value:
         import capo_geo_routes.types.route_matrix_avoidance_options
 
         out["Avoid"] = (
-            capo_geo_routes.types.route_matrix_avoidance_options.serialize_json(
+            capo_geo_routes.types.route_matrix_avoidance_options._serialize_json(
                 value["avoid"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: CalculateRouteMatrixRequest) -> dict:
     import capo_geo_routes.types.route_matrix_destination_list
 
     out["Destinations"] = (
-        capo_geo_routes.types.route_matrix_destination_list.serialize_json(
+        capo_geo_routes.types.route_matrix_destination_list._serialize_json(
             value["destinations"]
         )
     )
@@ -101,7 +101,7 @@ def serialize_json(value: CalculateRouteMatrixRequest) -> dict:
         import capo_geo_routes.types.route_matrix_exclusion_options
 
         out["Exclude"] = (
-            capo_geo_routes.types.route_matrix_exclusion_options.serialize_json(
+            capo_geo_routes.types.route_matrix_exclusion_options._serialize_json(
                 value["exclude"]
             )
         )
@@ -109,20 +109,20 @@ def serialize_json(value: CalculateRouteMatrixRequest) -> dict:
         import capo_geo_routes.types.routing_objective
 
         out["OptimizeRoutingFor"] = (
-            capo_geo_routes.types.routing_objective.serialize_json(
+            capo_geo_routes.types.routing_objective._serialize_json(
                 value["optimize_routing_for"]
             )
         )
     import capo_geo_routes.types.route_matrix_origin_list
 
-    out["Origins"] = capo_geo_routes.types.route_matrix_origin_list.serialize_json(
+    out["Origins"] = capo_geo_routes.types.route_matrix_origin_list._serialize_json(
         value["origins"]
     )
     if "routing_boundary" in value:
         import capo_geo_routes.types.route_matrix_boundary
 
         out["RoutingBoundary"] = (
-            capo_geo_routes.types.route_matrix_boundary.serialize_json(
+            capo_geo_routes.types.route_matrix_boundary._serialize_json(
                 value["routing_boundary"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_json(value: CalculateRouteMatrixRequest) -> dict:
         import capo_geo_routes.types.route_matrix_traffic_options
 
         out["Traffic"] = (
-            capo_geo_routes.types.route_matrix_traffic_options.serialize_json(
+            capo_geo_routes.types.route_matrix_traffic_options._serialize_json(
                 value["traffic"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_json(value: CalculateRouteMatrixRequest) -> dict:
         import capo_geo_routes.types.route_matrix_travel_mode
 
         out["TravelMode"] = (
-            capo_geo_routes.types.route_matrix_travel_mode.serialize_json(
+            capo_geo_routes.types.route_matrix_travel_mode._serialize_json(
                 value["travel_mode"]
             )
         )
@@ -146,14 +146,14 @@ def serialize_json(value: CalculateRouteMatrixRequest) -> dict:
         import capo_geo_routes.types.route_matrix_travel_mode_options
 
         out["TravelModeOptions"] = (
-            capo_geo_routes.types.route_matrix_travel_mode_options.serialize_json(
+            capo_geo_routes.types.route_matrix_travel_mode_options._serialize_json(
                 value["travel_mode_options"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CalculateRouteMatrixRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateRouteMatrixRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "allow" in value:
         out["allow"] = "*** Sensitive Data Redacted ***"
@@ -161,7 +161,7 @@ def redact_sensitive(value: CalculateRouteMatrixRequest) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_avoidance_options
 
         out["avoid"] = (
-            capo_geo_routes.types.route_matrix_avoidance_options.redact_sensitive(
+            capo_geo_routes.types.route_matrix_avoidance_options._redact_sensitive(
                 value["avoid"]
             )
         )
@@ -173,7 +173,7 @@ def redact_sensitive(value: CalculateRouteMatrixRequest) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_destination_list
 
         out["destinations"] = (
-            capo_geo_routes.types.route_matrix_destination_list.redact_sensitive(
+            capo_geo_routes.types.route_matrix_destination_list._redact_sensitive(
                 value["destinations"]
             )
         )
@@ -181,7 +181,7 @@ def redact_sensitive(value: CalculateRouteMatrixRequest) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_exclusion_options
 
         out["exclude"] = (
-            capo_geo_routes.types.route_matrix_exclusion_options.redact_sensitive(
+            capo_geo_routes.types.route_matrix_exclusion_options._redact_sensitive(
                 value["exclude"]
             )
         )
@@ -191,7 +191,7 @@ def redact_sensitive(value: CalculateRouteMatrixRequest) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_origin_list
 
         out["origins"] = (
-            capo_geo_routes.types.route_matrix_origin_list.redact_sensitive(
+            capo_geo_routes.types.route_matrix_origin_list._redact_sensitive(
                 value["origins"]
             )
         )
@@ -199,7 +199,7 @@ def redact_sensitive(value: CalculateRouteMatrixRequest) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_boundary
 
         out["routing_boundary"] = (
-            capo_geo_routes.types.route_matrix_boundary.redact_sensitive(
+            capo_geo_routes.types.route_matrix_boundary._redact_sensitive(
                 value["routing_boundary"]
             )
         )
@@ -207,7 +207,7 @@ def redact_sensitive(value: CalculateRouteMatrixRequest) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_traffic_options
 
         out["traffic"] = (
-            capo_geo_routes.types.route_matrix_traffic_options.redact_sensitive(
+            capo_geo_routes.types.route_matrix_traffic_options._redact_sensitive(
                 value["traffic"]
             )
         )
@@ -215,7 +215,7 @@ def redact_sensitive(value: CalculateRouteMatrixRequest) -> dict[str, Any]:
         import capo_geo_routes.types.route_matrix_travel_mode_options
 
         out["travel_mode_options"] = (
-            capo_geo_routes.types.route_matrix_travel_mode_options.redact_sensitive(
+            capo_geo_routes.types.route_matrix_travel_mode_options._redact_sensitive(
                 value["travel_mode_options"]
             )
         )

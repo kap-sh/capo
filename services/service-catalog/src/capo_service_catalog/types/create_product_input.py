@@ -61,7 +61,7 @@ class CreateProductInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProductInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -79,20 +79,22 @@ def serialize_aws_json_1_1(value: CreateProductInput) -> dict:
         out["SupportUrl"] = value["support_url"]
     import capo_service_catalog.types.product_type
 
-    out["ProductType"] = capo_service_catalog.types.product_type.serialize_aws_json_1_1(
-        value["product_type"]
+    out["ProductType"] = (
+        capo_service_catalog.types.product_type._serialize_aws_json_1_1(
+            value["product_type"]
+        )
     )
     if "tags" in value:
         import capo_service_catalog.types.add_tags
 
-        out["Tags"] = capo_service_catalog.types.add_tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_service_catalog.types.add_tags._serialize_aws_json_1_1(
             value["tags"]
         )
     if "provisioning_artifact_parameters" in value:
         import capo_service_catalog.types.provisioning_artifact_properties
 
         out["ProvisioningArtifactParameters"] = (
-            capo_service_catalog.types.provisioning_artifact_properties.serialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_properties._serialize_aws_json_1_1(
                 value["provisioning_artifact_parameters"]
             )
         )
@@ -101,7 +103,7 @@ def serialize_aws_json_1_1(value: CreateProductInput) -> dict:
         import capo_service_catalog.types.source_connection
 
         out["SourceConnection"] = (
-            capo_service_catalog.types.source_connection.serialize_aws_json_1_1(
+            capo_service_catalog.types.source_connection._serialize_aws_json_1_1(
                 value["source_connection"]
             )
         )
@@ -109,7 +111,7 @@ def serialize_aws_json_1_1(value: CreateProductInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProductInput) -> dict:
+def _serialize_cbor(value: CreateProductInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -127,18 +129,18 @@ def serialize_cbor(value: CreateProductInput) -> dict:
         out["SupportUrl"] = value["support_url"]
     import capo_service_catalog.types.product_type
 
-    out["ProductType"] = capo_service_catalog.types.product_type.serialize_cbor(
+    out["ProductType"] = capo_service_catalog.types.product_type._serialize_cbor(
         value["product_type"]
     )
     if "tags" in value:
         import capo_service_catalog.types.add_tags
 
-        out["Tags"] = capo_service_catalog.types.add_tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_service_catalog.types.add_tags._serialize_cbor(value["tags"])
     if "provisioning_artifact_parameters" in value:
         import capo_service_catalog.types.provisioning_artifact_properties
 
         out["ProvisioningArtifactParameters"] = (
-            capo_service_catalog.types.provisioning_artifact_properties.serialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_properties._serialize_cbor(
                 value["provisioning_artifact_parameters"]
             )
         )
@@ -147,7 +149,7 @@ def serialize_cbor(value: CreateProductInput) -> dict:
         import capo_service_catalog.types.source_connection
 
         out["SourceConnection"] = (
-            capo_service_catalog.types.source_connection.serialize_cbor(
+            capo_service_catalog.types.source_connection._serialize_cbor(
                 value["source_connection"]
             )
         )

@@ -19,12 +19,12 @@ class SseConnectAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SseConnectAttachment:
+def _deserialize_json(data: dict) -> SseConnectAttachment:
     out: SseConnectAttachment = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:
         import capo_networkmanager.types.attachment
 
-        out["attachment"] = capo_networkmanager.types.attachment.deserialize_json(
+        out["attachment"] = capo_networkmanager.types.attachment._deserialize_json(
             data["Attachment"]
         )
     if data.get("SseConnectArn") is not None:

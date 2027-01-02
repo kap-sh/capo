@@ -39,7 +39,7 @@ class StartFlowCaptureRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartFlowCaptureRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartFlowCaptureRequest) -> dict:
     out: dict = {}
     out["FirewallArn"] = value["firewall_arn"]
     if "availability_zone" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: StartFlowCaptureRequest) -> dict:
     import capo_network_firewall.types.flow_filters
 
     out["FlowFilters"] = (
-        capo_network_firewall.types.flow_filters.serialize_aws_json_1_0(
+        capo_network_firewall.types.flow_filters._serialize_aws_json_1_0(
             value["flow_filters"]
         )
     )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: StartFlowCaptureRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartFlowCaptureRequest) -> dict:
+def _serialize_cbor(value: StartFlowCaptureRequest) -> dict:
     out: dict = {}
     out["FirewallArn"] = value["firewall_arn"]
     if "availability_zone" in value:
@@ -78,7 +78,7 @@ def serialize_cbor(value: StartFlowCaptureRequest) -> dict:
         out["MinimumFlowAgeInSeconds"] = value["minimum_flow_age_in_seconds"]
     import capo_network_firewall.types.flow_filters
 
-    out["FlowFilters"] = capo_network_firewall.types.flow_filters.serialize_cbor(
+    out["FlowFilters"] = capo_network_firewall.types.flow_filters._serialize_cbor(
         value["flow_filters"]
     )
     return out

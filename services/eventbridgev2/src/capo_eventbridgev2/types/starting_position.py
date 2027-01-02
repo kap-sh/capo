@@ -10,9 +10,9 @@ StartingPosition: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartingPosition) -> str:
+def _serialize_cbor(value: StartingPosition) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> StartingPosition:
+def _deserialize_cbor(data: str) -> StartingPosition:
     return cast(StartingPosition, data)

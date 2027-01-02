@@ -22,7 +22,7 @@ class GetBatchImportJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBatchImportJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetBatchImportJobsRequest) -> dict:
     out: dict = {}
     if "job_id" in value:
         out["jobId"] = value["job_id"]

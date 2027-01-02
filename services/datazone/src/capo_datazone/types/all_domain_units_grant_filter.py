@@ -8,11 +8,11 @@ class AllDomainUnitsGrantFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllDomainUnitsGrantFilter) -> dict:
+def _serialize_json(value: AllDomainUnitsGrantFilter) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> AllDomainUnitsGrantFilter:
+def _deserialize_json(data: dict) -> AllDomainUnitsGrantFilter:
     out: AllDomainUnitsGrantFilter = {}  # type: ignore[typeddict-item]
     return out

@@ -22,17 +22,17 @@ class CreatePublisherRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePublisherRequest) -> dict:
+def _serialize_json(value: CreatePublisherRequest) -> dict:
     out: dict = {}
     import capo_agent_registry_control.types.identifier
 
-    out["value"] = capo_agent_registry_control.types.identifier.serialize_json(
+    out["value"] = capo_agent_registry_control.types.identifier._serialize_json(
         value["value"]
     )
     if "tags" in value:
         import capo_agent_registry_control.types.tag_map
 
-        out["tags"] = capo_agent_registry_control.types.tag_map.serialize_json(
+        out["tags"] = capo_agent_registry_control.types.tag_map._serialize_json(
             value["tags"]
         )
     if "client_token" in value:

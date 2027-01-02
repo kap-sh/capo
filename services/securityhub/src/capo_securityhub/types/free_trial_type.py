@@ -9,5 +9,5 @@ FreeTrialType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FreeTrialType:
+def _deserialize_json(data: str) -> FreeTrialType:
     return cast(FreeTrialType, data)

@@ -12,9 +12,9 @@ EncryptionAlg: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionAlg) -> str:
+def _serialize_aws_json_1_1(value: EncryptionAlg) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> EncryptionAlg:
+def _deserialize_aws_json_1_1(data: str) -> EncryptionAlg:
     return cast(EncryptionAlg, data)

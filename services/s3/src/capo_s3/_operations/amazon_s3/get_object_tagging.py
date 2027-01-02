@@ -44,7 +44,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_object_tagging_output.GetObjectTaggingOutput:
     out: capo_s3.types.get_object_tagging_output.GetObjectTaggingOutput = (
-        capo_s3.types.get_object_tagging_output.deserialize_xml(
+        capo_s3.types.get_object_tagging_output._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_object_tagging_output.GetObjectTaggingOutput:
     out: capo_s3.types.get_object_tagging_output.GetObjectTaggingOutput = (
-        capo_s3.types.get_object_tagging_output.deserialize_xml(
+        capo_s3.types.get_object_tagging_output._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -138,7 +138,7 @@ def build_request(
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     body: bytes | None = None

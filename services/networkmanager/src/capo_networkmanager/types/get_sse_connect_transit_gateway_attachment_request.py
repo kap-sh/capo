@@ -14,6 +14,6 @@ class GetSseConnectTransitGatewayAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSseConnectTransitGatewayAttachmentRequest) -> dict:
+def _serialize_json(value: GetSseConnectTransitGatewayAttachmentRequest) -> dict:
     out: dict = {}
     return out

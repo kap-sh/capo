@@ -16,20 +16,20 @@ class GuardrailAutomatedReasoningPolicyAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAutomatedReasoningPolicyAssessment:
+def _deserialize_json(data: dict) -> GuardrailAutomatedReasoningPolicyAssessment:
     out: GuardrailAutomatedReasoningPolicyAssessment = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_finding_list
 
         out["findings"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_finding_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_finding_list._deserialize_json(
                 data["findings"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GuardrailAutomatedReasoningPolicyAssessment,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -37,7 +37,7 @@ def redact_sensitive(
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_finding_list
 
         out["findings"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_finding_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_finding_list._redact_sensitive(
                 value["findings"]
             )
         )

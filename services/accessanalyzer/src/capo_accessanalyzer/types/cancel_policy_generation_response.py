@@ -8,6 +8,6 @@ class CancelPolicyGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelPolicyGenerationResponse:
+def _deserialize_json(data: dict) -> CancelPolicyGenerationResponse:
     out: CancelPolicyGenerationResponse = {}  # type: ignore[typeddict-item]
     return out

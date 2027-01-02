@@ -14,6 +14,6 @@ class DeleteAccountAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAccountAssociationRequest) -> dict:
+def _serialize_json(value: DeleteAccountAssociationRequest) -> dict:
     out: dict = {}
     return out

@@ -17,21 +17,21 @@ class AppSyncRuntime(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppSyncRuntime) -> dict:
+def _serialize_json(value: AppSyncRuntime) -> dict:
     out: dict = {}
     import capo_appsync.types.runtime_name
 
-    out["name"] = capo_appsync.types.runtime_name.serialize_json(value["name"])
+    out["name"] = capo_appsync.types.runtime_name._serialize_json(value["name"])
     out["runtimeVersion"] = value["runtime_version"]
     return out
 
 
-def deserialize_json(data: dict) -> AppSyncRuntime:
+def _deserialize_json(data: dict) -> AppSyncRuntime:
     out: AppSyncRuntime = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_appsync.types.runtime_name
 
-        out["name"] = capo_appsync.types.runtime_name.deserialize_json(data["name"])
+        out["name"] = capo_appsync.types.runtime_name._deserialize_json(data["name"])
     else:
         import typing
 

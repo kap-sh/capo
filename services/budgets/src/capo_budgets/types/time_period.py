@@ -16,35 +16,35 @@ class TimePeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimePeriod) -> dict:
+def _serialize_aws_json_1_1(value: TimePeriod) -> dict:
     out: dict = {}
     if "start" in value:
         import capo_budgets.types.generic_timestamp
 
-        out["Start"] = capo_budgets.types.generic_timestamp.serialize_aws_json_1_1(
+        out["Start"] = capo_budgets.types.generic_timestamp._serialize_aws_json_1_1(
             value["start"]
         )
     if "end" in value:
         import capo_budgets.types.generic_timestamp
 
-        out["End"] = capo_budgets.types.generic_timestamp.serialize_aws_json_1_1(
+        out["End"] = capo_budgets.types.generic_timestamp._serialize_aws_json_1_1(
             value["end"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimePeriod:
+def _deserialize_aws_json_1_1(data: dict) -> TimePeriod:
     out: TimePeriod = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:
         import capo_budgets.types.generic_timestamp
 
-        out["start"] = capo_budgets.types.generic_timestamp.deserialize_aws_json_1_1(
+        out["start"] = capo_budgets.types.generic_timestamp._deserialize_aws_json_1_1(
             data["Start"]
         )
     if data.get("End") is not None:
         import capo_budgets.types.generic_timestamp
 
-        out["end"] = capo_budgets.types.generic_timestamp.deserialize_aws_json_1_1(
+        out["end"] = capo_budgets.types.generic_timestamp._deserialize_aws_json_1_1(
             data["End"]
         )
     return out

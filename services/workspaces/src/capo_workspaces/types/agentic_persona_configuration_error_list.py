@@ -11,7 +11,7 @@ AgenticPersonaConfigurationErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AgenticPersonaConfigurationErrorList:
+def _deserialize_aws_json_1_1(data: list) -> AgenticPersonaConfigurationErrorList:
     import capo_workspaces.types.agentic_persona_configuration_error
 
     out: AgenticPersonaConfigurationErrorList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AgenticPersonaConfigurationErrorList
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.agentic_persona_configuration_error.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_persona_configuration_error._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> AgenticPersonaConfigurationErrorList
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgenticPersonaConfigurationErrorList:
+def _deserialize_cbor(data: list) -> AgenticPersonaConfigurationErrorList:
     import capo_workspaces.types.agentic_persona_configuration_error
 
     out: AgenticPersonaConfigurationErrorList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> AgenticPersonaConfigurationErrorList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.agentic_persona_configuration_error.deserialize_cbor(
+            capo_workspaces.types.agentic_persona_configuration_error._deserialize_cbor(
                 item
             )
         )

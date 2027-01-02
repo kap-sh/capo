@@ -11,5 +11,5 @@ WorkloadDeploymentPatternStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> WorkloadDeploymentPatternStatus:
+def _deserialize_json(data: str) -> WorkloadDeploymentPatternStatus:
     return cast(WorkloadDeploymentPatternStatus, data)

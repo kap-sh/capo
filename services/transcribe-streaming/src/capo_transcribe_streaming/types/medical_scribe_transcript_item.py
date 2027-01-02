@@ -32,7 +32,7 @@ class MedicalScribeTranscriptItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalScribeTranscriptItem:
+def _deserialize_json(data: dict) -> MedicalScribeTranscriptItem:
     out: MedicalScribeTranscriptItem = {}  # type: ignore[typeddict-item]
     if data.get("BeginAudioTime") is not None:
         out["begin_audio_time"] = float(data["BeginAudioTime"])
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> MedicalScribeTranscriptItem:
         import capo_transcribe_streaming.types.medical_scribe_transcript_item_type
 
         out["type"] = (
-            capo_transcribe_streaming.types.medical_scribe_transcript_item_type.deserialize_json(
+            capo_transcribe_streaming.types.medical_scribe_transcript_item_type._deserialize_json(
                 data["Type"]
             )
         )

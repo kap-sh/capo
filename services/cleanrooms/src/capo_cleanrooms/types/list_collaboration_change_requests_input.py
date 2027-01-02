@@ -27,6 +27,6 @@ class ListCollaborationChangeRequestsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCollaborationChangeRequestsInput) -> dict:
+def _serialize_json(value: ListCollaborationChangeRequestsInput) -> dict:
     out: dict = {}
     return out

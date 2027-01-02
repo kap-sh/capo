@@ -11,12 +11,12 @@ ChannelDefinitions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelDefinitions) -> list:
+def _serialize_json(value: ChannelDefinitions) -> list:
     import capo_transcribe_streaming.types.channel_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_transcribe_streaming.types.channel_definition.serialize_json(item)
+            capo_transcribe_streaming.types.channel_definition._serialize_json(item)
         )
     return out

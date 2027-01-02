@@ -20,7 +20,7 @@ class SingleMeasureMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingleMeasureMapping) -> dict:
+def _serialize_json(value: SingleMeasureMapping) -> dict:
     out: dict = {}
     out["MeasureValue"] = value["measure_value"]
     out["MeasureValueType"] = value["measure_value_type"]
@@ -28,7 +28,7 @@ def serialize_json(value: SingleMeasureMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SingleMeasureMapping:
+def _deserialize_json(data: dict) -> SingleMeasureMapping:
     out: SingleMeasureMapping = {}  # type: ignore[typeddict-item]
     if data.get("MeasureValue") is not None:
         out["measure_value"] = data["MeasureValue"]

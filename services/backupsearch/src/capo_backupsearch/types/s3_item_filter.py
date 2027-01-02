@@ -32,27 +32,27 @@ class S3ItemFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ItemFilter) -> dict:
+def _serialize_json(value: S3ItemFilter) -> dict:
     out: dict = {}
     if "object_keys" in value:
         import capo_backupsearch.types.string_condition_list
 
         out["ObjectKeys"] = (
-            capo_backupsearch.types.string_condition_list.serialize_json(
+            capo_backupsearch.types.string_condition_list._serialize_json(
                 value["object_keys"]
             )
         )
     if "sizes" in value:
         import capo_backupsearch.types.long_condition_list
 
-        out["Sizes"] = capo_backupsearch.types.long_condition_list.serialize_json(
+        out["Sizes"] = capo_backupsearch.types.long_condition_list._serialize_json(
             value["sizes"]
         )
     if "creation_times" in value:
         import capo_backupsearch.types.time_condition_list
 
         out["CreationTimes"] = (
-            capo_backupsearch.types.time_condition_list.serialize_json(
+            capo_backupsearch.types.time_condition_list._serialize_json(
                 value["creation_times"]
             )
         )
@@ -60,40 +60,40 @@ def serialize_json(value: S3ItemFilter) -> dict:
         import capo_backupsearch.types.string_condition_list
 
         out["VersionIds"] = (
-            capo_backupsearch.types.string_condition_list.serialize_json(
+            capo_backupsearch.types.string_condition_list._serialize_json(
                 value["version_ids"]
             )
         )
     if "e_tags" in value:
         import capo_backupsearch.types.string_condition_list
 
-        out["ETags"] = capo_backupsearch.types.string_condition_list.serialize_json(
+        out["ETags"] = capo_backupsearch.types.string_condition_list._serialize_json(
             value["e_tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3ItemFilter:
+def _deserialize_json(data: dict) -> S3ItemFilter:
     out: S3ItemFilter = {}  # type: ignore[typeddict-item]
     if data.get("ObjectKeys") is not None:
         import capo_backupsearch.types.string_condition_list
 
         out["object_keys"] = (
-            capo_backupsearch.types.string_condition_list.deserialize_json(
+            capo_backupsearch.types.string_condition_list._deserialize_json(
                 data["ObjectKeys"]
             )
         )
     if data.get("Sizes") is not None:
         import capo_backupsearch.types.long_condition_list
 
-        out["sizes"] = capo_backupsearch.types.long_condition_list.deserialize_json(
+        out["sizes"] = capo_backupsearch.types.long_condition_list._deserialize_json(
             data["Sizes"]
         )
     if data.get("CreationTimes") is not None:
         import capo_backupsearch.types.time_condition_list
 
         out["creation_times"] = (
-            capo_backupsearch.types.time_condition_list.deserialize_json(
+            capo_backupsearch.types.time_condition_list._deserialize_json(
                 data["CreationTimes"]
             )
         )
@@ -101,14 +101,14 @@ def deserialize_json(data: dict) -> S3ItemFilter:
         import capo_backupsearch.types.string_condition_list
 
         out["version_ids"] = (
-            capo_backupsearch.types.string_condition_list.deserialize_json(
+            capo_backupsearch.types.string_condition_list._deserialize_json(
                 data["VersionIds"]
             )
         )
     if data.get("ETags") is not None:
         import capo_backupsearch.types.string_condition_list
 
-        out["e_tags"] = capo_backupsearch.types.string_condition_list.deserialize_json(
+        out["e_tags"] = capo_backupsearch.types.string_condition_list._deserialize_json(
             data["ETags"]
         )
     return out

@@ -51,7 +51,7 @@ class ConfiguredTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfiguredTable:
+def _deserialize_json(data: dict) -> ConfiguredTable:
     out: ConfiguredTable = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -70,21 +70,25 @@ def deserialize_json(data: dict) -> ConfiguredTable:
     if data.get("tableReference") is not None:
         import capo_cleanrooms.types.table_reference
 
-        out["table_reference"] = capo_cleanrooms.types.table_reference.deserialize_json(
-            data["tableReference"]
+        out["table_reference"] = (
+            capo_cleanrooms.types.table_reference._deserialize_json(
+                data["tableReference"]
+            )
         )
     else:
         out["table_reference"] = {"$unknown": {"name": ""}}
     if data.get("tableType") is not None:
         import capo_cleanrooms.types.table_reference_type
 
-        out["table_type"] = capo_cleanrooms.types.table_reference_type.deserialize_json(
-            data["tableType"]
+        out["table_type"] = (
+            capo_cleanrooms.types.table_reference_type._deserialize_json(
+                data["tableType"]
+            )
         )
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -96,7 +100,7 @@ def deserialize_json(data: dict) -> ConfiguredTable:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -109,7 +113,7 @@ def deserialize_json(data: dict) -> ConfiguredTable:
         import capo_cleanrooms.types.configured_table_analysis_rule_type_list
 
         out["analysis_rule_types"] = (
-            capo_cleanrooms.types.configured_table_analysis_rule_type_list.deserialize_json(
+            capo_cleanrooms.types.configured_table_analysis_rule_type_list._deserialize_json(
                 data["analysisRuleTypes"]
             )
         )
@@ -118,8 +122,10 @@ def deserialize_json(data: dict) -> ConfiguredTable:
     if data.get("analysisMethod") is not None:
         import capo_cleanrooms.types.analysis_method
 
-        out["analysis_method"] = capo_cleanrooms.types.analysis_method.deserialize_json(
-            data["analysisMethod"]
+        out["analysis_method"] = (
+            capo_cleanrooms.types.analysis_method._deserialize_json(
+                data["analysisMethod"]
+            )
         )
     else:
         import typing
@@ -131,7 +137,7 @@ def deserialize_json(data: dict) -> ConfiguredTable:
         import capo_cleanrooms.types.allowed_column_list
 
         out["allowed_columns"] = (
-            capo_cleanrooms.types.allowed_column_list.deserialize_json(
+            capo_cleanrooms.types.allowed_column_list._deserialize_json(
                 data["allowedColumns"]
             )
         )
@@ -141,7 +147,7 @@ def deserialize_json(data: dict) -> ConfiguredTable:
         import capo_cleanrooms.types.selected_analysis_methods
 
         out["selected_analysis_methods"] = (
-            capo_cleanrooms.types.selected_analysis_methods.deserialize_json(
+            capo_cleanrooms.types.selected_analysis_methods._deserialize_json(
                 data["selectedAnalysisMethods"]
             )
         )

@@ -21,13 +21,13 @@ class AIRecommendationAdapterDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationAdapterDetails:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationAdapterDetails:
     out: AIRecommendationAdapterDetails = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageArns") is not None:
         import capo_sagemaker.types.ai_adapter_model_package_entry_list
 
         out["model_package_arns"] = (
-            capo_sagemaker.types.ai_adapter_model_package_entry_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_adapter_model_package_entry_list._deserialize_aws_json_1_1(
                 data["ModelPackageArns"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationAdapterDetails:
         import capo_sagemaker.types.ai_adapter_s3_entry_list
 
         out["s3_uris"] = (
-            capo_sagemaker.types.ai_adapter_s3_entry_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_adapter_s3_entry_list._deserialize_aws_json_1_1(
                 data["S3Uris"]
             )
         )

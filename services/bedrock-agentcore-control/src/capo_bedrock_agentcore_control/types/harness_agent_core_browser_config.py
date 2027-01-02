@@ -16,14 +16,14 @@ class HarnessAgentCoreBrowserConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessAgentCoreBrowserConfig) -> dict:
+def _serialize_json(value: HarnessAgentCoreBrowserConfig) -> dict:
     out: dict = {}
     if "browser_arn" in value:
         out["browserArn"] = value["browser_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> HarnessAgentCoreBrowserConfig:
+def _deserialize_json(data: dict) -> HarnessAgentCoreBrowserConfig:
     out: HarnessAgentCoreBrowserConfig = {}  # type: ignore[typeddict-item]
     if data.get("browserArn") is not None:
         out["browser_arn"] = data["browserArn"]

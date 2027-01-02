@@ -14,7 +14,7 @@ class DisassociateContractRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisassociateContractRequest) -> dict:
+def _serialize_aws_json_1_0(value: DisassociateContractRequest) -> dict:
     out: dict = {}
     out["contractArn"] = value["contract_arn"]
     return out

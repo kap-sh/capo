@@ -19,7 +19,7 @@ class LustreRootSquashConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LustreRootSquashConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LustreRootSquashConfiguration) -> dict:
     out: dict = {}
     if "root_squash" in value:
         out["RootSquash"] = value["root_squash"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: LustreRootSquashConfiguration) -> dict:
         import capo_fsx.types.lustre_no_squash_nids
 
         out["NoSquashNids"] = (
-            capo_fsx.types.lustre_no_squash_nids.serialize_aws_json_1_1(
+            capo_fsx.types.lustre_no_squash_nids._serialize_aws_json_1_1(
                 value["no_squash_nids"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LustreRootSquashConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LustreRootSquashConfiguration:
     out: LustreRootSquashConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RootSquash") is not None:
         out["root_squash"] = data["RootSquash"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> LustreRootSquashConfiguration:
         import capo_fsx.types.lustre_no_squash_nids
 
         out["no_squash_nids"] = (
-            capo_fsx.types.lustre_no_squash_nids.deserialize_aws_json_1_1(
+            capo_fsx.types.lustre_no_squash_nids._deserialize_aws_json_1_1(
                 data["NoSquashNids"]
             )
         )

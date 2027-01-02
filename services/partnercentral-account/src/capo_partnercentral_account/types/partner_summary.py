@@ -26,7 +26,7 @@ class PartnerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PartnerSummary:
+def _deserialize_aws_json_1_0(data: dict) -> PartnerSummary:
     out: PartnerSummary = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerSummary:
         import capo_partnercentral_account.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerSummary:
     return out
 
 
-def redact_sensitive(value: PartnerSummary) -> dict[str, Any]:
+def _redact_sensitive(value: PartnerSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_name" in value:
         out["legal_name"] = "*** Sensitive Data Redacted ***"

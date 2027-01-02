@@ -16,7 +16,7 @@ class StartDetectMitigationActionsTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDetectMitigationActionsTaskResponse:
+def _deserialize_json(data: dict) -> StartDetectMitigationActionsTaskResponse:
     out: StartDetectMitigationActionsTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]

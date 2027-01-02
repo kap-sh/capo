@@ -22,7 +22,7 @@ class UserProficiency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserProficiency) -> dict:
+def _serialize_json(value: UserProficiency) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     out["AttributeValue"] = value["attribute_value"]
@@ -38,7 +38,7 @@ def serialize_json(value: UserProficiency) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UserProficiency:
+def _deserialize_json(data: dict) -> UserProficiency:
     out: UserProficiency = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]

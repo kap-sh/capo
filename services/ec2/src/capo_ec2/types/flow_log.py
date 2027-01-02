@@ -63,14 +63,14 @@ class FlowLog(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FlowLog:
+def _deserialize_ec2_query(el: Element) -> FlowLog:
     out: FlowLog = {}  # type: ignore[typeddict-item]
     child_creation_time = el.find("creationTime")
     if child_creation_time is not None:
         import capo_ec2.types.millisecond_date_time
 
         out["creation_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_creation_time
             )
         )
@@ -108,7 +108,7 @@ def deserialize_ec2_query(el: Element) -> FlowLog:
     if child_traffic_type is not None:
         import capo_ec2.types.traffic_type
 
-        out["traffic_type"] = capo_ec2.types.traffic_type.deserialize_ec2_query(
+        out["traffic_type"] = capo_ec2.types.traffic_type._deserialize_ec2_query(
             child_traffic_type
         )
     child_log_destination_type = el.find("logDestinationType")
@@ -116,7 +116,7 @@ def deserialize_ec2_query(el: Element) -> FlowLog:
         import capo_ec2.types.log_destination_type
 
         out["log_destination_type"] = (
-            capo_ec2.types.log_destination_type.deserialize_ec2_query(
+            capo_ec2.types.log_destination_type._deserialize_ec2_query(
                 child_log_destination_type
             )
         )
@@ -130,7 +130,7 @@ def deserialize_ec2_query(el: Element) -> FlowLog:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_max_aggregation_interval = el.find("maxAggregationInterval")
     if child_max_aggregation_interval is not None:
         out["max_aggregation_interval"] = int(child_max_aggregation_interval.text or "")
@@ -139,7 +139,7 @@ def deserialize_ec2_query(el: Element) -> FlowLog:
         import capo_ec2.types.destination_options_response
 
         out["destination_options"] = (
-            capo_ec2.types.destination_options_response.deserialize_ec2_query(
+            capo_ec2.types.destination_options_response._deserialize_ec2_query(
                 child_destination_options
             )
         )
@@ -148,7 +148,7 @@ def deserialize_ec2_query(el: Element) -> FlowLog:
         import capo_ec2.types.tag_field_specification_list_response
 
         out["tag_field_specifications"] = (
-            capo_ec2.types.tag_field_specification_list_response.deserialize_ec2_query(
+            capo_ec2.types.tag_field_specification_list_response._deserialize_ec2_query(
                 child_tag_field_specifications
             )
         )

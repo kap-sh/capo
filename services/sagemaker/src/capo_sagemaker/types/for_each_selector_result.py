@@ -17,7 +17,7 @@ class ForEachSelectorResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ForEachSelectorResult:
+def _deserialize_aws_json_1_1(data: dict) -> ForEachSelectorResult:
     out: ForEachSelectorResult = {}  # type: ignore[typeddict-item]
     if data.get("StepName") is not None:
         out["step_name"] = data["StepName"]

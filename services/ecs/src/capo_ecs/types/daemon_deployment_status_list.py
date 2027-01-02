@@ -11,10 +11,12 @@ DaemonDeploymentStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonDeploymentStatusList) -> list:
+def _serialize_aws_json_1_1(value: DaemonDeploymentStatusList) -> list:
     import capo_ecs.types.daemon_deployment_status
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.daemon_deployment_status.serialize_aws_json_1_1(item))
+        out.append(
+            capo_ecs.types.daemon_deployment_status._serialize_aws_json_1_1(item)
+        )
     return out

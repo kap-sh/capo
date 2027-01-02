@@ -17,23 +17,25 @@ class GeoLocationTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeoLocationTarget) -> dict:
+def _serialize_json(value: GeoLocationTarget) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "order" in value:
         import capo_iot.types.target_field_order
 
-        out["order"] = capo_iot.types.target_field_order.serialize_json(value["order"])
+        out["order"] = capo_iot.types.target_field_order._serialize_json(value["order"])
     return out
 
 
-def deserialize_json(data: dict) -> GeoLocationTarget:
+def _deserialize_json(data: dict) -> GeoLocationTarget:
     out: GeoLocationTarget = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("order") is not None:
         import capo_iot.types.target_field_order
 
-        out["order"] = capo_iot.types.target_field_order.deserialize_json(data["order"])
+        out["order"] = capo_iot.types.target_field_order._deserialize_json(
+            data["order"]
+        )
     return out

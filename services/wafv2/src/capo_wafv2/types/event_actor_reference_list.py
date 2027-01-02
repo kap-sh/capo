@@ -11,7 +11,7 @@ EventActorReferenceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EventActorReferenceList:
+def _deserialize_aws_json_1_1(data: list) -> EventActorReferenceList:
     import capo_wafv2.types.event_actor_reference
 
     out: EventActorReferenceList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> EventActorReferenceList:
         if item is None:
             continue
         out.append(
-            capo_wafv2.types.event_actor_reference.deserialize_aws_json_1_1(item)
+            capo_wafv2.types.event_actor_reference._deserialize_aws_json_1_1(item)
         )
     return out

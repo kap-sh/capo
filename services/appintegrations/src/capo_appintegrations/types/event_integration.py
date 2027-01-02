@@ -31,7 +31,7 @@ class EventIntegration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventIntegration:
+def _deserialize_json(data: dict) -> EventIntegration:
     out: EventIntegration = {}  # type: ignore[typeddict-item]
     if data.get("EventIntegrationArn") is not None:
         out["event_integration_arn"] = data["EventIntegrationArn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> EventIntegration:
     if data.get("EventFilter") is not None:
         import capo_appintegrations.types.event_filter
 
-        out["event_filter"] = capo_appintegrations.types.event_filter.deserialize_json(
+        out["event_filter"] = capo_appintegrations.types.event_filter._deserialize_json(
             data["EventFilter"]
         )
     if data.get("EventBridgeBus") is not None:
@@ -50,5 +50,5 @@ def deserialize_json(data: dict) -> EventIntegration:
     if data.get("Tags") is not None:
         import capo_appintegrations.types.tag_map
 
-        out["tags"] = capo_appintegrations.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_appintegrations.types.tag_map._deserialize_json(data["Tags"])
     return out

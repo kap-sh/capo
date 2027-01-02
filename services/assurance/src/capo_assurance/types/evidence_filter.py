@@ -17,16 +17,16 @@ class EvidenceFilter(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EvidenceFilter) -> dict:
+def _serialize_cbor(value: EvidenceFilter) -> dict:
     out: dict = {}
     import capo_assurance.types.evidence_filter_name
 
-    out["name"] = capo_assurance.types.evidence_filter_name.serialize_cbor(
+    out["name"] = capo_assurance.types.evidence_filter_name._serialize_cbor(
         value["name"]
     )
     import capo_assurance.types.filter_value_list
 
-    out["values"] = capo_assurance.types.filter_value_list.serialize_cbor(
+    out["values"] = capo_assurance.types.filter_value_list._serialize_cbor(
         value["values"]
     )
     return out

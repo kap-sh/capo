@@ -11,20 +11,20 @@ AwsCloudFrontDistributionOriginItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFrontDistributionOriginItemList) -> list:
+def _serialize_json(value: AwsCloudFrontDistributionOriginItemList) -> list:
     import capo_securityhub.types.aws_cloud_front_distribution_origin_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_cloud_front_distribution_origin_item.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_item._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsCloudFrontDistributionOriginItemList:
+def _deserialize_json(data: list) -> AwsCloudFrontDistributionOriginItemList:
     import capo_securityhub.types.aws_cloud_front_distribution_origin_item
 
     out: AwsCloudFrontDistributionOriginItemList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsCloudFrontDistributionOriginItemList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_cloud_front_distribution_origin_item.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_item._deserialize_json(
                 item
             )
         )

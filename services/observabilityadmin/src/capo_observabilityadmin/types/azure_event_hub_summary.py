@@ -29,7 +29,7 @@ class AzureEventHubSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AzureEventHubSummary:
+def _deserialize_json(data: dict) -> AzureEventHubSummary:
     out: AzureEventHubSummary = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]

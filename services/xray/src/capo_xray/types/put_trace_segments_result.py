@@ -16,13 +16,13 @@ class PutTraceSegmentsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutTraceSegmentsResult:
+def _deserialize_json(data: dict) -> PutTraceSegmentsResult:
     out: PutTraceSegmentsResult = {}  # type: ignore[typeddict-item]
     if data.get("UnprocessedTraceSegments") is not None:
         import capo_xray.types.unprocessed_trace_segment_list
 
         out["unprocessed_trace_segments"] = (
-            capo_xray.types.unprocessed_trace_segment_list.deserialize_json(
+            capo_xray.types.unprocessed_trace_segment_list._deserialize_json(
                 data["UnprocessedTraceSegments"]
             )
         )

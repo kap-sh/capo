@@ -19,7 +19,7 @@ class RegisterTransitGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterTransitGatewayRequest) -> dict:
+def _serialize_json(value: RegisterTransitGatewayRequest) -> dict:
     out: dict = {}
     out["TransitGatewayArn"] = value["transit_gateway_arn"]
     return out

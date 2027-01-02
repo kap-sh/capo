@@ -28,7 +28,7 @@ class AutoDeployment(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AutoDeployment, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -44,12 +44,12 @@ def serialize_query(
     if "depends_on" in value:
         import capo_cloudformation.types.stack_set_arn_list
 
-        capo_cloudformation.types.stack_set_arn_list.serialize_query(
+        capo_cloudformation.types.stack_set_arn_list._serialize_query(
             value["depends_on"], pairs, f"{key_prefix}DependsOn"
         )
 
 
-def deserialize_query(el: Element) -> AutoDeployment:
+def _deserialize_query(el: Element) -> AutoDeployment:
     out: AutoDeployment = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:
@@ -64,7 +64,7 @@ def deserialize_query(el: Element) -> AutoDeployment:
         import capo_cloudformation.types.stack_set_arn_list
 
         out["depends_on"] = (
-            capo_cloudformation.types.stack_set_arn_list.deserialize_query(
+            capo_cloudformation.types.stack_set_arn_list._deserialize_query(
                 child_depends_on
             )
         )

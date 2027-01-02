@@ -21,13 +21,13 @@ class TemplateSourceEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateSourceEntity) -> dict:
+def _serialize_json(value: TemplateSourceEntity) -> dict:
     out: dict = {}
     if "source_analysis" in value:
         import capo_quicksight.types.template_source_analysis
 
         out["SourceAnalysis"] = (
-            capo_quicksight.types.template_source_analysis.serialize_json(
+            capo_quicksight.types.template_source_analysis._serialize_json(
                 value["source_analysis"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: TemplateSourceEntity) -> dict:
         import capo_quicksight.types.template_source_template
 
         out["SourceTemplate"] = (
-            capo_quicksight.types.template_source_template.serialize_json(
+            capo_quicksight.types.template_source_template._serialize_json(
                 value["source_template"]
             )
         )

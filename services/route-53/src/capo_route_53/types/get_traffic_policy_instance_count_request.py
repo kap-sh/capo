@@ -10,7 +10,7 @@ class GetTrafficPolicyInstanceCountRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: GetTrafficPolicyInstanceCountRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)

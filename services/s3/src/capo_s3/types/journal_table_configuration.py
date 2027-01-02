@@ -21,16 +21,16 @@ class JournalTableConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JournalTableConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: JournalTableConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.record_expiration
 
-    capo_s3.types.record_expiration.serialize_xml(
+    capo_s3.types.record_expiration._serialize_xml(
         value["record_expiration"], el, "RecordExpiration"
     )
     if "encryption_configuration" in value:
         import capo_s3.types.metadata_table_encryption_configuration
 
-        capo_s3.types.metadata_table_encryption_configuration.serialize_xml(
+        capo_s3.types.metadata_table_encryption_configuration._serialize_xml(
             value["encryption_configuration"], el, "EncryptionConfiguration"
         )

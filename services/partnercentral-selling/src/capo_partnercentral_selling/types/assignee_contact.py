@@ -25,7 +25,7 @@ class AssigneeContact(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssigneeContact) -> dict:
+def _serialize_aws_json_1_0(value: AssigneeContact) -> dict:
     out: dict = {}
     out["Email"] = value["email"]
     out["FirstName"] = value["first_name"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: AssigneeContact) -> dict:
     return out
 
 
-def redact_sensitive(value: AssigneeContact) -> dict[str, Any]:
+def _redact_sensitive(value: AssigneeContact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

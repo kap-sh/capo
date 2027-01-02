@@ -28,40 +28,42 @@ class MetricDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDefinition) -> dict:
+def _serialize_json(value: MetricDefinition) -> dict:
     out: dict = {}
     import capo_appmonetization.types.metric_filter_list
 
-    out["filters"] = capo_appmonetization.types.metric_filter_list.serialize_json(
+    out["filters"] = capo_appmonetization.types.metric_filter_list._serialize_json(
         value["filters"]
     )
     import capo_appmonetization.types.aggregation_function
 
-    out["function"] = capo_appmonetization.types.aggregation_function.serialize_json(
+    out["function"] = capo_appmonetization.types.aggregation_function._serialize_json(
         value["function"]
     )
     if "function_field" in value:
         out["functionField"] = value["function_field"]
     import capo_appmonetization.types.group_by_field_list
 
-    out["groupBy"] = capo_appmonetization.types.group_by_field_list.serialize_json(
+    out["groupBy"] = capo_appmonetization.types.group_by_field_list._serialize_json(
         value["group_by"]
     )
     import capo_appmonetization.types.period_type
 
-    out["period"] = capo_appmonetization.types.period_type.serialize_json(
+    out["period"] = capo_appmonetization.types.period_type._serialize_json(
         value["period"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> MetricDefinition:
+def _deserialize_json(data: dict) -> MetricDefinition:
     out: MetricDefinition = {}  # type: ignore[typeddict-item]
     if data.get("filters") is not None:
         import capo_appmonetization.types.metric_filter_list
 
-        out["filters"] = capo_appmonetization.types.metric_filter_list.deserialize_json(
-            data["filters"]
+        out["filters"] = (
+            capo_appmonetization.types.metric_filter_list._deserialize_json(
+                data["filters"]
+            )
         )
     else:
         out["filters"] = []
@@ -69,7 +71,7 @@ def deserialize_json(data: dict) -> MetricDefinition:
         import capo_appmonetization.types.aggregation_function
 
         out["function"] = (
-            capo_appmonetization.types.aggregation_function.deserialize_json(
+            capo_appmonetization.types.aggregation_function._deserialize_json(
                 data["function"]
             )
         )
@@ -85,7 +87,7 @@ def deserialize_json(data: dict) -> MetricDefinition:
         import capo_appmonetization.types.group_by_field_list
 
         out["group_by"] = (
-            capo_appmonetization.types.group_by_field_list.deserialize_json(
+            capo_appmonetization.types.group_by_field_list._deserialize_json(
                 data["groupBy"]
             )
         )
@@ -94,7 +96,7 @@ def deserialize_json(data: dict) -> MetricDefinition:
     if data.get("period") is not None:
         import capo_appmonetization.types.period_type
 
-        out["period"] = capo_appmonetization.types.period_type.deserialize_json(
+        out["period"] = capo_appmonetization.types.period_type._deserialize_json(
             data["period"]
         )
     else:

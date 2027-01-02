@@ -21,7 +21,7 @@ class GetExternalModelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetExternalModelsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetExternalModelsRequest) -> dict:
     out: dict = {}
     if "model_endpoint" in value:
         out["modelEndpoint"] = value["model_endpoint"]

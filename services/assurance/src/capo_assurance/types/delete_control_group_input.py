@@ -23,7 +23,7 @@ class DeleteControlGroupInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteControlGroupInput) -> dict:
+def _serialize_cbor(value: DeleteControlGroupInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["framework"] = value["framework"]

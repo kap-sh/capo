@@ -19,7 +19,7 @@ class GetImageRecipePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetImageRecipePolicyResponse:
+def _deserialize_json(data: dict) -> GetImageRecipePolicyResponse:
     out: GetImageRecipePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]

@@ -19,12 +19,12 @@ class ListLiveSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLiveSourcesResponse:
+def _deserialize_json(data: dict) -> ListLiveSourcesResponse:
     out: ListLiveSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_mediatailor.types.__list_of_live_source
 
-        out["items"] = capo_mediatailor.types.__list_of_live_source.deserialize_json(
+        out["items"] = capo_mediatailor.types.__list_of_live_source._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:

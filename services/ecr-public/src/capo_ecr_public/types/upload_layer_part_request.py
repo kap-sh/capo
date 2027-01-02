@@ -33,7 +33,7 @@ class UploadLayerPartRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UploadLayerPartRequest) -> dict:
+def _serialize_aws_json_1_1(value: UploadLayerPartRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: UploadLayerPartRequest) -> dict:
         import capo_ecr_public.types.repository_type
 
         out["repositoryType"] = (
-            capo_ecr_public.types.repository_type.serialize_aws_json_1_1(
+            capo_ecr_public.types.repository_type._serialize_aws_json_1_1(
                 value["repository_type"]
             )
         )
@@ -51,7 +51,9 @@ def serialize_aws_json_1_1(value: UploadLayerPartRequest) -> dict:
     out["partLastByte"] = value["part_last_byte"]
     import capo_ecr_public.types.layer_part_blob
 
-    out["layerPartBlob"] = capo_ecr_public.types.layer_part_blob.serialize_aws_json_1_1(
-        value["layer_part_blob"]
+    out["layerPartBlob"] = (
+        capo_ecr_public.types.layer_part_blob._serialize_aws_json_1_1(
+            value["layer_part_blob"]
+        )
     )
     return out

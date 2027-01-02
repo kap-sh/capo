@@ -14,13 +14,13 @@ class InforNexusSourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InforNexusSourceProperties) -> dict:
+def _serialize_json(value: InforNexusSourceProperties) -> dict:
     out: dict = {}
     out["object"] = value["object"]
     return out
 
 
-def deserialize_json(data: dict) -> InforNexusSourceProperties:
+def _deserialize_json(data: dict) -> InforNexusSourceProperties:
     out: InforNexusSourceProperties = {}  # type: ignore[typeddict-item]
     if data.get("object") is not None:
         out["object"] = data["object"]

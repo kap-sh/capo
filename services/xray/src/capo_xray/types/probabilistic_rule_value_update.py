@@ -14,7 +14,7 @@ class ProbabilisticRuleValueUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProbabilisticRuleValueUpdate) -> dict:
+def _serialize_json(value: ProbabilisticRuleValueUpdate) -> dict:
     out: dict = {}
     out["DesiredSamplingPercentage"] = (
         "NaN"

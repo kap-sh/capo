@@ -28,7 +28,7 @@ class MotionGraphicsActivateScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MotionGraphicsActivateScheduleActionSettings) -> dict:
+def _serialize_json(value: MotionGraphicsActivateScheduleActionSettings) -> dict:
     out: dict = {}
     if "duration" in value:
         out["duration"] = value["duration"]
@@ -42,14 +42,14 @@ def serialize_json(value: MotionGraphicsActivateScheduleActionSettings) -> dict:
         import capo_medialive.types.__list_of_motion_graphics_overlay_activate_settings
 
         out["overlays"] = (
-            capo_medialive.types.__list_of_motion_graphics_overlay_activate_settings.serialize_json(
+            capo_medialive.types.__list_of_motion_graphics_overlay_activate_settings._serialize_json(
                 value["overlays"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MotionGraphicsActivateScheduleActionSettings:
+def _deserialize_json(data: dict) -> MotionGraphicsActivateScheduleActionSettings:
     out: MotionGraphicsActivateScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("duration") is not None:
         out["duration"] = data["duration"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> MotionGraphicsActivateScheduleActionSettings
         import capo_medialive.types.__list_of_motion_graphics_overlay_activate_settings
 
         out["overlays"] = (
-            capo_medialive.types.__list_of_motion_graphics_overlay_activate_settings.deserialize_json(
+            capo_medialive.types.__list_of_motion_graphics_overlay_activate_settings._deserialize_json(
                 data["overlays"]
             )
         )

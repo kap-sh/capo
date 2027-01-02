@@ -9,5 +9,5 @@ RealTimeContactAnalysisPostContactSummaryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RealTimeContactAnalysisPostContactSummaryStatus:
+def _deserialize_json(data: str) -> RealTimeContactAnalysisPostContactSummaryStatus:
     return cast(RealTimeContactAnalysisPostContactSummaryStatus, data)

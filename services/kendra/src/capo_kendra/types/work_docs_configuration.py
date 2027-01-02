@@ -33,7 +33,7 @@ class WorkDocsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkDocsConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: WorkDocsConfiguration) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["CrawlComments"] = value.get("crawl_comments", False)
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: WorkDocsConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["InclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["inclusion_patterns"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: WorkDocsConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclusion_patterns"]
             )
         )
@@ -58,14 +58,14 @@ def serialize_aws_json_1_1(value: WorkDocsConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["FieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["field_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkDocsConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> WorkDocsConfiguration:
     out: WorkDocsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:
         out["organization_id"] = data["OrganizationId"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkDocsConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["inclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["InclusionPatterns"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkDocsConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExclusionPatterns"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkDocsConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["FieldMappings"]
             )
         )

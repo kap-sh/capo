@@ -11,7 +11,7 @@ AnalyzedResourcesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyzedResourcesList:
+def _deserialize_json(data: list) -> AnalyzedResourcesList:
     import capo_accessanalyzer.types.analyzed_resource_summary
 
     out: AnalyzedResourcesList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AnalyzedResourcesList:
         if item is None:
             continue
         out.append(
-            capo_accessanalyzer.types.analyzed_resource_summary.deserialize_json(item)
+            capo_accessanalyzer.types.analyzed_resource_summary._deserialize_json(item)
         )
     return out

@@ -40,7 +40,7 @@ class GetManagedResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetManagedResourceResponse:
+def _deserialize_json(data: dict) -> GetManagedResourceResponse:
     out: GetManagedResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetManagedResourceResponse:
         import capo_arc_zonal_shift.types.applied_weights
 
         out["applied_weights"] = (
-            capo_arc_zonal_shift.types.applied_weights.deserialize_json(
+            capo_arc_zonal_shift.types.applied_weights._deserialize_json(
                 data["appliedWeights"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> GetManagedResourceResponse:
         import capo_arc_zonal_shift.types.zonal_shifts_in_resource
 
         out["zonal_shifts"] = (
-            capo_arc_zonal_shift.types.zonal_shifts_in_resource.deserialize_json(
+            capo_arc_zonal_shift.types.zonal_shifts_in_resource._deserialize_json(
                 data["zonalShifts"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetManagedResourceResponse:
         import capo_arc_zonal_shift.types.autoshifts_in_resource
 
         out["autoshifts"] = (
-            capo_arc_zonal_shift.types.autoshifts_in_resource.deserialize_json(
+            capo_arc_zonal_shift.types.autoshifts_in_resource._deserialize_json(
                 data["autoshifts"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> GetManagedResourceResponse:
         import capo_arc_zonal_shift.types.practice_run_configuration
 
         out["practice_run_configuration"] = (
-            capo_arc_zonal_shift.types.practice_run_configuration.deserialize_json(
+            capo_arc_zonal_shift.types.practice_run_configuration._deserialize_json(
                 data["practiceRunConfiguration"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> GetManagedResourceResponse:
         import capo_arc_zonal_shift.types.zonal_autoshift_status
 
         out["zonal_autoshift_status"] = (
-            capo_arc_zonal_shift.types.zonal_autoshift_status.deserialize_json(
+            capo_arc_zonal_shift.types.zonal_autoshift_status._deserialize_json(
                 data["zonalAutoshiftStatus"]
             )
         )

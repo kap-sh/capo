@@ -19,7 +19,7 @@ class FileSystemLustreMetadataConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FileSystemLustreMetadataConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FileSystemLustreMetadataConfiguration:
     out: FileSystemLustreMetadataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Iops") is not None:
         out["iops"] = data["Iops"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystemLustreMetadataConfiguratio
         import capo_fsx.types.metadata_configuration_mode
 
         out["mode"] = (
-            capo_fsx.types.metadata_configuration_mode.deserialize_aws_json_1_1(
+            capo_fsx.types.metadata_configuration_mode._deserialize_aws_json_1_1(
                 data["Mode"]
             )
         )

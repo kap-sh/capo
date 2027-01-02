@@ -11,7 +11,7 @@ AnomalyDetectors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AnomalyDetectors:
+def _deserialize_aws_json_1_1(data: list) -> AnomalyDetectors:
     import capo_cloudwatch_logs.types.anomaly_detector
 
     out: AnomalyDetectors = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AnomalyDetectors:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.anomaly_detector.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.anomaly_detector._deserialize_aws_json_1_1(item)
         )
     return out

@@ -11,7 +11,7 @@ ValidationErrorsType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ValidationErrorsType:
+def _deserialize_aws_json_1_1(data: list) -> ValidationErrorsType:
     import capo_secrets_manager.types.validation_errors_entry
 
     out: ValidationErrorsType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ValidationErrorsType:
         if item is None:
             continue
         out.append(
-            capo_secrets_manager.types.validation_errors_entry.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.validation_errors_entry._deserialize_aws_json_1_1(
                 item
             )
         )

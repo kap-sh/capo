@@ -10,9 +10,9 @@ ResourceSnapshotJobStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceSnapshotJobStatus) -> str:
+def _serialize_aws_json_1_0(value: ResourceSnapshotJobStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ResourceSnapshotJobStatus:
+def _deserialize_aws_json_1_0(data: str) -> ResourceSnapshotJobStatus:
     return cast(ResourceSnapshotJobStatus, data)

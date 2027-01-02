@@ -45,11 +45,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.test_dns_answer_response.TestDNSAnswerResponse:
     out: capo_route_53.types.test_dns_answer_response.TestDNSAnswerResponse = (
-        capo_route_53.types.test_dns_answer_response.deserialize_xml(
+        capo_route_53.types.test_dns_answer_response._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.test_dns_answer_response.TestDNSAnswerResponse:
     out: capo_route_53.types.test_dns_answer_response.TestDNSAnswerResponse = (
-        capo_route_53.types.test_dns_answer_response.deserialize_xml(
+        capo_route_53.types.test_dns_answer_response._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -133,7 +133,7 @@ def build_request(
         params.append(
             (
                 "recordtype",
-                capo_route_53.types.rr_type.to_xml_text(input_["record_type"]),
+                capo_route_53.types.rr_type._to_xml_text(input_["record_type"]),
             )
         )
     if "resolver_ip" in input_:

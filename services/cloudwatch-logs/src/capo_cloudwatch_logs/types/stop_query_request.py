@@ -14,7 +14,7 @@ class StopQueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopQueryRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopQueryRequest) -> dict:
     out: dict = {}
     out["queryId"] = value["query_id"]
     return out

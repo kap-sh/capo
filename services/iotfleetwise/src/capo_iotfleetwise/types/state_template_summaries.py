@@ -11,7 +11,7 @@ StateTemplateSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> StateTemplateSummaries:
+def _deserialize_aws_json_1_0(data: list) -> StateTemplateSummaries:
     import capo_iotfleetwise.types.state_template_summary
 
     out: StateTemplateSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> StateTemplateSummaries:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.state_template_summary.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_summary._deserialize_aws_json_1_0(
                 item
             )
         )

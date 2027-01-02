@@ -26,7 +26,7 @@ class ConfigurationOptionsDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ConfigurationOptionsDescription:
+def _deserialize_query(el: Element) -> ConfigurationOptionsDescription:
     out: ConfigurationOptionsDescription = {}  # type: ignore[typeddict-item]
     child_solution_stack_name = el.find("SolutionStackName")
     if child_solution_stack_name is not None:
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> ConfigurationOptionsDescription:
         import capo_elastic_beanstalk.types.configuration_option_descriptions_list
 
         out["options"] = (
-            capo_elastic_beanstalk.types.configuration_option_descriptions_list.deserialize_query(
+            capo_elastic_beanstalk.types.configuration_option_descriptions_list._deserialize_query(
                 child_options
             )
         )

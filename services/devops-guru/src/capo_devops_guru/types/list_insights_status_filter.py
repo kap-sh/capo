@@ -26,13 +26,13 @@ class ListInsightsStatusFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInsightsStatusFilter) -> dict:
+def _serialize_json(value: ListInsightsStatusFilter) -> dict:
     out: dict = {}
     if "ongoing" in value:
         import capo_devops_guru.types.list_insights_ongoing_status_filter
 
         out["Ongoing"] = (
-            capo_devops_guru.types.list_insights_ongoing_status_filter.serialize_json(
+            capo_devops_guru.types.list_insights_ongoing_status_filter._serialize_json(
                 value["ongoing"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ListInsightsStatusFilter) -> dict:
         import capo_devops_guru.types.list_insights_closed_status_filter
 
         out["Closed"] = (
-            capo_devops_guru.types.list_insights_closed_status_filter.serialize_json(
+            capo_devops_guru.types.list_insights_closed_status_filter._serialize_json(
                 value["closed"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: ListInsightsStatusFilter) -> dict:
         import capo_devops_guru.types.list_insights_any_status_filter
 
         out["Any"] = (
-            capo_devops_guru.types.list_insights_any_status_filter.serialize_json(
+            capo_devops_guru.types.list_insights_any_status_filter._serialize_json(
                 value["any"]
             )
         )

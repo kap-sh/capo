@@ -90,7 +90,7 @@ class ImagePipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImagePipeline:
+def _deserialize_json(data: dict) -> ImagePipeline:
     out: ImagePipeline = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> ImagePipeline:
     if data.get("platform") is not None:
         import capo_imagebuilder.types.platform
 
-        out["platform"] = capo_imagebuilder.types.platform.deserialize_json(
+        out["platform"] = capo_imagebuilder.types.platform._deserialize_json(
             data["platform"]
         )
     if data.get("enhancedImageMetadataEnabled") is not None:
@@ -118,20 +118,20 @@ def deserialize_json(data: dict) -> ImagePipeline:
         import capo_imagebuilder.types.image_tests_configuration
 
         out["image_tests_configuration"] = (
-            capo_imagebuilder.types.image_tests_configuration.deserialize_json(
+            capo_imagebuilder.types.image_tests_configuration._deserialize_json(
                 data["imageTestsConfiguration"]
             )
         )
     if data.get("schedule") is not None:
         import capo_imagebuilder.types.schedule
 
-        out["schedule"] = capo_imagebuilder.types.schedule.deserialize_json(
+        out["schedule"] = capo_imagebuilder.types.schedule._deserialize_json(
             data["schedule"]
         )
     if data.get("status") is not None:
         import capo_imagebuilder.types.pipeline_status
 
-        out["status"] = capo_imagebuilder.types.pipeline_status.deserialize_json(
+        out["status"] = capo_imagebuilder.types.pipeline_status._deserialize_json(
             data["status"]
         )
     if data.get("dateCreated") is not None:
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> ImagePipeline:
     if data.get("lastRunStatus") is not None:
         import capo_imagebuilder.types.image_status
 
-        out["last_run_status"] = capo_imagebuilder.types.image_status.deserialize_json(
+        out["last_run_status"] = capo_imagebuilder.types.image_status._deserialize_json(
             data["lastRunStatus"]
         )
     if data.get("dateNextRun") is not None:
@@ -151,19 +151,19 @@ def deserialize_json(data: dict) -> ImagePipeline:
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     if data.get("imageScanningConfiguration") is not None:
         import capo_imagebuilder.types.image_scanning_configuration
 
         out["image_scanning_configuration"] = (
-            capo_imagebuilder.types.image_scanning_configuration.deserialize_json(
+            capo_imagebuilder.types.image_scanning_configuration._deserialize_json(
                 data["imageScanningConfiguration"]
             )
         )
     if data.get("imageTags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["image_tags"] = capo_imagebuilder.types.tag_map.deserialize_json(
+        out["image_tags"] = capo_imagebuilder.types.tag_map._deserialize_json(
             data["imageTags"]
         )
     if data.get("executionRole") is not None:
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> ImagePipeline:
         import capo_imagebuilder.types.workflow_configuration_list
 
         out["workflows"] = (
-            capo_imagebuilder.types.workflow_configuration_list.deserialize_json(
+            capo_imagebuilder.types.workflow_configuration_list._deserialize_json(
                 data["workflows"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> ImagePipeline:
         import capo_imagebuilder.types.pipeline_logging_configuration
 
         out["logging_configuration"] = (
-            capo_imagebuilder.types.pipeline_logging_configuration.deserialize_json(
+            capo_imagebuilder.types.pipeline_logging_configuration._deserialize_json(
                 data["loggingConfiguration"]
             )
         )

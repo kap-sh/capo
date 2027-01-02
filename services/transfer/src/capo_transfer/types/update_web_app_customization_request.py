@@ -25,7 +25,7 @@ class UpdateWebAppCustomizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWebAppCustomizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateWebAppCustomizationRequest) -> dict:
     out: dict = {}
     out["WebAppId"] = value["web_app_id"]
     if "title" in value:
@@ -33,21 +33,21 @@ def serialize_aws_json_1_1(value: UpdateWebAppCustomizationRequest) -> dict:
     if "logo_file" in value:
         import capo_transfer.types.web_app_logo_file
 
-        out["LogoFile"] = capo_transfer.types.web_app_logo_file.serialize_aws_json_1_1(
+        out["LogoFile"] = capo_transfer.types.web_app_logo_file._serialize_aws_json_1_1(
             value["logo_file"]
         )
     if "favicon_file" in value:
         import capo_transfer.types.web_app_favicon_file
 
         out["FaviconFile"] = (
-            capo_transfer.types.web_app_favicon_file.serialize_aws_json_1_1(
+            capo_transfer.types.web_app_favicon_file._serialize_aws_json_1_1(
                 value["favicon_file"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateWebAppCustomizationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateWebAppCustomizationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logo_file" in value:
         out["logo_file"] = "*** Sensitive Data Redacted ***"

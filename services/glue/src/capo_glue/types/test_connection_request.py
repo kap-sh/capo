@@ -22,7 +22,7 @@ class TestConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestConnectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: TestConnectionRequest) -> dict:
     out: dict = {}
     if "connection_name" in value:
         out["ConnectionName"] = value["connection_name"]
@@ -32,20 +32,20 @@ def serialize_aws_json_1_1(value: TestConnectionRequest) -> dict:
         import capo_glue.types.test_connection_input
 
         out["TestConnectionInput"] = (
-            capo_glue.types.test_connection_input.serialize_aws_json_1_1(
+            capo_glue.types.test_connection_input._serialize_aws_json_1_1(
                 value["test_connection_input"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TestConnectionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: TestConnectionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "test_connection_input" in value:
         import capo_glue.types.test_connection_input
 
         out["test_connection_input"] = (
-            capo_glue.types.test_connection_input.redact_sensitive(
+            capo_glue.types.test_connection_input._redact_sensitive(
                 value["test_connection_input"]
             )
         )

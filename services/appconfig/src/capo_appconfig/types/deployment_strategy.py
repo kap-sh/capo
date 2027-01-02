@@ -38,7 +38,7 @@ class DeploymentStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentStrategy:
+def _deserialize_json(data: dict) -> DeploymentStrategy:
     out: DeploymentStrategy = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DeploymentStrategy:
     if data.get("GrowthType") is not None:
         import capo_appconfig.types.growth_type
 
-        out["growth_type"] = capo_appconfig.types.growth_type.deserialize_json(
+        out["growth_type"] = capo_appconfig.types.growth_type._deserialize_json(
             data["GrowthType"]
         )
     if data.get("GrowthFactor") is not None:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> DeploymentStrategy:
     if data.get("ReplicateTo") is not None:
         import capo_appconfig.types.replicate_to
 
-        out["replicate_to"] = capo_appconfig.types.replicate_to.deserialize_json(
+        out["replicate_to"] = capo_appconfig.types.replicate_to._deserialize_json(
             data["ReplicateTo"]
         )
     return out

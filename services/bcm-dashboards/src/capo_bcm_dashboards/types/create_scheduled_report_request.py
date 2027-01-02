@@ -24,12 +24,12 @@ class CreateScheduledReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateScheduledReportRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateScheduledReportRequest) -> dict:
     out: dict = {}
     import capo_bcm_dashboards.types.scheduled_report_input
 
     out["scheduledReport"] = (
-        capo_bcm_dashboards.types.scheduled_report_input.serialize_aws_json_1_0(
+        capo_bcm_dashboards.types.scheduled_report_input._serialize_aws_json_1_0(
             value["scheduled_report"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: CreateScheduledReportRequest) -> dict:
         import capo_bcm_dashboards.types.resource_tag_list
 
         out["resourceTags"] = (
-            capo_bcm_dashboards.types.resource_tag_list.serialize_aws_json_1_0(
+            capo_bcm_dashboards.types.resource_tag_list._serialize_aws_json_1_0(
                 value["resource_tags"]
             )
         )

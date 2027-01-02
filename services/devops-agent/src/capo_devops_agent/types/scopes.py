@@ -9,5 +9,5 @@ Scopes: TypeAlias = list["capo_devops_agent.types.o_auth_scope.OAuthScope"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scopes) -> list:
+def _serialize_json(value: Scopes) -> list:
     return list(value)

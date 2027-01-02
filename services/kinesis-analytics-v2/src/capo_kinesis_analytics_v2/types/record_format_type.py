@@ -9,9 +9,9 @@ RecordFormatType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordFormatType) -> str:
+def _serialize_aws_json_1_1(value: RecordFormatType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RecordFormatType:
+def _deserialize_aws_json_1_1(data: str) -> RecordFormatType:
     return cast(RecordFormatType, data)

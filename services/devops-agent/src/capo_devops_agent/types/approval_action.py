@@ -28,7 +28,7 @@ class ApprovalAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalAction) -> dict:
+def _serialize_json(value: ApprovalAction) -> dict:
     out: dict = {}
     if "tool_use_id" in value:
         out["toolUseId"] = value["tool_use_id"]
@@ -41,7 +41,7 @@ def serialize_json(value: ApprovalAction) -> dict:
     if "action" in value:
         import capo_devops_agent.types.approval_action_type
 
-        out["action"] = capo_devops_agent.types.approval_action_type.serialize_json(
+        out["action"] = capo_devops_agent.types.approval_action_type._serialize_json(
             value["action"]
         )
     return out

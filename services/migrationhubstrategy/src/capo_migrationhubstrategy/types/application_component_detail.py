@@ -111,7 +111,7 @@ class ApplicationComponentDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationComponentDetail:
+def _deserialize_json(data: dict) -> ApplicationComponentDetail:
     out: ApplicationComponentDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> ApplicationComponentDetail:
         import capo_migrationhubstrategy.types.recommendation_set
 
         out["recommendation_set"] = (
-            capo_migrationhubstrategy.types.recommendation_set.deserialize_json(
+            capo_migrationhubstrategy.types.recommendation_set._deserialize_json(
                 data["recommendationSet"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> ApplicationComponentDetail:
         import capo_migrationhubstrategy.types.list_antipattern_severity_summary
 
         out["list_antipattern_severity_summary"] = (
-            capo_migrationhubstrategy.types.list_antipattern_severity_summary.deserialize_json(
+            capo_migrationhubstrategy.types.list_antipattern_severity_summary._deserialize_json(
                 data["listAntipatternSeveritySummary"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> ApplicationComponentDetail:
         import capo_migrationhubstrategy.types.database_config_detail
 
         out["database_config_detail"] = (
-            capo_migrationhubstrategy.types.database_config_detail.deserialize_json(
+            capo_migrationhubstrategy.types.database_config_detail._deserialize_json(
                 data["databaseConfigDetail"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> ApplicationComponentDetail:
         import capo_migrationhubstrategy.types.source_code_repositories
 
         out["source_code_repositories"] = (
-            capo_migrationhubstrategy.types.source_code_repositories.deserialize_json(
+            capo_migrationhubstrategy.types.source_code_repositories._deserialize_json(
                 data["sourceCodeRepositories"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> ApplicationComponentDetail:
         import capo_migrationhubstrategy.types.s3_object
 
         out["antipattern_report_s3_object"] = (
-            capo_migrationhubstrategy.types.s3_object.deserialize_json(
+            capo_migrationhubstrategy.types.s3_object._deserialize_json(
                 data["antipatternReportS3Object"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> ApplicationComponentDetail:
         import capo_migrationhubstrategy.types.time_stamp
 
         out["last_analyzed_timestamp"] = (
-            capo_migrationhubstrategy.types.time_stamp.deserialize_json(
+            capo_migrationhubstrategy.types.time_stamp._deserialize_json(
                 data["lastAnalyzedTimestamp"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_json(data: dict) -> ApplicationComponentDetail:
         import capo_migrationhubstrategy.types.app_unit_error
 
         out["app_unit_error"] = (
-            capo_migrationhubstrategy.types.app_unit_error.deserialize_json(
+            capo_migrationhubstrategy.types.app_unit_error._deserialize_json(
                 data["appUnitError"]
             )
         )
@@ -205,7 +205,7 @@ def deserialize_json(data: dict) -> ApplicationComponentDetail:
         import capo_migrationhubstrategy.types.result_list
 
         out["result_list"] = (
-            capo_migrationhubstrategy.types.result_list.deserialize_json(
+            capo_migrationhubstrategy.types.result_list._deserialize_json(
                 data["resultList"]
             )
         )

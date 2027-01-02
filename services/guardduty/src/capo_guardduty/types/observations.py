@@ -17,18 +17,18 @@ class Observations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Observations:
+def _deserialize_json(data: dict) -> Observations:
     out: Observations = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         import capo_guardduty.types.observation_texts
 
-        out["text"] = capo_guardduty.types.observation_texts.deserialize_json(
+        out["text"] = capo_guardduty.types.observation_texts._deserialize_json(
             data["text"]
         )
     if data.get("number") is not None:
         import capo_guardduty.types.observation_numbers
 
-        out["number"] = capo_guardduty.types.observation_numbers.deserialize_json(
+        out["number"] = capo_guardduty.types.observation_numbers._deserialize_json(
             data["number"]
         )
     return out

@@ -27,14 +27,14 @@ class UpdateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelRequest) -> dict:
+def _serialize_json(value: UpdateChannelRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "mode" in value:
         import capo_chime_sdk_messaging.types.channel_mode
 
-        out["Mode"] = capo_chime_sdk_messaging.types.channel_mode.serialize_json(
+        out["Mode"] = capo_chime_sdk_messaging.types.channel_mode._serialize_json(
             value["mode"]
         )
     if "metadata" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateChannelRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateChannelRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateChannelRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

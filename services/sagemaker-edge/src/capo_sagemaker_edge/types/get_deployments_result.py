@@ -16,13 +16,13 @@ class GetDeploymentsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeploymentsResult:
+def _deserialize_json(data: dict) -> GetDeploymentsResult:
     out: GetDeploymentsResult = {}  # type: ignore[typeddict-item]
     if data.get("Deployments") is not None:
         import capo_sagemaker_edge.types.edge_deployments
 
         out["deployments"] = (
-            capo_sagemaker_edge.types.edge_deployments.deserialize_json(
+            capo_sagemaker_edge.types.edge_deployments._deserialize_json(
                 data["Deployments"]
             )
         )

@@ -30,12 +30,12 @@ class EventActionEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventActionEntry:
+def _deserialize_json(data: dict) -> EventActionEntry:
     out: EventActionEntry = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_dataexchange.types.action
 
-        out["action"] = capo_dataexchange.types.action.deserialize_json(data["Action"])
+        out["action"] = capo_dataexchange.types.action._deserialize_json(data["Action"])
     else:
         raise DeserializationError("EventActionEntry.action required")
     if data.get("Arn") is not None:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> EventActionEntry:
     if data.get("CreatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["created_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["created_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> EventActionEntry:
     if data.get("Event") is not None:
         import capo_dataexchange.types.event
 
-        out["event"] = capo_dataexchange.types.event.deserialize_json(data["Event"])
+        out["event"] = capo_dataexchange.types.event._deserialize_json(data["Event"])
     else:
         raise DeserializationError("EventActionEntry.event required")
     if data.get("Id") is not None:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> EventActionEntry:
     if data.get("UpdatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["updated_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:

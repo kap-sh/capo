@@ -19,13 +19,13 @@ class BatchRevokeSessionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchRevokeSessionsOutput:
+def _deserialize_json(data: dict) -> BatchRevokeSessionsOutput:
     out: BatchRevokeSessionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("revokedSessions") is not None:
         import capo_signin.types.revoked_session_list
 
         out["revoked_sessions"] = (
-            capo_signin.types.revoked_session_list.deserialize_json(
+            capo_signin.types.revoked_session_list._deserialize_json(
                 data["revokedSessions"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchRevokeSessionsOutput:
         import capo_signin.types.batch_revoke_session_error_list
 
         out["errors"] = (
-            capo_signin.types.batch_revoke_session_error_list.deserialize_json(
+            capo_signin.types.batch_revoke_session_error_list._deserialize_json(
                 data["errors"]
             )
         )

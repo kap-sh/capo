@@ -14,9 +14,9 @@ class Record(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Record) -> dict:
+def _serialize_aws_json_1_1(value: Record) -> dict:
     out: dict = {}
     import capo_firehose.types.data
 
-    out["Data"] = capo_firehose.types.data.serialize_aws_json_1_1(value["data"])
+    out["Data"] = capo_firehose.types.data._serialize_aws_json_1_1(value["data"])
     return out

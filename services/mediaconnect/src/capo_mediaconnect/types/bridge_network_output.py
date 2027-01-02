@@ -24,7 +24,7 @@ class BridgeNetworkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BridgeNetworkOutput:
+def _deserialize_json(data: dict) -> BridgeNetworkOutput:
     out: BridgeNetworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("ipAddress") is not None:
         out["ip_address"] = data["ipAddress"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> BridgeNetworkOutput:
     if data.get("protocol") is not None:
         import capo_mediaconnect.types.protocol
 
-        out["protocol"] = capo_mediaconnect.types.protocol.deserialize_json(
+        out["protocol"] = capo_mediaconnect.types.protocol._deserialize_json(
             data["protocol"]
         )
     if data.get("ttl") is not None:

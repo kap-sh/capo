@@ -19,7 +19,7 @@ class ListCertificatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCertificatesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCertificatesResponse:
     out: ListCertificatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCertificatesResponse:
         import capo_acm.types.certificate_summary_list
 
         out["certificate_summary_list"] = (
-            capo_acm.types.certificate_summary_list.deserialize_aws_json_1_1(
+            capo_acm.types.certificate_summary_list._deserialize_aws_json_1_1(
                 data["CertificateSummaryList"]
             )
         )

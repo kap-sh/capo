@@ -28,7 +28,7 @@ class CapacitySpecificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CapacitySpecificationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> CapacitySpecificationSummary:
     out: CapacitySpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("throughputMode") is not None:
         out["throughput_mode"] = data["throughputMode"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapacitySpecificationSummary:
         import capo_keyspaces.types.timestamp
 
         out["last_update_to_pay_per_request_timestamp"] = (
-            capo_keyspaces.types.timestamp.deserialize_aws_json_1_0(
+            capo_keyspaces.types.timestamp._deserialize_aws_json_1_0(
                 data["lastUpdateToPayPerRequestTimestamp"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapacitySpecificationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CapacitySpecificationSummary:
+def _deserialize_cbor(data: dict) -> CapacitySpecificationSummary:
     out: CapacitySpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("throughputMode") is not None:
         out["throughput_mode"] = data["throughputMode"]
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> CapacitySpecificationSummary:
         import capo_keyspaces.types.timestamp
 
         out["last_update_to_pay_per_request_timestamp"] = (
-            capo_keyspaces.types.timestamp.deserialize_cbor(
+            capo_keyspaces.types.timestamp._deserialize_cbor(
                 data["lastUpdateToPayPerRequestTimestamp"]
             )
         )

@@ -14,7 +14,7 @@ class StartAssessmentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartAssessmentOutput:
+def _deserialize_cbor(data: dict) -> StartAssessmentOutput:
     out: StartAssessmentOutput = {}  # type: ignore[typeddict-item]
     if data.get("assessmentId") is not None:
         out["assessment_id"] = data["assessmentId"]

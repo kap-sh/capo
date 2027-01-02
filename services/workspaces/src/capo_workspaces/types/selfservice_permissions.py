@@ -36,13 +36,13 @@ class SelfservicePermissions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SelfservicePermissions) -> dict:
+def _serialize_aws_json_1_1(value: SelfservicePermissions) -> dict:
     out: dict = {}
     if "restart_workspace" in value:
         import capo_workspaces.types.reconnect_enum
 
         out["RestartWorkspace"] = (
-            capo_workspaces.types.reconnect_enum.serialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._serialize_aws_json_1_1(
                 value["restart_workspace"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: SelfservicePermissions) -> dict:
         import capo_workspaces.types.reconnect_enum
 
         out["IncreaseVolumeSize"] = (
-            capo_workspaces.types.reconnect_enum.serialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._serialize_aws_json_1_1(
                 value["increase_volume_size"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: SelfservicePermissions) -> dict:
         import capo_workspaces.types.reconnect_enum
 
         out["ChangeComputeType"] = (
-            capo_workspaces.types.reconnect_enum.serialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._serialize_aws_json_1_1(
                 value["change_compute_type"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: SelfservicePermissions) -> dict:
         import capo_workspaces.types.reconnect_enum
 
         out["SwitchRunningMode"] = (
-            capo_workspaces.types.reconnect_enum.serialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._serialize_aws_json_1_1(
                 value["switch_running_mode"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: SelfservicePermissions) -> dict:
         import capo_workspaces.types.reconnect_enum
 
         out["RebuildWorkspace"] = (
-            capo_workspaces.types.reconnect_enum.serialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._serialize_aws_json_1_1(
                 value["rebuild_workspace"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: SelfservicePermissions) -> dict:
         import capo_workspaces.types.reconnect_enum
 
         out["NestedVirtualization"] = (
-            capo_workspaces.types.reconnect_enum.serialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._serialize_aws_json_1_1(
                 value["nested_virtualization"]
             )
         )
@@ -90,20 +90,20 @@ def serialize_aws_json_1_1(value: SelfservicePermissions) -> dict:
         import capo_workspaces.types.reconnect_enum
 
         out["EnableEndUserAdvisor"] = (
-            capo_workspaces.types.reconnect_enum.serialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._serialize_aws_json_1_1(
                 value["enable_end_user_advisor"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SelfservicePermissions:
+def _deserialize_aws_json_1_1(data: dict) -> SelfservicePermissions:
     out: SelfservicePermissions = {}  # type: ignore[typeddict-item]
     if data.get("RestartWorkspace") is not None:
         import capo_workspaces.types.reconnect_enum
 
         out["restart_workspace"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._deserialize_aws_json_1_1(
                 data["RestartWorkspace"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["increase_volume_size"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._deserialize_aws_json_1_1(
                 data["IncreaseVolumeSize"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["change_compute_type"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._deserialize_aws_json_1_1(
                 data["ChangeComputeType"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["switch_running_mode"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._deserialize_aws_json_1_1(
                 data["SwitchRunningMode"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["rebuild_workspace"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._deserialize_aws_json_1_1(
                 data["RebuildWorkspace"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["nested_virtualization"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._deserialize_aws_json_1_1(
                 data["NestedVirtualization"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["enable_end_user_advisor"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.reconnect_enum._deserialize_aws_json_1_1(
                 data["EnableEndUserAdvisor"]
             )
         )
@@ -159,43 +159,45 @@ def deserialize_aws_json_1_1(data: dict) -> SelfservicePermissions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SelfservicePermissions) -> dict:
+def _serialize_cbor(value: SelfservicePermissions) -> dict:
     out: dict = {}
     if "restart_workspace" in value:
         import capo_workspaces.types.reconnect_enum
 
-        out["RestartWorkspace"] = capo_workspaces.types.reconnect_enum.serialize_cbor(
+        out["RestartWorkspace"] = capo_workspaces.types.reconnect_enum._serialize_cbor(
             value["restart_workspace"]
         )
     if "increase_volume_size" in value:
         import capo_workspaces.types.reconnect_enum
 
-        out["IncreaseVolumeSize"] = capo_workspaces.types.reconnect_enum.serialize_cbor(
-            value["increase_volume_size"]
+        out["IncreaseVolumeSize"] = (
+            capo_workspaces.types.reconnect_enum._serialize_cbor(
+                value["increase_volume_size"]
+            )
         )
     if "change_compute_type" in value:
         import capo_workspaces.types.reconnect_enum
 
-        out["ChangeComputeType"] = capo_workspaces.types.reconnect_enum.serialize_cbor(
+        out["ChangeComputeType"] = capo_workspaces.types.reconnect_enum._serialize_cbor(
             value["change_compute_type"]
         )
     if "switch_running_mode" in value:
         import capo_workspaces.types.reconnect_enum
 
-        out["SwitchRunningMode"] = capo_workspaces.types.reconnect_enum.serialize_cbor(
+        out["SwitchRunningMode"] = capo_workspaces.types.reconnect_enum._serialize_cbor(
             value["switch_running_mode"]
         )
     if "rebuild_workspace" in value:
         import capo_workspaces.types.reconnect_enum
 
-        out["RebuildWorkspace"] = capo_workspaces.types.reconnect_enum.serialize_cbor(
+        out["RebuildWorkspace"] = capo_workspaces.types.reconnect_enum._serialize_cbor(
             value["rebuild_workspace"]
         )
     if "nested_virtualization" in value:
         import capo_workspaces.types.reconnect_enum
 
         out["NestedVirtualization"] = (
-            capo_workspaces.types.reconnect_enum.serialize_cbor(
+            capo_workspaces.types.reconnect_enum._serialize_cbor(
                 value["nested_virtualization"]
             )
         )
@@ -203,20 +205,20 @@ def serialize_cbor(value: SelfservicePermissions) -> dict:
         import capo_workspaces.types.reconnect_enum
 
         out["EnableEndUserAdvisor"] = (
-            capo_workspaces.types.reconnect_enum.serialize_cbor(
+            capo_workspaces.types.reconnect_enum._serialize_cbor(
                 value["enable_end_user_advisor"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SelfservicePermissions:
+def _deserialize_cbor(data: dict) -> SelfservicePermissions:
     out: SelfservicePermissions = {}  # type: ignore[typeddict-item]
     if data.get("RestartWorkspace") is not None:
         import capo_workspaces.types.reconnect_enum
 
         out["restart_workspace"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_cbor(
+            capo_workspaces.types.reconnect_enum._deserialize_cbor(
                 data["RestartWorkspace"]
             )
         )
@@ -224,7 +226,7 @@ def deserialize_cbor(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["increase_volume_size"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_cbor(
+            capo_workspaces.types.reconnect_enum._deserialize_cbor(
                 data["IncreaseVolumeSize"]
             )
         )
@@ -232,7 +234,7 @@ def deserialize_cbor(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["change_compute_type"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_cbor(
+            capo_workspaces.types.reconnect_enum._deserialize_cbor(
                 data["ChangeComputeType"]
             )
         )
@@ -240,7 +242,7 @@ def deserialize_cbor(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["switch_running_mode"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_cbor(
+            capo_workspaces.types.reconnect_enum._deserialize_cbor(
                 data["SwitchRunningMode"]
             )
         )
@@ -248,7 +250,7 @@ def deserialize_cbor(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["rebuild_workspace"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_cbor(
+            capo_workspaces.types.reconnect_enum._deserialize_cbor(
                 data["RebuildWorkspace"]
             )
         )
@@ -256,7 +258,7 @@ def deserialize_cbor(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["nested_virtualization"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_cbor(
+            capo_workspaces.types.reconnect_enum._deserialize_cbor(
                 data["NestedVirtualization"]
             )
         )
@@ -264,7 +266,7 @@ def deserialize_cbor(data: dict) -> SelfservicePermissions:
         import capo_workspaces.types.reconnect_enum
 
         out["enable_end_user_advisor"] = (
-            capo_workspaces.types.reconnect_enum.deserialize_cbor(
+            capo_workspaces.types.reconnect_enum._deserialize_cbor(
                 data["EnableEndUserAdvisor"]
             )
         )

@@ -30,7 +30,7 @@ class RegisterPackageVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterPackageVersionRequest) -> dict:
+def _serialize_json(value: RegisterPackageVersionRequest) -> dict:
     out: dict = {}
     if "owner_account" in value:
         out["OwnerAccount"] = value["owner_account"]

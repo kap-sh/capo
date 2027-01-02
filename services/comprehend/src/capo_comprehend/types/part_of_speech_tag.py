@@ -19,13 +19,13 @@ class PartOfSpeechTag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PartOfSpeechTag:
+def _deserialize_aws_json_1_1(data: dict) -> PartOfSpeechTag:
     out: PartOfSpeechTag = {}  # type: ignore[typeddict-item]
     if data.get("Tag") is not None:
         import capo_comprehend.types.part_of_speech_tag_type
 
         out["tag"] = (
-            capo_comprehend.types.part_of_speech_tag_type.deserialize_aws_json_1_1(
+            capo_comprehend.types.part_of_speech_tag_type._deserialize_aws_json_1_1(
                 data["Tag"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> PartOfSpeechTag:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PartOfSpeechTag:
+def _deserialize_cbor(data: dict) -> PartOfSpeechTag:
     out: PartOfSpeechTag = {}  # type: ignore[typeddict-item]
     if data.get("Tag") is not None:
         import capo_comprehend.types.part_of_speech_tag_type
 
-        out["tag"] = capo_comprehend.types.part_of_speech_tag_type.deserialize_cbor(
+        out["tag"] = capo_comprehend.types.part_of_speech_tag_type._deserialize_cbor(
             data["Tag"]
         )
     if data.get("Score") is not None:

@@ -278,7 +278,7 @@ class BatchClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[BatchClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -354,7 +354,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_batch.types.cancel_job_request.CancelJobRequest = {}
@@ -410,7 +410,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJobs")
         )
         input_: capo_batch.types.cancel_jobs_request.CancelJobsRequest = {}
@@ -502,7 +502,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateComputeEnvironment")
         )
         input_: capo_batch.types.create_compute_environment_request.CreateComputeEnvironmentRequest = {}
@@ -578,7 +578,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConsumableResource")
         )
         input_: capo_batch.types.create_consumable_resource_request.CreateConsumableResourceRequest = {}
@@ -670,7 +670,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJobQueue")
         )
         input_: capo_batch.types.create_job_queue_request.CreateJobQueueRequest = {}
@@ -750,7 +750,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQuotaShare")
         )
         input_: capo_batch.types.create_quota_share_request.CreateQuotaShareRequest = {}
@@ -818,7 +818,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSchedulingPolicy")
         )
         input_: capo_batch.types.create_scheduling_policy_request.CreateSchedulingPolicyRequest = {}
@@ -884,7 +884,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceEnvironment")
         )
         input_: capo_batch.types.create_service_environment_request.CreateServiceEnvironmentRequest = {}
@@ -944,7 +944,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteComputeEnvironment")
         )
         input_: capo_batch.types.delete_compute_environment_request.DeleteComputeEnvironmentRequest = {}
@@ -996,7 +996,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConsumableResource")
         )
         input_: capo_batch.types.delete_consumable_resource_request.DeleteConsumableResourceRequest = {}
@@ -1048,7 +1048,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteJobQueue")
         )
         input_: capo_batch.types.delete_job_queue_request.DeleteJobQueueRequest = {}
@@ -1094,7 +1094,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQuotaShare")
         )
         input_: capo_batch.types.delete_quota_share_request.DeleteQuotaShareRequest = {}
@@ -1140,7 +1140,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchedulingPolicy")
         )
         input_: capo_batch.types.delete_scheduling_policy_request.DeleteSchedulingPolicyRequest = {}
@@ -1186,7 +1186,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceEnvironment")
         )
         input_: capo_batch.types.delete_service_environment_request.DeleteServiceEnvironmentRequest = {}
@@ -1238,7 +1238,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterJobDefinition")
         )
         input_: capo_batch.types.deregister_job_definition_request.DeregisterJobDefinitionRequest = {}
@@ -1296,7 +1296,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeComputeEnvironments")
         )
         input_: capo_batch.types.describe_compute_environments_request.DescribeComputeEnvironmentsRequest = {}
@@ -1380,7 +1380,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConsumableResource")
         )
         input_: capo_batch.types.describe_consumable_resource_request.DescribeConsumableResourceRequest = {}
@@ -1440,7 +1440,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJobDefinitions")
         )
         input_: capo_batch.types.describe_job_definitions_request.DescribeJobDefinitionsRequest = {}
@@ -1532,7 +1532,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJobQueues")
         )
         input_: capo_batch.types.describe_job_queues_request.DescribeJobQueuesRequest = {}
@@ -1612,7 +1612,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJobs")
         )
         input_: capo_batch.types.describe_jobs_request.DescribeJobsRequest = {}
@@ -1658,7 +1658,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQuotaShare")
         )
         input_: capo_batch.types.describe_quota_share_request.DescribeQuotaShareRequest = {}
@@ -1704,7 +1704,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSchedulingPolicies")
         )
         input_: capo_batch.types.describe_scheduling_policies_request.DescribeSchedulingPoliciesRequest = {}
@@ -1756,7 +1756,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceEnvironments")
         )
         input_: capo_batch.types.describe_service_environments_request.DescribeServiceEnvironmentsRequest = {}
@@ -1834,7 +1834,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceJob")
         )
         input_: capo_batch.types.describe_service_job_request.DescribeServiceJobRequest = {}
@@ -1880,7 +1880,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobQueueSnapshot")
         )
         input_: capo_batch.types.get_job_queue_snapshot_request.GetJobQueueSnapshotRequest = {}
@@ -1938,7 +1938,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConsumableResources")
         )
         input_: capo_batch.types.list_consumable_resources_request.ListConsumableResourcesRequest = {}
@@ -2036,7 +2036,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_batch.types.list_jobs_request.ListJobsRequest = {}
@@ -2142,7 +2142,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobsByConsumableResource")
         )
         input_: capo_batch.types.list_jobs_by_consumable_resource_request.ListJobsByConsumableResourceRequest = {}
@@ -2226,7 +2226,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQuotaShares")
         )
         input_: capo_batch.types.list_quota_shares_request.ListQuotaSharesRequest = {}
@@ -2302,7 +2302,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchedulingPolicies")
         )
         input_: capo_batch.types.list_scheduling_policies_request.ListSchedulingPoliciesRequest = {}
@@ -2384,7 +2384,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceJobs")
         )
         input_: capo_batch.types.list_service_jobs_request.ListServiceJobsRequest = {}
@@ -2476,7 +2476,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_batch.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2584,7 +2584,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterJobDefinition")
         )
         input_: capo_batch.types.register_job_definition_request.RegisterJobDefinitionRequest = {}
@@ -2712,7 +2712,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitJob")
         )
         input_: capo_batch.types.submit_job_request.SubmitJobRequest = {}
@@ -2824,7 +2824,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitServiceJob")
         )
         input_: capo_batch.types.submit_service_job_request.SubmitServiceJobRequest = {}
@@ -2901,7 +2901,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_batch.types.tag_resource_request.TagResourceRequest = {
@@ -2957,7 +2957,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateJob")
         )
         input_: capo_batch.types.terminate_job_request.TerminateJobRequest = {}
@@ -3013,7 +3013,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateJobs")
         )
         input_: capo_batch.types.terminate_jobs_request.TerminateJobsRequest = {}
@@ -3063,7 +3063,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateServiceJob")
         )
         input_: capo_batch.types.terminate_service_job_request.TerminateServiceJobRequest = {}
@@ -3121,7 +3121,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateServiceJobs")
         )
         input_: capo_batch.types.terminate_service_jobs_request.TerminateServiceJobsRequest = {}
@@ -3177,7 +3177,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_batch.types.untag_resource_request.UntagResourceRequest = {
@@ -3251,7 +3251,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateComputeEnvironment")
         )
         input_: capo_batch.types.update_compute_environment_request.UpdateComputeEnvironmentRequest = {}
@@ -3327,7 +3327,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConsumableResource")
         )
         input_: capo_batch.types.update_consumable_resource_request.UpdateConsumableResourceRequest = {}
@@ -3404,7 +3404,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJobQueue")
         )
         input_: capo_batch.types.update_job_queue_request.UpdateJobQueueRequest = {}
@@ -3476,7 +3476,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQuotaShare")
         )
         input_: capo_batch.types.update_quota_share_request.UpdateQuotaShareRequest = {}
@@ -3538,7 +3538,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSchedulingPolicy")
         )
         input_: capo_batch.types.update_scheduling_policy_request.UpdateSchedulingPolicyRequest = {}
@@ -3596,7 +3596,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceEnvironment")
         )
         input_: capo_batch.types.update_service_environment_request.UpdateServiceEnvironmentRequest = {}
@@ -3648,7 +3648,7 @@ class BatchClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceJob")
         )
         input_: capo_batch.types.update_service_job_request.UpdateServiceJobRequest = {}

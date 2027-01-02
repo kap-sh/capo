@@ -37,7 +37,7 @@ class GetAccessControlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccessControlResponse:
+def _deserialize_json(data: dict) -> GetAccessControlResponse:
     out: GetAccessControlResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:
         out["app_name"] = data["AppName"]
@@ -50,25 +50,25 @@ def deserialize_json(data: dict) -> GetAccessControlResponse:
     if data.get("ProviderType") is not None:
         import capo_amplifygen3.types.provider_type
 
-        out["provider_type"] = capo_amplifygen3.types.provider_type.deserialize_json(
+        out["provider_type"] = capo_amplifygen3.types.provider_type._deserialize_json(
             data["ProviderType"]
         )
     if data.get("Scope") is not None:
         import capo_amplifygen3.types.access_control_scope
 
-        out["scope"] = capo_amplifygen3.types.access_control_scope.deserialize_json(
+        out["scope"] = capo_amplifygen3.types.access_control_scope._deserialize_json(
             data["Scope"]
         )
     if data.get("Rule") is not None:
         import capo_amplifygen3.types.access_control_rule
 
-        out["rule"] = capo_amplifygen3.types.access_control_rule.deserialize_json(
+        out["rule"] = capo_amplifygen3.types.access_control_rule._deserialize_json(
             data["Rule"]
         )
     if data.get("Status") is not None:
         import capo_amplifygen3.types.access_control_status
 
-        out["status"] = capo_amplifygen3.types.access_control_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.access_control_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -82,13 +82,13 @@ def deserialize_json(data: dict) -> GetAccessControlResponse:
     if data.get("EnabledAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["enabled_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["enabled_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["EnabledAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

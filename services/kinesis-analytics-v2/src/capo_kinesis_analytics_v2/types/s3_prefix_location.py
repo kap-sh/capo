@@ -17,14 +17,14 @@ class S3PrefixLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3PrefixLocation) -> dict:
+def _serialize_aws_json_1_1(value: S3PrefixLocation) -> dict:
     out: dict = {}
     out["BucketARN"] = value["bucket_arn"]
     out["KeyPrefix"] = value["key_prefix"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3PrefixLocation:
+def _deserialize_aws_json_1_1(data: dict) -> S3PrefixLocation:
     out: S3PrefixLocation = {}  # type: ignore[typeddict-item]
     if data.get("BucketARN") is not None:
         out["bucket_arn"] = data["BucketARN"]

@@ -12,9 +12,9 @@ DvbSubtitleBackgroundColor: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubtitleBackgroundColor) -> str:
+def _serialize_json(value: DvbSubtitleBackgroundColor) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DvbSubtitleBackgroundColor:
+def _deserialize_json(data: str) -> DvbSubtitleBackgroundColor:
     return cast(DvbSubtitleBackgroundColor, data)

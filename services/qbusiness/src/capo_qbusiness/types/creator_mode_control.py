@@ -9,9 +9,9 @@ CreatorModeControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatorModeControl) -> str:
+def _serialize_json(value: CreatorModeControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CreatorModeControl:
+def _deserialize_json(data: str) -> CreatorModeControl:
     return cast(CreatorModeControl, data)

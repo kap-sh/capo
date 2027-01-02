@@ -13,20 +13,20 @@ ExportFilterPropertyMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ExportFilterPropertyMap) -> dict:
+def _serialize_json(input_to_serialize: ExportFilterPropertyMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_neptune_graph.types.export_filter_property_attributes
 
         out[key] = (
-            capo_neptune_graph.types.export_filter_property_attributes.serialize_json(
+            capo_neptune_graph.types.export_filter_property_attributes._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExportFilterPropertyMap:
+def _deserialize_json(data: dict) -> ExportFilterPropertyMap:
     out: ExportFilterPropertyMap = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ExportFilterPropertyMap:
         import capo_neptune_graph.types.export_filter_property_attributes
 
         out[key] = (
-            capo_neptune_graph.types.export_filter_property_attributes.deserialize_json(
+            capo_neptune_graph.types.export_filter_property_attributes._deserialize_json(
                 value
             )
         )

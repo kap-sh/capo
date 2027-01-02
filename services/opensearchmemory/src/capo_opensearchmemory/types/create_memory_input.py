@@ -32,7 +32,7 @@ class CreateMemoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateMemoryInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateMemoryInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["name"] = value["name"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: CreateMemoryInput) -> dict:
         import capo_opensearchmemory.types.metadata_map
 
         out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.metadata_map._serialize_aws_json_1_0(
                 value["metadata"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: CreateMemoryInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateMemoryInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMemoryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

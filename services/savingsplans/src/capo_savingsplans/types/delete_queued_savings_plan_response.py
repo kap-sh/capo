@@ -8,6 +8,6 @@ class DeleteQueuedSavingsPlanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteQueuedSavingsPlanResponse:
+def _deserialize_json(data: dict) -> DeleteQueuedSavingsPlanResponse:
     out: DeleteQueuedSavingsPlanResponse = {}  # type: ignore[typeddict-item]
     return out

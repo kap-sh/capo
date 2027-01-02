@@ -40,7 +40,7 @@ AgenticRetrieveMemoryMetadataValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMemoryMetadataValue) -> dict:
+def _serialize_json(value: AgenticRetrieveMemoryMetadataValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AgenticRetrieveMemoryMetadataValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -63,7 +63,7 @@ def serialize_json(value: AgenticRetrieveMemoryMetadataValue) -> dict:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_string_list
 
         return {
-            "stringListValue": capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_string_list.serialize_json(
+            "stringListValue": capo_bedrock_agent_runtime.types.agentic_retrieve_memory_metadata_string_list._serialize_json(
                 value["stringListValue"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: AgenticRetrieveMemoryMetadataValue) -> dict:
         import capo_bedrock_agent_runtime.types._prelude.timestamp
 
         return {
-            "dateTimeValue": capo_bedrock_agent_runtime.types._prelude.timestamp.serialize_json(
+            "dateTimeValue": capo_bedrock_agent_runtime.types._prelude.timestamp._serialize_json(
                 value["dateTimeValue"]
             )
         }

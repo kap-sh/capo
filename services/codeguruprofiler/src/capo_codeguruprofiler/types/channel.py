@@ -20,7 +20,7 @@ class Channel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Channel) -> dict:
+def _serialize_json(value: Channel) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -28,14 +28,14 @@ def serialize_json(value: Channel) -> dict:
     import capo_codeguruprofiler.types.event_publishers
 
     out["eventPublishers"] = (
-        capo_codeguruprofiler.types.event_publishers.serialize_json(
+        capo_codeguruprofiler.types.event_publishers._serialize_json(
             value["event_publishers"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> Channel:
+def _deserialize_json(data: dict) -> Channel:
     out: Channel = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_codeguruprofiler.types.event_publishers
 
         out["event_publishers"] = (
-            capo_codeguruprofiler.types.event_publishers.deserialize_json(
+            capo_codeguruprofiler.types.event_publishers._deserialize_json(
                 data["eventPublishers"]
             )
         )

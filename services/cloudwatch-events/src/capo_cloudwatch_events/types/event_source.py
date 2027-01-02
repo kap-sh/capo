@@ -28,7 +28,7 @@ class EventSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventSource:
+def _deserialize_aws_json_1_1(data: dict) -> EventSource:
     out: EventSource = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventSource:
         import capo_cloudwatch_events.types.timestamp
 
         out["creation_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventSource:
         import capo_cloudwatch_events.types.timestamp
 
         out["expiration_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["ExpirationTime"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventSource:
         import capo_cloudwatch_events.types.event_source_state
 
         out["state"] = (
-            capo_cloudwatch_events.types.event_source_state.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.event_source_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )

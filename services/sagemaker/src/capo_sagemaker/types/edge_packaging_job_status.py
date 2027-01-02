@@ -13,9 +13,9 @@ EdgePackagingJobStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EdgePackagingJobStatus) -> str:
+def _serialize_aws_json_1_1(value: EdgePackagingJobStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> EdgePackagingJobStatus:
+def _deserialize_aws_json_1_1(data: str) -> EdgePackagingJobStatus:
     return cast(EdgePackagingJobStatus, data)

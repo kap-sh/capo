@@ -20,14 +20,14 @@ class UpdateByteMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateByteMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateByteMatchSetRequest) -> dict:
     out: dict = {}
     out["ByteMatchSetId"] = value["byte_match_set_id"]
     out["ChangeToken"] = value["change_token"]
     import capo_waf_regional.types.byte_match_set_updates
 
     out["Updates"] = (
-        capo_waf_regional.types.byte_match_set_updates.serialize_aws_json_1_1(
+        capo_waf_regional.types.byte_match_set_updates._serialize_aws_json_1_1(
             value["updates"]
         )
     )

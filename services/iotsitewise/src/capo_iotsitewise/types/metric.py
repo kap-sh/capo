@@ -27,29 +27,31 @@ class Metric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Metric) -> dict:
+def _serialize_json(value: Metric) -> dict:
     out: dict = {}
     out["expression"] = value.get("expression", "")
     import capo_iotsitewise.types.expression_variables
 
-    out["variables"] = capo_iotsitewise.types.expression_variables.serialize_json(
+    out["variables"] = capo_iotsitewise.types.expression_variables._serialize_json(
         value.get("variables", [])
     )
     import capo_iotsitewise.types.metric_window
 
-    out["window"] = capo_iotsitewise.types.metric_window.serialize_json(value["window"])
+    out["window"] = capo_iotsitewise.types.metric_window._serialize_json(
+        value["window"]
+    )
     if "processing_config" in value:
         import capo_iotsitewise.types.metric_processing_config
 
         out["processingConfig"] = (
-            capo_iotsitewise.types.metric_processing_config.serialize_json(
+            capo_iotsitewise.types.metric_processing_config._serialize_json(
                 value["processing_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Metric:
+def _deserialize_json(data: dict) -> Metric:
     out: Metric = {}  # type: ignore[typeddict-item]
     if data.get("expression") is not None:
         out["expression"] = data["expression"]
@@ -58,15 +60,17 @@ def deserialize_json(data: dict) -> Metric:
     if data.get("variables") is not None:
         import capo_iotsitewise.types.expression_variables
 
-        out["variables"] = capo_iotsitewise.types.expression_variables.deserialize_json(
-            data["variables"]
+        out["variables"] = (
+            capo_iotsitewise.types.expression_variables._deserialize_json(
+                data["variables"]
+            )
         )
     else:
         out["variables"] = []
     if data.get("window") is not None:
         import capo_iotsitewise.types.metric_window
 
-        out["window"] = capo_iotsitewise.types.metric_window.deserialize_json(
+        out["window"] = capo_iotsitewise.types.metric_window._deserialize_json(
             data["window"]
         )
     else:
@@ -75,7 +79,7 @@ def deserialize_json(data: dict) -> Metric:
         import capo_iotsitewise.types.metric_processing_config
 
         out["processing_config"] = (
-            capo_iotsitewise.types.metric_processing_config.deserialize_json(
+            capo_iotsitewise.types.metric_processing_config._deserialize_json(
                 data["processingConfig"]
             )
         )

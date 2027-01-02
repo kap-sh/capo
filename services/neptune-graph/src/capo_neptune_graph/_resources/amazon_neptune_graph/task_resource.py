@@ -101,7 +101,7 @@ class TaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelExportTask")
         )
         input_: capo_neptune_graph.types.cancel_export_task_input.CancelExportTaskInput = {
@@ -150,7 +150,7 @@ class TaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelImportTask")
         )
         input_: capo_neptune_graph.types.cancel_import_task_input.CancelImportTaskInput = {
@@ -245,7 +245,7 @@ class TaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGraphUsingImportTask")
         )
         input_: capo_neptune_graph.types.create_graph_using_import_task_input.CreateGraphUsingImportTaskInput = {
@@ -321,7 +321,7 @@ class TaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExportTask")
         )
         input_: capo_neptune_graph.types.get_export_task_input.GetExportTaskInput = {
@@ -369,7 +369,7 @@ class TaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetImportTask")
         )
         input_: capo_neptune_graph.types.get_import_task_input.GetImportTaskInput = {
@@ -425,7 +425,7 @@ class TaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExportTasks")
         )
         input_: capo_neptune_graph.types.list_export_tasks_input.ListExportTasksInput = {}
@@ -485,7 +485,7 @@ class TaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListImportTasks")
         )
         input_: capo_neptune_graph.types.list_import_tasks_input.ListImportTasksInput = {}
@@ -556,7 +556,7 @@ class TaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartExportTask")
         )
         input_: capo_neptune_graph.types.start_export_task_input.StartExportTaskInput = {
@@ -635,7 +635,7 @@ class TaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartImportTask")
         )
         input_: capo_neptune_graph.types.start_import_task_input.StartImportTaskInput = {
@@ -702,7 +702,7 @@ class AsyncTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelExportTask")
         )
         input_: capo_neptune_graph.types.cancel_export_task_input.CancelExportTaskInput = {
@@ -752,7 +752,7 @@ class AsyncTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelImportTask")
         )
         input_: capo_neptune_graph.types.cancel_import_task_input.CancelImportTaskInput = {
@@ -848,7 +848,7 @@ class AsyncTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGraphUsingImportTask")
         )
         input_: capo_neptune_graph.types.create_graph_using_import_task_input.CreateGraphUsingImportTaskInput = {
@@ -925,7 +925,7 @@ class AsyncTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExportTask")
         )
         input_: capo_neptune_graph.types.get_export_task_input.GetExportTaskInput = {
@@ -974,7 +974,7 @@ class AsyncTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetImportTask")
         )
         input_: capo_neptune_graph.types.get_import_task_input.GetImportTaskInput = {
@@ -1031,7 +1031,7 @@ class AsyncTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExportTasks")
         )
         input_: capo_neptune_graph.types.list_export_tasks_input.ListExportTasksInput = {}
@@ -1092,7 +1092,7 @@ class AsyncTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListImportTasks")
         )
         input_: capo_neptune_graph.types.list_import_tasks_input.ListImportTasksInput = {}
@@ -1164,7 +1164,7 @@ class AsyncTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartExportTask")
         )
         input_: capo_neptune_graph.types.start_export_task_input.StartExportTaskInput = {
@@ -1244,7 +1244,7 @@ class AsyncTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartImportTask")
         )
         input_: capo_neptune_graph.types.start_import_task_input.StartImportTaskInput = {

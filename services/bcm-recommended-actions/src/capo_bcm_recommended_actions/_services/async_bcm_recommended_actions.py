@@ -118,7 +118,7 @@ class AsyncBCMRecommendedActionsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncBCMRecommendedActionsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -196,7 +196,7 @@ class AsyncBCMRecommendedActionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendedActions")
         )
         input_: capo_bcm_recommended_actions.types.list_recommended_actions_request.ListRecommendedActionsRequest = {}

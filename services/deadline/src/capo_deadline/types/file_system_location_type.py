@@ -9,9 +9,9 @@ FileSystemLocationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileSystemLocationType) -> str:
+def _serialize_json(value: FileSystemLocationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FileSystemLocationType:
+def _deserialize_json(data: str) -> FileSystemLocationType:
     return cast(FileSystemLocationType, data)

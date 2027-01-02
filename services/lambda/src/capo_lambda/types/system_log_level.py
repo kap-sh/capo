@@ -10,9 +10,9 @@ SystemLogLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemLogLevel) -> str:
+def _serialize_json(value: SystemLogLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SystemLogLevel:
+def _deserialize_json(data: str) -> SystemLogLevel:
     return cast(SystemLogLevel, data)

@@ -26,7 +26,7 @@ class AccountLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountLimit:
+def _deserialize_json(data: dict) -> AccountLimit:
     out: AccountLimit = {}  # type: ignore[typeddict-item]
     if data.get("TotalCodeSize") is not None:
         out["total_code_size"] = data["TotalCodeSize"]

@@ -10,9 +10,9 @@ AccountSharedPoolDeliveryMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountSharedPoolDeliveryMode) -> str:
+def _serialize_json(value: AccountSharedPoolDeliveryMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AccountSharedPoolDeliveryMode:
+def _deserialize_json(data: str) -> AccountSharedPoolDeliveryMode:
     return cast(AccountSharedPoolDeliveryMode, data)

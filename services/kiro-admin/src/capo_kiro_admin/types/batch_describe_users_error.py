@@ -22,7 +22,7 @@ class BatchDescribeUsersError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchDescribeUsersError:
+def _deserialize_aws_json_1_0(data: dict) -> BatchDescribeUsersError:
     out: BatchDescribeUsersError = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:
         out["user_id"] = data["userId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchDescribeUsersError:
         import capo_kiro_admin.types.batch_describe_error_code
 
         out["code"] = (
-            capo_kiro_admin.types.batch_describe_error_code.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.batch_describe_error_code._deserialize_aws_json_1_0(
                 data["code"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchDescribeUsersError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchDescribeUsersError:
+def _deserialize_cbor(data: dict) -> BatchDescribeUsersError:
     out: BatchDescribeUsersError = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:
         out["user_id"] = data["userId"]
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> BatchDescribeUsersError:
     if data.get("code") is not None:
         import capo_kiro_admin.types.batch_describe_error_code
 
-        out["code"] = capo_kiro_admin.types.batch_describe_error_code.deserialize_cbor(
+        out["code"] = capo_kiro_admin.types.batch_describe_error_code._deserialize_cbor(
             data["code"]
         )
     else:

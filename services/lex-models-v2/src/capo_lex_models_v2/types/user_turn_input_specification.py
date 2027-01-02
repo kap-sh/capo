@@ -24,13 +24,13 @@ class UserTurnInputSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserTurnInputSpecification:
+def _deserialize_json(data: dict) -> UserTurnInputSpecification:
     out: UserTurnInputSpecification = {}  # type: ignore[typeddict-item]
     if data.get("utteranceInput") is not None:
         import capo_lex_models_v2.types.utterance_input_specification
 
         out["utterance_input"] = (
-            capo_lex_models_v2.types.utterance_input_specification.deserialize_json(
+            capo_lex_models_v2.types.utterance_input_specification._deserialize_json(
                 data["utteranceInput"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> UserTurnInputSpecification:
         import capo_lex_models_v2.types.string_map
 
         out["request_attributes"] = (
-            capo_lex_models_v2.types.string_map.deserialize_json(
+            capo_lex_models_v2.types.string_map._deserialize_json(
                 data["requestAttributes"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> UserTurnInputSpecification:
         import capo_lex_models_v2.types.input_session_state_specification
 
         out["session_state"] = (
-            capo_lex_models_v2.types.input_session_state_specification.deserialize_json(
+            capo_lex_models_v2.types.input_session_state_specification._deserialize_json(
                 data["sessionState"]
             )
         )

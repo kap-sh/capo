@@ -9,9 +9,9 @@ SuspendedDate: TypeAlias = datetime.datetime
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> SuspendedDate:
+def _from_xml_text(text: str) -> SuspendedDate:
     return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
-def deserialize_xml(el: Element) -> SuspendedDate:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> SuspendedDate:
+    return _from_xml_text(el.text or "")

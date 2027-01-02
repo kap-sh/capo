@@ -14,7 +14,7 @@ class StreamFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamFilters) -> dict:
+def _serialize_json(value: StreamFilters) -> dict:
     out: dict = {}
     if "health" in value:
         out["health"] = value["health"]

@@ -22,7 +22,7 @@ class ImportPlaybackKeyPairRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportPlaybackKeyPairRequest) -> dict:
+def _serialize_json(value: ImportPlaybackKeyPairRequest) -> dict:
     out: dict = {}
     out["publicKeyMaterial"] = value["public_key_material"]
     if "name" in value:
@@ -30,5 +30,5 @@ def serialize_json(value: ImportPlaybackKeyPairRequest) -> dict:
     if "tags" in value:
         import capo_ivs.types.tags
 
-        out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_ivs.types.tags._serialize_json(value["tags"])
     return out

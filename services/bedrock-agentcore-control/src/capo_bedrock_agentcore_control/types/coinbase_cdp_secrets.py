@@ -11,13 +11,13 @@ CoinbaseCdpSecrets: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoinbaseCdpSecrets) -> list:
+def _serialize_json(value: CoinbaseCdpSecrets) -> list:
     import capo_bedrock_agentcore_control.types.coinbase_cdp_secret
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.coinbase_cdp_secret.serialize_json(
+            capo_bedrock_agentcore_control.types.coinbase_cdp_secret._serialize_json(
                 item
             )
         )

@@ -27,31 +27,31 @@ class AggregateOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregateOperation) -> dict:
+def _serialize_json(value: AggregateOperation) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     import capo_quicksight.types.transform_operation_source
 
-    out["Source"] = capo_quicksight.types.transform_operation_source.serialize_json(
+    out["Source"] = capo_quicksight.types.transform_operation_source._serialize_json(
         value["source"]
     )
     if "group_by_column_names" in value:
         import capo_quicksight.types.group_by_column_name_list
 
         out["GroupByColumnNames"] = (
-            capo_quicksight.types.group_by_column_name_list.serialize_json(
+            capo_quicksight.types.group_by_column_name_list._serialize_json(
                 value["group_by_column_names"]
             )
         )
     import capo_quicksight.types.aggregation_list
 
-    out["Aggregations"] = capo_quicksight.types.aggregation_list.serialize_json(
+    out["Aggregations"] = capo_quicksight.types.aggregation_list._serialize_json(
         value["aggregations"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AggregateOperation:
+def _deserialize_json(data: dict) -> AggregateOperation:
     out: AggregateOperation = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> AggregateOperation:
         import capo_quicksight.types.transform_operation_source
 
         out["source"] = (
-            capo_quicksight.types.transform_operation_source.deserialize_json(
+            capo_quicksight.types.transform_operation_source._deserialize_json(
                 data["Source"]
             )
         )
@@ -71,14 +71,14 @@ def deserialize_json(data: dict) -> AggregateOperation:
         import capo_quicksight.types.group_by_column_name_list
 
         out["group_by_column_names"] = (
-            capo_quicksight.types.group_by_column_name_list.deserialize_json(
+            capo_quicksight.types.group_by_column_name_list._deserialize_json(
                 data["GroupByColumnNames"]
             )
         )
     if data.get("Aggregations") is not None:
         import capo_quicksight.types.aggregation_list
 
-        out["aggregations"] = capo_quicksight.types.aggregation_list.deserialize_json(
+        out["aggregations"] = capo_quicksight.types.aggregation_list._deserialize_json(
             data["Aggregations"]
         )
     else:

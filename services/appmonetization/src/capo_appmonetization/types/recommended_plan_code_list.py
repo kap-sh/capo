@@ -11,5 +11,5 @@ RecommendedPlanCodeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendedPlanCodeList:
+def _deserialize_json(data: list) -> RecommendedPlanCodeList:
     return [item for item in data if item is not None]

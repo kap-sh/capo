@@ -19,7 +19,7 @@ class FlexibleTimeWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlexibleTimeWindow) -> dict:
+def _serialize_json(value: FlexibleTimeWindow) -> dict:
     out: dict = {}
     out["Mode"] = value["mode"]
     if "maximum_window_in_minutes" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: FlexibleTimeWindow) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FlexibleTimeWindow:
+def _deserialize_json(data: dict) -> FlexibleTimeWindow:
     out: FlexibleTimeWindow = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         out["mode"] = data["Mode"]

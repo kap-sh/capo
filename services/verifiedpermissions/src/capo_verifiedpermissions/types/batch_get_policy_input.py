@@ -14,12 +14,12 @@ class BatchGetPolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetPolicyInput) -> dict:
+def _serialize_aws_json_1_0(value: BatchGetPolicyInput) -> dict:
     out: dict = {}
     import capo_verifiedpermissions.types.batch_get_policy_input_list
 
     out["requests"] = (
-        capo_verifiedpermissions.types.batch_get_policy_input_list.serialize_aws_json_1_0(
+        capo_verifiedpermissions.types.batch_get_policy_input_list._serialize_aws_json_1_0(
             value["requests"]
         )
     )

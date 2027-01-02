@@ -43,7 +43,7 @@ class CreateDelegationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDelegationInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateDelegationInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -51,14 +51,14 @@ def serialize_aws_json_1_0(value: CreateDelegationInput) -> dict:
     out["DefaultAccessGroupArn"] = value["default_access_group_arn"]
     import capo_coda.types.delegation_target
 
-    out["Target"] = capo_coda.types.delegation_target.serialize_aws_json_1_0(
+    out["Target"] = capo_coda.types.delegation_target._serialize_aws_json_1_0(
         value["target"]
     )
     if "target_name" in value:
         out["TargetName"] = value["target_name"]
     import capo_coda.types.timestamp
 
-    out["ExpiresAt"] = capo_coda.types.timestamp.serialize_aws_json_1_0(
+    out["ExpiresAt"] = capo_coda.types.timestamp._serialize_aws_json_1_0(
         value["expires_at"]
     )
     if "description" in value:
@@ -67,24 +67,24 @@ def serialize_aws_json_1_0(value: CreateDelegationInput) -> dict:
         import capo_coda.types.delegation_capability_parameter_list
 
         out["CapabilityParameters"] = (
-            capo_coda.types.delegation_capability_parameter_list.serialize_aws_json_1_0(
+            capo_coda.types.delegation_capability_parameter_list._serialize_aws_json_1_0(
                 value["capability_parameters"]
             )
         )
     if "role_tags" in value:
         import capo_coda.types.role_tag_map
 
-        out["RoleTags"] = capo_coda.types.role_tag_map.serialize_aws_json_1_0(
+        out["RoleTags"] = capo_coda.types.role_tag_map._serialize_aws_json_1_0(
             value["role_tags"]
         )
     if "tags" in value:
         import capo_coda.types.tag_map
 
-        out["Tags"] = capo_coda.types.tag_map.serialize_aws_json_1_0(value["tags"])
+        out["Tags"] = capo_coda.types.tag_map._serialize_aws_json_1_0(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateDelegationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDelegationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_name" in value:
         out["target_name"] = "*** Sensitive Data Redacted ***"
@@ -92,7 +92,7 @@ def redact_sensitive(value: CreateDelegationInput) -> dict[str, Any]:
         import capo_coda.types.delegation_capability_parameter_list
 
         out["capability_parameters"] = (
-            capo_coda.types.delegation_capability_parameter_list.redact_sensitive(
+            capo_coda.types.delegation_capability_parameter_list._redact_sensitive(
                 value["capability_parameters"]
             )
         )

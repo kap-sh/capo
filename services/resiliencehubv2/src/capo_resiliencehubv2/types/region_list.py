@@ -9,9 +9,9 @@ RegionList: TypeAlias = list["capo_resiliencehubv2.types.aws_region.AwsRegion"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegionList) -> list:
+def _serialize_json(value: RegionList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RegionList:
+def _deserialize_json(data: list) -> RegionList:
     return [item for item in data if item is not None]

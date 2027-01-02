@@ -23,7 +23,7 @@ class SegmentUpdateOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentUpdateOperation) -> dict:
+def _serialize_json(value: SegmentUpdateOperation) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -34,13 +34,13 @@ def serialize_json(value: SegmentUpdateOperation) -> dict:
     if "scope_tags" in value:
         import capo_mgn.types.scope_tags_map
 
-        out["scopeTags"] = capo_mgn.types.scope_tags_map.serialize_json(
+        out["scopeTags"] = capo_mgn.types.scope_tags_map._serialize_json(
             value["scope_tags"]
         )
     return out
 
 
-def redact_sensitive(value: SegmentUpdateOperation) -> dict[str, Any]:
+def _redact_sensitive(value: SegmentUpdateOperation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "scope_tags" in value:
         out["scope_tags"] = "*** Sensitive Data Redacted ***"

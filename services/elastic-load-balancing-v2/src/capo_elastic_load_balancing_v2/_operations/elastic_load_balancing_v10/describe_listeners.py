@@ -41,15 +41,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ListenerNotFound":
-            raise capo_elastic_load_balancing_v2.errors.listener_not_found_exception.ListenerNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.listener_not_found_exception.ListenerNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing_v2.errors.load_balancer_not_found_exception.LoadBalancerNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.load_balancer_not_found_exception.LoadBalancerNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedProtocol":
-            raise capo_elastic_load_balancing_v2.errors.unsupported_protocol_exception.UnsupportedProtocolException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.unsupported_protocol_exception.UnsupportedProtocolException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.describe_listeners_output.DescribeListenersOutput:
     root = fromstring(response.read())
     result = root.find("DescribeListenersResult")
-    out: capo_elastic_load_balancing_v2.types.describe_listeners_output.DescribeListenersOutput = capo_elastic_load_balancing_v2.types.describe_listeners_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.describe_listeners_output.DescribeListenersOutput = capo_elastic_load_balancing_v2.types.describe_listeners_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.describe_listeners_output.DescribeListenersOutput:
     root = fromstring(await response.aread())
     result = root.find("DescribeListenersResult")
-    out: capo_elastic_load_balancing_v2.types.describe_listeners_output.DescribeListenersOutput = capo_elastic_load_balancing_v2.types.describe_listeners_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.describe_listeners_output.DescribeListenersOutput = capo_elastic_load_balancing_v2.types.describe_listeners_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -126,7 +126,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeListeners"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.describe_listeners_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.describe_listeners_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -40,7 +40,7 @@ class CustomPromptInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomPromptInterface:
+def _deserialize_json(data: dict) -> CustomPromptInterface:
     out: CustomPromptInterface = {}  # type: ignore[typeddict-item]
     if data.get("ModelProfileId") is not None:
         out["model_profile_id"] = data["ModelProfileId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> CustomPromptInterface:
     return out
 
 
-def redact_sensitive(value: CustomPromptInterface) -> dict[str, Any]:
+def _redact_sensitive(value: CustomPromptInterface) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "response_length" in value:
         out["response_length"] = "*** Sensitive Data Redacted ***"

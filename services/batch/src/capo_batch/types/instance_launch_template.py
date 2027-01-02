@@ -48,7 +48,7 @@ class InstanceLaunchTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceLaunchTemplate) -> dict:
+def _serialize_json(value: InstanceLaunchTemplate) -> dict:
     out: dict = {}
     if "ec2_instance_profile_arn" in value:
         out["ec2InstanceProfileArn"] = value["ec2_instance_profile_arn"]
@@ -56,7 +56,7 @@ def serialize_json(value: InstanceLaunchTemplate) -> dict:
         import capo_batch.types.managed_instances_network_configuration
 
         out["networkConfiguration"] = (
-            capo_batch.types.managed_instances_network_configuration.serialize_json(
+            capo_batch.types.managed_instances_network_configuration._serialize_json(
                 value["network_configuration"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: InstanceLaunchTemplate) -> dict:
         import capo_batch.types.instance_requirements_request
 
         out["instanceRequirements"] = (
-            capo_batch.types.instance_requirements_request.serialize_json(
+            capo_batch.types.instance_requirements_request._serialize_json(
                 value["instance_requirements"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: InstanceLaunchTemplate) -> dict:
         import capo_batch.types.managed_instances_storage_configuration
 
         out["storageConfiguration"] = (
-            capo_batch.types.managed_instances_storage_configuration.serialize_json(
+            capo_batch.types.managed_instances_storage_configuration._serialize_json(
                 value["storage_configuration"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: InstanceLaunchTemplate) -> dict:
         import capo_batch.types.capacity_reservation_request
 
         out["capacityReservations"] = (
-            capo_batch.types.capacity_reservation_request.serialize_json(
+            capo_batch.types.capacity_reservation_request._serialize_json(
                 value["capacity_reservations"]
             )
         )
@@ -98,14 +98,14 @@ def serialize_json(value: InstanceLaunchTemplate) -> dict:
         import capo_batch.types.managed_instances_local_storage_configuration
 
         out["localStorageConfiguration"] = (
-            capo_batch.types.managed_instances_local_storage_configuration.serialize_json(
+            capo_batch.types.managed_instances_local_storage_configuration._serialize_json(
                 value["local_storage_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InstanceLaunchTemplate:
+def _deserialize_json(data: dict) -> InstanceLaunchTemplate:
     out: InstanceLaunchTemplate = {}  # type: ignore[typeddict-item]
     if data.get("ec2InstanceProfileArn") is not None:
         out["ec2_instance_profile_arn"] = data["ec2InstanceProfileArn"]
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> InstanceLaunchTemplate:
         import capo_batch.types.managed_instances_network_configuration
 
         out["network_configuration"] = (
-            capo_batch.types.managed_instances_network_configuration.deserialize_json(
+            capo_batch.types.managed_instances_network_configuration._deserialize_json(
                 data["networkConfiguration"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> InstanceLaunchTemplate:
         import capo_batch.types.instance_requirements_request
 
         out["instance_requirements"] = (
-            capo_batch.types.instance_requirements_request.deserialize_json(
+            capo_batch.types.instance_requirements_request._deserialize_json(
                 data["instanceRequirements"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> InstanceLaunchTemplate:
         import capo_batch.types.managed_instances_storage_configuration
 
         out["storage_configuration"] = (
-            capo_batch.types.managed_instances_storage_configuration.deserialize_json(
+            capo_batch.types.managed_instances_storage_configuration._deserialize_json(
                 data["storageConfiguration"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> InstanceLaunchTemplate:
         import capo_batch.types.capacity_reservation_request
 
         out["capacity_reservations"] = (
-            capo_batch.types.capacity_reservation_request.deserialize_json(
+            capo_batch.types.capacity_reservation_request._deserialize_json(
                 data["capacityReservations"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> InstanceLaunchTemplate:
         import capo_batch.types.managed_instances_local_storage_configuration
 
         out["local_storage_configuration"] = (
-            capo_batch.types.managed_instances_local_storage_configuration.deserialize_json(
+            capo_batch.types.managed_instances_local_storage_configuration._deserialize_json(
                 data["localStorageConfiguration"]
             )
         )

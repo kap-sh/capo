@@ -9,18 +9,18 @@ DeploymentProtectionStrategy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentProtectionStrategy) -> str:
+def _serialize_aws_json_1_1(value: DeploymentProtectionStrategy) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DeploymentProtectionStrategy:
+def _deserialize_aws_json_1_1(data: str) -> DeploymentProtectionStrategy:
     return cast(DeploymentProtectionStrategy, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentProtectionStrategy) -> str:
+def _serialize_cbor(value: DeploymentProtectionStrategy) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> DeploymentProtectionStrategy:
+def _deserialize_cbor(data: str) -> DeploymentProtectionStrategy:
     return cast(DeploymentProtectionStrategy, data)

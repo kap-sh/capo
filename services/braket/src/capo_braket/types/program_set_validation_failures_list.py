@@ -11,7 +11,7 @@ ProgramSetValidationFailuresList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProgramSetValidationFailuresList:
+def _deserialize_json(data: list) -> ProgramSetValidationFailuresList:
     import capo_braket.types.program_set_validation_failure
 
     out: ProgramSetValidationFailuresList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ProgramSetValidationFailuresList:
         if item is None:
             continue
         out.append(
-            capo_braket.types.program_set_validation_failure.deserialize_json(item)
+            capo_braket.types.program_set_validation_failure._deserialize_json(item)
         )
     return out

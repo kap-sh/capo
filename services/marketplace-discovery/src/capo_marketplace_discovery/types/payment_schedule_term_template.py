@@ -14,13 +14,13 @@ class PaymentScheduleTermTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PaymentScheduleTermTemplate:
+def _deserialize_json(data: dict) -> PaymentScheduleTermTemplate:
     out: PaymentScheduleTermTemplate = {}  # type: ignore[typeddict-item]
     if data.get("schedule") is not None:
         import capo_marketplace_discovery.types.payment_schedule_entry_list
 
         out["schedule"] = (
-            capo_marketplace_discovery.types.payment_schedule_entry_list.deserialize_json(
+            capo_marketplace_discovery.types.payment_schedule_entry_list._deserialize_json(
                 data["schedule"]
             )
         )

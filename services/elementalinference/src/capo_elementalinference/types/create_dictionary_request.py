@@ -25,12 +25,12 @@ class CreateDictionaryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDictionaryRequest) -> dict:
+def _serialize_json(value: CreateDictionaryRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_elementalinference.types.dictionary_language
 
-    out["language"] = capo_elementalinference.types.dictionary_language.serialize_json(
+    out["language"] = capo_elementalinference.types.dictionary_language._serialize_json(
         value["language"]
     )
     if "entries" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: CreateDictionaryRequest) -> dict:
     if "tags" in value:
         import capo_elementalinference.types.tag_map
 
-        out["tags"] = capo_elementalinference.types.tag_map.serialize_json(
+        out["tags"] = capo_elementalinference.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

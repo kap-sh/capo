@@ -17,7 +17,7 @@ class MatchedUser(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MatchedUser:
+def _deserialize_aws_json_1_1(data: dict) -> MatchedUser:
     out: MatchedUser = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:
         out["user_id"] = data["UserId"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> MatchedUser:
         import capo_rekognition.types.user_status
 
         out["user_status"] = (
-            capo_rekognition.types.user_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.user_status._deserialize_aws_json_1_1(
                 data["UserStatus"]
             )
         )

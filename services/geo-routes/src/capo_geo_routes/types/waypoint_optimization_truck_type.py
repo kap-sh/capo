@@ -9,5 +9,5 @@ WaypointOptimizationTruckType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationTruckType) -> str:
+def _serialize_json(value: WaypointOptimizationTruckType) -> str:
     return value

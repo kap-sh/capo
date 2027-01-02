@@ -9,21 +9,21 @@ RatingScale: TypeAlias = list["capo_bedrock.types.rating_scale_item.RatingScaleI
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RatingScale) -> list:
+def _serialize_json(value: RatingScale) -> list:
     import capo_bedrock.types.rating_scale_item
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock.types.rating_scale_item.serialize_json(item))
+        out.append(capo_bedrock.types.rating_scale_item._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RatingScale:
+def _deserialize_json(data: list) -> RatingScale:
     import capo_bedrock.types.rating_scale_item
 
     out: RatingScale = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.rating_scale_item.deserialize_json(item))
+        out.append(capo_bedrock.types.rating_scale_item._deserialize_json(item))
     return out

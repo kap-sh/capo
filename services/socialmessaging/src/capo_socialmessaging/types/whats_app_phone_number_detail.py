@@ -53,7 +53,7 @@ class WhatsAppPhoneNumberDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WhatsAppPhoneNumberDetail:
+def _deserialize_json(data: dict) -> WhatsAppPhoneNumberDetail:
     out: WhatsAppPhoneNumberDetail = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

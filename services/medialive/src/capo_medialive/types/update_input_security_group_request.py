@@ -22,17 +22,17 @@ class UpdateInputSecurityGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInputSecurityGroupRequest) -> dict:
+def _serialize_json(value: UpdateInputSecurityGroupRequest) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_medialive.types.tags._serialize_json(value["tags"])
     if "whitelist_rules" in value:
         import capo_medialive.types.__list_of_input_whitelist_rule_cidr
 
         out["whitelistRules"] = (
-            capo_medialive.types.__list_of_input_whitelist_rule_cidr.serialize_json(
+            capo_medialive.types.__list_of_input_whitelist_rule_cidr._serialize_json(
                 value["whitelist_rules"]
             )
         )

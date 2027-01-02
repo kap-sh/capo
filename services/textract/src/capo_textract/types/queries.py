@@ -9,20 +9,20 @@ Queries: TypeAlias = list["capo_textract.types.query.Query"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Queries) -> list:
+def _serialize_aws_json_1_1(value: Queries) -> list:
     import capo_textract.types.query
 
     out: list = []
     for item in value:
-        out.append(capo_textract.types.query.serialize_aws_json_1_1(item))
+        out.append(capo_textract.types.query._serialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Queries) -> list:
+def _serialize_cbor(value: Queries) -> list:
     import capo_textract.types.query
 
     out: list = []
     for item in value:
-        out.append(capo_textract.types.query.serialize_cbor(item))
+        out.append(capo_textract.types.query._serialize_cbor(item))
     return out

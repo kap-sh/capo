@@ -19,7 +19,7 @@ class ALPNPolicyNotSupportedException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ALPNPolicyNotSupportedException_:
+def _deserialize_query(el: Element) -> ALPNPolicyNotSupportedException_:
     out: ALPNPolicyNotSupportedException_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:
@@ -50,7 +50,7 @@ class ALPNPolicyNotSupportedException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "ALPNPolicyNotSupportedException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

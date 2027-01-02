@@ -19,13 +19,13 @@ class Connections(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Connections:
+def _deserialize_aws_json_1_1(data: dict) -> Connections:
     out: Connections = {}  # type: ignore[typeddict-item]
     if data.get("connections") is not None:
         import capo_direct_connect.types.connection_list
 
         out["connections"] = (
-            capo_direct_connect.types.connection_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.connection_list._deserialize_aws_json_1_1(
                 data["connections"]
             )
         )
@@ -35,13 +35,15 @@ def deserialize_aws_json_1_1(data: dict) -> Connections:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Connections:
+def _deserialize_cbor(data: dict) -> Connections:
     out: Connections = {}  # type: ignore[typeddict-item]
     if data.get("connections") is not None:
         import capo_direct_connect.types.connection_list
 
-        out["connections"] = capo_direct_connect.types.connection_list.deserialize_cbor(
-            data["connections"]
+        out["connections"] = (
+            capo_direct_connect.types.connection_list._deserialize_cbor(
+                data["connections"]
+            )
         )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]

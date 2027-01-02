@@ -13,12 +13,12 @@ VariableReferences: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VariableReferences:
+def _deserialize_aws_json_1_0(data: dict) -> VariableReferences:
     out: VariableReferences = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_sfn.types.variable_name_list
 
-        out[key] = capo_sfn.types.variable_name_list.deserialize_aws_json_1_0(value)
+        out[key] = capo_sfn.types.variable_name_list._deserialize_aws_json_1_0(value)
     return out

@@ -11,7 +11,7 @@ AwsEcsTaskDefinitionProxyConfigurationProxyConfigurationPropertiesList: TypeAlia
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionProxyConfigurationProxyConfigurationPropertiesList,
 ) -> list:
     import capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_details
@@ -19,14 +19,14 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AwsEcsTaskDefinitionProxyConfigurationProxyConfigurationPropertiesList:
     import capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_details
@@ -36,7 +36,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_proxy_configuration_properties_details._deserialize_json(
                 item
             )
         )

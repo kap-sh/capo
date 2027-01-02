@@ -11,7 +11,7 @@ __listOfCellOutput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfCellOutput:
+def _deserialize_json(data: list) -> __listOfCellOutput:
     import capo_route53_recovery_readiness.types.cell_output
 
     out: __listOfCellOutput = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfCellOutput:
         if item is None:
             continue
         out.append(
-            capo_route53_recovery_readiness.types.cell_output.deserialize_json(item)
+            capo_route53_recovery_readiness.types.cell_output._deserialize_json(item)
         )
     return out

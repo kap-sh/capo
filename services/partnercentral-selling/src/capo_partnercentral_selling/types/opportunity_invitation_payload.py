@@ -32,34 +32,34 @@ class OpportunityInvitationPayload(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OpportunityInvitationPayload) -> dict:
+def _serialize_aws_json_1_0(value: OpportunityInvitationPayload) -> dict:
     out: dict = {}
     if "sender_contacts" in value:
         import capo_partnercentral_selling.types.sender_contact_list
 
         out["SenderContacts"] = (
-            capo_partnercentral_selling.types.sender_contact_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.sender_contact_list._serialize_aws_json_1_0(
                 value["sender_contacts"]
             )
         )
     import capo_partnercentral_selling.types.receiver_responsibility_list
 
     out["ReceiverResponsibilities"] = (
-        capo_partnercentral_selling.types.receiver_responsibility_list.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.receiver_responsibility_list._serialize_aws_json_1_0(
             value["receiver_responsibilities"]
         )
     )
     import capo_partnercentral_selling.types.engagement_customer
 
     out["Customer"] = (
-        capo_partnercentral_selling.types.engagement_customer.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.engagement_customer._serialize_aws_json_1_0(
             value["customer"]
         )
     )
     import capo_partnercentral_selling.types.project_details
 
     out["Project"] = (
-        capo_partnercentral_selling.types.project_details.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.project_details._serialize_aws_json_1_0(
             value["project"]
         )
     )
@@ -67,20 +67,20 @@ def serialize_aws_json_1_0(value: OpportunityInvitationPayload) -> dict:
         import capo_partnercentral_selling.types.opportunity_type
 
         out["OpportunityType"] = (
-            capo_partnercentral_selling.types.opportunity_type.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_type._serialize_aws_json_1_0(
                 value["opportunity_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OpportunityInvitationPayload:
+def _deserialize_aws_json_1_0(data: dict) -> OpportunityInvitationPayload:
     out: OpportunityInvitationPayload = {}  # type: ignore[typeddict-item]
     if data.get("SenderContacts") is not None:
         import capo_partnercentral_selling.types.sender_contact_list
 
         out["sender_contacts"] = (
-            capo_partnercentral_selling.types.sender_contact_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.sender_contact_list._deserialize_aws_json_1_0(
                 data["SenderContacts"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunityInvitationPayload:
         import capo_partnercentral_selling.types.receiver_responsibility_list
 
         out["receiver_responsibilities"] = (
-            capo_partnercentral_selling.types.receiver_responsibility_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.receiver_responsibility_list._deserialize_aws_json_1_0(
                 data["ReceiverResponsibilities"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunityInvitationPayload:
         import capo_partnercentral_selling.types.engagement_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.engagement_customer.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_customer._deserialize_aws_json_1_0(
                 data["Customer"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunityInvitationPayload:
         import capo_partnercentral_selling.types.project_details
 
         out["project"] = (
-            capo_partnercentral_selling.types.project_details.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.project_details._deserialize_aws_json_1_0(
                 data["Project"]
             )
         )
@@ -118,20 +118,20 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunityInvitationPayload:
         import capo_partnercentral_selling.types.opportunity_type
 
         out["opportunity_type"] = (
-            capo_partnercentral_selling.types.opportunity_type.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_type._deserialize_aws_json_1_0(
                 data["OpportunityType"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OpportunityInvitationPayload) -> dict[str, Any]:
+def _redact_sensitive(value: OpportunityInvitationPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sender_contacts" in value:
         import capo_partnercentral_selling.types.sender_contact_list
 
         out["sender_contacts"] = (
-            capo_partnercentral_selling.types.sender_contact_list.redact_sensitive(
+            capo_partnercentral_selling.types.sender_contact_list._redact_sensitive(
                 value["sender_contacts"]
             )
         )
@@ -139,7 +139,7 @@ def redact_sensitive(value: OpportunityInvitationPayload) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.engagement_customer.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_customer._redact_sensitive(
                 value["customer"]
             )
         )
@@ -147,7 +147,7 @@ def redact_sensitive(value: OpportunityInvitationPayload) -> dict[str, Any]:
         import capo_partnercentral_selling.types.project_details
 
         out["project"] = (
-            capo_partnercentral_selling.types.project_details.redact_sensitive(
+            capo_partnercentral_selling.types.project_details._redact_sensitive(
                 value["project"]
             )
         )

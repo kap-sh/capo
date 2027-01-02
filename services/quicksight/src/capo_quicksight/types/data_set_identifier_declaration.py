@@ -17,14 +17,14 @@ class DataSetIdentifierDeclaration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetIdentifierDeclaration) -> dict:
+def _serialize_json(value: DataSetIdentifierDeclaration) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     out["DataSetArn"] = value["data_set_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> DataSetIdentifierDeclaration:
+def _deserialize_json(data: dict) -> DataSetIdentifierDeclaration:
     out: DataSetIdentifierDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]

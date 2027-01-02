@@ -19,14 +19,14 @@ class UpdateOutboundRawMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOutboundRawMessage) -> dict:
+def _serialize_json(value: UpdateOutboundRawMessage) -> dict:
     out: dict = {}
     out["Body"] = value["body"]
     out["ContentType"] = value["content_type"]
     return out
 
 
-def redact_sensitive(value: UpdateOutboundRawMessage) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateOutboundRawMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

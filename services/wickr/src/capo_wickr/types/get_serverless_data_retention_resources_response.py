@@ -20,7 +20,7 @@ class GetServerlessDataRetentionResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetServerlessDataRetentionResourcesResponse:
+def _deserialize_json(data: dict) -> GetServerlessDataRetentionResourcesResponse:
     out: GetServerlessDataRetentionResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("s3BucketName") is not None:
         out["s3_bucket_name"] = data["s3BucketName"]

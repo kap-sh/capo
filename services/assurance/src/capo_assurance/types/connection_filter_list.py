@@ -11,10 +11,10 @@ ConnectionFilterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionFilterList) -> list:
+def _serialize_cbor(value: ConnectionFilterList) -> list:
     import capo_assurance.types.connection_filter
 
     out: list = []
     for item in value:
-        out.append(capo_assurance.types.connection_filter.serialize_cbor(item))
+        out.append(capo_assurance.types.connection_filter._serialize_cbor(item))
     return out

@@ -16,12 +16,12 @@ class DeleteDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDatasetResponse:
+def _deserialize_json(data: dict) -> DeleteDatasetResponse:
     out: DeleteDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetStatus") is not None:
         import capo_iotsitewise.types.dataset_status
 
-        out["dataset_status"] = capo_iotsitewise.types.dataset_status.deserialize_json(
+        out["dataset_status"] = capo_iotsitewise.types.dataset_status._deserialize_json(
             data["datasetStatus"]
         )
     else:

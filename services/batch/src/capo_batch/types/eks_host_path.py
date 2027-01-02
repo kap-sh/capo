@@ -14,14 +14,14 @@ class EksHostPath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksHostPath) -> dict:
+def _serialize_json(value: EksHostPath) -> dict:
     out: dict = {}
     if "path" in value:
         out["path"] = value["path"]
     return out
 
 
-def deserialize_json(data: dict) -> EksHostPath:
+def _deserialize_json(data: dict) -> EksHostPath:
     out: EksHostPath = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]

@@ -20,13 +20,13 @@ class ListCloudWatchAlarmTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCloudWatchAlarmTemplatesResponse:
+def _deserialize_json(data: dict) -> ListCloudWatchAlarmTemplatesResponse:
     out: ListCloudWatchAlarmTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchAlarmTemplates") is not None:
         import capo_medialive.types.__list_of_cloud_watch_alarm_template_summary
 
         out["cloud_watch_alarm_templates"] = (
-            capo_medialive.types.__list_of_cloud_watch_alarm_template_summary.deserialize_json(
+            capo_medialive.types.__list_of_cloud_watch_alarm_template_summary._deserialize_json(
                 data["cloudWatchAlarmTemplates"]
             )
         )

@@ -16,26 +16,26 @@ class LogDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogDelivery) -> dict:
+def _serialize_json(value: LogDelivery) -> dict:
     out: dict = {}
     if "replicator_log_delivery" in value:
         import capo_kafka.types.replicator_log_delivery
 
         out["replicatorLogDelivery"] = (
-            capo_kafka.types.replicator_log_delivery.serialize_json(
+            capo_kafka.types.replicator_log_delivery._serialize_json(
                 value["replicator_log_delivery"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LogDelivery:
+def _deserialize_json(data: dict) -> LogDelivery:
     out: LogDelivery = {}  # type: ignore[typeddict-item]
     if data.get("replicatorLogDelivery") is not None:
         import capo_kafka.types.replicator_log_delivery
 
         out["replicator_log_delivery"] = (
-            capo_kafka.types.replicator_log_delivery.deserialize_json(
+            capo_kafka.types.replicator_log_delivery._deserialize_json(
                 data["replicatorLogDelivery"]
             )
         )

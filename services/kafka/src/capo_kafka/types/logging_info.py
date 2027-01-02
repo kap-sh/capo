@@ -16,35 +16,35 @@ class LoggingInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingInfo) -> dict:
+def _serialize_json(value: LoggingInfo) -> dict:
     out: dict = {}
     if "authorizer_logs" in value:
         import capo_kafka.types.authorizer_logs
 
-        out["authorizerLogs"] = capo_kafka.types.authorizer_logs.serialize_json(
+        out["authorizerLogs"] = capo_kafka.types.authorizer_logs._serialize_json(
             value["authorizer_logs"]
         )
     if "broker_logs" in value:
         import capo_kafka.types.broker_logs
 
-        out["brokerLogs"] = capo_kafka.types.broker_logs.serialize_json(
+        out["brokerLogs"] = capo_kafka.types.broker_logs._serialize_json(
             value["broker_logs"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LoggingInfo:
+def _deserialize_json(data: dict) -> LoggingInfo:
     out: LoggingInfo = {}  # type: ignore[typeddict-item]
     if data.get("authorizerLogs") is not None:
         import capo_kafka.types.authorizer_logs
 
-        out["authorizer_logs"] = capo_kafka.types.authorizer_logs.deserialize_json(
+        out["authorizer_logs"] = capo_kafka.types.authorizer_logs._deserialize_json(
             data["authorizerLogs"]
         )
     if data.get("brokerLogs") is not None:
         import capo_kafka.types.broker_logs
 
-        out["broker_logs"] = capo_kafka.types.broker_logs.deserialize_json(
+        out["broker_logs"] = capo_kafka.types.broker_logs._deserialize_json(
             data["brokerLogs"]
         )
     return out

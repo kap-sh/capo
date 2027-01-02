@@ -14,11 +14,11 @@ class DescribeStorediSCSIVolumesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStorediSCSIVolumesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeStorediSCSIVolumesInput) -> dict:
     out: dict = {}
     import capo_storage_gateway.types.volume_ar_ns
 
-    out["VolumeARNs"] = capo_storage_gateway.types.volume_ar_ns.serialize_aws_json_1_1(
+    out["VolumeARNs"] = capo_storage_gateway.types.volume_ar_ns._serialize_aws_json_1_1(
         value["volume_ar_ns"]
     )
     return out

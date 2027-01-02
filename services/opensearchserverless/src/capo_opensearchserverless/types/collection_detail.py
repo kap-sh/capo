@@ -68,7 +68,7 @@ class CollectionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CollectionDetail:
+def _deserialize_aws_json_1_0(data: dict) -> CollectionDetail:
     out: CollectionDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> CollectionDetail:
         import capo_opensearchserverless.types.vector_options
 
         out["vector_options"] = (
-            capo_opensearchserverless.types.vector_options.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.vector_options._deserialize_aws_json_1_0(
                 data["vectorOptions"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_0(data: dict) -> CollectionDetail:
         import capo_opensearchserverless.types.fips_endpoints
 
         out["fips_endpoints"] = (
-            capo_opensearchserverless.types.fips_endpoints.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.fips_endpoints._deserialize_aws_json_1_0(
                 data["fipsEndpoints"]
             )
         )

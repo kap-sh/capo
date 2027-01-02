@@ -17,7 +17,7 @@ class ConformancePackScope(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackScope) -> dict:
+def _serialize_aws_json_1_1(value: ConformancePackScope) -> dict:
     out: dict = {}
     out["TagKey"] = value["tag_key"]
     if "tag_value" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: ConformancePackScope) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConformancePackScope:
+def _deserialize_aws_json_1_1(data: dict) -> ConformancePackScope:
     out: ConformancePackScope = {}  # type: ignore[typeddict-item]
     if data.get("TagKey") is not None:
         out["tag_key"] = data["TagKey"]

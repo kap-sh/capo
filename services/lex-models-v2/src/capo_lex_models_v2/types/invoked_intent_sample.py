@@ -14,7 +14,7 @@ class InvokedIntentSample(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokedIntentSample:
+def _deserialize_json(data: dict) -> InvokedIntentSample:
     out: InvokedIntentSample = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:
         out["intent_name"] = data["intentName"]

@@ -19,7 +19,7 @@ TaskOutboundMode: TypeAlias = TaskOutboundModeAgentlessMember | UnknownUnionMemb
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskOutboundMode) -> dict:
+def _serialize_json(value: TaskOutboundMode) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TaskOutboundMode: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: TaskOutboundMode) -> dict:
         import capo_connectcampaignsv2.types.agentless_config
 
         return {
-            "agentless": capo_connectcampaignsv2.types.agentless_config.serialize_json(
+            "agentless": capo_connectcampaignsv2.types.agentless_config._serialize_json(
                 value["agentless"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: TaskOutboundMode) -> dict:
         raise SerializationError("TaskOutboundMode: no variant present")
 
 
-def deserialize_json(data: dict) -> TaskOutboundMode:
+def _deserialize_json(data: dict) -> TaskOutboundMode:
     if data.get("agentless") is not None:
         import capo_connectcampaignsv2.types.agentless_config
 
         return {
-            "agentless": capo_connectcampaignsv2.types.agentless_config.deserialize_json(
+            "agentless": capo_connectcampaignsv2.types.agentless_config._deserialize_json(
                 data["agentless"]
             )
         }

@@ -10,5 +10,5 @@ ClientType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ClientType:
+def _deserialize_json(data: str) -> ClientType:
     return cast(ClientType, data)

@@ -21,7 +21,7 @@ class RdsCustomClusterConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RdsCustomClusterConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -39,12 +39,12 @@ def serialize_query(
     if "replica_mode" in value:
         import capo_rds.types.replica_mode
 
-        capo_rds.types.replica_mode.serialize_query(
+        capo_rds.types.replica_mode._serialize_query(
             value["replica_mode"], pairs, f"{key_prefix}ReplicaMode"
         )
 
 
-def deserialize_query(el: Element) -> RdsCustomClusterConfiguration:
+def _deserialize_query(el: Element) -> RdsCustomClusterConfiguration:
     out: RdsCustomClusterConfiguration = {}  # type: ignore[typeddict-item]
     child_interconnect_subnet_id = el.find("InterconnectSubnetId")
     if child_interconnect_subnet_id is not None:
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> RdsCustomClusterConfiguration:
     if child_replica_mode is not None:
         import capo_rds.types.replica_mode
 
-        out["replica_mode"] = capo_rds.types.replica_mode.deserialize_query(
+        out["replica_mode"] = capo_rds.types.replica_mode._deserialize_query(
             child_replica_mode
         )
     return out

@@ -37,7 +37,7 @@ class InvoiceProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvoiceProfile:
+def _deserialize_aws_json_1_0(data: dict) -> InvoiceProfile:
     out: InvoiceProfile = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceProfile:
         import capo_invoicing.types.receiver_address
 
         out["receiver_address"] = (
-            capo_invoicing.types.receiver_address.deserialize_aws_json_1_0(
+            capo_invoicing.types.receiver_address._deserialize_aws_json_1_0(
                 data["ReceiverAddress"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceProfile:
     return out
 
 
-def redact_sensitive(value: InvoiceProfile) -> dict[str, Any]:
+def _redact_sensitive(value: InvoiceProfile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "receiver_address" in value:
         out["receiver_address"] = "*** Sensitive Data Redacted ***"

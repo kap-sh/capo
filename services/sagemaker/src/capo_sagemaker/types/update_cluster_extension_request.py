@@ -30,7 +30,7 @@ class UpdateClusterExtensionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterExtensionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateClusterExtensionRequest) -> dict:
     out: dict = {}
     if "cluster_arn" in value:
         out["ClusterArn"] = value["cluster_arn"]

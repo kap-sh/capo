@@ -16,7 +16,7 @@ class StartAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartAssessmentResponse:
+def _deserialize_json(data: dict) -> StartAssessmentResponse:
     out: StartAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentId") is not None:
         out["assessment_id"] = data["AssessmentId"]

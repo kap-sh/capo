@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBParameterGroupNotFound":
-            raise capo_neptune.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault.from_query(
+            raise capo_neptune.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBParameterGroupState":
-            raise capo_neptune.errors.invalid_db_parameter_group_state_fault.InvalidDBParameterGroupStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_parameter_group_state_fault.InvalidDBParameterGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteDBParameterGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.delete_db_parameter_group_message.serialize_query(
+    capo_neptune.types.delete_db_parameter_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

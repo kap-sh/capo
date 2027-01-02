@@ -20,7 +20,7 @@ class PutResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutResourcePolicyRequest) -> dict:
+def _serialize_json(value: PutResourcePolicyRequest) -> dict:
     out: dict = {}
     out["policy"] = value["policy"]
     if "expected_revision_id" in value:

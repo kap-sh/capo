@@ -28,7 +28,7 @@ class AssociateServiceActionWithProvisioningArtifactInput(TypedDict, closed=True
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: AssociateServiceActionWithProvisioningArtifactInput,
 ) -> dict:
     out: dict = {}
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateServiceActionWithProvisioningArtifactInput) -> dict:
+def _serialize_cbor(value: AssociateServiceActionWithProvisioningArtifactInput) -> dict:
     out: dict = {}
     out["ProductId"] = value["product_id"]
     out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]

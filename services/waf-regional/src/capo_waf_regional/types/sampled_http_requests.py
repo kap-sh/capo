@@ -11,7 +11,7 @@ SampledHTTPRequests: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SampledHTTPRequests:
+def _deserialize_aws_json_1_1(data: list) -> SampledHTTPRequests:
     import capo_waf_regional.types.sampled_http_request
 
     out: SampledHTTPRequests = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SampledHTTPRequests:
         if item is None:
             continue
         out.append(
-            capo_waf_regional.types.sampled_http_request.deserialize_aws_json_1_1(item)
+            capo_waf_regional.types.sampled_http_request._deserialize_aws_json_1_1(item)
         )
     return out

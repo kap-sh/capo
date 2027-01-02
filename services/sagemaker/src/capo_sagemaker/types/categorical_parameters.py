@@ -11,18 +11,18 @@ CategoricalParameters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CategoricalParameters) -> list:
+def _serialize_aws_json_1_1(value: CategoricalParameters) -> list:
     import capo_sagemaker.types.categorical_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.categorical_parameter.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.categorical_parameter._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> CategoricalParameters:
+def _deserialize_aws_json_1_1(data: list) -> CategoricalParameters:
     import capo_sagemaker.types.categorical_parameter
 
     out: CategoricalParameters = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> CategoricalParameters:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.categorical_parameter.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.categorical_parameter._deserialize_aws_json_1_1(item)
         )
     return out

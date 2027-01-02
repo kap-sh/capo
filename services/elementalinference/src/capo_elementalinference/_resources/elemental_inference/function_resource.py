@@ -108,7 +108,7 @@ class FunctionResource:
             import capo_elementalinference.types.create_function_request
 
             return (
-                capo_elementalinference.types.create_function_request.redact_sensitive(
+                capo_elementalinference.types.create_function_request._redact_sensitive(
                     input_
                 )
             )
@@ -118,13 +118,11 @@ class FunctionResource:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.create_function_response
 
-            return (
-                capo_elementalinference.types.create_function_response.redact_sensitive(
-                    output
-                )
+            return capo_elementalinference.types.create_function_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFunction",
@@ -193,11 +191,13 @@ class FunctionResource:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.get_function_response
 
-            return capo_elementalinference.types.get_function_response.redact_sensitive(
-                output
+            return (
+                capo_elementalinference.types.get_function_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetFunction", redact_output=_redact_output),
         )
@@ -280,7 +280,7 @@ class FunctionResource:
             import capo_elementalinference.types.update_function_request
 
             return (
-                capo_elementalinference.types.update_function_request.redact_sensitive(
+                capo_elementalinference.types.update_function_request._redact_sensitive(
                     input_
                 )
             )
@@ -290,13 +290,11 @@ class FunctionResource:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.update_function_response
 
-            return (
-                capo_elementalinference.types.update_function_response.redact_sensitive(
-                    output
-                )
+            return capo_elementalinference.types.update_function_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateFunction",
@@ -365,7 +363,7 @@ class FunctionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFunction")
         )
         input_: capo_elementalinference.types.delete_function_request.DeleteFunctionRequest = {
@@ -421,12 +419,12 @@ class FunctionResource:
             import capo_elementalinference.types.list_functions_response
 
             return (
-                capo_elementalinference.types.list_functions_response.redact_sensitive(
+                capo_elementalinference.types.list_functions_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListFunctions", redact_output=_redact_output),
         )
@@ -511,7 +509,7 @@ class AsyncFunctionResource:
             import capo_elementalinference.types.create_function_request
 
             return (
-                capo_elementalinference.types.create_function_request.redact_sensitive(
+                capo_elementalinference.types.create_function_request._redact_sensitive(
                     input_
                 )
             )
@@ -521,13 +519,11 @@ class AsyncFunctionResource:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.create_function_response
 
-            return (
-                capo_elementalinference.types.create_function_response.redact_sensitive(
-                    output
-                )
+            return capo_elementalinference.types.create_function_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFunction",
@@ -597,11 +593,13 @@ class AsyncFunctionResource:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.get_function_response
 
-            return capo_elementalinference.types.get_function_response.redact_sensitive(
-                output
+            return (
+                capo_elementalinference.types.get_function_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetFunction", redact_output=_redact_output),
         )
@@ -685,7 +683,7 @@ class AsyncFunctionResource:
             import capo_elementalinference.types.update_function_request
 
             return (
-                capo_elementalinference.types.update_function_request.redact_sensitive(
+                capo_elementalinference.types.update_function_request._redact_sensitive(
                     input_
                 )
             )
@@ -695,13 +693,11 @@ class AsyncFunctionResource:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.update_function_response
 
-            return (
-                capo_elementalinference.types.update_function_response.redact_sensitive(
-                    output
-                )
+            return capo_elementalinference.types.update_function_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateFunction",
@@ -771,7 +767,7 @@ class AsyncFunctionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFunction")
         )
         input_: capo_elementalinference.types.delete_function_request.DeleteFunctionRequest = {
@@ -828,12 +824,12 @@ class AsyncFunctionResource:
             import capo_elementalinference.types.list_functions_response
 
             return (
-                capo_elementalinference.types.list_functions_response.redact_sensitive(
+                capo_elementalinference.types.list_functions_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListFunctions", redact_output=_redact_output),
         )

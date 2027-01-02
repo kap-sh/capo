@@ -10,9 +10,9 @@ TableCellImageScalingConfiguration: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableCellImageScalingConfiguration) -> str:
+def _serialize_json(value: TableCellImageScalingConfiguration) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TableCellImageScalingConfiguration:
+def _deserialize_json(data: str) -> TableCellImageScalingConfiguration:
     return cast(TableCellImageScalingConfiguration, data)

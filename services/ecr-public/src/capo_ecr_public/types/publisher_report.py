@@ -33,7 +33,7 @@ class PublisherReport(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PublisherReport:
+def _deserialize_aws_json_1_1(data: dict) -> PublisherReport:
     out: PublisherReport = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> PublisherReport:
         import capo_ecr_public.types.publisher_report_type
 
         out["report_type"] = (
-            capo_ecr_public.types.publisher_report_type.deserialize_aws_json_1_1(
+            capo_ecr_public.types.publisher_report_type._deserialize_aws_json_1_1(
                 data["reportType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> PublisherReport:
         import capo_ecr_public.types.publisher_report_granularity
 
         out["granularity"] = (
-            capo_ecr_public.types.publisher_report_granularity.deserialize_aws_json_1_1(
+            capo_ecr_public.types.publisher_report_granularity._deserialize_aws_json_1_1(
                 data["granularity"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> PublisherReport:
         import capo_ecr_public.types.publisher_report_period
 
         out["period"] = (
-            capo_ecr_public.types.publisher_report_period.deserialize_aws_json_1_1(
+            capo_ecr_public.types.publisher_report_period._deserialize_aws_json_1_1(
                 data["period"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> PublisherReport:
         import capo_ecr_public.types.creation_timestamp
 
         out["created_at"] = (
-            capo_ecr_public.types.creation_timestamp.deserialize_aws_json_1_1(
+            capo_ecr_public.types.creation_timestamp._deserialize_aws_json_1_1(
                 data["createdAt"]
             )
         )

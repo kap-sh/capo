@@ -9,9 +9,9 @@ TemplateOwner: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateOwner) -> str:
+def _serialize_json(value: TemplateOwner) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TemplateOwner:
+def _deserialize_json(data: str) -> TemplateOwner:
     return cast(TemplateOwner, data)

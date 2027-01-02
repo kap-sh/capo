@@ -20,7 +20,7 @@ class DataTransfer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataTransfer:
+def _deserialize_aws_json_1_1(data: dict) -> DataTransfer:
     out: DataTransfer = {}  # type: ignore[typeddict-item]
     if data.get("BytesTransferred") is not None:
         out["bytes_transferred"] = data["BytesTransferred"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataTransfer:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DataTransfer:
+def _deserialize_cbor(data: dict) -> DataTransfer:
     out: DataTransfer = {}  # type: ignore[typeddict-item]
     if data.get("BytesTransferred") is not None:
         out["bytes_transferred"] = data["BytesTransferred"]

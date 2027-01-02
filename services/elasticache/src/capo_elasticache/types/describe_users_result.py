@@ -19,13 +19,13 @@ class DescribeUsersResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeUsersResult:
+def _deserialize_query(el: Element) -> DescribeUsersResult:
     out: DescribeUsersResult = {}  # type: ignore[typeddict-item]
     child_users = el.find("Users")
     if child_users is not None:
         import capo_elasticache.types.user_list
 
-        out["users"] = capo_elasticache.types.user_list.deserialize_query(child_users)
+        out["users"] = capo_elasticache.types.user_list._deserialize_query(child_users)
     child_marker = el.find("Marker")
     if child_marker is not None:
         out["marker"] = str(child_marker.text or "")

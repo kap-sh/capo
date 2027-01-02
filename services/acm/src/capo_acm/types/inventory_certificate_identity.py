@@ -21,7 +21,7 @@ class InventoryCertificateIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryCertificateIdentity:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryCertificateIdentity:
     out: InventoryCertificateIdentity = {}  # type: ignore[typeddict-item]
     if data.get("Subject") is not None:
         out["subject"] = data["Subject"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryCertificateIdentity:
         import capo_acm.types.identity_identifier_list
 
         out["identifiers"] = (
-            capo_acm.types.identity_identifier_list.deserialize_aws_json_1_1(
+            capo_acm.types.identity_identifier_list._deserialize_aws_json_1_1(
                 data["Identifiers"]
             )
         )

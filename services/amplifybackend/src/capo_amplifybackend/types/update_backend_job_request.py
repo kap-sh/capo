@@ -22,7 +22,7 @@ class UpdateBackendJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackendJobRequest) -> dict:
+def _serialize_json(value: UpdateBackendJobRequest) -> dict:
     out: dict = {}
     if "operation" in value:
         out["operation"] = value["operation"]

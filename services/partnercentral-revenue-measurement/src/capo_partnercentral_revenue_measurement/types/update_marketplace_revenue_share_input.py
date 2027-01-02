@@ -30,12 +30,12 @@ class UpdateMarketplaceRevenueShareInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateMarketplaceRevenueShareInput) -> dict:
+def _serialize_cbor(value: UpdateMarketplaceRevenueShareInput) -> dict:
     out: dict = {}
     import capo_partnercentral_revenue_measurement.types.catalog_name
 
     out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.catalog_name._serialize_cbor(
             value["catalog"]
         )
     )
@@ -46,20 +46,20 @@ def serialize_cbor(value: UpdateMarketplaceRevenueShareInput) -> dict:
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list
 
     out["Products"] = (
-        capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list._serialize_cbor(
             value["products"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateMarketplaceRevenueShareInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMarketplaceRevenueShareInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "products" in value:
         import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list
 
         out["products"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list.redact_sensitive(
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list._redact_sensitive(
                 value["products"]
             )
         )

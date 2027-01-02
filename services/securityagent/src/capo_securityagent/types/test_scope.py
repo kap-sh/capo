@@ -14,20 +14,22 @@ class TestScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestScope) -> dict:
+def _serialize_json(value: TestScope) -> dict:
     out: dict = {}
     import capo_securityagent.types.test_scope_type
 
-    out["type"] = capo_securityagent.types.test_scope_type.serialize_json(value["type"])
+    out["type"] = capo_securityagent.types.test_scope_type._serialize_json(
+        value["type"]
+    )
     return out
 
 
-def deserialize_json(data: dict) -> TestScope:
+def _deserialize_json(data: dict) -> TestScope:
     out: TestScope = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_securityagent.types.test_scope_type
 
-        out["type"] = capo_securityagent.types.test_scope_type.deserialize_json(
+        out["type"] = capo_securityagent.types.test_scope_type._deserialize_json(
             data["type"]
         )
     else:

@@ -9,10 +9,10 @@ RecordPatchList: TypeAlias = list["capo_cognito_sync.types.record_patch.RecordPa
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordPatchList) -> list:
+def _serialize_json(value: RecordPatchList) -> list:
     import capo_cognito_sync.types.record_patch
 
     out: list = []
     for item in value:
-        out.append(capo_cognito_sync.types.record_patch.serialize_json(item))
+        out.append(capo_cognito_sync.types.record_patch._serialize_json(item))
     return out

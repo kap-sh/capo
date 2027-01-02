@@ -11,12 +11,12 @@ TaxDocumentMetadatas: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TaxDocumentMetadatas:
+def _deserialize_json(data: list) -> TaxDocumentMetadatas:
     import capo_taxsettings.types.tax_document_metadata
 
     out: TaxDocumentMetadatas = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_taxsettings.types.tax_document_metadata.deserialize_json(item))
+        out.append(capo_taxsettings.types.tax_document_metadata._deserialize_json(item))
     return out

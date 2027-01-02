@@ -17,12 +17,12 @@ class ListAccountSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAccountSettingsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAccountSettingsResponse:
     out: ListAccountSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("settings") is not None:
         import capo_ecs.types.settings
 
-        out["settings"] = capo_ecs.types.settings.deserialize_aws_json_1_1(
+        out["settings"] = capo_ecs.types.settings._deserialize_aws_json_1_1(
             data["settings"]
         )
     if data.get("nextToken") is not None:

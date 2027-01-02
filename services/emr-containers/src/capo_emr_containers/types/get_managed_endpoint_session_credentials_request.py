@@ -33,7 +33,7 @@ class GetManagedEndpointSessionCredentialsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedEndpointSessionCredentialsRequest) -> dict:
+def _serialize_json(value: GetManagedEndpointSessionCredentialsRequest) -> dict:
     out: dict = {}
     out["executionRoleArn"] = value["execution_role_arn"]
     out["credentialType"] = value["credential_type"]

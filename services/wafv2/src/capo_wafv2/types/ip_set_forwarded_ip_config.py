@@ -20,23 +20,25 @@ class IPSetForwardedIPConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IPSetForwardedIPConfig) -> dict:
+def _serialize_aws_json_1_1(value: IPSetForwardedIPConfig) -> dict:
     out: dict = {}
     out["HeaderName"] = value["header_name"]
     import capo_wafv2.types.fallback_behavior
 
-    out["FallbackBehavior"] = capo_wafv2.types.fallback_behavior.serialize_aws_json_1_1(
-        value["fallback_behavior"]
+    out["FallbackBehavior"] = (
+        capo_wafv2.types.fallback_behavior._serialize_aws_json_1_1(
+            value["fallback_behavior"]
+        )
     )
     import capo_wafv2.types.forwarded_ip_position
 
-    out["Position"] = capo_wafv2.types.forwarded_ip_position.serialize_aws_json_1_1(
+    out["Position"] = capo_wafv2.types.forwarded_ip_position._serialize_aws_json_1_1(
         value["position"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IPSetForwardedIPConfig:
+def _deserialize_aws_json_1_1(data: dict) -> IPSetForwardedIPConfig:
     out: IPSetForwardedIPConfig = {}  # type: ignore[typeddict-item]
     if data.get("HeaderName") is not None:
         out["header_name"] = data["HeaderName"]
@@ -46,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> IPSetForwardedIPConfig:
         import capo_wafv2.types.fallback_behavior
 
         out["fallback_behavior"] = (
-            capo_wafv2.types.fallback_behavior.deserialize_aws_json_1_1(
+            capo_wafv2.types.fallback_behavior._deserialize_aws_json_1_1(
                 data["FallbackBehavior"]
             )
         )
@@ -60,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> IPSetForwardedIPConfig:
         import capo_wafv2.types.forwarded_ip_position
 
         out["position"] = (
-            capo_wafv2.types.forwarded_ip_position.deserialize_aws_json_1_1(
+            capo_wafv2.types.forwarded_ip_position._deserialize_aws_json_1_1(
                 data["Position"]
             )
         )

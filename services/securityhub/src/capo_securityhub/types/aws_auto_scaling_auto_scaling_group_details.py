@@ -46,14 +46,14 @@ class AwsAutoScalingAutoScalingGroupDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAutoScalingAutoScalingGroupDetails) -> dict:
+def _serialize_json(value: AwsAutoScalingAutoScalingGroupDetails) -> dict:
     out: dict = {}
     if "launch_configuration_name" in value:
         out["LaunchConfigurationName"] = value["launch_configuration_name"]
     if "load_balancer_names" in value:
         import capo_securityhub.types.string_list
 
-        out["LoadBalancerNames"] = capo_securityhub.types.string_list.serialize_json(
+        out["LoadBalancerNames"] = capo_securityhub.types.string_list._serialize_json(
             value["load_balancer_names"]
         )
     if "health_check_type" in value:
@@ -66,7 +66,7 @@ def serialize_json(value: AwsAutoScalingAutoScalingGroupDetails) -> dict:
         import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_details
 
         out["MixedInstancesPolicy"] = (
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_details.serialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_details._serialize_json(
                 value["mixed_instances_policy"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: AwsAutoScalingAutoScalingGroupDetails) -> dict:
         import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_availability_zones_list
 
         out["AvailabilityZones"] = (
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_availability_zones_list.serialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_availability_zones_list._serialize_json(
                 value["availability_zones"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: AwsAutoScalingAutoScalingGroupDetails) -> dict:
         import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_launch_template_launch_template_specification
 
         out["LaunchTemplate"] = (
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_launch_template_launch_template_specification.serialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_launch_template_launch_template_specification._serialize_json(
                 value["launch_template"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: AwsAutoScalingAutoScalingGroupDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsAutoScalingAutoScalingGroupDetails:
+def _deserialize_json(data: dict) -> AwsAutoScalingAutoScalingGroupDetails:
     out: AwsAutoScalingAutoScalingGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("LaunchConfigurationName") is not None:
         out["launch_configuration_name"] = data["LaunchConfigurationName"]
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> AwsAutoScalingAutoScalingGroupDetails:
         import capo_securityhub.types.string_list
 
         out["load_balancer_names"] = (
-            capo_securityhub.types.string_list.deserialize_json(
+            capo_securityhub.types.string_list._deserialize_json(
                 data["LoadBalancerNames"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> AwsAutoScalingAutoScalingGroupDetails:
         import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_details
 
         out["mixed_instances_policy"] = (
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_details.deserialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_details._deserialize_json(
                 data["MixedInstancesPolicy"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> AwsAutoScalingAutoScalingGroupDetails:
         import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_availability_zones_list
 
         out["availability_zones"] = (
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_availability_zones_list.deserialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_availability_zones_list._deserialize_json(
                 data["AvailabilityZones"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> AwsAutoScalingAutoScalingGroupDetails:
         import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_launch_template_launch_template_specification
 
         out["launch_template"] = (
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_launch_template_launch_template_specification.deserialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_launch_template_launch_template_specification._deserialize_json(
                 data["LaunchTemplate"]
             )
         )

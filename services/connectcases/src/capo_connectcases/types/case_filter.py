@@ -50,7 +50,7 @@ CaseFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseFilter) -> dict:
+def _serialize_json(value: CaseFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CaseFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -59,21 +59,25 @@ def serialize_json(value: CaseFilter) -> dict:
         import capo_connectcases.types.field_filter
 
         return {
-            "field": capo_connectcases.types.field_filter.serialize_json(value["field"])
+            "field": capo_connectcases.types.field_filter._serialize_json(
+                value["field"]
+            )
         }
     elif "not" in value:
         import capo_connectcases.types.case_filter
 
-        return {"not": capo_connectcases.types.case_filter.serialize_json(value["not"])}
+        return {
+            "not": capo_connectcases.types.case_filter._serialize_json(value["not"])
+        }
     elif "tag" in value:
         import capo_connectcases.types.tag_filter
 
-        return {"tag": capo_connectcases.types.tag_filter.serialize_json(value["tag"])}
+        return {"tag": capo_connectcases.types.tag_filter._serialize_json(value["tag"])}
     elif "andAll" in value:
         import capo_connectcases.types.case_filter_list
 
         return {
-            "andAll": capo_connectcases.types.case_filter_list.serialize_json(
+            "andAll": capo_connectcases.types.case_filter_list._serialize_json(
                 value["andAll"]
             )
         }
@@ -81,7 +85,7 @@ def serialize_json(value: CaseFilter) -> dict:
         import capo_connectcases.types.case_filter_list
 
         return {
-            "orAll": capo_connectcases.types.case_filter_list.serialize_json(
+            "orAll": capo_connectcases.types.case_filter_list._serialize_json(
                 value["orAll"]
             )
         }

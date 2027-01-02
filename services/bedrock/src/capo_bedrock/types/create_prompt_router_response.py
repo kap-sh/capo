@@ -16,7 +16,7 @@ class CreatePromptRouterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePromptRouterResponse:
+def _deserialize_json(data: dict) -> CreatePromptRouterResponse:
     out: CreatePromptRouterResponse = {}  # type: ignore[typeddict-item]
     if data.get("promptRouterArn") is not None:
         out["prompt_router_arn"] = data["promptRouterArn"]

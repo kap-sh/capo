@@ -68,11 +68,11 @@ class BatchExecuteStatementInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchExecuteStatementInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchExecuteStatementInput) -> dict:
     out: dict = {}
     import capo_redshift_data.types.sql_list
 
-    out["Sqls"] = capo_redshift_data.types.sql_list.serialize_aws_json_1_1(
+    out["Sqls"] = capo_redshift_data.types.sql_list._serialize_aws_json_1_1(
         value["sqls"]
     )
     if "cluster_identifier" in value:
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: BatchExecuteStatementInput) -> dict:
         import capo_redshift_data.types.sql_parameters_list
 
         out["Parameters"] = (
-            capo_redshift_data.types.sql_parameters_list.serialize_aws_json_1_1(
+            capo_redshift_data.types.sql_parameters_list._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )

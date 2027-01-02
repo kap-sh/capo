@@ -22,7 +22,7 @@ class IsolineConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IsolineConnection:
+def _deserialize_json(data: dict) -> IsolineConnection:
     out: IsolineConnection = {}  # type: ignore[typeddict-item]
     if data.get("FromPolygonIndex") is not None:
         out["from_polygon_index"] = data["FromPolygonIndex"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> IsolineConnection:
         import capo_geo_routes.types.isoline_connection_geometry
 
         out["geometry"] = (
-            capo_geo_routes.types.isoline_connection_geometry.deserialize_json(
+            capo_geo_routes.types.isoline_connection_geometry._deserialize_json(
                 data["Geometry"]
             )
         )
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> IsolineConnection:
     return out
 
 
-def redact_sensitive(value: IsolineConnection) -> dict[str, Any]:
+def _redact_sensitive(value: IsolineConnection) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "geometry" in value:
         import capo_geo_routes.types.isoline_connection_geometry
 
         out["geometry"] = (
-            capo_geo_routes.types.isoline_connection_geometry.redact_sensitive(
+            capo_geo_routes.types.isoline_connection_geometry._redact_sensitive(
                 value["geometry"]
             )
         )

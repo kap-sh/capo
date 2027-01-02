@@ -23,7 +23,7 @@ class EC2SecurityGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EC2SecurityGroup:
+def _deserialize_query(el: Element) -> EC2SecurityGroup:
     out: EC2SecurityGroup = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
@@ -40,5 +40,5 @@ def deserialize_query(el: Element) -> EC2SecurityGroup:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     return out

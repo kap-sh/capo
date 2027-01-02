@@ -31,12 +31,12 @@ class Encryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Encryption) -> dict:
+def _serialize_json(value: Encryption) -> dict:
     out: dict = {}
     if "algorithm" in value:
         import capo_mediaconnect.types.algorithm
 
-        out["algorithm"] = capo_mediaconnect.types.algorithm.serialize_json(
+        out["algorithm"] = capo_mediaconnect.types.algorithm._serialize_json(
             value["algorithm"]
         )
     if "constant_initialization_vector" in value:
@@ -46,7 +46,7 @@ def serialize_json(value: Encryption) -> dict:
     if "key_type" in value:
         import capo_mediaconnect.types.key_type
 
-        out["keyType"] = capo_mediaconnect.types.key_type.serialize_json(
+        out["keyType"] = capo_mediaconnect.types.key_type._serialize_json(
             value["key_type"]
         )
     if "region" in value:
@@ -62,12 +62,12 @@ def serialize_json(value: Encryption) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Encryption:
+def _deserialize_json(data: dict) -> Encryption:
     out: Encryption = {}  # type: ignore[typeddict-item]
     if data.get("algorithm") is not None:
         import capo_mediaconnect.types.algorithm
 
-        out["algorithm"] = capo_mediaconnect.types.algorithm.deserialize_json(
+        out["algorithm"] = capo_mediaconnect.types.algorithm._deserialize_json(
             data["algorithm"]
         )
     if data.get("constantInitializationVector") is not None:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> Encryption:
     if data.get("keyType") is not None:
         import capo_mediaconnect.types.key_type
 
-        out["key_type"] = capo_mediaconnect.types.key_type.deserialize_json(
+        out["key_type"] = capo_mediaconnect.types.key_type._deserialize_json(
             data["keyType"]
         )
     if data.get("region") is not None:

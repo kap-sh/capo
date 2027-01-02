@@ -16,7 +16,7 @@ class LocalIpDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LocalIpDetails:
+def _deserialize_json(data: dict) -> LocalIpDetails:
     out: LocalIpDetails = {}  # type: ignore[typeddict-item]
     if data.get("ipAddressV4") is not None:
         out["ip_address_v4"] = data["ipAddressV4"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> LocalIpDetails:
     return out
 
 
-def redact_sensitive(value: LocalIpDetails) -> dict[str, Any]:
+def _redact_sensitive(value: LocalIpDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_address_v4" in value:
         out["ip_address_v4"] = "*** Sensitive Data Redacted ***"

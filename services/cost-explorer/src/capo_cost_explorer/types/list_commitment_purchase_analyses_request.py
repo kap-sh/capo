@@ -29,13 +29,13 @@ class ListCommitmentPurchaseAnalysesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCommitmentPurchaseAnalysesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCommitmentPurchaseAnalysesRequest) -> dict:
     out: dict = {}
     if "analysis_status" in value:
         import capo_cost_explorer.types.analysis_status
 
         out["AnalysisStatus"] = (
-            capo_cost_explorer.types.analysis_status.serialize_aws_json_1_1(
+            capo_cost_explorer.types.analysis_status._serialize_aws_json_1_1(
                 value["analysis_status"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: ListCommitmentPurchaseAnalysesRequest) -> dict
         import capo_cost_explorer.types.analysis_ids
 
         out["AnalysisIds"] = (
-            capo_cost_explorer.types.analysis_ids.serialize_aws_json_1_1(
+            capo_cost_explorer.types.analysis_ids._serialize_aws_json_1_1(
                 value["analysis_ids"]
             )
         )

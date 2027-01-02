@@ -9,12 +9,12 @@ CaseEditItems: TypeAlias = list["capo_security_ir.types.case_edit_item.CaseEditI
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CaseEditItems:
+def _deserialize_json(data: list) -> CaseEditItems:
     import capo_security_ir.types.case_edit_item
 
     out: CaseEditItems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_security_ir.types.case_edit_item.deserialize_json(item))
+        out.append(capo_security_ir.types.case_edit_item._deserialize_json(item))
     return out

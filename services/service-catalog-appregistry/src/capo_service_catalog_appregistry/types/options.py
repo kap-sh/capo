@@ -11,20 +11,20 @@ Options: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Options) -> list:
+def _serialize_json(value: Options) -> list:
     import capo_service_catalog_appregistry.types.association_option
 
     out: list = []
     for item in value:
         out.append(
-            capo_service_catalog_appregistry.types.association_option.serialize_json(
+            capo_service_catalog_appregistry.types.association_option._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> Options:
+def _deserialize_json(data: list) -> Options:
     import capo_service_catalog_appregistry.types.association_option
 
     out: Options = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> Options:
         if item is None:
             continue
         out.append(
-            capo_service_catalog_appregistry.types.association_option.deserialize_json(
+            capo_service_catalog_appregistry.types.association_option._deserialize_json(
                 item
             )
         )

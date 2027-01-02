@@ -18,13 +18,13 @@ class IndexFieldStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> IndexFieldStatus:
+def _deserialize_query(el: Element) -> IndexFieldStatus:
     out: IndexFieldStatus = {}  # type: ignore[typeddict-item]
     child_options = el.find("Options")
     if child_options is not None:
         import capo_cloudsearch.types.index_field
 
-        out["options"] = capo_cloudsearch.types.index_field.deserialize_query(
+        out["options"] = capo_cloudsearch.types.index_field._deserialize_query(
             child_options
         )
     else:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> IndexFieldStatus:
     if child_status is not None:
         import capo_cloudsearch.types.option_status
 
-        out["status"] = capo_cloudsearch.types.option_status.deserialize_query(
+        out["status"] = capo_cloudsearch.types.option_status._deserialize_query(
             child_status
         )
     else:

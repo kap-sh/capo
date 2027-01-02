@@ -14,22 +14,22 @@ class AbortConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbortConfig) -> dict:
+def _serialize_json(value: AbortConfig) -> dict:
     out: dict = {}
     import capo_iot.types.abort_criteria_list
 
-    out["criteriaList"] = capo_iot.types.abort_criteria_list.serialize_json(
+    out["criteriaList"] = capo_iot.types.abort_criteria_list._serialize_json(
         value["criteria_list"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AbortConfig:
+def _deserialize_json(data: dict) -> AbortConfig:
     out: AbortConfig = {}  # type: ignore[typeddict-item]
     if data.get("criteriaList") is not None:
         import capo_iot.types.abort_criteria_list
 
-        out["criteria_list"] = capo_iot.types.abort_criteria_list.deserialize_json(
+        out["criteria_list"] = capo_iot.types.abort_criteria_list._deserialize_json(
             data["criteriaList"]
         )
     else:

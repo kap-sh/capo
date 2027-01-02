@@ -14,7 +14,7 @@ class DeleteFirewallRuleGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFirewallRuleGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFirewallRuleGroupRequest) -> dict:
     out: dict = {}
     out["FirewallRuleGroupId"] = value["firewall_rule_group_id"]
     return out

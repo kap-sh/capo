@@ -20,19 +20,19 @@ class GetUnfilteredPartitionMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetUnfilteredPartitionMetadataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetUnfilteredPartitionMetadataResponse:
     out: GetUnfilteredPartitionMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Partition") is not None:
         import capo_glue.types.partition
 
-        out["partition"] = capo_glue.types.partition.deserialize_aws_json_1_1(
+        out["partition"] = capo_glue.types.partition._deserialize_aws_json_1_1(
             data["Partition"]
         )
     if data.get("AuthorizedColumns") is not None:
         import capo_glue.types.name_string_list
 
         out["authorized_columns"] = (
-            capo_glue.types.name_string_list.deserialize_aws_json_1_1(
+            capo_glue.types.name_string_list._deserialize_aws_json_1_1(
                 data["AuthorizedColumns"]
             )
         )

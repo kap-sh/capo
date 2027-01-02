@@ -48,7 +48,7 @@ class AlarmRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AlarmRecommendation:
+def _deserialize_json(data: dict) -> AlarmRecommendation:
     out: AlarmRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:
         out["recommendation_id"] = data["recommendationId"]
@@ -67,7 +67,9 @@ def deserialize_json(data: dict) -> AlarmRecommendation:
     if data.get("type") is not None:
         import capo_resiliencehub.types.alarm_type
 
-        out["type"] = capo_resiliencehub.types.alarm_type.deserialize_json(data["type"])
+        out["type"] = capo_resiliencehub.types.alarm_type._deserialize_json(
+            data["type"]
+        )
     else:
         import typing
 
@@ -78,7 +80,7 @@ def deserialize_json(data: dict) -> AlarmRecommendation:
         import capo_resiliencehub.types.recommendation_item_list
 
         out["items"] = (
-            capo_resiliencehub.types.recommendation_item_list.deserialize_json(
+            capo_resiliencehub.types.recommendation_item_list._deserialize_json(
                 data["items"]
             )
         )
@@ -88,7 +90,7 @@ def deserialize_json(data: dict) -> AlarmRecommendation:
         import capo_resiliencehub.types.app_component_name_list
 
         out["app_component_names"] = (
-            capo_resiliencehub.types.app_component_name_list.deserialize_json(
+            capo_resiliencehub.types.app_component_name_list._deserialize_json(
                 data["appComponentNames"]
             )
         )
@@ -96,7 +98,7 @@ def deserialize_json(data: dict) -> AlarmRecommendation:
         import capo_resiliencehub.types.recommendation_status
 
         out["recommendation_status"] = (
-            capo_resiliencehub.types.recommendation_status.deserialize_json(
+            capo_resiliencehub.types.recommendation_status._deserialize_json(
                 data["recommendationStatus"]
             )
         )

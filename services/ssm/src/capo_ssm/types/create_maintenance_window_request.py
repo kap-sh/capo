@@ -56,7 +56,7 @@ class CreateMaintenanceWindowRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMaintenanceWindowRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateMaintenanceWindowRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -78,11 +78,11 @@ def serialize_aws_json_1_1(value: CreateMaintenanceWindowRequest) -> dict:
     if "tags" in value:
         import capo_ssm.types.tag_list
 
-        out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_ssm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateMaintenanceWindowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMaintenanceWindowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

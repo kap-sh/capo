@@ -19,7 +19,7 @@ class ApplyArchiveRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplyArchiveRuleRequest) -> dict:
+def _serialize_json(value: ApplyArchiveRuleRequest) -> dict:
     out: dict = {}
     out["analyzerArn"] = value["analyzer_arn"]
     out["ruleName"] = value["rule_name"]

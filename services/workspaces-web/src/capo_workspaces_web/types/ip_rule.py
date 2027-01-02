@@ -17,7 +17,7 @@ class IpRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpRule) -> dict:
+def _serialize_json(value: IpRule) -> dict:
     out: dict = {}
     out["ipRange"] = value["ip_range"]
     if "description" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: IpRule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IpRule:
+def _deserialize_json(data: dict) -> IpRule:
     out: IpRule = {}  # type: ignore[typeddict-item]
     if data.get("ipRange") is not None:
         out["ip_range"] = data["ipRange"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> IpRule:
     return out
 
 
-def redact_sensitive(value: IpRule) -> dict[str, Any]:
+def _redact_sensitive(value: IpRule) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_range" in value:
         out["ip_range"] = "*** Sensitive Data Redacted ***"

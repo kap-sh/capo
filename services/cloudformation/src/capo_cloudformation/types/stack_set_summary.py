@@ -50,7 +50,7 @@ class StackSetSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackSetSummary:
+def _deserialize_query(el: Element) -> StackSetSummary:
     out: StackSetSummary = {}  # type: ignore[typeddict-item]
     child_stack_set_name = el.find("StackSetName")
     if child_stack_set_name is not None:
@@ -65,7 +65,7 @@ def deserialize_query(el: Element) -> StackSetSummary:
     if child_status is not None:
         import capo_cloudformation.types.stack_set_status
 
-        out["status"] = capo_cloudformation.types.stack_set_status.deserialize_query(
+        out["status"] = capo_cloudformation.types.stack_set_status._deserialize_query(
             child_status
         )
     child_auto_deployment = el.find("AutoDeployment")
@@ -73,7 +73,7 @@ def deserialize_query(el: Element) -> StackSetSummary:
         import capo_cloudformation.types.auto_deployment
 
         out["auto_deployment"] = (
-            capo_cloudformation.types.auto_deployment.deserialize_query(
+            capo_cloudformation.types.auto_deployment._deserialize_query(
                 child_auto_deployment
             )
         )
@@ -82,7 +82,7 @@ def deserialize_query(el: Element) -> StackSetSummary:
         import capo_cloudformation.types.permission_models
 
         out["permission_model"] = (
-            capo_cloudformation.types.permission_models.deserialize_query(
+            capo_cloudformation.types.permission_models._deserialize_query(
                 child_permission_model
             )
         )
@@ -91,7 +91,7 @@ def deserialize_query(el: Element) -> StackSetSummary:
         import capo_cloudformation.types.stack_drift_status
 
         out["drift_status"] = (
-            capo_cloudformation.types.stack_drift_status.deserialize_query(
+            capo_cloudformation.types.stack_drift_status._deserialize_query(
                 child_drift_status
             )
         )
@@ -100,7 +100,7 @@ def deserialize_query(el: Element) -> StackSetSummary:
         import capo_cloudformation.types.timestamp
 
         out["last_drift_check_timestamp"] = (
-            capo_cloudformation.types.timestamp.deserialize_query(
+            capo_cloudformation.types.timestamp._deserialize_query(
                 child_last_drift_check_timestamp
             )
         )
@@ -109,7 +109,7 @@ def deserialize_query(el: Element) -> StackSetSummary:
         import capo_cloudformation.types.managed_execution
 
         out["managed_execution"] = (
-            capo_cloudformation.types.managed_execution.deserialize_query(
+            capo_cloudformation.types.managed_execution._deserialize_query(
                 child_managed_execution
             )
         )

@@ -38,7 +38,7 @@ class AgenticContextMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgenticContextMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> AgenticContextMetadata:
     out: AgenticContextMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticContextMetadata:
         import capo_workspaces.types.agentic_context_type
 
         out["context_type"] = (
-            capo_workspaces.types.agentic_context_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_context_type._deserialize_aws_json_1_1(
                 data["ContextType"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticContextMetadata:
     if data.get("CreatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created_at"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticContextMetadata:
     if data.get("UpdatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["updated_at"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticContextMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticContextMetadata:
+def _deserialize_cbor(data: dict) -> AgenticContextMetadata:
     out: AgenticContextMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -110,7 +110,7 @@ def deserialize_cbor(data: dict) -> AgenticContextMetadata:
         import capo_workspaces.types.agentic_context_type
 
         out["context_type"] = (
-            capo_workspaces.types.agentic_context_type.deserialize_cbor(
+            capo_workspaces.types.agentic_context_type._deserialize_cbor(
                 data["ContextType"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_cbor(data: dict) -> AgenticContextMetadata:
     if data.get("CreatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created_at"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     else:
@@ -139,7 +139,7 @@ def deserialize_cbor(data: dict) -> AgenticContextMetadata:
     if data.get("UpdatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["updated_at"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["UpdatedAt"]
         )
     else:

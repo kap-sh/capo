@@ -11,18 +11,18 @@ ClusterKubernetesTaints: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterKubernetesTaints) -> list:
+def _serialize_aws_json_1_1(value: ClusterKubernetesTaints) -> list:
     import capo_sagemaker.types.cluster_kubernetes_taint
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.cluster_kubernetes_taint.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.cluster_kubernetes_taint._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ClusterKubernetesTaints:
+def _deserialize_aws_json_1_1(data: list) -> ClusterKubernetesTaints:
     import capo_sagemaker.types.cluster_kubernetes_taint
 
     out: ClusterKubernetesTaints = []
@@ -30,6 +30,8 @@ def deserialize_aws_json_1_1(data: list) -> ClusterKubernetesTaints:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.cluster_kubernetes_taint.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.cluster_kubernetes_taint._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

@@ -52,14 +52,14 @@ class GetProfileRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProfileRecommendationsRequest) -> dict:
+def _serialize_json(value: GetProfileRecommendationsRequest) -> dict:
     out: dict = {}
     out["RecommenderName"] = value["recommender_name"]
     if "context" in value:
         import capo_customer_profiles.types.recommender_context
 
         out["Context"] = (
-            capo_customer_profiles.types.recommender_context.serialize_json(
+            capo_customer_profiles.types.recommender_context._serialize_json(
                 value["context"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: GetProfileRecommendationsRequest) -> dict:
         import capo_customer_profiles.types.recommender_filters
 
         out["RecommenderFilters"] = (
-            capo_customer_profiles.types.recommender_filters.serialize_json(
+            capo_customer_profiles.types.recommender_filters._serialize_json(
                 value["recommender_filters"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: GetProfileRecommendationsRequest) -> dict:
         import capo_customer_profiles.types.recommender_promotional_filters
 
         out["RecommenderPromotionalFilters"] = (
-            capo_customer_profiles.types.recommender_promotional_filters.serialize_json(
+            capo_customer_profiles.types.recommender_promotional_filters._serialize_json(
                 value["recommender_promotional_filters"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: GetProfileRecommendationsRequest) -> dict:
         import capo_customer_profiles.types.candidate_id_list
 
         out["CandidateIds"] = (
-            capo_customer_profiles.types.candidate_id_list.serialize_json(
+            capo_customer_profiles.types.candidate_id_list._serialize_json(
                 value["candidate_ids"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: GetProfileRecommendationsRequest) -> dict:
         import capo_customer_profiles.types.metadata_config
 
         out["MetadataConfig"] = (
-            capo_customer_profiles.types.metadata_config.serialize_json(
+            capo_customer_profiles.types.metadata_config._serialize_json(
                 value["metadata_config"]
             )
         )
@@ -101,14 +101,14 @@ def serialize_json(value: GetProfileRecommendationsRequest) -> dict:
         import capo_customer_profiles.types.recommendation_diversity_config
 
         out["DiversityConfig"] = (
-            capo_customer_profiles.types.recommendation_diversity_config.serialize_json(
+            capo_customer_profiles.types.recommendation_diversity_config._serialize_json(
                 value["diversity_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetProfileRecommendationsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetProfileRecommendationsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "context" in value:
         out["context"] = "*** Sensitive Data Redacted ***"
@@ -116,7 +116,7 @@ def redact_sensitive(value: GetProfileRecommendationsRequest) -> dict[str, Any]:
         import capo_customer_profiles.types.recommender_filters
 
         out["recommender_filters"] = (
-            capo_customer_profiles.types.recommender_filters.redact_sensitive(
+            capo_customer_profiles.types.recommender_filters._redact_sensitive(
                 value["recommender_filters"]
             )
         )
@@ -124,7 +124,7 @@ def redact_sensitive(value: GetProfileRecommendationsRequest) -> dict[str, Any]:
         import capo_customer_profiles.types.recommender_promotional_filters
 
         out["recommender_promotional_filters"] = (
-            capo_customer_profiles.types.recommender_promotional_filters.redact_sensitive(
+            capo_customer_profiles.types.recommender_promotional_filters._redact_sensitive(
                 value["recommender_promotional_filters"]
             )
         )

@@ -18,12 +18,12 @@ class Span(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Span:
+def _deserialize_json(data: dict) -> Span:
     out: Span = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:
         import capo_accessanalyzer.types.position
 
-        out["start"] = capo_accessanalyzer.types.position.deserialize_json(
+        out["start"] = capo_accessanalyzer.types.position._deserialize_json(
             data["start"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> Span:
     if data.get("end") is not None:
         import capo_accessanalyzer.types.position
 
-        out["end"] = capo_accessanalyzer.types.position.deserialize_json(data["end"])
+        out["end"] = capo_accessanalyzer.types.position._deserialize_json(data["end"])
     else:
         raise DeserializationError("Span.end required")
     return out

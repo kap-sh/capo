@@ -23,7 +23,7 @@ class RetryPolicy(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetryPolicy) -> dict:
+def _serialize_cbor(value: RetryPolicy) -> dict:
     out: dict = {}
     if "max_retry_attempts" in value:
         out["MaxRetryAttempts"] = value["max_retry_attempts"]
@@ -32,13 +32,13 @@ def serialize_cbor(value: RetryPolicy) -> dict:
     if "retry_strategy" in value:
         import capo_eventbridgev2.types.retry_strategy
 
-        out["RetryStrategy"] = capo_eventbridgev2.types.retry_strategy.serialize_cbor(
+        out["RetryStrategy"] = capo_eventbridgev2.types.retry_strategy._serialize_cbor(
             value["retry_strategy"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RetryPolicy:
+def _deserialize_cbor(data: dict) -> RetryPolicy:
     out: RetryPolicy = {}  # type: ignore[typeddict-item]
     if data.get("MaxRetryAttempts") is not None:
         out["max_retry_attempts"] = data["MaxRetryAttempts"]
@@ -48,7 +48,7 @@ def deserialize_cbor(data: dict) -> RetryPolicy:
         import capo_eventbridgev2.types.retry_strategy
 
         out["retry_strategy"] = (
-            capo_eventbridgev2.types.retry_strategy.deserialize_cbor(
+            capo_eventbridgev2.types.retry_strategy._deserialize_cbor(
                 data["RetryStrategy"]
             )
         )

@@ -14,13 +14,13 @@ class FieldsForThemeGeneration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FieldsForThemeGeneration) -> dict:
+def _serialize_aws_json_1_1(value: FieldsForThemeGeneration) -> dict:
     out: dict = {}
     out["itemName"] = value["item_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FieldsForThemeGeneration:
+def _deserialize_aws_json_1_1(data: dict) -> FieldsForThemeGeneration:
     out: FieldsForThemeGeneration = {}  # type: ignore[typeddict-item]
     if data.get("itemName") is not None:
         out["item_name"] = data["itemName"]

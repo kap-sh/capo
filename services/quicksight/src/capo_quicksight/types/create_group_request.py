@@ -23,7 +23,7 @@ class CreateGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGroupRequest) -> dict:
+def _serialize_json(value: CreateGroupRequest) -> dict:
     out: dict = {}
     out["GroupName"] = value["group_name"]
     if "description" in value:

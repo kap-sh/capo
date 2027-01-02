@@ -36,7 +36,7 @@ DelegationTarget: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DelegationTarget) -> dict:
+def _serialize_aws_json_1_0(value: DelegationTarget) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DelegationTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: DelegationTarget) -> dict:
         import capo_coda.types.organization_target
 
         return {
-            "Organization": capo_coda.types.organization_target.serialize_aws_json_1_0(
+            "Organization": capo_coda.types.organization_target._serialize_aws_json_1_0(
                 value["Organization"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: DelegationTarget) -> dict:
         import capo_coda.types.organizational_units_target
 
         return {
-            "OrganizationalUnits": capo_coda.types.organizational_units_target.serialize_aws_json_1_0(
+            "OrganizationalUnits": capo_coda.types.organizational_units_target._serialize_aws_json_1_0(
                 value["OrganizationalUnits"]
             )
         }
@@ -63,14 +63,14 @@ def serialize_aws_json_1_0(value: DelegationTarget) -> dict:
         raise SerializationError("DelegationTarget: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> DelegationTarget:
+def _deserialize_aws_json_1_0(data: dict) -> DelegationTarget:
     if data.get("Account") is not None:
         return {"Account": data["Account"]}
     elif data.get("Organization") is not None:
         import capo_coda.types.organization_target
 
         return {
-            "Organization": capo_coda.types.organization_target.deserialize_aws_json_1_0(
+            "Organization": capo_coda.types.organization_target._deserialize_aws_json_1_0(
                 data["Organization"]
             )
         }
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> DelegationTarget:
         import capo_coda.types.organizational_units_target
 
         return {
-            "OrganizationalUnits": capo_coda.types.organizational_units_target.deserialize_aws_json_1_0(
+            "OrganizationalUnits": capo_coda.types.organizational_units_target._deserialize_aws_json_1_0(
                 data["OrganizationalUnits"]
             )
         }

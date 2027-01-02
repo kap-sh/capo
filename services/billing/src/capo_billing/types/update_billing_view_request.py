@@ -25,7 +25,7 @@ class UpdateBillingViewRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateBillingViewRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateBillingViewRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "name" in value:
@@ -36,14 +36,14 @@ def serialize_aws_json_1_0(value: UpdateBillingViewRequest) -> dict:
         import capo_billing.types.expression
 
         out["dataFilterExpression"] = (
-            capo_billing.types.expression.serialize_aws_json_1_0(
+            capo_billing.types.expression._serialize_aws_json_1_0(
                 value["data_filter_expression"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateBillingViewRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBillingViewRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

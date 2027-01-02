@@ -29,14 +29,14 @@ class ExternalEvaluation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExternalEvaluation) -> dict:
+def _serialize_aws_json_1_1(value: ExternalEvaluation) -> dict:
     out: dict = {}
     out["ComplianceResourceType"] = value["compliance_resource_type"]
     out["ComplianceResourceId"] = value["compliance_resource_id"]
     import capo_config_service.types.compliance_type
 
     out["ComplianceType"] = (
-        capo_config_service.types.compliance_type.serialize_aws_json_1_1(
+        capo_config_service.types.compliance_type._serialize_aws_json_1_1(
             value["compliance_type"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: ExternalEvaluation) -> dict:
     import capo_config_service.types.ordering_timestamp
 
     out["OrderingTimestamp"] = (
-        capo_config_service.types.ordering_timestamp.serialize_aws_json_1_1(
+        capo_config_service.types.ordering_timestamp._serialize_aws_json_1_1(
             value["ordering_timestamp"]
         )
     )

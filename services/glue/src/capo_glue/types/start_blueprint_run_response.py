@@ -14,7 +14,7 @@ class StartBlueprintRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartBlueprintRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartBlueprintRunResponse:
     out: StartBlueprintRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("RunId") is not None:
         out["run_id"] = data["RunId"]

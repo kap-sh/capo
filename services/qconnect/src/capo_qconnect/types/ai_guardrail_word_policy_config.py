@@ -21,32 +21,32 @@ class AIGuardrailWordPolicyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIGuardrailWordPolicyConfig) -> dict:
+def _serialize_json(value: AIGuardrailWordPolicyConfig) -> dict:
     out: dict = {}
     if "words_config" in value:
         import capo_qconnect.types.guardrail_words_config
 
-        out["wordsConfig"] = capo_qconnect.types.guardrail_words_config.serialize_json(
+        out["wordsConfig"] = capo_qconnect.types.guardrail_words_config._serialize_json(
             value["words_config"]
         )
     if "managed_word_lists_config" in value:
         import capo_qconnect.types.guardrail_managed_word_lists_config
 
         out["managedWordListsConfig"] = (
-            capo_qconnect.types.guardrail_managed_word_lists_config.serialize_json(
+            capo_qconnect.types.guardrail_managed_word_lists_config._serialize_json(
                 value["managed_word_lists_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AIGuardrailWordPolicyConfig:
+def _deserialize_json(data: dict) -> AIGuardrailWordPolicyConfig:
     out: AIGuardrailWordPolicyConfig = {}  # type: ignore[typeddict-item]
     if data.get("wordsConfig") is not None:
         import capo_qconnect.types.guardrail_words_config
 
         out["words_config"] = (
-            capo_qconnect.types.guardrail_words_config.deserialize_json(
+            capo_qconnect.types.guardrail_words_config._deserialize_json(
                 data["wordsConfig"]
             )
         )
@@ -54,20 +54,20 @@ def deserialize_json(data: dict) -> AIGuardrailWordPolicyConfig:
         import capo_qconnect.types.guardrail_managed_word_lists_config
 
         out["managed_word_lists_config"] = (
-            capo_qconnect.types.guardrail_managed_word_lists_config.deserialize_json(
+            capo_qconnect.types.guardrail_managed_word_lists_config._deserialize_json(
                 data["managedWordListsConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AIGuardrailWordPolicyConfig) -> dict[str, Any]:
+def _redact_sensitive(value: AIGuardrailWordPolicyConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "words_config" in value:
         import capo_qconnect.types.guardrail_words_config
 
         out["words_config"] = (
-            capo_qconnect.types.guardrail_words_config.redact_sensitive(
+            capo_qconnect.types.guardrail_words_config._redact_sensitive(
                 value["words_config"]
             )
         )
@@ -75,7 +75,7 @@ def redact_sensitive(value: AIGuardrailWordPolicyConfig) -> dict[str, Any]:
         import capo_qconnect.types.guardrail_managed_word_lists_config
 
         out["managed_word_lists_config"] = (
-            capo_qconnect.types.guardrail_managed_word_lists_config.redact_sensitive(
+            capo_qconnect.types.guardrail_managed_word_lists_config._redact_sensitive(
                 value["managed_word_lists_config"]
             )
         )

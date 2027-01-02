@@ -16,12 +16,12 @@ class DescribeRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeRuleResponse:
+def _deserialize_json(data: dict) -> DescribeRuleResponse:
     out: DescribeRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rule") is not None:
         import capo_connect.types.rule
 
-        out["rule"] = capo_connect.types.rule.deserialize_json(data["Rule"])
+        out["rule"] = capo_connect.types.rule._deserialize_json(data["Rule"])
     else:
         raise DeserializationError("DescribeRuleResponse.rule required")
     return out

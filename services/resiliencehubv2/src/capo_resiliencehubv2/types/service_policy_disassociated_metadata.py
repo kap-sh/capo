@@ -27,7 +27,7 @@ class ServicePolicyDisassociatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServicePolicyDisassociatedMetadata:
+def _deserialize_json(data: dict) -> ServicePolicyDisassociatedMetadata:
     out: ServicePolicyDisassociatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:
         out["policy_name"] = data["policyName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ServicePolicyDisassociatedMetadata:
         import capo_resiliencehubv2.types.policy_value_source
 
         out["policy_source"] = (
-            capo_resiliencehubv2.types.policy_value_source.deserialize_json(
+            capo_resiliencehubv2.types.policy_value_source._deserialize_json(
                 data["policySource"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ServicePolicyDisassociatedMetadata:
         import capo_resiliencehubv2.types.policy_disassociation_reason
 
         out["reason"] = (
-            capo_resiliencehubv2.types.policy_disassociation_reason.deserialize_json(
+            capo_resiliencehubv2.types.policy_disassociation_reason._deserialize_json(
                 data["reason"]
             )
         )

@@ -17,13 +17,13 @@ class ListTapePoolsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTapePoolsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListTapePoolsOutput:
     out: ListTapePoolsOutput = {}  # type: ignore[typeddict-item]
     if data.get("PoolInfos") is not None:
         import capo_storage_gateway.types.pool_infos
 
         out["pool_infos"] = (
-            capo_storage_gateway.types.pool_infos.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.pool_infos._deserialize_aws_json_1_1(
                 data["PoolInfos"]
             )
         )

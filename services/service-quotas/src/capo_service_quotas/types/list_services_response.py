@@ -19,7 +19,7 @@ class ListServicesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListServicesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListServicesResponse:
     out: ListServicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListServicesResponse:
         import capo_service_quotas.types.service_info_list_definition
 
         out["services"] = (
-            capo_service_quotas.types.service_info_list_definition.deserialize_aws_json_1_1(
+            capo_service_quotas.types.service_info_list_definition._deserialize_aws_json_1_1(
                 data["Services"]
             )
         )

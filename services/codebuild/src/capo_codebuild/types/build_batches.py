@@ -9,24 +9,24 @@ BuildBatches: TypeAlias = list["capo_codebuild.types.build_batch.BuildBatch"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BuildBatches:
+def _deserialize_aws_json_1_1(data: list) -> BuildBatches:
     import capo_codebuild.types.build_batch
 
     out: BuildBatches = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.build_batch.deserialize_aws_json_1_1(item))
+        out.append(capo_codebuild.types.build_batch._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BuildBatches:
+def _deserialize_cbor(data: list) -> BuildBatches:
     import capo_codebuild.types.build_batch
 
     out: BuildBatches = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.build_batch.deserialize_cbor(item))
+        out.append(capo_codebuild.types.build_batch._deserialize_cbor(item))
     return out

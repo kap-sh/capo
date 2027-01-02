@@ -17,14 +17,14 @@ class DescribeClustersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeClustersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeClustersResponse:
     out: DescribeClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Clusters") is not None:
         import capo_dax.types.cluster_list
 
-        out["clusters"] = capo_dax.types.cluster_list.deserialize_aws_json_1_1(
+        out["clusters"] = capo_dax.types.cluster_list._deserialize_aws_json_1_1(
             data["Clusters"]
         )
     return out

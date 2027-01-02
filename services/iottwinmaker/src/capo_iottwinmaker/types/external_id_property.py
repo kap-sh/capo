@@ -11,14 +11,14 @@ ExternalIdProperty: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ExternalIdProperty) -> dict:
+def _serialize_json(input_to_serialize: ExternalIdProperty) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> ExternalIdProperty:
+def _deserialize_json(data: dict) -> ExternalIdProperty:
     out: ExternalIdProperty = {}
     for key, value in data.items():
         if value is None:

@@ -40,7 +40,7 @@ class SearchProvisionedProductsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchProvisionedProductsInput) -> dict:
+def _serialize_aws_json_1_1(value: SearchProvisionedProductsInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: SearchProvisionedProductsInput) -> dict:
         import capo_service_catalog.types.access_level_filter
 
         out["AccessLevelFilter"] = (
-            capo_service_catalog.types.access_level_filter.serialize_aws_json_1_1(
+            capo_service_catalog.types.access_level_filter._serialize_aws_json_1_1(
                 value["access_level_filter"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: SearchProvisionedProductsInput) -> dict:
         import capo_service_catalog.types.provisioned_product_filters
 
         out["Filters"] = (
-            capo_service_catalog.types.provisioned_product_filters.serialize_aws_json_1_1(
+            capo_service_catalog.types.provisioned_product_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -65,8 +65,10 @@ def serialize_aws_json_1_1(value: SearchProvisionedProductsInput) -> dict:
     if "sort_order" in value:
         import capo_service_catalog.types.sort_order
 
-        out["SortOrder"] = capo_service_catalog.types.sort_order.serialize_aws_json_1_1(
-            value["sort_order"]
+        out["SortOrder"] = (
+            capo_service_catalog.types.sort_order._serialize_aws_json_1_1(
+                value["sort_order"]
+            )
         )
     if "page_size" in value:
         out["PageSize"] = value["page_size"]
@@ -76,7 +78,7 @@ def serialize_aws_json_1_1(value: SearchProvisionedProductsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchProvisionedProductsInput) -> dict:
+def _serialize_cbor(value: SearchProvisionedProductsInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -84,7 +86,7 @@ def serialize_cbor(value: SearchProvisionedProductsInput) -> dict:
         import capo_service_catalog.types.access_level_filter
 
         out["AccessLevelFilter"] = (
-            capo_service_catalog.types.access_level_filter.serialize_cbor(
+            capo_service_catalog.types.access_level_filter._serialize_cbor(
                 value["access_level_filter"]
             )
         )
@@ -92,7 +94,7 @@ def serialize_cbor(value: SearchProvisionedProductsInput) -> dict:
         import capo_service_catalog.types.provisioned_product_filters
 
         out["Filters"] = (
-            capo_service_catalog.types.provisioned_product_filters.serialize_cbor(
+            capo_service_catalog.types.provisioned_product_filters._serialize_cbor(
                 value["filters"]
             )
         )
@@ -101,7 +103,7 @@ def serialize_cbor(value: SearchProvisionedProductsInput) -> dict:
     if "sort_order" in value:
         import capo_service_catalog.types.sort_order
 
-        out["SortOrder"] = capo_service_catalog.types.sort_order.serialize_cbor(
+        out["SortOrder"] = capo_service_catalog.types.sort_order._serialize_cbor(
             value["sort_order"]
         )
     if "page_size" in value:

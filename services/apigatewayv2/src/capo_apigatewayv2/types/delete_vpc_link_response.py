@@ -8,6 +8,6 @@ class DeleteVpcLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteVpcLinkResponse:
+def _deserialize_json(data: dict) -> DeleteVpcLinkResponse:
     out: DeleteVpcLinkResponse = {}  # type: ignore[typeddict-item]
     return out

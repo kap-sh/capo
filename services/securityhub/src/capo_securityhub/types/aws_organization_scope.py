@@ -20,7 +20,7 @@ class AwsOrganizationScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsOrganizationScope) -> dict:
+def _serialize_json(value: AwsOrganizationScope) -> dict:
     out: dict = {}
     if "organization_id" in value:
         out["OrganizationId"] = value["organization_id"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsOrganizationScope) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsOrganizationScope:
+def _deserialize_json(data: dict) -> AwsOrganizationScope:
     out: AwsOrganizationScope = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:
         out["organization_id"] = data["OrganizationId"]

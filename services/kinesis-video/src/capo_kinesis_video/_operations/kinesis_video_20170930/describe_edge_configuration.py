@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_kinesis_video.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_kinesis_video.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ClientLimitExceededException":
-            raise capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException.from_json(
+            raise capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException._from_json(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_kinesis_video.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_kinesis_video.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_kinesis_video.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_kinesis_video.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "StreamEdgeConfigurationNotFoundException":
-            raise capo_kinesis_video.errors.stream_edge_configuration_not_found_exception.StreamEdgeConfigurationNotFoundException.from_json(
+            raise capo_kinesis_video.errors.stream_edge_configuration_not_found_exception.StreamEdgeConfigurationNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_kinesis_video.types.describe_edge_configuration_output.DescribeEdgeConfigurationOutput:
-    out: capo_kinesis_video.types.describe_edge_configuration_output.DescribeEdgeConfigurationOutput = capo_kinesis_video.types.describe_edge_configuration_output.deserialize_json(
+    out: capo_kinesis_video.types.describe_edge_configuration_output.DescribeEdgeConfigurationOutput = capo_kinesis_video.types.describe_edge_configuration_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -72,7 +72,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kinesis_video.types.describe_edge_configuration_output.DescribeEdgeConfigurationOutput:
-    out: capo_kinesis_video.types.describe_edge_configuration_output.DescribeEdgeConfigurationOutput = capo_kinesis_video.types.describe_edge_configuration_output.deserialize_json(
+    out: capo_kinesis_video.types.describe_edge_configuration_output.DescribeEdgeConfigurationOutput = capo_kinesis_video.types.describe_edge_configuration_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -122,7 +122,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_kinesis_video.types.describe_edge_configuration_input.serialize_json(
+        capo_kinesis_video.types.describe_edge_configuration_input._serialize_json(
             input_
         ),
         allow_nan=False,

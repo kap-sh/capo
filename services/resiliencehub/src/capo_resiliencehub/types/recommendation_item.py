@@ -40,7 +40,7 @@ class RecommendationItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationItem:
+def _deserialize_json(data: dict) -> RecommendationItem:
     out: RecommendationItem = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:
         out["resource_id"] = data["resourceId"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> RecommendationItem:
         import capo_resiliencehub.types.exclude_recommendation_reason
 
         out["exclude_reason"] = (
-            capo_resiliencehub.types.exclude_recommendation_reason.deserialize_json(
+            capo_resiliencehub.types.exclude_recommendation_reason._deserialize_json(
                 data["excludeReason"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> RecommendationItem:
         import capo_resiliencehub.types.experiment
 
         out["latest_discovered_experiment"] = (
-            capo_resiliencehub.types.experiment.deserialize_json(
+            capo_resiliencehub.types.experiment._deserialize_json(
                 data["latestDiscoveredExperiment"]
             )
         )
     if data.get("discoveredAlarm") is not None:
         import capo_resiliencehub.types.alarm
 
-        out["discovered_alarm"] = capo_resiliencehub.types.alarm.deserialize_json(
+        out["discovered_alarm"] = capo_resiliencehub.types.alarm._deserialize_json(
             data["discoveredAlarm"]
         )
     return out

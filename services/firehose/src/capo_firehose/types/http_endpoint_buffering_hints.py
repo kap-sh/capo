@@ -21,7 +21,7 @@ class HttpEndpointBufferingHints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpEndpointBufferingHints) -> dict:
+def _serialize_aws_json_1_1(value: HttpEndpointBufferingHints) -> dict:
     out: dict = {}
     if "size_in_m_bs" in value:
         out["SizeInMBs"] = value["size_in_m_bs"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: HttpEndpointBufferingHints) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HttpEndpointBufferingHints:
+def _deserialize_aws_json_1_1(data: dict) -> HttpEndpointBufferingHints:
     out: HttpEndpointBufferingHints = {}  # type: ignore[typeddict-item]
     if data.get("SizeInMBs") is not None:
         out["size_in_m_bs"] = data["SizeInMBs"]

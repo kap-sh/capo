@@ -16,13 +16,13 @@ class ListSearchResultExportJobsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSearchResultExportJobsOutput:
+def _deserialize_json(data: dict) -> ListSearchResultExportJobsOutput:
     out: ListSearchResultExportJobsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobs") is not None:
         import capo_backupsearch.types.export_job_summaries
 
         out["export_jobs"] = (
-            capo_backupsearch.types.export_job_summaries.deserialize_json(
+            capo_backupsearch.types.export_job_summaries._deserialize_json(
                 data["ExportJobs"]
             )
         )

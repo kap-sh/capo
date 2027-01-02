@@ -53,7 +53,7 @@ class ReservedDBInstance(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedDBInstance:
+def _deserialize_query(el: Element) -> ReservedDBInstance:
     out: ReservedDBInstance = {}  # type: ignore[typeddict-item]
     child_reserved_db_instance_id = el.find("ReservedDBInstanceId")
     if child_reserved_db_instance_id is not None:
@@ -70,7 +70,7 @@ def deserialize_query(el: Element) -> ReservedDBInstance:
     if child_start_time is not None:
         import capo_rds.types.t_stamp
 
-        out["start_time"] = capo_rds.types.t_stamp.deserialize_query(child_start_time)
+        out["start_time"] = capo_rds.types.t_stamp._deserialize_query(child_start_time)
     child_duration = el.find("Duration")
     if child_duration is not None:
         out["duration"] = int(child_duration.text or "")
@@ -103,7 +103,7 @@ def deserialize_query(el: Element) -> ReservedDBInstance:
         import capo_rds.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_rds.types.recurring_charge_list.deserialize_query(
+            capo_rds.types.recurring_charge_list._deserialize_query(
                 child_recurring_charges
             )
         )

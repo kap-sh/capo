@@ -40,13 +40,13 @@ class CountsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CountsSummary:
+def _deserialize_aws_json_1_0(data: dict) -> CountsSummary:
     out: CountsSummary = {}  # type: ignore[typeddict-item]
     if data.get("components") is not None:
         import capo_proton.types.resource_counts_summary
 
         out["components"] = (
-            capo_proton.types.resource_counts_summary.deserialize_aws_json_1_0(
+            capo_proton.types.resource_counts_summary._deserialize_aws_json_1_0(
                 data["components"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> CountsSummary:
         import capo_proton.types.resource_counts_summary
 
         out["environments"] = (
-            capo_proton.types.resource_counts_summary.deserialize_aws_json_1_0(
+            capo_proton.types.resource_counts_summary._deserialize_aws_json_1_0(
                 data["environments"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> CountsSummary:
         import capo_proton.types.resource_counts_summary
 
         out["environment_templates"] = (
-            capo_proton.types.resource_counts_summary.deserialize_aws_json_1_0(
+            capo_proton.types.resource_counts_summary._deserialize_aws_json_1_0(
                 data["environmentTemplates"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> CountsSummary:
         import capo_proton.types.resource_counts_summary
 
         out["service_instances"] = (
-            capo_proton.types.resource_counts_summary.deserialize_aws_json_1_0(
+            capo_proton.types.resource_counts_summary._deserialize_aws_json_1_0(
                 data["serviceInstances"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> CountsSummary:
         import capo_proton.types.resource_counts_summary
 
         out["services"] = (
-            capo_proton.types.resource_counts_summary.deserialize_aws_json_1_0(
+            capo_proton.types.resource_counts_summary._deserialize_aws_json_1_0(
                 data["services"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> CountsSummary:
         import capo_proton.types.resource_counts_summary
 
         out["service_templates"] = (
-            capo_proton.types.resource_counts_summary.deserialize_aws_json_1_0(
+            capo_proton.types.resource_counts_summary._deserialize_aws_json_1_0(
                 data["serviceTemplates"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(data: dict) -> CountsSummary:
         import capo_proton.types.resource_counts_summary
 
         out["pipelines"] = (
-            capo_proton.types.resource_counts_summary.deserialize_aws_json_1_0(
+            capo_proton.types.resource_counts_summary._deserialize_aws_json_1_0(
                 data["pipelines"]
             )
         )

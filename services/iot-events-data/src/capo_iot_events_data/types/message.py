@@ -23,17 +23,19 @@ class Message(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Message) -> dict:
+def _serialize_json(value: Message) -> dict:
     out: dict = {}
     out["messageId"] = value["message_id"]
     out["inputName"] = value["input_name"]
     import capo_iot_events_data.types.payload
 
-    out["payload"] = capo_iot_events_data.types.payload.serialize_json(value["payload"])
+    out["payload"] = capo_iot_events_data.types.payload._serialize_json(
+        value["payload"]
+    )
     if "timestamp" in value:
         import capo_iot_events_data.types.timestamp_value
 
-        out["timestamp"] = capo_iot_events_data.types.timestamp_value.serialize_json(
+        out["timestamp"] = capo_iot_events_data.types.timestamp_value._serialize_json(
             value["timestamp"]
         )
     return out

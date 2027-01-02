@@ -8,6 +8,6 @@ class StopQueryMonitorTopContributorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopQueryMonitorTopContributorsOutput:
+def _deserialize_json(data: dict) -> StopQueryMonitorTopContributorsOutput:
     out: StopQueryMonitorTopContributorsOutput = {}  # type: ignore[typeddict-item]
     return out

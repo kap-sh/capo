@@ -19,7 +19,7 @@ class AutoMLCandidateGenerationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLCandidateGenerationConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLCandidateGenerationConfig) -> dict:
     out: dict = {}
     if "feature_specification_s3_uri" in value:
         out["FeatureSpecificationS3Uri"] = value["feature_specification_s3_uri"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: AutoMLCandidateGenerationConfig) -> dict:
         import capo_sagemaker.types.auto_ml_algorithms_config
 
         out["AlgorithmsConfig"] = (
-            capo_sagemaker.types.auto_ml_algorithms_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_algorithms_config._serialize_aws_json_1_1(
                 value["algorithms_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLCandidateGenerationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLCandidateGenerationConfig:
     out: AutoMLCandidateGenerationConfig = {}  # type: ignore[typeddict-item]
     if data.get("FeatureSpecificationS3Uri") is not None:
         out["feature_specification_s3_uri"] = data["FeatureSpecificationS3Uri"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLCandidateGenerationConfig:
         import capo_sagemaker.types.auto_ml_algorithms_config
 
         out["algorithms_config"] = (
-            capo_sagemaker.types.auto_ml_algorithms_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_algorithms_config._deserialize_aws_json_1_1(
                 data["AlgorithmsConfig"]
             )
         )

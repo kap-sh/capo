@@ -30,12 +30,12 @@ ReportOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReportOutput:
+def _deserialize_json(data: dict) -> ReportOutput:
     if data.get("s3ReportOutput") is not None:
         import capo_resiliencehubv2.types.s3_report_output
 
         return {
-            "s3ReportOutput": capo_resiliencehubv2.types.s3_report_output.deserialize_json(
+            "s3ReportOutput": capo_resiliencehubv2.types.s3_report_output._deserialize_json(
                 data["s3ReportOutput"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ReportOutput:
         import capo_resiliencehubv2.types.failed_report_output
 
         return {
-            "failedReportOutput": capo_resiliencehubv2.types.failed_report_output.deserialize_json(
+            "failedReportOutput": capo_resiliencehubv2.types.failed_report_output._deserialize_json(
                 data["failedReportOutput"]
             )
         }

@@ -57,7 +57,7 @@ class BoxConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BoxConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: BoxConfiguration) -> dict:
     out: dict = {}
     out["EnterpriseId"] = value["enterprise_id"]
     out["SecretArn"] = value["secret_arn"]
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: BoxConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["FileFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["file_field_mappings"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: BoxConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["TaskFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["task_field_mappings"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: BoxConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["CommentFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["comment_field_mappings"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: BoxConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["WebLinkFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["web_link_field_mappings"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: BoxConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["InclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["inclusion_patterns"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_aws_json_1_1(value: BoxConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclusion_patterns"]
             )
         )
@@ -117,14 +117,14 @@ def serialize_aws_json_1_1(value: BoxConfiguration) -> dict:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_kendra.types.data_source_vpc_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BoxConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> BoxConfiguration:
     out: BoxConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EnterpriseId") is not None:
         out["enterprise_id"] = data["EnterpriseId"]
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_1(data: dict) -> BoxConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["file_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["FileFieldMappings"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> BoxConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["task_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["TaskFieldMappings"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> BoxConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["comment_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["CommentFieldMappings"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> BoxConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["web_link_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["WebLinkFieldMappings"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_aws_json_1_1(data: dict) -> BoxConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["inclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["InclusionPatterns"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_aws_json_1_1(data: dict) -> BoxConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExclusionPatterns"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_aws_json_1_1(data: dict) -> BoxConfiguration:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_kendra.types.data_source_vpc_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._deserialize_aws_json_1_1(
                 data["VpcConfiguration"]
             )
         )

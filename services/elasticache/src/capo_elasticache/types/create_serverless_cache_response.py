@@ -18,14 +18,14 @@ class CreateServerlessCacheResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateServerlessCacheResponse:
+def _deserialize_query(el: Element) -> CreateServerlessCacheResponse:
     out: CreateServerlessCacheResponse = {}  # type: ignore[typeddict-item]
     child_serverless_cache = el.find("ServerlessCache")
     if child_serverless_cache is not None:
         import capo_elasticache.types.serverless_cache
 
         out["serverless_cache"] = (
-            capo_elasticache.types.serverless_cache.deserialize_query(
+            capo_elasticache.types.serverless_cache._deserialize_query(
                 child_serverless_cache
             )
         )

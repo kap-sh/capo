@@ -16,13 +16,13 @@ class UpdateDeploymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDeploymentOutput:
+def _deserialize_json(data: dict) -> UpdateDeploymentOutput:
     out: UpdateDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("deployment") is not None:
         import capo_launch_wizard.types.deployment_data_summary
 
         out["deployment"] = (
-            capo_launch_wizard.types.deployment_data_summary.deserialize_json(
+            capo_launch_wizard.types.deployment_data_summary._deserialize_json(
                 data["deployment"]
             )
         )

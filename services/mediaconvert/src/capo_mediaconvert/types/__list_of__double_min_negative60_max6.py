@@ -11,7 +11,7 @@ __listOf__doubleMinNegative60Max6: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOf__doubleMinNegative60Max6) -> list:
+def _serialize_json(value: __listOf__doubleMinNegative60Max6) -> list:
     return [
         (
             "NaN"
@@ -26,5 +26,5 @@ def serialize_json(value: __listOf__doubleMinNegative60Max6) -> list:
     ]
 
 
-def deserialize_json(data: list) -> __listOf__doubleMinNegative60Max6:
+def _deserialize_json(data: list) -> __listOf__doubleMinNegative60Max6:
     return [float(item) for item in data if item is not None]

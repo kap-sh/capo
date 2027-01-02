@@ -47,7 +47,7 @@ class StartVectorEnrichmentJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartVectorEnrichmentJobOutput:
+def _deserialize_json(data: dict) -> StartVectorEnrichmentJobOutput:
     out: StartVectorEnrichmentJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> StartVectorEnrichmentJobOutput:
         import capo_sagemaker_geospatial.types.vector_enrichment_job_input_config
 
         out["input_config"] = (
-            capo_sagemaker_geospatial.types.vector_enrichment_job_input_config.deserialize_json(
+            capo_sagemaker_geospatial.types.vector_enrichment_job_input_config._deserialize_json(
                 data["InputConfig"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> StartVectorEnrichmentJobOutput:
         import capo_sagemaker_geospatial.types.vector_enrichment_job_config
 
         out["job_config"] = (
-            capo_sagemaker_geospatial.types.vector_enrichment_job_config.deserialize_json(
+            capo_sagemaker_geospatial.types.vector_enrichment_job_config._deserialize_json(
                 data["JobConfig"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> StartVectorEnrichmentJobOutput:
     if data.get("Tags") is not None:
         import capo_sagemaker_geospatial.types.tags
 
-        out["tags"] = capo_sagemaker_geospatial.types.tags.deserialize_json(
+        out["tags"] = capo_sagemaker_geospatial.types.tags._deserialize_json(
             data["Tags"]
         )
     return out

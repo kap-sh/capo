@@ -11,14 +11,14 @@ OptionsConflictsWith: TypeAlias = list["capo_rds.types.string.String"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionsConflictsWith:
+def _deserialize_query(el: Element) -> OptionsConflictsWith:
     out: OptionsConflictsWith = []
     for child in el.findall("OptionConflictName"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> OptionsConflictsWith:
+def _deserialize_query_flat(parent: Element, tag: str) -> OptionsConflictsWith:
     out: OptionsConflictsWith = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

@@ -19,7 +19,7 @@ class VerifiedAccessInstanceCustomSubDomain(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessInstanceCustomSubDomain:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessInstanceCustomSubDomain:
     out: VerifiedAccessInstanceCustomSubDomain = {}  # type: ignore[typeddict-item]
     child_sub_domain = el.find("subDomain")
     if child_sub_domain is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessInstanceCustomSubDomain:
     if child_nameservers is not None:
         import capo_ec2.types.value_string_list
 
-        out["nameservers"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["nameservers"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_nameservers
         )
     return out

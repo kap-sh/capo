@@ -31,7 +31,7 @@ class UpdateExperienceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateExperienceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateExperienceRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "name" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdateExperienceRequest) -> dict:
         import capo_kendra.types.experience_configuration
 
         out["Configuration"] = (
-            capo_kendra.types.experience_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.experience_configuration._serialize_aws_json_1_1(
                 value["configuration"]
             )
         )

@@ -34,13 +34,13 @@ class ExportEBSVolumeRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportEBSVolumeRecommendationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ExportEBSVolumeRecommendationsRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer.types.account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.account_ids._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: ExportEBSVolumeRecommendationsRequest) -> dict
         import capo_compute_optimizer.types.ebs_filters
 
         out["filters"] = (
-            capo_compute_optimizer.types.ebs_filters.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.ebs_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_aws_json_1_0(value: ExportEBSVolumeRecommendationsRequest) -> dict
         import capo_compute_optimizer.types.exportable_volume_fields
 
         out["fieldsToExport"] = (
-            capo_compute_optimizer.types.exportable_volume_fields.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.exportable_volume_fields._serialize_aws_json_1_0(
                 value["fields_to_export"]
             )
         )
     import capo_compute_optimizer.types.s3_destination_config
 
     out["s3DestinationConfig"] = (
-        capo_compute_optimizer.types.s3_destination_config.serialize_aws_json_1_0(
+        capo_compute_optimizer.types.s3_destination_config._serialize_aws_json_1_0(
             value["s3_destination_config"]
         )
     )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: ExportEBSVolumeRecommendationsRequest) -> dict
         import capo_compute_optimizer.types.file_format
 
         out["fileFormat"] = (
-            capo_compute_optimizer.types.file_format.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.file_format._serialize_aws_json_1_0(
                 value["file_format"]
             )
         )
@@ -81,39 +81,39 @@ def serialize_aws_json_1_0(value: ExportEBSVolumeRecommendationsRequest) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportEBSVolumeRecommendationsRequest) -> dict:
+def _serialize_cbor(value: ExportEBSVolumeRecommendationsRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
-        out["accountIds"] = capo_compute_optimizer.types.account_ids.serialize_cbor(
+        out["accountIds"] = capo_compute_optimizer.types.account_ids._serialize_cbor(
             value["account_ids"]
         )
     if "filters" in value:
         import capo_compute_optimizer.types.ebs_filters
 
-        out["filters"] = capo_compute_optimizer.types.ebs_filters.serialize_cbor(
+        out["filters"] = capo_compute_optimizer.types.ebs_filters._serialize_cbor(
             value["filters"]
         )
     if "fields_to_export" in value:
         import capo_compute_optimizer.types.exportable_volume_fields
 
         out["fieldsToExport"] = (
-            capo_compute_optimizer.types.exportable_volume_fields.serialize_cbor(
+            capo_compute_optimizer.types.exportable_volume_fields._serialize_cbor(
                 value["fields_to_export"]
             )
         )
     import capo_compute_optimizer.types.s3_destination_config
 
     out["s3DestinationConfig"] = (
-        capo_compute_optimizer.types.s3_destination_config.serialize_cbor(
+        capo_compute_optimizer.types.s3_destination_config._serialize_cbor(
             value["s3_destination_config"]
         )
     )
     if "file_format" in value:
         import capo_compute_optimizer.types.file_format
 
-        out["fileFormat"] = capo_compute_optimizer.types.file_format.serialize_cbor(
+        out["fileFormat"] = capo_compute_optimizer.types.file_format._serialize_cbor(
             value["file_format"]
         )
     if "include_member_accounts" in value:

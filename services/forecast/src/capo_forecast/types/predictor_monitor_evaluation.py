@@ -45,7 +45,7 @@ class PredictorMonitorEvaluation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PredictorMonitorEvaluation:
+def _deserialize_aws_json_1_1(data: dict) -> PredictorMonitorEvaluation:
     out: PredictorMonitorEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -54,8 +54,10 @@ def deserialize_aws_json_1_1(data: dict) -> PredictorMonitorEvaluation:
     if data.get("EvaluationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["evaluation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
-            data["EvaluationTime"]
+        out["evaluation_time"] = (
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
+                data["EvaluationTime"]
+            )
         )
     if data.get("EvaluationState") is not None:
         out["evaluation_state"] = data["EvaluationState"]
@@ -63,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictorMonitorEvaluation:
         import capo_forecast.types.timestamp
 
         out["window_start_datetime"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["WindowStartDatetime"]
             )
         )
@@ -71,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictorMonitorEvaluation:
         import capo_forecast.types.timestamp
 
         out["window_end_datetime"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["WindowEndDatetime"]
             )
         )
@@ -79,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictorMonitorEvaluation:
         import capo_forecast.types.predictor_event
 
         out["predictor_event"] = (
-            capo_forecast.types.predictor_event.deserialize_aws_json_1_1(
+            capo_forecast.types.predictor_event._deserialize_aws_json_1_1(
                 data["PredictorEvent"]
             )
         )
@@ -87,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictorMonitorEvaluation:
         import capo_forecast.types.monitor_data_source
 
         out["monitor_data_source"] = (
-            capo_forecast.types.monitor_data_source.deserialize_aws_json_1_1(
+            capo_forecast.types.monitor_data_source._deserialize_aws_json_1_1(
                 data["MonitorDataSource"]
             )
         )
@@ -95,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictorMonitorEvaluation:
         import capo_forecast.types.metric_results
 
         out["metric_results"] = (
-            capo_forecast.types.metric_results.deserialize_aws_json_1_1(
+            capo_forecast.types.metric_results._deserialize_aws_json_1_1(
                 data["MetricResults"]
             )
         )

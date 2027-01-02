@@ -11,7 +11,7 @@ DetailedInstanceTypeListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DetailedInstanceTypeListDefinition:
+def _deserialize_json(data: list) -> DetailedInstanceTypeListDefinition:
     import capo_outposts.types.detailed_instance_type_item
 
     out: DetailedInstanceTypeListDefinition = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DetailedInstanceTypeListDefinition:
         if item is None:
             continue
         out.append(
-            capo_outposts.types.detailed_instance_type_item.deserialize_json(item)
+            capo_outposts.types.detailed_instance_type_item._deserialize_json(item)
         )
     return out

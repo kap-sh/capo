@@ -26,14 +26,14 @@ class DataViewDestinationTypeParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataViewDestinationTypeParams) -> dict:
+def _serialize_json(value: DataViewDestinationTypeParams) -> dict:
     out: dict = {}
     out["destinationType"] = value["destination_type"]
     if "s3_destination_export_file_format" in value:
         import capo_finspace_data.types.export_file_format
 
         out["s3DestinationExportFileFormat"] = (
-            capo_finspace_data.types.export_file_format.serialize_json(
+            capo_finspace_data.types.export_file_format._serialize_json(
                 value["s3_destination_export_file_format"]
             )
         )
@@ -41,14 +41,14 @@ def serialize_json(value: DataViewDestinationTypeParams) -> dict:
         import capo_finspace_data.types.s3_destination_format_options
 
         out["s3DestinationExportFileFormatOptions"] = (
-            capo_finspace_data.types.s3_destination_format_options.serialize_json(
+            capo_finspace_data.types.s3_destination_format_options._serialize_json(
                 value["s3_destination_export_file_format_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataViewDestinationTypeParams:
+def _deserialize_json(data: dict) -> DataViewDestinationTypeParams:
     out: DataViewDestinationTypeParams = {}  # type: ignore[typeddict-item]
     if data.get("destinationType") is not None:
         out["destination_type"] = data["destinationType"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> DataViewDestinationTypeParams:
         import capo_finspace_data.types.export_file_format
 
         out["s3_destination_export_file_format"] = (
-            capo_finspace_data.types.export_file_format.deserialize_json(
+            capo_finspace_data.types.export_file_format._deserialize_json(
                 data["s3DestinationExportFileFormat"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> DataViewDestinationTypeParams:
         import capo_finspace_data.types.s3_destination_format_options
 
         out["s3_destination_export_file_format_options"] = (
-            capo_finspace_data.types.s3_destination_format_options.deserialize_json(
+            capo_finspace_data.types.s3_destination_format_options._deserialize_json(
                 data["s3DestinationExportFileFormatOptions"]
             )
         )

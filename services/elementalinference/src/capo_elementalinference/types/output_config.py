@@ -46,7 +46,7 @@ OutputConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputConfig) -> dict:
+def _serialize_json(value: OutputConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OutputConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: OutputConfig) -> dict:
         import capo_elementalinference.types.cropping_config
 
         return {
-            "cropping": capo_elementalinference.types.cropping_config.serialize_json(
+            "cropping": capo_elementalinference.types.cropping_config._serialize_json(
                 value["cropping"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: OutputConfig) -> dict:
         import capo_elementalinference.types.clipping_config
 
         return {
-            "clipping": capo_elementalinference.types.clipping_config.serialize_json(
+            "clipping": capo_elementalinference.types.clipping_config._serialize_json(
                 value["clipping"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: OutputConfig) -> dict:
         import capo_elementalinference.types.subtitling_config
 
         return {
-            "subtitling": capo_elementalinference.types.subtitling_config.serialize_json(
+            "subtitling": capo_elementalinference.types.subtitling_config._serialize_json(
                 value["subtitling"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: OutputConfig) -> dict:
         import capo_elementalinference.types.contextual_metadata_config
 
         return {
-            "contextualMetadata": capo_elementalinference.types.contextual_metadata_config.serialize_json(
+            "contextualMetadata": capo_elementalinference.types.contextual_metadata_config._serialize_json(
                 value["contextualMetadata"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_json(value: OutputConfig) -> dict:
         import capo_elementalinference.types.function_config
 
         return {
-            "function": capo_elementalinference.types.function_config.serialize_json(
+            "function": capo_elementalinference.types.function_config._serialize_json(
                 value["function"]
             )
         }
@@ -95,12 +95,12 @@ def serialize_json(value: OutputConfig) -> dict:
         raise SerializationError("OutputConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> OutputConfig:
+def _deserialize_json(data: dict) -> OutputConfig:
     if data.get("cropping") is not None:
         import capo_elementalinference.types.cropping_config
 
         return {
-            "cropping": capo_elementalinference.types.cropping_config.deserialize_json(
+            "cropping": capo_elementalinference.types.cropping_config._deserialize_json(
                 data["cropping"]
             )
         }
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> OutputConfig:
         import capo_elementalinference.types.clipping_config
 
         return {
-            "clipping": capo_elementalinference.types.clipping_config.deserialize_json(
+            "clipping": capo_elementalinference.types.clipping_config._deserialize_json(
                 data["clipping"]
             )
         }
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> OutputConfig:
         import capo_elementalinference.types.subtitling_config
 
         return {
-            "subtitling": capo_elementalinference.types.subtitling_config.deserialize_json(
+            "subtitling": capo_elementalinference.types.subtitling_config._deserialize_json(
                 data["subtitling"]
             )
         }
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> OutputConfig:
         import capo_elementalinference.types.contextual_metadata_config
 
         return {
-            "contextualMetadata": capo_elementalinference.types.contextual_metadata_config.deserialize_json(
+            "contextualMetadata": capo_elementalinference.types.contextual_metadata_config._deserialize_json(
                 data["contextualMetadata"]
             )
         }
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> OutputConfig:
         import capo_elementalinference.types.function_config
 
         return {
-            "function": capo_elementalinference.types.function_config.deserialize_json(
+            "function": capo_elementalinference.types.function_config._deserialize_json(
                 data["function"]
             )
         }

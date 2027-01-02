@@ -19,7 +19,7 @@ class BootstrapActionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BootstrapActionConfig) -> dict:
+def _serialize_aws_json_1_1(value: BootstrapActionConfig) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: BootstrapActionConfig) -> dict:
         import capo_emr.types.script_bootstrap_action_config
 
         out["ScriptBootstrapAction"] = (
-            capo_emr.types.script_bootstrap_action_config.serialize_aws_json_1_1(
+            capo_emr.types.script_bootstrap_action_config._serialize_aws_json_1_1(
                 value["script_bootstrap_action"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BootstrapActionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> BootstrapActionConfig:
     out: BootstrapActionConfig = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> BootstrapActionConfig:
         import capo_emr.types.script_bootstrap_action_config
 
         out["script_bootstrap_action"] = (
-            capo_emr.types.script_bootstrap_action_config.deserialize_aws_json_1_1(
+            capo_emr.types.script_bootstrap_action_config._deserialize_aws_json_1_1(
                 data["ScriptBootstrapAction"]
             )
         )

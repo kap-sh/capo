@@ -23,7 +23,7 @@ class SolutionStackDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SolutionStackDescription:
+def _deserialize_query(el: Element) -> SolutionStackDescription:
     out: SolutionStackDescription = {}  # type: ignore[typeddict-item]
     child_solution_stack_name = el.find("SolutionStackName")
     if child_solution_stack_name is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> SolutionStackDescription:
         import capo_elastic_beanstalk.types.solution_stack_file_type_list
 
         out["permitted_file_types"] = (
-            capo_elastic_beanstalk.types.solution_stack_file_type_list.deserialize_query(
+            capo_elastic_beanstalk.types.solution_stack_file_type_list._deserialize_query(
                 child_permitted_file_types
             )
         )

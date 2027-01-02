@@ -21,7 +21,7 @@ class CreateDataLakeExceptionSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataLakeExceptionSubscriptionRequest) -> dict:
+def _serialize_json(value: CreateDataLakeExceptionSubscriptionRequest) -> dict:
     out: dict = {}
     out["subscriptionProtocol"] = value["subscription_protocol"]
     out["notificationEndpoint"] = value["notification_endpoint"]

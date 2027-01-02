@@ -11,7 +11,7 @@ ChatResponseConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChatResponseConfigurations:
+def _deserialize_json(data: list) -> ChatResponseConfigurations:
     import capo_qbusiness.types.chat_response_configuration
 
     out: ChatResponseConfigurations = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ChatResponseConfigurations:
         if item is None:
             continue
         out.append(
-            capo_qbusiness.types.chat_response_configuration.deserialize_json(item)
+            capo_qbusiness.types.chat_response_configuration._deserialize_json(item)
         )
     return out

@@ -26,13 +26,13 @@ class MediaExtractionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaExtractionConfiguration) -> dict:
+def _serialize_json(value: MediaExtractionConfiguration) -> dict:
     out: dict = {}
     if "image_extraction_configuration" in value:
         import capo_qbusiness.types.image_extraction_configuration
 
         out["imageExtractionConfiguration"] = (
-            capo_qbusiness.types.image_extraction_configuration.serialize_json(
+            capo_qbusiness.types.image_extraction_configuration._serialize_json(
                 value["image_extraction_configuration"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: MediaExtractionConfiguration) -> dict:
         import capo_qbusiness.types.audio_extraction_configuration
 
         out["audioExtractionConfiguration"] = (
-            capo_qbusiness.types.audio_extraction_configuration.serialize_json(
+            capo_qbusiness.types.audio_extraction_configuration._serialize_json(
                 value["audio_extraction_configuration"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: MediaExtractionConfiguration) -> dict:
         import capo_qbusiness.types.video_extraction_configuration
 
         out["videoExtractionConfiguration"] = (
-            capo_qbusiness.types.video_extraction_configuration.serialize_json(
+            capo_qbusiness.types.video_extraction_configuration._serialize_json(
                 value["video_extraction_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MediaExtractionConfiguration:
+def _deserialize_json(data: dict) -> MediaExtractionConfiguration:
     out: MediaExtractionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("imageExtractionConfiguration") is not None:
         import capo_qbusiness.types.image_extraction_configuration
 
         out["image_extraction_configuration"] = (
-            capo_qbusiness.types.image_extraction_configuration.deserialize_json(
+            capo_qbusiness.types.image_extraction_configuration._deserialize_json(
                 data["imageExtractionConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> MediaExtractionConfiguration:
         import capo_qbusiness.types.audio_extraction_configuration
 
         out["audio_extraction_configuration"] = (
-            capo_qbusiness.types.audio_extraction_configuration.deserialize_json(
+            capo_qbusiness.types.audio_extraction_configuration._deserialize_json(
                 data["audioExtractionConfiguration"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> MediaExtractionConfiguration:
         import capo_qbusiness.types.video_extraction_configuration
 
         out["video_extraction_configuration"] = (
-            capo_qbusiness.types.video_extraction_configuration.deserialize_json(
+            capo_qbusiness.types.video_extraction_configuration._deserialize_json(
                 data["videoExtractionConfiguration"]
             )
         )

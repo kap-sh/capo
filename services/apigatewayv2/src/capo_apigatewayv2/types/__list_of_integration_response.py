@@ -11,12 +11,12 @@ __listOfIntegrationResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfIntegrationResponse:
+def _deserialize_json(data: list) -> __listOfIntegrationResponse:
     import capo_apigatewayv2.types.integration_response
 
     out: __listOfIntegrationResponse = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apigatewayv2.types.integration_response.deserialize_json(item))
+        out.append(capo_apigatewayv2.types.integration_response._deserialize_json(item))
     return out

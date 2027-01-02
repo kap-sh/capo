@@ -20,7 +20,7 @@ class EC2Capacity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EC2Capacity:
+def _deserialize_json(data: dict) -> EC2Capacity:
     out: EC2Capacity = {}  # type: ignore[typeddict-item]
     if data.get("Family") is not None:
         out["family"] = data["Family"]

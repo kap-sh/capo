@@ -16,7 +16,7 @@ class Shipment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Shipment:
+def _deserialize_aws_json_1_1(data: dict) -> Shipment:
     out: Shipment = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> Shipment:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Shipment:
+def _deserialize_cbor(data: dict) -> Shipment:
     out: Shipment = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]

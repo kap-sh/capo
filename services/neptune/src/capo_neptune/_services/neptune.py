@@ -292,7 +292,7 @@ class NeptuneClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[NeptuneClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -364,7 +364,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddRoleToDBCluster")
         )
         input_: capo_neptune.types.add_role_to_db_cluster_message.AddRoleToDBClusterMessage = {}
@@ -416,7 +416,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddSourceIdentifierToSubscription")
         )
         input_: capo_neptune.types.add_source_identifier_to_subscription_message.AddSourceIdentifierToSubscriptionMessage = {}
@@ -465,7 +465,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToResource")
         )
         input_: capo_neptune.types.add_tags_to_resource_message.AddTagsToResourceMessage = {}
@@ -516,7 +516,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApplyPendingMaintenanceAction")
         )
         input_: capo_neptune.types.apply_pending_maintenance_action_message.ApplyPendingMaintenanceActionMessage = {}
@@ -579,7 +579,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyDBClusterParameterGroup")
         )
         input_: capo_neptune.types.copy_db_cluster_parameter_group_message.CopyDBClusterParameterGroupMessage = {}
@@ -659,7 +659,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyDBClusterSnapshot")
         )
         input_: capo_neptune.types.copy_db_cluster_snapshot_message.CopyDBClusterSnapshotMessage = {}
@@ -732,7 +732,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyDBParameterGroup")
         )
         input_: capo_neptune.types.copy_db_parameter_group_message.CopyDBParameterGroupMessage = {}
@@ -888,7 +888,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBCluster")
         )
         input_: capo_neptune.types.create_db_cluster_message.CreateDBClusterMessage = {}
@@ -1010,7 +1010,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBClusterEndpoint")
         )
         input_: capo_neptune.types.create_db_cluster_endpoint_message.CreateDBClusterEndpointMessage = {}
@@ -1074,7 +1074,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBClusterParameterGroup")
         )
         input_: capo_neptune.types.create_db_cluster_parameter_group_message.CreateDBClusterParameterGroupMessage = {}
@@ -1135,7 +1135,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBClusterSnapshot")
         )
         input_: capo_neptune.types.create_db_cluster_snapshot_message.CreateDBClusterSnapshotMessage = {}
@@ -1326,11 +1326,11 @@ class NeptuneClient:
         ) -> dict[str, Any]:
             import capo_neptune.types.create_db_instance_message
 
-            return capo_neptune.types.create_db_instance_message.redact_sensitive(
+            return capo_neptune.types.create_db_instance_message._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDBInstance", redact_input=_redact_input),
         )
@@ -1469,7 +1469,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBParameterGroup")
         )
         input_: capo_neptune.types.create_db_parameter_group_message.CreateDBParameterGroupMessage = {}
@@ -1534,7 +1534,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBSubnetGroup")
         )
         input_: capo_neptune.types.create_db_subnet_group_message.CreateDBSubnetGroupMessage = {}
@@ -1605,7 +1605,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventSubscription")
         )
         input_: capo_neptune.types.create_event_subscription_message.CreateEventSubscriptionMessage = {}
@@ -1687,7 +1687,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGlobalCluster")
         )
         input_: capo_neptune.types.create_global_cluster_message.CreateGlobalClusterMessage = {}
@@ -1756,7 +1756,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBCluster")
         )
         input_: capo_neptune.types.delete_db_cluster_message.DeleteDBClusterMessage = {}
@@ -1809,7 +1809,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterEndpoint")
         )
         input_: capo_neptune.types.delete_db_cluster_endpoint_message.DeleteDBClusterEndpointMessage = {}
@@ -1855,7 +1855,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterParameterGroup")
         )
         input_: capo_neptune.types.delete_db_cluster_parameter_group_message.DeleteDBClusterParameterGroupMessage = {}
@@ -1903,7 +1903,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterSnapshot")
         )
         input_: capo_neptune.types.delete_db_cluster_snapshot_message.DeleteDBClusterSnapshotMessage = {}
@@ -1958,7 +1958,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBInstance")
         )
         input_: capo_neptune.types.delete_db_instance_message.DeleteDBInstanceMessage = {}
@@ -2006,7 +2006,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBParameterGroup")
         )
         input_: capo_neptune.types.delete_db_parameter_group_message.DeleteDBParameterGroupMessage = {}
@@ -2051,7 +2051,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBSubnetGroup")
         )
         input_: capo_neptune.types.delete_db_subnet_group_message.DeleteDBSubnetGroupMessage = {}
@@ -2097,7 +2097,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventSubscription")
         )
         input_: capo_neptune.types.delete_event_subscription_message.DeleteEventSubscriptionMessage = {}
@@ -2145,7 +2145,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGlobalCluster")
         )
         input_: capo_neptune.types.delete_global_cluster_message.DeleteGlobalClusterMessage = {}
@@ -2202,7 +2202,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterEndpoints")
         )
         input_: capo_neptune.types.describe_db_cluster_endpoints_message.DescribeDBClusterEndpointsMessage = {}
@@ -2297,7 +2297,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterParameterGroups")
         )
         input_: capo_neptune.types.describe_db_cluster_parameter_groups_message.DescribeDBClusterParameterGroupsMessage = {}
@@ -2390,7 +2390,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterParameters")
         )
         input_: capo_neptune.types.describe_db_cluster_parameters_message.DescribeDBClusterParametersMessage = {}
@@ -2483,7 +2483,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusters")
         )
         input_: capo_neptune.types.describe_db_clusters_message.DescribeDBClustersMessage = {}
@@ -2564,7 +2564,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterSnapshotAttributes")
         )
         input_: capo_neptune.types.describe_db_cluster_snapshot_attributes_message.DescribeDBClusterSnapshotAttributesMessage = {}
@@ -2627,7 +2627,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterSnapshots")
         )
         input_: capo_neptune.types.describe_db_cluster_snapshots_message.DescribeDBClusterSnapshotsMessage = {}
@@ -2745,7 +2745,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBEngineVersions")
         )
         input_: capo_neptune.types.describe_db_engine_versions_message.DescribeDBEngineVersionsMessage = {}
@@ -2856,7 +2856,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBInstances")
         )
         input_: capo_neptune.types.describe_db_instances_message.DescribeDBInstancesMessage = {}
@@ -3144,7 +3144,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBParameterGroups")
         )
         input_: capo_neptune.types.describe_db_parameter_groups_message.DescribeDBParameterGroupsMessage = {}
@@ -3233,7 +3233,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBParameters")
         )
         input_: capo_neptune.types.describe_db_parameters_message.DescribeDBParametersMessage = {}
@@ -3324,7 +3324,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBSubnetGroups")
         )
         input_: capo_neptune.types.describe_db_subnet_groups_message.DescribeDBSubnetGroupsMessage = {}
@@ -3410,7 +3410,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEngineDefaultClusterParameters")
         )
         input_: capo_neptune.types.describe_engine_default_cluster_parameters_message.DescribeEngineDefaultClusterParametersMessage = {}
@@ -3468,7 +3468,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEngineDefaultParameters")
         )
         input_: capo_neptune.types.describe_engine_default_parameters_message.DescribeEngineDefaultParametersMessage = {}
@@ -3548,7 +3548,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventCategories")
         )
         input_: capo_neptune.types.describe_event_categories_message.DescribeEventCategoriesMessage = {}
@@ -3614,7 +3614,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvents")
         )
         input_: capo_neptune.types.describe_events_message.DescribeEventsMessage = {}
@@ -3725,7 +3725,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventSubscriptions")
         )
         input_: capo_neptune.types.describe_event_subscriptions_message.DescribeEventSubscriptionsMessage = {}
@@ -3812,7 +3812,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGlobalClusters")
         )
         input_: capo_neptune.types.describe_global_clusters_message.DescribeGlobalClustersMessage = {}
@@ -3904,7 +3904,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrderableDBInstanceOptions")
         )
         input_: capo_neptune.types.describe_orderable_db_instance_options_message.DescribeOrderableDBInstanceOptionsMessage = {}
@@ -4007,7 +4007,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePendingMaintenanceActions")
         )
         input_: capo_neptune.types.describe_pending_maintenance_actions_message.DescribePendingMaintenanceActionsMessage = {}
@@ -4105,7 +4105,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServerlessV2PlatformVersions")
         )
         input_: capo_neptune.types.describe_serverless_v2_platform_versions_message.DescribeServerlessV2PlatformVersionsMessage = {}
@@ -4203,7 +4203,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeValidDBInstanceModifications")
         )
         input_: capo_neptune.types.describe_valid_db_instance_modifications_message.DescribeValidDBInstanceModificationsMessage = {}
@@ -4254,7 +4254,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FailoverDBCluster")
         )
         input_: capo_neptune.types.failover_db_cluster_message.FailoverDBClusterMessage = {}
@@ -4320,7 +4320,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FailoverGlobalCluster")
         )
         input_: capo_neptune.types.failover_global_cluster_message.FailoverGlobalClusterMessage = {}
@@ -4373,7 +4373,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_neptune.types.list_tags_for_resource_message.ListTagsForResourceMessage = {}
@@ -4494,7 +4494,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBCluster")
         )
         input_: capo_neptune.types.modify_db_cluster_message.ModifyDBClusterMessage = {}
@@ -4599,7 +4599,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBClusterEndpoint")
         )
         input_: capo_neptune.types.modify_db_cluster_endpoint_message.ModifyDBClusterEndpointMessage = {}
@@ -4657,7 +4657,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBClusterParameterGroup")
         )
         input_: capo_neptune.types.modify_db_cluster_parameter_group_message.ModifyDBClusterParameterGroupMessage = {}
@@ -4718,7 +4718,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBClusterSnapshotAttribute")
         )
         input_: capo_neptune.types.modify_db_cluster_snapshot_attribute_message.ModifyDBClusterSnapshotAttributeMessage = {}
@@ -4899,11 +4899,11 @@ class NeptuneClient:
         ) -> dict[str, Any]:
             import capo_neptune.types.modify_db_instance_message
 
-            return capo_neptune.types.modify_db_instance_message.redact_sensitive(
+            return capo_neptune.types.modify_db_instance_message._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyDBInstance", redact_input=_redact_input),
         )
@@ -5032,7 +5032,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBParameterGroup")
         )
         input_: capo_neptune.types.modify_db_parameter_group_message.ModifyDBParameterGroupMessage = {}
@@ -5091,7 +5091,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBSubnetGroup")
         )
         input_: capo_neptune.types.modify_db_subnet_group_message.ModifyDBSubnetGroupMessage = {}
@@ -5155,7 +5155,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyEventSubscription")
         )
         input_: capo_neptune.types.modify_event_subscription_message.ModifyEventSubscriptionMessage = {}
@@ -5228,7 +5228,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyGlobalCluster")
         )
         input_: capo_neptune.types.modify_global_cluster_message.ModifyGlobalClusterMessage = {}
@@ -5282,7 +5282,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PromoteReadReplicaDBCluster")
         )
         input_: capo_neptune.types.promote_read_replica_db_cluster_message.PromoteReadReplicaDBClusterMessage = {}
@@ -5332,7 +5332,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootDBInstance")
         )
         input_: capo_neptune.types.reboot_db_instance_message.RebootDBInstanceMessage = {}
@@ -5385,7 +5385,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveFromGlobalCluster")
         )
         input_: capo_neptune.types.remove_from_global_cluster_message.RemoveFromGlobalClusterMessage = {}
@@ -5436,7 +5436,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveRoleFromDBCluster")
         )
         input_: capo_neptune.types.remove_role_from_db_cluster_message.RemoveRoleFromDBClusterMessage = {}
@@ -5488,7 +5488,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveSourceIdentifierFromSubscription")
         )
         input_: capo_neptune.types.remove_source_identifier_from_subscription_message.RemoveSourceIdentifierFromSubscriptionMessage = {}
@@ -5537,7 +5537,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromResource")
         )
         input_: capo_neptune.types.remove_tags_from_resource_message.RemoveTagsFromResourceMessage = {}
@@ -5593,7 +5593,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetDBClusterParameterGroup")
         )
         input_: capo_neptune.types.reset_db_cluster_parameter_group_message.ResetDBClusterParameterGroupMessage = {}
@@ -5651,7 +5651,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetDBParameterGroup")
         )
         input_: capo_neptune.types.reset_db_parameter_group_message.ResetDBParameterGroupMessage = {}
@@ -5770,7 +5770,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreDBClusterFromSnapshot")
         )
         input_: capo_neptune.types.restore_db_cluster_from_snapshot_message.RestoreDBClusterFromSnapshotMessage = {}
@@ -5924,7 +5924,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreDBClusterToPointInTime")
         )
         input_: capo_neptune.types.restore_db_cluster_to_point_in_time_message.RestoreDBClusterToPointInTimeMessage = {}
@@ -6009,7 +6009,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDBCluster")
         )
         input_: capo_neptune.types.start_db_cluster_message.StartDBClusterMessage = {}
@@ -6056,7 +6056,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDBCluster")
         )
         input_: capo_neptune.types.stop_db_cluster_message.StopDBClusterMessage = {}
@@ -6110,7 +6110,7 @@ class NeptuneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SwitchoverGlobalCluster")
         )
         input_: capo_neptune.types.switchover_global_cluster_message.SwitchoverGlobalClusterMessage = {}

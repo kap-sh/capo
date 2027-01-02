@@ -14,7 +14,7 @@ class StartClockInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartClockInput) -> dict:
+def _serialize_json(value: StartClockInput) -> dict:
     out: dict = {}
     out["Simulation"] = value["simulation"]
     return out

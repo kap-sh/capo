@@ -19,7 +19,7 @@ class SalesforceSourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SalesforceSourceProperties) -> dict:
+def _serialize_json(value: SalesforceSourceProperties) -> dict:
     out: dict = {}
     out["Object"] = value["object"]
     out["EnableDynamicFieldUpdate"] = value.get("enable_dynamic_field_update", False)

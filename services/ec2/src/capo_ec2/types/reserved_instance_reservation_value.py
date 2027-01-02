@@ -19,14 +19,14 @@ class ReservedInstanceReservationValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservedInstanceReservationValue:
+def _deserialize_ec2_query(el: Element) -> ReservedInstanceReservationValue:
     out: ReservedInstanceReservationValue = {}  # type: ignore[typeddict-item]
     child_reservation_value = el.find("reservationValue")
     if child_reservation_value is not None:
         import capo_ec2.types.reservation_value
 
         out["reservation_value"] = (
-            capo_ec2.types.reservation_value.deserialize_ec2_query(
+            capo_ec2.types.reservation_value._deserialize_ec2_query(
                 child_reservation_value
             )
         )

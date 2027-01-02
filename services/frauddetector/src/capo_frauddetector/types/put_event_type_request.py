@@ -42,7 +42,7 @@ class PutEventTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutEventTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutEventTypeRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -50,20 +50,22 @@ def serialize_aws_json_1_1(value: PutEventTypeRequest) -> dict:
     import capo_frauddetector.types.non_empty_list_of_strings
 
     out["eventVariables"] = (
-        capo_frauddetector.types.non_empty_list_of_strings.serialize_aws_json_1_1(
+        capo_frauddetector.types.non_empty_list_of_strings._serialize_aws_json_1_1(
             value["event_variables"]
         )
     )
     if "labels" in value:
         import capo_frauddetector.types.list_of_strings
 
-        out["labels"] = capo_frauddetector.types.list_of_strings.serialize_aws_json_1_1(
-            value["labels"]
+        out["labels"] = (
+            capo_frauddetector.types.list_of_strings._serialize_aws_json_1_1(
+                value["labels"]
+            )
         )
     import capo_frauddetector.types.non_empty_list_of_strings
 
     out["entityTypes"] = (
-        capo_frauddetector.types.non_empty_list_of_strings.serialize_aws_json_1_1(
+        capo_frauddetector.types.non_empty_list_of_strings._serialize_aws_json_1_1(
             value["entity_types"]
         )
     )
@@ -71,21 +73,21 @@ def serialize_aws_json_1_1(value: PutEventTypeRequest) -> dict:
         import capo_frauddetector.types.event_ingestion
 
         out["eventIngestion"] = (
-            capo_frauddetector.types.event_ingestion.serialize_aws_json_1_1(
+            capo_frauddetector.types.event_ingestion._serialize_aws_json_1_1(
                 value["event_ingestion"]
             )
         )
     if "tags" in value:
         import capo_frauddetector.types.tag_list
 
-        out["tags"] = capo_frauddetector.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_frauddetector.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "event_orchestration" in value:
         import capo_frauddetector.types.event_orchestration
 
         out["eventOrchestration"] = (
-            capo_frauddetector.types.event_orchestration.serialize_aws_json_1_1(
+            capo_frauddetector.types.event_orchestration._serialize_aws_json_1_1(
                 value["event_orchestration"]
             )
         )

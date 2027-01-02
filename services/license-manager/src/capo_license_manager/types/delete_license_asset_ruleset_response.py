@@ -8,6 +8,6 @@ class DeleteLicenseAssetRulesetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteLicenseAssetRulesetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteLicenseAssetRulesetResponse:
     out: DeleteLicenseAssetRulesetResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -17,14 +17,14 @@ class DeleteBackupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteBackupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteBackupResponse:
     out: DeleteBackupResponse = {}  # type: ignore[typeddict-item]
     if data.get("BackupId") is not None:
         out["backup_id"] = data["BackupId"]
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.backup_lifecycle
 
-        out["lifecycle"] = capo_fsx.types.backup_lifecycle.deserialize_aws_json_1_1(
+        out["lifecycle"] = capo_fsx.types.backup_lifecycle._deserialize_aws_json_1_1(
             data["Lifecycle"]
         )
     return out

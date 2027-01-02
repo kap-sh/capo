@@ -23,12 +23,12 @@ class VectorSearchBedrockRerankingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorSearchBedrockRerankingConfiguration) -> dict:
+def _serialize_json(value: VectorSearchBedrockRerankingConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock.types.vector_search_bedrock_reranking_model_configuration
 
     out["modelConfiguration"] = (
-        capo_bedrock.types.vector_search_bedrock_reranking_model_configuration.serialize_json(
+        capo_bedrock.types.vector_search_bedrock_reranking_model_configuration._serialize_json(
             value["model_configuration"]
         )
     )
@@ -38,20 +38,20 @@ def serialize_json(value: VectorSearchBedrockRerankingConfiguration) -> dict:
         import capo_bedrock.types.metadata_configuration_for_reranking
 
         out["metadataConfiguration"] = (
-            capo_bedrock.types.metadata_configuration_for_reranking.serialize_json(
+            capo_bedrock.types.metadata_configuration_for_reranking._serialize_json(
                 value["metadata_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VectorSearchBedrockRerankingConfiguration:
+def _deserialize_json(data: dict) -> VectorSearchBedrockRerankingConfiguration:
     out: VectorSearchBedrockRerankingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("modelConfiguration") is not None:
         import capo_bedrock.types.vector_search_bedrock_reranking_model_configuration
 
         out["model_configuration"] = (
-            capo_bedrock.types.vector_search_bedrock_reranking_model_configuration.deserialize_json(
+            capo_bedrock.types.vector_search_bedrock_reranking_model_configuration._deserialize_json(
                 data["modelConfiguration"]
             )
         )
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> VectorSearchBedrockRerankingConfiguration:
         import capo_bedrock.types.metadata_configuration_for_reranking
 
         out["metadata_configuration"] = (
-            capo_bedrock.types.metadata_configuration_for_reranking.deserialize_json(
+            capo_bedrock.types.metadata_configuration_for_reranking._deserialize_json(
                 data["metadataConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: VectorSearchBedrockRerankingConfiguration,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -80,7 +80,7 @@ def redact_sensitive(
         import capo_bedrock.types.metadata_configuration_for_reranking
 
         out["metadata_configuration"] = (
-            capo_bedrock.types.metadata_configuration_for_reranking.redact_sensitive(
+            capo_bedrock.types.metadata_configuration_for_reranking._redact_sensitive(
                 value["metadata_configuration"]
             )
         )

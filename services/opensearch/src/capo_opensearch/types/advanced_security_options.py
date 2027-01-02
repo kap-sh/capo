@@ -38,7 +38,7 @@ class AdvancedSecurityOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdvancedSecurityOptions:
+def _deserialize_json(data: dict) -> AdvancedSecurityOptions:
     out: AdvancedSecurityOptions = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -48,21 +48,21 @@ def deserialize_json(data: dict) -> AdvancedSecurityOptions:
         import capo_opensearch.types.saml_options_output
 
         out["saml_options"] = (
-            capo_opensearch.types.saml_options_output.deserialize_json(
+            capo_opensearch.types.saml_options_output._deserialize_json(
                 data["SAMLOptions"]
             )
         )
     if data.get("JWTOptions") is not None:
         import capo_opensearch.types.jwt_options_output
 
-        out["jwt_options"] = capo_opensearch.types.jwt_options_output.deserialize_json(
+        out["jwt_options"] = capo_opensearch.types.jwt_options_output._deserialize_json(
             data["JWTOptions"]
         )
     if data.get("IAMFederationOptions") is not None:
         import capo_opensearch.types.iam_federation_options_output
 
         out["iam_federation_options"] = (
-            capo_opensearch.types.iam_federation_options_output.deserialize_json(
+            capo_opensearch.types.iam_federation_options_output._deserialize_json(
                 data["IAMFederationOptions"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AdvancedSecurityOptions:
         import capo_opensearch.types.disable_timestamp
 
         out["anonymous_auth_disable_date"] = (
-            capo_opensearch.types.disable_timestamp.deserialize_json(
+            capo_opensearch.types.disable_timestamp._deserialize_json(
                 data["AnonymousAuthDisableDate"]
             )
         )

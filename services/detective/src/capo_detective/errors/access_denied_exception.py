@@ -30,14 +30,14 @@ class AccessDeniedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessDeniedException_:
+def _deserialize_json(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
     if data.get("ErrorCode") is not None:
         import capo_detective.types.error_code
 
-        out["error_code"] = capo_detective.types.error_code.deserialize_json(
+        out["error_code"] = capo_detective.types.error_code._deserialize_json(
             data["ErrorCode"]
         )
     if data.get("ErrorCodeReason") is not None:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> AccessDeniedException_:
     if data.get("SubErrorCode") is not None:
         import capo_detective.types.error_code
 
-        out["sub_error_code"] = capo_detective.types.error_code.deserialize_json(
+        out["sub_error_code"] = capo_detective.types.error_code._deserialize_json(
             data["SubErrorCode"]
         )
     if data.get("SubErrorCodeReason") is not None:
@@ -76,7 +76,7 @@ class AccessDeniedException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "AccessDeniedException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

@@ -21,13 +21,13 @@ class ListRecordsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecordsResponse:
+def _deserialize_json(data: dict) -> ListRecordsResponse:
     out: ListRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RecordIdentifiers") is not None:
         import capo_sagemaker_featurestore_runtime.types.record_identifier_list
 
         out["record_identifiers"] = (
-            capo_sagemaker_featurestore_runtime.types.record_identifier_list.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.record_identifier_list._deserialize_json(
                 data["RecordIdentifiers"]
             )
         )

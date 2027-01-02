@@ -12,5 +12,5 @@ MonitorState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MonitorState:
+def _deserialize_json(data: str) -> MonitorState:
     return cast(MonitorState, data)

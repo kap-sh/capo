@@ -14,23 +14,23 @@ class GetRoleCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRoleCredentialsResponse:
+def _deserialize_json(data: dict) -> GetRoleCredentialsResponse:
     out: GetRoleCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleCredentials") is not None:
         import capo_sso.types.role_credentials
 
-        out["role_credentials"] = capo_sso.types.role_credentials.deserialize_json(
+        out["role_credentials"] = capo_sso.types.role_credentials._deserialize_json(
             data["roleCredentials"]
         )
     return out
 
 
-def redact_sensitive(value: GetRoleCredentialsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRoleCredentialsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "role_credentials" in value:
         import capo_sso.types.role_credentials
 
-        out["role_credentials"] = capo_sso.types.role_credentials.redact_sensitive(
+        out["role_credentials"] = capo_sso.types.role_credentials._redact_sensitive(
             value["role_credentials"]
         )
     return out

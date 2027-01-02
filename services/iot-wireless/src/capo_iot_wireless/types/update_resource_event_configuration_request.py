@@ -47,13 +47,13 @@ class UpdateResourceEventConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceEventConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateResourceEventConfigurationRequest) -> dict:
     out: dict = {}
     if "device_registration_state" in value:
         import capo_iot_wireless.types.device_registration_state_event_configuration
 
         out["DeviceRegistrationState"] = (
-            capo_iot_wireless.types.device_registration_state_event_configuration.serialize_json(
+            capo_iot_wireless.types.device_registration_state_event_configuration._serialize_json(
                 value["device_registration_state"]
             )
         )
@@ -61,21 +61,21 @@ def serialize_json(value: UpdateResourceEventConfigurationRequest) -> dict:
         import capo_iot_wireless.types.proximity_event_configuration
 
         out["Proximity"] = (
-            capo_iot_wireless.types.proximity_event_configuration.serialize_json(
+            capo_iot_wireless.types.proximity_event_configuration._serialize_json(
                 value["proximity"]
             )
         )
     if "join" in value:
         import capo_iot_wireless.types.join_event_configuration
 
-        out["Join"] = capo_iot_wireless.types.join_event_configuration.serialize_json(
+        out["Join"] = capo_iot_wireless.types.join_event_configuration._serialize_json(
             value["join"]
         )
     if "connection_status" in value:
         import capo_iot_wireless.types.connection_status_event_configuration
 
         out["ConnectionStatus"] = (
-            capo_iot_wireless.types.connection_status_event_configuration.serialize_json(
+            capo_iot_wireless.types.connection_status_event_configuration._serialize_json(
                 value["connection_status"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: UpdateResourceEventConfigurationRequest) -> dict:
         import capo_iot_wireless.types.message_delivery_status_event_configuration
 
         out["MessageDeliveryStatus"] = (
-            capo_iot_wireless.types.message_delivery_status_event_configuration.serialize_json(
+            capo_iot_wireless.types.message_delivery_status_event_configuration._serialize_json(
                 value["message_delivery_status"]
             )
         )

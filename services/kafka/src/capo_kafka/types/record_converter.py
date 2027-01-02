@@ -14,23 +14,23 @@ class RecordConverter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordConverter) -> dict:
+def _serialize_json(value: RecordConverter) -> dict:
     out: dict = {}
     if "value_converter" in value:
         import capo_kafka.types.value_converter
 
-        out["valueConverter"] = capo_kafka.types.value_converter.serialize_json(
+        out["valueConverter"] = capo_kafka.types.value_converter._serialize_json(
             value["value_converter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecordConverter:
+def _deserialize_json(data: dict) -> RecordConverter:
     out: RecordConverter = {}  # type: ignore[typeddict-item]
     if data.get("valueConverter") is not None:
         import capo_kafka.types.value_converter
 
-        out["value_converter"] = capo_kafka.types.value_converter.deserialize_json(
+        out["value_converter"] = capo_kafka.types.value_converter._deserialize_json(
             data["valueConverter"]
         )
     return out

@@ -11,7 +11,7 @@ SubscriptionEventsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubscriptionEventsList:
+def _deserialize_json(data: list) -> SubscriptionEventsList:
     import capo_customer_profiles.types.subscription_event_item
 
     out: SubscriptionEventsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SubscriptionEventsList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.subscription_event_item.deserialize_json(item)
+            capo_customer_profiles.types.subscription_event_item._deserialize_json(item)
         )
     return out

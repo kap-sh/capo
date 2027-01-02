@@ -26,12 +26,12 @@ class UpdateRegistryRecordStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRegistryRecordStatusRequest) -> dict:
+def _serialize_json(value: UpdateRegistryRecordStatusRequest) -> dict:
     out: dict = {}
     import capo_agent_registry_control.types.registry_record_status
 
     out["status"] = (
-        capo_agent_registry_control.types.registry_record_status.serialize_json(
+        capo_agent_registry_control.types.registry_record_status._serialize_json(
             value["status"]
         )
     )

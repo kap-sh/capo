@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterCombinationException":
-            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.describe_application_fleet_associations_result.DescribeApplicationFleetAssociationsResult:
-    out: capo_appstream.types.describe_application_fleet_associations_result.DescribeApplicationFleetAssociationsResult = capo_appstream.types.describe_application_fleet_associations_result.deserialize_aws_json_1_1(
+    out: capo_appstream.types.describe_application_fleet_associations_result.DescribeApplicationFleetAssociationsResult = capo_appstream.types.describe_application_fleet_associations_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -54,7 +54,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.describe_application_fleet_associations_result.DescribeApplicationFleetAssociationsResult:
-    out: capo_appstream.types.describe_application_fleet_associations_result.DescribeApplicationFleetAssociationsResult = capo_appstream.types.describe_application_fleet_associations_result.deserialize_aws_json_1_1(
+    out: capo_appstream.types.describe_application_fleet_associations_result.DescribeApplicationFleetAssociationsResult = capo_appstream.types.describe_application_fleet_associations_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -107,7 +107,7 @@ def build_request(
         "PhotonAdminProxyService.DescribeApplicationFleetAssociations"
     )
     body: bytes | None = json.dumps(
-        capo_appstream.types.describe_application_fleet_associations_request.serialize_aws_json_1_1(
+        capo_appstream.types.describe_application_fleet_associations_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -18,37 +18,39 @@ class ResourcesNumberFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcesNumberFilter) -> dict:
+def _serialize_json(value: ResourcesNumberFilter) -> dict:
     out: dict = {}
     if "field_name" in value:
         import capo_securityhub.types.resources_number_field
 
-        out["FieldName"] = capo_securityhub.types.resources_number_field.serialize_json(
-            value["field_name"]
+        out["FieldName"] = (
+            capo_securityhub.types.resources_number_field._serialize_json(
+                value["field_name"]
+            )
         )
     if "filter" in value:
         import capo_securityhub.types.number_filter
 
-        out["Filter"] = capo_securityhub.types.number_filter.serialize_json(
+        out["Filter"] = capo_securityhub.types.number_filter._serialize_json(
             value["filter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourcesNumberFilter:
+def _deserialize_json(data: dict) -> ResourcesNumberFilter:
     out: ResourcesNumberFilter = {}  # type: ignore[typeddict-item]
     if data.get("FieldName") is not None:
         import capo_securityhub.types.resources_number_field
 
         out["field_name"] = (
-            capo_securityhub.types.resources_number_field.deserialize_json(
+            capo_securityhub.types.resources_number_field._deserialize_json(
                 data["FieldName"]
             )
         )
     if data.get("Filter") is not None:
         import capo_securityhub.types.number_filter
 
-        out["filter"] = capo_securityhub.types.number_filter.deserialize_json(
+        out["filter"] = capo_securityhub.types.number_filter._deserialize_json(
             data["Filter"]
         )
     return out

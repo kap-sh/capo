@@ -14,13 +14,13 @@ class GetLogFieldsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLogFieldsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetLogFieldsResponse:
     out: GetLogFieldsResponse = {}  # type: ignore[typeddict-item]
     if data.get("logFields") is not None:
         import capo_cloudwatch_logs.types.log_fields_list
 
         out["log_fields"] = (
-            capo_cloudwatch_logs.types.log_fields_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_fields_list._deserialize_aws_json_1_1(
                 data["logFields"]
             )
         )

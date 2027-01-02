@@ -22,7 +22,7 @@ class DescribePendingMaintenanceActionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribePendingMaintenanceActionsMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -35,7 +35,7 @@ def serialize_query(
     if "filters" in value:
         import capo_docdb.types.filter_list
 
-        capo_docdb.types.filter_list.serialize_query(
+        capo_docdb.types.filter_list._serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )
     if "marker" in value:

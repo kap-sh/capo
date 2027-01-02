@@ -13,5 +13,5 @@ AssetModelState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AssetModelState:
+def _deserialize_json(data: str) -> AssetModelState:
     return cast(AssetModelState, data)

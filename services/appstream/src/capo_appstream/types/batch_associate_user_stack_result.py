@@ -16,13 +16,13 @@ class BatchAssociateUserStackResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchAssociateUserStackResult:
+def _deserialize_aws_json_1_1(data: dict) -> BatchAssociateUserStackResult:
     out: BatchAssociateUserStackResult = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_appstream.types.user_stack_association_error_list
 
         out["errors"] = (
-            capo_appstream.types.user_stack_association_error_list.deserialize_aws_json_1_1(
+            capo_appstream.types.user_stack_association_error_list._deserialize_aws_json_1_1(
                 data["errors"]
             )
         )
@@ -30,26 +30,26 @@ def deserialize_aws_json_1_1(data: dict) -> BatchAssociateUserStackResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchAssociateUserStackResult:
+def _deserialize_cbor(data: dict) -> BatchAssociateUserStackResult:
     out: BatchAssociateUserStackResult = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_appstream.types.user_stack_association_error_list
 
         out["errors"] = (
-            capo_appstream.types.user_stack_association_error_list.deserialize_cbor(
+            capo_appstream.types.user_stack_association_error_list._deserialize_cbor(
                 data["errors"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchAssociateUserStackResult) -> dict[str, Any]:
+def _redact_sensitive(value: BatchAssociateUserStackResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "errors" in value:
         import capo_appstream.types.user_stack_association_error_list
 
         out["errors"] = (
-            capo_appstream.types.user_stack_association_error_list.redact_sensitive(
+            capo_appstream.types.user_stack_association_error_list._redact_sensitive(
                 value["errors"]
             )
         )

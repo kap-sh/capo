@@ -6,5 +6,5 @@ TraceLocationType: TypeAlias = Literal["S3",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TraceLocationType:
+def _deserialize_json(data: str) -> TraceLocationType:
     return cast(TraceLocationType, data)

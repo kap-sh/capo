@@ -7,9 +7,9 @@ RecordingBytes: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordingBytes) -> str:
+def _serialize_json(value: RecordingBytes) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_json(data: str) -> RecordingBytes:
+def _deserialize_json(data: str) -> RecordingBytes:
     return base64.b64decode(data)

@@ -22,7 +22,7 @@ class CreateBillingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBillingGroupResponse:
+def _deserialize_json(data: dict) -> CreateBillingGroupResponse:
     out: CreateBillingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingGroupName") is not None:
         out["billing_group_name"] = data["billingGroupName"]

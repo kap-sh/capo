@@ -29,7 +29,7 @@ class CloudWatchOutputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchOutputConfig) -> dict:
+def _serialize_json(value: CloudWatchOutputConfig) -> dict:
     out: dict = {}
     out["logGroupName"] = value.get("log_group_name", "")
     out["logStreamName"] = value.get("log_stream_name", "")
@@ -38,14 +38,14 @@ def serialize_json(value: CloudWatchOutputConfig) -> dict:
     import capo_bedrock_agentcore.types.result_destination
 
     out["resultDestination"] = (
-        capo_bedrock_agentcore.types.result_destination.serialize_json(
+        capo_bedrock_agentcore.types.result_destination._serialize_json(
             value.get("result_destination", "DEDICATED_LOG_GROUP")
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchOutputConfig:
+def _deserialize_json(data: dict) -> CloudWatchOutputConfig:
     out: CloudWatchOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("logGroupName") is not None:
         out["log_group_name"] = data["logGroupName"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CloudWatchOutputConfig:
         import capo_bedrock_agentcore.types.result_destination
 
         out["result_destination"] = (
-            capo_bedrock_agentcore.types.result_destination.deserialize_json(
+            capo_bedrock_agentcore.types.result_destination._deserialize_json(
                 data["resultDestination"]
             )
         )

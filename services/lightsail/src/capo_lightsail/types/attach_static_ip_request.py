@@ -16,7 +16,7 @@ class AttachStaticIpRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachStaticIpRequest) -> dict:
+def _serialize_aws_json_1_1(value: AttachStaticIpRequest) -> dict:
     out: dict = {}
     out["staticIpName"] = value["static_ip_name"]
     out["instanceName"] = value["instance_name"]

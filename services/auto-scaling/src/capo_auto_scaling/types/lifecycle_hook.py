@@ -55,7 +55,7 @@ class LifecycleHook(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LifecycleHook:
+def _deserialize_query(el: Element) -> LifecycleHook:
     out: LifecycleHook = {}  # type: ignore[typeddict-item]
     child_lifecycle_hook_name = el.find("LifecycleHookName")
     if child_lifecycle_hook_name is not None:

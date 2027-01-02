@@ -111,12 +111,12 @@ class ComplianceInquiryResource:
             import capo_artifact.types.create_compliance_inquiry_request
 
             return (
-                capo_artifact.types.create_compliance_inquiry_request.redact_sensitive(
+                capo_artifact.types.create_compliance_inquiry_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateComplianceInquiry", redact_input=_redact_input),
         )
@@ -191,13 +191,11 @@ class ComplianceInquiryResource:
         ) -> dict[str, Any]:
             import capo_artifact.types.export_compliance_inquiry_response
 
-            return (
-                capo_artifact.types.export_compliance_inquiry_response.redact_sensitive(
-                    output
-                )
+            return capo_artifact.types.export_compliance_inquiry_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ExportComplianceInquiry", redact_output=_redact_output),
         )
@@ -257,7 +255,7 @@ class ComplianceInquiryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetComplianceInquiryMetadata")
         )
         input_: capo_artifact.types.get_compliance_inquiry_metadata_request.GetComplianceInquiryMetadataRequest = {
@@ -318,7 +316,7 @@ class ComplianceInquiryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListComplianceInquiries")
         )
         input_: capo_artifact.types.list_compliance_inquiries_request.ListComplianceInquiriesRequest = {}
@@ -383,7 +381,7 @@ class ComplianceInquiryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListComplianceInquiryQueries")
         )
         input_: capo_artifact.types.list_compliance_inquiry_queries_request.ListComplianceInquiryQueriesRequest = {
@@ -460,11 +458,11 @@ class ComplianceInquiryResource:
         ) -> dict[str, Any]:
             import capo_artifact.types.put_compliance_inquiry_feedback_request
 
-            return capo_artifact.types.put_compliance_inquiry_feedback_request.redact_sensitive(
+            return capo_artifact.types.put_compliance_inquiry_feedback_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "PutComplianceInquiryFeedback", redact_input=_redact_input
@@ -558,12 +556,12 @@ class AsyncComplianceInquiryResource:
             import capo_artifact.types.create_compliance_inquiry_request
 
             return (
-                capo_artifact.types.create_compliance_inquiry_request.redact_sensitive(
+                capo_artifact.types.create_compliance_inquiry_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateComplianceInquiry", redact_input=_redact_input),
         )
@@ -639,13 +637,11 @@ class AsyncComplianceInquiryResource:
         ) -> dict[str, Any]:
             import capo_artifact.types.export_compliance_inquiry_response
 
-            return (
-                capo_artifact.types.export_compliance_inquiry_response.redact_sensitive(
-                    output
-                )
+            return capo_artifact.types.export_compliance_inquiry_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ExportComplianceInquiry", redact_output=_redact_output),
         )
@@ -706,7 +702,7 @@ class AsyncComplianceInquiryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetComplianceInquiryMetadata")
         )
         input_: capo_artifact.types.get_compliance_inquiry_metadata_request.GetComplianceInquiryMetadataRequest = {
@@ -768,7 +764,7 @@ class AsyncComplianceInquiryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListComplianceInquiries")
         )
         input_: capo_artifact.types.list_compliance_inquiries_request.ListComplianceInquiriesRequest = {}
@@ -834,7 +830,7 @@ class AsyncComplianceInquiryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListComplianceInquiryQueries")
         )
         input_: capo_artifact.types.list_compliance_inquiry_queries_request.ListComplianceInquiryQueriesRequest = {
@@ -912,11 +908,11 @@ class AsyncComplianceInquiryResource:
         ) -> dict[str, Any]:
             import capo_artifact.types.put_compliance_inquiry_feedback_request
 
-            return capo_artifact.types.put_compliance_inquiry_feedback_request.redact_sensitive(
+            return capo_artifact.types.put_compliance_inquiry_feedback_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "PutComplianceInquiryFeedback", redact_input=_redact_input

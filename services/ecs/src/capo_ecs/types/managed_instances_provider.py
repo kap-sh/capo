@@ -32,7 +32,7 @@ class ManagedInstancesProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ManagedInstancesProvider:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedInstancesProvider:
     out: ManagedInstancesProvider = {}  # type: ignore[typeddict-item]
     if data.get("infrastructureRoleArn") is not None:
         out["infrastructure_role_arn"] = data["infrastructureRoleArn"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedInstancesProvider:
         import capo_ecs.types.instance_launch_template
 
         out["instance_launch_template"] = (
-            capo_ecs.types.instance_launch_template.deserialize_aws_json_1_1(
+            capo_ecs.types.instance_launch_template._deserialize_aws_json_1_1(
                 data["instanceLaunchTemplate"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedInstancesProvider:
         import capo_ecs.types.propagate_mi_tags
 
         out["propagate_tags"] = (
-            capo_ecs.types.propagate_mi_tags.deserialize_aws_json_1_1(
+            capo_ecs.types.propagate_mi_tags._deserialize_aws_json_1_1(
                 data["propagateTags"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedInstancesProvider:
         import capo_ecs.types.infrastructure_optimization
 
         out["infrastructure_optimization"] = (
-            capo_ecs.types.infrastructure_optimization.deserialize_aws_json_1_1(
+            capo_ecs.types.infrastructure_optimization._deserialize_aws_json_1_1(
                 data["infrastructureOptimization"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedInstancesProvider:
         import capo_ecs.types.auto_repair_configuration
 
         out["auto_repair_configuration"] = (
-            capo_ecs.types.auto_repair_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.auto_repair_configuration._deserialize_aws_json_1_1(
                 data["autoRepairConfiguration"]
             )
         )

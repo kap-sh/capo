@@ -9,21 +9,21 @@ adMarkupTypes: TypeAlias = list["capo_mediatailor.types.ad_markup_type.AdMarkupT
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: adMarkupTypes) -> list:
+def _serialize_json(value: adMarkupTypes) -> list:
     import capo_mediatailor.types.ad_markup_type
 
     out: list = []
     for item in value:
-        out.append(capo_mediatailor.types.ad_markup_type.serialize_json(item))
+        out.append(capo_mediatailor.types.ad_markup_type._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> adMarkupTypes:
+def _deserialize_json(data: list) -> adMarkupTypes:
     import capo_mediatailor.types.ad_markup_type
 
     out: adMarkupTypes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediatailor.types.ad_markup_type.deserialize_json(item))
+        out.append(capo_mediatailor.types.ad_markup_type._deserialize_json(item))
     return out

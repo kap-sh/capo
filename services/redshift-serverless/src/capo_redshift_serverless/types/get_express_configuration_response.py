@@ -18,13 +18,13 @@ class GetExpressConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetExpressConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetExpressConfigurationResponse:
     out: GetExpressConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("expressConfiguration") is not None:
         import capo_redshift_serverless.types.express_configuration
 
         out["express_configuration"] = (
-            capo_redshift_serverless.types.express_configuration.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.express_configuration._deserialize_aws_json_1_1(
                 data["expressConfiguration"]
             )
         )

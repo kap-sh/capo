@@ -17,12 +17,12 @@ class DescribeImagesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeImagesResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeImagesResult:
     out: DescribeImagesResult = {}  # type: ignore[typeddict-item]
     if data.get("Images") is not None:
         import capo_appstream.types.image_list
 
-        out["images"] = capo_appstream.types.image_list.deserialize_aws_json_1_1(
+        out["images"] = capo_appstream.types.image_list._deserialize_aws_json_1_1(
             data["Images"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImagesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeImagesResult:
+def _deserialize_cbor(data: dict) -> DescribeImagesResult:
     out: DescribeImagesResult = {}  # type: ignore[typeddict-item]
     if data.get("Images") is not None:
         import capo_appstream.types.image_list
 
-        out["images"] = capo_appstream.types.image_list.deserialize_cbor(data["Images"])
+        out["images"] = capo_appstream.types.image_list._deserialize_cbor(
+            data["Images"]
+        )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

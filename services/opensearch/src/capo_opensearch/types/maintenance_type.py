@@ -10,9 +10,9 @@ MaintenanceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaintenanceType) -> str:
+def _serialize_json(value: MaintenanceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MaintenanceType:
+def _deserialize_json(data: str) -> MaintenanceType:
     return cast(MaintenanceType, data)

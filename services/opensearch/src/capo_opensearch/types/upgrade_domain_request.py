@@ -30,7 +30,7 @@ class UpgradeDomainRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpgradeDomainRequest) -> dict:
+def _serialize_json(value: UpgradeDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["TargetVersion"] = value["target_version"]
@@ -39,14 +39,14 @@ def serialize_json(value: UpgradeDomainRequest) -> dict:
     if "advanced_options" in value:
         import capo_opensearch.types.advanced_options
 
-        out["AdvancedOptions"] = capo_opensearch.types.advanced_options.serialize_json(
+        out["AdvancedOptions"] = capo_opensearch.types.advanced_options._serialize_json(
             value["advanced_options"]
         )
     if "deployment_strategy_options" in value:
         import capo_opensearch.types.deployment_strategy_override_options
 
         out["DeploymentStrategyOptions"] = (
-            capo_opensearch.types.deployment_strategy_override_options.serialize_json(
+            capo_opensearch.types.deployment_strategy_override_options._serialize_json(
                 value["deployment_strategy_options"]
             )
         )

@@ -17,18 +17,18 @@ class SourceConnection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceConnection) -> dict:
+def _serialize_aws_json_1_1(value: SourceConnection) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_service_catalog.types.source_type
 
-        out["Type"] = capo_service_catalog.types.source_type.serialize_aws_json_1_1(
+        out["Type"] = capo_service_catalog.types.source_type._serialize_aws_json_1_1(
             value["type"]
         )
     import capo_service_catalog.types.source_connection_parameters
 
     out["ConnectionParameters"] = (
-        capo_service_catalog.types.source_connection_parameters.serialize_aws_json_1_1(
+        capo_service_catalog.types.source_connection_parameters._serialize_aws_json_1_1(
             value["connection_parameters"]
         )
     )
@@ -36,18 +36,18 @@ def serialize_aws_json_1_1(value: SourceConnection) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SourceConnection) -> dict:
+def _serialize_cbor(value: SourceConnection) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_service_catalog.types.source_type
 
-        out["Type"] = capo_service_catalog.types.source_type.serialize_cbor(
+        out["Type"] = capo_service_catalog.types.source_type._serialize_cbor(
             value["type"]
         )
     import capo_service_catalog.types.source_connection_parameters
 
     out["ConnectionParameters"] = (
-        capo_service_catalog.types.source_connection_parameters.serialize_cbor(
+        capo_service_catalog.types.source_connection_parameters._serialize_cbor(
             value["connection_parameters"]
         )
     )

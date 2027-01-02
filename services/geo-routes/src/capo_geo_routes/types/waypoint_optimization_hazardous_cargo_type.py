@@ -18,5 +18,5 @@ WaypointOptimizationHazardousCargoType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationHazardousCargoType) -> str:
+def _serialize_json(value: WaypointOptimizationHazardousCargoType) -> str:
     return value

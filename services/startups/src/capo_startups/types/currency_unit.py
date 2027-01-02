@@ -7,5 +7,5 @@ CurrencyUnit: TypeAlias = Literal["USD",]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> CurrencyUnit:
+def _deserialize_cbor(data: str) -> CurrencyUnit:
     return cast(CurrencyUnit, data)

@@ -18,7 +18,7 @@ class InputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputSource:
+def _deserialize_json(data: dict) -> InputSource:
     out: InputSource = {}  # type: ignore[typeddict-item]
     if data.get("passwordParam") is not None:
         out["password_param"] = data["passwordParam"]

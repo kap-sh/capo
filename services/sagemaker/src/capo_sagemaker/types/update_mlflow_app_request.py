@@ -45,7 +45,7 @@ class UpdateMlflowAppRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMlflowAppRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMlflowAppRequest) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: UpdateMlflowAppRequest) -> dict:
         import capo_sagemaker.types.model_registration_mode
 
         out["ModelRegistrationMode"] = (
-            capo_sagemaker.types.model_registration_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_registration_mode._serialize_aws_json_1_1(
                 value["model_registration_mode"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: UpdateMlflowAppRequest) -> dict:
         import capo_sagemaker.types.default_domain_id_list
 
         out["DefaultDomainIdList"] = (
-            capo_sagemaker.types.default_domain_id_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.default_domain_id_list._serialize_aws_json_1_1(
                 value["default_domain_id_list"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: UpdateMlflowAppRequest) -> dict:
         import capo_sagemaker.types.account_default_status
 
         out["AccountDefaultStatus"] = (
-            capo_sagemaker.types.account_default_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.account_default_status._serialize_aws_json_1_1(
                 value["account_default_status"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: UpdateMlflowAppRequest) -> dict:
         import capo_sagemaker.types.access_control_configuration
 
         out["AccessControlConfiguration"] = (
-            capo_sagemaker.types.access_control_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.access_control_configuration._serialize_aws_json_1_1(
                 value["access_control_configuration"]
             )
         )

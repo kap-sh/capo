@@ -14,5 +14,5 @@ RetrievalInstructionLastTransitionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RetrievalInstructionLastTransitionStatus:
+def _deserialize_json(data: str) -> RetrievalInstructionLastTransitionStatus:
     return cast(RetrievalInstructionLastTransitionStatus, data)

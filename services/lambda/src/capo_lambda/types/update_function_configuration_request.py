@@ -92,7 +92,7 @@ class UpdateFunctionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFunctionConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateFunctionConfigurationRequest) -> dict:
     out: dict = {}
     if "role" in value:
         out["Role"] = value["role"]
@@ -107,23 +107,23 @@ def serialize_json(value: UpdateFunctionConfigurationRequest) -> dict:
     if "vpc_config" in value:
         import capo_lambda.types.vpc_config
 
-        out["VpcConfig"] = capo_lambda.types.vpc_config.serialize_json(
+        out["VpcConfig"] = capo_lambda.types.vpc_config._serialize_json(
             value["vpc_config"]
         )
     if "environment" in value:
         import capo_lambda.types.environment
 
-        out["Environment"] = capo_lambda.types.environment.serialize_json(
+        out["Environment"] = capo_lambda.types.environment._serialize_json(
             value["environment"]
         )
     if "runtime" in value:
         import capo_lambda.types.runtime
 
-        out["Runtime"] = capo_lambda.types.runtime.serialize_json(value["runtime"])
+        out["Runtime"] = capo_lambda.types.runtime._serialize_json(value["runtime"])
     if "dead_letter_config" in value:
         import capo_lambda.types.dead_letter_config
 
-        out["DeadLetterConfig"] = capo_lambda.types.dead_letter_config.serialize_json(
+        out["DeadLetterConfig"] = capo_lambda.types.dead_letter_config._serialize_json(
             value["dead_letter_config"]
         )
     if "kms_key_arn" in value:
@@ -131,7 +131,7 @@ def serialize_json(value: UpdateFunctionConfigurationRequest) -> dict:
     if "tracing_config" in value:
         import capo_lambda.types.tracing_config
 
-        out["TracingConfig"] = capo_lambda.types.tracing_config.serialize_json(
+        out["TracingConfig"] = capo_lambda.types.tracing_config._serialize_json(
             value["tracing_config"]
         )
     if "revision_id" in value:
@@ -139,74 +139,76 @@ def serialize_json(value: UpdateFunctionConfigurationRequest) -> dict:
     if "layers" in value:
         import capo_lambda.types.layer_list
 
-        out["Layers"] = capo_lambda.types.layer_list.serialize_json(value["layers"])
+        out["Layers"] = capo_lambda.types.layer_list._serialize_json(value["layers"])
     if "file_system_configs" in value:
         import capo_lambda.types.file_system_config_list
 
         out["FileSystemConfigs"] = (
-            capo_lambda.types.file_system_config_list.serialize_json(
+            capo_lambda.types.file_system_config_list._serialize_json(
                 value["file_system_configs"]
             )
         )
     if "image_config" in value:
         import capo_lambda.types.image_config
 
-        out["ImageConfig"] = capo_lambda.types.image_config.serialize_json(
+        out["ImageConfig"] = capo_lambda.types.image_config._serialize_json(
             value["image_config"]
         )
     if "ephemeral_storage" in value:
         import capo_lambda.types.ephemeral_storage
 
-        out["EphemeralStorage"] = capo_lambda.types.ephemeral_storage.serialize_json(
+        out["EphemeralStorage"] = capo_lambda.types.ephemeral_storage._serialize_json(
             value["ephemeral_storage"]
         )
     if "snap_start" in value:
         import capo_lambda.types.snap_start
 
-        out["SnapStart"] = capo_lambda.types.snap_start.serialize_json(
+        out["SnapStart"] = capo_lambda.types.snap_start._serialize_json(
             value["snap_start"]
         )
     if "logging_config" in value:
         import capo_lambda.types.logging_config
 
-        out["LoggingConfig"] = capo_lambda.types.logging_config.serialize_json(
+        out["LoggingConfig"] = capo_lambda.types.logging_config._serialize_json(
             value["logging_config"]
         )
     if "capacity_provider_config" in value:
         import capo_lambda.types.capacity_provider_config
 
         out["CapacityProviderConfig"] = (
-            capo_lambda.types.capacity_provider_config.serialize_json(
+            capo_lambda.types.capacity_provider_config._serialize_json(
                 value["capacity_provider_config"]
             )
         )
     if "durable_config" in value:
         import capo_lambda.types.durable_config
 
-        out["DurableConfig"] = capo_lambda.types.durable_config.serialize_json(
+        out["DurableConfig"] = capo_lambda.types.durable_config._serialize_json(
             value["durable_config"]
         )
     if "runtime_config" in value:
         import capo_lambda.types.function_runtime_config
 
-        out["RuntimeConfig"] = capo_lambda.types.function_runtime_config.serialize_json(
-            value["runtime_config"]
+        out["RuntimeConfig"] = (
+            capo_lambda.types.function_runtime_config._serialize_json(
+                value["runtime_config"]
+            )
         )
     if "accelerator_config" in value:
         import capo_lambda.types.accelerator_config
 
-        out["AcceleratorConfig"] = capo_lambda.types.accelerator_config.serialize_json(
+        out["AcceleratorConfig"] = capo_lambda.types.accelerator_config._serialize_json(
             value["accelerator_config"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateFunctionConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFunctionConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment" in value:
         import capo_lambda.types.environment
 
-        out["environment"] = capo_lambda.types.environment.redact_sensitive(
+        out["environment"] = capo_lambda.types.environment._redact_sensitive(
             value["environment"]
         )
     return out

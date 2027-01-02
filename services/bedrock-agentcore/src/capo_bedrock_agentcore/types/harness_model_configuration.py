@@ -40,7 +40,7 @@ HarnessModelConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessModelConfiguration) -> dict:
+def _serialize_json(value: HarnessModelConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessModelConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: HarnessModelConfiguration) -> dict:
         import capo_bedrock_agentcore.types.harness_bedrock_model_config
 
         return {
-            "bedrockModelConfig": capo_bedrock_agentcore.types.harness_bedrock_model_config.serialize_json(
+            "bedrockModelConfig": capo_bedrock_agentcore.types.harness_bedrock_model_config._serialize_json(
                 value["bedrockModelConfig"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: HarnessModelConfiguration) -> dict:
         import capo_bedrock_agentcore.types.harness_open_ai_model_config
 
         return {
-            "openAiModelConfig": capo_bedrock_agentcore.types.harness_open_ai_model_config.serialize_json(
+            "openAiModelConfig": capo_bedrock_agentcore.types.harness_open_ai_model_config._serialize_json(
                 value["openAiModelConfig"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: HarnessModelConfiguration) -> dict:
         import capo_bedrock_agentcore.types.harness_gemini_model_config
 
         return {
-            "geminiModelConfig": capo_bedrock_agentcore.types.harness_gemini_model_config.serialize_json(
+            "geminiModelConfig": capo_bedrock_agentcore.types.harness_gemini_model_config._serialize_json(
                 value["geminiModelConfig"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: HarnessModelConfiguration) -> dict:
         import capo_bedrock_agentcore.types.harness_lite_llm_model_config
 
         return {
-            "liteLlmModelConfig": capo_bedrock_agentcore.types.harness_lite_llm_model_config.serialize_json(
+            "liteLlmModelConfig": capo_bedrock_agentcore.types.harness_lite_llm_model_config._serialize_json(
                 value["liteLlmModelConfig"]
             )
         }
@@ -81,13 +81,13 @@ def serialize_json(value: HarnessModelConfiguration) -> dict:
         raise SerializationError("HarnessModelConfiguration: no variant present")
 
 
-def redact_sensitive(value: HarnessModelConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessModelConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "openAiModelConfig" in value:
         import capo_bedrock_agentcore.types.harness_open_ai_model_config
 
         out["openAiModelConfig"] = (
-            capo_bedrock_agentcore.types.harness_open_ai_model_config.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_open_ai_model_config._redact_sensitive(
                 value["openAiModelConfig"]
             )
         )
@@ -95,7 +95,7 @@ def redact_sensitive(value: HarnessModelConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.harness_lite_llm_model_config
 
         out["liteLlmModelConfig"] = (
-            capo_bedrock_agentcore.types.harness_lite_llm_model_config.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_lite_llm_model_config._redact_sensitive(
                 value["liteLlmModelConfig"]
             )
         )

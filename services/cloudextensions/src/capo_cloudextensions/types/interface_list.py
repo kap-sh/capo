@@ -9,12 +9,12 @@ InterfaceList: TypeAlias = list["capo_cloudextensions.types.interface.Interface"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InterfaceList:
+def _deserialize_json(data: list) -> InterfaceList:
     import capo_cloudextensions.types.interface
 
     out: InterfaceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudextensions.types.interface.deserialize_json(item))
+        out.append(capo_cloudextensions.types.interface._deserialize_json(item))
     return out

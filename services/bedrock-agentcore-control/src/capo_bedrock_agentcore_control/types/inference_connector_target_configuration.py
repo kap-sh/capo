@@ -16,25 +16,25 @@ class InferenceConnectorTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceConnectorTargetConfiguration) -> dict:
+def _serialize_json(value: InferenceConnectorTargetConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.inference_connector_source
 
     out["source"] = (
-        capo_bedrock_agentcore_control.types.inference_connector_source.serialize_json(
+        capo_bedrock_agentcore_control.types.inference_connector_source._serialize_json(
             value["source"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> InferenceConnectorTargetConfiguration:
+def _deserialize_json(data: dict) -> InferenceConnectorTargetConfiguration:
     out: InferenceConnectorTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_bedrock_agentcore_control.types.inference_connector_source
 
         out["source"] = (
-            capo_bedrock_agentcore_control.types.inference_connector_source.deserialize_json(
+            capo_bedrock_agentcore_control.types.inference_connector_source._deserialize_json(
                 data["source"]
             )
         )

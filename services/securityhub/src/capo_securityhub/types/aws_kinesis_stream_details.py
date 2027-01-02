@@ -26,7 +26,7 @@ class AwsKinesisStreamDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsKinesisStreamDetails) -> dict:
+def _serialize_json(value: AwsKinesisStreamDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -36,7 +36,7 @@ def serialize_json(value: AwsKinesisStreamDetails) -> dict:
         import capo_securityhub.types.aws_kinesis_stream_stream_encryption_details
 
         out["StreamEncryption"] = (
-            capo_securityhub.types.aws_kinesis_stream_stream_encryption_details.serialize_json(
+            capo_securityhub.types.aws_kinesis_stream_stream_encryption_details._serialize_json(
                 value["stream_encryption"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: AwsKinesisStreamDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsKinesisStreamDetails:
+def _deserialize_json(data: dict) -> AwsKinesisStreamDetails:
     out: AwsKinesisStreamDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> AwsKinesisStreamDetails:
         import capo_securityhub.types.aws_kinesis_stream_stream_encryption_details
 
         out["stream_encryption"] = (
-            capo_securityhub.types.aws_kinesis_stream_stream_encryption_details.deserialize_json(
+            capo_securityhub.types.aws_kinesis_stream_stream_encryption_details._deserialize_json(
                 data["StreamEncryption"]
             )
         )

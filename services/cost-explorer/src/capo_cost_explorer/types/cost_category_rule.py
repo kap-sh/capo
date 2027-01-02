@@ -27,21 +27,21 @@ class CostCategoryRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostCategoryRule) -> dict:
+def _serialize_aws_json_1_1(value: CostCategoryRule) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = value["value"]
     if "rule" in value:
         import capo_cost_explorer.types.expression
 
-        out["Rule"] = capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+        out["Rule"] = capo_cost_explorer.types.expression._serialize_aws_json_1_1(
             value["rule"]
         )
     if "inherited_value" in value:
         import capo_cost_explorer.types.cost_category_inherited_value_dimension
 
         out["InheritedValue"] = (
-            capo_cost_explorer.types.cost_category_inherited_value_dimension.serialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_inherited_value_dimension._serialize_aws_json_1_1(
                 value["inherited_value"]
             )
         )
@@ -49,28 +49,28 @@ def serialize_aws_json_1_1(value: CostCategoryRule) -> dict:
         import capo_cost_explorer.types.cost_category_rule_type
 
         out["Type"] = (
-            capo_cost_explorer.types.cost_category_rule_type.serialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_rule_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CostCategoryRule:
+def _deserialize_aws_json_1_1(data: dict) -> CostCategoryRule:
     out: CostCategoryRule = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
     if data.get("Rule") is not None:
         import capo_cost_explorer.types.expression
 
-        out["rule"] = capo_cost_explorer.types.expression.deserialize_aws_json_1_1(
+        out["rule"] = capo_cost_explorer.types.expression._deserialize_aws_json_1_1(
             data["Rule"]
         )
     if data.get("InheritedValue") is not None:
         import capo_cost_explorer.types.cost_category_inherited_value_dimension
 
         out["inherited_value"] = (
-            capo_cost_explorer.types.cost_category_inherited_value_dimension.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_inherited_value_dimension._deserialize_aws_json_1_1(
                 data["InheritedValue"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategoryRule:
         import capo_cost_explorer.types.cost_category_rule_type
 
         out["type"] = (
-            capo_cost_explorer.types.cost_category_rule_type.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_rule_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )

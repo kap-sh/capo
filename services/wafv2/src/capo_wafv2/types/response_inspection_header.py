@@ -22,27 +22,27 @@ class ResponseInspectionHeader(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseInspectionHeader) -> dict:
+def _serialize_aws_json_1_1(value: ResponseInspectionHeader) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_wafv2.types.response_inspection_header_success_values
 
     out["SuccessValues"] = (
-        capo_wafv2.types.response_inspection_header_success_values.serialize_aws_json_1_1(
+        capo_wafv2.types.response_inspection_header_success_values._serialize_aws_json_1_1(
             value["success_values"]
         )
     )
     import capo_wafv2.types.response_inspection_header_failure_values
 
     out["FailureValues"] = (
-        capo_wafv2.types.response_inspection_header_failure_values.serialize_aws_json_1_1(
+        capo_wafv2.types.response_inspection_header_failure_values._serialize_aws_json_1_1(
             value["failure_values"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResponseInspectionHeader:
+def _deserialize_aws_json_1_1(data: dict) -> ResponseInspectionHeader:
     out: ResponseInspectionHeader = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponseInspectionHeader:
         import capo_wafv2.types.response_inspection_header_success_values
 
         out["success_values"] = (
-            capo_wafv2.types.response_inspection_header_success_values.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_header_success_values._deserialize_aws_json_1_1(
                 data["SuccessValues"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponseInspectionHeader:
         import capo_wafv2.types.response_inspection_header_failure_values
 
         out["failure_values"] = (
-            capo_wafv2.types.response_inspection_header_failure_values.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_header_failure_values._deserialize_aws_json_1_1(
                 data["FailureValues"]
             )
         )

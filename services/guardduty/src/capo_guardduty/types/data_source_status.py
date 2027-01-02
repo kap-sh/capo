@@ -9,5 +9,5 @@ DataSourceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DataSourceStatus:
+def _deserialize_json(data: str) -> DataSourceStatus:
     return cast(DataSourceStatus, data)

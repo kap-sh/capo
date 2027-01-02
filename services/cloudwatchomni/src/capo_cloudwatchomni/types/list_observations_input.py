@@ -28,12 +28,12 @@ class ListObservationsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListObservationsInput) -> dict:
+def _serialize_cbor(value: ListObservationsInput) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_cloudwatchomni.types.observation_filters
 
-        out["filters"] = capo_cloudwatchomni.types.observation_filters.serialize_cbor(
+        out["filters"] = capo_cloudwatchomni.types.observation_filters._serialize_cbor(
             value["filters"]
         )
     if "max_results" in value:
@@ -44,7 +44,7 @@ def serialize_cbor(value: ListObservationsInput) -> dict:
         import capo_cloudwatchomni.types.observation_id_list
 
         out["observationIds"] = (
-            capo_cloudwatchomni.types.observation_id_list.serialize_cbor(
+            capo_cloudwatchomni.types.observation_id_list._serialize_cbor(
                 value["observation_ids"]
             )
         )

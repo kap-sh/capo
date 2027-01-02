@@ -19,13 +19,13 @@ class ListDeploymentPatternVersionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDeploymentPatternVersionsOutput:
+def _deserialize_json(data: dict) -> ListDeploymentPatternVersionsOutput:
     out: ListDeploymentPatternVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentPatternVersions") is not None:
         import capo_launch_wizard.types.deployment_pattern_version_data_summary_list
 
         out["deployment_pattern_versions"] = (
-            capo_launch_wizard.types.deployment_pattern_version_data_summary_list.deserialize_json(
+            capo_launch_wizard.types.deployment_pattern_version_data_summary_list._deserialize_json(
                 data["deploymentPatternVersions"]
             )
         )

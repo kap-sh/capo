@@ -19,7 +19,7 @@ CopyFromSource: TypeAlias = CopyFromSourceConversationMember | UnknownUnionMembe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyFromSource) -> dict:
+def _serialize_json(value: CopyFromSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CopyFromSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: CopyFromSource) -> dict:
         import capo_qbusiness.types.conversation_source
 
         return {
-            "conversation": capo_qbusiness.types.conversation_source.serialize_json(
+            "conversation": capo_qbusiness.types.conversation_source._serialize_json(
                 value["conversation"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: CopyFromSource) -> dict:
         raise SerializationError("CopyFromSource: no variant present")
 
 
-def deserialize_json(data: dict) -> CopyFromSource:
+def _deserialize_json(data: dict) -> CopyFromSource:
     if data.get("conversation") is not None:
         import capo_qbusiness.types.conversation_source
 
         return {
-            "conversation": capo_qbusiness.types.conversation_source.deserialize_json(
+            "conversation": capo_qbusiness.types.conversation_source._deserialize_json(
                 data["conversation"]
             )
         }

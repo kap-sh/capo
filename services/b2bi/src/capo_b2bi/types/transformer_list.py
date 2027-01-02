@@ -11,12 +11,12 @@ TransformerList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> TransformerList:
+def _deserialize_aws_json_1_0(data: list) -> TransformerList:
     import capo_b2bi.types.transformer_summary
 
     out: TransformerList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_b2bi.types.transformer_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_b2bi.types.transformer_summary._deserialize_aws_json_1_0(item))
     return out

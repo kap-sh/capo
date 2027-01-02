@@ -35,26 +35,28 @@ class CreateIdNamespaceAssociationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIdNamespaceAssociationInput) -> dict:
+def _serialize_json(value: CreateIdNamespaceAssociationInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.id_namespace_association_input_reference_config
 
     out["inputReferenceConfig"] = (
-        capo_cleanrooms.types.id_namespace_association_input_reference_config.serialize_json(
+        capo_cleanrooms.types.id_namespace_association_input_reference_config._serialize_json(
             value["input_reference_config"]
         )
     )
     if "tags" in value:
         import capo_cleanrooms.types.tag_map
 
-        out["tags"] = capo_cleanrooms.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanrooms.types.tag_map._serialize_json(value["tags"])
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     if "id_mapping_config" in value:
         import capo_cleanrooms.types.id_mapping_config
 
-        out["idMappingConfig"] = capo_cleanrooms.types.id_mapping_config.serialize_json(
-            value["id_mapping_config"]
+        out["idMappingConfig"] = (
+            capo_cleanrooms.types.id_mapping_config._serialize_json(
+                value["id_mapping_config"]
+            )
         )
     return out

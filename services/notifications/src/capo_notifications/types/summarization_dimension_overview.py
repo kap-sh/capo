@@ -20,7 +20,7 @@ class SummarizationDimensionOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SummarizationDimensionOverview:
+def _deserialize_json(data: dict) -> SummarizationDimensionOverview:
     out: SummarizationDimensionOverview = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> SummarizationDimensionOverview:
         import capo_notifications.types.sample_aggregation_dimension_values
 
         out["sample_values"] = (
-            capo_notifications.types.sample_aggregation_dimension_values.deserialize_json(
+            capo_notifications.types.sample_aggregation_dimension_values._deserialize_json(
                 data["sampleValues"]
             )
         )

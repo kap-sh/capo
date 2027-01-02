@@ -6,5 +6,5 @@ WirelessGatewayTaskDefinitionType: TypeAlias = Literal["UPDATE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessGatewayTaskDefinitionType) -> str:
+def _serialize_json(value: WirelessGatewayTaskDefinitionType) -> str:
     return value

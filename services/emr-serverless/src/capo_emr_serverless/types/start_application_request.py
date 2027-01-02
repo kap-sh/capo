@@ -14,6 +14,6 @@ class StartApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartApplicationRequest) -> dict:
+def _serialize_json(value: StartApplicationRequest) -> dict:
     out: dict = {}
     return out

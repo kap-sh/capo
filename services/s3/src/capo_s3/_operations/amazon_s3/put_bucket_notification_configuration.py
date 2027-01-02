@@ -110,7 +110,7 @@ def build_request(
             "true" if input_["skip_destination_validation"] else "false"
         )
     payload_root = Element("_")
-    capo_s3.types.notification_configuration.serialize_xml(
+    capo_s3.types.notification_configuration._serialize_xml(
         input_["notification_configuration"], payload_root, "NotificationConfiguration"
     )
     body: bytes | None = tostring(payload_root[0])

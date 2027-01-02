@@ -28,7 +28,7 @@ class CreateIngestionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIngestionResponse:
+def _deserialize_json(data: dict) -> CreateIngestionResponse:
     out: CreateIngestionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> CreateIngestionResponse:
         import capo_quicksight.types.ingestion_status
 
         out["ingestion_status"] = (
-            capo_quicksight.types.ingestion_status.deserialize_json(
+            capo_quicksight.types.ingestion_status._deserialize_json(
                 data["IngestionStatus"]
             )
         )

@@ -13,14 +13,14 @@ ContactAttributesSchemaDetailsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactAttributesSchemaDetailsMap:
+def _deserialize_json(data: dict) -> ContactAttributesSchemaDetailsMap:
     out: ContactAttributesSchemaDetailsMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_sesv2.types.contact_attributes_schema_detail
 
-        out[key] = capo_sesv2.types.contact_attributes_schema_detail.deserialize_json(
+        out[key] = capo_sesv2.types.contact_attributes_schema_detail._deserialize_json(
             value
         )
     return out

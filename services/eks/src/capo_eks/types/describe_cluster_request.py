@@ -14,6 +14,6 @@ class DescribeClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeClusterRequest) -> dict:
+def _serialize_json(value: DescribeClusterRequest) -> dict:
     out: dict = {}
     return out

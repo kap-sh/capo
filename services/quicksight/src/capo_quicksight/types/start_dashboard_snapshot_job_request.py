@@ -33,34 +33,34 @@ class StartDashboardSnapshotJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDashboardSnapshotJobRequest) -> dict:
+def _serialize_json(value: StartDashboardSnapshotJobRequest) -> dict:
     out: dict = {}
     out["SnapshotJobId"] = value["snapshot_job_id"]
     if "user_configuration" in value:
         import capo_quicksight.types.snapshot_user_configuration
 
         out["UserConfiguration"] = (
-            capo_quicksight.types.snapshot_user_configuration.serialize_json(
+            capo_quicksight.types.snapshot_user_configuration._serialize_json(
                 value["user_configuration"]
             )
         )
     import capo_quicksight.types.snapshot_configuration
 
     out["SnapshotConfiguration"] = (
-        capo_quicksight.types.snapshot_configuration.serialize_json(
+        capo_quicksight.types.snapshot_configuration._serialize_json(
             value["snapshot_configuration"]
         )
     )
     return out
 
 
-def redact_sensitive(value: StartDashboardSnapshotJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartDashboardSnapshotJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_configuration" in value:
         import capo_quicksight.types.snapshot_user_configuration
 
         out["user_configuration"] = (
-            capo_quicksight.types.snapshot_user_configuration.redact_sensitive(
+            capo_quicksight.types.snapshot_user_configuration._redact_sensitive(
                 value["user_configuration"]
             )
         )
@@ -68,7 +68,7 @@ def redact_sensitive(value: StartDashboardSnapshotJobRequest) -> dict[str, Any]:
         import capo_quicksight.types.snapshot_configuration
 
         out["snapshot_configuration"] = (
-            capo_quicksight.types.snapshot_configuration.redact_sensitive(
+            capo_quicksight.types.snapshot_configuration._redact_sensitive(
                 value["snapshot_configuration"]
             )
         )

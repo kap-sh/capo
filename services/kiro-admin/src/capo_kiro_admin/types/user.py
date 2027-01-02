@@ -20,7 +20,7 @@ class User(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> User:
+def _deserialize_aws_json_1_0(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:
         out["user_id"] = data["userId"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_0(data: dict) -> User:
     if data.get("fullName") is not None:
         import capo_kiro_admin.types.name
 
-        out["full_name"] = capo_kiro_admin.types.name.deserialize_aws_json_1_0(
+        out["full_name"] = capo_kiro_admin.types.name._deserialize_aws_json_1_0(
             data["fullName"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> User:
+def _deserialize_cbor(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:
         out["user_id"] = data["userId"]
@@ -49,18 +49,20 @@ def deserialize_cbor(data: dict) -> User:
     if data.get("fullName") is not None:
         import capo_kiro_admin.types.name
 
-        out["full_name"] = capo_kiro_admin.types.name.deserialize_cbor(data["fullName"])
+        out["full_name"] = capo_kiro_admin.types.name._deserialize_cbor(
+            data["fullName"]
+        )
     return out
 
 
-def redact_sensitive(value: User) -> dict[str, Any]:
+def _redact_sensitive(value: User) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
     if "full_name" in value:
         import capo_kiro_admin.types.name
 
-        out["full_name"] = capo_kiro_admin.types.name.redact_sensitive(
+        out["full_name"] = capo_kiro_admin.types.name._redact_sensitive(
             value["full_name"]
         )
     return out

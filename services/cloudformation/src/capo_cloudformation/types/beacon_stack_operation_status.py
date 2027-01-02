@@ -12,9 +12,9 @@ BeaconStackOperationStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> BeaconStackOperationStatus:
+def _from_query_text(text: str) -> BeaconStackOperationStatus:
     return cast(BeaconStackOperationStatus, text)
 
 
-def deserialize_query(el: Element) -> BeaconStackOperationStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> BeaconStackOperationStatus:
+    return _from_query_text(el.text or "")

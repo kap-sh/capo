@@ -19,13 +19,13 @@ class DiskIopsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiskIopsConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DiskIopsConfiguration) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_fsx.types.disk_iops_configuration_mode
 
         out["Mode"] = (
-            capo_fsx.types.disk_iops_configuration_mode.serialize_aws_json_1_1(
+            capo_fsx.types.disk_iops_configuration_mode._serialize_aws_json_1_1(
                 value["mode"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: DiskIopsConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DiskIopsConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DiskIopsConfiguration:
     out: DiskIopsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_fsx.types.disk_iops_configuration_mode
 
         out["mode"] = (
-            capo_fsx.types.disk_iops_configuration_mode.deserialize_aws_json_1_1(
+            capo_fsx.types.disk_iops_configuration_mode._deserialize_aws_json_1_1(
                 data["Mode"]
             )
         )

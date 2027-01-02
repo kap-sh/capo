@@ -17,13 +17,13 @@ class ListPolicyEnginesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPolicyEnginesResponse:
+def _deserialize_json(data: dict) -> ListPolicyEnginesResponse:
     out: ListPolicyEnginesResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyEngines") is not None:
         import capo_bedrock_agentcore_control.types.policy_engines
 
         out["policy_engines"] = (
-            capo_bedrock_agentcore_control.types.policy_engines.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_engines._deserialize_json(
                 data["policyEngines"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListPolicyEnginesResponse:
     return out
 
 
-def redact_sensitive(value: ListPolicyEnginesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListPolicyEnginesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy_engines" in value:
         import capo_bedrock_agentcore_control.types.policy_engines
 
         out["policy_engines"] = (
-            capo_bedrock_agentcore_control.types.policy_engines.redact_sensitive(
+            capo_bedrock_agentcore_control.types.policy_engines._redact_sensitive(
                 value["policy_engines"]
             )
         )

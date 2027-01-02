@@ -11,7 +11,7 @@ ManagedRuleGroupVersions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ManagedRuleGroupVersions:
+def _deserialize_aws_json_1_1(data: list) -> ManagedRuleGroupVersions:
     import capo_wafv2.types.managed_rule_group_version
 
     out: ManagedRuleGroupVersions = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ManagedRuleGroupVersions:
         if item is None:
             continue
         out.append(
-            capo_wafv2.types.managed_rule_group_version.deserialize_aws_json_1_1(item)
+            capo_wafv2.types.managed_rule_group_version._deserialize_aws_json_1_1(item)
         )
     return out

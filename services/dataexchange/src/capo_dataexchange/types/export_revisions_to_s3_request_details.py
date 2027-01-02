@@ -22,21 +22,21 @@ class ExportRevisionsToS3RequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportRevisionsToS3RequestDetails) -> dict:
+def _serialize_json(value: ExportRevisionsToS3RequestDetails) -> dict:
     out: dict = {}
     out["DataSetId"] = value["data_set_id"]
     if "encryption" in value:
         import capo_dataexchange.types.export_server_side_encryption
 
         out["Encryption"] = (
-            capo_dataexchange.types.export_server_side_encryption.serialize_json(
+            capo_dataexchange.types.export_server_side_encryption._serialize_json(
                 value["encryption"]
             )
         )
     import capo_dataexchange.types.list_of_revision_destination_entry
 
     out["RevisionDestinations"] = (
-        capo_dataexchange.types.list_of_revision_destination_entry.serialize_json(
+        capo_dataexchange.types.list_of_revision_destination_entry._serialize_json(
             value["revision_destinations"]
         )
     )

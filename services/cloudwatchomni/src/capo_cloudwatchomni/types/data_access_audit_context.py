@@ -6,7 +6,7 @@ DataAccessAuditContext: TypeAlias = dict["str", "str"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: DataAccessAuditContext) -> dict:
+def _serialize_cbor(input_to_serialize: DataAccessAuditContext) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

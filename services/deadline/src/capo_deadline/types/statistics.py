@@ -53,7 +53,7 @@ class Statistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Statistics:
+def _deserialize_json(data: dict) -> Statistics:
     out: Statistics = {}  # type: ignore[typeddict-item]
     if data.get("queueId") is not None:
         out["queue_id"] = data["queueId"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> Statistics:
     if data.get("usageType") is not None:
         import capo_deadline.types.usage_type
 
-        out["usage_type"] = capo_deadline.types.usage_type.deserialize_json(
+        out["usage_type"] = capo_deadline.types.usage_type._deserialize_json(
             data["usageType"]
         )
     if data.get("licenseProduct") is not None:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> Statistics:
     if data.get("costInUsd") is not None:
         import capo_deadline.types.stats
 
-        out["cost_in_usd"] = capo_deadline.types.stats.deserialize_json(
+        out["cost_in_usd"] = capo_deadline.types.stats._deserialize_json(
             data["costInUsd"]
         )
     else:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> Statistics:
     if data.get("runtimeInSeconds") is not None:
         import capo_deadline.types.stats
 
-        out["runtime_in_seconds"] = capo_deadline.types.stats.deserialize_json(
+        out["runtime_in_seconds"] = capo_deadline.types.stats._deserialize_json(
             data["runtimeInSeconds"]
         )
     else:

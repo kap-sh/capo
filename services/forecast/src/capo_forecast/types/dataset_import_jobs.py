@@ -11,7 +11,7 @@ DatasetImportJobs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DatasetImportJobs:
+def _deserialize_aws_json_1_1(data: list) -> DatasetImportJobs:
     import capo_forecast.types.dataset_import_job_summary
 
     out: DatasetImportJobs = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DatasetImportJobs:
         if item is None:
             continue
         out.append(
-            capo_forecast.types.dataset_import_job_summary.deserialize_aws_json_1_1(
+            capo_forecast.types.dataset_import_job_summary._deserialize_aws_json_1_1(
                 item
             )
         )

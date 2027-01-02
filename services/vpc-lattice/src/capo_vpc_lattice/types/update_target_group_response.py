@@ -29,7 +29,7 @@ class UpdateTargetGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTargetGroupResponse:
+def _deserialize_json(data: dict) -> UpdateTargetGroupResponse:
     out: UpdateTargetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> UpdateTargetGroupResponse:
     if data.get("config") is not None:
         import capo_vpc_lattice.types.target_group_config
 
-        out["config"] = capo_vpc_lattice.types.target_group_config.deserialize_json(
+        out["config"] = capo_vpc_lattice.types.target_group_config._deserialize_json(
             data["config"]
         )
     if data.get("status") is not None:

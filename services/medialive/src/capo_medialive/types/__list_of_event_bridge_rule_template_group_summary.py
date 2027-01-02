@@ -11,7 +11,7 @@ __listOfEventBridgeRuleTemplateGroupSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfEventBridgeRuleTemplateGroupSummary:
+def _deserialize_json(data: list) -> __listOfEventBridgeRuleTemplateGroupSummary:
     import capo_medialive.types.event_bridge_rule_template_group_summary
 
     out: __listOfEventBridgeRuleTemplateGroupSummary = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfEventBridgeRuleTemplateGroupSummary:
         if item is None:
             continue
         out.append(
-            capo_medialive.types.event_bridge_rule_template_group_summary.deserialize_json(
+            capo_medialive.types.event_bridge_rule_template_group_summary._deserialize_json(
                 item
             )
         )

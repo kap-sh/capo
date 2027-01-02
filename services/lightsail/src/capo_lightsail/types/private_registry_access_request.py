@@ -16,13 +16,13 @@ class PrivateRegistryAccessRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrivateRegistryAccessRequest) -> dict:
+def _serialize_aws_json_1_1(value: PrivateRegistryAccessRequest) -> dict:
     out: dict = {}
     if "ecr_image_puller_role" in value:
         import capo_lightsail.types.container_service_ecr_image_puller_role_request
 
         out["ecrImagePullerRole"] = (
-            capo_lightsail.types.container_service_ecr_image_puller_role_request.serialize_aws_json_1_1(
+            capo_lightsail.types.container_service_ecr_image_puller_role_request._serialize_aws_json_1_1(
                 value["ecr_image_puller_role"]
             )
         )

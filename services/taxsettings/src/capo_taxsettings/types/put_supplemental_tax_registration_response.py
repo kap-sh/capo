@@ -17,7 +17,7 @@ class PutSupplementalTaxRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutSupplementalTaxRegistrationResponse:
+def _deserialize_json(data: dict) -> PutSupplementalTaxRegistrationResponse:
     out: PutSupplementalTaxRegistrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("authorityId") is not None:
         out["authority_id"] = data["authorityId"]
@@ -26,8 +26,10 @@ def deserialize_json(data: dict) -> PutSupplementalTaxRegistrationResponse:
     if data.get("status") is not None:
         import capo_taxsettings.types.tax_registration_status
 
-        out["status"] = capo_taxsettings.types.tax_registration_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_taxsettings.types.tax_registration_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing

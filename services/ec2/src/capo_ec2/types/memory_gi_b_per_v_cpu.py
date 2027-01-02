@@ -18,7 +18,7 @@ class MemoryGiBPerVCpu(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: MemoryGiBPerVCpu, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -54,7 +54,7 @@ def serialize_ec2_query(
         )
 
 
-def deserialize_ec2_query(el: Element) -> MemoryGiBPerVCpu:
+def _deserialize_ec2_query(el: Element) -> MemoryGiBPerVCpu:
     out: MemoryGiBPerVCpu = {}  # type: ignore[typeddict-item]
     child_min = el.find("min")
     if child_min is not None:

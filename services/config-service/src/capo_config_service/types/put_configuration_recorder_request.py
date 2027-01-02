@@ -19,19 +19,19 @@ class PutConfigurationRecorderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutConfigurationRecorderRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutConfigurationRecorderRequest) -> dict:
     out: dict = {}
     import capo_config_service.types.configuration_recorder
 
     out["ConfigurationRecorder"] = (
-        capo_config_service.types.configuration_recorder.serialize_aws_json_1_1(
+        capo_config_service.types.configuration_recorder._serialize_aws_json_1_1(
             value["configuration_recorder"]
         )
     )
     if "tags" in value:
         import capo_config_service.types.tags_list
 
-        out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

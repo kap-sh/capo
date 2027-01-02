@@ -13,39 +13,39 @@ SubnetConfigurationList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: SubnetConfigurationList, parent: Element, tag: str) -> None:
+def _serialize_xml(value: SubnetConfigurationList, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     for item in value:
         import capo_route_53.types.subnet_configuration
 
-        capo_route_53.types.subnet_configuration.serialize_xml(
+        capo_route_53.types.subnet_configuration._serialize_xml(
             item, el, "SubnetConfiguration"
         )
 
 
-def deserialize_xml(el: Element) -> SubnetConfigurationList:
+def _deserialize_xml(el: Element) -> SubnetConfigurationList:
     import capo_route_53.types.subnet_configuration
 
     out: SubnetConfigurationList = []
     for child in el.findall("SubnetConfiguration"):
-        out.append(capo_route_53.types.subnet_configuration.deserialize_xml(child))
+        out.append(capo_route_53.types.subnet_configuration._deserialize_xml(child))
     return out
 
 
-def serialize_xml_flat(
+def _serialize_xml_flat(
     value: SubnetConfigurationList, parent: Element, tag: str
 ) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_route_53.types.subnet_configuration
 
-        capo_route_53.types.subnet_configuration.serialize_xml(item, parent, tag)
+        capo_route_53.types.subnet_configuration._serialize_xml(item, parent, tag)
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> SubnetConfigurationList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> SubnetConfigurationList:
     import capo_route_53.types.subnet_configuration
 
     out: SubnetConfigurationList = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.subnet_configuration.deserialize_xml(child))
+        out.append(capo_route_53.types.subnet_configuration._deserialize_xml(child))
     return out

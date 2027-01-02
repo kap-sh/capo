@@ -17,7 +17,7 @@ class BatchGetOfferRequestEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetOfferRequestEntry) -> dict:
+def _serialize_json(value: BatchGetOfferRequestEntry) -> dict:
     out: dict = {}
     if "locale" in value:
         out["locale"] = value["locale"]

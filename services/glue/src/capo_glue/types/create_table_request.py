@@ -37,7 +37,7 @@ class CreateTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTableRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTableRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: CreateTableRequest) -> dict:
     if "table_input" in value:
         import capo_glue.types.table_input
 
-        out["TableInput"] = capo_glue.types.table_input.serialize_aws_json_1_1(
+        out["TableInput"] = capo_glue.types.table_input._serialize_aws_json_1_1(
             value["table_input"]
         )
     if "partition_indexes" in value:
         import capo_glue.types.partition_index_list
 
         out["PartitionIndexes"] = (
-            capo_glue.types.partition_index_list.serialize_aws_json_1_1(
+            capo_glue.types.partition_index_list._serialize_aws_json_1_1(
                 value["partition_indexes"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: CreateTableRequest) -> dict:
         import capo_glue.types.open_table_format_input
 
         out["OpenTableFormatInput"] = (
-            capo_glue.types.open_table_format_input.serialize_aws_json_1_1(
+            capo_glue.types.open_table_format_input._serialize_aws_json_1_1(
                 value["open_table_format_input"]
             )
         )

@@ -17,14 +17,14 @@ class IdentityCenterConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityCenterConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: IdentityCenterConfiguration) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     out["ApplicationArn"] = value["application_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IdentityCenterConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> IdentityCenterConfiguration:
     out: IdentityCenterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InstanceArn") is not None:
         out["instance_arn"] = data["InstanceArn"]

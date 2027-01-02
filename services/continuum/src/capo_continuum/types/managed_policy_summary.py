@@ -26,7 +26,7 @@ class ManagedPolicySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedPolicySummary:
+def _deserialize_json(data: dict) -> ManagedPolicySummary:
     out: ManagedPolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ManagedPolicySummary:
         import capo_continuum.types.supply_chain_policy_type
 
         out["policy_type"] = (
-            capo_continuum.types.supply_chain_policy_type.deserialize_json(
+            capo_continuum.types.supply_chain_policy_type._deserialize_json(
                 data["policyType"]
             )
         )

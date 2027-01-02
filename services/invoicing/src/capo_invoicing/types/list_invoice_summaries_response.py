@@ -17,13 +17,13 @@ class ListInvoiceSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListInvoiceSummariesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListInvoiceSummariesResponse:
     out: ListInvoiceSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("InvoiceSummaries") is not None:
         import capo_invoicing.types.invoice_summaries
 
         out["invoice_summaries"] = (
-            capo_invoicing.types.invoice_summaries.deserialize_aws_json_1_0(
+            capo_invoicing.types.invoice_summaries._deserialize_aws_json_1_0(
                 data["InvoiceSummaries"]
             )
         )

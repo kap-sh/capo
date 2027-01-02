@@ -11,13 +11,13 @@ E164PhoneNumberList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: E164PhoneNumberList) -> list:
+def _serialize_json(value: E164PhoneNumberList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> E164PhoneNumberList:
+def _deserialize_json(data: list) -> E164PhoneNumberList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: E164PhoneNumberList) -> list[Any]:
+def _redact_sensitive(value: E164PhoneNumberList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

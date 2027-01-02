@@ -11,21 +11,21 @@ MetricConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: MetricConfigurationList) -> list:
     import capo_ecs.types.metric_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.metric_configuration.serialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.metric_configuration._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> MetricConfigurationList:
+def _deserialize_aws_json_1_1(data: list) -> MetricConfigurationList:
     import capo_ecs.types.metric_configuration
 
     out: MetricConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecs.types.metric_configuration.deserialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.metric_configuration._deserialize_aws_json_1_1(item))
     return out

@@ -37,20 +37,20 @@ class MaintenanceWindow(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MaintenanceWindow) -> dict:
+def _serialize_aws_json_1_0(value: MaintenanceWindow) -> dict:
     out: dict = {}
     if "custom_action_timeout_in_mins" in value:
         out["customActionTimeoutInMins"] = value["custom_action_timeout_in_mins"]
     if "days_of_week" in value:
         import capo_odb.types.days_of_week
 
-        out["daysOfWeek"] = capo_odb.types.days_of_week.serialize_aws_json_1_0(
+        out["daysOfWeek"] = capo_odb.types.days_of_week._serialize_aws_json_1_0(
             value["days_of_week"]
         )
     if "hours_of_day" in value:
         import capo_odb.types.hours_of_day
 
-        out["hoursOfDay"] = capo_odb.types.hours_of_day.serialize_aws_json_1_0(
+        out["hoursOfDay"] = capo_odb.types.hours_of_day._serialize_aws_json_1_0(
             value["hours_of_day"]
         )
     if "is_custom_action_timeout_enabled" in value:
@@ -60,17 +60,17 @@ def serialize_aws_json_1_0(value: MaintenanceWindow) -> dict:
     if "months" in value:
         import capo_odb.types.months
 
-        out["months"] = capo_odb.types.months.serialize_aws_json_1_0(value["months"])
+        out["months"] = capo_odb.types.months._serialize_aws_json_1_0(value["months"])
     if "patching_mode" in value:
         import capo_odb.types.patching_mode_type
 
-        out["patchingMode"] = capo_odb.types.patching_mode_type.serialize_aws_json_1_0(
+        out["patchingMode"] = capo_odb.types.patching_mode_type._serialize_aws_json_1_0(
             value["patching_mode"]
         )
     if "preference" in value:
         import capo_odb.types.preference_type
 
-        out["preference"] = capo_odb.types.preference_type.serialize_aws_json_1_0(
+        out["preference"] = capo_odb.types.preference_type._serialize_aws_json_1_0(
             value["preference"]
         )
     if "skip_ru" in value:
@@ -78,26 +78,26 @@ def serialize_aws_json_1_0(value: MaintenanceWindow) -> dict:
     if "weeks_of_month" in value:
         import capo_odb.types.weeks_of_month
 
-        out["weeksOfMonth"] = capo_odb.types.weeks_of_month.serialize_aws_json_1_0(
+        out["weeksOfMonth"] = capo_odb.types.weeks_of_month._serialize_aws_json_1_0(
             value["weeks_of_month"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MaintenanceWindow:
+def _deserialize_aws_json_1_0(data: dict) -> MaintenanceWindow:
     out: MaintenanceWindow = {}  # type: ignore[typeddict-item]
     if data.get("customActionTimeoutInMins") is not None:
         out["custom_action_timeout_in_mins"] = data["customActionTimeoutInMins"]
     if data.get("daysOfWeek") is not None:
         import capo_odb.types.days_of_week
 
-        out["days_of_week"] = capo_odb.types.days_of_week.deserialize_aws_json_1_0(
+        out["days_of_week"] = capo_odb.types.days_of_week._deserialize_aws_json_1_0(
             data["daysOfWeek"]
         )
     if data.get("hoursOfDay") is not None:
         import capo_odb.types.hours_of_day
 
-        out["hours_of_day"] = capo_odb.types.hours_of_day.deserialize_aws_json_1_0(
+        out["hours_of_day"] = capo_odb.types.hours_of_day._deserialize_aws_json_1_0(
             data["hoursOfDay"]
         )
     if data.get("isCustomActionTimeoutEnabled") is not None:
@@ -107,19 +107,19 @@ def deserialize_aws_json_1_0(data: dict) -> MaintenanceWindow:
     if data.get("months") is not None:
         import capo_odb.types.months
 
-        out["months"] = capo_odb.types.months.deserialize_aws_json_1_0(data["months"])
+        out["months"] = capo_odb.types.months._deserialize_aws_json_1_0(data["months"])
     if data.get("patchingMode") is not None:
         import capo_odb.types.patching_mode_type
 
         out["patching_mode"] = (
-            capo_odb.types.patching_mode_type.deserialize_aws_json_1_0(
+            capo_odb.types.patching_mode_type._deserialize_aws_json_1_0(
                 data["patchingMode"]
             )
         )
     if data.get("preference") is not None:
         import capo_odb.types.preference_type
 
-        out["preference"] = capo_odb.types.preference_type.deserialize_aws_json_1_0(
+        out["preference"] = capo_odb.types.preference_type._deserialize_aws_json_1_0(
             data["preference"]
         )
     if data.get("skipRu") is not None:
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_0(data: dict) -> MaintenanceWindow:
     if data.get("weeksOfMonth") is not None:
         import capo_odb.types.weeks_of_month
 
-        out["weeks_of_month"] = capo_odb.types.weeks_of_month.deserialize_aws_json_1_0(
+        out["weeks_of_month"] = capo_odb.types.weeks_of_month._deserialize_aws_json_1_0(
             data["weeksOfMonth"]
         )
     return out

@@ -11,7 +11,7 @@ VersionFailureReasonCodes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VersionFailureReasonCodes:
+def _deserialize_json(data: list) -> VersionFailureReasonCodes:
     import capo_groundstation.types.version_failure_reason_code
 
     out: VersionFailureReasonCodes = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> VersionFailureReasonCodes:
         if item is None:
             continue
         out.append(
-            capo_groundstation.types.version_failure_reason_code.deserialize_json(item)
+            capo_groundstation.types.version_failure_reason_code._deserialize_json(item)
         )
     return out

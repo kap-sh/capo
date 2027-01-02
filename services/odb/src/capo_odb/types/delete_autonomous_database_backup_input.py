@@ -14,7 +14,7 @@ class DeleteAutonomousDatabaseBackupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteAutonomousDatabaseBackupInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteAutonomousDatabaseBackupInput) -> dict:
     out: dict = {}
     out["autonomousDatabaseBackupId"] = value["autonomous_database_backup_id"]
     return out

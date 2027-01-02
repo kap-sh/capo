@@ -70,12 +70,12 @@ class AmazonTranscribeCallAnalyticsProcessorConfiguration(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonTranscribeCallAnalyticsProcessorConfiguration) -> dict:
+def _serialize_json(value: AmazonTranscribeCallAnalyticsProcessorConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.call_analytics_language_code
 
     out["LanguageCode"] = (
-        capo_chime_sdk_media_pipelines.types.call_analytics_language_code.serialize_json(
+        capo_chime_sdk_media_pipelines.types.call_analytics_language_code._serialize_json(
             value["language_code"]
         )
     )
@@ -87,7 +87,7 @@ def serialize_json(value: AmazonTranscribeCallAnalyticsProcessorConfiguration) -
         import capo_chime_sdk_media_pipelines.types.vocabulary_filter_method
 
         out["VocabularyFilterMethod"] = (
-            capo_chime_sdk_media_pipelines.types.vocabulary_filter_method.serialize_json(
+            capo_chime_sdk_media_pipelines.types.vocabulary_filter_method._serialize_json(
                 value["vocabulary_filter_method"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_json(value: AmazonTranscribeCallAnalyticsProcessorConfiguration) -
         import capo_chime_sdk_media_pipelines.types.partial_results_stability
 
         out["PartialResultsStability"] = (
-            capo_chime_sdk_media_pipelines.types.partial_results_stability.serialize_json(
+            capo_chime_sdk_media_pipelines.types.partial_results_stability._serialize_json(
                 value["partial_results_stability"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: AmazonTranscribeCallAnalyticsProcessorConfiguration) -
         import capo_chime_sdk_media_pipelines.types.content_type
 
         out["ContentIdentificationType"] = (
-            capo_chime_sdk_media_pipelines.types.content_type.serialize_json(
+            capo_chime_sdk_media_pipelines.types.content_type._serialize_json(
                 value["content_identification_type"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: AmazonTranscribeCallAnalyticsProcessorConfiguration) -
         import capo_chime_sdk_media_pipelines.types.content_type
 
         out["ContentRedactionType"] = (
-            capo_chime_sdk_media_pipelines.types.content_type.serialize_json(
+            capo_chime_sdk_media_pipelines.types.content_type._serialize_json(
                 value["content_redaction_type"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_json(value: AmazonTranscribeCallAnalyticsProcessorConfiguration) -
         import capo_chime_sdk_media_pipelines.types.post_call_analytics_settings
 
         out["PostCallAnalyticsSettings"] = (
-            capo_chime_sdk_media_pipelines.types.post_call_analytics_settings.serialize_json(
+            capo_chime_sdk_media_pipelines.types.post_call_analytics_settings._serialize_json(
                 value["post_call_analytics_settings"]
             )
         )
@@ -135,20 +135,22 @@ def serialize_json(value: AmazonTranscribeCallAnalyticsProcessorConfiguration) -
         import capo_chime_sdk_media_pipelines.types.category_name_list
 
         out["CallAnalyticsStreamCategories"] = (
-            capo_chime_sdk_media_pipelines.types.category_name_list.serialize_json(
+            capo_chime_sdk_media_pipelines.types.category_name_list._serialize_json(
                 value["call_analytics_stream_categories"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AmazonTranscribeCallAnalyticsProcessorConfiguration:
+def _deserialize_json(
+    data: dict,
+) -> AmazonTranscribeCallAnalyticsProcessorConfiguration:
     out: AmazonTranscribeCallAnalyticsProcessorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
         import capo_chime_sdk_media_pipelines.types.call_analytics_language_code
 
         out["language_code"] = (
-            capo_chime_sdk_media_pipelines.types.call_analytics_language_code.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.call_analytics_language_code._deserialize_json(
                 data["LanguageCode"]
             )
         )
@@ -167,7 +169,7 @@ def deserialize_json(data: dict) -> AmazonTranscribeCallAnalyticsProcessorConfig
         import capo_chime_sdk_media_pipelines.types.vocabulary_filter_method
 
         out["vocabulary_filter_method"] = (
-            capo_chime_sdk_media_pipelines.types.vocabulary_filter_method.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.vocabulary_filter_method._deserialize_json(
                 data["VocabularyFilterMethod"]
             )
         )
@@ -183,7 +185,7 @@ def deserialize_json(data: dict) -> AmazonTranscribeCallAnalyticsProcessorConfig
         import capo_chime_sdk_media_pipelines.types.partial_results_stability
 
         out["partial_results_stability"] = (
-            capo_chime_sdk_media_pipelines.types.partial_results_stability.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.partial_results_stability._deserialize_json(
                 data["PartialResultsStability"]
             )
         )
@@ -191,7 +193,7 @@ def deserialize_json(data: dict) -> AmazonTranscribeCallAnalyticsProcessorConfig
         import capo_chime_sdk_media_pipelines.types.content_type
 
         out["content_identification_type"] = (
-            capo_chime_sdk_media_pipelines.types.content_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.content_type._deserialize_json(
                 data["ContentIdentificationType"]
             )
         )
@@ -199,7 +201,7 @@ def deserialize_json(data: dict) -> AmazonTranscribeCallAnalyticsProcessorConfig
         import capo_chime_sdk_media_pipelines.types.content_type
 
         out["content_redaction_type"] = (
-            capo_chime_sdk_media_pipelines.types.content_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.content_type._deserialize_json(
                 data["ContentRedactionType"]
             )
         )
@@ -213,7 +215,7 @@ def deserialize_json(data: dict) -> AmazonTranscribeCallAnalyticsProcessorConfig
         import capo_chime_sdk_media_pipelines.types.post_call_analytics_settings
 
         out["post_call_analytics_settings"] = (
-            capo_chime_sdk_media_pipelines.types.post_call_analytics_settings.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.post_call_analytics_settings._deserialize_json(
                 data["PostCallAnalyticsSettings"]
             )
         )
@@ -221,7 +223,7 @@ def deserialize_json(data: dict) -> AmazonTranscribeCallAnalyticsProcessorConfig
         import capo_chime_sdk_media_pipelines.types.category_name_list
 
         out["call_analytics_stream_categories"] = (
-            capo_chime_sdk_media_pipelines.types.category_name_list.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.category_name_list._deserialize_json(
                 data["CallAnalyticsStreamCategories"]
             )
         )

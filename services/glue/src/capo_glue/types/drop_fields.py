@@ -20,21 +20,21 @@ class DropFields(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DropFields) -> dict:
+def _serialize_aws_json_1_1(value: DropFields) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     import capo_glue.types.glue_studio_path_list
 
-    out["Paths"] = capo_glue.types.glue_studio_path_list.serialize_aws_json_1_1(
+    out["Paths"] = capo_glue.types.glue_studio_path_list._serialize_aws_json_1_1(
         value["paths"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DropFields:
+def _deserialize_aws_json_1_1(data: dict) -> DropFields:
     out: DropFields = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> DropFields:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> DropFields:
     if data.get("Paths") is not None:
         import capo_glue.types.glue_studio_path_list
 
-        out["paths"] = capo_glue.types.glue_studio_path_list.deserialize_aws_json_1_1(
+        out["paths"] = capo_glue.types.glue_studio_path_list._deserialize_aws_json_1_1(
             data["Paths"]
         )
     else:

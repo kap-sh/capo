@@ -11,9 +11,9 @@ UpdateType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateType) -> str:
+def _serialize_json(value: UpdateType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UpdateType:
+def _deserialize_json(data: str) -> UpdateType:
     return cast(UpdateType, data)

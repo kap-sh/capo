@@ -20,13 +20,13 @@ class EntityDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EntityDetails:
+def _deserialize_query(el: Element) -> EntityDetails:
     out: EntityDetails = {}  # type: ignore[typeddict-item]
     child_entity_info = el.find("EntityInfo")
     if child_entity_info is not None:
         import capo_iam.types.entity_info
 
-        out["entity_info"] = capo_iam.types.entity_info.deserialize_query(
+        out["entity_info"] = capo_iam.types.entity_info._deserialize_query(
             child_entity_info
         )
     else:
@@ -35,7 +35,7 @@ def deserialize_query(el: Element) -> EntityDetails:
     if child_last_authenticated is not None:
         import capo_iam.types.date_type
 
-        out["last_authenticated"] = capo_iam.types.date_type.deserialize_query(
+        out["last_authenticated"] = capo_iam.types.date_type._deserialize_query(
             child_last_authenticated
         )
     return out

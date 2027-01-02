@@ -17,12 +17,12 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Endpoint) -> dict:
+def _serialize_json(value: Endpoint) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_connect.types.endpoint_type
 
-        out["Type"] = capo_connect.types.endpoint_type.serialize_json(value["type"])
+        out["Type"] = capo_connect.types.endpoint_type._serialize_json(value["type"])
     if "address" in value:
         out["Address"] = value["address"]
     return out

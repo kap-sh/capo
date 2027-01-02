@@ -11,7 +11,7 @@ ProductionVariantStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProductionVariantStatusList:
+def _deserialize_aws_json_1_1(data: list) -> ProductionVariantStatusList:
     import capo_sagemaker.types.production_variant_status
 
     out: ProductionVariantStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ProductionVariantStatusList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.production_variant_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_status._deserialize_aws_json_1_1(
                 item
             )
         )

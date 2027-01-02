@@ -19,13 +19,13 @@ class EvaluateDataTableValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluateDataTableValuesResponse:
+def _deserialize_json(data: dict) -> EvaluateDataTableValuesResponse:
     out: EvaluateDataTableValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Values") is not None:
         import capo_connect.types.data_table_evaluated_value_list
 
         out["values"] = (
-            capo_connect.types.data_table_evaluated_value_list.deserialize_json(
+            capo_connect.types.data_table_evaluated_value_list._deserialize_json(
                 data["Values"]
             )
         )

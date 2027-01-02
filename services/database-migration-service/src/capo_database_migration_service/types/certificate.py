@@ -49,7 +49,7 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Certificate:
+def _deserialize_aws_json_1_1(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("CertificateIdentifier") is not None:
         out["certificate_identifier"] = data["CertificateIdentifier"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_database_migration_service.types.t_stamp
 
         out["certificate_creation_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["CertificateCreationDate"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_database_migration_service.types.certificate_wallet
 
         out["certificate_wallet"] = (
-            capo_database_migration_service.types.certificate_wallet.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.certificate_wallet._deserialize_aws_json_1_1(
                 data["CertificateWallet"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_database_migration_service.types.t_stamp
 
         out["valid_from_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ValidFromDate"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_database_migration_service.types.t_stamp
 
         out["valid_to_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ValidToDate"]
             )
         )

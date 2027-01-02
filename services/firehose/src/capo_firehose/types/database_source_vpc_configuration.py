@@ -16,13 +16,13 @@ class DatabaseSourceVPCConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseSourceVPCConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DatabaseSourceVPCConfiguration) -> dict:
     out: dict = {}
     out["VpcEndpointServiceName"] = value["vpc_endpoint_service_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DatabaseSourceVPCConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DatabaseSourceVPCConfiguration:
     out: DatabaseSourceVPCConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointServiceName") is not None:
         out["vpc_endpoint_service_name"] = data["VpcEndpointServiceName"]

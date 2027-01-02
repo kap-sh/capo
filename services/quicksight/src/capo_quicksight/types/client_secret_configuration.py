@@ -21,12 +21,12 @@ class ClientSecretConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientSecretConfiguration) -> dict:
+def _serialize_json(value: ClientSecretConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.client_secret_source_type
 
     out["ClientSecretSourceType"] = (
-        capo_quicksight.types.client_secret_source_type.serialize_json(
+        capo_quicksight.types.client_secret_source_type._serialize_json(
             value["client_secret_source_type"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_json(value: ClientSecretConfiguration) -> dict:
         import capo_quicksight.types.client_secret_configuration_detail
 
         out["ClientSecretConfigurationDetail"] = (
-            capo_quicksight.types.client_secret_configuration_detail.serialize_json(
+            capo_quicksight.types.client_secret_configuration_detail._serialize_json(
                 value["client_secret_configuration_detail"]
             )
         )

@@ -16,7 +16,7 @@ class StartVpcEndpointServicePrivateDnsVerificationResult(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> StartVpcEndpointServicePrivateDnsVerificationResult:
     out: StartVpcEndpointServicePrivateDnsVerificationResult = {}  # type: ignore[typeddict-item]

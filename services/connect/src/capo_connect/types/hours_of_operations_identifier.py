@@ -20,7 +20,7 @@ class HoursOfOperationsIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HoursOfOperationsIdentifier:
+def _deserialize_json(data: dict) -> HoursOfOperationsIdentifier:
     out: HoursOfOperationsIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

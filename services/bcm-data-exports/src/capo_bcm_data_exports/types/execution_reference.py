@@ -19,7 +19,7 @@ class ExecutionReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExecutionReference:
+def _deserialize_aws_json_1_1(data: dict) -> ExecutionReference:
     out: ExecutionReference = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionId") is not None:
         out["execution_id"] = data["ExecutionId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExecutionReference:
         import capo_bcm_data_exports.types.execution_status
 
         out["execution_status"] = (
-            capo_bcm_data_exports.types.execution_status.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.execution_status._deserialize_aws_json_1_1(
                 data["ExecutionStatus"]
             )
         )

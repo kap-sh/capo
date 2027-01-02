@@ -11,12 +11,14 @@ VisualReferencesOutput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VisualReferencesOutput:
+def _deserialize_json(data: list) -> VisualReferencesOutput:
     import capo_synthetics.types.visual_reference_output
 
     out: VisualReferencesOutput = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_synthetics.types.visual_reference_output.deserialize_json(item))
+        out.append(
+            capo_synthetics.types.visual_reference_output._deserialize_json(item)
+        )
     return out

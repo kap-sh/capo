@@ -25,6 +25,6 @@ class ListQuickConnectsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQuickConnectsRequest) -> dict:
+def _serialize_json(value: ListQuickConnectsRequest) -> dict:
     out: dict = {}
     return out

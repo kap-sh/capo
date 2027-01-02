@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterSnapshotNotFoundFault":
-            raise capo_docdb.errors.db_cluster_snapshot_not_found_fault.DBClusterSnapshotNotFoundFault.from_query(
+            raise capo_docdb.errors.db_cluster_snapshot_not_found_fault.DBClusterSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterSnapshotStateFault":
-            raise capo_docdb.errors.invalid_db_cluster_snapshot_state_fault.InvalidDBClusterSnapshotStateFault.from_query(
+            raise capo_docdb.errors.invalid_db_cluster_snapshot_state_fault.InvalidDBClusterSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_docdb.types.delete_db_cluster_snapshot_result.DeleteDBClusterSnapshotResult:
     root = fromstring(response.read())
     result = root.find("DeleteDBClusterSnapshotResult")
-    out: capo_docdb.types.delete_db_cluster_snapshot_result.DeleteDBClusterSnapshotResult = capo_docdb.types.delete_db_cluster_snapshot_result.deserialize_query(
+    out: capo_docdb.types.delete_db_cluster_snapshot_result.DeleteDBClusterSnapshotResult = capo_docdb.types.delete_db_cluster_snapshot_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_docdb.types.delete_db_cluster_snapshot_result.DeleteDBClusterSnapshotResult:
     root = fromstring(await response.aread())
     result = root.find("DeleteDBClusterSnapshotResult")
-    out: capo_docdb.types.delete_db_cluster_snapshot_result.DeleteDBClusterSnapshotResult = capo_docdb.types.delete_db_cluster_snapshot_result.deserialize_query(
+    out: capo_docdb.types.delete_db_cluster_snapshot_result.DeleteDBClusterSnapshotResult = capo_docdb.types.delete_db_cluster_snapshot_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteDBClusterSnapshot"))
     pairs.append(("Version", "2014-10-31"))
-    capo_docdb.types.delete_db_cluster_snapshot_message.serialize_query(
+    capo_docdb.types.delete_db_cluster_snapshot_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

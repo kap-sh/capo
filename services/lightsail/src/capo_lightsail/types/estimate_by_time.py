@@ -25,7 +25,7 @@ class EstimateByTime(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EstimateByTime:
+def _deserialize_aws_json_1_1(data: dict) -> EstimateByTime:
     out: EstimateByTime = {}  # type: ignore[typeddict-item]
     if data.get("usageCost") is not None:
         out["usage_cost"] = float(data["usageCost"])
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> EstimateByTime:
         import capo_lightsail.types.pricing_unit
 
         out["pricing_unit"] = (
-            capo_lightsail.types.pricing_unit.deserialize_aws_json_1_1(
+            capo_lightsail.types.pricing_unit._deserialize_aws_json_1_1(
                 data["pricingUnit"]
             )
         )
@@ -42,13 +42,13 @@ def deserialize_aws_json_1_1(data: dict) -> EstimateByTime:
     if data.get("currency") is not None:
         import capo_lightsail.types.currency
 
-        out["currency"] = capo_lightsail.types.currency.deserialize_aws_json_1_1(
+        out["currency"] = capo_lightsail.types.currency._deserialize_aws_json_1_1(
             data["currency"]
         )
     if data.get("timePeriod") is not None:
         import capo_lightsail.types.time_period
 
-        out["time_period"] = capo_lightsail.types.time_period.deserialize_aws_json_1_1(
+        out["time_period"] = capo_lightsail.types.time_period._deserialize_aws_json_1_1(
             data["timePeriod"]
         )
     return out

@@ -27,6 +27,6 @@ class ListExecutorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExecutorsRequest) -> dict:
+def _serialize_json(value: ListExecutorsRequest) -> dict:
     out: dict = {}
     return out

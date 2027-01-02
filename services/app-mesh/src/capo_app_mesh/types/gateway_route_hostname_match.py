@@ -17,7 +17,7 @@ class GatewayRouteHostnameMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayRouteHostnameMatch) -> dict:
+def _serialize_json(value: GatewayRouteHostnameMatch) -> dict:
     out: dict = {}
     if "exact" in value:
         out["exact"] = value["exact"]
@@ -26,7 +26,7 @@ def serialize_json(value: GatewayRouteHostnameMatch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GatewayRouteHostnameMatch:
+def _deserialize_json(data: dict) -> GatewayRouteHostnameMatch:
     out: GatewayRouteHostnameMatch = {}  # type: ignore[typeddict-item]
     if data.get("exact") is not None:
         out["exact"] = data["exact"]

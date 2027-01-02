@@ -22,7 +22,7 @@ class ListResolverEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResolverEndpointsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListResolverEndpointsResponse:
     out: ListResolverEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListResolverEndpointsResponse:
         import capo_route53resolver.types.resolver_endpoints
 
         out["resolver_endpoints"] = (
-            capo_route53resolver.types.resolver_endpoints.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_endpoints._deserialize_aws_json_1_1(
                 data["ResolverEndpoints"]
             )
         )

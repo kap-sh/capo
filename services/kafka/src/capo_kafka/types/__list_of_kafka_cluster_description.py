@@ -11,12 +11,12 @@ __listOfKafkaClusterDescription: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfKafkaClusterDescription:
+def _deserialize_json(data: list) -> __listOfKafkaClusterDescription:
     import capo_kafka.types.kafka_cluster_description
 
     out: __listOfKafkaClusterDescription = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kafka.types.kafka_cluster_description.deserialize_json(item))
+        out.append(capo_kafka.types.kafka_cluster_description._deserialize_json(item))
     return out

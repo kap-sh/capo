@@ -23,13 +23,15 @@ class VpcConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VpcConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> VpcConfigurationDescription:
     out: VpcConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("SubnetIds") is not None:
         import capo_firehose.types.subnet_id_list
 
-        out["subnet_ids"] = capo_firehose.types.subnet_id_list.deserialize_aws_json_1_1(
-            data["SubnetIds"]
+        out["subnet_ids"] = (
+            capo_firehose.types.subnet_id_list._deserialize_aws_json_1_1(
+                data["SubnetIds"]
+            )
         )
     else:
         out["subnet_ids"] = []
@@ -41,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> VpcConfigurationDescription:
         import capo_firehose.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_firehose.types.security_group_id_list.deserialize_aws_json_1_1(
+            capo_firehose.types.security_group_id_list._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )

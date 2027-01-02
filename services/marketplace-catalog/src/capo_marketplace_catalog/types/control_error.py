@@ -20,7 +20,7 @@ class ControlError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlError:
+def _deserialize_json(data: dict) -> ControlError:
     out: ControlError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -29,7 +29,9 @@ def deserialize_json(data: dict) -> ControlError:
     if data.get("Scope") is not None:
         import capo_marketplace_catalog.types.error_scope_list
 
-        out["scope"] = capo_marketplace_catalog.types.error_scope_list.deserialize_json(
-            data["Scope"]
+        out["scope"] = (
+            capo_marketplace_catalog.types.error_scope_list._deserialize_json(
+                data["Scope"]
+            )
         )
     return out

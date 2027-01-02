@@ -18,14 +18,14 @@ class DescribeAdjustmentTypesAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAdjustmentTypesAnswer:
+def _deserialize_query(el: Element) -> DescribeAdjustmentTypesAnswer:
     out: DescribeAdjustmentTypesAnswer = {}  # type: ignore[typeddict-item]
     child_adjustment_types = el.find("AdjustmentTypes")
     if child_adjustment_types is not None:
         import capo_auto_scaling.types.adjustment_types
 
         out["adjustment_types"] = (
-            capo_auto_scaling.types.adjustment_types.deserialize_query(
+            capo_auto_scaling.types.adjustment_types._deserialize_query(
                 child_adjustment_types
             )
         )

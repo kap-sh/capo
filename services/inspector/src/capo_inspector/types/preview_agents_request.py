@@ -22,7 +22,7 @@ class PreviewAgentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PreviewAgentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PreviewAgentsRequest) -> dict:
     out: dict = {}
     out["previewAgentsArn"] = value["preview_agents_arn"]
     if "next_token" in value:

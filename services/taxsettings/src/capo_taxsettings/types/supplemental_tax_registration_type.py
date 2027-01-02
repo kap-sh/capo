@@ -6,9 +6,9 @@ SupplementalTaxRegistrationType: TypeAlias = Literal["VAT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupplementalTaxRegistrationType) -> str:
+def _serialize_json(value: SupplementalTaxRegistrationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SupplementalTaxRegistrationType:
+def _deserialize_json(data: str) -> SupplementalTaxRegistrationType:
     return cast(SupplementalTaxRegistrationType, data)

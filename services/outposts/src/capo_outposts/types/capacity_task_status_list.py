@@ -11,10 +11,10 @@ CapacityTaskStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityTaskStatusList) -> list:
+def _serialize_json(value: CapacityTaskStatusList) -> list:
     import capo_outposts.types.capacity_task_status
 
     out: list = []
     for item in value:
-        out.append(capo_outposts.types.capacity_task_status.serialize_json(item))
+        out.append(capo_outposts.types.capacity_task_status._serialize_json(item))
     return out

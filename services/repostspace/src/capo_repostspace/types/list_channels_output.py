@@ -16,12 +16,12 @@ class ListChannelsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChannelsOutput:
+def _deserialize_json(data: dict) -> ListChannelsOutput:
     out: ListChannelsOutput = {}  # type: ignore[typeddict-item]
     if data.get("channels") is not None:
         import capo_repostspace.types.channels_list
 
-        out["channels"] = capo_repostspace.types.channels_list.deserialize_json(
+        out["channels"] = capo_repostspace.types.channels_list._deserialize_json(
             data["channels"]
         )
     else:
@@ -31,12 +31,12 @@ def deserialize_json(data: dict) -> ListChannelsOutput:
     return out
 
 
-def redact_sensitive(value: ListChannelsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListChannelsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channels" in value:
         import capo_repostspace.types.channels_list
 
-        out["channels"] = capo_repostspace.types.channels_list.redact_sensitive(
+        out["channels"] = capo_repostspace.types.channels_list._redact_sensitive(
             value["channels"]
         )
     return out

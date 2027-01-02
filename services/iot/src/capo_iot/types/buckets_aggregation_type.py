@@ -14,12 +14,12 @@ class BucketsAggregationType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BucketsAggregationType) -> dict:
+def _serialize_json(value: BucketsAggregationType) -> dict:
     out: dict = {}
     if "terms_aggregation" in value:
         import capo_iot.types.terms_aggregation
 
-        out["termsAggregation"] = capo_iot.types.terms_aggregation.serialize_json(
+        out["termsAggregation"] = capo_iot.types.terms_aggregation._serialize_json(
             value["terms_aggregation"]
         )
     return out

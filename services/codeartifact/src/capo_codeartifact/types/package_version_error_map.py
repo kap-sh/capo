@@ -13,12 +13,14 @@ PackageVersionErrorMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageVersionErrorMap:
+def _deserialize_json(data: dict) -> PackageVersionErrorMap:
     out: PackageVersionErrorMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_codeartifact.types.package_version_error
 
-        out[key] = capo_codeartifact.types.package_version_error.deserialize_json(value)
+        out[key] = capo_codeartifact.types.package_version_error._deserialize_json(
+            value
+        )
     return out

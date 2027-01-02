@@ -18,7 +18,7 @@ class CancelJobsErrorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelJobsErrorDetail:
+def _deserialize_json(data: dict) -> CancelJobsErrorDetail:
     out: CancelJobsErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("job") is not None:
         out["job"] = data["job"]

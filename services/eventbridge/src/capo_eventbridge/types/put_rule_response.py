@@ -14,7 +14,7 @@ class PutRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutRuleResponse:
     out: PutRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleArn") is not None:
         out["rule_arn"] = data["RuleArn"]

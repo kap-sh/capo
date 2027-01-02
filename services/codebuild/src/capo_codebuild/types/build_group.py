@@ -30,14 +30,14 @@ class BuildGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BuildGroup:
+def _deserialize_aws_json_1_1(data: dict) -> BuildGroup:
     out: BuildGroup = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
     if data.get("dependsOn") is not None:
         import capo_codebuild.types.identifiers
 
-        out["depends_on"] = capo_codebuild.types.identifiers.deserialize_aws_json_1_1(
+        out["depends_on"] = capo_codebuild.types.identifiers._deserialize_aws_json_1_1(
             data["dependsOn"]
         )
     if data.get("ignoreFailure") is not None:
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> BuildGroup:
         import capo_codebuild.types.build_summary
 
         out["current_build_summary"] = (
-            capo_codebuild.types.build_summary.deserialize_aws_json_1_1(
+            capo_codebuild.types.build_summary._deserialize_aws_json_1_1(
                 data["currentBuildSummary"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> BuildGroup:
         import capo_codebuild.types.build_summaries
 
         out["prior_build_summary_list"] = (
-            capo_codebuild.types.build_summaries.deserialize_aws_json_1_1(
+            capo_codebuild.types.build_summaries._deserialize_aws_json_1_1(
                 data["priorBuildSummaryList"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_aws_json_1_1(data: dict) -> BuildGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BuildGroup:
+def _deserialize_cbor(data: dict) -> BuildGroup:
     out: BuildGroup = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
     if data.get("dependsOn") is not None:
         import capo_codebuild.types.identifiers
 
-        out["depends_on"] = capo_codebuild.types.identifiers.deserialize_cbor(
+        out["depends_on"] = capo_codebuild.types.identifiers._deserialize_cbor(
             data["dependsOn"]
         )
     if data.get("ignoreFailure") is not None:
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> BuildGroup:
         import capo_codebuild.types.build_summary
 
         out["current_build_summary"] = (
-            capo_codebuild.types.build_summary.deserialize_cbor(
+            capo_codebuild.types.build_summary._deserialize_cbor(
                 data["currentBuildSummary"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> BuildGroup:
         import capo_codebuild.types.build_summaries
 
         out["prior_build_summary_list"] = (
-            capo_codebuild.types.build_summaries.deserialize_cbor(
+            capo_codebuild.types.build_summaries._deserialize_cbor(
                 data["priorBuildSummaryList"]
             )
         )

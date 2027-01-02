@@ -9,9 +9,9 @@ SummaryMetricConfigurationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SummaryMetricConfigurationStatus) -> str:
+def _serialize_json(value: SummaryMetricConfigurationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SummaryMetricConfigurationStatus:
+def _deserialize_json(data: str) -> SummaryMetricConfigurationStatus:
     return cast(SummaryMetricConfigurationStatus, data)

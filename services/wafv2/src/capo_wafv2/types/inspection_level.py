@@ -9,9 +9,9 @@ InspectionLevel: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InspectionLevel) -> str:
+def _serialize_aws_json_1_1(value: InspectionLevel) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InspectionLevel:
+def _deserialize_aws_json_1_1(data: str) -> InspectionLevel:
     return cast(InspectionLevel, data)

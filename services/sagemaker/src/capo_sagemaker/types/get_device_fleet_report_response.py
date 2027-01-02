@@ -41,7 +41,7 @@ class GetDeviceFleetReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDeviceFleetReportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDeviceFleetReportResponse:
     out: GetDeviceFleetReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceFleetArn") is not None:
         out["device_fleet_arn"] = data["DeviceFleetArn"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDeviceFleetReportResponse:
         import capo_sagemaker.types.edge_output_config
 
         out["output_config"] = (
-            capo_sagemaker.types.edge_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDeviceFleetReportResponse:
         import capo_sagemaker.types.timestamp
 
         out["report_generated"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["ReportGenerated"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDeviceFleetReportResponse:
         import capo_sagemaker.types.device_stats
 
         out["device_stats"] = (
-            capo_sagemaker.types.device_stats.deserialize_aws_json_1_1(
+            capo_sagemaker.types.device_stats._deserialize_aws_json_1_1(
                 data["DeviceStats"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDeviceFleetReportResponse:
         import capo_sagemaker.types.agent_versions
 
         out["agent_versions"] = (
-            capo_sagemaker.types.agent_versions.deserialize_aws_json_1_1(
+            capo_sagemaker.types.agent_versions._deserialize_aws_json_1_1(
                 data["AgentVersions"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDeviceFleetReportResponse:
         import capo_sagemaker.types.edge_model_stats
 
         out["model_stats"] = (
-            capo_sagemaker.types.edge_model_stats.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_model_stats._deserialize_aws_json_1_1(
                 data["ModelStats"]
             )
         )

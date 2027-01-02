@@ -28,13 +28,13 @@ class CvssScoreDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CvssScoreDetails:
+def _deserialize_aws_json_1_1(data: dict) -> CvssScoreDetails:
     out: CvssScoreDetails = {}  # type: ignore[typeddict-item]
     if data.get("adjustments") is not None:
         import capo_ecr_public.types.cvss_score_adjustment_list
 
         out["adjustments"] = (
-            capo_ecr_public.types.cvss_score_adjustment_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.cvss_score_adjustment_list._deserialize_aws_json_1_1(
                 data["adjustments"]
             )
         )

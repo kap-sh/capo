@@ -15,7 +15,7 @@ class ComputeSavingsPlansConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ComputeSavingsPlansConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ComputeSavingsPlansConfiguration:
     out: ComputeSavingsPlansConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountScope") is not None:
         out["account_scope"] = data["accountScope"]

@@ -19,8 +19,8 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TagResourceRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: TagResourceRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.tags
 
-    capo_cloudfront.types.tags.serialize_xml(value["tags"], el, "Tags")
+    capo_cloudfront.types.tags._serialize_xml(value["tags"], el, "Tags")

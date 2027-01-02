@@ -14,25 +14,25 @@ class ClusteringConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusteringConfig) -> dict:
+def _serialize_json(value: ClusteringConfig) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.clustering_frequency_list
 
     out["frequencies"] = (
-        capo_bedrock_agentcore_control.types.clustering_frequency_list.serialize_json(
+        capo_bedrock_agentcore_control.types.clustering_frequency_list._serialize_json(
             value["frequencies"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ClusteringConfig:
+def _deserialize_json(data: dict) -> ClusteringConfig:
     out: ClusteringConfig = {}  # type: ignore[typeddict-item]
     if data.get("frequencies") is not None:
         import capo_bedrock_agentcore_control.types.clustering_frequency_list
 
         out["frequencies"] = (
-            capo_bedrock_agentcore_control.types.clustering_frequency_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.clustering_frequency_list._deserialize_json(
                 data["frequencies"]
             )
         )

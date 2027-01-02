@@ -17,12 +17,12 @@ class DescribeEnvironmentStatusResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEnvironmentStatusResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEnvironmentStatusResult:
     out: DescribeEnvironmentStatusResult = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_cloud9.types.environment_status
 
-        out["status"] = capo_cloud9.types.environment_status.deserialize_aws_json_1_1(
+        out["status"] = capo_cloud9.types.environment_status._deserialize_aws_json_1_1(
             data["status"]
         )
     else:

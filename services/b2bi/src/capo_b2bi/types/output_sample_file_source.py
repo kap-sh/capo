@@ -21,7 +21,7 @@ OutputSampleFileSource: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OutputSampleFileSource) -> dict:
+def _serialize_aws_json_1_0(value: OutputSampleFileSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OutputSampleFileSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: OutputSampleFileSource) -> dict:
         import capo_b2bi.types.s3_location
 
         return {
-            "fileLocation": capo_b2bi.types.s3_location.serialize_aws_json_1_0(
+            "fileLocation": capo_b2bi.types.s3_location._serialize_aws_json_1_0(
                 value["fileLocation"]
             )
         }

@@ -11,7 +11,7 @@ CommentsForComparedCommitData: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CommentsForComparedCommitData:
+def _deserialize_aws_json_1_1(data: list) -> CommentsForComparedCommitData:
     import capo_codecommit.types.comments_for_compared_commit
 
     out: CommentsForComparedCommitData = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CommentsForComparedCommitData:
         if item is None:
             continue
         out.append(
-            capo_codecommit.types.comments_for_compared_commit.deserialize_aws_json_1_1(
+            capo_codecommit.types.comments_for_compared_commit._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -21,7 +21,7 @@ class TeletextDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TeletextDestinationSettings) -> dict:
+def _serialize_json(value: TeletextDestinationSettings) -> dict:
     out: dict = {}
     if "page_number" in value:
         out["pageNumber"] = value["page_number"]
@@ -29,14 +29,14 @@ def serialize_json(value: TeletextDestinationSettings) -> dict:
         import capo_mediaconvert.types.__list_of_teletext_page_type
 
         out["pageTypes"] = (
-            capo_mediaconvert.types.__list_of_teletext_page_type.serialize_json(
+            capo_mediaconvert.types.__list_of_teletext_page_type._serialize_json(
                 value["page_types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TeletextDestinationSettings:
+def _deserialize_json(data: dict) -> TeletextDestinationSettings:
     out: TeletextDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("pageNumber") is not None:
         out["page_number"] = data["pageNumber"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> TeletextDestinationSettings:
         import capo_mediaconvert.types.__list_of_teletext_page_type
 
         out["page_types"] = (
-            capo_mediaconvert.types.__list_of_teletext_page_type.deserialize_json(
+            capo_mediaconvert.types.__list_of_teletext_page_type._deserialize_json(
                 data["pageTypes"]
             )
         )

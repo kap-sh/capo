@@ -19,6 +19,6 @@ class DeleteWorkflowStepGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWorkflowStepGroupRequest) -> dict:
+def _serialize_json(value: DeleteWorkflowStepGroupRequest) -> dict:
     out: dict = {}
     return out

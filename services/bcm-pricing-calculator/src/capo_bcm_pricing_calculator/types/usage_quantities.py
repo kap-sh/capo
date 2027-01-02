@@ -11,7 +11,7 @@ UsageQuantities: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> UsageQuantities:
+def _deserialize_aws_json_1_0(data: list) -> UsageQuantities:
     import capo_bcm_pricing_calculator.types.usage_quantity
 
     out: UsageQuantities = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> UsageQuantities:
         if item is None:
             continue
         out.append(
-            capo_bcm_pricing_calculator.types.usage_quantity.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.usage_quantity._deserialize_aws_json_1_0(
                 item
             )
         )

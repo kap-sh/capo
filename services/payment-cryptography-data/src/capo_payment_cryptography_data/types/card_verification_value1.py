@@ -21,14 +21,14 @@ class CardVerificationValue1(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CardVerificationValue1) -> dict:
+def _serialize_json(value: CardVerificationValue1) -> dict:
     out: dict = {}
     out["CardExpiryDate"] = value["card_expiry_date"]
     out["ServiceCode"] = value["service_code"]
     return out
 
 
-def redact_sensitive(value: CardVerificationValue1) -> dict[str, Any]:
+def _redact_sensitive(value: CardVerificationValue1) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "card_expiry_date" in value:
         out["card_expiry_date"] = "*** Sensitive Data Redacted ***"

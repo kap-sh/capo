@@ -22,7 +22,9 @@ class EntityRecognizerMetadataEntityTypesListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadataEntityTypesListItem:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> EntityRecognizerMetadataEntityTypesListItem:
     out: EntityRecognizerMetadataEntityTypesListItem = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadataEntityTypesL
         import capo_comprehend.types.entity_types_evaluation_metrics
 
         out["evaluation_metrics"] = (
-            capo_comprehend.types.entity_types_evaluation_metrics.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_types_evaluation_metrics._deserialize_aws_json_1_1(
                 data["EvaluationMetrics"]
             )
         )
@@ -40,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadataEntityTypesL
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EntityRecognizerMetadataEntityTypesListItem:
+def _deserialize_cbor(data: dict) -> EntityRecognizerMetadataEntityTypesListItem:
     out: EntityRecognizerMetadataEntityTypesListItem = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -48,7 +50,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerMetadataEntityTypesListItem:
         import capo_comprehend.types.entity_types_evaluation_metrics
 
         out["evaluation_metrics"] = (
-            capo_comprehend.types.entity_types_evaluation_metrics.deserialize_cbor(
+            capo_comprehend.types.entity_types_evaluation_metrics._deserialize_cbor(
                 data["EvaluationMetrics"]
             )
         )

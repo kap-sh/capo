@@ -17,13 +17,15 @@ class ListCollectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCollectorsResponse:
+def _deserialize_json(data: dict) -> ListCollectorsResponse:
     out: ListCollectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Collectors") is not None:
         import capo_migrationhubstrategy.types.collectors
 
-        out["collectors"] = capo_migrationhubstrategy.types.collectors.deserialize_json(
-            data["Collectors"]
+        out["collectors"] = (
+            capo_migrationhubstrategy.types.collectors._deserialize_json(
+                data["Collectors"]
+            )
         )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]

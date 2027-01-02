@@ -36,12 +36,12 @@ Mapping: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Mapping:
+def _deserialize_json(data: dict) -> Mapping:
     if data.get("Framework") is not None:
         import capo_controlcatalog.types.framework_mapping_details
 
         return {
-            "Framework": capo_controlcatalog.types.framework_mapping_details.deserialize_json(
+            "Framework": capo_controlcatalog.types.framework_mapping_details._deserialize_json(
                 data["Framework"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> Mapping:
         import capo_controlcatalog.types.common_control_mapping_details
 
         return {
-            "CommonControl": capo_controlcatalog.types.common_control_mapping_details.deserialize_json(
+            "CommonControl": capo_controlcatalog.types.common_control_mapping_details._deserialize_json(
                 data["CommonControl"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> Mapping:
         import capo_controlcatalog.types.related_control_mapping_details
 
         return {
-            "RelatedControl": capo_controlcatalog.types.related_control_mapping_details.deserialize_json(
+            "RelatedControl": capo_controlcatalog.types.related_control_mapping_details._deserialize_json(
                 data["RelatedControl"]
             )
         }

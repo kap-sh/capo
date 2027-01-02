@@ -13,5 +13,5 @@ WirelessGatewayTaskStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> WirelessGatewayTaskStatus:
+def _deserialize_json(data: str) -> WirelessGatewayTaskStatus:
     return cast(WirelessGatewayTaskStatus, data)

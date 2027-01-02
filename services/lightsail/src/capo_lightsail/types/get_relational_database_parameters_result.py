@@ -19,13 +19,13 @@ class GetRelationalDatabaseParametersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseParametersResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetRelationalDatabaseParametersResult:
     out: GetRelationalDatabaseParametersResult = {}  # type: ignore[typeddict-item]
     if data.get("parameters") is not None:
         import capo_lightsail.types.relational_database_parameter_list
 
         out["parameters"] = (
-            capo_lightsail.types.relational_database_parameter_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_parameter_list._deserialize_aws_json_1_1(
                 data["parameters"]
             )
         )

@@ -98,7 +98,7 @@ class PaymentSessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePaymentSession")
         )
         input_: capo_bedrock_agentcore.types.create_payment_session_request.CreatePaymentSessionRequest = {
@@ -165,7 +165,7 @@ class PaymentSessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPaymentSession")
         )
         input_: capo_bedrock_agentcore.types.get_payment_session_request.GetPaymentSessionRequest = {
@@ -223,7 +223,7 @@ class PaymentSessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePaymentSession")
         )
         input_: capo_bedrock_agentcore.types.delete_payment_session_request.DeletePaymentSessionRequest = {
@@ -286,7 +286,7 @@ class PaymentSessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPaymentSessions")
         )
         input_: capo_bedrock_agentcore.types.list_payment_sessions_request.ListPaymentSessionsRequest = {
@@ -367,7 +367,7 @@ class AsyncPaymentSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePaymentSession")
         )
         input_: capo_bedrock_agentcore.types.create_payment_session_request.CreatePaymentSessionRequest = {
@@ -435,7 +435,7 @@ class AsyncPaymentSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPaymentSession")
         )
         input_: capo_bedrock_agentcore.types.get_payment_session_request.GetPaymentSessionRequest = {
@@ -494,7 +494,7 @@ class AsyncPaymentSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePaymentSession")
         )
         input_: capo_bedrock_agentcore.types.delete_payment_session_request.DeletePaymentSessionRequest = {
@@ -558,7 +558,7 @@ class AsyncPaymentSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPaymentSessions")
         )
         input_: capo_bedrock_agentcore.types.list_payment_sessions_request.ListPaymentSessionsRequest = {

@@ -14,12 +14,12 @@ class BatchGetApplicationsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetApplicationsInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetApplicationsInput) -> dict:
     out: dict = {}
     import capo_codedeploy.types.applications_list
 
     out["applicationNames"] = (
-        capo_codedeploy.types.applications_list.serialize_aws_json_1_1(
+        capo_codedeploy.types.applications_list._serialize_aws_json_1_1(
             value["application_names"]
         )
     )
@@ -27,11 +27,11 @@ def serialize_aws_json_1_1(value: BatchGetApplicationsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetApplicationsInput) -> dict:
+def _serialize_cbor(value: BatchGetApplicationsInput) -> dict:
     out: dict = {}
     import capo_codedeploy.types.applications_list
 
-    out["applicationNames"] = capo_codedeploy.types.applications_list.serialize_cbor(
+    out["applicationNames"] = capo_codedeploy.types.applications_list._serialize_cbor(
         value["application_names"]
     )
     return out

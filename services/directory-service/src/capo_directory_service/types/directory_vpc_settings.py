@@ -17,18 +17,18 @@ class DirectoryVpcSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectoryVpcSettings) -> dict:
+def _serialize_aws_json_1_1(value: DirectoryVpcSettings) -> dict:
     out: dict = {}
     out["VpcId"] = value["vpc_id"]
     import capo_directory_service.types.subnet_ids
 
-    out["SubnetIds"] = capo_directory_service.types.subnet_ids.serialize_aws_json_1_1(
+    out["SubnetIds"] = capo_directory_service.types.subnet_ids._serialize_aws_json_1_1(
         value["subnet_ids"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DirectoryVpcSettings:
+def _deserialize_aws_json_1_1(data: dict) -> DirectoryVpcSettings:
     out: DirectoryVpcSettings = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryVpcSettings:
         import capo_directory_service.types.subnet_ids
 
         out["subnet_ids"] = (
-            capo_directory_service.types.subnet_ids.deserialize_aws_json_1_1(
+            capo_directory_service.types.subnet_ids._deserialize_aws_json_1_1(
                 data["SubnetIds"]
             )
         )
@@ -48,18 +48,18 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryVpcSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectoryVpcSettings) -> dict:
+def _serialize_cbor(value: DirectoryVpcSettings) -> dict:
     out: dict = {}
     out["VpcId"] = value["vpc_id"]
     import capo_directory_service.types.subnet_ids
 
-    out["SubnetIds"] = capo_directory_service.types.subnet_ids.serialize_cbor(
+    out["SubnetIds"] = capo_directory_service.types.subnet_ids._serialize_cbor(
         value["subnet_ids"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> DirectoryVpcSettings:
+def _deserialize_cbor(data: dict) -> DirectoryVpcSettings:
     out: DirectoryVpcSettings = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> DirectoryVpcSettings:
     if data.get("SubnetIds") is not None:
         import capo_directory_service.types.subnet_ids
 
-        out["subnet_ids"] = capo_directory_service.types.subnet_ids.deserialize_cbor(
+        out["subnet_ids"] = capo_directory_service.types.subnet_ids._deserialize_cbor(
             data["SubnetIds"]
         )
     else:

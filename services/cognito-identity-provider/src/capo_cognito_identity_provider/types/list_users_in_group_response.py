@@ -21,13 +21,13 @@ class ListUsersInGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListUsersInGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListUsersInGroupResponse:
     out: ListUsersInGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Users") is not None:
         import capo_cognito_identity_provider.types.users_list_type
 
         out["users"] = (
-            capo_cognito_identity_provider.types.users_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.users_list_type._deserialize_aws_json_1_1(
                 data["Users"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListUsersInGroupResponse:
     return out
 
 
-def redact_sensitive(value: ListUsersInGroupResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListUsersInGroupResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:
         import capo_cognito_identity_provider.types.users_list_type
 
         out["users"] = (
-            capo_cognito_identity_provider.types.users_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.users_list_type._redact_sensitive(
                 value["users"]
             )
         )

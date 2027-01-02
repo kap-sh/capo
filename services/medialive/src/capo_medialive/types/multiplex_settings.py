@@ -31,7 +31,7 @@ class MultiplexSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexSettings) -> dict:
+def _serialize_json(value: MultiplexSettings) -> dict:
     out: dict = {}
     if "maximum_video_buffer_delay_milliseconds" in value:
         out["maximumVideoBufferDelayMilliseconds"] = value[
@@ -48,7 +48,7 @@ def serialize_json(value: MultiplexSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MultiplexSettings:
+def _deserialize_json(data: dict) -> MultiplexSettings:
     out: MultiplexSettings = {}  # type: ignore[typeddict-item]
     if data.get("maximumVideoBufferDelayMilliseconds") is not None:
         out["maximum_video_buffer_delay_milliseconds"] = data[

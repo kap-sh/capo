@@ -46,13 +46,13 @@ class CreateMembershipInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMembershipInput) -> dict:
+def _serialize_json(value: CreateMembershipInput) -> dict:
     out: dict = {}
     out["collaborationIdentifier"] = value["collaboration_identifier"]
     import capo_cleanrooms.types.membership_query_log_status
 
     out["queryLogStatus"] = (
-        capo_cleanrooms.types.membership_query_log_status.serialize_json(
+        capo_cleanrooms.types.membership_query_log_status._serialize_json(
             value["query_log_status"]
         )
     )
@@ -60,19 +60,19 @@ def serialize_json(value: CreateMembershipInput) -> dict:
         import capo_cleanrooms.types.membership_job_log_status
 
         out["jobLogStatus"] = (
-            capo_cleanrooms.types.membership_job_log_status.serialize_json(
+            capo_cleanrooms.types.membership_job_log_status._serialize_json(
                 value["job_log_status"]
             )
         )
     if "tags" in value:
         import capo_cleanrooms.types.tag_map
 
-        out["tags"] = capo_cleanrooms.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanrooms.types.tag_map._serialize_json(value["tags"])
     if "default_result_configuration" in value:
         import capo_cleanrooms.types.membership_protected_query_result_configuration
 
         out["defaultResultConfiguration"] = (
-            capo_cleanrooms.types.membership_protected_query_result_configuration.serialize_json(
+            capo_cleanrooms.types.membership_protected_query_result_configuration._serialize_json(
                 value["default_result_configuration"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: CreateMembershipInput) -> dict:
         import capo_cleanrooms.types.membership_protected_job_result_configuration
 
         out["defaultJobResultConfiguration"] = (
-            capo_cleanrooms.types.membership_protected_job_result_configuration.serialize_json(
+            capo_cleanrooms.types.membership_protected_job_result_configuration._serialize_json(
                 value["default_job_result_configuration"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: CreateMembershipInput) -> dict:
         import capo_cleanrooms.types.membership_payment_configuration
 
         out["paymentConfiguration"] = (
-            capo_cleanrooms.types.membership_payment_configuration.serialize_json(
+            capo_cleanrooms.types.membership_payment_configuration._serialize_json(
                 value["payment_configuration"]
             )
         )

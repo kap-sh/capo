@@ -34,7 +34,7 @@ Tool: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tool) -> dict:
+def _serialize_json(value: Tool) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Tool: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: Tool) -> dict:
         import capo_bedrock_runtime.types.tool_specification
 
         return {
-            "toolSpec": capo_bedrock_runtime.types.tool_specification.serialize_json(
+            "toolSpec": capo_bedrock_runtime.types.tool_specification._serialize_json(
                 value["toolSpec"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: Tool) -> dict:
         import capo_bedrock_runtime.types.system_tool
 
         return {
-            "systemTool": capo_bedrock_runtime.types.system_tool.serialize_json(
+            "systemTool": capo_bedrock_runtime.types.system_tool._serialize_json(
                 value["systemTool"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: Tool) -> dict:
         import capo_bedrock_runtime.types.cache_point_block
 
         return {
-            "cachePoint": capo_bedrock_runtime.types.cache_point_block.serialize_json(
+            "cachePoint": capo_bedrock_runtime.types.cache_point_block._serialize_json(
                 value["cachePoint"]
             )
         }

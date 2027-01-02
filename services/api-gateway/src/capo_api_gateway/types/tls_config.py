@@ -14,13 +14,13 @@ class TlsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TlsConfig) -> dict:
+def _serialize_json(value: TlsConfig) -> dict:
     out: dict = {}
     out["insecureSkipVerification"] = value.get("insecure_skip_verification", False)
     return out
 
 
-def deserialize_json(data: dict) -> TlsConfig:
+def _deserialize_json(data: dict) -> TlsConfig:
     out: TlsConfig = {}  # type: ignore[typeddict-item]
     if data.get("insecureSkipVerification") is not None:
         out["insecure_skip_verification"] = data["insecureSkipVerification"]

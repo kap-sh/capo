@@ -23,16 +23,16 @@ class CreateSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriptionRequest) -> dict:
+def _serialize_json(value: CreateSubscriptionRequest) -> dict:
     out: dict = {}
     import capo_qbusiness.types.subscription_principal
 
-    out["principal"] = capo_qbusiness.types.subscription_principal.serialize_json(
+    out["principal"] = capo_qbusiness.types.subscription_principal._serialize_json(
         value["principal"]
     )
     import capo_qbusiness.types.subscription_type
 
-    out["type"] = capo_qbusiness.types.subscription_type.serialize_json(value["type"])
+    out["type"] = capo_qbusiness.types.subscription_type._serialize_json(value["type"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

@@ -11,9 +11,9 @@ ReviewTemplateLenses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReviewTemplateLenses) -> list:
+def _serialize_json(value: ReviewTemplateLenses) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ReviewTemplateLenses:
+def _deserialize_json(data: list) -> ReviewTemplateLenses:
     return [item for item in data if item is not None]

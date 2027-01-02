@@ -25,13 +25,13 @@ class SocialProviderSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SocialProviderSettings) -> dict:
+def _serialize_json(value: SocialProviderSettings) -> dict:
     out: dict = {}
     if "facebook" in value:
         import capo_amplifybackend.types.backend_auth_social_provider_config
 
         out["Facebook"] = (
-            capo_amplifybackend.types.backend_auth_social_provider_config.serialize_json(
+            capo_amplifybackend.types.backend_auth_social_provider_config._serialize_json(
                 value["facebook"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: SocialProviderSettings) -> dict:
         import capo_amplifybackend.types.backend_auth_social_provider_config
 
         out["Google"] = (
-            capo_amplifybackend.types.backend_auth_social_provider_config.serialize_json(
+            capo_amplifybackend.types.backend_auth_social_provider_config._serialize_json(
                 value["google"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: SocialProviderSettings) -> dict:
         import capo_amplifybackend.types.backend_auth_social_provider_config
 
         out["LoginWithAmazon"] = (
-            capo_amplifybackend.types.backend_auth_social_provider_config.serialize_json(
+            capo_amplifybackend.types.backend_auth_social_provider_config._serialize_json(
                 value["login_with_amazon"]
             )
         )
@@ -55,20 +55,20 @@ def serialize_json(value: SocialProviderSettings) -> dict:
         import capo_amplifybackend.types.backend_auth_apple_provider_config
 
         out["SignInWithApple"] = (
-            capo_amplifybackend.types.backend_auth_apple_provider_config.serialize_json(
+            capo_amplifybackend.types.backend_auth_apple_provider_config._serialize_json(
                 value["sign_in_with_apple"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SocialProviderSettings:
+def _deserialize_json(data: dict) -> SocialProviderSettings:
     out: SocialProviderSettings = {}  # type: ignore[typeddict-item]
     if data.get("Facebook") is not None:
         import capo_amplifybackend.types.backend_auth_social_provider_config
 
         out["facebook"] = (
-            capo_amplifybackend.types.backend_auth_social_provider_config.deserialize_json(
+            capo_amplifybackend.types.backend_auth_social_provider_config._deserialize_json(
                 data["Facebook"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> SocialProviderSettings:
         import capo_amplifybackend.types.backend_auth_social_provider_config
 
         out["google"] = (
-            capo_amplifybackend.types.backend_auth_social_provider_config.deserialize_json(
+            capo_amplifybackend.types.backend_auth_social_provider_config._deserialize_json(
                 data["Google"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> SocialProviderSettings:
         import capo_amplifybackend.types.backend_auth_social_provider_config
 
         out["login_with_amazon"] = (
-            capo_amplifybackend.types.backend_auth_social_provider_config.deserialize_json(
+            capo_amplifybackend.types.backend_auth_social_provider_config._deserialize_json(
                 data["LoginWithAmazon"]
             )
         )
@@ -92,14 +92,14 @@ def deserialize_json(data: dict) -> SocialProviderSettings:
         import capo_amplifybackend.types.backend_auth_apple_provider_config
 
         out["sign_in_with_apple"] = (
-            capo_amplifybackend.types.backend_auth_apple_provider_config.deserialize_json(
+            capo_amplifybackend.types.backend_auth_apple_provider_config._deserialize_json(
                 data["SignInWithApple"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SocialProviderSettings) -> dict[str, Any]:
+def _redact_sensitive(value: SocialProviderSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "facebook" in value:
         out["facebook"] = "*** Sensitive Data Redacted ***"

@@ -56,7 +56,7 @@ class CreateImportedImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateImportedImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateImportedImageRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -73,12 +73,12 @@ def serialize_aws_json_1_1(value: CreateImportedImageRequest) -> dict:
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_aws_json_1_1(value["tags"])
     if "runtime_validation_config" in value:
         import capo_appstream.types.runtime_validation_config
 
         out["RuntimeValidationConfig"] = (
-            capo_appstream.types.runtime_validation_config.serialize_aws_json_1_1(
+            capo_appstream.types.runtime_validation_config._serialize_aws_json_1_1(
                 value["runtime_validation_config"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: CreateImportedImageRequest) -> dict:
         import capo_appstream.types.agent_software_version
 
         out["AgentSoftwareVersion"] = (
-            capo_appstream.types.agent_software_version.serialize_aws_json_1_1(
+            capo_appstream.types.agent_software_version._serialize_aws_json_1_1(
                 value["agent_software_version"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: CreateImportedImageRequest) -> dict:
         import capo_appstream.types.app_catalog_config
 
         out["AppCatalogConfig"] = (
-            capo_appstream.types.app_catalog_config.serialize_aws_json_1_1(
+            capo_appstream.types.app_catalog_config._serialize_aws_json_1_1(
                 value["app_catalog_config"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: CreateImportedImageRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateImportedImageRequest) -> dict:
+def _serialize_cbor(value: CreateImportedImageRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -121,12 +121,12 @@ def serialize_cbor(value: CreateImportedImageRequest) -> dict:
     if "tags" in value:
         import capo_appstream.types.tags
 
-        out["Tags"] = capo_appstream.types.tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_appstream.types.tags._serialize_cbor(value["tags"])
     if "runtime_validation_config" in value:
         import capo_appstream.types.runtime_validation_config
 
         out["RuntimeValidationConfig"] = (
-            capo_appstream.types.runtime_validation_config.serialize_cbor(
+            capo_appstream.types.runtime_validation_config._serialize_cbor(
                 value["runtime_validation_config"]
             )
         )
@@ -134,7 +134,7 @@ def serialize_cbor(value: CreateImportedImageRequest) -> dict:
         import capo_appstream.types.agent_software_version
 
         out["AgentSoftwareVersion"] = (
-            capo_appstream.types.agent_software_version.serialize_cbor(
+            capo_appstream.types.agent_software_version._serialize_cbor(
                 value["agent_software_version"]
             )
         )
@@ -142,7 +142,7 @@ def serialize_cbor(value: CreateImportedImageRequest) -> dict:
         import capo_appstream.types.app_catalog_config
 
         out["AppCatalogConfig"] = (
-            capo_appstream.types.app_catalog_config.serialize_cbor(
+            capo_appstream.types.app_catalog_config._serialize_cbor(
                 value["app_catalog_config"]
             )
         )
@@ -151,13 +151,13 @@ def serialize_cbor(value: CreateImportedImageRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateImportedImageRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateImportedImageRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_catalog_config" in value:
         import capo_appstream.types.app_catalog_config
 
         out["app_catalog_config"] = (
-            capo_appstream.types.app_catalog_config.redact_sensitive(
+            capo_appstream.types.app_catalog_config._redact_sensitive(
                 value["app_catalog_config"]
             )
         )

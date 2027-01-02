@@ -56,65 +56,65 @@ class GetConfigurationSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConfigurationSetResponse:
+def _deserialize_json(data: dict) -> GetConfigurationSetResponse:
     out: GetConfigurationSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSetName") is not None:
         out["configuration_set_name"] = data["ConfigurationSetName"]
     if data.get("TrackingOptions") is not None:
         import capo_sesv2.types.tracking_options
 
-        out["tracking_options"] = capo_sesv2.types.tracking_options.deserialize_json(
+        out["tracking_options"] = capo_sesv2.types.tracking_options._deserialize_json(
             data["TrackingOptions"]
         )
     if data.get("DeliveryOptions") is not None:
         import capo_sesv2.types.delivery_options
 
-        out["delivery_options"] = capo_sesv2.types.delivery_options.deserialize_json(
+        out["delivery_options"] = capo_sesv2.types.delivery_options._deserialize_json(
             data["DeliveryOptions"]
         )
     if data.get("ReputationOptions") is not None:
         import capo_sesv2.types.reputation_options
 
         out["reputation_options"] = (
-            capo_sesv2.types.reputation_options.deserialize_json(
+            capo_sesv2.types.reputation_options._deserialize_json(
                 data["ReputationOptions"]
             )
         )
     if data.get("SendingOptions") is not None:
         import capo_sesv2.types.sending_options
 
-        out["sending_options"] = capo_sesv2.types.sending_options.deserialize_json(
+        out["sending_options"] = capo_sesv2.types.sending_options._deserialize_json(
             data["SendingOptions"]
         )
     if data.get("Tags") is not None:
         import capo_sesv2.types.tag_list
 
-        out["tags"] = capo_sesv2.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_sesv2.types.tag_list._deserialize_json(data["Tags"])
     if data.get("SuppressionOptions") is not None:
         import capo_sesv2.types.suppression_options
 
         out["suppression_options"] = (
-            capo_sesv2.types.suppression_options.deserialize_json(
+            capo_sesv2.types.suppression_options._deserialize_json(
                 data["SuppressionOptions"]
             )
         )
     if data.get("VdmOptions") is not None:
         import capo_sesv2.types.vdm_options
 
-        out["vdm_options"] = capo_sesv2.types.vdm_options.deserialize_json(
+        out["vdm_options"] = capo_sesv2.types.vdm_options._deserialize_json(
             data["VdmOptions"]
         )
     if data.get("ArchivingOptions") is not None:
         import capo_sesv2.types.archiving_options
 
-        out["archiving_options"] = capo_sesv2.types.archiving_options.deserialize_json(
+        out["archiving_options"] = capo_sesv2.types.archiving_options._deserialize_json(
             data["ArchivingOptions"]
         )
     if data.get("MessageSecurityOptions") is not None:
         import capo_sesv2.types.message_security_options
 
         out["message_security_options"] = (
-            capo_sesv2.types.message_security_options.deserialize_json(
+            capo_sesv2.types.message_security_options._deserialize_json(
                 data["MessageSecurityOptions"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> GetConfigurationSetResponse:
         import capo_sesv2.types.contact_list_options
 
         out["contact_list_options"] = (
-            capo_sesv2.types.contact_list_options.deserialize_json(
+            capo_sesv2.types.contact_list_options._deserialize_json(
                 data["ContactListOptions"]
             )
         )

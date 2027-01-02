@@ -11,19 +11,19 @@ DBClusterRoles: TypeAlias = list["capo_rds.types.db_cluster_role.DBClusterRole"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterRoles:
+def _deserialize_query(el: Element) -> DBClusterRoles:
     import capo_rds.types.db_cluster_role
 
     out: DBClusterRoles = []
     for child in el.findall("DBClusterRole"):
-        out.append(capo_rds.types.db_cluster_role.deserialize_query(child))
+        out.append(capo_rds.types.db_cluster_role._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBClusterRoles:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBClusterRoles:
     import capo_rds.types.db_cluster_role
 
     out: DBClusterRoles = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_cluster_role.deserialize_query(child))
+        out.append(capo_rds.types.db_cluster_role._deserialize_query(child))
     return out

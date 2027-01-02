@@ -15,22 +15,22 @@ class VirtualRouterListener(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualRouterListener) -> dict:
+def _serialize_json(value: VirtualRouterListener) -> dict:
     out: dict = {}
     import capo_app_mesh.types.port_mapping
 
-    out["portMapping"] = capo_app_mesh.types.port_mapping.serialize_json(
+    out["portMapping"] = capo_app_mesh.types.port_mapping._serialize_json(
         value["port_mapping"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> VirtualRouterListener:
+def _deserialize_json(data: dict) -> VirtualRouterListener:
     out: VirtualRouterListener = {}  # type: ignore[typeddict-item]
     if data.get("portMapping") is not None:
         import capo_app_mesh.types.port_mapping
 
-        out["port_mapping"] = capo_app_mesh.types.port_mapping.deserialize_json(
+        out["port_mapping"] = capo_app_mesh.types.port_mapping._deserialize_json(
             data["portMapping"]
         )
     else:

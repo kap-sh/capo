@@ -21,13 +21,13 @@ class ResourceSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceSet) -> dict:
+def _serialize_json(value: ResourceSet) -> dict:
     out: dict = {}
     if "explicit_arns" in value:
         import capo_network_security_manager.types.resource_arn_list
 
         out["explicitArns"] = (
-            capo_network_security_manager.types.resource_arn_list.serialize_json(
+            capo_network_security_manager.types.resource_arn_list._serialize_json(
                 value["explicit_arns"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ResourceSet) -> dict:
         import capo_network_security_manager.types.resource_logical_expression
 
         out["expression"] = (
-            capo_network_security_manager.types.resource_logical_expression.serialize_json(
+            capo_network_security_manager.types.resource_logical_expression._serialize_json(
                 value["expression"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceSet:
+def _deserialize_json(data: dict) -> ResourceSet:
     out: ResourceSet = {}  # type: ignore[typeddict-item]
     if data.get("explicitArns") is not None:
         import capo_network_security_manager.types.resource_arn_list
 
         out["explicit_arns"] = (
-            capo_network_security_manager.types.resource_arn_list.deserialize_json(
+            capo_network_security_manager.types.resource_arn_list._deserialize_json(
                 data["explicitArns"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ResourceSet:
         import capo_network_security_manager.types.resource_logical_expression
 
         out["expression"] = (
-            capo_network_security_manager.types.resource_logical_expression.deserialize_json(
+            capo_network_security_manager.types.resource_logical_expression._deserialize_json(
                 data["expression"]
             )
         )

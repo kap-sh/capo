@@ -17,7 +17,7 @@ class CreateWirelessGatewayTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWirelessGatewayTaskRequest) -> dict:
+def _serialize_json(value: CreateWirelessGatewayTaskRequest) -> dict:
     out: dict = {}
     out["WirelessGatewayTaskDefinitionId"] = value[
         "wireless_gateway_task_definition_id"

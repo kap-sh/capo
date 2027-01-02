@@ -32,7 +32,7 @@ class ModifyTransitGatewayPolicyTableEntryRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyTransitGatewayPolicyTableEntryRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -52,7 +52,7 @@ def serialize_ec2_query(
     if "policy_rule" in value:
         import capo_ec2.types.transit_gateway_request_policy_rule
 
-        capo_ec2.types.transit_gateway_request_policy_rule.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_request_policy_rule._serialize_ec2_query(
             value["policy_rule"], pairs, f"{key_prefix}PolicyRule"
         )
     if "target_route_table_id" in value:

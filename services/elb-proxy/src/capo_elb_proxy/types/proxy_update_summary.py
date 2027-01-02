@@ -31,7 +31,7 @@ class ProxyUpdateSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProxyUpdateSummary:
+def _deserialize_cbor(data: dict) -> ProxyUpdateSummary:
     out: ProxyUpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("updateId") is not None:
         out["update_id"] = data["updateId"]
@@ -40,7 +40,7 @@ def deserialize_cbor(data: dict) -> ProxyUpdateSummary:
     if data.get("type") is not None:
         import capo_elb_proxy.types.proxy_update_type
 
-        out["type"] = capo_elb_proxy.types.proxy_update_type.deserialize_cbor(
+        out["type"] = capo_elb_proxy.types.proxy_update_type._deserialize_cbor(
             data["type"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_cbor(data: dict) -> ProxyUpdateSummary:
         import capo_elb_proxy.types.proxy_update_validation_status
 
         out["validation_status"] = (
-            capo_elb_proxy.types.proxy_update_validation_status.deserialize_cbor(
+            capo_elb_proxy.types.proxy_update_validation_status._deserialize_cbor(
                 data["validationStatus"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> ProxyUpdateSummary:
         import capo_elb_proxy.types.proxy_update_propagation_status
 
         out["propagation_status"] = (
-            capo_elb_proxy.types.proxy_update_propagation_status.deserialize_cbor(
+            capo_elb_proxy.types.proxy_update_propagation_status._deserialize_cbor(
                 data["propagationStatus"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> ProxyUpdateSummary:
     if data.get("submittedAt") is not None:
         import capo_elb_proxy.types._prelude.timestamp
 
-        out["submitted_at"] = capo_elb_proxy.types._prelude.timestamp.deserialize_cbor(
+        out["submitted_at"] = capo_elb_proxy.types._prelude.timestamp._deserialize_cbor(
             data["submittedAt"]
         )
     else:
@@ -94,13 +94,13 @@ def deserialize_cbor(data: dict) -> ProxyUpdateSummary:
     if data.get("validatedAt") is not None:
         import capo_elb_proxy.types._prelude.timestamp
 
-        out["validated_at"] = capo_elb_proxy.types._prelude.timestamp.deserialize_cbor(
+        out["validated_at"] = capo_elb_proxy.types._prelude.timestamp._deserialize_cbor(
             data["validatedAt"]
         )
     if data.get("completedAt") is not None:
         import capo_elb_proxy.types._prelude.timestamp
 
-        out["completed_at"] = capo_elb_proxy.types._prelude.timestamp.deserialize_cbor(
+        out["completed_at"] = capo_elb_proxy.types._prelude.timestamp._deserialize_cbor(
             data["completedAt"]
         )
     return out

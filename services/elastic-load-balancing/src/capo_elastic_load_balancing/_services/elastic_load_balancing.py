@@ -209,7 +209,7 @@ class ElasticLoadBalancingClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ElasticLoadBalancingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -286,7 +286,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTags")
         )
         input_: capo_elastic_load_balancing.types.add_tags_input.AddTagsInput = {
@@ -342,7 +342,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApplySecurityGroupsToLoadBalancer")
         )
         input_: capo_elastic_load_balancing.types.apply_security_groups_to_load_balancer_input.ApplySecurityGroupsToLoadBalancerInput = {
@@ -399,7 +399,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachLoadBalancerToSubnets")
         )
         input_: capo_elastic_load_balancing.types.attach_load_balancer_to_subnets_input.AttachLoadBalancerToSubnetsInput = {
@@ -453,7 +453,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfigureHealthCheck")
         )
         input_: capo_elastic_load_balancing.types.configure_health_check_input.ConfigureHealthCheckInput = {
@@ -512,7 +512,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAppCookieStickinessPolicy")
         )
         input_: capo_elastic_load_balancing.types.create_app_cookie_stickiness_policy_input.CreateAppCookieStickinessPolicyInput = {
@@ -574,7 +574,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLBCookieStickinessPolicy")
         )
         input_: capo_elastic_load_balancing.types.create_lb_cookie_stickiness_policy_input.CreateLBCookieStickinessPolicyInput = {
@@ -673,7 +673,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLoadBalancer")
         )
         input_: capo_elastic_load_balancing.types.create_access_point_input.CreateAccessPointInput = {
@@ -745,7 +745,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLoadBalancerListeners")
         )
         input_: capo_elastic_load_balancing.types.create_load_balancer_listener_input.CreateLoadBalancerListenerInput = {
@@ -817,7 +817,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLoadBalancerPolicy")
         )
         input_: capo_elastic_load_balancing.types.create_load_balancer_policy_input.CreateLoadBalancerPolicyInput = {
@@ -871,7 +871,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoadBalancer")
         )
         input_: capo_elastic_load_balancing.types.delete_access_point_input.DeleteAccessPointInput = {
@@ -924,7 +924,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoadBalancerListeners")
         )
         input_: capo_elastic_load_balancing.types.delete_load_balancer_listener_input.DeleteLoadBalancerListenerInput = {
@@ -979,7 +979,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoadBalancerPolicy")
         )
         input_: capo_elastic_load_balancing.types.delete_load_balancer_policy_input.DeleteLoadBalancerPolicyInput = {
@@ -1034,7 +1034,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterInstancesFromLoadBalancer")
         )
         input_: capo_elastic_load_balancing.types.deregister_end_points_input.DeregisterEndPointsInput = {
@@ -1083,7 +1083,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountLimits")
         )
         input_: capo_elastic_load_balancing.types.describe_account_limits_input.DescribeAccountLimitsInput = {}
@@ -1141,7 +1141,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceHealth")
         )
         input_: capo_elastic_load_balancing.types.describe_end_point_state_input.DescribeEndPointStateInput = {
@@ -1358,7 +1358,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoadBalancerAttributes")
         )
         input_: capo_elastic_load_balancing.types.describe_load_balancer_attributes_input.DescribeLoadBalancerAttributesInput = {
@@ -1416,7 +1416,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoadBalancerPolicies")
         )
         input_: capo_elastic_load_balancing.types.describe_load_balancer_policies_input.DescribeLoadBalancerPoliciesInput = {}
@@ -1471,7 +1471,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoadBalancerPolicyTypes")
         )
         input_: capo_elastic_load_balancing.types.describe_load_balancer_policy_types_input.DescribeLoadBalancerPolicyTypesInput = {}
@@ -1531,7 +1531,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoadBalancers")
         )
         input_: capo_elastic_load_balancing.types.describe_access_points_input.DescribeAccessPointsInput = {}
@@ -1614,7 +1614,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTags")
         )
         input_: capo_elastic_load_balancing.types.describe_tags_input.DescribeTagsInput = {
@@ -1668,7 +1668,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachLoadBalancerFromSubnets")
         )
         input_: capo_elastic_load_balancing.types.detach_load_balancer_from_subnets_input.DetachLoadBalancerFromSubnetsInput = {
@@ -1723,7 +1723,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisableAvailabilityZonesForLoadBalancer"),
         )
@@ -1778,7 +1778,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableAvailabilityZonesForLoadBalancer")
         )
         input_: capo_elastic_load_balancing.types.add_availability_zones_input.AddAvailabilityZonesInput = {
@@ -1838,7 +1838,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyLoadBalancerAttributes")
         )
         input_: capo_elastic_load_balancing.types.modify_load_balancer_attributes_input.ModifyLoadBalancerAttributesInput = {
@@ -1893,7 +1893,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterInstancesWithLoadBalancer")
         )
         input_: capo_elastic_load_balancing.types.register_end_points_input.RegisterEndPointsInput = {
@@ -1947,7 +1947,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTags")
         )
         input_: capo_elastic_load_balancing.types.remove_tags_input.RemoveTagsInput = {
@@ -2007,7 +2007,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetLoadBalancerListenerSSLCertificate")
         )
         input_: capo_elastic_load_balancing.types.set_load_balancer_listener_ssl_certificate_input.SetLoadBalancerListenerSSLCertificateInput = {
@@ -2066,7 +2066,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SetLoadBalancerPoliciesForBackendServer"),
         )
@@ -2127,7 +2127,7 @@ class ElasticLoadBalancingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetLoadBalancerPoliciesOfListener")
         )
         input_: capo_elastic_load_balancing.types.set_load_balancer_policies_of_listener_input.SetLoadBalancerPoliciesOfListenerInput = {

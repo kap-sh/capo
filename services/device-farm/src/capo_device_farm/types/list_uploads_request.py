@@ -20,13 +20,13 @@ class ListUploadsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUploadsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListUploadsRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "type" in value:
         import capo_device_farm.types.upload_type
 
-        out["type"] = capo_device_farm.types.upload_type.serialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.upload_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "next_token" in value:

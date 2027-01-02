@@ -14,7 +14,7 @@ class CreateIngressPointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateIngressPointResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateIngressPointResponse:
     out: CreateIngressPointResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngressPointId") is not None:
         out["ingress_point_id"] = data["IngressPointId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateIngressPointResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateIngressPointResponse:
+def _deserialize_cbor(data: dict) -> CreateIngressPointResponse:
     out: CreateIngressPointResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngressPointId") is not None:
         out["ingress_point_id"] = data["IngressPointId"]

@@ -13,12 +13,12 @@ IterableFormMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IterableFormMap:
+def _deserialize_aws_json_1_1(data: dict) -> IterableFormMap:
     out: IterableFormMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_glue.types.iterable_form_entry
 
-        out[key] = capo_glue.types.iterable_form_entry.deserialize_aws_json_1_1(value)
+        out[key] = capo_glue.types.iterable_form_entry._deserialize_aws_json_1_1(value)
     return out

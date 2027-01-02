@@ -28,7 +28,7 @@ class AssetInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetInfo:
+def _deserialize_json(data: dict) -> AssetInfo:
     out: AssetInfo = {}  # type: ignore[typeddict-item]
     if data.get("AssetId") is not None:
         out["asset_id"] = data["AssetId"]
@@ -37,21 +37,21 @@ def deserialize_json(data: dict) -> AssetInfo:
     if data.get("AssetType") is not None:
         import capo_outposts.types.asset_type
 
-        out["asset_type"] = capo_outposts.types.asset_type.deserialize_json(
+        out["asset_type"] = capo_outposts.types.asset_type._deserialize_json(
             data["AssetType"]
         )
     if data.get("ComputeAttributes") is not None:
         import capo_outposts.types.compute_attributes
 
         out["compute_attributes"] = (
-            capo_outposts.types.compute_attributes.deserialize_json(
+            capo_outposts.types.compute_attributes._deserialize_json(
                 data["ComputeAttributes"]
             )
         )
     if data.get("AssetLocation") is not None:
         import capo_outposts.types.asset_location
 
-        out["asset_location"] = capo_outposts.types.asset_location.deserialize_json(
+        out["asset_location"] = capo_outposts.types.asset_location._deserialize_json(
             data["AssetLocation"]
         )
     return out

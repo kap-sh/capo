@@ -33,7 +33,7 @@ class StepAutomationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StepAutomationConfiguration:
+def _deserialize_json(data: dict) -> StepAutomationConfiguration:
     out: StepAutomationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scriptLocationS3Bucket") is not None:
         out["script_location_s3_bucket"] = data["scriptLocationS3Bucket"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> StepAutomationConfiguration:
         import capo_migrationhuborchestrator.types.platform_script_key
 
         out["script_location_s3_key"] = (
-            capo_migrationhuborchestrator.types.platform_script_key.deserialize_json(
+            capo_migrationhuborchestrator.types.platform_script_key._deserialize_json(
                 data["scriptLocationS3Key"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> StepAutomationConfiguration:
         import capo_migrationhuborchestrator.types.platform_command
 
         out["command"] = (
-            capo_migrationhuborchestrator.types.platform_command.deserialize_json(
+            capo_migrationhuborchestrator.types.platform_command._deserialize_json(
                 data["command"]
             )
         )

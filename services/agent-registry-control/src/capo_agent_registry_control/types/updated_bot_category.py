@@ -16,13 +16,13 @@ class UpdatedBotCategory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedBotCategory) -> dict:
+def _serialize_json(value: UpdatedBotCategory) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_agent_registry_control.types.bot_category
 
         out["optionalValue"] = (
-            capo_agent_registry_control.types.bot_category.serialize_json(
+            capo_agent_registry_control.types.bot_category._serialize_json(
                 value["optional_value"]
             )
         )

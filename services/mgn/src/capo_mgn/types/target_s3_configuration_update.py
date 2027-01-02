@@ -17,7 +17,7 @@ class TargetS3ConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetS3ConfigurationUpdate) -> dict:
+def _serialize_json(value: TargetS3ConfigurationUpdate) -> dict:
     out: dict = {}
     if "s3_bucket" in value:
         out["s3Bucket"] = value["s3_bucket"]

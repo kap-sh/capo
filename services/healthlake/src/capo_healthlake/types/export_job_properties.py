@@ -39,7 +39,7 @@ class ExportJobProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExportJobProperties:
+def _deserialize_aws_json_1_0(data: dict) -> ExportJobProperties:
     out: ExportJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportJobProperties:
     if data.get("JobStatus") is not None:
         import capo_healthlake.types.job_status
 
-        out["job_status"] = capo_healthlake.types.job_status.deserialize_aws_json_1_0(
+        out["job_status"] = capo_healthlake.types.job_status._deserialize_aws_json_1_0(
             data["JobStatus"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportJobProperties:
         import capo_healthlake.types.health_lake_timestamp
 
         out["submit_time"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._deserialize_aws_json_1_0(
                 data["SubmitTime"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportJobProperties:
         import capo_healthlake.types.health_lake_timestamp
 
         out["end_time"] = (
-            capo_healthlake.types.health_lake_timestamp.deserialize_aws_json_1_0(
+            capo_healthlake.types.health_lake_timestamp._deserialize_aws_json_1_0(
                 data["EndTime"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportJobProperties:
         import capo_healthlake.types.output_data_config
 
         out["output_data_config"] = (
-            capo_healthlake.types.output_data_config.deserialize_aws_json_1_0(
+            capo_healthlake.types.output_data_config._deserialize_aws_json_1_0(
                 data["OutputDataConfig"]
             )
         )

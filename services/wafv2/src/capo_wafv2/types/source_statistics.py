@@ -34,7 +34,7 @@ class SourceStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SourceStatistics:
+def _deserialize_aws_json_1_1(data: dict) -> SourceStatistics:
     out: SourceStatistics = {}  # type: ignore[typeddict-item]
     if data.get("SourceName") is not None:
         out["source_name"] = data["SourceName"]

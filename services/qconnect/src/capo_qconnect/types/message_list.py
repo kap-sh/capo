@@ -9,18 +9,20 @@ MessageList: TypeAlias = list["capo_qconnect.types.message_output.MessageOutput"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MessageList:
+def _deserialize_json(data: list) -> MessageList:
     import capo_qconnect.types.message_output
 
     out: MessageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.message_output.deserialize_json(item))
+        out.append(capo_qconnect.types.message_output._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: MessageList) -> list[Any]:
+def _redact_sensitive(value: MessageList) -> list[Any]:
     import capo_qconnect.types.message_output
 
-    return [capo_qconnect.types.message_output.redact_sensitive(item) for item in value]
+    return [
+        capo_qconnect.types.message_output._redact_sensitive(item) for item in value
+    ]

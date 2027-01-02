@@ -23,7 +23,7 @@ class UpdateFileCacheRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFileCacheRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFileCacheRequest) -> dict:
     out: dict = {}
     if "file_cache_id" in value:
         out["FileCacheId"] = value["file_cache_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: UpdateFileCacheRequest) -> dict:
         import capo_fsx.types.update_file_cache_lustre_configuration
 
         out["LustreConfiguration"] = (
-            capo_fsx.types.update_file_cache_lustre_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.update_file_cache_lustre_configuration._serialize_aws_json_1_1(
                 value["lustre_configuration"]
             )
         )

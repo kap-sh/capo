@@ -16,7 +16,7 @@ class StartMigrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartMigrationResponse:
+def _deserialize_json(data: dict) -> StartMigrationResponse:
     out: StartMigrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("migrationId") is not None:
         out["migration_id"] = data["migrationId"]

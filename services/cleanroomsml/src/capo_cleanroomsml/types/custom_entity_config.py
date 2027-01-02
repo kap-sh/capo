@@ -16,25 +16,25 @@ class CustomEntityConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomEntityConfig) -> dict:
+def _serialize_json(value: CustomEntityConfig) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.custom_data_identifier_list
 
     out["customDataIdentifiers"] = (
-        capo_cleanroomsml.types.custom_data_identifier_list.serialize_json(
+        capo_cleanroomsml.types.custom_data_identifier_list._serialize_json(
             value["custom_data_identifiers"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CustomEntityConfig:
+def _deserialize_json(data: dict) -> CustomEntityConfig:
     out: CustomEntityConfig = {}  # type: ignore[typeddict-item]
     if data.get("customDataIdentifiers") is not None:
         import capo_cleanroomsml.types.custom_data_identifier_list
 
         out["custom_data_identifiers"] = (
-            capo_cleanroomsml.types.custom_data_identifier_list.deserialize_json(
+            capo_cleanroomsml.types.custom_data_identifier_list._deserialize_json(
                 data["customDataIdentifiers"]
             )
         )

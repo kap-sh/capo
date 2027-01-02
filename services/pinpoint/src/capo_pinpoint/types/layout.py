@@ -13,9 +13,9 @@ Layout: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Layout) -> str:
+def _serialize_json(value: Layout) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Layout:
+def _deserialize_json(data: str) -> Layout:
     return cast(Layout, data)

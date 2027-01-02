@@ -17,13 +17,13 @@ class ListElasticsearchVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListElasticsearchVersionsResponse:
+def _deserialize_json(data: dict) -> ListElasticsearchVersionsResponse:
     out: ListElasticsearchVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ElasticsearchVersions") is not None:
         import capo_elasticsearch_service.types.elasticsearch_version_list
 
         out["elasticsearch_versions"] = (
-            capo_elasticsearch_service.types.elasticsearch_version_list.deserialize_json(
+            capo_elasticsearch_service.types.elasticsearch_version_list._deserialize_json(
                 data["ElasticsearchVersions"]
             )
         )

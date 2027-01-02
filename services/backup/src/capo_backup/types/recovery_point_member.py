@@ -24,7 +24,7 @@ class RecoveryPointMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryPointMember:
+def _deserialize_json(data: dict) -> RecoveryPointMember:
     out: RecoveryPointMember = {}  # type: ignore[typeddict-item]
     if data.get("RecoveryPointArn") is not None:
         out["recovery_point_arn"] = data["RecoveryPointArn"]

@@ -14,6 +14,6 @@ class DeletePromptRouterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePromptRouterRequest) -> dict:
+def _serialize_json(value: DeletePromptRouterRequest) -> dict:
     out: dict = {}
     return out

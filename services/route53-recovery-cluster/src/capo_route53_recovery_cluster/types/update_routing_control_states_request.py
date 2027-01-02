@@ -19,12 +19,12 @@ class UpdateRoutingControlStatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateRoutingControlStatesRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateRoutingControlStatesRequest) -> dict:
     out: dict = {}
     import capo_route53_recovery_cluster.types.update_routing_control_state_entries
 
     out["UpdateRoutingControlStateEntries"] = (
-        capo_route53_recovery_cluster.types.update_routing_control_state_entries.serialize_aws_json_1_0(
+        capo_route53_recovery_cluster.types.update_routing_control_state_entries._serialize_aws_json_1_0(
             value["update_routing_control_state_entries"]
         )
     )
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: UpdateRoutingControlStatesRequest) -> dict:
         import capo_route53_recovery_cluster.types.arns
 
         out["SafetyRulesToOverride"] = (
-            capo_route53_recovery_cluster.types.arns.serialize_aws_json_1_0(
+            capo_route53_recovery_cluster.types.arns._serialize_aws_json_1_0(
                 value["safety_rules_to_override"]
             )
         )

@@ -28,7 +28,7 @@ class VariablePaymentTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VariablePaymentTerm:
+def _deserialize_json(data: dict) -> VariablePaymentTerm:
     out: VariablePaymentTerm = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> VariablePaymentTerm:
     if data.get("type") is not None:
         import capo_marketplace_discovery.types.term_type
 
-        out["type"] = capo_marketplace_discovery.types.term_type.deserialize_json(
+        out["type"] = capo_marketplace_discovery.types.term_type._deserialize_json(
             data["type"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> VariablePaymentTerm:
         import capo_marketplace_discovery.types.variable_payment_request_approval_strategy_list
 
         out["payment_request_approval_strategies"] = (
-            capo_marketplace_discovery.types.variable_payment_request_approval_strategy_list.deserialize_json(
+            capo_marketplace_discovery.types.variable_payment_request_approval_strategy_list._deserialize_json(
                 data["paymentRequestApprovalStrategies"]
             )
         )

@@ -22,12 +22,12 @@ class ListFlywheelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFlywheelsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFlywheelsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.flywheel_filter
 
-        out["Filter"] = capo_comprehend.types.flywheel_filter.serialize_aws_json_1_1(
+        out["Filter"] = capo_comprehend.types.flywheel_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     if "next_token" in value:
@@ -38,12 +38,12 @@ def serialize_aws_json_1_1(value: ListFlywheelsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListFlywheelsRequest) -> dict:
+def _serialize_cbor(value: ListFlywheelsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.flywheel_filter
 
-        out["Filter"] = capo_comprehend.types.flywheel_filter.serialize_cbor(
+        out["Filter"] = capo_comprehend.types.flywheel_filter._serialize_cbor(
             value["filter"]
         )
     if "next_token" in value:

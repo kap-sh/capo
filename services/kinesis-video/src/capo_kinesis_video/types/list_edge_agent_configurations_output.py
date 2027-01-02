@@ -19,13 +19,13 @@ class ListEdgeAgentConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEdgeAgentConfigurationsOutput:
+def _deserialize_json(data: dict) -> ListEdgeAgentConfigurationsOutput:
     out: ListEdgeAgentConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("EdgeConfigs") is not None:
         import capo_kinesis_video.types.list_edge_agent_configurations_edge_config_list
 
         out["edge_configs"] = (
-            capo_kinesis_video.types.list_edge_agent_configurations_edge_config_list.deserialize_json(
+            capo_kinesis_video.types.list_edge_agent_configurations_edge_config_list._deserialize_json(
                 data["EdgeConfigs"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListEdgeAgentConfigurationsOutput:
     return out
 
 
-def redact_sensitive(value: ListEdgeAgentConfigurationsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListEdgeAgentConfigurationsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "edge_configs" in value:
         import capo_kinesis_video.types.list_edge_agent_configurations_edge_config_list
 
         out["edge_configs"] = (
-            capo_kinesis_video.types.list_edge_agent_configurations_edge_config_list.redact_sensitive(
+            capo_kinesis_video.types.list_edge_agent_configurations_edge_config_list._redact_sensitive(
                 value["edge_configs"]
             )
         )

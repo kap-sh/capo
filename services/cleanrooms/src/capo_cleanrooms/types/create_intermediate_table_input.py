@@ -35,7 +35,7 @@ class CreateIntermediateTableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntermediateTableInput) -> dict:
+def _serialize_json(value: CreateIntermediateTableInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: CreateIntermediateTableInput) -> dict:
     import capo_cleanrooms.types.population_analysis_configuration
 
     out["populationAnalysisConfiguration"] = (
-        capo_cleanrooms.types.population_analysis_configuration.serialize_json(
+        capo_cleanrooms.types.population_analysis_configuration._serialize_json(
             value["population_analysis_configuration"]
         )
     )
@@ -54,17 +54,17 @@ def serialize_json(value: CreateIntermediateTableInput) -> dict:
     if "tags" in value:
         import capo_cleanrooms.types.tag_map
 
-        out["tags"] = capo_cleanrooms.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanrooms.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateIntermediateTableInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIntermediateTableInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "population_analysis_configuration" in value:
         import capo_cleanrooms.types.population_analysis_configuration
 
         out["population_analysis_configuration"] = (
-            capo_cleanrooms.types.population_analysis_configuration.redact_sensitive(
+            capo_cleanrooms.types.population_analysis_configuration._redact_sensitive(
                 value["population_analysis_configuration"]
             )
         )

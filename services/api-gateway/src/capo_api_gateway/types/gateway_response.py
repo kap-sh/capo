@@ -31,13 +31,13 @@ class GatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GatewayResponse:
+def _deserialize_json(data: dict) -> GatewayResponse:
     out: GatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("responseType") is not None:
         import capo_api_gateway.types.gateway_response_type
 
         out["response_type"] = (
-            capo_api_gateway.types.gateway_response_type.deserialize_json(
+            capo_api_gateway.types.gateway_response_type._deserialize_json(
                 data["responseType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GatewayResponse:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["response_parameters"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_string._deserialize_json(
                 data["responseParameters"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GatewayResponse:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["response_templates"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_string._deserialize_json(
                 data["responseTemplates"]
             )
         )

@@ -36,7 +36,7 @@ EventSourceConfiguration: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventSourceConfiguration) -> dict:
+def _serialize_cbor(value: EventSourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EventSourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_cbor(value: EventSourceConfiguration) -> dict:
         import capo_eventbridgev2.types.aws_service_events_source_configuration
 
         return {
-            "AwsServiceEventsConfiguration": capo_eventbridgev2.types.aws_service_events_source_configuration.serialize_cbor(
+            "AwsServiceEventsConfiguration": capo_eventbridgev2.types.aws_service_events_source_configuration._serialize_cbor(
                 value["AwsServiceEventsConfiguration"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_cbor(value: EventSourceConfiguration) -> dict:
         import capo_eventbridgev2.types.partner_events_source_configuration
 
         return {
-            "PartnerEventsConfiguration": capo_eventbridgev2.types.partner_events_source_configuration.serialize_cbor(
+            "PartnerEventsConfiguration": capo_eventbridgev2.types.partner_events_source_configuration._serialize_cbor(
                 value["PartnerEventsConfiguration"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_cbor(value: EventSourceConfiguration) -> dict:
         import capo_eventbridgev2.types.webhook_events_source_configuration
 
         return {
-            "WebhookEventsConfiguration": capo_eventbridgev2.types.webhook_events_source_configuration.serialize_cbor(
+            "WebhookEventsConfiguration": capo_eventbridgev2.types.webhook_events_source_configuration._serialize_cbor(
                 value["WebhookEventsConfiguration"]
             )
         }
@@ -69,12 +69,12 @@ def serialize_cbor(value: EventSourceConfiguration) -> dict:
         raise SerializationError("EventSourceConfiguration: no variant present")
 
 
-def deserialize_cbor(data: dict) -> EventSourceConfiguration:
+def _deserialize_cbor(data: dict) -> EventSourceConfiguration:
     if data.get("AwsServiceEventsConfiguration") is not None:
         import capo_eventbridgev2.types.aws_service_events_source_configuration
 
         return {
-            "AwsServiceEventsConfiguration": capo_eventbridgev2.types.aws_service_events_source_configuration.deserialize_cbor(
+            "AwsServiceEventsConfiguration": capo_eventbridgev2.types.aws_service_events_source_configuration._deserialize_cbor(
                 data["AwsServiceEventsConfiguration"]
             )
         }
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> EventSourceConfiguration:
         import capo_eventbridgev2.types.partner_events_source_configuration
 
         return {
-            "PartnerEventsConfiguration": capo_eventbridgev2.types.partner_events_source_configuration.deserialize_cbor(
+            "PartnerEventsConfiguration": capo_eventbridgev2.types.partner_events_source_configuration._deserialize_cbor(
                 data["PartnerEventsConfiguration"]
             )
         }
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> EventSourceConfiguration:
         import capo_eventbridgev2.types.webhook_events_source_configuration
 
         return {
-            "WebhookEventsConfiguration": capo_eventbridgev2.types.webhook_events_source_configuration.deserialize_cbor(
+            "WebhookEventsConfiguration": capo_eventbridgev2.types.webhook_events_source_configuration._deserialize_cbor(
                 data["WebhookEventsConfiguration"]
             )
         }
@@ -105,13 +105,13 @@ def deserialize_cbor(data: dict) -> EventSourceConfiguration:
         )
 
 
-def redact_sensitive(value: EventSourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: EventSourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "AwsServiceEventsConfiguration" in value:
         import capo_eventbridgev2.types.aws_service_events_source_configuration
 
         out["AwsServiceEventsConfiguration"] = (
-            capo_eventbridgev2.types.aws_service_events_source_configuration.redact_sensitive(
+            capo_eventbridgev2.types.aws_service_events_source_configuration._redact_sensitive(
                 value["AwsServiceEventsConfiguration"]
             )
         )
@@ -119,7 +119,7 @@ def redact_sensitive(value: EventSourceConfiguration) -> dict[str, Any]:
         import capo_eventbridgev2.types.partner_events_source_configuration
 
         out["PartnerEventsConfiguration"] = (
-            capo_eventbridgev2.types.partner_events_source_configuration.redact_sensitive(
+            capo_eventbridgev2.types.partner_events_source_configuration._redact_sensitive(
                 value["PartnerEventsConfiguration"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: EventSourceConfiguration) -> dict[str, Any]:
         import capo_eventbridgev2.types.webhook_events_source_configuration
 
         out["WebhookEventsConfiguration"] = (
-            capo_eventbridgev2.types.webhook_events_source_configuration.redact_sensitive(
+            capo_eventbridgev2.types.webhook_events_source_configuration._redact_sensitive(
                 value["WebhookEventsConfiguration"]
             )
         )

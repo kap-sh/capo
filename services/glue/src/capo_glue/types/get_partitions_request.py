@@ -46,7 +46,7 @@ class GetPartitionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPartitionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetPartitionsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: GetPartitionsRequest) -> dict:
     if "segment" in value:
         import capo_glue.types.segment
 
-        out["Segment"] = capo_glue.types.segment.serialize_aws_json_1_1(
+        out["Segment"] = capo_glue.types.segment._serialize_aws_json_1_1(
             value["segment"]
         )
     if "max_results" in value:
@@ -71,13 +71,13 @@ def serialize_aws_json_1_1(value: GetPartitionsRequest) -> dict:
     if "query_as_of_time" in value:
         import capo_glue.types.timestamp
 
-        out["QueryAsOfTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["QueryAsOfTime"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["query_as_of_time"]
         )
     if "audit_context" in value:
         import capo_glue.types.audit_context
 
-        out["AuditContext"] = capo_glue.types.audit_context.serialize_aws_json_1_1(
+        out["AuditContext"] = capo_glue.types.audit_context._serialize_aws_json_1_1(
             value["audit_context"]
         )
     return out

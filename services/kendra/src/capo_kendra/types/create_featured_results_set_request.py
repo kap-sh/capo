@@ -43,7 +43,7 @@ class CreateFeaturedResultsSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFeaturedResultsSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFeaturedResultsSetRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     out["FeaturedResultsSetName"] = value["featured_results_set_name"]
@@ -55,26 +55,26 @@ def serialize_aws_json_1_1(value: CreateFeaturedResultsSetRequest) -> dict:
         import capo_kendra.types.featured_results_set_status
 
         out["Status"] = (
-            capo_kendra.types.featured_results_set_status.serialize_aws_json_1_1(
+            capo_kendra.types.featured_results_set_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
     if "query_texts" in value:
         import capo_kendra.types.query_text_list
 
-        out["QueryTexts"] = capo_kendra.types.query_text_list.serialize_aws_json_1_1(
+        out["QueryTexts"] = capo_kendra.types.query_text_list._serialize_aws_json_1_1(
             value["query_texts"]
         )
     if "featured_documents" in value:
         import capo_kendra.types.featured_document_list
 
         out["FeaturedDocuments"] = (
-            capo_kendra.types.featured_document_list.serialize_aws_json_1_1(
+            capo_kendra.types.featured_document_list._serialize_aws_json_1_1(
                 value["featured_documents"]
             )
         )
     if "tags" in value:
         import capo_kendra.types.tag_list
 
-        out["Tags"] = capo_kendra.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_kendra.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

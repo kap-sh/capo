@@ -10,9 +10,9 @@ PrincipalType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrincipalType) -> str:
+def _serialize_aws_json_1_1(value: PrincipalType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PrincipalType:
+def _deserialize_aws_json_1_1(data: str) -> PrincipalType:
     return cast(PrincipalType, data)

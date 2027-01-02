@@ -16,13 +16,13 @@ class GetDistributionBundlesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDistributionBundlesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetDistributionBundlesResult:
     out: GetDistributionBundlesResult = {}  # type: ignore[typeddict-item]
     if data.get("bundles") is not None:
         import capo_lightsail.types.distribution_bundle_list
 
         out["bundles"] = (
-            capo_lightsail.types.distribution_bundle_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.distribution_bundle_list._deserialize_aws_json_1_1(
                 data["bundles"]
             )
         )

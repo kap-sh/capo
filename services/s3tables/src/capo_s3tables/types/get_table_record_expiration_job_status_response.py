@@ -25,13 +25,13 @@ class GetTableRecordExpirationJobStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTableRecordExpirationJobStatusResponse:
+def _deserialize_json(data: dict) -> GetTableRecordExpirationJobStatusResponse:
     out: GetTableRecordExpirationJobStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_s3tables.types.table_record_expiration_job_status
 
         out["status"] = (
-            capo_s3tables.types.table_record_expiration_job_status.deserialize_json(
+            capo_s3tables.types.table_record_expiration_job_status._deserialize_json(
                 data["status"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> GetTableRecordExpirationJobStatusResponse:
         import capo_s3tables.types.table_record_expiration_job_metrics
 
         out["metrics"] = (
-            capo_s3tables.types.table_record_expiration_job_metrics.deserialize_json(
+            capo_s3tables.types.table_record_expiration_job_metrics._deserialize_json(
                 data["metrics"]
             )
         )

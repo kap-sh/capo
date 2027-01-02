@@ -28,7 +28,7 @@ VerificationDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VerificationDetails) -> dict:
+def _serialize_aws_json_1_0(value: VerificationDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VerificationDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: VerificationDetails) -> dict:
         import capo_partnercentral_account.types.business_verification_details
 
         return {
-            "BusinessVerificationDetails": capo_partnercentral_account.types.business_verification_details.serialize_aws_json_1_0(
+            "BusinessVerificationDetails": capo_partnercentral_account.types.business_verification_details._serialize_aws_json_1_0(
                 value["BusinessVerificationDetails"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: VerificationDetails) -> dict:
         import capo_partnercentral_account.types.registrant_verification_details
 
         return {
-            "RegistrantVerificationDetails": capo_partnercentral_account.types.registrant_verification_details.serialize_aws_json_1_0(
+            "RegistrantVerificationDetails": capo_partnercentral_account.types.registrant_verification_details._serialize_aws_json_1_0(
                 value["RegistrantVerificationDetails"]
             )
         }
@@ -53,13 +53,13 @@ def serialize_aws_json_1_0(value: VerificationDetails) -> dict:
         raise SerializationError("VerificationDetails: no variant present")
 
 
-def redact_sensitive(value: VerificationDetails) -> dict[str, Any]:
+def _redact_sensitive(value: VerificationDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "BusinessVerificationDetails" in value:
         import capo_partnercentral_account.types.business_verification_details
 
         out["BusinessVerificationDetails"] = (
-            capo_partnercentral_account.types.business_verification_details.redact_sensitive(
+            capo_partnercentral_account.types.business_verification_details._redact_sensitive(
                 value["BusinessVerificationDetails"]
             )
         )

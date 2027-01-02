@@ -21,12 +21,12 @@ class PredefinedLoadMetricSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredefinedLoadMetricSpecification) -> dict:
+def _serialize_aws_json_1_1(value: PredefinedLoadMetricSpecification) -> dict:
     out: dict = {}
     import capo_auto_scaling_plans.types.load_metric_type
 
     out["PredefinedLoadMetricType"] = (
-        capo_auto_scaling_plans.types.load_metric_type.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.load_metric_type._serialize_aws_json_1_1(
             value["predefined_load_metric_type"]
         )
     )
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(value: PredefinedLoadMetricSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PredefinedLoadMetricSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> PredefinedLoadMetricSpecification:
     out: PredefinedLoadMetricSpecification = {}  # type: ignore[typeddict-item]
     if data.get("PredefinedLoadMetricType") is not None:
         import capo_auto_scaling_plans.types.load_metric_type
 
         out["predefined_load_metric_type"] = (
-            capo_auto_scaling_plans.types.load_metric_type.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.load_metric_type._deserialize_aws_json_1_1(
                 data["PredefinedLoadMetricType"]
             )
         )

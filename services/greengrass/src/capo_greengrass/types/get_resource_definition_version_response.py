@@ -25,7 +25,7 @@ class GetResourceDefinitionVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceDefinitionVersionResponse:
+def _deserialize_json(data: dict) -> GetResourceDefinitionVersionResponse:
     out: GetResourceDefinitionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GetResourceDefinitionVersionResponse:
         import capo_greengrass.types.resource_definition_version
 
         out["definition"] = (
-            capo_greengrass.types.resource_definition_version.deserialize_json(
+            capo_greengrass.types.resource_definition_version._deserialize_json(
                 data["Definition"]
             )
         )

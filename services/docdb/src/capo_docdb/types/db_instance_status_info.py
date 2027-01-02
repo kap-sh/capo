@@ -23,7 +23,7 @@ class DBInstanceStatusInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstanceStatusInfo:
+def _deserialize_query(el: Element) -> DBInstanceStatusInfo:
     out: DBInstanceStatusInfo = {}  # type: ignore[typeddict-item]
     child_status_type = el.find("StatusType")
     if child_status_type is not None:

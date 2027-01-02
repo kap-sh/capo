@@ -45,7 +45,7 @@ class ScheduledInstanceAvailability(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ScheduledInstanceAvailability:
+def _deserialize_ec2_query(el: Element) -> ScheduledInstanceAvailability:
     out: ScheduledInstanceAvailability = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> ScheduledInstanceAvailability:
     if child_first_slot_start_time is not None:
         import capo_ec2.types.date_time
 
-        out["first_slot_start_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["first_slot_start_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_first_slot_start_time
         )
     child_hourly_price = el.find("hourlyPrice")
@@ -90,7 +90,7 @@ def deserialize_ec2_query(el: Element) -> ScheduledInstanceAvailability:
         import capo_ec2.types.scheduled_instance_recurrence
 
         out["recurrence"] = (
-            capo_ec2.types.scheduled_instance_recurrence.deserialize_ec2_query(
+            capo_ec2.types.scheduled_instance_recurrence._deserialize_ec2_query(
                 child_recurrence
             )
         )

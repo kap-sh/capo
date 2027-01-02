@@ -34,14 +34,14 @@ class OnDemandOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> OnDemandOptions:
+def _deserialize_ec2_query(el: Element) -> OnDemandOptions:
     out: OnDemandOptions = {}  # type: ignore[typeddict-item]
     child_allocation_strategy = el.find("allocationStrategy")
     if child_allocation_strategy is not None:
         import capo_ec2.types.fleet_on_demand_allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_ec2.types.fleet_on_demand_allocation_strategy.deserialize_ec2_query(
+            capo_ec2.types.fleet_on_demand_allocation_strategy._deserialize_ec2_query(
                 child_allocation_strategy
             )
         )
@@ -50,7 +50,7 @@ def deserialize_ec2_query(el: Element) -> OnDemandOptions:
         import capo_ec2.types.capacity_reservation_options
 
         out["capacity_reservation_options"] = (
-            capo_ec2.types.capacity_reservation_options.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_options._deserialize_ec2_query(
                 child_capacity_reservation_options
             )
         )

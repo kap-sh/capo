@@ -32,7 +32,7 @@ class UpdateWorkteamRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWorkteamRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateWorkteamRequest) -> dict:
     out: dict = {}
     if "workteam_name" in value:
         out["WorkteamName"] = value["workteam_name"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: UpdateWorkteamRequest) -> dict:
         import capo_sagemaker.types.member_definitions
 
         out["MemberDefinitions"] = (
-            capo_sagemaker.types.member_definitions.serialize_aws_json_1_1(
+            capo_sagemaker.types.member_definitions._serialize_aws_json_1_1(
                 value["member_definitions"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: UpdateWorkteamRequest) -> dict:
         import capo_sagemaker.types.notification_configuration
 
         out["NotificationConfiguration"] = (
-            capo_sagemaker.types.notification_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.notification_configuration._serialize_aws_json_1_1(
                 value["notification_configuration"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: UpdateWorkteamRequest) -> dict:
         import capo_sagemaker.types.worker_access_configuration
 
         out["WorkerAccessConfiguration"] = (
-            capo_sagemaker.types.worker_access_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.worker_access_configuration._serialize_aws_json_1_1(
                 value["worker_access_configuration"]
             )
         )

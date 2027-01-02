@@ -14,7 +14,7 @@ class UpdateDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateDomainResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateDomainResponse:
     out: UpdateDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainArn") is not None:
         out["domain_arn"] = data["DomainArn"]

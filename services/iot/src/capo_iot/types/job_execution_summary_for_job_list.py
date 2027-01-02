@@ -11,12 +11,12 @@ JobExecutionSummaryForJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> JobExecutionSummaryForJobList:
+def _deserialize_json(data: list) -> JobExecutionSummaryForJobList:
     import capo_iot.types.job_execution_summary_for_job
 
     out: JobExecutionSummaryForJobList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.job_execution_summary_for_job.deserialize_json(item))
+        out.append(capo_iot.types.job_execution_summary_for_job._deserialize_json(item))
     return out

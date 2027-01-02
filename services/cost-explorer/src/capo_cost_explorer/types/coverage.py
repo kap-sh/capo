@@ -22,13 +22,13 @@ class Coverage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Coverage:
+def _deserialize_aws_json_1_1(data: dict) -> Coverage:
     out: Coverage = {}  # type: ignore[typeddict-item]
     if data.get("CoverageHours") is not None:
         import capo_cost_explorer.types.coverage_hours
 
         out["coverage_hours"] = (
-            capo_cost_explorer.types.coverage_hours.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.coverage_hours._deserialize_aws_json_1_1(
                 data["CoverageHours"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> Coverage:
         import capo_cost_explorer.types.coverage_normalized_units
 
         out["coverage_normalized_units"] = (
-            capo_cost_explorer.types.coverage_normalized_units.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.coverage_normalized_units._deserialize_aws_json_1_1(
                 data["CoverageNormalizedUnits"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> Coverage:
         import capo_cost_explorer.types.coverage_cost
 
         out["coverage_cost"] = (
-            capo_cost_explorer.types.coverage_cost.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.coverage_cost._deserialize_aws_json_1_1(
                 data["CoverageCost"]
             )
         )

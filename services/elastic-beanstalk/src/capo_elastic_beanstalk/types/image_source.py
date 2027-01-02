@@ -16,7 +16,7 @@ class ImageSource(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ImageSource, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -24,7 +24,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Uri", str(value["uri"])))
 
 
-def deserialize_query(el: Element) -> ImageSource:
+def _deserialize_query(el: Element) -> ImageSource:
     out: ImageSource = {}  # type: ignore[typeddict-item]
     child_uri = el.find("Uri")
     if child_uri is not None:

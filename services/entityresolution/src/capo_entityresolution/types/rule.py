@@ -16,18 +16,18 @@ class Rule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Rule) -> dict:
+def _serialize_json(value: Rule) -> dict:
     out: dict = {}
     out["ruleName"] = value["rule_name"]
     import capo_entityresolution.types.matching_keys
 
-    out["matchingKeys"] = capo_entityresolution.types.matching_keys.serialize_json(
+    out["matchingKeys"] = capo_entityresolution.types.matching_keys._serialize_json(
         value["matching_keys"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Rule:
+def _deserialize_json(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("ruleName") is not None:
         out["rule_name"] = data["ruleName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> Rule:
         import capo_entityresolution.types.matching_keys
 
         out["matching_keys"] = (
-            capo_entityresolution.types.matching_keys.deserialize_json(
+            capo_entityresolution.types.matching_keys._deserialize_json(
                 data["matchingKeys"]
             )
         )

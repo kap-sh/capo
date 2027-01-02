@@ -37,7 +37,7 @@ class UpdateConfiguredTableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfiguredTableInput) -> dict:
+def _serialize_json(value: UpdateConfiguredTableInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -46,28 +46,28 @@ def serialize_json(value: UpdateConfiguredTableInput) -> dict:
     if "table_reference" in value:
         import capo_cleanrooms.types.table_reference
 
-        out["tableReference"] = capo_cleanrooms.types.table_reference.serialize_json(
+        out["tableReference"] = capo_cleanrooms.types.table_reference._serialize_json(
             value["table_reference"]
         )
     if "allowed_columns" in value:
         import capo_cleanrooms.types.allowed_column_list
 
         out["allowedColumns"] = (
-            capo_cleanrooms.types.allowed_column_list.serialize_json(
+            capo_cleanrooms.types.allowed_column_list._serialize_json(
                 value["allowed_columns"]
             )
         )
     if "analysis_method" in value:
         import capo_cleanrooms.types.analysis_method
 
-        out["analysisMethod"] = capo_cleanrooms.types.analysis_method.serialize_json(
+        out["analysisMethod"] = capo_cleanrooms.types.analysis_method._serialize_json(
             value["analysis_method"]
         )
     if "selected_analysis_methods" in value:
         import capo_cleanrooms.types.selected_analysis_methods
 
         out["selectedAnalysisMethods"] = (
-            capo_cleanrooms.types.selected_analysis_methods.serialize_json(
+            capo_cleanrooms.types.selected_analysis_methods._serialize_json(
                 value["selected_analysis_methods"]
             )
         )

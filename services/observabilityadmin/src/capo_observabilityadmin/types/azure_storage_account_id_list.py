@@ -11,9 +11,9 @@ AzureStorageAccountIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureStorageAccountIdList) -> list:
+def _serialize_json(value: AzureStorageAccountIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AzureStorageAccountIdList:
+def _deserialize_json(data: list) -> AzureStorageAccountIdList:
     return [item for item in data if item is not None]

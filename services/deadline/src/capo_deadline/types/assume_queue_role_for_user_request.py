@@ -17,6 +17,6 @@ class AssumeQueueRoleForUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssumeQueueRoleForUserRequest) -> dict:
+def _serialize_json(value: AssumeQueueRoleForUserRequest) -> dict:
     out: dict = {}
     return out

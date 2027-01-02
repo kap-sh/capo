@@ -19,7 +19,7 @@ class StopDeploymentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopDeploymentInput) -> dict:
+def _serialize_aws_json_1_1(value: StopDeploymentInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     if "auto_rollback_enabled" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: StopDeploymentInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopDeploymentInput) -> dict:
+def _serialize_cbor(value: StopDeploymentInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     if "auto_rollback_enabled" in value:

@@ -26,7 +26,7 @@ class CreateSourceRepositoryBranchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSourceRepositoryBranchResponse:
+def _deserialize_json(data: dict) -> CreateSourceRepositoryBranchResponse:
     out: CreateSourceRepositoryBranchResponse = {}  # type: ignore[typeddict-item]
     if data.get("ref") is not None:
         out["ref"] = data["ref"]

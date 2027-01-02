@@ -11,7 +11,7 @@ WhatsAppCallPermissionLimitList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WhatsAppCallPermissionLimitList:
+def _deserialize_json(data: list) -> WhatsAppCallPermissionLimitList:
     import capo_socialmessaging.types.whats_app_call_permission_limit
 
     out: WhatsAppCallPermissionLimitList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> WhatsAppCallPermissionLimitList:
         if item is None:
             continue
         out.append(
-            capo_socialmessaging.types.whats_app_call_permission_limit.deserialize_json(
+            capo_socialmessaging.types.whats_app_call_permission_limit._deserialize_json(
                 item
             )
         )

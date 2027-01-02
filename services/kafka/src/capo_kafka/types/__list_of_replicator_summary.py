@@ -11,12 +11,12 @@ __listOfReplicatorSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfReplicatorSummary:
+def _deserialize_json(data: list) -> __listOfReplicatorSummary:
     import capo_kafka.types.replicator_summary
 
     out: __listOfReplicatorSummary = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kafka.types.replicator_summary.deserialize_json(item))
+        out.append(capo_kafka.types.replicator_summary._deserialize_json(item))
     return out

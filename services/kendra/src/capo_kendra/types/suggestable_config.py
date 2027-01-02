@@ -19,7 +19,7 @@ class SuggestableConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SuggestableConfig) -> dict:
+def _serialize_aws_json_1_1(value: SuggestableConfig) -> dict:
     out: dict = {}
     if "attribute_name" in value:
         out["AttributeName"] = value["attribute_name"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: SuggestableConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SuggestableConfig:
+def _deserialize_aws_json_1_1(data: dict) -> SuggestableConfig:
     out: SuggestableConfig = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]

@@ -50,7 +50,7 @@ class GetNodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNodeOutput:
+def _deserialize_json(data: dict) -> GetNodeOutput:
     out: GetNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("ApplianceArn") is not None:
         out["appliance_arn"] = data["ApplianceArn"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> GetNodeOutput:
         import capo_backup_external.types.appliance_environment_type
 
         out["environment_type"] = (
-            capo_backup_external.types.appliance_environment_type.deserialize_json(
+            capo_backup_external.types.appliance_environment_type._deserialize_json(
                 data["EnvironmentType"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> GetNodeOutput:
         import capo_backup_external.types.node_management_status
 
         out["node_management_status"] = (
-            capo_backup_external.types.node_management_status.deserialize_json(
+            capo_backup_external.types.node_management_status._deserialize_json(
                 data["NodeManagementStatus"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> GetNodeOutput:
         import capo_backup_external.types.node_health_status
 
         out["health_status"] = (
-            capo_backup_external.types.node_health_status.deserialize_json(
+            capo_backup_external.types.node_health_status._deserialize_json(
                 data["HealthStatus"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> GetNodeOutput:
         import capo_backup_external.types.notification_list
 
         out["notifications"] = (
-            capo_backup_external.types.notification_list.deserialize_json(
+            capo_backup_external.types.notification_list._deserialize_json(
                 data["Notifications"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> GetNodeOutput:
         import capo_backup_external.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> GetNodeOutput:
         import capo_backup_external.types._prelude.timestamp
 
         out["deleted_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["DeletedAt"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> GetNodeOutput:
     if data.get("Tags") is not None:
         import capo_backup_external.types.aws_tag_map
 
-        out["tags"] = capo_backup_external.types.aws_tag_map.deserialize_json(
+        out["tags"] = capo_backup_external.types.aws_tag_map._deserialize_json(
             data["Tags"]
         )
     return out

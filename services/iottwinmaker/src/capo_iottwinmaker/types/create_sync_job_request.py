@@ -23,11 +23,11 @@ class CreateSyncJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSyncJobRequest) -> dict:
+def _serialize_json(value: CreateSyncJobRequest) -> dict:
     out: dict = {}
     out["syncRole"] = value["sync_role"]
     if "tags" in value:
         import capo_iottwinmaker.types.tag_map
 
-        out["tags"] = capo_iottwinmaker.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iottwinmaker.types.tag_map._serialize_json(value["tags"])
     return out

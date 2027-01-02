@@ -14,7 +14,7 @@ class StopCompilationJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopCompilationJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopCompilationJobRequest) -> dict:
     out: dict = {}
     if "compilation_job_name" in value:
         out["CompilationJobName"] = value["compilation_job_name"]

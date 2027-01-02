@@ -9,7 +9,7 @@ Protocols: TypeAlias = list["capo_global_accelerator.types.protocol.Protocol"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Protocols:
+def _deserialize_aws_json_1_1(data: list) -> Protocols:
     import capo_global_accelerator.types.protocol
 
     out: Protocols = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Protocols:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.protocol.deserialize_aws_json_1_1(item)
+            capo_global_accelerator.types.protocol._deserialize_aws_json_1_1(item)
         )
     return out

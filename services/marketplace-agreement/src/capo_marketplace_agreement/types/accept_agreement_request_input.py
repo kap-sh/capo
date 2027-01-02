@@ -21,14 +21,14 @@ class AcceptAgreementRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AcceptAgreementRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: AcceptAgreementRequestInput) -> dict:
     out: dict = {}
     out["agreementRequestId"] = value["agreement_request_id"]
     if "purchase_orders" in value:
         import capo_marketplace_agreement.types.purchase_orders
 
         out["purchaseOrders"] = (
-            capo_marketplace_agreement.types.purchase_orders.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.purchase_orders._serialize_aws_json_1_0(
                 value["purchase_orders"]
             )
         )
@@ -36,14 +36,14 @@ def serialize_aws_json_1_0(value: AcceptAgreementRequestInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptAgreementRequestInput) -> dict:
+def _serialize_cbor(value: AcceptAgreementRequestInput) -> dict:
     out: dict = {}
     out["agreementRequestId"] = value["agreement_request_id"]
     if "purchase_orders" in value:
         import capo_marketplace_agreement.types.purchase_orders
 
         out["purchaseOrders"] = (
-            capo_marketplace_agreement.types.purchase_orders.serialize_cbor(
+            capo_marketplace_agreement.types.purchase_orders._serialize_cbor(
                 value["purchase_orders"]
             )
         )

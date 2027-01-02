@@ -32,12 +32,12 @@ RecommendationResult: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationResult:
+def _deserialize_json(data: dict) -> RecommendationResult:
     if data.get("systemPromptRecommendationResult") is not None:
         import capo_bedrock_agentcore.types.system_prompt_recommendation_result
 
         return {
-            "systemPromptRecommendationResult": capo_bedrock_agentcore.types.system_prompt_recommendation_result.deserialize_json(
+            "systemPromptRecommendationResult": capo_bedrock_agentcore.types.system_prompt_recommendation_result._deserialize_json(
                 data["systemPromptRecommendationResult"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> RecommendationResult:
         import capo_bedrock_agentcore.types.tool_description_recommendation_result
 
         return {
-            "toolDescriptionRecommendationResult": capo_bedrock_agentcore.types.tool_description_recommendation_result.deserialize_json(
+            "toolDescriptionRecommendationResult": capo_bedrock_agentcore.types.tool_description_recommendation_result._deserialize_json(
                 data["toolDescriptionRecommendationResult"]
             )
         }
@@ -58,13 +58,13 @@ def deserialize_json(data: dict) -> RecommendationResult:
         raise DeserializationError("RecommendationResult: no recognized variant key")
 
 
-def redact_sensitive(value: RecommendationResult) -> dict[str, Any]:
+def _redact_sensitive(value: RecommendationResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "systemPromptRecommendationResult" in value:
         import capo_bedrock_agentcore.types.system_prompt_recommendation_result
 
         out["systemPromptRecommendationResult"] = (
-            capo_bedrock_agentcore.types.system_prompt_recommendation_result.redact_sensitive(
+            capo_bedrock_agentcore.types.system_prompt_recommendation_result._redact_sensitive(
                 value["systemPromptRecommendationResult"]
             )
         )
@@ -72,7 +72,7 @@ def redact_sensitive(value: RecommendationResult) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.tool_description_recommendation_result
 
         out["toolDescriptionRecommendationResult"] = (
-            capo_bedrock_agentcore.types.tool_description_recommendation_result.redact_sensitive(
+            capo_bedrock_agentcore.types.tool_description_recommendation_result._redact_sensitive(
                 value["toolDescriptionRecommendationResult"]
             )
         )

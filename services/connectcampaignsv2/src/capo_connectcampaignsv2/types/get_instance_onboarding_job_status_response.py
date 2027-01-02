@@ -15,13 +15,13 @@ class GetInstanceOnboardingJobStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInstanceOnboardingJobStatusResponse:
+def _deserialize_json(data: dict) -> GetInstanceOnboardingJobStatusResponse:
     out: GetInstanceOnboardingJobStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectInstanceOnboardingJobStatus") is not None:
         import capo_connectcampaignsv2.types.instance_onboarding_job_status
 
         out["connect_instance_onboarding_job_status"] = (
-            capo_connectcampaignsv2.types.instance_onboarding_job_status.deserialize_json(
+            capo_connectcampaignsv2.types.instance_onboarding_job_status._deserialize_json(
                 data["connectInstanceOnboardingJobStatus"]
             )
         )

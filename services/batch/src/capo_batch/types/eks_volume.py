@@ -28,62 +28,62 @@ class EksVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksVolume) -> dict:
+def _serialize_json(value: EksVolume) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "host_path" in value:
         import capo_batch.types.eks_host_path
 
-        out["hostPath"] = capo_batch.types.eks_host_path.serialize_json(
+        out["hostPath"] = capo_batch.types.eks_host_path._serialize_json(
             value["host_path"]
         )
     if "empty_dir" in value:
         import capo_batch.types.eks_empty_dir
 
-        out["emptyDir"] = capo_batch.types.eks_empty_dir.serialize_json(
+        out["emptyDir"] = capo_batch.types.eks_empty_dir._serialize_json(
             value["empty_dir"]
         )
     if "secret" in value:
         import capo_batch.types.eks_secret
 
-        out["secret"] = capo_batch.types.eks_secret.serialize_json(value["secret"])
+        out["secret"] = capo_batch.types.eks_secret._serialize_json(value["secret"])
     if "persistent_volume_claim" in value:
         import capo_batch.types.eks_persistent_volume_claim
 
         out["persistentVolumeClaim"] = (
-            capo_batch.types.eks_persistent_volume_claim.serialize_json(
+            capo_batch.types.eks_persistent_volume_claim._serialize_json(
                 value["persistent_volume_claim"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksVolume:
+def _deserialize_json(data: dict) -> EksVolume:
     out: EksVolume = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("hostPath") is not None:
         import capo_batch.types.eks_host_path
 
-        out["host_path"] = capo_batch.types.eks_host_path.deserialize_json(
+        out["host_path"] = capo_batch.types.eks_host_path._deserialize_json(
             data["hostPath"]
         )
     if data.get("emptyDir") is not None:
         import capo_batch.types.eks_empty_dir
 
-        out["empty_dir"] = capo_batch.types.eks_empty_dir.deserialize_json(
+        out["empty_dir"] = capo_batch.types.eks_empty_dir._deserialize_json(
             data["emptyDir"]
         )
     if data.get("secret") is not None:
         import capo_batch.types.eks_secret
 
-        out["secret"] = capo_batch.types.eks_secret.deserialize_json(data["secret"])
+        out["secret"] = capo_batch.types.eks_secret._deserialize_json(data["secret"])
     if data.get("persistentVolumeClaim") is not None:
         import capo_batch.types.eks_persistent_volume_claim
 
         out["persistent_volume_claim"] = (
-            capo_batch.types.eks_persistent_volume_claim.deserialize_json(
+            capo_batch.types.eks_persistent_volume_claim._deserialize_json(
                 data["persistentVolumeClaim"]
             )
         )

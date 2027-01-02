@@ -14,23 +14,23 @@ class SnapshotFileGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotFileGroup) -> dict:
+def _serialize_json(value: SnapshotFileGroup) -> dict:
     out: dict = {}
     if "files" in value:
         import capo_quicksight.types.snapshot_file_list
 
-        out["Files"] = capo_quicksight.types.snapshot_file_list.serialize_json(
+        out["Files"] = capo_quicksight.types.snapshot_file_list._serialize_json(
             value["files"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SnapshotFileGroup:
+def _deserialize_json(data: dict) -> SnapshotFileGroup:
     out: SnapshotFileGroup = {}  # type: ignore[typeddict-item]
     if data.get("Files") is not None:
         import capo_quicksight.types.snapshot_file_list
 
-        out["files"] = capo_quicksight.types.snapshot_file_list.deserialize_json(
+        out["files"] = capo_quicksight.types.snapshot_file_list._deserialize_json(
             data["Files"]
         )
     return out

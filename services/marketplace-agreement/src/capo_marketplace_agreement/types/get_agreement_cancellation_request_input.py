@@ -17,7 +17,7 @@ class GetAgreementCancellationRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAgreementCancellationRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: GetAgreementCancellationRequestInput) -> dict:
     out: dict = {}
     out["agreementCancellationRequestId"] = value["agreement_cancellation_request_id"]
     out["agreementId"] = value["agreement_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: GetAgreementCancellationRequestInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAgreementCancellationRequestInput) -> dict:
+def _serialize_cbor(value: GetAgreementCancellationRequestInput) -> dict:
     out: dict = {}
     out["agreementCancellationRequestId"] = value["agreement_cancellation_request_id"]
     out["agreementId"] = value["agreement_id"]

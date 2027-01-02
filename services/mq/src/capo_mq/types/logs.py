@@ -16,7 +16,7 @@ class Logs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Logs) -> dict:
+def _serialize_json(value: Logs) -> dict:
     out: dict = {}
     if "audit" in value:
         out["audit"] = value["audit"]
@@ -25,7 +25,7 @@ def serialize_json(value: Logs) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Logs:
+def _deserialize_json(data: dict) -> Logs:
     out: Logs = {}  # type: ignore[typeddict-item]
     if data.get("audit") is not None:
         out["audit"] = data["audit"]

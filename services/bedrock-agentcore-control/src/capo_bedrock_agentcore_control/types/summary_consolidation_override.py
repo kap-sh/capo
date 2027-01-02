@@ -16,7 +16,7 @@ class SummaryConsolidationOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SummaryConsolidationOverride:
+def _deserialize_json(data: dict) -> SummaryConsolidationOverride:
     out: SummaryConsolidationOverride = {}  # type: ignore[typeddict-item]
     if data.get("appendToPrompt") is not None:
         out["append_to_prompt"] = data["appendToPrompt"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> SummaryConsolidationOverride:
     return out
 
 
-def redact_sensitive(value: SummaryConsolidationOverride) -> dict[str, Any]:
+def _redact_sensitive(value: SummaryConsolidationOverride) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "append_to_prompt" in value:
         out["append_to_prompt"] = "*** Sensitive Data Redacted ***"

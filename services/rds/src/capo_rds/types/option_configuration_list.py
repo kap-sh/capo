@@ -11,7 +11,7 @@ OptionConfigurationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: OptionConfigurationList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.option_configuration
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.option_configuration.serialize_query(
+        capo_rds.types.option_configuration._serialize_query(
             item, pairs, f"{prefix}.OptionConfiguration.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: OptionConfigurationList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.option_configuration
@@ -34,14 +34,14 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.option_configuration.serialize_query(
+        capo_rds.types.option_configuration._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def redact_sensitive(value: OptionConfigurationList) -> list[Any]:
+def _redact_sensitive(value: OptionConfigurationList) -> list[Any]:
     import capo_rds.types.option_configuration
 
     return [
-        capo_rds.types.option_configuration.redact_sensitive(item) for item in value
+        capo_rds.types.option_configuration._redact_sensitive(item) for item in value
     ]

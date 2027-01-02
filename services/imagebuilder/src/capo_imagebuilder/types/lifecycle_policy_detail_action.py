@@ -19,12 +19,12 @@ class LifecyclePolicyDetailAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyDetailAction) -> dict:
+def _serialize_json(value: LifecyclePolicyDetailAction) -> dict:
     out: dict = {}
     import capo_imagebuilder.types.lifecycle_policy_detail_action_type
 
     out["type"] = (
-        capo_imagebuilder.types.lifecycle_policy_detail_action_type.serialize_json(
+        capo_imagebuilder.types.lifecycle_policy_detail_action_type._serialize_json(
             value["type"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: LifecyclePolicyDetailAction) -> dict:
         import capo_imagebuilder.types.lifecycle_policy_detail_action_include_resources
 
         out["includeResources"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_action_include_resources.serialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_action_include_resources._serialize_json(
                 value["include_resources"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LifecyclePolicyDetailAction:
+def _deserialize_json(data: dict) -> LifecyclePolicyDetailAction:
     out: LifecyclePolicyDetailAction = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_imagebuilder.types.lifecycle_policy_detail_action_type
 
         out["type"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_action_type.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_action_type._deserialize_json(
                 data["type"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> LifecyclePolicyDetailAction:
         import capo_imagebuilder.types.lifecycle_policy_detail_action_include_resources
 
         out["include_resources"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_action_include_resources.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_action_include_resources._deserialize_json(
                 data["includeResources"]
             )
         )

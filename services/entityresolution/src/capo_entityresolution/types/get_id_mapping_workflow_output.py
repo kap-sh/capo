@@ -54,7 +54,7 @@ class GetIdMappingWorkflowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIdMappingWorkflowOutput:
+def _deserialize_json(data: dict) -> GetIdMappingWorkflowOutput:
     out: GetIdMappingWorkflowOutput = {}  # type: ignore[typeddict-item]
     if data.get("workflowName") is not None:
         out["workflow_name"] = data["workflowName"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetIdMappingWorkflowOutput:
         import capo_entityresolution.types.id_mapping_workflow_input_source_config
 
         out["input_source_config"] = (
-            capo_entityresolution.types.id_mapping_workflow_input_source_config.deserialize_json(
+            capo_entityresolution.types.id_mapping_workflow_input_source_config._deserialize_json(
                 data["inputSourceConfig"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GetIdMappingWorkflowOutput:
         import capo_entityresolution.types.id_mapping_workflow_output_source_config
 
         out["output_source_config"] = (
-            capo_entityresolution.types.id_mapping_workflow_output_source_config.deserialize_json(
+            capo_entityresolution.types.id_mapping_workflow_output_source_config._deserialize_json(
                 data["outputSourceConfig"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetIdMappingWorkflowOutput:
         import capo_entityresolution.types.id_mapping_techniques
 
         out["id_mapping_techniques"] = (
-            capo_entityresolution.types.id_mapping_techniques.deserialize_json(
+            capo_entityresolution.types.id_mapping_techniques._deserialize_json(
                 data["idMappingTechniques"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> GetIdMappingWorkflowOutput:
         import capo_entityresolution.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> GetIdMappingWorkflowOutput:
         import capo_entityresolution.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> GetIdMappingWorkflowOutput:
         import capo_entityresolution.types.id_mapping_incremental_run_config
 
         out["incremental_run_config"] = (
-            capo_entityresolution.types.id_mapping_incremental_run_config.deserialize_json(
+            capo_entityresolution.types.id_mapping_incremental_run_config._deserialize_json(
                 data["incrementalRunConfig"]
             )
         )
@@ -135,5 +135,7 @@ def deserialize_json(data: dict) -> GetIdMappingWorkflowOutput:
     if data.get("tags") is not None:
         import capo_entityresolution.types.tag_map
 
-        out["tags"] = capo_entityresolution.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_entityresolution.types.tag_map._deserialize_json(
+            data["tags"]
+        )
     return out

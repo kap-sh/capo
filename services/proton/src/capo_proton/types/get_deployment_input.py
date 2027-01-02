@@ -23,7 +23,7 @@ class GetDeploymentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetDeploymentInput) -> dict:
+def _serialize_aws_json_1_0(value: GetDeploymentInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "environment_name" in value:

@@ -9,9 +9,9 @@ MethodType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MethodType) -> str:
+def _serialize_json(value: MethodType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MethodType:
+def _deserialize_json(data: str) -> MethodType:
     return cast(MethodType, data)

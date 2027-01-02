@@ -16,7 +16,7 @@ class WorkspaceConfigurationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkspaceConfigurationStatus:
+def _deserialize_json(data: dict) -> WorkspaceConfigurationStatus:
     out: WorkspaceConfigurationStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
         out["status_code"] = data["statusCode"]

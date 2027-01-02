@@ -14,7 +14,7 @@ class PositionalAccuracy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PositionalAccuracy) -> dict:
+def _serialize_json(value: PositionalAccuracy) -> dict:
     out: dict = {}
     out["Horizontal"] = (
         "NaN"
@@ -28,7 +28,7 @@ def serialize_json(value: PositionalAccuracy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PositionalAccuracy:
+def _deserialize_json(data: dict) -> PositionalAccuracy:
     out: PositionalAccuracy = {}  # type: ignore[typeddict-item]
     if data.get("Horizontal") is not None:
         out["horizontal"] = float(data["Horizontal"])
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> PositionalAccuracy:
     return out
 
 
-def redact_sensitive(value: PositionalAccuracy) -> dict[str, Any]:
+def _redact_sensitive(value: PositionalAccuracy) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "horizontal" in value:
         out["horizontal"] = "*** Sensitive Data Redacted ***"

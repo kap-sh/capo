@@ -16,12 +16,12 @@ class AudioEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AudioEvent:
+def _deserialize_json(data: dict) -> AudioEvent:
     out: AudioEvent = {}  # type: ignore[typeddict-item]
     return out
 
 
-def deserialize_event_json(message: Message) -> AudioEvent:
+def _deserialize_event_json(message: Message) -> AudioEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: AudioEvent = {}  # type: ignore[typeddict-item]

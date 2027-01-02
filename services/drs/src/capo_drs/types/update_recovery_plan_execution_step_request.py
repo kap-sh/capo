@@ -27,7 +27,7 @@ class UpdateRecoveryPlanExecutionStepRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecoveryPlanExecutionStepRequest) -> dict:
+def _serialize_json(value: UpdateRecoveryPlanExecutionStepRequest) -> dict:
     out: dict = {}
     out["recoveryPlanExecutionStepArn"] = value["recovery_plan_execution_step_arn"]
     if "status" in value:
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateRecoveryPlanExecutionStepRequest) -> dict:
     if "servers" in value:
         import capo_drs.types.recovery_plan_servers
 
-        out["servers"] = capo_drs.types.recovery_plan_servers.serialize_json(
+        out["servers"] = capo_drs.types.recovery_plan_servers._serialize_json(
             value["servers"]
         )
     if "wait_duration_minutes" in value:

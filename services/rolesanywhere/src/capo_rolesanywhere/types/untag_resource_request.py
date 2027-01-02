@@ -17,23 +17,23 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceRequest) -> dict:
+def _serialize_json(value: UntagResourceRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_rolesanywhere.types.tag_key_list
 
-    out["tagKeys"] = capo_rolesanywhere.types.tag_key_list.serialize_json(
+    out["tagKeys"] = capo_rolesanywhere.types.tag_key_list._serialize_json(
         value["tag_keys"]
     )
     return out
 
 
-def redact_sensitive(value: UntagResourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UntagResourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tag_keys" in value:
         import capo_rolesanywhere.types.tag_key_list
 
-        out["tag_keys"] = capo_rolesanywhere.types.tag_key_list.redact_sensitive(
+        out["tag_keys"] = capo_rolesanywhere.types.tag_key_list._redact_sensitive(
             value["tag_keys"]
         )
     return out

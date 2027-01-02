@@ -29,12 +29,12 @@ class PassthroughSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PassthroughSettings) -> dict:
+def _serialize_json(value: PassthroughSettings) -> dict:
     out: dict = {}
     if "frame_control" in value:
         import capo_mediaconvert.types.frame_control
 
-        out["frameControl"] = capo_mediaconvert.types.frame_control.serialize_json(
+        out["frameControl"] = capo_mediaconvert.types.frame_control._serialize_json(
             value["frame_control"]
         )
     if "gops_per_segment" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: PassthroughSettings) -> dict:
         import capo_mediaconvert.types.passthrough_segmentation_mode
 
         out["segmentationMode"] = (
-            capo_mediaconvert.types.passthrough_segmentation_mode.serialize_json(
+            capo_mediaconvert.types.passthrough_segmentation_mode._serialize_json(
                 value["segmentation_mode"]
             )
         )
@@ -51,19 +51,19 @@ def serialize_json(value: PassthroughSettings) -> dict:
         import capo_mediaconvert.types.video_selector_mode
 
         out["videoSelectorMode"] = (
-            capo_mediaconvert.types.video_selector_mode.serialize_json(
+            capo_mediaconvert.types.video_selector_mode._serialize_json(
                 value["video_selector_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PassthroughSettings:
+def _deserialize_json(data: dict) -> PassthroughSettings:
     out: PassthroughSettings = {}  # type: ignore[typeddict-item]
     if data.get("frameControl") is not None:
         import capo_mediaconvert.types.frame_control
 
-        out["frame_control"] = capo_mediaconvert.types.frame_control.deserialize_json(
+        out["frame_control"] = capo_mediaconvert.types.frame_control._deserialize_json(
             data["frameControl"]
         )
     if data.get("gopsPerSegment") is not None:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> PassthroughSettings:
         import capo_mediaconvert.types.passthrough_segmentation_mode
 
         out["segmentation_mode"] = (
-            capo_mediaconvert.types.passthrough_segmentation_mode.deserialize_json(
+            capo_mediaconvert.types.passthrough_segmentation_mode._deserialize_json(
                 data["segmentationMode"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> PassthroughSettings:
         import capo_mediaconvert.types.video_selector_mode
 
         out["video_selector_mode"] = (
-            capo_mediaconvert.types.video_selector_mode.deserialize_json(
+            capo_mediaconvert.types.video_selector_mode._deserialize_json(
                 data["videoSelectorMode"]
             )
         )

@@ -26,13 +26,13 @@ class DescribeImportTasksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImportTasksRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeImportTasksRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_application_discovery_service.types.describe_import_tasks_filter_list
 
         out["filters"] = (
-            capo_application_discovery_service.types.describe_import_tasks_filter_list.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.describe_import_tasks_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

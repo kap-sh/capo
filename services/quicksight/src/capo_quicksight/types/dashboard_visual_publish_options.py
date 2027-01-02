@@ -16,26 +16,26 @@ class DashboardVisualPublishOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardVisualPublishOptions) -> dict:
+def _serialize_json(value: DashboardVisualPublishOptions) -> dict:
     out: dict = {}
     if "export_hidden_fields_option" in value:
         import capo_quicksight.types.export_hidden_fields_option
 
         out["ExportHiddenFieldsOption"] = (
-            capo_quicksight.types.export_hidden_fields_option.serialize_json(
+            capo_quicksight.types.export_hidden_fields_option._serialize_json(
                 value["export_hidden_fields_option"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DashboardVisualPublishOptions:
+def _deserialize_json(data: dict) -> DashboardVisualPublishOptions:
     out: DashboardVisualPublishOptions = {}  # type: ignore[typeddict-item]
     if data.get("ExportHiddenFieldsOption") is not None:
         import capo_quicksight.types.export_hidden_fields_option
 
         out["export_hidden_fields_option"] = (
-            capo_quicksight.types.export_hidden_fields_option.deserialize_json(
+            capo_quicksight.types.export_hidden_fields_option._deserialize_json(
                 data["ExportHiddenFieldsOption"]
             )
         )

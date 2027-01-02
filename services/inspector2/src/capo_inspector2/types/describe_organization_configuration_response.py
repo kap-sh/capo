@@ -16,12 +16,12 @@ class DescribeOrganizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
     out: DescribeOrganizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("autoEnable") is not None:
         import capo_inspector2.types.auto_enable
 
-        out["auto_enable"] = capo_inspector2.types.auto_enable.deserialize_json(
+        out["auto_enable"] = capo_inspector2.types.auto_enable._deserialize_json(
             data["autoEnable"]
         )
     if data.get("maxAccountLimitReached") is not None:

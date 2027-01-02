@@ -21,28 +21,28 @@ class JobManifestSpec(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobManifestSpec, parent: Element, tag: str) -> None:
+def _serialize_xml(value: JobManifestSpec, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.job_manifest_format
 
-    capo_s3_control.types.job_manifest_format.serialize_xml(
+    capo_s3_control.types.job_manifest_format._serialize_xml(
         value["format"], el, "Format"
     )
     if "fields" in value:
         import capo_s3_control.types.job_manifest_field_list
 
-        capo_s3_control.types.job_manifest_field_list.serialize_xml(
+        capo_s3_control.types.job_manifest_field_list._serialize_xml(
             value["fields"], el, "Fields"
         )
 
 
-def deserialize_xml(el: Element) -> JobManifestSpec:
+def _deserialize_xml(el: Element) -> JobManifestSpec:
     out: JobManifestSpec = {}  # type: ignore[typeddict-item]
     child_format = el.find("Format")
     if child_format is not None:
         import capo_s3_control.types.job_manifest_format
 
-        out["format"] = capo_s3_control.types.job_manifest_format.deserialize_xml(
+        out["format"] = capo_s3_control.types.job_manifest_format._deserialize_xml(
             child_format
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_xml(el: Element) -> JobManifestSpec:
     if child_fields is not None:
         import capo_s3_control.types.job_manifest_field_list
 
-        out["fields"] = capo_s3_control.types.job_manifest_field_list.deserialize_xml(
+        out["fields"] = capo_s3_control.types.job_manifest_field_list._deserialize_xml(
             child_fields
         )
     return out

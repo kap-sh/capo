@@ -22,15 +22,17 @@ class ListDaemonsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDaemonsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDaemonsRequest) -> dict:
     out: dict = {}
     if "cluster_arn" in value:
         out["clusterArn"] = value["cluster_arn"]
     if "capacity_provider_arns" in value:
         import capo_ecs.types.string_list
 
-        out["capacityProviderArns"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
-            value["capacity_provider_arns"]
+        out["capacityProviderArns"] = (
+            capo_ecs.types.string_list._serialize_aws_json_1_1(
+                value["capacity_provider_arns"]
+            )
         )
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

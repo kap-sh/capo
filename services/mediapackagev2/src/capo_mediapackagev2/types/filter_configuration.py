@@ -30,7 +30,7 @@ class FilterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterConfiguration) -> dict:
+def _serialize_json(value: FilterConfiguration) -> dict:
     out: dict = {}
     if "manifest_filter" in value:
         out["ManifestFilter"] = value["manifest_filter"]
@@ -39,13 +39,13 @@ def serialize_json(value: FilterConfiguration) -> dict:
     if "start" in value:
         import capo_mediapackagev2.types._prelude.timestamp
 
-        out["Start"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
+        out["Start"] = capo_mediapackagev2.types._prelude.timestamp._serialize_json(
             value["start"]
         )
     if "end" in value:
         import capo_mediapackagev2.types._prelude.timestamp
 
-        out["End"] = capo_mediapackagev2.types._prelude.timestamp.serialize_json(
+        out["End"] = capo_mediapackagev2.types._prelude.timestamp._serialize_json(
             value["end"]
         )
     if "time_delay_seconds" in value:
@@ -54,7 +54,7 @@ def serialize_json(value: FilterConfiguration) -> dict:
         import capo_mediapackagev2.types._prelude.timestamp
 
         out["ClipStartTime"] = (
-            capo_mediapackagev2.types._prelude.timestamp.serialize_json(
+            capo_mediapackagev2.types._prelude.timestamp._serialize_json(
                 value["clip_start_time"]
             )
         )
@@ -62,14 +62,14 @@ def serialize_json(value: FilterConfiguration) -> dict:
         import capo_mediapackagev2.types.multiview_filter_configuration
 
         out["Multiview"] = (
-            capo_mediapackagev2.types.multiview_filter_configuration.serialize_json(
+            capo_mediapackagev2.types.multiview_filter_configuration._serialize_json(
                 value["multiview"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterConfiguration:
+def _deserialize_json(data: dict) -> FilterConfiguration:
     out: FilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestFilter") is not None:
         out["manifest_filter"] = data["ManifestFilter"]
@@ -78,13 +78,13 @@ def deserialize_json(data: dict) -> FilterConfiguration:
     if data.get("Start") is not None:
         import capo_mediapackagev2.types._prelude.timestamp
 
-        out["start"] = capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+        out["start"] = capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
             data["Start"]
         )
     if data.get("End") is not None:
         import capo_mediapackagev2.types._prelude.timestamp
 
-        out["end"] = capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+        out["end"] = capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
             data["End"]
         )
     if data.get("TimeDelaySeconds") is not None:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> FilterConfiguration:
         import capo_mediapackagev2.types._prelude.timestamp
 
         out["clip_start_time"] = (
-            capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
                 data["ClipStartTime"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> FilterConfiguration:
         import capo_mediapackagev2.types.multiview_filter_configuration
 
         out["multiview"] = (
-            capo_mediapackagev2.types.multiview_filter_configuration.deserialize_json(
+            capo_mediapackagev2.types.multiview_filter_configuration._deserialize_json(
                 data["Multiview"]
             )
         )

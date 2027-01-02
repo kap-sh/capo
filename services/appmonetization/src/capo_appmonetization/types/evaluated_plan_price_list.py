@@ -11,7 +11,7 @@ EvaluatedPlanPriceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluatedPlanPriceList:
+def _deserialize_json(data: list) -> EvaluatedPlanPriceList:
     import capo_appmonetization.types.evaluated_plan_price
 
     out: EvaluatedPlanPriceList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EvaluatedPlanPriceList:
         if item is None:
             continue
         out.append(
-            capo_appmonetization.types.evaluated_plan_price.deserialize_json(item)
+            capo_appmonetization.types.evaluated_plan_price._deserialize_json(item)
         )
     return out

@@ -9,5 +9,5 @@ ConsistencyLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsistencyLevel) -> str:
+def _serialize_json(value: ConsistencyLevel) -> str:
     return value

@@ -22,7 +22,7 @@ class DisableUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisableUserRequest) -> dict:
+def _serialize_json(value: DisableUserRequest) -> dict:
     out: dict = {}
     out["SAMAccountName"] = value["sam_account_name"]
     if "client_token" in value:

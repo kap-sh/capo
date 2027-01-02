@@ -9,12 +9,12 @@ OverrideHours: TypeAlias = list["capo_connect.types.override_hour.OverrideHour"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OverrideHours:
+def _deserialize_json(data: list) -> OverrideHours:
     import capo_connect.types.override_hour
 
     out: OverrideHours = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.override_hour.deserialize_json(item))
+        out.append(capo_connect.types.override_hour._deserialize_json(item))
     return out

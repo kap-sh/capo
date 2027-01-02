@@ -23,7 +23,7 @@ class RStudioServerProDomainSettingsForUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RStudioServerProDomainSettingsForUpdate) -> dict:
+def _serialize_aws_json_1_1(value: RStudioServerProDomainSettingsForUpdate) -> dict:
     out: dict = {}
     if "domain_execution_role_arn" in value:
         out["DomainExecutionRoleArn"] = value["domain_execution_role_arn"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: RStudioServerProDomainSettingsForUpdate) -> di
         import capo_sagemaker.types.resource_spec
 
         out["DefaultResourceSpec"] = (
-            capo_sagemaker.types.resource_spec.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._serialize_aws_json_1_1(
                 value["default_resource_spec"]
             )
         )

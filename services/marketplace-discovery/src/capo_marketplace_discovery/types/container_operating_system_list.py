@@ -11,7 +11,7 @@ ContainerOperatingSystemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContainerOperatingSystemList:
+def _deserialize_json(data: list) -> ContainerOperatingSystemList:
     import capo_marketplace_discovery.types.container_operating_system
 
     out: ContainerOperatingSystemList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ContainerOperatingSystemList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.container_operating_system.deserialize_json(
+            capo_marketplace_discovery.types.container_operating_system._deserialize_json(
                 item
             )
         )

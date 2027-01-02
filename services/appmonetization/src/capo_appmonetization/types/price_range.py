@@ -18,18 +18,18 @@ class PriceRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PriceRange:
+def _deserialize_json(data: dict) -> PriceRange:
     out: PriceRange = {}  # type: ignore[typeddict-item]
     if data.get("low") is not None:
         import capo_appmonetization.types.price
 
-        out["low"] = capo_appmonetization.types.price.deserialize_json(data["low"])
+        out["low"] = capo_appmonetization.types.price._deserialize_json(data["low"])
     else:
         raise DeserializationError("PriceRange.low required")
     if data.get("high") is not None:
         import capo_appmonetization.types.price
 
-        out["high"] = capo_appmonetization.types.price.deserialize_json(data["high"])
+        out["high"] = capo_appmonetization.types.price._deserialize_json(data["high"])
     else:
         raise DeserializationError("PriceRange.high required")
     return out

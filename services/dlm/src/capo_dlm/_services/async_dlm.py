@@ -153,7 +153,7 @@ class AsyncDLMClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncDLMClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -273,7 +273,7 @@ class AsyncDLMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLifecyclePolicy")
         )
         input_: capo_dlm.types.create_lifecycle_policy_request.CreateLifecyclePolicyRequest = {}
@@ -349,7 +349,7 @@ class AsyncDLMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLifecyclePolicy")
         )
         input_: capo_dlm.types.delete_lifecycle_policy_request.DeleteLifecyclePolicyRequest = {
@@ -422,7 +422,7 @@ class AsyncDLMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLifecyclePolicies")
         )
         input_: capo_dlm.types.get_lifecycle_policies_request.GetLifecyclePoliciesRequest = {}
@@ -482,7 +482,7 @@ class AsyncDLMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLifecyclePolicy")
         )
         input_: capo_dlm.types.get_lifecycle_policy_request.GetLifecyclePolicyRequest = {
@@ -531,7 +531,7 @@ class AsyncDLMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_dlm.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -582,7 +582,7 @@ class AsyncDLMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_dlm.types.tag_resource_request.TagResourceRequest = {
@@ -635,7 +635,7 @@ class AsyncDLMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_dlm.types.untag_resource_request.UntagResourceRequest = {
@@ -728,7 +728,7 @@ class AsyncDLMClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLifecyclePolicy")
         )
         input_: capo_dlm.types.update_lifecycle_policy_request.UpdateLifecyclePolicyRequest = {

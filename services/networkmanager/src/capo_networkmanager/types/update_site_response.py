@@ -14,19 +14,19 @@ class UpdateSiteResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSiteResponse:
+def _deserialize_json(data: dict) -> UpdateSiteResponse:
     out: UpdateSiteResponse = {}  # type: ignore[typeddict-item]
     if data.get("Site") is not None:
         import capo_networkmanager.types.site
 
-        out["site"] = capo_networkmanager.types.site.deserialize_json(data["Site"])
+        out["site"] = capo_networkmanager.types.site._deserialize_json(data["Site"])
     return out
 
 
-def redact_sensitive(value: UpdateSiteResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSiteResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "site" in value:
         import capo_networkmanager.types.site
 
-        out["site"] = capo_networkmanager.types.site.redact_sensitive(value["site"])
+        out["site"] = capo_networkmanager.types.site._redact_sensitive(value["site"])
     return out

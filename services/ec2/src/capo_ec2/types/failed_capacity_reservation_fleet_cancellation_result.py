@@ -23,7 +23,7 @@ class FailedCapacityReservationFleetCancellationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> FailedCapacityReservationFleetCancellationResult:
     out: FailedCapacityReservationFleetCancellationResult = {}  # type: ignore[typeddict-item]
@@ -39,7 +39,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.cancel_capacity_reservation_fleet_error
 
         out["cancel_capacity_reservation_fleet_error"] = (
-            capo_ec2.types.cancel_capacity_reservation_fleet_error.deserialize_ec2_query(
+            capo_ec2.types.cancel_capacity_reservation_fleet_error._deserialize_ec2_query(
                 child_cancel_capacity_reservation_fleet_error
             )
         )

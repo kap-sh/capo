@@ -14,7 +14,7 @@ class DeleteEndpointPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteEndpointPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteEndpointPolicyRequest) -> dict:
     out: dict = {}
     if "endpoint_name" in value:
         out["EndpointName"] = value["endpoint_name"]

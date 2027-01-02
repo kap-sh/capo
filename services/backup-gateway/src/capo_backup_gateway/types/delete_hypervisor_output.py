@@ -14,7 +14,7 @@ class DeleteHypervisorOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteHypervisorOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteHypervisorOutput:
     out: DeleteHypervisorOutput = {}  # type: ignore[typeddict-item]
     if data.get("HypervisorArn") is not None:
         out["hypervisor_arn"] = data["HypervisorArn"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteHypervisorOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteHypervisorOutput:
+def _deserialize_cbor(data: dict) -> DeleteHypervisorOutput:
     out: DeleteHypervisorOutput = {}  # type: ignore[typeddict-item]
     if data.get("HypervisorArn") is not None:
         out["hypervisor_arn"] = data["HypervisorArn"]

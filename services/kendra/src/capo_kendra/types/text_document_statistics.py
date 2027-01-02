@@ -19,7 +19,7 @@ class TextDocumentStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TextDocumentStatistics:
+def _deserialize_aws_json_1_1(data: dict) -> TextDocumentStatistics:
     out: TextDocumentStatistics = {}  # type: ignore[typeddict-item]
     if data.get("IndexedTextDocumentsCount") is not None:
         out["indexed_text_documents_count"] = data["IndexedTextDocumentsCount"]

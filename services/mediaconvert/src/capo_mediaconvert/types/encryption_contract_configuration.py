@@ -21,13 +21,13 @@ class EncryptionContractConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionContractConfiguration) -> dict:
+def _serialize_json(value: EncryptionContractConfiguration) -> dict:
     out: dict = {}
     if "speke_audio_preset" in value:
         import capo_mediaconvert.types.preset_speke20_audio
 
         out["spekeAudioPreset"] = (
-            capo_mediaconvert.types.preset_speke20_audio.serialize_json(
+            capo_mediaconvert.types.preset_speke20_audio._serialize_json(
                 value["speke_audio_preset"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: EncryptionContractConfiguration) -> dict:
         import capo_mediaconvert.types.preset_speke20_video
 
         out["spekeVideoPreset"] = (
-            capo_mediaconvert.types.preset_speke20_video.serialize_json(
+            capo_mediaconvert.types.preset_speke20_video._serialize_json(
                 value["speke_video_preset"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionContractConfiguration:
+def _deserialize_json(data: dict) -> EncryptionContractConfiguration:
     out: EncryptionContractConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("spekeAudioPreset") is not None:
         import capo_mediaconvert.types.preset_speke20_audio
 
         out["speke_audio_preset"] = (
-            capo_mediaconvert.types.preset_speke20_audio.deserialize_json(
+            capo_mediaconvert.types.preset_speke20_audio._deserialize_json(
                 data["spekeAudioPreset"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> EncryptionContractConfiguration:
         import capo_mediaconvert.types.preset_speke20_video
 
         out["speke_video_preset"] = (
-            capo_mediaconvert.types.preset_speke20_video.deserialize_json(
+            capo_mediaconvert.types.preset_speke20_video._deserialize_json(
                 data["spekeVideoPreset"]
             )
         )

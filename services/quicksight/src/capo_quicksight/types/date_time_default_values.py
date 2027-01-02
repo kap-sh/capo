@@ -26,13 +26,13 @@ class DateTimeDefaultValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateTimeDefaultValues) -> dict:
+def _serialize_json(value: DateTimeDefaultValues) -> dict:
     out: dict = {}
     if "dynamic_value" in value:
         import capo_quicksight.types.dynamic_default_value
 
         out["DynamicValue"] = (
-            capo_quicksight.types.dynamic_default_value.serialize_json(
+            capo_quicksight.types.dynamic_default_value._serialize_json(
                 value["dynamic_value"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: DateTimeDefaultValues) -> dict:
         import capo_quicksight.types.date_time_default_value_list
 
         out["StaticValues"] = (
-            capo_quicksight.types.date_time_default_value_list.serialize_json(
+            capo_quicksight.types.date_time_default_value_list._serialize_json(
                 value["static_values"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: DateTimeDefaultValues) -> dict:
         import capo_quicksight.types.rolling_date_configuration
 
         out["RollingDate"] = (
-            capo_quicksight.types.rolling_date_configuration.serialize_json(
+            capo_quicksight.types.rolling_date_configuration._serialize_json(
                 value["rolling_date"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DateTimeDefaultValues:
+def _deserialize_json(data: dict) -> DateTimeDefaultValues:
     out: DateTimeDefaultValues = {}  # type: ignore[typeddict-item]
     if data.get("DynamicValue") is not None:
         import capo_quicksight.types.dynamic_default_value
 
         out["dynamic_value"] = (
-            capo_quicksight.types.dynamic_default_value.deserialize_json(
+            capo_quicksight.types.dynamic_default_value._deserialize_json(
                 data["DynamicValue"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DateTimeDefaultValues:
         import capo_quicksight.types.date_time_default_value_list
 
         out["static_values"] = (
-            capo_quicksight.types.date_time_default_value_list.deserialize_json(
+            capo_quicksight.types.date_time_default_value_list._deserialize_json(
                 data["StaticValues"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_json(data: dict) -> DateTimeDefaultValues:
         import capo_quicksight.types.rolling_date_configuration
 
         out["rolling_date"] = (
-            capo_quicksight.types.rolling_date_configuration.deserialize_json(
+            capo_quicksight.types.rolling_date_configuration._deserialize_json(
                 data["RollingDate"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DateTimeDefaultValues) -> dict[str, Any]:
+def _redact_sensitive(value: DateTimeDefaultValues) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "static_values" in value:
         import capo_quicksight.types.date_time_default_value_list
 
         out["static_values"] = (
-            capo_quicksight.types.date_time_default_value_list.redact_sensitive(
+            capo_quicksight.types.date_time_default_value_list._redact_sensitive(
                 value["static_values"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: DateTimeDefaultValues) -> dict[str, Any]:
         import capo_quicksight.types.rolling_date_configuration
 
         out["rolling_date"] = (
-            capo_quicksight.types.rolling_date_configuration.redact_sensitive(
+            capo_quicksight.types.rolling_date_configuration._redact_sensitive(
                 value["rolling_date"]
             )
         )

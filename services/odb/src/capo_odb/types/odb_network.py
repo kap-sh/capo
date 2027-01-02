@@ -67,7 +67,7 @@ class OdbNetwork(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OdbNetwork:
+def _deserialize_aws_json_1_0(data: dict) -> OdbNetwork:
     out: OdbNetwork = {}  # type: ignore[typeddict-item]
     if data.get("odbNetworkId") is not None:
         out["odb_network_id"] = data["odbNetworkId"]
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> OdbNetwork:
     if data.get("status") is not None:
         import capo_odb.types.resource_status
 
-        out["status"] = capo_odb.types.resource_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.resource_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_0(data: dict) -> OdbNetwork:
     if data.get("peeredCidrs") is not None:
         import capo_odb.types.string_list
 
-        out["peered_cidrs"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["peered_cidrs"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["peeredCidrs"]
         )
     if data.get("ociNetworkAnchorId") is not None:
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_0(data: dict) -> OdbNetwork:
         import capo_odb.types.oci_dns_forwarding_config_list
 
         out["oci_dns_forwarding_configs"] = (
-            capo_odb.types.oci_dns_forwarding_config_list.deserialize_aws_json_1_0(
+            capo_odb.types.oci_dns_forwarding_config_list._deserialize_aws_json_1_0(
                 data["ociDnsForwardingConfigs"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_0(data: dict) -> OdbNetwork:
         import capo_odb.types.managed_services
 
         out["managed_services"] = (
-            capo_odb.types.managed_services.deserialize_aws_json_1_0(
+            capo_odb.types.managed_services._deserialize_aws_json_1_0(
                 data["managedServices"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_0(data: dict) -> OdbNetwork:
         import capo_odb.types.resource_id_list
 
         out["ec2_placement_group_ids"] = (
-            capo_odb.types.resource_id_list.deserialize_aws_json_1_0(
+            capo_odb.types.resource_id_list._deserialize_aws_json_1_0(
                 data["ec2PlacementGroupIds"]
             )
         )

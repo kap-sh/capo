@@ -23,11 +23,11 @@ class CreateKxChangesetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKxChangesetRequest) -> dict:
+def _serialize_json(value: CreateKxChangesetRequest) -> dict:
     out: dict = {}
     import capo_finspace.types.change_requests
 
-    out["changeRequests"] = capo_finspace.types.change_requests.serialize_json(
+    out["changeRequests"] = capo_finspace.types.change_requests._serialize_json(
         value["change_requests"]
     )
     out["clientToken"] = value["client_token"]

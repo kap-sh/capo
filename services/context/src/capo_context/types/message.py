@@ -17,16 +17,16 @@ class Message(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Message) -> dict:
+def _serialize_cbor(value: Message) -> dict:
     out: dict = {}
     import capo_context.types.message_role
 
-    out["role"] = capo_context.types.message_role.serialize_cbor(value["role"])
+    out["role"] = capo_context.types.message_role._serialize_cbor(value["role"])
     out["content"] = value["content"]
     return out
 
 
-def redact_sensitive(value: Message) -> dict[str, Any]:
+def _redact_sensitive(value: Message) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

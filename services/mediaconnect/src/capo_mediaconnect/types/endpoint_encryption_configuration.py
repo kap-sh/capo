@@ -28,7 +28,7 @@ EndpointEncryptionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointEncryptionConfiguration) -> dict:
+def _serialize_json(value: EndpointEncryptionConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EndpointEncryptionConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: EndpointEncryptionConfiguration) -> dict:
         import capo_mediaconnect.types.secrets_manager_endpoint_encryption_configuration
 
         return {
-            "secretsManager": capo_mediaconnect.types.secrets_manager_endpoint_encryption_configuration.serialize_json(
+            "secretsManager": capo_mediaconnect.types.secrets_manager_endpoint_encryption_configuration._serialize_json(
                 value["SecretsManager"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: EndpointEncryptionConfiguration) -> dict:
         import capo_mediaconnect.types.automatic_endpoint_encryption_configuration
 
         return {
-            "automatic": capo_mediaconnect.types.automatic_endpoint_encryption_configuration.serialize_json(
+            "automatic": capo_mediaconnect.types.automatic_endpoint_encryption_configuration._serialize_json(
                 value["Automatic"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: EndpointEncryptionConfiguration) -> dict:
         raise SerializationError("EndpointEncryptionConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> EndpointEncryptionConfiguration:
+def _deserialize_json(data: dict) -> EndpointEncryptionConfiguration:
     if data.get("secretsManager") is not None:
         import capo_mediaconnect.types.secrets_manager_endpoint_encryption_configuration
 
         return {
-            "SecretsManager": capo_mediaconnect.types.secrets_manager_endpoint_encryption_configuration.deserialize_json(
+            "SecretsManager": capo_mediaconnect.types.secrets_manager_endpoint_encryption_configuration._deserialize_json(
                 data["secretsManager"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> EndpointEncryptionConfiguration:
         import capo_mediaconnect.types.automatic_endpoint_encryption_configuration
 
         return {
-            "Automatic": capo_mediaconnect.types.automatic_endpoint_encryption_configuration.deserialize_json(
+            "Automatic": capo_mediaconnect.types.automatic_endpoint_encryption_configuration._deserialize_json(
                 data["automatic"]
             )
         }

@@ -6,7 +6,7 @@ Row: TypeAlias = dict["str", "str"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Row:
+def _deserialize_cbor(data: dict) -> Row:
     out: Row = {}
     for key, value in data.items():
         if value is None:

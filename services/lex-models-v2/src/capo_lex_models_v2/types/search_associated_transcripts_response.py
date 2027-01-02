@@ -33,7 +33,7 @@ class SearchAssociatedTranscriptsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchAssociatedTranscriptsResponse:
+def _deserialize_json(data: dict) -> SearchAssociatedTranscriptsResponse:
     out: SearchAssociatedTranscriptsResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> SearchAssociatedTranscriptsResponse:
         import capo_lex_models_v2.types.associated_transcript_list
 
         out["associated_transcripts"] = (
-            capo_lex_models_v2.types.associated_transcript_list.deserialize_json(
+            capo_lex_models_v2.types.associated_transcript_list._deserialize_json(
                 data["associatedTranscripts"]
             )
         )

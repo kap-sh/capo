@@ -24,51 +24,51 @@ class EventDimensions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventDimensions) -> dict:
+def _serialize_json(value: EventDimensions) -> dict:
     out: dict = {}
     if "attributes" in value:
         import capo_pinpoint.types.map_of_attribute_dimension
 
         out["Attributes"] = (
-            capo_pinpoint.types.map_of_attribute_dimension.serialize_json(
+            capo_pinpoint.types.map_of_attribute_dimension._serialize_json(
                 value["attributes"]
             )
         )
     if "event_type" in value:
         import capo_pinpoint.types.set_dimension
 
-        out["EventType"] = capo_pinpoint.types.set_dimension.serialize_json(
+        out["EventType"] = capo_pinpoint.types.set_dimension._serialize_json(
             value["event_type"]
         )
     if "metrics" in value:
         import capo_pinpoint.types.map_of_metric_dimension
 
-        out["Metrics"] = capo_pinpoint.types.map_of_metric_dimension.serialize_json(
+        out["Metrics"] = capo_pinpoint.types.map_of_metric_dimension._serialize_json(
             value["metrics"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EventDimensions:
+def _deserialize_json(data: dict) -> EventDimensions:
     out: EventDimensions = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_pinpoint.types.map_of_attribute_dimension
 
         out["attributes"] = (
-            capo_pinpoint.types.map_of_attribute_dimension.deserialize_json(
+            capo_pinpoint.types.map_of_attribute_dimension._deserialize_json(
                 data["Attributes"]
             )
         )
     if data.get("EventType") is not None:
         import capo_pinpoint.types.set_dimension
 
-        out["event_type"] = capo_pinpoint.types.set_dimension.deserialize_json(
+        out["event_type"] = capo_pinpoint.types.set_dimension._deserialize_json(
             data["EventType"]
         )
     if data.get("Metrics") is not None:
         import capo_pinpoint.types.map_of_metric_dimension
 
-        out["metrics"] = capo_pinpoint.types.map_of_metric_dimension.deserialize_json(
+        out["metrics"] = capo_pinpoint.types.map_of_metric_dimension._deserialize_json(
             data["Metrics"]
         )
     return out

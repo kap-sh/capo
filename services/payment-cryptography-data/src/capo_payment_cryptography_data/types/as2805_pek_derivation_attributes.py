@@ -17,7 +17,7 @@ class As2805PekDerivationAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: As2805PekDerivationAttributes) -> dict:
+def _serialize_json(value: As2805PekDerivationAttributes) -> dict:
     out: dict = {}
     out["SystemTraceAuditNumber"] = value["system_trace_audit_number"]
     out["TransactionAmount"] = value["transaction_amount"]

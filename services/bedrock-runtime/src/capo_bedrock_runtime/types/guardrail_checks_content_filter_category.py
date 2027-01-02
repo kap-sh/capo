@@ -13,9 +13,9 @@ GuardrailChecksContentFilterCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksContentFilterCategory) -> str:
+def _serialize_json(value: GuardrailChecksContentFilterCategory) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GuardrailChecksContentFilterCategory:
+def _deserialize_json(data: str) -> GuardrailChecksContentFilterCategory:
     return cast(GuardrailChecksContentFilterCategory, data)

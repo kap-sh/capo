@@ -9,5 +9,5 @@ FailureHandlingPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FailureHandlingPolicy:
+def _deserialize_json(data: str) -> FailureHandlingPolicy:
     return cast(FailureHandlingPolicy, data)

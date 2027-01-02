@@ -26,12 +26,12 @@ class DomainUnitPolicyGrantPrincipal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainUnitPolicyGrantPrincipal) -> dict:
+def _serialize_json(value: DomainUnitPolicyGrantPrincipal) -> dict:
     out: dict = {}
     import capo_datazone.types.domain_unit_designation
 
     out["domainUnitDesignation"] = (
-        capo_datazone.types.domain_unit_designation.serialize_json(
+        capo_datazone.types.domain_unit_designation._serialize_json(
             value["domain_unit_designation"]
         )
     )
@@ -41,20 +41,20 @@ def serialize_json(value: DomainUnitPolicyGrantPrincipal) -> dict:
         import capo_datazone.types.domain_unit_grant_filter
 
         out["domainUnitGrantFilter"] = (
-            capo_datazone.types.domain_unit_grant_filter.serialize_json(
+            capo_datazone.types.domain_unit_grant_filter._serialize_json(
                 value["domain_unit_grant_filter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DomainUnitPolicyGrantPrincipal:
+def _deserialize_json(data: dict) -> DomainUnitPolicyGrantPrincipal:
     out: DomainUnitPolicyGrantPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("domainUnitDesignation") is not None:
         import capo_datazone.types.domain_unit_designation
 
         out["domain_unit_designation"] = (
-            capo_datazone.types.domain_unit_designation.deserialize_json(
+            capo_datazone.types.domain_unit_designation._deserialize_json(
                 data["domainUnitDesignation"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> DomainUnitPolicyGrantPrincipal:
         import capo_datazone.types.domain_unit_grant_filter
 
         out["domain_unit_grant_filter"] = (
-            capo_datazone.types.domain_unit_grant_filter.deserialize_json(
+            capo_datazone.types.domain_unit_grant_filter._deserialize_json(
                 data["domainUnitGrantFilter"]
             )
         )

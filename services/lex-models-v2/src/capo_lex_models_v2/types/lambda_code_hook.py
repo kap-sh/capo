@@ -19,14 +19,14 @@ class LambdaCodeHook(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaCodeHook) -> dict:
+def _serialize_json(value: LambdaCodeHook) -> dict:
     out: dict = {}
     out["lambdaARN"] = value["lambda_arn"]
     out["codeHookInterfaceVersion"] = value["code_hook_interface_version"]
     return out
 
 
-def deserialize_json(data: dict) -> LambdaCodeHook:
+def _deserialize_json(data: dict) -> LambdaCodeHook:
     out: LambdaCodeHook = {}  # type: ignore[typeddict-item]
     if data.get("lambdaARN") is not None:
         out["lambda_arn"] = data["lambdaARN"]

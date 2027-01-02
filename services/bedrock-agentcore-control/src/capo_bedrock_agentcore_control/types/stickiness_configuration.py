@@ -23,7 +23,7 @@ class StickinessConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StickinessConfiguration) -> dict:
+def _serialize_json(value: StickinessConfiguration) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "timeout" in value:
@@ -32,14 +32,14 @@ def serialize_json(value: StickinessConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.composite_identifier_list
 
         out["compositeIdentifier"] = (
-            capo_bedrock_agentcore_control.types.composite_identifier_list.serialize_json(
+            capo_bedrock_agentcore_control.types.composite_identifier_list._serialize_json(
                 value["composite_identifier"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StickinessConfiguration:
+def _deserialize_json(data: dict) -> StickinessConfiguration:
     out: StickinessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> StickinessConfiguration:
         import capo_bedrock_agentcore_control.types.composite_identifier_list
 
         out["composite_identifier"] = (
-            capo_bedrock_agentcore_control.types.composite_identifier_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.composite_identifier_list._deserialize_json(
                 data["compositeIdentifier"]
             )
         )

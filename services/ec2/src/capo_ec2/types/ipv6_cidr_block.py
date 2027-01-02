@@ -16,7 +16,7 @@ class Ipv6CidrBlock(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Ipv6CidrBlock:
+def _deserialize_ec2_query(el: Element) -> Ipv6CidrBlock:
     out: Ipv6CidrBlock = {}  # type: ignore[typeddict-item]
     child_ipv6_cidr_block = el.find("ipv6CidrBlock")
     if child_ipv6_cidr_block is not None:

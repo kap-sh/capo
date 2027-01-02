@@ -14,13 +14,13 @@ class VectorAttributeDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VectorAttributeDefinition) -> dict:
+def _serialize_aws_json_1_0(value: VectorAttributeDefinition) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> VectorAttributeDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> VectorAttributeDefinition:
     out: VectorAttributeDefinition = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]

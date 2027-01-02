@@ -20,19 +20,19 @@ class ToolSpec(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolSpec) -> dict:
+def _serialize_json(value: ToolSpec) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["description"] = value["description"]
     import capo_nova_act.types.tool_input_schema
 
-    out["inputSchema"] = capo_nova_act.types.tool_input_schema.serialize_json(
+    out["inputSchema"] = capo_nova_act.types.tool_input_schema._serialize_json(
         value["input_schema"]
     )
     return out
 
 
-def redact_sensitive(value: ToolSpec) -> dict[str, Any]:
+def _redact_sensitive(value: ToolSpec) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

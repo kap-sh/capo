@@ -26,12 +26,12 @@ class UpdateProtectedJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProtectedJobInput) -> dict:
+def _serialize_json(value: UpdateProtectedJobInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.target_protected_job_status
 
     out["targetStatus"] = (
-        capo_cleanrooms.types.target_protected_job_status.serialize_json(
+        capo_cleanrooms.types.target_protected_job_status._serialize_json(
             value["target_status"]
         )
     )

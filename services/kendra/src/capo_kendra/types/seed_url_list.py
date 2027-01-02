@@ -9,9 +9,9 @@ SeedUrlList: TypeAlias = list["capo_kendra.types.seed_url.SeedUrl"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SeedUrlList) -> list:
+def _serialize_aws_json_1_1(value: SeedUrlList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> SeedUrlList:
+def _deserialize_aws_json_1_1(data: list) -> SeedUrlList:
     return [item for item in data if item is not None]

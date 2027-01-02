@@ -9,9 +9,9 @@ BudgetActionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BudgetActionType) -> str:
+def _serialize_json(value: BudgetActionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BudgetActionType:
+def _deserialize_json(data: str) -> BudgetActionType:
     return cast(BudgetActionType, data)

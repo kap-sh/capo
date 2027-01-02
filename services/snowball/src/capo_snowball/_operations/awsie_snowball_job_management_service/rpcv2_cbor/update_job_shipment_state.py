@@ -29,11 +29,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidJobStateException":
-            raise capo_snowball.errors.invalid_job_state_exception.InvalidJobStateException.from_cbor(
+            raise capo_snowball.errors.invalid_job_state_exception.InvalidJobStateException._from_cbor(
                 data, message, response=response
             )
         case "InvalidResourceException":
-            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException.from_cbor(
+            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -103,7 +103,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_snowball.types.update_job_shipment_state_request.serialize_cbor(input_)
+        capo_snowball.types.update_job_shipment_state_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

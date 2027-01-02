@@ -11,12 +11,12 @@ SnapmirrorRelationshipFilters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapmirrorRelationshipFilters) -> list:
+def _serialize_aws_json_1_1(value: SnapmirrorRelationshipFilters) -> list:
     import capo_fsx.types.snapmirror_relationship_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_fsx.types.snapmirror_relationship_filter.serialize_aws_json_1_1(item)
+            capo_fsx.types.snapmirror_relationship_filter._serialize_aws_json_1_1(item)
         )
     return out

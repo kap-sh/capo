@@ -41,7 +41,7 @@ class StandardsSubscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StandardsSubscription:
+def _deserialize_json(data: dict) -> StandardsSubscription:
     out: StandardsSubscription = {}  # type: ignore[typeddict-item]
     if data.get("StandardsSubscriptionArn") is not None:
         out["standards_subscription_arn"] = data["StandardsSubscriptionArn"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> StandardsSubscription:
         import capo_securityhub.types.standards_input_parameter_map
 
         out["standards_input"] = (
-            capo_securityhub.types.standards_input_parameter_map.deserialize_json(
+            capo_securityhub.types.standards_input_parameter_map._deserialize_json(
                 data["StandardsInput"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> StandardsSubscription:
         import capo_securityhub.types.standards_status
 
         out["standards_status"] = (
-            capo_securityhub.types.standards_status.deserialize_json(
+            capo_securityhub.types.standards_status._deserialize_json(
                 data["StandardsStatus"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> StandardsSubscription:
         import capo_securityhub.types.standards_controls_updatable
 
         out["standards_controls_updatable"] = (
-            capo_securityhub.types.standards_controls_updatable.deserialize_json(
+            capo_securityhub.types.standards_controls_updatable._deserialize_json(
                 data["StandardsControlsUpdatable"]
             )
         )
@@ -75,14 +75,14 @@ def deserialize_json(data: dict) -> StandardsSubscription:
         import capo_securityhub.types.standards_status_reason
 
         out["standards_status_reason"] = (
-            capo_securityhub.types.standards_status_reason.deserialize_json(
+            capo_securityhub.types.standards_status_reason._deserialize_json(
                 data["StandardsStatusReason"]
             )
         )
     if data.get("Provider") is not None:
         import capo_securityhub.types.standards_provider
 
-        out["provider"] = capo_securityhub.types.standards_provider.deserialize_json(
+        out["provider"] = capo_securityhub.types.standards_provider._deserialize_json(
             data["Provider"]
         )
     return out

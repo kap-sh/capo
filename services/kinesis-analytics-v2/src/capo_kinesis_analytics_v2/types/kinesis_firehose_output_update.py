@@ -14,7 +14,7 @@ class KinesisFirehoseOutputUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KinesisFirehoseOutputUpdate) -> dict:
+def _serialize_aws_json_1_1(value: KinesisFirehoseOutputUpdate) -> dict:
     out: dict = {}
     out["ResourceARNUpdate"] = value["resource_arn_update"]
     return out

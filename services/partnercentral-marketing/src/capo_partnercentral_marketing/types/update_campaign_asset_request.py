@@ -47,11 +47,11 @@ class UpdateCampaignAssetRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateCampaignAssetRequest) -> dict:
+def _serialize_cbor(value: UpdateCampaignAssetRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_marketing.types.catalog
 
-    out["Catalog"] = capo_partnercentral_marketing.types.catalog.serialize_cbor(
+    out["Catalog"] = capo_partnercentral_marketing.types.catalog._serialize_cbor(
         value["catalog"]
     )
     out["CampaignIdentifier"] = value["campaign_identifier"]
@@ -60,7 +60,7 @@ def serialize_cbor(value: UpdateCampaignAssetRequest) -> dict:
         import capo_partnercentral_marketing.types.field_value_input_list
 
         out["FieldValues"] = (
-            capo_partnercentral_marketing.types.field_value_input_list.serialize_cbor(
+            capo_partnercentral_marketing.types.field_value_input_list._serialize_cbor(
                 value["field_values"]
             )
         )
@@ -69,14 +69,14 @@ def serialize_cbor(value: UpdateCampaignAssetRequest) -> dict:
     if "send_mode" in value:
         import capo_partnercentral_marketing.types.send_mode
 
-        out["SendMode"] = capo_partnercentral_marketing.types.send_mode.serialize_cbor(
+        out["SendMode"] = capo_partnercentral_marketing.types.send_mode._serialize_cbor(
             value["send_mode"]
         )
     if "scheduled_send_at" in value:
         import capo_partnercentral_marketing.types.timestamp
 
         out["ScheduledSendAt"] = (
-            capo_partnercentral_marketing.types.timestamp.serialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._serialize_cbor(
                 value["scheduled_send_at"]
             )
         )
@@ -85,13 +85,13 @@ def serialize_cbor(value: UpdateCampaignAssetRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateCampaignAssetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCampaignAssetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_values" in value:
         import capo_partnercentral_marketing.types.field_value_input_list
 
         out["field_values"] = (
-            capo_partnercentral_marketing.types.field_value_input_list.redact_sensitive(
+            capo_partnercentral_marketing.types.field_value_input_list._redact_sensitive(
                 value["field_values"]
             )
         )

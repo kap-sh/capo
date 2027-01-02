@@ -43,7 +43,7 @@ class AnomalyMonitor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnomalyMonitor) -> dict:
+def _serialize_aws_json_1_1(value: AnomalyMonitor) -> dict:
     out: dict = {}
     if "monitor_arn" in value:
         out["MonitorArn"] = value["monitor_arn"]
@@ -56,14 +56,14 @@ def serialize_aws_json_1_1(value: AnomalyMonitor) -> dict:
         out["LastEvaluatedDate"] = value["last_evaluated_date"]
     import capo_cost_explorer.types.monitor_type
 
-    out["MonitorType"] = capo_cost_explorer.types.monitor_type.serialize_aws_json_1_1(
+    out["MonitorType"] = capo_cost_explorer.types.monitor_type._serialize_aws_json_1_1(
         value["monitor_type"]
     )
     if "monitor_dimension" in value:
         import capo_cost_explorer.types.monitor_dimension
 
         out["MonitorDimension"] = (
-            capo_cost_explorer.types.monitor_dimension.serialize_aws_json_1_1(
+            capo_cost_explorer.types.monitor_dimension._serialize_aws_json_1_1(
                 value["monitor_dimension"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: AnomalyMonitor) -> dict:
         import capo_cost_explorer.types.expression
 
         out["MonitorSpecification"] = (
-            capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+            capo_cost_explorer.types.expression._serialize_aws_json_1_1(
                 value["monitor_specification"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: AnomalyMonitor) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AnomalyMonitor:
+def _deserialize_aws_json_1_1(data: dict) -> AnomalyMonitor:
     out: AnomalyMonitor = {}  # type: ignore[typeddict-item]
     if data.get("MonitorArn") is not None:
         out["monitor_arn"] = data["MonitorArn"]
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnomalyMonitor:
         import capo_cost_explorer.types.monitor_type
 
         out["monitor_type"] = (
-            capo_cost_explorer.types.monitor_type.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.monitor_type._deserialize_aws_json_1_1(
                 data["MonitorType"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnomalyMonitor:
         import capo_cost_explorer.types.monitor_dimension
 
         out["monitor_dimension"] = (
-            capo_cost_explorer.types.monitor_dimension.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.monitor_dimension._deserialize_aws_json_1_1(
                 data["MonitorDimension"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnomalyMonitor:
         import capo_cost_explorer.types.expression
 
         out["monitor_specification"] = (
-            capo_cost_explorer.types.expression.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.expression._deserialize_aws_json_1_1(
                 data["MonitorSpecification"]
             )
         )

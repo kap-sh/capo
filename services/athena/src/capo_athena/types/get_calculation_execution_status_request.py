@@ -16,6 +16,6 @@ class GetCalculationExecutionStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCalculationExecutionStatusRequest) -> dict:
+def _serialize_json(value: GetCalculationExecutionStatusRequest) -> dict:
     out: dict = {}
     return out

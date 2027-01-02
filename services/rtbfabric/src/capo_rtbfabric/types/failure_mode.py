@@ -10,9 +10,9 @@ FailureMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailureMode) -> str:
+def _serialize_json(value: FailureMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FailureMode:
+def _deserialize_json(data: str) -> FailureMode:
     return cast(FailureMode, data)

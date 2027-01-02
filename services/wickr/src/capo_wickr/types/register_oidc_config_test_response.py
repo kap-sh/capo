@@ -39,7 +39,7 @@ class RegisterOidcConfigTestResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterOidcConfigTestResponse:
+def _deserialize_json(data: dict) -> RegisterOidcConfigTestResponse:
     out: RegisterOidcConfigTestResponse = {}  # type: ignore[typeddict-item]
     if data.get("tokenEndpoint") is not None:
         out["token_endpoint"] = data["tokenEndpoint"]
@@ -48,13 +48,15 @@ def deserialize_json(data: dict) -> RegisterOidcConfigTestResponse:
     if data.get("responseTypesSupported") is not None:
         import capo_wickr.types.string_list
 
-        out["response_types_supported"] = capo_wickr.types.string_list.deserialize_json(
-            data["responseTypesSupported"]
+        out["response_types_supported"] = (
+            capo_wickr.types.string_list._deserialize_json(
+                data["responseTypesSupported"]
+            )
         )
     if data.get("scopesSupported") is not None:
         import capo_wickr.types.string_list
 
-        out["scopes_supported"] = capo_wickr.types.string_list.deserialize_json(
+        out["scopes_supported"] = capo_wickr.types.string_list._deserialize_json(
             data["scopesSupported"]
         )
     if data.get("issuer") is not None:
@@ -68,7 +70,7 @@ def deserialize_json(data: dict) -> RegisterOidcConfigTestResponse:
     if data.get("grantTypesSupported") is not None:
         import capo_wickr.types.string_list
 
-        out["grant_types_supported"] = capo_wickr.types.string_list.deserialize_json(
+        out["grant_types_supported"] = capo_wickr.types.string_list._deserialize_json(
             data["grantTypesSupported"]
         )
     if data.get("revocationEndpoint") is not None:
@@ -77,7 +79,7 @@ def deserialize_json(data: dict) -> RegisterOidcConfigTestResponse:
         import capo_wickr.types.string_list
 
         out["token_endpoint_auth_methods_supported"] = (
-            capo_wickr.types.string_list.deserialize_json(
+            capo_wickr.types.string_list._deserialize_json(
                 data["tokenEndpointAuthMethodsSupported"]
             )
         )

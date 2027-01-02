@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidNextTokenException":
-            raise capo_snowball.errors.invalid_next_token_exception.InvalidNextTokenException.from_cbor(
+            raise capo_snowball.errors.invalid_next_token_exception.InvalidNextTokenException._from_cbor(
                 data, message, response=response
             )
         case "InvalidResourceException":
-            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException.from_cbor(
+            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.list_service_versions_result.ListServiceVersionsResult:
     out: capo_snowball.types.list_service_versions_result.ListServiceVersionsResult = (
-        capo_snowball.types.list_service_versions_result.deserialize_cbor(
+        capo_snowball.types.list_service_versions_result._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.list_service_versions_result.ListServiceVersionsResult:
     out: capo_snowball.types.list_service_versions_result.ListServiceVersionsResult = (
-        capo_snowball.types.list_service_versions_result.deserialize_cbor(
+        capo_snowball.types.list_service_versions_result._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -113,7 +113,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_snowball.types.list_service_versions_request.serialize_cbor(input_)
+        capo_snowball.types.list_service_versions_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -20,22 +20,22 @@ class SearchField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchField) -> dict:
+def _serialize_json(value: SearchField) -> dict:
     out: dict = {}
     import capo_chime_sdk_messaging.types.search_field_key
 
-    out["Key"] = capo_chime_sdk_messaging.types.search_field_key.serialize_json(
+    out["Key"] = capo_chime_sdk_messaging.types.search_field_key._serialize_json(
         value["key"]
     )
     import capo_chime_sdk_messaging.types.search_field_values
 
-    out["Values"] = capo_chime_sdk_messaging.types.search_field_values.serialize_json(
+    out["Values"] = capo_chime_sdk_messaging.types.search_field_values._serialize_json(
         value["values"]
     )
     import capo_chime_sdk_messaging.types.search_field_operator
 
     out["Operator"] = (
-        capo_chime_sdk_messaging.types.search_field_operator.serialize_json(
+        capo_chime_sdk_messaging.types.search_field_operator._serialize_json(
             value["operator"]
         )
     )

@@ -9,9 +9,9 @@ LoggingStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingStrategy) -> str:
+def _serialize_json(value: LoggingStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LoggingStrategy:
+def _deserialize_json(data: str) -> LoggingStrategy:
     return cast(LoggingStrategy, data)

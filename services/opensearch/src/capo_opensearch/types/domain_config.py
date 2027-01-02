@@ -137,33 +137,33 @@ class DomainConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainConfig:
+def _deserialize_json(data: dict) -> DomainConfig:
     out: DomainConfig = {}  # type: ignore[typeddict-item]
     if data.get("EngineVersion") is not None:
         import capo_opensearch.types.version_status
 
-        out["engine_version"] = capo_opensearch.types.version_status.deserialize_json(
+        out["engine_version"] = capo_opensearch.types.version_status._deserialize_json(
             data["EngineVersion"]
         )
     if data.get("ClusterConfig") is not None:
         import capo_opensearch.types.cluster_config_status
 
         out["cluster_config"] = (
-            capo_opensearch.types.cluster_config_status.deserialize_json(
+            capo_opensearch.types.cluster_config_status._deserialize_json(
                 data["ClusterConfig"]
             )
         )
     if data.get("EBSOptions") is not None:
         import capo_opensearch.types.ebs_options_status
 
-        out["ebs_options"] = capo_opensearch.types.ebs_options_status.deserialize_json(
+        out["ebs_options"] = capo_opensearch.types.ebs_options_status._deserialize_json(
             data["EBSOptions"]
         )
     if data.get("AccessPolicies") is not None:
         import capo_opensearch.types.access_policies_status
 
         out["access_policies"] = (
-            capo_opensearch.types.access_policies_status.deserialize_json(
+            capo_opensearch.types.access_policies_status._deserialize_json(
                 data["AccessPolicies"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.ip_address_type_status
 
         out["ip_address_type"] = (
-            capo_opensearch.types.ip_address_type_status.deserialize_json(
+            capo_opensearch.types.ip_address_type_status._deserialize_json(
                 data["IPAddressType"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.snapshot_options_status
 
         out["snapshot_options"] = (
-            capo_opensearch.types.snapshot_options_status.deserialize_json(
+            capo_opensearch.types.snapshot_options_status._deserialize_json(
                 data["SnapshotOptions"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.vpc_derived_info_status
 
         out["vpc_options"] = (
-            capo_opensearch.types.vpc_derived_info_status.deserialize_json(
+            capo_opensearch.types.vpc_derived_info_status._deserialize_json(
                 data["VPCOptions"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.cognito_options_status
 
         out["cognito_options"] = (
-            capo_opensearch.types.cognito_options_status.deserialize_json(
+            capo_opensearch.types.cognito_options_status._deserialize_json(
                 data["CognitoOptions"]
             )
         )
@@ -203,7 +203,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.encryption_at_rest_options_status
 
         out["encryption_at_rest_options"] = (
-            capo_opensearch.types.encryption_at_rest_options_status.deserialize_json(
+            capo_opensearch.types.encryption_at_rest_options_status._deserialize_json(
                 data["EncryptionAtRestOptions"]
             )
         )
@@ -211,7 +211,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.node_to_node_encryption_options_status
 
         out["node_to_node_encryption_options"] = (
-            capo_opensearch.types.node_to_node_encryption_options_status.deserialize_json(
+            capo_opensearch.types.node_to_node_encryption_options_status._deserialize_json(
                 data["NodeToNodeEncryptionOptions"]
             )
         )
@@ -219,7 +219,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.advanced_options_status
 
         out["advanced_options"] = (
-            capo_opensearch.types.advanced_options_status.deserialize_json(
+            capo_opensearch.types.advanced_options_status._deserialize_json(
                 data["AdvancedOptions"]
             )
         )
@@ -227,7 +227,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.log_publishing_options_status
 
         out["log_publishing_options"] = (
-            capo_opensearch.types.log_publishing_options_status.deserialize_json(
+            capo_opensearch.types.log_publishing_options_status._deserialize_json(
                 data["LogPublishingOptions"]
             )
         )
@@ -235,7 +235,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.catalog_options_status
 
         out["catalog_options"] = (
-            capo_opensearch.types.catalog_options_status.deserialize_json(
+            capo_opensearch.types.catalog_options_status._deserialize_json(
                 data["CatalogOptions"]
             )
         )
@@ -243,7 +243,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.domain_endpoint_options_status
 
         out["domain_endpoint_options"] = (
-            capo_opensearch.types.domain_endpoint_options_status.deserialize_json(
+            capo_opensearch.types.domain_endpoint_options_status._deserialize_json(
                 data["DomainEndpointOptions"]
             )
         )
@@ -251,7 +251,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.advanced_security_options_status
 
         out["advanced_security_options"] = (
-            capo_opensearch.types.advanced_security_options_status.deserialize_json(
+            capo_opensearch.types.advanced_security_options_status._deserialize_json(
                 data["AdvancedSecurityOptions"]
             )
         )
@@ -259,7 +259,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.identity_center_options_status
 
         out["identity_center_options"] = (
-            capo_opensearch.types.identity_center_options_status.deserialize_json(
+            capo_opensearch.types.identity_center_options_status._deserialize_json(
                 data["IdentityCenterOptions"]
             )
         )
@@ -267,7 +267,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.auto_tune_options_status
 
         out["auto_tune_options"] = (
-            capo_opensearch.types.auto_tune_options_status.deserialize_json(
+            capo_opensearch.types.auto_tune_options_status._deserialize_json(
                 data["AutoTuneOptions"]
             )
         )
@@ -275,7 +275,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.change_progress_details
 
         out["change_progress_details"] = (
-            capo_opensearch.types.change_progress_details.deserialize_json(
+            capo_opensearch.types.change_progress_details._deserialize_json(
                 data["ChangeProgressDetails"]
             )
         )
@@ -283,7 +283,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.off_peak_window_options_status
 
         out["off_peak_window_options"] = (
-            capo_opensearch.types.off_peak_window_options_status.deserialize_json(
+            capo_opensearch.types.off_peak_window_options_status._deserialize_json(
                 data["OffPeakWindowOptions"]
             )
         )
@@ -291,7 +291,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.software_update_options_status
 
         out["software_update_options"] = (
-            capo_opensearch.types.software_update_options_status.deserialize_json(
+            capo_opensearch.types.software_update_options_status._deserialize_json(
                 data["SoftwareUpdateOptions"]
             )
         )
@@ -299,7 +299,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.modifying_properties_list
 
         out["modifying_properties"] = (
-            capo_opensearch.types.modifying_properties_list.deserialize_json(
+            capo_opensearch.types.modifying_properties_list._deserialize_json(
                 data["ModifyingProperties"]
             )
         )
@@ -307,7 +307,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.aiml_options_status
 
         out["aiml_options"] = (
-            capo_opensearch.types.aiml_options_status.deserialize_json(
+            capo_opensearch.types.aiml_options_status._deserialize_json(
                 data["AIMLOptions"]
             )
         )
@@ -315,7 +315,7 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.deployment_strategy_options_status
 
         out["deployment_strategy_options"] = (
-            capo_opensearch.types.deployment_strategy_options_status.deserialize_json(
+            capo_opensearch.types.deployment_strategy_options_status._deserialize_json(
                 data["DeploymentStrategyOptions"]
             )
         )
@@ -323,20 +323,20 @@ def deserialize_json(data: dict) -> DomainConfig:
         import capo_opensearch.types.automated_snapshot_pause_options_status
 
         out["automated_snapshot_pause_options"] = (
-            capo_opensearch.types.automated_snapshot_pause_options_status.deserialize_json(
+            capo_opensearch.types.automated_snapshot_pause_options_status._deserialize_json(
                 data["AutomatedSnapshotPauseOptions"]
             )
         )
     if data.get("UseCase") is not None:
         import capo_opensearch.types.use_case_status
 
-        out["use_case"] = capo_opensearch.types.use_case_status.deserialize_json(
+        out["use_case"] = capo_opensearch.types.use_case_status._deserialize_json(
             data["UseCase"]
         )
     if data.get("EngineMode") is not None:
         import capo_opensearch.types.engine_mode_status
 
-        out["engine_mode"] = capo_opensearch.types.engine_mode_status.deserialize_json(
+        out["engine_mode"] = capo_opensearch.types.engine_mode_status._deserialize_json(
             data["EngineMode"]
         )
     return out

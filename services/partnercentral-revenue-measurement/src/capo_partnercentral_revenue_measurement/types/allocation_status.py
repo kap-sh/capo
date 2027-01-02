@@ -9,9 +9,9 @@ AllocationStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AllocationStatus) -> str:
+def _serialize_cbor(value: AllocationStatus) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> AllocationStatus:
+def _deserialize_cbor(data: str) -> AllocationStatus:
     return cast(AllocationStatus, data)

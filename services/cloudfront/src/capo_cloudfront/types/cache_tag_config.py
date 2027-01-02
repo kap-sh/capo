@@ -16,12 +16,12 @@ class CacheTagConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CacheTagConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CacheTagConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "HeaderName").text = str(value["header_name"])
 
 
-def deserialize_xml(el: Element) -> CacheTagConfig:
+def _deserialize_xml(el: Element) -> CacheTagConfig:
     out: CacheTagConfig = {}  # type: ignore[typeddict-item]
     child_header_name = el.find("HeaderName")
     if child_header_name is not None:

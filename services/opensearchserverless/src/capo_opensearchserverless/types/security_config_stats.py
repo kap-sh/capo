@@ -9,7 +9,7 @@ class SecurityConfigStats(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SecurityConfigStats:
+def _deserialize_aws_json_1_0(data: dict) -> SecurityConfigStats:
     out: SecurityConfigStats = {}  # type: ignore[typeddict-item]
     if data.get("SamlConfigCount") is not None:
         out["saml_config_count"] = data["SamlConfigCount"]

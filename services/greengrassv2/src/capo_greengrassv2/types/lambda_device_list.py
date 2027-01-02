@@ -11,10 +11,10 @@ LambdaDeviceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaDeviceList) -> list:
+def _serialize_json(value: LambdaDeviceList) -> list:
     import capo_greengrassv2.types.lambda_device_mount
 
     out: list = []
     for item in value:
-        out.append(capo_greengrassv2.types.lambda_device_mount.serialize_json(item))
+        out.append(capo_greengrassv2.types.lambda_device_mount._serialize_json(item))
     return out

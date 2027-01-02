@@ -16,26 +16,26 @@ class CodeSigningPolicies(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSigningPolicies) -> dict:
+def _serialize_json(value: CodeSigningPolicies) -> dict:
     out: dict = {}
     if "untrusted_artifact_on_deployment" in value:
         import capo_lambda.types.code_signing_policy
 
         out["UntrustedArtifactOnDeployment"] = (
-            capo_lambda.types.code_signing_policy.serialize_json(
+            capo_lambda.types.code_signing_policy._serialize_json(
                 value["untrusted_artifact_on_deployment"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CodeSigningPolicies:
+def _deserialize_json(data: dict) -> CodeSigningPolicies:
     out: CodeSigningPolicies = {}  # type: ignore[typeddict-item]
     if data.get("UntrustedArtifactOnDeployment") is not None:
         import capo_lambda.types.code_signing_policy
 
         out["untrusted_artifact_on_deployment"] = (
-            capo_lambda.types.code_signing_policy.deserialize_json(
+            capo_lambda.types.code_signing_policy._deserialize_json(
                 data["UntrustedArtifactOnDeployment"]
             )
         )

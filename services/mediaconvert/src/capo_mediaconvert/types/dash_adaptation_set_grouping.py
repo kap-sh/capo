@@ -7,9 +7,9 @@ DashAdaptationSetGrouping: TypeAlias = Literal["CODEC",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashAdaptationSetGrouping) -> str:
+def _serialize_json(value: DashAdaptationSetGrouping) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashAdaptationSetGrouping:
+def _deserialize_json(data: str) -> DashAdaptationSetGrouping:
     return cast(DashAdaptationSetGrouping, data)

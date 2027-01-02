@@ -17,14 +17,14 @@ class ListPagesByEngagementResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPagesByEngagementResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListPagesByEngagementResult:
     out: ListPagesByEngagementResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Pages") is not None:
         import capo_ssm_contacts.types.pages_list
 
-        out["pages"] = capo_ssm_contacts.types.pages_list.deserialize_aws_json_1_1(
+        out["pages"] = capo_ssm_contacts.types.pages_list._deserialize_aws_json_1_1(
             data["Pages"]
         )
     else:

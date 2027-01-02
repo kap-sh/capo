@@ -19,32 +19,32 @@ class RuleDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleDefinition) -> dict:
+def _serialize_aws_json_1_0(value: RuleDefinition) -> dict:
     out: dict = {}
     import capo_network_firewall.types.match_attributes
 
     out["MatchAttributes"] = (
-        capo_network_firewall.types.match_attributes.serialize_aws_json_1_0(
+        capo_network_firewall.types.match_attributes._serialize_aws_json_1_0(
             value["match_attributes"]
         )
     )
     import capo_network_firewall.types.stateless_actions
 
     out["Actions"] = (
-        capo_network_firewall.types.stateless_actions.serialize_aws_json_1_0(
+        capo_network_firewall.types.stateless_actions._serialize_aws_json_1_0(
             value["actions"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> RuleDefinition:
     out: RuleDefinition = {}  # type: ignore[typeddict-item]
     if data.get("MatchAttributes") is not None:
         import capo_network_firewall.types.match_attributes
 
         out["match_attributes"] = (
-            capo_network_firewall.types.match_attributes.deserialize_aws_json_1_0(
+            capo_network_firewall.types.match_attributes._deserialize_aws_json_1_0(
                 data["MatchAttributes"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleDefinition:
         import capo_network_firewall.types.stateless_actions
 
         out["actions"] = (
-            capo_network_firewall.types.stateless_actions.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateless_actions._deserialize_aws_json_1_0(
                 data["Actions"]
             )
         )
@@ -64,30 +64,30 @@ def deserialize_aws_json_1_0(data: dict) -> RuleDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleDefinition) -> dict:
+def _serialize_cbor(value: RuleDefinition) -> dict:
     out: dict = {}
     import capo_network_firewall.types.match_attributes
 
     out["MatchAttributes"] = (
-        capo_network_firewall.types.match_attributes.serialize_cbor(
+        capo_network_firewall.types.match_attributes._serialize_cbor(
             value["match_attributes"]
         )
     )
     import capo_network_firewall.types.stateless_actions
 
-    out["Actions"] = capo_network_firewall.types.stateless_actions.serialize_cbor(
+    out["Actions"] = capo_network_firewall.types.stateless_actions._serialize_cbor(
         value["actions"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> RuleDefinition:
+def _deserialize_cbor(data: dict) -> RuleDefinition:
     out: RuleDefinition = {}  # type: ignore[typeddict-item]
     if data.get("MatchAttributes") is not None:
         import capo_network_firewall.types.match_attributes
 
         out["match_attributes"] = (
-            capo_network_firewall.types.match_attributes.deserialize_cbor(
+            capo_network_firewall.types.match_attributes._deserialize_cbor(
                 data["MatchAttributes"]
             )
         )
@@ -96,8 +96,10 @@ def deserialize_cbor(data: dict) -> RuleDefinition:
     if data.get("Actions") is not None:
         import capo_network_firewall.types.stateless_actions
 
-        out["actions"] = capo_network_firewall.types.stateless_actions.deserialize_cbor(
-            data["Actions"]
+        out["actions"] = (
+            capo_network_firewall.types.stateless_actions._deserialize_cbor(
+                data["Actions"]
+            )
         )
     else:
         out["actions"] = []

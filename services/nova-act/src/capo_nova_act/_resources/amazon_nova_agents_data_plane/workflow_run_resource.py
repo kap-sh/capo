@@ -93,7 +93,7 @@ class WorkflowRunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateWorkflowRun")
         )
         input_: capo_nova_act.types.create_workflow_run_request.CreateWorkflowRunRequest = {
@@ -152,7 +152,7 @@ class WorkflowRunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetWorkflowRun")
         )
         input_: capo_nova_act.types.get_workflow_run_request.GetWorkflowRunRequest = {
@@ -207,7 +207,7 @@ class WorkflowRunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateWorkflowRun")
         )
         input_: capo_nova_act.types.update_workflow_run_request.UpdateWorkflowRunRequest = {
@@ -261,7 +261,7 @@ class WorkflowRunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkflowRun")
         )
         input_: capo_nova_act.types.delete_workflow_run_request.DeleteWorkflowRunRequest = {
@@ -318,7 +318,7 @@ class WorkflowRunResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflowRuns")
         )
         input_: capo_nova_act.types.list_workflow_runs_request.ListWorkflowRunsRequest = {
@@ -390,7 +390,7 @@ class AsyncWorkflowRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateWorkflowRun")
         )
         input_: capo_nova_act.types.create_workflow_run_request.CreateWorkflowRunRequest = {
@@ -450,7 +450,7 @@ class AsyncWorkflowRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetWorkflowRun")
         )
         input_: capo_nova_act.types.get_workflow_run_request.GetWorkflowRunRequest = {
@@ -506,7 +506,7 @@ class AsyncWorkflowRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateWorkflowRun")
         )
         input_: capo_nova_act.types.update_workflow_run_request.UpdateWorkflowRunRequest = {
@@ -561,7 +561,7 @@ class AsyncWorkflowRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkflowRun")
         )
         input_: capo_nova_act.types.delete_workflow_run_request.DeleteWorkflowRunRequest = {
@@ -619,7 +619,7 @@ class AsyncWorkflowRunResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflowRuns")
         )
         input_: capo_nova_act.types.list_workflow_runs_request.ListWorkflowRunsRequest = {

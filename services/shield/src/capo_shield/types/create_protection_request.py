@@ -20,24 +20,24 @@ class CreateProtectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProtectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateProtectionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["ResourceArn"] = value["resource_arn"]
     if "tags" in value:
         import capo_shield.types.tag_list
 
-        out["Tags"] = capo_shield.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_shield.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProtectionRequest) -> dict:
+def _serialize_cbor(value: CreateProtectionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["ResourceArn"] = value["resource_arn"]
     if "tags" in value:
         import capo_shield.types.tag_list
 
-        out["Tags"] = capo_shield.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_shield.types.tag_list._serialize_cbor(value["tags"])
     return out

@@ -48,13 +48,13 @@ class SourceLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceLocation:
+def _deserialize_json(data: dict) -> SourceLocation:
     out: SourceLocation = {}  # type: ignore[typeddict-item]
     if data.get("AccessConfiguration") is not None:
         import capo_mediatailor.types.access_configuration
 
         out["access_configuration"] = (
-            capo_mediatailor.types.access_configuration.deserialize_json(
+            capo_mediatailor.types.access_configuration._deserialize_json(
                 data["AccessConfiguration"]
             )
         )
@@ -65,14 +65,16 @@ def deserialize_json(data: dict) -> SourceLocation:
     if data.get("CreationTime") is not None:
         import capo_mediatailor.types.__timestamp_unix
 
-        out["creation_time"] = capo_mediatailor.types.__timestamp_unix.deserialize_json(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_mediatailor.types.__timestamp_unix._deserialize_json(
+                data["CreationTime"]
+            )
         )
     if data.get("DefaultSegmentDeliveryConfiguration") is not None:
         import capo_mediatailor.types.default_segment_delivery_configuration
 
         out["default_segment_delivery_configuration"] = (
-            capo_mediatailor.types.default_segment_delivery_configuration.deserialize_json(
+            capo_mediatailor.types.default_segment_delivery_configuration._deserialize_json(
                 data["DefaultSegmentDeliveryConfiguration"]
             )
         )
@@ -80,7 +82,7 @@ def deserialize_json(data: dict) -> SourceLocation:
         import capo_mediatailor.types.http_configuration
 
         out["http_configuration"] = (
-            capo_mediatailor.types.http_configuration.deserialize_json(
+            capo_mediatailor.types.http_configuration._deserialize_json(
                 data["HttpConfiguration"]
             )
         )
@@ -90,7 +92,7 @@ def deserialize_json(data: dict) -> SourceLocation:
         import capo_mediatailor.types.__timestamp_unix
 
         out["last_modified_time"] = (
-            capo_mediatailor.types.__timestamp_unix.deserialize_json(
+            capo_mediatailor.types.__timestamp_unix._deserialize_json(
                 data["LastModifiedTime"]
             )
         )
@@ -98,7 +100,7 @@ def deserialize_json(data: dict) -> SourceLocation:
         import capo_mediatailor.types.__list_of_segment_delivery_configuration
 
         out["segment_delivery_configurations"] = (
-            capo_mediatailor.types.__list_of_segment_delivery_configuration.deserialize_json(
+            capo_mediatailor.types.__list_of_segment_delivery_configuration._deserialize_json(
                 data["SegmentDeliveryConfigurations"]
             )
         )
@@ -109,7 +111,7 @@ def deserialize_json(data: dict) -> SourceLocation:
     if data.get("tags") is not None:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.deserialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._deserialize_json(
             data["tags"]
         )
     return out

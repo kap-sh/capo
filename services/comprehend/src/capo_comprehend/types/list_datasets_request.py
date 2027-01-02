@@ -27,14 +27,14 @@ class ListDatasetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDatasetsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDatasetsRequest) -> dict:
     out: dict = {}
     if "flywheel_arn" in value:
         out["FlywheelArn"] = value["flywheel_arn"]
     if "filter" in value:
         import capo_comprehend.types.dataset_filter
 
-        out["Filter"] = capo_comprehend.types.dataset_filter.serialize_aws_json_1_1(
+        out["Filter"] = capo_comprehend.types.dataset_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     if "next_token" in value:
@@ -45,14 +45,14 @@ def serialize_aws_json_1_1(value: ListDatasetsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDatasetsRequest) -> dict:
+def _serialize_cbor(value: ListDatasetsRequest) -> dict:
     out: dict = {}
     if "flywheel_arn" in value:
         out["FlywheelArn"] = value["flywheel_arn"]
     if "filter" in value:
         import capo_comprehend.types.dataset_filter
 
-        out["Filter"] = capo_comprehend.types.dataset_filter.serialize_cbor(
+        out["Filter"] = capo_comprehend.types.dataset_filter._serialize_cbor(
             value["filter"]
         )
     if "next_token" in value:

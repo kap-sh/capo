@@ -17,14 +17,14 @@ class HostConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HostConfiguration) -> dict:
+def _serialize_json(value: HostConfiguration) -> dict:
     out: dict = {}
     out["scriptBody"] = value["script_body"]
     out["scriptTimeoutSeconds"] = value.get("script_timeout_seconds", 300)
     return out
 
 
-def deserialize_json(data: dict) -> HostConfiguration:
+def _deserialize_json(data: dict) -> HostConfiguration:
     out: HostConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scriptBody") is not None:
         out["script_body"] = data["scriptBody"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> HostConfiguration:
     return out
 
 
-def redact_sensitive(value: HostConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: HostConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "script_body" in value:
         out["script_body"] = "*** Sensitive Data Redacted ***"

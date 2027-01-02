@@ -11,7 +11,7 @@ ReplicaConfigurationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ReplicaConfigurationList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elasticache.types.configure_shard
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elasticache.types.configure_shard.serialize_query(
+        capo_elasticache.types.configure_shard._serialize_query(
             item, pairs, f"{prefix}.ConfigureShard.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: ReplicaConfigurationList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elasticache.types.configure_shard
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elasticache.types.configure_shard.serialize_query(
+        capo_elasticache.types.configure_shard._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

@@ -26,13 +26,13 @@ class EventRiskType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventRiskType:
+def _deserialize_aws_json_1_1(data: dict) -> EventRiskType:
     out: EventRiskType = {}  # type: ignore[typeddict-item]
     if data.get("RiskDecision") is not None:
         import capo_cognito_identity_provider.types.risk_decision_type
 
         out["risk_decision"] = (
-            capo_cognito_identity_provider.types.risk_decision_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.risk_decision_type._deserialize_aws_json_1_1(
                 data["RiskDecision"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventRiskType:
         import capo_cognito_identity_provider.types.risk_level_type
 
         out["risk_level"] = (
-            capo_cognito_identity_provider.types.risk_level_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.risk_level_type._deserialize_aws_json_1_1(
                 data["RiskLevel"]
             )
         )

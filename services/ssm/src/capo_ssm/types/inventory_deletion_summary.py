@@ -22,7 +22,7 @@ class InventoryDeletionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryDeletionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryDeletionSummary:
     out: InventoryDeletionSummary = {}  # type: ignore[typeddict-item]
     if data.get("TotalCount") is not None:
         out["total_count"] = data["TotalCount"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryDeletionSummary:
         import capo_ssm.types.inventory_deletion_summary_items
 
         out["summary_items"] = (
-            capo_ssm.types.inventory_deletion_summary_items.deserialize_aws_json_1_1(
+            capo_ssm.types.inventory_deletion_summary_items._deserialize_aws_json_1_1(
                 data["SummaryItems"]
             )
         )

@@ -22,7 +22,7 @@ class AssociatedSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedSegment:
+def _deserialize_json(data: dict) -> AssociatedSegment:
     out: AssociatedSegment = {}  # type: ignore[typeddict-item]
     if data.get("SegmentName") is not None:
         out["segment_name"] = data["SegmentName"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> AssociatedSegment:
         import capo_customer_profiles.types.event_subscription_segment_status
 
         out["status"] = (
-            capo_customer_profiles.types.event_subscription_segment_status.deserialize_json(
+            capo_customer_profiles.types.event_subscription_segment_status._deserialize_json(
                 data["Status"]
             )
         )

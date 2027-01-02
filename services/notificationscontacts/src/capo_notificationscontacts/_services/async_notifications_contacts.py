@@ -143,7 +143,7 @@ class AsyncNotificationsContactsClient:
         # resources
         self.email_contact_resource = AsyncEmailContactResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncNotificationsContactsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -212,7 +212,7 @@ class AsyncNotificationsContactsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_notificationscontacts.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -264,7 +264,7 @@ class AsyncNotificationsContactsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_notificationscontacts.types.tag_resource_request.TagResourceRequest = {
@@ -319,7 +319,7 @@ class AsyncNotificationsContactsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_notificationscontacts.types.untag_resource_request.UntagResourceRequest = {
@@ -380,11 +380,11 @@ class AsyncNotificationsContactsClient:
         ) -> dict[str, Any]:
             import capo_notificationscontacts.types.create_email_contact_request
 
-            return capo_notificationscontacts.types.create_email_contact_request.redact_sensitive(
+            return capo_notificationscontacts.types.create_email_contact_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateEmailContact", redact_input=_redact_input),
         )
@@ -443,11 +443,11 @@ class AsyncNotificationsContactsClient:
         ) -> dict[str, Any]:
             import capo_notificationscontacts.types.get_email_contact_response
 
-            return capo_notificationscontacts.types.get_email_contact_response.redact_sensitive(
+            return capo_notificationscontacts.types.get_email_contact_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEmailContact", redact_output=_redact_output),
         )
@@ -499,7 +499,7 @@ class AsyncNotificationsContactsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEmailContact")
         )
         input_: capo_notificationscontacts.types.delete_email_contact_request.DeleteEmailContactRequest = {
@@ -555,11 +555,11 @@ class AsyncNotificationsContactsClient:
         ) -> dict[str, Any]:
             import capo_notificationscontacts.types.list_email_contacts_response
 
-            return capo_notificationscontacts.types.list_email_contacts_response.redact_sensitive(
+            return capo_notificationscontacts.types.list_email_contacts_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEmailContacts", redact_output=_redact_output),
         )
@@ -642,11 +642,11 @@ class AsyncNotificationsContactsClient:
         ) -> dict[str, Any]:
             import capo_notificationscontacts.types.activate_email_contact_request
 
-            return capo_notificationscontacts.types.activate_email_contact_request.redact_sensitive(
+            return capo_notificationscontacts.types.activate_email_contact_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ActivateEmailContact", redact_input=_redact_input),
         )
@@ -699,7 +699,7 @@ class AsyncNotificationsContactsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendActivationCode")
         )
         input_: capo_notificationscontacts.types.send_activation_code_request.SendActivationCodeRequest = {

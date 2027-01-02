@@ -306,7 +306,7 @@ class DBCluster(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBCluster:
+def _deserialize_query(el: Element) -> DBCluster:
     out: DBCluster = {}  # type: ignore[typeddict-item]
     child_allocated_storage = el.find("AllocatedStorage")
     if child_allocated_storage is not None:
@@ -315,8 +315,10 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_availability_zones is not None:
         import capo_rds.types.availability_zones
 
-        out["availability_zones"] = capo_rds.types.availability_zones.deserialize_query(
-            child_availability_zones
+        out["availability_zones"] = (
+            capo_rds.types.availability_zones._deserialize_query(
+                child_availability_zones
+            )
         )
     child_backup_retention_period = el.find("BackupRetentionPeriod")
     if child_backup_retention_period is not None:
@@ -348,7 +350,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_earliest_restorable_time is not None:
         import capo_rds.types.t_stamp
 
-        out["earliest_restorable_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["earliest_restorable_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_earliest_restorable_time
         )
     child_endpoint = el.find("Endpoint")
@@ -361,7 +363,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_custom_endpoints is not None:
         import capo_rds.types.string_list
 
-        out["custom_endpoints"] = capo_rds.types.string_list.deserialize_query(
+        out["custom_endpoints"] = capo_rds.types.string_list._deserialize_query(
             child_custom_endpoints
         )
     child_multi_az = el.find("MultiAZ")
@@ -377,7 +379,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_latest_restorable_time is not None:
         import capo_rds.types.t_stamp
 
-        out["latest_restorable_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["latest_restorable_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_latest_restorable_time
         )
     child_port = el.find("Port")
@@ -393,7 +395,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.db_cluster_option_group_memberships
 
         out["db_cluster_option_group_memberships"] = (
-            capo_rds.types.db_cluster_option_group_memberships.deserialize_query(
+            capo_rds.types.db_cluster_option_group_memberships._deserialize_query(
                 child_db_cluster_option_group_memberships
             )
         )
@@ -410,7 +412,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.upgrade_rollout_order
 
         out["upgrade_rollout_order"] = (
-            capo_rds.types.upgrade_rollout_order.deserialize_query(
+            capo_rds.types.upgrade_rollout_order._deserialize_query(
                 child_upgrade_rollout_order
             )
         )
@@ -424,7 +426,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.read_replica_identifier_list
 
         out["read_replica_identifiers"] = (
-            capo_rds.types.read_replica_identifier_list.deserialize_query(
+            capo_rds.types.read_replica_identifier_list._deserialize_query(
                 child_read_replica_identifiers
             )
         )
@@ -433,7 +435,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.db_cluster_status_info_list
 
         out["status_infos"] = (
-            capo_rds.types.db_cluster_status_info_list.deserialize_query(
+            capo_rds.types.db_cluster_status_info_list._deserialize_query(
                 child_status_infos
             )
         )
@@ -442,7 +444,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.db_cluster_member_list
 
         out["db_cluster_members"] = (
-            capo_rds.types.db_cluster_member_list.deserialize_query(
+            capo_rds.types.db_cluster_member_list._deserialize_query(
                 child_db_cluster_members
             )
         )
@@ -451,7 +453,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.vpc_security_group_membership_list
 
         out["vpc_security_groups"] = (
-            capo_rds.types.vpc_security_group_membership_list.deserialize_query(
+            capo_rds.types.vpc_security_group_membership_list._deserialize_query(
                 child_vpc_security_groups
             )
         )
@@ -468,7 +470,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )
@@ -485,7 +487,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_associated_roles is not None:
         import capo_rds.types.db_cluster_roles
 
-        out["associated_roles"] = capo_rds.types.db_cluster_roles.deserialize_query(
+        out["associated_roles"] = capo_rds.types.db_cluster_roles._deserialize_query(
             child_associated_roles
         )
     child_iam_database_authentication_enabled = el.find(
@@ -502,14 +504,14 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_cluster_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["cluster_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["cluster_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_cluster_create_time
         )
     child_earliest_backtrack_time = el.find("EarliestBacktrackTime")
     if child_earliest_backtrack_time is not None:
         import capo_rds.types.t_stamp
 
-        out["earliest_backtrack_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["earliest_backtrack_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_earliest_backtrack_time
         )
     child_backtrack_window = el.find("BacktrackWindow")
@@ -525,7 +527,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.log_type_list
 
         out["enabled_cloudwatch_logs_exports"] = (
-            capo_rds.types.log_type_list.deserialize_query(
+            capo_rds.types.log_type_list._deserialize_query(
                 child_enabled_cloudwatch_logs_exports
             )
         )
@@ -537,7 +539,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.cluster_pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_rds.types.cluster_pending_modified_values.deserialize_query(
+            capo_rds.types.cluster_pending_modified_values._deserialize_query(
                 child_pending_modified_values
             )
         )
@@ -549,7 +551,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.scaling_configuration_info
 
         out["scaling_configuration_info"] = (
-            capo_rds.types.scaling_configuration_info.deserialize_query(
+            capo_rds.types.scaling_configuration_info._deserialize_query(
                 child_scaling_configuration_info
             )
         )
@@ -558,7 +560,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.rds_custom_cluster_configuration
 
         out["rds_custom_cluster_configuration"] = (
-            capo_rds.types.rds_custom_cluster_configuration.deserialize_query(
+            capo_rds.types.rds_custom_cluster_configuration._deserialize_query(
                 child_rds_custom_cluster_configuration
             )
         )
@@ -583,7 +585,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.t_stamp
 
         out["io_optimized_next_allowed_modification_time"] = (
-            capo_rds.types.t_stamp.deserialize_query(
+            capo_rds.types.t_stamp._deserialize_query(
                 child_io_optimized_next_allowed_modification_time
             )
         )
@@ -612,7 +614,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.activity_stream_mode
 
         out["activity_stream_mode"] = (
-            capo_rds.types.activity_stream_mode.deserialize_query(
+            capo_rds.types.activity_stream_mode._deserialize_query(
                 child_activity_stream_mode
             )
         )
@@ -621,7 +623,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.activity_stream_status
 
         out["activity_stream_status"] = (
-            capo_rds.types.activity_stream_status.deserialize_query(
+            capo_rds.types.activity_stream_status._deserialize_query(
                 child_activity_stream_status
             )
         )
@@ -652,7 +654,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.domain_membership_list
 
         out["domain_memberships"] = (
-            capo_rds.types.domain_membership_list.deserialize_query(
+            capo_rds.types.domain_membership_list._deserialize_query(
                 child_domain_memberships
             )
         )
@@ -660,7 +662,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     child_global_cluster_identifier = el.find("GlobalClusterIdentifier")
     if child_global_cluster_identifier is not None:
         out["global_cluster_identifier"] = str(
@@ -671,7 +673,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.write_forwarding_status
 
         out["global_write_forwarding_status"] = (
-            capo_rds.types.write_forwarding_status.deserialize_query(
+            capo_rds.types.write_forwarding_status._deserialize_query(
                 child_global_write_forwarding_status
             )
         )
@@ -687,7 +689,7 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_automatic_restart_time is not None:
         import capo_rds.types.t_stamp
 
-        out["automatic_restart_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["automatic_restart_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_automatic_restart_time
         )
     child_serverless_v2_scaling_configuration = el.find(
@@ -697,7 +699,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.serverless_v2_scaling_configuration_info
 
         out["serverless_v2_scaling_configuration"] = (
-            capo_rds.types.serverless_v2_scaling_configuration_info.deserialize_query(
+            capo_rds.types.serverless_v2_scaling_configuration_info._deserialize_query(
                 child_serverless_v2_scaling_configuration
             )
         )
@@ -717,7 +719,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.database_insights_mode
 
         out["database_insights_mode"] = (
-            capo_rds.types.database_insights_mode.deserialize_query(
+            capo_rds.types.database_insights_mode._deserialize_query(
                 child_database_insights_mode
             )
         )
@@ -745,15 +747,17 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_master_user_secret is not None:
         import capo_rds.types.master_user_secret
 
-        out["master_user_secret"] = capo_rds.types.master_user_secret.deserialize_query(
-            child_master_user_secret
+        out["master_user_secret"] = (
+            capo_rds.types.master_user_secret._deserialize_query(
+                child_master_user_secret
+            )
         )
     child_local_write_forwarding_status = el.find("LocalWriteForwardingStatus")
     if child_local_write_forwarding_status is not None:
         import capo_rds.types.local_write_forwarding_status
 
         out["local_write_forwarding_status"] = (
-            capo_rds.types.local_write_forwarding_status.deserialize_query(
+            capo_rds.types.local_write_forwarding_status._deserialize_query(
                 child_local_write_forwarding_status
             )
         )
@@ -766,15 +770,17 @@ def deserialize_query(el: Element) -> DBCluster:
     if child_limitless_database is not None:
         import capo_rds.types.limitless_database
 
-        out["limitless_database"] = capo_rds.types.limitless_database.deserialize_query(
-            child_limitless_database
+        out["limitless_database"] = (
+            capo_rds.types.limitless_database._deserialize_query(
+                child_limitless_database
+            )
         )
     child_cluster_scalability_type = el.find("ClusterScalabilityType")
     if child_cluster_scalability_type is not None:
         import capo_rds.types.cluster_scalability_type
 
         out["cluster_scalability_type"] = (
-            capo_rds.types.cluster_scalability_type.deserialize_query(
+            capo_rds.types.cluster_scalability_type._deserialize_query(
                 child_cluster_scalability_type
             )
         )
@@ -783,7 +789,7 @@ def deserialize_query(el: Element) -> DBCluster:
         import capo_rds.types.certificate_details
 
         out["certificate_details"] = (
-            capo_rds.types.certificate_details.deserialize_query(
+            capo_rds.types.certificate_details._deserialize_query(
                 child_certificate_details
             )
         )
@@ -823,13 +829,13 @@ def deserialize_query(el: Element) -> DBCluster:
     return out
 
 
-def redact_sensitive(value: DBCluster) -> dict[str, Any]:
+def _redact_sensitive(value: DBCluster) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pending_modified_values" in value:
         import capo_rds.types.cluster_pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_rds.types.cluster_pending_modified_values.redact_sensitive(
+            capo_rds.types.cluster_pending_modified_values._redact_sensitive(
                 value["pending_modified_values"]
             )
         )

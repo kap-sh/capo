@@ -11,20 +11,20 @@ AwsEc2VpcEndpointServiceServiceTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpcEndpointServiceServiceTypeList) -> list:
+def _serialize_json(value: AwsEc2VpcEndpointServiceServiceTypeList) -> list:
     import capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_details.serialize_json(
+            capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEc2VpcEndpointServiceServiceTypeList:
+def _deserialize_json(data: list) -> AwsEc2VpcEndpointServiceServiceTypeList:
     import capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_details
 
     out: AwsEc2VpcEndpointServiceServiceTypeList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsEc2VpcEndpointServiceServiceTypeList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_details._deserialize_json(
                 item
             )
         )

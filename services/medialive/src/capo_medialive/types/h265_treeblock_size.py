@@ -10,9 +10,9 @@ H265TreeblockSize: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265TreeblockSize) -> str:
+def _serialize_json(value: H265TreeblockSize) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265TreeblockSize:
+def _deserialize_json(data: str) -> H265TreeblockSize:
     return cast(H265TreeblockSize, data)

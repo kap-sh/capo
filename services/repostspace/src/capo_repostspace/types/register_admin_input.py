@@ -17,6 +17,6 @@ class RegisterAdminInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterAdminInput) -> dict:
+def _serialize_json(value: RegisterAdminInput) -> dict:
     out: dict = {}
     return out

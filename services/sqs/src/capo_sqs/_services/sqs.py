@@ -170,7 +170,7 @@ class SQSClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SQSClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -246,7 +246,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddPermission")
         )
         input_: capo_sqs.types.add_permission_request.AddPermissionRequest = {
@@ -298,7 +298,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMessageMoveTask")
         )
         input_: capo_sqs.types.cancel_message_move_task_request.CancelMessageMoveTaskRequest = {
@@ -351,7 +351,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ChangeMessageVisibility")
         )
         input_: capo_sqs.types.change_message_visibility_request.ChangeMessageVisibilityRequest = {
@@ -408,7 +408,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ChangeMessageVisibilityBatch")
         )
         input_: capo_sqs.types.change_message_visibility_batch_request.ChangeMessageVisibilityBatchRequest = {
@@ -465,7 +465,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQueue")
         )
         input_: capo_sqs.types.create_queue_request.CreateQueueRequest = {
@@ -520,7 +520,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMessage")
         )
         input_: capo_sqs.types.delete_message_request.DeleteMessageRequest = {
@@ -576,7 +576,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMessageBatch")
         )
         input_: capo_sqs.types.delete_message_batch_request.DeleteMessageBatchRequest = {
@@ -624,7 +624,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueue")
         )
         input_: capo_sqs.types.delete_queue_request.DeleteQueueRequest = {
@@ -678,7 +678,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueueAttributes")
         )
         input_: capo_sqs.types.get_queue_attributes_request.GetQueueAttributesRequest = {
@@ -729,7 +729,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueueUrl")
         )
         input_: capo_sqs.types.get_queue_url_request.GetQueueUrlRequest = {
@@ -784,7 +784,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeadLetterSourceQueues")
         )
         input_: capo_sqs.types.list_dead_letter_source_queues_request.ListDeadLetterSourceQueuesRequest = {
@@ -863,7 +863,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMessageMoveTasks")
         )
         input_: capo_sqs.types.list_message_move_tasks_request.ListMessageMoveTasksRequest = {
@@ -915,7 +915,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueues")
         )
         input_: capo_sqs.types.list_queues_request.ListQueuesRequest = {}
@@ -992,7 +992,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueueTags")
         )
         input_: capo_sqs.types.list_queue_tags_request.ListQueueTagsRequest = {
@@ -1040,7 +1040,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurgeQueue")
         )
         input_: capo_sqs.types.purge_queue_request.PurgeQueueRequest = {
@@ -1123,7 +1123,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReceiveMessage")
         )
         input_: capo_sqs.types.receive_message_request.ReceiveMessageRequest = {
@@ -1186,7 +1186,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemovePermission")
         )
         input_: capo_sqs.types.remove_permission_request.RemovePermissionRequest = {
@@ -1260,7 +1260,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendMessage")
         )
         input_: capo_sqs.types.send_message_request.SendMessageRequest = {
@@ -1334,7 +1334,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendMessageBatch")
         )
         input_: capo_sqs.types.send_message_batch_request.SendMessageBatchRequest = {
@@ -1387,7 +1387,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetQueueAttributes")
         )
         input_: capo_sqs.types.set_queue_attributes_request.SetQueueAttributesRequest = {
@@ -1443,7 +1443,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMessageMoveTask")
         )
         input_: capo_sqs.types.start_message_move_task_request.StartMessageMoveTaskRequest = {
@@ -1496,7 +1496,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagQueue")
         )
         input_: capo_sqs.types.tag_queue_request.TagQueueRequest = {
@@ -1546,7 +1546,7 @@ class SQSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagQueue")
         )
         input_: capo_sqs.types.untag_queue_request.UntagQueueRequest = {

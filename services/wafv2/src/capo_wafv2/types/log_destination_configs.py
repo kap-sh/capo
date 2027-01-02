@@ -9,9 +9,9 @@ LogDestinationConfigs: TypeAlias = list["capo_wafv2.types.resource_arn.ResourceA
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogDestinationConfigs) -> list:
+def _serialize_aws_json_1_1(value: LogDestinationConfigs) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> LogDestinationConfigs:
+def _deserialize_aws_json_1_1(data: list) -> LogDestinationConfigs:
     return [item for item in data if item is not None]

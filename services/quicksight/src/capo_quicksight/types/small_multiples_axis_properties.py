@@ -21,32 +21,32 @@ class SmallMultiplesAxisProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmallMultiplesAxisProperties) -> dict:
+def _serialize_json(value: SmallMultiplesAxisProperties) -> dict:
     out: dict = {}
     if "scale" in value:
         import capo_quicksight.types.small_multiples_axis_scale
 
-        out["Scale"] = capo_quicksight.types.small_multiples_axis_scale.serialize_json(
+        out["Scale"] = capo_quicksight.types.small_multiples_axis_scale._serialize_json(
             value["scale"]
         )
     if "placement" in value:
         import capo_quicksight.types.small_multiples_axis_placement
 
         out["Placement"] = (
-            capo_quicksight.types.small_multiples_axis_placement.serialize_json(
+            capo_quicksight.types.small_multiples_axis_placement._serialize_json(
                 value["placement"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SmallMultiplesAxisProperties:
+def _deserialize_json(data: dict) -> SmallMultiplesAxisProperties:
     out: SmallMultiplesAxisProperties = {}  # type: ignore[typeddict-item]
     if data.get("Scale") is not None:
         import capo_quicksight.types.small_multiples_axis_scale
 
         out["scale"] = (
-            capo_quicksight.types.small_multiples_axis_scale.deserialize_json(
+            capo_quicksight.types.small_multiples_axis_scale._deserialize_json(
                 data["Scale"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> SmallMultiplesAxisProperties:
         import capo_quicksight.types.small_multiples_axis_placement
 
         out["placement"] = (
-            capo_quicksight.types.small_multiples_axis_placement.deserialize_json(
+            capo_quicksight.types.small_multiples_axis_placement._deserialize_json(
                 data["Placement"]
             )
         )

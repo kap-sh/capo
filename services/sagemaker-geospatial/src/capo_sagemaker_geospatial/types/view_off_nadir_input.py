@@ -11,7 +11,7 @@ class ViewOffNadirInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewOffNadirInput) -> dict:
+def _serialize_json(value: ViewOffNadirInput) -> dict:
     out: dict = {}
     out["LowerBound"] = (
         "NaN"
@@ -34,7 +34,7 @@ def serialize_json(value: ViewOffNadirInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ViewOffNadirInput:
+def _deserialize_json(data: dict) -> ViewOffNadirInput:
     out: ViewOffNadirInput = {}  # type: ignore[typeddict-item]
     if data.get("LowerBound") is not None:
         out["lower_bound"] = float(data["LowerBound"])

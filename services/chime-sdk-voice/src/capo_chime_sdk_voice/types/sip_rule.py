@@ -45,7 +45,7 @@ class SipRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SipRule:
+def _deserialize_json(data: dict) -> SipRule:
     out: SipRule = {}  # type: ignore[typeddict-item]
     if data.get("SipRuleId") is not None:
         out["sip_rule_id"] = data["SipRuleId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> SipRule:
         import capo_chime_sdk_voice.types.sip_rule_trigger_type
 
         out["trigger_type"] = (
-            capo_chime_sdk_voice.types.sip_rule_trigger_type.deserialize_json(
+            capo_chime_sdk_voice.types.sip_rule_trigger_type._deserialize_json(
                 data["TriggerType"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> SipRule:
         import capo_chime_sdk_voice.types.sip_rule_target_application_list
 
         out["target_applications"] = (
-            capo_chime_sdk_voice.types.sip_rule_target_application_list.deserialize_json(
+            capo_chime_sdk_voice.types.sip_rule_target_application_list._deserialize_json(
                 data["TargetApplications"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> SipRule:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> SipRule:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )

@@ -34,27 +34,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValuesException":
-            raise capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException.from_aws_json_1_1(
+            raise capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationInProgressException":
-            raise capo_workspaces.errors.operation_in_progress_exception.OperationInProgressException.from_aws_json_1_1(
+            raise capo_workspaces.errors.operation_in_progress_exception.OperationInProgressException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotSupportedException":
-            raise capo_workspaces.errors.operation_not_supported_exception.OperationNotSupportedException.from_aws_json_1_1(
+            raise capo_workspaces.errors.operation_not_supported_exception.OperationNotSupportedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceUnavailableException":
-            raise capo_workspaces.errors.resource_unavailable_exception.ResourceUnavailableException.from_aws_json_1_1(
+            raise capo_workspaces.errors.resource_unavailable_exception.ResourceUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.migrate_workspace_result.MigrateWorkspaceResult:
     out: capo_workspaces.types.migrate_workspace_result.MigrateWorkspaceResult = (
-        capo_workspaces.types.migrate_workspace_result.deserialize_aws_json_1_1(
+        capo_workspaces.types.migrate_workspace_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.migrate_workspace_result.MigrateWorkspaceResult:
     out: capo_workspaces.types.migrate_workspace_result.MigrateWorkspaceResult = (
-        capo_workspaces.types.migrate_workspace_result.deserialize_aws_json_1_1(
+        capo_workspaces.types.migrate_workspace_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -128,7 +128,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "WorkspacesService.MigrateWorkspace"
     body: bytes | None = json.dumps(
-        capo_workspaces.types.migrate_workspace_request.serialize_aws_json_1_1(input_),
+        capo_workspaces.types.migrate_workspace_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

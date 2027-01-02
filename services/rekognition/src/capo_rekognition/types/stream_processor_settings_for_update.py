@@ -16,13 +16,13 @@ class StreamProcessorSettingsForUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamProcessorSettingsForUpdate) -> dict:
+def _serialize_aws_json_1_1(value: StreamProcessorSettingsForUpdate) -> dict:
     out: dict = {}
     if "connected_home_for_update" in value:
         import capo_rekognition.types.connected_home_settings_for_update
 
         out["ConnectedHomeForUpdate"] = (
-            capo_rekognition.types.connected_home_settings_for_update.serialize_aws_json_1_1(
+            capo_rekognition.types.connected_home_settings_for_update._serialize_aws_json_1_1(
                 value["connected_home_for_update"]
             )
         )

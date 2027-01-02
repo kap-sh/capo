@@ -11,12 +11,12 @@ PersonasSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PersonasSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> PersonasSummaryList:
     import capo_kendra.types.personas_summary
 
     out: PersonasSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kendra.types.personas_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_kendra.types.personas_summary._deserialize_aws_json_1_1(item))
     return out

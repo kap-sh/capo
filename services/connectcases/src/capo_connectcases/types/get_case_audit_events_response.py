@@ -17,7 +17,7 @@ class GetCaseAuditEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCaseAuditEventsResponse:
+def _deserialize_json(data: dict) -> GetCaseAuditEventsResponse:
     out: GetCaseAuditEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> GetCaseAuditEventsResponse:
         import capo_connectcases.types.audit_events_list
 
         out["audit_events"] = (
-            capo_connectcases.types.audit_events_list.deserialize_json(
+            capo_connectcases.types.audit_events_list._deserialize_json(
                 data["auditEvents"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> GetCaseAuditEventsResponse:
     return out
 
 
-def redact_sensitive(value: GetCaseAuditEventsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCaseAuditEventsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "audit_events" in value:
         import capo_connectcases.types.audit_events_list
 
         out["audit_events"] = (
-            capo_connectcases.types.audit_events_list.redact_sensitive(
+            capo_connectcases.types.audit_events_list._redact_sensitive(
                 value["audit_events"]
             )
         )

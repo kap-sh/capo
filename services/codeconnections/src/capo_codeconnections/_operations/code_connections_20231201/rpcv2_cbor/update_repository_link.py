@@ -34,31 +34,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_codeconnections.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_codeconnections.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "ConditionalCheckFailedException":
-            raise capo_codeconnections.errors.conditional_check_failed_exception.ConditionalCheckFailedException.from_cbor(
+            raise capo_codeconnections.errors.conditional_check_failed_exception.ConditionalCheckFailedException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_codeconnections.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_codeconnections.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_codeconnections.errors.invalid_input_exception.InvalidInputException.from_cbor(
+            raise capo_codeconnections.errors.invalid_input_exception.InvalidInputException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_codeconnections.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_codeconnections.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case "UpdateOutOfSyncException":
-            raise capo_codeconnections.errors.update_out_of_sync_exception.UpdateOutOfSyncException.from_cbor(
+            raise capo_codeconnections.errors.update_out_of_sync_exception.UpdateOutOfSyncException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_response(
 ) -> (
     capo_codeconnections.types.update_repository_link_output.UpdateRepositoryLinkOutput
 ):
-    out: capo_codeconnections.types.update_repository_link_output.UpdateRepositoryLinkOutput = capo_codeconnections.types.update_repository_link_output.deserialize_cbor(
+    out: capo_codeconnections.types.update_repository_link_output.UpdateRepositoryLinkOutput = capo_codeconnections.types.update_repository_link_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> (
     capo_codeconnections.types.update_repository_link_output.UpdateRepositoryLinkOutput
 ):
-    out: capo_codeconnections.types.update_repository_link_output.UpdateRepositoryLinkOutput = capo_codeconnections.types.update_repository_link_output.deserialize_cbor(
+    out: capo_codeconnections.types.update_repository_link_output.UpdateRepositoryLinkOutput = capo_codeconnections.types.update_repository_link_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -136,7 +136,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codeconnections.types.update_repository_link_input.serialize_cbor(input_)
+        capo_codeconnections.types.update_repository_link_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

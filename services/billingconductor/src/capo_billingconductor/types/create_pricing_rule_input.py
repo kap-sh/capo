@@ -55,19 +55,19 @@ class CreatePricingRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePricingRuleInput) -> dict:
+def _serialize_json(value: CreatePricingRuleInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_billingconductor.types.pricing_rule_scope
 
-    out["Scope"] = capo_billingconductor.types.pricing_rule_scope.serialize_json(
+    out["Scope"] = capo_billingconductor.types.pricing_rule_scope._serialize_json(
         value["scope"]
     )
     import capo_billingconductor.types.pricing_rule_type
 
-    out["Type"] = capo_billingconductor.types.pricing_rule_type.serialize_json(
+    out["Type"] = capo_billingconductor.types.pricing_rule_type._serialize_json(
         value["type"]
     )
     if "modifier_percentage" in value:
@@ -85,14 +85,14 @@ def serialize_json(value: CreatePricingRuleInput) -> dict:
     if "tags" in value:
         import capo_billingconductor.types.tag_map
 
-        out["Tags"] = capo_billingconductor.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_billingconductor.types.tag_map._serialize_json(value["tags"])
     if "billing_entity" in value:
         out["BillingEntity"] = value["billing_entity"]
     if "tiering" in value:
         import capo_billingconductor.types.create_tiering_input
 
         out["Tiering"] = (
-            capo_billingconductor.types.create_tiering_input.serialize_json(
+            capo_billingconductor.types.create_tiering_input._serialize_json(
                 value["tiering"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_json(value: CreatePricingRuleInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreatePricingRuleInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePricingRuleInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

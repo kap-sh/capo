@@ -53,7 +53,7 @@ class CreateServiceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceRequest) -> dict:
+def _serialize_json(value: CreateServiceRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -65,7 +65,7 @@ def serialize_json(value: CreateServiceRequest) -> dict:
         import capo_migration_hub_refactor_spaces.types.url_endpoint_input
 
         out["UrlEndpoint"] = (
-            capo_migration_hub_refactor_spaces.types.url_endpoint_input.serialize_json(
+            capo_migration_hub_refactor_spaces.types.url_endpoint_input._serialize_json(
                 value["url_endpoint"]
             )
         )
@@ -73,14 +73,14 @@ def serialize_json(value: CreateServiceRequest) -> dict:
         import capo_migration_hub_refactor_spaces.types.lambda_endpoint_input
 
         out["LambdaEndpoint"] = (
-            capo_migration_hub_refactor_spaces.types.lambda_endpoint_input.serialize_json(
+            capo_migration_hub_refactor_spaces.types.lambda_endpoint_input._serialize_json(
                 value["lambda_endpoint"]
             )
         )
     if "tags" in value:
         import capo_migration_hub_refactor_spaces.types.tag_map
 
-        out["Tags"] = capo_migration_hub_refactor_spaces.types.tag_map.serialize_json(
+        out["Tags"] = capo_migration_hub_refactor_spaces.types.tag_map._serialize_json(
             value["tags"]
         )
     if "client_token" in value:
@@ -88,7 +88,7 @@ def serialize_json(value: CreateServiceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateServiceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateServiceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

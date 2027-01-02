@@ -20,13 +20,13 @@ class MetricToRetain(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricToRetain) -> dict:
+def _serialize_json(value: MetricToRetain) -> dict:
     out: dict = {}
     out["metric"] = value["metric"]
     if "metric_dimension" in value:
         import capo_iot.types.metric_dimension
 
-        out["metricDimension"] = capo_iot.types.metric_dimension.serialize_json(
+        out["metricDimension"] = capo_iot.types.metric_dimension._serialize_json(
             value["metric_dimension"]
         )
     if "export_metric" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: MetricToRetain) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MetricToRetain:
+def _deserialize_json(data: dict) -> MetricToRetain:
     out: MetricToRetain = {}  # type: ignore[typeddict-item]
     if data.get("metric") is not None:
         out["metric"] = data["metric"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> MetricToRetain:
     if data.get("metricDimension") is not None:
         import capo_iot.types.metric_dimension
 
-        out["metric_dimension"] = capo_iot.types.metric_dimension.deserialize_json(
+        out["metric_dimension"] = capo_iot.types.metric_dimension._deserialize_json(
             data["metricDimension"]
         )
     if data.get("exportMetric") is not None:

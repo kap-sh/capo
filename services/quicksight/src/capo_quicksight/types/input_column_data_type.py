@@ -15,9 +15,9 @@ InputColumnDataType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputColumnDataType) -> str:
+def _serialize_json(value: InputColumnDataType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputColumnDataType:
+def _deserialize_json(data: str) -> InputColumnDataType:
     return cast(InputColumnDataType, data)

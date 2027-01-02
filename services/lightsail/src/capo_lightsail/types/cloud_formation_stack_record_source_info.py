@@ -21,13 +21,13 @@ class CloudFormationStackRecordSourceInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CloudFormationStackRecordSourceInfo:
+def _deserialize_aws_json_1_1(data: dict) -> CloudFormationStackRecordSourceInfo:
     out: CloudFormationStackRecordSourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         import capo_lightsail.types.cloud_formation_stack_record_source_type
 
         out["resource_type"] = (
-            capo_lightsail.types.cloud_formation_stack_record_source_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.cloud_formation_stack_record_source_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )

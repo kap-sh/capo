@@ -26,13 +26,13 @@ class AssetContract(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetContract:
+def _deserialize_json(data: dict) -> AssetContract:
     out: AssetContract = {}  # type: ignore[typeddict-item]
     if data.get("contractIdentifier") is not None:
         import capo_managedblockchain_query.types.contract_identifier
 
         out["contract_identifier"] = (
-            capo_managedblockchain_query.types.contract_identifier.deserialize_json(
+            capo_managedblockchain_query.types.contract_identifier._deserialize_json(
                 data["contractIdentifier"]
             )
         )

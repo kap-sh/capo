@@ -6,9 +6,9 @@ PackageContentType: TypeAlias = Literal["application/zip",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageContentType) -> str:
+def _serialize_json(value: PackageContentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PackageContentType:
+def _deserialize_json(data: str) -> PackageContentType:
     return cast(PackageContentType, data)

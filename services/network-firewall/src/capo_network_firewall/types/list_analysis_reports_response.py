@@ -21,13 +21,13 @@ class ListAnalysisReportsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAnalysisReportsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListAnalysisReportsResponse:
     out: ListAnalysisReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReports") is not None:
         import capo_network_firewall.types.analysis_reports
 
         out["analysis_reports"] = (
-            capo_network_firewall.types.analysis_reports.deserialize_aws_json_1_0(
+            capo_network_firewall.types.analysis_reports._deserialize_aws_json_1_0(
                 data["AnalysisReports"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListAnalysisReportsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAnalysisReportsResponse:
+def _deserialize_cbor(data: dict) -> ListAnalysisReportsResponse:
     out: ListAnalysisReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReports") is not None:
         import capo_network_firewall.types.analysis_reports
 
         out["analysis_reports"] = (
-            capo_network_firewall.types.analysis_reports.deserialize_cbor(
+            capo_network_firewall.types.analysis_reports._deserialize_cbor(
                 data["AnalysisReports"]
             )
         )

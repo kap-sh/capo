@@ -42,7 +42,7 @@ class EventRuleStructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventRuleStructure:
+def _deserialize_json(data: dict) -> EventRuleStructure:
     out: EventRuleStructure = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> EventRuleStructure:
     if data.get("creationTime") is not None:
         import capo_notifications.types.creation_time
 
-        out["creation_time"] = capo_notifications.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_notifications.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> EventRuleStructure:
     if data.get("regions") is not None:
         import capo_notifications.types.regions
 
-        out["regions"] = capo_notifications.types.regions.deserialize_json(
+        out["regions"] = capo_notifications.types.regions._deserialize_json(
             data["regions"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> EventRuleStructure:
         import capo_notifications.types.managed_rule_arns
 
         out["managed_rules"] = (
-            capo_notifications.types.managed_rule_arns.deserialize_json(
+            capo_notifications.types.managed_rule_arns._deserialize_json(
                 data["managedRules"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> EventRuleStructure:
         import capo_notifications.types.status_summary_by_region
 
         out["status_summary_by_region"] = (
-            capo_notifications.types.status_summary_by_region.deserialize_json(
+            capo_notifications.types.status_summary_by_region._deserialize_json(
                 data["statusSummaryByRegion"]
             )
         )

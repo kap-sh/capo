@@ -11,7 +11,7 @@ TemplateQuestions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TemplateQuestions:
+def _deserialize_json(data: list) -> TemplateQuestions:
     import capo_wellarchitected.types.profile_template_question
 
     out: TemplateQuestions = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TemplateQuestions:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.profile_template_question.deserialize_json(item)
+            capo_wellarchitected.types.profile_template_question._deserialize_json(item)
         )
     return out

@@ -16,7 +16,7 @@ class GetSnowballUsageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSnowballUsageResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetSnowballUsageResult:
     out: GetSnowballUsageResult = {}  # type: ignore[typeddict-item]
     if data.get("SnowballLimit") is not None:
         out["snowball_limit"] = data["SnowballLimit"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSnowballUsageResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetSnowballUsageResult:
+def _deserialize_cbor(data: dict) -> GetSnowballUsageResult:
     out: GetSnowballUsageResult = {}  # type: ignore[typeddict-item]
     if data.get("SnowballLimit") is not None:
         out["snowball_limit"] = data["SnowballLimit"]

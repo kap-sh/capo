@@ -18,7 +18,7 @@ class BooleanColumnStatisticsData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BooleanColumnStatisticsData) -> dict:
+def _serialize_aws_json_1_1(value: BooleanColumnStatisticsData) -> dict:
     out: dict = {}
     out["NumberOfTrues"] = value.get("number_of_trues", 0)
     out["NumberOfFalses"] = value.get("number_of_falses", 0)
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: BooleanColumnStatisticsData) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BooleanColumnStatisticsData:
+def _deserialize_aws_json_1_1(data: dict) -> BooleanColumnStatisticsData:
     out: BooleanColumnStatisticsData = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfTrues") is not None:
         out["number_of_trues"] = data["NumberOfTrues"]

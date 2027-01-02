@@ -23,7 +23,7 @@ class ListPoolOriginationIdentitiesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListPoolOriginationIdentitiesResult:
+def _deserialize_aws_json_1_0(data: dict) -> ListPoolOriginationIdentitiesResult:
     out: ListPoolOriginationIdentitiesResult = {}  # type: ignore[typeddict-item]
     if data.get("PoolArn") is not None:
         out["pool_arn"] = data["PoolArn"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListPoolOriginationIdentitiesResult:
         import capo_pinpoint_sms_voice_v2.types.origination_identity_metadata_list
 
         out["origination_identities"] = (
-            capo_pinpoint_sms_voice_v2.types.origination_identity_metadata_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.origination_identity_metadata_list._deserialize_aws_json_1_0(
                 data["OriginationIdentities"]
             )
         )

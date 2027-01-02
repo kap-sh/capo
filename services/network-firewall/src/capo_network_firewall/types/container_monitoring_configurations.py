@@ -11,20 +11,20 @@ ContainerMonitoringConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ContainerMonitoringConfigurations) -> list:
+def _serialize_aws_json_1_0(value: ContainerMonitoringConfigurations) -> list:
     import capo_network_firewall.types.container_monitoring_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.container_monitoring_configuration.serialize_aws_json_1_0(
+            capo_network_firewall.types.container_monitoring_configuration._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ContainerMonitoringConfigurations:
+def _deserialize_aws_json_1_0(data: list) -> ContainerMonitoringConfigurations:
     import capo_network_firewall.types.container_monitoring_configuration
 
     out: ContainerMonitoringConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> ContainerMonitoringConfigurations:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.container_monitoring_configuration.deserialize_aws_json_1_0(
+            capo_network_firewall.types.container_monitoring_configuration._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,20 +40,20 @@ def deserialize_aws_json_1_0(data: list) -> ContainerMonitoringConfigurations:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerMonitoringConfigurations) -> list:
+def _serialize_cbor(value: ContainerMonitoringConfigurations) -> list:
     import capo_network_firewall.types.container_monitoring_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.container_monitoring_configuration.serialize_cbor(
+            capo_network_firewall.types.container_monitoring_configuration._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> ContainerMonitoringConfigurations:
+def _deserialize_cbor(data: list) -> ContainerMonitoringConfigurations:
     import capo_network_firewall.types.container_monitoring_configuration
 
     out: ContainerMonitoringConfigurations = []
@@ -61,7 +61,7 @@ def deserialize_cbor(data: list) -> ContainerMonitoringConfigurations:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.container_monitoring_configuration.deserialize_cbor(
+            capo_network_firewall.types.container_monitoring_configuration._deserialize_cbor(
                 item
             )
         )

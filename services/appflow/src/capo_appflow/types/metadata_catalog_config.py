@@ -16,26 +16,26 @@ class MetadataCatalogConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataCatalogConfig) -> dict:
+def _serialize_json(value: MetadataCatalogConfig) -> dict:
     out: dict = {}
     if "glue_data_catalog" in value:
         import capo_appflow.types.glue_data_catalog_config
 
         out["glueDataCatalog"] = (
-            capo_appflow.types.glue_data_catalog_config.serialize_json(
+            capo_appflow.types.glue_data_catalog_config._serialize_json(
                 value["glue_data_catalog"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetadataCatalogConfig:
+def _deserialize_json(data: dict) -> MetadataCatalogConfig:
     out: MetadataCatalogConfig = {}  # type: ignore[typeddict-item]
     if data.get("glueDataCatalog") is not None:
         import capo_appflow.types.glue_data_catalog_config
 
         out["glue_data_catalog"] = (
-            capo_appflow.types.glue_data_catalog_config.deserialize_json(
+            capo_appflow.types.glue_data_catalog_config._deserialize_json(
                 data["glueDataCatalog"]
             )
         )

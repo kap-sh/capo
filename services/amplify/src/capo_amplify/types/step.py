@@ -46,7 +46,7 @@ class Step(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Step:
+def _deserialize_json(data: dict) -> Step:
     out: Step = {}  # type: ignore[typeddict-item]
     if data.get("stepName") is not None:
         out["step_name"] = data["stepName"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> Step:
     if data.get("startTime") is not None:
         import capo_amplify.types.start_time
 
-        out["start_time"] = capo_amplify.types.start_time.deserialize_json(
+        out["start_time"] = capo_amplify.types.start_time._deserialize_json(
             data["startTime"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> Step:
     if data.get("status") is not None:
         import capo_amplify.types.job_status
 
-        out["status"] = capo_amplify.types.job_status.deserialize_json(data["status"])
+        out["status"] = capo_amplify.types.job_status._deserialize_json(data["status"])
     else:
         import typing
 
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> Step:
     if data.get("endTime") is not None:
         import capo_amplify.types.end_time
 
-        out["end_time"] = capo_amplify.types.end_time.deserialize_json(data["endTime"])
+        out["end_time"] = capo_amplify.types.end_time._deserialize_json(data["endTime"])
     else:
         import datetime
 
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> Step:
     if data.get("screenshots") is not None:
         import capo_amplify.types.screenshots
 
-        out["screenshots"] = capo_amplify.types.screenshots.deserialize_json(
+        out["screenshots"] = capo_amplify.types.screenshots._deserialize_json(
             data["screenshots"]
         )
     if data.get("statusReason") is not None:

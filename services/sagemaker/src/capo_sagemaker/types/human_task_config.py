@@ -63,14 +63,14 @@ class HumanTaskConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HumanTaskConfig) -> dict:
+def _serialize_aws_json_1_1(value: HumanTaskConfig) -> dict:
     out: dict = {}
     if "workteam_arn" in value:
         out["WorkteamArn"] = value["workteam_arn"]
     if "ui_config" in value:
         import capo_sagemaker.types.ui_config
 
-        out["UiConfig"] = capo_sagemaker.types.ui_config.serialize_aws_json_1_1(
+        out["UiConfig"] = capo_sagemaker.types.ui_config._serialize_aws_json_1_1(
             value["ui_config"]
         )
     if "pre_human_task_lambda_arn" in value:
@@ -78,8 +78,10 @@ def serialize_aws_json_1_1(value: HumanTaskConfig) -> dict:
     if "task_keywords" in value:
         import capo_sagemaker.types.task_keywords
 
-        out["TaskKeywords"] = capo_sagemaker.types.task_keywords.serialize_aws_json_1_1(
-            value["task_keywords"]
+        out["TaskKeywords"] = (
+            capo_sagemaker.types.task_keywords._serialize_aws_json_1_1(
+                value["task_keywords"]
+            )
         )
     if "task_title" in value:
         out["TaskTitle"] = value["task_title"]
@@ -101,7 +103,7 @@ def serialize_aws_json_1_1(value: HumanTaskConfig) -> dict:
         import capo_sagemaker.types.annotation_consolidation_config
 
         out["AnnotationConsolidationConfig"] = (
-            capo_sagemaker.types.annotation_consolidation_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.annotation_consolidation_config._serialize_aws_json_1_1(
                 value["annotation_consolidation_config"]
             )
         )
@@ -109,21 +111,21 @@ def serialize_aws_json_1_1(value: HumanTaskConfig) -> dict:
         import capo_sagemaker.types.public_workforce_task_price
 
         out["PublicWorkforceTaskPrice"] = (
-            capo_sagemaker.types.public_workforce_task_price.serialize_aws_json_1_1(
+            capo_sagemaker.types.public_workforce_task_price._serialize_aws_json_1_1(
                 value["public_workforce_task_price"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HumanTaskConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HumanTaskConfig:
     out: HumanTaskConfig = {}  # type: ignore[typeddict-item]
     if data.get("WorkteamArn") is not None:
         out["workteam_arn"] = data["WorkteamArn"]
     if data.get("UiConfig") is not None:
         import capo_sagemaker.types.ui_config
 
-        out["ui_config"] = capo_sagemaker.types.ui_config.deserialize_aws_json_1_1(
+        out["ui_config"] = capo_sagemaker.types.ui_config._deserialize_aws_json_1_1(
             data["UiConfig"]
         )
     if data.get("PreHumanTaskLambdaArn") is not None:
@@ -132,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> HumanTaskConfig:
         import capo_sagemaker.types.task_keywords
 
         out["task_keywords"] = (
-            capo_sagemaker.types.task_keywords.deserialize_aws_json_1_1(
+            capo_sagemaker.types.task_keywords._deserialize_aws_json_1_1(
                 data["TaskKeywords"]
             )
         )
@@ -156,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> HumanTaskConfig:
         import capo_sagemaker.types.annotation_consolidation_config
 
         out["annotation_consolidation_config"] = (
-            capo_sagemaker.types.annotation_consolidation_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.annotation_consolidation_config._deserialize_aws_json_1_1(
                 data["AnnotationConsolidationConfig"]
             )
         )
@@ -164,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> HumanTaskConfig:
         import capo_sagemaker.types.public_workforce_task_price
 
         out["public_workforce_task_price"] = (
-            capo_sagemaker.types.public_workforce_task_price.deserialize_aws_json_1_1(
+            capo_sagemaker.types.public_workforce_task_price._deserialize_aws_json_1_1(
                 data["PublicWorkforceTaskPrice"]
             )
         )

@@ -40,7 +40,7 @@ DialerConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DialerConfig) -> dict:
+def _serialize_json(value: DialerConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DialerConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: DialerConfig) -> dict:
         import capo_connectcampaigns.types.progressive_dialer_config
 
         return {
-            "progressiveDialerConfig": capo_connectcampaigns.types.progressive_dialer_config.serialize_json(
+            "progressiveDialerConfig": capo_connectcampaigns.types.progressive_dialer_config._serialize_json(
                 value["progressiveDialerConfig"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: DialerConfig) -> dict:
         import capo_connectcampaigns.types.predictive_dialer_config
 
         return {
-            "predictiveDialerConfig": capo_connectcampaigns.types.predictive_dialer_config.serialize_json(
+            "predictiveDialerConfig": capo_connectcampaigns.types.predictive_dialer_config._serialize_json(
                 value["predictiveDialerConfig"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: DialerConfig) -> dict:
         import capo_connectcampaigns.types.agentless_dialer_config
 
         return {
-            "agentlessDialerConfig": capo_connectcampaigns.types.agentless_dialer_config.serialize_json(
+            "agentlessDialerConfig": capo_connectcampaigns.types.agentless_dialer_config._serialize_json(
                 value["agentlessDialerConfig"]
             )
         }
@@ -73,12 +73,12 @@ def serialize_json(value: DialerConfig) -> dict:
         raise SerializationError("DialerConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> DialerConfig:
+def _deserialize_json(data: dict) -> DialerConfig:
     if data.get("progressiveDialerConfig") is not None:
         import capo_connectcampaigns.types.progressive_dialer_config
 
         return {
-            "progressiveDialerConfig": capo_connectcampaigns.types.progressive_dialer_config.deserialize_json(
+            "progressiveDialerConfig": capo_connectcampaigns.types.progressive_dialer_config._deserialize_json(
                 data["progressiveDialerConfig"]
             )
         }
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> DialerConfig:
         import capo_connectcampaigns.types.predictive_dialer_config
 
         return {
-            "predictiveDialerConfig": capo_connectcampaigns.types.predictive_dialer_config.deserialize_json(
+            "predictiveDialerConfig": capo_connectcampaigns.types.predictive_dialer_config._deserialize_json(
                 data["predictiveDialerConfig"]
             )
         }
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> DialerConfig:
         import capo_connectcampaigns.types.agentless_dialer_config
 
         return {
-            "agentlessDialerConfig": capo_connectcampaigns.types.agentless_dialer_config.deserialize_json(
+            "agentlessDialerConfig": capo_connectcampaigns.types.agentless_dialer_config._deserialize_json(
                 data["agentlessDialerConfig"]
             )
         }

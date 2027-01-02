@@ -6,9 +6,9 @@ FixedPosition: TypeAlias = Literal["first",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FixedPosition) -> str:
+def _serialize_json(value: FixedPosition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FixedPosition:
+def _deserialize_json(data: str) -> FixedPosition:
     return cast(FixedPosition, data)

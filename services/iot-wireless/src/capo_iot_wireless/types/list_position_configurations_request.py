@@ -21,6 +21,6 @@ class ListPositionConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPositionConfigurationsRequest) -> dict:
+def _serialize_json(value: ListPositionConfigurationsRequest) -> dict:
     out: dict = {}
     return out

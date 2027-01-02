@@ -14,12 +14,12 @@ class UpdateEnvironmentConnectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateEnvironmentConnectorResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateEnvironmentConnectorResponse:
     out: UpdateEnvironmentConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("connector") is not None:
         import capo_evs.types.connector
 
-        out["connector"] = capo_evs.types.connector.deserialize_aws_json_1_0(
+        out["connector"] = capo_evs.types.connector._deserialize_aws_json_1_0(
             data["connector"]
         )
     return out

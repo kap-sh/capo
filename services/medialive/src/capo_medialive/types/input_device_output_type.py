@@ -11,5 +11,5 @@ InputDeviceOutputType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InputDeviceOutputType:
+def _deserialize_json(data: str) -> InputDeviceOutputType:
     return cast(InputDeviceOutputType, data)

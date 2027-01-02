@@ -14,14 +14,14 @@ class PartitionSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PartitionSource) -> dict:
+def _serialize_json(value: PartitionSource) -> dict:
     out: dict = {}
     if "source_name" in value:
         out["sourceName"] = value["source_name"]
     return out
 
 
-def deserialize_json(data: dict) -> PartitionSource:
+def _deserialize_json(data: dict) -> PartitionSource:
     out: PartitionSource = {}  # type: ignore[typeddict-item]
     if data.get("sourceName") is not None:
         out["source_name"] = data["sourceName"]

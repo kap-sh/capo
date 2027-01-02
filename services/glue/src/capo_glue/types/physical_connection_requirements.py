@@ -21,7 +21,7 @@ class PhysicalConnectionRequirements(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PhysicalConnectionRequirements) -> dict:
+def _serialize_aws_json_1_1(value: PhysicalConnectionRequirements) -> dict:
     out: dict = {}
     if "subnet_id" in value:
         out["SubnetId"] = value["subnet_id"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: PhysicalConnectionRequirements) -> dict:
         import capo_glue.types.security_group_id_list
 
         out["SecurityGroupIdList"] = (
-            capo_glue.types.security_group_id_list.serialize_aws_json_1_1(
+            capo_glue.types.security_group_id_list._serialize_aws_json_1_1(
                 value["security_group_id_list"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: PhysicalConnectionRequirements) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PhysicalConnectionRequirements:
+def _deserialize_aws_json_1_1(data: dict) -> PhysicalConnectionRequirements:
     out: PhysicalConnectionRequirements = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:
         out["subnet_id"] = data["SubnetId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> PhysicalConnectionRequirements:
         import capo_glue.types.security_group_id_list
 
         out["security_group_id_list"] = (
-            capo_glue.types.security_group_id_list.deserialize_aws_json_1_1(
+            capo_glue.types.security_group_id_list._deserialize_aws_json_1_1(
                 data["SecurityGroupIdList"]
             )
         )

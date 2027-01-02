@@ -17,6 +17,6 @@ class GetAgentDownloadInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentDownloadInput) -> dict:
+def _serialize_json(value: GetAgentDownloadInput) -> dict:
     out: dict = {}
     return out

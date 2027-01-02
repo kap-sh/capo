@@ -10,5 +10,5 @@ CrawlerState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> CrawlerState:
+def _deserialize_aws_json_1_1(data: str) -> CrawlerState:
     return cast(CrawlerState, data)

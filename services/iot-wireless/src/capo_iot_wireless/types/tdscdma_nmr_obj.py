@@ -26,7 +26,7 @@ class TdscdmaNmrObj(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TdscdmaNmrObj) -> dict:
+def _serialize_json(value: TdscdmaNmrObj) -> dict:
     out: dict = {}
     out["Uarfcn"] = value["uarfcn"]
     out["CellParams"] = value["cell_params"]

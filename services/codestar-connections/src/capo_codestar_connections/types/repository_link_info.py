@@ -38,7 +38,7 @@ class RepositoryLinkInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RepositoryLinkInfo:
+def _deserialize_aws_json_1_0(data: dict) -> RepositoryLinkInfo:
     out: RepositoryLinkInfo = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:
         out["connection_arn"] = data["ConnectionArn"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> RepositoryLinkInfo:
         import capo_codestar_connections.types.provider_type
 
         out["provider_type"] = (
-            capo_codestar_connections.types.provider_type.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.provider_type._deserialize_aws_json_1_0(
                 data["ProviderType"]
             )
         )

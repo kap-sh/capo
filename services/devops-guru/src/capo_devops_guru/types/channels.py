@@ -11,12 +11,12 @@ Channels: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Channels:
+def _deserialize_json(data: list) -> Channels:
     import capo_devops_guru.types.notification_channel
 
     out: Channels = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_guru.types.notification_channel.deserialize_json(item))
+        out.append(capo_devops_guru.types.notification_channel._deserialize_json(item))
     return out

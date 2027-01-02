@@ -13,7 +13,7 @@ class TaskStatistics(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskStatistics:
+def _deserialize_cbor(data: dict) -> TaskStatistics:
     out: TaskStatistics = {}  # type: ignore[typeddict-item]
     if data.get("numberOfDocumentsAnalyzed") is not None:
         out["number_of_documents_analyzed"] = data["numberOfDocumentsAnalyzed"]

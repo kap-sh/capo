@@ -50,7 +50,7 @@ class IpamPrefixListResolver(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPrefixListResolver:
+def _deserialize_ec2_query(el: Element) -> IpamPrefixListResolver:
     out: IpamPrefixListResolver = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
@@ -78,7 +78,7 @@ def deserialize_ec2_query(el: Element) -> IpamPrefixListResolver:
     if child_address_family is not None:
         import capo_ec2.types.address_family
 
-        out["address_family"] = capo_ec2.types.address_family.deserialize_ec2_query(
+        out["address_family"] = capo_ec2.types.address_family._deserialize_ec2_query(
             child_address_family
         )
     child_state = el.find("state")
@@ -86,7 +86,7 @@ def deserialize_ec2_query(el: Element) -> IpamPrefixListResolver:
         import capo_ec2.types.ipam_prefix_list_resolver_state
 
         out["state"] = (
-            capo_ec2.types.ipam_prefix_list_resolver_state.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -94,13 +94,13 @@ def deserialize_ec2_query(el: Element) -> IpamPrefixListResolver:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_last_version_creation_status = el.find("lastVersionCreationStatus")
     if child_last_version_creation_status is not None:
         import capo_ec2.types.ipam_prefix_list_resolver_version_creation_status
 
         out["last_version_creation_status"] = (
-            capo_ec2.types.ipam_prefix_list_resolver_version_creation_status.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver_version_creation_status._deserialize_ec2_query(
                 child_last_version_creation_status
             )
         )

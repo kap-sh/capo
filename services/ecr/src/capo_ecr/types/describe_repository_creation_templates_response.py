@@ -22,7 +22,9 @@ class DescribeRepositoryCreationTemplatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRepositoryCreationTemplatesResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> DescribeRepositoryCreationTemplatesResponse:
     out: DescribeRepositoryCreationTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeRepositoryCreationTemplatesR
         import capo_ecr.types.repository_creation_template_list
 
         out["repository_creation_templates"] = (
-            capo_ecr.types.repository_creation_template_list.deserialize_aws_json_1_1(
+            capo_ecr.types.repository_creation_template_list._deserialize_aws_json_1_1(
                 data["repositoryCreationTemplates"]
             )
         )

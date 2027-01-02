@@ -11,10 +11,10 @@ TextLocaleTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextLocaleTypeList) -> list:
+def _serialize_json(value: TextLocaleTypeList) -> list:
     import capo_workdocs.types.language_code_type
 
     out: list = []
     for item in value:
-        out.append(capo_workdocs.types.language_code_type.serialize_json(item))
+        out.append(capo_workdocs.types.language_code_type._serialize_json(item))
     return out

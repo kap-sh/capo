@@ -19,28 +19,30 @@ class GetInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetInstanceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetInstanceResponse:
     out: GetInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceOwner") is not None:
         out["resource_owner"] = data["ResourceOwner"]
     if data.get("Instance") is not None:
         import capo_servicediscovery.types.instance
 
-        out["instance"] = capo_servicediscovery.types.instance.deserialize_aws_json_1_1(
-            data["Instance"]
+        out["instance"] = (
+            capo_servicediscovery.types.instance._deserialize_aws_json_1_1(
+                data["Instance"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetInstanceResponse:
+def _deserialize_cbor(data: dict) -> GetInstanceResponse:
     out: GetInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceOwner") is not None:
         out["resource_owner"] = data["ResourceOwner"]
     if data.get("Instance") is not None:
         import capo_servicediscovery.types.instance
 
-        out["instance"] = capo_servicediscovery.types.instance.deserialize_cbor(
+        out["instance"] = capo_servicediscovery.types.instance._deserialize_cbor(
             data["Instance"]
         )
     return out

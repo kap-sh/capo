@@ -6,9 +6,9 @@ RemediationTargetType: TypeAlias = Literal["SSM_DOCUMENT",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemediationTargetType) -> str:
+def _serialize_aws_json_1_1(value: RemediationTargetType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RemediationTargetType:
+def _deserialize_aws_json_1_1(data: str) -> RemediationTargetType:
     return cast(RemediationTargetType, data)

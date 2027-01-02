@@ -8,6 +8,6 @@ class DeleteQueueEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteQueueEnvironmentResponse:
+def _deserialize_json(data: dict) -> DeleteQueueEnvironmentResponse:
     out: DeleteQueueEnvironmentResponse = {}  # type: ignore[typeddict-item]
     return out

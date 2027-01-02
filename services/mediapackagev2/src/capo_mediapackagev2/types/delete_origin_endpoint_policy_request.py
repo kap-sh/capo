@@ -18,6 +18,6 @@ class DeleteOriginEndpointPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteOriginEndpointPolicyRequest) -> dict:
+def _serialize_json(value: DeleteOriginEndpointPolicyRequest) -> dict:
     out: dict = {}
     return out

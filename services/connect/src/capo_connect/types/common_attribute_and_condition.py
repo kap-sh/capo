@@ -16,12 +16,14 @@ class CommonAttributeAndCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommonAttributeAndCondition) -> dict:
+def _serialize_json(value: CommonAttributeAndCondition) -> dict:
     out: dict = {}
     if "tag_conditions" in value:
         import capo_connect.types.tag_and_condition_list
 
-        out["TagConditions"] = capo_connect.types.tag_and_condition_list.serialize_json(
-            value["tag_conditions"]
+        out["TagConditions"] = (
+            capo_connect.types.tag_and_condition_list._serialize_json(
+                value["tag_conditions"]
+            )
         )
     return out

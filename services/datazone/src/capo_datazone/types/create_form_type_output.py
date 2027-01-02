@@ -30,7 +30,7 @@ class CreateFormTypeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFormTypeOutput:
+def _deserialize_json(data: dict) -> CreateFormTypeOutput:
     out: CreateFormTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CreateFormTypeOutput:
     return out
 
 
-def redact_sensitive(value: CreateFormTypeOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFormTypeOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

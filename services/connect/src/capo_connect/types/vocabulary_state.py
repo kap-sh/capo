@@ -11,9 +11,9 @@ VocabularyState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VocabularyState) -> str:
+def _serialize_json(value: VocabularyState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VocabularyState:
+def _deserialize_json(data: str) -> VocabularyState:
     return cast(VocabularyState, data)

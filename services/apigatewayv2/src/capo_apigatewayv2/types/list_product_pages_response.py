@@ -21,13 +21,13 @@ class ListProductPagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProductPagesResponse:
+def _deserialize_json(data: dict) -> ListProductPagesResponse:
     out: ListProductPagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_apigatewayv2.types.__list_of_product_page_summary_no_body
 
         out["items"] = (
-            capo_apigatewayv2.types.__list_of_product_page_summary_no_body.deserialize_json(
+            capo_apigatewayv2.types.__list_of_product_page_summary_no_body._deserialize_json(
                 data["items"]
             )
         )

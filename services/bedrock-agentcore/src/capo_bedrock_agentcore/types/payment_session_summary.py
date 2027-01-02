@@ -31,7 +31,7 @@ class PaymentSessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PaymentSessionSummary:
+def _deserialize_json(data: dict) -> PaymentSessionSummary:
     out: PaymentSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("paymentSessionId") is not None:
         out["payment_session_id"] = data["paymentSessionId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> PaymentSessionSummary:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> PaymentSessionSummary:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

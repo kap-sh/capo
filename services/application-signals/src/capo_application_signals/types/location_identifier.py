@@ -27,7 +27,7 @@ LocationIdentifier: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocationIdentifier) -> dict:
+def _serialize_json(value: LocationIdentifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"LocationIdentifier: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,7 +36,7 @@ def serialize_json(value: LocationIdentifier) -> dict:
         import capo_application_signals.types.code_location
 
         return {
-            "CodeLocation": capo_application_signals.types.code_location.serialize_json(
+            "CodeLocation": capo_application_signals.types.code_location._serialize_json(
                 value["CodeLocation"]
             )
         }

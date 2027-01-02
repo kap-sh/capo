@@ -17,13 +17,15 @@ class GetRevenueStatisticsTimeSeriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRevenueStatisticsTimeSeriesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRevenueStatisticsTimeSeriesResponse:
     out: GetRevenueStatisticsTimeSeriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataPoints") is not None:
         import capo_wafv2.types.data_points_list
 
-        out["data_points"] = capo_wafv2.types.data_points_list.deserialize_aws_json_1_1(
-            data["DataPoints"]
+        out["data_points"] = (
+            capo_wafv2.types.data_points_list._deserialize_aws_json_1_1(
+                data["DataPoints"]
+            )
         )
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]

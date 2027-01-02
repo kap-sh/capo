@@ -11,20 +11,20 @@ AIRecommendationAcceleratorLimitList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationAcceleratorLimitList) -> list:
+def _serialize_aws_json_1_1(value: AIRecommendationAcceleratorLimitList) -> list:
     import capo_sagemaker.types.ai_recommendation_accelerator_limit
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.ai_recommendation_accelerator_limit.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_accelerator_limit._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AIRecommendationAcceleratorLimitList:
+def _deserialize_aws_json_1_1(data: list) -> AIRecommendationAcceleratorLimitList:
     import capo_sagemaker.types.ai_recommendation_accelerator_limit
 
     out: AIRecommendationAcceleratorLimitList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> AIRecommendationAcceleratorLimitList
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_recommendation_accelerator_limit.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_accelerator_limit._deserialize_aws_json_1_1(
                 item
             )
         )

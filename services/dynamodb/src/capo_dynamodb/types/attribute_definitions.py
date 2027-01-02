@@ -11,18 +11,18 @@ AttributeDefinitions: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttributeDefinitions) -> list:
+def _serialize_aws_json_1_0(value: AttributeDefinitions) -> list:
     import capo_dynamodb.types.attribute_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_dynamodb.types.attribute_definition.serialize_aws_json_1_0(item)
+            capo_dynamodb.types.attribute_definition._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> AttributeDefinitions:
+def _deserialize_aws_json_1_0(data: list) -> AttributeDefinitions:
     import capo_dynamodb.types.attribute_definition
 
     out: AttributeDefinitions = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_0(data: list) -> AttributeDefinitions:
         if item is None:
             continue
         out.append(
-            capo_dynamodb.types.attribute_definition.deserialize_aws_json_1_0(item)
+            capo_dynamodb.types.attribute_definition._deserialize_aws_json_1_0(item)
         )
     return out

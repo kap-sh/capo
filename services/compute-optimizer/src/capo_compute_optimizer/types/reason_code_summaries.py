@@ -11,7 +11,7 @@ ReasonCodeSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ReasonCodeSummaries:
+def _deserialize_aws_json_1_0(data: list) -> ReasonCodeSummaries:
     import capo_compute_optimizer.types.reason_code_summary
 
     out: ReasonCodeSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ReasonCodeSummaries:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.reason_code_summary.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.reason_code_summary._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> ReasonCodeSummaries:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ReasonCodeSummaries:
+def _deserialize_cbor(data: list) -> ReasonCodeSummaries:
     import capo_compute_optimizer.types.reason_code_summary
 
     out: ReasonCodeSummaries = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> ReasonCodeSummaries:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.reason_code_summary.deserialize_cbor(item)
+            capo_compute_optimizer.types.reason_code_summary._deserialize_cbor(item)
         )
     return out

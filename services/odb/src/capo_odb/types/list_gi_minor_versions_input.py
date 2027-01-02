@@ -19,7 +19,7 @@ class ListGiMinorVersionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListGiMinorVersionsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListGiMinorVersionsInput) -> dict:
     out: dict = {}
     out["giVersion"] = value["gi_version"]
     if "max_results" in value:

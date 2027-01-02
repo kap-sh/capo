@@ -17,13 +17,13 @@ class DeleteConnectionRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteConnectionRequest) -> dict:
+def _serialize_cbor(value: DeleteConnectionRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     if "deletion_mode" in value:
         import capo_context.types.deletion_mode
 
-        out["deletionMode"] = capo_context.types.deletion_mode.serialize_cbor(
+        out["deletionMode"] = capo_context.types.deletion_mode._serialize_cbor(
             value["deletion_mode"]
         )
     return out

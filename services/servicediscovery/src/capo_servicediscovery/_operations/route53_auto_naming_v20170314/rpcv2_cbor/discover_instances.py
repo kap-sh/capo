@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "NamespaceNotFound":
-            raise capo_servicediscovery.errors.namespace_not_found.NamespaceNotFound.from_cbor(
+            raise capo_servicediscovery.errors.namespace_not_found.NamespaceNotFound._from_cbor(
                 data, message, response=response
             )
         case "RequestLimitExceeded":
-            raise capo_servicediscovery.errors.request_limit_exceeded.RequestLimitExceeded.from_cbor(
+            raise capo_servicediscovery.errors.request_limit_exceeded.RequestLimitExceeded._from_cbor(
                 data, message, response=response
             )
         case "ServiceNotFound":
-            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound.from_cbor(
+            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.discover_instances_response.DiscoverInstancesResponse:
-    out: capo_servicediscovery.types.discover_instances_response.DiscoverInstancesResponse = capo_servicediscovery.types.discover_instances_response.deserialize_cbor(
+    out: capo_servicediscovery.types.discover_instances_response.DiscoverInstancesResponse = capo_servicediscovery.types.discover_instances_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -68,7 +68,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.discover_instances_response.DiscoverInstancesResponse:
-    out: capo_servicediscovery.types.discover_instances_response.DiscoverInstancesResponse = capo_servicediscovery.types.discover_instances_response.deserialize_cbor(
+    out: capo_servicediscovery.types.discover_instances_response.DiscoverInstancesResponse = capo_servicediscovery.types.discover_instances_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -124,7 +124,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_servicediscovery.types.discover_instances_request.serialize_cbor(input_)
+        capo_servicediscovery.types.discover_instances_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

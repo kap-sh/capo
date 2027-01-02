@@ -16,13 +16,13 @@ class EnvironmentBackendSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentBackendSummary:
+def _deserialize_json(data: dict) -> EnvironmentBackendSummary:
     out: EnvironmentBackendSummary = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseLogConfig") is not None:
         import capo_amplifygen3.types.database_log_config
 
         out["database_log_config"] = (
-            capo_amplifygen3.types.database_log_config.deserialize_json(
+            capo_amplifygen3.types.database_log_config._deserialize_json(
                 data["DatabaseLogConfig"]
             )
         )

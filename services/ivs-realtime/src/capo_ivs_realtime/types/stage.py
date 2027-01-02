@@ -33,7 +33,7 @@ class Stage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Stage:
+def _deserialize_json(data: dict) -> Stage:
     out: Stage = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -46,19 +46,19 @@ def deserialize_json(data: dict) -> Stage:
     if data.get("tags") is not None:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._deserialize_json(data["tags"])
     if data.get("autoParticipantRecordingConfiguration") is not None:
         import capo_ivs_realtime.types.auto_participant_recording_configuration
 
         out["auto_participant_recording_configuration"] = (
-            capo_ivs_realtime.types.auto_participant_recording_configuration.deserialize_json(
+            capo_ivs_realtime.types.auto_participant_recording_configuration._deserialize_json(
                 data["autoParticipantRecordingConfiguration"]
             )
         )
     if data.get("endpoints") is not None:
         import capo_ivs_realtime.types.stage_endpoints
 
-        out["endpoints"] = capo_ivs_realtime.types.stage_endpoints.deserialize_json(
+        out["endpoints"] = capo_ivs_realtime.types.stage_endpoints._deserialize_json(
             data["endpoints"]
         )
     return out

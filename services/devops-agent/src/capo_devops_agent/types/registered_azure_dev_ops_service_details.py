@@ -9,7 +9,7 @@ class RegisteredAzureDevOpsServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisteredAzureDevOpsServiceDetails:
+def _deserialize_json(data: dict) -> RegisteredAzureDevOpsServiceDetails:
     out: RegisteredAzureDevOpsServiceDetails = {}  # type: ignore[typeddict-item]
     if data.get("organizationName") is not None:
         out["organization_name"] = data["organizationName"]

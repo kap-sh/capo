@@ -28,7 +28,7 @@ class UpdateMigrationWorkflowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMigrationWorkflowRequest) -> dict:
+def _serialize_json(value: UpdateMigrationWorkflowRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -38,7 +38,7 @@ def serialize_json(value: UpdateMigrationWorkflowRequest) -> dict:
         import capo_migrationhuborchestrator.types.step_input_parameters
 
         out["inputParameters"] = (
-            capo_migrationhuborchestrator.types.step_input_parameters.serialize_json(
+            capo_migrationhuborchestrator.types.step_input_parameters._serialize_json(
                 value["input_parameters"]
             )
         )
@@ -46,14 +46,14 @@ def serialize_json(value: UpdateMigrationWorkflowRequest) -> dict:
         import capo_migrationhuborchestrator.types.string_list
 
         out["stepTargets"] = (
-            capo_migrationhuborchestrator.types.string_list.serialize_json(
+            capo_migrationhuborchestrator.types.string_list._serialize_json(
                 value["step_targets"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateMigrationWorkflowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMigrationWorkflowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_parameters" in value:
         out["input_parameters"] = "*** Sensitive Data Redacted ***"

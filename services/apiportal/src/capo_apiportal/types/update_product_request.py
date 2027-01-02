@@ -30,7 +30,7 @@ class UpdateProductRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProductRequest) -> dict:
+def _serialize_json(value: UpdateProductRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -39,14 +39,14 @@ def serialize_json(value: UpdateProductRequest) -> dict:
     if "display_order" in value:
         import capo_apiportal.types.display_order
 
-        out["displayOrder"] = capo_apiportal.types.display_order.serialize_json(
+        out["displayOrder"] = capo_apiportal.types.display_order._serialize_json(
             value["display_order"]
         )
     if "api_selection_configuration" in value:
         import capo_apiportal.types.api_selection_configuration
 
         out["apiSelectionConfiguration"] = (
-            capo_apiportal.types.api_selection_configuration.serialize_json(
+            capo_apiportal.types.api_selection_configuration._serialize_json(
                 value["api_selection_configuration"]
             )
         )

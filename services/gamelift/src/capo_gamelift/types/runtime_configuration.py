@@ -26,13 +26,13 @@ class RuntimeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuntimeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: RuntimeConfiguration) -> dict:
     out: dict = {}
     if "server_processes" in value:
         import capo_gamelift.types.server_process_list
 
         out["ServerProcesses"] = (
-            capo_gamelift.types.server_process_list.serialize_aws_json_1_1(
+            capo_gamelift.types.server_process_list._serialize_aws_json_1_1(
                 value["server_processes"]
             )
         )
@@ -47,13 +47,13 @@ def serialize_aws_json_1_1(value: RuntimeConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RuntimeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> RuntimeConfiguration:
     out: RuntimeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ServerProcesses") is not None:
         import capo_gamelift.types.server_process_list
 
         out["server_processes"] = (
-            capo_gamelift.types.server_process_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.server_process_list._deserialize_aws_json_1_1(
                 data["ServerProcesses"]
             )
         )
@@ -69,13 +69,15 @@ def deserialize_aws_json_1_1(data: dict) -> RuntimeConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuntimeConfiguration) -> dict:
+def _serialize_cbor(value: RuntimeConfiguration) -> dict:
     out: dict = {}
     if "server_processes" in value:
         import capo_gamelift.types.server_process_list
 
-        out["ServerProcesses"] = capo_gamelift.types.server_process_list.serialize_cbor(
-            value["server_processes"]
+        out["ServerProcesses"] = (
+            capo_gamelift.types.server_process_list._serialize_cbor(
+                value["server_processes"]
+            )
         )
     if "max_concurrent_game_session_activations" in value:
         out["MaxConcurrentGameSessionActivations"] = value[
@@ -88,13 +90,13 @@ def serialize_cbor(value: RuntimeConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> RuntimeConfiguration:
+def _deserialize_cbor(data: dict) -> RuntimeConfiguration:
     out: RuntimeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ServerProcesses") is not None:
         import capo_gamelift.types.server_process_list
 
         out["server_processes"] = (
-            capo_gamelift.types.server_process_list.deserialize_cbor(
+            capo_gamelift.types.server_process_list._deserialize_cbor(
                 data["ServerProcesses"]
             )
         )

@@ -19,13 +19,13 @@ class BatchPutMetricsError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutMetricsError:
+def _deserialize_json(data: dict) -> BatchPutMetricsError:
     out: BatchPutMetricsError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_sagemaker_metrics.types.put_metrics_error_code
 
         out["code"] = (
-            capo_sagemaker_metrics.types.put_metrics_error_code.deserialize_json(
+            capo_sagemaker_metrics.types.put_metrics_error_code._deserialize_json(
                 data["Code"]
             )
         )

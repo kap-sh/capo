@@ -24,12 +24,12 @@ class TaskScheduleDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TaskScheduleDetails:
+def _deserialize_aws_json_1_1(data: dict) -> TaskScheduleDetails:
     out: TaskScheduleDetails = {}  # type: ignore[typeddict-item]
     if data.get("StatusUpdateTime") is not None:
         import capo_datasync.types.time
 
-        out["status_update_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["status_update_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["StatusUpdateTime"]
         )
     if data.get("DisabledReason") is not None:
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskScheduleDetails:
         import capo_datasync.types.schedule_disabled_by
 
         out["disabled_by"] = (
-            capo_datasync.types.schedule_disabled_by.deserialize_aws_json_1_1(
+            capo_datasync.types.schedule_disabled_by._deserialize_aws_json_1_1(
                 data["DisabledBy"]
             )
         )
@@ -46,12 +46,12 @@ def deserialize_aws_json_1_1(data: dict) -> TaskScheduleDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskScheduleDetails:
+def _deserialize_cbor(data: dict) -> TaskScheduleDetails:
     out: TaskScheduleDetails = {}  # type: ignore[typeddict-item]
     if data.get("StatusUpdateTime") is not None:
         import capo_datasync.types.time
 
-        out["status_update_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["status_update_time"] = capo_datasync.types.time._deserialize_cbor(
             data["StatusUpdateTime"]
         )
     if data.get("DisabledReason") is not None:
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> TaskScheduleDetails:
     if data.get("DisabledBy") is not None:
         import capo_datasync.types.schedule_disabled_by
 
-        out["disabled_by"] = capo_datasync.types.schedule_disabled_by.deserialize_cbor(
+        out["disabled_by"] = capo_datasync.types.schedule_disabled_by._deserialize_cbor(
             data["DisabledBy"]
         )
     return out

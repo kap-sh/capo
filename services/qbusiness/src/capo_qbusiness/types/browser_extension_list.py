@@ -11,9 +11,9 @@ BrowserExtensionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserExtensionList) -> list:
+def _serialize_json(value: BrowserExtensionList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> BrowserExtensionList:
+def _deserialize_json(data: list) -> BrowserExtensionList:
     return [item for item in data if item is not None]

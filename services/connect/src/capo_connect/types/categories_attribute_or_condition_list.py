@@ -11,12 +11,12 @@ CategoriesAttributeOrConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoriesAttributeOrConditionList) -> list:
+def _serialize_json(value: CategoriesAttributeOrConditionList) -> list:
     import capo_connect.types.categories_attribute_and_condition
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.categories_attribute_and_condition.serialize_json(item)
+            capo_connect.types.categories_attribute_and_condition._serialize_json(item)
         )
     return out

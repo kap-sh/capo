@@ -16,7 +16,7 @@ class ClientRouteEnforcementResponseOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClientRouteEnforcementResponseOptions:
+def _deserialize_ec2_query(el: Element) -> ClientRouteEnforcementResponseOptions:
     out: ClientRouteEnforcementResponseOptions = {}  # type: ignore[typeddict-item]
     child_enforced = el.find("enforced")
     if child_enforced is not None:

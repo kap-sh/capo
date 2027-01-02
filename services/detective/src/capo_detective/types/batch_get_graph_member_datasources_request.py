@@ -17,12 +17,12 @@ class BatchGetGraphMemberDatasourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetGraphMemberDatasourcesRequest) -> dict:
+def _serialize_json(value: BatchGetGraphMemberDatasourcesRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     import capo_detective.types.account_id_extended_list
 
-    out["AccountIds"] = capo_detective.types.account_id_extended_list.serialize_json(
+    out["AccountIds"] = capo_detective.types.account_id_extended_list._serialize_json(
         value["account_ids"]
     )
     return out

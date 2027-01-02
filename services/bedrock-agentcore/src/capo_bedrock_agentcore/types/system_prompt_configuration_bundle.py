@@ -21,7 +21,7 @@ class SystemPromptConfigurationBundle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemPromptConfigurationBundle) -> dict:
+def _serialize_json(value: SystemPromptConfigurationBundle) -> dict:
     out: dict = {}
     out["bundleArn"] = value["bundle_arn"]
     out["versionId"] = value["version_id"]
@@ -29,7 +29,7 @@ def serialize_json(value: SystemPromptConfigurationBundle) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SystemPromptConfigurationBundle:
+def _deserialize_json(data: dict) -> SystemPromptConfigurationBundle:
     out: SystemPromptConfigurationBundle = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:
         out["bundle_arn"] = data["bundleArn"]

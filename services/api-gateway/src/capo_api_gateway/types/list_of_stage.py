@@ -9,12 +9,12 @@ ListOfStage: TypeAlias = list["capo_api_gateway.types.stage.Stage"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfStage:
+def _deserialize_json(data: list) -> ListOfStage:
     import capo_api_gateway.types.stage
 
     out: ListOfStage = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_api_gateway.types.stage.deserialize_json(item))
+        out.append(capo_api_gateway.types.stage._deserialize_json(item))
     return out

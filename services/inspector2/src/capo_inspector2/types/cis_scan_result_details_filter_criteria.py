@@ -36,13 +36,13 @@ class CisScanResultDetailsFilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisScanResultDetailsFilterCriteria) -> dict:
+def _serialize_json(value: CisScanResultDetailsFilterCriteria) -> dict:
     out: dict = {}
     if "finding_status_filters" in value:
         import capo_inspector2.types.cis_finding_status_filter_list
 
         out["findingStatusFilters"] = (
-            capo_inspector2.types.cis_finding_status_filter_list.serialize_json(
+            capo_inspector2.types.cis_finding_status_filter_list._serialize_json(
                 value["finding_status_filters"]
             )
         )
@@ -50,21 +50,21 @@ def serialize_json(value: CisScanResultDetailsFilterCriteria) -> dict:
         import capo_inspector2.types.check_id_filter_list
 
         out["checkIdFilters"] = (
-            capo_inspector2.types.check_id_filter_list.serialize_json(
+            capo_inspector2.types.check_id_filter_list._serialize_json(
                 value["check_id_filters"]
             )
         )
     if "title_filters" in value:
         import capo_inspector2.types.title_filter_list
 
-        out["titleFilters"] = capo_inspector2.types.title_filter_list.serialize_json(
+        out["titleFilters"] = capo_inspector2.types.title_filter_list._serialize_json(
             value["title_filters"]
         )
     if "security_level_filters" in value:
         import capo_inspector2.types.cis_security_level_filter_list
 
         out["securityLevelFilters"] = (
-            capo_inspector2.types.cis_security_level_filter_list.serialize_json(
+            capo_inspector2.types.cis_security_level_filter_list._serialize_json(
                 value["security_level_filters"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: CisScanResultDetailsFilterCriteria) -> dict:
         import capo_inspector2.types.cis_finding_arn_filter_list
 
         out["findingArnFilters"] = (
-            capo_inspector2.types.cis_finding_arn_filter_list.serialize_json(
+            capo_inspector2.types.cis_finding_arn_filter_list._serialize_json(
                 value["finding_arn_filters"]
             )
         )

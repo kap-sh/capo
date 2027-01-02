@@ -68,7 +68,7 @@ class GetDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataSourceResponse:
+def _deserialize_json(data: dict) -> GetDataSourceResponse:
     out: GetDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -88,20 +88,20 @@ def deserialize_json(data: dict) -> GetDataSourceResponse:
         import capo_qbusiness.types.data_source_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_qbusiness.types.data_source_vpc_configuration.deserialize_json(
+            capo_qbusiness.types.data_source_vpc_configuration._deserialize_json(
                 data["vpcConfiguration"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("description") is not None:
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> GetDataSourceResponse:
     if data.get("status") is not None:
         import capo_qbusiness.types.data_source_status
 
-        out["status"] = capo_qbusiness.types.data_source_status.deserialize_json(
+        out["status"] = capo_qbusiness.types.data_source_status._deserialize_json(
             data["status"]
         )
     if data.get("syncSchedule") is not None:
@@ -119,12 +119,14 @@ def deserialize_json(data: dict) -> GetDataSourceResponse:
     if data.get("error") is not None:
         import capo_qbusiness.types.error_detail
 
-        out["error"] = capo_qbusiness.types.error_detail.deserialize_json(data["error"])
+        out["error"] = capo_qbusiness.types.error_detail._deserialize_json(
+            data["error"]
+        )
     if data.get("documentEnrichmentConfiguration") is not None:
         import capo_qbusiness.types.document_enrichment_configuration
 
         out["document_enrichment_configuration"] = (
-            capo_qbusiness.types.document_enrichment_configuration.deserialize_json(
+            capo_qbusiness.types.document_enrichment_configuration._deserialize_json(
                 data["documentEnrichmentConfiguration"]
             )
         )
@@ -132,7 +134,7 @@ def deserialize_json(data: dict) -> GetDataSourceResponse:
         import capo_qbusiness.types.media_extraction_configuration
 
         out["media_extraction_configuration"] = (
-            capo_qbusiness.types.media_extraction_configuration.deserialize_json(
+            capo_qbusiness.types.media_extraction_configuration._deserialize_json(
                 data["mediaExtractionConfiguration"]
             )
         )

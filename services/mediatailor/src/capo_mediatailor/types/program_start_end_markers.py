@@ -19,14 +19,14 @@ class ProgramStartEndMarkers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProgramStartEndMarkers) -> dict:
+def _serialize_json(value: ProgramStartEndMarkers) -> dict:
     out: dict = {}
     out["SegmentationUpidType"] = value["segmentation_upid_type"]
     out["SegmentationUpid"] = value["segmentation_upid"]
     return out
 
 
-def deserialize_json(data: dict) -> ProgramStartEndMarkers:
+def _deserialize_json(data: dict) -> ProgramStartEndMarkers:
     out: ProgramStartEndMarkers = {}  # type: ignore[typeddict-item]
     if data.get("SegmentationUpidType") is not None:
         out["segmentation_upid_type"] = data["SegmentationUpidType"]

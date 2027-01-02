@@ -22,20 +22,20 @@ class S3Config(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Config) -> dict:
+def _serialize_json(value: S3Config) -> dict:
     out: dict = {}
     out["BucketName"] = value["bucket_name"]
     out["BucketPrefix"] = value["bucket_prefix"]
     if "encryption_config" in value:
         import capo_connect.types.encryption_config
 
-        out["EncryptionConfig"] = capo_connect.types.encryption_config.serialize_json(
+        out["EncryptionConfig"] = capo_connect.types.encryption_config._serialize_json(
             value["encryption_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3Config:
+def _deserialize_json(data: dict) -> S3Config:
     out: S3Config = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> S3Config:
         import capo_connect.types.encryption_config
 
         out["encryption_config"] = (
-            capo_connect.types.encryption_config.deserialize_json(
+            capo_connect.types.encryption_config._deserialize_json(
                 data["EncryptionConfig"]
             )
         )

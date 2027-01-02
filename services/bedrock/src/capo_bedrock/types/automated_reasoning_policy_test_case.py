@@ -37,7 +37,7 @@ class AutomatedReasoningPolicyTestCase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyTestCase:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyTestCase:
     out: AutomatedReasoningPolicyTestCase = {}  # type: ignore[typeddict-item]
     if data.get("testCaseId") is not None:
         out["test_case_id"] = data["testCaseId"]
@@ -53,14 +53,14 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyTestCase:
         import capo_bedrock.types.automated_reasoning_check_result
 
         out["expected_aggregated_findings_result"] = (
-            capo_bedrock.types.automated_reasoning_check_result.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_result._deserialize_json(
                 data["expectedAggregatedFindingsResult"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["created_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyTestCase:
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyTestCase:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyTestCase) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyTestCase) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "guard_content" in value:
         out["guard_content"] = "*** Sensitive Data Redacted ***"

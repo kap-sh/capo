@@ -21,13 +21,13 @@ class Condition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Condition) -> dict:
+def _serialize_json(value: Condition) -> dict:
     out: dict = {}
     if "action_condition" in value:
         import capo_observabilityadmin.types.action_condition
 
         out["ActionCondition"] = (
-            capo_observabilityadmin.types.action_condition.serialize_json(
+            capo_observabilityadmin.types.action_condition._serialize_json(
                 value["action_condition"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: Condition) -> dict:
         import capo_observabilityadmin.types.label_name_condition
 
         out["LabelNameCondition"] = (
-            capo_observabilityadmin.types.label_name_condition.serialize_json(
+            capo_observabilityadmin.types.label_name_condition._serialize_json(
                 value["label_name_condition"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Condition:
+def _deserialize_json(data: dict) -> Condition:
     out: Condition = {}  # type: ignore[typeddict-item]
     if data.get("ActionCondition") is not None:
         import capo_observabilityadmin.types.action_condition
 
         out["action_condition"] = (
-            capo_observabilityadmin.types.action_condition.deserialize_json(
+            capo_observabilityadmin.types.action_condition._deserialize_json(
                 data["ActionCondition"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> Condition:
         import capo_observabilityadmin.types.label_name_condition
 
         out["label_name_condition"] = (
-            capo_observabilityadmin.types.label_name_condition.deserialize_json(
+            capo_observabilityadmin.types.label_name_condition._deserialize_json(
                 data["LabelNameCondition"]
             )
         )

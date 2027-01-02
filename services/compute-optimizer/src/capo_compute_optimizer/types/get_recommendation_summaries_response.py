@@ -19,7 +19,7 @@ class GetRecommendationSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetRecommendationSummariesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetRecommendationSummariesResponse:
     out: GetRecommendationSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationSummariesResponse:
         import capo_compute_optimizer.types.recommendation_summaries
 
         out["recommendation_summaries"] = (
-            capo_compute_optimizer.types.recommendation_summaries.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_summaries._deserialize_aws_json_1_0(
                 data["recommendationSummaries"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetRecommendationSummariesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetRecommendationSummariesResponse:
+def _deserialize_cbor(data: dict) -> GetRecommendationSummariesResponse:
     out: GetRecommendationSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> GetRecommendationSummariesResponse:
         import capo_compute_optimizer.types.recommendation_summaries
 
         out["recommendation_summaries"] = (
-            capo_compute_optimizer.types.recommendation_summaries.deserialize_cbor(
+            capo_compute_optimizer.types.recommendation_summaries._deserialize_cbor(
                 data["recommendationSummaries"]
             )
         )

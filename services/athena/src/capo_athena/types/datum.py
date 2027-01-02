@@ -14,7 +14,7 @@ class Datum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Datum:
+def _deserialize_json(data: dict) -> Datum:
     out: Datum = {}  # type: ignore[typeddict-item]
     if data.get("VarCharValue") is not None:
         out["var_char_value"] = data["VarCharValue"]

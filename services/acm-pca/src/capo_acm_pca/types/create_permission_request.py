@@ -23,7 +23,7 @@ class CreatePermissionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePermissionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreatePermissionRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["Principal"] = value["principal"]
@@ -31,14 +31,14 @@ def serialize_aws_json_1_1(value: CreatePermissionRequest) -> dict:
         out["SourceAccount"] = value["source_account"]
     import capo_acm_pca.types.action_list
 
-    out["Actions"] = capo_acm_pca.types.action_list.serialize_aws_json_1_1(
+    out["Actions"] = capo_acm_pca.types.action_list._serialize_aws_json_1_1(
         value["actions"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePermissionRequest) -> dict:
+def _serialize_cbor(value: CreatePermissionRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["Principal"] = value["principal"]
@@ -46,5 +46,5 @@ def serialize_cbor(value: CreatePermissionRequest) -> dict:
         out["SourceAccount"] = value["source_account"]
     import capo_acm_pca.types.action_list
 
-    out["Actions"] = capo_acm_pca.types.action_list.serialize_cbor(value["actions"])
+    out["Actions"] = capo_acm_pca.types.action_list._serialize_cbor(value["actions"])
     return out

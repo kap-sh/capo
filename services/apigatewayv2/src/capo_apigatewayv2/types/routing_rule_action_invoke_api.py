@@ -20,7 +20,7 @@ class RoutingRuleActionInvokeApi(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingRuleActionInvokeApi) -> dict:
+def _serialize_json(value: RoutingRuleActionInvokeApi) -> dict:
     out: dict = {}
     if "api_id" in value:
         out["apiId"] = value["api_id"]
@@ -31,7 +31,7 @@ def serialize_json(value: RoutingRuleActionInvokeApi) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RoutingRuleActionInvokeApi:
+def _deserialize_json(data: dict) -> RoutingRuleActionInvokeApi:
     out: RoutingRuleActionInvokeApi = {}  # type: ignore[typeddict-item]
     if data.get("apiId") is not None:
         out["api_id"] = data["apiId"]

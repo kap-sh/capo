@@ -19,13 +19,13 @@ class ListApplicationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApplicationsOutput:
+def _deserialize_json(data: dict) -> ListApplicationsOutput:
     out: ListApplicationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Applications") is not None:
         import capo_ssm_sap.types.application_summary_list
 
         out["applications"] = (
-            capo_ssm_sap.types.application_summary_list.deserialize_json(
+            capo_ssm_sap.types.application_summary_list._deserialize_json(
                 data["Applications"]
             )
         )

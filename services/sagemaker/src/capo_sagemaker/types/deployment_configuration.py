@@ -26,13 +26,13 @@ class DeploymentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
     out: dict = {}
     if "rolling_update_policy" in value:
         import capo_sagemaker.types.rolling_deployment_policy
 
         out["RollingUpdatePolicy"] = (
-            capo_sagemaker.types.rolling_deployment_policy.serialize_aws_json_1_1(
+            capo_sagemaker.types.rolling_deployment_policy._serialize_aws_json_1_1(
                 value["rolling_update_policy"]
             )
         )
@@ -42,20 +42,20 @@ def serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
         import capo_sagemaker.types.auto_rollback_alarms
 
         out["AutoRollbackConfiguration"] = (
-            capo_sagemaker.types.auto_rollback_alarms.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_rollback_alarms._serialize_aws_json_1_1(
                 value["auto_rollback_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
     out: DeploymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RollingUpdatePolicy") is not None:
         import capo_sagemaker.types.rolling_deployment_policy
 
         out["rolling_update_policy"] = (
-            capo_sagemaker.types.rolling_deployment_policy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.rolling_deployment_policy._deserialize_aws_json_1_1(
                 data["RollingUpdatePolicy"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
         import capo_sagemaker.types.auto_rollback_alarms
 
         out["auto_rollback_configuration"] = (
-            capo_sagemaker.types.auto_rollback_alarms.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_rollback_alarms._deserialize_aws_json_1_1(
                 data["AutoRollbackConfiguration"]
             )
         )

@@ -21,7 +21,7 @@ OutputFormatStructure: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputFormatStructure) -> dict:
+def _serialize_json(value: OutputFormatStructure) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OutputFormatStructure: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: OutputFormatStructure) -> dict:
         import capo_bedrock_runtime.types.json_schema_definition
 
         return {
-            "jsonSchema": capo_bedrock_runtime.types.json_schema_definition.serialize_json(
+            "jsonSchema": capo_bedrock_runtime.types.json_schema_definition._serialize_json(
                 value["jsonSchema"]
             )
         }

@@ -16,7 +16,7 @@ class OptimizationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OptimizationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> OptimizationOutput:
     out: OptimizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("RecommendedInferenceImage") is not None:
         out["recommended_inference_image"] = data["RecommendedInferenceImage"]

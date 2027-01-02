@@ -9,13 +9,13 @@ class AudioSegmentationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioSegmentationConfiguration) -> dict:
+def _serialize_json(value: AudioSegmentationConfiguration) -> dict:
     out: dict = {}
     out["fixedLengthDuration"] = value["fixed_length_duration"]
     return out
 
 
-def deserialize_json(data: dict) -> AudioSegmentationConfiguration:
+def _deserialize_json(data: dict) -> AudioSegmentationConfiguration:
     out: AudioSegmentationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fixedLengthDuration") is not None:
         out["fixed_length_duration"] = data["fixedLengthDuration"]

@@ -11,20 +11,20 @@ AwsAmazonMqBrokerUsersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAmazonMqBrokerUsersList) -> list:
+def _serialize_json(value: AwsAmazonMqBrokerUsersList) -> list:
     import capo_securityhub.types.aws_amazon_mq_broker_users_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_amazon_mq_broker_users_details.serialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_users_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsAmazonMqBrokerUsersList:
+def _deserialize_json(data: list) -> AwsAmazonMqBrokerUsersList:
     import capo_securityhub.types.aws_amazon_mq_broker_users_details
 
     out: AwsAmazonMqBrokerUsersList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsAmazonMqBrokerUsersList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_amazon_mq_broker_users_details.deserialize_json(
+            capo_securityhub.types.aws_amazon_mq_broker_users_details._deserialize_json(
                 item
             )
         )

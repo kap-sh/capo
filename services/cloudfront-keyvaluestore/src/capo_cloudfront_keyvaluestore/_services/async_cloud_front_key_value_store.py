@@ -131,7 +131,7 @@ class AsyncCloudFrontKeyValueStoreClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCloudFrontKeyValueStoreClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -210,7 +210,7 @@ class AsyncCloudFrontKeyValueStoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKey")
         )
         input_: capo_cloudfront_keyvaluestore.types.delete_key_request.DeleteKeyRequest = {
@@ -269,7 +269,7 @@ class AsyncCloudFrontKeyValueStoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeKeyValueStore")
         )
         input_: capo_cloudfront_keyvaluestore.types.describe_key_value_store_request.DescribeKeyValueStoreRequest = {
@@ -331,12 +331,12 @@ class AsyncCloudFrontKeyValueStoreClient:
             import capo_cloudfront_keyvaluestore.types.get_key_response
 
             return (
-                capo_cloudfront_keyvaluestore.types.get_key_response.redact_sensitive(
+                capo_cloudfront_keyvaluestore.types.get_key_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKey", redact_output=_redact_output)
         )
         input_: capo_cloudfront_keyvaluestore.types.get_key_request.GetKeyRequest = {
@@ -404,13 +404,11 @@ class AsyncCloudFrontKeyValueStoreClient:
         ) -> dict[str, Any]:
             import capo_cloudfront_keyvaluestore.types.list_keys_response
 
-            return (
-                capo_cloudfront_keyvaluestore.types.list_keys_response.redact_sensitive(
-                    output
-                )
+            return capo_cloudfront_keyvaluestore.types.list_keys_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKeys", redact_output=_redact_output)
         )
         input_: capo_cloudfront_keyvaluestore.types.list_keys_request.ListKeysRequest = {
@@ -505,11 +503,13 @@ class AsyncCloudFrontKeyValueStoreClient:
         ) -> dict[str, Any]:
             import capo_cloudfront_keyvaluestore.types.put_key_request
 
-            return capo_cloudfront_keyvaluestore.types.put_key_request.redact_sensitive(
-                input_
+            return (
+                capo_cloudfront_keyvaluestore.types.put_key_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutKey", redact_input=_redact_input)
         )
         input_: capo_cloudfront_keyvaluestore.types.put_key_request.PutKeyRequest = {
@@ -589,11 +589,11 @@ class AsyncCloudFrontKeyValueStoreClient:
         ) -> dict[str, Any]:
             import capo_cloudfront_keyvaluestore.types.update_keys_request
 
-            return capo_cloudfront_keyvaluestore.types.update_keys_request.redact_sensitive(
+            return capo_cloudfront_keyvaluestore.types.update_keys_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKeys", redact_input=_redact_input)
         )
         input_: capo_cloudfront_keyvaluestore.types.update_keys_request.UpdateKeysRequest = {

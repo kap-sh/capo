@@ -20,7 +20,7 @@ class EwsAvailabilityProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EwsAvailabilityProvider) -> dict:
+def _serialize_aws_json_1_1(value: EwsAvailabilityProvider) -> dict:
     out: dict = {}
     out["EwsEndpoint"] = value["ews_endpoint"]
     out["EwsUsername"] = value["ews_username"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: EwsAvailabilityProvider) -> dict:
     return out
 
 
-def redact_sensitive(value: EwsAvailabilityProvider) -> dict[str, Any]:
+def _redact_sensitive(value: EwsAvailabilityProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ews_password" in value:
         out["ews_password"] = "*** Sensitive Data Redacted ***"

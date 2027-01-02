@@ -26,13 +26,13 @@ class ContactEvaluationAttributeCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactEvaluationAttributeCondition) -> dict:
+def _serialize_json(value: ContactEvaluationAttributeCondition) -> dict:
     out: dict = {}
     if "attribute_key" in value:
         import capo_connect.types.contact_evaluation_attribute_key
 
         out["AttributeKey"] = (
-            capo_connect.types.contact_evaluation_attribute_key.serialize_json(
+            capo_connect.types.contact_evaluation_attribute_key._serialize_json(
                 value["attribute_key"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ContactEvaluationAttributeCondition) -> dict:
         import capo_connect.types.contact_evaluation_attribute_value
 
         out["AttributeValue"] = (
-            capo_connect.types.contact_evaluation_attribute_value.serialize_json(
+            capo_connect.types.contact_evaluation_attribute_value._serialize_json(
                 value["attribute_value"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: ContactEvaluationAttributeCondition) -> dict:
         import capo_connect.types.contact_evaluation_attribute_comparison_type
 
         out["ComparisonType"] = (
-            capo_connect.types.contact_evaluation_attribute_comparison_type.serialize_json(
+            capo_connect.types.contact_evaluation_attribute_comparison_type._serialize_json(
                 value["comparison_type"]
             )
         )

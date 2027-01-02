@@ -32,7 +32,7 @@ class CreatePlaceIndexRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePlaceIndexRequest) -> dict:
+def _serialize_json(value: CreatePlaceIndexRequest) -> dict:
     out: dict = {}
     out["IndexName"] = value["index_name"]
     out["DataSource"] = value["data_source"]
@@ -44,12 +44,12 @@ def serialize_json(value: CreatePlaceIndexRequest) -> dict:
         import capo_location.types.data_source_configuration
 
         out["DataSourceConfiguration"] = (
-            capo_location.types.data_source_configuration.serialize_json(
+            capo_location.types.data_source_configuration._serialize_json(
                 value["data_source_configuration"]
             )
         )
     if "tags" in value:
         import capo_location.types.tag_map
 
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_location.types.tag_map._serialize_json(value["tags"])
     return out

@@ -30,7 +30,7 @@ class SpotMarketOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: SpotMarketOptions, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -39,7 +39,7 @@ def serialize_ec2_query(
     if "spot_instance_type" in value:
         import capo_ec2.types.spot_instance_type
 
-        capo_ec2.types.spot_instance_type.serialize_ec2_query(
+        capo_ec2.types.spot_instance_type._serialize_ec2_query(
             value["spot_instance_type"], pairs, f"{key_prefix}SpotInstanceType"
         )
     if "block_duration_minutes" in value:
@@ -49,13 +49,13 @@ def serialize_ec2_query(
     if "valid_until" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["valid_until"], pairs, f"{key_prefix}ValidUntil"
         )
     if "instance_interruption_behavior" in value:
         import capo_ec2.types.instance_interruption_behavior
 
-        capo_ec2.types.instance_interruption_behavior.serialize_ec2_query(
+        capo_ec2.types.instance_interruption_behavior._serialize_ec2_query(
             value["instance_interruption_behavior"],
             pairs,
             f"{key_prefix}InstanceInterruptionBehavior",

@@ -11,16 +11,16 @@ PeriodontalReviewList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PeriodontalReviewList:
+def _deserialize_json(data: list) -> PeriodontalReviewList:
     import capo_connecthealth.types.periodontal_review
 
     out: PeriodontalReviewList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connecthealth.types.periodontal_review.deserialize_json(item))
+        out.append(capo_connecthealth.types.periodontal_review._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: PeriodontalReviewList) -> list[Any]:
+def _redact_sensitive(value: PeriodontalReviewList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

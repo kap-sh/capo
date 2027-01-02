@@ -25,6 +25,6 @@ class ListContactFlowModulesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListContactFlowModulesRequest) -> dict:
+def _serialize_json(value: ListContactFlowModulesRequest) -> dict:
     out: dict = {}
     return out

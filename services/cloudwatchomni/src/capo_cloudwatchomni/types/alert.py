@@ -52,7 +52,7 @@ class Alert(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Alert:
+def _deserialize_cbor(data: dict) -> Alert:
     out: Alert = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -73,28 +73,28 @@ def deserialize_cbor(data: dict) -> Alert:
     if data.get("rule") is not None:
         import capo_cloudwatchomni.types.rule
 
-        out["rule"] = capo_cloudwatchomni.types.rule.deserialize_cbor(data["rule"])
+        out["rule"] = capo_cloudwatchomni.types.rule._deserialize_cbor(data["rule"])
     else:
         out["rule"] = {"$unknown": {"name": ""}}
     if data.get("notificationStatus") is not None:
         import capo_cloudwatchomni.types.notification_status
 
         out["notification_status"] = (
-            capo_cloudwatchomni.types.notification_status.deserialize_cbor(
+            capo_cloudwatchomni.types.notification_status._deserialize_cbor(
                 data["notificationStatus"]
             )
         )
     if data.get("state") is not None:
         import capo_cloudwatchomni.types.alert_state_info
 
-        out["state"] = capo_cloudwatchomni.types.alert_state_info.deserialize_cbor(
+        out["state"] = capo_cloudwatchomni.types.alert_state_info._deserialize_cbor(
             data["state"]
         )
     if data.get("notificationRules") is not None:
         import capo_cloudwatchomni.types.notification_rule_list
 
         out["notification_rules"] = (
-            capo_cloudwatchomni.types.notification_rule_list.deserialize_cbor(
+            capo_cloudwatchomni.types.notification_rule_list._deserialize_cbor(
                 data["notificationRules"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_cbor(data: dict) -> Alert:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_cbor(data: dict) -> Alert:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )

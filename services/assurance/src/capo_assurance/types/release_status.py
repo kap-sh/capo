@@ -11,5 +11,5 @@ ReleaseStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ReleaseStatus:
+def _deserialize_cbor(data: str) -> ReleaseStatus:
     return cast(ReleaseStatus, data)

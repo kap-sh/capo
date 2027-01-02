@@ -11,20 +11,20 @@ AwsGuardDutyDetectorFeaturesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsGuardDutyDetectorFeaturesList) -> list:
+def _serialize_json(value: AwsGuardDutyDetectorFeaturesList) -> list:
     import capo_securityhub.types.aws_guard_duty_detector_features_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_guard_duty_detector_features_details.serialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_features_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsGuardDutyDetectorFeaturesList:
+def _deserialize_json(data: list) -> AwsGuardDutyDetectorFeaturesList:
     import capo_securityhub.types.aws_guard_duty_detector_features_details
 
     out: AwsGuardDutyDetectorFeaturesList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsGuardDutyDetectorFeaturesList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_guard_duty_detector_features_details.deserialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_features_details._deserialize_json(
                 item
             )
         )

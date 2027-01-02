@@ -39,16 +39,16 @@ class InvocationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationRequest) -> dict:
+def _serialize_json(value: InvocationRequest) -> dict:
     out: dict = {}
     if "payload" in value:
         import capo_lambda.types.blob
 
-        out["Payload"] = capo_lambda.types.blob.serialize_json(value["payload"])
+        out["Payload"] = capo_lambda.types.blob._serialize_json(value["payload"])
     return out
 
 
-def redact_sensitive(value: InvocationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InvocationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"

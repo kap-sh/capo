@@ -14,7 +14,7 @@ class DescribeWorkflowRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkflowRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWorkflowRequest) -> dict:
     out: dict = {}
     out["WorkflowId"] = value["workflow_id"]
     return out

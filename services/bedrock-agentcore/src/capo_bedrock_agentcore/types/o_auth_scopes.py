@@ -9,5 +9,5 @@ OAuthScopes: TypeAlias = list["capo_bedrock_agentcore.types.o_auth_scope.OAuthSc
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthScopes) -> list:
+def _serialize_json(value: OAuthScopes) -> list:
     return list(value)

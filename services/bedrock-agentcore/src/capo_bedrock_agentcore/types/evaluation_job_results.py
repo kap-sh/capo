@@ -26,7 +26,7 @@ class EvaluationJobResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationJobResults:
+def _deserialize_json(data: dict) -> EvaluationJobResults:
     out: EvaluationJobResults = {}  # type: ignore[typeddict-item]
     if data.get("numberOfSessionsCompleted") is not None:
         out["number_of_sessions_completed"] = data["numberOfSessionsCompleted"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> EvaluationJobResults:
         import capo_bedrock_agentcore.types.evaluator_summary_list
 
         out["evaluator_summaries"] = (
-            capo_bedrock_agentcore.types.evaluator_summary_list.deserialize_json(
+            capo_bedrock_agentcore.types.evaluator_summary_list._deserialize_json(
                 data["evaluatorSummaries"]
             )
         )

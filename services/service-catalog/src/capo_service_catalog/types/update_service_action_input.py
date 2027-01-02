@@ -34,7 +34,7 @@ class UpdateServiceActionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateServiceActionInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateServiceActionInput) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "name" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdateServiceActionInput) -> dict:
         import capo_service_catalog.types.service_action_definition_map
 
         out["Definition"] = (
-            capo_service_catalog.types.service_action_definition_map.serialize_aws_json_1_1(
+            capo_service_catalog.types.service_action_definition_map._serialize_aws_json_1_1(
                 value["definition"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: UpdateServiceActionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateServiceActionInput) -> dict:
+def _serialize_cbor(value: UpdateServiceActionInput) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "name" in value:
@@ -64,7 +64,7 @@ def serialize_cbor(value: UpdateServiceActionInput) -> dict:
         import capo_service_catalog.types.service_action_definition_map
 
         out["Definition"] = (
-            capo_service_catalog.types.service_action_definition_map.serialize_cbor(
+            capo_service_catalog.types.service_action_definition_map._serialize_cbor(
                 value["definition"]
             )
         )

@@ -19,13 +19,13 @@ class DescribeApplicationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeApplicationsResult:
     out: DescribeApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Applications") is not None:
         import capo_workspaces.types.work_space_application_list
 
         out["applications"] = (
-            capo_workspaces.types.work_space_application_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.work_space_application_list._deserialize_aws_json_1_1(
                 data["Applications"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeApplicationsResult:
+def _deserialize_cbor(data: dict) -> DescribeApplicationsResult:
     out: DescribeApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Applications") is not None:
         import capo_workspaces.types.work_space_application_list
 
         out["applications"] = (
-            capo_workspaces.types.work_space_application_list.deserialize_cbor(
+            capo_workspaces.types.work_space_application_list._deserialize_cbor(
                 data["Applications"]
             )
         )

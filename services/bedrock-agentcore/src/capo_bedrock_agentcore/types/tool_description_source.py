@@ -28,7 +28,7 @@ ToolDescriptionSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolDescriptionSource) -> dict:
+def _serialize_json(value: ToolDescriptionSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ToolDescriptionSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: ToolDescriptionSource) -> dict:
         import capo_bedrock_agentcore.types.tool_description_text_input
 
         return {
-            "toolDescriptionText": capo_bedrock_agentcore.types.tool_description_text_input.serialize_json(
+            "toolDescriptionText": capo_bedrock_agentcore.types.tool_description_text_input._serialize_json(
                 value["toolDescriptionText"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: ToolDescriptionSource) -> dict:
         import capo_bedrock_agentcore.types.tool_description_configuration_bundle
 
         return {
-            "configurationBundle": capo_bedrock_agentcore.types.tool_description_configuration_bundle.serialize_json(
+            "configurationBundle": capo_bedrock_agentcore.types.tool_description_configuration_bundle._serialize_json(
                 value["configurationBundle"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: ToolDescriptionSource) -> dict:
         raise SerializationError("ToolDescriptionSource: no variant present")
 
 
-def deserialize_json(data: dict) -> ToolDescriptionSource:
+def _deserialize_json(data: dict) -> ToolDescriptionSource:
     if data.get("toolDescriptionText") is not None:
         import capo_bedrock_agentcore.types.tool_description_text_input
 
         return {
-            "toolDescriptionText": capo_bedrock_agentcore.types.tool_description_text_input.deserialize_json(
+            "toolDescriptionText": capo_bedrock_agentcore.types.tool_description_text_input._deserialize_json(
                 data["toolDescriptionText"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ToolDescriptionSource:
         import capo_bedrock_agentcore.types.tool_description_configuration_bundle
 
         return {
-            "configurationBundle": capo_bedrock_agentcore.types.tool_description_configuration_bundle.deserialize_json(
+            "configurationBundle": capo_bedrock_agentcore.types.tool_description_configuration_bundle._deserialize_json(
                 data["configurationBundle"]
             )
         }
@@ -79,13 +79,13 @@ def deserialize_json(data: dict) -> ToolDescriptionSource:
         raise DeserializationError("ToolDescriptionSource: no recognized variant key")
 
 
-def redact_sensitive(value: ToolDescriptionSource) -> dict[str, Any]:
+def _redact_sensitive(value: ToolDescriptionSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "toolDescriptionText" in value:
         import capo_bedrock_agentcore.types.tool_description_text_input
 
         out["toolDescriptionText"] = (
-            capo_bedrock_agentcore.types.tool_description_text_input.redact_sensitive(
+            capo_bedrock_agentcore.types.tool_description_text_input._redact_sensitive(
                 value["toolDescriptionText"]
             )
         )

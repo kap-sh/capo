@@ -22,7 +22,7 @@ class GetDomainSuggestionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDomainSuggestionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDomainSuggestionsRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["SuggestionCount"] = value["suggestion_count"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: GetDomainSuggestionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDomainSuggestionsRequest) -> dict:
+def _serialize_cbor(value: GetDomainSuggestionsRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["SuggestionCount"] = value["suggestion_count"]

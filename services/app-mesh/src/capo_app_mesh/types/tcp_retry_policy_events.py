@@ -11,9 +11,9 @@ TcpRetryPolicyEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TcpRetryPolicyEvents) -> list:
+def _serialize_json(value: TcpRetryPolicyEvents) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TcpRetryPolicyEvents:
+def _deserialize_json(data: list) -> TcpRetryPolicyEvents:
     return [item for item in data if item is not None]

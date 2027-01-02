@@ -36,17 +36,17 @@ class SendOutboundEmailRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendOutboundEmailRequest) -> dict:
+def _serialize_json(value: SendOutboundEmailRequest) -> dict:
     out: dict = {}
     import capo_connect.types.email_address_info
 
-    out["FromEmailAddress"] = capo_connect.types.email_address_info.serialize_json(
+    out["FromEmailAddress"] = capo_connect.types.email_address_info._serialize_json(
         value["from_email_address"]
     )
     import capo_connect.types.email_address_info
 
     out["DestinationEmailAddress"] = (
-        capo_connect.types.email_address_info.serialize_json(
+        capo_connect.types.email_address_info._serialize_json(
             value["destination_email_address"]
         )
     )
@@ -54,24 +54,24 @@ def serialize_json(value: SendOutboundEmailRequest) -> dict:
         import capo_connect.types.outbound_additional_recipients
 
         out["AdditionalRecipients"] = (
-            capo_connect.types.outbound_additional_recipients.serialize_json(
+            capo_connect.types.outbound_additional_recipients._serialize_json(
                 value["additional_recipients"]
             )
         )
     import capo_connect.types.outbound_email_content
 
-    out["EmailMessage"] = capo_connect.types.outbound_email_content.serialize_json(
+    out["EmailMessage"] = capo_connect.types.outbound_email_content._serialize_json(
         value["email_message"]
     )
     import capo_connect.types.traffic_type
 
-    out["TrafficType"] = capo_connect.types.traffic_type.serialize_json(
+    out["TrafficType"] = capo_connect.types.traffic_type._serialize_json(
         value["traffic_type"]
     )
     if "source_campaign" in value:
         import capo_connect.types.source_campaign
 
-        out["SourceCampaign"] = capo_connect.types.source_campaign.serialize_json(
+        out["SourceCampaign"] = capo_connect.types.source_campaign._serialize_json(
             value["source_campaign"]
         )
     if "client_token" in value:
@@ -79,13 +79,13 @@ def serialize_json(value: SendOutboundEmailRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: SendOutboundEmailRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SendOutboundEmailRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "from_email_address" in value:
         import capo_connect.types.email_address_info
 
         out["from_email_address"] = (
-            capo_connect.types.email_address_info.redact_sensitive(
+            capo_connect.types.email_address_info._redact_sensitive(
                 value["from_email_address"]
             )
         )
@@ -93,7 +93,7 @@ def redact_sensitive(value: SendOutboundEmailRequest) -> dict[str, Any]:
         import capo_connect.types.email_address_info
 
         out["destination_email_address"] = (
-            capo_connect.types.email_address_info.redact_sensitive(
+            capo_connect.types.email_address_info._redact_sensitive(
                 value["destination_email_address"]
             )
         )
@@ -101,7 +101,7 @@ def redact_sensitive(value: SendOutboundEmailRequest) -> dict[str, Any]:
         import capo_connect.types.outbound_additional_recipients
 
         out["additional_recipients"] = (
-            capo_connect.types.outbound_additional_recipients.redact_sensitive(
+            capo_connect.types.outbound_additional_recipients._redact_sensitive(
                 value["additional_recipients"]
             )
         )
@@ -109,7 +109,7 @@ def redact_sensitive(value: SendOutboundEmailRequest) -> dict[str, Any]:
         import capo_connect.types.outbound_email_content
 
         out["email_message"] = (
-            capo_connect.types.outbound_email_content.redact_sensitive(
+            capo_connect.types.outbound_email_content._redact_sensitive(
                 value["email_message"]
             )
         )

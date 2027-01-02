@@ -24,7 +24,7 @@ class QueryStatistics(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> QueryStatistics:
+def _deserialize_cbor(data: dict) -> QueryStatistics:
     out: QueryStatistics = {}  # type: ignore[typeddict-item]
     if data.get("bytesScanned") is not None:
         out["bytes_scanned"] = float(data["bytesScanned"])
@@ -38,7 +38,7 @@ def deserialize_cbor(data: dict) -> QueryStatistics:
         import capo_cloudwatchomni.types.partial_results
 
         out["partial_results"] = (
-            capo_cloudwatchomni.types.partial_results.deserialize_cbor(
+            capo_cloudwatchomni.types.partial_results._deserialize_cbor(
                 data["partialResults"]
             )
         )

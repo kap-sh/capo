@@ -20,6 +20,6 @@ class ListApprovedOriginsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListApprovedOriginsRequest) -> dict:
+def _serialize_json(value: ListApprovedOriginsRequest) -> dict:
     out: dict = {}
     return out

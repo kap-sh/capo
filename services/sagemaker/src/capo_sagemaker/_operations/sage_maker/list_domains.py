@@ -36,7 +36,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.list_domains_response.ListDomainsResponse:
     out: capo_sagemaker.types.list_domains_response.ListDomainsResponse = (
-        capo_sagemaker.types.list_domains_response.deserialize_aws_json_1_1(
+        capo_sagemaker.types.list_domains_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -47,7 +47,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.list_domains_response.ListDomainsResponse:
     out: capo_sagemaker.types.list_domains_response.ListDomainsResponse = (
-        capo_sagemaker.types.list_domains_response.deserialize_aws_json_1_1(
+        capo_sagemaker.types.list_domains_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -99,7 +99,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SageMaker.ListDomains"
     body: bytes | None = json.dumps(
-        capo_sagemaker.types.list_domains_request.serialize_aws_json_1_1(input_),
+        capo_sagemaker.types.list_domains_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

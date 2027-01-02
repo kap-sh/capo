@@ -8,6 +8,6 @@ class StartEventDataStoreIngestionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartEventDataStoreIngestionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartEventDataStoreIngestionResponse:
     out: StartEventDataStoreIngestionResponse = {}  # type: ignore[typeddict-item]
     return out

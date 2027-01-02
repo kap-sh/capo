@@ -21,12 +21,12 @@ class VcfVersionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VcfVersionInfo:
+def _deserialize_aws_json_1_0(data: dict) -> VcfVersionInfo:
     out: VcfVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("vcfVersion") is not None:
         import capo_evs.types.vcf_version
 
-        out["vcf_version"] = capo_evs.types.vcf_version.deserialize_aws_json_1_0(
+        out["vcf_version"] = capo_evs.types.vcf_version._deserialize_aws_json_1_0(
             data["vcfVersion"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> VcfVersionInfo:
         import capo_evs.types.instance_type_list
 
         out["instance_types"] = (
-            capo_evs.types.instance_type_list.deserialize_aws_json_1_0(
+            capo_evs.types.instance_type_list._deserialize_aws_json_1_0(
                 data["instanceTypes"]
             )
         )

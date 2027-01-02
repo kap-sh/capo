@@ -16,26 +16,26 @@ class GenerateQueryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerateQueryResponse:
+def _deserialize_json(data: dict) -> GenerateQueryResponse:
     out: GenerateQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("queries") is not None:
         import capo_bedrock_agent_runtime.types.generated_queries
 
         out["queries"] = (
-            capo_bedrock_agent_runtime.types.generated_queries.deserialize_json(
+            capo_bedrock_agent_runtime.types.generated_queries._deserialize_json(
                 data["queries"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GenerateQueryResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateQueryResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "queries" in value:
         import capo_bedrock_agent_runtime.types.generated_queries
 
         out["queries"] = (
-            capo_bedrock_agent_runtime.types.generated_queries.redact_sensitive(
+            capo_bedrock_agent_runtime.types.generated_queries._redact_sensitive(
                 value["queries"]
             )
         )

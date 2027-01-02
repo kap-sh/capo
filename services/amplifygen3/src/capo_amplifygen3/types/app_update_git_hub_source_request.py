@@ -9,7 +9,7 @@ class AppUpdateGitHubSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppUpdateGitHubSourceRequest) -> dict:
+def _serialize_json(value: AppUpdateGitHubSourceRequest) -> dict:
     out: dict = {}
     out["RepositoryUrl"] = value["repository_url"]
     return out

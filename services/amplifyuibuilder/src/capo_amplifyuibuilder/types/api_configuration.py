@@ -38,7 +38,7 @@ ApiConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiConfiguration) -> dict:
+def _serialize_json(value: ApiConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ApiConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_json(value: ApiConfiguration) -> dict:
         import capo_amplifyuibuilder.types.graph_ql_render_config
 
         return {
-            "graphQLConfig": capo_amplifyuibuilder.types.graph_ql_render_config.serialize_json(
+            "graphQLConfig": capo_amplifyuibuilder.types.graph_ql_render_config._serialize_json(
                 value["graphQLConfig"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_json(value: ApiConfiguration) -> dict:
         import capo_amplifyuibuilder.types.data_store_render_config
 
         return {
-            "dataStoreConfig": capo_amplifyuibuilder.types.data_store_render_config.serialize_json(
+            "dataStoreConfig": capo_amplifyuibuilder.types.data_store_render_config._serialize_json(
                 value["dataStoreConfig"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: ApiConfiguration) -> dict:
         import capo_amplifyuibuilder.types.no_api_render_config
 
         return {
-            "noApiConfig": capo_amplifyuibuilder.types.no_api_render_config.serialize_json(
+            "noApiConfig": capo_amplifyuibuilder.types.no_api_render_config._serialize_json(
                 value["noApiConfig"]
             )
         }
@@ -71,12 +71,12 @@ def serialize_json(value: ApiConfiguration) -> dict:
         raise SerializationError("ApiConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ApiConfiguration:
+def _deserialize_json(data: dict) -> ApiConfiguration:
     if data.get("graphQLConfig") is not None:
         import capo_amplifyuibuilder.types.graph_ql_render_config
 
         return {
-            "graphQLConfig": capo_amplifyuibuilder.types.graph_ql_render_config.deserialize_json(
+            "graphQLConfig": capo_amplifyuibuilder.types.graph_ql_render_config._deserialize_json(
                 data["graphQLConfig"]
             )
         }
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> ApiConfiguration:
         import capo_amplifyuibuilder.types.data_store_render_config
 
         return {
-            "dataStoreConfig": capo_amplifyuibuilder.types.data_store_render_config.deserialize_json(
+            "dataStoreConfig": capo_amplifyuibuilder.types.data_store_render_config._deserialize_json(
                 data["dataStoreConfig"]
             )
         }
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> ApiConfiguration:
         import capo_amplifyuibuilder.types.no_api_render_config
 
         return {
-            "noApiConfig": capo_amplifyuibuilder.types.no_api_render_config.deserialize_json(
+            "noApiConfig": capo_amplifyuibuilder.types.no_api_render_config._deserialize_json(
                 data["noApiConfig"]
             )
         }

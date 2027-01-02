@@ -25,7 +25,7 @@ class ListApplicationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListApplicationsRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     if "max_results" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ListApplicationsRequest) -> dict:
         import capo_sso_admin.types.list_applications_filter
 
         out["Filter"] = (
-            capo_sso_admin.types.list_applications_filter.serialize_aws_json_1_1(
+            capo_sso_admin.types.list_applications_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )

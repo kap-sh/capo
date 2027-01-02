@@ -37,13 +37,13 @@ class IssuePatchDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IssuePatchDelivery:
+def _deserialize_json(data: dict) -> IssuePatchDelivery:
     out: IssuePatchDelivery = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_continuum.types.issue_patch_delivery_status
 
         out["status"] = (
-            capo_continuum.types.issue_patch_delivery_status.deserialize_json(
+            capo_continuum.types.issue_patch_delivery_status._deserialize_json(
                 data["status"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> IssuePatchDelivery:
         import capo_continuum.types.issue_patch_delivery_failure_reasons
 
         out["failure_reasons"] = (
-            capo_continuum.types.issue_patch_delivery_failure_reasons.deserialize_json(
+            capo_continuum.types.issue_patch_delivery_failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> IssuePatchDelivery:
         import capo_continuum.types.issue_patch_delivery_skipped_reasons
 
         out["skipped_reasons"] = (
-            capo_continuum.types.issue_patch_delivery_skipped_reasons.deserialize_json(
+            capo_continuum.types.issue_patch_delivery_skipped_reasons._deserialize_json(
                 data["skippedReasons"]
             )
         )

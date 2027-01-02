@@ -17,10 +17,10 @@ class FilterCircle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterCircle) -> dict:
+def _serialize_json(value: FilterCircle) -> dict:
     out: dict = {}
     import capo_geo_places.types.position
 
-    out["Center"] = capo_geo_places.types.position.serialize_json(value["center"])
+    out["Center"] = capo_geo_places.types.position._serialize_json(value["center"])
     out["Radius"] = value["radius"]
     return out

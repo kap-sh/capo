@@ -58,7 +58,7 @@ class RepositoryCreationTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RepositoryCreationTemplate:
+def _deserialize_aws_json_1_1(data: dict) -> RepositoryCreationTemplate:
     out: RepositoryCreationTemplate = {}  # type: ignore[typeddict-item]
     if data.get("prefix") is not None:
         out["prefix"] = data["prefix"]
@@ -68,21 +68,21 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryCreationTemplate:
         import capo_ecr.types.encryption_configuration_for_repository_creation_template
 
         out["encryption_configuration"] = (
-            capo_ecr.types.encryption_configuration_for_repository_creation_template.deserialize_aws_json_1_1(
+            capo_ecr.types.encryption_configuration_for_repository_creation_template._deserialize_aws_json_1_1(
                 data["encryptionConfiguration"]
             )
         )
     if data.get("resourceTags") is not None:
         import capo_ecr.types.tag_list
 
-        out["resource_tags"] = capo_ecr.types.tag_list.deserialize_aws_json_1_1(
+        out["resource_tags"] = capo_ecr.types.tag_list._deserialize_aws_json_1_1(
             data["resourceTags"]
         )
     if data.get("imageTagMutability") is not None:
         import capo_ecr.types.image_tag_mutability
 
         out["image_tag_mutability"] = (
-            capo_ecr.types.image_tag_mutability.deserialize_aws_json_1_1(
+            capo_ecr.types.image_tag_mutability._deserialize_aws_json_1_1(
                 data["imageTagMutability"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryCreationTemplate:
         import capo_ecr.types.image_tag_mutability_exclusion_filters
 
         out["image_tag_mutability_exclusion_filters"] = (
-            capo_ecr.types.image_tag_mutability_exclusion_filters.deserialize_aws_json_1_1(
+            capo_ecr.types.image_tag_mutability_exclusion_filters._deserialize_aws_json_1_1(
                 data["imageTagMutabilityExclusionFilters"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryCreationTemplate:
         import capo_ecr.types.rct_applied_for_list
 
         out["applied_for"] = (
-            capo_ecr.types.rct_applied_for_list.deserialize_aws_json_1_1(
+            capo_ecr.types.rct_applied_for_list._deserialize_aws_json_1_1(
                 data["appliedFor"]
             )
         )
@@ -111,13 +111,13 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryCreationTemplate:
     if data.get("createdAt") is not None:
         import capo_ecr.types.date
 
-        out["created_at"] = capo_ecr.types.date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecr.types.date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_ecr.types.date
 
-        out["updated_at"] = capo_ecr.types.date.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecr.types.date._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     return out

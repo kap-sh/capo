@@ -11,10 +11,10 @@ SupportPermitStatuses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportPermitStatuses) -> list:
+def _serialize_json(value: SupportPermitStatuses) -> list:
     import capo_supportauthz.types.support_permit_status
 
     out: list = []
     for item in value:
-        out.append(capo_supportauthz.types.support_permit_status.serialize_json(item))
+        out.append(capo_supportauthz.types.support_permit_status._serialize_json(item))
     return out

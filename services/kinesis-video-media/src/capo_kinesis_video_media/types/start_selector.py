@@ -29,12 +29,12 @@ class StartSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSelector) -> dict:
+def _serialize_json(value: StartSelector) -> dict:
     out: dict = {}
     import capo_kinesis_video_media.types.start_selector_type
 
     out["StartSelectorType"] = (
-        capo_kinesis_video_media.types.start_selector_type.serialize_json(
+        capo_kinesis_video_media.types.start_selector_type._serialize_json(
             value["start_selector_type"]
         )
     )
@@ -43,8 +43,10 @@ def serialize_json(value: StartSelector) -> dict:
     if "start_timestamp" in value:
         import capo_kinesis_video_media.types.timestamp
 
-        out["StartTimestamp"] = capo_kinesis_video_media.types.timestamp.serialize_json(
-            value["start_timestamp"]
+        out["StartTimestamp"] = (
+            capo_kinesis_video_media.types.timestamp._serialize_json(
+                value["start_timestamp"]
+            )
         )
     if "continuation_token" in value:
         out["ContinuationToken"] = value["continuation_token"]

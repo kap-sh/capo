@@ -16,14 +16,14 @@ class ResponseHeadersPolicyContentTypeOptions(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyContentTypeOptions, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Override").text = "true" if value["override"] else "false"
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicyContentTypeOptions:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicyContentTypeOptions:
     out: ResponseHeadersPolicyContentTypeOptions = {}  # type: ignore[typeddict-item]
     child_override = el.find("Override")
     if child_override is not None:

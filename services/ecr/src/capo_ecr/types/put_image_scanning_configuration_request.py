@@ -22,7 +22,7 @@ class PutImageScanningConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutImageScanningConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutImageScanningConfigurationRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: PutImageScanningConfigurationRequest) -> dict:
     import capo_ecr.types.image_scanning_configuration
 
     out["imageScanningConfiguration"] = (
-        capo_ecr.types.image_scanning_configuration.serialize_aws_json_1_1(
+        capo_ecr.types.image_scanning_configuration._serialize_aws_json_1_1(
             value["image_scanning_configuration"]
         )
     )

@@ -21,7 +21,7 @@ class ValidationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ValidationException_:
+def _deserialize_aws_json_1_0(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> ValidationException_:
         import capo_mailmanager.types.validation_exception_reason
 
         out["reason"] = (
-            capo_mailmanager.types.validation_exception_reason.deserialize_aws_json_1_0(
+            capo_mailmanager.types.validation_exception_reason._deserialize_aws_json_1_0(
                 data["Reason"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> ValidationException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ValidationException_:
+def _deserialize_cbor(data: dict) -> ValidationException_:
     out: ValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -45,7 +45,7 @@ def deserialize_cbor(data: dict) -> ValidationException_:
         import capo_mailmanager.types.validation_exception_reason
 
         out["reason"] = (
-            capo_mailmanager.types.validation_exception_reason.deserialize_cbor(
+            capo_mailmanager.types.validation_exception_reason._deserialize_cbor(
                 data["Reason"]
             )
         )
@@ -75,13 +75,13 @@ class ValidationException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ValidationException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ValidationException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

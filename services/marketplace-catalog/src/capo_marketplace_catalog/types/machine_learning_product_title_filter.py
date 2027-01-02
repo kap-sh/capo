@@ -21,13 +21,13 @@ class MachineLearningProductTitleFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MachineLearningProductTitleFilter) -> dict:
+def _serialize_json(value: MachineLearningProductTitleFilter) -> dict:
     out: dict = {}
     if "value_list" in value:
         import capo_marketplace_catalog.types.machine_learning_product_title_filter_value_list
 
         out["ValueList"] = (
-            capo_marketplace_catalog.types.machine_learning_product_title_filter_value_list.serialize_json(
+            capo_marketplace_catalog.types.machine_learning_product_title_filter_value_list._serialize_json(
                 value["value_list"]
             )
         )

@@ -23,6 +23,6 @@ class DescribeGroupMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGroupMembershipRequest) -> dict:
+def _serialize_json(value: DescribeGroupMembershipRequest) -> dict:
     out: dict = {}
     return out

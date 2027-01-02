@@ -11,7 +11,7 @@ SourceCodeRepositories: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SourceCodeRepositories:
+def _deserialize_json(data: list) -> SourceCodeRepositories:
     import capo_migrationhubstrategy.types.source_code_repository
 
     out: SourceCodeRepositories = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SourceCodeRepositories:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.source_code_repository.deserialize_json(
+            capo_migrationhubstrategy.types.source_code_repository._deserialize_json(
                 item
             )
         )

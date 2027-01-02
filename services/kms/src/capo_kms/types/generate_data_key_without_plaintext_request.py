@@ -33,21 +33,21 @@ class GenerateDataKeyWithoutPlaintextRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerateDataKeyWithoutPlaintextRequest) -> dict:
+def _serialize_aws_json_1_1(value: GenerateDataKeyWithoutPlaintextRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     if "encryption_context" in value:
         import capo_kms.types.encryption_context_type
 
         out["EncryptionContext"] = (
-            capo_kms.types.encryption_context_type.serialize_aws_json_1_1(
+            capo_kms.types.encryption_context_type._serialize_aws_json_1_1(
                 value["encryption_context"]
             )
         )
     if "key_spec" in value:
         import capo_kms.types.data_key_spec
 
-        out["KeySpec"] = capo_kms.types.data_key_spec.serialize_aws_json_1_1(
+        out["KeySpec"] = capo_kms.types.data_key_spec._serialize_aws_json_1_1(
             value["key_spec"]
         )
     if "number_of_bytes" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: GenerateDataKeyWithoutPlaintextRequest) -> dic
     if "grant_tokens" in value:
         import capo_kms.types.grant_token_list
 
-        out["GrantTokens"] = capo_kms.types.grant_token_list.serialize_aws_json_1_1(
+        out["GrantTokens"] = capo_kms.types.grant_token_list._serialize_aws_json_1_1(
             value["grant_tokens"]
         )
     if "dry_run" in value:

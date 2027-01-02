@@ -26,7 +26,7 @@ class DescribeInterconnectsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInterconnectsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeInterconnectsRequest) -> dict:
     out: dict = {}
     if "interconnect_id" in value:
         out["interconnectId"] = value["interconnect_id"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: DescribeInterconnectsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeInterconnectsRequest) -> dict:
+def _serialize_cbor(value: DescribeInterconnectsRequest) -> dict:
     out: dict = {}
     if "interconnect_id" in value:
         out["interconnectId"] = value["interconnect_id"]

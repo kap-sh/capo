@@ -23,17 +23,17 @@ class CreateNotificationSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNotificationSubscriptionRequest) -> dict:
+def _serialize_json(value: CreateNotificationSubscriptionRequest) -> dict:
     out: dict = {}
     out["Endpoint"] = value["endpoint"]
     import capo_workdocs.types.subscription_protocol_type
 
-    out["Protocol"] = capo_workdocs.types.subscription_protocol_type.serialize_json(
+    out["Protocol"] = capo_workdocs.types.subscription_protocol_type._serialize_json(
         value["protocol"]
     )
     import capo_workdocs.types.subscription_type
 
-    out["SubscriptionType"] = capo_workdocs.types.subscription_type.serialize_json(
+    out["SubscriptionType"] = capo_workdocs.types.subscription_type._serialize_json(
         value["subscription_type"]
     )
     return out

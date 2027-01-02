@@ -52,14 +52,14 @@ class ParameterHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ParameterHistory:
+def _deserialize_aws_json_1_1(data: dict) -> ParameterHistory:
     out: ParameterHistory = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Type") is not None:
         import capo_ssm.types.parameter_type
 
-        out["type"] = capo_ssm.types.parameter_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ssm.types.parameter_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("KeyId") is not None:
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterHistory:
     if data.get("LastModifiedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["last_modified_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["last_modified_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["LastModifiedDate"]
         )
     if data.get("LastModifiedUser") is not None:
@@ -85,27 +85,29 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterHistory:
     if data.get("Labels") is not None:
         import capo_ssm.types.parameter_label_list
 
-        out["labels"] = capo_ssm.types.parameter_label_list.deserialize_aws_json_1_1(
+        out["labels"] = capo_ssm.types.parameter_label_list._deserialize_aws_json_1_1(
             data["Labels"]
         )
     if data.get("Tier") is not None:
         import capo_ssm.types.parameter_tier
 
-        out["tier"] = capo_ssm.types.parameter_tier.deserialize_aws_json_1_1(
+        out["tier"] = capo_ssm.types.parameter_tier._deserialize_aws_json_1_1(
             data["Tier"]
         )
     if data.get("Policies") is not None:
         import capo_ssm.types.parameter_policy_list
 
-        out["policies"] = capo_ssm.types.parameter_policy_list.deserialize_aws_json_1_1(
-            data["Policies"]
+        out["policies"] = (
+            capo_ssm.types.parameter_policy_list._deserialize_aws_json_1_1(
+                data["Policies"]
+            )
         )
     if data.get("DataType") is not None:
         out["data_type"] = data["DataType"]
     return out
 
 
-def redact_sensitive(value: ParameterHistory) -> dict[str, Any]:
+def _redact_sensitive(value: ParameterHistory) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

@@ -28,7 +28,7 @@ class GetArtifactOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetArtifactOutput:
+def _deserialize_json(data: dict) -> GetArtifactOutput:
     out: GetArtifactOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:
         out["agent_space_id"] = data["agentSpaceId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> GetArtifactOutput:
     if data.get("artifact") is not None:
         import capo_securityagent.types.artifact
 
-        out["artifact"] = capo_securityagent.types.artifact.deserialize_json(
+        out["artifact"] = capo_securityagent.types.artifact._deserialize_json(
             data["artifact"]
         )
     else:

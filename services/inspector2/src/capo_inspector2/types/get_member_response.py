@@ -14,10 +14,10 @@ class GetMemberResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMemberResponse:
+def _deserialize_json(data: dict) -> GetMemberResponse:
     out: GetMemberResponse = {}  # type: ignore[typeddict-item]
     if data.get("member") is not None:
         import capo_inspector2.types.member
 
-        out["member"] = capo_inspector2.types.member.deserialize_json(data["member"])
+        out["member"] = capo_inspector2.types.member._deserialize_json(data["member"])
     return out

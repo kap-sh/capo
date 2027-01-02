@@ -25,12 +25,12 @@ class CSVInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CSVInput) -> dict:
+def _serialize_json(value: CSVInput) -> dict:
     out: dict = {}
     if "file_header_info" in value:
         import capo_glacier.types.file_header_info
 
-        out["FileHeaderInfo"] = capo_glacier.types.file_header_info.serialize_json(
+        out["FileHeaderInfo"] = capo_glacier.types.file_header_info._serialize_json(
             value["file_header_info"]
         )
     if "comments" in value:
@@ -46,12 +46,12 @@ def serialize_json(value: CSVInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CSVInput:
+def _deserialize_json(data: dict) -> CSVInput:
     out: CSVInput = {}  # type: ignore[typeddict-item]
     if data.get("FileHeaderInfo") is not None:
         import capo_glacier.types.file_header_info
 
-        out["file_header_info"] = capo_glacier.types.file_header_info.deserialize_json(
+        out["file_header_info"] = capo_glacier.types.file_header_info._deserialize_json(
             data["FileHeaderInfo"]
         )
     if data.get("Comments") is not None:

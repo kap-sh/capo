@@ -66,7 +66,7 @@ class UpdateRegistryRecordRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
+def _serialize_json(value: UpdateRegistryRecordRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -74,7 +74,7 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_agent_registry_control.types.updated_display_name
 
         out["displayName"] = (
-            capo_agent_registry_control.types.updated_display_name.serialize_json(
+            capo_agent_registry_control.types.updated_display_name._serialize_json(
                 value["display_name"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_agent_registry_control.types.updated_description
 
         out["description"] = (
-            capo_agent_registry_control.types.updated_description.serialize_json(
+            capo_agent_registry_control.types.updated_description._serialize_json(
                 value["description"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_agent_registry_control.types.record_type
 
         out["recordType"] = (
-            capo_agent_registry_control.types.record_type.serialize_json(
+            capo_agent_registry_control.types.record_type._serialize_json(
                 value["record_type"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_agent_registry_control.types.updated_descriptors
 
         out["descriptors"] = (
-            capo_agent_registry_control.types.updated_descriptors.serialize_json(
+            capo_agent_registry_control.types.updated_descriptors._serialize_json(
                 value["descriptors"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_agent_registry_control.types.updated_registry_record_artifact
 
         out["artifact"] = (
-            capo_agent_registry_control.types.updated_registry_record_artifact.serialize_json(
+            capo_agent_registry_control.types.updated_registry_record_artifact._serialize_json(
                 value["artifact"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_agent_registry_control.types.updated_custom_metadata_map
 
         out["customMetadata"] = (
-            capo_agent_registry_control.types.updated_custom_metadata_map.serialize_json(
+            capo_agent_registry_control.types.updated_custom_metadata_map._serialize_json(
                 value["custom_metadata"]
             )
         )
@@ -128,20 +128,20 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         import capo_agent_registry_control.types.provenance_list
 
         out["provenance"] = (
-            capo_agent_registry_control.types.provenance_list.serialize_json(
+            capo_agent_registry_control.types.provenance_list._serialize_json(
                 value["provenance"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateRegistryRecordRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRegistryRecordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         import capo_agent_registry_control.types.updated_description
 
         out["description"] = (
-            capo_agent_registry_control.types.updated_description.redact_sensitive(
+            capo_agent_registry_control.types.updated_description._redact_sensitive(
                 value["description"]
             )
         )
@@ -149,7 +149,7 @@ def redact_sensitive(value: UpdateRegistryRecordRequest) -> dict[str, Any]:
         import capo_agent_registry_control.types.updated_descriptors
 
         out["descriptors"] = (
-            capo_agent_registry_control.types.updated_descriptors.redact_sensitive(
+            capo_agent_registry_control.types.updated_descriptors._redact_sensitive(
                 value["descriptors"]
             )
         )
@@ -157,7 +157,7 @@ def redact_sensitive(value: UpdateRegistryRecordRequest) -> dict[str, Any]:
         import capo_agent_registry_control.types.updated_registry_record_artifact
 
         out["artifact"] = (
-            capo_agent_registry_control.types.updated_registry_record_artifact.redact_sensitive(
+            capo_agent_registry_control.types.updated_registry_record_artifact._redact_sensitive(
                 value["artifact"]
             )
         )
@@ -165,7 +165,7 @@ def redact_sensitive(value: UpdateRegistryRecordRequest) -> dict[str, Any]:
         import capo_agent_registry_control.types.updated_custom_metadata_map
 
         out["custom_metadata"] = (
-            capo_agent_registry_control.types.updated_custom_metadata_map.redact_sensitive(
+            capo_agent_registry_control.types.updated_custom_metadata_map._redact_sensitive(
                 value["custom_metadata"]
             )
         )

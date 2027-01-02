@@ -14,13 +14,13 @@ class ContainerImage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerImage) -> dict:
+def _serialize_json(value: ContainerImage) -> dict:
     out: dict = {}
     out["uri"] = value["uri"]
     return out
 
 
-def deserialize_json(data: dict) -> ContainerImage:
+def _deserialize_json(data: dict) -> ContainerImage:
     out: ContainerImage = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:
         out["uri"] = data["uri"]

@@ -10,9 +10,9 @@ LibraryIngestionJobOperationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LibraryIngestionJobOperationType) -> str:
+def _serialize_json(value: LibraryIngestionJobOperationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LibraryIngestionJobOperationType:
+def _deserialize_json(data: str) -> LibraryIngestionJobOperationType:
     return cast(LibraryIngestionJobOperationType, data)

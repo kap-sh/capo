@@ -18,7 +18,7 @@ class AutomatedReasoningPolicyAnnotatedLine(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedLine:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedLine:
     out: AutomatedReasoningPolicyAnnotatedLine = {}  # type: ignore[typeddict-item]
     if data.get("lineNumber") is not None:
         out["line_number"] = data["lineNumber"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedLine:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyAnnotatedLine) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyAnnotatedLine) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "line_text" in value:
         out["line_text"] = "*** Sensitive Data Redacted ***"

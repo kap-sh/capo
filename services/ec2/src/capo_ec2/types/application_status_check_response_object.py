@@ -83,7 +83,7 @@ class ApplicationStatusCheckResponseObject(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckResponseObject:
+def _deserialize_ec2_query(el: Element) -> ApplicationStatusCheckResponseObject:
     out: ApplicationStatusCheckResponseObject = {}  # type: ignore[typeddict-item]
     child_application_status_check_id = el.find("applicationStatusCheckId")
     if child_application_status_check_id is not None:
@@ -95,7 +95,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckResponseObject:
         import capo_ec2.types.aggregation_status_enum
 
         out["aggregation"] = (
-            capo_ec2.types.aggregation_status_enum.deserialize_ec2_query(
+            capo_ec2.types.aggregation_status_enum._deserialize_ec2_query(
                 child_aggregation
             )
         )
@@ -104,7 +104,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckResponseObject:
         import capo_ec2.types.health_check_path_response_list
 
         out["health_check_paths"] = (
-            capo_ec2.types.health_check_path_response_list.deserialize_ec2_query(
+            capo_ec2.types.health_check_path_response_list._deserialize_ec2_query(
                 child_health_check_paths
             )
         )
@@ -112,7 +112,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckResponseObject:
     if child_protocol is not None:
         import capo_ec2.types.network_protocol_enum
 
-        out["protocol"] = capo_ec2.types.network_protocol_enum.deserialize_ec2_query(
+        out["protocol"] = capo_ec2.types.network_protocol_enum._deserialize_ec2_query(
             child_protocol
         )
     child_port = el.find("port")
@@ -128,14 +128,14 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckResponseObject:
     if child_ip_version is not None:
         import capo_ec2.types.ip_version_enum
 
-        out["ip_version"] = capo_ec2.types.ip_version_enum.deserialize_ec2_query(
+        out["ip_version"] = capo_ec2.types.ip_version_enum._deserialize_ec2_query(
             child_ip_version
         )
     child_ip_scope = el.find("ipScope")
     if child_ip_scope is not None:
         import capo_ec2.types.ip_scope_enum
 
-        out["ip_scope"] = capo_ec2.types.ip_scope_enum.deserialize_ec2_query(
+        out["ip_scope"] = capo_ec2.types.ip_scope_enum._deserialize_ec2_query(
             child_ip_scope
         )
     child_interval = el.find("interval")
@@ -165,7 +165,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckResponseObject:
         import capo_ec2.types.millisecond_date_time
 
         out["last_updated_at"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_last_updated_at
             )
         )
@@ -174,7 +174,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckResponseObject:
         import capo_ec2.types.custom_key_value_pair_response_set
 
         out["target_tag_associations"] = (
-            capo_ec2.types.custom_key_value_pair_response_set.deserialize_ec2_query(
+            capo_ec2.types.custom_key_value_pair_response_set._deserialize_ec2_query(
                 child_target_tag_associations
             )
         )
@@ -182,13 +182,13 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckResponseObject:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_creation_time = el.find("creationTime")
     if child_creation_time is not None:
         import capo_ec2.types.millisecond_date_time
 
         out["creation_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_creation_time
             )
         )
@@ -196,15 +196,17 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusCheckResponseObject:
     if child_modify_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["modify_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_modify_time
+        out["modify_time"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_modify_time
+            )
         )
     child_deletion_time = el.find("deletionTime")
     if child_deletion_time is not None:
         import capo_ec2.types.millisecond_date_time
 
         out["deletion_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_deletion_time
             )
         )

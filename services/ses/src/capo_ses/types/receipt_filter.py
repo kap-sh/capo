@@ -20,19 +20,19 @@ class ReceiptFilter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ReceiptFilter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}Name", str(value["name"])))
     import capo_ses.types.receipt_ip_filter
 
-    capo_ses.types.receipt_ip_filter.serialize_query(
+    capo_ses.types.receipt_ip_filter._serialize_query(
         value["ip_filter"], pairs, f"{key_prefix}IpFilter"
     )
 
 
-def deserialize_query(el: Element) -> ReceiptFilter:
+def _deserialize_query(el: Element) -> ReceiptFilter:
     out: ReceiptFilter = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -43,7 +43,7 @@ def deserialize_query(el: Element) -> ReceiptFilter:
     if child_ip_filter is not None:
         import capo_ses.types.receipt_ip_filter
 
-        out["ip_filter"] = capo_ses.types.receipt_ip_filter.deserialize_query(
+        out["ip_filter"] = capo_ses.types.receipt_ip_filter._deserialize_query(
             child_ip_filter
         )
     else:

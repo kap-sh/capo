@@ -51,7 +51,7 @@ class DataReplicationInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataReplicationInfo:
+def _deserialize_json(data: dict) -> DataReplicationInfo:
     out: DataReplicationInfo = {}  # type: ignore[typeddict-item]
     if data.get("lagDuration") is not None:
         out["lag_duration"] = data["lagDuration"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DataReplicationInfo:
         import capo_mgn.types.data_replication_info_replicated_disks
 
         out["replicated_disks"] = (
-            capo_mgn.types.data_replication_info_replicated_disks.deserialize_json(
+            capo_mgn.types.data_replication_info_replicated_disks._deserialize_json(
                 data["replicatedDisks"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> DataReplicationInfo:
         import capo_mgn.types.data_replication_initiation
 
         out["data_replication_initiation"] = (
-            capo_mgn.types.data_replication_initiation.deserialize_json(
+            capo_mgn.types.data_replication_initiation._deserialize_json(
                 data["dataReplicationInitiation"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> DataReplicationInfo:
         import capo_mgn.types.data_replication_error
 
         out["data_replication_error"] = (
-            capo_mgn.types.data_replication_error.deserialize_json(
+            capo_mgn.types.data_replication_error._deserialize_json(
                 data["dataReplicationError"]
             )
         )

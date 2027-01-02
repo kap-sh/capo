@@ -30,24 +30,24 @@ class MessageInsightsDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageInsightsDataSource) -> dict:
+def _serialize_json(value: MessageInsightsDataSource) -> dict:
     out: dict = {}
     import capo_sesv2.types.timestamp
 
-    out["StartDate"] = capo_sesv2.types.timestamp.serialize_json(value["start_date"])
+    out["StartDate"] = capo_sesv2.types.timestamp._serialize_json(value["start_date"])
     import capo_sesv2.types.timestamp
 
-    out["EndDate"] = capo_sesv2.types.timestamp.serialize_json(value["end_date"])
+    out["EndDate"] = capo_sesv2.types.timestamp._serialize_json(value["end_date"])
     if "include" in value:
         import capo_sesv2.types.message_insights_filters
 
-        out["Include"] = capo_sesv2.types.message_insights_filters.serialize_json(
+        out["Include"] = capo_sesv2.types.message_insights_filters._serialize_json(
             value["include"]
         )
     if "exclude" in value:
         import capo_sesv2.types.message_insights_filters
 
-        out["Exclude"] = capo_sesv2.types.message_insights_filters.serialize_json(
+        out["Exclude"] = capo_sesv2.types.message_insights_filters._serialize_json(
             value["exclude"]
         )
     if "max_results" in value:
@@ -55,12 +55,12 @@ def serialize_json(value: MessageInsightsDataSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MessageInsightsDataSource:
+def _deserialize_json(data: dict) -> MessageInsightsDataSource:
     out: MessageInsightsDataSource = {}  # type: ignore[typeddict-item]
     if data.get("StartDate") is not None:
         import capo_sesv2.types.timestamp
 
-        out["start_date"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["start_date"] = capo_sesv2.types.timestamp._deserialize_json(
             data["StartDate"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> MessageInsightsDataSource:
     if data.get("EndDate") is not None:
         import capo_sesv2.types.timestamp
 
-        out["end_date"] = capo_sesv2.types.timestamp.deserialize_json(data["EndDate"])
+        out["end_date"] = capo_sesv2.types.timestamp._deserialize_json(data["EndDate"])
     else:
         import datetime
 
@@ -78,13 +78,13 @@ def deserialize_json(data: dict) -> MessageInsightsDataSource:
     if data.get("Include") is not None:
         import capo_sesv2.types.message_insights_filters
 
-        out["include"] = capo_sesv2.types.message_insights_filters.deserialize_json(
+        out["include"] = capo_sesv2.types.message_insights_filters._deserialize_json(
             data["Include"]
         )
     if data.get("Exclude") is not None:
         import capo_sesv2.types.message_insights_filters
 
-        out["exclude"] = capo_sesv2.types.message_insights_filters.deserialize_json(
+        out["exclude"] = capo_sesv2.types.message_insights_filters._deserialize_json(
             data["Exclude"]
         )
     if data.get("MaxResults") is not None:
@@ -92,18 +92,18 @@ def deserialize_json(data: dict) -> MessageInsightsDataSource:
     return out
 
 
-def redact_sensitive(value: MessageInsightsDataSource) -> dict[str, Any]:
+def _redact_sensitive(value: MessageInsightsDataSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "include" in value:
         import capo_sesv2.types.message_insights_filters
 
-        out["include"] = capo_sesv2.types.message_insights_filters.redact_sensitive(
+        out["include"] = capo_sesv2.types.message_insights_filters._redact_sensitive(
             value["include"]
         )
     if "exclude" in value:
         import capo_sesv2.types.message_insights_filters
 
-        out["exclude"] = capo_sesv2.types.message_insights_filters.redact_sensitive(
+        out["exclude"] = capo_sesv2.types.message_insights_filters._redact_sensitive(
             value["exclude"]
         )
     return out

@@ -28,7 +28,7 @@ class RdsSwitchoverReadReplicaConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RdsSwitchoverReadReplicaConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: RdsSwitchoverReadReplicaConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     if "cross_account_role" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: RdsSwitchoverReadReplicaConfiguration) -> dict
     import capo_arc_region_switch.types.rds_db_instance_arn_map
 
     out["dbInstanceArnMap"] = (
-        capo_arc_region_switch.types.rds_db_instance_arn_map.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.rds_db_instance_arn_map._serialize_aws_json_1_0(
             value["db_instance_arn_map"]
         )
     )
@@ -46,14 +46,14 @@ def serialize_aws_json_1_0(value: RdsSwitchoverReadReplicaConfiguration) -> dict
         import capo_arc_region_switch.types.rds_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.rds_ungraceful.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.rds_ungraceful._serialize_aws_json_1_0(
                 value["ungraceful"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RdsSwitchoverReadReplicaConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> RdsSwitchoverReadReplicaConfiguration:
     out: RdsSwitchoverReadReplicaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> RdsSwitchoverReadReplicaConfiguratio
         import capo_arc_region_switch.types.rds_db_instance_arn_map
 
         out["db_instance_arn_map"] = (
-            capo_arc_region_switch.types.rds_db_instance_arn_map.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.rds_db_instance_arn_map._deserialize_aws_json_1_0(
                 data["dbInstanceArnMap"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> RdsSwitchoverReadReplicaConfiguratio
         import capo_arc_region_switch.types.rds_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.rds_ungraceful.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.rds_ungraceful._deserialize_aws_json_1_0(
                 data["ungraceful"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> RdsSwitchoverReadReplicaConfiguratio
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RdsSwitchoverReadReplicaConfiguration) -> dict:
+def _serialize_cbor(value: RdsSwitchoverReadReplicaConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     if "cross_account_role" in value:
@@ -95,20 +95,20 @@ def serialize_cbor(value: RdsSwitchoverReadReplicaConfiguration) -> dict:
     import capo_arc_region_switch.types.rds_db_instance_arn_map
 
     out["dbInstanceArnMap"] = (
-        capo_arc_region_switch.types.rds_db_instance_arn_map.serialize_cbor(
+        capo_arc_region_switch.types.rds_db_instance_arn_map._serialize_cbor(
             value["db_instance_arn_map"]
         )
     )
     if "ungraceful" in value:
         import capo_arc_region_switch.types.rds_ungraceful
 
-        out["ungraceful"] = capo_arc_region_switch.types.rds_ungraceful.serialize_cbor(
+        out["ungraceful"] = capo_arc_region_switch.types.rds_ungraceful._serialize_cbor(
             value["ungraceful"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RdsSwitchoverReadReplicaConfiguration:
+def _deserialize_cbor(data: dict) -> RdsSwitchoverReadReplicaConfiguration:
     out: RdsSwitchoverReadReplicaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -122,7 +122,7 @@ def deserialize_cbor(data: dict) -> RdsSwitchoverReadReplicaConfiguration:
         import capo_arc_region_switch.types.rds_db_instance_arn_map
 
         out["db_instance_arn_map"] = (
-            capo_arc_region_switch.types.rds_db_instance_arn_map.deserialize_cbor(
+            capo_arc_region_switch.types.rds_db_instance_arn_map._deserialize_cbor(
                 data["dbInstanceArnMap"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_cbor(data: dict) -> RdsSwitchoverReadReplicaConfiguration:
         import capo_arc_region_switch.types.rds_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.rds_ungraceful.deserialize_cbor(
+            capo_arc_region_switch.types.rds_ungraceful._deserialize_cbor(
                 data["ungraceful"]
             )
         )

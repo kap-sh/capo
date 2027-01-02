@@ -19,7 +19,7 @@ class DeleteProtectConfigurationRuleSetNumberOverrideRequest(TypedDict, closed=T
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: DeleteProtectConfigurationRuleSetNumberOverrideRequest,
 ) -> dict:
     out: dict = {}

@@ -16,13 +16,13 @@ class CommitTransactionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CommitTransactionResponse:
+def _deserialize_json(data: dict) -> CommitTransactionResponse:
     out: CommitTransactionResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransactionStatus") is not None:
         import capo_lakeformation.types.transaction_status
 
         out["transaction_status"] = (
-            capo_lakeformation.types.transaction_status.deserialize_json(
+            capo_lakeformation.types.transaction_status._deserialize_json(
                 data["TransactionStatus"]
             )
         )

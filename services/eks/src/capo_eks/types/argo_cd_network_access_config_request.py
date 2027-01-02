@@ -14,10 +14,10 @@ class ArgoCdNetworkAccessConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArgoCdNetworkAccessConfigRequest) -> dict:
+def _serialize_json(value: ArgoCdNetworkAccessConfigRequest) -> dict:
     out: dict = {}
     if "vpce_ids" in value:
         import capo_eks.types.string_list
 
-        out["vpceIds"] = capo_eks.types.string_list.serialize_json(value["vpce_ids"])
+        out["vpceIds"] = capo_eks.types.string_list._serialize_json(value["vpce_ids"])
     return out

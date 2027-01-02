@@ -11,7 +11,7 @@ CustomLineItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CustomLineItemList:
+def _deserialize_json(data: list) -> CustomLineItemList:
     import capo_billingconductor.types.custom_line_item_list_element
 
     out: CustomLineItemList = []
@@ -19,17 +19,19 @@ def deserialize_json(data: list) -> CustomLineItemList:
         if item is None:
             continue
         out.append(
-            capo_billingconductor.types.custom_line_item_list_element.deserialize_json(
+            capo_billingconductor.types.custom_line_item_list_element._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomLineItemList) -> list[Any]:
+def _redact_sensitive(value: CustomLineItemList) -> list[Any]:
     import capo_billingconductor.types.custom_line_item_list_element
 
     return [
-        capo_billingconductor.types.custom_line_item_list_element.redact_sensitive(item)
+        capo_billingconductor.types.custom_line_item_list_element._redact_sensitive(
+            item
+        )
         for item in value
     ]

@@ -11,13 +11,13 @@ SenderIdList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SenderIdList) -> list:
+def _serialize_aws_json_1_0(value: SenderIdList) -> list:
     import capo_pinpoint_sms_voice_v2.types.sender_id_and_country
 
     out: list = []
     for item in value:
         out.append(
-            capo_pinpoint_sms_voice_v2.types.sender_id_and_country.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.sender_id_and_country._serialize_aws_json_1_0(
                 item
             )
         )

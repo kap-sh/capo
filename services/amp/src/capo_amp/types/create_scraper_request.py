@@ -37,25 +37,27 @@ class CreateScraperRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScraperRequest) -> dict:
+def _serialize_json(value: CreateScraperRequest) -> dict:
     out: dict = {}
     if "alias" in value:
         out["alias"] = value["alias"]
     import capo_amp.types.scrape_configuration
 
-    out["scrapeConfiguration"] = capo_amp.types.scrape_configuration.serialize_json(
+    out["scrapeConfiguration"] = capo_amp.types.scrape_configuration._serialize_json(
         value["scrape_configuration"]
     )
     import capo_amp.types.source
 
-    out["source"] = capo_amp.types.source.serialize_json(value["source"])
+    out["source"] = capo_amp.types.source._serialize_json(value["source"])
     import capo_amp.types.destination
 
-    out["destination"] = capo_amp.types.destination.serialize_json(value["destination"])
+    out["destination"] = capo_amp.types.destination._serialize_json(
+        value["destination"]
+    )
     if "role_configuration" in value:
         import capo_amp.types.role_configuration
 
-        out["roleConfiguration"] = capo_amp.types.role_configuration.serialize_json(
+        out["roleConfiguration"] = capo_amp.types.role_configuration._serialize_json(
             value["role_configuration"]
         )
     if "client_token" in value:
@@ -63,11 +65,11 @@ def serialize_json(value: CreateScraperRequest) -> dict:
     if "tags" in value:
         import capo_amp.types.tag_map
 
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_amp.types.tag_map._serialize_json(value["tags"])
     if "exporters" in value:
         import capo_amp.types.exporter_list
 
-        out["exporters"] = capo_amp.types.exporter_list.serialize_json(
+        out["exporters"] = capo_amp.types.exporter_list._serialize_json(
             value["exporters"]
         )
     return out

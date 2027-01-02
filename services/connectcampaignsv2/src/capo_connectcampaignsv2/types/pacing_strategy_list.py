@@ -11,21 +11,23 @@ PacingStrategyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PacingStrategyList) -> list:
+def _serialize_json(value: PacingStrategyList) -> list:
     import capo_connectcampaignsv2.types.pacing_strategy
 
     out: list = []
     for item in value:
-        out.append(capo_connectcampaignsv2.types.pacing_strategy.serialize_json(item))
+        out.append(capo_connectcampaignsv2.types.pacing_strategy._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PacingStrategyList:
+def _deserialize_json(data: list) -> PacingStrategyList:
     import capo_connectcampaignsv2.types.pacing_strategy
 
     out: PacingStrategyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connectcampaignsv2.types.pacing_strategy.deserialize_json(item))
+        out.append(
+            capo_connectcampaignsv2.types.pacing_strategy._deserialize_json(item)
+        )
     return out

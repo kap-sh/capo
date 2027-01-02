@@ -14,14 +14,14 @@ class StartReportCreationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartReportCreationInput) -> dict:
+def _serialize_aws_json_1_1(value: StartReportCreationInput) -> dict:
     out: dict = {}
     out["S3Bucket"] = value["s3_bucket"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartReportCreationInput) -> dict:
+def _serialize_cbor(value: StartReportCreationInput) -> dict:
     out: dict = {}
     out["S3Bucket"] = value["s3_bucket"]
     return out

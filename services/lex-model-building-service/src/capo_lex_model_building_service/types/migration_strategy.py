@@ -9,9 +9,9 @@ MigrationStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationStrategy) -> str:
+def _serialize_json(value: MigrationStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MigrationStrategy:
+def _deserialize_json(data: str) -> MigrationStrategy:
     return cast(MigrationStrategy, data)

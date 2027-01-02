@@ -17,7 +17,7 @@ class ApplicationEncryptionConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ApplicationEncryptionConfigurationDescription:
     out: ApplicationEncryptionConfigurationDescription = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_kinesis_analytics_v2.types.key_type
 
         out["key_type"] = (
-            capo_kinesis_analytics_v2.types.key_type.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.key_type._deserialize_aws_json_1_1(
                 data["KeyType"]
             )
         )

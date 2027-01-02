@@ -30,7 +30,7 @@ class UpdateExperimentInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateExperimentInput) -> dict:
+def _serialize_cbor(value: UpdateExperimentInput) -> dict:
     out: dict = {}
     out["experimentId"] = value["experiment_id"]
     if "name" in value:
@@ -41,7 +41,7 @@ def serialize_cbor(value: UpdateExperimentInput) -> dict:
         import capo_cloudwatchomni.types.experiment_config
 
         out["experimentConfig"] = (
-            capo_cloudwatchomni.types.experiment_config.serialize_cbor(
+            capo_cloudwatchomni.types.experiment_config._serialize_cbor(
                 value["experiment_config"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_cbor(value: UpdateExperimentInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateExperimentInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateExperimentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

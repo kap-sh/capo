@@ -17,6 +17,6 @@ class GetBudgetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBudgetRequest) -> dict:
+def _serialize_json(value: GetBudgetRequest) -> dict:
     out: dict = {}
     return out

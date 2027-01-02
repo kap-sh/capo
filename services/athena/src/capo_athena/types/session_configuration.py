@@ -31,7 +31,7 @@ class SessionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionConfiguration:
+def _deserialize_json(data: dict) -> SessionConfiguration:
     out: SessionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionRole") is not None:
         out["execution_role"] = data["ExecutionRole"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> SessionConfiguration:
         import capo_athena.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_athena.types.encryption_configuration.deserialize_json(
+            capo_athena.types.encryption_configuration._deserialize_json(
                 data["EncryptionConfiguration"]
             )
         )

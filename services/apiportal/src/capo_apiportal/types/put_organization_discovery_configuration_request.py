@@ -33,13 +33,13 @@ class PutOrganizationDiscoveryConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutOrganizationDiscoveryConfigurationRequest) -> dict:
+def _serialize_json(value: PutOrganizationDiscoveryConfigurationRequest) -> dict:
     out: dict = {}
     if "discovery_sources" in value:
         import capo_apiportal.types.non_empty_discovery_source_list
 
         out["discoverySources"] = (
-            capo_apiportal.types.non_empty_discovery_source_list.serialize_json(
+            capo_apiportal.types.non_empty_discovery_source_list._serialize_json(
                 value["discovery_sources"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: PutOrganizationDiscoveryConfigurationRequest) -> dict:
         import capo_apiportal.types.discovery_exclusion_filters
 
         out["exclusionFilters"] = (
-            capo_apiportal.types.discovery_exclusion_filters.serialize_json(
+            capo_apiportal.types.discovery_exclusion_filters._serialize_json(
                 value["exclusion_filters"]
             )
         )
@@ -55,18 +55,18 @@ def serialize_json(value: PutOrganizationDiscoveryConfigurationRequest) -> dict:
         import capo_apiportal.types.organization_discovery_filters
 
         out["discoveryFilters"] = (
-            capo_apiportal.types.organization_discovery_filters.serialize_json(
+            capo_apiportal.types.organization_discovery_filters._serialize_json(
                 value["discovery_filters"]
             )
         )
     if "features" in value:
         import capo_apiportal.types.discovery_feature_list
 
-        out["features"] = capo_apiportal.types.discovery_feature_list.serialize_json(
+        out["features"] = capo_apiportal.types.discovery_feature_list._serialize_json(
             value["features"]
         )
     if "tags" in value:
         import capo_apiportal.types.tags
 
-        out["tags"] = capo_apiportal.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_apiportal.types.tags._serialize_json(value["tags"])
     return out

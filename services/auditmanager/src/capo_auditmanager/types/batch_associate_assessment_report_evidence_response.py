@@ -19,19 +19,19 @@ class BatchAssociateAssessmentReportEvidenceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchAssociateAssessmentReportEvidenceResponse:
+def _deserialize_json(data: dict) -> BatchAssociateAssessmentReportEvidenceResponse:
     out: BatchAssociateAssessmentReportEvidenceResponse = {}  # type: ignore[typeddict-item]
     if data.get("evidenceIds") is not None:
         import capo_auditmanager.types.evidence_ids
 
-        out["evidence_ids"] = capo_auditmanager.types.evidence_ids.deserialize_json(
+        out["evidence_ids"] = capo_auditmanager.types.evidence_ids._deserialize_json(
             data["evidenceIds"]
         )
     if data.get("errors") is not None:
         import capo_auditmanager.types.assessment_report_evidence_errors
 
         out["errors"] = (
-            capo_auditmanager.types.assessment_report_evidence_errors.deserialize_json(
+            capo_auditmanager.types.assessment_report_evidence_errors._deserialize_json(
                 data["errors"]
             )
         )

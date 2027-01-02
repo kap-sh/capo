@@ -28,7 +28,7 @@ class ListDatasetExamplesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatasetExamplesRequest) -> dict:
+def _serialize_json(value: ListDatasetExamplesRequest) -> dict:
     out: dict = {}
     if "dataset_version" in value:
         out["datasetVersion"] = value["dataset_version"]
@@ -36,7 +36,7 @@ def serialize_json(value: ListDatasetExamplesRequest) -> dict:
         import capo_bedrock_agentcore_control.types.list_dataset_examples_filter
 
         out["filter"] = (
-            capo_bedrock_agentcore_control.types.list_dataset_examples_filter.serialize_json(
+            capo_bedrock_agentcore_control.types.list_dataset_examples_filter._serialize_json(
                 value["filter"]
             )
         )

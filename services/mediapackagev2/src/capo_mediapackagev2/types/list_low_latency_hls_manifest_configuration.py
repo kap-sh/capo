@@ -20,7 +20,7 @@ class ListLowLatencyHlsManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLowLatencyHlsManifestConfiguration:
+def _deserialize_json(data: dict) -> ListLowLatencyHlsManifestConfiguration:
     out: ListLowLatencyHlsManifestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestName") is not None:
         out["manifest_name"] = data["ManifestName"]

@@ -9,9 +9,9 @@ UserEmailList: TypeAlias = list["capo_chime.types.email_address.EmailAddress"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserEmailList) -> list:
+def _serialize_json(value: UserEmailList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: UserEmailList) -> list[Any]:
+def _redact_sensitive(value: UserEmailList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

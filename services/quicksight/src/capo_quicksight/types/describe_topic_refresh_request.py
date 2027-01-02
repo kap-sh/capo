@@ -20,6 +20,6 @@ class DescribeTopicRefreshRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTopicRefreshRequest) -> dict:
+def _serialize_json(value: DescribeTopicRefreshRequest) -> dict:
     out: dict = {}
     return out

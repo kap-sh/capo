@@ -11,12 +11,12 @@ FieldsForReranking: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldsForReranking) -> list:
+def _serialize_json(value: FieldsForReranking) -> list:
     import capo_bedrock_agent_runtime.types.field_for_reranking
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent_runtime.types.field_for_reranking.serialize_json(item)
+            capo_bedrock_agent_runtime.types.field_for_reranking._serialize_json(item)
         )
     return out

@@ -24,7 +24,7 @@ class ModifyIpPoolsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyIpPoolsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,12 +33,12 @@ def serialize_query(
     if "ipam_pools" in value:
         import capo_elastic_load_balancing_v2.types.ipam_pools
 
-        capo_elastic_load_balancing_v2.types.ipam_pools.serialize_query(
+        capo_elastic_load_balancing_v2.types.ipam_pools._serialize_query(
             value["ipam_pools"], pairs, f"{key_prefix}IpamPools"
         )
     if "remove_ipam_pools" in value:
         import capo_elastic_load_balancing_v2.types.remove_ipam_pools
 
-        capo_elastic_load_balancing_v2.types.remove_ipam_pools.serialize_query(
+        capo_elastic_load_balancing_v2.types.remove_ipam_pools._serialize_query(
             value["remove_ipam_pools"], pairs, f"{key_prefix}RemoveIpamPools"
         )

@@ -17,12 +17,12 @@ class UntagDeliveryStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UntagDeliveryStreamInput) -> dict:
+def _serialize_aws_json_1_1(value: UntagDeliveryStreamInput) -> dict:
     out: dict = {}
     out["DeliveryStreamName"] = value["delivery_stream_name"]
     import capo_firehose.types.tag_key_list
 
-    out["TagKeys"] = capo_firehose.types.tag_key_list.serialize_aws_json_1_1(
+    out["TagKeys"] = capo_firehose.types.tag_key_list._serialize_aws_json_1_1(
         value["tag_keys"]
     )
     return out

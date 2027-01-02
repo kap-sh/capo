@@ -31,7 +31,7 @@ class IntermediateTableAnalysisRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntermediateTableAnalysisRule:
+def _deserialize_json(data: dict) -> IntermediateTableAnalysisRule:
     out: IntermediateTableAnalysisRule = {}  # type: ignore[typeddict-item]
     if data.get("intermediateTableIdentifier") is not None:
         out["intermediate_table_identifier"] = data["intermediateTableIdentifier"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> IntermediateTableAnalysisRule:
         import capo_cleanrooms.types.intermediate_table_analysis_rule_policy
 
         out["analysis_rule_policy"] = (
-            capo_cleanrooms.types.intermediate_table_analysis_rule_policy.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_analysis_rule_policy._deserialize_json(
                 data["analysisRulePolicy"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> IntermediateTableAnalysisRule:
         import capo_cleanrooms.types.intermediate_table_analysis_rule_type
 
         out["analysis_rule_type"] = (
-            capo_cleanrooms.types.intermediate_table_analysis_rule_type.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_analysis_rule_type._deserialize_json(
                 data["analysisRuleType"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> IntermediateTableAnalysisRule:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> IntermediateTableAnalysisRule:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:

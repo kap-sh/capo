@@ -23,61 +23,61 @@ class TopicVisual(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicVisual) -> dict:
+def _serialize_json(value: TopicVisual) -> dict:
     out: dict = {}
     if "visual_id" in value:
         out["VisualId"] = value["visual_id"]
     if "role" in value:
         import capo_quicksight.types.visual_role
 
-        out["Role"] = capo_quicksight.types.visual_role.serialize_json(value["role"])
+        out["Role"] = capo_quicksight.types.visual_role._serialize_json(value["role"])
     if "ir" in value:
         import capo_quicksight.types.topic_ir
 
-        out["Ir"] = capo_quicksight.types.topic_ir.serialize_json(value["ir"])
+        out["Ir"] = capo_quicksight.types.topic_ir._serialize_json(value["ir"])
     if "supporting_visuals" in value:
         import capo_quicksight.types.topic_visuals
 
-        out["SupportingVisuals"] = capo_quicksight.types.topic_visuals.serialize_json(
+        out["SupportingVisuals"] = capo_quicksight.types.topic_visuals._serialize_json(
             value["supporting_visuals"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicVisual:
+def _deserialize_json(data: dict) -> TopicVisual:
     out: TopicVisual = {}  # type: ignore[typeddict-item]
     if data.get("VisualId") is not None:
         out["visual_id"] = data["VisualId"]
     if data.get("Role") is not None:
         import capo_quicksight.types.visual_role
 
-        out["role"] = capo_quicksight.types.visual_role.deserialize_json(data["Role"])
+        out["role"] = capo_quicksight.types.visual_role._deserialize_json(data["Role"])
     if data.get("Ir") is not None:
         import capo_quicksight.types.topic_ir
 
-        out["ir"] = capo_quicksight.types.topic_ir.deserialize_json(data["Ir"])
+        out["ir"] = capo_quicksight.types.topic_ir._deserialize_json(data["Ir"])
     if data.get("SupportingVisuals") is not None:
         import capo_quicksight.types.topic_visuals
 
         out["supporting_visuals"] = (
-            capo_quicksight.types.topic_visuals.deserialize_json(
+            capo_quicksight.types.topic_visuals._deserialize_json(
                 data["SupportingVisuals"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TopicVisual) -> dict[str, Any]:
+def _redact_sensitive(value: TopicVisual) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ir" in value:
         import capo_quicksight.types.topic_ir
 
-        out["ir"] = capo_quicksight.types.topic_ir.redact_sensitive(value["ir"])
+        out["ir"] = capo_quicksight.types.topic_ir._redact_sensitive(value["ir"])
     if "supporting_visuals" in value:
         import capo_quicksight.types.topic_visuals
 
         out["supporting_visuals"] = (
-            capo_quicksight.types.topic_visuals.redact_sensitive(
+            capo_quicksight.types.topic_visuals._redact_sensitive(
                 value["supporting_visuals"]
             )
         )

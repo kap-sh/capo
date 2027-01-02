@@ -14,7 +14,7 @@ class GetWorkloadAccessTokenForJWTResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWorkloadAccessTokenForJWTResponse:
+def _deserialize_json(data: dict) -> GetWorkloadAccessTokenForJWTResponse:
     out: GetWorkloadAccessTokenForJWTResponse = {}  # type: ignore[typeddict-item]
     if data.get("workloadAccessToken") is not None:
         out["workload_access_token"] = data["workloadAccessToken"]
@@ -23,7 +23,7 @@ def deserialize_json(data: dict) -> GetWorkloadAccessTokenForJWTResponse:
     return out
 
 
-def redact_sensitive(value: GetWorkloadAccessTokenForJWTResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetWorkloadAccessTokenForJWTResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workload_access_token" in value:
         out["workload_access_token"] = "*** Sensitive Data Redacted ***"

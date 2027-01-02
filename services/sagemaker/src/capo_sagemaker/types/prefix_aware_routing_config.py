@@ -21,7 +21,7 @@ class PrefixAwareRoutingConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrefixAwareRoutingConfig) -> dict:
+def _serialize_aws_json_1_1(value: PrefixAwareRoutingConfig) -> dict:
     out: dict = {}
     if "prefix_length" in value:
         out["PrefixLength"] = value["prefix_length"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: PrefixAwareRoutingConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PrefixAwareRoutingConfig:
+def _deserialize_aws_json_1_1(data: dict) -> PrefixAwareRoutingConfig:
     out: PrefixAwareRoutingConfig = {}  # type: ignore[typeddict-item]
     if data.get("PrefixLength") is not None:
         out["prefix_length"] = data["PrefixLength"]

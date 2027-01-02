@@ -21,12 +21,12 @@ class PromptOverrideConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptOverrideConfiguration) -> dict:
+def _serialize_json(value: PromptOverrideConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.prompt_configurations
 
     out["promptConfigurations"] = (
-        capo_bedrock_agent_runtime.types.prompt_configurations.serialize_json(
+        capo_bedrock_agent_runtime.types.prompt_configurations._serialize_json(
             value["prompt_configurations"]
         )
     )

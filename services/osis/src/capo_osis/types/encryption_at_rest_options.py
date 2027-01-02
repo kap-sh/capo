@@ -14,13 +14,13 @@ class EncryptionAtRestOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionAtRestOptions) -> dict:
+def _serialize_json(value: EncryptionAtRestOptions) -> dict:
     out: dict = {}
     out["KmsKeyArn"] = value["kms_key_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionAtRestOptions:
+def _deserialize_json(data: dict) -> EncryptionAtRestOptions:
     out: EncryptionAtRestOptions = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyArn") is not None:
         out["kms_key_arn"] = data["KmsKeyArn"]

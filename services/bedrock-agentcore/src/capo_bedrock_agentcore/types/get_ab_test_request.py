@@ -14,6 +14,6 @@ class GetABTestRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetABTestRequest) -> dict:
+def _serialize_json(value: GetABTestRequest) -> dict:
     out: dict = {}
     return out

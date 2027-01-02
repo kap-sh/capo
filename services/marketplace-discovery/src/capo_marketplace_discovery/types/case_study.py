@@ -48,7 +48,7 @@ class CaseStudy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CaseStudy:
+def _deserialize_json(data: dict) -> CaseStudy:
     out: CaseStudy = {}  # type: ignore[typeddict-item]
     if data.get("caseStudyId") is not None:
         out["case_study_id"] = data["caseStudyId"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> CaseStudy:
         import capo_marketplace_discovery.types.engagement_dates
 
         out["engagement_dates"] = (
-            capo_marketplace_discovery.types.engagement_dates.deserialize_json(
+            capo_marketplace_discovery.types.engagement_dates._deserialize_json(
                 data["engagementDates"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> CaseStudy:
         import capo_marketplace_discovery.types.case_study_resource_list
 
         out["resources"] = (
-            capo_marketplace_discovery.types.case_study_resource_list.deserialize_json(
+            capo_marketplace_discovery.types.case_study_resource_list._deserialize_json(
                 data["resources"]
             )
         )

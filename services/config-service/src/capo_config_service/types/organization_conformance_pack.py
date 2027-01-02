@@ -42,7 +42,7 @@ class OrganizationConformancePack(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OrganizationConformancePack:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationConformancePack:
     out: OrganizationConformancePack = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationConformancePackName") is not None:
         out["organization_conformance_pack_name"] = data[
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConformancePack:
         import capo_config_service.types.conformance_pack_input_parameters
 
         out["conformance_pack_input_parameters"] = (
-            capo_config_service.types.conformance_pack_input_parameters.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_input_parameters._deserialize_aws_json_1_1(
                 data["ConformancePackInputParameters"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConformancePack:
         import capo_config_service.types.excluded_accounts
 
         out["excluded_accounts"] = (
-            capo_config_service.types.excluded_accounts.deserialize_aws_json_1_1(
+            capo_config_service.types.excluded_accounts._deserialize_aws_json_1_1(
                 data["ExcludedAccounts"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConformancePack:
         import capo_config_service.types.date
 
         out["last_update_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastUpdateTime"]
             )
         )

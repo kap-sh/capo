@@ -16,7 +16,7 @@ class AutoMLPartialFailureReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AutoMLPartialFailureReason:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLPartialFailureReason:
     out: AutoMLPartialFailureReason = {}  # type: ignore[typeddict-item]
     if data.get("PartialFailureMessage") is not None:
         out["partial_failure_message"] = data["PartialFailureMessage"]

@@ -22,6 +22,6 @@ class GetBehaviorModelTrainingSummariesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBehaviorModelTrainingSummariesRequest) -> dict:
+def _serialize_json(value: GetBehaviorModelTrainingSummariesRequest) -> dict:
     out: dict = {}
     return out

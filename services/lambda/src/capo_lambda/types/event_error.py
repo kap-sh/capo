@@ -17,12 +17,12 @@ class EventError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventError:
+def _deserialize_json(data: dict) -> EventError:
     out: EventError = {}  # type: ignore[typeddict-item]
     if data.get("Payload") is not None:
         import capo_lambda.types.error_object
 
-        out["payload"] = capo_lambda.types.error_object.deserialize_json(
+        out["payload"] = capo_lambda.types.error_object._deserialize_json(
             data["Payload"]
         )
     if data.get("Truncated") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> EventError:
     return out
 
 
-def redact_sensitive(value: EventError) -> dict[str, Any]:
+def _redact_sensitive(value: EventError) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         import capo_lambda.types.error_object
 
-        out["payload"] = capo_lambda.types.error_object.redact_sensitive(
+        out["payload"] = capo_lambda.types.error_object._redact_sensitive(
             value["payload"]
         )
     return out

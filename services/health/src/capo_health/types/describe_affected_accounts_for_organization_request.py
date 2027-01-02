@@ -25,7 +25,7 @@ class DescribeAffectedAccountsForOrganizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeAffectedAccountsForOrganizationRequest,
 ) -> dict:
     out: dict = {}
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(
         import capo_health.types.affected_account_filter
 
         out["filter"] = (
-            capo_health.types.affected_account_filter.serialize_aws_json_1_1(
+            capo_health.types.affected_account_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAffectedAccountsForOrganizationRequest) -> dict:
+def _serialize_cbor(value: DescribeAffectedAccountsForOrganizationRequest) -> dict:
     out: dict = {}
     out["eventArn"] = value["event_arn"]
     if "next_token" in value:
@@ -56,7 +56,7 @@ def serialize_cbor(value: DescribeAffectedAccountsForOrganizationRequest) -> dic
     if "filter" in value:
         import capo_health.types.affected_account_filter
 
-        out["filter"] = capo_health.types.affected_account_filter.serialize_cbor(
+        out["filter"] = capo_health.types.affected_account_filter._serialize_cbor(
             value["filter"]
         )
     return out

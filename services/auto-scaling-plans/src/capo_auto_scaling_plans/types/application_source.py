@@ -19,7 +19,7 @@ class ApplicationSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationSource) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationSource) -> dict:
     out: dict = {}
     if "cloud_formation_stack_arn" in value:
         out["CloudFormationStackARN"] = value["cloud_formation_stack_arn"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: ApplicationSource) -> dict:
         import capo_auto_scaling_plans.types.tag_filters
 
         out["TagFilters"] = (
-            capo_auto_scaling_plans.types.tag_filters.serialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.tag_filters._serialize_aws_json_1_1(
                 value["tag_filters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ApplicationSource:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationSource:
     out: ApplicationSource = {}  # type: ignore[typeddict-item]
     if data.get("CloudFormationStackARN") is not None:
         out["cloud_formation_stack_arn"] = data["CloudFormationStackARN"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationSource:
         import capo_auto_scaling_plans.types.tag_filters
 
         out["tag_filters"] = (
-            capo_auto_scaling_plans.types.tag_filters.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.tag_filters._deserialize_aws_json_1_1(
                 data["TagFilters"]
             )
         )

@@ -29,7 +29,7 @@ class ListPaymentSessionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPaymentSessionsRequest) -> dict:
+def _serialize_json(value: ListPaymentSessionsRequest) -> dict:
     out: dict = {}
     out["paymentManagerArn"] = value["payment_manager_arn"]
     if "next_token" in value:

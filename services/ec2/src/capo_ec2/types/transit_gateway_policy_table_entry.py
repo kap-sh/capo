@@ -31,7 +31,7 @@ class TransitGatewayPolicyTableEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayPolicyTableEntry:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayPolicyTableEntry:
     out: TransitGatewayPolicyTableEntry = {}  # type: ignore[typeddict-item]
     child_policy_rule_number = el.find("policyRuleNumber")
     if child_policy_rule_number is not None:
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPolicyTableEntry:
         import capo_ec2.types.transit_gateway_policy_rule
 
         out["policy_rule"] = (
-            capo_ec2.types.transit_gateway_policy_rule.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_policy_rule._deserialize_ec2_query(
                 child_policy_rule
             )
         )
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayPolicyTableEntry:
         import capo_ec2.types.transit_gateway_policy_table_entry_state
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_policy_table_entry_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_policy_table_entry_state._deserialize_ec2_query(
                 child_state
             )
         )

@@ -157,9 +157,11 @@ class UserResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.create_user_request
 
-            return capo_identitystore.types.create_user_request.redact_sensitive(input_)
+            return capo_identitystore.types.create_user_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateUser", redact_input=_redact_input)
         )
         input_: capo_identitystore.types.create_user_request.CreateUserRequest = {
@@ -255,11 +257,11 @@ class UserResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.describe_user_response
 
-            return capo_identitystore.types.describe_user_response.redact_sensitive(
+            return capo_identitystore.types.describe_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeUser", redact_output=_redact_output),
         )
@@ -322,7 +324,7 @@ class UserResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateUser")
         )
         input_: capo_identitystore.types.update_user_request.UpdateUserRequest = {
@@ -382,7 +384,7 @@ class UserResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_identitystore.types.delete_user_request.DeleteUserRequest = {
@@ -449,16 +451,18 @@ class UserResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_users_request
 
-            return capo_identitystore.types.list_users_request.redact_sensitive(input_)
+            return capo_identitystore.types.list_users_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_identitystore.types.list_users_response.ListUsersResponse",
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_users_response
 
-            return capo_identitystore.types.list_users_response.redact_sensitive(output)
+            return capo_identitystore.types.list_users_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListUsers", redact_input=_redact_input, redact_output=_redact_output
@@ -525,9 +529,11 @@ class UserResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.get_user_id_request
 
-            return capo_identitystore.types.get_user_id_request.redact_sensitive(input_)
+            return capo_identitystore.types.get_user_id_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetUserId", redact_input=_redact_input)
         )
         input_: capo_identitystore.types.get_user_id_request.GetUserIdRequest = {
@@ -648,9 +654,11 @@ class AsyncUserResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.create_user_request
 
-            return capo_identitystore.types.create_user_request.redact_sensitive(input_)
+            return capo_identitystore.types.create_user_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateUser", redact_input=_redact_input)
         )
         input_: capo_identitystore.types.create_user_request.CreateUserRequest = {
@@ -747,11 +755,11 @@ class AsyncUserResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.describe_user_response
 
-            return capo_identitystore.types.describe_user_response.redact_sensitive(
+            return capo_identitystore.types.describe_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeUser", redact_output=_redact_output),
         )
@@ -815,7 +823,7 @@ class AsyncUserResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateUser")
         )
         input_: capo_identitystore.types.update_user_request.UpdateUserRequest = {
@@ -876,7 +884,7 @@ class AsyncUserResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_identitystore.types.delete_user_request.DeleteUserRequest = {
@@ -944,16 +952,18 @@ class AsyncUserResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_users_request
 
-            return capo_identitystore.types.list_users_request.redact_sensitive(input_)
+            return capo_identitystore.types.list_users_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_identitystore.types.list_users_response.ListUsersResponse",
         ) -> dict[str, Any]:
             import capo_identitystore.types.list_users_response
 
-            return capo_identitystore.types.list_users_response.redact_sensitive(output)
+            return capo_identitystore.types.list_users_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListUsers", redact_input=_redact_input, redact_output=_redact_output
@@ -1021,9 +1031,11 @@ class AsyncUserResource:
         ) -> dict[str, Any]:
             import capo_identitystore.types.get_user_id_request
 
-            return capo_identitystore.types.get_user_id_request.redact_sensitive(input_)
+            return capo_identitystore.types.get_user_id_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetUserId", redact_input=_redact_input)
         )
         input_: capo_identitystore.types.get_user_id_request.GetUserIdRequest = {

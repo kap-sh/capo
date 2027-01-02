@@ -11,7 +11,7 @@ AuditEventResultEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuditEventResultEntries:
+def _deserialize_json(data: list) -> AuditEventResultEntries:
     import capo_cloudtrail_data.types.audit_event_result_entry
 
     out: AuditEventResultEntries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AuditEventResultEntries:
         if item is None:
             continue
         out.append(
-            capo_cloudtrail_data.types.audit_event_result_entry.deserialize_json(item)
+            capo_cloudtrail_data.types.audit_event_result_entry._deserialize_json(item)
         )
     return out

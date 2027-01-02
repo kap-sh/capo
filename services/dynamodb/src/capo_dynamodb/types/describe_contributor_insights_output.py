@@ -42,7 +42,7 @@ class DescribeContributorInsightsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeContributorInsightsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeContributorInsightsOutput:
     out: DescribeContributorInsightsOutput = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeContributorInsightsOutput:
         import capo_dynamodb.types.contributor_insights_rule_list
 
         out["contributor_insights_rule_list"] = (
-            capo_dynamodb.types.contributor_insights_rule_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.contributor_insights_rule_list._deserialize_aws_json_1_0(
                 data["ContributorInsightsRuleList"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeContributorInsightsOutput:
         import capo_dynamodb.types.contributor_insights_status
 
         out["contributor_insights_status"] = (
-            capo_dynamodb.types.contributor_insights_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.contributor_insights_status._deserialize_aws_json_1_0(
                 data["ContributorInsightsStatus"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeContributorInsightsOutput:
         import capo_dynamodb.types.last_update_date_time
 
         out["last_update_date_time"] = (
-            capo_dynamodb.types.last_update_date_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.last_update_date_time._deserialize_aws_json_1_0(
                 data["LastUpdateDateTime"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeContributorInsightsOutput:
         import capo_dynamodb.types.failure_exception
 
         out["failure_exception"] = (
-            capo_dynamodb.types.failure_exception.deserialize_aws_json_1_0(
+            capo_dynamodb.types.failure_exception._deserialize_aws_json_1_0(
                 data["FailureException"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeContributorInsightsOutput:
         import capo_dynamodb.types.contributor_insights_mode
 
         out["contributor_insights_mode"] = (
-            capo_dynamodb.types.contributor_insights_mode.deserialize_aws_json_1_0(
+            capo_dynamodb.types.contributor_insights_mode._deserialize_aws_json_1_0(
                 data["ContributorInsightsMode"]
             )
         )

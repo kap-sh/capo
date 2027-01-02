@@ -11,18 +11,18 @@ NetworkInterfaces: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NetworkInterfaces) -> list:
+def _serialize_aws_json_1_0(value: NetworkInterfaces) -> list:
     import capo_iotfleetwise.types.network_interface
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotfleetwise.types.network_interface.serialize_aws_json_1_0(item)
+            capo_iotfleetwise.types.network_interface._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> NetworkInterfaces:
+def _deserialize_aws_json_1_0(data: list) -> NetworkInterfaces:
     import capo_iotfleetwise.types.network_interface
 
     out: NetworkInterfaces = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_0(data: list) -> NetworkInterfaces:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.network_interface.deserialize_aws_json_1_0(item)
+            capo_iotfleetwise.types.network_interface._deserialize_aws_json_1_0(item)
         )
     return out

@@ -16,22 +16,22 @@ class AnalysisTemplateArtifact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisTemplateArtifact) -> dict:
+def _serialize_json(value: AnalysisTemplateArtifact) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.s3_location
 
-    out["location"] = capo_cleanrooms.types.s3_location.serialize_json(
+    out["location"] = capo_cleanrooms.types.s3_location._serialize_json(
         value["location"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AnalysisTemplateArtifact:
+def _deserialize_json(data: dict) -> AnalysisTemplateArtifact:
     out: AnalysisTemplateArtifact = {}  # type: ignore[typeddict-item]
     if data.get("location") is not None:
         import capo_cleanrooms.types.s3_location
 
-        out["location"] = capo_cleanrooms.types.s3_location.deserialize_json(
+        out["location"] = capo_cleanrooms.types.s3_location._deserialize_json(
             data["location"]
         )
     else:

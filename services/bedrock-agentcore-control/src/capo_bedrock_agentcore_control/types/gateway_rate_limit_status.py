@@ -12,5 +12,5 @@ GatewayRateLimitStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GatewayRateLimitStatus:
+def _deserialize_json(data: str) -> GatewayRateLimitStatus:
     return cast(GatewayRateLimitStatus, data)

@@ -20,17 +20,17 @@ class CreateSupplyChainPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSupplyChainPolicyRequest) -> dict:
+def _serialize_json(value: CreateSupplyChainPolicyRequest) -> dict:
     out: dict = {}
     import capo_continuum.types.supply_chain_policy
 
-    out["policy"] = capo_continuum.types.supply_chain_policy.serialize_json(
+    out["policy"] = capo_continuum.types.supply_chain_policy._serialize_json(
         value["policy"]
     )
     if "tags" in value:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_continuum.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

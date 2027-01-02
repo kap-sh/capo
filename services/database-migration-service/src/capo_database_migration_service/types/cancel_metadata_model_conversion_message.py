@@ -17,7 +17,7 @@ class CancelMetadataModelConversionMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelMetadataModelConversionMessage) -> dict:
+def _serialize_aws_json_1_1(value: CancelMetadataModelConversionMessage) -> dict:
     out: dict = {}
     out["MigrationProjectIdentifier"] = value["migration_project_identifier"]
     out["RequestIdentifier"] = value["request_identifier"]

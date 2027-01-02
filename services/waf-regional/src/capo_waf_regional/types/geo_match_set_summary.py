@@ -17,7 +17,7 @@ class GeoMatchSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GeoMatchSetSummary:
+def _deserialize_aws_json_1_1(data: dict) -> GeoMatchSetSummary:
     out: GeoMatchSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("GeoMatchSetId") is not None:
         out["geo_match_set_id"] = data["GeoMatchSetId"]

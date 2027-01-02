@@ -11,21 +11,21 @@ PropertyMappings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyMappings) -> list:
+def _serialize_json(value: PropertyMappings) -> list:
     import capo_iotsitewise.types.property_mapping
 
     out: list = []
     for item in value:
-        out.append(capo_iotsitewise.types.property_mapping.serialize_json(item))
+        out.append(capo_iotsitewise.types.property_mapping._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PropertyMappings:
+def _deserialize_json(data: list) -> PropertyMappings:
     import capo_iotsitewise.types.property_mapping
 
     out: PropertyMappings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.property_mapping.deserialize_json(item))
+        out.append(capo_iotsitewise.types.property_mapping._deserialize_json(item))
     return out

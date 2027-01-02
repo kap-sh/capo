@@ -32,7 +32,7 @@ class CreateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentRequest) -> dict:
+def _serialize_json(value: CreateEnvironmentRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
     if "tags" in value:
         import capo_migration_hub_refactor_spaces.types.tag_map
 
-        out["Tags"] = capo_migration_hub_refactor_spaces.types.tag_map.serialize_json(
+        out["Tags"] = capo_migration_hub_refactor_spaces.types.tag_map._serialize_json(
             value["tags"]
         )
     if "client_token" in value:
@@ -49,7 +49,7 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

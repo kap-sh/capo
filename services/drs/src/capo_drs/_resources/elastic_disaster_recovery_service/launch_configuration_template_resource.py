@@ -104,7 +104,7 @@ class LaunchConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.create_launch_configuration_template_request
 
-            return capo_drs.types.create_launch_configuration_template_request.redact_sensitive(
+            return capo_drs.types.create_launch_configuration_template_request._redact_sensitive(
                 input_
             )
 
@@ -113,11 +113,11 @@ class LaunchConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.create_launch_configuration_template_response
 
-            return capo_drs.types.create_launch_configuration_template_response.redact_sensitive(
+            return capo_drs.types.create_launch_configuration_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateLaunchConfigurationTemplate",
@@ -219,11 +219,11 @@ class LaunchConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.update_launch_configuration_template_response
 
-            return capo_drs.types.update_launch_configuration_template_response.redact_sensitive(
+            return capo_drs.types.update_launch_configuration_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateLaunchConfigurationTemplate", redact_output=_redact_output
@@ -295,7 +295,7 @@ class LaunchConfigurationTemplateResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLaunchConfigurationTemplate")
         )
         input_: capo_drs.types.delete_launch_configuration_template_request.DeleteLaunchConfigurationTemplateRequest = {
@@ -355,11 +355,11 @@ class LaunchConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.describe_launch_configuration_templates_response
 
-            return capo_drs.types.describe_launch_configuration_templates_response.redact_sensitive(
+            return capo_drs.types.describe_launch_configuration_templates_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeLaunchConfigurationTemplates", redact_output=_redact_output
@@ -451,7 +451,7 @@ class AsyncLaunchConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.create_launch_configuration_template_request
 
-            return capo_drs.types.create_launch_configuration_template_request.redact_sensitive(
+            return capo_drs.types.create_launch_configuration_template_request._redact_sensitive(
                 input_
             )
 
@@ -460,11 +460,11 @@ class AsyncLaunchConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.create_launch_configuration_template_response
 
-            return capo_drs.types.create_launch_configuration_template_response.redact_sensitive(
+            return capo_drs.types.create_launch_configuration_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateLaunchConfigurationTemplate",
@@ -567,11 +567,11 @@ class AsyncLaunchConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.update_launch_configuration_template_response
 
-            return capo_drs.types.update_launch_configuration_template_response.redact_sensitive(
+            return capo_drs.types.update_launch_configuration_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateLaunchConfigurationTemplate", redact_output=_redact_output
@@ -644,7 +644,7 @@ class AsyncLaunchConfigurationTemplateResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLaunchConfigurationTemplate")
         )
         input_: capo_drs.types.delete_launch_configuration_template_request.DeleteLaunchConfigurationTemplateRequest = {
@@ -705,11 +705,11 @@ class AsyncLaunchConfigurationTemplateResource:
         ) -> dict[str, Any]:
             import capo_drs.types.describe_launch_configuration_templates_response
 
-            return capo_drs.types.describe_launch_configuration_templates_response.redact_sensitive(
+            return capo_drs.types.describe_launch_configuration_templates_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeLaunchConfigurationTemplates", redact_output=_redact_output

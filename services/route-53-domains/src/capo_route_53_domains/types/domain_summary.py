@@ -22,7 +22,7 @@ class DomainSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DomainSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DomainSummary:
     out: DomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> DomainSummary:
     if data.get("Expiry") is not None:
         import capo_route_53_domains.types.timestamp
 
-        out["expiry"] = capo_route_53_domains.types.timestamp.deserialize_aws_json_1_1(
+        out["expiry"] = capo_route_53_domains.types.timestamp._deserialize_aws_json_1_1(
             data["Expiry"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DomainSummary:
+def _deserialize_cbor(data: dict) -> DomainSummary:
     out: DomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -51,7 +51,7 @@ def deserialize_cbor(data: dict) -> DomainSummary:
     if data.get("Expiry") is not None:
         import capo_route_53_domains.types.timestamp
 
-        out["expiry"] = capo_route_53_domains.types.timestamp.deserialize_cbor(
+        out["expiry"] = capo_route_53_domains.types.timestamp._deserialize_cbor(
             data["Expiry"]
         )
     return out

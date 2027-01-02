@@ -19,13 +19,13 @@ class ListEnvironmentProfilesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnvironmentProfilesOutput:
+def _deserialize_json(data: dict) -> ListEnvironmentProfilesOutput:
     out: ListEnvironmentProfilesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.environment_profile_summaries
 
         out["items"] = (
-            capo_datazone.types.environment_profile_summaries.deserialize_json(
+            capo_datazone.types.environment_profile_summaries._deserialize_json(
                 data["items"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListEnvironmentProfilesOutput:
     return out
 
 
-def redact_sensitive(value: ListEnvironmentProfilesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListEnvironmentProfilesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.environment_profile_summaries
 
         out["items"] = (
-            capo_datazone.types.environment_profile_summaries.redact_sensitive(
+            capo_datazone.types.environment_profile_summaries._redact_sensitive(
                 value["items"]
             )
         )

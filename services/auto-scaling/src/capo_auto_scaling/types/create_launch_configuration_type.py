@@ -96,7 +96,7 @@ class CreateLaunchConfigurationType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateLaunchConfigurationType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -114,7 +114,7 @@ def serialize_query(
     if "security_groups" in value:
         import capo_auto_scaling.types.security_groups
 
-        capo_auto_scaling.types.security_groups.serialize_query(
+        capo_auto_scaling.types.security_groups._serialize_query(
             value["security_groups"], pairs, f"{key_prefix}SecurityGroups"
         )
     if "classic_link_vpc_id" in value:
@@ -124,7 +124,7 @@ def serialize_query(
     if "classic_link_vpc_security_groups" in value:
         import capo_auto_scaling.types.classic_link_vpc_security_groups
 
-        capo_auto_scaling.types.classic_link_vpc_security_groups.serialize_query(
+        capo_auto_scaling.types.classic_link_vpc_security_groups._serialize_query(
             value["classic_link_vpc_security_groups"],
             pairs,
             f"{key_prefix}ClassicLinkVPCSecurityGroups",
@@ -142,13 +142,13 @@ def serialize_query(
     if "block_device_mappings" in value:
         import capo_auto_scaling.types.block_device_mappings
 
-        capo_auto_scaling.types.block_device_mappings.serialize_query(
+        capo_auto_scaling.types.block_device_mappings._serialize_query(
             value["block_device_mappings"], pairs, f"{key_prefix}BlockDeviceMappings"
         )
     if "instance_monitoring" in value:
         import capo_auto_scaling.types.instance_monitoring
 
-        capo_auto_scaling.types.instance_monitoring.serialize_query(
+        capo_auto_scaling.types.instance_monitoring._serialize_query(
             value["instance_monitoring"], pairs, f"{key_prefix}InstanceMonitoring"
         )
     if "spot_price" in value:
@@ -173,6 +173,6 @@ def serialize_query(
     if "metadata_options" in value:
         import capo_auto_scaling.types.instance_metadata_options
 
-        capo_auto_scaling.types.instance_metadata_options.serialize_query(
+        capo_auto_scaling.types.instance_metadata_options._serialize_query(
             value["metadata_options"], pairs, f"{key_prefix}MetadataOptions"
         )

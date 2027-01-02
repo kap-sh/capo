@@ -39,7 +39,7 @@ class UpdateEvidenceInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateEvidenceInput) -> dict:
+def _serialize_cbor(value: UpdateEvidenceInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]
@@ -52,7 +52,7 @@ def serialize_cbor(value: UpdateEvidenceInput) -> dict:
         import capo_assurance.types.control_reference_list
 
         out["addControlReferenceLinks"] = (
-            capo_assurance.types.control_reference_list.serialize_cbor(
+            capo_assurance.types.control_reference_list._serialize_cbor(
                 value["add_control_reference_links"]
             )
         )
@@ -60,20 +60,20 @@ def serialize_cbor(value: UpdateEvidenceInput) -> dict:
         import capo_assurance.types.control_reference_list
 
         out["removeControlReferenceLinks"] = (
-            capo_assurance.types.control_reference_list.serialize_cbor(
+            capo_assurance.types.control_reference_list._serialize_cbor(
                 value["remove_control_reference_links"]
             )
         )
     if "link_mode" in value:
         import capo_assurance.types.link_mode
 
-        out["linkMode"] = capo_assurance.types.link_mode.serialize_cbor(
+        out["linkMode"] = capo_assurance.types.link_mode._serialize_cbor(
             value["link_mode"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateEvidenceInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEvidenceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

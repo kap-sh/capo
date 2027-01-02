@@ -9,12 +9,12 @@ SystemEventList: TypeAlias = list["capo_resiliencehubv2.types.system_event.Syste
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SystemEventList:
+def _deserialize_json(data: list) -> SystemEventList:
     import capo_resiliencehubv2.types.system_event
 
     out: SystemEventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehubv2.types.system_event.deserialize_json(item))
+        out.append(capo_resiliencehubv2.types.system_event._deserialize_json(item))
     return out

@@ -22,27 +22,27 @@ class AssignOpportunityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssignOpportunityRequest) -> dict:
+def _serialize_aws_json_1_0(value: AssignOpportunityRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]
     import capo_partnercentral_selling.types.assignee_contact
 
     out["Assignee"] = (
-        capo_partnercentral_selling.types.assignee_contact.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.assignee_contact._serialize_aws_json_1_0(
             value["assignee"]
         )
     )
     return out
 
 
-def redact_sensitive(value: AssignOpportunityRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AssignOpportunityRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assignee" in value:
         import capo_partnercentral_selling.types.assignee_contact
 
         out["assignee"] = (
-            capo_partnercentral_selling.types.assignee_contact.redact_sensitive(
+            capo_partnercentral_selling.types.assignee_contact._redact_sensitive(
                 value["assignee"]
             )
         )

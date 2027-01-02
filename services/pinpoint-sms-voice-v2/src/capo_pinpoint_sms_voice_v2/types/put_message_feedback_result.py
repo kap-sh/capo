@@ -19,7 +19,7 @@ class PutMessageFeedbackResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutMessageFeedbackResult:
+def _deserialize_aws_json_1_0(data: dict) -> PutMessageFeedbackResult:
     out: PutMessageFeedbackResult = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:
         out["message_id"] = data["MessageId"]

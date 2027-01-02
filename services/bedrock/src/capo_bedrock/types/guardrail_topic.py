@@ -38,7 +38,7 @@ class GuardrailTopic(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailTopic:
+def _deserialize_json(data: dict) -> GuardrailTopic:
     out: GuardrailTopic = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -51,20 +51,20 @@ def deserialize_json(data: dict) -> GuardrailTopic:
     if data.get("examples") is not None:
         import capo_bedrock.types.guardrail_topic_examples
 
-        out["examples"] = capo_bedrock.types.guardrail_topic_examples.deserialize_json(
+        out["examples"] = capo_bedrock.types.guardrail_topic_examples._deserialize_json(
             data["examples"]
         )
     if data.get("type") is not None:
         import capo_bedrock.types.guardrail_topic_type
 
-        out["type"] = capo_bedrock.types.guardrail_topic_type.deserialize_json(
+        out["type"] = capo_bedrock.types.guardrail_topic_type._deserialize_json(
             data["type"]
         )
     if data.get("inputAction") is not None:
         import capo_bedrock.types.guardrail_topic_action
 
         out["input_action"] = (
-            capo_bedrock.types.guardrail_topic_action.deserialize_json(
+            capo_bedrock.types.guardrail_topic_action._deserialize_json(
                 data["inputAction"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GuardrailTopic:
         import capo_bedrock.types.guardrail_topic_action
 
         out["output_action"] = (
-            capo_bedrock.types.guardrail_topic_action.deserialize_json(
+            capo_bedrock.types.guardrail_topic_action._deserialize_json(
                 data["outputAction"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> GuardrailTopic:
     return out
 
 
-def redact_sensitive(value: GuardrailTopic) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailTopic) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -92,7 +92,7 @@ def redact_sensitive(value: GuardrailTopic) -> dict[str, Any]:
     if "examples" in value:
         import capo_bedrock.types.guardrail_topic_examples
 
-        out["examples"] = capo_bedrock.types.guardrail_topic_examples.redact_sensitive(
+        out["examples"] = capo_bedrock.types.guardrail_topic_examples._redact_sensitive(
             value["examples"]
         )
     if "input_action" in value:

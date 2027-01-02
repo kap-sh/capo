@@ -29,7 +29,7 @@ class FindingProviderFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingProviderFields) -> dict:
+def _serialize_json(value: FindingProviderFields) -> dict:
     out: dict = {}
     if "confidence" in value:
         out["Confidence"] = value["confidence"]
@@ -39,7 +39,7 @@ def serialize_json(value: FindingProviderFields) -> dict:
         import capo_securityhub.types.related_finding_list
 
         out["RelatedFindings"] = (
-            capo_securityhub.types.related_finding_list.serialize_json(
+            capo_securityhub.types.related_finding_list._serialize_json(
                 value["related_findings"]
             )
         )
@@ -47,18 +47,18 @@ def serialize_json(value: FindingProviderFields) -> dict:
         import capo_securityhub.types.finding_provider_severity
 
         out["Severity"] = (
-            capo_securityhub.types.finding_provider_severity.serialize_json(
+            capo_securityhub.types.finding_provider_severity._serialize_json(
                 value["severity"]
             )
         )
     if "types" in value:
         import capo_securityhub.types.type_list
 
-        out["Types"] = capo_securityhub.types.type_list.serialize_json(value["types"])
+        out["Types"] = capo_securityhub.types.type_list._serialize_json(value["types"])
     return out
 
 
-def deserialize_json(data: dict) -> FindingProviderFields:
+def _deserialize_json(data: dict) -> FindingProviderFields:
     out: FindingProviderFields = {}  # type: ignore[typeddict-item]
     if data.get("Confidence") is not None:
         out["confidence"] = data["Confidence"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> FindingProviderFields:
         import capo_securityhub.types.related_finding_list
 
         out["related_findings"] = (
-            capo_securityhub.types.related_finding_list.deserialize_json(
+            capo_securityhub.types.related_finding_list._deserialize_json(
                 data["RelatedFindings"]
             )
         )
@@ -76,12 +76,12 @@ def deserialize_json(data: dict) -> FindingProviderFields:
         import capo_securityhub.types.finding_provider_severity
 
         out["severity"] = (
-            capo_securityhub.types.finding_provider_severity.deserialize_json(
+            capo_securityhub.types.finding_provider_severity._deserialize_json(
                 data["Severity"]
             )
         )
     if data.get("Types") is not None:
         import capo_securityhub.types.type_list
 
-        out["types"] = capo_securityhub.types.type_list.deserialize_json(data["Types"])
+        out["types"] = capo_securityhub.types.type_list._deserialize_json(data["Types"])
     return out

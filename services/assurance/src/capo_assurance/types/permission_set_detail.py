@@ -31,7 +31,7 @@ class PermissionSetDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PermissionSetDetail:
+def _deserialize_cbor(data: dict) -> PermissionSetDetail:
     out: PermissionSetDetail = {}  # type: ignore[typeddict-item]
     if data.get("permissionSetId") is not None:
         out["permission_set_id"] = data["permissionSetId"]
@@ -46,7 +46,7 @@ def deserialize_cbor(data: dict) -> PermissionSetDetail:
     if data.get("permissions") is not None:
         import capo_assurance.types.permissions_list
 
-        out["permissions"] = capo_assurance.types.permissions_list.deserialize_cbor(
+        out["permissions"] = capo_assurance.types.permissions_list._deserialize_cbor(
             data["permissions"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> PermissionSetDetail:
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> PermissionSetDetail:
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     return out

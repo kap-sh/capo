@@ -19,13 +19,13 @@ class DukptAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DukptAttributes) -> dict:
+def _serialize_json(value: DukptAttributes) -> dict:
     out: dict = {}
     out["KeySerialNumber"] = value["key_serial_number"]
     import capo_payment_cryptography_data.types.dukpt_derivation_type
 
     out["DukptDerivationType"] = (
-        capo_payment_cryptography_data.types.dukpt_derivation_type.serialize_json(
+        capo_payment_cryptography_data.types.dukpt_derivation_type._serialize_json(
             value["dukpt_derivation_type"]
         )
     )

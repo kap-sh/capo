@@ -34,7 +34,7 @@ class BundleTask(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> BundleTask:
+def _deserialize_ec2_query(el: Element) -> BundleTask:
     out: BundleTask = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -46,28 +46,28 @@ def deserialize_ec2_query(el: Element) -> BundleTask:
     if child_state is not None:
         import capo_ec2.types.bundle_task_state
 
-        out["state"] = capo_ec2.types.bundle_task_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.bundle_task_state._deserialize_ec2_query(
             child_state
         )
     child_start_time = el.find("startTime")
     if child_start_time is not None:
         import capo_ec2.types.date_time
 
-        out["start_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["start_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_start_time
         )
     child_update_time = el.find("updateTime")
     if child_update_time is not None:
         import capo_ec2.types.date_time
 
-        out["update_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["update_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_update_time
         )
     child_storage = el.find("storage")
     if child_storage is not None:
         import capo_ec2.types.storage
 
-        out["storage"] = capo_ec2.types.storage.deserialize_ec2_query(child_storage)
+        out["storage"] = capo_ec2.types.storage._deserialize_ec2_query(child_storage)
     child_progress = el.find("progress")
     if child_progress is not None:
         out["progress"] = str(child_progress.text or "")
@@ -76,17 +76,17 @@ def deserialize_ec2_query(el: Element) -> BundleTask:
         import capo_ec2.types.bundle_task_error
 
         out["bundle_task_error"] = (
-            capo_ec2.types.bundle_task_error.deserialize_ec2_query(
+            capo_ec2.types.bundle_task_error._deserialize_ec2_query(
                 child_bundle_task_error
             )
         )
     return out
 
 
-def redact_sensitive(value: BundleTask) -> dict[str, Any]:
+def _redact_sensitive(value: BundleTask) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "storage" in value:
         import capo_ec2.types.storage
 
-        out["storage"] = capo_ec2.types.storage.redact_sensitive(value["storage"])
+        out["storage"] = capo_ec2.types.storage._redact_sensitive(value["storage"])
     return out

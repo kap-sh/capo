@@ -13,10 +13,10 @@ class CreateInputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateInputResponse:
+def _deserialize_json(data: dict) -> CreateInputResponse:
     out: CreateInputResponse = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:
         import capo_medialive.types.input
 
-        out["input"] = capo_medialive.types.input.deserialize_json(data["input"])
+        out["input"] = capo_medialive.types.input._deserialize_json(data["input"])
     return out

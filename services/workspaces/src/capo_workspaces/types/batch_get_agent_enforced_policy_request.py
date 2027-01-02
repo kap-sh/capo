@@ -14,12 +14,12 @@ class BatchGetAgentEnforcedPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetAgentEnforcedPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetAgentEnforcedPolicyRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.agent_enforced_policy_lookup_id_list
 
     out["PolicyIds"] = (
-        capo_workspaces.types.agent_enforced_policy_lookup_id_list.serialize_aws_json_1_1(
+        capo_workspaces.types.agent_enforced_policy_lookup_id_list._serialize_aws_json_1_1(
             value["policy_ids"]
         )
     )
@@ -27,12 +27,12 @@ def serialize_aws_json_1_1(value: BatchGetAgentEnforcedPolicyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetAgentEnforcedPolicyRequest) -> dict:
+def _serialize_cbor(value: BatchGetAgentEnforcedPolicyRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.agent_enforced_policy_lookup_id_list
 
     out["PolicyIds"] = (
-        capo_workspaces.types.agent_enforced_policy_lookup_id_list.serialize_cbor(
+        capo_workspaces.types.agent_enforced_policy_lookup_id_list._serialize_cbor(
             value["policy_ids"]
         )
     )

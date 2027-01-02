@@ -72,7 +72,7 @@ class ControlResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetControl")
         )
         input_: capo_controlcatalog.types.get_control_request.GetControlRequest = {
@@ -130,7 +130,7 @@ class ControlResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListControls")
         )
         input_: capo_controlcatalog.types.list_controls_request.ListControlsRequest = {}
@@ -189,7 +189,7 @@ class AsyncControlResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetControl")
         )
         input_: capo_controlcatalog.types.get_control_request.GetControlRequest = {
@@ -248,7 +248,7 @@ class AsyncControlResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListControls")
         )
         input_: capo_controlcatalog.types.list_controls_request.ListControlsRequest = {}

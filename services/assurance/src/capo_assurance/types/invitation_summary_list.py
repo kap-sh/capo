@@ -11,12 +11,12 @@ InvitationSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> InvitationSummaryList:
+def _deserialize_cbor(data: list) -> InvitationSummaryList:
     import capo_assurance.types.invitation_summary
 
     out: InvitationSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.invitation_summary.deserialize_cbor(item))
+        out.append(capo_assurance.types.invitation_summary._deserialize_cbor(item))
     return out

@@ -19,13 +19,13 @@ class ListCreateAccountStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCreateAccountStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCreateAccountStatusResponse:
     out: ListCreateAccountStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreateAccountStatuses") is not None:
         import capo_organizations.types.create_account_statuses
 
         out["create_account_statuses"] = (
-            capo_organizations.types.create_account_statuses.deserialize_aws_json_1_1(
+            capo_organizations.types.create_account_statuses._deserialize_aws_json_1_1(
                 data["CreateAccountStatuses"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListCreateAccountStatusResponse:
     return out
 
 
-def redact_sensitive(value: ListCreateAccountStatusResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListCreateAccountStatusResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "create_account_statuses" in value:
         import capo_organizations.types.create_account_statuses
 
         out["create_account_statuses"] = (
-            capo_organizations.types.create_account_statuses.redact_sensitive(
+            capo_organizations.types.create_account_statuses._redact_sensitive(
                 value["create_account_statuses"]
             )
         )

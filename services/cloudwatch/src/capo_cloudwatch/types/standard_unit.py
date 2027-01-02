@@ -36,37 +36,37 @@ StandardUnit: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StandardUnit) -> str:
+def _serialize_aws_json_1_0(value: StandardUnit) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> StandardUnit:
+def _deserialize_aws_json_1_0(data: str) -> StandardUnit:
     return cast(StandardUnit, data)
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: StandardUnit) -> str:
+def _to_query_text(value: StandardUnit) -> str:
     return value
 
 
-def from_query_text(text: str) -> StandardUnit:
+def _from_query_text(text: str) -> StandardUnit:
     return cast(StandardUnit, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: StandardUnit, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> StandardUnit:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> StandardUnit:
+    return _from_query_text(el.text or "")
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StandardUnit) -> str:
+def _serialize_cbor(value: StandardUnit) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> StandardUnit:
+def _deserialize_cbor(data: str) -> StandardUnit:
     return cast(StandardUnit, data)

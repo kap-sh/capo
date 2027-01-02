@@ -19,7 +19,7 @@ class GroupingAppComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroupingAppComponent:
+def _deserialize_json(data: dict) -> GroupingAppComponent:
     out: GroupingAppComponent = {}  # type: ignore[typeddict-item]
     if data.get("appComponentId") is not None:
         out["app_component_id"] = data["appComponentId"]

@@ -38,13 +38,13 @@ class ListModelCardsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListModelCardsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListModelCardsRequest) -> dict:
     out: dict = {}
     if "creation_time_after" in value:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ListModelCardsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: ListModelCardsRequest) -> dict:
         import capo_sagemaker.types.model_card_status
 
         out["ModelCardStatus"] = (
-            capo_sagemaker.types.model_card_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_status._serialize_aws_json_1_1(
                 value["model_card_status"]
             )
         )
@@ -73,14 +73,14 @@ def serialize_aws_json_1_1(value: ListModelCardsRequest) -> dict:
     if "sort_by" in value:
         import capo_sagemaker.types.model_card_sort_by
 
-        out["SortBy"] = capo_sagemaker.types.model_card_sort_by.serialize_aws_json_1_1(
+        out["SortBy"] = capo_sagemaker.types.model_card_sort_by._serialize_aws_json_1_1(
             value["sort_by"]
         )
     if "sort_order" in value:
         import capo_sagemaker.types.model_card_sort_order
 
         out["SortOrder"] = (
-            capo_sagemaker.types.model_card_sort_order.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_sort_order._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )

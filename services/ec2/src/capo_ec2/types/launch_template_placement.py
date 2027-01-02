@@ -40,7 +40,7 @@ class LaunchTemplatePlacement(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplatePlacement:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplatePlacement:
     out: LaunchTemplatePlacement = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplatePlacement:
     if child_tenancy is not None:
         import capo_ec2.types.tenancy
 
-        out["tenancy"] = capo_ec2.types.tenancy.deserialize_ec2_query(child_tenancy)
+        out["tenancy"] = capo_ec2.types.tenancy._deserialize_ec2_query(child_tenancy)
     child_spread_domain = el.find("spreadDomain")
     if child_spread_domain is not None:
         out["spread_domain"] = str(child_spread_domain.text or "")

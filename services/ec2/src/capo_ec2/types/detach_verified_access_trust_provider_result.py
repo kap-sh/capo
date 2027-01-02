@@ -23,14 +23,14 @@ class DetachVerifiedAccessTrustProviderResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DetachVerifiedAccessTrustProviderResult:
+def _deserialize_ec2_query(el: Element) -> DetachVerifiedAccessTrustProviderResult:
     out: DetachVerifiedAccessTrustProviderResult = {}  # type: ignore[typeddict-item]
     child_verified_access_trust_provider = el.find("verifiedAccessTrustProvider")
     if child_verified_access_trust_provider is not None:
         import capo_ec2.types.verified_access_trust_provider
 
         out["verified_access_trust_provider"] = (
-            capo_ec2.types.verified_access_trust_provider.deserialize_ec2_query(
+            capo_ec2.types.verified_access_trust_provider._deserialize_ec2_query(
                 child_verified_access_trust_provider
             )
         )
@@ -39,20 +39,20 @@ def deserialize_ec2_query(el: Element) -> DetachVerifiedAccessTrustProviderResul
         import capo_ec2.types.verified_access_instance
 
         out["verified_access_instance"] = (
-            capo_ec2.types.verified_access_instance.deserialize_ec2_query(
+            capo_ec2.types.verified_access_instance._deserialize_ec2_query(
                 child_verified_access_instance
             )
         )
     return out
 
 
-def redact_sensitive(value: DetachVerifiedAccessTrustProviderResult) -> dict[str, Any]:
+def _redact_sensitive(value: DetachVerifiedAccessTrustProviderResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "verified_access_trust_provider" in value:
         import capo_ec2.types.verified_access_trust_provider
 
         out["verified_access_trust_provider"] = (
-            capo_ec2.types.verified_access_trust_provider.redact_sensitive(
+            capo_ec2.types.verified_access_trust_provider._redact_sensitive(
                 value["verified_access_trust_provider"]
             )
         )

@@ -19,19 +19,19 @@ class FilterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterInput) -> dict:
+def _serialize_json(value: FilterInput) -> dict:
     out: dict = {}
     if "branch" in value:
         import capo_bedrock_agentcore.types.branch_filter
 
-        out["branch"] = capo_bedrock_agentcore.types.branch_filter.serialize_json(
+        out["branch"] = capo_bedrock_agentcore.types.branch_filter._serialize_json(
             value["branch"]
         )
     if "event_metadata" in value:
         import capo_bedrock_agentcore.types.event_metadata_filter_list
 
         out["eventMetadata"] = (
-            capo_bedrock_agentcore.types.event_metadata_filter_list.serialize_json(
+            capo_bedrock_agentcore.types.event_metadata_filter_list._serialize_json(
                 value["event_metadata"]
             )
         )

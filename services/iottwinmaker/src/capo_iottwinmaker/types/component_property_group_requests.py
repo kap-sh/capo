@@ -13,13 +13,13 @@ ComponentPropertyGroupRequests: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ComponentPropertyGroupRequests) -> dict:
+def _serialize_json(input_to_serialize: ComponentPropertyGroupRequests) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_iottwinmaker.types.component_property_group_request
 
         out[key] = (
-            capo_iottwinmaker.types.component_property_group_request.serialize_json(
+            capo_iottwinmaker.types.component_property_group_request._serialize_json(
                 value
             )
         )

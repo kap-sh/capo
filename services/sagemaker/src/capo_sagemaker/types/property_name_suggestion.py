@@ -16,7 +16,7 @@ class PropertyNameSuggestion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PropertyNameSuggestion:
+def _deserialize_aws_json_1_1(data: dict) -> PropertyNameSuggestion:
     out: PropertyNameSuggestion = {}  # type: ignore[typeddict-item]
     if data.get("PropertyName") is not None:
         out["property_name"] = data["PropertyName"]

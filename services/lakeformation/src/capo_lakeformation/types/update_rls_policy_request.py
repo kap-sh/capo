@@ -19,7 +19,7 @@ class UpdateRLSPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRLSPolicyRequest) -> dict:
+def _serialize_json(value: UpdateRLSPolicyRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "filter_expression" in value:

@@ -40,13 +40,13 @@ class PutQueryDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutQueryDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutQueryDefinitionRequest) -> dict:
     out: dict = {}
     if "query_language" in value:
         import capo_cloudwatch_logs.types.query_language
 
         out["queryLanguage"] = (
-            capo_cloudwatch_logs.types.query_language.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_language._serialize_aws_json_1_1(
                 value["query_language"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: PutQueryDefinitionRequest) -> dict:
         import capo_cloudwatch_logs.types.log_group_names
 
         out["logGroupNames"] = (
-            capo_cloudwatch_logs.types.log_group_names.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_names._serialize_aws_json_1_1(
                 value["log_group_names"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: PutQueryDefinitionRequest) -> dict:
         import capo_cloudwatch_logs.types.query_parameter_list
 
         out["parameters"] = (
-            capo_cloudwatch_logs.types.query_parameter_list.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_parameter_list._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )

@@ -10,9 +10,9 @@ ClusterVersionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterVersionStatus) -> str:
+def _serialize_json(value: ClusterVersionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ClusterVersionStatus:
+def _deserialize_json(data: str) -> ClusterVersionStatus:
     return cast(ClusterVersionStatus, data)

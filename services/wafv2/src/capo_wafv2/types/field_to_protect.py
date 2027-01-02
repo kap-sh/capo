@@ -17,31 +17,31 @@ class FieldToProtect(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FieldToProtect) -> dict:
+def _serialize_aws_json_1_1(value: FieldToProtect) -> dict:
     out: dict = {}
     import capo_wafv2.types.field_to_protect_type
 
-    out["FieldType"] = capo_wafv2.types.field_to_protect_type.serialize_aws_json_1_1(
+    out["FieldType"] = capo_wafv2.types.field_to_protect_type._serialize_aws_json_1_1(
         value["field_type"]
     )
     if "field_keys" in value:
         import capo_wafv2.types.field_to_protect_keys
 
         out["FieldKeys"] = (
-            capo_wafv2.types.field_to_protect_keys.serialize_aws_json_1_1(
+            capo_wafv2.types.field_to_protect_keys._serialize_aws_json_1_1(
                 value["field_keys"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FieldToProtect:
+def _deserialize_aws_json_1_1(data: dict) -> FieldToProtect:
     out: FieldToProtect = {}  # type: ignore[typeddict-item]
     if data.get("FieldType") is not None:
         import capo_wafv2.types.field_to_protect_type
 
         out["field_type"] = (
-            capo_wafv2.types.field_to_protect_type.deserialize_aws_json_1_1(
+            capo_wafv2.types.field_to_protect_type._deserialize_aws_json_1_1(
                 data["FieldType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> FieldToProtect:
         import capo_wafv2.types.field_to_protect_keys
 
         out["field_keys"] = (
-            capo_wafv2.types.field_to_protect_keys.deserialize_aws_json_1_1(
+            capo_wafv2.types.field_to_protect_keys._deserialize_aws_json_1_1(
                 data["FieldKeys"]
             )
         )

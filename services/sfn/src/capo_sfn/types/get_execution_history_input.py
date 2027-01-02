@@ -28,7 +28,7 @@ class GetExecutionHistoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetExecutionHistoryInput) -> dict:
+def _serialize_aws_json_1_0(value: GetExecutionHistoryInput) -> dict:
     out: dict = {}
     out["executionArn"] = value["execution_arn"]
     if "max_results" in value:

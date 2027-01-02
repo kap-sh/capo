@@ -37,7 +37,7 @@ class SpaceSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SpaceSummary:
+def _deserialize_cbor(data: dict) -> SpaceSummary:
     out: SpaceSummary = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> SpaceSummary:
     if data.get("status") is not None:
         import capo_cloudwatchomni.types.space_status
 
-        out["status"] = capo_cloudwatchomni.types.space_status.deserialize_cbor(
+        out["status"] = capo_cloudwatchomni.types.space_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_cbor(data: dict) -> SpaceSummary:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> SpaceSummary:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )

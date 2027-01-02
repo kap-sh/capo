@@ -16,12 +16,12 @@ class PutRemediationConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRemediationConfigurationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutRemediationConfigurationsRequest) -> dict:
     out: dict = {}
     import capo_config_service.types.remediation_configurations
 
     out["RemediationConfigurations"] = (
-        capo_config_service.types.remediation_configurations.serialize_aws_json_1_1(
+        capo_config_service.types.remediation_configurations._serialize_aws_json_1_1(
             value["remediation_configurations"]
         )
     )

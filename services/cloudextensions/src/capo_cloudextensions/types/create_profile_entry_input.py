@@ -51,7 +51,7 @@ class CreateProfileEntryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProfileEntryInput) -> dict:
+def _serialize_json(value: CreateProfileEntryInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -64,7 +64,7 @@ def serialize_json(value: CreateProfileEntryInput) -> dict:
         import capo_cloudextensions.types.interface_options_map
 
         out["interfaces"] = (
-            capo_cloudextensions.types.interface_options_map.serialize_json(
+            capo_cloudextensions.types.interface_options_map._serialize_json(
                 value["interfaces"]
             )
         )
@@ -73,31 +73,35 @@ def serialize_json(value: CreateProfileEntryInput) -> dict:
     if "version_policy" in value:
         import capo_cloudextensions.types.version_policy
 
-        out["versionPolicy"] = capo_cloudextensions.types.version_policy.serialize_json(
-            value["version_policy"]
+        out["versionPolicy"] = (
+            capo_cloudextensions.types.version_policy._serialize_json(
+                value["version_policy"]
+            )
         )
     if "settings" in value:
         out["settings"] = value["settings"]
     if "approve" in value:
         import capo_cloudextensions.types.capability_path_list
 
-        out["approve"] = capo_cloudextensions.types.capability_path_list.serialize_json(
-            value["approve"]
+        out["approve"] = (
+            capo_cloudextensions.types.capability_path_list._serialize_json(
+                value["approve"]
+            )
         )
     if "tags" in value:
         import capo_cloudextensions.types.tag_map
 
-        out["tags"] = capo_cloudextensions.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cloudextensions.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateProfileEntryInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProfileEntryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "interfaces" in value:
         import capo_cloudextensions.types.interface_options_map
 
         out["interfaces"] = (
-            capo_cloudextensions.types.interface_options_map.redact_sensitive(
+            capo_cloudextensions.types.interface_options_map._redact_sensitive(
                 value["interfaces"]
             )
         )

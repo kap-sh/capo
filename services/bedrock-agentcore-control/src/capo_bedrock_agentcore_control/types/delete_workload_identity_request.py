@@ -14,7 +14,7 @@ class DeleteWorkloadIdentityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWorkloadIdentityRequest) -> dict:
+def _serialize_json(value: DeleteWorkloadIdentityRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

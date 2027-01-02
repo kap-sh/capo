@@ -14,7 +14,7 @@ class CapacityProviderPermissionsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderPermissionsConfig) -> dict:
+def _serialize_json(value: CapacityProviderPermissionsConfig) -> dict:
     out: dict = {}
     out["CapacityProviderOperatorRoleArn"] = value[
         "capacity_provider_operator_role_arn"
@@ -22,7 +22,7 @@ def serialize_json(value: CapacityProviderPermissionsConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CapacityProviderPermissionsConfig:
+def _deserialize_json(data: dict) -> CapacityProviderPermissionsConfig:
     out: CapacityProviderPermissionsConfig = {}  # type: ignore[typeddict-item]
     if data.get("CapacityProviderOperatorRoleArn") is not None:
         out["capacity_provider_operator_role_arn"] = data[

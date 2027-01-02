@@ -11,12 +11,12 @@ __listOfUnavailabilityReasonCode: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfUnavailabilityReasonCode:
+def _deserialize_json(data: list) -> __listOfUnavailabilityReasonCode:
     import capo_macie2.types.unavailability_reason_code
 
     out: __listOfUnavailabilityReasonCode = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.unavailability_reason_code.deserialize_json(item))
+        out.append(capo_macie2.types.unavailability_reason_code._deserialize_json(item))
     return out

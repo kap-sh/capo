@@ -11,7 +11,7 @@ SMBFileShareInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SMBFileShareInfoList:
+def _deserialize_aws_json_1_1(data: list) -> SMBFileShareInfoList:
     import capo_storage_gateway.types.smb_file_share_info
 
     out: SMBFileShareInfoList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SMBFileShareInfoList:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.smb_file_share_info.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.smb_file_share_info._deserialize_aws_json_1_1(
                 item
             )
         )

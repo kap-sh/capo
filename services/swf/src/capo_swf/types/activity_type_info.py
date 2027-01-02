@@ -27,12 +27,12 @@ class ActivityTypeInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ActivityTypeInfo:
+def _deserialize_aws_json_1_0(data: dict) -> ActivityTypeInfo:
     out: ActivityTypeInfo = {}  # type: ignore[typeddict-item]
     if data.get("activityType") is not None:
         import capo_swf.types.activity_type
 
-        out["activity_type"] = capo_swf.types.activity_type.deserialize_aws_json_1_0(
+        out["activity_type"] = capo_swf.types.activity_type._deserialize_aws_json_1_0(
             data["activityType"]
         )
     else:
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActivityTypeInfo:
     if data.get("status") is not None:
         import capo_swf.types.registration_status
 
-        out["status"] = capo_swf.types.registration_status.deserialize_aws_json_1_0(
+        out["status"] = capo_swf.types.registration_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActivityTypeInfo:
     if data.get("creationDate") is not None:
         import capo_swf.types.timestamp
 
-        out["creation_date"] = capo_swf.types.timestamp.deserialize_aws_json_1_0(
+        out["creation_date"] = capo_swf.types.timestamp._deserialize_aws_json_1_0(
             data["creationDate"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> ActivityTypeInfo:
     if data.get("deprecationDate") is not None:
         import capo_swf.types.timestamp
 
-        out["deprecation_date"] = capo_swf.types.timestamp.deserialize_aws_json_1_0(
+        out["deprecation_date"] = capo_swf.types.timestamp._deserialize_aws_json_1_0(
             data["deprecationDate"]
         )
     return out

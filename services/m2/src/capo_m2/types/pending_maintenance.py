@@ -16,12 +16,12 @@ class PendingMaintenance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PendingMaintenance:
+def _deserialize_json(data: dict) -> PendingMaintenance:
     out: PendingMaintenance = {}  # type: ignore[typeddict-item]
     if data.get("schedule") is not None:
         import capo_m2.types.maintenance_schedule
 
-        out["schedule"] = capo_m2.types.maintenance_schedule.deserialize_json(
+        out["schedule"] = capo_m2.types.maintenance_schedule._deserialize_json(
             data["schedule"]
         )
     if data.get("engineVersion") is not None:

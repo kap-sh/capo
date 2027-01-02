@@ -43,11 +43,11 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_accelerate_configuration_output.GetBucketAccelerateConfigurationOutput:
-    out: capo_s3.types.get_bucket_accelerate_configuration_output.GetBucketAccelerateConfigurationOutput = capo_s3.types.get_bucket_accelerate_configuration_output.deserialize_xml(
+    out: capo_s3.types.get_bucket_accelerate_configuration_output.GetBucketAccelerateConfigurationOutput = capo_s3.types.get_bucket_accelerate_configuration_output._deserialize_xml(
         fromstring(response.read())
     )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -56,11 +56,11 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_accelerate_configuration_output.GetBucketAccelerateConfigurationOutput:
-    out: capo_s3.types.get_bucket_accelerate_configuration_output.GetBucketAccelerateConfigurationOutput = capo_s3.types.get_bucket_accelerate_configuration_output.deserialize_xml(
+    out: capo_s3.types.get_bucket_accelerate_configuration_output.GetBucketAccelerateConfigurationOutput = capo_s3.types.get_bucket_accelerate_configuration_output._deserialize_xml(
         fromstring(await response.aread())
     )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -135,7 +135,7 @@ def build_request(
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     body: bytes | None = None

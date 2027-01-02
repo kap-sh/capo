@@ -28,7 +28,7 @@ BatchDeleteDeletionTarget: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteDeletionTarget) -> dict:
+def _serialize_json(value: BatchDeleteDeletionTarget) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"BatchDeleteDeletionTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: BatchDeleteDeletionTarget) -> dict:
         import capo_application_signals.types.batch_delete_scope
 
         return {
-            "Scope": capo_application_signals.types.batch_delete_scope.serialize_json(
+            "Scope": capo_application_signals.types.batch_delete_scope._serialize_json(
                 value["Scope"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: BatchDeleteDeletionTarget) -> dict:
         import capo_application_signals.types.batch_delete_by_resource_arns
 
         return {
-            "ResourceArns": capo_application_signals.types.batch_delete_by_resource_arns.serialize_json(
+            "ResourceArns": capo_application_signals.types.batch_delete_by_resource_arns._serialize_json(
                 value["ResourceArns"]
             )
         }

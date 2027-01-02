@@ -46,7 +46,7 @@ class StartDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDeploymentRequest) -> dict:
+def _serialize_json(value: StartDeploymentRequest) -> dict:
     out: dict = {}
     out["DeploymentStrategyId"] = value["deployment_strategy_id"]
     out["ConfigurationProfileId"] = value["configuration_profile_id"]
@@ -56,14 +56,14 @@ def serialize_json(value: StartDeploymentRequest) -> dict:
     if "tags" in value:
         import capo_appconfig.types.tag_map
 
-        out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appconfig.types.tag_map._serialize_json(value["tags"])
     if "kms_key_identifier" in value:
         out["KmsKeyIdentifier"] = value["kms_key_identifier"]
     if "dynamic_extension_parameters" in value:
         import capo_appconfig.types.dynamic_parameter_map
 
         out["DynamicExtensionParameters"] = (
-            capo_appconfig.types.dynamic_parameter_map.serialize_json(
+            capo_appconfig.types.dynamic_parameter_map._serialize_json(
                 value["dynamic_extension_parameters"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: StartDeploymentRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartDeploymentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartDeploymentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dynamic_extension_parameters" in value:
         out["dynamic_extension_parameters"] = "*** Sensitive Data Redacted ***"

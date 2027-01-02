@@ -14,7 +14,7 @@ class SkipWaitTimeForInstanceTerminationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SkipWaitTimeForInstanceTerminationInput) -> dict:
+def _serialize_aws_json_1_1(value: SkipWaitTimeForInstanceTerminationInput) -> dict:
     out: dict = {}
     if "deployment_id" in value:
         out["deploymentId"] = value["deployment_id"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: SkipWaitTimeForInstanceTerminationInput) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SkipWaitTimeForInstanceTerminationInput) -> dict:
+def _serialize_cbor(value: SkipWaitTimeForInstanceTerminationInput) -> dict:
     out: dict = {}
     if "deployment_id" in value:
         out["deploymentId"] = value["deployment_id"]

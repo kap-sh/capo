@@ -13,19 +13,19 @@ InvalidationSummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> InvalidationSummaryList:
+def _deserialize_xml(el: Element) -> InvalidationSummaryList:
     import capo_cloudfront.types.invalidation_summary
 
     out: InvalidationSummaryList = []
     for child in el.findall("InvalidationSummary"):
-        out.append(capo_cloudfront.types.invalidation_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.invalidation_summary._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> InvalidationSummaryList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> InvalidationSummaryList:
     import capo_cloudfront.types.invalidation_summary
 
     out: InvalidationSummaryList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.invalidation_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.invalidation_summary._deserialize_xml(child))
     return out

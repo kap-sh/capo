@@ -29,14 +29,14 @@ class DnsOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DnsOptions:
+def _deserialize_ec2_query(el: Element) -> DnsOptions:
     out: DnsOptions = {}  # type: ignore[typeddict-item]
     child_dns_record_ip_type = el.find("dnsRecordIpType")
     if child_dns_record_ip_type is not None:
         import capo_ec2.types.dns_record_ip_type
 
         out["dns_record_ip_type"] = (
-            capo_ec2.types.dns_record_ip_type.deserialize_ec2_query(
+            capo_ec2.types.dns_record_ip_type._deserialize_ec2_query(
                 child_dns_record_ip_type
             )
         )
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> DnsOptions:
         import capo_ec2.types.private_dns_specified_domain_set
 
         out["private_dns_specified_domains"] = (
-            capo_ec2.types.private_dns_specified_domain_set.deserialize_ec2_query(
+            capo_ec2.types.private_dns_specified_domain_set._deserialize_ec2_query(
                 child_private_dns_specified_domains
             )
         )

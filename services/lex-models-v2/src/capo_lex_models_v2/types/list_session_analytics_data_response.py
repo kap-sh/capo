@@ -22,7 +22,7 @@ class ListSessionAnalyticsDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSessionAnalyticsDataResponse:
+def _deserialize_json(data: dict) -> ListSessionAnalyticsDataResponse:
     out: ListSessionAnalyticsDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ListSessionAnalyticsDataResponse:
         import capo_lex_models_v2.types.session_specifications
 
         out["sessions"] = (
-            capo_lex_models_v2.types.session_specifications.deserialize_json(
+            capo_lex_models_v2.types.session_specifications._deserialize_json(
                 data["sessions"]
             )
         )

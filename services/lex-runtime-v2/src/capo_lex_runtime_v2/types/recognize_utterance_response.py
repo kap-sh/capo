@@ -45,7 +45,7 @@ class RecognizeUtteranceResponse(TypedDict, closed=True):
     """<p>The bot member that recognized the utterance.</p>"""
 
 
-def redact_sensitive(value: RecognizeUtteranceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RecognizeUtteranceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "audio_stream" in value:
         out["audio_stream"] = "*** Streaming Data Redacted ***"

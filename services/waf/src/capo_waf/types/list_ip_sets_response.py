@@ -17,14 +17,14 @@ class ListIPSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListIPSetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListIPSetsResponse:
     out: ListIPSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
     if data.get("IPSets") is not None:
         import capo_waf.types.ip_set_summaries
 
-        out["ip_sets"] = capo_waf.types.ip_set_summaries.deserialize_aws_json_1_1(
+        out["ip_sets"] = capo_waf.types.ip_set_summaries._deserialize_aws_json_1_1(
             data["IPSets"]
         )
     return out

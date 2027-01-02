@@ -17,7 +17,7 @@ class PutEmailIdentityDkimAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEmailIdentityDkimAttributesRequest) -> dict:
+def _serialize_json(value: PutEmailIdentityDkimAttributesRequest) -> dict:
     out: dict = {}
     if "signing_enabled" in value:
         out["SigningEnabled"] = value["signing_enabled"]

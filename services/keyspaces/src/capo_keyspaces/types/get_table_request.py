@@ -17,7 +17,7 @@ class GetTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetTableRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetTableRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     out["tableName"] = value["table_name"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: GetTableRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTableRequest) -> dict:
+def _serialize_cbor(value: GetTableRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     out["tableName"] = value["table_name"]

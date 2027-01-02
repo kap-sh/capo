@@ -9,21 +9,21 @@ DagEdges: TypeAlias = list["capo_glue.types.code_gen_edge.CodeGenEdge"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DagEdges) -> list:
+def _serialize_aws_json_1_1(value: DagEdges) -> list:
     import capo_glue.types.code_gen_edge
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.code_gen_edge.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.code_gen_edge._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DagEdges:
+def _deserialize_aws_json_1_1(data: list) -> DagEdges:
     import capo_glue.types.code_gen_edge
 
     out: DagEdges = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.code_gen_edge.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.code_gen_edge._deserialize_aws_json_1_1(item))
     return out

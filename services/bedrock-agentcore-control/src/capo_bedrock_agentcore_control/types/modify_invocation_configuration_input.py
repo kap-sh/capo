@@ -16,7 +16,7 @@ class ModifyInvocationConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModifyInvocationConfigurationInput) -> dict:
+def _serialize_json(value: ModifyInvocationConfigurationInput) -> dict:
     out: dict = {}
     if "topic_arn" in value:
         out["topicArn"] = value["topic_arn"]

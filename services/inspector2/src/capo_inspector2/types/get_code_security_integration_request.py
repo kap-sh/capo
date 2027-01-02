@@ -19,11 +19,11 @@ class GetCodeSecurityIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCodeSecurityIntegrationRequest) -> dict:
+def _serialize_json(value: GetCodeSecurityIntegrationRequest) -> dict:
     out: dict = {}
     out["integrationArn"] = value["integration_arn"]
     if "tags" in value:
         import capo_inspector2.types.tag_map
 
-        out["tags"] = capo_inspector2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_inspector2.types.tag_map._serialize_json(value["tags"])
     return out

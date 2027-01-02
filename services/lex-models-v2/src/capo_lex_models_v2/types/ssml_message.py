@@ -14,13 +14,13 @@ class SSMLMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SSMLMessage) -> dict:
+def _serialize_json(value: SSMLMessage) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> SSMLMessage:
+def _deserialize_json(data: dict) -> SSMLMessage:
     out: SSMLMessage = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

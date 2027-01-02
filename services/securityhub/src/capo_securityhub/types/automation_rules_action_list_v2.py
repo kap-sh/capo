@@ -11,18 +11,18 @@ AutomationRulesActionListV2: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationRulesActionListV2) -> list:
+def _serialize_json(value: AutomationRulesActionListV2) -> list:
     import capo_securityhub.types.automation_rules_action_v2
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.automation_rules_action_v2.serialize_json(item)
+            capo_securityhub.types.automation_rules_action_v2._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AutomationRulesActionListV2:
+def _deserialize_json(data: list) -> AutomationRulesActionListV2:
     import capo_securityhub.types.automation_rules_action_v2
 
     out: AutomationRulesActionListV2 = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AutomationRulesActionListV2:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.automation_rules_action_v2.deserialize_json(item)
+            capo_securityhub.types.automation_rules_action_v2._deserialize_json(item)
         )
     return out

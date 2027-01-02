@@ -14,7 +14,7 @@ class DeleteLookupRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteLookupRequest) -> dict:
+def _serialize_cbor(value: DeleteLookupRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     return out

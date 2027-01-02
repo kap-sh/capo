@@ -16,13 +16,13 @@ class Bucket(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Bucket:
+def _deserialize_aws_json_1_0(data: dict) -> Bucket:
     out: Bucket = {}  # type: ignore[typeddict-item]
     if data.get("Values") is not None:
         import capo_partnercentral_selling.types.bucket_value_list
 
         out["values"] = (
-            capo_partnercentral_selling.types.bucket_value_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bucket_value_list._deserialize_aws_json_1_0(
                 data["Values"]
             )
         )

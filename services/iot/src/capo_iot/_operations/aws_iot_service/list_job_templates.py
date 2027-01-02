@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailureException":
-            raise capo_iot.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_iot.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iot.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iot.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iot.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iot.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.list_job_templates_response.ListJobTemplatesResponse:
     out: capo_iot.types.list_job_templates_response.ListJobTemplatesResponse = (
-        capo_iot.types.list_job_templates_response.deserialize_json(
+        capo_iot.types.list_job_templates_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.list_job_templates_response.ListJobTemplatesResponse:
     out: capo_iot.types.list_job_templates_response.ListJobTemplatesResponse = (
-        capo_iot.types.list_job_templates_response.deserialize_json(
+        capo_iot.types.list_job_templates_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

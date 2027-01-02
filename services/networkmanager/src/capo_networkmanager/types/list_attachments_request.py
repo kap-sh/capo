@@ -35,6 +35,6 @@ class ListAttachmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAttachmentsRequest) -> dict:
+def _serialize_json(value: ListAttachmentsRequest) -> dict:
     out: dict = {}
     return out

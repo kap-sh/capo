@@ -130,7 +130,7 @@ class AsyncMarketplaceEntitlementServiceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[
             AsyncMarketplaceEntitlementServiceClientConfig
@@ -233,7 +233,7 @@ class AsyncMarketplaceEntitlementServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEntitlements")
         )
         input_: capo_marketplace_entitlement_service.types.get_entitlements_request.GetEntitlementsRequest = {

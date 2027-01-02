@@ -15,26 +15,26 @@ class AudioExtractionCategoryTypeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioExtractionCategoryTypeConfiguration) -> dict:
+def _serialize_json(value: AudioExtractionCategoryTypeConfiguration) -> dict:
     out: dict = {}
     if "transcript" in value:
         import capo_bedrock_data_automation.types.transcript_configuration
 
         out["transcript"] = (
-            capo_bedrock_data_automation.types.transcript_configuration.serialize_json(
+            capo_bedrock_data_automation.types.transcript_configuration._serialize_json(
                 value["transcript"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioExtractionCategoryTypeConfiguration:
+def _deserialize_json(data: dict) -> AudioExtractionCategoryTypeConfiguration:
     out: AudioExtractionCategoryTypeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("transcript") is not None:
         import capo_bedrock_data_automation.types.transcript_configuration
 
         out["transcript"] = (
-            capo_bedrock_data_automation.types.transcript_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.transcript_configuration._deserialize_json(
                 data["transcript"]
             )
         )

@@ -13,26 +13,26 @@ ApplicationDescriptionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ApplicationDescriptionList:
+def _deserialize_query(el: Element) -> ApplicationDescriptionList:
     import capo_elastic_beanstalk.types.application_description
 
     out: ApplicationDescriptionList = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_beanstalk.types.application_description.deserialize_query(
+            capo_elastic_beanstalk.types.application_description._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ApplicationDescriptionList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ApplicationDescriptionList:
     import capo_elastic_beanstalk.types.application_description
 
     out: ApplicationDescriptionList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_beanstalk.types.application_description.deserialize_query(
+            capo_elastic_beanstalk.types.application_description._deserialize_query(
                 child
             )
         )

@@ -20,14 +20,14 @@ class GlueRunConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlueRunConfigurationInput) -> dict:
+def _serialize_json(value: GlueRunConfigurationInput) -> dict:
     out: dict = {}
     if "data_access_role" in value:
         out["dataAccessRole"] = value["data_access_role"]
     import capo_datazone.types.relational_filter_configurations
 
     out["relationalFilterConfigurations"] = (
-        capo_datazone.types.relational_filter_configurations.serialize_json(
+        capo_datazone.types.relational_filter_configurations._serialize_json(
             value["relational_filter_configurations"]
         )
     )

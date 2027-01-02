@@ -13,7 +13,7 @@ ApproximateUsageRecordsPerService: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApproximateUsageRecordsPerService:
+def _deserialize_aws_json_1_1(data: dict) -> ApproximateUsageRecordsPerService:
     out: ApproximateUsageRecordsPerService = {}
     for key, value in data.items():
         if value is None:

@@ -17,13 +17,13 @@ class ListDeliverabilityTestReportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDeliverabilityTestReportsResponse:
+def _deserialize_json(data: dict) -> ListDeliverabilityTestReportsResponse:
     out: ListDeliverabilityTestReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeliverabilityTestReports") is not None:
         import capo_pinpoint_email.types.deliverability_test_reports
 
         out["deliverability_test_reports"] = (
-            capo_pinpoint_email.types.deliverability_test_reports.deserialize_json(
+            capo_pinpoint_email.types.deliverability_test_reports._deserialize_json(
                 data["DeliverabilityTestReports"]
             )
         )

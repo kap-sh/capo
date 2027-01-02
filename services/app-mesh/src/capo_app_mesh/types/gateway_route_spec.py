@@ -24,51 +24,51 @@ class GatewayRouteSpec(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayRouteSpec) -> dict:
+def _serialize_json(value: GatewayRouteSpec) -> dict:
     out: dict = {}
     if "priority" in value:
         out["priority"] = value["priority"]
     if "http_route" in value:
         import capo_app_mesh.types.http_gateway_route
 
-        out["httpRoute"] = capo_app_mesh.types.http_gateway_route.serialize_json(
+        out["httpRoute"] = capo_app_mesh.types.http_gateway_route._serialize_json(
             value["http_route"]
         )
     if "http2_route" in value:
         import capo_app_mesh.types.http_gateway_route
 
-        out["http2Route"] = capo_app_mesh.types.http_gateway_route.serialize_json(
+        out["http2Route"] = capo_app_mesh.types.http_gateway_route._serialize_json(
             value["http2_route"]
         )
     if "grpc_route" in value:
         import capo_app_mesh.types.grpc_gateway_route
 
-        out["grpcRoute"] = capo_app_mesh.types.grpc_gateway_route.serialize_json(
+        out["grpcRoute"] = capo_app_mesh.types.grpc_gateway_route._serialize_json(
             value["grpc_route"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GatewayRouteSpec:
+def _deserialize_json(data: dict) -> GatewayRouteSpec:
     out: GatewayRouteSpec = {}  # type: ignore[typeddict-item]
     if data.get("priority") is not None:
         out["priority"] = data["priority"]
     if data.get("httpRoute") is not None:
         import capo_app_mesh.types.http_gateway_route
 
-        out["http_route"] = capo_app_mesh.types.http_gateway_route.deserialize_json(
+        out["http_route"] = capo_app_mesh.types.http_gateway_route._deserialize_json(
             data["httpRoute"]
         )
     if data.get("http2Route") is not None:
         import capo_app_mesh.types.http_gateway_route
 
-        out["http2_route"] = capo_app_mesh.types.http_gateway_route.deserialize_json(
+        out["http2_route"] = capo_app_mesh.types.http_gateway_route._deserialize_json(
             data["http2Route"]
         )
     if data.get("grpcRoute") is not None:
         import capo_app_mesh.types.grpc_gateway_route
 
-        out["grpc_route"] = capo_app_mesh.types.grpc_gateway_route.deserialize_json(
+        out["grpc_route"] = capo_app_mesh.types.grpc_gateway_route._deserialize_json(
             data["grpcRoute"]
         )
     return out

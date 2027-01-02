@@ -16,7 +16,7 @@ class StartResourceEvaluationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartResourceEvaluationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartResourceEvaluationResponse:
     out: StartResourceEvaluationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceEvaluationId") is not None:
         out["resource_evaluation_id"] = data["ResourceEvaluationId"]

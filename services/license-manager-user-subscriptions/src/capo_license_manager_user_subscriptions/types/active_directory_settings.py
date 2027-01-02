@@ -33,7 +33,7 @@ class ActiveDirectorySettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveDirectorySettings) -> dict:
+def _serialize_json(value: ActiveDirectorySettings) -> dict:
     out: dict = {}
     if "domain_name" in value:
         out["DomainName"] = value["domain_name"]
@@ -41,7 +41,7 @@ def serialize_json(value: ActiveDirectorySettings) -> dict:
         import capo_license_manager_user_subscriptions.types.ip_v4_list
 
         out["DomainIpv4List"] = (
-            capo_license_manager_user_subscriptions.types.ip_v4_list.serialize_json(
+            capo_license_manager_user_subscriptions.types.ip_v4_list._serialize_json(
                 value["domain_ipv4_list"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: ActiveDirectorySettings) -> dict:
         import capo_license_manager_user_subscriptions.types.ip_v6_list
 
         out["DomainIpv6List"] = (
-            capo_license_manager_user_subscriptions.types.ip_v6_list.serialize_json(
+            capo_license_manager_user_subscriptions.types.ip_v6_list._serialize_json(
                 value["domain_ipv6_list"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: ActiveDirectorySettings) -> dict:
         import capo_license_manager_user_subscriptions.types.credentials_provider
 
         out["DomainCredentialsProvider"] = (
-            capo_license_manager_user_subscriptions.types.credentials_provider.serialize_json(
+            capo_license_manager_user_subscriptions.types.credentials_provider._serialize_json(
                 value["domain_credentials_provider"]
             )
         )
@@ -65,14 +65,14 @@ def serialize_json(value: ActiveDirectorySettings) -> dict:
         import capo_license_manager_user_subscriptions.types.domain_network_settings
 
         out["DomainNetworkSettings"] = (
-            capo_license_manager_user_subscriptions.types.domain_network_settings.serialize_json(
+            capo_license_manager_user_subscriptions.types.domain_network_settings._serialize_json(
                 value["domain_network_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ActiveDirectorySettings:
+def _deserialize_json(data: dict) -> ActiveDirectorySettings:
     out: ActiveDirectorySettings = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> ActiveDirectorySettings:
         import capo_license_manager_user_subscriptions.types.ip_v4_list
 
         out["domain_ipv4_list"] = (
-            capo_license_manager_user_subscriptions.types.ip_v4_list.deserialize_json(
+            capo_license_manager_user_subscriptions.types.ip_v4_list._deserialize_json(
                 data["DomainIpv4List"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> ActiveDirectorySettings:
         import capo_license_manager_user_subscriptions.types.ip_v6_list
 
         out["domain_ipv6_list"] = (
-            capo_license_manager_user_subscriptions.types.ip_v6_list.deserialize_json(
+            capo_license_manager_user_subscriptions.types.ip_v6_list._deserialize_json(
                 data["DomainIpv6List"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> ActiveDirectorySettings:
         import capo_license_manager_user_subscriptions.types.credentials_provider
 
         out["domain_credentials_provider"] = (
-            capo_license_manager_user_subscriptions.types.credentials_provider.deserialize_json(
+            capo_license_manager_user_subscriptions.types.credentials_provider._deserialize_json(
                 data["DomainCredentialsProvider"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> ActiveDirectorySettings:
         import capo_license_manager_user_subscriptions.types.domain_network_settings
 
         out["domain_network_settings"] = (
-            capo_license_manager_user_subscriptions.types.domain_network_settings.deserialize_json(
+            capo_license_manager_user_subscriptions.types.domain_network_settings._deserialize_json(
                 data["DomainNetworkSettings"]
             )
         )

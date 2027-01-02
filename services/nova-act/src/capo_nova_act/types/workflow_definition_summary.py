@@ -27,7 +27,7 @@ class WorkflowDefinitionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowDefinitionSummary:
+def _deserialize_json(data: dict) -> WorkflowDefinitionSummary:
     out: WorkflowDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("workflowDefinitionArn") is not None:
         out["workflow_definition_arn"] = data["workflowDefinitionArn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> WorkflowDefinitionSummary:
     if data.get("createdAt") is not None:
         import capo_nova_act.types.date_timestamp
 
-        out["created_at"] = capo_nova_act.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_nova_act.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -50,8 +50,10 @@ def deserialize_json(data: dict) -> WorkflowDefinitionSummary:
     if data.get("status") is not None:
         import capo_nova_act.types.workflow_definition_status
 
-        out["status"] = capo_nova_act.types.workflow_definition_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_nova_act.types.workflow_definition_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing

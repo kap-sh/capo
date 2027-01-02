@@ -22,28 +22,28 @@ class GeoRestriction(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GeoRestriction, parent: Element, tag: str) -> None:
+def _serialize_xml(value: GeoRestriction, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.geo_restriction_type
 
-    capo_cloudfront.types.geo_restriction_type.serialize_xml(
+    capo_cloudfront.types.geo_restriction_type._serialize_xml(
         value["restriction_type"], el, "RestrictionType"
     )
     SubElement(el, "Quantity").text = str(value["quantity"])
     if "items" in value:
         import capo_cloudfront.types.location_list
 
-        capo_cloudfront.types.location_list.serialize_xml(value["items"], el, "Items")
+        capo_cloudfront.types.location_list._serialize_xml(value["items"], el, "Items")
 
 
-def deserialize_xml(el: Element) -> GeoRestriction:
+def _deserialize_xml(el: Element) -> GeoRestriction:
     out: GeoRestriction = {}  # type: ignore[typeddict-item]
     child_restriction_type = el.find("RestrictionType")
     if child_restriction_type is not None:
         import capo_cloudfront.types.geo_restriction_type
 
         out["restriction_type"] = (
-            capo_cloudfront.types.geo_restriction_type.deserialize_xml(
+            capo_cloudfront.types.geo_restriction_type._deserialize_xml(
                 child_restriction_type
             )
         )
@@ -62,5 +62,5 @@ def deserialize_xml(el: Element) -> GeoRestriction:
     if child_items is not None:
         import capo_cloudfront.types.location_list
 
-        out["items"] = capo_cloudfront.types.location_list.deserialize_xml(child_items)
+        out["items"] = capo_cloudfront.types.location_list._deserialize_xml(child_items)
     return out

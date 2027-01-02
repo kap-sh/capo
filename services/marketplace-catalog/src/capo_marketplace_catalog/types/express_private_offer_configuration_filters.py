@@ -26,13 +26,13 @@ class ExpressPrivateOfferConfigurationFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpressPrivateOfferConfigurationFilters) -> dict:
+def _serialize_json(value: ExpressPrivateOfferConfigurationFilters) -> dict:
     out: dict = {}
     if "entity_id" in value:
         import capo_marketplace_catalog.types.express_private_offer_configuration_entity_id_filter
 
         out["EntityId"] = (
-            capo_marketplace_catalog.types.express_private_offer_configuration_entity_id_filter.serialize_json(
+            capo_marketplace_catalog.types.express_private_offer_configuration_entity_id_filter._serialize_json(
                 value["entity_id"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ExpressPrivateOfferConfigurationFilters) -> dict:
         import capo_marketplace_catalog.types.express_private_offer_configuration_product_id_filter
 
         out["ProductId"] = (
-            capo_marketplace_catalog.types.express_private_offer_configuration_product_id_filter.serialize_json(
+            capo_marketplace_catalog.types.express_private_offer_configuration_product_id_filter._serialize_json(
                 value["product_id"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: ExpressPrivateOfferConfigurationFilters) -> dict:
         import capo_marketplace_catalog.types.express_private_offer_configuration_state_filter
 
         out["State"] = (
-            capo_marketplace_catalog.types.express_private_offer_configuration_state_filter.serialize_json(
+            capo_marketplace_catalog.types.express_private_offer_configuration_state_filter._serialize_json(
                 value["state"]
             )
         )

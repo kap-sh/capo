@@ -35,7 +35,7 @@ class WcdmaObj(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WcdmaObj) -> dict:
+def _serialize_json(value: WcdmaObj) -> dict:
     out: dict = {}
     out["Mcc"] = value["mcc"]
     out["Mnc"] = value["mnc"]
@@ -45,7 +45,7 @@ def serialize_json(value: WcdmaObj) -> dict:
     if "wcdma_local_id" in value:
         import capo_iot_wireless.types.wcdma_local_id
 
-        out["WcdmaLocalId"] = capo_iot_wireless.types.wcdma_local_id.serialize_json(
+        out["WcdmaLocalId"] = capo_iot_wireless.types.wcdma_local_id._serialize_json(
             value["wcdma_local_id"]
         )
     if "rscp" in value:
@@ -55,7 +55,7 @@ def serialize_json(value: WcdmaObj) -> dict:
     if "wcdma_nmr" in value:
         import capo_iot_wireless.types.wcdma_nmr_list
 
-        out["WcdmaNmr"] = capo_iot_wireless.types.wcdma_nmr_list.serialize_json(
+        out["WcdmaNmr"] = capo_iot_wireless.types.wcdma_nmr_list._serialize_json(
             value["wcdma_nmr"]
         )
     return out

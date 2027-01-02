@@ -18,7 +18,7 @@ class CreateCapacityManagerDataExportResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateCapacityManagerDataExportResult:
+def _deserialize_ec2_query(el: Element) -> CreateCapacityManagerDataExportResult:
     out: CreateCapacityManagerDataExportResult = {}  # type: ignore[typeddict-item]
     child_capacity_manager_data_export_id = el.find("capacityManagerDataExportId")
     if child_capacity_manager_data_export_id is not None:

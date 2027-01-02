@@ -62,7 +62,7 @@ class MediaCapturePipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaCapturePipeline:
+def _deserialize_json(data: dict) -> MediaCapturePipeline:
     out: MediaCapturePipeline = {}  # type: ignore[typeddict-item]
     if data.get("MediaPipelineId") is not None:
         out["media_pipeline_id"] = data["MediaPipelineId"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> MediaCapturePipeline:
         import capo_chime_sdk_media_pipelines.types.media_pipeline_source_type
 
         out["source_type"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_source_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_pipeline_source_type._deserialize_json(
                 data["SourceType"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> MediaCapturePipeline:
         import capo_chime_sdk_media_pipelines.types.media_pipeline_status
 
         out["status"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_status.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_pipeline_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> MediaCapturePipeline:
         import capo_chime_sdk_media_pipelines.types.media_pipeline_sink_type
 
         out["sink_type"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_sink_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_pipeline_sink_type._deserialize_json(
                 data["SinkType"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> MediaCapturePipeline:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> MediaCapturePipeline:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> MediaCapturePipeline:
         import capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration
 
         out["chime_sdk_meeting_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration._deserialize_json(
                 data["ChimeSdkMeetingConfiguration"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> MediaCapturePipeline:
         import capo_chime_sdk_media_pipelines.types.sse_aws_key_management_params
 
         out["sse_aws_key_management_params"] = (
-            capo_chime_sdk_media_pipelines.types.sse_aws_key_management_params.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.sse_aws_key_management_params._deserialize_json(
                 data["SseAwsKeyManagementParams"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> MediaCapturePipeline:
     return out
 
 
-def redact_sensitive(value: MediaCapturePipeline) -> dict[str, Any]:
+def _redact_sensitive(value: MediaCapturePipeline) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_arn" in value:
         out["source_arn"] = "*** Sensitive Data Redacted ***"
@@ -143,7 +143,7 @@ def redact_sensitive(value: MediaCapturePipeline) -> dict[str, Any]:
         import capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration
 
         out["chime_sdk_meeting_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.chime_sdk_meeting_configuration._redact_sensitive(
                 value["chime_sdk_meeting_configuration"]
             )
         )

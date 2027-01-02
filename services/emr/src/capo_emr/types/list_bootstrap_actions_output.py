@@ -17,13 +17,15 @@ class ListBootstrapActionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListBootstrapActionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListBootstrapActionsOutput:
     out: ListBootstrapActionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BootstrapActions") is not None:
         import capo_emr.types.command_list
 
-        out["bootstrap_actions"] = capo_emr.types.command_list.deserialize_aws_json_1_1(
-            data["BootstrapActions"]
+        out["bootstrap_actions"] = (
+            capo_emr.types.command_list._deserialize_aws_json_1_1(
+                data["BootstrapActions"]
+            )
         )
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]

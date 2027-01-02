@@ -21,13 +21,13 @@ class ManagedCapacityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedCapacityConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ManagedCapacityConfiguration) -> dict:
     out: dict = {}
     if "zero_capacity_strategy" in value:
         import capo_gamelift.types.zero_capacity_strategy
 
         out["ZeroCapacityStrategy"] = (
-            capo_gamelift.types.zero_capacity_strategy.serialize_aws_json_1_1(
+            capo_gamelift.types.zero_capacity_strategy._serialize_aws_json_1_1(
                 value["zero_capacity_strategy"]
             )
         )
@@ -38,13 +38,13 @@ def serialize_aws_json_1_1(value: ManagedCapacityConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedCapacityConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedCapacityConfiguration:
     out: ManagedCapacityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ZeroCapacityStrategy") is not None:
         import capo_gamelift.types.zero_capacity_strategy
 
         out["zero_capacity_strategy"] = (
-            capo_gamelift.types.zero_capacity_strategy.deserialize_aws_json_1_1(
+            capo_gamelift.types.zero_capacity_strategy._deserialize_aws_json_1_1(
                 data["ZeroCapacityStrategy"]
             )
         )
@@ -54,13 +54,13 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedCapacityConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ManagedCapacityConfiguration) -> dict:
+def _serialize_cbor(value: ManagedCapacityConfiguration) -> dict:
     out: dict = {}
     if "zero_capacity_strategy" in value:
         import capo_gamelift.types.zero_capacity_strategy
 
         out["ZeroCapacityStrategy"] = (
-            capo_gamelift.types.zero_capacity_strategy.serialize_cbor(
+            capo_gamelift.types.zero_capacity_strategy._serialize_cbor(
                 value["zero_capacity_strategy"]
             )
         )
@@ -71,13 +71,13 @@ def serialize_cbor(value: ManagedCapacityConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ManagedCapacityConfiguration:
+def _deserialize_cbor(data: dict) -> ManagedCapacityConfiguration:
     out: ManagedCapacityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ZeroCapacityStrategy") is not None:
         import capo_gamelift.types.zero_capacity_strategy
 
         out["zero_capacity_strategy"] = (
-            capo_gamelift.types.zero_capacity_strategy.deserialize_cbor(
+            capo_gamelift.types.zero_capacity_strategy._deserialize_cbor(
                 data["ZeroCapacityStrategy"]
             )
         )

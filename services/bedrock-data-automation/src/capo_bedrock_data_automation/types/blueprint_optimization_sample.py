@@ -18,30 +18,30 @@ class BlueprintOptimizationSample(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlueprintOptimizationSample) -> dict:
+def _serialize_json(value: BlueprintOptimizationSample) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.s3_object
 
-    out["assetS3Object"] = capo_bedrock_data_automation.types.s3_object.serialize_json(
+    out["assetS3Object"] = capo_bedrock_data_automation.types.s3_object._serialize_json(
         value["asset_s3_object"]
     )
     import capo_bedrock_data_automation.types.s3_object
 
     out["groundTruthS3Object"] = (
-        capo_bedrock_data_automation.types.s3_object.serialize_json(
+        capo_bedrock_data_automation.types.s3_object._serialize_json(
             value["ground_truth_s3_object"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> BlueprintOptimizationSample:
+def _deserialize_json(data: dict) -> BlueprintOptimizationSample:
     out: BlueprintOptimizationSample = {}  # type: ignore[typeddict-item]
     if data.get("assetS3Object") is not None:
         import capo_bedrock_data_automation.types.s3_object
 
         out["asset_s3_object"] = (
-            capo_bedrock_data_automation.types.s3_object.deserialize_json(
+            capo_bedrock_data_automation.types.s3_object._deserialize_json(
                 data["assetS3Object"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> BlueprintOptimizationSample:
         import capo_bedrock_data_automation.types.s3_object
 
         out["ground_truth_s3_object"] = (
-            capo_bedrock_data_automation.types.s3_object.deserialize_json(
+            capo_bedrock_data_automation.types.s3_object._deserialize_json(
                 data["groundTruthS3Object"]
             )
         )

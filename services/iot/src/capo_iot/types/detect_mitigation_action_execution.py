@@ -47,7 +47,7 @@ class DetectMitigationActionExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectMitigationActionExecution:
+def _deserialize_json(data: dict) -> DetectMitigationActionExecution:
     out: DetectMitigationActionExecution = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -60,20 +60,20 @@ def deserialize_json(data: dict) -> DetectMitigationActionExecution:
     if data.get("executionStartDate") is not None:
         import capo_iot.types.timestamp
 
-        out["execution_start_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["execution_start_date"] = capo_iot.types.timestamp._deserialize_json(
             data["executionStartDate"]
         )
     if data.get("executionEndDate") is not None:
         import capo_iot.types.timestamp
 
-        out["execution_end_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["execution_end_date"] = capo_iot.types.timestamp._deserialize_json(
             data["executionEndDate"]
         )
     if data.get("status") is not None:
         import capo_iot.types.detect_mitigation_action_execution_status
 
         out["status"] = (
-            capo_iot.types.detect_mitigation_action_execution_status.deserialize_json(
+            capo_iot.types.detect_mitigation_action_execution_status._deserialize_json(
                 data["status"]
             )
         )

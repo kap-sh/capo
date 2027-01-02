@@ -9,5 +9,5 @@ TargetDeviceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetDeviceStatus) -> str:
+def _serialize_json(value: TargetDeviceStatus) -> str:
     return value

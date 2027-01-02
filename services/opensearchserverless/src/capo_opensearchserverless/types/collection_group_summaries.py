@@ -11,7 +11,7 @@ CollectionGroupSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CollectionGroupSummaries:
+def _deserialize_aws_json_1_0(data: list) -> CollectionGroupSummaries:
     import capo_opensearchserverless.types.collection_group_summary
 
     out: CollectionGroupSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> CollectionGroupSummaries:
         if item is None:
             continue
         out.append(
-            capo_opensearchserverless.types.collection_group_summary.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_group_summary._deserialize_aws_json_1_0(
                 item
             )
         )

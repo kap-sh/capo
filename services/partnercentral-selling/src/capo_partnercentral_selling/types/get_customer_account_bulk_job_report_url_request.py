@@ -22,7 +22,7 @@ class GetCustomerAccountBulkJobReportUrlRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetCustomerAccountBulkJobReportUrlRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetCustomerAccountBulkJobReportUrlRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: GetCustomerAccountBulkJobReportUrlRequest) -> 
         import capo_partnercentral_selling.types.bulk_report_type
 
         out["ReportType"] = (
-            capo_partnercentral_selling.types.bulk_report_type.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_report_type._serialize_aws_json_1_0(
                 value["report_type"]
             )
         )

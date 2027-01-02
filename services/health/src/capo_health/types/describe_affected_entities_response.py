@@ -17,12 +17,12 @@ class DescribeAffectedEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAffectedEntitiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAffectedEntitiesResponse:
     out: DescribeAffectedEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:
         import capo_health.types.entity_list
 
-        out["entities"] = capo_health.types.entity_list.deserialize_aws_json_1_1(
+        out["entities"] = capo_health.types.entity_list._deserialize_aws_json_1_1(
             data["entities"]
         )
     if data.get("nextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAffectedEntitiesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAffectedEntitiesResponse:
+def _deserialize_cbor(data: dict) -> DescribeAffectedEntitiesResponse:
     out: DescribeAffectedEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:
         import capo_health.types.entity_list
 
-        out["entities"] = capo_health.types.entity_list.deserialize_cbor(
+        out["entities"] = capo_health.types.entity_list._deserialize_cbor(
             data["entities"]
         )
     if data.get("nextToken") is not None:

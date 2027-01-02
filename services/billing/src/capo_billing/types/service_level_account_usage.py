@@ -11,7 +11,7 @@ class ServiceLevelAccountUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ServiceLevelAccountUsage:
+def _deserialize_aws_json_1_0(data: dict) -> ServiceLevelAccountUsage:
     out: ServiceLevelAccountUsage = {}  # type: ignore[typeddict-item]
     if data.get("serviceCode") is not None:
         out["service_code"] = data["serviceCode"]

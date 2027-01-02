@@ -23,7 +23,7 @@ class CreateTopicRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTopicRequest) -> dict:
+def _serialize_json(value: CreateTopicRequest) -> dict:
     out: dict = {}
     if "topic_name" in value:
         out["topicName"] = value["topic_name"]

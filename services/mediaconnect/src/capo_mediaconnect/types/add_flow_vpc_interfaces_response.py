@@ -18,7 +18,7 @@ class AddFlowVpcInterfacesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddFlowVpcInterfacesResponse:
+def _deserialize_json(data: dict) -> AddFlowVpcInterfacesResponse:
     out: AddFlowVpcInterfacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:
         out["flow_arn"] = data["flowArn"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> AddFlowVpcInterfacesResponse:
         import capo_mediaconnect.types.__list_of_vpc_interface
 
         out["vpc_interfaces"] = (
-            capo_mediaconnect.types.__list_of_vpc_interface.deserialize_json(
+            capo_mediaconnect.types.__list_of_vpc_interface._deserialize_json(
                 data["vpcInterfaces"]
             )
         )

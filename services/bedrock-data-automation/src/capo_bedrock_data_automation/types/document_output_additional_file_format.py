@@ -13,22 +13,22 @@ class DocumentOutputAdditionalFileFormat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentOutputAdditionalFileFormat) -> dict:
+def _serialize_json(value: DocumentOutputAdditionalFileFormat) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.state
 
-    out["state"] = capo_bedrock_data_automation.types.state.serialize_json(
+    out["state"] = capo_bedrock_data_automation.types.state._serialize_json(
         value["state"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentOutputAdditionalFileFormat:
+def _deserialize_json(data: dict) -> DocumentOutputAdditionalFileFormat:
     out: DocumentOutputAdditionalFileFormat = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_bedrock_data_automation.types.state
 
-        out["state"] = capo_bedrock_data_automation.types.state.deserialize_json(
+        out["state"] = capo_bedrock_data_automation.types.state._deserialize_json(
             data["state"]
         )
     else:

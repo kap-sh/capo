@@ -16,13 +16,13 @@ class UpdateSMBLocalGroupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSMBLocalGroupsInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSMBLocalGroupsInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     import capo_storage_gateway.types.smb_local_groups
 
     out["SMBLocalGroups"] = (
-        capo_storage_gateway.types.smb_local_groups.serialize_aws_json_1_1(
+        capo_storage_gateway.types.smb_local_groups._serialize_aws_json_1_1(
             value["smb_local_groups"]
         )
     )

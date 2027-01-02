@@ -11,14 +11,14 @@ class IntegerRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegerRange) -> dict:
+def _serialize_json(value: IntegerRange) -> dict:
     out: dict = {}
     out["minimum"] = value["minimum"]
     out["maximum"] = value["maximum"]
     return out
 
 
-def deserialize_json(data: dict) -> IntegerRange:
+def _deserialize_json(data: dict) -> IntegerRange:
     out: IntegerRange = {}  # type: ignore[typeddict-item]
     if data.get("minimum") is not None:
         out["minimum"] = data["minimum"]

@@ -31,7 +31,7 @@ class VirtualMachineDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VirtualMachineDetails:
+def _deserialize_aws_json_1_0(data: dict) -> VirtualMachineDetails:
     out: VirtualMachineDetails = {}  # type: ignore[typeddict-item]
     if data.get("HostName") is not None:
         out["host_name"] = data["HostName"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> VirtualMachineDetails:
         import capo_backup_gateway.types.time
 
         out["last_backup_date"] = (
-            capo_backup_gateway.types.time.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.time._deserialize_aws_json_1_0(
                 data["LastBackupDate"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> VirtualMachineDetails:
         import capo_backup_gateway.types.vmware_tags
 
         out["vmware_tags"] = (
-            capo_backup_gateway.types.vmware_tags.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.vmware_tags._deserialize_aws_json_1_0(
                 data["VmwareTags"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> VirtualMachineDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VirtualMachineDetails:
+def _deserialize_cbor(data: dict) -> VirtualMachineDetails:
     out: VirtualMachineDetails = {}  # type: ignore[typeddict-item]
     if data.get("HostName") is not None:
         out["host_name"] = data["HostName"]
@@ -78,13 +78,13 @@ def deserialize_cbor(data: dict) -> VirtualMachineDetails:
     if data.get("LastBackupDate") is not None:
         import capo_backup_gateway.types.time
 
-        out["last_backup_date"] = capo_backup_gateway.types.time.deserialize_cbor(
+        out["last_backup_date"] = capo_backup_gateway.types.time._deserialize_cbor(
             data["LastBackupDate"]
         )
     if data.get("VmwareTags") is not None:
         import capo_backup_gateway.types.vmware_tags
 
-        out["vmware_tags"] = capo_backup_gateway.types.vmware_tags.deserialize_cbor(
+        out["vmware_tags"] = capo_backup_gateway.types.vmware_tags._deserialize_cbor(
             data["VmwareTags"]
         )
     return out

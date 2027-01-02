@@ -6,9 +6,9 @@ TelemetrySinkType: TypeAlias = Literal["KINESIS_DATA_STREAM",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetrySinkType) -> str:
+def _serialize_json(value: TelemetrySinkType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TelemetrySinkType:
+def _deserialize_json(data: str) -> TelemetrySinkType:
     return cast(TelemetrySinkType, data)

@@ -16,7 +16,7 @@ class DeviceRegistrationStateResourceTypeEventConfiguration(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: DeviceRegistrationStateResourceTypeEventConfiguration,
 ) -> dict:
     out: dict = {}
@@ -24,14 +24,14 @@ def serialize_json(
         import capo_iot_wireless.types.sidewalk_resource_type_event_configuration
 
         out["Sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_resource_type_event_configuration.serialize_json(
+            capo_iot_wireless.types.sidewalk_resource_type_event_configuration._serialize_json(
                 value["sidewalk"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> DeviceRegistrationStateResourceTypeEventConfiguration:
     out: DeviceRegistrationStateResourceTypeEventConfiguration = {}  # type: ignore[typeddict-item]
@@ -39,7 +39,7 @@ def deserialize_json(
         import capo_iot_wireless.types.sidewalk_resource_type_event_configuration
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_resource_type_event_configuration.deserialize_json(
+            capo_iot_wireless.types.sidewalk_resource_type_event_configuration._deserialize_json(
                 data["Sidewalk"]
             )
         )

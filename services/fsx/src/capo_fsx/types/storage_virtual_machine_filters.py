@@ -11,12 +11,12 @@ StorageVirtualMachineFilters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StorageVirtualMachineFilters) -> list:
+def _serialize_aws_json_1_1(value: StorageVirtualMachineFilters) -> list:
     import capo_fsx.types.storage_virtual_machine_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_fsx.types.storage_virtual_machine_filter.serialize_aws_json_1_1(item)
+            capo_fsx.types.storage_virtual_machine_filter._serialize_aws_json_1_1(item)
         )
     return out

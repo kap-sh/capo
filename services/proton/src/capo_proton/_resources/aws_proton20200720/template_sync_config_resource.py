@@ -83,7 +83,7 @@ class TemplateSyncConfigResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTemplateSyncConfig")
         )
         input_: capo_proton.types.create_template_sync_config_input.CreateTemplateSyncConfigInput = {
@@ -142,7 +142,7 @@ class TemplateSyncConfigResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTemplateSyncConfig")
         )
         input_: capo_proton.types.get_template_sync_config_input.GetTemplateSyncConfigInput = {
@@ -203,7 +203,7 @@ class TemplateSyncConfigResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTemplateSyncConfig")
         )
         input_: capo_proton.types.update_template_sync_config_input.UpdateTemplateSyncConfigInput = {
@@ -261,7 +261,7 @@ class TemplateSyncConfigResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTemplateSyncConfig")
         )
         input_: capo_proton.types.delete_template_sync_config_input.DeleteTemplateSyncConfigInput = {
@@ -328,7 +328,7 @@ class AsyncTemplateSyncConfigResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTemplateSyncConfig")
         )
         input_: capo_proton.types.create_template_sync_config_input.CreateTemplateSyncConfigInput = {
@@ -388,7 +388,7 @@ class AsyncTemplateSyncConfigResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTemplateSyncConfig")
         )
         input_: capo_proton.types.get_template_sync_config_input.GetTemplateSyncConfigInput = {
@@ -450,7 +450,7 @@ class AsyncTemplateSyncConfigResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTemplateSyncConfig")
         )
         input_: capo_proton.types.update_template_sync_config_input.UpdateTemplateSyncConfigInput = {
@@ -509,7 +509,7 @@ class AsyncTemplateSyncConfigResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTemplateSyncConfig")
         )
         input_: capo_proton.types.delete_template_sync_config_input.DeleteTemplateSyncConfigInput = {

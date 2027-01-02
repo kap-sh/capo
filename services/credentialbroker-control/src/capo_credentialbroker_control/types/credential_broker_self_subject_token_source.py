@@ -8,11 +8,11 @@ class CredentialBrokerSelfSubjectTokenSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialBrokerSelfSubjectTokenSource) -> dict:
+def _serialize_json(value: CredentialBrokerSelfSubjectTokenSource) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> CredentialBrokerSelfSubjectTokenSource:
+def _deserialize_json(data: dict) -> CredentialBrokerSelfSubjectTokenSource:
     out: CredentialBrokerSelfSubjectTokenSource = {}  # type: ignore[typeddict-item]
     return out

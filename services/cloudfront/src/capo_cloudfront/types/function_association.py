@@ -19,15 +19,17 @@ class FunctionAssociation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: FunctionAssociation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: FunctionAssociation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "FunctionARN").text = str(value["function_arn"])
     import capo_cloudfront.types.event_type
 
-    capo_cloudfront.types.event_type.serialize_xml(value["event_type"], el, "EventType")
+    capo_cloudfront.types.event_type._serialize_xml(
+        value["event_type"], el, "EventType"
+    )
 
 
-def deserialize_xml(el: Element) -> FunctionAssociation:
+def _deserialize_xml(el: Element) -> FunctionAssociation:
     out: FunctionAssociation = {}  # type: ignore[typeddict-item]
     child_function_arn = el.find("FunctionARN")
     if child_function_arn is not None:
@@ -38,7 +40,7 @@ def deserialize_xml(el: Element) -> FunctionAssociation:
     if child_event_type is not None:
         import capo_cloudfront.types.event_type
 
-        out["event_type"] = capo_cloudfront.types.event_type.deserialize_xml(
+        out["event_type"] = capo_cloudfront.types.event_type._deserialize_xml(
             child_event_type
         )
     else:

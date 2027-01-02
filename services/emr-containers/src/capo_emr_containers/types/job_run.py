@@ -77,7 +77,7 @@ class JobRun(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobRun:
+def _deserialize_json(data: dict) -> JobRun:
     out: JobRun = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> JobRun:
     if data.get("state") is not None:
         import capo_emr_containers.types.job_run_state
 
-        out["state"] = capo_emr_containers.types.job_run_state.deserialize_json(
+        out["state"] = capo_emr_containers.types.job_run_state._deserialize_json(
             data["state"]
         )
     if data.get("clientToken") is not None:
@@ -103,20 +103,20 @@ def deserialize_json(data: dict) -> JobRun:
         import capo_emr_containers.types.configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_containers.types.configuration_overrides.deserialize_json(
+            capo_emr_containers.types.configuration_overrides._deserialize_json(
                 data["configurationOverrides"]
             )
         )
     if data.get("jobDriver") is not None:
         import capo_emr_containers.types.job_driver
 
-        out["job_driver"] = capo_emr_containers.types.job_driver.deserialize_json(
+        out["job_driver"] = capo_emr_containers.types.job_driver._deserialize_json(
             data["jobDriver"]
         )
     if data.get("createdAt") is not None:
         import capo_emr_containers.types.date
 
-        out["created_at"] = capo_emr_containers.types.date.deserialize_json(
+        out["created_at"] = capo_emr_containers.types.date._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> JobRun:
     if data.get("finishedAt") is not None:
         import capo_emr_containers.types.date
 
-        out["finished_at"] = capo_emr_containers.types.date.deserialize_json(
+        out["finished_at"] = capo_emr_containers.types.date._deserialize_json(
             data["finishedAt"]
         )
     if data.get("stateDetails") is not None:
@@ -133,19 +133,19 @@ def deserialize_json(data: dict) -> JobRun:
         import capo_emr_containers.types.failure_reason
 
         out["failure_reason"] = (
-            capo_emr_containers.types.failure_reason.deserialize_json(
+            capo_emr_containers.types.failure_reason._deserialize_json(
                 data["failureReason"]
             )
         )
     if data.get("tags") is not None:
         import capo_emr_containers.types.tag_map
 
-        out["tags"] = capo_emr_containers.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_emr_containers.types.tag_map._deserialize_json(data["tags"])
     if data.get("retryPolicyConfiguration") is not None:
         import capo_emr_containers.types.retry_policy_configuration
 
         out["retry_policy_configuration"] = (
-            capo_emr_containers.types.retry_policy_configuration.deserialize_json(
+            capo_emr_containers.types.retry_policy_configuration._deserialize_json(
                 data["retryPolicyConfiguration"]
             )
         )
@@ -153,27 +153,27 @@ def deserialize_json(data: dict) -> JobRun:
         import capo_emr_containers.types.retry_policy_execution
 
         out["retry_policy_execution"] = (
-            capo_emr_containers.types.retry_policy_execution.deserialize_json(
+            capo_emr_containers.types.retry_policy_execution._deserialize_json(
                 data["retryPolicyExecution"]
             )
         )
     return out
 
 
-def redact_sensitive(value: JobRun) -> dict[str, Any]:
+def _redact_sensitive(value: JobRun) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration_overrides" in value:
         import capo_emr_containers.types.configuration_overrides
 
         out["configuration_overrides"] = (
-            capo_emr_containers.types.configuration_overrides.redact_sensitive(
+            capo_emr_containers.types.configuration_overrides._redact_sensitive(
                 value["configuration_overrides"]
             )
         )
     if "job_driver" in value:
         import capo_emr_containers.types.job_driver
 
-        out["job_driver"] = capo_emr_containers.types.job_driver.redact_sensitive(
+        out["job_driver"] = capo_emr_containers.types.job_driver._redact_sensitive(
             value["job_driver"]
         )
     return out

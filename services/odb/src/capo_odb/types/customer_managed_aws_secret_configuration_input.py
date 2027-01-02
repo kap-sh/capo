@@ -20,7 +20,7 @@ class CustomerManagedAwsSecretConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerManagedAwsSecretConfigurationInput) -> dict:
+def _serialize_aws_json_1_0(value: CustomerManagedAwsSecretConfigurationInput) -> dict:
     out: dict = {}
     if "secret_id" in value:
         out["secretId"] = value["secret_id"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_0(value: CustomerManagedAwsSecretConfigurationInput) ->
     if "external_id_type" in value:
         import capo_odb.types.external_id_type
 
-        out["externalIdType"] = capo_odb.types.external_id_type.serialize_aws_json_1_0(
+        out["externalIdType"] = capo_odb.types.external_id_type._serialize_aws_json_1_0(
             value["external_id_type"]
         )
     return out

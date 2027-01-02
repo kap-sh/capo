@@ -18,7 +18,7 @@ class InitializeServiceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InitializeServiceInput) -> dict:
+def _serialize_aws_json_1_0(value: InitializeServiceInput) -> dict:
     out: dict = {}
     if "oci_identity_domain" in value:
         out["ociIdentityDomain"] = value["oci_identity_domain"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_0(value: InitializeServiceInput) -> dict:
         import capo_odb.types.access
 
         out["autonomousDatabaseOciAwsSecretsManagerIntegration"] = (
-            capo_odb.types.access.serialize_aws_json_1_0(
+            capo_odb.types.access._serialize_aws_json_1_0(
                 value["autonomous_database_oci_aws_secrets_manager_integration"]
             )
         )

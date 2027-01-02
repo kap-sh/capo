@@ -89,7 +89,7 @@ class LandingZoneResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateLandingZone")
         )
         input_: capo_controltower.types.create_landing_zone_input.CreateLandingZoneInput = {
@@ -144,7 +144,7 @@ class LandingZoneResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLandingZone")
         )
         input_: capo_controltower.types.get_landing_zone_input.GetLandingZoneInput = {
@@ -202,7 +202,7 @@ class LandingZoneResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLandingZone")
         )
         input_: capo_controltower.types.update_landing_zone_input.UpdateLandingZoneInput = {
@@ -257,7 +257,7 @@ class LandingZoneResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLandingZone")
         )
         input_: capo_controltower.types.delete_landing_zone_input.DeleteLandingZoneInput = {
@@ -309,7 +309,7 @@ class LandingZoneResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLandingZones")
         )
         input_: capo_controltower.types.list_landing_zones_input.ListLandingZonesInput = {}
@@ -361,7 +361,7 @@ class LandingZoneResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ResetLandingZone")
         )
         input_: capo_controltower.types.reset_landing_zone_input.ResetLandingZoneInput = {
@@ -424,7 +424,7 @@ class AsyncLandingZoneResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateLandingZone")
         )
         input_: capo_controltower.types.create_landing_zone_input.CreateLandingZoneInput = {
@@ -480,7 +480,7 @@ class AsyncLandingZoneResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLandingZone")
         )
         input_: capo_controltower.types.get_landing_zone_input.GetLandingZoneInput = {
@@ -539,7 +539,7 @@ class AsyncLandingZoneResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLandingZone")
         )
         input_: capo_controltower.types.update_landing_zone_input.UpdateLandingZoneInput = {
@@ -595,7 +595,7 @@ class AsyncLandingZoneResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLandingZone")
         )
         input_: capo_controltower.types.delete_landing_zone_input.DeleteLandingZoneInput = {
@@ -648,7 +648,7 @@ class AsyncLandingZoneResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLandingZones")
         )
         input_: capo_controltower.types.list_landing_zones_input.ListLandingZonesInput = {}
@@ -701,7 +701,7 @@ class AsyncLandingZoneResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ResetLandingZone")
         )
         input_: capo_controltower.types.reset_landing_zone_input.ResetLandingZoneInput = {

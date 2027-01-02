@@ -25,7 +25,7 @@ class ListStorageLensConfigurationEntry(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListStorageLensConfigurationEntry:
+def _deserialize_xml(el: Element) -> ListStorageLensConfigurationEntry:
     out: ListStorageLensConfigurationEntry = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:

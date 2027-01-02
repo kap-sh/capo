@@ -13,20 +13,20 @@ StackSetOperationResultSummaries: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackSetOperationResultSummaries:
+def _deserialize_query(el: Element) -> StackSetOperationResultSummaries:
     import capo_cloudformation.types.stack_set_operation_result_summary
 
     out: StackSetOperationResultSummaries = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudformation.types.stack_set_operation_result_summary.deserialize_query(
+            capo_cloudformation.types.stack_set_operation_result_summary._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> StackSetOperationResultSummaries:
     import capo_cloudformation.types.stack_set_operation_result_summary
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: StackSetOperationResultSummaries = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudformation.types.stack_set_operation_result_summary.deserialize_query(
+            capo_cloudformation.types.stack_set_operation_result_summary._deserialize_query(
                 child
             )
         )

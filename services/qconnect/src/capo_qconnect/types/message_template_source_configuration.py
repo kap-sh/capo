@@ -21,7 +21,7 @@ MessageTemplateSourceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateSourceConfiguration) -> dict:
+def _serialize_json(value: MessageTemplateSourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MessageTemplateSourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: MessageTemplateSourceConfiguration) -> dict:
         import capo_qconnect.types.whats_app_message_template_source_configuration
 
         return {
-            "whatsApp": capo_qconnect.types.whats_app_message_template_source_configuration.serialize_json(
+            "whatsApp": capo_qconnect.types.whats_app_message_template_source_configuration._serialize_json(
                 value["whatsApp"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: MessageTemplateSourceConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> MessageTemplateSourceConfiguration:
+def _deserialize_json(data: dict) -> MessageTemplateSourceConfiguration:
     if data.get("whatsApp") is not None:
         import capo_qconnect.types.whats_app_message_template_source_configuration
 
         return {
-            "whatsApp": capo_qconnect.types.whats_app_message_template_source_configuration.deserialize_json(
+            "whatsApp": capo_qconnect.types.whats_app_message_template_source_configuration._deserialize_json(
                 data["whatsApp"]
             )
         }

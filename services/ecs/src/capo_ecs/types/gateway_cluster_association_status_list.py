@@ -11,13 +11,13 @@ GatewayClusterAssociationStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayClusterAssociationStatusList) -> list:
+def _serialize_aws_json_1_1(value: GatewayClusterAssociationStatusList) -> list:
     import capo_ecs.types.gateway_cluster_association_status
 
     out: list = []
     for item in value:
         out.append(
-            capo_ecs.types.gateway_cluster_association_status.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_cluster_association_status._serialize_aws_json_1_1(
                 item
             )
         )

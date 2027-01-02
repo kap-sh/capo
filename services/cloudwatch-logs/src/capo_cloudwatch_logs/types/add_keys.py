@@ -14,23 +14,23 @@ class AddKeys(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddKeys) -> dict:
+def _serialize_aws_json_1_1(value: AddKeys) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.add_key_entries
 
-    out["entries"] = capo_cloudwatch_logs.types.add_key_entries.serialize_aws_json_1_1(
+    out["entries"] = capo_cloudwatch_logs.types.add_key_entries._serialize_aws_json_1_1(
         value["entries"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AddKeys:
+def _deserialize_aws_json_1_1(data: dict) -> AddKeys:
     out: AddKeys = {}  # type: ignore[typeddict-item]
     if data.get("entries") is not None:
         import capo_cloudwatch_logs.types.add_key_entries
 
         out["entries"] = (
-            capo_cloudwatch_logs.types.add_key_entries.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.add_key_entries._deserialize_aws_json_1_1(
                 data["entries"]
             )
         )

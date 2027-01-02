@@ -16,26 +16,26 @@ class TranscriptSourceSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscriptSourceSetting) -> dict:
+def _serialize_json(value: TranscriptSourceSetting) -> dict:
     out: dict = {}
     if "s3_bucket_transcript_source" in value:
         import capo_lex_models_v2.types.s3_bucket_transcript_source
 
         out["s3BucketTranscriptSource"] = (
-            capo_lex_models_v2.types.s3_bucket_transcript_source.serialize_json(
+            capo_lex_models_v2.types.s3_bucket_transcript_source._serialize_json(
                 value["s3_bucket_transcript_source"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TranscriptSourceSetting:
+def _deserialize_json(data: dict) -> TranscriptSourceSetting:
     out: TranscriptSourceSetting = {}  # type: ignore[typeddict-item]
     if data.get("s3BucketTranscriptSource") is not None:
         import capo_lex_models_v2.types.s3_bucket_transcript_source
 
         out["s3_bucket_transcript_source"] = (
-            capo_lex_models_v2.types.s3_bucket_transcript_source.deserialize_json(
+            capo_lex_models_v2.types.s3_bucket_transcript_source._deserialize_json(
                 data["s3BucketTranscriptSource"]
             )
         )

@@ -33,7 +33,7 @@ class CreateMLModelInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMLModelInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateMLModelInput) -> dict:
     out: dict = {}
     out["MLModelId"] = value["ml_model_id"]
     if "ml_model_name" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: CreateMLModelInput) -> dict:
     import capo_machine_learning.types.ml_model_type
 
     out["MLModelType"] = (
-        capo_machine_learning.types.ml_model_type.serialize_aws_json_1_1(
+        capo_machine_learning.types.ml_model_type._serialize_aws_json_1_1(
             value["ml_model_type"]
         )
     )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: CreateMLModelInput) -> dict:
         import capo_machine_learning.types.training_parameters
 
         out["Parameters"] = (
-            capo_machine_learning.types.training_parameters.serialize_aws_json_1_1(
+            capo_machine_learning.types.training_parameters._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )

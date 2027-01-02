@@ -23,7 +23,7 @@ class LinkedService(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> LinkedService:
+def _deserialize_xml(el: Element) -> LinkedService:
     out: LinkedService = {}  # type: ignore[typeddict-item]
     child_service_principal = el.find("ServicePrincipal")
     if child_service_principal is not None:

@@ -11,7 +11,7 @@ SessionsListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SessionsListType:
+def _deserialize_aws_json_1_1(data: list) -> SessionsListType:
     import capo_cognito_identity_provider.types.session_description_type
 
     out: SessionsListType = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> SessionsListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.session_description_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.session_description_type._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: SessionsListType) -> list[Any]:
+def _redact_sensitive(value: SessionsListType) -> list[Any]:
     import capo_cognito_identity_provider.types.session_description_type
 
     return [
-        capo_cognito_identity_provider.types.session_description_type.redact_sensitive(
+        capo_cognito_identity_provider.types.session_description_type._redact_sensitive(
             item
         )
         for item in value

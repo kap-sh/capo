@@ -14,19 +14,19 @@ class Month(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Month) -> dict:
+def _serialize_aws_json_1_0(value: Month) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_odb.types.month_name
 
-        out["name"] = capo_odb.types.month_name.serialize_aws_json_1_0(value["name"])
+        out["name"] = capo_odb.types.month_name._serialize_aws_json_1_0(value["name"])
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Month:
+def _deserialize_aws_json_1_0(data: dict) -> Month:
     out: Month = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_odb.types.month_name
 
-        out["name"] = capo_odb.types.month_name.deserialize_aws_json_1_0(data["name"])
+        out["name"] = capo_odb.types.month_name._deserialize_aws_json_1_0(data["name"])
     return out

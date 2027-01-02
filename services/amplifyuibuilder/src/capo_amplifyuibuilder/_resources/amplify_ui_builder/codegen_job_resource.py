@@ -81,7 +81,7 @@ class CodegenJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartCodegenJob")
         )
         input_: capo_amplifyuibuilder.types.start_codegen_job_request.StartCodegenJobRequest = {
@@ -138,7 +138,7 @@ class CodegenJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCodegenJob")
         )
         input_: capo_amplifyuibuilder.types.get_codegen_job_request.GetCodegenJobRequest = {
@@ -197,7 +197,7 @@ class CodegenJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCodegenJobs")
         )
         input_: capo_amplifyuibuilder.types.list_codegen_jobs_request.ListCodegenJobsRequest = {
@@ -263,7 +263,7 @@ class AsyncCodegenJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartCodegenJob")
         )
         input_: capo_amplifyuibuilder.types.start_codegen_job_request.StartCodegenJobRequest = {
@@ -321,7 +321,7 @@ class AsyncCodegenJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCodegenJob")
         )
         input_: capo_amplifyuibuilder.types.get_codegen_job_request.GetCodegenJobRequest = {
@@ -381,7 +381,7 @@ class AsyncCodegenJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCodegenJobs")
         )
         input_: capo_amplifyuibuilder.types.list_codegen_jobs_request.ListCodegenJobsRequest = {

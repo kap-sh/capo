@@ -23,7 +23,7 @@ class UtteranceBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UtteranceBotResponse:
+def _deserialize_json(data: dict) -> UtteranceBotResponse:
     out: UtteranceBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         out["content"] = data["content"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> UtteranceBotResponse:
         import capo_lex_models_v2.types.utterance_content_type
 
         out["content_type"] = (
-            capo_lex_models_v2.types.utterance_content_type.deserialize_json(
+            capo_lex_models_v2.types.utterance_content_type._deserialize_json(
                 data["contentType"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> UtteranceBotResponse:
         import capo_lex_models_v2.types.image_response_card
 
         out["image_response_card"] = (
-            capo_lex_models_v2.types.image_response_card.deserialize_json(
+            capo_lex_models_v2.types.image_response_card._deserialize_json(
                 data["imageResponseCard"]
             )
         )

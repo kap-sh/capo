@@ -19,13 +19,13 @@ class DeploymentWaitInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeploymentWaitInfo:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentWaitInfo:
     out: DeploymentWaitInfo = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
         import capo_codedeploy.types.deployment_wait_reason
 
         out["reason"] = (
-            capo_codedeploy.types.deployment_wait_reason.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_wait_reason._deserialize_aws_json_1_1(
                 data["reason"]
             )
         )
@@ -41,12 +41,12 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentWaitInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeploymentWaitInfo:
+def _deserialize_cbor(data: dict) -> DeploymentWaitInfo:
     out: DeploymentWaitInfo = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
         import capo_codedeploy.types.deployment_wait_reason
 
-        out["reason"] = capo_codedeploy.types.deployment_wait_reason.deserialize_cbor(
+        out["reason"] = capo_codedeploy.types.deployment_wait_reason._deserialize_cbor(
             data["reason"]
         )
     else:

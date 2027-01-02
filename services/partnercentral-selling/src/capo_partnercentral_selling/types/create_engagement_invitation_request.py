@@ -25,7 +25,7 @@ class CreateEngagementInvitationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEngagementInvitationRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateEngagementInvitationRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["ClientToken"] = value["client_token"]
@@ -33,20 +33,20 @@ def serialize_aws_json_1_0(value: CreateEngagementInvitationRequest) -> dict:
     import capo_partnercentral_selling.types.invitation
 
     out["Invitation"] = (
-        capo_partnercentral_selling.types.invitation.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.invitation._serialize_aws_json_1_0(
             value["invitation"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CreateEngagementInvitationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEngagementInvitationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invitation" in value:
         import capo_partnercentral_selling.types.invitation
 
         out["invitation"] = (
-            capo_partnercentral_selling.types.invitation.redact_sensitive(
+            capo_partnercentral_selling.types.invitation._redact_sensitive(
                 value["invitation"]
             )
         )

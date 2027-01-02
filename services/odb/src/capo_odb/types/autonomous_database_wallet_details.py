@@ -25,13 +25,13 @@ class AutonomousDatabaseWalletDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseWalletDetails:
+def _deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseWalletDetails:
     out: AutonomousDatabaseWalletDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_odb.types.autonomous_database_wallet_status
 
         out["status"] = (
-            capo_odb.types.autonomous_database_wallet_status.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_wallet_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseWalletDetails:
         import capo_odb.types.wallet_password_source_summary
 
         out["password_source_summary"] = (
-            capo_odb.types.wallet_password_source_summary.deserialize_aws_json_1_0(
+            capo_odb.types.wallet_password_source_summary._deserialize_aws_json_1_0(
                 data["passwordSourceSummary"]
             )
         )

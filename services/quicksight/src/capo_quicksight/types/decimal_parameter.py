@@ -17,18 +17,18 @@ class DecimalParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecimalParameter) -> dict:
+def _serialize_json(value: DecimalParameter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_quicksight.types.sensitive_double_list
 
-    out["Values"] = capo_quicksight.types.sensitive_double_list.serialize_json(
+    out["Values"] = capo_quicksight.types.sensitive_double_list._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DecimalParameter:
+def _deserialize_json(data: dict) -> DecimalParameter:
     out: DecimalParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> DecimalParameter:
     if data.get("Values") is not None:
         import capo_quicksight.types.sensitive_double_list
 
-        out["values"] = capo_quicksight.types.sensitive_double_list.deserialize_json(
+        out["values"] = capo_quicksight.types.sensitive_double_list._deserialize_json(
             data["Values"]
         )
     else:
@@ -45,12 +45,12 @@ def deserialize_json(data: dict) -> DecimalParameter:
     return out
 
 
-def redact_sensitive(value: DecimalParameter) -> dict[str, Any]:
+def _redact_sensitive(value: DecimalParameter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_quicksight.types.sensitive_double_list
 
-        out["values"] = capo_quicksight.types.sensitive_double_list.redact_sensitive(
+        out["values"] = capo_quicksight.types.sensitive_double_list._redact_sensitive(
             value["values"]
         )
     return out

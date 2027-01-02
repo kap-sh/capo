@@ -20,7 +20,7 @@ class StartScreenSharingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartScreenSharingRequest) -> dict:
+def _serialize_json(value: StartScreenSharingRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]

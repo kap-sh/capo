@@ -14,7 +14,7 @@ class GetCompositionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCompositionRequest) -> dict:
+def _serialize_json(value: GetCompositionRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

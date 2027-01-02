@@ -13,23 +13,23 @@ LaunchConfigurations: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LaunchConfigurations:
+def _deserialize_query(el: Element) -> LaunchConfigurations:
     import capo_auto_scaling.types.launch_configuration
 
     out: LaunchConfigurations = []
     for child in el.findall("member"):
         out.append(
-            capo_auto_scaling.types.launch_configuration.deserialize_query(child)
+            capo_auto_scaling.types.launch_configuration._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> LaunchConfigurations:
+def _deserialize_query_flat(parent: Element, tag: str) -> LaunchConfigurations:
     import capo_auto_scaling.types.launch_configuration
 
     out: LaunchConfigurations = []
     for child in parent.findall(tag):
         out.append(
-            capo_auto_scaling.types.launch_configuration.deserialize_query(child)
+            capo_auto_scaling.types.launch_configuration._deserialize_query(child)
         )
     return out

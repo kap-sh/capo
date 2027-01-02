@@ -13,20 +13,20 @@ HealthCheckPathDestinationResponseList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> HealthCheckPathDestinationResponseList:
+def _deserialize_ec2_query(el: Element) -> HealthCheckPathDestinationResponseList:
     import capo_ec2.types.health_check_path_destination_response_object
 
     out: HealthCheckPathDestinationResponseList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.health_check_path_destination_response_object.deserialize_ec2_query(
+            capo_ec2.types.health_check_path_destination_response_object._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> HealthCheckPathDestinationResponseList:
     import capo_ec2.types.health_check_path_destination_response_object
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: HealthCheckPathDestinationResponseList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.health_check_path_destination_response_object.deserialize_ec2_query(
+            capo_ec2.types.health_check_path_destination_response_object._deserialize_ec2_query(
                 child
             )
         )

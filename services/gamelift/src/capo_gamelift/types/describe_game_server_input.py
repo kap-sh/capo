@@ -19,7 +19,7 @@ class DescribeGameServerInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeGameServerInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeGameServerInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: DescribeGameServerInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeGameServerInput) -> dict:
+def _serialize_cbor(value: DescribeGameServerInput) -> dict:
     out: dict = {}
     if "game_server_group_name" in value:
         out["GameServerGroupName"] = value["game_server_group_name"]

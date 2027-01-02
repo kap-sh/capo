@@ -69,12 +69,12 @@ class Integration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Integration:
+def _deserialize_json(data: dict) -> Integration:
     out: Integration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_api_gateway.types.integration_type
 
-        out["type"] = capo_api_gateway.types.integration_type.deserialize_json(
+        out["type"] = capo_api_gateway.types.integration_type._deserialize_json(
             data["type"]
         )
     if data.get("httpMethod") is not None:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> Integration:
         import capo_api_gateway.types.connection_type
 
         out["connection_type"] = (
-            capo_api_gateway.types.connection_type.deserialize_json(
+            capo_api_gateway.types.connection_type._deserialize_json(
                 data["connectionType"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> Integration:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["request_parameters"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_string._deserialize_json(
                 data["requestParameters"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> Integration:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["request_templates"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_string._deserialize_json(
                 data["requestTemplates"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> Integration:
         import capo_api_gateway.types.content_handling_strategy
 
         out["content_handling"] = (
-            capo_api_gateway.types.content_handling_strategy.deserialize_json(
+            capo_api_gateway.types.content_handling_strategy._deserialize_json(
                 data["contentHandling"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> Integration:
         import capo_api_gateway.types.list_of_string
 
         out["cache_key_parameters"] = (
-            capo_api_gateway.types.list_of_string.deserialize_json(
+            capo_api_gateway.types.list_of_string._deserialize_json(
                 data["cacheKeyParameters"]
             )
         )
@@ -137,21 +137,21 @@ def deserialize_json(data: dict) -> Integration:
         import capo_api_gateway.types.map_of_integration_response
 
         out["integration_responses"] = (
-            capo_api_gateway.types.map_of_integration_response.deserialize_json(
+            capo_api_gateway.types.map_of_integration_response._deserialize_json(
                 data["integrationResponses"]
             )
         )
     if data.get("tlsConfig") is not None:
         import capo_api_gateway.types.tls_config
 
-        out["tls_config"] = capo_api_gateway.types.tls_config.deserialize_json(
+        out["tls_config"] = capo_api_gateway.types.tls_config._deserialize_json(
             data["tlsConfig"]
         )
     if data.get("responseTransferMode") is not None:
         import capo_api_gateway.types.response_transfer_mode
 
         out["response_transfer_mode"] = (
-            capo_api_gateway.types.response_transfer_mode.deserialize_json(
+            capo_api_gateway.types.response_transfer_mode._deserialize_json(
                 data["responseTransferMode"]
             )
         )

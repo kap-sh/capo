@@ -20,7 +20,7 @@ class GetRelationshipRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRelationshipRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetRelationshipRequest) -> dict:
     out: dict = {}
     out["catalog"] = value["catalog"]
     out["programManagementAccountIdentifier"] = value[

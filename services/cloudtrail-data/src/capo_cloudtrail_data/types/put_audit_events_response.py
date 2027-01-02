@@ -19,13 +19,13 @@ class PutAuditEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutAuditEventsResponse:
+def _deserialize_json(data: dict) -> PutAuditEventsResponse:
     out: PutAuditEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("successful") is not None:
         import capo_cloudtrail_data.types.audit_event_result_entries
 
         out["successful"] = (
-            capo_cloudtrail_data.types.audit_event_result_entries.deserialize_json(
+            capo_cloudtrail_data.types.audit_event_result_entries._deserialize_json(
                 data["successful"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> PutAuditEventsResponse:
         import capo_cloudtrail_data.types.result_error_entries
 
         out["failed"] = (
-            capo_cloudtrail_data.types.result_error_entries.deserialize_json(
+            capo_cloudtrail_data.types.result_error_entries._deserialize_json(
                 data["failed"]
             )
         )

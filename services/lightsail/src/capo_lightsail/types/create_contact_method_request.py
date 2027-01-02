@@ -20,18 +20,18 @@ class CreateContactMethodRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateContactMethodRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateContactMethodRequest) -> dict:
     out: dict = {}
     import capo_lightsail.types.contact_protocol
 
-    out["protocol"] = capo_lightsail.types.contact_protocol.serialize_aws_json_1_1(
+    out["protocol"] = capo_lightsail.types.contact_protocol._serialize_aws_json_1_1(
         value["protocol"]
     )
     out["contactEndpoint"] = value["contact_endpoint"]
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

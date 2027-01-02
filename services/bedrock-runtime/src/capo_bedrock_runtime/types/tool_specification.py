@@ -24,14 +24,14 @@ class ToolSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolSpecification) -> dict:
+def _serialize_json(value: ToolSpecification) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_bedrock_runtime.types.tool_input_schema
 
-    out["inputSchema"] = capo_bedrock_runtime.types.tool_input_schema.serialize_json(
+    out["inputSchema"] = capo_bedrock_runtime.types.tool_input_schema._serialize_json(
         value["input_schema"]
     )
     if "strict" in value:

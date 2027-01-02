@@ -14,7 +14,7 @@ class MeshStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MeshStatus:
+def _deserialize_json(data: dict) -> MeshStatus:
     out: MeshStatus = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]

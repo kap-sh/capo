@@ -36,7 +36,7 @@ class PipelineDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PipelineDetail:
+def _deserialize_json(data: dict) -> PipelineDetail:
     out: PipelineDetail = {}  # type: ignore[typeddict-item]
     if data.get("activeInputAttachmentName") is not None:
         out["active_input_attachment_name"] = data["activeInputAttachmentName"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> PipelineDetail:
         import capo_medialive.types.channel_engine_version_response
 
         out["channel_engine_version"] = (
-            capo_medialive.types.channel_engine_version_response.deserialize_json(
+            capo_medialive.types.channel_engine_version_response._deserialize_json(
                 data["channelEngineVersion"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> PipelineDetail:
         import capo_medialive.types.media_connect_router_output_connections
 
         out["media_connect_router_output_connection_map"] = (
-            capo_medialive.types.media_connect_router_output_connections.deserialize_json(
+            capo_medialive.types.media_connect_router_output_connections._deserialize_json(
                 data["mediaConnectRouterOutputConnectionMap"]
             )
         )

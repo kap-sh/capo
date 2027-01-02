@@ -17,12 +17,12 @@ class ListQueriesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListQueriesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListQueriesResponse:
     out: ListQueriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Queries") is not None:
         import capo_cloudtrail.types.queries
 
-        out["queries"] = capo_cloudtrail.types.queries.deserialize_aws_json_1_1(
+        out["queries"] = capo_cloudtrail.types.queries._deserialize_aws_json_1_1(
             data["Queries"]
         )
     if data.get("NextToken") is not None:

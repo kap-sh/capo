@@ -32,7 +32,7 @@ class PutRegistrationFieldValueRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutRegistrationFieldValueRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutRegistrationFieldValueRequest) -> dict:
     out: dict = {}
     out["RegistrationId"] = value["registration_id"]
     out["FieldPath"] = value["field_path"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: PutRegistrationFieldValueRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.select_choice_list
 
         out["SelectChoices"] = (
-            capo_pinpoint_sms_voice_v2.types.select_choice_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.select_choice_list._serialize_aws_json_1_0(
                 value["select_choices"]
             )
         )

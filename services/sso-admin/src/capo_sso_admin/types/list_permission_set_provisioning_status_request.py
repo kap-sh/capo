@@ -25,7 +25,7 @@ class ListPermissionSetProvisioningStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPermissionSetProvisioningStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPermissionSetProvisioningStatusRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     if "max_results" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ListPermissionSetProvisioningStatusRequest) ->
         import capo_sso_admin.types.operation_status_filter
 
         out["Filter"] = (
-            capo_sso_admin.types.operation_status_filter.serialize_aws_json_1_1(
+            capo_sso_admin.types.operation_status_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )

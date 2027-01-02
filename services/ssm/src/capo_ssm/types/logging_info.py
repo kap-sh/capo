@@ -20,7 +20,7 @@ class LoggingInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoggingInfo) -> dict:
+def _serialize_aws_json_1_1(value: LoggingInfo) -> dict:
     out: dict = {}
     out["S3BucketName"] = value["s3_bucket_name"]
     if "s3_key_prefix" in value:
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: LoggingInfo) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LoggingInfo:
+def _deserialize_aws_json_1_1(data: dict) -> LoggingInfo:
     out: LoggingInfo = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketName") is not None:
         out["s3_bucket_name"] = data["S3BucketName"]

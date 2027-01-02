@@ -11,12 +11,12 @@ EvaluationTaskTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluationTaskTypes:
+def _deserialize_json(data: list) -> EvaluationTaskTypes:
     import capo_bedrock.types.evaluation_task_type
 
     out: EvaluationTaskTypes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.evaluation_task_type.deserialize_json(item))
+        out.append(capo_bedrock.types.evaluation_task_type._deserialize_json(item))
     return out

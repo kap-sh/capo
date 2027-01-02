@@ -26,13 +26,13 @@ class Type(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Type:
+def _deserialize_aws_json_1_0(data: dict) -> Type:
     out: Type = {}  # type: ignore[typeddict-item]
     if data.get("ScalarType") is not None:
         import capo_timestream_query.types.scalar_type
 
         out["scalar_type"] = (
-            capo_timestream_query.types.scalar_type.deserialize_aws_json_1_0(
+            capo_timestream_query.types.scalar_type._deserialize_aws_json_1_0(
                 data["ScalarType"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> Type:
         import capo_timestream_query.types.column_info
 
         out["array_column_info"] = (
-            capo_timestream_query.types.column_info.deserialize_aws_json_1_0(
+            capo_timestream_query.types.column_info._deserialize_aws_json_1_0(
                 data["ArrayColumnInfo"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> Type:
         import capo_timestream_query.types.column_info
 
         out["time_series_measure_value_column_info"] = (
-            capo_timestream_query.types.column_info.deserialize_aws_json_1_0(
+            capo_timestream_query.types.column_info._deserialize_aws_json_1_0(
                 data["TimeSeriesMeasureValueColumnInfo"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> Type:
         import capo_timestream_query.types.column_info_list
 
         out["row_column_info"] = (
-            capo_timestream_query.types.column_info_list.deserialize_aws_json_1_0(
+            capo_timestream_query.types.column_info_list._deserialize_aws_json_1_0(
                 data["RowColumnInfo"]
             )
         )

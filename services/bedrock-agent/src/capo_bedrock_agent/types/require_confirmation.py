@@ -10,9 +10,9 @@ RequireConfirmation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequireConfirmation) -> str:
+def _serialize_json(value: RequireConfirmation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RequireConfirmation:
+def _deserialize_json(data: str) -> RequireConfirmation:
     return cast(RequireConfirmation, data)

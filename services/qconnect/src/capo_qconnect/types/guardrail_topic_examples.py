@@ -11,13 +11,13 @@ GuardrailTopicExamples: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTopicExamples) -> list:
+def _serialize_json(value: GuardrailTopicExamples) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> GuardrailTopicExamples:
+def _deserialize_json(data: list) -> GuardrailTopicExamples:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: GuardrailTopicExamples) -> list[Any]:
+def _redact_sensitive(value: GuardrailTopicExamples) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

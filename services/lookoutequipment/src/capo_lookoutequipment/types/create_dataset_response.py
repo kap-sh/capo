@@ -20,7 +20,7 @@ class CreateDatasetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateDatasetResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateDatasetResponse:
     out: CreateDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatasetName") is not None:
         out["dataset_name"] = data["DatasetName"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateDatasetResponse:
         import capo_lookoutequipment.types.dataset_status
 
         out["status"] = (
-            capo_lookoutequipment.types.dataset_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.dataset_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

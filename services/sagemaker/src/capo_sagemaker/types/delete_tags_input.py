@@ -17,14 +17,14 @@ class DeleteTagsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTagsInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTagsInput) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
     if "tag_keys" in value:
         import capo_sagemaker.types.tag_key_list
 
-        out["TagKeys"] = capo_sagemaker.types.tag_key_list.serialize_aws_json_1_1(
+        out["TagKeys"] = capo_sagemaker.types.tag_key_list._serialize_aws_json_1_1(
             value["tag_keys"]
         )
     return out

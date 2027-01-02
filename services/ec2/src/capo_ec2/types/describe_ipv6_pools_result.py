@@ -19,13 +19,13 @@ class DescribeIpv6PoolsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeIpv6PoolsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeIpv6PoolsResult:
     out: DescribeIpv6PoolsResult = {}  # type: ignore[typeddict-item]
     child_ipv6_pools = el.find("ipv6PoolSet")
     if child_ipv6_pools is not None:
         import capo_ec2.types.ipv6_pool_set
 
-        out["ipv6_pools"] = capo_ec2.types.ipv6_pool_set.deserialize_ec2_query(
+        out["ipv6_pools"] = capo_ec2.types.ipv6_pool_set._deserialize_ec2_query(
             child_ipv6_pools
         )
     child_next_token = el.find("nextToken")

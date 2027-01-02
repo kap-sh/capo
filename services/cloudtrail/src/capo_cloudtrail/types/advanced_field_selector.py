@@ -27,49 +27,49 @@ class AdvancedFieldSelector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdvancedFieldSelector) -> dict:
+def _serialize_aws_json_1_1(value: AdvancedFieldSelector) -> dict:
     out: dict = {}
     out["Field"] = value["field"]
     if "equals" in value:
         import capo_cloudtrail.types.operator
 
-        out["Equals"] = capo_cloudtrail.types.operator.serialize_aws_json_1_1(
+        out["Equals"] = capo_cloudtrail.types.operator._serialize_aws_json_1_1(
             value["equals"]
         )
     if "starts_with" in value:
         import capo_cloudtrail.types.operator
 
-        out["StartsWith"] = capo_cloudtrail.types.operator.serialize_aws_json_1_1(
+        out["StartsWith"] = capo_cloudtrail.types.operator._serialize_aws_json_1_1(
             value["starts_with"]
         )
     if "ends_with" in value:
         import capo_cloudtrail.types.operator
 
-        out["EndsWith"] = capo_cloudtrail.types.operator.serialize_aws_json_1_1(
+        out["EndsWith"] = capo_cloudtrail.types.operator._serialize_aws_json_1_1(
             value["ends_with"]
         )
     if "not_equals" in value:
         import capo_cloudtrail.types.operator
 
-        out["NotEquals"] = capo_cloudtrail.types.operator.serialize_aws_json_1_1(
+        out["NotEquals"] = capo_cloudtrail.types.operator._serialize_aws_json_1_1(
             value["not_equals"]
         )
     if "not_starts_with" in value:
         import capo_cloudtrail.types.operator
 
-        out["NotStartsWith"] = capo_cloudtrail.types.operator.serialize_aws_json_1_1(
+        out["NotStartsWith"] = capo_cloudtrail.types.operator._serialize_aws_json_1_1(
             value["not_starts_with"]
         )
     if "not_ends_with" in value:
         import capo_cloudtrail.types.operator
 
-        out["NotEndsWith"] = capo_cloudtrail.types.operator.serialize_aws_json_1_1(
+        out["NotEndsWith"] = capo_cloudtrail.types.operator._serialize_aws_json_1_1(
             value["not_ends_with"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdvancedFieldSelector:
+def _deserialize_aws_json_1_1(data: dict) -> AdvancedFieldSelector:
     out: AdvancedFieldSelector = {}  # type: ignore[typeddict-item]
     if data.get("Field") is not None:
         out["field"] = data["Field"]
@@ -78,39 +78,39 @@ def deserialize_aws_json_1_1(data: dict) -> AdvancedFieldSelector:
     if data.get("Equals") is not None:
         import capo_cloudtrail.types.operator
 
-        out["equals"] = capo_cloudtrail.types.operator.deserialize_aws_json_1_1(
+        out["equals"] = capo_cloudtrail.types.operator._deserialize_aws_json_1_1(
             data["Equals"]
         )
     if data.get("StartsWith") is not None:
         import capo_cloudtrail.types.operator
 
-        out["starts_with"] = capo_cloudtrail.types.operator.deserialize_aws_json_1_1(
+        out["starts_with"] = capo_cloudtrail.types.operator._deserialize_aws_json_1_1(
             data["StartsWith"]
         )
     if data.get("EndsWith") is not None:
         import capo_cloudtrail.types.operator
 
-        out["ends_with"] = capo_cloudtrail.types.operator.deserialize_aws_json_1_1(
+        out["ends_with"] = capo_cloudtrail.types.operator._deserialize_aws_json_1_1(
             data["EndsWith"]
         )
     if data.get("NotEquals") is not None:
         import capo_cloudtrail.types.operator
 
-        out["not_equals"] = capo_cloudtrail.types.operator.deserialize_aws_json_1_1(
+        out["not_equals"] = capo_cloudtrail.types.operator._deserialize_aws_json_1_1(
             data["NotEquals"]
         )
     if data.get("NotStartsWith") is not None:
         import capo_cloudtrail.types.operator
 
         out["not_starts_with"] = (
-            capo_cloudtrail.types.operator.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.operator._deserialize_aws_json_1_1(
                 data["NotStartsWith"]
             )
         )
     if data.get("NotEndsWith") is not None:
         import capo_cloudtrail.types.operator
 
-        out["not_ends_with"] = capo_cloudtrail.types.operator.deserialize_aws_json_1_1(
+        out["not_ends_with"] = capo_cloudtrail.types.operator._deserialize_aws_json_1_1(
             data["NotEndsWith"]
         )
     return out

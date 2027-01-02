@@ -10,9 +10,9 @@ UnnestSpec: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnnestSpec) -> str:
+def _serialize_aws_json_1_1(value: UnnestSpec) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> UnnestSpec:
+def _deserialize_aws_json_1_1(data: str) -> UnnestSpec:
     return cast(UnnestSpec, data)

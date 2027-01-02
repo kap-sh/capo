@@ -21,12 +21,12 @@ class UpdateLiveSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLiveSourceRequest) -> dict:
+def _serialize_json(value: UpdateLiveSourceRequest) -> dict:
     out: dict = {}
     import capo_mediatailor.types.http_package_configurations
 
     out["HttpPackageConfigurations"] = (
-        capo_mediatailor.types.http_package_configurations.serialize_json(
+        capo_mediatailor.types.http_package_configurations._serialize_json(
             value["http_package_configurations"]
         )
     )

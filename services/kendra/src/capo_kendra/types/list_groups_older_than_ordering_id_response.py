@@ -19,13 +19,13 @@ class ListGroupsOlderThanOrderingIdResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGroupsOlderThanOrderingIdResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListGroupsOlderThanOrderingIdResponse:
     out: ListGroupsOlderThanOrderingIdResponse = {}  # type: ignore[typeddict-item]
     if data.get("GroupsSummaries") is not None:
         import capo_kendra.types.list_of_group_summaries
 
         out["groups_summaries"] = (
-            capo_kendra.types.list_of_group_summaries.deserialize_aws_json_1_1(
+            capo_kendra.types.list_of_group_summaries._deserialize_aws_json_1_1(
                 data["GroupsSummaries"]
             )
         )

@@ -29,7 +29,7 @@ class UpdateFolderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFolderRequest) -> dict:
+def _serialize_json(value: UpdateFolderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -38,13 +38,13 @@ def serialize_json(value: UpdateFolderRequest) -> dict:
     if "resource_state" in value:
         import capo_workdocs.types.resource_state_type
 
-        out["ResourceState"] = capo_workdocs.types.resource_state_type.serialize_json(
+        out["ResourceState"] = capo_workdocs.types.resource_state_type._serialize_json(
             value["resource_state"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateFolderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFolderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"

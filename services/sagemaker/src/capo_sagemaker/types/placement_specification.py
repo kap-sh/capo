@@ -19,7 +19,7 @@ class PlacementSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlacementSpecification) -> dict:
+def _serialize_aws_json_1_1(value: PlacementSpecification) -> dict:
     out: dict = {}
     if "ultra_server_id" in value:
         out["UltraServerId"] = value["ultra_server_id"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: PlacementSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PlacementSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> PlacementSpecification:
     out: PlacementSpecification = {}  # type: ignore[typeddict-item]
     if data.get("UltraServerId") is not None:
         out["ultra_server_id"] = data["UltraServerId"]

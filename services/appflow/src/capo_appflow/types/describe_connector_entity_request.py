@@ -25,13 +25,13 @@ class DescribeConnectorEntityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeConnectorEntityRequest) -> dict:
+def _serialize_json(value: DescribeConnectorEntityRequest) -> dict:
     out: dict = {}
     out["connectorEntityName"] = value["connector_entity_name"]
     if "connector_type" in value:
         import capo_appflow.types.connector_type
 
-        out["connectorType"] = capo_appflow.types.connector_type.serialize_json(
+        out["connectorType"] = capo_appflow.types.connector_type._serialize_json(
             value["connector_type"]
         )
     if "connector_profile_name" in value:

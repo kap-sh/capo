@@ -24,14 +24,14 @@ class UpdateHybridADRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateHybridADRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateHybridADRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "hybrid_administrator_account_update" in value:
         import capo_directory_service.types.hybrid_administrator_account_update
 
         out["HybridAdministratorAccountUpdate"] = (
-            capo_directory_service.types.hybrid_administrator_account_update.serialize_aws_json_1_1(
+            capo_directory_service.types.hybrid_administrator_account_update._serialize_aws_json_1_1(
                 value["hybrid_administrator_account_update"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateHybridADRequest) -> dict:
         import capo_directory_service.types.hybrid_customer_instances_settings
 
         out["SelfManagedInstancesSettings"] = (
-            capo_directory_service.types.hybrid_customer_instances_settings.serialize_aws_json_1_1(
+            capo_directory_service.types.hybrid_customer_instances_settings._serialize_aws_json_1_1(
                 value["self_managed_instances_settings"]
             )
         )
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: UpdateHybridADRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateHybridADRequest) -> dict:
+def _serialize_cbor(value: UpdateHybridADRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "hybrid_administrator_account_update" in value:
         import capo_directory_service.types.hybrid_administrator_account_update
 
         out["HybridAdministratorAccountUpdate"] = (
-            capo_directory_service.types.hybrid_administrator_account_update.serialize_cbor(
+            capo_directory_service.types.hybrid_administrator_account_update._serialize_cbor(
                 value["hybrid_administrator_account_update"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_cbor(value: UpdateHybridADRequest) -> dict:
         import capo_directory_service.types.hybrid_customer_instances_settings
 
         out["SelfManagedInstancesSettings"] = (
-            capo_directory_service.types.hybrid_customer_instances_settings.serialize_cbor(
+            capo_directory_service.types.hybrid_customer_instances_settings._serialize_cbor(
                 value["self_managed_instances_settings"]
             )
         )

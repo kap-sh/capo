@@ -28,16 +28,16 @@ class StartPolicyGenerationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartPolicyGenerationRequest) -> dict:
+def _serialize_json(value: StartPolicyGenerationRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.resource
 
-    out["resource"] = capo_bedrock_agentcore_control.types.resource.serialize_json(
+    out["resource"] = capo_bedrock_agentcore_control.types.resource._serialize_json(
         value["resource"]
     )
     import capo_bedrock_agentcore_control.types.content
 
-    out["content"] = capo_bedrock_agentcore_control.types.content.serialize_json(
+    out["content"] = capo_bedrock_agentcore_control.types.content._serialize_json(
         value["content"]
     )
     out["name"] = value["name"]

@@ -36,31 +36,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_opensearch.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_opensearch.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BaseException":
-            raise capo_opensearch.errors.base_exception.BaseException.from_json(
+            raise capo_opensearch.errors.base_exception.BaseException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_opensearch.errors.conflict_exception.ConflictException.from_json(
+            raise capo_opensearch.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "DisabledOperationException":
-            raise capo_opensearch.errors.disabled_operation_exception.DisabledOperationException.from_json(
+            raise capo_opensearch.errors.disabled_operation_exception.DisabledOperationException._from_json(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_opensearch.errors.internal_exception.InternalException.from_json(
+            raise capo_opensearch.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_opensearch.errors.validation_exception.ValidationException.from_json(
+            raise capo_opensearch.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:

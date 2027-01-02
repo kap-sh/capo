@@ -8,6 +8,6 @@ class ExtendTransactionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExtendTransactionResponse:
+def _deserialize_json(data: dict) -> ExtendTransactionResponse:
     out: ExtendTransactionResponse = {}  # type: ignore[typeddict-item]
     return out

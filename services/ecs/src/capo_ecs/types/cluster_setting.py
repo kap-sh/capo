@@ -17,12 +17,12 @@ class ClusterSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterSetting) -> dict:
+def _serialize_aws_json_1_1(value: ClusterSetting) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_ecs.types.cluster_setting_name
 
-        out["name"] = capo_ecs.types.cluster_setting_name.serialize_aws_json_1_1(
+        out["name"] = capo_ecs.types.cluster_setting_name._serialize_aws_json_1_1(
             value["name"]
         )
     if "value" in value:
@@ -30,12 +30,12 @@ def serialize_aws_json_1_1(value: ClusterSetting) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterSetting:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterSetting:
     out: ClusterSetting = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_ecs.types.cluster_setting_name
 
-        out["name"] = capo_ecs.types.cluster_setting_name.deserialize_aws_json_1_1(
+        out["name"] = capo_ecs.types.cluster_setting_name._deserialize_aws_json_1_1(
             data["name"]
         )
     if data.get("value") is not None:

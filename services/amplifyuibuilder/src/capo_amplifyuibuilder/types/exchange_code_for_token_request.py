@@ -17,25 +17,25 @@ class ExchangeCodeForTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExchangeCodeForTokenRequest) -> dict:
+def _serialize_json(value: ExchangeCodeForTokenRequest) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.exchange_code_for_token_request_body
 
     out["request"] = (
-        capo_amplifyuibuilder.types.exchange_code_for_token_request_body.serialize_json(
+        capo_amplifyuibuilder.types.exchange_code_for_token_request_body._serialize_json(
             value["request"]
         )
     )
     return out
 
 
-def redact_sensitive(value: ExchangeCodeForTokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ExchangeCodeForTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request" in value:
         import capo_amplifyuibuilder.types.exchange_code_for_token_request_body
 
         out["request"] = (
-            capo_amplifyuibuilder.types.exchange_code_for_token_request_body.redact_sensitive(
+            capo_amplifyuibuilder.types.exchange_code_for_token_request_body._redact_sensitive(
                 value["request"]
             )
         )

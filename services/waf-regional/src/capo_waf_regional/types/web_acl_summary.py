@@ -17,7 +17,7 @@ class WebACLSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WebACLSummary:
+def _deserialize_aws_json_1_1(data: dict) -> WebACLSummary:
     out: WebACLSummary = {}  # type: ignore[typeddict-item]
     if data.get("WebACLId") is not None:
         out["web_acl_id"] = data["WebACLId"]

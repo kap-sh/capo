@@ -63,7 +63,7 @@ class DBCapacityReservation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBCapacityReservation:
+def _deserialize_query(el: Element) -> DBCapacityReservation:
     out: DBCapacityReservation = {}  # type: ignore[typeddict-item]
     child_db_capacity_reservation_name = el.find("DBCapacityReservationName")
     if child_db_capacity_reservation_name is not None:
@@ -93,7 +93,7 @@ def deserialize_query(el: Element) -> DBCapacityReservation:
         import capo_rds.types.available_capacity_per_availability_zone_list
 
         out["available_capacity_per_availability_zone_list"] = (
-            capo_rds.types.available_capacity_per_availability_zone_list.deserialize_query(
+            capo_rds.types.available_capacity_per_availability_zone_list._deserialize_query(
                 child_available_capacity_per_availability_zone_list
             )
         )
@@ -101,23 +101,25 @@ def deserialize_query(el: Element) -> DBCapacityReservation:
     if child_end_date is not None:
         import capo_rds.types.t_stamp
 
-        out["end_date"] = capo_rds.types.t_stamp.deserialize_query(child_end_date)
+        out["end_date"] = capo_rds.types.t_stamp._deserialize_query(child_end_date)
     child_create_date = el.find("CreateDate")
     if child_create_date is not None:
         import capo_rds.types.t_stamp
 
-        out["create_date"] = capo_rds.types.t_stamp.deserialize_query(child_create_date)
+        out["create_date"] = capo_rds.types.t_stamp._deserialize_query(
+            child_create_date
+        )
     child_start_date = el.find("StartDate")
     if child_start_date is not None:
         import capo_rds.types.t_stamp
 
-        out["start_date"] = capo_rds.types.t_stamp.deserialize_query(child_start_date)
+        out["start_date"] = capo_rds.types.t_stamp._deserialize_query(child_start_date)
     child_commitment_info = el.find("CommitmentInfo")
     if child_commitment_info is not None:
         import capo_rds.types.db_capacity_reservation_commitment_info
 
         out["commitment_info"] = (
-            capo_rds.types.db_capacity_reservation_commitment_info.deserialize_query(
+            capo_rds.types.db_capacity_reservation_commitment_info._deserialize_query(
                 child_commitment_info
             )
         )
@@ -125,7 +127,7 @@ def deserialize_query(el: Element) -> DBCapacityReservation:
     if child_state is not None:
         import capo_rds.types.db_capacity_reservation_state
 
-        out["state"] = capo_rds.types.db_capacity_reservation_state.deserialize_query(
+        out["state"] = capo_rds.types.db_capacity_reservation_state._deserialize_query(
             child_state
         )
     child_db_capacity_reservation_arn = el.find("DBCapacityReservationArn")
@@ -144,5 +146,5 @@ def deserialize_query(el: Element) -> DBCapacityReservation:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     return out

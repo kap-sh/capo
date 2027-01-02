@@ -19,7 +19,7 @@ class ListReservationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListReservationsResponse:
+def _deserialize_json(data: dict) -> ListReservationsResponse:
     out: ListReservationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListReservationsResponse:
         import capo_medialive.types.__list_of_reservation
 
         out["reservations"] = (
-            capo_medialive.types.__list_of_reservation.deserialize_json(
+            capo_medialive.types.__list_of_reservation._deserialize_json(
                 data["reservations"]
             )
         )

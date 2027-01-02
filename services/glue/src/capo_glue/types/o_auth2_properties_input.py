@@ -39,13 +39,13 @@ class OAuth2PropertiesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OAuth2PropertiesInput) -> dict:
+def _serialize_aws_json_1_1(value: OAuth2PropertiesInput) -> dict:
     out: dict = {}
     if "o_auth2_grant_type" in value:
         import capo_glue.types.o_auth2_grant_type
 
         out["OAuth2GrantType"] = (
-            capo_glue.types.o_auth2_grant_type.serialize_aws_json_1_1(
+            capo_glue.types.o_auth2_grant_type._serialize_aws_json_1_1(
                 value["o_auth2_grant_type"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: OAuth2PropertiesInput) -> dict:
         import capo_glue.types.o_auth2_client_application
 
         out["OAuth2ClientApplication"] = (
-            capo_glue.types.o_auth2_client_application.serialize_aws_json_1_1(
+            capo_glue.types.o_auth2_client_application._serialize_aws_json_1_1(
                 value["o_auth2_client_application"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: OAuth2PropertiesInput) -> dict:
         import capo_glue.types.token_url_parameters_map
 
         out["TokenUrlParametersMap"] = (
-            capo_glue.types.token_url_parameters_map.serialize_aws_json_1_1(
+            capo_glue.types.token_url_parameters_map._serialize_aws_json_1_1(
                 value["token_url_parameters_map"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: OAuth2PropertiesInput) -> dict:
         import capo_glue.types.authorization_code_properties
 
         out["AuthorizationCodeProperties"] = (
-            capo_glue.types.authorization_code_properties.serialize_aws_json_1_1(
+            capo_glue.types.authorization_code_properties._serialize_aws_json_1_1(
                 value["authorization_code_properties"]
             )
         )
@@ -79,20 +79,20 @@ def serialize_aws_json_1_1(value: OAuth2PropertiesInput) -> dict:
         import capo_glue.types.o_auth2_credentials
 
         out["OAuth2Credentials"] = (
-            capo_glue.types.o_auth2_credentials.serialize_aws_json_1_1(
+            capo_glue.types.o_auth2_credentials._serialize_aws_json_1_1(
                 value["o_auth2_credentials"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OAuth2PropertiesInput) -> dict[str, Any]:
+def _redact_sensitive(value: OAuth2PropertiesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_code_properties" in value:
         import capo_glue.types.authorization_code_properties
 
         out["authorization_code_properties"] = (
-            capo_glue.types.authorization_code_properties.redact_sensitive(
+            capo_glue.types.authorization_code_properties._redact_sensitive(
                 value["authorization_code_properties"]
             )
         )
@@ -100,7 +100,7 @@ def redact_sensitive(value: OAuth2PropertiesInput) -> dict[str, Any]:
         import capo_glue.types.o_auth2_credentials
 
         out["o_auth2_credentials"] = (
-            capo_glue.types.o_auth2_credentials.redact_sensitive(
+            capo_glue.types.o_auth2_credentials._redact_sensitive(
                 value["o_auth2_credentials"]
             )
         )

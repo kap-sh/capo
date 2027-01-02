@@ -30,13 +30,13 @@ class AutomatedReasoningCheckSatisfiableFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningCheckSatisfiableFinding:
+def _deserialize_json(data: dict) -> AutomatedReasoningCheckSatisfiableFinding:
     out: AutomatedReasoningCheckSatisfiableFinding = {}  # type: ignore[typeddict-item]
     if data.get("translation") is not None:
         import capo_bedrock.types.automated_reasoning_check_translation
 
         out["translation"] = (
-            capo_bedrock.types.automated_reasoning_check_translation.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_translation._deserialize_json(
                 data["translation"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckSatisfiableFinding:
         import capo_bedrock.types.automated_reasoning_check_scenario
 
         out["claims_true_scenario"] = (
-            capo_bedrock.types.automated_reasoning_check_scenario.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_scenario._deserialize_json(
                 data["claimsTrueScenario"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckSatisfiableFinding:
         import capo_bedrock.types.automated_reasoning_check_scenario
 
         out["claims_false_scenario"] = (
-            capo_bedrock.types.automated_reasoning_check_scenario.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_scenario._deserialize_json(
                 data["claimsFalseScenario"]
             )
         )
@@ -60,14 +60,14 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckSatisfiableFinding:
         import capo_bedrock.types.automated_reasoning_check_logic_warning
 
         out["logic_warning"] = (
-            capo_bedrock.types.automated_reasoning_check_logic_warning.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_logic_warning._deserialize_json(
                 data["logicWarning"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningCheckSatisfiableFinding,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -75,7 +75,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_check_translation
 
         out["translation"] = (
-            capo_bedrock.types.automated_reasoning_check_translation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_translation._redact_sensitive(
                 value["translation"]
             )
         )
@@ -83,7 +83,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_check_scenario
 
         out["claims_true_scenario"] = (
-            capo_bedrock.types.automated_reasoning_check_scenario.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_scenario._redact_sensitive(
                 value["claims_true_scenario"]
             )
         )
@@ -91,7 +91,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_check_scenario
 
         out["claims_false_scenario"] = (
-            capo_bedrock.types.automated_reasoning_check_scenario.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_scenario._redact_sensitive(
                 value["claims_false_scenario"]
             )
         )
@@ -99,7 +99,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_check_logic_warning
 
         out["logic_warning"] = (
-            capo_bedrock.types.automated_reasoning_check_logic_warning.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_logic_warning._redact_sensitive(
                 value["logic_warning"]
             )
         )

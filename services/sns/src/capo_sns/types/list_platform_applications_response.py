@@ -21,14 +21,14 @@ class ListPlatformApplicationsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListPlatformApplicationsResponse:
+def _deserialize_query(el: Element) -> ListPlatformApplicationsResponse:
     out: ListPlatformApplicationsResponse = {}  # type: ignore[typeddict-item]
     child_platform_applications = el.find("PlatformApplications")
     if child_platform_applications is not None:
         import capo_sns.types.list_of_platform_applications
 
         out["platform_applications"] = (
-            capo_sns.types.list_of_platform_applications.deserialize_query(
+            capo_sns.types.list_of_platform_applications._deserialize_query(
                 child_platform_applications
             )
         )

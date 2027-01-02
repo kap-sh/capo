@@ -17,16 +17,16 @@ class EventDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventDetails:
+def _deserialize_json(data: dict) -> EventDetails:
     out: EventDetails = {}  # type: ignore[typeddict-item]
     if data.get("Bounce") is not None:
         import capo_sesv2.types.bounce
 
-        out["bounce"] = capo_sesv2.types.bounce.deserialize_json(data["Bounce"])
+        out["bounce"] = capo_sesv2.types.bounce._deserialize_json(data["Bounce"])
     if data.get("Complaint") is not None:
         import capo_sesv2.types.complaint
 
-        out["complaint"] = capo_sesv2.types.complaint.deserialize_json(
+        out["complaint"] = capo_sesv2.types.complaint._deserialize_json(
             data["Complaint"]
         )
     return out

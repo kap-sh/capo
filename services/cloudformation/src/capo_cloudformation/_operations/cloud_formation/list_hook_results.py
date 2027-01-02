@@ -38,7 +38,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "HookResultNotFound":
-            raise capo_cloudformation.errors.hook_result_not_found_exception.HookResultNotFoundException.from_query(
+            raise capo_cloudformation.errors.hook_result_not_found_exception.HookResultNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ListHookResultsResult")
     out: capo_cloudformation.types.list_hook_results_output.ListHookResultsOutput = (
-        capo_cloudformation.types.list_hook_results_output.deserialize_query(
+        capo_cloudformation.types.list_hook_results_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -64,7 +64,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ListHookResultsResult")
     out: capo_cloudformation.types.list_hook_results_output.ListHookResultsOutput = (
-        capo_cloudformation.types.list_hook_results_output.deserialize_query(
+        capo_cloudformation.types.list_hook_results_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -117,7 +117,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListHookResults"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.list_hook_results_input.serialize_query(input_, pairs, "")
+    capo_cloudformation.types.list_hook_results_input._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

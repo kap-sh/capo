@@ -14,13 +14,13 @@ class CustomDecodingSignal(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomDecodingSignal) -> dict:
+def _serialize_aws_json_1_0(value: CustomDecodingSignal) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomDecodingSignal:
+def _deserialize_aws_json_1_0(data: dict) -> CustomDecodingSignal:
     out: CustomDecodingSignal = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

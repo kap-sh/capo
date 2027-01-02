@@ -19,14 +19,14 @@ class DescribeTagsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTagsResponse:
+def _deserialize_json(data: dict) -> DescribeTagsResponse:
     out: DescribeTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]
     if data.get("Tags") is not None:
         import capo_efs.types.tags
 
-        out["tags"] = capo_efs.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_efs.types.tags._deserialize_json(data["Tags"])
     else:
         out["tags"] = []
     if data.get("NextMarker") is not None:

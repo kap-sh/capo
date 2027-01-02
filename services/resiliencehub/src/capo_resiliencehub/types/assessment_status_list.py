@@ -11,10 +11,10 @@ AssessmentStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssessmentStatusList) -> list:
+def _serialize_json(value: AssessmentStatusList) -> list:
     import capo_resiliencehub.types.assessment_status
 
     out: list = []
     for item in value:
-        out.append(capo_resiliencehub.types.assessment_status.serialize_json(item))
+        out.append(capo_resiliencehub.types.assessment_status._serialize_json(item))
     return out

@@ -41,7 +41,7 @@ class GetSuiteDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSuiteDefinitionResponse:
+def _deserialize_json(data: dict) -> GetSuiteDefinitionResponse:
     out: GetSuiteDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("suiteDefinitionId") is not None:
         out["suite_definition_id"] = data["suiteDefinitionId"]
@@ -55,26 +55,28 @@ def deserialize_json(data: dict) -> GetSuiteDefinitionResponse:
         import capo_iotdeviceadvisor.types.suite_definition_configuration
 
         out["suite_definition_configuration"] = (
-            capo_iotdeviceadvisor.types.suite_definition_configuration.deserialize_json(
+            capo_iotdeviceadvisor.types.suite_definition_configuration._deserialize_json(
                 data["suiteDefinitionConfiguration"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_iotdeviceadvisor.types.timestamp
 
-        out["created_at"] = capo_iotdeviceadvisor.types.timestamp.deserialize_json(
+        out["created_at"] = capo_iotdeviceadvisor.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastModifiedAt") is not None:
         import capo_iotdeviceadvisor.types.timestamp
 
         out["last_modified_at"] = (
-            capo_iotdeviceadvisor.types.timestamp.deserialize_json(
+            capo_iotdeviceadvisor.types.timestamp._deserialize_json(
                 data["lastModifiedAt"]
             )
         )
     if data.get("tags") is not None:
         import capo_iotdeviceadvisor.types.tag_map
 
-        out["tags"] = capo_iotdeviceadvisor.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_iotdeviceadvisor.types.tag_map._deserialize_json(
+            data["tags"]
+        )
     return out

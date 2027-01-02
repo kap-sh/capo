@@ -14,7 +14,7 @@ class UpdateProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateProfileResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateProfileResponse:
     out: UpdateProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileArn") is not None:
         out["profile_arn"] = data["profileArn"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateProfileResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateProfileResponse:
+def _deserialize_cbor(data: dict) -> UpdateProfileResponse:
     out: UpdateProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileArn") is not None:
         out["profile_arn"] = data["profileArn"]

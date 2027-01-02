@@ -21,7 +21,7 @@ class ContainerDependency(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerDependency) -> dict:
+def _serialize_aws_json_1_1(value: ContainerDependency) -> dict:
     out: dict = {}
     if "container_name" in value:
         out["ContainerName"] = value["container_name"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: ContainerDependency) -> dict:
         import capo_gamelift.types.container_dependency_condition
 
         out["Condition"] = (
-            capo_gamelift.types.container_dependency_condition.serialize_aws_json_1_1(
+            capo_gamelift.types.container_dependency_condition._serialize_aws_json_1_1(
                 value["condition"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerDependency:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerDependency:
     out: ContainerDependency = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
         out["container_name"] = data["ContainerName"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDependency:
         import capo_gamelift.types.container_dependency_condition
 
         out["condition"] = (
-            capo_gamelift.types.container_dependency_condition.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_dependency_condition._deserialize_aws_json_1_1(
                 data["Condition"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDependency:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerDependency) -> dict:
+def _serialize_cbor(value: ContainerDependency) -> dict:
     out: dict = {}
     if "container_name" in value:
         out["ContainerName"] = value["container_name"]
@@ -60,14 +60,14 @@ def serialize_cbor(value: ContainerDependency) -> dict:
         import capo_gamelift.types.container_dependency_condition
 
         out["Condition"] = (
-            capo_gamelift.types.container_dependency_condition.serialize_cbor(
+            capo_gamelift.types.container_dependency_condition._serialize_cbor(
                 value["condition"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ContainerDependency:
+def _deserialize_cbor(data: dict) -> ContainerDependency:
     out: ContainerDependency = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
         out["container_name"] = data["ContainerName"]
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> ContainerDependency:
         import capo_gamelift.types.container_dependency_condition
 
         out["condition"] = (
-            capo_gamelift.types.container_dependency_condition.deserialize_cbor(
+            capo_gamelift.types.container_dependency_condition._deserialize_cbor(
                 data["Condition"]
             )
         )

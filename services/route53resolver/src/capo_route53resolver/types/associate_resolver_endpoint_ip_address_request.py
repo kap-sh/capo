@@ -17,13 +17,13 @@ class AssociateResolverEndpointIpAddressRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateResolverEndpointIpAddressRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateResolverEndpointIpAddressRequest) -> dict:
     out: dict = {}
     out["ResolverEndpointId"] = value["resolver_endpoint_id"]
     import capo_route53resolver.types.ip_address_update
 
     out["IpAddress"] = (
-        capo_route53resolver.types.ip_address_update.serialize_aws_json_1_1(
+        capo_route53resolver.types.ip_address_update._serialize_aws_json_1_1(
             value["ip_address"]
         )
     )

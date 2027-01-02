@@ -11,5 +11,5 @@ ControlIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlIdentifiers) -> list:
+def _serialize_json(value: ControlIdentifiers) -> list:
     return list(value)

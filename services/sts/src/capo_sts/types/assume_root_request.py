@@ -26,14 +26,14 @@ class AssumeRootRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AssumeRootRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}TargetPrincipal", str(value["target_principal"])))
     import capo_sts.types.policy_descriptor_type
 
-    capo_sts.types.policy_descriptor_type.serialize_query(
+    capo_sts.types.policy_descriptor_type._serialize_query(
         value["task_policy_arn"], pairs, f"{key_prefix}TaskPolicyArn"
     )
     if "duration_seconds" in value:

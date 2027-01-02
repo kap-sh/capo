@@ -39,7 +39,7 @@ class CrlConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrlConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CrlConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "expiration_in_days" in value:
@@ -51,21 +51,21 @@ def serialize_aws_json_1_1(value: CrlConfiguration) -> dict:
     if "s3_object_acl" in value:
         import capo_acm_pca.types.s3_object_acl
 
-        out["S3ObjectAcl"] = capo_acm_pca.types.s3_object_acl.serialize_aws_json_1_1(
+        out["S3ObjectAcl"] = capo_acm_pca.types.s3_object_acl._serialize_aws_json_1_1(
             value["s3_object_acl"]
         )
     if "crl_distribution_point_extension_configuration" in value:
         import capo_acm_pca.types.crl_distribution_point_extension_configuration
 
         out["CrlDistributionPointExtensionConfiguration"] = (
-            capo_acm_pca.types.crl_distribution_point_extension_configuration.serialize_aws_json_1_1(
+            capo_acm_pca.types.crl_distribution_point_extension_configuration._serialize_aws_json_1_1(
                 value["crl_distribution_point_extension_configuration"]
             )
         )
     if "crl_type" in value:
         import capo_acm_pca.types.crl_type
 
-        out["CrlType"] = capo_acm_pca.types.crl_type.serialize_aws_json_1_1(
+        out["CrlType"] = capo_acm_pca.types.crl_type._serialize_aws_json_1_1(
             value["crl_type"]
         )
     if "custom_path" in value:
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: CrlConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CrlConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CrlConfiguration:
     out: CrlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> CrlConfiguration:
         import capo_acm_pca.types.s3_object_acl
 
         out["s3_object_acl"] = (
-            capo_acm_pca.types.s3_object_acl.deserialize_aws_json_1_1(
+            capo_acm_pca.types.s3_object_acl._deserialize_aws_json_1_1(
                 data["S3ObjectAcl"]
             )
         )
@@ -97,14 +97,14 @@ def deserialize_aws_json_1_1(data: dict) -> CrlConfiguration:
         import capo_acm_pca.types.crl_distribution_point_extension_configuration
 
         out["crl_distribution_point_extension_configuration"] = (
-            capo_acm_pca.types.crl_distribution_point_extension_configuration.deserialize_aws_json_1_1(
+            capo_acm_pca.types.crl_distribution_point_extension_configuration._deserialize_aws_json_1_1(
                 data["CrlDistributionPointExtensionConfiguration"]
             )
         )
     if data.get("CrlType") is not None:
         import capo_acm_pca.types.crl_type
 
-        out["crl_type"] = capo_acm_pca.types.crl_type.deserialize_aws_json_1_1(
+        out["crl_type"] = capo_acm_pca.types.crl_type._deserialize_aws_json_1_1(
             data["CrlType"]
         )
     if data.get("CustomPath") is not None:
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> CrlConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CrlConfiguration) -> dict:
+def _serialize_cbor(value: CrlConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "expiration_in_days" in value:
@@ -125,27 +125,27 @@ def serialize_cbor(value: CrlConfiguration) -> dict:
     if "s3_object_acl" in value:
         import capo_acm_pca.types.s3_object_acl
 
-        out["S3ObjectAcl"] = capo_acm_pca.types.s3_object_acl.serialize_cbor(
+        out["S3ObjectAcl"] = capo_acm_pca.types.s3_object_acl._serialize_cbor(
             value["s3_object_acl"]
         )
     if "crl_distribution_point_extension_configuration" in value:
         import capo_acm_pca.types.crl_distribution_point_extension_configuration
 
         out["CrlDistributionPointExtensionConfiguration"] = (
-            capo_acm_pca.types.crl_distribution_point_extension_configuration.serialize_cbor(
+            capo_acm_pca.types.crl_distribution_point_extension_configuration._serialize_cbor(
                 value["crl_distribution_point_extension_configuration"]
             )
         )
     if "crl_type" in value:
         import capo_acm_pca.types.crl_type
 
-        out["CrlType"] = capo_acm_pca.types.crl_type.serialize_cbor(value["crl_type"])
+        out["CrlType"] = capo_acm_pca.types.crl_type._serialize_cbor(value["crl_type"])
     if "custom_path" in value:
         out["CustomPath"] = value["custom_path"]
     return out
 
 
-def deserialize_cbor(data: dict) -> CrlConfiguration:
+def _deserialize_cbor(data: dict) -> CrlConfiguration:
     out: CrlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -160,21 +160,21 @@ def deserialize_cbor(data: dict) -> CrlConfiguration:
     if data.get("S3ObjectAcl") is not None:
         import capo_acm_pca.types.s3_object_acl
 
-        out["s3_object_acl"] = capo_acm_pca.types.s3_object_acl.deserialize_cbor(
+        out["s3_object_acl"] = capo_acm_pca.types.s3_object_acl._deserialize_cbor(
             data["S3ObjectAcl"]
         )
     if data.get("CrlDistributionPointExtensionConfiguration") is not None:
         import capo_acm_pca.types.crl_distribution_point_extension_configuration
 
         out["crl_distribution_point_extension_configuration"] = (
-            capo_acm_pca.types.crl_distribution_point_extension_configuration.deserialize_cbor(
+            capo_acm_pca.types.crl_distribution_point_extension_configuration._deserialize_cbor(
                 data["CrlDistributionPointExtensionConfiguration"]
             )
         )
     if data.get("CrlType") is not None:
         import capo_acm_pca.types.crl_type
 
-        out["crl_type"] = capo_acm_pca.types.crl_type.deserialize_cbor(data["CrlType"])
+        out["crl_type"] = capo_acm_pca.types.crl_type._deserialize_cbor(data["CrlType"])
     if data.get("CustomPath") is not None:
         out["custom_path"] = data["CustomPath"]
     return out

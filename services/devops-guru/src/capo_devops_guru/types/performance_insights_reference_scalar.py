@@ -16,7 +16,7 @@ class PerformanceInsightsReferenceScalar(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PerformanceInsightsReferenceScalar:
+def _deserialize_json(data: dict) -> PerformanceInsightsReferenceScalar:
     out: PerformanceInsightsReferenceScalar = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = float(data["Value"])

@@ -8,6 +8,6 @@ class DeleteLakeFormationOptInResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteLakeFormationOptInResponse:
+def _deserialize_json(data: dict) -> DeleteLakeFormationOptInResponse:
     out: DeleteLakeFormationOptInResponse = {}  # type: ignore[typeddict-item]
     return out

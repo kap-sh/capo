@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequest":
-            raise capo_efs.errors.bad_request.BadRequest.from_json(
+            raise capo_efs.errors.bad_request.BadRequest._from_json(
                 data, message, response=response
             )
         case "FileSystemNotFound":
-            raise capo_efs.errors.file_system_not_found.FileSystemNotFound.from_json(
+            raise capo_efs.errors.file_system_not_found.FileSystemNotFound._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_efs.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_efs.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case "ReplicationNotFound":
-            raise capo_efs.errors.replication_not_found.ReplicationNotFound.from_json(
+            raise capo_efs.errors.replication_not_found.ReplicationNotFound._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_efs.errors.validation_exception.ValidationException.from_json(
+            raise capo_efs.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.describe_replication_configurations_response.DescribeReplicationConfigurationsResponse:
-    out: capo_efs.types.describe_replication_configurations_response.DescribeReplicationConfigurationsResponse = capo_efs.types.describe_replication_configurations_response.deserialize_json(
+    out: capo_efs.types.describe_replication_configurations_response.DescribeReplicationConfigurationsResponse = capo_efs.types.describe_replication_configurations_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -69,7 +69,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.describe_replication_configurations_response.DescribeReplicationConfigurationsResponse:
-    out: capo_efs.types.describe_replication_configurations_response.DescribeReplicationConfigurationsResponse = capo_efs.types.describe_replication_configurations_response.deserialize_json(
+    out: capo_efs.types.describe_replication_configurations_response.DescribeReplicationConfigurationsResponse = capo_efs.types.describe_replication_configurations_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

@@ -14,25 +14,25 @@ class DifferentialPrivacyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DifferentialPrivacyConfiguration) -> dict:
+def _serialize_json(value: DifferentialPrivacyConfiguration) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.differential_privacy_column_list
 
     out["columns"] = (
-        capo_cleanrooms.types.differential_privacy_column_list.serialize_json(
+        capo_cleanrooms.types.differential_privacy_column_list._serialize_json(
             value["columns"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DifferentialPrivacyConfiguration:
+def _deserialize_json(data: dict) -> DifferentialPrivacyConfiguration:
     out: DifferentialPrivacyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("columns") is not None:
         import capo_cleanrooms.types.differential_privacy_column_list
 
         out["columns"] = (
-            capo_cleanrooms.types.differential_privacy_column_list.deserialize_json(
+            capo_cleanrooms.types.differential_privacy_column_list._deserialize_json(
                 data["columns"]
             )
         )

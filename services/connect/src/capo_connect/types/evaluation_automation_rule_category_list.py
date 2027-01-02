@@ -11,7 +11,7 @@ EvaluationAutomationRuleCategoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluationAutomationRuleCategoryList:
+def _deserialize_json(data: list) -> EvaluationAutomationRuleCategoryList:
     import capo_connect.types.evaluation_automation_rule_category
 
     out: EvaluationAutomationRuleCategoryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> EvaluationAutomationRuleCategoryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.evaluation_automation_rule_category.deserialize_json(
+            capo_connect.types.evaluation_automation_rule_category._deserialize_json(
                 item
             )
         )

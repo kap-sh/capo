@@ -14,13 +14,13 @@ class RouteContinueStepDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteContinueStepDetails:
+def _deserialize_json(data: dict) -> RouteContinueStepDetails:
     out: RouteContinueStepDetails = {}  # type: ignore[typeddict-item]
     if data.get("Intersection") is not None:
         import capo_geo_routes.types.localized_string_list
 
         out["intersection"] = (
-            capo_geo_routes.types.localized_string_list.deserialize_json(
+            capo_geo_routes.types.localized_string_list._deserialize_json(
                 data["Intersection"]
             )
         )
@@ -29,13 +29,13 @@ def deserialize_json(data: dict) -> RouteContinueStepDetails:
     return out
 
 
-def redact_sensitive(value: RouteContinueStepDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RouteContinueStepDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "intersection" in value:
         import capo_geo_routes.types.localized_string_list
 
         out["intersection"] = (
-            capo_geo_routes.types.localized_string_list.redact_sensitive(
+            capo_geo_routes.types.localized_string_list._redact_sensitive(
                 value["intersection"]
             )
         )

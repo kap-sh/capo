@@ -20,19 +20,19 @@ class DeleteLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLoggingConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLoggingConfigurationRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "log_type" in value:
         import capo_wafv2.types.log_type
 
-        out["LogType"] = capo_wafv2.types.log_type.serialize_aws_json_1_1(
+        out["LogType"] = capo_wafv2.types.log_type._serialize_aws_json_1_1(
             value["log_type"]
         )
     if "log_scope" in value:
         import capo_wafv2.types.log_scope
 
-        out["LogScope"] = capo_wafv2.types.log_scope.serialize_aws_json_1_1(
+        out["LogScope"] = capo_wafv2.types.log_scope._serialize_aws_json_1_1(
             value["log_scope"]
         )
     return out

@@ -115,11 +115,11 @@ class CodeInterpreterResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_code_interpreter_request
 
-            return capo_bedrock_agentcore_control.types.create_code_interpreter_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_code_interpreter_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCodeInterpreter", redact_input=_redact_input),
         )
@@ -188,11 +188,11 @@ class CodeInterpreterResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_code_interpreter_response
 
-            return capo_bedrock_agentcore_control.types.get_code_interpreter_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_code_interpreter_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCodeInterpreter", redact_output=_redact_output),
         )
@@ -248,7 +248,7 @@ class CodeInterpreterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCodeInterpreter")
         )
         input_: capo_bedrock_agentcore_control.types.delete_code_interpreter_request.DeleteCodeInterpreterRequest = {
@@ -314,11 +314,11 @@ class CodeInterpreterResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_code_interpreters_response
 
-            return capo_bedrock_agentcore_control.types.list_code_interpreters_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_code_interpreters_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCodeInterpreters", redact_output=_redact_output),
         )
@@ -408,11 +408,11 @@ class AsyncCodeInterpreterResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_code_interpreter_request
 
-            return capo_bedrock_agentcore_control.types.create_code_interpreter_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_code_interpreter_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCodeInterpreter", redact_input=_redact_input),
         )
@@ -482,11 +482,11 @@ class AsyncCodeInterpreterResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_code_interpreter_response
 
-            return capo_bedrock_agentcore_control.types.get_code_interpreter_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_code_interpreter_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCodeInterpreter", redact_output=_redact_output),
         )
@@ -543,7 +543,7 @@ class AsyncCodeInterpreterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCodeInterpreter")
         )
         input_: capo_bedrock_agentcore_control.types.delete_code_interpreter_request.DeleteCodeInterpreterRequest = {
@@ -610,11 +610,11 @@ class AsyncCodeInterpreterResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_code_interpreters_response
 
-            return capo_bedrock_agentcore_control.types.list_code_interpreters_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_code_interpreters_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCodeInterpreters", redact_output=_redact_output),
         )

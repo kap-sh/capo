@@ -21,7 +21,7 @@ class BatchPutMetricsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutMetricsRequest) -> dict:
+def _serialize_json(value: BatchPutMetricsRequest) -> dict:
     out: dict = {}
     if "trial_component_name" in value:
         out["TrialComponentName"] = value["trial_component_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: BatchPutMetricsRequest) -> dict:
         import capo_sagemaker_metrics.types.raw_metric_data_list
 
         out["MetricData"] = (
-            capo_sagemaker_metrics.types.raw_metric_data_list.serialize_json(
+            capo_sagemaker_metrics.types.raw_metric_data_list._serialize_json(
                 value["metric_data"]
             )
         )

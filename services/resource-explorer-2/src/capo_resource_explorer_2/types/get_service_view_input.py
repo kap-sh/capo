@@ -9,7 +9,7 @@ class GetServiceViewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServiceViewInput) -> dict:
+def _serialize_json(value: GetServiceViewInput) -> dict:
     out: dict = {}
     out["ServiceViewArn"] = value["service_view_arn"]
     return out

@@ -22,7 +22,7 @@ class RoutingClassifierModelInvocationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoutingClassifierModelInvocationOutput:
+def _deserialize_json(data: dict) -> RoutingClassifierModelInvocationOutput:
     out: RoutingClassifierModelInvocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("traceId") is not None:
         out["trace_id"] = data["traceId"]
@@ -30,14 +30,14 @@ def deserialize_json(data: dict) -> RoutingClassifierModelInvocationOutput:
         import capo_bedrock_agent_runtime.types.raw_response
 
         out["raw_response"] = (
-            capo_bedrock_agent_runtime.types.raw_response.deserialize_json(
+            capo_bedrock_agent_runtime.types.raw_response._deserialize_json(
                 data["rawResponse"]
             )
         )
     if data.get("metadata") is not None:
         import capo_bedrock_agent_runtime.types.metadata
 
-        out["metadata"] = capo_bedrock_agent_runtime.types.metadata.deserialize_json(
+        out["metadata"] = capo_bedrock_agent_runtime.types.metadata._deserialize_json(
             data["metadata"]
         )
     return out

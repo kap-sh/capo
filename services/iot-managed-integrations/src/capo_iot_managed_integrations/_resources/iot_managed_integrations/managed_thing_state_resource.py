@@ -73,11 +73,11 @@ class ManagedThingStateResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_managed_thing_state_response
 
-            return capo_iot_managed_integrations.types.get_managed_thing_state_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_managed_thing_state_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetManagedThingState", redact_output=_redact_output),
         )
@@ -140,11 +140,11 @@ class AsyncManagedThingStateResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_managed_thing_state_response
 
-            return capo_iot_managed_integrations.types.get_managed_thing_state_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_managed_thing_state_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetManagedThingState", redact_output=_redact_output),
         )

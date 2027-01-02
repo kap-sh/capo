@@ -14,24 +14,24 @@ class DescribeTagKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTagKeysResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTagKeysResponse:
     out: DescribeTagKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("keys") is not None:
         import capo_health.types.resource_tag_key_list
 
-        out["keys"] = capo_health.types.resource_tag_key_list.deserialize_aws_json_1_1(
+        out["keys"] = capo_health.types.resource_tag_key_list._deserialize_aws_json_1_1(
             data["keys"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeTagKeysResponse:
+def _deserialize_cbor(data: dict) -> DescribeTagKeysResponse:
     out: DescribeTagKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("keys") is not None:
         import capo_health.types.resource_tag_key_list
 
-        out["keys"] = capo_health.types.resource_tag_key_list.deserialize_cbor(
+        out["keys"] = capo_health.types.resource_tag_key_list._deserialize_cbor(
             data["keys"]
         )
     return out

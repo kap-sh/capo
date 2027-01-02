@@ -46,7 +46,7 @@ class CreateKnowledgeBaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
+def _serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -56,7 +56,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_qconnect.types.source_configuration
 
         out["sourceConfiguration"] = (
-            capo_qconnect.types.source_configuration.serialize_json(
+            capo_qconnect.types.source_configuration._serialize_json(
                 value["source_configuration"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_qconnect.types.rendering_configuration
 
         out["renderingConfiguration"] = (
-            capo_qconnect.types.rendering_configuration.serialize_json(
+            capo_qconnect.types.rendering_configuration._serialize_json(
                 value["rendering_configuration"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_qconnect.types.vector_ingestion_configuration
 
         out["vectorIngestionConfiguration"] = (
-            capo_qconnect.types.vector_ingestion_configuration.serialize_json(
+            capo_qconnect.types.vector_ingestion_configuration._serialize_json(
                 value["vector_ingestion_configuration"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_qconnect.types.server_side_encryption_configuration
 
         out["serverSideEncryptionConfiguration"] = (
-            capo_qconnect.types.server_side_encryption_configuration.serialize_json(
+            capo_qconnect.types.server_side_encryption_configuration._serialize_json(
                 value["server_side_encryption_configuration"]
             )
         )
@@ -89,17 +89,17 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
     if "tags" in value:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qconnect.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateKnowledgeBaseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateKnowledgeBaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_configuration" in value:
         import capo_qconnect.types.source_configuration
 
         out["source_configuration"] = (
-            capo_qconnect.types.source_configuration.redact_sensitive(
+            capo_qconnect.types.source_configuration._redact_sensitive(
                 value["source_configuration"]
             )
         )

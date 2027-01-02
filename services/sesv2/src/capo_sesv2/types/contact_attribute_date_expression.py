@@ -22,23 +22,23 @@ class ContactAttributeDateExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeDateExpression) -> dict:
+def _serialize_json(value: ContactAttributeDateExpression) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     import capo_sesv2.types.contact_attribute_date_operator
 
-    out["Operator"] = capo_sesv2.types.contact_attribute_date_operator.serialize_json(
+    out["Operator"] = capo_sesv2.types.contact_attribute_date_operator._serialize_json(
         value["operator"]
     )
     import capo_sesv2.types.contact_attribute_date_value
 
-    out["Value"] = capo_sesv2.types.contact_attribute_date_value.serialize_json(
+    out["Value"] = capo_sesv2.types.contact_attribute_date_value._serialize_json(
         value["value"]
     )
     return out
 
 
-def redact_sensitive(value: ContactAttributeDateExpression) -> dict[str, Any]:
+def _redact_sensitive(value: ContactAttributeDateExpression) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

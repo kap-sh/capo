@@ -17,12 +17,12 @@ class ListDataSourceRunsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataSourceRunsOutput:
+def _deserialize_json(data: dict) -> ListDataSourceRunsOutput:
     out: ListDataSourceRunsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.data_source_run_summaries
 
-        out["items"] = capo_datazone.types.data_source_run_summaries.deserialize_json(
+        out["items"] = capo_datazone.types.data_source_run_summaries._deserialize_json(
             data["items"]
         )
     else:

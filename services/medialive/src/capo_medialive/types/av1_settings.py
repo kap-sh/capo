@@ -115,12 +115,12 @@ class Av1Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1Settings) -> dict:
+def _serialize_json(value: Av1Settings) -> dict:
     out: dict = {}
     if "afd_signaling" in value:
         import capo_medialive.types.afd_signaling
 
-        out["afdSignaling"] = capo_medialive.types.afd_signaling.serialize_json(
+        out["afdSignaling"] = capo_medialive.types.afd_signaling._serialize_json(
             value["afd_signaling"]
         )
     if "buf_size" in value:
@@ -129,14 +129,14 @@ def serialize_json(value: Av1Settings) -> dict:
         import capo_medialive.types.av1_color_space_settings
 
         out["colorSpaceSettings"] = (
-            capo_medialive.types.av1_color_space_settings.serialize_json(
+            capo_medialive.types.av1_color_space_settings._serialize_json(
                 value["color_space_settings"]
             )
         )
     if "fixed_afd" in value:
         import capo_medialive.types.fixed_afd
 
-        out["fixedAfd"] = capo_medialive.types.fixed_afd.serialize_json(
+        out["fixedAfd"] = capo_medialive.types.fixed_afd._serialize_json(
             value["fixed_afd"]
         )
     if "framerate_denominator" in value:
@@ -156,18 +156,18 @@ def serialize_json(value: Av1Settings) -> dict:
     if "gop_size_units" in value:
         import capo_medialive.types.av1_gop_size_units
 
-        out["gopSizeUnits"] = capo_medialive.types.av1_gop_size_units.serialize_json(
+        out["gopSizeUnits"] = capo_medialive.types.av1_gop_size_units._serialize_json(
             value["gop_size_units"]
         )
     if "level" in value:
         import capo_medialive.types.av1_level
 
-        out["level"] = capo_medialive.types.av1_level.serialize_json(value["level"])
+        out["level"] = capo_medialive.types.av1_level._serialize_json(value["level"])
     if "look_ahead_rate_control" in value:
         import capo_medialive.types.av1_look_ahead_rate_control
 
         out["lookAheadRateControl"] = (
-            capo_medialive.types.av1_look_ahead_rate_control.serialize_json(
+            capo_medialive.types.av1_look_ahead_rate_control._serialize_json(
                 value["look_ahead_rate_control"]
             )
         )
@@ -185,7 +185,7 @@ def serialize_json(value: Av1Settings) -> dict:
         import capo_medialive.types.av1_scene_change_detect
 
         out["sceneChangeDetect"] = (
-            capo_medialive.types.av1_scene_change_detect.serialize_json(
+            capo_medialive.types.av1_scene_change_detect._serialize_json(
                 value["scene_change_detect"]
             )
         )
@@ -193,7 +193,7 @@ def serialize_json(value: Av1Settings) -> dict:
         import capo_medialive.types.timecode_burnin_settings
 
         out["timecodeBurninSettings"] = (
-            capo_medialive.types.timecode_burnin_settings.serialize_json(
+            capo_medialive.types.timecode_burnin_settings._serialize_json(
                 value["timecode_burnin_settings"]
             )
         )
@@ -203,7 +203,7 @@ def serialize_json(value: Av1Settings) -> dict:
         import capo_medialive.types.av1_rate_control_mode
 
         out["rateControlMode"] = (
-            capo_medialive.types.av1_rate_control_mode.serialize_json(
+            capo_medialive.types.av1_rate_control_mode._serialize_json(
                 value["rate_control_mode"]
             )
         )
@@ -212,44 +212,46 @@ def serialize_json(value: Av1Settings) -> dict:
     if "spatial_aq" in value:
         import capo_medialive.types.av1_spatial_aq
 
-        out["spatialAq"] = capo_medialive.types.av1_spatial_aq.serialize_json(
+        out["spatialAq"] = capo_medialive.types.av1_spatial_aq._serialize_json(
             value["spatial_aq"]
         )
     if "temporal_aq" in value:
         import capo_medialive.types.av1_temporal_aq
 
-        out["temporalAq"] = capo_medialive.types.av1_temporal_aq.serialize_json(
+        out["temporalAq"] = capo_medialive.types.av1_temporal_aq._serialize_json(
             value["temporal_aq"]
         )
     if "timecode_insertion" in value:
         import capo_medialive.types.av1_timecode_insertion_behavior
 
         out["timecodeInsertion"] = (
-            capo_medialive.types.av1_timecode_insertion_behavior.serialize_json(
+            capo_medialive.types.av1_timecode_insertion_behavior._serialize_json(
                 value["timecode_insertion"]
             )
         )
     if "bit_depth" in value:
         import capo_medialive.types.av1_bit_depth
 
-        out["bitDepth"] = capo_medialive.types.av1_bit_depth.serialize_json(
+        out["bitDepth"] = capo_medialive.types.av1_bit_depth._serialize_json(
             value["bit_depth"]
         )
     if "filter_settings" in value:
         import capo_medialive.types.av1_filter_settings
 
-        out["filterSettings"] = capo_medialive.types.av1_filter_settings.serialize_json(
-            value["filter_settings"]
+        out["filterSettings"] = (
+            capo_medialive.types.av1_filter_settings._serialize_json(
+                value["filter_settings"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Av1Settings:
+def _deserialize_json(data: dict) -> Av1Settings:
     out: Av1Settings = {}  # type: ignore[typeddict-item]
     if data.get("afdSignaling") is not None:
         import capo_medialive.types.afd_signaling
 
-        out["afd_signaling"] = capo_medialive.types.afd_signaling.deserialize_json(
+        out["afd_signaling"] = capo_medialive.types.afd_signaling._deserialize_json(
             data["afdSignaling"]
         )
     if data.get("bufSize") is not None:
@@ -258,14 +260,14 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_medialive.types.av1_color_space_settings
 
         out["color_space_settings"] = (
-            capo_medialive.types.av1_color_space_settings.deserialize_json(
+            capo_medialive.types.av1_color_space_settings._deserialize_json(
                 data["colorSpaceSettings"]
             )
         )
     if data.get("fixedAfd") is not None:
         import capo_medialive.types.fixed_afd
 
-        out["fixed_afd"] = capo_medialive.types.fixed_afd.deserialize_json(
+        out["fixed_afd"] = capo_medialive.types.fixed_afd._deserialize_json(
             data["fixedAfd"]
         )
     if data.get("framerateDenominator") is not None:
@@ -278,19 +280,19 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_medialive.types.av1_gop_size_units
 
         out["gop_size_units"] = (
-            capo_medialive.types.av1_gop_size_units.deserialize_json(
+            capo_medialive.types.av1_gop_size_units._deserialize_json(
                 data["gopSizeUnits"]
             )
         )
     if data.get("level") is not None:
         import capo_medialive.types.av1_level
 
-        out["level"] = capo_medialive.types.av1_level.deserialize_json(data["level"])
+        out["level"] = capo_medialive.types.av1_level._deserialize_json(data["level"])
     if data.get("lookAheadRateControl") is not None:
         import capo_medialive.types.av1_look_ahead_rate_control
 
         out["look_ahead_rate_control"] = (
-            capo_medialive.types.av1_look_ahead_rate_control.deserialize_json(
+            capo_medialive.types.av1_look_ahead_rate_control._deserialize_json(
                 data["lookAheadRateControl"]
             )
         )
@@ -308,7 +310,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_medialive.types.av1_scene_change_detect
 
         out["scene_change_detect"] = (
-            capo_medialive.types.av1_scene_change_detect.deserialize_json(
+            capo_medialive.types.av1_scene_change_detect._deserialize_json(
                 data["sceneChangeDetect"]
             )
         )
@@ -316,7 +318,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_medialive.types.timecode_burnin_settings
 
         out["timecode_burnin_settings"] = (
-            capo_medialive.types.timecode_burnin_settings.deserialize_json(
+            capo_medialive.types.timecode_burnin_settings._deserialize_json(
                 data["timecodeBurninSettings"]
             )
         )
@@ -326,7 +328,7 @@ def deserialize_json(data: dict) -> Av1Settings:
         import capo_medialive.types.av1_rate_control_mode
 
         out["rate_control_mode"] = (
-            capo_medialive.types.av1_rate_control_mode.deserialize_json(
+            capo_medialive.types.av1_rate_control_mode._deserialize_json(
                 data["rateControlMode"]
             )
         )
@@ -335,34 +337,34 @@ def deserialize_json(data: dict) -> Av1Settings:
     if data.get("spatialAq") is not None:
         import capo_medialive.types.av1_spatial_aq
 
-        out["spatial_aq"] = capo_medialive.types.av1_spatial_aq.deserialize_json(
+        out["spatial_aq"] = capo_medialive.types.av1_spatial_aq._deserialize_json(
             data["spatialAq"]
         )
     if data.get("temporalAq") is not None:
         import capo_medialive.types.av1_temporal_aq
 
-        out["temporal_aq"] = capo_medialive.types.av1_temporal_aq.deserialize_json(
+        out["temporal_aq"] = capo_medialive.types.av1_temporal_aq._deserialize_json(
             data["temporalAq"]
         )
     if data.get("timecodeInsertion") is not None:
         import capo_medialive.types.av1_timecode_insertion_behavior
 
         out["timecode_insertion"] = (
-            capo_medialive.types.av1_timecode_insertion_behavior.deserialize_json(
+            capo_medialive.types.av1_timecode_insertion_behavior._deserialize_json(
                 data["timecodeInsertion"]
             )
         )
     if data.get("bitDepth") is not None:
         import capo_medialive.types.av1_bit_depth
 
-        out["bit_depth"] = capo_medialive.types.av1_bit_depth.deserialize_json(
+        out["bit_depth"] = capo_medialive.types.av1_bit_depth._deserialize_json(
             data["bitDepth"]
         )
     if data.get("filterSettings") is not None:
         import capo_medialive.types.av1_filter_settings
 
         out["filter_settings"] = (
-            capo_medialive.types.av1_filter_settings.deserialize_json(
+            capo_medialive.types.av1_filter_settings._deserialize_json(
                 data["filterSettings"]
             )
         )

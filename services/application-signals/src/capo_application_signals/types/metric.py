@@ -20,7 +20,7 @@ class Metric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Metric) -> dict:
+def _serialize_json(value: Metric) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -29,13 +29,13 @@ def serialize_json(value: Metric) -> dict:
     if "dimensions" in value:
         import capo_application_signals.types.dimensions
 
-        out["Dimensions"] = capo_application_signals.types.dimensions.serialize_json(
+        out["Dimensions"] = capo_application_signals.types.dimensions._serialize_json(
             value["dimensions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Metric:
+def _deserialize_json(data: dict) -> Metric:
     out: Metric = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> Metric:
     if data.get("Dimensions") is not None:
         import capo_application_signals.types.dimensions
 
-        out["dimensions"] = capo_application_signals.types.dimensions.deserialize_json(
+        out["dimensions"] = capo_application_signals.types.dimensions._deserialize_json(
             data["Dimensions"]
         )
     return out

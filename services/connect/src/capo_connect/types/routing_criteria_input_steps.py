@@ -11,10 +11,10 @@ RoutingCriteriaInputSteps: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingCriteriaInputSteps) -> list:
+def _serialize_json(value: RoutingCriteriaInputSteps) -> list:
     import capo_connect.types.routing_criteria_input_step
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.routing_criteria_input_step.serialize_json(item))
+        out.append(capo_connect.types.routing_criteria_input_step._serialize_json(item))
     return out

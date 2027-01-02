@@ -18,7 +18,7 @@ class AwsEcsTaskDefinitionContainerDefinitionsEnvironmentFilesDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsEnvironmentFilesDetails,
 ) -> dict:
     out: dict = {}
@@ -29,7 +29,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsEnvironmentFilesDetails:
     out: AwsEcsTaskDefinitionContainerDefinitionsEnvironmentFilesDetails = {}  # type: ignore[typeddict-item]

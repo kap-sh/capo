@@ -19,13 +19,13 @@ class DataSourceErrorInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceErrorInfo:
+def _deserialize_json(data: dict) -> DataSourceErrorInfo:
     out: DataSourceErrorInfo = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_quicksight.types.data_source_error_info_type
 
         out["type"] = (
-            capo_quicksight.types.data_source_error_info_type.deserialize_json(
+            capo_quicksight.types.data_source_error_info_type._deserialize_json(
                 data["Type"]
             )
         )

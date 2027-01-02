@@ -19,7 +19,7 @@ class Connector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Connector) -> dict:
+def _serialize_json(value: Connector) -> dict:
     out: dict = {}
     if "connector_arn" in value:
         out["ConnectorArn"] = value["connector_arn"]
@@ -28,13 +28,13 @@ def serialize_json(value: Connector) -> dict:
     if "parameters" in value:
         import capo_greengrass.types.__map_of__string
 
-        out["Parameters"] = capo_greengrass.types.__map_of__string.serialize_json(
+        out["Parameters"] = capo_greengrass.types.__map_of__string._serialize_json(
             value["parameters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Connector:
+def _deserialize_json(data: dict) -> Connector:
     out: Connector = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorArn") is not None:
         out["connector_arn"] = data["ConnectorArn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> Connector:
     if data.get("Parameters") is not None:
         import capo_greengrass.types.__map_of__string
 
-        out["parameters"] = capo_greengrass.types.__map_of__string.deserialize_json(
+        out["parameters"] = capo_greengrass.types.__map_of__string._deserialize_json(
             data["Parameters"]
         )
     return out

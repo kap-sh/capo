@@ -17,12 +17,12 @@ class ListExtensionVersionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExtensionVersionsOutput:
+def _deserialize_json(data: dict) -> ListExtensionVersionsOutput:
     out: ListExtensionVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_cloudextensions.types.extension_summaries
 
-        out["items"] = capo_cloudextensions.types.extension_summaries.deserialize_json(
+        out["items"] = capo_cloudextensions.types.extension_summaries._deserialize_json(
             data["items"]
         )
     else:

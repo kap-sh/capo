@@ -20,7 +20,7 @@ class UpdateUserRoutingProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserRoutingProfileRequest) -> dict:
+def _serialize_json(value: UpdateUserRoutingProfileRequest) -> dict:
     out: dict = {}
     out["RoutingProfileId"] = value["routing_profile_id"]
     return out

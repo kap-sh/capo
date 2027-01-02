@@ -24,7 +24,7 @@ class UpdateJobStatusResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UpdateJobStatusResult:
+def _deserialize_xml(el: Element) -> UpdateJobStatusResult:
     out: UpdateJobStatusResult = {}  # type: ignore[typeddict-item]
     child_job_id = el.find("JobId")
     if child_job_id is not None:
@@ -33,7 +33,7 @@ def deserialize_xml(el: Element) -> UpdateJobStatusResult:
     if child_status is not None:
         import capo_s3_control.types.job_status
 
-        out["status"] = capo_s3_control.types.job_status.deserialize_xml(child_status)
+        out["status"] = capo_s3_control.types.job_status._deserialize_xml(child_status)
     child_status_update_reason = el.find("StatusUpdateReason")
     if child_status_update_reason is not None:
         out["status_update_reason"] = str(child_status_update_reason.text or "")

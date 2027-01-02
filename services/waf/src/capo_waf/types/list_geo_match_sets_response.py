@@ -19,7 +19,7 @@ class ListGeoMatchSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGeoMatchSetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListGeoMatchSetsResponse:
     out: ListGeoMatchSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListGeoMatchSetsResponse:
         import capo_waf.types.geo_match_set_summaries
 
         out["geo_match_sets"] = (
-            capo_waf.types.geo_match_set_summaries.deserialize_aws_json_1_1(
+            capo_waf.types.geo_match_set_summaries._deserialize_aws_json_1_1(
                 data["GeoMatchSets"]
             )
         )

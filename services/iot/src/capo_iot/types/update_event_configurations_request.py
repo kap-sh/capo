@@ -16,12 +16,14 @@ class UpdateEventConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEventConfigurationsRequest) -> dict:
+def _serialize_json(value: UpdateEventConfigurationsRequest) -> dict:
     out: dict = {}
     if "event_configurations" in value:
         import capo_iot.types.event_configurations
 
-        out["eventConfigurations"] = capo_iot.types.event_configurations.serialize_json(
-            value["event_configurations"]
+        out["eventConfigurations"] = (
+            capo_iot.types.event_configurations._serialize_json(
+                value["event_configurations"]
+            )
         )
     return out

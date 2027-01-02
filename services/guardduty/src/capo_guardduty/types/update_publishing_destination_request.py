@@ -22,13 +22,13 @@ class UpdatePublishingDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePublishingDestinationRequest) -> dict:
+def _serialize_json(value: UpdatePublishingDestinationRequest) -> dict:
     out: dict = {}
     if "destination_properties" in value:
         import capo_guardduty.types.destination_properties
 
         out["destinationProperties"] = (
-            capo_guardduty.types.destination_properties.serialize_json(
+            capo_guardduty.types.destination_properties._serialize_json(
                 value["destination_properties"]
             )
         )

@@ -11,7 +11,7 @@ ApiIntegrationProtocolList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApiIntegrationProtocolList:
+def _deserialize_json(data: list) -> ApiIntegrationProtocolList:
     import capo_marketplace_discovery.types.api_integration_protocol
 
     out: ApiIntegrationProtocolList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ApiIntegrationProtocolList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.api_integration_protocol.deserialize_json(
+            capo_marketplace_discovery.types.api_integration_protocol._deserialize_json(
                 item
             )
         )

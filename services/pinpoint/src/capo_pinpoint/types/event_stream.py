@@ -24,7 +24,7 @@ class EventStream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventStream:
+def _deserialize_json(data: dict) -> EventStream:
     out: EventStream = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]

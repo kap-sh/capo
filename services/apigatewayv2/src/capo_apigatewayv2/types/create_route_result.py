@@ -61,7 +61,7 @@ class CreateRouteResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRouteResult:
+def _deserialize_json(data: dict) -> CreateRouteResult:
     out: CreateRouteResult = {}  # type: ignore[typeddict-item]
     if data.get("apiGatewayManaged") is not None:
         out["api_gateway_managed"] = data["apiGatewayManaged"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> CreateRouteResult:
         import capo_apigatewayv2.types.authorization_scopes
 
         out["authorization_scopes"] = (
-            capo_apigatewayv2.types.authorization_scopes.deserialize_json(
+            capo_apigatewayv2.types.authorization_scopes._deserialize_json(
                 data["authorizationScopes"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> CreateRouteResult:
         import capo_apigatewayv2.types.authorization_type
 
         out["authorization_type"] = (
-            capo_apigatewayv2.types.authorization_type.deserialize_json(
+            capo_apigatewayv2.types.authorization_type._deserialize_json(
                 data["authorizationType"]
             )
         )
@@ -92,14 +92,14 @@ def deserialize_json(data: dict) -> CreateRouteResult:
     if data.get("requestModels") is not None:
         import capo_apigatewayv2.types.route_models
 
-        out["request_models"] = capo_apigatewayv2.types.route_models.deserialize_json(
+        out["request_models"] = capo_apigatewayv2.types.route_models._deserialize_json(
             data["requestModels"]
         )
     if data.get("requestParameters") is not None:
         import capo_apigatewayv2.types.route_parameters
 
         out["request_parameters"] = (
-            capo_apigatewayv2.types.route_parameters.deserialize_json(
+            capo_apigatewayv2.types.route_parameters._deserialize_json(
                 data["requestParameters"]
             )
         )

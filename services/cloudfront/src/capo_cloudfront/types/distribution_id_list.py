@@ -31,7 +31,7 @@ class DistributionIdList(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DistributionIdList:
+def _deserialize_xml(el: Element) -> DistributionIdList:
     out: DistributionIdList = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -61,7 +61,7 @@ def deserialize_xml(el: Element) -> DistributionIdList:
         import capo_cloudfront.types.distribution_id_list_summary
 
         out["items"] = (
-            capo_cloudfront.types.distribution_id_list_summary.deserialize_xml(
+            capo_cloudfront.types.distribution_id_list_summary._deserialize_xml(
                 child_items
             )
         )

@@ -20,14 +20,14 @@ class InstanceHardware(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceHardware:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceHardware:
     out: InstanceHardware = {}  # type: ignore[typeddict-item]
     if data.get("cpuCount") is not None:
         out["cpu_count"] = data["cpuCount"]
     if data.get("disks") is not None:
         import capo_lightsail.types.disk_list
 
-        out["disks"] = capo_lightsail.types.disk_list.deserialize_aws_json_1_1(
+        out["disks"] = capo_lightsail.types.disk_list._deserialize_aws_json_1_1(
             data["disks"]
         )
     if data.get("ramSizeInGb") is not None:

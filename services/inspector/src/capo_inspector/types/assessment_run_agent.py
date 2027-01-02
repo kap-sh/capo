@@ -36,7 +36,7 @@ class AssessmentRunAgent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssessmentRunAgent:
+def _deserialize_aws_json_1_1(data: dict) -> AssessmentRunAgent:
     out: AssessmentRunAgent = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentRunAgent:
         import capo_inspector.types.agent_health
 
         out["agent_health"] = (
-            capo_inspector.types.agent_health.deserialize_aws_json_1_1(
+            capo_inspector.types.agent_health._deserialize_aws_json_1_1(
                 data["agentHealth"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentRunAgent:
         import capo_inspector.types.agent_health_code
 
         out["agent_health_code"] = (
-            capo_inspector.types.agent_health_code.deserialize_aws_json_1_1(
+            capo_inspector.types.agent_health_code._deserialize_aws_json_1_1(
                 data["agentHealthCode"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentRunAgent:
         import capo_inspector.types.telemetry_metadata_list
 
         out["telemetry_metadata"] = (
-            capo_inspector.types.telemetry_metadata_list.deserialize_aws_json_1_1(
+            capo_inspector.types.telemetry_metadata_list._deserialize_aws_json_1_1(
                 data["telemetryMetadata"]
             )
         )

@@ -42,12 +42,12 @@ CustomExtractionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomExtractionConfiguration:
+def _deserialize_json(data: dict) -> CustomExtractionConfiguration:
     if data.get("semanticExtractionOverride") is not None:
         import capo_bedrock_agentcore_control.types.semantic_extraction_override
 
         return {
-            "semanticExtractionOverride": capo_bedrock_agentcore_control.types.semantic_extraction_override.deserialize_json(
+            "semanticExtractionOverride": capo_bedrock_agentcore_control.types.semantic_extraction_override._deserialize_json(
                 data["semanticExtractionOverride"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CustomExtractionConfiguration:
         import capo_bedrock_agentcore_control.types.user_preference_extraction_override
 
         return {
-            "userPreferenceExtractionOverride": capo_bedrock_agentcore_control.types.user_preference_extraction_override.deserialize_json(
+            "userPreferenceExtractionOverride": capo_bedrock_agentcore_control.types.user_preference_extraction_override._deserialize_json(
                 data["userPreferenceExtractionOverride"]
             )
         }
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> CustomExtractionConfiguration:
         import capo_bedrock_agentcore_control.types.episodic_extraction_override
 
         return {
-            "episodicExtractionOverride": capo_bedrock_agentcore_control.types.episodic_extraction_override.deserialize_json(
+            "episodicExtractionOverride": capo_bedrock_agentcore_control.types.episodic_extraction_override._deserialize_json(
                 data["episodicExtractionOverride"]
             )
         }
@@ -78,13 +78,13 @@ def deserialize_json(data: dict) -> CustomExtractionConfiguration:
         )
 
 
-def redact_sensitive(value: CustomExtractionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CustomExtractionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "semanticExtractionOverride" in value:
         import capo_bedrock_agentcore_control.types.semantic_extraction_override
 
         out["semanticExtractionOverride"] = (
-            capo_bedrock_agentcore_control.types.semantic_extraction_override.redact_sensitive(
+            capo_bedrock_agentcore_control.types.semantic_extraction_override._redact_sensitive(
                 value["semanticExtractionOverride"]
             )
         )
@@ -92,7 +92,7 @@ def redact_sensitive(value: CustomExtractionConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.user_preference_extraction_override
 
         out["userPreferenceExtractionOverride"] = (
-            capo_bedrock_agentcore_control.types.user_preference_extraction_override.redact_sensitive(
+            capo_bedrock_agentcore_control.types.user_preference_extraction_override._redact_sensitive(
                 value["userPreferenceExtractionOverride"]
             )
         )
@@ -100,7 +100,7 @@ def redact_sensitive(value: CustomExtractionConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.episodic_extraction_override
 
         out["episodicExtractionOverride"] = (
-            capo_bedrock_agentcore_control.types.episodic_extraction_override.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_extraction_override._redact_sensitive(
                 value["episodicExtractionOverride"]
             )
         )

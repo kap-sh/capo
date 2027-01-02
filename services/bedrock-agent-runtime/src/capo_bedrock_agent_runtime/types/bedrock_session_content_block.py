@@ -27,7 +27,7 @@ BedrockSessionContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockSessionContentBlock) -> dict:
+def _serialize_json(value: BedrockSessionContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"BedrockSessionContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_json(value: BedrockSessionContentBlock) -> dict:
         import capo_bedrock_agent_runtime.types.image_block
 
         return {
-            "image": capo_bedrock_agent_runtime.types.image_block.serialize_json(
+            "image": capo_bedrock_agent_runtime.types.image_block._serialize_json(
                 value["image"]
             )
         }
@@ -46,14 +46,14 @@ def serialize_json(value: BedrockSessionContentBlock) -> dict:
         raise SerializationError("BedrockSessionContentBlock: no variant present")
 
 
-def deserialize_json(data: dict) -> BedrockSessionContentBlock:
+def _deserialize_json(data: dict) -> BedrockSessionContentBlock:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("image") is not None:
         import capo_bedrock_agent_runtime.types.image_block
 
         return {
-            "image": capo_bedrock_agent_runtime.types.image_block.deserialize_json(
+            "image": capo_bedrock_agent_runtime.types.image_block._deserialize_json(
                 data["image"]
             )
         }

@@ -22,7 +22,7 @@ class LendingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LendingResult:
+def _deserialize_aws_json_1_1(data: dict) -> LendingResult:
     out: LendingResult = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
         out["page"] = data["Page"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> LendingResult:
         import capo_textract.types.page_classification
 
         out["page_classification"] = (
-            capo_textract.types.page_classification.deserialize_aws_json_1_1(
+            capo_textract.types.page_classification._deserialize_aws_json_1_1(
                 data["PageClassification"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> LendingResult:
         import capo_textract.types.extraction_list
 
         out["extractions"] = (
-            capo_textract.types.extraction_list.deserialize_aws_json_1_1(
+            capo_textract.types.extraction_list._deserialize_aws_json_1_1(
                 data["Extractions"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> LendingResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LendingResult:
+def _deserialize_cbor(data: dict) -> LendingResult:
     out: LendingResult = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
         out["page"] = data["Page"]
@@ -54,14 +54,14 @@ def deserialize_cbor(data: dict) -> LendingResult:
         import capo_textract.types.page_classification
 
         out["page_classification"] = (
-            capo_textract.types.page_classification.deserialize_cbor(
+            capo_textract.types.page_classification._deserialize_cbor(
                 data["PageClassification"]
             )
         )
     if data.get("Extractions") is not None:
         import capo_textract.types.extraction_list
 
-        out["extractions"] = capo_textract.types.extraction_list.deserialize_cbor(
+        out["extractions"] = capo_textract.types.extraction_list._deserialize_cbor(
             data["Extractions"]
         )
     return out

@@ -12,9 +12,9 @@ CloudWatchAlarmTemplateTreatMissingData: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchAlarmTemplateTreatMissingData) -> str:
+def _serialize_json(value: CloudWatchAlarmTemplateTreatMissingData) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CloudWatchAlarmTemplateTreatMissingData:
+def _deserialize_json(data: str) -> CloudWatchAlarmTemplateTreatMissingData:
     return cast(CloudWatchAlarmTemplateTreatMissingData, data)

@@ -11,18 +11,18 @@ AwsSnsTopicSubscriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSnsTopicSubscriptionList) -> list:
+def _serialize_json(value: AwsSnsTopicSubscriptionList) -> list:
     import capo_securityhub.types.aws_sns_topic_subscription
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_sns_topic_subscription.serialize_json(item)
+            capo_securityhub.types.aws_sns_topic_subscription._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsSnsTopicSubscriptionList:
+def _deserialize_json(data: list) -> AwsSnsTopicSubscriptionList:
     import capo_securityhub.types.aws_sns_topic_subscription
 
     out: AwsSnsTopicSubscriptionList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AwsSnsTopicSubscriptionList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_sns_topic_subscription.deserialize_json(item)
+            capo_securityhub.types.aws_sns_topic_subscription._deserialize_json(item)
         )
     return out

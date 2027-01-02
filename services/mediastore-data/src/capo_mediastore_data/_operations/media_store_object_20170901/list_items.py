@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ContainerNotFoundException":
-            raise capo_mediastore_data.errors.container_not_found_exception.ContainerNotFoundException.from_json(
+            raise capo_mediastore_data.errors.container_not_found_exception.ContainerNotFoundException._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_mediastore_data.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_mediastore_data.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediastore_data.types.list_items_response.ListItemsResponse:
     out: capo_mediastore_data.types.list_items_response.ListItemsResponse = (
-        capo_mediastore_data.types.list_items_response.deserialize_json(
+        capo_mediastore_data.types.list_items_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediastore_data.types.list_items_response.ListItemsResponse:
     out: capo_mediastore_data.types.list_items_response.ListItemsResponse = (
-        capo_mediastore_data.types.list_items_response.deserialize_json(
+        capo_mediastore_data.types.list_items_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

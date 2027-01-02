@@ -26,7 +26,7 @@ class MetricCategory(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MetricCategory:
+def _deserialize_ec2_query(el: Element) -> MetricCategory:
     out: MetricCategory = {}  # type: ignore[typeddict-item]
     child_metric_category_id = el.find("metricCategoryId")
     if child_metric_category_id is not None:
@@ -36,7 +36,7 @@ def deserialize_ec2_query(el: Element) -> MetricCategory:
         import capo_ec2.types.metric_category_metric_name_list
 
         out["metrics"] = (
-            capo_ec2.types.metric_category_metric_name_list.deserialize_ec2_query(
+            capo_ec2.types.metric_category_metric_name_list._deserialize_ec2_query(
                 child_metrics
             )
         )
@@ -44,5 +44,5 @@ def deserialize_ec2_query(el: Element) -> MetricCategory:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

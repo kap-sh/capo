@@ -21,13 +21,13 @@ class RetrievalInstructionFailureReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievalInstructionFailureReason:
+def _deserialize_json(data: dict) -> RetrievalInstructionFailureReason:
     out: RetrievalInstructionFailureReason = {}  # type: ignore[typeddict-item]
     if data.get("fieldName") is not None:
         import capo_bedrock_agent.types.retrieval_instruction_field_name
 
         out["field_name"] = (
-            capo_bedrock_agent.types.retrieval_instruction_field_name.deserialize_json(
+            capo_bedrock_agent.types.retrieval_instruction_field_name._deserialize_json(
                 data["fieldName"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> RetrievalInstructionFailureReason:
         import capo_bedrock_agent.types.retrieval_instruction_failure_reason_code
 
         out["code"] = (
-            capo_bedrock_agent.types.retrieval_instruction_failure_reason_code.deserialize_json(
+            capo_bedrock_agent.types.retrieval_instruction_failure_reason_code._deserialize_json(
                 data["code"]
             )
         )

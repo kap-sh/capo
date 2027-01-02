@@ -14,6 +14,6 @@ class DeleteDimensionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDimensionRequest) -> dict:
+def _serialize_json(value: DeleteDimensionRequest) -> dict:
     out: dict = {}
     return out

@@ -30,7 +30,7 @@ class CreateGeofenceCollectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGeofenceCollectionRequest) -> dict:
+def _serialize_json(value: CreateGeofenceCollectionRequest) -> dict:
     out: dict = {}
     out["CollectionName"] = value["collection_name"]
     if "pricing_plan" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: CreateGeofenceCollectionRequest) -> dict:
     if "tags" in value:
         import capo_location.types.tag_map
 
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_location.types.tag_map._serialize_json(value["tags"])
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
     return out

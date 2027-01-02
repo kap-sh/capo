@@ -14,7 +14,7 @@ class GetSpaceInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetSpaceInput) -> dict:
+def _serialize_cbor(value: GetSpaceInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     return out

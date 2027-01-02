@@ -9,12 +9,12 @@ GiVersionList: TypeAlias = list["capo_odb.types.gi_version_summary.GiVersionSumm
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> GiVersionList:
+def _deserialize_aws_json_1_0(data: list) -> GiVersionList:
     import capo_odb.types.gi_version_summary
 
     out: GiVersionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_odb.types.gi_version_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_odb.types.gi_version_summary._deserialize_aws_json_1_0(item))
     return out

@@ -22,7 +22,7 @@ class RetrieveResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrieveResult:
+def _deserialize_json(data: dict) -> RetrieveResult:
     out: RetrieveResult = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:
         out["association_id"] = data["associationId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> RetrieveResult:
     return out
 
 
-def redact_sensitive(value: RetrieveResult) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieveResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_id" in value:
         out["source_id"] = "*** Sensitive Data Redacted ***"

@@ -19,13 +19,13 @@ class DescribeUsageReportSubscriptionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeUsageReportSubscriptionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeUsageReportSubscriptionsResult:
     out: DescribeUsageReportSubscriptionsResult = {}  # type: ignore[typeddict-item]
     if data.get("UsageReportSubscriptions") is not None:
         import capo_appstream.types.usage_report_subscription_list
 
         out["usage_report_subscriptions"] = (
-            capo_appstream.types.usage_report_subscription_list.deserialize_aws_json_1_1(
+            capo_appstream.types.usage_report_subscription_list._deserialize_aws_json_1_1(
                 data["UsageReportSubscriptions"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUsageReportSubscriptionsResu
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeUsageReportSubscriptionsResult:
+def _deserialize_cbor(data: dict) -> DescribeUsageReportSubscriptionsResult:
     out: DescribeUsageReportSubscriptionsResult = {}  # type: ignore[typeddict-item]
     if data.get("UsageReportSubscriptions") is not None:
         import capo_appstream.types.usage_report_subscription_list
 
         out["usage_report_subscriptions"] = (
-            capo_appstream.types.usage_report_subscription_list.deserialize_cbor(
+            capo_appstream.types.usage_report_subscription_list._deserialize_cbor(
                 data["UsageReportSubscriptions"]
             )
         )

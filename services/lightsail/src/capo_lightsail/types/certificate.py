@@ -82,7 +82,7 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Certificate:
+def _deserialize_aws_json_1_1(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_lightsail.types.certificate_status
 
         out["status"] = (
-            capo_lightsail.types.certificate_status.deserialize_aws_json_1_1(
+            capo_lightsail.types.certificate_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_lightsail.types.subject_alternative_name_list
 
         out["subject_alternative_names"] = (
-            capo_lightsail.types.subject_alternative_name_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.subject_alternative_name_list._deserialize_aws_json_1_1(
                 data["subjectAlternativeNames"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_lightsail.types.domain_validation_record_list
 
         out["domain_validation_records"] = (
-            capo_lightsail.types.domain_validation_record_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.domain_validation_record_list._deserialize_aws_json_1_1(
                 data["domainValidationRecords"]
             )
         )
@@ -127,13 +127,13 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("issuedAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["issued_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["issued_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["issuedAt"]
         )
     if data.get("issuerCA") is not None:
@@ -141,13 +141,13 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
     if data.get("notBefore") is not None:
         import capo_lightsail.types.iso_date
 
-        out["not_before"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["not_before"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["notBefore"]
         )
     if data.get("notAfter") is not None:
         import capo_lightsail.types.iso_date
 
-        out["not_after"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["not_after"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["notAfter"]
         )
     if data.get("eligibleToRenew") is not None:
@@ -156,14 +156,14 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_lightsail.types.renewal_summary
 
         out["renewal_summary"] = (
-            capo_lightsail.types.renewal_summary.deserialize_aws_json_1_1(
+            capo_lightsail.types.renewal_summary._deserialize_aws_json_1_1(
                 data["renewalSummary"]
             )
         )
     if data.get("revokedAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["revoked_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["revoked_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["revokedAt"]
         )
     if data.get("revocationReason") is not None:
@@ -171,7 +171,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
     if data.get("tags") is not None:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("supportCode") is not None:

@@ -16,14 +16,14 @@ class SqsQueueConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SqsQueueConfiguration) -> dict:
+def _serialize_json(value: SqsQueueConfiguration) -> dict:
     out: dict = {}
     if "queue_policy" in value:
         out["queuePolicy"] = value["queue_policy"]
     return out
 
 
-def deserialize_json(data: dict) -> SqsQueueConfiguration:
+def _deserialize_json(data: dict) -> SqsQueueConfiguration:
     out: SqsQueueConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("queuePolicy") is not None:
         out["queue_policy"] = data["queuePolicy"]

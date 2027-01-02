@@ -9,5 +9,5 @@ AttributeIds: TypeAlias = list["capo_connect.types.data_table_id.DataTableId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeIds) -> list:
+def _serialize_json(value: AttributeIds) -> list:
     return list(value)

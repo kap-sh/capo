@@ -22,7 +22,7 @@ class GoogleOidcConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GoogleOidcConfig) -> dict:
+def _serialize_aws_json_1_1(value: GoogleOidcConfig) -> dict:
     out: dict = {}
     out["ProjectName"] = value["project_name"]
     out["ProjectNumber"] = value["project_number"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: GoogleOidcConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GoogleOidcConfig:
+def _deserialize_aws_json_1_1(data: dict) -> GoogleOidcConfig:
     out: GoogleOidcConfig = {}  # type: ignore[typeddict-item]
     if data.get("ProjectName") is not None:
         out["project_name"] = data["ProjectName"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> GoogleOidcConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GoogleOidcConfig) -> dict:
+def _serialize_cbor(value: GoogleOidcConfig) -> dict:
     out: dict = {}
     out["ProjectName"] = value["project_name"]
     out["ProjectNumber"] = value["project_number"]
@@ -62,7 +62,7 @@ def serialize_cbor(value: GoogleOidcConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> GoogleOidcConfig:
+def _deserialize_cbor(data: dict) -> GoogleOidcConfig:
     out: GoogleOidcConfig = {}  # type: ignore[typeddict-item]
     if data.get("ProjectName") is not None:
         out["project_name"] = data["ProjectName"]

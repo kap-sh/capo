@@ -32,7 +32,7 @@ class ExternalIdpConfidentialClientSecret(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExternalIdpConfidentialClientSecret:
+def _deserialize_json(data: dict) -> ExternalIdpConfidentialClientSecret:
     out: ExternalIdpConfidentialClientSecret = {}  # type: ignore[typeddict-item]
     if data.get("ClientSecretId") is not None:
         out["client_secret_id"] = data["ClientSecretId"]
@@ -42,14 +42,14 @@ def deserialize_json(data: dict) -> ExternalIdpConfidentialClientSecret:
         import capo_quicksight.types.regional_secret_manager_arn_map
 
         out["regional_secret_manager_arns"] = (
-            capo_quicksight.types.regional_secret_manager_arn_map.deserialize_json(
+            capo_quicksight.types.regional_secret_manager_arn_map._deserialize_json(
                 data["RegionalSecretManagerArns"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ExternalIdpConfidentialClientSecret:
     if data.get("UpdatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["updated_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("Description") is not None:

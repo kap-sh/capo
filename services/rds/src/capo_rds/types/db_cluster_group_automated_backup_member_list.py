@@ -13,20 +13,20 @@ DBClusterGroupAutomatedBackupMemberList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterGroupAutomatedBackupMemberList:
+def _deserialize_query(el: Element) -> DBClusterGroupAutomatedBackupMemberList:
     import capo_rds.types.db_cluster_group_automated_backup_member
 
     out: DBClusterGroupAutomatedBackupMemberList = []
     for child in el.findall("DBClusterGroupAutomatedBackupMember"):
         out.append(
-            capo_rds.types.db_cluster_group_automated_backup_member.deserialize_query(
+            capo_rds.types.db_cluster_group_automated_backup_member._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> DBClusterGroupAutomatedBackupMemberList:
     import capo_rds.types.db_cluster_group_automated_backup_member
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: DBClusterGroupAutomatedBackupMemberList = []
     for child in parent.findall(tag):
         out.append(
-            capo_rds.types.db_cluster_group_automated_backup_member.deserialize_query(
+            capo_rds.types.db_cluster_group_automated_backup_member._deserialize_query(
                 child
             )
         )

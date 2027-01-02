@@ -11,7 +11,7 @@ AnalysisReports: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AnalysisReports:
+def _deserialize_aws_json_1_0(data: list) -> AnalysisReports:
     import capo_network_firewall.types.analysis_report
 
     out: AnalysisReports = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> AnalysisReports:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.analysis_report.deserialize_aws_json_1_0(item)
+            capo_network_firewall.types.analysis_report._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AnalysisReports:
+def _deserialize_cbor(data: list) -> AnalysisReports:
     import capo_network_firewall.types.analysis_report
 
     out: AnalysisReports = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_network_firewall.types.analysis_report.deserialize_cbor(item))
+        out.append(capo_network_firewall.types.analysis_report._deserialize_cbor(item))
     return out

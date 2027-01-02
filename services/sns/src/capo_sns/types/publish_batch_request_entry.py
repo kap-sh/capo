@@ -32,7 +32,7 @@ class PublishBatchRequestEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PublishBatchRequestEntry, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -45,7 +45,7 @@ def serialize_query(
     if "message_attributes" in value:
         import capo_sns.types.message_attribute_map
 
-        capo_sns.types.message_attribute_map.serialize_query(
+        capo_sns.types.message_attribute_map._serialize_query(
             value["message_attributes"], pairs, f"{key_prefix}MessageAttributes"
         )
     if "message_deduplication_id" in value:

@@ -6,9 +6,9 @@ RespondsTo: TypeAlias = Literal["STANDARD_MESSAGES",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RespondsTo) -> str:
+def _serialize_json(value: RespondsTo) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RespondsTo:
+def _deserialize_json(data: str) -> RespondsTo:
     return cast(RespondsTo, data)

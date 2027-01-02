@@ -22,7 +22,7 @@ class ParsedQuerySecondaryAddressComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParsedQuerySecondaryAddressComponent:
+def _deserialize_json(data: dict) -> ParsedQuerySecondaryAddressComponent:
     out: ParsedQuerySecondaryAddressComponent = {}  # type: ignore[typeddict-item]
     if data.get("StartIndex") is not None:
         out["start_index"] = data["StartIndex"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ParsedQuerySecondaryAddressComponent:
     return out
 
 
-def redact_sensitive(value: ParsedQuerySecondaryAddressComponent) -> dict[str, Any]:
+def _redact_sensitive(value: ParsedQuerySecondaryAddressComponent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

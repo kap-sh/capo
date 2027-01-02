@@ -17,18 +17,18 @@ class RedirectRouting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedirectRouting) -> dict:
+def _serialize_json(value: RedirectRouting) -> dict:
     out: dict = {}
     out["TargetUrl"] = value["target_url"]
     import capo_amplifygen3.types.redirect_status_code
 
-    out["StatusCode"] = capo_amplifygen3.types.redirect_status_code.serialize_json(
+    out["StatusCode"] = capo_amplifygen3.types.redirect_status_code._serialize_json(
         value["status_code"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RedirectRouting:
+def _deserialize_json(data: dict) -> RedirectRouting:
     out: RedirectRouting = {}  # type: ignore[typeddict-item]
     if data.get("TargetUrl") is not None:
         out["target_url"] = data["TargetUrl"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> RedirectRouting:
         import capo_amplifygen3.types.redirect_status_code
 
         out["status_code"] = (
-            capo_amplifygen3.types.redirect_status_code.deserialize_json(
+            capo_amplifygen3.types.redirect_status_code._deserialize_json(
                 data["StatusCode"]
             )
         )

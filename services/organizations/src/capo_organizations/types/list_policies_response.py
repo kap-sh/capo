@@ -17,12 +17,12 @@ class ListPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPoliciesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListPoliciesResponse:
     out: ListPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policies") is not None:
         import capo_organizations.types.policies
 
-        out["policies"] = capo_organizations.types.policies.deserialize_aws_json_1_1(
+        out["policies"] = capo_organizations.types.policies._deserialize_aws_json_1_1(
             data["Policies"]
         )
     if data.get("NextToken") is not None:

@@ -17,16 +17,16 @@ class ProviderFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderFilter) -> dict:
+def _serialize_json(value: ProviderFilter) -> dict:
     out: dict = {}
     import capo_inspector2.types.provider_comparison
 
-    out["comparison"] = capo_inspector2.types.provider_comparison.serialize_json(
+    out["comparison"] = capo_inspector2.types.provider_comparison._serialize_json(
         value["comparison"]
     )
     import capo_inspector2.types.connector_cloud_provider
 
-    out["value"] = capo_inspector2.types.connector_cloud_provider.serialize_json(
+    out["value"] = capo_inspector2.types.connector_cloud_provider._serialize_json(
         value["value"]
     )
     return out

@@ -17,6 +17,6 @@ class DescribeDlpSettingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDlpSettingRequest) -> dict:
+def _serialize_json(value: DescribeDlpSettingRequest) -> dict:
     out: dict = {}
     return out

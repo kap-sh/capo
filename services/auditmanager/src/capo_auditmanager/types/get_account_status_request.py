@@ -8,6 +8,6 @@ class GetAccountStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAccountStatusRequest) -> dict:
+def _serialize_json(value: GetAccountStatusRequest) -> dict:
     out: dict = {}
     return out

@@ -16,13 +16,13 @@ class GetRestoreWindowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRestoreWindowResponse:
+def _deserialize_json(data: dict) -> GetRestoreWindowResponse:
     out: GetRestoreWindowResponse = {}  # type: ignore[typeddict-item]
     if data.get("EarliestRestorableTime") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
         out["earliest_restorable_time"] = (
-            capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+            capo_amplifygen3.types._prelude.timestamp._deserialize_json(
                 data["EarliestRestorableTime"]
             )
         )
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> GetRestoreWindowResponse:
         import capo_amplifygen3.types._prelude.timestamp
 
         out["latest_restorable_time"] = (
-            capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+            capo_amplifygen3.types._prelude.timestamp._deserialize_json(
                 data["LatestRestorableTime"]
             )
         )

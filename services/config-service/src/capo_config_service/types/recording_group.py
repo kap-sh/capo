@@ -32,7 +32,7 @@ class RecordingGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordingGroup) -> dict:
+def _serialize_aws_json_1_1(value: RecordingGroup) -> dict:
     out: dict = {}
     out["allSupported"] = value.get("all_supported", False)
     out["includeGlobalResourceTypes"] = value.get(
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: RecordingGroup) -> dict:
         import capo_config_service.types.resource_type_list
 
         out["resourceTypes"] = (
-            capo_config_service.types.resource_type_list.serialize_aws_json_1_1(
+            capo_config_service.types.resource_type_list._serialize_aws_json_1_1(
                 value["resource_types"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: RecordingGroup) -> dict:
         import capo_config_service.types.exclusion_by_resource_types
 
         out["exclusionByResourceTypes"] = (
-            capo_config_service.types.exclusion_by_resource_types.serialize_aws_json_1_1(
+            capo_config_service.types.exclusion_by_resource_types._serialize_aws_json_1_1(
                 value["exclusion_by_resource_types"]
             )
         )
@@ -58,14 +58,14 @@ def serialize_aws_json_1_1(value: RecordingGroup) -> dict:
         import capo_config_service.types.recording_strategy
 
         out["recordingStrategy"] = (
-            capo_config_service.types.recording_strategy.serialize_aws_json_1_1(
+            capo_config_service.types.recording_strategy._serialize_aws_json_1_1(
                 value["recording_strategy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecordingGroup:
+def _deserialize_aws_json_1_1(data: dict) -> RecordingGroup:
     out: RecordingGroup = {}  # type: ignore[typeddict-item]
     if data.get("allSupported") is not None:
         out["all_supported"] = data["allSupported"]
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordingGroup:
         import capo_config_service.types.resource_type_list
 
         out["resource_types"] = (
-            capo_config_service.types.resource_type_list.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_type_list._deserialize_aws_json_1_1(
                 data["resourceTypes"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordingGroup:
         import capo_config_service.types.exclusion_by_resource_types
 
         out["exclusion_by_resource_types"] = (
-            capo_config_service.types.exclusion_by_resource_types.deserialize_aws_json_1_1(
+            capo_config_service.types.exclusion_by_resource_types._deserialize_aws_json_1_1(
                 data["exclusionByResourceTypes"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordingGroup:
         import capo_config_service.types.recording_strategy
 
         out["recording_strategy"] = (
-            capo_config_service.types.recording_strategy.deserialize_aws_json_1_1(
+            capo_config_service.types.recording_strategy._deserialize_aws_json_1_1(
                 data["recordingStrategy"]
             )
         )

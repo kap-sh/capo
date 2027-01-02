@@ -11,7 +11,7 @@ InventoryItemAttributeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InventoryItemAttributeList:
+def _deserialize_aws_json_1_1(data: list) -> InventoryItemAttributeList:
     import capo_ssm.types.inventory_item_attribute
 
     out: InventoryItemAttributeList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> InventoryItemAttributeList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.inventory_item_attribute.deserialize_aws_json_1_1(item)
+            capo_ssm.types.inventory_item_attribute._deserialize_aws_json_1_1(item)
         )
     return out

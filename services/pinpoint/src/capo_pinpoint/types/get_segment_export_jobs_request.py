@@ -20,6 +20,6 @@ class GetSegmentExportJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSegmentExportJobsRequest) -> dict:
+def _serialize_json(value: GetSegmentExportJobsRequest) -> dict:
     out: dict = {}
     return out

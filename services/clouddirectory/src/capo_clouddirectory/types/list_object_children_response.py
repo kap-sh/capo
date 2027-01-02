@@ -19,13 +19,13 @@ class ListObjectChildrenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListObjectChildrenResponse:
+def _deserialize_json(data: dict) -> ListObjectChildrenResponse:
     out: ListObjectChildrenResponse = {}  # type: ignore[typeddict-item]
     if data.get("Children") is not None:
         import capo_clouddirectory.types.link_name_to_object_identifier_map
 
         out["children"] = (
-            capo_clouddirectory.types.link_name_to_object_identifier_map.deserialize_json(
+            capo_clouddirectory.types.link_name_to_object_identifier_map._deserialize_json(
                 data["Children"]
             )
         )

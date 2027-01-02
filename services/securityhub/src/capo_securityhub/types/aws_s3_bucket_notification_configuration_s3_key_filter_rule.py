@@ -19,13 +19,13 @@ class AwsS3BucketNotificationConfigurationS3KeyFilterRule(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketNotificationConfigurationS3KeyFilterRule) -> dict:
+def _serialize_json(value: AwsS3BucketNotificationConfigurationS3KeyFilterRule) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule_name
 
         out["Name"] = (
-            capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule_name.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule_name._serialize_json(
                 value["name"]
             )
         )
@@ -34,13 +34,15 @@ def serialize_json(value: AwsS3BucketNotificationConfigurationS3KeyFilterRule) -
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketNotificationConfigurationS3KeyFilterRule:
+def _deserialize_json(
+    data: dict,
+) -> AwsS3BucketNotificationConfigurationS3KeyFilterRule:
     out: AwsS3BucketNotificationConfigurationS3KeyFilterRule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule_name
 
         out["name"] = (
-            capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule_name.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration_s3_key_filter_rule_name._deserialize_json(
                 data["Name"]
             )
         )

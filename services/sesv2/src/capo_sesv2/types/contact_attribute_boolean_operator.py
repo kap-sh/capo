@@ -10,5 +10,5 @@ ContactAttributeBooleanOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeBooleanOperator) -> str:
+def _serialize_json(value: ContactAttributeBooleanOperator) -> str:
     return value

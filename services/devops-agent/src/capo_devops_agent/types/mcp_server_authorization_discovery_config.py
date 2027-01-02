@@ -9,7 +9,7 @@ class MCPServerAuthorizationDiscoveryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MCPServerAuthorizationDiscoveryConfig) -> dict:
+def _serialize_json(value: MCPServerAuthorizationDiscoveryConfig) -> dict:
     out: dict = {}
     out["returnToEndpoint"] = value["return_to_endpoint"]
     return out

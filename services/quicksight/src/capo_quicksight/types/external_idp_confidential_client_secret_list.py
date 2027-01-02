@@ -11,7 +11,7 @@ ExternalIdpConfidentialClientSecretList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExternalIdpConfidentialClientSecretList:
+def _deserialize_json(data: list) -> ExternalIdpConfidentialClientSecretList:
     import capo_quicksight.types.external_idp_confidential_client_secret
 
     out: ExternalIdpConfidentialClientSecretList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ExternalIdpConfidentialClientSecretList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.external_idp_confidential_client_secret.deserialize_json(
+            capo_quicksight.types.external_idp_confidential_client_secret._deserialize_json(
                 item
             )
         )

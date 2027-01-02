@@ -51,7 +51,7 @@ class GetExportJobV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetExportJobV2Response:
+def _deserialize_json(data: dict) -> GetExportJobV2Response:
     out: GetExportJobV2Response = {}  # type: ignore[typeddict-item]
     if data.get("ExportJobId") is not None:
         out["export_job_id"] = data["ExportJobId"]
@@ -60,40 +60,42 @@ def deserialize_json(data: dict) -> GetExportJobV2Response:
     if data.get("Status") is not None:
         import capo_securityhub.types.export_status
 
-        out["status"] = capo_securityhub.types.export_status.deserialize_json(
+        out["status"] = capo_securityhub.types.export_status._deserialize_json(
             data["Status"]
         )
     if data.get("DataType") is not None:
         import capo_securityhub.types.export_data_type
 
-        out["data_type"] = capo_securityhub.types.export_data_type.deserialize_json(
+        out["data_type"] = capo_securityhub.types.export_data_type._deserialize_json(
             data["DataType"]
         )
     if data.get("OutputConfiguration") is not None:
         import capo_securityhub.types.export_output
 
         out["output_configuration"] = (
-            capo_securityhub.types.export_output.deserialize_json(
+            capo_securityhub.types.export_output._deserialize_json(
                 data["OutputConfiguration"]
             )
         )
     if data.get("Scopes") is not None:
         import capo_securityhub.types.export_scopes
 
-        out["scopes"] = capo_securityhub.types.export_scopes.deserialize_json(
+        out["scopes"] = capo_securityhub.types.export_scopes._deserialize_json(
             data["Scopes"]
         )
     if data.get("Destination") is not None:
         import capo_securityhub.types.export_destination
 
-        out["destination"] = capo_securityhub.types.export_destination.deserialize_json(
-            data["Destination"]
+        out["destination"] = (
+            capo_securityhub.types.export_destination._deserialize_json(
+                data["Destination"]
+            )
         )
     if data.get("FailureCode") is not None:
         import capo_securityhub.types.export_failure_code
 
         out["failure_code"] = (
-            capo_securityhub.types.export_failure_code.deserialize_json(
+            capo_securityhub.types.export_failure_code._deserialize_json(
                 data["FailureCode"]
             )
         )
@@ -102,13 +104,13 @@ def deserialize_json(data: dict) -> GetExportJobV2Response:
     if data.get("StartedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["started_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["started_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["StartedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["ended_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["ended_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["EndedAt"]
         )
     return out

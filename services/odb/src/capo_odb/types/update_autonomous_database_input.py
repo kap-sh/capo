@@ -148,7 +148,7 @@ class UpdateAutonomousDatabaseInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
     out: dict = {}
     out["autonomousDatabaseId"] = value["autonomous_database_id"]
     if "admin_password" in value:
@@ -178,27 +178,29 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
     if "db_workload" in value:
         import capo_odb.types.db_workload
 
-        out["dbWorkload"] = capo_odb.types.db_workload.serialize_aws_json_1_0(
+        out["dbWorkload"] = capo_odb.types.db_workload._serialize_aws_json_1_0(
             value["db_workload"]
         )
     if "db_tools_details" in value:
         import capo_odb.types.database_tool_list
 
         out["dbToolsDetails"] = (
-            capo_odb.types.database_tool_list.serialize_aws_json_1_0(
+            capo_odb.types.database_tool_list._serialize_aws_json_1_0(
                 value["db_tools_details"]
             )
         )
     if "database_edition" in value:
         import capo_odb.types.database_edition
 
-        out["databaseEdition"] = capo_odb.types.database_edition.serialize_aws_json_1_0(
-            value["database_edition"]
+        out["databaseEdition"] = (
+            capo_odb.types.database_edition._serialize_aws_json_1_0(
+                value["database_edition"]
+            )
         )
     if "license_model" in value:
         import capo_odb.types.license_model
 
-        out["licenseModel"] = capo_odb.types.license_model.serialize_aws_json_1_0(
+        out["licenseModel"] = capo_odb.types.license_model._serialize_aws_json_1_0(
             value["license_model"]
         )
     if "is_auto_scaling_enabled" in value:
@@ -237,7 +239,7 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
         import capo_odb.types.autonomous_maintenance_schedule_type
 
         out["autonomousMaintenanceScheduleType"] = (
-            capo_odb.types.autonomous_maintenance_schedule_type.serialize_aws_json_1_0(
+            capo_odb.types.autonomous_maintenance_schedule_type._serialize_aws_json_1_0(
                 value["autonomous_maintenance_schedule_type"]
             )
         )
@@ -245,7 +247,7 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
         import capo_odb.types.customer_contacts
 
         out["customerContactsToSendToOCI"] = (
-            capo_odb.types.customer_contacts.serialize_aws_json_1_0(
+            capo_odb.types.customer_contacts._serialize_aws_json_1_0(
                 value["customer_contacts_to_send_to_oci"]
             )
         )
@@ -253,7 +255,7 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
         import capo_odb.types.scheduled_operation_details_list
 
         out["scheduledOperations"] = (
-            capo_odb.types.scheduled_operation_details_list.serialize_aws_json_1_0(
+            capo_odb.types.scheduled_operation_details_list._serialize_aws_json_1_0(
                 value["scheduled_operations"]
             )
         )
@@ -261,27 +263,31 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
         import capo_odb.types.long_term_backup_schedule
 
         out["longTermBackupSchedule"] = (
-            capo_odb.types.long_term_backup_schedule.serialize_aws_json_1_0(
+            capo_odb.types.long_term_backup_schedule._serialize_aws_json_1_0(
                 value["long_term_backup_schedule"]
             )
         )
     if "open_mode" in value:
         import capo_odb.types.open_mode
 
-        out["openMode"] = capo_odb.types.open_mode.serialize_aws_json_1_0(
+        out["openMode"] = capo_odb.types.open_mode._serialize_aws_json_1_0(
             value["open_mode"]
         )
     if "permission_level" in value:
         import capo_odb.types.permission_level
 
-        out["permissionLevel"] = capo_odb.types.permission_level.serialize_aws_json_1_0(
-            value["permission_level"]
+        out["permissionLevel"] = (
+            capo_odb.types.permission_level._serialize_aws_json_1_0(
+                value["permission_level"]
+            )
         )
     if "refreshable_mode" in value:
         import capo_odb.types.refreshable_mode
 
-        out["refreshableMode"] = capo_odb.types.refreshable_mode.serialize_aws_json_1_0(
-            value["refreshable_mode"]
+        out["refreshableMode"] = (
+            capo_odb.types.refreshable_mode._serialize_aws_json_1_0(
+                value["refreshable_mode"]
+            )
         )
     if "private_endpoint_ip" in value:
         out["privateEndpointIp"] = value["private_endpoint_ip"]
@@ -295,7 +301,7 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
         import capo_odb.types.resource_pool_summary
 
         out["resourcePoolSummary"] = (
-            capo_odb.types.resource_pool_summary.serialize_aws_json_1_0(
+            capo_odb.types.resource_pool_summary._serialize_aws_json_1_0(
                 value["resource_pool_summary"]
             )
         )
@@ -303,7 +309,7 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
         import capo_odb.types.standby_allowlisted_ips_source
 
         out["standbyAllowlistedIpsSource"] = (
-            capo_odb.types.standby_allowlisted_ips_source.serialize_aws_json_1_0(
+            capo_odb.types.standby_allowlisted_ips_source._serialize_aws_json_1_0(
                 value["standby_allowlisted_ips_source"]
             )
         )
@@ -311,14 +317,14 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
         import capo_odb.types.string_list
 
         out["standbyAllowlistedIps"] = (
-            capo_odb.types.string_list.serialize_aws_json_1_0(
+            capo_odb.types.string_list._serialize_aws_json_1_0(
                 value["standby_allowlisted_ips"]
             )
         )
     if "allowlisted_ips" in value:
         import capo_odb.types.string_list
 
-        out["allowlistedIps"] = capo_odb.types.string_list.serialize_aws_json_1_0(
+        out["allowlistedIps"] = capo_odb.types.string_list._serialize_aws_json_1_0(
             value["allowlisted_ips"]
         )
     if "auto_refresh_frequency_in_seconds" in value:
@@ -337,7 +343,7 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
         import capo_odb.types.encryption_key_provider_input
 
         out["encryptionKeyProvider"] = (
-            capo_odb.types.encryption_key_provider_input.serialize_aws_json_1_0(
+            capo_odb.types.encryption_key_provider_input._serialize_aws_json_1_0(
                 value["encryption_key_provider"]
             )
         )
@@ -345,7 +351,7 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
         import capo_odb.types.encryption_key_configuration_input
 
         out["encryptionKeyConfiguration"] = (
-            capo_odb.types.encryption_key_configuration_input.serialize_aws_json_1_0(
+            capo_odb.types.encryption_key_configuration_input._serialize_aws_json_1_0(
                 value["encryption_key_configuration"]
             )
         )
@@ -353,7 +359,7 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
         import capo_odb.types.admin_password_source
 
         out["adminPasswordSource"] = (
-            capo_odb.types.admin_password_source.serialize_aws_json_1_0(
+            capo_odb.types.admin_password_source._serialize_aws_json_1_0(
                 value["admin_password_source"]
             )
         )
@@ -361,14 +367,14 @@ def serialize_aws_json_1_0(value: UpdateAutonomousDatabaseInput) -> dict:
         import capo_odb.types.admin_password_source_configuration_input
 
         out["adminPasswordSourceConfiguration"] = (
-            capo_odb.types.admin_password_source_configuration_input.serialize_aws_json_1_0(
+            capo_odb.types.admin_password_source_configuration_input._serialize_aws_json_1_0(
                 value["admin_password_source_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateAutonomousDatabaseInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAutonomousDatabaseInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_password" in value:
         out["admin_password"] = "*** Sensitive Data Redacted ***"
@@ -376,7 +382,7 @@ def redact_sensitive(value: UpdateAutonomousDatabaseInput) -> dict[str, Any]:
         import capo_odb.types.customer_contacts
 
         out["customer_contacts_to_send_to_oci"] = (
-            capo_odb.types.customer_contacts.redact_sensitive(
+            capo_odb.types.customer_contacts._redact_sensitive(
                 value["customer_contacts_to_send_to_oci"]
             )
         )

@@ -26,19 +26,21 @@ class OntapFileSystemIdentity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OntapFileSystemIdentity) -> dict:
+def _serialize_aws_json_1_1(value: OntapFileSystemIdentity) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_fsx.types.ontap_file_system_user_type
 
-        out["Type"] = capo_fsx.types.ontap_file_system_user_type.serialize_aws_json_1_1(
-            value["type"]
+        out["Type"] = (
+            capo_fsx.types.ontap_file_system_user_type._serialize_aws_json_1_1(
+                value["type"]
+            )
         )
     if "unix_user" in value:
         import capo_fsx.types.ontap_unix_file_system_user
 
         out["UnixUser"] = (
-            capo_fsx.types.ontap_unix_file_system_user.serialize_aws_json_1_1(
+            capo_fsx.types.ontap_unix_file_system_user._serialize_aws_json_1_1(
                 value["unix_user"]
             )
         )
@@ -46,20 +48,20 @@ def serialize_aws_json_1_1(value: OntapFileSystemIdentity) -> dict:
         import capo_fsx.types.ontap_windows_file_system_user
 
         out["WindowsUser"] = (
-            capo_fsx.types.ontap_windows_file_system_user.serialize_aws_json_1_1(
+            capo_fsx.types.ontap_windows_file_system_user._serialize_aws_json_1_1(
                 value["windows_user"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OntapFileSystemIdentity:
+def _deserialize_aws_json_1_1(data: dict) -> OntapFileSystemIdentity:
     out: OntapFileSystemIdentity = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_fsx.types.ontap_file_system_user_type
 
         out["type"] = (
-            capo_fsx.types.ontap_file_system_user_type.deserialize_aws_json_1_1(
+            capo_fsx.types.ontap_file_system_user_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -67,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> OntapFileSystemIdentity:
         import capo_fsx.types.ontap_unix_file_system_user
 
         out["unix_user"] = (
-            capo_fsx.types.ontap_unix_file_system_user.deserialize_aws_json_1_1(
+            capo_fsx.types.ontap_unix_file_system_user._deserialize_aws_json_1_1(
                 data["UnixUser"]
             )
         )
@@ -75,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> OntapFileSystemIdentity:
         import capo_fsx.types.ontap_windows_file_system_user
 
         out["windows_user"] = (
-            capo_fsx.types.ontap_windows_file_system_user.deserialize_aws_json_1_1(
+            capo_fsx.types.ontap_windows_file_system_user._deserialize_aws_json_1_1(
                 data["WindowsUser"]
             )
         )

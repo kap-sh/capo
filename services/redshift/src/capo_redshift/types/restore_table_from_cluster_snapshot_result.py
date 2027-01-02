@@ -17,14 +17,14 @@ class RestoreTableFromClusterSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RestoreTableFromClusterSnapshotResult:
+def _deserialize_query(el: Element) -> RestoreTableFromClusterSnapshotResult:
     out: RestoreTableFromClusterSnapshotResult = {}  # type: ignore[typeddict-item]
     child_table_restore_status = el.find("TableRestoreStatus")
     if child_table_restore_status is not None:
         import capo_redshift.types.table_restore_status
 
         out["table_restore_status"] = (
-            capo_redshift.types.table_restore_status.deserialize_query(
+            capo_redshift.types.table_restore_status._deserialize_query(
                 child_table_restore_status
             )
         )

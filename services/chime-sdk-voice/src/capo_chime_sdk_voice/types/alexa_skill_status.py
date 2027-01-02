@@ -9,9 +9,9 @@ AlexaSkillStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlexaSkillStatus) -> str:
+def _serialize_json(value: AlexaSkillStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AlexaSkillStatus:
+def _deserialize_json(data: str) -> AlexaSkillStatus:
     return cast(AlexaSkillStatus, data)

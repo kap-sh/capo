@@ -27,11 +27,11 @@ class StartAgentRecommendationGenerationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAgentRecommendationGenerationRequest) -> dict:
+def _serialize_json(value: StartAgentRecommendationGenerationRequest) -> dict:
     out: dict = {}
     import capo_wellarchitected.types.recommendation_types
 
-    out["types"] = capo_wellarchitected.types.recommendation_types.serialize_json(
+    out["types"] = capo_wellarchitected.types.recommendation_types._serialize_json(
         value["types"]
     )
     if "name" in value:
@@ -41,11 +41,11 @@ def serialize_json(value: StartAgentRecommendationGenerationRequest) -> dict:
     if "scope" in value:
         import capo_wellarchitected.types.scope
 
-        out["scope"] = capo_wellarchitected.types.scope.serialize_json(value["scope"])
+        out["scope"] = capo_wellarchitected.types.scope._serialize_json(value["scope"])
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: StartAgentRecommendationGenerationRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

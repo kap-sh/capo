@@ -17,24 +17,24 @@ class UpdateSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSettingsRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_directory_service.types.settings
 
-    out["Settings"] = capo_directory_service.types.settings.serialize_aws_json_1_1(
+    out["Settings"] = capo_directory_service.types.settings._serialize_aws_json_1_1(
         value["settings"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSettingsRequest) -> dict:
+def _serialize_cbor(value: UpdateSettingsRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_directory_service.types.settings
 
-    out["Settings"] = capo_directory_service.types.settings.serialize_cbor(
+    out["Settings"] = capo_directory_service.types.settings._serialize_cbor(
         value["settings"]
     )
     return out

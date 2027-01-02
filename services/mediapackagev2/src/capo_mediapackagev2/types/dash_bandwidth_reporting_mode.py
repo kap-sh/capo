@@ -9,9 +9,9 @@ DashBandwidthReportingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashBandwidthReportingMode) -> str:
+def _serialize_json(value: DashBandwidthReportingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashBandwidthReportingMode:
+def _deserialize_json(data: str) -> DashBandwidthReportingMode:
     return cast(DashBandwidthReportingMode, data)

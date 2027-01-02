@@ -31,24 +31,24 @@ class GetSavingsPlansUtilizationDetailsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSavingsPlansUtilizationDetailsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSavingsPlansUtilizationDetailsRequest) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.date_interval
 
-    out["TimePeriod"] = capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
+    out["TimePeriod"] = capo_cost_explorer.types.date_interval._serialize_aws_json_1_1(
         value["time_period"]
     )
     if "filter" in value:
         import capo_cost_explorer.types.expression
 
-        out["Filter"] = capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+        out["Filter"] = capo_cost_explorer.types.expression._serialize_aws_json_1_1(
             value["filter"]
         )
     if "data_type" in value:
         import capo_cost_explorer.types.savings_plans_data_types
 
         out["DataType"] = (
-            capo_cost_explorer.types.savings_plans_data_types.serialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_data_types._serialize_aws_json_1_1(
                 value["data_type"]
             )
         )
@@ -59,7 +59,9 @@ def serialize_aws_json_1_1(value: GetSavingsPlansUtilizationDetailsRequest) -> d
     if "sort_by" in value:
         import capo_cost_explorer.types.sort_definition
 
-        out["SortBy"] = capo_cost_explorer.types.sort_definition.serialize_aws_json_1_1(
-            value["sort_by"]
+        out["SortBy"] = (
+            capo_cost_explorer.types.sort_definition._serialize_aws_json_1_1(
+                value["sort_by"]
+            )
         )
     return out

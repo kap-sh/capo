@@ -11,5 +11,5 @@ MeteringAccountIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MeteringAccountIdList) -> list:
+def _serialize_json(value: MeteringAccountIdList) -> list:
     return list(value)

@@ -9,21 +9,21 @@ TmpfsList: TypeAlias = list["capo_batch.types.tmpfs.Tmpfs"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TmpfsList) -> list:
+def _serialize_json(value: TmpfsList) -> list:
     import capo_batch.types.tmpfs
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.tmpfs.serialize_json(item))
+        out.append(capo_batch.types.tmpfs._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TmpfsList:
+def _deserialize_json(data: list) -> TmpfsList:
     import capo_batch.types.tmpfs
 
     out: TmpfsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.tmpfs.deserialize_json(item))
+        out.append(capo_batch.types.tmpfs._deserialize_json(item))
     return out

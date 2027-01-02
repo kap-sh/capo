@@ -17,14 +17,14 @@ class DeleteVpcConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteVpcConnectionResponse:
+def _deserialize_json(data: dict) -> DeleteVpcConnectionResponse:
     out: DeleteVpcConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcConnectionArn") is not None:
         out["vpc_connection_arn"] = data["vpcConnectionArn"]
     if data.get("state") is not None:
         import capo_kafka.types.vpc_connection_state
 
-        out["state"] = capo_kafka.types.vpc_connection_state.deserialize_json(
+        out["state"] = capo_kafka.types.vpc_connection_state._deserialize_json(
             data["state"]
         )
     return out

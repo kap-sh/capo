@@ -17,11 +17,13 @@ class TestRequestAuthorizationPoliciesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestRequestAuthorizationPoliciesInput) -> dict:
+def _serialize_json(value: TestRequestAuthorizationPoliciesInput) -> dict:
     out: dict = {}
     import capo_iam_toolbox.types.policy_override_list
 
-    out["policyOverrides"] = capo_iam_toolbox.types.policy_override_list.serialize_json(
-        value["policy_overrides"]
+    out["policyOverrides"] = (
+        capo_iam_toolbox.types.policy_override_list._serialize_json(
+            value["policy_overrides"]
+        )
     )
     return out

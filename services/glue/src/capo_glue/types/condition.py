@@ -25,13 +25,13 @@ class Condition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Condition) -> dict:
+def _serialize_aws_json_1_1(value: Condition) -> dict:
     out: dict = {}
     if "logical_operator" in value:
         import capo_glue.types.logical_operator
 
         out["LogicalOperator"] = (
-            capo_glue.types.logical_operator.serialize_aws_json_1_1(
+            capo_glue.types.logical_operator._serialize_aws_json_1_1(
                 value["logical_operator"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: Condition) -> dict:
     if "state" in value:
         import capo_glue.types.job_run_state
 
-        out["State"] = capo_glue.types.job_run_state.serialize_aws_json_1_1(
+        out["State"] = capo_glue.types.job_run_state._serialize_aws_json_1_1(
             value["state"]
         )
     if "crawler_name" in value:
@@ -48,19 +48,19 @@ def serialize_aws_json_1_1(value: Condition) -> dict:
     if "crawl_state" in value:
         import capo_glue.types.crawl_state
 
-        out["CrawlState"] = capo_glue.types.crawl_state.serialize_aws_json_1_1(
+        out["CrawlState"] = capo_glue.types.crawl_state._serialize_aws_json_1_1(
             value["crawl_state"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Condition:
+def _deserialize_aws_json_1_1(data: dict) -> Condition:
     out: Condition = {}  # type: ignore[typeddict-item]
     if data.get("LogicalOperator") is not None:
         import capo_glue.types.logical_operator
 
         out["logical_operator"] = (
-            capo_glue.types.logical_operator.deserialize_aws_json_1_1(
+            capo_glue.types.logical_operator._deserialize_aws_json_1_1(
                 data["LogicalOperator"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> Condition:
     if data.get("State") is not None:
         import capo_glue.types.job_run_state
 
-        out["state"] = capo_glue.types.job_run_state.deserialize_aws_json_1_1(
+        out["state"] = capo_glue.types.job_run_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("CrawlerName") is not None:
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> Condition:
     if data.get("CrawlState") is not None:
         import capo_glue.types.crawl_state
 
-        out["crawl_state"] = capo_glue.types.crawl_state.deserialize_aws_json_1_1(
+        out["crawl_state"] = capo_glue.types.crawl_state._deserialize_aws_json_1_1(
             data["CrawlState"]
         )
     return out

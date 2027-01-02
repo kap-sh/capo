@@ -9,5 +9,5 @@ CustomDomains: TypeAlias = list["capo_amplify.types.custom_domain.CustomDomain"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CustomDomains:
+def _deserialize_json(data: list) -> CustomDomains:
     return [item for item in data if item is not None]

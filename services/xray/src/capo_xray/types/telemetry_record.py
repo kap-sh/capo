@@ -34,11 +34,11 @@ class TelemetryRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryRecord) -> dict:
+def _serialize_json(value: TelemetryRecord) -> dict:
     out: dict = {}
     import capo_xray.types.timestamp
 
-    out["Timestamp"] = capo_xray.types.timestamp.serialize_json(value["timestamp"])
+    out["Timestamp"] = capo_xray.types.timestamp._serialize_json(value["timestamp"])
     if "segments_received_count" in value:
         out["SegmentsReceivedCount"] = value["segments_received_count"]
     if "segments_sent_count" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: TelemetryRecord) -> dict:
         import capo_xray.types.backend_connection_errors
 
         out["BackendConnectionErrors"] = (
-            capo_xray.types.backend_connection_errors.serialize_json(
+            capo_xray.types.backend_connection_errors._serialize_json(
                 value["backend_connection_errors"]
             )
         )

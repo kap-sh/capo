@@ -17,13 +17,13 @@ class ListSessionsForWorkerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSessionsForWorkerResponse:
+def _deserialize_json(data: dict) -> ListSessionsForWorkerResponse:
     out: ListSessionsForWorkerResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessions") is not None:
         import capo_deadline.types.list_sessions_for_worker_summaries
 
         out["sessions"] = (
-            capo_deadline.types.list_sessions_for_worker_summaries.deserialize_json(
+            capo_deadline.types.list_sessions_for_worker_summaries._deserialize_json(
                 data["sessions"]
             )
         )

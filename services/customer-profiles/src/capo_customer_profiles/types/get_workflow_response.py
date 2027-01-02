@@ -42,7 +42,7 @@ class GetWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWorkflowResponse:
+def _deserialize_json(data: dict) -> GetWorkflowResponse:
     out: GetWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowId") is not None:
         out["workflow_id"] = data["WorkflowId"]
@@ -50,14 +50,14 @@ def deserialize_json(data: dict) -> GetWorkflowResponse:
         import capo_customer_profiles.types.workflow_type
 
         out["workflow_type"] = (
-            capo_customer_profiles.types.workflow_type.deserialize_json(
+            capo_customer_profiles.types.workflow_type._deserialize_json(
                 data["WorkflowType"]
             )
         )
     if data.get("Status") is not None:
         import capo_customer_profiles.types.status
 
-        out["status"] = capo_customer_profiles.types.status.deserialize_json(
+        out["status"] = capo_customer_profiles.types.status._deserialize_json(
             data["Status"]
         )
     if data.get("ErrorDescription") is not None:
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> GetWorkflowResponse:
     if data.get("StartDate") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["start_date"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["start_date"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["StartDate"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
@@ -80,14 +80,16 @@ def deserialize_json(data: dict) -> GetWorkflowResponse:
         import capo_customer_profiles.types.workflow_attributes
 
         out["attributes"] = (
-            capo_customer_profiles.types.workflow_attributes.deserialize_json(
+            capo_customer_profiles.types.workflow_attributes._deserialize_json(
                 data["Attributes"]
             )
         )
     if data.get("Metrics") is not None:
         import capo_customer_profiles.types.workflow_metrics
 
-        out["metrics"] = capo_customer_profiles.types.workflow_metrics.deserialize_json(
-            data["Metrics"]
+        out["metrics"] = (
+            capo_customer_profiles.types.workflow_metrics._deserialize_json(
+                data["Metrics"]
+            )
         )
     return out

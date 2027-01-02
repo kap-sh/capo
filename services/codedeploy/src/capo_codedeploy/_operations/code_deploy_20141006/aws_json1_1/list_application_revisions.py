@@ -42,43 +42,43 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ApplicationDoesNotExistException":
-            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ApplicationNameRequiredException":
-            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "BucketNameFilterRequiredException":
-            raise capo_codedeploy.errors.bucket_name_filter_required_exception.BucketNameFilterRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.bucket_name_filter_required_exception.BucketNameFilterRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidApplicationNameException":
-            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidBucketNameFilterException":
-            raise capo_codedeploy.errors.invalid_bucket_name_filter_exception.InvalidBucketNameFilterException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_bucket_name_filter_exception.InvalidBucketNameFilterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDeployedStateFilterException":
-            raise capo_codedeploy.errors.invalid_deployed_state_filter_exception.InvalidDeployedStateFilterException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_deployed_state_filter_exception.InvalidDeployedStateFilterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidKeyPrefixFilterException":
-            raise capo_codedeploy.errors.invalid_key_prefix_filter_exception.InvalidKeyPrefixFilterException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_key_prefix_filter_exception.InvalidKeyPrefixFilterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidSortByException":
-            raise capo_codedeploy.errors.invalid_sort_by_exception.InvalidSortByException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_sort_by_exception.InvalidSortByException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidSortOrderException":
-            raise capo_codedeploy.errors.invalid_sort_order_exception.InvalidSortOrderException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_sort_order_exception.InvalidSortOrderException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -88,7 +88,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_application_revisions_output.ListApplicationRevisionsOutput:
-    out: capo_codedeploy.types.list_application_revisions_output.ListApplicationRevisionsOutput = capo_codedeploy.types.list_application_revisions_output.deserialize_aws_json_1_1(
+    out: capo_codedeploy.types.list_application_revisions_output.ListApplicationRevisionsOutput = capo_codedeploy.types.list_application_revisions_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -97,7 +97,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_application_revisions_output.ListApplicationRevisionsOutput:
-    out: capo_codedeploy.types.list_application_revisions_output.ListApplicationRevisionsOutput = capo_codedeploy.types.list_application_revisions_output.deserialize_aws_json_1_1(
+    out: capo_codedeploy.types.list_application_revisions_output.ListApplicationRevisionsOutput = capo_codedeploy.types.list_application_revisions_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -148,7 +148,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.ListApplicationRevisions"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.list_application_revisions_input.serialize_aws_json_1_1(
+        capo_codedeploy.types.list_application_revisions_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

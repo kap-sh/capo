@@ -10,7 +10,7 @@ LoadBalancerTlsCertificateDnsRecordCreationStateCode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: str,
 ) -> LoadBalancerTlsCertificateDnsRecordCreationStateCode:
     return cast(LoadBalancerTlsCertificateDnsRecordCreationStateCode, data)

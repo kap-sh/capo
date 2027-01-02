@@ -40,7 +40,7 @@ class RemediationGuidance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationGuidance:
+def _deserialize_json(data: dict) -> RemediationGuidance:
     out: RemediationGuidance = {}  # type: ignore[typeddict-item]
     if data.get("TargetTypeName") is not None:
         out["target_type_name"] = data["TargetTypeName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> RemediationGuidance:
         import capo_securityhub.types.remediation_guidance_context
 
         out["context"] = (
-            capo_securityhub.types.remediation_guidance_context.deserialize_json(
+            capo_securityhub.types.remediation_guidance_context._deserialize_json(
                 data["Context"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> RemediationGuidance:
         import capo_securityhub.types.remediation_guidance_specification
 
         out["specification"] = (
-            capo_securityhub.types.remediation_guidance_specification.deserialize_json(
+            capo_securityhub.types.remediation_guidance_specification._deserialize_json(
                 data["Specification"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> RemediationGuidance:
         import capo_securityhub.types.remediation_guidance_examples
 
         out["examples"] = (
-            capo_securityhub.types.remediation_guidance_examples.deserialize_json(
+            capo_securityhub.types.remediation_guidance_examples._deserialize_json(
                 data["Examples"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> RemediationGuidance:
         import capo_securityhub.types.remediation_guidance_metadata
 
         out["metadata"] = (
-            capo_securityhub.types.remediation_guidance_metadata.deserialize_json(
+            capo_securityhub.types.remediation_guidance_metadata._deserialize_json(
                 data["Metadata"]
             )
         )

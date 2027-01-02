@@ -22,6 +22,6 @@ class ListHarnessVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHarnessVersionsRequest) -> dict:
+def _serialize_json(value: ListHarnessVersionsRequest) -> dict:
     out: dict = {}
     return out

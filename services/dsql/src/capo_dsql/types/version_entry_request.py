@@ -17,10 +17,10 @@ class VersionEntryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VersionEntryRequest) -> dict:
+def _serialize_json(value: VersionEntryRequest) -> dict:
     out: dict = {}
     out["version"] = value["version"]
     import capo_dsql.types.version_action
 
-    out["action"] = capo_dsql.types.version_action.serialize_json(value["action"])
+    out["action"] = capo_dsql.types.version_action._serialize_json(value["action"])
     return out

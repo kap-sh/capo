@@ -45,13 +45,13 @@ class WorkspacesPoolSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkspacesPoolSession:
+def _deserialize_aws_json_1_1(data: dict) -> WorkspacesPoolSession:
     out: WorkspacesPoolSession = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationType") is not None:
         import capo_workspaces.types.authentication_type
 
         out["authentication_type"] = (
-            capo_workspaces.types.authentication_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.authentication_type._deserialize_aws_json_1_1(
                 data["AuthenticationType"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPoolSession:
         import capo_workspaces.types.session_connection_state
 
         out["connection_state"] = (
-            capo_workspaces.types.session_connection_state.deserialize_aws_json_1_1(
+            capo_workspaces.types.session_connection_state._deserialize_aws_json_1_1(
                 data["ConnectionState"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPoolSession:
         import capo_workspaces.types.timestamp
 
         out["expiration_time"] = (
-            capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+            capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
                 data["ExpirationTime"]
             )
         )
@@ -85,14 +85,14 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPoolSession:
         import capo_workspaces.types.network_access_configuration
 
         out["network_access_configuration"] = (
-            capo_workspaces.types.network_access_configuration.deserialize_aws_json_1_1(
+            capo_workspaces.types.network_access_configuration._deserialize_aws_json_1_1(
                 data["NetworkAccessConfiguration"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["start_time"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("UserId") is not None:
@@ -103,13 +103,13 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPoolSession:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkspacesPoolSession:
+def _deserialize_cbor(data: dict) -> WorkspacesPoolSession:
     out: WorkspacesPoolSession = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationType") is not None:
         import capo_workspaces.types.authentication_type
 
         out["authentication_type"] = (
-            capo_workspaces.types.authentication_type.deserialize_cbor(
+            capo_workspaces.types.authentication_type._deserialize_cbor(
                 data["AuthenticationType"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_cbor(data: dict) -> WorkspacesPoolSession:
         import capo_workspaces.types.session_connection_state
 
         out["connection_state"] = (
-            capo_workspaces.types.session_connection_state.deserialize_cbor(
+            capo_workspaces.types.session_connection_state._deserialize_cbor(
                 data["ConnectionState"]
             )
         )
@@ -134,21 +134,21 @@ def deserialize_cbor(data: dict) -> WorkspacesPoolSession:
     if data.get("ExpirationTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["expiration_time"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["expiration_time"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["ExpirationTime"]
         )
     if data.get("NetworkAccessConfiguration") is not None:
         import capo_workspaces.types.network_access_configuration
 
         out["network_access_configuration"] = (
-            capo_workspaces.types.network_access_configuration.deserialize_cbor(
+            capo_workspaces.types.network_access_configuration._deserialize_cbor(
                 data["NetworkAccessConfiguration"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["start_time"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("UserId") is not None:

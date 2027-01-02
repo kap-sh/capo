@@ -20,13 +20,13 @@ class UpdateContactScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateContactScheduleRequest) -> dict:
+def _serialize_json(value: UpdateContactScheduleRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["ContactId"] = value["contact_id"]
     import capo_connect.types.timestamp
 
-    out["ScheduledTime"] = capo_connect.types.timestamp.serialize_json(
+    out["ScheduledTime"] = capo_connect.types.timestamp._serialize_json(
         value["scheduled_time"]
     )
     return out

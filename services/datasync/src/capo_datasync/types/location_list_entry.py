@@ -17,7 +17,7 @@ class LocationListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LocationListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> LocationListEntry:
     out: LocationListEntry = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> LocationListEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LocationListEntry:
+def _deserialize_cbor(data: dict) -> LocationListEntry:
     out: LocationListEntry = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]

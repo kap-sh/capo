@@ -19,7 +19,7 @@ class GetBlueprintRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBlueprintRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetBlueprintRequest) -> dict:
     out: dict = {}
     out["BlueprintArn"] = value["blueprint_arn"]
     if "blueprint_version" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: GetBlueprintRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetBlueprintRequest) -> dict:
+def _serialize_cbor(value: GetBlueprintRequest) -> dict:
     out: dict = {}
     out["BlueprintArn"] = value["blueprint_arn"]
     if "blueprint_version" in value:

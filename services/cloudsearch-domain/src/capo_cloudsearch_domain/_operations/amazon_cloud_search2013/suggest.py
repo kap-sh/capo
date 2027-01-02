@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "SearchException":
-            raise capo_cloudsearch_domain.errors.search_exception.SearchException.from_json(
+            raise capo_cloudsearch_domain.errors.search_exception.SearchException._from_json(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudsearch_domain.types.suggest_response.SuggestResponse:
     out: capo_cloudsearch_domain.types.suggest_response.SuggestResponse = (
-        capo_cloudsearch_domain.types.suggest_response.deserialize_json(
+        capo_cloudsearch_domain.types.suggest_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudsearch_domain.types.suggest_response.SuggestResponse:
     out: capo_cloudsearch_domain.types.suggest_response.SuggestResponse = (
-        capo_cloudsearch_domain.types.suggest_response.deserialize_json(
+        capo_cloudsearch_domain.types.suggest_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

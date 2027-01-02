@@ -14,25 +14,25 @@ class TypeConverter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TypeConverter) -> dict:
+def _serialize_aws_json_1_1(value: TypeConverter) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.type_converter_entries
 
     out["entries"] = (
-        capo_cloudwatch_logs.types.type_converter_entries.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.type_converter_entries._serialize_aws_json_1_1(
             value["entries"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TypeConverter:
+def _deserialize_aws_json_1_1(data: dict) -> TypeConverter:
     out: TypeConverter = {}  # type: ignore[typeddict-item]
     if data.get("entries") is not None:
         import capo_cloudwatch_logs.types.type_converter_entries
 
         out["entries"] = (
-            capo_cloudwatch_logs.types.type_converter_entries.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.type_converter_entries._deserialize_aws_json_1_1(
                 data["entries"]
             )
         )

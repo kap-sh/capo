@@ -7,9 +7,9 @@ Eac3AtmosBitstreamMode: TypeAlias = Literal["COMPLETE_MAIN",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3AtmosBitstreamMode) -> str:
+def _serialize_json(value: Eac3AtmosBitstreamMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3AtmosBitstreamMode:
+def _deserialize_json(data: str) -> Eac3AtmosBitstreamMode:
     return cast(Eac3AtmosBitstreamMode, data)

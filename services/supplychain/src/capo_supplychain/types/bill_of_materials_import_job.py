@@ -24,7 +24,7 @@ class BillOfMaterialsImportJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BillOfMaterialsImportJob:
+def _deserialize_json(data: dict) -> BillOfMaterialsImportJob:
     out: BillOfMaterialsImportJob = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> BillOfMaterialsImportJob:
         import capo_supplychain.types.configuration_job_status
 
         out["status"] = (
-            capo_supplychain.types.configuration_job_status.deserialize_json(
+            capo_supplychain.types.configuration_job_status._deserialize_json(
                 data["status"]
             )
         )

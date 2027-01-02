@@ -16,14 +16,14 @@ class ProcessingStoppingCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingStoppingCondition) -> dict:
+def _serialize_aws_json_1_1(value: ProcessingStoppingCondition) -> dict:
     out: dict = {}
     if "max_runtime_in_seconds" in value:
         out["MaxRuntimeInSeconds"] = value["max_runtime_in_seconds"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProcessingStoppingCondition:
+def _deserialize_aws_json_1_1(data: dict) -> ProcessingStoppingCondition:
     out: ProcessingStoppingCondition = {}  # type: ignore[typeddict-item]
     if data.get("MaxRuntimeInSeconds") is not None:
         out["max_runtime_in_seconds"] = data["MaxRuntimeInSeconds"]

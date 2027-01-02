@@ -27,7 +27,7 @@ class WarmPoolConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WarmPoolConfig) -> dict:
+def _serialize_json(value: WarmPoolConfig) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
@@ -38,7 +38,7 @@ def serialize_json(value: WarmPoolConfig) -> dict:
     if "pool_state" in value:
         import capo_eks.types.warm_pool_state
 
-        out["poolState"] = capo_eks.types.warm_pool_state.serialize_json(
+        out["poolState"] = capo_eks.types.warm_pool_state._serialize_json(
             value["pool_state"]
         )
     if "reuse_on_scale_in" in value:
@@ -46,7 +46,7 @@ def serialize_json(value: WarmPoolConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WarmPoolConfig:
+def _deserialize_json(data: dict) -> WarmPoolConfig:
     out: WarmPoolConfig = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> WarmPoolConfig:
     if data.get("poolState") is not None:
         import capo_eks.types.warm_pool_state
 
-        out["pool_state"] = capo_eks.types.warm_pool_state.deserialize_json(
+        out["pool_state"] = capo_eks.types.warm_pool_state._deserialize_json(
             data["poolState"]
         )
     if data.get("reuseOnScaleIn") is not None:

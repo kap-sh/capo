@@ -10,9 +10,9 @@ Eac3AtmosDynamicRangeControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3AtmosDynamicRangeControl) -> str:
+def _serialize_json(value: Eac3AtmosDynamicRangeControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3AtmosDynamicRangeControl:
+def _deserialize_json(data: str) -> Eac3AtmosDynamicRangeControl:
     return cast(Eac3AtmosDynamicRangeControl, data)

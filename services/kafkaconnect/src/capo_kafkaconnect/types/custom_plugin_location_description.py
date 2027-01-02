@@ -16,13 +16,13 @@ class CustomPluginLocationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomPluginLocationDescription:
+def _deserialize_json(data: dict) -> CustomPluginLocationDescription:
     out: CustomPluginLocationDescription = {}  # type: ignore[typeddict-item]
     if data.get("s3Location") is not None:
         import capo_kafkaconnect.types.s3_location_description
 
         out["s3_location"] = (
-            capo_kafkaconnect.types.s3_location_description.deserialize_json(
+            capo_kafkaconnect.types.s3_location_description._deserialize_json(
                 data["s3Location"]
             )
         )

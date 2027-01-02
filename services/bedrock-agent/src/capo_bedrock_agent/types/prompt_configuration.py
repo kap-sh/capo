@@ -41,26 +41,26 @@ class PromptConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptConfiguration) -> dict:
+def _serialize_json(value: PromptConfiguration) -> dict:
     out: dict = {}
     if "prompt_type" in value:
         import capo_bedrock_agent.types.prompt_type
 
-        out["promptType"] = capo_bedrock_agent.types.prompt_type.serialize_json(
+        out["promptType"] = capo_bedrock_agent.types.prompt_type._serialize_json(
             value["prompt_type"]
         )
     if "prompt_creation_mode" in value:
         import capo_bedrock_agent.types.creation_mode
 
         out["promptCreationMode"] = (
-            capo_bedrock_agent.types.creation_mode.serialize_json(
+            capo_bedrock_agent.types.creation_mode._serialize_json(
                 value["prompt_creation_mode"]
             )
         )
     if "prompt_state" in value:
         import capo_bedrock_agent.types.prompt_state
 
-        out["promptState"] = capo_bedrock_agent.types.prompt_state.serialize_json(
+        out["promptState"] = capo_bedrock_agent.types.prompt_state._serialize_json(
             value["prompt_state"]
         )
     if "base_prompt_template" in value:
@@ -69,14 +69,14 @@ def serialize_json(value: PromptConfiguration) -> dict:
         import capo_bedrock_agent.types.inference_configuration
 
         out["inferenceConfiguration"] = (
-            capo_bedrock_agent.types.inference_configuration.serialize_json(
+            capo_bedrock_agent.types.inference_configuration._serialize_json(
                 value["inference_configuration"]
             )
         )
     if "parser_mode" in value:
         import capo_bedrock_agent.types.creation_mode
 
-        out["parserMode"] = capo_bedrock_agent.types.creation_mode.serialize_json(
+        out["parserMode"] = capo_bedrock_agent.types.creation_mode._serialize_json(
             value["parser_mode"]
         )
     if "foundation_model" in value:
@@ -86,26 +86,26 @@ def serialize_json(value: PromptConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PromptConfiguration:
+def _deserialize_json(data: dict) -> PromptConfiguration:
     out: PromptConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("promptType") is not None:
         import capo_bedrock_agent.types.prompt_type
 
-        out["prompt_type"] = capo_bedrock_agent.types.prompt_type.deserialize_json(
+        out["prompt_type"] = capo_bedrock_agent.types.prompt_type._deserialize_json(
             data["promptType"]
         )
     if data.get("promptCreationMode") is not None:
         import capo_bedrock_agent.types.creation_mode
 
         out["prompt_creation_mode"] = (
-            capo_bedrock_agent.types.creation_mode.deserialize_json(
+            capo_bedrock_agent.types.creation_mode._deserialize_json(
                 data["promptCreationMode"]
             )
         )
     if data.get("promptState") is not None:
         import capo_bedrock_agent.types.prompt_state
 
-        out["prompt_state"] = capo_bedrock_agent.types.prompt_state.deserialize_json(
+        out["prompt_state"] = capo_bedrock_agent.types.prompt_state._deserialize_json(
             data["promptState"]
         )
     if data.get("basePromptTemplate") is not None:
@@ -114,14 +114,14 @@ def deserialize_json(data: dict) -> PromptConfiguration:
         import capo_bedrock_agent.types.inference_configuration
 
         out["inference_configuration"] = (
-            capo_bedrock_agent.types.inference_configuration.deserialize_json(
+            capo_bedrock_agent.types.inference_configuration._deserialize_json(
                 data["inferenceConfiguration"]
             )
         )
     if data.get("parserMode") is not None:
         import capo_bedrock_agent.types.creation_mode
 
-        out["parser_mode"] = capo_bedrock_agent.types.creation_mode.deserialize_json(
+        out["parser_mode"] = capo_bedrock_agent.types.creation_mode._deserialize_json(
             data["parserMode"]
         )
     if data.get("foundationModel") is not None:
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> PromptConfiguration:
     return out
 
 
-def redact_sensitive(value: PromptConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PromptConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "base_prompt_template" in value:
         out["base_prompt_template"] = "*** Sensitive Data Redacted ***"

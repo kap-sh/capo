@@ -28,7 +28,7 @@ class SpendSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpendSummary) -> dict:
+def _serialize_aws_json_1_1(value: SpendSummary) -> dict:
     out: dict = {}
     if "principals_with_spend" in value:
         out["PrincipalsWithSpend"] = value["principals_with_spend"]
@@ -37,21 +37,21 @@ def serialize_aws_json_1_1(value: SpendSummary) -> dict:
     if "total_spend" in value:
         import capo_budgets.types.spend
 
-        out["TotalSpend"] = capo_budgets.types.spend.serialize_aws_json_1_1(
+        out["TotalSpend"] = capo_budgets.types.spend._serialize_aws_json_1_1(
             value["total_spend"]
         )
     if "last_updated_time" in value:
         import capo_budgets.types.generic_timestamp
 
         out["LastUpdatedTime"] = (
-            capo_budgets.types.generic_timestamp.serialize_aws_json_1_1(
+            capo_budgets.types.generic_timestamp._serialize_aws_json_1_1(
                 value["last_updated_time"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SpendSummary:
+def _deserialize_aws_json_1_1(data: dict) -> SpendSummary:
     out: SpendSummary = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalsWithSpend") is not None:
         out["principals_with_spend"] = data["PrincipalsWithSpend"]
@@ -60,14 +60,14 @@ def deserialize_aws_json_1_1(data: dict) -> SpendSummary:
     if data.get("TotalSpend") is not None:
         import capo_budgets.types.spend
 
-        out["total_spend"] = capo_budgets.types.spend.deserialize_aws_json_1_1(
+        out["total_spend"] = capo_budgets.types.spend._deserialize_aws_json_1_1(
             data["TotalSpend"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_budgets.types.generic_timestamp
 
         out["last_updated_time"] = (
-            capo_budgets.types.generic_timestamp.deserialize_aws_json_1_1(
+            capo_budgets.types.generic_timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )

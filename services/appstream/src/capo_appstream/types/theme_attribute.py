@@ -6,10 +6,10 @@ ThemeAttribute: TypeAlias = Literal["FOOTER_LINKS",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThemeAttribute) -> str:
+def _serialize_aws_json_1_1(value: ThemeAttribute) -> str:
     return value
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ThemeAttribute) -> str:
+def _serialize_cbor(value: ThemeAttribute) -> str:
     return value

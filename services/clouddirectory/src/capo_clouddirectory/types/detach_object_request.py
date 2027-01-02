@@ -20,11 +20,11 @@ class DetachObjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetachObjectRequest) -> dict:
+def _serialize_json(value: DetachObjectRequest) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.object_reference
 
-    out["ParentReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["ParentReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["parent_reference"]
     )
     out["LinkName"] = value["link_name"]

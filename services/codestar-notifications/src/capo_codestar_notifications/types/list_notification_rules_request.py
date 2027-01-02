@@ -22,13 +22,13 @@ class ListNotificationRulesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNotificationRulesRequest) -> dict:
+def _serialize_json(value: ListNotificationRulesRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_codestar_notifications.types.list_notification_rules_filters
 
         out["Filters"] = (
-            capo_codestar_notifications.types.list_notification_rules_filters.serialize_json(
+            capo_codestar_notifications.types.list_notification_rules_filters._serialize_json(
                 value["filters"]
             )
         )

@@ -14,11 +14,11 @@ class DescribeDomainsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainsRequest) -> dict:
+def _serialize_json(value: DescribeDomainsRequest) -> dict:
     out: dict = {}
     import capo_opensearch.types.domain_name_list
 
-    out["DomainNames"] = capo_opensearch.types.domain_name_list.serialize_json(
+    out["DomainNames"] = capo_opensearch.types.domain_name_list._serialize_json(
         value["domain_names"]
     )
     return out

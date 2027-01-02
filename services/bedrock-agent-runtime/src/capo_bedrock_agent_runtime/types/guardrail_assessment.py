@@ -31,13 +31,13 @@ class GuardrailAssessment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAssessment:
+def _deserialize_json(data: dict) -> GuardrailAssessment:
     out: GuardrailAssessment = {}  # type: ignore[typeddict-item]
     if data.get("topicPolicy") is not None:
         import capo_bedrock_agent_runtime.types.guardrail_topic_policy_assessment
 
         out["topic_policy"] = (
-            capo_bedrock_agent_runtime.types.guardrail_topic_policy_assessment.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_topic_policy_assessment._deserialize_json(
                 data["topicPolicy"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GuardrailAssessment:
         import capo_bedrock_agent_runtime.types.guardrail_content_policy_assessment
 
         out["content_policy"] = (
-            capo_bedrock_agent_runtime.types.guardrail_content_policy_assessment.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_content_policy_assessment._deserialize_json(
                 data["contentPolicy"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> GuardrailAssessment:
         import capo_bedrock_agent_runtime.types.guardrail_word_policy_assessment
 
         out["word_policy"] = (
-            capo_bedrock_agent_runtime.types.guardrail_word_policy_assessment.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_word_policy_assessment._deserialize_json(
                 data["wordPolicy"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> GuardrailAssessment:
         import capo_bedrock_agent_runtime.types.guardrail_sensitive_information_policy_assessment
 
         out["sensitive_information_policy"] = (
-            capo_bedrock_agent_runtime.types.guardrail_sensitive_information_policy_assessment.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_sensitive_information_policy_assessment._deserialize_json(
                 data["sensitiveInformationPolicy"]
             )
         )

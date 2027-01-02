@@ -33,7 +33,7 @@ class CreateEventSourceResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateEventSourceResponse:
+def _deserialize_cbor(data: dict) -> CreateEventSourceResponse:
     out: CreateEventSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventSourceArn") is not None:
         out["event_source_arn"] = data["EventSourceArn"]
@@ -44,33 +44,33 @@ def deserialize_cbor(data: dict) -> CreateEventSourceResponse:
     if data.get("State") is not None:
         import capo_eventbridgev2.types.event_source_state
 
-        out["state"] = capo_eventbridgev2.types.event_source_state.deserialize_cbor(
+        out["state"] = capo_eventbridgev2.types.event_source_state._deserialize_cbor(
             data["State"]
         )
     if data.get("EventSourceDetails") is not None:
         import capo_eventbridgev2.types.event_source_details
 
         out["event_source_details"] = (
-            capo_eventbridgev2.types.event_source_details.deserialize_cbor(
+            capo_eventbridgev2.types.event_source_details._deserialize_cbor(
                 data["EventSourceDetails"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["creation_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_eventbridgev2.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     return out
 
 
-def redact_sensitive(value: CreateEventSourceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEventSourceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_source_details" in value:
         import capo_eventbridgev2.types.event_source_details
 
         out["event_source_details"] = (
-            capo_eventbridgev2.types.event_source_details.redact_sensitive(
+            capo_eventbridgev2.types.event_source_details._redact_sensitive(
                 value["event_source_details"]
             )
         )

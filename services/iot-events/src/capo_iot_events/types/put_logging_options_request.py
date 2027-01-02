@@ -14,11 +14,11 @@ class PutLoggingOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutLoggingOptionsRequest) -> dict:
+def _serialize_json(value: PutLoggingOptionsRequest) -> dict:
     out: dict = {}
     import capo_iot_events.types.logging_options
 
-    out["loggingOptions"] = capo_iot_events.types.logging_options.serialize_json(
+    out["loggingOptions"] = capo_iot_events.types.logging_options._serialize_json(
         value["logging_options"]
     )
     return out

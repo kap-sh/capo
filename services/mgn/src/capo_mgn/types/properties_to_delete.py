@@ -11,5 +11,5 @@ PropertiesToDelete: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertiesToDelete) -> list:
+def _serialize_json(value: PropertiesToDelete) -> list:
     return list(value)

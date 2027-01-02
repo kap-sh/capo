@@ -22,27 +22,27 @@ class MultiRegionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MultiRegionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> MultiRegionConfiguration:
     out: MultiRegionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MultiRegionKeyType") is not None:
         import capo_kms.types.multi_region_key_type
 
         out["multi_region_key_type"] = (
-            capo_kms.types.multi_region_key_type.deserialize_aws_json_1_1(
+            capo_kms.types.multi_region_key_type._deserialize_aws_json_1_1(
                 data["MultiRegionKeyType"]
             )
         )
     if data.get("PrimaryKey") is not None:
         import capo_kms.types.multi_region_key
 
-        out["primary_key"] = capo_kms.types.multi_region_key.deserialize_aws_json_1_1(
+        out["primary_key"] = capo_kms.types.multi_region_key._deserialize_aws_json_1_1(
             data["PrimaryKey"]
         )
     if data.get("ReplicaKeys") is not None:
         import capo_kms.types.multi_region_key_list
 
         out["replica_keys"] = (
-            capo_kms.types.multi_region_key_list.deserialize_aws_json_1_1(
+            capo_kms.types.multi_region_key_list._deserialize_aws_json_1_1(
                 data["ReplicaKeys"]
             )
         )

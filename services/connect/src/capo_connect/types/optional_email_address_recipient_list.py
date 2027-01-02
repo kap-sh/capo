@@ -11,18 +11,18 @@ OptionalEmailAddressRecipientList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OptionalEmailAddressRecipientList) -> list:
+def _serialize_json(value: OptionalEmailAddressRecipientList) -> list:
     import capo_connect.types.email_address_info
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.email_address_info.serialize_json(item))
+        out.append(capo_connect.types.email_address_info._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: OptionalEmailAddressRecipientList) -> list[Any]:
+def _redact_sensitive(value: OptionalEmailAddressRecipientList) -> list[Any]:
     import capo_connect.types.email_address_info
 
     return [
-        capo_connect.types.email_address_info.redact_sensitive(item) for item in value
+        capo_connect.types.email_address_info._redact_sensitive(item) for item in value
     ]

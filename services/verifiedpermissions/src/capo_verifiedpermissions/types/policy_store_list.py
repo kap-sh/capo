@@ -11,7 +11,7 @@ PolicyStoreList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> PolicyStoreList:
+def _deserialize_aws_json_1_0(data: list) -> PolicyStoreList:
     import capo_verifiedpermissions.types.policy_store_item
 
     out: PolicyStoreList = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_0(data: list) -> PolicyStoreList:
         if item is None:
             continue
         out.append(
-            capo_verifiedpermissions.types.policy_store_item.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.policy_store_item._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: PolicyStoreList) -> list[Any]:
+def _redact_sensitive(value: PolicyStoreList) -> list[Any]:
     import capo_verifiedpermissions.types.policy_store_item
 
     return [
-        capo_verifiedpermissions.types.policy_store_item.redact_sensitive(item)
+        capo_verifiedpermissions.types.policy_store_item._redact_sensitive(item)
         for item in value
     ]

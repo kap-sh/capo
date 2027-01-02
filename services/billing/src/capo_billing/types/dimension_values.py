@@ -17,23 +17,23 @@ class DimensionValues(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DimensionValues) -> dict:
+def _serialize_aws_json_1_0(value: DimensionValues) -> dict:
     out: dict = {}
     import capo_billing.types.dimension
 
-    out["key"] = capo_billing.types.dimension.serialize_aws_json_1_0(value["key"])
+    out["key"] = capo_billing.types.dimension._serialize_aws_json_1_0(value["key"])
     import capo_billing.types.values
 
-    out["values"] = capo_billing.types.values.serialize_aws_json_1_0(value["values"])
+    out["values"] = capo_billing.types.values._serialize_aws_json_1_0(value["values"])
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DimensionValues:
+def _deserialize_aws_json_1_0(data: dict) -> DimensionValues:
     out: DimensionValues = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         import capo_billing.types.dimension
 
-        out["key"] = capo_billing.types.dimension.deserialize_aws_json_1_0(data["key"])
+        out["key"] = capo_billing.types.dimension._deserialize_aws_json_1_0(data["key"])
     else:
         import typing
 
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> DimensionValues:
     if data.get("values") is not None:
         import capo_billing.types.values
 
-        out["values"] = capo_billing.types.values.deserialize_aws_json_1_0(
+        out["values"] = capo_billing.types.values._deserialize_aws_json_1_0(
             data["values"]
         )
     else:

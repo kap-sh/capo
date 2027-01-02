@@ -8,6 +8,6 @@ class DeleteRunBatchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteRunBatchResponse:
+def _deserialize_json(data: dict) -> DeleteRunBatchResponse:
     out: DeleteRunBatchResponse = {}  # type: ignore[typeddict-item]
     return out

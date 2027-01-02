@@ -16,13 +16,13 @@ class HostCpuOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> HostCpuOptions:
+def _deserialize_ec2_query(el: Element) -> HostCpuOptions:
     out: HostCpuOptions = {}  # type: ignore[typeddict-item]
     child_amd_sev_snp = el.find("amdSevSnp")
     if child_amd_sev_snp is not None:
         import capo_ec2.types.amd_sev_snp
 
-        out["amd_sev_snp"] = capo_ec2.types.amd_sev_snp.deserialize_ec2_query(
+        out["amd_sev_snp"] = capo_ec2.types.amd_sev_snp._deserialize_ec2_query(
             child_amd_sev_snp
         )
     return out

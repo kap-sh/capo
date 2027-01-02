@@ -11,13 +11,13 @@ DatasetAugmentedManifestsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetAugmentedManifestsList) -> list:
+def _serialize_aws_json_1_1(value: DatasetAugmentedManifestsList) -> list:
     import capo_comprehend.types.dataset_augmented_manifests_list_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_comprehend.types.dataset_augmented_manifests_list_item.serialize_aws_json_1_1(
+            capo_comprehend.types.dataset_augmented_manifests_list_item._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,13 +25,13 @@ def serialize_aws_json_1_1(value: DatasetAugmentedManifestsList) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DatasetAugmentedManifestsList) -> list:
+def _serialize_cbor(value: DatasetAugmentedManifestsList) -> list:
     import capo_comprehend.types.dataset_augmented_manifests_list_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_comprehend.types.dataset_augmented_manifests_list_item.serialize_cbor(
+            capo_comprehend.types.dataset_augmented_manifests_list_item._serialize_cbor(
                 item
             )
         )

@@ -26,7 +26,7 @@ class ListFacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFacesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFacesRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     if "next_token" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ListFacesRequest) -> dict:
     if "face_ids" in value:
         import capo_rekognition.types.face_id_list
 
-        out["FaceIds"] = capo_rekognition.types.face_id_list.serialize_aws_json_1_1(
+        out["FaceIds"] = capo_rekognition.types.face_id_list._serialize_aws_json_1_1(
             value["face_ids"]
         )
     return out

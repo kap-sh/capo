@@ -11,20 +11,20 @@ AwsEcsTaskDefinitionPlacementConstraintsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskDefinitionPlacementConstraintsList) -> list:
+def _serialize_json(value: AwsEcsTaskDefinitionPlacementConstraintsList) -> list:
     import capo_securityhub.types.aws_ecs_task_definition_placement_constraints_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_placement_constraints_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_placement_constraints_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEcsTaskDefinitionPlacementConstraintsList:
+def _deserialize_json(data: list) -> AwsEcsTaskDefinitionPlacementConstraintsList:
     import capo_securityhub.types.aws_ecs_task_definition_placement_constraints_details
 
     out: AwsEcsTaskDefinitionPlacementConstraintsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsEcsTaskDefinitionPlacementConstraintsList
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_placement_constraints_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_placement_constraints_details._deserialize_json(
                 item
             )
         )

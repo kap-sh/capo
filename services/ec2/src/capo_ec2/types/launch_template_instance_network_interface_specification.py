@@ -85,7 +85,7 @@ class LaunchTemplateInstanceNetworkInterfaceSpecification(TypedDict, closed=True
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> LaunchTemplateInstanceNetworkInterfaceSpecification:
     out: LaunchTemplateInstanceNetworkInterfaceSpecification = {}  # type: ignore[typeddict-item]
@@ -114,7 +114,7 @@ def deserialize_ec2_query(
     if child_groups is not None:
         import capo_ec2.types.group_id_string_list
 
-        out["groups"] = capo_ec2.types.group_id_string_list.deserialize_ec2_query(
+        out["groups"] = capo_ec2.types.group_id_string_list._deserialize_ec2_query(
             child_groups
         )
     child_interface_type = el.find("interfaceType")
@@ -128,7 +128,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.instance_ipv6_address_list
 
         out["ipv6_addresses"] = (
-            capo_ec2.types.instance_ipv6_address_list.deserialize_ec2_query(
+            capo_ec2.types.instance_ipv6_address_list._deserialize_ec2_query(
                 child_ipv6_addresses
             )
         )
@@ -143,7 +143,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.private_ip_address_specification_list
 
         out["private_ip_addresses"] = (
-            capo_ec2.types.private_ip_address_specification_list.deserialize_ec2_query(
+            capo_ec2.types.private_ip_address_specification_list._deserialize_ec2_query(
                 child_private_ip_addresses
             )
         )
@@ -163,7 +163,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.ipv4_prefix_list_response
 
         out["ipv4_prefixes"] = (
-            capo_ec2.types.ipv4_prefix_list_response.deserialize_ec2_query(
+            capo_ec2.types.ipv4_prefix_list_response._deserialize_ec2_query(
                 child_ipv4_prefixes
             )
         )
@@ -175,7 +175,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.ipv6_prefix_list_response
 
         out["ipv6_prefixes"] = (
-            capo_ec2.types.ipv6_prefix_list_response.deserialize_ec2_query(
+            capo_ec2.types.ipv6_prefix_list_response._deserialize_ec2_query(
                 child_ipv6_prefixes
             )
         )
@@ -190,7 +190,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.launch_template_ena_srd_specification
 
         out["ena_srd_specification"] = (
-            capo_ec2.types.launch_template_ena_srd_specification.deserialize_ec2_query(
+            capo_ec2.types.launch_template_ena_srd_specification._deserialize_ec2_query(
                 child_ena_srd_specification
             )
         )
@@ -199,7 +199,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.connection_tracking_specification
 
         out["connection_tracking_specification"] = (
-            capo_ec2.types.connection_tracking_specification.deserialize_ec2_query(
+            capo_ec2.types.connection_tracking_specification._deserialize_ec2_query(
                 child_connection_tracking_specification
             )
         )

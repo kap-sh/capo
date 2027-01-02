@@ -10,6 +10,6 @@ class PutWarmPoolAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PutWarmPoolAnswer:
+def _deserialize_query(el: Element) -> PutWarmPoolAnswer:
     out: PutWarmPoolAnswer = {}  # type: ignore[typeddict-item]
     return out

@@ -11,12 +11,12 @@ StandardsSubscriptionRequests: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsSubscriptionRequests) -> list:
+def _serialize_json(value: StandardsSubscriptionRequests) -> list:
     import capo_securityhub.types.standards_subscription_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.standards_subscription_request.serialize_json(item)
+            capo_securityhub.types.standards_subscription_request._serialize_json(item)
         )
     return out

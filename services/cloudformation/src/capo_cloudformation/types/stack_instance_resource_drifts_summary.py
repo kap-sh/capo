@@ -47,7 +47,7 @@ class StackInstanceResourceDriftsSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackInstanceResourceDriftsSummary:
+def _deserialize_query(el: Element) -> StackInstanceResourceDriftsSummary:
     out: StackInstanceResourceDriftsSummary = {}  # type: ignore[typeddict-item]
     child_stack_id = el.find("StackId")
     if child_stack_id is not None:
@@ -63,7 +63,7 @@ def deserialize_query(el: Element) -> StackInstanceResourceDriftsSummary:
         import capo_cloudformation.types.physical_resource_id_context
 
         out["physical_resource_id_context"] = (
-            capo_cloudformation.types.physical_resource_id_context.deserialize_query(
+            capo_cloudformation.types.physical_resource_id_context._deserialize_query(
                 child_physical_resource_id_context
             )
         )
@@ -75,7 +75,7 @@ def deserialize_query(el: Element) -> StackInstanceResourceDriftsSummary:
         import capo_cloudformation.types.property_differences
 
         out["property_differences"] = (
-            capo_cloudformation.types.property_differences.deserialize_query(
+            capo_cloudformation.types.property_differences._deserialize_query(
                 child_property_differences
             )
         )
@@ -84,7 +84,7 @@ def deserialize_query(el: Element) -> StackInstanceResourceDriftsSummary:
         import capo_cloudformation.types.stack_resource_drift_status
 
         out["stack_resource_drift_status"] = (
-            capo_cloudformation.types.stack_resource_drift_status.deserialize_query(
+            capo_cloudformation.types.stack_resource_drift_status._deserialize_query(
                 child_stack_resource_drift_status
             )
         )
@@ -92,7 +92,7 @@ def deserialize_query(el: Element) -> StackInstanceResourceDriftsSummary:
     if child_timestamp is not None:
         import capo_cloudformation.types.timestamp
 
-        out["timestamp"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["timestamp"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_timestamp
         )
     return out

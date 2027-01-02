@@ -18,7 +18,7 @@ class RequestImpactStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RequestImpactStatistics:
+def _deserialize_json(data: dict) -> RequestImpactStatistics:
     out: RequestImpactStatistics = {}  # type: ignore[typeddict-item]
     if data.get("FaultCount") is not None:
         out["fault_count"] = data["FaultCount"]

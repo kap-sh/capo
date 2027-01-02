@@ -45,27 +45,27 @@ class StreamSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamSession:
+def _deserialize_json(data: dict) -> StreamSession:
     out: StreamSession = {}  # type: ignore[typeddict-item]
     if data.get("streamId") is not None:
         out["stream_id"] = data["streamId"]
     if data.get("startTime") is not None:
         import capo_ivs.types.time
 
-        out["start_time"] = capo_ivs.types.time.deserialize_json(data["startTime"])
+        out["start_time"] = capo_ivs.types.time._deserialize_json(data["startTime"])
     if data.get("endTime") is not None:
         import capo_ivs.types.time
 
-        out["end_time"] = capo_ivs.types.time.deserialize_json(data["endTime"])
+        out["end_time"] = capo_ivs.types.time._deserialize_json(data["endTime"])
     if data.get("channel") is not None:
         import capo_ivs.types.channel
 
-        out["channel"] = capo_ivs.types.channel.deserialize_json(data["channel"])
+        out["channel"] = capo_ivs.types.channel._deserialize_json(data["channel"])
     if data.get("ingestConfiguration") is not None:
         import capo_ivs.types.ingest_configuration
 
         out["ingest_configuration"] = (
-            capo_ivs.types.ingest_configuration.deserialize_json(
+            capo_ivs.types.ingest_configuration._deserialize_json(
                 data["ingestConfiguration"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> StreamSession:
         import capo_ivs.types.ingest_configurations
 
         out["ingest_configurations"] = (
-            capo_ivs.types.ingest_configurations.deserialize_json(
+            capo_ivs.types.ingest_configurations._deserialize_json(
                 data["ingestConfigurations"]
             )
         )
@@ -81,31 +81,31 @@ def deserialize_json(data: dict) -> StreamSession:
         import capo_ivs.types.recording_configuration
 
         out["recording_configuration"] = (
-            capo_ivs.types.recording_configuration.deserialize_json(
+            capo_ivs.types.recording_configuration._deserialize_json(
                 data["recordingConfiguration"]
             )
         )
     if data.get("truncatedEvents") is not None:
         import capo_ivs.types.stream_events
 
-        out["truncated_events"] = capo_ivs.types.stream_events.deserialize_json(
+        out["truncated_events"] = capo_ivs.types.stream_events._deserialize_json(
             data["truncatedEvents"]
         )
     if data.get("failoverSlateConfiguration") is not None:
         import capo_ivs.types.failover_slate_configuration
 
         out["failover_slate_configuration"] = (
-            capo_ivs.types.failover_slate_configuration.deserialize_json(
+            capo_ivs.types.failover_slate_configuration._deserialize_json(
                 data["failoverSlateConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StreamSession) -> dict[str, Any]:
+def _redact_sensitive(value: StreamSession) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel" in value:
         import capo_ivs.types.channel
 
-        out["channel"] = capo_ivs.types.channel.redact_sensitive(value["channel"])
+        out["channel"] = capo_ivs.types.channel._redact_sensitive(value["channel"])
     return out

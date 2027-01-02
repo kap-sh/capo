@@ -18,7 +18,7 @@ class ProbabilisticRuleValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProbabilisticRuleValue:
+def _deserialize_json(data: dict) -> ProbabilisticRuleValue:
     out: ProbabilisticRuleValue = {}  # type: ignore[typeddict-item]
     if data.get("DesiredSamplingPercentage") is not None:
         out["desired_sampling_percentage"] = float(data["DesiredSamplingPercentage"])

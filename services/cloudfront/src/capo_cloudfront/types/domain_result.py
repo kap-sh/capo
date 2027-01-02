@@ -29,7 +29,7 @@ class DomainResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DomainResult:
+def _deserialize_xml(el: Element) -> DomainResult:
     out: DomainResult = {}  # type: ignore[typeddict-item]
     child_domain = el.find("Domain")
     if child_domain is not None:
@@ -40,7 +40,7 @@ def deserialize_xml(el: Element) -> DomainResult:
     if child_status is not None:
         import capo_cloudfront.types.domain_status
 
-        out["status"] = capo_cloudfront.types.domain_status.deserialize_xml(
+        out["status"] = capo_cloudfront.types.domain_status._deserialize_xml(
             child_status
         )
     child_status_reason_code = el.find("StatusReasonCode")
@@ -48,7 +48,7 @@ def deserialize_xml(el: Element) -> DomainResult:
         import capo_cloudfront.types.status_reason_code
 
         out["status_reason_code"] = (
-            capo_cloudfront.types.status_reason_code.deserialize_xml(
+            capo_cloudfront.types.status_reason_code._deserialize_xml(
                 child_status_reason_code
             )
         )
@@ -59,5 +59,7 @@ def deserialize_xml(el: Element) -> DomainResult:
     if child_serve_on is not None:
         import capo_cloudfront.types.serve_on
 
-        out["serve_on"] = capo_cloudfront.types.serve_on.deserialize_xml(child_serve_on)
+        out["serve_on"] = capo_cloudfront.types.serve_on._deserialize_xml(
+            child_serve_on
+        )
     return out

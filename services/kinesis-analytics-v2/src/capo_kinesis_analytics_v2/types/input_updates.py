@@ -11,12 +11,12 @@ InputUpdates: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputUpdates) -> list:
+def _serialize_aws_json_1_1(value: InputUpdates) -> list:
     import capo_kinesis_analytics_v2.types.input_update
 
     out: list = []
     for item in value:
         out.append(
-            capo_kinesis_analytics_v2.types.input_update.serialize_aws_json_1_1(item)
+            capo_kinesis_analytics_v2.types.input_update._serialize_aws_json_1_1(item)
         )
     return out

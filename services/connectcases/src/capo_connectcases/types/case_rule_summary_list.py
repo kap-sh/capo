@@ -11,12 +11,12 @@ CaseRuleSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CaseRuleSummaryList:
+def _deserialize_json(data: list) -> CaseRuleSummaryList:
     import capo_connectcases.types.case_rule_summary
 
     out: CaseRuleSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connectcases.types.case_rule_summary.deserialize_json(item))
+        out.append(capo_connectcases.types.case_rule_summary._deserialize_json(item))
     return out

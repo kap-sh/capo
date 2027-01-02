@@ -55,7 +55,7 @@ class AIDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AIDetails:
+def _deserialize_json(data: dict) -> AIDetails:
     out: AIDetails = {}  # type: ignore[typeddict-item]
     if data.get("HostResourceGuid") is not None:
         out["host_resource_guid"] = data["HostResourceGuid"]

@@ -28,14 +28,14 @@ class McpServerTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: McpServerTargetConfiguration) -> dict:
+def _serialize_json(value: McpServerTargetConfiguration) -> dict:
     out: dict = {}
     out["endpoint"] = value["endpoint"]
     if "mcp_tool_schema" in value:
         import capo_bedrock_agentcore_control.types.mcp_tool_schema_configuration
 
         out["mcpToolSchema"] = (
-            capo_bedrock_agentcore_control.types.mcp_tool_schema_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.mcp_tool_schema_configuration._serialize_json(
                 value["mcp_tool_schema"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: McpServerTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.listing_mode
 
         out["listingMode"] = (
-            capo_bedrock_agentcore_control.types.listing_mode.serialize_json(
+            capo_bedrock_agentcore_control.types.listing_mode._serialize_json(
                 value["listing_mode"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: McpServerTargetConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> McpServerTargetConfiguration:
+def _deserialize_json(data: dict) -> McpServerTargetConfiguration:
     out: McpServerTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> McpServerTargetConfiguration:
         import capo_bedrock_agentcore_control.types.mcp_tool_schema_configuration
 
         out["mcp_tool_schema"] = (
-            capo_bedrock_agentcore_control.types.mcp_tool_schema_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.mcp_tool_schema_configuration._deserialize_json(
                 data["mcpToolSchema"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> McpServerTargetConfiguration:
         import capo_bedrock_agentcore_control.types.listing_mode
 
         out["listing_mode"] = (
-            capo_bedrock_agentcore_control.types.listing_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.listing_mode._deserialize_json(
                 data["listingMode"]
             )
         )
@@ -79,13 +79,13 @@ def deserialize_json(data: dict) -> McpServerTargetConfiguration:
     return out
 
 
-def redact_sensitive(value: McpServerTargetConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: McpServerTargetConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mcp_tool_schema" in value:
         import capo_bedrock_agentcore_control.types.mcp_tool_schema_configuration
 
         out["mcp_tool_schema"] = (
-            capo_bedrock_agentcore_control.types.mcp_tool_schema_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.mcp_tool_schema_configuration._redact_sensitive(
                 value["mcp_tool_schema"]
             )
         )

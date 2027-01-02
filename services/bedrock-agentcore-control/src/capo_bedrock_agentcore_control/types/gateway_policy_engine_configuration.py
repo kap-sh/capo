@@ -17,20 +17,20 @@ class GatewayPolicyEngineConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayPolicyEngineConfiguration) -> dict:
+def _serialize_json(value: GatewayPolicyEngineConfiguration) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     import capo_bedrock_agentcore_control.types.gateway_policy_engine_mode
 
     out["mode"] = (
-        capo_bedrock_agentcore_control.types.gateway_policy_engine_mode.serialize_json(
+        capo_bedrock_agentcore_control.types.gateway_policy_engine_mode._serialize_json(
             value["mode"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> GatewayPolicyEngineConfiguration:
+def _deserialize_json(data: dict) -> GatewayPolicyEngineConfiguration:
     out: GatewayPolicyEngineConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GatewayPolicyEngineConfiguration:
         import capo_bedrock_agentcore_control.types.gateway_policy_engine_mode
 
         out["mode"] = (
-            capo_bedrock_agentcore_control.types.gateway_policy_engine_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_policy_engine_mode._deserialize_json(
                 data["mode"]
             )
         )

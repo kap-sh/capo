@@ -14,7 +14,7 @@ class ActivityStartedEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ActivityStartedEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ActivityStartedEventDetails:
     out: ActivityStartedEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("workerName") is not None:
         out["worker_name"] = data["workerName"]

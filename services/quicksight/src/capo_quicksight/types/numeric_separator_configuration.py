@@ -21,13 +21,13 @@ class NumericSeparatorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumericSeparatorConfiguration) -> dict:
+def _serialize_json(value: NumericSeparatorConfiguration) -> dict:
     out: dict = {}
     if "decimal_separator" in value:
         import capo_quicksight.types.numeric_separator_symbol
 
         out["DecimalSeparator"] = (
-            capo_quicksight.types.numeric_separator_symbol.serialize_json(
+            capo_quicksight.types.numeric_separator_symbol._serialize_json(
                 value["decimal_separator"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: NumericSeparatorConfiguration) -> dict:
         import capo_quicksight.types.thousand_separator_options
 
         out["ThousandsSeparator"] = (
-            capo_quicksight.types.thousand_separator_options.serialize_json(
+            capo_quicksight.types.thousand_separator_options._serialize_json(
                 value["thousands_separator"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NumericSeparatorConfiguration:
+def _deserialize_json(data: dict) -> NumericSeparatorConfiguration:
     out: NumericSeparatorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DecimalSeparator") is not None:
         import capo_quicksight.types.numeric_separator_symbol
 
         out["decimal_separator"] = (
-            capo_quicksight.types.numeric_separator_symbol.deserialize_json(
+            capo_quicksight.types.numeric_separator_symbol._deserialize_json(
                 data["DecimalSeparator"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> NumericSeparatorConfiguration:
         import capo_quicksight.types.thousand_separator_options
 
         out["thousands_separator"] = (
-            capo_quicksight.types.thousand_separator_options.deserialize_json(
+            capo_quicksight.types.thousand_separator_options._deserialize_json(
                 data["ThousandsSeparator"]
             )
         )

@@ -11,21 +11,21 @@ RedactedFields: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedactedFields) -> list:
+def _serialize_json(value: RedactedFields) -> list:
     import capo_observabilityadmin.types.field_to_match
 
     out: list = []
     for item in value:
-        out.append(capo_observabilityadmin.types.field_to_match.serialize_json(item))
+        out.append(capo_observabilityadmin.types.field_to_match._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RedactedFields:
+def _deserialize_json(data: list) -> RedactedFields:
     import capo_observabilityadmin.types.field_to_match
 
     out: RedactedFields = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_observabilityadmin.types.field_to_match.deserialize_json(item))
+        out.append(capo_observabilityadmin.types.field_to_match._deserialize_json(item))
     return out

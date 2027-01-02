@@ -27,7 +27,7 @@ class QualificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QualificationRequest:
+def _deserialize_aws_json_1_1(data: dict) -> QualificationRequest:
     out: QualificationRequest = {}  # type: ignore[typeddict-item]
     if data.get("QualificationRequestId") is not None:
         out["qualification_request_id"] = data["QualificationRequestId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> QualificationRequest:
     if data.get("SubmitTime") is not None:
         import capo_mturk.types.timestamp
 
-        out["submit_time"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["submit_time"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["SubmitTime"]
         )
     return out

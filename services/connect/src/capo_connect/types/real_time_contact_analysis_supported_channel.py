@@ -9,5 +9,5 @@ RealTimeContactAnalysisSupportedChannel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RealTimeContactAnalysisSupportedChannel:
+def _deserialize_json(data: str) -> RealTimeContactAnalysisSupportedChannel:
     return cast(RealTimeContactAnalysisSupportedChannel, data)

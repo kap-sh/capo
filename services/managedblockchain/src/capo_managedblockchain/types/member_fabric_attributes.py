@@ -19,7 +19,7 @@ class MemberFabricAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemberFabricAttributes:
+def _deserialize_json(data: dict) -> MemberFabricAttributes:
     out: MemberFabricAttributes = {}  # type: ignore[typeddict-item]
     if data.get("AdminUsername") is not None:
         out["admin_username"] = data["AdminUsername"]

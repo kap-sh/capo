@@ -32,7 +32,7 @@ class EdgeProperties(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EdgeProperties:
+def _deserialize_cbor(data: dict) -> EdgeProperties:
     out: EdgeProperties = {}  # type: ignore[typeddict-item]
     if data.get("protocol") is not None:
         out["protocol"] = data["protocol"]
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> EdgeProperties:
         import capo_cloudwatchomni.types.edge_traffic_stats
 
         out["traffic_stats"] = (
-            capo_cloudwatchomni.types.edge_traffic_stats.deserialize_cbor(
+            capo_cloudwatchomni.types.edge_traffic_stats._deserialize_cbor(
                 data["trafficStats"]
             )
         )

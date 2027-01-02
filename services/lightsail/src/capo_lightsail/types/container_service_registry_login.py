@@ -22,7 +22,7 @@ class ContainerServiceRegistryLogin(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerServiceRegistryLogin:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerServiceRegistryLogin:
     out: ContainerServiceRegistryLogin = {}  # type: ignore[typeddict-item]
     if data.get("username") is not None:
         out["username"] = data["username"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerServiceRegistryLogin:
     if data.get("expiresAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["expires_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["expires_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["expiresAt"]
         )
     if data.get("registry") is not None:
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerServiceRegistryLogin:
     return out
 
 
-def redact_sensitive(value: ContainerServiceRegistryLogin) -> dict[str, Any]:
+def _redact_sensitive(value: ContainerServiceRegistryLogin) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

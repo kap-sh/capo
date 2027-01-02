@@ -33,19 +33,19 @@ class StopDurableExecutionsByFunctionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopDurableExecutionsByFunctionRequest) -> dict:
+def _serialize_json(value: StopDurableExecutionsByFunctionRequest) -> dict:
     out: dict = {}
     import capo_lambda.types.stop_durable_executions_by_function_status_filter_list
 
     out["ExecutionStatuses"] = (
-        capo_lambda.types.stop_durable_executions_by_function_status_filter_list.serialize_json(
+        capo_lambda.types.stop_durable_executions_by_function_status_filter_list._serialize_json(
             value["execution_statuses"]
         )
     )
     if "started_before" in value:
         import capo_lambda.types.execution_timestamp
 
-        out["StartedBefore"] = capo_lambda.types.execution_timestamp.serialize_json(
+        out["StartedBefore"] = capo_lambda.types.execution_timestamp._serialize_json(
             value["started_before"]
         )
     if "stop_reason" in value:

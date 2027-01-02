@@ -11,7 +11,7 @@ ScheduledReportSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ScheduledReportSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> ScheduledReportSummaryList:
     import capo_bcm_dashboards.types.scheduled_report_summary
 
     out: ScheduledReportSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ScheduledReportSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bcm_dashboards.types.scheduled_report_summary.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.scheduled_report_summary._deserialize_aws_json_1_0(
                 item
             )
         )

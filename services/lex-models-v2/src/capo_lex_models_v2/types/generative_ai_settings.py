@@ -19,13 +19,13 @@ class GenerativeAISettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerativeAISettings) -> dict:
+def _serialize_json(value: GenerativeAISettings) -> dict:
     out: dict = {}
     if "runtime_settings" in value:
         import capo_lex_models_v2.types.runtime_settings
 
         out["runtimeSettings"] = (
-            capo_lex_models_v2.types.runtime_settings.serialize_json(
+            capo_lex_models_v2.types.runtime_settings._serialize_json(
                 value["runtime_settings"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_json(value: GenerativeAISettings) -> dict:
         import capo_lex_models_v2.types.buildtime_settings
 
         out["buildtimeSettings"] = (
-            capo_lex_models_v2.types.buildtime_settings.serialize_json(
+            capo_lex_models_v2.types.buildtime_settings._serialize_json(
                 value["buildtime_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GenerativeAISettings:
+def _deserialize_json(data: dict) -> GenerativeAISettings:
     out: GenerativeAISettings = {}  # type: ignore[typeddict-item]
     if data.get("runtimeSettings") is not None:
         import capo_lex_models_v2.types.runtime_settings
 
         out["runtime_settings"] = (
-            capo_lex_models_v2.types.runtime_settings.deserialize_json(
+            capo_lex_models_v2.types.runtime_settings._deserialize_json(
                 data["runtimeSettings"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> GenerativeAISettings:
         import capo_lex_models_v2.types.buildtime_settings
 
         out["buildtime_settings"] = (
-            capo_lex_models_v2.types.buildtime_settings.deserialize_json(
+            capo_lex_models_v2.types.buildtime_settings._deserialize_json(
                 data["buildtimeSettings"]
             )
         )

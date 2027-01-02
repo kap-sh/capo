@@ -31,13 +31,13 @@ class ReplicationGroupUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicationGroupUpdate) -> dict:
+def _serialize_aws_json_1_0(value: ReplicationGroupUpdate) -> dict:
     out: dict = {}
     if "create" in value:
         import capo_dynamodb.types.create_replication_group_member_action
 
         out["Create"] = (
-            capo_dynamodb.types.create_replication_group_member_action.serialize_aws_json_1_0(
+            capo_dynamodb.types.create_replication_group_member_action._serialize_aws_json_1_0(
                 value["create"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: ReplicationGroupUpdate) -> dict:
         import capo_dynamodb.types.update_replication_group_member_action
 
         out["Update"] = (
-            capo_dynamodb.types.update_replication_group_member_action.serialize_aws_json_1_0(
+            capo_dynamodb.types.update_replication_group_member_action._serialize_aws_json_1_0(
                 value["update"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: ReplicationGroupUpdate) -> dict:
         import capo_dynamodb.types.delete_replication_group_member_action
 
         out["Delete"] = (
-            capo_dynamodb.types.delete_replication_group_member_action.serialize_aws_json_1_0(
+            capo_dynamodb.types.delete_replication_group_member_action._serialize_aws_json_1_0(
                 value["delete"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ReplicationGroupUpdate) -> dict:
         import capo_dynamodb.types.disassociate_replication_group_member_action
 
         out["Disassociate"] = (
-            capo_dynamodb.types.disassociate_replication_group_member_action.serialize_aws_json_1_0(
+            capo_dynamodb.types.disassociate_replication_group_member_action._serialize_aws_json_1_0(
                 value["disassociate"]
             )
         )

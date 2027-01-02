@@ -25,7 +25,7 @@ class UpdateDashboardPublishedVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDashboardPublishedVersionResponse:
+def _deserialize_json(data: dict) -> UpdateDashboardPublishedVersionResponse:
     out: UpdateDashboardPublishedVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardId") is not None:
         out["dashboard_id"] = data["DashboardId"]

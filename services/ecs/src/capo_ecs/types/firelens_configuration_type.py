@@ -9,9 +9,9 @@ FirelensConfigurationType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirelensConfigurationType) -> str:
+def _serialize_aws_json_1_1(value: FirelensConfigurationType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FirelensConfigurationType:
+def _deserialize_aws_json_1_1(data: str) -> FirelensConfigurationType:
     return cast(FirelensConfigurationType, data)

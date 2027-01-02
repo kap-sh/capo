@@ -9,9 +9,9 @@ ResaleAuthorizationResellerRoleString: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResaleAuthorizationResellerRoleString) -> str:
+def _serialize_json(value: ResaleAuthorizationResellerRoleString) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResaleAuthorizationResellerRoleString:
+def _deserialize_json(data: str) -> ResaleAuthorizationResellerRoleString:
     return cast(ResaleAuthorizationResellerRoleString, data)

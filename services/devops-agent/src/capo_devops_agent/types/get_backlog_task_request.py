@@ -19,6 +19,6 @@ class GetBacklogTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBacklogTaskRequest) -> dict:
+def _serialize_json(value: GetBacklogTaskRequest) -> dict:
     out: dict = {}
     return out

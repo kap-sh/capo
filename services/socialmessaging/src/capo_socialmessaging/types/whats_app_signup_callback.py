@@ -11,7 +11,7 @@ class WhatsAppSignupCallback(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppSignupCallback) -> dict:
+def _serialize_json(value: WhatsAppSignupCallback) -> dict:
     out: dict = {}
     out["accessToken"] = value["access_token"]
     if "callback_url" in value:

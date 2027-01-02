@@ -9,5 +9,5 @@ CostEstimationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CostEstimationStatus:
+def _deserialize_json(data: str) -> CostEstimationStatus:
     return cast(CostEstimationStatus, data)

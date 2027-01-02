@@ -24,7 +24,7 @@ class UpdateGeofenceCollectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGeofenceCollectionRequest) -> dict:
+def _serialize_json(value: UpdateGeofenceCollectionRequest) -> dict:
     out: dict = {}
     if "pricing_plan" in value:
         out["PricingPlan"] = value["pricing_plan"]

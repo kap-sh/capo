@@ -17,7 +17,7 @@ class DescribeAggregationAuthorizationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAggregationAuthorizationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAggregationAuthorizationsRequest) -> dict:
     out: dict = {}
     if "limit" in value:
         out["Limit"] = value["limit"]

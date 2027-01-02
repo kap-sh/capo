@@ -11,19 +11,19 @@ GlobalClusterList: TypeAlias = list["capo_rds.types.global_cluster.GlobalCluster
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalClusterList:
+def _deserialize_query(el: Element) -> GlobalClusterList:
     import capo_rds.types.global_cluster
 
     out: GlobalClusterList = []
     for child in el.findall("GlobalClusterMember"):
-        out.append(capo_rds.types.global_cluster.deserialize_query(child))
+        out.append(capo_rds.types.global_cluster._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> GlobalClusterList:
+def _deserialize_query_flat(parent: Element, tag: str) -> GlobalClusterList:
     import capo_rds.types.global_cluster
 
     out: GlobalClusterList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.global_cluster.deserialize_query(child))
+        out.append(capo_rds.types.global_cluster._deserialize_query(child))
     return out

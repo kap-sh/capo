@@ -17,7 +17,7 @@ class AssetBundleImportJobDashboardOverrideParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobDashboardOverrideParameters) -> dict:
+def _serialize_json(value: AssetBundleImportJobDashboardOverrideParameters) -> dict:
     out: dict = {}
     out["DashboardId"] = value["dashboard_id"]
     if "name" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: AssetBundleImportJobDashboardOverrideParameters) -> di
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobDashboardOverrideParameters:
+def _deserialize_json(data: dict) -> AssetBundleImportJobDashboardOverrideParameters:
     out: AssetBundleImportJobDashboardOverrideParameters = {}  # type: ignore[typeddict-item]
     if data.get("DashboardId") is not None:
         out["dashboard_id"] = data["DashboardId"]

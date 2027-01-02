@@ -16,13 +16,13 @@ class PutPackageOriginConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutPackageOriginConfigurationResult:
+def _deserialize_json(data: dict) -> PutPackageOriginConfigurationResult:
     out: PutPackageOriginConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("originConfiguration") is not None:
         import capo_codeartifact.types.package_origin_configuration
 
         out["origin_configuration"] = (
-            capo_codeartifact.types.package_origin_configuration.deserialize_json(
+            capo_codeartifact.types.package_origin_configuration._deserialize_json(
                 data["originConfiguration"]
             )
         )

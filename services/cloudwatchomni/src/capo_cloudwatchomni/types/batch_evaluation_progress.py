@@ -19,7 +19,7 @@ class BatchEvaluationProgress(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchEvaluationProgress:
+def _deserialize_cbor(data: dict) -> BatchEvaluationProgress:
     out: BatchEvaluationProgress = {}  # type: ignore[typeddict-item]
     if data.get("batchEvaluationArn") is not None:
         out["batch_evaluation_arn"] = data["batchEvaluationArn"]

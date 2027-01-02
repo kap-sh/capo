@@ -34,15 +34,17 @@ class UpdateRecordsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecordsRequest) -> dict:
+def _serialize_json(value: UpdateRecordsRequest) -> dict:
     out: dict = {}
     if "device_id" in value:
         out["DeviceId"] = value["device_id"]
     if "record_patches" in value:
         import capo_cognito_sync.types.record_patch_list
 
-        out["RecordPatches"] = capo_cognito_sync.types.record_patch_list.serialize_json(
-            value["record_patches"]
+        out["RecordPatches"] = (
+            capo_cognito_sync.types.record_patch_list._serialize_json(
+                value["record_patches"]
+            )
         )
     out["SyncSessionToken"] = value["sync_session_token"]
     return out

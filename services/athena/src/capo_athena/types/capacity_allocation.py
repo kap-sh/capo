@@ -22,12 +22,12 @@ class CapacityAllocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapacityAllocation:
+def _deserialize_json(data: dict) -> CapacityAllocation:
     out: CapacityAllocation = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_athena.types.capacity_allocation_status
 
-        out["status"] = capo_athena.types.capacity_allocation_status.deserialize_json(
+        out["status"] = capo_athena.types.capacity_allocation_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> CapacityAllocation:
     if data.get("RequestTime") is not None:
         import capo_athena.types.timestamp
 
-        out["request_time"] = capo_athena.types.timestamp.deserialize_json(
+        out["request_time"] = capo_athena.types.timestamp._deserialize_json(
             data["RequestTime"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> CapacityAllocation:
     if data.get("RequestCompletionTime") is not None:
         import capo_athena.types.timestamp
 
-        out["request_completion_time"] = capo_athena.types.timestamp.deserialize_json(
+        out["request_completion_time"] = capo_athena.types.timestamp._deserialize_json(
             data["RequestCompletionTime"]
         )
     return out

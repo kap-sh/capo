@@ -16,13 +16,13 @@ class DisassociateTransitGatewayConnectPeerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateTransitGatewayConnectPeerResponse:
+def _deserialize_json(data: dict) -> DisassociateTransitGatewayConnectPeerResponse:
     out: DisassociateTransitGatewayConnectPeerResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransitGatewayConnectPeerAssociation") is not None:
         import capo_networkmanager.types.transit_gateway_connect_peer_association
 
         out["transit_gateway_connect_peer_association"] = (
-            capo_networkmanager.types.transit_gateway_connect_peer_association.deserialize_json(
+            capo_networkmanager.types.transit_gateway_connect_peer_association._deserialize_json(
                 data["TransitGatewayConnectPeerAssociation"]
             )
         )

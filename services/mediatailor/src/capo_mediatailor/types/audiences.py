@@ -6,9 +6,9 @@ Audiences: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Audiences) -> list:
+def _serialize_json(value: Audiences) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> Audiences:
+def _deserialize_json(data: list) -> Audiences:
     return [item for item in data if item is not None]

@@ -42,7 +42,7 @@ class ListAggregatedUtterancesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAggregatedUtterancesRequest) -> dict:
+def _serialize_json(value: ListAggregatedUtterancesRequest) -> dict:
     out: dict = {}
     if "bot_alias_id" in value:
         out["botAliasId"] = value["bot_alias_id"]
@@ -52,7 +52,7 @@ def serialize_json(value: ListAggregatedUtterancesRequest) -> dict:
     import capo_lex_models_v2.types.utterance_aggregation_duration
 
     out["aggregationDuration"] = (
-        capo_lex_models_v2.types.utterance_aggregation_duration.serialize_json(
+        capo_lex_models_v2.types.utterance_aggregation_duration._serialize_json(
             value["aggregation_duration"]
         )
     )
@@ -60,7 +60,7 @@ def serialize_json(value: ListAggregatedUtterancesRequest) -> dict:
         import capo_lex_models_v2.types.aggregated_utterances_sort_by
 
         out["sortBy"] = (
-            capo_lex_models_v2.types.aggregated_utterances_sort_by.serialize_json(
+            capo_lex_models_v2.types.aggregated_utterances_sort_by._serialize_json(
                 value["sort_by"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: ListAggregatedUtterancesRequest) -> dict:
         import capo_lex_models_v2.types.aggregated_utterances_filters
 
         out["filters"] = (
-            capo_lex_models_v2.types.aggregated_utterances_filters.serialize_json(
+            capo_lex_models_v2.types.aggregated_utterances_filters._serialize_json(
                 value["filters"]
             )
         )

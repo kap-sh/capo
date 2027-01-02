@@ -43,7 +43,7 @@ class Environment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Environment:
+def _deserialize_aws_json_1_1(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Environment:
     if data.get("type") is not None:
         import capo_cloud9.types.environment_type
 
-        out["type"] = capo_cloud9.types.environment_type.deserialize_aws_json_1_1(
+        out["type"] = capo_cloud9.types.environment_type._deserialize_aws_json_1_1(
             data["type"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> Environment:
         import capo_cloud9.types.connection_type
 
         out["connection_type"] = (
-            capo_cloud9.types.connection_type.deserialize_aws_json_1_1(
+            capo_cloud9.types.connection_type._deserialize_aws_json_1_1(
                 data["connectionType"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> Environment:
         import capo_cloud9.types.environment_lifecycle
 
         out["lifecycle"] = (
-            capo_cloud9.types.environment_lifecycle.deserialize_aws_json_1_1(
+            capo_cloud9.types.environment_lifecycle._deserialize_aws_json_1_1(
                 data["lifecycle"]
             )
         )
@@ -91,14 +91,14 @@ def deserialize_aws_json_1_1(data: dict) -> Environment:
         import capo_cloud9.types.managed_credentials_status
 
         out["managed_credentials_status"] = (
-            capo_cloud9.types.managed_credentials_status.deserialize_aws_json_1_1(
+            capo_cloud9.types.managed_credentials_status._deserialize_aws_json_1_1(
                 data["managedCredentialsStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Environment) -> dict[str, Any]:
+def _redact_sensitive(value: Environment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

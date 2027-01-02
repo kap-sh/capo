@@ -14,13 +14,13 @@ class AmazonOpenSearchParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonOpenSearchParameters) -> dict:
+def _serialize_json(value: AmazonOpenSearchParameters) -> dict:
     out: dict = {}
     out["Domain"] = value["domain"]
     return out
 
 
-def deserialize_json(data: dict) -> AmazonOpenSearchParameters:
+def _deserialize_json(data: dict) -> AmazonOpenSearchParameters:
     out: AmazonOpenSearchParameters = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]

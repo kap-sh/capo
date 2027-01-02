@@ -23,11 +23,11 @@ class Grantee(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Grantee) -> dict:
+def _serialize_json(value: Grantee) -> dict:
     out: dict = {}
     import capo_glacier.types.type
 
-    out["Type"] = capo_glacier.types.type.serialize_json(value["type"])
+    out["Type"] = capo_glacier.types.type._serialize_json(value["type"])
     if "display_name" in value:
         out["DisplayName"] = value["display_name"]
     if "uri" in value:
@@ -39,12 +39,12 @@ def serialize_json(value: Grantee) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Grantee:
+def _deserialize_json(data: dict) -> Grantee:
     out: Grantee = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_glacier.types.type
 
-        out["type"] = capo_glacier.types.type.deserialize_json(data["Type"])
+        out["type"] = capo_glacier.types.type._deserialize_json(data["Type"])
     else:
         import typing
 

@@ -56,7 +56,7 @@ class TaskSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskSearchSummary:
+def _deserialize_json(data: dict) -> TaskSearchSummary:
     out: TaskSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -69,21 +69,21 @@ def deserialize_json(data: dict) -> TaskSearchSummary:
     if data.get("runStatus") is not None:
         import capo_deadline.types.task_run_status
 
-        out["run_status"] = capo_deadline.types.task_run_status.deserialize_json(
+        out["run_status"] = capo_deadline.types.task_run_status._deserialize_json(
             data["runStatus"]
         )
     if data.get("targetRunStatus") is not None:
         import capo_deadline.types.task_target_run_status
 
         out["target_run_status"] = (
-            capo_deadline.types.task_target_run_status.deserialize_json(
+            capo_deadline.types.task_target_run_status._deserialize_json(
                 data["targetRunStatus"]
             )
         )
     if data.get("parameters") is not None:
         import capo_deadline.types.task_parameters
 
-        out["parameters"] = capo_deadline.types.task_parameters.deserialize_json(
+        out["parameters"] = capo_deadline.types.task_parameters._deserialize_json(
             data["parameters"]
         )
     if data.get("failureRetryCount") is not None:
@@ -91,17 +91,19 @@ def deserialize_json(data: dict) -> TaskSearchSummary:
     if data.get("startedAt") is not None:
         import capo_deadline.types.started_at
 
-        out["started_at"] = capo_deadline.types.started_at.deserialize_json(
+        out["started_at"] = capo_deadline.types.started_at._deserialize_json(
             data["startedAt"]
         )
     if data.get("endedAt") is not None:
         import capo_deadline.types.ended_at
 
-        out["ended_at"] = capo_deadline.types.ended_at.deserialize_json(data["endedAt"])
+        out["ended_at"] = capo_deadline.types.ended_at._deserialize_json(
+            data["endedAt"]
+        )
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -111,7 +113,7 @@ def deserialize_json(data: dict) -> TaskSearchSummary:
     return out
 
 
-def redact_sensitive(value: TaskSearchSummary) -> dict[str, Any]:
+def _redact_sensitive(value: TaskSearchSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

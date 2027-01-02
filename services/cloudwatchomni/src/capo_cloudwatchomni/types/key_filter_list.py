@@ -9,10 +9,10 @@ KeyFilterList: TypeAlias = list["capo_cloudwatchomni.types.key_filter.KeyFilter"
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: KeyFilterList) -> list:
+def _serialize_cbor(value: KeyFilterList) -> list:
     import capo_cloudwatchomni.types.key_filter
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatchomni.types.key_filter.serialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.key_filter._serialize_cbor(item))
     return out

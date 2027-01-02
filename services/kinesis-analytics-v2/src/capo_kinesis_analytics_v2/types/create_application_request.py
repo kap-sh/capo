@@ -45,7 +45,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     if "application_description" in value:
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     import capo_kinesis_analytics_v2.types.runtime_environment
 
     out["RuntimeEnvironment"] = (
-        capo_kinesis_analytics_v2.types.runtime_environment.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.runtime_environment._serialize_aws_json_1_1(
             value["runtime_environment"]
         )
     )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
         import capo_kinesis_analytics_v2.types.application_configuration
 
         out["ApplicationConfiguration"] = (
-            capo_kinesis_analytics_v2.types.application_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_configuration._serialize_aws_json_1_1(
                 value["application_configuration"]
             )
         )
@@ -70,21 +70,21 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
         import capo_kinesis_analytics_v2.types.cloud_watch_logging_options
 
         out["CloudWatchLoggingOptions"] = (
-            capo_kinesis_analytics_v2.types.cloud_watch_logging_options.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.cloud_watch_logging_options._serialize_aws_json_1_1(
                 value["cloud_watch_logging_options"]
             )
         )
     if "tags" in value:
         import capo_kinesis_analytics_v2.types.tags
 
-        out["Tags"] = capo_kinesis_analytics_v2.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_kinesis_analytics_v2.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     if "application_mode" in value:
         import capo_kinesis_analytics_v2.types.application_mode
 
         out["ApplicationMode"] = (
-            capo_kinesis_analytics_v2.types.application_mode.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_mode._serialize_aws_json_1_1(
                 value["application_mode"]
             )
         )

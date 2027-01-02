@@ -16,13 +16,13 @@ class SetRtmpPushSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetRtmpPushSourceSettings) -> dict:
+def _serialize_json(value: SetRtmpPushSourceSettings) -> dict:
     out: dict = {}
     if "naming_configuration" in value:
         import capo_mediaconnect.types.rtmp_push_naming_configuration
 
         out["namingConfiguration"] = (
-            capo_mediaconnect.types.rtmp_push_naming_configuration.serialize_json(
+            capo_mediaconnect.types.rtmp_push_naming_configuration._serialize_json(
                 value["naming_configuration"]
             )
         )

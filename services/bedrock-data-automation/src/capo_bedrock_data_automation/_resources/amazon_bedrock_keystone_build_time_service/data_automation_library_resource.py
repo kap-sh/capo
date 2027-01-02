@@ -97,11 +97,11 @@ class DataAutomationLibraryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.create_data_automation_library_request
 
-            return capo_bedrock_data_automation.types.create_data_automation_library_request.redact_sensitive(
+            return capo_bedrock_data_automation.types.create_data_automation_library_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDataAutomationLibrary", redact_input=_redact_input),
         )
@@ -165,11 +165,11 @@ class DataAutomationLibraryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.get_data_automation_library_response
 
-            return capo_bedrock_data_automation.types.get_data_automation_library_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.get_data_automation_library_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDataAutomationLibrary", redact_output=_redact_output),
         )
@@ -231,11 +231,11 @@ class DataAutomationLibraryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.update_data_automation_library_request
 
-            return capo_bedrock_data_automation.types.update_data_automation_library_request.redact_sensitive(
+            return capo_bedrock_data_automation.types.update_data_automation_library_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateDataAutomationLibrary", redact_input=_redact_input),
         )
@@ -291,7 +291,7 @@ class DataAutomationLibraryResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataAutomationLibrary")
         )
         input_: capo_bedrock_data_automation.types.delete_data_automation_library_request.DeleteDataAutomationLibraryRequest = {
@@ -349,11 +349,11 @@ class DataAutomationLibraryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.list_data_automation_libraries_response
 
-            return capo_bedrock_data_automation.types.list_data_automation_libraries_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.list_data_automation_libraries_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDataAutomationLibraries", redact_output=_redact_output
@@ -428,11 +428,11 @@ class AsyncDataAutomationLibraryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.create_data_automation_library_request
 
-            return capo_bedrock_data_automation.types.create_data_automation_library_request.redact_sensitive(
+            return capo_bedrock_data_automation.types.create_data_automation_library_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDataAutomationLibrary", redact_input=_redact_input),
         )
@@ -497,11 +497,11 @@ class AsyncDataAutomationLibraryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.get_data_automation_library_response
 
-            return capo_bedrock_data_automation.types.get_data_automation_library_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.get_data_automation_library_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDataAutomationLibrary", redact_output=_redact_output),
         )
@@ -564,11 +564,11 @@ class AsyncDataAutomationLibraryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.update_data_automation_library_request
 
-            return capo_bedrock_data_automation.types.update_data_automation_library_request.redact_sensitive(
+            return capo_bedrock_data_automation.types.update_data_automation_library_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateDataAutomationLibrary", redact_input=_redact_input),
         )
@@ -625,7 +625,7 @@ class AsyncDataAutomationLibraryResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataAutomationLibrary")
         )
         input_: capo_bedrock_data_automation.types.delete_data_automation_library_request.DeleteDataAutomationLibraryRequest = {
@@ -684,11 +684,11 @@ class AsyncDataAutomationLibraryResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.list_data_automation_libraries_response
 
-            return capo_bedrock_data_automation.types.list_data_automation_libraries_response.redact_sensitive(
+            return capo_bedrock_data_automation.types.list_data_automation_libraries_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDataAutomationLibraries", redact_output=_redact_output

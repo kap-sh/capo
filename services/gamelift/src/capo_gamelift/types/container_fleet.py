@@ -112,7 +112,7 @@ class ContainerFleet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
     out: ContainerFleet = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
         import capo_gamelift.types.connection_port_range
 
         out["instance_connection_port_range"] = (
-            capo_gamelift.types.connection_port_range.deserialize_aws_json_1_1(
+            capo_gamelift.types.connection_port_range._deserialize_aws_json_1_1(
                 data["InstanceConnectionPortRange"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
         import capo_gamelift.types.ip_permissions_list
 
         out["instance_inbound_permissions"] = (
-            capo_gamelift.types.ip_permissions_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.ip_permissions_list._deserialize_aws_json_1_1(
                 data["InstanceInboundPermissions"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
         import capo_gamelift.types.container_fleet_billing_type
 
         out["billing_type"] = (
-            capo_gamelift.types.container_fleet_billing_type.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_fleet_billing_type._deserialize_aws_json_1_1(
                 data["BillingType"]
             )
         )
@@ -175,14 +175,14 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("MetricGroups") is not None:
         import capo_gamelift.types.metric_group_list
 
         out["metric_groups"] = (
-            capo_gamelift.types.metric_group_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.metric_group_list._deserialize_aws_json_1_1(
                 data["MetricGroups"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
         import capo_gamelift.types.protection_policy
 
         out["new_game_session_protection_policy"] = (
-            capo_gamelift.types.protection_policy.deserialize_aws_json_1_1(
+            capo_gamelift.types.protection_policy._deserialize_aws_json_1_1(
                 data["NewGameSessionProtectionPolicy"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
         import capo_gamelift.types.game_session_creation_limit_policy
 
         out["game_session_creation_limit_policy"] = (
-            capo_gamelift.types.game_session_creation_limit_policy.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_session_creation_limit_policy._deserialize_aws_json_1_1(
                 data["GameSessionCreationLimitPolicy"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
         import capo_gamelift.types.container_fleet_status
 
         out["status"] = (
-            capo_gamelift.types.container_fleet_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_fleet_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -214,7 +214,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
         import capo_gamelift.types.deployment_details
 
         out["deployment_details"] = (
-            capo_gamelift.types.deployment_details.deserialize_aws_json_1_1(
+            capo_gamelift.types.deployment_details._deserialize_aws_json_1_1(
                 data["DeploymentDetails"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
         import capo_gamelift.types.log_configuration
 
         out["log_configuration"] = (
-            capo_gamelift.types.log_configuration.deserialize_aws_json_1_1(
+            capo_gamelift.types.log_configuration._deserialize_aws_json_1_1(
                 data["LogConfiguration"]
             )
         )
@@ -230,7 +230,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
         import capo_gamelift.types.container_fleet_location_attributes_list
 
         out["location_attributes"] = (
-            capo_gamelift.types.container_fleet_location_attributes_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_fleet_location_attributes_list._deserialize_aws_json_1_1(
                 data["LocationAttributes"]
             )
         )
@@ -238,7 +238,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
         import capo_gamelift.types.player_gateway_mode
 
         out["player_gateway_mode"] = (
-            capo_gamelift.types.player_gateway_mode.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_gateway_mode._deserialize_aws_json_1_1(
                 data["PlayerGatewayMode"]
             )
         )
@@ -246,7 +246,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerFleet:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ContainerFleet:
+def _deserialize_cbor(data: dict) -> ContainerFleet:
     out: ContainerFleet = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -274,7 +274,7 @@ def deserialize_cbor(data: dict) -> ContainerFleet:
         import capo_gamelift.types.connection_port_range
 
         out["instance_connection_port_range"] = (
-            capo_gamelift.types.connection_port_range.deserialize_cbor(
+            capo_gamelift.types.connection_port_range._deserialize_cbor(
                 data["InstanceConnectionPortRange"]
             )
         )
@@ -282,7 +282,7 @@ def deserialize_cbor(data: dict) -> ContainerFleet:
         import capo_gamelift.types.ip_permissions_list
 
         out["instance_inbound_permissions"] = (
-            capo_gamelift.types.ip_permissions_list.deserialize_cbor(
+            capo_gamelift.types.ip_permissions_list._deserialize_cbor(
                 data["InstanceInboundPermissions"]
             )
         )
@@ -300,7 +300,7 @@ def deserialize_cbor(data: dict) -> ContainerFleet:
         import capo_gamelift.types.container_fleet_billing_type
 
         out["billing_type"] = (
-            capo_gamelift.types.container_fleet_billing_type.deserialize_cbor(
+            capo_gamelift.types.container_fleet_billing_type._deserialize_cbor(
                 data["BillingType"]
             )
         )
@@ -309,20 +309,20 @@ def deserialize_cbor(data: dict) -> ContainerFleet:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("MetricGroups") is not None:
         import capo_gamelift.types.metric_group_list
 
-        out["metric_groups"] = capo_gamelift.types.metric_group_list.deserialize_cbor(
+        out["metric_groups"] = capo_gamelift.types.metric_group_list._deserialize_cbor(
             data["MetricGroups"]
         )
     if data.get("NewGameSessionProtectionPolicy") is not None:
         import capo_gamelift.types.protection_policy
 
         out["new_game_session_protection_policy"] = (
-            capo_gamelift.types.protection_policy.deserialize_cbor(
+            capo_gamelift.types.protection_policy._deserialize_cbor(
                 data["NewGameSessionProtectionPolicy"]
             )
         )
@@ -330,21 +330,21 @@ def deserialize_cbor(data: dict) -> ContainerFleet:
         import capo_gamelift.types.game_session_creation_limit_policy
 
         out["game_session_creation_limit_policy"] = (
-            capo_gamelift.types.game_session_creation_limit_policy.deserialize_cbor(
+            capo_gamelift.types.game_session_creation_limit_policy._deserialize_cbor(
                 data["GameSessionCreationLimitPolicy"]
             )
         )
     if data.get("Status") is not None:
         import capo_gamelift.types.container_fleet_status
 
-        out["status"] = capo_gamelift.types.container_fleet_status.deserialize_cbor(
+        out["status"] = capo_gamelift.types.container_fleet_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("DeploymentDetails") is not None:
         import capo_gamelift.types.deployment_details
 
         out["deployment_details"] = (
-            capo_gamelift.types.deployment_details.deserialize_cbor(
+            capo_gamelift.types.deployment_details._deserialize_cbor(
                 data["DeploymentDetails"]
             )
         )
@@ -352,7 +352,7 @@ def deserialize_cbor(data: dict) -> ContainerFleet:
         import capo_gamelift.types.log_configuration
 
         out["log_configuration"] = (
-            capo_gamelift.types.log_configuration.deserialize_cbor(
+            capo_gamelift.types.log_configuration._deserialize_cbor(
                 data["LogConfiguration"]
             )
         )
@@ -360,7 +360,7 @@ def deserialize_cbor(data: dict) -> ContainerFleet:
         import capo_gamelift.types.container_fleet_location_attributes_list
 
         out["location_attributes"] = (
-            capo_gamelift.types.container_fleet_location_attributes_list.deserialize_cbor(
+            capo_gamelift.types.container_fleet_location_attributes_list._deserialize_cbor(
                 data["LocationAttributes"]
             )
         )
@@ -368,20 +368,20 @@ def deserialize_cbor(data: dict) -> ContainerFleet:
         import capo_gamelift.types.player_gateway_mode
 
         out["player_gateway_mode"] = (
-            capo_gamelift.types.player_gateway_mode.deserialize_cbor(
+            capo_gamelift.types.player_gateway_mode._deserialize_cbor(
                 data["PlayerGatewayMode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ContainerFleet) -> dict[str, Any]:
+def _redact_sensitive(value: ContainerFleet) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_connection_port_range" in value:
         import capo_gamelift.types.connection_port_range
 
         out["instance_connection_port_range"] = (
-            capo_gamelift.types.connection_port_range.redact_sensitive(
+            capo_gamelift.types.connection_port_range._redact_sensitive(
                 value["instance_connection_port_range"]
             )
         )
@@ -389,7 +389,7 @@ def redact_sensitive(value: ContainerFleet) -> dict[str, Any]:
         import capo_gamelift.types.ip_permissions_list
 
         out["instance_inbound_permissions"] = (
-            capo_gamelift.types.ip_permissions_list.redact_sensitive(
+            capo_gamelift.types.ip_permissions_list._redact_sensitive(
                 value["instance_inbound_permissions"]
             )
         )

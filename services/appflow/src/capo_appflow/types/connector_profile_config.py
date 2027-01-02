@@ -21,12 +21,12 @@ class ConnectorProfileConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorProfileConfig) -> dict:
+def _serialize_json(value: ConnectorProfileConfig) -> dict:
     out: dict = {}
     import capo_appflow.types.connector_profile_properties
 
     out["connectorProfileProperties"] = (
-        capo_appflow.types.connector_profile_properties.serialize_json(
+        capo_appflow.types.connector_profile_properties._serialize_json(
             value["connector_profile_properties"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_json(value: ConnectorProfileConfig) -> dict:
         import capo_appflow.types.connector_profile_credentials
 
         out["connectorProfileCredentials"] = (
-            capo_appflow.types.connector_profile_credentials.serialize_json(
+            capo_appflow.types.connector_profile_credentials._serialize_json(
                 value["connector_profile_credentials"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ConnectorProfileConfig) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectorProfileConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connector_profile_credentials" in value:
         import capo_appflow.types.connector_profile_credentials
 
         out["connector_profile_credentials"] = (
-            capo_appflow.types.connector_profile_credentials.redact_sensitive(
+            capo_appflow.types.connector_profile_credentials._redact_sensitive(
                 value["connector_profile_credentials"]
             )
         )

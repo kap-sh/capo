@@ -11,12 +11,12 @@ RuleGroupSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RuleGroupSummaries:
+def _deserialize_aws_json_1_1(data: list) -> RuleGroupSummaries:
     import capo_waf.types.rule_group_summary
 
     out: RuleGroupSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_waf.types.rule_group_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_waf.types.rule_group_summary._deserialize_aws_json_1_1(item))
     return out

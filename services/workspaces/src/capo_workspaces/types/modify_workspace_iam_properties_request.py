@@ -24,7 +24,7 @@ class ModifyWorkspaceIamPropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyWorkspaceIamPropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyWorkspaceIamPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     if "workspace_iam_role_arn" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: ModifyWorkspaceIamPropertiesRequest) -> dict:
         import capo_workspaces.types.deletable_iam_properties_list
 
         out["PropertiesToDelete"] = (
-            capo_workspaces.types.deletable_iam_properties_list.serialize_aws_json_1_1(
+            capo_workspaces.types.deletable_iam_properties_list._serialize_aws_json_1_1(
                 value["properties_to_delete"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: ModifyWorkspaceIamPropertiesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyWorkspaceIamPropertiesRequest) -> dict:
+def _serialize_cbor(value: ModifyWorkspaceIamPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     if "workspace_iam_role_arn" in value:
@@ -50,7 +50,7 @@ def serialize_cbor(value: ModifyWorkspaceIamPropertiesRequest) -> dict:
         import capo_workspaces.types.deletable_iam_properties_list
 
         out["PropertiesToDelete"] = (
-            capo_workspaces.types.deletable_iam_properties_list.serialize_cbor(
+            capo_workspaces.types.deletable_iam_properties_list._serialize_cbor(
                 value["properties_to_delete"]
             )
         )

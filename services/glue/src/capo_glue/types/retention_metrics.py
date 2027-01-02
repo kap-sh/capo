@@ -16,13 +16,13 @@ class RetentionMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RetentionMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> RetentionMetrics:
     out: RetentionMetrics = {}  # type: ignore[typeddict-item]
     if data.get("IcebergMetrics") is not None:
         import capo_glue.types.iceberg_retention_metrics
 
         out["iceberg_metrics"] = (
-            capo_glue.types.iceberg_retention_metrics.deserialize_aws_json_1_1(
+            capo_glue.types.iceberg_retention_metrics._deserialize_aws_json_1_1(
                 data["IcebergMetrics"]
             )
         )

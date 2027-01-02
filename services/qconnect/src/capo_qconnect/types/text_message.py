@@ -22,56 +22,56 @@ class TextMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextMessage) -> dict:
+def _serialize_json(value: TextMessage) -> dict:
     out: dict = {}
     if "value" in value:
         out["value"] = value["value"]
     if "citations" in value:
         import capo_qconnect.types.citations
 
-        out["citations"] = capo_qconnect.types.citations.serialize_json(
+        out["citations"] = capo_qconnect.types.citations._serialize_json(
             value["citations"]
         )
     if "ai_guardrail_assessment" in value:
         import capo_qconnect.types.ai_guardrail_assessment
 
         out["aiGuardrailAssessment"] = (
-            capo_qconnect.types.ai_guardrail_assessment.serialize_json(
+            capo_qconnect.types.ai_guardrail_assessment._serialize_json(
                 value["ai_guardrail_assessment"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TextMessage:
+def _deserialize_json(data: dict) -> TextMessage:
     out: TextMessage = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
     if data.get("citations") is not None:
         import capo_qconnect.types.citations
 
-        out["citations"] = capo_qconnect.types.citations.deserialize_json(
+        out["citations"] = capo_qconnect.types.citations._deserialize_json(
             data["citations"]
         )
     if data.get("aiGuardrailAssessment") is not None:
         import capo_qconnect.types.ai_guardrail_assessment
 
         out["ai_guardrail_assessment"] = (
-            capo_qconnect.types.ai_guardrail_assessment.deserialize_json(
+            capo_qconnect.types.ai_guardrail_assessment._deserialize_json(
                 data["aiGuardrailAssessment"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TextMessage) -> dict[str, Any]:
+def _redact_sensitive(value: TextMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"
     if "citations" in value:
         import capo_qconnect.types.citations
 
-        out["citations"] = capo_qconnect.types.citations.redact_sensitive(
+        out["citations"] = capo_qconnect.types.citations._redact_sensitive(
             value["citations"]
         )
     return out

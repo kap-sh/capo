@@ -17,17 +17,17 @@ class AccessControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessControl) -> dict:
+def _serialize_json(value: AccessControl) -> dict:
     out: dict = {}
     import capo_qbusiness.types.principals
 
-    out["principals"] = capo_qbusiness.types.principals.serialize_json(
+    out["principals"] = capo_qbusiness.types.principals._serialize_json(
         value["principals"]
     )
     if "member_relation" in value:
         import capo_qbusiness.types.member_relation
 
-        out["memberRelation"] = capo_qbusiness.types.member_relation.serialize_json(
+        out["memberRelation"] = capo_qbusiness.types.member_relation._serialize_json(
             value["member_relation"]
         )
     return out

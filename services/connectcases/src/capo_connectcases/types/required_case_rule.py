@@ -16,18 +16,18 @@ class RequiredCaseRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequiredCaseRule) -> dict:
+def _serialize_json(value: RequiredCaseRule) -> dict:
     out: dict = {}
     out["defaultValue"] = value["default_value"]
     import capo_connectcases.types.boolean_condition_list
 
-    out["conditions"] = capo_connectcases.types.boolean_condition_list.serialize_json(
+    out["conditions"] = capo_connectcases.types.boolean_condition_list._serialize_json(
         value["conditions"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RequiredCaseRule:
+def _deserialize_json(data: dict) -> RequiredCaseRule:
     out: RequiredCaseRule = {}  # type: ignore[typeddict-item]
     if data.get("defaultValue") is not None:
         out["default_value"] = data["defaultValue"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> RequiredCaseRule:
         import capo_connectcases.types.boolean_condition_list
 
         out["conditions"] = (
-            capo_connectcases.types.boolean_condition_list.deserialize_json(
+            capo_connectcases.types.boolean_condition_list._deserialize_json(
                 data["conditions"]
             )
         )

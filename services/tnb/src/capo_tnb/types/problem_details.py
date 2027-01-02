@@ -11,7 +11,7 @@ class ProblemDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProblemDetails:
+def _deserialize_json(data: dict) -> ProblemDetails:
     out: ProblemDetails = {}  # type: ignore[typeddict-item]
     if data.get("detail") is not None:
         out["detail"] = data["detail"]

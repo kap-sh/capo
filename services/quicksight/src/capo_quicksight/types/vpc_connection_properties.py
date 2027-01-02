@@ -14,13 +14,13 @@ class VpcConnectionProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConnectionProperties) -> dict:
+def _serialize_json(value: VpcConnectionProperties) -> dict:
     out: dict = {}
     out["VpcConnectionArn"] = value["vpc_connection_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> VpcConnectionProperties:
+def _deserialize_json(data: dict) -> VpcConnectionProperties:
     out: VpcConnectionProperties = {}  # type: ignore[typeddict-item]
     if data.get("VpcConnectionArn") is not None:
         out["vpc_connection_arn"] = data["VpcConnectionArn"]

@@ -192,7 +192,7 @@ class AsyncInterconnectClient:
             AsyncPartnerAvailabilitySearchResource(self)
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncInterconnectClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -299,7 +299,7 @@ class AsyncInterconnectClient:
         ) -> dict[str, Any]:
             import capo_interconnect.types.accept_connection_proposal_request
 
-            return capo_interconnect.types.accept_connection_proposal_request.redact_sensitive(
+            return capo_interconnect.types.accept_connection_proposal_request._redact_sensitive(
                 input_
             )
 
@@ -308,11 +308,11 @@ class AsyncInterconnectClient:
         ) -> dict[str, Any]:
             import capo_interconnect.types.accept_connection_proposal_response
 
-            return capo_interconnect.types.accept_connection_proposal_response.redact_sensitive(
+            return capo_interconnect.types.accept_connection_proposal_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AcceptConnectionProposal",
@@ -400,11 +400,11 @@ class AsyncInterconnectClient:
         ) -> dict[str, Any]:
             import capo_interconnect.types.describe_connection_proposal_request
 
-            return capo_interconnect.types.describe_connection_proposal_request.redact_sensitive(
+            return capo_interconnect.types.describe_connection_proposal_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeConnectionProposal", redact_input=_redact_input),
         )
@@ -479,7 +479,7 @@ class AsyncInterconnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttachPoints")
         )
         input_: capo_interconnect.types.list_attach_points_request.ListAttachPointsRequest = {
@@ -577,7 +577,7 @@ class AsyncInterconnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_interconnect.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -653,7 +653,7 @@ class AsyncInterconnectClient:
         ) -> dict[str, Any]:
             import capo_interconnect.types.start_partner_availability_search_request
 
-            return capo_interconnect.types.start_partner_availability_search_request.redact_sensitive(
+            return capo_interconnect.types.start_partner_availability_search_request._redact_sensitive(
                 input_
             )
 
@@ -662,11 +662,11 @@ class AsyncInterconnectClient:
         ) -> dict[str, Any]:
             import capo_interconnect.types.start_partner_availability_search_response
 
-            return capo_interconnect.types.start_partner_availability_search_response.redact_sensitive(
+            return capo_interconnect.types.start_partner_availability_search_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartPartnerAvailabilitySearch",
@@ -748,7 +748,7 @@ class AsyncInterconnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_interconnect.types.tag_resource_request.TagResourceRequest = {
@@ -821,7 +821,7 @@ class AsyncInterconnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_interconnect.types.untag_resource_request.UntagResourceRequest = {
@@ -913,11 +913,11 @@ class AsyncInterconnectClient:
         ) -> dict[str, Any]:
             import capo_interconnect.types.create_connection_response
 
-            return capo_interconnect.types.create_connection_response.redact_sensitive(
+            return capo_interconnect.types.create_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConnection", redact_output=_redact_output),
         )
@@ -1004,11 +1004,11 @@ class AsyncInterconnectClient:
         ) -> dict[str, Any]:
             import capo_interconnect.types.get_connection_response
 
-            return capo_interconnect.types.get_connection_response.redact_sensitive(
+            return capo_interconnect.types.get_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetConnection", redact_output=_redact_output),
         )
@@ -1207,11 +1207,11 @@ class AsyncInterconnectClient:
         ) -> dict[str, Any]:
             import capo_interconnect.types.update_connection_response
 
-            return capo_interconnect.types.update_connection_response.redact_sensitive(
+            return capo_interconnect.types.update_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConnection", redact_output=_redact_output),
         )
@@ -1296,11 +1296,11 @@ class AsyncInterconnectClient:
         ) -> dict[str, Any]:
             import capo_interconnect.types.delete_connection_response
 
-            return capo_interconnect.types.delete_connection_response.redact_sensitive(
+            return capo_interconnect.types.delete_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteConnection", redact_output=_redact_output),
         )
@@ -1396,7 +1396,7 @@ class AsyncInterconnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnections")
         )
         input_: capo_interconnect.types.list_connections_request.ListConnectionsRequest = {}
@@ -1512,7 +1512,7 @@ class AsyncInterconnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_interconnect.types.get_environment_request.GetEnvironmentRequest = {
@@ -1588,7 +1588,7 @@ class AsyncInterconnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_interconnect.types.list_environments_request.ListEnvironmentsRequest = {}
@@ -1690,11 +1690,11 @@ class AsyncInterconnectClient:
         ) -> dict[str, Any]:
             import capo_interconnect.types.get_partner_availability_search_response
 
-            return capo_interconnect.types.get_partner_availability_search_response.redact_sensitive(
+            return capo_interconnect.types.get_partner_availability_search_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPartnerAvailabilitySearch", redact_output=_redact_output
@@ -1764,7 +1764,7 @@ class AsyncInterconnectClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPartnerAvailabilitySearches")
         )
         input_: capo_interconnect.types.list_partner_availability_searches_request.ListPartnerAvailabilitySearchesRequest = {}

@@ -27,7 +27,7 @@ class StartAutonomousDatabaseRefreshOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartAutonomousDatabaseRefreshOutput:
+def _deserialize_aws_json_1_0(data: dict) -> StartAutonomousDatabaseRefreshOutput:
     out: StartAutonomousDatabaseRefreshOutput = {}  # type: ignore[typeddict-item]
     if data.get("autonomousDatabaseId") is not None:
         out["autonomous_database_id"] = data["autonomousDatabaseId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartAutonomousDatabaseRefreshOutput
         import capo_odb.types.autonomous_database_resource_status
 
         out["status"] = (
-            capo_odb.types.autonomous_database_resource_status.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_resource_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartAutonomousDatabaseRefreshOutput
         import capo_odb.types.refreshable_status
 
         out["refreshable_status"] = (
-            capo_odb.types.refreshable_status.deserialize_aws_json_1_0(
+            capo_odb.types.refreshable_status._deserialize_aws_json_1_0(
                 data["refreshableStatus"]
             )
         )

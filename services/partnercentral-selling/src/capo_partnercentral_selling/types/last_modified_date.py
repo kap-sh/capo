@@ -20,13 +20,13 @@ class LastModifiedDate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LastModifiedDate) -> dict:
+def _serialize_aws_json_1_0(value: LastModifiedDate) -> dict:
     out: dict = {}
     if "after_last_modified_date" in value:
         import capo_partnercentral_selling.types.date_time
 
         out["AfterLastModifiedDate"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
                 value["after_last_modified_date"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: LastModifiedDate) -> dict:
         import capo_partnercentral_selling.types.date_time
 
         out["BeforeLastModifiedDate"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
                 value["before_last_modified_date"]
             )
         )

@@ -17,6 +17,6 @@ class GetStorageProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStorageProfileRequest) -> dict:
+def _serialize_json(value: GetStorageProfileRequest) -> dict:
     out: dict = {}
     return out

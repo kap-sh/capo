@@ -20,14 +20,14 @@ class CreateBotVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBotVersionRequest) -> dict:
+def _serialize_json(value: CreateBotVersionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_lex_models_v2.types.bot_version_locale_specification
 
     out["botVersionLocaleSpecification"] = (
-        capo_lex_models_v2.types.bot_version_locale_specification.serialize_json(
+        capo_lex_models_v2.types.bot_version_locale_specification._serialize_json(
             value["bot_version_locale_specification"]
         )
     )

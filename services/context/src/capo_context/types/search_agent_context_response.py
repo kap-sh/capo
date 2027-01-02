@@ -21,7 +21,7 @@ class SearchAgentContextResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SearchAgentContextResponse:
+def _deserialize_cbor(data: dict) -> SearchAgentContextResponse:
     out: SearchAgentContextResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -29,7 +29,7 @@ def deserialize_cbor(data: dict) -> SearchAgentContextResponse:
         import capo_context.types.search_agent_context_result_list
 
         out["items"] = (
-            capo_context.types.search_agent_context_result_list.deserialize_cbor(
+            capo_context.types.search_agent_context_result_list._deserialize_cbor(
                 data["items"]
             )
         )
@@ -39,20 +39,20 @@ def deserialize_cbor(data: dict) -> SearchAgentContextResponse:
         import capo_context.types.authorization_required
 
         out["authorization_required"] = (
-            capo_context.types.authorization_required.deserialize_cbor(
+            capo_context.types.authorization_required._deserialize_cbor(
                 data["authorizationRequired"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchAgentContextResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchAgentContextResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_context.types.search_agent_context_result_list
 
         out["items"] = (
-            capo_context.types.search_agent_context_result_list.redact_sensitive(
+            capo_context.types.search_agent_context_result_list._redact_sensitive(
                 value["items"]
             )
         )
@@ -60,7 +60,7 @@ def redact_sensitive(value: SearchAgentContextResponse) -> dict[str, Any]:
         import capo_context.types.authorization_required
 
         out["authorization_required"] = (
-            capo_context.types.authorization_required.redact_sensitive(
+            capo_context.types.authorization_required._redact_sensitive(
                 value["authorization_required"]
             )
         )

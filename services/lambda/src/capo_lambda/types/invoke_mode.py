@@ -9,9 +9,9 @@ InvokeMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeMode) -> str:
+def _serialize_json(value: InvokeMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InvokeMode:
+def _deserialize_json(data: str) -> InvokeMode:
     return cast(InvokeMode, data)

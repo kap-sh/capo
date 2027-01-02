@@ -17,13 +17,13 @@ class GetListElementsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetListElementsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetListElementsResult:
     out: GetListElementsResult = {}  # type: ignore[typeddict-item]
     if data.get("elements") is not None:
         import capo_frauddetector.types.elements_list
 
         out["elements"] = (
-            capo_frauddetector.types.elements_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.elements_list._deserialize_aws_json_1_1(
                 data["elements"]
             )
         )
@@ -32,12 +32,12 @@ def deserialize_aws_json_1_1(data: dict) -> GetListElementsResult:
     return out
 
 
-def redact_sensitive(value: GetListElementsResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetListElementsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "elements" in value:
         import capo_frauddetector.types.elements_list
 
-        out["elements"] = capo_frauddetector.types.elements_list.redact_sensitive(
+        out["elements"] = capo_frauddetector.types.elements_list._redact_sensitive(
             value["elements"]
         )
     return out

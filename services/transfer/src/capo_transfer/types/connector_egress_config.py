@@ -21,7 +21,7 @@ ConnectorEgressConfig: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectorEgressConfig) -> dict:
+def _serialize_aws_json_1_1(value: ConnectorEgressConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ConnectorEgressConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ConnectorEgressConfig) -> dict:
         import capo_transfer.types.connector_vpc_lattice_egress_config
 
         return {
-            "VpcLattice": capo_transfer.types.connector_vpc_lattice_egress_config.serialize_aws_json_1_1(
+            "VpcLattice": capo_transfer.types.connector_vpc_lattice_egress_config._serialize_aws_json_1_1(
                 value["VpcLattice"]
             )
         }

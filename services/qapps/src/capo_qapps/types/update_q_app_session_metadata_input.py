@@ -25,7 +25,7 @@ class UpdateQAppSessionMetadataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQAppSessionMetadataInput) -> dict:
+def _serialize_json(value: UpdateQAppSessionMetadataInput) -> dict:
     out: dict = {}
     out["sessionId"] = value["session_id"]
     if "session_name" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: UpdateQAppSessionMetadataInput) -> dict:
     import capo_qapps.types.session_sharing_configuration
 
     out["sharingConfiguration"] = (
-        capo_qapps.types.session_sharing_configuration.serialize_json(
+        capo_qapps.types.session_sharing_configuration._serialize_json(
             value["sharing_configuration"]
         )
     )

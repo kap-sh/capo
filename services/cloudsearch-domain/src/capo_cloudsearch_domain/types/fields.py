@@ -13,12 +13,12 @@ Fields: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Fields:
+def _deserialize_json(data: dict) -> Fields:
     out: Fields = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_cloudsearch_domain.types.field_value
 
-        out[key] = capo_cloudsearch_domain.types.field_value.deserialize_json(value)
+        out[key] = capo_cloudsearch_domain.types.field_value._deserialize_json(value)
     return out

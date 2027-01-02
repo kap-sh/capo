@@ -177,7 +177,7 @@ class repostspaceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[repostspaceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -259,7 +259,7 @@ class repostspaceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchAddChannelRoleToAccessors")
         )
         input_: capo_repostspace.types.batch_add_channel_role_to_accessors_input.BatchAddChannelRoleToAccessorsInput = {
@@ -320,7 +320,7 @@ class repostspaceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchAddRole")
         )
         input_: capo_repostspace.types.batch_add_role_input.BatchAddRoleInput = {
@@ -382,7 +382,7 @@ class repostspaceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchRemoveChannelRoleFromAccessors")
         )
         input_: capo_repostspace.types.batch_remove_channel_role_from_accessors_input.BatchRemoveChannelRoleFromAccessorsInput = {
@@ -443,7 +443,7 @@ class repostspaceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchRemoveRole")
         )
         input_: capo_repostspace.types.batch_remove_role_input.BatchRemoveRoleInput = {
@@ -512,9 +512,9 @@ class repostspaceClient:
         ) -> dict[str, Any]:
             import capo_repostspace.types.create_channel_input
 
-            return capo_repostspace.types.create_channel_input.redact_sensitive(input_)
+            return capo_repostspace.types.create_channel_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateChannel", redact_input=_redact_input),
         )
@@ -592,9 +592,9 @@ class repostspaceClient:
         ) -> dict[str, Any]:
             import capo_repostspace.types.create_space_input
 
-            return capo_repostspace.types.create_space_input.redact_sensitive(input_)
+            return capo_repostspace.types.create_space_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSpace", redact_input=_redact_input),
         )
@@ -654,7 +654,7 @@ class repostspaceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSpace")
         )
         input_: capo_repostspace.types.delete_space_input.DeleteSpaceInput = {
@@ -703,7 +703,7 @@ class repostspaceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterAdmin")
         )
         input_: capo_repostspace.types.deregister_admin_input.DeregisterAdminInput = {
@@ -765,9 +765,9 @@ class repostspaceClient:
         ) -> dict[str, Any]:
             import capo_repostspace.types.get_channel_output
 
-            return capo_repostspace.types.get_channel_output.redact_sensitive(output)
+            return capo_repostspace.types.get_channel_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetChannel", redact_output=_redact_output),
         )
@@ -949,9 +949,9 @@ class repostspaceClient:
         ) -> dict[str, Any]:
             import capo_repostspace.types.get_space_output
 
-            return capo_repostspace.types.get_space_output.redact_sensitive(output)
+            return capo_repostspace.types.get_space_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSpace", redact_output=_redact_output)
         )
         input_: capo_repostspace.types.get_space_input.GetSpaceInput = {
@@ -1129,9 +1129,9 @@ class repostspaceClient:
         ) -> dict[str, Any]:
             import capo_repostspace.types.list_channels_output
 
-            return capo_repostspace.types.list_channels_output.redact_sensitive(output)
+            return capo_repostspace.types.list_channels_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListChannels", redact_output=_redact_output),
         )
@@ -1219,9 +1219,9 @@ class repostspaceClient:
         ) -> dict[str, Any]:
             import capo_repostspace.types.list_spaces_output
 
-            return capo_repostspace.types.list_spaces_output.redact_sensitive(output)
+            return capo_repostspace.types.list_spaces_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSpaces", redact_output=_redact_output),
         )
@@ -1302,13 +1302,11 @@ class repostspaceClient:
         ) -> dict[str, Any]:
             import capo_repostspace.types.list_tags_for_resource_response
 
-            return (
-                capo_repostspace.types.list_tags_for_resource_response.redact_sensitive(
-                    output
-                )
+            return capo_repostspace.types.list_tags_for_resource_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -1358,7 +1356,7 @@ class repostspaceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterAdmin")
         )
         input_: capo_repostspace.types.register_admin_input.RegisterAdminInput = {
@@ -1417,9 +1415,9 @@ class repostspaceClient:
         ) -> dict[str, Any]:
             import capo_repostspace.types.send_invites_input
 
-            return capo_repostspace.types.send_invites_input.redact_sensitive(input_)
+            return capo_repostspace.types.send_invites_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendInvites", redact_input=_redact_input),
         )
@@ -1479,9 +1477,9 @@ class repostspaceClient:
         ) -> dict[str, Any]:
             import capo_repostspace.types.tag_resource_request
 
-            return capo_repostspace.types.tag_resource_request.redact_sensitive(input_)
+            return capo_repostspace.types.tag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -1534,7 +1532,7 @@ class repostspaceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_repostspace.types.untag_resource_request.UntagResourceRequest = {
@@ -1603,9 +1601,9 @@ class repostspaceClient:
         ) -> dict[str, Any]:
             import capo_repostspace.types.update_channel_input
 
-            return capo_repostspace.types.update_channel_input.redact_sensitive(input_)
+            return capo_repostspace.types.update_channel_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateChannel", redact_input=_redact_input),
         )
@@ -1675,9 +1673,9 @@ class repostspaceClient:
         ) -> dict[str, Any]:
             import capo_repostspace.types.update_space_input
 
-            return capo_repostspace.types.update_space_input.redact_sensitive(input_)
+            return capo_repostspace.types.update_space_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSpace", redact_input=_redact_input),
         )

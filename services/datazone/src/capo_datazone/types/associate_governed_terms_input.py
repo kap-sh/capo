@@ -25,12 +25,12 @@ class AssociateGovernedTermsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateGovernedTermsInput) -> dict:
+def _serialize_json(value: AssociateGovernedTermsInput) -> dict:
     out: dict = {}
     import capo_datazone.types.governed_glossary_terms
 
     out["governedGlossaryTerms"] = (
-        capo_datazone.types.governed_glossary_terms.serialize_json(
+        capo_datazone.types.governed_glossary_terms._serialize_json(
             value["governed_glossary_terms"]
         )
     )

@@ -11,7 +11,7 @@ CodegenJobSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodegenJobSummaryList:
+def _deserialize_json(data: list) -> CodegenJobSummaryList:
     import capo_amplifyuibuilder.types.codegen_job_summary
 
     out: CodegenJobSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> CodegenJobSummaryList:
         if item is None:
             continue
         out.append(
-            capo_amplifyuibuilder.types.codegen_job_summary.deserialize_json(item)
+            capo_amplifyuibuilder.types.codegen_job_summary._deserialize_json(item)
         )
     return out

@@ -7,7 +7,7 @@ TimeFilterEnd: TypeAlias = datetime.datetime
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: TimeFilterEnd) -> str:
+def _to_query_text(value: TimeFilterEnd) -> str:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -16,7 +16,7 @@ def to_query_text(value: TimeFilterEnd) -> str:
     return value.isoformat().replace("+00:00", "Z")
 
 
-def serialize_query(
+def _serialize_query(
     value: TimeFilterEnd, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))

@@ -9,5 +9,5 @@ CacheTagList: TypeAlias = list["capo_amplifygen3.types.cache_tag.CacheTag"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CacheTagList) -> list:
+def _serialize_json(value: CacheTagList) -> list:
     return list(value)

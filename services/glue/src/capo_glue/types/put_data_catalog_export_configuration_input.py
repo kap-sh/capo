@@ -28,7 +28,7 @@ class PutDataCatalogExportConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutDataCatalogExportConfigurationInput) -> dict:
+def _serialize_aws_json_1_1(value: PutDataCatalogExportConfigurationInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -36,26 +36,28 @@ def serialize_aws_json_1_1(value: PutDataCatalogExportConfigurationInput) -> dic
         import capo_glue.types.s3_tables_configuration
 
         out["S3TablesConfiguration"] = (
-            capo_glue.types.s3_tables_configuration.serialize_aws_json_1_1(
+            capo_glue.types.s3_tables_configuration._serialize_aws_json_1_1(
                 value["s3_tables_configuration"]
             )
         )
     if "assets" in value:
         import capo_glue.types.assets_export
 
-        out["Assets"] = capo_glue.types.assets_export.serialize_aws_json_1_1(
+        out["Assets"] = capo_glue.types.assets_export._serialize_aws_json_1_1(
             value["assets"]
         )
     if "lineage" in value:
         import capo_glue.types.lineage_export
 
-        out["Lineage"] = capo_glue.types.lineage_export.serialize_aws_json_1_1(
+        out["Lineage"] = capo_glue.types.lineage_export._serialize_aws_json_1_1(
             value["lineage"]
         )
     if "data_quality" in value:
         import capo_glue.types.data_quality_export
 
-        out["DataQuality"] = capo_glue.types.data_quality_export.serialize_aws_json_1_1(
-            value["data_quality"]
+        out["DataQuality"] = (
+            capo_glue.types.data_quality_export._serialize_aws_json_1_1(
+                value["data_quality"]
+            )
         )
     return out

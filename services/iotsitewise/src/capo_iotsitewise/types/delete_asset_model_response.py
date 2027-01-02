@@ -19,7 +19,7 @@ class DeleteAssetModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAssetModelResponse:
+def _deserialize_json(data: dict) -> DeleteAssetModelResponse:
     out: DeleteAssetModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetModelId") is not None:
         out["asset_model_id"] = data["assetModelId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> DeleteAssetModelResponse:
         import capo_iotsitewise.types.asset_model_status
 
         out["asset_model_status"] = (
-            capo_iotsitewise.types.asset_model_status.deserialize_json(
+            capo_iotsitewise.types.asset_model_status._deserialize_json(
                 data["assetModelStatus"]
             )
         )

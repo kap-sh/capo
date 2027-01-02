@@ -14,20 +14,20 @@ class QueriesConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueriesConfig) -> dict:
+def _serialize_aws_json_1_1(value: QueriesConfig) -> dict:
     out: dict = {}
     import capo_textract.types.queries
 
-    out["Queries"] = capo_textract.types.queries.serialize_aws_json_1_1(
+    out["Queries"] = capo_textract.types.queries._serialize_aws_json_1_1(
         value["queries"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: QueriesConfig) -> dict:
+def _serialize_cbor(value: QueriesConfig) -> dict:
     out: dict = {}
     import capo_textract.types.queries
 
-    out["Queries"] = capo_textract.types.queries.serialize_cbor(value["queries"])
+    out["Queries"] = capo_textract.types.queries._serialize_cbor(value["queries"])
     return out

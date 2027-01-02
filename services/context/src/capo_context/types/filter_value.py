@@ -38,7 +38,7 @@ FilterValue: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FilterValue) -> dict:
+def _serialize_cbor(value: FilterValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FilterValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -53,7 +53,7 @@ def serialize_cbor(value: FilterValue) -> dict:
         import capo_context.types.filter_string_list_value
 
         return {
-            "stringListValue": capo_context.types.filter_string_list_value.serialize_cbor(
+            "stringListValue": capo_context.types.filter_string_list_value._serialize_cbor(
                 value["stringListValue"]
             )
         }

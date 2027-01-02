@@ -13,23 +13,25 @@ VpcSecurityGroupMembershipList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> VpcSecurityGroupMembershipList:
+def _deserialize_query(el: Element) -> VpcSecurityGroupMembershipList:
     import capo_neptune.types.vpc_security_group_membership
 
     out: VpcSecurityGroupMembershipList = []
     for child in el.findall("VpcSecurityGroupMembership"):
         out.append(
-            capo_neptune.types.vpc_security_group_membership.deserialize_query(child)
+            capo_neptune.types.vpc_security_group_membership._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> VpcSecurityGroupMembershipList:
+def _deserialize_query_flat(
+    parent: Element, tag: str
+) -> VpcSecurityGroupMembershipList:
     import capo_neptune.types.vpc_security_group_membership
 
     out: VpcSecurityGroupMembershipList = []
     for child in parent.findall(tag):
         out.append(
-            capo_neptune.types.vpc_security_group_membership.deserialize_query(child)
+            capo_neptune.types.vpc_security_group_membership._deserialize_query(child)
         )
     return out

@@ -19,13 +19,13 @@ class GetDataAutomationProjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataAutomationProjectRequest) -> dict:
+def _serialize_json(value: GetDataAutomationProjectRequest) -> dict:
     out: dict = {}
     if "project_stage" in value:
         import capo_bedrock_data_automation.types.data_automation_project_stage
 
         out["projectStage"] = (
-            capo_bedrock_data_automation.types.data_automation_project_stage.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_stage._serialize_json(
                 value["project_stage"]
             )
         )

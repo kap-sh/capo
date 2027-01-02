@@ -253,7 +253,7 @@ class EndUserMessagingClient:
         self.brand_profile_resource = BrandProfileResource(self)
         self.notify_code_configuration_resource = NotifyCodeConfigurationResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[EndUserMessagingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -332,11 +332,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_agreement_output
 
-            return capo_endusermessaging.types.get_agreement_output.redact_sensitive(
+            return capo_endusermessaging.types.get_agreement_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgreement", redact_output=_redact_output),
         )
@@ -391,7 +391,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJob")
         )
         input_: capo_endusermessaging.types.get_job_input.GetJobInput = {
@@ -501,11 +501,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.list_agreements_output
 
-            return capo_endusermessaging.types.list_agreements_output.redact_sensitive(
+            return capo_endusermessaging.types.list_agreements_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgreements", redact_output=_redact_output),
         )
@@ -603,7 +603,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_endusermessaging.types.list_jobs_input.ListJobsInput = {}
@@ -699,7 +699,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_endusermessaging.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -786,11 +786,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.send_notify_code_verification_input
 
-            return capo_endusermessaging.types.send_notify_code_verification_input.redact_sensitive(
+            return capo_endusermessaging.types.send_notify_code_verification_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendNotifyCodeVerification", redact_input=_redact_input),
         )
@@ -864,7 +864,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_endusermessaging.types.tag_resource_input.TagResourceInput = {
@@ -921,7 +921,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_endusermessaging.types.untag_resource_input.UntagResourceInput = {
@@ -986,11 +986,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.validate_notify_code_verification_input
 
-            return capo_endusermessaging.types.validate_notify_code_verification_input.redact_sensitive(
+            return capo_endusermessaging.types.validate_notify_code_verification_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ValidateNotifyCodeVerification", redact_input=_redact_input
@@ -1053,11 +1053,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_agreement_acceptance_output
 
-            return capo_endusermessaging.types.create_agreement_acceptance_output.redact_sensitive(
+            return capo_endusermessaging.types.create_agreement_acceptance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAgreementAcceptance", redact_output=_redact_output),
         )
@@ -1116,11 +1116,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_agreement_acceptance_output
 
-            return capo_endusermessaging.types.get_agreement_acceptance_output.redact_sensitive(
+            return capo_endusermessaging.types.get_agreement_acceptance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgreementAcceptance", redact_output=_redact_output),
         )
@@ -1186,11 +1186,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_agreement_acceptance_output
 
-            return capo_endusermessaging.types.update_agreement_acceptance_output.redact_sensitive(
+            return capo_endusermessaging.types.update_agreement_acceptance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAgreementAcceptance", redact_output=_redact_output),
         )
@@ -1244,7 +1244,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAgreementAcceptance")
         )
         input_: capo_endusermessaging.types.delete_agreement_acceptance_input.DeleteAgreementAcceptanceInput = {
@@ -1303,11 +1303,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.list_agreement_acceptances_output
 
-            return capo_endusermessaging.types.list_agreement_acceptances_output.redact_sensitive(
+            return capo_endusermessaging.types.list_agreement_acceptances_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgreementAcceptances", redact_output=_redact_output),
         )
@@ -1408,13 +1408,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_input
 
-            return (
-                capo_endusermessaging.types.create_brand_profile_input.redact_sensitive(
-                    input_
-                )
+            return capo_endusermessaging.types.create_brand_profile_input._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBrandProfile", redact_input=_redact_input),
         )
@@ -1476,7 +1474,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBrandProfile")
         )
         input_: capo_endusermessaging.types.get_brand_profile_input.GetBrandProfileInput = {
@@ -1603,7 +1601,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBrandProfile")
         )
         input_: capo_endusermessaging.types.update_brand_profile_input.UpdateBrandProfileInput = {
@@ -1662,7 +1660,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBrandProfile")
         )
         input_: capo_endusermessaging.types.delete_brand_profile_input.DeleteBrandProfileInput = {
@@ -1721,7 +1719,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBrandProfiles")
         )
         input_: capo_endusermessaging.types.list_brand_profiles_input.ListBrandProfilesInput = {}
@@ -1814,7 +1812,7 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_attributes_input
 
-            return capo_endusermessaging.types.create_brand_profile_attributes_input.redact_sensitive(
+            return capo_endusermessaging.types.create_brand_profile_attributes_input._redact_sensitive(
                 input_
             )
 
@@ -1823,11 +1821,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_attributes_output
 
-            return capo_endusermessaging.types.create_brand_profile_attributes_output.redact_sensitive(
+            return capo_endusermessaging.types.create_brand_profile_attributes_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBrandProfileAttributes",
@@ -1904,11 +1902,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_registrations_from_brand_profile_input
 
-            return capo_endusermessaging.types.create_registrations_from_brand_profile_input.redact_sensitive(
+            return capo_endusermessaging.types.create_registrations_from_brand_profile_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRegistrationsFromBrandProfile", redact_input=_redact_input
@@ -1979,7 +1977,7 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.delete_brand_profile_attribute_input
 
-            return capo_endusermessaging.types.delete_brand_profile_attribute_input.redact_sensitive(
+            return capo_endusermessaging.types.delete_brand_profile_attribute_input._redact_sensitive(
                 input_
             )
 
@@ -1988,11 +1986,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.delete_brand_profile_attribute_output
 
-            return capo_endusermessaging.types.delete_brand_profile_attribute_output.redact_sensitive(
+            return capo_endusermessaging.types.delete_brand_profile_attribute_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteBrandProfileAttribute",
@@ -2059,7 +2057,7 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_brand_profile_attribute_input
 
-            return capo_endusermessaging.types.get_brand_profile_attribute_input.redact_sensitive(
+            return capo_endusermessaging.types.get_brand_profile_attribute_input._redact_sensitive(
                 input_
             )
 
@@ -2068,11 +2066,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_brand_profile_attribute_output
 
-            return capo_endusermessaging.types.get_brand_profile_attribute_output.redact_sensitive(
+            return capo_endusermessaging.types.get_brand_profile_attribute_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetBrandProfileAttribute",
@@ -2143,11 +2141,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.list_brand_profile_attributes_output
 
-            return capo_endusermessaging.types.list_brand_profile_attributes_output.redact_sensitive(
+            return capo_endusermessaging.types.list_brand_profile_attributes_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListBrandProfileAttributes", redact_output=_redact_output
@@ -2240,7 +2238,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRegistrationsFromBrandProfile")
         )
         input_: capo_endusermessaging.types.list_registrations_from_brand_profile_input.ListRegistrationsFromBrandProfileInput = {
@@ -2346,7 +2344,7 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_brand_profile_attribute_input
 
-            return capo_endusermessaging.types.update_brand_profile_attribute_input.redact_sensitive(
+            return capo_endusermessaging.types.update_brand_profile_attribute_input._redact_sensitive(
                 input_
             )
 
@@ -2355,11 +2353,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_brand_profile_attribute_output
 
-            return capo_endusermessaging.types.update_brand_profile_attribute_output.redact_sensitive(
+            return capo_endusermessaging.types.update_brand_profile_attribute_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBrandProfileAttribute",
@@ -2445,11 +2443,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_brand_profile_from_registration_input
 
-            return capo_endusermessaging.types.update_brand_profile_from_registration_input.redact_sensitive(
+            return capo_endusermessaging.types.update_brand_profile_from_registration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBrandProfileFromRegistration", redact_input=_redact_input
@@ -2532,11 +2530,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_registrations_from_brand_profile_input
 
-            return capo_endusermessaging.types.update_registrations_from_brand_profile_input.redact_sensitive(
+            return capo_endusermessaging.types.update_registrations_from_brand_profile_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRegistrationsFromBrandProfile", redact_input=_redact_input
@@ -2618,11 +2616,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_brand_profile_from_registration_input
 
-            return capo_endusermessaging.types.create_brand_profile_from_registration_input.redact_sensitive(
+            return capo_endusermessaging.types.create_brand_profile_from_registration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBrandProfileFromRegistration", redact_input=_redact_input
@@ -2709,7 +2707,7 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_notify_code_configuration_input
 
-            return capo_endusermessaging.types.create_notify_code_configuration_input.redact_sensitive(
+            return capo_endusermessaging.types.create_notify_code_configuration_input._redact_sensitive(
                 input_
             )
 
@@ -2718,11 +2716,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_notify_code_configuration_output
 
-            return capo_endusermessaging.types.create_notify_code_configuration_output.redact_sensitive(
+            return capo_endusermessaging.types.create_notify_code_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNotifyCodeConfiguration",
@@ -2797,11 +2795,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_notify_code_configuration_output
 
-            return capo_endusermessaging.types.get_notify_code_configuration_output.redact_sensitive(
+            return capo_endusermessaging.types.get_notify_code_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetNotifyCodeConfiguration", redact_output=_redact_output
@@ -2878,7 +2876,7 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_notify_code_configuration_input
 
-            return capo_endusermessaging.types.update_notify_code_configuration_input.redact_sensitive(
+            return capo_endusermessaging.types.update_notify_code_configuration_input._redact_sensitive(
                 input_
             )
 
@@ -2887,11 +2885,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_notify_code_configuration_output
 
-            return capo_endusermessaging.types.update_notify_code_configuration_output.redact_sensitive(
+            return capo_endusermessaging.types.update_notify_code_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNotifyCodeConfiguration",
@@ -2959,7 +2957,7 @@ class EndUserMessagingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotifyCodeConfiguration")
         )
         input_: capo_endusermessaging.types.delete_notify_code_configuration_input.DeleteNotifyCodeConfigurationInput = {
@@ -3021,11 +3019,11 @@ class EndUserMessagingClient:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.list_notify_code_configurations_output
 
-            return capo_endusermessaging.types.list_notify_code_configurations_output.redact_sensitive(
+            return capo_endusermessaging.types.list_notify_code_configurations_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNotifyCodeConfigurations", redact_output=_redact_output

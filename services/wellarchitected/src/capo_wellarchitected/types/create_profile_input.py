@@ -31,7 +31,7 @@ class CreateProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProfileInput) -> dict:
+def _serialize_json(value: CreateProfileInput) -> dict:
     out: dict = {}
     if "profile_name" in value:
         out["ProfileName"] = value["profile_name"]
@@ -41,7 +41,7 @@ def serialize_json(value: CreateProfileInput) -> dict:
         import capo_wellarchitected.types.profile_question_updates
 
         out["ProfileQuestions"] = (
-            capo_wellarchitected.types.profile_question_updates.serialize_json(
+            capo_wellarchitected.types.profile_question_updates._serialize_json(
                 value["profile_questions"]
             )
         )
@@ -50,5 +50,5 @@ def serialize_json(value: CreateProfileInput) -> dict:
     if "tags" in value:
         import capo_wellarchitected.types.tag_map
 
-        out["Tags"] = capo_wellarchitected.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_wellarchitected.types.tag_map._serialize_json(value["tags"])
     return out

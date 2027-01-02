@@ -24,14 +24,14 @@ class StartBgpFailoverTestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartBgpFailoverTestRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartBgpFailoverTestRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     if "bgp_peers" in value:
         import capo_direct_connect.types.bgp_peer_id_list
 
         out["bgpPeers"] = (
-            capo_direct_connect.types.bgp_peer_id_list.serialize_aws_json_1_1(
+            capo_direct_connect.types.bgp_peer_id_list._serialize_aws_json_1_1(
                 value["bgp_peers"]
             )
         )
@@ -41,13 +41,13 @@ def serialize_aws_json_1_1(value: StartBgpFailoverTestRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartBgpFailoverTestRequest) -> dict:
+def _serialize_cbor(value: StartBgpFailoverTestRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     if "bgp_peers" in value:
         import capo_direct_connect.types.bgp_peer_id_list
 
-        out["bgpPeers"] = capo_direct_connect.types.bgp_peer_id_list.serialize_cbor(
+        out["bgpPeers"] = capo_direct_connect.types.bgp_peer_id_list._serialize_cbor(
             value["bgp_peers"]
         )
     if "test_duration_in_minutes" in value:

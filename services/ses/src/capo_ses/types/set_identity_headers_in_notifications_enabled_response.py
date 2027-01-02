@@ -10,6 +10,6 @@ class SetIdentityHeadersInNotificationsEnabledResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetIdentityHeadersInNotificationsEnabledResponse:
+def _deserialize_query(el: Element) -> SetIdentityHeadersInNotificationsEnabledResponse:
     out: SetIdentityHeadersInNotificationsEnabledResponse = {}  # type: ignore[typeddict-item]
     return out

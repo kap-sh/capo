@@ -22,6 +22,6 @@ class GetExecutionFlowSnapshotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExecutionFlowSnapshotRequest) -> dict:
+def _serialize_json(value: GetExecutionFlowSnapshotRequest) -> dict:
     out: dict = {}
     return out

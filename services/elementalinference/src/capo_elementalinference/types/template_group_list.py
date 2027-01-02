@@ -11,21 +11,21 @@ TemplateGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateGroupList) -> list:
+def _serialize_json(value: TemplateGroupList) -> list:
     import capo_elementalinference.types.template_group
 
     out: list = []
     for item in value:
-        out.append(capo_elementalinference.types.template_group.serialize_json(item))
+        out.append(capo_elementalinference.types.template_group._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TemplateGroupList:
+def _deserialize_json(data: list) -> TemplateGroupList:
     import capo_elementalinference.types.template_group
 
     out: TemplateGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elementalinference.types.template_group.deserialize_json(item))
+        out.append(capo_elementalinference.types.template_group._deserialize_json(item))
     return out

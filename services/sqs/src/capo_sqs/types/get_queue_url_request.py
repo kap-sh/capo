@@ -16,7 +16,7 @@ class GetQueueUrlRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetQueueUrlRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetQueueUrlRequest) -> dict:
     out: dict = {}
     out["QueueName"] = value["queue_name"]
     if "queue_owner_aws_account_id" in value:

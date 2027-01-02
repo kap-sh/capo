@@ -19,12 +19,12 @@ class ListKxEnvironmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListKxEnvironmentsResponse:
+def _deserialize_json(data: dict) -> ListKxEnvironmentsResponse:
     out: ListKxEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("environments") is not None:
         import capo_finspace.types.kx_environment_list
 
-        out["environments"] = capo_finspace.types.kx_environment_list.deserialize_json(
+        out["environments"] = capo_finspace.types.kx_environment_list._deserialize_json(
             data["environments"]
         )
     if data.get("nextToken") is not None:

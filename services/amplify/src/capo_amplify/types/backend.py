@@ -14,14 +14,14 @@ class Backend(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Backend) -> dict:
+def _serialize_json(value: Backend) -> dict:
     out: dict = {}
     if "stack_arn" in value:
         out["stackArn"] = value["stack_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> Backend:
+def _deserialize_json(data: dict) -> Backend:
     out: Backend = {}  # type: ignore[typeddict-item]
     if data.get("stackArn") is not None:
         out["stack_arn"] = data["stackArn"]

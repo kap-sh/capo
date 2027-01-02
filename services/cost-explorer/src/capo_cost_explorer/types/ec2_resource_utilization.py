@@ -39,7 +39,7 @@ class EC2ResourceUtilization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EC2ResourceUtilization:
+def _deserialize_aws_json_1_1(data: dict) -> EC2ResourceUtilization:
     out: EC2ResourceUtilization = {}  # type: ignore[typeddict-item]
     if data.get("MaxCpuUtilizationPercentage") is not None:
         out["max_cpu_utilization_percentage"] = data["MaxCpuUtilizationPercentage"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> EC2ResourceUtilization:
         import capo_cost_explorer.types.ebs_resource_utilization
 
         out["ebs_resource_utilization"] = (
-            capo_cost_explorer.types.ebs_resource_utilization.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.ebs_resource_utilization._deserialize_aws_json_1_1(
                 data["EBSResourceUtilization"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> EC2ResourceUtilization:
         import capo_cost_explorer.types.disk_resource_utilization
 
         out["disk_resource_utilization"] = (
-            capo_cost_explorer.types.disk_resource_utilization.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.disk_resource_utilization._deserialize_aws_json_1_1(
                 data["DiskResourceUtilization"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> EC2ResourceUtilization:
         import capo_cost_explorer.types.network_resource_utilization
 
         out["network_resource_utilization"] = (
-            capo_cost_explorer.types.network_resource_utilization.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.network_resource_utilization._deserialize_aws_json_1_1(
                 data["NetworkResourceUtilization"]
             )
         )

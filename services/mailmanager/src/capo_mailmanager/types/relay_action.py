@@ -22,13 +22,13 @@ class RelayAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RelayAction) -> dict:
+def _serialize_aws_json_1_0(value: RelayAction) -> dict:
     out: dict = {}
     if "action_failure_policy" in value:
         import capo_mailmanager.types.action_failure_policy
 
         out["ActionFailurePolicy"] = (
-            capo_mailmanager.types.action_failure_policy.serialize_aws_json_1_0(
+            capo_mailmanager.types.action_failure_policy._serialize_aws_json_1_0(
                 value["action_failure_policy"]
             )
         )
@@ -36,19 +36,19 @@ def serialize_aws_json_1_0(value: RelayAction) -> dict:
     if "mail_from" in value:
         import capo_mailmanager.types.mail_from
 
-        out["MailFrom"] = capo_mailmanager.types.mail_from.serialize_aws_json_1_0(
+        out["MailFrom"] = capo_mailmanager.types.mail_from._serialize_aws_json_1_0(
             value["mail_from"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RelayAction:
+def _deserialize_aws_json_1_0(data: dict) -> RelayAction:
     out: RelayAction = {}  # type: ignore[typeddict-item]
     if data.get("ActionFailurePolicy") is not None:
         import capo_mailmanager.types.action_failure_policy
 
         out["action_failure_policy"] = (
-            capo_mailmanager.types.action_failure_policy.deserialize_aws_json_1_0(
+            capo_mailmanager.types.action_failure_policy._deserialize_aws_json_1_0(
                 data["ActionFailurePolicy"]
             )
         )
@@ -59,20 +59,20 @@ def deserialize_aws_json_1_0(data: dict) -> RelayAction:
     if data.get("MailFrom") is not None:
         import capo_mailmanager.types.mail_from
 
-        out["mail_from"] = capo_mailmanager.types.mail_from.deserialize_aws_json_1_0(
+        out["mail_from"] = capo_mailmanager.types.mail_from._deserialize_aws_json_1_0(
             data["MailFrom"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RelayAction) -> dict:
+def _serialize_cbor(value: RelayAction) -> dict:
     out: dict = {}
     if "action_failure_policy" in value:
         import capo_mailmanager.types.action_failure_policy
 
         out["ActionFailurePolicy"] = (
-            capo_mailmanager.types.action_failure_policy.serialize_cbor(
+            capo_mailmanager.types.action_failure_policy._serialize_cbor(
                 value["action_failure_policy"]
             )
         )
@@ -80,19 +80,19 @@ def serialize_cbor(value: RelayAction) -> dict:
     if "mail_from" in value:
         import capo_mailmanager.types.mail_from
 
-        out["MailFrom"] = capo_mailmanager.types.mail_from.serialize_cbor(
+        out["MailFrom"] = capo_mailmanager.types.mail_from._serialize_cbor(
             value["mail_from"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RelayAction:
+def _deserialize_cbor(data: dict) -> RelayAction:
     out: RelayAction = {}  # type: ignore[typeddict-item]
     if data.get("ActionFailurePolicy") is not None:
         import capo_mailmanager.types.action_failure_policy
 
         out["action_failure_policy"] = (
-            capo_mailmanager.types.action_failure_policy.deserialize_cbor(
+            capo_mailmanager.types.action_failure_policy._deserialize_cbor(
                 data["ActionFailurePolicy"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_cbor(data: dict) -> RelayAction:
     if data.get("MailFrom") is not None:
         import capo_mailmanager.types.mail_from
 
-        out["mail_from"] = capo_mailmanager.types.mail_from.deserialize_cbor(
+        out["mail_from"] = capo_mailmanager.types.mail_from._deserialize_cbor(
             data["MailFrom"]
         )
     return out

@@ -9,5 +9,5 @@ BatchGetProfileIdList: TypeAlias = list["capo_customer_profiles.types.uuid.uuid"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetProfileIdList) -> list:
+def _serialize_json(value: BatchGetProfileIdList) -> list:
     return list(value)

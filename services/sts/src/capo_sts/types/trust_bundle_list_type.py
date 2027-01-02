@@ -13,19 +13,19 @@ trustBundleListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> trustBundleListType:
+def _deserialize_query(el: Element) -> trustBundleListType:
     import capo_sts.types.trust_bundle_entry
 
     out: trustBundleListType = []
     for child in el.findall("member"):
-        out.append(capo_sts.types.trust_bundle_entry.deserialize_query(child))
+        out.append(capo_sts.types.trust_bundle_entry._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> trustBundleListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> trustBundleListType:
     import capo_sts.types.trust_bundle_entry
 
     out: trustBundleListType = []
     for child in parent.findall(tag):
-        out.append(capo_sts.types.trust_bundle_entry.deserialize_query(child))
+        out.append(capo_sts.types.trust_bundle_entry._deserialize_query(child))
     return out

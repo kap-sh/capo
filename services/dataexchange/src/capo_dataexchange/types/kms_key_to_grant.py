@@ -14,13 +14,13 @@ class KmsKeyToGrant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KmsKeyToGrant) -> dict:
+def _serialize_json(value: KmsKeyToGrant) -> dict:
     out: dict = {}
     out["KmsKeyArn"] = value["kms_key_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> KmsKeyToGrant:
+def _deserialize_json(data: dict) -> KmsKeyToGrant:
     out: KmsKeyToGrant = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyArn") is not None:
         out["kms_key_arn"] = data["KmsKeyArn"]

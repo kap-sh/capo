@@ -14,6 +14,6 @@ class DeleteGeofenceCollectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGeofenceCollectionRequest) -> dict:
+def _serialize_json(value: DeleteGeofenceCollectionRequest) -> dict:
     out: dict = {}
     return out

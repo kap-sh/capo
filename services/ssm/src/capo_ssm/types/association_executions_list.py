@@ -11,12 +11,12 @@ AssociationExecutionsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AssociationExecutionsList:
+def _deserialize_aws_json_1_1(data: list) -> AssociationExecutionsList:
     import capo_ssm.types.association_execution
 
     out: AssociationExecutionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.association_execution.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.association_execution._deserialize_aws_json_1_1(item))
     return out

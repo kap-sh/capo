@@ -16,13 +16,13 @@ class DescribeAccountAttributesMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeAccountAttributesMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "attribute_names" in value:
         import capo_redshift.types.attribute_name_list
 
-        capo_redshift.types.attribute_name_list.serialize_query(
+        capo_redshift.types.attribute_name_list._serialize_query(
             value["attribute_names"], pairs, f"{key_prefix}AttributeNames"
         )

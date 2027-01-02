@@ -33,27 +33,27 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ClusterNotFoundFault":
-            raise capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidClusterStateFault":
-            raise capo_memorydb.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_cbor(
+            raise capo_memorydb.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "SnapshotAlreadyExistsFault":
-            raise capo_memorydb.errors.snapshot_already_exists_fault.SnapshotAlreadyExistsFault.from_cbor(
+            raise capo_memorydb.errors.snapshot_already_exists_fault.SnapshotAlreadyExistsFault._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.delete_cluster_response.DeleteClusterResponse:
     out: capo_memorydb.types.delete_cluster_response.DeleteClusterResponse = (
-        capo_memorydb.types.delete_cluster_response.deserialize_cbor(
+        capo_memorydb.types.delete_cluster_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.delete_cluster_response.DeleteClusterResponse:
     out: capo_memorydb.types.delete_cluster_response.DeleteClusterResponse = (
-        capo_memorydb.types.delete_cluster_response.deserialize_cbor(
+        capo_memorydb.types.delete_cluster_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -128,7 +128,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_memorydb.types.delete_cluster_request.serialize_cbor(input_)
+        capo_memorydb.types.delete_cluster_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

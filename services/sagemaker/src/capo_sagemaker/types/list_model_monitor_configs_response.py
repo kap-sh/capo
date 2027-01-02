@@ -19,13 +19,13 @@ class ListModelMonitorConfigsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListModelMonitorConfigsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListModelMonitorConfigsResponse:
     out: ListModelMonitorConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelMonitorConfigSummaries") is not None:
         import capo_sagemaker.types.model_monitor_config_summary_list
 
         out["model_monitor_config_summaries"] = (
-            capo_sagemaker.types.model_monitor_config_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_config_summary_list._deserialize_aws_json_1_1(
                 data["ModelMonitorConfigSummaries"]
             )
         )

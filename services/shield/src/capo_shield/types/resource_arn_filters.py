@@ -9,10 +9,10 @@ ResourceArnFilters: TypeAlias = list["capo_shield.types.resource_arn.ResourceArn
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceArnFilters) -> list:
+def _serialize_aws_json_1_1(value: ResourceArnFilters) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceArnFilters) -> list:
+def _serialize_cbor(value: ResourceArnFilters) -> list:
     return list(value)

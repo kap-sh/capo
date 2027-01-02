@@ -60,7 +60,7 @@ class ProspectingResultCustomer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProspectingResultCustomer) -> dict:
+def _serialize_aws_json_1_0(value: ProspectingResultCustomer) -> dict:
     out: dict = {}
     if "account_name" in value:
         out["AccountName"] = value["account_name"]
@@ -74,7 +74,7 @@ def serialize_aws_json_1_0(value: ProspectingResultCustomer) -> dict:
         import capo_partnercentral_selling.types.country_code
 
         out["Country"] = (
-            capo_partnercentral_selling.types.country_code.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.country_code._serialize_aws_json_1_0(
                 value["country"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_0(value: ProspectingResultCustomer) -> dict:
         import capo_partnercentral_selling.types.industry
 
         out["Industry"] = (
-            capo_partnercentral_selling.types.industry.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.industry._serialize_aws_json_1_0(
                 value["industry"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_0(value: ProspectingResultCustomer) -> dict:
         import capo_partnercentral_selling.types.eligible_programs_list
 
         out["EligiblePrograms"] = (
-            capo_partnercentral_selling.types.eligible_programs_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.eligible_programs_list._serialize_aws_json_1_0(
                 value["eligible_programs"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_aws_json_1_0(value: ProspectingResultCustomer) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ProspectingResultCustomer:
+def _deserialize_aws_json_1_0(data: dict) -> ProspectingResultCustomer:
     out: ProspectingResultCustomer = {}  # type: ignore[typeddict-item]
     if data.get("AccountName") is not None:
         out["account_name"] = data["AccountName"]
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProspectingResultCustomer:
         import capo_partnercentral_selling.types.country_code
 
         out["country"] = (
-            capo_partnercentral_selling.types.country_code.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.country_code._deserialize_aws_json_1_0(
                 data["Country"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProspectingResultCustomer:
         import capo_partnercentral_selling.types.industry
 
         out["industry"] = (
-            capo_partnercentral_selling.types.industry.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.industry._deserialize_aws_json_1_0(
                 data["Industry"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProspectingResultCustomer:
         import capo_partnercentral_selling.types.eligible_programs_list
 
         out["eligible_programs"] = (
-            capo_partnercentral_selling.types.eligible_programs_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.eligible_programs_list._deserialize_aws_json_1_0(
                 data["EligiblePrograms"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProspectingResultCustomer:
     return out
 
 
-def redact_sensitive(value: ProspectingResultCustomer) -> dict[str, Any]:
+def _redact_sensitive(value: ProspectingResultCustomer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "country" in value:
         out["country"] = "*** Sensitive Data Redacted ***"

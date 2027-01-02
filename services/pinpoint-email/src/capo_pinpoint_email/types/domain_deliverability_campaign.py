@@ -48,7 +48,7 @@ class DomainDeliverabilityCampaign(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainDeliverabilityCampaign:
+def _deserialize_json(data: dict) -> DomainDeliverabilityCampaign:
     out: DomainDeliverabilityCampaign = {}  # type: ignore[typeddict-item]
     if data.get("CampaignId") is not None:
         out["campaign_id"] = data["CampaignId"]
@@ -61,14 +61,14 @@ def deserialize_json(data: dict) -> DomainDeliverabilityCampaign:
     if data.get("SendingIps") is not None:
         import capo_pinpoint_email.types.ip_list
 
-        out["sending_ips"] = capo_pinpoint_email.types.ip_list.deserialize_json(
+        out["sending_ips"] = capo_pinpoint_email.types.ip_list._deserialize_json(
             data["SendingIps"]
         )
     if data.get("FirstSeenDateTime") is not None:
         import capo_pinpoint_email.types.timestamp
 
         out["first_seen_date_time"] = (
-            capo_pinpoint_email.types.timestamp.deserialize_json(
+            capo_pinpoint_email.types.timestamp._deserialize_json(
                 data["FirstSeenDateTime"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> DomainDeliverabilityCampaign:
         import capo_pinpoint_email.types.timestamp
 
         out["last_seen_date_time"] = (
-            capo_pinpoint_email.types.timestamp.deserialize_json(
+            capo_pinpoint_email.types.timestamp._deserialize_json(
                 data["LastSeenDateTime"]
             )
         )
@@ -95,5 +95,5 @@ def deserialize_json(data: dict) -> DomainDeliverabilityCampaign:
     if data.get("Esps") is not None:
         import capo_pinpoint_email.types.esps
 
-        out["esps"] = capo_pinpoint_email.types.esps.deserialize_json(data["Esps"])
+        out["esps"] = capo_pinpoint_email.types.esps._deserialize_json(data["Esps"])
     return out

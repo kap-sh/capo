@@ -8,6 +8,6 @@ class DeleteGroupingConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteGroupingConfigurationOutput:
+def _deserialize_json(data: dict) -> DeleteGroupingConfigurationOutput:
     out: DeleteGroupingConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

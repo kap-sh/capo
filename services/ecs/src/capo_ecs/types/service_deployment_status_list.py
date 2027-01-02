@@ -11,12 +11,12 @@ ServiceDeploymentStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceDeploymentStatusList) -> list:
+def _serialize_aws_json_1_1(value: ServiceDeploymentStatusList) -> list:
     import capo_ecs.types.service_deployment_status
 
     out: list = []
     for item in value:
         out.append(
-            capo_ecs.types.service_deployment_status.serialize_aws_json_1_1(item)
+            capo_ecs.types.service_deployment_status._serialize_aws_json_1_1(item)
         )
     return out

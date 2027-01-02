@@ -19,14 +19,14 @@ class DescribeTaskDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTaskDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTaskDefinitionRequest) -> dict:
     out: dict = {}
     out["taskDefinition"] = value["task_definition"]
     if "include" in value:
         import capo_ecs.types.task_definition_field_list
 
         out["include"] = (
-            capo_ecs.types.task_definition_field_list.serialize_aws_json_1_1(
+            capo_ecs.types.task_definition_field_list._serialize_aws_json_1_1(
                 value["include"]
             )
         )

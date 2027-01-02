@@ -11,12 +11,14 @@ EvaluationReferenceInputs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationReferenceInputs) -> list:
+def _serialize_json(value: EvaluationReferenceInputs) -> list:
     import capo_bedrock_agentcore.types.evaluation_reference_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore.types.evaluation_reference_input.serialize_json(item)
+            capo_bedrock_agentcore.types.evaluation_reference_input._serialize_json(
+                item
+            )
         )
     return out

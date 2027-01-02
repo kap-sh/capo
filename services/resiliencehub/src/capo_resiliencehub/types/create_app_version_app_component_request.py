@@ -29,7 +29,7 @@ class CreateAppVersionAppComponentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppVersionAppComponentRequest) -> dict:
+def _serialize_json(value: CreateAppVersionAppComponentRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "id" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: CreateAppVersionAppComponentRequest) -> dict:
         import capo_resiliencehub.types.additional_info_map
 
         out["additionalInfo"] = (
-            capo_resiliencehub.types.additional_info_map.serialize_json(
+            capo_resiliencehub.types.additional_info_map._serialize_json(
                 value["additional_info"]
             )
         )

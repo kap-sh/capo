@@ -19,13 +19,15 @@ class ListMultiplexAlertsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMultiplexAlertsResponse:
+def _deserialize_json(data: dict) -> ListMultiplexAlertsResponse:
     out: ListMultiplexAlertsResponse = {}  # type: ignore[typeddict-item]
     if data.get("alerts") is not None:
         import capo_medialive.types.__list_of_multiplex_alert
 
-        out["alerts"] = capo_medialive.types.__list_of_multiplex_alert.deserialize_json(
-            data["alerts"]
+        out["alerts"] = (
+            capo_medialive.types.__list_of_multiplex_alert._deserialize_json(
+                data["alerts"]
+            )
         )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]

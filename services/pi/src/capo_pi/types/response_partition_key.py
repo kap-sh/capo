@@ -14,12 +14,12 @@ class ResponsePartitionKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResponsePartitionKey:
+def _deserialize_aws_json_1_1(data: dict) -> ResponsePartitionKey:
     out: ResponsePartitionKey = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
         import capo_pi.types.dimension_map
 
-        out["dimensions"] = capo_pi.types.dimension_map.deserialize_aws_json_1_1(
+        out["dimensions"] = capo_pi.types.dimension_map._deserialize_aws_json_1_1(
             data["Dimensions"]
         )
     else:
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_1(data: dict) -> ResponsePartitionKey:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResponsePartitionKey:
+def _deserialize_cbor(data: dict) -> ResponsePartitionKey:
     out: ResponsePartitionKey = {}  # type: ignore[typeddict-item]
     if data.get("Dimensions") is not None:
         import capo_pi.types.dimension_map
 
-        out["dimensions"] = capo_pi.types.dimension_map.deserialize_cbor(
+        out["dimensions"] = capo_pi.types.dimension_map._deserialize_cbor(
             data["Dimensions"]
         )
     else:

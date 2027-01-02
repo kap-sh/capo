@@ -28,13 +28,13 @@ class WaitAndContinueSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaitAndContinueSpecification) -> dict:
+def _serialize_json(value: WaitAndContinueSpecification) -> dict:
     out: dict = {}
     if "waiting_response" in value:
         import capo_lex_models_v2.types.response_specification
 
         out["waitingResponse"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["waiting_response"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_json(value: WaitAndContinueSpecification) -> dict:
         import capo_lex_models_v2.types.response_specification
 
         out["continueResponse"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["continue_response"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: WaitAndContinueSpecification) -> dict:
         import capo_lex_models_v2.types.still_waiting_response_specification
 
         out["stillWaitingResponse"] = (
-            capo_lex_models_v2.types.still_waiting_response_specification.serialize_json(
+            capo_lex_models_v2.types.still_waiting_response_specification._serialize_json(
                 value["still_waiting_response"]
             )
         )
@@ -59,13 +59,13 @@ def serialize_json(value: WaitAndContinueSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaitAndContinueSpecification:
+def _deserialize_json(data: dict) -> WaitAndContinueSpecification:
     out: WaitAndContinueSpecification = {}  # type: ignore[typeddict-item]
     if data.get("waitingResponse") is not None:
         import capo_lex_models_v2.types.response_specification
 
         out["waiting_response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["waitingResponse"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> WaitAndContinueSpecification:
         import capo_lex_models_v2.types.response_specification
 
         out["continue_response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["continueResponse"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> WaitAndContinueSpecification:
         import capo_lex_models_v2.types.still_waiting_response_specification
 
         out["still_waiting_response"] = (
-            capo_lex_models_v2.types.still_waiting_response_specification.deserialize_json(
+            capo_lex_models_v2.types.still_waiting_response_specification._deserialize_json(
                 data["stillWaitingResponse"]
             )
         )

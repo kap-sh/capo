@@ -14,6 +14,6 @@ class DeleteMediaPipelineKinesisVideoStreamPoolRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMediaPipelineKinesisVideoStreamPoolRequest) -> dict:
+def _serialize_json(value: DeleteMediaPipelineKinesisVideoStreamPoolRequest) -> dict:
     out: dict = {}
     return out

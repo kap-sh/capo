@@ -21,21 +21,21 @@ class GreengrassV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GreengrassV2) -> dict:
+def _serialize_json(value: GreengrassV2) -> dict:
     out: dict = {}
     out["coreDeviceThingName"] = value["core_device_thing_name"]
     if "core_device_operating_system" in value:
         import capo_iotsitewise.types.core_device_operating_system
 
         out["coreDeviceOperatingSystem"] = (
-            capo_iotsitewise.types.core_device_operating_system.serialize_json(
+            capo_iotsitewise.types.core_device_operating_system._serialize_json(
                 value["core_device_operating_system"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GreengrassV2:
+def _deserialize_json(data: dict) -> GreengrassV2:
     out: GreengrassV2 = {}  # type: ignore[typeddict-item]
     if data.get("coreDeviceThingName") is not None:
         out["core_device_thing_name"] = data["coreDeviceThingName"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GreengrassV2:
         import capo_iotsitewise.types.core_device_operating_system
 
         out["core_device_operating_system"] = (
-            capo_iotsitewise.types.core_device_operating_system.deserialize_json(
+            capo_iotsitewise.types.core_device_operating_system._deserialize_json(
                 data["coreDeviceOperatingSystem"]
             )
         )

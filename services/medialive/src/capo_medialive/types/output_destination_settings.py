@@ -22,7 +22,7 @@ class OutputDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputDestinationSettings) -> dict:
+def _serialize_json(value: OutputDestinationSettings) -> dict:
     out: dict = {}
     if "password_param" in value:
         out["passwordParam"] = value["password_param"]
@@ -37,7 +37,7 @@ def serialize_json(value: OutputDestinationSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OutputDestinationSettings:
+def _deserialize_json(data: dict) -> OutputDestinationSettings:
     out: OutputDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("passwordParam") is not None:
         out["password_param"] = data["passwordParam"]

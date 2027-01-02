@@ -43,7 +43,7 @@ class Event(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Event) -> dict:
+def _serialize_json(value: Event) -> dict:
     out: dict = {}
     if "event_id" in value:
         out["eventId"] = value["event_id"]
@@ -64,20 +64,20 @@ def serialize_json(value: Event) -> dict:
         out["properties"] = value["properties"]
     import capo_personalize_events.types.date
 
-    out["sentAt"] = capo_personalize_events.types.date.serialize_json(value["sent_at"])
+    out["sentAt"] = capo_personalize_events.types.date._serialize_json(value["sent_at"])
     if "recommendation_id" in value:
         out["recommendationId"] = value["recommendation_id"]
     if "impression" in value:
         import capo_personalize_events.types.impression
 
-        out["impression"] = capo_personalize_events.types.impression.serialize_json(
+        out["impression"] = capo_personalize_events.types.impression._serialize_json(
             value["impression"]
         )
     if "metric_attribution" in value:
         import capo_personalize_events.types.metric_attribution
 
         out["metricAttribution"] = (
-            capo_personalize_events.types.metric_attribution.serialize_json(
+            capo_personalize_events.types.metric_attribution._serialize_json(
                 value["metric_attribution"]
             )
         )

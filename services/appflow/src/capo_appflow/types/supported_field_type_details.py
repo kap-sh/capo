@@ -16,12 +16,12 @@ class SupportedFieldTypeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SupportedFieldTypeDetails:
+def _deserialize_json(data: dict) -> SupportedFieldTypeDetails:
     out: SupportedFieldTypeDetails = {}  # type: ignore[typeddict-item]
     if data.get("v1") is not None:
         import capo_appflow.types.field_type_details
 
-        out["v1"] = capo_appflow.types.field_type_details.deserialize_json(data["v1"])
+        out["v1"] = capo_appflow.types.field_type_details._deserialize_json(data["v1"])
     else:
         raise DeserializationError("SupportedFieldTypeDetails.v1 required")
     return out

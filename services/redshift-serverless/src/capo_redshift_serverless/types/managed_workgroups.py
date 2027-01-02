@@ -11,7 +11,7 @@ ManagedWorkgroups: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ManagedWorkgroups:
+def _deserialize_aws_json_1_1(data: list) -> ManagedWorkgroups:
     import capo_redshift_serverless.types.managed_workgroup_list_item
 
     out: ManagedWorkgroups = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ManagedWorkgroups:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.managed_workgroup_list_item.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.managed_workgroup_list_item._deserialize_aws_json_1_1(
                 item
             )
         )

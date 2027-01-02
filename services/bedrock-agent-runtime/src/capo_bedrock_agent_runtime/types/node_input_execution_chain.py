@@ -11,7 +11,7 @@ NodeInputExecutionChain: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NodeInputExecutionChain:
+def _deserialize_json(data: list) -> NodeInputExecutionChain:
     import capo_bedrock_agent_runtime.types.node_input_execution_chain_item
 
     out: NodeInputExecutionChain = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> NodeInputExecutionChain:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.node_input_execution_chain_item.deserialize_json(
+            capo_bedrock_agent_runtime.types.node_input_execution_chain_item._deserialize_json(
                 item
             )
         )

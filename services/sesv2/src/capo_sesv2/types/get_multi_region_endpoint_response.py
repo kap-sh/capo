@@ -28,7 +28,7 @@ class GetMultiRegionEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMultiRegionEndpointResponse:
+def _deserialize_json(data: dict) -> GetMultiRegionEndpointResponse:
     out: GetMultiRegionEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:
         out["endpoint_name"] = data["EndpointName"]
@@ -37,21 +37,21 @@ def deserialize_json(data: dict) -> GetMultiRegionEndpointResponse:
     if data.get("Routes") is not None:
         import capo_sesv2.types.routes
 
-        out["routes"] = capo_sesv2.types.routes.deserialize_json(data["Routes"])
+        out["routes"] = capo_sesv2.types.routes._deserialize_json(data["Routes"])
     if data.get("Status") is not None:
         import capo_sesv2.types.status
 
-        out["status"] = capo_sesv2.types.status.deserialize_json(data["Status"])
+        out["status"] = capo_sesv2.types.status._deserialize_json(data["Status"])
     if data.get("CreatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["created_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("LastUpdatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["last_updated_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["last_updated_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["LastUpdatedTimestamp"]
         )
     return out

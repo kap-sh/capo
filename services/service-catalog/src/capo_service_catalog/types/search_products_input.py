@@ -35,7 +35,7 @@ class SearchProductsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchProductsInput) -> dict:
+def _serialize_aws_json_1_1(value: SearchProductsInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: SearchProductsInput) -> dict:
         import capo_service_catalog.types.product_view_filters
 
         out["Filters"] = (
-            capo_service_catalog.types.product_view_filters.serialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -53,15 +53,17 @@ def serialize_aws_json_1_1(value: SearchProductsInput) -> dict:
         import capo_service_catalog.types.product_view_sort_by
 
         out["SortBy"] = (
-            capo_service_catalog.types.product_view_sort_by.serialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_service_catalog.types.sort_order
 
-        out["SortOrder"] = capo_service_catalog.types.sort_order.serialize_aws_json_1_1(
-            value["sort_order"]
+        out["SortOrder"] = (
+            capo_service_catalog.types.sort_order._serialize_aws_json_1_1(
+                value["sort_order"]
+            )
         )
     if "page_token" in value:
         out["PageToken"] = value["page_token"]
@@ -69,28 +71,30 @@ def serialize_aws_json_1_1(value: SearchProductsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchProductsInput) -> dict:
+def _serialize_cbor(value: SearchProductsInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
     if "filters" in value:
         import capo_service_catalog.types.product_view_filters
 
-        out["Filters"] = capo_service_catalog.types.product_view_filters.serialize_cbor(
-            value["filters"]
+        out["Filters"] = (
+            capo_service_catalog.types.product_view_filters._serialize_cbor(
+                value["filters"]
+            )
         )
     if "page_size" in value:
         out["PageSize"] = value["page_size"]
     if "sort_by" in value:
         import capo_service_catalog.types.product_view_sort_by
 
-        out["SortBy"] = capo_service_catalog.types.product_view_sort_by.serialize_cbor(
+        out["SortBy"] = capo_service_catalog.types.product_view_sort_by._serialize_cbor(
             value["sort_by"]
         )
     if "sort_order" in value:
         import capo_service_catalog.types.sort_order
 
-        out["SortOrder"] = capo_service_catalog.types.sort_order.serialize_cbor(
+        out["SortOrder"] = capo_service_catalog.types.sort_order._serialize_cbor(
             value["sort_order"]
         )
     if "page_token" in value:

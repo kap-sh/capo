@@ -7,5 +7,5 @@ IsoTimestamp: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IsoTimestamp:
+def _deserialize_json(data: str) -> IsoTimestamp:
     return datetime.datetime.fromisoformat(data.replace("Z", "+00:00"))

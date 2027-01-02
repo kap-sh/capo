@@ -21,14 +21,14 @@ class GetManagedPrefixListAssociationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetManagedPrefixListAssociationsResult:
+def _deserialize_ec2_query(el: Element) -> GetManagedPrefixListAssociationsResult:
     out: GetManagedPrefixListAssociationsResult = {}  # type: ignore[typeddict-item]
     child_prefix_list_associations = el.find("prefixListAssociationSet")
     if child_prefix_list_associations is not None:
         import capo_ec2.types.prefix_list_association_set
 
         out["prefix_list_associations"] = (
-            capo_ec2.types.prefix_list_association_set.deserialize_ec2_query(
+            capo_ec2.types.prefix_list_association_set._deserialize_ec2_query(
                 child_prefix_list_associations
             )
         )

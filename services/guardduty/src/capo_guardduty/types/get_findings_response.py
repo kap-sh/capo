@@ -14,23 +14,23 @@ class GetFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsResponse:
+def _deserialize_json(data: dict) -> GetFindingsResponse:
     out: GetFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:
         import capo_guardduty.types.findings
 
-        out["findings"] = capo_guardduty.types.findings.deserialize_json(
+        out["findings"] = capo_guardduty.types.findings._deserialize_json(
             data["findings"]
         )
     return out
 
 
-def redact_sensitive(value: GetFindingsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetFindingsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "findings" in value:
         import capo_guardduty.types.findings
 
-        out["findings"] = capo_guardduty.types.findings.redact_sensitive(
+        out["findings"] = capo_guardduty.types.findings._redact_sensitive(
             value["findings"]
         )
     return out

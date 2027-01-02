@@ -37,5 +37,5 @@ EngagementSearchFilterName: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementSearchFilterName) -> str:
+def _serialize_aws_json_1_0(value: EngagementSearchFilterName) -> str:
     return value

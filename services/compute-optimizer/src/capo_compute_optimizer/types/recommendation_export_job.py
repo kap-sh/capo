@@ -42,7 +42,7 @@ class RecommendationExportJob(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RecommendationExportJob:
+def _deserialize_aws_json_1_0(data: dict) -> RecommendationExportJob:
     out: RecommendationExportJob = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationExportJob:
         import capo_compute_optimizer.types.export_destination
 
         out["destination"] = (
-            capo_compute_optimizer.types.export_destination.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.export_destination._deserialize_aws_json_1_0(
                 data["destination"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationExportJob:
         import capo_compute_optimizer.types.resource_type
 
         out["resource_type"] = (
-            capo_compute_optimizer.types.resource_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.resource_type._deserialize_aws_json_1_0(
                 data["resourceType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationExportJob:
         import capo_compute_optimizer.types.job_status
 
         out["status"] = (
-            capo_compute_optimizer.types.job_status.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.job_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationExportJob:
         import capo_compute_optimizer.types.creation_timestamp
 
         out["creation_timestamp"] = (
-            capo_compute_optimizer.types.creation_timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.creation_timestamp._deserialize_aws_json_1_0(
                 data["creationTimestamp"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationExportJob:
         import capo_compute_optimizer.types.last_updated_timestamp
 
         out["last_updated_timestamp"] = (
-            capo_compute_optimizer.types.last_updated_timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.last_updated_timestamp._deserialize_aws_json_1_0(
                 data["lastUpdatedTimestamp"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationExportJob:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RecommendationExportJob:
+def _deserialize_cbor(data: dict) -> RecommendationExportJob:
     out: RecommendationExportJob = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -100,7 +100,7 @@ def deserialize_cbor(data: dict) -> RecommendationExportJob:
         import capo_compute_optimizer.types.export_destination
 
         out["destination"] = (
-            capo_compute_optimizer.types.export_destination.deserialize_cbor(
+            capo_compute_optimizer.types.export_destination._deserialize_cbor(
                 data["destination"]
             )
         )
@@ -108,21 +108,21 @@ def deserialize_cbor(data: dict) -> RecommendationExportJob:
         import capo_compute_optimizer.types.resource_type
 
         out["resource_type"] = (
-            capo_compute_optimizer.types.resource_type.deserialize_cbor(
+            capo_compute_optimizer.types.resource_type._deserialize_cbor(
                 data["resourceType"]
             )
         )
     if data.get("status") is not None:
         import capo_compute_optimizer.types.job_status
 
-        out["status"] = capo_compute_optimizer.types.job_status.deserialize_cbor(
+        out["status"] = capo_compute_optimizer.types.job_status._deserialize_cbor(
             data["status"]
         )
     if data.get("creationTimestamp") is not None:
         import capo_compute_optimizer.types.creation_timestamp
 
         out["creation_timestamp"] = (
-            capo_compute_optimizer.types.creation_timestamp.deserialize_cbor(
+            capo_compute_optimizer.types.creation_timestamp._deserialize_cbor(
                 data["creationTimestamp"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_cbor(data: dict) -> RecommendationExportJob:
         import capo_compute_optimizer.types.last_updated_timestamp
 
         out["last_updated_timestamp"] = (
-            capo_compute_optimizer.types.last_updated_timestamp.deserialize_cbor(
+            capo_compute_optimizer.types.last_updated_timestamp._deserialize_cbor(
                 data["lastUpdatedTimestamp"]
             )
         )

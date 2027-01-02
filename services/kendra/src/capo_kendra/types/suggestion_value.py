@@ -16,13 +16,13 @@ class SuggestionValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SuggestionValue:
+def _deserialize_aws_json_1_1(data: dict) -> SuggestionValue:
     out: SuggestionValue = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         import capo_kendra.types.suggestion_text_with_highlights
 
         out["text"] = (
-            capo_kendra.types.suggestion_text_with_highlights.deserialize_aws_json_1_1(
+            capo_kendra.types.suggestion_text_with_highlights._deserialize_aws_json_1_1(
                 data["Text"]
             )
         )

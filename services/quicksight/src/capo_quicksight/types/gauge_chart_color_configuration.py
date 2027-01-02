@@ -16,7 +16,7 @@ class GaugeChartColorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GaugeChartColorConfiguration) -> dict:
+def _serialize_json(value: GaugeChartColorConfiguration) -> dict:
     out: dict = {}
     if "foreground_color" in value:
         out["ForegroundColor"] = value["foreground_color"]
@@ -25,7 +25,7 @@ def serialize_json(value: GaugeChartColorConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GaugeChartColorConfiguration:
+def _deserialize_json(data: dict) -> GaugeChartColorConfiguration:
     out: GaugeChartColorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ForegroundColor") is not None:
         out["foreground_color"] = data["ForegroundColor"]

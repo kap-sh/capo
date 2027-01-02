@@ -10,9 +10,9 @@ InsertionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsertionMode) -> str:
+def _serialize_json(value: InsertionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InsertionMode:
+def _deserialize_json(data: str) -> InsertionMode:
     return cast(InsertionMode, data)

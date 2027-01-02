@@ -17,7 +17,7 @@ class AssetBundleImportSourceDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetBundleImportSourceDescription:
+def _deserialize_json(data: dict) -> AssetBundleImportSourceDescription:
     out: AssetBundleImportSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
         out["body"] = data["Body"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> AssetBundleImportSourceDescription:
     return out
 
 
-def redact_sensitive(value: AssetBundleImportSourceDescription) -> dict[str, Any]:
+def _redact_sensitive(value: AssetBundleImportSourceDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

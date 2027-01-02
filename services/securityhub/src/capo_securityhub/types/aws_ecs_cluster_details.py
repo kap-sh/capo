@@ -47,7 +47,7 @@ class AwsEcsClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsClusterDetails) -> dict:
+def _serialize_json(value: AwsEcsClusterDetails) -> dict:
     out: dict = {}
     if "cluster_arn" in value:
         out["ClusterArn"] = value["cluster_arn"]
@@ -57,7 +57,7 @@ def serialize_json(value: AwsEcsClusterDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["CapacityProviders"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["capacity_providers"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: AwsEcsClusterDetails) -> dict:
         import capo_securityhub.types.aws_ecs_cluster_cluster_settings_list
 
         out["ClusterSettings"] = (
-            capo_securityhub.types.aws_ecs_cluster_cluster_settings_list.serialize_json(
+            capo_securityhub.types.aws_ecs_cluster_cluster_settings_list._serialize_json(
                 value["cluster_settings"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: AwsEcsClusterDetails) -> dict:
         import capo_securityhub.types.aws_ecs_cluster_configuration_details
 
         out["Configuration"] = (
-            capo_securityhub.types.aws_ecs_cluster_configuration_details.serialize_json(
+            capo_securityhub.types.aws_ecs_cluster_configuration_details._serialize_json(
                 value["configuration"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: AwsEcsClusterDetails) -> dict:
         import capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_list
 
         out["DefaultCapacityProviderStrategy"] = (
-            capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_list.serialize_json(
+            capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_list._serialize_json(
                 value["default_capacity_provider_strategy"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: AwsEcsClusterDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsClusterDetails:
+def _deserialize_json(data: dict) -> AwsEcsClusterDetails:
     out: AwsEcsClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> AwsEcsClusterDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["capacity_providers"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["CapacityProviders"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> AwsEcsClusterDetails:
         import capo_securityhub.types.aws_ecs_cluster_cluster_settings_list
 
         out["cluster_settings"] = (
-            capo_securityhub.types.aws_ecs_cluster_cluster_settings_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_cluster_cluster_settings_list._deserialize_json(
                 data["ClusterSettings"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> AwsEcsClusterDetails:
         import capo_securityhub.types.aws_ecs_cluster_configuration_details
 
         out["configuration"] = (
-            capo_securityhub.types.aws_ecs_cluster_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_cluster_configuration_details._deserialize_json(
                 data["Configuration"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> AwsEcsClusterDetails:
         import capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_list
 
         out["default_capacity_provider_strategy"] = (
-            capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_cluster_default_capacity_provider_strategy_list._deserialize_json(
                 data["DefaultCapacityProviderStrategy"]
             )
         )

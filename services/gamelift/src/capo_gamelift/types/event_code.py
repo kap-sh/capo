@@ -64,10 +64,10 @@ EventCode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> EventCode:
+def _deserialize_aws_json_1_1(data: str) -> EventCode:
     return cast(EventCode, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> EventCode:
+def _deserialize_cbor(data: str) -> EventCode:
     return cast(EventCode, data)

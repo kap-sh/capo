@@ -11,19 +11,19 @@ SubscriptionList: TypeAlias = list["capo_ec2.types.subscription.Subscription"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SubscriptionList:
+def _deserialize_ec2_query(el: Element) -> SubscriptionList:
     import capo_ec2.types.subscription
 
     out: SubscriptionList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.subscription.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.subscription._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SubscriptionList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SubscriptionList:
     import capo_ec2.types.subscription
 
     out: SubscriptionList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.subscription.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.subscription._deserialize_ec2_query(child))
     return out

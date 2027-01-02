@@ -11,5 +11,5 @@ ListInsightsOrganizationalUnitIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInsightsOrganizationalUnitIdList) -> list:
+def _serialize_json(value: ListInsightsOrganizationalUnitIdList) -> list:
     return list(value)

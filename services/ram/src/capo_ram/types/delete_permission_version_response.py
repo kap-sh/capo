@@ -20,7 +20,7 @@ class DeletePermissionVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePermissionVersionResponse:
+def _deserialize_json(data: dict) -> DeletePermissionVersionResponse:
     out: DeletePermissionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("returnValue") is not None:
         out["return_value"] = data["returnValue"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> DeletePermissionVersionResponse:
     if data.get("permissionStatus") is not None:
         import capo_ram.types.permission_status
 
-        out["permission_status"] = capo_ram.types.permission_status.deserialize_json(
+        out["permission_status"] = capo_ram.types.permission_status._deserialize_json(
             data["permissionStatus"]
         )
     return out

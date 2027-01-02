@@ -37,7 +37,7 @@ class UpdateBillingGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBillingGroupInput) -> dict:
+def _serialize_json(value: UpdateBillingGroupInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     if "name" in value:
@@ -45,14 +45,16 @@ def serialize_json(value: UpdateBillingGroupInput) -> dict:
     if "status" in value:
         import capo_billingconductor.types.billing_group_status
 
-        out["Status"] = capo_billingconductor.types.billing_group_status.serialize_json(
-            value["status"]
+        out["Status"] = (
+            capo_billingconductor.types.billing_group_status._serialize_json(
+                value["status"]
+            )
         )
     if "computation_preference" in value:
         import capo_billingconductor.types.computation_preference
 
         out["ComputationPreference"] = (
-            capo_billingconductor.types.computation_preference.serialize_json(
+            capo_billingconductor.types.computation_preference._serialize_json(
                 value["computation_preference"]
             )
         )
@@ -62,14 +64,14 @@ def serialize_json(value: UpdateBillingGroupInput) -> dict:
         import capo_billingconductor.types.update_billing_group_account_grouping
 
         out["AccountGrouping"] = (
-            capo_billingconductor.types.update_billing_group_account_grouping.serialize_json(
+            capo_billingconductor.types.update_billing_group_account_grouping._serialize_json(
                 value["account_grouping"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateBillingGroupInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBillingGroupInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -87,7 +87,7 @@ class FleetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFleet")
         )
         input_: capo_iotfleetwise.types.create_fleet_request.CreateFleetRequest = {
@@ -141,7 +141,7 @@ class FleetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFleet")
         )
         input_: capo_iotfleetwise.types.get_fleet_request.GetFleetRequest = {
@@ -193,7 +193,7 @@ class FleetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFleet")
         )
         input_: capo_iotfleetwise.types.update_fleet_request.UpdateFleetRequest = {
@@ -243,7 +243,7 @@ class FleetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFleet")
         )
         input_: capo_iotfleetwise.types.delete_fleet_request.DeleteFleetRequest = {
@@ -298,7 +298,7 @@ class FleetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFleets")
         )
         input_: capo_iotfleetwise.types.list_fleets_request.ListFleetsRequest = {}
@@ -365,7 +365,7 @@ class AsyncFleetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFleet")
         )
         input_: capo_iotfleetwise.types.create_fleet_request.CreateFleetRequest = {
@@ -420,7 +420,7 @@ class AsyncFleetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFleet")
         )
         input_: capo_iotfleetwise.types.get_fleet_request.GetFleetRequest = {
@@ -473,7 +473,7 @@ class AsyncFleetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFleet")
         )
         input_: capo_iotfleetwise.types.update_fleet_request.UpdateFleetRequest = {
@@ -524,7 +524,7 @@ class AsyncFleetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFleet")
         )
         input_: capo_iotfleetwise.types.delete_fleet_request.DeleteFleetRequest = {
@@ -580,7 +580,7 @@ class AsyncFleetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFleets")
         )
         input_: capo_iotfleetwise.types.list_fleets_request.ListFleetsRequest = {}

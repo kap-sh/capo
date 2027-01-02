@@ -16,14 +16,14 @@ class PromptRouterTargetModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptRouterTargetModel) -> dict:
+def _serialize_json(value: PromptRouterTargetModel) -> dict:
     out: dict = {}
     if "model_arn" in value:
         out["modelArn"] = value["model_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> PromptRouterTargetModel:
+def _deserialize_json(data: dict) -> PromptRouterTargetModel:
     out: PromptRouterTargetModel = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]

@@ -33,7 +33,7 @@ class PermissionSetAssignment(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PermissionSetAssignment:
+def _deserialize_cbor(data: dict) -> PermissionSetAssignment:
     out: PermissionSetAssignment = {}  # type: ignore[typeddict-item]
     if data.get("assignmentId") is not None:
         out["assignment_id"] = data["assignmentId"]
@@ -42,7 +42,7 @@ def deserialize_cbor(data: dict) -> PermissionSetAssignment:
     if data.get("principalType") is not None:
         import capo_assurance.types.principal_type
 
-        out["principal_type"] = capo_assurance.types.principal_type.deserialize_cbor(
+        out["principal_type"] = capo_assurance.types.principal_type._deserialize_cbor(
             data["principalType"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> PermissionSetAssignment:
     if data.get("scopeType") is not None:
         import capo_assurance.types.scope_type
 
-        out["scope_type"] = capo_assurance.types.scope_type.deserialize_cbor(
+        out["scope_type"] = capo_assurance.types.scope_type._deserialize_cbor(
             data["scopeType"]
         )
     if data.get("scopeId") is not None:
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> PermissionSetAssignment:
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:

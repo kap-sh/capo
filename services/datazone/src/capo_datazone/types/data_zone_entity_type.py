@@ -6,5 +6,5 @@ DataZoneEntityType: TypeAlias = Literal["DOMAIN_UNIT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataZoneEntityType) -> str:
+def _serialize_json(value: DataZoneEntityType) -> str:
     return value

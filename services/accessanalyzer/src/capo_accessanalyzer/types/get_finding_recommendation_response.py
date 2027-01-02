@@ -40,12 +40,12 @@ class GetFindingRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingRecommendationResponse:
+def _deserialize_json(data: dict) -> GetFindingRecommendationResponse:
     out: GetFindingRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("startedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["started_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["started_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["startedAt"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GetFindingRecommendationResponse:
     if data.get("completedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["completed_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["completed_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["completedAt"]
         )
     if data.get("nextToken") is not None:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GetFindingRecommendationResponse:
     if data.get("error") is not None:
         import capo_accessanalyzer.types.recommendation_error
 
-        out["error"] = capo_accessanalyzer.types.recommendation_error.deserialize_json(
+        out["error"] = capo_accessanalyzer.types.recommendation_error._deserialize_json(
             data["error"]
         )
     if data.get("resourceArn") is not None:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> GetFindingRecommendationResponse:
         import capo_accessanalyzer.types.recommended_step_list
 
         out["recommended_steps"] = (
-            capo_accessanalyzer.types.recommended_step_list.deserialize_json(
+            capo_accessanalyzer.types.recommended_step_list._deserialize_json(
                 data["recommendedSteps"]
             )
         )

@@ -17,32 +17,32 @@ class PutResourceSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutResourceSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutResourceSetRequest) -> dict:
     out: dict = {}
     import capo_fms.types.resource_set
 
-    out["ResourceSet"] = capo_fms.types.resource_set.serialize_aws_json_1_1(
+    out["ResourceSet"] = capo_fms.types.resource_set._serialize_aws_json_1_1(
         value["resource_set"]
     )
     if "tag_list" in value:
         import capo_fms.types.tag_list
 
-        out["TagList"] = capo_fms.types.tag_list.serialize_aws_json_1_1(
+        out["TagList"] = capo_fms.types.tag_list._serialize_aws_json_1_1(
             value["tag_list"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutResourceSetRequest) -> dict:
+def _serialize_cbor(value: PutResourceSetRequest) -> dict:
     out: dict = {}
     import capo_fms.types.resource_set
 
-    out["ResourceSet"] = capo_fms.types.resource_set.serialize_cbor(
+    out["ResourceSet"] = capo_fms.types.resource_set._serialize_cbor(
         value["resource_set"]
     )
     if "tag_list" in value:
         import capo_fms.types.tag_list
 
-        out["TagList"] = capo_fms.types.tag_list.serialize_cbor(value["tag_list"])
+        out["TagList"] = capo_fms.types.tag_list._serialize_cbor(value["tag_list"])
     return out

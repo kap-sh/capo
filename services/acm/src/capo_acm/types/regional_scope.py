@@ -17,28 +17,28 @@ class RegionalScope(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegionalScope) -> dict:
+def _serialize_aws_json_1_1(value: RegionalScope) -> dict:
     out: dict = {}
     import capo_acm.types.regional_scope_mode
 
-    out["Mode"] = capo_acm.types.regional_scope_mode.serialize_aws_json_1_1(
+    out["Mode"] = capo_acm.types.regional_scope_mode._serialize_aws_json_1_1(
         value["mode"]
     )
     if "regions" in value:
         import capo_acm.types.region_list
 
-        out["Regions"] = capo_acm.types.region_list.serialize_aws_json_1_1(
+        out["Regions"] = capo_acm.types.region_list._serialize_aws_json_1_1(
             value["regions"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RegionalScope:
+def _deserialize_aws_json_1_1(data: dict) -> RegionalScope:
     out: RegionalScope = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_acm.types.regional_scope_mode
 
-        out["mode"] = capo_acm.types.regional_scope_mode.deserialize_aws_json_1_1(
+        out["mode"] = capo_acm.types.regional_scope_mode._deserialize_aws_json_1_1(
             data["Mode"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegionalScope:
     if data.get("Regions") is not None:
         import capo_acm.types.region_list
 
-        out["regions"] = capo_acm.types.region_list.deserialize_aws_json_1_1(
+        out["regions"] = capo_acm.types.region_list._deserialize_aws_json_1_1(
             data["Regions"]
         )
     return out

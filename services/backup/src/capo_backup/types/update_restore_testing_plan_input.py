@@ -18,12 +18,12 @@ class UpdateRestoreTestingPlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRestoreTestingPlanInput) -> dict:
+def _serialize_json(value: UpdateRestoreTestingPlanInput) -> dict:
     out: dict = {}
     import capo_backup.types.restore_testing_plan_for_update
 
     out["RestoreTestingPlan"] = (
-        capo_backup.types.restore_testing_plan_for_update.serialize_json(
+        capo_backup.types.restore_testing_plan_for_update._serialize_json(
             value["restore_testing_plan"]
         )
     )

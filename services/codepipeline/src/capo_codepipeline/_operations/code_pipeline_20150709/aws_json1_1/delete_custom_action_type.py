@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -86,7 +86,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodePipeline_20150709.DeleteCustomActionType"
     body: bytes | None = json.dumps(
-        capo_codepipeline.types.delete_custom_action_type_input.serialize_aws_json_1_1(
+        capo_codepipeline.types.delete_custom_action_type_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

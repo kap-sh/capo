@@ -19,7 +19,7 @@ class RollbackTrigger(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RollbackTrigger, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -29,7 +29,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Type", str(value["type"])))
 
 
-def deserialize_query(el: Element) -> RollbackTrigger:
+def _deserialize_query(el: Element) -> RollbackTrigger:
     out: RollbackTrigger = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:

@@ -21,7 +21,7 @@ class CustomAuthConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomAuthConfig:
+def _deserialize_json(data: dict) -> CustomAuthConfig:
     out: CustomAuthConfig = {}  # type: ignore[typeddict-item]
     if data.get("customAuthenticationType") is not None:
         out["custom_authentication_type"] = data["customAuthenticationType"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> CustomAuthConfig:
         import capo_appflow.types.auth_parameter_list
 
         out["auth_parameters"] = (
-            capo_appflow.types.auth_parameter_list.deserialize_json(
+            capo_appflow.types.auth_parameter_list._deserialize_json(
                 data["authParameters"]
             )
         )

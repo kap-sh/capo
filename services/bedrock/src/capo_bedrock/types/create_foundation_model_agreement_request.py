@@ -17,7 +17,7 @@ class CreateFoundationModelAgreementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFoundationModelAgreementRequest) -> dict:
+def _serialize_json(value: CreateFoundationModelAgreementRequest) -> dict:
     out: dict = {}
     out["offerToken"] = value["offer_token"]
     out["modelId"] = value["model_id"]

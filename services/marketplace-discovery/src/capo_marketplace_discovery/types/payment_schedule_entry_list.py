@@ -11,7 +11,7 @@ PaymentScheduleEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PaymentScheduleEntryList:
+def _deserialize_json(data: list) -> PaymentScheduleEntryList:
     import capo_marketplace_discovery.types.payment_schedule_entry
 
     out: PaymentScheduleEntryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PaymentScheduleEntryList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.payment_schedule_entry.deserialize_json(
+            capo_marketplace_discovery.types.payment_schedule_entry._deserialize_json(
                 item
             )
         )

@@ -12,9 +12,9 @@ DvbddsHandling: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbddsHandling) -> str:
+def _serialize_json(value: DvbddsHandling) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DvbddsHandling:
+def _deserialize_json(data: str) -> DvbddsHandling:
     return cast(DvbddsHandling, data)

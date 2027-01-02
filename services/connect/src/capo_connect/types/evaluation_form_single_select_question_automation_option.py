@@ -32,7 +32,7 @@ EvaluationFormSingleSelectQuestionAutomationOption: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormSingleSelectQuestionAutomationOption) -> dict:
+def _serialize_json(value: EvaluationFormSingleSelectQuestionAutomationOption) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationFormSingleSelectQuestionAutomationOption: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: EvaluationFormSingleSelectQuestionAutomationOption) ->
         import capo_connect.types.single_select_question_rule_category_automation
 
         return {
-            "RuleCategory": capo_connect.types.single_select_question_rule_category_automation.serialize_json(
+            "RuleCategory": capo_connect.types.single_select_question_rule_category_automation._serialize_json(
                 value["RuleCategory"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: EvaluationFormSingleSelectQuestionAutomationOption) ->
         import capo_connect.types.single_select_question_automation_rule
 
         return {
-            "AutomationRule": capo_connect.types.single_select_question_automation_rule.serialize_json(
+            "AutomationRule": capo_connect.types.single_select_question_automation_rule._serialize_json(
                 value["AutomationRule"]
             )
         }
@@ -59,12 +59,12 @@ def serialize_json(value: EvaluationFormSingleSelectQuestionAutomationOption) ->
         )
 
 
-def deserialize_json(data: dict) -> EvaluationFormSingleSelectQuestionAutomationOption:
+def _deserialize_json(data: dict) -> EvaluationFormSingleSelectQuestionAutomationOption:
     if data.get("RuleCategory") is not None:
         import capo_connect.types.single_select_question_rule_category_automation
 
         return {
-            "RuleCategory": capo_connect.types.single_select_question_rule_category_automation.deserialize_json(
+            "RuleCategory": capo_connect.types.single_select_question_rule_category_automation._deserialize_json(
                 data["RuleCategory"]
             )
         }
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> EvaluationFormSingleSelectQuestionAutomation
         import capo_connect.types.single_select_question_automation_rule
 
         return {
-            "AutomationRule": capo_connect.types.single_select_question_automation_rule.deserialize_json(
+            "AutomationRule": capo_connect.types.single_select_question_automation_rule._deserialize_json(
                 data["AutomationRule"]
             )
         }

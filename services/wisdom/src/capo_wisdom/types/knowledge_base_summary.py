@@ -47,7 +47,7 @@ class KnowledgeBaseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBaseSummary:
+def _deserialize_json(data: dict) -> KnowledgeBaseSummary:
     out: KnowledgeBaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
         import capo_wisdom.types.source_configuration
 
         out["source_configuration"] = (
-            capo_wisdom.types.source_configuration.deserialize_json(
+            capo_wisdom.types.source_configuration._deserialize_json(
                 data["sourceConfiguration"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
         import capo_wisdom.types.rendering_configuration
 
         out["rendering_configuration"] = (
-            capo_wisdom.types.rendering_configuration.deserialize_json(
+            capo_wisdom.types.rendering_configuration._deserialize_json(
                 data["renderingConfiguration"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
         import capo_wisdom.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_wisdom.types.server_side_encryption_configuration.deserialize_json(
+            capo_wisdom.types.server_side_encryption_configuration._deserialize_json(
                 data["serverSideEncryptionConfiguration"]
             )
         )
@@ -98,5 +98,5 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
     if data.get("tags") is not None:
         import capo_wisdom.types.tags
 
-        out["tags"] = capo_wisdom.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_wisdom.types.tags._deserialize_json(data["tags"])
     return out

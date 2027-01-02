@@ -24,7 +24,7 @@ VolumeConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VolumeConfiguration) -> dict:
+def _serialize_json(value: VolumeConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VolumeConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: VolumeConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.ebs_volume_configuration
 
         return {
-            "ebsConfiguration": capo_bedrock_agentcore_control.types.ebs_volume_configuration.serialize_json(
+            "ebsConfiguration": capo_bedrock_agentcore_control.types.ebs_volume_configuration._serialize_json(
                 value["ebsConfiguration"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: VolumeConfiguration) -> dict:
         raise SerializationError("VolumeConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> VolumeConfiguration:
+def _deserialize_json(data: dict) -> VolumeConfiguration:
     if data.get("ebsConfiguration") is not None:
         import capo_bedrock_agentcore_control.types.ebs_volume_configuration
 
         return {
-            "ebsConfiguration": capo_bedrock_agentcore_control.types.ebs_volume_configuration.deserialize_json(
+            "ebsConfiguration": capo_bedrock_agentcore_control.types.ebs_volume_configuration._deserialize_json(
                 data["ebsConfiguration"]
             )
         }

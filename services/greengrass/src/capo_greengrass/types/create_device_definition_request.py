@@ -24,13 +24,13 @@ class CreateDeviceDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeviceDefinitionRequest) -> dict:
+def _serialize_json(value: CreateDeviceDefinitionRequest) -> dict:
     out: dict = {}
     if "initial_version" in value:
         import capo_greengrass.types.device_definition_version
 
         out["InitialVersion"] = (
-            capo_greengrass.types.device_definition_version.serialize_json(
+            capo_greengrass.types.device_definition_version._serialize_json(
                 value["initial_version"]
             )
         )
@@ -39,5 +39,5 @@ def serialize_json(value: CreateDeviceDefinitionRequest) -> dict:
     if "tags" in value:
         import capo_greengrass.types.tags
 
-        out["tags"] = capo_greengrass.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_greengrass.types.tags._serialize_json(value["tags"])
     return out

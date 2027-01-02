@@ -9,9 +9,9 @@ ContentHandlingStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentHandlingStrategy) -> str:
+def _serialize_json(value: ContentHandlingStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContentHandlingStrategy:
+def _deserialize_json(data: str) -> ContentHandlingStrategy:
     return cast(ContentHandlingStrategy, data)

@@ -25,7 +25,7 @@ class ValidateE911AddressResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidateE911AddressResponse:
+def _deserialize_json(data: dict) -> ValidateE911AddressResponse:
     out: ValidateE911AddressResponse = {}  # type: ignore[typeddict-item]
     if data.get("ValidationResult") is not None:
         out["validation_result"] = data["ValidationResult"]
@@ -36,33 +36,33 @@ def deserialize_json(data: dict) -> ValidateE911AddressResponse:
     if data.get("Address") is not None:
         import capo_chime_sdk_voice.types.address
 
-        out["address"] = capo_chime_sdk_voice.types.address.deserialize_json(
+        out["address"] = capo_chime_sdk_voice.types.address._deserialize_json(
             data["Address"]
         )
     if data.get("CandidateAddressList") is not None:
         import capo_chime_sdk_voice.types.candidate_address_list
 
         out["candidate_address_list"] = (
-            capo_chime_sdk_voice.types.candidate_address_list.deserialize_json(
+            capo_chime_sdk_voice.types.candidate_address_list._deserialize_json(
                 data["CandidateAddressList"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ValidateE911AddressResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ValidateE911AddressResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "address" in value:
         import capo_chime_sdk_voice.types.address
 
-        out["address"] = capo_chime_sdk_voice.types.address.redact_sensitive(
+        out["address"] = capo_chime_sdk_voice.types.address._redact_sensitive(
             value["address"]
         )
     if "candidate_address_list" in value:
         import capo_chime_sdk_voice.types.candidate_address_list
 
         out["candidate_address_list"] = (
-            capo_chime_sdk_voice.types.candidate_address_list.redact_sensitive(
+            capo_chime_sdk_voice.types.candidate_address_list._redact_sensitive(
                 value["candidate_address_list"]
             )
         )

@@ -25,7 +25,7 @@ class BatchConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchConfig) -> dict:
+def _serialize_json(value: BatchConfig) -> dict:
     out: dict = {}
     if "max_batch_open_ms" in value:
         out["maxBatchOpenMs"] = value["max_batch_open_ms"]
@@ -37,7 +37,7 @@ def serialize_json(value: BatchConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchConfig:
+def _deserialize_json(data: dict) -> BatchConfig:
     out: BatchConfig = {}  # type: ignore[typeddict-item]
     if data.get("maxBatchOpenMs") is not None:
         out["max_batch_open_ms"] = data["maxBatchOpenMs"]

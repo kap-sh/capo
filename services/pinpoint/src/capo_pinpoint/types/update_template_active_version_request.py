@@ -20,13 +20,13 @@ class UpdateTemplateActiveVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTemplateActiveVersionRequest) -> dict:
+def _serialize_json(value: UpdateTemplateActiveVersionRequest) -> dict:
     out: dict = {}
     if "template_active_version_request" in value:
         import capo_pinpoint.types.template_active_version_request
 
         out["TemplateActiveVersionRequest"] = (
-            capo_pinpoint.types.template_active_version_request.serialize_json(
+            capo_pinpoint.types.template_active_version_request._serialize_json(
                 value["template_active_version_request"]
             )
         )

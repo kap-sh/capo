@@ -13,23 +13,23 @@ TargetGroups: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TargetGroups:
+def _deserialize_query(el: Element) -> TargetGroups:
     import capo_elastic_load_balancing_v2.types.target_group
 
     out: TargetGroups = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing_v2.types.target_group.deserialize_query(child)
+            capo_elastic_load_balancing_v2.types.target_group._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TargetGroups:
+def _deserialize_query_flat(parent: Element, tag: str) -> TargetGroups:
     import capo_elastic_load_balancing_v2.types.target_group
 
     out: TargetGroups = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing_v2.types.target_group.deserialize_query(child)
+            capo_elastic_load_balancing_v2.types.target_group._deserialize_query(child)
         )
     return out

@@ -19,14 +19,14 @@ class RejectGroupingRecommendationEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectGroupingRecommendationEntry) -> dict:
+def _serialize_json(value: RejectGroupingRecommendationEntry) -> dict:
     out: dict = {}
     out["groupingRecommendationId"] = value["grouping_recommendation_id"]
     if "rejection_reason" in value:
         import capo_resiliencehub.types.grouping_recommendation_rejection_reason
 
         out["rejectionReason"] = (
-            capo_resiliencehub.types.grouping_recommendation_rejection_reason.serialize_json(
+            capo_resiliencehub.types.grouping_recommendation_rejection_reason._serialize_json(
                 value["rejection_reason"]
             )
         )

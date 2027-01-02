@@ -36,7 +36,7 @@ class Variant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Variant) -> dict:
+def _serialize_json(value: Variant) -> dict:
     out: dict = {}
     if "string_value" in value:
         out["stringValue"] = value["string_value"]
@@ -58,14 +58,14 @@ def serialize_json(value: Variant) -> dict:
         import capo_iotsitewise.types.property_value_null_value
 
         out["nullValue"] = (
-            capo_iotsitewise.types.property_value_null_value.serialize_json(
+            capo_iotsitewise.types.property_value_null_value._serialize_json(
                 value["null_value"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Variant:
+def _deserialize_json(data: dict) -> Variant:
     out: Variant = {}  # type: ignore[typeddict-item]
     if data.get("stringValue") is not None:
         out["string_value"] = data["stringValue"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> Variant:
         import capo_iotsitewise.types.property_value_null_value
 
         out["null_value"] = (
-            capo_iotsitewise.types.property_value_null_value.deserialize_json(
+            capo_iotsitewise.types.property_value_null_value._deserialize_json(
                 data["nullValue"]
             )
         )

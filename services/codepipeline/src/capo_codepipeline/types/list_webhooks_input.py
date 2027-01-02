@@ -17,7 +17,7 @@ class ListWebhooksInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListWebhooksInput) -> dict:
+def _serialize_aws_json_1_1(value: ListWebhooksInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ListWebhooksInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListWebhooksInput) -> dict:
+def _serialize_cbor(value: ListWebhooksInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

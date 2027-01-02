@@ -20,7 +20,7 @@ class MySqlParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MySqlParameters) -> dict:
+def _serialize_json(value: MySqlParameters) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
@@ -28,7 +28,7 @@ def serialize_json(value: MySqlParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MySqlParameters:
+def _deserialize_json(data: dict) -> MySqlParameters:
     out: MySqlParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

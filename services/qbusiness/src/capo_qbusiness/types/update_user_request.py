@@ -22,18 +22,18 @@ class UpdateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserRequest) -> dict:
+def _serialize_json(value: UpdateUserRequest) -> dict:
     out: dict = {}
     if "user_aliases_to_update" in value:
         import capo_qbusiness.types.user_aliases
 
-        out["userAliasesToUpdate"] = capo_qbusiness.types.user_aliases.serialize_json(
+        out["userAliasesToUpdate"] = capo_qbusiness.types.user_aliases._serialize_json(
             value["user_aliases_to_update"]
         )
     if "user_aliases_to_delete" in value:
         import capo_qbusiness.types.user_aliases
 
-        out["userAliasesToDelete"] = capo_qbusiness.types.user_aliases.serialize_json(
+        out["userAliasesToDelete"] = capo_qbusiness.types.user_aliases._serialize_json(
             value["user_aliases_to_delete"]
         )
     return out

@@ -72,7 +72,7 @@ class DescribeLocationHdfsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeLocationHdfsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeLocationHdfsResponse:
     out: DescribeLocationHdfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationHdfsResponse:
         import capo_datasync.types.hdfs_name_node_list
 
         out["name_nodes"] = (
-            capo_datasync.types.hdfs_name_node_list.deserialize_aws_json_1_1(
+            capo_datasync.types.hdfs_name_node_list._deserialize_aws_json_1_1(
                 data["NameNodes"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationHdfsResponse:
         import capo_datasync.types.qop_configuration
 
         out["qop_configuration"] = (
-            capo_datasync.types.qop_configuration.deserialize_aws_json_1_1(
+            capo_datasync.types.qop_configuration._deserialize_aws_json_1_1(
                 data["QopConfiguration"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationHdfsResponse:
         import capo_datasync.types.hdfs_authentication_type
 
         out["authentication_type"] = (
-            capo_datasync.types.hdfs_authentication_type.deserialize_aws_json_1_1(
+            capo_datasync.types.hdfs_authentication_type._deserialize_aws_json_1_1(
                 data["AuthenticationType"]
             )
         )
@@ -115,20 +115,22 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationHdfsResponse:
     if data.get("AgentArns") is not None:
         import capo_datasync.types.agent_arn_list
 
-        out["agent_arns"] = capo_datasync.types.agent_arn_list.deserialize_aws_json_1_1(
-            data["AgentArns"]
+        out["agent_arns"] = (
+            capo_datasync.types.agent_arn_list._deserialize_aws_json_1_1(
+                data["AgentArns"]
+            )
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("ManagedSecretConfig") is not None:
         import capo_datasync.types.managed_secret_config
 
         out["managed_secret_config"] = (
-            capo_datasync.types.managed_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.managed_secret_config._deserialize_aws_json_1_1(
                 data["ManagedSecretConfig"]
             )
         )
@@ -136,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationHdfsResponse:
         import capo_datasync.types.cmk_secret_config
 
         out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.cmk_secret_config._deserialize_aws_json_1_1(
                 data["CmkSecretConfig"]
             )
         )
@@ -144,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationHdfsResponse:
         import capo_datasync.types.custom_secret_config
 
         out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_aws_json_1_1(
+            capo_datasync.types.custom_secret_config._deserialize_aws_json_1_1(
                 data["CustomSecretConfig"]
             )
         )
@@ -152,7 +154,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeLocationHdfsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeLocationHdfsResponse:
+def _deserialize_cbor(data: dict) -> DescribeLocationHdfsResponse:
     out: DescribeLocationHdfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -161,7 +163,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationHdfsResponse:
     if data.get("NameNodes") is not None:
         import capo_datasync.types.hdfs_name_node_list
 
-        out["name_nodes"] = capo_datasync.types.hdfs_name_node_list.deserialize_cbor(
+        out["name_nodes"] = capo_datasync.types.hdfs_name_node_list._deserialize_cbor(
             data["NameNodes"]
         )
     if data.get("BlockSize") is not None:
@@ -174,7 +176,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationHdfsResponse:
         import capo_datasync.types.qop_configuration
 
         out["qop_configuration"] = (
-            capo_datasync.types.qop_configuration.deserialize_cbor(
+            capo_datasync.types.qop_configuration._deserialize_cbor(
                 data["QopConfiguration"]
             )
         )
@@ -182,7 +184,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationHdfsResponse:
         import capo_datasync.types.hdfs_authentication_type
 
         out["authentication_type"] = (
-            capo_datasync.types.hdfs_authentication_type.deserialize_cbor(
+            capo_datasync.types.hdfs_authentication_type._deserialize_cbor(
                 data["AuthenticationType"]
             )
         )
@@ -193,20 +195,20 @@ def deserialize_cbor(data: dict) -> DescribeLocationHdfsResponse:
     if data.get("AgentArns") is not None:
         import capo_datasync.types.agent_arn_list
 
-        out["agent_arns"] = capo_datasync.types.agent_arn_list.deserialize_cbor(
+        out["agent_arns"] = capo_datasync.types.agent_arn_list._deserialize_cbor(
             data["AgentArns"]
         )
     if data.get("CreationTime") is not None:
         import capo_datasync.types.time
 
-        out["creation_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["creation_time"] = capo_datasync.types.time._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("ManagedSecretConfig") is not None:
         import capo_datasync.types.managed_secret_config
 
         out["managed_secret_config"] = (
-            capo_datasync.types.managed_secret_config.deserialize_cbor(
+            capo_datasync.types.managed_secret_config._deserialize_cbor(
                 data["ManagedSecretConfig"]
             )
         )
@@ -214,7 +216,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationHdfsResponse:
         import capo_datasync.types.cmk_secret_config
 
         out["cmk_secret_config"] = (
-            capo_datasync.types.cmk_secret_config.deserialize_cbor(
+            capo_datasync.types.cmk_secret_config._deserialize_cbor(
                 data["CmkSecretConfig"]
             )
         )
@@ -222,7 +224,7 @@ def deserialize_cbor(data: dict) -> DescribeLocationHdfsResponse:
         import capo_datasync.types.custom_secret_config
 
         out["custom_secret_config"] = (
-            capo_datasync.types.custom_secret_config.deserialize_cbor(
+            capo_datasync.types.custom_secret_config._deserialize_cbor(
                 data["CustomSecretConfig"]
             )
         )

@@ -16,26 +16,26 @@ class AuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthenticationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AuthenticationConfiguration) -> dict:
     out: dict = {}
     if "basic_authentication" in value:
         import capo_kendra.types.basic_authentication_configuration_list
 
         out["BasicAuthentication"] = (
-            capo_kendra.types.basic_authentication_configuration_list.serialize_aws_json_1_1(
+            capo_kendra.types.basic_authentication_configuration_list._serialize_aws_json_1_1(
                 value["basic_authentication"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AuthenticationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AuthenticationConfiguration:
     out: AuthenticationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BasicAuthentication") is not None:
         import capo_kendra.types.basic_authentication_configuration_list
 
         out["basic_authentication"] = (
-            capo_kendra.types.basic_authentication_configuration_list.deserialize_aws_json_1_1(
+            capo_kendra.types.basic_authentication_configuration_list._deserialize_aws_json_1_1(
                 data["BasicAuthentication"]
             )
         )

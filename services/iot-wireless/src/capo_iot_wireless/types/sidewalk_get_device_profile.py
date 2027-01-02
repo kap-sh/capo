@@ -26,7 +26,7 @@ class SidewalkGetDeviceProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SidewalkGetDeviceProfile:
+def _deserialize_json(data: dict) -> SidewalkGetDeviceProfile:
     out: SidewalkGetDeviceProfile = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationServerPublicKey") is not None:
         out["application_server_public_key"] = data["ApplicationServerPublicKey"]
@@ -36,14 +36,14 @@ def deserialize_json(data: dict) -> SidewalkGetDeviceProfile:
         import capo_iot_wireless.types.dak_certificate_metadata_list
 
         out["dak_certificate_metadata"] = (
-            capo_iot_wireless.types.dak_certificate_metadata_list.deserialize_json(
+            capo_iot_wireless.types.dak_certificate_metadata_list._deserialize_json(
                 data["DakCertificateMetadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SidewalkGetDeviceProfile) -> dict[str, Any]:
+def _redact_sensitive(value: SidewalkGetDeviceProfile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "application_server_public_key" in value:
         out["application_server_public_key"] = "*** Sensitive Data Redacted ***"

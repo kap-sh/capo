@@ -22,7 +22,7 @@ class GetEntitlementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEntitlementResponse:
+def _deserialize_json(data: dict) -> GetEntitlementResponse:
     out: GetEntitlementResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:
         out["application_arn"] = data["applicationArn"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> GetEntitlementResponse:
         import capo_account_access.types.entitlement_details
 
         out["entitlement"] = (
-            capo_account_access.types.entitlement_details.deserialize_json(
+            capo_account_access.types.entitlement_details._deserialize_json(
                 data["entitlement"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GetEntitlementResponse:
     if data.get("createdAt") is not None:
         import capo_account_access.types.date_time
 
-        out["created_at"] = capo_account_access.types.date_time.deserialize_json(
+        out["created_at"] = capo_account_access.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:

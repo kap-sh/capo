@@ -16,13 +16,13 @@ class CreateVpcEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateVpcEndpointResponse:
+def _deserialize_json(data: dict) -> CreateVpcEndpointResponse:
     out: CreateVpcEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpoint") is not None:
         import capo_elasticsearch_service.types.vpc_endpoint
 
         out["vpc_endpoint"] = (
-            capo_elasticsearch_service.types.vpc_endpoint.deserialize_json(
+            capo_elasticsearch_service.types.vpc_endpoint._deserialize_json(
                 data["VpcEndpoint"]
             )
         )

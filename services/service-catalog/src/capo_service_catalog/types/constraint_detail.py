@@ -29,7 +29,7 @@ class ConstraintDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConstraintDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ConstraintDetail:
     out: ConstraintDetail = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintId") is not None:
         out["constraint_id"] = data["ConstraintId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConstraintDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConstraintDetail:
+def _deserialize_cbor(data: dict) -> ConstraintDetail:
     out: ConstraintDetail = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintId") is not None:
         out["constraint_id"] = data["ConstraintId"]

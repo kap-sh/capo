@@ -14,9 +14,9 @@ DocumentContentType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DocumentContentType) -> str:
+def _serialize_cbor(value: DocumentContentType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> DocumentContentType:
+def _deserialize_cbor(data: str) -> DocumentContentType:
     return cast(DocumentContentType, data)

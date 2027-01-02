@@ -18,7 +18,7 @@ class AwsEc2LaunchTemplateDataInstanceRequirementsVCpuCountDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEc2LaunchTemplateDataInstanceRequirementsVCpuCountDetails,
 ) -> dict:
     out: dict = {}
@@ -29,7 +29,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2LaunchTemplateDataInstanceRequirementsVCpuCountDetails:
     out: AwsEc2LaunchTemplateDataInstanceRequirementsVCpuCountDetails = {}  # type: ignore[typeddict-item]

@@ -51,7 +51,7 @@ class GetDeviceDiscoveryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeviceDiscoveryResponse:
+def _deserialize_json(data: dict) -> GetDeviceDiscoveryResponse:
     out: GetDeviceDiscoveryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetDeviceDiscoveryResponse:
         import capo_iot_managed_integrations.types.discovery_type
 
         out["discovery_type"] = (
-            capo_iot_managed_integrations.types.discovery_type.deserialize_json(
+            capo_iot_managed_integrations.types.discovery_type._deserialize_json(
                 data["DiscoveryType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetDeviceDiscoveryResponse:
         import capo_iot_managed_integrations.types.device_discovery_status
 
         out["status"] = (
-            capo_iot_managed_integrations.types.device_discovery_status.deserialize_json(
+            capo_iot_managed_integrations.types.device_discovery_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> GetDeviceDiscoveryResponse:
         import capo_iot_managed_integrations.types.discovery_started_at
 
         out["started_at"] = (
-            capo_iot_managed_integrations.types.discovery_started_at.deserialize_json(
+            capo_iot_managed_integrations.types.discovery_started_at._deserialize_json(
                 data["StartedAt"]
             )
         )
@@ -112,20 +112,20 @@ def deserialize_json(data: dict) -> GetDeviceDiscoveryResponse:
         import capo_iot_managed_integrations.types.discovery_finished_at
 
         out["finished_at"] = (
-            capo_iot_managed_integrations.types.discovery_finished_at.deserialize_json(
+            capo_iot_managed_integrations.types.discovery_finished_at._deserialize_json(
                 data["FinishedAt"]
             )
         )
     if data.get("Tags") is not None:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
+        out["tags"] = capo_iot_managed_integrations.types.tags_map._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: GetDeviceDiscoveryResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDeviceDiscoveryResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

@@ -62,7 +62,7 @@ AuthenticationMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthenticationMetadata) -> dict:
+def _serialize_json(value: AuthenticationMetadata) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AuthenticationMetadata: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -71,7 +71,7 @@ def serialize_json(value: AuthenticationMetadata) -> dict:
         import capo_quicksight.types.authorization_code_grant_metadata
 
         return {
-            "AuthorizationCodeGrantMetadata": capo_quicksight.types.authorization_code_grant_metadata.serialize_json(
+            "AuthorizationCodeGrantMetadata": capo_quicksight.types.authorization_code_grant_metadata._serialize_json(
                 value["AuthorizationCodeGrantMetadata"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: AuthenticationMetadata) -> dict:
         import capo_quicksight.types.client_credentials_grant_metadata
 
         return {
-            "ClientCredentialsGrantMetadata": capo_quicksight.types.client_credentials_grant_metadata.serialize_json(
+            "ClientCredentialsGrantMetadata": capo_quicksight.types.client_credentials_grant_metadata._serialize_json(
                 value["ClientCredentialsGrantMetadata"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_json(value: AuthenticationMetadata) -> dict:
         import capo_quicksight.types.basic_auth_connection_metadata
 
         return {
-            "BasicAuthConnectionMetadata": capo_quicksight.types.basic_auth_connection_metadata.serialize_json(
+            "BasicAuthConnectionMetadata": capo_quicksight.types.basic_auth_connection_metadata._serialize_json(
                 value["BasicAuthConnectionMetadata"]
             )
         }
@@ -95,7 +95,7 @@ def serialize_json(value: AuthenticationMetadata) -> dict:
         import capo_quicksight.types.api_key_connection_metadata
 
         return {
-            "ApiKeyConnectionMetadata": capo_quicksight.types.api_key_connection_metadata.serialize_json(
+            "ApiKeyConnectionMetadata": capo_quicksight.types.api_key_connection_metadata._serialize_json(
                 value["ApiKeyConnectionMetadata"]
             )
         }
@@ -103,7 +103,7 @@ def serialize_json(value: AuthenticationMetadata) -> dict:
         import capo_quicksight.types.none_connection_metadata
 
         return {
-            "NoneConnectionMetadata": capo_quicksight.types.none_connection_metadata.serialize_json(
+            "NoneConnectionMetadata": capo_quicksight.types.none_connection_metadata._serialize_json(
                 value["NoneConnectionMetadata"]
             )
         }
@@ -111,7 +111,7 @@ def serialize_json(value: AuthenticationMetadata) -> dict:
         import capo_quicksight.types.iam_connection_metadata
 
         return {
-            "IamConnectionMetadata": capo_quicksight.types.iam_connection_metadata.serialize_json(
+            "IamConnectionMetadata": capo_quicksight.types.iam_connection_metadata._serialize_json(
                 value["IamConnectionMetadata"]
             )
         }
@@ -119,13 +119,13 @@ def serialize_json(value: AuthenticationMetadata) -> dict:
         raise SerializationError("AuthenticationMetadata: no variant present")
 
 
-def redact_sensitive(value: AuthenticationMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: AuthenticationMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "AuthorizationCodeGrantMetadata" in value:
         import capo_quicksight.types.authorization_code_grant_metadata
 
         out["AuthorizationCodeGrantMetadata"] = (
-            capo_quicksight.types.authorization_code_grant_metadata.redact_sensitive(
+            capo_quicksight.types.authorization_code_grant_metadata._redact_sensitive(
                 value["AuthorizationCodeGrantMetadata"]
             )
         )
@@ -133,7 +133,7 @@ def redact_sensitive(value: AuthenticationMetadata) -> dict[str, Any]:
         import capo_quicksight.types.client_credentials_grant_metadata
 
         out["ClientCredentialsGrantMetadata"] = (
-            capo_quicksight.types.client_credentials_grant_metadata.redact_sensitive(
+            capo_quicksight.types.client_credentials_grant_metadata._redact_sensitive(
                 value["ClientCredentialsGrantMetadata"]
             )
         )
@@ -141,7 +141,7 @@ def redact_sensitive(value: AuthenticationMetadata) -> dict[str, Any]:
         import capo_quicksight.types.basic_auth_connection_metadata
 
         out["BasicAuthConnectionMetadata"] = (
-            capo_quicksight.types.basic_auth_connection_metadata.redact_sensitive(
+            capo_quicksight.types.basic_auth_connection_metadata._redact_sensitive(
                 value["BasicAuthConnectionMetadata"]
             )
         )
@@ -149,7 +149,7 @@ def redact_sensitive(value: AuthenticationMetadata) -> dict[str, Any]:
         import capo_quicksight.types.api_key_connection_metadata
 
         out["ApiKeyConnectionMetadata"] = (
-            capo_quicksight.types.api_key_connection_metadata.redact_sensitive(
+            capo_quicksight.types.api_key_connection_metadata._redact_sensitive(
                 value["ApiKeyConnectionMetadata"]
             )
         )

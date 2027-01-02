@@ -21,7 +21,7 @@ class NodeInterfaceMappingCreateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeInterfaceMappingCreateRequest) -> dict:
+def _serialize_json(value: NodeInterfaceMappingCreateRequest) -> dict:
     out: dict = {}
     if "logical_interface_name" in value:
         out["logicalInterfaceName"] = value["logical_interface_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: NodeInterfaceMappingCreateRequest) -> dict:
         import capo_medialive.types.network_interface_mode
 
         out["networkInterfaceMode"] = (
-            capo_medialive.types.network_interface_mode.serialize_json(
+            capo_medialive.types.network_interface_mode._serialize_json(
                 value["network_interface_mode"]
             )
         )

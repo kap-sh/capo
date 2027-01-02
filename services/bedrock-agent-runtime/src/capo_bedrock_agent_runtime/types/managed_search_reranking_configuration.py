@@ -19,12 +19,12 @@ class ManagedSearchRerankingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedSearchRerankingConfiguration) -> dict:
+def _serialize_json(value: ManagedSearchRerankingConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.managed_search_reranking_configuration_type
 
     out["type"] = (
-        capo_bedrock_agent_runtime.types.managed_search_reranking_configuration_type.serialize_json(
+        capo_bedrock_agent_runtime.types.managed_search_reranking_configuration_type._serialize_json(
             value["type"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: ManagedSearchRerankingConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.managed_search_bedrock_reranking_configuration
 
         out["bedrockRerankingConfiguration"] = (
-            capo_bedrock_agent_runtime.types.managed_search_bedrock_reranking_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.managed_search_bedrock_reranking_configuration._serialize_json(
                 value["bedrock_reranking_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ManagedSearchRerankingConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ManagedSearchRerankingConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bedrock_reranking_configuration" in value:
         import capo_bedrock_agent_runtime.types.managed_search_bedrock_reranking_configuration
 
         out["bedrock_reranking_configuration"] = (
-            capo_bedrock_agent_runtime.types.managed_search_bedrock_reranking_configuration.redact_sensitive(
+            capo_bedrock_agent_runtime.types.managed_search_bedrock_reranking_configuration._redact_sensitive(
                 value["bedrock_reranking_configuration"]
             )
         )

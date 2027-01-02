@@ -31,13 +31,13 @@ class GetSimilarProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSimilarProfilesResponse:
+def _deserialize_json(data: dict) -> GetSimilarProfilesResponse:
     out: GetSimilarProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileIds") is not None:
         import capo_customer_profiles.types.profile_id_list
 
         out["profile_ids"] = (
-            capo_customer_profiles.types.profile_id_list.deserialize_json(
+            capo_customer_profiles.types.profile_id_list._deserialize_json(
                 data["ProfileIds"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GetSimilarProfilesResponse:
     if data.get("MatchType") is not None:
         import capo_customer_profiles.types.match_type
 
-        out["match_type"] = capo_customer_profiles.types.match_type.deserialize_json(
+        out["match_type"] = capo_customer_profiles.types.match_type._deserialize_json(
             data["MatchType"]
         )
     if data.get("RuleLevel") is not None:

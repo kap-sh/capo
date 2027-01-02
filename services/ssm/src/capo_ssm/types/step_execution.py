@@ -88,7 +88,7 @@ class StepExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StepExecution:
+def _deserialize_aws_json_1_1(data: dict) -> StepExecution:
     out: StepExecution = {}  # type: ignore[typeddict-item]
     if data.get("StepName") is not None:
         out["step_name"] = data["StepName"]
@@ -103,20 +103,22 @@ def deserialize_aws_json_1_1(data: dict) -> StepExecution:
     if data.get("ExecutionStartTime") is not None:
         import capo_ssm.types.date_time
 
-        out["execution_start_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
-            data["ExecutionStartTime"]
+        out["execution_start_time"] = (
+            capo_ssm.types.date_time._deserialize_aws_json_1_1(
+                data["ExecutionStartTime"]
+            )
         )
     if data.get("ExecutionEndTime") is not None:
         import capo_ssm.types.date_time
 
-        out["execution_end_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["execution_end_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ExecutionEndTime"]
         )
     if data.get("StepStatus") is not None:
         import capo_ssm.types.automation_execution_status
 
         out["step_status"] = (
-            capo_ssm.types.automation_execution_status.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_execution_status._deserialize_aws_json_1_1(
                 data["StepStatus"]
             )
         )
@@ -125,14 +127,14 @@ def deserialize_aws_json_1_1(data: dict) -> StepExecution:
     if data.get("Inputs") is not None:
         import capo_ssm.types.normal_string_map
 
-        out["inputs"] = capo_ssm.types.normal_string_map.deserialize_aws_json_1_1(
+        out["inputs"] = capo_ssm.types.normal_string_map._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     if data.get("Outputs") is not None:
         import capo_ssm.types.automation_parameter_map
 
         out["outputs"] = (
-            capo_ssm.types.automation_parameter_map.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_parameter_map._deserialize_aws_json_1_1(
                 data["Outputs"]
             )
         )
@@ -146,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> StepExecution:
         import capo_ssm.types.failure_details
 
         out["failure_details"] = (
-            capo_ssm.types.failure_details.deserialize_aws_json_1_1(
+            capo_ssm.types.failure_details._deserialize_aws_json_1_1(
                 data["FailureDetails"]
             )
         )
@@ -156,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> StepExecution:
         import capo_ssm.types.automation_parameter_map
 
         out["overridden_parameters"] = (
-            capo_ssm.types.automation_parameter_map.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_parameter_map._deserialize_aws_json_1_1(
                 data["OverriddenParameters"]
             )
         )
@@ -170,21 +172,21 @@ def deserialize_aws_json_1_1(data: dict) -> StepExecution:
         import capo_ssm.types.valid_next_step_list
 
         out["valid_next_steps"] = (
-            capo_ssm.types.valid_next_step_list.deserialize_aws_json_1_1(
+            capo_ssm.types.valid_next_step_list._deserialize_aws_json_1_1(
                 data["ValidNextSteps"]
             )
         )
     if data.get("Targets") is not None:
         import capo_ssm.types.targets
 
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm.types.targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("TargetLocation") is not None:
         import capo_ssm.types.target_location
 
         out["target_location"] = (
-            capo_ssm.types.target_location.deserialize_aws_json_1_1(
+            capo_ssm.types.target_location._deserialize_aws_json_1_1(
                 data["TargetLocation"]
             )
         )
@@ -192,7 +194,7 @@ def deserialize_aws_json_1_1(data: dict) -> StepExecution:
         import capo_ssm.types.alarm_state_information_list
 
         out["triggered_alarms"] = (
-            capo_ssm.types.alarm_state_information_list.deserialize_aws_json_1_1(
+            capo_ssm.types.alarm_state_information_list._deserialize_aws_json_1_1(
                 data["TriggeredAlarms"]
             )
         )
@@ -200,7 +202,7 @@ def deserialize_aws_json_1_1(data: dict) -> StepExecution:
         import capo_ssm.types.parent_step_details
 
         out["parent_step_details"] = (
-            capo_ssm.types.parent_step_details.deserialize_aws_json_1_1(
+            capo_ssm.types.parent_step_details._deserialize_aws_json_1_1(
                 data["ParentStepDetails"]
             )
         )

@@ -18,9 +18,9 @@ SimpleNumericalAggregationFunction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimpleNumericalAggregationFunction) -> str:
+def _serialize_json(value: SimpleNumericalAggregationFunction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SimpleNumericalAggregationFunction:
+def _deserialize_json(data: str) -> SimpleNumericalAggregationFunction:
     return cast(SimpleNumericalAggregationFunction, data)

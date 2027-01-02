@@ -16,13 +16,13 @@ class DescribeCIMDPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCIMDPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCIMDPolicyResponse:
     out: DescribeCIMDPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("CIMDPolicy") is not None:
         import capo_cognito_identity_provider.types.cimd_policy_type
 
         out["cimd_policy"] = (
-            capo_cognito_identity_provider.types.cimd_policy_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.cimd_policy_type._deserialize_aws_json_1_1(
                 data["CIMDPolicy"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCIMDPolicyResponse:
     return out
 
 
-def redact_sensitive(value: DescribeCIMDPolicyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeCIMDPolicyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cimd_policy" in value:
         import capo_cognito_identity_provider.types.cimd_policy_type
 
         out["cimd_policy"] = (
-            capo_cognito_identity_provider.types.cimd_policy_type.redact_sensitive(
+            capo_cognito_identity_provider.types.cimd_policy_type._redact_sensitive(
                 value["cimd_policy"]
             )
         )

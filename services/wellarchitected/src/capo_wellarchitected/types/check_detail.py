@@ -53,7 +53,7 @@ class CheckDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CheckDetail:
+def _deserialize_json(data: dict) -> CheckDetail:
     out: CheckDetail = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> CheckDetail:
     if data.get("Provider") is not None:
         import capo_wellarchitected.types.check_provider
 
-        out["provider"] = capo_wellarchitected.types.check_provider.deserialize_json(
+        out["provider"] = capo_wellarchitected.types.check_provider._deserialize_json(
             data["Provider"]
         )
     if data.get("LensArn") is not None:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> CheckDetail:
     if data.get("Status") is not None:
         import capo_wellarchitected.types.check_status
 
-        out["status"] = capo_wellarchitected.types.check_status.deserialize_json(
+        out["status"] = capo_wellarchitected.types.check_status._deserialize_json(
             data["Status"]
         )
     if data.get("AccountId") is not None:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> CheckDetail:
         import capo_wellarchitected.types.check_failure_reason
 
         out["reason"] = (
-            capo_wellarchitected.types.check_failure_reason.deserialize_json(
+            capo_wellarchitected.types.check_failure_reason._deserialize_json(
                 data["Reason"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> CheckDetail:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

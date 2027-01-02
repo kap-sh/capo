@@ -11,7 +11,7 @@ AnalyticsSessionResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyticsSessionResults:
+def _deserialize_json(data: list) -> AnalyticsSessionResults:
     import capo_lex_models_v2.types.analytics_session_result
 
     out: AnalyticsSessionResults = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AnalyticsSessionResults:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.analytics_session_result.deserialize_json(item)
+            capo_lex_models_v2.types.analytics_session_result._deserialize_json(item)
         )
     return out

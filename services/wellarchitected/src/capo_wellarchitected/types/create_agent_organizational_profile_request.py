@@ -41,7 +41,7 @@ class CreateAgentOrganizationalProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentOrganizationalProfileRequest) -> dict:
+def _serialize_json(value: CreateAgentOrganizationalProfileRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "display_name" in value:
@@ -52,7 +52,9 @@ def serialize_json(value: CreateAgentOrganizationalProfileRequest) -> dict:
         out["businessOverview"] = value["business_overview"]
     import capo_wellarchitected.types.pillars
 
-    out["pillars"] = capo_wellarchitected.types.pillars.serialize_json(value["pillars"])
+    out["pillars"] = capo_wellarchitected.types.pillars._serialize_json(
+        value["pillars"]
+    )
     if "deletion_protection" in value:
         out["deletionProtection"] = value["deletion_protection"]
     if "client_token" in value:
@@ -61,18 +63,18 @@ def serialize_json(value: CreateAgentOrganizationalProfileRequest) -> dict:
         import capo_wellarchitected.types.organizational_aggregation_configuration
 
         out["organizationalAggregationConfiguration"] = (
-            capo_wellarchitected.types.organizational_aggregation_configuration.serialize_json(
+            capo_wellarchitected.types.organizational_aggregation_configuration._serialize_json(
                 value["organizational_aggregation_configuration"]
             )
         )
     if "tags" in value:
         import capo_wellarchitected.types.tags
 
-        out["tags"] = capo_wellarchitected.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_wellarchitected.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateAgentOrganizationalProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAgentOrganizationalProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

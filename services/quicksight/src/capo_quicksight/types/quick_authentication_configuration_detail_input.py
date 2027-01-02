@@ -24,7 +24,7 @@ QuickAuthenticationConfigurationDetailInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickAuthenticationConfigurationDetailInput) -> dict:
+def _serialize_json(value: QuickAuthenticationConfigurationDetailInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"QuickAuthenticationConfigurationDetailInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: QuickAuthenticationConfigurationDetailInput) -> dict:
         import capo_quicksight.types.quick_managed_auth_code_quick_authentication_config_input
 
         return {
-            "QuickManagedPublicAuthCode": capo_quicksight.types.quick_managed_auth_code_quick_authentication_config_input.serialize_json(
+            "QuickManagedPublicAuthCode": capo_quicksight.types.quick_managed_auth_code_quick_authentication_config_input._serialize_json(
                 value["QuickManagedPublicAuthCode"]
             )
         }

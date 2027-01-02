@@ -16,13 +16,13 @@ class DescribeFlywheelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFlywheelResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFlywheelResponse:
     out: DescribeFlywheelResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelProperties") is not None:
         import capo_comprehend.types.flywheel_properties
 
         out["flywheel_properties"] = (
-            capo_comprehend.types.flywheel_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.flywheel_properties._deserialize_aws_json_1_1(
                 data["FlywheelProperties"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFlywheelResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeFlywheelResponse:
+def _deserialize_cbor(data: dict) -> DescribeFlywheelResponse:
     out: DescribeFlywheelResponse = {}  # type: ignore[typeddict-item]
     if data.get("FlywheelProperties") is not None:
         import capo_comprehend.types.flywheel_properties
 
         out["flywheel_properties"] = (
-            capo_comprehend.types.flywheel_properties.deserialize_cbor(
+            capo_comprehend.types.flywheel_properties._deserialize_cbor(
                 data["FlywheelProperties"]
             )
         )

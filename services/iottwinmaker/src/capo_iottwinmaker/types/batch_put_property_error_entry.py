@@ -14,12 +14,12 @@ class BatchPutPropertyErrorEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutPropertyErrorEntry:
+def _deserialize_json(data: dict) -> BatchPutPropertyErrorEntry:
     out: BatchPutPropertyErrorEntry = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_iottwinmaker.types.errors
 
-        out["errors"] = capo_iottwinmaker.types.errors.deserialize_json(data["errors"])
+        out["errors"] = capo_iottwinmaker.types.errors._deserialize_json(data["errors"])
     else:
         out["errors"] = []
     return out

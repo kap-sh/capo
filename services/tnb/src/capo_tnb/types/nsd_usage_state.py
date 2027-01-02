@@ -9,5 +9,5 @@ NsdUsageState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NsdUsageState:
+def _deserialize_json(data: str) -> NsdUsageState:
     return cast(NsdUsageState, data)

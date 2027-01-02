@@ -17,13 +17,13 @@ class ListConfiguredTableAssociationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConfiguredTableAssociationsOutput:
+def _deserialize_json(data: dict) -> ListConfiguredTableAssociationsOutput:
     out: ListConfiguredTableAssociationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("configuredTableAssociationSummaries") is not None:
         import capo_cleanrooms.types.configured_table_association_summary_list
 
         out["configured_table_association_summaries"] = (
-            capo_cleanrooms.types.configured_table_association_summary_list.deserialize_json(
+            capo_cleanrooms.types.configured_table_association_summary_list._deserialize_json(
                 data["configuredTableAssociationSummaries"]
             )
         )

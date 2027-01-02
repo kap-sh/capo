@@ -23,7 +23,7 @@ RouterContentQualityAnalysisConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterContentQualityAnalysisConfiguration) -> dict:
+def _serialize_json(value: RouterContentQualityAnalysisConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RouterContentQualityAnalysisConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: RouterContentQualityAnalysisConfiguration) -> dict:
         import capo_mediaconnect.types.content_quality_analysis_feature_configuration
 
         return {
-            "contentLevel": capo_mediaconnect.types.content_quality_analysis_feature_configuration.serialize_json(
+            "contentLevel": capo_mediaconnect.types.content_quality_analysis_feature_configuration._serialize_json(
                 value["ContentLevel"]
             )
         }
@@ -42,12 +42,12 @@ def serialize_json(value: RouterContentQualityAnalysisConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> RouterContentQualityAnalysisConfiguration:
+def _deserialize_json(data: dict) -> RouterContentQualityAnalysisConfiguration:
     if data.get("contentLevel") is not None:
         import capo_mediaconnect.types.content_quality_analysis_feature_configuration
 
         return {
-            "ContentLevel": capo_mediaconnect.types.content_quality_analysis_feature_configuration.deserialize_json(
+            "ContentLevel": capo_mediaconnect.types.content_quality_analysis_feature_configuration._deserialize_json(
                 data["contentLevel"]
             )
         }

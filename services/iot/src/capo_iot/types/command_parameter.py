@@ -34,32 +34,32 @@ class CommandParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandParameter) -> dict:
+def _serialize_json(value: CommandParameter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "type" in value:
         import capo_iot.types.command_parameter_type
 
-        out["type"] = capo_iot.types.command_parameter_type.serialize_json(
+        out["type"] = capo_iot.types.command_parameter_type._serialize_json(
             value["type"]
         )
     if "value" in value:
         import capo_iot.types.command_parameter_value
 
-        out["value"] = capo_iot.types.command_parameter_value.serialize_json(
+        out["value"] = capo_iot.types.command_parameter_value._serialize_json(
             value["value"]
         )
     if "default_value" in value:
         import capo_iot.types.command_parameter_value
 
-        out["defaultValue"] = capo_iot.types.command_parameter_value.serialize_json(
+        out["defaultValue"] = capo_iot.types.command_parameter_value._serialize_json(
             value["default_value"]
         )
     if "value_conditions" in value:
         import capo_iot.types.command_parameter_value_condition_list
 
         out["valueConditions"] = (
-            capo_iot.types.command_parameter_value_condition_list.serialize_json(
+            capo_iot.types.command_parameter_value_condition_list._serialize_json(
                 value["value_conditions"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: CommandParameter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CommandParameter:
+def _deserialize_json(data: dict) -> CommandParameter:
     out: CommandParameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -77,26 +77,26 @@ def deserialize_json(data: dict) -> CommandParameter:
     if data.get("type") is not None:
         import capo_iot.types.command_parameter_type
 
-        out["type"] = capo_iot.types.command_parameter_type.deserialize_json(
+        out["type"] = capo_iot.types.command_parameter_type._deserialize_json(
             data["type"]
         )
     if data.get("value") is not None:
         import capo_iot.types.command_parameter_value
 
-        out["value"] = capo_iot.types.command_parameter_value.deserialize_json(
+        out["value"] = capo_iot.types.command_parameter_value._deserialize_json(
             data["value"]
         )
     if data.get("defaultValue") is not None:
         import capo_iot.types.command_parameter_value
 
-        out["default_value"] = capo_iot.types.command_parameter_value.deserialize_json(
+        out["default_value"] = capo_iot.types.command_parameter_value._deserialize_json(
             data["defaultValue"]
         )
     if data.get("valueConditions") is not None:
         import capo_iot.types.command_parameter_value_condition_list
 
         out["value_conditions"] = (
-            capo_iot.types.command_parameter_value_condition_list.deserialize_json(
+            capo_iot.types.command_parameter_value_condition_list._deserialize_json(
                 data["valueConditions"]
             )
         )

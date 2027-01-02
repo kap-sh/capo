@@ -11,7 +11,7 @@ EnvironmentParameters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EnvironmentParameters:
+def _deserialize_aws_json_1_1(data: list) -> EnvironmentParameters:
     import capo_sagemaker.types.environment_parameter
 
     out: EnvironmentParameters = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> EnvironmentParameters:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.environment_parameter.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.environment_parameter._deserialize_aws_json_1_1(item)
         )
     return out

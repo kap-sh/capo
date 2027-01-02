@@ -27,7 +27,7 @@ class AdminAccountDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdminAccountDetails:
+def _deserialize_json(data: dict) -> AdminAccountDetails:
     out: AdminAccountDetails = {}  # type: ignore[typeddict-item]
     if data.get("adminAccount") is not None:
         out["admin_account"] = data["adminAccount"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AdminAccountDetails:
         import capo_network_security_manager.types.admin_scope
 
         out["admin_scope"] = (
-            capo_network_security_manager.types.admin_scope.deserialize_json(
+            capo_network_security_manager.types.admin_scope._deserialize_json(
                 data["adminScope"]
             )
         )
@@ -49,20 +49,20 @@ def deserialize_json(data: dict) -> AdminAccountDetails:
         import capo_network_security_manager.types.admin_account_status
 
         out["status"] = (
-            capo_network_security_manager.types.admin_account_status.deserialize_json(
+            capo_network_security_manager.types.admin_account_status._deserialize_json(
                 data["status"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AdminAccountDetails) -> dict[str, Any]:
+def _redact_sensitive(value: AdminAccountDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_scope" in value:
         import capo_network_security_manager.types.admin_scope
 
         out["admin_scope"] = (
-            capo_network_security_manager.types.admin_scope.redact_sensitive(
+            capo_network_security_manager.types.admin_scope._redact_sensitive(
                 value["admin_scope"]
             )
         )

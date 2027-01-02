@@ -19,13 +19,13 @@ class ListQueryExecutionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQueryExecutionsOutput:
+def _deserialize_json(data: dict) -> ListQueryExecutionsOutput:
     out: ListQueryExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutionIds") is not None:
         import capo_athena.types.query_execution_id_list
 
         out["query_execution_ids"] = (
-            capo_athena.types.query_execution_id_list.deserialize_json(
+            capo_athena.types.query_execution_id_list._deserialize_json(
                 data["QueryExecutionIds"]
             )
         )

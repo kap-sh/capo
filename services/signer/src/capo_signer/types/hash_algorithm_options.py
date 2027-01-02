@@ -17,12 +17,12 @@ class HashAlgorithmOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HashAlgorithmOptions:
+def _deserialize_json(data: dict) -> HashAlgorithmOptions:
     out: HashAlgorithmOptions = {}  # type: ignore[typeddict-item]
     if data.get("allowedValues") is not None:
         import capo_signer.types.hash_algorithms
 
-        out["allowed_values"] = capo_signer.types.hash_algorithms.deserialize_json(
+        out["allowed_values"] = capo_signer.types.hash_algorithms._deserialize_json(
             data["allowedValues"]
         )
     else:
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> HashAlgorithmOptions:
     if data.get("defaultValue") is not None:
         import capo_signer.types.hash_algorithm
 
-        out["default_value"] = capo_signer.types.hash_algorithm.deserialize_json(
+        out["default_value"] = capo_signer.types.hash_algorithm._deserialize_json(
             data["defaultValue"]
         )
     else:

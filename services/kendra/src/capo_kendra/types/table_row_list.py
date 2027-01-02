@@ -9,12 +9,12 @@ TableRowList: TypeAlias = list["capo_kendra.types.table_row.TableRow"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TableRowList:
+def _deserialize_aws_json_1_1(data: list) -> TableRowList:
     import capo_kendra.types.table_row
 
     out: TableRowList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kendra.types.table_row.deserialize_aws_json_1_1(item))
+        out.append(capo_kendra.types.table_row._deserialize_aws_json_1_1(item))
     return out

@@ -17,7 +17,7 @@ class DeleteIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIntegrationRequest) -> dict:
+def _serialize_json(value: DeleteIntegrationRequest) -> dict:
     out: dict = {}
     out["Uri"] = value["uri"]
     return out

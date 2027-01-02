@@ -43,7 +43,7 @@ class UpdateMLTransformRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMLTransformRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMLTransformRequest) -> dict:
     out: dict = {}
     out["TransformId"] = value["transform_id"]
     if "name" in value:
@@ -53,8 +53,10 @@ def serialize_aws_json_1_1(value: UpdateMLTransformRequest) -> dict:
     if "parameters" in value:
         import capo_glue.types.transform_parameters
 
-        out["Parameters"] = capo_glue.types.transform_parameters.serialize_aws_json_1_1(
-            value["parameters"]
+        out["Parameters"] = (
+            capo_glue.types.transform_parameters._serialize_aws_json_1_1(
+                value["parameters"]
+            )
         )
     if "role" in value:
         out["Role"] = value["role"]
@@ -73,7 +75,7 @@ def serialize_aws_json_1_1(value: UpdateMLTransformRequest) -> dict:
     if "worker_type" in value:
         import capo_glue.types.worker_type
 
-        out["WorkerType"] = capo_glue.types.worker_type.serialize_aws_json_1_1(
+        out["WorkerType"] = capo_glue.types.worker_type._serialize_aws_json_1_1(
             value["worker_type"]
         )
     if "number_of_workers" in value:

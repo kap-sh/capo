@@ -28,7 +28,7 @@ class DescribeKnowledgeBasePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeKnowledgeBasePermissionsResponse:
+def _deserialize_json(data: dict) -> DescribeKnowledgeBasePermissionsResponse:
     out: DescribeKnowledgeBasePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseArn") is not None:
         out["knowledge_base_arn"] = data["KnowledgeBaseArn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DescribeKnowledgeBasePermissionsResponse:
         import capo_quicksight.types.resource_permission_list
 
         out["permissions"] = (
-            capo_quicksight.types.resource_permission_list.deserialize_json(
+            capo_quicksight.types.resource_permission_list._deserialize_json(
                 data["Permissions"]
             )
         )

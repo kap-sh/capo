@@ -14,19 +14,19 @@ class WorkspaceThemeImages(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceThemeImages) -> dict:
+def _serialize_json(value: WorkspaceThemeImages) -> dict:
     out: dict = {}
     if "logo" in value:
         import capo_connect.types.images_logo
 
-        out["Logo"] = capo_connect.types.images_logo.serialize_json(value["logo"])
+        out["Logo"] = capo_connect.types.images_logo._serialize_json(value["logo"])
     return out
 
 
-def deserialize_json(data: dict) -> WorkspaceThemeImages:
+def _deserialize_json(data: dict) -> WorkspaceThemeImages:
     out: WorkspaceThemeImages = {}  # type: ignore[typeddict-item]
     if data.get("Logo") is not None:
         import capo_connect.types.images_logo
 
-        out["logo"] = capo_connect.types.images_logo.deserialize_json(data["Logo"])
+        out["logo"] = capo_connect.types.images_logo._deserialize_json(data["Logo"])
     return out

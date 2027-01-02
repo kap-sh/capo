@@ -24,7 +24,7 @@ class BatchDeleteTableVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteTableVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchDeleteTableVersionRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: BatchDeleteTableVersionRequest) -> dict:
     import capo_glue.types.batch_delete_table_version_list
 
     out["VersionIds"] = (
-        capo_glue.types.batch_delete_table_version_list.serialize_aws_json_1_1(
+        capo_glue.types.batch_delete_table_version_list._serialize_aws_json_1_1(
             value["version_ids"]
         )
     )

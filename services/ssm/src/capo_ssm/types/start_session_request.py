@@ -25,7 +25,7 @@ class StartSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartSessionRequest) -> dict:
     out: dict = {}
     out["Target"] = value["target"]
     if "document_name" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: StartSessionRequest) -> dict:
         import capo_ssm.types.session_manager_parameters
 
         out["Parameters"] = (
-            capo_ssm.types.session_manager_parameters.serialize_aws_json_1_1(
+            capo_ssm.types.session_manager_parameters._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )

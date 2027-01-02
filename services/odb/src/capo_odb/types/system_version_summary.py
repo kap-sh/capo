@@ -18,7 +18,7 @@ class SystemVersionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SystemVersionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> SystemVersionSummary:
     out: SystemVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("giVersion") is not None:
         out["gi_version"] = data["giVersion"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> SystemVersionSummary:
     if data.get("systemVersions") is not None:
         import capo_odb.types.string_list
 
-        out["system_versions"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["system_versions"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["systemVersions"]
         )
     return out

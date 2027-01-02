@@ -10,18 +10,18 @@ DeploymentPriority: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentPriority) -> str:
+def _serialize_aws_json_1_1(value: DeploymentPriority) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DeploymentPriority:
+def _deserialize_aws_json_1_1(data: str) -> DeploymentPriority:
     return cast(DeploymentPriority, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentPriority) -> str:
+def _serialize_cbor(value: DeploymentPriority) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> DeploymentPriority:
+def _deserialize_cbor(data: str) -> DeploymentPriority:
     return cast(DeploymentPriority, data)

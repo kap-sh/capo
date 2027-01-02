@@ -53,7 +53,7 @@ class TargetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TargetSummary:
+def _deserialize_json(data: dict) -> TargetSummary:
     out: TargetSummary = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:
         out["target_id"] = data["targetId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> TargetSummary:
         import capo_bedrock_agentcore_control.types.target_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.target_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.target_status._deserialize_json(
                 data["status"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> TargetSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> TargetSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> TargetSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_synchronized_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastSynchronizedAt"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> TargetSummary:
         import capo_bedrock_agentcore_control.types.authorization_data
 
         out["authorization_data"] = (
-            capo_bedrock_agentcore_control.types.authorization_data.deserialize_json(
+            capo_bedrock_agentcore_control.types.authorization_data._deserialize_json(
                 data["authorizationData"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> TargetSummary:
         import capo_bedrock_agentcore_control.types.target_type
 
         out["target_type"] = (
-            capo_bedrock_agentcore_control.types.target_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.target_type._deserialize_json(
                 data["targetType"]
             )
         )
@@ -133,14 +133,14 @@ def deserialize_json(data: dict) -> TargetSummary:
         import capo_bedrock_agentcore_control.types.listing_mode
 
         out["listing_mode"] = (
-            capo_bedrock_agentcore_control.types.listing_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.listing_mode._deserialize_json(
                 data["listingMode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TargetSummary) -> dict[str, Any]:
+def _redact_sensitive(value: TargetSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

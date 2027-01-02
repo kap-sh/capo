@@ -25,7 +25,7 @@ class UpdateCampaignRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCampaignRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateCampaignRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -34,21 +34,21 @@ def serialize_aws_json_1_0(value: UpdateCampaignRequest) -> dict:
         import capo_iotfleetwise.types.data_extra_dimension_node_path_list
 
         out["dataExtraDimensions"] = (
-            capo_iotfleetwise.types.data_extra_dimension_node_path_list.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.data_extra_dimension_node_path_list._serialize_aws_json_1_0(
                 value["data_extra_dimensions"]
             )
         )
     import capo_iotfleetwise.types.update_campaign_action
 
     out["action"] = (
-        capo_iotfleetwise.types.update_campaign_action.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.update_campaign_action._serialize_aws_json_1_0(
             value["action"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateCampaignRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCampaignRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_extra_dimensions" in value:
         out["data_extra_dimensions"] = "*** Sensitive Data Redacted ***"

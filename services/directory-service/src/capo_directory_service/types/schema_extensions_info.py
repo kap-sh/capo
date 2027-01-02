@@ -11,7 +11,7 @@ SchemaExtensionsInfo: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SchemaExtensionsInfo:
+def _deserialize_aws_json_1_1(data: list) -> SchemaExtensionsInfo:
     import capo_directory_service.types.schema_extension_info
 
     out: SchemaExtensionsInfo = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SchemaExtensionsInfo:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.schema_extension_info.deserialize_aws_json_1_1(
+            capo_directory_service.types.schema_extension_info._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> SchemaExtensionsInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SchemaExtensionsInfo:
+def _deserialize_cbor(data: list) -> SchemaExtensionsInfo:
     import capo_directory_service.types.schema_extension_info
 
     out: SchemaExtensionsInfo = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> SchemaExtensionsInfo:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.schema_extension_info.deserialize_cbor(item)
+            capo_directory_service.types.schema_extension_info._deserialize_cbor(item)
         )
     return out

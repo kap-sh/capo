@@ -16,7 +16,7 @@ class LocationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LocationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LocationConfiguration) -> dict:
     out: dict = {}
     if "location" in value:
         out["Location"] = value["location"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: LocationConfiguration) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LocationConfiguration) -> dict:
+def _serialize_cbor(value: LocationConfiguration) -> dict:
     out: dict = {}
     if "location" in value:
         out["Location"] = value["location"]

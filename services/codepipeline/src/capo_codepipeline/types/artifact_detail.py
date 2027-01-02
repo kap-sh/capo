@@ -17,7 +17,7 @@ class ArtifactDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ArtifactDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ArtifactDetail:
     out: ArtifactDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactDetail:
         import capo_codepipeline.types.s3_location
 
         out["s3location"] = (
-            capo_codepipeline.types.s3_location.deserialize_aws_json_1_1(
+            capo_codepipeline.types.s3_location._deserialize_aws_json_1_1(
                 data["s3location"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ArtifactDetail:
+def _deserialize_cbor(data: dict) -> ArtifactDetail:
     out: ArtifactDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("s3location") is not None:
         import capo_codepipeline.types.s3_location
 
-        out["s3location"] = capo_codepipeline.types.s3_location.deserialize_cbor(
+        out["s3location"] = capo_codepipeline.types.s3_location._deserialize_cbor(
             data["s3location"]
         )
     return out

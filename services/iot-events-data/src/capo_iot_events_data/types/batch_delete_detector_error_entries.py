@@ -11,7 +11,7 @@ BatchDeleteDetectorErrorEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeleteDetectorErrorEntries:
+def _deserialize_json(data: list) -> BatchDeleteDetectorErrorEntries:
     import capo_iot_events_data.types.batch_delete_detector_error_entry
 
     out: BatchDeleteDetectorErrorEntries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchDeleteDetectorErrorEntries:
         if item is None:
             continue
         out.append(
-            capo_iot_events_data.types.batch_delete_detector_error_entry.deserialize_json(
+            capo_iot_events_data.types.batch_delete_detector_error_entry._deserialize_json(
                 item
             )
         )

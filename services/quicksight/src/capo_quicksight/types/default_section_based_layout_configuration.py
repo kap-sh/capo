@@ -16,25 +16,25 @@ class DefaultSectionBasedLayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultSectionBasedLayoutConfiguration) -> dict:
+def _serialize_json(value: DefaultSectionBasedLayoutConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.section_based_layout_canvas_size_options
 
     out["CanvasSizeOptions"] = (
-        capo_quicksight.types.section_based_layout_canvas_size_options.serialize_json(
+        capo_quicksight.types.section_based_layout_canvas_size_options._serialize_json(
             value["canvas_size_options"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DefaultSectionBasedLayoutConfiguration:
+def _deserialize_json(data: dict) -> DefaultSectionBasedLayoutConfiguration:
     out: DefaultSectionBasedLayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CanvasSizeOptions") is not None:
         import capo_quicksight.types.section_based_layout_canvas_size_options
 
         out["canvas_size_options"] = (
-            capo_quicksight.types.section_based_layout_canvas_size_options.deserialize_json(
+            capo_quicksight.types.section_based_layout_canvas_size_options._deserialize_json(
                 data["CanvasSizeOptions"]
             )
         )

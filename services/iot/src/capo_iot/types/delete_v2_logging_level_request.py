@@ -17,6 +17,6 @@ class DeleteV2LoggingLevelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteV2LoggingLevelRequest) -> dict:
+def _serialize_json(value: DeleteV2LoggingLevelRequest) -> dict:
     out: dict = {}
     return out

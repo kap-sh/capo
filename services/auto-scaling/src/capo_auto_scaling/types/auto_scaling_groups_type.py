@@ -21,14 +21,14 @@ class AutoScalingGroupsType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AutoScalingGroupsType:
+def _deserialize_query(el: Element) -> AutoScalingGroupsType:
     out: AutoScalingGroupsType = {}  # type: ignore[typeddict-item]
     child_auto_scaling_groups = el.find("AutoScalingGroups")
     if child_auto_scaling_groups is not None:
         import capo_auto_scaling.types.auto_scaling_groups
 
         out["auto_scaling_groups"] = (
-            capo_auto_scaling.types.auto_scaling_groups.deserialize_query(
+            capo_auto_scaling.types.auto_scaling_groups._deserialize_query(
                 child_auto_scaling_groups
             )
         )

@@ -11,5 +11,5 @@ ResourceSubStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ResourceSubStatus:
+def _deserialize_cbor(data: str) -> ResourceSubStatus:
     return cast(ResourceSubStatus, data)

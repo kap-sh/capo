@@ -39,7 +39,7 @@ class ReplicationSubnetGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplicationSubnetGroup:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationSubnetGroup:
     out: ReplicationSubnetGroup = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationSubnetGroupIdentifier") is not None:
         out["replication_subnet_group_identifier"] = data[
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationSubnetGroup:
         import capo_database_migration_service.types.subnet_list
 
         out["subnets"] = (
-            capo_database_migration_service.types.subnet_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.subnet_list._deserialize_aws_json_1_1(
                 data["Subnets"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationSubnetGroup:
         import capo_database_migration_service.types.string_list
 
         out["supported_network_types"] = (
-            capo_database_migration_service.types.string_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.string_list._deserialize_aws_json_1_1(
                 data["SupportedNetworkTypes"]
             )
         )

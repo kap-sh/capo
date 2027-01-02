@@ -10,5 +10,5 @@ SSEType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SSEType:
+def _deserialize_json(data: str) -> SSEType:
     return cast(SSEType, data)

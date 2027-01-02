@@ -43,63 +43,63 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_rds_data.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_rds_data.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_rds_data.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_rds_data.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "DatabaseErrorException":
-            raise capo_rds_data.errors.database_error_exception.DatabaseErrorException.from_json(
+            raise capo_rds_data.errors.database_error_exception.DatabaseErrorException._from_json(
                 data, message, response=response
             )
         case "DatabaseNotFoundException":
-            raise capo_rds_data.errors.database_not_found_exception.DatabaseNotFoundException.from_json(
+            raise capo_rds_data.errors.database_not_found_exception.DatabaseNotFoundException._from_json(
                 data, message, response=response
             )
         case "DatabaseUnavailableException":
-            raise capo_rds_data.errors.database_unavailable_exception.DatabaseUnavailableException.from_json(
+            raise capo_rds_data.errors.database_unavailable_exception.DatabaseUnavailableException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_rds_data.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_rds_data.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "HttpEndpointNotEnabledException":
-            raise capo_rds_data.errors.http_endpoint_not_enabled_exception.HttpEndpointNotEnabledException.from_json(
+            raise capo_rds_data.errors.http_endpoint_not_enabled_exception.HttpEndpointNotEnabledException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_rds_data.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_rds_data.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "InvalidResourceStateException":
-            raise capo_rds_data.errors.invalid_resource_state_exception.InvalidResourceStateException.from_json(
+            raise capo_rds_data.errors.invalid_resource_state_exception.InvalidResourceStateException._from_json(
                 data, message, response=response
             )
         case "InvalidSecretException":
-            raise capo_rds_data.errors.invalid_secret_exception.InvalidSecretException.from_json(
+            raise capo_rds_data.errors.invalid_secret_exception.InvalidSecretException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_rds_data.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_rds_data.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "SecretsErrorException":
-            raise capo_rds_data.errors.secrets_error_exception.SecretsErrorException.from_json(
+            raise capo_rds_data.errors.secrets_error_exception.SecretsErrorException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableError":
-            raise capo_rds_data.errors.service_unavailable_error.ServiceUnavailableError.from_json(
+            raise capo_rds_data.errors.service_unavailable_error.ServiceUnavailableError._from_json(
                 data, message, response=response
             )
         case "StatementTimeoutException":
-            raise capo_rds_data.errors.statement_timeout_exception.StatementTimeoutException.from_json(
+            raise capo_rds_data.errors.statement_timeout_exception.StatementTimeoutException._from_json(
                 data, message, response=response
             )
         case "TransactionNotFoundException":
-            raise capo_rds_data.errors.transaction_not_found_exception.TransactionNotFoundException.from_json(
+            raise capo_rds_data.errors.transaction_not_found_exception.TransactionNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -110,7 +110,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_rds_data.types.commit_transaction_response.CommitTransactionResponse:
     out: capo_rds_data.types.commit_transaction_response.CommitTransactionResponse = (
-        capo_rds_data.types.commit_transaction_response.deserialize_json(
+        capo_rds_data.types.commit_transaction_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -121,7 +121,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_rds_data.types.commit_transaction_response.CommitTransactionResponse:
     out: capo_rds_data.types.commit_transaction_response.CommitTransactionResponse = (
-        capo_rds_data.types.commit_transaction_response.deserialize_json(
+        capo_rds_data.types.commit_transaction_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -172,7 +172,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_rds_data.types.commit_transaction_request.serialize_json(input_),
+        capo_rds_data.types.commit_transaction_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

@@ -10,9 +10,9 @@ ScanResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanResourceType) -> str:
+def _serialize_json(value: ScanResourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ScanResourceType:
+def _deserialize_json(data: str) -> ScanResourceType:
     return cast(ScanResourceType, data)

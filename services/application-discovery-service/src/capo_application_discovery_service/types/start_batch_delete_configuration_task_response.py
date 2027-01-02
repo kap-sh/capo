@@ -14,7 +14,7 @@ class StartBatchDeleteConfigurationTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartBatchDeleteConfigurationTaskResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartBatchDeleteConfigurationTaskResponse:
     out: StartBatchDeleteConfigurationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]

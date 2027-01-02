@@ -19,13 +19,13 @@ class DescribeIpamByoasnResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeIpamByoasnResult:
+def _deserialize_ec2_query(el: Element) -> DescribeIpamByoasnResult:
     out: DescribeIpamByoasnResult = {}  # type: ignore[typeddict-item]
     child_byoasns = el.find("byoasnSet")
     if child_byoasns is not None:
         import capo_ec2.types.byoasn_set
 
-        out["byoasns"] = capo_ec2.types.byoasn_set.deserialize_ec2_query(child_byoasns)
+        out["byoasns"] = capo_ec2.types.byoasn_set._deserialize_ec2_query(child_byoasns)
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
         out["next_token"] = str(child_next_token.text or "")

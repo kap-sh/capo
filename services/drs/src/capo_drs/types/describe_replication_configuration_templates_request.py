@@ -24,13 +24,13 @@ class DescribeReplicationConfigurationTemplatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeReplicationConfigurationTemplatesRequest) -> dict:
+def _serialize_json(value: DescribeReplicationConfigurationTemplatesRequest) -> dict:
     out: dict = {}
     if "replication_configuration_template_i_ds" in value:
         import capo_drs.types.replication_configuration_template_i_ds
 
         out["replicationConfigurationTemplateIDs"] = (
-            capo_drs.types.replication_configuration_template_i_ds.serialize_json(
+            capo_drs.types.replication_configuration_template_i_ds._serialize_json(
                 value["replication_configuration_template_i_ds"]
             )
         )

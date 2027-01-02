@@ -13,7 +13,7 @@ class SageMakerAlgorithmRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SageMakerAlgorithmRecommendation:
+def _deserialize_json(data: dict) -> SageMakerAlgorithmRecommendation:
     out: SageMakerAlgorithmRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("recommendedBatchTransformInstanceType") is not None:
         out["recommended_batch_transform_instance_type"] = data[

@@ -34,7 +34,7 @@ class HealthCheck(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: HealthCheck, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -45,7 +45,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}HealthyThreshold", str(value["healthy_threshold"])))
 
 
-def deserialize_query(el: Element) -> HealthCheck:
+def _deserialize_query(el: Element) -> HealthCheck:
     out: HealthCheck = {}  # type: ignore[typeddict-item]
     child_target = el.find("Target")
     if child_target is not None:

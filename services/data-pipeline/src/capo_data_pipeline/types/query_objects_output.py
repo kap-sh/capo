@@ -20,12 +20,12 @@ class QueryObjectsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QueryObjectsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> QueryObjectsOutput:
     out: QueryObjectsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ids") is not None:
         import capo_data_pipeline.types.id_list
 
-        out["ids"] = capo_data_pipeline.types.id_list.deserialize_aws_json_1_1(
+        out["ids"] = capo_data_pipeline.types.id_list._deserialize_aws_json_1_1(
             data["ids"]
         )
     if data.get("marker") is not None:

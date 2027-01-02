@@ -7,9 +7,9 @@ DelegationAcknowledgment: TypeAlias = Literal["POLICY_AND_SCOPE_REVIEWED",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DelegationAcknowledgment) -> str:
+def _serialize_aws_json_1_0(value: DelegationAcknowledgment) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> DelegationAcknowledgment:
+def _deserialize_aws_json_1_0(data: str) -> DelegationAcknowledgment:
     return cast(DelegationAcknowledgment, data)

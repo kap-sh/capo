@@ -11,7 +11,7 @@ DataIngestionJobSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DataIngestionJobSummaries:
+def _deserialize_aws_json_1_0(data: list) -> DataIngestionJobSummaries:
     import capo_lookoutequipment.types.data_ingestion_job_summary
 
     out: DataIngestionJobSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> DataIngestionJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_lookoutequipment.types.data_ingestion_job_summary.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.data_ingestion_job_summary._deserialize_aws_json_1_0(
                 item
             )
         )

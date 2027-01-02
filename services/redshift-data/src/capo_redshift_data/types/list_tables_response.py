@@ -17,12 +17,12 @@ class ListTablesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTablesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTablesResponse:
     out: ListTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tables") is not None:
         import capo_redshift_data.types.table_list
 
-        out["tables"] = capo_redshift_data.types.table_list.deserialize_aws_json_1_1(
+        out["tables"] = capo_redshift_data.types.table_list._deserialize_aws_json_1_1(
             data["Tables"]
         )
     if data.get("NextToken") is not None:

@@ -11,12 +11,12 @@ DelegationStatusFilterList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DelegationStatusFilterList) -> list:
+def _serialize_aws_json_1_0(value: DelegationStatusFilterList) -> list:
     import capo_coda.types.delegation_status_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_coda.types.delegation_status_filter.serialize_aws_json_1_0(item)
+            capo_coda.types.delegation_status_filter._serialize_aws_json_1_0(item)
         )
     return out

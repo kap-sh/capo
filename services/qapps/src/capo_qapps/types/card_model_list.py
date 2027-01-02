@@ -9,12 +9,12 @@ CardModelList: TypeAlias = list["capo_qapps.types.card.Card"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CardModelList:
+def _deserialize_json(data: list) -> CardModelList:
     import capo_qapps.types.card
 
     out: CardModelList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qapps.types.card.deserialize_json(item))
+        out.append(capo_qapps.types.card._deserialize_json(item))
     return out

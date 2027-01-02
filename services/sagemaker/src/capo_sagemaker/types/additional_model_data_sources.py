@@ -11,20 +11,20 @@ AdditionalModelDataSources: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdditionalModelDataSources) -> list:
+def _serialize_aws_json_1_1(value: AdditionalModelDataSources) -> list:
     import capo_sagemaker.types.additional_model_data_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.additional_model_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.additional_model_data_source._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AdditionalModelDataSources:
+def _deserialize_aws_json_1_1(data: list) -> AdditionalModelDataSources:
     import capo_sagemaker.types.additional_model_data_source
 
     out: AdditionalModelDataSources = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> AdditionalModelDataSources:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.additional_model_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.additional_model_data_source._deserialize_aws_json_1_1(
                 item
             )
         )

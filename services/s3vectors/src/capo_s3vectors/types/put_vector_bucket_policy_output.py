@@ -8,6 +8,6 @@ class PutVectorBucketPolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutVectorBucketPolicyOutput:
+def _deserialize_json(data: dict) -> PutVectorBucketPolicyOutput:
     out: PutVectorBucketPolicyOutput = {}  # type: ignore[typeddict-item]
     return out

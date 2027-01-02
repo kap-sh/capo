@@ -44,7 +44,7 @@ class DescribeDatasetExportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDatasetExportJobResponse:
+def _deserialize_json(data: dict) -> DescribeDatasetExportJobResponse:
     out: DescribeDatasetExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> DescribeDatasetExportJobResponse:
         import capo_iotsitewise.types.dataset_export_job_status
 
         out["status"] = (
-            capo_iotsitewise.types.dataset_export_job_status.deserialize_json(
+            capo_iotsitewise.types.dataset_export_job_status._deserialize_json(
                 data["status"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> DescribeDatasetExportJobResponse:
     if data.get("startedAt") is not None:
         import capo_iotsitewise.types._prelude.timestamp
 
-        out["started_at"] = capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_iotsitewise.types._prelude.timestamp._deserialize_json(
             data["startedAt"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> DescribeDatasetExportJobResponse:
         import capo_iotsitewise.types._prelude.timestamp
 
         out["completed_at"] = (
-            capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+            capo_iotsitewise.types._prelude.timestamp._deserialize_json(
                 data["completedAt"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> DescribeDatasetExportJobResponse:
         import capo_iotsitewise.types.export_error_report_location
 
         out["error_report_location"] = (
-            capo_iotsitewise.types.export_error_report_location.deserialize_json(
+            capo_iotsitewise.types.export_error_report_location._deserialize_json(
                 data["errorReportLocation"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> DescribeDatasetExportJobResponse:
     if data.get("input") is not None:
         import capo_iotsitewise.types.processing_input
 
-        out["input"] = capo_iotsitewise.types.processing_input.deserialize_json(
+        out["input"] = capo_iotsitewise.types.processing_input._deserialize_json(
             data["input"]
         )
     else:

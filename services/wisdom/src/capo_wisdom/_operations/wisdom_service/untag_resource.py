@@ -31,7 +31,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceNotFoundException":
-            raise capo_wisdom.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_wisdom.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:

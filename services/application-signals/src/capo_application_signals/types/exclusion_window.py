@@ -30,18 +30,18 @@ class ExclusionWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExclusionWindow) -> dict:
+def _serialize_json(value: ExclusionWindow) -> dict:
     out: dict = {}
     import capo_application_signals.types.window
 
-    out["Window"] = capo_application_signals.types.window.serialize_json(
+    out["Window"] = capo_application_signals.types.window._serialize_json(
         value["window"]
     )
     if "start_time" in value:
         import capo_application_signals.types._prelude.timestamp
 
         out["StartTime"] = (
-            capo_application_signals.types._prelude.timestamp.serialize_json(
+            capo_application_signals.types._prelude.timestamp._serialize_json(
                 value["start_time"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: ExclusionWindow) -> dict:
         import capo_application_signals.types.recurrence_rule
 
         out["RecurrenceRule"] = (
-            capo_application_signals.types.recurrence_rule.serialize_json(
+            capo_application_signals.types.recurrence_rule._serialize_json(
                 value["recurrence_rule"]
             )
         )
@@ -58,12 +58,12 @@ def serialize_json(value: ExclusionWindow) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExclusionWindow:
+def _deserialize_json(data: dict) -> ExclusionWindow:
     out: ExclusionWindow = {}  # type: ignore[typeddict-item]
     if data.get("Window") is not None:
         import capo_application_signals.types.window
 
-        out["window"] = capo_application_signals.types.window.deserialize_json(
+        out["window"] = capo_application_signals.types.window._deserialize_json(
             data["Window"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ExclusionWindow:
         import capo_application_signals.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["StartTime"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> ExclusionWindow:
         import capo_application_signals.types.recurrence_rule
 
         out["recurrence_rule"] = (
-            capo_application_signals.types.recurrence_rule.deserialize_json(
+            capo_application_signals.types.recurrence_rule._deserialize_json(
                 data["RecurrenceRule"]
             )
         )

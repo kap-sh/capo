@@ -25,7 +25,7 @@ class CreateAccessGrantsLocationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateAccessGrantsLocationRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -34,4 +34,4 @@ def serialize_xml(
     if "tags" in value:
         import capo_s3_control.types.tag_list
 
-        capo_s3_control.types.tag_list.serialize_xml(value["tags"], el, "Tags")
+        capo_s3_control.types.tag_list._serialize_xml(value["tags"], el, "Tags")

@@ -11,20 +11,20 @@ RetrievedContextList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RetrievedContextList:
+def _deserialize_cbor(data: list) -> RetrievedContextList:
     import capo_context.types.retrieved_context
 
     out: RetrievedContextList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.retrieved_context.deserialize_cbor(item))
+        out.append(capo_context.types.retrieved_context._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: RetrievedContextList) -> list[Any]:
+def _redact_sensitive(value: RetrievedContextList) -> list[Any]:
     import capo_context.types.retrieved_context
 
     return [
-        capo_context.types.retrieved_context.redact_sensitive(item) for item in value
+        capo_context.types.retrieved_context._redact_sensitive(item) for item in value
     ]

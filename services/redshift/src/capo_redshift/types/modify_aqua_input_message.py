@@ -19,7 +19,7 @@ class ModifyAquaInputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyAquaInputMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -30,7 +30,7 @@ def serialize_query(
     if "aqua_configuration_status" in value:
         import capo_redshift.types.aqua_configuration_status
 
-        capo_redshift.types.aqua_configuration_status.serialize_query(
+        capo_redshift.types.aqua_configuration_status._serialize_query(
             value["aqua_configuration_status"],
             pairs,
             f"{key_prefix}AquaConfigurationStatus",

@@ -16,13 +16,13 @@ class EntitlementFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntitlementFilter) -> dict:
+def _serialize_json(value: EntitlementFilter) -> dict:
     out: dict = {}
     if "principal_role" in value:
         import capo_account_access.types.principal_role_entitlement_filter
 
         out["principalRole"] = (
-            capo_account_access.types.principal_role_entitlement_filter.serialize_json(
+            capo_account_access.types.principal_role_entitlement_filter._serialize_json(
                 value["principal_role"]
             )
         )

@@ -33,7 +33,7 @@ class DescribeScheduledInstancesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeScheduledInstancesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -42,7 +42,7 @@ def serialize_ec2_query(
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
     if "max_results" in value:
@@ -52,12 +52,12 @@ def serialize_ec2_query(
     if "scheduled_instance_ids" in value:
         import capo_ec2.types.scheduled_instance_id_request_set
 
-        capo_ec2.types.scheduled_instance_id_request_set.serialize_ec2_query(
+        capo_ec2.types.scheduled_instance_id_request_set._serialize_ec2_query(
             value["scheduled_instance_ids"], pairs, f"{key_prefix}ScheduledInstanceId"
         )
     if "slot_start_time_range" in value:
         import capo_ec2.types.slot_start_time_range_request
 
-        capo_ec2.types.slot_start_time_range_request.serialize_ec2_query(
+        capo_ec2.types.slot_start_time_range_request._serialize_ec2_query(
             value["slot_start_time_range"], pairs, f"{key_prefix}SlotStartTimeRange"
         )

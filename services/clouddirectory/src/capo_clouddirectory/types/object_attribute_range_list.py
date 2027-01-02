@@ -11,12 +11,12 @@ ObjectAttributeRangeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectAttributeRangeList) -> list:
+def _serialize_json(value: ObjectAttributeRangeList) -> list:
     import capo_clouddirectory.types.object_attribute_range
 
     out: list = []
     for item in value:
         out.append(
-            capo_clouddirectory.types.object_attribute_range.serialize_json(item)
+            capo_clouddirectory.types.object_attribute_range._serialize_json(item)
         )
     return out

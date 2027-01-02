@@ -17,7 +17,7 @@ class StreamClosedEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamClosedEvent:
+def _deserialize_json(data: dict) -> StreamClosedEvent:
     out: StreamClosedEvent = {}  # type: ignore[typeddict-item]
     if data.get("RequestCharacters") is not None:
         out["request_characters"] = data["RequestCharacters"]
@@ -26,10 +26,10 @@ def deserialize_json(data: dict) -> StreamClosedEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> StreamClosedEvent:
+def _deserialize_event_json(message: Message) -> StreamClosedEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: StreamClosedEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

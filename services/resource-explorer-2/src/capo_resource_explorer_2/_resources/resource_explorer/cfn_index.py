@@ -83,11 +83,11 @@ class CfnIndex:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.create_index_input
 
-            return capo_resource_explorer_2.types.create_index_input.redact_sensitive(
+            return capo_resource_explorer_2.types.create_index_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateIndex", redact_input=_redact_input),
         )
@@ -146,7 +146,7 @@ class CfnIndex:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateIndexType")
         )
         input_: capo_resource_explorer_2.types.update_index_type_input.UpdateIndexTypeInput = {
@@ -196,7 +196,7 @@ class CfnIndex:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIndex")
         )
         input_: capo_resource_explorer_2.types.delete_index_input.DeleteIndexInput = {
@@ -252,7 +252,7 @@ class CfnIndex:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIndexes")
         )
         input_: capo_resource_explorer_2.types.list_indexes_input.ListIndexesInput = {}
@@ -320,11 +320,11 @@ class AsyncCfnIndex:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.create_index_input
 
-            return capo_resource_explorer_2.types.create_index_input.redact_sensitive(
+            return capo_resource_explorer_2.types.create_index_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateIndex", redact_input=_redact_input),
         )
@@ -384,7 +384,7 @@ class AsyncCfnIndex:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateIndexType")
         )
         input_: capo_resource_explorer_2.types.update_index_type_input.UpdateIndexTypeInput = {
@@ -435,7 +435,7 @@ class AsyncCfnIndex:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIndex")
         )
         input_: capo_resource_explorer_2.types.delete_index_input.DeleteIndexInput = {
@@ -492,7 +492,7 @@ class AsyncCfnIndex:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIndexes")
         )
         input_: capo_resource_explorer_2.types.list_indexes_input.ListIndexesInput = {}

@@ -47,13 +47,13 @@ class UpdateAnalyticsDashboardContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAnalyticsDashboardContentRequest) -> dict:
+def _serialize_json(value: UpdateAnalyticsDashboardContentRequest) -> dict:
     out: dict = {}
     if "data_segments" in value:
         import capo_connect.types.analytics_data_segment_list
 
         out["DataSegments"] = (
-            capo_connect.types.analytics_data_segment_list.serialize_json(
+            capo_connect.types.analytics_data_segment_list._serialize_json(
                 value["data_segments"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: UpdateAnalyticsDashboardContentRequest) -> dict:
         import capo_connect.types.analytics_filter_search_criteria
 
         out["Filters"] = (
-            capo_connect.types.analytics_filter_search_criteria.serialize_json(
+            capo_connect.types.analytics_filter_search_criteria._serialize_json(
                 value["filters"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: UpdateAnalyticsDashboardContentRequest) -> dict:
         import capo_connect.types.analytics_filter_option_list
 
         out["FilterOptions"] = (
-            capo_connect.types.analytics_filter_option_list.serialize_json(
+            capo_connect.types.analytics_filter_option_list._serialize_json(
                 value["filter_options"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: UpdateAnalyticsDashboardContentRequest) -> dict:
         import capo_connect.types.analytics_dashboard_widget_list
 
         out["Widgets"] = (
-            capo_connect.types.analytics_dashboard_widget_list.serialize_json(
+            capo_connect.types.analytics_dashboard_widget_list._serialize_json(
                 value["widgets"]
             )
         )

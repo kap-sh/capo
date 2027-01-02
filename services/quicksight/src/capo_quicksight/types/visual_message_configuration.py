@@ -37,7 +37,7 @@ class VisualMessageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualMessageConfiguration) -> dict:
+def _serialize_json(value: VisualMessageConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     if "title" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: VisualMessageConfiguration) -> dict:
     if "title_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["TitleVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["TitleVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["title_visibility"]
         )
     if "description" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: VisualMessageConfiguration) -> dict:
     if "description_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["DescriptionVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["DescriptionVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["description_visibility"]
         )
     if "link_text" in value:
@@ -63,13 +63,13 @@ def serialize_json(value: VisualMessageConfiguration) -> dict:
     if "link_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["LinkVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["LinkVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["link_visibility"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VisualMessageConfiguration:
+def _deserialize_json(data: dict) -> VisualMessageConfiguration:
     out: VisualMessageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> VisualMessageConfiguration:
     if data.get("TitleVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["title_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["title_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["TitleVisibility"]
         )
     if data.get("Description") is not None:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> VisualMessageConfiguration:
         import capo_quicksight.types.visibility
 
         out["description_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["DescriptionVisibility"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> VisualMessageConfiguration:
     if data.get("LinkVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["link_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["link_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["LinkVisibility"]
         )
     return out

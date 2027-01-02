@@ -12,9 +12,9 @@ BulkJobStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BulkJobStatus) -> str:
+def _serialize_aws_json_1_0(value: BulkJobStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> BulkJobStatus:
+def _deserialize_aws_json_1_0(data: str) -> BulkJobStatus:
     return cast(BulkJobStatus, data)

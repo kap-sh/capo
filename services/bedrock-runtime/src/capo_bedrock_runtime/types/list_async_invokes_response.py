@@ -21,7 +21,7 @@ class ListAsyncInvokesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAsyncInvokesResponse:
+def _deserialize_json(data: dict) -> ListAsyncInvokesResponse:
     out: ListAsyncInvokesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -29,20 +29,20 @@ def deserialize_json(data: dict) -> ListAsyncInvokesResponse:
         import capo_bedrock_runtime.types.async_invoke_summaries
 
         out["async_invoke_summaries"] = (
-            capo_bedrock_runtime.types.async_invoke_summaries.deserialize_json(
+            capo_bedrock_runtime.types.async_invoke_summaries._deserialize_json(
                 data["asyncInvokeSummaries"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListAsyncInvokesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAsyncInvokesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "async_invoke_summaries" in value:
         import capo_bedrock_runtime.types.async_invoke_summaries
 
         out["async_invoke_summaries"] = (
-            capo_bedrock_runtime.types.async_invoke_summaries.redact_sensitive(
+            capo_bedrock_runtime.types.async_invoke_summaries._redact_sensitive(
                 value["async_invoke_summaries"]
             )
         )

@@ -13,7 +13,7 @@ class DataCollectionOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataCollectionOptions) -> dict:
+def _serialize_aws_json_1_0(value: DataCollectionOptions) -> dict:
     out: dict = {}
     if "is_diagnostics_events_enabled" in value:
         out["isDiagnosticsEventsEnabled"] = value["is_diagnostics_events_enabled"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_0(value: DataCollectionOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DataCollectionOptions:
+def _deserialize_aws_json_1_0(data: dict) -> DataCollectionOptions:
     out: DataCollectionOptions = {}  # type: ignore[typeddict-item]
     if data.get("isDiagnosticsEventsEnabled") is not None:
         out["is_diagnostics_events_enabled"] = data["isDiagnosticsEventsEnabled"]

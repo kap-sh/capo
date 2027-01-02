@@ -21,13 +21,13 @@ class ListServicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListServicesResponse:
+def _deserialize_json(data: dict) -> ListServicesResponse:
     out: ListServicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceSummaryList") is not None:
         import capo_migration_hub_refactor_spaces.types.service_summaries
 
         out["service_summary_list"] = (
-            capo_migration_hub_refactor_spaces.types.service_summaries.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.service_summaries._deserialize_json(
                 data["ServiceSummaryList"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListServicesResponse:
     return out
 
 
-def redact_sensitive(value: ListServicesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListServicesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_summary_list" in value:
         import capo_migration_hub_refactor_spaces.types.service_summaries
 
         out["service_summary_list"] = (
-            capo_migration_hub_refactor_spaces.types.service_summaries.redact_sensitive(
+            capo_migration_hub_refactor_spaces.types.service_summaries._redact_sensitive(
                 value["service_summary_list"]
             )
         )

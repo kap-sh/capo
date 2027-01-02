@@ -26,7 +26,7 @@ class InvestigationResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvestigationResource:
+def _deserialize_json(data: dict) -> InvestigationResource:
     out: InvestigationResource = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:
         out["uid"] = data["uid"]
@@ -36,25 +36,29 @@ def deserialize_json(data: dict) -> InvestigationResource:
         import capo_guardduty.types.investigation_resource_type
 
         out["resource_type"] = (
-            capo_guardduty.types.investigation_resource_type.deserialize_json(
+            capo_guardduty.types.investigation_resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
     if data.get("data") is not None:
         import capo_guardduty.types.investigation_resource_data
 
-        out["data"] = capo_guardduty.types.investigation_resource_data.deserialize_json(
-            data["data"]
+        out["data"] = (
+            capo_guardduty.types.investigation_resource_data._deserialize_json(
+                data["data"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: InvestigationResource) -> dict[str, Any]:
+def _redact_sensitive(value: InvestigationResource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         import capo_guardduty.types.investigation_resource_data
 
-        out["data"] = capo_guardduty.types.investigation_resource_data.redact_sensitive(
-            value["data"]
+        out["data"] = (
+            capo_guardduty.types.investigation_resource_data._redact_sensitive(
+                value["data"]
+            )
         )
     return out

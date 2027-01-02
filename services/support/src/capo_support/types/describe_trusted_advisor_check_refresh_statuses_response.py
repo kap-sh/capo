@@ -14,7 +14,7 @@ class DescribeTrustedAdvisorCheckRefreshStatusesResponse(TypedDict, closed=True)
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeTrustedAdvisorCheckRefreshStatusesResponse:
     out: DescribeTrustedAdvisorCheckRefreshStatusesResponse = {}  # type: ignore[typeddict-item]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(
         import capo_support.types.trusted_advisor_check_refresh_status_list
 
         out["statuses"] = (
-            capo_support.types.trusted_advisor_check_refresh_status_list.deserialize_aws_json_1_1(
+            capo_support.types.trusted_advisor_check_refresh_status_list._deserialize_aws_json_1_1(
                 data["statuses"]
             )
         )

@@ -16,13 +16,13 @@ class GetContentAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetContentAssociationResponse:
+def _deserialize_json(data: dict) -> GetContentAssociationResponse:
     out: GetContentAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("contentAssociation") is not None:
         import capo_qconnect.types.content_association_data
 
         out["content_association"] = (
-            capo_qconnect.types.content_association_data.deserialize_json(
+            capo_qconnect.types.content_association_data._deserialize_json(
                 data["contentAssociation"]
             )
         )

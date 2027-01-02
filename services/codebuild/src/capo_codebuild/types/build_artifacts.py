@@ -33,7 +33,7 @@ class BuildArtifacts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BuildArtifacts:
+def _deserialize_aws_json_1_1(data: dict) -> BuildArtifacts:
     out: BuildArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("location") is not None:
         out["location"] = data["location"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> BuildArtifacts:
         import capo_codebuild.types.bucket_owner_access
 
         out["bucket_owner_access"] = (
-            capo_codebuild.types.bucket_owner_access.deserialize_aws_json_1_1(
+            capo_codebuild.types.bucket_owner_access._deserialize_aws_json_1_1(
                 data["bucketOwnerAccess"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> BuildArtifacts:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BuildArtifacts:
+def _deserialize_cbor(data: dict) -> BuildArtifacts:
     out: BuildArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("location") is not None:
         out["location"] = data["location"]
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> BuildArtifacts:
         import capo_codebuild.types.bucket_owner_access
 
         out["bucket_owner_access"] = (
-            capo_codebuild.types.bucket_owner_access.deserialize_cbor(
+            capo_codebuild.types.bucket_owner_access._deserialize_cbor(
                 data["bucketOwnerAccess"]
             )
         )

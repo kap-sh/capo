@@ -16,7 +16,7 @@ class DisassociateResolverQueryLogConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateResolverQueryLogConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateResolverQueryLogConfigRequest) -> dict:
     out: dict = {}
     out["ResolverQueryLogConfigId"] = value["resolver_query_log_config_id"]
     out["ResourceId"] = value["resource_id"]

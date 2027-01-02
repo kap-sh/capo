@@ -41,7 +41,7 @@ class StackRefactorSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackRefactorSummary:
+def _deserialize_query(el: Element) -> StackRefactorSummary:
     out: StackRefactorSummary = {}  # type: ignore[typeddict-item]
     child_stack_refactor_id = el.find("StackRefactorId")
     if child_stack_refactor_id is not None:
@@ -54,7 +54,7 @@ def deserialize_query(el: Element) -> StackRefactorSummary:
         import capo_cloudformation.types.stack_refactor_execution_status
 
         out["execution_status"] = (
-            capo_cloudformation.types.stack_refactor_execution_status.deserialize_query(
+            capo_cloudformation.types.stack_refactor_execution_status._deserialize_query(
                 child_execution_status
             )
         )
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> StackRefactorSummary:
         import capo_cloudformation.types.stack_refactor_status
 
         out["status"] = (
-            capo_cloudformation.types.stack_refactor_status.deserialize_query(
+            capo_cloudformation.types.stack_refactor_status._deserialize_query(
                 child_status
             )
         )

@@ -17,12 +17,12 @@ class Image(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Image:
+def _deserialize_json(data: dict) -> Image:
     out: Image = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         import capo_quicksight.types.image_source
 
-        out["source"] = capo_quicksight.types.image_source.deserialize_json(
+        out["source"] = capo_quicksight.types.image_source._deserialize_json(
             data["Source"]
         )
     if data.get("GeneratedImageUrl") is not None:

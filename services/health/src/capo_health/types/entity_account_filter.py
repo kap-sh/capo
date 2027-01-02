@@ -27,7 +27,7 @@ class EntityAccountFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityAccountFilter) -> dict:
+def _serialize_aws_json_1_1(value: EntityAccountFilter) -> dict:
     out: dict = {}
     out["eventArn"] = value["event_arn"]
     if "aws_account_id" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: EntityAccountFilter) -> dict:
         import capo_health.types.entity_status_code_list
 
         out["statusCodes"] = (
-            capo_health.types.entity_status_code_list.serialize_aws_json_1_1(
+            capo_health.types.entity_status_code_list._serialize_aws_json_1_1(
                 value["status_codes"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: EntityAccountFilter) -> dict:
         import capo_health.types.affected_entities_for_organization_tag_filter
 
         out["tags"] = (
-            capo_health.types.affected_entities_for_organization_tag_filter.serialize_aws_json_1_1(
+            capo_health.types.affected_entities_for_organization_tag_filter._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: EntityAccountFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityAccountFilter) -> dict:
+def _serialize_cbor(value: EntityAccountFilter) -> dict:
     out: dict = {}
     out["eventArn"] = value["event_arn"]
     if "aws_account_id" in value:
@@ -60,14 +60,14 @@ def serialize_cbor(value: EntityAccountFilter) -> dict:
     if "status_codes" in value:
         import capo_health.types.entity_status_code_list
 
-        out["statusCodes"] = capo_health.types.entity_status_code_list.serialize_cbor(
+        out["statusCodes"] = capo_health.types.entity_status_code_list._serialize_cbor(
             value["status_codes"]
         )
     if "tags" in value:
         import capo_health.types.affected_entities_for_organization_tag_filter
 
         out["tags"] = (
-            capo_health.types.affected_entities_for_organization_tag_filter.serialize_cbor(
+            capo_health.types.affected_entities_for_organization_tag_filter._serialize_cbor(
                 value["tags"]
             )
         )

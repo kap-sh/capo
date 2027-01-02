@@ -14,22 +14,22 @@ class AclConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AclConfiguration) -> dict:
+def _serialize_json(value: AclConfiguration) -> dict:
     out: dict = {}
     import capo_athena.types.s3_acl_option
 
-    out["S3AclOption"] = capo_athena.types.s3_acl_option.serialize_json(
+    out["S3AclOption"] = capo_athena.types.s3_acl_option._serialize_json(
         value["s3_acl_option"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AclConfiguration:
+def _deserialize_json(data: dict) -> AclConfiguration:
     out: AclConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3AclOption") is not None:
         import capo_athena.types.s3_acl_option
 
-        out["s3_acl_option"] = capo_athena.types.s3_acl_option.deserialize_json(
+        out["s3_acl_option"] = capo_athena.types.s3_acl_option._deserialize_json(
             data["S3AclOption"]
         )
     else:

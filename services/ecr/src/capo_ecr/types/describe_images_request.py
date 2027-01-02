@@ -29,7 +29,7 @@ class DescribeImagesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImagesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeImagesRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: DescribeImagesRequest) -> dict:
     if "image_ids" in value:
         import capo_ecr.types.image_identifier_list
 
-        out["imageIds"] = capo_ecr.types.image_identifier_list.serialize_aws_json_1_1(
+        out["imageIds"] = capo_ecr.types.image_identifier_list._serialize_aws_json_1_1(
             value["image_ids"]
         )
     if "next_token" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: DescribeImagesRequest) -> dict:
     if "filter" in value:
         import capo_ecr.types.describe_images_filter
 
-        out["filter"] = capo_ecr.types.describe_images_filter.serialize_aws_json_1_1(
+        out["filter"] = capo_ecr.types.describe_images_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     return out

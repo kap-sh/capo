@@ -21,13 +21,13 @@ class AIRecommendationNodeLimit(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationNodeLimit) -> dict:
+def _serialize_aws_json_1_1(value: AIRecommendationNodeLimit) -> dict:
     out: dict = {}
     if "selector" in value:
         import capo_sagemaker.types.ai_recommendation_node_selector
 
         out["Selector"] = (
-            capo_sagemaker.types.ai_recommendation_node_selector.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_node_selector._serialize_aws_json_1_1(
                 value["selector"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: AIRecommendationNodeLimit) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationNodeLimit:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationNodeLimit:
     out: AIRecommendationNodeLimit = {}  # type: ignore[typeddict-item]
     if data.get("Selector") is not None:
         import capo_sagemaker.types.ai_recommendation_node_selector
 
         out["selector"] = (
-            capo_sagemaker.types.ai_recommendation_node_selector.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_node_selector._deserialize_aws_json_1_1(
                 data["Selector"]
             )
         )

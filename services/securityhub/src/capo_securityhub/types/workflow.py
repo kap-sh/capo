@@ -14,23 +14,23 @@ class Workflow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Workflow) -> dict:
+def _serialize_json(value: Workflow) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_securityhub.types.workflow_status
 
-        out["Status"] = capo_securityhub.types.workflow_status.serialize_json(
+        out["Status"] = capo_securityhub.types.workflow_status._serialize_json(
             value["status"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Workflow:
+def _deserialize_json(data: dict) -> Workflow:
     out: Workflow = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_securityhub.types.workflow_status
 
-        out["status"] = capo_securityhub.types.workflow_status.deserialize_json(
+        out["status"] = capo_securityhub.types.workflow_status._deserialize_json(
             data["Status"]
         )
     return out

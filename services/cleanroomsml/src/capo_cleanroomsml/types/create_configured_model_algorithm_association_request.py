@@ -33,7 +33,7 @@ class CreateConfiguredModelAlgorithmAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfiguredModelAlgorithmAssociationRequest) -> dict:
+def _serialize_json(value: CreateConfiguredModelAlgorithmAssociationRequest) -> dict:
     out: dict = {}
     out["configuredModelAlgorithmArn"] = value["configured_model_algorithm_arn"]
     out["name"] = value["name"]
@@ -43,12 +43,12 @@ def serialize_json(value: CreateConfiguredModelAlgorithmAssociationRequest) -> d
         import capo_cleanroomsml.types.privacy_configuration
 
         out["privacyConfiguration"] = (
-            capo_cleanroomsml.types.privacy_configuration.serialize_json(
+            capo_cleanroomsml.types.privacy_configuration._serialize_json(
                 value["privacy_configuration"]
             )
         )
     if "tags" in value:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._serialize_json(value["tags"])
     return out

@@ -44,36 +44,36 @@ class AwsEcrContainerAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcrContainerAggregation) -> dict:
+def _serialize_json(value: AwsEcrContainerAggregation) -> dict:
     out: dict = {}
     if "resource_ids" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["resourceIds"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["resourceIds"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["resource_ids"]
         )
     if "image_shas" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["imageShas"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["imageShas"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["image_shas"]
         )
     if "repositories" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["repositories"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["repositories"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["repositories"]
         )
     if "architectures" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["architectures"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["architectures"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["architectures"]
         )
     if "image_tags" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["imageTags"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["imageTags"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["image_tags"]
         )
     if "sort_order" in value:
@@ -83,13 +83,13 @@ def serialize_json(value: AwsEcrContainerAggregation) -> dict:
     if "last_in_use_at" in value:
         import capo_inspector2.types.date_filter_list
 
-        out["lastInUseAt"] = capo_inspector2.types.date_filter_list.serialize_json(
+        out["lastInUseAt"] = capo_inspector2.types.date_filter_list._serialize_json(
             value["last_in_use_at"]
         )
     if "in_use_count" in value:
         import capo_inspector2.types.number_filter_list
 
-        out["inUseCount"] = capo_inspector2.types.number_filter_list.serialize_json(
+        out["inUseCount"] = capo_inspector2.types.number_filter_list._serialize_json(
             value["in_use_count"]
         )
     return out

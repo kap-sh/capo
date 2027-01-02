@@ -11,7 +11,7 @@ Suggestions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Suggestions:
+def _deserialize_json(data: list) -> Suggestions:
     import capo_cloudsearch_domain.types.suggestion_match
 
     out: Suggestions = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> Suggestions:
         if item is None:
             continue
         out.append(
-            capo_cloudsearch_domain.types.suggestion_match.deserialize_json(item)
+            capo_cloudsearch_domain.types.suggestion_match._deserialize_json(item)
         )
     return out

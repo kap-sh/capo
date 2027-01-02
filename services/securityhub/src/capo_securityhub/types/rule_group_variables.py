@@ -21,13 +21,13 @@ class RuleGroupVariables(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupVariables) -> dict:
+def _serialize_json(value: RuleGroupVariables) -> dict:
     out: dict = {}
     if "ip_sets" in value:
         import capo_securityhub.types.rule_group_variables_ip_sets_details
 
         out["IpSets"] = (
-            capo_securityhub.types.rule_group_variables_ip_sets_details.serialize_json(
+            capo_securityhub.types.rule_group_variables_ip_sets_details._serialize_json(
                 value["ip_sets"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: RuleGroupVariables) -> dict:
         import capo_securityhub.types.rule_group_variables_port_sets_details
 
         out["PortSets"] = (
-            capo_securityhub.types.rule_group_variables_port_sets_details.serialize_json(
+            capo_securityhub.types.rule_group_variables_port_sets_details._serialize_json(
                 value["port_sets"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupVariables:
+def _deserialize_json(data: dict) -> RuleGroupVariables:
     out: RuleGroupVariables = {}  # type: ignore[typeddict-item]
     if data.get("IpSets") is not None:
         import capo_securityhub.types.rule_group_variables_ip_sets_details
 
         out["ip_sets"] = (
-            capo_securityhub.types.rule_group_variables_ip_sets_details.deserialize_json(
+            capo_securityhub.types.rule_group_variables_ip_sets_details._deserialize_json(
                 data["IpSets"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> RuleGroupVariables:
         import capo_securityhub.types.rule_group_variables_port_sets_details
 
         out["port_sets"] = (
-            capo_securityhub.types.rule_group_variables_port_sets_details.deserialize_json(
+            capo_securityhub.types.rule_group_variables_port_sets_details._deserialize_json(
                 data["PortSets"]
             )
         )

@@ -33,7 +33,7 @@ class CollaborationChangeRequestSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollaborationChangeRequestSummary:
+def _deserialize_json(data: dict) -> CollaborationChangeRequestSummary:
     out: CollaborationChangeRequestSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> CollaborationChangeRequestSummary:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> CollaborationChangeRequestSummary:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> CollaborationChangeRequestSummary:
     if data.get("status") is not None:
         import capo_cleanrooms.types.change_request_status
 
-        out["status"] = capo_cleanrooms.types.change_request_status.deserialize_json(
+        out["status"] = capo_cleanrooms.types.change_request_status._deserialize_json(
             data["status"]
         )
     else:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> CollaborationChangeRequestSummary:
     if data.get("changes") is not None:
         import capo_cleanrooms.types.change_list
 
-        out["changes"] = capo_cleanrooms.types.change_list.deserialize_json(
+        out["changes"] = capo_cleanrooms.types.change_list._deserialize_json(
             data["changes"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> CollaborationChangeRequestSummary:
     if data.get("approvals") is not None:
         import capo_cleanrooms.types.approval_statuses
 
-        out["approvals"] = capo_cleanrooms.types.approval_statuses.deserialize_json(
+        out["approvals"] = capo_cleanrooms.types.approval_statuses._deserialize_json(
             data["approvals"]
         )
     return out

@@ -19,12 +19,12 @@ class FaultRootCause(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FaultRootCause:
+def _deserialize_json(data: dict) -> FaultRootCause:
     out: FaultRootCause = {}  # type: ignore[typeddict-item]
     if data.get("Services") is not None:
         import capo_xray.types.fault_root_cause_services
 
-        out["services"] = capo_xray.types.fault_root_cause_services.deserialize_json(
+        out["services"] = capo_xray.types.fault_root_cause_services._deserialize_json(
             data["Services"]
         )
     if data.get("ClientImpacting") is not None:

@@ -30,7 +30,7 @@ class CreateIntegrationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIntegrationConfigurationRequest) -> dict:
+def _serialize_json(value: CreateIntegrationConfigurationRequest) -> dict:
     out: dict = {}
     out["IntegrationName"] = value["integration_name"]
     out["IntegrationTypeId"] = value["integration_type_id"]
@@ -38,32 +38,32 @@ def serialize_json(value: CreateIntegrationConfigurationRequest) -> dict:
         import capo_amplifygen3.types.resource_configuration
 
         out["ResourceConfiguration"] = (
-            capo_amplifygen3.types.resource_configuration.serialize_json(
+            capo_amplifygen3.types.resource_configuration._serialize_json(
                 value["resource_configuration"]
             )
         )
     if "tags" in value:
         import capo_amplifygen3.types.tag_map
 
-        out["Tags"] = capo_amplifygen3.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_amplifygen3.types.tag_map._serialize_json(value["tags"])
     if "environment_variables" in value:
         import capo_amplifygen3.types.integration_environment_variable_input_list
 
         out["EnvironmentVariables"] = (
-            capo_amplifygen3.types.integration_environment_variable_input_list.serialize_json(
+            capo_amplifygen3.types.integration_environment_variable_input_list._serialize_json(
                 value["environment_variables"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateIntegrationConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIntegrationConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         import capo_amplifygen3.types.integration_environment_variable_input_list
 
         out["environment_variables"] = (
-            capo_amplifygen3.types.integration_environment_variable_input_list.redact_sensitive(
+            capo_amplifygen3.types.integration_environment_variable_input_list._redact_sensitive(
                 value["environment_variables"]
             )
         )

@@ -16,19 +16,19 @@ class TimeRangeFilter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TimeRangeFilter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "start_time" in value:
         import capo_elasticache.types.t_stamp
 
-        capo_elasticache.types.t_stamp.serialize_query(
+        capo_elasticache.types.t_stamp._serialize_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_elasticache.types.t_stamp
 
-        capo_elasticache.types.t_stamp.serialize_query(
+        capo_elasticache.types.t_stamp._serialize_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )

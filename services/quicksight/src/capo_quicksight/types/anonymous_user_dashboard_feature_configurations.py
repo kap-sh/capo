@@ -16,13 +16,13 @@ class AnonymousUserDashboardFeatureConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnonymousUserDashboardFeatureConfigurations) -> dict:
+def _serialize_json(value: AnonymousUserDashboardFeatureConfigurations) -> dict:
     out: dict = {}
     if "shared_view" in value:
         import capo_quicksight.types.shared_view_configurations
 
         out["SharedView"] = (
-            capo_quicksight.types.shared_view_configurations.serialize_json(
+            capo_quicksight.types.shared_view_configurations._serialize_json(
                 value["shared_view"]
             )
         )

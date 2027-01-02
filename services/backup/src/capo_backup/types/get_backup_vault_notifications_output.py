@@ -31,7 +31,7 @@ class GetBackupVaultNotificationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBackupVaultNotificationsOutput:
+def _deserialize_json(data: dict) -> GetBackupVaultNotificationsOutput:
     out: GetBackupVaultNotificationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultName") is not None:
         out["backup_vault_name"] = data["BackupVaultName"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetBackupVaultNotificationsOutput:
         import capo_backup.types.backup_vault_events
 
         out["backup_vault_events"] = (
-            capo_backup.types.backup_vault_events.deserialize_json(
+            capo_backup.types.backup_vault_events._deserialize_json(
                 data["BackupVaultEvents"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetBackupVaultNotificationsOutput:
         import capo_backup.types.reports_in_s3_configuration
 
         out["reports_in_s3"] = (
-            capo_backup.types.reports_in_s3_configuration.deserialize_json(
+            capo_backup.types.reports_in_s3_configuration._deserialize_json(
                 data["ReportsInS3"]
             )
         )

@@ -18,7 +18,7 @@ class ImagePermissions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImagePermissions) -> dict:
+def _serialize_aws_json_1_1(value: ImagePermissions) -> dict:
     out: dict = {}
     if "allow_fleet" in value:
         out["allowFleet"] = value["allow_fleet"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ImagePermissions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImagePermissions:
+def _deserialize_aws_json_1_1(data: dict) -> ImagePermissions:
     out: ImagePermissions = {}  # type: ignore[typeddict-item]
     if data.get("allowFleet") is not None:
         out["allow_fleet"] = data["allowFleet"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImagePermissions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImagePermissions) -> dict:
+def _serialize_cbor(value: ImagePermissions) -> dict:
     out: dict = {}
     if "allow_fleet" in value:
         out["allowFleet"] = value["allow_fleet"]
@@ -46,7 +46,7 @@ def serialize_cbor(value: ImagePermissions) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ImagePermissions:
+def _deserialize_cbor(data: dict) -> ImagePermissions:
     out: ImagePermissions = {}  # type: ignore[typeddict-item]
     if data.get("allowFleet") is not None:
         out["allow_fleet"] = data["allowFleet"]

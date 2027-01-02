@@ -21,18 +21,18 @@ class CreateTargetDomainInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTargetDomainInput) -> dict:
+def _serialize_json(value: CreateTargetDomainInput) -> dict:
     out: dict = {}
     out["targetDomainName"] = value["target_domain_name"]
     import capo_continuum.types.domain_verification_method
 
     out["verificationMethod"] = (
-        capo_continuum.types.domain_verification_method.serialize_json(
+        capo_continuum.types.domain_verification_method._serialize_json(
             value["verification_method"]
         )
     )
     if "tags" in value:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_continuum.types.tag_map._serialize_json(value["tags"])
     return out

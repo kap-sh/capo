@@ -21,13 +21,13 @@ class ProjectCodeSecurityScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProjectCodeSecurityScanConfiguration:
+def _deserialize_json(data: dict) -> ProjectCodeSecurityScanConfiguration:
     out: ProjectCodeSecurityScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("periodicScanConfigurations") is not None:
         import capo_inspector2.types.project_periodic_scan_configuration_list
 
         out["periodic_scan_configurations"] = (
-            capo_inspector2.types.project_periodic_scan_configuration_list.deserialize_json(
+            capo_inspector2.types.project_periodic_scan_configuration_list._deserialize_json(
                 data["periodicScanConfigurations"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ProjectCodeSecurityScanConfiguration:
         import capo_inspector2.types.project_continuous_integration_scan_configuration_list
 
         out["continuous_integration_scan_configurations"] = (
-            capo_inspector2.types.project_continuous_integration_scan_configuration_list.deserialize_json(
+            capo_inspector2.types.project_continuous_integration_scan_configuration_list._deserialize_json(
                 data["continuousIntegrationScanConfigurations"]
             )
         )

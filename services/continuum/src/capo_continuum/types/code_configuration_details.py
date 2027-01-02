@@ -29,13 +29,13 @@ class CodeConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeConfigurationDetails:
+def _deserialize_json(data: dict) -> CodeConfigurationDetails:
     out: CodeConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("collectorDetails") is not None:
         import capo_continuum.types.collector_details
 
         out["collector_details"] = (
-            capo_continuum.types.collector_details.deserialize_json(
+            capo_continuum.types.collector_details._deserialize_json(
                 data["collectorDetails"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CodeConfigurationDetails:
         import capo_continuum.types.environment_source_configuration
 
         out["source_configuration"] = (
-            capo_continuum.types.environment_source_configuration.deserialize_json(
+            capo_continuum.types.environment_source_configuration._deserialize_json(
                 data["sourceConfiguration"]
             )
         )
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> CodeConfigurationDetails:
         import capo_continuum.types.environment_configuration
 
         out["environment_configuration"] = (
-            capo_continuum.types.environment_configuration.deserialize_json(
+            capo_continuum.types.environment_configuration._deserialize_json(
                 data["environmentConfiguration"]
             )
         )
     if data.get("latestScan") is not None:
         import capo_continuum.types.code_scan_summary
 
-        out["latest_scan"] = capo_continuum.types.code_scan_summary.deserialize_json(
+        out["latest_scan"] = capo_continuum.types.code_scan_summary._deserialize_json(
             data["latestScan"]
         )
     return out

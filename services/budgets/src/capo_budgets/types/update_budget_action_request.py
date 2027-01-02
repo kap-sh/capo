@@ -34,7 +34,7 @@ class UpdateBudgetActionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateBudgetActionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateBudgetActionRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     out["BudgetName"] = value["budget_name"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdateBudgetActionRequest) -> dict:
         import capo_budgets.types.notification_type
 
         out["NotificationType"] = (
-            capo_budgets.types.notification_type.serialize_aws_json_1_1(
+            capo_budgets.types.notification_type._serialize_aws_json_1_1(
                 value["notification_type"]
             )
         )
@@ -51,14 +51,14 @@ def serialize_aws_json_1_1(value: UpdateBudgetActionRequest) -> dict:
         import capo_budgets.types.action_threshold
 
         out["ActionThreshold"] = (
-            capo_budgets.types.action_threshold.serialize_aws_json_1_1(
+            capo_budgets.types.action_threshold._serialize_aws_json_1_1(
                 value["action_threshold"]
             )
         )
     if "definition" in value:
         import capo_budgets.types.definition
 
-        out["Definition"] = capo_budgets.types.definition.serialize_aws_json_1_1(
+        out["Definition"] = capo_budgets.types.definition._serialize_aws_json_1_1(
             value["definition"]
         )
     if "execution_role_arn" in value:
@@ -66,24 +66,26 @@ def serialize_aws_json_1_1(value: UpdateBudgetActionRequest) -> dict:
     if "approval_model" in value:
         import capo_budgets.types.approval_model
 
-        out["ApprovalModel"] = capo_budgets.types.approval_model.serialize_aws_json_1_1(
-            value["approval_model"]
+        out["ApprovalModel"] = (
+            capo_budgets.types.approval_model._serialize_aws_json_1_1(
+                value["approval_model"]
+            )
         )
     if "subscribers" in value:
         import capo_budgets.types.subscribers
 
-        out["Subscribers"] = capo_budgets.types.subscribers.serialize_aws_json_1_1(
+        out["Subscribers"] = capo_budgets.types.subscribers._serialize_aws_json_1_1(
             value["subscribers"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateBudgetActionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBudgetActionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subscribers" in value:
         import capo_budgets.types.subscribers
 
-        out["subscribers"] = capo_budgets.types.subscribers.redact_sensitive(
+        out["subscribers"] = capo_budgets.types.subscribers._redact_sensitive(
             value["subscribers"]
         )
     return out

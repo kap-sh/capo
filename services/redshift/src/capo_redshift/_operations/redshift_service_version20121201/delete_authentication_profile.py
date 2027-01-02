@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthenticationProfileNotFoundFault":
-            raise capo_redshift.errors.authentication_profile_not_found_fault.AuthenticationProfileNotFoundFault.from_query(
+            raise capo_redshift.errors.authentication_profile_not_found_fault.AuthenticationProfileNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidAuthenticationProfileRequestFault":
-            raise capo_redshift.errors.invalid_authentication_profile_request_fault.InvalidAuthenticationProfileRequestFault.from_query(
+            raise capo_redshift.errors.invalid_authentication_profile_request_fault.InvalidAuthenticationProfileRequestFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
 ) -> capo_redshift.types.delete_authentication_profile_result.DeleteAuthenticationProfileResult:
     root = fromstring(response.read())
     result = root.find("DeleteAuthenticationProfileResult")
-    out: capo_redshift.types.delete_authentication_profile_result.DeleteAuthenticationProfileResult = capo_redshift.types.delete_authentication_profile_result.deserialize_query(
+    out: capo_redshift.types.delete_authentication_profile_result.DeleteAuthenticationProfileResult = capo_redshift.types.delete_authentication_profile_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -62,7 +62,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.delete_authentication_profile_result.DeleteAuthenticationProfileResult:
     root = fromstring(await response.aread())
     result = root.find("DeleteAuthenticationProfileResult")
-    out: capo_redshift.types.delete_authentication_profile_result.DeleteAuthenticationProfileResult = capo_redshift.types.delete_authentication_profile_result.deserialize_query(
+    out: capo_redshift.types.delete_authentication_profile_result.DeleteAuthenticationProfileResult = capo_redshift.types.delete_authentication_profile_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteAuthenticationProfile"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.delete_authentication_profile_message.serialize_query(
+    capo_redshift.types.delete_authentication_profile_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

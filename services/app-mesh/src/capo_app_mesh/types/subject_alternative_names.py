@@ -16,23 +16,25 @@ class SubjectAlternativeNames(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubjectAlternativeNames) -> dict:
+def _serialize_json(value: SubjectAlternativeNames) -> dict:
     out: dict = {}
     import capo_app_mesh.types.subject_alternative_name_matchers
 
-    out["match"] = capo_app_mesh.types.subject_alternative_name_matchers.serialize_json(
-        value["match"]
+    out["match"] = (
+        capo_app_mesh.types.subject_alternative_name_matchers._serialize_json(
+            value["match"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SubjectAlternativeNames:
+def _deserialize_json(data: dict) -> SubjectAlternativeNames:
     out: SubjectAlternativeNames = {}  # type: ignore[typeddict-item]
     if data.get("match") is not None:
         import capo_app_mesh.types.subject_alternative_name_matchers
 
         out["match"] = (
-            capo_app_mesh.types.subject_alternative_name_matchers.deserialize_json(
+            capo_app_mesh.types.subject_alternative_name_matchers._deserialize_json(
                 data["match"]
             )
         )

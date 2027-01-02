@@ -28,7 +28,7 @@ class DirectSchemaChangePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectSchemaChangePolicy) -> dict:
+def _serialize_aws_json_1_1(value: DirectSchemaChangePolicy) -> dict:
     out: dict = {}
     if "enable_update_catalog" in value:
         out["EnableUpdateCatalog"] = value["enable_update_catalog"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: DirectSchemaChangePolicy) -> dict:
         import capo_glue.types.update_catalog_behavior
 
         out["UpdateBehavior"] = (
-            capo_glue.types.update_catalog_behavior.serialize_aws_json_1_1(
+            capo_glue.types.update_catalog_behavior._serialize_aws_json_1_1(
                 value["update_behavior"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: DirectSchemaChangePolicy) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DirectSchemaChangePolicy:
+def _deserialize_aws_json_1_1(data: dict) -> DirectSchemaChangePolicy:
     out: DirectSchemaChangePolicy = {}  # type: ignore[typeddict-item]
     if data.get("EnableUpdateCatalog") is not None:
         out["enable_update_catalog"] = data["EnableUpdateCatalog"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectSchemaChangePolicy:
         import capo_glue.types.update_catalog_behavior
 
         out["update_behavior"] = (
-            capo_glue.types.update_catalog_behavior.deserialize_aws_json_1_1(
+            capo_glue.types.update_catalog_behavior._deserialize_aws_json_1_1(
                 data["UpdateBehavior"]
             )
         )

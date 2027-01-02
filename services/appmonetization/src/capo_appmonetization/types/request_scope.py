@@ -10,5 +10,5 @@ RequestScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestScope) -> str:
+def _serialize_json(value: RequestScope) -> str:
     return value

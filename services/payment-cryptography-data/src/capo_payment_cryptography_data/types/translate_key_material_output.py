@@ -18,13 +18,13 @@ class TranslateKeyMaterialOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TranslateKeyMaterialOutput:
+def _deserialize_json(data: dict) -> TranslateKeyMaterialOutput:
     out: TranslateKeyMaterialOutput = {}  # type: ignore[typeddict-item]
     if data.get("WrappedKey") is not None:
         import capo_payment_cryptography_data.types.wrapped_working_key
 
         out["wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_working_key.deserialize_json(
+            capo_payment_cryptography_data.types.wrapped_working_key._deserialize_json(
                 data["WrappedKey"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> TranslateKeyMaterialOutput:
     return out
 
 
-def redact_sensitive(value: TranslateKeyMaterialOutput) -> dict[str, Any]:
+def _redact_sensitive(value: TranslateKeyMaterialOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key" in value:
         import capo_payment_cryptography_data.types.wrapped_working_key
 
         out["wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_working_key.redact_sensitive(
+            capo_payment_cryptography_data.types.wrapped_working_key._redact_sensitive(
                 value["wrapped_key"]
             )
         )

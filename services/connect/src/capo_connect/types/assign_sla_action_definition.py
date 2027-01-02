@@ -19,31 +19,31 @@ class AssignSlaActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssignSlaActionDefinition) -> dict:
+def _serialize_json(value: AssignSlaActionDefinition) -> dict:
     out: dict = {}
     import capo_connect.types.sla_assignment_type
 
-    out["SlaAssignmentType"] = capo_connect.types.sla_assignment_type.serialize_json(
+    out["SlaAssignmentType"] = capo_connect.types.sla_assignment_type._serialize_json(
         value["sla_assignment_type"]
     )
     if "case_sla_configuration" in value:
         import capo_connect.types.case_sla_configuration
 
         out["CaseSlaConfiguration"] = (
-            capo_connect.types.case_sla_configuration.serialize_json(
+            capo_connect.types.case_sla_configuration._serialize_json(
                 value["case_sla_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssignSlaActionDefinition:
+def _deserialize_json(data: dict) -> AssignSlaActionDefinition:
     out: AssignSlaActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("SlaAssignmentType") is not None:
         import capo_connect.types.sla_assignment_type
 
         out["sla_assignment_type"] = (
-            capo_connect.types.sla_assignment_type.deserialize_json(
+            capo_connect.types.sla_assignment_type._deserialize_json(
                 data["SlaAssignmentType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> AssignSlaActionDefinition:
         import capo_connect.types.case_sla_configuration
 
         out["case_sla_configuration"] = (
-            capo_connect.types.case_sla_configuration.deserialize_json(
+            capo_connect.types.case_sla_configuration._deserialize_json(
                 data["CaseSlaConfiguration"]
             )
         )

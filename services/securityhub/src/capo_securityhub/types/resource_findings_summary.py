@@ -24,7 +24,7 @@ class ResourceFindingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceFindingsSummary:
+def _deserialize_json(data: dict) -> ResourceFindingsSummary:
     out: ResourceFindingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("FindingType") is not None:
         out["finding_type"] = data["FindingType"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ResourceFindingsSummary:
         import capo_securityhub.types.resource_severity_breakdown
 
         out["severities"] = (
-            capo_securityhub.types.resource_severity_breakdown.deserialize_json(
+            capo_securityhub.types.resource_severity_breakdown._deserialize_json(
                 data["Severities"]
             )
         )

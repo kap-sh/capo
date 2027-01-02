@@ -8,6 +8,6 @@ class NoSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoSource) -> dict:
+def _serialize_json(value: NoSource) -> dict:
     out: dict = {}
     return out

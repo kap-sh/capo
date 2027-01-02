@@ -16,7 +16,7 @@ class DeleteClusterSchedulerConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteClusterSchedulerConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteClusterSchedulerConfigRequest) -> dict:
     out: dict = {}
     if "cluster_scheduler_config_id" in value:
         out["ClusterSchedulerConfigId"] = value["cluster_scheduler_config_id"]

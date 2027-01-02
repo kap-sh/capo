@@ -118,7 +118,7 @@ class CreateServiceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
@@ -129,21 +129,21 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.availability_zone_rebalancing
 
         out["availabilityZoneRebalancing"] = (
-            capo_ecs.types.availability_zone_rebalancing.serialize_aws_json_1_1(
+            capo_ecs.types.availability_zone_rebalancing._serialize_aws_json_1_1(
                 value["availability_zone_rebalancing"]
             )
         )
     if "load_balancers" in value:
         import capo_ecs.types.load_balancers
 
-        out["loadBalancers"] = capo_ecs.types.load_balancers.serialize_aws_json_1_1(
+        out["loadBalancers"] = capo_ecs.types.load_balancers._serialize_aws_json_1_1(
             value["load_balancers"]
         )
     if "service_registries" in value:
         import capo_ecs.types.service_registries
 
         out["serviceRegistries"] = (
-            capo_ecs.types.service_registries.serialize_aws_json_1_1(
+            capo_ecs.types.service_registries._serialize_aws_json_1_1(
                 value["service_registries"]
             )
         )
@@ -154,14 +154,14 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
     if "launch_type" in value:
         import capo_ecs.types.launch_type
 
-        out["launchType"] = capo_ecs.types.launch_type.serialize_aws_json_1_1(
+        out["launchType"] = capo_ecs.types.launch_type._serialize_aws_json_1_1(
             value["launch_type"]
         )
     if "capacity_provider_strategy" in value:
         import capo_ecs.types.capacity_provider_strategy
 
         out["capacityProviderStrategy"] = (
-            capo_ecs.types.capacity_provider_strategy.serialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_strategy._serialize_aws_json_1_1(
                 value["capacity_provider_strategy"]
             )
         )
@@ -173,7 +173,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.deployment_configuration
 
         out["deploymentConfiguration"] = (
-            capo_ecs.types.deployment_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.deployment_configuration._serialize_aws_json_1_1(
                 value["deployment_configuration"]
             )
         )
@@ -181,7 +181,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.placement_constraints
 
         out["placementConstraints"] = (
-            capo_ecs.types.placement_constraints.serialize_aws_json_1_1(
+            capo_ecs.types.placement_constraints._serialize_aws_json_1_1(
                 value["placement_constraints"]
             )
         )
@@ -189,7 +189,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.placement_strategies
 
         out["placementStrategy"] = (
-            capo_ecs.types.placement_strategies.serialize_aws_json_1_1(
+            capo_ecs.types.placement_strategies._serialize_aws_json_1_1(
                 value["placement_strategy"]
             )
         )
@@ -197,7 +197,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.network_configuration
 
         out["networkConfiguration"] = (
-            capo_ecs.types.network_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.network_configuration._serialize_aws_json_1_1(
                 value["network_configuration"]
             )
         )
@@ -209,7 +209,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.scheduling_strategy
 
         out["schedulingStrategy"] = (
-            capo_ecs.types.scheduling_strategy.serialize_aws_json_1_1(
+            capo_ecs.types.scheduling_strategy._serialize_aws_json_1_1(
                 value["scheduling_strategy"]
             )
         )
@@ -217,20 +217,20 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.deployment_controller
 
         out["deploymentController"] = (
-            capo_ecs.types.deployment_controller.serialize_aws_json_1_1(
+            capo_ecs.types.deployment_controller._serialize_aws_json_1_1(
                 value["deployment_controller"]
             )
         )
     if "tags" in value:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     if "enable_ecs_managed_tags" in value:
         out["enableECSManagedTags"] = value["enable_ecs_managed_tags"]
     if "propagate_tags" in value:
         import capo_ecs.types.propagate_tags
 
-        out["propagateTags"] = capo_ecs.types.propagate_tags.serialize_aws_json_1_1(
+        out["propagateTags"] = capo_ecs.types.propagate_tags._serialize_aws_json_1_1(
             value["propagate_tags"]
         )
     if "enable_execute_command" in value:
@@ -239,7 +239,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.service_connect_configuration
 
         out["serviceConnectConfiguration"] = (
-            capo_ecs.types.service_connect_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.service_connect_configuration._serialize_aws_json_1_1(
                 value["service_connect_configuration"]
             )
         )
@@ -247,7 +247,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.service_volume_configurations
 
         out["volumeConfigurations"] = (
-            capo_ecs.types.service_volume_configurations.serialize_aws_json_1_1(
+            capo_ecs.types.service_volume_configurations._serialize_aws_json_1_1(
                 value["volume_configurations"]
             )
         )
@@ -255,7 +255,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.vpc_lattice_configurations
 
         out["vpcLatticeConfigurations"] = (
-            capo_ecs.types.vpc_lattice_configurations.serialize_aws_json_1_1(
+            capo_ecs.types.vpc_lattice_configurations._serialize_aws_json_1_1(
                 value["vpc_lattice_configurations"]
             )
         )
@@ -263,7 +263,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.gateway_connector_list
 
         out["gatewayConnectors"] = (
-            capo_ecs.types.gateway_connector_list.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_list._serialize_aws_json_1_1(
                 value["gateway_connectors"]
             )
         )
@@ -271,7 +271,7 @@ def serialize_aws_json_1_1(value: CreateServiceRequest) -> dict:
         import capo_ecs.types.monitoring_configuration
 
         out["monitoring"] = (
-            capo_ecs.types.monitoring_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.monitoring_configuration._serialize_aws_json_1_1(
                 value["monitoring"]
             )
         )

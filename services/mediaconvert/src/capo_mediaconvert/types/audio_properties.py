@@ -31,7 +31,7 @@ class AudioProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AudioProperties:
+def _deserialize_json(data: dict) -> AudioProperties:
     out: AudioProperties = {}  # type: ignore[typeddict-item]
     if data.get("bitDepth") is not None:
         out["bit_depth"] = data["bitDepth"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AudioProperties:
     if data.get("frameRate") is not None:
         import capo_mediaconvert.types.frame_rate
 
-        out["frame_rate"] = capo_mediaconvert.types.frame_rate.deserialize_json(
+        out["frame_rate"] = capo_mediaconvert.types.frame_rate._deserialize_json(
             data["frameRate"]
         )
     if data.get("languageCode") is not None:

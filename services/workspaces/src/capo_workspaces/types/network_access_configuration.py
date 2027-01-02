@@ -18,7 +18,7 @@ class NetworkAccessConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NetworkAccessConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkAccessConfiguration:
     out: NetworkAccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EniPrivateIpAddress") is not None:
         out["eni_private_ip_address"] = data["EniPrivateIpAddress"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkAccessConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NetworkAccessConfiguration:
+def _deserialize_cbor(data: dict) -> NetworkAccessConfiguration:
     out: NetworkAccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EniPrivateIpAddress") is not None:
         out["eni_private_ip_address"] = data["EniPrivateIpAddress"]

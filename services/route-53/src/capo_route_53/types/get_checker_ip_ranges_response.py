@@ -16,14 +16,14 @@ class GetCheckerIpRangesResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetCheckerIpRangesResponse:
+def _deserialize_xml(el: Element) -> GetCheckerIpRangesResponse:
     out: GetCheckerIpRangesResponse = {}  # type: ignore[typeddict-item]
     child_checker_ip_ranges = el.find("CheckerIpRanges")
     if child_checker_ip_ranges is not None:
         import capo_route_53.types.checker_ip_ranges
 
         out["checker_ip_ranges"] = (
-            capo_route_53.types.checker_ip_ranges.deserialize_xml(
+            capo_route_53.types.checker_ip_ranges._deserialize_xml(
                 child_checker_ip_ranges
             )
         )

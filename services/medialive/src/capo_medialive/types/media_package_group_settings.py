@@ -21,38 +21,38 @@ class MediaPackageGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPackageGroupSettings) -> dict:
+def _serialize_json(value: MediaPackageGroupSettings) -> dict:
     out: dict = {}
     if "destination" in value:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.serialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._serialize_json(
             value["destination"]
         )
     if "mediapackage_v2_group_settings" in value:
         import capo_medialive.types.media_package_v2_group_settings
 
         out["mediapackageV2GroupSettings"] = (
-            capo_medialive.types.media_package_v2_group_settings.serialize_json(
+            capo_medialive.types.media_package_v2_group_settings._serialize_json(
                 value["mediapackage_v2_group_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MediaPackageGroupSettings:
+def _deserialize_json(data: dict) -> MediaPackageGroupSettings:
     out: MediaPackageGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("destination") is not None:
         import capo_medialive.types.output_location_ref
 
-        out["destination"] = capo_medialive.types.output_location_ref.deserialize_json(
+        out["destination"] = capo_medialive.types.output_location_ref._deserialize_json(
             data["destination"]
         )
     if data.get("mediapackageV2GroupSettings") is not None:
         import capo_medialive.types.media_package_v2_group_settings
 
         out["mediapackage_v2_group_settings"] = (
-            capo_medialive.types.media_package_v2_group_settings.deserialize_json(
+            capo_medialive.types.media_package_v2_group_settings._deserialize_json(
                 data["mediapackageV2GroupSettings"]
             )
         )

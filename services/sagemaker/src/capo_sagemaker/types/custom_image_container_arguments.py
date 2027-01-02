@@ -11,9 +11,9 @@ CustomImageContainerArguments: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomImageContainerArguments) -> list:
+def _serialize_aws_json_1_1(value: CustomImageContainerArguments) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> CustomImageContainerArguments:
+def _deserialize_aws_json_1_1(data: list) -> CustomImageContainerArguments:
     return [item for item in data if item is not None]

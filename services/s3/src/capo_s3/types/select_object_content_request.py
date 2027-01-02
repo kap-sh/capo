@@ -53,37 +53,39 @@ class SelectObjectContentRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: SelectObjectContentRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: SelectObjectContentRequest, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Expression").text = str(value["expression"])
     import capo_s3.types.expression_type
 
-    capo_s3.types.expression_type.serialize_xml(
+    capo_s3.types.expression_type._serialize_xml(
         value["expression_type"], el, "ExpressionType"
     )
     if "request_progress" in value:
         import capo_s3.types.request_progress
 
-        capo_s3.types.request_progress.serialize_xml(
+        capo_s3.types.request_progress._serialize_xml(
             value["request_progress"], el, "RequestProgress"
         )
     import capo_s3.types.input_serialization
 
-    capo_s3.types.input_serialization.serialize_xml(
+    capo_s3.types.input_serialization._serialize_xml(
         value["input_serialization"], el, "InputSerialization"
     )
     import capo_s3.types.output_serialization
 
-    capo_s3.types.output_serialization.serialize_xml(
+    capo_s3.types.output_serialization._serialize_xml(
         value["output_serialization"], el, "OutputSerialization"
     )
     if "scan_range" in value:
         import capo_s3.types.scan_range
 
-        capo_s3.types.scan_range.serialize_xml(value["scan_range"], el, "ScanRange")
+        capo_s3.types.scan_range._serialize_xml(value["scan_range"], el, "ScanRange")
 
 
-def redact_sensitive(value: SelectObjectContentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SelectObjectContentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sse_customer_key" in value:
         out["sse_customer_key"] = "*** Sensitive Data Redacted ***"

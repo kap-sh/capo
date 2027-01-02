@@ -13,5 +13,5 @@ BatchUpdateJobErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BatchUpdateJobErrorCode:
+def _deserialize_json(data: str) -> BatchUpdateJobErrorCode:
     return cast(BatchUpdateJobErrorCode, data)

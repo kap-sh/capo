@@ -11,9 +11,9 @@ BurninSubtitleAlignment: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurninSubtitleAlignment) -> str:
+def _serialize_json(value: BurninSubtitleAlignment) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BurninSubtitleAlignment:
+def _deserialize_json(data: str) -> BurninSubtitleAlignment:
     return cast(BurninSubtitleAlignment, data)

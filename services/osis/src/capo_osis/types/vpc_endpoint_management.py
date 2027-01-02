@@ -9,9 +9,9 @@ VpcEndpointManagement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcEndpointManagement) -> str:
+def _serialize_json(value: VpcEndpointManagement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VpcEndpointManagement:
+def _deserialize_json(data: str) -> VpcEndpointManagement:
     return cast(VpcEndpointManagement, data)

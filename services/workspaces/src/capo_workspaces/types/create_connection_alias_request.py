@@ -17,24 +17,24 @@ class CreateConnectionAliasRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConnectionAliasRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateConnectionAliasRequest) -> dict:
     out: dict = {}
     out["ConnectionString"] = value["connection_string"]
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateConnectionAliasRequest) -> dict:
+def _serialize_cbor(value: CreateConnectionAliasRequest) -> dict:
     out: dict = {}
     out["ConnectionString"] = value["connection_string"]
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_cbor(value["tags"])
     return out

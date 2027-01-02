@@ -25,7 +25,7 @@ class CreateSchemaMappingOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSchemaMappingOutput:
+def _deserialize_json(data: dict) -> CreateSchemaMappingOutput:
     out: CreateSchemaMappingOutput = {}  # type: ignore[typeddict-item]
     if data.get("schemaName") is not None:
         out["schema_name"] = data["schemaName"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CreateSchemaMappingOutput:
         import capo_entityresolution.types.schema_input_attributes
 
         out["mapped_input_fields"] = (
-            capo_entityresolution.types.schema_input_attributes.deserialize_json(
+            capo_entityresolution.types.schema_input_attributes._deserialize_json(
                 data["mappedInputFields"]
             )
         )

@@ -9,18 +9,18 @@ Events: TypeAlias = list["capo_lambda.types.event.Event"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Events:
+def _deserialize_json(data: list) -> Events:
     import capo_lambda.types.event
 
     out: Events = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda.types.event.deserialize_json(item))
+        out.append(capo_lambda.types.event._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: Events) -> list[Any]:
+def _redact_sensitive(value: Events) -> list[Any]:
     import capo_lambda.types.event
 
-    return [capo_lambda.types.event.redact_sensitive(item) for item in value]
+    return [capo_lambda.types.event._redact_sensitive(item) for item in value]

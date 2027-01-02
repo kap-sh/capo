@@ -17,12 +17,12 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceRequest) -> dict:
+def _serialize_json(value: UntagResourceRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_route53globalresolver.types.tag_keys
 
-    out["tagKeys"] = capo_route53globalresolver.types.tag_keys.serialize_json(
+    out["tagKeys"] = capo_route53globalresolver.types.tag_keys._serialize_json(
         value["tag_keys"]
     )
     return out

@@ -26,7 +26,7 @@ class InspectionDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InspectionDataRequest:
+def _deserialize_aws_json_1_0(data: dict) -> InspectionDataRequest:
     out: InspectionDataRequest = {}  # type: ignore[typeddict-item]
     if data.get("protocol") is not None:
         out["protocol"] = data["protocol"]

@@ -30,7 +30,7 @@ class EventType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventType:
+def _deserialize_aws_json_1_1(data: dict) -> EventType:
     out: EventType = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         out["service"] = data["service"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventType:
         import capo_health.types.event_type_category
 
         out["category"] = (
-            capo_health.types.event_type_category.deserialize_aws_json_1_1(
+            capo_health.types.event_type_category._deserialize_aws_json_1_1(
                 data["category"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventType:
         import capo_health.types.event_type_actionability
 
         out["actionability"] = (
-            capo_health.types.event_type_actionability.deserialize_aws_json_1_1(
+            capo_health.types.event_type_actionability._deserialize_aws_json_1_1(
                 data["actionability"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventType:
         import capo_health.types.event_type_persona_list
 
         out["personas"] = (
-            capo_health.types.event_type_persona_list.deserialize_aws_json_1_1(
+            capo_health.types.event_type_persona_list._deserialize_aws_json_1_1(
                 data["personas"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> EventType:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EventType:
+def _deserialize_cbor(data: dict) -> EventType:
     out: EventType = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         out["service"] = data["service"]
@@ -73,21 +73,21 @@ def deserialize_cbor(data: dict) -> EventType:
     if data.get("category") is not None:
         import capo_health.types.event_type_category
 
-        out["category"] = capo_health.types.event_type_category.deserialize_cbor(
+        out["category"] = capo_health.types.event_type_category._deserialize_cbor(
             data["category"]
         )
     if data.get("actionability") is not None:
         import capo_health.types.event_type_actionability
 
         out["actionability"] = (
-            capo_health.types.event_type_actionability.deserialize_cbor(
+            capo_health.types.event_type_actionability._deserialize_cbor(
                 data["actionability"]
             )
         )
     if data.get("personas") is not None:
         import capo_health.types.event_type_persona_list
 
-        out["personas"] = capo_health.types.event_type_persona_list.deserialize_cbor(
+        out["personas"] = capo_health.types.event_type_persona_list._deserialize_cbor(
             data["personas"]
         )
     return out

@@ -11,9 +11,9 @@ ComponentParameterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentParameterValueList) -> list:
+def _serialize_json(value: ComponentParameterValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ComponentParameterValueList:
+def _deserialize_json(data: list) -> ComponentParameterValueList:
     return [item for item in data if item is not None]

@@ -6,9 +6,9 @@ ModelInfrastructureType: TypeAlias = Literal["RealTimeInference",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelInfrastructureType) -> str:
+def _serialize_aws_json_1_1(value: ModelInfrastructureType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ModelInfrastructureType:
+def _deserialize_aws_json_1_1(data: str) -> ModelInfrastructureType:
     return cast(ModelInfrastructureType, data)

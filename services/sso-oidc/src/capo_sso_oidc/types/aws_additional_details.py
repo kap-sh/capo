@@ -16,7 +16,7 @@ class AwsAdditionalDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AwsAdditionalDetails:
+def _deserialize_json(data: dict) -> AwsAdditionalDetails:
     out: AwsAdditionalDetails = {}  # type: ignore[typeddict-item]
     if data.get("identityContext") is not None:
         out["identity_context"] = data["identityContext"]

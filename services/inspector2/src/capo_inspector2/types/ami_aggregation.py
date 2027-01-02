@@ -23,12 +23,12 @@ class AmiAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmiAggregation) -> dict:
+def _serialize_json(value: AmiAggregation) -> dict:
     out: dict = {}
     if "amis" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["amis"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["amis"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["amis"]
         )
     if "sort_order" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: AmiAggregation) -> dict:
     if "scan_sources" in value:
         import capo_inspector2.types.scan_source_list
 
-        out["scanSources"] = capo_inspector2.types.scan_source_list.serialize_json(
+        out["scanSources"] = capo_inspector2.types.scan_source_list._serialize_json(
             value["scan_sources"]
         )
     return out

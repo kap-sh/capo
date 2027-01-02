@@ -19,13 +19,13 @@ class DescribeDirectoriesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDirectoriesResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDirectoriesResult:
     out: DescribeDirectoriesResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryDescriptions") is not None:
         import capo_directory_service.types.directory_descriptions
 
         out["directory_descriptions"] = (
-            capo_directory_service.types.directory_descriptions.deserialize_aws_json_1_1(
+            capo_directory_service.types.directory_descriptions._deserialize_aws_json_1_1(
                 data["DirectoryDescriptions"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDirectoriesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeDirectoriesResult:
+def _deserialize_cbor(data: dict) -> DescribeDirectoriesResult:
     out: DescribeDirectoriesResult = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryDescriptions") is not None:
         import capo_directory_service.types.directory_descriptions
 
         out["directory_descriptions"] = (
-            capo_directory_service.types.directory_descriptions.deserialize_cbor(
+            capo_directory_service.types.directory_descriptions._deserialize_cbor(
                 data["DirectoryDescriptions"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_cbor(data: dict) -> DescribeDirectoriesResult:
     return out
 
 
-def redact_sensitive(value: DescribeDirectoriesResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeDirectoriesResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "directory_descriptions" in value:
         import capo_directory_service.types.directory_descriptions
 
         out["directory_descriptions"] = (
-            capo_directory_service.types.directory_descriptions.redact_sensitive(
+            capo_directory_service.types.directory_descriptions._redact_sensitive(
                 value["directory_descriptions"]
             )
         )

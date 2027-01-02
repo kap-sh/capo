@@ -41,20 +41,20 @@ class FsxConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FsxConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FsxConfiguration) -> dict:
     out: dict = {}
     out["FileSystemId"] = value["file_system_id"]
     import capo_kendra.types.fsx_file_system_type
 
     out["FileSystemType"] = (
-        capo_kendra.types.fsx_file_system_type.serialize_aws_json_1_1(
+        capo_kendra.types.fsx_file_system_type._serialize_aws_json_1_1(
             value["file_system_type"]
         )
     )
     import capo_kendra.types.data_source_vpc_configuration
 
     out["VpcConfiguration"] = (
-        capo_kendra.types.data_source_vpc_configuration.serialize_aws_json_1_1(
+        capo_kendra.types.data_source_vpc_configuration._serialize_aws_json_1_1(
             value["vpc_configuration"]
         )
     )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: FsxConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["InclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["inclusion_patterns"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: FsxConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclusion_patterns"]
             )
         )
@@ -80,14 +80,14 @@ def serialize_aws_json_1_1(value: FsxConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["FieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["field_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FsxConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FsxConfiguration:
     out: FsxConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemId") is not None:
         out["file_system_id"] = data["FileSystemId"]
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> FsxConfiguration:
         import capo_kendra.types.fsx_file_system_type
 
         out["file_system_type"] = (
-            capo_kendra.types.fsx_file_system_type.deserialize_aws_json_1_1(
+            capo_kendra.types.fsx_file_system_type._deserialize_aws_json_1_1(
                 data["FileSystemType"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> FsxConfiguration:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_kendra.types.data_source_vpc_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._deserialize_aws_json_1_1(
                 data["VpcConfiguration"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> FsxConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["inclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["InclusionPatterns"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> FsxConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExclusionPatterns"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> FsxConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["FieldMappings"]
             )
         )

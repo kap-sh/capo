@@ -21,28 +21,28 @@ class RecipeStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecipeStep) -> dict:
+def _serialize_json(value: RecipeStep) -> dict:
     out: dict = {}
     import capo_databrew.types.recipe_action
 
-    out["Action"] = capo_databrew.types.recipe_action.serialize_json(value["action"])
+    out["Action"] = capo_databrew.types.recipe_action._serialize_json(value["action"])
     if "condition_expressions" in value:
         import capo_databrew.types.condition_expression_list
 
         out["ConditionExpressions"] = (
-            capo_databrew.types.condition_expression_list.serialize_json(
+            capo_databrew.types.condition_expression_list._serialize_json(
                 value["condition_expressions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecipeStep:
+def _deserialize_json(data: dict) -> RecipeStep:
     out: RecipeStep = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_databrew.types.recipe_action
 
-        out["action"] = capo_databrew.types.recipe_action.deserialize_json(
+        out["action"] = capo_databrew.types.recipe_action._deserialize_json(
             data["Action"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> RecipeStep:
         import capo_databrew.types.condition_expression_list
 
         out["condition_expressions"] = (
-            capo_databrew.types.condition_expression_list.deserialize_json(
+            capo_databrew.types.condition_expression_list._deserialize_json(
                 data["ConditionExpressions"]
             )
         )

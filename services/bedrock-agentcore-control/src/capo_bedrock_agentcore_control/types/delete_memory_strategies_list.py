@@ -11,13 +11,13 @@ DeleteMemoryStrategiesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMemoryStrategiesList) -> list:
+def _serialize_json(value: DeleteMemoryStrategiesList) -> list:
     import capo_bedrock_agentcore_control.types.delete_memory_strategy_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.delete_memory_strategy_input.serialize_json(
+            capo_bedrock_agentcore_control.types.delete_memory_strategy_input._serialize_json(
                 item
             )
         )

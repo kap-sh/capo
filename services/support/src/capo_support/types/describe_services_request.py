@@ -22,13 +22,13 @@ class DescribeServicesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeServicesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeServicesRequest) -> dict:
     out: dict = {}
     if "service_code_list" in value:
         import capo_support.types.service_code_list
 
         out["serviceCodeList"] = (
-            capo_support.types.service_code_list.serialize_aws_json_1_1(
+            capo_support.types.service_code_list._serialize_aws_json_1_1(
                 value["service_code_list"]
             )
         )

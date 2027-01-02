@@ -33,7 +33,7 @@ class CampaignSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CampaignSummary:
+def _deserialize_aws_json_1_0(data: dict) -> CampaignSummary:
     out: CampaignSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> CampaignSummary:
         import capo_iotfleetwise.types.campaign_status
 
         out["status"] = (
-            capo_iotfleetwise.types.campaign_status.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.campaign_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> CampaignSummary:
         import capo_iotfleetwise.types.timestamp
 
         out["creation_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["creationTime"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> CampaignSummary:
         import capo_iotfleetwise.types.timestamp
 
         out["last_modification_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["lastModificationTime"]
             )
         )

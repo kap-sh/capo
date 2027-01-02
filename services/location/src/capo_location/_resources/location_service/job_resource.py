@@ -101,9 +101,9 @@ class JobResource:
         ) -> dict[str, Any]:
             import capo_location.types.start_job_response
 
-            return capo_location.types.start_job_response.redact_sensitive(output)
+            return capo_location.types.start_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartJob", redact_output=_redact_output)
         )
         input_: capo_location.types.start_job_request.StartJobRequest = {
@@ -167,9 +167,9 @@ class JobResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_job_response
 
-            return capo_location.types.get_job_response.redact_sensitive(output)
+            return capo_location.types.get_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetJob", redact_output=_redact_output)
         )
         input_: capo_location.types.get_job_request.GetJobRequest = {"job_id": job_id}
@@ -224,9 +224,9 @@ class JobResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_jobs_response
 
-            return capo_location.types.list_jobs_response.redact_sensitive(output)
+            return capo_location.types.list_jobs_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListJobs", redact_output=_redact_output)
         )
         input_: capo_location.types.list_jobs_request.ListJobsRequest = {}
@@ -278,7 +278,7 @@ class JobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_location.types.cancel_job_request.CancelJobRequest = {
@@ -353,9 +353,9 @@ class AsyncJobResource:
         ) -> dict[str, Any]:
             import capo_location.types.start_job_response
 
-            return capo_location.types.start_job_response.redact_sensitive(output)
+            return capo_location.types.start_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartJob", redact_output=_redact_output)
         )
         input_: capo_location.types.start_job_request.StartJobRequest = {
@@ -422,9 +422,9 @@ class AsyncJobResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_job_response
 
-            return capo_location.types.get_job_response.redact_sensitive(output)
+            return capo_location.types.get_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetJob", redact_output=_redact_output)
         )
         input_: capo_location.types.get_job_request.GetJobRequest = {"job_id": job_id}
@@ -480,9 +480,9 @@ class AsyncJobResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_jobs_response
 
-            return capo_location.types.list_jobs_response.redact_sensitive(output)
+            return capo_location.types.list_jobs_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListJobs", redact_output=_redact_output)
         )
         input_: capo_location.types.list_jobs_request.ListJobsRequest = {}
@@ -535,7 +535,7 @@ class AsyncJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_location.types.cancel_job_request.CancelJobRequest = {

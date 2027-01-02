@@ -14,5 +14,5 @@ SelfGrantStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SelfGrantStatus:
+def _deserialize_json(data: str) -> SelfGrantStatus:
     return cast(SelfGrantStatus, data)

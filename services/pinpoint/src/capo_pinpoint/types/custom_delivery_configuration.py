@@ -19,7 +19,7 @@ class CustomDeliveryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomDeliveryConfiguration) -> dict:
+def _serialize_json(value: CustomDeliveryConfiguration) -> dict:
     out: dict = {}
     if "delivery_uri" in value:
         out["DeliveryUri"] = value["delivery_uri"]
@@ -27,14 +27,14 @@ def serialize_json(value: CustomDeliveryConfiguration) -> dict:
         import capo_pinpoint.types.list_of__endpoint_types_element
 
         out["EndpointTypes"] = (
-            capo_pinpoint.types.list_of__endpoint_types_element.serialize_json(
+            capo_pinpoint.types.list_of__endpoint_types_element._serialize_json(
                 value["endpoint_types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomDeliveryConfiguration:
+def _deserialize_json(data: dict) -> CustomDeliveryConfiguration:
     out: CustomDeliveryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryUri") is not None:
         out["delivery_uri"] = data["DeliveryUri"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> CustomDeliveryConfiguration:
         import capo_pinpoint.types.list_of__endpoint_types_element
 
         out["endpoint_types"] = (
-            capo_pinpoint.types.list_of__endpoint_types_element.deserialize_json(
+            capo_pinpoint.types.list_of__endpoint_types_element._deserialize_json(
                 data["EndpointTypes"]
             )
         )

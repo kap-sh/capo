@@ -14,7 +14,7 @@ class DescribeBatchDeleteConfigurationTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBatchDeleteConfigurationTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeBatchDeleteConfigurationTaskRequest) -> dict:
     out: dict = {}
     out["taskId"] = value["task_id"]
     return out

@@ -8,6 +8,6 @@ class DeleteConnectionResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteConnectionResponse:
+def _deserialize_cbor(data: dict) -> DeleteConnectionResponse:
     out: DeleteConnectionResponse = {}  # type: ignore[typeddict-item]
     return out

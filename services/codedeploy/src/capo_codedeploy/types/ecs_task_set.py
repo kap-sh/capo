@@ -35,7 +35,7 @@ class ECSTaskSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ECSTaskSet:
+def _deserialize_aws_json_1_1(data: dict) -> ECSTaskSet:
     out: ECSTaskSet = {}  # type: ignore[typeddict-item]
     if data.get("identifer") is not None:
         out["identifer"] = data["identifer"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ECSTaskSet:
         import capo_codedeploy.types.target_group_info
 
         out["target_group"] = (
-            capo_codedeploy.types.target_group_info.deserialize_aws_json_1_1(
+            capo_codedeploy.types.target_group_info._deserialize_aws_json_1_1(
                 data["targetGroup"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ECSTaskSet:
         import capo_codedeploy.types.target_label
 
         out["task_set_label"] = (
-            capo_codedeploy.types.target_label.deserialize_aws_json_1_1(
+            capo_codedeploy.types.target_label._deserialize_aws_json_1_1(
                 data["taskSetLabel"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> ECSTaskSet:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ECSTaskSet:
+def _deserialize_cbor(data: dict) -> ECSTaskSet:
     out: ECSTaskSet = {}  # type: ignore[typeddict-item]
     if data.get("identifer") is not None:
         out["identifer"] = data["identifer"]
@@ -102,13 +102,13 @@ def deserialize_cbor(data: dict) -> ECSTaskSet:
     if data.get("targetGroup") is not None:
         import capo_codedeploy.types.target_group_info
 
-        out["target_group"] = capo_codedeploy.types.target_group_info.deserialize_cbor(
+        out["target_group"] = capo_codedeploy.types.target_group_info._deserialize_cbor(
             data["targetGroup"]
         )
     if data.get("taskSetLabel") is not None:
         import capo_codedeploy.types.target_label
 
-        out["task_set_label"] = capo_codedeploy.types.target_label.deserialize_cbor(
+        out["task_set_label"] = capo_codedeploy.types.target_label._deserialize_cbor(
             data["taskSetLabel"]
         )
     return out

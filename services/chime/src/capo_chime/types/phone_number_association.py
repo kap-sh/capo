@@ -24,21 +24,21 @@ class PhoneNumberAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PhoneNumberAssociation:
+def _deserialize_json(data: dict) -> PhoneNumberAssociation:
     out: PhoneNumberAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
     if data.get("Name") is not None:
         import capo_chime.types.phone_number_association_name
 
-        out["name"] = capo_chime.types.phone_number_association_name.deserialize_json(
+        out["name"] = capo_chime.types.phone_number_association_name._deserialize_json(
             data["Name"]
         )
     if data.get("AssociatedTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
         out["associated_timestamp"] = (
-            capo_chime.types.iso8601_timestamp.deserialize_json(
+            capo_chime.types.iso8601_timestamp._deserialize_json(
                 data["AssociatedTimestamp"]
             )
         )

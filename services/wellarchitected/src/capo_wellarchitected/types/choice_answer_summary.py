@@ -19,20 +19,20 @@ class ChoiceAnswerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChoiceAnswerSummary:
+def _deserialize_json(data: dict) -> ChoiceAnswerSummary:
     out: ChoiceAnswerSummary = {}  # type: ignore[typeddict-item]
     if data.get("ChoiceId") is not None:
         out["choice_id"] = data["ChoiceId"]
     if data.get("Status") is not None:
         import capo_wellarchitected.types.choice_status
 
-        out["status"] = capo_wellarchitected.types.choice_status.deserialize_json(
+        out["status"] = capo_wellarchitected.types.choice_status._deserialize_json(
             data["Status"]
         )
     if data.get("Reason") is not None:
         import capo_wellarchitected.types.choice_reason
 
-        out["reason"] = capo_wellarchitected.types.choice_reason.deserialize_json(
+        out["reason"] = capo_wellarchitected.types.choice_reason._deserialize_json(
             data["Reason"]
         )
     return out

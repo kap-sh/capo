@@ -40,7 +40,7 @@ class SchemaExtensionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SchemaExtensionInfo:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaExtensionInfo:
     out: SchemaExtensionInfo = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaExtensionInfo:
         import capo_directory_service.types.schema_extension_status
 
         out["schema_extension_status"] = (
-            capo_directory_service.types.schema_extension_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.schema_extension_status._deserialize_aws_json_1_1(
                 data["SchemaExtensionStatus"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaExtensionInfo:
         import capo_directory_service.types.start_date_time
 
         out["start_date_time"] = (
-            capo_directory_service.types.start_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.start_date_time._deserialize_aws_json_1_1(
                 data["StartDateTime"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaExtensionInfo:
         import capo_directory_service.types.end_date_time
 
         out["end_date_time"] = (
-            capo_directory_service.types.end_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.end_date_time._deserialize_aws_json_1_1(
                 data["EndDateTime"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaExtensionInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SchemaExtensionInfo:
+def _deserialize_cbor(data: dict) -> SchemaExtensionInfo:
     out: SchemaExtensionInfo = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> SchemaExtensionInfo:
         import capo_directory_service.types.schema_extension_status
 
         out["schema_extension_status"] = (
-            capo_directory_service.types.schema_extension_status.deserialize_cbor(
+            capo_directory_service.types.schema_extension_status._deserialize_cbor(
                 data["SchemaExtensionStatus"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_cbor(data: dict) -> SchemaExtensionInfo:
         import capo_directory_service.types.start_date_time
 
         out["start_date_time"] = (
-            capo_directory_service.types.start_date_time.deserialize_cbor(
+            capo_directory_service.types.start_date_time._deserialize_cbor(
                 data["StartDateTime"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_cbor(data: dict) -> SchemaExtensionInfo:
         import capo_directory_service.types.end_date_time
 
         out["end_date_time"] = (
-            capo_directory_service.types.end_date_time.deserialize_cbor(
+            capo_directory_service.types.end_date_time._deserialize_cbor(
                 data["EndDateTime"]
             )
         )

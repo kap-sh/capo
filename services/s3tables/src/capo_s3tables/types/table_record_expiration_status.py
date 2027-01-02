@@ -9,9 +9,9 @@ TableRecordExpirationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableRecordExpirationStatus) -> str:
+def _serialize_json(value: TableRecordExpirationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TableRecordExpirationStatus:
+def _deserialize_json(data: str) -> TableRecordExpirationStatus:
     return cast(TableRecordExpirationStatus, data)

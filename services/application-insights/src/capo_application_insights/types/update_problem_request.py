@@ -22,14 +22,14 @@ class UpdateProblemRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProblemRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateProblemRequest) -> dict:
     out: dict = {}
     out["ProblemId"] = value["problem_id"]
     if "update_status" in value:
         import capo_application_insights.types.update_status
 
         out["UpdateStatus"] = (
-            capo_application_insights.types.update_status.serialize_aws_json_1_1(
+            capo_application_insights.types.update_status._serialize_aws_json_1_1(
                 value["update_status"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: UpdateProblemRequest) -> dict:
         import capo_application_insights.types.visibility
 
         out["Visibility"] = (
-            capo_application_insights.types.visibility.serialize_aws_json_1_1(
+            capo_application_insights.types.visibility._serialize_aws_json_1_1(
                 value["visibility"]
             )
         )
@@ -45,21 +45,21 @@ def serialize_aws_json_1_1(value: UpdateProblemRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProblemRequest) -> dict:
+def _serialize_cbor(value: UpdateProblemRequest) -> dict:
     out: dict = {}
     out["ProblemId"] = value["problem_id"]
     if "update_status" in value:
         import capo_application_insights.types.update_status
 
         out["UpdateStatus"] = (
-            capo_application_insights.types.update_status.serialize_cbor(
+            capo_application_insights.types.update_status._serialize_cbor(
                 value["update_status"]
             )
         )
     if "visibility" in value:
         import capo_application_insights.types.visibility
 
-        out["Visibility"] = capo_application_insights.types.visibility.serialize_cbor(
+        out["Visibility"] = capo_application_insights.types.visibility._serialize_cbor(
             value["visibility"]
         )
     return out

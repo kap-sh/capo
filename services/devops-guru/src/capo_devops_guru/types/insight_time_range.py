@@ -16,12 +16,12 @@ class InsightTimeRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightTimeRange:
+def _deserialize_json(data: dict) -> InsightTimeRange:
     out: InsightTimeRange = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import capo_devops_guru.types.timestamp
 
-        out["start_time"] = capo_devops_guru.types.timestamp.deserialize_json(
+        out["start_time"] = capo_devops_guru.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> InsightTimeRange:
     if data.get("EndTime") is not None:
         import capo_devops_guru.types.timestamp
 
-        out["end_time"] = capo_devops_guru.types.timestamp.deserialize_json(
+        out["end_time"] = capo_devops_guru.types.timestamp._deserialize_json(
             data["EndTime"]
         )
     return out

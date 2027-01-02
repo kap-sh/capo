@@ -76,20 +76,20 @@ class InstanceInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceInformation:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceInformation:
     out: InstanceInformation = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]
     if data.get("PingStatus") is not None:
         import capo_ssm.types.ping_status
 
-        out["ping_status"] = capo_ssm.types.ping_status.deserialize_aws_json_1_1(
+        out["ping_status"] = capo_ssm.types.ping_status._deserialize_aws_json_1_1(
             data["PingStatus"]
         )
     if data.get("LastPingDateTime") is not None:
         import capo_ssm.types.date_time
 
-        out["last_ping_date_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["last_ping_date_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["LastPingDateTime"]
         )
     if data.get("AgentVersion") is not None:
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceInformation:
     if data.get("PlatformType") is not None:
         import capo_ssm.types.platform_type
 
-        out["platform_type"] = capo_ssm.types.platform_type.deserialize_aws_json_1_1(
+        out["platform_type"] = capo_ssm.types.platform_type._deserialize_aws_json_1_1(
             data["PlatformType"]
         )
     if data.get("PlatformName") is not None:
@@ -113,13 +113,13 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceInformation:
     if data.get("RegistrationDate") is not None:
         import capo_ssm.types.date_time
 
-        out["registration_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["registration_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["RegistrationDate"]
         )
     if data.get("ResourceType") is not None:
         import capo_ssm.types.resource_type
 
-        out["resource_type"] = capo_ssm.types.resource_type.deserialize_aws_json_1_1(
+        out["resource_type"] = capo_ssm.types.resource_type._deserialize_aws_json_1_1(
             data["ResourceType"]
         )
     if data.get("Name") is not None:
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceInformation:
         import capo_ssm.types.date_time
 
         out["last_association_execution_date"] = (
-            capo_ssm.types.date_time.deserialize_aws_json_1_1(
+            capo_ssm.types.date_time._deserialize_aws_json_1_1(
                 data["LastAssociationExecutionDate"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceInformation:
         import capo_ssm.types.date_time
 
         out["last_successful_association_execution_date"] = (
-            capo_ssm.types.date_time.deserialize_aws_json_1_1(
+            capo_ssm.types.date_time._deserialize_aws_json_1_1(
                 data["LastSuccessfulAssociationExecutionDate"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceInformation:
         import capo_ssm.types.instance_aggregated_association_overview
 
         out["association_overview"] = (
-            capo_ssm.types.instance_aggregated_association_overview.deserialize_aws_json_1_1(
+            capo_ssm.types.instance_aggregated_association_overview._deserialize_aws_json_1_1(
                 data["AssociationOverview"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceInformation:
     if data.get("SourceType") is not None:
         import capo_ssm.types.source_type
 
-        out["source_type"] = capo_ssm.types.source_type.deserialize_aws_json_1_1(
+        out["source_type"] = capo_ssm.types.source_type._deserialize_aws_json_1_1(
             data["SourceType"]
         )
     if data.get("SourceLocation") is not None:
@@ -167,7 +167,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceInformation:
     return out
 
 
-def redact_sensitive(value: InstanceInformation) -> dict[str, Any]:
+def _redact_sensitive(value: InstanceInformation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_address" in value:
         out["ip_address"] = "*** Sensitive Data Redacted ***"

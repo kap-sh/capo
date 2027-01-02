@@ -11,21 +11,21 @@ ImportDataRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportDataRuleList) -> list:
+def _serialize_json(value: ImportDataRuleList) -> list:
     import capo_s3files.types.import_data_rule
 
     out: list = []
     for item in value:
-        out.append(capo_s3files.types.import_data_rule.serialize_json(item))
+        out.append(capo_s3files.types.import_data_rule._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ImportDataRuleList:
+def _deserialize_json(data: list) -> ImportDataRuleList:
     import capo_s3files.types.import_data_rule
 
     out: ImportDataRuleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_s3files.types.import_data_rule.deserialize_json(item))
+        out.append(capo_s3files.types.import_data_rule._deserialize_json(item))
     return out

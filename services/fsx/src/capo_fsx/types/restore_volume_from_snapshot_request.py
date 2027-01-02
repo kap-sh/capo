@@ -26,7 +26,7 @@ class RestoreVolumeFromSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RestoreVolumeFromSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: RestoreVolumeFromSnapshotRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: RestoreVolumeFromSnapshotRequest) -> dict:
         import capo_fsx.types.restore_open_zfs_volume_options
 
         out["Options"] = (
-            capo_fsx.types.restore_open_zfs_volume_options.serialize_aws_json_1_1(
+            capo_fsx.types.restore_open_zfs_volume_options._serialize_aws_json_1_1(
                 value["options"]
             )
         )

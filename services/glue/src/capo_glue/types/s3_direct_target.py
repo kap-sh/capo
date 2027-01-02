@@ -48,17 +48,17 @@ class S3DirectTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3DirectTarget) -> dict:
+def _serialize_aws_json_1_1(value: S3DirectTarget) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     if "partition_keys" in value:
         import capo_glue.types.glue_studio_path_list
 
         out["PartitionKeys"] = (
-            capo_glue.types.glue_studio_path_list.serialize_aws_json_1_1(
+            capo_glue.types.glue_studio_path_list._serialize_aws_json_1_1(
                 value["partition_keys"]
             )
         )
@@ -69,14 +69,14 @@ def serialize_aws_json_1_1(value: S3DirectTarget) -> dict:
         out["NumberTargetPartitions"] = value["number_target_partitions"]
     import capo_glue.types.target_format
 
-    out["Format"] = capo_glue.types.target_format.serialize_aws_json_1_1(
+    out["Format"] = capo_glue.types.target_format._serialize_aws_json_1_1(
         value["format"]
     )
     if "schema_change_policy" in value:
         import capo_glue.types.direct_schema_change_policy
 
         out["SchemaChangePolicy"] = (
-            capo_glue.types.direct_schema_change_policy.serialize_aws_json_1_1(
+            capo_glue.types.direct_schema_change_policy._serialize_aws_json_1_1(
                 value["schema_change_policy"]
             )
         )
@@ -84,20 +84,20 @@ def serialize_aws_json_1_1(value: S3DirectTarget) -> dict:
         import capo_glue.types.auto_data_quality
 
         out["AutoDataQuality"] = (
-            capo_glue.types.auto_data_quality.serialize_aws_json_1_1(
+            capo_glue.types.auto_data_quality._serialize_aws_json_1_1(
                 value["auto_data_quality"]
             )
         )
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3DirectTarget:
+def _deserialize_aws_json_1_1(data: dict) -> S3DirectTarget:
     out: S3DirectTarget = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DirectTarget:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DirectTarget:
         import capo_glue.types.glue_studio_path_list
 
         out["partition_keys"] = (
-            capo_glue.types.glue_studio_path_list.deserialize_aws_json_1_1(
+            capo_glue.types.glue_studio_path_list._deserialize_aws_json_1_1(
                 data["PartitionKeys"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DirectTarget:
     if data.get("Format") is not None:
         import capo_glue.types.target_format
 
-        out["format"] = capo_glue.types.target_format.deserialize_aws_json_1_1(
+        out["format"] = capo_glue.types.target_format._deserialize_aws_json_1_1(
             data["Format"]
         )
     else:
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DirectTarget:
         import capo_glue.types.direct_schema_change_policy
 
         out["schema_change_policy"] = (
-            capo_glue.types.direct_schema_change_policy.deserialize_aws_json_1_1(
+            capo_glue.types.direct_schema_change_policy._deserialize_aws_json_1_1(
                 data["SchemaChangePolicy"]
             )
         )
@@ -149,14 +149,14 @@ def deserialize_aws_json_1_1(data: dict) -> S3DirectTarget:
         import capo_glue.types.auto_data_quality
 
         out["auto_data_quality"] = (
-            capo_glue.types.auto_data_quality.deserialize_aws_json_1_1(
+            capo_glue.types.auto_data_quality._deserialize_aws_json_1_1(
                 data["AutoDataQuality"]
             )
         )
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

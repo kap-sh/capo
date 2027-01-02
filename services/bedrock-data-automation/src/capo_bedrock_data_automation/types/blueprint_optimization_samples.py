@@ -11,20 +11,20 @@ BlueprintOptimizationSamples: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlueprintOptimizationSamples) -> list:
+def _serialize_json(value: BlueprintOptimizationSamples) -> list:
     import capo_bedrock_data_automation.types.blueprint_optimization_sample
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_data_automation.types.blueprint_optimization_sample.serialize_json(
+            capo_bedrock_data_automation.types.blueprint_optimization_sample._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> BlueprintOptimizationSamples:
+def _deserialize_json(data: list) -> BlueprintOptimizationSamples:
     import capo_bedrock_data_automation.types.blueprint_optimization_sample
 
     out: BlueprintOptimizationSamples = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> BlueprintOptimizationSamples:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.blueprint_optimization_sample.deserialize_json(
+            capo_bedrock_data_automation.types.blueprint_optimization_sample._deserialize_json(
                 item
             )
         )

@@ -117,16 +117,16 @@ ReferenceSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReferenceSummary:
+def _deserialize_json(data: dict) -> ReferenceSummary:
     if data.get("Url") is not None:
         import capo_connect.types.url_reference
 
-        return {"Url": capo_connect.types.url_reference.deserialize_json(data["Url"])}
+        return {"Url": capo_connect.types.url_reference._deserialize_json(data["Url"])}
     elif data.get("Attachment") is not None:
         import capo_connect.types.attachment_reference
 
         return {
-            "Attachment": capo_connect.types.attachment_reference.deserialize_json(
+            "Attachment": capo_connect.types.attachment_reference._deserialize_json(
                 data["Attachment"]
             )
         }
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         import capo_connect.types.email_message_reference
 
         return {
-            "EmailMessage": capo_connect.types.email_message_reference.deserialize_json(
+            "EmailMessage": capo_connect.types.email_message_reference._deserialize_json(
                 data["EmailMessage"]
             )
         }
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         import capo_connect.types.email_message_reference
 
         return {
-            "EmailMessageRedacted": capo_connect.types.email_message_reference.deserialize_json(
+            "EmailMessageRedacted": capo_connect.types.email_message_reference._deserialize_json(
                 data["EmailMessageRedacted"]
             )
         }
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         import capo_connect.types.email_message_reference
 
         return {
-            "EmailMessagePlainText": capo_connect.types.email_message_reference.deserialize_json(
+            "EmailMessagePlainText": capo_connect.types.email_message_reference._deserialize_json(
                 data["EmailMessagePlainText"]
             )
         }
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         import capo_connect.types.email_message_reference
 
         return {
-            "EmailMessagePlainTextRedacted": capo_connect.types.email_message_reference.deserialize_json(
+            "EmailMessagePlainTextRedacted": capo_connect.types.email_message_reference._deserialize_json(
                 data["EmailMessagePlainTextRedacted"]
             )
         }
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         import capo_connect.types.string_reference
 
         return {
-            "String": capo_connect.types.string_reference.deserialize_json(
+            "String": capo_connect.types.string_reference._deserialize_json(
                 data["String"]
             )
         }
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         import capo_connect.types.number_reference
 
         return {
-            "Number": capo_connect.types.number_reference.deserialize_json(
+            "Number": capo_connect.types.number_reference._deserialize_json(
                 data["Number"]
             )
         }
@@ -182,19 +182,19 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         import capo_connect.types.date_reference
 
         return {
-            "Date": capo_connect.types.date_reference.deserialize_json(data["Date"])
+            "Date": capo_connect.types.date_reference._deserialize_json(data["Date"])
         }
     elif data.get("Email") is not None:
         import capo_connect.types.email_reference
 
         return {
-            "Email": capo_connect.types.email_reference.deserialize_json(data["Email"])
+            "Email": capo_connect.types.email_reference._deserialize_json(data["Email"])
         }
     elif data.get("ContactAnalysis") is not None:
         import capo_connect.types.contact_analysis_reference
 
         return {
-            "ContactAnalysis": capo_connect.types.contact_analysis_reference.deserialize_json(
+            "ContactAnalysis": capo_connect.types.contact_analysis_reference._deserialize_json(
                 data["ContactAnalysis"]
             )
         }
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         import capo_connect.types.voicemail_recording_reference
 
         return {
-            "VoicemailRecording": capo_connect.types.voicemail_recording_reference.deserialize_json(
+            "VoicemailRecording": capo_connect.types.voicemail_recording_reference._deserialize_json(
                 data["VoicemailRecording"]
             )
         }
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         import capo_connect.types.voicemail_recording_reference
 
         return {
-            "VoicemailRecordingRedacted": capo_connect.types.voicemail_recording_reference.deserialize_json(
+            "VoicemailRecordingRedacted": capo_connect.types.voicemail_recording_reference._deserialize_json(
                 data["VoicemailRecordingRedacted"]
             )
         }
@@ -218,7 +218,7 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         import capo_connect.types.voicemail_analysis_reference
 
         return {
-            "VoicemailAnalysis": capo_connect.types.voicemail_analysis_reference.deserialize_json(
+            "VoicemailAnalysis": capo_connect.types.voicemail_analysis_reference._deserialize_json(
                 data["VoicemailAnalysis"]
             )
         }
@@ -226,7 +226,7 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         import capo_connect.types.voicemail_analysis_reference
 
         return {
-            "VoicemailAnalysisRedacted": capo_connect.types.voicemail_analysis_reference.deserialize_json(
+            "VoicemailAnalysisRedacted": capo_connect.types.voicemail_analysis_reference._deserialize_json(
                 data["VoicemailAnalysisRedacted"]
             )
         }

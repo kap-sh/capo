@@ -21,7 +21,7 @@ class DhcpConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DhcpConfiguration:
+def _deserialize_ec2_query(el: Element) -> DhcpConfiguration:
     out: DhcpConfiguration = {}  # type: ignore[typeddict-item]
     child_key = el.find("key")
     if child_key is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> DhcpConfiguration:
         import capo_ec2.types.dhcp_configuration_value_list
 
         out["values"] = (
-            capo_ec2.types.dhcp_configuration_value_list.deserialize_ec2_query(
+            capo_ec2.types.dhcp_configuration_value_list._deserialize_ec2_query(
                 child_values
             )
         )

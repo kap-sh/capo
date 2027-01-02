@@ -18,13 +18,13 @@ class CreateRepositoryLinkOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateRepositoryLinkOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateRepositoryLinkOutput:
     out: CreateRepositoryLinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinkInfo") is not None:
         import capo_codeconnections.types.repository_link_info
 
         out["repository_link_info"] = (
-            capo_codeconnections.types.repository_link_info.deserialize_aws_json_1_0(
+            capo_codeconnections.types.repository_link_info._deserialize_aws_json_1_0(
                 data["RepositoryLinkInfo"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_aws_json_1_0(data: dict) -> CreateRepositoryLinkOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateRepositoryLinkOutput:
+def _deserialize_cbor(data: dict) -> CreateRepositoryLinkOutput:
     out: CreateRepositoryLinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryLinkInfo") is not None:
         import capo_codeconnections.types.repository_link_info
 
         out["repository_link_info"] = (
-            capo_codeconnections.types.repository_link_info.deserialize_cbor(
+            capo_codeconnections.types.repository_link_info._deserialize_cbor(
                 data["RepositoryLinkInfo"]
             )
         )

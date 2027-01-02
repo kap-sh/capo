@@ -19,20 +19,20 @@ class S3RecordingSinkRuntimeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3RecordingSinkRuntimeConfiguration) -> dict:
+def _serialize_json(value: S3RecordingSinkRuntimeConfiguration) -> dict:
     out: dict = {}
     out["Destination"] = value["destination"]
     import capo_chime_sdk_media_pipelines.types.recording_file_format
 
     out["RecordingFileFormat"] = (
-        capo_chime_sdk_media_pipelines.types.recording_file_format.serialize_json(
+        capo_chime_sdk_media_pipelines.types.recording_file_format._serialize_json(
             value["recording_file_format"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> S3RecordingSinkRuntimeConfiguration:
+def _deserialize_json(data: dict) -> S3RecordingSinkRuntimeConfiguration:
     out: S3RecordingSinkRuntimeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:
         out["destination"] = data["Destination"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> S3RecordingSinkRuntimeConfiguration:
         import capo_chime_sdk_media_pipelines.types.recording_file_format
 
         out["recording_file_format"] = (
-            capo_chime_sdk_media_pipelines.types.recording_file_format.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.recording_file_format._deserialize_json(
                 data["RecordingFileFormat"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> S3RecordingSinkRuntimeConfiguration:
     return out
 
 
-def redact_sensitive(value: S3RecordingSinkRuntimeConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: S3RecordingSinkRuntimeConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination" in value:
         out["destination"] = "*** Sensitive Data Redacted ***"

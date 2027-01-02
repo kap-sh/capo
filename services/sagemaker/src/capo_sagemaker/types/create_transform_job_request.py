@@ -70,7 +70,7 @@ class CreateTransformJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTransformJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTransformJobRequest) -> dict:
     out: dict = {}
     if "transform_job_name" in value:
         out["TransformJobName"] = value["transform_job_name"]
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: CreateTransformJobRequest) -> dict:
         import capo_sagemaker.types.model_client_config
 
         out["ModelClientConfig"] = (
-            capo_sagemaker.types.model_client_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_client_config._serialize_aws_json_1_1(
                 value["model_client_config"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_1(value: CreateTransformJobRequest) -> dict:
         import capo_sagemaker.types.batch_strategy
 
         out["BatchStrategy"] = (
-            capo_sagemaker.types.batch_strategy.serialize_aws_json_1_1(
+            capo_sagemaker.types.batch_strategy._serialize_aws_json_1_1(
                 value["batch_strategy"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: CreateTransformJobRequest) -> dict:
         import capo_sagemaker.types.transform_environment_map
 
         out["Environment"] = (
-            capo_sagemaker.types.transform_environment_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.transform_environment_map._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: CreateTransformJobRequest) -> dict:
         import capo_sagemaker.types.transform_input
 
         out["TransformInput"] = (
-            capo_sagemaker.types.transform_input.serialize_aws_json_1_1(
+            capo_sagemaker.types.transform_input._serialize_aws_json_1_1(
                 value["transform_input"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_aws_json_1_1(value: CreateTransformJobRequest) -> dict:
         import capo_sagemaker.types.transform_output
 
         out["TransformOutput"] = (
-            capo_sagemaker.types.transform_output.serialize_aws_json_1_1(
+            capo_sagemaker.types.transform_output._serialize_aws_json_1_1(
                 value["transform_output"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_aws_json_1_1(value: CreateTransformJobRequest) -> dict:
         import capo_sagemaker.types.batch_data_capture_config
 
         out["DataCaptureConfig"] = (
-            capo_sagemaker.types.batch_data_capture_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.batch_data_capture_config._serialize_aws_json_1_1(
                 value["data_capture_config"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_aws_json_1_1(value: CreateTransformJobRequest) -> dict:
         import capo_sagemaker.types.transform_resources
 
         out["TransformResources"] = (
-            capo_sagemaker.types.transform_resources.serialize_aws_json_1_1(
+            capo_sagemaker.types.transform_resources._serialize_aws_json_1_1(
                 value["transform_resources"]
             )
         )
@@ -140,21 +140,21 @@ def serialize_aws_json_1_1(value: CreateTransformJobRequest) -> dict:
         import capo_sagemaker.types.data_processing
 
         out["DataProcessing"] = (
-            capo_sagemaker.types.data_processing.serialize_aws_json_1_1(
+            capo_sagemaker.types.data_processing._serialize_aws_json_1_1(
                 value["data_processing"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "experiment_config" in value:
         import capo_sagemaker.types.experiment_config
 
         out["ExperimentConfig"] = (
-            capo_sagemaker.types.experiment_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.experiment_config._serialize_aws_json_1_1(
                 value["experiment_config"]
             )
         )

@@ -9,9 +9,9 @@ RtmpPushNamingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpPushNamingType) -> str:
+def _serialize_json(value: RtmpPushNamingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RtmpPushNamingType:
+def _deserialize_json(data: str) -> RtmpPushNamingType:
     return cast(RtmpPushNamingType, data)

@@ -9,9 +9,9 @@ PermissionLevel: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PermissionLevel) -> str:
+def _serialize_aws_json_1_0(value: PermissionLevel) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> PermissionLevel:
+def _deserialize_aws_json_1_0(data: str) -> PermissionLevel:
     return cast(PermissionLevel, data)

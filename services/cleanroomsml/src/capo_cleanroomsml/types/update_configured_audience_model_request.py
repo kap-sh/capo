@@ -44,13 +44,13 @@ class UpdateConfiguredAudienceModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfiguredAudienceModelRequest) -> dict:
+def _serialize_json(value: UpdateConfiguredAudienceModelRequest) -> dict:
     out: dict = {}
     if "output_config" in value:
         import capo_cleanroomsml.types.configured_audience_model_output_config
 
         out["outputConfig"] = (
-            capo_cleanroomsml.types.configured_audience_model_output_config.serialize_json(
+            capo_cleanroomsml.types.configured_audience_model_output_config._serialize_json(
                 value["output_config"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: UpdateConfiguredAudienceModelRequest) -> dict:
         import capo_cleanroomsml.types.metrics_list
 
         out["sharedAudienceMetrics"] = (
-            capo_cleanroomsml.types.metrics_list.serialize_json(
+            capo_cleanroomsml.types.metrics_list._serialize_json(
                 value["shared_audience_metrics"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateConfiguredAudienceModelRequest) -> dict:
         import capo_cleanroomsml.types.audience_size_config
 
         out["audienceSizeConfig"] = (
-            capo_cleanroomsml.types.audience_size_config.serialize_json(
+            capo_cleanroomsml.types.audience_size_config._serialize_json(
                 value["audience_size_config"]
             )
         )

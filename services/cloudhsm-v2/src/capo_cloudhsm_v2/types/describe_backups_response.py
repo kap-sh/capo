@@ -17,12 +17,12 @@ class DescribeBackupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeBackupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeBackupsResponse:
     out: DescribeBackupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Backups") is not None:
         import capo_cloudhsm_v2.types.backups
 
-        out["backups"] = capo_cloudhsm_v2.types.backups.deserialize_aws_json_1_1(
+        out["backups"] = capo_cloudhsm_v2.types.backups._deserialize_aws_json_1_1(
             data["Backups"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeBackupsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeBackupsResponse:
+def _deserialize_cbor(data: dict) -> DescribeBackupsResponse:
     out: DescribeBackupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Backups") is not None:
         import capo_cloudhsm_v2.types.backups
 
-        out["backups"] = capo_cloudhsm_v2.types.backups.deserialize_cbor(
+        out["backups"] = capo_cloudhsm_v2.types.backups._deserialize_cbor(
             data["Backups"]
         )
     if data.get("NextToken") is not None:

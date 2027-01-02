@@ -14,7 +14,7 @@ class DeleteTransformerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteTransformerRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteTransformerRequest) -> dict:
     out: dict = {}
     out["transformerId"] = value["transformer_id"]
     return out

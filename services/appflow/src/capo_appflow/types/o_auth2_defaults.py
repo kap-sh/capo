@@ -30,31 +30,31 @@ class OAuth2Defaults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OAuth2Defaults:
+def _deserialize_json(data: dict) -> OAuth2Defaults:
     out: OAuth2Defaults = {}  # type: ignore[typeddict-item]
     if data.get("oauthScopes") is not None:
         import capo_appflow.types.o_auth_scope_list
 
-        out["oauth_scopes"] = capo_appflow.types.o_auth_scope_list.deserialize_json(
+        out["oauth_scopes"] = capo_appflow.types.o_auth_scope_list._deserialize_json(
             data["oauthScopes"]
         )
     if data.get("tokenUrls") is not None:
         import capo_appflow.types.token_url_list
 
-        out["token_urls"] = capo_appflow.types.token_url_list.deserialize_json(
+        out["token_urls"] = capo_appflow.types.token_url_list._deserialize_json(
             data["tokenUrls"]
         )
     if data.get("authCodeUrls") is not None:
         import capo_appflow.types.auth_code_url_list
 
-        out["auth_code_urls"] = capo_appflow.types.auth_code_url_list.deserialize_json(
+        out["auth_code_urls"] = capo_appflow.types.auth_code_url_list._deserialize_json(
             data["authCodeUrls"]
         )
     if data.get("oauth2GrantTypesSupported") is not None:
         import capo_appflow.types.o_auth2_grant_type_supported_list
 
         out["oauth2_grant_types_supported"] = (
-            capo_appflow.types.o_auth2_grant_type_supported_list.deserialize_json(
+            capo_appflow.types.o_auth2_grant_type_supported_list._deserialize_json(
                 data["oauth2GrantTypesSupported"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> OAuth2Defaults:
         import capo_appflow.types.o_auth2_custom_properties_list
 
         out["oauth2_custom_properties"] = (
-            capo_appflow.types.o_auth2_custom_properties_list.deserialize_json(
+            capo_appflow.types.o_auth2_custom_properties_list._deserialize_json(
                 data["oauth2CustomProperties"]
             )
         )

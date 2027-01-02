@@ -6,5 +6,5 @@ DocumentMetadataEnum: TypeAlias = Literal["DocumentReviews",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentMetadataEnum) -> str:
+def _serialize_aws_json_1_1(value: DocumentMetadataEnum) -> str:
     return value

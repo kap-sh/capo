@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_mwaa.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_mwaa.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_mwaa.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_mwaa.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_mwaa.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_mwaa.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "RestApiClientException":
-            raise capo_mwaa.errors.rest_api_client_exception.RestApiClientException.from_json(
+            raise capo_mwaa.errors.rest_api_client_exception.RestApiClientException._from_json(
                 data, message, response=response
             )
         case "RestApiServerException":
-            raise capo_mwaa.errors.rest_api_server_exception.RestApiServerException.from_json(
+            raise capo_mwaa.errors.rest_api_server_exception.RestApiServerException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_mwaa.errors.validation_exception.ValidationException.from_json(
+            raise capo_mwaa.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mwaa.types.invoke_rest_api_response.InvokeRestApiResponse:
     out: capo_mwaa.types.invoke_rest_api_response.InvokeRestApiResponse = (
-        capo_mwaa.types.invoke_rest_api_response.deserialize_json(
+        capo_mwaa.types.invoke_rest_api_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mwaa.types.invoke_rest_api_response.InvokeRestApiResponse:
     out: capo_mwaa.types.invoke_rest_api_response.InvokeRestApiResponse = (
-        capo_mwaa.types.invoke_rest_api_response.deserialize_json(
+        capo_mwaa.types.invoke_rest_api_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -131,7 +131,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mwaa.types.invoke_rest_api_request.serialize_json(input_), allow_nan=False
+        capo_mwaa.types.invoke_rest_api_request._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

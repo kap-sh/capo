@@ -53,42 +53,42 @@ class CreateCaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCaseRequest) -> dict:
+def _serialize_json(value: CreateCaseRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_security_ir.types.resolver_type
 
-    out["resolverType"] = capo_security_ir.types.resolver_type.serialize_json(
+    out["resolverType"] = capo_security_ir.types.resolver_type._serialize_json(
         value["resolver_type"]
     )
     out["title"] = value["title"]
     out["description"] = value["description"]
     import capo_security_ir.types.engagement_type
 
-    out["engagementType"] = capo_security_ir.types.engagement_type.serialize_json(
+    out["engagementType"] = capo_security_ir.types.engagement_type._serialize_json(
         value["engagement_type"]
     )
     import capo_security_ir.types._prelude.timestamp
 
     out["reportedIncidentStartDate"] = (
-        capo_security_ir.types._prelude.timestamp.serialize_json(
+        capo_security_ir.types._prelude.timestamp._serialize_json(
             value["reported_incident_start_date"]
         )
     )
     import capo_security_ir.types.impacted_accounts
 
-    out["impactedAccounts"] = capo_security_ir.types.impacted_accounts.serialize_json(
+    out["impactedAccounts"] = capo_security_ir.types.impacted_accounts._serialize_json(
         value["impacted_accounts"]
     )
     import capo_security_ir.types.watchers
 
-    out["watchers"] = capo_security_ir.types.watchers.serialize_json(value["watchers"])
+    out["watchers"] = capo_security_ir.types.watchers._serialize_json(value["watchers"])
     if "threat_actor_ip_addresses" in value:
         import capo_security_ir.types.threat_actor_ip_list
 
         out["threatActorIpAddresses"] = (
-            capo_security_ir.types.threat_actor_ip_list.serialize_json(
+            capo_security_ir.types.threat_actor_ip_list._serialize_json(
                 value["threat_actor_ip_addresses"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: CreateCaseRequest) -> dict:
         import capo_security_ir.types.impacted_services_list
 
         out["impactedServices"] = (
-            capo_security_ir.types.impacted_services_list.serialize_json(
+            capo_security_ir.types.impacted_services_list._serialize_json(
                 value["impacted_services"]
             )
         )
@@ -104,18 +104,18 @@ def serialize_json(value: CreateCaseRequest) -> dict:
         import capo_security_ir.types.impacted_aws_region_list
 
         out["impactedAwsRegions"] = (
-            capo_security_ir.types.impacted_aws_region_list.serialize_json(
+            capo_security_ir.types.impacted_aws_region_list._serialize_json(
                 value["impacted_aws_regions"]
             )
         )
     if "tags" in value:
         import capo_security_ir.types.tag_map
 
-        out["tags"] = capo_security_ir.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_security_ir.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateCaseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"
@@ -124,14 +124,14 @@ def redact_sensitive(value: CreateCaseRequest) -> dict[str, Any]:
     if "watchers" in value:
         import capo_security_ir.types.watchers
 
-        out["watchers"] = capo_security_ir.types.watchers.redact_sensitive(
+        out["watchers"] = capo_security_ir.types.watchers._redact_sensitive(
             value["watchers"]
         )
     if "threat_actor_ip_addresses" in value:
         import capo_security_ir.types.threat_actor_ip_list
 
         out["threat_actor_ip_addresses"] = (
-            capo_security_ir.types.threat_actor_ip_list.redact_sensitive(
+            capo_security_ir.types.threat_actor_ip_list._redact_sensitive(
                 value["threat_actor_ip_addresses"]
             )
         )

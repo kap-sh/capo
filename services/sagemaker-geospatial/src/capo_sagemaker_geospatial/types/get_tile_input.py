@@ -44,6 +44,6 @@ class GetTileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTileInput) -> dict:
+def _serialize_json(value: GetTileInput) -> dict:
     out: dict = {}
     return out

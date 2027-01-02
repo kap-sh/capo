@@ -20,7 +20,7 @@ class AssociateTrafficDistributionGroupUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateTrafficDistributionGroupUserRequest) -> dict:
+def _serialize_json(value: AssociateTrafficDistributionGroupUserRequest) -> dict:
     out: dict = {}
     out["UserId"] = value["user_id"]
     out["InstanceId"] = value["instance_id"]

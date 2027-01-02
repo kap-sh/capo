@@ -22,7 +22,7 @@ class CancelStepsInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CancelStepsInfo:
+def _deserialize_aws_json_1_1(data: dict) -> CancelStepsInfo:
     out: CancelStepsInfo = {}  # type: ignore[typeddict-item]
     if data.get("StepId") is not None:
         out["step_id"] = data["StepId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> CancelStepsInfo:
         import capo_emr.types.cancel_steps_request_status
 
         out["status"] = (
-            capo_emr.types.cancel_steps_request_status.deserialize_aws_json_1_1(
+            capo_emr.types.cancel_steps_request_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

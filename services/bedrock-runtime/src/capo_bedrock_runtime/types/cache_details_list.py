@@ -11,12 +11,12 @@ CacheDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CacheDetailsList:
+def _deserialize_json(data: list) -> CacheDetailsList:
     import capo_bedrock_runtime.types.cache_detail
 
     out: CacheDetailsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_runtime.types.cache_detail.deserialize_json(item))
+        out.append(capo_bedrock_runtime.types.cache_detail._deserialize_json(item))
     return out

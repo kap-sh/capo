@@ -22,71 +22,71 @@ class TemplateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateConfiguration) -> dict:
+def _serialize_json(value: TemplateConfiguration) -> dict:
     out: dict = {}
     if "email_template" in value:
         import capo_pinpoint.types.template
 
-        out["EmailTemplate"] = capo_pinpoint.types.template.serialize_json(
+        out["EmailTemplate"] = capo_pinpoint.types.template._serialize_json(
             value["email_template"]
         )
     if "push_template" in value:
         import capo_pinpoint.types.template
 
-        out["PushTemplate"] = capo_pinpoint.types.template.serialize_json(
+        out["PushTemplate"] = capo_pinpoint.types.template._serialize_json(
             value["push_template"]
         )
     if "sms_template" in value:
         import capo_pinpoint.types.template
 
-        out["SMSTemplate"] = capo_pinpoint.types.template.serialize_json(
+        out["SMSTemplate"] = capo_pinpoint.types.template._serialize_json(
             value["sms_template"]
         )
     if "voice_template" in value:
         import capo_pinpoint.types.template
 
-        out["VoiceTemplate"] = capo_pinpoint.types.template.serialize_json(
+        out["VoiceTemplate"] = capo_pinpoint.types.template._serialize_json(
             value["voice_template"]
         )
     if "in_app_template" in value:
         import capo_pinpoint.types.template
 
-        out["InAppTemplate"] = capo_pinpoint.types.template.serialize_json(
+        out["InAppTemplate"] = capo_pinpoint.types.template._serialize_json(
             value["in_app_template"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TemplateConfiguration:
+def _deserialize_json(data: dict) -> TemplateConfiguration:
     out: TemplateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EmailTemplate") is not None:
         import capo_pinpoint.types.template
 
-        out["email_template"] = capo_pinpoint.types.template.deserialize_json(
+        out["email_template"] = capo_pinpoint.types.template._deserialize_json(
             data["EmailTemplate"]
         )
     if data.get("PushTemplate") is not None:
         import capo_pinpoint.types.template
 
-        out["push_template"] = capo_pinpoint.types.template.deserialize_json(
+        out["push_template"] = capo_pinpoint.types.template._deserialize_json(
             data["PushTemplate"]
         )
     if data.get("SMSTemplate") is not None:
         import capo_pinpoint.types.template
 
-        out["sms_template"] = capo_pinpoint.types.template.deserialize_json(
+        out["sms_template"] = capo_pinpoint.types.template._deserialize_json(
             data["SMSTemplate"]
         )
     if data.get("VoiceTemplate") is not None:
         import capo_pinpoint.types.template
 
-        out["voice_template"] = capo_pinpoint.types.template.deserialize_json(
+        out["voice_template"] = capo_pinpoint.types.template._deserialize_json(
             data["VoiceTemplate"]
         )
     if data.get("InAppTemplate") is not None:
         import capo_pinpoint.types.template
 
-        out["in_app_template"] = capo_pinpoint.types.template.deserialize_json(
+        out["in_app_template"] = capo_pinpoint.types.template._deserialize_json(
             data["InAppTemplate"]
         )
     return out

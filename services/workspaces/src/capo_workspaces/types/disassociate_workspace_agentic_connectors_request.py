@@ -17,7 +17,7 @@ class DisassociateWorkspaceAgenticConnectorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DisassociateWorkspaceAgenticConnectorsRequest,
 ) -> dict:
     out: dict = {}
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(
     import capo_workspaces.types.workspace_agentic_connector_id_list
 
     out["AgenticConnectorIds"] = (
-        capo_workspaces.types.workspace_agentic_connector_id_list.serialize_aws_json_1_1(
+        capo_workspaces.types.workspace_agentic_connector_id_list._serialize_aws_json_1_1(
             value["agentic_connector_ids"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateWorkspaceAgenticConnectorsRequest) -> dict:
+def _serialize_cbor(value: DisassociateWorkspaceAgenticConnectorsRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     import capo_workspaces.types.workspace_agentic_connector_id_list
 
     out["AgenticConnectorIds"] = (
-        capo_workspaces.types.workspace_agentic_connector_id_list.serialize_cbor(
+        capo_workspaces.types.workspace_agentic_connector_id_list._serialize_cbor(
             value["agentic_connector_ids"]
         )
     )

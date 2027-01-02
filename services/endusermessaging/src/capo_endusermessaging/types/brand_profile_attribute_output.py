@@ -22,7 +22,7 @@ class BrandProfileAttributeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrandProfileAttributeOutput:
+def _deserialize_json(data: dict) -> BrandProfileAttributeOutput:
     out: BrandProfileAttributeOutput = {}  # type: ignore[typeddict-item]
     if data.get("attributeName") is not None:
         out["attribute_name"] = data["attributeName"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> BrandProfileAttributeOutput:
         import capo_endusermessaging.types.brand_profile_attribute_type
 
         out["attribute_type"] = (
-            capo_endusermessaging.types.brand_profile_attribute_type.deserialize_json(
+            capo_endusermessaging.types.brand_profile_attribute_type._deserialize_json(
                 data["attributeType"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> BrandProfileAttributeOutput:
     return out
 
 
-def redact_sensitive(value: BrandProfileAttributeOutput) -> dict[str, Any]:
+def _redact_sensitive(value: BrandProfileAttributeOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attribute_name" in value:
         out["attribute_name"] = "*** Sensitive Data Redacted ***"

@@ -42,14 +42,14 @@ class RegisterAppInstanceUserEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterAppInstanceUserEndpointRequest) -> dict:
+def _serialize_json(value: RegisterAppInstanceUserEndpointRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     import capo_chime_sdk_identity.types.app_instance_user_endpoint_type
 
     out["Type"] = (
-        capo_chime_sdk_identity.types.app_instance_user_endpoint_type.serialize_json(
+        capo_chime_sdk_identity.types.app_instance_user_endpoint_type._serialize_json(
             value["type"]
         )
     )
@@ -57,7 +57,7 @@ def serialize_json(value: RegisterAppInstanceUserEndpointRequest) -> dict:
     import capo_chime_sdk_identity.types.endpoint_attributes
 
     out["EndpointAttributes"] = (
-        capo_chime_sdk_identity.types.endpoint_attributes.serialize_json(
+        capo_chime_sdk_identity.types.endpoint_attributes._serialize_json(
             value["endpoint_attributes"]
         )
     )
@@ -66,14 +66,14 @@ def serialize_json(value: RegisterAppInstanceUserEndpointRequest) -> dict:
         import capo_chime_sdk_identity.types.allow_messages
 
         out["AllowMessages"] = (
-            capo_chime_sdk_identity.types.allow_messages.serialize_json(
+            capo_chime_sdk_identity.types.allow_messages._serialize_json(
                 value["allow_messages"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RegisterAppInstanceUserEndpointRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterAppInstanceUserEndpointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_instance_user_arn" in value:
         out["app_instance_user_arn"] = "*** Sensitive Data Redacted ***"
@@ -83,7 +83,7 @@ def redact_sensitive(value: RegisterAppInstanceUserEndpointRequest) -> dict[str,
         import capo_chime_sdk_identity.types.endpoint_attributes
 
         out["endpoint_attributes"] = (
-            capo_chime_sdk_identity.types.endpoint_attributes.redact_sensitive(
+            capo_chime_sdk_identity.types.endpoint_attributes._redact_sensitive(
                 value["endpoint_attributes"]
             )
         )

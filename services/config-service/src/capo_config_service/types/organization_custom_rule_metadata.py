@@ -53,7 +53,7 @@ class OrganizationCustomRuleMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationCustomRuleMetadata) -> dict:
+def _serialize_aws_json_1_1(value: OrganizationCustomRuleMetadata) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: OrganizationCustomRuleMetadata) -> dict:
     import capo_config_service.types.organization_config_rule_trigger_types
 
     out["OrganizationConfigRuleTriggerTypes"] = (
-        capo_config_service.types.organization_config_rule_trigger_types.serialize_aws_json_1_1(
+        capo_config_service.types.organization_config_rule_trigger_types._serialize_aws_json_1_1(
             value["organization_config_rule_trigger_types"]
         )
     )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: OrganizationCustomRuleMetadata) -> dict:
         import capo_config_service.types.maximum_execution_frequency
 
         out["MaximumExecutionFrequency"] = (
-            capo_config_service.types.maximum_execution_frequency.serialize_aws_json_1_1(
+            capo_config_service.types.maximum_execution_frequency._serialize_aws_json_1_1(
                 value["maximum_execution_frequency"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: OrganizationCustomRuleMetadata) -> dict:
         import capo_config_service.types.resource_types_scope
 
         out["ResourceTypesScope"] = (
-            capo_config_service.types.resource_types_scope.serialize_aws_json_1_1(
+            capo_config_service.types.resource_types_scope._serialize_aws_json_1_1(
                 value["resource_types_scope"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_1(value: OrganizationCustomRuleMetadata) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OrganizationCustomRuleMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationCustomRuleMetadata:
     out: OrganizationCustomRuleMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationCustomRuleMetadata:
         import capo_config_service.types.organization_config_rule_trigger_types
 
         out["organization_config_rule_trigger_types"] = (
-            capo_config_service.types.organization_config_rule_trigger_types.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_config_rule_trigger_types._deserialize_aws_json_1_1(
                 data["OrganizationConfigRuleTriggerTypes"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationCustomRuleMetadata:
         import capo_config_service.types.maximum_execution_frequency
 
         out["maximum_execution_frequency"] = (
-            capo_config_service.types.maximum_execution_frequency.deserialize_aws_json_1_1(
+            capo_config_service.types.maximum_execution_frequency._deserialize_aws_json_1_1(
                 data["MaximumExecutionFrequency"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationCustomRuleMetadata:
         import capo_config_service.types.resource_types_scope
 
         out["resource_types_scope"] = (
-            capo_config_service.types.resource_types_scope.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_types_scope._deserialize_aws_json_1_1(
                 data["ResourceTypesScope"]
             )
         )

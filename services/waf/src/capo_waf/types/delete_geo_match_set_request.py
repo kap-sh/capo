@@ -17,7 +17,7 @@ class DeleteGeoMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteGeoMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteGeoMatchSetRequest) -> dict:
     out: dict = {}
     out["GeoMatchSetId"] = value["geo_match_set_id"]
     out["ChangeToken"] = value["change_token"]

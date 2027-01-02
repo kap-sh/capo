@@ -8,6 +8,6 @@ class DeleteBillScenarioResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteBillScenarioResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteBillScenarioResponse:
     out: DeleteBillScenarioResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -54,7 +54,7 @@ class GetCommandExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCommandExecutionResponse:
+def _deserialize_json(data: dict) -> GetCommandExecutionResponse:
     out: GetCommandExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]
@@ -65,26 +65,26 @@ def deserialize_json(data: dict) -> GetCommandExecutionResponse:
     if data.get("status") is not None:
         import capo_iot.types.command_execution_status
 
-        out["status"] = capo_iot.types.command_execution_status.deserialize_json(
+        out["status"] = capo_iot.types.command_execution_status._deserialize_json(
             data["status"]
         )
     if data.get("statusReason") is not None:
         import capo_iot.types.status_reason
 
-        out["status_reason"] = capo_iot.types.status_reason.deserialize_json(
+        out["status_reason"] = capo_iot.types.status_reason._deserialize_json(
             data["statusReason"]
         )
     if data.get("result") is not None:
         import capo_iot.types.command_execution_result_map
 
-        out["result"] = capo_iot.types.command_execution_result_map.deserialize_json(
+        out["result"] = capo_iot.types.command_execution_result_map._deserialize_json(
             data["result"]
         )
     if data.get("parameters") is not None:
         import capo_iot.types.command_execution_parameter_map
 
         out["parameters"] = (
-            capo_iot.types.command_execution_parameter_map.deserialize_json(
+            capo_iot.types.command_execution_parameter_map._deserialize_json(
                 data["parameters"]
             )
         )
@@ -93,27 +93,31 @@ def deserialize_json(data: dict) -> GetCommandExecutionResponse:
     if data.get("createdAt") is not None:
         import capo_iot.types.date_type
 
-        out["created_at"] = capo_iot.types.date_type.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_iot.types.date_type._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("lastUpdatedAt") is not None:
         import capo_iot.types.date_type
 
-        out["last_updated_at"] = capo_iot.types.date_type.deserialize_json(
+        out["last_updated_at"] = capo_iot.types.date_type._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("startedAt") is not None:
         import capo_iot.types.date_type
 
-        out["started_at"] = capo_iot.types.date_type.deserialize_json(data["startedAt"])
+        out["started_at"] = capo_iot.types.date_type._deserialize_json(
+            data["startedAt"]
+        )
     if data.get("completedAt") is not None:
         import capo_iot.types.date_type
 
-        out["completed_at"] = capo_iot.types.date_type.deserialize_json(
+        out["completed_at"] = capo_iot.types.date_type._deserialize_json(
             data["completedAt"]
         )
     if data.get("timeToLive") is not None:
         import capo_iot.types.date_type
 
-        out["time_to_live"] = capo_iot.types.date_type.deserialize_json(
+        out["time_to_live"] = capo_iot.types.date_type._deserialize_json(
             data["timeToLive"]
         )
     return out

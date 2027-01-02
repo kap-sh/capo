@@ -11,7 +11,7 @@ ExtensionHealthIssues: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExtensionHealthIssues:
+def _deserialize_aws_json_1_1(data: list) -> ExtensionHealthIssues:
     import capo_sagemaker.types.extension_health_issue
 
     out: ExtensionHealthIssues = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ExtensionHealthIssues:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.extension_health_issue.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.extension_health_issue._deserialize_aws_json_1_1(item)
         )
     return out

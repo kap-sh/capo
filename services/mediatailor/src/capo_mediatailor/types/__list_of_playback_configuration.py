@@ -11,12 +11,14 @@ __listOfPlaybackConfiguration: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfPlaybackConfiguration:
+def _deserialize_json(data: list) -> __listOfPlaybackConfiguration:
     import capo_mediatailor.types.playback_configuration
 
     out: __listOfPlaybackConfiguration = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediatailor.types.playback_configuration.deserialize_json(item))
+        out.append(
+            capo_mediatailor.types.playback_configuration._deserialize_json(item)
+        )
     return out

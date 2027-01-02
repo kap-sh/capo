@@ -37,7 +37,7 @@ class ProviderTenantSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProviderTenantSummary:
+def _deserialize_json(data: dict) -> ProviderTenantSummary:
     out: ProviderTenantSummary = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:
         out["tenant_id"] = data["TenantId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ProviderTenantSummary:
     if data.get("TenantStatus") is not None:
         import capo_securityhub.types.tenant_status
 
-        out["tenant_status"] = capo_securityhub.types.tenant_status.deserialize_json(
+        out["tenant_status"] = capo_securityhub.types.tenant_status._deserialize_json(
             data["TenantStatus"]
         )
     if data.get("TenantStatusReason") is not None:
@@ -56,13 +56,13 @@ def deserialize_json(data: dict) -> ProviderTenantSummary:
     if data.get("CreatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["created_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["created_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

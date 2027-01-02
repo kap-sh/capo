@@ -21,7 +21,7 @@ class KnowledgeBaseLookupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBaseLookupInput:
+def _deserialize_json(data: dict) -> KnowledgeBaseLookupInput:
     out: KnowledgeBaseLookupInput = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseLookupInput:
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseLookupInput) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseLookupInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

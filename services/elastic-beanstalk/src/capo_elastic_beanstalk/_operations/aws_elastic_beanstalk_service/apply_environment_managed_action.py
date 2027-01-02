@@ -39,11 +39,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ElasticBeanstalkServiceException":
-            raise capo_elastic_beanstalk.errors.elastic_beanstalk_service_exception.ElasticBeanstalkServiceException.from_query(
+            raise capo_elastic_beanstalk.errors.elastic_beanstalk_service_exception.ElasticBeanstalkServiceException._from_query(
                 error_el, message, response=response
             )
         case "ManagedActionInvalidStateException":
-            raise capo_elastic_beanstalk.errors.managed_action_invalid_state_exception.ManagedActionInvalidStateException.from_query(
+            raise capo_elastic_beanstalk.errors.managed_action_invalid_state_exception.ManagedActionInvalidStateException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.apply_environment_managed_action_result.ApplyEnvironmentManagedActionResult:
     root = fromstring(response.read())
     result = root.find("ApplyEnvironmentManagedActionResult")
-    out: capo_elastic_beanstalk.types.apply_environment_managed_action_result.ApplyEnvironmentManagedActionResult = capo_elastic_beanstalk.types.apply_environment_managed_action_result.deserialize_query(
+    out: capo_elastic_beanstalk.types.apply_environment_managed_action_result.ApplyEnvironmentManagedActionResult = capo_elastic_beanstalk.types.apply_environment_managed_action_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -66,7 +66,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.apply_environment_managed_action_result.ApplyEnvironmentManagedActionResult:
     root = fromstring(await response.aread())
     result = root.find("ApplyEnvironmentManagedActionResult")
-    out: capo_elastic_beanstalk.types.apply_environment_managed_action_result.ApplyEnvironmentManagedActionResult = capo_elastic_beanstalk.types.apply_environment_managed_action_result.deserialize_query(
+    out: capo_elastic_beanstalk.types.apply_environment_managed_action_result.ApplyEnvironmentManagedActionResult = capo_elastic_beanstalk.types.apply_environment_managed_action_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ApplyEnvironmentManagedAction"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.apply_environment_managed_action_request.serialize_query(
+    capo_elastic_beanstalk.types.apply_environment_managed_action_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

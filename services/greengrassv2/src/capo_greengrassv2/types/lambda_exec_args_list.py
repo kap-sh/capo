@@ -11,5 +11,5 @@ LambdaExecArgsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaExecArgsList) -> list:
+def _serialize_json(value: LambdaExecArgsList) -> list:
     return list(value)

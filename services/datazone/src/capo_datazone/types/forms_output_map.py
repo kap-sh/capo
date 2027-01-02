@@ -13,21 +13,21 @@ FormsOutputMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FormsOutputMap:
+def _deserialize_json(data: dict) -> FormsOutputMap:
     out: FormsOutputMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_datazone.types.form_entry_output
 
-        out[key] = capo_datazone.types.form_entry_output.deserialize_json(value)
+        out[key] = capo_datazone.types.form_entry_output._deserialize_json(value)
     return out
 
 
-def redact_sensitive(value: FormsOutputMap) -> dict[str, Any]:
+def _redact_sensitive(value: FormsOutputMap) -> dict[str, Any]:
     import capo_datazone.types.form_entry_output
 
     return {
-        key: capo_datazone.types.form_entry_output.redact_sensitive(item)
+        key: capo_datazone.types.form_entry_output._redact_sensitive(item)
         for key, item in value.items()
     }

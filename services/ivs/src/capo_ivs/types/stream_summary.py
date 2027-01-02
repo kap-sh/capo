@@ -29,7 +29,7 @@ class StreamSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamSummary:
+def _deserialize_json(data: dict) -> StreamSummary:
     out: StreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("channelArn") is not None:
         out["channel_arn"] = data["channelArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> StreamSummary:
     if data.get("startTime") is not None:
         import capo_ivs.types.stream_start_time
 
-        out["start_time"] = capo_ivs.types.stream_start_time.deserialize_json(
+        out["start_time"] = capo_ivs.types.stream_start_time._deserialize_json(
             data["startTime"]
         )
     return out

@@ -11,20 +11,20 @@ ParentChildFieldOptionsMappingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParentChildFieldOptionsMappingList) -> list:
+def _serialize_json(value: ParentChildFieldOptionsMappingList) -> list:
     import capo_connectcases.types.parent_child_field_options_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_connectcases.types.parent_child_field_options_mapping.serialize_json(
+            capo_connectcases.types.parent_child_field_options_mapping._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ParentChildFieldOptionsMappingList:
+def _deserialize_json(data: list) -> ParentChildFieldOptionsMappingList:
     import capo_connectcases.types.parent_child_field_options_mapping
 
     out: ParentChildFieldOptionsMappingList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ParentChildFieldOptionsMappingList:
         if item is None:
             continue
         out.append(
-            capo_connectcases.types.parent_child_field_options_mapping.deserialize_json(
+            capo_connectcases.types.parent_child_field_options_mapping._deserialize_json(
                 item
             )
         )

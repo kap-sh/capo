@@ -9,12 +9,12 @@ RolloutStageList: TypeAlias = list["capo_amplifygen3.types.rollout_stage.Rollout
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RolloutStageList:
+def _deserialize_json(data: list) -> RolloutStageList:
     import capo_amplifygen3.types.rollout_stage
 
     out: RolloutStageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.rollout_stage.deserialize_json(item))
+        out.append(capo_amplifygen3.types.rollout_stage._deserialize_json(item))
     return out

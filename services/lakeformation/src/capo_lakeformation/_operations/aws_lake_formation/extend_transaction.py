@@ -35,31 +35,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "EntityNotFoundException":
-            raise capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException.from_json(
+            raise capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException._from_json(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_lakeformation.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_lakeformation.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_lakeformation.errors.invalid_input_exception.InvalidInputException.from_json(
+            raise capo_lakeformation.errors.invalid_input_exception.InvalidInputException._from_json(
                 data, message, response=response
             )
         case "OperationTimeoutException":
-            raise capo_lakeformation.errors.operation_timeout_exception.OperationTimeoutException.from_json(
+            raise capo_lakeformation.errors.operation_timeout_exception.OperationTimeoutException._from_json(
                 data, message, response=response
             )
         case "TransactionCanceledException":
-            raise capo_lakeformation.errors.transaction_canceled_exception.TransactionCanceledException.from_json(
+            raise capo_lakeformation.errors.transaction_canceled_exception.TransactionCanceledException._from_json(
                 data, message, response=response
             )
         case "TransactionCommitInProgressException":
-            raise capo_lakeformation.errors.transaction_commit_in_progress_exception.TransactionCommitInProgressException.from_json(
+            raise capo_lakeformation.errors.transaction_commit_in_progress_exception.TransactionCommitInProgressException._from_json(
                 data, message, response=response
             )
         case "TransactionCommittedException":
-            raise capo_lakeformation.errors.transaction_committed_exception.TransactionCommittedException.from_json(
+            raise capo_lakeformation.errors.transaction_committed_exception.TransactionCommittedException._from_json(
                 data, message, response=response
             )
         case _:
@@ -124,7 +124,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_lakeformation.types.extend_transaction_request.serialize_json(input_),
+        capo_lakeformation.types.extend_transaction_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

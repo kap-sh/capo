@@ -172,7 +172,7 @@ class ivschatClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ivschatClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -261,18 +261,20 @@ class ivschatClient:
         ) -> dict[str, Any]:
             import capo_ivschat.types.create_chat_token_request
 
-            return capo_ivschat.types.create_chat_token_request.redact_sensitive(input_)
+            return capo_ivschat.types.create_chat_token_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_ivschat.types.create_chat_token_response.CreateChatTokenResponse",
         ) -> dict[str, Any]:
             import capo_ivschat.types.create_chat_token_response
 
-            return capo_ivschat.types.create_chat_token_response.redact_sensitive(
+            return capo_ivschat.types.create_chat_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateChatToken",
@@ -340,7 +342,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLoggingConfiguration")
         )
         input_: capo_ivschat.types.create_logging_configuration_request.CreateLoggingConfigurationRequest = {
@@ -412,7 +414,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRoom")
         )
         input_: capo_ivschat.types.create_room_request.CreateRoomRequest = {}
@@ -471,7 +473,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoggingConfiguration")
         )
         input_: capo_ivschat.types.delete_logging_configuration_request.DeleteLoggingConfigurationRequest = {
@@ -524,7 +526,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMessage")
         )
         input_: capo_ivschat.types.delete_message_request.DeleteMessageRequest = {
@@ -573,7 +575,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoom")
         )
         input_: capo_ivschat.types.delete_room_request.DeleteRoomRequest = {
@@ -631,9 +633,9 @@ class ivschatClient:
         ) -> dict[str, Any]:
             import capo_ivschat.types.disconnect_user_request
 
-            return capo_ivschat.types.disconnect_user_request.redact_sensitive(input_)
+            return capo_ivschat.types.disconnect_user_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisconnectUser", redact_input=_redact_input),
         )
@@ -684,7 +686,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLoggingConfiguration")
         )
         input_: capo_ivschat.types.get_logging_configuration_request.GetLoggingConfigurationRequest = {
@@ -729,7 +731,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRoom")
         )
         input_: capo_ivschat.types.get_room_request.GetRoomRequest = {
@@ -781,7 +783,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLoggingConfigurations")
         )
         input_: capo_ivschat.types.list_logging_configurations_request.ListLoggingConfigurationsRequest = {}
@@ -870,7 +872,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRooms")
         )
         input_: capo_ivschat.types.list_rooms_request.ListRoomsRequest = {}
@@ -963,7 +965,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_ivschat.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1018,7 +1020,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendEvent")
         )
         input_: capo_ivschat.types.send_event_request.SendEventRequest = {
@@ -1070,7 +1072,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_ivschat.types.tag_resource_request.TagResourceRequest = {
@@ -1120,7 +1122,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_ivschat.types.untag_resource_request.UntagResourceRequest = {
@@ -1178,7 +1180,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLoggingConfiguration")
         )
         input_: capo_ivschat.types.update_logging_configuration_request.UpdateLoggingConfigurationRequest = {
@@ -1248,7 +1250,7 @@ class ivschatClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRoom")
         )
         input_: capo_ivschat.types.update_room_request.UpdateRoomRequest = {

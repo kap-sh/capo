@@ -11,9 +11,9 @@ EvaluationJobIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationJobIdentifiers) -> list:
+def _serialize_json(value: EvaluationJobIdentifiers) -> list:
     return list(value)
 
 
-def redact_sensitive(value: EvaluationJobIdentifiers) -> list[Any]:
+def _redact_sensitive(value: EvaluationJobIdentifiers) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

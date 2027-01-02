@@ -21,14 +21,14 @@ class AvailableCapacity(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AvailableCapacity:
+def _deserialize_ec2_query(el: Element) -> AvailableCapacity:
     out: AvailableCapacity = {}  # type: ignore[typeddict-item]
     child_available_instance_capacity = el.find("availableInstanceCapacity")
     if child_available_instance_capacity is not None:
         import capo_ec2.types.available_instance_capacity_list
 
         out["available_instance_capacity"] = (
-            capo_ec2.types.available_instance_capacity_list.deserialize_ec2_query(
+            capo_ec2.types.available_instance_capacity_list._deserialize_ec2_query(
                 child_available_instance_capacity
             )
         )

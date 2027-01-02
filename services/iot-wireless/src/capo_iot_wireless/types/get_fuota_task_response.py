@@ -49,7 +49,7 @@ class GetFuotaTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFuotaTaskResponse:
+def _deserialize_json(data: dict) -> GetFuotaTaskResponse:
     out: GetFuotaTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GetFuotaTaskResponse:
     if data.get("Status") is not None:
         import capo_iot_wireless.types.fuota_task_status
 
-        out["status"] = capo_iot_wireless.types.fuota_task_status.deserialize_json(
+        out["status"] = capo_iot_wireless.types.fuota_task_status._deserialize_json(
             data["Status"]
         )
     if data.get("Name") is not None:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GetFuotaTaskResponse:
         import capo_iot_wireless.types.lo_ra_wan_fuota_task_get_info
 
         out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_fuota_task_get_info.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_fuota_task_get_info._deserialize_json(
                 data["LoRaWAN"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> GetFuotaTaskResponse:
     if data.get("CreatedAt") is not None:
         import capo_iot_wireless.types.created_at
 
-        out["created_at"] = capo_iot_wireless.types.created_at.deserialize_json(
+        out["created_at"] = capo_iot_wireless.types.created_at._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("RedundancyPercent") is not None:

@@ -21,13 +21,13 @@ class CampaignAssetFieldValue(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CampaignAssetFieldValue:
+def _deserialize_cbor(data: dict) -> CampaignAssetFieldValue:
     out: CampaignAssetFieldValue = {}  # type: ignore[typeddict-item]
     if data.get("Field") is not None:
         import capo_partnercentral_marketing.types.campaign_asset_template_field
 
         out["field"] = (
-            capo_partnercentral_marketing.types.campaign_asset_template_field.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_template_field._deserialize_cbor(
                 data["Field"]
             )
         )
@@ -37,20 +37,20 @@ def deserialize_cbor(data: dict) -> CampaignAssetFieldValue:
         import capo_partnercentral_marketing.types.template_field_value
 
         out["value"] = (
-            capo_partnercentral_marketing.types.template_field_value.deserialize_cbor(
+            capo_partnercentral_marketing.types.template_field_value._deserialize_cbor(
                 data["Value"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CampaignAssetFieldValue) -> dict[str, Any]:
+def _redact_sensitive(value: CampaignAssetFieldValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field" in value:
         import capo_partnercentral_marketing.types.campaign_asset_template_field
 
         out["field"] = (
-            capo_partnercentral_marketing.types.campaign_asset_template_field.redact_sensitive(
+            capo_partnercentral_marketing.types.campaign_asset_template_field._redact_sensitive(
                 value["field"]
             )
         )
@@ -58,7 +58,7 @@ def redact_sensitive(value: CampaignAssetFieldValue) -> dict[str, Any]:
         import capo_partnercentral_marketing.types.template_field_value
 
         out["value"] = (
-            capo_partnercentral_marketing.types.template_field_value.redact_sensitive(
+            capo_partnercentral_marketing.types.template_field_value._redact_sensitive(
                 value["value"]
             )
         )

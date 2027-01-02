@@ -21,7 +21,7 @@ class IcebergCompactionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergCompactionSettings) -> dict:
+def _serialize_json(value: IcebergCompactionSettings) -> dict:
     out: dict = {}
     if "target_file_size_mb" in value:
         out["targetFileSizeMB"] = value["target_file_size_mb"]
@@ -29,14 +29,14 @@ def serialize_json(value: IcebergCompactionSettings) -> dict:
         import capo_s3tables.types.iceberg_compaction_strategy
 
         out["strategy"] = (
-            capo_s3tables.types.iceberg_compaction_strategy.serialize_json(
+            capo_s3tables.types.iceberg_compaction_strategy._serialize_json(
                 value["strategy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IcebergCompactionSettings:
+def _deserialize_json(data: dict) -> IcebergCompactionSettings:
     out: IcebergCompactionSettings = {}  # type: ignore[typeddict-item]
     if data.get("targetFileSizeMB") is not None:
         out["target_file_size_mb"] = data["targetFileSizeMB"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> IcebergCompactionSettings:
         import capo_s3tables.types.iceberg_compaction_strategy
 
         out["strategy"] = (
-            capo_s3tables.types.iceberg_compaction_strategy.deserialize_json(
+            capo_s3tables.types.iceberg_compaction_strategy._deserialize_json(
                 data["strategy"]
             )
         )

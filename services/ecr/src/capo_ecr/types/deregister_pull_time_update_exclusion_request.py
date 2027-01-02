@@ -14,7 +14,7 @@ class DeregisterPullTimeUpdateExclusionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeregisterPullTimeUpdateExclusionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeregisterPullTimeUpdateExclusionRequest) -> dict:
     out: dict = {}
     out["principalArn"] = value["principal_arn"]
     return out

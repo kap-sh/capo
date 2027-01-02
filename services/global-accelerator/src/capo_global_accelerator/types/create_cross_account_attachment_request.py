@@ -28,14 +28,14 @@ class CreateCrossAccountAttachmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCrossAccountAttachmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCrossAccountAttachmentRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "principals" in value:
         import capo_global_accelerator.types.principals
 
         out["Principals"] = (
-            capo_global_accelerator.types.principals.serialize_aws_json_1_1(
+            capo_global_accelerator.types.principals._serialize_aws_json_1_1(
                 value["principals"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: CreateCrossAccountAttachmentRequest) -> dict:
         import capo_global_accelerator.types.resources
 
         out["Resources"] = (
-            capo_global_accelerator.types.resources.serialize_aws_json_1_1(
+            capo_global_accelerator.types.resources._serialize_aws_json_1_1(
                 value["resources"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: CreateCrossAccountAttachmentRequest) -> dict:
     if "tags" in value:
         import capo_global_accelerator.types.tags
 
-        out["Tags"] = capo_global_accelerator.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_global_accelerator.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

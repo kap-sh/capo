@@ -21,13 +21,13 @@ class UpdateElasticsearchDomainConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateElasticsearchDomainConfigResponse:
+def _deserialize_json(data: dict) -> UpdateElasticsearchDomainConfigResponse:
     out: UpdateElasticsearchDomainConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainConfig") is not None:
         import capo_elasticsearch_service.types.elasticsearch_domain_config
 
         out["domain_config"] = (
-            capo_elasticsearch_service.types.elasticsearch_domain_config.deserialize_json(
+            capo_elasticsearch_service.types.elasticsearch_domain_config._deserialize_json(
                 data["DomainConfig"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> UpdateElasticsearchDomainConfigResponse:
         import capo_elasticsearch_service.types.dry_run_results
 
         out["dry_run_results"] = (
-            capo_elasticsearch_service.types.dry_run_results.deserialize_json(
+            capo_elasticsearch_service.types.dry_run_results._deserialize_json(
                 data["DryRunResults"]
             )
         )

@@ -17,7 +17,7 @@ class RemoveAllBackendsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveAllBackendsRequest) -> dict:
+def _serialize_json(value: RemoveAllBackendsRequest) -> dict:
     out: dict = {}
     if "clean_amplify_app" in value:
         out["cleanAmplifyApp"] = value["clean_amplify_app"]

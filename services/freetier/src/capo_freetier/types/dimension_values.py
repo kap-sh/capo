@@ -20,17 +20,17 @@ class DimensionValues(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DimensionValues) -> dict:
+def _serialize_aws_json_1_0(value: DimensionValues) -> dict:
     out: dict = {}
     import capo_freetier.types.dimension
 
-    out["Key"] = capo_freetier.types.dimension.serialize_aws_json_1_0(value["key"])
+    out["Key"] = capo_freetier.types.dimension._serialize_aws_json_1_0(value["key"])
     import capo_freetier.types.values
 
-    out["Values"] = capo_freetier.types.values.serialize_aws_json_1_0(value["values"])
+    out["Values"] = capo_freetier.types.values._serialize_aws_json_1_0(value["values"])
     import capo_freetier.types.match_options
 
-    out["MatchOptions"] = capo_freetier.types.match_options.serialize_aws_json_1_0(
+    out["MatchOptions"] = capo_freetier.types.match_options._serialize_aws_json_1_0(
         value["match_options"]
     )
     return out

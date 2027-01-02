@@ -9,7 +9,7 @@ class DeleteViewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteViewInput) -> dict:
+def _serialize_json(value: DeleteViewInput) -> dict:
     out: dict = {}
     out["ViewArn"] = value["view_arn"]
     return out

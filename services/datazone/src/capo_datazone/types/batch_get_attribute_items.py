@@ -11,7 +11,7 @@ BatchGetAttributeItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetAttributeItems:
+def _deserialize_json(data: list) -> BatchGetAttributeItems:
     import capo_datazone.types.batch_get_attribute_output
 
     out: BatchGetAttributeItems = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> BatchGetAttributeItems:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.batch_get_attribute_output.deserialize_json(item)
+            capo_datazone.types.batch_get_attribute_output._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: BatchGetAttributeItems) -> list[Any]:
+def _redact_sensitive(value: BatchGetAttributeItems) -> list[Any]:
     import capo_datazone.types.batch_get_attribute_output
 
     return [
-        capo_datazone.types.batch_get_attribute_output.redact_sensitive(item)
+        capo_datazone.types.batch_get_attribute_output._redact_sensitive(item)
         for item in value
     ]

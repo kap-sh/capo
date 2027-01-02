@@ -26,7 +26,7 @@ class UpdateCertificateProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCertificateProviderRequest) -> dict:
+def _serialize_json(value: UpdateCertificateProviderRequest) -> dict:
     out: dict = {}
     if "lambda_function_arn" in value:
         out["lambdaFunctionArn"] = value["lambda_function_arn"]
@@ -34,7 +34,7 @@ def serialize_json(value: UpdateCertificateProviderRequest) -> dict:
         import capo_iot.types.certificate_provider_account_default_for_operations
 
         out["accountDefaultForOperations"] = (
-            capo_iot.types.certificate_provider_account_default_for_operations.serialize_json(
+            capo_iot.types.certificate_provider_account_default_for_operations._serialize_json(
                 value["account_default_for_operations"]
             )
         )

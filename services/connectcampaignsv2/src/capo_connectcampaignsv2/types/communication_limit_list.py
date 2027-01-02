@@ -11,18 +11,18 @@ CommunicationLimitList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommunicationLimitList) -> list:
+def _serialize_json(value: CommunicationLimitList) -> list:
     import capo_connectcampaignsv2.types.communication_limit
 
     out: list = []
     for item in value:
         out.append(
-            capo_connectcampaignsv2.types.communication_limit.serialize_json(item)
+            capo_connectcampaignsv2.types.communication_limit._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> CommunicationLimitList:
+def _deserialize_json(data: list) -> CommunicationLimitList:
     import capo_connectcampaignsv2.types.communication_limit
 
     out: CommunicationLimitList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> CommunicationLimitList:
         if item is None:
             continue
         out.append(
-            capo_connectcampaignsv2.types.communication_limit.deserialize_json(item)
+            capo_connectcampaignsv2.types.communication_limit._deserialize_json(item)
         )
     return out

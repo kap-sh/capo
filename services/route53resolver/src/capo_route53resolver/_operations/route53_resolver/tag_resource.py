@@ -37,35 +37,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_route53resolver.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceErrorException":
-            raise capo_route53resolver.errors.internal_service_error_exception.InternalServiceErrorException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.internal_service_error_exception.InternalServiceErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_route53resolver.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_route53resolver.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagException":
-            raise capo_route53resolver.errors.invalid_tag_exception.InvalidTagException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.invalid_tag_exception.InvalidTagException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_route53resolver.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_route53resolver.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_route53resolver.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_route53resolver.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -131,7 +131,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Route53Resolver.TagResource"
     body: bytes | None = json.dumps(
-        capo_route53resolver.types.tag_resource_request.serialize_aws_json_1_1(input_),
+        capo_route53resolver.types.tag_resource_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

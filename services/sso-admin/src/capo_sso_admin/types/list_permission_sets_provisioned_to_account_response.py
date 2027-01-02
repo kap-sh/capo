@@ -19,7 +19,7 @@ class ListPermissionSetsProvisionedToAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListPermissionSetsProvisionedToAccountResponse:
     out: ListPermissionSetsProvisionedToAccountResponse = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(
         import capo_sso_admin.types.permission_set_list
 
         out["permission_sets"] = (
-            capo_sso_admin.types.permission_set_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.permission_set_list._deserialize_aws_json_1_1(
                 data["PermissionSets"]
             )
         )

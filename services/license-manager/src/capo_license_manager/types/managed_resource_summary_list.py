@@ -11,7 +11,7 @@ ManagedResourceSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ManagedResourceSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ManagedResourceSummaryList:
     import capo_license_manager.types.managed_resource_summary
 
     out: ManagedResourceSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ManagedResourceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.managed_resource_summary.deserialize_aws_json_1_1(
+            capo_license_manager.types.managed_resource_summary._deserialize_aws_json_1_1(
                 item
             )
         )

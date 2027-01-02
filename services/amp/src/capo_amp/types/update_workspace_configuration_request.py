@@ -28,7 +28,7 @@ class UpdateWorkspaceConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkspaceConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateWorkspaceConfigurationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -36,7 +36,7 @@ def serialize_json(value: UpdateWorkspaceConfigurationRequest) -> dict:
         import capo_amp.types.limits_per_label_set_list
 
         out["limitsPerLabelSet"] = (
-            capo_amp.types.limits_per_label_set_list.serialize_json(
+            capo_amp.types.limits_per_label_set_list._serialize_json(
                 value["limits_per_label_set"]
             )
         )

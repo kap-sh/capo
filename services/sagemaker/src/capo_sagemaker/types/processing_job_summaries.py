@@ -11,7 +11,7 @@ ProcessingJobSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProcessingJobSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ProcessingJobSummaries:
     import capo_sagemaker.types.processing_job_summary
 
     out: ProcessingJobSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ProcessingJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.processing_job_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.processing_job_summary._deserialize_aws_json_1_1(item)
         )
     return out

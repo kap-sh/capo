@@ -39,7 +39,7 @@ class LiveTailSessionStart(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionStart:
+def _deserialize_aws_json_1_1(data: dict) -> LiveTailSessionStart:
     out: LiveTailSessionStart = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionStart:
         import capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers
 
         out["log_group_identifiers"] = (
-            capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.start_live_tail_log_group_identifiers._deserialize_aws_json_1_1(
                 data["logGroupIdentifiers"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionStart:
         import capo_cloudwatch_logs.types.input_log_stream_names
 
         out["log_stream_names"] = (
-            capo_cloudwatch_logs.types.input_log_stream_names.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.input_log_stream_names._deserialize_aws_json_1_1(
                 data["logStreamNames"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionStart:
         import capo_cloudwatch_logs.types.input_log_stream_names
 
         out["log_stream_name_prefixes"] = (
-            capo_cloudwatch_logs.types.input_log_stream_names.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.input_log_stream_names._deserialize_aws_json_1_1(
                 data["logStreamNamePrefixes"]
             )
         )
@@ -74,10 +74,10 @@ def deserialize_aws_json_1_1(data: dict) -> LiveTailSessionStart:
     return out
 
 
-def deserialize_event_aws_json_1_1(message: Message) -> LiveTailSessionStart:
+def _deserialize_event_aws_json_1_1(message: Message) -> LiveTailSessionStart:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: LiveTailSessionStart = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_aws_json_1_1(json.loads(payload))
+        out = _deserialize_aws_json_1_1(json.loads(payload))
     return out

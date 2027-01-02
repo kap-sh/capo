@@ -31,7 +31,7 @@ class OriginIdentity(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OriginIdentity:
+def _deserialize_query(el: Element) -> OriginIdentity:
     out: OriginIdentity = {}  # type: ignore[typeddict-item]
     child_subject = el.find("Subject")
     if child_subject is not None:
@@ -48,7 +48,7 @@ def deserialize_query(el: Element) -> OriginIdentity:
     return out
 
 
-def redact_sensitive(value: OriginIdentity) -> dict[str, Any]:
+def _redact_sensitive(value: OriginIdentity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subject" in value:
         out["subject"] = "*** Sensitive Data Redacted ***"

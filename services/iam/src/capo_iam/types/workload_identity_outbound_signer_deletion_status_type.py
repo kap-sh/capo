@@ -8,9 +8,9 @@ workloadIdentityOutboundSignerDeletionStatusType: TypeAlias = Literal["SUCCEEDED
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> workloadIdentityOutboundSignerDeletionStatusType:
+def _from_query_text(text: str) -> workloadIdentityOutboundSignerDeletionStatusType:
     return cast(workloadIdentityOutboundSignerDeletionStatusType, text)
 
 
-def deserialize_query(el: Element) -> workloadIdentityOutboundSignerDeletionStatusType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> workloadIdentityOutboundSignerDeletionStatusType:
+    return _from_query_text(el.text or "")

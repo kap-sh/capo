@@ -19,7 +19,7 @@ class MandatoryBaselineEvidence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MandatoryBaselineEvidence:
+def _deserialize_json(data: dict) -> MandatoryBaselineEvidence:
     out: MandatoryBaselineEvidence = {}  # type: ignore[typeddict-item]
     if data.get("baselineArn") is not None:
         out["baseline_arn"] = data["baselineArn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> MandatoryBaselineEvidence:
         import capo_continuum.types.vulnerability_id_list
 
         out["vulnerability_ids"] = (
-            capo_continuum.types.vulnerability_id_list.deserialize_json(
+            capo_continuum.types.vulnerability_id_list._deserialize_json(
                 data["vulnerabilityIds"]
             )
         )

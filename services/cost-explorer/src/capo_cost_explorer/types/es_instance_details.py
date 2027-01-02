@@ -23,7 +23,7 @@ class ESInstanceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ESInstanceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ESInstanceDetails:
     out: ESInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("InstanceClass") is not None:
         out["instance_class"] = data["InstanceClass"]

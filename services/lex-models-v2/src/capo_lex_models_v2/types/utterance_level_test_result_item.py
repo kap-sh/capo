@@ -24,7 +24,7 @@ class UtteranceLevelTestResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UtteranceLevelTestResultItem:
+def _deserialize_json(data: dict) -> UtteranceLevelTestResultItem:
     out: UtteranceLevelTestResultItem = {}  # type: ignore[typeddict-item]
     if data.get("recordNumber") is not None:
         out["record_number"] = data["recordNumber"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> UtteranceLevelTestResultItem:
         import capo_lex_models_v2.types.test_set_turn_result
 
         out["turn_result"] = (
-            capo_lex_models_v2.types.test_set_turn_result.deserialize_json(
+            capo_lex_models_v2.types.test_set_turn_result._deserialize_json(
                 data["turnResult"]
             )
         )

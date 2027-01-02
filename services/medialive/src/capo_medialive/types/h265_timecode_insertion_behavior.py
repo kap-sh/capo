@@ -10,9 +10,9 @@ H265TimecodeInsertionBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265TimecodeInsertionBehavior) -> str:
+def _serialize_json(value: H265TimecodeInsertionBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265TimecodeInsertionBehavior:
+def _deserialize_json(data: str) -> H265TimecodeInsertionBehavior:
     return cast(H265TimecodeInsertionBehavior, data)

@@ -25,7 +25,7 @@ class ProcessingInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingInput) -> dict:
+def _serialize_aws_json_1_1(value: ProcessingInput) -> dict:
     out: dict = {}
     if "input_name" in value:
         out["InputName"] = value["input_name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ProcessingInput) -> dict:
         import capo_sagemaker.types.processing_s3_input
 
         out["S3Input"] = (
-            capo_sagemaker.types.processing_s3_input.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_input._serialize_aws_json_1_1(
                 value["s3_input"]
             )
         )
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: ProcessingInput) -> dict:
         import capo_sagemaker.types.dataset_definition
 
         out["DatasetDefinition"] = (
-            capo_sagemaker.types.dataset_definition.serialize_aws_json_1_1(
+            capo_sagemaker.types.dataset_definition._serialize_aws_json_1_1(
                 value["dataset_definition"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProcessingInput:
+def _deserialize_aws_json_1_1(data: dict) -> ProcessingInput:
     out: ProcessingInput = {}  # type: ignore[typeddict-item]
     if data.get("InputName") is not None:
         out["input_name"] = data["InputName"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingInput:
         import capo_sagemaker.types.processing_s3_input
 
         out["s3_input"] = (
-            capo_sagemaker.types.processing_s3_input.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_input._deserialize_aws_json_1_1(
                 data["S3Input"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingInput:
         import capo_sagemaker.types.dataset_definition
 
         out["dataset_definition"] = (
-            capo_sagemaker.types.dataset_definition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.dataset_definition._deserialize_aws_json_1_1(
                 data["DatasetDefinition"]
             )
         )

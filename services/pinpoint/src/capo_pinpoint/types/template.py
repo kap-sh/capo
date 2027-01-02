@@ -16,7 +16,7 @@ class Template(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Template) -> dict:
+def _serialize_json(value: Template) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -25,7 +25,7 @@ def serialize_json(value: Template) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Template:
+def _deserialize_json(data: dict) -> Template:
     out: Template = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

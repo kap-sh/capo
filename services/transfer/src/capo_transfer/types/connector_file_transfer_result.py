@@ -23,7 +23,7 @@ class ConnectorFileTransferResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConnectorFileTransferResult:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectorFileTransferResult:
     out: ConnectorFileTransferResult = {}  # type: ignore[typeddict-item]
     if data.get("FilePath") is not None:
         out["file_path"] = data["FilePath"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectorFileTransferResult:
         import capo_transfer.types.transfer_table_status
 
         out["status_code"] = (
-            capo_transfer.types.transfer_table_status.deserialize_aws_json_1_1(
+            capo_transfer.types.transfer_table_status._deserialize_aws_json_1_1(
                 data["StatusCode"]
             )
         )

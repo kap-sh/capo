@@ -29,12 +29,12 @@ class LastCrawlInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LastCrawlInfo:
+def _deserialize_aws_json_1_1(data: dict) -> LastCrawlInfo:
     out: LastCrawlInfo = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_glue.types.last_crawl_status
 
-        out["status"] = capo_glue.types.last_crawl_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.last_crawl_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("ErrorMessage") is not None:
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> LastCrawlInfo:
     if data.get("StartTime") is not None:
         import capo_glue.types.timestamp
 
-        out["start_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     return out

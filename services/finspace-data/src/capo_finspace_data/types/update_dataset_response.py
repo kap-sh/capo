@@ -14,7 +14,7 @@ class UpdateDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDatasetResponse:
+def _deserialize_json(data: dict) -> UpdateDatasetResponse:
     out: UpdateDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:
         out["dataset_id"] = data["datasetId"]

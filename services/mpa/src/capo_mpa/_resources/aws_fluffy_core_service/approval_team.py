@@ -103,9 +103,9 @@ class ApprovalTeam:
         ) -> dict[str, Any]:
             import capo_mpa.types.create_approval_team_request
 
-            return capo_mpa.types.create_approval_team_request.redact_sensitive(input_)
+            return capo_mpa.types.create_approval_team_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateApprovalTeam", redact_input=_redact_input),
         )
@@ -169,9 +169,9 @@ class ApprovalTeam:
         ) -> dict[str, Any]:
             import capo_mpa.types.get_approval_team_response
 
-            return capo_mpa.types.get_approval_team_response.redact_sensitive(output)
+            return capo_mpa.types.get_approval_team_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetApprovalTeam", redact_output=_redact_output),
         )
@@ -240,9 +240,9 @@ class ApprovalTeam:
         ) -> dict[str, Any]:
             import capo_mpa.types.update_approval_team_request
 
-            return capo_mpa.types.update_approval_team_request.redact_sensitive(input_)
+            return capo_mpa.types.update_approval_team_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateApprovalTeam", redact_input=_redact_input),
         )
@@ -303,7 +303,7 @@ class ApprovalTeam:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteInactiveApprovalTeamVersion")
         )
         input_: capo_mpa.types.delete_inactive_approval_team_version_request.DeleteInactiveApprovalTeamVersionRequest = {
@@ -359,9 +359,9 @@ class ApprovalTeam:
         ) -> dict[str, Any]:
             import capo_mpa.types.list_approval_teams_response
 
-            return capo_mpa.types.list_approval_teams_response.redact_sensitive(output)
+            return capo_mpa.types.list_approval_teams_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListApprovalTeams", redact_output=_redact_output),
         )
@@ -416,7 +416,7 @@ class ApprovalTeam:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartActiveApprovalTeamDeletion")
         )
         input_: capo_mpa.types.start_active_approval_team_deletion_request.StartActiveApprovalTeamDeletionRequest = {
@@ -471,7 +471,7 @@ class ApprovalTeam:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartApprovalTeamBaseline")
         )
         input_: capo_mpa.types.start_approval_team_baseline_request.StartApprovalTeamBaselineRequest = {
@@ -546,9 +546,9 @@ class AsyncApprovalTeam:
         ) -> dict[str, Any]:
             import capo_mpa.types.create_approval_team_request
 
-            return capo_mpa.types.create_approval_team_request.redact_sensitive(input_)
+            return capo_mpa.types.create_approval_team_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateApprovalTeam", redact_input=_redact_input),
         )
@@ -613,9 +613,9 @@ class AsyncApprovalTeam:
         ) -> dict[str, Any]:
             import capo_mpa.types.get_approval_team_response
 
-            return capo_mpa.types.get_approval_team_response.redact_sensitive(output)
+            return capo_mpa.types.get_approval_team_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetApprovalTeam", redact_output=_redact_output),
         )
@@ -685,9 +685,9 @@ class AsyncApprovalTeam:
         ) -> dict[str, Any]:
             import capo_mpa.types.update_approval_team_request
 
-            return capo_mpa.types.update_approval_team_request.redact_sensitive(input_)
+            return capo_mpa.types.update_approval_team_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateApprovalTeam", redact_input=_redact_input),
         )
@@ -749,7 +749,7 @@ class AsyncApprovalTeam:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteInactiveApprovalTeamVersion")
         )
         input_: capo_mpa.types.delete_inactive_approval_team_version_request.DeleteInactiveApprovalTeamVersionRequest = {
@@ -806,9 +806,9 @@ class AsyncApprovalTeam:
         ) -> dict[str, Any]:
             import capo_mpa.types.list_approval_teams_response
 
-            return capo_mpa.types.list_approval_teams_response.redact_sensitive(output)
+            return capo_mpa.types.list_approval_teams_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListApprovalTeams", redact_output=_redact_output),
         )
@@ -864,7 +864,7 @@ class AsyncApprovalTeam:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartActiveApprovalTeamDeletion")
         )
         input_: capo_mpa.types.start_active_approval_team_deletion_request.StartActiveApprovalTeamDeletionRequest = {
@@ -920,7 +920,7 @@ class AsyncApprovalTeam:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartApprovalTeamBaseline")
         )
         input_: capo_mpa.types.start_approval_team_baseline_request.StartApprovalTeamBaselineRequest = {

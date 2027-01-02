@@ -20,12 +20,12 @@ class DescribeFileSystemsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFileSystemsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFileSystemsRequest) -> dict:
     out: dict = {}
     if "file_system_ids" in value:
         import capo_fsx.types.file_system_ids
 
-        out["FileSystemIds"] = capo_fsx.types.file_system_ids.serialize_aws_json_1_1(
+        out["FileSystemIds"] = capo_fsx.types.file_system_ids._serialize_aws_json_1_1(
             value["file_system_ids"]
         )
     if "max_results" in value:

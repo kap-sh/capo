@@ -14,9 +14,9 @@ ChangeSetStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ChangeSetStatus) -> str:
+def _serialize_cbor(value: ChangeSetStatus) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ChangeSetStatus:
+def _deserialize_cbor(data: str) -> ChangeSetStatus:
     return cast(ChangeSetStatus, data)

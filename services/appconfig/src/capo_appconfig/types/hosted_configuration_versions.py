@@ -19,13 +19,13 @@ class HostedConfigurationVersions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HostedConfigurationVersions:
+def _deserialize_json(data: dict) -> HostedConfigurationVersions:
     out: HostedConfigurationVersions = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_appconfig.types.hosted_configuration_version_summary_list
 
         out["items"] = (
-            capo_appconfig.types.hosted_configuration_version_summary_list.deserialize_json(
+            capo_appconfig.types.hosted_configuration_version_summary_list._deserialize_json(
                 data["Items"]
             )
         )

@@ -16,7 +16,7 @@ class ExportTaskExecutionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportTaskExecutionInfo:
+def _deserialize_aws_json_1_1(data: dict) -> ExportTaskExecutionInfo:
     out: ExportTaskExecutionInfo = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:
         out["creation_time"] = data["creationTime"]

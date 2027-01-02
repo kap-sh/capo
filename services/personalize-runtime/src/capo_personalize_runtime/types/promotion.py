@@ -27,7 +27,7 @@ class Promotion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Promotion) -> dict:
+def _serialize_json(value: Promotion) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -39,20 +39,20 @@ def serialize_json(value: Promotion) -> dict:
         import capo_personalize_runtime.types.filter_values
 
         out["filterValues"] = (
-            capo_personalize_runtime.types.filter_values.serialize_json(
+            capo_personalize_runtime.types.filter_values._serialize_json(
                 value["filter_values"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Promotion) -> dict[str, Any]:
+def _redact_sensitive(value: Promotion) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_values" in value:
         import capo_personalize_runtime.types.filter_values
 
         out["filter_values"] = (
-            capo_personalize_runtime.types.filter_values.redact_sensitive(
+            capo_personalize_runtime.types.filter_values._redact_sensitive(
                 value["filter_values"]
             )
         )

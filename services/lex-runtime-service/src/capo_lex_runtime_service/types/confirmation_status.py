@@ -10,9 +10,9 @@ ConfirmationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfirmationStatus) -> str:
+def _serialize_json(value: ConfirmationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConfirmationStatus:
+def _deserialize_json(data: str) -> ConfirmationStatus:
     return cast(ConfirmationStatus, data)

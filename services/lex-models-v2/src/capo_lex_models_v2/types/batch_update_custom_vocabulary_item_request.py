@@ -23,12 +23,12 @@ class BatchUpdateCustomVocabularyItemRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateCustomVocabularyItemRequest) -> dict:
+def _serialize_json(value: BatchUpdateCustomVocabularyItemRequest) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.update_custom_vocabulary_items_list
 
     out["customVocabularyItemList"] = (
-        capo_lex_models_v2.types.update_custom_vocabulary_items_list.serialize_json(
+        capo_lex_models_v2.types.update_custom_vocabulary_items_list._serialize_json(
             value["custom_vocabulary_item_list"]
         )
     )

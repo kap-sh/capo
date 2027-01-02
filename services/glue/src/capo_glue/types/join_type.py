@@ -13,9 +13,9 @@ JoinType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JoinType) -> str:
+def _serialize_aws_json_1_1(value: JoinType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> JoinType:
+def _deserialize_aws_json_1_1(data: str) -> JoinType:
     return cast(JoinType, data)

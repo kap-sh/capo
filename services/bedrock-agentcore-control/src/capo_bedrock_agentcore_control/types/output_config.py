@@ -16,25 +16,25 @@ class OutputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputConfig) -> dict:
+def _serialize_json(value: OutputConfig) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.cloud_watch_output_config
 
     out["cloudWatchConfig"] = (
-        capo_bedrock_agentcore_control.types.cloud_watch_output_config.serialize_json(
+        capo_bedrock_agentcore_control.types.cloud_watch_output_config._serialize_json(
             value["cloud_watch_config"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> OutputConfig:
+def _deserialize_json(data: dict) -> OutputConfig:
     out: OutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchConfig") is not None:
         import capo_bedrock_agentcore_control.types.cloud_watch_output_config
 
         out["cloud_watch_config"] = (
-            capo_bedrock_agentcore_control.types.cloud_watch_output_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.cloud_watch_output_config._deserialize_json(
                 data["cloudWatchConfig"]
             )
         )

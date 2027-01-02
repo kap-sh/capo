@@ -17,7 +17,7 @@ class ListPlansRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListPlansRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListPlansRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: ListPlansRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPlansRequest) -> dict:
+def _serialize_cbor(value: ListPlansRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

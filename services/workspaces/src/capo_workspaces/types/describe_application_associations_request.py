@@ -25,7 +25,7 @@ class DescribeApplicationAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApplicationAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeApplicationAssociationsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DescribeApplicationAssociationsRequest) -> dic
     import capo_workspaces.types.application_associated_resource_type_list
 
     out["AssociatedResourceTypes"] = (
-        capo_workspaces.types.application_associated_resource_type_list.serialize_aws_json_1_1(
+        capo_workspaces.types.application_associated_resource_type_list._serialize_aws_json_1_1(
             value["associated_resource_types"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: DescribeApplicationAssociationsRequest) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeApplicationAssociationsRequest) -> dict:
+def _serialize_cbor(value: DescribeApplicationAssociationsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -53,7 +53,7 @@ def serialize_cbor(value: DescribeApplicationAssociationsRequest) -> dict:
     import capo_workspaces.types.application_associated_resource_type_list
 
     out["AssociatedResourceTypes"] = (
-        capo_workspaces.types.application_associated_resource_type_list.serialize_cbor(
+        capo_workspaces.types.application_associated_resource_type_list._serialize_cbor(
             value["associated_resource_types"]
         )
     )

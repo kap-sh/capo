@@ -17,9 +17,9 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagResourceInput) -> dict:
+def _serialize_json(value: TagResourceInput) -> dict:
     out: dict = {}
     import capo_continuum.types.tag_map
 
-    out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
+    out["tags"] = capo_continuum.types.tag_map._serialize_json(value["tags"])
     return out

@@ -20,7 +20,7 @@ class HsmStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> HsmStatus:
+def _deserialize_query(el: Element) -> HsmStatus:
     out: HsmStatus = {}  # type: ignore[typeddict-item]
     child_hsm_client_certificate_identifier = el.find("HsmClientCertificateIdentifier")
     if child_hsm_client_certificate_identifier is not None:

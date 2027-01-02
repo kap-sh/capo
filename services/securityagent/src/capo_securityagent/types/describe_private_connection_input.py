@@ -16,7 +16,7 @@ class DescribePrivateConnectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePrivateConnectionInput) -> dict:
+def _serialize_json(value: DescribePrivateConnectionInput) -> dict:
     out: dict = {}
     out["privateConnectionName"] = value["private_connection_name"]
     return out

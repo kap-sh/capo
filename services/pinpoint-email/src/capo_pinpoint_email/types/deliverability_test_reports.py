@@ -11,7 +11,7 @@ DeliverabilityTestReports: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeliverabilityTestReports:
+def _deserialize_json(data: list) -> DeliverabilityTestReports:
     import capo_pinpoint_email.types.deliverability_test_report
 
     out: DeliverabilityTestReports = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DeliverabilityTestReports:
         if item is None:
             continue
         out.append(
-            capo_pinpoint_email.types.deliverability_test_report.deserialize_json(item)
+            capo_pinpoint_email.types.deliverability_test_report._deserialize_json(item)
         )
     return out

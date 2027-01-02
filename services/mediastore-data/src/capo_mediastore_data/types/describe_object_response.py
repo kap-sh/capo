@@ -30,6 +30,6 @@ class DescribeObjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeObjectResponse:
+def _deserialize_json(data: dict) -> DescribeObjectResponse:
     out: DescribeObjectResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -16,7 +16,7 @@ class Phase1DHGroupNumbersListValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Phase1DHGroupNumbersListValue:
+def _deserialize_ec2_query(el: Element) -> Phase1DHGroupNumbersListValue:
     out: Phase1DHGroupNumbersListValue = {}  # type: ignore[typeddict-item]
     child_value = el.find("value")
     if child_value is not None:

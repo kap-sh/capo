@@ -15,9 +15,9 @@ FillingType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FillingType) -> str:
+def _serialize_aws_json_1_1(value: FillingType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FillingType:
+def _deserialize_aws_json_1_1(data: str) -> FillingType:
     return cast(FillingType, data)

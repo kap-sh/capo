@@ -20,7 +20,7 @@ class BackendAuthAppleProviderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendAuthAppleProviderConfig) -> dict:
+def _serialize_json(value: BackendAuthAppleProviderConfig) -> dict:
     out: dict = {}
     if "client_id" in value:
         out["client_id"] = value["client_id"]
@@ -33,7 +33,7 @@ def serialize_json(value: BackendAuthAppleProviderConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BackendAuthAppleProviderConfig:
+def _deserialize_json(data: dict) -> BackendAuthAppleProviderConfig:
     out: BackendAuthAppleProviderConfig = {}  # type: ignore[typeddict-item]
     if data.get("client_id") is not None:
         out["client_id"] = data["client_id"]

@@ -63,7 +63,7 @@ SearchFilter: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchFilter) -> dict:
+def _serialize_cbor(value: SearchFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SearchFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -72,7 +72,7 @@ def serialize_cbor(value: SearchFilter) -> dict:
         import capo_context.types.filter_attribute
 
         return {
-            "equalTo": capo_context.types.filter_attribute.serialize_cbor(
+            "equalTo": capo_context.types.filter_attribute._serialize_cbor(
                 value["equalTo"]
             )
         }
@@ -80,7 +80,7 @@ def serialize_cbor(value: SearchFilter) -> dict:
         import capo_context.types.filter_attribute
 
         return {
-            "notEqualTo": capo_context.types.filter_attribute.serialize_cbor(
+            "notEqualTo": capo_context.types.filter_attribute._serialize_cbor(
                 value["notEqualTo"]
             )
         }
@@ -88,7 +88,7 @@ def serialize_cbor(value: SearchFilter) -> dict:
         import capo_context.types.filter_attribute
 
         return {
-            "greaterThan": capo_context.types.filter_attribute.serialize_cbor(
+            "greaterThan": capo_context.types.filter_attribute._serialize_cbor(
                 value["greaterThan"]
             )
         }
@@ -96,7 +96,7 @@ def serialize_cbor(value: SearchFilter) -> dict:
         import capo_context.types.filter_attribute
 
         return {
-            "greaterThanOrEqualTo": capo_context.types.filter_attribute.serialize_cbor(
+            "greaterThanOrEqualTo": capo_context.types.filter_attribute._serialize_cbor(
                 value["greaterThanOrEqualTo"]
             )
         }
@@ -104,7 +104,7 @@ def serialize_cbor(value: SearchFilter) -> dict:
         import capo_context.types.filter_attribute
 
         return {
-            "lessThan": capo_context.types.filter_attribute.serialize_cbor(
+            "lessThan": capo_context.types.filter_attribute._serialize_cbor(
                 value["lessThan"]
             )
         }
@@ -112,19 +112,19 @@ def serialize_cbor(value: SearchFilter) -> dict:
         import capo_context.types.filter_attribute
 
         return {
-            "lessThanOrEqualTo": capo_context.types.filter_attribute.serialize_cbor(
+            "lessThanOrEqualTo": capo_context.types.filter_attribute._serialize_cbor(
                 value["lessThanOrEqualTo"]
             )
         }
     elif "in" in value:
         import capo_context.types.filter_attribute
 
-        return {"in": capo_context.types.filter_attribute.serialize_cbor(value["in"])}
+        return {"in": capo_context.types.filter_attribute._serialize_cbor(value["in"])}
     elif "andAll" in value:
         import capo_context.types.search_filter_list
 
         return {
-            "andAll": capo_context.types.search_filter_list.serialize_cbor(
+            "andAll": capo_context.types.search_filter_list._serialize_cbor(
                 value["andAll"]
             )
         }

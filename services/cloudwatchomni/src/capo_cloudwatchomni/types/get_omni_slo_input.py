@@ -17,7 +17,7 @@ class GetOmniSloInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetOmniSloInput) -> dict:
+def _serialize_cbor(value: GetOmniSloInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["sloId"] = value["slo_id"]

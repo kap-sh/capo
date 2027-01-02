@@ -29,7 +29,7 @@ class RateBasedRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RateBasedRule:
+def _deserialize_aws_json_1_1(data: dict) -> RateBasedRule:
     out: RateBasedRule = {}  # type: ignore[typeddict-item]
     if data.get("RuleId") is not None:
         out["rule_id"] = data["RuleId"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> RateBasedRule:
         import capo_waf_regional.types.predicates
 
         out["match_predicates"] = (
-            capo_waf_regional.types.predicates.deserialize_aws_json_1_1(
+            capo_waf_regional.types.predicates._deserialize_aws_json_1_1(
                 data["MatchPredicates"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> RateBasedRule:
     if data.get("RateKey") is not None:
         import capo_waf_regional.types.rate_key
 
-        out["rate_key"] = capo_waf_regional.types.rate_key.deserialize_aws_json_1_1(
+        out["rate_key"] = capo_waf_regional.types.rate_key._deserialize_aws_json_1_1(
             data["RateKey"]
         )
     else:

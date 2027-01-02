@@ -16,23 +16,23 @@ class TargetObjectKeyFormat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetObjectKeyFormat) -> dict:
+def _serialize_json(value: TargetObjectKeyFormat) -> dict:
     out: dict = {}
     import capo_s3tables.types.partitioned_prefix
 
-    out["partitionedPrefix"] = capo_s3tables.types.partitioned_prefix.serialize_json(
+    out["partitionedPrefix"] = capo_s3tables.types.partitioned_prefix._serialize_json(
         value["partitioned_prefix"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TargetObjectKeyFormat:
+def _deserialize_json(data: dict) -> TargetObjectKeyFormat:
     out: TargetObjectKeyFormat = {}  # type: ignore[typeddict-item]
     if data.get("partitionedPrefix") is not None:
         import capo_s3tables.types.partitioned_prefix
 
         out["partitioned_prefix"] = (
-            capo_s3tables.types.partitioned_prefix.deserialize_json(
+            capo_s3tables.types.partitioned_prefix._deserialize_json(
                 data["partitionedPrefix"]
             )
         )

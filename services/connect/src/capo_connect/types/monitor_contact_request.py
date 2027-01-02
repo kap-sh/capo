@@ -28,7 +28,7 @@ class MonitorContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitorContactRequest) -> dict:
+def _serialize_json(value: MonitorContactRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["ContactId"] = value["contact_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: MonitorContactRequest) -> dict:
         import capo_connect.types.allowed_monitor_capabilities
 
         out["AllowedMonitorCapabilities"] = (
-            capo_connect.types.allowed_monitor_capabilities.serialize_json(
+            capo_connect.types.allowed_monitor_capabilities._serialize_json(
                 value["allowed_monitor_capabilities"]
             )
         )

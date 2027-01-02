@@ -9,12 +9,12 @@ GroupByResults: TypeAlias = list["capo_securityhub.types.group_by_result.GroupBy
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroupByResults:
+def _deserialize_json(data: list) -> GroupByResults:
     import capo_securityhub.types.group_by_result
 
     out: GroupByResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.group_by_result.deserialize_json(item))
+        out.append(capo_securityhub.types.group_by_result._deserialize_json(item))
     return out

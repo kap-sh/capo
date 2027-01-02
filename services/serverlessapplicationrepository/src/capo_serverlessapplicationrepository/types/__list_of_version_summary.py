@@ -11,7 +11,7 @@ __listOfVersionSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfVersionSummary:
+def _deserialize_json(data: list) -> __listOfVersionSummary:
     import capo_serverlessapplicationrepository.types.version_summary
 
     out: __listOfVersionSummary = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfVersionSummary:
         if item is None:
             continue
         out.append(
-            capo_serverlessapplicationrepository.types.version_summary.deserialize_json(
+            capo_serverlessapplicationrepository.types.version_summary._deserialize_json(
                 item
             )
         )

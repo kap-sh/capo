@@ -17,14 +17,14 @@ class RedshiftDatabase(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftDatabase) -> dict:
+def _serialize_aws_json_1_1(value: RedshiftDatabase) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     out["ClusterIdentifier"] = value["cluster_identifier"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RedshiftDatabase:
+def _deserialize_aws_json_1_1(data: dict) -> RedshiftDatabase:
     out: RedshiftDatabase = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]

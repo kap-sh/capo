@@ -30,13 +30,13 @@ class PackageGroupOriginRestriction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageGroupOriginRestriction:
+def _deserialize_json(data: dict) -> PackageGroupOriginRestriction:
     out: PackageGroupOriginRestriction = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         import capo_codeartifact.types.package_group_origin_restriction_mode
 
         out["mode"] = (
-            capo_codeartifact.types.package_group_origin_restriction_mode.deserialize_json(
+            capo_codeartifact.types.package_group_origin_restriction_mode._deserialize_json(
                 data["mode"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> PackageGroupOriginRestriction:
         import capo_codeartifact.types.package_group_origin_restriction_mode
 
         out["effective_mode"] = (
-            capo_codeartifact.types.package_group_origin_restriction_mode.deserialize_json(
+            capo_codeartifact.types.package_group_origin_restriction_mode._deserialize_json(
                 data["effectiveMode"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> PackageGroupOriginRestriction:
         import capo_codeartifact.types.package_group_reference
 
         out["inherited_from"] = (
-            capo_codeartifact.types.package_group_reference.deserialize_json(
+            capo_codeartifact.types.package_group_reference._deserialize_json(
                 data["inheritedFrom"]
             )
         )

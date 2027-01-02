@@ -17,7 +17,7 @@ class ListProtectedResourceCoveragesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProtectedResourceCoveragesOutput:
+def _deserialize_json(data: dict) -> ListProtectedResourceCoveragesOutput:
     out: ListProtectedResourceCoveragesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListProtectedResourceCoveragesOutput:
         import capo_network_security_manager.types.resource_coverage_summary_list
 
         out["resource_coverages"] = (
-            capo_network_security_manager.types.resource_coverage_summary_list.deserialize_json(
+            capo_network_security_manager.types.resource_coverage_summary_list._deserialize_json(
                 data["resourceCoverages"]
             )
         )

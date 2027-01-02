@@ -16,7 +16,7 @@ class ColumnSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnSelector) -> dict:
+def _serialize_json(value: ColumnSelector) -> dict:
     out: dict = {}
     if "regex" in value:
         out["Regex"] = value["regex"]
@@ -25,7 +25,7 @@ def serialize_json(value: ColumnSelector) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ColumnSelector:
+def _deserialize_json(data: dict) -> ColumnSelector:
     out: ColumnSelector = {}  # type: ignore[typeddict-item]
     if data.get("Regex") is not None:
         out["regex"] = data["Regex"]

@@ -23,7 +23,7 @@ class AwsRdsDbSubnetGroupSubnet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbSubnetGroupSubnet) -> dict:
+def _serialize_json(value: AwsRdsDbSubnetGroupSubnet) -> dict:
     out: dict = {}
     if "subnet_identifier" in value:
         out["SubnetIdentifier"] = value["subnet_identifier"]
@@ -31,7 +31,7 @@ def serialize_json(value: AwsRdsDbSubnetGroupSubnet) -> dict:
         import capo_securityhub.types.aws_rds_db_subnet_group_subnet_availability_zone
 
         out["SubnetAvailabilityZone"] = (
-            capo_securityhub.types.aws_rds_db_subnet_group_subnet_availability_zone.serialize_json(
+            capo_securityhub.types.aws_rds_db_subnet_group_subnet_availability_zone._serialize_json(
                 value["subnet_availability_zone"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: AwsRdsDbSubnetGroupSubnet) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbSubnetGroupSubnet:
+def _deserialize_json(data: dict) -> AwsRdsDbSubnetGroupSubnet:
     out: AwsRdsDbSubnetGroupSubnet = {}  # type: ignore[typeddict-item]
     if data.get("SubnetIdentifier") is not None:
         out["subnet_identifier"] = data["SubnetIdentifier"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> AwsRdsDbSubnetGroupSubnet:
         import capo_securityhub.types.aws_rds_db_subnet_group_subnet_availability_zone
 
         out["subnet_availability_zone"] = (
-            capo_securityhub.types.aws_rds_db_subnet_group_subnet_availability_zone.deserialize_json(
+            capo_securityhub.types.aws_rds_db_subnet_group_subnet_availability_zone._deserialize_json(
                 data["SubnetAvailabilityZone"]
             )
         )

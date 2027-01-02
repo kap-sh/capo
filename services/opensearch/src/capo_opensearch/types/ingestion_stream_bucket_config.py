@@ -24,7 +24,7 @@ class IngestionStreamBucketConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionStreamBucketConfig) -> dict:
+def _serialize_json(value: IngestionStreamBucketConfig) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     if "bucket_owner_account_id" in value:
@@ -33,14 +33,14 @@ def serialize_json(value: IngestionStreamBucketConfig) -> dict:
         import capo_opensearch.types.ingestion_initial_scan
 
         out["InitialScan"] = (
-            capo_opensearch.types.ingestion_initial_scan.serialize_json(
+            capo_opensearch.types.ingestion_initial_scan._serialize_json(
                 value["initial_scan"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IngestionStreamBucketConfig:
+def _deserialize_json(data: dict) -> IngestionStreamBucketConfig:
     out: IngestionStreamBucketConfig = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> IngestionStreamBucketConfig:
         import capo_opensearch.types.ingestion_initial_scan
 
         out["initial_scan"] = (
-            capo_opensearch.types.ingestion_initial_scan.deserialize_json(
+            capo_opensearch.types.ingestion_initial_scan._deserialize_json(
                 data["InitialScan"]
             )
         )

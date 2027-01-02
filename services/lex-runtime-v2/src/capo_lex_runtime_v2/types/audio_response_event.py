@@ -25,12 +25,12 @@ class AudioResponseEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AudioResponseEvent:
+def _deserialize_json(data: dict) -> AudioResponseEvent:
     out: AudioResponseEvent = {}  # type: ignore[typeddict-item]
     if data.get("audioChunk") is not None:
         import capo_lex_runtime_v2.types.audio_chunk
 
-        out["audio_chunk"] = capo_lex_runtime_v2.types.audio_chunk.deserialize_json(
+        out["audio_chunk"] = capo_lex_runtime_v2.types.audio_chunk._deserialize_json(
             data["audioChunk"]
         )
     if data.get("contentType") is not None:
@@ -40,10 +40,10 @@ def deserialize_json(data: dict) -> AudioResponseEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> AudioResponseEvent:
+def _deserialize_event_json(message: Message) -> AudioResponseEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: AudioResponseEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

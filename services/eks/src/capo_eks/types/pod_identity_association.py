@@ -48,7 +48,7 @@ class PodIdentityAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PodIdentityAssociation:
+def _deserialize_json(data: dict) -> PodIdentityAssociation:
     out: PodIdentityAssociation = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]
@@ -65,15 +65,17 @@ def deserialize_json(data: dict) -> PodIdentityAssociation:
     if data.get("tags") is not None:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_eks.types.tag_map._deserialize_json(data["tags"])
     if data.get("createdAt") is not None:
         import capo_eks.types.timestamp
 
-        out["created_at"] = capo_eks.types.timestamp.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_eks.types.timestamp._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("modifiedAt") is not None:
         import capo_eks.types.timestamp
 
-        out["modified_at"] = capo_eks.types.timestamp.deserialize_json(
+        out["modified_at"] = capo_eks.types.timestamp._deserialize_json(
             data["modifiedAt"]
         )
     if data.get("ownerArn") is not None:
@@ -90,7 +92,7 @@ def deserialize_json(data: dict) -> PodIdentityAssociation:
         import capo_eks.types.workload_identity_config_response
 
         out["workload_identity_config"] = (
-            capo_eks.types.workload_identity_config_response.deserialize_json(
+            capo_eks.types.workload_identity_config_response._deserialize_json(
                 data["workloadIdentityConfig"]
             )
         )

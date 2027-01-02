@@ -74,7 +74,7 @@ class Key(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Key:
+def _deserialize_aws_json_1_0(data: dict) -> Key:
     out: Key = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:
         out["key_arn"] = data["KeyArn"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.key_attributes
 
         out["key_attributes"] = (
-            capo_payment_cryptography.types.key_attributes.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_attributes._deserialize_aws_json_1_0(
                 data["KeyAttributes"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.key_check_value_algorithm
 
         out["key_check_value_algorithm"] = (
-            capo_payment_cryptography.types.key_check_value_algorithm.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_check_value_algorithm._deserialize_aws_json_1_0(
                 data["KeyCheckValueAlgorithm"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.key_state
 
         out["key_state"] = (
-            capo_payment_cryptography.types.key_state.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_state._deserialize_aws_json_1_0(
                 data["KeyState"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.key_origin
 
         out["key_origin"] = (
-            capo_payment_cryptography.types.key_origin.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_origin._deserialize_aws_json_1_0(
                 data["KeyOrigin"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.timestamp
 
         out["create_timestamp"] = (
-            capo_payment_cryptography.types.timestamp.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.timestamp._deserialize_aws_json_1_0(
                 data["CreateTimestamp"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.timestamp
 
         out["usage_start_timestamp"] = (
-            capo_payment_cryptography.types.timestamp.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.timestamp._deserialize_aws_json_1_0(
                 data["UsageStartTimestamp"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.timestamp
 
         out["usage_stop_timestamp"] = (
-            capo_payment_cryptography.types.timestamp.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.timestamp._deserialize_aws_json_1_0(
                 data["UsageStopTimestamp"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.timestamp
 
         out["delete_pending_timestamp"] = (
-            capo_payment_cryptography.types.timestamp.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.timestamp._deserialize_aws_json_1_0(
                 data["DeletePendingTimestamp"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.timestamp
 
         out["delete_timestamp"] = (
-            capo_payment_cryptography.types.timestamp.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.timestamp._deserialize_aws_json_1_0(
                 data["DeleteTimestamp"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.derive_key_usage
 
         out["derive_key_usage"] = (
-            capo_payment_cryptography.types.derive_key_usage.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.derive_key_usage._deserialize_aws_json_1_0(
                 data["DeriveKeyUsage"]
             )
         )
@@ -203,7 +203,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.multi_region_key_type
 
         out["multi_region_key_type"] = (
-            capo_payment_cryptography.types.multi_region_key_type.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.multi_region_key_type._deserialize_aws_json_1_0(
                 data["MultiRegionKeyType"]
             )
         )
@@ -213,7 +213,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.replication_status
 
         out["replication_status"] = (
-            capo_payment_cryptography.types.replication_status.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.replication_status._deserialize_aws_json_1_0(
                 data["ReplicationStatus"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_aws_json_1_0(data: dict) -> Key:
         import capo_payment_cryptography.types.mpa_status
 
         out["mpa_status"] = (
-            capo_payment_cryptography.types.mpa_status.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.mpa_status._deserialize_aws_json_1_0(
                 data["MpaStatus"]
             )
         )

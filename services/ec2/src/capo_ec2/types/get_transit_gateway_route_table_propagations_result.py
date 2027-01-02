@@ -21,7 +21,9 @@ class GetTransitGatewayRouteTablePropagationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetTransitGatewayRouteTablePropagationsResult:
+def _deserialize_ec2_query(
+    el: Element,
+) -> GetTransitGatewayRouteTablePropagationsResult:
     out: GetTransitGatewayRouteTablePropagationsResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_route_table_propagations = el.find(
         "transitGatewayRouteTablePropagations"
@@ -30,7 +32,7 @@ def deserialize_ec2_query(el: Element) -> GetTransitGatewayRouteTablePropagation
         import capo_ec2.types.transit_gateway_route_table_propagation_list
 
         out["transit_gateway_route_table_propagations"] = (
-            capo_ec2.types.transit_gateway_route_table_propagation_list.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_route_table_propagation_list._deserialize_ec2_query(
                 child_transit_gateway_route_table_propagations
             )
         )

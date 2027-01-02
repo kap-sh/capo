@@ -17,14 +17,14 @@ class AddonCompatibilityDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddonCompatibilityDetail:
+def _deserialize_json(data: dict) -> AddonCompatibilityDetail:
     out: AddonCompatibilityDetail = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("compatibleVersions") is not None:
         import capo_eks.types.string_list
 
-        out["compatible_versions"] = capo_eks.types.string_list.deserialize_json(
+        out["compatible_versions"] = capo_eks.types.string_list._deserialize_json(
             data["compatibleVersions"]
         )
     return out

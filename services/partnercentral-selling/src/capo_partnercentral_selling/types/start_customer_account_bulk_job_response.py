@@ -23,7 +23,7 @@ class StartCustomerAccountBulkJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartCustomerAccountBulkJobResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StartCustomerAccountBulkJobResponse:
     out: StartCustomerAccountBulkJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartCustomerAccountBulkJobResponse:
         import capo_partnercentral_selling.types.bulk_job_status
 
         out["status"] = (
-            capo_partnercentral_selling.types.bulk_job_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_job_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartCustomerAccountBulkJobResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )

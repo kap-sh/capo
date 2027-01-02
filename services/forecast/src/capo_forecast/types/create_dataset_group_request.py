@@ -23,29 +23,29 @@ class CreateDatasetGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatasetGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDatasetGroupRequest) -> dict:
     out: dict = {}
     out["DatasetGroupName"] = value["dataset_group_name"]
     import capo_forecast.types.domain
 
-    out["Domain"] = capo_forecast.types.domain.serialize_aws_json_1_1(value["domain"])
+    out["Domain"] = capo_forecast.types.domain._serialize_aws_json_1_1(value["domain"])
     if "dataset_arns" in value:
         import capo_forecast.types.arn_list
 
-        out["DatasetArns"] = capo_forecast.types.arn_list.serialize_aws_json_1_1(
+        out["DatasetArns"] = capo_forecast.types.arn_list._serialize_aws_json_1_1(
             value["dataset_arns"]
         )
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_forecast.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateDatasetGroupRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDatasetGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_forecast.types.tags._redact_sensitive(value["tags"])
     return out

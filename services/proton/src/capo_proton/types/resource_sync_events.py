@@ -11,12 +11,14 @@ ResourceSyncEvents: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ResourceSyncEvents:
+def _deserialize_aws_json_1_0(data: list) -> ResourceSyncEvents:
     import capo_proton.types.resource_sync_event
 
     out: ResourceSyncEvents = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_proton.types.resource_sync_event.deserialize_aws_json_1_0(item))
+        out.append(
+            capo_proton.types.resource_sync_event._deserialize_aws_json_1_0(item)
+        )
     return out

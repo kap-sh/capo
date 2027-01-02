@@ -16,26 +16,26 @@ class AmazonCodeGuruProfilerIntegration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonCodeGuruProfilerIntegration) -> dict:
+def _serialize_json(value: AmazonCodeGuruProfilerIntegration) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_devops_guru.types.event_source_opt_in_status
 
         out["Status"] = (
-            capo_devops_guru.types.event_source_opt_in_status.serialize_json(
+            capo_devops_guru.types.event_source_opt_in_status._serialize_json(
                 value["status"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AmazonCodeGuruProfilerIntegration:
+def _deserialize_json(data: dict) -> AmazonCodeGuruProfilerIntegration:
     out: AmazonCodeGuruProfilerIntegration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_devops_guru.types.event_source_opt_in_status
 
         out["status"] = (
-            capo_devops_guru.types.event_source_opt_in_status.deserialize_json(
+            capo_devops_guru.types.event_source_opt_in_status._deserialize_json(
                 data["Status"]
             )
         )

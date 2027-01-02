@@ -32,7 +32,7 @@ class LaunchTemplateSpotMarketOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateSpotMarketOptions:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateSpotMarketOptions:
     out: LaunchTemplateSpotMarketOptions = {}  # type: ignore[typeddict-item]
     child_max_price = el.find("maxPrice")
     if child_max_price is not None:
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateSpotMarketOptions:
         import capo_ec2.types.spot_instance_type
 
         out["spot_instance_type"] = (
-            capo_ec2.types.spot_instance_type.deserialize_ec2_query(
+            capo_ec2.types.spot_instance_type._deserialize_ec2_query(
                 child_spot_instance_type
             )
         )
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateSpotMarketOptions:
     if child_valid_until is not None:
         import capo_ec2.types.date_time
 
-        out["valid_until"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["valid_until"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_valid_until
         )
     child_instance_interruption_behavior = el.find("instanceInterruptionBehavior")
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateSpotMarketOptions:
         import capo_ec2.types.instance_interruption_behavior
 
         out["instance_interruption_behavior"] = (
-            capo_ec2.types.instance_interruption_behavior.deserialize_ec2_query(
+            capo_ec2.types.instance_interruption_behavior._deserialize_ec2_query(
                 child_instance_interruption_behavior
             )
         )

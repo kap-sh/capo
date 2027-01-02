@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequest":
-            raise capo_efs.errors.bad_request.BadRequest.from_json(
+            raise capo_efs.errors.bad_request.BadRequest._from_json(
                 data, message, response=response
             )
         case "FileSystemNotFound":
-            raise capo_efs.errors.file_system_not_found.FileSystemNotFound.from_json(
+            raise capo_efs.errors.file_system_not_found.FileSystemNotFound._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_efs.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_efs.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case "ReplicationNotFound":
-            raise capo_efs.errors.replication_not_found.ReplicationNotFound.from_json(
+            raise capo_efs.errors.replication_not_found.ReplicationNotFound._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_efs.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_efs.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -111,7 +111,7 @@ def build_request(
         params.append(
             (
                 "deletionMode",
-                capo_efs.types.deletion_mode.serialize_json(input_["deletion_mode"]),
+                capo_efs.types.deletion_mode._serialize_json(input_["deletion_mode"]),
             )
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

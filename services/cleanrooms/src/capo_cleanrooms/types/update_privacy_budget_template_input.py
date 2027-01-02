@@ -27,18 +27,20 @@ class UpdatePrivacyBudgetTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePrivacyBudgetTemplateInput) -> dict:
+def _serialize_json(value: UpdatePrivacyBudgetTemplateInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.privacy_budget_type
 
-    out["privacyBudgetType"] = capo_cleanrooms.types.privacy_budget_type.serialize_json(
-        value["privacy_budget_type"]
+    out["privacyBudgetType"] = (
+        capo_cleanrooms.types.privacy_budget_type._serialize_json(
+            value["privacy_budget_type"]
+        )
     )
     if "parameters" in value:
         import capo_cleanrooms.types.privacy_budget_template_update_parameters
 
         out["parameters"] = (
-            capo_cleanrooms.types.privacy_budget_template_update_parameters.serialize_json(
+            capo_cleanrooms.types.privacy_budget_template_update_parameters._serialize_json(
                 value["parameters"]
             )
         )

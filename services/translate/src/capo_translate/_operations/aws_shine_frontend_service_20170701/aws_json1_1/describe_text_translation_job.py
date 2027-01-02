@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_translate.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_translate.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_translate.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_translate.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_translate.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_translate.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_translate.types.describe_text_translation_job_response.DescribeTextTranslationJobResponse:
-    out: capo_translate.types.describe_text_translation_job_response.DescribeTextTranslationJobResponse = capo_translate.types.describe_text_translation_job_response.deserialize_aws_json_1_1(
+    out: capo_translate.types.describe_text_translation_job_response.DescribeTextTranslationJobResponse = capo_translate.types.describe_text_translation_job_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -59,7 +59,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_translate.types.describe_text_translation_job_response.DescribeTextTranslationJobResponse:
-    out: capo_translate.types.describe_text_translation_job_response.DescribeTextTranslationJobResponse = capo_translate.types.describe_text_translation_job_response.deserialize_aws_json_1_1(
+    out: capo_translate.types.describe_text_translation_job_response.DescribeTextTranslationJobResponse = capo_translate.types.describe_text_translation_job_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -112,7 +112,7 @@ def build_request(
         "AWSShineFrontendService_20170701.DescribeTextTranslationJob"
     )
     body: bytes | None = json.dumps(
-        capo_translate.types.describe_text_translation_job_request.serialize_aws_json_1_1(
+        capo_translate.types.describe_text_translation_job_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

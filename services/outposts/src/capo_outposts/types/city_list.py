@@ -9,5 +9,5 @@ CityList: TypeAlias = list["capo_outposts.types.city.City"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CityList) -> list:
+def _serialize_json(value: CityList) -> list:
     return list(value)

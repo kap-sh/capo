@@ -18,7 +18,7 @@ class CustomTagKeyValueResponsePair(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CustomTagKeyValueResponsePair:
+def _deserialize_ec2_query(el: Element) -> CustomTagKeyValueResponsePair:
     out: CustomTagKeyValueResponsePair = {}  # type: ignore[typeddict-item]
     child_key = el.find("key")
     if child_key is not None:

@@ -6,5 +6,5 @@ PredictionChoices: TypeAlias = list["int"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictionChoices) -> list:
+def _serialize_json(value: PredictionChoices) -> list:
     return list(value)

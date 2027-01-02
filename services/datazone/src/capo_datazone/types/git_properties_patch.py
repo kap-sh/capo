@@ -11,7 +11,7 @@ class GitPropertiesPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitPropertiesPatch) -> dict:
+def _serialize_json(value: GitPropertiesPatch) -> dict:
     out: dict = {}
     if "code_connection_arn" in value:
         out["codeConnectionArn"] = value["code_connection_arn"]

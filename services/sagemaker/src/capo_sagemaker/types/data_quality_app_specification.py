@@ -36,7 +36,7 @@ class DataQualityAppSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityAppSpecification) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityAppSpecification) -> dict:
     out: dict = {}
     if "image_uri" in value:
         out["ImageUri"] = value["image_uri"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: DataQualityAppSpecification) -> dict:
         import capo_sagemaker.types.container_entrypoint
 
         out["ContainerEntrypoint"] = (
-            capo_sagemaker.types.container_entrypoint.serialize_aws_json_1_1(
+            capo_sagemaker.types.container_entrypoint._serialize_aws_json_1_1(
                 value["container_entrypoint"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: DataQualityAppSpecification) -> dict:
         import capo_sagemaker.types.monitoring_container_arguments
 
         out["ContainerArguments"] = (
-            capo_sagemaker.types.monitoring_container_arguments.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_container_arguments._serialize_aws_json_1_1(
                 value["container_arguments"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_aws_json_1_1(value: DataQualityAppSpecification) -> dict:
         import capo_sagemaker.types.monitoring_environment_map
 
         out["Environment"] = (
-            capo_sagemaker.types.monitoring_environment_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_environment_map._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataQualityAppSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityAppSpecification:
     out: DataQualityAppSpecification = {}  # type: ignore[typeddict-item]
     if data.get("ImageUri") is not None:
         out["image_uri"] = data["ImageUri"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityAppSpecification:
         import capo_sagemaker.types.container_entrypoint
 
         out["container_entrypoint"] = (
-            capo_sagemaker.types.container_entrypoint.deserialize_aws_json_1_1(
+            capo_sagemaker.types.container_entrypoint._deserialize_aws_json_1_1(
                 data["ContainerEntrypoint"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityAppSpecification:
         import capo_sagemaker.types.monitoring_container_arguments
 
         out["container_arguments"] = (
-            capo_sagemaker.types.monitoring_container_arguments.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_container_arguments._deserialize_aws_json_1_1(
                 data["ContainerArguments"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityAppSpecification:
         import capo_sagemaker.types.monitoring_environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.monitoring_environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )

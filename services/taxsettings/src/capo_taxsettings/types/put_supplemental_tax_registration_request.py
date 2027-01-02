@@ -14,19 +14,19 @@ class PutSupplementalTaxRegistrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSupplementalTaxRegistrationRequest) -> dict:
+def _serialize_json(value: PutSupplementalTaxRegistrationRequest) -> dict:
     out: dict = {}
     import capo_taxsettings.types.supplemental_tax_registration_entry
 
     out["taxRegistrationEntry"] = (
-        capo_taxsettings.types.supplemental_tax_registration_entry.serialize_json(
+        capo_taxsettings.types.supplemental_tax_registration_entry._serialize_json(
             value["tax_registration_entry"]
         )
     )
     return out
 
 
-def redact_sensitive(value: PutSupplementalTaxRegistrationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutSupplementalTaxRegistrationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tax_registration_entry" in value:
         out["tax_registration_entry"] = "*** Sensitive Data Redacted ***"

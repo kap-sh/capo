@@ -33,18 +33,18 @@ class GetTemporaryGluePartitionCredentialsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTemporaryGluePartitionCredentialsRequest) -> dict:
+def _serialize_json(value: GetTemporaryGluePartitionCredentialsRequest) -> dict:
     out: dict = {}
     out["TableArn"] = value["table_arn"]
     import capo_lakeformation.types.partition_value_list
 
-    out["Partition"] = capo_lakeformation.types.partition_value_list.serialize_json(
+    out["Partition"] = capo_lakeformation.types.partition_value_list._serialize_json(
         value["partition"]
     )
     if "permissions" in value:
         import capo_lakeformation.types.permission_list
 
-        out["Permissions"] = capo_lakeformation.types.permission_list.serialize_json(
+        out["Permissions"] = capo_lakeformation.types.permission_list._serialize_json(
             value["permissions"]
         )
     if "duration_seconds" in value:
@@ -52,14 +52,14 @@ def serialize_json(value: GetTemporaryGluePartitionCredentialsRequest) -> dict:
     if "audit_context" in value:
         import capo_lakeformation.types.audit_context
 
-        out["AuditContext"] = capo_lakeformation.types.audit_context.serialize_json(
+        out["AuditContext"] = capo_lakeformation.types.audit_context._serialize_json(
             value["audit_context"]
         )
     if "supported_permission_types" in value:
         import capo_lakeformation.types.permission_type_list
 
         out["SupportedPermissionTypes"] = (
-            capo_lakeformation.types.permission_type_list.serialize_json(
+            capo_lakeformation.types.permission_type_list._serialize_json(
                 value["supported_permission_types"]
             )
         )

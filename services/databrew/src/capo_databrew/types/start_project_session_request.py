@@ -17,7 +17,7 @@ class StartProjectSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartProjectSessionRequest) -> dict:
+def _serialize_json(value: StartProjectSessionRequest) -> dict:
     out: dict = {}
     if "assume_control" in value:
         out["AssumeControl"] = value["assume_control"]

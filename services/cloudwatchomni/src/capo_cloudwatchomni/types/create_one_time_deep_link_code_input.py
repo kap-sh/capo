@@ -18,7 +18,7 @@ class CreateOneTimeDeepLinkCodeInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateOneTimeDeepLinkCodeInput) -> dict:
+def _serialize_cbor(value: CreateOneTimeDeepLinkCodeInput) -> dict:
     out: dict = {}
     out["domainId"] = value["domain_id"]
     if "ttl_seconds" in value:

@@ -7,9 +7,9 @@ DynamicInstrumentationSignalType: TypeAlias = Literal["SNAPSHOT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamicInstrumentationSignalType) -> str:
+def _serialize_json(value: DynamicInstrumentationSignalType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DynamicInstrumentationSignalType:
+def _deserialize_json(data: str) -> DynamicInstrumentationSignalType:
     return cast(DynamicInstrumentationSignalType, data)

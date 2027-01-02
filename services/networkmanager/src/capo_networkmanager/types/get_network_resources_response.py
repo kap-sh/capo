@@ -19,13 +19,13 @@ class GetNetworkResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNetworkResourcesResponse:
+def _deserialize_json(data: dict) -> GetNetworkResourcesResponse:
     out: GetNetworkResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkResources") is not None:
         import capo_networkmanager.types.network_resource_list
 
         out["network_resources"] = (
-            capo_networkmanager.types.network_resource_list.deserialize_json(
+            capo_networkmanager.types.network_resource_list._deserialize_json(
                 data["NetworkResources"]
             )
         )

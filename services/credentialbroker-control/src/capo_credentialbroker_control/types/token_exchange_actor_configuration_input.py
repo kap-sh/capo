@@ -21,12 +21,12 @@ class TokenExchangeActorConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenExchangeActorConfigurationInput) -> dict:
+def _serialize_json(value: TokenExchangeActorConfigurationInput) -> dict:
     out: dict = {}
     import capo_credentialbroker_control.types.actor_token_content
 
     out["actorTokenContent"] = (
-        capo_credentialbroker_control.types.actor_token_content.serialize_json(
+        capo_credentialbroker_control.types.actor_token_content._serialize_json(
             value["actor_token_content"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_json(value: TokenExchangeActorConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.scope_list
 
         out["actorTokenScopes"] = (
-            capo_credentialbroker_control.types.scope_list.serialize_json(
+            capo_credentialbroker_control.types.scope_list._serialize_json(
                 value["actor_token_scopes"]
             )
         )

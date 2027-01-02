@@ -16,7 +16,7 @@ class CreateAccessPointOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateAccessPointOutput:
+def _deserialize_query(el: Element) -> CreateAccessPointOutput:
     out: CreateAccessPointOutput = {}  # type: ignore[typeddict-item]
     child_dns_name = el.find("DNSName")
     if child_dns_name is not None:

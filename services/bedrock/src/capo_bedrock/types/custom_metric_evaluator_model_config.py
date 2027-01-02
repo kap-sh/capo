@@ -14,25 +14,25 @@ class CustomMetricEvaluatorModelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomMetricEvaluatorModelConfig) -> dict:
+def _serialize_json(value: CustomMetricEvaluatorModelConfig) -> dict:
     out: dict = {}
     import capo_bedrock.types.custom_metric_bedrock_evaluator_models
 
     out["bedrockEvaluatorModels"] = (
-        capo_bedrock.types.custom_metric_bedrock_evaluator_models.serialize_json(
+        capo_bedrock.types.custom_metric_bedrock_evaluator_models._serialize_json(
             value["bedrock_evaluator_models"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CustomMetricEvaluatorModelConfig:
+def _deserialize_json(data: dict) -> CustomMetricEvaluatorModelConfig:
     out: CustomMetricEvaluatorModelConfig = {}  # type: ignore[typeddict-item]
     if data.get("bedrockEvaluatorModels") is not None:
         import capo_bedrock.types.custom_metric_bedrock_evaluator_models
 
         out["bedrock_evaluator_models"] = (
-            capo_bedrock.types.custom_metric_bedrock_evaluator_models.deserialize_json(
+            capo_bedrock.types.custom_metric_bedrock_evaluator_models._deserialize_json(
                 data["bedrockEvaluatorModels"]
             )
         )

@@ -11,9 +11,9 @@ CustomContentImageScalingConfiguration: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomContentImageScalingConfiguration) -> str:
+def _serialize_json(value: CustomContentImageScalingConfiguration) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CustomContentImageScalingConfiguration:
+def _deserialize_json(data: str) -> CustomContentImageScalingConfiguration:
     return cast(CustomContentImageScalingConfiguration, data)

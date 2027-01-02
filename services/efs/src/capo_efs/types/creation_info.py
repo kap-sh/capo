@@ -20,7 +20,7 @@ class CreationInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreationInfo) -> dict:
+def _serialize_json(value: CreationInfo) -> dict:
     out: dict = {}
     out["OwnerUid"] = value["owner_uid"]
     out["OwnerGid"] = value["owner_gid"]
@@ -28,7 +28,7 @@ def serialize_json(value: CreationInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CreationInfo:
+def _deserialize_json(data: dict) -> CreationInfo:
     out: CreationInfo = {}  # type: ignore[typeddict-item]
     if data.get("OwnerUid") is not None:
         out["owner_uid"] = data["OwnerUid"]

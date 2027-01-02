@@ -11,9 +11,9 @@ DatasetSourceType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DatasetSourceType) -> str:
+def _serialize_cbor(value: DatasetSourceType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> DatasetSourceType:
+def _deserialize_cbor(data: str) -> DatasetSourceType:
     return cast(DatasetSourceType, data)

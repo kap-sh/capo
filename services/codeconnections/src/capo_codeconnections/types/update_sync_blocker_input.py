@@ -25,13 +25,13 @@ class UpdateSyncBlockerInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSyncBlockerInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateSyncBlockerInput) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     import capo_codeconnections.types.sync_configuration_type
 
     out["SyncType"] = (
-        capo_codeconnections.types.sync_configuration_type.serialize_aws_json_1_0(
+        capo_codeconnections.types.sync_configuration_type._serialize_aws_json_1_0(
             value["sync_type"]
         )
     )
@@ -41,13 +41,15 @@ def serialize_aws_json_1_0(value: UpdateSyncBlockerInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateSyncBlockerInput) -> dict:
+def _serialize_cbor(value: UpdateSyncBlockerInput) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     import capo_codeconnections.types.sync_configuration_type
 
-    out["SyncType"] = capo_codeconnections.types.sync_configuration_type.serialize_cbor(
-        value["sync_type"]
+    out["SyncType"] = (
+        capo_codeconnections.types.sync_configuration_type._serialize_cbor(
+            value["sync_type"]
+        )
     )
     out["ResourceName"] = value["resource_name"]
     out["ResolvedReason"] = value["resolved_reason"]

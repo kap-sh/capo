@@ -22,7 +22,7 @@ class RetentionArchiveTier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetentionArchiveTier) -> dict:
+def _serialize_json(value: RetentionArchiveTier) -> dict:
     out: dict = {}
     if "count" in value:
         out["Count"] = value["count"]
@@ -32,14 +32,14 @@ def serialize_json(value: RetentionArchiveTier) -> dict:
         import capo_dlm.types.retention_interval_unit_values
 
         out["IntervalUnit"] = (
-            capo_dlm.types.retention_interval_unit_values.serialize_json(
+            capo_dlm.types.retention_interval_unit_values._serialize_json(
                 value["interval_unit"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RetentionArchiveTier:
+def _deserialize_json(data: dict) -> RetentionArchiveTier:
     out: RetentionArchiveTier = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:
         out["count"] = data["Count"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> RetentionArchiveTier:
         import capo_dlm.types.retention_interval_unit_values
 
         out["interval_unit"] = (
-            capo_dlm.types.retention_interval_unit_values.deserialize_json(
+            capo_dlm.types.retention_interval_unit_values._deserialize_json(
                 data["IntervalUnit"]
             )
         )

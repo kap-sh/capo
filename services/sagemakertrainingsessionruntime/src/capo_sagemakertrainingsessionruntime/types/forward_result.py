@@ -28,7 +28,7 @@ class ForwardResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ForwardResult:
+def _deserialize_json(data: dict) -> ForwardResult:
     out: ForwardResult = {}  # type: ignore[typeddict-item]
     if data.get("lossFnOutputType") is not None:
         out["loss_fn_output_type"] = data["lossFnOutputType"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ForwardResult:
         import capo_sagemakertrainingsessionruntime.types.tensor_data_map_list
 
         out["loss_fn_outputs"] = (
-            capo_sagemakertrainingsessionruntime.types.tensor_data_map_list.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.tensor_data_map_list._deserialize_json(
                 data["lossFnOutputs"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ForwardResult:
         import capo_sagemakertrainingsessionruntime.types.metrics_map
 
         out["metrics"] = (
-            capo_sagemakertrainingsessionruntime.types.metrics_map.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.metrics_map._deserialize_json(
                 data["metrics"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ForwardResult:
         import capo_sagemakertrainingsessionruntime.types.training_token_usage
 
         out["token_usage"] = (
-            capo_sagemakertrainingsessionruntime.types.training_token_usage.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.training_token_usage._deserialize_json(
                 data["tokenUsage"]
             )
         )

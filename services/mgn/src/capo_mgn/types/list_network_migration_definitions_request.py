@@ -22,13 +22,13 @@ class ListNetworkMigrationDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationDefinitionsRequest) -> dict:
+def _serialize_json(value: ListNetworkMigrationDefinitionsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_mgn.types.list_network_migration_definitions_request_filters
 
         out["filters"] = (
-            capo_mgn.types.list_network_migration_definitions_request_filters.serialize_json(
+            capo_mgn.types.list_network_migration_definitions_request_filters._serialize_json(
                 value["filters"]
             )
         )

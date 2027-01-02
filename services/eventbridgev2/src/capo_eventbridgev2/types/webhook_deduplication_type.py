@@ -7,9 +7,9 @@ WebhookDeduplicationType: TypeAlias = Literal["CONTENT_BASED",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookDeduplicationType) -> str:
+def _serialize_cbor(value: WebhookDeduplicationType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> WebhookDeduplicationType:
+def _deserialize_cbor(data: str) -> WebhookDeduplicationType:
     return cast(WebhookDeduplicationType, data)

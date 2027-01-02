@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SubnetGroupInUseFault":
-            raise capo_memorydb.errors.subnet_group_in_use_fault.SubnetGroupInUseFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.subnet_group_in_use_fault.SubnetGroupInUseFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SubnetGroupNotFoundFault":
-            raise capo_memorydb.errors.subnet_group_not_found_fault.SubnetGroupNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.subnet_group_not_found_fault.SubnetGroupNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.delete_subnet_group_response.DeleteSubnetGroupResponse:
     out: capo_memorydb.types.delete_subnet_group_response.DeleteSubnetGroupResponse = (
-        capo_memorydb.types.delete_subnet_group_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.delete_subnet_group_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.delete_subnet_group_response.DeleteSubnetGroupResponse:
     out: capo_memorydb.types.delete_subnet_group_response.DeleteSubnetGroupResponse = (
-        capo_memorydb.types.delete_subnet_group_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.delete_subnet_group_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonMemoryDB.DeleteSubnetGroup"
     body: bytes | None = json.dumps(
-        capo_memorydb.types.delete_subnet_group_request.serialize_aws_json_1_1(input_),
+        capo_memorydb.types.delete_subnet_group_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

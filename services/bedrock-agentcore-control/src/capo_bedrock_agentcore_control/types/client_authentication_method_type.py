@@ -11,9 +11,9 @@ ClientAuthenticationMethodType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientAuthenticationMethodType) -> str:
+def _serialize_json(value: ClientAuthenticationMethodType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ClientAuthenticationMethodType:
+def _deserialize_json(data: str) -> ClientAuthenticationMethodType:
     return cast(ClientAuthenticationMethodType, data)

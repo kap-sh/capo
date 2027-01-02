@@ -11,7 +11,7 @@ __listOfCapability: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfCapability:
+def _deserialize_json(data: list) -> __listOfCapability:
     import capo_serverlessapplicationrepository.types.capability
 
     out: __listOfCapability = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> __listOfCapability:
         if item is None:
             continue
         out.append(
-            capo_serverlessapplicationrepository.types.capability.deserialize_json(item)
+            capo_serverlessapplicationrepository.types.capability._deserialize_json(
+                item
+            )
         )
     return out

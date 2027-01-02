@@ -20,14 +20,14 @@ class UpdateAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccountRequest) -> dict:
+def _serialize_json(value: UpdateAccountRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "default_license" in value:
         import capo_chime.types.license
 
-        out["DefaultLicense"] = capo_chime.types.license.serialize_json(
+        out["DefaultLicense"] = capo_chime.types.license._serialize_json(
             value["default_license"]
         )
     return out

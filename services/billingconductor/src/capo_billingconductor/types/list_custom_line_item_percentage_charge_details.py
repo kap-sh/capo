@@ -14,7 +14,7 @@ class ListCustomLineItemPercentageChargeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomLineItemPercentageChargeDetails:
+def _deserialize_json(data: dict) -> ListCustomLineItemPercentageChargeDetails:
     out: ListCustomLineItemPercentageChargeDetails = {}  # type: ignore[typeddict-item]
     if data.get("PercentageValue") is not None:
         out["percentage_value"] = float(data["PercentageValue"])

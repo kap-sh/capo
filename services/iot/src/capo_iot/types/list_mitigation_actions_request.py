@@ -22,6 +22,6 @@ class ListMitigationActionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMitigationActionsRequest) -> dict:
+def _serialize_json(value: ListMitigationActionsRequest) -> dict:
     out: dict = {}
     return out

@@ -11,9 +11,9 @@ RouteServerPeeringList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RouteServerPeeringList) -> list:
+def _serialize_aws_json_1_0(value: RouteServerPeeringList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> RouteServerPeeringList:
+def _deserialize_aws_json_1_0(data: list) -> RouteServerPeeringList:
     return [item for item in data if item is not None]

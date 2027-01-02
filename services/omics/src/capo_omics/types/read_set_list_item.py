@@ -60,7 +60,7 @@ class ReadSetListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadSetListItem:
+def _deserialize_json(data: dict) -> ReadSetListItem:
     out: ReadSetListItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> ReadSetListItem:
         import capo_omics.types.sequence_information
 
         out["sequence_information"] = (
-            capo_omics.types.sequence_information.deserialize_json(
+            capo_omics.types.sequence_information._deserialize_json(
                 data["sequenceInformation"]
             )
         )
@@ -119,5 +119,5 @@ def deserialize_json(data: dict) -> ReadSetListItem:
     if data.get("etag") is not None:
         import capo_omics.types.e_tag
 
-        out["etag"] = capo_omics.types.e_tag.deserialize_json(data["etag"])
+        out["etag"] = capo_omics.types.e_tag._deserialize_json(data["etag"])
     return out

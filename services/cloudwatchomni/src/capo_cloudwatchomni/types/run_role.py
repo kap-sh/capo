@@ -10,5 +10,5 @@ RunRole: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> RunRole:
+def _deserialize_cbor(data: str) -> RunRole:
     return cast(RunRole, data)

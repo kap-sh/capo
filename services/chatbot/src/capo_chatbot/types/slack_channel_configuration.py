@@ -65,7 +65,7 @@ class SlackChannelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SlackChannelConfiguration:
+def _deserialize_json(data: dict) -> SlackChannelConfiguration:
     out: SlackChannelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SlackTeamName") is not None:
         out["slack_team_name"] = data["SlackTeamName"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> SlackChannelConfiguration:
     if data.get("SnsTopicArns") is not None:
         import capo_chatbot.types.sns_topic_arn_list
 
-        out["sns_topic_arns"] = capo_chatbot.types.sns_topic_arn_list.deserialize_json(
+        out["sns_topic_arns"] = capo_chatbot.types.sns_topic_arn_list._deserialize_json(
             data["SnsTopicArns"]
         )
     else:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> SlackChannelConfiguration:
         import capo_chatbot.types.guardrail_policy_arn_list
 
         out["guardrail_policy_arns"] = (
-            capo_chatbot.types.guardrail_policy_arn_list.deserialize_json(
+            capo_chatbot.types.guardrail_policy_arn_list._deserialize_json(
                 data["GuardrailPolicyArns"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> SlackChannelConfiguration:
     if data.get("Tags") is not None:
         import capo_chatbot.types.tags
 
-        out["tags"] = capo_chatbot.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_chatbot.types.tags._deserialize_json(data["Tags"])
     if data.get("State") is not None:
         out["state"] = data["State"]
     if data.get("StateReason") is not None:
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> SlackChannelConfiguration:
     return out
 
 
-def redact_sensitive(value: SlackChannelConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SlackChannelConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "slack_channel_name" in value:
         out["slack_channel_name"] = "*** Sensitive Data Redacted ***"

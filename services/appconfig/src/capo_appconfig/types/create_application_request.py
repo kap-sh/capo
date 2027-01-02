@@ -20,7 +20,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationRequest) -> dict:
+def _serialize_json(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -28,5 +28,5 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
     if "tags" in value:
         import capo_appconfig.types.tag_map
 
-        out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appconfig.types.tag_map._serialize_json(value["tags"])
     return out

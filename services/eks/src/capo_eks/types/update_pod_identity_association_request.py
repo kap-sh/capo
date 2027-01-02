@@ -32,7 +32,7 @@ class UpdatePodIdentityAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePodIdentityAssociationRequest) -> dict:
+def _serialize_json(value: UpdatePodIdentityAssociationRequest) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
@@ -48,7 +48,7 @@ def serialize_json(value: UpdatePodIdentityAssociationRequest) -> dict:
         import capo_eks.types.workload_identity_config_request
 
         out["workloadIdentityConfig"] = (
-            capo_eks.types.workload_identity_config_request.serialize_json(
+            capo_eks.types.workload_identity_config_request._serialize_json(
                 value["workload_identity_config"]
             )
         )

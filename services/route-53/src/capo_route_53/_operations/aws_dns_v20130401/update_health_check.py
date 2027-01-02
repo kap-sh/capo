@@ -57,15 +57,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "HealthCheckVersionMismatch":
-            raise capo_route_53.errors.health_check_version_mismatch.HealthCheckVersionMismatch.from_xml(
+            raise capo_route_53.errors.health_check_version_mismatch.HealthCheckVersionMismatch._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHealthCheck":
-            raise capo_route_53.errors.no_such_health_check.NoSuchHealthCheck.from_xml(
+            raise capo_route_53.errors.no_such_health_check.NoSuchHealthCheck._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -76,7 +76,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.update_health_check_response.UpdateHealthCheckResponse:
     out: capo_route_53.types.update_health_check_response.UpdateHealthCheckResponse = (
-        capo_route_53.types.update_health_check_response.deserialize_xml(
+        capo_route_53.types.update_health_check_response._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -87,7 +87,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.update_health_check_response.UpdateHealthCheckResponse:
     out: capo_route_53.types.update_health_check_response.UpdateHealthCheckResponse = (
-        capo_route_53.types.update_health_check_response.deserialize_xml(
+        capo_route_53.types.update_health_check_response._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -170,27 +170,27 @@ def build_request(
     if "health_threshold" in input_:
         SubElement(root, "HealthThreshold").text = str(input_["health_threshold"])
     if "child_health_checks" in input_:
-        capo_route_53.types.child_health_check_list.serialize_xml(
+        capo_route_53.types.child_health_check_list._serialize_xml(
             input_["child_health_checks"], root, "ChildHealthChecks"
         )
     if "enable_sni" in input_:
         SubElement(root, "EnableSNI").text = "true" if input_["enable_sni"] else "false"
     if "regions" in input_:
-        capo_route_53.types.health_check_region_list.serialize_xml(
+        capo_route_53.types.health_check_region_list._serialize_xml(
             input_["regions"], root, "Regions"
         )
     if "alarm_identifier" in input_:
-        capo_route_53.types.alarm_identifier.serialize_xml(
+        capo_route_53.types.alarm_identifier._serialize_xml(
             input_["alarm_identifier"], root, "AlarmIdentifier"
         )
     if "insufficient_data_health_status" in input_:
-        capo_route_53.types.insufficient_data_health_status.serialize_xml(
+        capo_route_53.types.insufficient_data_health_status._serialize_xml(
             input_["insufficient_data_health_status"],
             root,
             "InsufficientDataHealthStatus",
         )
     if "reset_elements" in input_:
-        capo_route_53.types.resettable_element_name_list.serialize_xml(
+        capo_route_53.types.resettable_element_name_list._serialize_xml(
             input_["reset_elements"], root, "ResetElements"
         )
     if "health_check_source_id" in input_:

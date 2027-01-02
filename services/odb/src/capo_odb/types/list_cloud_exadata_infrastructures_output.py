@@ -16,7 +16,7 @@ class ListCloudExadataInfrastructuresOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListCloudExadataInfrastructuresOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListCloudExadataInfrastructuresOutput:
     out: ListCloudExadataInfrastructuresOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListCloudExadataInfrastructuresOutpu
         import capo_odb.types.cloud_exadata_infrastructure_list
 
         out["cloud_exadata_infrastructures"] = (
-            capo_odb.types.cloud_exadata_infrastructure_list.deserialize_aws_json_1_0(
+            capo_odb.types.cloud_exadata_infrastructure_list._deserialize_aws_json_1_0(
                 data["cloudExadataInfrastructures"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListCloudExadataInfrastructuresOutpu
     return out
 
 
-def redact_sensitive(value: ListCloudExadataInfrastructuresOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListCloudExadataInfrastructuresOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cloud_exadata_infrastructures" in value:
         import capo_odb.types.cloud_exadata_infrastructure_list
 
         out["cloud_exadata_infrastructures"] = (
-            capo_odb.types.cloud_exadata_infrastructure_list.redact_sensitive(
+            capo_odb.types.cloud_exadata_infrastructure_list._redact_sensitive(
                 value["cloud_exadata_infrastructures"]
             )
         )

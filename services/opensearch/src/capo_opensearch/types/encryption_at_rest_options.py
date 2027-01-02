@@ -20,7 +20,7 @@ class EncryptionAtRestOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionAtRestOptions) -> dict:
+def _serialize_json(value: EncryptionAtRestOptions) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -29,13 +29,13 @@ def serialize_json(value: EncryptionAtRestOptions) -> dict:
     if "encryption_mode" in value:
         import capo_opensearch.types.encryption_mode
 
-        out["EncryptionMode"] = capo_opensearch.types.encryption_mode.serialize_json(
+        out["EncryptionMode"] = capo_opensearch.types.encryption_mode._serialize_json(
             value["encryption_mode"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionAtRestOptions:
+def _deserialize_json(data: dict) -> EncryptionAtRestOptions:
     out: EncryptionAtRestOptions = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -44,7 +44,9 @@ def deserialize_json(data: dict) -> EncryptionAtRestOptions:
     if data.get("EncryptionMode") is not None:
         import capo_opensearch.types.encryption_mode
 
-        out["encryption_mode"] = capo_opensearch.types.encryption_mode.deserialize_json(
-            data["EncryptionMode"]
+        out["encryption_mode"] = (
+            capo_opensearch.types.encryption_mode._deserialize_json(
+                data["EncryptionMode"]
+            )
         )
     return out

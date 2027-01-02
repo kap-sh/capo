@@ -28,7 +28,7 @@ class Resource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Resource) -> dict:
+def _serialize_aws_json_1_1(value: Resource) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -48,13 +48,13 @@ def serialize_aws_json_1_1(value: Resource) -> dict:
     if "string_set_value" in value:
         import capo_ecs.types.string_list
 
-        out["stringSetValue"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["stringSetValue"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["string_set_value"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Resource:
+def _deserialize_aws_json_1_1(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> Resource:
     if data.get("stringSetValue") is not None:
         import capo_ecs.types.string_list
 
-        out["string_set_value"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["string_set_value"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["stringSetValue"]
         )
     return out

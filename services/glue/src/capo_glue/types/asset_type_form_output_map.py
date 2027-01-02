@@ -13,14 +13,14 @@ AssetTypeFormOutputMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssetTypeFormOutputMap:
+def _deserialize_aws_json_1_1(data: dict) -> AssetTypeFormOutputMap:
     out: AssetTypeFormOutputMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_glue.types.asset_type_form_output
 
-        out[key] = capo_glue.types.asset_type_form_output.deserialize_aws_json_1_1(
+        out[key] = capo_glue.types.asset_type_form_output._deserialize_aws_json_1_1(
             value
         )
     return out

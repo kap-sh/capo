@@ -31,13 +31,13 @@ class RouteTransitIntermediateStop(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTransitIntermediateStop:
+def _deserialize_json(data: dict) -> RouteTransitIntermediateStop:
     out: RouteTransitIntermediateStop = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_geo_routes.types.route_transit_intermediate_stop_attribute_list
 
         out["attributes"] = (
-            capo_geo_routes.types.route_transit_intermediate_stop_attribute_list.deserialize_json(
+            capo_geo_routes.types.route_transit_intermediate_stop_attribute_list._deserialize_json(
                 data["Attributes"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> RouteTransitIntermediateStop:
         import capo_geo_routes.types.route_transit_departure
 
         out["departure"] = (
-            capo_geo_routes.types.route_transit_departure.deserialize_json(
+            capo_geo_routes.types.route_transit_departure._deserialize_json(
                 data["Departure"]
             )
         )
@@ -61,20 +61,20 @@ def deserialize_json(data: dict) -> RouteTransitIntermediateStop:
         import capo_geo_routes.types.route_transit_transport_mode_details
 
         out["transport"] = (
-            capo_geo_routes.types.route_transit_transport_mode_details.deserialize_json(
+            capo_geo_routes.types.route_transit_transport_mode_details._deserialize_json(
                 data["Transport"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteTransitIntermediateStop) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTransitIntermediateStop) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:
         import capo_geo_routes.types.route_transit_intermediate_stop_attribute_list
 
         out["attributes"] = (
-            capo_geo_routes.types.route_transit_intermediate_stop_attribute_list.redact_sensitive(
+            capo_geo_routes.types.route_transit_intermediate_stop_attribute_list._redact_sensitive(
                 value["attributes"]
             )
         )
@@ -82,7 +82,7 @@ def redact_sensitive(value: RouteTransitIntermediateStop) -> dict[str, Any]:
         import capo_geo_routes.types.route_transit_departure
 
         out["departure"] = (
-            capo_geo_routes.types.route_transit_departure.redact_sensitive(
+            capo_geo_routes.types.route_transit_departure._redact_sensitive(
                 value["departure"]
             )
         )
@@ -92,7 +92,7 @@ def redact_sensitive(value: RouteTransitIntermediateStop) -> dict[str, Any]:
         import capo_geo_routes.types.route_transit_transport_mode_details
 
         out["transport"] = (
-            capo_geo_routes.types.route_transit_transport_mode_details.redact_sensitive(
+            capo_geo_routes.types.route_transit_transport_mode_details._redact_sensitive(
                 value["transport"]
             )
         )

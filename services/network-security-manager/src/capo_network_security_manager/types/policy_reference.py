@@ -16,7 +16,7 @@ class PolicyReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyReference) -> dict:
+def _serialize_json(value: PolicyReference) -> dict:
     out: dict = {}
     out["policyIdentifier"] = value["policy_identifier"]
     return out

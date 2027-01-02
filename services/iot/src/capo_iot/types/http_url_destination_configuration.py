@@ -14,7 +14,7 @@ class HttpUrlDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpUrlDestinationConfiguration) -> dict:
+def _serialize_json(value: HttpUrlDestinationConfiguration) -> dict:
     out: dict = {}
     out["confirmationUrl"] = value["confirmation_url"]
     return out

@@ -14,14 +14,14 @@ class GetHypervisorPropertyMappingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetHypervisorPropertyMappingsInput) -> dict:
+def _serialize_aws_json_1_0(value: GetHypervisorPropertyMappingsInput) -> dict:
     out: dict = {}
     out["HypervisorArn"] = value["hypervisor_arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetHypervisorPropertyMappingsInput) -> dict:
+def _serialize_cbor(value: GetHypervisorPropertyMappingsInput) -> dict:
     out: dict = {}
     out["HypervisorArn"] = value["hypervisor_arn"]
     return out

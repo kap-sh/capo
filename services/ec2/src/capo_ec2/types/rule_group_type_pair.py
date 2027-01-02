@@ -19,7 +19,7 @@ class RuleGroupTypePair(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RuleGroupTypePair:
+def _deserialize_ec2_query(el: Element) -> RuleGroupTypePair:
     out: RuleGroupTypePair = {}  # type: ignore[typeddict-item]
     child_rule_group_arn = el.find("ruleGroupArn")
     if child_rule_group_arn is not None:

@@ -21,7 +21,7 @@ DynamicSsmParameterValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamicSsmParameterValue) -> dict:
+def _serialize_json(value: DynamicSsmParameterValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DynamicSsmParameterValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: DynamicSsmParameterValue) -> dict:
         raise SerializationError("DynamicSsmParameterValue: no variant present")
 
 
-def deserialize_json(data: dict) -> DynamicSsmParameterValue:
+def _deserialize_json(data: dict) -> DynamicSsmParameterValue:
     if data.get("variable") is not None:
         return {"variable": data["variable"]}
     else:

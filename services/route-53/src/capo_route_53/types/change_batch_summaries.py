@@ -13,19 +13,19 @@ ChangeBatchSummaries: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ChangeBatchSummaries:
+def _deserialize_xml(el: Element) -> ChangeBatchSummaries:
     import capo_route_53.types.change_batch_summary
 
     out: ChangeBatchSummaries = []
     for child in el.findall("ChangeBatchSummary"):
-        out.append(capo_route_53.types.change_batch_summary.deserialize_xml(child))
+        out.append(capo_route_53.types.change_batch_summary._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> ChangeBatchSummaries:
+def _deserialize_xml_flat(parent: Element, tag: str) -> ChangeBatchSummaries:
     import capo_route_53.types.change_batch_summary
 
     out: ChangeBatchSummaries = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.change_batch_summary.deserialize_xml(child))
+        out.append(capo_route_53.types.change_batch_summary._deserialize_xml(child))
     return out

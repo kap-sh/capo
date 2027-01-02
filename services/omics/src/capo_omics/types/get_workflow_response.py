@@ -97,7 +97,7 @@ class GetWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWorkflowResponse:
+def _deserialize_json(data: dict) -> GetWorkflowResponse:
     out: GetWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> GetWorkflowResponse:
         import capo_omics.types.workflow_parameter_template
 
         out["parameter_template"] = (
-            capo_omics.types.workflow_parameter_template.deserialize_json(
+            capo_omics.types.workflow_parameter_template._deserialize_json(
                 data["parameterTemplate"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> GetWorkflowResponse:
     if data.get("creationTime") is not None:
         import capo_omics.types.workflow_timestamp
 
-        out["creation_time"] = capo_omics.types.workflow_timestamp.deserialize_json(
+        out["creation_time"] = capo_omics.types.workflow_timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("statusMessage") is not None:
@@ -140,11 +140,11 @@ def deserialize_json(data: dict) -> GetWorkflowResponse:
     if data.get("tags") is not None:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_omics.types.tag_map._deserialize_json(data["tags"])
     if data.get("metadata") is not None:
         import capo_omics.types.workflow_metadata
 
-        out["metadata"] = capo_omics.types.workflow_metadata.deserialize_json(
+        out["metadata"] = capo_omics.types.workflow_metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("accelerators") is not None:
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> GetWorkflowResponse:
         import capo_omics.types.container_registry_map
 
         out["container_registry_map"] = (
-            capo_omics.types.container_registry_map.deserialize_json(
+            capo_omics.types.container_registry_map._deserialize_json(
                 data["containerRegistryMap"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> GetWorkflowResponse:
         import capo_omics.types.definition_repository_details
 
         out["definition_repository_details"] = (
-            capo_omics.types.definition_repository_details.deserialize_json(
+            capo_omics.types.definition_repository_details._deserialize_json(
                 data["definitionRepositoryDetails"]
             )
         )
@@ -176,14 +176,14 @@ def deserialize_json(data: dict) -> GetWorkflowResponse:
     if data.get("profiles") is not None:
         import capo_omics.types.workflow_profile_list
 
-        out["profiles"] = capo_omics.types.workflow_profile_list.deserialize_json(
+        out["profiles"] = capo_omics.types.workflow_profile_list._deserialize_json(
             data["profiles"]
         )
     if data.get("profileParameterTemplates") is not None:
         import capo_omics.types.workflow_profile_parameter_templates
 
         out["profile_parameter_templates"] = (
-            capo_omics.types.workflow_profile_parameter_templates.deserialize_json(
+            capo_omics.types.workflow_profile_parameter_templates._deserialize_json(
                 data["profileParameterTemplates"]
             )
         )

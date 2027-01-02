@@ -43,7 +43,7 @@ class FinancialRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
+def _deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
     out: FinancialRecord = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
         import capo_payments.types.financial_record_type
 
         out["type"] = (
-            capo_payments.types.financial_record_type.deserialize_aws_json_1_0(
+            capo_payments.types.financial_record_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
         import capo_payments.types.business_unit
 
         out["business_unit"] = (
-            capo_payments.types.business_unit.deserialize_aws_json_1_0(
+            capo_payments.types.business_unit._deserialize_aws_json_1_0(
                 data["businessUnit"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
     if data.get("amount") is not None:
         import capo_payments.types.currency_amount
 
-        out["amount"] = capo_payments.types.currency_amount.deserialize_aws_json_1_0(
+        out["amount"] = capo_payments.types.currency_amount._deserialize_aws_json_1_0(
             data["amount"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
     if data.get("balances") is not None:
         import capo_payments.types.balances
 
-        out["balances"] = capo_payments.types.balances.deserialize_aws_json_1_0(
+        out["balances"] = capo_payments.types.balances._deserialize_aws_json_1_0(
             data["balances"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
         import capo_payments.types.settlement_status
 
         out["settlement_status"] = (
-            capo_payments.types.settlement_status.deserialize_aws_json_1_0(
+            capo_payments.types.settlement_status._deserialize_aws_json_1_0(
                 data["settlementStatus"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
         import capo_payments.types.financial_record_status
 
         out["status"] = (
-            capo_payments.types.financial_record_status.deserialize_aws_json_1_0(
+            capo_payments.types.financial_record_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
         import capo_payments.types._prelude.timestamp
 
         out["issued_at"] = (
-            capo_payments.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_payments.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["issuedAt"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
         import capo_payments.types._prelude.timestamp
 
         out["closed_at"] = (
-            capo_payments.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_payments.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["closedAt"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_0(data: dict) -> FinancialRecord:
         import capo_payments.types.financial_record_details
 
         out["details"] = (
-            capo_payments.types.financial_record_details.deserialize_aws_json_1_0(
+            capo_payments.types.financial_record_details._deserialize_aws_json_1_0(
                 data["details"]
             )
         )

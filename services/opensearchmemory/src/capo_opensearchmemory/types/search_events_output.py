@@ -21,13 +21,13 @@ class SearchEventsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SearchEventsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> SearchEventsOutput:
     out: SearchEventsOutput = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_opensearchmemory.types.event_search_summary_list
 
         out["events"] = (
-            capo_opensearchmemory.types.event_search_summary_list.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.event_search_summary_list._deserialize_aws_json_1_0(
                 data["events"]
             )
         )
@@ -38,13 +38,13 @@ def deserialize_aws_json_1_0(data: dict) -> SearchEventsOutput:
     return out
 
 
-def redact_sensitive(value: SearchEventsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SearchEventsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "events" in value:
         import capo_opensearchmemory.types.event_search_summary_list
 
         out["events"] = (
-            capo_opensearchmemory.types.event_search_summary_list.redact_sensitive(
+            capo_opensearchmemory.types.event_search_summary_list._redact_sensitive(
                 value["events"]
             )
         )

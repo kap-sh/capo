@@ -57,7 +57,7 @@ class GetEvaluatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEvaluatorResponse:
+def _deserialize_json(data: dict) -> GetEvaluatorResponse:
     out: GetEvaluatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorArn") is not None:
         out["evaluator_arn"] = data["evaluatorArn"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> GetEvaluatorResponse:
         import capo_bedrock_agentcore_control.types.evaluator_config
 
         out["evaluator_config"] = (
-            capo_bedrock_agentcore_control.types.evaluator_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.evaluator_config._deserialize_json(
                 data["evaluatorConfig"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> GetEvaluatorResponse:
         import capo_bedrock_agentcore_control.types.evaluator_type
 
         out["evaluator_type"] = (
-            capo_bedrock_agentcore_control.types.evaluator_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.evaluator_type._deserialize_json(
                 data["evaluatorType"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> GetEvaluatorResponse:
         import capo_bedrock_agentcore_control.types.provider
 
         out["provider"] = (
-            capo_bedrock_agentcore_control.types.provider.deserialize_json(
+            capo_bedrock_agentcore_control.types.provider._deserialize_json(
                 data["provider"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> GetEvaluatorResponse:
         import capo_bedrock_agentcore_control.types.evaluator_level
 
         out["level"] = (
-            capo_bedrock_agentcore_control.types.evaluator_level.deserialize_json(
+            capo_bedrock_agentcore_control.types.evaluator_level._deserialize_json(
                 data["level"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> GetEvaluatorResponse:
         import capo_bedrock_agentcore_control.types.evaluator_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.evaluator_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.evaluator_status._deserialize_json(
                 data["status"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> GetEvaluatorResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> GetEvaluatorResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> GetEvaluatorResponse:
     return out
 
 
-def redact_sensitive(value: GetEvaluatorResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetEvaluatorResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -166,7 +166,7 @@ def redact_sensitive(value: GetEvaluatorResponse) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.evaluator_config
 
         out["evaluator_config"] = (
-            capo_bedrock_agentcore_control.types.evaluator_config.redact_sensitive(
+            capo_bedrock_agentcore_control.types.evaluator_config._redact_sensitive(
                 value["evaluator_config"]
             )
         )

@@ -22,13 +22,13 @@ class InternalAccessFindingsStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InternalAccessFindingsStatistics:
+def _deserialize_json(data: dict) -> InternalAccessFindingsStatistics:
     out: InternalAccessFindingsStatistics = {}  # type: ignore[typeddict-item]
     if data.get("resourceTypeStatistics") is not None:
         import capo_accessanalyzer.types.internal_access_resource_type_statistics_map
 
         out["resource_type_statistics"] = (
-            capo_accessanalyzer.types.internal_access_resource_type_statistics_map.deserialize_json(
+            capo_accessanalyzer.types.internal_access_resource_type_statistics_map._deserialize_json(
                 data["resourceTypeStatistics"]
             )
         )

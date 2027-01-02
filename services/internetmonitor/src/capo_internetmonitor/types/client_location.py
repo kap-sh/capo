@@ -23,7 +23,7 @@ class ClientLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClientLocation:
+def _deserialize_json(data: dict) -> ClientLocation:
     out: ClientLocation = {}  # type: ignore[typeddict-item]
     if data.get("ASName") is not None:
         out["as_name"] = data["ASName"]

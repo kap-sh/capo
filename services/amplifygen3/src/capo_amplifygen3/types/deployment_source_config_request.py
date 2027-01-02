@@ -28,7 +28,7 @@ DeploymentSourceConfigRequest: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentSourceConfigRequest) -> dict:
+def _serialize_json(value: DeploymentSourceConfigRequest) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DeploymentSourceConfigRequest: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: DeploymentSourceConfigRequest) -> dict:
         import capo_amplifygen3.types.deployment_git_source_request
 
         return {
-            "GitSource": capo_amplifygen3.types.deployment_git_source_request.serialize_json(
+            "GitSource": capo_amplifygen3.types.deployment_git_source_request._serialize_json(
                 value["GitSource"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: DeploymentSourceConfigRequest) -> dict:
         import capo_amplifygen3.types.deployment_manual_upload_source_request
 
         return {
-            "ManualUploadSource": capo_amplifygen3.types.deployment_manual_upload_source_request.serialize_json(
+            "ManualUploadSource": capo_amplifygen3.types.deployment_manual_upload_source_request._serialize_json(
                 value["ManualUploadSource"]
             )
         }

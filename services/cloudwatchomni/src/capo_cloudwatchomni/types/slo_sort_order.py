@@ -10,5 +10,5 @@ SloSortOrder: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloSortOrder) -> str:
+def _serialize_cbor(value: SloSortOrder) -> str:
     return value

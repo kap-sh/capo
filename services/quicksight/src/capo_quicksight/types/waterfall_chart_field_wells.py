@@ -16,39 +16,39 @@ class WaterfallChartFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaterfallChartFieldWells) -> dict:
+def _serialize_json(value: WaterfallChartFieldWells) -> dict:
     out: dict = {}
     if "waterfall_chart_aggregated_field_wells" in value:
         import capo_quicksight.types.waterfall_chart_aggregated_field_wells
 
         out["WaterfallChartAggregatedFieldWells"] = (
-            capo_quicksight.types.waterfall_chart_aggregated_field_wells.serialize_json(
+            capo_quicksight.types.waterfall_chart_aggregated_field_wells._serialize_json(
                 value["waterfall_chart_aggregated_field_wells"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WaterfallChartFieldWells:
+def _deserialize_json(data: dict) -> WaterfallChartFieldWells:
     out: WaterfallChartFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("WaterfallChartAggregatedFieldWells") is not None:
         import capo_quicksight.types.waterfall_chart_aggregated_field_wells
 
         out["waterfall_chart_aggregated_field_wells"] = (
-            capo_quicksight.types.waterfall_chart_aggregated_field_wells.deserialize_json(
+            capo_quicksight.types.waterfall_chart_aggregated_field_wells._deserialize_json(
                 data["WaterfallChartAggregatedFieldWells"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WaterfallChartFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: WaterfallChartFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "waterfall_chart_aggregated_field_wells" in value:
         import capo_quicksight.types.waterfall_chart_aggregated_field_wells
 
         out["waterfall_chart_aggregated_field_wells"] = (
-            capo_quicksight.types.waterfall_chart_aggregated_field_wells.redact_sensitive(
+            capo_quicksight.types.waterfall_chart_aggregated_field_wells._redact_sensitive(
                 value["waterfall_chart_aggregated_field_wells"]
             )
         )

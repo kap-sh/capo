@@ -19,13 +19,13 @@ class ListJobTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListJobTemplatesResponse:
+def _deserialize_json(data: dict) -> ListJobTemplatesResponse:
     out: ListJobTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobTemplates") is not None:
         import capo_mediaconvert.types.__list_of_job_template
 
         out["job_templates"] = (
-            capo_mediaconvert.types.__list_of_job_template.deserialize_json(
+            capo_mediaconvert.types.__list_of_job_template._deserialize_json(
                 data["jobTemplates"]
             )
         )

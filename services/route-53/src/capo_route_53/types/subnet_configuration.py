@@ -24,18 +24,18 @@ class SubnetConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: SubnetConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: SubnetConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "SubnetId").text = str(value["subnet_id"])
     SubElement(el, "AvailabilityZoneId").text = str(value["availability_zone_id"])
     import capo_route_53.types.security_group_id_list
 
-    capo_route_53.types.security_group_id_list.serialize_xml(
+    capo_route_53.types.security_group_id_list._serialize_xml(
         value["security_group_id_list"], el, "SecurityGroupIdList"
     )
 
 
-def deserialize_xml(el: Element) -> SubnetConfiguration:
+def _deserialize_xml(el: Element) -> SubnetConfiguration:
     out: SubnetConfiguration = {}  # type: ignore[typeddict-item]
     child_subnet_id = el.find("SubnetId")
     if child_subnet_id is not None:
@@ -52,7 +52,7 @@ def deserialize_xml(el: Element) -> SubnetConfiguration:
         import capo_route_53.types.security_group_id_list
 
         out["security_group_id_list"] = (
-            capo_route_53.types.security_group_id_list.deserialize_xml(
+            capo_route_53.types.security_group_id_list._deserialize_xml(
                 child_security_group_id_list
             )
         )

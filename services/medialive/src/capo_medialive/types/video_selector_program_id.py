@@ -16,14 +16,14 @@ class VideoSelectorProgramId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoSelectorProgramId) -> dict:
+def _serialize_json(value: VideoSelectorProgramId) -> dict:
     out: dict = {}
     if "program_id" in value:
         out["programId"] = value["program_id"]
     return out
 
 
-def deserialize_json(data: dict) -> VideoSelectorProgramId:
+def _deserialize_json(data: dict) -> VideoSelectorProgramId:
     out: VideoSelectorProgramId = {}  # type: ignore[typeddict-item]
     if data.get("programId") is not None:
         out["program_id"] = data["programId"]

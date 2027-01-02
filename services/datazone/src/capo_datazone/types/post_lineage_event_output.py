@@ -19,7 +19,7 @@ class PostLineageEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PostLineageEventOutput:
+def _deserialize_json(data: dict) -> PostLineageEventOutput:
     out: PostLineageEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

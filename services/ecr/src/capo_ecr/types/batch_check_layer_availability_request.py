@@ -20,7 +20,7 @@ class BatchCheckLayerAvailabilityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchCheckLayerAvailabilityRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchCheckLayerAvailabilityRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: BatchCheckLayerAvailabilityRequest) -> dict:
     import capo_ecr.types.batched_operation_layer_digest_list
 
     out["layerDigests"] = (
-        capo_ecr.types.batched_operation_layer_digest_list.serialize_aws_json_1_1(
+        capo_ecr.types.batched_operation_layer_digest_list._serialize_aws_json_1_1(
             value["layer_digests"]
         )
     )

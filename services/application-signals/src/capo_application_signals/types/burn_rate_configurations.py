@@ -11,18 +11,18 @@ BurnRateConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurnRateConfigurations) -> list:
+def _serialize_json(value: BurnRateConfigurations) -> list:
     import capo_application_signals.types.burn_rate_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_application_signals.types.burn_rate_configuration.serialize_json(item)
+            capo_application_signals.types.burn_rate_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> BurnRateConfigurations:
+def _deserialize_json(data: list) -> BurnRateConfigurations:
     import capo_application_signals.types.burn_rate_configuration
 
     out: BurnRateConfigurations = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> BurnRateConfigurations:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.burn_rate_configuration.deserialize_json(
+            capo_application_signals.types.burn_rate_configuration._deserialize_json(
                 item
             )
         )

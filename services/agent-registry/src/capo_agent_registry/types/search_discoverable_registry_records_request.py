@@ -29,12 +29,12 @@ class SearchDiscoverableRegistryRecordsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchDiscoverableRegistryRecordsRequest) -> dict:
+def _serialize_json(value: SearchDiscoverableRegistryRecordsRequest) -> dict:
     out: dict = {}
     out["searchQuery"] = value["search_query"]
     import capo_agent_registry.types.registry_id_list
 
-    out["registryIds"] = capo_agent_registry.types.registry_id_list.serialize_json(
+    out["registryIds"] = capo_agent_registry.types.registry_id_list._serialize_json(
         value["registry_ids"]
     )
     if "max_results" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: SearchDiscoverableRegistryRecordsRequest) -> dict:
     if "search_type" in value:
         import capo_agent_registry.types.search_type
 
-        out["searchType"] = capo_agent_registry.types.search_type.serialize_json(
+        out["searchType"] = capo_agent_registry.types.search_type._serialize_json(
             value["search_type"]
         )
     if "next_token" in value:
@@ -52,7 +52,9 @@ def serialize_json(value: SearchDiscoverableRegistryRecordsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: SearchDiscoverableRegistryRecordsRequest) -> dict[str, Any]:
+def _redact_sensitive(
+    value: SearchDiscoverableRegistryRecordsRequest,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_query" in value:
         out["search_query"] = "*** Sensitive Data Redacted ***"

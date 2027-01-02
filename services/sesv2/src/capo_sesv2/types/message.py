@@ -23,24 +23,24 @@ class Message(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Message) -> dict:
+def _serialize_json(value: Message) -> dict:
     out: dict = {}
     import capo_sesv2.types.content
 
-    out["Subject"] = capo_sesv2.types.content.serialize_json(value["subject"])
+    out["Subject"] = capo_sesv2.types.content._serialize_json(value["subject"])
     import capo_sesv2.types.body
 
-    out["Body"] = capo_sesv2.types.body.serialize_json(value["body"])
+    out["Body"] = capo_sesv2.types.body._serialize_json(value["body"])
     if "headers" in value:
         import capo_sesv2.types.message_header_list
 
-        out["Headers"] = capo_sesv2.types.message_header_list.serialize_json(
+        out["Headers"] = capo_sesv2.types.message_header_list._serialize_json(
             value["headers"]
         )
     if "attachments" in value:
         import capo_sesv2.types.attachment_list
 
-        out["Attachments"] = capo_sesv2.types.attachment_list.serialize_json(
+        out["Attachments"] = capo_sesv2.types.attachment_list._serialize_json(
             value["attachments"]
         )
     return out

@@ -32,7 +32,7 @@ class AppflowIntegrationWorkflowStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppflowIntegrationWorkflowStep:
+def _deserialize_json(data: dict) -> AppflowIntegrationWorkflowStep:
     out: AppflowIntegrationWorkflowStep = {}  # type: ignore[typeddict-item]
     if data.get("FlowName") is not None:
         out["flow_name"] = data["FlowName"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AppflowIntegrationWorkflowStep:
     if data.get("Status") is not None:
         import capo_customer_profiles.types.status
 
-        out["status"] = capo_customer_profiles.types.status.deserialize_json(
+        out["status"] = capo_customer_profiles.types.status._deserialize_json(
             data["Status"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> AppflowIntegrationWorkflowStep:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> AppflowIntegrationWorkflowStep:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )

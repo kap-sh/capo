@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceNotFoundException":
-            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException.from_query(
+            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -103,7 +103,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteResourceMetricsConfiguration"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.delete_resource_metrics_configuration_input.serialize_query(
+    capo_cloudwatch.types.delete_resource_metrics_configuration_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

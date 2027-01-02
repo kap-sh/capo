@@ -20,20 +20,20 @@ class Criterion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Criterion) -> dict:
+def _serialize_json(value: Criterion) -> dict:
     out: dict = {}
     if "eq" in value:
         import capo_accessanalyzer.types.value_list
 
-        out["eq"] = capo_accessanalyzer.types.value_list.serialize_json(value["eq"])
+        out["eq"] = capo_accessanalyzer.types.value_list._serialize_json(value["eq"])
     if "neq" in value:
         import capo_accessanalyzer.types.value_list
 
-        out["neq"] = capo_accessanalyzer.types.value_list.serialize_json(value["neq"])
+        out["neq"] = capo_accessanalyzer.types.value_list._serialize_json(value["neq"])
     if "contains" in value:
         import capo_accessanalyzer.types.value_list
 
-        out["contains"] = capo_accessanalyzer.types.value_list.serialize_json(
+        out["contains"] = capo_accessanalyzer.types.value_list._serialize_json(
             value["contains"]
         )
     if "exists" in value:
@@ -41,20 +41,20 @@ def serialize_json(value: Criterion) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Criterion:
+def _deserialize_json(data: dict) -> Criterion:
     out: Criterion = {}  # type: ignore[typeddict-item]
     if data.get("eq") is not None:
         import capo_accessanalyzer.types.value_list
 
-        out["eq"] = capo_accessanalyzer.types.value_list.deserialize_json(data["eq"])
+        out["eq"] = capo_accessanalyzer.types.value_list._deserialize_json(data["eq"])
     if data.get("neq") is not None:
         import capo_accessanalyzer.types.value_list
 
-        out["neq"] = capo_accessanalyzer.types.value_list.deserialize_json(data["neq"])
+        out["neq"] = capo_accessanalyzer.types.value_list._deserialize_json(data["neq"])
     if data.get("contains") is not None:
         import capo_accessanalyzer.types.value_list
 
-        out["contains"] = capo_accessanalyzer.types.value_list.deserialize_json(
+        out["contains"] = capo_accessanalyzer.types.value_list._deserialize_json(
             data["contains"]
         )
     if data.get("exists") is not None:

@@ -30,7 +30,7 @@ AnalysisStatusUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisStatusUnion:
+def _deserialize_json(data: dict) -> AnalysisStatusUnion:
     if data.get("runtimeAnalysisStatus") is not None:
         return {"runtimeAnalysisStatus": data["runtimeAnalysisStatus"]}
     elif data.get("srcCodeOrDbAnalysisStatus") is not None:

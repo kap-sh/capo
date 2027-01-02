@@ -30,7 +30,7 @@ class SnaplockConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnaplockConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SnaplockConfiguration:
     out: SnaplockConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AuditLogVolume") is not None:
         out["audit_log_volume"] = data["AuditLogVolume"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnaplockConfiguration:
         import capo_fsx.types.autocommit_period
 
         out["autocommit_period"] = (
-            capo_fsx.types.autocommit_period.deserialize_aws_json_1_1(
+            capo_fsx.types.autocommit_period._deserialize_aws_json_1_1(
                 data["AutocommitPeriod"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnaplockConfiguration:
         import capo_fsx.types.privileged_delete
 
         out["privileged_delete"] = (
-            capo_fsx.types.privileged_delete.deserialize_aws_json_1_1(
+            capo_fsx.types.privileged_delete._deserialize_aws_json_1_1(
                 data["PrivilegedDelete"]
             )
         )
@@ -54,14 +54,14 @@ def deserialize_aws_json_1_1(data: dict) -> SnaplockConfiguration:
         import capo_fsx.types.snaplock_retention_period
 
         out["retention_period"] = (
-            capo_fsx.types.snaplock_retention_period.deserialize_aws_json_1_1(
+            capo_fsx.types.snaplock_retention_period._deserialize_aws_json_1_1(
                 data["RetentionPeriod"]
             )
         )
     if data.get("SnaplockType") is not None:
         import capo_fsx.types.snaplock_type
 
-        out["snaplock_type"] = capo_fsx.types.snaplock_type.deserialize_aws_json_1_1(
+        out["snaplock_type"] = capo_fsx.types.snaplock_type._deserialize_aws_json_1_1(
             data["SnaplockType"]
         )
     if data.get("VolumeAppendModeEnabled") is not None:

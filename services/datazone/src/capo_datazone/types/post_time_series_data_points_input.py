@@ -26,12 +26,12 @@ class PostTimeSeriesDataPointsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostTimeSeriesDataPointsInput) -> dict:
+def _serialize_json(value: PostTimeSeriesDataPointsInput) -> dict:
     out: dict = {}
     import capo_datazone.types.time_series_data_point_form_input_list
 
     out["forms"] = (
-        capo_datazone.types.time_series_data_point_form_input_list.serialize_json(
+        capo_datazone.types.time_series_data_point_form_input_list._serialize_json(
             value["forms"]
         )
     )

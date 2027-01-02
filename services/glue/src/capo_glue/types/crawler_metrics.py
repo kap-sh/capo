@@ -37,7 +37,7 @@ class CrawlerMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CrawlerMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> CrawlerMetrics:
     out: CrawlerMetrics = {}  # type: ignore[typeddict-item]
     if data.get("CrawlerName") is not None:
         out["crawler_name"] = data["CrawlerName"]

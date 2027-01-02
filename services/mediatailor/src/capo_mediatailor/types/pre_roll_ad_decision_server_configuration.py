@@ -16,26 +16,26 @@ class PreRollAdDecisionServerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreRollAdDecisionServerConfiguration) -> dict:
+def _serialize_json(value: PreRollAdDecisionServerConfiguration) -> dict:
     out: dict = {}
     if "vast_response" in value:
         import capo_mediatailor.types.pre_roll_vast_response
 
         out["VastResponse"] = (
-            capo_mediatailor.types.pre_roll_vast_response.serialize_json(
+            capo_mediatailor.types.pre_roll_vast_response._serialize_json(
                 value["vast_response"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PreRollAdDecisionServerConfiguration:
+def _deserialize_json(data: dict) -> PreRollAdDecisionServerConfiguration:
     out: PreRollAdDecisionServerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("VastResponse") is not None:
         import capo_mediatailor.types.pre_roll_vast_response
 
         out["vast_response"] = (
-            capo_mediatailor.types.pre_roll_vast_response.deserialize_json(
+            capo_mediatailor.types.pre_roll_vast_response._deserialize_json(
                 data["VastResponse"]
             )
         )

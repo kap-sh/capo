@@ -29,7 +29,7 @@ class AwsEc2SecurityGroupDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2SecurityGroupDetails) -> dict:
+def _serialize_json(value: AwsEc2SecurityGroupDetails) -> dict:
     out: dict = {}
     if "group_name" in value:
         out["GroupName"] = value["group_name"]
@@ -43,7 +43,7 @@ def serialize_json(value: AwsEc2SecurityGroupDetails) -> dict:
         import capo_securityhub.types.aws_ec2_security_group_ip_permission_list
 
         out["IpPermissions"] = (
-            capo_securityhub.types.aws_ec2_security_group_ip_permission_list.serialize_json(
+            capo_securityhub.types.aws_ec2_security_group_ip_permission_list._serialize_json(
                 value["ip_permissions"]
             )
         )
@@ -51,14 +51,14 @@ def serialize_json(value: AwsEc2SecurityGroupDetails) -> dict:
         import capo_securityhub.types.aws_ec2_security_group_ip_permission_list
 
         out["IpPermissionsEgress"] = (
-            capo_securityhub.types.aws_ec2_security_group_ip_permission_list.serialize_json(
+            capo_securityhub.types.aws_ec2_security_group_ip_permission_list._serialize_json(
                 value["ip_permissions_egress"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2SecurityGroupDetails:
+def _deserialize_json(data: dict) -> AwsEc2SecurityGroupDetails:
     out: AwsEc2SecurityGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("GroupName") is not None:
         out["group_name"] = data["GroupName"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> AwsEc2SecurityGroupDetails:
         import capo_securityhub.types.aws_ec2_security_group_ip_permission_list
 
         out["ip_permissions"] = (
-            capo_securityhub.types.aws_ec2_security_group_ip_permission_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_security_group_ip_permission_list._deserialize_json(
                 data["IpPermissions"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> AwsEc2SecurityGroupDetails:
         import capo_securityhub.types.aws_ec2_security_group_ip_permission_list
 
         out["ip_permissions_egress"] = (
-            capo_securityhub.types.aws_ec2_security_group_ip_permission_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_security_group_ip_permission_list._deserialize_json(
                 data["IpPermissionsEgress"]
             )
         )

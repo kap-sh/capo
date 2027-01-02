@@ -29,13 +29,13 @@ class CreateMultiplexRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMultiplexRequest) -> dict:
+def _serialize_json(value: CreateMultiplexRequest) -> dict:
     out: dict = {}
     if "availability_zones" in value:
         import capo_medialive.types.__list_of__string
 
         out["availabilityZones"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
+            capo_medialive.types.__list_of__string._serialize_json(
                 value["availability_zones"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: CreateMultiplexRequest) -> dict:
         import capo_medialive.types.multiplex_settings
 
         out["multiplexSettings"] = (
-            capo_medialive.types.multiplex_settings.serialize_json(
+            capo_medialive.types.multiplex_settings._serialize_json(
                 value["multiplex_settings"]
             )
         )
@@ -54,5 +54,5 @@ def serialize_json(value: CreateMultiplexRequest) -> dict:
     if "tags" in value:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_medialive.types.tags._serialize_json(value["tags"])
     return out

@@ -18,24 +18,24 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destination) -> dict:
+def _serialize_json(value: Destination) -> dict:
     out: dict = {}
     if "to_addresses" in value:
         import capo_sesv2.types.email_address_list
 
-        out["ToAddresses"] = capo_sesv2.types.email_address_list.serialize_json(
+        out["ToAddresses"] = capo_sesv2.types.email_address_list._serialize_json(
             value["to_addresses"]
         )
     if "cc_addresses" in value:
         import capo_sesv2.types.email_address_list
 
-        out["CcAddresses"] = capo_sesv2.types.email_address_list.serialize_json(
+        out["CcAddresses"] = capo_sesv2.types.email_address_list._serialize_json(
             value["cc_addresses"]
         )
     if "bcc_addresses" in value:
         import capo_sesv2.types.email_address_list
 
-        out["BccAddresses"] = capo_sesv2.types.email_address_list.serialize_json(
+        out["BccAddresses"] = capo_sesv2.types.email_address_list._serialize_json(
             value["bcc_addresses"]
         )
     return out

@@ -35,7 +35,7 @@ class SocialConnectionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SocialConnectionSummary:
+def _deserialize_cbor(data: dict) -> SocialConnectionSummary:
     out: SocialConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -44,8 +44,10 @@ def deserialize_cbor(data: dict) -> SocialConnectionSummary:
     if data.get("Platform") is not None:
         import capo_partnercentral_marketing.types.platform
 
-        out["platform"] = capo_partnercentral_marketing.types.platform.deserialize_cbor(
-            data["Platform"]
+        out["platform"] = (
+            capo_partnercentral_marketing.types.platform._deserialize_cbor(
+                data["Platform"]
+            )
         )
     else:
         import typing
@@ -57,7 +59,7 @@ def deserialize_cbor(data: dict) -> SocialConnectionSummary:
         import capo_partnercentral_marketing.types.social_connection_status
 
         out["status"] = (
-            capo_partnercentral_marketing.types.social_connection_status.deserialize_cbor(
+            capo_partnercentral_marketing.types.social_connection_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -76,7 +78,7 @@ def deserialize_cbor(data: dict) -> SocialConnectionSummary:
         import capo_partnercentral_marketing.types.timestamp
 
         out["connected_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["ConnectedAt"]
             )
         )
@@ -84,14 +86,14 @@ def deserialize_cbor(data: dict) -> SocialConnectionSummary:
         import capo_partnercentral_marketing.types.timestamp
 
         out["expires_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["ExpiresAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SocialConnectionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: SocialConnectionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_name" in value:
         out["account_name"] = "*** Sensitive Data Redacted ***"

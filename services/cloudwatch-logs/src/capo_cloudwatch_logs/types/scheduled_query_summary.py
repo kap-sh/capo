@@ -54,7 +54,7 @@ class ScheduledQuerySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScheduledQuerySummary:
+def _deserialize_aws_json_1_1(data: dict) -> ScheduledQuerySummary:
     out: ScheduledQuerySummary = {}  # type: ignore[typeddict-item]
     if data.get("scheduledQueryArn") is not None:
         out["scheduled_query_arn"] = data["scheduledQueryArn"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledQuerySummary:
         import capo_cloudwatch_logs.types.scheduled_query_state
 
         out["state"] = (
-            capo_cloudwatch_logs.types.scheduled_query_state.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.scheduled_query_state._deserialize_aws_json_1_1(
                 data["state"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledQuerySummary:
         import capo_cloudwatch_logs.types.schedule_type
 
         out["schedule_type"] = (
-            capo_cloudwatch_logs.types.schedule_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.schedule_type._deserialize_aws_json_1_1(
                 data["scheduleType"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledQuerySummary:
         import capo_cloudwatch_logs.types.execution_status
 
         out["last_execution_status"] = (
-            capo_cloudwatch_logs.types.execution_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.execution_status._deserialize_aws_json_1_1(
                 data["lastExecutionStatus"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledQuerySummary:
         import capo_cloudwatch_logs.types.destination_configuration
 
         out["destination_configuration"] = (
-            capo_cloudwatch_logs.types.destination_configuration.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.destination_configuration._deserialize_aws_json_1_1(
                 data["destinationConfiguration"]
             )
         )

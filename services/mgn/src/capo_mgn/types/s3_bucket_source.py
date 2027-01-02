@@ -20,7 +20,7 @@ class S3BucketSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BucketSource) -> dict:
+def _serialize_json(value: S3BucketSource) -> dict:
     out: dict = {}
     out["s3Bucket"] = value["s3_bucket"]
     out["s3Key"] = value["s3_key"]
@@ -29,7 +29,7 @@ def serialize_json(value: S3BucketSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3BucketSource:
+def _deserialize_json(data: dict) -> S3BucketSource:
     out: S3BucketSource = {}  # type: ignore[typeddict-item]
     if data.get("s3Bucket") is not None:
         out["s3_bucket"] = data["s3Bucket"]

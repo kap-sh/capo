@@ -34,7 +34,7 @@ IntermediateTableComputeConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntermediateTableComputeConfiguration) -> dict:
+def _serialize_json(value: IntermediateTableComputeConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IntermediateTableComputeConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: IntermediateTableComputeConfiguration) -> dict:
         import capo_cleanrooms.types.worker_compute_configuration
 
         return {
-            "queryComputeConfiguration": capo_cleanrooms.types.worker_compute_configuration.serialize_json(
+            "queryComputeConfiguration": capo_cleanrooms.types.worker_compute_configuration._serialize_json(
                 value["queryComputeConfiguration"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: IntermediateTableComputeConfiguration) -> dict:
         import capo_cleanrooms.types.protected_job_compute_configuration
 
         return {
-            "jobComputeConfiguration": capo_cleanrooms.types.protected_job_compute_configuration.serialize_json(
+            "jobComputeConfiguration": capo_cleanrooms.types.protected_job_compute_configuration._serialize_json(
                 value["jobComputeConfiguration"]
             )
         }

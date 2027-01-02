@@ -16,23 +16,23 @@ class FrozenFrames(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrozenFrames) -> dict:
+def _serialize_json(value: FrozenFrames) -> dict:
     out: dict = {}
     if "state" in value:
         import capo_mediaconnect.types.state
 
-        out["state"] = capo_mediaconnect.types.state.serialize_json(value["state"])
+        out["state"] = capo_mediaconnect.types.state._serialize_json(value["state"])
     if "threshold_seconds" in value:
         out["thresholdSeconds"] = value["threshold_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> FrozenFrames:
+def _deserialize_json(data: dict) -> FrozenFrames:
     out: FrozenFrames = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_mediaconnect.types.state
 
-        out["state"] = capo_mediaconnect.types.state.deserialize_json(data["state"])
+        out["state"] = capo_mediaconnect.types.state._deserialize_json(data["state"])
     if data.get("thresholdSeconds") is not None:
         out["threshold_seconds"] = data["thresholdSeconds"]
     return out

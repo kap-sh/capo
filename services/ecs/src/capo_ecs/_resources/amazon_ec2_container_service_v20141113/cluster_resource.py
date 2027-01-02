@@ -123,7 +123,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_ecs.types.update_cluster_request.UpdateClusterRequest = {
@@ -189,7 +189,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_ecs.types.delete_cluster_request.DeleteClusterRequest = {
@@ -258,7 +258,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutClusterCapacityProviders")
         )
         input_: capo_ecs.types.put_cluster_capacity_providers_request.PutClusterCapacityProvidersRequest = {
@@ -320,7 +320,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateClusterSettings")
         )
         input_: capo_ecs.types.update_cluster_settings_request.UpdateClusterSettingsRequest = {
@@ -394,7 +394,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_ecs.types.create_cluster_request.CreateClusterRequest = {}
@@ -467,7 +467,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterContainerInstance")
         )
         input_: capo_ecs.types.deregister_container_instance_request.DeregisterContainerInstanceRequest = {
@@ -527,7 +527,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeClusters")
         )
         input_: capo_ecs.types.describe_clusters_request.DescribeClustersRequest = {}
@@ -598,9 +598,9 @@ class ClusterResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.execute_command_response
 
-            return capo_ecs.types.execute_command_response.redact_sensitive(output)
+            return capo_ecs.types.execute_command_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ExecuteCommand", redact_output=_redact_output),
         )
@@ -672,7 +672,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAttributes")
         )
         input_: capo_ecs.types.list_attributes_request.ListAttributesRequest = {
@@ -738,7 +738,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_ecs.types.list_clusters_request.ListClustersRequest = {}
@@ -805,7 +805,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListContainerInstances")
         )
         input_: capo_ecs.types.list_container_instances_request.ListContainerInstancesRequest = {}
@@ -864,7 +864,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SubmitAttachmentStateChanges")
         )
         input_: capo_ecs.types.submit_attachment_state_changes_request.SubmitAttachmentStateChangesRequest = {
@@ -931,7 +931,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SubmitContainerStateChange")
         )
         input_: capo_ecs.types.submit_container_state_change_request.SubmitContainerStateChangeRequest = {}
@@ -1020,7 +1020,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SubmitTaskStateChange")
         )
         input_: capo_ecs.types.submit_task_state_change_request.SubmitTaskStateChangeRequest = {}
@@ -1114,7 +1114,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_ecs.types.update_cluster_request.UpdateClusterRequest = {
@@ -1181,7 +1181,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_ecs.types.delete_cluster_request.DeleteClusterRequest = {
@@ -1251,7 +1251,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutClusterCapacityProviders")
         )
         input_: capo_ecs.types.put_cluster_capacity_providers_request.PutClusterCapacityProvidersRequest = {
@@ -1314,7 +1314,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateClusterSettings")
         )
         input_: capo_ecs.types.update_cluster_settings_request.UpdateClusterSettingsRequest = {
@@ -1389,7 +1389,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_ecs.types.create_cluster_request.CreateClusterRequest = {}
@@ -1463,7 +1463,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterContainerInstance")
         )
         input_: capo_ecs.types.deregister_container_instance_request.DeregisterContainerInstanceRequest = {
@@ -1524,7 +1524,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeClusters")
         )
         input_: capo_ecs.types.describe_clusters_request.DescribeClustersRequest = {}
@@ -1596,9 +1596,9 @@ class AsyncClusterResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.execute_command_response
 
-            return capo_ecs.types.execute_command_response.redact_sensitive(output)
+            return capo_ecs.types.execute_command_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ExecuteCommand", redact_output=_redact_output),
         )
@@ -1671,7 +1671,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAttributes")
         )
         input_: capo_ecs.types.list_attributes_request.ListAttributesRequest = {
@@ -1738,7 +1738,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_ecs.types.list_clusters_request.ListClustersRequest = {}
@@ -1806,7 +1806,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListContainerInstances")
         )
         input_: capo_ecs.types.list_container_instances_request.ListContainerInstancesRequest = {}
@@ -1866,7 +1866,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SubmitAttachmentStateChanges")
         )
         input_: capo_ecs.types.submit_attachment_state_changes_request.SubmitAttachmentStateChangesRequest = {
@@ -1934,7 +1934,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SubmitContainerStateChange")
         )
         input_: capo_ecs.types.submit_container_state_change_request.SubmitContainerStateChangeRequest = {}
@@ -2024,7 +2024,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SubmitTaskStateChange")
         )
         input_: capo_ecs.types.submit_task_state_change_request.SubmitTaskStateChangeRequest = {}

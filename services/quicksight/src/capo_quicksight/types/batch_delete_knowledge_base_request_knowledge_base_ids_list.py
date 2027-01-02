@@ -11,5 +11,5 @@ BatchDeleteKnowledgeBaseRequestKnowledgeBaseIdsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteKnowledgeBaseRequestKnowledgeBaseIdsList) -> list:
+def _serialize_json(value: BatchDeleteKnowledgeBaseRequestKnowledgeBaseIdsList) -> list:
     return list(value)

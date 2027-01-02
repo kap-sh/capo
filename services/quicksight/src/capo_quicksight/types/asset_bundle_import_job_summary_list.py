@@ -11,7 +11,7 @@ AssetBundleImportJobSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetBundleImportJobSummaryList:
+def _deserialize_json(data: list) -> AssetBundleImportJobSummaryList:
     import capo_quicksight.types.asset_bundle_import_job_summary
 
     out: AssetBundleImportJobSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> AssetBundleImportJobSummaryList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.asset_bundle_import_job_summary.deserialize_json(item)
+            capo_quicksight.types.asset_bundle_import_job_summary._deserialize_json(
+                item
+            )
         )
     return out

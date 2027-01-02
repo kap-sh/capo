@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBProxyNotFoundFault":
-            raise capo_rds.errors.db_proxy_not_found_fault.DBProxyNotFoundFault.from_query(
+            raise capo_rds.errors.db_proxy_not_found_fault.DBProxyNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBProxyTargetGroupNotFoundFault":
-            raise capo_rds.errors.db_proxy_target_group_not_found_fault.DBProxyTargetGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_proxy_target_group_not_found_fault.DBProxyTargetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBProxyStateFault":
-            raise capo_rds.errors.invalid_db_proxy_state_fault.InvalidDBProxyStateFault.from_query(
+            raise capo_rds.errors.invalid_db_proxy_state_fault.InvalidDBProxyStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_rds.types.describe_db_proxy_target_groups_response.DescribeDBProxyTargetGroupsResponse:
     root = fromstring(response.read())
     result = root.find("DescribeDBProxyTargetGroupsResult")
-    out: capo_rds.types.describe_db_proxy_target_groups_response.DescribeDBProxyTargetGroupsResponse = capo_rds.types.describe_db_proxy_target_groups_response.deserialize_query(
+    out: capo_rds.types.describe_db_proxy_target_groups_response.DescribeDBProxyTargetGroupsResponse = capo_rds.types.describe_db_proxy_target_groups_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_rds.types.describe_db_proxy_target_groups_response.DescribeDBProxyTargetGroupsResponse:
     root = fromstring(await response.aread())
     result = root.find("DescribeDBProxyTargetGroupsResult")
-    out: capo_rds.types.describe_db_proxy_target_groups_response.DescribeDBProxyTargetGroupsResponse = capo_rds.types.describe_db_proxy_target_groups_response.deserialize_query(
+    out: capo_rds.types.describe_db_proxy_target_groups_response.DescribeDBProxyTargetGroupsResponse = capo_rds.types.describe_db_proxy_target_groups_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBProxyTargetGroups"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_db_proxy_target_groups_request.serialize_query(
+    capo_rds.types.describe_db_proxy_target_groups_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

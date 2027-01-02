@@ -6,5 +6,5 @@ TrainingDatasetStatus: TypeAlias = Literal["ACTIVE",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TrainingDatasetStatus:
+def _deserialize_json(data: str) -> TrainingDatasetStatus:
     return cast(TrainingDatasetStatus, data)

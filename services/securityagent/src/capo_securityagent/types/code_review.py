@@ -54,7 +54,7 @@ class CodeReview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeReview:
+def _deserialize_json(data: dict) -> CodeReview:
     out: CodeReview = {}  # type: ignore[typeddict-item]
     if data.get("codeReviewId") is not None:
         out["code_review_id"] = data["codeReviewId"]
@@ -71,7 +71,9 @@ def deserialize_json(data: dict) -> CodeReview:
     if data.get("assets") is not None:
         import capo_securityagent.types.assets
 
-        out["assets"] = capo_securityagent.types.assets.deserialize_json(data["assets"])
+        out["assets"] = capo_securityagent.types.assets._deserialize_json(
+            data["assets"]
+        )
     else:
         raise DeserializationError("CodeReview.assets required")
     if data.get("serviceRole") is not None:
@@ -79,14 +81,14 @@ def deserialize_json(data: dict) -> CodeReview:
     if data.get("logConfig") is not None:
         import capo_securityagent.types.cloud_watch_log
 
-        out["log_config"] = capo_securityagent.types.cloud_watch_log.deserialize_json(
+        out["log_config"] = capo_securityagent.types.cloud_watch_log._deserialize_json(
             data["logConfig"]
         )
     if data.get("codeRemediationStrategy") is not None:
         import capo_securityagent.types.code_remediation_strategy
 
         out["code_remediation_strategy"] = (
-            capo_securityagent.types.code_remediation_strategy.deserialize_json(
+            capo_securityagent.types.code_remediation_strategy._deserialize_json(
                 data["codeRemediationStrategy"]
             )
         )
@@ -94,7 +96,7 @@ def deserialize_json(data: dict) -> CodeReview:
         import capo_securityagent.types.validation_mode
 
         out["validation_mode"] = (
-            capo_securityagent.types.validation_mode.deserialize_json(
+            capo_securityagent.types.validation_mode._deserialize_json(
                 data["validationMode"]
             )
         )
@@ -104,7 +106,7 @@ def deserialize_json(data: dict) -> CodeReview:
         import capo_securityagent.types.report_destination
 
         out["report_destination"] = (
-            capo_securityagent.types.report_destination.deserialize_json(
+            capo_securityagent.types.report_destination._deserialize_json(
                 data["reportDestination"]
             )
         )
@@ -112,7 +114,7 @@ def deserialize_json(data: dict) -> CodeReview:
         import capo_securityagent.types.report_filters
 
         out["report_filters"] = (
-            capo_securityagent.types.report_filters.deserialize_json(
+            capo_securityagent.types.report_filters._deserialize_json(
                 data["reportFilters"]
             )
         )
@@ -131,12 +133,12 @@ def deserialize_json(data: dict) -> CodeReview:
     return out
 
 
-def redact_sensitive(value: CodeReview) -> dict[str, Any]:
+def _redact_sensitive(value: CodeReview) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assets" in value:
         import capo_securityagent.types.assets
 
-        out["assets"] = capo_securityagent.types.assets.redact_sensitive(
+        out["assets"] = capo_securityagent.types.assets._redact_sensitive(
             value["assets"]
         )
     return out

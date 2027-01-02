@@ -16,13 +16,13 @@ class IdentityCenterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityCenterConfiguration) -> dict:
+def _serialize_json(value: IdentityCenterConfiguration) -> dict:
     out: dict = {}
     out["idcInstanceArn"] = value["idc_instance_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> IdentityCenterConfiguration:
+def _deserialize_json(data: dict) -> IdentityCenterConfiguration:
     out: IdentityCenterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("idcInstanceArn") is not None:
         out["idc_instance_arn"] = data["idcInstanceArn"]

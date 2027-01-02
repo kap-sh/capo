@@ -56,27 +56,27 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "EntityNotFound":
-            raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
+            raise capo_cloudfront.errors.entity_not_found.EntityNotFound._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidIfMatchVersion":
-            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion.from_xml(
+            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion._from_xml(
                 error_el, message, response=response
             )
         case "PreconditionFailed":
-            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed.from_xml(
+            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed._from_xml(
                 error_el, message, response=response
             )
         case "TestFunctionFailed":
-            raise capo_cloudfront.errors.test_function_failed.TestFunctionFailed.from_xml(
+            raise capo_cloudfront.errors.test_function_failed.TestFunctionFailed._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def handle_response(
     out: capo_cloudfront.types.test_connection_function_result.TestConnectionFunctionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["connection_function_test_result"] = (
-            capo_cloudfront.types.connection_function_test_result.deserialize_xml(
+            capo_cloudfront.types.connection_function_test_result._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -104,7 +104,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.test_connection_function_result.TestConnectionFunctionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["connection_function_test_result"] = (
-            capo_cloudfront.types.connection_function_test_result.deserialize_xml(
+            capo_cloudfront.types.connection_function_test_result._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -162,11 +162,11 @@ def build_request(
 
     root = Element("TestConnectionFunctionRequest")
     if "stage" in input_:
-        capo_cloudfront.types.function_stage.serialize_xml(
+        capo_cloudfront.types.function_stage._serialize_xml(
             input_["stage"], root, "Stage"
         )
     if "connection_object" in input_:
-        capo_cloudfront.types.function_event_object.serialize_xml(
+        capo_cloudfront.types.function_event_object._serialize_xml(
             input_["connection_object"], root, "ConnectionObject"
         )
     body: bytes | None = tostring(root)

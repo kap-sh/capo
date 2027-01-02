@@ -11,7 +11,7 @@ class GenerateMappingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GenerateMappingResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GenerateMappingResponse:
     out: GenerateMappingResponse = {}  # type: ignore[typeddict-item]
     if data.get("mappingTemplate") is not None:
         out["mapping_template"] = data["mappingTemplate"]

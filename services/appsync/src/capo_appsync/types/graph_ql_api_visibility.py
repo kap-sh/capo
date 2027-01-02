@@ -9,9 +9,9 @@ GraphQLApiVisibility: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GraphQLApiVisibility) -> str:
+def _serialize_json(value: GraphQLApiVisibility) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GraphQLApiVisibility:
+def _deserialize_json(data: str) -> GraphQLApiVisibility:
     return cast(GraphQLApiVisibility, data)

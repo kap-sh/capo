@@ -17,14 +17,14 @@ class UserMatch(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UserMatch:
+def _deserialize_aws_json_1_1(data: dict) -> UserMatch:
     out: UserMatch = {}  # type: ignore[typeddict-item]
     if data.get("Similarity") is not None:
         out["similarity"] = float(data["Similarity"])
     if data.get("User") is not None:
         import capo_rekognition.types.matched_user
 
-        out["user"] = capo_rekognition.types.matched_user.deserialize_aws_json_1_1(
+        out["user"] = capo_rekognition.types.matched_user._deserialize_aws_json_1_1(
             data["User"]
         )
     return out

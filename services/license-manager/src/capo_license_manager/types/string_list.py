@@ -9,9 +9,9 @@ StringList: TypeAlias = list["capo_license_manager.types.string.String"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StringList) -> list:
+def _serialize_aws_json_1_1(value: StringList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> StringList:
+def _deserialize_aws_json_1_1(data: list) -> StringList:
     return [item for item in data if item is not None]

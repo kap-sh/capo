@@ -25,20 +25,20 @@ class ReplicationPeer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicationPeer:
+def _deserialize_json(data: dict) -> ReplicationPeer:
     out: ReplicationPeer = {}  # type: ignore[typeddict-item]
     if data.get("PeerDomainArn") is not None:
         out["peer_domain_arn"] = data["PeerDomainArn"]
     if data.get("PeerRole") is not None:
         import capo_opensearch.types.replication_role
 
-        out["peer_role"] = capo_opensearch.types.replication_role.deserialize_json(
+        out["peer_role"] = capo_opensearch.types.replication_role._deserialize_json(
             data["PeerRole"]
         )
     if data.get("Status") is not None:
         import capo_opensearch.types.replication_status
 
-        out["status"] = capo_opensearch.types.replication_status.deserialize_json(
+        out["status"] = capo_opensearch.types.replication_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:

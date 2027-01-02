@@ -10,9 +10,9 @@ ChannelProtocol: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelProtocol) -> str:
+def _serialize_json(value: ChannelProtocol) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ChannelProtocol:
+def _deserialize_json(data: str) -> ChannelProtocol:
     return cast(ChannelProtocol, data)

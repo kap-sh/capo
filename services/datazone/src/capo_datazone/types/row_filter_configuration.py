@@ -16,23 +16,23 @@ class RowFilterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowFilterConfiguration) -> dict:
+def _serialize_json(value: RowFilterConfiguration) -> dict:
     out: dict = {}
     import capo_datazone.types.row_filter
 
-    out["rowFilter"] = capo_datazone.types.row_filter.serialize_json(
+    out["rowFilter"] = capo_datazone.types.row_filter._serialize_json(
         value["row_filter"]
     )
     out["sensitive"] = value.get("sensitive", True)
     return out
 
 
-def deserialize_json(data: dict) -> RowFilterConfiguration:
+def _deserialize_json(data: dict) -> RowFilterConfiguration:
     out: RowFilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("rowFilter") is not None:
         import capo_datazone.types.row_filter
 
-        out["row_filter"] = capo_datazone.types.row_filter.deserialize_json(
+        out["row_filter"] = capo_datazone.types.row_filter._deserialize_json(
             data["rowFilter"]
         )
     else:

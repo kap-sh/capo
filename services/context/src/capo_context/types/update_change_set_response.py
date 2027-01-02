@@ -42,7 +42,7 @@ class UpdateChangeSetResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateChangeSetResponse:
+def _deserialize_cbor(data: dict) -> UpdateChangeSetResponse:
     out: UpdateChangeSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentContextId") is not None:
         out["agent_context_id"] = data["agentContextId"]
@@ -51,7 +51,7 @@ def deserialize_cbor(data: dict) -> UpdateChangeSetResponse:
     if data.get("status") is not None:
         import capo_context.types.change_set_status
 
-        out["status"] = capo_context.types.change_set_status.deserialize_cbor(
+        out["status"] = capo_context.types.change_set_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> UpdateChangeSetResponse:
     if data.get("createdAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["created_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> UpdateChangeSetResponse:
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -83,19 +83,19 @@ def deserialize_cbor(data: dict) -> UpdateChangeSetResponse:
     if data.get("accessControl") is not None:
         import capo_context.types.access_control
 
-        out["access_control"] = capo_context.types.access_control.deserialize_cbor(
+        out["access_control"] = capo_context.types.access_control._deserialize_cbor(
             data["accessControl"]
         )
     if data.get("generatedBy") is not None:
         import capo_context.types.activity
 
-        out["generated_by"] = capo_context.types.activity.deserialize_cbor(
+        out["generated_by"] = capo_context.types.activity._deserialize_cbor(
             data["generatedBy"]
         )
     if data.get("statusReason") is not None:
         import capo_context.types.status_reason
 
-        out["status_reason"] = capo_context.types.status_reason.deserialize_cbor(
+        out["status_reason"] = capo_context.types.status_reason._deserialize_cbor(
             data["statusReason"]
         )
     if data.get("id") is not None:

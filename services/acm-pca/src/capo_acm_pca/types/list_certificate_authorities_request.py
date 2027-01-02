@@ -20,7 +20,7 @@ class ListCertificateAuthoritiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCertificateAuthoritiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCertificateAuthoritiesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -29,14 +29,16 @@ def serialize_aws_json_1_1(value: ListCertificateAuthoritiesRequest) -> dict:
     if "resource_owner" in value:
         import capo_acm_pca.types.resource_owner
 
-        out["ResourceOwner"] = capo_acm_pca.types.resource_owner.serialize_aws_json_1_1(
-            value["resource_owner"]
+        out["ResourceOwner"] = (
+            capo_acm_pca.types.resource_owner._serialize_aws_json_1_1(
+                value["resource_owner"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCertificateAuthoritiesRequest) -> dict:
+def _serialize_cbor(value: ListCertificateAuthoritiesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -45,7 +47,7 @@ def serialize_cbor(value: ListCertificateAuthoritiesRequest) -> dict:
     if "resource_owner" in value:
         import capo_acm_pca.types.resource_owner
 
-        out["ResourceOwner"] = capo_acm_pca.types.resource_owner.serialize_cbor(
+        out["ResourceOwner"] = capo_acm_pca.types.resource_owner._serialize_cbor(
             value["resource_owner"]
         )
     return out

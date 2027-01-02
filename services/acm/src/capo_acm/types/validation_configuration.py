@@ -22,13 +22,13 @@ class ValidationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ValidationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ValidationConfiguration:
     out: ValidationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ValidationMethod") is not None:
         import capo_acm.types.validation_method
 
         out["validation_method"] = (
-            capo_acm.types.validation_method.deserialize_aws_json_1_1(
+            capo_acm.types.validation_method._deserialize_aws_json_1_1(
                 data["ValidationMethod"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> ValidationConfiguration:
         import capo_acm.types.validation_challenge
 
         out["validation_challenge"] = (
-            capo_acm.types.validation_challenge.deserialize_aws_json_1_1(
+            capo_acm.types.validation_challenge._deserialize_aws_json_1_1(
                 data["ValidationChallenge"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ValidationConfiguration:
         import capo_acm.types.domain_status
 
         out["validation_status"] = (
-            capo_acm.types.domain_status.deserialize_aws_json_1_1(
+            capo_acm.types.domain_status._deserialize_aws_json_1_1(
                 data["ValidationStatus"]
             )
         )

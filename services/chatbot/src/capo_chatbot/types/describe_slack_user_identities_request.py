@@ -22,7 +22,7 @@ class DescribeSlackUserIdentitiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSlackUserIdentitiesRequest) -> dict:
+def _serialize_json(value: DescribeSlackUserIdentitiesRequest) -> dict:
     out: dict = {}
     if "chat_configuration_arn" in value:
         out["ChatConfigurationArn"] = value["chat_configuration_arn"]

@@ -17,14 +17,14 @@ class PreparedStatementSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PreparedStatementSummary:
+def _deserialize_json(data: dict) -> PreparedStatementSummary:
     out: PreparedStatementSummary = {}  # type: ignore[typeddict-item]
     if data.get("StatementName") is not None:
         out["statement_name"] = data["StatementName"]
     if data.get("LastModifiedTime") is not None:
         import capo_athena.types.date
 
-        out["last_modified_time"] = capo_athena.types.date.deserialize_json(
+        out["last_modified_time"] = capo_athena.types.date._deserialize_json(
             data["LastModifiedTime"]
         )
     return out

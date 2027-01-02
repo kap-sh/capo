@@ -9,12 +9,12 @@ ServiceEvents: TypeAlias = list["capo_ecs.types.service_event.ServiceEvent"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceEvents:
+def _deserialize_aws_json_1_1(data: list) -> ServiceEvents:
     import capo_ecs.types.service_event
 
     out: ServiceEvents = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecs.types.service_event.deserialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.service_event._deserialize_aws_json_1_1(item))
     return out

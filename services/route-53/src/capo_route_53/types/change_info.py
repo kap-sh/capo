@@ -25,7 +25,7 @@ class ChangeInfo(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ChangeInfo:
+def _deserialize_xml(el: Element) -> ChangeInfo:
     out: ChangeInfo = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -36,7 +36,7 @@ def deserialize_xml(el: Element) -> ChangeInfo:
     if child_status is not None:
         import capo_route_53.types.change_status
 
-        out["status"] = capo_route_53.types.change_status.deserialize_xml(child_status)
+        out["status"] = capo_route_53.types.change_status._deserialize_xml(child_status)
     else:
         import typing
 
@@ -47,7 +47,7 @@ def deserialize_xml(el: Element) -> ChangeInfo:
     if child_submitted_at is not None:
         import capo_route_53.types.time_stamp
 
-        out["submitted_at"] = capo_route_53.types.time_stamp.deserialize_xml(
+        out["submitted_at"] = capo_route_53.types.time_stamp._deserialize_xml(
             child_submitted_at
         )
     else:

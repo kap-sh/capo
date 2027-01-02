@@ -31,60 +31,60 @@ class CreateWorkspaceBundleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkspaceBundleRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWorkspaceBundleRequest) -> dict:
     out: dict = {}
     out["BundleName"] = value["bundle_name"]
     out["BundleDescription"] = value["bundle_description"]
     out["ImageId"] = value["image_id"]
     import capo_workspaces.types.compute_type
 
-    out["ComputeType"] = capo_workspaces.types.compute_type.serialize_aws_json_1_1(
+    out["ComputeType"] = capo_workspaces.types.compute_type._serialize_aws_json_1_1(
         value["compute_type"]
     )
     import capo_workspaces.types.user_storage
 
-    out["UserStorage"] = capo_workspaces.types.user_storage.serialize_aws_json_1_1(
+    out["UserStorage"] = capo_workspaces.types.user_storage._serialize_aws_json_1_1(
         value["user_storage"]
     )
     if "root_storage" in value:
         import capo_workspaces.types.root_storage
 
-        out["RootStorage"] = capo_workspaces.types.root_storage.serialize_aws_json_1_1(
+        out["RootStorage"] = capo_workspaces.types.root_storage._serialize_aws_json_1_1(
             value["root_storage"]
         )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateWorkspaceBundleRequest) -> dict:
+def _serialize_cbor(value: CreateWorkspaceBundleRequest) -> dict:
     out: dict = {}
     out["BundleName"] = value["bundle_name"]
     out["BundleDescription"] = value["bundle_description"]
     out["ImageId"] = value["image_id"]
     import capo_workspaces.types.compute_type
 
-    out["ComputeType"] = capo_workspaces.types.compute_type.serialize_cbor(
+    out["ComputeType"] = capo_workspaces.types.compute_type._serialize_cbor(
         value["compute_type"]
     )
     import capo_workspaces.types.user_storage
 
-    out["UserStorage"] = capo_workspaces.types.user_storage.serialize_cbor(
+    out["UserStorage"] = capo_workspaces.types.user_storage._serialize_cbor(
         value["user_storage"]
     )
     if "root_storage" in value:
         import capo_workspaces.types.root_storage
 
-        out["RootStorage"] = capo_workspaces.types.root_storage.serialize_cbor(
+        out["RootStorage"] = capo_workspaces.types.root_storage._serialize_cbor(
             value["root_storage"]
         )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_cbor(value["tags"])
     return out

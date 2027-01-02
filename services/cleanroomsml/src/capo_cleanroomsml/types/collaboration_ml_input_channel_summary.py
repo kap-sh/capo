@@ -49,7 +49,7 @@ class CollaborationMLInputChannelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollaborationMLInputChannelSummary:
+def _deserialize_json(data: dict) -> CollaborationMLInputChannelSummary:
     out: CollaborationMLInputChannelSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> CollaborationMLInputChannelSummary:
         import capo_cleanroomsml.types.configured_model_algorithm_association_arn_list
 
         out["configured_model_algorithm_associations"] = (
-            capo_cleanroomsml.types.configured_model_algorithm_association_arn_list.deserialize_json(
+            capo_cleanroomsml.types.configured_model_algorithm_association_arn_list._deserialize_json(
                 data["configuredModelAlgorithmAssociations"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> CollaborationMLInputChannelSummary:
         import capo_cleanroomsml.types.ml_input_channel_status
 
         out["status"] = (
-            capo_cleanroomsml.types.ml_input_channel_status.deserialize_json(
+            capo_cleanroomsml.types.ml_input_channel_status._deserialize_json(
                 data["status"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> CollaborationMLInputChannelSummary:
         import capo_cleanroomsml.types.payer_configuration
 
         out["payer_configuration"] = (
-            capo_cleanroomsml.types.payer_configuration.deserialize_json(
+            capo_cleanroomsml.types.payer_configuration._deserialize_json(
                 data["payerConfiguration"]
             )
         )

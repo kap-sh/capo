@@ -19,13 +19,13 @@ class ListDataIntegrationAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataIntegrationAssociationsResponse:
+def _deserialize_json(data: dict) -> ListDataIntegrationAssociationsResponse:
     out: ListDataIntegrationAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataIntegrationAssociations") is not None:
         import capo_appintegrations.types.data_integration_associations_list
 
         out["data_integration_associations"] = (
-            capo_appintegrations.types.data_integration_associations_list.deserialize_json(
+            capo_appintegrations.types.data_integration_associations_list._deserialize_json(
                 data["DataIntegrationAssociations"]
             )
         )

@@ -49,7 +49,7 @@ class ScheduledInstance(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ScheduledInstance:
+def _deserialize_ec2_query(el: Element) -> ScheduledInstance:
     out: ScheduledInstance = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
@@ -58,7 +58,7 @@ def deserialize_ec2_query(el: Element) -> ScheduledInstance:
     if child_create_date is not None:
         import capo_ec2.types.date_time
 
-        out["create_date"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_date"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_date
         )
     child_hourly_price = el.find("hourlyPrice")
@@ -77,7 +77,7 @@ def deserialize_ec2_query(el: Element) -> ScheduledInstance:
     if child_next_slot_start_time is not None:
         import capo_ec2.types.date_time
 
-        out["next_slot_start_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["next_slot_start_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_next_slot_start_time
         )
     child_platform = el.find("platform")
@@ -87,7 +87,7 @@ def deserialize_ec2_query(el: Element) -> ScheduledInstance:
     if child_previous_slot_end_time is not None:
         import capo_ec2.types.date_time
 
-        out["previous_slot_end_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["previous_slot_end_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_previous_slot_end_time
         )
     child_recurrence = el.find("recurrence")
@@ -95,7 +95,7 @@ def deserialize_ec2_query(el: Element) -> ScheduledInstance:
         import capo_ec2.types.scheduled_instance_recurrence
 
         out["recurrence"] = (
-            capo_ec2.types.scheduled_instance_recurrence.deserialize_ec2_query(
+            capo_ec2.types.scheduled_instance_recurrence._deserialize_ec2_query(
                 child_recurrence
             )
         )
@@ -109,14 +109,14 @@ def deserialize_ec2_query(el: Element) -> ScheduledInstance:
     if child_term_end_date is not None:
         import capo_ec2.types.date_time
 
-        out["term_end_date"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["term_end_date"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_term_end_date
         )
     child_term_start_date = el.find("termStartDate")
     if child_term_start_date is not None:
         import capo_ec2.types.date_time
 
-        out["term_start_date"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["term_start_date"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_term_start_date
         )
     child_total_scheduled_instance_hours = el.find("totalScheduledInstanceHours")

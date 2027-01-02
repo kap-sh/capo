@@ -21,28 +21,28 @@ class NotificationChannelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationChannelConfig) -> dict:
+def _serialize_json(value: NotificationChannelConfig) -> dict:
     out: dict = {}
     import capo_devops_guru.types.sns_channel_config
 
-    out["Sns"] = capo_devops_guru.types.sns_channel_config.serialize_json(value["sns"])
+    out["Sns"] = capo_devops_guru.types.sns_channel_config._serialize_json(value["sns"])
     if "filters" in value:
         import capo_devops_guru.types.notification_filter_config
 
         out["Filters"] = (
-            capo_devops_guru.types.notification_filter_config.serialize_json(
+            capo_devops_guru.types.notification_filter_config._serialize_json(
                 value["filters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NotificationChannelConfig:
+def _deserialize_json(data: dict) -> NotificationChannelConfig:
     out: NotificationChannelConfig = {}  # type: ignore[typeddict-item]
     if data.get("Sns") is not None:
         import capo_devops_guru.types.sns_channel_config
 
-        out["sns"] = capo_devops_guru.types.sns_channel_config.deserialize_json(
+        out["sns"] = capo_devops_guru.types.sns_channel_config._deserialize_json(
             data["Sns"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> NotificationChannelConfig:
         import capo_devops_guru.types.notification_filter_config
 
         out["filters"] = (
-            capo_devops_guru.types.notification_filter_config.deserialize_json(
+            capo_devops_guru.types.notification_filter_config._deserialize_json(
                 data["Filters"]
             )
         )

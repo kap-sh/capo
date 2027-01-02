@@ -19,7 +19,7 @@ class TaskDocument(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskDocument:
+def _deserialize_cbor(data: dict) -> TaskDocument:
     out: TaskDocument = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -32,8 +32,10 @@ def deserialize_cbor(data: dict) -> TaskDocument:
     if data.get("contentType") is not None:
         import capo_context.types.document_content_type
 
-        out["content_type"] = capo_context.types.document_content_type.deserialize_cbor(
-            data["contentType"]
+        out["content_type"] = (
+            capo_context.types.document_content_type._deserialize_cbor(
+                data["contentType"]
+            )
         )
     else:
         import typing
@@ -44,7 +46,7 @@ def deserialize_cbor(data: dict) -> TaskDocument:
     return out
 
 
-def redact_sensitive(value: TaskDocument) -> dict[str, Any]:
+def _redact_sensitive(value: TaskDocument) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

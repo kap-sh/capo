@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_arc_region_switch.types.create_plan_response.CreatePlanResponse:
     out: capo_arc_region_switch.types.create_plan_response.CreatePlanResponse = (
-        capo_arc_region_switch.types.create_plan_response.deserialize_aws_json_1_0(
+        capo_arc_region_switch.types.create_plan_response._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_arc_region_switch.types.create_plan_response.CreatePlanResponse:
     out: capo_arc_region_switch.types.create_plan_response.CreatePlanResponse = (
-        capo_arc_region_switch.types.create_plan_response.deserialize_aws_json_1_0(
+        capo_arc_region_switch.types.create_plan_response._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -109,7 +109,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ArcRegionSwitch.CreatePlan"
     body: bytes | None = json.dumps(
-        capo_arc_region_switch.types.create_plan_request.serialize_aws_json_1_0(input_),
+        capo_arc_region_switch.types.create_plan_request._serialize_aws_json_1_0(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

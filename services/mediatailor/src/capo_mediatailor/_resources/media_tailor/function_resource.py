@@ -119,7 +119,7 @@ class FunctionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutFunction")
         )
         input_: capo_mediatailor.types.put_function_request.PutFunctionRequest = {
@@ -192,7 +192,7 @@ class FunctionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFunction")
         )
         input_: capo_mediatailor.types.get_function_request.GetFunctionRequest = {
@@ -236,7 +236,7 @@ class FunctionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFunction")
         )
         input_: capo_mediatailor.types.delete_function_request.DeleteFunctionRequest = {
@@ -282,7 +282,7 @@ class FunctionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFunctions")
         )
         input_: capo_mediatailor.types.list_functions_request.ListFunctionsRequest = {}
@@ -374,7 +374,7 @@ class AsyncFunctionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutFunction")
         )
         input_: capo_mediatailor.types.put_function_request.PutFunctionRequest = {
@@ -448,7 +448,7 @@ class AsyncFunctionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFunction")
         )
         input_: capo_mediatailor.types.get_function_request.GetFunctionRequest = {
@@ -493,7 +493,7 @@ class AsyncFunctionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFunction")
         )
         input_: capo_mediatailor.types.delete_function_request.DeleteFunctionRequest = {
@@ -540,7 +540,7 @@ class AsyncFunctionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFunctions")
         )
         input_: capo_mediatailor.types.list_functions_request.ListFunctionsRequest = {}

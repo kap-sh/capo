@@ -11,7 +11,7 @@ DataAutomationLibraryEntitySummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataAutomationLibraryEntitySummaries:
+def _deserialize_json(data: list) -> DataAutomationLibraryEntitySummaries:
     import capo_bedrock_data_automation.types.data_automation_library_entity_summary
 
     out: DataAutomationLibraryEntitySummaries = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> DataAutomationLibraryEntitySummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.data_automation_library_entity_summary.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_entity_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: DataAutomationLibraryEntitySummaries) -> list[Any]:
+def _redact_sensitive(value: DataAutomationLibraryEntitySummaries) -> list[Any]:
     import capo_bedrock_data_automation.types.data_automation_library_entity_summary
 
     return [
-        capo_bedrock_data_automation.types.data_automation_library_entity_summary.redact_sensitive(
+        capo_bedrock_data_automation.types.data_automation_library_entity_summary._redact_sensitive(
             item
         )
         for item in value

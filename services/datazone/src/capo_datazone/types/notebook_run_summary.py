@@ -50,7 +50,7 @@ class NotebookRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotebookRunSummary:
+def _deserialize_json(data: dict) -> NotebookRunSummary:
     out: NotebookRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> NotebookRunSummary:
     if data.get("status") is not None:
         import capo_datazone.types.notebook_run_status
 
-        out["status"] = capo_datazone.types.notebook_run_status.deserialize_json(
+        out["status"] = capo_datazone.types.notebook_run_status._deserialize_json(
             data["status"]
         )
     else:
@@ -85,13 +85,13 @@ def deserialize_json(data: dict) -> NotebookRunSummary:
     if data.get("triggerSource") is not None:
         import capo_datazone.types.trigger_source
 
-        out["trigger_source"] = capo_datazone.types.trigger_source.deserialize_json(
+        out["trigger_source"] = capo_datazone.types.trigger_source._deserialize_json(
             data["triggerSource"]
         )
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> NotebookRunSummary:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -107,13 +107,13 @@ def deserialize_json(data: dict) -> NotebookRunSummary:
     if data.get("startedAt") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["started_at"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["startedAt"]
         )
     if data.get("completedAt") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["completed_at"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["completed_at"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["completedAt"]
         )
     return out

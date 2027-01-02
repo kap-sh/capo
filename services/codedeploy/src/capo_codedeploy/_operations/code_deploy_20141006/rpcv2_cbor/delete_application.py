@@ -28,15 +28,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ApplicationNameRequiredException":
-            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException.from_cbor(
+            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidApplicationNameException":
-            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRoleException":
-            raise capo_codedeploy.errors.invalid_role_exception.InvalidRoleException.from_cbor(
+            raise capo_codedeploy.errors.invalid_role_exception.InvalidRoleException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -92,7 +92,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.delete_application_input.serialize_cbor(input_)
+        capo_codedeploy.types.delete_application_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

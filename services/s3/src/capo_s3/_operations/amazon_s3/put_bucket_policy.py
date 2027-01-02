@@ -108,7 +108,7 @@ def build_request(
         headers["Content-MD5"] = input_["content_md5"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "confirm_remove_self_bucket_access" in input_:
         headers["x-amz-confirm-remove-self-bucket-access"] = (

@@ -34,7 +34,7 @@ class UpdateMemoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateMemoryInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateMemoryInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["memoryId"] = value["memory_id"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: UpdateMemoryInput) -> dict:
         import capo_opensearchmemory.types.metadata_map
 
         out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.metadata_map._serialize_aws_json_1_0(
                 value["metadata"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: UpdateMemoryInput) -> dict:
         import capo_opensearchmemory.types.metadata_mode
 
         out["metadataMode"] = (
-            capo_opensearchmemory.types.metadata_mode.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.metadata_mode._serialize_aws_json_1_0(
                 value["metadata_mode"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: UpdateMemoryInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateMemoryInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMemoryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

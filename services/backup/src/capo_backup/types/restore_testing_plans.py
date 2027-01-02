@@ -11,7 +11,7 @@ RestoreTestingPlans: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RestoreTestingPlans:
+def _deserialize_json(data: list) -> RestoreTestingPlans:
     import capo_backup.types.restore_testing_plan_for_list
 
     out: RestoreTestingPlans = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> RestoreTestingPlans:
         if item is None:
             continue
         out.append(
-            capo_backup.types.restore_testing_plan_for_list.deserialize_json(item)
+            capo_backup.types.restore_testing_plan_for_list._deserialize_json(item)
         )
     return out

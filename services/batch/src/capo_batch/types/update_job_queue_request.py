@@ -37,14 +37,14 @@ class UpdateJobQueueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateJobQueueRequest) -> dict:
+def _serialize_json(value: UpdateJobQueueRequest) -> dict:
     out: dict = {}
     if "job_queue" in value:
         out["jobQueue"] = value["job_queue"]
     if "state" in value:
         import capo_batch.types.jq_state
 
-        out["state"] = capo_batch.types.jq_state.serialize_json(value["state"])
+        out["state"] = capo_batch.types.jq_state._serialize_json(value["state"])
     if "scheduling_policy_arn" in value:
         out["schedulingPolicyArn"] = value["scheduling_policy_arn"]
     if "priority" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: UpdateJobQueueRequest) -> dict:
         import capo_batch.types.compute_environment_orders
 
         out["computeEnvironmentOrder"] = (
-            capo_batch.types.compute_environment_orders.serialize_json(
+            capo_batch.types.compute_environment_orders._serialize_json(
                 value["compute_environment_order"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: UpdateJobQueueRequest) -> dict:
         import capo_batch.types.service_environment_orders
 
         out["serviceEnvironmentOrder"] = (
-            capo_batch.types.service_environment_orders.serialize_json(
+            capo_batch.types.service_environment_orders._serialize_json(
                 value["service_environment_order"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: UpdateJobQueueRequest) -> dict:
         import capo_batch.types.job_state_time_limit_actions
 
         out["jobStateTimeLimitActions"] = (
-            capo_batch.types.job_state_time_limit_actions.serialize_json(
+            capo_batch.types.job_state_time_limit_actions._serialize_json(
                 value["job_state_time_limit_actions"]
             )
         )

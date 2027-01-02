@@ -6,5 +6,5 @@ TargetFrame: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TargetFrame:
+def _deserialize_json(data: list) -> TargetFrame:
     return [item for item in data if item is not None]

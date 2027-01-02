@@ -19,7 +19,7 @@ class CreateStateMachineOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateStateMachineOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateStateMachineOutput:
     out: CreateStateMachineOutput = {}  # type: ignore[typeddict-item]
     if data.get("stateMachineArn") is not None:
         out["state_machine_arn"] = data["stateMachineArn"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateStateMachineOutput:
     if data.get("creationDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["creation_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["creation_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["creationDate"]
         )
     else:

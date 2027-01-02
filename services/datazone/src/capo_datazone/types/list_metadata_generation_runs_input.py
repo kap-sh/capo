@@ -33,6 +33,6 @@ class ListMetadataGenerationRunsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMetadataGenerationRunsInput) -> dict:
+def _serialize_json(value: ListMetadataGenerationRunsInput) -> dict:
     out: dict = {}
     return out

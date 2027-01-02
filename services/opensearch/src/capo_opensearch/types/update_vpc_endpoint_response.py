@@ -16,12 +16,12 @@ class UpdateVpcEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateVpcEndpointResponse:
+def _deserialize_json(data: dict) -> UpdateVpcEndpointResponse:
     out: UpdateVpcEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpoint") is not None:
         import capo_opensearch.types.vpc_endpoint
 
-        out["vpc_endpoint"] = capo_opensearch.types.vpc_endpoint.deserialize_json(
+        out["vpc_endpoint"] = capo_opensearch.types.vpc_endpoint._deserialize_json(
             data["VpcEndpoint"]
         )
     else:

@@ -35,7 +35,7 @@ class CreatePullThroughCacheRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePullThroughCacheRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreatePullThroughCacheRuleRequest) -> dict:
     out: dict = {}
     out["ecrRepositoryPrefix"] = value["ecr_repository_prefix"]
     out["upstreamRegistryUrl"] = value["upstream_registry_url"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: CreatePullThroughCacheRuleRequest) -> dict:
         import capo_ecr.types.upstream_registry
 
         out["upstreamRegistry"] = (
-            capo_ecr.types.upstream_registry.serialize_aws_json_1_1(
+            capo_ecr.types.upstream_registry._serialize_aws_json_1_1(
                 value["upstream_registry"]
             )
         )

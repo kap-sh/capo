@@ -11,7 +11,7 @@ CreatedArtifactList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CreatedArtifactList:
+def _deserialize_aws_json_1_1(data: list) -> CreatedArtifactList:
     import capo_migration_hub.types.created_artifact
 
     out: CreatedArtifactList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> CreatedArtifactList:
         if item is None:
             continue
         out.append(
-            capo_migration_hub.types.created_artifact.deserialize_aws_json_1_1(item)
+            capo_migration_hub.types.created_artifact._deserialize_aws_json_1_1(item)
         )
     return out

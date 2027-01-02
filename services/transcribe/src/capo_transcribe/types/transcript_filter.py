@@ -37,12 +37,12 @@ class TranscriptFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TranscriptFilter) -> dict:
+def _serialize_aws_json_1_1(value: TranscriptFilter) -> dict:
     out: dict = {}
     import capo_transcribe.types.transcript_filter_type
 
     out["TranscriptFilterType"] = (
-        capo_transcribe.types.transcript_filter_type.serialize_aws_json_1_1(
+        capo_transcribe.types.transcript_filter_type._serialize_aws_json_1_1(
             value["transcript_filter_type"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: TranscriptFilter) -> dict:
         import capo_transcribe.types.absolute_time_range
 
         out["AbsoluteTimeRange"] = (
-            capo_transcribe.types.absolute_time_range.serialize_aws_json_1_1(
+            capo_transcribe.types.absolute_time_range._serialize_aws_json_1_1(
                 value["absolute_time_range"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: TranscriptFilter) -> dict:
         import capo_transcribe.types.relative_time_range
 
         out["RelativeTimeRange"] = (
-            capo_transcribe.types.relative_time_range.serialize_aws_json_1_1(
+            capo_transcribe.types.relative_time_range._serialize_aws_json_1_1(
                 value["relative_time_range"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: TranscriptFilter) -> dict:
         import capo_transcribe.types.participant_role
 
         out["ParticipantRole"] = (
-            capo_transcribe.types.participant_role.serialize_aws_json_1_1(
+            capo_transcribe.types.participant_role._serialize_aws_json_1_1(
                 value["participant_role"]
             )
         )
@@ -74,19 +74,19 @@ def serialize_aws_json_1_1(value: TranscriptFilter) -> dict:
         out["Negate"] = value["negate"]
     import capo_transcribe.types.string_target_list
 
-    out["Targets"] = capo_transcribe.types.string_target_list.serialize_aws_json_1_1(
+    out["Targets"] = capo_transcribe.types.string_target_list._serialize_aws_json_1_1(
         value["targets"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TranscriptFilter:
+def _deserialize_aws_json_1_1(data: dict) -> TranscriptFilter:
     out: TranscriptFilter = {}  # type: ignore[typeddict-item]
     if data.get("TranscriptFilterType") is not None:
         import capo_transcribe.types.transcript_filter_type
 
         out["transcript_filter_type"] = (
-            capo_transcribe.types.transcript_filter_type.deserialize_aws_json_1_1(
+            capo_transcribe.types.transcript_filter_type._deserialize_aws_json_1_1(
                 data["TranscriptFilterType"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranscriptFilter:
         import capo_transcribe.types.absolute_time_range
 
         out["absolute_time_range"] = (
-            capo_transcribe.types.absolute_time_range.deserialize_aws_json_1_1(
+            capo_transcribe.types.absolute_time_range._deserialize_aws_json_1_1(
                 data["AbsoluteTimeRange"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranscriptFilter:
         import capo_transcribe.types.relative_time_range
 
         out["relative_time_range"] = (
-            capo_transcribe.types.relative_time_range.deserialize_aws_json_1_1(
+            capo_transcribe.types.relative_time_range._deserialize_aws_json_1_1(
                 data["RelativeTimeRange"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranscriptFilter:
         import capo_transcribe.types.participant_role
 
         out["participant_role"] = (
-            capo_transcribe.types.participant_role.deserialize_aws_json_1_1(
+            capo_transcribe.types.participant_role._deserialize_aws_json_1_1(
                 data["ParticipantRole"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranscriptFilter:
         import capo_transcribe.types.string_target_list
 
         out["targets"] = (
-            capo_transcribe.types.string_target_list.deserialize_aws_json_1_1(
+            capo_transcribe.types.string_target_list._deserialize_aws_json_1_1(
                 data["Targets"]
             )
         )
@@ -136,12 +136,12 @@ def deserialize_aws_json_1_1(data: dict) -> TranscriptFilter:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TranscriptFilter) -> dict:
+def _serialize_cbor(value: TranscriptFilter) -> dict:
     out: dict = {}
     import capo_transcribe.types.transcript_filter_type
 
     out["TranscriptFilterType"] = (
-        capo_transcribe.types.transcript_filter_type.serialize_cbor(
+        capo_transcribe.types.transcript_filter_type._serialize_cbor(
             value["transcript_filter_type"]
         )
     )
@@ -149,7 +149,7 @@ def serialize_cbor(value: TranscriptFilter) -> dict:
         import capo_transcribe.types.absolute_time_range
 
         out["AbsoluteTimeRange"] = (
-            capo_transcribe.types.absolute_time_range.serialize_cbor(
+            capo_transcribe.types.absolute_time_range._serialize_cbor(
                 value["absolute_time_range"]
             )
         )
@@ -157,33 +157,33 @@ def serialize_cbor(value: TranscriptFilter) -> dict:
         import capo_transcribe.types.relative_time_range
 
         out["RelativeTimeRange"] = (
-            capo_transcribe.types.relative_time_range.serialize_cbor(
+            capo_transcribe.types.relative_time_range._serialize_cbor(
                 value["relative_time_range"]
             )
         )
     if "participant_role" in value:
         import capo_transcribe.types.participant_role
 
-        out["ParticipantRole"] = capo_transcribe.types.participant_role.serialize_cbor(
+        out["ParticipantRole"] = capo_transcribe.types.participant_role._serialize_cbor(
             value["participant_role"]
         )
     if "negate" in value:
         out["Negate"] = value["negate"]
     import capo_transcribe.types.string_target_list
 
-    out["Targets"] = capo_transcribe.types.string_target_list.serialize_cbor(
+    out["Targets"] = capo_transcribe.types.string_target_list._serialize_cbor(
         value["targets"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> TranscriptFilter:
+def _deserialize_cbor(data: dict) -> TranscriptFilter:
     out: TranscriptFilter = {}  # type: ignore[typeddict-item]
     if data.get("TranscriptFilterType") is not None:
         import capo_transcribe.types.transcript_filter_type
 
         out["transcript_filter_type"] = (
-            capo_transcribe.types.transcript_filter_type.deserialize_cbor(
+            capo_transcribe.types.transcript_filter_type._deserialize_cbor(
                 data["TranscriptFilterType"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_cbor(data: dict) -> TranscriptFilter:
         import capo_transcribe.types.absolute_time_range
 
         out["absolute_time_range"] = (
-            capo_transcribe.types.absolute_time_range.deserialize_cbor(
+            capo_transcribe.types.absolute_time_range._deserialize_cbor(
                 data["AbsoluteTimeRange"]
             )
         )
@@ -205,7 +205,7 @@ def deserialize_cbor(data: dict) -> TranscriptFilter:
         import capo_transcribe.types.relative_time_range
 
         out["relative_time_range"] = (
-            capo_transcribe.types.relative_time_range.deserialize_cbor(
+            capo_transcribe.types.relative_time_range._deserialize_cbor(
                 data["RelativeTimeRange"]
             )
         )
@@ -213,7 +213,7 @@ def deserialize_cbor(data: dict) -> TranscriptFilter:
         import capo_transcribe.types.participant_role
 
         out["participant_role"] = (
-            capo_transcribe.types.participant_role.deserialize_cbor(
+            capo_transcribe.types.participant_role._deserialize_cbor(
                 data["ParticipantRole"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_cbor(data: dict) -> TranscriptFilter:
     if data.get("Targets") is not None:
         import capo_transcribe.types.string_target_list
 
-        out["targets"] = capo_transcribe.types.string_target_list.deserialize_cbor(
+        out["targets"] = capo_transcribe.types.string_target_list._deserialize_cbor(
             data["Targets"]
         )
     else:

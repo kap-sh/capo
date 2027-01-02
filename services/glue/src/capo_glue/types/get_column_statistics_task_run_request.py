@@ -14,7 +14,7 @@ class GetColumnStatisticsTaskRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetColumnStatisticsTaskRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetColumnStatisticsTaskRunRequest) -> dict:
     out: dict = {}
     out["ColumnStatisticsTaskRunId"] = value["column_statistics_task_run_id"]
     return out

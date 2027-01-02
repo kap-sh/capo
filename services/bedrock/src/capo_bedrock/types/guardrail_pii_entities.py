@@ -11,12 +11,12 @@ GuardrailPiiEntities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailPiiEntities:
+def _deserialize_json(data: list) -> GuardrailPiiEntities:
     import capo_bedrock.types.guardrail_pii_entity
 
     out: GuardrailPiiEntities = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.guardrail_pii_entity.deserialize_json(item))
+        out.append(capo_bedrock.types.guardrail_pii_entity._deserialize_json(item))
     return out

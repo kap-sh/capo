@@ -23,13 +23,13 @@ class RemoveTagsFromStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTagsFromStreamInput) -> dict:
+def _serialize_aws_json_1_1(value: RemoveTagsFromStreamInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
     import capo_kinesis.types.tag_key_list
 
-    out["TagKeys"] = capo_kinesis.types.tag_key_list.serialize_aws_json_1_1(
+    out["TagKeys"] = capo_kinesis.types.tag_key_list._serialize_aws_json_1_1(
         value["tag_keys"]
     )
     if "stream_arn" in value:

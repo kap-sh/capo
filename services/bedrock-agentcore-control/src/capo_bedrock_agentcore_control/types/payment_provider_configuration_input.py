@@ -58,7 +58,7 @@ PaymentProviderConfigurationInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentProviderConfigurationInput) -> dict:
+def _serialize_json(value: PaymentProviderConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PaymentProviderConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -67,7 +67,7 @@ def serialize_json(value: PaymentProviderConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_input
 
         return {
-            "coinbaseCdpConfiguration": capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_input.serialize_json(
+            "coinbaseCdpConfiguration": capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_input._serialize_json(
                 value["coinbaseCdpConfiguration"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: PaymentProviderConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.stripe_privy_configuration_input
 
         return {
-            "stripePrivyConfiguration": capo_bedrock_agentcore_control.types.stripe_privy_configuration_input.serialize_json(
+            "stripePrivyConfiguration": capo_bedrock_agentcore_control.types.stripe_privy_configuration_input._serialize_json(
                 value["stripePrivyConfiguration"]
             )
         }
@@ -83,7 +83,7 @@ def serialize_json(value: PaymentProviderConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.stripe_configuration_input
 
         return {
-            "stripeConfiguration": capo_bedrock_agentcore_control.types.stripe_configuration_input.serialize_json(
+            "stripeConfiguration": capo_bedrock_agentcore_control.types.stripe_configuration_input._serialize_json(
                 value["stripeConfiguration"]
             )
         }
@@ -91,7 +91,7 @@ def serialize_json(value: PaymentProviderConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.pay_pal_configuration_input
 
         return {
-            "payPalConfiguration": capo_bedrock_agentcore_control.types.pay_pal_configuration_input.serialize_json(
+            "payPalConfiguration": capo_bedrock_agentcore_control.types.pay_pal_configuration_input._serialize_json(
                 value["payPalConfiguration"]
             )
         }
@@ -99,7 +99,7 @@ def serialize_json(value: PaymentProviderConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.amazon_pay_configuration_input
 
         return {
-            "amazonPayConfiguration": capo_bedrock_agentcore_control.types.amazon_pay_configuration_input.serialize_json(
+            "amazonPayConfiguration": capo_bedrock_agentcore_control.types.amazon_pay_configuration_input._serialize_json(
                 value["amazonPayConfiguration"]
             )
         }
@@ -109,13 +109,13 @@ def serialize_json(value: PaymentProviderConfigurationInput) -> dict:
         )
 
 
-def redact_sensitive(value: PaymentProviderConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: PaymentProviderConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "coinbaseCdpConfiguration" in value:
         import capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_input
 
         out["coinbaseCdpConfiguration"] = (
-            capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_input._redact_sensitive(
                 value["coinbaseCdpConfiguration"]
             )
         )
@@ -123,7 +123,7 @@ def redact_sensitive(value: PaymentProviderConfigurationInput) -> dict[str, Any]
         import capo_bedrock_agentcore_control.types.stripe_privy_configuration_input
 
         out["stripePrivyConfiguration"] = (
-            capo_bedrock_agentcore_control.types.stripe_privy_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.stripe_privy_configuration_input._redact_sensitive(
                 value["stripePrivyConfiguration"]
             )
         )
@@ -131,7 +131,7 @@ def redact_sensitive(value: PaymentProviderConfigurationInput) -> dict[str, Any]
         import capo_bedrock_agentcore_control.types.stripe_configuration_input
 
         out["stripeConfiguration"] = (
-            capo_bedrock_agentcore_control.types.stripe_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.stripe_configuration_input._redact_sensitive(
                 value["stripeConfiguration"]
             )
         )
@@ -139,7 +139,7 @@ def redact_sensitive(value: PaymentProviderConfigurationInput) -> dict[str, Any]
         import capo_bedrock_agentcore_control.types.pay_pal_configuration_input
 
         out["payPalConfiguration"] = (
-            capo_bedrock_agentcore_control.types.pay_pal_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.pay_pal_configuration_input._redact_sensitive(
                 value["payPalConfiguration"]
             )
         )
@@ -147,7 +147,7 @@ def redact_sensitive(value: PaymentProviderConfigurationInput) -> dict[str, Any]
         import capo_bedrock_agentcore_control.types.amazon_pay_configuration_input
 
         out["amazonPayConfiguration"] = (
-            capo_bedrock_agentcore_control.types.amazon_pay_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.amazon_pay_configuration_input._redact_sensitive(
                 value["amazonPayConfiguration"]
             )
         )

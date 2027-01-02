@@ -17,7 +17,7 @@ class MessageReviewHandler(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageReviewHandler) -> dict:
+def _serialize_json(value: MessageReviewHandler) -> dict:
     out: dict = {}
     if "uri" in value:
         out["uri"] = value["uri"]
@@ -26,7 +26,7 @@ def serialize_json(value: MessageReviewHandler) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MessageReviewHandler:
+def _deserialize_json(data: dict) -> MessageReviewHandler:
     out: MessageReviewHandler = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:
         out["uri"] = data["uri"]

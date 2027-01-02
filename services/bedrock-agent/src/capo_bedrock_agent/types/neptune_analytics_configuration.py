@@ -19,20 +19,20 @@ class NeptuneAnalyticsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NeptuneAnalyticsConfiguration) -> dict:
+def _serialize_json(value: NeptuneAnalyticsConfiguration) -> dict:
     out: dict = {}
     out["graphArn"] = value["graph_arn"]
     import capo_bedrock_agent.types.neptune_analytics_field_mapping
 
     out["fieldMapping"] = (
-        capo_bedrock_agent.types.neptune_analytics_field_mapping.serialize_json(
+        capo_bedrock_agent.types.neptune_analytics_field_mapping._serialize_json(
             value["field_mapping"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> NeptuneAnalyticsConfiguration:
+def _deserialize_json(data: dict) -> NeptuneAnalyticsConfiguration:
     out: NeptuneAnalyticsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("graphArn") is not None:
         out["graph_arn"] = data["graphArn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> NeptuneAnalyticsConfiguration:
         import capo_bedrock_agent.types.neptune_analytics_field_mapping
 
         out["field_mapping"] = (
-            capo_bedrock_agent.types.neptune_analytics_field_mapping.deserialize_json(
+            capo_bedrock_agent.types.neptune_analytics_field_mapping._deserialize_json(
                 data["fieldMapping"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> NeptuneAnalyticsConfiguration:
     return out
 
 
-def redact_sensitive(value: NeptuneAnalyticsConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: NeptuneAnalyticsConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "graph_arn" in value:
         out["graph_arn"] = "*** Sensitive Data Redacted ***"

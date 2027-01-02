@@ -16,7 +16,7 @@ class Locale(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Locale) -> dict:
+def _serialize_aws_json_1_1(value: Locale) -> dict:
     out: dict = {}
     out["Country"] = value["country"]
     if "subdivision" in value:
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: Locale) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Locale:
+def _deserialize_aws_json_1_1(data: dict) -> Locale:
     out: Locale = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:
         out["country"] = data["Country"]

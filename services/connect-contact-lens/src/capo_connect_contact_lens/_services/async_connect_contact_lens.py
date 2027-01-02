@@ -123,7 +123,7 @@ class AsyncConnectContactLensClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncConnectContactLensClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -213,7 +213,7 @@ class AsyncConnectContactLensClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRealtimeContactAnalysisSegments")
         )
         input_: capo_connect_contact_lens.types.list_realtime_contact_analysis_segments_request.ListRealtimeContactAnalysisSegmentsRequest = {}

@@ -33,7 +33,7 @@ class PolicyComplianceStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PolicyComplianceStatus:
+def _deserialize_aws_json_1_1(data: dict) -> PolicyComplianceStatus:
     out: PolicyComplianceStatus = {}  # type: ignore[typeddict-item]
     if data.get("PolicyOwner") is not None:
         out["policy_owner"] = data["PolicyOwner"]
@@ -47,27 +47,27 @@ def deserialize_aws_json_1_1(data: dict) -> PolicyComplianceStatus:
         import capo_fms.types.evaluation_results
 
         out["evaluation_results"] = (
-            capo_fms.types.evaluation_results.deserialize_aws_json_1_1(
+            capo_fms.types.evaluation_results._deserialize_aws_json_1_1(
                 data["EvaluationResults"]
             )
         )
     if data.get("LastUpdated") is not None:
         import capo_fms.types.time_stamp
 
-        out["last_updated"] = capo_fms.types.time_stamp.deserialize_aws_json_1_1(
+        out["last_updated"] = capo_fms.types.time_stamp._deserialize_aws_json_1_1(
             data["LastUpdated"]
         )
     if data.get("IssueInfoMap") is not None:
         import capo_fms.types.issue_info_map
 
-        out["issue_info_map"] = capo_fms.types.issue_info_map.deserialize_aws_json_1_1(
+        out["issue_info_map"] = capo_fms.types.issue_info_map._deserialize_aws_json_1_1(
             data["IssueInfoMap"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PolicyComplianceStatus:
+def _deserialize_cbor(data: dict) -> PolicyComplianceStatus:
     out: PolicyComplianceStatus = {}  # type: ignore[typeddict-item]
     if data.get("PolicyOwner") is not None:
         out["policy_owner"] = data["PolicyOwner"]
@@ -80,19 +80,19 @@ def deserialize_cbor(data: dict) -> PolicyComplianceStatus:
     if data.get("EvaluationResults") is not None:
         import capo_fms.types.evaluation_results
 
-        out["evaluation_results"] = capo_fms.types.evaluation_results.deserialize_cbor(
+        out["evaluation_results"] = capo_fms.types.evaluation_results._deserialize_cbor(
             data["EvaluationResults"]
         )
     if data.get("LastUpdated") is not None:
         import capo_fms.types.time_stamp
 
-        out["last_updated"] = capo_fms.types.time_stamp.deserialize_cbor(
+        out["last_updated"] = capo_fms.types.time_stamp._deserialize_cbor(
             data["LastUpdated"]
         )
     if data.get("IssueInfoMap") is not None:
         import capo_fms.types.issue_info_map
 
-        out["issue_info_map"] = capo_fms.types.issue_info_map.deserialize_cbor(
+        out["issue_info_map"] = capo_fms.types.issue_info_map._deserialize_cbor(
             data["IssueInfoMap"]
         )
     return out

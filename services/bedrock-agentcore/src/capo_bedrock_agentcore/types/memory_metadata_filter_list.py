@@ -11,13 +11,13 @@ MemoryMetadataFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryMetadataFilterList) -> list:
+def _serialize_json(value: MemoryMetadataFilterList) -> list:
     import capo_bedrock_agentcore.types.memory_metadata_filter_expression
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore.types.memory_metadata_filter_expression.serialize_json(
+            capo_bedrock_agentcore.types.memory_metadata_filter_expression._serialize_json(
                 item
             )
         )

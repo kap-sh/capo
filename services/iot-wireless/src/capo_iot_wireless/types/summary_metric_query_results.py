@@ -11,7 +11,7 @@ SummaryMetricQueryResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SummaryMetricQueryResults:
+def _deserialize_json(data: list) -> SummaryMetricQueryResults:
     import capo_iot_wireless.types.summary_metric_query_result
 
     out: SummaryMetricQueryResults = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SummaryMetricQueryResults:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.summary_metric_query_result.deserialize_json(item)
+            capo_iot_wireless.types.summary_metric_query_result._deserialize_json(item)
         )
     return out

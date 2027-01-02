@@ -9,9 +9,9 @@ LongArray: TypeAlias = list["capo_rds_data.types.boxed_long.BoxedLong | None"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LongArray) -> list:
+def _serialize_json(value: LongArray) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> LongArray:
+def _deserialize_json(data: list) -> LongArray:
     return list(data)

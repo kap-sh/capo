@@ -17,7 +17,7 @@ class ContactSearchSummaryAgentInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactSearchSummaryAgentInfo:
+def _deserialize_json(data: dict) -> ContactSearchSummaryAgentInfo:
     out: ContactSearchSummaryAgentInfo = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ContactSearchSummaryAgentInfo:
         import capo_connect.types.timestamp
 
         out["connected_to_agent_timestamp"] = (
-            capo_connect.types.timestamp.deserialize_json(
+            capo_connect.types.timestamp._deserialize_json(
                 data["ConnectedToAgentTimestamp"]
             )
         )

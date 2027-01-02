@@ -30,7 +30,7 @@ class AssociateGlossaryTermsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateGlossaryTermsRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateGlossaryTermsRequest) -> dict:
     out: dict = {}
     out["AssetIdentifier"] = value["asset_identifier"]
     if "iterable_form_name" in value:
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: AssociateGlossaryTermsRequest) -> dict:
     import capo_glue.types.glossary_term_id_list
 
     out["GlossaryTermIdentifiers"] = (
-        capo_glue.types.glossary_term_id_list.serialize_aws_json_1_1(
+        capo_glue.types.glossary_term_id_list._serialize_aws_json_1_1(
             value["glossary_term_identifiers"]
         )
     )

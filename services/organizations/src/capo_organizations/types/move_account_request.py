@@ -19,7 +19,7 @@ class MoveAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MoveAccountRequest) -> dict:
+def _serialize_aws_json_1_1(value: MoveAccountRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     out["SourceParentId"] = value["source_parent_id"]

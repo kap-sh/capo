@@ -21,13 +21,13 @@ class AwsWafv2WebAclActionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2WebAclActionDetails) -> dict:
+def _serialize_json(value: AwsWafv2WebAclActionDetails) -> dict:
     out: dict = {}
     if "allow" in value:
         import capo_securityhub.types.aws_wafv2_action_allow_details
 
         out["Allow"] = (
-            capo_securityhub.types.aws_wafv2_action_allow_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_action_allow_details._serialize_json(
                 value["allow"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AwsWafv2WebAclActionDetails) -> dict:
         import capo_securityhub.types.aws_wafv2_action_block_details
 
         out["Block"] = (
-            capo_securityhub.types.aws_wafv2_action_block_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_action_block_details._serialize_json(
                 value["block"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafv2WebAclActionDetails:
+def _deserialize_json(data: dict) -> AwsWafv2WebAclActionDetails:
     out: AwsWafv2WebAclActionDetails = {}  # type: ignore[typeddict-item]
     if data.get("Allow") is not None:
         import capo_securityhub.types.aws_wafv2_action_allow_details
 
         out["allow"] = (
-            capo_securityhub.types.aws_wafv2_action_allow_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_action_allow_details._deserialize_json(
                 data["Allow"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AwsWafv2WebAclActionDetails:
         import capo_securityhub.types.aws_wafv2_action_block_details
 
         out["block"] = (
-            capo_securityhub.types.aws_wafv2_action_block_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_action_block_details._deserialize_json(
                 data["Block"]
             )
         )

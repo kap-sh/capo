@@ -43,7 +43,7 @@ class CodeReviewJobTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeReviewJobTask:
+def _deserialize_json(data: dict) -> CodeReviewJobTask:
     out: CodeReviewJobTask = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -62,27 +62,27 @@ def deserialize_json(data: dict) -> CodeReviewJobTask:
     if data.get("categories") is not None:
         import capo_securityagent.types.category_list
 
-        out["categories"] = capo_securityagent.types.category_list.deserialize_json(
+        out["categories"] = capo_securityagent.types.category_list._deserialize_json(
             data["categories"]
         )
     if data.get("riskType") is not None:
         import capo_securityagent.types.risk_type
 
-        out["risk_type"] = capo_securityagent.types.risk_type.deserialize_json(
+        out["risk_type"] = capo_securityagent.types.risk_type._deserialize_json(
             data["riskType"]
         )
     if data.get("executionStatus") is not None:
         import capo_securityagent.types.task_execution_status
 
         out["execution_status"] = (
-            capo_securityagent.types.task_execution_status.deserialize_json(
+            capo_securityagent.types.task_execution_status._deserialize_json(
                 data["executionStatus"]
             )
         )
     if data.get("logsLocation") is not None:
         import capo_securityagent.types.log_location
 
-        out["logs_location"] = capo_securityagent.types.log_location.deserialize_json(
+        out["logs_location"] = capo_securityagent.types.log_location._deserialize_json(
             data["logsLocation"]
         )
     if data.get("createdAt") is not None:

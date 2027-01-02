@@ -34,13 +34,13 @@ class GetSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSessionResponse:
+def _deserialize_json(data: dict) -> GetSessionResponse:
     out: GetSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("recentIntentSummaryView") is not None:
         import capo_lex_runtime_service.types.intent_summary_list
 
         out["recent_intent_summary_view"] = (
-            capo_lex_runtime_service.types.intent_summary_list.deserialize_json(
+            capo_lex_runtime_service.types.intent_summary_list._deserialize_json(
                 data["recentIntentSummaryView"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetSessionResponse:
         import capo_lex_runtime_service.types.string_map
 
         out["session_attributes"] = (
-            capo_lex_runtime_service.types.string_map.deserialize_json(
+            capo_lex_runtime_service.types.string_map._deserialize_json(
                 data["sessionAttributes"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GetSessionResponse:
         import capo_lex_runtime_service.types.dialog_action
 
         out["dialog_action"] = (
-            capo_lex_runtime_service.types.dialog_action.deserialize_json(
+            capo_lex_runtime_service.types.dialog_action._deserialize_json(
                 data["dialogAction"]
             )
         )
@@ -66,20 +66,20 @@ def deserialize_json(data: dict) -> GetSessionResponse:
         import capo_lex_runtime_service.types.active_contexts_list
 
         out["active_contexts"] = (
-            capo_lex_runtime_service.types.active_contexts_list.deserialize_json(
+            capo_lex_runtime_service.types.active_contexts_list._deserialize_json(
                 data["activeContexts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetSessionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSessionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recent_intent_summary_view" in value:
         import capo_lex_runtime_service.types.intent_summary_list
 
         out["recent_intent_summary_view"] = (
-            capo_lex_runtime_service.types.intent_summary_list.redact_sensitive(
+            capo_lex_runtime_service.types.intent_summary_list._redact_sensitive(
                 value["recent_intent_summary_view"]
             )
         )
@@ -89,7 +89,7 @@ def redact_sensitive(value: GetSessionResponse) -> dict[str, Any]:
         import capo_lex_runtime_service.types.dialog_action
 
         out["dialog_action"] = (
-            capo_lex_runtime_service.types.dialog_action.redact_sensitive(
+            capo_lex_runtime_service.types.dialog_action._redact_sensitive(
                 value["dialog_action"]
             )
         )

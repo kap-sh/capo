@@ -47,7 +47,7 @@ class SendNotifyVoiceMessageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendNotifyVoiceMessageRequest) -> dict:
+def _serialize_aws_json_1_0(value: SendNotifyVoiceMessageRequest) -> dict:
     out: dict = {}
     out["NotifyConfigurationId"] = value["notify_configuration_id"]
     out["DestinationPhoneNumber"] = value["destination_phone_number"]
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: SendNotifyVoiceMessageRequest) -> dict:
     import capo_pinpoint_sms_voice_v2.types.template_variable_substitution_map
 
     out["TemplateVariables"] = (
-        capo_pinpoint_sms_voice_v2.types.template_variable_substitution_map.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types.template_variable_substitution_map._serialize_aws_json_1_0(
             value["template_variables"]
         )
     )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: SendNotifyVoiceMessageRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.context_map
 
         out["Context"] = (
-            capo_pinpoint_sms_voice_v2.types.context_map.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.context_map._serialize_aws_json_1_0(
                 value["context"]
             )
         )

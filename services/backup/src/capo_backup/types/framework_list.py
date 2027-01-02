@@ -9,12 +9,12 @@ FrameworkList: TypeAlias = list["capo_backup.types.framework.Framework"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FrameworkList:
+def _deserialize_json(data: list) -> FrameworkList:
     import capo_backup.types.framework
 
     out: FrameworkList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.framework.deserialize_json(item))
+        out.append(capo_backup.types.framework._deserialize_json(item))
     return out

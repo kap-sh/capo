@@ -11,7 +11,7 @@ AmazonMachineImageSecurityGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AmazonMachineImageSecurityGroupList:
+def _deserialize_json(data: list) -> AmazonMachineImageSecurityGroupList:
     import capo_marketplace_discovery.types.amazon_machine_image_security_group
 
     out: AmazonMachineImageSecurityGroupList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AmazonMachineImageSecurityGroupList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.amazon_machine_image_security_group.deserialize_json(
+            capo_marketplace_discovery.types.amazon_machine_image_security_group._deserialize_json(
                 item
             )
         )

@@ -43,7 +43,7 @@ class CreateAccessGrantRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateAccessGrantRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CreateAccessGrantRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "AccessGrantsLocationId").text = str(
         value["access_grants_location_id"]
@@ -51,17 +51,17 @@ def serialize_xml(value: CreateAccessGrantRequest, parent: Element, tag: str) ->
     if "access_grants_location_configuration" in value:
         import capo_s3_control.types.access_grants_location_configuration
 
-        capo_s3_control.types.access_grants_location_configuration.serialize_xml(
+        capo_s3_control.types.access_grants_location_configuration._serialize_xml(
             value["access_grants_location_configuration"],
             el,
             "AccessGrantsLocationConfiguration",
         )
     import capo_s3_control.types.grantee
 
-    capo_s3_control.types.grantee.serialize_xml(value["grantee"], el, "Grantee")
+    capo_s3_control.types.grantee._serialize_xml(value["grantee"], el, "Grantee")
     import capo_s3_control.types.permission
 
-    capo_s3_control.types.permission.serialize_xml(
+    capo_s3_control.types.permission._serialize_xml(
         value["permission"], el, "Permission"
     )
     if "application_arn" in value:
@@ -69,10 +69,10 @@ def serialize_xml(value: CreateAccessGrantRequest, parent: Element, tag: str) ->
     if "s3_prefix_type" in value:
         import capo_s3_control.types.s3_prefix_type
 
-        capo_s3_control.types.s3_prefix_type.serialize_xml(
+        capo_s3_control.types.s3_prefix_type._serialize_xml(
             value["s3_prefix_type"], el, "S3PrefixType"
         )
     if "tags" in value:
         import capo_s3_control.types.tag_list
 
-        capo_s3_control.types.tag_list.serialize_xml(value["tags"], el, "Tags")
+        capo_s3_control.types.tag_list._serialize_xml(value["tags"], el, "Tags")

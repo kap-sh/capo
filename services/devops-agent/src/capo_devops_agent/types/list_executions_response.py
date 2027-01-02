@@ -16,12 +16,12 @@ class ListExecutionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExecutionsResponse:
+def _deserialize_json(data: dict) -> ListExecutionsResponse:
     out: ListExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("executions") is not None:
         import capo_devops_agent.types.execution_list
 
-        out["executions"] = capo_devops_agent.types.execution_list.deserialize_json(
+        out["executions"] = capo_devops_agent.types.execution_list._deserialize_json(
             data["executions"]
         )
     else:

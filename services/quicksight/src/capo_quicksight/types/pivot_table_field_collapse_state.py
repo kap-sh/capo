@@ -9,9 +9,9 @@ PivotTableFieldCollapseState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableFieldCollapseState) -> str:
+def _serialize_json(value: PivotTableFieldCollapseState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PivotTableFieldCollapseState:
+def _deserialize_json(data: str) -> PivotTableFieldCollapseState:
     return cast(PivotTableFieldCollapseState, data)

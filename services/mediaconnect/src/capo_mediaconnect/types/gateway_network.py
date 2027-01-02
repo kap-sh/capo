@@ -11,7 +11,7 @@ class GatewayNetwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayNetwork) -> dict:
+def _serialize_json(value: GatewayNetwork) -> dict:
     out: dict = {}
     if "cidr_block" in value:
         out["cidrBlock"] = value["cidr_block"]
@@ -20,7 +20,7 @@ def serialize_json(value: GatewayNetwork) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GatewayNetwork:
+def _deserialize_json(data: dict) -> GatewayNetwork:
     out: GatewayNetwork = {}  # type: ignore[typeddict-item]
     if data.get("cidrBlock") is not None:
         out["cidr_block"] = data["cidrBlock"]

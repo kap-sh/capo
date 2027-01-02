@@ -26,13 +26,13 @@ class SqlApplicationConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlApplicationConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: SqlApplicationConfigurationUpdate) -> dict:
     out: dict = {}
     if "input_updates" in value:
         import capo_kinesis_analytics_v2.types.input_updates
 
         out["InputUpdates"] = (
-            capo_kinesis_analytics_v2.types.input_updates.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.input_updates._serialize_aws_json_1_1(
                 value["input_updates"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: SqlApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.output_updates
 
         out["OutputUpdates"] = (
-            capo_kinesis_analytics_v2.types.output_updates.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.output_updates._serialize_aws_json_1_1(
                 value["output_updates"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: SqlApplicationConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.reference_data_source_updates
 
         out["ReferenceDataSourceUpdates"] = (
-            capo_kinesis_analytics_v2.types.reference_data_source_updates.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.reference_data_source_updates._serialize_aws_json_1_1(
                 value["reference_data_source_updates"]
             )
         )

@@ -39,31 +39,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConflictException":
-            raise capo_gamelift.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_gamelift.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_gamelift.errors.internal_service_exception.InternalServiceException.from_cbor(
+            raise capo_gamelift.errors.internal_service_exception.InternalServiceException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_gamelift.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_gamelift.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_gamelift.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_gamelift.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "TaggingFailedException":
-            raise capo_gamelift.errors.tagging_failed_exception.TaggingFailedException.from_cbor(
+            raise capo_gamelift.errors.tagging_failed_exception.TaggingFailedException._from_cbor(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_gamelift.errors.unauthorized_exception.UnauthorizedException.from_cbor(
+            raise capo_gamelift.errors.unauthorized_exception.UnauthorizedException._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedRegionException":
-            raise capo_gamelift.errors.unsupported_region_exception.UnsupportedRegionException.from_cbor(
+            raise capo_gamelift.errors.unsupported_region_exception.UnsupportedRegionException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.create_container_group_definition_output.CreateContainerGroupDefinitionOutput:
-    out: capo_gamelift.types.create_container_group_definition_output.CreateContainerGroupDefinitionOutput = capo_gamelift.types.create_container_group_definition_output.deserialize_cbor(
+    out: capo_gamelift.types.create_container_group_definition_output.CreateContainerGroupDefinitionOutput = capo_gamelift.types.create_container_group_definition_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -82,7 +82,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.create_container_group_definition_output.CreateContainerGroupDefinitionOutput:
-    out: capo_gamelift.types.create_container_group_definition_output.CreateContainerGroupDefinitionOutput = capo_gamelift.types.create_container_group_definition_output.deserialize_cbor(
+    out: capo_gamelift.types.create_container_group_definition_output.CreateContainerGroupDefinitionOutput = capo_gamelift.types.create_container_group_definition_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -137,7 +137,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_gamelift.types.create_container_group_definition_input.serialize_cbor(
+        capo_gamelift.types.create_container_group_definition_input._serialize_cbor(
             input_
         )
     )

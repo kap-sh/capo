@@ -61,7 +61,7 @@ class ResourceDataSyncItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncItem:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncItem:
     out: ResourceDataSyncItem = {}  # type: ignore[typeddict-item]
     if data.get("SyncName") is not None:
         out["sync_name"] = data["SyncName"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncItem:
         import capo_ssm.types.resource_data_sync_source_with_state
 
         out["sync_source"] = (
-            capo_ssm.types.resource_data_sync_source_with_state.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_source_with_state._deserialize_aws_json_1_1(
                 data["SyncSource"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncItem:
         import capo_ssm.types.resource_data_sync_s3_destination
 
         out["s3_destination"] = (
-            capo_ssm.types.resource_data_sync_s3_destination.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_s3_destination._deserialize_aws_json_1_1(
                 data["S3Destination"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncItem:
         import capo_ssm.types.last_resource_data_sync_time
 
         out["last_sync_time"] = (
-            capo_ssm.types.last_resource_data_sync_time.deserialize_aws_json_1_1(
+            capo_ssm.types.last_resource_data_sync_time._deserialize_aws_json_1_1(
                 data["LastSyncTime"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncItem:
         import capo_ssm.types.last_successful_resource_data_sync_time
 
         out["last_successful_sync_time"] = (
-            capo_ssm.types.last_successful_resource_data_sync_time.deserialize_aws_json_1_1(
+            capo_ssm.types.last_successful_resource_data_sync_time._deserialize_aws_json_1_1(
                 data["LastSuccessfulSyncTime"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncItem:
         import capo_ssm.types.resource_data_sync_last_modified_time
 
         out["sync_last_modified_time"] = (
-            capo_ssm.types.resource_data_sync_last_modified_time.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_last_modified_time._deserialize_aws_json_1_1(
                 data["SyncLastModifiedTime"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncItem:
         import capo_ssm.types.last_resource_data_sync_status
 
         out["last_status"] = (
-            capo_ssm.types.last_resource_data_sync_status.deserialize_aws_json_1_1(
+            capo_ssm.types.last_resource_data_sync_status._deserialize_aws_json_1_1(
                 data["LastStatus"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceDataSyncItem:
         import capo_ssm.types.resource_data_sync_created_time
 
         out["sync_created_time"] = (
-            capo_ssm.types.resource_data_sync_created_time.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_data_sync_created_time._deserialize_aws_json_1_1(
                 data["SyncCreatedTime"]
             )
         )

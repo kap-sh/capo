@@ -21,7 +21,7 @@ class StatusException(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StatusException:
+def _deserialize_json(data: dict) -> StatusException:
     out: StatusException = {}  # type: ignore[typeddict-item]
     if data.get("exception") is not None:
         out["exception"] = data["exception"]

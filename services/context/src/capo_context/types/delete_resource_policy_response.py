@@ -8,6 +8,6 @@ class DeleteResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteResourcePolicyResponse:
+def _deserialize_cbor(data: dict) -> DeleteResourcePolicyResponse:
     out: DeleteResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     return out

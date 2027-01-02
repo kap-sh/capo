@@ -36,7 +36,7 @@ class LoRaWANDeviceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoRaWANDeviceMetadata:
+def _deserialize_json(data: dict) -> LoRaWANDeviceMetadata:
     out: LoRaWANDeviceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("DevEui") is not None:
         out["dev_eui"] = data["DevEui"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> LoRaWANDeviceMetadata:
         import capo_iot_wireless.types.lo_ra_wan_gateway_metadata_list
 
         out["gateways"] = (
-            capo_iot_wireless.types.lo_ra_wan_gateway_metadata_list.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_gateway_metadata_list._deserialize_json(
                 data["Gateways"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> LoRaWANDeviceMetadata:
         import capo_iot_wireless.types.lo_ra_wan_public_gateway_metadata_list
 
         out["public_gateways"] = (
-            capo_iot_wireless.types.lo_ra_wan_public_gateway_metadata_list.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_public_gateway_metadata_list._deserialize_json(
                 data["PublicGateways"]
             )
         )

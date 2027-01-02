@@ -10,9 +10,9 @@ AutomatedDiscoveryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedDiscoveryStatus) -> str:
+def _serialize_json(value: AutomatedDiscoveryStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutomatedDiscoveryStatus:
+def _deserialize_json(data: str) -> AutomatedDiscoveryStatus:
     return cast(AutomatedDiscoveryStatus, data)

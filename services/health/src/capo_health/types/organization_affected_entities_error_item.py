@@ -22,7 +22,7 @@ class OrganizationAffectedEntitiesErrorItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OrganizationAffectedEntitiesErrorItem:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationAffectedEntitiesErrorItem:
     out: OrganizationAffectedEntitiesErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountId") is not None:
         out["aws_account_id"] = data["awsAccountId"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationAffectedEntitiesErrorIte
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OrganizationAffectedEntitiesErrorItem:
+def _deserialize_cbor(data: dict) -> OrganizationAffectedEntitiesErrorItem:
     out: OrganizationAffectedEntitiesErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountId") is not None:
         out["aws_account_id"] = data["awsAccountId"]

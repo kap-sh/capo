@@ -117,7 +117,7 @@ class OdbNetworkResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateOdbNetwork")
         )
         input_: capo_odb.types.create_odb_network_input.CreateOdbNetworkInput = {
@@ -200,7 +200,7 @@ class OdbNetworkResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetOdbNetwork")
         )
         input_: capo_odb.types.get_odb_network_input.GetOdbNetworkInput = {
@@ -290,7 +290,7 @@ class OdbNetworkResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateOdbNetwork")
         )
         input_: capo_odb.types.update_odb_network_input.UpdateOdbNetworkInput = {
@@ -369,7 +369,7 @@ class OdbNetworkResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteOdbNetwork")
         )
         input_: capo_odb.types.delete_odb_network_input.DeleteOdbNetworkInput = {
@@ -420,7 +420,7 @@ class OdbNetworkResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOdbNetworks")
         )
         input_: capo_odb.types.list_odb_networks_input.ListOdbNetworksInput = {}
@@ -520,7 +520,7 @@ class AsyncOdbNetworkResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateOdbNetwork")
         )
         input_: capo_odb.types.create_odb_network_input.CreateOdbNetworkInput = {
@@ -604,7 +604,7 @@ class AsyncOdbNetworkResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetOdbNetwork")
         )
         input_: capo_odb.types.get_odb_network_input.GetOdbNetworkInput = {
@@ -695,7 +695,7 @@ class AsyncOdbNetworkResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateOdbNetwork")
         )
         input_: capo_odb.types.update_odb_network_input.UpdateOdbNetworkInput = {
@@ -775,7 +775,7 @@ class AsyncOdbNetworkResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteOdbNetwork")
         )
         input_: capo_odb.types.delete_odb_network_input.DeleteOdbNetworkInput = {
@@ -827,7 +827,7 @@ class AsyncOdbNetworkResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOdbNetworks")
         )
         input_: capo_odb.types.list_odb_networks_input.ListOdbNetworksInput = {}

@@ -9,21 +9,21 @@ UserList: TypeAlias = list["capo_grafana.types.user.User"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserList) -> list:
+def _serialize_json(value: UserList) -> list:
     import capo_grafana.types.user
 
     out: list = []
     for item in value:
-        out.append(capo_grafana.types.user.serialize_json(item))
+        out.append(capo_grafana.types.user._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> UserList:
+def _deserialize_json(data: list) -> UserList:
     import capo_grafana.types.user
 
     out: UserList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_grafana.types.user.deserialize_json(item))
+        out.append(capo_grafana.types.user._deserialize_json(item))
     return out

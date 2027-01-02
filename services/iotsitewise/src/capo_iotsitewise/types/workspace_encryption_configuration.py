@@ -17,11 +17,11 @@ class WorkspaceEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceEncryptionConfiguration) -> dict:
+def _serialize_json(value: WorkspaceEncryptionConfiguration) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.encryption_type
 
-    out["encryptionType"] = capo_iotsitewise.types.encryption_type.serialize_json(
+    out["encryptionType"] = capo_iotsitewise.types.encryption_type._serialize_json(
         value["encryption_type"]
     )
     if "kms_key_id" in value:

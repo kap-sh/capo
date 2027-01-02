@@ -23,7 +23,7 @@ IndexingRuleValueUpdate: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexingRuleValueUpdate) -> dict:
+def _serialize_json(value: IndexingRuleValueUpdate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IndexingRuleValueUpdate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: IndexingRuleValueUpdate) -> dict:
         import capo_xray.types.probabilistic_rule_value_update
 
         return {
-            "Probabilistic": capo_xray.types.probabilistic_rule_value_update.serialize_json(
+            "Probabilistic": capo_xray.types.probabilistic_rule_value_update._serialize_json(
                 value["Probabilistic"]
             )
         }

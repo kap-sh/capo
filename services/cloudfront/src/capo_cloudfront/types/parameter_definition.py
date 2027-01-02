@@ -22,17 +22,17 @@ class ParameterDefinition(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ParameterDefinition, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ParameterDefinition, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     import capo_cloudfront.types.parameter_definition_schema
 
-    capo_cloudfront.types.parameter_definition_schema.serialize_xml(
+    capo_cloudfront.types.parameter_definition_schema._serialize_xml(
         value["definition"], el, "Definition"
     )
 
 
-def deserialize_xml(el: Element) -> ParameterDefinition:
+def _deserialize_xml(el: Element) -> ParameterDefinition:
     out: ParameterDefinition = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -44,7 +44,7 @@ def deserialize_xml(el: Element) -> ParameterDefinition:
         import capo_cloudfront.types.parameter_definition_schema
 
         out["definition"] = (
-            capo_cloudfront.types.parameter_definition_schema.deserialize_xml(
+            capo_cloudfront.types.parameter_definition_schema._deserialize_xml(
                 child_definition
             )
         )
@@ -53,13 +53,13 @@ def deserialize_xml(el: Element) -> ParameterDefinition:
     return out
 
 
-def redact_sensitive(value: ParameterDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: ParameterDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         import capo_cloudfront.types.parameter_definition_schema
 
         out["definition"] = (
-            capo_cloudfront.types.parameter_definition_schema.redact_sensitive(
+            capo_cloudfront.types.parameter_definition_schema._redact_sensitive(
                 value["definition"]
             )
         )

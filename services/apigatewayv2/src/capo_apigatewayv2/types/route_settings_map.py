@@ -13,21 +13,21 @@ RouteSettingsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: RouteSettingsMap) -> dict:
+def _serialize_json(input_to_serialize: RouteSettingsMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_apigatewayv2.types.route_settings
 
-        out[key] = capo_apigatewayv2.types.route_settings.serialize_json(value)
+        out[key] = capo_apigatewayv2.types.route_settings._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> RouteSettingsMap:
+def _deserialize_json(data: dict) -> RouteSettingsMap:
     out: RouteSettingsMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_apigatewayv2.types.route_settings
 
-        out[key] = capo_apigatewayv2.types.route_settings.deserialize_json(value)
+        out[key] = capo_apigatewayv2.types.route_settings._deserialize_json(value)
     return out

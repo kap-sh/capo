@@ -26,13 +26,13 @@ class GitPullRequestFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitPullRequestFilter) -> dict:
+def _serialize_aws_json_1_1(value: GitPullRequestFilter) -> dict:
     out: dict = {}
     if "events" in value:
         import capo_codepipeline.types.git_pull_request_event_type_list
 
         out["events"] = (
-            capo_codepipeline.types.git_pull_request_event_type_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_pull_request_event_type_list._serialize_aws_json_1_1(
                 value["events"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: GitPullRequestFilter) -> dict:
         import capo_codepipeline.types.git_branch_filter_criteria
 
         out["branches"] = (
-            capo_codepipeline.types.git_branch_filter_criteria.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_branch_filter_criteria._serialize_aws_json_1_1(
                 value["branches"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: GitPullRequestFilter) -> dict:
         import capo_codepipeline.types.git_file_path_filter_criteria
 
         out["filePaths"] = (
-            capo_codepipeline.types.git_file_path_filter_criteria.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_file_path_filter_criteria._serialize_aws_json_1_1(
                 value["file_paths"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GitPullRequestFilter:
+def _deserialize_aws_json_1_1(data: dict) -> GitPullRequestFilter:
     out: GitPullRequestFilter = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_codepipeline.types.git_pull_request_event_type_list
 
         out["events"] = (
-            capo_codepipeline.types.git_pull_request_event_type_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_pull_request_event_type_list._deserialize_aws_json_1_1(
                 data["events"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitPullRequestFilter:
         import capo_codepipeline.types.git_branch_filter_criteria
 
         out["branches"] = (
-            capo_codepipeline.types.git_branch_filter_criteria.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_branch_filter_criteria._deserialize_aws_json_1_1(
                 data["branches"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitPullRequestFilter:
         import capo_codepipeline.types.git_file_path_filter_criteria
 
         out["file_paths"] = (
-            capo_codepipeline.types.git_file_path_filter_criteria.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_file_path_filter_criteria._deserialize_aws_json_1_1(
                 data["filePaths"]
             )
         )
@@ -85,13 +85,13 @@ def deserialize_aws_json_1_1(data: dict) -> GitPullRequestFilter:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GitPullRequestFilter) -> dict:
+def _serialize_cbor(value: GitPullRequestFilter) -> dict:
     out: dict = {}
     if "events" in value:
         import capo_codepipeline.types.git_pull_request_event_type_list
 
         out["events"] = (
-            capo_codepipeline.types.git_pull_request_event_type_list.serialize_cbor(
+            capo_codepipeline.types.git_pull_request_event_type_list._serialize_cbor(
                 value["events"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_cbor(value: GitPullRequestFilter) -> dict:
         import capo_codepipeline.types.git_branch_filter_criteria
 
         out["branches"] = (
-            capo_codepipeline.types.git_branch_filter_criteria.serialize_cbor(
+            capo_codepipeline.types.git_branch_filter_criteria._serialize_cbor(
                 value["branches"]
             )
         )
@@ -107,20 +107,20 @@ def serialize_cbor(value: GitPullRequestFilter) -> dict:
         import capo_codepipeline.types.git_file_path_filter_criteria
 
         out["filePaths"] = (
-            capo_codepipeline.types.git_file_path_filter_criteria.serialize_cbor(
+            capo_codepipeline.types.git_file_path_filter_criteria._serialize_cbor(
                 value["file_paths"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> GitPullRequestFilter:
+def _deserialize_cbor(data: dict) -> GitPullRequestFilter:
     out: GitPullRequestFilter = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_codepipeline.types.git_pull_request_event_type_list
 
         out["events"] = (
-            capo_codepipeline.types.git_pull_request_event_type_list.deserialize_cbor(
+            capo_codepipeline.types.git_pull_request_event_type_list._deserialize_cbor(
                 data["events"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_cbor(data: dict) -> GitPullRequestFilter:
         import capo_codepipeline.types.git_branch_filter_criteria
 
         out["branches"] = (
-            capo_codepipeline.types.git_branch_filter_criteria.deserialize_cbor(
+            capo_codepipeline.types.git_branch_filter_criteria._deserialize_cbor(
                 data["branches"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_cbor(data: dict) -> GitPullRequestFilter:
         import capo_codepipeline.types.git_file_path_filter_criteria
 
         out["file_paths"] = (
-            capo_codepipeline.types.git_file_path_filter_criteria.deserialize_cbor(
+            capo_codepipeline.types.git_file_path_filter_criteria._deserialize_cbor(
                 data["filePaths"]
             )
         )

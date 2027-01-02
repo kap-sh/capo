@@ -11,18 +11,20 @@ TensorDataMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TensorDataMap) -> dict:
+def _serialize_json(input_to_serialize: TensorDataMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_sagemakertrainingsessionruntime.types.tensor_data
 
         out[key] = (
-            capo_sagemakertrainingsessionruntime.types.tensor_data.serialize_json(value)
+            capo_sagemakertrainingsessionruntime.types.tensor_data._serialize_json(
+                value
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TensorDataMap:
+def _deserialize_json(data: dict) -> TensorDataMap:
     out: TensorDataMap = {}
     for key, value in data.items():
         if value is None:
@@ -30,7 +32,7 @@ def deserialize_json(data: dict) -> TensorDataMap:
         import capo_sagemakertrainingsessionruntime.types.tensor_data
 
         out[key] = (
-            capo_sagemakertrainingsessionruntime.types.tensor_data.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.tensor_data._deserialize_json(
                 value
             )
         )

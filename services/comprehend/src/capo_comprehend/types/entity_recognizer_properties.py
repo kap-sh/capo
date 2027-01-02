@@ -72,7 +72,7 @@ class EntityRecognizerProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerProperties:
+def _deserialize_aws_json_1_1(data: dict) -> EntityRecognizerProperties:
     out: EntityRecognizerProperties = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerArn") is not None:
         out["entity_recognizer_arn"] = data["EntityRecognizerArn"]
@@ -80,14 +80,14 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerProperties:
         import capo_comprehend.types.language_code
 
         out["language_code"] = (
-            capo_comprehend.types.language_code.deserialize_aws_json_1_1(
+            capo_comprehend.types.language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
     if data.get("Status") is not None:
         import capo_comprehend.types.model_status
 
-        out["status"] = capo_comprehend.types.model_status.deserialize_aws_json_1_1(
+        out["status"] = capo_comprehend.types.model_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Message") is not None:
@@ -95,20 +95,20 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerProperties:
     if data.get("SubmitTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["submit_time"] = capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+        out["submit_time"] = capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
             data["SubmitTime"]
         )
     if data.get("EndTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["end_time"] = capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("TrainingStartTime") is not None:
         import capo_comprehend.types.timestamp
 
         out["training_start_time"] = (
-            capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
                 data["TrainingStartTime"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerProperties:
         import capo_comprehend.types.timestamp
 
         out["training_end_time"] = (
-            capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
                 data["TrainingEndTime"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerProperties:
         import capo_comprehend.types.entity_recognizer_input_data_config
 
         out["input_data_config"] = (
-            capo_comprehend.types.entity_recognizer_input_data_config.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_input_data_config._deserialize_aws_json_1_1(
                 data["InputDataConfig"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerProperties:
         import capo_comprehend.types.entity_recognizer_metadata
 
         out["recognizer_metadata"] = (
-            capo_comprehend.types.entity_recognizer_metadata.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_metadata._deserialize_aws_json_1_1(
                 data["RecognizerMetadata"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerProperties:
     if data.get("VpcConfig") is not None:
         import capo_comprehend.types.vpc_config
 
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_comprehend.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     if data.get("ModelKmsKeyId") is not None:
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerProperties:
         import capo_comprehend.types.entity_recognizer_output_data_config
 
         out["output_data_config"] = (
-            capo_comprehend.types.entity_recognizer_output_data_config.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_output_data_config._deserialize_aws_json_1_1(
                 data["OutputDataConfig"]
             )
         )
@@ -166,20 +166,20 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EntityRecognizerProperties:
+def _deserialize_cbor(data: dict) -> EntityRecognizerProperties:
     out: EntityRecognizerProperties = {}  # type: ignore[typeddict-item]
     if data.get("EntityRecognizerArn") is not None:
         out["entity_recognizer_arn"] = data["EntityRecognizerArn"]
     if data.get("LanguageCode") is not None:
         import capo_comprehend.types.language_code
 
-        out["language_code"] = capo_comprehend.types.language_code.deserialize_cbor(
+        out["language_code"] = capo_comprehend.types.language_code._deserialize_cbor(
             data["LanguageCode"]
         )
     if data.get("Status") is not None:
         import capo_comprehend.types.model_status
 
-        out["status"] = capo_comprehend.types.model_status.deserialize_cbor(
+        out["status"] = capo_comprehend.types.model_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("Message") is not None:
@@ -187,32 +187,32 @@ def deserialize_cbor(data: dict) -> EntityRecognizerProperties:
     if data.get("SubmitTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["submit_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["submit_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["SubmitTime"]
         )
     if data.get("EndTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["end_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["EndTime"]
         )
     if data.get("TrainingStartTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["training_start_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["training_start_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["TrainingStartTime"]
         )
     if data.get("TrainingEndTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["training_end_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["training_end_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["TrainingEndTime"]
         )
     if data.get("InputDataConfig") is not None:
         import capo_comprehend.types.entity_recognizer_input_data_config
 
         out["input_data_config"] = (
-            capo_comprehend.types.entity_recognizer_input_data_config.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_input_data_config._deserialize_cbor(
                 data["InputDataConfig"]
             )
         )
@@ -220,7 +220,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerProperties:
         import capo_comprehend.types.entity_recognizer_metadata
 
         out["recognizer_metadata"] = (
-            capo_comprehend.types.entity_recognizer_metadata.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_metadata._deserialize_cbor(
                 data["RecognizerMetadata"]
             )
         )
@@ -231,7 +231,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerProperties:
     if data.get("VpcConfig") is not None:
         import capo_comprehend.types.vpc_config
 
-        out["vpc_config"] = capo_comprehend.types.vpc_config.deserialize_cbor(
+        out["vpc_config"] = capo_comprehend.types.vpc_config._deserialize_cbor(
             data["VpcConfig"]
         )
     if data.get("ModelKmsKeyId") is not None:
@@ -246,14 +246,14 @@ def deserialize_cbor(data: dict) -> EntityRecognizerProperties:
         import capo_comprehend.types.entity_recognizer_output_data_config
 
         out["output_data_config"] = (
-            capo_comprehend.types.entity_recognizer_output_data_config.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_output_data_config._deserialize_cbor(
                 data["OutputDataConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EntityRecognizerProperties) -> dict[str, Any]:
+def _redact_sensitive(value: EntityRecognizerProperties) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recognizer_metadata" in value:
         out["recognizer_metadata"] = "*** Sensitive Data Redacted ***"

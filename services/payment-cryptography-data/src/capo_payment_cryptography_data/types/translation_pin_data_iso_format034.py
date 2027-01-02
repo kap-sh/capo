@@ -14,13 +14,13 @@ class TranslationPinDataIsoFormat034(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranslationPinDataIsoFormat034) -> dict:
+def _serialize_json(value: TranslationPinDataIsoFormat034) -> dict:
     out: dict = {}
     out["PrimaryAccountNumber"] = value["primary_account_number"]
     return out
 
 
-def redact_sensitive(value: TranslationPinDataIsoFormat034) -> dict[str, Any]:
+def _redact_sensitive(value: TranslationPinDataIsoFormat034) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:
         out["primary_account_number"] = "*** Sensitive Data Redacted ***"

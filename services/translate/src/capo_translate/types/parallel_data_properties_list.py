@@ -11,7 +11,7 @@ ParallelDataPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ParallelDataPropertiesList:
+def _deserialize_aws_json_1_1(data: list) -> ParallelDataPropertiesList:
     import capo_translate.types.parallel_data_properties
 
     out: ParallelDataPropertiesList = []
@@ -19,18 +19,22 @@ def deserialize_aws_json_1_1(data: list) -> ParallelDataPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_translate.types.parallel_data_properties.deserialize_aws_json_1_1(item)
+            capo_translate.types.parallel_data_properties._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ParallelDataPropertiesList:
+def _deserialize_cbor(data: list) -> ParallelDataPropertiesList:
     import capo_translate.types.parallel_data_properties
 
     out: ParallelDataPropertiesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_translate.types.parallel_data_properties.deserialize_cbor(item))
+        out.append(
+            capo_translate.types.parallel_data_properties._deserialize_cbor(item)
+        )
     return out

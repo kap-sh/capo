@@ -47,26 +47,26 @@ class CreateLicenseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLicenseRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLicenseRequest) -> dict:
     out: dict = {}
     out["LicenseName"] = value["license_name"]
     out["ProductName"] = value["product_name"]
     out["ProductSKU"] = value["product_sku"]
     import capo_license_manager.types.issuer
 
-    out["Issuer"] = capo_license_manager.types.issuer.serialize_aws_json_1_1(
+    out["Issuer"] = capo_license_manager.types.issuer._serialize_aws_json_1_1(
         value["issuer"]
     )
     out["HomeRegion"] = value["home_region"]
     import capo_license_manager.types.datetime_range
 
-    out["Validity"] = capo_license_manager.types.datetime_range.serialize_aws_json_1_1(
+    out["Validity"] = capo_license_manager.types.datetime_range._serialize_aws_json_1_1(
         value["validity"]
     )
     import capo_license_manager.types.entitlement_list
 
     out["Entitlements"] = (
-        capo_license_manager.types.entitlement_list.serialize_aws_json_1_1(
+        capo_license_manager.types.entitlement_list._serialize_aws_json_1_1(
             value["entitlements"]
         )
     )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: CreateLicenseRequest) -> dict:
     import capo_license_manager.types.consumption_configuration
 
     out["ConsumptionConfiguration"] = (
-        capo_license_manager.types.consumption_configuration.serialize_aws_json_1_1(
+        capo_license_manager.types.consumption_configuration._serialize_aws_json_1_1(
             value["consumption_configuration"]
         )
     )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: CreateLicenseRequest) -> dict:
         import capo_license_manager.types.metadata_list
 
         out["LicenseMetadata"] = (
-            capo_license_manager.types.metadata_list.serialize_aws_json_1_1(
+            capo_license_manager.types.metadata_list._serialize_aws_json_1_1(
                 value["license_metadata"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: CreateLicenseRequest) -> dict:
     if "tags" in value:
         import capo_license_manager.types.tag_list
 
-        out["Tags"] = capo_license_manager.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_license_manager.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

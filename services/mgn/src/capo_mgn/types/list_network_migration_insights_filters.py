@@ -16,13 +16,13 @@ class ListNetworkMigrationInsightsFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationInsightsFilters) -> dict:
+def _serialize_json(value: ListNetworkMigrationInsightsFilters) -> dict:
     out: dict = {}
     if "insight_types" in value:
         import capo_mgn.types.list_network_migration_insights_types_filter
 
         out["insightTypes"] = (
-            capo_mgn.types.list_network_migration_insights_types_filter.serialize_json(
+            capo_mgn.types.list_network_migration_insights_types_filter._serialize_json(
                 value["insight_types"]
             )
         )

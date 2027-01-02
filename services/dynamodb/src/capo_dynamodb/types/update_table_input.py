@@ -88,13 +88,13 @@ class UpdateTableInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
     out: dict = {}
     if "attribute_definitions" in value:
         import capo_dynamodb.types.attribute_definitions
 
         out["AttributeDefinitions"] = (
-            capo_dynamodb.types.attribute_definitions.serialize_aws_json_1_0(
+            capo_dynamodb.types.attribute_definitions._serialize_aws_json_1_0(
                 value["attribute_definitions"]
             )
         )
@@ -102,14 +102,14 @@ def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
     if "billing_mode" in value:
         import capo_dynamodb.types.billing_mode
 
-        out["BillingMode"] = capo_dynamodb.types.billing_mode.serialize_aws_json_1_0(
+        out["BillingMode"] = capo_dynamodb.types.billing_mode._serialize_aws_json_1_0(
             value["billing_mode"]
         )
     if "provisioned_throughput" in value:
         import capo_dynamodb.types.provisioned_throughput
 
         out["ProvisionedThroughput"] = (
-            capo_dynamodb.types.provisioned_throughput.serialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput._serialize_aws_json_1_0(
                 value["provisioned_throughput"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
         import capo_dynamodb.types.global_secondary_index_update_list
 
         out["GlobalSecondaryIndexUpdates"] = (
-            capo_dynamodb.types.global_secondary_index_update_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.global_secondary_index_update_list._serialize_aws_json_1_0(
                 value["global_secondary_index_updates"]
             )
         )
@@ -125,7 +125,7 @@ def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
         import capo_dynamodb.types.stream_specification
 
         out["StreamSpecification"] = (
-            capo_dynamodb.types.stream_specification.serialize_aws_json_1_0(
+            capo_dynamodb.types.stream_specification._serialize_aws_json_1_0(
                 value["stream_specification"]
             )
         )
@@ -133,7 +133,7 @@ def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
         import capo_dynamodb.types.sse_specification
 
         out["SSESpecification"] = (
-            capo_dynamodb.types.sse_specification.serialize_aws_json_1_0(
+            capo_dynamodb.types.sse_specification._serialize_aws_json_1_0(
                 value["sse_specification"]
             )
         )
@@ -141,14 +141,14 @@ def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
         import capo_dynamodb.types.replication_group_update_list
 
         out["ReplicaUpdates"] = (
-            capo_dynamodb.types.replication_group_update_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.replication_group_update_list._serialize_aws_json_1_0(
                 value["replica_updates"]
             )
         )
     if "table_class" in value:
         import capo_dynamodb.types.table_class
 
-        out["TableClass"] = capo_dynamodb.types.table_class.serialize_aws_json_1_0(
+        out["TableClass"] = capo_dynamodb.types.table_class._serialize_aws_json_1_0(
             value["table_class"]
         )
     if "deletion_protection_enabled" in value:
@@ -157,7 +157,7 @@ def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
         import capo_dynamodb.types.multi_region_consistency
 
         out["MultiRegionConsistency"] = (
-            capo_dynamodb.types.multi_region_consistency.serialize_aws_json_1_0(
+            capo_dynamodb.types.multi_region_consistency._serialize_aws_json_1_0(
                 value["multi_region_consistency"]
             )
         )
@@ -165,7 +165,7 @@ def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
         import capo_dynamodb.types.global_table_witness_group_update_list
 
         out["GlobalTableWitnessUpdates"] = (
-            capo_dynamodb.types.global_table_witness_group_update_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.global_table_witness_group_update_list._serialize_aws_json_1_0(
                 value["global_table_witness_updates"]
             )
         )
@@ -173,7 +173,7 @@ def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
         import capo_dynamodb.types.on_demand_throughput
 
         out["OnDemandThroughput"] = (
-            capo_dynamodb.types.on_demand_throughput.serialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput._serialize_aws_json_1_0(
                 value["on_demand_throughput"]
             )
         )
@@ -181,7 +181,7 @@ def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
         import capo_dynamodb.types.warm_throughput
 
         out["WarmThroughput"] = (
-            capo_dynamodb.types.warm_throughput.serialize_aws_json_1_0(
+            capo_dynamodb.types.warm_throughput._serialize_aws_json_1_0(
                 value["warm_throughput"]
             )
         )
@@ -189,7 +189,7 @@ def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
         import capo_dynamodb.types.global_table_settings_replication_mode
 
         out["GlobalTableSettingsReplicationMode"] = (
-            capo_dynamodb.types.global_table_settings_replication_mode.serialize_aws_json_1_0(
+            capo_dynamodb.types.global_table_settings_replication_mode._serialize_aws_json_1_0(
                 value["global_table_settings_replication_mode"]
             )
         )
@@ -201,7 +201,7 @@ def serialize_aws_json_1_0(value: UpdateTableInput) -> dict:
         import capo_dynamodb.types.vector_index_update_list
 
         out["VectorIndexUpdates"] = (
-            capo_dynamodb.types.vector_index_update_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.vector_index_update_list._serialize_aws_json_1_0(
                 value["vector_index_updates"]
             )
         )

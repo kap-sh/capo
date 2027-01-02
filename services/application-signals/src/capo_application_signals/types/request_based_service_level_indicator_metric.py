@@ -47,13 +47,13 @@ class RequestBasedServiceLevelIndicatorMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicatorMetric:
+def _deserialize_json(data: dict) -> RequestBasedServiceLevelIndicatorMetric:
     out: RequestBasedServiceLevelIndicatorMetric = {}  # type: ignore[typeddict-item]
     if data.get("KeyAttributes") is not None:
         import capo_application_signals.types.attributes
 
         out["key_attributes"] = (
-            capo_application_signals.types.attributes.deserialize_json(
+            capo_application_signals.types.attributes._deserialize_json(
                 data["KeyAttributes"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicatorMetric:
         import capo_application_signals.types.service_level_indicator_metric_type
 
         out["metric_type"] = (
-            capo_application_signals.types.service_level_indicator_metric_type.deserialize_json(
+            capo_application_signals.types.service_level_indicator_metric_type._deserialize_json(
                 data["MetricType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicatorMetric:
         import capo_application_signals.types.metric_data_queries
 
         out["total_request_count_metric"] = (
-            capo_application_signals.types.metric_data_queries.deserialize_json(
+            capo_application_signals.types.metric_data_queries._deserialize_json(
                 data["TotalRequestCountMetric"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicatorMetric:
         import capo_application_signals.types.monitored_request_count_metric_data_queries
 
         out["monitored_request_count_metric"] = (
-            capo_application_signals.types.monitored_request_count_metric_data_queries.deserialize_json(
+            capo_application_signals.types.monitored_request_count_metric_data_queries._deserialize_json(
                 data["MonitoredRequestCountMetric"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicatorMetric:
         import capo_application_signals.types.dependency_config
 
         out["dependency_config"] = (
-            capo_application_signals.types.dependency_config.deserialize_json(
+            capo_application_signals.types.dependency_config._deserialize_json(
                 data["DependencyConfig"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicatorMetric:
         import capo_application_signals.types.metric_source
 
         out["metric_source"] = (
-            capo_application_signals.types.metric_source.deserialize_json(
+            capo_application_signals.types.metric_source._deserialize_json(
                 data["MetricSource"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> RequestBasedServiceLevelIndicatorMetric:
         import capo_application_signals.types.composite_sli_config
 
         out["composite_sli_config"] = (
-            capo_application_signals.types.composite_sli_config.deserialize_json(
+            capo_application_signals.types.composite_sli_config._deserialize_json(
                 data["CompositeSliConfig"]
             )
         )

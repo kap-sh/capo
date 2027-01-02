@@ -27,7 +27,7 @@ class UpdateApplicationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApplicationInput) -> dict:
+def _serialize_json(value: UpdateApplicationInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateApplicationInput) -> dict:
         import capo_gameliftstreams.types.file_paths
 
         out["ApplicationLogPaths"] = (
-            capo_gameliftstreams.types.file_paths.serialize_json(
+            capo_gameliftstreams.types.file_paths._serialize_json(
                 value["application_log_paths"]
             )
         )

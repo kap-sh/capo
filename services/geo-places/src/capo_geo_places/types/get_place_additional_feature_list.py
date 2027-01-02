@@ -11,12 +11,12 @@ GetPlaceAdditionalFeatureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPlaceAdditionalFeatureList) -> list:
+def _serialize_json(value: GetPlaceAdditionalFeatureList) -> list:
     import capo_geo_places.types.get_place_additional_feature
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_places.types.get_place_additional_feature.serialize_json(item)
+            capo_geo_places.types.get_place_additional_feature._serialize_json(item)
         )
     return out

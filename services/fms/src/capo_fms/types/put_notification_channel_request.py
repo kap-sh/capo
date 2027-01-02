@@ -16,7 +16,7 @@ class PutNotificationChannelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutNotificationChannelRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutNotificationChannelRequest) -> dict:
     out: dict = {}
     out["SnsTopicArn"] = value["sns_topic_arn"]
     out["SnsRoleName"] = value["sns_role_name"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: PutNotificationChannelRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutNotificationChannelRequest) -> dict:
+def _serialize_cbor(value: PutNotificationChannelRequest) -> dict:
     out: dict = {}
     out["SnsTopicArn"] = value["sns_topic_arn"]
     out["SnsRoleName"] = value["sns_role_name"]

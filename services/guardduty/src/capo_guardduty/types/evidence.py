@@ -16,13 +16,13 @@ class Evidence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Evidence:
+def _deserialize_json(data: dict) -> Evidence:
     out: Evidence = {}  # type: ignore[typeddict-item]
     if data.get("threatIntelligenceDetails") is not None:
         import capo_guardduty.types.threat_intelligence_details
 
         out["threat_intelligence_details"] = (
-            capo_guardduty.types.threat_intelligence_details.deserialize_json(
+            capo_guardduty.types.threat_intelligence_details._deserialize_json(
                 data["threatIntelligenceDetails"]
             )
         )

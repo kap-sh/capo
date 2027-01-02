@@ -21,20 +21,20 @@ class BatchGetCodeSnippetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetCodeSnippetResponse:
+def _deserialize_json(data: dict) -> BatchGetCodeSnippetResponse:
     out: BatchGetCodeSnippetResponse = {}  # type: ignore[typeddict-item]
     if data.get("codeSnippetResults") is not None:
         import capo_inspector2.types.code_snippet_result_list
 
         out["code_snippet_results"] = (
-            capo_inspector2.types.code_snippet_result_list.deserialize_json(
+            capo_inspector2.types.code_snippet_result_list._deserialize_json(
                 data["codeSnippetResults"]
             )
         )
     if data.get("errors") is not None:
         import capo_inspector2.types.code_snippet_error_list
 
-        out["errors"] = capo_inspector2.types.code_snippet_error_list.deserialize_json(
+        out["errors"] = capo_inspector2.types.code_snippet_error_list._deserialize_json(
             data["errors"]
         )
     return out

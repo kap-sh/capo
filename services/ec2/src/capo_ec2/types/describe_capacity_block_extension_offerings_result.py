@@ -21,7 +21,9 @@ class DescribeCapacityBlockExtensionOfferingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeCapacityBlockExtensionOfferingsResult:
+def _deserialize_ec2_query(
+    el: Element,
+) -> DescribeCapacityBlockExtensionOfferingsResult:
     out: DescribeCapacityBlockExtensionOfferingsResult = {}  # type: ignore[typeddict-item]
     child_capacity_block_extension_offerings = el.find(
         "capacityBlockExtensionOfferingSet"
@@ -30,7 +32,7 @@ def deserialize_ec2_query(el: Element) -> DescribeCapacityBlockExtensionOffering
         import capo_ec2.types.capacity_block_extension_offering_set
 
         out["capacity_block_extension_offerings"] = (
-            capo_ec2.types.capacity_block_extension_offering_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_block_extension_offering_set._deserialize_ec2_query(
                 child_capacity_block_extension_offerings
             )
         )

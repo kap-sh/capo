@@ -14,11 +14,11 @@ class ScoringError(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ScoringError) -> dict:
+def _serialize_cbor(value: ScoringError) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.scoring_error_code
 
-    out["code"] = capo_cloudwatchomni.types.scoring_error_code.serialize_cbor(
+    out["code"] = capo_cloudwatchomni.types.scoring_error_code._serialize_cbor(
         value["code"]
     )
     return out

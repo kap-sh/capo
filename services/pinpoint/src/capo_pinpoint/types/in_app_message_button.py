@@ -29,13 +29,13 @@ class InAppMessageButton(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InAppMessageButton) -> dict:
+def _serialize_json(value: InAppMessageButton) -> dict:
     out: dict = {}
     if "android" in value:
         import capo_pinpoint.types.override_button_configuration
 
         out["Android"] = (
-            capo_pinpoint.types.override_button_configuration.serialize_json(
+            capo_pinpoint.types.override_button_configuration._serialize_json(
                 value["android"]
             )
         )
@@ -43,32 +43,32 @@ def serialize_json(value: InAppMessageButton) -> dict:
         import capo_pinpoint.types.default_button_configuration
 
         out["DefaultConfig"] = (
-            capo_pinpoint.types.default_button_configuration.serialize_json(
+            capo_pinpoint.types.default_button_configuration._serialize_json(
                 value["default_config"]
             )
         )
     if "ios" in value:
         import capo_pinpoint.types.override_button_configuration
 
-        out["IOS"] = capo_pinpoint.types.override_button_configuration.serialize_json(
+        out["IOS"] = capo_pinpoint.types.override_button_configuration._serialize_json(
             value["ios"]
         )
     if "web" in value:
         import capo_pinpoint.types.override_button_configuration
 
-        out["Web"] = capo_pinpoint.types.override_button_configuration.serialize_json(
+        out["Web"] = capo_pinpoint.types.override_button_configuration._serialize_json(
             value["web"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> InAppMessageButton:
+def _deserialize_json(data: dict) -> InAppMessageButton:
     out: InAppMessageButton = {}  # type: ignore[typeddict-item]
     if data.get("Android") is not None:
         import capo_pinpoint.types.override_button_configuration
 
         out["android"] = (
-            capo_pinpoint.types.override_button_configuration.deserialize_json(
+            capo_pinpoint.types.override_button_configuration._deserialize_json(
                 data["Android"]
             )
         )
@@ -76,20 +76,24 @@ def deserialize_json(data: dict) -> InAppMessageButton:
         import capo_pinpoint.types.default_button_configuration
 
         out["default_config"] = (
-            capo_pinpoint.types.default_button_configuration.deserialize_json(
+            capo_pinpoint.types.default_button_configuration._deserialize_json(
                 data["DefaultConfig"]
             )
         )
     if data.get("IOS") is not None:
         import capo_pinpoint.types.override_button_configuration
 
-        out["ios"] = capo_pinpoint.types.override_button_configuration.deserialize_json(
-            data["IOS"]
+        out["ios"] = (
+            capo_pinpoint.types.override_button_configuration._deserialize_json(
+                data["IOS"]
+            )
         )
     if data.get("Web") is not None:
         import capo_pinpoint.types.override_button_configuration
 
-        out["web"] = capo_pinpoint.types.override_button_configuration.deserialize_json(
-            data["Web"]
+        out["web"] = (
+            capo_pinpoint.types.override_button_configuration._deserialize_json(
+                data["Web"]
+            )
         )
     return out

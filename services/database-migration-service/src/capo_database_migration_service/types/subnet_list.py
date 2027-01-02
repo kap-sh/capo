@@ -9,7 +9,7 @@ SubnetList: TypeAlias = list["capo_database_migration_service.types.subnet.Subne
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SubnetList:
+def _deserialize_aws_json_1_1(data: list) -> SubnetList:
     import capo_database_migration_service.types.subnet
 
     out: SubnetList = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> SubnetList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.subnet.deserialize_aws_json_1_1(item)
+            capo_database_migration_service.types.subnet._deserialize_aws_json_1_1(item)
         )
     return out

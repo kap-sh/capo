@@ -28,7 +28,7 @@ class PutKeywordResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutKeywordResult:
+def _deserialize_aws_json_1_0(data: dict) -> PutKeywordResult:
     out: PutKeywordResult = {}  # type: ignore[typeddict-item]
     if data.get("OriginationIdentityArn") is not None:
         out["origination_identity_arn"] = data["OriginationIdentityArn"]

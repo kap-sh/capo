@@ -22,7 +22,7 @@ class ListStatementsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListStatementsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListStatementsRequest) -> dict:
     out: dict = {}
     out["SessionId"] = value["session_id"]
     if "request_origin" in value:

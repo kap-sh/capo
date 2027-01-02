@@ -28,12 +28,12 @@ PromotionalMedia: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PromotionalMedia:
+def _deserialize_json(data: dict) -> PromotionalMedia:
     if data.get("embeddedImage") is not None:
         import capo_marketplace_discovery.types.promotional_embedded_image
 
         return {
-            "embeddedImage": capo_marketplace_discovery.types.promotional_embedded_image.deserialize_json(
+            "embeddedImage": capo_marketplace_discovery.types.promotional_embedded_image._deserialize_json(
                 data["embeddedImage"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> PromotionalMedia:
         import capo_marketplace_discovery.types.promotional_embedded_video
 
         return {
-            "embeddedVideo": capo_marketplace_discovery.types.promotional_embedded_video.deserialize_json(
+            "embeddedVideo": capo_marketplace_discovery.types.promotional_embedded_video._deserialize_json(
                 data["embeddedVideo"]
             )
         }

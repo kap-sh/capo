@@ -14,6 +14,6 @@ class GetIamPortalLoginUrlInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIamPortalLoginUrlInput) -> dict:
+def _serialize_json(value: GetIamPortalLoginUrlInput) -> dict:
     out: dict = {}
     return out

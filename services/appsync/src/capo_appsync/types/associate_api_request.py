@@ -17,7 +17,7 @@ class AssociateApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateApiRequest) -> dict:
+def _serialize_json(value: AssociateApiRequest) -> dict:
     out: dict = {}
     out["apiId"] = value["api_id"]
     return out

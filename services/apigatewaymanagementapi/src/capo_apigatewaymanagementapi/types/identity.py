@@ -16,7 +16,7 @@ class Identity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Identity:
+def _deserialize_json(data: dict) -> Identity:
     out: Identity = {}  # type: ignore[typeddict-item]
     if data.get("sourceIp") is not None:
         out["source_ip"] = data["sourceIp"]

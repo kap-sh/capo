@@ -22,7 +22,7 @@ class StartCoreNetworkPolicyDryRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartCoreNetworkPolicyDryRunResponse:
+def _deserialize_json(data: dict) -> StartCoreNetworkPolicyDryRunResponse:
     out: StartCoreNetworkPolicyDryRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:
         out["core_network_id"] = data["CoreNetworkId"]
@@ -31,7 +31,9 @@ def deserialize_json(data: dict) -> StartCoreNetworkPolicyDryRunResponse:
     if data.get("DryRunState") is not None:
         import capo_networkmanager.types.dry_run_state
 
-        out["dry_run_state"] = capo_networkmanager.types.dry_run_state.deserialize_json(
-            data["DryRunState"]
+        out["dry_run_state"] = (
+            capo_networkmanager.types.dry_run_state._deserialize_json(
+                data["DryRunState"]
+            )
         )
     return out

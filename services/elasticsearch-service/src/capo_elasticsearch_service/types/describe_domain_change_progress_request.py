@@ -17,6 +17,6 @@ class DescribeDomainChangeProgressRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainChangeProgressRequest) -> dict:
+def _serialize_json(value: DescribeDomainChangeProgressRequest) -> dict:
     out: dict = {}
     return out

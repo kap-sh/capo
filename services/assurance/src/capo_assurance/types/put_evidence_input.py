@@ -49,13 +49,13 @@ class PutEvidenceInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutEvidenceInput) -> dict:
+def _serialize_cbor(value: PutEvidenceInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     if "content" in value:
         import capo_assurance.types.evidence_content
 
-        out["content"] = capo_assurance.types.evidence_content.serialize_cbor(
+        out["content"] = capo_assurance.types.evidence_content._serialize_cbor(
             value["content"]
         )
     if "title" in value:
@@ -75,26 +75,26 @@ def serialize_cbor(value: PutEvidenceInput) -> dict:
         import capo_assurance.types.control_reference_list
 
         out["controlReferences"] = (
-            capo_assurance.types.control_reference_list.serialize_cbor(
+            capo_assurance.types.control_reference_list._serialize_cbor(
                 value["control_references"]
             )
         )
     if "link_mode" in value:
         import capo_assurance.types.link_mode
 
-        out["linkMode"] = capo_assurance.types.link_mode.serialize_cbor(
+        out["linkMode"] = capo_assurance.types.link_mode._serialize_cbor(
             value["link_mode"]
         )
     if "purpose" in value:
         import capo_assurance.types.evidence_purpose
 
-        out["purpose"] = capo_assurance.types.evidence_purpose.serialize_cbor(
+        out["purpose"] = capo_assurance.types.evidence_purpose._serialize_cbor(
             value["purpose"]
         )
     return out
 
 
-def redact_sensitive(value: PutEvidenceInput) -> dict[str, Any]:
+def _redact_sensitive(value: PutEvidenceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

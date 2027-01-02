@@ -29,7 +29,7 @@ class ReservedNodesOffering(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReservedNodesOffering:
+def _deserialize_aws_json_1_1(data: dict) -> ReservedNodesOffering:
     out: ReservedNodesOffering = {}  # type: ignore[typeddict-item]
     if data.get("ReservedNodesOfferingId") is not None:
         out["reserved_nodes_offering_id"] = data["ReservedNodesOfferingId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReservedNodesOffering:
         import capo_memorydb.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_memorydb.types.recurring_charge_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.recurring_charge_list._deserialize_aws_json_1_1(
                 data["RecurringCharges"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReservedNodesOffering:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReservedNodesOffering:
+def _deserialize_cbor(data: dict) -> ReservedNodesOffering:
     out: ReservedNodesOffering = {}  # type: ignore[typeddict-item]
     if data.get("ReservedNodesOfferingId") is not None:
         out["reserved_nodes_offering_id"] = data["ReservedNodesOfferingId"]
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> ReservedNodesOffering:
         import capo_memorydb.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_memorydb.types.recurring_charge_list.deserialize_cbor(
+            capo_memorydb.types.recurring_charge_list._deserialize_cbor(
                 data["RecurringCharges"]
             )
         )

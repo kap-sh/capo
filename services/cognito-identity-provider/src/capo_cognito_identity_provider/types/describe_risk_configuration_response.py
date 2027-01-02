@@ -16,13 +16,13 @@ class DescribeRiskConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRiskConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRiskConfigurationResponse:
     out: DescribeRiskConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RiskConfiguration") is not None:
         import capo_cognito_identity_provider.types.risk_configuration_type
 
         out["risk_configuration"] = (
-            capo_cognito_identity_provider.types.risk_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.risk_configuration_type._deserialize_aws_json_1_1(
                 data["RiskConfiguration"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeRiskConfigurationResponse:
     return out
 
 
-def redact_sensitive(value: DescribeRiskConfigurationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeRiskConfigurationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "risk_configuration" in value:
         import capo_cognito_identity_provider.types.risk_configuration_type
 
         out["risk_configuration"] = (
-            capo_cognito_identity_provider.types.risk_configuration_type.redact_sensitive(
+            capo_cognito_identity_provider.types.risk_configuration_type._redact_sensitive(
                 value["risk_configuration"]
             )
         )

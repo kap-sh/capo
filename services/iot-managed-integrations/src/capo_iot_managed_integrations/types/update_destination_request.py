@@ -34,7 +34,7 @@ class UpdateDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDestinationRequest) -> dict:
+def _serialize_json(value: UpdateDestinationRequest) -> dict:
     out: dict = {}
     if "delivery_destination_arn" in value:
         out["DeliveryDestinationArn"] = value["delivery_destination_arn"]
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateDestinationRequest) -> dict:
         import capo_iot_managed_integrations.types.delivery_destination_type
 
         out["DeliveryDestinationType"] = (
-            capo_iot_managed_integrations.types.delivery_destination_type.serialize_json(
+            capo_iot_managed_integrations.types.delivery_destination_type._serialize_json(
                 value["delivery_destination_type"]
             )
         )

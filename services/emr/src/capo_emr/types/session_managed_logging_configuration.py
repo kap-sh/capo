@@ -17,7 +17,7 @@ class SessionManagedLoggingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionManagedLoggingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SessionManagedLoggingConfiguration) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: SessionManagedLoggingConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SessionManagedLoggingConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SessionManagedLoggingConfiguration:
     out: SessionManagedLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

@@ -14,7 +14,7 @@ class DescribeBatchLoadTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeBatchLoadTaskRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeBatchLoadTaskRequest) -> dict:
     out: dict = {}
     out["TaskId"] = value["task_id"]
     return out

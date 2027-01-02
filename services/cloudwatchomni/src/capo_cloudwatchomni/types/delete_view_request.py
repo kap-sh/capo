@@ -14,7 +14,7 @@ class DeleteViewRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteViewRequest) -> dict:
+def _serialize_cbor(value: DeleteViewRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

@@ -22,7 +22,7 @@ class ListFeaturedResultsSetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFeaturedResultsSetsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFeaturedResultsSetsRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     if "next_token" in value:

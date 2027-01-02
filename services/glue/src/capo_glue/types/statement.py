@@ -31,7 +31,7 @@ class Statement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Statement:
+def _deserialize_aws_json_1_1(data: dict) -> Statement:
     out: Statement = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -42,13 +42,13 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
     if data.get("State") is not None:
         import capo_glue.types.statement_state
 
-        out["state"] = capo_glue.types.statement_state.deserialize_aws_json_1_1(
+        out["state"] = capo_glue.types.statement_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("Output") is not None:
         import capo_glue.types.statement_output
 
-        out["output"] = capo_glue.types.statement_output.deserialize_aws_json_1_1(
+        out["output"] = capo_glue.types.statement_output._deserialize_aws_json_1_1(
             data["Output"]
         )
     if data.get("Progress") is not None:

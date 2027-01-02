@@ -36,13 +36,13 @@ class DestinationLogsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationLogsConfiguration) -> dict:
+def _serialize_json(value: DestinationLogsConfiguration) -> dict:
     out: dict = {}
     if "logs_encryption_configuration" in value:
         import capo_observabilityadmin.types.logs_encryption_configuration
 
         out["LogsEncryptionConfiguration"] = (
-            capo_observabilityadmin.types.logs_encryption_configuration.serialize_json(
+            capo_observabilityadmin.types.logs_encryption_configuration._serialize_json(
                 value["logs_encryption_configuration"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: DestinationLogsConfiguration) -> dict:
         import capo_observabilityadmin.types.logs_backup_configuration
 
         out["BackupConfiguration"] = (
-            capo_observabilityadmin.types.logs_backup_configuration.serialize_json(
+            capo_observabilityadmin.types.logs_backup_configuration._serialize_json(
                 value["backup_configuration"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: DestinationLogsConfiguration) -> dict:
         import capo_observabilityadmin.types.log_group_name_configuration
 
         out["LogGroupNameConfiguration"] = (
-            capo_observabilityadmin.types.log_group_name_configuration.serialize_json(
+            capo_observabilityadmin.types.log_group_name_configuration._serialize_json(
                 value["log_group_name_configuration"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: DestinationLogsConfiguration) -> dict:
         import capo_observabilityadmin.types.tag_propagation_configuration
 
         out["TagPropagationConfiguration"] = (
-            capo_observabilityadmin.types.tag_propagation_configuration.serialize_json(
+            capo_observabilityadmin.types.tag_propagation_configuration._serialize_json(
                 value["tag_propagation_configuration"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_json(value: DestinationLogsConfiguration) -> dict:
         import capo_observabilityadmin.types.deletion_protection
 
         out["LogGroupDeletionProtection"] = (
-            capo_observabilityadmin.types.deletion_protection.serialize_json(
+            capo_observabilityadmin.types.deletion_protection._serialize_json(
                 value["log_group_deletion_protection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationLogsConfiguration:
+def _deserialize_json(data: dict) -> DestinationLogsConfiguration:
     out: DestinationLogsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LogsEncryptionConfiguration") is not None:
         import capo_observabilityadmin.types.logs_encryption_configuration
 
         out["logs_encryption_configuration"] = (
-            capo_observabilityadmin.types.logs_encryption_configuration.deserialize_json(
+            capo_observabilityadmin.types.logs_encryption_configuration._deserialize_json(
                 data["LogsEncryptionConfiguration"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> DestinationLogsConfiguration:
         import capo_observabilityadmin.types.logs_backup_configuration
 
         out["backup_configuration"] = (
-            capo_observabilityadmin.types.logs_backup_configuration.deserialize_json(
+            capo_observabilityadmin.types.logs_backup_configuration._deserialize_json(
                 data["BackupConfiguration"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> DestinationLogsConfiguration:
         import capo_observabilityadmin.types.log_group_name_configuration
 
         out["log_group_name_configuration"] = (
-            capo_observabilityadmin.types.log_group_name_configuration.deserialize_json(
+            capo_observabilityadmin.types.log_group_name_configuration._deserialize_json(
                 data["LogGroupNameConfiguration"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> DestinationLogsConfiguration:
         import capo_observabilityadmin.types.tag_propagation_configuration
 
         out["tag_propagation_configuration"] = (
-            capo_observabilityadmin.types.tag_propagation_configuration.deserialize_json(
+            capo_observabilityadmin.types.tag_propagation_configuration._deserialize_json(
                 data["TagPropagationConfiguration"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> DestinationLogsConfiguration:
         import capo_observabilityadmin.types.deletion_protection
 
         out["log_group_deletion_protection"] = (
-            capo_observabilityadmin.types.deletion_protection.deserialize_json(
+            capo_observabilityadmin.types.deletion_protection._deserialize_json(
                 data["LogGroupDeletionProtection"]
             )
         )

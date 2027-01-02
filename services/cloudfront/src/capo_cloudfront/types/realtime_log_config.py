@@ -27,7 +27,7 @@ class RealtimeLogConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> RealtimeLogConfig:
+def _deserialize_xml(el: Element) -> RealtimeLogConfig:
     out: RealtimeLogConfig = {}  # type: ignore[typeddict-item]
     child_arn = el.find("ARN")
     if child_arn is not None:
@@ -48,7 +48,7 @@ def deserialize_xml(el: Element) -> RealtimeLogConfig:
     if child_end_points is not None:
         import capo_cloudfront.types.end_point_list
 
-        out["end_points"] = capo_cloudfront.types.end_point_list.deserialize_xml(
+        out["end_points"] = capo_cloudfront.types.end_point_list._deserialize_xml(
             child_end_points
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> RealtimeLogConfig:
     if child_fields is not None:
         import capo_cloudfront.types.field_list
 
-        out["fields"] = capo_cloudfront.types.field_list.deserialize_xml(child_fields)
+        out["fields"] = capo_cloudfront.types.field_list._deserialize_xml(child_fields)
     else:
         out["fields"] = []
     return out

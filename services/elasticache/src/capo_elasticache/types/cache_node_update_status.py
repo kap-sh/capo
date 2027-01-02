@@ -39,7 +39,7 @@ class CacheNodeUpdateStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheNodeUpdateStatus:
+def _deserialize_query(el: Element) -> CacheNodeUpdateStatus:
     out: CacheNodeUpdateStatus = {}  # type: ignore[typeddict-item]
     child_cache_node_id = el.find("CacheNodeId")
     if child_cache_node_id is not None:
@@ -49,7 +49,7 @@ def deserialize_query(el: Element) -> CacheNodeUpdateStatus:
         import capo_elasticache.types.node_update_status
 
         out["node_update_status"] = (
-            capo_elasticache.types.node_update_status.deserialize_query(
+            capo_elasticache.types.node_update_status._deserialize_query(
                 child_node_update_status
             )
         )
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> CacheNodeUpdateStatus:
     if child_node_deletion_date is not None:
         import capo_elasticache.types.t_stamp
 
-        out["node_deletion_date"] = capo_elasticache.types.t_stamp.deserialize_query(
+        out["node_deletion_date"] = capo_elasticache.types.t_stamp._deserialize_query(
             child_node_deletion_date
         )
     child_node_update_start_date = el.find("NodeUpdateStartDate")
@@ -65,7 +65,7 @@ def deserialize_query(el: Element) -> CacheNodeUpdateStatus:
         import capo_elasticache.types.t_stamp
 
         out["node_update_start_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_node_update_start_date
             )
         )
@@ -73,7 +73,7 @@ def deserialize_query(el: Element) -> CacheNodeUpdateStatus:
     if child_node_update_end_date is not None:
         import capo_elasticache.types.t_stamp
 
-        out["node_update_end_date"] = capo_elasticache.types.t_stamp.deserialize_query(
+        out["node_update_end_date"] = capo_elasticache.types.t_stamp._deserialize_query(
             child_node_update_end_date
         )
     child_node_update_initiated_by = el.find("NodeUpdateInitiatedBy")
@@ -81,7 +81,7 @@ def deserialize_query(el: Element) -> CacheNodeUpdateStatus:
         import capo_elasticache.types.node_update_initiated_by
 
         out["node_update_initiated_by"] = (
-            capo_elasticache.types.node_update_initiated_by.deserialize_query(
+            capo_elasticache.types.node_update_initiated_by._deserialize_query(
                 child_node_update_initiated_by
             )
         )
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> CacheNodeUpdateStatus:
         import capo_elasticache.types.t_stamp
 
         out["node_update_initiated_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_node_update_initiated_date
             )
         )
@@ -99,7 +99,7 @@ def deserialize_query(el: Element) -> CacheNodeUpdateStatus:
         import capo_elasticache.types.t_stamp
 
         out["node_update_status_modified_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_node_update_status_modified_date
             )
         )

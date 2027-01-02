@@ -22,13 +22,13 @@ class UpdateProfileWithAgentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateProfileWithAgentRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateProfileWithAgentRequest) -> dict:
     out: dict = {}
     out["ProfileId"] = value["profile_id"]
     import capo_healthlake.types.agent_input_message
 
     out["InputMessage"] = (
-        capo_healthlake.types.agent_input_message.serialize_aws_json_1_0(
+        capo_healthlake.types.agent_input_message._serialize_aws_json_1_0(
             value["input_message"]
         )
     )
@@ -37,13 +37,13 @@ def serialize_aws_json_1_0(value: UpdateProfileWithAgentRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateProfileWithAgentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateProfileWithAgentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_message" in value:
         import capo_healthlake.types.agent_input_message
 
         out["input_message"] = (
-            capo_healthlake.types.agent_input_message.redact_sensitive(
+            capo_healthlake.types.agent_input_message._redact_sensitive(
                 value["input_message"]
             )
         )

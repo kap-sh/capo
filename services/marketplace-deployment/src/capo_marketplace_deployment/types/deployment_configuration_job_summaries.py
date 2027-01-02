@@ -11,7 +11,7 @@ DeploymentConfigurationJobSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeploymentConfigurationJobSummaries:
+def _deserialize_json(data: list) -> DeploymentConfigurationJobSummaries:
     import capo_marketplace_deployment.types.deployment_configuration_job_summary
 
     out: DeploymentConfigurationJobSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DeploymentConfigurationJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_marketplace_deployment.types.deployment_configuration_job_summary.deserialize_json(
+            capo_marketplace_deployment.types.deployment_configuration_job_summary._deserialize_json(
                 item
             )
         )

@@ -19,7 +19,7 @@ OutboundEdiOptions: TypeAlias = OutboundEdiOptionsX12Member | UnknownUnionMember
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OutboundEdiOptions) -> dict:
+def _serialize_aws_json_1_0(value: OutboundEdiOptions) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OutboundEdiOptions: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,18 +28,18 @@ def serialize_aws_json_1_0(value: OutboundEdiOptions) -> dict:
         import capo_b2bi.types.x12_envelope
 
         return {
-            "x12": capo_b2bi.types.x12_envelope.serialize_aws_json_1_0(value["x12"])
+            "x12": capo_b2bi.types.x12_envelope._serialize_aws_json_1_0(value["x12"])
         }
     else:
         raise SerializationError("OutboundEdiOptions: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> OutboundEdiOptions:
+def _deserialize_aws_json_1_0(data: dict) -> OutboundEdiOptions:
     if data.get("x12") is not None:
         import capo_b2bi.types.x12_envelope
 
         return {
-            "x12": capo_b2bi.types.x12_envelope.deserialize_aws_json_1_0(data["x12"])
+            "x12": capo_b2bi.types.x12_envelope._deserialize_aws_json_1_0(data["x12"])
         }
     else:
         name = next(

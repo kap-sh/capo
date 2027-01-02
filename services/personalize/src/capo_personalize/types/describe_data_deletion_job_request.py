@@ -14,7 +14,7 @@ class DescribeDataDeletionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDataDeletionJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDataDeletionJobRequest) -> dict:
     out: dict = {}
     out["dataDeletionJobArn"] = value["data_deletion_job_arn"]
     return out

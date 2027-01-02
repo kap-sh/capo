@@ -34,14 +34,14 @@ class MetricDataQuery(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricDataQuery) -> dict:
+def _serialize_aws_json_1_0(value: MetricDataQuery) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
     if "metric_stat" in value:
         import capo_cloudwatch.types.metric_stat
 
-        out["MetricStat"] = capo_cloudwatch.types.metric_stat.serialize_aws_json_1_0(
+        out["MetricStat"] = capo_cloudwatch.types.metric_stat._serialize_aws_json_1_0(
             value["metric_stat"]
         )
     if "expression" in value:
@@ -57,15 +57,17 @@ def serialize_aws_json_1_0(value: MetricDataQuery) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MetricDataQuery:
+def _deserialize_aws_json_1_0(data: dict) -> MetricDataQuery:
     out: MetricDataQuery = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("MetricStat") is not None:
         import capo_cloudwatch.types.metric_stat
 
-        out["metric_stat"] = capo_cloudwatch.types.metric_stat.deserialize_aws_json_1_0(
-            data["MetricStat"]
+        out["metric_stat"] = (
+            capo_cloudwatch.types.metric_stat._deserialize_aws_json_1_0(
+                data["MetricStat"]
+            )
         )
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]
@@ -81,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricDataQuery:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MetricDataQuery, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -90,7 +92,7 @@ def serialize_query(
     if "metric_stat" in value:
         import capo_cloudwatch.types.metric_stat
 
-        capo_cloudwatch.types.metric_stat.serialize_query(
+        capo_cloudwatch.types.metric_stat._serialize_query(
             value["metric_stat"], pairs, f"{key_prefix}MetricStat"
         )
     if "expression" in value:
@@ -107,7 +109,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}AccountId", str(value["account_id"])))
 
 
-def deserialize_query(el: Element) -> MetricDataQuery:
+def _deserialize_query(el: Element) -> MetricDataQuery:
     out: MetricDataQuery = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -116,7 +118,7 @@ def deserialize_query(el: Element) -> MetricDataQuery:
     if child_metric_stat is not None:
         import capo_cloudwatch.types.metric_stat
 
-        out["metric_stat"] = capo_cloudwatch.types.metric_stat.deserialize_query(
+        out["metric_stat"] = capo_cloudwatch.types.metric_stat._deserialize_query(
             child_metric_stat
         )
     child_expression = el.find("Expression")
@@ -138,14 +140,14 @@ def deserialize_query(el: Element) -> MetricDataQuery:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricDataQuery) -> dict:
+def _serialize_cbor(value: MetricDataQuery) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
     if "metric_stat" in value:
         import capo_cloudwatch.types.metric_stat
 
-        out["MetricStat"] = capo_cloudwatch.types.metric_stat.serialize_cbor(
+        out["MetricStat"] = capo_cloudwatch.types.metric_stat._serialize_cbor(
             value["metric_stat"]
         )
     if "expression" in value:
@@ -161,14 +163,14 @@ def serialize_cbor(value: MetricDataQuery) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> MetricDataQuery:
+def _deserialize_cbor(data: dict) -> MetricDataQuery:
     out: MetricDataQuery = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("MetricStat") is not None:
         import capo_cloudwatch.types.metric_stat
 
-        out["metric_stat"] = capo_cloudwatch.types.metric_stat.deserialize_cbor(
+        out["metric_stat"] = capo_cloudwatch.types.metric_stat._deserialize_cbor(
             data["MetricStat"]
         )
     if data.get("Expression") is not None:

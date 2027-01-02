@@ -16,13 +16,13 @@ class DeleteBackupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteBackupOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteBackupOutput:
     out: DeleteBackupOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupDescription") is not None:
         import capo_dynamodb.types.backup_description
 
         out["backup_description"] = (
-            capo_dynamodb.types.backup_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.backup_description._deserialize_aws_json_1_0(
                 data["BackupDescription"]
             )
         )

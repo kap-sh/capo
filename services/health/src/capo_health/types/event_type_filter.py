@@ -34,27 +34,27 @@ class EventTypeFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventTypeFilter) -> dict:
+def _serialize_aws_json_1_1(value: EventTypeFilter) -> dict:
     out: dict = {}
     if "event_type_codes" in value:
         import capo_health.types.event_type_code_list
 
         out["eventTypeCodes"] = (
-            capo_health.types.event_type_code_list.serialize_aws_json_1_1(
+            capo_health.types.event_type_code_list._serialize_aws_json_1_1(
                 value["event_type_codes"]
             )
         )
     if "services" in value:
         import capo_health.types.service_list
 
-        out["services"] = capo_health.types.service_list.serialize_aws_json_1_1(
+        out["services"] = capo_health.types.service_list._serialize_aws_json_1_1(
             value["services"]
         )
     if "event_type_categories" in value:
         import capo_health.types.event_type_category_list
 
         out["eventTypeCategories"] = (
-            capo_health.types.event_type_category_list.serialize_aws_json_1_1(
+            capo_health.types.event_type_category_list._serialize_aws_json_1_1(
                 value["event_type_categories"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: EventTypeFilter) -> dict:
         import capo_health.types.event_type_actionability_list
 
         out["actionabilities"] = (
-            capo_health.types.event_type_actionability_list.serialize_aws_json_1_1(
+            capo_health.types.event_type_actionability_list._serialize_aws_json_1_1(
                 value["actionabilities"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: EventTypeFilter) -> dict:
         import capo_health.types.event_type_persona_list
 
         out["personas"] = (
-            capo_health.types.event_type_persona_list.serialize_aws_json_1_1(
+            capo_health.types.event_type_persona_list._serialize_aws_json_1_1(
                 value["personas"]
             )
         )
@@ -78,25 +78,25 @@ def serialize_aws_json_1_1(value: EventTypeFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventTypeFilter) -> dict:
+def _serialize_cbor(value: EventTypeFilter) -> dict:
     out: dict = {}
     if "event_type_codes" in value:
         import capo_health.types.event_type_code_list
 
-        out["eventTypeCodes"] = capo_health.types.event_type_code_list.serialize_cbor(
+        out["eventTypeCodes"] = capo_health.types.event_type_code_list._serialize_cbor(
             value["event_type_codes"]
         )
     if "services" in value:
         import capo_health.types.service_list
 
-        out["services"] = capo_health.types.service_list.serialize_cbor(
+        out["services"] = capo_health.types.service_list._serialize_cbor(
             value["services"]
         )
     if "event_type_categories" in value:
         import capo_health.types.event_type_category_list
 
         out["eventTypeCategories"] = (
-            capo_health.types.event_type_category_list.serialize_cbor(
+            capo_health.types.event_type_category_list._serialize_cbor(
                 value["event_type_categories"]
             )
         )
@@ -104,14 +104,14 @@ def serialize_cbor(value: EventTypeFilter) -> dict:
         import capo_health.types.event_type_actionability_list
 
         out["actionabilities"] = (
-            capo_health.types.event_type_actionability_list.serialize_cbor(
+            capo_health.types.event_type_actionability_list._serialize_cbor(
                 value["actionabilities"]
             )
         )
     if "personas" in value:
         import capo_health.types.event_type_persona_list
 
-        out["personas"] = capo_health.types.event_type_persona_list.serialize_cbor(
+        out["personas"] = capo_health.types.event_type_persona_list._serialize_cbor(
             value["personas"]
         )
     return out

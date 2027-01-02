@@ -43,7 +43,7 @@ class Offering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Offering:
+def _deserialize_json(data: dict) -> Offering:
     out: Offering = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> Offering:
         import capo_medialive.types.offering_duration_units
 
         out["duration_units"] = (
-            capo_medialive.types.offering_duration_units.deserialize_json(
+            capo_medialive.types.offering_duration_units._deserialize_json(
                 data["durationUnits"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> Offering:
     if data.get("offeringType") is not None:
         import capo_medialive.types.offering_type
 
-        out["offering_type"] = capo_medialive.types.offering_type.deserialize_json(
+        out["offering_type"] = capo_medialive.types.offering_type._deserialize_json(
             data["offeringType"]
         )
     if data.get("region") is not None:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> Offering:
         import capo_medialive.types.reservation_resource_specification
 
         out["resource_specification"] = (
-            capo_medialive.types.reservation_resource_specification.deserialize_json(
+            capo_medialive.types.reservation_resource_specification._deserialize_json(
                 data["resourceSpecification"]
             )
         )

@@ -20,21 +20,21 @@ class SendWhatsAppConversionEventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendWhatsAppConversionEventInput) -> dict:
+def _serialize_json(value: SendWhatsAppConversionEventInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["datasetId"] = value["dataset_id"]
     import capo_socialmessaging.types.whats_app_conversion_event_blob
 
     out["eventData"] = (
-        capo_socialmessaging.types.whats_app_conversion_event_blob.serialize_json(
+        capo_socialmessaging.types.whats_app_conversion_event_blob._serialize_json(
             value["event_data"]
         )
     )
     return out
 
 
-def redact_sensitive(value: SendWhatsAppConversionEventInput) -> dict[str, Any]:
+def _redact_sensitive(value: SendWhatsAppConversionEventInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event_data" in value:
         out["event_data"] = "*** Sensitive Data Redacted ***"

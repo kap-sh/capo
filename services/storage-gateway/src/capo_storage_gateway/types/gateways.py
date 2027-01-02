@@ -9,7 +9,7 @@ Gateways: TypeAlias = list["capo_storage_gateway.types.gateway_info.GatewayInfo"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Gateways:
+def _deserialize_aws_json_1_1(data: list) -> Gateways:
     import capo_storage_gateway.types.gateway_info
 
     out: Gateways = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Gateways:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.gateway_info.deserialize_aws_json_1_1(item)
+            capo_storage_gateway.types.gateway_info._deserialize_aws_json_1_1(item)
         )
     return out

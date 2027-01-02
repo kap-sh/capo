@@ -20,7 +20,7 @@ class BlockedGuestUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BlockedGuestUser:
+def _deserialize_json(data: dict) -> BlockedGuestUser:
     out: BlockedGuestUser = {}  # type: ignore[typeddict-item]
     if data.get("username") is not None:
         out["username"] = data["username"]

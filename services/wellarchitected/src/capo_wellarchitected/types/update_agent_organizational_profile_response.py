@@ -58,7 +58,7 @@ class UpdateAgentOrganizationalProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAgentOrganizationalProfileResponse:
+def _deserialize_json(data: dict) -> UpdateAgentOrganizationalProfileResponse:
     out: UpdateAgentOrganizationalProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> UpdateAgentOrganizationalProfileResponse:
     if data.get("pillars") is not None:
         import capo_wellarchitected.types.pillars
 
-        out["pillars"] = capo_wellarchitected.types.pillars.deserialize_json(
+        out["pillars"] = capo_wellarchitected.types.pillars._deserialize_json(
             data["pillars"]
         )
     else:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> UpdateAgentOrganizationalProfileResponse:
         import capo_wellarchitected.types.organizational_aggregation_configuration
 
         out["organizational_aggregation_configuration"] = (
-            capo_wellarchitected.types.organizational_aggregation_configuration.deserialize_json(
+            capo_wellarchitected.types.organizational_aggregation_configuration._deserialize_json(
                 data["organizationalAggregationConfiguration"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> UpdateAgentOrganizationalProfileResponse:
     if data.get("fieldErrors") is not None:
         import capo_wellarchitected.types.field_errors
 
-        out["field_errors"] = capo_wellarchitected.types.field_errors.deserialize_json(
+        out["field_errors"] = capo_wellarchitected.types.field_errors._deserialize_json(
             data["fieldErrors"]
         )
     if data.get("createdBy") is not None:
@@ -137,7 +137,9 @@ def deserialize_json(data: dict) -> UpdateAgentOrganizationalProfileResponse:
     return out
 
 
-def redact_sensitive(value: UpdateAgentOrganizationalProfileResponse) -> dict[str, Any]:
+def _redact_sensitive(
+    value: UpdateAgentOrganizationalProfileResponse,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

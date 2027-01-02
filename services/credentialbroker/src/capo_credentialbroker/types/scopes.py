@@ -9,5 +9,5 @@ Scopes: TypeAlias = list["capo_credentialbroker.types.scope_value.ScopeValue"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scopes) -> list:
+def _serialize_json(value: Scopes) -> list:
     return list(value)

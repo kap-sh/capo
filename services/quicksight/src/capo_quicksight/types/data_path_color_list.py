@@ -11,29 +11,29 @@ DataPathColorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPathColorList) -> list:
+def _serialize_json(value: DataPathColorList) -> list:
     import capo_quicksight.types.data_path_color
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.data_path_color.serialize_json(item))
+        out.append(capo_quicksight.types.data_path_color._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DataPathColorList:
+def _deserialize_json(data: list) -> DataPathColorList:
     import capo_quicksight.types.data_path_color
 
     out: DataPathColorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.data_path_color.deserialize_json(item))
+        out.append(capo_quicksight.types.data_path_color._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: DataPathColorList) -> list[Any]:
+def _redact_sensitive(value: DataPathColorList) -> list[Any]:
     import capo_quicksight.types.data_path_color
 
     return [
-        capo_quicksight.types.data_path_color.redact_sensitive(item) for item in value
+        capo_quicksight.types.data_path_color._redact_sensitive(item) for item in value
     ]

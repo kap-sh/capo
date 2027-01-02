@@ -11,13 +11,13 @@ ListGroupingStatusesFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupingStatusesFilterList) -> list:
+def _serialize_json(value: ListGroupingStatusesFilterList) -> list:
     import capo_resource_groups.types.list_grouping_statuses_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_resource_groups.types.list_grouping_statuses_filter.serialize_json(
+            capo_resource_groups.types.list_grouping_statuses_filter._serialize_json(
                 item
             )
         )

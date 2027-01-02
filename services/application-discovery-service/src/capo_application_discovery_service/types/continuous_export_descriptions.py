@@ -11,7 +11,7 @@ ContinuousExportDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContinuousExportDescriptions:
+def _deserialize_aws_json_1_1(data: list) -> ContinuousExportDescriptions:
     import capo_application_discovery_service.types.continuous_export_description
 
     out: ContinuousExportDescriptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ContinuousExportDescriptions:
         if item is None:
             continue
         out.append(
-            capo_application_discovery_service.types.continuous_export_description.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.continuous_export_description._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -11,7 +11,7 @@ TrackingServerSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TrackingServerSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> TrackingServerSummaryList:
     import capo_sagemaker.types.tracking_server_summary
 
     out: TrackingServerSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> TrackingServerSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.tracking_server_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.tracking_server_summary._deserialize_aws_json_1_1(item)
         )
     return out

@@ -15,13 +15,13 @@ class UpdateScalingParametersRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateScalingParametersRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}DomainName", str(value["domain_name"])))
     import capo_cloudsearch.types.scaling_parameters
 
-    capo_cloudsearch.types.scaling_parameters.serialize_query(
+    capo_cloudsearch.types.scaling_parameters._serialize_query(
         value["scaling_parameters"], pairs, f"{key_prefix}ScalingParameters"
     )

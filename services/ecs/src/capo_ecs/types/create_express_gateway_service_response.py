@@ -16,25 +16,25 @@ class CreateExpressGatewayServiceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateExpressGatewayServiceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateExpressGatewayServiceResponse:
     out: CreateExpressGatewayServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         import capo_ecs.types.ecs_express_gateway_service
 
         out["service"] = (
-            capo_ecs.types.ecs_express_gateway_service.deserialize_aws_json_1_1(
+            capo_ecs.types.ecs_express_gateway_service._deserialize_aws_json_1_1(
                 data["service"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateExpressGatewayServiceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateExpressGatewayServiceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service" in value:
         import capo_ecs.types.ecs_express_gateway_service
 
-        out["service"] = capo_ecs.types.ecs_express_gateway_service.redact_sensitive(
+        out["service"] = capo_ecs.types.ecs_express_gateway_service._redact_sensitive(
             value["service"]
         )
     return out

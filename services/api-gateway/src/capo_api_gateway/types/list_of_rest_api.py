@@ -9,12 +9,12 @@ ListOfRestApi: TypeAlias = list["capo_api_gateway.types.rest_api.RestApi"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfRestApi:
+def _deserialize_json(data: list) -> ListOfRestApi:
     import capo_api_gateway.types.rest_api
 
     out: ListOfRestApi = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_api_gateway.types.rest_api.deserialize_json(item))
+        out.append(capo_api_gateway.types.rest_api._deserialize_json(item))
     return out

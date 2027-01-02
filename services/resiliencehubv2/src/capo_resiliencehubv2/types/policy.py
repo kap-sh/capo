@@ -56,7 +56,7 @@ class Policy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Policy:
+def _deserialize_json(data: dict) -> Policy:
     out: Policy = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:
         out["policy_arn"] = data["policyArn"]
@@ -72,21 +72,21 @@ def deserialize_json(data: dict) -> Policy:
         import capo_resiliencehubv2.types.availability_slo
 
         out["availability_slo"] = (
-            capo_resiliencehubv2.types.availability_slo.deserialize_json(
+            capo_resiliencehubv2.types.availability_slo._deserialize_json(
                 data["availabilitySlo"]
             )
         )
     if data.get("multiAz") is not None:
         import capo_resiliencehubv2.types.multi_az_targets
 
-        out["multi_az"] = capo_resiliencehubv2.types.multi_az_targets.deserialize_json(
+        out["multi_az"] = capo_resiliencehubv2.types.multi_az_targets._deserialize_json(
             data["multiAz"]
         )
     if data.get("multiRegion") is not None:
         import capo_resiliencehubv2.types.multi_region_targets
 
         out["multi_region"] = (
-            capo_resiliencehubv2.types.multi_region_targets.deserialize_json(
+            capo_resiliencehubv2.types.multi_region_targets._deserialize_json(
                 data["multiRegion"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> Policy:
         import capo_resiliencehubv2.types.data_recovery_targets
 
         out["data_recovery"] = (
-            capo_resiliencehubv2.types.data_recovery_targets.deserialize_json(
+            capo_resiliencehubv2.types.data_recovery_targets._deserialize_json(
                 data["dataRecovery"]
             )
         )
@@ -107,14 +107,14 @@ def deserialize_json(data: dict) -> Policy:
     if data.get("tags") is not None:
         import capo_resiliencehubv2.types.tag_map
 
-        out["tags"] = capo_resiliencehubv2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_resiliencehubv2.types.tag_map._deserialize_json(data["tags"])
     if data.get("associatedServiceCount") is not None:
         out["associated_service_count"] = data["associatedServiceCount"]
     if data.get("createdAt") is not None:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -122,14 +122,14 @@ def deserialize_json(data: dict) -> Policy:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Policy) -> dict[str, Any]:
+def _redact_sensitive(value: Policy) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

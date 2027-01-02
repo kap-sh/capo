@@ -24,13 +24,13 @@ class ListAnomaliesForInsightResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAnomaliesForInsightResponse:
+def _deserialize_json(data: dict) -> ListAnomaliesForInsightResponse:
     out: ListAnomaliesForInsightResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProactiveAnomalies") is not None:
         import capo_devops_guru.types.proactive_anomalies
 
         out["proactive_anomalies"] = (
-            capo_devops_guru.types.proactive_anomalies.deserialize_json(
+            capo_devops_guru.types.proactive_anomalies._deserialize_json(
                 data["ProactiveAnomalies"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ListAnomaliesForInsightResponse:
         import capo_devops_guru.types.reactive_anomalies
 
         out["reactive_anomalies"] = (
-            capo_devops_guru.types.reactive_anomalies.deserialize_json(
+            capo_devops_guru.types.reactive_anomalies._deserialize_json(
                 data["ReactiveAnomalies"]
             )
         )

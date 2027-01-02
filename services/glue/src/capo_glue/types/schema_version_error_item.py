@@ -17,14 +17,14 @@ class SchemaVersionErrorItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SchemaVersionErrorItem:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaVersionErrorItem:
     out: SchemaVersionErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("VersionNumber") is not None:
         out["version_number"] = data["VersionNumber"]
     if data.get("ErrorDetails") is not None:
         import capo_glue.types.error_details
 
-        out["error_details"] = capo_glue.types.error_details.deserialize_aws_json_1_1(
+        out["error_details"] = capo_glue.types.error_details._deserialize_aws_json_1_1(
             data["ErrorDetails"]
         )
     return out

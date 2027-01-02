@@ -9,9 +9,9 @@ SupportedHardwareType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportedHardwareType) -> str:
+def _serialize_json(value: SupportedHardwareType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SupportedHardwareType:
+def _deserialize_json(data: str) -> SupportedHardwareType:
     return cast(SupportedHardwareType, data)

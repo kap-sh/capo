@@ -19,7 +19,7 @@ class PrivateIpAddressDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrivateIpAddressDetails:
+def _deserialize_json(data: dict) -> PrivateIpAddressDetails:
     out: PrivateIpAddressDetails = {}  # type: ignore[typeddict-item]
     if data.get("privateDnsName") is not None:
         out["private_dns_name"] = data["privateDnsName"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> PrivateIpAddressDetails:
     return out
 
 
-def redact_sensitive(value: PrivateIpAddressDetails) -> dict[str, Any]:
+def _redact_sensitive(value: PrivateIpAddressDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_ip_address" in value:
         out["private_ip_address"] = "*** Sensitive Data Redacted ***"

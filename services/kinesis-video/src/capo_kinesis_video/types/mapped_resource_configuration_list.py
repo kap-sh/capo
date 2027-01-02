@@ -11,7 +11,7 @@ MappedResourceConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MappedResourceConfigurationList:
+def _deserialize_json(data: list) -> MappedResourceConfigurationList:
     import capo_kinesis_video.types.mapped_resource_configuration_list_item
 
     out: MappedResourceConfigurationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> MappedResourceConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_kinesis_video.types.mapped_resource_configuration_list_item.deserialize_json(
+            capo_kinesis_video.types.mapped_resource_configuration_list_item._deserialize_json(
                 item
             )
         )

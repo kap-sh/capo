@@ -21,26 +21,26 @@ class AgentAliasHistoryEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentAliasHistoryEvent:
+def _deserialize_json(data: dict) -> AgentAliasHistoryEvent:
     out: AgentAliasHistoryEvent = {}  # type: ignore[typeddict-item]
     if data.get("routingConfiguration") is not None:
         import capo_bedrock_agent.types.agent_alias_routing_configuration
 
         out["routing_configuration"] = (
-            capo_bedrock_agent.types.agent_alias_routing_configuration.deserialize_json(
+            capo_bedrock_agent.types.agent_alias_routing_configuration._deserialize_json(
                 data["routingConfiguration"]
             )
         )
     if data.get("endDate") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["end_date"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["end_date"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["endDate"]
         )
     if data.get("startDate") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["start_date"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["start_date"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["startDate"]
         )
     return out

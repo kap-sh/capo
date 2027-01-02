@@ -11,7 +11,7 @@ TextDetectionResults: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TextDetectionResults:
+def _deserialize_aws_json_1_1(data: list) -> TextDetectionResults:
     import capo_rekognition.types.text_detection_result
 
     out: TextDetectionResults = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> TextDetectionResults:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.text_detection_result.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.text_detection_result._deserialize_aws_json_1_1(item)
         )
     return out

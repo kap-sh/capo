@@ -11,7 +11,7 @@ __listOfRecoveryGroupOutput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfRecoveryGroupOutput:
+def _deserialize_json(data: list) -> __listOfRecoveryGroupOutput:
     import capo_route53_recovery_readiness.types.recovery_group_output
 
     out: __listOfRecoveryGroupOutput = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfRecoveryGroupOutput:
         if item is None:
             continue
         out.append(
-            capo_route53_recovery_readiness.types.recovery_group_output.deserialize_json(
+            capo_route53_recovery_readiness.types.recovery_group_output._deserialize_json(
                 item
             )
         )

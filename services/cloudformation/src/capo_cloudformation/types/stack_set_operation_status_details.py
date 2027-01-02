@@ -31,13 +31,15 @@ class StackSetOperationStatusDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackSetOperationStatusDetails:
+def _deserialize_query(el: Element) -> StackSetOperationStatusDetails:
     out: StackSetOperationStatusDetails = {}  # type: ignore[typeddict-item]
     child_stages = el.find("Stages")
     if child_stages is not None:
         import capo_cloudformation.types.stages
 
-        out["stages"] = capo_cloudformation.types.stages.deserialize_query(child_stages)
+        out["stages"] = capo_cloudformation.types.stages._deserialize_query(
+            child_stages
+        )
     child_total_accounts_count = el.find("TotalAccountsCount")
     if child_total_accounts_count is not None:
         out["total_accounts_count"] = int(child_total_accounts_count.text or "")

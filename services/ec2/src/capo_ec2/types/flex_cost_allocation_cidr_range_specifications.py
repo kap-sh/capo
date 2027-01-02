@@ -23,7 +23,7 @@ class FlexCostAllocationCidrRangeSpecifications(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FlexCostAllocationCidrRangeSpecifications,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -34,12 +34,12 @@ def serialize_ec2_query(
     if "prefixes" in value:
         import capo_ec2.types.flex_cost_allocation_cidr_mapping_list
 
-        capo_ec2.types.flex_cost_allocation_cidr_mapping_list.serialize_ec2_query(
+        capo_ec2.types.flex_cost_allocation_cidr_mapping_list._serialize_ec2_query(
             value["prefixes"], pairs, f"{key_prefix}Prefixes"
         )
 
 
-def deserialize_ec2_query(el: Element) -> FlexCostAllocationCidrRangeSpecifications:
+def _deserialize_ec2_query(el: Element) -> FlexCostAllocationCidrRangeSpecifications:
     out: FlexCostAllocationCidrRangeSpecifications = {}  # type: ignore[typeddict-item]
     child_prefixes_type = el.find("PrefixesType")
     if child_prefixes_type is not None:
@@ -49,7 +49,7 @@ def deserialize_ec2_query(el: Element) -> FlexCostAllocationCidrRangeSpecificati
         import capo_ec2.types.flex_cost_allocation_cidr_mapping_list
 
         out["prefixes"] = (
-            capo_ec2.types.flex_cost_allocation_cidr_mapping_list.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_cidr_mapping_list._deserialize_ec2_query(
                 child_prefixes
             )
         )

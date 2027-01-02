@@ -10,9 +10,9 @@ UserPoolMfaType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserPoolMfaType) -> str:
+def _serialize_aws_json_1_1(value: UserPoolMfaType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> UserPoolMfaType:
+def _deserialize_aws_json_1_1(data: str) -> UserPoolMfaType:
     return cast(UserPoolMfaType, data)

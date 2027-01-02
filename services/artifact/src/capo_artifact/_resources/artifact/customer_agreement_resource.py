@@ -76,7 +76,7 @@ class CustomerAgreementResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCustomerAgreements")
         )
         input_: capo_artifact.types.list_customer_agreements_request.ListCustomerAgreementsRequest = {}
@@ -144,7 +144,7 @@ class AsyncCustomerAgreementResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCustomerAgreements")
         )
         input_: capo_artifact.types.list_customer_agreements_request.ListCustomerAgreementsRequest = {}

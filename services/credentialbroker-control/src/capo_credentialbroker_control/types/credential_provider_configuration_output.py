@@ -34,12 +34,12 @@ CredentialProviderConfigurationOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CredentialProviderConfigurationOutput:
+def _deserialize_json(data: dict) -> CredentialProviderConfigurationOutput:
     if data.get("oauthConfiguration") is not None:
         import capo_credentialbroker_control.types.o_auth_credential_provider_configuration_output
 
         return {
-            "oauthConfiguration": capo_credentialbroker_control.types.o_auth_credential_provider_configuration_output.deserialize_json(
+            "oauthConfiguration": capo_credentialbroker_control.types.o_auth_credential_provider_configuration_output._deserialize_json(
                 data["oauthConfiguration"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CredentialProviderConfigurationOutput:
         import capo_credentialbroker_control.types.api_key_credential_provider_configuration_output
 
         return {
-            "apiKeyConfiguration": capo_credentialbroker_control.types.api_key_credential_provider_configuration_output.deserialize_json(
+            "apiKeyConfiguration": capo_credentialbroker_control.types.api_key_credential_provider_configuration_output._deserialize_json(
                 data["apiKeyConfiguration"]
             )
         }

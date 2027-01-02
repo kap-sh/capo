@@ -24,7 +24,7 @@ class ListResolverQueryLogConfigsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResolverQueryLogConfigsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListResolverQueryLogConfigsResponse:
     out: ListResolverQueryLogConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListResolverQueryLogConfigsResponse:
         import capo_route53resolver.types.resolver_query_log_config_list
 
         out["resolver_query_log_configs"] = (
-            capo_route53resolver.types.resolver_query_log_config_list.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_query_log_config_list._deserialize_aws_json_1_1(
                 data["ResolverQueryLogConfigs"]
             )
         )

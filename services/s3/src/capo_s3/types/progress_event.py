@@ -17,17 +17,17 @@ class ProgressEvent(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ProgressEvent:
+def _deserialize_xml(el: Element) -> ProgressEvent:
     out: ProgressEvent = {}  # type: ignore[typeddict-item]
     return out
 
 
-def deserialize_event_xml(message: Message) -> ProgressEvent:
+def _deserialize_event_xml(message: Message) -> ProgressEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ProgressEvent = {}  # type: ignore[typeddict-item]
     if payload:
         import capo_s3.types.progress
 
-        out["details"] = capo_s3.types.progress.deserialize_xml(fromstring(payload))
+        out["details"] = capo_s3.types.progress._deserialize_xml(fromstring(payload))
     return out

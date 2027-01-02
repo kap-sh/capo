@@ -26,7 +26,7 @@ class BatchParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchParameters) -> dict:
+def _serialize_aws_json_1_1(value: BatchParameters) -> dict:
     out: dict = {}
     out["JobDefinition"] = value["job_definition"]
     out["JobName"] = value["job_name"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: BatchParameters) -> dict:
         import capo_eventbridge.types.batch_array_properties
 
         out["ArrayProperties"] = (
-            capo_eventbridge.types.batch_array_properties.serialize_aws_json_1_1(
+            capo_eventbridge.types.batch_array_properties._serialize_aws_json_1_1(
                 value["array_properties"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_aws_json_1_1(value: BatchParameters) -> dict:
         import capo_eventbridge.types.batch_retry_strategy
 
         out["RetryStrategy"] = (
-            capo_eventbridge.types.batch_retry_strategy.serialize_aws_json_1_1(
+            capo_eventbridge.types.batch_retry_strategy._serialize_aws_json_1_1(
                 value["retry_strategy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchParameters:
+def _deserialize_aws_json_1_1(data: dict) -> BatchParameters:
     out: BatchParameters = {}  # type: ignore[typeddict-item]
     if data.get("JobDefinition") is not None:
         out["job_definition"] = data["JobDefinition"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchParameters:
         import capo_eventbridge.types.batch_array_properties
 
         out["array_properties"] = (
-            capo_eventbridge.types.batch_array_properties.deserialize_aws_json_1_1(
+            capo_eventbridge.types.batch_array_properties._deserialize_aws_json_1_1(
                 data["ArrayProperties"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchParameters:
         import capo_eventbridge.types.batch_retry_strategy
 
         out["retry_strategy"] = (
-            capo_eventbridge.types.batch_retry_strategy.deserialize_aws_json_1_1(
+            capo_eventbridge.types.batch_retry_strategy._deserialize_aws_json_1_1(
                 data["RetryStrategy"]
             )
         )

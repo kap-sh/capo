@@ -86,7 +86,7 @@ class GetWebExperienceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWebExperienceResponse:
+def _deserialize_json(data: dict) -> GetWebExperienceResponse:
     out: GetWebExperienceResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -99,19 +99,19 @@ def deserialize_json(data: dict) -> GetWebExperienceResponse:
     if data.get("status") is not None:
         import capo_qbusiness.types.web_experience_status
 
-        out["status"] = capo_qbusiness.types.web_experience_status.deserialize_json(
+        out["status"] = capo_qbusiness.types.web_experience_status._deserialize_json(
             data["status"]
         )
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("title") is not None:
@@ -124,14 +124,14 @@ def deserialize_json(data: dict) -> GetWebExperienceResponse:
         import capo_qbusiness.types.web_experience_sample_prompts_control_mode
 
         out["sample_prompts_control_mode"] = (
-            capo_qbusiness.types.web_experience_sample_prompts_control_mode.deserialize_json(
+            capo_qbusiness.types.web_experience_sample_prompts_control_mode._deserialize_json(
                 data["samplePromptsControlMode"]
             )
         )
     if data.get("origins") is not None:
         import capo_qbusiness.types.web_experience_origins
 
-        out["origins"] = capo_qbusiness.types.web_experience_origins.deserialize_json(
+        out["origins"] = capo_qbusiness.types.web_experience_origins._deserialize_json(
             data["origins"]
         )
     if data.get("roleArn") is not None:
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> GetWebExperienceResponse:
         import capo_qbusiness.types.identity_provider_configuration
 
         out["identity_provider_configuration"] = (
-            capo_qbusiness.types.identity_provider_configuration.deserialize_json(
+            capo_qbusiness.types.identity_provider_configuration._deserialize_json(
                 data["identityProviderConfiguration"]
             )
         )
@@ -148,19 +148,21 @@ def deserialize_json(data: dict) -> GetWebExperienceResponse:
         import capo_qbusiness.types.web_experience_auth_configuration
 
         out["authentication_configuration"] = (
-            capo_qbusiness.types.web_experience_auth_configuration.deserialize_json(
+            capo_qbusiness.types.web_experience_auth_configuration._deserialize_json(
                 data["authenticationConfiguration"]
             )
         )
     if data.get("error") is not None:
         import capo_qbusiness.types.error_detail
 
-        out["error"] = capo_qbusiness.types.error_detail.deserialize_json(data["error"])
+        out["error"] = capo_qbusiness.types.error_detail._deserialize_json(
+            data["error"]
+        )
     if data.get("browserExtensionConfiguration") is not None:
         import capo_qbusiness.types.browser_extension_configuration
 
         out["browser_extension_configuration"] = (
-            capo_qbusiness.types.browser_extension_configuration.deserialize_json(
+            capo_qbusiness.types.browser_extension_configuration._deserialize_json(
                 data["browserExtensionConfiguration"]
             )
         )
@@ -168,7 +170,7 @@ def deserialize_json(data: dict) -> GetWebExperienceResponse:
         import capo_qbusiness.types.customization_configuration
 
         out["customization_configuration"] = (
-            capo_qbusiness.types.customization_configuration.deserialize_json(
+            capo_qbusiness.types.customization_configuration._deserialize_json(
                 data["customizationConfiguration"]
             )
         )

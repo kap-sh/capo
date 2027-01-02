@@ -16,7 +16,7 @@ class ContinuousParameterRangeSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContinuousParameterRangeSpecification) -> dict:
+def _serialize_aws_json_1_1(value: ContinuousParameterRangeSpecification) -> dict:
     out: dict = {}
     if "min_value" in value:
         out["MinValue"] = value["min_value"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: ContinuousParameterRangeSpecification) -> dict
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContinuousParameterRangeSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> ContinuousParameterRangeSpecification:
     out: ContinuousParameterRangeSpecification = {}  # type: ignore[typeddict-item]
     if data.get("MinValue") is not None:
         out["min_value"] = data["MinValue"]

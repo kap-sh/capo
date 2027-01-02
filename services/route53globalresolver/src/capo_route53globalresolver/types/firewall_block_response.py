@@ -10,9 +10,9 @@ FirewallBlockResponse: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirewallBlockResponse) -> str:
+def _serialize_json(value: FirewallBlockResponse) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FirewallBlockResponse:
+def _deserialize_json(data: str) -> FirewallBlockResponse:
     return cast(FirewallBlockResponse, data)

@@ -29,7 +29,7 @@ class HTTPRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HTTPRequest:
+def _deserialize_aws_json_1_1(data: dict) -> HTTPRequest:
     out: HTTPRequest = {}  # type: ignore[typeddict-item]
     if data.get("ClientIP") is not None:
         out["client_ip"] = data["ClientIP"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> HTTPRequest:
     if data.get("Headers") is not None:
         import capo_waf.types.http_headers
 
-        out["headers"] = capo_waf.types.http_headers.deserialize_aws_json_1_1(
+        out["headers"] = capo_waf.types.http_headers._deserialize_aws_json_1_1(
             data["Headers"]
         )
     return out

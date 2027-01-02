@@ -18,7 +18,7 @@ class InvokeCodeInterpreterResponse(TypedDict, closed=True):
     """<p>The stream containing the results of the code execution. This includes output, errors, and execution status.</p>"""
 
 
-def redact_sensitive(value: InvokeCodeInterpreterResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeCodeInterpreterResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream" in value:
         out["stream"] = "*** Streaming Data Redacted ***"

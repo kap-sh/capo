@@ -11,19 +11,19 @@ VpcEndpointsList: TypeAlias = list["capo_redshift.types.vpc_endpoint.VpcEndpoint
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> VpcEndpointsList:
+def _deserialize_query(el: Element) -> VpcEndpointsList:
     import capo_redshift.types.vpc_endpoint
 
     out: VpcEndpointsList = []
     for child in el.findall("VpcEndpoint"):
-        out.append(capo_redshift.types.vpc_endpoint.deserialize_query(child))
+        out.append(capo_redshift.types.vpc_endpoint._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> VpcEndpointsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> VpcEndpointsList:
     import capo_redshift.types.vpc_endpoint
 
     out: VpcEndpointsList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.vpc_endpoint.deserialize_query(child))
+        out.append(capo_redshift.types.vpc_endpoint._deserialize_query(child))
     return out

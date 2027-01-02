@@ -18,7 +18,7 @@ class DmsTransferSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DmsTransferSettings) -> dict:
+def _serialize_aws_json_1_1(value: DmsTransferSettings) -> dict:
     out: dict = {}
     if "service_access_role_arn" in value:
         out["ServiceAccessRoleArn"] = value["service_access_role_arn"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: DmsTransferSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DmsTransferSettings:
+def _deserialize_aws_json_1_1(data: dict) -> DmsTransferSettings:
     out: DmsTransferSettings = {}  # type: ignore[typeddict-item]
     if data.get("ServiceAccessRoleArn") is not None:
         out["service_access_role_arn"] = data["ServiceAccessRoleArn"]

@@ -17,13 +17,13 @@ class ListCampaignAssetsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCampaignAssetsResponse:
+def _deserialize_cbor(data: dict) -> ListCampaignAssetsResponse:
     out: ListCampaignAssetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_partnercentral_marketing.types.campaign_asset_summary_list
 
         out["items"] = (
-            capo_partnercentral_marketing.types.campaign_asset_summary_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_summary_list._deserialize_cbor(
                 data["Items"]
             )
         )

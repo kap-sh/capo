@@ -67,7 +67,7 @@ class QuoteSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuoteSummary:
+def _deserialize_json(data: dict) -> QuoteSummary:
     out: QuoteSummary = {}  # type: ignore[typeddict-item]
     if data.get("QuoteId") is not None:
         out["quote_id"] = data["QuoteId"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> QuoteSummary:
     if data.get("QuoteStatus") is not None:
         import capo_outposts.types.quote_status
 
-        out["quote_status"] = capo_outposts.types.quote_status.deserialize_json(
+        out["quote_status"] = capo_outposts.types.quote_status._deserialize_json(
             data["QuoteStatus"]
         )
     if data.get("StatusMessage") is not None:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> QuoteSummary:
         import capo_outposts.types.quote_capacity_list
 
         out["requested_capacities"] = (
-            capo_outposts.types.quote_capacity_list.deserialize_json(
+            capo_outposts.types.quote_capacity_list._deserialize_json(
                 data["RequestedCapacities"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> QuoteSummary:
         import capo_outposts.types.quote_constraint_list
 
         out["requested_constraints"] = (
-            capo_outposts.types.quote_constraint_list.deserialize_json(
+            capo_outposts.types.quote_constraint_list._deserialize_json(
                 data["RequestedConstraints"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> QuoteSummary:
         import capo_outposts.types.payment_option_list
 
         out["requested_payment_options"] = (
-            capo_outposts.types.payment_option_list.deserialize_json(
+            capo_outposts.types.payment_option_list._deserialize_json(
                 data["RequestedPaymentOptions"]
             )
         )
@@ -113,14 +113,14 @@ def deserialize_json(data: dict) -> QuoteSummary:
         import capo_outposts.types.payment_term_list
 
         out["requested_payment_terms"] = (
-            capo_outposts.types.payment_term_list.deserialize_json(
+            capo_outposts.types.payment_term_list._deserialize_json(
                 data["RequestedPaymentTerms"]
             )
         )
     if data.get("QuoteOptions") is not None:
         import capo_outposts.types.quote_option_list
 
-        out["quote_options"] = capo_outposts.types.quote_option_list.deserialize_json(
+        out["quote_options"] = capo_outposts.types.quote_option_list._deserialize_json(
             data["QuoteOptions"]
         )
     if data.get("SubmittedOrderId") is not None:
@@ -128,21 +128,23 @@ def deserialize_json(data: dict) -> QuoteSummary:
     if data.get("CreatedDate") is not None:
         import capo_outposts.types.iso8601_timestamp
 
-        out["created_date"] = capo_outposts.types.iso8601_timestamp.deserialize_json(
+        out["created_date"] = capo_outposts.types.iso8601_timestamp._deserialize_json(
             data["CreatedDate"]
         )
     if data.get("ExpirationDate") is not None:
         import capo_outposts.types.iso8601_timestamp
 
-        out["expiration_date"] = capo_outposts.types.iso8601_timestamp.deserialize_json(
-            data["ExpirationDate"]
+        out["expiration_date"] = (
+            capo_outposts.types.iso8601_timestamp._deserialize_json(
+                data["ExpirationDate"]
+            )
         )
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     return out
 
 
-def redact_sensitive(value: QuoteSummary) -> dict[str, Any]:
+def _redact_sensitive(value: QuoteSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

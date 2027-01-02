@@ -17,18 +17,18 @@ class GetAccountSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountSettingsResponse:
+def _deserialize_json(data: dict) -> GetAccountSettingsResponse:
     out: GetAccountSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountLimit") is not None:
         import capo_lambda.types.account_limit
 
-        out["account_limit"] = capo_lambda.types.account_limit.deserialize_json(
+        out["account_limit"] = capo_lambda.types.account_limit._deserialize_json(
             data["AccountLimit"]
         )
     if data.get("AccountUsage") is not None:
         import capo_lambda.types.account_usage
 
-        out["account_usage"] = capo_lambda.types.account_usage.deserialize_json(
+        out["account_usage"] = capo_lambda.types.account_usage._deserialize_json(
             data["AccountUsage"]
         )
     return out

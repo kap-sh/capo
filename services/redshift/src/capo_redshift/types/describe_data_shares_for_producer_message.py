@@ -24,7 +24,7 @@ class DescribeDataSharesForProducerMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeDataSharesForProducerMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -35,7 +35,7 @@ def serialize_query(
     if "status" in value:
         import capo_redshift.types.data_share_status_for_producer
 
-        capo_redshift.types.data_share_status_for_producer.serialize_query(
+        capo_redshift.types.data_share_status_for_producer._serialize_query(
             value["status"], pairs, f"{key_prefix}Status"
         )
     if "max_records" in value:

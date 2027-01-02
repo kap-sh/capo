@@ -21,7 +21,7 @@ MemoryRecordLeftExpression: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryRecordLeftExpression) -> dict:
+def _serialize_json(value: MemoryRecordLeftExpression) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MemoryRecordLeftExpression: cannot serialize unknown variant {value['$unknown']['name']!r}"

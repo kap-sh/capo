@@ -31,13 +31,13 @@ class InferenceRecommendationsJobStep(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJobStep:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJobStep:
     out: InferenceRecommendationsJobStep = {}  # type: ignore[typeddict-item]
     if data.get("StepType") is not None:
         import capo_sagemaker.types.recommendation_step_type
 
         out["step_type"] = (
-            capo_sagemaker.types.recommendation_step_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_step_type._deserialize_aws_json_1_1(
                 data["StepType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJobStep:
         import capo_sagemaker.types.recommendation_job_status
 
         out["status"] = (
-            capo_sagemaker.types.recommendation_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceRecommendationsJobStep:
         import capo_sagemaker.types.recommendation_job_inference_benchmark
 
         out["inference_benchmark"] = (
-            capo_sagemaker.types.recommendation_job_inference_benchmark.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_inference_benchmark._deserialize_aws_json_1_1(
                 data["InferenceBenchmark"]
             )
         )

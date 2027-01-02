@@ -25,7 +25,7 @@ class RegisterInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterInstanceRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     out["InstanceId"] = value["instance_id"]
@@ -33,14 +33,14 @@ def serialize_aws_json_1_1(value: RegisterInstanceRequest) -> dict:
         out["CreatorRequestId"] = value["creator_request_id"]
     import capo_servicediscovery.types.attributes
 
-    out["Attributes"] = capo_servicediscovery.types.attributes.serialize_aws_json_1_1(
+    out["Attributes"] = capo_servicediscovery.types.attributes._serialize_aws_json_1_1(
         value["attributes"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RegisterInstanceRequest) -> dict:
+def _serialize_cbor(value: RegisterInstanceRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     out["InstanceId"] = value["instance_id"]
@@ -48,7 +48,7 @@ def serialize_cbor(value: RegisterInstanceRequest) -> dict:
         out["CreatorRequestId"] = value["creator_request_id"]
     import capo_servicediscovery.types.attributes
 
-    out["Attributes"] = capo_servicediscovery.types.attributes.serialize_cbor(
+    out["Attributes"] = capo_servicediscovery.types.attributes._serialize_cbor(
         value["attributes"]
     )
     return out

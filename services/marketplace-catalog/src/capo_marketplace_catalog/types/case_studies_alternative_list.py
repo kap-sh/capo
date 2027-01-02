@@ -11,7 +11,7 @@ CaseStudiesAlternativeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CaseStudiesAlternativeList:
+def _deserialize_json(data: list) -> CaseStudiesAlternativeList:
     import capo_marketplace_catalog.types.case_studies_alternative
 
     out: CaseStudiesAlternativeList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CaseStudiesAlternativeList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_catalog.types.case_studies_alternative.deserialize_json(
+            capo_marketplace_catalog.types.case_studies_alternative._deserialize_json(
                 item
             )
         )

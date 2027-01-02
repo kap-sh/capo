@@ -52,7 +52,7 @@ class CollectionGroupDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CollectionGroupDetail:
+def _deserialize_aws_json_1_0(data: dict) -> CollectionGroupDetail:
     out: CollectionGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> CollectionGroupDetail:
     if data.get("tags") is not None:
         import capo_opensearchserverless.types.tags
 
-        out["tags"] = capo_opensearchserverless.types.tags.deserialize_aws_json_1_0(
+        out["tags"] = capo_opensearchserverless.types.tags._deserialize_aws_json_1_0(
             data["tags"]
         )
     if data.get("createdDate") is not None:
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> CollectionGroupDetail:
         import capo_opensearchserverless.types.collection_group_capacity_limits
 
         out["capacity_limits"] = (
-            capo_opensearchserverless.types.collection_group_capacity_limits.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_group_capacity_limits._deserialize_aws_json_1_0(
                 data["capacityLimits"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> CollectionGroupDetail:
         import capo_opensearchserverless.types.current_capacity
 
         out["current_capacity"] = (
-            capo_opensearchserverless.types.current_capacity.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.current_capacity._deserialize_aws_json_1_0(
                 data["currentCapacity"]
             )
         )

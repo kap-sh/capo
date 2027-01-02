@@ -13,11 +13,11 @@ class GetCampaignStateBatchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCampaignStateBatchRequest) -> dict:
+def _serialize_json(value: GetCampaignStateBatchRequest) -> dict:
     out: dict = {}
     import capo_connectcampaigns.types.campaign_id_list
 
-    out["campaignIds"] = capo_connectcampaigns.types.campaign_id_list.serialize_json(
+    out["campaignIds"] = capo_connectcampaigns.types.campaign_id_list._serialize_json(
         value["campaign_ids"]
     )
     return out

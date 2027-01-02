@@ -29,20 +29,20 @@ class StandardDestinationEndpointConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardDestinationEndpointConfiguration) -> dict:
+def _serialize_json(value: StandardDestinationEndpointConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_mediaconnect.types.standard_destination_endpoint_networking_configuration
 
     out["destinationNetworkingConfiguration"] = (
-        capo_mediaconnect.types.standard_destination_endpoint_networking_configuration.serialize_json(
+        capo_mediaconnect.types.standard_destination_endpoint_networking_configuration._serialize_json(
             value["destination_networking_configuration"]
         )
     )
     import capo_mediaconnect.types.standard_destination_endpoint_protocol_configuration
 
     out["protocolConfiguration"] = (
-        capo_mediaconnect.types.standard_destination_endpoint_protocol_configuration.serialize_json(
+        capo_mediaconnect.types.standard_destination_endpoint_protocol_configuration._serialize_json(
             value["protocol_configuration"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_json(value: StandardDestinationEndpointConfiguration) -> dict:
         import capo_mediaconnect.types.destination_endpoint_networking_type
 
         out["destinationNetworkingType"] = (
-            capo_mediaconnect.types.destination_endpoint_networking_type.serialize_json(
+            capo_mediaconnect.types.destination_endpoint_networking_type._serialize_json(
                 value["destination_networking_type"]
             )
         )
@@ -58,14 +58,14 @@ def serialize_json(value: StandardDestinationEndpointConfiguration) -> dict:
         import capo_mediaconnect.types.destination_endpoint_protocol
 
         out["protocol"] = (
-            capo_mediaconnect.types.destination_endpoint_protocol.serialize_json(
+            capo_mediaconnect.types.destination_endpoint_protocol._serialize_json(
                 value["protocol"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StandardDestinationEndpointConfiguration:
+def _deserialize_json(data: dict) -> StandardDestinationEndpointConfiguration:
     out: StandardDestinationEndpointConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> StandardDestinationEndpointConfiguration:
         import capo_mediaconnect.types.standard_destination_endpoint_networking_configuration
 
         out["destination_networking_configuration"] = (
-            capo_mediaconnect.types.standard_destination_endpoint_networking_configuration.deserialize_json(
+            capo_mediaconnect.types.standard_destination_endpoint_networking_configuration._deserialize_json(
                 data["destinationNetworkingConfiguration"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> StandardDestinationEndpointConfiguration:
         import capo_mediaconnect.types.standard_destination_endpoint_protocol_configuration
 
         out["protocol_configuration"] = (
-            capo_mediaconnect.types.standard_destination_endpoint_protocol_configuration.deserialize_json(
+            capo_mediaconnect.types.standard_destination_endpoint_protocol_configuration._deserialize_json(
                 data["protocolConfiguration"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> StandardDestinationEndpointConfiguration:
         import capo_mediaconnect.types.destination_endpoint_networking_type
 
         out["destination_networking_type"] = (
-            capo_mediaconnect.types.destination_endpoint_networking_type.deserialize_json(
+            capo_mediaconnect.types.destination_endpoint_networking_type._deserialize_json(
                 data["destinationNetworkingType"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> StandardDestinationEndpointConfiguration:
         import capo_mediaconnect.types.destination_endpoint_protocol
 
         out["protocol"] = (
-            capo_mediaconnect.types.destination_endpoint_protocol.deserialize_json(
+            capo_mediaconnect.types.destination_endpoint_protocol._deserialize_json(
                 data["protocol"]
             )
         )

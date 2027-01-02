@@ -10,9 +10,9 @@ HlsDescriptiveVideoServiceFlag: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsDescriptiveVideoServiceFlag) -> str:
+def _serialize_json(value: HlsDescriptiveVideoServiceFlag) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsDescriptiveVideoServiceFlag:
+def _deserialize_json(data: str) -> HlsDescriptiveVideoServiceFlag:
     return cast(HlsDescriptiveVideoServiceFlag, data)

@@ -11,12 +11,12 @@ VersionDeleteErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VersionDeleteErrorList:
+def _deserialize_json(data: list) -> VersionDeleteErrorList:
     import capo_omics.types.version_delete_error
 
     out: VersionDeleteErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.version_delete_error.deserialize_json(item))
+        out.append(capo_omics.types.version_delete_error._deserialize_json(item))
     return out

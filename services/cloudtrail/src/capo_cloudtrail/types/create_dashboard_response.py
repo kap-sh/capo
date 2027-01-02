@@ -35,7 +35,7 @@ class CreateDashboardResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDashboardResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDashboardResponse:
     out: CreateDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:
         out["dashboard_arn"] = data["DashboardArn"]
@@ -44,26 +44,26 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDashboardResponse:
     if data.get("Type") is not None:
         import capo_cloudtrail.types.dashboard_type
 
-        out["type"] = capo_cloudtrail.types.dashboard_type.deserialize_aws_json_1_1(
+        out["type"] = capo_cloudtrail.types.dashboard_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Widgets") is not None:
         import capo_cloudtrail.types.widget_list
 
-        out["widgets"] = capo_cloudtrail.types.widget_list.deserialize_aws_json_1_1(
+        out["widgets"] = capo_cloudtrail.types.widget_list._deserialize_aws_json_1_1(
             data["Widgets"]
         )
     if data.get("TagsList") is not None:
         import capo_cloudtrail.types.tags_list
 
-        out["tags_list"] = capo_cloudtrail.types.tags_list.deserialize_aws_json_1_1(
+        out["tags_list"] = capo_cloudtrail.types.tags_list._deserialize_aws_json_1_1(
             data["TagsList"]
         )
     if data.get("RefreshSchedule") is not None:
         import capo_cloudtrail.types.refresh_schedule
 
         out["refresh_schedule"] = (
-            capo_cloudtrail.types.refresh_schedule.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.refresh_schedule._deserialize_aws_json_1_1(
                 data["RefreshSchedule"]
             )
         )

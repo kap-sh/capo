@@ -19,20 +19,20 @@ class ResilienceScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResilienceScore:
+def _deserialize_json(data: dict) -> ResilienceScore:
     out: ResilienceScore = {}  # type: ignore[typeddict-item]
     if data.get("score") is not None:
         out["score"] = float(data["score"])
     if data.get("band") is not None:
         import capo_resiliencehubv2.types.score_band
 
-        out["band"] = capo_resiliencehubv2.types.score_band.deserialize_json(
+        out["band"] = capo_resiliencehubv2.types.score_band._deserialize_json(
             data["band"]
         )
     if data.get("signals") is not None:
         import capo_resiliencehubv2.types.score_signal_list
 
-        out["signals"] = capo_resiliencehubv2.types.score_signal_list.deserialize_json(
+        out["signals"] = capo_resiliencehubv2.types.score_signal_list._deserialize_json(
             data["signals"]
         )
     return out

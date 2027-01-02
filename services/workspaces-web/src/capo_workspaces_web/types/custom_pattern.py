@@ -24,7 +24,7 @@ class CustomPattern(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomPattern) -> dict:
+def _serialize_json(value: CustomPattern) -> dict:
     out: dict = {}
     out["patternName"] = value["pattern_name"]
     out["patternRegex"] = value["pattern_regex"]
@@ -35,7 +35,7 @@ def serialize_json(value: CustomPattern) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomPattern:
+def _deserialize_json(data: dict) -> CustomPattern:
     out: CustomPattern = {}  # type: ignore[typeddict-item]
     if data.get("patternName") is not None:
         out["pattern_name"] = data["patternName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> CustomPattern:
     return out
 
 
-def redact_sensitive(value: CustomPattern) -> dict[str, Any]:
+def _redact_sensitive(value: CustomPattern) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pattern_name" in value:
         out["pattern_name"] = "*** Sensitive Data Redacted ***"

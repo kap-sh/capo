@@ -24,13 +24,13 @@ class ListAnalysesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAnalysesResponse:
+def _deserialize_json(data: dict) -> ListAnalysesResponse:
     out: ListAnalysesResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisSummaryList") is not None:
         import capo_quicksight.types.analysis_summary_list
 
         out["analysis_summary_list"] = (
-            capo_quicksight.types.analysis_summary_list.deserialize_json(
+            capo_quicksight.types.analysis_summary_list._deserialize_json(
                 data["AnalysisSummaryList"]
             )
         )

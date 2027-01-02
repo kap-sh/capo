@@ -11,13 +11,13 @@ updateVehicleRequestItems: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: updateVehicleRequestItems) -> list:
+def _serialize_aws_json_1_0(value: updateVehicleRequestItems) -> list:
     import capo_iotfleetwise.types.update_vehicle_request_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotfleetwise.types.update_vehicle_request_item.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.update_vehicle_request_item._serialize_aws_json_1_0(
                 item
             )
         )

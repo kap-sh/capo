@@ -23,6 +23,6 @@ class DeleteKxDataviewRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKxDataviewRequest) -> dict:
+def _serialize_json(value: DeleteKxDataviewRequest) -> dict:
     out: dict = {}
     return out

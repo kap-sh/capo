@@ -13,7 +13,7 @@ PackageGroupAllowedRepositoryUpdate: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageGroupAllowedRepositoryUpdate:
+def _deserialize_json(data: dict) -> PackageGroupAllowedRepositoryUpdate:
     out: PackageGroupAllowedRepositoryUpdate = {}
     for key, value in data.items():
         import capo_codeartifact.types.package_group_allowed_repository_update_type
@@ -23,8 +23,8 @@ def deserialize_json(data: dict) -> PackageGroupAllowedRepositoryUpdate:
         import capo_codeartifact.types.repository_name_list
 
         out[
-            capo_codeartifact.types.package_group_allowed_repository_update_type.deserialize_json(
+            capo_codeartifact.types.package_group_allowed_repository_update_type._deserialize_json(
                 key
             )
-        ] = capo_codeartifact.types.repository_name_list.deserialize_json(value)
+        ] = capo_codeartifact.types.repository_name_list._deserialize_json(value)
     return out

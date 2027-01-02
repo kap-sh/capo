@@ -16,25 +16,25 @@ class OrchestrationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrchestrationConfiguration) -> dict:
+def _serialize_json(value: OrchestrationConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock.types.query_transformation_configuration
 
     out["queryTransformationConfiguration"] = (
-        capo_bedrock.types.query_transformation_configuration.serialize_json(
+        capo_bedrock.types.query_transformation_configuration._serialize_json(
             value["query_transformation_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> OrchestrationConfiguration:
+def _deserialize_json(data: dict) -> OrchestrationConfiguration:
     out: OrchestrationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("queryTransformationConfiguration") is not None:
         import capo_bedrock.types.query_transformation_configuration
 
         out["query_transformation_configuration"] = (
-            capo_bedrock.types.query_transformation_configuration.deserialize_json(
+            capo_bedrock.types.query_transformation_configuration._deserialize_json(
                 data["queryTransformationConfiguration"]
             )
         )

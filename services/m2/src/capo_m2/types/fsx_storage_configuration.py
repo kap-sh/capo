@@ -16,14 +16,14 @@ class FsxStorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FsxStorageConfiguration) -> dict:
+def _serialize_json(value: FsxStorageConfiguration) -> dict:
     out: dict = {}
     out["file-system-id"] = value["file_system_id"]
     out["mount-point"] = value["mount_point"]
     return out
 
 
-def deserialize_json(data: dict) -> FsxStorageConfiguration:
+def _deserialize_json(data: dict) -> FsxStorageConfiguration:
     out: FsxStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("file-system-id") is not None:
         out["file_system_id"] = data["file-system-id"]

@@ -21,13 +21,13 @@ class Scte20SourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte20SourceSettings) -> dict:
+def _serialize_json(value: Scte20SourceSettings) -> dict:
     out: dict = {}
     if "convert608_to708" in value:
         import capo_medialive.types.scte20_convert608_to708
 
         out["convert608To708"] = (
-            capo_medialive.types.scte20_convert608_to708.serialize_json(
+            capo_medialive.types.scte20_convert608_to708._serialize_json(
                 value["convert608_to708"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: Scte20SourceSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Scte20SourceSettings:
+def _deserialize_json(data: dict) -> Scte20SourceSettings:
     out: Scte20SourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("convert608To708") is not None:
         import capo_medialive.types.scte20_convert608_to708
 
         out["convert608_to708"] = (
-            capo_medialive.types.scte20_convert608_to708.deserialize_json(
+            capo_medialive.types.scte20_convert608_to708._deserialize_json(
                 data["convert608To708"]
             )
         )

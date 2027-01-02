@@ -19,13 +19,13 @@ class ListMlflowTrackingServersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMlflowTrackingServersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMlflowTrackingServersResponse:
     out: ListMlflowTrackingServersResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrackingServerSummaries") is not None:
         import capo_sagemaker.types.tracking_server_summary_list
 
         out["tracking_server_summaries"] = (
-            capo_sagemaker.types.tracking_server_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.tracking_server_summary_list._deserialize_aws_json_1_1(
                 data["TrackingServerSummaries"]
             )
         )

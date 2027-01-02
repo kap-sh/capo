@@ -14,7 +14,7 @@ class ClusterOperationStepInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterOperationStepInfo:
+def _deserialize_json(data: dict) -> ClusterOperationStepInfo:
     out: ClusterOperationStepInfo = {}  # type: ignore[typeddict-item]
     if data.get("stepStatus") is not None:
         out["step_status"] = data["stepStatus"]

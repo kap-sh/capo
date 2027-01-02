@@ -25,7 +25,7 @@ class ListResourcesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourcesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListResourcesRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     if "next_token" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ListResourcesRequest) -> dict:
         import capo_workmail.types.list_resources_filters
 
         out["Filters"] = (
-            capo_workmail.types.list_resources_filters.serialize_aws_json_1_1(
+            capo_workmail.types.list_resources_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

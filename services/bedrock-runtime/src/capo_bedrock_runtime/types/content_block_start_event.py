@@ -22,12 +22,12 @@ class ContentBlockStartEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentBlockStartEvent:
+def _deserialize_json(data: dict) -> ContentBlockStartEvent:
     out: ContentBlockStartEvent = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:
         import capo_bedrock_runtime.types.content_block_start
 
-        out["start"] = capo_bedrock_runtime.types.content_block_start.deserialize_json(
+        out["start"] = capo_bedrock_runtime.types.content_block_start._deserialize_json(
             data["start"]
         )
     else:
@@ -39,10 +39,10 @@ def deserialize_json(data: dict) -> ContentBlockStartEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> ContentBlockStartEvent:
+def _deserialize_event_json(message: Message) -> ContentBlockStartEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ContentBlockStartEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

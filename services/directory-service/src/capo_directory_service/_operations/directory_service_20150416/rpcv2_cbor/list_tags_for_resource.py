@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ClientException":
-            raise capo_directory_service.errors.client_exception.ClientException.from_cbor(
+            raise capo_directory_service.errors.client_exception.ClientException._from_cbor(
                 data, message, response=response
             )
         case "EntityDoesNotExistException":
-            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException.from_cbor(
+            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_directory_service.errors.invalid_next_token_exception.InvalidNextTokenException.from_cbor(
+            raise capo_directory_service.errors.invalid_next_token_exception.InvalidNextTokenException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException.from_cbor(
+            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException._from_cbor(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_directory_service.errors.service_exception.ServiceException.from_cbor(
+            raise capo_directory_service.errors.service_exception.ServiceException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
 ) -> (
     capo_directory_service.types.list_tags_for_resource_result.ListTagsForResourceResult
 ):
-    out: capo_directory_service.types.list_tags_for_resource_result.ListTagsForResourceResult = capo_directory_service.types.list_tags_for_resource_result.deserialize_cbor(
+    out: capo_directory_service.types.list_tags_for_resource_result.ListTagsForResourceResult = capo_directory_service.types.list_tags_for_resource_result._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> (
     capo_directory_service.types.list_tags_for_resource_result.ListTagsForResourceResult
 ):
-    out: capo_directory_service.types.list_tags_for_resource_result.ListTagsForResourceResult = capo_directory_service.types.list_tags_for_resource_result.deserialize_cbor(
+    out: capo_directory_service.types.list_tags_for_resource_result.ListTagsForResourceResult = capo_directory_service.types.list_tags_for_resource_result._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -129,7 +129,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_directory_service.types.list_tags_for_resource_request.serialize_cbor(
+        capo_directory_service.types.list_tags_for_resource_request._serialize_cbor(
             input_
         )
     )

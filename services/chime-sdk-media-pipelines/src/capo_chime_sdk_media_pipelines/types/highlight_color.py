@@ -13,9 +13,9 @@ HighlightColor: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HighlightColor) -> str:
+def _serialize_json(value: HighlightColor) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HighlightColor:
+def _deserialize_json(data: str) -> HighlightColor:
     return cast(HighlightColor, data)

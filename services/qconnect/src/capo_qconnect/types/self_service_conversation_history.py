@@ -24,7 +24,7 @@ class SelfServiceConversationHistory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfServiceConversationHistory) -> dict:
+def _serialize_json(value: SelfServiceConversationHistory) -> dict:
     out: dict = {}
     out["turnNumber"] = value.get("turn_number", 0)
     if "input_transcript" in value:
@@ -34,13 +34,13 @@ def serialize_json(value: SelfServiceConversationHistory) -> dict:
     if "timestamp" in value:
         import capo_qconnect.types._prelude.timestamp
 
-        out["timestamp"] = capo_qconnect.types._prelude.timestamp.serialize_json(
+        out["timestamp"] = capo_qconnect.types._prelude.timestamp._serialize_json(
             value["timestamp"]
         )
     return out
 
 
-def redact_sensitive(value: SelfServiceConversationHistory) -> dict[str, Any]:
+def _redact_sensitive(value: SelfServiceConversationHistory) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_transcript" in value:
         out["input_transcript"] = "*** Sensitive Data Redacted ***"

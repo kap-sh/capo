@@ -82,7 +82,7 @@ class CreateImagePipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateImagePipelineRequest) -> dict:
+def _serialize_json(value: CreateImagePipelineRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -98,7 +98,7 @@ def serialize_json(value: CreateImagePipelineRequest) -> dict:
         import capo_imagebuilder.types.image_tests_configuration
 
         out["imageTestsConfiguration"] = (
-            capo_imagebuilder.types.image_tests_configuration.serialize_json(
+            capo_imagebuilder.types.image_tests_configuration._serialize_json(
                 value["image_tests_configuration"]
             )
         )
@@ -107,23 +107,23 @@ def serialize_json(value: CreateImagePipelineRequest) -> dict:
     if "schedule" in value:
         import capo_imagebuilder.types.schedule
 
-        out["schedule"] = capo_imagebuilder.types.schedule.serialize_json(
+        out["schedule"] = capo_imagebuilder.types.schedule._serialize_json(
             value["schedule"]
         )
     if "status" in value:
         import capo_imagebuilder.types.pipeline_status
 
-        out["status"] = capo_imagebuilder.types.pipeline_status.serialize_json(
+        out["status"] = capo_imagebuilder.types.pipeline_status._serialize_json(
             value["status"]
         )
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     if "image_tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["imageTags"] = capo_imagebuilder.types.tag_map.serialize_json(
+        out["imageTags"] = capo_imagebuilder.types.tag_map._serialize_json(
             value["image_tags"]
         )
     out["clientToken"] = value["client_token"]
@@ -131,7 +131,7 @@ def serialize_json(value: CreateImagePipelineRequest) -> dict:
         import capo_imagebuilder.types.image_scanning_configuration
 
         out["imageScanningConfiguration"] = (
-            capo_imagebuilder.types.image_scanning_configuration.serialize_json(
+            capo_imagebuilder.types.image_scanning_configuration._serialize_json(
                 value["image_scanning_configuration"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_json(value: CreateImagePipelineRequest) -> dict:
         import capo_imagebuilder.types.workflow_configuration_list
 
         out["workflows"] = (
-            capo_imagebuilder.types.workflow_configuration_list.serialize_json(
+            capo_imagebuilder.types.workflow_configuration_list._serialize_json(
                 value["workflows"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_json(value: CreateImagePipelineRequest) -> dict:
         import capo_imagebuilder.types.pipeline_logging_configuration
 
         out["loggingConfiguration"] = (
-            capo_imagebuilder.types.pipeline_logging_configuration.serialize_json(
+            capo_imagebuilder.types.pipeline_logging_configuration._serialize_json(
                 value["logging_configuration"]
             )
         )

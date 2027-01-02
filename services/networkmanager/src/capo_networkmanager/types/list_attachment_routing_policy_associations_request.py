@@ -23,6 +23,6 @@ class ListAttachmentRoutingPolicyAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAttachmentRoutingPolicyAssociationsRequest) -> dict:
+def _serialize_json(value: ListAttachmentRoutingPolicyAssociationsRequest) -> dict:
     out: dict = {}
     return out

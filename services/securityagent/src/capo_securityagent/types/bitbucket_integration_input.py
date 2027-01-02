@@ -25,7 +25,7 @@ class BitbucketIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BitbucketIntegrationInput) -> dict:
+def _serialize_json(value: BitbucketIntegrationInput) -> dict:
     out: dict = {}
     out["installationId"] = value["installation_id"]
     out["workspace"] = value["workspace"]

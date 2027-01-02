@@ -26,13 +26,15 @@ class ListControlOperationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListControlOperationsInput) -> dict:
+def _serialize_json(value: ListControlOperationsInput) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_controltower.types.control_operation_filter
 
-        out["filter"] = capo_controltower.types.control_operation_filter.serialize_json(
-            value["filter"]
+        out["filter"] = (
+            capo_controltower.types.control_operation_filter._serialize_json(
+                value["filter"]
+            )
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]

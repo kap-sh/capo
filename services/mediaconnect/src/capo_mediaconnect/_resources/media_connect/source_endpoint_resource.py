@@ -95,7 +95,7 @@ class SourceEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterSourceEndpoint")
         )
         input_: capo_mediaconnect.types.register_source_endpoint_request.RegisterSourceEndpointRequest = {
@@ -156,7 +156,7 @@ class SourceEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSourceEndpoint")
         )
         input_: capo_mediaconnect.types.get_source_endpoint_request.GetSourceEndpointRequest = {
@@ -213,7 +213,7 @@ class SourceEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSourceEndpoint")
         )
         input_: capo_mediaconnect.types.update_source_endpoint_request.UpdateSourceEndpointRequest = {
@@ -268,7 +268,7 @@ class SourceEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterSourceEndpoint")
         )
         input_: capo_mediaconnect.types.deregister_source_endpoint_request.DeregisterSourceEndpointRequest = {
@@ -323,7 +323,7 @@ class SourceEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSourceEndpoints")
         )
         input_: capo_mediaconnect.types.list_source_endpoints_request.ListSourceEndpointsRequest = {}
@@ -376,7 +376,7 @@ class SourceEndpointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetSourceEndpoint")
         )
         input_: capo_mediaconnect.types.batch_get_source_endpoint_request.BatchGetSourceEndpointRequest = {
@@ -443,7 +443,7 @@ class AsyncSourceEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterSourceEndpoint")
         )
         input_: capo_mediaconnect.types.register_source_endpoint_request.RegisterSourceEndpointRequest = {
@@ -505,7 +505,7 @@ class AsyncSourceEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSourceEndpoint")
         )
         input_: capo_mediaconnect.types.get_source_endpoint_request.GetSourceEndpointRequest = {
@@ -563,7 +563,7 @@ class AsyncSourceEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSourceEndpoint")
         )
         input_: capo_mediaconnect.types.update_source_endpoint_request.UpdateSourceEndpointRequest = {
@@ -619,7 +619,7 @@ class AsyncSourceEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterSourceEndpoint")
         )
         input_: capo_mediaconnect.types.deregister_source_endpoint_request.DeregisterSourceEndpointRequest = {
@@ -675,7 +675,7 @@ class AsyncSourceEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSourceEndpoints")
         )
         input_: capo_mediaconnect.types.list_source_endpoints_request.ListSourceEndpointsRequest = {}
@@ -729,7 +729,7 @@ class AsyncSourceEndpointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetSourceEndpoint")
         )
         input_: capo_mediaconnect.types.batch_get_source_endpoint_request.BatchGetSourceEndpointRequest = {

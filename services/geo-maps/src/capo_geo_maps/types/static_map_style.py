@@ -9,5 +9,5 @@ StaticMapStyle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticMapStyle) -> str:
+def _serialize_json(value: StaticMapStyle) -> str:
     return value

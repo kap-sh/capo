@@ -15,12 +15,12 @@ class UpdateCampaignCommunicationLimitsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCampaignCommunicationLimitsRequest) -> dict:
+def _serialize_json(value: UpdateCampaignCommunicationLimitsRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.communication_limits_config
 
     out["communicationLimitsOverride"] = (
-        capo_connectcampaignsv2.types.communication_limits_config.serialize_json(
+        capo_connectcampaignsv2.types.communication_limits_config._serialize_json(
             value["communication_limits_override"]
         )
     )

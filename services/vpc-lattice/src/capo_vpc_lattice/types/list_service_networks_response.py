@@ -17,12 +17,12 @@ class ListServiceNetworksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListServiceNetworksResponse:
+def _deserialize_json(data: dict) -> ListServiceNetworksResponse:
     out: ListServiceNetworksResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_vpc_lattice.types.service_network_list
 
-        out["items"] = capo_vpc_lattice.types.service_network_list.deserialize_json(
+        out["items"] = capo_vpc_lattice.types.service_network_list._deserialize_json(
             data["items"]
         )
     else:

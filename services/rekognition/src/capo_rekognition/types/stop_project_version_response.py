@@ -16,13 +16,13 @@ class StopProjectVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopProjectVersionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StopProjectVersionResponse:
     out: StopProjectVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_rekognition.types.project_version_status
 
         out["status"] = (
-            capo_rekognition.types.project_version_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.project_version_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

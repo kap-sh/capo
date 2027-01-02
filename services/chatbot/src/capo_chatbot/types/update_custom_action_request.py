@@ -27,12 +27,12 @@ class UpdateCustomActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCustomActionRequest) -> dict:
+def _serialize_json(value: UpdateCustomActionRequest) -> dict:
     out: dict = {}
     out["CustomActionArn"] = value["custom_action_arn"]
     import capo_chatbot.types.custom_action_definition
 
-    out["Definition"] = capo_chatbot.types.custom_action_definition.serialize_json(
+    out["Definition"] = capo_chatbot.types.custom_action_definition._serialize_json(
         value["definition"]
     )
     if "alias_name" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: UpdateCustomActionRequest) -> dict:
         import capo_chatbot.types.custom_action_attachment_list
 
         out["Attachments"] = (
-            capo_chatbot.types.custom_action_attachment_list.serialize_json(
+            capo_chatbot.types.custom_action_attachment_list._serialize_json(
                 value["attachments"]
             )
         )

@@ -13,7 +13,7 @@ AddressRoleMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddressRoleMap:
+def _deserialize_json(data: dict) -> AddressRoleMap:
     out: AddressRoleMap = {}
     for key, value in data.items():
         import capo_taxsettings.types.address_role_type
@@ -22,7 +22,7 @@ def deserialize_json(data: dict) -> AddressRoleMap:
             continue
         import capo_taxsettings.types.jurisdiction
 
-        out[capo_taxsettings.types.address_role_type.deserialize_json(key)] = (
-            capo_taxsettings.types.jurisdiction.deserialize_json(value)
+        out[capo_taxsettings.types.address_role_type._deserialize_json(key)] = (
+            capo_taxsettings.types.jurisdiction._deserialize_json(value)
         )
     return out

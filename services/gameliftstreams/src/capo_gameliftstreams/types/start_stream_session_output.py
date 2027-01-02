@@ -111,7 +111,7 @@ class StartStreamSessionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartStreamSessionOutput:
+def _deserialize_json(data: dict) -> StartStreamSessionOutput:
     out: StartStreamSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types.stream_session_status
 
         out["status"] = (
-            capo_gameliftstreams.types.stream_session_status.deserialize_json(
+            capo_gameliftstreams.types.stream_session_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -133,14 +133,14 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types.stream_session_status_reason
 
         out["status_reason"] = (
-            capo_gameliftstreams.types.stream_session_status_reason.deserialize_json(
+            capo_gameliftstreams.types.stream_session_status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )
     if data.get("Protocol") is not None:
         import capo_gameliftstreams.types.protocol
 
-        out["protocol"] = capo_gameliftstreams.types.protocol.deserialize_json(
+        out["protocol"] = capo_gameliftstreams.types.protocol._deserialize_json(
             data["Protocol"]
         )
     if data.get("Location") is not None:
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types.game_launch_arg_list
 
         out["additional_launch_args"] = (
-            capo_gameliftstreams.types.game_launch_arg_list.deserialize_json(
+            capo_gameliftstreams.types.game_launch_arg_list._deserialize_json(
                 data["AdditionalLaunchArgs"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types.environment_variables
 
         out["additional_environment_variables"] = (
-            capo_gameliftstreams.types.environment_variables.deserialize_json(
+            capo_gameliftstreams.types.environment_variables._deserialize_json(
                 data["AdditionalEnvironmentVariables"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types.performance_stats_configuration
 
         out["performance_stats_configuration"] = (
-            capo_gameliftstreams.types.performance_stats_configuration.deserialize_json(
+            capo_gameliftstreams.types.performance_stats_configuration._deserialize_json(
                 data["PerformanceStatsConfiguration"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -203,7 +203,7 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types.export_files_metadata
 
         out["export_files_metadata"] = (
-            capo_gameliftstreams.types.export_files_metadata.deserialize_json(
+            capo_gameliftstreams.types.export_files_metadata._deserialize_json(
                 data["ExportFilesMetadata"]
             )
         )
@@ -213,7 +213,7 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types.display_configuration
 
         out["display_configuration"] = (
-            capo_gameliftstreams.types.display_configuration.deserialize_json(
+            capo_gameliftstreams.types.display_configuration._deserialize_json(
                 data["DisplayConfiguration"]
             )
         )
@@ -221,7 +221,7 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["application_started_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["ApplicationStartedAt"]
             )
         )
@@ -229,7 +229,7 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["streaming_started_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["StreamingStartedAt"]
             )
         )
@@ -237,14 +237,14 @@ def deserialize_json(data: dict) -> StartStreamSessionOutput:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["streaming_ended_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["StreamingEndedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartStreamSessionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: StartStreamSessionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "signal_request" in value:
         out["signal_request"] = "*** Sensitive Data Redacted ***"

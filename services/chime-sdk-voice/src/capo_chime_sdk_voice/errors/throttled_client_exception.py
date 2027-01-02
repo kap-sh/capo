@@ -18,12 +18,12 @@ class ThrottledClientException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThrottledClientException_:
+def _deserialize_json(data: dict) -> ThrottledClientException_:
     out: ThrottledClientException_ = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_chime_sdk_voice.types.error_code
 
-        out["code"] = capo_chime_sdk_voice.types.error_code.deserialize_json(
+        out["code"] = capo_chime_sdk_voice.types.error_code._deserialize_json(
             data["Code"]
         )
     if data.get("Message") is not None:
@@ -54,7 +54,7 @@ class ThrottledClientException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ThrottledClientException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

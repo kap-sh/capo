@@ -11,13 +11,13 @@ MessageAttributeStringValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageAttributeStringValues) -> list:
+def _serialize_json(value: MessageAttributeStringValues) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> MessageAttributeStringValues:
+def _deserialize_json(data: list) -> MessageAttributeStringValues:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: MessageAttributeStringValues) -> list[Any]:
+def _redact_sensitive(value: MessageAttributeStringValues) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

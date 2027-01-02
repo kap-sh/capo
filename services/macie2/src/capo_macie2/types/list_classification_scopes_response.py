@@ -19,13 +19,13 @@ class ListClassificationScopesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListClassificationScopesResponse:
+def _deserialize_json(data: dict) -> ListClassificationScopesResponse:
     out: ListClassificationScopesResponse = {}  # type: ignore[typeddict-item]
     if data.get("classificationScopes") is not None:
         import capo_macie2.types.__list_of_classification_scope_summary
 
         out["classification_scopes"] = (
-            capo_macie2.types.__list_of_classification_scope_summary.deserialize_json(
+            capo_macie2.types.__list_of_classification_scope_summary._deserialize_json(
                 data["classificationScopes"]
             )
         )

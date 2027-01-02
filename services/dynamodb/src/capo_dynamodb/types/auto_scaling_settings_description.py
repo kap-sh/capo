@@ -33,7 +33,7 @@ class AutoScalingSettingsDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutoScalingSettingsDescription:
+def _deserialize_aws_json_1_0(data: dict) -> AutoScalingSettingsDescription:
     out: AutoScalingSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("MinimumUnits") is not None:
         out["minimum_units"] = data["MinimumUnits"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingSettingsDescription:
         import capo_dynamodb.types.auto_scaling_policy_description_list
 
         out["scaling_policies"] = (
-            capo_dynamodb.types.auto_scaling_policy_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_policy_description_list._deserialize_aws_json_1_0(
                 data["ScalingPolicies"]
             )
         )

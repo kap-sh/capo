@@ -18,12 +18,12 @@ class CdnAuthConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CdnAuthConfiguration) -> dict:
+def _serialize_json(value: CdnAuthConfiguration) -> dict:
     out: dict = {}
     import capo_mediapackagev2.types.cdn_identifier_secret_arns
 
     out["CdnIdentifierSecretArns"] = (
-        capo_mediapackagev2.types.cdn_identifier_secret_arns.serialize_json(
+        capo_mediapackagev2.types.cdn_identifier_secret_arns._serialize_json(
             value["cdn_identifier_secret_arns"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_json(value: CdnAuthConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CdnAuthConfiguration:
+def _deserialize_json(data: dict) -> CdnAuthConfiguration:
     out: CdnAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CdnIdentifierSecretArns") is not None:
         import capo_mediapackagev2.types.cdn_identifier_secret_arns
 
         out["cdn_identifier_secret_arns"] = (
-            capo_mediapackagev2.types.cdn_identifier_secret_arns.deserialize_json(
+            capo_mediapackagev2.types.cdn_identifier_secret_arns._deserialize_json(
                 data["CdnIdentifierSecretArns"]
             )
         )

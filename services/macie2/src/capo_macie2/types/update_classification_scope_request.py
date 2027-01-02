@@ -19,12 +19,12 @@ class UpdateClassificationScopeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClassificationScopeRequest) -> dict:
+def _serialize_json(value: UpdateClassificationScopeRequest) -> dict:
     out: dict = {}
     if "s3" in value:
         import capo_macie2.types.s3_classification_scope_update
 
-        out["s3"] = capo_macie2.types.s3_classification_scope_update.serialize_json(
+        out["s3"] = capo_macie2.types.s3_classification_scope_update._serialize_json(
             value["s3"]
         )
     return out

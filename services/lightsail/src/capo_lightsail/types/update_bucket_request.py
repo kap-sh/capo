@@ -33,13 +33,13 @@ class UpdateBucketRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateBucketRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateBucketRequest) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     if "access_rules" in value:
         import capo_lightsail.types.access_rules
 
-        out["accessRules"] = capo_lightsail.types.access_rules.serialize_aws_json_1_1(
+        out["accessRules"] = capo_lightsail.types.access_rules._serialize_aws_json_1_1(
             value["access_rules"]
         )
     if "versioning" in value:
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: UpdateBucketRequest) -> dict:
         import capo_lightsail.types.partner_id_list
 
         out["readonlyAccessAccounts"] = (
-            capo_lightsail.types.partner_id_list.serialize_aws_json_1_1(
+            capo_lightsail.types.partner_id_list._serialize_aws_json_1_1(
                 value["readonly_access_accounts"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_aws_json_1_1(value: UpdateBucketRequest) -> dict:
         import capo_lightsail.types.bucket_access_log_config
 
         out["accessLogConfig"] = (
-            capo_lightsail.types.bucket_access_log_config.serialize_aws_json_1_1(
+            capo_lightsail.types.bucket_access_log_config._serialize_aws_json_1_1(
                 value["access_log_config"]
             )
         )
     if "cors" in value:
         import capo_lightsail.types.bucket_cors_config
 
-        out["cors"] = capo_lightsail.types.bucket_cors_config.serialize_aws_json_1_1(
+        out["cors"] = capo_lightsail.types.bucket_cors_config._serialize_aws_json_1_1(
             value["cors"]
         )
     return out

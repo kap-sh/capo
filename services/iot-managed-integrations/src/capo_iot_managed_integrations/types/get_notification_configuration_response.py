@@ -32,13 +32,13 @@ class GetNotificationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNotificationConfigurationResponse:
+def _deserialize_json(data: dict) -> GetNotificationConfigurationResponse:
     out: GetNotificationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventType") is not None:
         import capo_iot_managed_integrations.types.event_type
 
         out["event_type"] = (
-            capo_iot_managed_integrations.types.event_type.deserialize_json(
+            capo_iot_managed_integrations.types.event_type._deserialize_json(
                 data["EventType"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetNotificationConfigurationResponse:
         import capo_iot_managed_integrations.types.notification_configuration_created_at
 
         out["created_at"] = (
-            capo_iot_managed_integrations.types.notification_configuration_created_at.deserialize_json(
+            capo_iot_managed_integrations.types.notification_configuration_created_at._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> GetNotificationConfigurationResponse:
         import capo_iot_managed_integrations.types.notification_configuration_updated_at
 
         out["updated_at"] = (
-            capo_iot_managed_integrations.types.notification_configuration_updated_at.deserialize_json(
+            capo_iot_managed_integrations.types.notification_configuration_updated_at._deserialize_json(
                 data["UpdatedAt"]
             )
         )
     if data.get("Tags") is not None:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
+        out["tags"] = capo_iot_managed_integrations.types.tags_map._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: GetNotificationConfigurationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetNotificationConfigurationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

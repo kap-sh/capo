@@ -11,9 +11,9 @@ TsPtsOffset: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TsPtsOffset) -> str:
+def _serialize_json(value: TsPtsOffset) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TsPtsOffset:
+def _deserialize_json(data: str) -> TsPtsOffset:
     return cast(TsPtsOffset, data)

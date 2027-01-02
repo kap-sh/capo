@@ -18,7 +18,7 @@ class DeleteMultiRegionAccessPointResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteMultiRegionAccessPointResult:
+def _deserialize_xml(el: Element) -> DeleteMultiRegionAccessPointResult:
     out: DeleteMultiRegionAccessPointResult = {}  # type: ignore[typeddict-item]
     child_request_token_arn = el.find("RequestTokenARN")
     if child_request_token_arn is not None:

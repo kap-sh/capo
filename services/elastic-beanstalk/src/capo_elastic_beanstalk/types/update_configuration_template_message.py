@@ -30,7 +30,7 @@ class UpdateConfigurationTemplateMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateConfigurationTemplateMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -41,12 +41,12 @@ def serialize_query(
     if "option_settings" in value:
         import capo_elastic_beanstalk.types.configuration_option_settings_list
 
-        capo_elastic_beanstalk.types.configuration_option_settings_list.serialize_query(
+        capo_elastic_beanstalk.types.configuration_option_settings_list._serialize_query(
             value["option_settings"], pairs, f"{key_prefix}OptionSettings"
         )
     if "options_to_remove" in value:
         import capo_elastic_beanstalk.types.options_specifier_list
 
-        capo_elastic_beanstalk.types.options_specifier_list.serialize_query(
+        capo_elastic_beanstalk.types.options_specifier_list._serialize_query(
             value["options_to_remove"], pairs, f"{key_prefix}OptionsToRemove"
         )

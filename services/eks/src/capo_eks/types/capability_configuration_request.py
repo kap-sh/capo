@@ -17,16 +17,16 @@ class CapabilityConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityConfigurationRequest) -> dict:
+def _serialize_json(value: CapabilityConfigurationRequest) -> dict:
     out: dict = {}
     if "argo_cd" in value:
         import capo_eks.types.argo_cd_config_request
 
-        out["argoCd"] = capo_eks.types.argo_cd_config_request.serialize_json(
+        out["argoCd"] = capo_eks.types.argo_cd_config_request._serialize_json(
             value["argo_cd"]
         )
     if "ack" in value:
         import capo_eks.types.ack_config_request
 
-        out["ack"] = capo_eks.types.ack_config_request.serialize_json(value["ack"])
+        out["ack"] = capo_eks.types.ack_config_request._serialize_json(value["ack"])
     return out

@@ -19,7 +19,7 @@ class EventActorReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventActorReference:
+def _deserialize_aws_json_1_1(data: dict) -> EventActorReference:
     out: EventActorReference = {}  # type: ignore[typeddict-item]
     if data.get("EventActorId") is not None:
         out["event_actor_id"] = data["EventActorId"]

@@ -29,7 +29,7 @@ class AnalysisAclRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AnalysisAclRule:
+def _deserialize_ec2_query(el: Element) -> AnalysisAclRule:
     out: AnalysisAclRule = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("cidr")
     if child_cidr is not None:
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> AnalysisAclRule:
     if child_port_range is not None:
         import capo_ec2.types.port_range
 
-        out["port_range"] = capo_ec2.types.port_range.deserialize_ec2_query(
+        out["port_range"] = capo_ec2.types.port_range._deserialize_ec2_query(
             child_port_range
         )
     child_protocol = el.find("protocol")

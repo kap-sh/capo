@@ -19,13 +19,13 @@ class DnsRecordCreationState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DnsRecordCreationState:
+def _deserialize_aws_json_1_1(data: dict) -> DnsRecordCreationState:
     out: DnsRecordCreationState = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_lightsail.types.dns_record_creation_state_code
 
         out["code"] = (
-            capo_lightsail.types.dns_record_creation_state_code.deserialize_aws_json_1_1(
+            capo_lightsail.types.dns_record_creation_state_code._deserialize_aws_json_1_1(
                 data["code"]
             )
         )

@@ -28,7 +28,7 @@ SystemPromptConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemPromptConfig) -> dict:
+def _serialize_json(value: SystemPromptConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SystemPromptConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: SystemPromptConfig) -> dict:
         import capo_bedrock_agentcore.types.system_prompt_configuration_bundle
 
         return {
-            "configurationBundle": capo_bedrock_agentcore.types.system_prompt_configuration_bundle.serialize_json(
+            "configurationBundle": capo_bedrock_agentcore.types.system_prompt_configuration_bundle._serialize_json(
                 value["configurationBundle"]
             )
         }
@@ -47,14 +47,14 @@ def serialize_json(value: SystemPromptConfig) -> dict:
         raise SerializationError("SystemPromptConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> SystemPromptConfig:
+def _deserialize_json(data: dict) -> SystemPromptConfig:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("configurationBundle") is not None:
         import capo_bedrock_agentcore.types.system_prompt_configuration_bundle
 
         return {
-            "configurationBundle": capo_bedrock_agentcore.types.system_prompt_configuration_bundle.deserialize_json(
+            "configurationBundle": capo_bedrock_agentcore.types.system_prompt_configuration_bundle._deserialize_json(
                 data["configurationBundle"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> SystemPromptConfig:
         raise DeserializationError("SystemPromptConfig: no recognized variant key")
 
 
-def redact_sensitive(value: SystemPromptConfig) -> dict[str, Any]:
+def _redact_sensitive(value: SystemPromptConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

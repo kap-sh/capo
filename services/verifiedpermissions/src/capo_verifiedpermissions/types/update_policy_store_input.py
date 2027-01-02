@@ -29,13 +29,13 @@ class UpdatePolicyStoreInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdatePolicyStoreInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdatePolicyStoreInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     import capo_verifiedpermissions.types.validation_settings
 
     out["validationSettings"] = (
-        capo_verifiedpermissions.types.validation_settings.serialize_aws_json_1_0(
+        capo_verifiedpermissions.types.validation_settings._serialize_aws_json_1_0(
             value["validation_settings"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: UpdatePolicyStoreInput) -> dict:
         import capo_verifiedpermissions.types.deletion_protection
 
         out["deletionProtection"] = (
-            capo_verifiedpermissions.types.deletion_protection.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.deletion_protection._serialize_aws_json_1_0(
                 value["deletion_protection"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: UpdatePolicyStoreInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdatePolicyStoreInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePolicyStoreInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

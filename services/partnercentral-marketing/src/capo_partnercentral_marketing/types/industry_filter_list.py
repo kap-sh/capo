@@ -11,10 +11,10 @@ IndustryFilterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IndustryFilterList) -> list:
+def _serialize_cbor(value: IndustryFilterList) -> list:
     import capo_partnercentral_marketing.types.industry
 
     out: list = []
     for item in value:
-        out.append(capo_partnercentral_marketing.types.industry.serialize_cbor(item))
+        out.append(capo_partnercentral_marketing.types.industry._serialize_cbor(item))
     return out

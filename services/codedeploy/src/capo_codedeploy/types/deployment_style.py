@@ -19,13 +19,13 @@ class DeploymentStyle(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentStyle) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentStyle) -> dict:
     out: dict = {}
     if "deployment_type" in value:
         import capo_codedeploy.types.deployment_type
 
         out["deploymentType"] = (
-            capo_codedeploy.types.deployment_type.serialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_type._serialize_aws_json_1_1(
                 value["deployment_type"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_1(value: DeploymentStyle) -> dict:
         import capo_codedeploy.types.deployment_option
 
         out["deploymentOption"] = (
-            capo_codedeploy.types.deployment_option.serialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_option._serialize_aws_json_1_1(
                 value["deployment_option"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentStyle:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentStyle:
     out: DeploymentStyle = {}  # type: ignore[typeddict-item]
     if data.get("deploymentType") is not None:
         import capo_codedeploy.types.deployment_type
 
         out["deployment_type"] = (
-            capo_codedeploy.types.deployment_type.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_type._deserialize_aws_json_1_1(
                 data["deploymentType"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentStyle:
         import capo_codedeploy.types.deployment_option
 
         out["deployment_option"] = (
-            capo_codedeploy.types.deployment_option.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_option._deserialize_aws_json_1_1(
                 data["deploymentOption"]
             )
         )
@@ -62,38 +62,40 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentStyle:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentStyle) -> dict:
+def _serialize_cbor(value: DeploymentStyle) -> dict:
     out: dict = {}
     if "deployment_type" in value:
         import capo_codedeploy.types.deployment_type
 
-        out["deploymentType"] = capo_codedeploy.types.deployment_type.serialize_cbor(
+        out["deploymentType"] = capo_codedeploy.types.deployment_type._serialize_cbor(
             value["deployment_type"]
         )
     if "deployment_option" in value:
         import capo_codedeploy.types.deployment_option
 
         out["deploymentOption"] = (
-            capo_codedeploy.types.deployment_option.serialize_cbor(
+            capo_codedeploy.types.deployment_option._serialize_cbor(
                 value["deployment_option"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> DeploymentStyle:
+def _deserialize_cbor(data: dict) -> DeploymentStyle:
     out: DeploymentStyle = {}  # type: ignore[typeddict-item]
     if data.get("deploymentType") is not None:
         import capo_codedeploy.types.deployment_type
 
-        out["deployment_type"] = capo_codedeploy.types.deployment_type.deserialize_cbor(
-            data["deploymentType"]
+        out["deployment_type"] = (
+            capo_codedeploy.types.deployment_type._deserialize_cbor(
+                data["deploymentType"]
+            )
         )
     if data.get("deploymentOption") is not None:
         import capo_codedeploy.types.deployment_option
 
         out["deployment_option"] = (
-            capo_codedeploy.types.deployment_option.deserialize_cbor(
+            capo_codedeploy.types.deployment_option._deserialize_cbor(
                 data["deploymentOption"]
             )
         )

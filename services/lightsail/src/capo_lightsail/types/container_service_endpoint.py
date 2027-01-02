@@ -22,7 +22,7 @@ class ContainerServiceEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerServiceEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerServiceEndpoint:
     out: ContainerServiceEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("containerName") is not None:
         out["container_name"] = data["containerName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerServiceEndpoint:
         import capo_lightsail.types.container_service_health_check_config
 
         out["health_check"] = (
-            capo_lightsail.types.container_service_health_check_config.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_health_check_config._deserialize_aws_json_1_1(
                 data["healthCheck"]
             )
         )

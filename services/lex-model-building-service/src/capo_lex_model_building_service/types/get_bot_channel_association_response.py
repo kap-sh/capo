@@ -48,7 +48,7 @@ class GetBotChannelAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBotChannelAssociationResponse:
+def _deserialize_json(data: dict) -> GetBotChannelAssociationResponse:
     out: GetBotChannelAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetBotChannelAssociationResponse:
         import capo_lex_model_building_service.types.timestamp
 
         out["created_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetBotChannelAssociationResponse:
         import capo_lex_model_building_service.types.channel_type
 
         out["type"] = (
-            capo_lex_model_building_service.types.channel_type.deserialize_json(
+            capo_lex_model_building_service.types.channel_type._deserialize_json(
                 data["type"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> GetBotChannelAssociationResponse:
         import capo_lex_model_building_service.types.channel_configuration_map
 
         out["bot_configuration"] = (
-            capo_lex_model_building_service.types.channel_configuration_map.deserialize_json(
+            capo_lex_model_building_service.types.channel_configuration_map._deserialize_json(
                 data["botConfiguration"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> GetBotChannelAssociationResponse:
         import capo_lex_model_building_service.types.channel_status
 
         out["status"] = (
-            capo_lex_model_building_service.types.channel_status.deserialize_json(
+            capo_lex_model_building_service.types.channel_status._deserialize_json(
                 data["status"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> GetBotChannelAssociationResponse:
     return out
 
 
-def redact_sensitive(value: GetBotChannelAssociationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetBotChannelAssociationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bot_configuration" in value:
         out["bot_configuration"] = "*** Sensitive Data Redacted ***"

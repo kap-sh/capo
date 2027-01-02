@@ -11,7 +11,7 @@ RelationalDatabaseSnapshotList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RelationalDatabaseSnapshotList:
+def _deserialize_aws_json_1_1(data: list) -> RelationalDatabaseSnapshotList:
     import capo_lightsail.types.relational_database_snapshot
 
     out: RelationalDatabaseSnapshotList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RelationalDatabaseSnapshotList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.relational_database_snapshot.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_snapshot._deserialize_aws_json_1_1(
                 item
             )
         )

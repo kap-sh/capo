@@ -31,7 +31,7 @@ class Container(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Container:
+def _deserialize_aws_json_1_1(data: dict) -> Container:
     out: Container = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:
         out["endpoint"] = data["Endpoint"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> Container:
         import capo_mediastore.types.time_stamp
 
         out["creation_time"] = (
-            capo_mediastore.types.time_stamp.deserialize_aws_json_1_1(
+            capo_mediastore.types.time_stamp._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -50,8 +50,10 @@ def deserialize_aws_json_1_1(data: dict) -> Container:
     if data.get("Status") is not None:
         import capo_mediastore.types.container_status
 
-        out["status"] = capo_mediastore.types.container_status.deserialize_aws_json_1_1(
-            data["Status"]
+        out["status"] = (
+            capo_mediastore.types.container_status._deserialize_aws_json_1_1(
+                data["Status"]
+            )
         )
     if data.get("AccessLoggingEnabled") is not None:
         out["access_logging_enabled"] = data["AccessLoggingEnabled"]

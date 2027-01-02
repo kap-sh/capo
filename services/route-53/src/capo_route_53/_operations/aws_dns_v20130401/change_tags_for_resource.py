@@ -47,27 +47,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHealthCheck":
-            raise capo_route_53.errors.no_such_health_check.NoSuchHealthCheck.from_xml(
+            raise capo_route_53.errors.no_such_health_check.NoSuchHealthCheck._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHealthCheckSource":
-            raise capo_route_53.errors.no_such_health_check_source.NoSuchHealthCheckSource.from_xml(
+            raise capo_route_53.errors.no_such_health_check_source.NoSuchHealthCheckSource._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case "PriorRequestNotComplete":
-            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete.from_xml(
+            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete._from_xml(
                 error_el, message, response=response
             )
         case "ThrottlingException":
-            raise capo_route_53.errors.throttling_exception.ThrottlingException.from_xml(
+            raise capo_route_53.errors.throttling_exception.ThrottlingException._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -138,7 +138,7 @@ def build_request(
     url = url.replace(
         "{ResourceType}",
         quote(
-            capo_route_53.types.tag_resource_type.to_xml_text(input_["resource_type"]),
+            capo_route_53.types.tag_resource_type._to_xml_text(input_["resource_type"]),
             safe="",
         ),
     )
@@ -150,9 +150,9 @@ def build_request(
 
     root = Element("ChangeTagsForResourceRequest")
     if "add_tags" in input_:
-        capo_route_53.types.tag_list.serialize_xml(input_["add_tags"], root, "AddTags")
+        capo_route_53.types.tag_list._serialize_xml(input_["add_tags"], root, "AddTags")
     if "remove_tag_keys" in input_:
-        capo_route_53.types.tag_key_list.serialize_xml(
+        capo_route_53.types.tag_key_list._serialize_xml(
             input_["remove_tag_keys"], root, "RemoveTagKeys"
         )
     body: bytes | None = tostring(root)

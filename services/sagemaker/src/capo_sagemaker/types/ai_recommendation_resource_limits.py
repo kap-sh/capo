@@ -16,26 +16,26 @@ class AIRecommendationResourceLimits(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationResourceLimits) -> dict:
+def _serialize_aws_json_1_1(value: AIRecommendationResourceLimits) -> dict:
     out: dict = {}
     if "accelerator_limits" in value:
         import capo_sagemaker.types.ai_recommendation_accelerator_limit_list
 
         out["AcceleratorLimits"] = (
-            capo_sagemaker.types.ai_recommendation_accelerator_limit_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_accelerator_limit_list._serialize_aws_json_1_1(
                 value["accelerator_limits"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationResourceLimits:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationResourceLimits:
     out: AIRecommendationResourceLimits = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorLimits") is not None:
         import capo_sagemaker.types.ai_recommendation_accelerator_limit_list
 
         out["accelerator_limits"] = (
-            capo_sagemaker.types.ai_recommendation_accelerator_limit_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_accelerator_limit_list._deserialize_aws_json_1_1(
                 data["AcceleratorLimits"]
             )
         )

@@ -16,5 +16,5 @@ RouteFerryNoticeCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteFerryNoticeCode:
+def _deserialize_json(data: str) -> RouteFerryNoticeCode:
     return cast(RouteFerryNoticeCode, data)

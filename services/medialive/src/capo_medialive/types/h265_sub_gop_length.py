@@ -10,9 +10,9 @@ H265SubGopLength: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265SubGopLength) -> str:
+def _serialize_json(value: H265SubGopLength) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265SubGopLength:
+def _deserialize_json(data: str) -> H265SubGopLength:
     return cast(H265SubGopLength, data)

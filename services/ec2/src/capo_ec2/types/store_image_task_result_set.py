@@ -13,19 +13,19 @@ StoreImageTaskResultSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> StoreImageTaskResultSet:
+def _deserialize_ec2_query(el: Element) -> StoreImageTaskResultSet:
     import capo_ec2.types.store_image_task_result
 
     out: StoreImageTaskResultSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.store_image_task_result.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.store_image_task_result._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> StoreImageTaskResultSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> StoreImageTaskResultSet:
     import capo_ec2.types.store_image_task_result
 
     out: StoreImageTaskResultSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.store_image_task_result.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.store_image_task_result._deserialize_ec2_query(child))
     return out

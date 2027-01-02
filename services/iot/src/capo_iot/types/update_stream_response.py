@@ -23,7 +23,7 @@ class UpdateStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateStreamResponse:
+def _deserialize_json(data: dict) -> UpdateStreamResponse:
     out: UpdateStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("streamId") is not None:
         out["stream_id"] = data["streamId"]

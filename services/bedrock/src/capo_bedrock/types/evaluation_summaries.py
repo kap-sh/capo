@@ -11,12 +11,12 @@ EvaluationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluationSummaries:
+def _deserialize_json(data: list) -> EvaluationSummaries:
     import capo_bedrock.types.evaluation_summary
 
     out: EvaluationSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.evaluation_summary.deserialize_json(item))
+        out.append(capo_bedrock.types.evaluation_summary._deserialize_json(item))
     return out

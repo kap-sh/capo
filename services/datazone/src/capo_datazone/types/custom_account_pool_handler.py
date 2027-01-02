@@ -19,7 +19,7 @@ class CustomAccountPoolHandler(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomAccountPoolHandler) -> dict:
+def _serialize_json(value: CustomAccountPoolHandler) -> dict:
     out: dict = {}
     out["lambdaFunctionArn"] = value["lambda_function_arn"]
     if "lambda_execution_role_arn" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: CustomAccountPoolHandler) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomAccountPoolHandler:
+def _deserialize_json(data: dict) -> CustomAccountPoolHandler:
     out: CustomAccountPoolHandler = {}  # type: ignore[typeddict-item]
     if data.get("lambdaFunctionArn") is not None:
         out["lambda_function_arn"] = data["lambdaFunctionArn"]

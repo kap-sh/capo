@@ -9,5 +9,5 @@ EnableHybridValues: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnableHybridValues) -> str:
+def _serialize_aws_json_1_1(value: EnableHybridValues) -> str:
     return value

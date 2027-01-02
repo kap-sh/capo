@@ -24,7 +24,7 @@ class CaseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CaseEntry:
+def _deserialize_json(data: dict) -> CaseEntry:
     out: CaseEntry = {}  # type: ignore[typeddict-item]
     if data.get("CaseId") is not None:
         out["case_id"] = data["CaseId"]

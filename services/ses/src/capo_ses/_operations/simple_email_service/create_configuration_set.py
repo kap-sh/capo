@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ConfigurationSetAlreadyExists":
-            raise capo_ses.errors.configuration_set_already_exists_exception.ConfigurationSetAlreadyExistsException.from_query(
+            raise capo_ses.errors.configuration_set_already_exists_exception.ConfigurationSetAlreadyExistsException._from_query(
                 error_el, message, response=response
             )
         case "InvalidConfigurationSet":
-            raise capo_ses.errors.invalid_configuration_set_exception.InvalidConfigurationSetException.from_query(
+            raise capo_ses.errors.invalid_configuration_set_exception.InvalidConfigurationSetException._from_query(
                 error_el, message, response=response
             )
         case "LimitExceeded":
-            raise capo_ses.errors.limit_exceeded_exception.LimitExceededException.from_query(
+            raise capo_ses.errors.limit_exceeded_exception.LimitExceededException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateConfigurationSet"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.create_configuration_set_request.serialize_query(input_, pairs, "")
+    capo_ses.types.create_configuration_set_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

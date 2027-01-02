@@ -32,25 +32,25 @@ class DefaultPushNotificationMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultPushNotificationMessage) -> dict:
+def _serialize_json(value: DefaultPushNotificationMessage) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_pinpoint.types.action
 
-        out["Action"] = capo_pinpoint.types.action.serialize_json(value["action"])
+        out["Action"] = capo_pinpoint.types.action._serialize_json(value["action"])
     if "body" in value:
         out["Body"] = value["body"]
     if "data" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["Data"] = capo_pinpoint.types.map_of__string.serialize_json(value["data"])
+        out["Data"] = capo_pinpoint.types.map_of__string._serialize_json(value["data"])
     if "silent_push" in value:
         out["SilentPush"] = value["silent_push"]
     if "substitutions" in value:
         import capo_pinpoint.types.map_of_list_of__string
 
         out["Substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.serialize_json(
+            capo_pinpoint.types.map_of_list_of__string._serialize_json(
                 value["substitutions"]
             )
         )

@@ -11,20 +11,20 @@ ContentClassifiers: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContentClassifiers) -> list:
+def _serialize_aws_json_1_1(value: ContentClassifiers) -> list:
     import capo_textract.types.content_classifier
 
     out: list = []
     for item in value:
-        out.append(capo_textract.types.content_classifier.serialize_aws_json_1_1(item))
+        out.append(capo_textract.types.content_classifier._serialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContentClassifiers) -> list:
+def _serialize_cbor(value: ContentClassifiers) -> list:
     import capo_textract.types.content_classifier
 
     out: list = []
     for item in value:
-        out.append(capo_textract.types.content_classifier.serialize_cbor(item))
+        out.append(capo_textract.types.content_classifier._serialize_cbor(item))
     return out

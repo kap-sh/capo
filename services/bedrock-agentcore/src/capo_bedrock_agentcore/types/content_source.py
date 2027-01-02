@@ -19,7 +19,7 @@ ContentSource: TypeAlias = ContentSourceInlineMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentSource) -> dict:
+def _serialize_json(value: ContentSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContentSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ContentSource) -> dict:
         import capo_bedrock_agentcore.types.inline_memory_content
 
         return {
-            "inline": capo_bedrock_agentcore.types.inline_memory_content.serialize_json(
+            "inline": capo_bedrock_agentcore.types.inline_memory_content._serialize_json(
                 value["inline"]
             )
         }
@@ -36,13 +36,13 @@ def serialize_json(value: ContentSource) -> dict:
         raise SerializationError("ContentSource: no variant present")
 
 
-def redact_sensitive(value: ContentSource) -> dict[str, Any]:
+def _redact_sensitive(value: ContentSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline" in value:
         import capo_bedrock_agentcore.types.inline_memory_content
 
         out["inline"] = (
-            capo_bedrock_agentcore.types.inline_memory_content.redact_sensitive(
+            capo_bedrock_agentcore.types.inline_memory_content._redact_sensitive(
                 value["inline"]
             )
         )

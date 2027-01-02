@@ -11,25 +11,25 @@ ClusterList: TypeAlias = list["capo_redshift.types.cluster.Cluster"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterList:
+def _deserialize_query(el: Element) -> ClusterList:
     import capo_redshift.types.cluster
 
     out: ClusterList = []
     for child in el.findall("Cluster"):
-        out.append(capo_redshift.types.cluster.deserialize_query(child))
+        out.append(capo_redshift.types.cluster._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ClusterList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ClusterList:
     import capo_redshift.types.cluster
 
     out: ClusterList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.cluster.deserialize_query(child))
+        out.append(capo_redshift.types.cluster._deserialize_query(child))
     return out
 
 
-def redact_sensitive(value: ClusterList) -> list[Any]:
+def _redact_sensitive(value: ClusterList) -> list[Any]:
     import capo_redshift.types.cluster
 
-    return [capo_redshift.types.cluster.redact_sensitive(item) for item in value]
+    return [capo_redshift.types.cluster._redact_sensitive(item) for item in value]

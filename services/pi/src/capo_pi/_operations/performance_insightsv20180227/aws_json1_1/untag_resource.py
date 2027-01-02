@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceError":
-            raise capo_pi.errors.internal_service_error.InternalServiceError.from_aws_json_1_1(
+            raise capo_pi.errors.internal_service_error.InternalServiceError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_pi.errors.invalid_argument_exception.InvalidArgumentException.from_aws_json_1_1(
+            raise capo_pi.errors.invalid_argument_exception.InvalidArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_pi.errors.not_authorized_exception.NotAuthorizedException.from_aws_json_1_1(
+            raise capo_pi.errors.not_authorized_exception.NotAuthorizedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -107,7 +107,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "PerformanceInsightsv20180227.UntagResource"
     body: bytes | None = json.dumps(
-        capo_pi.types.untag_resource_request.serialize_aws_json_1_1(input_),
+        capo_pi.types.untag_resource_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

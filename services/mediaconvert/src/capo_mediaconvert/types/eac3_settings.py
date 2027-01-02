@@ -106,13 +106,13 @@ class Eac3Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3Settings) -> dict:
+def _serialize_json(value: Eac3Settings) -> dict:
     out: dict = {}
     if "attenuation_control" in value:
         import capo_mediaconvert.types.eac3_attenuation_control
 
         out["attenuationControl"] = (
-            capo_mediaconvert.types.eac3_attenuation_control.serialize_json(
+            capo_mediaconvert.types.eac3_attenuation_control._serialize_json(
                 value["attenuation_control"]
             )
         )
@@ -122,20 +122,20 @@ def serialize_json(value: Eac3Settings) -> dict:
         import capo_mediaconvert.types.eac3_bitstream_mode
 
         out["bitstreamMode"] = (
-            capo_mediaconvert.types.eac3_bitstream_mode.serialize_json(
+            capo_mediaconvert.types.eac3_bitstream_mode._serialize_json(
                 value["bitstream_mode"]
             )
         )
     if "coding_mode" in value:
         import capo_mediaconvert.types.eac3_coding_mode
 
-        out["codingMode"] = capo_mediaconvert.types.eac3_coding_mode.serialize_json(
+        out["codingMode"] = capo_mediaconvert.types.eac3_coding_mode._serialize_json(
             value["coding_mode"]
         )
     if "dc_filter" in value:
         import capo_mediaconvert.types.eac3_dc_filter
 
-        out["dcFilter"] = capo_mediaconvert.types.eac3_dc_filter.serialize_json(
+        out["dcFilter"] = capo_mediaconvert.types.eac3_dc_filter._serialize_json(
             value["dc_filter"]
         )
     if "dialnorm" in value:
@@ -144,7 +144,7 @@ def serialize_json(value: Eac3Settings) -> dict:
         import capo_mediaconvert.types.eac3_dynamic_range_compression_line
 
         out["dynamicRangeCompressionLine"] = (
-            capo_mediaconvert.types.eac3_dynamic_range_compression_line.serialize_json(
+            capo_mediaconvert.types.eac3_dynamic_range_compression_line._serialize_json(
                 value["dynamic_range_compression_line"]
             )
         )
@@ -152,20 +152,20 @@ def serialize_json(value: Eac3Settings) -> dict:
         import capo_mediaconvert.types.eac3_dynamic_range_compression_rf
 
         out["dynamicRangeCompressionRf"] = (
-            capo_mediaconvert.types.eac3_dynamic_range_compression_rf.serialize_json(
+            capo_mediaconvert.types.eac3_dynamic_range_compression_rf._serialize_json(
                 value["dynamic_range_compression_rf"]
             )
         )
     if "lfe_control" in value:
         import capo_mediaconvert.types.eac3_lfe_control
 
-        out["lfeControl"] = capo_mediaconvert.types.eac3_lfe_control.serialize_json(
+        out["lfeControl"] = capo_mediaconvert.types.eac3_lfe_control._serialize_json(
             value["lfe_control"]
         )
     if "lfe_filter" in value:
         import capo_mediaconvert.types.eac3_lfe_filter
 
-        out["lfeFilter"] = capo_mediaconvert.types.eac3_lfe_filter.serialize_json(
+        out["lfeFilter"] = capo_mediaconvert.types.eac3_lfe_filter._serialize_json(
             value["lfe_filter"]
         )
     if "lo_ro_center_mix_level" in value:
@@ -212,7 +212,7 @@ def serialize_json(value: Eac3Settings) -> dict:
         import capo_mediaconvert.types.eac3_metadata_control
 
         out["metadataControl"] = (
-            capo_mediaconvert.types.eac3_metadata_control.serialize_json(
+            capo_mediaconvert.types.eac3_metadata_control._serialize_json(
                 value["metadata_control"]
             )
         )
@@ -220,15 +220,17 @@ def serialize_json(value: Eac3Settings) -> dict:
         import capo_mediaconvert.types.eac3_passthrough_control
 
         out["passthroughControl"] = (
-            capo_mediaconvert.types.eac3_passthrough_control.serialize_json(
+            capo_mediaconvert.types.eac3_passthrough_control._serialize_json(
                 value["passthrough_control"]
             )
         )
     if "phase_control" in value:
         import capo_mediaconvert.types.eac3_phase_control
 
-        out["phaseControl"] = capo_mediaconvert.types.eac3_phase_control.serialize_json(
-            value["phase_control"]
+        out["phaseControl"] = (
+            capo_mediaconvert.types.eac3_phase_control._serialize_json(
+                value["phase_control"]
+            )
         )
     if "sample_rate" in value:
         out["sampleRate"] = value["sample_rate"]
@@ -236,7 +238,7 @@ def serialize_json(value: Eac3Settings) -> dict:
         import capo_mediaconvert.types.eac3_stereo_downmix
 
         out["stereoDownmix"] = (
-            capo_mediaconvert.types.eac3_stereo_downmix.serialize_json(
+            capo_mediaconvert.types.eac3_stereo_downmix._serialize_json(
                 value["stereo_downmix"]
             )
         )
@@ -244,26 +246,28 @@ def serialize_json(value: Eac3Settings) -> dict:
         import capo_mediaconvert.types.eac3_surround_ex_mode
 
         out["surroundExMode"] = (
-            capo_mediaconvert.types.eac3_surround_ex_mode.serialize_json(
+            capo_mediaconvert.types.eac3_surround_ex_mode._serialize_json(
                 value["surround_ex_mode"]
             )
         )
     if "surround_mode" in value:
         import capo_mediaconvert.types.eac3_surround_mode
 
-        out["surroundMode"] = capo_mediaconvert.types.eac3_surround_mode.serialize_json(
-            value["surround_mode"]
+        out["surroundMode"] = (
+            capo_mediaconvert.types.eac3_surround_mode._serialize_json(
+                value["surround_mode"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Eac3Settings:
+def _deserialize_json(data: dict) -> Eac3Settings:
     out: Eac3Settings = {}  # type: ignore[typeddict-item]
     if data.get("attenuationControl") is not None:
         import capo_mediaconvert.types.eac3_attenuation_control
 
         out["attenuation_control"] = (
-            capo_mediaconvert.types.eac3_attenuation_control.deserialize_json(
+            capo_mediaconvert.types.eac3_attenuation_control._deserialize_json(
                 data["attenuationControl"]
             )
         )
@@ -273,20 +277,20 @@ def deserialize_json(data: dict) -> Eac3Settings:
         import capo_mediaconvert.types.eac3_bitstream_mode
 
         out["bitstream_mode"] = (
-            capo_mediaconvert.types.eac3_bitstream_mode.deserialize_json(
+            capo_mediaconvert.types.eac3_bitstream_mode._deserialize_json(
                 data["bitstreamMode"]
             )
         )
     if data.get("codingMode") is not None:
         import capo_mediaconvert.types.eac3_coding_mode
 
-        out["coding_mode"] = capo_mediaconvert.types.eac3_coding_mode.deserialize_json(
+        out["coding_mode"] = capo_mediaconvert.types.eac3_coding_mode._deserialize_json(
             data["codingMode"]
         )
     if data.get("dcFilter") is not None:
         import capo_mediaconvert.types.eac3_dc_filter
 
-        out["dc_filter"] = capo_mediaconvert.types.eac3_dc_filter.deserialize_json(
+        out["dc_filter"] = capo_mediaconvert.types.eac3_dc_filter._deserialize_json(
             data["dcFilter"]
         )
     if data.get("dialnorm") is not None:
@@ -295,7 +299,7 @@ def deserialize_json(data: dict) -> Eac3Settings:
         import capo_mediaconvert.types.eac3_dynamic_range_compression_line
 
         out["dynamic_range_compression_line"] = (
-            capo_mediaconvert.types.eac3_dynamic_range_compression_line.deserialize_json(
+            capo_mediaconvert.types.eac3_dynamic_range_compression_line._deserialize_json(
                 data["dynamicRangeCompressionLine"]
             )
         )
@@ -303,20 +307,20 @@ def deserialize_json(data: dict) -> Eac3Settings:
         import capo_mediaconvert.types.eac3_dynamic_range_compression_rf
 
         out["dynamic_range_compression_rf"] = (
-            capo_mediaconvert.types.eac3_dynamic_range_compression_rf.deserialize_json(
+            capo_mediaconvert.types.eac3_dynamic_range_compression_rf._deserialize_json(
                 data["dynamicRangeCompressionRf"]
             )
         )
     if data.get("lfeControl") is not None:
         import capo_mediaconvert.types.eac3_lfe_control
 
-        out["lfe_control"] = capo_mediaconvert.types.eac3_lfe_control.deserialize_json(
+        out["lfe_control"] = capo_mediaconvert.types.eac3_lfe_control._deserialize_json(
             data["lfeControl"]
         )
     if data.get("lfeFilter") is not None:
         import capo_mediaconvert.types.eac3_lfe_filter
 
-        out["lfe_filter"] = capo_mediaconvert.types.eac3_lfe_filter.deserialize_json(
+        out["lfe_filter"] = capo_mediaconvert.types.eac3_lfe_filter._deserialize_json(
             data["lfeFilter"]
         )
     if data.get("loRoCenterMixLevel") is not None:
@@ -331,7 +335,7 @@ def deserialize_json(data: dict) -> Eac3Settings:
         import capo_mediaconvert.types.eac3_metadata_control
 
         out["metadata_control"] = (
-            capo_mediaconvert.types.eac3_metadata_control.deserialize_json(
+            capo_mediaconvert.types.eac3_metadata_control._deserialize_json(
                 data["metadataControl"]
             )
         )
@@ -339,7 +343,7 @@ def deserialize_json(data: dict) -> Eac3Settings:
         import capo_mediaconvert.types.eac3_passthrough_control
 
         out["passthrough_control"] = (
-            capo_mediaconvert.types.eac3_passthrough_control.deserialize_json(
+            capo_mediaconvert.types.eac3_passthrough_control._deserialize_json(
                 data["passthroughControl"]
             )
         )
@@ -347,7 +351,7 @@ def deserialize_json(data: dict) -> Eac3Settings:
         import capo_mediaconvert.types.eac3_phase_control
 
         out["phase_control"] = (
-            capo_mediaconvert.types.eac3_phase_control.deserialize_json(
+            capo_mediaconvert.types.eac3_phase_control._deserialize_json(
                 data["phaseControl"]
             )
         )
@@ -357,7 +361,7 @@ def deserialize_json(data: dict) -> Eac3Settings:
         import capo_mediaconvert.types.eac3_stereo_downmix
 
         out["stereo_downmix"] = (
-            capo_mediaconvert.types.eac3_stereo_downmix.deserialize_json(
+            capo_mediaconvert.types.eac3_stereo_downmix._deserialize_json(
                 data["stereoDownmix"]
             )
         )
@@ -365,7 +369,7 @@ def deserialize_json(data: dict) -> Eac3Settings:
         import capo_mediaconvert.types.eac3_surround_ex_mode
 
         out["surround_ex_mode"] = (
-            capo_mediaconvert.types.eac3_surround_ex_mode.deserialize_json(
+            capo_mediaconvert.types.eac3_surround_ex_mode._deserialize_json(
                 data["surroundExMode"]
             )
         )
@@ -373,7 +377,7 @@ def deserialize_json(data: dict) -> Eac3Settings:
         import capo_mediaconvert.types.eac3_surround_mode
 
         out["surround_mode"] = (
-            capo_mediaconvert.types.eac3_surround_mode.deserialize_json(
+            capo_mediaconvert.types.eac3_surround_mode._deserialize_json(
                 data["surroundMode"]
             )
         )

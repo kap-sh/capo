@@ -47,47 +47,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_polly.errors.conflict_exception.ConflictException.from_json(
+            raise capo_polly.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "EngineNotSupportedException":
-            raise capo_polly.errors.engine_not_supported_exception.EngineNotSupportedException.from_json(
+            raise capo_polly.errors.engine_not_supported_exception.EngineNotSupportedException._from_json(
                 data, message, response=response
             )
         case "InvalidSampleRateException":
-            raise capo_polly.errors.invalid_sample_rate_exception.InvalidSampleRateException.from_json(
+            raise capo_polly.errors.invalid_sample_rate_exception.InvalidSampleRateException._from_json(
                 data, message, response=response
             )
         case "InvalidSsmlException":
-            raise capo_polly.errors.invalid_ssml_exception.InvalidSsmlException.from_json(
+            raise capo_polly.errors.invalid_ssml_exception.InvalidSsmlException._from_json(
                 data, message, response=response
             )
         case "LanguageNotSupportedException":
-            raise capo_polly.errors.language_not_supported_exception.LanguageNotSupportedException.from_json(
+            raise capo_polly.errors.language_not_supported_exception.LanguageNotSupportedException._from_json(
                 data, message, response=response
             )
         case "LexiconNotFoundException":
-            raise capo_polly.errors.lexicon_not_found_exception.LexiconNotFoundException.from_json(
+            raise capo_polly.errors.lexicon_not_found_exception.LexiconNotFoundException._from_json(
                 data, message, response=response
             )
         case "MarksNotSupportedForFormatException":
-            raise capo_polly.errors.marks_not_supported_for_format_exception.MarksNotSupportedForFormatException.from_json(
+            raise capo_polly.errors.marks_not_supported_for_format_exception.MarksNotSupportedForFormatException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_polly.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_polly.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceFailureException":
-            raise capo_polly.errors.service_failure_exception.ServiceFailureException.from_json(
+            raise capo_polly.errors.service_failure_exception.ServiceFailureException._from_json(
                 data, message, response=response
             )
         case "SsmlMarksNotSupportedForTextTypeException":
-            raise capo_polly.errors.ssml_marks_not_supported_for_text_type_exception.SsmlMarksNotSupportedForTextTypeException.from_json(
+            raise capo_polly.errors.ssml_marks_not_supported_for_text_type_exception.SsmlMarksNotSupportedForTextTypeException._from_json(
                 data, message, response=response
             )
         case "TextLengthExceededException":
-            raise capo_polly.errors.text_length_exceeded_exception.TextLengthExceededException.from_json(
+            raise capo_polly.errors.text_length_exceeded_exception.TextLengthExceededException._from_json(
                 data, message, response=response
             )
         case _:
@@ -170,7 +170,8 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_polly.types.synthesize_speech_input.serialize_json(input_), allow_nan=False
+        capo_polly.types.synthesize_speech_input._serialize_json(input_),
+        allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

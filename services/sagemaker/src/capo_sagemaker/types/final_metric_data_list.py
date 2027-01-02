@@ -9,12 +9,12 @@ FinalMetricDataList: TypeAlias = list["capo_sagemaker.types.metric_data.MetricDa
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FinalMetricDataList:
+def _deserialize_aws_json_1_1(data: list) -> FinalMetricDataList:
     import capo_sagemaker.types.metric_data
 
     out: FinalMetricDataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.metric_data.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.metric_data._deserialize_aws_json_1_1(item))
     return out

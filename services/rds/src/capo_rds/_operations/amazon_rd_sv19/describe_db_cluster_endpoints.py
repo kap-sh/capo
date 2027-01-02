@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeDBClusterEndpointsResult")
     out: capo_rds.types.db_cluster_endpoint_message.DBClusterEndpointMessage = (
-        capo_rds.types.db_cluster_endpoint_message.deserialize_query(
+        capo_rds.types.db_cluster_endpoint_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeDBClusterEndpointsResult")
     out: capo_rds.types.db_cluster_endpoint_message.DBClusterEndpointMessage = (
-        capo_rds.types.db_cluster_endpoint_message.deserialize_query(
+        capo_rds.types.db_cluster_endpoint_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBClusterEndpoints"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_db_cluster_endpoints_message.serialize_query(
+    capo_rds.types.describe_db_cluster_endpoints_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -20,7 +20,7 @@ class SpliceInsertMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpliceInsertMessage) -> dict:
+def _serialize_json(value: SpliceInsertMessage) -> dict:
     out: dict = {}
     if "avail_num" in value:
         out["AvailNum"] = value["avail_num"]
@@ -33,7 +33,7 @@ def serialize_json(value: SpliceInsertMessage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SpliceInsertMessage:
+def _deserialize_json(data: dict) -> SpliceInsertMessage:
     out: SpliceInsertMessage = {}  # type: ignore[typeddict-item]
     if data.get("AvailNum") is not None:
         out["avail_num"] = data["AvailNum"]

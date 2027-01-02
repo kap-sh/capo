@@ -17,12 +17,12 @@ class DescribeNotificationSubscriptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeNotificationSubscriptionsResponse:
+def _deserialize_json(data: dict) -> DescribeNotificationSubscriptionsResponse:
     out: DescribeNotificationSubscriptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Subscriptions") is not None:
         import capo_workdocs.types.subscription_list
 
-        out["subscriptions"] = capo_workdocs.types.subscription_list.deserialize_json(
+        out["subscriptions"] = capo_workdocs.types.subscription_list._deserialize_json(
             data["Subscriptions"]
         )
     if data.get("Marker") is not None:

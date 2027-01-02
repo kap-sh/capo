@@ -22,13 +22,13 @@ class ListResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourcesRequest) -> dict:
+def _serialize_json(value: ListResourcesRequest) -> dict:
     out: dict = {}
     if "filter_condition_list" in value:
         import capo_lakeformation.types.filter_condition_list
 
         out["FilterConditionList"] = (
-            capo_lakeformation.types.filter_condition_list.serialize_json(
+            capo_lakeformation.types.filter_condition_list._serialize_json(
                 value["filter_condition_list"]
             )
         )

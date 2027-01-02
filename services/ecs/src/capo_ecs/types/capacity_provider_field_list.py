@@ -11,10 +11,10 @@ CapacityProviderFieldList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityProviderFieldList) -> list:
+def _serialize_aws_json_1_1(value: CapacityProviderFieldList) -> list:
     import capo_ecs.types.capacity_provider_field
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.capacity_provider_field.serialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.capacity_provider_field._serialize_aws_json_1_1(item))
     return out

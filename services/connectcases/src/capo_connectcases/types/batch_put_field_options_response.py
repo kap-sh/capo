@@ -16,13 +16,13 @@ class BatchPutFieldOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutFieldOptionsResponse:
+def _deserialize_json(data: dict) -> BatchPutFieldOptionsResponse:
     out: BatchPutFieldOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_connectcases.types.field_option_error_list
 
         out["errors"] = (
-            capo_connectcases.types.field_option_error_list.deserialize_json(
+            capo_connectcases.types.field_option_error_list._deserialize_json(
                 data["errors"]
             )
         )

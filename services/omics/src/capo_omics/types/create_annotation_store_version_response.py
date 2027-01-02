@@ -31,7 +31,7 @@ class CreateAnnotationStoreVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAnnotationStoreVersionResponse:
+def _deserialize_json(data: dict) -> CreateAnnotationStoreVersionResponse:
     out: CreateAnnotationStoreVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> CreateAnnotationStoreVersionResponse:
     if data.get("versionOptions") is not None:
         import capo_omics.types.version_options
 
-        out["version_options"] = capo_omics.types.version_options.deserialize_json(
+        out["version_options"] = capo_omics.types.version_options._deserialize_json(
             data["versionOptions"]
         )
     if data.get("name") is not None:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> CreateAnnotationStoreVersionResponse:
     if data.get("creationTime") is not None:
         import capo_omics.types.creation_time
 
-        out["creation_time"] = capo_omics.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_omics.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     else:

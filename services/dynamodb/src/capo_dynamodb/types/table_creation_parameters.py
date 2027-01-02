@@ -45,32 +45,32 @@ class TableCreationParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TableCreationParameters) -> dict:
+def _serialize_aws_json_1_0(value: TableCreationParameters) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     import capo_dynamodb.types.attribute_definitions
 
     out["AttributeDefinitions"] = (
-        capo_dynamodb.types.attribute_definitions.serialize_aws_json_1_0(
+        capo_dynamodb.types.attribute_definitions._serialize_aws_json_1_0(
             value["attribute_definitions"]
         )
     )
     import capo_dynamodb.types.key_schema
 
-    out["KeySchema"] = capo_dynamodb.types.key_schema.serialize_aws_json_1_0(
+    out["KeySchema"] = capo_dynamodb.types.key_schema._serialize_aws_json_1_0(
         value["key_schema"]
     )
     if "billing_mode" in value:
         import capo_dynamodb.types.billing_mode
 
-        out["BillingMode"] = capo_dynamodb.types.billing_mode.serialize_aws_json_1_0(
+        out["BillingMode"] = capo_dynamodb.types.billing_mode._serialize_aws_json_1_0(
             value["billing_mode"]
         )
     if "provisioned_throughput" in value:
         import capo_dynamodb.types.provisioned_throughput
 
         out["ProvisionedThroughput"] = (
-            capo_dynamodb.types.provisioned_throughput.serialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput._serialize_aws_json_1_0(
                 value["provisioned_throughput"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_0(value: TableCreationParameters) -> dict:
         import capo_dynamodb.types.on_demand_throughput
 
         out["OnDemandThroughput"] = (
-            capo_dynamodb.types.on_demand_throughput.serialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput._serialize_aws_json_1_0(
                 value["on_demand_throughput"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_0(value: TableCreationParameters) -> dict:
         import capo_dynamodb.types.sse_specification
 
         out["SSESpecification"] = (
-            capo_dynamodb.types.sse_specification.serialize_aws_json_1_0(
+            capo_dynamodb.types.sse_specification._serialize_aws_json_1_0(
                 value["sse_specification"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_0(value: TableCreationParameters) -> dict:
         import capo_dynamodb.types.global_secondary_index_list
 
         out["GlobalSecondaryIndexes"] = (
-            capo_dynamodb.types.global_secondary_index_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.global_secondary_index_list._serialize_aws_json_1_0(
                 value["global_secondary_indexes"]
             )
         )
@@ -102,14 +102,14 @@ def serialize_aws_json_1_0(value: TableCreationParameters) -> dict:
         import capo_dynamodb.types.vector_index_list
 
         out["VectorIndexes"] = (
-            capo_dynamodb.types.vector_index_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.vector_index_list._serialize_aws_json_1_0(
                 value["vector_indexes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TableCreationParameters:
+def _deserialize_aws_json_1_0(data: dict) -> TableCreationParameters:
     out: TableCreationParameters = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableCreationParameters:
         import capo_dynamodb.types.attribute_definitions
 
         out["attribute_definitions"] = (
-            capo_dynamodb.types.attribute_definitions.deserialize_aws_json_1_0(
+            capo_dynamodb.types.attribute_definitions._deserialize_aws_json_1_0(
                 data["AttributeDefinitions"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableCreationParameters:
     if data.get("KeySchema") is not None:
         import capo_dynamodb.types.key_schema
 
-        out["key_schema"] = capo_dynamodb.types.key_schema.deserialize_aws_json_1_0(
+        out["key_schema"] = capo_dynamodb.types.key_schema._deserialize_aws_json_1_0(
             data["KeySchema"]
         )
     else:
@@ -136,14 +136,16 @@ def deserialize_aws_json_1_0(data: dict) -> TableCreationParameters:
     if data.get("BillingMode") is not None:
         import capo_dynamodb.types.billing_mode
 
-        out["billing_mode"] = capo_dynamodb.types.billing_mode.deserialize_aws_json_1_0(
-            data["BillingMode"]
+        out["billing_mode"] = (
+            capo_dynamodb.types.billing_mode._deserialize_aws_json_1_0(
+                data["BillingMode"]
+            )
         )
     if data.get("ProvisionedThroughput") is not None:
         import capo_dynamodb.types.provisioned_throughput
 
         out["provisioned_throughput"] = (
-            capo_dynamodb.types.provisioned_throughput.deserialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput._deserialize_aws_json_1_0(
                 data["ProvisionedThroughput"]
             )
         )
@@ -151,7 +153,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableCreationParameters:
         import capo_dynamodb.types.on_demand_throughput
 
         out["on_demand_throughput"] = (
-            capo_dynamodb.types.on_demand_throughput.deserialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput._deserialize_aws_json_1_0(
                 data["OnDemandThroughput"]
             )
         )
@@ -159,7 +161,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableCreationParameters:
         import capo_dynamodb.types.sse_specification
 
         out["sse_specification"] = (
-            capo_dynamodb.types.sse_specification.deserialize_aws_json_1_0(
+            capo_dynamodb.types.sse_specification._deserialize_aws_json_1_0(
                 data["SSESpecification"]
             )
         )
@@ -167,7 +169,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableCreationParameters:
         import capo_dynamodb.types.global_secondary_index_list
 
         out["global_secondary_indexes"] = (
-            capo_dynamodb.types.global_secondary_index_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_secondary_index_list._deserialize_aws_json_1_0(
                 data["GlobalSecondaryIndexes"]
             )
         )
@@ -175,7 +177,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableCreationParameters:
         import capo_dynamodb.types.vector_index_list
 
         out["vector_indexes"] = (
-            capo_dynamodb.types.vector_index_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.vector_index_list._deserialize_aws_json_1_0(
                 data["VectorIndexes"]
             )
         )

@@ -40,27 +40,27 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterSnapshotAlreadyExists":
-            raise capo_redshift.errors.cluster_snapshot_already_exists_fault.ClusterSnapshotAlreadyExistsFault.from_query(
+            raise capo_redshift.errors.cluster_snapshot_already_exists_fault.ClusterSnapshotAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterSnapshotNotFound":
-            raise capo_redshift.errors.cluster_snapshot_not_found_fault.ClusterSnapshotNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_snapshot_not_found_fault.ClusterSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterSnapshotQuotaExceeded":
-            raise capo_redshift.errors.cluster_snapshot_quota_exceeded_fault.ClusterSnapshotQuotaExceededFault.from_query(
+            raise capo_redshift.errors.cluster_snapshot_quota_exceeded_fault.ClusterSnapshotQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterSnapshotState":
-            raise capo_redshift.errors.invalid_cluster_snapshot_state_fault.InvalidClusterSnapshotStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_snapshot_state_fault.InvalidClusterSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidRetentionPeriodFault":
-            raise capo_redshift.errors.invalid_retention_period_fault.InvalidRetentionPeriodFault.from_query(
+            raise capo_redshift.errors.invalid_retention_period_fault.InvalidRetentionPeriodFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CopyClusterSnapshotResult")
     out: capo_redshift.types.copy_cluster_snapshot_result.CopyClusterSnapshotResult = (
-        capo_redshift.types.copy_cluster_snapshot_result.deserialize_query(
+        capo_redshift.types.copy_cluster_snapshot_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -86,7 +86,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CopyClusterSnapshotResult")
     out: capo_redshift.types.copy_cluster_snapshot_result.CopyClusterSnapshotResult = (
-        capo_redshift.types.copy_cluster_snapshot_result.deserialize_query(
+        capo_redshift.types.copy_cluster_snapshot_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -139,7 +139,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CopyClusterSnapshot"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.copy_cluster_snapshot_message.serialize_query(input_, pairs, "")
+    capo_redshift.types.copy_cluster_snapshot_message._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

@@ -27,14 +27,14 @@ class ListBillEstimateLineItemsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBillEstimateLineItemsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListBillEstimateLineItemsRequest) -> dict:
     out: dict = {}
     out["billEstimateId"] = value["bill_estimate_id"]
     if "filters" in value:
         import capo_bcm_pricing_calculator.types.list_bill_estimate_line_items_filters
 
         out["filters"] = (
-            capo_bcm_pricing_calculator.types.list_bill_estimate_line_items_filters.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.list_bill_estimate_line_items_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

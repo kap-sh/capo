@@ -28,7 +28,7 @@ class MatchingWorkflowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MatchingWorkflowSummary:
+def _deserialize_json(data: dict) -> MatchingWorkflowSummary:
     out: MatchingWorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("workflowName") is not None:
         out["workflow_name"] = data["workflowName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> MatchingWorkflowSummary:
         import capo_entityresolution.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> MatchingWorkflowSummary:
         import capo_entityresolution.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> MatchingWorkflowSummary:
         import capo_entityresolution.types.resolution_type
 
         out["resolution_type"] = (
-            capo_entityresolution.types.resolution_type.deserialize_json(
+            capo_entityresolution.types.resolution_type._deserialize_json(
                 data["resolutionType"]
             )
         )

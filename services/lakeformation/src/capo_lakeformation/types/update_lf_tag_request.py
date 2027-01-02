@@ -28,7 +28,7 @@ class UpdateLFTagRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLFTagRequest) -> dict:
+def _serialize_json(value: UpdateLFTagRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -37,14 +37,14 @@ def serialize_json(value: UpdateLFTagRequest) -> dict:
         import capo_lakeformation.types.tag_value_list
 
         out["TagValuesToDelete"] = (
-            capo_lakeformation.types.tag_value_list.serialize_json(
+            capo_lakeformation.types.tag_value_list._serialize_json(
                 value["tag_values_to_delete"]
             )
         )
     if "tag_values_to_add" in value:
         import capo_lakeformation.types.tag_value_list
 
-        out["TagValuesToAdd"] = capo_lakeformation.types.tag_value_list.serialize_json(
+        out["TagValuesToAdd"] = capo_lakeformation.types.tag_value_list._serialize_json(
             value["tag_values_to_add"]
         )
     return out

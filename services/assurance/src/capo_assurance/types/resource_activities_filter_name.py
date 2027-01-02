@@ -7,5 +7,5 @@ ResourceActivitiesFilterName: TypeAlias = Literal["sessionId",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceActivitiesFilterName) -> str:
+def _serialize_cbor(value: ResourceActivitiesFilterName) -> str:
     return value

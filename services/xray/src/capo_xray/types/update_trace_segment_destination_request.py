@@ -21,19 +21,19 @@ class UpdateTraceSegmentDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTraceSegmentDestinationRequest) -> dict:
+def _serialize_json(value: UpdateTraceSegmentDestinationRequest) -> dict:
     out: dict = {}
     if "destination" in value:
         import capo_xray.types.trace_segment_destination
 
-        out["Destination"] = capo_xray.types.trace_segment_destination.serialize_json(
+        out["Destination"] = capo_xray.types.trace_segment_destination._serialize_json(
             value["destination"]
         )
     if "cloud_watch_logs_configuration" in value:
         import capo_xray.types.cloud_watch_logs_configuration
 
         out["CloudWatchLogsConfiguration"] = (
-            capo_xray.types.cloud_watch_logs_configuration.serialize_json(
+            capo_xray.types.cloud_watch_logs_configuration._serialize_json(
                 value["cloud_watch_logs_configuration"]
             )
         )

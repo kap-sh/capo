@@ -303,7 +303,7 @@ class DBInstance(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstance:
+def _deserialize_query(el: Element) -> DBInstance:
     out: DBInstance = {}  # type: ignore[typeddict-item]
     child_db_instance_identifier = el.find("DBInstanceIdentifier")
     if child_db_instance_identifier is not None:
@@ -327,12 +327,12 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_endpoint is not None:
         import capo_rds.types.endpoint
 
-        out["endpoint"] = capo_rds.types.endpoint.deserialize_query(child_endpoint)
+        out["endpoint"] = capo_rds.types.endpoint._deserialize_query(child_endpoint)
     child_primary_endpoint = el.find("PrimaryEndpoint")
     if child_primary_endpoint is not None:
         import capo_rds.types.primary_endpoint
 
-        out["primary_endpoint"] = capo_rds.types.primary_endpoint.deserialize_query(
+        out["primary_endpoint"] = capo_rds.types.primary_endpoint._deserialize_query(
             child_primary_endpoint
         )
     child_allocated_storage = el.find("AllocatedStorage")
@@ -342,7 +342,7 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_instance_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["instance_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["instance_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_instance_create_time
         )
     child_preferred_backup_window = el.find("PreferredBackupWindow")
@@ -356,7 +356,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.db_security_group_membership_list
 
         out["db_security_groups"] = (
-            capo_rds.types.db_security_group_membership_list.deserialize_query(
+            capo_rds.types.db_security_group_membership_list._deserialize_query(
                 child_db_security_groups
             )
         )
@@ -365,7 +365,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.vpc_security_group_membership_list
 
         out["vpc_security_groups"] = (
-            capo_rds.types.vpc_security_group_membership_list.deserialize_query(
+            capo_rds.types.vpc_security_group_membership_list._deserialize_query(
                 child_vpc_security_groups
             )
         )
@@ -374,7 +374,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.db_parameter_group_status_list
 
         out["db_parameter_groups"] = (
-            capo_rds.types.db_parameter_group_status_list.deserialize_query(
+            capo_rds.types.db_parameter_group_status_list._deserialize_query(
                 child_db_parameter_groups
             )
         )
@@ -385,7 +385,7 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_db_subnet_group is not None:
         import capo_rds.types.db_subnet_group
 
-        out["db_subnet_group"] = capo_rds.types.db_subnet_group.deserialize_query(
+        out["db_subnet_group"] = capo_rds.types.db_subnet_group._deserialize_query(
             child_db_subnet_group
         )
     child_preferred_maintenance_window = el.find("PreferredMaintenanceWindow")
@@ -398,7 +398,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.upgrade_rollout_order
 
         out["upgrade_rollout_order"] = (
-            capo_rds.types.upgrade_rollout_order.deserialize_query(
+            capo_rds.types.upgrade_rollout_order._deserialize_query(
                 child_upgrade_rollout_order
             )
         )
@@ -407,7 +407,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_rds.types.pending_modified_values.deserialize_query(
+            capo_rds.types.pending_modified_values._deserialize_query(
                 child_pending_modified_values
             )
         )
@@ -415,7 +415,7 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_latest_restorable_time is not None:
         import capo_rds.types.t_stamp
 
-        out["latest_restorable_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["latest_restorable_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_latest_restorable_time
         )
     child_multi_az = el.find("MultiAZ")
@@ -443,7 +443,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.read_replica_db_instance_identifier_list
 
         out["read_replica_db_instance_identifiers"] = (
-            capo_rds.types.read_replica_db_instance_identifier_list.deserialize_query(
+            capo_rds.types.read_replica_db_instance_identifier_list._deserialize_query(
                 child_read_replica_db_instance_identifiers
             )
         )
@@ -454,7 +454,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.read_replica_db_cluster_identifier_list
 
         out["read_replica_db_cluster_identifiers"] = (
-            capo_rds.types.read_replica_db_cluster_identifier_list.deserialize_query(
+            capo_rds.types.read_replica_db_cluster_identifier_list._deserialize_query(
                 child_read_replica_db_cluster_identifiers
             )
         )
@@ -462,7 +462,7 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_replica_mode is not None:
         import capo_rds.types.replica_mode
 
-        out["replica_mode"] = capo_rds.types.replica_mode.deserialize_query(
+        out["replica_mode"] = capo_rds.types.replica_mode._deserialize_query(
             child_replica_mode
         )
     child_license_model = el.find("LicenseModel")
@@ -479,7 +479,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.option_group_membership_list
 
         out["option_group_memberships"] = (
-            capo_rds.types.option_group_membership_list.deserialize_query(
+            capo_rds.types.option_group_membership_list._deserialize_query(
                 child_option_group_memberships
             )
         )
@@ -504,7 +504,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.db_instance_status_info_list
 
         out["status_infos"] = (
-            capo_rds.types.db_instance_status_info_list.deserialize_query(
+            capo_rds.types.db_instance_status_info_list._deserialize_query(
                 child_status_infos
             )
         )
@@ -516,7 +516,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )
@@ -550,7 +550,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.domain_membership_list
 
         out["domain_memberships"] = (
-            capo_rds.types.domain_membership_list.deserialize_query(
+            capo_rds.types.domain_membership_list._deserialize_query(
                 child_domain_memberships
             )
         )
@@ -591,7 +591,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.database_insights_mode
 
         out["database_insights_mode"] = (
-            capo_rds.types.database_insights_mode.deserialize_query(
+            capo_rds.types.database_insights_mode._deserialize_query(
                 child_database_insights_mode
             )
         )
@@ -617,7 +617,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.log_type_list
 
         out["enabled_cloudwatch_logs_exports"] = (
-            capo_rds.types.log_type_list.deserialize_query(
+            capo_rds.types.log_type_list._deserialize_query(
                 child_enabled_cloudwatch_logs_exports
             )
         )
@@ -626,7 +626,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.processor_feature_list
 
         out["processor_features"] = (
-            capo_rds.types.processor_feature_list.deserialize_query(
+            capo_rds.types.processor_feature_list._deserialize_query(
                 child_processor_features
             )
         )
@@ -639,14 +639,14 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_associated_roles is not None:
         import capo_rds.types.db_instance_roles
 
-        out["associated_roles"] = capo_rds.types.db_instance_roles.deserialize_query(
+        out["associated_roles"] = capo_rds.types.db_instance_roles._deserialize_query(
             child_associated_roles
         )
     child_listener_endpoint = el.find("ListenerEndpoint")
     if child_listener_endpoint is not None:
         import capo_rds.types.endpoint
 
-        out["listener_endpoint"] = capo_rds.types.endpoint.deserialize_query(
+        out["listener_endpoint"] = capo_rds.types.endpoint._deserialize_query(
             child_listener_endpoint
         )
     child_max_allocated_storage = el.find("MaxAllocatedStorage")
@@ -656,12 +656,12 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     child_automation_mode = el.find("AutomationMode")
     if child_automation_mode is not None:
         import capo_rds.types.automation_mode
 
-        out["automation_mode"] = capo_rds.types.automation_mode.deserialize_query(
+        out["automation_mode"] = capo_rds.types.automation_mode._deserialize_query(
             child_automation_mode
         )
     child_resume_full_automation_mode_time = el.find("ResumeFullAutomationModeTime")
@@ -669,7 +669,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.t_stamp
 
         out["resume_full_automation_mode_time"] = (
-            capo_rds.types.t_stamp.deserialize_query(
+            capo_rds.types.t_stamp._deserialize_query(
                 child_resume_full_automation_mode_time
             )
         )
@@ -686,7 +686,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.activity_stream_status
 
         out["activity_stream_status"] = (
-            capo_rds.types.activity_stream_status.deserialize_query(
+            capo_rds.types.activity_stream_status._deserialize_query(
                 child_activity_stream_status
             )
         )
@@ -707,7 +707,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.activity_stream_mode
 
         out["activity_stream_mode"] = (
-            capo_rds.types.activity_stream_mode.deserialize_query(
+            capo_rds.types.activity_stream_mode._deserialize_query(
                 child_activity_stream_mode
             )
         )
@@ -730,7 +730,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.db_instance_automated_backups_replication_list
 
         out["db_instance_automated_backups_replications"] = (
-            capo_rds.types.db_instance_automated_backups_replication_list.deserialize_query(
+            capo_rds.types.db_instance_automated_backups_replication_list._deserialize_query(
                 child_db_instance_automated_backups_replications
             )
         )
@@ -741,7 +741,7 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_automatic_restart_time is not None:
         import capo_rds.types.t_stamp
 
-        out["automatic_restart_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["automatic_restart_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_automatic_restart_time
         )
     child_custom_iam_instance_profile = el.find("CustomIamInstanceProfile")
@@ -754,7 +754,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.activity_stream_policy_status
 
         out["activity_stream_policy_status"] = (
-            capo_rds.types.activity_stream_policy_status.deserialize_query(
+            capo_rds.types.activity_stream_policy_status._deserialize_query(
                 child_activity_stream_policy_status
             )
         )
@@ -763,7 +763,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.certificate_details
 
         out["certificate_details"] = (
-            capo_rds.types.certificate_details.deserialize_query(
+            capo_rds.types.certificate_details._deserialize_query(
                 child_certificate_details
             )
         )
@@ -774,8 +774,10 @@ def deserialize_query(el: Element) -> DBInstance:
     if child_master_user_secret is not None:
         import capo_rds.types.master_user_secret
 
-        out["master_user_secret"] = capo_rds.types.master_user_secret.deserialize_query(
-            child_master_user_secret
+        out["master_user_secret"] = (
+            capo_rds.types.master_user_secret._deserialize_query(
+                child_master_user_secret
+            )
         )
     child_read_replica_source_db_cluster_identifier = el.find(
         "ReadReplicaSourceDBClusterIdentifier"
@@ -810,7 +812,7 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.additional_storage_volumes_output_list
 
         out["additional_storage_volumes"] = (
-            capo_rds.types.additional_storage_volumes_output_list.deserialize_query(
+            capo_rds.types.additional_storage_volumes_output_list._deserialize_query(
                 child_additional_storage_volumes
             )
         )
@@ -842,13 +844,13 @@ def deserialize_query(el: Element) -> DBInstance:
     return out
 
 
-def redact_sensitive(value: DBInstance) -> dict[str, Any]:
+def _redact_sensitive(value: DBInstance) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pending_modified_values" in value:
         import capo_rds.types.pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_rds.types.pending_modified_values.redact_sensitive(
+            capo_rds.types.pending_modified_values._redact_sensitive(
                 value["pending_modified_values"]
             )
         )

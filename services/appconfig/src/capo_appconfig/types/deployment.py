@@ -79,7 +79,7 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Deployment:
+def _deserialize_json(data: dict) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> Deployment:
     if data.get("GrowthType") is not None:
         import capo_appconfig.types.growth_type
 
-        out["growth_type"] = capo_appconfig.types.growth_type.deserialize_json(
+        out["growth_type"] = capo_appconfig.types.growth_type._deserialize_json(
             data["GrowthType"]
         )
     if data.get("GrowthFactor") is not None:
@@ -120,13 +120,13 @@ def deserialize_json(data: dict) -> Deployment:
     if data.get("State") is not None:
         import capo_appconfig.types.deployment_state
 
-        out["state"] = capo_appconfig.types.deployment_state.deserialize_json(
+        out["state"] = capo_appconfig.types.deployment_state._deserialize_json(
             data["State"]
         )
     if data.get("EventLog") is not None:
         import capo_appconfig.types.deployment_events
 
-        out["event_log"] = capo_appconfig.types.deployment_events.deserialize_json(
+        out["event_log"] = capo_appconfig.types.deployment_events._deserialize_json(
             data["EventLog"]
         )
     if data.get("PercentageComplete") is not None:
@@ -134,20 +134,20 @@ def deserialize_json(data: dict) -> Deployment:
     if data.get("StartedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["started_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["started_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["StartedAt"]
         )
     if data.get("CompletedAt") is not None:
         import capo_appconfig.types.iso8601_date_time
 
-        out["completed_at"] = capo_appconfig.types.iso8601_date_time.deserialize_json(
+        out["completed_at"] = capo_appconfig.types.iso8601_date_time._deserialize_json(
             data["CompletedAt"]
         )
     if data.get("AppliedExtensions") is not None:
         import capo_appconfig.types.applied_extensions
 
         out["applied_extensions"] = (
-            capo_appconfig.types.applied_extensions.deserialize_json(
+            capo_appconfig.types.applied_extensions._deserialize_json(
                 data["AppliedExtensions"]
             )
         )

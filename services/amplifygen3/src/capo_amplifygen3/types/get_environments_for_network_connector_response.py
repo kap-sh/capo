@@ -17,13 +17,13 @@ class GetEnvironmentsForNetworkConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEnvironmentsForNetworkConnectorResponse:
+def _deserialize_json(data: dict) -> GetEnvironmentsForNetworkConnectorResponse:
     out: GetEnvironmentsForNetworkConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorReferences") is not None:
         import capo_amplifygen3.types.connector_reference_summary_list
 
         out["connector_references"] = (
-            capo_amplifygen3.types.connector_reference_summary_list.deserialize_json(
+            capo_amplifygen3.types.connector_reference_summary_list._deserialize_json(
                 data["ConnectorReferences"]
             )
         )

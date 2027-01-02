@@ -17,13 +17,13 @@ class ListChannelContractsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListChannelContractsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListChannelContractsResponse:
     out: ListChannelContractsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_partnercentral_channel.types.channel_contract_summaries
 
         out["items"] = (
-            capo_partnercentral_channel.types.channel_contract_summaries.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.channel_contract_summaries._deserialize_aws_json_1_0(
                 data["items"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListChannelContractsResponse:
     return out
 
 
-def redact_sensitive(value: ListChannelContractsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListChannelContractsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_partnercentral_channel.types.channel_contract_summaries
 
         out["items"] = (
-            capo_partnercentral_channel.types.channel_contract_summaries.redact_sensitive(
+            capo_partnercentral_channel.types.channel_contract_summaries._redact_sensitive(
                 value["items"]
             )
         )

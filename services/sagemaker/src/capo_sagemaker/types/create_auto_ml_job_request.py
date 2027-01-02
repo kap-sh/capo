@@ -53,7 +53,7 @@ class CreateAutoMLJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAutoMLJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAutoMLJobRequest) -> dict:
     out: dict = {}
     if "auto_ml_job_name" in value:
         out["AutoMLJobName"] = value["auto_ml_job_name"]
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobRequest) -> dict:
         import capo_sagemaker.types.auto_ml_input_data_config
 
         out["InputDataConfig"] = (
-            capo_sagemaker.types.auto_ml_input_data_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_input_data_config._serialize_aws_json_1_1(
                 value["input_data_config"]
             )
         )
@@ -69,21 +69,21 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobRequest) -> dict:
         import capo_sagemaker.types.auto_ml_output_data_config
 
         out["OutputDataConfig"] = (
-            capo_sagemaker.types.auto_ml_output_data_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_output_data_config._serialize_aws_json_1_1(
                 value["output_data_config"]
             )
         )
     if "problem_type" in value:
         import capo_sagemaker.types.problem_type
 
-        out["ProblemType"] = capo_sagemaker.types.problem_type.serialize_aws_json_1_1(
+        out["ProblemType"] = capo_sagemaker.types.problem_type._serialize_aws_json_1_1(
             value["problem_type"]
         )
     if "auto_ml_job_objective" in value:
         import capo_sagemaker.types.auto_ml_job_objective
 
         out["AutoMLJobObjective"] = (
-            capo_sagemaker.types.auto_ml_job_objective.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_objective._serialize_aws_json_1_1(
                 value["auto_ml_job_objective"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobRequest) -> dict:
         import capo_sagemaker.types.auto_ml_job_config
 
         out["AutoMLJobConfig"] = (
-            capo_sagemaker.types.auto_ml_job_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_config._serialize_aws_json_1_1(
                 value["auto_ml_job_config"]
             )
         )
@@ -104,14 +104,14 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "model_deploy_config" in value:
         import capo_sagemaker.types.model_deploy_config
 
         out["ModelDeployConfig"] = (
-            capo_sagemaker.types.model_deploy_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_deploy_config._serialize_aws_json_1_1(
                 value["model_deploy_config"]
             )
         )

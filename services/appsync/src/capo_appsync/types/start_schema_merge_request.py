@@ -16,6 +16,6 @@ class StartSchemaMergeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSchemaMergeRequest) -> dict:
+def _serialize_json(value: StartSchemaMergeRequest) -> dict:
     out: dict = {}
     return out

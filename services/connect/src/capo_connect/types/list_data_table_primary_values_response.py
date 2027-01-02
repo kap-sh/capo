@@ -17,7 +17,7 @@ class ListDataTablePrimaryValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataTablePrimaryValuesResponse:
+def _deserialize_json(data: dict) -> ListDataTablePrimaryValuesResponse:
     out: ListDataTablePrimaryValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListDataTablePrimaryValuesResponse:
         import capo_connect.types.primary_values_list
 
         out["primary_values_list"] = (
-            capo_connect.types.primary_values_list.deserialize_json(
+            capo_connect.types.primary_values_list._deserialize_json(
                 data["PrimaryValuesList"]
             )
         )

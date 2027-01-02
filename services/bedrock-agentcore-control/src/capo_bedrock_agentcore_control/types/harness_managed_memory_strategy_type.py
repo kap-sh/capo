@@ -11,9 +11,9 @@ HarnessManagedMemoryStrategyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessManagedMemoryStrategyType) -> str:
+def _serialize_json(value: HarnessManagedMemoryStrategyType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HarnessManagedMemoryStrategyType:
+def _deserialize_json(data: str) -> HarnessManagedMemoryStrategyType:
     return cast(HarnessManagedMemoryStrategyType, data)

@@ -10,9 +10,9 @@ ThumbnailState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThumbnailState) -> str:
+def _serialize_json(value: ThumbnailState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThumbnailState:
+def _deserialize_json(data: str) -> ThumbnailState:
     return cast(ThumbnailState, data)

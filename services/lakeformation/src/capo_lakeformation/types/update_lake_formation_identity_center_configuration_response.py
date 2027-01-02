@@ -8,7 +8,7 @@ class UpdateLakeFormationIdentityCenterConfigurationResponse(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> UpdateLakeFormationIdentityCenterConfigurationResponse:
     out: UpdateLakeFormationIdentityCenterConfigurationResponse = {}  # type: ignore[typeddict-item]

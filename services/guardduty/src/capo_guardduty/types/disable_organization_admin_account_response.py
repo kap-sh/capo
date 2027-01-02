@@ -8,6 +8,6 @@ class DisableOrganizationAdminAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisableOrganizationAdminAccountResponse:
+def _deserialize_json(data: dict) -> DisableOrganizationAdminAccountResponse:
     out: DisableOrganizationAdminAccountResponse = {}  # type: ignore[typeddict-item]
     return out

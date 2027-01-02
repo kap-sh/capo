@@ -79,7 +79,7 @@ class DescribeFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeFlowResponse:
+def _deserialize_json(data: dict) -> DescribeFlowResponse:
     out: DescribeFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:
         out["flow_arn"] = data["flowArn"]
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> DescribeFlowResponse:
     if data.get("flowStatus") is not None:
         import capo_appflow.types.flow_status
 
-        out["flow_status"] = capo_appflow.types.flow_status.deserialize_json(
+        out["flow_status"] = capo_appflow.types.flow_status._deserialize_json(
             data["flowStatus"]
         )
     if data.get("flowStatusMessage") is not None:
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> DescribeFlowResponse:
         import capo_appflow.types.source_flow_config
 
         out["source_flow_config"] = (
-            capo_appflow.types.source_flow_config.deserialize_json(
+            capo_appflow.types.source_flow_config._deserialize_json(
                 data["sourceFlowConfig"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> DescribeFlowResponse:
         import capo_appflow.types.destination_flow_config_list
 
         out["destination_flow_config_list"] = (
-            capo_appflow.types.destination_flow_config_list.deserialize_json(
+            capo_appflow.types.destination_flow_config_list._deserialize_json(
                 data["destinationFlowConfigList"]
             )
         )
@@ -117,28 +117,28 @@ def deserialize_json(data: dict) -> DescribeFlowResponse:
         import capo_appflow.types.execution_details
 
         out["last_run_execution_details"] = (
-            capo_appflow.types.execution_details.deserialize_json(
+            capo_appflow.types.execution_details._deserialize_json(
                 data["lastRunExecutionDetails"]
             )
         )
     if data.get("triggerConfig") is not None:
         import capo_appflow.types.trigger_config
 
-        out["trigger_config"] = capo_appflow.types.trigger_config.deserialize_json(
+        out["trigger_config"] = capo_appflow.types.trigger_config._deserialize_json(
             data["triggerConfig"]
         )
     if data.get("tasks") is not None:
         import capo_appflow.types.tasks
 
-        out["tasks"] = capo_appflow.types.tasks.deserialize_json(data["tasks"])
+        out["tasks"] = capo_appflow.types.tasks._deserialize_json(data["tasks"])
     if data.get("createdAt") is not None:
         import capo_appflow.types.date
 
-        out["created_at"] = capo_appflow.types.date.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_appflow.types.date._deserialize_json(data["createdAt"])
     if data.get("lastUpdatedAt") is not None:
         import capo_appflow.types.date
 
-        out["last_updated_at"] = capo_appflow.types.date.deserialize_json(
+        out["last_updated_at"] = capo_appflow.types.date._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("createdBy") is not None:
@@ -148,12 +148,12 @@ def deserialize_json(data: dict) -> DescribeFlowResponse:
     if data.get("tags") is not None:
         import capo_appflow.types.tag_map
 
-        out["tags"] = capo_appflow.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_appflow.types.tag_map._deserialize_json(data["tags"])
     if data.get("metadataCatalogConfig") is not None:
         import capo_appflow.types.metadata_catalog_config
 
         out["metadata_catalog_config"] = (
-            capo_appflow.types.metadata_catalog_config.deserialize_json(
+            capo_appflow.types.metadata_catalog_config._deserialize_json(
                 data["metadataCatalogConfig"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> DescribeFlowResponse:
         import capo_appflow.types.metadata_catalog_details
 
         out["last_run_metadata_catalog_details"] = (
-            capo_appflow.types.metadata_catalog_details.deserialize_json(
+            capo_appflow.types.metadata_catalog_details._deserialize_json(
                 data["lastRunMetadataCatalogDetails"]
             )
         )

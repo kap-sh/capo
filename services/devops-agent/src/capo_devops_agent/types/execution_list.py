@@ -9,12 +9,12 @@ ExecutionList: TypeAlias = list["capo_devops_agent.types.execution.Execution"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExecutionList:
+def _deserialize_json(data: list) -> ExecutionList:
     import capo_devops_agent.types.execution
 
     out: ExecutionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_agent.types.execution.deserialize_json(item))
+        out.append(capo_devops_agent.types.execution._deserialize_json(item))
     return out

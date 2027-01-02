@@ -25,19 +25,19 @@ class CreateMetricAttributionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMetricAttributionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateMetricAttributionRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["datasetGroupArn"] = value["dataset_group_arn"]
     import capo_personalize.types.metric_attributes
 
-    out["metrics"] = capo_personalize.types.metric_attributes.serialize_aws_json_1_1(
+    out["metrics"] = capo_personalize.types.metric_attributes._serialize_aws_json_1_1(
         value["metrics"]
     )
     import capo_personalize.types.metric_attribution_output
 
     out["metricsOutputConfig"] = (
-        capo_personalize.types.metric_attribution_output.serialize_aws_json_1_1(
+        capo_personalize.types.metric_attribution_output._serialize_aws_json_1_1(
             value["metrics_output_config"]
         )
     )

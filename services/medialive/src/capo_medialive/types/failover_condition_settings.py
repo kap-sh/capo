@@ -26,13 +26,13 @@ class FailoverConditionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailoverConditionSettings) -> dict:
+def _serialize_json(value: FailoverConditionSettings) -> dict:
     out: dict = {}
     if "audio_silence_settings" in value:
         import capo_medialive.types.audio_silence_failover_settings
 
         out["audioSilenceSettings"] = (
-            capo_medialive.types.audio_silence_failover_settings.serialize_json(
+            capo_medialive.types.audio_silence_failover_settings._serialize_json(
                 value["audio_silence_settings"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: FailoverConditionSettings) -> dict:
         import capo_medialive.types.input_loss_failover_settings
 
         out["inputLossSettings"] = (
-            capo_medialive.types.input_loss_failover_settings.serialize_json(
+            capo_medialive.types.input_loss_failover_settings._serialize_json(
                 value["input_loss_settings"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: FailoverConditionSettings) -> dict:
         import capo_medialive.types.video_black_failover_settings
 
         out["videoBlackSettings"] = (
-            capo_medialive.types.video_black_failover_settings.serialize_json(
+            capo_medialive.types.video_black_failover_settings._serialize_json(
                 value["video_black_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FailoverConditionSettings:
+def _deserialize_json(data: dict) -> FailoverConditionSettings:
     out: FailoverConditionSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioSilenceSettings") is not None:
         import capo_medialive.types.audio_silence_failover_settings
 
         out["audio_silence_settings"] = (
-            capo_medialive.types.audio_silence_failover_settings.deserialize_json(
+            capo_medialive.types.audio_silence_failover_settings._deserialize_json(
                 data["audioSilenceSettings"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> FailoverConditionSettings:
         import capo_medialive.types.input_loss_failover_settings
 
         out["input_loss_settings"] = (
-            capo_medialive.types.input_loss_failover_settings.deserialize_json(
+            capo_medialive.types.input_loss_failover_settings._deserialize_json(
                 data["inputLossSettings"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> FailoverConditionSettings:
         import capo_medialive.types.video_black_failover_settings
 
         out["video_black_settings"] = (
-            capo_medialive.types.video_black_failover_settings.deserialize_json(
+            capo_medialive.types.video_black_failover_settings._deserialize_json(
                 data["videoBlackSettings"]
             )
         )

@@ -95,7 +95,7 @@ class OpportunityBulkJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOpportunityBulkJobs")
         )
         input_: capo_partnercentral_selling.types.list_opportunity_bulk_jobs_request.ListOpportunityBulkJobsRequest = {
@@ -166,11 +166,11 @@ class OpportunityBulkJob:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response
 
-            return capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response.redact_sensitive(
+            return capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetOpportunityBulkJobReportUrl", redact_output=_redact_output
@@ -238,7 +238,7 @@ class OpportunityBulkJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOpportunityBulkJobResults")
         )
         input_: capo_partnercentral_selling.types.list_opportunity_bulk_job_results_request.ListOpportunityBulkJobResultsRequest = {
@@ -308,11 +308,11 @@ class OpportunityBulkJob:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.start_opportunity_bulk_job_request
 
-            return capo_partnercentral_selling.types.start_opportunity_bulk_job_request.redact_sensitive(
+            return capo_partnercentral_selling.types.start_opportunity_bulk_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartOpportunityBulkJob", redact_input=_redact_input),
         )
@@ -387,7 +387,7 @@ class AsyncOpportunityBulkJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOpportunityBulkJobs")
         )
         input_: capo_partnercentral_selling.types.list_opportunity_bulk_jobs_request.ListOpportunityBulkJobsRequest = {
@@ -459,11 +459,11 @@ class AsyncOpportunityBulkJob:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response
 
-            return capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response.redact_sensitive(
+            return capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetOpportunityBulkJobReportUrl", redact_output=_redact_output
@@ -532,7 +532,7 @@ class AsyncOpportunityBulkJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOpportunityBulkJobResults")
         )
         input_: capo_partnercentral_selling.types.list_opportunity_bulk_job_results_request.ListOpportunityBulkJobResultsRequest = {
@@ -603,11 +603,11 @@ class AsyncOpportunityBulkJob:
         ) -> dict[str, Any]:
             import capo_partnercentral_selling.types.start_opportunity_bulk_job_request
 
-            return capo_partnercentral_selling.types.start_opportunity_bulk_job_request.redact_sensitive(
+            return capo_partnercentral_selling.types.start_opportunity_bulk_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartOpportunityBulkJob", redact_input=_redact_input),
         )

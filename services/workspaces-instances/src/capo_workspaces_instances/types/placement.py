@@ -40,7 +40,7 @@ class Placement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Placement) -> dict:
+def _serialize_aws_json_1_0(value: Placement) -> dict:
     out: dict = {}
     if "affinity" in value:
         out["Affinity"] = value["affinity"]
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: Placement) -> dict:
         import capo_workspaces_instances.types.tenancy_enum
 
         out["Tenancy"] = (
-            capo_workspaces_instances.types.tenancy_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.tenancy_enum._serialize_aws_json_1_0(
                 value["tenancy"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: Placement) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Placement) -> dict:
+def _serialize_cbor(value: Placement) -> dict:
     out: dict = {}
     if "affinity" in value:
         out["Affinity"] = value["affinity"]
@@ -87,7 +87,7 @@ def serialize_cbor(value: Placement) -> dict:
     if "tenancy" in value:
         import capo_workspaces_instances.types.tenancy_enum
 
-        out["Tenancy"] = capo_workspaces_instances.types.tenancy_enum.serialize_cbor(
+        out["Tenancy"] = capo_workspaces_instances.types.tenancy_enum._serialize_cbor(
             value["tenancy"]
         )
     return out

@@ -22,7 +22,7 @@ class InvalidScopeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidScopeException_:
+def _deserialize_json(data: dict) -> InvalidScopeException_:
     out: InvalidScopeException_ = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:
         out["error"] = data["error"]
@@ -54,7 +54,7 @@ class InvalidScopeException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidScopeException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

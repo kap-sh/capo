@@ -18,7 +18,7 @@ class OAuthClientCredential(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OAuthClientCredential) -> dict:
+def _serialize_cbor(value: OAuthClientCredential) -> dict:
     out: dict = {}
     out["clientId"] = value["client_id"]
     out["clientSecret"] = value["client_secret"]

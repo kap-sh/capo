@@ -8,6 +8,6 @@ class StopAccessLoggingOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopAccessLoggingOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StopAccessLoggingOutput:
     out: StopAccessLoggingOutput = {}  # type: ignore[typeddict-item]
     return out

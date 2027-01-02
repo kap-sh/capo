@@ -25,37 +25,37 @@ class UpdateUserRequestItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserRequestItem) -> dict:
+def _serialize_json(value: UpdateUserRequestItem) -> dict:
     out: dict = {}
     out["UserId"] = value["user_id"]
     if "license_type" in value:
         import capo_chime.types.license
 
-        out["LicenseType"] = capo_chime.types.license.serialize_json(
+        out["LicenseType"] = capo_chime.types.license._serialize_json(
             value["license_type"]
         )
     if "user_type" in value:
         import capo_chime.types.user_type
 
-        out["UserType"] = capo_chime.types.user_type.serialize_json(value["user_type"])
+        out["UserType"] = capo_chime.types.user_type._serialize_json(value["user_type"])
     if "alexa_for_business_metadata" in value:
         import capo_chime.types.alexa_for_business_metadata
 
         out["AlexaForBusinessMetadata"] = (
-            capo_chime.types.alexa_for_business_metadata.serialize_json(
+            capo_chime.types.alexa_for_business_metadata._serialize_json(
                 value["alexa_for_business_metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateUserRequestItem) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserRequestItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "alexa_for_business_metadata" in value:
         import capo_chime.types.alexa_for_business_metadata
 
         out["alexa_for_business_metadata"] = (
-            capo_chime.types.alexa_for_business_metadata.redact_sensitive(
+            capo_chime.types.alexa_for_business_metadata._redact_sensitive(
                 value["alexa_for_business_metadata"]
             )
         )

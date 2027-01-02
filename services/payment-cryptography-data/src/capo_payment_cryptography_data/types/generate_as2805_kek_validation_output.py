@@ -24,7 +24,7 @@ class GenerateAs2805KekValidationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerateAs2805KekValidationOutput:
+def _deserialize_json(data: dict) -> GenerateAs2805KekValidationOutput:
     out: GenerateAs2805KekValidationOutput = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:
         out["key_arn"] = data["KeyArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GenerateAs2805KekValidationOutput:
     return out
 
 
-def redact_sensitive(value: GenerateAs2805KekValidationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateAs2805KekValidationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "random_key_send" in value:
         out["random_key_send"] = "*** Sensitive Data Redacted ***"

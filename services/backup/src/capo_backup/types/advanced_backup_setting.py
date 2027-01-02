@@ -17,27 +17,27 @@ class AdvancedBackupSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedBackupSetting) -> dict:
+def _serialize_json(value: AdvancedBackupSetting) -> dict:
     out: dict = {}
     if "resource_type" in value:
         out["ResourceType"] = value["resource_type"]
     if "backup_options" in value:
         import capo_backup.types.backup_options
 
-        out["BackupOptions"] = capo_backup.types.backup_options.serialize_json(
+        out["BackupOptions"] = capo_backup.types.backup_options._serialize_json(
             value["backup_options"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AdvancedBackupSetting:
+def _deserialize_json(data: dict) -> AdvancedBackupSetting:
     out: AdvancedBackupSetting = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
     if data.get("BackupOptions") is not None:
         import capo_backup.types.backup_options
 
-        out["backup_options"] = capo_backup.types.backup_options.deserialize_json(
+        out["backup_options"] = capo_backup.types.backup_options._deserialize_json(
             data["BackupOptions"]
         )
     return out

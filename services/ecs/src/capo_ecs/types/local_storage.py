@@ -10,9 +10,9 @@ LocalStorage: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LocalStorage) -> str:
+def _serialize_aws_json_1_1(value: LocalStorage) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LocalStorage:
+def _deserialize_aws_json_1_1(data: str) -> LocalStorage:
     return cast(LocalStorage, data)

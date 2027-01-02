@@ -9,10 +9,10 @@ NodeSignalList: TypeAlias = list["capo_panorama.types.node_signal.NodeSignal"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeSignalList) -> list:
+def _serialize_json(value: NodeSignalList) -> list:
     import capo_panorama.types.node_signal
 
     out: list = []
     for item in value:
-        out.append(capo_panorama.types.node_signal.serialize_json(item))
+        out.append(capo_panorama.types.node_signal._serialize_json(item))
     return out

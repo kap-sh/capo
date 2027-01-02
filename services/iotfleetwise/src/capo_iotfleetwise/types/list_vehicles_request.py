@@ -37,7 +37,7 @@ class ListVehiclesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVehiclesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListVehiclesRequest) -> dict:
     out: dict = {}
     if "model_manifest_arn" in value:
         out["modelManifestArn"] = value["model_manifest_arn"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: ListVehiclesRequest) -> dict:
         import capo_iotfleetwise.types.attribute_names_list
 
         out["attributeNames"] = (
-            capo_iotfleetwise.types.attribute_names_list.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.attribute_names_list._serialize_aws_json_1_0(
                 value["attribute_names"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: ListVehiclesRequest) -> dict:
         import capo_iotfleetwise.types.attribute_values_list
 
         out["attributeValues"] = (
-            capo_iotfleetwise.types.attribute_values_list.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.attribute_values_list._serialize_aws_json_1_0(
                 value["attribute_values"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: ListVehiclesRequest) -> dict:
         import capo_iotfleetwise.types.list_response_scope
 
         out["listResponseScope"] = (
-            capo_iotfleetwise.types.list_response_scope.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.list_response_scope._serialize_aws_json_1_0(
                 value["list_response_scope"]
             )
         )

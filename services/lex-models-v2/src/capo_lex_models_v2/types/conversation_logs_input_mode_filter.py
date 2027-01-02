@@ -9,9 +9,9 @@ ConversationLogsInputModeFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationLogsInputModeFilter) -> str:
+def _serialize_json(value: ConversationLogsInputModeFilter) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConversationLogsInputModeFilter:
+def _deserialize_json(data: str) -> ConversationLogsInputModeFilter:
     return cast(ConversationLogsInputModeFilter, data)

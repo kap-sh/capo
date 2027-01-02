@@ -14,12 +14,12 @@ class ResourceState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceState) -> dict:
+def _serialize_json(value: ResourceState) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_imagebuilder.types.resource_status
 
-        out["status"] = capo_imagebuilder.types.resource_status.serialize_json(
+        out["status"] = capo_imagebuilder.types.resource_status._serialize_json(
             value["status"]
         )
     return out

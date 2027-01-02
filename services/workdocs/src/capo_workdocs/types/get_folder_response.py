@@ -19,31 +19,31 @@ class GetFolderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFolderResponse:
+def _deserialize_json(data: dict) -> GetFolderResponse:
     out: GetFolderResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:
         import capo_workdocs.types.folder_metadata
 
-        out["metadata"] = capo_workdocs.types.folder_metadata.deserialize_json(
+        out["metadata"] = capo_workdocs.types.folder_metadata._deserialize_json(
             data["Metadata"]
         )
     if data.get("CustomMetadata") is not None:
         import capo_workdocs.types.custom_metadata_map
 
         out["custom_metadata"] = (
-            capo_workdocs.types.custom_metadata_map.deserialize_json(
+            capo_workdocs.types.custom_metadata_map._deserialize_json(
                 data["CustomMetadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetFolderResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetFolderResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         import capo_workdocs.types.folder_metadata
 
-        out["metadata"] = capo_workdocs.types.folder_metadata.redact_sensitive(
+        out["metadata"] = capo_workdocs.types.folder_metadata._redact_sensitive(
             value["metadata"]
         )
     return out

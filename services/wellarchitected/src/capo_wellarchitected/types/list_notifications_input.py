@@ -21,7 +21,7 @@ class ListNotificationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNotificationsInput) -> dict:
+def _serialize_json(value: ListNotificationsInput) -> dict:
     out: dict = {}
     if "workload_id" in value:
         out["WorkloadId"] = value["workload_id"]

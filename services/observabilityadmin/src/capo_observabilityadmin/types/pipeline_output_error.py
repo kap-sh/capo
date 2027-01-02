@@ -9,7 +9,7 @@ class PipelineOutputError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PipelineOutputError:
+def _deserialize_json(data: dict) -> PipelineOutputError:
     out: PipelineOutputError = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]

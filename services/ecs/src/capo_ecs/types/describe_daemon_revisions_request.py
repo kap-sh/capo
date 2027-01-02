@@ -14,11 +14,11 @@ class DescribeDaemonRevisionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDaemonRevisionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDaemonRevisionsRequest) -> dict:
     out: dict = {}
     import capo_ecs.types.string_list
 
-    out["daemonRevisionArns"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+    out["daemonRevisionArns"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
         value["daemon_revision_arns"]
     )
     return out

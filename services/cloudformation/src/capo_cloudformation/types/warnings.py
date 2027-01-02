@@ -18,14 +18,14 @@ class Warnings(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Warnings:
+def _deserialize_query(el: Element) -> Warnings:
     out: Warnings = {}  # type: ignore[typeddict-item]
     child_unrecognized_resource_types = el.find("UnrecognizedResourceTypes")
     if child_unrecognized_resource_types is not None:
         import capo_cloudformation.types.resource_types
 
         out["unrecognized_resource_types"] = (
-            capo_cloudformation.types.resource_types.deserialize_query(
+            capo_cloudformation.types.resource_types._deserialize_query(
                 child_unrecognized_resource_types
             )
         )

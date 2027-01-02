@@ -13,7 +13,7 @@ PathResourceToId: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PathResourceToId:
+def _deserialize_json(data: dict) -> PathResourceToId:
     out: PathResourceToId = {}
     for key, value in data.items():
         if value is None:

@@ -9,9 +9,9 @@ RolesKeyIdCOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RolesKeyIdCOption) -> str:
+def _serialize_json(value: RolesKeyIdCOption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RolesKeyIdCOption:
+def _deserialize_json(data: str) -> RolesKeyIdCOption:
     return cast(RolesKeyIdCOption, data)

@@ -61,34 +61,34 @@ class Backup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Backup:
+def _deserialize_aws_json_1_1(data: dict) -> Backup:
     out: Backup = {}  # type: ignore[typeddict-item]
     if data.get("BackupId") is not None:
         out["backup_id"] = data["BackupId"]
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.backup_lifecycle
 
-        out["lifecycle"] = capo_fsx.types.backup_lifecycle.deserialize_aws_json_1_1(
+        out["lifecycle"] = capo_fsx.types.backup_lifecycle._deserialize_aws_json_1_1(
             data["Lifecycle"]
         )
     if data.get("FailureDetails") is not None:
         import capo_fsx.types.backup_failure_details
 
         out["failure_details"] = (
-            capo_fsx.types.backup_failure_details.deserialize_aws_json_1_1(
+            capo_fsx.types.backup_failure_details._deserialize_aws_json_1_1(
                 data["FailureDetails"]
             )
         )
     if data.get("Type") is not None:
         import capo_fsx.types.backup_type
 
-        out["type"] = capo_fsx.types.backup_type.deserialize_aws_json_1_1(data["Type"])
+        out["type"] = capo_fsx.types.backup_type._deserialize_aws_json_1_1(data["Type"])
     if data.get("ProgressPercent") is not None:
         out["progress_percent"] = data["ProgressPercent"]
     if data.get("CreationTime") is not None:
         import capo_fsx.types.creation_time
 
-        out["creation_time"] = capo_fsx.types.creation_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_fsx.types.creation_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("KmsKeyId") is not None:
@@ -98,18 +98,18 @@ def deserialize_aws_json_1_1(data: dict) -> Backup:
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("FileSystem") is not None:
         import capo_fsx.types.file_system
 
-        out["file_system"] = capo_fsx.types.file_system.deserialize_aws_json_1_1(
+        out["file_system"] = capo_fsx.types.file_system._deserialize_aws_json_1_1(
             data["FileSystem"]
         )
     if data.get("DirectoryInformation") is not None:
         import capo_fsx.types.active_directory_backup_attributes
 
         out["directory_information"] = (
-            capo_fsx.types.active_directory_backup_attributes.deserialize_aws_json_1_1(
+            capo_fsx.types.active_directory_backup_attributes._deserialize_aws_json_1_1(
                 data["DirectoryInformation"]
             )
         )
@@ -122,28 +122,28 @@ def deserialize_aws_json_1_1(data: dict) -> Backup:
     if data.get("ResourceType") is not None:
         import capo_fsx.types.resource_type
 
-        out["resource_type"] = capo_fsx.types.resource_type.deserialize_aws_json_1_1(
+        out["resource_type"] = capo_fsx.types.resource_type._deserialize_aws_json_1_1(
             data["ResourceType"]
         )
     if data.get("Volume") is not None:
         import capo_fsx.types.volume
 
-        out["volume"] = capo_fsx.types.volume.deserialize_aws_json_1_1(data["Volume"])
+        out["volume"] = capo_fsx.types.volume._deserialize_aws_json_1_1(data["Volume"])
     if data.get("SizeInBytes") is not None:
         out["size_in_bytes"] = data["SizeInBytes"]
     return out
 
 
-def redact_sensitive(value: Backup) -> dict[str, Any]:
+def _redact_sensitive(value: Backup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_system" in value:
         import capo_fsx.types.file_system
 
-        out["file_system"] = capo_fsx.types.file_system.redact_sensitive(
+        out["file_system"] = capo_fsx.types.file_system._redact_sensitive(
             value["file_system"]
         )
     if "volume" in value:
         import capo_fsx.types.volume
 
-        out["volume"] = capo_fsx.types.volume.redact_sensitive(value["volume"])
+        out["volume"] = capo_fsx.types.volume._redact_sensitive(value["volume"])
     return out

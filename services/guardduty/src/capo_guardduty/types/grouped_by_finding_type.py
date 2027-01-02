@@ -11,12 +11,12 @@ GroupedByFindingType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroupedByFindingType:
+def _deserialize_json(data: list) -> GroupedByFindingType:
     import capo_guardduty.types.finding_type_statistics
 
     out: GroupedByFindingType = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.finding_type_statistics.deserialize_json(item))
+        out.append(capo_guardduty.types.finding_type_statistics._deserialize_json(item))
     return out

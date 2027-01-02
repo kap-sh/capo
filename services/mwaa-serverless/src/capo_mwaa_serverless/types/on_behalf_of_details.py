@@ -16,14 +16,14 @@ class OnBehalfOfDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OnBehalfOfDetails:
+def _deserialize_aws_json_1_0(data: dict) -> OnBehalfOfDetails:
     out: OnBehalfOfDetails = {}  # type: ignore[typeddict-item]
     if data.get("Subject") is not None:
         out["subject"] = data["Subject"]
     return out
 
 
-def redact_sensitive(value: OnBehalfOfDetails) -> dict[str, Any]:
+def _redact_sensitive(value: OnBehalfOfDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subject" in value:
         out["subject"] = "*** Sensitive Data Redacted ***"

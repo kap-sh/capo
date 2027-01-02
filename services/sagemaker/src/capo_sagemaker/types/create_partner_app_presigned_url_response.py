@@ -14,7 +14,7 @@ class CreatePartnerAppPresignedUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreatePartnerAppPresignedUrlResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreatePartnerAppPresignedUrlResponse:
     out: CreatePartnerAppPresignedUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]

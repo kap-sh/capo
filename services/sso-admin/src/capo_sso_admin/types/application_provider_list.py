@@ -11,7 +11,7 @@ ApplicationProviderList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ApplicationProviderList:
+def _deserialize_aws_json_1_1(data: list) -> ApplicationProviderList:
     import capo_sso_admin.types.application_provider
 
     out: ApplicationProviderList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ApplicationProviderList:
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.application_provider.deserialize_aws_json_1_1(item)
+            capo_sso_admin.types.application_provider._deserialize_aws_json_1_1(item)
         )
     return out

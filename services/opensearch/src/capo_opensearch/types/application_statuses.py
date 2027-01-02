@@ -11,10 +11,10 @@ ApplicationStatuses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationStatuses) -> list:
+def _serialize_json(value: ApplicationStatuses) -> list:
     import capo_opensearch.types.application_status
 
     out: list = []
     for item in value:
-        out.append(capo_opensearch.types.application_status.serialize_json(item))
+        out.append(capo_opensearch.types.application_status._serialize_json(item))
     return out

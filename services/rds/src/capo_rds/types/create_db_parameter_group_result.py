@@ -17,13 +17,15 @@ class CreateDBParameterGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateDBParameterGroupResult:
+def _deserialize_query(el: Element) -> CreateDBParameterGroupResult:
     out: CreateDBParameterGroupResult = {}  # type: ignore[typeddict-item]
     child_db_parameter_group = el.find("DBParameterGroup")
     if child_db_parameter_group is not None:
         import capo_rds.types.db_parameter_group
 
-        out["db_parameter_group"] = capo_rds.types.db_parameter_group.deserialize_query(
-            child_db_parameter_group
+        out["db_parameter_group"] = (
+            capo_rds.types.db_parameter_group._deserialize_query(
+                child_db_parameter_group
+            )
         )
     return out

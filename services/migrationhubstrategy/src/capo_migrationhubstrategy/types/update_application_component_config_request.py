@@ -40,7 +40,7 @@ class UpdateApplicationComponentConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApplicationComponentConfigRequest) -> dict:
+def _serialize_json(value: UpdateApplicationComponentConfigRequest) -> dict:
     out: dict = {}
     out["applicationComponentId"] = value["application_component_id"]
     if "inclusion_status" in value:
@@ -49,7 +49,7 @@ def serialize_json(value: UpdateApplicationComponentConfigRequest) -> dict:
         import capo_migrationhubstrategy.types.strategy_option
 
         out["strategyOption"] = (
-            capo_migrationhubstrategy.types.strategy_option.serialize_json(
+            capo_migrationhubstrategy.types.strategy_option._serialize_json(
                 value["strategy_option"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: UpdateApplicationComponentConfigRequest) -> dict:
         import capo_migrationhubstrategy.types.source_code_list
 
         out["sourceCodeList"] = (
-            capo_migrationhubstrategy.types.source_code_list.serialize_json(
+            capo_migrationhubstrategy.types.source_code_list._serialize_json(
                 value["source_code_list"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateApplicationComponentConfigRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateApplicationComponentConfigRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateApplicationComponentConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secrets_manager_key" in value:
         out["secrets_manager_key"] = "*** Sensitive Data Redacted ***"

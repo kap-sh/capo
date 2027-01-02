@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_codestar_notifications.errors.concurrent_modification_exception.ConcurrentModificationException.from_json(
+            raise capo_codestar_notifications.errors.concurrent_modification_exception.ConcurrentModificationException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_codestar_notifications.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_codestar_notifications.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_codestar_notifications.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_codestar_notifications.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codestar_notifications.errors.validation_exception.ValidationException.from_json(
+            raise capo_codestar_notifications.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:

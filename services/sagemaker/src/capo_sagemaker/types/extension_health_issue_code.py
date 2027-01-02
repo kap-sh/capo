@@ -15,5 +15,5 @@ ExtensionHealthIssueCode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ExtensionHealthIssueCode:
+def _deserialize_aws_json_1_1(data: str) -> ExtensionHealthIssueCode:
     return cast(ExtensionHealthIssueCode, data)

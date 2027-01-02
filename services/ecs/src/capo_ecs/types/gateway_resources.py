@@ -19,7 +19,7 @@ class GatewayResources(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GatewayResources:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayResources:
     out: GatewayResources = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:
         out["gateway_arn"] = data["gatewayArn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayResources:
         import capo_ecs.types.gateway_infrastructure_resources
 
         out["resources"] = (
-            capo_ecs.types.gateway_infrastructure_resources.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_infrastructure_resources._deserialize_aws_json_1_1(
                 data["resources"]
             )
         )

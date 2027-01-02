@@ -14,13 +14,13 @@ class VectorOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VectorOptions) -> dict:
+def _serialize_aws_json_1_0(value: VectorOptions) -> dict:
     out: dict = {}
     out["ServerlessVectorAcceleration"] = value["serverless_vector_acceleration"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> VectorOptions:
+def _deserialize_aws_json_1_0(data: dict) -> VectorOptions:
     out: VectorOptions = {}  # type: ignore[typeddict-item]
     if data.get("ServerlessVectorAcceleration") is not None:
         out["serverless_vector_acceleration"] = data["ServerlessVectorAcceleration"]

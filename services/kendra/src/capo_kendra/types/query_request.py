@@ -69,7 +69,7 @@ class QueryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryRequest) -> dict:
+def _serialize_aws_json_1_1(value: QueryRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     if "query_text" in value:
@@ -78,21 +78,21 @@ def serialize_aws_json_1_1(value: QueryRequest) -> dict:
         import capo_kendra.types.attribute_filter
 
         out["AttributeFilter"] = (
-            capo_kendra.types.attribute_filter.serialize_aws_json_1_1(
+            capo_kendra.types.attribute_filter._serialize_aws_json_1_1(
                 value["attribute_filter"]
             )
         )
     if "facets" in value:
         import capo_kendra.types.facet_list
 
-        out["Facets"] = capo_kendra.types.facet_list.serialize_aws_json_1_1(
+        out["Facets"] = capo_kendra.types.facet_list._serialize_aws_json_1_1(
             value["facets"]
         )
     if "requested_document_attributes" in value:
         import capo_kendra.types.document_attribute_key_list
 
         out["RequestedDocumentAttributes"] = (
-            capo_kendra.types.document_attribute_key_list.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_key_list._serialize_aws_json_1_1(
                 value["requested_document_attributes"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: QueryRequest) -> dict:
         import capo_kendra.types.query_result_type
 
         out["QueryResultTypeFilter"] = (
-            capo_kendra.types.query_result_type.serialize_aws_json_1_1(
+            capo_kendra.types.query_result_type._serialize_aws_json_1_1(
                 value["query_result_type_filter"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: QueryRequest) -> dict:
         import capo_kendra.types.document_relevance_override_configuration_list
 
         out["DocumentRelevanceOverrideConfigurations"] = (
-            capo_kendra.types.document_relevance_override_configuration_list.serialize_aws_json_1_1(
+            capo_kendra.types.document_relevance_override_configuration_list._serialize_aws_json_1_1(
                 value["document_relevance_override_configurations"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_aws_json_1_1(value: QueryRequest) -> dict:
         import capo_kendra.types.sorting_configuration
 
         out["SortingConfiguration"] = (
-            capo_kendra.types.sorting_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.sorting_configuration._serialize_aws_json_1_1(
                 value["sorting_configuration"]
             )
         )
@@ -128,14 +128,14 @@ def serialize_aws_json_1_1(value: QueryRequest) -> dict:
         import capo_kendra.types.sorting_configuration_list
 
         out["SortingConfigurations"] = (
-            capo_kendra.types.sorting_configuration_list.serialize_aws_json_1_1(
+            capo_kendra.types.sorting_configuration_list._serialize_aws_json_1_1(
                 value["sorting_configurations"]
             )
         )
     if "user_context" in value:
         import capo_kendra.types.user_context
 
-        out["UserContext"] = capo_kendra.types.user_context.serialize_aws_json_1_1(
+        out["UserContext"] = capo_kendra.types.user_context._serialize_aws_json_1_1(
             value["user_context"]
         )
     if "visitor_id" in value:
@@ -144,7 +144,7 @@ def serialize_aws_json_1_1(value: QueryRequest) -> dict:
         import capo_kendra.types.spell_correction_configuration
 
         out["SpellCorrectionConfiguration"] = (
-            capo_kendra.types.spell_correction_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.spell_correction_configuration._serialize_aws_json_1_1(
                 value["spell_correction_configuration"]
             )
         )
@@ -152,7 +152,7 @@ def serialize_aws_json_1_1(value: QueryRequest) -> dict:
         import capo_kendra.types.collapse_configuration
 
         out["CollapseConfiguration"] = (
-            capo_kendra.types.collapse_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.collapse_configuration._serialize_aws_json_1_1(
                 value["collapse_configuration"]
             )
         )

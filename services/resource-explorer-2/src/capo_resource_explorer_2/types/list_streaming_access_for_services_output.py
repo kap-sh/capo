@@ -16,13 +16,13 @@ class ListStreamingAccessForServicesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListStreamingAccessForServicesOutput:
+def _deserialize_json(data: dict) -> ListStreamingAccessForServicesOutput:
     out: ListStreamingAccessForServicesOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamingAccessForServices") is not None:
         import capo_resource_explorer_2.types.streaming_access_details_list
 
         out["streaming_access_for_services"] = (
-            capo_resource_explorer_2.types.streaming_access_details_list.deserialize_json(
+            capo_resource_explorer_2.types.streaming_access_details_list._deserialize_json(
                 data["StreamingAccessForServices"]
             )
         )

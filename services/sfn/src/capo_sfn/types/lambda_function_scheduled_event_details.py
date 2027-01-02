@@ -30,7 +30,7 @@ class LambdaFunctionScheduledEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionScheduledEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> LambdaFunctionScheduledEventDetails:
     out: LambdaFunctionScheduledEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:
         out["resource"] = data["resource"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionScheduledEventDetails:
         import capo_sfn.types.history_event_execution_data_details
 
         out["input_details"] = (
-            capo_sfn.types.history_event_execution_data_details.deserialize_aws_json_1_0(
+            capo_sfn.types.history_event_execution_data_details._deserialize_aws_json_1_0(
                 data["inputDetails"]
             )
         )
@@ -52,14 +52,14 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionScheduledEventDetails:
         import capo_sfn.types.task_credentials
 
         out["task_credentials"] = (
-            capo_sfn.types.task_credentials.deserialize_aws_json_1_0(
+            capo_sfn.types.task_credentials._deserialize_aws_json_1_0(
                 data["taskCredentials"]
             )
         )
     return out
 
 
-def redact_sensitive(value: LambdaFunctionScheduledEventDetails) -> dict[str, Any]:
+def _redact_sensitive(value: LambdaFunctionScheduledEventDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"

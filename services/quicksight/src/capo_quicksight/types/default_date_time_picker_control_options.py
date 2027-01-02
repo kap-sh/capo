@@ -24,13 +24,13 @@ class DefaultDateTimePickerControlOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultDateTimePickerControlOptions) -> dict:
+def _serialize_json(value: DefaultDateTimePickerControlOptions) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_quicksight.types.sheet_control_date_time_picker_type
 
         out["Type"] = (
-            capo_quicksight.types.sheet_control_date_time_picker_type.serialize_json(
+            capo_quicksight.types.sheet_control_date_time_picker_type._serialize_json(
                 value["type"]
             )
         )
@@ -38,26 +38,26 @@ def serialize_json(value: DefaultDateTimePickerControlOptions) -> dict:
         import capo_quicksight.types.date_time_picker_control_display_options
 
         out["DisplayOptions"] = (
-            capo_quicksight.types.date_time_picker_control_display_options.serialize_json(
+            capo_quicksight.types.date_time_picker_control_display_options._serialize_json(
                 value["display_options"]
             )
         )
     if "commit_mode" in value:
         import capo_quicksight.types.commit_mode
 
-        out["CommitMode"] = capo_quicksight.types.commit_mode.serialize_json(
+        out["CommitMode"] = capo_quicksight.types.commit_mode._serialize_json(
             value["commit_mode"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DefaultDateTimePickerControlOptions:
+def _deserialize_json(data: dict) -> DefaultDateTimePickerControlOptions:
     out: DefaultDateTimePickerControlOptions = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_quicksight.types.sheet_control_date_time_picker_type
 
         out["type"] = (
-            capo_quicksight.types.sheet_control_date_time_picker_type.deserialize_json(
+            capo_quicksight.types.sheet_control_date_time_picker_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> DefaultDateTimePickerControlOptions:
         import capo_quicksight.types.date_time_picker_control_display_options
 
         out["display_options"] = (
-            capo_quicksight.types.date_time_picker_control_display_options.deserialize_json(
+            capo_quicksight.types.date_time_picker_control_display_options._deserialize_json(
                 data["DisplayOptions"]
             )
         )
     if data.get("CommitMode") is not None:
         import capo_quicksight.types.commit_mode
 
-        out["commit_mode"] = capo_quicksight.types.commit_mode.deserialize_json(
+        out["commit_mode"] = capo_quicksight.types.commit_mode._deserialize_json(
             data["CommitMode"]
         )
     return out

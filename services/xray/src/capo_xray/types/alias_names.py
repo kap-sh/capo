@@ -9,5 +9,5 @@ AliasNames: TypeAlias = list["capo_xray.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AliasNames:
+def _deserialize_json(data: list) -> AliasNames:
     return [item for item in data if item is not None]

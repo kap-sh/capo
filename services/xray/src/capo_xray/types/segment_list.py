@@ -9,12 +9,12 @@ SegmentList: TypeAlias = list["capo_xray.types.segment.Segment"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SegmentList:
+def _deserialize_json(data: list) -> SegmentList:
     import capo_xray.types.segment
 
     out: SegmentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.segment.deserialize_json(item))
+        out.append(capo_xray.types.segment._deserialize_json(item))
     return out

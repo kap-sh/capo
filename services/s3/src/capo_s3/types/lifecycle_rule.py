@@ -44,12 +44,12 @@ class LifecycleRule(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: LifecycleRule, parent: Element, tag: str) -> None:
+def _serialize_xml(value: LifecycleRule, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "expiration" in value:
         import capo_s3.types.lifecycle_expiration
 
-        capo_s3.types.lifecycle_expiration.serialize_xml(
+        capo_s3.types.lifecycle_expiration._serialize_xml(
             value["expiration"], el, "Expiration"
         )
     if "id" in value:
@@ -59,45 +59,47 @@ def serialize_xml(value: LifecycleRule, parent: Element, tag: str) -> None:
     if "filter" in value:
         import capo_s3.types.lifecycle_rule_filter
 
-        capo_s3.types.lifecycle_rule_filter.serialize_xml(value["filter"], el, "Filter")
+        capo_s3.types.lifecycle_rule_filter._serialize_xml(
+            value["filter"], el, "Filter"
+        )
     import capo_s3.types.expiration_status
 
-    capo_s3.types.expiration_status.serialize_xml(value["status"], el, "Status")
+    capo_s3.types.expiration_status._serialize_xml(value["status"], el, "Status")
     if "transitions" in value:
         import capo_s3.types.transition_list
 
-        capo_s3.types.transition_list.serialize_xml_flat(
+        capo_s3.types.transition_list._serialize_xml_flat(
             value["transitions"], el, "Transition"
         )
     if "noncurrent_version_transitions" in value:
         import capo_s3.types.noncurrent_version_transition_list
 
-        capo_s3.types.noncurrent_version_transition_list.serialize_xml_flat(
+        capo_s3.types.noncurrent_version_transition_list._serialize_xml_flat(
             value["noncurrent_version_transitions"], el, "NoncurrentVersionTransition"
         )
     if "noncurrent_version_expiration" in value:
         import capo_s3.types.noncurrent_version_expiration
 
-        capo_s3.types.noncurrent_version_expiration.serialize_xml(
+        capo_s3.types.noncurrent_version_expiration._serialize_xml(
             value["noncurrent_version_expiration"], el, "NoncurrentVersionExpiration"
         )
     if "abort_incomplete_multipart_upload" in value:
         import capo_s3.types.abort_incomplete_multipart_upload
 
-        capo_s3.types.abort_incomplete_multipart_upload.serialize_xml(
+        capo_s3.types.abort_incomplete_multipart_upload._serialize_xml(
             value["abort_incomplete_multipart_upload"],
             el,
             "AbortIncompleteMultipartUpload",
         )
 
 
-def deserialize_xml(el: Element) -> LifecycleRule:
+def _deserialize_xml(el: Element) -> LifecycleRule:
     out: LifecycleRule = {}  # type: ignore[typeddict-item]
     child_expiration = el.find("Expiration")
     if child_expiration is not None:
         import capo_s3.types.lifecycle_expiration
 
-        out["expiration"] = capo_s3.types.lifecycle_expiration.deserialize_xml(
+        out["expiration"] = capo_s3.types.lifecycle_expiration._deserialize_xml(
             child_expiration
         )
     child_id = el.find("ID")
@@ -110,14 +112,14 @@ def deserialize_xml(el: Element) -> LifecycleRule:
     if child_filter is not None:
         import capo_s3.types.lifecycle_rule_filter
 
-        out["filter"] = capo_s3.types.lifecycle_rule_filter.deserialize_xml(
+        out["filter"] = capo_s3.types.lifecycle_rule_filter._deserialize_xml(
             child_filter
         )
     child_status = el.find("Status")
     if child_status is not None:
         import capo_s3.types.expiration_status
 
-        out["status"] = capo_s3.types.expiration_status.deserialize_xml(child_status)
+        out["status"] = capo_s3.types.expiration_status._deserialize_xml(child_status)
     else:
         import typing
 
@@ -127,14 +129,14 @@ def deserialize_xml(el: Element) -> LifecycleRule:
     if el.find("Transition") is not None:
         import capo_s3.types.transition_list
 
-        out["transitions"] = capo_s3.types.transition_list.deserialize_xml_flat(
+        out["transitions"] = capo_s3.types.transition_list._deserialize_xml_flat(
             el, "Transition"
         )
     if el.find("NoncurrentVersionTransition") is not None:
         import capo_s3.types.noncurrent_version_transition_list
 
         out["noncurrent_version_transitions"] = (
-            capo_s3.types.noncurrent_version_transition_list.deserialize_xml_flat(
+            capo_s3.types.noncurrent_version_transition_list._deserialize_xml_flat(
                 el, "NoncurrentVersionTransition"
             )
         )
@@ -143,7 +145,7 @@ def deserialize_xml(el: Element) -> LifecycleRule:
         import capo_s3.types.noncurrent_version_expiration
 
         out["noncurrent_version_expiration"] = (
-            capo_s3.types.noncurrent_version_expiration.deserialize_xml(
+            capo_s3.types.noncurrent_version_expiration._deserialize_xml(
                 child_noncurrent_version_expiration
             )
         )
@@ -152,7 +154,7 @@ def deserialize_xml(el: Element) -> LifecycleRule:
         import capo_s3.types.abort_incomplete_multipart_upload
 
         out["abort_incomplete_multipart_upload"] = (
-            capo_s3.types.abort_incomplete_multipart_upload.deserialize_xml(
+            capo_s3.types.abort_incomplete_multipart_upload._deserialize_xml(
                 child_abort_incomplete_multipart_upload
             )
         )

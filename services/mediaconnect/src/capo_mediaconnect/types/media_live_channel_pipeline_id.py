@@ -9,9 +9,9 @@ MediaLiveChannelPipelineId: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaLiveChannelPipelineId) -> str:
+def _serialize_json(value: MediaLiveChannelPipelineId) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MediaLiveChannelPipelineId:
+def _deserialize_json(data: str) -> MediaLiveChannelPipelineId:
     return cast(MediaLiveChannelPipelineId, data)

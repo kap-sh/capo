@@ -19,15 +19,15 @@ class Origins(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Origins, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Origins, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Quantity").text = str(value["quantity"])
     import capo_cloudfront.types.origin_list
 
-    capo_cloudfront.types.origin_list.serialize_xml(value["items"], el, "Items")
+    capo_cloudfront.types.origin_list._serialize_xml(value["items"], el, "Items")
 
 
-def deserialize_xml(el: Element) -> Origins:
+def _deserialize_xml(el: Element) -> Origins:
     out: Origins = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")
     if child_quantity is not None:
@@ -38,18 +38,18 @@ def deserialize_xml(el: Element) -> Origins:
     if child_items is not None:
         import capo_cloudfront.types.origin_list
 
-        out["items"] = capo_cloudfront.types.origin_list.deserialize_xml(child_items)
+        out["items"] = capo_cloudfront.types.origin_list._deserialize_xml(child_items)
     else:
         out["items"] = []
     return out
 
 
-def redact_sensitive(value: Origins) -> dict[str, Any]:
+def _redact_sensitive(value: Origins) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_cloudfront.types.origin_list
 
-        out["items"] = capo_cloudfront.types.origin_list.redact_sensitive(
+        out["items"] = capo_cloudfront.types.origin_list._redact_sensitive(
             value["items"]
         )
     return out

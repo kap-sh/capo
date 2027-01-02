@@ -24,12 +24,12 @@ class RedshiftQueryEngineStorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftQueryEngineStorageConfiguration) -> dict:
+def _serialize_json(value: RedshiftQueryEngineStorageConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.redshift_query_engine_storage_type
 
     out["type"] = (
-        capo_bedrock_agent.types.redshift_query_engine_storage_type.serialize_json(
+        capo_bedrock_agent.types.redshift_query_engine_storage_type._serialize_json(
             value["type"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: RedshiftQueryEngineStorageConfiguration) -> dict:
         import capo_bedrock_agent.types.redshift_query_engine_aws_data_catalog_storage_configuration
 
         out["awsDataCatalogConfiguration"] = (
-            capo_bedrock_agent.types.redshift_query_engine_aws_data_catalog_storage_configuration.serialize_json(
+            capo_bedrock_agent.types.redshift_query_engine_aws_data_catalog_storage_configuration._serialize_json(
                 value["aws_data_catalog_configuration"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: RedshiftQueryEngineStorageConfiguration) -> dict:
         import capo_bedrock_agent.types.redshift_query_engine_redshift_storage_configuration
 
         out["redshiftConfiguration"] = (
-            capo_bedrock_agent.types.redshift_query_engine_redshift_storage_configuration.serialize_json(
+            capo_bedrock_agent.types.redshift_query_engine_redshift_storage_configuration._serialize_json(
                 value["redshift_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftQueryEngineStorageConfiguration:
+def _deserialize_json(data: dict) -> RedshiftQueryEngineStorageConfiguration:
     out: RedshiftQueryEngineStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.redshift_query_engine_storage_type
 
         out["type"] = (
-            capo_bedrock_agent.types.redshift_query_engine_storage_type.deserialize_json(
+            capo_bedrock_agent.types.redshift_query_engine_storage_type._deserialize_json(
                 data["type"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> RedshiftQueryEngineStorageConfiguration:
         import capo_bedrock_agent.types.redshift_query_engine_aws_data_catalog_storage_configuration
 
         out["aws_data_catalog_configuration"] = (
-            capo_bedrock_agent.types.redshift_query_engine_aws_data_catalog_storage_configuration.deserialize_json(
+            capo_bedrock_agent.types.redshift_query_engine_aws_data_catalog_storage_configuration._deserialize_json(
                 data["awsDataCatalogConfiguration"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> RedshiftQueryEngineStorageConfiguration:
         import capo_bedrock_agent.types.redshift_query_engine_redshift_storage_configuration
 
         out["redshift_configuration"] = (
-            capo_bedrock_agent.types.redshift_query_engine_redshift_storage_configuration.deserialize_json(
+            capo_bedrock_agent.types.redshift_query_engine_redshift_storage_configuration._deserialize_json(
                 data["redshiftConfiguration"]
             )
         )

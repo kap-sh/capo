@@ -16,25 +16,25 @@ class ProxyIpConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyIpConfiguration) -> dict:
+def _serialize_cbor(value: ProxyIpConfiguration) -> dict:
     out: dict = {}
     import capo_elb_proxy.types.proxy_ip_addressing_configuration
 
     out["ipAddressingConfiguration"] = (
-        capo_elb_proxy.types.proxy_ip_addressing_configuration.serialize_cbor(
+        capo_elb_proxy.types.proxy_ip_addressing_configuration._serialize_cbor(
             value["ip_addressing_configuration"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ProxyIpConfiguration:
+def _deserialize_cbor(data: dict) -> ProxyIpConfiguration:
     out: ProxyIpConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ipAddressingConfiguration") is not None:
         import capo_elb_proxy.types.proxy_ip_addressing_configuration
 
         out["ip_addressing_configuration"] = (
-            capo_elb_proxy.types.proxy_ip_addressing_configuration.deserialize_cbor(
+            capo_elb_proxy.types.proxy_ip_addressing_configuration._deserialize_cbor(
                 data["ipAddressingConfiguration"]
             )
         )

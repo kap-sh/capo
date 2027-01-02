@@ -14,12 +14,12 @@ class UpdateMultiplexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateMultiplexResponse:
+def _deserialize_json(data: dict) -> UpdateMultiplexResponse:
     out: UpdateMultiplexResponse = {}  # type: ignore[typeddict-item]
     if data.get("multiplex") is not None:
         import capo_medialive.types.multiplex
 
-        out["multiplex"] = capo_medialive.types.multiplex.deserialize_json(
+        out["multiplex"] = capo_medialive.types.multiplex._deserialize_json(
             data["multiplex"]
         )
     return out

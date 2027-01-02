@@ -16,13 +16,13 @@ class ContainerServicesListResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerServicesListResult:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerServicesListResult:
     out: ContainerServicesListResult = {}  # type: ignore[typeddict-item]
     if data.get("containerServices") is not None:
         import capo_lightsail.types.container_service_list
 
         out["container_services"] = (
-            capo_lightsail.types.container_service_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_list._deserialize_aws_json_1_1(
                 data["containerServices"]
             )
         )

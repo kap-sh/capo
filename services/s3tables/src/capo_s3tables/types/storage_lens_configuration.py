@@ -35,39 +35,41 @@ class StorageLensConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageLensConfiguration) -> dict:
+def _serialize_json(value: StorageLensConfiguration) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     import capo_s3tables.types.storage_lens_metrics_category_list
 
     out["advancedMetricsCategories"] = (
-        capo_s3tables.types.storage_lens_metrics_category_list.serialize_json(
+        capo_s3tables.types.storage_lens_metrics_category_list._serialize_json(
             value["advanced_metrics_categories"]
         )
     )
     if "include" in value:
         import capo_s3tables.types.storage_lens_scope
 
-        out["include"] = capo_s3tables.types.storage_lens_scope.serialize_json(
+        out["include"] = capo_s3tables.types.storage_lens_scope._serialize_json(
             value["include"]
         )
     if "exclude" in value:
         import capo_s3tables.types.storage_lens_scope
 
-        out["exclude"] = capo_s3tables.types.storage_lens_scope.serialize_json(
+        out["exclude"] = capo_s3tables.types.storage_lens_scope._serialize_json(
             value["exclude"]
         )
     if "data_export" in value:
         import capo_s3tables.types.storage_lens_data_export
 
-        out["dataExport"] = capo_s3tables.types.storage_lens_data_export.serialize_json(
-            value["data_export"]
+        out["dataExport"] = (
+            capo_s3tables.types.storage_lens_data_export._serialize_json(
+                value["data_export"]
+            )
         )
     out["isEnabled"] = value["is_enabled"]
     if "aws_org" in value:
         import capo_s3tables.types.storage_lens_aws_org
 
-        out["awsOrg"] = capo_s3tables.types.storage_lens_aws_org.serialize_json(
+        out["awsOrg"] = capo_s3tables.types.storage_lens_aws_org._serialize_json(
             value["aws_org"]
         )
     if "storage_lens_arn" in value:
@@ -75,7 +77,7 @@ def serialize_json(value: StorageLensConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StorageLensConfiguration:
+def _deserialize_json(data: dict) -> StorageLensConfiguration:
     out: StorageLensConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -85,7 +87,7 @@ def deserialize_json(data: dict) -> StorageLensConfiguration:
         import capo_s3tables.types.storage_lens_metrics_category_list
 
         out["advanced_metrics_categories"] = (
-            capo_s3tables.types.storage_lens_metrics_category_list.deserialize_json(
+            capo_s3tables.types.storage_lens_metrics_category_list._deserialize_json(
                 data["advancedMetricsCategories"]
             )
         )
@@ -94,20 +96,20 @@ def deserialize_json(data: dict) -> StorageLensConfiguration:
     if data.get("include") is not None:
         import capo_s3tables.types.storage_lens_scope
 
-        out["include"] = capo_s3tables.types.storage_lens_scope.deserialize_json(
+        out["include"] = capo_s3tables.types.storage_lens_scope._deserialize_json(
             data["include"]
         )
     if data.get("exclude") is not None:
         import capo_s3tables.types.storage_lens_scope
 
-        out["exclude"] = capo_s3tables.types.storage_lens_scope.deserialize_json(
+        out["exclude"] = capo_s3tables.types.storage_lens_scope._deserialize_json(
             data["exclude"]
         )
     if data.get("dataExport") is not None:
         import capo_s3tables.types.storage_lens_data_export
 
         out["data_export"] = (
-            capo_s3tables.types.storage_lens_data_export.deserialize_json(
+            capo_s3tables.types.storage_lens_data_export._deserialize_json(
                 data["dataExport"]
             )
         )
@@ -118,7 +120,7 @@ def deserialize_json(data: dict) -> StorageLensConfiguration:
     if data.get("awsOrg") is not None:
         import capo_s3tables.types.storage_lens_aws_org
 
-        out["aws_org"] = capo_s3tables.types.storage_lens_aws_org.deserialize_json(
+        out["aws_org"] = capo_s3tables.types.storage_lens_aws_org._deserialize_json(
             data["awsOrg"]
         )
     if data.get("storageLensArn") is not None:

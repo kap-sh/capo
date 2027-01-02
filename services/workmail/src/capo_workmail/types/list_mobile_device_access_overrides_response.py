@@ -19,13 +19,13 @@ class ListMobileDeviceAccessOverridesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMobileDeviceAccessOverridesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMobileDeviceAccessOverridesResponse:
     out: ListMobileDeviceAccessOverridesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Overrides") is not None:
         import capo_workmail.types.mobile_device_access_overrides_list
 
         out["overrides"] = (
-            capo_workmail.types.mobile_device_access_overrides_list.deserialize_aws_json_1_1(
+            capo_workmail.types.mobile_device_access_overrides_list._deserialize_aws_json_1_1(
                 data["Overrides"]
             )
         )

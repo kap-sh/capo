@@ -21,13 +21,13 @@ class HdrMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HdrMetadata:
+def _deserialize_json(data: dict) -> HdrMetadata:
     out: HdrMetadata = {}  # type: ignore[typeddict-item]
     if data.get("contentLightLevel") is not None:
         import capo_mediaconvert.types.content_light_level
 
         out["content_light_level"] = (
-            capo_mediaconvert.types.content_light_level.deserialize_json(
+            capo_mediaconvert.types.content_light_level._deserialize_json(
                 data["contentLightLevel"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> HdrMetadata:
         import capo_mediaconvert.types.mastering_display_color_volume
 
         out["mastering_display_color_volume"] = (
-            capo_mediaconvert.types.mastering_display_color_volume.deserialize_json(
+            capo_mediaconvert.types.mastering_display_color_volume._deserialize_json(
                 data["masteringDisplayColorVolume"]
             )
         )

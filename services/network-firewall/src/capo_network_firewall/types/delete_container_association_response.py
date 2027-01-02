@@ -26,7 +26,7 @@ class DeleteContainerAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteContainerAssociationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteContainerAssociationResponse:
     out: DeleteContainerAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContainerAssociationName") is not None:
         out["container_association_name"] = data["ContainerAssociationName"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteContainerAssociationResponse:
         import capo_network_firewall.types.container_association_status
 
         out["status"] = (
-            capo_network_firewall.types.container_association_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.container_association_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteContainerAssociationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteContainerAssociationResponse:
+def _deserialize_cbor(data: dict) -> DeleteContainerAssociationResponse:
     out: DeleteContainerAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContainerAssociationName") is not None:
         out["container_association_name"] = data["ContainerAssociationName"]
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> DeleteContainerAssociationResponse:
         import capo_network_firewall.types.container_association_status
 
         out["status"] = (
-            capo_network_firewall.types.container_association_status.deserialize_cbor(
+            capo_network_firewall.types.container_association_status._deserialize_cbor(
                 data["Status"]
             )
         )

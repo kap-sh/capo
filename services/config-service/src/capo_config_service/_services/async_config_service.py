@@ -445,7 +445,7 @@ class AsyncConfigServiceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncConfigServiceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -517,7 +517,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateResourceTypes")
         )
         input_: capo_config_service.types.associate_resource_types_request.AssociateResourceTypesRequest = {
@@ -567,7 +567,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetAggregateResourceConfig")
         )
         input_: capo_config_service.types.batch_get_aggregate_resource_config_request.BatchGetAggregateResourceConfigRequest = {
@@ -615,7 +615,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetResourceConfig")
         )
         input_: capo_config_service.types.batch_get_resource_config_request.BatchGetResourceConfigRequest = {
@@ -661,7 +661,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAggregationAuthorization")
         )
         input_: capo_config_service.types.delete_aggregation_authorization_request.DeleteAggregationAuthorizationRequest = {
@@ -707,7 +707,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigRule")
         )
         input_: capo_config_service.types.delete_config_rule_request.DeleteConfigRuleRequest = {
@@ -751,7 +751,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationAggregator")
         )
         input_: capo_config_service.types.delete_configuration_aggregator_request.DeleteConfigurationAggregatorRequest = {
@@ -796,7 +796,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationRecorder")
         )
         input_: capo_config_service.types.delete_configuration_recorder_request.DeleteConfigurationRecorderRequest = {
@@ -841,7 +841,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConformancePack")
         )
         input_: capo_config_service.types.delete_conformance_pack_request.DeleteConformancePackRequest = {
@@ -886,7 +886,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_config_service.types.delete_connector_request.DeleteConnectorRequest = {
@@ -931,7 +931,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeliveryChannel")
         )
         input_: capo_config_service.types.delete_delivery_channel_request.DeleteDeliveryChannelRequest = {
@@ -978,7 +978,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEvaluationResults")
         )
         input_: capo_config_service.types.delete_evaluation_results_request.DeleteEvaluationResultsRequest = {
@@ -1024,7 +1024,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOrganizationConfigRule")
         )
         input_: capo_config_service.types.delete_organization_config_rule_request.DeleteOrganizationConfigRuleRequest = {
@@ -1070,7 +1070,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOrganizationConformancePack")
         )
         input_: capo_config_service.types.delete_organization_conformance_pack_request.DeleteOrganizationConformancePackRequest = {
@@ -1116,7 +1116,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePendingAggregationRequest")
         )
         input_: capo_config_service.types.delete_pending_aggregation_request_request.DeletePendingAggregationRequestRequest = {
@@ -1168,7 +1168,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRemediationConfiguration")
         )
         input_: capo_config_service.types.delete_remediation_configuration_request.DeleteRemediationConfigurationRequest = {
@@ -1218,7 +1218,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRemediationExceptions")
         )
         input_: capo_config_service.types.delete_remediation_exceptions_request.DeleteRemediationExceptionsRequest = {
@@ -1266,7 +1266,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceConfig")
         )
         input_: capo_config_service.types.delete_resource_config_request.DeleteResourceConfigRequest = {
@@ -1312,7 +1312,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRetentionConfiguration")
         )
         input_: capo_config_service.types.delete_retention_configuration_request.DeleteRetentionConfigurationRequest = {
@@ -1366,7 +1366,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteServiceLinkedConfigurationRecorder"),
         )
@@ -1416,7 +1416,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStoredQuery")
         )
         input_: capo_config_service.types.delete_stored_query_request.DeleteStoredQueryRequest = {
@@ -1464,7 +1464,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeliverConfigSnapshot")
         )
         input_: capo_config_service.types.deliver_config_snapshot_request.DeliverConfigSnapshotRequest = {
@@ -1523,7 +1523,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAggregateComplianceByConfigRules"),
         )
@@ -1615,7 +1615,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAggregateComplianceByConformancePacks"),
         )
@@ -1702,7 +1702,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAggregationAuthorizations")
         )
         input_: capo_config_service.types.describe_aggregation_authorizations_request.DescribeAggregationAuthorizationsRequest = {}
@@ -1782,7 +1782,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeComplianceByConfigRule")
         )
         input_: capo_config_service.types.describe_compliance_by_config_rule_request.DescribeComplianceByConfigRuleRequest = {}
@@ -1875,7 +1875,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeComplianceByResource")
         )
         input_: capo_config_service.types.describe_compliance_by_resource_request.DescribeComplianceByResourceRequest = {}
@@ -1971,7 +1971,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigRuleEvaluationStatus")
         )
         input_: capo_config_service.types.describe_config_rule_evaluation_status_request.DescribeConfigRuleEvaluationStatusRequest = {}
@@ -2057,7 +2057,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigRules")
         )
         input_: capo_config_service.types.describe_config_rules_request.DescribeConfigRulesRequest = {}
@@ -2144,7 +2144,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigurationAggregators")
         )
         input_: capo_config_service.types.describe_configuration_aggregators_request.DescribeConfigurationAggregatorsRequest = {}
@@ -2231,7 +2231,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeConfigurationAggregatorSourcesStatus"),
         )
@@ -2323,7 +2323,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigurationRecorders")
         )
         input_: capo_config_service.types.describe_configuration_recorders_request.DescribeConfigurationRecordersRequest = {}
@@ -2384,7 +2384,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigurationRecorderStatus")
         )
         input_: capo_config_service.types.describe_configuration_recorder_status_request.DescribeConfigurationRecorderStatusRequest = {}
@@ -2448,7 +2448,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConformancePackCompliance")
         )
         input_: capo_config_service.types.describe_conformance_pack_compliance_request.DescribeConformancePackComplianceRequest = {
@@ -2545,7 +2545,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConformancePacks")
         )
         input_: capo_config_service.types.describe_conformance_packs_request.DescribeConformancePacksRequest = {}
@@ -2643,7 +2643,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConformancePackStatus")
         )
         input_: capo_config_service.types.describe_conformance_pack_status_request.DescribeConformancePackStatusRequest = {}
@@ -2729,7 +2729,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDeliveryChannels")
         )
         input_: capo_config_service.types.describe_delivery_channels_request.DescribeDeliveryChannelsRequest = {}
@@ -2777,7 +2777,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDeliveryChannelStatus")
         )
         input_: capo_config_service.types.describe_delivery_channel_status_request.DescribeDeliveryChannelStatusRequest = {}
@@ -2834,7 +2834,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationConfigRules")
         )
         input_: capo_config_service.types.describe_organization_config_rules_request.DescribeOrganizationConfigRulesRequest = {}
@@ -2923,7 +2923,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationConfigRuleStatuses")
         )
         input_: capo_config_service.types.describe_organization_config_rule_statuses_request.DescribeOrganizationConfigRuleStatusesRequest = {}
@@ -3012,7 +3012,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationConformancePacks")
         )
         input_: capo_config_service.types.describe_organization_conformance_packs_request.DescribeOrganizationConformancePacksRequest = {}
@@ -3103,7 +3103,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeOrganizationConformancePackStatuses"),
         )
@@ -3192,7 +3192,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePendingAggregationRequests")
         )
         input_: capo_config_service.types.describe_pending_aggregation_requests_request.DescribePendingAggregationRequestsRequest = {}
@@ -3263,7 +3263,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRemediationConfigurations")
         )
         input_: capo_config_service.types.describe_remediation_configurations_request.DescribeRemediationConfigurationsRequest = {
@@ -3318,7 +3318,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRemediationExceptions")
         )
         input_: capo_config_service.types.describe_remediation_exceptions_request.DescribeRemediationExceptionsRequest = {
@@ -3406,7 +3406,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRemediationExecutionStatus")
         )
         input_: capo_config_service.types.describe_remediation_execution_status_request.DescribeRemediationExecutionStatusRequest = {
@@ -3492,7 +3492,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRetentionConfigurations")
         )
         input_: capo_config_service.types.describe_retention_configurations_request.DescribeRetentionConfigurationsRequest = {}
@@ -3568,7 +3568,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateResourceTypes")
         )
         input_: capo_config_service.types.disassociate_resource_types_request.DisassociateResourceTypesRequest = {
@@ -3632,7 +3632,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAggregateComplianceDetailsByConfigRule"),
         )
@@ -3739,7 +3739,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAggregateConfigRuleComplianceSummary"),
         )
@@ -3841,7 +3841,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAggregateConformancePackComplianceSummary"),
         )
@@ -3943,7 +3943,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAggregateDiscoveredResourceCounts")
         )
         input_: capo_config_service.types.get_aggregate_discovered_resource_counts_request.GetAggregateDiscoveredResourceCountsRequest = {
@@ -4034,7 +4034,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAggregateResourceConfig")
         )
         input_: capo_config_service.types.get_aggregate_resource_config_request.GetAggregateResourceConfigRequest = {
@@ -4091,7 +4091,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComplianceDetailsByConfigRule")
         )
         input_: capo_config_service.types.get_compliance_details_by_config_rule_request.GetComplianceDetailsByConfigRuleRequest = {
@@ -4187,7 +4187,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComplianceDetailsByResource")
         )
         input_: capo_config_service.types.get_compliance_details_by_resource_request.GetComplianceDetailsByResourceRequest = {}
@@ -4270,7 +4270,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComplianceSummaryByConfigRule")
         )
 
@@ -4315,7 +4315,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComplianceSummaryByResourceType")
         )
         input_: capo_config_service.types.get_compliance_summary_by_resource_type_request.GetComplianceSummaryByResourceTypeRequest = {}
@@ -4375,7 +4375,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConformancePackComplianceDetails")
         )
         input_: capo_config_service.types.get_conformance_pack_compliance_details_request.GetConformancePackComplianceDetailsRequest = {
@@ -4463,7 +4463,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConformancePackComplianceSummary")
         )
         input_: capo_config_service.types.get_conformance_pack_compliance_summary_request.GetConformancePackComplianceSummaryRequest = {
@@ -4542,7 +4542,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnector")
         )
         input_: capo_config_service.types.get_connector_request.GetConnectorRequest = {
@@ -4590,7 +4590,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomRulePolicy")
         )
         input_: capo_config_service.types.get_custom_rule_policy_request.GetCustomRulePolicyRequest = {}
@@ -4644,7 +4644,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDiscoveredResourceCounts")
         )
         input_: capo_config_service.types.get_discovered_resource_counts_request.GetDiscoveredResourceCountsRequest = {}
@@ -4731,7 +4731,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetOrganizationConfigRuleDetailedStatus"),
         )
@@ -4829,7 +4829,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetOrganizationConformancePackDetailedStatus"),
         )
@@ -4915,7 +4915,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOrganizationCustomRulePolicy")
         )
         input_: capo_config_service.types.get_organization_custom_rule_policy_request.GetOrganizationCustomRulePolicyRequest = {
@@ -4982,7 +4982,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceConfigHistory")
         )
         input_: capo_config_service.types.get_resource_config_history_request.GetResourceConfigHistoryRequest = {
@@ -5077,7 +5077,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceEvaluationSummary")
         )
         input_: capo_config_service.types.get_resource_evaluation_summary_request.GetResourceEvaluationSummaryRequest = {
@@ -5124,7 +5124,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStoredQuery")
         )
         input_: capo_config_service.types.get_stored_query_request.GetStoredQueryRequest = {
@@ -5183,7 +5183,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAggregateDiscoveredResources")
         )
         input_: capo_config_service.types.list_aggregate_discovered_resources_request.ListAggregateDiscoveredResourcesRequest = {
@@ -5274,7 +5274,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationRecorders")
         )
         input_: capo_config_service.types.list_configuration_recorders_request.ListConfigurationRecordersRequest = {}
@@ -5366,7 +5366,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConformancePackComplianceScores")
         )
         input_: capo_config_service.types.list_conformance_pack_compliance_scores_request.ListConformancePackComplianceScoresRequest = {}
@@ -5458,7 +5458,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectors")
         )
         input_: capo_config_service.types.list_connectors_request.ListConnectorsRequest = {}
@@ -5555,7 +5555,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDiscoveredResources")
         )
         input_: capo_config_service.types.list_discovered_resources_request.ListDiscoveredResourcesRequest = {
@@ -5657,7 +5657,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceEvaluations")
         )
         input_: capo_config_service.types.list_resource_evaluations_request.ListResourceEvaluationsRequest = {}
@@ -5738,7 +5738,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStoredQueries")
         )
         input_: capo_config_service.types.list_stored_queries_request.ListStoredQueriesRequest = {}
@@ -5813,7 +5813,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_config_service.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -5891,7 +5891,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAggregationAuthorization")
         )
         input_: capo_config_service.types.put_aggregation_authorization_request.PutAggregationAuthorizationRequest = {
@@ -5944,7 +5944,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigRule")
         )
         input_: capo_config_service.types.put_config_rule_request.PutConfigRuleRequest = {
@@ -6011,7 +6011,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationAggregator")
         )
         input_: capo_config_service.types.put_configuration_aggregator_request.PutConfigurationAggregatorRequest = {
@@ -6070,7 +6070,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConfigurationRecorder")
         )
         input_: capo_config_service.types.put_configuration_recorder_request.PutConfigurationRecorderRequest = {
@@ -6156,7 +6156,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConformancePack")
         )
         input_: capo_config_service.types.put_conformance_pack_request.PutConformancePackRequest = {
@@ -6227,7 +6227,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutConnector")
         )
         input_: capo_config_service.types.put_connector_request.PutConnectorRequest = {
@@ -6280,7 +6280,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDeliveryChannel")
         )
         input_: capo_config_service.types.put_delivery_channel_request.PutDeliveryChannelRequest = {
@@ -6334,7 +6334,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEvaluations")
         )
         input_: capo_config_service.types.put_evaluations_request.PutEvaluationsRequest = {
@@ -6387,7 +6387,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutExternalEvaluation")
         )
         input_: capo_config_service.types.put_external_evaluation_request.PutExternalEvaluationRequest = {
@@ -6459,7 +6459,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutOrganizationConfigRule")
         )
         input_: capo_config_service.types.put_organization_config_rule_request.PutOrganizationConfigRuleRequest = {
@@ -6554,7 +6554,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutOrganizationConformancePack")
         )
         input_: capo_config_service.types.put_organization_conformance_pack_request.PutOrganizationConformancePackRequest = {
@@ -6617,7 +6617,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRemediationConfigurations")
         )
         input_: capo_config_service.types.put_remediation_configurations_request.PutRemediationConfigurationsRequest = {
@@ -6672,7 +6672,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRemediationExceptions")
         )
         input_: capo_config_service.types.put_remediation_exceptions_request.PutRemediationExceptionsRequest = {
@@ -6736,7 +6736,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourceConfig")
         )
         input_: capo_config_service.types.put_resource_config_request.PutResourceConfigRequest = {
@@ -6790,7 +6790,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRetentionConfiguration")
         )
         input_: capo_config_service.types.put_retention_configuration_request.PutRetentionConfigurationRequest = {
@@ -6841,7 +6841,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutServiceLinkedConfigurationRecorder")
         )
         input_: capo_config_service.types.put_service_linked_configuration_recorder_request.PutServiceLinkedConfigurationRecorderRequest = {
@@ -6893,7 +6893,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutStoredQuery")
         )
         input_: capo_config_service.types.put_stored_query_request.PutStoredQueryRequest = {
@@ -6949,7 +6949,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutThirdPartyServiceLinkedConfigurationRecorder"),
         )
@@ -7011,7 +7011,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SelectAggregateResourceConfig")
         )
         input_: capo_config_service.types.select_aggregate_resource_config_request.SelectAggregateResourceConfigRequest = {
@@ -7098,7 +7098,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SelectResourceConfig")
         )
         input_: capo_config_service.types.select_resource_config_request.SelectResourceConfigRequest = {
@@ -7177,7 +7177,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartConfigRulesEvaluation")
         )
         input_: capo_config_service.types.start_config_rules_evaluation_request.StartConfigRulesEvaluationRequest = {}
@@ -7223,7 +7223,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartConfigurationRecorder")
         )
         input_: capo_config_service.types.start_configuration_recorder_request.StartConfigurationRecorderRequest = {
@@ -7273,7 +7273,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRemediationExecution")
         )
         input_: capo_config_service.types.start_remediation_execution_request.StartRemediationExecutionRequest = {
@@ -7335,7 +7335,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartResourceEvaluation")
         )
         input_: capo_config_service.types.start_resource_evaluation_request.StartResourceEvaluationRequest = {
@@ -7387,7 +7387,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopConfigurationRecorder")
         )
         input_: capo_config_service.types.stop_configuration_recorder_request.StopConfigurationRecorderRequest = {
@@ -7435,7 +7435,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_config_service.types.tag_resource_request.TagResourceRequest = {
@@ -7483,7 +7483,7 @@ class AsyncConfigServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_config_service.types.untag_resource_request.UntagResourceRequest = {

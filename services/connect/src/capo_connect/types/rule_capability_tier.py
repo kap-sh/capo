@@ -6,5 +6,5 @@ RuleCapabilityTier: TypeAlias = Literal["GenerativeAI",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RuleCapabilityTier:
+def _deserialize_json(data: str) -> RuleCapabilityTier:
     return cast(RuleCapabilityTier, data)

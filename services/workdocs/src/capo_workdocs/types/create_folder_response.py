@@ -14,23 +14,23 @@ class CreateFolderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFolderResponse:
+def _deserialize_json(data: dict) -> CreateFolderResponse:
     out: CreateFolderResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:
         import capo_workdocs.types.folder_metadata
 
-        out["metadata"] = capo_workdocs.types.folder_metadata.deserialize_json(
+        out["metadata"] = capo_workdocs.types.folder_metadata._deserialize_json(
             data["Metadata"]
         )
     return out
 
 
-def redact_sensitive(value: CreateFolderResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFolderResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         import capo_workdocs.types.folder_metadata
 
-        out["metadata"] = capo_workdocs.types.folder_metadata.redact_sensitive(
+        out["metadata"] = capo_workdocs.types.folder_metadata._redact_sensitive(
             value["metadata"]
         )
     return out

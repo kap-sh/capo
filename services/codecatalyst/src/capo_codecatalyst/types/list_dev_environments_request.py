@@ -23,14 +23,14 @@ class ListDevEnvironmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDevEnvironmentsRequest) -> dict:
+def _serialize_json(value: ListDevEnvironmentsRequest) -> dict:
     out: dict = {}
     if "project_name" in value:
         out["projectName"] = value["project_name"]
     if "filters" in value:
         import capo_codecatalyst.types.filters
 
-        out["filters"] = capo_codecatalyst.types.filters.serialize_json(
+        out["filters"] = capo_codecatalyst.types.filters._serialize_json(
             value["filters"]
         )
     if "next_token" in value:

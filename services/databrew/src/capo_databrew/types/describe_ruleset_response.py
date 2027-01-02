@@ -41,7 +41,7 @@ class DescribeRulesetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeRulesetResponse:
+def _deserialize_json(data: dict) -> DescribeRulesetResponse:
     out: DescribeRulesetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -54,11 +54,11 @@ def deserialize_json(data: dict) -> DescribeRulesetResponse:
     if data.get("Rules") is not None:
         import capo_databrew.types.rule_list
 
-        out["rules"] = capo_databrew.types.rule_list.deserialize_json(data["Rules"])
+        out["rules"] = capo_databrew.types.rule_list._deserialize_json(data["Rules"])
     if data.get("CreateDate") is not None:
         import capo_databrew.types.date
 
-        out["create_date"] = capo_databrew.types.date.deserialize_json(
+        out["create_date"] = capo_databrew.types.date._deserialize_json(
             data["CreateDate"]
         )
     if data.get("CreatedBy") is not None:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> DescribeRulesetResponse:
     if data.get("LastModifiedDate") is not None:
         import capo_databrew.types.date
 
-        out["last_modified_date"] = capo_databrew.types.date.deserialize_json(
+        out["last_modified_date"] = capo_databrew.types.date._deserialize_json(
             data["LastModifiedDate"]
         )
     if data.get("ResourceArn") is not None:
@@ -76,5 +76,5 @@ def deserialize_json(data: dict) -> DescribeRulesetResponse:
     if data.get("Tags") is not None:
         import capo_databrew.types.tag_map
 
-        out["tags"] = capo_databrew.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_databrew.types.tag_map._deserialize_json(data["Tags"])
     return out

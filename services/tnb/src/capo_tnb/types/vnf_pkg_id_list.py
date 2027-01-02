@@ -9,5 +9,5 @@ VnfPkgIdList: TypeAlias = list["capo_tnb.types.vnf_pkg_id.VnfPkgId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VnfPkgIdList:
+def _deserialize_json(data: list) -> VnfPkgIdList:
     return [item for item in data if item is not None]

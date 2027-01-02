@@ -18,7 +18,7 @@ class CreateTicketV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTicketV2Response:
+def _deserialize_json(data: dict) -> CreateTicketV2Response:
     out: CreateTicketV2Response = {}  # type: ignore[typeddict-item]
     if data.get("TicketId") is not None:
         out["ticket_id"] = data["TicketId"]

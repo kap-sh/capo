@@ -21,7 +21,7 @@ class Relay(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Relay:
+def _deserialize_aws_json_1_0(data: dict) -> Relay:
     out: Relay = {}  # type: ignore[typeddict-item]
     if data.get("RelayId") is not None:
         out["relay_id"] = data["RelayId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> Relay:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_modified_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["LastModifiedTimestamp"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> Relay:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Relay:
+def _deserialize_cbor(data: dict) -> Relay:
     out: Relay = {}  # type: ignore[typeddict-item]
     if data.get("RelayId") is not None:
         out["relay_id"] = data["RelayId"]
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> Relay:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_modified_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["LastModifiedTimestamp"]
             )
         )

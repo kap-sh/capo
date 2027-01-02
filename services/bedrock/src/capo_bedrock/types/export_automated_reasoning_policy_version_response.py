@@ -16,13 +16,13 @@ class ExportAutomatedReasoningPolicyVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportAutomatedReasoningPolicyVersionResponse:
+def _deserialize_json(data: dict) -> ExportAutomatedReasoningPolicyVersionResponse:
     out: ExportAutomatedReasoningPolicyVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyDefinition") is not None:
         import capo_bedrock.types.automated_reasoning_policy_definition
 
         out["policy_definition"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition._deserialize_json(
                 data["policyDefinition"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ExportAutomatedReasoningPolicyVersionRespons
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ExportAutomatedReasoningPolicyVersionResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -41,7 +41,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition
 
         out["policy_definition"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition._redact_sensitive(
                 value["policy_definition"]
             )
         )

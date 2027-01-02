@@ -34,7 +34,7 @@ class BotSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BotSummary:
+def _deserialize_json(data: dict) -> BotSummary:
     out: BotSummary = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> BotSummary:
     if data.get("botStatus") is not None:
         import capo_lex_models_v2.types.bot_status
 
-        out["bot_status"] = capo_lex_models_v2.types.bot_status.deserialize_json(
+        out["bot_status"] = capo_lex_models_v2.types.bot_status._deserialize_json(
             data["botStatus"]
         )
     if data.get("latestBotVersion") is not None:
@@ -54,14 +54,14 @@ def deserialize_json(data: dict) -> BotSummary:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )
     if data.get("botType") is not None:
         import capo_lex_models_v2.types.bot_type
 
-        out["bot_type"] = capo_lex_models_v2.types.bot_type.deserialize_json(
+        out["bot_type"] = capo_lex_models_v2.types.bot_type._deserialize_json(
             data["botType"]
         )
     return out

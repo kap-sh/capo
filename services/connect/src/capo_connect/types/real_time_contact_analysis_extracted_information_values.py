@@ -11,7 +11,7 @@ RealTimeContactAnalysisExtractedInformationValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RealTimeContactAnalysisExtractedInformationValues:
+def _deserialize_json(data: list) -> RealTimeContactAnalysisExtractedInformationValues:
     import capo_connect.types.real_time_contact_analysis_extracted_information_value
 
     out: RealTimeContactAnalysisExtractedInformationValues = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RealTimeContactAnalysisExtractedInformationV
         if item is None:
             continue
         out.append(
-            capo_connect.types.real_time_contact_analysis_extracted_information_value.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_extracted_information_value._deserialize_json(
                 item
             )
         )

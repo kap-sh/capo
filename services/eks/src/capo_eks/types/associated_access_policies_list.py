@@ -11,12 +11,12 @@ AssociatedAccessPoliciesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedAccessPoliciesList:
+def _deserialize_json(data: list) -> AssociatedAccessPoliciesList:
     import capo_eks.types.associated_access_policy
 
     out: AssociatedAccessPoliciesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.associated_access_policy.deserialize_json(item))
+        out.append(capo_eks.types.associated_access_policy._deserialize_json(item))
     return out

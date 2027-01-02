@@ -11,21 +11,21 @@ RouteVehicleNoticeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteVehicleNoticeList:
+def _deserialize_json(data: list) -> RouteVehicleNoticeList:
     import capo_geo_routes.types.route_vehicle_notice
 
     out: RouteVehicleNoticeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_routes.types.route_vehicle_notice.deserialize_json(item))
+        out.append(capo_geo_routes.types.route_vehicle_notice._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RouteVehicleNoticeList) -> list[Any]:
+def _redact_sensitive(value: RouteVehicleNoticeList) -> list[Any]:
     import capo_geo_routes.types.route_vehicle_notice
 
     return [
-        capo_geo_routes.types.route_vehicle_notice.redact_sensitive(item)
+        capo_geo_routes.types.route_vehicle_notice._redact_sensitive(item)
         for item in value
     ]

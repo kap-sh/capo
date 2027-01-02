@@ -14,13 +14,13 @@ class AzElProgramTrackSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzElProgramTrackSettings) -> dict:
+def _serialize_json(value: AzElProgramTrackSettings) -> dict:
     out: dict = {}
     out["ephemerisId"] = value["ephemeris_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AzElProgramTrackSettings:
+def _deserialize_json(data: dict) -> AzElProgramTrackSettings:
     out: AzElProgramTrackSettings = {}  # type: ignore[typeddict-item]
     if data.get("ephemerisId") is not None:
         out["ephemeris_id"] = data["ephemerisId"]

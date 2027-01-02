@@ -10,9 +10,9 @@ DvbSubtitleStylePassthrough: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubtitleStylePassthrough) -> str:
+def _serialize_json(value: DvbSubtitleStylePassthrough) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DvbSubtitleStylePassthrough:
+def _deserialize_json(data: str) -> DvbSubtitleStylePassthrough:
     return cast(DvbSubtitleStylePassthrough, data)

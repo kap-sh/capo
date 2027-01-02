@@ -19,13 +19,13 @@ class CommunicationLimitsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommunicationLimitsConfig) -> dict:
+def _serialize_json(value: CommunicationLimitsConfig) -> dict:
     out: dict = {}
     if "all_channel_subtypes" in value:
         import capo_connectcampaignsv2.types.communication_limits
 
         out["allChannelSubtypes"] = (
-            capo_connectcampaignsv2.types.communication_limits.serialize_json(
+            capo_connectcampaignsv2.types.communication_limits._serialize_json(
                 value["all_channel_subtypes"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: CommunicationLimitsConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CommunicationLimitsConfig:
+def _deserialize_json(data: dict) -> CommunicationLimitsConfig:
     out: CommunicationLimitsConfig = {}  # type: ignore[typeddict-item]
     if data.get("allChannelSubtypes") is not None:
         import capo_connectcampaignsv2.types.communication_limits
 
         out["all_channel_subtypes"] = (
-            capo_connectcampaignsv2.types.communication_limits.deserialize_json(
+            capo_connectcampaignsv2.types.communication_limits._deserialize_json(
                 data["allChannelSubtypes"]
             )
         )

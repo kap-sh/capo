@@ -20,13 +20,13 @@ class SuppressionAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuppressionAttributes:
+def _deserialize_json(data: dict) -> SuppressionAttributes:
     out: SuppressionAttributes = {}  # type: ignore[typeddict-item]
     if data.get("SuppressedReasons") is not None:
         import capo_sesv2.types.suppression_list_reasons
 
         out["suppressed_reasons"] = (
-            capo_sesv2.types.suppression_list_reasons.deserialize_json(
+            capo_sesv2.types.suppression_list_reasons._deserialize_json(
                 data["SuppressedReasons"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> SuppressionAttributes:
         import capo_sesv2.types.suppression_validation_attributes
 
         out["validation_attributes"] = (
-            capo_sesv2.types.suppression_validation_attributes.deserialize_json(
+            capo_sesv2.types.suppression_validation_attributes._deserialize_json(
                 data["ValidationAttributes"]
             )
         )

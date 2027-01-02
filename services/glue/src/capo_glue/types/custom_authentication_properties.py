@@ -16,12 +16,12 @@ class CustomAuthenticationProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomAuthenticationProperties) -> dict:
+def _serialize_aws_json_1_1(value: CustomAuthenticationProperties) -> dict:
     out: dict = {}
     import capo_glue.types.connector_property_list
 
     out["AuthenticationParameters"] = (
-        capo_glue.types.connector_property_list.serialize_aws_json_1_1(
+        capo_glue.types.connector_property_list._serialize_aws_json_1_1(
             value["authentication_parameters"]
         )
     )

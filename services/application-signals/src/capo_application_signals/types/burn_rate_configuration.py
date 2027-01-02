@@ -14,13 +14,13 @@ class BurnRateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurnRateConfiguration) -> dict:
+def _serialize_json(value: BurnRateConfiguration) -> dict:
     out: dict = {}
     out["LookBackWindowMinutes"] = value["look_back_window_minutes"]
     return out
 
 
-def deserialize_json(data: dict) -> BurnRateConfiguration:
+def _deserialize_json(data: dict) -> BurnRateConfiguration:
     out: BurnRateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LookBackWindowMinutes") is not None:
         out["look_back_window_minutes"] = data["LookBackWindowMinutes"]

@@ -11,7 +11,7 @@ InstrumentationStatusEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InstrumentationStatusEventList:
+def _deserialize_json(data: list) -> InstrumentationStatusEventList:
     import capo_application_signals.types.instrumentation_status_event
 
     out: InstrumentationStatusEventList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> InstrumentationStatusEventList:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.instrumentation_status_event.deserialize_json(
+            capo_application_signals.types.instrumentation_status_event._deserialize_json(
                 item
             )
         )

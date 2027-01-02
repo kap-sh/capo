@@ -9,12 +9,12 @@ AccountList: TypeAlias = list["capo_chime.types.account.Account"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccountList:
+def _deserialize_json(data: list) -> AccountList:
     import capo_chime.types.account
 
     out: AccountList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime.types.account.deserialize_json(item))
+        out.append(capo_chime.types.account._deserialize_json(item))
     return out

@@ -44,7 +44,7 @@ class LinkedAccountCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LinkedAccountCharge:
+def _deserialize_aws_json_1_0(data: dict) -> LinkedAccountCharge:
     out: LinkedAccountCharge = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> LinkedAccountCharge:
         import capo_billing.types.time_period_list
 
         out["linked_time_periods"] = (
-            capo_billing.types.time_period_list.deserialize_aws_json_1_0(
+            capo_billing.types.time_period_list._deserialize_aws_json_1_0(
                 data["linkedTimePeriods"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> LinkedAccountCharge:
         import capo_billing.types.time_period_list
 
         out["subscription_time_periods"] = (
-            capo_billing.types.time_period_list.deserialize_aws_json_1_0(
+            capo_billing.types.time_period_list._deserialize_aws_json_1_0(
                 data["subscriptionTimePeriods"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> LinkedAccountCharge:
         import capo_billing.types.service_level_account_usage_list
 
         out["support_eligible_spend_by_service"] = (
-            capo_billing.types.service_level_account_usage_list.deserialize_aws_json_1_0(
+            capo_billing.types.service_level_account_usage_list._deserialize_aws_json_1_0(
                 data["supportEligibleSpendByService"]
             )
         )

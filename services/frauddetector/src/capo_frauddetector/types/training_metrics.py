@@ -19,7 +19,7 @@ class TrainingMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrainingMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingMetrics:
     out: TrainingMetrics = {}  # type: ignore[typeddict-item]
     if data.get("auc") is not None:
         out["auc"] = float(data["auc"])
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingMetrics:
         import capo_frauddetector.types.metric_data_points_list
 
         out["metric_data_points"] = (
-            capo_frauddetector.types.metric_data_points_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.metric_data_points_list._deserialize_aws_json_1_1(
                 data["metricDataPoints"]
             )
         )

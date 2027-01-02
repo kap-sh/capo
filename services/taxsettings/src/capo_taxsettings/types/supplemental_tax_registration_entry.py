@@ -22,18 +22,18 @@ class SupplementalTaxRegistrationEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupplementalTaxRegistrationEntry) -> dict:
+def _serialize_json(value: SupplementalTaxRegistrationEntry) -> dict:
     out: dict = {}
     out["registrationId"] = value["registration_id"]
     import capo_taxsettings.types.supplemental_tax_registration_type
 
     out["registrationType"] = (
-        capo_taxsettings.types.supplemental_tax_registration_type.serialize_json(
+        capo_taxsettings.types.supplemental_tax_registration_type._serialize_json(
             value["registration_type"]
         )
     )
     out["legalName"] = value["legal_name"]
     import capo_taxsettings.types.address
 
-    out["address"] = capo_taxsettings.types.address.serialize_json(value["address"])
+    out["address"] = capo_taxsettings.types.address._serialize_json(value["address"])
     return out

@@ -10,9 +10,9 @@ AdminPasswordSource: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AdminPasswordSource) -> str:
+def _serialize_aws_json_1_0(value: AdminPasswordSource) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> AdminPasswordSource:
+def _deserialize_aws_json_1_0(data: str) -> AdminPasswordSource:
     return cast(AdminPasswordSource, data)

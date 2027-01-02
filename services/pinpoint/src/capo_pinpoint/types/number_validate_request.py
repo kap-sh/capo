@@ -16,7 +16,7 @@ class NumberValidateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumberValidateRequest) -> dict:
+def _serialize_json(value: NumberValidateRequest) -> dict:
     out: dict = {}
     if "iso_country_code" in value:
         out["IsoCountryCode"] = value["iso_country_code"]

@@ -111,11 +111,11 @@ class Profile:
         ) -> dict[str, Any]:
             import capo_rolesanywhere.types.create_profile_request
 
-            return capo_rolesanywhere.types.create_profile_request.redact_sensitive(
+            return capo_rolesanywhere.types.create_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateProfile", redact_input=_redact_input),
         )
@@ -182,7 +182,7 @@ class Profile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -252,7 +252,7 @@ class Profile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateProfile")
         )
         input_: capo_rolesanywhere.types.update_profile_request.UpdateProfileRequest = {
@@ -315,7 +315,7 @@ class Profile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -364,7 +364,7 @@ class Profile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}
@@ -425,7 +425,7 @@ class Profile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAttributeMapping")
         )
         input_: capo_rolesanywhere.types.delete_attribute_mapping_request.DeleteAttributeMappingRequest = {
@@ -475,7 +475,7 @@ class Profile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -522,7 +522,7 @@ class Profile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -579,7 +579,7 @@ class Profile:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutAttributeMapping")
         )
         input_: capo_rolesanywhere.types.put_attribute_mapping_request.PutAttributeMappingRequest = {
@@ -663,11 +663,11 @@ class AsyncProfile:
         ) -> dict[str, Any]:
             import capo_rolesanywhere.types.create_profile_request
 
-            return capo_rolesanywhere.types.create_profile_request.redact_sensitive(
+            return capo_rolesanywhere.types.create_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateProfile", redact_input=_redact_input),
         )
@@ -735,7 +735,7 @@ class AsyncProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -806,7 +806,7 @@ class AsyncProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateProfile")
         )
         input_: capo_rolesanywhere.types.update_profile_request.UpdateProfileRequest = {
@@ -870,7 +870,7 @@ class AsyncProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -920,7 +920,7 @@ class AsyncProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_rolesanywhere.types.list_request.ListRequest = {}
@@ -982,7 +982,7 @@ class AsyncProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAttributeMapping")
         )
         input_: capo_rolesanywhere.types.delete_attribute_mapping_request.DeleteAttributeMappingRequest = {
@@ -1033,7 +1033,7 @@ class AsyncProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -1081,7 +1081,7 @@ class AsyncProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableProfile")
         )
         input_: capo_rolesanywhere.types.scalar_profile_request.ScalarProfileRequest = {
@@ -1139,7 +1139,7 @@ class AsyncProfile:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutAttributeMapping")
         )
         input_: capo_rolesanywhere.types.put_attribute_mapping_request.PutAttributeMappingRequest = {

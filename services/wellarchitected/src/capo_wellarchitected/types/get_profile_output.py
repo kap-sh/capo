@@ -14,12 +14,12 @@ class GetProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProfileOutput:
+def _deserialize_json(data: dict) -> GetProfileOutput:
     out: GetProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("Profile") is not None:
         import capo_wellarchitected.types.profile
 
-        out["profile"] = capo_wellarchitected.types.profile.deserialize_json(
+        out["profile"] = capo_wellarchitected.types.profile._deserialize_json(
             data["Profile"]
         )
     return out

@@ -14,23 +14,23 @@ class OpenMonitoringInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenMonitoringInfo) -> dict:
+def _serialize_json(value: OpenMonitoringInfo) -> dict:
     out: dict = {}
     if "prometheus" in value:
         import capo_kafka.types.prometheus_info
 
-        out["prometheus"] = capo_kafka.types.prometheus_info.serialize_json(
+        out["prometheus"] = capo_kafka.types.prometheus_info._serialize_json(
             value["prometheus"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OpenMonitoringInfo:
+def _deserialize_json(data: dict) -> OpenMonitoringInfo:
     out: OpenMonitoringInfo = {}  # type: ignore[typeddict-item]
     if data.get("prometheus") is not None:
         import capo_kafka.types.prometheus_info
 
-        out["prometheus"] = capo_kafka.types.prometheus_info.deserialize_json(
+        out["prometheus"] = capo_kafka.types.prometheus_info._deserialize_json(
             data["prometheus"]
         )
     return out

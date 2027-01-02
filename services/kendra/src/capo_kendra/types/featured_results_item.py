@@ -43,21 +43,21 @@ class FeaturedResultsItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsItem:
+def _deserialize_aws_json_1_1(data: dict) -> FeaturedResultsItem:
     out: FeaturedResultsItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Type") is not None:
         import capo_kendra.types.query_result_type
 
-        out["type"] = capo_kendra.types.query_result_type.deserialize_aws_json_1_1(
+        out["type"] = capo_kendra.types.query_result_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("AdditionalAttributes") is not None:
         import capo_kendra.types.additional_result_attribute_list
 
         out["additional_attributes"] = (
-            capo_kendra.types.additional_result_attribute_list.deserialize_aws_json_1_1(
+            capo_kendra.types.additional_result_attribute_list._deserialize_aws_json_1_1(
                 data["AdditionalAttributes"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsItem:
         import capo_kendra.types.text_with_highlights
 
         out["document_title"] = (
-            capo_kendra.types.text_with_highlights.deserialize_aws_json_1_1(
+            capo_kendra.types.text_with_highlights._deserialize_aws_json_1_1(
                 data["DocumentTitle"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsItem:
         import capo_kendra.types.text_with_highlights
 
         out["document_excerpt"] = (
-            capo_kendra.types.text_with_highlights.deserialize_aws_json_1_1(
+            capo_kendra.types.text_with_highlights._deserialize_aws_json_1_1(
                 data["DocumentExcerpt"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsItem:
         import capo_kendra.types.document_attribute_list
 
         out["document_attributes"] = (
-            capo_kendra.types.document_attribute_list.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_list._deserialize_aws_json_1_1(
                 data["DocumentAttributes"]
             )
         )

@@ -22,7 +22,7 @@ class PciId(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PciId:
+def _deserialize_ec2_query(el: Element) -> PciId:
     out: PciId = {}  # type: ignore[typeddict-item]
     child_device_id = el.find("DeviceId")
     if child_device_id is not None:

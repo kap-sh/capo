@@ -14,7 +14,7 @@ class DeliverConfigSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliverConfigSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeliverConfigSnapshotRequest) -> dict:
     out: dict = {}
     out["deliveryChannelName"] = value["delivery_channel_name"]
     return out

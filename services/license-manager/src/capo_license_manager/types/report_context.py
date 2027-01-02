@@ -21,12 +21,12 @@ class ReportContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportContext) -> dict:
+def _serialize_aws_json_1_1(value: ReportContext) -> dict:
     out: dict = {}
     import capo_license_manager.types.arn_list
 
     out["licenseConfigurationArns"] = (
-        capo_license_manager.types.arn_list.serialize_aws_json_1_1(
+        capo_license_manager.types.arn_list._serialize_aws_json_1_1(
             value.get("license_configuration_arns", [])
         )
     )
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ReportContext) -> dict:
         import capo_license_manager.types.arn_list
 
         out["licenseAssetGroupArns"] = (
-            capo_license_manager.types.arn_list.serialize_aws_json_1_1(
+            capo_license_manager.types.arn_list._serialize_aws_json_1_1(
                 value["license_asset_group_arns"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ReportContext) -> dict:
         import capo_license_manager.types.date_time
 
         out["reportStartDate"] = (
-            capo_license_manager.types.date_time.serialize_aws_json_1_1(
+            capo_license_manager.types.date_time._serialize_aws_json_1_1(
                 value["report_start_date"]
             )
         )
@@ -50,20 +50,20 @@ def serialize_aws_json_1_1(value: ReportContext) -> dict:
         import capo_license_manager.types.date_time
 
         out["reportEndDate"] = (
-            capo_license_manager.types.date_time.serialize_aws_json_1_1(
+            capo_license_manager.types.date_time._serialize_aws_json_1_1(
                 value["report_end_date"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReportContext:
+def _deserialize_aws_json_1_1(data: dict) -> ReportContext:
     out: ReportContext = {}  # type: ignore[typeddict-item]
     if data.get("licenseConfigurationArns") is not None:
         import capo_license_manager.types.arn_list
 
         out["license_configuration_arns"] = (
-            capo_license_manager.types.arn_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.arn_list._deserialize_aws_json_1_1(
                 data["licenseConfigurationArns"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportContext:
         import capo_license_manager.types.arn_list
 
         out["license_asset_group_arns"] = (
-            capo_license_manager.types.arn_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.arn_list._deserialize_aws_json_1_1(
                 data["licenseAssetGroupArns"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportContext:
         import capo_license_manager.types.date_time
 
         out["report_start_date"] = (
-            capo_license_manager.types.date_time.deserialize_aws_json_1_1(
+            capo_license_manager.types.date_time._deserialize_aws_json_1_1(
                 data["reportStartDate"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportContext:
         import capo_license_manager.types.date_time
 
         out["report_end_date"] = (
-            capo_license_manager.types.date_time.deserialize_aws_json_1_1(
+            capo_license_manager.types.date_time._deserialize_aws_json_1_1(
                 data["reportEndDate"]
             )
         )

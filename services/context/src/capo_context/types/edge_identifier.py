@@ -18,14 +18,14 @@ EdgeIdentifier = TypedDict(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EdgeIdentifier) -> dict:
+def _serialize_cbor(value: EdgeIdentifier) -> dict:
     out: dict = {}
     out["from"] = value["from"]
     out["to"] = value["to"]
     return out
 
 
-def deserialize_cbor(data: dict) -> EdgeIdentifier:
+def _deserialize_cbor(data: dict) -> EdgeIdentifier:
     out: EdgeIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("from") is not None:
         out["from"] = data["from"]

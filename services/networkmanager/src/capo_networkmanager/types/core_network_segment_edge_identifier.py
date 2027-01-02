@@ -26,7 +26,7 @@ class CoreNetworkSegmentEdgeIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoreNetworkSegmentEdgeIdentifier) -> dict:
+def _serialize_json(value: CoreNetworkSegmentEdgeIdentifier) -> dict:
     out: dict = {}
     if "core_network_id" in value:
         out["CoreNetworkId"] = value["core_network_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: CoreNetworkSegmentEdgeIdentifier) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CoreNetworkSegmentEdgeIdentifier:
+def _deserialize_json(data: dict) -> CoreNetworkSegmentEdgeIdentifier:
     out: CoreNetworkSegmentEdgeIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:
         out["core_network_id"] = data["CoreNetworkId"]

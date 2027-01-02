@@ -20,7 +20,7 @@ class NodeOutputPort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeOutputPort:
+def _deserialize_json(data: dict) -> NodeOutputPort:
     out: NodeOutputPort = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

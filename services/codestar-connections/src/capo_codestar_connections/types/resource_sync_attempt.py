@@ -32,13 +32,13 @@ class ResourceSyncAttempt(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
     out: ResourceSyncAttempt = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_codestar_connections.types.resource_sync_event_list
 
         out["events"] = (
-            capo_codestar_connections.types.resource_sync_event_list.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.resource_sync_event_list._deserialize_aws_json_1_0(
                 data["Events"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
         import capo_codestar_connections.types.revision
 
         out["initial_revision"] = (
-            capo_codestar_connections.types.revision.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.revision._deserialize_aws_json_1_0(
                 data["InitialRevision"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
         import capo_codestar_connections.types.timestamp
 
         out["started_at"] = (
-            capo_codestar_connections.types.timestamp.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.timestamp._deserialize_aws_json_1_0(
                 data["StartedAt"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
         import capo_codestar_connections.types.resource_sync_status
 
         out["status"] = (
-            capo_codestar_connections.types.resource_sync_status.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.resource_sync_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
         import capo_codestar_connections.types.revision
 
         out["target_revision"] = (
-            capo_codestar_connections.types.revision.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.revision._deserialize_aws_json_1_0(
                 data["TargetRevision"]
             )
         )

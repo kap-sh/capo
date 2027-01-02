@@ -26,12 +26,12 @@ class PointInTimeRestoreConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PointInTimeRestoreConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: PointInTimeRestoreConfiguration) -> dict:
     out: dict = {}
     out["sourceAutonomousDatabaseId"] = value["source_autonomous_database_id"]
     import capo_odb.types.clone_type
 
-    out["cloneType"] = capo_odb.types.clone_type.serialize_aws_json_1_0(
+    out["cloneType"] = capo_odb.types.clone_type._serialize_aws_json_1_0(
         value["clone_type"]
     )
     if "timestamp" in value:
@@ -47,7 +47,9 @@ def serialize_aws_json_1_0(value: PointInTimeRestoreConfiguration) -> dict:
     if "clone_table_space_list" in value:
         import capo_odb.types.integer_list
 
-        out["cloneTableSpaceList"] = capo_odb.types.integer_list.serialize_aws_json_1_0(
-            value["clone_table_space_list"]
+        out["cloneTableSpaceList"] = (
+            capo_odb.types.integer_list._serialize_aws_json_1_0(
+                value["clone_table_space_list"]
+            )
         )
     return out

@@ -21,7 +21,7 @@ class GuardrailAutomatedReasoningTranslationAmbiguousFinding(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> GuardrailAutomatedReasoningTranslationAmbiguousFinding:
     out: GuardrailAutomatedReasoningTranslationAmbiguousFinding = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_json(
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_option_list
 
         out["options"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_option_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_option_list._deserialize_json(
                 data["options"]
             )
         )
@@ -37,14 +37,14 @@ def deserialize_json(
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_difference_scenario_list
 
         out["difference_scenarios"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_difference_scenario_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_difference_scenario_list._deserialize_json(
                 data["differenceScenarios"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GuardrailAutomatedReasoningTranslationAmbiguousFinding,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -52,7 +52,7 @@ def redact_sensitive(
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_option_list
 
         out["options"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_option_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation_option_list._redact_sensitive(
                 value["options"]
             )
         )
@@ -60,7 +60,7 @@ def redact_sensitive(
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_difference_scenario_list
 
         out["difference_scenarios"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_difference_scenario_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_difference_scenario_list._redact_sensitive(
                 value["difference_scenarios"]
             )
         )

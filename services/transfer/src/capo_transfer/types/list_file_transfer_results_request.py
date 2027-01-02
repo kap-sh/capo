@@ -23,7 +23,7 @@ class ListFileTransferResultsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFileTransferResultsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFileTransferResultsRequest) -> dict:
     out: dict = {}
     out["ConnectorId"] = value["connector_id"]
     out["TransferId"] = value["transfer_id"]

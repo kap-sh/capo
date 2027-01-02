@@ -33,7 +33,7 @@ class CreateSegmentDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSegmentDefinitionResponse:
+def _deserialize_json(data: dict) -> CreateSegmentDefinitionResponse:
     out: CreateSegmentDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SegmentDefinitionName") is not None:
         out["segment_definition_name"] = data["SegmentDefinitionName"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> CreateSegmentDefinitionResponse:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("SegmentDefinitionArn") is not None:
@@ -54,13 +54,13 @@ def deserialize_json(data: dict) -> CreateSegmentDefinitionResponse:
     if data.get("Tags") is not None:
         import capo_customer_profiles.types.tag_map
 
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
+        out["tags"] = capo_customer_profiles.types.tag_map._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateSegmentDefinitionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSegmentDefinitionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

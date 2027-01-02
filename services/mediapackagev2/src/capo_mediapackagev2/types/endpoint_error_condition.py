@@ -11,9 +11,9 @@ EndpointErrorCondition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointErrorCondition) -> str:
+def _serialize_json(value: EndpointErrorCondition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EndpointErrorCondition:
+def _deserialize_json(data: str) -> EndpointErrorCondition:
     return cast(EndpointErrorCondition, data)

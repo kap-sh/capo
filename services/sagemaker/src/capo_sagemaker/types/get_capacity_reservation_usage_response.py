@@ -37,7 +37,7 @@ class GetCapacityReservationUsageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCapacityReservationUsageResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCapacityReservationUsageResponse:
     out: GetCapacityReservationUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("SMCapacityReservationId") is not None:
         out["sm_capacity_reservation_id"] = data["SMCapacityReservationId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCapacityReservationUsageResponse:
         import capo_sagemaker.types.timestamp
 
         out["last_refresh_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastRefreshTime"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCapacityReservationUsageResponse:
         import capo_sagemaker.types.capacity_reservation_instance_usage_set
 
         out["instance_usage_set"] = (
-            capo_sagemaker.types.capacity_reservation_instance_usage_set.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_instance_usage_set._deserialize_aws_json_1_1(
                 data["InstanceUsageSet"]
             )
         )

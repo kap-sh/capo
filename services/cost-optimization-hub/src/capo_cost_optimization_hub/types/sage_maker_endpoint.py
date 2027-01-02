@@ -15,13 +15,13 @@ class SageMakerEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SageMakerEndpoint:
+def _deserialize_aws_json_1_0(data: dict) -> SageMakerEndpoint:
     out: SageMakerEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("costCalculation") is not None:
         import capo_cost_optimization_hub.types.resource_cost_calculation
 
         out["cost_calculation"] = (
-            capo_cost_optimization_hub.types.resource_cost_calculation.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.resource_cost_calculation._deserialize_aws_json_1_0(
                 data["costCalculation"]
             )
         )

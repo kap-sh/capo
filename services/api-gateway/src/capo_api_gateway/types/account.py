@@ -24,7 +24,7 @@ class Account(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Account:
+def _deserialize_json(data: dict) -> Account:
     out: Account = {}  # type: ignore[typeddict-item]
     if data.get("cloudwatchRoleArn") is not None:
         out["cloudwatch_role_arn"] = data["cloudwatchRoleArn"]
@@ -32,14 +32,14 @@ def deserialize_json(data: dict) -> Account:
         import capo_api_gateway.types.throttle_settings
 
         out["throttle_settings"] = (
-            capo_api_gateway.types.throttle_settings.deserialize_json(
+            capo_api_gateway.types.throttle_settings._deserialize_json(
                 data["throttleSettings"]
             )
         )
     if data.get("features") is not None:
         import capo_api_gateway.types.list_of_string
 
-        out["features"] = capo_api_gateway.types.list_of_string.deserialize_json(
+        out["features"] = capo_api_gateway.types.list_of_string._deserialize_json(
             data["features"]
         )
     if data.get("apiKeyVersion") is not None:

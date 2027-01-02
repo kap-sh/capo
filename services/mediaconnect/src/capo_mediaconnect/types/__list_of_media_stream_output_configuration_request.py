@@ -11,13 +11,13 @@ __listOfMediaStreamOutputConfigurationRequest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfMediaStreamOutputConfigurationRequest) -> list:
+def _serialize_json(value: __listOfMediaStreamOutputConfigurationRequest) -> list:
     import capo_mediaconnect.types.media_stream_output_configuration_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconnect.types.media_stream_output_configuration_request.serialize_json(
+            capo_mediaconnect.types.media_stream_output_configuration_request._serialize_json(
                 item
             )
         )

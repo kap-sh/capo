@@ -16,39 +16,39 @@ class ProspectingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProspectingResult) -> dict:
+def _serialize_aws_json_1_0(value: ProspectingResult) -> dict:
     out: dict = {}
     if "aws" in value:
         import capo_partnercentral_selling.types.prospecting_result_aws
 
         out["Aws"] = (
-            capo_partnercentral_selling.types.prospecting_result_aws.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_result_aws._serialize_aws_json_1_0(
                 value["aws"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ProspectingResult:
+def _deserialize_aws_json_1_0(data: dict) -> ProspectingResult:
     out: ProspectingResult = {}  # type: ignore[typeddict-item]
     if data.get("Aws") is not None:
         import capo_partnercentral_selling.types.prospecting_result_aws
 
         out["aws"] = (
-            capo_partnercentral_selling.types.prospecting_result_aws.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_result_aws._deserialize_aws_json_1_0(
                 data["Aws"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ProspectingResult) -> dict[str, Any]:
+def _redact_sensitive(value: ProspectingResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "aws" in value:
         import capo_partnercentral_selling.types.prospecting_result_aws
 
         out["aws"] = (
-            capo_partnercentral_selling.types.prospecting_result_aws.redact_sensitive(
+            capo_partnercentral_selling.types.prospecting_result_aws._redact_sensitive(
                 value["aws"]
             )
         )

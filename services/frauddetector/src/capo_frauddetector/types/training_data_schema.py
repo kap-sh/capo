@@ -16,12 +16,12 @@ class TrainingDataSchema(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingDataSchema) -> dict:
+def _serialize_aws_json_1_1(value: TrainingDataSchema) -> dict:
     out: dict = {}
     import capo_frauddetector.types.list_of_strings
 
     out["modelVariables"] = (
-        capo_frauddetector.types.list_of_strings.serialize_aws_json_1_1(
+        capo_frauddetector.types.list_of_strings._serialize_aws_json_1_1(
             value["model_variables"]
         )
     )
@@ -29,20 +29,20 @@ def serialize_aws_json_1_1(value: TrainingDataSchema) -> dict:
         import capo_frauddetector.types.label_schema
 
         out["labelSchema"] = (
-            capo_frauddetector.types.label_schema.serialize_aws_json_1_1(
+            capo_frauddetector.types.label_schema._serialize_aws_json_1_1(
                 value["label_schema"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrainingDataSchema:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingDataSchema:
     out: TrainingDataSchema = {}  # type: ignore[typeddict-item]
     if data.get("modelVariables") is not None:
         import capo_frauddetector.types.list_of_strings
 
         out["model_variables"] = (
-            capo_frauddetector.types.list_of_strings.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_strings._deserialize_aws_json_1_1(
                 data["modelVariables"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingDataSchema:
         import capo_frauddetector.types.label_schema
 
         out["label_schema"] = (
-            capo_frauddetector.types.label_schema.deserialize_aws_json_1_1(
+            capo_frauddetector.types.label_schema._deserialize_aws_json_1_1(
                 data["labelSchema"]
             )
         )

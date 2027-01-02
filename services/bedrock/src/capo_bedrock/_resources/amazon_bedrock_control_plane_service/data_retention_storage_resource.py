@@ -81,7 +81,7 @@ class DataRetentionStorageResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccountDataRetentionStorage")
         )
         input_: capo_bedrock.types.delete_account_data_retention_storage_request.DeleteAccountDataRetentionStorageRequest = {
@@ -129,7 +129,7 @@ class DataRetentionStorageResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteOrganizationDataRetentionStorage")
         )
         input_: capo_bedrock.types.delete_organization_data_retention_storage_request.DeleteOrganizationDataRetentionStorageRequest = {
@@ -180,7 +180,7 @@ class DataRetentionStorageResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProjectDataRetentionStorage")
         )
         input_: capo_bedrock.types.delete_project_data_retention_storage_request.DeleteProjectDataRetentionStorageRequest = {
@@ -230,7 +230,7 @@ class DataRetentionStorageResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAccountDataRetentionStorage")
         )
         input_: capo_bedrock.types.get_account_data_retention_storage_request.GetAccountDataRetentionStorageRequest = {
@@ -279,7 +279,7 @@ class DataRetentionStorageResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetOrganizationDataRetentionStorage")
         )
         input_: capo_bedrock.types.get_organization_data_retention_storage_request.GetOrganizationDataRetentionStorageRequest = {
@@ -330,7 +330,7 @@ class DataRetentionStorageResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetProjectDataRetentionStorage")
         )
         input_: capo_bedrock.types.get_project_data_retention_storage_request.GetProjectDataRetentionStorageRequest = {
@@ -386,7 +386,7 @@ class DataRetentionStorageResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutAccountDataRetentionStorage")
         )
         input_: capo_bedrock.types.put_account_data_retention_storage_request.PutAccountDataRetentionStorageRequest = {
@@ -444,7 +444,7 @@ class DataRetentionStorageResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutOrganizationDataRetentionStorage")
         )
         input_: capo_bedrock.types.put_organization_data_retention_storage_request.PutOrganizationDataRetentionStorageRequest = {
@@ -505,7 +505,7 @@ class DataRetentionStorageResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutProjectDataRetentionStorage")
         )
         input_: capo_bedrock.types.put_project_data_retention_storage_request.PutProjectDataRetentionStorageRequest = {
@@ -563,7 +563,7 @@ class AsyncDataRetentionStorageResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccountDataRetentionStorage")
         )
         input_: capo_bedrock.types.delete_account_data_retention_storage_request.DeleteAccountDataRetentionStorageRequest = {
@@ -612,7 +612,7 @@ class AsyncDataRetentionStorageResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteOrganizationDataRetentionStorage")
         )
         input_: capo_bedrock.types.delete_organization_data_retention_storage_request.DeleteOrganizationDataRetentionStorageRequest = {
@@ -664,7 +664,7 @@ class AsyncDataRetentionStorageResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProjectDataRetentionStorage")
         )
         input_: capo_bedrock.types.delete_project_data_retention_storage_request.DeleteProjectDataRetentionStorageRequest = {
@@ -715,7 +715,7 @@ class AsyncDataRetentionStorageResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAccountDataRetentionStorage")
         )
         input_: capo_bedrock.types.get_account_data_retention_storage_request.GetAccountDataRetentionStorageRequest = {
@@ -765,7 +765,7 @@ class AsyncDataRetentionStorageResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetOrganizationDataRetentionStorage")
         )
         input_: capo_bedrock.types.get_organization_data_retention_storage_request.GetOrganizationDataRetentionStorageRequest = {
@@ -817,7 +817,7 @@ class AsyncDataRetentionStorageResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetProjectDataRetentionStorage")
         )
         input_: capo_bedrock.types.get_project_data_retention_storage_request.GetProjectDataRetentionStorageRequest = {
@@ -874,7 +874,7 @@ class AsyncDataRetentionStorageResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutAccountDataRetentionStorage")
         )
         input_: capo_bedrock.types.put_account_data_retention_storage_request.PutAccountDataRetentionStorageRequest = {
@@ -933,7 +933,7 @@ class AsyncDataRetentionStorageResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutOrganizationDataRetentionStorage")
         )
         input_: capo_bedrock.types.put_organization_data_retention_storage_request.PutOrganizationDataRetentionStorageRequest = {
@@ -995,7 +995,7 @@ class AsyncDataRetentionStorageResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutProjectDataRetentionStorage")
         )
         input_: capo_bedrock.types.put_project_data_retention_storage_request.PutProjectDataRetentionStorageRequest = {

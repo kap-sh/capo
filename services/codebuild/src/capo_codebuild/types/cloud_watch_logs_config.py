@@ -19,12 +19,14 @@ class CloudWatchLogsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchLogsConfig) -> dict:
+def _serialize_aws_json_1_1(value: CloudWatchLogsConfig) -> dict:
     out: dict = {}
     import capo_codebuild.types.logs_config_status_type
 
-    out["status"] = capo_codebuild.types.logs_config_status_type.serialize_aws_json_1_1(
-        value["status"]
+    out["status"] = (
+        capo_codebuild.types.logs_config_status_type._serialize_aws_json_1_1(
+            value["status"]
+        )
     )
     if "group_name" in value:
         out["groupName"] = value["group_name"]
@@ -33,13 +35,13 @@ def serialize_aws_json_1_1(value: CloudWatchLogsConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CloudWatchLogsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CloudWatchLogsConfig:
     out: CloudWatchLogsConfig = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_codebuild.types.logs_config_status_type
 
         out["status"] = (
-            capo_codebuild.types.logs_config_status_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.logs_config_status_type._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -57,11 +59,11 @@ def deserialize_aws_json_1_1(data: dict) -> CloudWatchLogsConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CloudWatchLogsConfig) -> dict:
+def _serialize_cbor(value: CloudWatchLogsConfig) -> dict:
     out: dict = {}
     import capo_codebuild.types.logs_config_status_type
 
-    out["status"] = capo_codebuild.types.logs_config_status_type.serialize_cbor(
+    out["status"] = capo_codebuild.types.logs_config_status_type._serialize_cbor(
         value["status"]
     )
     if "group_name" in value:
@@ -71,12 +73,12 @@ def serialize_cbor(value: CloudWatchLogsConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CloudWatchLogsConfig:
+def _deserialize_cbor(data: dict) -> CloudWatchLogsConfig:
     out: CloudWatchLogsConfig = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_codebuild.types.logs_config_status_type
 
-        out["status"] = capo_codebuild.types.logs_config_status_type.deserialize_cbor(
+        out["status"] = capo_codebuild.types.logs_config_status_type._deserialize_cbor(
             data["status"]
         )
     else:

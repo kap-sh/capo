@@ -11,12 +11,12 @@ CommentSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CommentSummaryList:
+def _deserialize_cbor(data: list) -> CommentSummaryList:
     import capo_assurance.types.comment_summary
 
     out: CommentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.comment_summary.deserialize_cbor(item))
+        out.append(capo_assurance.types.comment_summary._deserialize_cbor(item))
     return out

@@ -17,7 +17,7 @@ class SheetBackgroundStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetBackgroundStyle) -> dict:
+def _serialize_json(value: SheetBackgroundStyle) -> dict:
     out: dict = {}
     if "color" in value:
         out["Color"] = value["color"]
@@ -26,7 +26,7 @@ def serialize_json(value: SheetBackgroundStyle) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SheetBackgroundStyle:
+def _deserialize_json(data: dict) -> SheetBackgroundStyle:
     out: SheetBackgroundStyle = {}  # type: ignore[typeddict-item]
     if data.get("Color") is not None:
         out["color"] = data["Color"]

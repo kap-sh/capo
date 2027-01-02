@@ -20,7 +20,7 @@ class ServiceOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceOverride:
+def _deserialize_json(data: dict) -> ServiceOverride:
     out: ServiceOverride = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

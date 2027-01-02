@@ -19,13 +19,13 @@ class RetrieveMemoryRecordsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrieveMemoryRecordsOutput:
+def _deserialize_json(data: dict) -> RetrieveMemoryRecordsOutput:
     out: RetrieveMemoryRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("memoryRecordSummaries") is not None:
         import capo_bedrock_agentcore.types.memory_record_summary_list
 
         out["memory_record_summaries"] = (
-            capo_bedrock_agentcore.types.memory_record_summary_list.deserialize_json(
+            capo_bedrock_agentcore.types.memory_record_summary_list._deserialize_json(
                 data["memoryRecordSummaries"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> RetrieveMemoryRecordsOutput:
     return out
 
 
-def redact_sensitive(value: RetrieveMemoryRecordsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieveMemoryRecordsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "memory_record_summaries" in value:
         import capo_bedrock_agentcore.types.memory_record_summary_list
 
         out["memory_record_summaries"] = (
-            capo_bedrock_agentcore.types.memory_record_summary_list.redact_sensitive(
+            capo_bedrock_agentcore.types.memory_record_summary_list._redact_sensitive(
                 value["memory_record_summaries"]
             )
         )

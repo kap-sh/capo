@@ -16,13 +16,13 @@ class CreateAssistantAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAssistantAssociationResponse:
+def _deserialize_json(data: dict) -> CreateAssistantAssociationResponse:
     out: CreateAssistantAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("assistantAssociation") is not None:
         import capo_wisdom.types.assistant_association_data
 
         out["assistant_association"] = (
-            capo_wisdom.types.assistant_association_data.deserialize_json(
+            capo_wisdom.types.assistant_association_data._deserialize_json(
                 data["assistantAssociation"]
             )
         )

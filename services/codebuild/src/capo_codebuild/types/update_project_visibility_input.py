@@ -22,13 +22,13 @@ class UpdateProjectVisibilityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateProjectVisibilityInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateProjectVisibilityInput) -> dict:
     out: dict = {}
     out["projectArn"] = value["project_arn"]
     import capo_codebuild.types.project_visibility_type
 
     out["projectVisibility"] = (
-        capo_codebuild.types.project_visibility_type.serialize_aws_json_1_1(
+        capo_codebuild.types.project_visibility_type._serialize_aws_json_1_1(
             value["project_visibility"]
         )
     )
@@ -38,13 +38,13 @@ def serialize_aws_json_1_1(value: UpdateProjectVisibilityInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProjectVisibilityInput) -> dict:
+def _serialize_cbor(value: UpdateProjectVisibilityInput) -> dict:
     out: dict = {}
     out["projectArn"] = value["project_arn"]
     import capo_codebuild.types.project_visibility_type
 
     out["projectVisibility"] = (
-        capo_codebuild.types.project_visibility_type.serialize_cbor(
+        capo_codebuild.types.project_visibility_type._serialize_cbor(
             value["project_visibility"]
         )
     )

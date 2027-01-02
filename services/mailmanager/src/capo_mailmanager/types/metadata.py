@@ -49,13 +49,13 @@ class Metadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Metadata:
+def _deserialize_aws_json_1_0(data: dict) -> Metadata:
     out: Metadata = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_mailmanager.types._prelude.timestamp
 
         out["timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["Timestamp"]
             )
         )
@@ -87,12 +87,12 @@ def deserialize_aws_json_1_0(data: dict) -> Metadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Metadata:
+def _deserialize_cbor(data: dict) -> Metadata:
     out: Metadata = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_mailmanager.types._prelude.timestamp
 
-        out["timestamp"] = capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+        out["timestamp"] = capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
             data["Timestamp"]
         )
     if data.get("IngressPointId") is not None:
@@ -122,7 +122,7 @@ def deserialize_cbor(data: dict) -> Metadata:
     return out
 
 
-def redact_sensitive(value: Metadata) -> dict[str, Any]:
+def _redact_sensitive(value: Metadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sender_ip_address" in value:
         out["sender_ip_address"] = "*** Sensitive Data Redacted ***"

@@ -32,14 +32,14 @@ class ListResourceRecordSetsResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListResourceRecordSetsResponse:
+def _deserialize_xml(el: Element) -> ListResourceRecordSetsResponse:
     out: ListResourceRecordSetsResponse = {}  # type: ignore[typeddict-item]
     child_resource_record_sets = el.find("ResourceRecordSets")
     if child_resource_record_sets is not None:
         import capo_route_53.types.resource_record_sets
 
         out["resource_record_sets"] = (
-            capo_route_53.types.resource_record_sets.deserialize_xml(
+            capo_route_53.types.resource_record_sets._deserialize_xml(
                 child_resource_record_sets
             )
         )
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> ListResourceRecordSetsResponse:
     if child_next_record_type is not None:
         import capo_route_53.types.rr_type
 
-        out["next_record_type"] = capo_route_53.types.rr_type.deserialize_xml(
+        out["next_record_type"] = capo_route_53.types.rr_type._deserialize_xml(
             child_next_record_type
         )
     child_next_record_identifier = el.find("NextRecordIdentifier")

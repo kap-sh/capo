@@ -14,13 +14,13 @@ class PardotSourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PardotSourceProperties) -> dict:
+def _serialize_json(value: PardotSourceProperties) -> dict:
     out: dict = {}
     out["object"] = value["object"]
     return out
 
 
-def deserialize_json(data: dict) -> PardotSourceProperties:
+def _deserialize_json(data: dict) -> PardotSourceProperties:
     out: PardotSourceProperties = {}  # type: ignore[typeddict-item]
     if data.get("object") is not None:
         out["object"] = data["object"]

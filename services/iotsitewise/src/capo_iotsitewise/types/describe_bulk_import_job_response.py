@@ -58,7 +58,7 @@ class DescribeBulkImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeBulkImportJobResponse:
+def _deserialize_json(data: dict) -> DescribeBulkImportJobResponse:
     out: DescribeBulkImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> DescribeBulkImportJobResponse:
     if data.get("jobStatus") is not None:
         import capo_iotsitewise.types.job_status
 
-        out["job_status"] = capo_iotsitewise.types.job_status.deserialize_json(
+        out["job_status"] = capo_iotsitewise.types.job_status._deserialize_json(
             data["jobStatus"]
         )
     else:
@@ -87,14 +87,14 @@ def deserialize_json(data: dict) -> DescribeBulkImportJobResponse:
     if data.get("files") is not None:
         import capo_iotsitewise.types.files
 
-        out["files"] = capo_iotsitewise.types.files.deserialize_json(data["files"])
+        out["files"] = capo_iotsitewise.types.files._deserialize_json(data["files"])
     else:
         out["files"] = []
     if data.get("errorReportLocation") is not None:
         import capo_iotsitewise.types.error_report_location
 
         out["error_report_location"] = (
-            capo_iotsitewise.types.error_report_location.deserialize_json(
+            capo_iotsitewise.types.error_report_location._deserialize_json(
                 data["errorReportLocation"]
             )
         )
@@ -106,14 +106,14 @@ def deserialize_json(data: dict) -> DescribeBulkImportJobResponse:
         import capo_iotsitewise.types.job_configuration
 
         out["job_configuration"] = (
-            capo_iotsitewise.types.job_configuration.deserialize_json(
+            capo_iotsitewise.types.job_configuration._deserialize_json(
                 data["jobConfiguration"]
             )
         )
     if data.get("jobCreationDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["job_creation_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["job_creation_date"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["jobCreationDate"]
         )
     else:
@@ -125,8 +125,10 @@ def deserialize_json(data: dict) -> DescribeBulkImportJobResponse:
     if data.get("jobLastUpdateDate") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["job_last_update_date"] = capo_iotsitewise.types.timestamp.deserialize_json(
-            data["jobLastUpdateDate"]
+        out["job_last_update_date"] = (
+            capo_iotsitewise.types.timestamp._deserialize_json(
+                data["jobLastUpdateDate"]
+            )
         )
     else:
         import datetime

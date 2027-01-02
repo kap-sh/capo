@@ -14,12 +14,12 @@ class PublicDnsNamespaceProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PublicDnsNamespaceProperties) -> dict:
+def _serialize_aws_json_1_1(value: PublicDnsNamespaceProperties) -> dict:
     out: dict = {}
     import capo_servicediscovery.types.public_dns_properties_mutable
 
     out["DnsProperties"] = (
-        capo_servicediscovery.types.public_dns_properties_mutable.serialize_aws_json_1_1(
+        capo_servicediscovery.types.public_dns_properties_mutable._serialize_aws_json_1_1(
             value["dns_properties"]
         )
     )
@@ -27,12 +27,12 @@ def serialize_aws_json_1_1(value: PublicDnsNamespaceProperties) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PublicDnsNamespaceProperties) -> dict:
+def _serialize_cbor(value: PublicDnsNamespaceProperties) -> dict:
     out: dict = {}
     import capo_servicediscovery.types.public_dns_properties_mutable
 
     out["DnsProperties"] = (
-        capo_servicediscovery.types.public_dns_properties_mutable.serialize_cbor(
+        capo_servicediscovery.types.public_dns_properties_mutable._serialize_cbor(
             value["dns_properties"]
         )
     )

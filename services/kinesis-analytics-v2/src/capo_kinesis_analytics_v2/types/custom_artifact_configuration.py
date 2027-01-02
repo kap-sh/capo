@@ -23,12 +23,12 @@ class CustomArtifactConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomArtifactConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CustomArtifactConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis_analytics_v2.types.artifact_type
 
     out["ArtifactType"] = (
-        capo_kinesis_analytics_v2.types.artifact_type.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.artifact_type._serialize_aws_json_1_1(
             value["artifact_type"]
         )
     )
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: CustomArtifactConfiguration) -> dict:
         import capo_kinesis_analytics_v2.types.s3_content_location
 
         out["S3ContentLocation"] = (
-            capo_kinesis_analytics_v2.types.s3_content_location.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_content_location._serialize_aws_json_1_1(
                 value["s3_content_location"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: CustomArtifactConfiguration) -> dict:
         import capo_kinesis_analytics_v2.types.maven_reference
 
         out["MavenReference"] = (
-            capo_kinesis_analytics_v2.types.maven_reference.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.maven_reference._serialize_aws_json_1_1(
                 value["maven_reference"]
             )
         )

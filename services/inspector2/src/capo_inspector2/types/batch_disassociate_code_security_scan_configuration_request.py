@@ -14,14 +14,14 @@ class BatchDisassociateCodeSecurityScanConfigurationRequest(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: BatchDisassociateCodeSecurityScanConfigurationRequest,
 ) -> dict:
     out: dict = {}
     import capo_inspector2.types.disassociate_configuration_request_list
 
     out["disassociateConfigurationRequests"] = (
-        capo_inspector2.types.disassociate_configuration_request_list.serialize_json(
+        capo_inspector2.types.disassociate_configuration_request_list._serialize_json(
             value["disassociate_configuration_requests"]
         )
     )

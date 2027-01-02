@@ -23,30 +23,32 @@ class DocumentMetadataConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentMetadataConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DocumentMetadataConfiguration) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_kendra.types.document_attribute_value_type
 
     out["Type"] = (
-        capo_kendra.types.document_attribute_value_type.serialize_aws_json_1_1(
+        capo_kendra.types.document_attribute_value_type._serialize_aws_json_1_1(
             value["type"]
         )
     )
     if "relevance" in value:
         import capo_kendra.types.relevance
 
-        out["Relevance"] = capo_kendra.types.relevance.serialize_aws_json_1_1(
+        out["Relevance"] = capo_kendra.types.relevance._serialize_aws_json_1_1(
             value["relevance"]
         )
     if "search" in value:
         import capo_kendra.types.search
 
-        out["Search"] = capo_kendra.types.search.serialize_aws_json_1_1(value["search"])
+        out["Search"] = capo_kendra.types.search._serialize_aws_json_1_1(
+            value["search"]
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentMetadataConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentMetadataConfiguration:
     out: DocumentMetadataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -56,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentMetadataConfiguration:
         import capo_kendra.types.document_attribute_value_type
 
         out["type"] = (
-            capo_kendra.types.document_attribute_value_type.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_value_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -70,13 +72,13 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentMetadataConfiguration:
     if data.get("Relevance") is not None:
         import capo_kendra.types.relevance
 
-        out["relevance"] = capo_kendra.types.relevance.deserialize_aws_json_1_1(
+        out["relevance"] = capo_kendra.types.relevance._deserialize_aws_json_1_1(
             data["Relevance"]
         )
     if data.get("Search") is not None:
         import capo_kendra.types.search
 
-        out["search"] = capo_kendra.types.search.deserialize_aws_json_1_1(
+        out["search"] = capo_kendra.types.search._deserialize_aws_json_1_1(
             data["Search"]
         )
     return out

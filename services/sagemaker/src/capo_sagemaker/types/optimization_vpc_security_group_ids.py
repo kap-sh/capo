@@ -11,9 +11,9 @@ OptimizationVpcSecurityGroupIds: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OptimizationVpcSecurityGroupIds) -> list:
+def _serialize_aws_json_1_1(value: OptimizationVpcSecurityGroupIds) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> OptimizationVpcSecurityGroupIds:
+def _deserialize_aws_json_1_1(data: list) -> OptimizationVpcSecurityGroupIds:
     return [item for item in data if item is not None]

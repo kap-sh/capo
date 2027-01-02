@@ -28,7 +28,7 @@ class NetworkConfigurationDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NetworkConfigurationDetails:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkConfigurationDetails:
     out: NetworkConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("VpceAccessRequired") is not None:
         out["vpce_access_required"] = data["VpceAccessRequired"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkConfigurationDetails:
         import capo_identitystore.types.vpc_arn_list
 
         out["api_restrict_source_vpcs"] = (
-            capo_identitystore.types.vpc_arn_list.deserialize_aws_json_1_1(
+            capo_identitystore.types.vpc_arn_list._deserialize_aws_json_1_1(
                 data["ApiRestrictSourceVpcs"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkConfigurationDetails:
         import capo_identitystore.types.ip_cidr_list
 
         out["api_allow_source_ips"] = (
-            capo_identitystore.types.ip_cidr_list.deserialize_aws_json_1_1(
+            capo_identitystore.types.ip_cidr_list._deserialize_aws_json_1_1(
                 data["ApiAllowSourceIps"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkConfigurationDetails:
         import capo_identitystore.types.ip_cidr_list
 
         out["scim_allow_source_ips"] = (
-            capo_identitystore.types.ip_cidr_list.deserialize_aws_json_1_1(
+            capo_identitystore.types.ip_cidr_list._deserialize_aws_json_1_1(
                 data["ScimAllowSourceIps"]
             )
         )

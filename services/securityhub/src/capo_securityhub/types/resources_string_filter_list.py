@@ -11,16 +11,16 @@ ResourcesStringFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcesStringFilterList) -> list:
+def _serialize_json(value: ResourcesStringFilterList) -> list:
     import capo_securityhub.types.resources_string_filter
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.resources_string_filter.serialize_json(item))
+        out.append(capo_securityhub.types.resources_string_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ResourcesStringFilterList:
+def _deserialize_json(data: list) -> ResourcesStringFilterList:
     import capo_securityhub.types.resources_string_filter
 
     out: ResourcesStringFilterList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> ResourcesStringFilterList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.resources_string_filter.deserialize_json(item)
+            capo_securityhub.types.resources_string_filter._deserialize_json(item)
         )
     return out

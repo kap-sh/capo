@@ -50,7 +50,7 @@ class OrchestrationAIAgentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrchestrationAIAgentConfiguration) -> dict:
+def _serialize_json(value: OrchestrationAIAgentConfiguration) -> dict:
     out: dict = {}
     if "orchestration_ai_prompt_id" in value:
         out["orchestrationAIPromptId"] = value["orchestration_ai_prompt_id"]
@@ -60,7 +60,7 @@ def serialize_json(value: OrchestrationAIAgentConfiguration) -> dict:
         import capo_qconnect.types.tool_configuration_list
 
         out["toolConfigurations"] = (
-            capo_qconnect.types.tool_configuration_list.serialize_json(
+            capo_qconnect.types.tool_configuration_list._serialize_json(
                 value["tool_configurations"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: OrchestrationAIAgentConfiguration) -> dict:
         import capo_qconnect.types.context_configuration
 
         out["contextConfiguration"] = (
-            capo_qconnect.types.context_configuration.serialize_json(
+            capo_qconnect.types.context_configuration._serialize_json(
                 value["context_configuration"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: OrchestrationAIAgentConfiguration) -> dict:
         import capo_qconnect.types.multi_agent_configuration_list
 
         out["multiAgentConfigurations"] = (
-            capo_qconnect.types.multi_agent_configuration_list.serialize_json(
+            capo_qconnect.types.multi_agent_configuration_list._serialize_json(
                 value["multi_agent_configurations"]
             )
         )
@@ -87,19 +87,19 @@ def serialize_json(value: OrchestrationAIAgentConfiguration) -> dict:
     if "input_schemas" in value:
         import capo_qconnect.types.json_document_list
 
-        out["inputSchemas"] = capo_qconnect.types.json_document_list.serialize_json(
+        out["inputSchemas"] = capo_qconnect.types.json_document_list._serialize_json(
             value["input_schemas"]
         )
     if "output_schemas" in value:
         import capo_qconnect.types.json_document_list
 
-        out["outputSchemas"] = capo_qconnect.types.json_document_list.serialize_json(
+        out["outputSchemas"] = capo_qconnect.types.json_document_list._serialize_json(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OrchestrationAIAgentConfiguration:
+def _deserialize_json(data: dict) -> OrchestrationAIAgentConfiguration:
     out: OrchestrationAIAgentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("orchestrationAIPromptId") is not None:
         out["orchestration_ai_prompt_id"] = data["orchestrationAIPromptId"]
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> OrchestrationAIAgentConfiguration:
         import capo_qconnect.types.tool_configuration_list
 
         out["tool_configurations"] = (
-            capo_qconnect.types.tool_configuration_list.deserialize_json(
+            capo_qconnect.types.tool_configuration_list._deserialize_json(
                 data["toolConfigurations"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> OrchestrationAIAgentConfiguration:
         import capo_qconnect.types.context_configuration
 
         out["context_configuration"] = (
-            capo_qconnect.types.context_configuration.deserialize_json(
+            capo_qconnect.types.context_configuration._deserialize_json(
                 data["contextConfiguration"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> OrchestrationAIAgentConfiguration:
         import capo_qconnect.types.multi_agent_configuration_list
 
         out["multi_agent_configurations"] = (
-            capo_qconnect.types.multi_agent_configuration_list.deserialize_json(
+            capo_qconnect.types.multi_agent_configuration_list._deserialize_json(
                 data["multiAgentConfigurations"]
             )
         )
@@ -136,25 +136,27 @@ def deserialize_json(data: dict) -> OrchestrationAIAgentConfiguration:
     if data.get("inputSchemas") is not None:
         import capo_qconnect.types.json_document_list
 
-        out["input_schemas"] = capo_qconnect.types.json_document_list.deserialize_json(
+        out["input_schemas"] = capo_qconnect.types.json_document_list._deserialize_json(
             data["inputSchemas"]
         )
     if data.get("outputSchemas") is not None:
         import capo_qconnect.types.json_document_list
 
-        out["output_schemas"] = capo_qconnect.types.json_document_list.deserialize_json(
-            data["outputSchemas"]
+        out["output_schemas"] = (
+            capo_qconnect.types.json_document_list._deserialize_json(
+                data["outputSchemas"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: OrchestrationAIAgentConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: OrchestrationAIAgentConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tool_configurations" in value:
         import capo_qconnect.types.tool_configuration_list
 
         out["tool_configurations"] = (
-            capo_qconnect.types.tool_configuration_list.redact_sensitive(
+            capo_qconnect.types.tool_configuration_list._redact_sensitive(
                 value["tool_configurations"]
             )
         )
@@ -162,7 +164,7 @@ def redact_sensitive(value: OrchestrationAIAgentConfiguration) -> dict[str, Any]
         import capo_qconnect.types.context_configuration
 
         out["context_configuration"] = (
-            capo_qconnect.types.context_configuration.redact_sensitive(
+            capo_qconnect.types.context_configuration._redact_sensitive(
                 value["context_configuration"]
             )
         )
@@ -170,20 +172,22 @@ def redact_sensitive(value: OrchestrationAIAgentConfiguration) -> dict[str, Any]
         import capo_qconnect.types.multi_agent_configuration_list
 
         out["multi_agent_configurations"] = (
-            capo_qconnect.types.multi_agent_configuration_list.redact_sensitive(
+            capo_qconnect.types.multi_agent_configuration_list._redact_sensitive(
                 value["multi_agent_configurations"]
             )
         )
     if "input_schemas" in value:
         import capo_qconnect.types.json_document_list
 
-        out["input_schemas"] = capo_qconnect.types.json_document_list.redact_sensitive(
+        out["input_schemas"] = capo_qconnect.types.json_document_list._redact_sensitive(
             value["input_schemas"]
         )
     if "output_schemas" in value:
         import capo_qconnect.types.json_document_list
 
-        out["output_schemas"] = capo_qconnect.types.json_document_list.redact_sensitive(
-            value["output_schemas"]
+        out["output_schemas"] = (
+            capo_qconnect.types.json_document_list._redact_sensitive(
+                value["output_schemas"]
+            )
         )
     return out

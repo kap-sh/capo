@@ -11,21 +11,23 @@ DelegationCapabilityParameterList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DelegationCapabilityParameterList) -> list:
+def _serialize_aws_json_1_0(value: DelegationCapabilityParameterList) -> list:
     import capo_coda.types.delegation_capability_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_coda.types.delegation_capability_parameter.serialize_aws_json_1_0(item)
+            capo_coda.types.delegation_capability_parameter._serialize_aws_json_1_0(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: DelegationCapabilityParameterList) -> list[Any]:
+def _redact_sensitive(value: DelegationCapabilityParameterList) -> list[Any]:
     import capo_coda.types.delegation_capability_parameter
 
     return [
-        capo_coda.types.delegation_capability_parameter.redact_sensitive(item)
+        capo_coda.types.delegation_capability_parameter._redact_sensitive(item)
         for item in value
     ]

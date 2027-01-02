@@ -26,7 +26,7 @@ class GetEventPredictionMetadataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEventPredictionMetadataRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetEventPredictionMetadataRequest) -> dict:
     out: dict = {}
     out["eventId"] = value["event_id"]
     out["eventTypeName"] = value["event_type_name"]

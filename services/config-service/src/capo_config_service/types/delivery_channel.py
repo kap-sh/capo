@@ -28,7 +28,7 @@ class DeliveryChannel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliveryChannel) -> dict:
+def _serialize_aws_json_1_1(value: DeliveryChannel) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: DeliveryChannel) -> dict:
         import capo_config_service.types.config_snapshot_delivery_properties
 
         out["configSnapshotDeliveryProperties"] = (
-            capo_config_service.types.config_snapshot_delivery_properties.serialize_aws_json_1_1(
+            capo_config_service.types.config_snapshot_delivery_properties._serialize_aws_json_1_1(
                 value["config_snapshot_delivery_properties"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeliveryChannel:
+def _deserialize_aws_json_1_1(data: dict) -> DeliveryChannel:
     out: DeliveryChannel = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryChannel:
         import capo_config_service.types.config_snapshot_delivery_properties
 
         out["config_snapshot_delivery_properties"] = (
-            capo_config_service.types.config_snapshot_delivery_properties.deserialize_aws_json_1_1(
+            capo_config_service.types.config_snapshot_delivery_properties._deserialize_aws_json_1_1(
                 data["configSnapshotDeliveryProperties"]
             )
         )

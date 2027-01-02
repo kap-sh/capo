@@ -73,7 +73,7 @@ class OpenZFSVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpenZFSVolumeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OpenZFSVolumeConfiguration:
     out: OpenZFSVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ParentVolumeId") is not None:
         out["parent_volume_id"] = data["ParentVolumeId"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenZFSVolumeConfiguration:
         import capo_fsx.types.open_zfs_data_compression_type
 
         out["data_compression_type"] = (
-            capo_fsx.types.open_zfs_data_compression_type.deserialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_data_compression_type._deserialize_aws_json_1_1(
                 data["DataCompressionType"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenZFSVolumeConfiguration:
         import capo_fsx.types.open_zfs_origin_snapshot_configuration
 
         out["origin_snapshot"] = (
-            capo_fsx.types.open_zfs_origin_snapshot_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_origin_snapshot_configuration._deserialize_aws_json_1_1(
                 data["OriginSnapshot"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenZFSVolumeConfiguration:
         import capo_fsx.types.open_zfs_nfs_exports
 
         out["nfs_exports"] = (
-            capo_fsx.types.open_zfs_nfs_exports.deserialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_nfs_exports._deserialize_aws_json_1_1(
                 data["NfsExports"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenZFSVolumeConfiguration:
         import capo_fsx.types.open_zfs_user_and_group_quotas
 
         out["user_and_group_quotas"] = (
-            capo_fsx.types.open_zfs_user_and_group_quotas.deserialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_user_and_group_quotas._deserialize_aws_json_1_1(
                 data["UserAndGroupQuotas"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenZFSVolumeConfiguration:
         import capo_fsx.types.open_zfs_copy_strategy
 
         out["copy_strategy"] = (
-            capo_fsx.types.open_zfs_copy_strategy.deserialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_copy_strategy._deserialize_aws_json_1_1(
                 data["CopyStrategy"]
             )
         )

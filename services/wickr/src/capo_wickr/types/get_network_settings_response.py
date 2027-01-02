@@ -14,12 +14,12 @@ class GetNetworkSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNetworkSettingsResponse:
+def _deserialize_json(data: dict) -> GetNetworkSettingsResponse:
     out: GetNetworkSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("settings") is not None:
         import capo_wickr.types.settings_list
 
-        out["settings"] = capo_wickr.types.settings_list.deserialize_json(
+        out["settings"] = capo_wickr.types.settings_list._deserialize_json(
             data["settings"]
         )
     else:

@@ -11,7 +11,7 @@ RouteVehicleTravelStepList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteVehicleTravelStepList:
+def _deserialize_json(data: list) -> RouteVehicleTravelStepList:
     import capo_geo_routes.types.route_vehicle_travel_step
 
     out: RouteVehicleTravelStepList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> RouteVehicleTravelStepList:
         if item is None:
             continue
         out.append(
-            capo_geo_routes.types.route_vehicle_travel_step.deserialize_json(item)
+            capo_geo_routes.types.route_vehicle_travel_step._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RouteVehicleTravelStepList) -> list[Any]:
+def _redact_sensitive(value: RouteVehicleTravelStepList) -> list[Any]:
     import capo_geo_routes.types.route_vehicle_travel_step
 
     return [
-        capo_geo_routes.types.route_vehicle_travel_step.redact_sensitive(item)
+        capo_geo_routes.types.route_vehicle_travel_step._redact_sensitive(item)
         for item in value
     ]

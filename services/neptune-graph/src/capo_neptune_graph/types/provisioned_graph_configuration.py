@@ -14,13 +14,13 @@ class ProvisionedGraphConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisionedGraphConfiguration) -> dict:
+def _serialize_json(value: ProvisionedGraphConfiguration) -> dict:
     out: dict = {}
     out["memory"] = value["memory"]
     return out
 
 
-def deserialize_json(data: dict) -> ProvisionedGraphConfiguration:
+def _deserialize_json(data: dict) -> ProvisionedGraphConfiguration:
     out: ProvisionedGraphConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:
         out["memory"] = data["memory"]

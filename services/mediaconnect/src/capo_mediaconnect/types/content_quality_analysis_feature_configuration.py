@@ -26,13 +26,13 @@ class ContentQualityAnalysisFeatureConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentQualityAnalysisFeatureConfiguration) -> dict:
+def _serialize_json(value: ContentQualityAnalysisFeatureConfiguration) -> dict:
     out: dict = {}
     if "black_frames" in value:
         import capo_mediaconnect.types.black_frames_configuration
 
         out["blackFrames"] = (
-            capo_mediaconnect.types.black_frames_configuration.serialize_json(
+            capo_mediaconnect.types.black_frames_configuration._serialize_json(
                 value["black_frames"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ContentQualityAnalysisFeatureConfiguration) -> dict:
         import capo_mediaconnect.types.frozen_frames_configuration
 
         out["frozenFrames"] = (
-            capo_mediaconnect.types.frozen_frames_configuration.serialize_json(
+            capo_mediaconnect.types.frozen_frames_configuration._serialize_json(
                 value["frozen_frames"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: ContentQualityAnalysisFeatureConfiguration) -> dict:
         import capo_mediaconnect.types.silent_audio_configuration
 
         out["silentAudio"] = (
-            capo_mediaconnect.types.silent_audio_configuration.serialize_json(
+            capo_mediaconnect.types.silent_audio_configuration._serialize_json(
                 value["silent_audio"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContentQualityAnalysisFeatureConfiguration:
+def _deserialize_json(data: dict) -> ContentQualityAnalysisFeatureConfiguration:
     out: ContentQualityAnalysisFeatureConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("blackFrames") is not None:
         import capo_mediaconnect.types.black_frames_configuration
 
         out["black_frames"] = (
-            capo_mediaconnect.types.black_frames_configuration.deserialize_json(
+            capo_mediaconnect.types.black_frames_configuration._deserialize_json(
                 data["blackFrames"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ContentQualityAnalysisFeatureConfiguration:
         import capo_mediaconnect.types.frozen_frames_configuration
 
         out["frozen_frames"] = (
-            capo_mediaconnect.types.frozen_frames_configuration.deserialize_json(
+            capo_mediaconnect.types.frozen_frames_configuration._deserialize_json(
                 data["frozenFrames"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ContentQualityAnalysisFeatureConfiguration:
         import capo_mediaconnect.types.silent_audio_configuration
 
         out["silent_audio"] = (
-            capo_mediaconnect.types.silent_audio_configuration.deserialize_json(
+            capo_mediaconnect.types.silent_audio_configuration._deserialize_json(
                 data["silentAudio"]
             )
         )

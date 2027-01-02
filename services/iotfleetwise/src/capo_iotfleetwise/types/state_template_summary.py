@@ -30,7 +30,7 @@ class StateTemplateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StateTemplateSummary:
+def _deserialize_aws_json_1_0(data: dict) -> StateTemplateSummary:
     out: StateTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> StateTemplateSummary:
         import capo_iotfleetwise.types.timestamp
 
         out["creation_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["creationTime"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> StateTemplateSummary:
         import capo_iotfleetwise.types.timestamp
 
         out["last_modification_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["lastModificationTime"]
             )
         )

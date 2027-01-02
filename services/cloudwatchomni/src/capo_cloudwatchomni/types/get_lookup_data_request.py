@@ -14,7 +14,7 @@ class GetLookupDataRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetLookupDataRequest) -> dict:
+def _serialize_cbor(value: GetLookupDataRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     return out

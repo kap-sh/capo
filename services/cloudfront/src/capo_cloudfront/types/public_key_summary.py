@@ -25,7 +25,7 @@ class PublicKeySummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PublicKeySummary:
+def _deserialize_xml(el: Element) -> PublicKeySummary:
     out: PublicKeySummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -41,7 +41,7 @@ def deserialize_xml(el: Element) -> PublicKeySummary:
     if child_created_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["created_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["created_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_created_time
         )
     else:

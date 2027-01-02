@@ -17,13 +17,13 @@ class ListEnabledFrameworksOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListEnabledFrameworksOutput:
+def _deserialize_cbor(data: dict) -> ListEnabledFrameworksOutput:
     out: ListEnabledFrameworksOutput = {}  # type: ignore[typeddict-item]
     if data.get("enabledFrameworks") is not None:
         import capo_assurance.types.enabled_framework_summary_list
 
         out["enabled_frameworks"] = (
-            capo_assurance.types.enabled_framework_summary_list.deserialize_cbor(
+            capo_assurance.types.enabled_framework_summary_list._deserialize_cbor(
                 data["enabledFrameworks"]
             )
         )

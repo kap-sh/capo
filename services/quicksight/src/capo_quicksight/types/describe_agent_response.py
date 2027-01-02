@@ -18,12 +18,12 @@ class DescribeAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAgentResponse:
+def _deserialize_json(data: dict) -> DescribeAgentResponse:
     out: DescribeAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Agent") is not None:
         import capo_quicksight.types.agent
 
-        out["agent"] = capo_quicksight.types.agent.deserialize_json(data["Agent"])
+        out["agent"] = capo_quicksight.types.agent._deserialize_json(data["Agent"])
     else:
         raise DeserializationError("DescribeAgentResponse.agent required")
     if data.get("RequestId") is not None:
@@ -31,10 +31,10 @@ def deserialize_json(data: dict) -> DescribeAgentResponse:
     return out
 
 
-def redact_sensitive(value: DescribeAgentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeAgentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agent" in value:
         import capo_quicksight.types.agent
 
-        out["agent"] = capo_quicksight.types.agent.redact_sensitive(value["agent"])
+        out["agent"] = capo_quicksight.types.agent._redact_sensitive(value["agent"])
     return out

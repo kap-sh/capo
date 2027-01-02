@@ -41,13 +41,13 @@ class InstanceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceDetails:
     out: InstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("EC2InstanceDetails") is not None:
         import capo_cost_explorer.types.ec2_instance_details
 
         out["ec2_instance_details"] = (
-            capo_cost_explorer.types.ec2_instance_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.ec2_instance_details._deserialize_aws_json_1_1(
                 data["EC2InstanceDetails"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceDetails:
         import capo_cost_explorer.types.rds_instance_details
 
         out["rds_instance_details"] = (
-            capo_cost_explorer.types.rds_instance_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.rds_instance_details._deserialize_aws_json_1_1(
                 data["RDSInstanceDetails"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceDetails:
         import capo_cost_explorer.types.redshift_instance_details
 
         out["redshift_instance_details"] = (
-            capo_cost_explorer.types.redshift_instance_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.redshift_instance_details._deserialize_aws_json_1_1(
                 data["RedshiftInstanceDetails"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceDetails:
         import capo_cost_explorer.types.elasti_cache_instance_details
 
         out["elasti_cache_instance_details"] = (
-            capo_cost_explorer.types.elasti_cache_instance_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.elasti_cache_instance_details._deserialize_aws_json_1_1(
                 data["ElastiCacheInstanceDetails"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceDetails:
         import capo_cost_explorer.types.es_instance_details
 
         out["es_instance_details"] = (
-            capo_cost_explorer.types.es_instance_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.es_instance_details._deserialize_aws_json_1_1(
                 data["ESInstanceDetails"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceDetails:
         import capo_cost_explorer.types.memory_db_instance_details
 
         out["memory_db_instance_details"] = (
-            capo_cost_explorer.types.memory_db_instance_details.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.memory_db_instance_details._deserialize_aws_json_1_1(
                 data["MemoryDBInstanceDetails"]
             )
         )

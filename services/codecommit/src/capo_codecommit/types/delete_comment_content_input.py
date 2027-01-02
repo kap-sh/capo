@@ -14,7 +14,7 @@ class DeleteCommentContentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCommentContentInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteCommentContentInput) -> dict:
     out: dict = {}
     out["commentId"] = value["comment_id"]
     return out

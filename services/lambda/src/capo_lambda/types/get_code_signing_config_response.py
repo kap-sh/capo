@@ -16,13 +16,13 @@ class GetCodeSigningConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCodeSigningConfigResponse:
+def _deserialize_json(data: dict) -> GetCodeSigningConfigResponse:
     out: GetCodeSigningConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("CodeSigningConfig") is not None:
         import capo_lambda.types.code_signing_config
 
         out["code_signing_config"] = (
-            capo_lambda.types.code_signing_config.deserialize_json(
+            capo_lambda.types.code_signing_config._deserialize_json(
                 data["CodeSigningConfig"]
             )
         )

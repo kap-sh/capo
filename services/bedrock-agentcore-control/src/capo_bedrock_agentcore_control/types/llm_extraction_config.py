@@ -24,7 +24,7 @@ class LlmExtractionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LlmExtractionConfig) -> dict:
+def _serialize_json(value: LlmExtractionConfig) -> dict:
     out: dict = {}
     if "llm_extraction_instruction" in value:
         out["llmExtractionInstruction"] = value["llm_extraction_instruction"]
@@ -33,14 +33,14 @@ def serialize_json(value: LlmExtractionConfig) -> dict:
         import capo_bedrock_agentcore_control.types.validation
 
         out["validation"] = (
-            capo_bedrock_agentcore_control.types.validation.serialize_json(
+            capo_bedrock_agentcore_control.types.validation._serialize_json(
                 value["validation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LlmExtractionConfig:
+def _deserialize_json(data: dict) -> LlmExtractionConfig:
     out: LlmExtractionConfig = {}  # type: ignore[typeddict-item]
     if data.get("llmExtractionInstruction") is not None:
         out["llm_extraction_instruction"] = data["llmExtractionInstruction"]
@@ -52,14 +52,14 @@ def deserialize_json(data: dict) -> LlmExtractionConfig:
         import capo_bedrock_agentcore_control.types.validation
 
         out["validation"] = (
-            capo_bedrock_agentcore_control.types.validation.deserialize_json(
+            capo_bedrock_agentcore_control.types.validation._deserialize_json(
                 data["validation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: LlmExtractionConfig) -> dict[str, Any]:
+def _redact_sensitive(value: LlmExtractionConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "llm_extraction_instruction" in value:
         out["llm_extraction_instruction"] = "*** Sensitive Data Redacted ***"

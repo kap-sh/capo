@@ -21,31 +21,31 @@ class CachePolicyQueryStringsConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CachePolicyQueryStringsConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.cache_policy_query_string_behavior
 
-    capo_cloudfront.types.cache_policy_query_string_behavior.serialize_xml(
+    capo_cloudfront.types.cache_policy_query_string_behavior._serialize_xml(
         value["query_string_behavior"], el, "QueryStringBehavior"
     )
     if "query_strings" in value:
         import capo_cloudfront.types.query_string_names
 
-        capo_cloudfront.types.query_string_names.serialize_xml(
+        capo_cloudfront.types.query_string_names._serialize_xml(
             value["query_strings"], el, "QueryStrings"
         )
 
 
-def deserialize_xml(el: Element) -> CachePolicyQueryStringsConfig:
+def _deserialize_xml(el: Element) -> CachePolicyQueryStringsConfig:
     out: CachePolicyQueryStringsConfig = {}  # type: ignore[typeddict-item]
     child_query_string_behavior = el.find("QueryStringBehavior")
     if child_query_string_behavior is not None:
         import capo_cloudfront.types.cache_policy_query_string_behavior
 
         out["query_string_behavior"] = (
-            capo_cloudfront.types.cache_policy_query_string_behavior.deserialize_xml(
+            capo_cloudfront.types.cache_policy_query_string_behavior._deserialize_xml(
                 child_query_string_behavior
             )
         )
@@ -60,7 +60,9 @@ def deserialize_xml(el: Element) -> CachePolicyQueryStringsConfig:
     if child_query_strings is not None:
         import capo_cloudfront.types.query_string_names
 
-        out["query_strings"] = capo_cloudfront.types.query_string_names.deserialize_xml(
-            child_query_strings
+        out["query_strings"] = (
+            capo_cloudfront.types.query_string_names._deserialize_xml(
+                child_query_strings
+            )
         )
     return out

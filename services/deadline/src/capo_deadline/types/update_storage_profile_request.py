@@ -37,7 +37,7 @@ class UpdateStorageProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateStorageProfileRequest) -> dict:
+def _serialize_json(value: UpdateStorageProfileRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateStorageProfileRequest) -> dict:
         import capo_deadline.types.storage_profile_operating_system_family
 
         out["osFamily"] = (
-            capo_deadline.types.storage_profile_operating_system_family.serialize_json(
+            capo_deadline.types.storage_profile_operating_system_family._serialize_json(
                 value["os_family"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: UpdateStorageProfileRequest) -> dict:
         import capo_deadline.types.file_system_locations_list
 
         out["fileSystemLocationsToAdd"] = (
-            capo_deadline.types.file_system_locations_list.serialize_json(
+            capo_deadline.types.file_system_locations_list._serialize_json(
                 value["file_system_locations_to_add"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: UpdateStorageProfileRequest) -> dict:
         import capo_deadline.types.file_system_locations_list
 
         out["fileSystemLocationsToRemove"] = (
-            capo_deadline.types.file_system_locations_list.serialize_json(
+            capo_deadline.types.file_system_locations_list._serialize_json(
                 value["file_system_locations_to_remove"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateStorageProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateStorageProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_system_locations_to_add" in value:
         import capo_deadline.types.file_system_locations_list
 
         out["file_system_locations_to_add"] = (
-            capo_deadline.types.file_system_locations_list.redact_sensitive(
+            capo_deadline.types.file_system_locations_list._redact_sensitive(
                 value["file_system_locations_to_add"]
             )
         )
@@ -82,7 +82,7 @@ def redact_sensitive(value: UpdateStorageProfileRequest) -> dict[str, Any]:
         import capo_deadline.types.file_system_locations_list
 
         out["file_system_locations_to_remove"] = (
-            capo_deadline.types.file_system_locations_list.redact_sensitive(
+            capo_deadline.types.file_system_locations_list._redact_sensitive(
                 value["file_system_locations_to_remove"]
             )
         )

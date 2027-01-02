@@ -32,7 +32,7 @@ class VpcInterfaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcInterfaceRequest) -> dict:
+def _serialize_json(value: VpcInterfaceRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -40,7 +40,7 @@ def serialize_json(value: VpcInterfaceRequest) -> dict:
         import capo_mediaconnect.types.network_interface_type
 
         out["networkInterfaceType"] = (
-            capo_mediaconnect.types.network_interface_type.serialize_json(
+            capo_mediaconnect.types.network_interface_type._serialize_json(
                 value["network_interface_type"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: VpcInterfaceRequest) -> dict:
         import capo_mediaconnect.types.__list_of_string
 
         out["securityGroupIds"] = (
-            capo_mediaconnect.types.__list_of_string.serialize_json(
+            capo_mediaconnect.types.__list_of_string._serialize_json(
                 value["security_group_ids"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: VpcInterfaceRequest) -> dict:
         import capo_mediaconnect.types.__map_of_string
 
         out["vpcInterfaceTags"] = (
-            capo_mediaconnect.types.__map_of_string.serialize_json(
+            capo_mediaconnect.types.__map_of_string._serialize_json(
                 value["vpc_interface_tags"]
             )
         )

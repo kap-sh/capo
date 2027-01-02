@@ -40,27 +40,27 @@ MembershipSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MembershipSummary:
+def _deserialize_json(data: dict) -> MembershipSummary:
     if data.get("farm") is not None:
         import capo_deadline.types.farm_member
 
-        return {"farm": capo_deadline.types.farm_member.deserialize_json(data["farm"])}
+        return {"farm": capo_deadline.types.farm_member._deserialize_json(data["farm"])}
     elif data.get("queue") is not None:
         import capo_deadline.types.queue_member
 
         return {
-            "queue": capo_deadline.types.queue_member.deserialize_json(data["queue"])
+            "queue": capo_deadline.types.queue_member._deserialize_json(data["queue"])
         }
     elif data.get("fleet") is not None:
         import capo_deadline.types.fleet_member
 
         return {
-            "fleet": capo_deadline.types.fleet_member.deserialize_json(data["fleet"])
+            "fleet": capo_deadline.types.fleet_member._deserialize_json(data["fleet"])
         }
     elif data.get("job") is not None:
         import capo_deadline.types.job_member
 
-        return {"job": capo_deadline.types.job_member.deserialize_json(data["job"])}
+        return {"job": capo_deadline.types.job_member._deserialize_json(data["job"])}
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None

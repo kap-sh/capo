@@ -11,7 +11,7 @@ PrivateIpAddresses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PrivateIpAddresses:
+def _deserialize_json(data: list) -> PrivateIpAddresses:
     import capo_guardduty.types.private_ip_address_details
 
     out: PrivateIpAddresses = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> PrivateIpAddresses:
         if item is None:
             continue
         out.append(
-            capo_guardduty.types.private_ip_address_details.deserialize_json(item)
+            capo_guardduty.types.private_ip_address_details._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: PrivateIpAddresses) -> list[Any]:
+def _redact_sensitive(value: PrivateIpAddresses) -> list[Any]:
     import capo_guardduty.types.private_ip_address_details
 
     return [
-        capo_guardduty.types.private_ip_address_details.redact_sensitive(item)
+        capo_guardduty.types.private_ip_address_details._redact_sensitive(item)
         for item in value
     ]

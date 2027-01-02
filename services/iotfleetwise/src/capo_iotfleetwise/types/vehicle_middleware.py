@@ -19,20 +19,20 @@ class VehicleMiddleware(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VehicleMiddleware) -> dict:
+def _serialize_aws_json_1_0(value: VehicleMiddleware) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_iotfleetwise.types.vehicle_middleware_protocol
 
     out["protocolName"] = (
-        capo_iotfleetwise.types.vehicle_middleware_protocol.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.vehicle_middleware_protocol._serialize_aws_json_1_0(
             value["protocol_name"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> VehicleMiddleware:
+def _deserialize_aws_json_1_0(data: dict) -> VehicleMiddleware:
     out: VehicleMiddleware = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> VehicleMiddleware:
         import capo_iotfleetwise.types.vehicle_middleware_protocol
 
         out["protocol_name"] = (
-            capo_iotfleetwise.types.vehicle_middleware_protocol.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.vehicle_middleware_protocol._deserialize_aws_json_1_0(
                 data["protocolName"]
             )
         )

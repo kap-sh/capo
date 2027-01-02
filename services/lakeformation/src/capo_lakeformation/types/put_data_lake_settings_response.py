@@ -8,6 +8,6 @@ class PutDataLakeSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutDataLakeSettingsResponse:
+def _deserialize_json(data: dict) -> PutDataLakeSettingsResponse:
     out: PutDataLakeSettingsResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -17,30 +17,30 @@ class SchemaChangePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaChangePolicy) -> dict:
+def _serialize_aws_json_1_1(value: SchemaChangePolicy) -> dict:
     out: dict = {}
     if "update_behavior" in value:
         import capo_glue.types.update_behavior
 
-        out["UpdateBehavior"] = capo_glue.types.update_behavior.serialize_aws_json_1_1(
+        out["UpdateBehavior"] = capo_glue.types.update_behavior._serialize_aws_json_1_1(
             value["update_behavior"]
         )
     if "delete_behavior" in value:
         import capo_glue.types.delete_behavior
 
-        out["DeleteBehavior"] = capo_glue.types.delete_behavior.serialize_aws_json_1_1(
+        out["DeleteBehavior"] = capo_glue.types.delete_behavior._serialize_aws_json_1_1(
             value["delete_behavior"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SchemaChangePolicy:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaChangePolicy:
     out: SchemaChangePolicy = {}  # type: ignore[typeddict-item]
     if data.get("UpdateBehavior") is not None:
         import capo_glue.types.update_behavior
 
         out["update_behavior"] = (
-            capo_glue.types.update_behavior.deserialize_aws_json_1_1(
+            capo_glue.types.update_behavior._deserialize_aws_json_1_1(
                 data["UpdateBehavior"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaChangePolicy:
         import capo_glue.types.delete_behavior
 
         out["delete_behavior"] = (
-            capo_glue.types.delete_behavior.deserialize_aws_json_1_1(
+            capo_glue.types.delete_behavior._deserialize_aws_json_1_1(
                 data["DeleteBehavior"]
             )
         )

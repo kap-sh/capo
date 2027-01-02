@@ -16,7 +16,7 @@ class GetCustomRulePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCustomRulePolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCustomRulePolicyRequest) -> dict:
     out: dict = {}
     if "config_rule_name" in value:
         out["ConfigRuleName"] = value["config_rule_name"]

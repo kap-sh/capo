@@ -17,13 +17,13 @@ class SortDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SortDefinition) -> dict:
+def _serialize_aws_json_1_1(value: SortDefinition) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     if "sort_order" in value:
         import capo_cost_explorer.types.sort_order
 
-        out["SortOrder"] = capo_cost_explorer.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_cost_explorer.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     return out

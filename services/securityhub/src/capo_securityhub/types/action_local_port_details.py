@@ -17,7 +17,7 @@ class ActionLocalPortDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionLocalPortDetails) -> dict:
+def _serialize_json(value: ActionLocalPortDetails) -> dict:
     out: dict = {}
     if "port" in value:
         out["Port"] = value["port"]
@@ -26,7 +26,7 @@ def serialize_json(value: ActionLocalPortDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ActionLocalPortDetails:
+def _deserialize_json(data: dict) -> ActionLocalPortDetails:
     out: ActionLocalPortDetails = {}  # type: ignore[typeddict-item]
     if data.get("Port") is not None:
         out["port"] = data["Port"]

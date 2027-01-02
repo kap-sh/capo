@@ -23,7 +23,7 @@ class MacSecKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MacSecKey:
+def _deserialize_aws_json_1_1(data: dict) -> MacSecKey:
     out: MacSecKey = {}  # type: ignore[typeddict-item]
     if data.get("secretARN") is not None:
         out["secret_arn"] = data["secretARN"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> MacSecKey:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MacSecKey:
+def _deserialize_cbor(data: dict) -> MacSecKey:
     out: MacSecKey = {}  # type: ignore[typeddict-item]
     if data.get("secretARN") is not None:
         out["secret_arn"] = data["secretARN"]

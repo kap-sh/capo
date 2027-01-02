@@ -21,6 +21,6 @@ class ListIdentityProviderConfigsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdentityProviderConfigsRequest) -> dict:
+def _serialize_json(value: ListIdentityProviderConfigsRequest) -> dict:
     out: dict = {}
     return out

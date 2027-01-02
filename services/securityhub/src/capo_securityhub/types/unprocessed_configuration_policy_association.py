@@ -21,13 +21,13 @@ class UnprocessedConfigurationPolicyAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessedConfigurationPolicyAssociation:
+def _deserialize_json(data: dict) -> UnprocessedConfigurationPolicyAssociation:
     out: UnprocessedConfigurationPolicyAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationPolicyAssociationIdentifiers") is not None:
         import capo_securityhub.types.configuration_policy_association
 
         out["configuration_policy_association_identifiers"] = (
-            capo_securityhub.types.configuration_policy_association.deserialize_json(
+            capo_securityhub.types.configuration_policy_association._deserialize_json(
                 data["ConfigurationPolicyAssociationIdentifiers"]
             )
         )

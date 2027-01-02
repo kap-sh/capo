@@ -27,7 +27,7 @@ class StartSuiteRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSuiteRunRequest) -> dict:
+def _serialize_json(value: StartSuiteRunRequest) -> dict:
     out: dict = {}
     if "suite_definition_version" in value:
         out["suiteDefinitionVersion"] = value["suite_definition_version"]
@@ -35,12 +35,12 @@ def serialize_json(value: StartSuiteRunRequest) -> dict:
         import capo_iotdeviceadvisor.types.suite_run_configuration
 
         out["suiteRunConfiguration"] = (
-            capo_iotdeviceadvisor.types.suite_run_configuration.serialize_json(
+            capo_iotdeviceadvisor.types.suite_run_configuration._serialize_json(
                 value["suite_run_configuration"]
             )
         )
     if "tags" in value:
         import capo_iotdeviceadvisor.types.tag_map
 
-        out["tags"] = capo_iotdeviceadvisor.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotdeviceadvisor.types.tag_map._serialize_json(value["tags"])
     return out

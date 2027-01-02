@@ -11,7 +11,7 @@ class TokenLogprob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TokenLogprob:
+def _deserialize_json(data: dict) -> TokenLogprob:
     out: TokenLogprob = {}  # type: ignore[typeddict-item]
     if data.get("tokenId") is not None:
         out["token_id"] = data["tokenId"]

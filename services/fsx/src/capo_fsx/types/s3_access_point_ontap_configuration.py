@@ -19,7 +19,7 @@ class S3AccessPointOntapConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3AccessPointOntapConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> S3AccessPointOntapConfiguration:
     out: S3AccessPointOntapConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("VolumeId") is not None:
         out["volume_id"] = data["VolumeId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3AccessPointOntapConfiguration:
         import capo_fsx.types.ontap_file_system_identity
 
         out["file_system_identity"] = (
-            capo_fsx.types.ontap_file_system_identity.deserialize_aws_json_1_1(
+            capo_fsx.types.ontap_file_system_identity._deserialize_aws_json_1_1(
                 data["FileSystemIdentity"]
             )
         )

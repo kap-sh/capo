@@ -17,7 +17,7 @@ class PutResourcePolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutResourcePolicyInput) -> dict:
+def _serialize_json(value: PutResourcePolicyInput) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["policy"] = value["policy"]

@@ -37,22 +37,24 @@ class CreateWhatsAppFlowInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWhatsAppFlowInput) -> dict:
+def _serialize_json(value: CreateWhatsAppFlowInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["flowName"] = value["flow_name"]
     import capo_socialmessaging.types.meta_flow_category_list
 
     out["categories"] = (
-        capo_socialmessaging.types.meta_flow_category_list.serialize_json(
+        capo_socialmessaging.types.meta_flow_category_list._serialize_json(
             value["categories"]
         )
     )
     if "flow_json" in value:
         import capo_socialmessaging.types.meta_flow_json_blob
 
-        out["flowJson"] = capo_socialmessaging.types.meta_flow_json_blob.serialize_json(
-            value["flow_json"]
+        out["flowJson"] = (
+            capo_socialmessaging.types.meta_flow_json_blob._serialize_json(
+                value["flow_json"]
+            )
         )
     if "publish" in value:
         out["publish"] = value["publish"]

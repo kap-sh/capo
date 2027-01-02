@@ -21,13 +21,13 @@ class IndexStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IndexStatistics:
+def _deserialize_aws_json_1_1(data: dict) -> IndexStatistics:
     out: IndexStatistics = {}  # type: ignore[typeddict-item]
     if data.get("FaqStatistics") is not None:
         import capo_kendra.types.faq_statistics
 
         out["faq_statistics"] = (
-            capo_kendra.types.faq_statistics.deserialize_aws_json_1_1(
+            capo_kendra.types.faq_statistics._deserialize_aws_json_1_1(
                 data["FaqStatistics"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> IndexStatistics:
         import capo_kendra.types.text_document_statistics
 
         out["text_document_statistics"] = (
-            capo_kendra.types.text_document_statistics.deserialize_aws_json_1_1(
+            capo_kendra.types.text_document_statistics._deserialize_aws_json_1_1(
                 data["TextDocumentStatistics"]
             )
         )

@@ -50,19 +50,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "RealtimeLogConfigAlreadyExists":
-            raise capo_cloudfront.errors.realtime_log_config_already_exists.RealtimeLogConfigAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.realtime_log_config_already_exists.RealtimeLogConfigAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "TooManyRealtimeLogConfigs":
-            raise capo_cloudfront.errors.too_many_realtime_log_configs.TooManyRealtimeLogConfigs.from_xml(
+            raise capo_cloudfront.errors.too_many_realtime_log_configs.TooManyRealtimeLogConfigs._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.create_realtime_log_config_result.CreateRealtimeLogConfigResult:
-    out: capo_cloudfront.types.create_realtime_log_config_result.CreateRealtimeLogConfigResult = capo_cloudfront.types.create_realtime_log_config_result.deserialize_xml(
+    out: capo_cloudfront.types.create_realtime_log_config_result.CreateRealtimeLogConfigResult = capo_cloudfront.types.create_realtime_log_config_result._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -81,7 +81,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.create_realtime_log_config_result.CreateRealtimeLogConfigResult:
-    out: capo_cloudfront.types.create_realtime_log_config_result.CreateRealtimeLogConfigResult = capo_cloudfront.types.create_realtime_log_config_result.deserialize_xml(
+    out: capo_cloudfront.types.create_realtime_log_config_result.CreateRealtimeLogConfigResult = capo_cloudfront.types.create_realtime_log_config_result._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -135,11 +135,13 @@ def build_request(
 
     root = Element("CreateRealtimeLogConfigRequest")
     if "end_points" in input_:
-        capo_cloudfront.types.end_point_list.serialize_xml(
+        capo_cloudfront.types.end_point_list._serialize_xml(
             input_["end_points"], root, "EndPoints"
         )
     if "fields" in input_:
-        capo_cloudfront.types.field_list.serialize_xml(input_["fields"], root, "Fields")
+        capo_cloudfront.types.field_list._serialize_xml(
+            input_["fields"], root, "Fields"
+        )
     if "name" in input_:
         SubElement(root, "Name").text = input_["name"]
     if "sampling_rate" in input_:

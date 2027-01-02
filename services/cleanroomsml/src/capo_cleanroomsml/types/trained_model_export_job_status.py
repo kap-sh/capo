@@ -11,5 +11,5 @@ TrainedModelExportJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TrainedModelExportJobStatus:
+def _deserialize_json(data: str) -> TrainedModelExportJobStatus:
     return cast(TrainedModelExportJobStatus, data)

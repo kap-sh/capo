@@ -67,7 +67,7 @@ class GetReadSetMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetReadSetMetadataResponse:
+def _deserialize_json(data: dict) -> GetReadSetMetadataResponse:
     out: GetReadSetMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> GetReadSetMetadataResponse:
         import capo_omics.types.sequence_information
 
         out["sequence_information"] = (
-            capo_omics.types.sequence_information.deserialize_json(
+            capo_omics.types.sequence_information._deserialize_json(
                 data["sequenceInformation"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> GetReadSetMetadataResponse:
     if data.get("files") is not None:
         import capo_omics.types.read_set_files
 
-        out["files"] = capo_omics.types.read_set_files.deserialize_json(data["files"])
+        out["files"] = capo_omics.types.read_set_files._deserialize_json(data["files"])
     if data.get("statusMessage") is not None:
         out["status_message"] = data["statusMessage"]
     if data.get("creationType") is not None:
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> GetReadSetMetadataResponse:
     if data.get("etag") is not None:
         import capo_omics.types.e_tag
 
-        out["etag"] = capo_omics.types.e_tag.deserialize_json(data["etag"])
+        out["etag"] = capo_omics.types.e_tag._deserialize_json(data["etag"])
     if data.get("creationJobId") is not None:
         out["creation_job_id"] = data["creationJobId"]
     return out

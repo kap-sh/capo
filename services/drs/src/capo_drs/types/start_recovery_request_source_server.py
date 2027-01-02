@@ -19,7 +19,7 @@ class StartRecoveryRequestSourceServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRecoveryRequestSourceServer) -> dict:
+def _serialize_json(value: StartRecoveryRequestSourceServer) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     if "recovery_snapshot_id" in value:

@@ -17,12 +17,12 @@ class ListResolversByFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResolversByFunctionResponse:
+def _deserialize_json(data: dict) -> ListResolversByFunctionResponse:
     out: ListResolversByFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("resolvers") is not None:
         import capo_appsync.types.resolvers
 
-        out["resolvers"] = capo_appsync.types.resolvers.deserialize_json(
+        out["resolvers"] = capo_appsync.types.resolvers._deserialize_json(
             data["resolvers"]
         )
     if data.get("nextToken") is not None:

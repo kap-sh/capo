@@ -14,7 +14,7 @@ class DeleteDataMigrationMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDataMigrationMessage) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDataMigrationMessage) -> dict:
     out: dict = {}
     out["DataMigrationIdentifier"] = value["data_migration_identifier"]
     return out

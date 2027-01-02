@@ -19,7 +19,7 @@ class ListSegmentDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSegmentDefinitionsResponse:
+def _deserialize_json(data: dict) -> ListSegmentDefinitionsResponse:
     out: ListSegmentDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,20 +27,20 @@ def deserialize_json(data: dict) -> ListSegmentDefinitionsResponse:
         import capo_customer_profiles.types.segment_definitions_list
 
         out["items"] = (
-            capo_customer_profiles.types.segment_definitions_list.deserialize_json(
+            capo_customer_profiles.types.segment_definitions_list._deserialize_json(
                 data["Items"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListSegmentDefinitionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListSegmentDefinitionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_customer_profiles.types.segment_definitions_list
 
         out["items"] = (
-            capo_customer_profiles.types.segment_definitions_list.redact_sensitive(
+            capo_customer_profiles.types.segment_definitions_list._redact_sensitive(
                 value["items"]
             )
         )

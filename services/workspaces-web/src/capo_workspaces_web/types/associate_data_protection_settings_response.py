@@ -16,7 +16,7 @@ class AssociateDataProtectionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateDataProtectionSettingsResponse:
+def _deserialize_json(data: dict) -> AssociateDataProtectionSettingsResponse:
     out: AssociateDataProtectionSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("portalArn") is not None:
         out["portal_arn"] = data["portalArn"]

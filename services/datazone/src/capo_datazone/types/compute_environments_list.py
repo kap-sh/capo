@@ -11,21 +11,21 @@ ComputeEnvironmentsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeEnvironmentsList) -> list:
+def _serialize_json(value: ComputeEnvironmentsList) -> list:
     import capo_datazone.types.compute_environments
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.compute_environments.serialize_json(item))
+        out.append(capo_datazone.types.compute_environments._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ComputeEnvironmentsList:
+def _deserialize_json(data: list) -> ComputeEnvironmentsList:
     import capo_datazone.types.compute_environments
 
     out: ComputeEnvironmentsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.compute_environments.deserialize_json(item))
+        out.append(capo_datazone.types.compute_environments._deserialize_json(item))
     return out

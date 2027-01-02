@@ -20,13 +20,13 @@ class ListKeysInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListKeysInput) -> dict:
+def _serialize_aws_json_1_0(value: ListKeysInput) -> dict:
     out: dict = {}
     if "key_state" in value:
         import capo_payment_cryptography.types.key_state
 
         out["KeyState"] = (
-            capo_payment_cryptography.types.key_state.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_state._serialize_aws_json_1_0(
                 value["key_state"]
             )
         )

@@ -68,20 +68,20 @@ class NatGateway(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NatGateway:
+def _deserialize_ec2_query(el: Element) -> NatGateway:
     out: NatGateway = {}  # type: ignore[typeddict-item]
     child_create_time = el.find("createTime")
     if child_create_time is not None:
         import capo_ec2.types.date_time
 
-        out["create_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_time
         )
     child_delete_time = el.find("deleteTime")
     if child_delete_time is not None:
         import capo_ec2.types.date_time
 
-        out["delete_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["delete_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_delete_time
         )
     child_failure_code = el.find("failureCode")
@@ -95,7 +95,7 @@ def deserialize_ec2_query(el: Element) -> NatGateway:
         import capo_ec2.types.nat_gateway_address_list
 
         out["nat_gateway_addresses"] = (
-            capo_ec2.types.nat_gateway_address_list.deserialize_ec2_query(
+            capo_ec2.types.nat_gateway_address_list._deserialize_ec2_query(
                 child_nat_gateway_addresses
             )
         )
@@ -107,7 +107,7 @@ def deserialize_ec2_query(el: Element) -> NatGateway:
         import capo_ec2.types.provisioned_bandwidth
 
         out["provisioned_bandwidth"] = (
-            capo_ec2.types.provisioned_bandwidth.deserialize_ec2_query(
+            capo_ec2.types.provisioned_bandwidth._deserialize_ec2_query(
                 child_provisioned_bandwidth
             )
         )
@@ -115,7 +115,7 @@ def deserialize_ec2_query(el: Element) -> NatGateway:
     if child_state is not None:
         import capo_ec2.types.nat_gateway_state
 
-        out["state"] = capo_ec2.types.nat_gateway_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.nat_gateway_state._deserialize_ec2_query(
             child_state
         )
     child_subnet_id = el.find("subnetId")
@@ -128,13 +128,13 @@ def deserialize_ec2_query(el: Element) -> NatGateway:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_connectivity_type = el.find("connectivityType")
     if child_connectivity_type is not None:
         import capo_ec2.types.connectivity_type
 
         out["connectivity_type"] = (
-            capo_ec2.types.connectivity_type.deserialize_ec2_query(
+            capo_ec2.types.connectivity_type._deserialize_ec2_query(
                 child_connectivity_type
             )
         )
@@ -143,7 +143,7 @@ def deserialize_ec2_query(el: Element) -> NatGateway:
         import capo_ec2.types.availability_mode
 
         out["availability_mode"] = (
-            capo_ec2.types.availability_mode.deserialize_ec2_query(
+            capo_ec2.types.availability_mode._deserialize_ec2_query(
                 child_availability_mode
             )
         )
@@ -152,7 +152,7 @@ def deserialize_ec2_query(el: Element) -> NatGateway:
         import capo_ec2.types.auto_scaling_ips_state
 
         out["auto_scaling_ips"] = (
-            capo_ec2.types.auto_scaling_ips_state.deserialize_ec2_query(
+            capo_ec2.types.auto_scaling_ips_state._deserialize_ec2_query(
                 child_auto_scaling_ips
             )
         )
@@ -161,7 +161,7 @@ def deserialize_ec2_query(el: Element) -> NatGateway:
         import capo_ec2.types.auto_provision_zones_state
 
         out["auto_provision_zones"] = (
-            capo_ec2.types.auto_provision_zones_state.deserialize_ec2_query(
+            capo_ec2.types.auto_provision_zones_state._deserialize_ec2_query(
                 child_auto_provision_zones
             )
         )
@@ -170,7 +170,7 @@ def deserialize_ec2_query(el: Element) -> NatGateway:
         import capo_ec2.types.nat_gateway_attached_appliance_list
 
         out["attached_appliances"] = (
-            capo_ec2.types.nat_gateway_attached_appliance_list.deserialize_ec2_query(
+            capo_ec2.types.nat_gateway_attached_appliance_list._deserialize_ec2_query(
                 child_attached_appliances
             )
         )

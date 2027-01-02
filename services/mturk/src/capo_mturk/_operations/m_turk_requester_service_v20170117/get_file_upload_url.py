@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "RequestError":
-            raise capo_mturk.errors.request_error.RequestError.from_aws_json_1_1(
+            raise capo_mturk.errors.request_error.RequestError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceFault":
-            raise capo_mturk.errors.service_fault.ServiceFault.from_aws_json_1_1(
+            raise capo_mturk.errors.service_fault.ServiceFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mturk.types.get_file_upload_url_response.GetFileUploadURLResponse:
     out: capo_mturk.types.get_file_upload_url_response.GetFileUploadURLResponse = (
-        capo_mturk.types.get_file_upload_url_response.deserialize_aws_json_1_1(
+        capo_mturk.types.get_file_upload_url_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mturk.types.get_file_upload_url_response.GetFileUploadURLResponse:
     out: capo_mturk.types.get_file_upload_url_response.GetFileUploadURLResponse = (
-        capo_mturk.types.get_file_upload_url_response.deserialize_aws_json_1_1(
+        capo_mturk.types.get_file_upload_url_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -108,7 +108,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "MTurkRequesterServiceV20170117.GetFileUploadURL"
     body: bytes | None = json.dumps(
-        capo_mturk.types.get_file_upload_url_request.serialize_aws_json_1_1(input_),
+        capo_mturk.types.get_file_upload_url_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

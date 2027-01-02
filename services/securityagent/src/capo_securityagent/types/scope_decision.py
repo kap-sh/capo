@@ -11,5 +11,5 @@ ScopeDecision: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ScopeDecision:
+def _deserialize_json(data: str) -> ScopeDecision:
     return cast(ScopeDecision, data)

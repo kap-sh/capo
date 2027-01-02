@@ -21,13 +21,13 @@ class StartSegmentDetectionFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSegmentDetectionFilters) -> dict:
+def _serialize_aws_json_1_1(value: StartSegmentDetectionFilters) -> dict:
     out: dict = {}
     if "technical_cue_filter" in value:
         import capo_rekognition.types.start_technical_cue_detection_filter
 
         out["TechnicalCueFilter"] = (
-            capo_rekognition.types.start_technical_cue_detection_filter.serialize_aws_json_1_1(
+            capo_rekognition.types.start_technical_cue_detection_filter._serialize_aws_json_1_1(
                 value["technical_cue_filter"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: StartSegmentDetectionFilters) -> dict:
         import capo_rekognition.types.start_shot_detection_filter
 
         out["ShotFilter"] = (
-            capo_rekognition.types.start_shot_detection_filter.serialize_aws_json_1_1(
+            capo_rekognition.types.start_shot_detection_filter._serialize_aws_json_1_1(
                 value["shot_filter"]
             )
         )

@@ -40,7 +40,7 @@ class LifecycleExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LifecycleExecution:
+def _deserialize_json(data: dict) -> LifecycleExecution:
     out: LifecycleExecution = {}  # type: ignore[typeddict-item]
     if data.get("lifecycleExecutionId") is not None:
         out["lifecycle_execution_id"] = data["lifecycleExecutionId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> LifecycleExecution:
         import capo_imagebuilder.types.lifecycle_execution_resources_impacted_summary
 
         out["resources_impacted_summary"] = (
-            capo_imagebuilder.types.lifecycle_execution_resources_impacted_summary.deserialize_json(
+            capo_imagebuilder.types.lifecycle_execution_resources_impacted_summary._deserialize_json(
                 data["resourcesImpactedSummary"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> LifecycleExecution:
         import capo_imagebuilder.types.lifecycle_execution_state
 
         out["state"] = (
-            capo_imagebuilder.types.lifecycle_execution_state.deserialize_json(
+            capo_imagebuilder.types.lifecycle_execution_state._deserialize_json(
                 data["state"]
             )
         )
@@ -66,14 +66,14 @@ def deserialize_json(data: dict) -> LifecycleExecution:
         import capo_imagebuilder.types.date_time_timestamp
 
         out["start_time"] = (
-            capo_imagebuilder.types.date_time_timestamp.deserialize_json(
+            capo_imagebuilder.types.date_time_timestamp._deserialize_json(
                 data["startTime"]
             )
         )
     if data.get("endTime") is not None:
         import capo_imagebuilder.types.date_time_timestamp
 
-        out["end_time"] = capo_imagebuilder.types.date_time_timestamp.deserialize_json(
+        out["end_time"] = capo_imagebuilder.types.date_time_timestamp._deserialize_json(
             data["endTime"]
         )
     return out

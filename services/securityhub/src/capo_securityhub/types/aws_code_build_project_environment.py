@@ -33,7 +33,7 @@ class AwsCodeBuildProjectEnvironment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCodeBuildProjectEnvironment) -> dict:
+def _serialize_json(value: AwsCodeBuildProjectEnvironment) -> dict:
     out: dict = {}
     if "certificate" in value:
         out["Certificate"] = value["certificate"]
@@ -41,7 +41,7 @@ def serialize_json(value: AwsCodeBuildProjectEnvironment) -> dict:
         import capo_securityhub.types.aws_code_build_project_environment_environment_variables_list
 
         out["EnvironmentVariables"] = (
-            capo_securityhub.types.aws_code_build_project_environment_environment_variables_list.serialize_json(
+            capo_securityhub.types.aws_code_build_project_environment_environment_variables_list._serialize_json(
                 value["environment_variables"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: AwsCodeBuildProjectEnvironment) -> dict:
         import capo_securityhub.types.aws_code_build_project_environment_registry_credential
 
         out["RegistryCredential"] = (
-            capo_securityhub.types.aws_code_build_project_environment_registry_credential.serialize_json(
+            capo_securityhub.types.aws_code_build_project_environment_registry_credential._serialize_json(
                 value["registry_credential"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: AwsCodeBuildProjectEnvironment) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCodeBuildProjectEnvironment:
+def _deserialize_json(data: dict) -> AwsCodeBuildProjectEnvironment:
     out: AwsCodeBuildProjectEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
         out["certificate"] = data["Certificate"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AwsCodeBuildProjectEnvironment:
         import capo_securityhub.types.aws_code_build_project_environment_environment_variables_list
 
         out["environment_variables"] = (
-            capo_securityhub.types.aws_code_build_project_environment_environment_variables_list.deserialize_json(
+            capo_securityhub.types.aws_code_build_project_environment_environment_variables_list._deserialize_json(
                 data["EnvironmentVariables"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AwsCodeBuildProjectEnvironment:
         import capo_securityhub.types.aws_code_build_project_environment_registry_credential
 
         out["registry_credential"] = (
-            capo_securityhub.types.aws_code_build_project_environment_registry_credential.deserialize_json(
+            capo_securityhub.types.aws_code_build_project_environment_registry_credential._deserialize_json(
                 data["RegistryCredential"]
             )
         )

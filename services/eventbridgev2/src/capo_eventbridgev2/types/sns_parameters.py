@@ -25,7 +25,7 @@ class SnsParameters(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SnsParameters) -> dict:
+def _serialize_cbor(value: SnsParameters) -> dict:
     out: dict = {}
     if "message_group_id" in value:
         out["MessageGroupId"] = value["message_group_id"]
@@ -39,14 +39,14 @@ def serialize_cbor(value: SnsParameters) -> dict:
         import capo_eventbridgev2.types.sns_message_attribute_map
 
         out["MessageAttributes"] = (
-            capo_eventbridgev2.types.sns_message_attribute_map.serialize_cbor(
+            capo_eventbridgev2.types.sns_message_attribute_map._serialize_cbor(
                 value["message_attributes"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SnsParameters:
+def _deserialize_cbor(data: dict) -> SnsParameters:
     out: SnsParameters = {}  # type: ignore[typeddict-item]
     if data.get("MessageGroupId") is not None:
         out["message_group_id"] = data["MessageGroupId"]
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> SnsParameters:
         import capo_eventbridgev2.types.sns_message_attribute_map
 
         out["message_attributes"] = (
-            capo_eventbridgev2.types.sns_message_attribute_map.deserialize_cbor(
+            capo_eventbridgev2.types.sns_message_attribute_map._deserialize_cbor(
                 data["MessageAttributes"]
             )
         )

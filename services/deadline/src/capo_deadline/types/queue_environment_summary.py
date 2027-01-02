@@ -20,7 +20,7 @@ class QueueEnvironmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueueEnvironmentSummary:
+def _deserialize_json(data: dict) -> QueueEnvironmentSummary:
     out: QueueEnvironmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("queueEnvironmentId") is not None:
         out["queue_environment_id"] = data["queueEnvironmentId"]

@@ -25,7 +25,7 @@ class CreateWorkerConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkerConfigurationRequest) -> dict:
+def _serialize_json(value: CreateWorkerConfigurationRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -34,11 +34,11 @@ def serialize_json(value: CreateWorkerConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_kafkaconnect.types.tags
 
-        out["tags"] = capo_kafkaconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_kafkaconnect.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateWorkerConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateWorkerConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "properties_file_content" in value:
         out["properties_file_content"] = "*** Sensitive Data Redacted ***"

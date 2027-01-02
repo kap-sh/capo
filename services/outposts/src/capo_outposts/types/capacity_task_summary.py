@@ -39,7 +39,7 @@ class CapacityTaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapacityTaskSummary:
+def _deserialize_json(data: dict) -> CapacityTaskSummary:
     out: CapacityTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("CapacityTaskId") is not None:
         out["capacity_task_id"] = data["CapacityTaskId"]
@@ -53,27 +53,29 @@ def deserialize_json(data: dict) -> CapacityTaskSummary:
         import capo_outposts.types.capacity_task_status
 
         out["capacity_task_status"] = (
-            capo_outposts.types.capacity_task_status.deserialize_json(
+            capo_outposts.types.capacity_task_status._deserialize_json(
                 data["CapacityTaskStatus"]
             )
         )
     if data.get("CreationDate") is not None:
         import capo_outposts.types.iso8601_timestamp
 
-        out["creation_date"] = capo_outposts.types.iso8601_timestamp.deserialize_json(
+        out["creation_date"] = capo_outposts.types.iso8601_timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("CompletionDate") is not None:
         import capo_outposts.types.iso8601_timestamp
 
-        out["completion_date"] = capo_outposts.types.iso8601_timestamp.deserialize_json(
-            data["CompletionDate"]
+        out["completion_date"] = (
+            capo_outposts.types.iso8601_timestamp._deserialize_json(
+                data["CompletionDate"]
+            )
         )
     if data.get("LastModifiedDate") is not None:
         import capo_outposts.types.iso8601_timestamp
 
         out["last_modified_date"] = (
-            capo_outposts.types.iso8601_timestamp.deserialize_json(
+            capo_outposts.types.iso8601_timestamp._deserialize_json(
                 data["LastModifiedDate"]
             )
         )

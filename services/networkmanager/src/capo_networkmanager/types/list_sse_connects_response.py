@@ -17,13 +17,13 @@ class ListSseConnectsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSseConnectsResponse:
+def _deserialize_json(data: dict) -> ListSseConnectsResponse:
     out: ListSseConnectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SseConnects") is not None:
         import capo_networkmanager.types.sse_connect_list
 
         out["sse_connects"] = (
-            capo_networkmanager.types.sse_connect_list.deserialize_json(
+            capo_networkmanager.types.sse_connect_list._deserialize_json(
                 data["SseConnects"]
             )
         )

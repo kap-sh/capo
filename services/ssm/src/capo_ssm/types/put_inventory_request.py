@@ -17,12 +17,12 @@ class PutInventoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutInventoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutInventoryRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     import capo_ssm.types.inventory_item_list
 
-    out["Items"] = capo_ssm.types.inventory_item_list.serialize_aws_json_1_1(
+    out["Items"] = capo_ssm.types.inventory_item_list._serialize_aws_json_1_1(
         value["items"]
     )
     return out

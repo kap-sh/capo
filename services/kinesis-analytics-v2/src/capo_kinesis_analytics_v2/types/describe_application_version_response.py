@@ -15,13 +15,13 @@ class DescribeApplicationVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationVersionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeApplicationVersionResponse:
     out: DescribeApplicationVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationVersionDetail") is not None:
         import capo_kinesis_analytics_v2.types.application_detail
 
         out["application_version_detail"] = (
-            capo_kinesis_analytics_v2.types.application_detail.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_detail._deserialize_aws_json_1_1(
                 data["ApplicationVersionDetail"]
             )
         )

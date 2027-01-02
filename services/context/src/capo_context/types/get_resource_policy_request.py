@@ -16,7 +16,7 @@ class GetResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetResourcePolicyRequest) -> dict:
+def _serialize_cbor(value: GetResourcePolicyRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     return out

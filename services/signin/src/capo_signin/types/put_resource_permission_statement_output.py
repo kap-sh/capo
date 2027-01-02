@@ -14,7 +14,7 @@ class PutResourcePermissionStatementOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutResourcePermissionStatementOutput:
+def _deserialize_json(data: dict) -> PutResourcePermissionStatementOutput:
     out: PutResourcePermissionStatementOutput = {}  # type: ignore[typeddict-item]
     if data.get("statementId") is not None:
         out["statement_id"] = data["statementId"]

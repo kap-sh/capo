@@ -21,12 +21,12 @@ class UpdateStandardsControlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateStandardsControlRequest) -> dict:
+def _serialize_json(value: UpdateStandardsControlRequest) -> dict:
     out: dict = {}
     if "control_status" in value:
         import capo_securityhub.types.control_status
 
-        out["ControlStatus"] = capo_securityhub.types.control_status.serialize_json(
+        out["ControlStatus"] = capo_securityhub.types.control_status._serialize_json(
             value["control_status"]
         )
     if "disabled_reason" in value:

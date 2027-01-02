@@ -16,13 +16,13 @@ class DescribeEventsDetectionJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventsDetectionJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEventsDetectionJobResponse:
     out: DescribeEventsDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventsDetectionJobProperties") is not None:
         import capo_comprehend.types.events_detection_job_properties
 
         out["events_detection_job_properties"] = (
-            capo_comprehend.types.events_detection_job_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.events_detection_job_properties._deserialize_aws_json_1_1(
                 data["EventsDetectionJobProperties"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventsDetectionJobResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEventsDetectionJobResponse:
+def _deserialize_cbor(data: dict) -> DescribeEventsDetectionJobResponse:
     out: DescribeEventsDetectionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventsDetectionJobProperties") is not None:
         import capo_comprehend.types.events_detection_job_properties
 
         out["events_detection_job_properties"] = (
-            capo_comprehend.types.events_detection_job_properties.deserialize_cbor(
+            capo_comprehend.types.events_detection_job_properties._deserialize_cbor(
                 data["EventsDetectionJobProperties"]
             )
         )

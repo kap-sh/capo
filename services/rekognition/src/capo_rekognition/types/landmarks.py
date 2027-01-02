@@ -9,12 +9,12 @@ Landmarks: TypeAlias = list["capo_rekognition.types.landmark.Landmark"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Landmarks:
+def _deserialize_aws_json_1_1(data: list) -> Landmarks:
     import capo_rekognition.types.landmark
 
     out: Landmarks = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rekognition.types.landmark.deserialize_aws_json_1_1(item))
+        out.append(capo_rekognition.types.landmark._deserialize_aws_json_1_1(item))
     return out

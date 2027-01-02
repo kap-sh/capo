@@ -21,13 +21,13 @@ class AccessEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccessEndpoint) -> dict:
+def _serialize_aws_json_1_1(value: AccessEndpoint) -> dict:
     out: dict = {}
     if "access_endpoint_type" in value:
         import capo_workspaces.types.access_endpoint_type
 
         out["AccessEndpointType"] = (
-            capo_workspaces.types.access_endpoint_type.serialize_aws_json_1_1(
+            capo_workspaces.types.access_endpoint_type._serialize_aws_json_1_1(
                 value["access_endpoint_type"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: AccessEndpoint) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccessEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> AccessEndpoint:
     out: AccessEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("AccessEndpointType") is not None:
         import capo_workspaces.types.access_endpoint_type
 
         out["access_endpoint_type"] = (
-            capo_workspaces.types.access_endpoint_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.access_endpoint_type._deserialize_aws_json_1_1(
                 data["AccessEndpointType"]
             )
         )
@@ -52,13 +52,13 @@ def deserialize_aws_json_1_1(data: dict) -> AccessEndpoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessEndpoint) -> dict:
+def _serialize_cbor(value: AccessEndpoint) -> dict:
     out: dict = {}
     if "access_endpoint_type" in value:
         import capo_workspaces.types.access_endpoint_type
 
         out["AccessEndpointType"] = (
-            capo_workspaces.types.access_endpoint_type.serialize_cbor(
+            capo_workspaces.types.access_endpoint_type._serialize_cbor(
                 value["access_endpoint_type"]
             )
         )
@@ -67,13 +67,13 @@ def serialize_cbor(value: AccessEndpoint) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AccessEndpoint:
+def _deserialize_cbor(data: dict) -> AccessEndpoint:
     out: AccessEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("AccessEndpointType") is not None:
         import capo_workspaces.types.access_endpoint_type
 
         out["access_endpoint_type"] = (
-            capo_workspaces.types.access_endpoint_type.deserialize_cbor(
+            capo_workspaces.types.access_endpoint_type._deserialize_cbor(
                 data["AccessEndpointType"]
             )
         )

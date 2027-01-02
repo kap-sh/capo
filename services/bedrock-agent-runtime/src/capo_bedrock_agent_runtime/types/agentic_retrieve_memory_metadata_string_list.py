@@ -11,5 +11,5 @@ AgenticRetrieveMemoryMetadataStringList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMemoryMetadataStringList) -> list:
+def _serialize_json(value: AgenticRetrieveMemoryMetadataStringList) -> list:
     return list(value)

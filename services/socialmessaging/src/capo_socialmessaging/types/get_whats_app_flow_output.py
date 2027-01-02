@@ -65,7 +65,7 @@ class GetWhatsAppFlowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWhatsAppFlowOutput:
+def _deserialize_json(data: dict) -> GetWhatsAppFlowOutput:
     out: GetWhatsAppFlowOutput = {}  # type: ignore[typeddict-item]
     if data.get("flowId") is not None:
         out["flow_id"] = data["flowId"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> GetWhatsAppFlowOutput:
         import capo_socialmessaging.types.meta_flow_category_list
 
         out["categories"] = (
-            capo_socialmessaging.types.meta_flow_category_list.deserialize_json(
+            capo_socialmessaging.types.meta_flow_category_list._deserialize_json(
                 data["categories"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> GetWhatsAppFlowOutput:
         import capo_socialmessaging.types.validation_error_list
 
         out["validation_errors"] = (
-            capo_socialmessaging.types.validation_error_list.deserialize_json(
+            capo_socialmessaging.types.validation_error_list._deserialize_json(
                 data["validationErrors"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> GetWhatsAppFlowOutput:
         import capo_socialmessaging.types.meta_flow_preview_info
 
         out["preview"] = (
-            capo_socialmessaging.types.meta_flow_preview_info.deserialize_json(
+            capo_socialmessaging.types.meta_flow_preview_info._deserialize_json(
                 data["preview"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> GetWhatsAppFlowOutput:
         import capo_socialmessaging.types.meta_flow_whats_app_business_account_info
 
         out["whats_app_business_account"] = (
-            capo_socialmessaging.types.meta_flow_whats_app_business_account_info.deserialize_json(
+            capo_socialmessaging.types.meta_flow_whats_app_business_account_info._deserialize_json(
                 data["whatsAppBusinessAccount"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> GetWhatsAppFlowOutput:
         import capo_socialmessaging.types.meta_flow_application_info
 
         out["application"] = (
-            capo_socialmessaging.types.meta_flow_application_info.deserialize_json(
+            capo_socialmessaging.types.meta_flow_application_info._deserialize_json(
                 data["application"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> GetWhatsAppFlowOutput:
         import capo_socialmessaging.types.meta_flow_health_status
 
         out["health_status"] = (
-            capo_socialmessaging.types.meta_flow_health_status.deserialize_json(
+            capo_socialmessaging.types.meta_flow_health_status._deserialize_json(
                 data["healthStatus"]
             )
         )

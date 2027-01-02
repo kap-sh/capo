@@ -36,7 +36,7 @@ class SchemaConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SchemaConfiguration) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["RoleARN"] = value["role_arn"]
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: SchemaConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SchemaConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaConfiguration:
     out: SchemaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RoleARN") is not None:
         out["role_arn"] = data["RoleARN"]

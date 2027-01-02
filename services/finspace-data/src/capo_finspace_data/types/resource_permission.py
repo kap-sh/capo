@@ -16,7 +16,7 @@ class ResourcePermission(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcePermission) -> dict:
+def _serialize_json(value: ResourcePermission) -> dict:
     out: dict = {}
     if "permission" in value:
         out["permission"] = value["permission"]

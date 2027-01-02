@@ -17,7 +17,7 @@ class CreateAppBlockBuilderStreamingURLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAppBlockBuilderStreamingURLRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAppBlockBuilderStreamingURLRequest) -> dict:
     out: dict = {}
     if "app_block_builder_name" in value:
         out["AppBlockBuilderName"] = value["app_block_builder_name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: CreateAppBlockBuilderStreamingURLRequest) -> d
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAppBlockBuilderStreamingURLRequest) -> dict:
+def _serialize_cbor(value: CreateAppBlockBuilderStreamingURLRequest) -> dict:
     out: dict = {}
     if "app_block_builder_name" in value:
         out["AppBlockBuilderName"] = value["app_block_builder_name"]

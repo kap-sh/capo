@@ -20,12 +20,12 @@ class UpdateParticipantRoleConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateParticipantRoleConfigRequest) -> dict:
+def _serialize_json(value: UpdateParticipantRoleConfigRequest) -> dict:
     out: dict = {}
     import capo_connect.types.update_participant_role_config_channel_info
 
     out["ChannelConfiguration"] = (
-        capo_connect.types.update_participant_role_config_channel_info.serialize_json(
+        capo_connect.types.update_participant_role_config_channel_info._serialize_json(
             value["channel_configuration"]
         )
     )

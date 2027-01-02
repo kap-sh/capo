@@ -9,9 +9,9 @@ FunctionsIds: TypeAlias = list["capo_appsync.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionsIds) -> list:
+def _serialize_json(value: FunctionsIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> FunctionsIds:
+def _deserialize_json(data: list) -> FunctionsIds:
     return [item for item in data if item is not None]

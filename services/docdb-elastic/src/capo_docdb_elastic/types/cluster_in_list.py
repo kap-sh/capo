@@ -18,7 +18,7 @@ class ClusterInList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterInList:
+def _deserialize_json(data: dict) -> ClusterInList:
     out: ClusterInList = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]

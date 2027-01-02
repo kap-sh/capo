@@ -70,7 +70,7 @@ class ProxySession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProxySession:
+def _deserialize_json(data: dict) -> ProxySession:
     out: ProxySession = {}  # type: ignore[typeddict-item]
     if data.get("VoiceConnectorId") is not None:
         out["voice_connector_id"] = data["VoiceConnectorId"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> ProxySession:
         import capo_chime_sdk_voice.types.proxy_session_status
 
         out["status"] = (
-            capo_chime_sdk_voice.types.proxy_session_status.deserialize_json(
+            capo_chime_sdk_voice.types.proxy_session_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> ProxySession:
         import capo_chime_sdk_voice.types.capability_list
 
         out["capabilities"] = (
-            capo_chime_sdk_voice.types.capability_list.deserialize_json(
+            capo_chime_sdk_voice.types.capability_list._deserialize_json(
                 data["Capabilities"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> ProxySession:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> ProxySession:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
@@ -116,21 +116,21 @@ def deserialize_json(data: dict) -> ProxySession:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["ended_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["EndedTimestamp"]
             )
         )
     if data.get("Participants") is not None:
         import capo_chime_sdk_voice.types.participants
 
-        out["participants"] = capo_chime_sdk_voice.types.participants.deserialize_json(
+        out["participants"] = capo_chime_sdk_voice.types.participants._deserialize_json(
             data["Participants"]
         )
     if data.get("NumberSelectionBehavior") is not None:
         import capo_chime_sdk_voice.types.number_selection_behavior
 
         out["number_selection_behavior"] = (
-            capo_chime_sdk_voice.types.number_selection_behavior.deserialize_json(
+            capo_chime_sdk_voice.types.number_selection_behavior._deserialize_json(
                 data["NumberSelectionBehavior"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> ProxySession:
         import capo_chime_sdk_voice.types.geo_match_level
 
         out["geo_match_level"] = (
-            capo_chime_sdk_voice.types.geo_match_level.deserialize_json(
+            capo_chime_sdk_voice.types.geo_match_level._deserialize_json(
                 data["GeoMatchLevel"]
             )
         )
@@ -146,19 +146,19 @@ def deserialize_json(data: dict) -> ProxySession:
         import capo_chime_sdk_voice.types.geo_match_params
 
         out["geo_match_params"] = (
-            capo_chime_sdk_voice.types.geo_match_params.deserialize_json(
+            capo_chime_sdk_voice.types.geo_match_params._deserialize_json(
                 data["GeoMatchParams"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ProxySession) -> dict[str, Any]:
+def _redact_sensitive(value: ProxySession) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "participants" in value:
         import capo_chime_sdk_voice.types.participants
 
-        out["participants"] = capo_chime_sdk_voice.types.participants.redact_sensitive(
+        out["participants"] = capo_chime_sdk_voice.types.participants._redact_sensitive(
             value["participants"]
         )
     return out

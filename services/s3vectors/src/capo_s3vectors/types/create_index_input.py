@@ -46,7 +46,7 @@ class CreateIndexInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIndexInput) -> dict:
+def _serialize_json(value: CreateIndexInput) -> dict:
     out: dict = {}
     if "vector_bucket_name" in value:
         out["vectorBucketName"] = value["vector_bucket_name"]
@@ -55,18 +55,18 @@ def serialize_json(value: CreateIndexInput) -> dict:
     out["indexName"] = value["index_name"]
     import capo_s3vectors.types.data_type
 
-    out["dataType"] = capo_s3vectors.types.data_type.serialize_json(value["data_type"])
+    out["dataType"] = capo_s3vectors.types.data_type._serialize_json(value["data_type"])
     out["dimension"] = value["dimension"]
     import capo_s3vectors.types.distance_metric
 
-    out["distanceMetric"] = capo_s3vectors.types.distance_metric.serialize_json(
+    out["distanceMetric"] = capo_s3vectors.types.distance_metric._serialize_json(
         value["distance_metric"]
     )
     if "metadata_configuration" in value:
         import capo_s3vectors.types.metadata_configuration
 
         out["metadataConfiguration"] = (
-            capo_s3vectors.types.metadata_configuration.serialize_json(
+            capo_s3vectors.types.metadata_configuration._serialize_json(
                 value["metadata_configuration"]
             )
         )
@@ -74,12 +74,12 @@ def serialize_json(value: CreateIndexInput) -> dict:
         import capo_s3vectors.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_s3vectors.types.encryption_configuration.serialize_json(
+            capo_s3vectors.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_s3vectors.types.tags_map
 
-        out["tags"] = capo_s3vectors.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_s3vectors.types.tags_map._serialize_json(value["tags"])
     return out

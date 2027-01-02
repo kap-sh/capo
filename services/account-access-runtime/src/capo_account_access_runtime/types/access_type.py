@@ -6,5 +6,5 @@ AccessType: TypeAlias = Literal["PROGRAMMATIC_ACCESS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessType) -> str:
+def _serialize_json(value: AccessType) -> str:
     return value

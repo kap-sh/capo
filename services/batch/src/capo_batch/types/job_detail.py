@@ -101,7 +101,7 @@ class JobDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobDetail:
+def _deserialize_json(data: dict) -> JobDetail:
     out: JobDetail = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> JobDetail:
     if data.get("status") is not None:
         import capo_batch.types.job_status
 
-        out["status"] = capo_batch.types.job_status.deserialize_json(data["status"])
+        out["status"] = capo_batch.types.job_status._deserialize_json(data["status"])
     if data.get("shareIdentifier") is not None:
         out["share_identifier"] = data["shareIdentifier"]
     if data.get("schedulingPriority") is not None:
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> JobDetail:
     if data.get("attempts") is not None:
         import capo_batch.types.attempt_details
 
-        out["attempts"] = capo_batch.types.attempt_details.deserialize_json(
+        out["attempts"] = capo_batch.types.attempt_details._deserialize_json(
             data["attempts"]
         )
     if data.get("statusReason") is not None:
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> JobDetail:
     if data.get("retryStrategy") is not None:
         import capo_batch.types.retry_strategy
 
-        out["retry_strategy"] = capo_batch.types.retry_strategy.deserialize_json(
+        out["retry_strategy"] = capo_batch.types.retry_strategy._deserialize_json(
             data["retryStrategy"]
         )
     if data.get("startedAt") is not None:
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> JobDetail:
     if data.get("dependsOn") is not None:
         import capo_batch.types.job_dependency_list
 
-        out["depends_on"] = capo_batch.types.job_dependency_list.deserialize_json(
+        out["depends_on"] = capo_batch.types.job_dependency_list._deserialize_json(
             data["dependsOn"]
         )
     if data.get("jobDefinition") is not None:
@@ -150,70 +150,74 @@ def deserialize_json(data: dict) -> JobDetail:
     if data.get("parameters") is not None:
         import capo_batch.types.parameters_map
 
-        out["parameters"] = capo_batch.types.parameters_map.deserialize_json(
+        out["parameters"] = capo_batch.types.parameters_map._deserialize_json(
             data["parameters"]
         )
     if data.get("container") is not None:
         import capo_batch.types.container_detail
 
-        out["container"] = capo_batch.types.container_detail.deserialize_json(
+        out["container"] = capo_batch.types.container_detail._deserialize_json(
             data["container"]
         )
     if data.get("nodeDetails") is not None:
         import capo_batch.types.node_details
 
-        out["node_details"] = capo_batch.types.node_details.deserialize_json(
+        out["node_details"] = capo_batch.types.node_details._deserialize_json(
             data["nodeDetails"]
         )
     if data.get("nodeProperties") is not None:
         import capo_batch.types.node_properties
 
-        out["node_properties"] = capo_batch.types.node_properties.deserialize_json(
+        out["node_properties"] = capo_batch.types.node_properties._deserialize_json(
             data["nodeProperties"]
         )
     if data.get("arrayProperties") is not None:
         import capo_batch.types.array_properties_detail
 
         out["array_properties"] = (
-            capo_batch.types.array_properties_detail.deserialize_json(
+            capo_batch.types.array_properties_detail._deserialize_json(
                 data["arrayProperties"]
             )
         )
     if data.get("timeout") is not None:
         import capo_batch.types.job_timeout
 
-        out["timeout"] = capo_batch.types.job_timeout.deserialize_json(data["timeout"])
+        out["timeout"] = capo_batch.types.job_timeout._deserialize_json(data["timeout"])
     if data.get("tags") is not None:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._deserialize_json(data["tags"])
     if data.get("propagateTags") is not None:
         out["propagate_tags"] = data["propagateTags"]
     if data.get("platformCapabilities") is not None:
         import capo_batch.types.platform_capability_list
 
         out["platform_capabilities"] = (
-            capo_batch.types.platform_capability_list.deserialize_json(
+            capo_batch.types.platform_capability_list._deserialize_json(
                 data["platformCapabilities"]
             )
         )
     if data.get("eksProperties") is not None:
         import capo_batch.types.eks_properties_detail
 
-        out["eks_properties"] = capo_batch.types.eks_properties_detail.deserialize_json(
-            data["eksProperties"]
+        out["eks_properties"] = (
+            capo_batch.types.eks_properties_detail._deserialize_json(
+                data["eksProperties"]
+            )
         )
     if data.get("eksAttempts") is not None:
         import capo_batch.types.eks_attempt_details
 
-        out["eks_attempts"] = capo_batch.types.eks_attempt_details.deserialize_json(
+        out["eks_attempts"] = capo_batch.types.eks_attempt_details._deserialize_json(
             data["eksAttempts"]
         )
     if data.get("ecsProperties") is not None:
         import capo_batch.types.ecs_properties_detail
 
-        out["ecs_properties"] = capo_batch.types.ecs_properties_detail.deserialize_json(
-            data["ecsProperties"]
+        out["ecs_properties"] = (
+            capo_batch.types.ecs_properties_detail._deserialize_json(
+                data["ecsProperties"]
+            )
         )
     if data.get("isCancelled") is not None:
         out["is_cancelled"] = data["isCancelled"]
@@ -223,7 +227,7 @@ def deserialize_json(data: dict) -> JobDetail:
         import capo_batch.types.consumable_resource_properties
 
         out["consumable_resource_properties"] = (
-            capo_batch.types.consumable_resource_properties.deserialize_json(
+            capo_batch.types.consumable_resource_properties._deserialize_json(
                 data["consumableResourceProperties"]
             )
         )

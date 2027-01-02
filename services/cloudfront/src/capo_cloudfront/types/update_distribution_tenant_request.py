@@ -44,7 +44,7 @@ class UpdateDistributionTenantRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateDistributionTenantRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -53,17 +53,19 @@ def serialize_xml(
     if "domains" in value:
         import capo_cloudfront.types.domain_list
 
-        capo_cloudfront.types.domain_list.serialize_xml(value["domains"], el, "Domains")
+        capo_cloudfront.types.domain_list._serialize_xml(
+            value["domains"], el, "Domains"
+        )
     if "customizations" in value:
         import capo_cloudfront.types.customizations
 
-        capo_cloudfront.types.customizations.serialize_xml(
+        capo_cloudfront.types.customizations._serialize_xml(
             value["customizations"], el, "Customizations"
         )
     if "parameters" in value:
         import capo_cloudfront.types.parameters
 
-        capo_cloudfront.types.parameters.serialize_xml(
+        capo_cloudfront.types.parameters._serialize_xml(
             value["parameters"], el, "Parameters"
         )
     if "connection_group_id" in value:
@@ -71,7 +73,7 @@ def serialize_xml(
     if "managed_certificate_request" in value:
         import capo_cloudfront.types.managed_certificate_request
 
-        capo_cloudfront.types.managed_certificate_request.serialize_xml(
+        capo_cloudfront.types.managed_certificate_request._serialize_xml(
             value["managed_certificate_request"], el, "ManagedCertificateRequest"
         )
     if "enabled" in value:
@@ -79,6 +81,6 @@ def serialize_xml(
     if "on_domain_takeover" in value:
         import capo_cloudfront.types.on_domain_takeover
 
-        capo_cloudfront.types.on_domain_takeover.serialize_xml(
+        capo_cloudfront.types.on_domain_takeover._serialize_xml(
             value["on_domain_takeover"], el, "OnDomainTakeover"
         )

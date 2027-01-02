@@ -34,7 +34,7 @@ class GetCredentialLockerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCredentialLockerResponse:
+def _deserialize_json(data: dict) -> GetCredentialLockerResponse:
     out: GetCredentialLockerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -46,20 +46,20 @@ def deserialize_json(data: dict) -> GetCredentialLockerResponse:
         import capo_iot_managed_integrations.types.credential_locker_created_at
 
         out["created_at"] = (
-            capo_iot_managed_integrations.types.credential_locker_created_at.deserialize_json(
+            capo_iot_managed_integrations.types.credential_locker_created_at._deserialize_json(
                 data["CreatedAt"]
             )
         )
     if data.get("Tags") is not None:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
+        out["tags"] = capo_iot_managed_integrations.types.tags_map._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(value: GetCredentialLockerResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCredentialLockerResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

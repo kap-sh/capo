@@ -19,12 +19,12 @@ GrantedEntity: TypeAlias = GrantedEntityListingMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GrantedEntity:
+def _deserialize_json(data: dict) -> GrantedEntity:
     if data.get("listing") is not None:
         import capo_datazone.types.listing_revision
 
         return {
-            "listing": capo_datazone.types.listing_revision.deserialize_json(
+            "listing": capo_datazone.types.listing_revision._deserialize_json(
                 data["listing"]
             )
         }

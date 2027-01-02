@@ -35,7 +35,7 @@ class ContainerImageDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerImageDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerImageDetails:
     out: ContainerImageDetails = {}  # type: ignore[typeddict-item]
     if data.get("architecture") is not None:
         out["architecture"] = data["architecture"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerImageDetails:
         import capo_ecr_public.types.image_tags_list
 
         out["image_tags"] = (
-            capo_ecr_public.types.image_tags_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.image_tags_list._deserialize_aws_json_1_1(
                 data["imageTags"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerImageDetails:
     if data.get("pushedAt") is not None:
         import capo_ecr_public.types.date
 
-        out["pushed_at"] = capo_ecr_public.types.date.deserialize_aws_json_1_1(
+        out["pushed_at"] = capo_ecr_public.types.date._deserialize_aws_json_1_1(
             data["pushedAt"]
         )
     if data.get("registry") is not None:

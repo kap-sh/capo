@@ -51,7 +51,7 @@ class AnomalyDetector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AnomalyDetector:
+def _deserialize_aws_json_1_1(data: dict) -> AnomalyDetector:
     out: AnomalyDetector = {}  # type: ignore[typeddict-item]
     if data.get("anomalyDetectorArn") is not None:
         out["anomaly_detector_arn"] = data["anomalyDetectorArn"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnomalyDetector:
         import capo_cloudwatch_logs.types.log_group_arn_list
 
         out["log_group_arn_list"] = (
-            capo_cloudwatch_logs.types.log_group_arn_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_arn_list._deserialize_aws_json_1_1(
                 data["logGroupArnList"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnomalyDetector:
         import capo_cloudwatch_logs.types.evaluation_frequency
 
         out["evaluation_frequency"] = (
-            capo_cloudwatch_logs.types.evaluation_frequency.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.evaluation_frequency._deserialize_aws_json_1_1(
                 data["evaluationFrequency"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnomalyDetector:
         import capo_cloudwatch_logs.types.anomaly_detector_status
 
         out["anomaly_detector_status"] = (
-            capo_cloudwatch_logs.types.anomaly_detector_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.anomaly_detector_status._deserialize_aws_json_1_1(
                 data["anomalyDetectorStatus"]
             )
         )

@@ -19,13 +19,13 @@ class MsSmoothOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MsSmoothOutputSettings) -> dict:
+def _serialize_json(value: MsSmoothOutputSettings) -> dict:
     out: dict = {}
     if "h265_packaging_type" in value:
         import capo_medialive.types.ms_smooth_h265_packaging_type
 
         out["h265PackagingType"] = (
-            capo_medialive.types.ms_smooth_h265_packaging_type.serialize_json(
+            capo_medialive.types.ms_smooth_h265_packaging_type._serialize_json(
                 value["h265_packaging_type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: MsSmoothOutputSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MsSmoothOutputSettings:
+def _deserialize_json(data: dict) -> MsSmoothOutputSettings:
     out: MsSmoothOutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("h265PackagingType") is not None:
         import capo_medialive.types.ms_smooth_h265_packaging_type
 
         out["h265_packaging_type"] = (
-            capo_medialive.types.ms_smooth_h265_packaging_type.deserialize_json(
+            capo_medialive.types.ms_smooth_h265_packaging_type._deserialize_json(
                 data["h265PackagingType"]
             )
         )

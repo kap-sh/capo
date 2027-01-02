@@ -27,20 +27,20 @@ class CreateWorkspaceInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateWorkspaceInstanceRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateWorkspaceInstanceRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     if "tags" in value:
         import capo_workspaces_instances.types.tag_list
 
-        out["Tags"] = capo_workspaces_instances.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_workspaces_instances.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     import capo_workspaces_instances.types.managed_instance_request
 
     out["ManagedInstance"] = (
-        capo_workspaces_instances.types.managed_instance_request.serialize_aws_json_1_0(
+        capo_workspaces_instances.types.managed_instance_request._serialize_aws_json_1_0(
             value["managed_instance"]
         )
     )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: CreateWorkspaceInstanceRequest) -> dict:
         import capo_workspaces_instances.types.billing_configuration
 
         out["BillingConfiguration"] = (
-            capo_workspaces_instances.types.billing_configuration.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.billing_configuration._serialize_aws_json_1_0(
                 value["billing_configuration"]
             )
         )
@@ -56,20 +56,20 @@ def serialize_aws_json_1_0(value: CreateWorkspaceInstanceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateWorkspaceInstanceRequest) -> dict:
+def _serialize_cbor(value: CreateWorkspaceInstanceRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     if "tags" in value:
         import capo_workspaces_instances.types.tag_list
 
-        out["Tags"] = capo_workspaces_instances.types.tag_list.serialize_cbor(
+        out["Tags"] = capo_workspaces_instances.types.tag_list._serialize_cbor(
             value["tags"]
         )
     import capo_workspaces_instances.types.managed_instance_request
 
     out["ManagedInstance"] = (
-        capo_workspaces_instances.types.managed_instance_request.serialize_cbor(
+        capo_workspaces_instances.types.managed_instance_request._serialize_cbor(
             value["managed_instance"]
         )
     )
@@ -77,14 +77,14 @@ def serialize_cbor(value: CreateWorkspaceInstanceRequest) -> dict:
         import capo_workspaces_instances.types.billing_configuration
 
         out["BillingConfiguration"] = (
-            capo_workspaces_instances.types.billing_configuration.serialize_cbor(
+            capo_workspaces_instances.types.billing_configuration._serialize_cbor(
                 value["billing_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateWorkspaceInstanceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateWorkspaceInstanceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"
@@ -92,7 +92,7 @@ def redact_sensitive(value: CreateWorkspaceInstanceRequest) -> dict[str, Any]:
         import capo_workspaces_instances.types.managed_instance_request
 
         out["managed_instance"] = (
-            capo_workspaces_instances.types.managed_instance_request.redact_sensitive(
+            capo_workspaces_instances.types.managed_instance_request._redact_sensitive(
                 value["managed_instance"]
             )
         )

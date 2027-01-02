@@ -17,14 +17,14 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionConfiguration) -> dict:
+def _serialize_json(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     out["kmsKeyId"] = value["kms_key_id"]
     if "kms_encryption_context" in value:
         import capo_bedrock_data_automation.types.kms_encryption_context
 
         out["kmsEncryptionContext"] = (
-            capo_bedrock_data_automation.types.kms_encryption_context.serialize_json(
+            capo_bedrock_data_automation.types.kms_encryption_context._serialize_json(
                 value["kms_encryption_context"]
             )
         )

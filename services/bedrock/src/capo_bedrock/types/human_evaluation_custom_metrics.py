@@ -11,18 +11,18 @@ HumanEvaluationCustomMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HumanEvaluationCustomMetrics) -> list:
+def _serialize_json(value: HumanEvaluationCustomMetrics) -> list:
     import capo_bedrock.types.human_evaluation_custom_metric
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock.types.human_evaluation_custom_metric.serialize_json(item)
+            capo_bedrock.types.human_evaluation_custom_metric._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> HumanEvaluationCustomMetrics:
+def _deserialize_json(data: list) -> HumanEvaluationCustomMetrics:
     import capo_bedrock.types.human_evaluation_custom_metric
 
     out: HumanEvaluationCustomMetrics = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> HumanEvaluationCustomMetrics:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.human_evaluation_custom_metric.deserialize_json(item)
+            capo_bedrock.types.human_evaluation_custom_metric._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: HumanEvaluationCustomMetrics) -> list[Any]:
+def _redact_sensitive(value: HumanEvaluationCustomMetrics) -> list[Any]:
     import capo_bedrock.types.human_evaluation_custom_metric
 
     return [
-        capo_bedrock.types.human_evaluation_custom_metric.redact_sensitive(item)
+        capo_bedrock.types.human_evaluation_custom_metric._redact_sensitive(item)
         for item in value
     ]

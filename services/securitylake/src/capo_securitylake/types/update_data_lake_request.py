@@ -19,12 +19,12 @@ class UpdateDataLakeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataLakeRequest) -> dict:
+def _serialize_json(value: UpdateDataLakeRequest) -> dict:
     out: dict = {}
     import capo_securitylake.types.data_lake_configuration_list
 
     out["configurations"] = (
-        capo_securitylake.types.data_lake_configuration_list.serialize_json(
+        capo_securitylake.types.data_lake_configuration_list._serialize_json(
             value["configurations"]
         )
     )

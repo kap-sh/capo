@@ -7,5 +7,5 @@ ThrottleReason: TypeAlias = Literal["CONCURRENT_QUERY_LIMIT_EXCEEDED",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ThrottleReason:
+def _deserialize_json(data: str) -> ThrottleReason:
     return cast(ThrottleReason, data)

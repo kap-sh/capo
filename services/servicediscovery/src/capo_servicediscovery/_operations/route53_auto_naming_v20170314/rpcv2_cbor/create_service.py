@@ -40,23 +40,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "NamespaceNotFound":
-            raise capo_servicediscovery.errors.namespace_not_found.NamespaceNotFound.from_cbor(
+            raise capo_servicediscovery.errors.namespace_not_found.NamespaceNotFound._from_cbor(
                 data, message, response=response
             )
         case "ResourceLimitExceeded":
-            raise capo_servicediscovery.errors.resource_limit_exceeded.ResourceLimitExceeded.from_cbor(
+            raise capo_servicediscovery.errors.resource_limit_exceeded.ResourceLimitExceeded._from_cbor(
                 data, message, response=response
             )
         case "ServiceAlreadyExists":
-            raise capo_servicediscovery.errors.service_already_exists.ServiceAlreadyExists.from_cbor(
+            raise capo_servicediscovery.errors.service_already_exists.ServiceAlreadyExists._from_cbor(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_servicediscovery.errors.too_many_tags_exception.TooManyTagsException.from_cbor(
+            raise capo_servicediscovery.errors.too_many_tags_exception.TooManyTagsException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.create_service_response.CreateServiceResponse:
     out: capo_servicediscovery.types.create_service_response.CreateServiceResponse = (
-        capo_servicediscovery.types.create_service_response.deserialize_cbor(
+        capo_servicediscovery.types.create_service_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.create_service_response.CreateServiceResponse:
     out: capo_servicediscovery.types.create_service_response.CreateServiceResponse = (
-        capo_servicediscovery.types.create_service_response.deserialize_cbor(
+        capo_servicediscovery.types.create_service_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_servicediscovery.types.create_service_request.serialize_cbor(input_)
+        capo_servicediscovery.types.create_service_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

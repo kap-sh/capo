@@ -27,7 +27,7 @@ class EvaluatorMetric(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EvaluatorMetric:
+def _deserialize_cbor(data: dict) -> EvaluatorMetric:
     out: EvaluatorMetric = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorId") is not None:
         out["evaluator_id"] = data["evaluatorId"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> EvaluatorMetric:
         import capo_cloudwatchomni.types.label_count_map
 
         out["label_counts"] = (
-            capo_cloudwatchomni.types.label_count_map.deserialize_cbor(
+            capo_cloudwatchomni.types.label_count_map._deserialize_cbor(
                 data["labelCounts"]
             )
         )

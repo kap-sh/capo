@@ -17,12 +17,12 @@ class ListApplicationAccessScopesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationAccessScopesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListApplicationAccessScopesResponse:
     out: ListApplicationAccessScopesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Scopes") is not None:
         import capo_sso_admin.types.scopes
 
-        out["scopes"] = capo_sso_admin.types.scopes.deserialize_aws_json_1_1(
+        out["scopes"] = capo_sso_admin.types.scopes._deserialize_aws_json_1_1(
             data["Scopes"]
         )
     else:

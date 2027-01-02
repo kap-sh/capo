@@ -39,7 +39,7 @@ class CreateContactFlowModuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContactFlowModuleRequest) -> dict:
+def _serialize_json(value: CreateContactFlowModuleRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: CreateContactFlowModuleRequest) -> dict:
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     if "settings" in value:
@@ -57,7 +57,7 @@ def serialize_json(value: CreateContactFlowModuleRequest) -> dict:
         import capo_connect.types.external_invocation_configuration
 
         out["ExternalInvocationConfiguration"] = (
-            capo_connect.types.external_invocation_configuration.serialize_json(
+            capo_connect.types.external_invocation_configuration._serialize_json(
                 value["external_invocation_configuration"]
             )
         )

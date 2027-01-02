@@ -20,7 +20,7 @@ class DeleteBrowserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBrowserResponse:
+def _deserialize_json(data: dict) -> DeleteBrowserResponse:
     out: DeleteBrowserResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserId") is not None:
         out["browser_id"] = data["browserId"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> DeleteBrowserResponse:
         import capo_bedrock_agentcore_control.types.browser_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.browser_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.browser_status._deserialize_json(
                 data["status"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DeleteBrowserResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

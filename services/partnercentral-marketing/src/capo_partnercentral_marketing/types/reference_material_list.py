@@ -11,7 +11,7 @@ ReferenceMaterialList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ReferenceMaterialList:
+def _deserialize_cbor(data: list) -> ReferenceMaterialList:
     import capo_partnercentral_marketing.types.reference_material
 
     out: ReferenceMaterialList = []
@@ -19,7 +19,7 @@ def deserialize_cbor(data: list) -> ReferenceMaterialList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_marketing.types.reference_material.deserialize_cbor(
+            capo_partnercentral_marketing.types.reference_material._deserialize_cbor(
                 item
             )
         )

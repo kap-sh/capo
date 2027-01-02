@@ -21,7 +21,7 @@ class IdentityPoolShortDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IdentityPoolShortDescription:
+def _deserialize_aws_json_1_1(data: dict) -> IdentityPoolShortDescription:
     out: IdentityPoolShortDescription = {}  # type: ignore[typeddict-item]
     if data.get("IdentityPoolId") is not None:
         out["identity_pool_id"] = data["IdentityPoolId"]

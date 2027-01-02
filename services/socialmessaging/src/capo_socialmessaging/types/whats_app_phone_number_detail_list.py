@@ -11,7 +11,7 @@ WhatsAppPhoneNumberDetailList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WhatsAppPhoneNumberDetailList:
+def _deserialize_json(data: list) -> WhatsAppPhoneNumberDetailList:
     import capo_socialmessaging.types.whats_app_phone_number_detail
 
     out: WhatsAppPhoneNumberDetailList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> WhatsAppPhoneNumberDetailList:
         if item is None:
             continue
         out.append(
-            capo_socialmessaging.types.whats_app_phone_number_detail.deserialize_json(
+            capo_socialmessaging.types.whats_app_phone_number_detail._deserialize_json(
                 item
             )
         )

@@ -19,7 +19,7 @@ class DeleteAccessPointForObjectLambdaRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DeleteAccessPointForObjectLambdaRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)

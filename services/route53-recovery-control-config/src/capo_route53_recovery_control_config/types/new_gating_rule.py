@@ -40,7 +40,7 @@ class NewGatingRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NewGatingRule) -> dict:
+def _serialize_json(value: NewGatingRule) -> dict:
     out: dict = {}
     if "control_panel_arn" in value:
         out["ControlPanelArn"] = value["control_panel_arn"]
@@ -48,7 +48,7 @@ def serialize_json(value: NewGatingRule) -> dict:
         import capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09
 
         out["GatingControls"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09.serialize_json(
+            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09._serialize_json(
                 value["gating_controls"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: NewGatingRule) -> dict:
         import capo_route53_recovery_control_config.types.rule_config
 
         out["RuleConfig"] = (
-            capo_route53_recovery_control_config.types.rule_config.serialize_json(
+            capo_route53_recovery_control_config.types.rule_config._serialize_json(
                 value["rule_config"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: NewGatingRule) -> dict:
         import capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09
 
         out["TargetControls"] = (
-            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09.serialize_json(
+            capo_route53_recovery_control_config.types.__list_of__string_min1_max256_pattern_a_za_z09._serialize_json(
                 value["target_controls"]
             )
         )

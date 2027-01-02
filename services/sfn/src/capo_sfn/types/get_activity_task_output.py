@@ -17,7 +17,7 @@ class GetActivityTaskOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetActivityTaskOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetActivityTaskOutput:
     out: GetActivityTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("taskToken") is not None:
         out["task_token"] = data["taskToken"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetActivityTaskOutput:
     return out
 
 
-def redact_sensitive(value: GetActivityTaskOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetActivityTaskOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_token" in value:
         out["task_token"] = "*** Sensitive Data Redacted ***"

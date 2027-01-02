@@ -12,5 +12,5 @@ ScalarType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ScalarType:
+def _deserialize_json(data: str) -> ScalarType:
     return cast(ScalarType, data)

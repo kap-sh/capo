@@ -11,7 +11,7 @@ AnalysisResultLocations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalysisResultLocations:
+def _deserialize_json(data: list) -> AnalysisResultLocations:
     import capo_iot_events.types.analysis_result_location
 
     out: AnalysisResultLocations = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AnalysisResultLocations:
         if item is None:
             continue
         out.append(
-            capo_iot_events.types.analysis_result_location.deserialize_json(item)
+            capo_iot_events.types.analysis_result_location._deserialize_json(item)
         )
     return out

@@ -74,7 +74,7 @@ class DescribeAssetModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAssetModelResponse:
+def _deserialize_json(data: dict) -> DescribeAssetModelResponse:
     out: DescribeAssetModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetModelId") is not None:
         out["asset_model_id"] = data["assetModelId"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelResponse:
         import capo_iotsitewise.types.asset_model_type
 
         out["asset_model_type"] = (
-            capo_iotsitewise.types.asset_model_type.deserialize_json(
+            capo_iotsitewise.types.asset_model_type._deserialize_json(
                 data["assetModelType"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelResponse:
         import capo_iotsitewise.types.asset_model_properties
 
         out["asset_model_properties"] = (
-            capo_iotsitewise.types.asset_model_properties.deserialize_json(
+            capo_iotsitewise.types.asset_model_properties._deserialize_json(
                 data["assetModelProperties"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelResponse:
         import capo_iotsitewise.types.asset_model_hierarchies
 
         out["asset_model_hierarchies"] = (
-            capo_iotsitewise.types.asset_model_hierarchies.deserialize_json(
+            capo_iotsitewise.types.asset_model_hierarchies._deserialize_json(
                 data["assetModelHierarchies"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelResponse:
         import capo_iotsitewise.types.asset_model_composite_models
 
         out["asset_model_composite_models"] = (
-            capo_iotsitewise.types.asset_model_composite_models.deserialize_json(
+            capo_iotsitewise.types.asset_model_composite_models._deserialize_json(
                 data["assetModelCompositeModels"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelResponse:
         import capo_iotsitewise.types.asset_model_composite_model_summaries
 
         out["asset_model_composite_model_summaries"] = (
-            capo_iotsitewise.types.asset_model_composite_model_summaries.deserialize_json(
+            capo_iotsitewise.types.asset_model_composite_model_summaries._deserialize_json(
                 data["assetModelCompositeModelSummaries"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelResponse:
         import capo_iotsitewise.types.timestamp
 
         out["asset_model_creation_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["assetModelCreationDate"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelResponse:
         import capo_iotsitewise.types.timestamp
 
         out["asset_model_last_update_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["assetModelLastUpdateDate"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelResponse:
         import capo_iotsitewise.types.asset_model_status
 
         out["asset_model_status"] = (
-            capo_iotsitewise.types.asset_model_status.deserialize_json(
+            capo_iotsitewise.types.asset_model_status._deserialize_json(
                 data["assetModelStatus"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelResponse:
         import capo_iotsitewise.types.interface_details
 
         out["interface_details"] = (
-            capo_iotsitewise.types.interface_details.deserialize_json(
+            capo_iotsitewise.types.interface_details._deserialize_json(
                 data["interfaceDetails"]
             )
         )

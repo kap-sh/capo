@@ -7,5 +7,5 @@ DomainStatus: TypeAlias = Literal["ACTIVE",]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> DomainStatus:
+def _deserialize_cbor(data: str) -> DomainStatus:
     return cast(DomainStatus, data)

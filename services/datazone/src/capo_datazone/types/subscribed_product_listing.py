@@ -31,7 +31,7 @@ class SubscribedProductListing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscribedProductListing:
+def _deserialize_json(data: dict) -> SubscribedProductListing:
     out: SubscribedProductListing = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:
         out["entity_id"] = data["entityId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> SubscribedProductListing:
         import capo_datazone.types.detailed_glossary_terms
 
         out["glossary_terms"] = (
-            capo_datazone.types.detailed_glossary_terms.deserialize_json(
+            capo_datazone.types.detailed_glossary_terms._deserialize_json(
                 data["glossaryTerms"]
             )
         )
@@ -53,20 +53,20 @@ def deserialize_json(data: dict) -> SubscribedProductListing:
         import capo_datazone.types.asset_in_data_product_listing_items
 
         out["asset_listings"] = (
-            capo_datazone.types.asset_in_data_product_listing_items.deserialize_json(
+            capo_datazone.types.asset_in_data_product_listing_items._deserialize_json(
                 data["assetListings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SubscribedProductListing) -> dict[str, Any]:
+def _redact_sensitive(value: SubscribedProductListing) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "glossary_terms" in value:
         import capo_datazone.types.detailed_glossary_terms
 
         out["glossary_terms"] = (
-            capo_datazone.types.detailed_glossary_terms.redact_sensitive(
+            capo_datazone.types.detailed_glossary_terms._redact_sensitive(
                 value["glossary_terms"]
             )
         )

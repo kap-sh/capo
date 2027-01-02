@@ -17,24 +17,26 @@ class Warning(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Warning:
+def _deserialize_aws_json_1_1(data: dict) -> Warning:
     out: Warning = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]
     if data.get("Pages") is not None:
         import capo_textract.types.pages
 
-        out["pages"] = capo_textract.types.pages.deserialize_aws_json_1_1(data["Pages"])
+        out["pages"] = capo_textract.types.pages._deserialize_aws_json_1_1(
+            data["Pages"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Warning:
+def _deserialize_cbor(data: dict) -> Warning:
     out: Warning = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]
     if data.get("Pages") is not None:
         import capo_textract.types.pages
 
-        out["pages"] = capo_textract.types.pages.deserialize_cbor(data["Pages"])
+        out["pages"] = capo_textract.types.pages._deserialize_cbor(data["Pages"])
     return out

@@ -165,7 +165,7 @@ class MarketplaceDiscoveryClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MarketplaceDiscoveryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -237,7 +237,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetOffer")
         )
         input_: capo_marketplace_discovery.types.batch_get_offer_input.BatchGetOfferInput = {
@@ -290,7 +290,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetProduct")
         )
         input_: capo_marketplace_discovery.types.batch_get_product_input.BatchGetProductInput = {
@@ -358,7 +358,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetListing")
         )
         input_: capo_marketplace_discovery.types.get_listing_input.GetListingInput = {
@@ -428,7 +428,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOffer")
         )
         input_: capo_marketplace_discovery.types.get_offer_input.GetOfferInput = {
@@ -492,7 +492,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOfferSet")
         )
         input_: capo_marketplace_discovery.types.get_offer_set_input.GetOfferSetInput = {
@@ -598,7 +598,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOfferTerms")
         )
         input_: capo_marketplace_discovery.types.get_offer_terms_input.GetOfferTermsInput = {
@@ -687,7 +687,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPrincipalOffer")
         )
         input_: capo_marketplace_discovery.types.get_principal_offer_input.GetPrincipalOfferInput = {
@@ -750,7 +750,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPrincipalOfferTerms")
         )
         input_: capo_marketplace_discovery.types.get_principal_offer_terms_input.GetPrincipalOfferTermsInput = {
@@ -852,7 +852,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProduct")
         )
         input_: capo_marketplace_discovery.types.get_product_input.GetProductInput = {
@@ -958,7 +958,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFulfillmentOptions")
         )
         input_: capo_marketplace_discovery.types.list_fulfillment_options_input.ListFulfillmentOptionsInput = {
@@ -1091,7 +1091,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListListingAttributes")
         )
         input_: capo_marketplace_discovery.types.list_listing_attributes_input.ListListingAttributesInput = {
@@ -1201,7 +1201,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPurchaseOptions")
         )
         input_: capo_marketplace_discovery.types.list_purchase_options_input.ListPurchaseOptionsInput = {}
@@ -1325,7 +1325,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchFacets")
         )
         input_: capo_marketplace_discovery.types.search_facets_input.SearchFacetsInput = {}
@@ -1451,7 +1451,7 @@ class MarketplaceDiscoveryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchListings")
         )
         input_: capo_marketplace_discovery.types.search_listings_input.SearchListingsInput = {}

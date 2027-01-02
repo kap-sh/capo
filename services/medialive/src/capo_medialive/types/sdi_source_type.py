@@ -10,9 +10,9 @@ SdiSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SdiSourceType) -> str:
+def _serialize_json(value: SdiSourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SdiSourceType:
+def _deserialize_json(data: str) -> SdiSourceType:
     return cast(SdiSourceType, data)

@@ -23,7 +23,7 @@ KnowledgeSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeSource) -> dict:
+def _serialize_json(value: KnowledgeSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"KnowledgeSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: KnowledgeSource) -> dict:
         import capo_qconnect.types.assistant_association_id_list
 
         return {
-            "assistantAssociationIds": capo_qconnect.types.assistant_association_id_list.serialize_json(
+            "assistantAssociationIds": capo_qconnect.types.assistant_association_id_list._serialize_json(
                 value["assistantAssociationIds"]
             )
         }

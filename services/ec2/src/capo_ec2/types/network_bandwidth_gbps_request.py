@@ -18,7 +18,7 @@ class NetworkBandwidthGbpsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: NetworkBandwidthGbpsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -54,7 +54,7 @@ def serialize_ec2_query(
         )
 
 
-def deserialize_ec2_query(el: Element) -> NetworkBandwidthGbpsRequest:
+def _deserialize_ec2_query(el: Element) -> NetworkBandwidthGbpsRequest:
     out: NetworkBandwidthGbpsRequest = {}  # type: ignore[typeddict-item]
     child_min = el.find("Min")
     if child_min is not None:

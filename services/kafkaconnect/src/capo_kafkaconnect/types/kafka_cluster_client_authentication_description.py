@@ -16,7 +16,7 @@ class KafkaClusterClientAuthenticationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KafkaClusterClientAuthenticationDescription:
+def _deserialize_json(data: dict) -> KafkaClusterClientAuthenticationDescription:
     out: KafkaClusterClientAuthenticationDescription = {}  # type: ignore[typeddict-item]
     if data.get("authenticationType") is not None:
         out["authentication_type"] = data["authenticationType"]

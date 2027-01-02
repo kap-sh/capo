@@ -8,6 +8,6 @@ class CopyBlueprintStageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CopyBlueprintStageResponse:
+def _deserialize_json(data: dict) -> CopyBlueprintStageResponse:
     out: CopyBlueprintStageResponse = {}  # type: ignore[typeddict-item]
     return out

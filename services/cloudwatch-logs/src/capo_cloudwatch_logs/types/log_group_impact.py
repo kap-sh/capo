@@ -28,7 +28,7 @@ class LogGroupImpact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LogGroupImpact:
+def _deserialize_aws_json_1_1(data: dict) -> LogGroupImpact:
     out: LogGroupImpact = {}  # type: ignore[typeddict-item]
     if data.get("logGroupName") is not None:
         out["log_group_name"] = data["logGroupName"]

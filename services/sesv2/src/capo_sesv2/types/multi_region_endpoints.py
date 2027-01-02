@@ -11,12 +11,12 @@ MultiRegionEndpoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MultiRegionEndpoints:
+def _deserialize_json(data: list) -> MultiRegionEndpoints:
     import capo_sesv2.types.multi_region_endpoint
 
     out: MultiRegionEndpoints = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.multi_region_endpoint.deserialize_json(item))
+        out.append(capo_sesv2.types.multi_region_endpoint._deserialize_json(item))
     return out

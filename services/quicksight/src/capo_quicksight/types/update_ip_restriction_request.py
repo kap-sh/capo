@@ -32,13 +32,13 @@ class UpdateIpRestrictionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIpRestrictionRequest) -> dict:
+def _serialize_json(value: UpdateIpRestrictionRequest) -> dict:
     out: dict = {}
     if "ip_restriction_rule_map" in value:
         import capo_quicksight.types.ip_restriction_rule_map
 
         out["IpRestrictionRuleMap"] = (
-            capo_quicksight.types.ip_restriction_rule_map.serialize_json(
+            capo_quicksight.types.ip_restriction_rule_map._serialize_json(
                 value["ip_restriction_rule_map"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateIpRestrictionRequest) -> dict:
         import capo_quicksight.types.vpc_id_restriction_rule_map
 
         out["VpcIdRestrictionRuleMap"] = (
-            capo_quicksight.types.vpc_id_restriction_rule_map.serialize_json(
+            capo_quicksight.types.vpc_id_restriction_rule_map._serialize_json(
                 value["vpc_id_restriction_rule_map"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: UpdateIpRestrictionRequest) -> dict:
         import capo_quicksight.types.vpc_endpoint_id_restriction_rule_map
 
         out["VpcEndpointIdRestrictionRuleMap"] = (
-            capo_quicksight.types.vpc_endpoint_id_restriction_rule_map.serialize_json(
+            capo_quicksight.types.vpc_endpoint_id_restriction_rule_map._serialize_json(
                 value["vpc_endpoint_id_restriction_rule_map"]
             )
         )

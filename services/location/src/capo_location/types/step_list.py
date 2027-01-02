@@ -9,18 +9,18 @@ StepList: TypeAlias = list["capo_location.types.step.Step"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StepList:
+def _deserialize_json(data: list) -> StepList:
     import capo_location.types.step
 
     out: StepList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_location.types.step.deserialize_json(item))
+        out.append(capo_location.types.step._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: StepList) -> list[Any]:
+def _redact_sensitive(value: StepList) -> list[Any]:
     import capo_location.types.step
 
-    return [capo_location.types.step.redact_sensitive(item) for item in value]
+    return [capo_location.types.step._redact_sensitive(item) for item in value]

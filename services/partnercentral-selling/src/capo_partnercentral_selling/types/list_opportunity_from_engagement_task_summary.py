@@ -50,7 +50,7 @@ class ListOpportunityFromEngagementTaskSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListOpportunityFromEngagementTaskSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ListOpportunityFromEngagementTaskSummary:
     out: ListOpportunityFromEngagementTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListOpportunityFromEngagementTaskSum
         import capo_partnercentral_selling.types.date_time
 
         out["start_time"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["StartTime"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListOpportunityFromEngagementTaskSum
         import capo_partnercentral_selling.types.task_status
 
         out["task_status"] = (
-            capo_partnercentral_selling.types.task_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.task_status._deserialize_aws_json_1_0(
                 data["TaskStatus"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListOpportunityFromEngagementTaskSum
         import capo_partnercentral_selling.types.reason_code
 
         out["reason_code"] = (
-            capo_partnercentral_selling.types.reason_code.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.reason_code._deserialize_aws_json_1_0(
                 data["ReasonCode"]
             )
         )

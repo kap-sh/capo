@@ -20,6 +20,6 @@ class DeleteRumMetricsDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRumMetricsDestinationRequest) -> dict:
+def _serialize_json(value: DeleteRumMetricsDestinationRequest) -> dict:
     out: dict = {}
     return out

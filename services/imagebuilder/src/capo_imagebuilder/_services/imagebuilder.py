@@ -379,7 +379,7 @@ class imagebuilderClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[imagebuilderClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -463,7 +463,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelImageCreation")
         )
         input_: capo_imagebuilder.types.cancel_image_creation_request.CancelImageCreationRequest = {
@@ -528,7 +528,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelLifecycleExecution")
         )
         input_: capo_imagebuilder.types.cancel_lifecycle_execution_request.CancelLifecycleExecutionRequest = {
@@ -631,7 +631,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateComponent")
         )
         input_: capo_imagebuilder.types.create_component_request.CreateComponentRequest = {
@@ -766,7 +766,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContainerRecipe")
         )
         input_: capo_imagebuilder.types.create_container_recipe_request.CreateContainerRecipeRequest = {
@@ -875,7 +875,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDistributionConfiguration")
         )
         input_: capo_imagebuilder.types.create_distribution_configuration_request.CreateDistributionConfigurationRequest = {
@@ -990,7 +990,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateImage")
         )
         input_: capo_imagebuilder.types.create_image_request.CreateImageRequest = {
@@ -1136,7 +1136,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateImagePipeline")
         )
         input_: capo_imagebuilder.types.create_image_pipeline_request.CreateImagePipelineRequest = {
@@ -1276,7 +1276,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateImageRecipe")
         )
         input_: capo_imagebuilder.types.create_image_recipe_request.CreateImageRecipeRequest = {
@@ -1424,7 +1424,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInfrastructureConfiguration")
         )
         input_: capo_imagebuilder.types.create_infrastructure_configuration_request.CreateInfrastructureConfigurationRequest = {
@@ -1549,7 +1549,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLifecyclePolicy")
         )
         input_: capo_imagebuilder.types.create_lifecycle_policy_request.CreateLifecyclePolicyRequest = {
@@ -1656,7 +1656,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkflow")
         )
         input_: capo_imagebuilder.types.create_workflow_request.CreateWorkflowRequest = {
@@ -1732,7 +1732,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteComponent")
         )
         input_: capo_imagebuilder.types.delete_component_request.DeleteComponentRequest = {
@@ -1789,7 +1789,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContainerRecipe")
         )
         input_: capo_imagebuilder.types.delete_container_recipe_request.DeleteContainerRecipeRequest = {
@@ -1846,7 +1846,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDistributionConfiguration")
         )
         input_: capo_imagebuilder.types.delete_distribution_configuration_request.DeleteDistributionConfigurationRequest = {
@@ -1903,7 +1903,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImage")
         )
         input_: capo_imagebuilder.types.delete_image_request.DeleteImageRequest = {
@@ -1960,7 +1960,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImagePipeline")
         )
         input_: capo_imagebuilder.types.delete_image_pipeline_request.DeleteImagePipelineRequest = {
@@ -2019,7 +2019,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImageRecipe")
         )
         input_: capo_imagebuilder.types.delete_image_recipe_request.DeleteImageRecipeRequest = {
@@ -2076,7 +2076,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInfrastructureConfiguration")
         )
         input_: capo_imagebuilder.types.delete_infrastructure_configuration_request.DeleteInfrastructureConfigurationRequest = {
@@ -2133,7 +2133,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLifecyclePolicy")
         )
         input_: capo_imagebuilder.types.delete_lifecycle_policy_request.DeleteLifecyclePolicyRequest = {
@@ -2190,7 +2190,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_imagebuilder.types.delete_workflow_request.DeleteWorkflowRequest = {
@@ -2266,7 +2266,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DistributeImage")
         )
         input_: capo_imagebuilder.types.distribute_image_request.DistributeImageRequest = {
@@ -2331,7 +2331,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComponent")
         )
         input_: capo_imagebuilder.types.get_component_request.GetComponentRequest = {
@@ -2387,7 +2387,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComponentPolicy")
         )
         input_: capo_imagebuilder.types.get_component_policy_request.GetComponentPolicyRequest = {
@@ -2443,7 +2443,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContainerRecipe")
         )
         input_: capo_imagebuilder.types.get_container_recipe_request.GetContainerRecipeRequest = {
@@ -2499,7 +2499,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContainerRecipePolicy")
         )
         input_: capo_imagebuilder.types.get_container_recipe_policy_request.GetContainerRecipePolicyRequest = {
@@ -2555,7 +2555,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDistributionConfiguration")
         )
         input_: capo_imagebuilder.types.get_distribution_configuration_request.GetDistributionConfigurationRequest = {
@@ -2611,7 +2611,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImage")
         )
         input_: capo_imagebuilder.types.get_image_request.GetImageRequest = {
@@ -2733,7 +2733,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImagePipeline")
         )
         input_: capo_imagebuilder.types.get_image_pipeline_request.GetImagePipelineRequest = {
@@ -2789,7 +2789,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImagePolicy")
         )
         input_: capo_imagebuilder.types.get_image_policy_request.GetImagePolicyRequest = {
@@ -2845,7 +2845,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImageRecipe")
         )
         input_: capo_imagebuilder.types.get_image_recipe_request.GetImageRecipeRequest = {
@@ -2901,7 +2901,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImageRecipePolicy")
         )
         input_: capo_imagebuilder.types.get_image_recipe_policy_request.GetImageRecipePolicyRequest = {
@@ -2957,7 +2957,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInfrastructureConfiguration")
         )
         input_: capo_imagebuilder.types.get_infrastructure_configuration_request.GetInfrastructureConfigurationRequest = {
@@ -3013,7 +3013,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLifecycleExecution")
         )
         input_: capo_imagebuilder.types.get_lifecycle_execution_request.GetLifecycleExecutionRequest = {
@@ -3069,7 +3069,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLifecyclePolicy")
         )
         input_: capo_imagebuilder.types.get_lifecycle_policy_request.GetLifecyclePolicyRequest = {
@@ -3125,7 +3125,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMarketplaceResource")
         )
         input_: capo_imagebuilder.types.get_marketplace_resource_request.GetMarketplaceResourceRequest = {
@@ -3184,7 +3184,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflow")
         )
         input_: capo_imagebuilder.types.get_workflow_request.GetWorkflowRequest = {
@@ -3240,7 +3240,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowExecution")
         )
         input_: capo_imagebuilder.types.get_workflow_execution_request.GetWorkflowExecutionRequest = {
@@ -3296,7 +3296,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowStepExecution")
         )
         input_: capo_imagebuilder.types.get_workflow_step_execution_request.GetWorkflowStepExecutionRequest = {
@@ -3388,7 +3388,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportComponent")
         )
         input_: capo_imagebuilder.types.import_component_request.ImportComponentRequest = {
@@ -3498,7 +3498,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportDiskImage")
         )
         input_: capo_imagebuilder.types.import_disk_image_request.ImportDiskImageRequest = {
@@ -3593,7 +3593,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportVmImage")
         )
         input_: capo_imagebuilder.types.import_vm_image_request.ImportVmImageRequest = {
@@ -3674,7 +3674,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponentBuildVersions")
         )
         input_: capo_imagebuilder.types.list_component_build_versions_request.ListComponentBuildVersionsRequest = {}
@@ -3777,7 +3777,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponents")
         )
         input_: capo_imagebuilder.types.list_components_request.ListComponentsRequest = {}
@@ -3884,7 +3884,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContainerRecipes")
         )
         input_: capo_imagebuilder.types.list_container_recipes_request.ListContainerRecipesRequest = {}
@@ -3985,7 +3985,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDistributionConfigurations")
         )
         input_: capo_imagebuilder.types.list_distribution_configurations_request.ListDistributionConfigurationsRequest = {}
@@ -4088,7 +4088,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImageBuildVersions")
         )
         input_: capo_imagebuilder.types.list_image_build_versions_request.ListImageBuildVersionsRequest = {}
@@ -4194,7 +4194,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImagePackages")
         )
         input_: capo_imagebuilder.types.list_image_packages_request.ListImagePackagesRequest = {
@@ -4294,7 +4294,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImagePipelineImages")
         )
         input_: capo_imagebuilder.types.list_image_pipeline_images_request.ListImagePipelineImagesRequest = {
@@ -4395,7 +4395,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImagePipelines")
         )
         input_: capo_imagebuilder.types.list_image_pipelines_request.ListImagePipelinesRequest = {}
@@ -4494,7 +4494,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImageRecipes")
         )
         input_: capo_imagebuilder.types.list_image_recipes_request.ListImageRecipesRequest = {}
@@ -4603,7 +4603,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImages")
         )
         input_: capo_imagebuilder.types.list_images_request.ListImagesRequest = {}
@@ -4710,7 +4710,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImageScanFindingAggregations")
         )
         input_: capo_imagebuilder.types.list_image_scan_finding_aggregations_request.ListImageScanFindingAggregationsRequest = {}
@@ -4803,7 +4803,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImageScanFindings")
         )
         input_: capo_imagebuilder.types.list_image_scan_findings_request.ListImageScanFindingsRequest = {}
@@ -4902,7 +4902,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInfrastructureConfigurations")
         )
         input_: capo_imagebuilder.types.list_infrastructure_configurations_request.ListInfrastructureConfigurationsRequest = {}
@@ -5005,7 +5005,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLifecycleExecutionResources")
         )
         input_: capo_imagebuilder.types.list_lifecycle_execution_resources_request.ListLifecycleExecutionResourcesRequest = {
@@ -5108,7 +5108,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLifecycleExecutions")
         )
         input_: capo_imagebuilder.types.list_lifecycle_executions_request.ListLifecycleExecutionsRequest = {
@@ -5205,7 +5205,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLifecyclePolicies")
         )
         input_: capo_imagebuilder.types.list_lifecycle_policies_request.ListLifecyclePoliciesRequest = {}
@@ -5290,7 +5290,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_imagebuilder.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -5353,7 +5353,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWaitingWorkflowSteps")
         )
         input_: capo_imagebuilder.types.list_waiting_workflow_steps_request.ListWaitingWorkflowStepsRequest = {}
@@ -5448,7 +5448,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflowBuildVersions")
         )
         input_: capo_imagebuilder.types.list_workflow_build_versions_request.ListWorkflowBuildVersionsRequest = {}
@@ -5547,7 +5547,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflowExecutions")
         )
         input_: capo_imagebuilder.types.list_workflow_executions_request.ListWorkflowExecutionsRequest = {
@@ -5648,7 +5648,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_imagebuilder.types.list_workflows_request.ListWorkflowsRequest = {}
@@ -5753,7 +5753,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflowStepExecutions")
         )
         input_: capo_imagebuilder.types.list_workflow_step_executions_request.ListWorkflowStepExecutionsRequest = {
@@ -5847,7 +5847,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutComponentPolicy")
         )
         input_: capo_imagebuilder.types.put_component_policy_request.PutComponentPolicyRequest = {
@@ -5908,7 +5908,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutContainerRecipePolicy")
         )
         input_: capo_imagebuilder.types.put_container_recipe_policy_request.PutContainerRecipePolicyRequest = {
@@ -5969,7 +5969,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutImagePolicy")
         )
         input_: capo_imagebuilder.types.put_image_policy_request.PutImagePolicyRequest = {
@@ -6030,7 +6030,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutImageRecipePolicy")
         )
         input_: capo_imagebuilder.types.put_image_recipe_policy_request.PutImageRecipePolicyRequest = {
@@ -6093,7 +6093,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RetryImage")
         )
         input_: capo_imagebuilder.types.retry_image_request.RetryImageRequest = {
@@ -6168,7 +6168,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendWorkflowStepAction")
         )
         input_: capo_imagebuilder.types.send_workflow_step_action_request.SendWorkflowStepActionRequest = {
@@ -6240,7 +6240,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartImagePipelineExecution")
         )
         input_: capo_imagebuilder.types.start_image_pipeline_execution_request.StartImagePipelineExecutionRequest = {
@@ -6326,7 +6326,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartResourceStateUpdate")
         )
         input_: capo_imagebuilder.types.start_resource_state_update_request.StartResourceStateUpdateRequest = {
@@ -6393,7 +6393,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_imagebuilder.types.tag_resource_request.TagResourceRequest = {
@@ -6449,7 +6449,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_imagebuilder.types.untag_resource_request.UntagResourceRequest = {
@@ -6519,7 +6519,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDistributionConfiguration")
         )
         input_: capo_imagebuilder.types.update_distribution_configuration_request.UpdateDistributionConfigurationRequest = {
@@ -6637,7 +6637,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateImagePipeline")
         )
         input_: capo_imagebuilder.types.update_image_pipeline_request.UpdateImagePipelineRequest = {
@@ -6779,7 +6779,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInfrastructureConfiguration")
         )
         input_: capo_imagebuilder.types.update_infrastructure_configuration_request.UpdateInfrastructureConfigurationRequest = {
@@ -6890,7 +6890,7 @@ class imagebuilderClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLifecyclePolicy")
         )
         input_: capo_imagebuilder.types.update_lifecycle_policy_request.UpdateLifecyclePolicyRequest = {

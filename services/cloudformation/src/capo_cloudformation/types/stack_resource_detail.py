@@ -59,7 +59,7 @@ class StackResourceDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackResourceDetail:
+def _deserialize_query(el: Element) -> StackResourceDetail:
     out: StackResourceDetail = {}  # type: ignore[typeddict-item]
     child_stack_name = el.find("StackName")
     if child_stack_name is not None:
@@ -81,7 +81,7 @@ def deserialize_query(el: Element) -> StackResourceDetail:
         import capo_cloudformation.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_cloudformation.types.timestamp.deserialize_query(
+            capo_cloudformation.types.timestamp._deserialize_query(
                 child_last_updated_timestamp
             )
         )
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> StackResourceDetail:
         import capo_cloudformation.types.resource_status
 
         out["resource_status"] = (
-            capo_cloudformation.types.resource_status.deserialize_query(
+            capo_cloudformation.types.resource_status._deserialize_query(
                 child_resource_status
             )
         )
@@ -108,7 +108,7 @@ def deserialize_query(el: Element) -> StackResourceDetail:
         import capo_cloudformation.types.stack_resource_drift_information
 
         out["drift_information"] = (
-            capo_cloudformation.types.stack_resource_drift_information.deserialize_query(
+            capo_cloudformation.types.stack_resource_drift_information._deserialize_query(
                 child_drift_information
             )
         )
@@ -116,7 +116,7 @@ def deserialize_query(el: Element) -> StackResourceDetail:
     if child_module_info is not None:
         import capo_cloudformation.types.module_info
 
-        out["module_info"] = capo_cloudformation.types.module_info.deserialize_query(
+        out["module_info"] = capo_cloudformation.types.module_info._deserialize_query(
             child_module_info
         )
     return out

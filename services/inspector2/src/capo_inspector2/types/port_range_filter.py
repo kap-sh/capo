@@ -16,7 +16,7 @@ class PortRangeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortRangeFilter) -> dict:
+def _serialize_json(value: PortRangeFilter) -> dict:
     out: dict = {}
     if "begin_inclusive" in value:
         out["beginInclusive"] = value["begin_inclusive"]
@@ -25,7 +25,7 @@ def serialize_json(value: PortRangeFilter) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PortRangeFilter:
+def _deserialize_json(data: dict) -> PortRangeFilter:
     out: PortRangeFilter = {}  # type: ignore[typeddict-item]
     if data.get("beginInclusive") is not None:
         out["begin_inclusive"] = data["beginInclusive"]

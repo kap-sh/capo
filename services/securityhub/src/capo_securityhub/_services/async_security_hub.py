@@ -541,7 +541,7 @@ class AsyncSecurityHubClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSecurityHubClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -625,7 +625,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptAdministratorInvitation")
         )
         input_: capo_securityhub.types.accept_administrator_invitation_request.AcceptAdministratorInvitationRequest = {}
@@ -683,7 +683,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptInvitation")
         )
         input_: capo_securityhub.types.accept_invitation_request.AcceptInvitationRequest = {}
@@ -743,7 +743,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteAutomationRules")
         )
         input_: capo_securityhub.types.batch_delete_automation_rules_request.BatchDeleteAutomationRulesRequest = {}
@@ -801,7 +801,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDisableStandards")
         )
         input_: capo_securityhub.types.batch_disable_standards_request.BatchDisableStandardsRequest = {}
@@ -859,7 +859,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchEnableStandards")
         )
         input_: capo_securityhub.types.batch_enable_standards_request.BatchEnableStandardsRequest = {}
@@ -918,7 +918,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetAutomationRules")
         )
         input_: capo_securityhub.types.batch_get_automation_rules_request.BatchGetAutomationRulesRequest = {}
@@ -977,7 +977,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetConfigurationPolicyAssociations"),
         )
@@ -1037,7 +1037,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetSecurityControls")
         )
         input_: capo_securityhub.types.batch_get_security_controls_request.BatchGetSecurityControlsRequest = {}
@@ -1088,7 +1088,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetStandardsControlAssociations")
         )
         input_: capo_securityhub.types.batch_get_standards_control_associations_request.BatchGetStandardsControlAssociationsRequest = {}
@@ -1147,7 +1147,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchImportFindings")
         )
         input_: capo_securityhub.types.batch_import_findings_request.BatchImportFindingsRequest = {}
@@ -1205,7 +1205,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateAutomationRules")
         )
         input_: capo_securityhub.types.batch_update_automation_rules_request.BatchUpdateAutomationRulesRequest = {}
@@ -1291,7 +1291,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateFindings")
         )
         input_: capo_securityhub.types.batch_update_findings_request.BatchUpdateFindingsRequest = {}
@@ -1373,7 +1373,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateFindingsV2")
         )
         input_: capo_securityhub.types.batch_update_findings_v2_request.BatchUpdateFindingsV2Request = {}
@@ -1439,7 +1439,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchUpdateStandardsControlAssociations"),
         )
@@ -1501,7 +1501,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelExportJobV2")
         )
         input_: capo_securityhub.types.cancel_export_job_v2_request.CancelExportJobV2Request = {
@@ -1563,7 +1563,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateActionTarget")
         )
         input_: capo_securityhub.types.create_action_target_request.CreateActionTargetRequest = {}
@@ -1631,7 +1631,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAggregatorV2")
         )
         input_: capo_securityhub.types.create_aggregator_v2_request.CreateAggregatorV2Request = {}
@@ -1716,7 +1716,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAutomationRule")
         )
         input_: capo_securityhub.types.create_automation_rule_request.CreateAutomationRuleRequest = {}
@@ -1807,7 +1807,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAutomationRuleV2")
         )
         input_: capo_securityhub.types.create_automation_rule_v2_request.CreateAutomationRuleV2Request = {}
@@ -1887,7 +1887,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfigurationPolicy")
         )
         input_: capo_securityhub.types.create_configuration_policy_request.CreateConfigurationPolicyRequest = {}
@@ -1966,7 +1966,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnector")
         )
         input_: capo_securityhub.types.create_connector_request.CreateConnectorRequest = {}
@@ -2047,7 +2047,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnectorV2")
         )
         input_: capo_securityhub.types.create_connector_v2_request.CreateConnectorV2Request = {}
@@ -2118,7 +2118,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFindingAggregator")
         )
         input_: capo_securityhub.types.create_finding_aggregator_request.CreateFindingAggregatorRequest = {}
@@ -2184,7 +2184,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInsight")
         )
         input_: capo_securityhub.types.create_insight_request.CreateInsightRequest = {}
@@ -2247,7 +2247,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMembers")
         )
         input_: capo_securityhub.types.create_members_request.CreateMembersRequest = {}
@@ -2340,7 +2340,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProviderDeployment")
         )
         input_: capo_securityhub.types.create_provider_deployment_request.CreateProviderDeploymentRequest = {}
@@ -2443,7 +2443,7 @@ class AsyncSecurityHubClient:
             import capo_securityhub.types.create_provider_tenant_request
 
             return (
-                capo_securityhub.types.create_provider_tenant_request.redact_sensitive(
+                capo_securityhub.types.create_provider_tenant_request._redact_sensitive(
                     input_
                 )
             )
@@ -2453,13 +2453,11 @@ class AsyncSecurityHubClient:
         ) -> dict[str, Any]:
             import capo_securityhub.types.create_provider_tenant_response
 
-            return (
-                capo_securityhub.types.create_provider_tenant_response.redact_sensitive(
-                    output
-                )
+            return capo_securityhub.types.create_provider_tenant_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProviderTenant",
@@ -2540,7 +2538,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTicketV2")
         )
         input_: capo_securityhub.types.create_ticket_v2_request.CreateTicketV2Request = {}
@@ -2606,7 +2604,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeclineInvitations")
         )
         input_: capo_securityhub.types.decline_invitations_request.DeclineInvitationsRequest = {}
@@ -2661,7 +2659,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteActionTarget")
         )
         input_: capo_securityhub.types.delete_action_target_request.DeleteActionTargetRequest = {
@@ -2712,7 +2710,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAggregatorV2")
         )
         input_: capo_securityhub.types.delete_aggregator_v2_request.DeleteAggregatorV2Request = {
@@ -2763,7 +2761,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAutomationRuleV2")
         )
         input_: capo_securityhub.types.delete_automation_rule_v2_request.DeleteAutomationRuleV2Request = {
@@ -2821,7 +2819,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationPolicy")
         )
         input_: capo_securityhub.types.delete_configuration_policy_request.DeleteConfigurationPolicyRequest = {
@@ -2879,7 +2877,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_securityhub.types.delete_connector_request.DeleteConnectorRequest = {
@@ -2932,7 +2930,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectorV2")
         )
         input_: capo_securityhub.types.delete_connector_v2_request.DeleteConnectorV2Request = {
@@ -2989,7 +2987,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFindingAggregator")
         )
         input_: capo_securityhub.types.delete_finding_aggregator_request.DeleteFindingAggregatorRequest = {
@@ -3045,7 +3043,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInsight")
         )
         input_: capo_securityhub.types.delete_insight_request.DeleteInsightRequest = {
@@ -3103,7 +3101,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInvitations")
         )
         input_: capo_securityhub.types.delete_invitations_request.DeleteInvitationsRequest = {}
@@ -3161,7 +3159,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMembers")
         )
         input_: capo_securityhub.types.delete_members_request.DeleteMembersRequest = {}
@@ -3222,7 +3220,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProviderDeployment")
         )
         input_: capo_securityhub.types.delete_provider_deployment_request.DeleteProviderDeploymentRequest = {
@@ -3286,7 +3284,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProviderTenant")
         )
         input_: capo_securityhub.types.delete_provider_tenant_request.DeleteProviderTenantRequest = {
@@ -3348,7 +3346,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeActionTargets")
         )
         input_: capo_securityhub.types.describe_action_targets_request.DescribeActionTargetsRequest = {}
@@ -3434,7 +3432,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHub")
         )
         input_: capo_securityhub.types.describe_hub_request.DescribeHubRequest = {}
@@ -3483,7 +3481,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrganizationConfiguration")
         )
         input_: capo_securityhub.types.describe_organization_configuration_request.DescribeOrganizationConfigurationRequest = {}
@@ -3542,7 +3540,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProducts")
         )
         input_: capo_securityhub.types.describe_products_request.DescribeProductsRequest = {}
@@ -3624,7 +3622,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProductsV2")
         )
         input_: capo_securityhub.types.describe_products_v2_request.DescribeProductsV2Request = {}
@@ -3691,7 +3689,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecurityHubV2")
         )
         input_: capo_securityhub.types.describe_security_hub_v2_request.DescribeSecurityHubV2Request = {}
@@ -3757,7 +3755,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStandards")
         )
         input_: capo_securityhub.types.describe_standards_request.DescribeStandardsRequest = {}
@@ -3840,7 +3838,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStandardsControls")
         )
         input_: capo_securityhub.types.describe_standards_controls_request.DescribeStandardsControlsRequest = {
@@ -3924,7 +3922,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableImportFindingsForProduct")
         )
         input_: capo_securityhub.types.disable_import_findings_for_product_request.DisableImportFindingsForProductRequest = {
@@ -3986,7 +3984,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableOrganizationAdminAccount")
         )
         input_: capo_securityhub.types.disable_organization_admin_account_request.DisableOrganizationAdminAccountRequest = {}
@@ -4038,7 +4036,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableSecurityHub")
         )
         input_: capo_securityhub.types.disable_security_hub_request.DisableSecurityHubRequest = {}
@@ -4086,7 +4084,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableSecurityHubFeatureV2")
         )
         input_: capo_securityhub.types.disable_security_hub_feature_v2_request.DisableSecurityHubFeatureV2Request = {
@@ -4129,7 +4127,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableSecurityHubV2")
         )
         input_: capo_securityhub.types.disable_security_hub_v2_request.DisableSecurityHubV2Request = {}
@@ -4177,7 +4175,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFromAdministratorAccount")
         )
         input_: capo_securityhub.types.disassociate_from_administrator_account_request.DisassociateFromAdministratorAccountRequest = {}
@@ -4219,7 +4217,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFromMasterAccount")
         )
         input_: capo_securityhub.types.disassociate_from_master_account_request.DisassociateFromMasterAccountRequest = {}
@@ -4276,7 +4274,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMembers")
         )
         input_: capo_securityhub.types.disassociate_members_request.DisassociateMembersRequest = {}
@@ -4334,7 +4332,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableImportFindingsForProduct")
         )
         input_: capo_securityhub.types.enable_import_findings_for_product_request.EnableImportFindingsForProductRequest = {}
@@ -4396,7 +4394,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableOrganizationAdminAccount")
         )
         input_: capo_securityhub.types.enable_organization_admin_account_request.EnableOrganizationAdminAccountRequest = {}
@@ -4464,7 +4462,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableSecurityHub")
         )
         input_: capo_securityhub.types.enable_security_hub_request.EnableSecurityHubRequest = {}
@@ -4518,7 +4516,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableSecurityHubFeatureV2")
         )
         input_: capo_securityhub.types.enable_security_hub_feature_v2_request.EnableSecurityHubFeatureV2Request = {
@@ -4572,7 +4570,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableSecurityHubV2")
         )
         input_: capo_securityhub.types.enable_security_hub_v2_request.EnableSecurityHubV2Request = {}
@@ -4625,7 +4623,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateRecommendedPolicyV2")
         )
         input_: capo_securityhub.types.generate_recommended_policy_v2_request.GenerateRecommendedPolicyV2Request = {
@@ -4669,7 +4667,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAdministratorAccount")
         )
         input_: capo_securityhub.types.get_administrator_account_request.GetAdministratorAccountRequest = {}
@@ -4718,7 +4716,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAggregatorV2")
         )
         input_: capo_securityhub.types.get_aggregator_v2_request.GetAggregatorV2Request = {
@@ -4769,7 +4767,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAutomationRuleV2")
         )
         input_: capo_securityhub.types.get_automation_rule_v2_request.GetAutomationRuleV2Request = {
@@ -4826,7 +4824,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfigurationPolicy")
         )
         input_: capo_securityhub.types.get_configuration_policy_request.GetConfigurationPolicyRequest = {
@@ -4883,7 +4881,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfigurationPolicyAssociation")
         )
         input_: capo_securityhub.types.get_configuration_policy_association_request.GetConfigurationPolicyAssociationRequest = {}
@@ -4941,7 +4939,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnector")
         )
         input_: capo_securityhub.types.get_connector_request.GetConnectorRequest = {
@@ -4992,7 +4990,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectorV2")
         )
         input_: capo_securityhub.types.get_connector_v2_request.GetConnectorV2Request = {
@@ -5057,7 +5055,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnabledStandards")
         )
         input_: capo_securityhub.types.get_enabled_standards_request.GetEnabledStandardsRequest = {}
@@ -5153,7 +5151,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExportJobV2")
         )
         input_: capo_securityhub.types.get_export_job_v2_request.GetExportJobV2Request = {
@@ -5210,7 +5208,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingAggregator")
         )
         input_: capo_securityhub.types.get_finding_aggregator_request.GetFindingAggregatorRequest = {
@@ -5270,7 +5268,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingHistory")
         )
         input_: capo_securityhub.types.get_finding_history_request.GetFindingHistoryRequest = {}
@@ -5373,7 +5371,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindings")
         )
         input_: capo_securityhub.types.get_findings_request.GetFindingsRequest = {}
@@ -5473,7 +5471,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingStatisticsV2")
         )
         input_: capo_securityhub.types.get_finding_statistics_v2_request.GetFindingStatisticsV2Request = {}
@@ -5538,7 +5536,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingsTrendsV2")
         )
         input_: capo_securityhub.types.get_findings_trends_v2_request.GetFindingsTrendsV2Request = {}
@@ -5640,7 +5638,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingsV2")
         )
         input_: capo_securityhub.types.get_findings_v2_request.GetFindingsV2Request = {}
@@ -5738,7 +5736,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInsightResults")
         )
         input_: capo_securityhub.types.get_insight_results_request.GetInsightResultsRequest = {
@@ -5798,7 +5796,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInsights")
         )
         input_: capo_securityhub.types.get_insights_request.GetInsightsRequest = {}
@@ -5877,7 +5875,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvitationsCount")
         )
         input_: capo_securityhub.types.get_invitations_count_request.GetInvitationsCountRequest = {}
@@ -5919,7 +5917,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMasterAccount")
         )
         input_: capo_securityhub.types.get_master_account_request.GetMasterAccountRequest = {}
@@ -5969,7 +5967,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMembers")
         )
         input_: capo_securityhub.types.get_members_request.GetMembersRequest = {}
@@ -6025,7 +6023,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProviderDeployment")
         )
         input_: capo_securityhub.types.get_provider_deployment_request.GetProviderDeploymentRequest = {
@@ -6089,11 +6087,13 @@ class AsyncSecurityHubClient:
         ) -> dict[str, Any]:
             import capo_securityhub.types.get_provider_tenant_response
 
-            return capo_securityhub.types.get_provider_tenant_response.redact_sensitive(
-                output
+            return (
+                capo_securityhub.types.get_provider_tenant_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProviderTenant", redact_output=_redact_output),
         )
@@ -6149,7 +6149,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecommendedPolicyV2")
         )
         input_: capo_securityhub.types.get_recommended_policy_v2_request.GetRecommendedPolicyV2Request = {
@@ -6249,7 +6249,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRemediationsV2")
         )
         input_: capo_securityhub.types.get_remediations_v2_request.GetRemediationsV2Request = {}
@@ -6366,7 +6366,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcesStatisticsV2")
         )
         input_: capo_securityhub.types.get_resources_statistics_v2_request.GetResourcesStatisticsV2Request = {}
@@ -6431,7 +6431,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcesTrendsV2")
         )
         input_: capo_securityhub.types.get_resources_trends_v2_request.GetResourcesTrendsV2Request = {}
@@ -6536,7 +6536,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcesV2")
         )
         input_: capo_securityhub.types.get_resources_v2_request.GetResourcesV2Request = {}
@@ -6636,7 +6636,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSecurityControlDefinition")
         )
         input_: capo_securityhub.types.get_security_control_definition_request.GetSecurityControlDefinitionRequest = {}
@@ -6715,7 +6715,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSoftwareResourcesV2")
         )
         input_: capo_securityhub.types.get_software_resources_v2_request.GetSoftwareResourcesV2Request = {}
@@ -6840,7 +6840,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSoftwareStatisticsV2")
         )
         input_: capo_securityhub.types.get_software_statistics_v2_request.GetSoftwareStatisticsV2Request = {}
@@ -6913,7 +6913,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSoftwareV2")
         )
         input_: capo_securityhub.types.get_software_v2_request.GetSoftwareV2Request = {}
@@ -7013,7 +7013,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InviteMembers")
         )
         input_: capo_securityhub.types.invite_members_request.InviteMembersRequest = {}
@@ -7068,7 +7068,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAggregatorsV2")
         )
         input_: capo_securityhub.types.list_aggregators_v2_request.ListAggregatorsV2Request = {}
@@ -7150,7 +7150,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutomationRules")
         )
         input_: capo_securityhub.types.list_automation_rules_request.ListAutomationRulesRequest = {}
@@ -7204,7 +7204,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutomationRulesV2")
         )
         input_: capo_securityhub.types.list_automation_rules_v2_request.ListAutomationRulesV2Request = {}
@@ -7264,7 +7264,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationPolicies")
         )
         input_: capo_securityhub.types.list_configuration_policies_request.ListConfigurationPoliciesRequest = {}
@@ -7350,7 +7350,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationPolicyAssociations")
         )
         input_: capo_securityhub.types.list_configuration_policy_associations_request.ListConfigurationPolicyAssociationsRequest = {}
@@ -7454,7 +7454,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectors")
         )
         input_: capo_securityhub.types.list_connectors_request.ListConnectorsRequest = {}
@@ -7527,7 +7527,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectorsV2")
         )
         input_: capo_securityhub.types.list_connectors_v2_request.ListConnectorsV2Request = {}
@@ -7591,7 +7591,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnabledProductsForImport")
         )
         input_: capo_securityhub.types.list_enabled_products_for_import_request.ListEnabledProductsForImportRequest = {}
@@ -7680,7 +7680,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExportJobsV2")
         )
         input_: capo_securityhub.types.list_export_jobs_v2_request.ListExportJobsV2Request = {}
@@ -7772,7 +7772,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExposuresByRemediationV2")
         )
         input_: capo_securityhub.types.list_exposures_by_remediation_v2_request.ListExposuresByRemediationV2Request = {}
@@ -7860,7 +7860,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindingAggregators")
         )
         input_: capo_securityhub.types.list_finding_aggregators_request.ListFindingAggregatorsRequest = {}
@@ -7944,7 +7944,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFreeTrialStatusesV2")
         )
         input_: capo_securityhub.types.list_free_trial_statuses_v2_request.ListFreeTrialStatusesV2Request = {}
@@ -8033,7 +8033,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvitations")
         )
         input_: capo_securityhub.types.list_invitations_request.ListInvitationsRequest = {}
@@ -8114,7 +8114,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMembers")
         )
         input_: capo_securityhub.types.list_members_request.ListMembersRequest = {}
@@ -8207,7 +8207,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationAdminAccounts")
         )
         input_: capo_securityhub.types.list_organization_admin_accounts_request.ListOrganizationAdminAccountsRequest = {}
@@ -8300,7 +8300,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProviderDeployments")
         )
         input_: capo_securityhub.types.list_provider_deployments_request.ListProviderDeploymentsRequest = {}
@@ -8389,7 +8389,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProviderTenants")
         )
         input_: capo_securityhub.types.list_provider_tenants_request.ListProviderTenantsRequest = {}
@@ -8490,7 +8490,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityControlDefinitions")
         )
         input_: capo_securityhub.types.list_security_control_definitions_request.ListSecurityControlDefinitionsRequest = {}
@@ -8581,7 +8581,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStandardsControlAssociations")
         )
         input_: capo_securityhub.types.list_standards_control_associations_request.ListStandardsControlAssociationsRequest = {}
@@ -8667,7 +8667,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_securityhub.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -8748,13 +8748,11 @@ class AsyncSecurityHubClient:
         ) -> dict[str, Any]:
             import capo_securityhub.types.put_provider_parameters_request
 
-            return (
-                capo_securityhub.types.put_provider_parameters_request.redact_sensitive(
-                    input_
-                )
+            return capo_securityhub.types.put_provider_parameters_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutProviderParameters", redact_input=_redact_input),
         )
@@ -8823,7 +8821,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterConnectorV2")
         )
         input_: capo_securityhub.types.register_connector_v2_request.RegisterConnectorV2Request = {}
@@ -8886,7 +8884,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartConfigurationPolicyAssociation")
         )
         input_: capo_securityhub.types.start_configuration_policy_association_request.StartConfigurationPolicyAssociationRequest = {}
@@ -8949,7 +8947,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartConfigurationPolicyDisassociation")
         )
         input_: capo_securityhub.types.start_configuration_policy_disassociation_request.StartConfigurationPolicyDisassociationRequest = {}
@@ -9028,7 +9026,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartExportJobV2")
         )
         input_: capo_securityhub.types.start_export_job_v2_request.StartExportJobV2Request = {}
@@ -9098,7 +9096,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartProviderDeployment")
         )
         input_: capo_securityhub.types.start_provider_deployment_request.StartProviderDeploymentRequest = {
@@ -9157,7 +9155,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_securityhub.types.tag_resource_request.TagResourceRequest = {
@@ -9215,7 +9213,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_securityhub.types.untag_resource_request.UntagResourceRequest = {
@@ -9278,7 +9276,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateActionTarget")
         )
         input_: capo_securityhub.types.update_action_target_request.UpdateActionTargetRequest = {
@@ -9341,7 +9339,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAggregatorV2")
         )
         input_: capo_securityhub.types.update_aggregator_v2_request.UpdateAggregatorV2Request = {
@@ -9418,7 +9416,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAutomationRuleV2")
         )
         input_: capo_securityhub.types.update_automation_rule_v2_request.UpdateAutomationRuleV2Request = {
@@ -9500,7 +9498,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfigurationPolicy")
         )
         input_: capo_securityhub.types.update_configuration_policy_request.UpdateConfigurationPolicyRequest = {
@@ -9574,7 +9572,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnector")
         )
         input_: capo_securityhub.types.update_connector_request.UpdateConnectorRequest = {
@@ -9639,7 +9637,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectorV2")
         )
         input_: capo_securityhub.types.update_connector_v2_request.UpdateConnectorV2Request = {
@@ -9708,7 +9706,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFindingAggregator")
         )
         input_: capo_securityhub.types.update_finding_aggregator_request.UpdateFindingAggregatorRequest = {}
@@ -9770,7 +9768,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFindings")
         )
         input_: capo_securityhub.types.update_findings_request.UpdateFindingsRequest = {}
@@ -9840,7 +9838,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInsight")
         )
         input_: capo_securityhub.types.update_insight_request.UpdateInsightRequest = {
@@ -9911,7 +9909,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOrganizationConfiguration")
         )
         input_: capo_securityhub.types.update_organization_configuration_request.UpdateOrganizationConfigurationRequest = {}
@@ -10000,7 +9998,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProviderDeployment")
         )
         input_: capo_securityhub.types.update_provider_deployment_request.UpdateProviderDeploymentRequest = {
@@ -10089,13 +10087,11 @@ class AsyncSecurityHubClient:
         ) -> dict[str, Any]:
             import capo_securityhub.types.update_provider_tenant_response
 
-            return (
-                capo_securityhub.types.update_provider_tenant_response.redact_sensitive(
-                    output
-                )
+            return capo_securityhub.types.update_provider_tenant_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateProviderTenant", redact_output=_redact_output),
         )
@@ -10169,7 +10165,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecurityControl")
         )
         input_: capo_securityhub.types.update_security_control_request.UpdateSecurityControlRequest = {}
@@ -10234,7 +10230,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecurityHubConfiguration")
         )
         input_: capo_securityhub.types.update_security_hub_configuration_request.UpdateSecurityHubConfigurationRequest = {}
@@ -10289,7 +10285,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecurityHubV2")
         )
         input_: capo_securityhub.types.update_security_hub_v2_request.UpdateSecurityHubV2Request = {}
@@ -10353,7 +10349,7 @@ class AsyncSecurityHubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStandardsControl")
         )
         input_: capo_securityhub.types.update_standards_control_request.UpdateStandardsControlRequest = {

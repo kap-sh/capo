@@ -11,14 +11,14 @@ ErrorMessages: TypeAlias = list["capo_route_53.types.error_message.ErrorMessage"
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ErrorMessages:
+def _deserialize_xml(el: Element) -> ErrorMessages:
     out: ErrorMessages = []
     for child in el.findall("Message"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> ErrorMessages:
+def _deserialize_xml_flat(parent: Element, tag: str) -> ErrorMessages:
     out: ErrorMessages = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

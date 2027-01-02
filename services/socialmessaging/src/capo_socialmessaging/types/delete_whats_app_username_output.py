@@ -8,6 +8,6 @@ class DeleteWhatsAppUsernameOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWhatsAppUsernameOutput:
+def _deserialize_json(data: dict) -> DeleteWhatsAppUsernameOutput:
     out: DeleteWhatsAppUsernameOutput = {}  # type: ignore[typeddict-item]
     return out

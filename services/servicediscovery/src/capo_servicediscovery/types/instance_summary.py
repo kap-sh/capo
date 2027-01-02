@@ -22,7 +22,7 @@ class InstanceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceSummary:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceSummary:
     out: InstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceSummary:
         import capo_servicediscovery.types.attributes
 
         out["attributes"] = (
-            capo_servicediscovery.types.attributes.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.attributes._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )
@@ -40,14 +40,14 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InstanceSummary:
+def _deserialize_cbor(data: dict) -> InstanceSummary:
     out: InstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Attributes") is not None:
         import capo_servicediscovery.types.attributes
 
-        out["attributes"] = capo_servicediscovery.types.attributes.deserialize_cbor(
+        out["attributes"] = capo_servicediscovery.types.attributes._deserialize_cbor(
             data["Attributes"]
         )
     if data.get("CreatedByAccount") is not None:

@@ -16,26 +16,26 @@ class ScalingTrigger(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingTrigger) -> dict:
+def _serialize_aws_json_1_1(value: ScalingTrigger) -> dict:
     out: dict = {}
     if "cloud_watch_alarm_definition" in value:
         import capo_emr.types.cloud_watch_alarm_definition
 
         out["CloudWatchAlarmDefinition"] = (
-            capo_emr.types.cloud_watch_alarm_definition.serialize_aws_json_1_1(
+            capo_emr.types.cloud_watch_alarm_definition._serialize_aws_json_1_1(
                 value["cloud_watch_alarm_definition"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScalingTrigger:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingTrigger:
     out: ScalingTrigger = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchAlarmDefinition") is not None:
         import capo_emr.types.cloud_watch_alarm_definition
 
         out["cloud_watch_alarm_definition"] = (
-            capo_emr.types.cloud_watch_alarm_definition.deserialize_aws_json_1_1(
+            capo_emr.types.cloud_watch_alarm_definition._deserialize_aws_json_1_1(
                 data["CloudWatchAlarmDefinition"]
             )
         )

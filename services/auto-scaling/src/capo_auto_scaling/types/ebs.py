@@ -48,7 +48,7 @@ class Ebs(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Ebs, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Ebs, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "snapshot_id" in value:
         pairs.append((f"{key_prefix}SnapshotId", str(value["snapshot_id"])))
@@ -73,7 +73,7 @@ def serialize_query(value: Ebs, pairs: list[tuple[str, str]], prefix: str) -> No
         pairs.append((f"{key_prefix}Throughput", str(value["throughput"])))
 
 
-def deserialize_query(el: Element) -> Ebs:
+def _deserialize_query(el: Element) -> Ebs:
     out: Ebs = {}  # type: ignore[typeddict-item]
     child_snapshot_id = el.find("SnapshotId")
     if child_snapshot_id is not None:

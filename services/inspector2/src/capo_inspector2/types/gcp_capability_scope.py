@@ -24,12 +24,12 @@ class GcpCapabilityScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GcpCapabilityScope:
+def _deserialize_json(data: dict) -> GcpCapabilityScope:
     out: GcpCapabilityScope = {}  # type: ignore[typeddict-item]
     if data.get("scopeType") is not None:
         import capo_inspector2.types.scope_type
 
-        out["scope_type"] = capo_inspector2.types.scope_type.deserialize_json(
+        out["scope_type"] = capo_inspector2.types.scope_type._deserialize_json(
             data["scopeType"]
         )
     else:
@@ -42,14 +42,16 @@ def deserialize_json(data: dict) -> GcpCapabilityScope:
         import capo_inspector2.types.gcp_scope_value_list
 
         out["scope_values"] = (
-            capo_inspector2.types.gcp_scope_value_list.deserialize_json(
+            capo_inspector2.types.gcp_scope_value_list._deserialize_json(
                 data["scopeValues"]
             )
         )
     if data.get("state") is not None:
         import capo_inspector2.types.scope_state
 
-        out["state"] = capo_inspector2.types.scope_state.deserialize_json(data["state"])
+        out["state"] = capo_inspector2.types.scope_state._deserialize_json(
+            data["state"]
+        )
     if data.get("stateReason") is not None:
         out["state_reason"] = data["stateReason"]
     return out

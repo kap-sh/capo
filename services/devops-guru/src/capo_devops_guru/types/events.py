@@ -9,12 +9,12 @@ Events: TypeAlias = list["capo_devops_guru.types.event.Event"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Events:
+def _deserialize_json(data: list) -> Events:
     import capo_devops_guru.types.event
 
     out: Events = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_guru.types.event.deserialize_json(item))
+        out.append(capo_devops_guru.types.event._deserialize_json(item))
     return out

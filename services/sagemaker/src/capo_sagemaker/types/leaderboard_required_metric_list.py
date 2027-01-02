@@ -11,20 +11,20 @@ LeaderboardRequiredMetricList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LeaderboardRequiredMetricList) -> list:
+def _serialize_aws_json_1_1(value: LeaderboardRequiredMetricList) -> list:
     import capo_sagemaker.types.leaderboard_required_metric
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.leaderboard_required_metric.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_required_metric._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> LeaderboardRequiredMetricList:
+def _deserialize_aws_json_1_1(data: list) -> LeaderboardRequiredMetricList:
     import capo_sagemaker.types.leaderboard_required_metric
 
     out: LeaderboardRequiredMetricList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> LeaderboardRequiredMetricList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.leaderboard_required_metric.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_required_metric._deserialize_aws_json_1_1(
                 item
             )
         )

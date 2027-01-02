@@ -11,12 +11,12 @@ DataLakeDatasetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataLakeDatasetList:
+def _deserialize_json(data: list) -> DataLakeDatasetList:
     import capo_supplychain.types.data_lake_dataset
 
     out: DataLakeDatasetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_supplychain.types.data_lake_dataset.deserialize_json(item))
+        out.append(capo_supplychain.types.data_lake_dataset._deserialize_json(item))
     return out

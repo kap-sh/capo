@@ -17,7 +17,7 @@ class ResponseResourceMetricKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResponseResourceMetricKey:
+def _deserialize_aws_json_1_1(data: dict) -> ResponseResourceMetricKey:
     out: ResponseResourceMetricKey = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         out["metric"] = data["Metric"]
@@ -26,14 +26,14 @@ def deserialize_aws_json_1_1(data: dict) -> ResponseResourceMetricKey:
     if data.get("Dimensions") is not None:
         import capo_pi.types.dimension_map
 
-        out["dimensions"] = capo_pi.types.dimension_map.deserialize_aws_json_1_1(
+        out["dimensions"] = capo_pi.types.dimension_map._deserialize_aws_json_1_1(
             data["Dimensions"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResponseResourceMetricKey:
+def _deserialize_cbor(data: dict) -> ResponseResourceMetricKey:
     out: ResponseResourceMetricKey = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         out["metric"] = data["Metric"]
@@ -42,7 +42,7 @@ def deserialize_cbor(data: dict) -> ResponseResourceMetricKey:
     if data.get("Dimensions") is not None:
         import capo_pi.types.dimension_map
 
-        out["dimensions"] = capo_pi.types.dimension_map.deserialize_cbor(
+        out["dimensions"] = capo_pi.types.dimension_map._deserialize_cbor(
             data["Dimensions"]
         )
     return out

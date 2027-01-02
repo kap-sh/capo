@@ -16,13 +16,13 @@ class UpdateSourceEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSourceEndpointResponse:
+def _deserialize_json(data: dict) -> UpdateSourceEndpointResponse:
     out: UpdateSourceEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceEndpoint") is not None:
         import capo_mediaconnect.types.source_endpoint
 
         out["source_endpoint"] = (
-            capo_mediaconnect.types.source_endpoint.deserialize_json(
+            capo_mediaconnect.types.source_endpoint._deserialize_json(
                 data["sourceEndpoint"]
             )
         )

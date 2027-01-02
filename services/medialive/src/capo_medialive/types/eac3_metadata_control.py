@@ -10,9 +10,9 @@ Eac3MetadataControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3MetadataControl) -> str:
+def _serialize_json(value: Eac3MetadataControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3MetadataControl:
+def _deserialize_json(data: str) -> Eac3MetadataControl:
     return cast(Eac3MetadataControl, data)

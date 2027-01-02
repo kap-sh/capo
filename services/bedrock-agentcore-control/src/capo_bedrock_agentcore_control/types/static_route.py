@@ -22,7 +22,7 @@ class StaticRoute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticRoute) -> dict:
+def _serialize_json(value: StaticRoute) -> dict:
     out: dict = {}
     out["targetName"] = value["target_name"]
     if "model" in value:
@@ -30,13 +30,13 @@ def serialize_json(value: StaticRoute) -> dict:
     if "fallback" in value:
         import capo_bedrock_agentcore_control.types.fallback
 
-        out["fallback"] = capo_bedrock_agentcore_control.types.fallback.serialize_json(
+        out["fallback"] = capo_bedrock_agentcore_control.types.fallback._serialize_json(
             value["fallback"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> StaticRoute:
+def _deserialize_json(data: dict) -> StaticRoute:
     out: StaticRoute = {}  # type: ignore[typeddict-item]
     if data.get("targetName") is not None:
         out["target_name"] = data["targetName"]
@@ -48,14 +48,14 @@ def deserialize_json(data: dict) -> StaticRoute:
         import capo_bedrock_agentcore_control.types.fallback
 
         out["fallback"] = (
-            capo_bedrock_agentcore_control.types.fallback.deserialize_json(
+            capo_bedrock_agentcore_control.types.fallback._deserialize_json(
                 data["fallback"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StaticRoute) -> dict[str, Any]:
+def _redact_sensitive(value: StaticRoute) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_name" in value:
         out["target_name"] = "*** Sensitive Data Redacted ***"
@@ -63,7 +63,7 @@ def redact_sensitive(value: StaticRoute) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.fallback
 
         out["fallback"] = (
-            capo_bedrock_agentcore_control.types.fallback.redact_sensitive(
+            capo_bedrock_agentcore_control.types.fallback._redact_sensitive(
                 value["fallback"]
             )
         )

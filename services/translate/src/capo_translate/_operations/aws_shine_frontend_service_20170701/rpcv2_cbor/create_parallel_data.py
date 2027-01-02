@@ -38,35 +38,35 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConcurrentModificationException":
-            raise capo_translate.errors.concurrent_modification_exception.ConcurrentModificationException.from_cbor(
+            raise capo_translate.errors.concurrent_modification_exception.ConcurrentModificationException._from_cbor(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_translate.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_translate.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_translate.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_translate.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_translate.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_translate.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_translate.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_translate.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_translate.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_translate.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_translate.errors.too_many_requests_exception.TooManyRequestsException.from_cbor(
+            raise capo_translate.errors.too_many_requests_exception.TooManyRequestsException._from_cbor(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_translate.errors.too_many_tags_exception.TooManyTagsException.from_cbor(
+            raise capo_translate.errors.too_many_tags_exception.TooManyTagsException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -76,7 +76,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_translate.types.create_parallel_data_response.CreateParallelDataResponse:
-    out: capo_translate.types.create_parallel_data_response.CreateParallelDataResponse = capo_translate.types.create_parallel_data_response.deserialize_cbor(
+    out: capo_translate.types.create_parallel_data_response.CreateParallelDataResponse = capo_translate.types.create_parallel_data_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -85,7 +85,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_translate.types.create_parallel_data_response.CreateParallelDataResponse:
-    out: capo_translate.types.create_parallel_data_response.CreateParallelDataResponse = capo_translate.types.create_parallel_data_response.deserialize_cbor(
+    out: capo_translate.types.create_parallel_data_response.CreateParallelDataResponse = capo_translate.types.create_parallel_data_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -140,7 +140,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_translate.types.create_parallel_data_request.serialize_cbor(input_)
+        capo_translate.types.create_parallel_data_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

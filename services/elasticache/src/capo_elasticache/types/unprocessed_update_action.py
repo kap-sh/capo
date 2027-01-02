@@ -24,7 +24,7 @@ class UnprocessedUpdateAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UnprocessedUpdateAction:
+def _deserialize_query(el: Element) -> UnprocessedUpdateAction:
     out: UnprocessedUpdateAction = {}  # type: ignore[typeddict-item]
     child_replication_group_id = el.find("ReplicationGroupId")
     if child_replication_group_id is not None:

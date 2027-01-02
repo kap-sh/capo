@@ -17,14 +17,14 @@ class QueryFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryFilter) -> dict:
+def _serialize_json(value: QueryFilter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "values" in value:
         import capo_rum.types.query_filter_value_list
 
-        out["Values"] = capo_rum.types.query_filter_value_list.serialize_json(
+        out["Values"] = capo_rum.types.query_filter_value_list._serialize_json(
             value["values"]
         )
     return out

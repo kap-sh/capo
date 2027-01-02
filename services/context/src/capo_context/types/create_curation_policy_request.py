@@ -31,7 +31,7 @@ class CreateCurationPolicyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCurationPolicyRequest) -> dict:
+def _serialize_cbor(value: CreateCurationPolicyRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -44,5 +44,5 @@ def serialize_cbor(value: CreateCurationPolicyRequest) -> dict:
     if "tags" in value:
         import capo_context.types.tag_map
 
-        out["tags"] = capo_context.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_context.types.tag_map._serialize_cbor(value["tags"])
     return out

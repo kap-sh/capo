@@ -18,7 +18,7 @@ class AwsEventSchemasRegistryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEventSchemasRegistryDetails) -> dict:
+def _serialize_json(value: AwsEventSchemasRegistryDetails) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsEventSchemasRegistryDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEventSchemasRegistryDetails:
+def _deserialize_json(data: dict) -> AwsEventSchemasRegistryDetails:
     out: AwsEventSchemasRegistryDetails = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]

@@ -17,7 +17,7 @@ class SeverityLevel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SeverityLevel:
+def _deserialize_aws_json_1_1(data: dict) -> SeverityLevel:
     out: SeverityLevel = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]

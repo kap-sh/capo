@@ -25,5 +25,5 @@ OAuth2ErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OAuth2ErrorCode:
+def _deserialize_json(data: str) -> OAuth2ErrorCode:
     return cast(OAuth2ErrorCode, data)

@@ -34,13 +34,13 @@ class PipeLogConfigurationParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeLogConfigurationParameters) -> dict:
+def _serialize_json(value: PipeLogConfigurationParameters) -> dict:
     out: dict = {}
     if "s3_log_destination" in value:
         import capo_pipes.types.s3_log_destination_parameters
 
         out["S3LogDestination"] = (
-            capo_pipes.types.s3_log_destination_parameters.serialize_json(
+            capo_pipes.types.s3_log_destination_parameters._serialize_json(
                 value["s3_log_destination"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: PipeLogConfigurationParameters) -> dict:
         import capo_pipes.types.firehose_log_destination_parameters
 
         out["FirehoseLogDestination"] = (
-            capo_pipes.types.firehose_log_destination_parameters.serialize_json(
+            capo_pipes.types.firehose_log_destination_parameters._serialize_json(
                 value["firehose_log_destination"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: PipeLogConfigurationParameters) -> dict:
         import capo_pipes.types.cloudwatch_logs_log_destination_parameters
 
         out["CloudwatchLogsLogDestination"] = (
-            capo_pipes.types.cloudwatch_logs_log_destination_parameters.serialize_json(
+            capo_pipes.types.cloudwatch_logs_log_destination_parameters._serialize_json(
                 value["cloudwatch_logs_log_destination"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: PipeLogConfigurationParameters) -> dict:
         import capo_pipes.types.include_execution_data
 
         out["IncludeExecutionData"] = (
-            capo_pipes.types.include_execution_data.serialize_json(
+            capo_pipes.types.include_execution_data._serialize_json(
                 value["include_execution_data"]
             )
         )

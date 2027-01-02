@@ -22,7 +22,7 @@ class DownloadDefaultKeyPairResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DownloadDefaultKeyPairResult:
+def _deserialize_aws_json_1_1(data: dict) -> DownloadDefaultKeyPairResult:
     out: DownloadDefaultKeyPairResult = {}  # type: ignore[typeddict-item]
     if data.get("publicKeyBase64") is not None:
         out["public_key_base64"] = data["publicKeyBase64"]
@@ -31,13 +31,13 @@ def deserialize_aws_json_1_1(data: dict) -> DownloadDefaultKeyPairResult:
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     return out
 
 
-def redact_sensitive(value: DownloadDefaultKeyPairResult) -> dict[str, Any]:
+def _redact_sensitive(value: DownloadDefaultKeyPairResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_key_base64" in value:
         out["private_key_base64"] = "*** Sensitive Data Redacted ***"

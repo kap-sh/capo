@@ -8,6 +8,6 @@ class UpdateLFTagExpressionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateLFTagExpressionResponse:
+def _deserialize_json(data: dict) -> UpdateLFTagExpressionResponse:
     out: UpdateLFTagExpressionResponse = {}  # type: ignore[typeddict-item]
     return out

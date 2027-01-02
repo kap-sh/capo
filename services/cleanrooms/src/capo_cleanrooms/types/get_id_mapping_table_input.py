@@ -19,6 +19,6 @@ class GetIdMappingTableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIdMappingTableInput) -> dict:
+def _serialize_json(value: GetIdMappingTableInput) -> dict:
     out: dict = {}
     return out

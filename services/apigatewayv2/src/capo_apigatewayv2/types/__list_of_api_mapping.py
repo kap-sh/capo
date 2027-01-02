@@ -9,12 +9,12 @@ __listOfApiMapping: TypeAlias = list["capo_apigatewayv2.types.api_mapping.ApiMap
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfApiMapping:
+def _deserialize_json(data: list) -> __listOfApiMapping:
     import capo_apigatewayv2.types.api_mapping
 
     out: __listOfApiMapping = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apigatewayv2.types.api_mapping.deserialize_json(item))
+        out.append(capo_apigatewayv2.types.api_mapping._deserialize_json(item))
     return out

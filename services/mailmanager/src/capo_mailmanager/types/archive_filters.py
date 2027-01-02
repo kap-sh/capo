@@ -20,13 +20,13 @@ class ArchiveFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ArchiveFilters) -> dict:
+def _serialize_aws_json_1_0(value: ArchiveFilters) -> dict:
     out: dict = {}
     if "include" in value:
         import capo_mailmanager.types.archive_filter_conditions
 
         out["Include"] = (
-            capo_mailmanager.types.archive_filter_conditions.serialize_aws_json_1_0(
+            capo_mailmanager.types.archive_filter_conditions._serialize_aws_json_1_0(
                 value["include"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_0(value: ArchiveFilters) -> dict:
         import capo_mailmanager.types.archive_filter_conditions
 
         out["Unless"] = (
-            capo_mailmanager.types.archive_filter_conditions.serialize_aws_json_1_0(
+            capo_mailmanager.types.archive_filter_conditions._serialize_aws_json_1_0(
                 value["unless"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ArchiveFilters:
+def _deserialize_aws_json_1_0(data: dict) -> ArchiveFilters:
     out: ArchiveFilters = {}  # type: ignore[typeddict-item]
     if data.get("Include") is not None:
         import capo_mailmanager.types.archive_filter_conditions
 
         out["include"] = (
-            capo_mailmanager.types.archive_filter_conditions.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_filter_conditions._deserialize_aws_json_1_0(
                 data["Include"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveFilters:
         import capo_mailmanager.types.archive_filter_conditions
 
         out["unless"] = (
-            capo_mailmanager.types.archive_filter_conditions.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_filter_conditions._deserialize_aws_json_1_0(
                 data["Unless"]
             )
         )
@@ -63,32 +63,34 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveFilters:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArchiveFilters) -> dict:
+def _serialize_cbor(value: ArchiveFilters) -> dict:
     out: dict = {}
     if "include" in value:
         import capo_mailmanager.types.archive_filter_conditions
 
         out["Include"] = (
-            capo_mailmanager.types.archive_filter_conditions.serialize_cbor(
+            capo_mailmanager.types.archive_filter_conditions._serialize_cbor(
                 value["include"]
             )
         )
     if "unless" in value:
         import capo_mailmanager.types.archive_filter_conditions
 
-        out["Unless"] = capo_mailmanager.types.archive_filter_conditions.serialize_cbor(
-            value["unless"]
+        out["Unless"] = (
+            capo_mailmanager.types.archive_filter_conditions._serialize_cbor(
+                value["unless"]
+            )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ArchiveFilters:
+def _deserialize_cbor(data: dict) -> ArchiveFilters:
     out: ArchiveFilters = {}  # type: ignore[typeddict-item]
     if data.get("Include") is not None:
         import capo_mailmanager.types.archive_filter_conditions
 
         out["include"] = (
-            capo_mailmanager.types.archive_filter_conditions.deserialize_cbor(
+            capo_mailmanager.types.archive_filter_conditions._deserialize_cbor(
                 data["Include"]
             )
         )
@@ -96,7 +98,7 @@ def deserialize_cbor(data: dict) -> ArchiveFilters:
         import capo_mailmanager.types.archive_filter_conditions
 
         out["unless"] = (
-            capo_mailmanager.types.archive_filter_conditions.deserialize_cbor(
+            capo_mailmanager.types.archive_filter_conditions._deserialize_cbor(
                 data["Unless"]
             )
         )

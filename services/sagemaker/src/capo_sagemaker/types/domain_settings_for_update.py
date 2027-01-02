@@ -47,13 +47,13 @@ class DomainSettingsForUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainSettingsForUpdate) -> dict:
+def _serialize_aws_json_1_1(value: DomainSettingsForUpdate) -> dict:
     out: dict = {}
     if "r_studio_server_pro_domain_settings_for_update" in value:
         import capo_sagemaker.types.r_studio_server_pro_domain_settings_for_update
 
         out["RStudioServerProDomainSettingsForUpdate"] = (
-            capo_sagemaker.types.r_studio_server_pro_domain_settings_for_update.serialize_aws_json_1_1(
+            capo_sagemaker.types.r_studio_server_pro_domain_settings_for_update._serialize_aws_json_1_1(
                 value["r_studio_server_pro_domain_settings_for_update"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: DomainSettingsForUpdate) -> dict:
         import capo_sagemaker.types.execution_role_identity_config
 
         out["ExecutionRoleIdentityConfig"] = (
-            capo_sagemaker.types.execution_role_identity_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.execution_role_identity_config._serialize_aws_json_1_1(
                 value["execution_role_identity_config"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: DomainSettingsForUpdate) -> dict:
         import capo_sagemaker.types.domain_security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_sagemaker.types.domain_security_group_ids.serialize_aws_json_1_1(
+            capo_sagemaker.types.domain_security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: DomainSettingsForUpdate) -> dict:
         import capo_sagemaker.types.trusted_identity_propagation_settings
 
         out["TrustedIdentityPropagationSettings"] = (
-            capo_sagemaker.types.trusted_identity_propagation_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.trusted_identity_propagation_settings._serialize_aws_json_1_1(
                 value["trusted_identity_propagation_settings"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: DomainSettingsForUpdate) -> dict:
         import capo_sagemaker.types.docker_settings
 
         out["DockerSettings"] = (
-            capo_sagemaker.types.docker_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.docker_settings._serialize_aws_json_1_1(
                 value["docker_settings"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: DomainSettingsForUpdate) -> dict:
         import capo_sagemaker.types.amazon_q_settings
 
         out["AmazonQSettings"] = (
-            capo_sagemaker.types.amazon_q_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.amazon_q_settings._serialize_aws_json_1_1(
                 value["amazon_q_settings"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: DomainSettingsForUpdate) -> dict:
         import capo_sagemaker.types.unified_studio_settings
 
         out["UnifiedStudioSettings"] = (
-            capo_sagemaker.types.unified_studio_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.unified_studio_settings._serialize_aws_json_1_1(
                 value["unified_studio_settings"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_aws_json_1_1(value: DomainSettingsForUpdate) -> dict:
         import capo_sagemaker.types.ip_address_type
 
         out["IpAddressType"] = (
-            capo_sagemaker.types.ip_address_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )

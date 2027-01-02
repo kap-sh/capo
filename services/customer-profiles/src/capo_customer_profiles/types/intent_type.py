@@ -11,9 +11,9 @@ IntentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentType) -> str:
+def _serialize_json(value: IntentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IntentType:
+def _deserialize_json(data: str) -> IntentType:
     return cast(IntentType, data)

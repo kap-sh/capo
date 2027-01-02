@@ -42,18 +42,18 @@ class BehaviorCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BehaviorCriteria) -> dict:
+def _serialize_json(value: BehaviorCriteria) -> dict:
     out: dict = {}
     if "comparison_operator" in value:
         import capo_iot.types.comparison_operator
 
-        out["comparisonOperator"] = capo_iot.types.comparison_operator.serialize_json(
+        out["comparisonOperator"] = capo_iot.types.comparison_operator._serialize_json(
             value["comparison_operator"]
         )
     if "value" in value:
         import capo_iot.types.metric_value
 
-        out["value"] = capo_iot.types.metric_value.serialize_json(value["value"])
+        out["value"] = capo_iot.types.metric_value._serialize_json(value["value"])
     if "duration_seconds" in value:
         out["durationSeconds"] = value["duration_seconds"]
     if "consecutive_datapoints_to_alarm" in value:
@@ -64,7 +64,7 @@ def serialize_json(value: BehaviorCriteria) -> dict:
         import capo_iot.types.statistical_threshold
 
         out["statisticalThreshold"] = (
-            capo_iot.types.statistical_threshold.serialize_json(
+            capo_iot.types.statistical_threshold._serialize_json(
                 value["statistical_threshold"]
             )
         )
@@ -72,27 +72,27 @@ def serialize_json(value: BehaviorCriteria) -> dict:
         import capo_iot.types.machine_learning_detection_config
 
         out["mlDetectionConfig"] = (
-            capo_iot.types.machine_learning_detection_config.serialize_json(
+            capo_iot.types.machine_learning_detection_config._serialize_json(
                 value["ml_detection_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BehaviorCriteria:
+def _deserialize_json(data: dict) -> BehaviorCriteria:
     out: BehaviorCriteria = {}  # type: ignore[typeddict-item]
     if data.get("comparisonOperator") is not None:
         import capo_iot.types.comparison_operator
 
         out["comparison_operator"] = (
-            capo_iot.types.comparison_operator.deserialize_json(
+            capo_iot.types.comparison_operator._deserialize_json(
                 data["comparisonOperator"]
             )
         )
     if data.get("value") is not None:
         import capo_iot.types.metric_value
 
-        out["value"] = capo_iot.types.metric_value.deserialize_json(data["value"])
+        out["value"] = capo_iot.types.metric_value._deserialize_json(data["value"])
     if data.get("durationSeconds") is not None:
         out["duration_seconds"] = data["durationSeconds"]
     if data.get("consecutiveDatapointsToAlarm") is not None:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> BehaviorCriteria:
         import capo_iot.types.statistical_threshold
 
         out["statistical_threshold"] = (
-            capo_iot.types.statistical_threshold.deserialize_json(
+            capo_iot.types.statistical_threshold._deserialize_json(
                 data["statisticalThreshold"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> BehaviorCriteria:
         import capo_iot.types.machine_learning_detection_config
 
         out["ml_detection_config"] = (
-            capo_iot.types.machine_learning_detection_config.deserialize_json(
+            capo_iot.types.machine_learning_detection_config._deserialize_json(
                 data["mlDetectionConfig"]
             )
         )

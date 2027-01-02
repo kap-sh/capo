@@ -6,9 +6,9 @@ SynchronizationType: TypeAlias = Literal["URL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SynchronizationType) -> str:
+def _serialize_json(value: SynchronizationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SynchronizationType:
+def _deserialize_json(data: str) -> SynchronizationType:
     return cast(SynchronizationType, data)

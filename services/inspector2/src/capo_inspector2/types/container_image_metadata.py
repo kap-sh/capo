@@ -25,19 +25,19 @@ class ContainerImageMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContainerImageMetadata:
+def _deserialize_json(data: dict) -> ContainerImageMetadata:
     out: ContainerImageMetadata = {}  # type: ignore[typeddict-item]
     if data.get("imageTags") is not None:
         import capo_inspector2.types.tag_list
 
-        out["image_tags"] = capo_inspector2.types.tag_list.deserialize_json(
+        out["image_tags"] = capo_inspector2.types.tag_list._deserialize_json(
             data["imageTags"]
         )
     if data.get("imagePulledAt") is not None:
         import capo_inspector2.types.date_time_timestamp
 
         out["image_pulled_at"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
                 data["imagePulledAt"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ContainerImageMetadata:
         import capo_inspector2.types.date_time_timestamp
 
         out["last_in_use_at"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
                 data["lastInUseAt"]
             )
         )

@@ -21,13 +21,13 @@ class ProxyNetworkConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProxyNetworkConfiguration:
+def _deserialize_cbor(data: dict) -> ProxyNetworkConfiguration:
     out: ProxyNetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ipConfiguration") is not None:
         import capo_elb_proxy.types.proxy_ip_configuration
 
         out["ip_configuration"] = (
-            capo_elb_proxy.types.proxy_ip_configuration.deserialize_cbor(
+            capo_elb_proxy.types.proxy_ip_configuration._deserialize_cbor(
                 data["ipConfiguration"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_cbor(data: dict) -> ProxyNetworkConfiguration:
         import capo_elb_proxy.types.proxy_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_elb_proxy.types.proxy_vpc_configuration.deserialize_cbor(
+            capo_elb_proxy.types.proxy_vpc_configuration._deserialize_cbor(
                 data["vpcConfiguration"]
             )
         )

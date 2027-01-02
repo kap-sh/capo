@@ -22,7 +22,7 @@ class UpdateViewRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateViewRequest) -> dict:
+def _serialize_cbor(value: UpdateViewRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "definition" in value:

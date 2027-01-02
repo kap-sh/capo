@@ -25,13 +25,13 @@ class DescribeDocumentPermissionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDocumentPermissionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDocumentPermissionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_ssm.types.document_permission_type
 
     out["PermissionType"] = (
-        capo_ssm.types.document_permission_type.serialize_aws_json_1_1(
+        capo_ssm.types.document_permission_type._serialize_aws_json_1_1(
             value["permission_type"]
         )
     )

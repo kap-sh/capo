@@ -19,12 +19,12 @@ class UpdateEnabledControlInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEnabledControlInput) -> dict:
+def _serialize_json(value: UpdateEnabledControlInput) -> dict:
     out: dict = {}
     import capo_controltower.types.enabled_control_parameters
 
     out["parameters"] = (
-        capo_controltower.types.enabled_control_parameters.serialize_json(
+        capo_controltower.types.enabled_control_parameters._serialize_json(
             value["parameters"]
         )
     )

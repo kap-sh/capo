@@ -14,13 +14,13 @@ class TracingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TracingConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: TracingConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TracingConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> TracingConfiguration:
     out: TracingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

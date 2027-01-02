@@ -9,12 +9,12 @@ BundleList: TypeAlias = list["capo_lightsail.types.bundle.Bundle"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BundleList:
+def _deserialize_aws_json_1_1(data: list) -> BundleList:
     import capo_lightsail.types.bundle
 
     out: BundleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lightsail.types.bundle.deserialize_aws_json_1_1(item))
+        out.append(capo_lightsail.types.bundle._deserialize_aws_json_1_1(item))
     return out

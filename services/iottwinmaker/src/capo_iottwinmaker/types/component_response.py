@@ -53,7 +53,7 @@ class ComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentResponse:
+def _deserialize_json(data: dict) -> ComponentResponse:
     out: ComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("componentName") is not None:
         out["component_name"] = data["componentName"]
@@ -64,20 +64,22 @@ def deserialize_json(data: dict) -> ComponentResponse:
     if data.get("status") is not None:
         import capo_iottwinmaker.types.status
 
-        out["status"] = capo_iottwinmaker.types.status.deserialize_json(data["status"])
+        out["status"] = capo_iottwinmaker.types.status._deserialize_json(data["status"])
     if data.get("definedIn") is not None:
         out["defined_in"] = data["definedIn"]
     if data.get("properties") is not None:
         import capo_iottwinmaker.types.property_responses
 
-        out["properties"] = capo_iottwinmaker.types.property_responses.deserialize_json(
-            data["properties"]
+        out["properties"] = (
+            capo_iottwinmaker.types.property_responses._deserialize_json(
+                data["properties"]
+            )
         )
     if data.get("propertyGroups") is not None:
         import capo_iottwinmaker.types.component_property_group_responses
 
         out["property_groups"] = (
-            capo_iottwinmaker.types.component_property_group_responses.deserialize_json(
+            capo_iottwinmaker.types.component_property_group_responses._deserialize_json(
                 data["propertyGroups"]
             )
         )
@@ -89,7 +91,7 @@ def deserialize_json(data: dict) -> ComponentResponse:
         import capo_iottwinmaker.types.composite_component_response
 
         out["composite_components"] = (
-            capo_iottwinmaker.types.composite_component_response.deserialize_json(
+            capo_iottwinmaker.types.composite_component_response._deserialize_json(
                 data["compositeComponents"]
             )
         )

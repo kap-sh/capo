@@ -24,7 +24,7 @@ class ExportAssetToSignedUrlResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportAssetToSignedUrlResponseDetails:
+def _deserialize_json(data: dict) -> ExportAssetToSignedUrlResponseDetails:
     out: ExportAssetToSignedUrlResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssetId") is not None:
         out["asset_id"] = data["AssetId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ExportAssetToSignedUrlResponseDetails:
         import capo_dataexchange.types.timestamp
 
         out["signed_url_expires_at"] = (
-            capo_dataexchange.types.timestamp.deserialize_json(
+            capo_dataexchange.types.timestamp._deserialize_json(
                 data["SignedUrlExpiresAt"]
             )
         )

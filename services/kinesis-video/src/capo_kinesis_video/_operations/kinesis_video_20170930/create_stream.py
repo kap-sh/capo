@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccountStreamLimitExceededException":
-            raise capo_kinesis_video.errors.account_stream_limit_exceeded_exception.AccountStreamLimitExceededException.from_json(
+            raise capo_kinesis_video.errors.account_stream_limit_exceeded_exception.AccountStreamLimitExceededException._from_json(
                 data, message, response=response
             )
         case "ClientLimitExceededException":
-            raise capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException.from_json(
+            raise capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException._from_json(
                 data, message, response=response
             )
         case "DeviceStreamLimitExceededException":
-            raise capo_kinesis_video.errors.device_stream_limit_exceeded_exception.DeviceStreamLimitExceededException.from_json(
+            raise capo_kinesis_video.errors.device_stream_limit_exceeded_exception.DeviceStreamLimitExceededException._from_json(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_kinesis_video.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_kinesis_video.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "InvalidDeviceException":
-            raise capo_kinesis_video.errors.invalid_device_exception.InvalidDeviceException.from_json(
+            raise capo_kinesis_video.errors.invalid_device_exception.InvalidDeviceException._from_json(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_kinesis_video.errors.resource_in_use_exception.ResourceInUseException.from_json(
+            raise capo_kinesis_video.errors.resource_in_use_exception.ResourceInUseException._from_json(
                 data, message, response=response
             )
         case "TagsPerResourceExceededLimitException":
-            raise capo_kinesis_video.errors.tags_per_resource_exceeded_limit_exception.TagsPerResourceExceededLimitException.from_json(
+            raise capo_kinesis_video.errors.tags_per_resource_exceeded_limit_exception.TagsPerResourceExceededLimitException._from_json(
                 data, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kinesis_video.types.create_stream_output.CreateStreamOutput:
     out: capo_kinesis_video.types.create_stream_output.CreateStreamOutput = (
-        capo_kinesis_video.types.create_stream_output.deserialize_json(
+        capo_kinesis_video.types.create_stream_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kinesis_video.types.create_stream_output.CreateStreamOutput:
     out: capo_kinesis_video.types.create_stream_output.CreateStreamOutput = (
-        capo_kinesis_video.types.create_stream_output.deserialize_json(
+        capo_kinesis_video.types.create_stream_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_kinesis_video.types.create_stream_input.serialize_json(input_),
+        capo_kinesis_video.types.create_stream_input._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

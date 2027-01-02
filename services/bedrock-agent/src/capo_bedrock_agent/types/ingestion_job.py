@@ -41,7 +41,7 @@ class IngestionJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestionJob:
+def _deserialize_json(data: dict) -> IngestionJob:
     out: IngestionJob = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> IngestionJob:
     if data.get("status") is not None:
         import capo_bedrock_agent.types.ingestion_job_status
 
-        out["status"] = capo_bedrock_agent.types.ingestion_job_status.deserialize_json(
+        out["status"] = capo_bedrock_agent.types.ingestion_job_status._deserialize_json(
             data["status"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> IngestionJob:
         import capo_bedrock_agent.types.ingestion_job_statistics
 
         out["statistics"] = (
-            capo_bedrock_agent.types.ingestion_job_statistics.deserialize_json(
+            capo_bedrock_agent.types.ingestion_job_statistics._deserialize_json(
                 data["statistics"]
             )
         )
@@ -81,14 +81,14 @@ def deserialize_json(data: dict) -> IngestionJob:
         import capo_bedrock_agent.types.failure_reasons
 
         out["failure_reasons"] = (
-            capo_bedrock_agent.types.failure_reasons.deserialize_json(
+            capo_bedrock_agent.types.failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )
     if data.get("startedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["started_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["started_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["startedAt"]
         )
     else:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> IngestionJob:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -108,7 +108,9 @@ def deserialize_json(data: dict) -> IngestionJob:
     if data.get("textReadyAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["text_ready_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
-            data["textReadyAt"]
+        out["text_ready_at"] = (
+            capo_bedrock_agent.types.date_timestamp._deserialize_json(
+                data["textReadyAt"]
+            )
         )
     return out

@@ -11,13 +11,13 @@ SourceRevisionOverrideList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceRevisionOverrideList) -> list:
+def _serialize_aws_json_1_1(value: SourceRevisionOverrideList) -> list:
     import capo_codepipeline.types.source_revision_override
 
     out: list = []
     for item in value:
         out.append(
-            capo_codepipeline.types.source_revision_override.serialize_aws_json_1_1(
+            capo_codepipeline.types.source_revision_override._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,12 +25,12 @@ def serialize_aws_json_1_1(value: SourceRevisionOverrideList) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SourceRevisionOverrideList) -> list:
+def _serialize_cbor(value: SourceRevisionOverrideList) -> list:
     import capo_codepipeline.types.source_revision_override
 
     out: list = []
     for item in value:
         out.append(
-            capo_codepipeline.types.source_revision_override.serialize_cbor(item)
+            capo_codepipeline.types.source_revision_override._serialize_cbor(item)
         )
     return out

@@ -11,13 +11,13 @@ CreateFileCacheDataRepositoryAssociations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFileCacheDataRepositoryAssociations) -> list:
+def _serialize_aws_json_1_1(value: CreateFileCacheDataRepositoryAssociations) -> list:
     import capo_fsx.types.file_cache_data_repository_association
 
     out: list = []
     for item in value:
         out.append(
-            capo_fsx.types.file_cache_data_repository_association.serialize_aws_json_1_1(
+            capo_fsx.types.file_cache_data_repository_association._serialize_aws_json_1_1(
                 item
             )
         )

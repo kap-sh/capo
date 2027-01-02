@@ -64,7 +64,7 @@ class CreateOptimizationJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateOptimizationJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateOptimizationJobRequest) -> dict:
     out: dict = {}
     if "optimization_job_name" in value:
         out["OptimizationJobName"] = value["optimization_job_name"]
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: CreateOptimizationJobRequest) -> dict:
         import capo_sagemaker.types.optimization_job_model_source
 
         out["ModelSource"] = (
-            capo_sagemaker.types.optimization_job_model_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_model_source._serialize_aws_json_1_1(
                 value["model_source"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: CreateOptimizationJobRequest) -> dict:
         import capo_sagemaker.types.optimization_job_deployment_instance_type
 
         out["DeploymentInstanceType"] = (
-            capo_sagemaker.types.optimization_job_deployment_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_deployment_instance_type._serialize_aws_json_1_1(
                 value["deployment_instance_type"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_1(value: CreateOptimizationJobRequest) -> dict:
         import capo_sagemaker.types.optimization_job_environment_variables
 
         out["OptimizationEnvironment"] = (
-            capo_sagemaker.types.optimization_job_environment_variables.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_environment_variables._serialize_aws_json_1_1(
                 value["optimization_environment"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: CreateOptimizationJobRequest) -> dict:
         import capo_sagemaker.types.optimization_configs
 
         out["OptimizationConfigs"] = (
-            capo_sagemaker.types.optimization_configs.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_configs._serialize_aws_json_1_1(
                 value["optimization_configs"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: CreateOptimizationJobRequest) -> dict:
         import capo_sagemaker.types.optimization_job_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.optimization_job_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
@@ -116,21 +116,21 @@ def serialize_aws_json_1_1(value: CreateOptimizationJobRequest) -> dict:
         import capo_sagemaker.types.stopping_condition
 
         out["StoppingCondition"] = (
-            capo_sagemaker.types.stopping_condition.serialize_aws_json_1_1(
+            capo_sagemaker.types.stopping_condition._serialize_aws_json_1_1(
                 value["stopping_condition"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "vpc_config" in value:
         import capo_sagemaker.types.optimization_vpc_config
 
         out["VpcConfig"] = (
-            capo_sagemaker.types.optimization_vpc_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_vpc_config._serialize_aws_json_1_1(
                 value["vpc_config"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_aws_json_1_1(value: CreateOptimizationJobRequest) -> dict:
         import capo_sagemaker.types.optimization_job_training_plan_arns
 
         out["TrainingPlanArns"] = (
-            capo_sagemaker.types.optimization_job_training_plan_arns.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_training_plan_arns._serialize_aws_json_1_1(
                 value["training_plan_arns"]
             )
         )

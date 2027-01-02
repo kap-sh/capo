@@ -8,6 +8,6 @@ class DisassociateDataProtectionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateDataProtectionSettingsResponse:
+def _deserialize_json(data: dict) -> DisassociateDataProtectionSettingsResponse:
     out: DisassociateDataProtectionSettingsResponse = {}  # type: ignore[typeddict-item]
     return out

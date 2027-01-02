@@ -9,5 +9,5 @@ AgentSpacesList: TypeAlias = list["capo_quicksight.types.arn.Arn"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentSpacesList:
+def _deserialize_json(data: list) -> AgentSpacesList:
     return [item for item in data if item is not None]

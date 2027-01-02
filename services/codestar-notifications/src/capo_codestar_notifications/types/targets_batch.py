@@ -11,7 +11,7 @@ TargetsBatch: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TargetsBatch:
+def _deserialize_json(data: list) -> TargetsBatch:
     import capo_codestar_notifications.types.target_summary
 
     out: TargetsBatch = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> TargetsBatch:
         if item is None:
             continue
         out.append(
-            capo_codestar_notifications.types.target_summary.deserialize_json(item)
+            capo_codestar_notifications.types.target_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: TargetsBatch) -> list[Any]:
+def _redact_sensitive(value: TargetsBatch) -> list[Any]:
     import capo_codestar_notifications.types.target_summary
 
     return [
-        capo_codestar_notifications.types.target_summary.redact_sensitive(item)
+        capo_codestar_notifications.types.target_summary._redact_sensitive(item)
         for item in value
     ]

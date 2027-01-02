@@ -51,19 +51,19 @@ class CreateMLTransformRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMLTransformRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateMLTransformRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_glue.types.glue_tables
 
-    out["InputRecordTables"] = capo_glue.types.glue_tables.serialize_aws_json_1_1(
+    out["InputRecordTables"] = capo_glue.types.glue_tables._serialize_aws_json_1_1(
         value["input_record_tables"]
     )
     import capo_glue.types.transform_parameters
 
-    out["Parameters"] = capo_glue.types.transform_parameters.serialize_aws_json_1_1(
+    out["Parameters"] = capo_glue.types.transform_parameters._serialize_aws_json_1_1(
         value["parameters"]
     )
     out["Role"] = value["role"]
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: CreateMLTransformRequest) -> dict:
     if "worker_type" in value:
         import capo_glue.types.worker_type
 
-        out["WorkerType"] = capo_glue.types.worker_type.serialize_aws_json_1_1(
+        out["WorkerType"] = capo_glue.types.worker_type._serialize_aws_json_1_1(
             value["worker_type"]
         )
     if "number_of_workers" in value:
@@ -94,12 +94,12 @@ def serialize_aws_json_1_1(value: CreateMLTransformRequest) -> dict:
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     if "transform_encryption" in value:
         import capo_glue.types.transform_encryption
 
         out["TransformEncryption"] = (
-            capo_glue.types.transform_encryption.serialize_aws_json_1_1(
+            capo_glue.types.transform_encryption._serialize_aws_json_1_1(
                 value["transform_encryption"]
             )
         )

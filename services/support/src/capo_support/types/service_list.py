@@ -9,12 +9,12 @@ ServiceList: TypeAlias = list["capo_support.types.service.Service"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceList:
+def _deserialize_aws_json_1_1(data: list) -> ServiceList:
     import capo_support.types.service
 
     out: ServiceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_support.types.service.deserialize_aws_json_1_1(item))
+        out.append(capo_support.types.service._deserialize_aws_json_1_1(item))
     return out

@@ -21,13 +21,13 @@ class UpdateMultiplexProgramRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMultiplexProgramRequest) -> dict:
+def _serialize_json(value: UpdateMultiplexProgramRequest) -> dict:
     out: dict = {}
     if "multiplex_program_settings" in value:
         import capo_medialive.types.multiplex_program_settings
 
         out["multiplexProgramSettings"] = (
-            capo_medialive.types.multiplex_program_settings.serialize_json(
+            capo_medialive.types.multiplex_program_settings._serialize_json(
                 value["multiplex_program_settings"]
             )
         )

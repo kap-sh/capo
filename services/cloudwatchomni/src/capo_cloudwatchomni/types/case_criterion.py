@@ -19,7 +19,7 @@ CaseCriterion: TypeAlias = CaseCriterionEvaluatorMember | UnknownUnionMember
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CaseCriterion) -> dict:
+def _serialize_cbor(value: CaseCriterion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CaseCriterion: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_cbor(value: CaseCriterion) -> dict:
         import capo_cloudwatchomni.types.evaluator_criterion
 
         return {
-            "evaluator": capo_cloudwatchomni.types.evaluator_criterion.serialize_cbor(
+            "evaluator": capo_cloudwatchomni.types.evaluator_criterion._serialize_cbor(
                 value["evaluator"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_cbor(value: CaseCriterion) -> dict:
         raise SerializationError("CaseCriterion: no variant present")
 
 
-def deserialize_cbor(data: dict) -> CaseCriterion:
+def _deserialize_cbor(data: dict) -> CaseCriterion:
     if data.get("evaluator") is not None:
         import capo_cloudwatchomni.types.evaluator_criterion
 
         return {
-            "evaluator": capo_cloudwatchomni.types.evaluator_criterion.deserialize_cbor(
+            "evaluator": capo_cloudwatchomni.types.evaluator_criterion._deserialize_cbor(
                 data["evaluator"]
             )
         }
@@ -54,13 +54,13 @@ def deserialize_cbor(data: dict) -> CaseCriterion:
         raise DeserializationError("CaseCriterion: no recognized variant key")
 
 
-def redact_sensitive(value: CaseCriterion) -> dict[str, Any]:
+def _redact_sensitive(value: CaseCriterion) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "evaluator" in value:
         import capo_cloudwatchomni.types.evaluator_criterion
 
         out["evaluator"] = (
-            capo_cloudwatchomni.types.evaluator_criterion.redact_sensitive(
+            capo_cloudwatchomni.types.evaluator_criterion._redact_sensitive(
                 value["evaluator"]
             )
         )

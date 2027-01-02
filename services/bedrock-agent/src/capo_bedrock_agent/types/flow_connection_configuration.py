@@ -28,7 +28,7 @@ FlowConnectionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowConnectionConfiguration) -> dict:
+def _serialize_json(value: FlowConnectionConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FlowConnectionConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: FlowConnectionConfiguration) -> dict:
         import capo_bedrock_agent.types.flow_data_connection_configuration
 
         return {
-            "data": capo_bedrock_agent.types.flow_data_connection_configuration.serialize_json(
+            "data": capo_bedrock_agent.types.flow_data_connection_configuration._serialize_json(
                 value["data"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: FlowConnectionConfiguration) -> dict:
         import capo_bedrock_agent.types.flow_conditional_connection_configuration
 
         return {
-            "conditional": capo_bedrock_agent.types.flow_conditional_connection_configuration.serialize_json(
+            "conditional": capo_bedrock_agent.types.flow_conditional_connection_configuration._serialize_json(
                 value["conditional"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: FlowConnectionConfiguration) -> dict:
         raise SerializationError("FlowConnectionConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> FlowConnectionConfiguration:
+def _deserialize_json(data: dict) -> FlowConnectionConfiguration:
     if data.get("data") is not None:
         import capo_bedrock_agent.types.flow_data_connection_configuration
 
         return {
-            "data": capo_bedrock_agent.types.flow_data_connection_configuration.deserialize_json(
+            "data": capo_bedrock_agent.types.flow_data_connection_configuration._deserialize_json(
                 data["data"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> FlowConnectionConfiguration:
         import capo_bedrock_agent.types.flow_conditional_connection_configuration
 
         return {
-            "conditional": capo_bedrock_agent.types.flow_conditional_connection_configuration.deserialize_json(
+            "conditional": capo_bedrock_agent.types.flow_conditional_connection_configuration._deserialize_json(
                 data["conditional"]
             )
         }

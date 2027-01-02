@@ -14,12 +14,12 @@ class CreateSubscriptionCheckoutSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSubscriptionCheckoutSessionResponse:
+def _deserialize_json(data: dict) -> CreateSubscriptionCheckoutSessionResponse:
     out: CreateSubscriptionCheckoutSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("outcome") is not None:
         import capo_appmonetization.types.checkout_outcome
 
-        out["outcome"] = capo_appmonetization.types.checkout_outcome.deserialize_json(
+        out["outcome"] = capo_appmonetization.types.checkout_outcome._deserialize_json(
             data["outcome"]
         )
     else:
@@ -27,14 +27,14 @@ def deserialize_json(data: dict) -> CreateSubscriptionCheckoutSessionResponse:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateSubscriptionCheckoutSessionResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "outcome" in value:
         import capo_appmonetization.types.checkout_outcome
 
-        out["outcome"] = capo_appmonetization.types.checkout_outcome.redact_sensitive(
+        out["outcome"] = capo_appmonetization.types.checkout_outcome._redact_sensitive(
             value["outcome"]
         )
     return out

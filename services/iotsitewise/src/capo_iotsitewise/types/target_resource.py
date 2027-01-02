@@ -16,7 +16,7 @@ class TargetResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetResource) -> dict:
+def _serialize_json(value: TargetResource) -> dict:
     out: dict = {}
     if "asset_id" in value:
         out["assetId"] = value["asset_id"]
@@ -25,7 +25,7 @@ def serialize_json(value: TargetResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TargetResource:
+def _deserialize_json(data: dict) -> TargetResource:
     out: TargetResource = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:
         out["asset_id"] = data["assetId"]

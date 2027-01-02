@@ -16,7 +16,7 @@ class FeedAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FeedAssociation:
+def _deserialize_json(data: dict) -> FeedAssociation:
     out: FeedAssociation = {}  # type: ignore[typeddict-item]
     if data.get("associatedResourceName") is not None:
         out["associated_resource_name"] = data["associatedResourceName"]

@@ -9,9 +9,9 @@ WarmTierState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WarmTierState) -> str:
+def _serialize_json(value: WarmTierState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WarmTierState:
+def _deserialize_json(data: str) -> WarmTierState:
     return cast(WarmTierState, data)

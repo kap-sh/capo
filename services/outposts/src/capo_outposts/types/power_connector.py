@@ -12,9 +12,9 @@ PowerConnector: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PowerConnector) -> str:
+def _serialize_json(value: PowerConnector) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PowerConnector:
+def _deserialize_json(data: str) -> PowerConnector:
     return cast(PowerConnector, data)

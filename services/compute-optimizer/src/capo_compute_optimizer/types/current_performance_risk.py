@@ -11,10 +11,10 @@ CurrentPerformanceRisk: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: str) -> CurrentPerformanceRisk:
+def _deserialize_aws_json_1_0(data: str) -> CurrentPerformanceRisk:
     return cast(CurrentPerformanceRisk, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> CurrentPerformanceRisk:
+def _deserialize_cbor(data: str) -> CurrentPerformanceRisk:
     return cast(CurrentPerformanceRisk, data)

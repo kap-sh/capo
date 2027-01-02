@@ -41,25 +41,25 @@ class CreateNotificationRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNotificationRuleRequest) -> dict:
+def _serialize_json(value: CreateNotificationRuleRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_codestar_notifications.types.event_type_ids
 
     out["EventTypeIds"] = (
-        capo_codestar_notifications.types.event_type_ids.serialize_json(
+        capo_codestar_notifications.types.event_type_ids._serialize_json(
             value["event_type_ids"]
         )
     )
     out["Resource"] = value["resource"]
     import capo_codestar_notifications.types.targets
 
-    out["Targets"] = capo_codestar_notifications.types.targets.serialize_json(
+    out["Targets"] = capo_codestar_notifications.types.targets._serialize_json(
         value["targets"]
     )
     import capo_codestar_notifications.types.detail_type
 
-    out["DetailType"] = capo_codestar_notifications.types.detail_type.serialize_json(
+    out["DetailType"] = capo_codestar_notifications.types.detail_type._serialize_json(
         value["detail_type"]
     )
     if "client_request_token" in value:
@@ -67,28 +67,28 @@ def serialize_json(value: CreateNotificationRuleRequest) -> dict:
     if "tags" in value:
         import capo_codestar_notifications.types.tags
 
-        out["Tags"] = capo_codestar_notifications.types.tags.serialize_json(
+        out["Tags"] = capo_codestar_notifications.types.tags._serialize_json(
             value["tags"]
         )
     if "status" in value:
         import capo_codestar_notifications.types.notification_rule_status
 
         out["Status"] = (
-            capo_codestar_notifications.types.notification_rule_status.serialize_json(
+            capo_codestar_notifications.types.notification_rule_status._serialize_json(
                 value["status"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateNotificationRuleRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateNotificationRuleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
     if "targets" in value:
         import capo_codestar_notifications.types.targets
 
-        out["targets"] = capo_codestar_notifications.types.targets.redact_sensitive(
+        out["targets"] = capo_codestar_notifications.types.targets._redact_sensitive(
             value["targets"]
         )
     return out

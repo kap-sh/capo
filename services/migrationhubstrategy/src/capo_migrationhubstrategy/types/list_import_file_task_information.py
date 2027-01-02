@@ -11,7 +11,7 @@ ListImportFileTaskInformation: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListImportFileTaskInformation:
+def _deserialize_json(data: list) -> ListImportFileTaskInformation:
     import capo_migrationhubstrategy.types.import_file_task_information
 
     out: ListImportFileTaskInformation = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ListImportFileTaskInformation:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.import_file_task_information.deserialize_json(
+            capo_migrationhubstrategy.types.import_file_task_information._deserialize_json(
                 item
             )
         )

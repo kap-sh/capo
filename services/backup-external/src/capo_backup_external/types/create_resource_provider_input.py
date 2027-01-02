@@ -51,7 +51,7 @@ class CreateResourceProviderInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourceProviderInput) -> dict:
+def _serialize_json(value: CreateResourceProviderInput) -> dict:
     out: dict = {}
     out["ApplianceArn"] = value["appliance_arn"]
     if "client_token" in value:
@@ -61,14 +61,14 @@ def serialize_json(value: CreateResourceProviderInput) -> dict:
     import capo_backup_external.types.resource_provider_configuration
 
     out["ProviderConfiguration"] = (
-        capo_backup_external.types.resource_provider_configuration.serialize_json(
+        capo_backup_external.types.resource_provider_configuration._serialize_json(
             value["provider_configuration"]
         )
     )
     import capo_backup_external.types.resource_provider_type
 
     out["ProviderType"] = (
-        capo_backup_external.types.resource_provider_type.serialize_json(
+        capo_backup_external.types.resource_provider_type._serialize_json(
             value["provider_type"]
         )
     )
@@ -77,13 +77,13 @@ def serialize_json(value: CreateResourceProviderInput) -> dict:
     if "tags" in value:
         import capo_backup_external.types.aws_tag_map
 
-        out["Tags"] = capo_backup_external.types.aws_tag_map.serialize_json(
+        out["Tags"] = capo_backup_external.types.aws_tag_map._serialize_json(
             value["tags"]
         )
     import capo_backup_external.types.resource_target_configurations
 
     out["TargetConfiguration"] = (
-        capo_backup_external.types.resource_target_configurations.serialize_json(
+        capo_backup_external.types.resource_target_configurations._serialize_json(
             value["target_configuration"]
         )
     )
@@ -91,7 +91,7 @@ def serialize_json(value: CreateResourceProviderInput) -> dict:
         import capo_backup_external.types.resource_target_tags_on_create
 
         out["TargetTagsOnCreate"] = (
-            capo_backup_external.types.resource_target_tags_on_create.serialize_json(
+            capo_backup_external.types.resource_target_tags_on_create._serialize_json(
                 value["target_tags_on_create"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: CreateResourceProviderInput) -> dict:
         import capo_backup_external.types.resource_target_tag_key_to_sync_list
 
         out["TargetTagKeysToSync"] = (
-            capo_backup_external.types.resource_target_tag_key_to_sync_list.serialize_json(
+            capo_backup_external.types.resource_target_tag_key_to_sync_list._serialize_json(
                 value["target_tag_keys_to_sync"]
             )
         )
@@ -110,13 +110,13 @@ def serialize_json(value: CreateResourceProviderInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateResourceProviderInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateResourceProviderInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_configuration" in value:
         import capo_backup_external.types.resource_target_configurations
 
         out["target_configuration"] = (
-            capo_backup_external.types.resource_target_configurations.redact_sensitive(
+            capo_backup_external.types.resource_target_configurations._redact_sensitive(
                 value["target_configuration"]
             )
         )

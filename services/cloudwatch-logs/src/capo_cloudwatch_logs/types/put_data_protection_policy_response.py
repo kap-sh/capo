@@ -24,7 +24,7 @@ class PutDataProtectionPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutDataProtectionPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutDataProtectionPolicyResponse:
     out: PutDataProtectionPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("logGroupIdentifier") is not None:
         out["log_group_identifier"] = data["logGroupIdentifier"]

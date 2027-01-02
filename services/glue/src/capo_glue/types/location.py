@@ -18,24 +18,24 @@ class Location(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Location) -> dict:
+def _serialize_aws_json_1_1(value: Location) -> dict:
     out: dict = {}
     if "jdbc" in value:
         import capo_glue.types.code_gen_node_args
 
-        out["Jdbc"] = capo_glue.types.code_gen_node_args.serialize_aws_json_1_1(
+        out["Jdbc"] = capo_glue.types.code_gen_node_args._serialize_aws_json_1_1(
             value["jdbc"]
         )
     if "s3" in value:
         import capo_glue.types.code_gen_node_args
 
-        out["S3"] = capo_glue.types.code_gen_node_args.serialize_aws_json_1_1(
+        out["S3"] = capo_glue.types.code_gen_node_args._serialize_aws_json_1_1(
             value["s3"]
         )
     if "dynamo_db" in value:
         import capo_glue.types.code_gen_node_args
 
-        out["DynamoDB"] = capo_glue.types.code_gen_node_args.serialize_aws_json_1_1(
+        out["DynamoDB"] = capo_glue.types.code_gen_node_args._serialize_aws_json_1_1(
             value["dynamo_db"]
         )
     return out

@@ -11,7 +11,7 @@ DatasetExportJobs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DatasetExportJobs:
+def _deserialize_aws_json_1_1(data: list) -> DatasetExportJobs:
     import capo_personalize.types.dataset_export_job_summary
 
     out: DatasetExportJobs = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DatasetExportJobs:
         if item is None:
             continue
         out.append(
-            capo_personalize.types.dataset_export_job_summary.deserialize_aws_json_1_1(
+            capo_personalize.types.dataset_export_job_summary._deserialize_aws_json_1_1(
                 item
             )
         )

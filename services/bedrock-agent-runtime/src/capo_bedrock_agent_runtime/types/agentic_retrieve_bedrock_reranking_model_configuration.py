@@ -14,7 +14,7 @@ class AgenticRetrieveBedrockRerankingModelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveBedrockRerankingModelConfiguration) -> dict:
+def _serialize_json(value: AgenticRetrieveBedrockRerankingModelConfiguration) -> dict:
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     return out

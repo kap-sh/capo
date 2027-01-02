@@ -20,11 +20,11 @@ class UpdateUserSecurityProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserSecurityProfilesRequest) -> dict:
+def _serialize_json(value: UpdateUserSecurityProfilesRequest) -> dict:
     out: dict = {}
     import capo_connect.types.security_profile_ids
 
-    out["SecurityProfileIds"] = capo_connect.types.security_profile_ids.serialize_json(
+    out["SecurityProfileIds"] = capo_connect.types.security_profile_ids._serialize_json(
         value["security_profile_ids"]
     )
     return out

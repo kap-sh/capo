@@ -14,12 +14,12 @@ class PutDeliveryDestinationPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutDeliveryDestinationPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutDeliveryDestinationPolicyResponse:
     out: PutDeliveryDestinationPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:
         import capo_cloudwatch_logs.types.policy
 
-        out["policy"] = capo_cloudwatch_logs.types.policy.deserialize_aws_json_1_1(
+        out["policy"] = capo_cloudwatch_logs.types.policy._deserialize_aws_json_1_1(
             data["policy"]
         )
     return out

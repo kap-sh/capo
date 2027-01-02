@@ -35,7 +35,7 @@ class GetArchiveResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetArchiveResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetArchiveResponse:
     out: GetArchiveResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveId") is not None:
         out["archive_id"] = data["ArchiveId"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveResponse:
         import capo_mailmanager.types.archive_state
 
         out["archive_state"] = (
-            capo_mailmanager.types.archive_state.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_state._deserialize_aws_json_1_0(
                 data["ArchiveState"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveResponse:
         import capo_mailmanager.types.archive_retention
 
         out["retention"] = (
-            capo_mailmanager.types.archive_retention.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_retention._deserialize_aws_json_1_0(
                 data["Retention"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetArchiveResponse:
+def _deserialize_cbor(data: dict) -> GetArchiveResponse:
     out: GetArchiveResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveId") is not None:
         out["archive_id"] = data["ArchiveId"]
@@ -112,7 +112,7 @@ def deserialize_cbor(data: dict) -> GetArchiveResponse:
     if data.get("ArchiveState") is not None:
         import capo_mailmanager.types.archive_state
 
-        out["archive_state"] = capo_mailmanager.types.archive_state.deserialize_cbor(
+        out["archive_state"] = capo_mailmanager.types.archive_state._deserialize_cbor(
             data["ArchiveState"]
         )
     else:
@@ -124,7 +124,7 @@ def deserialize_cbor(data: dict) -> GetArchiveResponse:
     if data.get("Retention") is not None:
         import capo_mailmanager.types.archive_retention
 
-        out["retention"] = capo_mailmanager.types.archive_retention.deserialize_cbor(
+        out["retention"] = capo_mailmanager.types.archive_retention._deserialize_cbor(
             data["Retention"]
         )
     else:
@@ -133,7 +133,7 @@ def deserialize_cbor(data: dict) -> GetArchiveResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedTimestamp"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_cbor(data: dict) -> GetArchiveResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["LastUpdatedTimestamp"]
             )
         )

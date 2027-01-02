@@ -17,14 +17,14 @@ class JsonFormatRef(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JsonFormatRef) -> dict:
+def _serialize_json(value: JsonFormatRef) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> JsonFormatRef:
+def _deserialize_json(data: dict) -> JsonFormatRef:
     out: JsonFormatRef = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

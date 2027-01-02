@@ -14,6 +14,6 @@ class GetImagePipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetImagePipelineRequest) -> dict:
+def _serialize_json(value: GetImagePipelineRequest) -> dict:
     out: dict = {}
     return out

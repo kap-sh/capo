@@ -22,7 +22,7 @@ class SecurityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SecurityConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SecurityConfiguration:
     out: SecurityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecurityConfiguration:
         import capo_glue.types.timestamp_value
 
         out["created_time_stamp"] = (
-            capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
                 data["CreatedTimeStamp"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecurityConfiguration:
         import capo_glue.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_glue.types.encryption_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.encryption_configuration._deserialize_aws_json_1_1(
                 data["EncryptionConfiguration"]
             )
         )

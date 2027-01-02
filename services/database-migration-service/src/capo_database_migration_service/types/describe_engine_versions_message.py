@@ -19,7 +19,7 @@ class DescribeEngineVersionsMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEngineVersionsMessage) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEngineVersionsMessage) -> dict:
     out: dict = {}
     if "max_records" in value:
         out["MaxRecords"] = value["max_records"]

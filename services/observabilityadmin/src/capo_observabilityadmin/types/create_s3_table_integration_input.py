@@ -20,18 +20,18 @@ class CreateS3TableIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateS3TableIntegrationInput) -> dict:
+def _serialize_json(value: CreateS3TableIntegrationInput) -> dict:
     out: dict = {}
     import capo_observabilityadmin.types.encryption
 
-    out["Encryption"] = capo_observabilityadmin.types.encryption.serialize_json(
+    out["Encryption"] = capo_observabilityadmin.types.encryption._serialize_json(
         value["encryption"]
     )
     out["RoleArn"] = value["role_arn"]
     if "tags" in value:
         import capo_observabilityadmin.types.tag_map_input
 
-        out["Tags"] = capo_observabilityadmin.types.tag_map_input.serialize_json(
+        out["Tags"] = capo_observabilityadmin.types.tag_map_input._serialize_json(
             value["tags"]
         )
     return out

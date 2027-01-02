@@ -17,20 +17,20 @@ class CsvOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CsvOptions) -> dict:
+def _serialize_aws_json_1_0(value: CsvOptions) -> dict:
     out: dict = {}
     if "delimiter" in value:
         out["Delimiter"] = value["delimiter"]
     if "header_list" in value:
         import capo_dynamodb.types.csv_header_list
 
-        out["HeaderList"] = capo_dynamodb.types.csv_header_list.serialize_aws_json_1_0(
+        out["HeaderList"] = capo_dynamodb.types.csv_header_list._serialize_aws_json_1_0(
             value["header_list"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CsvOptions:
+def _deserialize_aws_json_1_0(data: dict) -> CsvOptions:
     out: CsvOptions = {}  # type: ignore[typeddict-item]
     if data.get("Delimiter") is not None:
         out["delimiter"] = data["Delimiter"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> CsvOptions:
         import capo_dynamodb.types.csv_header_list
 
         out["header_list"] = (
-            capo_dynamodb.types.csv_header_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.csv_header_list._deserialize_aws_json_1_0(
                 data["HeaderList"]
             )
         )

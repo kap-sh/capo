@@ -9,9 +9,9 @@ FilterExpressionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterExpressionType) -> str:
+def _serialize_json(value: FilterExpressionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FilterExpressionType:
+def _deserialize_json(data: str) -> FilterExpressionType:
     return cast(FilterExpressionType, data)

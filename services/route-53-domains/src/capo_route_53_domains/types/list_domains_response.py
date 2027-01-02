@@ -19,13 +19,13 @@ class ListDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDomainsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDomainsResponse:
     out: ListDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:
         import capo_route_53_domains.types.domain_summary_list
 
         out["domains"] = (
-            capo_route_53_domains.types.domain_summary_list.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.domain_summary_list._deserialize_aws_json_1_1(
                 data["Domains"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListDomainsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDomainsResponse:
+def _deserialize_cbor(data: dict) -> ListDomainsResponse:
     out: ListDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:
         import capo_route_53_domains.types.domain_summary_list
 
         out["domains"] = (
-            capo_route_53_domains.types.domain_summary_list.deserialize_cbor(
+            capo_route_53_domains.types.domain_summary_list._deserialize_cbor(
                 data["Domains"]
             )
         )

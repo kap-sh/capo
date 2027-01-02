@@ -16,12 +16,12 @@ class DeleteOutboundConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteOutboundConnectionResponse:
+def _deserialize_json(data: dict) -> DeleteOutboundConnectionResponse:
     out: DeleteOutboundConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:
         import capo_opensearch.types.outbound_connection
 
-        out["connection"] = capo_opensearch.types.outbound_connection.deserialize_json(
+        out["connection"] = capo_opensearch.types.outbound_connection._deserialize_json(
             data["Connection"]
         )
     return out

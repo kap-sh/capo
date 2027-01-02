@@ -22,7 +22,7 @@ class HostedZoneConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: HostedZoneConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: HostedZoneConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "comment" in value:
         SubElement(el, "Comment").text = str(value["comment"])
@@ -32,12 +32,12 @@ def serialize_xml(value: HostedZoneConfig, parent: Element, tag: str) -> None:
     if "hosted_zone_tier" in value:
         import capo_route_53.types.hosted_zone_tier
 
-        capo_route_53.types.hosted_zone_tier.serialize_xml(
+        capo_route_53.types.hosted_zone_tier._serialize_xml(
             value["hosted_zone_tier"], el, "HostedZoneTier"
         )
 
 
-def deserialize_xml(el: Element) -> HostedZoneConfig:
+def _deserialize_xml(el: Element) -> HostedZoneConfig:
     out: HostedZoneConfig = {}  # type: ignore[typeddict-item]
     child_comment = el.find("Comment")
     if child_comment is not None:
@@ -51,7 +51,7 @@ def deserialize_xml(el: Element) -> HostedZoneConfig:
     if child_hosted_zone_tier is not None:
         import capo_route_53.types.hosted_zone_tier
 
-        out["hosted_zone_tier"] = capo_route_53.types.hosted_zone_tier.deserialize_xml(
+        out["hosted_zone_tier"] = capo_route_53.types.hosted_zone_tier._deserialize_xml(
             child_hosted_zone_tier
         )
     return out

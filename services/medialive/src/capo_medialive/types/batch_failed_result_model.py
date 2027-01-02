@@ -20,7 +20,7 @@ class BatchFailedResultModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchFailedResultModel:
+def _deserialize_json(data: dict) -> BatchFailedResultModel:
     out: BatchFailedResultModel = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

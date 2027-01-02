@@ -21,7 +21,7 @@ class RegionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegionStatus:
+def _deserialize_json(data: dict) -> RegionStatus:
     out: RegionStatus = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]

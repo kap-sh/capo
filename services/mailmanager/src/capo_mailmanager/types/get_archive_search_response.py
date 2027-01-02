@@ -31,7 +31,7 @@ class GetArchiveSearchResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResponse:
     out: GetArchiveSearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveId") is not None:
         out["archive_id"] = data["ArchiveId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResponse:
         import capo_mailmanager.types.archive_filters
 
         out["filters"] = (
-            capo_mailmanager.types.archive_filters.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_filters._deserialize_aws_json_1_0(
                 data["Filters"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["from_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["FromTimestamp"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["to_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["ToTimestamp"]
             )
         )
@@ -64,28 +64,28 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveSearchResponse:
     if data.get("Status") is not None:
         import capo_mailmanager.types.search_status
 
-        out["status"] = capo_mailmanager.types.search_status.deserialize_aws_json_1_0(
+        out["status"] = capo_mailmanager.types.search_status._deserialize_aws_json_1_0(
             data["Status"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetArchiveSearchResponse:
+def _deserialize_cbor(data: dict) -> GetArchiveSearchResponse:
     out: GetArchiveSearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveId") is not None:
         out["archive_id"] = data["ArchiveId"]
     if data.get("Filters") is not None:
         import capo_mailmanager.types.archive_filters
 
-        out["filters"] = capo_mailmanager.types.archive_filters.deserialize_cbor(
+        out["filters"] = capo_mailmanager.types.archive_filters._deserialize_cbor(
             data["Filters"]
         )
     if data.get("FromTimestamp") is not None:
         import capo_mailmanager.types._prelude.timestamp
 
         out["from_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["FromTimestamp"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_cbor(data: dict) -> GetArchiveSearchResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["to_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["ToTimestamp"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_cbor(data: dict) -> GetArchiveSearchResponse:
     if data.get("Status") is not None:
         import capo_mailmanager.types.search_status
 
-        out["status"] = capo_mailmanager.types.search_status.deserialize_cbor(
+        out["status"] = capo_mailmanager.types.search_status._deserialize_cbor(
             data["Status"]
         )
     return out

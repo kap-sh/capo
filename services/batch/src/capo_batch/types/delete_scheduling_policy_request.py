@@ -14,7 +14,7 @@ class DeleteSchedulingPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSchedulingPolicyRequest) -> dict:
+def _serialize_json(value: DeleteSchedulingPolicyRequest) -> dict:
     out: dict = {}
     if "arn" in value:
         out["arn"] = value["arn"]

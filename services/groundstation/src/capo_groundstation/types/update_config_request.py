@@ -23,12 +23,12 @@ class UpdateConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigRequest) -> dict:
+def _serialize_json(value: UpdateConfigRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_groundstation.types.config_type_data
 
-    out["configData"] = capo_groundstation.types.config_type_data.serialize_json(
+    out["configData"] = capo_groundstation.types.config_type_data._serialize_json(
         value["config_data"]
     )
     return out

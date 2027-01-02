@@ -37,7 +37,7 @@ class InlineSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineSetting) -> dict:
+def _serialize_json(value: InlineSetting) -> dict:
     out: dict = {}
     out["runSettingId"] = value["run_setting_id"]
     if "name" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: InlineSetting) -> dict:
     if "run_tags" in value:
         import capo_omics.types.tag_map
 
-        out["runTags"] = capo_omics.types.tag_map.serialize_json(value["run_tags"])
+        out["runTags"] = capo_omics.types.tag_map._serialize_json(value["run_tags"])
     if "engine_settings" in value:
         out["engineSettings"] = value["engine_settings"]
     if "parameters_uri" in value:

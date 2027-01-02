@@ -13,14 +13,14 @@ class OutputLocationRef(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputLocationRef) -> dict:
+def _serialize_json(value: OutputLocationRef) -> dict:
     out: dict = {}
     if "destination_ref_id" in value:
         out["destinationRefId"] = value["destination_ref_id"]
     return out
 
 
-def deserialize_json(data: dict) -> OutputLocationRef:
+def _deserialize_json(data: dict) -> OutputLocationRef:
     out: OutputLocationRef = {}  # type: ignore[typeddict-item]
     if data.get("destinationRefId") is not None:
         out["destination_ref_id"] = data["destinationRefId"]

@@ -34,7 +34,7 @@ ModifyReflectionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModifyReflectionConfiguration) -> dict:
+def _serialize_json(value: ModifyReflectionConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ModifyReflectionConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: ModifyReflectionConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.episodic_reflection_configuration_input
 
         return {
-            "episodicReflectionConfiguration": capo_bedrock_agentcore_control.types.episodic_reflection_configuration_input.serialize_json(
+            "episodicReflectionConfiguration": capo_bedrock_agentcore_control.types.episodic_reflection_configuration_input._serialize_json(
                 value["episodicReflectionConfiguration"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: ModifyReflectionConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.custom_reflection_configuration_input
 
         return {
-            "customReflectionConfiguration": capo_bedrock_agentcore_control.types.custom_reflection_configuration_input.serialize_json(
+            "customReflectionConfiguration": capo_bedrock_agentcore_control.types.custom_reflection_configuration_input._serialize_json(
                 value["customReflectionConfiguration"]
             )
         }
@@ -59,13 +59,13 @@ def serialize_json(value: ModifyReflectionConfiguration) -> dict:
         raise SerializationError("ModifyReflectionConfiguration: no variant present")
 
 
-def redact_sensitive(value: ModifyReflectionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyReflectionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "episodicReflectionConfiguration" in value:
         import capo_bedrock_agentcore_control.types.episodic_reflection_configuration_input
 
         out["episodicReflectionConfiguration"] = (
-            capo_bedrock_agentcore_control.types.episodic_reflection_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_reflection_configuration_input._redact_sensitive(
                 value["episodicReflectionConfiguration"]
             )
         )
@@ -73,7 +73,7 @@ def redact_sensitive(value: ModifyReflectionConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.custom_reflection_configuration_input
 
         out["customReflectionConfiguration"] = (
-            capo_bedrock_agentcore_control.types.custom_reflection_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.custom_reflection_configuration_input._redact_sensitive(
                 value["customReflectionConfiguration"]
             )
         )

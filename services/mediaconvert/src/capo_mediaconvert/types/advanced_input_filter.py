@@ -10,9 +10,9 @@ AdvancedInputFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedInputFilter) -> str:
+def _serialize_json(value: AdvancedInputFilter) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AdvancedInputFilter:
+def _deserialize_json(data: str) -> AdvancedInputFilter:
     return cast(AdvancedInputFilter, data)

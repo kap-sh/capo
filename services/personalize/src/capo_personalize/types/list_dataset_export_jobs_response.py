@@ -19,13 +19,13 @@ class ListDatasetExportJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDatasetExportJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDatasetExportJobsResponse:
     out: ListDatasetExportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetExportJobs") is not None:
         import capo_personalize.types.dataset_export_jobs
 
         out["dataset_export_jobs"] = (
-            capo_personalize.types.dataset_export_jobs.deserialize_aws_json_1_1(
+            capo_personalize.types.dataset_export_jobs._deserialize_aws_json_1_1(
                 data["datasetExportJobs"]
             )
         )

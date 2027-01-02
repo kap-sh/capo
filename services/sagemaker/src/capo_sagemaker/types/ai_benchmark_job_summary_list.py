@@ -11,7 +11,7 @@ AIBenchmarkJobSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AIBenchmarkJobSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> AIBenchmarkJobSummaryList:
     import capo_sagemaker.types.ai_benchmark_job_summary
 
     out: AIBenchmarkJobSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> AIBenchmarkJobSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_benchmark_job_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.ai_benchmark_job_summary._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

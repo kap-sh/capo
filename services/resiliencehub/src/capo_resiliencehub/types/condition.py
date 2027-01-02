@@ -19,12 +19,12 @@ class Condition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Condition) -> dict:
+def _serialize_json(value: Condition) -> dict:
     out: dict = {}
     out["field"] = value["field"]
     import capo_resiliencehub.types.condition_operator_type
 
-    out["operator"] = capo_resiliencehub.types.condition_operator_type.serialize_json(
+    out["operator"] = capo_resiliencehub.types.condition_operator_type._serialize_json(
         value["operator"]
     )
     if "value" in value:

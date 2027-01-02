@@ -24,12 +24,12 @@ class ListInsightsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInsightsRequest) -> dict:
+def _serialize_json(value: ListInsightsRequest) -> dict:
     out: dict = {}
     import capo_devops_guru.types.list_insights_status_filter
 
     out["StatusFilter"] = (
-        capo_devops_guru.types.list_insights_status_filter.serialize_json(
+        capo_devops_guru.types.list_insights_status_filter._serialize_json(
             value["status_filter"]
         )
     )

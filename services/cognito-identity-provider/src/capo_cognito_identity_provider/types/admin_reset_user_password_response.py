@@ -8,6 +8,6 @@ class AdminResetUserPasswordResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdminResetUserPasswordResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AdminResetUserPasswordResponse:
     out: AdminResetUserPasswordResponse = {}  # type: ignore[typeddict-item]
     return out

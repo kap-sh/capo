@@ -19,13 +19,13 @@ class TagsType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TagsType:
+def _deserialize_query(el: Element) -> TagsType:
     out: TagsType = {}  # type: ignore[typeddict-item]
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_auto_scaling.types.tag_description_list
 
-        out["tags"] = capo_auto_scaling.types.tag_description_list.deserialize_query(
+        out["tags"] = capo_auto_scaling.types.tag_description_list._deserialize_query(
             child_tags
         )
     child_next_token = el.find("NextToken")

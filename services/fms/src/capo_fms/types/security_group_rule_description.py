@@ -27,7 +27,7 @@ class SecurityGroupRuleDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SecurityGroupRuleDescription:
+def _deserialize_aws_json_1_1(data: dict) -> SecurityGroupRuleDescription:
     out: SecurityGroupRuleDescription = {}  # type: ignore[typeddict-item]
     if data.get("IPV4Range") is not None:
         out["ipv4_range"] = data["IPV4Range"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> SecurityGroupRuleDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SecurityGroupRuleDescription:
+def _deserialize_cbor(data: dict) -> SecurityGroupRuleDescription:
     out: SecurityGroupRuleDescription = {}  # type: ignore[typeddict-item]
     if data.get("IPV4Range") is not None:
         out["ipv4_range"] = data["IPV4Range"]

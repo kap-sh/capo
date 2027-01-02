@@ -16,14 +16,14 @@ class ModelInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelInput) -> dict:
+def _serialize_aws_json_1_1(value: ModelInput) -> dict:
     out: dict = {}
     if "data_input_config" in value:
         out["DataInputConfig"] = value["data_input_config"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelInput:
+def _deserialize_aws_json_1_1(data: dict) -> ModelInput:
     out: ModelInput = {}  # type: ignore[typeddict-item]
     if data.get("DataInputConfig") is not None:
         out["data_input_config"] = data["DataInputConfig"]

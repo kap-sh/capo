@@ -19,7 +19,7 @@ class TargetConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TargetConfiguration:
+def _deserialize_ec2_query(el: Element) -> TargetConfiguration:
     out: TargetConfiguration = {}  # type: ignore[typeddict-item]
     child_instance_count = el.find("instanceCount")
     if child_instance_count is not None:

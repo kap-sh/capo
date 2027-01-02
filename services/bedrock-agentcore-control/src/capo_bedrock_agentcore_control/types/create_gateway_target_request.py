@@ -54,7 +54,7 @@ class CreateGatewayTargetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGatewayTargetRequest) -> dict:
+def _serialize_json(value: CreateGatewayTargetRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -65,7 +65,7 @@ def serialize_json(value: CreateGatewayTargetRequest) -> dict:
     import capo_bedrock_agentcore_control.types.target_configuration
 
     out["targetConfiguration"] = (
-        capo_bedrock_agentcore_control.types.target_configuration.serialize_json(
+        capo_bedrock_agentcore_control.types.target_configuration._serialize_json(
             value["target_configuration"]
         )
     )
@@ -73,7 +73,7 @@ def serialize_json(value: CreateGatewayTargetRequest) -> dict:
         import capo_bedrock_agentcore_control.types.credential_provider_configurations
 
         out["credentialProviderConfigurations"] = (
-            capo_bedrock_agentcore_control.types.credential_provider_configurations.serialize_json(
+            capo_bedrock_agentcore_control.types.credential_provider_configurations._serialize_json(
                 value["credential_provider_configurations"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: CreateGatewayTargetRequest) -> dict:
         import capo_bedrock_agentcore_control.types.metadata_configuration
 
         out["metadataConfiguration"] = (
-            capo_bedrock_agentcore_control.types.metadata_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.metadata_configuration._serialize_json(
                 value["metadata_configuration"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: CreateGatewayTargetRequest) -> dict:
         import capo_bedrock_agentcore_control.types.private_endpoint
 
         out["privateEndpoint"] = (
-            capo_bedrock_agentcore_control.types.private_endpoint.serialize_json(
+            capo_bedrock_agentcore_control.types.private_endpoint._serialize_json(
                 value["private_endpoint"]
             )
         )
@@ -97,14 +97,14 @@ def serialize_json(value: CreateGatewayTargetRequest) -> dict:
         import capo_bedrock_agentcore_control.types.certificate_configuration_list
 
         out["certificateConfigurations"] = (
-            capo_bedrock_agentcore_control.types.certificate_configuration_list.serialize_json(
+            capo_bedrock_agentcore_control.types.certificate_configuration_list._serialize_json(
                 value["certificate_configurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateGatewayTargetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGatewayTargetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -114,7 +114,7 @@ def redact_sensitive(value: CreateGatewayTargetRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.target_configuration
 
         out["target_configuration"] = (
-            capo_bedrock_agentcore_control.types.target_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.target_configuration._redact_sensitive(
                 value["target_configuration"]
             )
         )
@@ -122,7 +122,7 @@ def redact_sensitive(value: CreateGatewayTargetRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.credential_provider_configurations
 
         out["credential_provider_configurations"] = (
-            capo_bedrock_agentcore_control.types.credential_provider_configurations.redact_sensitive(
+            capo_bedrock_agentcore_control.types.credential_provider_configurations._redact_sensitive(
                 value["credential_provider_configurations"]
             )
         )

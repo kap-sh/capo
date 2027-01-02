@@ -11,13 +11,13 @@ InlineRedactionUrls: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineRedactionUrls) -> list:
+def _serialize_json(value: InlineRedactionUrls) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> InlineRedactionUrls:
+def _deserialize_json(data: list) -> InlineRedactionUrls:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: InlineRedactionUrls) -> list[Any]:
+def _redact_sensitive(value: InlineRedactionUrls) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -8,6 +8,6 @@ class DeleteAccountPoolOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAccountPoolOutput:
+def _deserialize_json(data: dict) -> DeleteAccountPoolOutput:
     out: DeleteAccountPoolOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -22,24 +22,24 @@ class GeoSpatialColumnGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeoSpatialColumnGroup) -> dict:
+def _serialize_json(value: GeoSpatialColumnGroup) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "country_code" in value:
         import capo_quicksight.types.geo_spatial_country_code
 
         out["CountryCode"] = (
-            capo_quicksight.types.geo_spatial_country_code.serialize_json(
+            capo_quicksight.types.geo_spatial_country_code._serialize_json(
                 value["country_code"]
             )
         )
     import capo_quicksight.types.column_list
 
-    out["Columns"] = capo_quicksight.types.column_list.serialize_json(value["columns"])
+    out["Columns"] = capo_quicksight.types.column_list._serialize_json(value["columns"])
     return out
 
 
-def deserialize_json(data: dict) -> GeoSpatialColumnGroup:
+def _deserialize_json(data: dict) -> GeoSpatialColumnGroup:
     out: GeoSpatialColumnGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> GeoSpatialColumnGroup:
         import capo_quicksight.types.geo_spatial_country_code
 
         out["country_code"] = (
-            capo_quicksight.types.geo_spatial_country_code.deserialize_json(
+            capo_quicksight.types.geo_spatial_country_code._deserialize_json(
                 data["CountryCode"]
             )
         )
     if data.get("Columns") is not None:
         import capo_quicksight.types.column_list
 
-        out["columns"] = capo_quicksight.types.column_list.deserialize_json(
+        out["columns"] = capo_quicksight.types.column_list._deserialize_json(
             data["Columns"]
         )
     else:

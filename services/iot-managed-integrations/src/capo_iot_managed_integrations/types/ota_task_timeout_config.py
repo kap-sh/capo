@@ -16,14 +16,14 @@ class OtaTaskTimeoutConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OtaTaskTimeoutConfig) -> dict:
+def _serialize_json(value: OtaTaskTimeoutConfig) -> dict:
     out: dict = {}
     if "in_progress_timeout_in_minutes" in value:
         out["InProgressTimeoutInMinutes"] = value["in_progress_timeout_in_minutes"]
     return out
 
 
-def deserialize_json(data: dict) -> OtaTaskTimeoutConfig:
+def _deserialize_json(data: dict) -> OtaTaskTimeoutConfig:
     out: OtaTaskTimeoutConfig = {}  # type: ignore[typeddict-item]
     if data.get("InProgressTimeoutInMinutes") is not None:
         out["in_progress_timeout_in_minutes"] = data["InProgressTimeoutInMinutes"]

@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BaseException":
-            raise capo_opensearch.errors.base_exception.BaseException.from_json(
+            raise capo_opensearch.errors.base_exception.BaseException._from_json(
                 data, message, response=response
             )
         case "DependencyFailureException":
-            raise capo_opensearch.errors.dependency_failure_exception.DependencyFailureException.from_json(
+            raise capo_opensearch.errors.dependency_failure_exception.DependencyFailureException._from_json(
                 data, message, response=response
             )
         case "DisabledOperationException":
-            raise capo_opensearch.errors.disabled_operation_exception.DisabledOperationException.from_json(
+            raise capo_opensearch.errors.disabled_operation_exception.DisabledOperationException._from_json(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_opensearch.errors.internal_exception.InternalException.from_json(
+            raise capo_opensearch.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_opensearch.errors.validation_exception.ValidationException.from_json(
+            raise capo_opensearch.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_opensearch.types.delete_data_source_response.DeleteDataSourceResponse:
     out: capo_opensearch.types.delete_data_source_response.DeleteDataSourceResponse = (
-        capo_opensearch.types.delete_data_source_response.deserialize_json(
+        capo_opensearch.types.delete_data_source_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_opensearch.types.delete_data_source_response.DeleteDataSourceResponse:
     out: capo_opensearch.types.delete_data_source_response.DeleteDataSourceResponse = (
-        capo_opensearch.types.delete_data_source_response.deserialize_json(
+        capo_opensearch.types.delete_data_source_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

@@ -131,7 +131,7 @@ class ExadbVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateExadbVmCluster")
         )
         input_: capo_odb.types.create_exadb_vm_cluster_input.CreateExadbVmClusterInput = {
@@ -211,7 +211,7 @@ class ExadbVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExadbVmCluster")
         )
         input_: capo_odb.types.get_exadb_vm_cluster_input.GetExadbVmClusterInput = {
@@ -285,7 +285,7 @@ class ExadbVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateExadbVmCluster")
         )
         input_: capo_odb.types.update_exadb_vm_cluster_input.UpdateExadbVmClusterInput = {
@@ -357,7 +357,7 @@ class ExadbVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteExadbVmCluster")
         )
         input_: capo_odb.types.delete_exadb_vm_cluster_input.DeleteExadbVmClusterInput = {
@@ -412,7 +412,7 @@ class ExadbVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExadbVmClusters")
         )
         input_: capo_odb.types.list_exadb_vm_clusters_input.ListExadbVmClustersInput = {}
@@ -469,7 +469,7 @@ class ExadbVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AssociateVirtualMachinesToExadbVmCluster"),
         )
@@ -523,7 +523,7 @@ class ExadbVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisassociateVirtualMachinesFromExadbVmCluster"),
         )
@@ -628,7 +628,7 @@ class AsyncExadbVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateExadbVmCluster")
         )
         input_: capo_odb.types.create_exadb_vm_cluster_input.CreateExadbVmClusterInput = {
@@ -709,7 +709,7 @@ class AsyncExadbVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExadbVmCluster")
         )
         input_: capo_odb.types.get_exadb_vm_cluster_input.GetExadbVmClusterInput = {
@@ -784,7 +784,7 @@ class AsyncExadbVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateExadbVmCluster")
         )
         input_: capo_odb.types.update_exadb_vm_cluster_input.UpdateExadbVmClusterInput = {
@@ -857,7 +857,7 @@ class AsyncExadbVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteExadbVmCluster")
         )
         input_: capo_odb.types.delete_exadb_vm_cluster_input.DeleteExadbVmClusterInput = {
@@ -913,7 +913,7 @@ class AsyncExadbVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExadbVmClusters")
         )
         input_: capo_odb.types.list_exadb_vm_clusters_input.ListExadbVmClustersInput = {}
@@ -971,7 +971,7 @@ class AsyncExadbVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AssociateVirtualMachinesToExadbVmCluster"),
         )
@@ -1026,7 +1026,7 @@ class AsyncExadbVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisassociateVirtualMachinesFromExadbVmCluster"),
         )

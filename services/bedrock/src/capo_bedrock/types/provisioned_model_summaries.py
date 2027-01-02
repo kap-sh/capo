@@ -11,12 +11,12 @@ ProvisionedModelSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProvisionedModelSummaries:
+def _deserialize_json(data: list) -> ProvisionedModelSummaries:
     import capo_bedrock.types.provisioned_model_summary
 
     out: ProvisionedModelSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.provisioned_model_summary.deserialize_json(item))
+        out.append(capo_bedrock.types.provisioned_model_summary._deserialize_json(item))
     return out

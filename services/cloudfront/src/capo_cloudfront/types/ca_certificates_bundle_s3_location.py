@@ -22,7 +22,7 @@ class CaCertificatesBundleS3Location(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CaCertificatesBundleS3Location, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)

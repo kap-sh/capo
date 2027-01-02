@@ -72,7 +72,7 @@ class AnalyticsWidgetDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyticsWidgetDefinition:
+def _deserialize_json(data: dict) -> AnalyticsWidgetDefinition:
     out: AnalyticsWidgetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AnalyticsWidgetDefinition:
     if data.get("Status") is not None:
         import capo_connect.types.analytics_widget_status
 
-        out["status"] = capo_connect.types.analytics_widget_status.deserialize_json(
+        out["status"] = capo_connect.types.analytics_widget_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> AnalyticsWidgetDefinition:
     if data.get("Type") is not None:
         import capo_connect.types.analytics_widget_type
 
-        out["type"] = capo_connect.types.analytics_widget_type.deserialize_json(
+        out["type"] = capo_connect.types.analytics_widget_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> AnalyticsWidgetDefinition:
         import capo_connect.types.analytics_widget_metric_configuration
 
         out["metric_configuration"] = (
-            capo_connect.types.analytics_widget_metric_configuration.deserialize_json(
+            capo_connect.types.analytics_widget_metric_configuration._deserialize_json(
                 data["MetricConfiguration"]
             )
         )
@@ -133,13 +133,13 @@ def deserialize_json(data: dict) -> AnalyticsWidgetDefinition:
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("CreatedUser") is not None:
         import capo_connect.types.created_by_info
 
-        out["created_user"] = capo_connect.types.created_by_info.deserialize_json(
+        out["created_user"] = capo_connect.types.created_by_info._deserialize_json(
             data["CreatedUser"]
         )
     if data.get("LastModifiedRegion") is not None:
@@ -147,14 +147,16 @@ def deserialize_json(data: dict) -> AnalyticsWidgetDefinition:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedUser") is not None:
         import capo_connect.types.created_by_info
 
-        out["last_modified_user"] = capo_connect.types.created_by_info.deserialize_json(
-            data["LastModifiedUser"]
+        out["last_modified_user"] = (
+            capo_connect.types.created_by_info._deserialize_json(
+                data["LastModifiedUser"]
+            )
         )
     if data.get("TemplateType") is not None:
         out["template_type"] = data["TemplateType"]
@@ -163,5 +165,5 @@ def deserialize_json(data: dict) -> AnalyticsWidgetDefinition:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     return out

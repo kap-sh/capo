@@ -13,7 +13,7 @@ ArtifactHeaders: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ArtifactHeaders:
+def _deserialize_json(data: dict) -> ArtifactHeaders:
     out: ArtifactHeaders = {}
     for key, value in data.items():
         if value is None:

@@ -22,6 +22,6 @@ class ListAnomalyDetectorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnomalyDetectorsRequest) -> dict:
+def _serialize_json(value: ListAnomalyDetectorsRequest) -> dict:
     out: dict = {}
     return out

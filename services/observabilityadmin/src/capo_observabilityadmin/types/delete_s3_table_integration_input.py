@@ -14,7 +14,7 @@ class DeleteS3TableIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteS3TableIntegrationInput) -> dict:
+def _serialize_json(value: DeleteS3TableIntegrationInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     return out

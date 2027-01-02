@@ -30,7 +30,7 @@ class PostLaunchActions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostLaunchActions) -> dict:
+def _serialize_json(value: PostLaunchActions) -> dict:
     out: dict = {}
     if "deployment" in value:
         out["deployment"] = value["deployment"]
@@ -43,13 +43,13 @@ def serialize_json(value: PostLaunchActions) -> dict:
     if "ssm_documents" in value:
         import capo_mgn.types.ssm_documents
 
-        out["ssmDocuments"] = capo_mgn.types.ssm_documents.serialize_json(
+        out["ssmDocuments"] = capo_mgn.types.ssm_documents._serialize_json(
             value["ssm_documents"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PostLaunchActions:
+def _deserialize_json(data: dict) -> PostLaunchActions:
     out: PostLaunchActions = {}  # type: ignore[typeddict-item]
     if data.get("deployment") is not None:
         out["deployment"] = data["deployment"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> PostLaunchActions:
     if data.get("ssmDocuments") is not None:
         import capo_mgn.types.ssm_documents
 
-        out["ssm_documents"] = capo_mgn.types.ssm_documents.deserialize_json(
+        out["ssm_documents"] = capo_mgn.types.ssm_documents._deserialize_json(
             data["ssmDocuments"]
         )
     return out

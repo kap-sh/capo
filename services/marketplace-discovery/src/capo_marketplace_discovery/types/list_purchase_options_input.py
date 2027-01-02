@@ -25,7 +25,7 @@ class ListPurchaseOptionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPurchaseOptionsInput) -> dict:
+def _serialize_json(value: ListPurchaseOptionsInput) -> dict:
     out: dict = {}
     if "locale" in value:
         out["locale"] = value["locale"]
@@ -33,7 +33,7 @@ def serialize_json(value: ListPurchaseOptionsInput) -> dict:
         import capo_marketplace_discovery.types.purchase_option_filter_list
 
         out["filters"] = (
-            capo_marketplace_discovery.types.purchase_option_filter_list.serialize_json(
+            capo_marketplace_discovery.types.purchase_option_filter_list._serialize_json(
                 value["filters"]
             )
         )

@@ -23,7 +23,7 @@ class ListSandboxesForProjectInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSandboxesForProjectInput) -> dict:
+def _serialize_aws_json_1_1(value: ListSandboxesForProjectInput) -> dict:
     out: dict = {}
     out["projectName"] = value["project_name"]
     if "max_results" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ListSandboxesForProjectInput) -> dict:
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_aws_json_1_1(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "next_token" in value:
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ListSandboxesForProjectInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSandboxesForProjectInput) -> dict:
+def _serialize_cbor(value: ListSandboxesForProjectInput) -> dict:
     out: dict = {}
     out["projectName"] = value["project_name"]
     if "max_results" in value:
@@ -48,7 +48,7 @@ def serialize_cbor(value: ListSandboxesForProjectInput) -> dict:
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_cbor(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_cbor(
             value["sort_order"]
         )
     if "next_token" in value:
@@ -56,7 +56,7 @@ def serialize_cbor(value: ListSandboxesForProjectInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ListSandboxesForProjectInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListSandboxesForProjectInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

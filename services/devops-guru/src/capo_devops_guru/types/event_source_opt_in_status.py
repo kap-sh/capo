@@ -9,9 +9,9 @@ EventSourceOptInStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventSourceOptInStatus) -> str:
+def _serialize_json(value: EventSourceOptInStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EventSourceOptInStatus:
+def _deserialize_json(data: str) -> EventSourceOptInStatus:
     return cast(EventSourceOptInStatus, data)

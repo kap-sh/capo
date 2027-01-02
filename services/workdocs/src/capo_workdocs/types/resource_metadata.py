@@ -34,12 +34,12 @@ class ResourceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceMetadata:
+def _deserialize_json(data: dict) -> ResourceMetadata:
     out: ResourceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_workdocs.types.resource_type
 
-        out["type"] = capo_workdocs.types.resource_type.deserialize_json(data["Type"])
+        out["type"] = capo_workdocs.types.resource_type._deserialize_json(data["Type"])
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("OriginalName") is not None:
@@ -51,13 +51,15 @@ def deserialize_json(data: dict) -> ResourceMetadata:
     if data.get("Owner") is not None:
         import capo_workdocs.types.user_metadata
 
-        out["owner"] = capo_workdocs.types.user_metadata.deserialize_json(data["Owner"])
+        out["owner"] = capo_workdocs.types.user_metadata._deserialize_json(
+            data["Owner"]
+        )
     if data.get("ParentId") is not None:
         out["parent_id"] = data["ParentId"]
     return out
 
 
-def redact_sensitive(value: ResourceMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: ResourceMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -66,7 +68,7 @@ def redact_sensitive(value: ResourceMetadata) -> dict[str, Any]:
     if "owner" in value:
         import capo_workdocs.types.user_metadata
 
-        out["owner"] = capo_workdocs.types.user_metadata.redact_sensitive(
+        out["owner"] = capo_workdocs.types.user_metadata._redact_sensitive(
             value["owner"]
         )
     return out

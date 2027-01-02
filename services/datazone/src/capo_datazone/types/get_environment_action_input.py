@@ -19,6 +19,6 @@ class GetEnvironmentActionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnvironmentActionInput) -> dict:
+def _serialize_json(value: GetEnvironmentActionInput) -> dict:
     out: dict = {}
     return out

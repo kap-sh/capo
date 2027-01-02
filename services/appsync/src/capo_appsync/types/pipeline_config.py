@@ -14,23 +14,23 @@ class PipelineConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineConfig) -> dict:
+def _serialize_json(value: PipelineConfig) -> dict:
     out: dict = {}
     if "functions" in value:
         import capo_appsync.types.functions_ids
 
-        out["functions"] = capo_appsync.types.functions_ids.serialize_json(
+        out["functions"] = capo_appsync.types.functions_ids._serialize_json(
             value["functions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipelineConfig:
+def _deserialize_json(data: dict) -> PipelineConfig:
     out: PipelineConfig = {}  # type: ignore[typeddict-item]
     if data.get("functions") is not None:
         import capo_appsync.types.functions_ids
 
-        out["functions"] = capo_appsync.types.functions_ids.deserialize_json(
+        out["functions"] = capo_appsync.types.functions_ids._deserialize_json(
             data["functions"]
         )
     return out

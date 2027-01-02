@@ -24,13 +24,13 @@ class FilterLogEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FilterLogEventsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> FilterLogEventsResponse:
     out: FilterLogEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_cloudwatch_logs.types.filtered_log_events
 
         out["events"] = (
-            capo_cloudwatch_logs.types.filtered_log_events.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.filtered_log_events._deserialize_aws_json_1_1(
                 data["events"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> FilterLogEventsResponse:
         import capo_cloudwatch_logs.types.searched_log_streams
 
         out["searched_log_streams"] = (
-            capo_cloudwatch_logs.types.searched_log_streams.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.searched_log_streams._deserialize_aws_json_1_1(
                 data["searchedLogStreams"]
             )
         )

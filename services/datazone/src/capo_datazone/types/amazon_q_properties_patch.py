@@ -13,7 +13,7 @@ class AmazonQPropertiesPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonQPropertiesPatch) -> dict:
+def _serialize_json(value: AmazonQPropertiesPatch) -> dict:
     out: dict = {}
     out["isEnabled"] = value["is_enabled"]
     if "profile_arn" in value:

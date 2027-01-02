@@ -26,7 +26,7 @@ class SignalWorkflowExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SignalWorkflowExecutionInput) -> dict:
+def _serialize_aws_json_1_0(value: SignalWorkflowExecutionInput) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     out["workflowId"] = value["workflow_id"]

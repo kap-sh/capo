@@ -42,43 +42,43 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_comprehend.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_comprehend.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KmsKeyValidationException":
-            raise capo_comprehend.errors.kms_key_validation_exception.KmsKeyValidationException.from_aws_json_1_1(
+            raise capo_comprehend.errors.kms_key_validation_exception.KmsKeyValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_comprehend.errors.resource_in_use_exception.ResourceInUseException.from_aws_json_1_1(
+            raise capo_comprehend.errors.resource_in_use_exception.ResourceInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceLimitExceededException":
-            raise capo_comprehend.errors.resource_limit_exceeded_exception.ResourceLimitExceededException.from_aws_json_1_1(
+            raise capo_comprehend.errors.resource_limit_exceeded_exception.ResourceLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_comprehend.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_comprehend.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceUnavailableException":
-            raise capo_comprehend.errors.resource_unavailable_exception.ResourceUnavailableException.from_aws_json_1_1(
+            raise capo_comprehend.errors.resource_unavailable_exception.ResourceUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_comprehend.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_comprehend.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_comprehend.errors.too_many_tags_exception.TooManyTagsException.from_aws_json_1_1(
+            raise capo_comprehend.errors.too_many_tags_exception.TooManyTagsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedLanguageException":
-            raise capo_comprehend.errors.unsupported_language_exception.UnsupportedLanguageException.from_aws_json_1_1(
+            raise capo_comprehend.errors.unsupported_language_exception.UnsupportedLanguageException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -89,7 +89,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.create_flywheel_response.CreateFlywheelResponse:
     out: capo_comprehend.types.create_flywheel_response.CreateFlywheelResponse = (
-        capo_comprehend.types.create_flywheel_response.deserialize_aws_json_1_1(
+        capo_comprehend.types.create_flywheel_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -100,7 +100,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.create_flywheel_response.CreateFlywheelResponse:
     out: capo_comprehend.types.create_flywheel_response.CreateFlywheelResponse = (
-        capo_comprehend.types.create_flywheel_response.deserialize_aws_json_1_1(
+        capo_comprehend.types.create_flywheel_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -152,7 +152,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Comprehend_20171127.CreateFlywheel"
     body: bytes | None = json.dumps(
-        capo_comprehend.types.create_flywheel_request.serialize_aws_json_1_1(input_),
+        capo_comprehend.types.create_flywheel_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

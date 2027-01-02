@@ -8,6 +8,6 @@ class DisassociateCurationPolicyResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DisassociateCurationPolicyResponse:
+def _deserialize_cbor(data: dict) -> DisassociateCurationPolicyResponse:
     out: DisassociateCurationPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

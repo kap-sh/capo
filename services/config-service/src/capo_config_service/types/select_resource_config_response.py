@@ -20,19 +20,19 @@ class SelectResourceConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SelectResourceConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SelectResourceConfigResponse:
     out: SelectResourceConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_config_service.types.results
 
-        out["results"] = capo_config_service.types.results.deserialize_aws_json_1_1(
+        out["results"] = capo_config_service.types.results._deserialize_aws_json_1_1(
             data["Results"]
         )
     if data.get("QueryInfo") is not None:
         import capo_config_service.types.query_info
 
         out["query_info"] = (
-            capo_config_service.types.query_info.deserialize_aws_json_1_1(
+            capo_config_service.types.query_info._deserialize_aws_json_1_1(
                 data["QueryInfo"]
             )
         )

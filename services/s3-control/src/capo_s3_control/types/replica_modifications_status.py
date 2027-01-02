@@ -11,17 +11,19 @@ ReplicaModificationsStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: ReplicaModificationsStatus) -> str:
+def _to_xml_text(value: ReplicaModificationsStatus) -> str:
     return value
 
 
-def from_xml_text(text: str) -> ReplicaModificationsStatus:
+def _from_xml_text(text: str) -> ReplicaModificationsStatus:
     return cast(ReplicaModificationsStatus, text)
 
 
-def serialize_xml(value: ReplicaModificationsStatus, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(
+    value: ReplicaModificationsStatus, parent: Element, tag: str
+) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> ReplicaModificationsStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ReplicaModificationsStatus:
+    return _from_xml_text(el.text or "")

@@ -18,7 +18,7 @@ class IsolineTrailerOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineTrailerOptions) -> dict:
+def _serialize_json(value: IsolineTrailerOptions) -> dict:
     out: dict = {}
     if "axle_count" in value:
         out["AxleCount"] = value["axle_count"]
@@ -27,7 +27,7 @@ def serialize_json(value: IsolineTrailerOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: IsolineTrailerOptions) -> dict[str, Any]:
+def _redact_sensitive(value: IsolineTrailerOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "axle_count" in value:
         out["axle_count"] = "*** Sensitive Data Redacted ***"

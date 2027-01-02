@@ -76,11 +76,11 @@ class License:
         ) -> dict[str, Any]:
             import capo_grafana.types.associate_license_response
 
-            return capo_grafana.types.associate_license_response.redact_sensitive(
+            return capo_grafana.types.associate_license_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AssociateLicense", redact_output=_redact_output),
         )
@@ -140,11 +140,11 @@ class License:
         ) -> dict[str, Any]:
             import capo_grafana.types.disassociate_license_response
 
-            return capo_grafana.types.disassociate_license_response.redact_sensitive(
+            return capo_grafana.types.disassociate_license_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisassociateLicense", redact_output=_redact_output),
         )
@@ -210,11 +210,11 @@ class AsyncLicense:
         ) -> dict[str, Any]:
             import capo_grafana.types.associate_license_response
 
-            return capo_grafana.types.associate_license_response.redact_sensitive(
+            return capo_grafana.types.associate_license_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AssociateLicense", redact_output=_redact_output),
         )
@@ -275,11 +275,11 @@ class AsyncLicense:
         ) -> dict[str, Any]:
             import capo_grafana.types.disassociate_license_response
 
-            return capo_grafana.types.disassociate_license_response.redact_sensitive(
+            return capo_grafana.types.disassociate_license_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisassociateLicense", redact_output=_redact_output),
         )

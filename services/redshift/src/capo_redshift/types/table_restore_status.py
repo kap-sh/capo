@@ -51,7 +51,7 @@ class TableRestoreStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TableRestoreStatus:
+def _deserialize_query(el: Element) -> TableRestoreStatus:
     out: TableRestoreStatus = {}  # type: ignore[typeddict-item]
     child_table_restore_request_id = el.find("TableRestoreRequestId")
     if child_table_restore_request_id is not None:
@@ -60,8 +60,10 @@ def deserialize_query(el: Element) -> TableRestoreStatus:
     if child_status is not None:
         import capo_redshift.types.table_restore_status_type
 
-        out["status"] = capo_redshift.types.table_restore_status_type.deserialize_query(
-            child_status
+        out["status"] = (
+            capo_redshift.types.table_restore_status_type._deserialize_query(
+                child_status
+            )
         )
     child_message = el.find("Message")
     if child_message is not None:
@@ -70,7 +72,7 @@ def deserialize_query(el: Element) -> TableRestoreStatus:
     if child_request_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["request_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["request_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_request_time
         )
     child_progress_in_mega_bytes = el.find("ProgressInMegaBytes")

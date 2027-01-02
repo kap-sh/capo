@@ -17,14 +17,14 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "values" in value:
         import capo_opensearch.types.value_string_list
 
-        out["Values"] = capo_opensearch.types.value_string_list.serialize_json(
+        out["Values"] = capo_opensearch.types.value_string_list._serialize_json(
             value["values"]
         )
     return out

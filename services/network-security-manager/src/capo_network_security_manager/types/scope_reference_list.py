@@ -11,12 +11,12 @@ ScopeReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeReferenceList) -> list:
+def _serialize_json(value: ScopeReferenceList) -> list:
     import capo_network_security_manager.types.scope_reference
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_security_manager.types.scope_reference.serialize_json(item)
+            capo_network_security_manager.types.scope_reference._serialize_json(item)
         )
     return out

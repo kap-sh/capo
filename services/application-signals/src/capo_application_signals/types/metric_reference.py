@@ -28,7 +28,7 @@ class MetricReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricReference:
+def _deserialize_json(data: dict) -> MetricReference:
     out: MetricReference = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> MetricReference:
     if data.get("Dimensions") is not None:
         import capo_application_signals.types.dimensions
 
-        out["dimensions"] = capo_application_signals.types.dimensions.deserialize_json(
+        out["dimensions"] = capo_application_signals.types.dimensions._deserialize_json(
             data["Dimensions"]
         )
     if data.get("MetricName") is not None:

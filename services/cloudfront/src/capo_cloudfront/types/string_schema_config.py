@@ -24,7 +24,7 @@ class StringSchemaConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: StringSchemaConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: StringSchemaConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "comment" in value:
         SubElement(el, "Comment").text = str(value["comment"])
@@ -33,7 +33,7 @@ def serialize_xml(value: StringSchemaConfig, parent: Element, tag: str) -> None:
     SubElement(el, "Required").text = "true" if value["required"] else "false"
 
 
-def deserialize_xml(el: Element) -> StringSchemaConfig:
+def _deserialize_xml(el: Element) -> StringSchemaConfig:
     out: StringSchemaConfig = {}  # type: ignore[typeddict-item]
     child_comment = el.find("Comment")
     if child_comment is not None:
@@ -49,7 +49,7 @@ def deserialize_xml(el: Element) -> StringSchemaConfig:
     return out
 
 
-def redact_sensitive(value: StringSchemaConfig) -> dict[str, Any]:
+def _redact_sensitive(value: StringSchemaConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comment" in value:
         out["comment"] = "*** Sensitive Data Redacted ***"

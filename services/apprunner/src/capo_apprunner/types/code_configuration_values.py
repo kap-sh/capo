@@ -33,11 +33,11 @@ class CodeConfigurationValues(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CodeConfigurationValues) -> dict:
+def _serialize_aws_json_1_0(value: CodeConfigurationValues) -> dict:
     out: dict = {}
     import capo_apprunner.types.runtime
 
-    out["Runtime"] = capo_apprunner.types.runtime.serialize_aws_json_1_0(
+    out["Runtime"] = capo_apprunner.types.runtime._serialize_aws_json_1_0(
         value["runtime"]
     )
     if "build_command" in value:
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: CodeConfigurationValues) -> dict:
         import capo_apprunner.types.runtime_environment_variables
 
         out["RuntimeEnvironmentVariables"] = (
-            capo_apprunner.types.runtime_environment_variables.serialize_aws_json_1_0(
+            capo_apprunner.types.runtime_environment_variables._serialize_aws_json_1_0(
                 value["runtime_environment_variables"]
             )
         )
@@ -58,19 +58,19 @@ def serialize_aws_json_1_0(value: CodeConfigurationValues) -> dict:
         import capo_apprunner.types.runtime_environment_secrets
 
         out["RuntimeEnvironmentSecrets"] = (
-            capo_apprunner.types.runtime_environment_secrets.serialize_aws_json_1_0(
+            capo_apprunner.types.runtime_environment_secrets._serialize_aws_json_1_0(
                 value["runtime_environment_secrets"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CodeConfigurationValues:
+def _deserialize_aws_json_1_0(data: dict) -> CodeConfigurationValues:
     out: CodeConfigurationValues = {}  # type: ignore[typeddict-item]
     if data.get("Runtime") is not None:
         import capo_apprunner.types.runtime
 
-        out["runtime"] = capo_apprunner.types.runtime.deserialize_aws_json_1_0(
+        out["runtime"] = capo_apprunner.types.runtime._deserialize_aws_json_1_0(
             data["Runtime"]
         )
     else:
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> CodeConfigurationValues:
         import capo_apprunner.types.runtime_environment_variables
 
         out["runtime_environment_variables"] = (
-            capo_apprunner.types.runtime_environment_variables.deserialize_aws_json_1_0(
+            capo_apprunner.types.runtime_environment_variables._deserialize_aws_json_1_0(
                 data["RuntimeEnvironmentVariables"]
             )
         )
@@ -95,14 +95,14 @@ def deserialize_aws_json_1_0(data: dict) -> CodeConfigurationValues:
         import capo_apprunner.types.runtime_environment_secrets
 
         out["runtime_environment_secrets"] = (
-            capo_apprunner.types.runtime_environment_secrets.deserialize_aws_json_1_0(
+            capo_apprunner.types.runtime_environment_secrets._deserialize_aws_json_1_0(
                 data["RuntimeEnvironmentSecrets"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CodeConfigurationValues) -> dict[str, Any]:
+def _redact_sensitive(value: CodeConfigurationValues) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "build_command" in value:
         out["build_command"] = "*** Sensitive Data Redacted ***"

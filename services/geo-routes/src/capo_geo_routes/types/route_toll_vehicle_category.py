@@ -6,5 +6,5 @@ RouteTollVehicleCategory: TypeAlias = Literal["Minibus",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteTollVehicleCategory) -> str:
+def _serialize_json(value: RouteTollVehicleCategory) -> str:
     return value

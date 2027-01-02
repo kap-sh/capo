@@ -53,7 +53,7 @@ class CopyPartResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CopyPartResult:
+def _deserialize_xml(el: Element) -> CopyPartResult:
     out: CopyPartResult = {}  # type: ignore[typeddict-item]
     child_e_tag = el.find("ETag")
     if child_e_tag is not None:
@@ -62,7 +62,7 @@ def deserialize_xml(el: Element) -> CopyPartResult:
     if child_last_modified is not None:
         import capo_s3.types.last_modified
 
-        out["last_modified"] = capo_s3.types.last_modified.deserialize_xml(
+        out["last_modified"] = capo_s3.types.last_modified._deserialize_xml(
             child_last_modified
         )
     child_checksum_crc32 = el.find("ChecksumCRC32")

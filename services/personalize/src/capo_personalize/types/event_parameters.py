@@ -22,7 +22,7 @@ class EventParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventParameters) -> dict:
+def _serialize_aws_json_1_1(value: EventParameters) -> dict:
     out: dict = {}
     if "event_type" in value:
         out["eventType"] = value["event_type"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: EventParameters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EventParameters:
+def _deserialize_aws_json_1_1(data: dict) -> EventParameters:
     out: EventParameters = {}  # type: ignore[typeddict-item]
     if data.get("eventType") is not None:
         out["event_type"] = data["eventType"]

@@ -21,13 +21,13 @@ class InventoryFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryFilter) -> dict:
+def _serialize_aws_json_1_1(value: InventoryFilter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_license_manager.types.inventory_filter_condition
 
     out["Condition"] = (
-        capo_license_manager.types.inventory_filter_condition.serialize_aws_json_1_1(
+        capo_license_manager.types.inventory_filter_condition._serialize_aws_json_1_1(
             value["condition"]
         )
     )

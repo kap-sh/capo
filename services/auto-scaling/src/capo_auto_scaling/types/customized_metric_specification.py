@@ -40,7 +40,7 @@ class CustomizedMetricSpecification(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CustomizedMetricSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -51,13 +51,13 @@ def serialize_query(
     if "dimensions" in value:
         import capo_auto_scaling.types.metric_dimensions
 
-        capo_auto_scaling.types.metric_dimensions.serialize_query(
+        capo_auto_scaling.types.metric_dimensions._serialize_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
     if "statistic" in value:
         import capo_auto_scaling.types.metric_statistic
 
-        capo_auto_scaling.types.metric_statistic.serialize_query(
+        capo_auto_scaling.types.metric_statistic._serialize_query(
             value["statistic"], pairs, f"{key_prefix}Statistic"
         )
     if "unit" in value:
@@ -67,12 +67,12 @@ def serialize_query(
     if "metrics" in value:
         import capo_auto_scaling.types.target_tracking_metric_data_queries
 
-        capo_auto_scaling.types.target_tracking_metric_data_queries.serialize_query(
+        capo_auto_scaling.types.target_tracking_metric_data_queries._serialize_query(
             value["metrics"], pairs, f"{key_prefix}Metrics"
         )
 
 
-def deserialize_query(el: Element) -> CustomizedMetricSpecification:
+def _deserialize_query(el: Element) -> CustomizedMetricSpecification:
     out: CustomizedMetricSpecification = {}  # type: ignore[typeddict-item]
     child_metric_name = el.find("MetricName")
     if child_metric_name is not None:
@@ -84,14 +84,16 @@ def deserialize_query(el: Element) -> CustomizedMetricSpecification:
     if child_dimensions is not None:
         import capo_auto_scaling.types.metric_dimensions
 
-        out["dimensions"] = capo_auto_scaling.types.metric_dimensions.deserialize_query(
-            child_dimensions
+        out["dimensions"] = (
+            capo_auto_scaling.types.metric_dimensions._deserialize_query(
+                child_dimensions
+            )
         )
     child_statistic = el.find("Statistic")
     if child_statistic is not None:
         import capo_auto_scaling.types.metric_statistic
 
-        out["statistic"] = capo_auto_scaling.types.metric_statistic.deserialize_query(
+        out["statistic"] = capo_auto_scaling.types.metric_statistic._deserialize_query(
             child_statistic
         )
     child_unit = el.find("Unit")
@@ -105,7 +107,7 @@ def deserialize_query(el: Element) -> CustomizedMetricSpecification:
         import capo_auto_scaling.types.target_tracking_metric_data_queries
 
         out["metrics"] = (
-            capo_auto_scaling.types.target_tracking_metric_data_queries.deserialize_query(
+            capo_auto_scaling.types.target_tracking_metric_data_queries._deserialize_query(
                 child_metrics
             )
         )

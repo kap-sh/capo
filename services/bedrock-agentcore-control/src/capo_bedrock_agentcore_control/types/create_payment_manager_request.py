@@ -43,7 +43,7 @@ class CreatePaymentManagerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePaymentManagerRequest) -> dict:
+def _serialize_json(value: CreatePaymentManagerRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: CreatePaymentManagerRequest) -> dict:
     import capo_bedrock_agentcore_control.types.payments_authorizer_type
 
     out["authorizerType"] = (
-        capo_bedrock_agentcore_control.types.payments_authorizer_type.serialize_json(
+        capo_bedrock_agentcore_control.types.payments_authorizer_type._serialize_json(
             value["authorizer_type"]
         )
     )
@@ -59,7 +59,7 @@ def serialize_json(value: CreatePaymentManagerRequest) -> dict:
         import capo_bedrock_agentcore_control.types.authorizer_configuration
 
         out["authorizerConfiguration"] = (
-            capo_bedrock_agentcore_control.types.authorizer_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.authorizer_configuration._serialize_json(
                 value["authorizer_configuration"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: CreatePaymentManagerRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     if "kms_key_arn" in value:

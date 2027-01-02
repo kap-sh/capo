@@ -26,7 +26,7 @@ class ModifyCapacityReservationInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyCapacityReservationInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,7 +35,7 @@ def serialize_query(
     if "minimum_load_balancer_capacity" in value:
         import capo_elastic_load_balancing_v2.types.minimum_load_balancer_capacity
 
-        capo_elastic_load_balancing_v2.types.minimum_load_balancer_capacity.serialize_query(
+        capo_elastic_load_balancing_v2.types.minimum_load_balancer_capacity._serialize_query(
             value["minimum_load_balancer_capacity"],
             pairs,
             f"{key_prefix}MinimumLoadBalancerCapacity",

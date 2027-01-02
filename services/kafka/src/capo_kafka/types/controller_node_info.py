@@ -14,12 +14,12 @@ class ControllerNodeInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControllerNodeInfo:
+def _deserialize_json(data: dict) -> ControllerNodeInfo:
     out: ControllerNodeInfo = {}  # type: ignore[typeddict-item]
     if data.get("endpoints") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["endpoints"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["endpoints"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["endpoints"]
         )
     return out

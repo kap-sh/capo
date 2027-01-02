@@ -26,7 +26,7 @@ class StartReadSetExportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartReadSetExportJobRequest) -> dict:
+def _serialize_json(value: StartReadSetExportJobRequest) -> dict:
     out: dict = {}
     out["destination"] = value["destination"]
     out["roleArn"] = value["role_arn"]
@@ -34,7 +34,7 @@ def serialize_json(value: StartReadSetExportJobRequest) -> dict:
         out["clientToken"] = value["client_token"]
     import capo_omics.types.export_read_set_list
 
-    out["sources"] = capo_omics.types.export_read_set_list.serialize_json(
+    out["sources"] = capo_omics.types.export_read_set_list._serialize_json(
         value["sources"]
     )
     return out

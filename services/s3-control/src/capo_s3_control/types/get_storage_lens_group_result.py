@@ -18,14 +18,14 @@ class GetStorageLensGroupResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetStorageLensGroupResult:
+def _deserialize_xml(el: Element) -> GetStorageLensGroupResult:
     out: GetStorageLensGroupResult = {}  # type: ignore[typeddict-item]
     child_storage_lens_group = el.find("StorageLensGroup")
     if child_storage_lens_group is not None:
         import capo_s3_control.types.storage_lens_group
 
         out["storage_lens_group"] = (
-            capo_s3_control.types.storage_lens_group.deserialize_xml(
+            capo_s3_control.types.storage_lens_group._deserialize_xml(
                 child_storage_lens_group
             )
         )

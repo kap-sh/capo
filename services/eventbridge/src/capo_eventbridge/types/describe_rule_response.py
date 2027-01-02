@@ -43,7 +43,7 @@ class DescribeRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRuleResponse:
     out: DescribeRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeRuleResponse:
     if data.get("State") is not None:
         import capo_eventbridge.types.rule_state
 
-        out["state"] = capo_eventbridge.types.rule_state.deserialize_aws_json_1_1(
+        out["state"] = capo_eventbridge.types.rule_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("Description") is not None:

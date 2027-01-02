@@ -432,7 +432,7 @@ class AsyncQConnectClient:
         self.assistant = AsyncAssistant(self)
         self.knowledge_base = AsyncKnowledgeBase(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncQConnectClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -500,7 +500,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_qconnect.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -549,7 +549,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_qconnect.types.tag_resource_request.TagResourceRequest = {
@@ -598,7 +598,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_qconnect.types.untag_resource_request.UntagResourceRequest = {
@@ -661,7 +661,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAssistant")
         )
         input_: capo_qconnect.types.create_assistant_request.CreateAssistantRequest = {
@@ -722,7 +722,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssistant")
         )
         input_: capo_qconnect.types.get_assistant_request.GetAssistantRequest = {
@@ -771,7 +771,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssistant")
         )
         input_: capo_qconnect.types.delete_assistant_request.DeleteAssistantRequest = {
@@ -821,7 +821,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssistants")
         )
         input_: capo_qconnect.types.list_assistants_request.ListAssistantsRequest = {}
@@ -912,11 +912,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_recommendations_response
 
-            return capo_qconnect.types.get_recommendations_response.redact_sensitive(
+            return capo_qconnect.types.get_recommendations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRecommendations", redact_output=_redact_output),
         )
@@ -989,7 +989,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModels")
         )
         input_: capo_qconnect.types.list_models_request.ListModelsRequest = {
@@ -1081,7 +1081,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("NotifyRecommendationsReceived")
         )
         input_: capo_qconnect.types.notify_recommendations_received_request.NotifyRecommendationsReceivedRequest = {
@@ -1137,7 +1137,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFeedback")
         )
         input_: capo_qconnect.types.put_feedback_request.PutFeedbackRequest = {
@@ -1214,16 +1214,18 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.query_assistant_request
 
-            return capo_qconnect.types.query_assistant_request.redact_sensitive(input_)
+            return capo_qconnect.types.query_assistant_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_qconnect.types.query_assistant_response.QueryAssistantResponse",
         ) -> dict[str, Any]:
             import capo_qconnect.types.query_assistant_response
 
-            return capo_qconnect.types.query_assistant_response.redact_sensitive(output)
+            return capo_qconnect.types.query_assistant_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "QueryAssistant",
@@ -1339,7 +1341,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterAssistantReplicaKey")
         )
         input_: capo_qconnect.types.register_assistant_replica_key_request.RegisterAssistantReplicaKeyRequest = {
@@ -1399,7 +1401,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveAssistantAIAgent")
         )
         input_: capo_qconnect.types.remove_assistant_ai_agent_request.RemoveAssistantAIAgentRequest = {
@@ -1464,16 +1466,16 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.retrieve_request
 
-            return capo_qconnect.types.retrieve_request.redact_sensitive(input_)
+            return capo_qconnect.types.retrieve_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_qconnect.types.retrieve_response.RetrieveResponse",
         ) -> dict[str, Any]:
             import capo_qconnect.types.retrieve_response
 
-            return capo_qconnect.types.retrieve_response.redact_sensitive(output)
+            return capo_qconnect.types.retrieve_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "Retrieve", redact_input=_redact_input, redact_output=_redact_output
@@ -1533,7 +1535,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchSessions")
         )
         input_: capo_qconnect.types.search_sessions_request.SearchSessionsRequest = {
@@ -1622,7 +1624,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAssistantAIAgent")
         )
         input_: capo_qconnect.types.update_assistant_ai_agent_request.UpdateAssistantAIAgentRequest = {
@@ -1697,16 +1699,18 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_ai_agent_request
 
-            return capo_qconnect.types.create_ai_agent_request.redact_sensitive(input_)
+            return capo_qconnect.types.create_ai_agent_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_qconnect.types.create_ai_agent_response.CreateAIAgentResponse",
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_ai_agent_response
 
-            return capo_qconnect.types.create_ai_agent_response.redact_sensitive(output)
+            return capo_qconnect.types.create_ai_agent_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAIAgent",
@@ -1779,9 +1783,9 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_ai_agent_response
 
-            return capo_qconnect.types.get_ai_agent_response.redact_sensitive(output)
+            return capo_qconnect.types.get_ai_agent_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAIAgent", redact_output=_redact_output),
         )
@@ -1851,16 +1855,18 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_ai_agent_request
 
-            return capo_qconnect.types.update_ai_agent_request.redact_sensitive(input_)
+            return capo_qconnect.types.update_ai_agent_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_qconnect.types.update_ai_agent_response.UpdateAIAgentResponse",
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_ai_agent_response
 
-            return capo_qconnect.types.update_ai_agent_response.redact_sensitive(output)
+            return capo_qconnect.types.update_ai_agent_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAIAgent",
@@ -1926,7 +1932,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAIAgent")
         )
         input_: capo_qconnect.types.delete_ai_agent_request.DeleteAIAgentRequest = {
@@ -1988,9 +1994,9 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.list_ai_agents_response
 
-            return capo_qconnect.types.list_ai_agents_response.redact_sensitive(output)
+            return capo_qconnect.types.list_ai_agents_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAIAgents", redact_output=_redact_output),
         )
@@ -2087,12 +2093,12 @@ class AsyncQConnectClient:
             import capo_qconnect.types.create_ai_agent_version_response
 
             return (
-                capo_qconnect.types.create_ai_agent_version_response.redact_sensitive(
+                capo_qconnect.types.create_ai_agent_version_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAIAgentVersion", redact_output=_redact_output),
         )
@@ -2154,7 +2160,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAIAgentVersion")
         )
         input_: capo_qconnect.types.delete_ai_agent_version_request.DeleteAIAgentVersionRequest = {
@@ -2219,11 +2225,13 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.list_ai_agent_versions_response
 
-            return capo_qconnect.types.list_ai_agent_versions_response.redact_sensitive(
-                output
+            return (
+                capo_qconnect.types.list_ai_agent_versions_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAIAgentVersions", redact_output=_redact_output),
         )
@@ -2352,7 +2360,7 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_ai_guardrail_request
 
-            return capo_qconnect.types.create_ai_guardrail_request.redact_sensitive(
+            return capo_qconnect.types.create_ai_guardrail_request._redact_sensitive(
                 input_
             )
 
@@ -2361,11 +2369,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_ai_guardrail_response
 
-            return capo_qconnect.types.create_ai_guardrail_response.redact_sensitive(
+            return capo_qconnect.types.create_ai_guardrail_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAIGuardrail",
@@ -2452,11 +2460,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_ai_guardrail_response
 
-            return capo_qconnect.types.get_ai_guardrail_response.redact_sensitive(
+            return capo_qconnect.types.get_ai_guardrail_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAIGuardrail", redact_output=_redact_output),
         )
@@ -2548,7 +2556,7 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_ai_guardrail_request
 
-            return capo_qconnect.types.update_ai_guardrail_request.redact_sensitive(
+            return capo_qconnect.types.update_ai_guardrail_request._redact_sensitive(
                 input_
             )
 
@@ -2557,11 +2565,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_ai_guardrail_response
 
-            return capo_qconnect.types.update_ai_guardrail_response.redact_sensitive(
+            return capo_qconnect.types.update_ai_guardrail_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAIGuardrail",
@@ -2642,7 +2650,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAIGuardrail")
         )
         input_: capo_qconnect.types.delete_ai_guardrail_request.DeleteAIGuardrailRequest = {
@@ -2702,11 +2710,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.list_ai_guardrails_response
 
-            return capo_qconnect.types.list_ai_guardrails_response.redact_sensitive(
+            return capo_qconnect.types.list_ai_guardrails_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAIGuardrails", redact_output=_redact_output),
         )
@@ -2798,11 +2806,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_ai_guardrail_version_response
 
-            return capo_qconnect.types.create_ai_guardrail_version_response.redact_sensitive(
+            return capo_qconnect.types.create_ai_guardrail_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAIGuardrailVersion", redact_output=_redact_output),
         )
@@ -2864,7 +2872,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAIGuardrailVersion")
         )
         input_: capo_qconnect.types.delete_ai_guardrail_version_request.DeleteAIGuardrailVersionRequest = {
@@ -2927,11 +2935,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.list_ai_guardrail_versions_response
 
-            return capo_qconnect.types.list_ai_guardrail_versions_response.redact_sensitive(
+            return capo_qconnect.types.list_ai_guardrail_versions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAIGuardrailVersions", redact_output=_redact_output),
         )
@@ -3044,18 +3052,20 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_ai_prompt_request
 
-            return capo_qconnect.types.create_ai_prompt_request.redact_sensitive(input_)
+            return capo_qconnect.types.create_ai_prompt_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_qconnect.types.create_ai_prompt_response.CreateAIPromptResponse",
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_ai_prompt_response
 
-            return capo_qconnect.types.create_ai_prompt_response.redact_sensitive(
+            return capo_qconnect.types.create_ai_prompt_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAIPrompt",
@@ -3133,9 +3143,9 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_ai_prompt_response
 
-            return capo_qconnect.types.get_ai_prompt_response.redact_sensitive(output)
+            return capo_qconnect.types.get_ai_prompt_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAIPrompt", redact_output=_redact_output),
         )
@@ -3213,18 +3223,20 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_ai_prompt_request
 
-            return capo_qconnect.types.update_ai_prompt_request.redact_sensitive(input_)
+            return capo_qconnect.types.update_ai_prompt_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_qconnect.types.update_ai_prompt_response.UpdateAIPromptResponse",
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_ai_prompt_response
 
-            return capo_qconnect.types.update_ai_prompt_response.redact_sensitive(
+            return capo_qconnect.types.update_ai_prompt_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAIPrompt",
@@ -3294,7 +3306,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAIPrompt")
         )
         input_: capo_qconnect.types.delete_ai_prompt_request.DeleteAIPromptRequest = {
@@ -3351,7 +3363,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAIPrompts")
         )
         input_: capo_qconnect.types.list_ai_prompts_request.ListAIPromptsRequest = {
@@ -3447,12 +3459,12 @@ class AsyncQConnectClient:
             import capo_qconnect.types.create_ai_prompt_version_response
 
             return (
-                capo_qconnect.types.create_ai_prompt_version_response.redact_sensitive(
+                capo_qconnect.types.create_ai_prompt_version_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAIPromptVersion", redact_output=_redact_output),
         )
@@ -3514,7 +3526,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAIPromptVersion")
         )
         input_: capo_qconnect.types.delete_ai_prompt_version_request.DeleteAIPromptVersionRequest = {
@@ -3574,7 +3586,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAIPromptVersions")
         )
         input_: capo_qconnect.types.list_ai_prompt_versions_request.ListAIPromptVersionsRequest = {
@@ -3667,7 +3679,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAssistantAssociation")
         )
         input_: capo_qconnect.types.create_assistant_association_request.CreateAssistantAssociationRequest = {
@@ -3725,7 +3737,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssistantAssociation")
         )
         input_: capo_qconnect.types.get_assistant_association_request.GetAssistantAssociationRequest = {
@@ -3777,7 +3789,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssistantAssociation")
         )
         input_: capo_qconnect.types.delete_assistant_association_request.DeleteAssistantAssociationRequest = {
@@ -3830,7 +3842,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssistantAssociations")
         )
         input_: capo_qconnect.types.list_assistant_associations_request.ListAssistantAssociationsRequest = {
@@ -3931,7 +3943,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSession")
         )
         input_: capo_qconnect.types.create_session_request.CreateSessionRequest = {
@@ -4002,7 +4014,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSession")
         )
         input_: capo_qconnect.types.get_session_request.GetSessionRequest = {
@@ -4068,7 +4080,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSession")
         )
         input_: capo_qconnect.types.update_session_request.UpdateSessionRequest = {
@@ -4139,11 +4151,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_next_message_response
 
-            return capo_qconnect.types.get_next_message_response.redact_sensitive(
+            return capo_qconnect.types.get_next_message_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetNextMessage", redact_output=_redact_output),
         )
@@ -4209,9 +4221,9 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.list_messages_response
 
-            return capo_qconnect.types.list_messages_response.redact_sensitive(output)
+            return capo_qconnect.types.list_messages_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListMessages", redact_output=_redact_output),
         )
@@ -4308,9 +4320,9 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.list_spans_response
 
-            return capo_qconnect.types.list_spans_response.redact_sensitive(output)
+            return capo_qconnect.types.list_spans_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSpans", redact_output=_redact_output),
         )
@@ -4432,9 +4444,9 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.send_message_request
 
-            return capo_qconnect.types.send_message_request.redact_sensitive(input_)
+            return capo_qconnect.types.send_message_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendMessage", redact_input=_redact_input),
         )
@@ -4515,7 +4527,7 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_session_data_request
 
-            return capo_qconnect.types.update_session_data_request.redact_sensitive(
+            return capo_qconnect.types.update_session_data_request._redact_sensitive(
                 input_
             )
 
@@ -4524,11 +4536,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_session_data_response
 
-            return capo_qconnect.types.update_session_data_response.redact_sensitive(
+            return capo_qconnect.types.update_session_data_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSessionData",
@@ -4620,7 +4632,7 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_knowledge_base_request
 
-            return capo_qconnect.types.create_knowledge_base_request.redact_sensitive(
+            return capo_qconnect.types.create_knowledge_base_request._redact_sensitive(
                 input_
             )
 
@@ -4629,11 +4641,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_knowledge_base_response
 
-            return capo_qconnect.types.create_knowledge_base_response.redact_sensitive(
+            return capo_qconnect.types.create_knowledge_base_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateKnowledgeBase",
@@ -4710,11 +4722,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_knowledge_base_response
 
-            return capo_qconnect.types.get_knowledge_base_response.redact_sensitive(
+            return capo_qconnect.types.get_knowledge_base_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetKnowledgeBase", redact_output=_redact_output),
         )
@@ -4767,7 +4779,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKnowledgeBase")
         )
         input_: capo_qconnect.types.delete_knowledge_base_request.DeleteKnowledgeBaseRequest = {
@@ -4823,11 +4835,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.list_knowledge_bases_response
 
-            return capo_qconnect.types.list_knowledge_bases_response.redact_sensitive(
+            return capo_qconnect.types.list_knowledge_bases_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListKnowledgeBases", redact_output=_redact_output),
         )
@@ -4908,7 +4920,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImportJob")
         )
         input_: capo_qconnect.types.delete_import_job_request.DeleteImportJobRequest = {
@@ -4964,9 +4976,9 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_import_job_response
 
-            return capo_qconnect.types.get_import_job_response.redact_sensitive(output)
+            return capo_qconnect.types.get_import_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetImportJob", redact_output=_redact_output),
         )
@@ -5021,7 +5033,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImportJobs")
         )
         input_: capo_qconnect.types.list_import_jobs_request.ListImportJobsRequest = {
@@ -5111,11 +5123,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.register_knowledge_base_replica_key_response
 
-            return capo_qconnect.types.register_knowledge_base_replica_key_response.redact_sensitive(
+            return capo_qconnect.types.register_knowledge_base_replica_key_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterKnowledgeBaseReplicaKey", redact_output=_redact_output
@@ -5170,7 +5182,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveKnowledgeBaseTemplateUri")
         )
         input_: capo_qconnect.types.remove_knowledge_base_template_uri_request.RemoveKnowledgeBaseTemplateUriRequest = {
@@ -5225,7 +5237,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchContent")
         )
         input_: capo_qconnect.types.search_content_request.SearchContentRequest = {
@@ -5318,12 +5330,12 @@ class AsyncQConnectClient:
             import capo_qconnect.types.search_message_templates_response
 
             return (
-                capo_qconnect.types.search_message_templates_response.redact_sensitive(
+                capo_qconnect.types.search_message_templates_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchMessageTemplates", redact_output=_redact_output),
         )
@@ -5422,7 +5434,7 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.search_quick_responses_request
 
-            return capo_qconnect.types.search_quick_responses_request.redact_sensitive(
+            return capo_qconnect.types.search_quick_responses_request._redact_sensitive(
                 input_
             )
 
@@ -5431,11 +5443,13 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.search_quick_responses_response
 
-            return capo_qconnect.types.search_quick_responses_response.redact_sensitive(
-                output
+            return (
+                capo_qconnect.types.search_quick_responses_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchQuickResponses",
@@ -5539,11 +5553,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.start_content_upload_response
 
-            return capo_qconnect.types.start_content_upload_response.redact_sensitive(
+            return capo_qconnect.types.start_content_upload_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartContentUpload", redact_output=_redact_output),
         )
@@ -5619,11 +5633,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.start_import_job_response
 
-            return capo_qconnect.types.start_import_job_response.redact_sensitive(
+            return capo_qconnect.types.start_import_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartImportJob", redact_output=_redact_output),
         )
@@ -5688,11 +5702,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_knowledge_base_template_uri_response
 
-            return capo_qconnect.types.update_knowledge_base_template_uri_response.redact_sensitive(
+            return capo_qconnect.types.update_knowledge_base_template_uri_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateKnowledgeBaseTemplateUri", redact_output=_redact_output
@@ -5770,9 +5784,9 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_content_response
 
-            return capo_qconnect.types.create_content_response.redact_sensitive(output)
+            return capo_qconnect.types.create_content_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateContent", redact_output=_redact_output),
         )
@@ -5842,9 +5856,9 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_content_response
 
-            return capo_qconnect.types.get_content_response.redact_sensitive(output)
+            return capo_qconnect.types.get_content_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetContent", redact_output=_redact_output),
         )
@@ -5919,9 +5933,9 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_content_response
 
-            return capo_qconnect.types.update_content_response.redact_sensitive(output)
+            return capo_qconnect.types.update_content_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateContent", redact_output=_redact_output),
         )
@@ -5987,7 +6001,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContent")
         )
         input_: capo_qconnect.types.delete_content_request.DeleteContentRequest = {
@@ -6040,7 +6054,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContents")
         )
         input_: capo_qconnect.types.list_contents_request.ListContentsRequest = {
@@ -6119,7 +6133,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContentSummary")
         )
         input_: capo_qconnect.types.get_content_summary_request.GetContentSummaryRequest = {
@@ -6182,7 +6196,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContentAssociation")
         )
         input_: capo_qconnect.types.create_content_association_request.CreateContentAssociationRequest = {
@@ -6243,7 +6257,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContentAssociation")
         )
         input_: capo_qconnect.types.get_content_association_request.GetContentAssociationRequest = {
@@ -6298,7 +6312,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContentAssociation")
         )
         input_: capo_qconnect.types.delete_content_association_request.DeleteContentAssociationRequest = {
@@ -6355,7 +6369,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContentAssociations")
         )
         input_: capo_qconnect.types.list_content_associations_request.ListContentAssociationsRequest = {
@@ -6469,8 +6483,10 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_message_template_request
 
-            return capo_qconnect.types.create_message_template_request.redact_sensitive(
-                input_
+            return (
+                capo_qconnect.types.create_message_template_request._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -6479,12 +6495,12 @@ class AsyncQConnectClient:
             import capo_qconnect.types.create_message_template_response
 
             return (
-                capo_qconnect.types.create_message_template_response.redact_sensitive(
+                capo_qconnect.types.create_message_template_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMessageTemplate",
@@ -6566,11 +6582,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_message_template_response
 
-            return capo_qconnect.types.get_message_template_response.redact_sensitive(
+            return capo_qconnect.types.get_message_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMessageTemplate", redact_output=_redact_output),
         )
@@ -6643,8 +6659,10 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_message_template_request
 
-            return capo_qconnect.types.update_message_template_request.redact_sensitive(
-                input_
+            return (
+                capo_qconnect.types.update_message_template_request._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -6653,12 +6671,12 @@ class AsyncQConnectClient:
             import capo_qconnect.types.update_message_template_response
 
             return (
-                capo_qconnect.types.update_message_template_response.redact_sensitive(
+                capo_qconnect.types.update_message_template_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMessageTemplate",
@@ -6724,7 +6742,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMessageTemplate")
         )
         input_: capo_qconnect.types.delete_message_template_request.DeleteMessageTemplateRequest = {
@@ -6783,11 +6801,13 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.list_message_templates_response
 
-            return capo_qconnect.types.list_message_templates_response.redact_sensitive(
-                output
+            return (
+                capo_qconnect.types.list_message_templates_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListMessageTemplates", redact_output=_redact_output),
         )
@@ -6870,7 +6890,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ActivateMessageTemplate")
         )
         input_: capo_qconnect.types.activate_message_template_request.ActivateMessageTemplateRequest = {
@@ -6939,7 +6959,7 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_message_template_attachment_request
 
-            return capo_qconnect.types.create_message_template_attachment_request.redact_sensitive(
+            return capo_qconnect.types.create_message_template_attachment_request._redact_sensitive(
                 input_
             )
 
@@ -6948,11 +6968,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_message_template_attachment_response
 
-            return capo_qconnect.types.create_message_template_attachment_response.redact_sensitive(
+            return capo_qconnect.types.create_message_template_attachment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMessageTemplateAttachment",
@@ -7025,11 +7045,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_message_template_version_response
 
-            return capo_qconnect.types.create_message_template_version_response.redact_sensitive(
+            return capo_qconnect.types.create_message_template_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMessageTemplateVersion", redact_output=_redact_output
@@ -7089,7 +7109,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeactivateMessageTemplate")
         )
         input_: capo_qconnect.types.deactivate_message_template_request.DeactivateMessageTemplateRequest = {
@@ -7145,7 +7165,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMessageTemplateAttachment")
         )
         input_: capo_qconnect.types.delete_message_template_attachment_request.DeleteMessageTemplateAttachmentRequest = {
@@ -7207,11 +7227,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.list_message_template_versions_response
 
-            return capo_qconnect.types.list_message_template_versions_response.redact_sensitive(
+            return capo_qconnect.types.list_message_template_versions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListMessageTemplateVersions", redact_output=_redact_output
@@ -7303,8 +7323,10 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.render_message_template_request
 
-            return capo_qconnect.types.render_message_template_request.redact_sensitive(
-                input_
+            return (
+                capo_qconnect.types.render_message_template_request._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -7313,12 +7335,12 @@ class AsyncQConnectClient:
             import capo_qconnect.types.render_message_template_response
 
             return (
-                capo_qconnect.types.render_message_template_response.redact_sensitive(
+                capo_qconnect.types.render_message_template_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RenderMessageTemplate",
@@ -7389,7 +7411,7 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_message_template_metadata_request
 
-            return capo_qconnect.types.update_message_template_metadata_request.redact_sensitive(
+            return capo_qconnect.types.update_message_template_metadata_request._redact_sensitive(
                 input_
             )
 
@@ -7398,11 +7420,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_message_template_metadata_response
 
-            return capo_qconnect.types.update_message_template_metadata_response.redact_sensitive(
+            return capo_qconnect.types.update_message_template_metadata_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMessageTemplateMetadata",
@@ -7502,7 +7524,7 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_quick_response_request
 
-            return capo_qconnect.types.create_quick_response_request.redact_sensitive(
+            return capo_qconnect.types.create_quick_response_request._redact_sensitive(
                 input_
             )
 
@@ -7511,11 +7533,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.create_quick_response_response
 
-            return capo_qconnect.types.create_quick_response_response.redact_sensitive(
+            return capo_qconnect.types.create_quick_response_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateQuickResponse",
@@ -7597,11 +7619,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.get_quick_response_response
 
-            return capo_qconnect.types.get_quick_response_response.redact_sensitive(
+            return capo_qconnect.types.get_quick_response_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetQuickResponse", redact_output=_redact_output),
         )
@@ -7697,7 +7719,7 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_quick_response_request
 
-            return capo_qconnect.types.update_quick_response_request.redact_sensitive(
+            return capo_qconnect.types.update_quick_response_request._redact_sensitive(
                 input_
             )
 
@@ -7706,11 +7728,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.update_quick_response_response
 
-            return capo_qconnect.types.update_quick_response_response.redact_sensitive(
+            return capo_qconnect.types.update_quick_response_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateQuickResponse",
@@ -7793,7 +7815,7 @@ class AsyncQConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQuickResponse")
         )
         input_: capo_qconnect.types.delete_quick_response_request.DeleteQuickResponseRequest = {
@@ -7853,11 +7875,11 @@ class AsyncQConnectClient:
         ) -> dict[str, Any]:
             import capo_qconnect.types.list_quick_responses_response
 
-            return capo_qconnect.types.list_quick_responses_response.redact_sensitive(
+            return capo_qconnect.types.list_quick_responses_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListQuickResponses", redact_output=_redact_output),
         )

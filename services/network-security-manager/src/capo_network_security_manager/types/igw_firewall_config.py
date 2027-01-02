@@ -21,13 +21,13 @@ class IgwFirewallConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IgwFirewallConfig) -> dict:
+def _serialize_json(value: IgwFirewallConfig) -> dict:
     out: dict = {}
     if "default_subnet_connectivity" in value:
         import capo_network_security_manager.types.default_subnet_connectivity
 
         out["defaultSubnetConnectivity"] = (
-            capo_network_security_manager.types.default_subnet_connectivity.serialize_json(
+            capo_network_security_manager.types.default_subnet_connectivity._serialize_json(
                 value["default_subnet_connectivity"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: IgwFirewallConfig) -> dict:
         import capo_network_security_manager.types.subnet_connectivity_override_list
 
         out["subnetConnectivityOverrides"] = (
-            capo_network_security_manager.types.subnet_connectivity_override_list.serialize_json(
+            capo_network_security_manager.types.subnet_connectivity_override_list._serialize_json(
                 value["subnet_connectivity_overrides"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IgwFirewallConfig:
+def _deserialize_json(data: dict) -> IgwFirewallConfig:
     out: IgwFirewallConfig = {}  # type: ignore[typeddict-item]
     if data.get("defaultSubnetConnectivity") is not None:
         import capo_network_security_manager.types.default_subnet_connectivity
 
         out["default_subnet_connectivity"] = (
-            capo_network_security_manager.types.default_subnet_connectivity.deserialize_json(
+            capo_network_security_manager.types.default_subnet_connectivity._deserialize_json(
                 data["defaultSubnetConnectivity"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> IgwFirewallConfig:
         import capo_network_security_manager.types.subnet_connectivity_override_list
 
         out["subnet_connectivity_overrides"] = (
-            capo_network_security_manager.types.subnet_connectivity_override_list.deserialize_json(
+            capo_network_security_manager.types.subnet_connectivity_override_list._deserialize_json(
                 data["subnetConnectivityOverrides"]
             )
         )

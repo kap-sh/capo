@@ -14,7 +14,7 @@ class InstanceAttributeUpdates(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceAttributeUpdates) -> dict:
+def _serialize_aws_json_1_1(value: InstanceAttributeUpdates) -> dict:
     out: dict = {}
     if "bundle_id" in value:
         out["bundleId"] = value["bundle_id"]

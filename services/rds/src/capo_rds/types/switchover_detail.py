@@ -23,7 +23,7 @@ class SwitchoverDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SwitchoverDetail:
+def _deserialize_query(el: Element) -> SwitchoverDetail:
     out: SwitchoverDetail = {}  # type: ignore[typeddict-item]
     child_source_member = el.find("SourceMember")
     if child_source_member is not None:

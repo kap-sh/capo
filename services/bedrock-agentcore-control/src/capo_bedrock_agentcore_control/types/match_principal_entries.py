@@ -11,20 +11,20 @@ MatchPrincipalEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchPrincipalEntries) -> list:
+def _serialize_json(value: MatchPrincipalEntries) -> list:
     import capo_bedrock_agentcore_control.types.match_principal_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.match_principal_entry.serialize_json(
+            capo_bedrock_agentcore_control.types.match_principal_entry._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> MatchPrincipalEntries:
+def _deserialize_json(data: list) -> MatchPrincipalEntries:
     import capo_bedrock_agentcore_control.types.match_principal_entry
 
     out: MatchPrincipalEntries = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> MatchPrincipalEntries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.match_principal_entry.deserialize_json(
+            capo_bedrock_agentcore_control.types.match_principal_entry._deserialize_json(
                 item
             )
         )

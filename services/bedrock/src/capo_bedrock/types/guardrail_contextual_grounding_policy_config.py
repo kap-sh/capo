@@ -19,12 +19,12 @@ class GuardrailContextualGroundingPolicyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContextualGroundingPolicyConfig) -> dict:
+def _serialize_json(value: GuardrailContextualGroundingPolicyConfig) -> dict:
     out: dict = {}
     import capo_bedrock.types.guardrail_contextual_grounding_filters_config
 
     out["filtersConfig"] = (
-        capo_bedrock.types.guardrail_contextual_grounding_filters_config.serialize_json(
+        capo_bedrock.types.guardrail_contextual_grounding_filters_config._serialize_json(
             value["filters_config"]
         )
     )
@@ -32,20 +32,22 @@ def serialize_json(value: GuardrailContextualGroundingPolicyConfig) -> dict:
         import capo_bedrock.types.guardrail_contextual_grounding_tier_config
 
         out["tierConfig"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_tier_config.serialize_json(
+            capo_bedrock.types.guardrail_contextual_grounding_tier_config._serialize_json(
                 value["tier_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GuardrailContextualGroundingPolicyConfig) -> dict[str, Any]:
+def _redact_sensitive(
+    value: GuardrailContextualGroundingPolicyConfig,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters_config" in value:
         import capo_bedrock.types.guardrail_contextual_grounding_filters_config
 
         out["filters_config"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_filters_config.redact_sensitive(
+            capo_bedrock.types.guardrail_contextual_grounding_filters_config._redact_sensitive(
                 value["filters_config"]
             )
         )
@@ -53,7 +55,7 @@ def redact_sensitive(value: GuardrailContextualGroundingPolicyConfig) -> dict[st
         import capo_bedrock.types.guardrail_contextual_grounding_tier_config
 
         out["tier_config"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_tier_config.redact_sensitive(
+            capo_bedrock.types.guardrail_contextual_grounding_tier_config._redact_sensitive(
                 value["tier_config"]
             )
         )

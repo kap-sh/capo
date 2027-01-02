@@ -32,7 +32,7 @@ class QueryPlanningContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryPlanningContext) -> dict:
+def _serialize_json(value: QueryPlanningContext) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -40,14 +40,14 @@ def serialize_json(value: QueryPlanningContext) -> dict:
     if "query_as_of_time" in value:
         import capo_lakeformation.types.timestamp
 
-        out["QueryAsOfTime"] = capo_lakeformation.types.timestamp.serialize_json(
+        out["QueryAsOfTime"] = capo_lakeformation.types.timestamp._serialize_json(
             value["query_as_of_time"]
         )
     if "query_parameters" in value:
         import capo_lakeformation.types.query_parameter_map
 
         out["QueryParameters"] = (
-            capo_lakeformation.types.query_parameter_map.serialize_json(
+            capo_lakeformation.types.query_parameter_map._serialize_json(
                 value["query_parameters"]
             )
         )

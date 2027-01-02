@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidInput":
-            raise capo_route_53_domains.errors.invalid_input.InvalidInput.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.invalid_input.InvalidInput._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedTLD":
-            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.list_prices_response.ListPricesResponse:
     out: capo_route_53_domains.types.list_prices_response.ListPricesResponse = (
-        capo_route_53_domains.types.list_prices_response.deserialize_aws_json_1_1(
+        capo_route_53_domains.types.list_prices_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.list_prices_response.ListPricesResponse:
     out: capo_route_53_domains.types.list_prices_response.ListPricesResponse = (
-        capo_route_53_domains.types.list_prices_response.deserialize_aws_json_1_1(
+        capo_route_53_domains.types.list_prices_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -112,7 +112,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Route53Domains_v20140515.ListPrices"
     body: bytes | None = json.dumps(
-        capo_route_53_domains.types.list_prices_request.serialize_aws_json_1_1(input_),
+        capo_route_53_domains.types.list_prices_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

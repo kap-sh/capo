@@ -21,13 +21,13 @@ class AuthorizationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizationConfiguration) -> dict:
+def _serialize_json(value: AuthorizationConfiguration) -> dict:
     out: dict = {}
     if "lake_formation_configuration" in value:
         import capo_emr_containers.types.lake_formation_configuration
 
         out["lakeFormationConfiguration"] = (
-            capo_emr_containers.types.lake_formation_configuration.serialize_json(
+            capo_emr_containers.types.lake_formation_configuration._serialize_json(
                 value["lake_formation_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AuthorizationConfiguration) -> dict:
         import capo_emr_containers.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_emr_containers.types.encryption_configuration.serialize_json(
+            capo_emr_containers.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AuthorizationConfiguration:
+def _deserialize_json(data: dict) -> AuthorizationConfiguration:
     out: AuthorizationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("lakeFormationConfiguration") is not None:
         import capo_emr_containers.types.lake_formation_configuration
 
         out["lake_formation_configuration"] = (
-            capo_emr_containers.types.lake_formation_configuration.deserialize_json(
+            capo_emr_containers.types.lake_formation_configuration._deserialize_json(
                 data["lakeFormationConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AuthorizationConfiguration:
         import capo_emr_containers.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_emr_containers.types.encryption_configuration.deserialize_json(
+            capo_emr_containers.types.encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )

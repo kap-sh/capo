@@ -25,20 +25,20 @@ class EncapsulateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncapsulateRequest) -> dict:
+def _serialize_aws_json_1_1(value: EncapsulateRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     import capo_kms.types.encapsulation_algorithm_spec
 
     out["EncapsulationAlgorithm"] = (
-        capo_kms.types.encapsulation_algorithm_spec.serialize_aws_json_1_1(
+        capo_kms.types.encapsulation_algorithm_spec._serialize_aws_json_1_1(
             value["encapsulation_algorithm"]
         )
     )
     if "grant_tokens" in value:
         import capo_kms.types.grant_token_list
 
-        out["GrantTokens"] = capo_kms.types.grant_token_list.serialize_aws_json_1_1(
+        out["GrantTokens"] = capo_kms.types.grant_token_list._serialize_aws_json_1_1(
             value["grant_tokens"]
         )
     if "dry_run" in value:

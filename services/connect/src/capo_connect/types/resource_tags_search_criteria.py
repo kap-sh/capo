@@ -16,13 +16,13 @@ class ResourceTagsSearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTagsSearchCriteria) -> dict:
+def _serialize_json(value: ResourceTagsSearchCriteria) -> dict:
     out: dict = {}
     if "tag_search_condition" in value:
         import capo_connect.types.tag_search_condition
 
         out["TagSearchCondition"] = (
-            capo_connect.types.tag_search_condition.serialize_json(
+            capo_connect.types.tag_search_condition._serialize_json(
                 value["tag_search_condition"]
             )
         )

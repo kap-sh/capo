@@ -28,7 +28,7 @@ class ShareResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ShareResult:
+def _deserialize_json(data: dict) -> ShareResult:
     out: ShareResult = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalId") is not None:
         out["principal_id"] = data["PrincipalId"]
@@ -37,11 +37,11 @@ def deserialize_json(data: dict) -> ShareResult:
     if data.get("Role") is not None:
         import capo_workdocs.types.role_type
 
-        out["role"] = capo_workdocs.types.role_type.deserialize_json(data["Role"])
+        out["role"] = capo_workdocs.types.role_type._deserialize_json(data["Role"])
     if data.get("Status") is not None:
         import capo_workdocs.types.share_status_type
 
-        out["status"] = capo_workdocs.types.share_status_type.deserialize_json(
+        out["status"] = capo_workdocs.types.share_status_type._deserialize_json(
             data["Status"]
         )
     if data.get("ShareId") is not None:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ShareResult:
     return out
 
 
-def redact_sensitive(value: ShareResult) -> dict[str, Any]:
+def _redact_sensitive(value: ShareResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "status_message" in value:
         out["status_message"] = "*** Sensitive Data Redacted ***"

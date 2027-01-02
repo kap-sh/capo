@@ -11,12 +11,12 @@ __listOfAvailabilityZone: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfAvailabilityZone:
+def _deserialize_json(data: list) -> __listOfAvailabilityZone:
     import capo_mq.types.availability_zone
 
     out: __listOfAvailabilityZone = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mq.types.availability_zone.deserialize_json(item))
+        out.append(capo_mq.types.availability_zone._deserialize_json(item))
     return out

@@ -36,23 +36,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_verifiedpermissions.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_0(
+            raise capo_verifiedpermissions.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_verifiedpermissions.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_verifiedpermissions.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_verifiedpermissions.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_verifiedpermissions.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_verifiedpermissions.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_verifiedpermissions.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidStateException":
-            raise capo_verifiedpermissions.errors.invalid_state_exception.InvalidStateException.from_aws_json_1_0(
+            raise capo_verifiedpermissions.errors.invalid_state_exception.InvalidStateException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -120,7 +120,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "VerifiedPermissions.DeletePolicyStore"
     body: bytes | None = json.dumps(
-        capo_verifiedpermissions.types.delete_policy_store_input.serialize_aws_json_1_0(
+        capo_verifiedpermissions.types.delete_policy_store_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

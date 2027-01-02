@@ -28,13 +28,13 @@ class CreateResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateResourceRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["Name"] = value["name"]
     import capo_workmail.types.resource_type
 
-    out["Type"] = capo_workmail.types.resource_type.serialize_aws_json_1_1(
+    out["Type"] = capo_workmail.types.resource_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "description" in value:
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: CreateResourceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateResourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateResourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

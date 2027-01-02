@@ -24,7 +24,7 @@ class EmailMessageTemplateContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailMessageTemplateContent) -> dict:
+def _serialize_json(value: EmailMessageTemplateContent) -> dict:
     out: dict = {}
     if "subject" in value:
         out["subject"] = value["subject"]
@@ -32,20 +32,20 @@ def serialize_json(value: EmailMessageTemplateContent) -> dict:
         import capo_qconnect.types.email_message_template_content_body
 
         out["body"] = (
-            capo_qconnect.types.email_message_template_content_body.serialize_json(
+            capo_qconnect.types.email_message_template_content_body._serialize_json(
                 value["body"]
             )
         )
     if "headers" in value:
         import capo_qconnect.types.email_headers
 
-        out["headers"] = capo_qconnect.types.email_headers.serialize_json(
+        out["headers"] = capo_qconnect.types.email_headers._serialize_json(
             value["headers"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EmailMessageTemplateContent:
+def _deserialize_json(data: dict) -> EmailMessageTemplateContent:
     out: EmailMessageTemplateContent = {}  # type: ignore[typeddict-item]
     if data.get("subject") is not None:
         out["subject"] = data["subject"]
@@ -53,20 +53,20 @@ def deserialize_json(data: dict) -> EmailMessageTemplateContent:
         import capo_qconnect.types.email_message_template_content_body
 
         out["body"] = (
-            capo_qconnect.types.email_message_template_content_body.deserialize_json(
+            capo_qconnect.types.email_message_template_content_body._deserialize_json(
                 data["body"]
             )
         )
     if data.get("headers") is not None:
         import capo_qconnect.types.email_headers
 
-        out["headers"] = capo_qconnect.types.email_headers.deserialize_json(
+        out["headers"] = capo_qconnect.types.email_headers._deserialize_json(
             data["headers"]
         )
     return out
 
 
-def redact_sensitive(value: EmailMessageTemplateContent) -> dict[str, Any]:
+def _redact_sensitive(value: EmailMessageTemplateContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subject" in value:
         out["subject"] = "*** Sensitive Data Redacted ***"
@@ -74,14 +74,14 @@ def redact_sensitive(value: EmailMessageTemplateContent) -> dict[str, Any]:
         import capo_qconnect.types.email_message_template_content_body
 
         out["body"] = (
-            capo_qconnect.types.email_message_template_content_body.redact_sensitive(
+            capo_qconnect.types.email_message_template_content_body._redact_sensitive(
                 value["body"]
             )
         )
     if "headers" in value:
         import capo_qconnect.types.email_headers
 
-        out["headers"] = capo_qconnect.types.email_headers.redact_sensitive(
+        out["headers"] = capo_qconnect.types.email_headers._redact_sensitive(
             value["headers"]
         )
     return out

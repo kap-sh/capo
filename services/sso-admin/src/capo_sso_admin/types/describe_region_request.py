@@ -17,7 +17,7 @@ class DescribeRegionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRegionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeRegionRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     out["RegionName"] = value["region_name"]

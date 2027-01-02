@@ -13,14 +13,14 @@ ExperimentTemplateTargetParameterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ExperimentTemplateTargetParameterMap) -> dict:
+def _serialize_json(input_to_serialize: ExperimentTemplateTargetParameterMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> ExperimentTemplateTargetParameterMap:
+def _deserialize_json(data: dict) -> ExperimentTemplateTargetParameterMap:
     out: ExperimentTemplateTargetParameterMap = {}
     for key, value in data.items():
         if value is None:

@@ -16,7 +16,7 @@ class AccessLogSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessLogSettings:
+def _deserialize_json(data: dict) -> AccessLogSettings:
     out: AccessLogSettings = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         out["format"] = data["format"]

@@ -11,20 +11,20 @@ DocumentOutputTextFormatTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentOutputTextFormatTypes) -> list:
+def _serialize_json(value: DocumentOutputTextFormatTypes) -> list:
     import capo_bedrock_data_automation.types.document_output_text_format_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_data_automation.types.document_output_text_format_type.serialize_json(
+            capo_bedrock_data_automation.types.document_output_text_format_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> DocumentOutputTextFormatTypes:
+def _deserialize_json(data: list) -> DocumentOutputTextFormatTypes:
     import capo_bedrock_data_automation.types.document_output_text_format_type
 
     out: DocumentOutputTextFormatTypes = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> DocumentOutputTextFormatTypes:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.document_output_text_format_type.deserialize_json(
+            capo_bedrock_data_automation.types.document_output_text_format_type._deserialize_json(
                 item
             )
         )

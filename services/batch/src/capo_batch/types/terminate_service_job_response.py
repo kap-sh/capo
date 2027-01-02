@@ -8,6 +8,6 @@ class TerminateServiceJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TerminateServiceJobResponse:
+def _deserialize_json(data: dict) -> TerminateServiceJobResponse:
     out: TerminateServiceJobResponse = {}  # type: ignore[typeddict-item]
     return out

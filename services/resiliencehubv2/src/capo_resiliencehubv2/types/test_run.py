@@ -114,7 +114,7 @@ class TestRun(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRun:
+def _deserialize_json(data: dict) -> TestRun:
     out: TestRun = {}  # type: ignore[typeddict-item]
     if data.get("testRunId") is not None:
         out["test_run_id"] = data["testRunId"]
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> TestRun:
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.test_run_status
 
-        out["status"] = capo_resiliencehubv2.types.test_run_status.deserialize_json(
+        out["status"] = capo_resiliencehubv2.types.test_run_status._deserialize_json(
             data["status"]
         )
     else:
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["started_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["startedAt"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["ended_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["endedAt"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types.experiment_details_list
 
         out["experiments"] = (
-            capo_resiliencehubv2.types.experiment_details_list.deserialize_json(
+            capo_resiliencehubv2.types.experiment_details_list._deserialize_json(
                 data["experiments"]
             )
         )
@@ -171,8 +171,10 @@ def deserialize_json(data: dict) -> TestRun:
     if data.get("parameters") is not None:
         import capo_resiliencehubv2.types.test_parameters
 
-        out["parameters"] = capo_resiliencehubv2.types.test_parameters.deserialize_json(
-            data["parameters"]
+        out["parameters"] = (
+            capo_resiliencehubv2.types.test_parameters._deserialize_json(
+                data["parameters"]
+            )
         )
     if data.get("maxDurationInMinutes") is not None:
         out["max_duration_in_minutes"] = data["maxDurationInMinutes"]
@@ -182,7 +184,7 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types.test_run_reason_code
 
         out["reason_code"] = (
-            capo_resiliencehubv2.types.test_run_reason_code.deserialize_json(
+            capo_resiliencehubv2.types.test_run_reason_code._deserialize_json(
                 data["reasonCode"]
             )
         )
@@ -190,7 +192,7 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types.stop_condition_list
 
         out["stop_conditions"] = (
-            capo_resiliencehubv2.types.stop_condition_list.deserialize_json(
+            capo_resiliencehubv2.types.stop_condition_list._deserialize_json(
                 data["stopConditions"]
             )
         )
@@ -198,7 +200,7 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types.logging_configuration
 
         out["logging_configuration"] = (
-            capo_resiliencehubv2.types.logging_configuration.deserialize_json(
+            capo_resiliencehubv2.types.logging_configuration._deserialize_json(
                 data["loggingConfiguration"]
             )
         )
@@ -214,7 +216,7 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types.test_run_report_configuration
 
         out["report_configuration"] = (
-            capo_resiliencehubv2.types.test_run_report_configuration.deserialize_json(
+            capo_resiliencehubv2.types.test_run_report_configuration._deserialize_json(
                 data["reportConfiguration"]
             )
         )
@@ -222,7 +224,7 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types.test_run_policy_snapshot
 
         out["policy"] = (
-            capo_resiliencehubv2.types.test_run_policy_snapshot.deserialize_json(
+            capo_resiliencehubv2.types.test_run_policy_snapshot._deserialize_json(
                 data["policy"]
             )
         )
@@ -230,7 +232,7 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types.test_run_effective_policy_values
 
         out["effective_policy_values"] = (
-            capo_resiliencehubv2.types.test_run_effective_policy_values.deserialize_json(
+            capo_resiliencehubv2.types.test_run_effective_policy_values._deserialize_json(
                 data["effectivePolicyValues"]
             )
         )
@@ -238,7 +240,7 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types.report_generation_result
 
         out["report_output"] = (
-            capo_resiliencehubv2.types.report_generation_result.deserialize_json(
+            capo_resiliencehubv2.types.report_generation_result._deserialize_json(
                 data["reportOutput"]
             )
         )
@@ -250,21 +252,21 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types.permission_model
 
         out["permission_model"] = (
-            capo_resiliencehubv2.types.permission_model.deserialize_json(
+            capo_resiliencehubv2.types.permission_model._deserialize_json(
                 data["permissionModel"]
             )
         )
     if data.get("regions") is not None:
         import capo_resiliencehubv2.types.region_list
 
-        out["regions"] = capo_resiliencehubv2.types.region_list.deserialize_json(
+        out["regions"] = capo_resiliencehubv2.types.region_list._deserialize_json(
             data["regions"]
         )
     if data.get("accountTargeting") is not None:
         import capo_resiliencehubv2.types.account_targeting
 
         out["account_targeting"] = (
-            capo_resiliencehubv2.types.account_targeting.deserialize_json(
+            capo_resiliencehubv2.types.account_targeting._deserialize_json(
                 data["accountTargeting"]
             )
         )
@@ -272,7 +274,7 @@ def deserialize_json(data: dict) -> TestRun:
         import capo_resiliencehubv2.types.dev_ops_agent_investigation
 
         out["dev_ops_agent_investigation"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_investigation.deserialize_json(
+            capo_resiliencehubv2.types.dev_ops_agent_investigation._deserialize_json(
                 data["devOpsAgentInvestigation"]
             )
         )

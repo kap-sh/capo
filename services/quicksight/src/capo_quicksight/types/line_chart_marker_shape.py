@@ -12,9 +12,9 @@ LineChartMarkerShape: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineChartMarkerShape) -> str:
+def _serialize_json(value: LineChartMarkerShape) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LineChartMarkerShape:
+def _deserialize_json(data: str) -> LineChartMarkerShape:
     return cast(LineChartMarkerShape, data)

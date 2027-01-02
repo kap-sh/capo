@@ -14,14 +14,14 @@ class ModelMonitorScheduleConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelMonitorScheduleConfig) -> dict:
+def _serialize_aws_json_1_1(value: ModelMonitorScheduleConfig) -> dict:
     out: dict = {}
     if "schedule_expression" in value:
         out["ScheduleExpression"] = value["schedule_expression"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelMonitorScheduleConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ModelMonitorScheduleConfig:
     out: ModelMonitorScheduleConfig = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleExpression") is not None:
         out["schedule_expression"] = data["ScheduleExpression"]

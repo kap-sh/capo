@@ -88,7 +88,7 @@ class ProbeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateProbe")
         )
         input_: capo_networkmonitor.types.create_probe_input.CreateProbeInput = {
@@ -145,7 +145,7 @@ class ProbeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetProbe")
         )
         input_: capo_networkmonitor.types.get_probe_input.GetProbeInput = {
@@ -212,7 +212,7 @@ class ProbeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateProbe")
         )
         input_: capo_networkmonitor.types.update_probe_input.UpdateProbeInput = {
@@ -275,7 +275,7 @@ class ProbeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProbe")
         )
         input_: capo_networkmonitor.types.delete_probe_input.DeleteProbeInput = {
@@ -338,7 +338,7 @@ class AsyncProbeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateProbe")
         )
         input_: capo_networkmonitor.types.create_probe_input.CreateProbeInput = {
@@ -396,7 +396,7 @@ class AsyncProbeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetProbe")
         )
         input_: capo_networkmonitor.types.get_probe_input.GetProbeInput = {
@@ -464,7 +464,7 @@ class AsyncProbeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateProbe")
         )
         input_: capo_networkmonitor.types.update_probe_input.UpdateProbeInput = {
@@ -528,7 +528,7 @@ class AsyncProbeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProbe")
         )
         input_: capo_networkmonitor.types.delete_probe_input.DeleteProbeInput = {

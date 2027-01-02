@@ -20,13 +20,13 @@ class UpdateRoleMappings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoleMappings) -> dict:
+def _serialize_json(value: UpdateRoleMappings) -> dict:
     out: dict = {}
     if "add_or_update_role_mappings" in value:
         import capo_eks.types.argo_cd_role_mapping_list
 
         out["addOrUpdateRoleMappings"] = (
-            capo_eks.types.argo_cd_role_mapping_list.serialize_json(
+            capo_eks.types.argo_cd_role_mapping_list._serialize_json(
                 value["add_or_update_role_mappings"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_json(value: UpdateRoleMappings) -> dict:
         import capo_eks.types.argo_cd_role_mapping_list
 
         out["removeRoleMappings"] = (
-            capo_eks.types.argo_cd_role_mapping_list.serialize_json(
+            capo_eks.types.argo_cd_role_mapping_list._serialize_json(
                 value["remove_role_mappings"]
             )
         )

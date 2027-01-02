@@ -18,7 +18,7 @@ class PerformanceTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PerformanceTarget) -> dict:
+def _serialize_aws_json_1_1(value: PerformanceTarget) -> dict:
     out: dict = {}
     if "status" in value:
         out["status"] = value["status"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: PerformanceTarget) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PerformanceTarget:
+def _deserialize_aws_json_1_1(data: dict) -> PerformanceTarget:
     out: PerformanceTarget = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]

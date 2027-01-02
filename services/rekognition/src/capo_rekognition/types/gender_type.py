@@ -9,5 +9,5 @@ GenderType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> GenderType:
+def _deserialize_aws_json_1_1(data: str) -> GenderType:
     return cast(GenderType, data)

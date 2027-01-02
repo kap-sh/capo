@@ -18,7 +18,7 @@ class AwsKinesisStreamStreamEncryptionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsKinesisStreamStreamEncryptionDetails) -> dict:
+def _serialize_json(value: AwsKinesisStreamStreamEncryptionDetails) -> dict:
     out: dict = {}
     if "encryption_type" in value:
         out["EncryptionType"] = value["encryption_type"]
@@ -27,7 +27,7 @@ def serialize_json(value: AwsKinesisStreamStreamEncryptionDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsKinesisStreamStreamEncryptionDetails:
+def _deserialize_json(data: dict) -> AwsKinesisStreamStreamEncryptionDetails:
     out: AwsKinesisStreamStreamEncryptionDetails = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionType") is not None:
         out["encryption_type"] = data["EncryptionType"]

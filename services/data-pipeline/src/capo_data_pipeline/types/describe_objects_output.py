@@ -20,13 +20,13 @@ class DescribeObjectsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeObjectsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeObjectsOutput:
     out: DescribeObjectsOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineObjects") is not None:
         import capo_data_pipeline.types.pipeline_object_list
 
         out["pipeline_objects"] = (
-            capo_data_pipeline.types.pipeline_object_list.deserialize_aws_json_1_1(
+            capo_data_pipeline.types.pipeline_object_list._deserialize_aws_json_1_1(
                 data["pipelineObjects"]
             )
         )

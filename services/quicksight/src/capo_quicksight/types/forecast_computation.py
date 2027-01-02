@@ -53,7 +53,7 @@ class ForecastComputation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForecastComputation) -> dict:
+def _serialize_json(value: ForecastComputation) -> dict:
     out: dict = {}
     out["ComputationId"] = value["computation_id"]
     if "name" in value:
@@ -61,13 +61,13 @@ def serialize_json(value: ForecastComputation) -> dict:
     if "time" in value:
         import capo_quicksight.types.dimension_field
 
-        out["Time"] = capo_quicksight.types.dimension_field.serialize_json(
+        out["Time"] = capo_quicksight.types.dimension_field._serialize_json(
             value["time"]
         )
     if "value" in value:
         import capo_quicksight.types.measure_field
 
-        out["Value"] = capo_quicksight.types.measure_field.serialize_json(
+        out["Value"] = capo_quicksight.types.measure_field._serialize_json(
             value["value"]
         )
     if "periods_forward" in value:
@@ -100,7 +100,7 @@ def serialize_json(value: ForecastComputation) -> dict:
         import capo_quicksight.types.forecast_computation_seasonality
 
         out["Seasonality"] = (
-            capo_quicksight.types.forecast_computation_seasonality.serialize_json(
+            capo_quicksight.types.forecast_computation_seasonality._serialize_json(
                 value["seasonality"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_json(value: ForecastComputation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ForecastComputation:
+def _deserialize_json(data: dict) -> ForecastComputation:
     out: ForecastComputation = {}  # type: ignore[typeddict-item]
     if data.get("ComputationId") is not None:
         out["computation_id"] = data["ComputationId"]
@@ -120,13 +120,13 @@ def deserialize_json(data: dict) -> ForecastComputation:
     if data.get("Time") is not None:
         import capo_quicksight.types.dimension_field
 
-        out["time"] = capo_quicksight.types.dimension_field.deserialize_json(
+        out["time"] = capo_quicksight.types.dimension_field._deserialize_json(
             data["Time"]
         )
     if data.get("Value") is not None:
         import capo_quicksight.types.measure_field
 
-        out["value"] = capo_quicksight.types.measure_field.deserialize_json(
+        out["value"] = capo_quicksight.types.measure_field._deserialize_json(
             data["Value"]
         )
     if data.get("PeriodsForward") is not None:
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> ForecastComputation:
         import capo_quicksight.types.forecast_computation_seasonality
 
         out["seasonality"] = (
-            capo_quicksight.types.forecast_computation_seasonality.deserialize_json(
+            capo_quicksight.types.forecast_computation_seasonality._deserialize_json(
                 data["Seasonality"]
             )
         )
@@ -152,18 +152,18 @@ def deserialize_json(data: dict) -> ForecastComputation:
     return out
 
 
-def redact_sensitive(value: ForecastComputation) -> dict[str, Any]:
+def _redact_sensitive(value: ForecastComputation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "time" in value:
         import capo_quicksight.types.dimension_field
 
-        out["time"] = capo_quicksight.types.dimension_field.redact_sensitive(
+        out["time"] = capo_quicksight.types.dimension_field._redact_sensitive(
             value["time"]
         )
     if "value" in value:
         import capo_quicksight.types.measure_field
 
-        out["value"] = capo_quicksight.types.measure_field.redact_sensitive(
+        out["value"] = capo_quicksight.types.measure_field._redact_sensitive(
             value["value"]
         )
     return out

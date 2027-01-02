@@ -74,7 +74,7 @@ class ServiceNetworkResourceAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceNetworkResourceAssociationSummary:
+def _deserialize_json(data: dict) -> ServiceNetworkResourceAssociationSummary:
     out: ServiceNetworkResourceAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> ServiceNetworkResourceAssociationSummary:
     if data.get("createdAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["created_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["created_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("resourceConfigurationId") is not None:
@@ -105,13 +105,13 @@ def deserialize_json(data: dict) -> ServiceNetworkResourceAssociationSummary:
     if data.get("dnsEntry") is not None:
         import capo_vpc_lattice.types.dns_entry
 
-        out["dns_entry"] = capo_vpc_lattice.types.dns_entry.deserialize_json(
+        out["dns_entry"] = capo_vpc_lattice.types.dns_entry._deserialize_json(
             data["dnsEntry"]
         )
     if data.get("privateDnsEntry") is not None:
         import capo_vpc_lattice.types.dns_entry
 
-        out["private_dns_entry"] = capo_vpc_lattice.types.dns_entry.deserialize_json(
+        out["private_dns_entry"] = capo_vpc_lattice.types.dns_entry._deserialize_json(
             data["privateDnsEntry"]
         )
     if data.get("isManagedAssociation") is not None:

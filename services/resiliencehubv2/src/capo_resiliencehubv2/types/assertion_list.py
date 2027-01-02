@@ -9,12 +9,12 @@ AssertionList: TypeAlias = list["capo_resiliencehubv2.types.assertion.Assertion"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssertionList:
+def _deserialize_json(data: list) -> AssertionList:
     import capo_resiliencehubv2.types.assertion
 
     out: AssertionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehubv2.types.assertion.deserialize_json(item))
+        out.append(capo_resiliencehubv2.types.assertion._deserialize_json(item))
     return out

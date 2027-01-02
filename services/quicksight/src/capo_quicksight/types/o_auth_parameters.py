@@ -31,7 +31,7 @@ class OAuthParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthParameters) -> dict:
+def _serialize_json(value: OAuthParameters) -> dict:
     out: dict = {}
     out["TokenProviderUrl"] = value["token_provider_url"]
     if "o_auth_scope" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: OAuthParameters) -> dict:
         import capo_quicksight.types.vpc_connection_properties
 
         out["IdentityProviderVpcConnectionProperties"] = (
-            capo_quicksight.types.vpc_connection_properties.serialize_json(
+            capo_quicksight.types.vpc_connection_properties._serialize_json(
                 value["identity_provider_vpc_connection_properties"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: OAuthParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OAuthParameters:
+def _deserialize_json(data: dict) -> OAuthParameters:
     out: OAuthParameters = {}  # type: ignore[typeddict-item]
     if data.get("TokenProviderUrl") is not None:
         out["token_provider_url"] = data["TokenProviderUrl"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> OAuthParameters:
         import capo_quicksight.types.vpc_connection_properties
 
         out["identity_provider_vpc_connection_properties"] = (
-            capo_quicksight.types.vpc_connection_properties.deserialize_json(
+            capo_quicksight.types.vpc_connection_properties._deserialize_json(
                 data["IdentityProviderVpcConnectionProperties"]
             )
         )

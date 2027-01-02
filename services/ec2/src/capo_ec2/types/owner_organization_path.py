@@ -16,7 +16,7 @@ class OwnerOrganizationPath(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> OwnerOrganizationPath:
+def _deserialize_ec2_query(el: Element) -> OwnerOrganizationPath:
     out: OwnerOrganizationPath = {}  # type: ignore[typeddict-item]
     child_path = el.find("path")
     if child_path is not None:

@@ -21,22 +21,22 @@ class UpdateDistributionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: UpdateDistributionRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: UpdateDistributionRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.distribution_config
 
-    capo_cloudfront.types.distribution_config.serialize_xml(
+    capo_cloudfront.types.distribution_config._serialize_xml(
         value["distribution_config"], el, "DistributionConfig"
     )
 
 
-def redact_sensitive(value: UpdateDistributionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDistributionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distribution_config" in value:
         import capo_cloudfront.types.distribution_config
 
         out["distribution_config"] = (
-            capo_cloudfront.types.distribution_config.redact_sensitive(
+            capo_cloudfront.types.distribution_config._redact_sensitive(
                 value["distribution_config"]
             )
         )

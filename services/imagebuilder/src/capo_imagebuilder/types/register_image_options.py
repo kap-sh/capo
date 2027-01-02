@@ -19,7 +19,7 @@ class RegisterImageOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterImageOptions) -> dict:
+def _serialize_json(value: RegisterImageOptions) -> dict:
     out: dict = {}
     if "secure_boot_enabled" in value:
         out["secureBootEnabled"] = value["secure_boot_enabled"]

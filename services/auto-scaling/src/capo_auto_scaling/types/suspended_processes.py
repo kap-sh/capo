@@ -13,19 +13,19 @@ SuspendedProcesses: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SuspendedProcesses:
+def _deserialize_query(el: Element) -> SuspendedProcesses:
     import capo_auto_scaling.types.suspended_process
 
     out: SuspendedProcesses = []
     for child in el.findall("member"):
-        out.append(capo_auto_scaling.types.suspended_process.deserialize_query(child))
+        out.append(capo_auto_scaling.types.suspended_process._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SuspendedProcesses:
+def _deserialize_query_flat(parent: Element, tag: str) -> SuspendedProcesses:
     import capo_auto_scaling.types.suspended_process
 
     out: SuspendedProcesses = []
     for child in parent.findall(tag):
-        out.append(capo_auto_scaling.types.suspended_process.deserialize_query(child))
+        out.append(capo_auto_scaling.types.suspended_process._deserialize_query(child))
     return out

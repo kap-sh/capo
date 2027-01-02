@@ -96,7 +96,7 @@ class GetDomainDetailResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
     out: GetDomainDetailResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.nameserver_list
 
         out["nameservers"] = (
-            capo_route_53_domains.types.nameserver_list.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.nameserver_list._deserialize_aws_json_1_1(
                 data["Nameservers"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.contact_detail
 
         out["admin_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.contact_detail._deserialize_aws_json_1_1(
                 data["AdminContact"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.contact_detail
 
         out["registrant_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.contact_detail._deserialize_aws_json_1_1(
                 data["RegistrantContact"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.contact_detail
 
         out["tech_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.contact_detail._deserialize_aws_json_1_1(
                 data["TechContact"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.timestamp
 
         out["creation_date"] = (
-            capo_route_53_domains.types.timestamp.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.timestamp._deserialize_aws_json_1_1(
                 data["CreationDate"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.timestamp
 
         out["updated_date"] = (
-            capo_route_53_domains.types.timestamp.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.timestamp._deserialize_aws_json_1_1(
                 data["UpdatedDate"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.timestamp
 
         out["expiration_date"] = (
-            capo_route_53_domains.types.timestamp.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.timestamp._deserialize_aws_json_1_1(
                 data["ExpirationDate"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.domain_status_list
 
         out["status_list"] = (
-            capo_route_53_domains.types.domain_status_list.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.domain_status_list._deserialize_aws_json_1_1(
                 data["StatusList"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.dnssec_key_list
 
         out["dnssec_keys"] = (
-            capo_route_53_domains.types.dnssec_key_list.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.dnssec_key_list._deserialize_aws_json_1_1(
                 data["DnssecKeys"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.contact_detail
 
         out["billing_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.contact_detail._deserialize_aws_json_1_1(
                 data["BillingContact"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainDetailResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetDomainDetailResponse:
+def _deserialize_cbor(data: dict) -> GetDomainDetailResponse:
     out: GetDomainDetailResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -218,7 +218,7 @@ def deserialize_cbor(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.nameserver_list
 
         out["nameservers"] = (
-            capo_route_53_domains.types.nameserver_list.deserialize_cbor(
+            capo_route_53_domains.types.nameserver_list._deserialize_cbor(
                 data["Nameservers"]
             )
         )
@@ -228,7 +228,7 @@ def deserialize_cbor(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.contact_detail
 
         out["admin_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
+            capo_route_53_domains.types.contact_detail._deserialize_cbor(
                 data["AdminContact"]
             )
         )
@@ -236,7 +236,7 @@ def deserialize_cbor(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.contact_detail
 
         out["registrant_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
+            capo_route_53_domains.types.contact_detail._deserialize_cbor(
                 data["RegistrantContact"]
             )
         )
@@ -244,7 +244,7 @@ def deserialize_cbor(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.contact_detail
 
         out["tech_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
+            capo_route_53_domains.types.contact_detail._deserialize_cbor(
                 data["TechContact"]
             )
         )
@@ -269,20 +269,22 @@ def deserialize_cbor(data: dict) -> GetDomainDetailResponse:
     if data.get("CreationDate") is not None:
         import capo_route_53_domains.types.timestamp
 
-        out["creation_date"] = capo_route_53_domains.types.timestamp.deserialize_cbor(
+        out["creation_date"] = capo_route_53_domains.types.timestamp._deserialize_cbor(
             data["CreationDate"]
         )
     if data.get("UpdatedDate") is not None:
         import capo_route_53_domains.types.timestamp
 
-        out["updated_date"] = capo_route_53_domains.types.timestamp.deserialize_cbor(
+        out["updated_date"] = capo_route_53_domains.types.timestamp._deserialize_cbor(
             data["UpdatedDate"]
         )
     if data.get("ExpirationDate") is not None:
         import capo_route_53_domains.types.timestamp
 
-        out["expiration_date"] = capo_route_53_domains.types.timestamp.deserialize_cbor(
-            data["ExpirationDate"]
+        out["expiration_date"] = (
+            capo_route_53_domains.types.timestamp._deserialize_cbor(
+                data["ExpirationDate"]
+            )
         )
     if data.get("Reseller") is not None:
         out["reseller"] = data["Reseller"]
@@ -292,7 +294,7 @@ def deserialize_cbor(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.domain_status_list
 
         out["status_list"] = (
-            capo_route_53_domains.types.domain_status_list.deserialize_cbor(
+            capo_route_53_domains.types.domain_status_list._deserialize_cbor(
                 data["StatusList"]
             )
         )
@@ -300,7 +302,7 @@ def deserialize_cbor(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.dnssec_key_list
 
         out["dnssec_keys"] = (
-            capo_route_53_domains.types.dnssec_key_list.deserialize_cbor(
+            capo_route_53_domains.types.dnssec_key_list._deserialize_cbor(
                 data["DnssecKeys"]
             )
         )
@@ -308,7 +310,7 @@ def deserialize_cbor(data: dict) -> GetDomainDetailResponse:
         import capo_route_53_domains.types.contact_detail
 
         out["billing_contact"] = (
-            capo_route_53_domains.types.contact_detail.deserialize_cbor(
+            capo_route_53_domains.types.contact_detail._deserialize_cbor(
                 data["BillingContact"]
             )
         )
@@ -317,7 +319,7 @@ def deserialize_cbor(data: dict) -> GetDomainDetailResponse:
     return out
 
 
-def redact_sensitive(value: GetDomainDetailResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDomainDetailResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_contact" in value:
         out["admin_contact"] = "*** Sensitive Data Redacted ***"

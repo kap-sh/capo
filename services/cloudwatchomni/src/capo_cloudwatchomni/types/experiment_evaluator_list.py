@@ -11,16 +11,16 @@ ExperimentEvaluatorList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentEvaluatorList) -> list:
+def _serialize_cbor(value: ExperimentEvaluatorList) -> list:
     import capo_cloudwatchomni.types.experiment_evaluator
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatchomni.types.experiment_evaluator.serialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.experiment_evaluator._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> ExperimentEvaluatorList:
+def _deserialize_cbor(data: list) -> ExperimentEvaluatorList:
     import capo_cloudwatchomni.types.experiment_evaluator
 
     out: ExperimentEvaluatorList = []
@@ -28,6 +28,6 @@ def deserialize_cbor(data: list) -> ExperimentEvaluatorList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatchomni.types.experiment_evaluator.deserialize_cbor(item)
+            capo_cloudwatchomni.types.experiment_evaluator._deserialize_cbor(item)
         )
     return out

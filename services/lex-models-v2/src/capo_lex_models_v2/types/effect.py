@@ -9,5 +9,5 @@ Effect: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Effect) -> str:
+def _serialize_json(value: Effect) -> str:
     return value

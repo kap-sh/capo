@@ -12,9 +12,9 @@ LimitUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LimitUnit) -> str:
+def _serialize_json(value: LimitUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LimitUnit:
+def _deserialize_json(data: str) -> LimitUnit:
     return cast(LimitUnit, data)

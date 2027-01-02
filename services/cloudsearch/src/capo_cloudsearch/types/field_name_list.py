@@ -11,14 +11,14 @@ FieldNameList: TypeAlias = list["capo_cloudsearch.types.field_name.FieldName"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> FieldNameList:
+def _deserialize_query(el: Element) -> FieldNameList:
     out: FieldNameList = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> FieldNameList:
+def _deserialize_query_flat(parent: Element, tag: str) -> FieldNameList:
     out: FieldNameList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

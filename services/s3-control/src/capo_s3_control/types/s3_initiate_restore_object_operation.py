@@ -23,7 +23,7 @@ class S3InitiateRestoreObjectOperation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: S3InitiateRestoreObjectOperation, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -32,12 +32,12 @@ def serialize_xml(
     if "glacier_job_tier" in value:
         import capo_s3_control.types.s3_glacier_job_tier
 
-        capo_s3_control.types.s3_glacier_job_tier.serialize_xml(
+        capo_s3_control.types.s3_glacier_job_tier._serialize_xml(
             value["glacier_job_tier"], el, "GlacierJobTier"
         )
 
 
-def deserialize_xml(el: Element) -> S3InitiateRestoreObjectOperation:
+def _deserialize_xml(el: Element) -> S3InitiateRestoreObjectOperation:
     out: S3InitiateRestoreObjectOperation = {}  # type: ignore[typeddict-item]
     child_expiration_in_days = el.find("ExpirationInDays")
     if child_expiration_in_days is not None:
@@ -47,7 +47,7 @@ def deserialize_xml(el: Element) -> S3InitiateRestoreObjectOperation:
         import capo_s3_control.types.s3_glacier_job_tier
 
         out["glacier_job_tier"] = (
-            capo_s3_control.types.s3_glacier_job_tier.deserialize_xml(
+            capo_s3_control.types.s3_glacier_job_tier._deserialize_xml(
                 child_glacier_job_tier
             )
         )

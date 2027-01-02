@@ -22,7 +22,7 @@ class GetDashboardOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetDashboardOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetDashboardOutput:
     out: GetDashboardOutput = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:
         out["dashboard_arn"] = data["DashboardArn"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDashboardOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetDashboardOutput:
+def _deserialize_query(el: Element) -> GetDashboardOutput:
     out: GetDashboardOutput = {}  # type: ignore[typeddict-item]
     child_dashboard_arn = el.find("DashboardArn")
     if child_dashboard_arn is not None:
@@ -49,7 +49,7 @@ def deserialize_query(el: Element) -> GetDashboardOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetDashboardOutput:
+def _deserialize_cbor(data: dict) -> GetDashboardOutput:
     out: GetDashboardOutput = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:
         out["dashboard_arn"] = data["DashboardArn"]

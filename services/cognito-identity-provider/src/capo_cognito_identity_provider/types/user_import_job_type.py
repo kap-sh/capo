@@ -69,7 +69,7 @@ class UserImportJobType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UserImportJobType:
+def _deserialize_aws_json_1_1(data: dict) -> UserImportJobType:
     out: UserImportJobType = {}  # type: ignore[typeddict-item]
     if data.get("JobName") is not None:
         out["job_name"] = data["JobName"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserImportJobType:
         import capo_cognito_identity_provider.types.date_type
 
         out["creation_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CreationDate"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserImportJobType:
         import capo_cognito_identity_provider.types.date_type
 
         out["start_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["StartDate"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserImportJobType:
         import capo_cognito_identity_provider.types.date_type
 
         out["completion_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CompletionDate"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserImportJobType:
         import capo_cognito_identity_provider.types.user_import_job_status_type
 
         out["status"] = (
-            capo_cognito_identity_provider.types.user_import_job_status_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_import_job_status_type._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserImportJobType:
         import capo_cognito_identity_provider.types.password_hashing_algorithm_type
 
         out["password_hashing_algorithm"] = (
-            capo_cognito_identity_provider.types.password_hashing_algorithm_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.password_hashing_algorithm_type._deserialize_aws_json_1_1(
                 data["PasswordHashingAlgorithm"]
             )
         )

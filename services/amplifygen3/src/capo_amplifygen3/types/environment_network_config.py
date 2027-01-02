@@ -20,7 +20,7 @@ class EnvironmentNetworkConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentNetworkConfig:
+def _deserialize_json(data: dict) -> EnvironmentNetworkConfig:
     out: EnvironmentNetworkConfig = {}  # type: ignore[typeddict-item]
     if data.get("BuildNetworkConnectorArn") is not None:
         out["build_network_connector_arn"] = data["BuildNetworkConnectorArn"]

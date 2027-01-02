@@ -17,14 +17,14 @@ class AssetBundleImportJobDataSourceCredentialPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobDataSourceCredentialPair) -> dict:
+def _serialize_json(value: AssetBundleImportJobDataSourceCredentialPair) -> dict:
     out: dict = {}
     out["Username"] = value["username"]
     out["Password"] = value["password"]
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobDataSourceCredentialPair:
+def _deserialize_json(data: dict) -> AssetBundleImportJobDataSourceCredentialPair:
     out: AssetBundleImportJobDataSourceCredentialPair = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:
         out["username"] = data["Username"]

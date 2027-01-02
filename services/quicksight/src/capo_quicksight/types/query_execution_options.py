@@ -16,26 +16,26 @@ class QueryExecutionOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryExecutionOptions) -> dict:
+def _serialize_json(value: QueryExecutionOptions) -> dict:
     out: dict = {}
     if "query_execution_mode" in value:
         import capo_quicksight.types.query_execution_mode
 
         out["QueryExecutionMode"] = (
-            capo_quicksight.types.query_execution_mode.serialize_json(
+            capo_quicksight.types.query_execution_mode._serialize_json(
                 value["query_execution_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> QueryExecutionOptions:
+def _deserialize_json(data: dict) -> QueryExecutionOptions:
     out: QueryExecutionOptions = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutionMode") is not None:
         import capo_quicksight.types.query_execution_mode
 
         out["query_execution_mode"] = (
-            capo_quicksight.types.query_execution_mode.deserialize_json(
+            capo_quicksight.types.query_execution_mode._deserialize_json(
                 data["QueryExecutionMode"]
             )
         )

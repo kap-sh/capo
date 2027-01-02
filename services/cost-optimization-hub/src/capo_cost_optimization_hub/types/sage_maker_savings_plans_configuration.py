@@ -15,7 +15,7 @@ class SageMakerSavingsPlansConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SageMakerSavingsPlansConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> SageMakerSavingsPlansConfiguration:
     out: SageMakerSavingsPlansConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountScope") is not None:
         out["account_scope"] = data["accountScope"]

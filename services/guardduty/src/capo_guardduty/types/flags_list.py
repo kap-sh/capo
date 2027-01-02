@@ -9,5 +9,5 @@ FlagsList: TypeAlias = list["capo_guardduty.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlagsList:
+def _deserialize_json(data: list) -> FlagsList:
     return [item for item in data if item is not None]

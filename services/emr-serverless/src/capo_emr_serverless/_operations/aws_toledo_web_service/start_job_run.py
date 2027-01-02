@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_emr_serverless.errors.conflict_exception.ConflictException.from_json(
+            raise capo_emr_serverless.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_emr_serverless.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_emr_serverless.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_emr_serverless.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_emr_serverless.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_emr_serverless.errors.validation_exception.ValidationException.from_json(
+            raise capo_emr_serverless.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_emr_serverless.types.start_job_run_response.StartJobRunResponse:
     out: capo_emr_serverless.types.start_job_run_response.StartJobRunResponse = (
-        capo_emr_serverless.types.start_job_run_response.deserialize_json(
+        capo_emr_serverless.types.start_job_run_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_emr_serverless.types.start_job_run_response.StartJobRunResponse:
     out: capo_emr_serverless.types.start_job_run_response.StartJobRunResponse = (
-        capo_emr_serverless.types.start_job_run_response.deserialize_json(
+        capo_emr_serverless.types.start_job_run_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -125,7 +125,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_emr_serverless.types.start_job_run_request.serialize_json(input_),
+        capo_emr_serverless.types.start_job_run_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

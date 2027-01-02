@@ -39,12 +39,12 @@ class ListRecordsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecordsResponse:
+def _deserialize_json(data: dict) -> ListRecordsResponse:
     out: ListRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:
         import capo_cognito_sync.types.record_list
 
-        out["records"] = capo_cognito_sync.types.record_list.deserialize_json(
+        out["records"] = capo_cognito_sync.types.record_list._deserialize_json(
             data["Records"]
         )
     if data.get("NextToken") is not None:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ListRecordsResponse:
         import capo_cognito_sync.types.merged_dataset_name_list
 
         out["merged_dataset_names"] = (
-            capo_cognito_sync.types.merged_dataset_name_list.deserialize_json(
+            capo_cognito_sync.types.merged_dataset_name_list._deserialize_json(
                 data["MergedDatasetNames"]
             )
         )

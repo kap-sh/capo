@@ -44,7 +44,7 @@ class GetProfileObjectTypeTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProfileObjectTypeTemplateResponse:
+def _deserialize_json(data: dict) -> GetProfileObjectTypeTemplateResponse:
     out: GetProfileObjectTypeTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("TemplateId") is not None:
         out["template_id"] = data["TemplateId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GetProfileObjectTypeTemplateResponse:
         import capo_customer_profiles.types.timestamp
 
         out["default_max_profile_object_count_effective_after"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["DefaultMaxProfileObjectCountEffectiveAfter"]
             )
         )
@@ -77,19 +77,19 @@ def deserialize_json(data: dict) -> GetProfileObjectTypeTemplateResponse:
     if data.get("Fields") is not None:
         import capo_customer_profiles.types.field_map
 
-        out["fields"] = capo_customer_profiles.types.field_map.deserialize_json(
+        out["fields"] = capo_customer_profiles.types.field_map._deserialize_json(
             data["Fields"]
         )
     if data.get("Keys") is not None:
         import capo_customer_profiles.types.key_map
 
-        out["keys"] = capo_customer_profiles.types.key_map.deserialize_json(
+        out["keys"] = capo_customer_profiles.types.key_map._deserialize_json(
             data["Keys"]
         )
     return out
 
 
-def redact_sensitive(value: GetProfileObjectTypeTemplateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetProfileObjectTypeTemplateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fields" in value:
         out["fields"] = "*** Sensitive Data Redacted ***"

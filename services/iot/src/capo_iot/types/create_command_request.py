@@ -45,12 +45,12 @@ class CreateCommandRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCommandRequest) -> dict:
+def _serialize_json(value: CreateCommandRequest) -> dict:
     out: dict = {}
     if "namespace" in value:
         import capo_iot.types.command_namespace
 
-        out["namespace"] = capo_iot.types.command_namespace.serialize_json(
+        out["namespace"] = capo_iot.types.command_namespace._serialize_json(
             value["namespace"]
         )
     if "display_name" in value:
@@ -60,20 +60,22 @@ def serialize_json(value: CreateCommandRequest) -> dict:
     if "payload" in value:
         import capo_iot.types.command_payload
 
-        out["payload"] = capo_iot.types.command_payload.serialize_json(value["payload"])
+        out["payload"] = capo_iot.types.command_payload._serialize_json(
+            value["payload"]
+        )
     if "payload_template" in value:
         out["payloadTemplate"] = value["payload_template"]
     if "preprocessor" in value:
         import capo_iot.types.command_preprocessor
 
-        out["preprocessor"] = capo_iot.types.command_preprocessor.serialize_json(
+        out["preprocessor"] = capo_iot.types.command_preprocessor._serialize_json(
             value["preprocessor"]
         )
     if "mandatory_parameters" in value:
         import capo_iot.types.command_parameter_list
 
         out["mandatoryParameters"] = (
-            capo_iot.types.command_parameter_list.serialize_json(
+            capo_iot.types.command_parameter_list._serialize_json(
                 value["mandatory_parameters"]
             )
         )
@@ -82,5 +84,5 @@ def serialize_json(value: CreateCommandRequest) -> dict:
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     return out

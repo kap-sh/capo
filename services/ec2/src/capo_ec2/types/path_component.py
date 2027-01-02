@@ -88,7 +88,7 @@ class PathComponent(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PathComponent:
+def _deserialize_ec2_query(el: Element) -> PathComponent:
     out: PathComponent = {}  # type: ignore[typeddict-item]
     child_sequence_number = el.find("sequenceNumber")
     if child_sequence_number is not None:
@@ -97,21 +97,21 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
     if child_acl_rule is not None:
         import capo_ec2.types.analysis_acl_rule
 
-        out["acl_rule"] = capo_ec2.types.analysis_acl_rule.deserialize_ec2_query(
+        out["acl_rule"] = capo_ec2.types.analysis_acl_rule._deserialize_ec2_query(
             child_acl_rule
         )
     child_attached_to = el.find("attachedTo")
     if child_attached_to is not None:
         import capo_ec2.types.analysis_component
 
-        out["attached_to"] = capo_ec2.types.analysis_component.deserialize_ec2_query(
+        out["attached_to"] = capo_ec2.types.analysis_component._deserialize_ec2_query(
             child_attached_to
         )
     child_component = el.find("component")
     if child_component is not None:
         import capo_ec2.types.analysis_component
 
-        out["component"] = capo_ec2.types.analysis_component.deserialize_ec2_query(
+        out["component"] = capo_ec2.types.analysis_component._deserialize_ec2_query(
             child_component
         )
     child_destination_vpc = el.find("destinationVpc")
@@ -119,7 +119,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
         import capo_ec2.types.analysis_component
 
         out["destination_vpc"] = (
-            capo_ec2.types.analysis_component.deserialize_ec2_query(
+            capo_ec2.types.analysis_component._deserialize_ec2_query(
                 child_destination_vpc
             )
         )
@@ -128,7 +128,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
         import capo_ec2.types.analysis_packet_header
 
         out["outbound_header"] = (
-            capo_ec2.types.analysis_packet_header.deserialize_ec2_query(
+            capo_ec2.types.analysis_packet_header._deserialize_ec2_query(
                 child_outbound_header
             )
         )
@@ -137,7 +137,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
         import capo_ec2.types.analysis_packet_header
 
         out["inbound_header"] = (
-            capo_ec2.types.analysis_packet_header.deserialize_ec2_query(
+            capo_ec2.types.analysis_packet_header._deserialize_ec2_query(
                 child_inbound_header
             )
         )
@@ -146,7 +146,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
         import capo_ec2.types.analysis_route_table_route
 
         out["route_table_route"] = (
-            capo_ec2.types.analysis_route_table_route.deserialize_ec2_query(
+            capo_ec2.types.analysis_route_table_route._deserialize_ec2_query(
                 child_route_table_route
             )
         )
@@ -155,7 +155,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
         import capo_ec2.types.analysis_security_group_rule
 
         out["security_group_rule"] = (
-            capo_ec2.types.analysis_security_group_rule.deserialize_ec2_query(
+            capo_ec2.types.analysis_security_group_rule._deserialize_ec2_query(
                 child_security_group_rule
             )
         )
@@ -163,27 +163,27 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
     if child_source_vpc is not None:
         import capo_ec2.types.analysis_component
 
-        out["source_vpc"] = capo_ec2.types.analysis_component.deserialize_ec2_query(
+        out["source_vpc"] = capo_ec2.types.analysis_component._deserialize_ec2_query(
             child_source_vpc
         )
     child_subnet = el.find("subnet")
     if child_subnet is not None:
         import capo_ec2.types.analysis_component
 
-        out["subnet"] = capo_ec2.types.analysis_component.deserialize_ec2_query(
+        out["subnet"] = capo_ec2.types.analysis_component._deserialize_ec2_query(
             child_subnet
         )
     child_vpc = el.find("vpc")
     if child_vpc is not None:
         import capo_ec2.types.analysis_component
 
-        out["vpc"] = capo_ec2.types.analysis_component.deserialize_ec2_query(child_vpc)
+        out["vpc"] = capo_ec2.types.analysis_component._deserialize_ec2_query(child_vpc)
     child_additional_details = el.find("additionalDetailSet")
     if child_additional_details is not None:
         import capo_ec2.types.additional_detail_list
 
         out["additional_details"] = (
-            capo_ec2.types.additional_detail_list.deserialize_ec2_query(
+            capo_ec2.types.additional_detail_list._deserialize_ec2_query(
                 child_additional_details
             )
         )
@@ -192,7 +192,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
         import capo_ec2.types.analysis_component
 
         out["transit_gateway"] = (
-            capo_ec2.types.analysis_component.deserialize_ec2_query(
+            capo_ec2.types.analysis_component._deserialize_ec2_query(
                 child_transit_gateway
             )
         )
@@ -201,7 +201,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
         import capo_ec2.types.transit_gateway_route_table_route
 
         out["transit_gateway_route_table_route"] = (
-            capo_ec2.types.transit_gateway_route_table_route.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_route_table_route._deserialize_ec2_query(
                 child_transit_gateway_route_table_route
             )
         )
@@ -210,7 +210,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
         import capo_ec2.types.analysis_transit_gateway_policy_table_entry
 
         out["transit_gateway_policy_table_entry"] = (
-            capo_ec2.types.analysis_transit_gateway_policy_table_entry.deserialize_ec2_query(
+            capo_ec2.types.analysis_transit_gateway_policy_table_entry._deserialize_ec2_query(
                 child_transit_gateway_policy_table_entry
             )
         )
@@ -218,7 +218,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
     if child_explanations is not None:
         import capo_ec2.types.explanation_list
 
-        out["explanations"] = capo_ec2.types.explanation_list.deserialize_ec2_query(
+        out["explanations"] = capo_ec2.types.explanation_list._deserialize_ec2_query(
             child_explanations
         )
     child_elastic_load_balancer_listener = el.find("elasticLoadBalancerListener")
@@ -226,7 +226,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
         import capo_ec2.types.analysis_component
 
         out["elastic_load_balancer_listener"] = (
-            capo_ec2.types.analysis_component.deserialize_ec2_query(
+            capo_ec2.types.analysis_component._deserialize_ec2_query(
                 child_elastic_load_balancer_listener
             )
         )
@@ -235,7 +235,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
         import capo_ec2.types.firewall_stateless_rule
 
         out["firewall_stateless_rule"] = (
-            capo_ec2.types.firewall_stateless_rule.deserialize_ec2_query(
+            capo_ec2.types.firewall_stateless_rule._deserialize_ec2_query(
                 child_firewall_stateless_rule
             )
         )
@@ -244,7 +244,7 @@ def deserialize_ec2_query(el: Element) -> PathComponent:
         import capo_ec2.types.firewall_stateful_rule
 
         out["firewall_stateful_rule"] = (
-            capo_ec2.types.firewall_stateful_rule.deserialize_ec2_query(
+            capo_ec2.types.firewall_stateful_rule._deserialize_ec2_query(
                 child_firewall_stateful_rule
             )
         )

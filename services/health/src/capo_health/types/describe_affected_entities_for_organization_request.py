@@ -32,7 +32,7 @@ class DescribeAffectedEntitiesForOrganizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeAffectedEntitiesForOrganizationRequest,
 ) -> dict:
     out: dict = {}
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(
         import capo_health.types.organization_entity_filters_list
 
         out["organizationEntityFilters"] = (
-            capo_health.types.organization_entity_filters_list.serialize_aws_json_1_1(
+            capo_health.types.organization_entity_filters_list._serialize_aws_json_1_1(
                 value["organization_entity_filters"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(
         import capo_health.types.organization_entity_account_filters_list
 
         out["organizationEntityAccountFilters"] = (
-            capo_health.types.organization_entity_account_filters_list.serialize_aws_json_1_1(
+            capo_health.types.organization_entity_account_filters_list._serialize_aws_json_1_1(
                 value["organization_entity_account_filters"]
             )
         )
@@ -62,13 +62,13 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAffectedEntitiesForOrganizationRequest) -> dict:
+def _serialize_cbor(value: DescribeAffectedEntitiesForOrganizationRequest) -> dict:
     out: dict = {}
     if "organization_entity_filters" in value:
         import capo_health.types.organization_entity_filters_list
 
         out["organizationEntityFilters"] = (
-            capo_health.types.organization_entity_filters_list.serialize_cbor(
+            capo_health.types.organization_entity_filters_list._serialize_cbor(
                 value["organization_entity_filters"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_cbor(value: DescribeAffectedEntitiesForOrganizationRequest) -> dic
         import capo_health.types.organization_entity_account_filters_list
 
         out["organizationEntityAccountFilters"] = (
-            capo_health.types.organization_entity_account_filters_list.serialize_cbor(
+            capo_health.types.organization_entity_account_filters_list._serialize_cbor(
                 value["organization_entity_account_filters"]
             )
         )

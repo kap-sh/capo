@@ -30,7 +30,7 @@ class UpdateProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateProfileRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateProfileRequest) -> dict:
     out: dict = {}
     out["profileArn"] = value["profile_arn"]
     if "profile_name" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: UpdateProfileRequest) -> dict:
         import capo_kiro_admin.types.reference_tracker_configuration
 
         out["referenceTrackerConfiguration"] = (
-            capo_kiro_admin.types.reference_tracker_configuration.serialize_aws_json_1_0(
+            capo_kiro_admin.types.reference_tracker_configuration._serialize_aws_json_1_0(
                 value["reference_tracker_configuration"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: UpdateProfileRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProfileRequest) -> dict:
+def _serialize_cbor(value: UpdateProfileRequest) -> dict:
     out: dict = {}
     out["profileArn"] = value["profile_arn"]
     if "profile_name" in value:
@@ -62,7 +62,7 @@ def serialize_cbor(value: UpdateProfileRequest) -> dict:
         import capo_kiro_admin.types.reference_tracker_configuration
 
         out["referenceTrackerConfiguration"] = (
-            capo_kiro_admin.types.reference_tracker_configuration.serialize_cbor(
+            capo_kiro_admin.types.reference_tracker_configuration._serialize_cbor(
                 value["reference_tracker_configuration"]
             )
         )

@@ -23,19 +23,19 @@ class EvaluationAnswerOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationAnswerOutput:
+def _deserialize_json(data: dict) -> EvaluationAnswerOutput:
     out: EvaluationAnswerOutput = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         import capo_connect.types.evaluation_answer_data
 
-        out["value"] = capo_connect.types.evaluation_answer_data.deserialize_json(
+        out["value"] = capo_connect.types.evaluation_answer_data._deserialize_json(
             data["Value"]
         )
     if data.get("SystemSuggestedValue") is not None:
         import capo_connect.types.evaluation_answer_data
 
         out["system_suggested_value"] = (
-            capo_connect.types.evaluation_answer_data.deserialize_json(
+            capo_connect.types.evaluation_answer_data._deserialize_json(
                 data["SystemSuggestedValue"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> EvaluationAnswerOutput:
         import capo_connect.types.evaluation_suggested_answers_list
 
         out["suggested_answers"] = (
-            capo_connect.types.evaluation_suggested_answers_list.deserialize_json(
+            capo_connect.types.evaluation_suggested_answers_list._deserialize_json(
                 data["SuggestedAnswers"]
             )
         )

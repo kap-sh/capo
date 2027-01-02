@@ -23,7 +23,7 @@ class CommandCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandCapability) -> dict:
+def _serialize_json(value: CommandCapability) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["name"] = value["name"]
@@ -31,20 +31,20 @@ def serialize_json(value: CommandCapability) -> dict:
     import capo_iot_managed_integrations.types.capability_actions
 
     out["actions"] = (
-        capo_iot_managed_integrations.types.capability_actions.serialize_json(
+        capo_iot_managed_integrations.types.capability_actions._serialize_json(
             value["actions"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CommandCapability) -> dict[str, Any]:
+def _redact_sensitive(value: CommandCapability) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:
         import capo_iot_managed_integrations.types.capability_actions
 
         out["actions"] = (
-            capo_iot_managed_integrations.types.capability_actions.redact_sensitive(
+            capo_iot_managed_integrations.types.capability_actions._redact_sensitive(
                 value["actions"]
             )
         )

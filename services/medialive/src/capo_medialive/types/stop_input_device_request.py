@@ -14,6 +14,6 @@ class StopInputDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopInputDeviceRequest) -> dict:
+def _serialize_json(value: StopInputDeviceRequest) -> dict:
     out: dict = {}
     return out

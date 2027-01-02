@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidTemplate":
-            raise capo_ses.errors.invalid_template_exception.InvalidTemplateException.from_query(
+            raise capo_ses.errors.invalid_template_exception.InvalidTemplateException._from_query(
                 error_el, message, response=response
             )
         case "TemplateDoesNotExist":
-            raise capo_ses.errors.template_does_not_exist_exception.TemplateDoesNotExistException.from_query(
+            raise capo_ses.errors.template_does_not_exist_exception.TemplateDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -109,7 +109,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "UpdateTemplate"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.update_template_request.serialize_query(input_, pairs, "")
+    capo_ses.types.update_template_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

@@ -28,7 +28,7 @@ NoteTemplateSettings: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoteTemplateSettings) -> dict:
+def _serialize_json(value: NoteTemplateSettings) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"NoteTemplateSettings: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: NoteTemplateSettings) -> dict:
         import capo_connecthealth.types.managed_template
 
         return {
-            "managedTemplate": capo_connecthealth.types.managed_template.serialize_json(
+            "managedTemplate": capo_connecthealth.types.managed_template._serialize_json(
                 value["managedTemplate"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: NoteTemplateSettings) -> dict:
         import capo_connecthealth.types.custom_template
 
         return {
-            "customTemplate": capo_connecthealth.types.custom_template.serialize_json(
+            "customTemplate": capo_connecthealth.types.custom_template._serialize_json(
                 value["customTemplate"]
             )
         }
@@ -53,13 +53,13 @@ def serialize_json(value: NoteTemplateSettings) -> dict:
         raise SerializationError("NoteTemplateSettings: no variant present")
 
 
-def redact_sensitive(value: NoteTemplateSettings) -> dict[str, Any]:
+def _redact_sensitive(value: NoteTemplateSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customTemplate" in value:
         import capo_connecthealth.types.custom_template
 
         out["customTemplate"] = (
-            capo_connecthealth.types.custom_template.redact_sensitive(
+            capo_connecthealth.types.custom_template._redact_sensitive(
                 value["customTemplate"]
             )
         )

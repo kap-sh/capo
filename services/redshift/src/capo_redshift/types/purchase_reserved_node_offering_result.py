@@ -15,13 +15,13 @@ class PurchaseReservedNodeOfferingResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PurchaseReservedNodeOfferingResult:
+def _deserialize_query(el: Element) -> PurchaseReservedNodeOfferingResult:
     out: PurchaseReservedNodeOfferingResult = {}  # type: ignore[typeddict-item]
     child_reserved_node = el.find("ReservedNode")
     if child_reserved_node is not None:
         import capo_redshift.types.reserved_node
 
-        out["reserved_node"] = capo_redshift.types.reserved_node.deserialize_query(
+        out["reserved_node"] = capo_redshift.types.reserved_node._deserialize_query(
             child_reserved_node
         )
     return out

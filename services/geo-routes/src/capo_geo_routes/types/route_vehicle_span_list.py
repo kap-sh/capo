@@ -11,21 +11,21 @@ RouteVehicleSpanList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteVehicleSpanList:
+def _deserialize_json(data: list) -> RouteVehicleSpanList:
     import capo_geo_routes.types.route_vehicle_span
 
     out: RouteVehicleSpanList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_routes.types.route_vehicle_span.deserialize_json(item))
+        out.append(capo_geo_routes.types.route_vehicle_span._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RouteVehicleSpanList) -> list[Any]:
+def _redact_sensitive(value: RouteVehicleSpanList) -> list[Any]:
     import capo_geo_routes.types.route_vehicle_span
 
     return [
-        capo_geo_routes.types.route_vehicle_span.redact_sensitive(item)
+        capo_geo_routes.types.route_vehicle_span._redact_sensitive(item)
         for item in value
     ]

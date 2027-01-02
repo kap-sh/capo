@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidClusterTrack":
-            raise capo_redshift.errors.invalid_cluster_track_fault.InvalidClusterTrackFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_track_fault.InvalidClusterTrackFault._from_query(
                 error_el, message, response=response
             )
         case "UnauthorizedOperation":
-            raise capo_redshift.errors.unauthorized_operation.UnauthorizedOperation.from_query(
+            raise capo_redshift.errors.unauthorized_operation.UnauthorizedOperation._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeClusterTracksResult")
     out: capo_redshift.types.track_list_message.TrackListMessage = (
-        capo_redshift.types.track_list_message.deserialize_query(
+        capo_redshift.types.track_list_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -66,7 +66,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeClusterTracksResult")
     out: capo_redshift.types.track_list_message.TrackListMessage = (
-        capo_redshift.types.track_list_message.deserialize_query(
+        capo_redshift.types.track_list_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -119,7 +119,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeClusterTracks"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_cluster_tracks_message.serialize_query(
+    capo_redshift.types.describe_cluster_tracks_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

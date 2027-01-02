@@ -38,29 +38,29 @@ class GuardrailTopicConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTopicConfig) -> dict:
+def _serialize_json(value: GuardrailTopicConfig) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["definition"] = value["definition"]
     if "examples" in value:
         import capo_bedrock.types.guardrail_topic_examples
 
-        out["examples"] = capo_bedrock.types.guardrail_topic_examples.serialize_json(
+        out["examples"] = capo_bedrock.types.guardrail_topic_examples._serialize_json(
             value["examples"]
         )
     import capo_bedrock.types.guardrail_topic_type
 
-    out["type"] = capo_bedrock.types.guardrail_topic_type.serialize_json(value["type"])
+    out["type"] = capo_bedrock.types.guardrail_topic_type._serialize_json(value["type"])
     if "input_action" in value:
         import capo_bedrock.types.guardrail_topic_action
 
-        out["inputAction"] = capo_bedrock.types.guardrail_topic_action.serialize_json(
+        out["inputAction"] = capo_bedrock.types.guardrail_topic_action._serialize_json(
             value["input_action"]
         )
     if "output_action" in value:
         import capo_bedrock.types.guardrail_topic_action
 
-        out["outputAction"] = capo_bedrock.types.guardrail_topic_action.serialize_json(
+        out["outputAction"] = capo_bedrock.types.guardrail_topic_action._serialize_json(
             value["output_action"]
         )
     if "input_enabled" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: GuardrailTopicConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: GuardrailTopicConfig) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailTopicConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -79,7 +79,7 @@ def redact_sensitive(value: GuardrailTopicConfig) -> dict[str, Any]:
     if "examples" in value:
         import capo_bedrock.types.guardrail_topic_examples
 
-        out["examples"] = capo_bedrock.types.guardrail_topic_examples.redact_sensitive(
+        out["examples"] = capo_bedrock.types.guardrail_topic_examples._redact_sensitive(
             value["examples"]
         )
     if "input_action" in value:

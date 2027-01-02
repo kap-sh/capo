@@ -8,6 +8,6 @@ class DeleteWorkflowStepGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWorkflowStepGroupResponse:
+def _deserialize_json(data: dict) -> DeleteWorkflowStepGroupResponse:
     out: DeleteWorkflowStepGroupResponse = {}  # type: ignore[typeddict-item]
     return out

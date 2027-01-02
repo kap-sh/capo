@@ -41,14 +41,14 @@ class SetUserPoolMfaConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetUserPoolMfaConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: SetUserPoolMfaConfigRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     if "sms_mfa_configuration" in value:
         import capo_cognito_identity_provider.types.sms_mfa_config_type
 
         out["SmsMfaConfiguration"] = (
-            capo_cognito_identity_provider.types.sms_mfa_config_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.sms_mfa_config_type._serialize_aws_json_1_1(
                 value["sms_mfa_configuration"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: SetUserPoolMfaConfigRequest) -> dict:
         import capo_cognito_identity_provider.types.software_token_mfa_config_type
 
         out["SoftwareTokenMfaConfiguration"] = (
-            capo_cognito_identity_provider.types.software_token_mfa_config_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.software_token_mfa_config_type._serialize_aws_json_1_1(
                 value["software_token_mfa_configuration"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: SetUserPoolMfaConfigRequest) -> dict:
         import capo_cognito_identity_provider.types.email_mfa_config_type
 
         out["EmailMfaConfiguration"] = (
-            capo_cognito_identity_provider.types.email_mfa_config_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.email_mfa_config_type._serialize_aws_json_1_1(
                 value["email_mfa_configuration"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: SetUserPoolMfaConfigRequest) -> dict:
         import capo_cognito_identity_provider.types.user_pool_mfa_type
 
         out["MfaConfiguration"] = (
-            capo_cognito_identity_provider.types.user_pool_mfa_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_mfa_type._serialize_aws_json_1_1(
                 value["mfa_configuration"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: SetUserPoolMfaConfigRequest) -> dict:
         import capo_cognito_identity_provider.types.web_authn_configuration_type
 
         out["WebAuthnConfiguration"] = (
-            capo_cognito_identity_provider.types.web_authn_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.web_authn_configuration_type._serialize_aws_json_1_1(
                 value["web_authn_configuration"]
             )
         )

@@ -21,7 +21,7 @@ class AccountOutcome(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AccountOutcome:
+def _deserialize_cbor(data: dict) -> AccountOutcome:
     out: AccountOutcome = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -32,7 +32,7 @@ def deserialize_cbor(data: dict) -> AccountOutcome:
     return out
 
 
-def redact_sensitive(value: AccountOutcome) -> dict[str, Any]:
+def _redact_sensitive(value: AccountOutcome) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "findings_summary" in value:
         out["findings_summary"] = "*** Sensitive Data Redacted ***"

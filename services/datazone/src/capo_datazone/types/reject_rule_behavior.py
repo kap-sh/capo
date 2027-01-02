@@ -9,5 +9,5 @@ RejectRuleBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectRuleBehavior) -> str:
+def _serialize_json(value: RejectRuleBehavior) -> str:
     return value

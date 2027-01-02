@@ -17,7 +17,7 @@ class DeleteOmniDashboardInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteOmniDashboardInput) -> dict:
+def _serialize_cbor(value: DeleteOmniDashboardInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["dashboardId"] = value["dashboard_id"]

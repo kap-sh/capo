@@ -22,7 +22,7 @@ class ListPendingMessagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPendingMessagesResponse:
+def _deserialize_json(data: dict) -> ListPendingMessagesResponse:
     out: ListPendingMessagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:
         out["agent_space_id"] = data["agentSpaceId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ListPendingMessagesResponse:
     if data.get("messages") is not None:
         import capo_devops_agent.types.pending_messages
 
-        out["messages"] = capo_devops_agent.types.pending_messages.deserialize_json(
+        out["messages"] = capo_devops_agent.types.pending_messages._deserialize_json(
             data["messages"]
         )
     else:
@@ -43,8 +43,10 @@ def deserialize_json(data: dict) -> ListPendingMessagesResponse:
     if data.get("createdAt") is not None:
         import capo_devops_agent.types._prelude.timestamp
 
-        out["created_at"] = capo_devops_agent.types._prelude.timestamp.deserialize_json(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_devops_agent.types._prelude.timestamp._deserialize_json(
+                data["createdAt"]
+            )
         )
     else:
         import datetime

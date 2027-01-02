@@ -11,21 +11,21 @@ OutputAttributes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputAttributes) -> list:
+def _serialize_json(value: OutputAttributes) -> list:
     import capo_entityresolution.types.output_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_entityresolution.types.output_attribute.serialize_json(item))
+        out.append(capo_entityresolution.types.output_attribute._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> OutputAttributes:
+def _deserialize_json(data: list) -> OutputAttributes:
     import capo_entityresolution.types.output_attribute
 
     out: OutputAttributes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_entityresolution.types.output_attribute.deserialize_json(item))
+        out.append(capo_entityresolution.types.output_attribute._deserialize_json(item))
     return out

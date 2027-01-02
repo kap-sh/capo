@@ -16,7 +16,7 @@ class Characters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Characters:
+def _deserialize_aws_json_1_1(data: dict) -> Characters:
     out: Characters = {}  # type: ignore[typeddict-item]
     if data.get("OriginalTextCharacters") is not None:
         out["original_text_characters"] = data["OriginalTextCharacters"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> Characters:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Characters:
+def _deserialize_cbor(data: dict) -> Characters:
     out: Characters = {}  # type: ignore[typeddict-item]
     if data.get("OriginalTextCharacters") is not None:
         out["original_text_characters"] = data["OriginalTextCharacters"]

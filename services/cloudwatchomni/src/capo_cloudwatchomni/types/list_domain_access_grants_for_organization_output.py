@@ -17,13 +17,13 @@ class ListDomainAccessGrantsForOrganizationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDomainAccessGrantsForOrganizationOutput:
+def _deserialize_cbor(data: dict) -> ListDomainAccessGrantsForOrganizationOutput:
     out: ListDomainAccessGrantsForOrganizationOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_cloudwatchomni.types.organization_access_grant_summary_list
 
         out["items"] = (
-            capo_cloudwatchomni.types.organization_access_grant_summary_list.deserialize_cbor(
+            capo_cloudwatchomni.types.organization_access_grant_summary_list._deserialize_cbor(
                 data["items"]
             )
         )

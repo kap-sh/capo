@@ -19,13 +19,13 @@ class ListEngineVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEngineVersionsResponse:
+def _deserialize_json(data: dict) -> ListEngineVersionsResponse:
     out: ListEngineVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("engineVersions") is not None:
         import capo_m2.types.engine_versions_summary_list
 
         out["engine_versions"] = (
-            capo_m2.types.engine_versions_summary_list.deserialize_json(
+            capo_m2.types.engine_versions_summary_list._deserialize_json(
                 data["engineVersions"]
             )
         )

@@ -11,7 +11,7 @@ AggregateLogGroupSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AggregateLogGroupSummaries:
+def _deserialize_aws_json_1_1(data: list) -> AggregateLogGroupSummaries:
     import capo_cloudwatch_logs.types.aggregate_log_group_summary
 
     out: AggregateLogGroupSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AggregateLogGroupSummaries:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.aggregate_log_group_summary.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.aggregate_log_group_summary._deserialize_aws_json_1_1(
                 item
             )
         )

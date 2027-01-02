@@ -13,9 +13,9 @@ ComparisonOperator: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComparisonOperator) -> str:
+def _serialize_aws_json_1_1(value: ComparisonOperator) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ComparisonOperator:
+def _deserialize_aws_json_1_1(data: str) -> ComparisonOperator:
     return cast(ComparisonOperator, data)

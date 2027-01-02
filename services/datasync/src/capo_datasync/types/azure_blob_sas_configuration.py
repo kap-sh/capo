@@ -14,20 +14,20 @@ class AzureBlobSasConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AzureBlobSasConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AzureBlobSasConfiguration) -> dict:
     out: dict = {}
     out["Token"] = value["token"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AzureBlobSasConfiguration) -> dict:
+def _serialize_cbor(value: AzureBlobSasConfiguration) -> dict:
     out: dict = {}
     out["Token"] = value["token"]
     return out
 
 
-def redact_sensitive(value: AzureBlobSasConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: AzureBlobSasConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:
         out["token"] = "*** Sensitive Data Redacted ***"

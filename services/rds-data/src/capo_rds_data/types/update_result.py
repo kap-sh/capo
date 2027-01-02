@@ -14,12 +14,12 @@ class UpdateResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateResult:
+def _deserialize_json(data: dict) -> UpdateResult:
     out: UpdateResult = {}  # type: ignore[typeddict-item]
     if data.get("generatedFields") is not None:
         import capo_rds_data.types.field_list
 
-        out["generated_fields"] = capo_rds_data.types.field_list.deserialize_json(
+        out["generated_fields"] = capo_rds_data.types.field_list._deserialize_json(
             data["generatedFields"]
         )
     return out

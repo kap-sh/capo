@@ -22,7 +22,7 @@ class CalculateRouteTruckModeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateRouteTruckModeOptions) -> dict:
+def _serialize_json(value: CalculateRouteTruckModeOptions) -> dict:
     out: dict = {}
     if "avoid_ferries" in value:
         out["AvoidFerries"] = value["avoid_ferries"]
@@ -31,17 +31,19 @@ def serialize_json(value: CalculateRouteTruckModeOptions) -> dict:
     if "dimensions" in value:
         import capo_location.types.truck_dimensions
 
-        out["Dimensions"] = capo_location.types.truck_dimensions.serialize_json(
+        out["Dimensions"] = capo_location.types.truck_dimensions._serialize_json(
             value["dimensions"]
         )
     if "weight" in value:
         import capo_location.types.truck_weight
 
-        out["Weight"] = capo_location.types.truck_weight.serialize_json(value["weight"])
+        out["Weight"] = capo_location.types.truck_weight._serialize_json(
+            value["weight"]
+        )
     return out
 
 
-def redact_sensitive(value: CalculateRouteTruckModeOptions) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateRouteTruckModeOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "avoid_ferries" in value:
         out["avoid_ferries"] = "*** Sensitive Data Redacted ***"
@@ -50,13 +52,13 @@ def redact_sensitive(value: CalculateRouteTruckModeOptions) -> dict[str, Any]:
     if "dimensions" in value:
         import capo_location.types.truck_dimensions
 
-        out["dimensions"] = capo_location.types.truck_dimensions.redact_sensitive(
+        out["dimensions"] = capo_location.types.truck_dimensions._redact_sensitive(
             value["dimensions"]
         )
     if "weight" in value:
         import capo_location.types.truck_weight
 
-        out["weight"] = capo_location.types.truck_weight.redact_sensitive(
+        out["weight"] = capo_location.types.truck_weight._redact_sensitive(
             value["weight"]
         )
     return out

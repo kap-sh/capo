@@ -20,7 +20,7 @@ class SendSerialConsoleSSHPublicKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendSerialConsoleSSHPublicKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: SendSerialConsoleSSHPublicKeyRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     if "serial_port" in value:

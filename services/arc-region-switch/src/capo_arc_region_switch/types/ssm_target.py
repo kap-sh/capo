@@ -17,20 +17,20 @@ class SsmTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SsmTarget) -> dict:
+def _serialize_aws_json_1_0(value: SsmTarget) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_arc_region_switch.types.ssm_target_value_list
 
     out["values"] = (
-        capo_arc_region_switch.types.ssm_target_value_list.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.ssm_target_value_list._serialize_aws_json_1_0(
             value["values"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SsmTarget:
+def _deserialize_aws_json_1_0(data: dict) -> SsmTarget:
     out: SsmTarget = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> SsmTarget:
         import capo_arc_region_switch.types.ssm_target_value_list
 
         out["values"] = (
-            capo_arc_region_switch.types.ssm_target_value_list.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.ssm_target_value_list._deserialize_aws_json_1_0(
                 data["values"]
             )
         )
@@ -50,18 +50,18 @@ def deserialize_aws_json_1_0(data: dict) -> SsmTarget:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SsmTarget) -> dict:
+def _serialize_cbor(value: SsmTarget) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_arc_region_switch.types.ssm_target_value_list
 
-    out["values"] = capo_arc_region_switch.types.ssm_target_value_list.serialize_cbor(
+    out["values"] = capo_arc_region_switch.types.ssm_target_value_list._serialize_cbor(
         value["values"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> SsmTarget:
+def _deserialize_cbor(data: dict) -> SsmTarget:
     out: SsmTarget = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> SsmTarget:
         import capo_arc_region_switch.types.ssm_target_value_list
 
         out["values"] = (
-            capo_arc_region_switch.types.ssm_target_value_list.deserialize_cbor(
+            capo_arc_region_switch.types.ssm_target_value_list._deserialize_cbor(
                 data["values"]
             )
         )

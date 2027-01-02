@@ -14,14 +14,14 @@ class MonitoringJsonDatasetFormat(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringJsonDatasetFormat) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringJsonDatasetFormat) -> dict:
     out: dict = {}
     if "line" in value:
         out["Line"] = value["line"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringJsonDatasetFormat:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringJsonDatasetFormat:
     out: MonitoringJsonDatasetFormat = {}  # type: ignore[typeddict-item]
     if data.get("Line") is not None:
         out["line"] = data["Line"]

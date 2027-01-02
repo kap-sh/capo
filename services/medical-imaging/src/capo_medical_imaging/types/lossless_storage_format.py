@@ -9,9 +9,9 @@ LosslessStorageFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LosslessStorageFormat) -> str:
+def _serialize_json(value: LosslessStorageFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LosslessStorageFormat:
+def _deserialize_json(data: str) -> LosslessStorageFormat:
     return cast(LosslessStorageFormat, data)

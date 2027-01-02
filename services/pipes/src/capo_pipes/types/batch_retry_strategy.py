@@ -14,14 +14,14 @@ class BatchRetryStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchRetryStrategy) -> dict:
+def _serialize_json(value: BatchRetryStrategy) -> dict:
     out: dict = {}
     if "attempts" in value:
         out["Attempts"] = value["attempts"]
     return out
 
 
-def deserialize_json(data: dict) -> BatchRetryStrategy:
+def _deserialize_json(data: dict) -> BatchRetryStrategy:
     out: BatchRetryStrategy = {}  # type: ignore[typeddict-item]
     if data.get("Attempts") is not None:
         out["attempts"] = data["Attempts"]

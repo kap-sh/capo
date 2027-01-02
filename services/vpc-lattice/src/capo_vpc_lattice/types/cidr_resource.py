@@ -14,23 +14,23 @@ class CidrResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CidrResource) -> dict:
+def _serialize_json(value: CidrResource) -> dict:
     out: dict = {}
     if "cidr_ranges" in value:
         import capo_vpc_lattice.types.cidr_range_list
 
-        out["cidrRanges"] = capo_vpc_lattice.types.cidr_range_list.serialize_json(
+        out["cidrRanges"] = capo_vpc_lattice.types.cidr_range_list._serialize_json(
             value["cidr_ranges"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CidrResource:
+def _deserialize_json(data: dict) -> CidrResource:
     out: CidrResource = {}  # type: ignore[typeddict-item]
     if data.get("cidrRanges") is not None:
         import capo_vpc_lattice.types.cidr_range_list
 
-        out["cidr_ranges"] = capo_vpc_lattice.types.cidr_range_list.deserialize_json(
+        out["cidr_ranges"] = capo_vpc_lattice.types.cidr_range_list._deserialize_json(
             data["cidrRanges"]
         )
     return out

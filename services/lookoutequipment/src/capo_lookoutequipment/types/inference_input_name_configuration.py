@@ -21,7 +21,7 @@ class InferenceInputNameConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InferenceInputNameConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: InferenceInputNameConfiguration) -> dict:
     out: dict = {}
     if "timestamp_format" in value:
         out["TimestampFormat"] = value["timestamp_format"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: InferenceInputNameConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InferenceInputNameConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> InferenceInputNameConfiguration:
     out: InferenceInputNameConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TimestampFormat") is not None:
         out["timestamp_format"] = data["TimestampFormat"]

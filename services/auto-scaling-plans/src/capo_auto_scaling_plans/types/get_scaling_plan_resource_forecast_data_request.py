@@ -42,14 +42,14 @@ class GetScalingPlanResourceForecastDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetScalingPlanResourceForecastDataRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetScalingPlanResourceForecastDataRequest) -> dict:
     out: dict = {}
     out["ScalingPlanName"] = value["scaling_plan_name"]
     out["ScalingPlanVersion"] = value["scaling_plan_version"]
     import capo_auto_scaling_plans.types.service_namespace
 
     out["ServiceNamespace"] = (
-        capo_auto_scaling_plans.types.service_namespace.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.service_namespace._serialize_aws_json_1_1(
             value["service_namespace"]
         )
     )
@@ -57,28 +57,28 @@ def serialize_aws_json_1_1(value: GetScalingPlanResourceForecastDataRequest) -> 
     import capo_auto_scaling_plans.types.scalable_dimension
 
     out["ScalableDimension"] = (
-        capo_auto_scaling_plans.types.scalable_dimension.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.scalable_dimension._serialize_aws_json_1_1(
             value["scalable_dimension"]
         )
     )
     import capo_auto_scaling_plans.types.forecast_data_type
 
     out["ForecastDataType"] = (
-        capo_auto_scaling_plans.types.forecast_data_type.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.forecast_data_type._serialize_aws_json_1_1(
             value["forecast_data_type"]
         )
     )
     import capo_auto_scaling_plans.types.timestamp_type
 
     out["StartTime"] = (
-        capo_auto_scaling_plans.types.timestamp_type.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.timestamp_type._serialize_aws_json_1_1(
             value["start_time"]
         )
     )
     import capo_auto_scaling_plans.types.timestamp_type
 
     out["EndTime"] = (
-        capo_auto_scaling_plans.types.timestamp_type.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.timestamp_type._serialize_aws_json_1_1(
             value["end_time"]
         )
     )

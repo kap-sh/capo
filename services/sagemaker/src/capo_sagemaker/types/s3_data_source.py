@@ -39,12 +39,12 @@ class S3DataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3DataSource) -> dict:
+def _serialize_aws_json_1_1(value: S3DataSource) -> dict:
     out: dict = {}
     if "s3_data_type" in value:
         import capo_sagemaker.types.s3_data_type
 
-        out["S3DataType"] = capo_sagemaker.types.s3_data_type.serialize_aws_json_1_1(
+        out["S3DataType"] = capo_sagemaker.types.s3_data_type._serialize_aws_json_1_1(
             value["s3_data_type"]
         )
     if "s3_uri" in value:
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: S3DataSource) -> dict:
         import capo_sagemaker.types.s3_data_distribution
 
         out["S3DataDistributionType"] = (
-            capo_sagemaker.types.s3_data_distribution.serialize_aws_json_1_1(
+            capo_sagemaker.types.s3_data_distribution._serialize_aws_json_1_1(
                 value["s3_data_distribution_type"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: S3DataSource) -> dict:
         import capo_sagemaker.types.attribute_names
 
         out["AttributeNames"] = (
-            capo_sagemaker.types.attribute_names.serialize_aws_json_1_1(
+            capo_sagemaker.types.attribute_names._serialize_aws_json_1_1(
                 value["attribute_names"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: S3DataSource) -> dict:
         import capo_sagemaker.types.instance_group_names
 
         out["InstanceGroupNames"] = (
-            capo_sagemaker.types.instance_group_names.serialize_aws_json_1_1(
+            capo_sagemaker.types.instance_group_names._serialize_aws_json_1_1(
                 value["instance_group_names"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: S3DataSource) -> dict:
         import capo_sagemaker.types.model_access_config
 
         out["ModelAccessConfig"] = (
-            capo_sagemaker.types.model_access_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_access_config._serialize_aws_json_1_1(
                 value["model_access_config"]
             )
         )
@@ -85,20 +85,20 @@ def serialize_aws_json_1_1(value: S3DataSource) -> dict:
         import capo_sagemaker.types.hub_access_config
 
         out["HubAccessConfig"] = (
-            capo_sagemaker.types.hub_access_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.hub_access_config._serialize_aws_json_1_1(
                 value["hub_access_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3DataSource:
+def _deserialize_aws_json_1_1(data: dict) -> S3DataSource:
     out: S3DataSource = {}  # type: ignore[typeddict-item]
     if data.get("S3DataType") is not None:
         import capo_sagemaker.types.s3_data_type
 
         out["s3_data_type"] = (
-            capo_sagemaker.types.s3_data_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.s3_data_type._deserialize_aws_json_1_1(
                 data["S3DataType"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DataSource:
         import capo_sagemaker.types.s3_data_distribution
 
         out["s3_data_distribution_type"] = (
-            capo_sagemaker.types.s3_data_distribution.deserialize_aws_json_1_1(
+            capo_sagemaker.types.s3_data_distribution._deserialize_aws_json_1_1(
                 data["S3DataDistributionType"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DataSource:
         import capo_sagemaker.types.attribute_names
 
         out["attribute_names"] = (
-            capo_sagemaker.types.attribute_names.deserialize_aws_json_1_1(
+            capo_sagemaker.types.attribute_names._deserialize_aws_json_1_1(
                 data["AttributeNames"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DataSource:
         import capo_sagemaker.types.instance_group_names
 
         out["instance_group_names"] = (
-            capo_sagemaker.types.instance_group_names.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_group_names._deserialize_aws_json_1_1(
                 data["InstanceGroupNames"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DataSource:
         import capo_sagemaker.types.model_access_config
 
         out["model_access_config"] = (
-            capo_sagemaker.types.model_access_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_access_config._deserialize_aws_json_1_1(
                 data["ModelAccessConfig"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DataSource:
         import capo_sagemaker.types.hub_access_config
 
         out["hub_access_config"] = (
-            capo_sagemaker.types.hub_access_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_access_config._deserialize_aws_json_1_1(
                 data["HubAccessConfig"]
             )
         )

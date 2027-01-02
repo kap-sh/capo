@@ -14,7 +14,7 @@ class DescribeContainerInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeContainerInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeContainerInput) -> dict:
     out: dict = {}
     if "container_name" in value:
         out["ContainerName"] = value["container_name"]

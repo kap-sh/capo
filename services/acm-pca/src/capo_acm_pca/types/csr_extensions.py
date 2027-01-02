@@ -19,38 +19,38 @@ class CsrExtensions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CsrExtensions) -> dict:
+def _serialize_aws_json_1_1(value: CsrExtensions) -> dict:
     out: dict = {}
     if "key_usage" in value:
         import capo_acm_pca.types.key_usage
 
-        out["KeyUsage"] = capo_acm_pca.types.key_usage.serialize_aws_json_1_1(
+        out["KeyUsage"] = capo_acm_pca.types.key_usage._serialize_aws_json_1_1(
             value["key_usage"]
         )
     if "subject_information_access" in value:
         import capo_acm_pca.types.access_description_list
 
         out["SubjectInformationAccess"] = (
-            capo_acm_pca.types.access_description_list.serialize_aws_json_1_1(
+            capo_acm_pca.types.access_description_list._serialize_aws_json_1_1(
                 value["subject_information_access"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CsrExtensions:
+def _deserialize_aws_json_1_1(data: dict) -> CsrExtensions:
     out: CsrExtensions = {}  # type: ignore[typeddict-item]
     if data.get("KeyUsage") is not None:
         import capo_acm_pca.types.key_usage
 
-        out["key_usage"] = capo_acm_pca.types.key_usage.deserialize_aws_json_1_1(
+        out["key_usage"] = capo_acm_pca.types.key_usage._deserialize_aws_json_1_1(
             data["KeyUsage"]
         )
     if data.get("SubjectInformationAccess") is not None:
         import capo_acm_pca.types.access_description_list
 
         out["subject_information_access"] = (
-            capo_acm_pca.types.access_description_list.deserialize_aws_json_1_1(
+            capo_acm_pca.types.access_description_list._deserialize_aws_json_1_1(
                 data["SubjectInformationAccess"]
             )
         )
@@ -58,38 +58,38 @@ def deserialize_aws_json_1_1(data: dict) -> CsrExtensions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CsrExtensions) -> dict:
+def _serialize_cbor(value: CsrExtensions) -> dict:
     out: dict = {}
     if "key_usage" in value:
         import capo_acm_pca.types.key_usage
 
-        out["KeyUsage"] = capo_acm_pca.types.key_usage.serialize_cbor(
+        out["KeyUsage"] = capo_acm_pca.types.key_usage._serialize_cbor(
             value["key_usage"]
         )
     if "subject_information_access" in value:
         import capo_acm_pca.types.access_description_list
 
         out["SubjectInformationAccess"] = (
-            capo_acm_pca.types.access_description_list.serialize_cbor(
+            capo_acm_pca.types.access_description_list._serialize_cbor(
                 value["subject_information_access"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> CsrExtensions:
+def _deserialize_cbor(data: dict) -> CsrExtensions:
     out: CsrExtensions = {}  # type: ignore[typeddict-item]
     if data.get("KeyUsage") is not None:
         import capo_acm_pca.types.key_usage
 
-        out["key_usage"] = capo_acm_pca.types.key_usage.deserialize_cbor(
+        out["key_usage"] = capo_acm_pca.types.key_usage._deserialize_cbor(
             data["KeyUsage"]
         )
     if data.get("SubjectInformationAccess") is not None:
         import capo_acm_pca.types.access_description_list
 
         out["subject_information_access"] = (
-            capo_acm_pca.types.access_description_list.deserialize_cbor(
+            capo_acm_pca.types.access_description_list._deserialize_cbor(
                 data["SubjectInformationAccess"]
             )
         )

@@ -22,21 +22,23 @@ class TestWindowSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestWindowSummary:
+def _deserialize_aws_json_1_1(data: dict) -> TestWindowSummary:
     out: TestWindowSummary = {}  # type: ignore[typeddict-item]
     if data.get("TestWindowStart") is not None:
         import capo_forecast.types.timestamp
 
         out["test_window_start"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["TestWindowStart"]
             )
         )
     if data.get("TestWindowEnd") is not None:
         import capo_forecast.types.timestamp
 
-        out["test_window_end"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
-            data["TestWindowEnd"]
+        out["test_window_end"] = (
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
+                data["TestWindowEnd"]
+            )
         )
     if data.get("Status") is not None:
         out["status"] = data["Status"]

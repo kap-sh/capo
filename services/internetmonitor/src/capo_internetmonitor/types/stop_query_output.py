@@ -8,6 +8,6 @@ class StopQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopQueryOutput:
+def _deserialize_json(data: dict) -> StopQueryOutput:
     out: StopQueryOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -8,6 +8,6 @@ class PutVectorBucketLoggingOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutVectorBucketLoggingOutput:
+def _deserialize_json(data: dict) -> PutVectorBucketLoggingOutput:
     out: PutVectorBucketLoggingOutput = {}  # type: ignore[typeddict-item]
     return out

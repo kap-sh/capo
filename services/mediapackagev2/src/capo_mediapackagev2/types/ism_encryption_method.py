@@ -6,9 +6,9 @@ IsmEncryptionMethod: TypeAlias = Literal["CENC",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsmEncryptionMethod) -> str:
+def _serialize_json(value: IsmEncryptionMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IsmEncryptionMethod:
+def _deserialize_json(data: str) -> IsmEncryptionMethod:
     return cast(IsmEncryptionMethod, data)

@@ -65,9 +65,9 @@ ESPartitionInstanceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ESPartitionInstanceType) -> str:
+def _serialize_json(value: ESPartitionInstanceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ESPartitionInstanceType:
+def _deserialize_json(data: str) -> ESPartitionInstanceType:
     return cast(ESPartitionInstanceType, data)

@@ -9,10 +9,10 @@ InlineSettings: TypeAlias = list["capo_omics.types.inline_setting.InlineSetting"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineSettings) -> list:
+def _serialize_json(value: InlineSettings) -> list:
     import capo_omics.types.inline_setting
 
     out: list = []
     for item in value:
-        out.append(capo_omics.types.inline_setting.serialize_json(item))
+        out.append(capo_omics.types.inline_setting._serialize_json(item))
     return out

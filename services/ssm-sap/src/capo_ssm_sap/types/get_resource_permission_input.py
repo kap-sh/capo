@@ -19,12 +19,12 @@ class GetResourcePermissionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcePermissionInput) -> dict:
+def _serialize_json(value: GetResourcePermissionInput) -> dict:
     out: dict = {}
     if "action_type" in value:
         import capo_ssm_sap.types.permission_action_type
 
-        out["ActionType"] = capo_ssm_sap.types.permission_action_type.serialize_json(
+        out["ActionType"] = capo_ssm_sap.types.permission_action_type._serialize_json(
             value["action_type"]
         )
     out["ResourceArn"] = value["resource_arn"]

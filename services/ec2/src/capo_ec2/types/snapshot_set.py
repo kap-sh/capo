@@ -11,19 +11,19 @@ SnapshotSet: TypeAlias = list["capo_ec2.types.snapshot_info.SnapshotInfo"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SnapshotSet:
+def _deserialize_ec2_query(el: Element) -> SnapshotSet:
     import capo_ec2.types.snapshot_info
 
     out: SnapshotSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.snapshot_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.snapshot_info._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SnapshotSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SnapshotSet:
     import capo_ec2.types.snapshot_info
 
     out: SnapshotSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.snapshot_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.snapshot_info._deserialize_ec2_query(child))
     return out

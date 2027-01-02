@@ -11,7 +11,7 @@ PaymentCredentialProviders: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PaymentCredentialProviders:
+def _deserialize_json(data: list) -> PaymentCredentialProviders:
     import capo_bedrock_agentcore_control.types.payment_credential_provider_item
 
     out: PaymentCredentialProviders = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PaymentCredentialProviders:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.payment_credential_provider_item.deserialize_json(
+            capo_bedrock_agentcore_control.types.payment_credential_provider_item._deserialize_json(
                 item
             )
         )

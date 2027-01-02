@@ -17,12 +17,12 @@ class ListResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResourcesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListResourcesResponse:
     out: ListResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Resources") is not None:
         import capo_workmail.types.resources
 
-        out["resources"] = capo_workmail.types.resources.deserialize_aws_json_1_1(
+        out["resources"] = capo_workmail.types.resources._deserialize_aws_json_1_1(
             data["Resources"]
         )
     if data.get("NextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListResourcesResponse:
     return out
 
 
-def redact_sensitive(value: ListResourcesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListResourcesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resources" in value:
         import capo_workmail.types.resources
 
-        out["resources"] = capo_workmail.types.resources.redact_sensitive(
+        out["resources"] = capo_workmail.types.resources._redact_sensitive(
             value["resources"]
         )
     return out

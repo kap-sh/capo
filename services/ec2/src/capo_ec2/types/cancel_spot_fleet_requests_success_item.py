@@ -25,14 +25,14 @@ class CancelSpotFleetRequestsSuccessItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CancelSpotFleetRequestsSuccessItem:
+def _deserialize_ec2_query(el: Element) -> CancelSpotFleetRequestsSuccessItem:
     out: CancelSpotFleetRequestsSuccessItem = {}  # type: ignore[typeddict-item]
     child_current_spot_fleet_request_state = el.find("currentSpotFleetRequestState")
     if child_current_spot_fleet_request_state is not None:
         import capo_ec2.types.batch_state
 
         out["current_spot_fleet_request_state"] = (
-            capo_ec2.types.batch_state.deserialize_ec2_query(
+            capo_ec2.types.batch_state._deserialize_ec2_query(
                 child_current_spot_fleet_request_state
             )
         )
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> CancelSpotFleetRequestsSuccessItem:
         import capo_ec2.types.batch_state
 
         out["previous_spot_fleet_request_state"] = (
-            capo_ec2.types.batch_state.deserialize_ec2_query(
+            capo_ec2.types.batch_state._deserialize_ec2_query(
                 child_previous_spot_fleet_request_state
             )
         )

@@ -11,7 +11,7 @@ WirelessDeviceStatisticsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WirelessDeviceStatisticsList:
+def _deserialize_json(data: list) -> WirelessDeviceStatisticsList:
     import capo_iot_wireless.types.wireless_device_statistics
 
     out: WirelessDeviceStatisticsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> WirelessDeviceStatisticsList:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.wireless_device_statistics.deserialize_json(item)
+            capo_iot_wireless.types.wireless_device_statistics._deserialize_json(item)
         )
     return out

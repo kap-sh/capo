@@ -24,12 +24,12 @@ class AudioPid(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioPid) -> dict:
+def _serialize_json(value: AudioPid) -> dict:
     out: dict = {}
     if "dolby_e_decode" in value:
         import capo_medialive.types.audio_dolby_e_decode
 
-        out["dolbyEDecode"] = capo_medialive.types.audio_dolby_e_decode.serialize_json(
+        out["dolbyEDecode"] = capo_medialive.types.audio_dolby_e_decode._serialize_json(
             value["dolby_e_decode"]
         )
     if "pid" in value:
@@ -38,20 +38,20 @@ def serialize_json(value: AudioPid) -> dict:
         import capo_medialive.types.audio_pre_mixer_settings
 
         out["premixSettings"] = (
-            capo_medialive.types.audio_pre_mixer_settings.serialize_json(
+            capo_medialive.types.audio_pre_mixer_settings._serialize_json(
                 value["premix_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioPid:
+def _deserialize_json(data: dict) -> AudioPid:
     out: AudioPid = {}  # type: ignore[typeddict-item]
     if data.get("dolbyEDecode") is not None:
         import capo_medialive.types.audio_dolby_e_decode
 
         out["dolby_e_decode"] = (
-            capo_medialive.types.audio_dolby_e_decode.deserialize_json(
+            capo_medialive.types.audio_dolby_e_decode._deserialize_json(
                 data["dolbyEDecode"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> AudioPid:
         import capo_medialive.types.audio_pre_mixer_settings
 
         out["premix_settings"] = (
-            capo_medialive.types.audio_pre_mixer_settings.deserialize_json(
+            capo_medialive.types.audio_pre_mixer_settings._deserialize_json(
                 data["premixSettings"]
             )
         )

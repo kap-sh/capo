@@ -30,7 +30,7 @@ Criteria: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Criteria) -> dict:
+def _serialize_json(value: Criteria) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Criteria: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: Criteria) -> dict:
         import capo_securityhub.types.ocsf_finding_filters
 
         return {
-            "OcsfFindingCriteria": capo_securityhub.types.ocsf_finding_filters.serialize_json(
+            "OcsfFindingCriteria": capo_securityhub.types.ocsf_finding_filters._serialize_json(
                 value["OcsfFindingCriteria"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: Criteria) -> dict:
         import capo_securityhub.types.resources_filters
 
         return {
-            "ResourceCriteria": capo_securityhub.types.resources_filters.serialize_json(
+            "ResourceCriteria": capo_securityhub.types.resources_filters._serialize_json(
                 value["ResourceCriteria"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: Criteria) -> dict:
         raise SerializationError("Criteria: no variant present")
 
 
-def deserialize_json(data: dict) -> Criteria:
+def _deserialize_json(data: dict) -> Criteria:
     if data.get("OcsfFindingCriteria") is not None:
         import capo_securityhub.types.ocsf_finding_filters
 
         return {
-            "OcsfFindingCriteria": capo_securityhub.types.ocsf_finding_filters.deserialize_json(
+            "OcsfFindingCriteria": capo_securityhub.types.ocsf_finding_filters._deserialize_json(
                 data["OcsfFindingCriteria"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> Criteria:
         import capo_securityhub.types.resources_filters
 
         return {
-            "ResourceCriteria": capo_securityhub.types.resources_filters.deserialize_json(
+            "ResourceCriteria": capo_securityhub.types.resources_filters._deserialize_json(
                 data["ResourceCriteria"]
             )
         }

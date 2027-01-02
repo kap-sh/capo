@@ -20,7 +20,7 @@ class RespondActivityTaskFailedInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RespondActivityTaskFailedInput) -> dict:
+def _serialize_aws_json_1_0(value: RespondActivityTaskFailedInput) -> dict:
     out: dict = {}
     out["taskToken"] = value["task_token"]
     if "reason" in value:

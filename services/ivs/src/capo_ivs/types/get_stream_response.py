@@ -14,10 +14,10 @@ class GetStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetStreamResponse:
+def _deserialize_json(data: dict) -> GetStreamResponse:
     out: GetStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("stream") is not None:
         import capo_ivs.types.stream
 
-        out["stream"] = capo_ivs.types.stream.deserialize_json(data["stream"])
+        out["stream"] = capo_ivs.types.stream._deserialize_json(data["stream"])
     return out

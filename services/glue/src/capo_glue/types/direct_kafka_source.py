@@ -30,14 +30,14 @@ class DirectKafkaSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectKafkaSource) -> dict:
+def _serialize_aws_json_1_1(value: DirectKafkaSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "streaming_options" in value:
         import capo_glue.types.kafka_streaming_source_options
 
         out["StreamingOptions"] = (
-            capo_glue.types.kafka_streaming_source_options.serialize_aws_json_1_1(
+            capo_glue.types.kafka_streaming_source_options._serialize_aws_json_1_1(
                 value["streaming_options"]
             )
         )
@@ -49,14 +49,14 @@ def serialize_aws_json_1_1(value: DirectKafkaSource) -> dict:
         import capo_glue.types.streaming_data_preview_options
 
         out["DataPreviewOptions"] = (
-            capo_glue.types.streaming_data_preview_options.serialize_aws_json_1_1(
+            capo_glue.types.streaming_data_preview_options._serialize_aws_json_1_1(
                 value["data_preview_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DirectKafkaSource:
+def _deserialize_aws_json_1_1(data: dict) -> DirectKafkaSource:
     out: DirectKafkaSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectKafkaSource:
         import capo_glue.types.kafka_streaming_source_options
 
         out["streaming_options"] = (
-            capo_glue.types.kafka_streaming_source_options.deserialize_aws_json_1_1(
+            capo_glue.types.kafka_streaming_source_options._deserialize_aws_json_1_1(
                 data["StreamingOptions"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectKafkaSource:
         import capo_glue.types.streaming_data_preview_options
 
         out["data_preview_options"] = (
-            capo_glue.types.streaming_data_preview_options.deserialize_aws_json_1_1(
+            capo_glue.types.streaming_data_preview_options._deserialize_aws_json_1_1(
                 data["DataPreviewOptions"]
             )
         )

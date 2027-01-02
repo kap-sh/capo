@@ -36,7 +36,7 @@ class ChangeProgressDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangeProgressDetails:
+def _deserialize_json(data: dict) -> ChangeProgressDetails:
     out: ChangeProgressDetails = {}  # type: ignore[typeddict-item]
     if data.get("ChangeId") is not None:
         out["change_id"] = data["ChangeId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ChangeProgressDetails:
         import capo_elasticsearch_service.types.config_change_status
 
         out["config_change_status"] = (
-            capo_elasticsearch_service.types.config_change_status.deserialize_json(
+            capo_elasticsearch_service.types.config_change_status._deserialize_json(
                 data["ConfigChangeStatus"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ChangeProgressDetails:
         import capo_elasticsearch_service.types.update_timestamp
 
         out["start_time"] = (
-            capo_elasticsearch_service.types.update_timestamp.deserialize_json(
+            capo_elasticsearch_service.types.update_timestamp._deserialize_json(
                 data["StartTime"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ChangeProgressDetails:
         import capo_elasticsearch_service.types.update_timestamp
 
         out["last_updated_time"] = (
-            capo_elasticsearch_service.types.update_timestamp.deserialize_json(
+            capo_elasticsearch_service.types.update_timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ChangeProgressDetails:
         import capo_elasticsearch_service.types.initiated_by
 
         out["initiated_by"] = (
-            capo_elasticsearch_service.types.initiated_by.deserialize_json(
+            capo_elasticsearch_service.types.initiated_by._deserialize_json(
                 data["InitiatedBy"]
             )
         )

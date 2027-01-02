@@ -21,13 +21,13 @@ class AuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthenticationConfiguration) -> dict:
+def _serialize_json(value: AuthenticationConfiguration) -> dict:
     out: dict = {}
     if "identity_center_configuration" in value:
         import capo_emr_containers.types.identity_center_configuration
 
         out["identityCenterConfiguration"] = (
-            capo_emr_containers.types.identity_center_configuration.serialize_json(
+            capo_emr_containers.types.identity_center_configuration._serialize_json(
                 value["identity_center_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AuthenticationConfiguration) -> dict:
         import capo_emr_containers.types.iam_configuration
 
         out["iamConfiguration"] = (
-            capo_emr_containers.types.iam_configuration.serialize_json(
+            capo_emr_containers.types.iam_configuration._serialize_json(
                 value["iam_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AuthenticationConfiguration:
+def _deserialize_json(data: dict) -> AuthenticationConfiguration:
     out: AuthenticationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("identityCenterConfiguration") is not None:
         import capo_emr_containers.types.identity_center_configuration
 
         out["identity_center_configuration"] = (
-            capo_emr_containers.types.identity_center_configuration.deserialize_json(
+            capo_emr_containers.types.identity_center_configuration._deserialize_json(
                 data["identityCenterConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AuthenticationConfiguration:
         import capo_emr_containers.types.iam_configuration
 
         out["iam_configuration"] = (
-            capo_emr_containers.types.iam_configuration.deserialize_json(
+            capo_emr_containers.types.iam_configuration._deserialize_json(
                 data["iamConfiguration"]
             )
         )

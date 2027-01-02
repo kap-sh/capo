@@ -46,7 +46,7 @@ class CommandParameterValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandParameterValue) -> dict:
+def _serialize_json(value: CommandParameterValue) -> dict:
     out: dict = {}
     if "s" in value:
         out["S"] = value["s"]
@@ -70,7 +70,7 @@ def serialize_json(value: CommandParameterValue) -> dict:
         import capo_iot_jobs_data_plane.types.binary_parameter_value
 
         out["BIN"] = (
-            capo_iot_jobs_data_plane.types.binary_parameter_value.serialize_json(
+            capo_iot_jobs_data_plane.types.binary_parameter_value._serialize_json(
                 value["bin"]
             )
         )

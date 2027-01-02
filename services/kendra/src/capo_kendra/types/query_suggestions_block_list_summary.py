@@ -34,7 +34,7 @@ class QuerySuggestionsBlockListSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QuerySuggestionsBlockListSummary:
+def _deserialize_aws_json_1_1(data: dict) -> QuerySuggestionsBlockListSummary:
     out: QuerySuggestionsBlockListSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -44,20 +44,20 @@ def deserialize_aws_json_1_1(data: dict) -> QuerySuggestionsBlockListSummary:
         import capo_kendra.types.query_suggestions_block_list_status
 
         out["status"] = (
-            capo_kendra.types.query_suggestions_block_list_status.deserialize_aws_json_1_1(
+            capo_kendra.types.query_suggestions_block_list_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["created_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["updated_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("ItemCount") is not None:

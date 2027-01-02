@@ -22,54 +22,54 @@ class CertificateOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateOptions) -> dict:
+def _serialize_aws_json_1_1(value: CertificateOptions) -> dict:
     out: dict = {}
     if "certificate_transparency_logging_preference" in value:
         import capo_acm.types.certificate_transparency_logging_preference
 
         out["CertificateTransparencyLoggingPreference"] = (
-            capo_acm.types.certificate_transparency_logging_preference.serialize_aws_json_1_1(
+            capo_acm.types.certificate_transparency_logging_preference._serialize_aws_json_1_1(
                 value["certificate_transparency_logging_preference"]
             )
         )
     if "export" in value:
         import capo_acm.types.certificate_export
 
-        out["Export"] = capo_acm.types.certificate_export.serialize_aws_json_1_1(
+        out["Export"] = capo_acm.types.certificate_export._serialize_aws_json_1_1(
             value["export"]
         )
     if "validation_method" in value:
         import capo_acm.types.validation_method
 
         out["ValidationMethod"] = (
-            capo_acm.types.validation_method.serialize_aws_json_1_1(
+            capo_acm.types.validation_method._serialize_aws_json_1_1(
                 value["validation_method"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CertificateOptions:
+def _deserialize_aws_json_1_1(data: dict) -> CertificateOptions:
     out: CertificateOptions = {}  # type: ignore[typeddict-item]
     if data.get("CertificateTransparencyLoggingPreference") is not None:
         import capo_acm.types.certificate_transparency_logging_preference
 
         out["certificate_transparency_logging_preference"] = (
-            capo_acm.types.certificate_transparency_logging_preference.deserialize_aws_json_1_1(
+            capo_acm.types.certificate_transparency_logging_preference._deserialize_aws_json_1_1(
                 data["CertificateTransparencyLoggingPreference"]
             )
         )
     if data.get("Export") is not None:
         import capo_acm.types.certificate_export
 
-        out["export"] = capo_acm.types.certificate_export.deserialize_aws_json_1_1(
+        out["export"] = capo_acm.types.certificate_export._deserialize_aws_json_1_1(
             data["Export"]
         )
     if data.get("ValidationMethod") is not None:
         import capo_acm.types.validation_method
 
         out["validation_method"] = (
-            capo_acm.types.validation_method.deserialize_aws_json_1_1(
+            capo_acm.types.validation_method._deserialize_aws_json_1_1(
                 data["ValidationMethod"]
             )
         )

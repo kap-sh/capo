@@ -17,6 +17,6 @@ class DeleteComponentTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteComponentTypeRequest) -> dict:
+def _serialize_json(value: DeleteComponentTypeRequest) -> dict:
     out: dict = {}
     return out

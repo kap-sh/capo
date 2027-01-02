@@ -35,7 +35,7 @@ class StartSnapshotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSnapshotRequest) -> dict:
+def _serialize_json(value: StartSnapshotRequest) -> dict:
     out: dict = {}
     out["VolumeSize"] = value["volume_size"]
     if "parent_snapshot_id" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: StartSnapshotRequest) -> dict:
     if "tags" in value:
         import capo_ebs.types.tags
 
-        out["Tags"] = capo_ebs.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_ebs.types.tags._serialize_json(value["tags"])
     if "description" in value:
         out["Description"] = value["description"]
     if "client_token" in value:
@@ -57,7 +57,7 @@ def serialize_json(value: StartSnapshotRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartSnapshotRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartSnapshotRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_arn" in value:
         out["kms_key_arn"] = "*** Sensitive Data Redacted ***"

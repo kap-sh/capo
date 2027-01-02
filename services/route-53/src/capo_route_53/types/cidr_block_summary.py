@@ -21,7 +21,7 @@ class CidrBlockSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CidrBlockSummary:
+def _deserialize_xml(el: Element) -> CidrBlockSummary:
     out: CidrBlockSummary = {}  # type: ignore[typeddict-item]
     child_cidr_block = el.find("CidrBlock")
     if child_cidr_block is not None:

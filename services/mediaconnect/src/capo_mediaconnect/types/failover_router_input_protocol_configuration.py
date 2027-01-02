@@ -46,7 +46,7 @@ FailoverRouterInputProtocolConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailoverRouterInputProtocolConfiguration) -> dict:
+def _serialize_json(value: FailoverRouterInputProtocolConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FailoverRouterInputProtocolConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: FailoverRouterInputProtocolConfiguration) -> dict:
         import capo_mediaconnect.types.rist_router_input_configuration
 
         return {
-            "rist": capo_mediaconnect.types.rist_router_input_configuration.serialize_json(
+            "rist": capo_mediaconnect.types.rist_router_input_configuration._serialize_json(
                 value["Rist"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: FailoverRouterInputProtocolConfiguration) -> dict:
         import capo_mediaconnect.types.srt_listener_router_input_configuration
 
         return {
-            "srtListener": capo_mediaconnect.types.srt_listener_router_input_configuration.serialize_json(
+            "srtListener": capo_mediaconnect.types.srt_listener_router_input_configuration._serialize_json(
                 value["SrtListener"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: FailoverRouterInputProtocolConfiguration) -> dict:
         import capo_mediaconnect.types.rtmp_push_router_input_configuration
 
         return {
-            "rtmpPush": capo_mediaconnect.types.rtmp_push_router_input_configuration.serialize_json(
+            "rtmpPush": capo_mediaconnect.types.rtmp_push_router_input_configuration._serialize_json(
                 value["RtmpPush"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: FailoverRouterInputProtocolConfiguration) -> dict:
         import capo_mediaconnect.types.srt_caller_router_input_configuration
 
         return {
-            "srtCaller": capo_mediaconnect.types.srt_caller_router_input_configuration.serialize_json(
+            "srtCaller": capo_mediaconnect.types.srt_caller_router_input_configuration._serialize_json(
                 value["SrtCaller"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_json(value: FailoverRouterInputProtocolConfiguration) -> dict:
         import capo_mediaconnect.types.rtp_router_input_configuration
 
         return {
-            "rtp": capo_mediaconnect.types.rtp_router_input_configuration.serialize_json(
+            "rtp": capo_mediaconnect.types.rtp_router_input_configuration._serialize_json(
                 value["Rtp"]
             )
         }
@@ -97,12 +97,12 @@ def serialize_json(value: FailoverRouterInputProtocolConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> FailoverRouterInputProtocolConfiguration:
+def _deserialize_json(data: dict) -> FailoverRouterInputProtocolConfiguration:
     if data.get("rist") is not None:
         import capo_mediaconnect.types.rist_router_input_configuration
 
         return {
-            "Rist": capo_mediaconnect.types.rist_router_input_configuration.deserialize_json(
+            "Rist": capo_mediaconnect.types.rist_router_input_configuration._deserialize_json(
                 data["rist"]
             )
         }
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> FailoverRouterInputProtocolConfiguration:
         import capo_mediaconnect.types.srt_listener_router_input_configuration
 
         return {
-            "SrtListener": capo_mediaconnect.types.srt_listener_router_input_configuration.deserialize_json(
+            "SrtListener": capo_mediaconnect.types.srt_listener_router_input_configuration._deserialize_json(
                 data["srtListener"]
             )
         }
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> FailoverRouterInputProtocolConfiguration:
         import capo_mediaconnect.types.rtmp_push_router_input_configuration
 
         return {
-            "RtmpPush": capo_mediaconnect.types.rtmp_push_router_input_configuration.deserialize_json(
+            "RtmpPush": capo_mediaconnect.types.rtmp_push_router_input_configuration._deserialize_json(
                 data["rtmpPush"]
             )
         }
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> FailoverRouterInputProtocolConfiguration:
         import capo_mediaconnect.types.srt_caller_router_input_configuration
 
         return {
-            "SrtCaller": capo_mediaconnect.types.srt_caller_router_input_configuration.deserialize_json(
+            "SrtCaller": capo_mediaconnect.types.srt_caller_router_input_configuration._deserialize_json(
                 data["srtCaller"]
             )
         }
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> FailoverRouterInputProtocolConfiguration:
         import capo_mediaconnect.types.rtp_router_input_configuration
 
         return {
-            "Rtp": capo_mediaconnect.types.rtp_router_input_configuration.deserialize_json(
+            "Rtp": capo_mediaconnect.types.rtp_router_input_configuration._deserialize_json(
                 data["rtp"]
             )
         }

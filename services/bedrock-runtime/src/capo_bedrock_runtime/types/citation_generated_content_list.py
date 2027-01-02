@@ -11,18 +11,18 @@ CitationGeneratedContentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CitationGeneratedContentList) -> list:
+def _serialize_json(value: CitationGeneratedContentList) -> list:
     import capo_bedrock_runtime.types.citation_generated_content
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_runtime.types.citation_generated_content.serialize_json(item)
+            capo_bedrock_runtime.types.citation_generated_content._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> CitationGeneratedContentList:
+def _deserialize_json(data: list) -> CitationGeneratedContentList:
     import capo_bedrock_runtime.types.citation_generated_content
 
     out: CitationGeneratedContentList = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> CitationGeneratedContentList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.citation_generated_content.deserialize_json(item)
+            capo_bedrock_runtime.types.citation_generated_content._deserialize_json(
+                item
+            )
         )
     return out

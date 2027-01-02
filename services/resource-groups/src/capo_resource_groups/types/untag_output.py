@@ -17,14 +17,14 @@ class UntagOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UntagOutput:
+def _deserialize_json(data: dict) -> UntagOutput:
     out: UntagOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("Keys") is not None:
         import capo_resource_groups.types.tag_key_list
 
-        out["keys"] = capo_resource_groups.types.tag_key_list.deserialize_json(
+        out["keys"] = capo_resource_groups.types.tag_key_list._deserialize_json(
             data["Keys"]
         )
     return out

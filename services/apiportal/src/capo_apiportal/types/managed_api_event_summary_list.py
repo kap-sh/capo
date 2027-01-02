@@ -11,7 +11,7 @@ ManagedApiEventSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedApiEventSummaryList:
+def _deserialize_json(data: list) -> ManagedApiEventSummaryList:
     import capo_apiportal.types.managed_api_event_summary
 
     out: ManagedApiEventSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ManagedApiEventSummaryList:
         if item is None:
             continue
         out.append(
-            capo_apiportal.types.managed_api_event_summary.deserialize_json(item)
+            capo_apiportal.types.managed_api_event_summary._deserialize_json(item)
         )
     return out

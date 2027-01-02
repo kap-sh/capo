@@ -26,13 +26,13 @@ class GitPushFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitPushFilter) -> dict:
+def _serialize_aws_json_1_1(value: GitPushFilter) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_codepipeline.types.git_tag_filter_criteria
 
         out["tags"] = (
-            capo_codepipeline.types.git_tag_filter_criteria.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_tag_filter_criteria._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: GitPushFilter) -> dict:
         import capo_codepipeline.types.git_branch_filter_criteria
 
         out["branches"] = (
-            capo_codepipeline.types.git_branch_filter_criteria.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_branch_filter_criteria._serialize_aws_json_1_1(
                 value["branches"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: GitPushFilter) -> dict:
         import capo_codepipeline.types.git_file_path_filter_criteria
 
         out["filePaths"] = (
-            capo_codepipeline.types.git_file_path_filter_criteria.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_file_path_filter_criteria._serialize_aws_json_1_1(
                 value["file_paths"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GitPushFilter:
+def _deserialize_aws_json_1_1(data: dict) -> GitPushFilter:
     out: GitPushFilter = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_codepipeline.types.git_tag_filter_criteria
 
         out["tags"] = (
-            capo_codepipeline.types.git_tag_filter_criteria.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_tag_filter_criteria._deserialize_aws_json_1_1(
                 data["tags"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitPushFilter:
         import capo_codepipeline.types.git_branch_filter_criteria
 
         out["branches"] = (
-            capo_codepipeline.types.git_branch_filter_criteria.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_branch_filter_criteria._deserialize_aws_json_1_1(
                 data["branches"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> GitPushFilter:
         import capo_codepipeline.types.git_file_path_filter_criteria
 
         out["file_paths"] = (
-            capo_codepipeline.types.git_file_path_filter_criteria.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_file_path_filter_criteria._deserialize_aws_json_1_1(
                 data["filePaths"]
             )
         )
@@ -85,19 +85,19 @@ def deserialize_aws_json_1_1(data: dict) -> GitPushFilter:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GitPushFilter) -> dict:
+def _serialize_cbor(value: GitPushFilter) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_codepipeline.types.git_tag_filter_criteria
 
-        out["tags"] = capo_codepipeline.types.git_tag_filter_criteria.serialize_cbor(
+        out["tags"] = capo_codepipeline.types.git_tag_filter_criteria._serialize_cbor(
             value["tags"]
         )
     if "branches" in value:
         import capo_codepipeline.types.git_branch_filter_criteria
 
         out["branches"] = (
-            capo_codepipeline.types.git_branch_filter_criteria.serialize_cbor(
+            capo_codepipeline.types.git_branch_filter_criteria._serialize_cbor(
                 value["branches"]
             )
         )
@@ -105,26 +105,26 @@ def serialize_cbor(value: GitPushFilter) -> dict:
         import capo_codepipeline.types.git_file_path_filter_criteria
 
         out["filePaths"] = (
-            capo_codepipeline.types.git_file_path_filter_criteria.serialize_cbor(
+            capo_codepipeline.types.git_file_path_filter_criteria._serialize_cbor(
                 value["file_paths"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> GitPushFilter:
+def _deserialize_cbor(data: dict) -> GitPushFilter:
     out: GitPushFilter = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_codepipeline.types.git_tag_filter_criteria
 
-        out["tags"] = capo_codepipeline.types.git_tag_filter_criteria.deserialize_cbor(
+        out["tags"] = capo_codepipeline.types.git_tag_filter_criteria._deserialize_cbor(
             data["tags"]
         )
     if data.get("branches") is not None:
         import capo_codepipeline.types.git_branch_filter_criteria
 
         out["branches"] = (
-            capo_codepipeline.types.git_branch_filter_criteria.deserialize_cbor(
+            capo_codepipeline.types.git_branch_filter_criteria._deserialize_cbor(
                 data["branches"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_cbor(data: dict) -> GitPushFilter:
         import capo_codepipeline.types.git_file_path_filter_criteria
 
         out["file_paths"] = (
-            capo_codepipeline.types.git_file_path_filter_criteria.deserialize_cbor(
+            capo_codepipeline.types.git_file_path_filter_criteria._deserialize_cbor(
                 data["filePaths"]
             )
         )

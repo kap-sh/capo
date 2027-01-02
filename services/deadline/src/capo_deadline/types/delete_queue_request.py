@@ -17,6 +17,6 @@ class DeleteQueueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteQueueRequest) -> dict:
+def _serialize_json(value: DeleteQueueRequest) -> dict:
     out: dict = {}
     return out

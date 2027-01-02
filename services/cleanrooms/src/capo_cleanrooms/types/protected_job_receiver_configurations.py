@@ -11,7 +11,7 @@ ProtectedJobReceiverConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProtectedJobReceiverConfigurations:
+def _deserialize_json(data: list) -> ProtectedJobReceiverConfigurations:
     import capo_cleanrooms.types.protected_job_receiver_configuration
 
     out: ProtectedJobReceiverConfigurations = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ProtectedJobReceiverConfigurations:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.protected_job_receiver_configuration.deserialize_json(
+            capo_cleanrooms.types.protected_job_receiver_configuration._deserialize_json(
                 item
             )
         )

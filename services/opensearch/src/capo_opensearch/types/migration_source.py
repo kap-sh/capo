@@ -14,13 +14,13 @@ class MigrationSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationSource) -> dict:
+def _serialize_json(value: MigrationSource) -> dict:
     out: dict = {}
     out["datasourceArn"] = value["datasource_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> MigrationSource:
+def _deserialize_json(data: dict) -> MigrationSource:
     out: MigrationSource = {}  # type: ignore[typeddict-item]
     if data.get("datasourceArn") is not None:
         out["datasource_arn"] = data["datasourceArn"]

@@ -14,11 +14,13 @@ class PutStorageTierPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutStorageTierPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutStorageTierPolicyRequest) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.storage_tier
 
-    out["storageTier"] = capo_cloudwatch_logs.types.storage_tier.serialize_aws_json_1_1(
-        value["storage_tier"]
+    out["storageTier"] = (
+        capo_cloudwatch_logs.types.storage_tier._serialize_aws_json_1_1(
+            value["storage_tier"]
+        )
     )
     return out

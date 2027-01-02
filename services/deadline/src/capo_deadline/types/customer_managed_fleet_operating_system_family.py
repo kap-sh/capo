@@ -10,9 +10,9 @@ CustomerManagedFleetOperatingSystemFamily: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerManagedFleetOperatingSystemFamily) -> str:
+def _serialize_json(value: CustomerManagedFleetOperatingSystemFamily) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CustomerManagedFleetOperatingSystemFamily:
+def _deserialize_json(data: str) -> CustomerManagedFleetOperatingSystemFamily:
     return cast(CustomerManagedFleetOperatingSystemFamily, data)

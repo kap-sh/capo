@@ -11,7 +11,7 @@ ComputationModelSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ComputationModelSummaries:
+def _deserialize_json(data: list) -> ComputationModelSummaries:
     import capo_iotsitewise.types.computation_model_summary
 
     out: ComputationModelSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ComputationModelSummaries:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.computation_model_summary.deserialize_json(item)
+            capo_iotsitewise.types.computation_model_summary._deserialize_json(item)
         )
     return out

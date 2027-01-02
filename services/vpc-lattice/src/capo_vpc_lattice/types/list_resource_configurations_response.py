@@ -19,13 +19,13 @@ class ListResourceConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourceConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListResourceConfigurationsResponse:
     out: ListResourceConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_vpc_lattice.types.resource_configuration_summary_list
 
         out["items"] = (
-            capo_vpc_lattice.types.resource_configuration_summary_list.deserialize_json(
+            capo_vpc_lattice.types.resource_configuration_summary_list._deserialize_json(
                 data["items"]
             )
         )

@@ -46,7 +46,7 @@ class CreateMlflowTrackingServerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMlflowTrackingServerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateMlflowTrackingServerRequest) -> dict:
     out: dict = {}
     if "tracking_server_name" in value:
         out["TrackingServerName"] = value["tracking_server_name"]
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: CreateMlflowTrackingServerRequest) -> dict:
         import capo_sagemaker.types.tracking_server_size
 
         out["TrackingServerSize"] = (
-            capo_sagemaker.types.tracking_server_size.serialize_aws_json_1_1(
+            capo_sagemaker.types.tracking_server_size._serialize_aws_json_1_1(
                 value["tracking_server_size"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: CreateMlflowTrackingServerRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "s3_bucket_owner_account_id" in value:

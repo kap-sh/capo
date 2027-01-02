@@ -22,7 +22,7 @@ class ListAnomalousLogGroupsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnomalousLogGroupsRequest) -> dict:
+def _serialize_json(value: ListAnomalousLogGroupsRequest) -> dict:
     out: dict = {}
     out["InsightId"] = value["insight_id"]
     if "max_results" in value:

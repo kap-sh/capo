@@ -11,20 +11,20 @@ EvaluationModes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluationModes) -> list:
+def _serialize_aws_json_1_1(value: EvaluationModes) -> list:
     import capo_config_service.types.evaluation_mode_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_config_service.types.evaluation_mode_configuration.serialize_aws_json_1_1(
+            capo_config_service.types.evaluation_mode_configuration._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EvaluationModes:
+def _deserialize_aws_json_1_1(data: list) -> EvaluationModes:
     import capo_config_service.types.evaluation_mode_configuration
 
     out: EvaluationModes = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> EvaluationModes:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.evaluation_mode_configuration.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluation_mode_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

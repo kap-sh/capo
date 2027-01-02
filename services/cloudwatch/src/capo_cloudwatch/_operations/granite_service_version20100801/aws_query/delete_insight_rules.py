@@ -37,11 +37,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidParameterValue":
-            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "MissingParameter":
-            raise capo_cloudwatch.errors.missing_required_parameter_exception.MissingRequiredParameterException.from_query(
+            raise capo_cloudwatch.errors.missing_required_parameter_exception.MissingRequiredParameterException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DeleteInsightRulesResult")
     out: capo_cloudwatch.types.delete_insight_rules_output.DeleteInsightRulesOutput = (
-        capo_cloudwatch.types.delete_insight_rules_output.deserialize_query(
+        capo_cloudwatch.types.delete_insight_rules_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DeleteInsightRulesResult")
     out: capo_cloudwatch.types.delete_insight_rules_output.DeleteInsightRulesOutput = (
-        capo_cloudwatch.types.delete_insight_rules_output.deserialize_query(
+        capo_cloudwatch.types.delete_insight_rules_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteInsightRules"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.delete_insight_rules_input.serialize_query(input_, pairs, "")
+    capo_cloudwatch.types.delete_insight_rules_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

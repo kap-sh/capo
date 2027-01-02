@@ -25,7 +25,7 @@ class Treatment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Treatment:
+def _deserialize_json(data: dict) -> Treatment:
     out: Treatment = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> Treatment:
     if data.get("FlagValue") is not None:
         import capo_appconfig.types.flag_value
 
-        out["flag_value"] = capo_appconfig.types.flag_value.deserialize_json(
+        out["flag_value"] = capo_appconfig.types.flag_value._deserialize_json(
             data["FlagValue"]
         )
     else:

@@ -19,7 +19,7 @@ class PutEncryptionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutEncryptionConfigurationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> PutEncryptionConfigurationResponse:
     out: PutEncryptionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> PutEncryptionConfigurationResponse:
         import capo_iotfleetwise.types.encryption_status
 
         out["encryption_status"] = (
-            capo_iotfleetwise.types.encryption_status.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.encryption_status._deserialize_aws_json_1_0(
                 data["encryptionStatus"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> PutEncryptionConfigurationResponse:
         import capo_iotfleetwise.types.encryption_type
 
         out["encryption_type"] = (
-            capo_iotfleetwise.types.encryption_type.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.encryption_type._deserialize_aws_json_1_0(
                 data["encryptionType"]
             )
         )

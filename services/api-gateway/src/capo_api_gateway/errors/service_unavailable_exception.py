@@ -17,7 +17,7 @@ class ServiceUnavailableException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceUnavailableException_:
+def _deserialize_json(data: dict) -> ServiceUnavailableException_:
     out: ServiceUnavailableException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -47,10 +47,10 @@ class ServiceUnavailableException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ServiceUnavailableException":
-        out = deserialize_json(data)
+        out = _deserialize_json(data)
         if "Retry-After" in response.headers:
             out["retry_after_seconds"] = response.headers["Retry-After"]
         return cls(out, message, response=response)

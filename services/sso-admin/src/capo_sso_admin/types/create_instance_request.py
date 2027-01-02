@@ -20,7 +20,7 @@ class CreateInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateInstanceRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: CreateInstanceRequest) -> dict:
     if "tags" in value:
         import capo_sso_admin.types.tag_list
 
-        out["Tags"] = capo_sso_admin.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sso_admin.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

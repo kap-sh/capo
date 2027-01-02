@@ -31,7 +31,7 @@ class WaveAggregatedStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WaveAggregatedStatus:
+def _deserialize_json(data: dict) -> WaveAggregatedStatus:
     out: WaveAggregatedStatus = {}  # type: ignore[typeddict-item]
     if data.get("lastUpdateDateTime") is not None:
         out["last_update_date_time"] = data["lastUpdateDateTime"]

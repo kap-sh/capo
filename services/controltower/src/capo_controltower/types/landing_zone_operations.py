@@ -11,7 +11,7 @@ LandingZoneOperations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LandingZoneOperations:
+def _deserialize_json(data: list) -> LandingZoneOperations:
     import capo_controltower.types.landing_zone_operation_summary
 
     out: LandingZoneOperations = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> LandingZoneOperations:
         if item is None:
             continue
         out.append(
-            capo_controltower.types.landing_zone_operation_summary.deserialize_json(
+            capo_controltower.types.landing_zone_operation_summary._deserialize_json(
                 item
             )
         )

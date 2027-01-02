@@ -17,14 +17,14 @@ class DeleteArtifactRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteArtifactRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteArtifactRequest) -> dict:
     out: dict = {}
     if "artifact_arn" in value:
         out["ArtifactArn"] = value["artifact_arn"]
     if "source" in value:
         import capo_sagemaker.types.artifact_source
 
-        out["Source"] = capo_sagemaker.types.artifact_source.serialize_aws_json_1_1(
+        out["Source"] = capo_sagemaker.types.artifact_source._serialize_aws_json_1_1(
             value["source"]
         )
     return out

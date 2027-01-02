@@ -32,27 +32,29 @@ class OpenHours(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenHours) -> dict:
+def _serialize_json(value: OpenHours) -> dict:
     out: dict = {}
     if "email" in value:
         import capo_pinpoint.types.map_of_list_of_open_hours_rules
 
         out["EMAIL"] = (
-            capo_pinpoint.types.map_of_list_of_open_hours_rules.serialize_json(
+            capo_pinpoint.types.map_of_list_of_open_hours_rules._serialize_json(
                 value["email"]
             )
         )
     if "sms" in value:
         import capo_pinpoint.types.map_of_list_of_open_hours_rules
 
-        out["SMS"] = capo_pinpoint.types.map_of_list_of_open_hours_rules.serialize_json(
-            value["sms"]
+        out["SMS"] = (
+            capo_pinpoint.types.map_of_list_of_open_hours_rules._serialize_json(
+                value["sms"]
+            )
         )
     if "push" in value:
         import capo_pinpoint.types.map_of_list_of_open_hours_rules
 
         out["PUSH"] = (
-            capo_pinpoint.types.map_of_list_of_open_hours_rules.serialize_json(
+            capo_pinpoint.types.map_of_list_of_open_hours_rules._serialize_json(
                 value["push"]
             )
         )
@@ -60,7 +62,7 @@ def serialize_json(value: OpenHours) -> dict:
         import capo_pinpoint.types.map_of_list_of_open_hours_rules
 
         out["VOICE"] = (
-            capo_pinpoint.types.map_of_list_of_open_hours_rules.serialize_json(
+            capo_pinpoint.types.map_of_list_of_open_hours_rules._serialize_json(
                 value["voice"]
             )
         )
@@ -68,20 +70,20 @@ def serialize_json(value: OpenHours) -> dict:
         import capo_pinpoint.types.map_of_list_of_open_hours_rules
 
         out["CUSTOM"] = (
-            capo_pinpoint.types.map_of_list_of_open_hours_rules.serialize_json(
+            capo_pinpoint.types.map_of_list_of_open_hours_rules._serialize_json(
                 value["custom"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OpenHours:
+def _deserialize_json(data: dict) -> OpenHours:
     out: OpenHours = {}  # type: ignore[typeddict-item]
     if data.get("EMAIL") is not None:
         import capo_pinpoint.types.map_of_list_of_open_hours_rules
 
         out["email"] = (
-            capo_pinpoint.types.map_of_list_of_open_hours_rules.deserialize_json(
+            capo_pinpoint.types.map_of_list_of_open_hours_rules._deserialize_json(
                 data["EMAIL"]
             )
         )
@@ -89,7 +91,7 @@ def deserialize_json(data: dict) -> OpenHours:
         import capo_pinpoint.types.map_of_list_of_open_hours_rules
 
         out["sms"] = (
-            capo_pinpoint.types.map_of_list_of_open_hours_rules.deserialize_json(
+            capo_pinpoint.types.map_of_list_of_open_hours_rules._deserialize_json(
                 data["SMS"]
             )
         )
@@ -97,7 +99,7 @@ def deserialize_json(data: dict) -> OpenHours:
         import capo_pinpoint.types.map_of_list_of_open_hours_rules
 
         out["push"] = (
-            capo_pinpoint.types.map_of_list_of_open_hours_rules.deserialize_json(
+            capo_pinpoint.types.map_of_list_of_open_hours_rules._deserialize_json(
                 data["PUSH"]
             )
         )
@@ -105,7 +107,7 @@ def deserialize_json(data: dict) -> OpenHours:
         import capo_pinpoint.types.map_of_list_of_open_hours_rules
 
         out["voice"] = (
-            capo_pinpoint.types.map_of_list_of_open_hours_rules.deserialize_json(
+            capo_pinpoint.types.map_of_list_of_open_hours_rules._deserialize_json(
                 data["VOICE"]
             )
         )
@@ -113,7 +115,7 @@ def deserialize_json(data: dict) -> OpenHours:
         import capo_pinpoint.types.map_of_list_of_open_hours_rules
 
         out["custom"] = (
-            capo_pinpoint.types.map_of_list_of_open_hours_rules.deserialize_json(
+            capo_pinpoint.types.map_of_list_of_open_hours_rules._deserialize_json(
                 data["CUSTOM"]
             )
         )

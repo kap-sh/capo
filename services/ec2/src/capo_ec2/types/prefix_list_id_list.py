@@ -11,7 +11,7 @@ PrefixListIdList: TypeAlias = list["capo_ec2.types.prefix_list_id.PrefixListId"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: PrefixListIdList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,22 +19,22 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.prefix_list_id
 
-        capo_ec2.types.prefix_list_id.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
+        capo_ec2.types.prefix_list_id._serialize_ec2_query(item, pairs, f"{prefix}.{n}")
 
 
-def deserialize_ec2_query(el: Element) -> PrefixListIdList:
+def _deserialize_ec2_query(el: Element) -> PrefixListIdList:
     import capo_ec2.types.prefix_list_id
 
     out: PrefixListIdList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.prefix_list_id.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.prefix_list_id._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> PrefixListIdList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> PrefixListIdList:
     import capo_ec2.types.prefix_list_id
 
     out: PrefixListIdList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.prefix_list_id.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.prefix_list_id._deserialize_ec2_query(child))
     return out

@@ -21,7 +21,7 @@ class AvailabilityZone(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AvailabilityZone:
+def _deserialize_query(el: Element) -> AvailabilityZone:
     out: AvailabilityZone = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> AvailabilityZone:
         import capo_redshift.types.supported_platforms_list
 
         out["supported_platforms"] = (
-            capo_redshift.types.supported_platforms_list.deserialize_query(
+            capo_redshift.types.supported_platforms_list._deserialize_query(
                 child_supported_platforms
             )
         )

@@ -9,12 +9,12 @@ ManagedLogGroups: TypeAlias = list["capo_ecs.types.managed_log_group.ManagedLogG
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ManagedLogGroups:
+def _deserialize_aws_json_1_1(data: list) -> ManagedLogGroups:
     import capo_ecs.types.managed_log_group
 
     out: ManagedLogGroups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecs.types.managed_log_group.deserialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.managed_log_group._deserialize_aws_json_1_1(item))
     return out

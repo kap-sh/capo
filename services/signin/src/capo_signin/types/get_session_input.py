@@ -19,7 +19,7 @@ class GetSessionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionInput) -> dict:
+def _serialize_json(value: GetSessionInput) -> dict:
     out: dict = {}
     out["sessionArn"] = value["session_arn"]
     if "principal_arn" in value:

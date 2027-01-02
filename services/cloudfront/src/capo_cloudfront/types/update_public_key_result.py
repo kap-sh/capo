@@ -19,13 +19,13 @@ class UpdatePublicKeyResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UpdatePublicKeyResult:
+def _deserialize_xml(el: Element) -> UpdatePublicKeyResult:
     out: UpdatePublicKeyResult = {}  # type: ignore[typeddict-item]
     child_public_key = el.find("PublicKey")
     if child_public_key is not None:
         import capo_cloudfront.types.public_key
 
-        out["public_key"] = capo_cloudfront.types.public_key.deserialize_xml(
+        out["public_key"] = capo_cloudfront.types.public_key._deserialize_xml(
             child_public_key
         )
     return out

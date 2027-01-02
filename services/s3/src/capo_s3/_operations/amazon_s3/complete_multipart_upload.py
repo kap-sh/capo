@@ -49,14 +49,14 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput:
-    out: capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput = capo_s3.types.complete_multipart_upload_output.deserialize_xml(
+    out: capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput = capo_s3.types.complete_multipart_upload_output._deserialize_xml(
         fromstring(response.read())
     )
     if "x-amz-expiration" in response.headers:
         out["expiration"] = response.headers["x-amz-expiration"]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -72,7 +72,7 @@ def handle_response(
             == "true"
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -81,14 +81,14 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput:
-    out: capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput = capo_s3.types.complete_multipart_upload_output.deserialize_xml(
+    out: capo_s3.types.complete_multipart_upload_output.CompleteMultipartUploadOutput = capo_s3.types.complete_multipart_upload_output._deserialize_xml(
         fromstring(await response.aread())
     )
     if "x-amz-expiration" in response.headers:
         out["expiration"] = response.headers["x-amz-expiration"]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -104,7 +104,7 @@ async def async_handle_response(
             == "true"
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -201,13 +201,13 @@ def build_request(
     if "checksum_xxhash128" in input_:
         headers["x-amz-checksum-xxhash128"] = input_["checksum_xxhash128"]
     if "checksum_type" in input_:
-        headers["x-amz-checksum-type"] = capo_s3.types.checksum_type.to_xml_text(
+        headers["x-amz-checksum-type"] = capo_s3.types.checksum_type._to_xml_text(
             input_["checksum_type"]
         )
     if "mpu_object_size" in input_:
         headers["x-amz-mp-object-size"] = str(input_["mpu_object_size"])
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:
@@ -230,7 +230,7 @@ def build_request(
         ]
     if "multipart_upload" in input_:
         payload_root = Element("_")
-        capo_s3.types.completed_multipart_upload.serialize_xml(
+        capo_s3.types.completed_multipart_upload._serialize_xml(
             input_["multipart_upload"], payload_root, "CompleteMultipartUpload"
         )
         body: bytes | None = tostring(payload_root[0])

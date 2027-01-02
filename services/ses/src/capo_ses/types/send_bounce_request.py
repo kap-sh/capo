@@ -33,7 +33,7 @@ class SendBounceRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SendBounceRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -44,12 +44,12 @@ def serialize_query(
     if "message_dsn" in value:
         import capo_ses.types.message_dsn
 
-        capo_ses.types.message_dsn.serialize_query(
+        capo_ses.types.message_dsn._serialize_query(
             value["message_dsn"], pairs, f"{key_prefix}MessageDsn"
         )
     import capo_ses.types.bounced_recipient_info_list
 
-    capo_ses.types.bounced_recipient_info_list.serialize_query(
+    capo_ses.types.bounced_recipient_info_list._serialize_query(
         value["bounced_recipient_info_list"],
         pairs,
         f"{key_prefix}BouncedRecipientInfoList",

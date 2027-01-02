@@ -13,7 +13,7 @@ class CallingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallingSettings) -> dict:
+def _serialize_json(value: CallingSettings) -> dict:
     out: dict = {}
     if "can_start11_call" in value:
         out["canStart11Call"] = value["can_start11_call"]
@@ -24,7 +24,7 @@ def serialize_json(value: CallingSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CallingSettings:
+def _deserialize_json(data: dict) -> CallingSettings:
     out: CallingSettings = {}  # type: ignore[typeddict-item]
     if data.get("canStart11Call") is not None:
         out["can_start11_call"] = data["canStart11Call"]

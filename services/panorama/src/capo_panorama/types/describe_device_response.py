@@ -91,7 +91,7 @@ class DescribeDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDeviceResponse:
+def _deserialize_json(data: dict) -> DescribeDeviceResponse:
     out: DescribeDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceId") is not None:
         out["device_id"] = data["DeviceId"]
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> DescribeDeviceResponse:
     if data.get("CreatedTime") is not None:
         import capo_panorama.types.created_time
 
-        out["created_time"] = capo_panorama.types.created_time.deserialize_json(
+        out["created_time"] = capo_panorama.types.created_time._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("ProvisioningStatus") is not None:
@@ -122,12 +122,12 @@ def deserialize_json(data: dict) -> DescribeDeviceResponse:
     if data.get("Tags") is not None:
         import capo_panorama.types.tag_map
 
-        out["tags"] = capo_panorama.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_panorama.types.tag_map._deserialize_json(data["Tags"])
     if data.get("NetworkingConfiguration") is not None:
         import capo_panorama.types.network_payload
 
         out["networking_configuration"] = (
-            capo_panorama.types.network_payload.deserialize_json(
+            capo_panorama.types.network_payload._deserialize_json(
                 data["NetworkingConfiguration"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> DescribeDeviceResponse:
         import capo_panorama.types.network_status
 
         out["current_networking_status"] = (
-            capo_panorama.types.network_status.deserialize_json(
+            capo_panorama.types.network_status._deserialize_json(
                 data["CurrentNetworkingStatus"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> DescribeDeviceResponse:
         import capo_panorama.types.lease_expiration_time
 
         out["lease_expiration_time"] = (
-            capo_panorama.types.lease_expiration_time.deserialize_json(
+            capo_panorama.types.lease_expiration_time._deserialize_json(
                 data["LeaseExpirationTime"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> DescribeDeviceResponse:
         import capo_panorama.types.alternate_softwares
 
         out["alternate_softwares"] = (
-            capo_panorama.types.alternate_softwares.deserialize_json(
+            capo_panorama.types.alternate_softwares._deserialize_json(
                 data["AlternateSoftwares"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> DescribeDeviceResponse:
         import capo_panorama.types.latest_device_job
 
         out["latest_device_job"] = (
-            capo_panorama.types.latest_device_job.deserialize_json(
+            capo_panorama.types.latest_device_job._deserialize_json(
                 data["LatestDeviceJob"]
             )
         )

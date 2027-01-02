@@ -20,6 +20,6 @@ class ListDataIntegrationAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataIntegrationAssociationsRequest) -> dict:
+def _serialize_json(value: ListDataIntegrationAssociationsRequest) -> dict:
     out: dict = {}
     return out

@@ -34,7 +34,7 @@ class UpdatePipeSourceSelfManagedKafkaParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePipeSourceSelfManagedKafkaParameters) -> dict:
+def _serialize_json(value: UpdatePipeSourceSelfManagedKafkaParameters) -> dict:
     out: dict = {}
     if "batch_size" in value:
         out["BatchSize"] = value["batch_size"]
@@ -46,7 +46,7 @@ def serialize_json(value: UpdatePipeSourceSelfManagedKafkaParameters) -> dict:
         import capo_pipes.types.self_managed_kafka_access_configuration_credentials
 
         out["Credentials"] = (
-            capo_pipes.types.self_managed_kafka_access_configuration_credentials.serialize_json(
+            capo_pipes.types.self_managed_kafka_access_configuration_credentials._serialize_json(
                 value["credentials"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_json(value: UpdatePipeSourceSelfManagedKafkaParameters) -> dict:
         import capo_pipes.types.self_managed_kafka_access_configuration_vpc
 
         out["Vpc"] = (
-            capo_pipes.types.self_managed_kafka_access_configuration_vpc.serialize_json(
+            capo_pipes.types.self_managed_kafka_access_configuration_vpc._serialize_json(
                 value["vpc"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdatePipeSourceSelfManagedKafkaParameters,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -71,7 +71,7 @@ def redact_sensitive(
         import capo_pipes.types.self_managed_kafka_access_configuration_vpc
 
         out["vpc"] = (
-            capo_pipes.types.self_managed_kafka_access_configuration_vpc.redact_sensitive(
+            capo_pipes.types.self_managed_kafka_access_configuration_vpc._redact_sensitive(
                 value["vpc"]
             )
         )

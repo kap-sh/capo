@@ -16,26 +16,26 @@ class StepMonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StepMonitoringConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: StepMonitoringConfiguration) -> dict:
     out: dict = {}
     if "s3_monitoring_configuration" in value:
         import capo_emr.types.s3_monitoring_configuration
 
         out["S3MonitoringConfiguration"] = (
-            capo_emr.types.s3_monitoring_configuration.serialize_aws_json_1_1(
+            capo_emr.types.s3_monitoring_configuration._serialize_aws_json_1_1(
                 value["s3_monitoring_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StepMonitoringConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> StepMonitoringConfiguration:
     out: StepMonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3MonitoringConfiguration") is not None:
         import capo_emr.types.s3_monitoring_configuration
 
         out["s3_monitoring_configuration"] = (
-            capo_emr.types.s3_monitoring_configuration.deserialize_aws_json_1_1(
+            capo_emr.types.s3_monitoring_configuration._deserialize_aws_json_1_1(
                 data["S3MonitoringConfiguration"]
             )
         )

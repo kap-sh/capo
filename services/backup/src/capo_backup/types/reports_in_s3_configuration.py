@@ -23,7 +23,7 @@ class ReportsInS3Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportsInS3Configuration) -> dict:
+def _serialize_json(value: ReportsInS3Configuration) -> dict:
     out: dict = {}
     out["BucketName"] = value["bucket_name"]
     if "key_prefix" in value:
@@ -31,13 +31,13 @@ def serialize_json(value: ReportsInS3Configuration) -> dict:
     out["ExpectedBucketOwner"] = value["expected_bucket_owner"]
     import capo_backup.types.resource_types
 
-    out["ResourceTypes"] = capo_backup.types.resource_types.serialize_json(
+    out["ResourceTypes"] = capo_backup.types.resource_types._serialize_json(
         value["resource_types"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ReportsInS3Configuration:
+def _deserialize_json(data: dict) -> ReportsInS3Configuration:
     out: ReportsInS3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ReportsInS3Configuration:
     if data.get("ResourceTypes") is not None:
         import capo_backup.types.resource_types
 
-        out["resource_types"] = capo_backup.types.resource_types.deserialize_json(
+        out["resource_types"] = capo_backup.types.resource_types._deserialize_json(
             data["ResourceTypes"]
         )
     else:

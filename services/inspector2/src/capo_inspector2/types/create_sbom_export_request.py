@@ -22,20 +22,20 @@ class CreateSbomExportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSbomExportRequest) -> dict:
+def _serialize_json(value: CreateSbomExportRequest) -> dict:
     out: dict = {}
     if "resource_filter_criteria" in value:
         import capo_inspector2.types.resource_filter_criteria
 
         out["resourceFilterCriteria"] = (
-            capo_inspector2.types.resource_filter_criteria.serialize_json(
+            capo_inspector2.types.resource_filter_criteria._serialize_json(
                 value["resource_filter_criteria"]
             )
         )
     out["reportFormat"] = value["report_format"]
     import capo_inspector2.types.destination
 
-    out["s3Destination"] = capo_inspector2.types.destination.serialize_json(
+    out["s3Destination"] = capo_inspector2.types.destination._serialize_json(
         value["s3_destination"]
     )
     return out

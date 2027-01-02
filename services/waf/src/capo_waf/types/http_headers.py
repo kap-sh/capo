@@ -9,12 +9,12 @@ HTTPHeaders: TypeAlias = list["capo_waf.types.http_header.HTTPHeader"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> HTTPHeaders:
+def _deserialize_aws_json_1_1(data: list) -> HTTPHeaders:
     import capo_waf.types.http_header
 
     out: HTTPHeaders = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_waf.types.http_header.deserialize_aws_json_1_1(item))
+        out.append(capo_waf.types.http_header._deserialize_aws_json_1_1(item))
     return out

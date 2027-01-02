@@ -23,12 +23,12 @@ class StartCodegenJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCodegenJobRequest) -> dict:
+def _serialize_json(value: StartCodegenJobRequest) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.start_codegen_job_data
 
     out["codegenJobToCreate"] = (
-        capo_amplifyuibuilder.types.start_codegen_job_data.serialize_json(
+        capo_amplifyuibuilder.types.start_codegen_job_data._serialize_json(
             value["codegen_job_to_create"]
         )
     )

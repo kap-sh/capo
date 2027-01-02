@@ -20,6 +20,6 @@ class GetRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRuleRequest) -> dict:
+def _serialize_json(value: GetRuleRequest) -> dict:
     out: dict = {}
     return out

@@ -6,5 +6,5 @@ AlertNameFilterList: TypeAlias = list["str"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlertNameFilterList) -> list:
+def _serialize_cbor(value: AlertNameFilterList) -> list:
     return list(value)

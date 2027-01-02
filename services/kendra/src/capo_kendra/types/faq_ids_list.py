@@ -9,9 +9,9 @@ FaqIdsList: TypeAlias = list["capo_kendra.types.faq_id.FaqId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FaqIdsList) -> list:
+def _serialize_aws_json_1_1(value: FaqIdsList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> FaqIdsList:
+def _deserialize_aws_json_1_1(data: list) -> FaqIdsList:
     return [item for item in data if item is not None]

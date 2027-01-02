@@ -42,7 +42,7 @@ class LaunchInstancesError(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LaunchInstancesError:
+def _deserialize_query(el: Element) -> LaunchInstancesError:
     out: LaunchInstancesError = {}  # type: ignore[typeddict-item]
     child_instance_type = el.find("InstanceType")
     if child_instance_type is not None:

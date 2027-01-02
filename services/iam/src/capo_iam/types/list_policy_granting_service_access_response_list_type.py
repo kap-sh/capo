@@ -13,20 +13,20 @@ listPolicyGrantingServiceAccessResponseListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> listPolicyGrantingServiceAccessResponseListType:
+def _deserialize_query(el: Element) -> listPolicyGrantingServiceAccessResponseListType:
     import capo_iam.types.list_policies_granting_service_access_entry
 
     out: listPolicyGrantingServiceAccessResponseListType = []
     for child in el.findall("member"):
         out.append(
-            capo_iam.types.list_policies_granting_service_access_entry.deserialize_query(
+            capo_iam.types.list_policies_granting_service_access_entry._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> listPolicyGrantingServiceAccessResponseListType:
     import capo_iam.types.list_policies_granting_service_access_entry
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: listPolicyGrantingServiceAccessResponseListType = []
     for child in parent.findall(tag):
         out.append(
-            capo_iam.types.list_policies_granting_service_access_entry.deserialize_query(
+            capo_iam.types.list_policies_granting_service_access_entry._deserialize_query(
                 child
             )
         )

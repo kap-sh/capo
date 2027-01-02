@@ -13,9 +13,9 @@ AcceleratorMemoryGB: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceleratorMemoryGB) -> int:
+def _serialize_json(value: AcceleratorMemoryGB) -> int:
     return value
 
 
-def deserialize_json(data: int) -> AcceleratorMemoryGB:
+def _deserialize_json(data: int) -> AcceleratorMemoryGB:
     return cast(AcceleratorMemoryGB, data)

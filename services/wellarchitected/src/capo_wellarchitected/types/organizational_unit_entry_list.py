@@ -11,18 +11,18 @@ OrganizationalUnitEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationalUnitEntryList) -> list:
+def _serialize_json(value: OrganizationalUnitEntryList) -> list:
     import capo_wellarchitected.types.organizational_unit_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_wellarchitected.types.organizational_unit_entry.serialize_json(item)
+            capo_wellarchitected.types.organizational_unit_entry._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> OrganizationalUnitEntryList:
+def _deserialize_json(data: list) -> OrganizationalUnitEntryList:
     import capo_wellarchitected.types.organizational_unit_entry
 
     out: OrganizationalUnitEntryList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> OrganizationalUnitEntryList:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.organizational_unit_entry.deserialize_json(item)
+            capo_wellarchitected.types.organizational_unit_entry._deserialize_json(item)
         )
     return out

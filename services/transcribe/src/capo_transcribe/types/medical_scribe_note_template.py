@@ -14,18 +14,18 @@ MedicalScribeNoteTemplate: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MedicalScribeNoteTemplate) -> str:
+def _serialize_aws_json_1_1(value: MedicalScribeNoteTemplate) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MedicalScribeNoteTemplate:
+def _deserialize_aws_json_1_1(data: str) -> MedicalScribeNoteTemplate:
     return cast(MedicalScribeNoteTemplate, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MedicalScribeNoteTemplate) -> str:
+def _serialize_cbor(value: MedicalScribeNoteTemplate) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> MedicalScribeNoteTemplate:
+def _deserialize_cbor(data: str) -> MedicalScribeNoteTemplate:
     return cast(MedicalScribeNoteTemplate, data)

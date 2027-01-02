@@ -6,5 +6,5 @@ SellerEngagementContentType: TypeAlias = Literal["LINK",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SellerEngagementContentType:
+def _deserialize_json(data: str) -> SellerEngagementContentType:
     return cast(SellerEngagementContentType, data)

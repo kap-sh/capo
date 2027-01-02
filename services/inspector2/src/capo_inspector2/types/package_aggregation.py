@@ -22,12 +22,12 @@ class PackageAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageAggregation) -> dict:
+def _serialize_json(value: PackageAggregation) -> dict:
     out: dict = {}
     if "package_names" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["packageNames"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["packageNames"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["package_names"]
         )
     if "sort_order" in value:

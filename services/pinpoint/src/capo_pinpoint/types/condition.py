@@ -19,35 +19,39 @@ class Condition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Condition) -> dict:
+def _serialize_json(value: Condition) -> dict:
     out: dict = {}
     if "conditions" in value:
         import capo_pinpoint.types.list_of_simple_condition
 
-        out["Conditions"] = capo_pinpoint.types.list_of_simple_condition.serialize_json(
-            value["conditions"]
+        out["Conditions"] = (
+            capo_pinpoint.types.list_of_simple_condition._serialize_json(
+                value["conditions"]
+            )
         )
     if "operator" in value:
         import capo_pinpoint.types.operator
 
-        out["Operator"] = capo_pinpoint.types.operator.serialize_json(value["operator"])
+        out["Operator"] = capo_pinpoint.types.operator._serialize_json(
+            value["operator"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> Condition:
+def _deserialize_json(data: dict) -> Condition:
     out: Condition = {}  # type: ignore[typeddict-item]
     if data.get("Conditions") is not None:
         import capo_pinpoint.types.list_of_simple_condition
 
         out["conditions"] = (
-            capo_pinpoint.types.list_of_simple_condition.deserialize_json(
+            capo_pinpoint.types.list_of_simple_condition._deserialize_json(
                 data["Conditions"]
             )
         )
     if data.get("Operator") is not None:
         import capo_pinpoint.types.operator
 
-        out["operator"] = capo_pinpoint.types.operator.deserialize_json(
+        out["operator"] = capo_pinpoint.types.operator._deserialize_json(
             data["Operator"]
         )
     return out

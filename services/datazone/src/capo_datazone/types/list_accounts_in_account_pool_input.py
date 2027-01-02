@@ -23,6 +23,6 @@ class ListAccountsInAccountPoolInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccountsInAccountPoolInput) -> dict:
+def _serialize_json(value: ListAccountsInAccountPoolInput) -> dict:
     out: dict = {}
     return out

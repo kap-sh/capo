@@ -29,7 +29,7 @@ class Credentials(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Credentials:
+def _deserialize_aws_json_1_1(data: dict) -> Credentials:
     out: Credentials = {}  # type: ignore[typeddict-item]
     if data.get("AccessKeyId") is not None:
         out["access_key_id"] = data["AccessKeyId"]
@@ -41,14 +41,14 @@ def deserialize_aws_json_1_1(data: dict) -> Credentials:
         import capo_cognito_identity.types.date_type
 
         out["expiration"] = (
-            capo_cognito_identity.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.date_type._deserialize_aws_json_1_1(
                 data["Expiration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Credentials) -> dict[str, Any]:
+def _redact_sensitive(value: Credentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_key" in value:
         out["secret_key"] = "*** Sensitive Data Redacted ***"

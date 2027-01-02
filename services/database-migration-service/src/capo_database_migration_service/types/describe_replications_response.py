@@ -19,7 +19,7 @@ class DescribeReplicationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeReplicationsResponse:
     out: DescribeReplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplicationsResponse:
         import capo_database_migration_service.types.replication_list
 
         out["replications"] = (
-            capo_database_migration_service.types.replication_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_list._deserialize_aws_json_1_1(
                 data["Replications"]
             )
         )

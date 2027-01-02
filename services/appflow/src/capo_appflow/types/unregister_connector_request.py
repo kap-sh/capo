@@ -17,7 +17,7 @@ class UnregisterConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnregisterConnectorRequest) -> dict:
+def _serialize_json(value: UnregisterConnectorRequest) -> dict:
     out: dict = {}
     out["connectorLabel"] = value["connector_label"]
     if "force_delete" in value:

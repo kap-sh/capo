@@ -30,7 +30,7 @@ class VoiceToneAnalysisTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VoiceToneAnalysisTask:
+def _deserialize_json(data: dict) -> VoiceToneAnalysisTask:
     out: VoiceToneAnalysisTask = {}  # type: ignore[typeddict-item]
     if data.get("VoiceToneAnalysisTaskId") is not None:
         out["voice_tone_analysis_task_id"] = data["VoiceToneAnalysisTaskId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> VoiceToneAnalysisTask:
         import capo_chime_sdk_media_pipelines.types.media_pipeline_task_status
 
         out["voice_tone_analysis_task_status"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_task_status.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_pipeline_task_status._deserialize_json(
                 data["VoiceToneAnalysisTaskStatus"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> VoiceToneAnalysisTask:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> VoiceToneAnalysisTask:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )

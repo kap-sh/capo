@@ -21,35 +21,37 @@ class ImageConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageConfig) -> dict:
+def _serialize_json(value: ImageConfig) -> dict:
     out: dict = {}
     if "entry_point" in value:
         import capo_lambda.types.string_list
 
-        out["EntryPoint"] = capo_lambda.types.string_list.serialize_json(
+        out["EntryPoint"] = capo_lambda.types.string_list._serialize_json(
             value["entry_point"]
         )
     if "command" in value:
         import capo_lambda.types.string_list
 
-        out["Command"] = capo_lambda.types.string_list.serialize_json(value["command"])
+        out["Command"] = capo_lambda.types.string_list._serialize_json(value["command"])
     if "working_directory" in value:
         out["WorkingDirectory"] = value["working_directory"]
     return out
 
 
-def deserialize_json(data: dict) -> ImageConfig:
+def _deserialize_json(data: dict) -> ImageConfig:
     out: ImageConfig = {}  # type: ignore[typeddict-item]
     if data.get("EntryPoint") is not None:
         import capo_lambda.types.string_list
 
-        out["entry_point"] = capo_lambda.types.string_list.deserialize_json(
+        out["entry_point"] = capo_lambda.types.string_list._deserialize_json(
             data["EntryPoint"]
         )
     if data.get("Command") is not None:
         import capo_lambda.types.string_list
 
-        out["command"] = capo_lambda.types.string_list.deserialize_json(data["Command"])
+        out["command"] = capo_lambda.types.string_list._deserialize_json(
+            data["Command"]
+        )
     if data.get("WorkingDirectory") is not None:
         out["working_directory"] = data["WorkingDirectory"]
     return out

@@ -33,7 +33,7 @@ class UpdatedExpressGatewayService(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdatedExpressGatewayService:
+def _deserialize_aws_json_1_1(data: dict) -> UpdatedExpressGatewayService:
     out: UpdatedExpressGatewayService = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdatedExpressGatewayService:
         import capo_ecs.types.express_gateway_service_status
 
         out["status"] = (
-            capo_ecs.types.express_gateway_service_status.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -53,32 +53,32 @@ def deserialize_aws_json_1_1(data: dict) -> UpdatedExpressGatewayService:
         import capo_ecs.types.express_gateway_service_configuration
 
         out["target_configuration"] = (
-            capo_ecs.types.express_gateway_service_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_configuration._deserialize_aws_json_1_1(
                 data["targetConfiguration"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["updated_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: UpdatedExpressGatewayService) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedExpressGatewayService) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_configuration" in value:
         import capo_ecs.types.express_gateway_service_configuration
 
         out["target_configuration"] = (
-            capo_ecs.types.express_gateway_service_configuration.redact_sensitive(
+            capo_ecs.types.express_gateway_service_configuration._redact_sensitive(
                 value["target_configuration"]
             )
         )

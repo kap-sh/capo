@@ -17,12 +17,12 @@ class ListNodesSummaryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListNodesSummaryResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListNodesSummaryResult:
     out: ListNodesSummaryResult = {}  # type: ignore[typeddict-item]
     if data.get("Summary") is not None:
         import capo_ssm.types.node_summary_list
 
-        out["summary"] = capo_ssm.types.node_summary_list.deserialize_aws_json_1_1(
+        out["summary"] = capo_ssm.types.node_summary_list._deserialize_aws_json_1_1(
             data["Summary"]
         )
     if data.get("NextToken") is not None:

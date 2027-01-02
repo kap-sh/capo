@@ -11,7 +11,7 @@ BehaviorModelTrainingSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BehaviorModelTrainingSummaries:
+def _deserialize_json(data: list) -> BehaviorModelTrainingSummaries:
     import capo_iot.types.behavior_model_training_summary
 
     out: BehaviorModelTrainingSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BehaviorModelTrainingSummaries:
         if item is None:
             continue
         out.append(
-            capo_iot.types.behavior_model_training_summary.deserialize_json(item)
+            capo_iot.types.behavior_model_training_summary._deserialize_json(item)
         )
     return out

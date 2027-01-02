@@ -19,7 +19,7 @@ class StartDataTransformationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartDataTransformationJobResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StartDataTransformationJobResponse:
     out: StartDataTransformationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartDataTransformationJobResponse:
         import capo_healthlake.types.transformation_job_status
 
         out["job_status"] = (
-            capo_healthlake.types.transformation_job_status.deserialize_aws_json_1_0(
+            capo_healthlake.types.transformation_job_status._deserialize_aws_json_1_0(
                 data["JobStatus"]
             )
         )

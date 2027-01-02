@@ -17,5 +17,5 @@ AnalysisErrorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AnalysisErrorType:
+def _deserialize_json(data: str) -> AnalysisErrorType:
     return cast(AnalysisErrorType, data)

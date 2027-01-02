@@ -9,5 +9,5 @@ PublicBucketRestrictBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PublicBucketRestrictBehavior:
+def _deserialize_json(data: str) -> PublicBucketRestrictBehavior:
     return cast(PublicBucketRestrictBehavior, data)

@@ -14,7 +14,7 @@ class DeleteProtectConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteProtectConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteProtectConfigurationRequest) -> dict:
     out: dict = {}
     out["ProtectConfigurationId"] = value["protect_configuration_id"]
     return out

@@ -17,11 +17,11 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TagResourceRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}ResourceArn", str(value["resource_arn"])))
     import capo_sns.types.tag_list
 
-    capo_sns.types.tag_list.serialize_query(value["tags"], pairs, f"{key_prefix}Tags")
+    capo_sns.types.tag_list._serialize_query(value["tags"], pairs, f"{key_prefix}Tags")

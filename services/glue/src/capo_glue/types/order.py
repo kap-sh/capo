@@ -17,14 +17,14 @@ class Order(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Order) -> dict:
+def _serialize_aws_json_1_1(value: Order) -> dict:
     out: dict = {}
     out["Column"] = value["column"]
     out["SortOrder"] = value.get("sort_order", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Order:
+def _deserialize_aws_json_1_1(data: dict) -> Order:
     out: Order = {}  # type: ignore[typeddict-item]
     if data.get("Column") is not None:
         out["column"] = data["Column"]

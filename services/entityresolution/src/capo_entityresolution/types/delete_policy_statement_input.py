@@ -17,6 +17,6 @@ class DeletePolicyStatementInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePolicyStatementInput) -> dict:
+def _serialize_json(value: DeletePolicyStatementInput) -> dict:
     out: dict = {}
     return out

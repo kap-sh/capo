@@ -9,7 +9,7 @@ FieldIndexes: TypeAlias = list["capo_cloudwatch_logs.types.field_index.FieldInde
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FieldIndexes:
+def _deserialize_aws_json_1_1(data: list) -> FieldIndexes:
     import capo_cloudwatch_logs.types.field_index
 
     out: FieldIndexes = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> FieldIndexes:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.field_index.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.field_index._deserialize_aws_json_1_1(item)
         )
     return out

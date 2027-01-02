@@ -38,7 +38,7 @@ class CreateQueueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQueueRequest) -> dict:
+def _serialize_json(value: CreateQueueRequest) -> dict:
     out: dict = {}
     if "concurrent_jobs" in value:
         out["concurrentJobs"] = value["concurrent_jobs"]
@@ -51,27 +51,27 @@ def serialize_json(value: CreateQueueRequest) -> dict:
     if "pricing_plan" in value:
         import capo_mediaconvert.types.pricing_plan
 
-        out["pricingPlan"] = capo_mediaconvert.types.pricing_plan.serialize_json(
+        out["pricingPlan"] = capo_mediaconvert.types.pricing_plan._serialize_json(
             value["pricing_plan"]
         )
     if "reservation_plan_settings" in value:
         import capo_mediaconvert.types.reservation_plan_settings
 
         out["reservationPlanSettings"] = (
-            capo_mediaconvert.types.reservation_plan_settings.serialize_json(
+            capo_mediaconvert.types.reservation_plan_settings._serialize_json(
                 value["reservation_plan_settings"]
             )
         )
     if "status" in value:
         import capo_mediaconvert.types.queue_status
 
-        out["status"] = capo_mediaconvert.types.queue_status.serialize_json(
+        out["status"] = capo_mediaconvert.types.queue_status._serialize_json(
             value["status"]
         )
     if "tags" in value:
         import capo_mediaconvert.types.__map_of__string
 
-        out["tags"] = capo_mediaconvert.types.__map_of__string.serialize_json(
+        out["tags"] = capo_mediaconvert.types.__map_of__string._serialize_json(
             value["tags"]
         )
     return out

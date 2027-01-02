@@ -16,12 +16,12 @@ class ListAccessTokensResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccessTokensResponse:
+def _deserialize_json(data: dict) -> ListAccessTokensResponse:
     out: ListAccessTokensResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_codecatalyst.types.access_token_summaries
 
-        out["items"] = capo_codecatalyst.types.access_token_summaries.deserialize_json(
+        out["items"] = capo_codecatalyst.types.access_token_summaries._deserialize_json(
             data["items"]
         )
     else:

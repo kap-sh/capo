@@ -39,7 +39,7 @@ class ResourceDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceDetail:
+def _deserialize_query(el: Element) -> ResourceDetail:
     out: ResourceDetail = {}  # type: ignore[typeddict-item]
     child_resource_type = el.find("ResourceType")
     if child_resource_type is not None:
@@ -52,7 +52,7 @@ def deserialize_query(el: Element) -> ResourceDetail:
         import capo_cloudformation.types.resource_identifier_properties
 
         out["resource_identifier"] = (
-            capo_cloudformation.types.resource_identifier_properties.deserialize_query(
+            capo_cloudformation.types.resource_identifier_properties._deserialize_query(
                 child_resource_identifier
             )
         )
@@ -61,7 +61,7 @@ def deserialize_query(el: Element) -> ResourceDetail:
         import capo_cloudformation.types.generated_template_resource_status
 
         out["resource_status"] = (
-            capo_cloudformation.types.generated_template_resource_status.deserialize_query(
+            capo_cloudformation.types.generated_template_resource_status._deserialize_query(
                 child_resource_status
             )
         )
@@ -72,7 +72,7 @@ def deserialize_query(el: Element) -> ResourceDetail:
     if child_warnings is not None:
         import capo_cloudformation.types.warning_details
 
-        out["warnings"] = capo_cloudformation.types.warning_details.deserialize_query(
+        out["warnings"] = capo_cloudformation.types.warning_details._deserialize_query(
             child_warnings
         )
     return out

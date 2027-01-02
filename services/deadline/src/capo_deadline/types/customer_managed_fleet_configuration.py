@@ -34,23 +34,23 @@ class CustomerManagedFleetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerManagedFleetConfiguration) -> dict:
+def _serialize_json(value: CustomerManagedFleetConfiguration) -> dict:
     out: dict = {}
     import capo_deadline.types.auto_scaling_mode
 
-    out["mode"] = capo_deadline.types.auto_scaling_mode.serialize_json(value["mode"])
+    out["mode"] = capo_deadline.types.auto_scaling_mode._serialize_json(value["mode"])
     if "auto_scaling_configuration" in value:
         import capo_deadline.types.customer_managed_auto_scaling_configuration
 
         out["autoScalingConfiguration"] = (
-            capo_deadline.types.customer_managed_auto_scaling_configuration.serialize_json(
+            capo_deadline.types.customer_managed_auto_scaling_configuration._serialize_json(
                 value["auto_scaling_configuration"]
             )
         )
     import capo_deadline.types.customer_managed_worker_capabilities
 
     out["workerCapabilities"] = (
-        capo_deadline.types.customer_managed_worker_capabilities.serialize_json(
+        capo_deadline.types.customer_managed_worker_capabilities._serialize_json(
             value["worker_capabilities"]
         )
     )
@@ -60,19 +60,19 @@ def serialize_json(value: CustomerManagedFleetConfiguration) -> dict:
         import capo_deadline.types.tag_propagation_mode
 
         out["tagPropagationMode"] = (
-            capo_deadline.types.tag_propagation_mode.serialize_json(
+            capo_deadline.types.tag_propagation_mode._serialize_json(
                 value["tag_propagation_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomerManagedFleetConfiguration:
+def _deserialize_json(data: dict) -> CustomerManagedFleetConfiguration:
     out: CustomerManagedFleetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         import capo_deadline.types.auto_scaling_mode
 
-        out["mode"] = capo_deadline.types.auto_scaling_mode.deserialize_json(
+        out["mode"] = capo_deadline.types.auto_scaling_mode._deserialize_json(
             data["mode"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> CustomerManagedFleetConfiguration:
         import capo_deadline.types.customer_managed_auto_scaling_configuration
 
         out["auto_scaling_configuration"] = (
-            capo_deadline.types.customer_managed_auto_scaling_configuration.deserialize_json(
+            capo_deadline.types.customer_managed_auto_scaling_configuration._deserialize_json(
                 data["autoScalingConfiguration"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> CustomerManagedFleetConfiguration:
         import capo_deadline.types.customer_managed_worker_capabilities
 
         out["worker_capabilities"] = (
-            capo_deadline.types.customer_managed_worker_capabilities.deserialize_json(
+            capo_deadline.types.customer_managed_worker_capabilities._deserialize_json(
                 data["workerCapabilities"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> CustomerManagedFleetConfiguration:
         import capo_deadline.types.tag_propagation_mode
 
         out["tag_propagation_mode"] = (
-            capo_deadline.types.tag_propagation_mode.deserialize_json(
+            capo_deadline.types.tag_propagation_mode._deserialize_json(
                 data["tagPropagationMode"]
             )
         )

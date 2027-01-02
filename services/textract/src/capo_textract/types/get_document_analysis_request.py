@@ -20,7 +20,7 @@ class GetDocumentAnalysisRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDocumentAnalysisRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDocumentAnalysisRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     if "max_results" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: GetDocumentAnalysisRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDocumentAnalysisRequest) -> dict:
+def _serialize_cbor(value: GetDocumentAnalysisRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     if "max_results" in value:

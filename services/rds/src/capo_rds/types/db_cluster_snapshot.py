@@ -89,14 +89,16 @@ class DBClusterSnapshot(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterSnapshot:
+def _deserialize_query(el: Element) -> DBClusterSnapshot:
     out: DBClusterSnapshot = {}  # type: ignore[typeddict-item]
     child_availability_zones = el.find("AvailabilityZones")
     if child_availability_zones is not None:
         import capo_rds.types.availability_zones
 
-        out["availability_zones"] = capo_rds.types.availability_zones.deserialize_query(
-            child_availability_zones
+        out["availability_zones"] = (
+            capo_rds.types.availability_zones._deserialize_query(
+                child_availability_zones
+            )
         )
     child_db_cluster_snapshot_identifier = el.find("DBClusterSnapshotIdentifier")
     if child_db_cluster_snapshot_identifier is not None:
@@ -110,7 +112,7 @@ def deserialize_query(el: Element) -> DBClusterSnapshot:
     if child_snapshot_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["snapshot_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["snapshot_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_snapshot_create_time
         )
     child_engine = el.find("Engine")
@@ -135,7 +137,7 @@ def deserialize_query(el: Element) -> DBClusterSnapshot:
     if child_cluster_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["cluster_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["cluster_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_cluster_create_time
         )
     child_master_username = el.find("MasterUsername")
@@ -163,7 +165,7 @@ def deserialize_query(el: Element) -> DBClusterSnapshot:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )
@@ -195,7 +197,7 @@ def deserialize_query(el: Element) -> DBClusterSnapshot:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     child_storage_type = el.find("StorageType")
     if child_storage_type is not None:
         out["storage_type"] = str(child_storage_type.text or "")

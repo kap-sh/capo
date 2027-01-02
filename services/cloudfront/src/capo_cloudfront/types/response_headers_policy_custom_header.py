@@ -21,7 +21,7 @@ class ResponseHeadersPolicyCustomHeader(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyCustomHeader, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -30,7 +30,7 @@ def serialize_xml(
     SubElement(el, "Override").text = "true" if value["override"] else "false"
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicyCustomHeader:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicyCustomHeader:
     out: ResponseHeadersPolicyCustomHeader = {}  # type: ignore[typeddict-item]
     child_header = el.find("Header")
     if child_header is not None:

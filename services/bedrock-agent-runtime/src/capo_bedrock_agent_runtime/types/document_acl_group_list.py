@@ -11,7 +11,7 @@ DocumentAclGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DocumentAclGroupList:
+def _deserialize_json(data: list) -> DocumentAclGroupList:
     import capo_bedrock_agent_runtime.types.document_acl_group
 
     out: DocumentAclGroupList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DocumentAclGroupList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.document_acl_group.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.document_acl_group._deserialize_json(item)
         )
     return out

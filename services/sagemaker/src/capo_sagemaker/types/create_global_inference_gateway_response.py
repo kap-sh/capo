@@ -46,7 +46,7 @@ class CreateGlobalInferenceGatewayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateGlobalInferenceGatewayResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateGlobalInferenceGatewayResponse:
     out: CreateGlobalInferenceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateGlobalInferenceGatewayResponse
         import capo_sagemaker.types.global_inference_gateway_status
 
         out["status"] = (
-            capo_sagemaker.types.global_inference_gateway_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateGlobalInferenceGatewayResponse
         import capo_sagemaker.types.global_inference_gateway_routing
 
         out["routing"] = (
-            capo_sagemaker.types.global_inference_gateway_routing.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_routing._deserialize_aws_json_1_1(
                 data["Routing"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateGlobalInferenceGatewayResponse
         import capo_sagemaker.types.global_inference_gateway_members
 
         out["gateways"] = (
-            capo_sagemaker.types.global_inference_gateway_members.deserialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_members._deserialize_aws_json_1_1(
                 data["Gateways"]
             )
         )

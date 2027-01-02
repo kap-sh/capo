@@ -20,7 +20,7 @@ class BatchUpdateExclusionWindowsError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateExclusionWindowsError:
+def _deserialize_json(data: dict) -> BatchUpdateExclusionWindowsError:
     out: BatchUpdateExclusionWindowsError = {}  # type: ignore[typeddict-item]
     if data.get("SloId") is not None:
         out["slo_id"] = data["SloId"]

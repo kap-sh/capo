@@ -10,9 +10,9 @@ ExternalIdType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExternalIdType) -> str:
+def _serialize_aws_json_1_0(value: ExternalIdType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ExternalIdType:
+def _deserialize_aws_json_1_0(data: str) -> ExternalIdType:
     return cast(ExternalIdType, data)

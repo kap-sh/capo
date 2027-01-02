@@ -23,7 +23,7 @@ class UpdateSchemaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateSchemaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateSchemaResponse:
     out: UpdateSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:
         out["schema_arn"] = data["SchemaArn"]

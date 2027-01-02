@@ -16,26 +16,26 @@ class CustomerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CustomerSummary:
+def _deserialize_aws_json_1_0(data: dict) -> CustomerSummary:
     out: CustomerSummary = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:
         import capo_partnercentral_selling.types.account_summary
 
         out["account"] = (
-            capo_partnercentral_selling.types.account_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.account_summary._deserialize_aws_json_1_0(
                 data["Account"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomerSummary) -> dict[str, Any]:
+def _redact_sensitive(value: CustomerSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account" in value:
         import capo_partnercentral_selling.types.account_summary
 
         out["account"] = (
-            capo_partnercentral_selling.types.account_summary.redact_sensitive(
+            capo_partnercentral_selling.types.account_summary._redact_sensitive(
                 value["account"]
             )
         )

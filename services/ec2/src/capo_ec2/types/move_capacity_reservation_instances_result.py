@@ -25,14 +25,14 @@ class MoveCapacityReservationInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MoveCapacityReservationInstancesResult:
+def _deserialize_ec2_query(el: Element) -> MoveCapacityReservationInstancesResult:
     out: MoveCapacityReservationInstancesResult = {}  # type: ignore[typeddict-item]
     child_source_capacity_reservation = el.find("sourceCapacityReservation")
     if child_source_capacity_reservation is not None:
         import capo_ec2.types.capacity_reservation
 
         out["source_capacity_reservation"] = (
-            capo_ec2.types.capacity_reservation.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation._deserialize_ec2_query(
                 child_source_capacity_reservation
             )
         )
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> MoveCapacityReservationInstancesResult
         import capo_ec2.types.capacity_reservation
 
         out["destination_capacity_reservation"] = (
-            capo_ec2.types.capacity_reservation.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation._deserialize_ec2_query(
                 child_destination_capacity_reservation
             )
         )

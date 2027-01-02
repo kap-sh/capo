@@ -28,6 +28,6 @@ class ListCatalogItemsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCatalogItemsInput) -> dict:
+def _serialize_json(value: ListCatalogItemsInput) -> dict:
     out: dict = {}
     return out

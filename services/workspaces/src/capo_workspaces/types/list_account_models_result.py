@@ -17,13 +17,13 @@ class ListAccountModelsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAccountModelsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListAccountModelsResult:
     out: ListAccountModelsResult = {}  # type: ignore[typeddict-item]
     if data.get("Models") is not None:
         import capo_workspaces.types.account_model_list
 
         out["models"] = (
-            capo_workspaces.types.account_model_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.account_model_list._deserialize_aws_json_1_1(
                 data["Models"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListAccountModelsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAccountModelsResult:
+def _deserialize_cbor(data: dict) -> ListAccountModelsResult:
     out: ListAccountModelsResult = {}  # type: ignore[typeddict-item]
     if data.get("Models") is not None:
         import capo_workspaces.types.account_model_list
 
-        out["models"] = capo_workspaces.types.account_model_list.deserialize_cbor(
+        out["models"] = capo_workspaces.types.account_model_list._deserialize_cbor(
             data["Models"]
         )
     else:

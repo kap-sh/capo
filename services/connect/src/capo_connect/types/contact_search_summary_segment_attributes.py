@@ -13,7 +13,7 @@ ContactSearchSummarySegmentAttributes: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactSearchSummarySegmentAttributes:
+def _deserialize_json(data: dict) -> ContactSearchSummarySegmentAttributes:
     out: ContactSearchSummarySegmentAttributes = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> ContactSearchSummarySegmentAttributes:
         import capo_connect.types.contact_search_summary_segment_attribute_value
 
         out[key] = (
-            capo_connect.types.contact_search_summary_segment_attribute_value.deserialize_json(
+            capo_connect.types.contact_search_summary_segment_attribute_value._deserialize_json(
                 value
             )
         )

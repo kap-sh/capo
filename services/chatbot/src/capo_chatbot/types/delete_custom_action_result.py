@@ -8,6 +8,6 @@ class DeleteCustomActionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCustomActionResult:
+def _deserialize_json(data: dict) -> DeleteCustomActionResult:
     out: DeleteCustomActionResult = {}  # type: ignore[typeddict-item]
     return out

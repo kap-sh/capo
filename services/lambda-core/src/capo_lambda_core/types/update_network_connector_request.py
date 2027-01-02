@@ -31,13 +31,13 @@ class UpdateNetworkConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkConnectorRequest) -> dict:
+def _serialize_json(value: UpdateNetworkConnectorRequest) -> dict:
     out: dict = {}
     if "configuration" in value:
         import capo_lambda_core.types.network_connector_configuration
 
         out["Configuration"] = (
-            capo_lambda_core.types.network_connector_configuration.serialize_json(
+            capo_lambda_core.types.network_connector_configuration._serialize_json(
                 value["configuration"]
             )
         )

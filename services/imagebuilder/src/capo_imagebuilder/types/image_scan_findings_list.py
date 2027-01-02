@@ -11,12 +11,12 @@ ImageScanFindingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ImageScanFindingsList:
+def _deserialize_json(data: list) -> ImageScanFindingsList:
     import capo_imagebuilder.types.image_scan_finding
 
     out: ImageScanFindingsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_imagebuilder.types.image_scan_finding.deserialize_json(item))
+        out.append(capo_imagebuilder.types.image_scan_finding._deserialize_json(item))
     return out

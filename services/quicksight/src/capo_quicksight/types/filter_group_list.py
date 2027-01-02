@@ -9,27 +9,29 @@ FilterGroupList: TypeAlias = list["capo_quicksight.types.filter_group.FilterGrou
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterGroupList) -> list:
+def _serialize_json(value: FilterGroupList) -> list:
     import capo_quicksight.types.filter_group
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.filter_group.serialize_json(item))
+        out.append(capo_quicksight.types.filter_group._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FilterGroupList:
+def _deserialize_json(data: list) -> FilterGroupList:
     import capo_quicksight.types.filter_group
 
     out: FilterGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.filter_group.deserialize_json(item))
+        out.append(capo_quicksight.types.filter_group._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: FilterGroupList) -> list[Any]:
+def _redact_sensitive(value: FilterGroupList) -> list[Any]:
     import capo_quicksight.types.filter_group
 
-    return [capo_quicksight.types.filter_group.redact_sensitive(item) for item in value]
+    return [
+        capo_quicksight.types.filter_group._redact_sensitive(item) for item in value
+    ]

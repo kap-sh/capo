@@ -21,13 +21,13 @@ class ListenerDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListenerDescription:
+def _deserialize_query(el: Element) -> ListenerDescription:
     out: ListenerDescription = {}  # type: ignore[typeddict-item]
     child_listener = el.find("Listener")
     if child_listener is not None:
         import capo_elastic_load_balancing.types.listener
 
-        out["listener"] = capo_elastic_load_balancing.types.listener.deserialize_query(
+        out["listener"] = capo_elastic_load_balancing.types.listener._deserialize_query(
             child_listener
         )
     child_policy_names = el.find("PolicyNames")
@@ -35,7 +35,7 @@ def deserialize_query(el: Element) -> ListenerDescription:
         import capo_elastic_load_balancing.types.policy_names
 
         out["policy_names"] = (
-            capo_elastic_load_balancing.types.policy_names.deserialize_query(
+            capo_elastic_load_balancing.types.policy_names._deserialize_query(
                 child_policy_names
             )
         )

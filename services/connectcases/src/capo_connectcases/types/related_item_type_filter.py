@@ -52,7 +52,7 @@ RelatedItemTypeFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedItemTypeFilter) -> dict:
+def _serialize_json(value: RelatedItemTypeFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RelatedItemTypeFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -61,7 +61,7 @@ def serialize_json(value: RelatedItemTypeFilter) -> dict:
         import capo_connectcases.types.contact_filter
 
         return {
-            "contact": capo_connectcases.types.contact_filter.serialize_json(
+            "contact": capo_connectcases.types.contact_filter._serialize_json(
                 value["contact"]
             )
         }
@@ -69,7 +69,7 @@ def serialize_json(value: RelatedItemTypeFilter) -> dict:
         import capo_connectcases.types.comment_filter
 
         return {
-            "comment": capo_connectcases.types.comment_filter.serialize_json(
+            "comment": capo_connectcases.types.comment_filter._serialize_json(
                 value["comment"]
             )
         }
@@ -77,17 +77,17 @@ def serialize_json(value: RelatedItemTypeFilter) -> dict:
         import capo_connectcases.types.file_filter
 
         return {
-            "file": capo_connectcases.types.file_filter.serialize_json(value["file"])
+            "file": capo_connectcases.types.file_filter._serialize_json(value["file"])
         }
     elif "sla" in value:
         import capo_connectcases.types.sla_filter
 
-        return {"sla": capo_connectcases.types.sla_filter.serialize_json(value["sla"])}
+        return {"sla": capo_connectcases.types.sla_filter._serialize_json(value["sla"])}
     elif "connectCase" in value:
         import capo_connectcases.types.connect_case_filter
 
         return {
-            "connectCase": capo_connectcases.types.connect_case_filter.serialize_json(
+            "connectCase": capo_connectcases.types.connect_case_filter._serialize_json(
                 value["connectCase"]
             )
         }
@@ -95,7 +95,7 @@ def serialize_json(value: RelatedItemTypeFilter) -> dict:
         import capo_connectcases.types.custom_filter
 
         return {
-            "custom": capo_connectcases.types.custom_filter.serialize_json(
+            "custom": capo_connectcases.types.custom_filter._serialize_json(
                 value["custom"]
             )
         }
@@ -103,10 +103,10 @@ def serialize_json(value: RelatedItemTypeFilter) -> dict:
         raise SerializationError("RelatedItemTypeFilter: no variant present")
 
 
-def redact_sensitive(value: RelatedItemTypeFilter) -> dict[str, Any]:
+def _redact_sensitive(value: RelatedItemTypeFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sla" in value:
         import capo_connectcases.types.sla_filter
 
-        out["sla"] = capo_connectcases.types.sla_filter.redact_sensitive(value["sla"])
+        out["sla"] = capo_connectcases.types.sla_filter._redact_sensitive(value["sla"])
     return out

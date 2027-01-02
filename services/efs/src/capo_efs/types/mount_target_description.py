@@ -53,7 +53,7 @@ class MountTargetDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MountTargetDescription:
+def _deserialize_json(data: dict) -> MountTargetDescription:
     out: MountTargetDescription = {}  # type: ignore[typeddict-item]
     if data.get("OwnerId") is not None:
         out["owner_id"] = data["OwnerId"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> MountTargetDescription:
     if data.get("LifeCycleState") is not None:
         import capo_efs.types.life_cycle_state
 
-        out["life_cycle_state"] = capo_efs.types.life_cycle_state.deserialize_json(
+        out["life_cycle_state"] = capo_efs.types.life_cycle_state._deserialize_json(
             data["LifeCycleState"]
         )
     else:

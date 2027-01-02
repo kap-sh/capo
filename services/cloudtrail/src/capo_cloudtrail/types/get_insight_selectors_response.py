@@ -28,7 +28,7 @@ class GetInsightSelectorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetInsightSelectorsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetInsightSelectorsResponse:
     out: GetInsightSelectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrailARN") is not None:
         out["trail_arn"] = data["TrailARN"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetInsightSelectorsResponse:
         import capo_cloudtrail.types.insight_selectors
 
         out["insight_selectors"] = (
-            capo_cloudtrail.types.insight_selectors.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.insight_selectors._deserialize_aws_json_1_1(
                 data["InsightSelectors"]
             )
         )

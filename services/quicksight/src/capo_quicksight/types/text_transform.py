@@ -6,9 +6,9 @@ TextTransform: TypeAlias = Literal["CAPITALIZE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextTransform) -> str:
+def _serialize_json(value: TextTransform) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TextTransform:
+def _deserialize_json(data: str) -> TextTransform:
     return cast(TextTransform, data)

@@ -17,7 +17,7 @@ class DeleteAppAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAppAssessmentRequest) -> dict:
+def _serialize_json(value: DeleteAppAssessmentRequest) -> dict:
     out: dict = {}
     out["assessmentArn"] = value["assessment_arn"]
     if "client_token" in value:

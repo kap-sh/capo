@@ -20,9 +20,9 @@ AssessmentRunState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentRunState) -> str:
+def _serialize_aws_json_1_1(value: AssessmentRunState) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AssessmentRunState:
+def _deserialize_aws_json_1_1(data: str) -> AssessmentRunState:
     return cast(AssessmentRunState, data)

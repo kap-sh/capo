@@ -9,14 +9,14 @@ class SessionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionConfiguration) -> dict:
+def _serialize_json(value: SessionConfiguration) -> dict:
     out: dict = {}
     if "session_timeout_in_seconds" in value:
         out["sessionTimeoutInSeconds"] = value["session_timeout_in_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> SessionConfiguration:
+def _deserialize_json(data: dict) -> SessionConfiguration:
     out: SessionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sessionTimeoutInSeconds") is not None:
         out["session_timeout_in_seconds"] = data["sessionTimeoutInSeconds"]

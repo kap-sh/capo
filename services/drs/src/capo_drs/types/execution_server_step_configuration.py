@@ -16,13 +16,13 @@ class ExecutionServerStepConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionServerStepConfiguration:
+def _deserialize_json(data: dict) -> ExecutionServerStepConfiguration:
     out: ExecutionServerStepConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("servers") is not None:
         import capo_drs.types.recovery_plan_execution_servers
 
         out["servers"] = (
-            capo_drs.types.recovery_plan_execution_servers.deserialize_json(
+            capo_drs.types.recovery_plan_execution_servers._deserialize_json(
                 data["servers"]
             )
         )

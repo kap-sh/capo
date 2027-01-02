@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_simpledbv2.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_simpledbv2.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "NoSuchExportException":
-            raise capo_simpledbv2.errors.no_such_export_exception.NoSuchExportException.from_json(
+            raise capo_simpledbv2.errors.no_such_export_exception.NoSuchExportException._from_json(
                 data, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_simpledbv2.types.get_export_response.GetExportResponse:
     out: capo_simpledbv2.types.get_export_response.GetExportResponse = (
-        capo_simpledbv2.types.get_export_response.deserialize_json(
+        capo_simpledbv2.types.get_export_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_simpledbv2.types.get_export_response.GetExportResponse:
     out: capo_simpledbv2.types.get_export_response.GetExportResponse = (
-        capo_simpledbv2.types.get_export_response.deserialize_json(
+        capo_simpledbv2.types.get_export_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -111,7 +111,8 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_simpledbv2.types.get_export_request.serialize_json(input_), allow_nan=False
+        capo_simpledbv2.types.get_export_request._serialize_json(input_),
+        allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

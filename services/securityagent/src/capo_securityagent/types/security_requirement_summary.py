@@ -25,7 +25,7 @@ class SecurityRequirementSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SecurityRequirementSummary:
+def _deserialize_json(data: dict) -> SecurityRequirementSummary:
     out: SecurityRequirementSummary = {}  # type: ignore[typeddict-item]
     if data.get("packId") is not None:
         out["pack_id"] = data["packId"]

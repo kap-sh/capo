@@ -24,7 +24,7 @@ class GetSnapshotBlockResponse(TypedDict, closed=True):
     """<p>The algorithm used to generate the checksum for the block, such as SHA256.</p>"""
 
 
-def redact_sensitive(value: GetSnapshotBlockResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSnapshotBlockResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "block_data" in value:
         out["block_data"] = "*** Sensitive Data Redacted ***"

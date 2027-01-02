@@ -54,7 +54,7 @@ class AwsApiGatewayV2StageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiGatewayV2StageDetails) -> dict:
+def _serialize_json(value: AwsApiGatewayV2StageDetails) -> dict:
     out: dict = {}
     if "client_certificate_id" in value:
         out["ClientCertificateId"] = value["client_certificate_id"]
@@ -66,7 +66,7 @@ def serialize_json(value: AwsApiGatewayV2StageDetails) -> dict:
         import capo_securityhub.types.aws_api_gateway_v2_route_settings
 
         out["DefaultRouteSettings"] = (
-            capo_securityhub.types.aws_api_gateway_v2_route_settings.serialize_json(
+            capo_securityhub.types.aws_api_gateway_v2_route_settings._serialize_json(
                 value["default_route_settings"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: AwsApiGatewayV2StageDetails) -> dict:
         import capo_securityhub.types.aws_api_gateway_v2_route_settings
 
         out["RouteSettings"] = (
-            capo_securityhub.types.aws_api_gateway_v2_route_settings.serialize_json(
+            capo_securityhub.types.aws_api_gateway_v2_route_settings._serialize_json(
                 value["route_settings"]
             )
         )
@@ -87,14 +87,14 @@ def serialize_json(value: AwsApiGatewayV2StageDetails) -> dict:
     if "stage_variables" in value:
         import capo_securityhub.types.field_map
 
-        out["StageVariables"] = capo_securityhub.types.field_map.serialize_json(
+        out["StageVariables"] = capo_securityhub.types.field_map._serialize_json(
             value["stage_variables"]
         )
     if "access_log_settings" in value:
         import capo_securityhub.types.aws_api_gateway_access_log_settings
 
         out["AccessLogSettings"] = (
-            capo_securityhub.types.aws_api_gateway_access_log_settings.serialize_json(
+            capo_securityhub.types.aws_api_gateway_access_log_settings._serialize_json(
                 value["access_log_settings"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: AwsApiGatewayV2StageDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsApiGatewayV2StageDetails:
+def _deserialize_json(data: dict) -> AwsApiGatewayV2StageDetails:
     out: AwsApiGatewayV2StageDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClientCertificateId") is not None:
         out["client_certificate_id"] = data["ClientCertificateId"]
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> AwsApiGatewayV2StageDetails:
         import capo_securityhub.types.aws_api_gateway_v2_route_settings
 
         out["default_route_settings"] = (
-            capo_securityhub.types.aws_api_gateway_v2_route_settings.deserialize_json(
+            capo_securityhub.types.aws_api_gateway_v2_route_settings._deserialize_json(
                 data["DefaultRouteSettings"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> AwsApiGatewayV2StageDetails:
         import capo_securityhub.types.aws_api_gateway_v2_route_settings
 
         out["route_settings"] = (
-            capo_securityhub.types.aws_api_gateway_v2_route_settings.deserialize_json(
+            capo_securityhub.types.aws_api_gateway_v2_route_settings._deserialize_json(
                 data["RouteSettings"]
             )
         )
@@ -140,14 +140,14 @@ def deserialize_json(data: dict) -> AwsApiGatewayV2StageDetails:
     if data.get("StageVariables") is not None:
         import capo_securityhub.types.field_map
 
-        out["stage_variables"] = capo_securityhub.types.field_map.deserialize_json(
+        out["stage_variables"] = capo_securityhub.types.field_map._deserialize_json(
             data["StageVariables"]
         )
     if data.get("AccessLogSettings") is not None:
         import capo_securityhub.types.aws_api_gateway_access_log_settings
 
         out["access_log_settings"] = (
-            capo_securityhub.types.aws_api_gateway_access_log_settings.deserialize_json(
+            capo_securityhub.types.aws_api_gateway_access_log_settings._deserialize_json(
                 data["AccessLogSettings"]
             )
         )

@@ -17,7 +17,7 @@ class TaskTemplateInfoV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskTemplateInfoV2:
+def _deserialize_json(data: dict) -> TaskTemplateInfoV2:
     out: TaskTemplateInfoV2 = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

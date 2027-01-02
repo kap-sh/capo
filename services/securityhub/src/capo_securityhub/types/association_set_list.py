@@ -11,16 +11,16 @@ AssociationSetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationSetList) -> list:
+def _serialize_json(value: AssociationSetList) -> list:
     import capo_securityhub.types.association_set_details
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.association_set_details.serialize_json(item))
+        out.append(capo_securityhub.types.association_set_details._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AssociationSetList:
+def _deserialize_json(data: list) -> AssociationSetList:
     import capo_securityhub.types.association_set_details
 
     out: AssociationSetList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> AssociationSetList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.association_set_details.deserialize_json(item)
+            capo_securityhub.types.association_set_details._deserialize_json(item)
         )
     return out

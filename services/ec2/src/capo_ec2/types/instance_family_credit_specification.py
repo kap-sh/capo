@@ -21,14 +21,14 @@ class InstanceFamilyCreditSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceFamilyCreditSpecification:
+def _deserialize_ec2_query(el: Element) -> InstanceFamilyCreditSpecification:
     out: InstanceFamilyCreditSpecification = {}  # type: ignore[typeddict-item]
     child_instance_family = el.find("instanceFamily")
     if child_instance_family is not None:
         import capo_ec2.types.unlimited_supported_instance_family
 
         out["instance_family"] = (
-            capo_ec2.types.unlimited_supported_instance_family.deserialize_ec2_query(
+            capo_ec2.types.unlimited_supported_instance_family._deserialize_ec2_query(
                 child_instance_family
             )
         )

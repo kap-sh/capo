@@ -46,31 +46,31 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DependentServiceAccessDenied":
-            raise capo_redshift.errors.dependent_service_access_denied_fault.DependentServiceAccessDeniedFault.from_query(
+            raise capo_redshift.errors.dependent_service_access_denied_fault.DependentServiceAccessDeniedFault._from_query(
                 error_el, message, response=response
             )
         case "DependentServiceUnavailableFault":
-            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault.from_query(
+            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidTagFault":
-            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault.from_query(
+            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault._from_query(
                 error_el, message, response=response
             )
         case "RedshiftIdcApplicationAlreadyExists":
-            raise capo_redshift.errors.redshift_idc_application_already_exists_fault.RedshiftIdcApplicationAlreadyExistsFault.from_query(
+            raise capo_redshift.errors.redshift_idc_application_already_exists_fault.RedshiftIdcApplicationAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "RedshiftIdcApplicationQuotaExceeded":
-            raise capo_redshift.errors.redshift_idc_application_quota_exceeded_fault.RedshiftIdcApplicationQuotaExceededFault.from_query(
+            raise capo_redshift.errors.redshift_idc_application_quota_exceeded_fault.RedshiftIdcApplicationQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "TagLimitExceededFault":
-            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault.from_query(
+            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -82,7 +82,7 @@ def handle_response(
 ) -> capo_redshift.types.create_redshift_idc_application_result.CreateRedshiftIdcApplicationResult:
     root = fromstring(response.read())
     result = root.find("CreateRedshiftIdcApplicationResult")
-    out: capo_redshift.types.create_redshift_idc_application_result.CreateRedshiftIdcApplicationResult = capo_redshift.types.create_redshift_idc_application_result.deserialize_query(
+    out: capo_redshift.types.create_redshift_idc_application_result.CreateRedshiftIdcApplicationResult = capo_redshift.types.create_redshift_idc_application_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -93,7 +93,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.create_redshift_idc_application_result.CreateRedshiftIdcApplicationResult:
     root = fromstring(await response.aread())
     result = root.find("CreateRedshiftIdcApplicationResult")
-    out: capo_redshift.types.create_redshift_idc_application_result.CreateRedshiftIdcApplicationResult = capo_redshift.types.create_redshift_idc_application_result.deserialize_query(
+    out: capo_redshift.types.create_redshift_idc_application_result.CreateRedshiftIdcApplicationResult = capo_redshift.types.create_redshift_idc_application_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -145,7 +145,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateRedshiftIdcApplication"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.create_redshift_idc_application_message.serialize_query(
+    capo_redshift.types.create_redshift_idc_application_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

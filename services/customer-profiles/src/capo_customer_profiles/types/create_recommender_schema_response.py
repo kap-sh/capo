@@ -33,7 +33,7 @@ class CreateRecommenderSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRecommenderSchemaResponse:
+def _deserialize_json(data: dict) -> CreateRecommenderSchemaResponse:
     out: CreateRecommenderSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("RecommenderSchemaArn") is not None:
         out["recommender_schema_arn"] = data["RecommenderSchemaArn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CreateRecommenderSchemaResponse:
         import capo_customer_profiles.types.recommender_schema_fields
 
         out["fields"] = (
-            capo_customer_profiles.types.recommender_schema_fields.deserialize_json(
+            capo_customer_profiles.types.recommender_schema_fields._deserialize_json(
                 data["Fields"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CreateRecommenderSchemaResponse:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> CreateRecommenderSchemaResponse:
         import capo_customer_profiles.types.recommender_schema_status
 
         out["status"] = (
-            capo_customer_profiles.types.recommender_schema_status.deserialize_json(
+            capo_customer_profiles.types.recommender_schema_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> CreateRecommenderSchemaResponse:
     if data.get("Tags") is not None:
         import capo_customer_profiles.types.tag_map
 
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
+        out["tags"] = capo_customer_profiles.types.tag_map._deserialize_json(
             data["Tags"]
         )
     return out

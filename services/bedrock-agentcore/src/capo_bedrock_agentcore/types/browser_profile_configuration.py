@@ -16,13 +16,13 @@ class BrowserProfileConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserProfileConfiguration) -> dict:
+def _serialize_json(value: BrowserProfileConfiguration) -> dict:
     out: dict = {}
     out["profileIdentifier"] = value["profile_identifier"]
     return out
 
 
-def deserialize_json(data: dict) -> BrowserProfileConfiguration:
+def _deserialize_json(data: dict) -> BrowserProfileConfiguration:
     out: BrowserProfileConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("profileIdentifier") is not None:
         out["profile_identifier"] = data["profileIdentifier"]

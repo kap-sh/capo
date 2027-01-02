@@ -10,5 +10,5 @@ AuthDecision: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AuthDecision:
+def _deserialize_json(data: str) -> AuthDecision:
     return cast(AuthDecision, data)

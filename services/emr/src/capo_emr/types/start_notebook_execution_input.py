@@ -57,7 +57,7 @@ class StartNotebookExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartNotebookExecutionInput) -> dict:
+def _serialize_aws_json_1_1(value: StartNotebookExecutionInput) -> dict:
     out: dict = {}
     if "editor_id" in value:
         out["EditorId"] = value["editor_id"]
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: StartNotebookExecutionInput) -> dict:
         import capo_emr.types.execution_engine_config
 
         out["ExecutionEngine"] = (
-            capo_emr.types.execution_engine_config.serialize_aws_json_1_1(
+            capo_emr.types.execution_engine_config._serialize_aws_json_1_1(
                 value["execution_engine"]
             )
         )
@@ -84,12 +84,12 @@ def serialize_aws_json_1_1(value: StartNotebookExecutionInput) -> dict:
     if "tags" in value:
         import capo_emr.types.tag_list
 
-        out["Tags"] = capo_emr.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_emr.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "notebook_s3_location" in value:
         import capo_emr.types.notebook_s3_location_from_input
 
         out["NotebookS3Location"] = (
-            capo_emr.types.notebook_s3_location_from_input.serialize_aws_json_1_1(
+            capo_emr.types.notebook_s3_location_from_input._serialize_aws_json_1_1(
                 value["notebook_s3_location"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: StartNotebookExecutionInput) -> dict:
         import capo_emr.types.output_notebook_s3_location_from_input
 
         out["OutputNotebookS3Location"] = (
-            capo_emr.types.output_notebook_s3_location_from_input.serialize_aws_json_1_1(
+            capo_emr.types.output_notebook_s3_location_from_input._serialize_aws_json_1_1(
                 value["output_notebook_s3_location"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_aws_json_1_1(value: StartNotebookExecutionInput) -> dict:
         import capo_emr.types.output_notebook_format
 
         out["OutputNotebookFormat"] = (
-            capo_emr.types.output_notebook_format.serialize_aws_json_1_1(
+            capo_emr.types.output_notebook_format._serialize_aws_json_1_1(
                 value["output_notebook_format"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: StartNotebookExecutionInput) -> dict:
         import capo_emr.types.environment_variables_map
 
         out["EnvironmentVariables"] = (
-            capo_emr.types.environment_variables_map.serialize_aws_json_1_1(
+            capo_emr.types.environment_variables_map._serialize_aws_json_1_1(
                 value["environment_variables"]
             )
         )

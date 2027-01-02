@@ -33,6 +33,6 @@ class ListRepositoryAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRepositoryAssociationsRequest) -> dict:
+def _serialize_json(value: ListRepositoryAssociationsRequest) -> dict:
     out: dict = {}
     return out

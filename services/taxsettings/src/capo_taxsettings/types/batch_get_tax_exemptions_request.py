@@ -14,11 +14,11 @@ class BatchGetTaxExemptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetTaxExemptionsRequest) -> dict:
+def _serialize_json(value: BatchGetTaxExemptionsRequest) -> dict:
     out: dict = {}
     import capo_taxsettings.types.account_ids
 
-    out["accountIds"] = capo_taxsettings.types.account_ids.serialize_json(
+    out["accountIds"] = capo_taxsettings.types.account_ids._serialize_json(
         value["account_ids"]
     )
     return out

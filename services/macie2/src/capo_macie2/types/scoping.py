@@ -16,35 +16,35 @@ class Scoping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scoping) -> dict:
+def _serialize_json(value: Scoping) -> dict:
     out: dict = {}
     if "excludes" in value:
         import capo_macie2.types.job_scoping_block
 
-        out["excludes"] = capo_macie2.types.job_scoping_block.serialize_json(
+        out["excludes"] = capo_macie2.types.job_scoping_block._serialize_json(
             value["excludes"]
         )
     if "includes" in value:
         import capo_macie2.types.job_scoping_block
 
-        out["includes"] = capo_macie2.types.job_scoping_block.serialize_json(
+        out["includes"] = capo_macie2.types.job_scoping_block._serialize_json(
             value["includes"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Scoping:
+def _deserialize_json(data: dict) -> Scoping:
     out: Scoping = {}  # type: ignore[typeddict-item]
     if data.get("excludes") is not None:
         import capo_macie2.types.job_scoping_block
 
-        out["excludes"] = capo_macie2.types.job_scoping_block.deserialize_json(
+        out["excludes"] = capo_macie2.types.job_scoping_block._deserialize_json(
             data["excludes"]
         )
     if data.get("includes") is not None:
         import capo_macie2.types.job_scoping_block
 
-        out["includes"] = capo_macie2.types.job_scoping_block.deserialize_json(
+        out["includes"] = capo_macie2.types.job_scoping_block._deserialize_json(
             data["includes"]
         )
     return out

@@ -26,13 +26,13 @@ class DocumentAclCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentAclCondition:
+def _deserialize_json(data: dict) -> DocumentAclCondition:
     out: DocumentAclCondition = {}  # type: ignore[typeddict-item]
     if data.get("conditionOperator") is not None:
         import capo_bedrock_agent_runtime.types.document_acl_member_relation
 
         out["condition_operator"] = (
-            capo_bedrock_agent_runtime.types.document_acl_member_relation.deserialize_json(
+            capo_bedrock_agent_runtime.types.document_acl_member_relation._deserialize_json(
                 data["conditionOperator"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> DocumentAclCondition:
         import capo_bedrock_agent_runtime.types.document_acl_user_list
 
         out["users"] = (
-            capo_bedrock_agent_runtime.types.document_acl_user_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.document_acl_user_list._deserialize_json(
                 data["users"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> DocumentAclCondition:
         import capo_bedrock_agent_runtime.types.document_acl_group_list
 
         out["groups"] = (
-            capo_bedrock_agent_runtime.types.document_acl_group_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.document_acl_group_list._deserialize_json(
                 data["groups"]
             )
         )

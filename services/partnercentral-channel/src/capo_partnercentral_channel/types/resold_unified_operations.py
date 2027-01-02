@@ -21,12 +21,14 @@ class ResoldUnifiedOperations(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResoldUnifiedOperations) -> dict:
+def _serialize_aws_json_1_0(value: ResoldUnifiedOperations) -> dict:
     out: dict = {}
     import capo_partnercentral_channel.types.coverage
 
-    out["coverage"] = capo_partnercentral_channel.types.coverage.serialize_aws_json_1_0(
-        value["coverage"]
+    out["coverage"] = (
+        capo_partnercentral_channel.types.coverage._serialize_aws_json_1_0(
+            value["coverage"]
+        )
     )
     out["tamLocation"] = value["tam_location"]
     if "charge_account_id" in value:

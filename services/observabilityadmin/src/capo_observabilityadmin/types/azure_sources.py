@@ -11,16 +11,16 @@ AzureSources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureSources) -> list:
+def _serialize_json(value: AzureSources) -> list:
     import capo_observabilityadmin.types.azure_scope_item
 
     out: list = []
     for item in value:
-        out.append(capo_observabilityadmin.types.azure_scope_item.serialize_json(item))
+        out.append(capo_observabilityadmin.types.azure_scope_item._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AzureSources:
+def _deserialize_json(data: list) -> AzureSources:
     import capo_observabilityadmin.types.azure_scope_item
 
     out: AzureSources = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> AzureSources:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.azure_scope_item.deserialize_json(item)
+            capo_observabilityadmin.types.azure_scope_item._deserialize_json(item)
         )
     return out

@@ -17,13 +17,13 @@ class ListPublicKeysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPublicKeysResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListPublicKeysResponse:
     out: ListPublicKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("PublicKeyList") is not None:
         import capo_cloudtrail.types.public_key_list
 
         out["public_key_list"] = (
-            capo_cloudtrail.types.public_key_list.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.public_key_list._deserialize_aws_json_1_1(
                 data["PublicKeyList"]
             )
         )

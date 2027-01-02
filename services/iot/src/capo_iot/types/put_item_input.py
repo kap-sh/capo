@@ -14,13 +14,13 @@ class PutItemInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutItemInput) -> dict:
+def _serialize_json(value: PutItemInput) -> dict:
     out: dict = {}
     out["tableName"] = value["table_name"]
     return out
 
 
-def deserialize_json(data: dict) -> PutItemInput:
+def _deserialize_json(data: dict) -> PutItemInput:
     out: PutItemInput = {}  # type: ignore[typeddict-item]
     if data.get("tableName") is not None:
         out["table_name"] = data["tableName"]

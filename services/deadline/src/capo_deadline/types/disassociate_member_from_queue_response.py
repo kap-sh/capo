@@ -8,6 +8,6 @@ class DisassociateMemberFromQueueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateMemberFromQueueResponse:
+def _deserialize_json(data: dict) -> DisassociateMemberFromQueueResponse:
     out: DisassociateMemberFromQueueResponse = {}  # type: ignore[typeddict-item]
     return out

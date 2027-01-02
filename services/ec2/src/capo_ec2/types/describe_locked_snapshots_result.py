@@ -21,14 +21,14 @@ class DescribeLockedSnapshotsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeLockedSnapshotsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeLockedSnapshotsResult:
     out: DescribeLockedSnapshotsResult = {}  # type: ignore[typeddict-item]
     child_snapshots = el.find("snapshotSet")
     if child_snapshots is not None:
         import capo_ec2.types.locked_snapshots_info_list
 
         out["snapshots"] = (
-            capo_ec2.types.locked_snapshots_info_list.deserialize_ec2_query(
+            capo_ec2.types.locked_snapshots_info_list._deserialize_ec2_query(
                 child_snapshots
             )
         )

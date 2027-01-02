@@ -20,7 +20,7 @@ class NumberAttributeConstraintsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NumberAttributeConstraintsType) -> dict:
+def _serialize_aws_json_1_1(value: NumberAttributeConstraintsType) -> dict:
     out: dict = {}
     if "min_value" in value:
         out["MinValue"] = value["min_value"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: NumberAttributeConstraintsType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NumberAttributeConstraintsType:
+def _deserialize_aws_json_1_1(data: dict) -> NumberAttributeConstraintsType:
     out: NumberAttributeConstraintsType = {}  # type: ignore[typeddict-item]
     if data.get("MinValue") is not None:
         out["min_value"] = data["MinValue"]

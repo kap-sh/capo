@@ -35,13 +35,13 @@ class SourceCodeType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceCodeType) -> dict:
+def _serialize_json(value: SourceCodeType) -> dict:
     out: dict = {}
     if "commit_diff" in value:
         import capo_codeguru_reviewer.types.commit_diff_source_code_type
 
         out["CommitDiff"] = (
-            capo_codeguru_reviewer.types.commit_diff_source_code_type.serialize_json(
+            capo_codeguru_reviewer.types.commit_diff_source_code_type._serialize_json(
                 value["commit_diff"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: SourceCodeType) -> dict:
         import capo_codeguru_reviewer.types.repository_head_source_code_type
 
         out["RepositoryHead"] = (
-            capo_codeguru_reviewer.types.repository_head_source_code_type.serialize_json(
+            capo_codeguru_reviewer.types.repository_head_source_code_type._serialize_json(
                 value["repository_head"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: SourceCodeType) -> dict:
         import capo_codeguru_reviewer.types.branch_diff_source_code_type
 
         out["BranchDiff"] = (
-            capo_codeguru_reviewer.types.branch_diff_source_code_type.serialize_json(
+            capo_codeguru_reviewer.types.branch_diff_source_code_type._serialize_json(
                 value["branch_diff"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: SourceCodeType) -> dict:
         import capo_codeguru_reviewer.types.s3_bucket_repository
 
         out["S3BucketRepository"] = (
-            capo_codeguru_reviewer.types.s3_bucket_repository.serialize_json(
+            capo_codeguru_reviewer.types.s3_bucket_repository._serialize_json(
                 value["s3_bucket_repository"]
             )
         )
@@ -73,20 +73,20 @@ def serialize_json(value: SourceCodeType) -> dict:
         import capo_codeguru_reviewer.types.request_metadata
 
         out["RequestMetadata"] = (
-            capo_codeguru_reviewer.types.request_metadata.serialize_json(
+            capo_codeguru_reviewer.types.request_metadata._serialize_json(
                 value["request_metadata"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SourceCodeType:
+def _deserialize_json(data: dict) -> SourceCodeType:
     out: SourceCodeType = {}  # type: ignore[typeddict-item]
     if data.get("CommitDiff") is not None:
         import capo_codeguru_reviewer.types.commit_diff_source_code_type
 
         out["commit_diff"] = (
-            capo_codeguru_reviewer.types.commit_diff_source_code_type.deserialize_json(
+            capo_codeguru_reviewer.types.commit_diff_source_code_type._deserialize_json(
                 data["CommitDiff"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> SourceCodeType:
         import capo_codeguru_reviewer.types.repository_head_source_code_type
 
         out["repository_head"] = (
-            capo_codeguru_reviewer.types.repository_head_source_code_type.deserialize_json(
+            capo_codeguru_reviewer.types.repository_head_source_code_type._deserialize_json(
                 data["RepositoryHead"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> SourceCodeType:
         import capo_codeguru_reviewer.types.branch_diff_source_code_type
 
         out["branch_diff"] = (
-            capo_codeguru_reviewer.types.branch_diff_source_code_type.deserialize_json(
+            capo_codeguru_reviewer.types.branch_diff_source_code_type._deserialize_json(
                 data["BranchDiff"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> SourceCodeType:
         import capo_codeguru_reviewer.types.s3_bucket_repository
 
         out["s3_bucket_repository"] = (
-            capo_codeguru_reviewer.types.s3_bucket_repository.deserialize_json(
+            capo_codeguru_reviewer.types.s3_bucket_repository._deserialize_json(
                 data["S3BucketRepository"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> SourceCodeType:
         import capo_codeguru_reviewer.types.request_metadata
 
         out["request_metadata"] = (
-            capo_codeguru_reviewer.types.request_metadata.deserialize_json(
+            capo_codeguru_reviewer.types.request_metadata._deserialize_json(
                 data["RequestMetadata"]
             )
         )

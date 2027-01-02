@@ -32,7 +32,7 @@ class ExperimentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExperimentSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ExperimentSummary:
     out: ExperimentSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExperimentArn") is not None:
         out["experiment_arn"] = data["ExperimentArn"]
@@ -44,21 +44,21 @@ def deserialize_aws_json_1_1(data: dict) -> ExperimentSummary:
         import capo_sagemaker.types.experiment_source
 
         out["experiment_source"] = (
-            capo_sagemaker.types.experiment_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.experiment_source._deserialize_aws_json_1_1(
                 data["ExperimentSource"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

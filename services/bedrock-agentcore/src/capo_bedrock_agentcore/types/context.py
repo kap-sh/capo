@@ -19,7 +19,7 @@ Context: TypeAlias = ContextSpanContextMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Context) -> dict:
+def _serialize_json(value: Context) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Context: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: Context) -> dict:
         import capo_bedrock_agentcore.types.span_context
 
         return {
-            "spanContext": capo_bedrock_agentcore.types.span_context.serialize_json(
+            "spanContext": capo_bedrock_agentcore.types.span_context._serialize_json(
                 value["spanContext"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: Context) -> dict:
         raise SerializationError("Context: no variant present")
 
 
-def deserialize_json(data: dict) -> Context:
+def _deserialize_json(data: dict) -> Context:
     if data.get("spanContext") is not None:
         import capo_bedrock_agentcore.types.span_context
 
         return {
-            "spanContext": capo_bedrock_agentcore.types.span_context.deserialize_json(
+            "spanContext": capo_bedrock_agentcore.types.span_context._deserialize_json(
                 data["spanContext"]
             )
         }

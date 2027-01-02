@@ -20,7 +20,7 @@ class DuplicateRequest_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DuplicateRequest_:
+def _deserialize_aws_json_1_1(data: dict) -> DuplicateRequest_:
     out: DuplicateRequest_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> DuplicateRequest_:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DuplicateRequest_:
+def _deserialize_cbor(data: dict) -> DuplicateRequest_:
     out: DuplicateRequest_ = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -62,13 +62,13 @@ class DuplicateRequest(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "DuplicateRequest":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "DuplicateRequest":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

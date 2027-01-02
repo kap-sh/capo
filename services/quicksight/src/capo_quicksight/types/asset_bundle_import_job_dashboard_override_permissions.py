@@ -24,12 +24,12 @@ class AssetBundleImportJobDashboardOverridePermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobDashboardOverridePermissions) -> dict:
+def _serialize_json(value: AssetBundleImportJobDashboardOverridePermissions) -> dict:
     out: dict = {}
     import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
     out["DashboardIds"] = (
-        capo_quicksight.types.asset_bundle_restrictive_resource_id_list.serialize_json(
+        capo_quicksight.types.asset_bundle_restrictive_resource_id_list._serialize_json(
             value["dashboard_ids"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: AssetBundleImportJobDashboardOverridePermissions) -> d
         import capo_quicksight.types.asset_bundle_resource_permissions
 
         out["Permissions"] = (
-            capo_quicksight.types.asset_bundle_resource_permissions.serialize_json(
+            capo_quicksight.types.asset_bundle_resource_permissions._serialize_json(
                 value["permissions"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: AssetBundleImportJobDashboardOverridePermissions) -> d
         import capo_quicksight.types.asset_bundle_resource_link_sharing_configuration
 
         out["LinkSharingConfiguration"] = (
-            capo_quicksight.types.asset_bundle_resource_link_sharing_configuration.serialize_json(
+            capo_quicksight.types.asset_bundle_resource_link_sharing_configuration._serialize_json(
                 value["link_sharing_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobDashboardOverridePermissions:
+def _deserialize_json(data: dict) -> AssetBundleImportJobDashboardOverridePermissions:
     out: AssetBundleImportJobDashboardOverridePermissions = {}  # type: ignore[typeddict-item]
     if data.get("DashboardIds") is not None:
         import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
         out["dashboard_ids"] = (
-            capo_quicksight.types.asset_bundle_restrictive_resource_id_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_restrictive_resource_id_list._deserialize_json(
                 data["DashboardIds"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobDashboardOverridePermiss
         import capo_quicksight.types.asset_bundle_resource_permissions
 
         out["permissions"] = (
-            capo_quicksight.types.asset_bundle_resource_permissions.deserialize_json(
+            capo_quicksight.types.asset_bundle_resource_permissions._deserialize_json(
                 data["Permissions"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobDashboardOverridePermiss
         import capo_quicksight.types.asset_bundle_resource_link_sharing_configuration
 
         out["link_sharing_configuration"] = (
-            capo_quicksight.types.asset_bundle_resource_link_sharing_configuration.deserialize_json(
+            capo_quicksight.types.asset_bundle_resource_link_sharing_configuration._deserialize_json(
                 data["LinkSharingConfiguration"]
             )
         )

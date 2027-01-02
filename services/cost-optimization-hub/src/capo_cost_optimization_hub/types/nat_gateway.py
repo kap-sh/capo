@@ -20,13 +20,13 @@ class NatGateway(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> NatGateway:
+def _deserialize_aws_json_1_0(data: dict) -> NatGateway:
     out: NatGateway = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_cost_optimization_hub.types.nat_gateway_configuration
 
         out["configuration"] = (
-            capo_cost_optimization_hub.types.nat_gateway_configuration.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.nat_gateway_configuration._deserialize_aws_json_1_0(
                 data["configuration"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> NatGateway:
         import capo_cost_optimization_hub.types.resource_cost_calculation
 
         out["cost_calculation"] = (
-            capo_cost_optimization_hub.types.resource_cost_calculation.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.resource_cost_calculation._deserialize_aws_json_1_0(
                 data["costCalculation"]
             )
         )

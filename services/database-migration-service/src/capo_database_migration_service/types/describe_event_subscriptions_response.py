@@ -19,7 +19,7 @@ class DescribeEventSubscriptionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventSubscriptionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEventSubscriptionsResponse:
     out: DescribeEventSubscriptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventSubscriptionsResponse:
         import capo_database_migration_service.types.event_subscriptions_list
 
         out["event_subscriptions_list"] = (
-            capo_database_migration_service.types.event_subscriptions_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.event_subscriptions_list._deserialize_aws_json_1_1(
                 data["EventSubscriptionsList"]
             )
         )

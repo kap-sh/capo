@@ -10,9 +10,9 @@ AutoDeploymentMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoDeploymentMode) -> str:
+def _serialize_json(value: AutoDeploymentMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoDeploymentMode:
+def _deserialize_json(data: str) -> AutoDeploymentMode:
     return cast(AutoDeploymentMode, data)

@@ -35,7 +35,7 @@ class CreateAIAgentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAIAgentRequest) -> dict:
+def _serialize_json(value: CreateAIAgentRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -43,26 +43,26 @@ def serialize_json(value: CreateAIAgentRequest) -> dict:
     out["type"] = value["type"]
     import capo_qconnect.types.ai_agent_configuration
 
-    out["configuration"] = capo_qconnect.types.ai_agent_configuration.serialize_json(
+    out["configuration"] = capo_qconnect.types.ai_agent_configuration._serialize_json(
         value["configuration"]
     )
     out["visibilityStatus"] = value["visibility_status"]
     if "tags" in value:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qconnect.types.tags._serialize_json(value["tags"])
     if "description" in value:
         out["description"] = value["description"]
     return out
 
 
-def redact_sensitive(value: CreateAIAgentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAIAgentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_qconnect.types.ai_agent_configuration
 
         out["configuration"] = (
-            capo_qconnect.types.ai_agent_configuration.redact_sensitive(
+            capo_qconnect.types.ai_agent_configuration._redact_sensitive(
                 value["configuration"]
             )
         )

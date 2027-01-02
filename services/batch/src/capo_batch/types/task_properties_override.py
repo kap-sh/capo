@@ -16,13 +16,13 @@ class TaskPropertiesOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskPropertiesOverride) -> dict:
+def _serialize_json(value: TaskPropertiesOverride) -> dict:
     out: dict = {}
     if "containers" in value:
         import capo_batch.types.list_task_container_overrides
 
         out["containers"] = (
-            capo_batch.types.list_task_container_overrides.serialize_json(
+            capo_batch.types.list_task_container_overrides._serialize_json(
                 value["containers"]
             )
         )

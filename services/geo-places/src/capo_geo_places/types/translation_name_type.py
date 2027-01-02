@@ -13,5 +13,5 @@ TranslationNameType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TranslationNameType:
+def _deserialize_json(data: str) -> TranslationNameType:
     return cast(TranslationNameType, data)

@@ -22,7 +22,7 @@ class DeleteGrantRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteGrantRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteGrantRequest) -> dict:
     out: dict = {}
     out["GrantArn"] = value["grant_arn"]
     if "status_reason" in value:

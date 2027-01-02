@@ -16,13 +16,13 @@ class ActionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ActionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ActionConfiguration:
     out: ActionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_codepipeline.types.action_configuration_map
 
         out["configuration"] = (
-            capo_codepipeline.types.action_configuration_map.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_configuration_map._deserialize_aws_json_1_1(
                 data["configuration"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> ActionConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ActionConfiguration:
+def _deserialize_cbor(data: dict) -> ActionConfiguration:
     out: ActionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_codepipeline.types.action_configuration_map
 
         out["configuration"] = (
-            capo_codepipeline.types.action_configuration_map.deserialize_cbor(
+            capo_codepipeline.types.action_configuration_map._deserialize_cbor(
                 data["configuration"]
             )
         )

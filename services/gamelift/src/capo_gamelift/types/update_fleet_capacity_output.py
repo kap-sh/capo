@@ -27,7 +27,7 @@ class UpdateFleetCapacityOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateFleetCapacityOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateFleetCapacityOutput:
     out: UpdateFleetCapacityOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateFleetCapacityOutput:
         import capo_gamelift.types.managed_capacity_configuration
 
         out["managed_capacity_configuration"] = (
-            capo_gamelift.types.managed_capacity_configuration.deserialize_aws_json_1_1(
+            capo_gamelift.types.managed_capacity_configuration._deserialize_aws_json_1_1(
                 data["ManagedCapacityConfiguration"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateFleetCapacityOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateFleetCapacityOutput:
+def _deserialize_cbor(data: dict) -> UpdateFleetCapacityOutput:
     out: UpdateFleetCapacityOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> UpdateFleetCapacityOutput:
         import capo_gamelift.types.managed_capacity_configuration
 
         out["managed_capacity_configuration"] = (
-            capo_gamelift.types.managed_capacity_configuration.deserialize_cbor(
+            capo_gamelift.types.managed_capacity_configuration._deserialize_cbor(
                 data["ManagedCapacityConfiguration"]
             )
         )

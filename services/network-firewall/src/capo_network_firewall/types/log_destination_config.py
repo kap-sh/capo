@@ -22,37 +22,39 @@ class LogDestinationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LogDestinationConfig) -> dict:
+def _serialize_aws_json_1_0(value: LogDestinationConfig) -> dict:
     out: dict = {}
     import capo_network_firewall.types.log_type
 
-    out["LogType"] = capo_network_firewall.types.log_type.serialize_aws_json_1_0(
+    out["LogType"] = capo_network_firewall.types.log_type._serialize_aws_json_1_0(
         value["log_type"]
     )
     import capo_network_firewall.types.log_destination_type
 
     out["LogDestinationType"] = (
-        capo_network_firewall.types.log_destination_type.serialize_aws_json_1_0(
+        capo_network_firewall.types.log_destination_type._serialize_aws_json_1_0(
             value["log_destination_type"]
         )
     )
     import capo_network_firewall.types.log_destination_map
 
     out["LogDestination"] = (
-        capo_network_firewall.types.log_destination_map.serialize_aws_json_1_0(
+        capo_network_firewall.types.log_destination_map._serialize_aws_json_1_0(
             value["log_destination"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LogDestinationConfig:
+def _deserialize_aws_json_1_0(data: dict) -> LogDestinationConfig:
     out: LogDestinationConfig = {}  # type: ignore[typeddict-item]
     if data.get("LogType") is not None:
         import capo_network_firewall.types.log_type
 
-        out["log_type"] = capo_network_firewall.types.log_type.deserialize_aws_json_1_0(
-            data["LogType"]
+        out["log_type"] = (
+            capo_network_firewall.types.log_type._deserialize_aws_json_1_0(
+                data["LogType"]
+            )
         )
     else:
         import typing
@@ -64,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> LogDestinationConfig:
         import capo_network_firewall.types.log_destination_type
 
         out["log_destination_type"] = (
-            capo_network_firewall.types.log_destination_type.deserialize_aws_json_1_0(
+            capo_network_firewall.types.log_destination_type._deserialize_aws_json_1_0(
                 data["LogDestinationType"]
             )
         )
@@ -78,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> LogDestinationConfig:
         import capo_network_firewall.types.log_destination_map
 
         out["log_destination"] = (
-            capo_network_firewall.types.log_destination_map.deserialize_aws_json_1_0(
+            capo_network_firewall.types.log_destination_map._deserialize_aws_json_1_0(
                 data["LogDestination"]
             )
         )
@@ -88,36 +90,36 @@ def deserialize_aws_json_1_0(data: dict) -> LogDestinationConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogDestinationConfig) -> dict:
+def _serialize_cbor(value: LogDestinationConfig) -> dict:
     out: dict = {}
     import capo_network_firewall.types.log_type
 
-    out["LogType"] = capo_network_firewall.types.log_type.serialize_cbor(
+    out["LogType"] = capo_network_firewall.types.log_type._serialize_cbor(
         value["log_type"]
     )
     import capo_network_firewall.types.log_destination_type
 
     out["LogDestinationType"] = (
-        capo_network_firewall.types.log_destination_type.serialize_cbor(
+        capo_network_firewall.types.log_destination_type._serialize_cbor(
             value["log_destination_type"]
         )
     )
     import capo_network_firewall.types.log_destination_map
 
     out["LogDestination"] = (
-        capo_network_firewall.types.log_destination_map.serialize_cbor(
+        capo_network_firewall.types.log_destination_map._serialize_cbor(
             value["log_destination"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> LogDestinationConfig:
+def _deserialize_cbor(data: dict) -> LogDestinationConfig:
     out: LogDestinationConfig = {}  # type: ignore[typeddict-item]
     if data.get("LogType") is not None:
         import capo_network_firewall.types.log_type
 
-        out["log_type"] = capo_network_firewall.types.log_type.deserialize_cbor(
+        out["log_type"] = capo_network_firewall.types.log_type._deserialize_cbor(
             data["LogType"]
         )
     else:
@@ -130,7 +132,7 @@ def deserialize_cbor(data: dict) -> LogDestinationConfig:
         import capo_network_firewall.types.log_destination_type
 
         out["log_destination_type"] = (
-            capo_network_firewall.types.log_destination_type.deserialize_cbor(
+            capo_network_firewall.types.log_destination_type._deserialize_cbor(
                 data["LogDestinationType"]
             )
         )
@@ -144,7 +146,7 @@ def deserialize_cbor(data: dict) -> LogDestinationConfig:
         import capo_network_firewall.types.log_destination_map
 
         out["log_destination"] = (
-            capo_network_firewall.types.log_destination_map.deserialize_cbor(
+            capo_network_firewall.types.log_destination_map._deserialize_cbor(
                 data["LogDestination"]
             )
         )

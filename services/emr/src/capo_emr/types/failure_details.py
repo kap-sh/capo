@@ -18,7 +18,7 @@ class FailureDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FailureDetails:
+def _deserialize_aws_json_1_1(data: dict) -> FailureDetails:
     out: FailureDetails = {}  # type: ignore[typeddict-item]
     if data.get("Reason") is not None:
         out["reason"] = data["Reason"]

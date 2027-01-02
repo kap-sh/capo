@@ -23,6 +23,6 @@ class ListAssociatedRoute53HealthChecksRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAssociatedRoute53HealthChecksRequest) -> dict:
+def _serialize_json(value: ListAssociatedRoute53HealthChecksRequest) -> dict:
     out: dict = {}
     return out

@@ -10,9 +10,9 @@ RegistryRecordOAuthGrantType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordOAuthGrantType) -> str:
+def _serialize_json(value: RegistryRecordOAuthGrantType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RegistryRecordOAuthGrantType:
+def _deserialize_json(data: str) -> RegistryRecordOAuthGrantType:
     return cast(RegistryRecordOAuthGrantType, data)

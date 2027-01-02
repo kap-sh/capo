@@ -62,7 +62,7 @@ class Role(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Role:
+def _deserialize_query(el: Element) -> Role:
     out: Role = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")
     if child_path is not None:
@@ -88,7 +88,7 @@ def deserialize_query(el: Element) -> Role:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     else:
@@ -118,7 +118,7 @@ def deserialize_query(el: Element) -> Role:
         import capo_iam.types.attached_permissions_boundary
 
         out["permissions_boundary"] = (
-            capo_iam.types.attached_permissions_boundary.deserialize_query(
+            capo_iam.types.attached_permissions_boundary._deserialize_query(
                 child_permissions_boundary
             )
         )
@@ -126,12 +126,12 @@ def deserialize_query(el: Element) -> Role:
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     child_role_last_used = el.find("RoleLastUsed")
     if child_role_last_used is not None:
         import capo_iam.types.role_last_used
 
-        out["role_last_used"] = capo_iam.types.role_last_used.deserialize_query(
+        out["role_last_used"] = capo_iam.types.role_last_used._deserialize_query(
             child_role_last_used
         )
     child_source_role_template = el.find("SourceRoleTemplate")
@@ -139,7 +139,7 @@ def deserialize_query(el: Element) -> Role:
         import capo_iam.types.source_role_template
 
         out["source_role_template"] = (
-            capo_iam.types.source_role_template.deserialize_query(
+            capo_iam.types.source_role_template._deserialize_query(
                 child_source_role_template
             )
         )

@@ -90,7 +90,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GraniteServiceVersion20100801.StopOTelEnrichment"
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.stop_o_tel_enrichment_input.serialize_aws_json_1_0(
+        capo_cloudwatch.types.stop_o_tel_enrichment_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

@@ -25,13 +25,13 @@ class DescribeKnowledgeBaseRefreshScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeKnowledgeBaseRefreshScheduleResponse:
+def _deserialize_json(data: dict) -> DescribeKnowledgeBaseRefreshScheduleResponse:
     out: DescribeKnowledgeBaseRefreshScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Schedule") is not None:
         import capo_quicksight.types.knowledge_base_refresh_schedule_summary
 
         out["schedule"] = (
-            capo_quicksight.types.knowledge_base_refresh_schedule_summary.deserialize_json(
+            capo_quicksight.types.knowledge_base_refresh_schedule_summary._deserialize_json(
                 data["Schedule"]
             )
         )

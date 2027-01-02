@@ -21,13 +21,13 @@ class SyncLanguageCodeItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SyncLanguageCodeItem:
+def _deserialize_aws_json_1_1(data: dict) -> SyncLanguageCodeItem:
     out: SyncLanguageCodeItem = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.sync_language_code
 
         out["language_code"] = (
-            capo_transcribe.types.sync_language_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.sync_language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> SyncLanguageCodeItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SyncLanguageCodeItem:
+def _deserialize_cbor(data: dict) -> SyncLanguageCodeItem:
     out: SyncLanguageCodeItem = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.sync_language_code
 
         out["language_code"] = (
-            capo_transcribe.types.sync_language_code.deserialize_cbor(
+            capo_transcribe.types.sync_language_code._deserialize_cbor(
                 data["LanguageCode"]
             )
         )

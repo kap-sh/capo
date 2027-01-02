@@ -21,13 +21,13 @@ class ListWorkloadEstimateUsageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListWorkloadEstimateUsageResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListWorkloadEstimateUsageResponse:
     out: ListWorkloadEstimateUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_bcm_pricing_calculator.types.workload_estimate_usage_items
 
         out["items"] = (
-            capo_bcm_pricing_calculator.types.workload_estimate_usage_items.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.workload_estimate_usage_items._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

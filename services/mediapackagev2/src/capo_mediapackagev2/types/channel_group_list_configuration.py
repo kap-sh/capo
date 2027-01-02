@@ -26,7 +26,7 @@ class ChannelGroupListConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChannelGroupListConfiguration:
+def _deserialize_json(data: dict) -> ChannelGroupListConfiguration:
     out: ChannelGroupListConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ChannelGroupName") is not None:
         out["channel_group_name"] = data["ChannelGroupName"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ChannelGroupListConfiguration:
         import capo_mediapackagev2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ChannelGroupListConfiguration:
         import capo_mediapackagev2.types._prelude.timestamp
 
         out["modified_at"] = (
-            capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
                 data["ModifiedAt"]
             )
         )

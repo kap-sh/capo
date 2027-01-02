@@ -39,7 +39,7 @@ class SandboxSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SandboxSession:
+def _deserialize_aws_json_1_1(data: dict) -> SandboxSession:
     out: SandboxSession = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -48,13 +48,13 @@ def deserialize_aws_json_1_1(data: dict) -> SandboxSession:
     if data.get("startTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["start_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["end_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["endTime"]
         )
     if data.get("currentPhase") is not None:
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> SandboxSession:
         import capo_codebuild.types.sandbox_session_phases
 
         out["phases"] = (
-            capo_codebuild.types.sandbox_session_phases.deserialize_aws_json_1_1(
+            capo_codebuild.types.sandbox_session_phases._deserialize_aws_json_1_1(
                 data["phases"]
             )
         )
@@ -72,14 +72,14 @@ def deserialize_aws_json_1_1(data: dict) -> SandboxSession:
     if data.get("logs") is not None:
         import capo_codebuild.types.logs_location
 
-        out["logs"] = capo_codebuild.types.logs_location.deserialize_aws_json_1_1(
+        out["logs"] = capo_codebuild.types.logs_location._deserialize_aws_json_1_1(
             data["logs"]
         )
     if data.get("networkInterface") is not None:
         import capo_codebuild.types.network_interface
 
         out["network_interface"] = (
-            capo_codebuild.types.network_interface.deserialize_aws_json_1_1(
+            capo_codebuild.types.network_interface._deserialize_aws_json_1_1(
                 data["networkInterface"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> SandboxSession:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SandboxSession:
+def _deserialize_cbor(data: dict) -> SandboxSession:
     out: SandboxSession = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -96,13 +96,13 @@ def deserialize_cbor(data: dict) -> SandboxSession:
     if data.get("startTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["start_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["end_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["endTime"]
         )
     if data.get("currentPhase") is not None:
@@ -110,7 +110,7 @@ def deserialize_cbor(data: dict) -> SandboxSession:
     if data.get("phases") is not None:
         import capo_codebuild.types.sandbox_session_phases
 
-        out["phases"] = capo_codebuild.types.sandbox_session_phases.deserialize_cbor(
+        out["phases"] = capo_codebuild.types.sandbox_session_phases._deserialize_cbor(
             data["phases"]
         )
     if data.get("resolvedSourceVersion") is not None:
@@ -118,12 +118,12 @@ def deserialize_cbor(data: dict) -> SandboxSession:
     if data.get("logs") is not None:
         import capo_codebuild.types.logs_location
 
-        out["logs"] = capo_codebuild.types.logs_location.deserialize_cbor(data["logs"])
+        out["logs"] = capo_codebuild.types.logs_location._deserialize_cbor(data["logs"])
     if data.get("networkInterface") is not None:
         import capo_codebuild.types.network_interface
 
         out["network_interface"] = (
-            capo_codebuild.types.network_interface.deserialize_cbor(
+            capo_codebuild.types.network_interface._deserialize_cbor(
                 data["networkInterface"]
             )
         )

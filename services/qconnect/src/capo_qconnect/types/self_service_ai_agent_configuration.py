@@ -29,7 +29,7 @@ class SelfServiceAIAgentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfServiceAIAgentConfiguration) -> dict:
+def _serialize_json(value: SelfServiceAIAgentConfiguration) -> dict:
     out: dict = {}
     if "self_service_pre_processing_ai_prompt_id" in value:
         out["selfServicePreProcessingAIPromptId"] = value[
@@ -45,14 +45,14 @@ def serialize_json(value: SelfServiceAIAgentConfiguration) -> dict:
         import capo_qconnect.types.association_configuration_list
 
         out["associationConfigurations"] = (
-            capo_qconnect.types.association_configuration_list.serialize_json(
+            capo_qconnect.types.association_configuration_list._serialize_json(
                 value["association_configurations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SelfServiceAIAgentConfiguration:
+def _deserialize_json(data: dict) -> SelfServiceAIAgentConfiguration:
     out: SelfServiceAIAgentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("selfServicePreProcessingAIPromptId") is not None:
         out["self_service_pre_processing_ai_prompt_id"] = data[
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> SelfServiceAIAgentConfiguration:
         import capo_qconnect.types.association_configuration_list
 
         out["association_configurations"] = (
-            capo_qconnect.types.association_configuration_list.deserialize_json(
+            capo_qconnect.types.association_configuration_list._deserialize_json(
                 data["associationConfigurations"]
             )
         )

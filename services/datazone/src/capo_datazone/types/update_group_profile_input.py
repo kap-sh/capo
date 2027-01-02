@@ -20,11 +20,11 @@ class UpdateGroupProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGroupProfileInput) -> dict:
+def _serialize_json(value: UpdateGroupProfileInput) -> dict:
     out: dict = {}
     import capo_datazone.types.group_profile_status
 
-    out["status"] = capo_datazone.types.group_profile_status.serialize_json(
+    out["status"] = capo_datazone.types.group_profile_status._serialize_json(
         value["status"]
     )
     return out

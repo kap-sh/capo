@@ -9,10 +9,10 @@ MessageTagList: TypeAlias = list["capo_pinpoint_email.types.message_tag.MessageT
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTagList) -> list:
+def _serialize_json(value: MessageTagList) -> list:
     import capo_pinpoint_email.types.message_tag
 
     out: list = []
     for item in value:
-        out.append(capo_pinpoint_email.types.message_tag.serialize_json(item))
+        out.append(capo_pinpoint_email.types.message_tag._serialize_json(item))
     return out

@@ -20,11 +20,11 @@ class CompleteMultipartReadSetUploadRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteMultipartReadSetUploadRequest) -> dict:
+def _serialize_json(value: CompleteMultipartReadSetUploadRequest) -> dict:
     out: dict = {}
     import capo_omics.types.complete_read_set_upload_part_list
 
-    out["parts"] = capo_omics.types.complete_read_set_upload_part_list.serialize_json(
+    out["parts"] = capo_omics.types.complete_read_set_upload_part_list._serialize_json(
         value["parts"]
     )
     return out

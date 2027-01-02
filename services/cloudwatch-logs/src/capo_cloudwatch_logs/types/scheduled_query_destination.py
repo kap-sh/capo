@@ -26,13 +26,13 @@ class ScheduledQueryDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScheduledQueryDestination:
+def _deserialize_aws_json_1_1(data: dict) -> ScheduledQueryDestination:
     out: ScheduledQueryDestination = {}  # type: ignore[typeddict-item]
     if data.get("destinationType") is not None:
         import capo_cloudwatch_logs.types.scheduled_query_destination_type
 
         out["destination_type"] = (
-            capo_cloudwatch_logs.types.scheduled_query_destination_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.scheduled_query_destination_type._deserialize_aws_json_1_1(
                 data["destinationType"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScheduledQueryDestination:
         import capo_cloudwatch_logs.types.action_status
 
         out["status"] = (
-            capo_cloudwatch_logs.types.action_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.action_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

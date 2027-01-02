@@ -19,22 +19,22 @@ class Ulimit(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Ulimit) -> dict:
+def _serialize_aws_json_1_1(value: Ulimit) -> dict:
     out: dict = {}
     import capo_ecs.types.ulimit_name
 
-    out["name"] = capo_ecs.types.ulimit_name.serialize_aws_json_1_1(value["name"])
+    out["name"] = capo_ecs.types.ulimit_name._serialize_aws_json_1_1(value["name"])
     out["softLimit"] = value.get("soft_limit", 0)
     out["hardLimit"] = value.get("hard_limit", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Ulimit:
+def _deserialize_aws_json_1_1(data: dict) -> Ulimit:
     out: Ulimit = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_ecs.types.ulimit_name
 
-        out["name"] = capo_ecs.types.ulimit_name.deserialize_aws_json_1_1(data["name"])
+        out["name"] = capo_ecs.types.ulimit_name._deserialize_aws_json_1_1(data["name"])
     else:
         import typing
 

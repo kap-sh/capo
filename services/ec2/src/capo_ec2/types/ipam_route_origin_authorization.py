@@ -27,7 +27,7 @@ class IpamRouteOriginAuthorization(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamRouteOriginAuthorization:
+def _deserialize_ec2_query(el: Element) -> IpamRouteOriginAuthorization:
     out: IpamRouteOriginAuthorization = {}  # type: ignore[typeddict-item]
     child_asn = el.find("asn")
     if child_asn is not None:
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> IpamRouteOriginAuthorization:
     if child_expiration is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["expiration"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["expiration"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_expiration
         )
     return out

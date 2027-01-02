@@ -17,7 +17,7 @@ class S3InputFileLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3InputFileLocation) -> dict:
+def _serialize_aws_json_1_1(value: S3InputFileLocation) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["Bucket"] = value["bucket"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: S3InputFileLocation) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3InputFileLocation:
+def _deserialize_aws_json_1_1(data: dict) -> S3InputFileLocation:
     out: S3InputFileLocation = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

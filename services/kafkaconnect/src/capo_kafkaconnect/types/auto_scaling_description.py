@@ -30,7 +30,7 @@ class AutoScalingDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutoScalingDescription:
+def _deserialize_json(data: dict) -> AutoScalingDescription:
     out: AutoScalingDescription = {}  # type: ignore[typeddict-item]
     if data.get("maxWorkerCount") is not None:
         out["max_worker_count"] = data["maxWorkerCount"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> AutoScalingDescription:
         import capo_kafkaconnect.types.scale_in_policy_description
 
         out["scale_in_policy"] = (
-            capo_kafkaconnect.types.scale_in_policy_description.deserialize_json(
+            capo_kafkaconnect.types.scale_in_policy_description._deserialize_json(
                 data["scaleInPolicy"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AutoScalingDescription:
         import capo_kafkaconnect.types.scale_out_policy_description
 
         out["scale_out_policy"] = (
-            capo_kafkaconnect.types.scale_out_policy_description.deserialize_json(
+            capo_kafkaconnect.types.scale_out_policy_description._deserialize_json(
                 data["scaleOutPolicy"]
             )
         )

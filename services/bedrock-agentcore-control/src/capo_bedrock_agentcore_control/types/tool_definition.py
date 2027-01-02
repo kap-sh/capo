@@ -26,14 +26,14 @@ class ToolDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolDefinition) -> dict:
+def _serialize_json(value: ToolDefinition) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["description"] = value["description"]
     import capo_bedrock_agentcore_control.types.schema_definition
 
     out["inputSchema"] = (
-        capo_bedrock_agentcore_control.types.schema_definition.serialize_json(
+        capo_bedrock_agentcore_control.types.schema_definition._serialize_json(
             value["input_schema"]
         )
     )
@@ -41,14 +41,14 @@ def serialize_json(value: ToolDefinition) -> dict:
         import capo_bedrock_agentcore_control.types.schema_definition
 
         out["outputSchema"] = (
-            capo_bedrock_agentcore_control.types.schema_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.schema_definition._serialize_json(
                 value["output_schema"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ToolDefinition:
+def _deserialize_json(data: dict) -> ToolDefinition:
     out: ToolDefinition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ToolDefinition:
         import capo_bedrock_agentcore_control.types.schema_definition
 
         out["input_schema"] = (
-            capo_bedrock_agentcore_control.types.schema_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.schema_definition._deserialize_json(
                 data["inputSchema"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ToolDefinition:
         import capo_bedrock_agentcore_control.types.schema_definition
 
         out["output_schema"] = (
-            capo_bedrock_agentcore_control.types.schema_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.schema_definition._deserialize_json(
                 data["outputSchema"]
             )
         )

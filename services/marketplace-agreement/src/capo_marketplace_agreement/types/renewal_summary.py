@@ -14,7 +14,7 @@ class RenewalSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RenewalSummary:
+def _deserialize_aws_json_1_0(data: dict) -> RenewalSummary:
     out: RenewalSummary = {}  # type: ignore[typeddict-item]
     if data.get("offerId") is not None:
         out["offer_id"] = data["offerId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_0(data: dict) -> RenewalSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RenewalSummary:
+def _deserialize_cbor(data: dict) -> RenewalSummary:
     out: RenewalSummary = {}  # type: ignore[typeddict-item]
     if data.get("offerId") is not None:
         out["offer_id"] = data["offerId"]

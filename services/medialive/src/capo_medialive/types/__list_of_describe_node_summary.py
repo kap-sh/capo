@@ -11,12 +11,12 @@ __listOfDescribeNodeSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfDescribeNodeSummary:
+def _deserialize_json(data: list) -> __listOfDescribeNodeSummary:
     import capo_medialive.types.describe_node_summary
 
     out: __listOfDescribeNodeSummary = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.describe_node_summary.deserialize_json(item))
+        out.append(capo_medialive.types.describe_node_summary._deserialize_json(item))
     return out

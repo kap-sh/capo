@@ -11,19 +11,19 @@ CarrierGatewaySet: TypeAlias = list["capo_ec2.types.carrier_gateway.CarrierGatew
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CarrierGatewaySet:
+def _deserialize_ec2_query(el: Element) -> CarrierGatewaySet:
     import capo_ec2.types.carrier_gateway
 
     out: CarrierGatewaySet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.carrier_gateway.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.carrier_gateway._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> CarrierGatewaySet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> CarrierGatewaySet:
     import capo_ec2.types.carrier_gateway
 
     out: CarrierGatewaySet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.carrier_gateway.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.carrier_gateway._deserialize_ec2_query(child))
     return out

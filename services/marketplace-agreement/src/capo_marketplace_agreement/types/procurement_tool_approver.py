@@ -14,7 +14,7 @@ class ProcurementToolApprover(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProcurementToolApprover:
+def _deserialize_aws_json_1_0(data: dict) -> ProcurementToolApprover:
     out: ProcurementToolApprover = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementToolApprover:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProcurementToolApprover:
+def _deserialize_cbor(data: dict) -> ProcurementToolApprover:
     out: ProcurementToolApprover = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -33,7 +33,7 @@ def deserialize_cbor(data: dict) -> ProcurementToolApprover:
     return out
 
 
-def redact_sensitive(value: ProcurementToolApprover) -> dict[str, Any]:
+def _redact_sensitive(value: ProcurementToolApprover) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

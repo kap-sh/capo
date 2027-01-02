@@ -22,28 +22,28 @@ class VirtualGatewayListenerTls(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayListenerTls) -> dict:
+def _serialize_json(value: VirtualGatewayListenerTls) -> dict:
     out: dict = {}
     out["mode"] = value["mode"]
     if "validation" in value:
         import capo_app_mesh.types.virtual_gateway_listener_tls_validation_context
 
         out["validation"] = (
-            capo_app_mesh.types.virtual_gateway_listener_tls_validation_context.serialize_json(
+            capo_app_mesh.types.virtual_gateway_listener_tls_validation_context._serialize_json(
                 value["validation"]
             )
         )
     import capo_app_mesh.types.virtual_gateway_listener_tls_certificate
 
     out["certificate"] = (
-        capo_app_mesh.types.virtual_gateway_listener_tls_certificate.serialize_json(
+        capo_app_mesh.types.virtual_gateway_listener_tls_certificate._serialize_json(
             value["certificate"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayListenerTls:
+def _deserialize_json(data: dict) -> VirtualGatewayListenerTls:
     out: VirtualGatewayListenerTls = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         out["mode"] = data["mode"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> VirtualGatewayListenerTls:
         import capo_app_mesh.types.virtual_gateway_listener_tls_validation_context
 
         out["validation"] = (
-            capo_app_mesh.types.virtual_gateway_listener_tls_validation_context.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_listener_tls_validation_context._deserialize_json(
                 data["validation"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> VirtualGatewayListenerTls:
         import capo_app_mesh.types.virtual_gateway_listener_tls_certificate
 
         out["certificate"] = (
-            capo_app_mesh.types.virtual_gateway_listener_tls_certificate.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_listener_tls_certificate._deserialize_json(
                 data["certificate"]
             )
         )

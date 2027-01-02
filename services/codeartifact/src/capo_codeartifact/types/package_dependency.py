@@ -22,7 +22,7 @@ class PackageDependency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageDependency:
+def _deserialize_json(data: dict) -> PackageDependency:
     out: PackageDependency = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:
         out["namespace"] = data["namespace"]

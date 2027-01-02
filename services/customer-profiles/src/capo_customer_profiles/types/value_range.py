@@ -17,14 +17,14 @@ class ValueRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValueRange) -> dict:
+def _serialize_json(value: ValueRange) -> dict:
     out: dict = {}
     out["Start"] = value["start"]
     out["End"] = value["end"]
     return out
 
 
-def deserialize_json(data: dict) -> ValueRange:
+def _deserialize_json(data: dict) -> ValueRange:
     out: ValueRange = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:
         out["start"] = data["Start"]

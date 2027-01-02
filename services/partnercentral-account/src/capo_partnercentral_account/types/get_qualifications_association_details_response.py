@@ -36,7 +36,9 @@ class GetQualificationsAssociationDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationDetailsResponse:
+def _deserialize_aws_json_1_0(
+    data: dict,
+) -> GetQualificationsAssociationDetailsResponse:
     out: GetQualificationsAssociationDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -54,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationDetailsR
         import capo_partnercentral_account.types.qualifications_association_status
 
         out["status"] = (
-            capo_partnercentral_account.types.qualifications_association_status.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.qualifications_association_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -69,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationDetailsR
         import capo_partnercentral_account.types.qualifications_association_partner
 
         out["primary_partner"] = (
-            capo_partnercentral_account.types.qualifications_association_partner.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.qualifications_association_partner._deserialize_aws_json_1_0(
                 data["PrimaryPartner"]
             )
         )
@@ -77,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationDetailsR
         import capo_partnercentral_account.types.associated_partner_list
 
         out["associated_partners"] = (
-            capo_partnercentral_account.types.associated_partner_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.associated_partner_list._deserialize_aws_json_1_0(
                 data["AssociatedPartners"]
             )
         )
@@ -85,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetQualificationsAssociationDetailsR
         import capo_partnercentral_account.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )

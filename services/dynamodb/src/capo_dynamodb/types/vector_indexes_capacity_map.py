@@ -13,12 +13,12 @@ VectorIndexesCapacityMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VectorIndexesCapacityMap:
+def _deserialize_aws_json_1_0(data: dict) -> VectorIndexesCapacityMap:
     out: VectorIndexesCapacityMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_dynamodb.types.vector_capacity
 
-        out[key] = capo_dynamodb.types.vector_capacity.deserialize_aws_json_1_0(value)
+        out[key] = capo_dynamodb.types.vector_capacity._deserialize_aws_json_1_0(value)
     return out

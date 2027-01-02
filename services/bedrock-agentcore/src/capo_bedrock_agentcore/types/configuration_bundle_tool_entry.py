@@ -18,14 +18,14 @@ class ConfigurationBundleToolEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationBundleToolEntry) -> dict:
+def _serialize_json(value: ConfigurationBundleToolEntry) -> dict:
     out: dict = {}
     out["toolName"] = value["tool_name"]
     out["toolDescriptionJsonPath"] = value["tool_description_json_path"]
     return out
 
 
-def deserialize_json(data: dict) -> ConfigurationBundleToolEntry:
+def _deserialize_json(data: dict) -> ConfigurationBundleToolEntry:
     out: ConfigurationBundleToolEntry = {}  # type: ignore[typeddict-item]
     if data.get("toolName") is not None:
         out["tool_name"] = data["toolName"]

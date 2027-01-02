@@ -17,20 +17,20 @@ class SuggestQueryResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuggestQueryResult:
+def _deserialize_json(data: dict) -> SuggestQueryResult:
     out: SuggestQueryResult = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:
         out["query_id"] = data["QueryId"]
     if data.get("QueryType") is not None:
         import capo_geo_places.types.query_type
 
-        out["query_type"] = capo_geo_places.types.query_type.deserialize_json(
+        out["query_type"] = capo_geo_places.types.query_type._deserialize_json(
             data["QueryType"]
         )
     return out
 
 
-def redact_sensitive(value: SuggestQueryResult) -> dict[str, Any]:
+def _redact_sensitive(value: SuggestQueryResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_id" in value:
         out["query_id"] = "*** Sensitive Data Redacted ***"

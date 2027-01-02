@@ -24,7 +24,7 @@ class TokenIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenIdentifier) -> dict:
+def _serialize_json(value: TokenIdentifier) -> dict:
     out: dict = {}
     out["network"] = value["network"]
     if "contract_address" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: TokenIdentifier) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TokenIdentifier:
+def _deserialize_json(data: dict) -> TokenIdentifier:
     out: TokenIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("network") is not None:
         out["network"] = data["network"]

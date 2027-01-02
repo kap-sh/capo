@@ -20,17 +20,17 @@ class DetectorStateDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorStateDefinition) -> dict:
+def _serialize_json(value: DetectorStateDefinition) -> dict:
     out: dict = {}
     out["stateName"] = value["state_name"]
     import capo_iot_events_data.types.variable_definitions
 
-    out["variables"] = capo_iot_events_data.types.variable_definitions.serialize_json(
+    out["variables"] = capo_iot_events_data.types.variable_definitions._serialize_json(
         value["variables"]
     )
     import capo_iot_events_data.types.timer_definitions
 
-    out["timers"] = capo_iot_events_data.types.timer_definitions.serialize_json(
+    out["timers"] = capo_iot_events_data.types.timer_definitions._serialize_json(
         value["timers"]
     )
     return out

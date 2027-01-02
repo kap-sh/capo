@@ -10,6 +10,6 @@ class DeleteConfigurationSetResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteConfigurationSetResponse:
+def _deserialize_query(el: Element) -> DeleteConfigurationSetResponse:
     out: DeleteConfigurationSetResponse = {}  # type: ignore[typeddict-item]
     return out

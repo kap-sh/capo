@@ -23,7 +23,7 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -36,7 +36,9 @@ def deserialize_json(data: dict) -> Resource:
     if data.get("resourceMethods") is not None:
         import capo_api_gateway.types.map_of_method
 
-        out["resource_methods"] = capo_api_gateway.types.map_of_method.deserialize_json(
-            data["resourceMethods"]
+        out["resource_methods"] = (
+            capo_api_gateway.types.map_of_method._deserialize_json(
+                data["resourceMethods"]
+            )
         )
     return out

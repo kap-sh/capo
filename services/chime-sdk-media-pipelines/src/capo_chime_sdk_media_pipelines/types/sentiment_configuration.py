@@ -20,13 +20,13 @@ class SentimentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SentimentConfiguration) -> dict:
+def _serialize_json(value: SentimentConfiguration) -> dict:
     out: dict = {}
     out["RuleName"] = value["rule_name"]
     import capo_chime_sdk_media_pipelines.types.sentiment_type
 
     out["SentimentType"] = (
-        capo_chime_sdk_media_pipelines.types.sentiment_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.sentiment_type._serialize_json(
             value["sentiment_type"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_json(value: SentimentConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SentimentConfiguration:
+def _deserialize_json(data: dict) -> SentimentConfiguration:
     out: SentimentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> SentimentConfiguration:
         import capo_chime_sdk_media_pipelines.types.sentiment_type
 
         out["sentiment_type"] = (
-            capo_chime_sdk_media_pipelines.types.sentiment_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.sentiment_type._deserialize_json(
                 data["SentimentType"]
             )
         )

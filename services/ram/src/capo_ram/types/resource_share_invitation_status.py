@@ -11,5 +11,5 @@ ResourceShareInvitationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResourceShareInvitationStatus:
+def _deserialize_json(data: str) -> ResourceShareInvitationStatus:
     return cast(ResourceShareInvitationStatus, data)

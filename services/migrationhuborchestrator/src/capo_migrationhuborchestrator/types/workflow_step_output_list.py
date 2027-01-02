@@ -11,20 +11,20 @@ WorkflowStepOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowStepOutputList) -> list:
+def _serialize_json(value: WorkflowStepOutputList) -> list:
     import capo_migrationhuborchestrator.types.workflow_step_output
 
     out: list = []
     for item in value:
         out.append(
-            capo_migrationhuborchestrator.types.workflow_step_output.serialize_json(
+            capo_migrationhuborchestrator.types.workflow_step_output._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> WorkflowStepOutputList:
+def _deserialize_json(data: list) -> WorkflowStepOutputList:
     import capo_migrationhuborchestrator.types.workflow_step_output
 
     out: WorkflowStepOutputList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> WorkflowStepOutputList:
         if item is None:
             continue
         out.append(
-            capo_migrationhuborchestrator.types.workflow_step_output.deserialize_json(
+            capo_migrationhuborchestrator.types.workflow_step_output._deserialize_json(
                 item
             )
         )

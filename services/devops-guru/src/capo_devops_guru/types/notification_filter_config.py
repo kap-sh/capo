@@ -21,38 +21,38 @@ class NotificationFilterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationFilterConfig) -> dict:
+def _serialize_json(value: NotificationFilterConfig) -> dict:
     out: dict = {}
     if "severities" in value:
         import capo_devops_guru.types.insight_severities
 
-        out["Severities"] = capo_devops_guru.types.insight_severities.serialize_json(
+        out["Severities"] = capo_devops_guru.types.insight_severities._serialize_json(
             value["severities"]
         )
     if "message_types" in value:
         import capo_devops_guru.types.notification_message_types
 
         out["MessageTypes"] = (
-            capo_devops_guru.types.notification_message_types.serialize_json(
+            capo_devops_guru.types.notification_message_types._serialize_json(
                 value["message_types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NotificationFilterConfig:
+def _deserialize_json(data: dict) -> NotificationFilterConfig:
     out: NotificationFilterConfig = {}  # type: ignore[typeddict-item]
     if data.get("Severities") is not None:
         import capo_devops_guru.types.insight_severities
 
-        out["severities"] = capo_devops_guru.types.insight_severities.deserialize_json(
+        out["severities"] = capo_devops_guru.types.insight_severities._deserialize_json(
             data["Severities"]
         )
     if data.get("MessageTypes") is not None:
         import capo_devops_guru.types.notification_message_types
 
         out["message_types"] = (
-            capo_devops_guru.types.notification_message_types.deserialize_json(
+            capo_devops_guru.types.notification_message_types._deserialize_json(
                 data["MessageTypes"]
             )
         )

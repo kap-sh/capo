@@ -43,7 +43,7 @@ class GraphSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GraphSummary:
+def _deserialize_json(data: dict) -> GraphSummary:
     out: GraphSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> GraphSummary:
     if data.get("status") is not None:
         import capo_neptune_graph.types.graph_status
 
-        out["status"] = capo_neptune_graph.types.graph_status.deserialize_json(
+        out["status"] = capo_neptune_graph.types.graph_status._deserialize_json(
             data["status"]
         )
     if data.get("provisionedMemory") is not None:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GraphSummary:
         import capo_neptune_graph.types.compute_configuration
 
         out["compute_configuration"] = (
-            capo_neptune_graph.types.compute_configuration.deserialize_json(
+            capo_neptune_graph.types.compute_configuration._deserialize_json(
                 data["computeConfiguration"]
             )
         )

@@ -30,20 +30,20 @@ class DescribeCarrierGatewaysRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeCarrierGatewaysRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "carrier_gateway_ids" in value:
         import capo_ec2.types.carrier_gateway_id_set
 
-        capo_ec2.types.carrier_gateway_id_set.serialize_ec2_query(
+        capo_ec2.types.carrier_gateway_id_set._serialize_ec2_query(
             value["carrier_gateway_ids"], pairs, f"{key_prefix}CarrierGatewayId"
         )
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
     if "max_results" in value:

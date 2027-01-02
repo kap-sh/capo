@@ -14,13 +14,13 @@ class UpdateEnvironmentMembershipResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateEnvironmentMembershipResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateEnvironmentMembershipResult:
     out: UpdateEnvironmentMembershipResult = {}  # type: ignore[typeddict-item]
     if data.get("membership") is not None:
         import capo_cloud9.types.environment_member
 
         out["membership"] = (
-            capo_cloud9.types.environment_member.deserialize_aws_json_1_1(
+            capo_cloud9.types.environment_member._deserialize_aws_json_1_1(
                 data["membership"]
             )
         )

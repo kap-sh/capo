@@ -19,21 +19,21 @@ class AutoInvestigationEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AutoInvestigationEntry) -> dict:
+def _serialize_cbor(value: AutoInvestigationEntry) -> dict:
     out: dict = {}
     out["integrationArn"] = value["integration_arn"]
     if "minimum_severity" in value:
         import capo_cloudwatchomni.types.observation_severity
 
         out["minimumSeverity"] = (
-            capo_cloudwatchomni.types.observation_severity.serialize_cbor(
+            capo_cloudwatchomni.types.observation_severity._serialize_cbor(
                 value["minimum_severity"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AutoInvestigationEntry:
+def _deserialize_cbor(data: dict) -> AutoInvestigationEntry:
     out: AutoInvestigationEntry = {}  # type: ignore[typeddict-item]
     if data.get("integrationArn") is not None:
         out["integration_arn"] = data["integrationArn"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> AutoInvestigationEntry:
         import capo_cloudwatchomni.types.observation_severity
 
         out["minimum_severity"] = (
-            capo_cloudwatchomni.types.observation_severity.deserialize_cbor(
+            capo_cloudwatchomni.types.observation_severity._deserialize_cbor(
                 data["minimumSeverity"]
             )
         )

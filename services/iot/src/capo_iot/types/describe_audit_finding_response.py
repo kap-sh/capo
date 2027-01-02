@@ -13,10 +13,10 @@ class DescribeAuditFindingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAuditFindingResponse:
+def _deserialize_json(data: dict) -> DescribeAuditFindingResponse:
     out: DescribeAuditFindingResponse = {}  # type: ignore[typeddict-item]
     if data.get("finding") is not None:
         import capo_iot.types.audit_finding
 
-        out["finding"] = capo_iot.types.audit_finding.deserialize_json(data["finding"])
+        out["finding"] = capo_iot.types.audit_finding._deserialize_json(data["finding"])
     return out

@@ -20,23 +20,23 @@ class GetMappingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMappingRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetMappingRequest) -> dict:
     out: dict = {}
     import capo_glue.types.catalog_entry
 
-    out["Source"] = capo_glue.types.catalog_entry.serialize_aws_json_1_1(
+    out["Source"] = capo_glue.types.catalog_entry._serialize_aws_json_1_1(
         value["source"]
     )
     if "sinks" in value:
         import capo_glue.types.catalog_entries
 
-        out["Sinks"] = capo_glue.types.catalog_entries.serialize_aws_json_1_1(
+        out["Sinks"] = capo_glue.types.catalog_entries._serialize_aws_json_1_1(
             value["sinks"]
         )
     if "location" in value:
         import capo_glue.types.location
 
-        out["Location"] = capo_glue.types.location.serialize_aws_json_1_1(
+        out["Location"] = capo_glue.types.location._serialize_aws_json_1_1(
             value["location"]
         )
     return out

@@ -20,7 +20,7 @@ class DeleteEnvironmentHostRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteEnvironmentHostRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteEnvironmentHostRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]

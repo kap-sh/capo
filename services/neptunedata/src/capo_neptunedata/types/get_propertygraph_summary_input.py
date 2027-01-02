@@ -14,6 +14,6 @@ class GetPropertygraphSummaryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPropertygraphSummaryInput) -> dict:
+def _serialize_json(value: GetPropertygraphSummaryInput) -> dict:
     out: dict = {}
     return out

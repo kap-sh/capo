@@ -11,12 +11,12 @@ __listOfGrantEntitlementRequest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfGrantEntitlementRequest) -> list:
+def _serialize_json(value: __listOfGrantEntitlementRequest) -> list:
     import capo_mediaconnect.types.grant_entitlement_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconnect.types.grant_entitlement_request.serialize_json(item)
+            capo_mediaconnect.types.grant_entitlement_request._serialize_json(item)
         )
     return out

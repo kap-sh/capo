@@ -10,9 +10,9 @@ QuotaPeriodType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuotaPeriodType) -> str:
+def _serialize_json(value: QuotaPeriodType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QuotaPeriodType:
+def _deserialize_json(data: str) -> QuotaPeriodType:
     return cast(QuotaPeriodType, data)

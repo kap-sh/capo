@@ -17,19 +17,19 @@ class SourceAwsOrgUnit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceAwsOrgUnit) -> dict:
+def _serialize_json(value: SourceAwsOrgUnit) -> dict:
     out: dict = {}
     out["organizationalUnitId"] = value["organizational_unit_id"]
     if "account_ids" in value:
         import capo_devops_agent.types.account_id_list
 
-        out["accountIds"] = capo_devops_agent.types.account_id_list.serialize_json(
+        out["accountIds"] = capo_devops_agent.types.account_id_list._serialize_json(
             value["account_ids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SourceAwsOrgUnit:
+def _deserialize_json(data: dict) -> SourceAwsOrgUnit:
     out: SourceAwsOrgUnit = {}  # type: ignore[typeddict-item]
     if data.get("organizationalUnitId") is not None:
         out["organizational_unit_id"] = data["organizationalUnitId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> SourceAwsOrgUnit:
     if data.get("accountIds") is not None:
         import capo_devops_agent.types.account_id_list
 
-        out["account_ids"] = capo_devops_agent.types.account_id_list.deserialize_json(
+        out["account_ids"] = capo_devops_agent.types.account_id_list._deserialize_json(
             data["accountIds"]
         )
     return out

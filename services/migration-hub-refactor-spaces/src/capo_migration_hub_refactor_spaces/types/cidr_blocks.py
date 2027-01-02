@@ -11,5 +11,5 @@ CidrBlocks: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CidrBlocks:
+def _deserialize_json(data: list) -> CidrBlocks:
     return [item for item in data if item is not None]

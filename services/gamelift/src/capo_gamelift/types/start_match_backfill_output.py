@@ -16,13 +16,13 @@ class StartMatchBackfillOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartMatchBackfillOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StartMatchBackfillOutput:
     out: StartMatchBackfillOutput = {}  # type: ignore[typeddict-item]
     if data.get("MatchmakingTicket") is not None:
         import capo_gamelift.types.matchmaking_ticket
 
         out["matchmaking_ticket"] = (
-            capo_gamelift.types.matchmaking_ticket.deserialize_aws_json_1_1(
+            capo_gamelift.types.matchmaking_ticket._deserialize_aws_json_1_1(
                 data["MatchmakingTicket"]
             )
         )
@@ -30,26 +30,26 @@ def deserialize_aws_json_1_1(data: dict) -> StartMatchBackfillOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartMatchBackfillOutput:
+def _deserialize_cbor(data: dict) -> StartMatchBackfillOutput:
     out: StartMatchBackfillOutput = {}  # type: ignore[typeddict-item]
     if data.get("MatchmakingTicket") is not None:
         import capo_gamelift.types.matchmaking_ticket
 
         out["matchmaking_ticket"] = (
-            capo_gamelift.types.matchmaking_ticket.deserialize_cbor(
+            capo_gamelift.types.matchmaking_ticket._deserialize_cbor(
                 data["MatchmakingTicket"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartMatchBackfillOutput) -> dict[str, Any]:
+def _redact_sensitive(value: StartMatchBackfillOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "matchmaking_ticket" in value:
         import capo_gamelift.types.matchmaking_ticket
 
         out["matchmaking_ticket"] = (
-            capo_gamelift.types.matchmaking_ticket.redact_sensitive(
+            capo_gamelift.types.matchmaking_ticket._redact_sensitive(
                 value["matchmaking_ticket"]
             )
         )

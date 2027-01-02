@@ -14,12 +14,12 @@ class DescribeResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeResourceResponse:
+def _deserialize_json(data: dict) -> DescribeResourceResponse:
     out: DescribeResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceInfo") is not None:
         import capo_lakeformation.types.resource_info
 
-        out["resource_info"] = capo_lakeformation.types.resource_info.deserialize_json(
+        out["resource_info"] = capo_lakeformation.types.resource_info._deserialize_json(
             data["ResourceInfo"]
         )
     return out

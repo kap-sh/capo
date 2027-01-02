@@ -22,7 +22,7 @@ class AttributedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttributedResource:
+def _deserialize_json(data: dict) -> AttributedResource:
     out: AttributedResource = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]

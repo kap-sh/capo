@@ -21,14 +21,14 @@ class DescribeDBMajorEngineVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBMajorEngineVersionsResponse:
+def _deserialize_query(el: Element) -> DescribeDBMajorEngineVersionsResponse:
     out: DescribeDBMajorEngineVersionsResponse = {}  # type: ignore[typeddict-item]
     child_db_major_engine_versions = el.find("DBMajorEngineVersions")
     if child_db_major_engine_versions is not None:
         import capo_rds.types.db_major_engine_versions_list
 
         out["db_major_engine_versions"] = (
-            capo_rds.types.db_major_engine_versions_list.deserialize_query(
+            capo_rds.types.db_major_engine_versions_list._deserialize_query(
                 child_db_major_engine_versions
             )
         )

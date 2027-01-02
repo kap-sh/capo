@@ -26,13 +26,13 @@ class BlueGreenDeploymentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlueGreenDeploymentConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: BlueGreenDeploymentConfiguration) -> dict:
     out: dict = {}
     if "terminate_blue_instances_on_deployment_success" in value:
         import capo_codedeploy.types.blue_instance_termination_option
 
         out["terminateBlueInstancesOnDeploymentSuccess"] = (
-            capo_codedeploy.types.blue_instance_termination_option.serialize_aws_json_1_1(
+            capo_codedeploy.types.blue_instance_termination_option._serialize_aws_json_1_1(
                 value["terminate_blue_instances_on_deployment_success"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: BlueGreenDeploymentConfiguration) -> dict:
         import capo_codedeploy.types.deployment_ready_option
 
         out["deploymentReadyOption"] = (
-            capo_codedeploy.types.deployment_ready_option.serialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_ready_option._serialize_aws_json_1_1(
                 value["deployment_ready_option"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: BlueGreenDeploymentConfiguration) -> dict:
         import capo_codedeploy.types.green_fleet_provisioning_option
 
         out["greenFleetProvisioningOption"] = (
-            capo_codedeploy.types.green_fleet_provisioning_option.serialize_aws_json_1_1(
+            capo_codedeploy.types.green_fleet_provisioning_option._serialize_aws_json_1_1(
                 value["green_fleet_provisioning_option"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BlueGreenDeploymentConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> BlueGreenDeploymentConfiguration:
     out: BlueGreenDeploymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("terminateBlueInstancesOnDeploymentSuccess") is not None:
         import capo_codedeploy.types.blue_instance_termination_option
 
         out["terminate_blue_instances_on_deployment_success"] = (
-            capo_codedeploy.types.blue_instance_termination_option.deserialize_aws_json_1_1(
+            capo_codedeploy.types.blue_instance_termination_option._deserialize_aws_json_1_1(
                 data["terminateBlueInstancesOnDeploymentSuccess"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> BlueGreenDeploymentConfiguration:
         import capo_codedeploy.types.deployment_ready_option
 
         out["deployment_ready_option"] = (
-            capo_codedeploy.types.deployment_ready_option.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_ready_option._deserialize_aws_json_1_1(
                 data["deploymentReadyOption"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> BlueGreenDeploymentConfiguration:
         import capo_codedeploy.types.green_fleet_provisioning_option
 
         out["green_fleet_provisioning_option"] = (
-            capo_codedeploy.types.green_fleet_provisioning_option.deserialize_aws_json_1_1(
+            capo_codedeploy.types.green_fleet_provisioning_option._deserialize_aws_json_1_1(
                 data["greenFleetProvisioningOption"]
             )
         )
@@ -85,13 +85,13 @@ def deserialize_aws_json_1_1(data: dict) -> BlueGreenDeploymentConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BlueGreenDeploymentConfiguration) -> dict:
+def _serialize_cbor(value: BlueGreenDeploymentConfiguration) -> dict:
     out: dict = {}
     if "terminate_blue_instances_on_deployment_success" in value:
         import capo_codedeploy.types.blue_instance_termination_option
 
         out["terminateBlueInstancesOnDeploymentSuccess"] = (
-            capo_codedeploy.types.blue_instance_termination_option.serialize_cbor(
+            capo_codedeploy.types.blue_instance_termination_option._serialize_cbor(
                 value["terminate_blue_instances_on_deployment_success"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_cbor(value: BlueGreenDeploymentConfiguration) -> dict:
         import capo_codedeploy.types.deployment_ready_option
 
         out["deploymentReadyOption"] = (
-            capo_codedeploy.types.deployment_ready_option.serialize_cbor(
+            capo_codedeploy.types.deployment_ready_option._serialize_cbor(
                 value["deployment_ready_option"]
             )
         )
@@ -107,20 +107,20 @@ def serialize_cbor(value: BlueGreenDeploymentConfiguration) -> dict:
         import capo_codedeploy.types.green_fleet_provisioning_option
 
         out["greenFleetProvisioningOption"] = (
-            capo_codedeploy.types.green_fleet_provisioning_option.serialize_cbor(
+            capo_codedeploy.types.green_fleet_provisioning_option._serialize_cbor(
                 value["green_fleet_provisioning_option"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> BlueGreenDeploymentConfiguration:
+def _deserialize_cbor(data: dict) -> BlueGreenDeploymentConfiguration:
     out: BlueGreenDeploymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("terminateBlueInstancesOnDeploymentSuccess") is not None:
         import capo_codedeploy.types.blue_instance_termination_option
 
         out["terminate_blue_instances_on_deployment_success"] = (
-            capo_codedeploy.types.blue_instance_termination_option.deserialize_cbor(
+            capo_codedeploy.types.blue_instance_termination_option._deserialize_cbor(
                 data["terminateBlueInstancesOnDeploymentSuccess"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_cbor(data: dict) -> BlueGreenDeploymentConfiguration:
         import capo_codedeploy.types.deployment_ready_option
 
         out["deployment_ready_option"] = (
-            capo_codedeploy.types.deployment_ready_option.deserialize_cbor(
+            capo_codedeploy.types.deployment_ready_option._deserialize_cbor(
                 data["deploymentReadyOption"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_cbor(data: dict) -> BlueGreenDeploymentConfiguration:
         import capo_codedeploy.types.green_fleet_provisioning_option
 
         out["green_fleet_provisioning_option"] = (
-            capo_codedeploy.types.green_fleet_provisioning_option.deserialize_cbor(
+            capo_codedeploy.types.green_fleet_provisioning_option._deserialize_cbor(
                 data["greenFleetProvisioningOption"]
             )
         )

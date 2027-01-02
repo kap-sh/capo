@@ -20,7 +20,7 @@ class AssetBundleImportJobRefreshScheduleOverrideParameters(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AssetBundleImportJobRefreshScheduleOverrideParameters,
 ) -> dict:
     out: dict = {}
@@ -29,13 +29,13 @@ def serialize_json(
     if "start_after_date_time" in value:
         import capo_quicksight.types.timestamp
 
-        out["StartAfterDateTime"] = capo_quicksight.types.timestamp.serialize_json(
+        out["StartAfterDateTime"] = capo_quicksight.types.timestamp._serialize_json(
             value["start_after_date_time"]
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AssetBundleImportJobRefreshScheduleOverrideParameters:
     out: AssetBundleImportJobRefreshScheduleOverrideParameters = {}  # type: ignore[typeddict-item]
@@ -50,7 +50,9 @@ def deserialize_json(
     if data.get("StartAfterDateTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["start_after_date_time"] = capo_quicksight.types.timestamp.deserialize_json(
-            data["StartAfterDateTime"]
+        out["start_after_date_time"] = (
+            capo_quicksight.types.timestamp._deserialize_json(
+                data["StartAfterDateTime"]
+            )
         )
     return out

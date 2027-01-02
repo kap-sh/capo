@@ -29,12 +29,12 @@ class RotatePaymentConnectorCredentialsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RotatePaymentConnectorCredentialsRequest) -> dict:
+def _serialize_json(value: RotatePaymentConnectorCredentialsRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.credential_rotation_config
 
     out["credentialsToRotate"] = (
-        capo_bedrock_agentcore_control.types.credential_rotation_config.serialize_json(
+        capo_bedrock_agentcore_control.types.credential_rotation_config._serialize_json(
             value["credentials_to_rotate"]
         )
     )

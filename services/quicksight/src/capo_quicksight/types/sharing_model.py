@@ -9,9 +9,9 @@ SharingModel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharingModel) -> str:
+def _serialize_json(value: SharingModel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SharingModel:
+def _deserialize_json(data: str) -> SharingModel:
     return cast(SharingModel, data)

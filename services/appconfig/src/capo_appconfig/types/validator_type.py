@@ -9,9 +9,9 @@ ValidatorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidatorType) -> str:
+def _serialize_json(value: ValidatorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ValidatorType:
+def _deserialize_json(data: str) -> ValidatorType:
     return cast(ValidatorType, data)

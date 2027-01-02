@@ -19,7 +19,7 @@ class GetImpersonationRoleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetImpersonationRoleRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetImpersonationRoleRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["ImpersonationRoleId"] = value["impersonation_role_id"]

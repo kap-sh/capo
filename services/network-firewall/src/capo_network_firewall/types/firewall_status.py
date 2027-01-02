@@ -37,13 +37,13 @@ class FirewallStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FirewallStatus:
+def _deserialize_aws_json_1_0(data: dict) -> FirewallStatus:
     out: FirewallStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_network_firewall.types.firewall_status_value
 
         out["status"] = (
-            capo_network_firewall.types.firewall_status_value.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_status_value._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallStatus:
         import capo_network_firewall.types.configuration_sync_state
 
         out["configuration_sync_state_summary"] = (
-            capo_network_firewall.types.configuration_sync_state.deserialize_aws_json_1_0(
+            capo_network_firewall.types.configuration_sync_state._deserialize_aws_json_1_0(
                 data["ConfigurationSyncStateSummary"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallStatus:
         import capo_network_firewall.types.sync_states
 
         out["sync_states"] = (
-            capo_network_firewall.types.sync_states.deserialize_aws_json_1_0(
+            capo_network_firewall.types.sync_states._deserialize_aws_json_1_0(
                 data["SyncStates"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallStatus:
         import capo_network_firewall.types.capacity_usage_summary
 
         out["capacity_usage_summary"] = (
-            capo_network_firewall.types.capacity_usage_summary.deserialize_aws_json_1_0(
+            capo_network_firewall.types.capacity_usage_summary._deserialize_aws_json_1_0(
                 data["CapacityUsageSummary"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallStatus:
         import capo_network_firewall.types.transit_gateway_attachment_sync_state
 
         out["transit_gateway_attachment_sync_state"] = (
-            capo_network_firewall.types.transit_gateway_attachment_sync_state.deserialize_aws_json_1_0(
+            capo_network_firewall.types.transit_gateway_attachment_sync_state._deserialize_aws_json_1_0(
                 data["TransitGatewayAttachmentSyncState"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallStatus:
         import capo_network_firewall.types.context_store_sync_state
 
         out["context_store_sync_state"] = (
-            capo_network_firewall.types.context_store_sync_state.deserialize_aws_json_1_0(
+            capo_network_firewall.types.context_store_sync_state._deserialize_aws_json_1_0(
                 data["ContextStoreSyncState"]
             )
         )
@@ -104,13 +104,13 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FirewallStatus:
+def _deserialize_cbor(data: dict) -> FirewallStatus:
     out: FirewallStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_network_firewall.types.firewall_status_value
 
         out["status"] = (
-            capo_network_firewall.types.firewall_status_value.deserialize_cbor(
+            capo_network_firewall.types.firewall_status_value._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_cbor(data: dict) -> FirewallStatus:
         import capo_network_firewall.types.configuration_sync_state
 
         out["configuration_sync_state_summary"] = (
-            capo_network_firewall.types.configuration_sync_state.deserialize_cbor(
+            capo_network_firewall.types.configuration_sync_state._deserialize_cbor(
                 data["ConfigurationSyncStateSummary"]
             )
         )
@@ -138,14 +138,14 @@ def deserialize_cbor(data: dict) -> FirewallStatus:
     if data.get("SyncStates") is not None:
         import capo_network_firewall.types.sync_states
 
-        out["sync_states"] = capo_network_firewall.types.sync_states.deserialize_cbor(
+        out["sync_states"] = capo_network_firewall.types.sync_states._deserialize_cbor(
             data["SyncStates"]
         )
     if data.get("CapacityUsageSummary") is not None:
         import capo_network_firewall.types.capacity_usage_summary
 
         out["capacity_usage_summary"] = (
-            capo_network_firewall.types.capacity_usage_summary.deserialize_cbor(
+            capo_network_firewall.types.capacity_usage_summary._deserialize_cbor(
                 data["CapacityUsageSummary"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_cbor(data: dict) -> FirewallStatus:
         import capo_network_firewall.types.transit_gateway_attachment_sync_state
 
         out["transit_gateway_attachment_sync_state"] = (
-            capo_network_firewall.types.transit_gateway_attachment_sync_state.deserialize_cbor(
+            capo_network_firewall.types.transit_gateway_attachment_sync_state._deserialize_cbor(
                 data["TransitGatewayAttachmentSyncState"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_cbor(data: dict) -> FirewallStatus:
         import capo_network_firewall.types.context_store_sync_state
 
         out["context_store_sync_state"] = (
-            capo_network_firewall.types.context_store_sync_state.deserialize_cbor(
+            capo_network_firewall.types.context_store_sync_state._deserialize_cbor(
                 data["ContextStoreSyncState"]
             )
         )

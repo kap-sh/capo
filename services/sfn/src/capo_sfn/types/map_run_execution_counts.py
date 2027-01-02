@@ -33,7 +33,7 @@ class MapRunExecutionCounts(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MapRunExecutionCounts:
+def _deserialize_aws_json_1_0(data: dict) -> MapRunExecutionCounts:
     out: MapRunExecutionCounts = {}  # type: ignore[typeddict-item]
     if data.get("pending") is not None:
         out["pending"] = data["pending"]

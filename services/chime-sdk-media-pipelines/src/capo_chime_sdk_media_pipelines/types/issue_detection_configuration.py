@@ -14,13 +14,13 @@ class IssueDetectionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssueDetectionConfiguration) -> dict:
+def _serialize_json(value: IssueDetectionConfiguration) -> dict:
     out: dict = {}
     out["RuleName"] = value["rule_name"]
     return out
 
 
-def deserialize_json(data: dict) -> IssueDetectionConfiguration:
+def _deserialize_json(data: dict) -> IssueDetectionConfiguration:
     out: IssueDetectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]

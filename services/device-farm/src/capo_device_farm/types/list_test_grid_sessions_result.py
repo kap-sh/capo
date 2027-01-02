@@ -19,13 +19,13 @@ class ListTestGridSessionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTestGridSessionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListTestGridSessionsResult:
     out: ListTestGridSessionsResult = {}  # type: ignore[typeddict-item]
     if data.get("testGridSessions") is not None:
         import capo_device_farm.types.test_grid_sessions
 
         out["test_grid_sessions"] = (
-            capo_device_farm.types.test_grid_sessions.deserialize_aws_json_1_1(
+            capo_device_farm.types.test_grid_sessions._deserialize_aws_json_1_1(
                 data["testGridSessions"]
             )
         )

@@ -18,18 +18,18 @@ class EntityPattern(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityPattern) -> dict:
+def _serialize_json(value: EntityPattern) -> dict:
     out: dict = {}
     import capo_datazone.types.graph_entity_type
 
-    out["entityType"] = capo_datazone.types.graph_entity_type.serialize_json(
+    out["entityType"] = capo_datazone.types.graph_entity_type._serialize_json(
         value["entity_type"]
     )
     out["identifier"] = value["identifier"]
     if "filters" in value:
         import capo_datazone.types.filter_clause
 
-        out["filters"] = capo_datazone.types.filter_clause.serialize_json(
+        out["filters"] = capo_datazone.types.filter_clause._serialize_json(
             value["filters"]
         )
     return out

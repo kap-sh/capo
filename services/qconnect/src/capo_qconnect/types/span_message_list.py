@@ -9,18 +9,18 @@ SpanMessageList: TypeAlias = list["capo_qconnect.types.span_message.SpanMessage"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpanMessageList:
+def _deserialize_json(data: list) -> SpanMessageList:
     import capo_qconnect.types.span_message
 
     out: SpanMessageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.span_message.deserialize_json(item))
+        out.append(capo_qconnect.types.span_message._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SpanMessageList) -> list[Any]:
+def _redact_sensitive(value: SpanMessageList) -> list[Any]:
     import capo_qconnect.types.span_message
 
-    return [capo_qconnect.types.span_message.redact_sensitive(item) for item in value]
+    return [capo_qconnect.types.span_message._redact_sensitive(item) for item in value]

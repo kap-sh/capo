@@ -22,7 +22,7 @@ class JobLog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobLog:
+def _deserialize_json(data: dict) -> JobLog:
     out: JobLog = {}  # type: ignore[typeddict-item]
     if data.get("logDateTime") is not None:
         out["log_date_time"] = data["logDateTime"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> JobLog:
     if data.get("eventData") is not None:
         import capo_mgn.types.job_log_event_data
 
-        out["event_data"] = capo_mgn.types.job_log_event_data.deserialize_json(
+        out["event_data"] = capo_mgn.types.job_log_event_data._deserialize_json(
             data["eventData"]
         )
     return out

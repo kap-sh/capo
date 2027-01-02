@@ -30,16 +30,16 @@ class CreateCapabilityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateCapabilityRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateCapabilityRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_b2bi.types.capability_type
 
-    out["type"] = capo_b2bi.types.capability_type.serialize_aws_json_1_0(value["type"])
+    out["type"] = capo_b2bi.types.capability_type._serialize_aws_json_1_0(value["type"])
     import capo_b2bi.types.capability_configuration
 
     out["configuration"] = (
-        capo_b2bi.types.capability_configuration.serialize_aws_json_1_0(
+        capo_b2bi.types.capability_configuration._serialize_aws_json_1_0(
             value["configuration"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: CreateCapabilityRequest) -> dict:
         import capo_b2bi.types.instructions_documents
 
         out["instructionsDocuments"] = (
-            capo_b2bi.types.instructions_documents.serialize_aws_json_1_0(
+            capo_b2bi.types.instructions_documents._serialize_aws_json_1_0(
                 value["instructions_documents"]
             )
         )
@@ -56,5 +56,5 @@ def serialize_aws_json_1_0(value: CreateCapabilityRequest) -> dict:
     if "tags" in value:
         import capo_b2bi.types.tag_list
 
-        out["tags"] = capo_b2bi.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_b2bi.types.tag_list._serialize_aws_json_1_0(value["tags"])
     return out

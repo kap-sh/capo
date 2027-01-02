@@ -11,12 +11,14 @@ __listOfNdiMediaStreamInfo: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfNdiMediaStreamInfo:
+def _deserialize_json(data: list) -> __listOfNdiMediaStreamInfo:
     import capo_mediaconnect.types.ndi_media_stream_info
 
     out: __listOfNdiMediaStreamInfo = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconnect.types.ndi_media_stream_info.deserialize_json(item))
+        out.append(
+            capo_mediaconnect.types.ndi_media_stream_info._deserialize_json(item)
+        )
     return out

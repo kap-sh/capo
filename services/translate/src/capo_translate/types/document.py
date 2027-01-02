@@ -17,11 +17,11 @@ class Document(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Document) -> dict:
+def _serialize_aws_json_1_1(value: Document) -> dict:
     out: dict = {}
     import capo_translate.types.document_content
 
-    out["Content"] = capo_translate.types.document_content.serialize_aws_json_1_1(
+    out["Content"] = capo_translate.types.document_content._serialize_aws_json_1_1(
         value["content"]
     )
     out["ContentType"] = value["content_type"]
@@ -29,18 +29,18 @@ def serialize_aws_json_1_1(value: Document) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Document) -> dict:
+def _serialize_cbor(value: Document) -> dict:
     out: dict = {}
     import capo_translate.types.document_content
 
-    out["Content"] = capo_translate.types.document_content.serialize_cbor(
+    out["Content"] = capo_translate.types.document_content._serialize_cbor(
         value["content"]
     )
     out["ContentType"] = value["content_type"]
     return out
 
 
-def redact_sensitive(value: Document) -> dict[str, Any]:
+def _redact_sensitive(value: Document) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

@@ -19,7 +19,7 @@ class NewAsoDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NewAsoDetail:
+def _deserialize_json(data: dict) -> NewAsoDetail:
     out: NewAsoDetail = {}  # type: ignore[typeddict-item]
     if data.get("Aso") is not None:
         out["aso"] = data["Aso"]

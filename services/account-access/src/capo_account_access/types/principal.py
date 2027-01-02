@@ -21,7 +21,7 @@ Principal: TypeAlias = PrincipalIdentityCenterMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Principal) -> dict:
+def _serialize_json(value: Principal) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Principal: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: Principal) -> dict:
         import capo_account_access.types.identity_center_principal
 
         return {
-            "identityCenter": capo_account_access.types.identity_center_principal.serialize_json(
+            "identityCenter": capo_account_access.types.identity_center_principal._serialize_json(
                 value["identityCenter"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: Principal) -> dict:
         raise SerializationError("Principal: no variant present")
 
 
-def deserialize_json(data: dict) -> Principal:
+def _deserialize_json(data: dict) -> Principal:
     if data.get("identityCenter") is not None:
         import capo_account_access.types.identity_center_principal
 
         return {
-            "identityCenter": capo_account_access.types.identity_center_principal.deserialize_json(
+            "identityCenter": capo_account_access.types.identity_center_principal._deserialize_json(
                 data["identityCenter"]
             )
         }

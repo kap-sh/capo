@@ -13,19 +13,19 @@ AnalyticsConfigurationList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AnalyticsConfigurationList:
+def _deserialize_xml(el: Element) -> AnalyticsConfigurationList:
     import capo_s3.types.analytics_configuration
 
     out: AnalyticsConfigurationList = []
     for child in el.findall("member"):
-        out.append(capo_s3.types.analytics_configuration.deserialize_xml(child))
+        out.append(capo_s3.types.analytics_configuration._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> AnalyticsConfigurationList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> AnalyticsConfigurationList:
     import capo_s3.types.analytics_configuration
 
     out: AnalyticsConfigurationList = []
     for child in parent.findall(tag):
-        out.append(capo_s3.types.analytics_configuration.deserialize_xml(child))
+        out.append(capo_s3.types.analytics_configuration._deserialize_xml(child))
     return out

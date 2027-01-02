@@ -17,5 +17,5 @@ WAFConfigDataType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WAFConfigDataType) -> str:
+def _serialize_json(value: WAFConfigDataType) -> str:
     return value

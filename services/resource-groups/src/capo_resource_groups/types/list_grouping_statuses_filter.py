@@ -17,19 +17,19 @@ class ListGroupingStatusesFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupingStatusesFilter) -> dict:
+def _serialize_json(value: ListGroupingStatusesFilter) -> dict:
     out: dict = {}
     import capo_resource_groups.types.list_grouping_statuses_filter_name
 
     out["Name"] = (
-        capo_resource_groups.types.list_grouping_statuses_filter_name.serialize_json(
+        capo_resource_groups.types.list_grouping_statuses_filter_name._serialize_json(
             value["name"]
         )
     )
     import capo_resource_groups.types.list_grouping_statuses_filter_values
 
     out["Values"] = (
-        capo_resource_groups.types.list_grouping_statuses_filter_values.serialize_json(
+        capo_resource_groups.types.list_grouping_statuses_filter_values._serialize_json(
             value["values"]
         )
     )

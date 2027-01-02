@@ -10,9 +10,9 @@ PersonType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PersonType) -> str:
+def _serialize_json(value: PersonType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PersonType:
+def _deserialize_json(data: str) -> PersonType:
     return cast(PersonType, data)

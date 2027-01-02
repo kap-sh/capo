@@ -21,18 +21,18 @@ class DescribeActiveReceiptRuleSetResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeActiveReceiptRuleSetResponse:
+def _deserialize_query(el: Element) -> DescribeActiveReceiptRuleSetResponse:
     out: DescribeActiveReceiptRuleSetResponse = {}  # type: ignore[typeddict-item]
     child_metadata = el.find("Metadata")
     if child_metadata is not None:
         import capo_ses.types.receipt_rule_set_metadata
 
-        out["metadata"] = capo_ses.types.receipt_rule_set_metadata.deserialize_query(
+        out["metadata"] = capo_ses.types.receipt_rule_set_metadata._deserialize_query(
             child_metadata
         )
     child_rules = el.find("Rules")
     if child_rules is not None:
         import capo_ses.types.receipt_rules_list
 
-        out["rules"] = capo_ses.types.receipt_rules_list.deserialize_query(child_rules)
+        out["rules"] = capo_ses.types.receipt_rules_list._deserialize_query(child_rules)
     return out

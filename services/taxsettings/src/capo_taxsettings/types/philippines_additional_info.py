@@ -9,14 +9,14 @@ class PhilippinesAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhilippinesAdditionalInfo) -> dict:
+def _serialize_json(value: PhilippinesAdditionalInfo) -> dict:
     out: dict = {}
     if "is_vat_registered" in value:
         out["isVatRegistered"] = value["is_vat_registered"]
     return out
 
 
-def deserialize_json(data: dict) -> PhilippinesAdditionalInfo:
+def _deserialize_json(data: dict) -> PhilippinesAdditionalInfo:
     out: PhilippinesAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("isVatRegistered") is not None:
         out["is_vat_registered"] = data["isVatRegistered"]

@@ -20,13 +20,13 @@ class TemplatedMessageConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplatedMessageConfig) -> dict:
+def _serialize_json(value: TemplatedMessageConfig) -> dict:
     out: dict = {}
     out["KnowledgeBaseId"] = value["knowledge_base_id"]
     out["MessageTemplateId"] = value["message_template_id"]
     import capo_connect.types.template_attributes
 
-    out["TemplateAttributes"] = capo_connect.types.template_attributes.serialize_json(
+    out["TemplateAttributes"] = capo_connect.types.template_attributes._serialize_json(
         value["template_attributes"]
     )
     return out

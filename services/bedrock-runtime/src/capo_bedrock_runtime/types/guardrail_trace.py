@@ -10,5 +10,5 @@ GuardrailTrace: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTrace) -> str:
+def _serialize_json(value: GuardrailTrace) -> str:
     return value

@@ -18,7 +18,7 @@ class DataQualityTargetTable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityTargetTable) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityTargetTable) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     out["DatabaseName"] = value["database_name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: DataQualityTargetTable) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataQualityTargetTable:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityTargetTable:
     out: DataQualityTargetTable = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]

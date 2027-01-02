@@ -18,11 +18,11 @@ class CreateBucketConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateBucketConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CreateBucketConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "location_constraint" in value:
         import capo_s3_control.types.bucket_location_constraint
 
-        capo_s3_control.types.bucket_location_constraint.serialize_xml(
+        capo_s3_control.types.bucket_location_constraint._serialize_xml(
             value["location_constraint"], el, "LocationConstraint"
         )

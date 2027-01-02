@@ -84,7 +84,7 @@ class QueryExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryExecution:
+def _deserialize_json(data: dict) -> QueryExecution:
     out: QueryExecution = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutionId") is not None:
         out["query_execution_id"] = data["QueryExecutionId"]
@@ -93,14 +93,14 @@ def deserialize_json(data: dict) -> QueryExecution:
     if data.get("StatementType") is not None:
         import capo_athena.types.statement_type
 
-        out["statement_type"] = capo_athena.types.statement_type.deserialize_json(
+        out["statement_type"] = capo_athena.types.statement_type._deserialize_json(
             data["StatementType"]
         )
     if data.get("ManagedQueryResultsConfiguration") is not None:
         import capo_athena.types.managed_query_results_configuration
 
         out["managed_query_results_configuration"] = (
-            capo_athena.types.managed_query_results_configuration.deserialize_json(
+            capo_athena.types.managed_query_results_configuration._deserialize_json(
                 data["ManagedQueryResultsConfiguration"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> QueryExecution:
         import capo_athena.types.result_configuration
 
         out["result_configuration"] = (
-            capo_athena.types.result_configuration.deserialize_json(
+            capo_athena.types.result_configuration._deserialize_json(
                 data["ResultConfiguration"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> QueryExecution:
         import capo_athena.types.result_reuse_configuration
 
         out["result_reuse_configuration"] = (
-            capo_athena.types.result_reuse_configuration.deserialize_json(
+            capo_athena.types.result_reuse_configuration._deserialize_json(
                 data["ResultReuseConfiguration"]
             )
         )
@@ -124,21 +124,21 @@ def deserialize_json(data: dict) -> QueryExecution:
         import capo_athena.types.query_execution_context
 
         out["query_execution_context"] = (
-            capo_athena.types.query_execution_context.deserialize_json(
+            capo_athena.types.query_execution_context._deserialize_json(
                 data["QueryExecutionContext"]
             )
         )
     if data.get("Status") is not None:
         import capo_athena.types.query_execution_status
 
-        out["status"] = capo_athena.types.query_execution_status.deserialize_json(
+        out["status"] = capo_athena.types.query_execution_status._deserialize_json(
             data["Status"]
         )
     if data.get("Statistics") is not None:
         import capo_athena.types.query_execution_statistics
 
         out["statistics"] = (
-            capo_athena.types.query_execution_statistics.deserialize_json(
+            capo_athena.types.query_execution_statistics._deserialize_json(
                 data["Statistics"]
             )
         )
@@ -147,14 +147,14 @@ def deserialize_json(data: dict) -> QueryExecution:
     if data.get("EngineVersion") is not None:
         import capo_athena.types.engine_version
 
-        out["engine_version"] = capo_athena.types.engine_version.deserialize_json(
+        out["engine_version"] = capo_athena.types.engine_version._deserialize_json(
             data["EngineVersion"]
         )
     if data.get("ExecutionParameters") is not None:
         import capo_athena.types.execution_parameters
 
         out["execution_parameters"] = (
-            capo_athena.types.execution_parameters.deserialize_json(
+            capo_athena.types.execution_parameters._deserialize_json(
                 data["ExecutionParameters"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> QueryExecution:
         import capo_athena.types.query_results_s3_access_grants_configuration
 
         out["query_results_s3_access_grants_configuration"] = (
-            capo_athena.types.query_results_s3_access_grants_configuration.deserialize_json(
+            capo_athena.types.query_results_s3_access_grants_configuration._deserialize_json(
                 data["QueryResultsS3AccessGrantsConfiguration"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> QueryExecution:
         import capo_athena.types.engine_configuration
 
         out["engine_configuration"] = (
-            capo_athena.types.engine_configuration.deserialize_json(
+            capo_athena.types.engine_configuration._deserialize_json(
                 data["EngineConfiguration"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> QueryExecution:
         import capo_athena.types.compatibility_result
 
         out["compatibility_result"] = (
-            capo_athena.types.compatibility_result.deserialize_json(
+            capo_athena.types.compatibility_result._deserialize_json(
                 data["CompatibilityResult"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_json(data: dict) -> QueryExecution:
         import capo_athena.types.compatibility_context
 
         out["compatibility_context"] = (
-            capo_athena.types.compatibility_context.deserialize_json(
+            capo_athena.types.compatibility_context._deserialize_json(
                 data["CompatibilityContext"]
             )
         )

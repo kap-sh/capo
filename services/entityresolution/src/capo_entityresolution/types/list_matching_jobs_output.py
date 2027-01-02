@@ -17,12 +17,12 @@ class ListMatchingJobsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMatchingJobsOutput:
+def _deserialize_json(data: dict) -> ListMatchingJobsOutput:
     out: ListMatchingJobsOutput = {}  # type: ignore[typeddict-item]
     if data.get("jobs") is not None:
         import capo_entityresolution.types.job_list
 
-        out["jobs"] = capo_entityresolution.types.job_list.deserialize_json(
+        out["jobs"] = capo_entityresolution.types.job_list._deserialize_json(
             data["jobs"]
         )
     if data.get("nextToken") is not None:

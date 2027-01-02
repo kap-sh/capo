@@ -22,7 +22,7 @@ class ModifyUsageLimitMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyUsageLimitMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,6 +33,6 @@ def serialize_query(
     if "breach_action" in value:
         import capo_redshift.types.usage_limit_breach_action
 
-        capo_redshift.types.usage_limit_breach_action.serialize_query(
+        capo_redshift.types.usage_limit_breach_action._serialize_query(
             value["breach_action"], pairs, f"{key_prefix}BreachAction"
         )

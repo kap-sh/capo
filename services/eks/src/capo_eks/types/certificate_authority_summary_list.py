@@ -11,12 +11,12 @@ CertificateAuthoritySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CertificateAuthoritySummaryList:
+def _deserialize_json(data: list) -> CertificateAuthoritySummaryList:
     import capo_eks.types.certificate_authority_summary
 
     out: CertificateAuthoritySummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.certificate_authority_summary.deserialize_json(item))
+        out.append(capo_eks.types.certificate_authority_summary._deserialize_json(item))
     return out

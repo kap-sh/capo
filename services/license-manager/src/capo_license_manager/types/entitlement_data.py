@@ -19,7 +19,7 @@ class EntitlementData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntitlementData) -> dict:
+def _serialize_aws_json_1_1(value: EntitlementData) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "value" in value:
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: EntitlementData) -> dict:
     import capo_license_manager.types.entitlement_data_unit
 
     out["Unit"] = (
-        capo_license_manager.types.entitlement_data_unit.serialize_aws_json_1_1(
+        capo_license_manager.types.entitlement_data_unit._serialize_aws_json_1_1(
             value["unit"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EntitlementData:
+def _deserialize_aws_json_1_1(data: dict) -> EntitlementData:
     out: EntitlementData = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntitlementData:
         import capo_license_manager.types.entitlement_data_unit
 
         out["unit"] = (
-            capo_license_manager.types.entitlement_data_unit.deserialize_aws_json_1_1(
+            capo_license_manager.types.entitlement_data_unit._deserialize_aws_json_1_1(
                 data["Unit"]
             )
         )

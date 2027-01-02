@@ -11,21 +11,21 @@ ExpressionVariables: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpressionVariables) -> list:
+def _serialize_json(value: ExpressionVariables) -> list:
     import capo_iotsitewise.types.expression_variable
 
     out: list = []
     for item in value:
-        out.append(capo_iotsitewise.types.expression_variable.serialize_json(item))
+        out.append(capo_iotsitewise.types.expression_variable._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ExpressionVariables:
+def _deserialize_json(data: list) -> ExpressionVariables:
     import capo_iotsitewise.types.expression_variable
 
     out: ExpressionVariables = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.expression_variable.deserialize_json(item))
+        out.append(capo_iotsitewise.types.expression_variable._deserialize_json(item))
     return out

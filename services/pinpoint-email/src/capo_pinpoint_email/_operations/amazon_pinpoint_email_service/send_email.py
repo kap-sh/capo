@@ -40,35 +40,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccountSuspendedException":
-            raise capo_pinpoint_email.errors.account_suspended_exception.AccountSuspendedException.from_json(
+            raise capo_pinpoint_email.errors.account_suspended_exception.AccountSuspendedException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_pinpoint_email.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_pinpoint_email.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_pinpoint_email.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_pinpoint_email.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "MailFromDomainNotVerifiedException":
-            raise capo_pinpoint_email.errors.mail_from_domain_not_verified_exception.MailFromDomainNotVerifiedException.from_json(
+            raise capo_pinpoint_email.errors.mail_from_domain_not_verified_exception.MailFromDomainNotVerifiedException._from_json(
                 data, message, response=response
             )
         case "MessageRejected":
-            raise capo_pinpoint_email.errors.message_rejected.MessageRejected.from_json(
+            raise capo_pinpoint_email.errors.message_rejected.MessageRejected._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_pinpoint_email.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_pinpoint_email.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "SendingPausedException":
-            raise capo_pinpoint_email.errors.sending_paused_exception.SendingPausedException.from_json(
+            raise capo_pinpoint_email.errors.sending_paused_exception.SendingPausedException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_pinpoint_email.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_pinpoint_email.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -79,7 +79,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint_email.types.send_email_response.SendEmailResponse:
     out: capo_pinpoint_email.types.send_email_response.SendEmailResponse = (
-        capo_pinpoint_email.types.send_email_response.deserialize_json(
+        capo_pinpoint_email.types.send_email_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -90,7 +90,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pinpoint_email.types.send_email_response.SendEmailResponse:
     out: capo_pinpoint_email.types.send_email_response.SendEmailResponse = (
-        capo_pinpoint_email.types.send_email_response.deserialize_json(
+        capo_pinpoint_email.types.send_email_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -141,7 +141,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_pinpoint_email.types.send_email_request.serialize_json(input_),
+        capo_pinpoint_email.types.send_email_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

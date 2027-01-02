@@ -16,26 +16,26 @@ class ExportingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportingConfig) -> dict:
+def _serialize_json(value: ExportingConfig) -> dict:
     out: dict = {}
     if "s3_exporting" in value:
         import capo_customer_profiles.types.s3_exporting_config
 
         out["S3Exporting"] = (
-            capo_customer_profiles.types.s3_exporting_config.serialize_json(
+            capo_customer_profiles.types.s3_exporting_config._serialize_json(
                 value["s3_exporting"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExportingConfig:
+def _deserialize_json(data: dict) -> ExportingConfig:
     out: ExportingConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Exporting") is not None:
         import capo_customer_profiles.types.s3_exporting_config
 
         out["s3_exporting"] = (
-            capo_customer_profiles.types.s3_exporting_config.deserialize_json(
+            capo_customer_profiles.types.s3_exporting_config._deserialize_json(
                 data["S3Exporting"]
             )
         )

@@ -11,12 +11,12 @@ EffectiveLimitList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EffectiveLimitList:
+def _deserialize_json(data: list) -> EffectiveLimitList:
     import capo_quicksight.types.effective_limit
 
     out: EffectiveLimitList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.effective_limit.deserialize_json(item))
+        out.append(capo_quicksight.types.effective_limit._deserialize_json(item))
     return out

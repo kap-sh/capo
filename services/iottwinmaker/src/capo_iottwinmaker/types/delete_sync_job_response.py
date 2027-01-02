@@ -14,7 +14,7 @@ class DeleteSyncJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSyncJobResponse:
+def _deserialize_json(data: dict) -> DeleteSyncJobResponse:
     out: DeleteSyncJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         out["state"] = data["state"]

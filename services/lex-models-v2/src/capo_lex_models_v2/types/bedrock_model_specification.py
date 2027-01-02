@@ -29,14 +29,14 @@ class BedrockModelSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockModelSpecification) -> dict:
+def _serialize_json(value: BedrockModelSpecification) -> dict:
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     if "guardrail" in value:
         import capo_lex_models_v2.types.bedrock_guardrail_configuration
 
         out["guardrail"] = (
-            capo_lex_models_v2.types.bedrock_guardrail_configuration.serialize_json(
+            capo_lex_models_v2.types.bedrock_guardrail_configuration._serialize_json(
                 value["guardrail"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: BedrockModelSpecification) -> dict:
         import capo_lex_models_v2.types.bedrock_trace_status
 
         out["traceStatus"] = (
-            capo_lex_models_v2.types.bedrock_trace_status.serialize_json(
+            capo_lex_models_v2.types.bedrock_trace_status._serialize_json(
                 value["trace_status"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: BedrockModelSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BedrockModelSpecification:
+def _deserialize_json(data: dict) -> BedrockModelSpecification:
     out: BedrockModelSpecification = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> BedrockModelSpecification:
         import capo_lex_models_v2.types.bedrock_guardrail_configuration
 
         out["guardrail"] = (
-            capo_lex_models_v2.types.bedrock_guardrail_configuration.deserialize_json(
+            capo_lex_models_v2.types.bedrock_guardrail_configuration._deserialize_json(
                 data["guardrail"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> BedrockModelSpecification:
         import capo_lex_models_v2.types.bedrock_trace_status
 
         out["trace_status"] = (
-            capo_lex_models_v2.types.bedrock_trace_status.deserialize_json(
+            capo_lex_models_v2.types.bedrock_trace_status._deserialize_json(
                 data["traceStatus"]
             )
         )

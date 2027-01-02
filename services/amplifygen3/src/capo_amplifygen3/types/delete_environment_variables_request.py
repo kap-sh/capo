@@ -20,6 +20,6 @@ class DeleteEnvironmentVariablesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEnvironmentVariablesRequest) -> dict:
+def _serialize_json(value: DeleteEnvironmentVariablesRequest) -> dict:
     out: dict = {}
     return out

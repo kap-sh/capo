@@ -32,13 +32,13 @@ class TopicCategoryFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicCategoryFilter) -> dict:
+def _serialize_json(value: TopicCategoryFilter) -> dict:
     out: dict = {}
     if "category_filter_function" in value:
         import capo_quicksight.types.category_filter_function
 
         out["CategoryFilterFunction"] = (
-            capo_quicksight.types.category_filter_function.serialize_json(
+            capo_quicksight.types.category_filter_function._serialize_json(
                 value["category_filter_function"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: TopicCategoryFilter) -> dict:
         import capo_quicksight.types.category_filter_type
 
         out["CategoryFilterType"] = (
-            capo_quicksight.types.category_filter_type.serialize_json(
+            capo_quicksight.types.category_filter_type._serialize_json(
                 value["category_filter_type"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: TopicCategoryFilter) -> dict:
         import capo_quicksight.types.topic_category_filter_constant
 
         out["Constant"] = (
-            capo_quicksight.types.topic_category_filter_constant.serialize_json(
+            capo_quicksight.types.topic_category_filter_constant._serialize_json(
                 value["constant"]
             )
         )
@@ -62,19 +62,19 @@ def serialize_json(value: TopicCategoryFilter) -> dict:
     if "null_filter" in value:
         import capo_quicksight.types.null_filter_type
 
-        out["NullFilter"] = capo_quicksight.types.null_filter_type.serialize_json(
+        out["NullFilter"] = capo_quicksight.types.null_filter_type._serialize_json(
             value["null_filter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicCategoryFilter:
+def _deserialize_json(data: dict) -> TopicCategoryFilter:
     out: TopicCategoryFilter = {}  # type: ignore[typeddict-item]
     if data.get("CategoryFilterFunction") is not None:
         import capo_quicksight.types.category_filter_function
 
         out["category_filter_function"] = (
-            capo_quicksight.types.category_filter_function.deserialize_json(
+            capo_quicksight.types.category_filter_function._deserialize_json(
                 data["CategoryFilterFunction"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> TopicCategoryFilter:
         import capo_quicksight.types.category_filter_type
 
         out["category_filter_type"] = (
-            capo_quicksight.types.category_filter_type.deserialize_json(
+            capo_quicksight.types.category_filter_type._deserialize_json(
                 data["CategoryFilterType"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> TopicCategoryFilter:
         import capo_quicksight.types.topic_category_filter_constant
 
         out["constant"] = (
-            capo_quicksight.types.topic_category_filter_constant.deserialize_json(
+            capo_quicksight.types.topic_category_filter_constant._deserialize_json(
                 data["Constant"]
             )
         )
@@ -101,13 +101,13 @@ def deserialize_json(data: dict) -> TopicCategoryFilter:
     if data.get("NullFilter") is not None:
         import capo_quicksight.types.null_filter_type
 
-        out["null_filter"] = capo_quicksight.types.null_filter_type.deserialize_json(
+        out["null_filter"] = capo_quicksight.types.null_filter_type._deserialize_json(
             data["NullFilter"]
         )
     return out
 
 
-def redact_sensitive(value: TopicCategoryFilter) -> dict[str, Any]:
+def _redact_sensitive(value: TopicCategoryFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "constant" in value:
         out["constant"] = "*** Sensitive Data Redacted ***"

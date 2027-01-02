@@ -16,13 +16,13 @@ class CreateAndAttachS3AccessPointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAndAttachS3AccessPointResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAndAttachS3AccessPointResponse:
     out: CreateAndAttachS3AccessPointResponse = {}  # type: ignore[typeddict-item]
     if data.get("S3AccessPointAttachment") is not None:
         import capo_fsx.types.s3_access_point_attachment
 
         out["s3_access_point_attachment"] = (
-            capo_fsx.types.s3_access_point_attachment.deserialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_attachment._deserialize_aws_json_1_1(
                 data["S3AccessPointAttachment"]
             )
         )

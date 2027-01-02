@@ -38,14 +38,14 @@ class TargetHealthDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TargetHealthDescription:
+def _deserialize_query(el: Element) -> TargetHealthDescription:
     out: TargetHealthDescription = {}  # type: ignore[typeddict-item]
     child_target = el.find("Target")
     if child_target is not None:
         import capo_elastic_load_balancing_v2.types.target_description
 
         out["target"] = (
-            capo_elastic_load_balancing_v2.types.target_description.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_description._deserialize_query(
                 child_target
             )
         )
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> TargetHealthDescription:
         import capo_elastic_load_balancing_v2.types.target_health
 
         out["target_health"] = (
-            capo_elastic_load_balancing_v2.types.target_health.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_health._deserialize_query(
                 child_target_health
             )
         )
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> TargetHealthDescription:
         import capo_elastic_load_balancing_v2.types.anomaly_detection
 
         out["anomaly_detection"] = (
-            capo_elastic_load_balancing_v2.types.anomaly_detection.deserialize_query(
+            capo_elastic_load_balancing_v2.types.anomaly_detection._deserialize_query(
                 child_anomaly_detection
             )
         )
@@ -75,7 +75,7 @@ def deserialize_query(el: Element) -> TargetHealthDescription:
         import capo_elastic_load_balancing_v2.types.administrative_override
 
         out["administrative_override"] = (
-            capo_elastic_load_balancing_v2.types.administrative_override.deserialize_query(
+            capo_elastic_load_balancing_v2.types.administrative_override._deserialize_query(
                 child_administrative_override
             )
         )

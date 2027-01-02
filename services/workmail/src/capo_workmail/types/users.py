@@ -9,12 +9,12 @@ Users: TypeAlias = list["capo_workmail.types.user.User"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Users:
+def _deserialize_aws_json_1_1(data: list) -> Users:
     import capo_workmail.types.user
 
     out: Users = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workmail.types.user.deserialize_aws_json_1_1(item))
+        out.append(capo_workmail.types.user._deserialize_aws_json_1_1(item))
     return out

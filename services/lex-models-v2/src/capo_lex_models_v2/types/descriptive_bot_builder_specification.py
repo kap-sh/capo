@@ -19,21 +19,21 @@ class DescriptiveBotBuilderSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescriptiveBotBuilderSpecification) -> dict:
+def _serialize_json(value: DescriptiveBotBuilderSpecification) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "bedrock_model_specification" in value:
         import capo_lex_models_v2.types.bedrock_model_specification
 
         out["bedrockModelSpecification"] = (
-            capo_lex_models_v2.types.bedrock_model_specification.serialize_json(
+            capo_lex_models_v2.types.bedrock_model_specification._serialize_json(
                 value["bedrock_model_specification"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DescriptiveBotBuilderSpecification:
+def _deserialize_json(data: dict) -> DescriptiveBotBuilderSpecification:
     out: DescriptiveBotBuilderSpecification = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DescriptiveBotBuilderSpecification:
         import capo_lex_models_v2.types.bedrock_model_specification
 
         out["bedrock_model_specification"] = (
-            capo_lex_models_v2.types.bedrock_model_specification.deserialize_json(
+            capo_lex_models_v2.types.bedrock_model_specification._deserialize_json(
                 data["bedrockModelSpecification"]
             )
         )

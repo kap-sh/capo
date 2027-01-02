@@ -20,11 +20,11 @@ class UpdateInvestigationStateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInvestigationStateRequest) -> dict:
+def _serialize_json(value: UpdateInvestigationStateRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     out["InvestigationId"] = value["investigation_id"]
     import capo_detective.types.state
 
-    out["State"] = capo_detective.types.state.serialize_json(value["state"])
+    out["State"] = capo_detective.types.state._serialize_json(value["state"])
     return out

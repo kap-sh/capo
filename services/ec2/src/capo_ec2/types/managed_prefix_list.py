@@ -49,7 +49,7 @@ class ManagedPrefixList(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ManagedPrefixList:
+def _deserialize_ec2_query(el: Element) -> ManagedPrefixList:
     out: ManagedPrefixList = {}  # type: ignore[typeddict-item]
     child_prefix_list_id = el.find("prefixListId")
     if child_prefix_list_id is not None:
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> ManagedPrefixList:
     if child_state is not None:
         import capo_ec2.types.prefix_list_state
 
-        out["state"] = capo_ec2.types.prefix_list_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.prefix_list_state._deserialize_ec2_query(
             child_state
         )
     child_state_message = el.find("stateMessage")
@@ -83,7 +83,7 @@ def deserialize_ec2_query(el: Element) -> ManagedPrefixList:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
         out["owner_id"] = str(child_owner_id.text or "")

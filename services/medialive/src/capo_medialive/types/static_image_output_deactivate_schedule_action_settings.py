@@ -20,7 +20,7 @@ class StaticImageOutputDeactivateScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticImageOutputDeactivateScheduleActionSettings) -> dict:
+def _serialize_json(value: StaticImageOutputDeactivateScheduleActionSettings) -> dict:
     out: dict = {}
     if "fade_out" in value:
         out["fadeOut"] = value["fade_out"]
@@ -29,13 +29,13 @@ def serialize_json(value: StaticImageOutputDeactivateScheduleActionSettings) -> 
     if "output_names" in value:
         import capo_medialive.types.__list_of__string
 
-        out["outputNames"] = capo_medialive.types.__list_of__string.serialize_json(
+        out["outputNames"] = capo_medialive.types.__list_of__string._serialize_json(
             value["output_names"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> StaticImageOutputDeactivateScheduleActionSettings:
+def _deserialize_json(data: dict) -> StaticImageOutputDeactivateScheduleActionSettings:
     out: StaticImageOutputDeactivateScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("fadeOut") is not None:
         out["fade_out"] = data["fadeOut"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> StaticImageOutputDeactivateScheduleActionSet
     if data.get("outputNames") is not None:
         import capo_medialive.types.__list_of__string
 
-        out["output_names"] = capo_medialive.types.__list_of__string.deserialize_json(
+        out["output_names"] = capo_medialive.types.__list_of__string._deserialize_json(
             data["outputNames"]
         )
     return out

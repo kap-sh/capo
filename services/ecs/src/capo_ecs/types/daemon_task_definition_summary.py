@@ -26,14 +26,14 @@ class DaemonTaskDefinitionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DaemonTaskDefinitionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonTaskDefinitionSummary:
     out: DaemonTaskDefinitionSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("registeredAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["registered_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["registered_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["registeredAt"]
         )
     if data.get("registeredBy") is not None:
@@ -41,14 +41,14 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonTaskDefinitionSummary:
     if data.get("deleteRequestedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["delete_requested_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["delete_requested_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["deleteRequestedAt"]
         )
     if data.get("status") is not None:
         import capo_ecs.types.daemon_task_definition_status
 
         out["status"] = (
-            capo_ecs.types.daemon_task_definition_status.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_task_definition_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

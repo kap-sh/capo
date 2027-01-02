@@ -15,7 +15,7 @@ class CreateWorkflowStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWorkflowStepResponse:
+def _deserialize_json(data: dict) -> CreateWorkflowStepResponse:
     out: CreateWorkflowStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

@@ -17,12 +17,12 @@ class ListDataSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataSourcesResponse:
+def _deserialize_json(data: dict) -> ListDataSourcesResponse:
     out: ListDataSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataSources") is not None:
         import capo_appsync.types.data_sources
 
-        out["data_sources"] = capo_appsync.types.data_sources.deserialize_json(
+        out["data_sources"] = capo_appsync.types.data_sources._deserialize_json(
             data["dataSources"]
         )
     if data.get("nextToken") is not None:

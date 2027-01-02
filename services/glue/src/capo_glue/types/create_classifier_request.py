@@ -31,13 +31,13 @@ class CreateClassifierRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateClassifierRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateClassifierRequest) -> dict:
     out: dict = {}
     if "grok_classifier" in value:
         import capo_glue.types.create_grok_classifier_request
 
         out["GrokClassifier"] = (
-            capo_glue.types.create_grok_classifier_request.serialize_aws_json_1_1(
+            capo_glue.types.create_grok_classifier_request._serialize_aws_json_1_1(
                 value["grok_classifier"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: CreateClassifierRequest) -> dict:
         import capo_glue.types.create_xml_classifier_request
 
         out["XMLClassifier"] = (
-            capo_glue.types.create_xml_classifier_request.serialize_aws_json_1_1(
+            capo_glue.types.create_xml_classifier_request._serialize_aws_json_1_1(
                 value["xml_classifier"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: CreateClassifierRequest) -> dict:
         import capo_glue.types.create_json_classifier_request
 
         out["JsonClassifier"] = (
-            capo_glue.types.create_json_classifier_request.serialize_aws_json_1_1(
+            capo_glue.types.create_json_classifier_request._serialize_aws_json_1_1(
                 value["json_classifier"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: CreateClassifierRequest) -> dict:
         import capo_glue.types.create_csv_classifier_request
 
         out["CsvClassifier"] = (
-            capo_glue.types.create_csv_classifier_request.serialize_aws_json_1_1(
+            capo_glue.types.create_csv_classifier_request._serialize_aws_json_1_1(
                 value["csv_classifier"]
             )
         )

@@ -34,18 +34,20 @@ class LoRaWANMulticastGet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoRaWANMulticastGet:
+def _deserialize_json(data: dict) -> LoRaWANMulticastGet:
     out: LoRaWANMulticastGet = {}  # type: ignore[typeddict-item]
     if data.get("RfRegion") is not None:
         import capo_iot_wireless.types.supported_rf_region
 
-        out["rf_region"] = capo_iot_wireless.types.supported_rf_region.deserialize_json(
-            data["RfRegion"]
+        out["rf_region"] = (
+            capo_iot_wireless.types.supported_rf_region._deserialize_json(
+                data["RfRegion"]
+            )
         )
     if data.get("DlClass") is not None:
         import capo_iot_wireless.types.dl_class
 
-        out["dl_class"] = capo_iot_wireless.types.dl_class.deserialize_json(
+        out["dl_class"] = capo_iot_wireless.types.dl_class._deserialize_json(
             data["DlClass"]
         )
     if data.get("NumberOfDevicesRequested") is not None:
@@ -56,7 +58,7 @@ def deserialize_json(data: dict) -> LoRaWANMulticastGet:
         import capo_iot_wireless.types.participating_gateways_multicast
 
         out["participating_gateways"] = (
-            capo_iot_wireless.types.participating_gateways_multicast.deserialize_json(
+            capo_iot_wireless.types.participating_gateways_multicast._deserialize_json(
                 data["ParticipatingGateways"]
             )
         )
@@ -64,7 +66,7 @@ def deserialize_json(data: dict) -> LoRaWANMulticastGet:
         import capo_iot_wireless.types.default_session_parameters_multicast
 
         out["default_session_parameters"] = (
-            capo_iot_wireless.types.default_session_parameters_multicast.deserialize_json(
+            capo_iot_wireless.types.default_session_parameters_multicast._deserialize_json(
                 data["DefaultSessionParameters"]
             )
         )

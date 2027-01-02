@@ -20,22 +20,22 @@ class UpdateUserIdentityInfoRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserIdentityInfoRequest) -> dict:
+def _serialize_json(value: UpdateUserIdentityInfoRequest) -> dict:
     out: dict = {}
     import capo_connect.types.user_identity_info
 
-    out["IdentityInfo"] = capo_connect.types.user_identity_info.serialize_json(
+    out["IdentityInfo"] = capo_connect.types.user_identity_info._serialize_json(
         value["identity_info"]
     )
     return out
 
 
-def redact_sensitive(value: UpdateUserIdentityInfoRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserIdentityInfoRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_info" in value:
         import capo_connect.types.user_identity_info
 
-        out["identity_info"] = capo_connect.types.user_identity_info.redact_sensitive(
+        out["identity_info"] = capo_connect.types.user_identity_info._redact_sensitive(
             value["identity_info"]
         )
     return out

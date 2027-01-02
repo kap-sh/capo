@@ -11,7 +11,7 @@ ImageFormatList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ImageFormatList:
+def _deserialize_cbor(data: list) -> ImageFormatList:
     import capo_partnercentral_marketing.types.image_format
 
     out: ImageFormatList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> ImageFormatList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_marketing.types.image_format.deserialize_cbor(item)
+            capo_partnercentral_marketing.types.image_format._deserialize_cbor(item)
         )
     return out

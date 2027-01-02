@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBCapacityReservationNotFound":
-            raise capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault.from_query(
+            raise capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBCapacityReservationState":
-            raise capo_rds.errors.invalid_db_capacity_reservation_state_fault.InvalidDBCapacityReservationStateFault.from_query(
+            raise capo_rds.errors.invalid_db_capacity_reservation_state_fault.InvalidDBCapacityReservationStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_rds.types.cancel_db_capacity_reservation_response.CancelDBCapacityReservationResponse:
     root = fromstring(response.read())
     result = root.find("CancelDBCapacityReservationResult")
-    out: capo_rds.types.cancel_db_capacity_reservation_response.CancelDBCapacityReservationResponse = capo_rds.types.cancel_db_capacity_reservation_response.deserialize_query(
+    out: capo_rds.types.cancel_db_capacity_reservation_response.CancelDBCapacityReservationResponse = capo_rds.types.cancel_db_capacity_reservation_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_rds.types.cancel_db_capacity_reservation_response.CancelDBCapacityReservationResponse:
     root = fromstring(await response.aread())
     result = root.find("CancelDBCapacityReservationResult")
-    out: capo_rds.types.cancel_db_capacity_reservation_response.CancelDBCapacityReservationResponse = capo_rds.types.cancel_db_capacity_reservation_response.deserialize_query(
+    out: capo_rds.types.cancel_db_capacity_reservation_response.CancelDBCapacityReservationResponse = capo_rds.types.cancel_db_capacity_reservation_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CancelDBCapacityReservation"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.cancel_db_capacity_reservation_request.serialize_query(
+    capo_rds.types.cancel_db_capacity_reservation_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

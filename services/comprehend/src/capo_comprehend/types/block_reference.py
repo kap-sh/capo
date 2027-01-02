@@ -24,7 +24,7 @@ class BlockReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BlockReference:
+def _deserialize_aws_json_1_1(data: dict) -> BlockReference:
     out: BlockReference = {}  # type: ignore[typeddict-item]
     if data.get("BlockId") is not None:
         out["block_id"] = data["BlockId"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> BlockReference:
         import capo_comprehend.types.list_of_child_blocks
 
         out["child_blocks"] = (
-            capo_comprehend.types.list_of_child_blocks.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_child_blocks._deserialize_aws_json_1_1(
                 data["ChildBlocks"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> BlockReference:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BlockReference:
+def _deserialize_cbor(data: dict) -> BlockReference:
     out: BlockReference = {}  # type: ignore[typeddict-item]
     if data.get("BlockId") is not None:
         out["block_id"] = data["BlockId"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> BlockReference:
         import capo_comprehend.types.list_of_child_blocks
 
         out["child_blocks"] = (
-            capo_comprehend.types.list_of_child_blocks.deserialize_cbor(
+            capo_comprehend.types.list_of_child_blocks._deserialize_cbor(
                 data["ChildBlocks"]
             )
         )

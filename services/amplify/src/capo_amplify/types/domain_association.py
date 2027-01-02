@@ -54,7 +54,7 @@ class DomainAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainAssociation:
+def _deserialize_json(data: dict) -> DomainAssociation:
     out: DomainAssociation = {}  # type: ignore[typeddict-item]
     if data.get("domainAssociationArn") is not None:
         out["domain_association_arn"] = data["domainAssociationArn"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> DomainAssociation:
         import capo_amplify.types.auto_sub_domain_creation_patterns
 
         out["auto_sub_domain_creation_patterns"] = (
-            capo_amplify.types.auto_sub_domain_creation_patterns.deserialize_json(
+            capo_amplify.types.auto_sub_domain_creation_patterns._deserialize_json(
                 data["autoSubDomainCreationPatterns"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> DomainAssociation:
     if data.get("domainStatus") is not None:
         import capo_amplify.types.domain_status
 
-        out["domain_status"] = capo_amplify.types.domain_status.deserialize_json(
+        out["domain_status"] = capo_amplify.types.domain_status._deserialize_json(
             data["domainStatus"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> DomainAssociation:
     if data.get("updateStatus") is not None:
         import capo_amplify.types.update_status
 
-        out["update_status"] = capo_amplify.types.update_status.deserialize_json(
+        out["update_status"] = capo_amplify.types.update_status._deserialize_json(
             data["updateStatus"]
         )
     if data.get("statusReason") is not None:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> DomainAssociation:
     if data.get("subDomains") is not None:
         import capo_amplify.types.sub_domains
 
-        out["sub_domains"] = capo_amplify.types.sub_domains.deserialize_json(
+        out["sub_domains"] = capo_amplify.types.sub_domains._deserialize_json(
             data["subDomains"]
         )
     else:
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> DomainAssociation:
     if data.get("certificate") is not None:
         import capo_amplify.types.certificate
 
-        out["certificate"] = capo_amplify.types.certificate.deserialize_json(
+        out["certificate"] = capo_amplify.types.certificate._deserialize_json(
             data["certificate"]
         )
     return out

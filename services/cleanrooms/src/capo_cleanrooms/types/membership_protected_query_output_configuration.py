@@ -21,7 +21,7 @@ MembershipProtectedQueryOutputConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipProtectedQueryOutputConfiguration) -> dict:
+def _serialize_json(value: MembershipProtectedQueryOutputConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MembershipProtectedQueryOutputConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: MembershipProtectedQueryOutputConfiguration) -> dict:
         import capo_cleanrooms.types.protected_query_s3_output_configuration
 
         return {
-            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration.serialize_json(
+            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration._serialize_json(
                 value["s3"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: MembershipProtectedQueryOutputConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> MembershipProtectedQueryOutputConfiguration:
+def _deserialize_json(data: dict) -> MembershipProtectedQueryOutputConfiguration:
     if data.get("s3") is not None:
         import capo_cleanrooms.types.protected_query_s3_output_configuration
 
         return {
-            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration.deserialize_json(
+            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration._deserialize_json(
                 data["s3"]
             )
         }

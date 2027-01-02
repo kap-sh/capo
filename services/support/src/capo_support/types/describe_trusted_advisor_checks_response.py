@@ -14,13 +14,13 @@ class DescribeTrustedAdvisorChecksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTrustedAdvisorChecksResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTrustedAdvisorChecksResponse:
     out: DescribeTrustedAdvisorChecksResponse = {}  # type: ignore[typeddict-item]
     if data.get("checks") is not None:
         import capo_support.types.trusted_advisor_check_list
 
         out["checks"] = (
-            capo_support.types.trusted_advisor_check_list.deserialize_aws_json_1_1(
+            capo_support.types.trusted_advisor_check_list._deserialize_aws_json_1_1(
                 data["checks"]
             )
         )

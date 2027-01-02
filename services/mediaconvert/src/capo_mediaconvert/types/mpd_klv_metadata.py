@@ -10,9 +10,9 @@ MpdKlvMetadata: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MpdKlvMetadata) -> str:
+def _serialize_json(value: MpdKlvMetadata) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MpdKlvMetadata:
+def _deserialize_json(data: str) -> MpdKlvMetadata:
     return cast(MpdKlvMetadata, data)

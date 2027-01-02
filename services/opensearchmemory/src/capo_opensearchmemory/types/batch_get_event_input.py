@@ -23,7 +23,7 @@ class BatchGetEventInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetEventInput) -> dict:
+def _serialize_aws_json_1_0(value: BatchGetEventInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     if "actor_id" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: BatchGetEventInput) -> dict:
     import capo_opensearchmemory.types.batch_get_event_id_list
 
     out["eventIds"] = (
-        capo_opensearchmemory.types.batch_get_event_id_list.serialize_aws_json_1_0(
+        capo_opensearchmemory.types.batch_get_event_id_list._serialize_aws_json_1_0(
             value["event_ids"]
         )
     )

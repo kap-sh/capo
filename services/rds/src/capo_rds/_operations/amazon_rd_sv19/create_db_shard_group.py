@@ -41,31 +41,31 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBShardGroupAlreadyExists":
-            raise capo_rds.errors.db_shard_group_already_exists_fault.DBShardGroupAlreadyExistsFault.from_query(
+            raise capo_rds.errors.db_shard_group_already_exists_fault.DBShardGroupAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidVPCNetworkStateFault":
-            raise capo_rds.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault.from_query(
+            raise capo_rds.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault._from_query(
                 error_el, message, response=response
             )
         case "MaxDBShardGroupLimitReached":
-            raise capo_rds.errors.max_db_shard_group_limit_reached.MaxDBShardGroupLimitReached.from_query(
+            raise capo_rds.errors.max_db_shard_group_limit_reached.MaxDBShardGroupLimitReached._from_query(
                 error_el, message, response=response
             )
         case "NetworkTypeNotSupported":
-            raise capo_rds.errors.network_type_not_supported.NetworkTypeNotSupported.from_query(
+            raise capo_rds.errors.network_type_not_supported.NetworkTypeNotSupported._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedDBEngineVersion":
-            raise capo_rds.errors.unsupported_db_engine_version_fault.UnsupportedDBEngineVersionFault.from_query(
+            raise capo_rds.errors.unsupported_db_engine_version_fault.UnsupportedDBEngineVersionFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -78,7 +78,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateDBShardGroupResult")
     out: capo_rds.types.db_shard_group.DBShardGroup = (
-        capo_rds.types.db_shard_group.deserialize_query(
+        capo_rds.types.db_shard_group._deserialize_query(
             result if result is not None else root
         )
     )
@@ -91,7 +91,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateDBShardGroupResult")
     out: capo_rds.types.db_shard_group.DBShardGroup = (
-        capo_rds.types.db_shard_group.deserialize_query(
+        capo_rds.types.db_shard_group._deserialize_query(
             result if result is not None else root
         )
     )
@@ -144,7 +144,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateDBShardGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.create_db_shard_group_message.serialize_query(input_, pairs, "")
+    capo_rds.types.create_db_shard_group_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

@@ -14,13 +14,13 @@ class IdNamespaceIdMappingWorkflowMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdNamespaceIdMappingWorkflowMetadata:
+def _deserialize_json(data: dict) -> IdNamespaceIdMappingWorkflowMetadata:
     out: IdNamespaceIdMappingWorkflowMetadata = {}  # type: ignore[typeddict-item]
     if data.get("idMappingType") is not None:
         import capo_entityresolution.types.id_mapping_type
 
         out["id_mapping_type"] = (
-            capo_entityresolution.types.id_mapping_type.deserialize_json(
+            capo_entityresolution.types.id_mapping_type._deserialize_json(
                 data["idMappingType"]
             )
         )

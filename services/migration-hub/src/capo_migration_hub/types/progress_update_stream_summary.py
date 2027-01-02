@@ -16,7 +16,7 @@ class ProgressUpdateStreamSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProgressUpdateStreamSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ProgressUpdateStreamSummary:
     out: ProgressUpdateStreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProgressUpdateStreamName") is not None:
         out["progress_update_stream_name"] = data["ProgressUpdateStreamName"]

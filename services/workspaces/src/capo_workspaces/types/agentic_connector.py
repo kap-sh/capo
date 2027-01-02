@@ -72,7 +72,7 @@ class AgenticConnector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgenticConnector:
+def _deserialize_aws_json_1_1(data: dict) -> AgenticConnector:
     out: AgenticConnector = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_server_type
 
         out["server_type"] = (
-            capo_workspaces.types.agentic_connector_server_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_server_type._deserialize_aws_json_1_1(
                 data["ServerType"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_arguments
 
         out["args"] = (
-            capo_workspaces.types.agentic_connector_arguments.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_arguments._deserialize_aws_json_1_1(
                 data["Args"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_auth_type
 
         out["auth_type"] = (
-            capo_workspaces.types.agentic_connector_auth_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_auth_type._deserialize_aws_json_1_1(
                 data["AuthType"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_o_auth_config
 
         out["o_auth_config"] = (
-            capo_workspaces.types.agentic_connector_o_auth_config.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_o_auth_config._deserialize_aws_json_1_1(
                 data["OAuthConfig"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_tool_names
 
         out["allowed_tools"] = (
-            capo_workspaces.types.agentic_connector_tool_names.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_tool_names._deserialize_aws_json_1_1(
                 data["AllowedTools"]
             )
         )
@@ -148,27 +148,27 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_tool_names
 
         out["blocked_tools"] = (
-            capo_workspaces.types.agentic_connector_tool_names.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_tool_names._deserialize_aws_json_1_1(
                 data["BlockedTools"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created_at"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["updated_at"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("ActivationStatus") is not None:
         import capo_workspaces.types.agentic_connector_activation_status
 
         out["activation_status"] = (
-            capo_workspaces.types.agentic_connector_activation_status.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_activation_status._deserialize_aws_json_1_1(
                 data["ActivationStatus"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticConnector:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticConnector:
+def _deserialize_cbor(data: dict) -> AgenticConnector:
     out: AgenticConnector = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -199,7 +199,7 @@ def deserialize_cbor(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_server_type
 
         out["server_type"] = (
-            capo_workspaces.types.agentic_connector_server_type.deserialize_cbor(
+            capo_workspaces.types.agentic_connector_server_type._deserialize_cbor(
                 data["ServerType"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_cbor(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_arguments
 
         out["args"] = (
-            capo_workspaces.types.agentic_connector_arguments.deserialize_cbor(
+            capo_workspaces.types.agentic_connector_arguments._deserialize_cbor(
                 data["Args"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_cbor(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_auth_type
 
         out["auth_type"] = (
-            capo_workspaces.types.agentic_connector_auth_type.deserialize_cbor(
+            capo_workspaces.types.agentic_connector_auth_type._deserialize_cbor(
                 data["AuthType"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_cbor(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_o_auth_config
 
         out["o_auth_config"] = (
-            capo_workspaces.types.agentic_connector_o_auth_config.deserialize_cbor(
+            capo_workspaces.types.agentic_connector_o_auth_config._deserialize_cbor(
                 data["OAuthConfig"]
             )
         )
@@ -251,7 +251,7 @@ def deserialize_cbor(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_tool_names
 
         out["allowed_tools"] = (
-            capo_workspaces.types.agentic_connector_tool_names.deserialize_cbor(
+            capo_workspaces.types.agentic_connector_tool_names._deserialize_cbor(
                 data["AllowedTools"]
             )
         )
@@ -259,27 +259,27 @@ def deserialize_cbor(data: dict) -> AgenticConnector:
         import capo_workspaces.types.agentic_connector_tool_names
 
         out["blocked_tools"] = (
-            capo_workspaces.types.agentic_connector_tool_names.deserialize_cbor(
+            capo_workspaces.types.agentic_connector_tool_names._deserialize_cbor(
                 data["BlockedTools"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created_at"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["updated_at"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["UpdatedAt"]
         )
     if data.get("ActivationStatus") is not None:
         import capo_workspaces.types.agentic_connector_activation_status
 
         out["activation_status"] = (
-            capo_workspaces.types.agentic_connector_activation_status.deserialize_cbor(
+            capo_workspaces.types.agentic_connector_activation_status._deserialize_cbor(
                 data["ActivationStatus"]
             )
         )

@@ -16,7 +16,7 @@ class AnywhereSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnywhereSettings) -> dict:
+def _serialize_json(value: AnywhereSettings) -> dict:
     out: dict = {}
     if "channel_placement_group_id" in value:
         out["channelPlacementGroupId"] = value["channel_placement_group_id"]

@@ -14,14 +14,14 @@ class S3AccessPointVpcConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3AccessPointVpcConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: S3AccessPointVpcConfiguration) -> dict:
     out: dict = {}
     if "vpc_id" in value:
         out["VpcId"] = value["vpc_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3AccessPointVpcConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> S3AccessPointVpcConfiguration:
     out: S3AccessPointVpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]

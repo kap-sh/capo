@@ -14,6 +14,6 @@ class GetKnowledgeBaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetKnowledgeBaseRequest) -> dict:
+def _serialize_json(value: GetKnowledgeBaseRequest) -> dict:
     out: dict = {}
     return out

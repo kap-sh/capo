@@ -28,12 +28,12 @@ class ListEnabledBaselinesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEnabledBaselinesInput) -> dict:
+def _serialize_json(value: ListEnabledBaselinesInput) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_controltower.types.enabled_baseline_filter
 
-        out["filter"] = capo_controltower.types.enabled_baseline_filter.serialize_json(
+        out["filter"] = capo_controltower.types.enabled_baseline_filter._serialize_json(
             value["filter"]
         )
     if "next_token" in value:

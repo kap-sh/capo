@@ -16,14 +16,14 @@ class NotificationProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotificationProperty) -> dict:
+def _serialize_aws_json_1_1(value: NotificationProperty) -> dict:
     out: dict = {}
     if "notify_delay_after" in value:
         out["NotifyDelayAfter"] = value["notify_delay_after"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NotificationProperty:
+def _deserialize_aws_json_1_1(data: dict) -> NotificationProperty:
     out: NotificationProperty = {}  # type: ignore[typeddict-item]
     if data.get("NotifyDelayAfter") is not None:
         out["notify_delay_after"] = data["NotifyDelayAfter"]

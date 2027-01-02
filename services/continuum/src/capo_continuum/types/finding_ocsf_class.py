@@ -10,5 +10,5 @@ FindingOcsfClass: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FindingOcsfClass:
+def _deserialize_json(data: str) -> FindingOcsfClass:
     return cast(FindingOcsfClass, data)

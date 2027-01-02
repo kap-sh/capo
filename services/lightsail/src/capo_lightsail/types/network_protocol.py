@@ -12,9 +12,9 @@ NetworkProtocol: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkProtocol) -> str:
+def _serialize_aws_json_1_1(value: NetworkProtocol) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> NetworkProtocol:
+def _deserialize_aws_json_1_1(data: str) -> NetworkProtocol:
     return cast(NetworkProtocol, data)

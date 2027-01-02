@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "TrustStoreInUse":
-            raise capo_elastic_load_balancing_v2.errors.trust_store_in_use_exception.TrustStoreInUseException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.trust_store_in_use_exception.TrustStoreInUseException._from_query(
                 error_el, message, response=response
             )
         case "TrustStoreNotFound":
-            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -113,7 +113,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteTrustStore"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.delete_trust_store_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.delete_trust_store_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

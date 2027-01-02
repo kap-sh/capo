@@ -32,7 +32,7 @@ class UpdateRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRuleResponse:
+def _deserialize_json(data: dict) -> UpdateRuleResponse:
     out: UpdateRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -45,13 +45,15 @@ def deserialize_json(data: dict) -> UpdateRuleResponse:
     if data.get("match") is not None:
         import capo_vpc_lattice.types.rule_match
 
-        out["match"] = capo_vpc_lattice.types.rule_match.deserialize_json(data["match"])
+        out["match"] = capo_vpc_lattice.types.rule_match._deserialize_json(
+            data["match"]
+        )
     if data.get("priority") is not None:
         out["priority"] = data["priority"]
     if data.get("action") is not None:
         import capo_vpc_lattice.types.rule_action
 
-        out["action"] = capo_vpc_lattice.types.rule_action.deserialize_json(
+        out["action"] = capo_vpc_lattice.types.rule_action._deserialize_json(
             data["action"]
         )
     return out

@@ -9,18 +9,18 @@ CredentialList: TypeAlias = list["capo_chime_sdk_voice.types.credential.Credenti
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialList) -> list:
+def _serialize_json(value: CredentialList) -> list:
     import capo_chime_sdk_voice.types.credential
 
     out: list = []
     for item in value:
-        out.append(capo_chime_sdk_voice.types.credential.serialize_json(item))
+        out.append(capo_chime_sdk_voice.types.credential._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: CredentialList) -> list[Any]:
+def _redact_sensitive(value: CredentialList) -> list[Any]:
     import capo_chime_sdk_voice.types.credential
 
     return [
-        capo_chime_sdk_voice.types.credential.redact_sensitive(item) for item in value
+        capo_chime_sdk_voice.types.credential._redact_sensitive(item) for item in value
     ]

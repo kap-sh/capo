@@ -16,7 +16,7 @@ class CreatePublicIpv4PoolResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreatePublicIpv4PoolResult:
+def _deserialize_ec2_query(el: Element) -> CreatePublicIpv4PoolResult:
     out: CreatePublicIpv4PoolResult = {}  # type: ignore[typeddict-item]
     child_pool_id = el.find("poolId")
     if child_pool_id is not None:

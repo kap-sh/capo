@@ -9,12 +9,12 @@ CvssScoreList: TypeAlias = list["capo_imagebuilder.types.cvss_score.CvssScore"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CvssScoreList:
+def _deserialize_json(data: list) -> CvssScoreList:
     import capo_imagebuilder.types.cvss_score
 
     out: CvssScoreList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_imagebuilder.types.cvss_score.deserialize_json(item))
+        out.append(capo_imagebuilder.types.cvss_score._deserialize_json(item))
     return out

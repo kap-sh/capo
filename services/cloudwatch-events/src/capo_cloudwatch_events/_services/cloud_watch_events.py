@@ -257,7 +257,7 @@ class CloudWatchEventsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CloudWatchEventsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -326,7 +326,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ActivateEventSource")
         )
         input_: capo_cloudwatch_events.types.activate_event_source_request.ActivateEventSourceRequest = {
@@ -374,7 +374,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelReplay")
         )
         input_: capo_cloudwatch_events.types.cancel_replay_request.CancelReplayRequest = {
@@ -436,7 +436,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApiDestination")
         )
         input_: capo_cloudwatch_events.types.create_api_destination_request.CreateApiDestinationRequest = {
@@ -509,7 +509,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateArchive")
         )
         input_: capo_cloudwatch_events.types.create_archive_request.CreateArchiveRequest = {
@@ -576,13 +576,11 @@ class CloudWatchEventsClient:
         ) -> dict[str, Any]:
             import capo_cloudwatch_events.types.create_connection_request
 
-            return (
-                capo_cloudwatch_events.types.create_connection_request.redact_sensitive(
-                    input_
-                )
+            return capo_cloudwatch_events.types.create_connection_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConnection", redact_input=_redact_input),
         )
@@ -646,7 +644,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventBus")
         )
         input_: capo_cloudwatch_events.types.create_event_bus_request.CreateEventBusRequest = {
@@ -701,7 +699,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePartnerEventSource")
         )
         input_: capo_cloudwatch_events.types.create_partner_event_source_request.CreatePartnerEventSourceRequest = {
@@ -749,7 +747,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeactivateEventSource")
         )
         input_: capo_cloudwatch_events.types.deactivate_event_source_request.DeactivateEventSourceRequest = {
@@ -796,7 +794,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeauthorizeConnection")
         )
         input_: capo_cloudwatch_events.types.deauthorize_connection_request.DeauthorizeConnectionRequest = {
@@ -843,7 +841,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApiDestination")
         )
         input_: capo_cloudwatch_events.types.delete_api_destination_request.DeleteApiDestinationRequest = {
@@ -890,7 +888,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteArchive")
         )
         input_: capo_cloudwatch_events.types.delete_archive_request.DeleteArchiveRequest = {
@@ -937,7 +935,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_cloudwatch_events.types.delete_connection_request.DeleteConnectionRequest = {
@@ -981,7 +979,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventBus")
         )
         input_: capo_cloudwatch_events.types.delete_event_bus_request.DeleteEventBusRequest = {
@@ -1028,7 +1026,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePartnerEventSource")
         )
         input_: capo_cloudwatch_events.types.delete_partner_event_source_request.DeletePartnerEventSourceRequest = {
@@ -1081,7 +1079,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_cloudwatch_events.types.delete_rule_request.DeleteRuleRequest = {
@@ -1131,7 +1129,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApiDestination")
         )
         input_: capo_cloudwatch_events.types.describe_api_destination_request.DescribeApiDestinationRequest = {
@@ -1180,7 +1178,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeArchive")
         )
         input_: capo_cloudwatch_events.types.describe_archive_request.DescribeArchiveRequest = {
@@ -1231,11 +1229,11 @@ class CloudWatchEventsClient:
         ) -> dict[str, Any]:
             import capo_cloudwatch_events.types.describe_connection_response
 
-            return capo_cloudwatch_events.types.describe_connection_response.redact_sensitive(
+            return capo_cloudwatch_events.types.describe_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeConnection", redact_output=_redact_output),
         )
@@ -1284,7 +1282,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventBus")
         )
         input_: capo_cloudwatch_events.types.describe_event_bus_request.DescribeEventBusRequest = {}
@@ -1331,7 +1329,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventSource")
         )
         input_: capo_cloudwatch_events.types.describe_event_source_request.DescribeEventSourceRequest = {
@@ -1378,7 +1376,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePartnerEventSource")
         )
         input_: capo_cloudwatch_events.types.describe_partner_event_source_request.DescribePartnerEventSourceRequest = {
@@ -1424,7 +1422,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplay")
         )
         input_: capo_cloudwatch_events.types.describe_replay_request.DescribeReplayRequest = {
@@ -1474,7 +1472,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRule")
         )
         input_: capo_cloudwatch_events.types.describe_rule_request.DescribeRuleRequest = {
@@ -1526,7 +1524,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableRule")
         )
         input_: capo_cloudwatch_events.types.disable_rule_request.DisableRuleRequest = {
@@ -1578,7 +1576,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableRule")
         )
         input_: capo_cloudwatch_events.types.enable_rule_request.EnableRuleRequest = {
@@ -1637,7 +1635,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApiDestinations")
         )
         input_: capo_cloudwatch_events.types.list_api_destinations_request.ListApiDestinationsRequest = {}
@@ -1703,7 +1701,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListArchives")
         )
         input_: capo_cloudwatch_events.types.list_archives_request.ListArchivesRequest = {}
@@ -1770,7 +1768,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnections")
         )
         input_: capo_cloudwatch_events.types.list_connections_request.ListConnectionsRequest = {}
@@ -1831,7 +1829,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventBuses")
         )
         input_: capo_cloudwatch_events.types.list_event_buses_request.ListEventBusesRequest = {}
@@ -1889,7 +1887,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventSources")
         )
         input_: capo_cloudwatch_events.types.list_event_sources_request.ListEventSourcesRequest = {}
@@ -1946,7 +1944,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPartnerEventSourceAccounts")
         )
         input_: capo_cloudwatch_events.types.list_partner_event_source_accounts_request.ListPartnerEventSourceAccountsRequest = {
@@ -2002,7 +2000,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPartnerEventSources")
         )
         input_: capo_cloudwatch_events.types.list_partner_event_sources_request.ListPartnerEventSourcesRequest = {
@@ -2063,7 +2061,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReplays")
         )
         input_: capo_cloudwatch_events.types.list_replays_request.ListReplaysRequest = {}
@@ -2127,7 +2125,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleNamesByTarget")
         )
         input_: capo_cloudwatch_events.types.list_rule_names_by_target_request.ListRuleNamesByTargetRequest = {
@@ -2189,7 +2187,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_cloudwatch_events.types.list_rules_request.ListRulesRequest = {}
@@ -2241,7 +2239,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_cloudwatch_events.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2297,7 +2295,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTargetsByRule")
         )
         input_: capo_cloudwatch_events.types.list_targets_by_rule_request.ListTargetsByRuleRequest = {
@@ -2348,7 +2346,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEvents")
         )
         input_: capo_cloudwatch_events.types.put_events_request.PutEventsRequest = {
@@ -2394,7 +2392,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPartnerEvents")
         )
         input_: capo_cloudwatch_events.types.put_partner_events_request.PutPartnerEventsRequest = {
@@ -2455,7 +2453,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPermission")
         )
         input_: capo_cloudwatch_events.types.put_permission_request.PutPermissionRequest = {}
@@ -2537,7 +2535,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRule")
         )
         input_: capo_cloudwatch_events.types.put_rule_request.PutRuleRequest = {
@@ -2606,7 +2604,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTargets")
         )
         input_: capo_cloudwatch_events.types.put_targets_request.PutTargetsRequest = {
@@ -2665,7 +2663,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemovePermission")
         )
         input_: capo_cloudwatch_events.types.remove_permission_request.RemovePermissionRequest = {}
@@ -2725,7 +2723,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTargets")
         )
         input_: capo_cloudwatch_events.types.remove_targets_request.RemoveTargetsRequest = {
@@ -2791,7 +2789,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartReplay")
         )
         input_: capo_cloudwatch_events.types.start_replay_request.StartReplayRequest = {
@@ -2847,7 +2845,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_cloudwatch_events.types.tag_resource_request.TagResourceRequest = {
@@ -2896,7 +2894,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestEventPattern")
         )
         input_: capo_cloudwatch_events.types.test_event_pattern_request.TestEventPatternRequest = {
@@ -2947,7 +2945,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_cloudwatch_events.types.untag_resource_request.UntagResourceRequest = {
@@ -3016,7 +3014,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApiDestination")
         )
         input_: capo_cloudwatch_events.types.update_api_destination_request.UpdateApiDestinationRequest = {
@@ -3089,7 +3087,7 @@ class CloudWatchEventsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateArchive")
         )
         input_: capo_cloudwatch_events.types.update_archive_request.UpdateArchiveRequest = {
@@ -3160,13 +3158,11 @@ class CloudWatchEventsClient:
         ) -> dict[str, Any]:
             import capo_cloudwatch_events.types.update_connection_request
 
-            return (
-                capo_cloudwatch_events.types.update_connection_request.redact_sensitive(
-                    input_
-                )
+            return capo_cloudwatch_events.types.update_connection_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConnection", redact_input=_redact_input),
         )

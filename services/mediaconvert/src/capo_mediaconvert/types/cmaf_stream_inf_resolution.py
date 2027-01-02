@@ -10,9 +10,9 @@ CmafStreamInfResolution: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafStreamInfResolution) -> str:
+def _serialize_json(value: CmafStreamInfResolution) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafStreamInfResolution:
+def _deserialize_json(data: str) -> CmafStreamInfResolution:
     return cast(CmafStreamInfResolution, data)

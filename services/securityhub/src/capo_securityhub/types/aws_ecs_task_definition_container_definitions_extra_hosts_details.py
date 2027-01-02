@@ -16,7 +16,7 @@ class AwsEcsTaskDefinitionContainerDefinitionsExtraHostsDetails(TypedDict, close
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsExtraHostsDetails,
 ) -> dict:
     out: dict = {}
@@ -27,7 +27,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsExtraHostsDetails:
     out: AwsEcsTaskDefinitionContainerDefinitionsExtraHostsDetails = {}  # type: ignore[typeddict-item]

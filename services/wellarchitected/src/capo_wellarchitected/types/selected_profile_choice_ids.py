@@ -11,5 +11,5 @@ SelectedProfileChoiceIds: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectedProfileChoiceIds) -> list:
+def _serialize_json(value: SelectedProfileChoiceIds) -> list:
     return list(value)

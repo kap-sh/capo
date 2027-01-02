@@ -19,24 +19,24 @@ class SamplingRuleRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SamplingRuleRecord:
+def _deserialize_json(data: dict) -> SamplingRuleRecord:
     out: SamplingRuleRecord = {}  # type: ignore[typeddict-item]
     if data.get("SamplingRule") is not None:
         import capo_xray.types.sampling_rule
 
-        out["sampling_rule"] = capo_xray.types.sampling_rule.deserialize_json(
+        out["sampling_rule"] = capo_xray.types.sampling_rule._deserialize_json(
             data["SamplingRule"]
         )
     if data.get("CreatedAt") is not None:
         import capo_xray.types.timestamp
 
-        out["created_at"] = capo_xray.types.timestamp.deserialize_json(
+        out["created_at"] = capo_xray.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("ModifiedAt") is not None:
         import capo_xray.types.timestamp
 
-        out["modified_at"] = capo_xray.types.timestamp.deserialize_json(
+        out["modified_at"] = capo_xray.types.timestamp._deserialize_json(
             data["ModifiedAt"]
         )
     return out

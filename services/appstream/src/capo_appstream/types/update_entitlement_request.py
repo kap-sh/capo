@@ -27,7 +27,7 @@ class UpdateEntitlementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEntitlementRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateEntitlementRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateEntitlementRequest) -> dict:
         import capo_appstream.types.app_visibility
 
         out["AppVisibility"] = (
-            capo_appstream.types.app_visibility.serialize_aws_json_1_1(
+            capo_appstream.types.app_visibility._serialize_aws_json_1_1(
                 value["app_visibility"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: UpdateEntitlementRequest) -> dict:
         import capo_appstream.types.entitlement_attribute_list
 
         out["Attributes"] = (
-            capo_appstream.types.entitlement_attribute_list.serialize_aws_json_1_1(
+            capo_appstream.types.entitlement_attribute_list._serialize_aws_json_1_1(
                 value["attributes"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: UpdateEntitlementRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateEntitlementRequest) -> dict:
+def _serialize_cbor(value: UpdateEntitlementRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -66,14 +66,14 @@ def serialize_cbor(value: UpdateEntitlementRequest) -> dict:
     if "app_visibility" in value:
         import capo_appstream.types.app_visibility
 
-        out["AppVisibility"] = capo_appstream.types.app_visibility.serialize_cbor(
+        out["AppVisibility"] = capo_appstream.types.app_visibility._serialize_cbor(
             value["app_visibility"]
         )
     if "attributes" in value:
         import capo_appstream.types.entitlement_attribute_list
 
         out["Attributes"] = (
-            capo_appstream.types.entitlement_attribute_list.serialize_cbor(
+            capo_appstream.types.entitlement_attribute_list._serialize_cbor(
                 value["attributes"]
             )
         )

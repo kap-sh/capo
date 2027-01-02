@@ -19,12 +19,12 @@ class PullRequestBuildPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PullRequestBuildPolicy) -> dict:
+def _serialize_aws_json_1_1(value: PullRequestBuildPolicy) -> dict:
     out: dict = {}
     import capo_codebuild.types.pull_request_build_comment_approval
 
     out["requiresCommentApproval"] = (
-        capo_codebuild.types.pull_request_build_comment_approval.serialize_aws_json_1_1(
+        capo_codebuild.types.pull_request_build_comment_approval._serialize_aws_json_1_1(
             value["requires_comment_approval"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_aws_json_1_1(value: PullRequestBuildPolicy) -> dict:
         import capo_codebuild.types.pull_request_build_approver_roles
 
         out["approverRoles"] = (
-            capo_codebuild.types.pull_request_build_approver_roles.serialize_aws_json_1_1(
+            capo_codebuild.types.pull_request_build_approver_roles._serialize_aws_json_1_1(
                 value["approver_roles"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PullRequestBuildPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> PullRequestBuildPolicy:
     out: PullRequestBuildPolicy = {}  # type: ignore[typeddict-item]
     if data.get("requiresCommentApproval") is not None:
         import capo_codebuild.types.pull_request_build_comment_approval
 
         out["requires_comment_approval"] = (
-            capo_codebuild.types.pull_request_build_comment_approval.deserialize_aws_json_1_1(
+            capo_codebuild.types.pull_request_build_comment_approval._deserialize_aws_json_1_1(
                 data["requiresCommentApproval"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequestBuildPolicy:
         import capo_codebuild.types.pull_request_build_approver_roles
 
         out["approver_roles"] = (
-            capo_codebuild.types.pull_request_build_approver_roles.deserialize_aws_json_1_1(
+            capo_codebuild.types.pull_request_build_approver_roles._deserialize_aws_json_1_1(
                 data["approverRoles"]
             )
         )
@@ -68,12 +68,12 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequestBuildPolicy:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PullRequestBuildPolicy) -> dict:
+def _serialize_cbor(value: PullRequestBuildPolicy) -> dict:
     out: dict = {}
     import capo_codebuild.types.pull_request_build_comment_approval
 
     out["requiresCommentApproval"] = (
-        capo_codebuild.types.pull_request_build_comment_approval.serialize_cbor(
+        capo_codebuild.types.pull_request_build_comment_approval._serialize_cbor(
             value["requires_comment_approval"]
         )
     )
@@ -81,20 +81,20 @@ def serialize_cbor(value: PullRequestBuildPolicy) -> dict:
         import capo_codebuild.types.pull_request_build_approver_roles
 
         out["approverRoles"] = (
-            capo_codebuild.types.pull_request_build_approver_roles.serialize_cbor(
+            capo_codebuild.types.pull_request_build_approver_roles._serialize_cbor(
                 value["approver_roles"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> PullRequestBuildPolicy:
+def _deserialize_cbor(data: dict) -> PullRequestBuildPolicy:
     out: PullRequestBuildPolicy = {}  # type: ignore[typeddict-item]
     if data.get("requiresCommentApproval") is not None:
         import capo_codebuild.types.pull_request_build_comment_approval
 
         out["requires_comment_approval"] = (
-            capo_codebuild.types.pull_request_build_comment_approval.deserialize_cbor(
+            capo_codebuild.types.pull_request_build_comment_approval._deserialize_cbor(
                 data["requiresCommentApproval"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> PullRequestBuildPolicy:
         import capo_codebuild.types.pull_request_build_approver_roles
 
         out["approver_roles"] = (
-            capo_codebuild.types.pull_request_build_approver_roles.deserialize_cbor(
+            capo_codebuild.types.pull_request_build_approver_roles._deserialize_cbor(
                 data["approverRoles"]
             )
         )

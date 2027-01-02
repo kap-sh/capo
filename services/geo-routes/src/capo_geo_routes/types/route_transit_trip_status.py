@@ -11,5 +11,5 @@ RouteTransitTripStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteTransitTripStatus:
+def _deserialize_json(data: str) -> RouteTransitTripStatus:
     return cast(RouteTransitTripStatus, data)

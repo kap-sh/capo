@@ -19,13 +19,13 @@ class ListCertificateAuthoritiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCertificateAuthoritiesResponse:
+def _deserialize_json(data: dict) -> ListCertificateAuthoritiesResponse:
     out: ListCertificateAuthoritiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateAuthorities") is not None:
         import capo_eks.types.certificate_authority_summary_list
 
         out["certificate_authorities"] = (
-            capo_eks.types.certificate_authority_summary_list.deserialize_json(
+            capo_eks.types.certificate_authority_summary_list._deserialize_json(
                 data["certificateAuthorities"]
             )
         )

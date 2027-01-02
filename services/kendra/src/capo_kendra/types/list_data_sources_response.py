@@ -19,13 +19,13 @@ class ListDataSourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDataSourcesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDataSourcesResponse:
     out: ListDataSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SummaryItems") is not None:
         import capo_kendra.types.data_source_summary_list
 
         out["summary_items"] = (
-            capo_kendra.types.data_source_summary_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_summary_list._deserialize_aws_json_1_1(
                 data["SummaryItems"]
             )
         )

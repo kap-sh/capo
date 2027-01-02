@@ -18,7 +18,7 @@ class AwsDynamoDbTableBillingModeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableBillingModeSummary) -> dict:
+def _serialize_json(value: AwsDynamoDbTableBillingModeSummary) -> dict:
     out: dict = {}
     if "billing_mode" in value:
         out["BillingMode"] = value["billing_mode"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsDynamoDbTableBillingModeSummary) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsDynamoDbTableBillingModeSummary:
+def _deserialize_json(data: dict) -> AwsDynamoDbTableBillingModeSummary:
     out: AwsDynamoDbTableBillingModeSummary = {}  # type: ignore[typeddict-item]
     if data.get("BillingMode") is not None:
         out["billing_mode"] = data["BillingMode"]

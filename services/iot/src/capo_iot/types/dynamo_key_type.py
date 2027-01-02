@@ -9,9 +9,9 @@ DynamoKeyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamoKeyType) -> str:
+def _serialize_json(value: DynamoKeyType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DynamoKeyType:
+def _deserialize_json(data: str) -> DynamoKeyType:
     return cast(DynamoKeyType, data)

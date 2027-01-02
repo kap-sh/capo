@@ -24,21 +24,23 @@ class GenerateEmbedUrlForRegisteredUserWithIdentityRequest(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateEmbedUrlForRegisteredUserWithIdentityRequest) -> dict:
+def _serialize_json(
+    value: GenerateEmbedUrlForRegisteredUserWithIdentityRequest,
+) -> dict:
     out: dict = {}
     if "session_lifetime_in_minutes" in value:
         out["SessionLifetimeInMinutes"] = value["session_lifetime_in_minutes"]
     import capo_quicksight.types.registered_user_embedding_experience_configuration
 
     out["ExperienceConfiguration"] = (
-        capo_quicksight.types.registered_user_embedding_experience_configuration.serialize_json(
+        capo_quicksight.types.registered_user_embedding_experience_configuration._serialize_json(
             value["experience_configuration"]
         )
     )
     if "allowed_domains" in value:
         import capo_quicksight.types.string_list
 
-        out["AllowedDomains"] = capo_quicksight.types.string_list.serialize_json(
+        out["AllowedDomains"] = capo_quicksight.types.string_list._serialize_json(
             value["allowed_domains"]
         )
     return out

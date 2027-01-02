@@ -9,9 +9,9 @@ SnsTopicArnList: TypeAlias = list["capo_chatbot.types.arn.Arn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnsTopicArnList) -> list:
+def _serialize_json(value: SnsTopicArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SnsTopicArnList:
+def _deserialize_json(data: list) -> SnsTopicArnList:
     return [item for item in data if item is not None]

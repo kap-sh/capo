@@ -24,7 +24,7 @@ class RouteAnalysisEndpointOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteAnalysisEndpointOptions:
+def _deserialize_json(data: dict) -> RouteAnalysisEndpointOptions:
     out: RouteAnalysisEndpointOptions = {}  # type: ignore[typeddict-item]
     if data.get("TransitGatewayAttachmentArn") is not None:
         out["transit_gateway_attachment_arn"] = data["TransitGatewayAttachmentArn"]

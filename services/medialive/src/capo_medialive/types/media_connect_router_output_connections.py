@@ -13,7 +13,7 @@ MediaConnectRouterOutputConnections: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaConnectRouterOutputConnections:
+def _deserialize_json(data: dict) -> MediaConnectRouterOutputConnections:
     out: MediaConnectRouterOutputConnections = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> MediaConnectRouterOutputConnections:
         import capo_medialive.types.media_connect_router_output_connection
 
         out[key] = (
-            capo_medialive.types.media_connect_router_output_connection.deserialize_json(
+            capo_medialive.types.media_connect_router_output_connection._deserialize_json(
                 value
             )
         )

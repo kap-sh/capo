@@ -14,25 +14,25 @@ class MetricFilterBooleanCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricFilterBooleanCondition) -> dict:
+def _serialize_json(value: MetricFilterBooleanCondition) -> dict:
     out: dict = {}
     import capo_connect.types.metric_filter_boolean_condition_comparison
 
     out["Comparison"] = (
-        capo_connect.types.metric_filter_boolean_condition_comparison.serialize_json(
+        capo_connect.types.metric_filter_boolean_condition_comparison._serialize_json(
             value["comparison"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MetricFilterBooleanCondition:
+def _deserialize_json(data: dict) -> MetricFilterBooleanCondition:
     out: MetricFilterBooleanCondition = {}  # type: ignore[typeddict-item]
     if data.get("Comparison") is not None:
         import capo_connect.types.metric_filter_boolean_condition_comparison
 
         out["comparison"] = (
-            capo_connect.types.metric_filter_boolean_condition_comparison.deserialize_json(
+            capo_connect.types.metric_filter_boolean_condition_comparison._deserialize_json(
                 data["Comparison"]
             )
         )

@@ -10,9 +10,9 @@ HlsScte35SourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsScte35SourceType) -> str:
+def _serialize_json(value: HlsScte35SourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsScte35SourceType:
+def _deserialize_json(data: str) -> HlsScte35SourceType:
     return cast(HlsScte35SourceType, data)

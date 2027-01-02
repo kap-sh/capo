@@ -32,7 +32,7 @@ class TimeBasedForecastProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeBasedForecastProperties) -> dict:
+def _serialize_json(value: TimeBasedForecastProperties) -> dict:
     out: dict = {}
     if "periods_forward" in value:
         out["PeriodsForward"] = value["periods_forward"]
@@ -65,7 +65,7 @@ def serialize_json(value: TimeBasedForecastProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TimeBasedForecastProperties:
+def _deserialize_json(data: dict) -> TimeBasedForecastProperties:
     out: TimeBasedForecastProperties = {}  # type: ignore[typeddict-item]
     if data.get("PeriodsForward") is not None:
         out["periods_forward"] = data["PeriodsForward"]

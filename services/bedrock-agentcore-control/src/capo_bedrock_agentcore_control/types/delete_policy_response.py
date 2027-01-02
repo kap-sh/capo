@@ -49,7 +49,7 @@ class DeletePolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePolicyResponse:
+def _deserialize_json(data: dict) -> DeletePolicyResponse:
     out: DeletePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyId") is not None:
         out["policy_id"] = data["policyId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> DeletePolicyResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> DeletePolicyResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> DeletePolicyResponse:
         import capo_bedrock_agentcore_control.types.policy_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.policy_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_status._deserialize_json(
                 data["status"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> DeletePolicyResponse:
         import capo_bedrock_agentcore_control.types.enforcement_mode
 
         out["enforcement_mode"] = (
-            capo_bedrock_agentcore_control.types.enforcement_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.enforcement_mode._deserialize_json(
                 data["enforcementMode"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> DeletePolicyResponse:
         import capo_bedrock_agentcore_control.types.policy_definition
 
         out["definition"] = (
-            capo_bedrock_agentcore_control.types.policy_definition.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_definition._deserialize_json(
                 data["definition"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> DeletePolicyResponse:
         import capo_bedrock_agentcore_control.types.policy_status_reasons
 
         out["status_reasons"] = (
-            capo_bedrock_agentcore_control.types.policy_status_reasons.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_status_reasons._deserialize_json(
                 data["statusReasons"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> DeletePolicyResponse:
     return out
 
 
-def redact_sensitive(value: DeletePolicyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DeletePolicyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

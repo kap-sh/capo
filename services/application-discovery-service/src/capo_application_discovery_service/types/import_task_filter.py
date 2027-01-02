@@ -21,13 +21,13 @@ class ImportTaskFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportTaskFilter) -> dict:
+def _serialize_aws_json_1_1(value: ImportTaskFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_application_discovery_service.types.import_task_filter_name
 
         out["name"] = (
-            capo_application_discovery_service.types.import_task_filter_name.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.import_task_filter_name._serialize_aws_json_1_1(
                 value["name"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ImportTaskFilter) -> dict:
         import capo_application_discovery_service.types.import_task_filter_value_list
 
         out["values"] = (
-            capo_application_discovery_service.types.import_task_filter_value_list.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.import_task_filter_value_list._serialize_aws_json_1_1(
                 value["values"]
             )
         )

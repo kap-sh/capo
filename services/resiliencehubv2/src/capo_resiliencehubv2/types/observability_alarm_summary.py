@@ -24,7 +24,7 @@ class ObservabilityAlarmSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ObservabilityAlarmSummary:
+def _deserialize_json(data: dict) -> ObservabilityAlarmSummary:
     out: ObservabilityAlarmSummary = {}  # type: ignore[typeddict-item]
     if data.get("alarmArn") is not None:
         out["alarm_arn"] = data["alarmArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ObservabilityAlarmSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )

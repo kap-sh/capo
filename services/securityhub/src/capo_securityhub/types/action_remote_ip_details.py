@@ -28,7 +28,7 @@ class ActionRemoteIpDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionRemoteIpDetails) -> dict:
+def _serialize_json(value: ActionRemoteIpDetails) -> dict:
     out: dict = {}
     if "ip_address_v4" in value:
         out["IpAddressV4"] = value["ip_address_v4"]
@@ -36,28 +36,30 @@ def serialize_json(value: ActionRemoteIpDetails) -> dict:
         import capo_securityhub.types.ip_organization_details
 
         out["Organization"] = (
-            capo_securityhub.types.ip_organization_details.serialize_json(
+            capo_securityhub.types.ip_organization_details._serialize_json(
                 value["organization"]
             )
         )
     if "country" in value:
         import capo_securityhub.types.country
 
-        out["Country"] = capo_securityhub.types.country.serialize_json(value["country"])
+        out["Country"] = capo_securityhub.types.country._serialize_json(
+            value["country"]
+        )
     if "city" in value:
         import capo_securityhub.types.city
 
-        out["City"] = capo_securityhub.types.city.serialize_json(value["city"])
+        out["City"] = capo_securityhub.types.city._serialize_json(value["city"])
     if "geo_location" in value:
         import capo_securityhub.types.geo_location
 
-        out["GeoLocation"] = capo_securityhub.types.geo_location.serialize_json(
+        out["GeoLocation"] = capo_securityhub.types.geo_location._serialize_json(
             value["geo_location"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ActionRemoteIpDetails:
+def _deserialize_json(data: dict) -> ActionRemoteIpDetails:
     out: ActionRemoteIpDetails = {}  # type: ignore[typeddict-item]
     if data.get("IpAddressV4") is not None:
         out["ip_address_v4"] = data["IpAddressV4"]
@@ -65,24 +67,24 @@ def deserialize_json(data: dict) -> ActionRemoteIpDetails:
         import capo_securityhub.types.ip_organization_details
 
         out["organization"] = (
-            capo_securityhub.types.ip_organization_details.deserialize_json(
+            capo_securityhub.types.ip_organization_details._deserialize_json(
                 data["Organization"]
             )
         )
     if data.get("Country") is not None:
         import capo_securityhub.types.country
 
-        out["country"] = capo_securityhub.types.country.deserialize_json(
+        out["country"] = capo_securityhub.types.country._deserialize_json(
             data["Country"]
         )
     if data.get("City") is not None:
         import capo_securityhub.types.city
 
-        out["city"] = capo_securityhub.types.city.deserialize_json(data["City"])
+        out["city"] = capo_securityhub.types.city._deserialize_json(data["City"])
     if data.get("GeoLocation") is not None:
         import capo_securityhub.types.geo_location
 
-        out["geo_location"] = capo_securityhub.types.geo_location.deserialize_json(
+        out["geo_location"] = capo_securityhub.types.geo_location._deserialize_json(
             data["GeoLocation"]
         )
     return out

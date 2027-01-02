@@ -127,7 +127,7 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Cluster:
+def _deserialize_json(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -136,7 +136,9 @@ def deserialize_json(data: dict) -> Cluster:
     if data.get("createdAt") is not None:
         import capo_eks.types.timestamp
 
-        out["created_at"] = capo_eks.types.timestamp.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_eks.types.timestamp._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("version") is not None:
         out["version"] = data["version"]
     if data.get("endpoint") is not None:
@@ -147,7 +149,7 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_eks.types.vpc_config_response
 
         out["resources_vpc_config"] = (
-            capo_eks.types.vpc_config_response.deserialize_json(
+            capo_eks.types.vpc_config_response._deserialize_json(
                 data["resourcesVpcConfig"]
             )
         )
@@ -155,26 +157,26 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_eks.types.kubernetes_network_config_response
 
         out["kubernetes_network_config"] = (
-            capo_eks.types.kubernetes_network_config_response.deserialize_json(
+            capo_eks.types.kubernetes_network_config_response._deserialize_json(
                 data["kubernetesNetworkConfig"]
             )
         )
     if data.get("logging") is not None:
         import capo_eks.types.logging
 
-        out["logging"] = capo_eks.types.logging.deserialize_json(data["logging"])
+        out["logging"] = capo_eks.types.logging._deserialize_json(data["logging"])
     if data.get("identity") is not None:
         import capo_eks.types.identity
 
-        out["identity"] = capo_eks.types.identity.deserialize_json(data["identity"])
+        out["identity"] = capo_eks.types.identity._deserialize_json(data["identity"])
     if data.get("status") is not None:
         import capo_eks.types.cluster_status
 
-        out["status"] = capo_eks.types.cluster_status.deserialize_json(data["status"])
+        out["status"] = capo_eks.types.cluster_status._deserialize_json(data["status"])
     if data.get("certificateAuthority") is not None:
         import capo_eks.types.certificate
 
-        out["certificate_authority"] = capo_eks.types.certificate.deserialize_json(
+        out["certificate_authority"] = capo_eks.types.certificate._deserialize_json(
             data["certificateAuthority"]
         )
     if data.get("clientRequestToken") is not None:
@@ -184,12 +186,12 @@ def deserialize_json(data: dict) -> Cluster:
     if data.get("tags") is not None:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_eks.types.tag_map._deserialize_json(data["tags"])
     if data.get("encryptionConfig") is not None:
         import capo_eks.types.encryption_config_list
 
         out["encryption_config"] = (
-            capo_eks.types.encryption_config_list.deserialize_json(
+            capo_eks.types.encryption_config_list._deserialize_json(
                 data["encryptionConfig"]
             )
         )
@@ -197,7 +199,7 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_eks.types.connector_config_response
 
         out["connector_config"] = (
-            capo_eks.types.connector_config_response.deserialize_json(
+            capo_eks.types.connector_config_response._deserialize_json(
                 data["connectorConfig"]
             )
         )
@@ -206,30 +208,34 @@ def deserialize_json(data: dict) -> Cluster:
     if data.get("health") is not None:
         import capo_eks.types.cluster_health
 
-        out["health"] = capo_eks.types.cluster_health.deserialize_json(data["health"])
+        out["health"] = capo_eks.types.cluster_health._deserialize_json(data["health"])
     if data.get("outpostConfig") is not None:
         import capo_eks.types.outpost_config_response
 
-        out["outpost_config"] = capo_eks.types.outpost_config_response.deserialize_json(
-            data["outpostConfig"]
+        out["outpost_config"] = (
+            capo_eks.types.outpost_config_response._deserialize_json(
+                data["outpostConfig"]
+            )
         )
     if data.get("accessConfig") is not None:
         import capo_eks.types.access_config_response
 
-        out["access_config"] = capo_eks.types.access_config_response.deserialize_json(
+        out["access_config"] = capo_eks.types.access_config_response._deserialize_json(
             data["accessConfig"]
         )
     if data.get("upgradePolicy") is not None:
         import capo_eks.types.upgrade_policy_response
 
-        out["upgrade_policy"] = capo_eks.types.upgrade_policy_response.deserialize_json(
-            data["upgradePolicy"]
+        out["upgrade_policy"] = (
+            capo_eks.types.upgrade_policy_response._deserialize_json(
+                data["upgradePolicy"]
+            )
         )
     if data.get("zonalShiftConfig") is not None:
         import capo_eks.types.zonal_shift_config_response
 
         out["zonal_shift_config"] = (
-            capo_eks.types.zonal_shift_config_response.deserialize_json(
+            capo_eks.types.zonal_shift_config_response._deserialize_json(
                 data["zonalShiftConfig"]
             )
         )
@@ -237,21 +243,25 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_eks.types.remote_network_config_response
 
         out["remote_network_config"] = (
-            capo_eks.types.remote_network_config_response.deserialize_json(
+            capo_eks.types.remote_network_config_response._deserialize_json(
                 data["remoteNetworkConfig"]
             )
         )
     if data.get("computeConfig") is not None:
         import capo_eks.types.compute_config_response
 
-        out["compute_config"] = capo_eks.types.compute_config_response.deserialize_json(
-            data["computeConfig"]
+        out["compute_config"] = (
+            capo_eks.types.compute_config_response._deserialize_json(
+                data["computeConfig"]
+            )
         )
     if data.get("storageConfig") is not None:
         import capo_eks.types.storage_config_response
 
-        out["storage_config"] = capo_eks.types.storage_config_response.deserialize_json(
-            data["storageConfig"]
+        out["storage_config"] = (
+            capo_eks.types.storage_config_response._deserialize_json(
+                data["storageConfig"]
+            )
         )
     if data.get("deletionProtection") is not None:
         out["deletion_protection"] = data["deletionProtection"]
@@ -259,7 +269,7 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_eks.types.control_plane_scaling_config
 
         out["control_plane_scaling_config"] = (
-            capo_eks.types.control_plane_scaling_config.deserialize_json(
+            capo_eks.types.control_plane_scaling_config._deserialize_json(
                 data["controlPlaneScalingConfig"]
             )
         )
@@ -267,7 +277,7 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_eks.types.kube_api_server_config_response
 
         out["kube_api_server_config"] = (
-            capo_eks.types.kube_api_server_config_response.deserialize_json(
+            capo_eks.types.kube_api_server_config_response._deserialize_json(
                 data["kubeApiServerConfig"]
             )
         )
@@ -275,7 +285,7 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_eks.types.kube_scheduler_config_response
 
         out["kube_scheduler_config"] = (
-            capo_eks.types.kube_scheduler_config_response.deserialize_json(
+            capo_eks.types.kube_scheduler_config_response._deserialize_json(
                 data["kubeSchedulerConfig"]
             )
         )
@@ -283,7 +293,7 @@ def deserialize_json(data: dict) -> Cluster:
         import capo_eks.types.kube_controller_manager_config_response
 
         out["kube_controller_manager_config"] = (
-            capo_eks.types.kube_controller_manager_config_response.deserialize_json(
+            capo_eks.types.kube_controller_manager_config_response._deserialize_json(
                 data["kubeControllerManagerConfig"]
             )
         )

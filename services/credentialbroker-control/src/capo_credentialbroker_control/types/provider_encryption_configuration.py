@@ -29,7 +29,7 @@ ProviderEncryptionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderEncryptionConfiguration) -> dict:
+def _serialize_json(value: ProviderEncryptionConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProviderEncryptionConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_json(value: ProviderEncryptionConfiguration) -> dict:
         import capo_credentialbroker_control.types.customer_managed_encryption
 
         return {
-            "customerManaged": capo_credentialbroker_control.types.customer_managed_encryption.serialize_json(
+            "customerManaged": capo_credentialbroker_control.types.customer_managed_encryption._serialize_json(
                 value["customerManaged"]
             )
         }

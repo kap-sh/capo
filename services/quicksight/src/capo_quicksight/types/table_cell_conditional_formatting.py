@@ -19,21 +19,21 @@ class TableCellConditionalFormatting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableCellConditionalFormatting) -> dict:
+def _serialize_json(value: TableCellConditionalFormatting) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     if "text_format" in value:
         import capo_quicksight.types.text_conditional_format
 
         out["TextFormat"] = (
-            capo_quicksight.types.text_conditional_format.serialize_json(
+            capo_quicksight.types.text_conditional_format._serialize_json(
                 value["text_format"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableCellConditionalFormatting:
+def _deserialize_json(data: dict) -> TableCellConditionalFormatting:
     out: TableCellConditionalFormatting = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -43,20 +43,20 @@ def deserialize_json(data: dict) -> TableCellConditionalFormatting:
         import capo_quicksight.types.text_conditional_format
 
         out["text_format"] = (
-            capo_quicksight.types.text_conditional_format.deserialize_json(
+            capo_quicksight.types.text_conditional_format._deserialize_json(
                 data["TextFormat"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TableCellConditionalFormatting) -> dict[str, Any]:
+def _redact_sensitive(value: TableCellConditionalFormatting) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_format" in value:
         import capo_quicksight.types.text_conditional_format
 
         out["text_format"] = (
-            capo_quicksight.types.text_conditional_format.redact_sensitive(
+            capo_quicksight.types.text_conditional_format._redact_sensitive(
                 value["text_format"]
             )
         )

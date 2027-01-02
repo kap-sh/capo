@@ -16,13 +16,13 @@ class DeleteInvitationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteInvitationsResponse:
+def _deserialize_json(data: dict) -> DeleteInvitationsResponse:
     out: DeleteInvitationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("unprocessedAccounts") is not None:
         import capo_guardduty.types.unprocessed_accounts
 
         out["unprocessed_accounts"] = (
-            capo_guardduty.types.unprocessed_accounts.deserialize_json(
+            capo_guardduty.types.unprocessed_accounts._deserialize_json(
                 data["unprocessedAccounts"]
             )
         )

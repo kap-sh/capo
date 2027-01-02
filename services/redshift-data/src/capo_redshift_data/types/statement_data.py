@@ -55,7 +55,7 @@ class StatementData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StatementData:
+def _deserialize_aws_json_1_1(data: dict) -> StatementData:
     out: StatementData = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatementData:
         import capo_redshift_data.types.statement_string_list
 
         out["query_strings"] = (
-            capo_redshift_data.types.statement_string_list.deserialize_aws_json_1_1(
+            capo_redshift_data.types.statement_string_list._deserialize_aws_json_1_1(
                 data["QueryStrings"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatementData:
         import capo_redshift_data.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_redshift_data.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_data.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["CreatedAt"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatementData:
         import capo_redshift_data.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_redshift_data.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_data.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["UpdatedAt"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatementData:
         import capo_redshift_data.types.sql_parameters_list
 
         out["query_parameters"] = (
-            capo_redshift_data.types.sql_parameters_list.deserialize_aws_json_1_1(
+            capo_redshift_data.types.sql_parameters_list._deserialize_aws_json_1_1(
                 data["QueryParameters"]
             )
         )

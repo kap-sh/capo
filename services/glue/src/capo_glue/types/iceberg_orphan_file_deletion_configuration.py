@@ -21,7 +21,7 @@ class IcebergOrphanFileDeletionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergOrphanFileDeletionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: IcebergOrphanFileDeletionConfiguration) -> dict:
     out: dict = {}
     if "orphan_file_retention_period_in_days" in value:
         out["orphanFileRetentionPeriodInDays"] = value[
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: IcebergOrphanFileDeletionConfiguration) -> dic
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IcebergOrphanFileDeletionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergOrphanFileDeletionConfiguration:
     out: IcebergOrphanFileDeletionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("orphanFileRetentionPeriodInDays") is not None:
         out["orphan_file_retention_period_in_days"] = data[

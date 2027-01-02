@@ -21,7 +21,7 @@ class Rule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Rule) -> dict:
+def _serialize_aws_json_1_1(value: Rule) -> dict:
     out: dict = {}
     out["detectorId"] = value["detector_id"]
     out["ruleId"] = value["rule_id"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: Rule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Rule:
+def _deserialize_aws_json_1_1(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("detectorId") is not None:
         out["detector_id"] = data["detectorId"]

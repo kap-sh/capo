@@ -21,31 +21,31 @@ class FrameSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameSettings) -> dict:
+def _serialize_json(value: FrameSettings) -> dict:
     out: dict = {}
     import capo_elementalinference.types.frame_sampling_strategy
 
     out["frameSampling"] = (
-        capo_elementalinference.types.frame_sampling_strategy.serialize_json(
+        capo_elementalinference.types.frame_sampling_strategy._serialize_json(
             value["frame_sampling"]
         )
     )
     if "frame_size" in value:
         import capo_elementalinference.types.frame_size
 
-        out["frameSize"] = capo_elementalinference.types.frame_size.serialize_json(
+        out["frameSize"] = capo_elementalinference.types.frame_size._serialize_json(
             value["frame_size"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FrameSettings:
+def _deserialize_json(data: dict) -> FrameSettings:
     out: FrameSettings = {}  # type: ignore[typeddict-item]
     if data.get("frameSampling") is not None:
         import capo_elementalinference.types.frame_sampling_strategy
 
         out["frame_sampling"] = (
-            capo_elementalinference.types.frame_sampling_strategy.deserialize_json(
+            capo_elementalinference.types.frame_sampling_strategy._deserialize_json(
                 data["frameSampling"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> FrameSettings:
     if data.get("frameSize") is not None:
         import capo_elementalinference.types.frame_size
 
-        out["frame_size"] = capo_elementalinference.types.frame_size.deserialize_json(
+        out["frame_size"] = capo_elementalinference.types.frame_size._deserialize_json(
             data["frameSize"]
         )
     return out

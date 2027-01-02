@@ -14,31 +14,31 @@ class DescribeComputeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeComputeOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeComputeOutput:
     out: DescribeComputeOutput = {}  # type: ignore[typeddict-item]
     if data.get("Compute") is not None:
         import capo_gamelift.types.compute
 
-        out["compute"] = capo_gamelift.types.compute.deserialize_aws_json_1_1(
+        out["compute"] = capo_gamelift.types.compute._deserialize_aws_json_1_1(
             data["Compute"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeComputeOutput:
+def _deserialize_cbor(data: dict) -> DescribeComputeOutput:
     out: DescribeComputeOutput = {}  # type: ignore[typeddict-item]
     if data.get("Compute") is not None:
         import capo_gamelift.types.compute
 
-        out["compute"] = capo_gamelift.types.compute.deserialize_cbor(data["Compute"])
+        out["compute"] = capo_gamelift.types.compute._deserialize_cbor(data["Compute"])
     return out
 
 
-def redact_sensitive(value: DescribeComputeOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeComputeOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "compute" in value:
         import capo_gamelift.types.compute
 
-        out["compute"] = capo_gamelift.types.compute.redact_sensitive(value["compute"])
+        out["compute"] = capo_gamelift.types.compute._redact_sensitive(value["compute"])
     return out

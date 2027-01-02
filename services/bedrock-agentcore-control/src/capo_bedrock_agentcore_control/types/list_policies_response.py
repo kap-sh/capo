@@ -17,13 +17,13 @@ class ListPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPoliciesResponse:
+def _deserialize_json(data: dict) -> ListPoliciesResponse:
     out: ListPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("policies") is not None:
         import capo_bedrock_agentcore_control.types.policies
 
         out["policies"] = (
-            capo_bedrock_agentcore_control.types.policies.deserialize_json(
+            capo_bedrock_agentcore_control.types.policies._deserialize_json(
                 data["policies"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListPoliciesResponse:
     return out
 
 
-def redact_sensitive(value: ListPoliciesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListPoliciesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policies" in value:
         import capo_bedrock_agentcore_control.types.policies
 
         out["policies"] = (
-            capo_bedrock_agentcore_control.types.policies.redact_sensitive(
+            capo_bedrock_agentcore_control.types.policies._redact_sensitive(
                 value["policies"]
             )
         )

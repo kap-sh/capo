@@ -30,7 +30,7 @@ class VcfHostnames(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VcfHostnames) -> dict:
+def _serialize_aws_json_1_0(value: VcfHostnames) -> dict:
     out: dict = {}
     out["vCenter"] = value["v_center"]
     out["nsx"] = value["nsx"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: VcfHostnames) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> VcfHostnames:
+def _deserialize_aws_json_1_0(data: dict) -> VcfHostnames:
     out: VcfHostnames = {}  # type: ignore[typeddict-item]
     if data.get("vCenter") is not None:
         out["v_center"] = data["vCenter"]

@@ -16,10 +16,10 @@ class SearchDevicesFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchDevicesFilter) -> dict:
+def _serialize_json(value: SearchDevicesFilter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_braket.types.string256_list
 
-    out["values"] = capo_braket.types.string256_list.serialize_json(value["values"])
+    out["values"] = capo_braket.types.string256_list._serialize_json(value["values"])
     return out

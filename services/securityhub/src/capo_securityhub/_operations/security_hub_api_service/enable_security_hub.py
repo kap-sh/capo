@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_securityhub.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_securityhub.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_securityhub.errors.internal_exception.InternalException.from_json(
+            raise capo_securityhub.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "InvalidAccessException":
-            raise capo_securityhub.errors.invalid_access_exception.InvalidAccessException.from_json(
+            raise capo_securityhub.errors.invalid_access_exception.InvalidAccessException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_securityhub.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_securityhub.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "ResourceConflictException":
-            raise capo_securityhub.errors.resource_conflict_exception.ResourceConflictException.from_json(
+            raise capo_securityhub.errors.resource_conflict_exception.ResourceConflictException._from_json(
                 data, message, response=response
             )
         case _:
@@ -116,7 +116,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_securityhub.types.enable_security_hub_request.serialize_json(input_),
+        capo_securityhub.types.enable_security_hub_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

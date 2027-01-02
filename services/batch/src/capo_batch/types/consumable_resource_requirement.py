@@ -17,7 +17,7 @@ class ConsumableResourceRequirement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsumableResourceRequirement) -> dict:
+def _serialize_json(value: ConsumableResourceRequirement) -> dict:
     out: dict = {}
     if "consumable_resource" in value:
         out["consumableResource"] = value["consumable_resource"]
@@ -26,7 +26,7 @@ def serialize_json(value: ConsumableResourceRequirement) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConsumableResourceRequirement:
+def _deserialize_json(data: dict) -> ConsumableResourceRequirement:
     out: ConsumableResourceRequirement = {}  # type: ignore[typeddict-item]
     if data.get("consumableResource") is not None:
         out["consumable_resource"] = data["consumableResource"]

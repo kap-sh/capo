@@ -11,7 +11,7 @@ SnapmirrorRelationships: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SnapmirrorRelationships:
+def _deserialize_aws_json_1_1(data: list) -> SnapmirrorRelationships:
     import capo_fsx.types.snapmirror_relationship
 
     out: SnapmirrorRelationships = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SnapmirrorRelationships:
         if item is None:
             continue
         out.append(
-            capo_fsx.types.snapmirror_relationship.deserialize_aws_json_1_1(item)
+            capo_fsx.types.snapmirror_relationship._deserialize_aws_json_1_1(item)
         )
     return out

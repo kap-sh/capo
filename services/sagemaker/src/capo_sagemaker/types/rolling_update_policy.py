@@ -28,13 +28,13 @@ class RollingUpdatePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RollingUpdatePolicy) -> dict:
+def _serialize_aws_json_1_1(value: RollingUpdatePolicy) -> dict:
     out: dict = {}
     if "maximum_batch_size" in value:
         import capo_sagemaker.types.capacity_size
 
         out["MaximumBatchSize"] = (
-            capo_sagemaker.types.capacity_size.serialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_size._serialize_aws_json_1_1(
                 value["maximum_batch_size"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: RollingUpdatePolicy) -> dict:
         import capo_sagemaker.types.capacity_size
 
         out["RollbackMaximumBatchSize"] = (
-            capo_sagemaker.types.capacity_size.serialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_size._serialize_aws_json_1_1(
                 value["rollback_maximum_batch_size"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RollingUpdatePolicy:
+def _deserialize_aws_json_1_1(data: dict) -> RollingUpdatePolicy:
     out: RollingUpdatePolicy = {}  # type: ignore[typeddict-item]
     if data.get("MaximumBatchSize") is not None:
         import capo_sagemaker.types.capacity_size
 
         out["maximum_batch_size"] = (
-            capo_sagemaker.types.capacity_size.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_size._deserialize_aws_json_1_1(
                 data["MaximumBatchSize"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> RollingUpdatePolicy:
         import capo_sagemaker.types.capacity_size
 
         out["rollback_maximum_batch_size"] = (
-            capo_sagemaker.types.capacity_size.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_size._deserialize_aws_json_1_1(
                 data["RollbackMaximumBatchSize"]
             )
         )

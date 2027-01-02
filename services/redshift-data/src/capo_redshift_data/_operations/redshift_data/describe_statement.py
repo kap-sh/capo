@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ActiveWaitingRequestsExceededException":
-            raise capo_redshift_data.errors.active_waiting_requests_exceeded_exception.ActiveWaitingRequestsExceededException.from_aws_json_1_1(
+            raise capo_redshift_data.errors.active_waiting_requests_exceeded_exception.ActiveWaitingRequestsExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_redshift_data.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_redshift_data.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_redshift_data.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_redshift_data.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_redshift_data.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_redshift_data.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_redshift_data.types.describe_statement_response.DescribeStatementResponse:
-    out: capo_redshift_data.types.describe_statement_response.DescribeStatementResponse = capo_redshift_data.types.describe_statement_response.deserialize_aws_json_1_1(
+    out: capo_redshift_data.types.describe_statement_response.DescribeStatementResponse = capo_redshift_data.types.describe_statement_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -65,7 +65,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_redshift_data.types.describe_statement_response.DescribeStatementResponse:
-    out: capo_redshift_data.types.describe_statement_response.DescribeStatementResponse = capo_redshift_data.types.describe_statement_response.deserialize_aws_json_1_1(
+    out: capo_redshift_data.types.describe_statement_response.DescribeStatementResponse = capo_redshift_data.types.describe_statement_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -116,7 +116,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "RedshiftData.DescribeStatement"
     body: bytes | None = json.dumps(
-        capo_redshift_data.types.describe_statement_request.serialize_aws_json_1_1(
+        capo_redshift_data.types.describe_statement_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

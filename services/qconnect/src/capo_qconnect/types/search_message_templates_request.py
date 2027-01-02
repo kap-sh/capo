@@ -23,12 +23,12 @@ class SearchMessageTemplatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchMessageTemplatesRequest) -> dict:
+def _serialize_json(value: SearchMessageTemplatesRequest) -> dict:
     out: dict = {}
     import capo_qconnect.types.message_template_search_expression
 
     out["searchExpression"] = (
-        capo_qconnect.types.message_template_search_expression.serialize_json(
+        capo_qconnect.types.message_template_search_expression._serialize_json(
             value["search_expression"]
         )
     )

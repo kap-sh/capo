@@ -32,7 +32,7 @@ ArchiveFilterCondition: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ArchiveFilterCondition) -> dict:
+def _serialize_aws_json_1_0(value: ArchiveFilterCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ArchiveFilterCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: ArchiveFilterCondition) -> dict:
         import capo_mailmanager.types.archive_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.archive_string_expression.serialize_aws_json_1_0(
+            "StringExpression": capo_mailmanager.types.archive_string_expression._serialize_aws_json_1_0(
                 value["StringExpression"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: ArchiveFilterCondition) -> dict:
         import capo_mailmanager.types.archive_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.archive_boolean_expression.serialize_aws_json_1_0(
+            "BooleanExpression": capo_mailmanager.types.archive_boolean_expression._serialize_aws_json_1_0(
                 value["BooleanExpression"]
             )
         }
@@ -57,12 +57,12 @@ def serialize_aws_json_1_0(value: ArchiveFilterCondition) -> dict:
         raise SerializationError("ArchiveFilterCondition: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> ArchiveFilterCondition:
+def _deserialize_aws_json_1_0(data: dict) -> ArchiveFilterCondition:
     if data.get("StringExpression") is not None:
         import capo_mailmanager.types.archive_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.archive_string_expression.deserialize_aws_json_1_0(
+            "StringExpression": capo_mailmanager.types.archive_string_expression._deserialize_aws_json_1_0(
                 data["StringExpression"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveFilterCondition:
         import capo_mailmanager.types.archive_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.archive_boolean_expression.deserialize_aws_json_1_0(
+            "BooleanExpression": capo_mailmanager.types.archive_boolean_expression._deserialize_aws_json_1_0(
                 data["BooleanExpression"]
             )
         }
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveFilterCondition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArchiveFilterCondition) -> dict:
+def _serialize_cbor(value: ArchiveFilterCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ArchiveFilterCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -93,7 +93,7 @@ def serialize_cbor(value: ArchiveFilterCondition) -> dict:
         import capo_mailmanager.types.archive_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.archive_string_expression.serialize_cbor(
+            "StringExpression": capo_mailmanager.types.archive_string_expression._serialize_cbor(
                 value["StringExpression"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_cbor(value: ArchiveFilterCondition) -> dict:
         import capo_mailmanager.types.archive_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.archive_boolean_expression.serialize_cbor(
+            "BooleanExpression": capo_mailmanager.types.archive_boolean_expression._serialize_cbor(
                 value["BooleanExpression"]
             )
         }
@@ -109,12 +109,12 @@ def serialize_cbor(value: ArchiveFilterCondition) -> dict:
         raise SerializationError("ArchiveFilterCondition: no variant present")
 
 
-def deserialize_cbor(data: dict) -> ArchiveFilterCondition:
+def _deserialize_cbor(data: dict) -> ArchiveFilterCondition:
     if data.get("StringExpression") is not None:
         import capo_mailmanager.types.archive_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.archive_string_expression.deserialize_cbor(
+            "StringExpression": capo_mailmanager.types.archive_string_expression._deserialize_cbor(
                 data["StringExpression"]
             )
         }
@@ -122,7 +122,7 @@ def deserialize_cbor(data: dict) -> ArchiveFilterCondition:
         import capo_mailmanager.types.archive_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.archive_boolean_expression.deserialize_cbor(
+            "BooleanExpression": capo_mailmanager.types.archive_boolean_expression._deserialize_cbor(
                 data["BooleanExpression"]
             )
         }

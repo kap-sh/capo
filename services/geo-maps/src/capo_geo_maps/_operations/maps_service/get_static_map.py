@@ -38,19 +38,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_geo_maps.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_geo_maps.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_geo_maps.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_geo_maps.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_geo_maps.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_geo_maps.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_geo_maps.errors.validation_exception.ValidationException.from_json(
+            raise capo_geo_maps.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -156,7 +156,9 @@ def build_request(
         params.append(
             (
                 "color-scheme",
-                capo_geo_maps.types.color_scheme.serialize_json(input_["color_scheme"]),
+                capo_geo_maps.types.color_scheme._serialize_json(
+                    input_["color_scheme"]
+                ),
             )
         )
     if "compact_overlay" in input_:
@@ -173,7 +175,7 @@ def build_request(
         params.append(
             (
                 "label-size",
-                capo_geo_maps.types.label_size.serialize_json(input_["label_size"]),
+                capo_geo_maps.types.label_size._serialize_json(input_["label_size"]),
             )
         )
     if "language" in input_:
@@ -186,7 +188,7 @@ def build_request(
         params.append(
             (
                 "pois",
-                capo_geo_maps.types.map_feature_mode.serialize_json(
+                capo_geo_maps.types.map_feature_mode._serialize_json(
                     input_["points_of_interests"]
                 ),
             )
@@ -197,7 +199,7 @@ def build_request(
         params.append(
             (
                 "scale-unit",
-                capo_geo_maps.types.scale_bar_unit.serialize_json(
+                capo_geo_maps.types.scale_bar_unit._serialize_json(
                     input_["scale_bar_unit"]
                 ),
             )
@@ -206,7 +208,7 @@ def build_request(
         params.append(
             (
                 "style",
-                capo_geo_maps.types.static_map_style.serialize_json(input_["style"]),
+                capo_geo_maps.types.static_map_style._serialize_json(input_["style"]),
             )
         )
     if "width" in input_:

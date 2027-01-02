@@ -8,6 +8,6 @@ class DeletePrefetchScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePrefetchScheduleResponse:
+def _deserialize_json(data: dict) -> DeletePrefetchScheduleResponse:
     out: DeletePrefetchScheduleResponse = {}  # type: ignore[typeddict-item]
     return out

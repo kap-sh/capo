@@ -16,13 +16,13 @@ class DeleteVpcEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteVpcEndpointResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteVpcEndpointResponse:
     out: DeleteVpcEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("deleteVpcEndpointDetail") is not None:
         import capo_opensearchserverless.types.delete_vpc_endpoint_detail
 
         out["delete_vpc_endpoint_detail"] = (
-            capo_opensearchserverless.types.delete_vpc_endpoint_detail.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.delete_vpc_endpoint_detail._deserialize_aws_json_1_0(
                 data["deleteVpcEndpointDetail"]
             )
         )

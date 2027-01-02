@@ -9,9 +9,9 @@ PropagatedSetLevelTags: TypeAlias = list["capo_omics.types.tag_key.TagKey"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropagatedSetLevelTags) -> list:
+def _serialize_json(value: PropagatedSetLevelTags) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PropagatedSetLevelTags:
+def _deserialize_json(data: list) -> PropagatedSetLevelTags:
     return [item for item in data if item is not None]

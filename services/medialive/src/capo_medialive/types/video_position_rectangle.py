@@ -25,7 +25,7 @@ class VideoPositionRectangle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoPositionRectangle) -> dict:
+def _serialize_json(value: VideoPositionRectangle) -> dict:
     out: dict = {}
     if "height" in value:
         out["height"] = value["height"]
@@ -38,7 +38,7 @@ def serialize_json(value: VideoPositionRectangle) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VideoPositionRectangle:
+def _deserialize_json(data: dict) -> VideoPositionRectangle:
     out: VideoPositionRectangle = {}  # type: ignore[typeddict-item]
     if data.get("height") is not None:
         out["height"] = data["height"]

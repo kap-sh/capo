@@ -16,13 +16,13 @@ class ListBackupAccessPointsByRecoveryPointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBackupAccessPointsByRecoveryPointResponse:
+def _deserialize_json(data: dict) -> ListBackupAccessPointsByRecoveryPointResponse:
     out: ListBackupAccessPointsByRecoveryPointResponse = {}  # type: ignore[typeddict-item]
     if data.get("BackupAccessPoints") is not None:
         import capo_backup.types.backup_access_points
 
         out["backup_access_points"] = (
-            capo_backup.types.backup_access_points.deserialize_json(
+            capo_backup.types.backup_access_points._deserialize_json(
                 data["BackupAccessPoints"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ListBackupAccessPointsByRecoveryPointRespons
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListBackupAccessPointsByRecoveryPointResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -41,7 +41,7 @@ def redact_sensitive(
         import capo_backup.types.backup_access_points
 
         out["backup_access_points"] = (
-            capo_backup.types.backup_access_points.redact_sensitive(
+            capo_backup.types.backup_access_points._redact_sensitive(
                 value["backup_access_points"]
             )
         )

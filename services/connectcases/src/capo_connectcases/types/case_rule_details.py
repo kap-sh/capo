@@ -34,7 +34,7 @@ CaseRuleDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseRuleDetails) -> dict:
+def _serialize_json(value: CaseRuleDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CaseRuleDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: CaseRuleDetails) -> dict:
         import capo_connectcases.types.required_case_rule
 
         return {
-            "required": capo_connectcases.types.required_case_rule.serialize_json(
+            "required": capo_connectcases.types.required_case_rule._serialize_json(
                 value["required"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: CaseRuleDetails) -> dict:
         import capo_connectcases.types.field_options_case_rule
 
         return {
-            "fieldOptions": capo_connectcases.types.field_options_case_rule.serialize_json(
+            "fieldOptions": capo_connectcases.types.field_options_case_rule._serialize_json(
                 value["fieldOptions"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: CaseRuleDetails) -> dict:
         import capo_connectcases.types.hidden_case_rule
 
         return {
-            "hidden": capo_connectcases.types.hidden_case_rule.serialize_json(
+            "hidden": capo_connectcases.types.hidden_case_rule._serialize_json(
                 value["hidden"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: CaseRuleDetails) -> dict:
         raise SerializationError("CaseRuleDetails: no variant present")
 
 
-def deserialize_json(data: dict) -> CaseRuleDetails:
+def _deserialize_json(data: dict) -> CaseRuleDetails:
     if data.get("required") is not None:
         import capo_connectcases.types.required_case_rule
 
         return {
-            "required": capo_connectcases.types.required_case_rule.deserialize_json(
+            "required": capo_connectcases.types.required_case_rule._deserialize_json(
                 data["required"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> CaseRuleDetails:
         import capo_connectcases.types.field_options_case_rule
 
         return {
-            "fieldOptions": capo_connectcases.types.field_options_case_rule.deserialize_json(
+            "fieldOptions": capo_connectcases.types.field_options_case_rule._deserialize_json(
                 data["fieldOptions"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> CaseRuleDetails:
         import capo_connectcases.types.hidden_case_rule
 
         return {
-            "hidden": capo_connectcases.types.hidden_case_rule.deserialize_json(
+            "hidden": capo_connectcases.types.hidden_case_rule._deserialize_json(
                 data["hidden"]
             )
         }

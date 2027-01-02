@@ -27,14 +27,14 @@ class MetricV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricV2) -> dict:
+def _serialize_json(value: MetricV2) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "threshold" in value:
         import capo_connect.types.threshold_collections
 
-        out["Threshold"] = capo_connect.types.threshold_collections.serialize_json(
+        out["Threshold"] = capo_connect.types.threshold_collections._serialize_json(
             value["threshold"]
         )
     if "metric_id" in value:
@@ -42,20 +42,22 @@ def serialize_json(value: MetricV2) -> dict:
     if "metric_filters" in value:
         import capo_connect.types.metric_filters_v2_list
 
-        out["MetricFilters"] = capo_connect.types.metric_filters_v2_list.serialize_json(
-            value["metric_filters"]
+        out["MetricFilters"] = (
+            capo_connect.types.metric_filters_v2_list._serialize_json(
+                value["metric_filters"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetricV2:
+def _deserialize_json(data: dict) -> MetricV2:
     out: MetricV2 = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Threshold") is not None:
         import capo_connect.types.threshold_collections
 
-        out["threshold"] = capo_connect.types.threshold_collections.deserialize_json(
+        out["threshold"] = capo_connect.types.threshold_collections._deserialize_json(
             data["Threshold"]
         )
     if data.get("MetricId") is not None:
@@ -64,7 +66,7 @@ def deserialize_json(data: dict) -> MetricV2:
         import capo_connect.types.metric_filters_v2_list
 
         out["metric_filters"] = (
-            capo_connect.types.metric_filters_v2_list.deserialize_json(
+            capo_connect.types.metric_filters_v2_list._deserialize_json(
                 data["MetricFilters"]
             )
         )

@@ -24,7 +24,7 @@ DashAvailabilityStartTimeConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashAvailabilityStartTimeConfiguration) -> dict:
+def _serialize_json(value: DashAvailabilityStartTimeConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DashAvailabilityStartTimeConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: DashAvailabilityStartTimeConfiguration) -> dict:
         import capo_mediapackagev2.types._prelude.timestamp
 
         return {
-            "FixedAvailabilityStartTime": capo_mediapackagev2.types._prelude.timestamp.serialize_json(
+            "FixedAvailabilityStartTime": capo_mediapackagev2.types._prelude.timestamp._serialize_json(
                 value["FixedAvailabilityStartTime"]
             )
         }
@@ -43,12 +43,12 @@ def serialize_json(value: DashAvailabilityStartTimeConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> DashAvailabilityStartTimeConfiguration:
+def _deserialize_json(data: dict) -> DashAvailabilityStartTimeConfiguration:
     if data.get("FixedAvailabilityStartTime") is not None:
         import capo_mediapackagev2.types._prelude.timestamp
 
         return {
-            "FixedAvailabilityStartTime": capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
+            "FixedAvailabilityStartTime": capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
                 data["FixedAvailabilityStartTime"]
             )
         }

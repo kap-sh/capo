@@ -49,7 +49,7 @@ class CatalogInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CatalogInput) -> dict:
+def _serialize_aws_json_1_1(value: CatalogInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -57,21 +57,21 @@ def serialize_aws_json_1_1(value: CatalogInput) -> dict:
         import capo_glue.types.federated_catalog
 
         out["FederatedCatalog"] = (
-            capo_glue.types.federated_catalog.serialize_aws_json_1_1(
+            capo_glue.types.federated_catalog._serialize_aws_json_1_1(
                 value["federated_catalog"]
             )
         )
     if "parameters" in value:
         import capo_glue.types.parameters_map
 
-        out["Parameters"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
+        out["Parameters"] = capo_glue.types.parameters_map._serialize_aws_json_1_1(
             value["parameters"]
         )
     if "target_redshift_catalog" in value:
         import capo_glue.types.target_redshift_catalog
 
         out["TargetRedshiftCatalog"] = (
-            capo_glue.types.target_redshift_catalog.serialize_aws_json_1_1(
+            capo_glue.types.target_redshift_catalog._serialize_aws_json_1_1(
                 value["target_redshift_catalog"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: CatalogInput) -> dict:
         import capo_glue.types.catalog_properties
 
         out["CatalogProperties"] = (
-            capo_glue.types.catalog_properties.serialize_aws_json_1_1(
+            capo_glue.types.catalog_properties._serialize_aws_json_1_1(
                 value["catalog_properties"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: CatalogInput) -> dict:
         import capo_glue.types.principal_permissions_list
 
         out["CreateTableDefaultPermissions"] = (
-            capo_glue.types.principal_permissions_list.serialize_aws_json_1_1(
+            capo_glue.types.principal_permissions_list._serialize_aws_json_1_1(
                 value["create_table_default_permissions"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: CatalogInput) -> dict:
         import capo_glue.types.principal_permissions_list
 
         out["CreateDatabaseDefaultPermissions"] = (
-            capo_glue.types.principal_permissions_list.serialize_aws_json_1_1(
+            capo_glue.types.principal_permissions_list._serialize_aws_json_1_1(
                 value["create_database_default_permissions"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: CatalogInput) -> dict:
         import capo_glue.types.allow_full_table_external_data_access_enum
 
         out["AllowFullTableExternalDataAccess"] = (
-            capo_glue.types.allow_full_table_external_data_access_enum.serialize_aws_json_1_1(
+            capo_glue.types.allow_full_table_external_data_access_enum._serialize_aws_json_1_1(
                 value["allow_full_table_external_data_access"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_aws_json_1_1(value: CatalogInput) -> dict:
         import capo_glue.types.overwrite_child_resource_permissions_with_default_enum
 
         out["OverwriteChildResourcePermissionsWithDefault"] = (
-            capo_glue.types.overwrite_child_resource_permissions_with_default_enum.serialize_aws_json_1_1(
+            capo_glue.types.overwrite_child_resource_permissions_with_default_enum._serialize_aws_json_1_1(
                 value["overwrite_child_resource_permissions_with_default"]
             )
         )

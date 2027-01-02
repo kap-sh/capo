@@ -10,9 +10,9 @@ UncompressedScanTypeConversionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UncompressedScanTypeConversionMode) -> str:
+def _serialize_json(value: UncompressedScanTypeConversionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UncompressedScanTypeConversionMode:
+def _deserialize_json(data: str) -> UncompressedScanTypeConversionMode:
     return cast(UncompressedScanTypeConversionMode, data)

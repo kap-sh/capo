@@ -27,7 +27,7 @@ class BotVersionReplicaSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BotVersionReplicaSummary:
+def _deserialize_json(data: dict) -> BotVersionReplicaSummary:
     out: BotVersionReplicaSummary = {}  # type: ignore[typeddict-item]
     if data.get("botVersion") is not None:
         out["bot_version"] = data["botVersion"]
@@ -35,21 +35,23 @@ def deserialize_json(data: dict) -> BotVersionReplicaSummary:
         import capo_lex_models_v2.types.bot_version_replication_status
 
         out["bot_version_replication_status"] = (
-            capo_lex_models_v2.types.bot_version_replication_status.deserialize_json(
+            capo_lex_models_v2.types.bot_version_replication_status._deserialize_json(
                 data["botVersionReplicationStatus"]
             )
         )
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("failureReasons") is not None:
         import capo_lex_models_v2.types.failure_reasons
 
         out["failure_reasons"] = (
-            capo_lex_models_v2.types.failure_reasons.deserialize_json(
+            capo_lex_models_v2.types.failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )

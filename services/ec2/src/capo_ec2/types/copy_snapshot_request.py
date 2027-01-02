@@ -47,7 +47,7 @@ class CopySnapshotRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CopySnapshotRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -81,7 +81,7 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "completion_duration_minutes" in value:
@@ -102,7 +102,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}DryRun", "true" if value["dry_run"] else "false"))
 
 
-def redact_sensitive(value: CopySnapshotRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CopySnapshotRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "presigned_url" in value:
         out["presigned_url"] = "*** Sensitive Data Redacted ***"

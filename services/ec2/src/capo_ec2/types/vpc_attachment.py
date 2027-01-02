@@ -19,7 +19,7 @@ class VpcAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcAttachment:
+def _deserialize_ec2_query(el: Element) -> VpcAttachment:
     out: VpcAttachment = {}  # type: ignore[typeddict-item]
     child_vpc_id = el.find("vpcId")
     if child_vpc_id is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> VpcAttachment:
     if child_state is not None:
         import capo_ec2.types.attachment_status
 
-        out["state"] = capo_ec2.types.attachment_status.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.attachment_status._deserialize_ec2_query(
             child_state
         )
     return out

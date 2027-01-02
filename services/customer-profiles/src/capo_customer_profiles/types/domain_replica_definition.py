@@ -27,7 +27,7 @@ class DomainReplicaDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainReplicaDefinition:
+def _deserialize_json(data: dict) -> DomainReplicaDefinition:
     out: DomainReplicaDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DomainReplicaDefinition:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DomainReplicaDefinition:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )

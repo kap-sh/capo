@@ -8,11 +8,11 @@ class TableWildcard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableWildcard) -> dict:
+def _serialize_json(value: TableWildcard) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> TableWildcard:
+def _deserialize_json(data: dict) -> TableWildcard:
     out: TableWildcard = {}  # type: ignore[typeddict-item]
     return out

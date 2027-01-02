@@ -26,13 +26,13 @@ class InclusionProtectionFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InclusionProtectionFilters) -> dict:
+def _serialize_aws_json_1_1(value: InclusionProtectionFilters) -> dict:
     out: dict = {}
     if "resource_arns" in value:
         import capo_shield.types.resource_arn_filters
 
         out["ResourceArns"] = (
-            capo_shield.types.resource_arn_filters.serialize_aws_json_1_1(
+            capo_shield.types.resource_arn_filters._serialize_aws_json_1_1(
                 value["resource_arns"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: InclusionProtectionFilters) -> dict:
         import capo_shield.types.protection_name_filters
 
         out["ProtectionNames"] = (
-            capo_shield.types.protection_name_filters.serialize_aws_json_1_1(
+            capo_shield.types.protection_name_filters._serialize_aws_json_1_1(
                 value["protection_names"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: InclusionProtectionFilters) -> dict:
         import capo_shield.types.protected_resource_type_filters
 
         out["ResourceTypes"] = (
-            capo_shield.types.protected_resource_type_filters.serialize_aws_json_1_1(
+            capo_shield.types.protected_resource_type_filters._serialize_aws_json_1_1(
                 value["resource_types"]
             )
         )
@@ -56,19 +56,19 @@ def serialize_aws_json_1_1(value: InclusionProtectionFilters) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InclusionProtectionFilters) -> dict:
+def _serialize_cbor(value: InclusionProtectionFilters) -> dict:
     out: dict = {}
     if "resource_arns" in value:
         import capo_shield.types.resource_arn_filters
 
-        out["ResourceArns"] = capo_shield.types.resource_arn_filters.serialize_cbor(
+        out["ResourceArns"] = capo_shield.types.resource_arn_filters._serialize_cbor(
             value["resource_arns"]
         )
     if "protection_names" in value:
         import capo_shield.types.protection_name_filters
 
         out["ProtectionNames"] = (
-            capo_shield.types.protection_name_filters.serialize_cbor(
+            capo_shield.types.protection_name_filters._serialize_cbor(
                 value["protection_names"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_cbor(value: InclusionProtectionFilters) -> dict:
         import capo_shield.types.protected_resource_type_filters
 
         out["ResourceTypes"] = (
-            capo_shield.types.protected_resource_type_filters.serialize_cbor(
+            capo_shield.types.protected_resource_type_filters._serialize_cbor(
                 value["resource_types"]
             )
         )

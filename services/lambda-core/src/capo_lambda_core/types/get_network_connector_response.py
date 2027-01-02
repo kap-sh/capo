@@ -80,7 +80,7 @@ class GetNetworkConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
+def _deserialize_json(data: dict) -> GetNetworkConnectorResponse:
     out: GetNetworkConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
         import capo_lambda_core.types.network_connector_configuration
 
         out["configuration"] = (
-            capo_lambda_core.types.network_connector_configuration.deserialize_json(
+            capo_lambda_core.types.network_connector_configuration._deserialize_json(
                 data["Configuration"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
     if data.get("State") is not None:
         import capo_lambda_core.types.network_connector_state
 
-        out["state"] = capo_lambda_core.types.network_connector_state.deserialize_json(
+        out["state"] = capo_lambda_core.types.network_connector_state._deserialize_json(
             data["State"]
         )
     if data.get("StateReason") is not None:
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
         import capo_lambda_core.types.network_connector_state_reason_code
 
         out["state_reason_code"] = (
-            capo_lambda_core.types.network_connector_state_reason_code.deserialize_json(
+            capo_lambda_core.types.network_connector_state_reason_code._deserialize_json(
                 data["StateReasonCode"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
         import capo_lambda_core.types.network_connector_last_update_status
 
         out["last_update_status"] = (
-            capo_lambda_core.types.network_connector_last_update_status.deserialize_json(
+            capo_lambda_core.types.network_connector_last_update_status._deserialize_json(
                 data["LastUpdateStatus"]
             )
         )
@@ -142,14 +142,14 @@ def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
         import capo_lambda_core.types.network_connector_last_update_status_reason_code
 
         out["last_update_status_reason_code"] = (
-            capo_lambda_core.types.network_connector_last_update_status_reason_code.deserialize_json(
+            capo_lambda_core.types.network_connector_last_update_status_reason_code._deserialize_json(
                 data["LastUpdateStatusReasonCode"]
             )
         )
     if data.get("LastModified") is not None:
         import capo_lambda_core.types.core_timestamp
 
-        out["last_modified"] = capo_lambda_core.types.core_timestamp.deserialize_json(
+        out["last_modified"] = capo_lambda_core.types.core_timestamp._deserialize_json(
             data["LastModified"]
         )
     return out

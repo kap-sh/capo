@@ -22,7 +22,7 @@ class PostCommentReplyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PostCommentReplyInput) -> dict:
+def _serialize_aws_json_1_1(value: PostCommentReplyInput) -> dict:
     out: dict = {}
     out["inReplyTo"] = value["in_reply_to"]
     if "client_request_token" in value:

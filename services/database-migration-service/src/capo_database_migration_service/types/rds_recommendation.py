@@ -21,13 +21,13 @@ class RdsRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RdsRecommendation:
+def _deserialize_aws_json_1_1(data: dict) -> RdsRecommendation:
     out: RdsRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("RequirementsToTarget") is not None:
         import capo_database_migration_service.types.rds_requirements
 
         out["requirements_to_target"] = (
-            capo_database_migration_service.types.rds_requirements.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.rds_requirements._deserialize_aws_json_1_1(
                 data["RequirementsToTarget"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> RdsRecommendation:
         import capo_database_migration_service.types.rds_configuration
 
         out["target_configuration"] = (
-            capo_database_migration_service.types.rds_configuration.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.rds_configuration._deserialize_aws_json_1_1(
                 data["TargetConfiguration"]
             )
         )

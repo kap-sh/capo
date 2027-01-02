@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_amplifyuibuilder.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_amplifyuibuilder.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case _:
@@ -95,7 +95,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_amplifyuibuilder.types.put_metadata_flag_body.serialize_json(
+        capo_amplifyuibuilder.types.put_metadata_flag_body._serialize_json(
             input_["body"]
         ),
         allow_nan=False,

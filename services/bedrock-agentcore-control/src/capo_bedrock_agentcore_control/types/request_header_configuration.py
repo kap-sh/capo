@@ -24,7 +24,7 @@ RequestHeaderConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestHeaderConfiguration) -> dict:
+def _serialize_json(value: RequestHeaderConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RequestHeaderConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: RequestHeaderConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.request_header_allowlist
 
         return {
-            "requestHeaderAllowlist": capo_bedrock_agentcore_control.types.request_header_allowlist.serialize_json(
+            "requestHeaderAllowlist": capo_bedrock_agentcore_control.types.request_header_allowlist._serialize_json(
                 value["requestHeaderAllowlist"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: RequestHeaderConfiguration) -> dict:
         raise SerializationError("RequestHeaderConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> RequestHeaderConfiguration:
+def _deserialize_json(data: dict) -> RequestHeaderConfiguration:
     if data.get("requestHeaderAllowlist") is not None:
         import capo_bedrock_agentcore_control.types.request_header_allowlist
 
         return {
-            "requestHeaderAllowlist": capo_bedrock_agentcore_control.types.request_header_allowlist.deserialize_json(
+            "requestHeaderAllowlist": capo_bedrock_agentcore_control.types.request_header_allowlist._deserialize_json(
                 data["requestHeaderAllowlist"]
             )
         }

@@ -29,43 +29,43 @@ class Problem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Problem:
+def _deserialize_aws_json_1_1(data: dict) -> Problem:
     out: Problem = {}  # type: ignore[typeddict-item]
     if data.get("run") is not None:
         import capo_device_farm.types.problem_detail
 
-        out["run"] = capo_device_farm.types.problem_detail.deserialize_aws_json_1_1(
+        out["run"] = capo_device_farm.types.problem_detail._deserialize_aws_json_1_1(
             data["run"]
         )
     if data.get("job") is not None:
         import capo_device_farm.types.problem_detail
 
-        out["job"] = capo_device_farm.types.problem_detail.deserialize_aws_json_1_1(
+        out["job"] = capo_device_farm.types.problem_detail._deserialize_aws_json_1_1(
             data["job"]
         )
     if data.get("suite") is not None:
         import capo_device_farm.types.problem_detail
 
-        out["suite"] = capo_device_farm.types.problem_detail.deserialize_aws_json_1_1(
+        out["suite"] = capo_device_farm.types.problem_detail._deserialize_aws_json_1_1(
             data["suite"]
         )
     if data.get("test") is not None:
         import capo_device_farm.types.problem_detail
 
-        out["test"] = capo_device_farm.types.problem_detail.deserialize_aws_json_1_1(
+        out["test"] = capo_device_farm.types.problem_detail._deserialize_aws_json_1_1(
             data["test"]
         )
     if data.get("device") is not None:
         import capo_device_farm.types.device
 
-        out["device"] = capo_device_farm.types.device.deserialize_aws_json_1_1(
+        out["device"] = capo_device_farm.types.device._deserialize_aws_json_1_1(
             data["device"]
         )
     if data.get("result") is not None:
         import capo_device_farm.types.execution_result
 
         out["result"] = (
-            capo_device_farm.types.execution_result.deserialize_aws_json_1_1(
+            capo_device_farm.types.execution_result._deserialize_aws_json_1_1(
                 data["result"]
             )
         )

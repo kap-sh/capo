@@ -19,14 +19,14 @@ class DeletePolicyStoreAliasInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeletePolicyStoreAliasInput) -> dict:
+def _serialize_aws_json_1_0(value: DeletePolicyStoreAliasInput) -> dict:
     out: dict = {}
     out["aliasName"] = value["alias_name"]
     if "deletion_mode" in value:
         import capo_verifiedpermissions.types.deletion_mode
 
         out["deletionMode"] = (
-            capo_verifiedpermissions.types.deletion_mode.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.deletion_mode._serialize_aws_json_1_0(
                 value["deletion_mode"]
             )
         )

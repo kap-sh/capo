@@ -42,7 +42,7 @@ class GetImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetImportResponse:
+def _deserialize_json(data: dict) -> GetImportResponse:
     out: GetImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetImportResponse:
         import capo_lex_model_building_service.types.resource_type
 
         out["resource_type"] = (
-            capo_lex_model_building_service.types.resource_type.deserialize_json(
+            capo_lex_model_building_service.types.resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GetImportResponse:
         import capo_lex_model_building_service.types.merge_strategy
 
         out["merge_strategy"] = (
-            capo_lex_model_building_service.types.merge_strategy.deserialize_json(
+            capo_lex_model_building_service.types.merge_strategy._deserialize_json(
                 data["mergeStrategy"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> GetImportResponse:
         import capo_lex_model_building_service.types.import_status
 
         out["import_status"] = (
-            capo_lex_model_building_service.types.import_status.deserialize_json(
+            capo_lex_model_building_service.types.import_status._deserialize_json(
                 data["importStatus"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> GetImportResponse:
         import capo_lex_model_building_service.types.string_list
 
         out["failure_reason"] = (
-            capo_lex_model_building_service.types.string_list.deserialize_json(
+            capo_lex_model_building_service.types.string_list._deserialize_json(
                 data["failureReason"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> GetImportResponse:
         import capo_lex_model_building_service.types.timestamp
 
         out["created_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )

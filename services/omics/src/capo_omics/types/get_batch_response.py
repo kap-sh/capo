@@ -55,7 +55,7 @@ class GetBatchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBatchResponse:
+def _deserialize_json(data: dict) -> GetBatchResponse:
     out: GetBatchResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -70,14 +70,14 @@ def deserialize_json(data: dict) -> GetBatchResponse:
     if data.get("tags") is not None:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_omics.types.tag_map._deserialize_json(data["tags"])
     if data.get("totalRuns") is not None:
         out["total_runs"] = data["totalRuns"]
     if data.get("defaultRunSetting") is not None:
         import capo_omics.types.default_run_setting
 
         out["default_run_setting"] = (
-            capo_omics.types.default_run_setting.deserialize_json(
+            capo_omics.types.default_run_setting._deserialize_json(
                 data["defaultRunSetting"]
             )
         )
@@ -85,38 +85,38 @@ def deserialize_json(data: dict) -> GetBatchResponse:
         import capo_omics.types.submission_summary
 
         out["submission_summary"] = (
-            capo_omics.types.submission_summary.deserialize_json(
+            capo_omics.types.submission_summary._deserialize_json(
                 data["submissionSummary"]
             )
         )
     if data.get("runSummary") is not None:
         import capo_omics.types.run_summary
 
-        out["run_summary"] = capo_omics.types.run_summary.deserialize_json(
+        out["run_summary"] = capo_omics.types.run_summary._deserialize_json(
             data["runSummary"]
         )
     if data.get("creationTime") is not None:
         import capo_omics.types.batch_timestamp
 
-        out["creation_time"] = capo_omics.types.batch_timestamp.deserialize_json(
+        out["creation_time"] = capo_omics.types.batch_timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("submittedTime") is not None:
         import capo_omics.types.batch_timestamp
 
-        out["submitted_time"] = capo_omics.types.batch_timestamp.deserialize_json(
+        out["submitted_time"] = capo_omics.types.batch_timestamp._deserialize_json(
             data["submittedTime"]
         )
     if data.get("processedTime") is not None:
         import capo_omics.types.batch_timestamp
 
-        out["processed_time"] = capo_omics.types.batch_timestamp.deserialize_json(
+        out["processed_time"] = capo_omics.types.batch_timestamp._deserialize_json(
             data["processedTime"]
         )
     if data.get("failedTime") is not None:
         import capo_omics.types.batch_timestamp
 
-        out["failed_time"] = capo_omics.types.batch_timestamp.deserialize_json(
+        out["failed_time"] = capo_omics.types.batch_timestamp._deserialize_json(
             data["failedTime"]
         )
     if data.get("failureReason") is not None:

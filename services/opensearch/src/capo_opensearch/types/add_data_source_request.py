@@ -25,12 +25,12 @@ class AddDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddDataSourceRequest) -> dict:
+def _serialize_json(value: AddDataSourceRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_opensearch.types.data_source_type
 
-    out["DataSourceType"] = capo_opensearch.types.data_source_type.serialize_json(
+    out["DataSourceType"] = capo_opensearch.types.data_source_type._serialize_json(
         value["data_source_type"]
     )
     if "description" in value:

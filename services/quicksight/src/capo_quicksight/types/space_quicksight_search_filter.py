@@ -19,18 +19,18 @@ class SpaceQuicksightSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpaceQuicksightSearchFilter) -> dict:
+def _serialize_json(value: SpaceQuicksightSearchFilter) -> dict:
     out: dict = {}
     import capo_quicksight.types.space_quick_sight_search_filter_name
 
     out["name"] = (
-        capo_quicksight.types.space_quick_sight_search_filter_name.serialize_json(
+        capo_quicksight.types.space_quick_sight_search_filter_name._serialize_json(
             value["name"]
         )
     )
     import capo_quicksight.types.space_search_operator
 
-    out["operator"] = capo_quicksight.types.space_search_operator.serialize_json(
+    out["operator"] = capo_quicksight.types.space_search_operator._serialize_json(
         value["operator"]
     )
     out["value"] = value["value"]

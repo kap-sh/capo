@@ -29,7 +29,7 @@ class VectorBucket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VectorBucket:
+def _deserialize_json(data: dict) -> VectorBucket:
     out: VectorBucket = {}  # type: ignore[typeddict-item]
     if data.get("vectorBucketName") is not None:
         out["vector_bucket_name"] = data["vectorBucketName"]
@@ -42,8 +42,10 @@ def deserialize_json(data: dict) -> VectorBucket:
     if data.get("creationTime") is not None:
         import capo_s3vectors.types._prelude.timestamp
 
-        out["creation_time"] = capo_s3vectors.types._prelude.timestamp.deserialize_json(
-            data["creationTime"]
+        out["creation_time"] = (
+            capo_s3vectors.types._prelude.timestamp._deserialize_json(
+                data["creationTime"]
+            )
         )
     else:
         import datetime
@@ -55,14 +57,14 @@ def deserialize_json(data: dict) -> VectorBucket:
         import capo_s3vectors.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_s3vectors.types.encryption_configuration.deserialize_json(
+            capo_s3vectors.types.encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )
     if data.get("defaultIndexMode") is not None:
         import capo_s3vectors.types.index_mode
 
-        out["default_index_mode"] = capo_s3vectors.types.index_mode.deserialize_json(
+        out["default_index_mode"] = capo_s3vectors.types.index_mode._deserialize_json(
             data["defaultIndexMode"]
         )
     return out

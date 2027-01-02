@@ -13,7 +13,7 @@ ExternalModelEndpointDataBlobMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     input_to_serialize: ExternalModelEndpointDataBlobMap,
 ) -> dict:
     out: dict = {}
@@ -21,7 +21,7 @@ def serialize_aws_json_1_1(
         import capo_frauddetector.types.model_endpoint_data_blob
 
         out[key] = (
-            capo_frauddetector.types.model_endpoint_data_blob.serialize_aws_json_1_1(
+            capo_frauddetector.types.model_endpoint_data_blob._serialize_aws_json_1_1(
                 value
             )
         )

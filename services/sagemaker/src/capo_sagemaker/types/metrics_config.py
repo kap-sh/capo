@@ -26,7 +26,7 @@ class MetricsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricsConfig) -> dict:
+def _serialize_aws_json_1_1(value: MetricsConfig) -> dict:
     out: dict = {}
     if "enable_enhanced_metrics" in value:
         out["EnableEnhancedMetrics"] = value["enable_enhanced_metrics"]
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(value: MetricsConfig) -> dict:
         import capo_sagemaker.types.metric_publish_frequency_in_seconds
 
         out["MetricPublishFrequencyInSeconds"] = (
-            capo_sagemaker.types.metric_publish_frequency_in_seconds.serialize_aws_json_1_1(
+            capo_sagemaker.types.metric_publish_frequency_in_seconds._serialize_aws_json_1_1(
                 value["metric_publish_frequency_in_seconds"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetricsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> MetricsConfig:
     out: MetricsConfig = {}  # type: ignore[typeddict-item]
     if data.get("EnableEnhancedMetrics") is not None:
         out["enable_enhanced_metrics"] = data["EnableEnhancedMetrics"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricsConfig:
         import capo_sagemaker.types.metric_publish_frequency_in_seconds
 
         out["metric_publish_frequency_in_seconds"] = (
-            capo_sagemaker.types.metric_publish_frequency_in_seconds.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metric_publish_frequency_in_seconds._deserialize_aws_json_1_1(
                 data["MetricPublishFrequencyInSeconds"]
             )
         )

@@ -8,6 +8,6 @@ class DeleteProgramResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteProgramResponse:
+def _deserialize_json(data: dict) -> DeleteProgramResponse:
     out: DeleteProgramResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -66,33 +66,33 @@ class ProactiveAnomalySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProactiveAnomalySummary:
+def _deserialize_json(data: dict) -> ProactiveAnomalySummary:
     out: ProactiveAnomalySummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Severity") is not None:
         import capo_devops_guru.types.anomaly_severity
 
-        out["severity"] = capo_devops_guru.types.anomaly_severity.deserialize_json(
+        out["severity"] = capo_devops_guru.types.anomaly_severity._deserialize_json(
             data["Severity"]
         )
     if data.get("Status") is not None:
         import capo_devops_guru.types.anomaly_status
 
-        out["status"] = capo_devops_guru.types.anomaly_status.deserialize_json(
+        out["status"] = capo_devops_guru.types.anomaly_status._deserialize_json(
             data["Status"]
         )
     if data.get("UpdateTime") is not None:
         import capo_devops_guru.types.timestamp
 
-        out["update_time"] = capo_devops_guru.types.timestamp.deserialize_json(
+        out["update_time"] = capo_devops_guru.types.timestamp._deserialize_json(
             data["UpdateTime"]
         )
     if data.get("AnomalyTimeRange") is not None:
         import capo_devops_guru.types.anomaly_time_range
 
         out["anomaly_time_range"] = (
-            capo_devops_guru.types.anomaly_time_range.deserialize_json(
+            capo_devops_guru.types.anomaly_time_range._deserialize_json(
                 data["AnomalyTimeRange"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> ProactiveAnomalySummary:
         import capo_devops_guru.types.anomaly_reported_time_range
 
         out["anomaly_reported_time_range"] = (
-            capo_devops_guru.types.anomaly_reported_time_range.deserialize_json(
+            capo_devops_guru.types.anomaly_reported_time_range._deserialize_json(
                 data["AnomalyReportedTimeRange"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> ProactiveAnomalySummary:
         import capo_devops_guru.types.prediction_time_range
 
         out["prediction_time_range"] = (
-            capo_devops_guru.types.prediction_time_range.deserialize_json(
+            capo_devops_guru.types.prediction_time_range._deserialize_json(
                 data["PredictionTimeRange"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> ProactiveAnomalySummary:
         import capo_devops_guru.types.anomaly_source_details
 
         out["source_details"] = (
-            capo_devops_guru.types.anomaly_source_details.deserialize_json(
+            capo_devops_guru.types.anomaly_source_details._deserialize_json(
                 data["SourceDetails"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> ProactiveAnomalySummary:
         import capo_devops_guru.types.resource_collection
 
         out["resource_collection"] = (
-            capo_devops_guru.types.resource_collection.deserialize_json(
+            capo_devops_guru.types.resource_collection._deserialize_json(
                 data["ResourceCollection"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> ProactiveAnomalySummary:
         import capo_devops_guru.types.anomaly_source_metadata
 
         out["source_metadata"] = (
-            capo_devops_guru.types.anomaly_source_metadata.deserialize_json(
+            capo_devops_guru.types.anomaly_source_metadata._deserialize_json(
                 data["SourceMetadata"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> ProactiveAnomalySummary:
         import capo_devops_guru.types.anomaly_resources
 
         out["anomaly_resources"] = (
-            capo_devops_guru.types.anomaly_resources.deserialize_json(
+            capo_devops_guru.types.anomaly_resources._deserialize_json(
                 data["AnomalyResources"]
             )
         )

@@ -34,15 +34,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_sesv2.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_sesv2.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_sesv2.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_sesv2.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -116,7 +116,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_sesv2.types.put_tenant_suppression_attributes_request.serialize_json(
+        capo_sesv2.types.put_tenant_suppression_attributes_request._serialize_json(
             input_
         ),
         allow_nan=False,

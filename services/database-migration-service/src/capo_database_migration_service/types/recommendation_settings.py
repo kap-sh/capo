@@ -16,14 +16,14 @@ class RecommendationSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationSettings) -> dict:
+def _serialize_aws_json_1_1(value: RecommendationSettings) -> dict:
     out: dict = {}
     out["InstanceSizingType"] = value["instance_sizing_type"]
     out["WorkloadType"] = value["workload_type"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecommendationSettings:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationSettings:
     out: RecommendationSettings = {}  # type: ignore[typeddict-item]
     if data.get("InstanceSizingType") is not None:
         out["instance_sizing_type"] = data["InstanceSizingType"]

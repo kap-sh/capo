@@ -22,6 +22,6 @@ class ListComponentVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComponentVersionsRequest) -> dict:
+def _serialize_json(value: ListComponentVersionsRequest) -> dict:
     out: dict = {}
     return out

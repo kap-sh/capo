@@ -19,12 +19,12 @@ class SingleSelectQuestionAutomationRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingleSelectQuestionAutomationRule) -> dict:
+def _serialize_json(value: SingleSelectQuestionAutomationRule) -> dict:
     out: dict = {}
     import capo_connect.types.evaluation_form_item_enablement_condition
 
     out["Condition"] = (
-        capo_connect.types.evaluation_form_item_enablement_condition.serialize_json(
+        capo_connect.types.evaluation_form_item_enablement_condition._serialize_json(
             value["condition"]
         )
     )
@@ -32,13 +32,13 @@ def serialize_json(value: SingleSelectQuestionAutomationRule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SingleSelectQuestionAutomationRule:
+def _deserialize_json(data: dict) -> SingleSelectQuestionAutomationRule:
     out: SingleSelectQuestionAutomationRule = {}  # type: ignore[typeddict-item]
     if data.get("Condition") is not None:
         import capo_connect.types.evaluation_form_item_enablement_condition
 
         out["condition"] = (
-            capo_connect.types.evaluation_form_item_enablement_condition.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_condition._deserialize_json(
                 data["Condition"]
             )
         )

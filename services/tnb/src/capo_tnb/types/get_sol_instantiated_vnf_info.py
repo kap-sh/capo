@@ -14,12 +14,12 @@ class GetSolInstantiatedVnfInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSolInstantiatedVnfInfo:
+def _deserialize_json(data: dict) -> GetSolInstantiatedVnfInfo:
     out: GetSolInstantiatedVnfInfo = {}  # type: ignore[typeddict-item]
     if data.get("vnfState") is not None:
         import capo_tnb.types.vnf_operational_state
 
-        out["vnf_state"] = capo_tnb.types.vnf_operational_state.deserialize_json(
+        out["vnf_state"] = capo_tnb.types.vnf_operational_state._deserialize_json(
             data["vnfState"]
         )
     return out

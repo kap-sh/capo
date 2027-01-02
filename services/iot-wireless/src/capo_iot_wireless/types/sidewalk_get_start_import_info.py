@@ -24,13 +24,13 @@ class SidewalkGetStartImportInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SidewalkGetStartImportInfo:
+def _deserialize_json(data: dict) -> SidewalkGetStartImportInfo:
     out: SidewalkGetStartImportInfo = {}  # type: ignore[typeddict-item]
     if data.get("DeviceCreationFileList") is not None:
         import capo_iot_wireless.types.device_creation_file_list
 
         out["device_creation_file_list"] = (
-            capo_iot_wireless.types.device_creation_file_list.deserialize_json(
+            capo_iot_wireless.types.device_creation_file_list._deserialize_json(
                 data["DeviceCreationFileList"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> SidewalkGetStartImportInfo:
         import capo_iot_wireless.types.sidewalk_positioning
 
         out["positioning"] = (
-            capo_iot_wireless.types.sidewalk_positioning.deserialize_json(
+            capo_iot_wireless.types.sidewalk_positioning._deserialize_json(
                 data["Positioning"]
             )
         )

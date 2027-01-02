@@ -17,7 +17,7 @@ class UpdateGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGatewayRequest) -> dict:
+def _serialize_json(value: UpdateGatewayRequest) -> dict:
     out: dict = {}
     out["gatewayName"] = value["gateway_name"]
     return out

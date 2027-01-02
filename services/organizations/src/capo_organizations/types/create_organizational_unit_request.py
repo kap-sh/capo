@@ -20,14 +20,14 @@ class CreateOrganizationalUnitRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateOrganizationalUnitRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateOrganizationalUnitRequest) -> dict:
     out: dict = {}
     out["ParentId"] = value["parent_id"]
     out["Name"] = value["name"]
     if "tags" in value:
         import capo_organizations.types.tags
 
-        out["Tags"] = capo_organizations.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_organizations.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

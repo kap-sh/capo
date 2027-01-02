@@ -109,7 +109,7 @@ class Snapshot(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Snapshot:
+def _deserialize_query(el: Element) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     child_snapshot_identifier = el.find("SnapshotIdentifier")
     if child_snapshot_identifier is not None:
@@ -121,7 +121,7 @@ def deserialize_query(el: Element) -> Snapshot:
     if child_snapshot_create_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["snapshot_create_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["snapshot_create_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_snapshot_create_time
         )
     child_status = el.find("Status")
@@ -137,7 +137,7 @@ def deserialize_query(el: Element) -> Snapshot:
     if child_cluster_create_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["cluster_create_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["cluster_create_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_cluster_create_time
         )
     child_master_username = el.find("MasterUsername")
@@ -180,7 +180,7 @@ def deserialize_query(el: Element) -> Snapshot:
         import capo_redshift.types.accounts_with_restore_access_list
 
         out["accounts_with_restore_access"] = (
-            capo_redshift.types.accounts_with_restore_access_list.deserialize_query(
+            capo_redshift.types.accounts_with_restore_access_list._deserialize_query(
                 child_accounts_with_restore_access
             )
         )
@@ -226,13 +226,13 @@ def deserialize_query(el: Element) -> Snapshot:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     child_restorable_node_types = el.find("RestorableNodeTypes")
     if child_restorable_node_types is not None:
         import capo_redshift.types.restorable_node_type_list
 
         out["restorable_node_types"] = (
-            capo_redshift.types.restorable_node_type_list.deserialize_query(
+            capo_redshift.types.restorable_node_type_list._deserialize_query(
                 child_restorable_node_types
             )
         )
@@ -259,7 +259,7 @@ def deserialize_query(el: Element) -> Snapshot:
         import capo_redshift.types.t_stamp
 
         out["snapshot_retention_start_time"] = (
-            capo_redshift.types.t_stamp.deserialize_query(
+            capo_redshift.types.t_stamp._deserialize_query(
                 child_snapshot_retention_start_time
             )
         )

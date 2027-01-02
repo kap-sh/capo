@@ -43,7 +43,7 @@ class BrandDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrandDetail:
+def _deserialize_json(data: dict) -> BrandDetail:
     out: BrandDetail = {}  # type: ignore[typeddict-item]
     if data.get("BrandId") is not None:
         out["brand_id"] = data["BrandId"]
@@ -54,20 +54,22 @@ def deserialize_json(data: dict) -> BrandDetail:
     if data.get("BrandStatus") is not None:
         import capo_quicksight.types.brand_status
 
-        out["brand_status"] = capo_quicksight.types.brand_status.deserialize_json(
+        out["brand_status"] = capo_quicksight.types.brand_status._deserialize_json(
             data["BrandStatus"]
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
-            data["CreatedTime"]
+        out["created_time"] = (
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
+                data["CreatedTime"]
+            )
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_quicksight.types._prelude.timestamp.deserialize_json(
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -77,18 +79,18 @@ def deserialize_json(data: dict) -> BrandDetail:
         import capo_quicksight.types.brand_version_status
 
         out["version_status"] = (
-            capo_quicksight.types.brand_version_status.deserialize_json(
+            capo_quicksight.types.brand_version_status._deserialize_json(
                 data["VersionStatus"]
             )
         )
     if data.get("Errors") is not None:
         import capo_quicksight.types.error_list
 
-        out["errors"] = capo_quicksight.types.error_list.deserialize_json(
+        out["errors"] = capo_quicksight.types.error_list._deserialize_json(
             data["Errors"]
         )
     if data.get("Logo") is not None:
         import capo_quicksight.types.logo
 
-        out["logo"] = capo_quicksight.types.logo.deserialize_json(data["Logo"])
+        out["logo"] = capo_quicksight.types.logo._deserialize_json(data["Logo"])
     return out

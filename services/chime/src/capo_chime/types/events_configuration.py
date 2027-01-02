@@ -23,7 +23,7 @@ class EventsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventsConfiguration:
+def _deserialize_json(data: dict) -> EventsConfiguration:
     out: EventsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BotId") is not None:
         out["bot_id"] = data["BotId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> EventsConfiguration:
     return out
 
 
-def redact_sensitive(value: EventsConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: EventsConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "outbound_events_https_endpoint" in value:
         out["outbound_events_https_endpoint"] = "*** Sensitive Data Redacted ***"

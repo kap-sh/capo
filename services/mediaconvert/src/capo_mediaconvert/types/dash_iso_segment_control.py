@@ -10,9 +10,9 @@ DashIsoSegmentControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoSegmentControl) -> str:
+def _serialize_json(value: DashIsoSegmentControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoSegmentControl:
+def _deserialize_json(data: str) -> DashIsoSegmentControl:
     return cast(DashIsoSegmentControl, data)

@@ -23,13 +23,13 @@ class StartProductSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartProductSubscriptionRequest) -> dict:
+def _serialize_json(value: StartProductSubscriptionRequest) -> dict:
     out: dict = {}
     out["Username"] = value["username"]
     import capo_license_manager_user_subscriptions.types.identity_provider
 
     out["IdentityProvider"] = (
-        capo_license_manager_user_subscriptions.types.identity_provider.serialize_json(
+        capo_license_manager_user_subscriptions.types.identity_provider._serialize_json(
             value["identity_provider"]
         )
     )
@@ -39,13 +39,15 @@ def serialize_json(value: StartProductSubscriptionRequest) -> dict:
     if "tags" in value:
         import capo_license_manager_user_subscriptions.types.tags
 
-        out["Tags"] = capo_license_manager_user_subscriptions.types.tags.serialize_json(
-            value["tags"]
+        out["Tags"] = (
+            capo_license_manager_user_subscriptions.types.tags._serialize_json(
+                value["tags"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: StartProductSubscriptionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartProductSubscriptionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

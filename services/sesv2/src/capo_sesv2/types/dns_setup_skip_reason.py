@@ -12,5 +12,5 @@ DnsSetupSkipReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DnsSetupSkipReason:
+def _deserialize_json(data: str) -> DnsSetupSkipReason:
     return cast(DnsSetupSkipReason, data)

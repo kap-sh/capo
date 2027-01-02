@@ -14,7 +14,7 @@ class SecondaryAddressComponentMatchScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SecondaryAddressComponentMatchScore:
+def _deserialize_json(data: dict) -> SecondaryAddressComponentMatchScore:
     out: SecondaryAddressComponentMatchScore = {}  # type: ignore[typeddict-item]
     if data.get("Number") is not None:
         out["number"] = float(data["Number"])

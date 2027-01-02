@@ -11,7 +11,7 @@ EntitiesDetectionJobPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EntitiesDetectionJobPropertiesList:
+def _deserialize_aws_json_1_1(data: list) -> EntitiesDetectionJobPropertiesList:
     import capo_comprehend.types.entities_detection_job_properties
 
     out: EntitiesDetectionJobPropertiesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EntitiesDetectionJobPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.entities_detection_job_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.entities_detection_job_properties._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> EntitiesDetectionJobPropertiesList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EntitiesDetectionJobPropertiesList:
+def _deserialize_cbor(data: list) -> EntitiesDetectionJobPropertiesList:
     import capo_comprehend.types.entities_detection_job_properties
 
     out: EntitiesDetectionJobPropertiesList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> EntitiesDetectionJobPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.entities_detection_job_properties.deserialize_cbor(
+            capo_comprehend.types.entities_detection_job_properties._deserialize_cbor(
                 item
             )
         )

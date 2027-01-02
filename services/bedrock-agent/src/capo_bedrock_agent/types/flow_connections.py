@@ -11,21 +11,21 @@ FlowConnections: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowConnections) -> list:
+def _serialize_json(value: FlowConnections) -> list:
     import capo_bedrock_agent.types.flow_connection
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.flow_connection.serialize_json(item))
+        out.append(capo_bedrock_agent.types.flow_connection._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FlowConnections:
+def _deserialize_json(data: list) -> FlowConnections:
     import capo_bedrock_agent.types.flow_connection
 
     out: FlowConnections = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agent.types.flow_connection.deserialize_json(item))
+        out.append(capo_bedrock_agent.types.flow_connection._deserialize_json(item))
     return out

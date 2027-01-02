@@ -14,23 +14,23 @@ class ConnectAttachmentOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectAttachmentOptions) -> dict:
+def _serialize_json(value: ConnectAttachmentOptions) -> dict:
     out: dict = {}
     if "protocol" in value:
         import capo_networkmanager.types.tunnel_protocol
 
-        out["Protocol"] = capo_networkmanager.types.tunnel_protocol.serialize_json(
+        out["Protocol"] = capo_networkmanager.types.tunnel_protocol._serialize_json(
             value["protocol"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConnectAttachmentOptions:
+def _deserialize_json(data: dict) -> ConnectAttachmentOptions:
     out: ConnectAttachmentOptions = {}  # type: ignore[typeddict-item]
     if data.get("Protocol") is not None:
         import capo_networkmanager.types.tunnel_protocol
 
-        out["protocol"] = capo_networkmanager.types.tunnel_protocol.deserialize_json(
+        out["protocol"] = capo_networkmanager.types.tunnel_protocol._deserialize_json(
             data["Protocol"]
         )
     return out

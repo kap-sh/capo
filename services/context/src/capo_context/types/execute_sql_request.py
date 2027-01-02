@@ -22,22 +22,22 @@ class ExecuteSqlRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExecuteSqlRequest) -> dict:
+def _serialize_cbor(value: ExecuteSqlRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     out["connectionId"] = value["connection_id"]
     import capo_context.types.sql_data_query
 
-    out["query"] = capo_context.types.sql_data_query.serialize_cbor(value["query"])
+    out["query"] = capo_context.types.sql_data_query._serialize_cbor(value["query"])
     return out
 
 
-def redact_sensitive(value: ExecuteSqlRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ExecuteSqlRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query" in value:
         import capo_context.types.sql_data_query
 
-        out["query"] = capo_context.types.sql_data_query.redact_sensitive(
+        out["query"] = capo_context.types.sql_data_query._redact_sensitive(
             value["query"]
         )
     return out

@@ -24,19 +24,19 @@ class DetectionRuleFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectionRuleFilter) -> dict:
+def _serialize_json(value: DetectionRuleFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_guardduty.types.filter_field_name
 
-        out["name"] = capo_guardduty.types.filter_field_name.serialize_json(
+        out["name"] = capo_guardduty.types.filter_field_name._serialize_json(
             value["name"]
         )
     if "values" in value:
         import capo_guardduty.types.detection_rule_filter_values
 
         out["values"] = (
-            capo_guardduty.types.detection_rule_filter_values.serialize_json(
+            capo_guardduty.types.detection_rule_filter_values._serialize_json(
                 value["values"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: DetectionRuleFilter) -> dict:
         import capo_guardduty.types.detection_rule_filter_condition
 
         out["condition"] = (
-            capo_guardduty.types.detection_rule_filter_condition.serialize_json(
+            capo_guardduty.types.detection_rule_filter_condition._serialize_json(
                 value["condition"]
             )
         )

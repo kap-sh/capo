@@ -24,13 +24,13 @@ class HumanEvaluationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HumanEvaluationConfig) -> dict:
+def _serialize_json(value: HumanEvaluationConfig) -> dict:
     out: dict = {}
     if "human_workflow_config" in value:
         import capo_bedrock.types.human_workflow_config
 
         out["humanWorkflowConfig"] = (
-            capo_bedrock.types.human_workflow_config.serialize_json(
+            capo_bedrock.types.human_workflow_config._serialize_json(
                 value["human_workflow_config"]
             )
         )
@@ -38,27 +38,27 @@ def serialize_json(value: HumanEvaluationConfig) -> dict:
         import capo_bedrock.types.human_evaluation_custom_metrics
 
         out["customMetrics"] = (
-            capo_bedrock.types.human_evaluation_custom_metrics.serialize_json(
+            capo_bedrock.types.human_evaluation_custom_metrics._serialize_json(
                 value["custom_metrics"]
             )
         )
     import capo_bedrock.types.evaluation_dataset_metric_configs
 
     out["datasetMetricConfigs"] = (
-        capo_bedrock.types.evaluation_dataset_metric_configs.serialize_json(
+        capo_bedrock.types.evaluation_dataset_metric_configs._serialize_json(
             value["dataset_metric_configs"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> HumanEvaluationConfig:
+def _deserialize_json(data: dict) -> HumanEvaluationConfig:
     out: HumanEvaluationConfig = {}  # type: ignore[typeddict-item]
     if data.get("humanWorkflowConfig") is not None:
         import capo_bedrock.types.human_workflow_config
 
         out["human_workflow_config"] = (
-            capo_bedrock.types.human_workflow_config.deserialize_json(
+            capo_bedrock.types.human_workflow_config._deserialize_json(
                 data["humanWorkflowConfig"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> HumanEvaluationConfig:
         import capo_bedrock.types.human_evaluation_custom_metrics
 
         out["custom_metrics"] = (
-            capo_bedrock.types.human_evaluation_custom_metrics.deserialize_json(
+            capo_bedrock.types.human_evaluation_custom_metrics._deserialize_json(
                 data["customMetrics"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> HumanEvaluationConfig:
         import capo_bedrock.types.evaluation_dataset_metric_configs
 
         out["dataset_metric_configs"] = (
-            capo_bedrock.types.evaluation_dataset_metric_configs.deserialize_json(
+            capo_bedrock.types.evaluation_dataset_metric_configs._deserialize_json(
                 data["datasetMetricConfigs"]
             )
         )
@@ -83,13 +83,13 @@ def deserialize_json(data: dict) -> HumanEvaluationConfig:
     return out
 
 
-def redact_sensitive(value: HumanEvaluationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: HumanEvaluationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "human_workflow_config" in value:
         import capo_bedrock.types.human_workflow_config
 
         out["human_workflow_config"] = (
-            capo_bedrock.types.human_workflow_config.redact_sensitive(
+            capo_bedrock.types.human_workflow_config._redact_sensitive(
                 value["human_workflow_config"]
             )
         )
@@ -97,7 +97,7 @@ def redact_sensitive(value: HumanEvaluationConfig) -> dict[str, Any]:
         import capo_bedrock.types.human_evaluation_custom_metrics
 
         out["custom_metrics"] = (
-            capo_bedrock.types.human_evaluation_custom_metrics.redact_sensitive(
+            capo_bedrock.types.human_evaluation_custom_metrics._redact_sensitive(
                 value["custom_metrics"]
             )
         )
@@ -105,7 +105,7 @@ def redact_sensitive(value: HumanEvaluationConfig) -> dict[str, Any]:
         import capo_bedrock.types.evaluation_dataset_metric_configs
 
         out["dataset_metric_configs"] = (
-            capo_bedrock.types.evaluation_dataset_metric_configs.redact_sensitive(
+            capo_bedrock.types.evaluation_dataset_metric_configs._redact_sensitive(
                 value["dataset_metric_configs"]
             )
         )

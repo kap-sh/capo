@@ -21,13 +21,13 @@ class GetAnomalySubscriptionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAnomalySubscriptionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAnomalySubscriptionsResponse:
     out: GetAnomalySubscriptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnomalySubscriptions") is not None:
         import capo_cost_explorer.types.anomaly_subscriptions
 
         out["anomaly_subscriptions"] = (
-            capo_cost_explorer.types.anomaly_subscriptions.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.anomaly_subscriptions._deserialize_aws_json_1_1(
                 data["AnomalySubscriptions"]
             )
         )

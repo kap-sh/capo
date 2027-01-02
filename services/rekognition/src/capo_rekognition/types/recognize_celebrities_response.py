@@ -24,13 +24,13 @@ class RecognizeCelebritiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecognizeCelebritiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RecognizeCelebritiesResponse:
     out: RecognizeCelebritiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("CelebrityFaces") is not None:
         import capo_rekognition.types.celebrity_list
 
         out["celebrity_faces"] = (
-            capo_rekognition.types.celebrity_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.celebrity_list._deserialize_aws_json_1_1(
                 data["CelebrityFaces"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecognizeCelebritiesResponse:
         import capo_rekognition.types.compared_face_list
 
         out["unrecognized_faces"] = (
-            capo_rekognition.types.compared_face_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.compared_face_list._deserialize_aws_json_1_1(
                 data["UnrecognizedFaces"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecognizeCelebritiesResponse:
         import capo_rekognition.types.orientation_correction
 
         out["orientation_correction"] = (
-            capo_rekognition.types.orientation_correction.deserialize_aws_json_1_1(
+            capo_rekognition.types.orientation_correction._deserialize_aws_json_1_1(
                 data["OrientationCorrection"]
             )
         )

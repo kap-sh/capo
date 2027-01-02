@@ -11,21 +11,21 @@ SnapshotJobS3ResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SnapshotJobS3ResultList:
+def _deserialize_json(data: list) -> SnapshotJobS3ResultList:
     import capo_quicksight.types.snapshot_job_s3_result
 
     out: SnapshotJobS3ResultList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.snapshot_job_s3_result.deserialize_json(item))
+        out.append(capo_quicksight.types.snapshot_job_s3_result._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SnapshotJobS3ResultList) -> list[Any]:
+def _redact_sensitive(value: SnapshotJobS3ResultList) -> list[Any]:
     import capo_quicksight.types.snapshot_job_s3_result
 
     return [
-        capo_quicksight.types.snapshot_job_s3_result.redact_sensitive(item)
+        capo_quicksight.types.snapshot_job_s3_result._redact_sensitive(item)
         for item in value
     ]

@@ -21,20 +21,20 @@ class AttributeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeFilter) -> dict:
+def _serialize_json(value: AttributeFilter) -> dict:
     out: dict = {}
     out["AttributeFilterName"] = value["attribute_filter_name"]
     import capo_application_signals.types.attribute_filter_values
 
     out["AttributeFilterValues"] = (
-        capo_application_signals.types.attribute_filter_values.serialize_json(
+        capo_application_signals.types.attribute_filter_values._serialize_json(
             value["attribute_filter_values"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AttributeFilter:
+def _deserialize_json(data: dict) -> AttributeFilter:
     out: AttributeFilter = {}  # type: ignore[typeddict-item]
     if data.get("AttributeFilterName") is not None:
         out["attribute_filter_name"] = data["AttributeFilterName"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AttributeFilter:
         import capo_application_signals.types.attribute_filter_values
 
         out["attribute_filter_values"] = (
-            capo_application_signals.types.attribute_filter_values.deserialize_json(
+            capo_application_signals.types.attribute_filter_values._deserialize_json(
                 data["AttributeFilterValues"]
             )
         )

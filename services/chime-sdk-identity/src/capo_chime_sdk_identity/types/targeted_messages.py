@@ -9,9 +9,9 @@ TargetedMessages: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetedMessages) -> str:
+def _serialize_json(value: TargetedMessages) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TargetedMessages:
+def _deserialize_json(data: str) -> TargetedMessages:
     return cast(TargetedMessages, data)

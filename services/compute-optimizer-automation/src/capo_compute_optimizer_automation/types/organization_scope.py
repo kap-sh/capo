@@ -29,13 +29,13 @@ class OrganizationScope(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OrganizationScope) -> dict:
+def _serialize_aws_json_1_0(value: OrganizationScope) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: OrganizationScope) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["organizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._serialize_aws_json_1_0(
                 value["organizational_unit_ids"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: OrganizationScope) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["excludedOrganizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._serialize_aws_json_1_0(
                 value["excluded_organizational_unit_ids"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: OrganizationScope) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["excludedAccountIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._serialize_aws_json_1_0(
                 value["excluded_account_ids"]
             )
         )
@@ -67,13 +67,13 @@ def serialize_aws_json_1_0(value: OrganizationScope) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationScope) -> dict:
+def _serialize_cbor(value: OrganizationScope) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._serialize_cbor(
                 value["account_ids"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_cbor(value: OrganizationScope) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["organizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._serialize_cbor(
                 value["organizational_unit_ids"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_cbor(value: OrganizationScope) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["excludedOrganizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._serialize_cbor(
                 value["excluded_organizational_unit_ids"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_cbor(value: OrganizationScope) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["excludedAccountIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._serialize_cbor(
                 value["excluded_account_ids"]
             )
         )

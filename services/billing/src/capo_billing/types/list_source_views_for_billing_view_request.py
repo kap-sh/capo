@@ -22,7 +22,7 @@ class ListSourceViewsForBillingViewRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListSourceViewsForBillingViewRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListSourceViewsForBillingViewRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "max_results" in value:

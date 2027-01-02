@@ -11,12 +11,12 @@ RuleUpdateSuccessList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RuleUpdateSuccessList:
+def _deserialize_json(data: list) -> RuleUpdateSuccessList:
     import capo_vpc_lattice.types.rule_update_success
 
     out: RuleUpdateSuccessList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_vpc_lattice.types.rule_update_success.deserialize_json(item))
+        out.append(capo_vpc_lattice.types.rule_update_success._deserialize_json(item))
     return out

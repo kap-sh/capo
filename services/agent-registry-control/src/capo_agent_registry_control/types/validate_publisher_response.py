@@ -42,12 +42,12 @@ class ValidatePublisherResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidatePublisherResponse:
+def _deserialize_json(data: dict) -> ValidatePublisherResponse:
     out: ValidatePublisherResponse = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_agent_registry_control.types.identifier
 
-        out["value"] = capo_agent_registry_control.types.identifier.deserialize_json(
+        out["value"] = capo_agent_registry_control.types.identifier._deserialize_json(
             data["value"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ValidatePublisherResponse:
         import capo_agent_registry_control.types.identifier_type
 
         out["identifier_type"] = (
-            capo_agent_registry_control.types.identifier_type.deserialize_json(
+            capo_agent_registry_control.types.identifier_type._deserialize_json(
                 data["identifierType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ValidatePublisherResponse:
         import capo_agent_registry_control.types.verification_status
 
         out["status"] = (
-            capo_agent_registry_control.types.verification_status.deserialize_json(
+            capo_agent_registry_control.types.verification_status._deserialize_json(
                 data["status"]
             )
         )
@@ -83,21 +83,21 @@ def deserialize_json(data: dict) -> ValidatePublisherResponse:
         import capo_agent_registry_control.types.domain_challenge
 
         out["domain_challenge"] = (
-            capo_agent_registry_control.types.domain_challenge.deserialize_json(
+            capo_agent_registry_control.types.domain_challenge._deserialize_json(
                 data["domainChallenge"]
             )
         )
     if data.get("tags") is not None:
         import capo_agent_registry_control.types.tag_map
 
-        out["tags"] = capo_agent_registry_control.types.tag_map.deserialize_json(
+        out["tags"] = capo_agent_registry_control.types.tag_map._deserialize_json(
             data["tags"]
         )
     if data.get("createdAt") is not None:
         import capo_agent_registry_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_agent_registry_control.types._prelude.timestamp.deserialize_json(
+            capo_agent_registry_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> ValidatePublisherResponse:
         import capo_agent_registry_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_agent_registry_control.types._prelude.timestamp.deserialize_json(
+            capo_agent_registry_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> ValidatePublisherResponse:
     return out
 
 
-def redact_sensitive(value: ValidatePublisherResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ValidatePublisherResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "status_reason" in value:
         out["status_reason"] = "*** Sensitive Data Redacted ***"

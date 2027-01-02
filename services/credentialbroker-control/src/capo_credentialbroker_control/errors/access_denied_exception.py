@@ -19,7 +19,7 @@ class AccessDeniedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessDeniedException_:
+def _deserialize_json(data: dict) -> AccessDeniedException_:
     out: AccessDeniedException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> AccessDeniedException_:
         import capo_credentialbroker_control.types.access_denied_reason
 
         out["reason"] = (
-            capo_credentialbroker_control.types.access_denied_reason.deserialize_json(
+            capo_credentialbroker_control.types.access_denied_reason._deserialize_json(
                 data["reason"]
             )
         )
@@ -59,7 +59,7 @@ class AccessDeniedException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "AccessDeniedException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

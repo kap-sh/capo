@@ -14,7 +14,7 @@ class DeleteConfigurationAggregatorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteConfigurationAggregatorRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteConfigurationAggregatorRequest) -> dict:
     out: dict = {}
     out["ConfigurationAggregatorName"] = value["configuration_aggregator_name"]
     return out

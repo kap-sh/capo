@@ -9,9 +9,9 @@ OverwriteExisting: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OverwriteExisting) -> str:
+def _serialize_aws_json_1_1(value: OverwriteExisting) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OverwriteExisting:
+def _deserialize_aws_json_1_1(data: str) -> OverwriteExisting:
     return cast(OverwriteExisting, data)

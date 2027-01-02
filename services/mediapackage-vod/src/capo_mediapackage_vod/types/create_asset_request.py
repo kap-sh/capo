@@ -24,7 +24,7 @@ class CreateAssetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssetRequest) -> dict:
+def _serialize_json(value: CreateAssetRequest) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -39,5 +39,5 @@ def serialize_json(value: CreateAssetRequest) -> dict:
     if "tags" in value:
         import capo_mediapackage_vod.types.tags
 
-        out["tags"] = capo_mediapackage_vod.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_mediapackage_vod.types.tags._serialize_json(value["tags"])
     return out

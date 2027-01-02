@@ -23,7 +23,7 @@ class GetFederationTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFederationTokenResponse:
+def _deserialize_json(data: dict) -> GetFederationTokenResponse:
     out: GetFederationTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:
         out["user_id"] = data["UserId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> GetFederationTokenResponse:
     if data.get("Credentials") is not None:
         import capo_connect.types.credentials
 
-        out["credentials"] = capo_connect.types.credentials.deserialize_json(
+        out["credentials"] = capo_connect.types.credentials._deserialize_json(
             data["Credentials"]
         )
     if data.get("SignInUrl") is not None:
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetFederationTokenResponse:
     return out
 
 
-def redact_sensitive(value: GetFederationTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetFederationTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

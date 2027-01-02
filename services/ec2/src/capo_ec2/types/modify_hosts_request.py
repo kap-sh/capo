@@ -28,14 +28,14 @@ class ModifyHostsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyHostsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "host_recovery" in value:
         import capo_ec2.types.host_recovery
 
-        capo_ec2.types.host_recovery.serialize_ec2_query(
+        capo_ec2.types.host_recovery._serialize_ec2_query(
             value["host_recovery"], pairs, f"{key_prefix}HostRecovery"
         )
     if "instance_type" in value:
@@ -45,18 +45,18 @@ def serialize_ec2_query(
     if "host_maintenance" in value:
         import capo_ec2.types.host_maintenance
 
-        capo_ec2.types.host_maintenance.serialize_ec2_query(
+        capo_ec2.types.host_maintenance._serialize_ec2_query(
             value["host_maintenance"], pairs, f"{key_prefix}HostMaintenance"
         )
     if "host_ids" in value:
         import capo_ec2.types.request_host_id_list
 
-        capo_ec2.types.request_host_id_list.serialize_ec2_query(
+        capo_ec2.types.request_host_id_list._serialize_ec2_query(
             value["host_ids"], pairs, f"{key_prefix}HostId"
         )
     if "auto_placement" in value:
         import capo_ec2.types.auto_placement
 
-        capo_ec2.types.auto_placement.serialize_ec2_query(
+        capo_ec2.types.auto_placement._serialize_ec2_query(
             value["auto_placement"], pairs, f"{key_prefix}AutoPlacement"
         )

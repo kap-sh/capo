@@ -24,7 +24,7 @@ class DataIntegrationEventDatasetTargetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataIntegrationEventDatasetTargetDetails:
+def _deserialize_json(data: dict) -> DataIntegrationEventDatasetTargetDetails:
     out: DataIntegrationEventDatasetTargetDetails = {}  # type: ignore[typeddict-item]
     if data.get("datasetIdentifier") is not None:
         out["dataset_identifier"] = data["datasetIdentifier"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> DataIntegrationEventDatasetTargetDetails:
         import capo_supplychain.types.data_integration_event_dataset_operation_type
 
         out["operation_type"] = (
-            capo_supplychain.types.data_integration_event_dataset_operation_type.deserialize_json(
+            capo_supplychain.types.data_integration_event_dataset_operation_type._deserialize_json(
                 data["operationType"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> DataIntegrationEventDatasetTargetDetails:
         import capo_supplychain.types.data_integration_event_dataset_load_execution_details
 
         out["dataset_load_execution"] = (
-            capo_supplychain.types.data_integration_event_dataset_load_execution_details.deserialize_json(
+            capo_supplychain.types.data_integration_event_dataset_load_execution_details._deserialize_json(
                 data["datasetLoadExecution"]
             )
         )

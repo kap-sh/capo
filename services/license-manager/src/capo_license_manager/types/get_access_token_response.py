@@ -14,7 +14,7 @@ class GetAccessTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAccessTokenResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAccessTokenResponse:
     out: GetAccessTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessToken") is not None:
         out["access_token"] = data["AccessToken"]

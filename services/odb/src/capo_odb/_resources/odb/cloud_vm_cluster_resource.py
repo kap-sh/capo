@@ -145,7 +145,7 @@ class CloudVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCloudVmCluster")
         )
         input_: capo_odb.types.create_cloud_vm_cluster_input.CreateCloudVmClusterInput = {
@@ -244,9 +244,9 @@ class CloudVmClusterResource:
         ) -> dict[str, Any]:
             import capo_odb.types.get_cloud_vm_cluster_output
 
-            return capo_odb.types.get_cloud_vm_cluster_output.redact_sensitive(output)
+            return capo_odb.types.get_cloud_vm_cluster_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCloudVmCluster", redact_output=_redact_output),
         )
@@ -319,7 +319,7 @@ class CloudVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCloudVmCluster")
         )
         input_: capo_odb.types.update_cloud_vm_cluster_input.UpdateCloudVmClusterInput = {
@@ -386,7 +386,7 @@ class CloudVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCloudVmCluster")
         )
         input_: capo_odb.types.delete_cloud_vm_cluster_input.DeleteCloudVmClusterInput = {
@@ -446,9 +446,11 @@ class CloudVmClusterResource:
         ) -> dict[str, Any]:
             import capo_odb.types.list_cloud_vm_clusters_output
 
-            return capo_odb.types.list_cloud_vm_clusters_output.redact_sensitive(output)
+            return capo_odb.types.list_cloud_vm_clusters_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCloudVmClusters", redact_output=_redact_output),
         )
@@ -505,7 +507,7 @@ class CloudVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AssociateVirtualMachinesToCloudVmCluster"),
         )
@@ -559,7 +561,7 @@ class CloudVmClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisassociateVirtualMachinesFromCloudVmCluster"),
         )
@@ -678,7 +680,7 @@ class AsyncCloudVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCloudVmCluster")
         )
         input_: capo_odb.types.create_cloud_vm_cluster_input.CreateCloudVmClusterInput = {
@@ -778,9 +780,9 @@ class AsyncCloudVmClusterResource:
         ) -> dict[str, Any]:
             import capo_odb.types.get_cloud_vm_cluster_output
 
-            return capo_odb.types.get_cloud_vm_cluster_output.redact_sensitive(output)
+            return capo_odb.types.get_cloud_vm_cluster_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCloudVmCluster", redact_output=_redact_output),
         )
@@ -854,7 +856,7 @@ class AsyncCloudVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCloudVmCluster")
         )
         input_: capo_odb.types.update_cloud_vm_cluster_input.UpdateCloudVmClusterInput = {
@@ -922,7 +924,7 @@ class AsyncCloudVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCloudVmCluster")
         )
         input_: capo_odb.types.delete_cloud_vm_cluster_input.DeleteCloudVmClusterInput = {
@@ -983,9 +985,11 @@ class AsyncCloudVmClusterResource:
         ) -> dict[str, Any]:
             import capo_odb.types.list_cloud_vm_clusters_output
 
-            return capo_odb.types.list_cloud_vm_clusters_output.redact_sensitive(output)
+            return capo_odb.types.list_cloud_vm_clusters_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCloudVmClusters", redact_output=_redact_output),
         )
@@ -1043,7 +1047,7 @@ class AsyncCloudVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AssociateVirtualMachinesToCloudVmCluster"),
         )
@@ -1098,7 +1102,7 @@ class AsyncCloudVmClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DisassociateVirtualMachinesFromCloudVmCluster"),
         )

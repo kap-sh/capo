@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "LexiconNotFoundException":
-            raise capo_polly.errors.lexicon_not_found_exception.LexiconNotFoundException.from_json(
+            raise capo_polly.errors.lexicon_not_found_exception.LexiconNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceFailureException":
-            raise capo_polly.errors.service_failure_exception.ServiceFailureException.from_json(
+            raise capo_polly.errors.service_failure_exception.ServiceFailureException._from_json(
                 data, message, response=response
             )
         case _:

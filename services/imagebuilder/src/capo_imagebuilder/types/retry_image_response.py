@@ -19,7 +19,7 @@ class RetryImageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetryImageResponse:
+def _deserialize_json(data: dict) -> RetryImageResponse:
     out: RetryImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]

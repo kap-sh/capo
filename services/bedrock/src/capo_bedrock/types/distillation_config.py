@@ -16,23 +16,23 @@ class DistillationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DistillationConfig) -> dict:
+def _serialize_json(value: DistillationConfig) -> dict:
     out: dict = {}
     import capo_bedrock.types.teacher_model_config
 
-    out["teacherModelConfig"] = capo_bedrock.types.teacher_model_config.serialize_json(
+    out["teacherModelConfig"] = capo_bedrock.types.teacher_model_config._serialize_json(
         value["teacher_model_config"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DistillationConfig:
+def _deserialize_json(data: dict) -> DistillationConfig:
     out: DistillationConfig = {}  # type: ignore[typeddict-item]
     if data.get("teacherModelConfig") is not None:
         import capo_bedrock.types.teacher_model_config
 
         out["teacher_model_config"] = (
-            capo_bedrock.types.teacher_model_config.deserialize_json(
+            capo_bedrock.types.teacher_model_config._deserialize_json(
                 data["teacherModelConfig"]
             )
         )

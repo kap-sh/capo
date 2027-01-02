@@ -17,7 +17,7 @@ class VectorEnrichmentJobS3Data(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorEnrichmentJobS3Data) -> dict:
+def _serialize_json(value: VectorEnrichmentJobS3Data) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "kms_key_id" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: VectorEnrichmentJobS3Data) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VectorEnrichmentJobS3Data:
+def _deserialize_json(data: dict) -> VectorEnrichmentJobS3Data:
     out: VectorEnrichmentJobS3Data = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]

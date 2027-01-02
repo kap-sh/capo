@@ -21,7 +21,7 @@ class AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails(TypedDict, close
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails,
 ) -> dict:
     out: dict = {}
@@ -29,7 +29,7 @@ def serialize_json(
         import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_instances_distribution_details
 
         out["InstancesDistribution"] = (
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_instances_distribution_details.serialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_instances_distribution_details._serialize_json(
                 value["instances_distribution"]
             )
         )
@@ -37,14 +37,14 @@ def serialize_json(
         import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_details
 
         out["LaunchTemplate"] = (
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_details.serialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_details._serialize_json(
                 value["launch_template"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails:
     out: AwsAutoScalingAutoScalingGroupMixedInstancesPolicyDetails = {}  # type: ignore[typeddict-item]
@@ -52,7 +52,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_instances_distribution_details
 
         out["instances_distribution"] = (
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_instances_distribution_details.deserialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_instances_distribution_details._deserialize_json(
                 data["InstancesDistribution"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_details
 
         out["launch_template"] = (
-            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_details.deserialize_json(
+            capo_securityhub.types.aws_auto_scaling_auto_scaling_group_mixed_instances_policy_launch_template_details._deserialize_json(
                 data["LaunchTemplate"]
             )
         )

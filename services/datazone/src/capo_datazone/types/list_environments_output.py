@@ -17,12 +17,12 @@ class ListEnvironmentsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnvironmentsOutput:
+def _deserialize_json(data: dict) -> ListEnvironmentsOutput:
     out: ListEnvironmentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.environment_summaries
 
-        out["items"] = capo_datazone.types.environment_summaries.deserialize_json(
+        out["items"] = capo_datazone.types.environment_summaries._deserialize_json(
             data["items"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListEnvironmentsOutput:
     return out
 
 
-def redact_sensitive(value: ListEnvironmentsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListEnvironmentsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.environment_summaries
 
-        out["items"] = capo_datazone.types.environment_summaries.redact_sensitive(
+        out["items"] = capo_datazone.types.environment_summaries._redact_sensitive(
             value["items"]
         )
     return out

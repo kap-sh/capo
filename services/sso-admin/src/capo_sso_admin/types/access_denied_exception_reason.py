@@ -6,5 +6,5 @@ AccessDeniedExceptionReason: TypeAlias = Literal["KMS_AccessDeniedException",]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> AccessDeniedExceptionReason:
+def _deserialize_aws_json_1_1(data: str) -> AccessDeniedExceptionReason:
     return cast(AccessDeniedExceptionReason, data)

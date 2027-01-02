@@ -47,7 +47,7 @@ class ContactInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactInformation) -> dict:
+def _serialize_json(value: ContactInformation) -> dict:
     out: dict = {}
     out["FullName"] = value["full_name"]
     out["AddressLine1"] = value["address_line1"]
@@ -70,7 +70,7 @@ def serialize_json(value: ContactInformation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ContactInformation:
+def _deserialize_json(data: dict) -> ContactInformation:
     out: ContactInformation = {}  # type: ignore[typeddict-item]
     if data.get("FullName") is not None:
         out["full_name"] = data["FullName"]
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> ContactInformation:
     return out
 
 
-def redact_sensitive(value: ContactInformation) -> dict[str, Any]:
+def _redact_sensitive(value: ContactInformation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "full_name" in value:
         out["full_name"] = "*** Sensitive Data Redacted ***"

@@ -39,31 +39,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_textract.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_textract.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_textract.errors.internal_server_error.InternalServerError.from_cbor(
+            raise capo_textract.errors.internal_server_error.InternalServerError._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_textract.errors.invalid_parameter_exception.InvalidParameterException.from_cbor(
+            raise capo_textract.errors.invalid_parameter_exception.InvalidParameterException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_textract.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_textract.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "ProvisionedThroughputExceededException":
-            raise capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException.from_cbor(
+            raise capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_textract.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_textract.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_textract.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_textract.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_textract.types.start_document_insights_response.StartDocumentInsightsResponse:
-    out: capo_textract.types.start_document_insights_response.StartDocumentInsightsResponse = capo_textract.types.start_document_insights_response.deserialize_cbor(
+    out: capo_textract.types.start_document_insights_response.StartDocumentInsightsResponse = capo_textract.types.start_document_insights_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -82,7 +82,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_textract.types.start_document_insights_response.StartDocumentInsightsResponse:
-    out: capo_textract.types.start_document_insights_response.StartDocumentInsightsResponse = capo_textract.types.start_document_insights_response.deserialize_cbor(
+    out: capo_textract.types.start_document_insights_response.StartDocumentInsightsResponse = capo_textract.types.start_document_insights_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -134,7 +134,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_textract.types.start_document_insights_request.serialize_cbor(input_)
+        capo_textract.types.start_document_insights_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

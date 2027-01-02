@@ -13,9 +13,9 @@ CategoryFilterMatchOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoryFilterMatchOperator) -> str:
+def _serialize_json(value: CategoryFilterMatchOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CategoryFilterMatchOperator:
+def _deserialize_json(data: str) -> CategoryFilterMatchOperator:
     return cast(CategoryFilterMatchOperator, data)

@@ -17,7 +17,7 @@ class DeleteContainerImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteContainerImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteContainerImageRequest) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     out["image"] = value["image"]

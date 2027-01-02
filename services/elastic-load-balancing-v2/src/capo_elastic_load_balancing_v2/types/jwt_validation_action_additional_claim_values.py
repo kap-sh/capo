@@ -13,7 +13,7 @@ JwtValidationActionAdditionalClaimValues: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: JwtValidationActionAdditionalClaimValues,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -25,14 +25,14 @@ def serialize_query(
         pairs.append((f"{prefix}.member.{n}", str(item)))
 
 
-def deserialize_query(el: Element) -> JwtValidationActionAdditionalClaimValues:
+def _deserialize_query(el: Element) -> JwtValidationActionAdditionalClaimValues:
     out: JwtValidationActionAdditionalClaimValues = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: JwtValidationActionAdditionalClaimValues,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -44,7 +44,7 @@ def serialize_query_flat(
         pairs.append((f"{prefix}.{n}", str(item)))
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> JwtValidationActionAdditionalClaimValues:
     out: JwtValidationActionAdditionalClaimValues = []

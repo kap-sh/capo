@@ -17,27 +17,29 @@ class JobRunExecutionIamPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobRunExecutionIamPolicy) -> dict:
+def _serialize_json(value: JobRunExecutionIamPolicy) -> dict:
     out: dict = {}
     if "policy" in value:
         out["policy"] = value["policy"]
     if "policy_arns" in value:
         import capo_emr_serverless.types.policy_arn_list
 
-        out["policyArns"] = capo_emr_serverless.types.policy_arn_list.serialize_json(
+        out["policyArns"] = capo_emr_serverless.types.policy_arn_list._serialize_json(
             value["policy_arns"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobRunExecutionIamPolicy:
+def _deserialize_json(data: dict) -> JobRunExecutionIamPolicy:
     out: JobRunExecutionIamPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:
         out["policy"] = data["policy"]
     if data.get("policyArns") is not None:
         import capo_emr_serverless.types.policy_arn_list
 
-        out["policy_arns"] = capo_emr_serverless.types.policy_arn_list.deserialize_json(
-            data["policyArns"]
+        out["policy_arns"] = (
+            capo_emr_serverless.types.policy_arn_list._deserialize_json(
+                data["policyArns"]
+            )
         )
     return out

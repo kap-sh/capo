@@ -28,21 +28,21 @@ class UpdateRotationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRotationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRotationRequest) -> dict:
     out: dict = {}
     out["RotationId"] = value["rotation_id"]
     if "contact_ids" in value:
         import capo_ssm_contacts.types.rotation_contacts_arn_list
 
         out["ContactIds"] = (
-            capo_ssm_contacts.types.rotation_contacts_arn_list.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.rotation_contacts_arn_list._serialize_aws_json_1_1(
                 value["contact_ids"]
             )
         )
     if "start_time" in value:
         import capo_ssm_contacts.types.date_time
 
-        out["StartTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
+        out["StartTime"] = capo_ssm_contacts.types.date_time._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "time_zone_id" in value:
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: UpdateRotationRequest) -> dict:
     import capo_ssm_contacts.types.recurrence_settings
 
     out["Recurrence"] = (
-        capo_ssm_contacts.types.recurrence_settings.serialize_aws_json_1_1(
+        capo_ssm_contacts.types.recurrence_settings._serialize_aws_json_1_1(
             value["recurrence"]
         )
     )

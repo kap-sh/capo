@@ -13,12 +13,12 @@ TaskRunStatusCounts: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskRunStatusCounts:
+def _deserialize_json(data: dict) -> TaskRunStatusCounts:
     out: TaskRunStatusCounts = {}
     for key, value in data.items():
         import capo_deadline.types.task_run_status
 
         if value is None:
             continue
-        out[capo_deadline.types.task_run_status.deserialize_json(key)] = value
+        out[capo_deadline.types.task_run_status._deserialize_json(key)] = value
     return out

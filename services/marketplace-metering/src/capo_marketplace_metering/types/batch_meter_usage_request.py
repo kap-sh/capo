@@ -19,12 +19,12 @@ class BatchMeterUsageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchMeterUsageRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchMeterUsageRequest) -> dict:
     out: dict = {}
     import capo_marketplace_metering.types.usage_record_list
 
     out["UsageRecords"] = (
-        capo_marketplace_metering.types.usage_record_list.serialize_aws_json_1_1(
+        capo_marketplace_metering.types.usage_record_list._serialize_aws_json_1_1(
             value["usage_records"]
         )
     )

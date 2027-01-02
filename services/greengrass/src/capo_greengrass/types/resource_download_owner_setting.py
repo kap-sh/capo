@@ -17,27 +17,27 @@ class ResourceDownloadOwnerSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceDownloadOwnerSetting) -> dict:
+def _serialize_json(value: ResourceDownloadOwnerSetting) -> dict:
     out: dict = {}
     if "group_owner" in value:
         out["GroupOwner"] = value["group_owner"]
     if "group_permission" in value:
         import capo_greengrass.types.permission
 
-        out["GroupPermission"] = capo_greengrass.types.permission.serialize_json(
+        out["GroupPermission"] = capo_greengrass.types.permission._serialize_json(
             value["group_permission"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceDownloadOwnerSetting:
+def _deserialize_json(data: dict) -> ResourceDownloadOwnerSetting:
     out: ResourceDownloadOwnerSetting = {}  # type: ignore[typeddict-item]
     if data.get("GroupOwner") is not None:
         out["group_owner"] = data["GroupOwner"]
     if data.get("GroupPermission") is not None:
         import capo_greengrass.types.permission
 
-        out["group_permission"] = capo_greengrass.types.permission.deserialize_json(
+        out["group_permission"] = capo_greengrass.types.permission._deserialize_json(
             data["GroupPermission"]
         )
     return out

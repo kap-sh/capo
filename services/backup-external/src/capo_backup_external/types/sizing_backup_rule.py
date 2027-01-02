@@ -24,7 +24,7 @@ class SizingBackupRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SizingBackupRule) -> dict:
+def _serialize_json(value: SizingBackupRule) -> dict:
     out: dict = {}
     if "frequency" in value:
         out["Frequency"] = value["frequency"]
@@ -32,7 +32,7 @@ def serialize_json(value: SizingBackupRule) -> dict:
         import capo_backup_external.types.sizing_interval_unit
 
         out["FrequencyUnit"] = (
-            capo_backup_external.types.sizing_interval_unit.serialize_json(
+            capo_backup_external.types.sizing_interval_unit._serialize_json(
                 value["frequency_unit"]
             )
         )

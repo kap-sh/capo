@@ -24,7 +24,7 @@ class Lambdas(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Lambdas) -> dict:
+def _serialize_aws_json_1_0(value: Lambdas) -> dict:
     out: dict = {}
     if "cross_account_role" in value:
         out["crossAccountRole"] = value["cross_account_role"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: Lambdas) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Lambdas:
+def _deserialize_aws_json_1_0(data: dict) -> Lambdas:
     out: Lambdas = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountRole") is not None:
         out["cross_account_role"] = data["crossAccountRole"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> Lambdas:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Lambdas) -> dict:
+def _serialize_cbor(value: Lambdas) -> dict:
     out: dict = {}
     if "cross_account_role" in value:
         out["crossAccountRole"] = value["cross_account_role"]
@@ -64,7 +64,7 @@ def serialize_cbor(value: Lambdas) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Lambdas:
+def _deserialize_cbor(data: dict) -> Lambdas:
     out: Lambdas = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountRole") is not None:
         out["cross_account_role"] = data["crossAccountRole"]
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> Lambdas:
     return out
 
 
-def redact_sensitive(value: Lambdas) -> dict[str, Any]:
+def _redact_sensitive(value: Lambdas) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"

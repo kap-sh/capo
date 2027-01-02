@@ -8,6 +8,6 @@ class StartChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartChannelResponse:
+def _deserialize_json(data: dict) -> StartChannelResponse:
     out: StartChannelResponse = {}  # type: ignore[typeddict-item]
     return out

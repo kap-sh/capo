@@ -17,6 +17,6 @@ class DeleteScraperLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteScraperLoggingConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteScraperLoggingConfigurationRequest) -> dict:
     out: dict = {}
     return out

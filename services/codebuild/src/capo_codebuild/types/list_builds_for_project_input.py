@@ -20,13 +20,13 @@ class ListBuildsForProjectInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBuildsForProjectInput) -> dict:
+def _serialize_aws_json_1_1(value: ListBuildsForProjectInput) -> dict:
     out: dict = {}
     out["projectName"] = value["project_name"]
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_aws_json_1_1(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "next_token" in value:
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(value: ListBuildsForProjectInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListBuildsForProjectInput) -> dict:
+def _serialize_cbor(value: ListBuildsForProjectInput) -> dict:
     out: dict = {}
     out["projectName"] = value["project_name"]
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_cbor(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_cbor(
             value["sort_order"]
         )
     if "next_token" in value:

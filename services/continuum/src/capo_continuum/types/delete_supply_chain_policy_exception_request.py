@@ -14,6 +14,6 @@ class DeleteSupplyChainPolicyExceptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSupplyChainPolicyExceptionRequest) -> dict:
+def _serialize_json(value: DeleteSupplyChainPolicyExceptionRequest) -> dict:
     out: dict = {}
     return out

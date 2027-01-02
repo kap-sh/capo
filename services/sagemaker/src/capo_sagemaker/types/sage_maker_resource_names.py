@@ -11,18 +11,18 @@ SageMakerResourceNames: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SageMakerResourceNames) -> list:
+def _serialize_aws_json_1_1(value: SageMakerResourceNames) -> list:
     import capo_sagemaker.types.sage_maker_resource_name
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.sage_maker_resource_name.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.sage_maker_resource_name._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SageMakerResourceNames:
+def _deserialize_aws_json_1_1(data: list) -> SageMakerResourceNames:
     import capo_sagemaker.types.sage_maker_resource_name
 
     out: SageMakerResourceNames = []
@@ -30,6 +30,8 @@ def deserialize_aws_json_1_1(data: list) -> SageMakerResourceNames:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.sage_maker_resource_name.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.sage_maker_resource_name._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

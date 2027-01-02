@@ -25,13 +25,13 @@ class Limits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Limits:
+def _deserialize_json(data: dict) -> Limits:
     out: Limits = {}  # type: ignore[typeddict-item]
     if data.get("StorageTypes") is not None:
         import capo_elasticsearch_service.types.storage_type_list
 
         out["storage_types"] = (
-            capo_elasticsearch_service.types.storage_type_list.deserialize_json(
+            capo_elasticsearch_service.types.storage_type_list._deserialize_json(
                 data["StorageTypes"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> Limits:
         import capo_elasticsearch_service.types.instance_limits
 
         out["instance_limits"] = (
-            capo_elasticsearch_service.types.instance_limits.deserialize_json(
+            capo_elasticsearch_service.types.instance_limits._deserialize_json(
                 data["InstanceLimits"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Limits:
         import capo_elasticsearch_service.types.additional_limit_list
 
         out["additional_limits"] = (
-            capo_elasticsearch_service.types.additional_limit_list.deserialize_json(
+            capo_elasticsearch_service.types.additional_limit_list._deserialize_json(
                 data["AdditionalLimits"]
             )
         )

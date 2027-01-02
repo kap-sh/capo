@@ -17,12 +17,14 @@ class PollForThirdPartyJobsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PollForThirdPartyJobsInput) -> dict:
+def _serialize_aws_json_1_1(value: PollForThirdPartyJobsInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.action_type_id
 
-    out["actionTypeId"] = capo_codepipeline.types.action_type_id.serialize_aws_json_1_1(
-        value["action_type_id"]
+    out["actionTypeId"] = (
+        capo_codepipeline.types.action_type_id._serialize_aws_json_1_1(
+            value["action_type_id"]
+        )
     )
     if "max_batch_size" in value:
         out["maxBatchSize"] = value["max_batch_size"]
@@ -30,11 +32,11 @@ def serialize_aws_json_1_1(value: PollForThirdPartyJobsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PollForThirdPartyJobsInput) -> dict:
+def _serialize_cbor(value: PollForThirdPartyJobsInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.action_type_id
 
-    out["actionTypeId"] = capo_codepipeline.types.action_type_id.serialize_cbor(
+    out["actionTypeId"] = capo_codepipeline.types.action_type_id._serialize_cbor(
         value["action_type_id"]
     )
     if "max_batch_size" in value:

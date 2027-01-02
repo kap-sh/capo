@@ -36,7 +36,7 @@ class Ec2Instance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Ec2Instance:
+def _deserialize_json(data: dict) -> Ec2Instance:
     out: Ec2Instance = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:
         out["availability_zone"] = data["availabilityZone"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> Ec2Instance:
         import capo_guardduty.types.iam_instance_profile
 
         out["iam_instance_profile"] = (
-            capo_guardduty.types.iam_instance_profile.deserialize_json(
+            capo_guardduty.types.iam_instance_profile._deserialize_json(
                 data["IamInstanceProfile"]
             )
         )
@@ -61,14 +61,14 @@ def deserialize_json(data: dict) -> Ec2Instance:
     if data.get("productCodes") is not None:
         import capo_guardduty.types.product_codes
 
-        out["product_codes"] = capo_guardduty.types.product_codes.deserialize_json(
+        out["product_codes"] = capo_guardduty.types.product_codes._deserialize_json(
             data["productCodes"]
         )
     if data.get("ec2NetworkInterfaceUids") is not None:
         import capo_guardduty.types.ec2_network_interface_uids
 
         out["ec2_network_interface_uids"] = (
-            capo_guardduty.types.ec2_network_interface_uids.deserialize_json(
+            capo_guardduty.types.ec2_network_interface_uids._deserialize_json(
                 data["ec2NetworkInterfaceUids"]
             )
         )

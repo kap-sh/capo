@@ -11,7 +11,7 @@ ModelMetadataSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ModelMetadataSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ModelMetadataSummaries:
     import capo_sagemaker.types.model_metadata_summary
 
     out: ModelMetadataSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ModelMetadataSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.model_metadata_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.model_metadata_summary._deserialize_aws_json_1_1(item)
         )
     return out

@@ -79,7 +79,7 @@ class UtteranceSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UtteranceSpecification:
+def _deserialize_json(data: dict) -> UtteranceSpecification:
     out: UtteranceSpecification = {}  # type: ignore[typeddict-item]
     if data.get("botAliasId") is not None:
         out["bot_alias_id"] = data["botAliasId"]
@@ -94,14 +94,14 @@ def deserialize_json(data: dict) -> UtteranceSpecification:
     if data.get("mode") is not None:
         import capo_lex_models_v2.types.analytics_modality
 
-        out["mode"] = capo_lex_models_v2.types.analytics_modality.deserialize_json(
+        out["mode"] = capo_lex_models_v2.types.analytics_modality._deserialize_json(
             data["mode"]
         )
     if data.get("conversationStartTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
         out["conversation_start_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["conversationStartTime"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> UtteranceSpecification:
         import capo_lex_models_v2.types.timestamp
 
         out["conversation_end_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["conversationEndTime"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> UtteranceSpecification:
         import capo_lex_models_v2.types.timestamp
 
         out["utterance_timestamp"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["utteranceTimestamp"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> UtteranceSpecification:
     if data.get("intentState") is not None:
         import capo_lex_models_v2.types.intent_state
 
-        out["intent_state"] = capo_lex_models_v2.types.intent_state.deserialize_json(
+        out["intent_state"] = capo_lex_models_v2.types.intent_state._deserialize_json(
             data["intentState"]
         )
     if data.get("dialogActionType") is not None:
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> UtteranceSpecification:
         import capo_lex_models_v2.types.utterance_bot_responses
 
         out["bot_responses"] = (
-            capo_lex_models_v2.types.utterance_bot_responses.deserialize_json(
+            capo_lex_models_v2.types.utterance_bot_responses._deserialize_json(
                 data["botResponses"]
             )
         )

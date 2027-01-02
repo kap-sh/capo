@@ -36,31 +36,31 @@ class DataQualityResultsV2FilterCriteria(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityResultsV2FilterCriteria) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityResultsV2FilterCriteria) -> dict:
     out: dict = {}
     if "data_source" in value:
         import capo_glue.types.data_source
 
-        out["DataSource"] = capo_glue.types.data_source.serialize_aws_json_1_1(
+        out["DataSource"] = capo_glue.types.data_source._serialize_aws_json_1_1(
             value["data_source"]
         )
     if "published_after" in value:
         import capo_glue.types.timestamp
 
-        out["PublishedAfter"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["PublishedAfter"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["published_after"]
         )
     if "published_before" in value:
         import capo_glue.types.timestamp
 
-        out["PublishedBefore"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["PublishedBefore"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["published_before"]
         )
     if "dimensions" in value:
         import capo_glue.types.publish_data_quality_result_dimensions
 
         out["Dimensions"] = (
-            capo_glue.types.publish_data_quality_result_dimensions.serialize_aws_json_1_1(
+            capo_glue.types.publish_data_quality_result_dimensions._serialize_aws_json_1_1(
                 value["dimensions"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: DataQualityResultsV2FilterCriteria) -> dict:
         import capo_glue.types.data_quality_evaluation_run_mode
 
         out["EvaluationRunMode"] = (
-            capo_glue.types.data_quality_evaluation_run_mode.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_run_mode._serialize_aws_json_1_1(
                 value["evaluation_run_mode"]
             )
         )

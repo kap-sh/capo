@@ -14,7 +14,7 @@ class DeleteIntegrationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteIntegrationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteIntegrationRequest) -> dict:
     out: dict = {}
     out["IntegrationIdentifier"] = value["integration_identifier"]
     return out

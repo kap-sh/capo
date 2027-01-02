@@ -21,13 +21,13 @@ class ListAutomationRulePreviewResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAutomationRulePreviewResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListAutomationRulePreviewResponse:
     out: ListAutomationRulePreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("previewResults") is not None:
         import capo_compute_optimizer_automation.types.preview_results
 
         out["preview_results"] = (
-            capo_compute_optimizer_automation.types.preview_results.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.preview_results._deserialize_aws_json_1_0(
                 data["previewResults"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListAutomationRulePreviewResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAutomationRulePreviewResponse:
+def _deserialize_cbor(data: dict) -> ListAutomationRulePreviewResponse:
     out: ListAutomationRulePreviewResponse = {}  # type: ignore[typeddict-item]
     if data.get("previewResults") is not None:
         import capo_compute_optimizer_automation.types.preview_results
 
         out["preview_results"] = (
-            capo_compute_optimizer_automation.types.preview_results.deserialize_cbor(
+            capo_compute_optimizer_automation.types.preview_results._deserialize_cbor(
                 data["previewResults"]
             )
         )

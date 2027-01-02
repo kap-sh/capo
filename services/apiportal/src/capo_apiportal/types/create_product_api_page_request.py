@@ -26,25 +26,25 @@ class CreateProductApiPageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProductApiPageRequest) -> dict:
+def _serialize_json(value: CreateProductApiPageRequest) -> dict:
     out: dict = {}
     out["managedApiId"] = value["managed_api_id"]
     if "display_content" in value:
         import capo_apiportal.types.api_page_display_content
 
         out["displayContent"] = (
-            capo_apiportal.types.api_page_display_content.serialize_json(
+            capo_apiportal.types.api_page_display_content._serialize_json(
                 value["display_content"]
             )
         )
     if "try_it_state" in value:
         import capo_apiportal.types.try_it_state
 
-        out["tryItState"] = capo_apiportal.types.try_it_state.serialize_json(
+        out["tryItState"] = capo_apiportal.types.try_it_state._serialize_json(
             value["try_it_state"]
         )
     if "tags" in value:
         import capo_apiportal.types.tags
 
-        out["tags"] = capo_apiportal.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_apiportal.types.tags._serialize_json(value["tags"])
     return out

@@ -11,7 +11,7 @@ OrganizationSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OrganizationSummaries:
+def _deserialize_aws_json_1_1(data: list) -> OrganizationSummaries:
     import capo_workmail.types.organization_summary
 
     out: OrganizationSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> OrganizationSummaries:
         if item is None:
             continue
         out.append(
-            capo_workmail.types.organization_summary.deserialize_aws_json_1_1(item)
+            capo_workmail.types.organization_summary._deserialize_aws_json_1_1(item)
         )
     return out

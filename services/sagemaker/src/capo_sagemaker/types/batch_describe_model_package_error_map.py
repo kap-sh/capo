@@ -13,7 +13,7 @@ BatchDescribeModelPackageErrorMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageErrorMap:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageErrorMap:
     out: BatchDescribeModelPackageErrorMap = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDescribeModelPackageErrorMap:
         import capo_sagemaker.types.batch_describe_model_package_error
 
         out[key] = (
-            capo_sagemaker.types.batch_describe_model_package_error.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_describe_model_package_error._deserialize_aws_json_1_1(
                 value
             )
         )

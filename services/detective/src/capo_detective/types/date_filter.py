@@ -16,16 +16,16 @@ class DateFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateFilter) -> dict:
+def _serialize_json(value: DateFilter) -> dict:
     out: dict = {}
     import capo_detective.types.timestamp
 
-    out["StartInclusive"] = capo_detective.types.timestamp.serialize_json(
+    out["StartInclusive"] = capo_detective.types.timestamp._serialize_json(
         value["start_inclusive"]
     )
     import capo_detective.types.timestamp
 
-    out["EndInclusive"] = capo_detective.types.timestamp.serialize_json(
+    out["EndInclusive"] = capo_detective.types.timestamp._serialize_json(
         value["end_inclusive"]
     )
     return out

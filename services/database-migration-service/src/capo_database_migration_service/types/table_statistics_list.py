@@ -11,7 +11,7 @@ TableStatisticsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TableStatisticsList:
+def _deserialize_aws_json_1_1(data: list) -> TableStatisticsList:
     import capo_database_migration_service.types.table_statistics
 
     out: TableStatisticsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TableStatisticsList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.table_statistics.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.table_statistics._deserialize_aws_json_1_1(
                 item
             )
         )

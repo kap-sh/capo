@@ -19,7 +19,7 @@ class OptionRestrictionRegex(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionRestrictionRegex:
+def _deserialize_query(el: Element) -> OptionRestrictionRegex:
     out: OptionRestrictionRegex = {}  # type: ignore[typeddict-item]
     child_pattern = el.find("Pattern")
     if child_pattern is not None:

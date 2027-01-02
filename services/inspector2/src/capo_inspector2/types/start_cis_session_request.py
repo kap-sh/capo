@@ -17,12 +17,12 @@ class StartCisSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCisSessionRequest) -> dict:
+def _serialize_json(value: StartCisSessionRequest) -> dict:
     out: dict = {}
     out["scanJobId"] = value["scan_job_id"]
     import capo_inspector2.types.start_cis_session_message
 
-    out["message"] = capo_inspector2.types.start_cis_session_message.serialize_json(
+    out["message"] = capo_inspector2.types.start_cis_session_message._serialize_json(
         value["message"]
     )
     return out

@@ -38,7 +38,7 @@ class UpdateTestRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTestRequest) -> dict:
+def _serialize_json(value: UpdateTestRequest) -> dict:
     out: dict = {}
     out["testId"] = value["test_id"]
     out["serviceArn"] = value["service_arn"]
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateTestRequest) -> dict:
         import capo_resiliencehubv2.types.logging_configuration
 
         out["loggingConfiguration"] = (
-            capo_resiliencehubv2.types.logging_configuration.serialize_json(
+            capo_resiliencehubv2.types.logging_configuration._serialize_json(
                 value["logging_configuration"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: UpdateTestRequest) -> dict:
         import capo_resiliencehubv2.types.stop_condition_list
 
         out["stopConditions"] = (
-            capo_resiliencehubv2.types.stop_condition_list.serialize_json(
+            capo_resiliencehubv2.types.stop_condition_list._serialize_json(
                 value["stop_conditions"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: UpdateTestRequest) -> dict:
     if "parameters" in value:
         import capo_resiliencehubv2.types.test_parameters
 
-        out["parameters"] = capo_resiliencehubv2.types.test_parameters.serialize_json(
+        out["parameters"] = capo_resiliencehubv2.types.test_parameters._serialize_json(
             value["parameters"]
         )
     if "test_template_version" in value:

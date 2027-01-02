@@ -14,22 +14,22 @@ class StorageClassConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageClassConfiguration) -> dict:
+def _serialize_json(value: StorageClassConfiguration) -> dict:
     out: dict = {}
     import capo_s3tables.types.storage_class
 
-    out["storageClass"] = capo_s3tables.types.storage_class.serialize_json(
+    out["storageClass"] = capo_s3tables.types.storage_class._serialize_json(
         value["storage_class"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> StorageClassConfiguration:
+def _deserialize_json(data: dict) -> StorageClassConfiguration:
     out: StorageClassConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageClass") is not None:
         import capo_s3tables.types.storage_class
 
-        out["storage_class"] = capo_s3tables.types.storage_class.deserialize_json(
+        out["storage_class"] = capo_s3tables.types.storage_class._deserialize_json(
             data["storageClass"]
         )
     else:

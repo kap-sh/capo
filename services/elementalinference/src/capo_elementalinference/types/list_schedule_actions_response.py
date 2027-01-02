@@ -18,13 +18,13 @@ class ListScheduleActionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListScheduleActionsResponse:
+def _deserialize_json(data: dict) -> ListScheduleActionsResponse:
     out: ListScheduleActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("scheduleActions") is not None:
         import capo_elementalinference.types.schedule_action_list
 
         out["schedule_actions"] = (
-            capo_elementalinference.types.schedule_action_list.deserialize_json(
+            capo_elementalinference.types.schedule_action_list._deserialize_json(
                 data["scheduleActions"]
             )
         )

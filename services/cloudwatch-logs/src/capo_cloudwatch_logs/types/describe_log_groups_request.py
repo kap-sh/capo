@@ -47,13 +47,13 @@ class DescribeLogGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLogGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeLogGroupsRequest) -> dict:
     out: dict = {}
     if "account_identifiers" in value:
         import capo_cloudwatch_logs.types.account_ids
 
         out["accountIdentifiers"] = (
-            capo_cloudwatch_logs.types.account_ids.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.account_ids._serialize_aws_json_1_1(
                 value["account_identifiers"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: DescribeLogGroupsRequest) -> dict:
         import capo_cloudwatch_logs.types.log_group_class
 
         out["logGroupClass"] = (
-            capo_cloudwatch_logs.types.log_group_class.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_class._serialize_aws_json_1_1(
                 value["log_group_class"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: DescribeLogGroupsRequest) -> dict:
         import capo_cloudwatch_logs.types.describe_log_groups_log_group_identifiers
 
         out["logGroupIdentifiers"] = (
-            capo_cloudwatch_logs.types.describe_log_groups_log_group_identifiers.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.describe_log_groups_log_group_identifiers._serialize_aws_json_1_1(
                 value["log_group_identifiers"]
             )
         )

@@ -11,7 +11,7 @@ ExceptionContext: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExceptionContext:
+def _deserialize_json(data: dict) -> ExceptionContext:
     out: ExceptionContext = {}
     for key, value in data.items():
         if value is None:

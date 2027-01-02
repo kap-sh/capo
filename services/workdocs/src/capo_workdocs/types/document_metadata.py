@@ -37,7 +37,7 @@ class DocumentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentMetadata:
+def _deserialize_json(data: dict) -> DocumentMetadata:
     out: DocumentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -48,20 +48,22 @@ def deserialize_json(data: dict) -> DocumentMetadata:
     if data.get("CreatedTimestamp") is not None:
         import capo_workdocs.types.timestamp_type
 
-        out["created_timestamp"] = capo_workdocs.types.timestamp_type.deserialize_json(
+        out["created_timestamp"] = capo_workdocs.types.timestamp_type._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("ModifiedTimestamp") is not None:
         import capo_workdocs.types.timestamp_type
 
-        out["modified_timestamp"] = capo_workdocs.types.timestamp_type.deserialize_json(
-            data["ModifiedTimestamp"]
+        out["modified_timestamp"] = (
+            capo_workdocs.types.timestamp_type._deserialize_json(
+                data["ModifiedTimestamp"]
+            )
         )
     if data.get("LatestVersionMetadata") is not None:
         import capo_workdocs.types.document_version_metadata
 
         out["latest_version_metadata"] = (
-            capo_workdocs.types.document_version_metadata.deserialize_json(
+            capo_workdocs.types.document_version_metadata._deserialize_json(
                 data["LatestVersionMetadata"]
             )
         )
@@ -69,26 +71,26 @@ def deserialize_json(data: dict) -> DocumentMetadata:
         import capo_workdocs.types.resource_state_type
 
         out["resource_state"] = (
-            capo_workdocs.types.resource_state_type.deserialize_json(
+            capo_workdocs.types.resource_state_type._deserialize_json(
                 data["ResourceState"]
             )
         )
     if data.get("Labels") is not None:
         import capo_workdocs.types.shared_labels
 
-        out["labels"] = capo_workdocs.types.shared_labels.deserialize_json(
+        out["labels"] = capo_workdocs.types.shared_labels._deserialize_json(
             data["Labels"]
         )
     return out
 
 
-def redact_sensitive(value: DocumentMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: DocumentMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "latest_version_metadata" in value:
         import capo_workdocs.types.document_version_metadata
 
         out["latest_version_metadata"] = (
-            capo_workdocs.types.document_version_metadata.redact_sensitive(
+            capo_workdocs.types.document_version_metadata._redact_sensitive(
                 value["latest_version_metadata"]
             )
         )

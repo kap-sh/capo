@@ -23,7 +23,7 @@ AnomalyDetectorConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnomalyDetectorConfiguration) -> dict:
+def _serialize_json(value: AnomalyDetectorConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AnomalyDetectorConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: AnomalyDetectorConfiguration) -> dict:
         import capo_amp.types.random_cut_forest_configuration
 
         return {
-            "randomCutForest": capo_amp.types.random_cut_forest_configuration.serialize_json(
+            "randomCutForest": capo_amp.types.random_cut_forest_configuration._serialize_json(
                 value["randomCutForest"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: AnomalyDetectorConfiguration) -> dict:
         raise SerializationError("AnomalyDetectorConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> AnomalyDetectorConfiguration:
+def _deserialize_json(data: dict) -> AnomalyDetectorConfiguration:
     if data.get("randomCutForest") is not None:
         import capo_amp.types.random_cut_forest_configuration
 
         return {
-            "randomCutForest": capo_amp.types.random_cut_forest_configuration.deserialize_json(
+            "randomCutForest": capo_amp.types.random_cut_forest_configuration._deserialize_json(
                 data["randomCutForest"]
             )
         }

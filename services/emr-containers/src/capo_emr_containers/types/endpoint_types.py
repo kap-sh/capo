@@ -9,5 +9,5 @@ EndpointTypes: TypeAlias = list["capo_emr_containers.types.endpoint_type.Endpoin
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointTypes) -> list:
+def _serialize_json(value: EndpointTypes) -> list:
     return list(value)

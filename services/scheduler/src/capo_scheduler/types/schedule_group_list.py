@@ -11,12 +11,12 @@ ScheduleGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScheduleGroupList:
+def _deserialize_json(data: list) -> ScheduleGroupList:
     import capo_scheduler.types.schedule_group_summary
 
     out: ScheduleGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_scheduler.types.schedule_group_summary.deserialize_json(item))
+        out.append(capo_scheduler.types.schedule_group_summary._deserialize_json(item))
     return out

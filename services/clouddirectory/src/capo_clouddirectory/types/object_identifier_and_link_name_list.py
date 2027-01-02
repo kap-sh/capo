@@ -11,7 +11,7 @@ ObjectIdentifierAndLinkNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ObjectIdentifierAndLinkNameList:
+def _deserialize_json(data: list) -> ObjectIdentifierAndLinkNameList:
     import capo_clouddirectory.types.object_identifier_and_link_name_tuple
 
     out: ObjectIdentifierAndLinkNameList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ObjectIdentifierAndLinkNameList:
         if item is None:
             continue
         out.append(
-            capo_clouddirectory.types.object_identifier_and_link_name_tuple.deserialize_json(
+            capo_clouddirectory.types.object_identifier_and_link_name_tuple._deserialize_json(
                 item
             )
         )

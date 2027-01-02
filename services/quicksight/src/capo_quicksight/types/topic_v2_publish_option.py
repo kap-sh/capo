@@ -9,5 +9,5 @@ TopicV2PublishOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicV2PublishOption) -> str:
+def _serialize_json(value: TopicV2PublishOption) -> str:
     return value

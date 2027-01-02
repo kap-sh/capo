@@ -67,7 +67,7 @@ class UpdateLocationSmbRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLocationSmbRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLocationSmbRequest) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "subdirectory" in value:
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: UpdateLocationSmbRequest) -> dict:
         import capo_datasync.types.cmk_secret_config
 
         out["CmkSecretConfig"] = (
-            capo_datasync.types.cmk_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.cmk_secret_config._serialize_aws_json_1_1(
                 value["cmk_secret_config"]
             )
         )
@@ -92,21 +92,21 @@ def serialize_aws_json_1_1(value: UpdateLocationSmbRequest) -> dict:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.custom_secret_config._serialize_aws_json_1_1(
                 value["custom_secret_config"]
             )
         )
     if "agent_arns" in value:
         import capo_datasync.types.agent_arn_list
 
-        out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_aws_json_1_1(
+        out["AgentArns"] = capo_datasync.types.agent_arn_list._serialize_aws_json_1_1(
             value["agent_arns"]
         )
     if "mount_options" in value:
         import capo_datasync.types.smb_mount_options
 
         out["MountOptions"] = (
-            capo_datasync.types.smb_mount_options.serialize_aws_json_1_1(
+            capo_datasync.types.smb_mount_options._serialize_aws_json_1_1(
                 value["mount_options"]
             )
         )
@@ -114,14 +114,14 @@ def serialize_aws_json_1_1(value: UpdateLocationSmbRequest) -> dict:
         import capo_datasync.types.smb_authentication_type
 
         out["AuthenticationType"] = (
-            capo_datasync.types.smb_authentication_type.serialize_aws_json_1_1(
+            capo_datasync.types.smb_authentication_type._serialize_aws_json_1_1(
                 value["authentication_type"]
             )
         )
     if "dns_ip_addresses" in value:
         import capo_datasync.types.dns_ip_list
 
-        out["DnsIpAddresses"] = capo_datasync.types.dns_ip_list.serialize_aws_json_1_1(
+        out["DnsIpAddresses"] = capo_datasync.types.dns_ip_list._serialize_aws_json_1_1(
             value["dns_ip_addresses"]
         )
     if "kerberos_principal" in value:
@@ -130,7 +130,7 @@ def serialize_aws_json_1_1(value: UpdateLocationSmbRequest) -> dict:
         import capo_datasync.types.kerberos_keytab_file
 
         out["KerberosKeytab"] = (
-            capo_datasync.types.kerberos_keytab_file.serialize_aws_json_1_1(
+            capo_datasync.types.kerberos_keytab_file._serialize_aws_json_1_1(
                 value["kerberos_keytab"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_aws_json_1_1(value: UpdateLocationSmbRequest) -> dict:
         import capo_datasync.types.kerberos_krb5_conf_file
 
         out["KerberosKrb5Conf"] = (
-            capo_datasync.types.kerberos_krb5_conf_file.serialize_aws_json_1_1(
+            capo_datasync.types.kerberos_krb5_conf_file._serialize_aws_json_1_1(
                 value["kerberos_krb5_conf"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_aws_json_1_1(value: UpdateLocationSmbRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLocationSmbRequest) -> dict:
+def _serialize_cbor(value: UpdateLocationSmbRequest) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "subdirectory" in value:
@@ -162,41 +162,41 @@ def serialize_cbor(value: UpdateLocationSmbRequest) -> dict:
     if "cmk_secret_config" in value:
         import capo_datasync.types.cmk_secret_config
 
-        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config.serialize_cbor(
+        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config._serialize_cbor(
             value["cmk_secret_config"]
         )
     if "custom_secret_config" in value:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_cbor(
+            capo_datasync.types.custom_secret_config._serialize_cbor(
                 value["custom_secret_config"]
             )
         )
     if "agent_arns" in value:
         import capo_datasync.types.agent_arn_list
 
-        out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_cbor(
+        out["AgentArns"] = capo_datasync.types.agent_arn_list._serialize_cbor(
             value["agent_arns"]
         )
     if "mount_options" in value:
         import capo_datasync.types.smb_mount_options
 
-        out["MountOptions"] = capo_datasync.types.smb_mount_options.serialize_cbor(
+        out["MountOptions"] = capo_datasync.types.smb_mount_options._serialize_cbor(
             value["mount_options"]
         )
     if "authentication_type" in value:
         import capo_datasync.types.smb_authentication_type
 
         out["AuthenticationType"] = (
-            capo_datasync.types.smb_authentication_type.serialize_cbor(
+            capo_datasync.types.smb_authentication_type._serialize_cbor(
                 value["authentication_type"]
             )
         )
     if "dns_ip_addresses" in value:
         import capo_datasync.types.dns_ip_list
 
-        out["DnsIpAddresses"] = capo_datasync.types.dns_ip_list.serialize_cbor(
+        out["DnsIpAddresses"] = capo_datasync.types.dns_ip_list._serialize_cbor(
             value["dns_ip_addresses"]
         )
     if "kerberos_principal" in value:
@@ -204,21 +204,23 @@ def serialize_cbor(value: UpdateLocationSmbRequest) -> dict:
     if "kerberos_keytab" in value:
         import capo_datasync.types.kerberos_keytab_file
 
-        out["KerberosKeytab"] = capo_datasync.types.kerberos_keytab_file.serialize_cbor(
-            value["kerberos_keytab"]
+        out["KerberosKeytab"] = (
+            capo_datasync.types.kerberos_keytab_file._serialize_cbor(
+                value["kerberos_keytab"]
+            )
         )
     if "kerberos_krb5_conf" in value:
         import capo_datasync.types.kerberos_krb5_conf_file
 
         out["KerberosKrb5Conf"] = (
-            capo_datasync.types.kerberos_krb5_conf_file.serialize_cbor(
+            capo_datasync.types.kerberos_krb5_conf_file._serialize_cbor(
                 value["kerberos_krb5_conf"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateLocationSmbRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateLocationSmbRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

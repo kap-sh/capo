@@ -19,7 +19,7 @@ class CancelBulkOperationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancelBulkOperationOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CancelBulkOperationOutput:
     out: CancelBulkOperationOutput = {}  # type: ignore[typeddict-item]
     if data.get("BulkOperationArn") is not None:
         out["bulk_operation_arn"] = data["BulkOperationArn"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelBulkOperationOutput:
         import capo_dynamodb.types.bulk_operation_status
 
         out["bulk_operation_status"] = (
-            capo_dynamodb.types.bulk_operation_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_status._deserialize_aws_json_1_0(
                 data["BulkOperationStatus"]
             )
         )

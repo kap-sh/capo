@@ -14,12 +14,12 @@ class EventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventsRequest) -> dict:
+def _serialize_json(value: EventsRequest) -> dict:
     out: dict = {}
     if "batch_item" in value:
         import capo_pinpoint.types.map_of_events_batch
 
-        out["BatchItem"] = capo_pinpoint.types.map_of_events_batch.serialize_json(
+        out["BatchItem"] = capo_pinpoint.types.map_of_events_batch._serialize_json(
             value["batch_item"]
         )
     return out

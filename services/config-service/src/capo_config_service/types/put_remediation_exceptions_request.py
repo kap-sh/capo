@@ -25,13 +25,13 @@ class PutRemediationExceptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRemediationExceptionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutRemediationExceptionsRequest) -> dict:
     out: dict = {}
     out["ConfigRuleName"] = value["config_rule_name"]
     import capo_config_service.types.remediation_exception_resource_keys
 
     out["ResourceKeys"] = (
-        capo_config_service.types.remediation_exception_resource_keys.serialize_aws_json_1_1(
+        capo_config_service.types.remediation_exception_resource_keys._serialize_aws_json_1_1(
             value["resource_keys"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: PutRemediationExceptionsRequest) -> dict:
     if "expiration_time" in value:
         import capo_config_service.types.date
 
-        out["ExpirationTime"] = capo_config_service.types.date.serialize_aws_json_1_1(
+        out["ExpirationTime"] = capo_config_service.types.date._serialize_aws_json_1_1(
             value["expiration_time"]
         )
     return out

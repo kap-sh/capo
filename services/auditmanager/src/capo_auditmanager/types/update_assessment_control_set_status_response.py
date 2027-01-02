@@ -16,26 +16,28 @@ class UpdateAssessmentControlSetStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAssessmentControlSetStatusResponse:
+def _deserialize_json(data: dict) -> UpdateAssessmentControlSetStatusResponse:
     out: UpdateAssessmentControlSetStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("controlSet") is not None:
         import capo_auditmanager.types.assessment_control_set
 
         out["control_set"] = (
-            capo_auditmanager.types.assessment_control_set.deserialize_json(
+            capo_auditmanager.types.assessment_control_set._deserialize_json(
                 data["controlSet"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateAssessmentControlSetStatusResponse) -> dict[str, Any]:
+def _redact_sensitive(
+    value: UpdateAssessmentControlSetStatusResponse,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "control_set" in value:
         import capo_auditmanager.types.assessment_control_set
 
         out["control_set"] = (
-            capo_auditmanager.types.assessment_control_set.redact_sensitive(
+            capo_auditmanager.types.assessment_control_set._redact_sensitive(
                 value["control_set"]
             )
         )

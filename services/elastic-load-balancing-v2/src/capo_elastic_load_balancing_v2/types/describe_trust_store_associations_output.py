@@ -21,14 +21,14 @@ class DescribeTrustStoreAssociationsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeTrustStoreAssociationsOutput:
+def _deserialize_query(el: Element) -> DescribeTrustStoreAssociationsOutput:
     out: DescribeTrustStoreAssociationsOutput = {}  # type: ignore[typeddict-item]
     child_trust_store_associations = el.find("TrustStoreAssociations")
     if child_trust_store_associations is not None:
         import capo_elastic_load_balancing_v2.types.trust_store_associations
 
         out["trust_store_associations"] = (
-            capo_elastic_load_balancing_v2.types.trust_store_associations.deserialize_query(
+            capo_elastic_load_balancing_v2.types.trust_store_associations._deserialize_query(
                 child_trust_store_associations
             )
         )

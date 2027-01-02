@@ -11,12 +11,12 @@ AnalyticsSessionMetrics: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsSessionMetrics) -> list:
+def _serialize_json(value: AnalyticsSessionMetrics) -> list:
     import capo_lex_models_v2.types.analytics_session_metric
 
     out: list = []
     for item in value:
         out.append(
-            capo_lex_models_v2.types.analytics_session_metric.serialize_json(item)
+            capo_lex_models_v2.types.analytics_session_metric._serialize_json(item)
         )
     return out

@@ -19,11 +19,11 @@ class UpdateFirewallDomainsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFirewallDomainsInput) -> dict:
+def _serialize_json(value: UpdateFirewallDomainsInput) -> dict:
     out: dict = {}
     import capo_route53globalresolver.types.domains
 
-    out["domains"] = capo_route53globalresolver.types.domains.serialize_json(
+    out["domains"] = capo_route53globalresolver.types.domains._serialize_json(
         value["domains"]
     )
     out["operation"] = value["operation"]

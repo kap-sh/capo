@@ -32,7 +32,7 @@ RecommendationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationConfig) -> dict:
+def _serialize_json(value: RecommendationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RecommendationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: RecommendationConfig) -> dict:
         import capo_bedrock_agentcore.types.system_prompt_recommendation_config
 
         return {
-            "systemPromptRecommendationConfig": capo_bedrock_agentcore.types.system_prompt_recommendation_config.serialize_json(
+            "systemPromptRecommendationConfig": capo_bedrock_agentcore.types.system_prompt_recommendation_config._serialize_json(
                 value["systemPromptRecommendationConfig"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: RecommendationConfig) -> dict:
         import capo_bedrock_agentcore.types.tool_description_recommendation_config
 
         return {
-            "toolDescriptionRecommendationConfig": capo_bedrock_agentcore.types.tool_description_recommendation_config.serialize_json(
+            "toolDescriptionRecommendationConfig": capo_bedrock_agentcore.types.tool_description_recommendation_config._serialize_json(
                 value["toolDescriptionRecommendationConfig"]
             )
         }
@@ -57,12 +57,12 @@ def serialize_json(value: RecommendationConfig) -> dict:
         raise SerializationError("RecommendationConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> RecommendationConfig:
+def _deserialize_json(data: dict) -> RecommendationConfig:
     if data.get("systemPromptRecommendationConfig") is not None:
         import capo_bedrock_agentcore.types.system_prompt_recommendation_config
 
         return {
-            "systemPromptRecommendationConfig": capo_bedrock_agentcore.types.system_prompt_recommendation_config.deserialize_json(
+            "systemPromptRecommendationConfig": capo_bedrock_agentcore.types.system_prompt_recommendation_config._deserialize_json(
                 data["systemPromptRecommendationConfig"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> RecommendationConfig:
         import capo_bedrock_agentcore.types.tool_description_recommendation_config
 
         return {
-            "toolDescriptionRecommendationConfig": capo_bedrock_agentcore.types.tool_description_recommendation_config.deserialize_json(
+            "toolDescriptionRecommendationConfig": capo_bedrock_agentcore.types.tool_description_recommendation_config._deserialize_json(
                 data["toolDescriptionRecommendationConfig"]
             )
         }
@@ -83,13 +83,13 @@ def deserialize_json(data: dict) -> RecommendationConfig:
         raise DeserializationError("RecommendationConfig: no recognized variant key")
 
 
-def redact_sensitive(value: RecommendationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: RecommendationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "systemPromptRecommendationConfig" in value:
         import capo_bedrock_agentcore.types.system_prompt_recommendation_config
 
         out["systemPromptRecommendationConfig"] = (
-            capo_bedrock_agentcore.types.system_prompt_recommendation_config.redact_sensitive(
+            capo_bedrock_agentcore.types.system_prompt_recommendation_config._redact_sensitive(
                 value["systemPromptRecommendationConfig"]
             )
         )
@@ -97,7 +97,7 @@ def redact_sensitive(value: RecommendationConfig) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.tool_description_recommendation_config
 
         out["toolDescriptionRecommendationConfig"] = (
-            capo_bedrock_agentcore.types.tool_description_recommendation_config.redact_sensitive(
+            capo_bedrock_agentcore.types.tool_description_recommendation_config._redact_sensitive(
                 value["toolDescriptionRecommendationConfig"]
             )
         )

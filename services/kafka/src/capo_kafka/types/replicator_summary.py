@@ -41,12 +41,12 @@ class ReplicatorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicatorSummary:
+def _deserialize_json(data: dict) -> ReplicatorSummary:
     out: ReplicatorSummary = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("currentVersion") is not None:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ReplicatorSummary:
         import capo_kafka.types.__list_of_kafka_cluster_summary
 
         out["kafka_clusters_summary"] = (
-            capo_kafka.types.__list_of_kafka_cluster_summary.deserialize_json(
+            capo_kafka.types.__list_of_kafka_cluster_summary._deserialize_json(
                 data["kafkaClustersSummary"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ReplicatorSummary:
         import capo_kafka.types.__list_of_replication_info_summary
 
         out["replication_info_summary_list"] = (
-            capo_kafka.types.__list_of_replication_info_summary.deserialize_json(
+            capo_kafka.types.__list_of_replication_info_summary._deserialize_json(
                 data["replicationInfoSummaryList"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ReplicatorSummary:
     if data.get("replicatorState") is not None:
         import capo_kafka.types.replicator_state
 
-        out["replicator_state"] = capo_kafka.types.replicator_state.deserialize_json(
+        out["replicator_state"] = capo_kafka.types.replicator_state._deserialize_json(
             data["replicatorState"]
         )
     return out

@@ -13,19 +13,19 @@ RecommendationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RecommendationList:
+def _deserialize_query(el: Element) -> RecommendationList:
     import capo_redshift.types.recommendation
 
     out: RecommendationList = []
     for child in el.findall("Recommendation"):
-        out.append(capo_redshift.types.recommendation.deserialize_query(child))
+        out.append(capo_redshift.types.recommendation._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> RecommendationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> RecommendationList:
     import capo_redshift.types.recommendation
 
     out: RecommendationList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.recommendation.deserialize_query(child))
+        out.append(capo_redshift.types.recommendation._deserialize_query(child))
     return out

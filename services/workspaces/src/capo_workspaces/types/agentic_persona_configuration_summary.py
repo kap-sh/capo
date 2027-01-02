@@ -27,7 +27,7 @@ class AgenticPersonaConfigurationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfigurationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfigurationSummary:
     out: AgenticPersonaConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfigurationSummary:
         import capo_workspaces.types.agentic_management_mode
 
         out["agentic_management_mode"] = (
-            capo_workspaces.types.agentic_management_mode.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_management_mode._deserialize_aws_json_1_1(
                 data["AgenticManagementMode"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfigurationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticPersonaConfigurationSummary:
+def _deserialize_cbor(data: dict) -> AgenticPersonaConfigurationSummary:
     out: AgenticPersonaConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> AgenticPersonaConfigurationSummary:
         import capo_workspaces.types.agentic_management_mode
 
         out["agentic_management_mode"] = (
-            capo_workspaces.types.agentic_management_mode.deserialize_cbor(
+            capo_workspaces.types.agentic_management_mode._deserialize_cbor(
                 data["AgenticManagementMode"]
             )
         )

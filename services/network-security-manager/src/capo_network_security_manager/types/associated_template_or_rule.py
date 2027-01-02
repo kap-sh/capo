@@ -30,7 +30,7 @@ AssociatedTemplateOrRule: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedTemplateOrRule:
+def _deserialize_json(data: dict) -> AssociatedTemplateOrRule:
     if data.get("templateArn") is not None:
         return {"templateArn": data["templateArn"]}
     elif data.get("ruleArn") is not None:

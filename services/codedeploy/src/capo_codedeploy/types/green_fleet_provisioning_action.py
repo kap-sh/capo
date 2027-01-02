@@ -9,18 +9,18 @@ GreenFleetProvisioningAction: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GreenFleetProvisioningAction) -> str:
+def _serialize_aws_json_1_1(value: GreenFleetProvisioningAction) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> GreenFleetProvisioningAction:
+def _deserialize_aws_json_1_1(data: str) -> GreenFleetProvisioningAction:
     return cast(GreenFleetProvisioningAction, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GreenFleetProvisioningAction) -> str:
+def _serialize_cbor(value: GreenFleetProvisioningAction) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> GreenFleetProvisioningAction:
+def _deserialize_cbor(data: str) -> GreenFleetProvisioningAction:
     return cast(GreenFleetProvisioningAction, data)

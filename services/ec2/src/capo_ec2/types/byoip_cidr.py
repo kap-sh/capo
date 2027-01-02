@@ -37,7 +37,7 @@ class ByoipCidr(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ByoipCidr:
+def _deserialize_ec2_query(el: Element) -> ByoipCidr:
     out: ByoipCidr = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("cidr")
     if child_cidr is not None:
@@ -50,7 +50,7 @@ def deserialize_ec2_query(el: Element) -> ByoipCidr:
         import capo_ec2.types.asn_association_set
 
         out["asn_associations"] = (
-            capo_ec2.types.asn_association_set.deserialize_ec2_query(
+            capo_ec2.types.asn_association_set._deserialize_ec2_query(
                 child_asn_associations
             )
         )
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> ByoipCidr:
     if child_state is not None:
         import capo_ec2.types.byoip_cidr_state
 
-        out["state"] = capo_ec2.types.byoip_cidr_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.byoip_cidr_state._deserialize_ec2_query(
             child_state
         )
     child_network_border_group = el.find("networkBorderGroup")

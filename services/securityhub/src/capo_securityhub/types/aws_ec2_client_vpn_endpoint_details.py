@@ -69,7 +69,7 @@ class AwsEc2ClientVpnEndpointDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2ClientVpnEndpointDetails) -> dict:
+def _serialize_json(value: AwsEc2ClientVpnEndpointDetails) -> dict:
     out: dict = {}
     if "client_vpn_endpoint_id" in value:
         out["ClientVpnEndpointId"] = value["client_vpn_endpoint_id"]
@@ -80,7 +80,7 @@ def serialize_json(value: AwsEc2ClientVpnEndpointDetails) -> dict:
     if "dns_server" in value:
         import capo_securityhub.types.string_list
 
-        out["DnsServer"] = capo_securityhub.types.string_list.serialize_json(
+        out["DnsServer"] = capo_securityhub.types.string_list._serialize_json(
             value["dns_server"]
         )
     if "split_tunnel" in value:
@@ -95,7 +95,7 @@ def serialize_json(value: AwsEc2ClientVpnEndpointDetails) -> dict:
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_list
 
         out["AuthenticationOptions"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_list.serialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_list._serialize_json(
                 value["authentication_options"]
             )
         )
@@ -103,14 +103,14 @@ def serialize_json(value: AwsEc2ClientVpnEndpointDetails) -> dict:
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_connection_log_options_details
 
         out["ConnectionLogOptions"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_connection_log_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_connection_log_options_details._serialize_json(
                 value["connection_log_options"]
             )
         )
     if "security_group_id_set" in value:
         import capo_securityhub.types.string_list
 
-        out["SecurityGroupIdSet"] = capo_securityhub.types.string_list.serialize_json(
+        out["SecurityGroupIdSet"] = capo_securityhub.types.string_list._serialize_json(
             value["security_group_id_set"]
         )
     if "vpc_id" in value:
@@ -121,7 +121,7 @@ def serialize_json(value: AwsEc2ClientVpnEndpointDetails) -> dict:
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_details
 
         out["ClientConnectOptions"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_details._serialize_json(
                 value["client_connect_options"]
             )
         )
@@ -131,14 +131,14 @@ def serialize_json(value: AwsEc2ClientVpnEndpointDetails) -> dict:
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_login_banner_options_details
 
         out["ClientLoginBannerOptions"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_login_banner_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_login_banner_options_details._serialize_json(
                 value["client_login_banner_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointDetails:
+def _deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointDetails:
     out: AwsEc2ClientVpnEndpointDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClientVpnEndpointId") is not None:
         out["client_vpn_endpoint_id"] = data["ClientVpnEndpointId"]
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointDetails:
     if data.get("DnsServer") is not None:
         import capo_securityhub.types.string_list
 
-        out["dns_server"] = capo_securityhub.types.string_list.deserialize_json(
+        out["dns_server"] = capo_securityhub.types.string_list._deserialize_json(
             data["DnsServer"]
         )
     if data.get("SplitTunnel") is not None:
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointDetails:
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_list
 
         out["authentication_options"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_authentication_options_list._deserialize_json(
                 data["AuthenticationOptions"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointDetails:
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_connection_log_options_details
 
         out["connection_log_options"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_connection_log_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_connection_log_options_details._deserialize_json(
                 data["ConnectionLogOptions"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointDetails:
         import capo_securityhub.types.string_list
 
         out["security_group_id_set"] = (
-            capo_securityhub.types.string_list.deserialize_json(
+            capo_securityhub.types.string_list._deserialize_json(
                 data["SecurityGroupIdSet"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointDetails:
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_details
 
         out["client_connect_options"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_connect_options_details._deserialize_json(
                 data["ClientConnectOptions"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointDetails:
         import capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_login_banner_options_details
 
         out["client_login_banner_options"] = (
-            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_login_banner_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_client_vpn_endpoint_client_login_banner_options_details._deserialize_json(
                 data["ClientLoginBannerOptions"]
             )
         )

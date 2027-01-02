@@ -25,7 +25,7 @@ class Metrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Metrics:
+def _deserialize_json(data: dict) -> Metrics:
     out: Metrics = {}  # type: ignore[typeddict-item]
     if data.get("MeteredLinesOfCodeCount") is not None:
         out["metered_lines_of_code_count"] = data["MeteredLinesOfCodeCount"]

@@ -16,7 +16,7 @@ class ShareDirectoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ShareDirectoryResult:
+def _deserialize_aws_json_1_1(data: dict) -> ShareDirectoryResult:
     out: ShareDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectoryId") is not None:
         out["shared_directory_id"] = data["SharedDirectoryId"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> ShareDirectoryResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ShareDirectoryResult:
+def _deserialize_cbor(data: dict) -> ShareDirectoryResult:
     out: ShareDirectoryResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectoryId") is not None:
         out["shared_directory_id"] = data["SharedDirectoryId"]

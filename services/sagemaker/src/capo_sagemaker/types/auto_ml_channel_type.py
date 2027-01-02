@@ -9,9 +9,9 @@ AutoMLChannelType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLChannelType) -> str:
+def _serialize_aws_json_1_1(value: AutoMLChannelType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AutoMLChannelType:
+def _deserialize_aws_json_1_1(data: str) -> AutoMLChannelType:
     return cast(AutoMLChannelType, data)

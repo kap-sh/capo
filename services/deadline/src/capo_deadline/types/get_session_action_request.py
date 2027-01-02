@@ -23,6 +23,6 @@ class GetSessionActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionActionRequest) -> dict:
+def _serialize_json(value: GetSessionActionRequest) -> dict:
     out: dict = {}
     return out

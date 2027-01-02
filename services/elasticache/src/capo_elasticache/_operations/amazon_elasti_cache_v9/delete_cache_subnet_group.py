@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CacheSubnetGroupInUse":
-            raise capo_elasticache.errors.cache_subnet_group_in_use.CacheSubnetGroupInUse.from_query(
+            raise capo_elasticache.errors.cache_subnet_group_in_use.CacheSubnetGroupInUse._from_query(
                 error_el, message, response=response
             )
         case "CacheSubnetGroupNotFoundFault":
-            raise capo_elasticache.errors.cache_subnet_group_not_found_fault.CacheSubnetGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_subnet_group_not_found_fault.CacheSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteCacheSubnetGroup"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.delete_cache_subnet_group_message.serialize_query(
+    capo_elasticache.types.delete_cache_subnet_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

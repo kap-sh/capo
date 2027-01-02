@@ -25,7 +25,7 @@ class SearchSpacesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchSpacesResponse:
+def _deserialize_json(data: dict) -> SearchSpacesResponse:
     out: SearchSpacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]
@@ -36,8 +36,10 @@ def deserialize_json(data: dict) -> SearchSpacesResponse:
     if data.get("SpaceSummaries") is not None:
         import capo_quicksight.types.space_summaries
 
-        out["space_summaries"] = capo_quicksight.types.space_summaries.deserialize_json(
-            data["SpaceSummaries"]
+        out["space_summaries"] = (
+            capo_quicksight.types.space_summaries._deserialize_json(
+                data["SpaceSummaries"]
+            )
         )
     else:
         out["space_summaries"] = []
@@ -48,12 +50,14 @@ def deserialize_json(data: dict) -> SearchSpacesResponse:
     return out
 
 
-def redact_sensitive(value: SearchSpacesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchSpacesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "space_summaries" in value:
         import capo_quicksight.types.space_summaries
 
-        out["space_summaries"] = capo_quicksight.types.space_summaries.redact_sensitive(
-            value["space_summaries"]
+        out["space_summaries"] = (
+            capo_quicksight.types.space_summaries._redact_sensitive(
+                value["space_summaries"]
+            )
         )
     return out

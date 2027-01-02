@@ -11,20 +11,21 @@ RequirementStatusList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RequirementStatusList:
+def _deserialize_cbor(data: list) -> RequirementStatusList:
     import capo_assurance.types.requirement_status
 
     out: RequirementStatusList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.requirement_status.deserialize_cbor(item))
+        out.append(capo_assurance.types.requirement_status._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: RequirementStatusList) -> list[Any]:
+def _redact_sensitive(value: RequirementStatusList) -> list[Any]:
     import capo_assurance.types.requirement_status
 
     return [
-        capo_assurance.types.requirement_status.redact_sensitive(item) for item in value
+        capo_assurance.types.requirement_status._redact_sensitive(item)
+        for item in value
     ]

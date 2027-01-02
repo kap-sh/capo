@@ -17,9 +17,9 @@ Ac4HeightDownmixGain: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac4HeightDownmixGain) -> str:
+def _serialize_json(value: Ac4HeightDownmixGain) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ac4HeightDownmixGain:
+def _deserialize_json(data: str) -> Ac4HeightDownmixGain:
     return cast(Ac4HeightDownmixGain, data)

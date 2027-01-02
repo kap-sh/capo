@@ -17,12 +17,12 @@ class ListProjectsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProjectsResponse:
+def _deserialize_json(data: dict) -> ListProjectsResponse:
     out: ListProjectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Projects") is not None:
         import capo_databrew.types.project_list
 
-        out["projects"] = capo_databrew.types.project_list.deserialize_json(
+        out["projects"] = capo_databrew.types.project_list._deserialize_json(
             data["Projects"]
         )
     else:

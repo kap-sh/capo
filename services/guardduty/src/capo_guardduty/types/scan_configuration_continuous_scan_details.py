@@ -16,18 +16,18 @@ class ScanConfigurationContinuousScanDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScanConfigurationContinuousScanDetails:
+def _deserialize_json(data: dict) -> ScanConfigurationContinuousScanDetails:
     out: ScanConfigurationContinuousScanDetails = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_guardduty.types.timestamp
 
-        out["start_time"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["start_time"] = capo_guardduty.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_guardduty.types.timestamp
 
-        out["end_time"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["end_time"] = capo_guardduty.types.timestamp._deserialize_json(
             data["endTime"]
         )
     else:

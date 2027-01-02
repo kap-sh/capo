@@ -19,13 +19,13 @@ class GetBusinessPlanSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanSettingsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanSettingsResponse:
     out: GetBusinessPlanSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AllowAwsEngagement") is not None:
         import capo_partnercentral_account.types.aws_engagement
 
         out["allow_aws_engagement"] = (
-            capo_partnercentral_account.types.aws_engagement.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.aws_engagement._deserialize_aws_json_1_0(
                 data["AllowAwsEngagement"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanSettingsResponse:
         import capo_partnercentral_account.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )

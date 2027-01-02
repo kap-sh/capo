@@ -11,12 +11,12 @@ SystemTablesConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemTablesConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: SystemTablesConfigurationList) -> list:
     import capo_emr.types.system_tables_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_emr.types.system_tables_configuration.serialize_aws_json_1_1(item)
+            capo_emr.types.system_tables_configuration._serialize_aws_json_1_1(item)
         )
     return out

@@ -32,7 +32,7 @@ class DetectEntitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectEntitiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DetectEntitiesRequest) -> dict:
     out: dict = {}
     if "text" in value:
         out["Text"] = value["text"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: DetectEntitiesRequest) -> dict:
         import capo_comprehend.types.language_code
 
         out["LanguageCode"] = (
-            capo_comprehend.types.language_code.serialize_aws_json_1_1(
+            capo_comprehend.types.language_code._serialize_aws_json_1_1(
                 value["language_code"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: DetectEntitiesRequest) -> dict:
         import capo_comprehend.types.semi_structured_document_blob
 
         out["Bytes"] = (
-            capo_comprehend.types.semi_structured_document_blob.serialize_aws_json_1_1(
+            capo_comprehend.types.semi_structured_document_blob._serialize_aws_json_1_1(
                 value["bytes"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: DetectEntitiesRequest) -> dict:
         import capo_comprehend.types.document_reader_config
 
         out["DocumentReaderConfig"] = (
-            capo_comprehend.types.document_reader_config.serialize_aws_json_1_1(
+            capo_comprehend.types.document_reader_config._serialize_aws_json_1_1(
                 value["document_reader_config"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_aws_json_1_1(value: DetectEntitiesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DetectEntitiesRequest) -> dict:
+def _serialize_cbor(value: DetectEntitiesRequest) -> dict:
     out: dict = {}
     if "text" in value:
         out["Text"] = value["text"]
     if "language_code" in value:
         import capo_comprehend.types.language_code
 
-        out["LanguageCode"] = capo_comprehend.types.language_code.serialize_cbor(
+        out["LanguageCode"] = capo_comprehend.types.language_code._serialize_cbor(
             value["language_code"]
         )
     if "endpoint_arn" in value:
@@ -82,7 +82,7 @@ def serialize_cbor(value: DetectEntitiesRequest) -> dict:
         import capo_comprehend.types.semi_structured_document_blob
 
         out["Bytes"] = (
-            capo_comprehend.types.semi_structured_document_blob.serialize_cbor(
+            capo_comprehend.types.semi_structured_document_blob._serialize_cbor(
                 value["bytes"]
             )
         )
@@ -90,14 +90,14 @@ def serialize_cbor(value: DetectEntitiesRequest) -> dict:
         import capo_comprehend.types.document_reader_config
 
         out["DocumentReaderConfig"] = (
-            capo_comprehend.types.document_reader_config.serialize_cbor(
+            capo_comprehend.types.document_reader_config._serialize_cbor(
                 value["document_reader_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DetectEntitiesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DetectEntitiesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

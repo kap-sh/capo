@@ -16,7 +16,7 @@ class VerifiedAccessInstanceOpenVpnClientConfigurationRoute(TypedDict, closed=Tr
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> VerifiedAccessInstanceOpenVpnClientConfigurationRoute:
     out: VerifiedAccessInstanceOpenVpnClientConfigurationRoute = {}  # type: ignore[typeddict-item]

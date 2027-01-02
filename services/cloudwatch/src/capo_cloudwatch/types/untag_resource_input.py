@@ -19,21 +19,21 @@ class UntagResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UntagResourceInput) -> dict:
+def _serialize_aws_json_1_0(value: UntagResourceInput) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceARN"] = value["resource_arn"]
     if "tag_keys" in value:
         import capo_cloudwatch.types.tag_key_list
 
-        out["TagKeys"] = capo_cloudwatch.types.tag_key_list.serialize_aws_json_1_0(
+        out["TagKeys"] = capo_cloudwatch.types.tag_key_list._serialize_aws_json_1_0(
             value["tag_keys"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UntagResourceInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -42,20 +42,20 @@ def serialize_query(
     if "tag_keys" in value:
         import capo_cloudwatch.types.tag_key_list
 
-        capo_cloudwatch.types.tag_key_list.serialize_query(
+        capo_cloudwatch.types.tag_key_list._serialize_query(
             value["tag_keys"], pairs, f"{key_prefix}TagKeys"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UntagResourceInput) -> dict:
+def _serialize_cbor(value: UntagResourceInput) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceARN"] = value["resource_arn"]
     if "tag_keys" in value:
         import capo_cloudwatch.types.tag_key_list
 
-        out["TagKeys"] = capo_cloudwatch.types.tag_key_list.serialize_cbor(
+        out["TagKeys"] = capo_cloudwatch.types.tag_key_list._serialize_cbor(
             value["tag_keys"]
         )
     return out

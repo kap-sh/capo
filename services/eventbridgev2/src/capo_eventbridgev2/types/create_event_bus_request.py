@@ -33,7 +33,7 @@ class CreateEventBusRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateEventBusRequest) -> dict:
+def _serialize_cbor(value: CreateEventBusRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -42,7 +42,7 @@ def serialize_cbor(value: CreateEventBusRequest) -> dict:
         import capo_eventbridgev2.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_eventbridgev2.types.encryption_configuration.serialize_cbor(
+            capo_eventbridgev2.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )
@@ -50,14 +50,14 @@ def serialize_cbor(value: CreateEventBusRequest) -> dict:
         import capo_eventbridgev2.types.storage_configuration
 
         out["StorageConfiguration"] = (
-            capo_eventbridgev2.types.storage_configuration.serialize_cbor(
+            capo_eventbridgev2.types.storage_configuration._serialize_cbor(
                 value["storage_configuration"]
             )
         )
     if "tags" in value:
         import capo_eventbridgev2.types.tag_map
 
-        out["Tags"] = capo_eventbridgev2.types.tag_map.serialize_cbor(value["tags"])
+        out["Tags"] = capo_eventbridgev2.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

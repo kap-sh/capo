@@ -16,9 +16,9 @@ ColorSpaceConversion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorSpaceConversion) -> str:
+def _serialize_json(value: ColorSpaceConversion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ColorSpaceConversion:
+def _deserialize_json(data: str) -> ColorSpaceConversion:
     return cast(ColorSpaceConversion, data)

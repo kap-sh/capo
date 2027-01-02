@@ -18,7 +18,7 @@ class IngressPointPasswordConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IngressPointPasswordConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> IngressPointPasswordConfiguration:
     out: IngressPointPasswordConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SmtpPasswordVersion") is not None:
         out["smtp_password_version"] = data["SmtpPasswordVersion"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressPointPasswordConfiguration:
         import capo_mailmanager.types._prelude.timestamp
 
         out["previous_smtp_password_expiry_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["PreviousSmtpPasswordExpiryTimestamp"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressPointPasswordConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IngressPointPasswordConfiguration:
+def _deserialize_cbor(data: dict) -> IngressPointPasswordConfiguration:
     out: IngressPointPasswordConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SmtpPasswordVersion") is not None:
         out["smtp_password_version"] = data["SmtpPasswordVersion"]
@@ -46,7 +46,7 @@ def deserialize_cbor(data: dict) -> IngressPointPasswordConfiguration:
         import capo_mailmanager.types._prelude.timestamp
 
         out["previous_smtp_password_expiry_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["PreviousSmtpPasswordExpiryTimestamp"]
             )
         )

@@ -45,7 +45,7 @@ class AgentInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgentInfo:
+def _deserialize_aws_json_1_1(data: dict) -> AgentInfo:
     out: AgentInfo = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgentInfo:
         import capo_application_discovery_service.types.agent_network_info_list
 
         out["agent_network_info_list"] = (
-            capo_application_discovery_service.types.agent_network_info_list.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.agent_network_info_list._deserialize_aws_json_1_1(
                 data["agentNetworkInfoList"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgentInfo:
         import capo_application_discovery_service.types.agent_status
 
         out["health"] = (
-            capo_application_discovery_service.types.agent_status.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.agent_status._deserialize_aws_json_1_1(
                 data["health"]
             )
         )
@@ -82,13 +82,13 @@ def deserialize_aws_json_1_1(data: dict) -> AgentInfo:
     return out
 
 
-def redact_sensitive(value: AgentInfo) -> dict[str, Any]:
+def _redact_sensitive(value: AgentInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agent_network_info_list" in value:
         import capo_application_discovery_service.types.agent_network_info_list
 
         out["agent_network_info_list"] = (
-            capo_application_discovery_service.types.agent_network_info_list.redact_sensitive(
+            capo_application_discovery_service.types.agent_network_info_list._redact_sensitive(
                 value["agent_network_info_list"]
             )
         )

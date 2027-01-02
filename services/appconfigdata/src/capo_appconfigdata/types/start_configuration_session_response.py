@@ -14,7 +14,7 @@ class StartConfigurationSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartConfigurationSessionResponse:
+def _deserialize_json(data: dict) -> StartConfigurationSessionResponse:
     out: StartConfigurationSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("InitialConfigurationToken") is not None:
         out["initial_configuration_token"] = data["InitialConfigurationToken"]

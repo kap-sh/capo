@@ -20,11 +20,11 @@ class BatchDisassociateProjectAssetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisassociateProjectAssetsRequest) -> dict:
+def _serialize_json(value: BatchDisassociateProjectAssetsRequest) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.i_ds
 
-    out["assetIds"] = capo_iotsitewise.types.i_ds.serialize_json(value["asset_ids"])
+    out["assetIds"] = capo_iotsitewise.types.i_ds._serialize_json(value["asset_ids"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

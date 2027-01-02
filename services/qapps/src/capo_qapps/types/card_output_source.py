@@ -9,9 +9,9 @@ CardOutputSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CardOutputSource) -> str:
+def _serialize_json(value: CardOutputSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CardOutputSource:
+def _deserialize_json(data: str) -> CardOutputSource:
     return cast(CardOutputSource, data)

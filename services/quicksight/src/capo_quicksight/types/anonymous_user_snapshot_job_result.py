@@ -16,26 +16,26 @@ class AnonymousUserSnapshotJobResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnonymousUserSnapshotJobResult:
+def _deserialize_json(data: dict) -> AnonymousUserSnapshotJobResult:
     out: AnonymousUserSnapshotJobResult = {}  # type: ignore[typeddict-item]
     if data.get("FileGroups") is not None:
         import capo_quicksight.types.snapshot_job_result_file_group_list
 
         out["file_groups"] = (
-            capo_quicksight.types.snapshot_job_result_file_group_list.deserialize_json(
+            capo_quicksight.types.snapshot_job_result_file_group_list._deserialize_json(
                 data["FileGroups"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AnonymousUserSnapshotJobResult) -> dict[str, Any]:
+def _redact_sensitive(value: AnonymousUserSnapshotJobResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_groups" in value:
         import capo_quicksight.types.snapshot_job_result_file_group_list
 
         out["file_groups"] = (
-            capo_quicksight.types.snapshot_job_result_file_group_list.redact_sensitive(
+            capo_quicksight.types.snapshot_job_result_file_group_list._redact_sensitive(
                 value["file_groups"]
             )
         )

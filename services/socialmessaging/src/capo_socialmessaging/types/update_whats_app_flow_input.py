@@ -35,7 +35,7 @@ class UpdateWhatsAppFlowInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWhatsAppFlowInput) -> dict:
+def _serialize_json(value: UpdateWhatsAppFlowInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["flowId"] = value["flow_id"]
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateWhatsAppFlowInput) -> dict:
         import capo_socialmessaging.types.meta_flow_category_list
 
         out["categories"] = (
-            capo_socialmessaging.types.meta_flow_category_list.serialize_json(
+            capo_socialmessaging.types.meta_flow_category_list._serialize_json(
                 value["categories"]
             )
         )

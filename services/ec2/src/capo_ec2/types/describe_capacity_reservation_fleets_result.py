@@ -21,14 +21,14 @@ class DescribeCapacityReservationFleetsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeCapacityReservationFleetsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeCapacityReservationFleetsResult:
     out: DescribeCapacityReservationFleetsResult = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_fleets = el.find("capacityReservationFleetSet")
     if child_capacity_reservation_fleets is not None:
         import capo_ec2.types.capacity_reservation_fleet_set
 
         out["capacity_reservation_fleets"] = (
-            capo_ec2.types.capacity_reservation_fleet_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_fleet_set._deserialize_ec2_query(
                 child_capacity_reservation_fleets
             )
         )

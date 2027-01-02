@@ -22,12 +22,12 @@ class GetImageFrameRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetImageFrameRequest) -> dict:
+def _serialize_json(value: GetImageFrameRequest) -> dict:
     out: dict = {}
     import capo_medical_imaging.types.image_frame_information
 
     out["imageFrameInformation"] = (
-        capo_medical_imaging.types.image_frame_information.serialize_json(
+        capo_medical_imaging.types.image_frame_information._serialize_json(
             value["image_frame_information"]
         )
     )

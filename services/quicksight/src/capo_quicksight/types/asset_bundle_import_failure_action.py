@@ -9,9 +9,9 @@ AssetBundleImportFailureAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportFailureAction) -> str:
+def _serialize_json(value: AssetBundleImportFailureAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssetBundleImportFailureAction:
+def _deserialize_json(data: str) -> AssetBundleImportFailureAction:
     return cast(AssetBundleImportFailureAction, data)

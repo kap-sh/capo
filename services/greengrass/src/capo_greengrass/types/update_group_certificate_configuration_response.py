@@ -22,7 +22,7 @@ class UpdateGroupCertificateConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGroupCertificateConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateGroupCertificateConfigurationResponse:
     out: UpdateGroupCertificateConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("CertificateAuthorityExpiryInMilliseconds") is not None:
         out["certificate_authority_expiry_in_milliseconds"] = data[

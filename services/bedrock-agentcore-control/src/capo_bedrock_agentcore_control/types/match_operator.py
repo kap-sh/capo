@@ -9,9 +9,9 @@ MatchOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchOperator) -> str:
+def _serialize_json(value: MatchOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MatchOperator:
+def _deserialize_json(data: str) -> MatchOperator:
     return cast(MatchOperator, data)

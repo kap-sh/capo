@@ -10,5 +10,5 @@ DataRetentionActionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataRetentionActionType) -> str:
+def _serialize_json(value: DataRetentionActionType) -> str:
     return value

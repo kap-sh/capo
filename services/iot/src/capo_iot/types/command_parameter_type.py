@@ -14,9 +14,9 @@ CommandParameterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandParameterType) -> str:
+def _serialize_json(value: CommandParameterType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CommandParameterType:
+def _deserialize_json(data: str) -> CommandParameterType:
     return cast(CommandParameterType, data)

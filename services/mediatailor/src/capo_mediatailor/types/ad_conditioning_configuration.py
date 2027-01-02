@@ -14,25 +14,25 @@ class AdConditioningConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdConditioningConfiguration) -> dict:
+def _serialize_json(value: AdConditioningConfiguration) -> dict:
     out: dict = {}
     import capo_mediatailor.types.streaming_media_file_conditioning
 
     out["StreamingMediaFileConditioning"] = (
-        capo_mediatailor.types.streaming_media_file_conditioning.serialize_json(
+        capo_mediatailor.types.streaming_media_file_conditioning._serialize_json(
             value["streaming_media_file_conditioning"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AdConditioningConfiguration:
+def _deserialize_json(data: dict) -> AdConditioningConfiguration:
     out: AdConditioningConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StreamingMediaFileConditioning") is not None:
         import capo_mediatailor.types.streaming_media_file_conditioning
 
         out["streaming_media_file_conditioning"] = (
-            capo_mediatailor.types.streaming_media_file_conditioning.deserialize_json(
+            capo_mediatailor.types.streaming_media_file_conditioning._deserialize_json(
                 data["StreamingMediaFileConditioning"]
             )
         )

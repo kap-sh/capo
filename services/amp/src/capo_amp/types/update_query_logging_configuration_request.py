@@ -20,11 +20,11 @@ class UpdateQueryLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQueryLoggingConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateQueryLoggingConfigurationRequest) -> dict:
     out: dict = {}
     import capo_amp.types.logging_destinations
 
-    out["destinations"] = capo_amp.types.logging_destinations.serialize_json(
+    out["destinations"] = capo_amp.types.logging_destinations._serialize_json(
         value["destinations"]
     )
     if "client_token" in value:

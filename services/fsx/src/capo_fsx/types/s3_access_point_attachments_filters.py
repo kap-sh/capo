@@ -11,13 +11,13 @@ S3AccessPointAttachmentsFilters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3AccessPointAttachmentsFilters) -> list:
+def _serialize_aws_json_1_1(value: S3AccessPointAttachmentsFilters) -> list:
     import capo_fsx.types.s3_access_point_attachments_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_fsx.types.s3_access_point_attachments_filter.serialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_attachments_filter._serialize_aws_json_1_1(
                 item
             )
         )

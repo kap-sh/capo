@@ -17,13 +17,13 @@ class PutAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAttributesRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAttributesRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
     import capo_ecs.types.attributes
 
-    out["attributes"] = capo_ecs.types.attributes.serialize_aws_json_1_1(
+    out["attributes"] = capo_ecs.types.attributes._serialize_aws_json_1_1(
         value["attributes"]
     )
     return out

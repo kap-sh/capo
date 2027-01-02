@@ -19,11 +19,11 @@ class TagFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagFilter) -> dict:
+def _serialize_json(value: TagFilter) -> dict:
     out: dict = {}
     import capo_inspector2.types.tag_comparison
 
-    out["comparison"] = capo_inspector2.types.tag_comparison.serialize_json(
+    out["comparison"] = capo_inspector2.types.tag_comparison._serialize_json(
         value["comparison"]
     )
     out["key"] = value["key"]

@@ -19,13 +19,13 @@ class ContainerServiceStateDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerServiceStateDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerServiceStateDetail:
     out: ContainerServiceStateDetail = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_lightsail.types.container_service_state_detail_code
 
         out["code"] = (
-            capo_lightsail.types.container_service_state_detail_code.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_state_detail_code._deserialize_aws_json_1_1(
                 data["code"]
             )
         )

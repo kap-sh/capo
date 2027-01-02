@@ -36,14 +36,14 @@ class GeneratePinDataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeneratePinDataInput) -> dict:
+def _serialize_json(value: GeneratePinDataInput) -> dict:
     out: dict = {}
     out["GenerationKeyIdentifier"] = value["generation_key_identifier"]
     out["EncryptionKeyIdentifier"] = value["encryption_key_identifier"]
     import capo_payment_cryptography_data.types.pin_generation_attributes
 
     out["GenerationAttributes"] = (
-        capo_payment_cryptography_data.types.pin_generation_attributes.serialize_json(
+        capo_payment_cryptography_data.types.pin_generation_attributes._serialize_json(
             value["generation_attributes"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_json(value: GeneratePinDataInput) -> dict:
     import capo_payment_cryptography_data.types.pin_block_format_for_pin_data
 
     out["PinBlockFormat"] = (
-        capo_payment_cryptography_data.types.pin_block_format_for_pin_data.serialize_json(
+        capo_payment_cryptography_data.types.pin_block_format_for_pin_data._serialize_json(
             value["pin_block_format"]
         )
     )
@@ -62,20 +62,20 @@ def serialize_json(value: GeneratePinDataInput) -> dict:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["EncryptionWrappedKey"] = (
-            capo_payment_cryptography_data.types.wrapped_key.serialize_json(
+            capo_payment_cryptography_data.types.wrapped_key._serialize_json(
                 value["encryption_wrapped_key"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GeneratePinDataInput) -> dict[str, Any]:
+def _redact_sensitive(value: GeneratePinDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "generation_attributes" in value:
         import capo_payment_cryptography_data.types.pin_generation_attributes
 
         out["generation_attributes"] = (
-            capo_payment_cryptography_data.types.pin_generation_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.pin_generation_attributes._redact_sensitive(
                 value["generation_attributes"]
             )
         )
@@ -85,7 +85,7 @@ def redact_sensitive(value: GeneratePinDataInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.wrapped_key
 
         out["encryption_wrapped_key"] = (
-            capo_payment_cryptography_data.types.wrapped_key.redact_sensitive(
+            capo_payment_cryptography_data.types.wrapped_key._redact_sensitive(
                 value["encryption_wrapped_key"]
             )
         )

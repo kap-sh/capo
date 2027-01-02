@@ -40,19 +40,19 @@ class AnalysisRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisRecord:
+def _deserialize_json(data: dict) -> AnalysisRecord:
     out: AnalysisRecord = {}  # type: ignore[typeddict-item]
     if data.get("analysisType") is not None:
         import capo_guardduty.types.analysis_type
 
-        out["analysis_type"] = capo_guardduty.types.analysis_type.deserialize_json(
+        out["analysis_type"] = capo_guardduty.types.analysis_type._deserialize_json(
             data["analysisType"]
         )
     if data.get("threatAssessment") is not None:
         import capo_guardduty.types.investigation_threat_assessment
 
         out["threat_assessment"] = (
-            capo_guardduty.types.investigation_threat_assessment.deserialize_json(
+            capo_guardduty.types.investigation_threat_assessment._deserialize_json(
                 data["threatAssessment"]
             )
         )
@@ -60,27 +60,27 @@ def deserialize_json(data: dict) -> AnalysisRecord:
         import capo_guardduty.types.kubernetes_policy_violation
 
         out["kubernetes_policy_violation"] = (
-            capo_guardduty.types.kubernetes_policy_violation.deserialize_json(
+            capo_guardduty.types.kubernetes_policy_violation._deserialize_json(
                 data["kubernetesPolicyViolation"]
             )
         )
     if data.get("s3Analysis") is not None:
         import capo_guardduty.types.s3_analysis
 
-        out["s3_analysis"] = capo_guardduty.types.s3_analysis.deserialize_json(
+        out["s3_analysis"] = capo_guardduty.types.s3_analysis._deserialize_json(
             data["s3Analysis"]
         )
     if data.get("processes") is not None:
         import capo_guardduty.types.processes
 
-        out["processes"] = capo_guardduty.types.processes.deserialize_json(
+        out["processes"] = capo_guardduty.types.processes._deserialize_json(
             data["processes"]
         )
     if data.get("accountAnalysis") is not None:
         import capo_guardduty.types.investigation_account_analysis
 
         out["account_analysis"] = (
-            capo_guardduty.types.investigation_account_analysis.deserialize_json(
+            capo_guardduty.types.investigation_account_analysis._deserialize_json(
                 data["accountAnalysis"]
             )
         )
@@ -88,20 +88,20 @@ def deserialize_json(data: dict) -> AnalysisRecord:
         import capo_guardduty.types.investigation_indicators
 
         out["indicators"] = (
-            capo_guardduty.types.investigation_indicators.deserialize_json(
+            capo_guardduty.types.investigation_indicators._deserialize_json(
                 data["indicators"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AnalysisRecord) -> dict[str, Any]:
+def _redact_sensitive(value: AnalysisRecord) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "indicators" in value:
         import capo_guardduty.types.investigation_indicators
 
         out["indicators"] = (
-            capo_guardduty.types.investigation_indicators.redact_sensitive(
+            capo_guardduty.types.investigation_indicators._redact_sensitive(
                 value["indicators"]
             )
         )

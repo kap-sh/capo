@@ -26,14 +26,14 @@ UsageTarget: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UsageTarget:
+def _deserialize_aws_json_1_1(data: dict) -> UsageTarget:
     if data.get("Arn") is not None:
         return {"Arn": data["Arn"]}
     elif data.get("ResourceIdentifier") is not None:
         import capo_acm.types.resource_identifier
 
         return {
-            "ResourceIdentifier": capo_acm.types.resource_identifier.deserialize_aws_json_1_1(
+            "ResourceIdentifier": capo_acm.types.resource_identifier._deserialize_aws_json_1_1(
                 data["ResourceIdentifier"]
             )
         }

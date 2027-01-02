@@ -17,7 +17,7 @@ class GetGovCloudAccountInformationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetGovCloudAccountInformationResponse:
+def _deserialize_json(data: dict) -> GetGovCloudAccountInformationResponse:
     out: GetGovCloudAccountInformationResponse = {}  # type: ignore[typeddict-item]
     if data.get("GovCloudAccountId") is not None:
         out["gov_cloud_account_id"] = data["GovCloudAccountId"]

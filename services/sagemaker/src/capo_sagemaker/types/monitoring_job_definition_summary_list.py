@@ -11,7 +11,7 @@ MonitoringJobDefinitionSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MonitoringJobDefinitionSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> MonitoringJobDefinitionSummaryList:
     import capo_sagemaker.types.monitoring_job_definition_summary
 
     out: MonitoringJobDefinitionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MonitoringJobDefinitionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.monitoring_job_definition_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_job_definition_summary._deserialize_aws_json_1_1(
                 item
             )
         )

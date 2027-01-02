@@ -14,7 +14,7 @@ class CreateWhatIfAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateWhatIfAnalysisResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateWhatIfAnalysisResponse:
     out: CreateWhatIfAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("WhatIfAnalysisArn") is not None:
         out["what_if_analysis_arn"] = data["WhatIfAnalysisArn"]

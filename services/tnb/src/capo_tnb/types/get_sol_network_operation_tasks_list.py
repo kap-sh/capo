@@ -11,7 +11,7 @@ GetSolNetworkOperationTasksList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GetSolNetworkOperationTasksList:
+def _deserialize_json(data: list) -> GetSolNetworkOperationTasksList:
     import capo_tnb.types.get_sol_network_operation_task_details
 
     out: GetSolNetworkOperationTasksList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> GetSolNetworkOperationTasksList:
         if item is None:
             continue
         out.append(
-            capo_tnb.types.get_sol_network_operation_task_details.deserialize_json(item)
+            capo_tnb.types.get_sol_network_operation_task_details._deserialize_json(
+                item
+            )
         )
     return out

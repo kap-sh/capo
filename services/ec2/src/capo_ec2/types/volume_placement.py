@@ -19,7 +19,7 @@ class VolumePlacement(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: VolumePlacement, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -29,7 +29,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}PartitionNumber", str(value["partition_number"])))
 
 
-def deserialize_ec2_query(el: Element) -> VolumePlacement:
+def _deserialize_ec2_query(el: Element) -> VolumePlacement:
     out: VolumePlacement = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("GroupId")
     if child_group_id is not None:

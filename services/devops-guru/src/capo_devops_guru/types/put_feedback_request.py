@@ -16,12 +16,14 @@ class PutFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutFeedbackRequest) -> dict:
+def _serialize_json(value: PutFeedbackRequest) -> dict:
     out: dict = {}
     if "insight_feedback" in value:
         import capo_devops_guru.types.insight_feedback
 
-        out["InsightFeedback"] = capo_devops_guru.types.insight_feedback.serialize_json(
-            value["insight_feedback"]
+        out["InsightFeedback"] = (
+            capo_devops_guru.types.insight_feedback._serialize_json(
+                value["insight_feedback"]
+            )
         )
     return out

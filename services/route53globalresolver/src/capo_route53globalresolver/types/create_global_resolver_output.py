@@ -63,7 +63,7 @@ class CreateGlobalResolverOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateGlobalResolverOutput:
+def _deserialize_json(data: dict) -> CreateGlobalResolverOutput:
     out: CreateGlobalResolverOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> CreateGlobalResolverOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["created_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> CreateGlobalResolverOutput:
         import capo_route53globalresolver.types.global_resolver_ip_address_type
 
         out["ip_address_type"] = (
-            capo_route53globalresolver.types.global_resolver_ip_address_type.deserialize_json(
+            capo_route53globalresolver.types.global_resolver_ip_address_type._deserialize_json(
                 data["ipAddressType"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> CreateGlobalResolverOutput:
         import capo_route53globalresolver.types.public_ip_status
 
         out["public_ip_status"] = (
-            capo_route53globalresolver.types.public_ip_status.deserialize_json(
+            capo_route53globalresolver.types.public_ip_status._deserialize_json(
                 data["publicIpStatus"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> CreateGlobalResolverOutput:
         import capo_route53globalresolver.types.i_pv4_addresses
 
         out["ipv4_addresses"] = (
-            capo_route53globalresolver.types.i_pv4_addresses.deserialize_json(
+            capo_route53globalresolver.types.i_pv4_addresses._deserialize_json(
                 data["ipv4Addresses"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> CreateGlobalResolverOutput:
         import capo_route53globalresolver.types.i_pv6_addresses
 
         out["ipv6_addresses"] = (
-            capo_route53globalresolver.types.i_pv6_addresses.deserialize_json(
+            capo_route53globalresolver.types.i_pv6_addresses._deserialize_json(
                 data["ipv6Addresses"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> CreateGlobalResolverOutput:
     if data.get("regions") is not None:
         import capo_route53globalresolver.types.regions
 
-        out["regions"] = capo_route53globalresolver.types.regions.deserialize_json(
+        out["regions"] = capo_route53globalresolver.types.regions._deserialize_json(
             data["regions"]
         )
     else:
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> CreateGlobalResolverOutput:
         import capo_route53globalresolver.types.cr_resource_status
 
         out["status"] = (
-            capo_route53globalresolver.types.cr_resource_status.deserialize_json(
+            capo_route53globalresolver.types.cr_resource_status._deserialize_json(
                 data["status"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> CreateGlobalResolverOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["updated_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["updatedAt"]
             )
         )

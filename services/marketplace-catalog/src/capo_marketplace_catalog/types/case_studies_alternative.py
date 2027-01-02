@@ -17,12 +17,12 @@ class CaseStudiesAlternative(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CaseStudiesAlternative:
+def _deserialize_json(data: dict) -> CaseStudiesAlternative:
     out: CaseStudiesAlternative = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         import capo_marketplace_catalog.types.case_study_list
 
-        out["value"] = capo_marketplace_catalog.types.case_study_list.deserialize_json(
+        out["value"] = capo_marketplace_catalog.types.case_study_list._deserialize_json(
             data["Value"]
         )
     else:

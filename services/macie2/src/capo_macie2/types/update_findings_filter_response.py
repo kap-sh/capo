@@ -16,7 +16,7 @@ class UpdateFindingsFilterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateFindingsFilterResponse:
+def _deserialize_json(data: dict) -> UpdateFindingsFilterResponse:
     out: UpdateFindingsFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

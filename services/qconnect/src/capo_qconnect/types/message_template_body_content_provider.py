@@ -21,7 +21,7 @@ MessageTemplateBodyContentProvider: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateBodyContentProvider) -> dict:
+def _serialize_json(value: MessageTemplateBodyContentProvider) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MessageTemplateBodyContentProvider: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -34,7 +34,7 @@ def serialize_json(value: MessageTemplateBodyContentProvider) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> MessageTemplateBodyContentProvider:
+def _deserialize_json(data: dict) -> MessageTemplateBodyContentProvider:
     if data.get("content") is not None:
         return {"content": data["content"]}
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> MessageTemplateBodyContentProvider:
         )
 
 
-def redact_sensitive(value: MessageTemplateBodyContentProvider) -> dict[str, Any]:
+def _redact_sensitive(value: MessageTemplateBodyContentProvider) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

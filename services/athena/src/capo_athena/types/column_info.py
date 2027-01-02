@@ -35,7 +35,7 @@ class ColumnInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ColumnInfo:
+def _deserialize_json(data: dict) -> ColumnInfo:
     out: ColumnInfo = {}  # type: ignore[typeddict-item]
     if data.get("CatalogName") is not None:
         out["catalog_name"] = data["CatalogName"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ColumnInfo:
     if data.get("Nullable") is not None:
         import capo_athena.types.column_nullable
 
-        out["nullable"] = capo_athena.types.column_nullable.deserialize_json(
+        out["nullable"] = capo_athena.types.column_nullable._deserialize_json(
             data["Nullable"]
         )
     if data.get("CaseSensitive") is not None:

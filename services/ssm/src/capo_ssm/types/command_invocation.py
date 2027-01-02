@@ -66,7 +66,7 @@ class CommandInvocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CommandInvocation:
+def _deserialize_aws_json_1_1(data: dict) -> CommandInvocation:
     out: CommandInvocation = {}  # type: ignore[typeddict-item]
     if data.get("CommandId") is not None:
         out["command_id"] = data["CommandId"]
@@ -83,14 +83,14 @@ def deserialize_aws_json_1_1(data: dict) -> CommandInvocation:
     if data.get("RequestedDateTime") is not None:
         import capo_ssm.types.date_time
 
-        out["requested_date_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["requested_date_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["RequestedDateTime"]
         )
     if data.get("Status") is not None:
         import capo_ssm.types.command_invocation_status
 
         out["status"] = (
-            capo_ssm.types.command_invocation_status.deserialize_aws_json_1_1(
+            capo_ssm.types.command_invocation_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> CommandInvocation:
         import capo_ssm.types.command_plugin_list
 
         out["command_plugins"] = (
-            capo_ssm.types.command_plugin_list.deserialize_aws_json_1_1(
+            capo_ssm.types.command_plugin_list._deserialize_aws_json_1_1(
                 data["CommandPlugins"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> CommandInvocation:
         import capo_ssm.types.notification_config
 
         out["notification_config"] = (
-            capo_ssm.types.notification_config.deserialize_aws_json_1_1(
+            capo_ssm.types.notification_config._deserialize_aws_json_1_1(
                 data["NotificationConfig"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> CommandInvocation:
         import capo_ssm.types.cloud_watch_output_config
 
         out["cloud_watch_output_config"] = (
-            capo_ssm.types.cloud_watch_output_config.deserialize_aws_json_1_1(
+            capo_ssm.types.cloud_watch_output_config._deserialize_aws_json_1_1(
                 data["CloudWatchOutputConfig"]
             )
         )

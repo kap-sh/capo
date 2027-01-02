@@ -18,7 +18,7 @@ class GetHostedZoneChangeBatchRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: GetHostedZoneChangeBatchRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)

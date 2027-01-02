@@ -31,14 +31,14 @@ class UpdateConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateConfigurationResponse:
     out: UpdateConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("created") is not None:
         import capo_mq.types.__timestamp_iso8601
 
-        out["created"] = capo_mq.types.__timestamp_iso8601.deserialize_json(
+        out["created"] = capo_mq.types.__timestamp_iso8601._deserialize_json(
             data["created"]
         )
     if data.get("id") is not None:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> UpdateConfigurationResponse:
     if data.get("latestRevision") is not None:
         import capo_mq.types.configuration_revision
 
-        out["latest_revision"] = capo_mq.types.configuration_revision.deserialize_json(
+        out["latest_revision"] = capo_mq.types.configuration_revision._deserialize_json(
             data["latestRevision"]
         )
     if data.get("name") is not None:
@@ -54,7 +54,9 @@ def deserialize_json(data: dict) -> UpdateConfigurationResponse:
     if data.get("warnings") is not None:
         import capo_mq.types.__list_of_sanitization_warning
 
-        out["warnings"] = capo_mq.types.__list_of_sanitization_warning.deserialize_json(
-            data["warnings"]
+        out["warnings"] = (
+            capo_mq.types.__list_of_sanitization_warning._deserialize_json(
+                data["warnings"]
+            )
         )
     return out

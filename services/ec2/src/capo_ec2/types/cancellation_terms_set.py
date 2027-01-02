@@ -13,19 +13,19 @@ CancellationTermsSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CancellationTermsSet:
+def _deserialize_ec2_query(el: Element) -> CancellationTermsSet:
     import capo_ec2.types.cancellation_terms
 
     out: CancellationTermsSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.cancellation_terms.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.cancellation_terms._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> CancellationTermsSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> CancellationTermsSet:
     import capo_ec2.types.cancellation_terms
 
     out: CancellationTermsSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.cancellation_terms.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.cancellation_terms._deserialize_ec2_query(child))
     return out

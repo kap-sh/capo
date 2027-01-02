@@ -82,7 +82,7 @@ class LayerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateLayer")
         )
         input_: capo_lambda.types.create_layer_request.CreateLayerRequest = {
@@ -132,7 +132,7 @@ class LayerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLayer")
         )
         input_: capo_lambda.types.get_layer_request.GetLayerRequest = {
@@ -183,7 +183,7 @@ class LayerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLayer")
         )
         input_: capo_lambda.types.update_layer_request.UpdateLayerRequest = {
@@ -234,7 +234,7 @@ class LayerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLayer")
         )
         input_: capo_lambda.types.delete_layer_request.DeleteLayerRequest = {
@@ -301,7 +301,7 @@ class LayerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLayers")
         )
         input_: capo_lambda.types.list_layers_request.ListLayersRequest = {}
@@ -367,7 +367,7 @@ class AsyncLayerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateLayer")
         )
         input_: capo_lambda.types.create_layer_request.CreateLayerRequest = {
@@ -420,7 +420,7 @@ class AsyncLayerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLayer")
         )
         input_: capo_lambda.types.get_layer_request.GetLayerRequest = {
@@ -472,7 +472,7 @@ class AsyncLayerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateLayer")
         )
         input_: capo_lambda.types.update_layer_request.UpdateLayerRequest = {
@@ -524,7 +524,7 @@ class AsyncLayerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLayer")
         )
         input_: capo_lambda.types.delete_layer_request.DeleteLayerRequest = {
@@ -592,7 +592,7 @@ class AsyncLayerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLayers")
         )
         input_: capo_lambda.types.list_layers_request.ListLayersRequest = {}

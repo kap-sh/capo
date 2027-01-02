@@ -14,23 +14,23 @@ class LogDeliveryParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogDeliveryParameters) -> dict:
+def _serialize_json(value: LogDeliveryParameters) -> dict:
     out: dict = {}
     if "log_types" in value:
         import capo_observabilityadmin.types.log_types
 
-        out["LogTypes"] = capo_observabilityadmin.types.log_types.serialize_json(
+        out["LogTypes"] = capo_observabilityadmin.types.log_types._serialize_json(
             value["log_types"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LogDeliveryParameters:
+def _deserialize_json(data: dict) -> LogDeliveryParameters:
     out: LogDeliveryParameters = {}  # type: ignore[typeddict-item]
     if data.get("LogTypes") is not None:
         import capo_observabilityadmin.types.log_types
 
-        out["log_types"] = capo_observabilityadmin.types.log_types.deserialize_json(
+        out["log_types"] = capo_observabilityadmin.types.log_types._deserialize_json(
             data["LogTypes"]
         )
     return out

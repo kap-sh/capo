@@ -26,7 +26,7 @@ class GetCanaryRunsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCanaryRunsRequest) -> dict:
+def _serialize_json(value: GetCanaryRunsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -37,7 +37,7 @@ def serialize_json(value: GetCanaryRunsRequest) -> dict:
     if "run_type" in value:
         import capo_synthetics.types.run_type
 
-        out["RunType"] = capo_synthetics.types.run_type.serialize_json(
+        out["RunType"] = capo_synthetics.types.run_type._serialize_json(
             value["run_type"]
         )
     return out

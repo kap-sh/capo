@@ -14,12 +14,12 @@ class UpdatePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdatePolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdatePolicyResponse:
     out: UpdatePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         import capo_organizations.types.policy
 
-        out["policy"] = capo_organizations.types.policy.deserialize_aws_json_1_1(
+        out["policy"] = capo_organizations.types.policy._deserialize_aws_json_1_1(
             data["Policy"]
         )
     return out

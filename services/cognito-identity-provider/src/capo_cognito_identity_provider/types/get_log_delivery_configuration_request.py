@@ -16,7 +16,7 @@ class GetLogDeliveryConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLogDeliveryConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLogDeliveryConfigurationRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     return out

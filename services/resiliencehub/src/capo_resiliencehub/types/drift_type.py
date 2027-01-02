@@ -9,5 +9,5 @@ DriftType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DriftType:
+def _deserialize_json(data: str) -> DriftType:
     return cast(DriftType, data)

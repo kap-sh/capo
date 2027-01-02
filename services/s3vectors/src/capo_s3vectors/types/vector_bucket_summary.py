@@ -21,7 +21,7 @@ class VectorBucketSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VectorBucketSummary:
+def _deserialize_json(data: dict) -> VectorBucketSummary:
     out: VectorBucketSummary = {}  # type: ignore[typeddict-item]
     if data.get("vectorBucketName") is not None:
         out["vector_bucket_name"] = data["vectorBucketName"]
@@ -34,8 +34,10 @@ def deserialize_json(data: dict) -> VectorBucketSummary:
     if data.get("creationTime") is not None:
         import capo_s3vectors.types._prelude.timestamp
 
-        out["creation_time"] = capo_s3vectors.types._prelude.timestamp.deserialize_json(
-            data["creationTime"]
+        out["creation_time"] = (
+            capo_s3vectors.types._prelude.timestamp._deserialize_json(
+                data["creationTime"]
+            )
         )
     else:
         import datetime

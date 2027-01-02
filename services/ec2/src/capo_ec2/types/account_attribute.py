@@ -21,7 +21,7 @@ class AccountAttribute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AccountAttribute:
+def _deserialize_ec2_query(el: Element) -> AccountAttribute:
     out: AccountAttribute = {}  # type: ignore[typeddict-item]
     child_attribute_name = el.find("attributeName")
     if child_attribute_name is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> AccountAttribute:
         import capo_ec2.types.account_attribute_value_list
 
         out["attribute_values"] = (
-            capo_ec2.types.account_attribute_value_list.deserialize_ec2_query(
+            capo_ec2.types.account_attribute_value_list._deserialize_ec2_query(
                 child_attribute_values
             )
         )

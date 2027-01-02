@@ -10,9 +10,9 @@ AmazonPayEnvironmentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonPayEnvironmentType) -> str:
+def _serialize_json(value: AmazonPayEnvironmentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AmazonPayEnvironmentType:
+def _deserialize_json(data: str) -> AmazonPayEnvironmentType:
     return cast(AmazonPayEnvironmentType, data)

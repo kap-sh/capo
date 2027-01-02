@@ -28,12 +28,12 @@ SendMessageContentBlockDelta: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendMessageContentBlockDelta:
+def _deserialize_json(data: dict) -> SendMessageContentBlockDelta:
     if data.get("textDelta") is not None:
         import capo_devops_agent.types.send_message_text_delta
 
         return {
-            "textDelta": capo_devops_agent.types.send_message_text_delta.deserialize_json(
+            "textDelta": capo_devops_agent.types.send_message_text_delta._deserialize_json(
                 data["textDelta"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> SendMessageContentBlockDelta:
         import capo_devops_agent.types.send_message_json_delta
 
         return {
-            "jsonDelta": capo_devops_agent.types.send_message_json_delta.deserialize_json(
+            "jsonDelta": capo_devops_agent.types.send_message_json_delta._deserialize_json(
                 data["jsonDelta"]
             )
         }

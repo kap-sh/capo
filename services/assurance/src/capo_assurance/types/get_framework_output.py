@@ -16,12 +16,12 @@ class GetFrameworkOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetFrameworkOutput:
+def _deserialize_cbor(data: dict) -> GetFrameworkOutput:
     out: GetFrameworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("framework") is not None:
         import capo_assurance.types.framework
 
-        out["framework"] = capo_assurance.types.framework.deserialize_cbor(
+        out["framework"] = capo_assurance.types.framework._deserialize_cbor(
             data["framework"]
         )
     else:

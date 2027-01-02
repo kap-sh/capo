@@ -26,7 +26,7 @@ class ServiceLifecycle(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceLifecycle:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceLifecycle:
     out: ServiceLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         out["service"] = data["service"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceLifecycle:
         import capo_health.types.lifecycle_event_list
 
         out["lifecycle_events"] = (
-            capo_health.types.lifecycle_event_list.deserialize_aws_json_1_1(
+            capo_health.types.lifecycle_event_list._deserialize_aws_json_1_1(
                 data["lifecycleEvents"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceLifecycle:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ServiceLifecycle:
+def _deserialize_cbor(data: dict) -> ServiceLifecycle:
     out: ServiceLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         out["service"] = data["service"]
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> ServiceLifecycle:
         import capo_health.types.lifecycle_event_list
 
         out["lifecycle_events"] = (
-            capo_health.types.lifecycle_event_list.deserialize_cbor(
+            capo_health.types.lifecycle_event_list._deserialize_cbor(
                 data["lifecycleEvents"]
             )
         )

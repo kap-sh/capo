@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidNextTokenException":
-            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotSupportedException":
-            raise capo_codedeploy.errors.operation_not_supported_exception.OperationNotSupportedException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.operation_not_supported_exception.OperationNotSupportedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceValidationException":
-            raise capo_codedeploy.errors.resource_validation_exception.ResourceValidationException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.resource_validation_exception.ResourceValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput:
-    out: capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput = capo_codedeploy.types.list_git_hub_account_token_names_output.deserialize_aws_json_1_1(
+    out: capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput = capo_codedeploy.types.list_git_hub_account_token_names_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -59,7 +59,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput:
-    out: capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput = capo_codedeploy.types.list_git_hub_account_token_names_output.deserialize_aws_json_1_1(
+    out: capo_codedeploy.types.list_git_hub_account_token_names_output.ListGitHubAccountTokenNamesOutput = capo_codedeploy.types.list_git_hub_account_token_names_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.ListGitHubAccountTokenNames"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.list_git_hub_account_token_names_input.serialize_aws_json_1_1(
+        capo_codedeploy.types.list_git_hub_account_token_names_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

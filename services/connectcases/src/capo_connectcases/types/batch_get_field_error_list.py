@@ -11,12 +11,12 @@ BatchGetFieldErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetFieldErrorList:
+def _deserialize_json(data: list) -> BatchGetFieldErrorList:
     import capo_connectcases.types.field_error
 
     out: BatchGetFieldErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connectcases.types.field_error.deserialize_json(item))
+        out.append(capo_connectcases.types.field_error._deserialize_json(item))
     return out

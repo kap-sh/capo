@@ -10,9 +10,9 @@ RollbackOnDisable: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RollbackOnDisable) -> str:
+def _serialize_json(value: RollbackOnDisable) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RollbackOnDisable:
+def _deserialize_json(data: str) -> RollbackOnDisable:
     return cast(RollbackOnDisable, data)

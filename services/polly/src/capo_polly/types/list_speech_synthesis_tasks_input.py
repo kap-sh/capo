@@ -20,6 +20,6 @@ class ListSpeechSynthesisTasksInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSpeechSynthesisTasksInput) -> dict:
+def _serialize_json(value: ListSpeechSynthesisTasksInput) -> dict:
     out: dict = {}
     return out

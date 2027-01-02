@@ -60,7 +60,7 @@ class EndpointGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EndpointGroup:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointGroup:
     out: EndpointGroup = {}  # type: ignore[typeddict-item]
     if data.get("EndpointGroupArn") is not None:
         out["endpoint_group_arn"] = data["EndpointGroupArn"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointGroup:
         import capo_global_accelerator.types.endpoint_descriptions
 
         out["endpoint_descriptions"] = (
-            capo_global_accelerator.types.endpoint_descriptions.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.endpoint_descriptions._deserialize_aws_json_1_1(
                 data["EndpointDescriptions"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointGroup:
         import capo_global_accelerator.types.health_check_protocol
 
         out["health_check_protocol"] = (
-            capo_global_accelerator.types.health_check_protocol.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.health_check_protocol._deserialize_aws_json_1_1(
                 data["HealthCheckProtocol"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointGroup:
         import capo_global_accelerator.types.port_overrides
 
         out["port_overrides"] = (
-            capo_global_accelerator.types.port_overrides.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.port_overrides._deserialize_aws_json_1_1(
                 data["PortOverrides"]
             )
         )

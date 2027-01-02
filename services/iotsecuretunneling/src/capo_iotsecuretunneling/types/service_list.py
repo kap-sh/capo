@@ -9,9 +9,9 @@ ServiceList: TypeAlias = list["capo_iotsecuretunneling.types.service.Service"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceList) -> list:
+def _serialize_aws_json_1_1(value: ServiceList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ServiceList:
+def _deserialize_aws_json_1_1(data: list) -> ServiceList:
     return [item for item in data if item is not None]

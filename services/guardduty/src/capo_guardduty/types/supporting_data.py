@@ -40,18 +40,18 @@ SupportingData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SupportingData:
+def _deserialize_json(data: dict) -> SupportingData:
     if data.get("fetch") is not None:
         import capo_guardduty.types.fetch_record
 
         return {
-            "Fetch": capo_guardduty.types.fetch_record.deserialize_json(data["fetch"])
+            "Fetch": capo_guardduty.types.fetch_record._deserialize_json(data["fetch"])
         }
     elif data.get("analysis") is not None:
         import capo_guardduty.types.analysis_record
 
         return {
-            "Analysis": capo_guardduty.types.analysis_record.deserialize_json(
+            "Analysis": capo_guardduty.types.analysis_record._deserialize_json(
                 data["analysis"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> SupportingData:
         import capo_guardduty.types.observation_record
 
         return {
-            "Observation": capo_guardduty.types.observation_record.deserialize_json(
+            "Observation": capo_guardduty.types.observation_record._deserialize_json(
                 data["observation"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> SupportingData:
         import capo_guardduty.types.metadata_record
 
         return {
-            "Metadata": capo_guardduty.types.metadata_record.deserialize_json(
+            "Metadata": capo_guardduty.types.metadata_record._deserialize_json(
                 data["metadata"]
             )
         }
@@ -80,24 +80,24 @@ def deserialize_json(data: dict) -> SupportingData:
         raise DeserializationError("SupportingData: no recognized variant key")
 
 
-def redact_sensitive(value: SupportingData) -> dict[str, Any]:
+def _redact_sensitive(value: SupportingData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "Fetch" in value:
         import capo_guardduty.types.fetch_record
 
-        out["Fetch"] = capo_guardduty.types.fetch_record.redact_sensitive(
+        out["Fetch"] = capo_guardduty.types.fetch_record._redact_sensitive(
             value["Fetch"]
         )
     if "Analysis" in value:
         import capo_guardduty.types.analysis_record
 
-        out["Analysis"] = capo_guardduty.types.analysis_record.redact_sensitive(
+        out["Analysis"] = capo_guardduty.types.analysis_record._redact_sensitive(
             value["Analysis"]
         )
     if "Observation" in value:
         import capo_guardduty.types.observation_record
 
-        out["Observation"] = capo_guardduty.types.observation_record.redact_sensitive(
+        out["Observation"] = capo_guardduty.types.observation_record._redact_sensitive(
             value["Observation"]
         )
     return out

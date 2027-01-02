@@ -100,13 +100,13 @@ class DataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
     out: dict = {}
     if "s3_configuration" in value:
         import capo_kendra.types.s3_data_source_configuration
 
         out["S3Configuration"] = (
-            capo_kendra.types.s3_data_source_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.s3_data_source_configuration._serialize_aws_json_1_1(
                 value["s3_configuration"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.share_point_configuration
 
         out["SharePointConfiguration"] = (
-            capo_kendra.types.share_point_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.share_point_configuration._serialize_aws_json_1_1(
                 value["share_point_configuration"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.database_configuration
 
         out["DatabaseConfiguration"] = (
-            capo_kendra.types.database_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.database_configuration._serialize_aws_json_1_1(
                 value["database_configuration"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.salesforce_configuration
 
         out["SalesforceConfiguration"] = (
-            capo_kendra.types.salesforce_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_configuration._serialize_aws_json_1_1(
                 value["salesforce_configuration"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.one_drive_configuration
 
         out["OneDriveConfiguration"] = (
-            capo_kendra.types.one_drive_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.one_drive_configuration._serialize_aws_json_1_1(
                 value["one_drive_configuration"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.service_now_configuration
 
         out["ServiceNowConfiguration"] = (
-            capo_kendra.types.service_now_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.service_now_configuration._serialize_aws_json_1_1(
                 value["service_now_configuration"]
             )
         )
@@ -154,7 +154,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.confluence_configuration
 
         out["ConfluenceConfiguration"] = (
-            capo_kendra.types.confluence_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_configuration._serialize_aws_json_1_1(
                 value["confluence_configuration"]
             )
         )
@@ -162,7 +162,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.google_drive_configuration
 
         out["GoogleDriveConfiguration"] = (
-            capo_kendra.types.google_drive_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.google_drive_configuration._serialize_aws_json_1_1(
                 value["google_drive_configuration"]
             )
         )
@@ -170,7 +170,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.web_crawler_configuration
 
         out["WebCrawlerConfiguration"] = (
-            capo_kendra.types.web_crawler_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.web_crawler_configuration._serialize_aws_json_1_1(
                 value["web_crawler_configuration"]
             )
         )
@@ -178,7 +178,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.work_docs_configuration
 
         out["WorkDocsConfiguration"] = (
-            capo_kendra.types.work_docs_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.work_docs_configuration._serialize_aws_json_1_1(
                 value["work_docs_configuration"]
             )
         )
@@ -186,7 +186,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.fsx_configuration
 
         out["FsxConfiguration"] = (
-            capo_kendra.types.fsx_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.fsx_configuration._serialize_aws_json_1_1(
                 value["fsx_configuration"]
             )
         )
@@ -194,7 +194,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.slack_configuration
 
         out["SlackConfiguration"] = (
-            capo_kendra.types.slack_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.slack_configuration._serialize_aws_json_1_1(
                 value["slack_configuration"]
             )
         )
@@ -202,7 +202,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.box_configuration
 
         out["BoxConfiguration"] = (
-            capo_kendra.types.box_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.box_configuration._serialize_aws_json_1_1(
                 value["box_configuration"]
             )
         )
@@ -210,7 +210,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.quip_configuration
 
         out["QuipConfiguration"] = (
-            capo_kendra.types.quip_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.quip_configuration._serialize_aws_json_1_1(
                 value["quip_configuration"]
             )
         )
@@ -218,7 +218,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.jira_configuration
 
         out["JiraConfiguration"] = (
-            capo_kendra.types.jira_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.jira_configuration._serialize_aws_json_1_1(
                 value["jira_configuration"]
             )
         )
@@ -226,7 +226,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.git_hub_configuration
 
         out["GitHubConfiguration"] = (
-            capo_kendra.types.git_hub_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.git_hub_configuration._serialize_aws_json_1_1(
                 value["git_hub_configuration"]
             )
         )
@@ -234,7 +234,7 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.alfresco_configuration
 
         out["AlfrescoConfiguration"] = (
-            capo_kendra.types.alfresco_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.alfresco_configuration._serialize_aws_json_1_1(
                 value["alfresco_configuration"]
             )
         )
@@ -242,20 +242,20 @@ def serialize_aws_json_1_1(value: DataSourceConfiguration) -> dict:
         import capo_kendra.types.template_configuration
 
         out["TemplateConfiguration"] = (
-            capo_kendra.types.template_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.template_configuration._serialize_aws_json_1_1(
                 value["template_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
     out: DataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3Configuration") is not None:
         import capo_kendra.types.s3_data_source_configuration
 
         out["s3_configuration"] = (
-            capo_kendra.types.s3_data_source_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.s3_data_source_configuration._deserialize_aws_json_1_1(
                 data["S3Configuration"]
             )
         )
@@ -263,7 +263,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.share_point_configuration
 
         out["share_point_configuration"] = (
-            capo_kendra.types.share_point_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.share_point_configuration._deserialize_aws_json_1_1(
                 data["SharePointConfiguration"]
             )
         )
@@ -271,7 +271,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.database_configuration
 
         out["database_configuration"] = (
-            capo_kendra.types.database_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.database_configuration._deserialize_aws_json_1_1(
                 data["DatabaseConfiguration"]
             )
         )
@@ -279,7 +279,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.salesforce_configuration
 
         out["salesforce_configuration"] = (
-            capo_kendra.types.salesforce_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_configuration._deserialize_aws_json_1_1(
                 data["SalesforceConfiguration"]
             )
         )
@@ -287,7 +287,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.one_drive_configuration
 
         out["one_drive_configuration"] = (
-            capo_kendra.types.one_drive_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.one_drive_configuration._deserialize_aws_json_1_1(
                 data["OneDriveConfiguration"]
             )
         )
@@ -295,7 +295,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.service_now_configuration
 
         out["service_now_configuration"] = (
-            capo_kendra.types.service_now_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.service_now_configuration._deserialize_aws_json_1_1(
                 data["ServiceNowConfiguration"]
             )
         )
@@ -303,7 +303,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.confluence_configuration
 
         out["confluence_configuration"] = (
-            capo_kendra.types.confluence_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_configuration._deserialize_aws_json_1_1(
                 data["ConfluenceConfiguration"]
             )
         )
@@ -311,7 +311,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.google_drive_configuration
 
         out["google_drive_configuration"] = (
-            capo_kendra.types.google_drive_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.google_drive_configuration._deserialize_aws_json_1_1(
                 data["GoogleDriveConfiguration"]
             )
         )
@@ -319,7 +319,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.web_crawler_configuration
 
         out["web_crawler_configuration"] = (
-            capo_kendra.types.web_crawler_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.web_crawler_configuration._deserialize_aws_json_1_1(
                 data["WebCrawlerConfiguration"]
             )
         )
@@ -327,7 +327,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.work_docs_configuration
 
         out["work_docs_configuration"] = (
-            capo_kendra.types.work_docs_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.work_docs_configuration._deserialize_aws_json_1_1(
                 data["WorkDocsConfiguration"]
             )
         )
@@ -335,7 +335,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.fsx_configuration
 
         out["fsx_configuration"] = (
-            capo_kendra.types.fsx_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.fsx_configuration._deserialize_aws_json_1_1(
                 data["FsxConfiguration"]
             )
         )
@@ -343,7 +343,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.slack_configuration
 
         out["slack_configuration"] = (
-            capo_kendra.types.slack_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.slack_configuration._deserialize_aws_json_1_1(
                 data["SlackConfiguration"]
             )
         )
@@ -351,7 +351,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.box_configuration
 
         out["box_configuration"] = (
-            capo_kendra.types.box_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.box_configuration._deserialize_aws_json_1_1(
                 data["BoxConfiguration"]
             )
         )
@@ -359,7 +359,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.quip_configuration
 
         out["quip_configuration"] = (
-            capo_kendra.types.quip_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.quip_configuration._deserialize_aws_json_1_1(
                 data["QuipConfiguration"]
             )
         )
@@ -367,7 +367,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.jira_configuration
 
         out["jira_configuration"] = (
-            capo_kendra.types.jira_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.jira_configuration._deserialize_aws_json_1_1(
                 data["JiraConfiguration"]
             )
         )
@@ -375,7 +375,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.git_hub_configuration
 
         out["git_hub_configuration"] = (
-            capo_kendra.types.git_hub_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.git_hub_configuration._deserialize_aws_json_1_1(
                 data["GitHubConfiguration"]
             )
         )
@@ -383,7 +383,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.alfresco_configuration
 
         out["alfresco_configuration"] = (
-            capo_kendra.types.alfresco_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.alfresco_configuration._deserialize_aws_json_1_1(
                 data["AlfrescoConfiguration"]
             )
         )
@@ -391,7 +391,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceConfiguration:
         import capo_kendra.types.template_configuration
 
         out["template_configuration"] = (
-            capo_kendra.types.template_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.template_configuration._deserialize_aws_json_1_1(
                 data["TemplateConfiguration"]
             )
         )

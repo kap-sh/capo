@@ -14,12 +14,12 @@ class UnusedIamUserPasswordDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnusedIamUserPasswordDetails:
+def _deserialize_json(data: dict) -> UnusedIamUserPasswordDetails:
     out: UnusedIamUserPasswordDetails = {}  # type: ignore[typeddict-item]
     if data.get("lastAccessed") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["last_accessed"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["last_accessed"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["lastAccessed"]
         )
     return out

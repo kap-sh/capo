@@ -22,7 +22,7 @@ class GetObjectTypeAttributeStatisticsPercentiles(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetObjectTypeAttributeStatisticsPercentiles:
+def _deserialize_json(data: dict) -> GetObjectTypeAttributeStatisticsPercentiles:
     out: GetObjectTypeAttributeStatisticsPercentiles = {}  # type: ignore[typeddict-item]
     if data.get("P5") is not None:
         out["p5"] = float(data["P5"])

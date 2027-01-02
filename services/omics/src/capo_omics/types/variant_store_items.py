@@ -11,12 +11,12 @@ VariantStoreItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VariantStoreItems:
+def _deserialize_json(data: list) -> VariantStoreItems:
     import capo_omics.types.variant_store_item
 
     out: VariantStoreItems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.variant_store_item.deserialize_json(item))
+        out.append(capo_omics.types.variant_store_item._deserialize_json(item))
     return out

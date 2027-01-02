@@ -36,6 +36,6 @@ class ListMetricValuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMetricValuesRequest) -> dict:
+def _serialize_json(value: ListMetricValuesRequest) -> dict:
     out: dict = {}
     return out

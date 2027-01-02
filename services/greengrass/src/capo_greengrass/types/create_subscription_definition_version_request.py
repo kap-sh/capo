@@ -21,13 +21,13 @@ class CreateSubscriptionDefinitionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriptionDefinitionVersionRequest) -> dict:
+def _serialize_json(value: CreateSubscriptionDefinitionVersionRequest) -> dict:
     out: dict = {}
     if "subscriptions" in value:
         import capo_greengrass.types.__list_of_subscription
 
         out["Subscriptions"] = (
-            capo_greengrass.types.__list_of_subscription.serialize_json(
+            capo_greengrass.types.__list_of_subscription._serialize_json(
                 value["subscriptions"]
             )
         )

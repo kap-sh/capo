@@ -17,11 +17,11 @@ class PutLifecycleConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutLifecycleConfigurationRequest) -> dict:
+def _serialize_json(value: PutLifecycleConfigurationRequest) -> dict:
     out: dict = {}
     import capo_efs.types.lifecycle_policies
 
-    out["LifecyclePolicies"] = capo_efs.types.lifecycle_policies.serialize_json(
+    out["LifecyclePolicies"] = capo_efs.types.lifecycle_policies._serialize_json(
         value["lifecycle_policies"]
     )
     return out

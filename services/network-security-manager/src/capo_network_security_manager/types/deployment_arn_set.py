@@ -9,5 +9,5 @@ DeploymentArnSet: TypeAlias = list["capo_network_security_manager.types.arn.Arn"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeploymentArnSet:
+def _deserialize_json(data: list) -> DeploymentArnSet:
     return [item for item in data if item is not None]

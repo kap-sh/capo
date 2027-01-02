@@ -9,12 +9,12 @@ ControlSets: TypeAlias = list["capo_auditmanager.types.control_set.ControlSet"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ControlSets:
+def _deserialize_json(data: list) -> ControlSets:
     import capo_auditmanager.types.control_set
 
     out: ControlSets = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_auditmanager.types.control_set.deserialize_json(item))
+        out.append(capo_auditmanager.types.control_set._deserialize_json(item))
     return out

@@ -14,14 +14,14 @@ class VolumeConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VolumeConfig) -> dict:
+def _serialize_aws_json_1_1(value: VolumeConfig) -> dict:
     out: dict = {}
     if "volume_size_in_gb" in value:
         out["VolumeSizeInGb"] = value["volume_size_in_gb"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VolumeConfig:
+def _deserialize_aws_json_1_1(data: dict) -> VolumeConfig:
     out: VolumeConfig = {}  # type: ignore[typeddict-item]
     if data.get("VolumeSizeInGb") is not None:
         out["volume_size_in_gb"] = data["VolumeSizeInGb"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> VolumeConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VolumeConfig) -> dict:
+def _serialize_cbor(value: VolumeConfig) -> dict:
     out: dict = {}
     if "volume_size_in_gb" in value:
         out["VolumeSizeInGb"] = value["volume_size_in_gb"]
     return out
 
 
-def deserialize_cbor(data: dict) -> VolumeConfig:
+def _deserialize_cbor(data: dict) -> VolumeConfig:
     out: VolumeConfig = {}  # type: ignore[typeddict-item]
     if data.get("VolumeSizeInGb") is not None:
         out["volume_size_in_gb"] = data["VolumeSizeInGb"]

@@ -22,13 +22,13 @@ TimeFilter = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeFilter) -> dict:
+def _serialize_json(value: TimeFilter) -> dict:
     out: dict = {}
     if "from" in value:
         import capo_managedblockchain_query.types.blockchain_instant
 
         out["from"] = (
-            capo_managedblockchain_query.types.blockchain_instant.serialize_json(
+            capo_managedblockchain_query.types.blockchain_instant._serialize_json(
                 value["from"]
             )
         )
@@ -36,7 +36,7 @@ def serialize_json(value: TimeFilter) -> dict:
         import capo_managedblockchain_query.types.blockchain_instant
 
         out["to"] = (
-            capo_managedblockchain_query.types.blockchain_instant.serialize_json(
+            capo_managedblockchain_query.types.blockchain_instant._serialize_json(
                 value["to"]
             )
         )

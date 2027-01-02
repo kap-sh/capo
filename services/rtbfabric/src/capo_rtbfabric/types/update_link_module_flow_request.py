@@ -22,12 +22,12 @@ class UpdateLinkModuleFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLinkModuleFlowRequest) -> dict:
+def _serialize_json(value: UpdateLinkModuleFlowRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     import capo_rtbfabric.types.module_configuration_list
 
-    out["modules"] = capo_rtbfabric.types.module_configuration_list.serialize_json(
+    out["modules"] = capo_rtbfabric.types.module_configuration_list._serialize_json(
         value["modules"]
     )
     return out

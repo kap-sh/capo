@@ -11,7 +11,7 @@ LinkList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LinkList:
+def _deserialize_json(data: list) -> LinkList:
     import capo_rtbfabric.types.list_links_response_structure
 
     out: LinkList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> LinkList:
         if item is None:
             continue
         out.append(
-            capo_rtbfabric.types.list_links_response_structure.deserialize_json(item)
+            capo_rtbfabric.types.list_links_response_structure._deserialize_json(item)
         )
     return out

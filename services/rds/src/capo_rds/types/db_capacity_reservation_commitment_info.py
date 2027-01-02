@@ -21,7 +21,7 @@ class DBCapacityReservationCommitmentInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBCapacityReservationCommitmentInfo:
+def _deserialize_query(el: Element) -> DBCapacityReservationCommitmentInfo:
     out: DBCapacityReservationCommitmentInfo = {}  # type: ignore[typeddict-item]
     child_committed_capacity_per_availability_zone = el.find(
         "CommittedCapacityPerAvailabilityZone"
@@ -34,7 +34,7 @@ def deserialize_query(el: Element) -> DBCapacityReservationCommitmentInfo:
     if child_commitment_end_date is not None:
         import capo_rds.types.t_stamp
 
-        out["commitment_end_date"] = capo_rds.types.t_stamp.deserialize_query(
+        out["commitment_end_date"] = capo_rds.types.t_stamp._deserialize_query(
             child_commitment_end_date
         )
     return out

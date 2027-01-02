@@ -16,12 +16,12 @@ class DescribeEvaluationFormResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeEvaluationFormResponse:
+def _deserialize_json(data: dict) -> DescribeEvaluationFormResponse:
     out: DescribeEvaluationFormResponse = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationForm") is not None:
         import capo_connect.types.evaluation_form
 
-        out["evaluation_form"] = capo_connect.types.evaluation_form.deserialize_json(
+        out["evaluation_form"] = capo_connect.types.evaluation_form._deserialize_json(
             data["EvaluationForm"]
         )
     else:

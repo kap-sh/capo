@@ -30,31 +30,31 @@ class RouteAvoidanceAreaGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteAvoidanceAreaGeometry) -> dict:
+def _serialize_json(value: RouteAvoidanceAreaGeometry) -> dict:
     out: dict = {}
     if "corridor" in value:
         import capo_geo_routes.types.corridor
 
-        out["Corridor"] = capo_geo_routes.types.corridor.serialize_json(
+        out["Corridor"] = capo_geo_routes.types.corridor._serialize_json(
             value["corridor"]
         )
     if "bounding_box" in value:
         import capo_geo_routes.types.bounding_box
 
-        out["BoundingBox"] = capo_geo_routes.types.bounding_box.serialize_json(
+        out["BoundingBox"] = capo_geo_routes.types.bounding_box._serialize_json(
             value["bounding_box"]
         )
     if "polygon" in value:
         import capo_geo_routes.types.linear_rings
 
-        out["Polygon"] = capo_geo_routes.types.linear_rings.serialize_json(
+        out["Polygon"] = capo_geo_routes.types.linear_rings._serialize_json(
             value["polygon"]
         )
     if "polyline_corridor" in value:
         import capo_geo_routes.types.polyline_corridor
 
         out["PolylineCorridor"] = (
-            capo_geo_routes.types.polyline_corridor.serialize_json(
+            capo_geo_routes.types.polyline_corridor._serialize_json(
                 value["polyline_corridor"]
             )
         )
@@ -62,14 +62,14 @@ def serialize_json(value: RouteAvoidanceAreaGeometry) -> dict:
         import capo_geo_routes.types.polyline_ring_list
 
         out["PolylinePolygon"] = (
-            capo_geo_routes.types.polyline_ring_list.serialize_json(
+            capo_geo_routes.types.polyline_ring_list._serialize_json(
                 value["polyline_polygon"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteAvoidanceAreaGeometry) -> dict[str, Any]:
+def _redact_sensitive(value: RouteAvoidanceAreaGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "corridor" in value:
         out["corridor"] = "*** Sensitive Data Redacted ***"
@@ -78,7 +78,7 @@ def redact_sensitive(value: RouteAvoidanceAreaGeometry) -> dict[str, Any]:
     if "polygon" in value:
         import capo_geo_routes.types.linear_rings
 
-        out["polygon"] = capo_geo_routes.types.linear_rings.redact_sensitive(
+        out["polygon"] = capo_geo_routes.types.linear_rings._redact_sensitive(
             value["polygon"]
         )
     if "polyline_corridor" in value:
@@ -87,7 +87,7 @@ def redact_sensitive(value: RouteAvoidanceAreaGeometry) -> dict[str, Any]:
         import capo_geo_routes.types.polyline_ring_list
 
         out["polyline_polygon"] = (
-            capo_geo_routes.types.polyline_ring_list.redact_sensitive(
+            capo_geo_routes.types.polyline_ring_list._redact_sensitive(
                 value["polyline_polygon"]
             )
         )

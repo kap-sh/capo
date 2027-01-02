@@ -25,7 +25,7 @@ class SearchTablesByLFTagsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTablesByLFTagsRequest) -> dict:
+def _serialize_json(value: SearchTablesByLFTagsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -35,7 +35,7 @@ def serialize_json(value: SearchTablesByLFTagsRequest) -> dict:
         out["CatalogId"] = value["catalog_id"]
     import capo_lakeformation.types.expression
 
-    out["Expression"] = capo_lakeformation.types.expression.serialize_json(
+    out["Expression"] = capo_lakeformation.types.expression._serialize_json(
         value["expression"]
     )
     return out

@@ -40,7 +40,7 @@ class BillingAdjustmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BillingAdjustmentSummary:
+def _deserialize_aws_json_1_0(data: dict) -> BillingAdjustmentSummary:
     out: BillingAdjustmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("billingAdjustmentRequestId") is not None:
         out["billing_adjustment_request_id"] = data["billingAdjustmentRequestId"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillingAdjustmentSummary:
         import capo_marketplace_agreement.types.billing_adjustment_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.billing_adjustment_status.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.billing_adjustment_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillingAdjustmentSummary:
         import capo_marketplace_agreement.types.timestamp
 
         out["created_at"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillingAdjustmentSummary:
         import capo_marketplace_agreement.types.timestamp
 
         out["updated_at"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillingAdjustmentSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BillingAdjustmentSummary:
+def _deserialize_cbor(data: dict) -> BillingAdjustmentSummary:
     out: BillingAdjustmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("billingAdjustmentRequestId") is not None:
         out["billing_adjustment_request_id"] = data["billingAdjustmentRequestId"]
@@ -135,7 +135,7 @@ def deserialize_cbor(data: dict) -> BillingAdjustmentSummary:
         import capo_marketplace_agreement.types.billing_adjustment_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.billing_adjustment_status.deserialize_cbor(
+            capo_marketplace_agreement.types.billing_adjustment_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -153,8 +153,10 @@ def deserialize_cbor(data: dict) -> BillingAdjustmentSummary:
     if data.get("createdAt") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["created_at"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -163,8 +165,10 @@ def deserialize_cbor(data: dict) -> BillingAdjustmentSummary:
     if data.get("updatedAt") is not None:
         import capo_marketplace_agreement.types.timestamp
 
-        out["updated_at"] = capo_marketplace_agreement.types.timestamp.deserialize_cbor(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime

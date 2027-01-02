@@ -9,16 +9,16 @@ ReportTypeList: TypeAlias = list["capo_license_manager.types.report_type.ReportT
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportTypeList) -> list:
+def _serialize_aws_json_1_1(value: ReportTypeList) -> list:
     import capo_license_manager.types.report_type
 
     out: list = []
     for item in value:
-        out.append(capo_license_manager.types.report_type.serialize_aws_json_1_1(item))
+        out.append(capo_license_manager.types.report_type._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ReportTypeList:
+def _deserialize_aws_json_1_1(data: list) -> ReportTypeList:
     import capo_license_manager.types.report_type
 
     out: ReportTypeList = []
@@ -26,6 +26,6 @@ def deserialize_aws_json_1_1(data: list) -> ReportTypeList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.report_type.deserialize_aws_json_1_1(item)
+            capo_license_manager.types.report_type._deserialize_aws_json_1_1(item)
         )
     return out

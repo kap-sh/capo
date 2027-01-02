@@ -14,9 +14,9 @@ ParamType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParamType) -> str:
+def _serialize_aws_json_1_1(value: ParamType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ParamType:
+def _deserialize_aws_json_1_1(data: str) -> ParamType:
     return cast(ParamType, data)

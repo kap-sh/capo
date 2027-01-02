@@ -39,7 +39,7 @@ class Connection(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Connection:
+def _deserialize_aws_json_1_0(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionName") is not None:
         out["connection_name"] = data["ConnectionName"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> Connection:
         import capo_codestar_connections.types.provider_type
 
         out["provider_type"] = (
-            capo_codestar_connections.types.provider_type.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.provider_type._deserialize_aws_json_1_0(
                 data["ProviderType"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> Connection:
         import capo_codestar_connections.types.connection_status
 
         out["connection_status"] = (
-            capo_codestar_connections.types.connection_status.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.connection_status._deserialize_aws_json_1_0(
                 data["ConnectionStatus"]
             )
         )

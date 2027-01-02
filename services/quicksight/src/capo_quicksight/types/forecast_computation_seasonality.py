@@ -9,9 +9,9 @@ ForecastComputationSeasonality: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForecastComputationSeasonality) -> str:
+def _serialize_json(value: ForecastComputationSeasonality) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ForecastComputationSeasonality:
+def _deserialize_json(data: str) -> ForecastComputationSeasonality:
     return cast(ForecastComputationSeasonality, data)

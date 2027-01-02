@@ -21,7 +21,7 @@ class ExtensionDefaults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtensionDefaults) -> dict:
+def _serialize_json(value: ExtensionDefaults) -> dict:
     out: dict = {}
     if "execution_role" in value:
         out["executionRole"] = value["execution_role"]
@@ -29,14 +29,14 @@ def serialize_json(value: ExtensionDefaults) -> dict:
         import capo_cloudextensions.types.interface_defaults
 
         out["interfaceDefaults"] = (
-            capo_cloudextensions.types.interface_defaults.serialize_json(
+            capo_cloudextensions.types.interface_defaults._serialize_json(
                 value["interface_defaults"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExtensionDefaults:
+def _deserialize_json(data: dict) -> ExtensionDefaults:
     out: ExtensionDefaults = {}  # type: ignore[typeddict-item]
     if data.get("executionRole") is not None:
         out["execution_role"] = data["executionRole"]
@@ -44,20 +44,20 @@ def deserialize_json(data: dict) -> ExtensionDefaults:
         import capo_cloudextensions.types.interface_defaults
 
         out["interface_defaults"] = (
-            capo_cloudextensions.types.interface_defaults.deserialize_json(
+            capo_cloudextensions.types.interface_defaults._deserialize_json(
                 data["interfaceDefaults"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ExtensionDefaults) -> dict[str, Any]:
+def _redact_sensitive(value: ExtensionDefaults) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "interface_defaults" in value:
         import capo_cloudextensions.types.interface_defaults
 
         out["interface_defaults"] = (
-            capo_cloudextensions.types.interface_defaults.redact_sensitive(
+            capo_cloudextensions.types.interface_defaults._redact_sensitive(
                 value["interface_defaults"]
             )
         )

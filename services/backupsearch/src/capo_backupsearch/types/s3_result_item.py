@@ -30,7 +30,7 @@ class S3ResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3ResultItem:
+def _deserialize_json(data: dict) -> S3ResultItem:
     out: S3ResultItem = {}  # type: ignore[typeddict-item]
     if data.get("BackupResourceArn") is not None:
         out["backup_resource_arn"] = data["BackupResourceArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> S3ResultItem:
         import capo_backupsearch.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["CreationTime"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> S3ResultItem:
     return out
 
 
-def redact_sensitive(value: S3ResultItem) -> dict[str, Any]:
+def _redact_sensitive(value: S3ResultItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "object_key" in value:
         out["object_key"] = "*** Sensitive Data Redacted ***"

@@ -24,7 +24,7 @@ class StartContactRecordingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartContactRecordingRequest) -> dict:
+def _serialize_json(value: StartContactRecordingRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["ContactId"] = value["contact_id"]
@@ -32,7 +32,7 @@ def serialize_json(value: StartContactRecordingRequest) -> dict:
     import capo_connect.types.voice_recording_configuration
 
     out["VoiceRecordingConfiguration"] = (
-        capo_connect.types.voice_recording_configuration.serialize_json(
+        capo_connect.types.voice_recording_configuration._serialize_json(
             value["voice_recording_configuration"]
         )
     )

@@ -11,21 +11,21 @@ SoftwarePackageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwarePackageList) -> list:
+def _serialize_json(value: SoftwarePackageList) -> list:
     import capo_securityhub.types.software_package
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.software_package.serialize_json(item))
+        out.append(capo_securityhub.types.software_package._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SoftwarePackageList:
+def _deserialize_json(data: list) -> SoftwarePackageList:
     import capo_securityhub.types.software_package
 
     out: SoftwarePackageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.software_package.deserialize_json(item))
+        out.append(capo_securityhub.types.software_package._deserialize_json(item))
     return out

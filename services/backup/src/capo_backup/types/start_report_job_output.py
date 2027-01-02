@@ -14,7 +14,7 @@ class StartReportJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartReportJobOutput:
+def _deserialize_json(data: dict) -> StartReportJobOutput:
     out: StartReportJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("ReportJobId") is not None:
         out["report_job_id"] = data["ReportJobId"]

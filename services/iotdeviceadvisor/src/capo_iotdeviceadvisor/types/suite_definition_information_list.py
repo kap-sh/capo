@@ -11,7 +11,7 @@ SuiteDefinitionInformationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SuiteDefinitionInformationList:
+def _deserialize_json(data: list) -> SuiteDefinitionInformationList:
     import capo_iotdeviceadvisor.types.suite_definition_information
 
     out: SuiteDefinitionInformationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SuiteDefinitionInformationList:
         if item is None:
             continue
         out.append(
-            capo_iotdeviceadvisor.types.suite_definition_information.deserialize_json(
+            capo_iotdeviceadvisor.types.suite_definition_information._deserialize_json(
                 item
             )
         )

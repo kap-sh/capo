@@ -19,7 +19,7 @@ class CostEstimate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CostEstimate:
+def _deserialize_aws_json_1_1(data: dict) -> CostEstimate:
     out: CostEstimate = {}  # type: ignore[typeddict-item]
     if data.get("usageType") is not None:
         out["usage_type"] = data["usageType"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostEstimate:
         import capo_lightsail.types.estimates_by_time
 
         out["results_by_time"] = (
-            capo_lightsail.types.estimates_by_time.deserialize_aws_json_1_1(
+            capo_lightsail.types.estimates_by_time._deserialize_aws_json_1_1(
                 data["resultsByTime"]
             )
         )

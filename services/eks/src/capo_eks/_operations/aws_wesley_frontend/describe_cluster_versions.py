@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_eks.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_eks.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_eks.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_eks.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_eks.errors.server_exception.ServerException.from_json(
+            raise capo_eks.errors.server_exception.ServerException._from_json(
                 data, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_eks.types.describe_cluster_versions_response.DescribeClusterVersionsResponse:
-    out: capo_eks.types.describe_cluster_versions_response.DescribeClusterVersionsResponse = capo_eks.types.describe_cluster_versions_response.deserialize_json(
+    out: capo_eks.types.describe_cluster_versions_response.DescribeClusterVersionsResponse = capo_eks.types.describe_cluster_versions_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -62,7 +62,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_eks.types.describe_cluster_versions_response.DescribeClusterVersionsResponse:
-    out: capo_eks.types.describe_cluster_versions_response.DescribeClusterVersionsResponse = capo_eks.types.describe_cluster_versions_response.deserialize_json(
+    out: capo_eks.types.describe_cluster_versions_response.DescribeClusterVersionsResponse = capo_eks.types.describe_cluster_versions_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -130,14 +130,14 @@ def build_request(
         params.append(
             (
                 "status",
-                capo_eks.types.cluster_version_status.serialize_json(input_["status"]),
+                capo_eks.types.cluster_version_status._serialize_json(input_["status"]),
             )
         )
     if "version_status" in input_:
         params.append(
             (
                 "versionStatus",
-                capo_eks.types.version_status.serialize_json(input_["version_status"]),
+                capo_eks.types.version_status._serialize_json(input_["version_status"]),
             )
         )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

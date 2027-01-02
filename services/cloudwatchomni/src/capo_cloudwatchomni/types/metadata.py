@@ -32,39 +32,39 @@ class Metadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Metadata:
+def _deserialize_cbor(data: dict) -> Metadata:
     out: Metadata = {}  # type: ignore[typeddict-item]
     if data.get("metrics") is not None:
         import capo_cloudwatchomni.types.metric_metadata_list
 
         out["metrics"] = (
-            capo_cloudwatchomni.types.metric_metadata_list.deserialize_cbor(
+            capo_cloudwatchomni.types.metric_metadata_list._deserialize_cbor(
                 data["metrics"]
             )
         )
     if data.get("semantics") is not None:
         import capo_cloudwatchomni.types.node_semantics
 
-        out["semantics"] = capo_cloudwatchomni.types.node_semantics.deserialize_cbor(
+        out["semantics"] = capo_cloudwatchomni.types.node_semantics._deserialize_cbor(
             data["semantics"]
         )
     if data.get("logs") is not None:
         import capo_cloudwatchomni.types.log_metadata_list
 
-        out["logs"] = capo_cloudwatchomni.types.log_metadata_list.deserialize_cbor(
+        out["logs"] = capo_cloudwatchomni.types.log_metadata_list._deserialize_cbor(
             data["logs"]
         )
     if data.get("traces") is not None:
         import capo_cloudwatchomni.types.trace_metadata_list
 
-        out["traces"] = capo_cloudwatchomni.types.trace_metadata_list.deserialize_cbor(
+        out["traces"] = capo_cloudwatchomni.types.trace_metadata_list._deserialize_cbor(
             data["traces"]
         )
     if data.get("profiles") is not None:
         import capo_cloudwatchomni.types.profile_metadata_list
 
         out["profiles"] = (
-            capo_cloudwatchomni.types.profile_metadata_list.deserialize_cbor(
+            capo_cloudwatchomni.types.profile_metadata_list._deserialize_cbor(
                 data["profiles"]
             )
         )

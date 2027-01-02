@@ -41,7 +41,7 @@ class NumberValidateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NumberValidateResponse:
+def _deserialize_json(data: dict) -> NumberValidateResponse:
     out: NumberValidateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Carrier") is not None:
         out["carrier"] = data["Carrier"]

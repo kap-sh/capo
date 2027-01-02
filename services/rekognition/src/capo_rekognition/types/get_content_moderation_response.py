@@ -44,13 +44,13 @@ class GetContentModerationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetContentModerationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetContentModerationResponse:
     out: GetContentModerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobStatus") is not None:
         import capo_rekognition.types.video_job_status
 
         out["job_status"] = (
-            capo_rekognition.types.video_job_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.video_job_status._deserialize_aws_json_1_1(
                 data["JobStatus"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContentModerationResponse:
         import capo_rekognition.types.video_metadata
 
         out["video_metadata"] = (
-            capo_rekognition.types.video_metadata.deserialize_aws_json_1_1(
+            capo_rekognition.types.video_metadata._deserialize_aws_json_1_1(
                 data["VideoMetadata"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContentModerationResponse:
         import capo_rekognition.types.content_moderation_detections
 
         out["moderation_labels"] = (
-            capo_rekognition.types.content_moderation_detections.deserialize_aws_json_1_1(
+            capo_rekognition.types.content_moderation_detections._deserialize_aws_json_1_1(
                 data["ModerationLabels"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContentModerationResponse:
     if data.get("Video") is not None:
         import capo_rekognition.types.video
 
-        out["video"] = capo_rekognition.types.video.deserialize_aws_json_1_1(
+        out["video"] = capo_rekognition.types.video._deserialize_aws_json_1_1(
             data["Video"]
         )
     if data.get("JobTag") is not None:
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetContentModerationResponse:
         import capo_rekognition.types.get_content_moderation_request_metadata
 
         out["get_request_metadata"] = (
-            capo_rekognition.types.get_content_moderation_request_metadata.deserialize_aws_json_1_1(
+            capo_rekognition.types.get_content_moderation_request_metadata._deserialize_aws_json_1_1(
                 data["GetRequestMetadata"]
             )
         )

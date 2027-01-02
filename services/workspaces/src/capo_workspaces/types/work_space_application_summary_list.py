@@ -11,7 +11,7 @@ WorkSpaceApplicationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WorkSpaceApplicationSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> WorkSpaceApplicationSummaryList:
     import capo_workspaces.types.work_space_application_summary
 
     out: WorkSpaceApplicationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkSpaceApplicationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.work_space_application_summary.deserialize_aws_json_1_1(
+            capo_workspaces.types.work_space_application_summary._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkSpaceApplicationSummaryList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> WorkSpaceApplicationSummaryList:
+def _deserialize_cbor(data: list) -> WorkSpaceApplicationSummaryList:
     import capo_workspaces.types.work_space_application_summary
 
     out: WorkSpaceApplicationSummaryList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> WorkSpaceApplicationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.work_space_application_summary.deserialize_cbor(item)
+            capo_workspaces.types.work_space_application_summary._deserialize_cbor(item)
         )
     return out

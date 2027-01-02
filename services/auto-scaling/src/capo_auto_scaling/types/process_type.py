@@ -18,7 +18,7 @@ class ProcessType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ProcessType:
+def _deserialize_query(el: Element) -> ProcessType:
     out: ProcessType = {}  # type: ignore[typeddict-item]
     child_process_name = el.find("ProcessName")
     if child_process_name is not None:

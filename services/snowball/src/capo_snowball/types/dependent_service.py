@@ -17,38 +17,40 @@ class DependentService(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DependentService) -> dict:
+def _serialize_aws_json_1_1(value: DependentService) -> dict:
     out: dict = {}
     if "service_name" in value:
         import capo_snowball.types.service_name
 
-        out["ServiceName"] = capo_snowball.types.service_name.serialize_aws_json_1_1(
+        out["ServiceName"] = capo_snowball.types.service_name._serialize_aws_json_1_1(
             value["service_name"]
         )
     if "service_version" in value:
         import capo_snowball.types.service_version
 
         out["ServiceVersion"] = (
-            capo_snowball.types.service_version.serialize_aws_json_1_1(
+            capo_snowball.types.service_version._serialize_aws_json_1_1(
                 value["service_version"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DependentService:
+def _deserialize_aws_json_1_1(data: dict) -> DependentService:
     out: DependentService = {}  # type: ignore[typeddict-item]
     if data.get("ServiceName") is not None:
         import capo_snowball.types.service_name
 
-        out["service_name"] = capo_snowball.types.service_name.deserialize_aws_json_1_1(
-            data["ServiceName"]
+        out["service_name"] = (
+            capo_snowball.types.service_name._deserialize_aws_json_1_1(
+                data["ServiceName"]
+            )
         )
     if data.get("ServiceVersion") is not None:
         import capo_snowball.types.service_version
 
         out["service_version"] = (
-            capo_snowball.types.service_version.deserialize_aws_json_1_1(
+            capo_snowball.types.service_version._deserialize_aws_json_1_1(
                 data["ServiceVersion"]
             )
         )
@@ -56,35 +58,35 @@ def deserialize_aws_json_1_1(data: dict) -> DependentService:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DependentService) -> dict:
+def _serialize_cbor(value: DependentService) -> dict:
     out: dict = {}
     if "service_name" in value:
         import capo_snowball.types.service_name
 
-        out["ServiceName"] = capo_snowball.types.service_name.serialize_cbor(
+        out["ServiceName"] = capo_snowball.types.service_name._serialize_cbor(
             value["service_name"]
         )
     if "service_version" in value:
         import capo_snowball.types.service_version
 
-        out["ServiceVersion"] = capo_snowball.types.service_version.serialize_cbor(
+        out["ServiceVersion"] = capo_snowball.types.service_version._serialize_cbor(
             value["service_version"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> DependentService:
+def _deserialize_cbor(data: dict) -> DependentService:
     out: DependentService = {}  # type: ignore[typeddict-item]
     if data.get("ServiceName") is not None:
         import capo_snowball.types.service_name
 
-        out["service_name"] = capo_snowball.types.service_name.deserialize_cbor(
+        out["service_name"] = capo_snowball.types.service_name._deserialize_cbor(
             data["ServiceName"]
         )
     if data.get("ServiceVersion") is not None:
         import capo_snowball.types.service_version
 
-        out["service_version"] = capo_snowball.types.service_version.deserialize_cbor(
+        out["service_version"] = capo_snowball.types.service_version._deserialize_cbor(
             data["ServiceVersion"]
         )
     return out

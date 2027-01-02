@@ -20,25 +20,25 @@ class MultiSelectQuestionRuleCategoryAutomation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiSelectQuestionRuleCategoryAutomation) -> dict:
+def _serialize_json(value: MultiSelectQuestionRuleCategoryAutomation) -> dict:
     out: dict = {}
     out["Category"] = value["category"]
     import capo_connect.types.multi_select_question_rule_category_automation_condition
 
     out["Condition"] = (
-        capo_connect.types.multi_select_question_rule_category_automation_condition.serialize_json(
+        capo_connect.types.multi_select_question_rule_category_automation_condition._serialize_json(
             value["condition"]
         )
     )
     import capo_connect.types.reference_id_list
 
-    out["OptionRefIds"] = capo_connect.types.reference_id_list.serialize_json(
+    out["OptionRefIds"] = capo_connect.types.reference_id_list._serialize_json(
         value["option_ref_ids"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> MultiSelectQuestionRuleCategoryAutomation:
+def _deserialize_json(data: dict) -> MultiSelectQuestionRuleCategoryAutomation:
     out: MultiSelectQuestionRuleCategoryAutomation = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         out["category"] = data["Category"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> MultiSelectQuestionRuleCategoryAutomation:
         import capo_connect.types.multi_select_question_rule_category_automation_condition
 
         out["condition"] = (
-            capo_connect.types.multi_select_question_rule_category_automation_condition.deserialize_json(
+            capo_connect.types.multi_select_question_rule_category_automation_condition._deserialize_json(
                 data["Condition"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> MultiSelectQuestionRuleCategoryAutomation:
     if data.get("OptionRefIds") is not None:
         import capo_connect.types.reference_id_list
 
-        out["option_ref_ids"] = capo_connect.types.reference_id_list.deserialize_json(
+        out["option_ref_ids"] = capo_connect.types.reference_id_list._deserialize_json(
             data["OptionRefIds"]
         )
     else:

@@ -11,7 +11,7 @@ class SlurmAuthKey(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SlurmAuthKey:
+def _deserialize_aws_json_1_0(data: dict) -> SlurmAuthKey:
     out: SlurmAuthKey = {}  # type: ignore[typeddict-item]
     if data.get("secretArn") is not None:
         out["secret_arn"] = data["secretArn"]

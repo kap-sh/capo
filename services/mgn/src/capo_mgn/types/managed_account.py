@@ -14,7 +14,7 @@ class ManagedAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedAccount:
+def _deserialize_json(data: dict) -> ManagedAccount:
     out: ManagedAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]

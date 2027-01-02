@@ -17,7 +17,7 @@ class RegisterAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterAccountRequest) -> dict:
+def _serialize_json(value: RegisterAccountRequest) -> dict:
     out: dict = {}
     if "kms_key" in value:
         out["kmsKey"] = value["kms_key"]

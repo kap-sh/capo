@@ -19,13 +19,13 @@ class ListSourceViewsForBillingViewResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListSourceViewsForBillingViewResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListSourceViewsForBillingViewResponse:
     out: ListSourceViewsForBillingViewResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceViews") is not None:
         import capo_billing.types.billing_view_source_views_list
 
         out["source_views"] = (
-            capo_billing.types.billing_view_source_views_list.deserialize_aws_json_1_0(
+            capo_billing.types.billing_view_source_views_list._deserialize_aws_json_1_0(
                 data["sourceViews"]
             )
         )

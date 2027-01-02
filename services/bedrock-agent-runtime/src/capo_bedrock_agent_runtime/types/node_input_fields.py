@@ -11,7 +11,7 @@ NodeInputFields: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NodeInputFields:
+def _deserialize_json(data: list) -> NodeInputFields:
     import capo_bedrock_agent_runtime.types.node_input_field
 
     out: NodeInputFields = []
@@ -19,10 +19,10 @@ def deserialize_json(data: list) -> NodeInputFields:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.node_input_field.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.node_input_field._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: NodeInputFields) -> list[Any]:
+def _redact_sensitive(value: NodeInputFields) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

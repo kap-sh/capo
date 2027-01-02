@@ -16,6 +16,6 @@ class DeletePushTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePushTemplateRequest) -> dict:
+def _serialize_json(value: DeletePushTemplateRequest) -> dict:
     out: dict = {}
     return out

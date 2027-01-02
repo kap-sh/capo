@@ -16,13 +16,13 @@ class CreateCollectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateCollectionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateCollectionResponse:
     out: CreateCollectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("createCollectionDetail") is not None:
         import capo_opensearchserverless.types.create_collection_detail
 
         out["create_collection_detail"] = (
-            capo_opensearchserverless.types.create_collection_detail.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.create_collection_detail._deserialize_aws_json_1_0(
                 data["createCollectionDetail"]
             )
         )

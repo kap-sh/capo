@@ -38,7 +38,7 @@ class SnapshotInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapshotInfo:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotInfo:
     out: SnapshotInfo = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotName") is not None:
         out["snapshot_name"] = data["SnapshotName"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotInfo:
         import capo_kinesis_analytics_v2.types.snapshot_status
 
         out["snapshot_status"] = (
-            capo_kinesis_analytics_v2.types.snapshot_status.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_status._deserialize_aws_json_1_1(
                 data["SnapshotStatus"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotInfo:
         import capo_kinesis_analytics_v2.types.timestamp
 
         out["snapshot_creation_timestamp"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["SnapshotCreationTimestamp"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotInfo:
         import capo_kinesis_analytics_v2.types.snapshot_initiator
 
         out["snapshot_initiator"] = (
-            capo_kinesis_analytics_v2.types.snapshot_initiator.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_initiator._deserialize_aws_json_1_1(
                 data["SnapshotInitiator"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotInfo:
         import capo_kinesis_analytics_v2.types.snapshot_initiator_operation
 
         out["snapshot_initiator_operation"] = (
-            capo_kinesis_analytics_v2.types.snapshot_initiator_operation.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_initiator_operation._deserialize_aws_json_1_1(
                 data["SnapshotInitiatorOperation"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotInfo:
         import capo_kinesis_analytics_v2.types.snapshot_format
 
         out["snapshot_format"] = (
-            capo_kinesis_analytics_v2.types.snapshot_format.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_format._deserialize_aws_json_1_1(
                 data["SnapshotFormat"]
             )
         )

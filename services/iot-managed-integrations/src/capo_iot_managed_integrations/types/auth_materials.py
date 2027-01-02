@@ -11,18 +11,18 @@ AuthMaterials: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthMaterials) -> list:
+def _serialize_json(value: AuthMaterials) -> list:
     import capo_iot_managed_integrations.types.auth_material
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_managed_integrations.types.auth_material.serialize_json(item)
+            capo_iot_managed_integrations.types.auth_material._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AuthMaterials:
+def _deserialize_json(data: list) -> AuthMaterials:
     import capo_iot_managed_integrations.types.auth_material
 
     out: AuthMaterials = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AuthMaterials:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.auth_material.deserialize_json(item)
+            capo_iot_managed_integrations.types.auth_material._deserialize_json(item)
         )
     return out

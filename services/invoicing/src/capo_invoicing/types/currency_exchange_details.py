@@ -18,7 +18,7 @@ class CurrencyExchangeDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CurrencyExchangeDetails:
+def _deserialize_aws_json_1_0(data: dict) -> CurrencyExchangeDetails:
     out: CurrencyExchangeDetails = {}  # type: ignore[typeddict-item]
     if data.get("SourceCurrencyCode") is not None:
         out["source_currency_code"] = data["SourceCurrencyCode"]

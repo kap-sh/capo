@@ -33,12 +33,12 @@ class SparkGluePropertiesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SparkGluePropertiesInput) -> dict:
+def _serialize_json(value: SparkGluePropertiesInput) -> dict:
     out: dict = {}
     if "additional_args" in value:
         import capo_datazone.types.spark_glue_args
 
-        out["additionalArgs"] = capo_datazone.types.spark_glue_args.serialize_json(
+        out["additionalArgs"] = capo_datazone.types.spark_glue_args._serialize_json(
             value["additional_args"]
         )
     if "glue_connection_name" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: SparkGluePropertiesInput) -> dict:
         import capo_datazone.types.glue_connection_names
 
         out["glueConnectionNames"] = (
-            capo_datazone.types.glue_connection_names.serialize_json(
+            capo_datazone.types.glue_connection_names._serialize_json(
                 value["glue_connection_names"]
             )
         )

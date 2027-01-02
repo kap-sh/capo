@@ -40,12 +40,12 @@ PaymentTokenResponseOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PaymentTokenResponseOutput:
+def _deserialize_json(data: dict) -> PaymentTokenResponseOutput:
     if data.get("coinbaseCdpTokenResponse") is not None:
         import capo_bedrock_agentcore.types.coinbase_cdp_token_response_output
 
         return {
-            "coinbaseCdpTokenResponse": capo_bedrock_agentcore.types.coinbase_cdp_token_response_output.deserialize_json(
+            "coinbaseCdpTokenResponse": capo_bedrock_agentcore.types.coinbase_cdp_token_response_output._deserialize_json(
                 data["coinbaseCdpTokenResponse"]
             )
         }
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> PaymentTokenResponseOutput:
         import capo_bedrock_agentcore.types.stripe_privy_token_response_output
 
         return {
-            "stripePrivyTokenResponse": capo_bedrock_agentcore.types.stripe_privy_token_response_output.deserialize_json(
+            "stripePrivyTokenResponse": capo_bedrock_agentcore.types.stripe_privy_token_response_output._deserialize_json(
                 data["stripePrivyTokenResponse"]
             )
         }
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> PaymentTokenResponseOutput:
         import capo_bedrock_agentcore.types.stripe_token_response_output
 
         return {
-            "stripeTokenResponse": capo_bedrock_agentcore.types.stripe_token_response_output.deserialize_json(
+            "stripeTokenResponse": capo_bedrock_agentcore.types.stripe_token_response_output._deserialize_json(
                 data["stripeTokenResponse"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> PaymentTokenResponseOutput:
         import capo_bedrock_agentcore.types.pay_pal_token_response_output
 
         return {
-            "payPalTokenResponse": capo_bedrock_agentcore.types.pay_pal_token_response_output.deserialize_json(
+            "payPalTokenResponse": capo_bedrock_agentcore.types.pay_pal_token_response_output._deserialize_json(
                 data["payPalTokenResponse"]
             )
         }
@@ -84,13 +84,13 @@ def deserialize_json(data: dict) -> PaymentTokenResponseOutput:
         )
 
 
-def redact_sensitive(value: PaymentTokenResponseOutput) -> dict[str, Any]:
+def _redact_sensitive(value: PaymentTokenResponseOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "coinbaseCdpTokenResponse" in value:
         import capo_bedrock_agentcore.types.coinbase_cdp_token_response_output
 
         out["coinbaseCdpTokenResponse"] = (
-            capo_bedrock_agentcore.types.coinbase_cdp_token_response_output.redact_sensitive(
+            capo_bedrock_agentcore.types.coinbase_cdp_token_response_output._redact_sensitive(
                 value["coinbaseCdpTokenResponse"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: PaymentTokenResponseOutput) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.stripe_privy_token_response_output
 
         out["stripePrivyTokenResponse"] = (
-            capo_bedrock_agentcore.types.stripe_privy_token_response_output.redact_sensitive(
+            capo_bedrock_agentcore.types.stripe_privy_token_response_output._redact_sensitive(
                 value["stripePrivyTokenResponse"]
             )
         )
@@ -106,7 +106,7 @@ def redact_sensitive(value: PaymentTokenResponseOutput) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.stripe_token_response_output
 
         out["stripeTokenResponse"] = (
-            capo_bedrock_agentcore.types.stripe_token_response_output.redact_sensitive(
+            capo_bedrock_agentcore.types.stripe_token_response_output._redact_sensitive(
                 value["stripeTokenResponse"]
             )
         )
@@ -114,7 +114,7 @@ def redact_sensitive(value: PaymentTokenResponseOutput) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.pay_pal_token_response_output
 
         out["payPalTokenResponse"] = (
-            capo_bedrock_agentcore.types.pay_pal_token_response_output.redact_sensitive(
+            capo_bedrock_agentcore.types.pay_pal_token_response_output._redact_sensitive(
                 value["payPalTokenResponse"]
             )
         )

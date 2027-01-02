@@ -11,7 +11,7 @@ ChangeSetSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChangeSetSummaryList:
+def _deserialize_json(data: list) -> ChangeSetSummaryList:
     import capo_marketplace_catalog.types.change_set_summary_list_item
 
     out: ChangeSetSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ChangeSetSummaryList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_catalog.types.change_set_summary_list_item.deserialize_json(
+            capo_marketplace_catalog.types.change_set_summary_list_item._deserialize_json(
                 item
             )
         )

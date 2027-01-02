@@ -22,7 +22,7 @@ class ElasticChannelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElasticChannelConfiguration) -> dict:
+def _serialize_json(value: ElasticChannelConfiguration) -> dict:
     out: dict = {}
     out["MaximumSubChannels"] = value["maximum_sub_channels"]
     out["TargetMembershipsPerSubChannel"] = value["target_memberships_per_sub_channel"]
@@ -30,7 +30,7 @@ def serialize_json(value: ElasticChannelConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ElasticChannelConfiguration:
+def _deserialize_json(data: dict) -> ElasticChannelConfiguration:
     out: ElasticChannelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MaximumSubChannels") is not None:
         out["maximum_sub_channels"] = data["MaximumSubChannels"]

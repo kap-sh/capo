@@ -19,7 +19,7 @@ class SAMLPrivateKey(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SAMLPrivateKey:
+def _deserialize_query(el: Element) -> SAMLPrivateKey:
     out: SAMLPrivateKey = {}  # type: ignore[typeddict-item]
     child_key_id = el.find("KeyId")
     if child_key_id is not None:
@@ -28,5 +28,5 @@ def deserialize_query(el: Element) -> SAMLPrivateKey:
     if child_timestamp is not None:
         import capo_iam.types.date_type
 
-        out["timestamp"] = capo_iam.types.date_type.deserialize_query(child_timestamp)
+        out["timestamp"] = capo_iam.types.date_type._deserialize_query(child_timestamp)
     return out

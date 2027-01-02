@@ -16,7 +16,7 @@ class ParallelDataDataLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ParallelDataDataLocation:
+def _deserialize_aws_json_1_1(data: dict) -> ParallelDataDataLocation:
     out: ParallelDataDataLocation = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryType") is not None:
         out["repository_type"] = data["RepositoryType"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParallelDataDataLocation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ParallelDataDataLocation:
+def _deserialize_cbor(data: dict) -> ParallelDataDataLocation:
     out: ParallelDataDataLocation = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryType") is not None:
         out["repository_type"] = data["RepositoryType"]

@@ -21,6 +21,6 @@ class DeleteDataSourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDataSourceInput) -> dict:
+def _serialize_json(value: DeleteDataSourceInput) -> dict:
     out: dict = {}
     return out

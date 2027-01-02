@@ -11,7 +11,7 @@ CustomRoutingEndpointDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CustomRoutingEndpointDescriptions:
+def _deserialize_aws_json_1_1(data: list) -> CustomRoutingEndpointDescriptions:
     import capo_global_accelerator.types.custom_routing_endpoint_description
 
     out: CustomRoutingEndpointDescriptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CustomRoutingEndpointDescriptions:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.custom_routing_endpoint_description.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.custom_routing_endpoint_description._deserialize_aws_json_1_1(
                 item
             )
         )

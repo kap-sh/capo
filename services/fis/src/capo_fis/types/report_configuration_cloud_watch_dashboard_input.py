@@ -16,7 +16,7 @@ class ReportConfigurationCloudWatchDashboardInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportConfigurationCloudWatchDashboardInput) -> dict:
+def _serialize_json(value: ReportConfigurationCloudWatchDashboardInput) -> dict:
     out: dict = {}
     if "dashboard_identifier" in value:
         out["dashboardIdentifier"] = value["dashboard_identifier"]

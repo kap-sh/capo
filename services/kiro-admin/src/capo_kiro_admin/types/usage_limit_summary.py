@@ -25,13 +25,15 @@ class UsageLimitSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UsageLimitSummary:
+def _deserialize_aws_json_1_0(data: dict) -> UsageLimitSummary:
     out: UsageLimitSummary = {}  # type: ignore[typeddict-item]
     if data.get("scope") is not None:
         import capo_kiro_admin.types.usage_limit_scope
 
-        out["scope"] = capo_kiro_admin.types.usage_limit_scope.deserialize_aws_json_1_0(
-            data["scope"]
+        out["scope"] = (
+            capo_kiro_admin.types.usage_limit_scope._deserialize_aws_json_1_0(
+                data["scope"]
+            )
         )
     else:
         import typing
@@ -47,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> UsageLimitSummary:
         import capo_kiro_admin.types.resource_type
 
         out["resource_type"] = (
-            capo_kiro_admin.types.resource_type.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.resource_type._deserialize_aws_json_1_0(
                 data["resourceType"]
             )
         )
@@ -63,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> UsageLimitSummary:
         import capo_kiro_admin.types._prelude.timestamp
 
         out["effective_from"] = (
-            capo_kiro_admin.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_kiro_admin.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["effectiveFrom"]
             )
         )
@@ -77,12 +79,12 @@ def deserialize_aws_json_1_0(data: dict) -> UsageLimitSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UsageLimitSummary:
+def _deserialize_cbor(data: dict) -> UsageLimitSummary:
     out: UsageLimitSummary = {}  # type: ignore[typeddict-item]
     if data.get("scope") is not None:
         import capo_kiro_admin.types.usage_limit_scope
 
-        out["scope"] = capo_kiro_admin.types.usage_limit_scope.deserialize_cbor(
+        out["scope"] = capo_kiro_admin.types.usage_limit_scope._deserialize_cbor(
             data["scope"]
         )
     else:
@@ -98,7 +100,7 @@ def deserialize_cbor(data: dict) -> UsageLimitSummary:
     if data.get("resourceType") is not None:
         import capo_kiro_admin.types.resource_type
 
-        out["resource_type"] = capo_kiro_admin.types.resource_type.deserialize_cbor(
+        out["resource_type"] = capo_kiro_admin.types.resource_type._deserialize_cbor(
             data["resourceType"]
         )
     else:
@@ -113,7 +115,7 @@ def deserialize_cbor(data: dict) -> UsageLimitSummary:
         import capo_kiro_admin.types._prelude.timestamp
 
         out["effective_from"] = (
-            capo_kiro_admin.types._prelude.timestamp.deserialize_cbor(
+            capo_kiro_admin.types._prelude.timestamp._deserialize_cbor(
                 data["effectiveFrom"]
             )
         )

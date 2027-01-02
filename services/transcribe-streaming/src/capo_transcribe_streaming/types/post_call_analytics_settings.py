@@ -25,7 +25,7 @@ class PostCallAnalyticsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostCallAnalyticsSettings) -> dict:
+def _serialize_json(value: PostCallAnalyticsSettings) -> dict:
     out: dict = {}
     out["OutputLocation"] = value["output_location"]
     out["DataAccessRoleArn"] = value["data_access_role_arn"]
@@ -33,7 +33,7 @@ def serialize_json(value: PostCallAnalyticsSettings) -> dict:
         import capo_transcribe_streaming.types.content_redaction_output
 
         out["ContentRedactionOutput"] = (
-            capo_transcribe_streaming.types.content_redaction_output.serialize_json(
+            capo_transcribe_streaming.types.content_redaction_output._serialize_json(
                 value["content_redaction_output"]
             )
         )

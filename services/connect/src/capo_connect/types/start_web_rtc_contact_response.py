@@ -25,12 +25,12 @@ class StartWebRTCContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartWebRTCContactResponse:
+def _deserialize_json(data: dict) -> StartWebRTCContactResponse:
     out: StartWebRTCContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionData") is not None:
         import capo_connect.types.connection_data
 
-        out["connection_data"] = capo_connect.types.connection_data.deserialize_json(
+        out["connection_data"] = capo_connect.types.connection_data._deserialize_json(
             data["ConnectionData"]
         )
     if data.get("ContactId") is not None:
@@ -42,12 +42,12 @@ def deserialize_json(data: dict) -> StartWebRTCContactResponse:
     return out
 
 
-def redact_sensitive(value: StartWebRTCContactResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartWebRTCContactResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connection_data" in value:
         import capo_connect.types.connection_data
 
-        out["connection_data"] = capo_connect.types.connection_data.redact_sensitive(
+        out["connection_data"] = capo_connect.types.connection_data._redact_sensitive(
             value["connection_data"]
         )
     return out

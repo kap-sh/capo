@@ -18,7 +18,7 @@ class DurableExecutionAlreadyStartedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DurableExecutionAlreadyStartedException_:
+def _deserialize_json(data: dict) -> DurableExecutionAlreadyStartedException_:
     out: DurableExecutionAlreadyStartedException_ = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -50,7 +50,7 @@ class DurableExecutionAlreadyStartedException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "DurableExecutionAlreadyStartedException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

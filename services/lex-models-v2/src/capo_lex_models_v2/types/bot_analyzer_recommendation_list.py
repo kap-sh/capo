@@ -11,7 +11,7 @@ BotAnalyzerRecommendationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BotAnalyzerRecommendationList:
+def _deserialize_json(data: list) -> BotAnalyzerRecommendationList:
     import capo_lex_models_v2.types.bot_analyzer_recommendation
 
     out: BotAnalyzerRecommendationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BotAnalyzerRecommendationList:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.bot_analyzer_recommendation.deserialize_json(item)
+            capo_lex_models_v2.types.bot_analyzer_recommendation._deserialize_json(item)
         )
     return out

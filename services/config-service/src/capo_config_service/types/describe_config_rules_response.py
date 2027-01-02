@@ -17,13 +17,13 @@ class DescribeConfigRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConfigRulesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeConfigRulesResponse:
     out: DescribeConfigRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRules") is not None:
         import capo_config_service.types.config_rules
 
         out["config_rules"] = (
-            capo_config_service.types.config_rules.deserialize_aws_json_1_1(
+            capo_config_service.types.config_rules._deserialize_aws_json_1_1(
                 data["ConfigRules"]
             )
         )

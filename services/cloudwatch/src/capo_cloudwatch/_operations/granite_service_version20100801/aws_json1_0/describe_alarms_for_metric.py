@@ -38,7 +38,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput:
-    out: capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput = capo_cloudwatch.types.describe_alarms_for_metric_output.deserialize_aws_json_1_0(
+    out: capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput = capo_cloudwatch.types.describe_alarms_for_metric_output._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -47,7 +47,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput:
-    out: capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput = capo_cloudwatch.types.describe_alarms_for_metric_output.deserialize_aws_json_1_0(
+    out: capo_cloudwatch.types.describe_alarms_for_metric_output.DescribeAlarmsForMetricOutput = capo_cloudwatch.types.describe_alarms_for_metric_output._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -98,7 +98,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GraniteServiceVersion20100801.DescribeAlarmsForMetric"
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.describe_alarms_for_metric_input.serialize_aws_json_1_0(
+        capo_cloudwatch.types.describe_alarms_for_metric_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

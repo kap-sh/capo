@@ -15,7 +15,7 @@ class GetLogObjectResponse(TypedDict, closed=True):
     """<p>A stream of structured log data returned by the GetLogObject operation. This stream contains log events with their associated metadata and extracted fields.</p>"""
 
 
-def redact_sensitive(value: GetLogObjectResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetLogObjectResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_stream" in value:
         out["field_stream"] = "*** Streaming Data Redacted ***"

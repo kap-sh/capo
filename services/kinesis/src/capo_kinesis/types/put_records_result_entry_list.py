@@ -11,7 +11,7 @@ PutRecordsResultEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PutRecordsResultEntryList:
+def _deserialize_aws_json_1_1(data: list) -> PutRecordsResultEntryList:
     import capo_kinesis.types.put_records_result_entry
 
     out: PutRecordsResultEntryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> PutRecordsResultEntryList:
         if item is None:
             continue
         out.append(
-            capo_kinesis.types.put_records_result_entry.deserialize_aws_json_1_1(item)
+            capo_kinesis.types.put_records_result_entry._deserialize_aws_json_1_1(item)
         )
     return out

@@ -17,11 +17,11 @@ class BatchDeleteRecipeVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteRecipeVersionRequest) -> dict:
+def _serialize_json(value: BatchDeleteRecipeVersionRequest) -> dict:
     out: dict = {}
     import capo_databrew.types.recipe_version_list
 
-    out["RecipeVersions"] = capo_databrew.types.recipe_version_list.serialize_json(
+    out["RecipeVersions"] = capo_databrew.types.recipe_version_list._serialize_json(
         value["recipe_versions"]
     )
     return out

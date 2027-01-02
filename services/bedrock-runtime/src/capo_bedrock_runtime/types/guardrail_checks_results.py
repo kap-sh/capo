@@ -26,13 +26,13 @@ class GuardrailChecksResults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailChecksResults:
+def _deserialize_json(data: dict) -> GuardrailChecksResults:
     out: GuardrailChecksResults = {}  # type: ignore[typeddict-item]
     if data.get("contentFilter") is not None:
         import capo_bedrock_runtime.types.guardrail_checks_content_filter_result
 
         out["content_filter"] = (
-            capo_bedrock_runtime.types.guardrail_checks_content_filter_result.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_content_filter_result._deserialize_json(
                 data["contentFilter"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GuardrailChecksResults:
         import capo_bedrock_runtime.types.guardrail_checks_prompt_attack_result
 
         out["prompt_attack"] = (
-            capo_bedrock_runtime.types.guardrail_checks_prompt_attack_result.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_prompt_attack_result._deserialize_json(
                 data["promptAttack"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GuardrailChecksResults:
         import capo_bedrock_runtime.types.guardrail_checks_sensitive_information_result
 
         out["sensitive_information"] = (
-            capo_bedrock_runtime.types.guardrail_checks_sensitive_information_result.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_sensitive_information_result._deserialize_json(
                 data["sensitiveInformation"]
             )
         )

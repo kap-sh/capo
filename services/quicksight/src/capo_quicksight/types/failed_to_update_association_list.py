@@ -11,7 +11,7 @@ FailedToUpdateAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailedToUpdateAssociationList:
+def _deserialize_json(data: list) -> FailedToUpdateAssociationList:
     import capo_quicksight.types.failed_to_update_association
 
     out: FailedToUpdateAssociationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FailedToUpdateAssociationList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.failed_to_update_association.deserialize_json(item)
+            capo_quicksight.types.failed_to_update_association._deserialize_json(item)
         )
     return out

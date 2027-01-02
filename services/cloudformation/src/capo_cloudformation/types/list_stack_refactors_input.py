@@ -22,14 +22,14 @@ class ListStackRefactorsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListStackRefactorsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "execution_status_filter" in value:
         import capo_cloudformation.types.stack_refactor_execution_status_filter
 
-        capo_cloudformation.types.stack_refactor_execution_status_filter.serialize_query(
+        capo_cloudformation.types.stack_refactor_execution_status_filter._serialize_query(
             value["execution_status_filter"],
             pairs,
             f"{key_prefix}ExecutionStatusFilter",

@@ -39,7 +39,7 @@ class CreateResolverRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateResolverRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateResolverRuleRequest) -> dict:
     out: dict = {}
     out["CreatorRequestId"] = value["creator_request_id"]
     if "name" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: CreateResolverRuleRequest) -> dict:
     import capo_route53resolver.types.rule_type_option
 
     out["RuleType"] = (
-        capo_route53resolver.types.rule_type_option.serialize_aws_json_1_1(
+        capo_route53resolver.types.rule_type_option._serialize_aws_json_1_1(
             value["rule_type"]
         )
     )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: CreateResolverRuleRequest) -> dict:
         import capo_route53resolver.types.target_list
 
         out["TargetIps"] = (
-            capo_route53resolver.types.target_list.serialize_aws_json_1_1(
+            capo_route53resolver.types.target_list._serialize_aws_json_1_1(
                 value["target_ips"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateResolverRuleRequest) -> dict:
     if "tags" in value:
         import capo_route53resolver.types.tag_list
 
-        out["Tags"] = capo_route53resolver.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_route53resolver.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "delegation_record" in value:

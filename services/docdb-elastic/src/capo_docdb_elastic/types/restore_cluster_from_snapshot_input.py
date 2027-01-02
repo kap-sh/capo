@@ -31,21 +31,21 @@ class RestoreClusterFromSnapshotInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreClusterFromSnapshotInput) -> dict:
+def _serialize_json(value: RestoreClusterFromSnapshotInput) -> dict:
     out: dict = {}
     out["clusterName"] = value["cluster_name"]
     if "vpc_security_group_ids" in value:
         import capo_docdb_elastic.types.string_list
 
         out["vpcSecurityGroupIds"] = (
-            capo_docdb_elastic.types.string_list.serialize_json(
+            capo_docdb_elastic.types.string_list._serialize_json(
                 value["vpc_security_group_ids"]
             )
         )
     if "subnet_ids" in value:
         import capo_docdb_elastic.types.string_list
 
-        out["subnetIds"] = capo_docdb_elastic.types.string_list.serialize_json(
+        out["subnetIds"] = capo_docdb_elastic.types.string_list._serialize_json(
             value["subnet_ids"]
         )
     if "kms_key_id" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: RestoreClusterFromSnapshotInput) -> dict:
     if "tags" in value:
         import capo_docdb_elastic.types.tag_map
 
-        out["tags"] = capo_docdb_elastic.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_docdb_elastic.types.tag_map._serialize_json(value["tags"])
     if "shard_capacity" in value:
         out["shardCapacity"] = value["shard_capacity"]
     if "shard_instance_count" in value:

@@ -11,7 +11,7 @@ IAMPolicyAssignmentSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IAMPolicyAssignmentSummaryList:
+def _deserialize_json(data: list) -> IAMPolicyAssignmentSummaryList:
     import capo_quicksight.types.iam_policy_assignment_summary
 
     out: IAMPolicyAssignmentSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> IAMPolicyAssignmentSummaryList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.iam_policy_assignment_summary.deserialize_json(item)
+            capo_quicksight.types.iam_policy_assignment_summary._deserialize_json(item)
         )
     return out

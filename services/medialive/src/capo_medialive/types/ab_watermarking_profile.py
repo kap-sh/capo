@@ -15,9 +15,9 @@ AbWatermarkingProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbWatermarkingProfile) -> str:
+def _serialize_json(value: AbWatermarkingProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AbWatermarkingProfile:
+def _deserialize_json(data: str) -> AbWatermarkingProfile:
     return cast(AbWatermarkingProfile, data)

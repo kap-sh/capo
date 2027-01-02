@@ -48,7 +48,7 @@ class CreateImageVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateImageVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateImageVersionRequest) -> dict:
     out: dict = {}
     if "base_image" in value:
         out["BaseImage"] = value["base_image"]
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: CreateImageVersionRequest) -> dict:
         import capo_sagemaker.types.sage_maker_image_version_aliases
 
         out["Aliases"] = (
-            capo_sagemaker.types.sage_maker_image_version_aliases.serialize_aws_json_1_1(
+            capo_sagemaker.types.sage_maker_image_version_aliases._serialize_aws_json_1_1(
                 value["aliases"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_aws_json_1_1(value: CreateImageVersionRequest) -> dict:
         import capo_sagemaker.types.vendor_guidance
 
         out["VendorGuidance"] = (
-            capo_sagemaker.types.vendor_guidance.serialize_aws_json_1_1(
+            capo_sagemaker.types.vendor_guidance._serialize_aws_json_1_1(
                 value["vendor_guidance"]
             )
         )
     if "job_type" in value:
         import capo_sagemaker.types.job_type
 
-        out["JobType"] = capo_sagemaker.types.job_type.serialize_aws_json_1_1(
+        out["JobType"] = capo_sagemaker.types.job_type._serialize_aws_json_1_1(
             value["job_type"]
         )
     if "ml_framework" in value:
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: CreateImageVersionRequest) -> dict:
     if "processor" in value:
         import capo_sagemaker.types.processor
 
-        out["Processor"] = capo_sagemaker.types.processor.serialize_aws_json_1_1(
+        out["Processor"] = capo_sagemaker.types.processor._serialize_aws_json_1_1(
             value["processor"]
         )
     if "horovod" in value:

@@ -20,7 +20,7 @@ class BatchDeleteDatasetDataSegmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteDatasetDataSegmentsResponse:
+def _deserialize_json(data: dict) -> BatchDeleteDatasetDataSegmentsResponse:
     out: BatchDeleteDatasetDataSegmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetId") is not None:
         out["dataset_id"] = data["datasetId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> BatchDeleteDatasetDataSegmentsResponse:
         import capo_iotsitewise.types.failed_data_segment_deletions
 
         out["errors"] = (
-            capo_iotsitewise.types.failed_data_segment_deletions.deserialize_json(
+            capo_iotsitewise.types.failed_data_segment_deletions._deserialize_json(
                 data["errors"]
             )
         )

@@ -33,7 +33,7 @@ class PaymentConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PaymentConnectorSummary:
+def _deserialize_json(data: dict) -> PaymentConnectorSummary:
     out: PaymentConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("paymentConnectorId") is not None:
         out["payment_connector_id"] = data["paymentConnectorId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> PaymentConnectorSummary:
         import capo_bedrock_agentcore_control.types.payment_connector_type
 
         out["type"] = (
-            capo_bedrock_agentcore_control.types.payment_connector_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.payment_connector_type._deserialize_json(
                 data["type"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> PaymentConnectorSummary:
         import capo_bedrock_agentcore_control.types.payment_connector_provision_mode
 
         out["provision_mode"] = (
-            capo_bedrock_agentcore_control.types.payment_connector_provision_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.payment_connector_provision_mode._deserialize_json(
                 data["provisionMode"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> PaymentConnectorSummary:
         import capo_bedrock_agentcore_control.types.payment_connector_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.payment_connector_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.payment_connector_status._deserialize_json(
                 data["status"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> PaymentConnectorSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

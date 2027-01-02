@@ -17,12 +17,12 @@ class BatchGetIncidentFindingsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetIncidentFindingsOutput:
+def _deserialize_json(data: dict) -> BatchGetIncidentFindingsOutput:
     out: BatchGetIncidentFindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:
         import capo_ssm_incidents.types.finding_list
 
-        out["findings"] = capo_ssm_incidents.types.finding_list.deserialize_json(
+        out["findings"] = capo_ssm_incidents.types.finding_list._deserialize_json(
             data["findings"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> BatchGetIncidentFindingsOutput:
         import capo_ssm_incidents.types.batch_get_incident_findings_error_list
 
         out["errors"] = (
-            capo_ssm_incidents.types.batch_get_incident_findings_error_list.deserialize_json(
+            capo_ssm_incidents.types.batch_get_incident_findings_error_list._deserialize_json(
                 data["errors"]
             )
         )

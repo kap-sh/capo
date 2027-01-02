@@ -14,7 +14,7 @@ class ConfirmCustomerAgreementResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfirmCustomerAgreementResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ConfirmCustomerAgreementResponse:
     out: ConfirmCustomerAgreementResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfirmCustomerAgreementResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConfirmCustomerAgreementResponse:
+def _deserialize_cbor(data: dict) -> ConfirmCustomerAgreementResponse:
     out: ConfirmCustomerAgreementResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]

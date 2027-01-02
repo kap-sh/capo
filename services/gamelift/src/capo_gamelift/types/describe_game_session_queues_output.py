@@ -21,13 +21,13 @@ class DescribeGameSessionQueuesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeGameSessionQueuesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeGameSessionQueuesOutput:
     out: DescribeGameSessionQueuesOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionQueues") is not None:
         import capo_gamelift.types.game_session_queue_list
 
         out["game_session_queues"] = (
-            capo_gamelift.types.game_session_queue_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_session_queue_list._deserialize_aws_json_1_1(
                 data["GameSessionQueues"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeGameSessionQueuesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeGameSessionQueuesOutput:
+def _deserialize_cbor(data: dict) -> DescribeGameSessionQueuesOutput:
     out: DescribeGameSessionQueuesOutput = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionQueues") is not None:
         import capo_gamelift.types.game_session_queue_list
 
         out["game_session_queues"] = (
-            capo_gamelift.types.game_session_queue_list.deserialize_cbor(
+            capo_gamelift.types.game_session_queue_list._deserialize_cbor(
                 data["GameSessionQueues"]
             )
         )
@@ -52,13 +52,13 @@ def deserialize_cbor(data: dict) -> DescribeGameSessionQueuesOutput:
     return out
 
 
-def redact_sensitive(value: DescribeGameSessionQueuesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeGameSessionQueuesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_session_queues" in value:
         import capo_gamelift.types.game_session_queue_list
 
         out["game_session_queues"] = (
-            capo_gamelift.types.game_session_queue_list.redact_sensitive(
+            capo_gamelift.types.game_session_queue_list._redact_sensitive(
                 value["game_session_queues"]
             )
         )

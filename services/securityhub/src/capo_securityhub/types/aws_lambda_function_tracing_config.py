@@ -14,14 +14,14 @@ class AwsLambdaFunctionTracingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLambdaFunctionTracingConfig) -> dict:
+def _serialize_json(value: AwsLambdaFunctionTracingConfig) -> dict:
     out: dict = {}
     if "mode" in value:
         out["Mode"] = value["mode"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsLambdaFunctionTracingConfig:
+def _deserialize_json(data: dict) -> AwsLambdaFunctionTracingConfig:
     out: AwsLambdaFunctionTracingConfig = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         out["mode"] = data["Mode"]

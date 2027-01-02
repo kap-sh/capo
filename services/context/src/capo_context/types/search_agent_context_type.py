@@ -11,5 +11,5 @@ SearchAgentContextType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SearchAgentContextType) -> str:
+def _serialize_cbor(value: SearchAgentContextType) -> str:
     return value

@@ -14,5 +14,5 @@ CustomVoiceLanguageCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomVoiceLanguageCode) -> str:
+def _serialize_json(value: CustomVoiceLanguageCode) -> str:
     return value

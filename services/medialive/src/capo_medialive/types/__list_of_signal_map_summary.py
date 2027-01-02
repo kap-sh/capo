@@ -11,12 +11,12 @@ __listOfSignalMapSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfSignalMapSummary:
+def _deserialize_json(data: list) -> __listOfSignalMapSummary:
     import capo_medialive.types.signal_map_summary
 
     out: __listOfSignalMapSummary = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.signal_map_summary.deserialize_json(item))
+        out.append(capo_medialive.types.signal_map_summary._deserialize_json(item))
     return out

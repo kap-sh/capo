@@ -18,7 +18,7 @@ class RegisterInstanceEventNotificationAttributesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> RegisterInstanceEventNotificationAttributesResult:
     out: RegisterInstanceEventNotificationAttributesResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.instance_tag_notification_attribute
 
         out["instance_tag_attribute"] = (
-            capo_ec2.types.instance_tag_notification_attribute.deserialize_ec2_query(
+            capo_ec2.types.instance_tag_notification_attribute._deserialize_ec2_query(
                 child_instance_tag_attribute
             )
         )

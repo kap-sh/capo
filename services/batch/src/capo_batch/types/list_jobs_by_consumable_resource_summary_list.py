@@ -11,7 +11,7 @@ ListJobsByConsumableResourceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListJobsByConsumableResourceSummaryList:
+def _deserialize_json(data: list) -> ListJobsByConsumableResourceSummaryList:
     import capo_batch.types.list_jobs_by_consumable_resource_summary
 
     out: ListJobsByConsumableResourceSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ListJobsByConsumableResourceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_batch.types.list_jobs_by_consumable_resource_summary.deserialize_json(
+            capo_batch.types.list_jobs_by_consumable_resource_summary._deserialize_json(
                 item
             )
         )

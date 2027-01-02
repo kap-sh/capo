@@ -22,7 +22,7 @@ class ChannelStreamDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ChannelStreamDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ChannelStreamDescription:
     out: ChannelStreamDescription = {}  # type: ignore[typeddict-item]
     if data.get("StreamARN") is not None:
         out["stream_arn"] = data["StreamARN"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelStreamDescription:
         import capo_kinesis.types.timestamp
 
         out["stream_creation_timestamp"] = (
-            capo_kinesis.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis.types.timestamp._deserialize_aws_json_1_1(
                 data["StreamCreationTimestamp"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ChannelStreamDescription:
         import capo_kinesis.types.record_configuration
 
         out["record_configuration"] = (
-            capo_kinesis.types.record_configuration.deserialize_aws_json_1_1(
+            capo_kinesis.types.record_configuration._deserialize_aws_json_1_1(
                 data["RecordConfiguration"]
             )
         )

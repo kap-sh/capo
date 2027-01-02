@@ -59,7 +59,7 @@ class CreateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelRequest) -> dict:
+def _serialize_json(value: CreateChannelRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -68,26 +68,26 @@ def serialize_json(value: CreateChannelRequest) -> dict:
     if "type" in value:
         import capo_ivs.types.channel_type
 
-        out["type"] = capo_ivs.types.channel_type.serialize_json(value["type"])
+        out["type"] = capo_ivs.types.channel_type._serialize_json(value["type"])
     out["authorized"] = value.get("authorized", False)
     if "recording_configuration_arn" in value:
         out["recordingConfigurationArn"] = value["recording_configuration_arn"]
     if "tags" in value:
         import capo_ivs.types.tags
 
-        out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_ivs.types.tags._serialize_json(value["tags"])
     out["insecureIngest"] = value.get("insecure_ingest", False)
     if "preset" in value:
         import capo_ivs.types.transcode_preset
 
-        out["preset"] = capo_ivs.types.transcode_preset.serialize_json(value["preset"])
+        out["preset"] = capo_ivs.types.transcode_preset._serialize_json(value["preset"])
     if "playback_restriction_policy_arn" in value:
         out["playbackRestrictionPolicyArn"] = value["playback_restriction_policy_arn"]
     if "multitrack_input_configuration" in value:
         import capo_ivs.types.multitrack_input_configuration
 
         out["multitrackInputConfiguration"] = (
-            capo_ivs.types.multitrack_input_configuration.serialize_json(
+            capo_ivs.types.multitrack_input_configuration._serialize_json(
                 value["multitrack_input_configuration"]
             )
         )

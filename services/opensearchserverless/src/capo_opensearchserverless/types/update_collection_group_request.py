@@ -26,7 +26,7 @@ class UpdateCollectionGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCollectionGroupRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateCollectionGroupRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "description" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: UpdateCollectionGroupRequest) -> dict:
         import capo_opensearchserverless.types.collection_group_capacity_limits
 
         out["capacityLimits"] = (
-            capo_opensearchserverless.types.collection_group_capacity_limits.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_group_capacity_limits._serialize_aws_json_1_0(
                 value["capacity_limits"]
             )
         )

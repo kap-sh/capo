@@ -9,7 +9,7 @@ UsageList: TypeAlias = list["capo_cost_optimization_hub.types.usage.Usage"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> UsageList:
+def _deserialize_aws_json_1_0(data: list) -> UsageList:
     import capo_cost_optimization_hub.types.usage
 
     out: UsageList = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_0(data: list) -> UsageList:
         if item is None:
             continue
         out.append(
-            capo_cost_optimization_hub.types.usage.deserialize_aws_json_1_0(item)
+            capo_cost_optimization_hub.types.usage._deserialize_aws_json_1_0(item)
         )
     return out

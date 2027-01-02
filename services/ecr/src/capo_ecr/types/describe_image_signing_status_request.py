@@ -20,12 +20,12 @@ class DescribeImageSigningStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImageSigningStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeImageSigningStatusRequest) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     import capo_ecr.types.image_identifier
 
-    out["imageId"] = capo_ecr.types.image_identifier.serialize_aws_json_1_1(
+    out["imageId"] = capo_ecr.types.image_identifier._serialize_aws_json_1_1(
         value["image_id"]
     )
     if "registry_id" in value:

@@ -14,7 +14,7 @@ class StartDocumentInsightsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartDocumentInsightsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartDocumentInsightsResponse:
     out: StartDocumentInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobArn") is not None:
         out["job_arn"] = data["JobArn"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartDocumentInsightsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartDocumentInsightsResponse:
+def _deserialize_cbor(data: dict) -> StartDocumentInsightsResponse:
     out: StartDocumentInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobArn") is not None:
         out["job_arn"] = data["JobArn"]

@@ -20,14 +20,14 @@ class UpdateAppInstanceUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppInstanceUserRequest) -> dict:
+def _serialize_json(value: UpdateAppInstanceUserRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Metadata"] = value["metadata"]
     return out
 
 
-def redact_sensitive(value: UpdateAppInstanceUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAppInstanceUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

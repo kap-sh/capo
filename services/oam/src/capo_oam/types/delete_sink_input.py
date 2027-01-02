@@ -14,7 +14,7 @@ class DeleteSinkInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSinkInput) -> dict:
+def _serialize_json(value: DeleteSinkInput) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     return out

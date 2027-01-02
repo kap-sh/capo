@@ -11,9 +11,9 @@ EarlyAccessFeatureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EarlyAccessFeatureList) -> list:
+def _serialize_json(value: EarlyAccessFeatureList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EarlyAccessFeatureList:
+def _deserialize_json(data: list) -> EarlyAccessFeatureList:
     return [item for item in data if item is not None]

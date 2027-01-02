@@ -22,7 +22,7 @@ class CreateGitLabSelfManagedIntegrationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGitLabSelfManagedIntegrationDetail) -> dict:
+def _serialize_json(value: CreateGitLabSelfManagedIntegrationDetail) -> dict:
     out: dict = {}
     out["instanceUrl"] = value["instance_url"]
     out["accessToken"] = value["access_token"]
@@ -30,14 +30,16 @@ def serialize_json(value: CreateGitLabSelfManagedIntegrationDetail) -> dict:
         import capo_inspector2.types.code_security_integration_vpc_configuration
 
         out["vpcConfiguration"] = (
-            capo_inspector2.types.code_security_integration_vpc_configuration.serialize_json(
+            capo_inspector2.types.code_security_integration_vpc_configuration._serialize_json(
                 value["vpc_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateGitLabSelfManagedIntegrationDetail) -> dict[str, Any]:
+def _redact_sensitive(
+    value: CreateGitLabSelfManagedIntegrationDetail,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_url" in value:
         out["instance_url"] = "*** Sensitive Data Redacted ***"
@@ -47,7 +49,7 @@ def redact_sensitive(value: CreateGitLabSelfManagedIntegrationDetail) -> dict[st
         import capo_inspector2.types.code_security_integration_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_inspector2.types.code_security_integration_vpc_configuration.redact_sensitive(
+            capo_inspector2.types.code_security_integration_vpc_configuration._redact_sensitive(
                 value["vpc_configuration"]
             )
         )

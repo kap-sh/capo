@@ -31,13 +31,13 @@ class TopicIRContributionAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicIRContributionAnalysis) -> dict:
+def _serialize_json(value: TopicIRContributionAnalysis) -> dict:
     out: dict = {}
     if "factors" in value:
         import capo_quicksight.types.contribution_analysis_factors_list
 
         out["Factors"] = (
-            capo_quicksight.types.contribution_analysis_factors_list.serialize_json(
+            capo_quicksight.types.contribution_analysis_factors_list._serialize_json(
                 value["factors"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: TopicIRContributionAnalysis) -> dict:
         import capo_quicksight.types.contribution_analysis_time_ranges
 
         out["TimeRanges"] = (
-            capo_quicksight.types.contribution_analysis_time_ranges.serialize_json(
+            capo_quicksight.types.contribution_analysis_time_ranges._serialize_json(
                 value["time_ranges"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: TopicIRContributionAnalysis) -> dict:
         import capo_quicksight.types.contribution_analysis_direction
 
         out["Direction"] = (
-            capo_quicksight.types.contribution_analysis_direction.serialize_json(
+            capo_quicksight.types.contribution_analysis_direction._serialize_json(
                 value["direction"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: TopicIRContributionAnalysis) -> dict:
         import capo_quicksight.types.contribution_analysis_sort_type
 
         out["SortType"] = (
-            capo_quicksight.types.contribution_analysis_sort_type.serialize_json(
+            capo_quicksight.types.contribution_analysis_sort_type._serialize_json(
                 value["sort_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicIRContributionAnalysis:
+def _deserialize_json(data: dict) -> TopicIRContributionAnalysis:
     out: TopicIRContributionAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("Factors") is not None:
         import capo_quicksight.types.contribution_analysis_factors_list
 
         out["factors"] = (
-            capo_quicksight.types.contribution_analysis_factors_list.deserialize_json(
+            capo_quicksight.types.contribution_analysis_factors_list._deserialize_json(
                 data["Factors"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> TopicIRContributionAnalysis:
         import capo_quicksight.types.contribution_analysis_time_ranges
 
         out["time_ranges"] = (
-            capo_quicksight.types.contribution_analysis_time_ranges.deserialize_json(
+            capo_quicksight.types.contribution_analysis_time_ranges._deserialize_json(
                 data["TimeRanges"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> TopicIRContributionAnalysis:
         import capo_quicksight.types.contribution_analysis_direction
 
         out["direction"] = (
-            capo_quicksight.types.contribution_analysis_direction.deserialize_json(
+            capo_quicksight.types.contribution_analysis_direction._deserialize_json(
                 data["Direction"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> TopicIRContributionAnalysis:
         import capo_quicksight.types.contribution_analysis_sort_type
 
         out["sort_type"] = (
-            capo_quicksight.types.contribution_analysis_sort_type.deserialize_json(
+            capo_quicksight.types.contribution_analysis_sort_type._deserialize_json(
                 data["SortType"]
             )
         )

@@ -18,7 +18,7 @@ class RefreshTokenRequestBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RefreshTokenRequestBody) -> dict:
+def _serialize_json(value: RefreshTokenRequestBody) -> dict:
     out: dict = {}
     out["token"] = value["token"]
     if "client_id" in value:
@@ -26,7 +26,7 @@ def serialize_json(value: RefreshTokenRequestBody) -> dict:
     return out
 
 
-def redact_sensitive(value: RefreshTokenRequestBody) -> dict[str, Any]:
+def _redact_sensitive(value: RefreshTokenRequestBody) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:
         out["token"] = "*** Sensitive Data Redacted ***"

@@ -19,7 +19,7 @@ class EyeDirection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EyeDirection:
+def _deserialize_aws_json_1_1(data: dict) -> EyeDirection:
     out: EyeDirection = {}  # type: ignore[typeddict-item]
     if data.get("Yaw") is not None:
         out["yaw"] = float(data["Yaw"])

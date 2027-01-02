@@ -19,7 +19,7 @@ class DeleteLoadBalancerTlsCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLoadBalancerTlsCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLoadBalancerTlsCertificateRequest) -> dict:
     out: dict = {}
     out["loadBalancerName"] = value["load_balancer_name"]
     out["certificateName"] = value["certificate_name"]

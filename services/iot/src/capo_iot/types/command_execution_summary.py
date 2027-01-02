@@ -32,7 +32,7 @@ class CommandExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CommandExecutionSummary:
+def _deserialize_json(data: dict) -> CommandExecutionSummary:
     out: CommandExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("commandArn") is not None:
         out["command_arn"] = data["commandArn"]
@@ -43,21 +43,25 @@ def deserialize_json(data: dict) -> CommandExecutionSummary:
     if data.get("status") is not None:
         import capo_iot.types.command_execution_status
 
-        out["status"] = capo_iot.types.command_execution_status.deserialize_json(
+        out["status"] = capo_iot.types.command_execution_status._deserialize_json(
             data["status"]
         )
     if data.get("createdAt") is not None:
         import capo_iot.types.date_type
 
-        out["created_at"] = capo_iot.types.date_type.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_iot.types.date_type._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("startedAt") is not None:
         import capo_iot.types.date_type
 
-        out["started_at"] = capo_iot.types.date_type.deserialize_json(data["startedAt"])
+        out["started_at"] = capo_iot.types.date_type._deserialize_json(
+            data["startedAt"]
+        )
     if data.get("completedAt") is not None:
         import capo_iot.types.date_type
 
-        out["completed_at"] = capo_iot.types.date_type.deserialize_json(
+        out["completed_at"] = capo_iot.types.date_type._deserialize_json(
             data["completedAt"]
         )
     return out

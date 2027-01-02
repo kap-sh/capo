@@ -38,7 +38,7 @@ class AwsRdsDbSecurityGroupDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbSecurityGroupDetails) -> dict:
+def _serialize_json(value: AwsRdsDbSecurityGroupDetails) -> dict:
     out: dict = {}
     if "db_security_group_arn" in value:
         out["DbSecurityGroupArn"] = value["db_security_group_arn"]
@@ -50,7 +50,7 @@ def serialize_json(value: AwsRdsDbSecurityGroupDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_security_group_ec2_security_groups
 
         out["Ec2SecurityGroups"] = (
-            capo_securityhub.types.aws_rds_db_security_group_ec2_security_groups.serialize_json(
+            capo_securityhub.types.aws_rds_db_security_group_ec2_security_groups._serialize_json(
                 value["ec2_security_groups"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: AwsRdsDbSecurityGroupDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_security_group_ip_ranges
 
         out["IpRanges"] = (
-            capo_securityhub.types.aws_rds_db_security_group_ip_ranges.serialize_json(
+            capo_securityhub.types.aws_rds_db_security_group_ip_ranges._serialize_json(
                 value["ip_ranges"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: AwsRdsDbSecurityGroupDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbSecurityGroupDetails:
+def _deserialize_json(data: dict) -> AwsRdsDbSecurityGroupDetails:
     out: AwsRdsDbSecurityGroupDetails = {}  # type: ignore[typeddict-item]
     if data.get("DbSecurityGroupArn") is not None:
         out["db_security_group_arn"] = data["DbSecurityGroupArn"]
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> AwsRdsDbSecurityGroupDetails:
         import capo_securityhub.types.aws_rds_db_security_group_ec2_security_groups
 
         out["ec2_security_groups"] = (
-            capo_securityhub.types.aws_rds_db_security_group_ec2_security_groups.deserialize_json(
+            capo_securityhub.types.aws_rds_db_security_group_ec2_security_groups._deserialize_json(
                 data["Ec2SecurityGroups"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> AwsRdsDbSecurityGroupDetails:
         import capo_securityhub.types.aws_rds_db_security_group_ip_ranges
 
         out["ip_ranges"] = (
-            capo_securityhub.types.aws_rds_db_security_group_ip_ranges.deserialize_json(
+            capo_securityhub.types.aws_rds_db_security_group_ip_ranges._deserialize_json(
                 data["IpRanges"]
             )
         )

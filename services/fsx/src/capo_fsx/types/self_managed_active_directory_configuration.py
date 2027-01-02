@@ -40,7 +40,7 @@ class SelfManagedActiveDirectoryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SelfManagedActiveDirectoryConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SelfManagedActiveDirectoryConfiguration) -> dict:
     out: dict = {}
     if "domain_name" in value:
         out["DomainName"] = value["domain_name"]
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: SelfManagedActiveDirectoryConfiguration) -> di
     if "dns_ips" in value:
         import capo_fsx.types.dns_ips
 
-        out["DnsIps"] = capo_fsx.types.dns_ips.serialize_aws_json_1_1(value["dns_ips"])
+        out["DnsIps"] = capo_fsx.types.dns_ips._serialize_aws_json_1_1(value["dns_ips"])
     if "domain_join_service_account_secret" in value:
         out["DomainJoinServiceAccountSecret"] = value[
             "domain_join_service_account_secret"
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: SelfManagedActiveDirectoryConfiguration) -> di
     return out
 
 
-def redact_sensitive(value: SelfManagedActiveDirectoryConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SelfManagedActiveDirectoryConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

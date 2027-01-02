@@ -19,7 +19,7 @@ class CommitTransactionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommitTransactionRequest) -> dict:
+def _serialize_json(value: CommitTransactionRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["secretArn"] = value["secret_arn"]

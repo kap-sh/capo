@@ -16,13 +16,13 @@ class ModifyAccountAttributesMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyAccountAttributesMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "identity_configuration" in value:
         import capo_redshift.types.account_identity_configuration
 
-        capo_redshift.types.account_identity_configuration.serialize_query(
+        capo_redshift.types.account_identity_configuration._serialize_query(
             value["identity_configuration"], pairs, f"{key_prefix}IdentityConfiguration"
         )

@@ -12,5 +12,5 @@ DictionaryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DictionaryStatus:
+def _deserialize_json(data: str) -> DictionaryStatus:
     return cast(DictionaryStatus, data)

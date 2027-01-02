@@ -18,6 +18,6 @@ class ListBulkDeploymentDetailedReportsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBulkDeploymentDetailedReportsRequest) -> dict:
+def _serialize_json(value: ListBulkDeploymentDetailedReportsRequest) -> dict:
     out: dict = {}
     return out

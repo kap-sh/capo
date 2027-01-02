@@ -21,16 +21,16 @@ class DeleteObjectsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteObjectsOutput:
+def _deserialize_xml(el: Element) -> DeleteObjectsOutput:
     out: DeleteObjectsOutput = {}  # type: ignore[typeddict-item]
     if el.find("Deleted") is not None:
         import capo_s3.types.deleted_objects
 
-        out["deleted"] = capo_s3.types.deleted_objects.deserialize_xml_flat(
+        out["deleted"] = capo_s3.types.deleted_objects._deserialize_xml_flat(
             el, "Deleted"
         )
     if el.find("Error") is not None:
         import capo_s3.types.errors
 
-        out["errors"] = capo_s3.types.errors.deserialize_xml_flat(el, "Error")
+        out["errors"] = capo_s3.types.errors._deserialize_xml_flat(el, "Error")
     return out

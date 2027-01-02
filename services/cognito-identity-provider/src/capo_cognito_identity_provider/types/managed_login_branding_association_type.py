@@ -25,7 +25,7 @@ class ManagedLoginBrandingAssociationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingAssociationType:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingAssociationType:
     out: ManagedLoginBrandingAssociationType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:
         out["user_pool_id"] = data["UserPoolId"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingAssociationType:
         import capo_cognito_identity_provider.types.date_type
 
         out["creation_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CreationDate"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedLoginBrandingAssociationType:
     return out
 
 
-def redact_sensitive(value: ManagedLoginBrandingAssociationType) -> dict[str, Any]:
+def _redact_sensitive(value: ManagedLoginBrandingAssociationType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

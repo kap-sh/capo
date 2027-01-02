@@ -14,7 +14,7 @@ class GetDomainInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetDomainInput) -> dict:
+def _serialize_cbor(value: GetDomainInput) -> dict:
     out: dict = {}
     out["domainId"] = value["domain_id"]
     return out

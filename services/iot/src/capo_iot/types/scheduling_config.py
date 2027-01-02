@@ -24,7 +24,7 @@ class SchedulingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchedulingConfig) -> dict:
+def _serialize_json(value: SchedulingConfig) -> dict:
     out: dict = {}
     if "start_time" in value:
         out["startTime"] = value["start_time"]
@@ -33,19 +33,19 @@ def serialize_json(value: SchedulingConfig) -> dict:
     if "end_behavior" in value:
         import capo_iot.types.job_end_behavior
 
-        out["endBehavior"] = capo_iot.types.job_end_behavior.serialize_json(
+        out["endBehavior"] = capo_iot.types.job_end_behavior._serialize_json(
             value["end_behavior"]
         )
     if "maintenance_windows" in value:
         import capo_iot.types.maintenance_windows
 
-        out["maintenanceWindows"] = capo_iot.types.maintenance_windows.serialize_json(
+        out["maintenanceWindows"] = capo_iot.types.maintenance_windows._serialize_json(
             value["maintenance_windows"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SchedulingConfig:
+def _deserialize_json(data: dict) -> SchedulingConfig:
     out: SchedulingConfig = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         out["start_time"] = data["startTime"]
@@ -54,14 +54,14 @@ def deserialize_json(data: dict) -> SchedulingConfig:
     if data.get("endBehavior") is not None:
         import capo_iot.types.job_end_behavior
 
-        out["end_behavior"] = capo_iot.types.job_end_behavior.deserialize_json(
+        out["end_behavior"] = capo_iot.types.job_end_behavior._deserialize_json(
             data["endBehavior"]
         )
     if data.get("maintenanceWindows") is not None:
         import capo_iot.types.maintenance_windows
 
         out["maintenance_windows"] = (
-            capo_iot.types.maintenance_windows.deserialize_json(
+            capo_iot.types.maintenance_windows._deserialize_json(
                 data["maintenanceWindows"]
             )
         )

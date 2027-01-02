@@ -18,14 +18,14 @@ class DescribeSpotDatafeedSubscriptionResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSpotDatafeedSubscriptionResult:
+def _deserialize_ec2_query(el: Element) -> DescribeSpotDatafeedSubscriptionResult:
     out: DescribeSpotDatafeedSubscriptionResult = {}  # type: ignore[typeddict-item]
     child_spot_datafeed_subscription = el.find("spotDatafeedSubscription")
     if child_spot_datafeed_subscription is not None:
         import capo_ec2.types.spot_datafeed_subscription
 
         out["spot_datafeed_subscription"] = (
-            capo_ec2.types.spot_datafeed_subscription.deserialize_ec2_query(
+            capo_ec2.types.spot_datafeed_subscription._deserialize_ec2_query(
                 child_spot_datafeed_subscription
             )
         )

@@ -28,12 +28,12 @@ RegistryRecordSynchronizedSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegistryRecordSynchronizedSource:
+def _deserialize_json(data: dict) -> RegistryRecordSynchronizedSource:
     if data.get("s3") is not None:
         import capo_agent_registry_control.types.s3_synchronized_source
 
         return {
-            "s3": capo_agent_registry_control.types.s3_synchronized_source.deserialize_json(
+            "s3": capo_agent_registry_control.types.s3_synchronized_source._deserialize_json(
                 data["s3"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> RegistryRecordSynchronizedSource:
         import capo_agent_registry_control.types.git_hub_synchronized_source
 
         return {
-            "gitHub": capo_agent_registry_control.types.git_hub_synchronized_source.deserialize_json(
+            "gitHub": capo_agent_registry_control.types.git_hub_synchronized_source._deserialize_json(
                 data["gitHub"]
             )
         }
@@ -56,13 +56,13 @@ def deserialize_json(data: dict) -> RegistryRecordSynchronizedSource:
         )
 
 
-def redact_sensitive(value: RegistryRecordSynchronizedSource) -> dict[str, Any]:
+def _redact_sensitive(value: RegistryRecordSynchronizedSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3" in value:
         import capo_agent_registry_control.types.s3_synchronized_source
 
         out["s3"] = (
-            capo_agent_registry_control.types.s3_synchronized_source.redact_sensitive(
+            capo_agent_registry_control.types.s3_synchronized_source._redact_sensitive(
                 value["s3"]
             )
         )
@@ -70,7 +70,7 @@ def redact_sensitive(value: RegistryRecordSynchronizedSource) -> dict[str, Any]:
         import capo_agent_registry_control.types.git_hub_synchronized_source
 
         out["gitHub"] = (
-            capo_agent_registry_control.types.git_hub_synchronized_source.redact_sensitive(
+            capo_agent_registry_control.types.git_hub_synchronized_source._redact_sensitive(
                 value["gitHub"]
             )
         )

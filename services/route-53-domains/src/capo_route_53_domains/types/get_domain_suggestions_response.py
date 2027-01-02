@@ -16,13 +16,13 @@ class GetDomainSuggestionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDomainSuggestionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDomainSuggestionsResponse:
     out: GetDomainSuggestionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SuggestionsList") is not None:
         import capo_route_53_domains.types.domain_suggestions_list
 
         out["suggestions_list"] = (
-            capo_route_53_domains.types.domain_suggestions_list.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.domain_suggestions_list._deserialize_aws_json_1_1(
                 data["SuggestionsList"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetDomainSuggestionsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetDomainSuggestionsResponse:
+def _deserialize_cbor(data: dict) -> GetDomainSuggestionsResponse:
     out: GetDomainSuggestionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SuggestionsList") is not None:
         import capo_route_53_domains.types.domain_suggestions_list
 
         out["suggestions_list"] = (
-            capo_route_53_domains.types.domain_suggestions_list.deserialize_cbor(
+            capo_route_53_domains.types.domain_suggestions_list._deserialize_cbor(
                 data["SuggestionsList"]
             )
         )

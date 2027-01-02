@@ -9,12 +9,12 @@ TagHealths: TypeAlias = list["capo_devops_guru.types.tag_health.TagHealth"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TagHealths:
+def _deserialize_json(data: list) -> TagHealths:
     import capo_devops_guru.types.tag_health
 
     out: TagHealths = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_guru.types.tag_health.deserialize_json(item))
+        out.append(capo_devops_guru.types.tag_health._deserialize_json(item))
     return out

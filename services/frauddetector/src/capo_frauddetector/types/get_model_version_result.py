@@ -48,7 +48,7 @@ class GetModelVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetModelVersionResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetModelVersionResult:
     out: GetModelVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:
         out["model_id"] = data["modelId"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelVersionResult:
         import capo_frauddetector.types.model_type_enum
 
         out["model_type"] = (
-            capo_frauddetector.types.model_type_enum.deserialize_aws_json_1_1(
+            capo_frauddetector.types.model_type_enum._deserialize_aws_json_1_1(
                 data["modelType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelVersionResult:
         import capo_frauddetector.types.training_data_source_enum
 
         out["training_data_source"] = (
-            capo_frauddetector.types.training_data_source_enum.deserialize_aws_json_1_1(
+            capo_frauddetector.types.training_data_source_enum._deserialize_aws_json_1_1(
                 data["trainingDataSource"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelVersionResult:
         import capo_frauddetector.types.training_data_schema
 
         out["training_data_schema"] = (
-            capo_frauddetector.types.training_data_schema.deserialize_aws_json_1_1(
+            capo_frauddetector.types.training_data_schema._deserialize_aws_json_1_1(
                 data["trainingDataSchema"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelVersionResult:
         import capo_frauddetector.types.external_events_detail
 
         out["external_events_detail"] = (
-            capo_frauddetector.types.external_events_detail.deserialize_aws_json_1_1(
+            capo_frauddetector.types.external_events_detail._deserialize_aws_json_1_1(
                 data["externalEventsDetail"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetModelVersionResult:
         import capo_frauddetector.types.ingested_events_detail
 
         out["ingested_events_detail"] = (
-            capo_frauddetector.types.ingested_events_detail.deserialize_aws_json_1_1(
+            capo_frauddetector.types.ingested_events_detail._deserialize_aws_json_1_1(
                 data["ingestedEventsDetail"]
             )
         )

@@ -19,7 +19,7 @@ class DisassociateClientVpnTargetNetworkResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DisassociateClientVpnTargetNetworkResult:
+def _deserialize_ec2_query(el: Element) -> DisassociateClientVpnTargetNetworkResult:
     out: DisassociateClientVpnTargetNetworkResult = {}  # type: ignore[typeddict-item]
     child_association_id = el.find("associationId")
     if child_association_id is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> DisassociateClientVpnTargetNetworkResu
     if child_status is not None:
         import capo_ec2.types.association_status
 
-        out["status"] = capo_ec2.types.association_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.association_status._deserialize_ec2_query(
             child_status
         )
     return out

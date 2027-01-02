@@ -26,19 +26,19 @@ class InternalAccessAnalysisRuleCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalAccessAnalysisRuleCriteria) -> dict:
+def _serialize_json(value: InternalAccessAnalysisRuleCriteria) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_accessanalyzer.types.account_ids_list
 
-        out["accountIds"] = capo_accessanalyzer.types.account_ids_list.serialize_json(
+        out["accountIds"] = capo_accessanalyzer.types.account_ids_list._serialize_json(
             value["account_ids"]
         )
     if "resource_types" in value:
         import capo_accessanalyzer.types.resource_type_list
 
         out["resourceTypes"] = (
-            capo_accessanalyzer.types.resource_type_list.serialize_json(
+            capo_accessanalyzer.types.resource_type_list._serialize_json(
                 value["resource_types"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_json(value: InternalAccessAnalysisRuleCriteria) -> dict:
         import capo_accessanalyzer.types.resource_arns_list
 
         out["resourceArns"] = (
-            capo_accessanalyzer.types.resource_arns_list.serialize_json(
+            capo_accessanalyzer.types.resource_arns_list._serialize_json(
                 value["resource_arns"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InternalAccessAnalysisRuleCriteria:
+def _deserialize_json(data: dict) -> InternalAccessAnalysisRuleCriteria:
     out: InternalAccessAnalysisRuleCriteria = {}  # type: ignore[typeddict-item]
     if data.get("accountIds") is not None:
         import capo_accessanalyzer.types.account_ids_list
 
         out["account_ids"] = (
-            capo_accessanalyzer.types.account_ids_list.deserialize_json(
+            capo_accessanalyzer.types.account_ids_list._deserialize_json(
                 data["accountIds"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> InternalAccessAnalysisRuleCriteria:
         import capo_accessanalyzer.types.resource_type_list
 
         out["resource_types"] = (
-            capo_accessanalyzer.types.resource_type_list.deserialize_json(
+            capo_accessanalyzer.types.resource_type_list._deserialize_json(
                 data["resourceTypes"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> InternalAccessAnalysisRuleCriteria:
         import capo_accessanalyzer.types.resource_arns_list
 
         out["resource_arns"] = (
-            capo_accessanalyzer.types.resource_arns_list.deserialize_json(
+            capo_accessanalyzer.types.resource_arns_list._deserialize_json(
                 data["resourceArns"]
             )
         )

@@ -14,14 +14,14 @@ class SmsOutboundConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmsOutboundConfig) -> dict:
+def _serialize_json(value: SmsOutboundConfig) -> dict:
     out: dict = {}
     out["connectSourcePhoneNumberArn"] = value["connect_source_phone_number_arn"]
     out["wisdomTemplateArn"] = value["wisdom_template_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> SmsOutboundConfig:
+def _deserialize_json(data: dict) -> SmsOutboundConfig:
     out: SmsOutboundConfig = {}  # type: ignore[typeddict-item]
     if data.get("connectSourcePhoneNumberArn") is not None:
         out["connect_source_phone_number_arn"] = data["connectSourcePhoneNumberArn"]

@@ -11,7 +11,7 @@ ModelCardExportJobSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ModelCardExportJobSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ModelCardExportJobSummaryList:
     import capo_sagemaker.types.model_card_export_job_summary
 
     out: ModelCardExportJobSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ModelCardExportJobSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.model_card_export_job_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_export_job_summary._deserialize_aws_json_1_1(
                 item
             )
         )

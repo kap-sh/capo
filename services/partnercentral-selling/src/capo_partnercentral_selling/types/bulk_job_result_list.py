@@ -11,7 +11,7 @@ BulkJobResultList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BulkJobResultList:
+def _deserialize_aws_json_1_0(data: list) -> BulkJobResultList:
     import capo_partnercentral_selling.types.bulk_job_result
 
     out: BulkJobResultList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BulkJobResultList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.bulk_job_result.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_job_result._deserialize_aws_json_1_0(
                 item
             )
         )

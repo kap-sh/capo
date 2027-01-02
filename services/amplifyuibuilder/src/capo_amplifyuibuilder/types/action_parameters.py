@@ -43,36 +43,36 @@ ActionParameters = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionParameters) -> dict:
+def _serialize_json(value: ActionParameters) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_amplifyuibuilder.types.component_property
 
-        out["type"] = capo_amplifyuibuilder.types.component_property.serialize_json(
+        out["type"] = capo_amplifyuibuilder.types.component_property._serialize_json(
             value["type"]
         )
     if "url" in value:
         import capo_amplifyuibuilder.types.component_property
 
-        out["url"] = capo_amplifyuibuilder.types.component_property.serialize_json(
+        out["url"] = capo_amplifyuibuilder.types.component_property._serialize_json(
             value["url"]
         )
     if "anchor" in value:
         import capo_amplifyuibuilder.types.component_property
 
-        out["anchor"] = capo_amplifyuibuilder.types.component_property.serialize_json(
+        out["anchor"] = capo_amplifyuibuilder.types.component_property._serialize_json(
             value["anchor"]
         )
     if "target" in value:
         import capo_amplifyuibuilder.types.component_property
 
-        out["target"] = capo_amplifyuibuilder.types.component_property.serialize_json(
+        out["target"] = capo_amplifyuibuilder.types.component_property._serialize_json(
             value["target"]
         )
     if "global" in value:
         import capo_amplifyuibuilder.types.component_property
 
-        out["global"] = capo_amplifyuibuilder.types.component_property.serialize_json(
+        out["global"] = capo_amplifyuibuilder.types.component_property._serialize_json(
             value["global"]
         )
     if "model" in value:
@@ -80,71 +80,79 @@ def serialize_json(value: ActionParameters) -> dict:
     if "id" in value:
         import capo_amplifyuibuilder.types.component_property
 
-        out["id"] = capo_amplifyuibuilder.types.component_property.serialize_json(
+        out["id"] = capo_amplifyuibuilder.types.component_property._serialize_json(
             value["id"]
         )
     if "fields" in value:
         import capo_amplifyuibuilder.types.component_properties
 
-        out["fields"] = capo_amplifyuibuilder.types.component_properties.serialize_json(
-            value["fields"]
+        out["fields"] = (
+            capo_amplifyuibuilder.types.component_properties._serialize_json(
+                value["fields"]
+            )
         )
     if "state" in value:
         import capo_amplifyuibuilder.types.mutation_action_set_state_parameter
 
         out["state"] = (
-            capo_amplifyuibuilder.types.mutation_action_set_state_parameter.serialize_json(
+            capo_amplifyuibuilder.types.mutation_action_set_state_parameter._serialize_json(
                 value["state"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ActionParameters:
+def _deserialize_json(data: dict) -> ActionParameters:
     out: ActionParameters = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_amplifyuibuilder.types.component_property
 
-        out["type"] = capo_amplifyuibuilder.types.component_property.deserialize_json(
+        out["type"] = capo_amplifyuibuilder.types.component_property._deserialize_json(
             data["type"]
         )
     if data.get("url") is not None:
         import capo_amplifyuibuilder.types.component_property
 
-        out["url"] = capo_amplifyuibuilder.types.component_property.deserialize_json(
+        out["url"] = capo_amplifyuibuilder.types.component_property._deserialize_json(
             data["url"]
         )
     if data.get("anchor") is not None:
         import capo_amplifyuibuilder.types.component_property
 
-        out["anchor"] = capo_amplifyuibuilder.types.component_property.deserialize_json(
-            data["anchor"]
+        out["anchor"] = (
+            capo_amplifyuibuilder.types.component_property._deserialize_json(
+                data["anchor"]
+            )
         )
     if data.get("target") is not None:
         import capo_amplifyuibuilder.types.component_property
 
-        out["target"] = capo_amplifyuibuilder.types.component_property.deserialize_json(
-            data["target"]
+        out["target"] = (
+            capo_amplifyuibuilder.types.component_property._deserialize_json(
+                data["target"]
+            )
         )
     if data.get("global") is not None:
         import capo_amplifyuibuilder.types.component_property
 
-        out["global"] = capo_amplifyuibuilder.types.component_property.deserialize_json(
-            data["global"]
+        out["global"] = (
+            capo_amplifyuibuilder.types.component_property._deserialize_json(
+                data["global"]
+            )
         )
     if data.get("model") is not None:
         out["model"] = data["model"]
     if data.get("id") is not None:
         import capo_amplifyuibuilder.types.component_property
 
-        out["id"] = capo_amplifyuibuilder.types.component_property.deserialize_json(
+        out["id"] = capo_amplifyuibuilder.types.component_property._deserialize_json(
             data["id"]
         )
     if data.get("fields") is not None:
         import capo_amplifyuibuilder.types.component_properties
 
         out["fields"] = (
-            capo_amplifyuibuilder.types.component_properties.deserialize_json(
+            capo_amplifyuibuilder.types.component_properties._deserialize_json(
                 data["fields"]
             )
         )
@@ -152,7 +160,7 @@ def deserialize_json(data: dict) -> ActionParameters:
         import capo_amplifyuibuilder.types.mutation_action_set_state_parameter
 
         out["state"] = (
-            capo_amplifyuibuilder.types.mutation_action_set_state_parameter.deserialize_json(
+            capo_amplifyuibuilder.types.mutation_action_set_state_parameter._deserialize_json(
                 data["state"]
             )
         )

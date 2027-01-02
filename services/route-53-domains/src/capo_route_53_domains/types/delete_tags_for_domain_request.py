@@ -17,13 +17,13 @@ class DeleteTagsForDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTagsForDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTagsForDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     import capo_route_53_domains.types.tag_key_list
 
     out["TagsToDelete"] = (
-        capo_route_53_domains.types.tag_key_list.serialize_aws_json_1_1(
+        capo_route_53_domains.types.tag_key_list._serialize_aws_json_1_1(
             value["tags_to_delete"]
         )
     )
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: DeleteTagsForDomainRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteTagsForDomainRequest) -> dict:
+def _serialize_cbor(value: DeleteTagsForDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     import capo_route_53_domains.types.tag_key_list
 
-    out["TagsToDelete"] = capo_route_53_domains.types.tag_key_list.serialize_cbor(
+    out["TagsToDelete"] = capo_route_53_domains.types.tag_key_list._serialize_cbor(
         value["tags_to_delete"]
     )
     return out

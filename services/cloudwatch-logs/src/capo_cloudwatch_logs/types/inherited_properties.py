@@ -11,7 +11,7 @@ InheritedProperties: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InheritedProperties:
+def _deserialize_aws_json_1_1(data: list) -> InheritedProperties:
     import capo_cloudwatch_logs.types.inherited_property
 
     out: InheritedProperties = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> InheritedProperties:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.inherited_property.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.inherited_property._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

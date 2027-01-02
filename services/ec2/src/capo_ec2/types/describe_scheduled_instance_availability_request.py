@@ -40,7 +40,7 @@ class DescribeScheduledInstanceAvailabilityRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeScheduledInstanceAvailabilityRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -51,13 +51,13 @@ def serialize_ec2_query(
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
     if "first_slot_start_time_range" in value:
         import capo_ec2.types.slot_date_time_range_request
 
-        capo_ec2.types.slot_date_time_range_request.serialize_ec2_query(
+        capo_ec2.types.slot_date_time_range_request._serialize_ec2_query(
             value["first_slot_start_time_range"],
             pairs,
             f"{key_prefix}FirstSlotStartTimeRange",
@@ -83,6 +83,6 @@ def serialize_ec2_query(
     if "recurrence" in value:
         import capo_ec2.types.scheduled_instance_recurrence_request
 
-        capo_ec2.types.scheduled_instance_recurrence_request.serialize_ec2_query(
+        capo_ec2.types.scheduled_instance_recurrence_request._serialize_ec2_query(
             value["recurrence"], pairs, f"{key_prefix}Recurrence"
         )

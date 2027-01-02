@@ -10,9 +10,9 @@ Sector: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Sector) -> str:
+def _serialize_json(value: Sector) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Sector:
+def _deserialize_json(data: str) -> Sector:
     return cast(Sector, data)

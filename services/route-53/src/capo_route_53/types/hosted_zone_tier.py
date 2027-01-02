@@ -11,17 +11,17 @@ HostedZoneTier: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: HostedZoneTier) -> str:
+def _to_xml_text(value: HostedZoneTier) -> str:
     return value
 
 
-def from_xml_text(text: str) -> HostedZoneTier:
+def _from_xml_text(text: str) -> HostedZoneTier:
     return cast(HostedZoneTier, text)
 
 
-def serialize_xml(value: HostedZoneTier, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: HostedZoneTier, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> HostedZoneTier:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> HostedZoneTier:
+    return _from_xml_text(el.text or "")

@@ -17,13 +17,13 @@ class ListContentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListContentsResponse:
+def _deserialize_json(data: dict) -> ListContentsResponse:
     out: ListContentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("contentSummaries") is not None:
         import capo_wisdom.types.content_summary_list
 
         out["content_summaries"] = (
-            capo_wisdom.types.content_summary_list.deserialize_json(
+            capo_wisdom.types.content_summary_list._deserialize_json(
                 data["contentSummaries"]
             )
         )

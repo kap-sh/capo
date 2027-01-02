@@ -10,18 +10,18 @@ RuleDmarcPolicy: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleDmarcPolicy) -> str:
+def _serialize_aws_json_1_0(value: RuleDmarcPolicy) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> RuleDmarcPolicy:
+def _deserialize_aws_json_1_0(data: str) -> RuleDmarcPolicy:
     return cast(RuleDmarcPolicy, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleDmarcPolicy) -> str:
+def _serialize_cbor(value: RuleDmarcPolicy) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RuleDmarcPolicy:
+def _deserialize_cbor(data: str) -> RuleDmarcPolicy:
     return cast(RuleDmarcPolicy, data)

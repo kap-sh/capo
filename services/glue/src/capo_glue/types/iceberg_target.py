@@ -24,18 +24,18 @@ class IcebergTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergTarget) -> dict:
+def _serialize_aws_json_1_1(value: IcebergTarget) -> dict:
     out: dict = {}
     if "paths" in value:
         import capo_glue.types.path_list
 
-        out["Paths"] = capo_glue.types.path_list.serialize_aws_json_1_1(value["paths"])
+        out["Paths"] = capo_glue.types.path_list._serialize_aws_json_1_1(value["paths"])
     if "connection_name" in value:
         out["ConnectionName"] = value["connection_name"]
     if "exclusions" in value:
         import capo_glue.types.path_list
 
-        out["Exclusions"] = capo_glue.types.path_list.serialize_aws_json_1_1(
+        out["Exclusions"] = capo_glue.types.path_list._serialize_aws_json_1_1(
             value["exclusions"]
         )
     if "maximum_traversal_depth" in value:
@@ -43,18 +43,20 @@ def serialize_aws_json_1_1(value: IcebergTarget) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IcebergTarget:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergTarget:
     out: IcebergTarget = {}  # type: ignore[typeddict-item]
     if data.get("Paths") is not None:
         import capo_glue.types.path_list
 
-        out["paths"] = capo_glue.types.path_list.deserialize_aws_json_1_1(data["Paths"])
+        out["paths"] = capo_glue.types.path_list._deserialize_aws_json_1_1(
+            data["Paths"]
+        )
     if data.get("ConnectionName") is not None:
         out["connection_name"] = data["ConnectionName"]
     if data.get("Exclusions") is not None:
         import capo_glue.types.path_list
 
-        out["exclusions"] = capo_glue.types.path_list.deserialize_aws_json_1_1(
+        out["exclusions"] = capo_glue.types.path_list._deserialize_aws_json_1_1(
             data["Exclusions"]
         )
     if data.get("MaximumTraversalDepth") is not None:

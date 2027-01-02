@@ -31,7 +31,7 @@ class FeaturedResultsSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsSetSummary:
+def _deserialize_aws_json_1_1(data: dict) -> FeaturedResultsSetSummary:
     out: FeaturedResultsSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("FeaturedResultsSetId") is not None:
         out["featured_results_set_id"] = data["FeaturedResultsSetId"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsSetSummary:
         import capo_kendra.types.featured_results_set_status
 
         out["status"] = (
-            capo_kendra.types.featured_results_set_status.deserialize_aws_json_1_1(
+            capo_kendra.types.featured_results_set_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

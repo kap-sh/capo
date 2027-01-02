@@ -17,12 +17,12 @@ class ListCoverageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCoverageResponse:
+def _deserialize_json(data: dict) -> ListCoverageResponse:
     out: ListCoverageResponse = {}  # type: ignore[typeddict-item]
     if data.get("resources") is not None:
         import capo_guardduty.types.coverage_resources
 
-        out["resources"] = capo_guardduty.types.coverage_resources.deserialize_json(
+        out["resources"] = capo_guardduty.types.coverage_resources._deserialize_json(
             data["resources"]
         )
     if data.get("nextToken") is not None:

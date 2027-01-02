@@ -26,13 +26,13 @@ class DefaultHyperParameterRanges(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DefaultHyperParameterRanges:
+def _deserialize_aws_json_1_1(data: dict) -> DefaultHyperParameterRanges:
     out: DefaultHyperParameterRanges = {}  # type: ignore[typeddict-item]
     if data.get("integerHyperParameterRanges") is not None:
         import capo_personalize.types.default_integer_hyper_parameter_ranges
 
         out["integer_hyper_parameter_ranges"] = (
-            capo_personalize.types.default_integer_hyper_parameter_ranges.deserialize_aws_json_1_1(
+            capo_personalize.types.default_integer_hyper_parameter_ranges._deserialize_aws_json_1_1(
                 data["integerHyperParameterRanges"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultHyperParameterRanges:
         import capo_personalize.types.default_continuous_hyper_parameter_ranges
 
         out["continuous_hyper_parameter_ranges"] = (
-            capo_personalize.types.default_continuous_hyper_parameter_ranges.deserialize_aws_json_1_1(
+            capo_personalize.types.default_continuous_hyper_parameter_ranges._deserialize_aws_json_1_1(
                 data["continuousHyperParameterRanges"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultHyperParameterRanges:
         import capo_personalize.types.default_categorical_hyper_parameter_ranges
 
         out["categorical_hyper_parameter_ranges"] = (
-            capo_personalize.types.default_categorical_hyper_parameter_ranges.deserialize_aws_json_1_1(
+            capo_personalize.types.default_categorical_hyper_parameter_ranges._deserialize_aws_json_1_1(
                 data["categoricalHyperParameterRanges"]
             )
         )

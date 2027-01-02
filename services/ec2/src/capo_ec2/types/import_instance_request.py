@@ -28,7 +28,7 @@ class ImportInstanceRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ImportInstanceRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -39,37 +39,37 @@ def serialize_ec2_query(
     if "launch_specification" in value:
         import capo_ec2.types.import_instance_launch_specification
 
-        capo_ec2.types.import_instance_launch_specification.serialize_ec2_query(
+        capo_ec2.types.import_instance_launch_specification._serialize_ec2_query(
             value["launch_specification"], pairs, f"{key_prefix}LaunchSpecification"
         )
     if "disk_images" in value:
         import capo_ec2.types.disk_image_list
 
-        capo_ec2.types.disk_image_list.serialize_ec2_query(
+        capo_ec2.types.disk_image_list._serialize_ec2_query(
             value["disk_images"], pairs, f"{key_prefix}DiskImage"
         )
     if "platform" in value:
         import capo_ec2.types.platform_values
 
-        capo_ec2.types.platform_values.serialize_ec2_query(
+        capo_ec2.types.platform_values._serialize_ec2_query(
             value["platform"], pairs, f"{key_prefix}Platform"
         )
 
 
-def redact_sensitive(value: ImportInstanceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ImportInstanceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "launch_specification" in value:
         import capo_ec2.types.import_instance_launch_specification
 
         out["launch_specification"] = (
-            capo_ec2.types.import_instance_launch_specification.redact_sensitive(
+            capo_ec2.types.import_instance_launch_specification._redact_sensitive(
                 value["launch_specification"]
             )
         )
     if "disk_images" in value:
         import capo_ec2.types.disk_image_list
 
-        out["disk_images"] = capo_ec2.types.disk_image_list.redact_sensitive(
+        out["disk_images"] = capo_ec2.types.disk_image_list._redact_sensitive(
             value["disk_images"]
         )
     return out

@@ -17,20 +17,20 @@ class AssetBundleExportJobThemeOverrideProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleExportJobThemeOverrideProperties) -> dict:
+def _serialize_json(value: AssetBundleExportJobThemeOverrideProperties) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     import capo_quicksight.types.asset_bundle_export_job_theme_property_to_override_list
 
     out["Properties"] = (
-        capo_quicksight.types.asset_bundle_export_job_theme_property_to_override_list.serialize_json(
+        capo_quicksight.types.asset_bundle_export_job_theme_property_to_override_list._serialize_json(
             value["properties"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleExportJobThemeOverrideProperties:
+def _deserialize_json(data: dict) -> AssetBundleExportJobThemeOverrideProperties:
     out: AssetBundleExportJobThemeOverrideProperties = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AssetBundleExportJobThemeOverrideProperties:
         import capo_quicksight.types.asset_bundle_export_job_theme_property_to_override_list
 
         out["properties"] = (
-            capo_quicksight.types.asset_bundle_export_job_theme_property_to_override_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_export_job_theme_property_to_override_list._deserialize_json(
                 data["Properties"]
             )
         )

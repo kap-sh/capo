@@ -11,7 +11,7 @@ AccessControlConfigurationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AccessControlConfigurationSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> AccessControlConfigurationSummaryList:
     import capo_kendra.types.access_control_configuration_summary
 
     out: AccessControlConfigurationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AccessControlConfigurationSummaryLis
         if item is None:
             continue
         out.append(
-            capo_kendra.types.access_control_configuration_summary.deserialize_aws_json_1_1(
+            capo_kendra.types.access_control_configuration_summary._deserialize_aws_json_1_1(
                 item
             )
         )

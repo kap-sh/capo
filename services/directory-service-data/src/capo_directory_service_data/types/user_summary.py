@@ -25,7 +25,7 @@ class UserSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserSummary:
+def _deserialize_json(data: dict) -> UserSummary:
     out: UserSummary = {}  # type: ignore[typeddict-item]
     if data.get("SID") is not None:
         out["sid"] = data["SID"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> UserSummary:
     return out
 
 
-def redact_sensitive(value: UserSummary) -> dict[str, Any]:
+def _redact_sensitive(value: UserSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "given_name" in value:
         out["given_name"] = "*** Sensitive Data Redacted ***"

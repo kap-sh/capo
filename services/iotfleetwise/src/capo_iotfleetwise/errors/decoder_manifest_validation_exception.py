@@ -26,13 +26,13 @@ class DecoderManifestValidationException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DecoderManifestValidationException_:
+def _deserialize_aws_json_1_0(data: dict) -> DecoderManifestValidationException_:
     out: DecoderManifestValidationException_ = {}  # type: ignore[typeddict-item]
     if data.get("invalidSignals") is not None:
         import capo_iotfleetwise.types.invalid_signal_decoders
 
         out["invalid_signals"] = (
-            capo_iotfleetwise.types.invalid_signal_decoders.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.invalid_signal_decoders._deserialize_aws_json_1_0(
                 data["invalidSignals"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> DecoderManifestValidationException_:
         import capo_iotfleetwise.types.invalid_network_interfaces
 
         out["invalid_network_interfaces"] = (
-            capo_iotfleetwise.types.invalid_network_interfaces.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.invalid_network_interfaces._deserialize_aws_json_1_0(
                 data["invalidNetworkInterfaces"]
             )
         )
@@ -72,7 +72,7 @@ class DecoderManifestValidationException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "DecoderManifestValidationException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

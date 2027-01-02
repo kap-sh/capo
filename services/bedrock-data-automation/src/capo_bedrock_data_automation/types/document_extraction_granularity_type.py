@@ -12,9 +12,9 @@ DocumentExtractionGranularityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentExtractionGranularityType) -> str:
+def _serialize_json(value: DocumentExtractionGranularityType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DocumentExtractionGranularityType:
+def _deserialize_json(data: str) -> DocumentExtractionGranularityType:
     return cast(DocumentExtractionGranularityType, data)

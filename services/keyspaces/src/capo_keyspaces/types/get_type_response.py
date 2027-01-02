@@ -40,7 +40,7 @@ class GetTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetTypeResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetTypeResponse:
     out: GetTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
         out["keyspace_name"] = data["keyspaceName"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTypeResponse:
         import capo_keyspaces.types.field_list
 
         out["field_definitions"] = (
-            capo_keyspaces.types.field_list.deserialize_aws_json_1_0(
+            capo_keyspaces.types.field_list._deserialize_aws_json_1_0(
                 data["fieldDefinitions"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTypeResponse:
         import capo_keyspaces.types.timestamp
 
         out["last_modified_timestamp"] = (
-            capo_keyspaces.types.timestamp.deserialize_aws_json_1_0(
+            capo_keyspaces.types.timestamp._deserialize_aws_json_1_0(
                 data["lastModifiedTimestamp"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTypeResponse:
         import capo_keyspaces.types.table_name_list
 
         out["direct_referring_tables"] = (
-            capo_keyspaces.types.table_name_list.deserialize_aws_json_1_0(
+            capo_keyspaces.types.table_name_list._deserialize_aws_json_1_0(
                 data["directReferringTables"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTypeResponse:
         import capo_keyspaces.types.type_name_list
 
         out["direct_parent_types"] = (
-            capo_keyspaces.types.type_name_list.deserialize_aws_json_1_0(
+            capo_keyspaces.types.type_name_list._deserialize_aws_json_1_0(
                 data["directParentTypes"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTypeResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetTypeResponse:
+def _deserialize_cbor(data: dict) -> GetTypeResponse:
     out: GetTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
         out["keyspace_name"] = data["keyspaceName"]
@@ -109,14 +109,14 @@ def deserialize_cbor(data: dict) -> GetTypeResponse:
     if data.get("fieldDefinitions") is not None:
         import capo_keyspaces.types.field_list
 
-        out["field_definitions"] = capo_keyspaces.types.field_list.deserialize_cbor(
+        out["field_definitions"] = capo_keyspaces.types.field_list._deserialize_cbor(
             data["fieldDefinitions"]
         )
     if data.get("lastModifiedTimestamp") is not None:
         import capo_keyspaces.types.timestamp
 
         out["last_modified_timestamp"] = (
-            capo_keyspaces.types.timestamp.deserialize_cbor(
+            capo_keyspaces.types.timestamp._deserialize_cbor(
                 data["lastModifiedTimestamp"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_cbor(data: dict) -> GetTypeResponse:
         import capo_keyspaces.types.table_name_list
 
         out["direct_referring_tables"] = (
-            capo_keyspaces.types.table_name_list.deserialize_cbor(
+            capo_keyspaces.types.table_name_list._deserialize_cbor(
                 data["directReferringTables"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_cbor(data: dict) -> GetTypeResponse:
         import capo_keyspaces.types.type_name_list
 
         out["direct_parent_types"] = (
-            capo_keyspaces.types.type_name_list.deserialize_cbor(
+            capo_keyspaces.types.type_name_list._deserialize_cbor(
                 data["directParentTypes"]
             )
         )

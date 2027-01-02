@@ -24,13 +24,13 @@ class GetSessionTokenResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetSessionTokenResponse:
+def _deserialize_query(el: Element) -> GetSessionTokenResponse:
     out: GetSessionTokenResponse = {}  # type: ignore[typeddict-item]
     child_credentials = el.find("Credentials")
     if child_credentials is not None:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.deserialize_query(
+        out["credentials"] = capo_sts.types.credentials._deserialize_query(
             child_credentials
         )
     child_session_token_utilization = el.find("SessionTokenUtilization")
@@ -44,12 +44,12 @@ def deserialize_query(el: Element) -> GetSessionTokenResponse:
     return out
 
 
-def redact_sensitive(value: GetSessionTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSessionTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         import capo_sts.types.credentials
 
-        out["credentials"] = capo_sts.types.credentials.redact_sensitive(
+        out["credentials"] = capo_sts.types.credentials._redact_sensitive(
             value["credentials"]
         )
     return out

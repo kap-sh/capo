@@ -11,18 +11,18 @@ DicomMetadataMappings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DicomMetadataMappings) -> list:
+def _serialize_json(value: DicomMetadataMappings) -> list:
     import capo_medical_imaging.types.dicom_metadata_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_medical_imaging.types.dicom_metadata_mapping.serialize_json(item)
+            capo_medical_imaging.types.dicom_metadata_mapping._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> DicomMetadataMappings:
+def _deserialize_json(data: list) -> DicomMetadataMappings:
     import capo_medical_imaging.types.dicom_metadata_mapping
 
     out: DicomMetadataMappings = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> DicomMetadataMappings:
         if item is None:
             continue
         out.append(
-            capo_medical_imaging.types.dicom_metadata_mapping.deserialize_json(item)
+            capo_medical_imaging.types.dicom_metadata_mapping._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: DicomMetadataMappings) -> list[Any]:
+def _redact_sensitive(value: DicomMetadataMappings) -> list[Any]:
     import capo_medical_imaging.types.dicom_metadata_mapping
 
     return [
-        capo_medical_imaging.types.dicom_metadata_mapping.redact_sensitive(item)
+        capo_medical_imaging.types.dicom_metadata_mapping._redact_sensitive(item)
         for item in value
     ]

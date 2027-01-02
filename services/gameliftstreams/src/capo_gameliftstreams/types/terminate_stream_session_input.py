@@ -16,6 +16,6 @@ class TerminateStreamSessionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TerminateStreamSessionInput) -> dict:
+def _serialize_json(value: TerminateStreamSessionInput) -> dict:
     out: dict = {}
     return out

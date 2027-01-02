@@ -19,13 +19,13 @@ class AdvancedSecurityOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdvancedSecurityOptionsStatus:
+def _deserialize_json(data: dict) -> AdvancedSecurityOptionsStatus:
     out: AdvancedSecurityOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_elasticsearch_service.types.advanced_security_options
 
         out["options"] = (
-            capo_elasticsearch_service.types.advanced_security_options.deserialize_json(
+            capo_elasticsearch_service.types.advanced_security_options._deserialize_json(
                 data["Options"]
             )
         )
@@ -34,8 +34,10 @@ def deserialize_json(data: dict) -> AdvancedSecurityOptionsStatus:
     if data.get("Status") is not None:
         import capo_elasticsearch_service.types.option_status
 
-        out["status"] = capo_elasticsearch_service.types.option_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_elasticsearch_service.types.option_status._deserialize_json(
+                data["Status"]
+            )
         )
     else:
         raise DeserializationError("AdvancedSecurityOptionsStatus.status required")

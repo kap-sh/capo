@@ -38,7 +38,7 @@ class SubjectDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubjectDetail:
+def _deserialize_json(data: dict) -> SubjectDetail:
     out: SubjectDetail = {}  # type: ignore[typeddict-item]
     if data.get("subjectArn") is not None:
         out["subject_arn"] = data["subjectArn"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> SubjectDetail:
         import capo_rolesanywhere.types.credential_summaries
 
         out["credentials"] = (
-            capo_rolesanywhere.types.credential_summaries.deserialize_json(
+            capo_rolesanywhere.types.credential_summaries._deserialize_json(
                 data["credentials"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> SubjectDetail:
         import capo_rolesanywhere.types.instance_properties
 
         out["instance_properties"] = (
-            capo_rolesanywhere.types.instance_properties.deserialize_json(
+            capo_rolesanywhere.types.instance_properties._deserialize_json(
                 data["instanceProperties"]
             )
         )

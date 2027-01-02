@@ -9,10 +9,10 @@ SearchInList: TypeAlias = list["capo_datazone.types.search_in_item.SearchInItem"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchInList) -> list:
+def _serialize_json(value: SearchInList) -> list:
     import capo_datazone.types.search_in_item
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.search_in_item.serialize_json(item))
+        out.append(capo_datazone.types.search_in_item._serialize_json(item))
     return out

@@ -13,21 +13,21 @@ JobParameters: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: JobParameters) -> dict:
+def _serialize_json(input_to_serialize: JobParameters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_deadline.types.job_parameter
 
-        out[key] = capo_deadline.types.job_parameter.serialize_json(value)
+        out[key] = capo_deadline.types.job_parameter._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> JobParameters:
+def _deserialize_json(data: dict) -> JobParameters:
     out: JobParameters = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_deadline.types.job_parameter
 
-        out[key] = capo_deadline.types.job_parameter.deserialize_json(value)
+        out[key] = capo_deadline.types.job_parameter._deserialize_json(value)
     return out

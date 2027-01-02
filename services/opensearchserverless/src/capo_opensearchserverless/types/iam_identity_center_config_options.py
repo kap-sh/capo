@@ -35,7 +35,7 @@ class IamIdentityCenterConfigOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IamIdentityCenterConfigOptions:
+def _deserialize_aws_json_1_0(data: dict) -> IamIdentityCenterConfigOptions:
     out: IamIdentityCenterConfigOptions = {}  # type: ignore[typeddict-item]
     if data.get("instanceArn") is not None:
         out["instance_arn"] = data["instanceArn"]

@@ -29,7 +29,7 @@ EncryptionSettings: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EncryptionSettings) -> dict:
+def _serialize_aws_json_1_0(value: EncryptionSettings) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EncryptionSettings: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: EncryptionSettings) -> dict:
         import capo_verifiedpermissions.types.kms_encryption_settings
 
         return {
-            "kmsEncryptionSettings": capo_verifiedpermissions.types.kms_encryption_settings.serialize_aws_json_1_0(
+            "kmsEncryptionSettings": capo_verifiedpermissions.types.kms_encryption_settings._serialize_aws_json_1_0(
                 value["kmsEncryptionSettings"]
             )
         }

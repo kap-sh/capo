@@ -19,13 +19,15 @@ class DescribeStacksOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeStacksOutput:
+def _deserialize_query(el: Element) -> DescribeStacksOutput:
     out: DescribeStacksOutput = {}  # type: ignore[typeddict-item]
     child_stacks = el.find("Stacks")
     if child_stacks is not None:
         import capo_cloudformation.types.stacks
 
-        out["stacks"] = capo_cloudformation.types.stacks.deserialize_query(child_stacks)
+        out["stacks"] = capo_cloudformation.types.stacks._deserialize_query(
+            child_stacks
+        )
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
         out["next_token"] = str(child_next_token.text or "")

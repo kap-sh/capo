@@ -15,25 +15,25 @@ class PeriodicStateTemplateUpdateStrategy(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PeriodicStateTemplateUpdateStrategy) -> dict:
+def _serialize_aws_json_1_0(value: PeriodicStateTemplateUpdateStrategy) -> dict:
     out: dict = {}
     import capo_iotfleetwise.types.time_period
 
     out["stateTemplateUpdateRate"] = (
-        capo_iotfleetwise.types.time_period.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.time_period._serialize_aws_json_1_0(
             value["state_template_update_rate"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PeriodicStateTemplateUpdateStrategy:
+def _deserialize_aws_json_1_0(data: dict) -> PeriodicStateTemplateUpdateStrategy:
     out: PeriodicStateTemplateUpdateStrategy = {}  # type: ignore[typeddict-item]
     if data.get("stateTemplateUpdateRate") is not None:
         import capo_iotfleetwise.types.time_period
 
         out["state_template_update_rate"] = (
-            capo_iotfleetwise.types.time_period.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.time_period._deserialize_aws_json_1_0(
                 data["stateTemplateUpdateRate"]
             )
         )

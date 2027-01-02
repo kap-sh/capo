@@ -11,7 +11,7 @@ RemediationExceptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RemediationExceptions:
+def _deserialize_aws_json_1_1(data: list) -> RemediationExceptions:
     import capo_config_service.types.remediation_exception
 
     out: RemediationExceptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RemediationExceptions:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.remediation_exception.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_exception._deserialize_aws_json_1_1(
                 item
             )
         )

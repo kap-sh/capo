@@ -17,12 +17,12 @@ class ListDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDomainsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDomainsResponse:
     out: ListDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:
         import capo_sagemaker.types.domain_list
 
-        out["domains"] = capo_sagemaker.types.domain_list.deserialize_aws_json_1_1(
+        out["domains"] = capo_sagemaker.types.domain_list._deserialize_aws_json_1_1(
             data["Domains"]
         )
     if data.get("NextToken") is not None:

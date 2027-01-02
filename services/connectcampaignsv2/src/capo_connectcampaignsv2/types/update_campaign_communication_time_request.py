@@ -15,12 +15,12 @@ class UpdateCampaignCommunicationTimeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCampaignCommunicationTimeRequest) -> dict:
+def _serialize_json(value: UpdateCampaignCommunicationTimeRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.communication_time_config
 
     out["communicationTimeConfig"] = (
-        capo_connectcampaignsv2.types.communication_time_config.serialize_json(
+        capo_connectcampaignsv2.types.communication_time_config._serialize_json(
             value["communication_time_config"]
         )
     )

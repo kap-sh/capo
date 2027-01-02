@@ -20,7 +20,7 @@ class PolicyEventDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyEventDetails:
+def _deserialize_json(data: dict) -> PolicyEventDetails:
     out: PolicyEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> PolicyEventDetails:
         import capo_resiliencehubv2.types.policy_event_metadata
 
         out["event_metadata"] = (
-            capo_resiliencehubv2.types.policy_event_metadata.deserialize_json(
+            capo_resiliencehubv2.types.policy_event_metadata._deserialize_json(
                 data["eventMetadata"]
             )
         )

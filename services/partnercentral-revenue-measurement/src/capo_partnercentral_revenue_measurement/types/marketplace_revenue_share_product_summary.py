@@ -26,7 +26,7 @@ class MarketplaceRevenueShareProductSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MarketplaceRevenueShareProductSummary:
+def _deserialize_cbor(data: dict) -> MarketplaceRevenueShareProductSummary:
     out: MarketplaceRevenueShareProductSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProductId") is not None:
         out["product_id"] = data["ProductId"]
@@ -40,7 +40,7 @@ def deserialize_cbor(data: dict) -> MarketplaceRevenueShareProductSummary:
         import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_summary_list
 
         out["accounts"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_summary_list.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_summary_list._deserialize_cbor(
                 data["Accounts"]
             )
         )

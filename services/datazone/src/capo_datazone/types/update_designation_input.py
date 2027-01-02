@@ -30,7 +30,7 @@ class UpdateDesignationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDesignationInput) -> dict:
+def _serialize_json(value: UpdateDesignationInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateDesignationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateDesignationInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDesignationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -26,7 +26,7 @@ class MediaConnectFlowRouterInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaConnectFlowRouterInputConfiguration) -> dict:
+def _serialize_json(value: MediaConnectFlowRouterInputConfiguration) -> dict:
     out: dict = {}
     if "flow_arn" in value:
         out["flowArn"] = value["flow_arn"]
@@ -35,14 +35,14 @@ def serialize_json(value: MediaConnectFlowRouterInputConfiguration) -> dict:
     import capo_mediaconnect.types.flow_transit_encryption
 
     out["sourceTransitDecryption"] = (
-        capo_mediaconnect.types.flow_transit_encryption.serialize_json(
+        capo_mediaconnect.types.flow_transit_encryption._serialize_json(
             value["source_transit_decryption"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MediaConnectFlowRouterInputConfiguration:
+def _deserialize_json(data: dict) -> MediaConnectFlowRouterInputConfiguration:
     out: MediaConnectFlowRouterInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:
         out["flow_arn"] = data["flowArn"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> MediaConnectFlowRouterInputConfiguration:
         import capo_mediaconnect.types.flow_transit_encryption
 
         out["source_transit_decryption"] = (
-            capo_mediaconnect.types.flow_transit_encryption.deserialize_json(
+            capo_mediaconnect.types.flow_transit_encryption._deserialize_json(
                 data["sourceTransitDecryption"]
             )
         )

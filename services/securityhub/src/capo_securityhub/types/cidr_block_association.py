@@ -22,7 +22,7 @@ class CidrBlockAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CidrBlockAssociation) -> dict:
+def _serialize_json(value: CidrBlockAssociation) -> dict:
     out: dict = {}
     if "association_id" in value:
         out["AssociationId"] = value["association_id"]
@@ -33,7 +33,7 @@ def serialize_json(value: CidrBlockAssociation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CidrBlockAssociation:
+def _deserialize_json(data: dict) -> CidrBlockAssociation:
     out: CidrBlockAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]

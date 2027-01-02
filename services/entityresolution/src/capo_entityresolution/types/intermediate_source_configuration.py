@@ -14,13 +14,13 @@ class IntermediateSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntermediateSourceConfiguration) -> dict:
+def _serialize_json(value: IntermediateSourceConfiguration) -> dict:
     out: dict = {}
     out["intermediateS3Path"] = value["intermediate_s3_path"]
     return out
 
 
-def deserialize_json(data: dict) -> IntermediateSourceConfiguration:
+def _deserialize_json(data: dict) -> IntermediateSourceConfiguration:
     out: IntermediateSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("intermediateS3Path") is not None:
         out["intermediate_s3_path"] = data["intermediateS3Path"]

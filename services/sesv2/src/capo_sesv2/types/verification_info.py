@@ -22,30 +22,30 @@ class VerificationInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VerificationInfo:
+def _deserialize_json(data: dict) -> VerificationInfo:
     out: VerificationInfo = {}  # type: ignore[typeddict-item]
     if data.get("LastCheckedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["last_checked_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["last_checked_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["LastCheckedTimestamp"]
         )
     if data.get("LastSuccessTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["last_success_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["last_success_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["LastSuccessTimestamp"]
         )
     if data.get("ErrorType") is not None:
         import capo_sesv2.types.verification_error
 
-        out["error_type"] = capo_sesv2.types.verification_error.deserialize_json(
+        out["error_type"] = capo_sesv2.types.verification_error._deserialize_json(
             data["ErrorType"]
         )
     if data.get("SOARecord") is not None:
         import capo_sesv2.types.soa_record
 
-        out["soa_record"] = capo_sesv2.types.soa_record.deserialize_json(
+        out["soa_record"] = capo_sesv2.types.soa_record._deserialize_json(
             data["SOARecord"]
         )
     return out

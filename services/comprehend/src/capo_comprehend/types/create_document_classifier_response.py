@@ -16,7 +16,7 @@ class CreateDocumentClassifierResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDocumentClassifierResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDocumentClassifierResponse:
     out: CreateDocumentClassifierResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierArn") is not None:
         out["document_classifier_arn"] = data["DocumentClassifierArn"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDocumentClassifierResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateDocumentClassifierResponse:
+def _deserialize_cbor(data: dict) -> CreateDocumentClassifierResponse:
     out: CreateDocumentClassifierResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierArn") is not None:
         out["document_classifier_arn"] = data["DocumentClassifierArn"]

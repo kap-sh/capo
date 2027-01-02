@@ -19,12 +19,12 @@ class ListCoverageStatisticsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCoverageStatisticsResponse:
+def _deserialize_json(data: dict) -> ListCoverageStatisticsResponse:
     out: ListCoverageStatisticsResponse = {}  # type: ignore[typeddict-item]
     if data.get("countsByGroup") is not None:
         import capo_inspector2.types.counts_list
 
-        out["counts_by_group"] = capo_inspector2.types.counts_list.deserialize_json(
+        out["counts_by_group"] = capo_inspector2.types.counts_list._deserialize_json(
             data["countsByGroup"]
         )
     if data.get("totalCounts") is not None:

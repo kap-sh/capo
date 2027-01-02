@@ -19,7 +19,7 @@ class UpdateTopicResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTopicResponse:
+def _deserialize_json(data: dict) -> UpdateTopicResponse:
     out: UpdateTopicResponse = {}  # type: ignore[typeddict-item]
     if data.get("topicArn") is not None:
         out["topic_arn"] = data["topicArn"]
@@ -28,5 +28,5 @@ def deserialize_json(data: dict) -> UpdateTopicResponse:
     if data.get("status") is not None:
         import capo_kafka.types.topic_state
 
-        out["status"] = capo_kafka.types.topic_state.deserialize_json(data["status"])
+        out["status"] = capo_kafka.types.topic_state._deserialize_json(data["status"])
     return out

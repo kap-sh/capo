@@ -17,33 +17,33 @@ class PortalOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PortalOptions) -> dict:
+def _serialize_aws_json_1_1(value: PortalOptions) -> dict:
     out: dict = {}
     if "sign_in_options" in value:
         import capo_sso_admin.types.sign_in_options
 
         out["SignInOptions"] = (
-            capo_sso_admin.types.sign_in_options.serialize_aws_json_1_1(
+            capo_sso_admin.types.sign_in_options._serialize_aws_json_1_1(
                 value["sign_in_options"]
             )
         )
     import capo_sso_admin.types.application_visibility
 
     out["Visibility"] = (
-        capo_sso_admin.types.application_visibility.serialize_aws_json_1_1(
+        capo_sso_admin.types.application_visibility._serialize_aws_json_1_1(
             value.get("visibility", "ENABLED")
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PortalOptions:
+def _deserialize_aws_json_1_1(data: dict) -> PortalOptions:
     out: PortalOptions = {}  # type: ignore[typeddict-item]
     if data.get("SignInOptions") is not None:
         import capo_sso_admin.types.sign_in_options
 
         out["sign_in_options"] = (
-            capo_sso_admin.types.sign_in_options.deserialize_aws_json_1_1(
+            capo_sso_admin.types.sign_in_options._deserialize_aws_json_1_1(
                 data["SignInOptions"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> PortalOptions:
         import capo_sso_admin.types.application_visibility
 
         out["visibility"] = (
-            capo_sso_admin.types.application_visibility.deserialize_aws_json_1_1(
+            capo_sso_admin.types.application_visibility._deserialize_aws_json_1_1(
                 data["Visibility"]
             )
         )

@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_cloud9.errors.bad_request_exception.BadRequestException.from_aws_json_1_1(
+            raise capo_cloud9.errors.bad_request_exception.BadRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_cloud9.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_cloud9.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_cloud9.errors.forbidden_exception.ForbiddenException.from_aws_json_1_1(
+            raise capo_cloud9.errors.forbidden_exception.ForbiddenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_cloud9.errors.internal_server_error_exception.InternalServerErrorException.from_aws_json_1_1(
+            raise capo_cloud9.errors.internal_server_error_exception.InternalServerErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_cloud9.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_cloud9.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_cloud9.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_cloud9.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_cloud9.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_cloud9.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloud9.types.create_environment_ec2_result.CreateEnvironmentEC2Result:
     out: capo_cloud9.types.create_environment_ec2_result.CreateEnvironmentEC2Result = (
-        capo_cloud9.types.create_environment_ec2_result.deserialize_aws_json_1_1(
+        capo_cloud9.types.create_environment_ec2_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloud9.types.create_environment_ec2_result.CreateEnvironmentEC2Result:
     out: capo_cloud9.types.create_environment_ec2_result.CreateEnvironmentEC2Result = (
-        capo_cloud9.types.create_environment_ec2_result.deserialize_aws_json_1_1(
+        capo_cloud9.types.create_environment_ec2_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -135,7 +135,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSCloud9WorkspaceManagementService.CreateEnvironmentEC2"
     body: bytes | None = json.dumps(
-        capo_cloud9.types.create_environment_ec2_request.serialize_aws_json_1_1(input_),
+        capo_cloud9.types.create_environment_ec2_request._serialize_aws_json_1_1(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

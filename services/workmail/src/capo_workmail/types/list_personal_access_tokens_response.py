@@ -19,7 +19,7 @@ class ListPersonalAccessTokensResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPersonalAccessTokensResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListPersonalAccessTokensResponse:
     out: ListPersonalAccessTokensResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListPersonalAccessTokensResponse:
         import capo_workmail.types.personal_access_token_summary_list
 
         out["personal_access_token_summaries"] = (
-            capo_workmail.types.personal_access_token_summary_list.deserialize_aws_json_1_1(
+            capo_workmail.types.personal_access_token_summary_list._deserialize_aws_json_1_1(
                 data["PersonalAccessTokenSummaries"]
             )
         )

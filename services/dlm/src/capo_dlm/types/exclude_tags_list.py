@@ -9,21 +9,21 @@ ExcludeTagsList: TypeAlias = list["capo_dlm.types.tag.Tag"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExcludeTagsList) -> list:
+def _serialize_json(value: ExcludeTagsList) -> list:
     import capo_dlm.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_dlm.types.tag.serialize_json(item))
+        out.append(capo_dlm.types.tag._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ExcludeTagsList:
+def _deserialize_json(data: list) -> ExcludeTagsList:
     import capo_dlm.types.tag
 
     out: ExcludeTagsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dlm.types.tag.deserialize_json(item))
+        out.append(capo_dlm.types.tag._deserialize_json(item))
     return out

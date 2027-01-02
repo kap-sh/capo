@@ -20,6 +20,6 @@ class ListBranchesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBranchesRequest) -> dict:
+def _serialize_json(value: ListBranchesRequest) -> dict:
     out: dict = {}
     return out

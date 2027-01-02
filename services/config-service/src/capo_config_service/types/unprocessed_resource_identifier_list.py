@@ -11,7 +11,7 @@ UnprocessedResourceIdentifierList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UnprocessedResourceIdentifierList:
+def _deserialize_aws_json_1_1(data: list) -> UnprocessedResourceIdentifierList:
     import capo_config_service.types.aggregate_resource_identifier
 
     out: UnprocessedResourceIdentifierList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> UnprocessedResourceIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.aggregate_resource_identifier.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregate_resource_identifier._deserialize_aws_json_1_1(
                 item
             )
         )

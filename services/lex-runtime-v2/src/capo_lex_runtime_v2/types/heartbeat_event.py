@@ -17,17 +17,17 @@ class HeartbeatEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HeartbeatEvent:
+def _deserialize_json(data: dict) -> HeartbeatEvent:
     out: HeartbeatEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
     return out
 
 
-def deserialize_event_json(message: Message) -> HeartbeatEvent:
+def _deserialize_event_json(message: Message) -> HeartbeatEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: HeartbeatEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

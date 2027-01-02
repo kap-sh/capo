@@ -30,7 +30,7 @@ class StartAttachmentUploadRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAttachmentUploadRequest) -> dict:
+def _serialize_json(value: StartAttachmentUploadRequest) -> dict:
     out: dict = {}
     out["ContentType"] = value["content_type"]
     out["AttachmentSizeInBytes"] = value["attachment_size_in_bytes"]

@@ -13,19 +13,19 @@ ValidStorageOptionsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ValidStorageOptionsList:
+def _deserialize_query(el: Element) -> ValidStorageOptionsList:
     import capo_rds.types.valid_storage_options
 
     out: ValidStorageOptionsList = []
     for child in el.findall("ValidStorageOptions"):
-        out.append(capo_rds.types.valid_storage_options.deserialize_query(child))
+        out.append(capo_rds.types.valid_storage_options._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ValidStorageOptionsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ValidStorageOptionsList:
     import capo_rds.types.valid_storage_options
 
     out: ValidStorageOptionsList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.valid_storage_options.deserialize_query(child))
+        out.append(capo_rds.types.valid_storage_options._deserialize_query(child))
     return out

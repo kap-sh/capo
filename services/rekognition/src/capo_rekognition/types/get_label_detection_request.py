@@ -30,7 +30,7 @@ class GetLabelDetectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLabelDetectionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLabelDetectionRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     if "max_results" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: GetLabelDetectionRequest) -> dict:
         import capo_rekognition.types.label_detection_sort_by
 
         out["SortBy"] = (
-            capo_rekognition.types.label_detection_sort_by.serialize_aws_json_1_1(
+            capo_rekognition.types.label_detection_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: GetLabelDetectionRequest) -> dict:
         import capo_rekognition.types.label_detection_aggregate_by
 
         out["AggregateBy"] = (
-            capo_rekognition.types.label_detection_aggregate_by.serialize_aws_json_1_1(
+            capo_rekognition.types.label_detection_aggregate_by._serialize_aws_json_1_1(
                 value["aggregate_by"]
             )
         )

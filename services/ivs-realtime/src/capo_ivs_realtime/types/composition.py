@@ -36,7 +36,7 @@ class Composition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Composition:
+def _deserialize_json(data: dict) -> Composition:
     out: Composition = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> Composition:
     if data.get("layout") is not None:
         import capo_ivs_realtime.types.layout_configuration
 
-        out["layout"] = capo_ivs_realtime.types.layout_configuration.deserialize_json(
+        out["layout"] = capo_ivs_realtime.types.layout_configuration._deserialize_json(
             data["layout"]
         )
     else:
@@ -61,23 +61,27 @@ def deserialize_json(data: dict) -> Composition:
     if data.get("destinations") is not None:
         import capo_ivs_realtime.types.destination_list
 
-        out["destinations"] = capo_ivs_realtime.types.destination_list.deserialize_json(
-            data["destinations"]
+        out["destinations"] = (
+            capo_ivs_realtime.types.destination_list._deserialize_json(
+                data["destinations"]
+            )
         )
     else:
         out["destinations"] = []
     if data.get("tags") is not None:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._deserialize_json(data["tags"])
     if data.get("startTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["start_time"] = capo_ivs_realtime.types.time.deserialize_json(
+        out["start_time"] = capo_ivs_realtime.types.time._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["end_time"] = capo_ivs_realtime.types.time.deserialize_json(data["endTime"])
+        out["end_time"] = capo_ivs_realtime.types.time._deserialize_json(
+            data["endTime"]
+        )
     return out

@@ -10,9 +10,9 @@ GatewayCapacity: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayCapacity) -> str:
+def _serialize_aws_json_1_1(value: GatewayCapacity) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> GatewayCapacity:
+def _deserialize_aws_json_1_1(data: str) -> GatewayCapacity:
     return cast(GatewayCapacity, data)

@@ -25,7 +25,7 @@ class CreateLensVersionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLensVersionInput) -> dict:
+def _serialize_json(value: CreateLensVersionInput) -> dict:
     out: dict = {}
     if "lens_version" in value:
         out["LensVersion"] = value["lens_version"]

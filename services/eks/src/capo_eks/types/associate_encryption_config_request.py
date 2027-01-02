@@ -19,11 +19,11 @@ class AssociateEncryptionConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateEncryptionConfigRequest) -> dict:
+def _serialize_json(value: AssociateEncryptionConfigRequest) -> dict:
     out: dict = {}
     import capo_eks.types.encryption_config_list
 
-    out["encryptionConfig"] = capo_eks.types.encryption_config_list.serialize_json(
+    out["encryptionConfig"] = capo_eks.types.encryption_config_list._serialize_json(
         value["encryption_config"]
     )
     if "client_request_token" in value:

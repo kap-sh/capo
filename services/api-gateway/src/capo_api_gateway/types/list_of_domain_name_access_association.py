@@ -11,7 +11,7 @@ ListOfDomainNameAccessAssociation: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfDomainNameAccessAssociation:
+def _deserialize_json(data: list) -> ListOfDomainNameAccessAssociation:
     import capo_api_gateway.types.domain_name_access_association
 
     out: ListOfDomainNameAccessAssociation = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> ListOfDomainNameAccessAssociation:
         if item is None:
             continue
         out.append(
-            capo_api_gateway.types.domain_name_access_association.deserialize_json(item)
+            capo_api_gateway.types.domain_name_access_association._deserialize_json(
+                item
+            )
         )
     return out

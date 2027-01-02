@@ -9,9 +9,9 @@ RegistryAuthorizerType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryAuthorizerType) -> str:
+def _serialize_json(value: RegistryAuthorizerType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RegistryAuthorizerType:
+def _deserialize_json(data: str) -> RegistryAuthorizerType:
     return cast(RegistryAuthorizerType, data)

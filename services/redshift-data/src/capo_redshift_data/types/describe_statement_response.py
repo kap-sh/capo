@@ -80,7 +80,7 @@ class DescribeStatementResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeStatementResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeStatementResponse:
     out: DescribeStatementResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStatementResponse:
         import capo_redshift_data.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_redshift_data.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_data.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["CreatedAt"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStatementResponse:
         import capo_redshift_data.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_redshift_data.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_data.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["UpdatedAt"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStatementResponse:
         import capo_redshift_data.types.sql_parameters_list
 
         out["query_parameters"] = (
-            capo_redshift_data.types.sql_parameters_list.deserialize_aws_json_1_1(
+            capo_redshift_data.types.sql_parameters_list._deserialize_aws_json_1_1(
                 data["QueryParameters"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeStatementResponse:
         import capo_redshift_data.types.sub_statement_list
 
         out["sub_statements"] = (
-            capo_redshift_data.types.sub_statement_list.deserialize_aws_json_1_1(
+            capo_redshift_data.types.sub_statement_list._deserialize_aws_json_1_1(
                 data["SubStatements"]
             )
         )

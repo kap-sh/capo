@@ -9,12 +9,12 @@ __listOfBrokerSummary: TypeAlias = list["capo_mq.types.broker_summary.BrokerSumm
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfBrokerSummary:
+def _deserialize_json(data: list) -> __listOfBrokerSummary:
     import capo_mq.types.broker_summary
 
     out: __listOfBrokerSummary = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mq.types.broker_summary.deserialize_json(item))
+        out.append(capo_mq.types.broker_summary._deserialize_json(item))
     return out

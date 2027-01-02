@@ -11,14 +11,14 @@ class ReverseGeocodingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReverseGeocodingConfig) -> dict:
+def _serialize_json(value: ReverseGeocodingConfig) -> dict:
     out: dict = {}
     out["YAttributeName"] = value["y_attribute_name"]
     out["XAttributeName"] = value["x_attribute_name"]
     return out
 
 
-def deserialize_json(data: dict) -> ReverseGeocodingConfig:
+def _deserialize_json(data: dict) -> ReverseGeocodingConfig:
     out: ReverseGeocodingConfig = {}  # type: ignore[typeddict-item]
     if data.get("YAttributeName") is not None:
         out["y_attribute_name"] = data["YAttributeName"]

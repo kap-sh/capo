@@ -23,14 +23,14 @@ class MobileSdkRelease(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MobileSdkRelease:
+def _deserialize_aws_json_1_1(data: dict) -> MobileSdkRelease:
     out: MobileSdkRelease = {}  # type: ignore[typeddict-item]
     if data.get("ReleaseVersion") is not None:
         out["release_version"] = data["ReleaseVersion"]
     if data.get("Timestamp") is not None:
         import capo_wafv2.types.timestamp
 
-        out["timestamp"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["timestamp"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["Timestamp"]
         )
     if data.get("ReleaseNotes") is not None:
@@ -38,5 +38,5 @@ def deserialize_aws_json_1_1(data: dict) -> MobileSdkRelease:
     if data.get("Tags") is not None:
         import capo_wafv2.types.tag_list
 
-        out["tags"] = capo_wafv2.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_wafv2.types.tag_list._deserialize_aws_json_1_1(data["Tags"])
     return out

@@ -22,7 +22,7 @@ class StateEnteredEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StateEnteredEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> StateEnteredEventDetails:
     out: StateEnteredEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -34,14 +34,14 @@ def deserialize_aws_json_1_0(data: dict) -> StateEnteredEventDetails:
         import capo_sfn.types.history_event_execution_data_details
 
         out["input_details"] = (
-            capo_sfn.types.history_event_execution_data_details.deserialize_aws_json_1_0(
+            capo_sfn.types.history_event_execution_data_details._deserialize_aws_json_1_0(
                 data["inputDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StateEnteredEventDetails) -> dict[str, Any]:
+def _redact_sensitive(value: StateEnteredEventDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"

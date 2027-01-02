@@ -20,18 +20,18 @@ class CreateCentralizationRuleForOrganizationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCentralizationRuleForOrganizationInput) -> dict:
+def _serialize_json(value: CreateCentralizationRuleForOrganizationInput) -> dict:
     out: dict = {}
     out["RuleName"] = value["rule_name"]
     import capo_observabilityadmin.types.centralization_rule
 
-    out["Rule"] = capo_observabilityadmin.types.centralization_rule.serialize_json(
+    out["Rule"] = capo_observabilityadmin.types.centralization_rule._serialize_json(
         value["rule"]
     )
     if "tags" in value:
         import capo_observabilityadmin.types.tag_map_input
 
-        out["Tags"] = capo_observabilityadmin.types.tag_map_input.serialize_json(
+        out["Tags"] = capo_observabilityadmin.types.tag_map_input._serialize_json(
             value["tags"]
         )
     return out

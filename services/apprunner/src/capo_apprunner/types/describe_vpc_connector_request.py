@@ -16,7 +16,7 @@ class DescribeVpcConnectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeVpcConnectorRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeVpcConnectorRequest) -> dict:
     out: dict = {}
     out["VpcConnectorArn"] = value["vpc_connector_arn"]
     return out

@@ -9,9 +9,9 @@ TsEncryptionMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TsEncryptionMethod) -> str:
+def _serialize_json(value: TsEncryptionMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TsEncryptionMethod:
+def _deserialize_json(data: str) -> TsEncryptionMethod:
     return cast(TsEncryptionMethod, data)

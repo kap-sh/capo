@@ -15,5 +15,5 @@ FileSystemLifecycle: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> FileSystemLifecycle:
+def _deserialize_aws_json_1_1(data: str) -> FileSystemLifecycle:
     return cast(FileSystemLifecycle, data)

@@ -19,13 +19,13 @@ class ListSourceLocationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSourceLocationsResponse:
+def _deserialize_json(data: dict) -> ListSourceLocationsResponse:
     out: ListSourceLocationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_mediatailor.types.__list_of_source_location
 
         out["items"] = (
-            capo_mediatailor.types.__list_of_source_location.deserialize_json(
+            capo_mediatailor.types.__list_of_source_location._deserialize_json(
                 data["Items"]
             )
         )

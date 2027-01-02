@@ -21,7 +21,7 @@ class LambdaFunctionTimedOutEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionTimedOutEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> LambdaFunctionTimedOutEventAttributes:
     out: LambdaFunctionTimedOutEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("scheduledEventId") is not None:
         out["scheduled_event_id"] = data["scheduledEventId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionTimedOutEventAttribute
         import capo_swf.types.lambda_function_timeout_type
 
         out["timeout_type"] = (
-            capo_swf.types.lambda_function_timeout_type.deserialize_aws_json_1_0(
+            capo_swf.types.lambda_function_timeout_type._deserialize_aws_json_1_0(
                 data["timeoutType"]
             )
         )

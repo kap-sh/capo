@@ -37,7 +37,7 @@ class ImportSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ImportSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ImportSummary:
     out: ImportSummary = {}  # type: ignore[typeddict-item]
     if data.get("ImportArn") is not None:
         out["import_arn"] = data["ImportArn"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportSummary:
         import capo_dynamodb.types.import_status
 
         out["import_status"] = (
-            capo_dynamodb.types.import_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.import_status._deserialize_aws_json_1_0(
                 data["ImportStatus"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImportSummary:
         import capo_dynamodb.types.s3_bucket_source
 
         out["s3_bucket_source"] = (
-            capo_dynamodb.types.s3_bucket_source.deserialize_aws_json_1_0(
+            capo_dynamodb.types.s3_bucket_source._deserialize_aws_json_1_0(
                 data["S3BucketSource"]
             )
         )
@@ -64,21 +64,23 @@ def deserialize_aws_json_1_0(data: dict) -> ImportSummary:
     if data.get("InputFormat") is not None:
         import capo_dynamodb.types.input_format
 
-        out["input_format"] = capo_dynamodb.types.input_format.deserialize_aws_json_1_0(
-            data["InputFormat"]
+        out["input_format"] = (
+            capo_dynamodb.types.input_format._deserialize_aws_json_1_0(
+                data["InputFormat"]
+            )
         )
     if data.get("StartTime") is not None:
         import capo_dynamodb.types.import_start_time
 
         out["start_time"] = (
-            capo_dynamodb.types.import_start_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.import_start_time._deserialize_aws_json_1_0(
                 data["StartTime"]
             )
         )
     if data.get("EndTime") is not None:
         import capo_dynamodb.types.import_end_time
 
-        out["end_time"] = capo_dynamodb.types.import_end_time.deserialize_aws_json_1_0(
+        out["end_time"] = capo_dynamodb.types.import_end_time._deserialize_aws_json_1_0(
             data["EndTime"]
         )
     return out

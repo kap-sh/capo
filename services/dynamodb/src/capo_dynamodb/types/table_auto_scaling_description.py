@@ -22,21 +22,23 @@ class TableAutoScalingDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TableAutoScalingDescription:
+def _deserialize_aws_json_1_0(data: dict) -> TableAutoScalingDescription:
     out: TableAutoScalingDescription = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]
     if data.get("TableStatus") is not None:
         import capo_dynamodb.types.table_status
 
-        out["table_status"] = capo_dynamodb.types.table_status.deserialize_aws_json_1_0(
-            data["TableStatus"]
+        out["table_status"] = (
+            capo_dynamodb.types.table_status._deserialize_aws_json_1_0(
+                data["TableStatus"]
+            )
         )
     if data.get("Replicas") is not None:
         import capo_dynamodb.types.replica_auto_scaling_description_list
 
         out["replicas"] = (
-            capo_dynamodb.types.replica_auto_scaling_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.replica_auto_scaling_description_list._deserialize_aws_json_1_0(
                 data["Replicas"]
             )
         )

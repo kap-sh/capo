@@ -17,12 +17,12 @@ class DeprecateActivityTypeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeprecateActivityTypeInput) -> dict:
+def _serialize_aws_json_1_0(value: DeprecateActivityTypeInput) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     import capo_swf.types.activity_type
 
-    out["activityType"] = capo_swf.types.activity_type.serialize_aws_json_1_0(
+    out["activityType"] = capo_swf.types.activity_type._serialize_aws_json_1_0(
         value["activity_type"]
     )
     return out

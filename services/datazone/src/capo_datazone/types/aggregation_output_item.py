@@ -23,7 +23,7 @@ class AggregationOutputItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AggregationOutputItem:
+def _deserialize_json(data: dict) -> AggregationOutputItem:
     out: AggregationOutputItem = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

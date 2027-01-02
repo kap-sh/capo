@@ -38,7 +38,7 @@ class LoRaWANDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANDevice) -> dict:
+def _serialize_json(value: LoRaWANDevice) -> dict:
     out: dict = {}
     if "dev_eui" in value:
         out["DevEui"] = value["dev_eui"]
@@ -49,35 +49,37 @@ def serialize_json(value: LoRaWANDevice) -> dict:
     if "otaa_v1_1" in value:
         import capo_iot_wireless.types.otaa_v1_1
 
-        out["OtaaV1_1"] = capo_iot_wireless.types.otaa_v1_1.serialize_json(
+        out["OtaaV1_1"] = capo_iot_wireless.types.otaa_v1_1._serialize_json(
             value["otaa_v1_1"]
         )
     if "otaa_v1_0_x" in value:
         import capo_iot_wireless.types.otaa_v1_0_x
 
-        out["OtaaV1_0_x"] = capo_iot_wireless.types.otaa_v1_0_x.serialize_json(
+        out["OtaaV1_0_x"] = capo_iot_wireless.types.otaa_v1_0_x._serialize_json(
             value["otaa_v1_0_x"]
         )
     if "abp_v1_1" in value:
         import capo_iot_wireless.types.abp_v1_1
 
-        out["AbpV1_1"] = capo_iot_wireless.types.abp_v1_1.serialize_json(
+        out["AbpV1_1"] = capo_iot_wireless.types.abp_v1_1._serialize_json(
             value["abp_v1_1"]
         )
     if "abp_v1_0_x" in value:
         import capo_iot_wireless.types.abp_v1_0_x
 
-        out["AbpV1_0_x"] = capo_iot_wireless.types.abp_v1_0_x.serialize_json(
+        out["AbpV1_0_x"] = capo_iot_wireless.types.abp_v1_0_x._serialize_json(
             value["abp_v1_0_x"]
         )
     if "f_ports" in value:
         import capo_iot_wireless.types.f_ports
 
-        out["FPorts"] = capo_iot_wireless.types.f_ports.serialize_json(value["f_ports"])
+        out["FPorts"] = capo_iot_wireless.types.f_ports._serialize_json(
+            value["f_ports"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> LoRaWANDevice:
+def _deserialize_json(data: dict) -> LoRaWANDevice:
     out: LoRaWANDevice = {}  # type: ignore[typeddict-item]
     if data.get("DevEui") is not None:
         out["dev_eui"] = data["DevEui"]
@@ -88,31 +90,31 @@ def deserialize_json(data: dict) -> LoRaWANDevice:
     if data.get("OtaaV1_1") is not None:
         import capo_iot_wireless.types.otaa_v1_1
 
-        out["otaa_v1_1"] = capo_iot_wireless.types.otaa_v1_1.deserialize_json(
+        out["otaa_v1_1"] = capo_iot_wireless.types.otaa_v1_1._deserialize_json(
             data["OtaaV1_1"]
         )
     if data.get("OtaaV1_0_x") is not None:
         import capo_iot_wireless.types.otaa_v1_0_x
 
-        out["otaa_v1_0_x"] = capo_iot_wireless.types.otaa_v1_0_x.deserialize_json(
+        out["otaa_v1_0_x"] = capo_iot_wireless.types.otaa_v1_0_x._deserialize_json(
             data["OtaaV1_0_x"]
         )
     if data.get("AbpV1_1") is not None:
         import capo_iot_wireless.types.abp_v1_1
 
-        out["abp_v1_1"] = capo_iot_wireless.types.abp_v1_1.deserialize_json(
+        out["abp_v1_1"] = capo_iot_wireless.types.abp_v1_1._deserialize_json(
             data["AbpV1_1"]
         )
     if data.get("AbpV1_0_x") is not None:
         import capo_iot_wireless.types.abp_v1_0_x
 
-        out["abp_v1_0_x"] = capo_iot_wireless.types.abp_v1_0_x.deserialize_json(
+        out["abp_v1_0_x"] = capo_iot_wireless.types.abp_v1_0_x._deserialize_json(
             data["AbpV1_0_x"]
         )
     if data.get("FPorts") is not None:
         import capo_iot_wireless.types.f_ports
 
-        out["f_ports"] = capo_iot_wireless.types.f_ports.deserialize_json(
+        out["f_ports"] = capo_iot_wireless.types.f_ports._deserialize_json(
             data["FPorts"]
         )
     return out

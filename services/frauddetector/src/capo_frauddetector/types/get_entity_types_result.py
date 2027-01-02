@@ -19,13 +19,13 @@ class GetEntityTypesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetEntityTypesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetEntityTypesResult:
     out: GetEntityTypesResult = {}  # type: ignore[typeddict-item]
     if data.get("entityTypes") is not None:
         import capo_frauddetector.types.entity_type_list
 
         out["entity_types"] = (
-            capo_frauddetector.types.entity_type_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.entity_type_list._deserialize_aws_json_1_1(
                 data["entityTypes"]
             )
         )

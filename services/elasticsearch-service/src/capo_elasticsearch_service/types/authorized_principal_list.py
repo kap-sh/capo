@@ -11,7 +11,7 @@ AuthorizedPrincipalList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuthorizedPrincipalList:
+def _deserialize_json(data: list) -> AuthorizedPrincipalList:
     import capo_elasticsearch_service.types.authorized_principal
 
     out: AuthorizedPrincipalList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> AuthorizedPrincipalList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.authorized_principal.deserialize_json(item)
+            capo_elasticsearch_service.types.authorized_principal._deserialize_json(
+                item
+            )
         )
     return out

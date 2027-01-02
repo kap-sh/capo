@@ -89,7 +89,7 @@ class BulkOperationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BulkOperationDescription:
+def _deserialize_aws_json_1_0(data: dict) -> BulkOperationDescription:
     out: BulkOperationDescription = {}  # type: ignore[typeddict-item]
     if data.get("BulkOperationArn") is not None:
         out["bulk_operation_arn"] = data["BulkOperationArn"]
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationDescription:
         import capo_dynamodb.types.bulk_operation_status
 
         out["bulk_operation_status"] = (
-            capo_dynamodb.types.bulk_operation_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_status._deserialize_aws_json_1_0(
                 data["BulkOperationStatus"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationDescription:
         import capo_dynamodb.types.bulk_operation_table_details
 
         out["table_details"] = (
-            capo_dynamodb.types.bulk_operation_table_details.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_table_details._deserialize_aws_json_1_0(
                 data["TableDetails"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationDescription:
         import capo_dynamodb.types.input_s3_configuration
 
         out["input_s3_configuration"] = (
-            capo_dynamodb.types.input_s3_configuration.deserialize_aws_json_1_0(
+            capo_dynamodb.types.input_s3_configuration._deserialize_aws_json_1_0(
                 data["InputS3Configuration"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationDescription:
         import capo_dynamodb.types.output_s3_configuration
 
         out["output_s3_configuration"] = (
-            capo_dynamodb.types.output_s3_configuration.deserialize_aws_json_1_0(
+            capo_dynamodb.types.output_s3_configuration._deserialize_aws_json_1_0(
                 data["OutputS3Configuration"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationDescription:
         import capo_dynamodb.types.bulk_operation_start_time
 
         out["start_time"] = (
-            capo_dynamodb.types.bulk_operation_start_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_start_time._deserialize_aws_json_1_0(
                 data["StartTime"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationDescription:
         import capo_dynamodb.types.bulk_operation_end_time
 
         out["end_time"] = (
-            capo_dynamodb.types.bulk_operation_end_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_end_time._deserialize_aws_json_1_0(
                 data["EndTime"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationDescription:
         import capo_dynamodb.types.bulk_operation_usage_multiple
 
         out["bulk_operation_usage"] = (
-            capo_dynamodb.types.bulk_operation_usage_multiple.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_usage_multiple._deserialize_aws_json_1_0(
                 data["BulkOperationUsage"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationDescription:
         import capo_dynamodb.types.bulk_operation_performance_tier
 
         out["performance_tier"] = (
-            capo_dynamodb.types.bulk_operation_performance_tier.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_performance_tier._deserialize_aws_json_1_0(
                 data["PerformanceTier"]
             )
         )

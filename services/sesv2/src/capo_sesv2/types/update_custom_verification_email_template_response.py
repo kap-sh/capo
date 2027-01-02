@@ -8,6 +8,6 @@ class UpdateCustomVerificationEmailTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCustomVerificationEmailTemplateResponse:
+def _deserialize_json(data: dict) -> UpdateCustomVerificationEmailTemplateResponse:
     out: UpdateCustomVerificationEmailTemplateResponse = {}  # type: ignore[typeddict-item]
     return out

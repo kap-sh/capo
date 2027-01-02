@@ -17,18 +17,18 @@ class UnlockDelay(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnlockDelay) -> dict:
+def _serialize_json(value: UnlockDelay) -> dict:
     out: dict = {}
     out["UnlockDelayValue"] = value["unlock_delay_value"]
     import capo_rbin.types.unlock_delay_unit
 
-    out["UnlockDelayUnit"] = capo_rbin.types.unlock_delay_unit.serialize_json(
+    out["UnlockDelayUnit"] = capo_rbin.types.unlock_delay_unit._serialize_json(
         value["unlock_delay_unit"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> UnlockDelay:
+def _deserialize_json(data: dict) -> UnlockDelay:
     out: UnlockDelay = {}  # type: ignore[typeddict-item]
     if data.get("UnlockDelayValue") is not None:
         out["unlock_delay_value"] = data["UnlockDelayValue"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> UnlockDelay:
     if data.get("UnlockDelayUnit") is not None:
         import capo_rbin.types.unlock_delay_unit
 
-        out["unlock_delay_unit"] = capo_rbin.types.unlock_delay_unit.deserialize_json(
+        out["unlock_delay_unit"] = capo_rbin.types.unlock_delay_unit._deserialize_json(
             data["UnlockDelayUnit"]
         )
     else:

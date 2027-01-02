@@ -19,13 +19,13 @@ class ListResourceRequestsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListResourceRequestsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListResourceRequestsOutput:
     out: ListResourceRequestsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceRequestStatusSummaries") is not None:
         import capo_cloudcontrol.types.resource_request_status_summaries
 
         out["resource_request_status_summaries"] = (
-            capo_cloudcontrol.types.resource_request_status_summaries.deserialize_aws_json_1_0(
+            capo_cloudcontrol.types.resource_request_status_summaries._deserialize_aws_json_1_0(
                 data["ResourceRequestStatusSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListResourceRequestsOutput:
     return out
 
 
-def redact_sensitive(value: ListResourceRequestsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListResourceRequestsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_request_status_summaries" in value:
         import capo_cloudcontrol.types.resource_request_status_summaries
 
         out["resource_request_status_summaries"] = (
-            capo_cloudcontrol.types.resource_request_status_summaries.redact_sensitive(
+            capo_cloudcontrol.types.resource_request_status_summaries._redact_sensitive(
                 value["resource_request_status_summaries"]
             )
         )

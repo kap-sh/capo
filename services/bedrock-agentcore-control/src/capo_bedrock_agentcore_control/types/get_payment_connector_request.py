@@ -21,6 +21,6 @@ class GetPaymentConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPaymentConnectorRequest) -> dict:
+def _serialize_json(value: GetPaymentConnectorRequest) -> dict:
     out: dict = {}
     return out

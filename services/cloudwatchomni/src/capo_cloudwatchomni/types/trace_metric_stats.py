@@ -24,12 +24,12 @@ class TraceMetricStats(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TraceMetricStats:
+def _deserialize_cbor(data: dict) -> TraceMetricStats:
     out: TraceMetricStats = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_cloudwatchomni.types.trace_metric_name
 
-        out["name"] = capo_cloudwatchomni.types.trace_metric_name.deserialize_cbor(
+        out["name"] = capo_cloudwatchomni.types.trace_metric_name._deserialize_cbor(
             data["name"]
         )
     else:

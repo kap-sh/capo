@@ -28,13 +28,13 @@ class CreateTemplateGroupAccessControlEntryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTemplateGroupAccessControlEntryRequest) -> dict:
+def _serialize_json(value: CreateTemplateGroupAccessControlEntryRequest) -> dict:
     out: dict = {}
     out["GroupSecurityIdentifier"] = value["group_security_identifier"]
     out["GroupDisplayName"] = value["group_display_name"]
     import capo_pca_connector_ad.types.access_rights
 
-    out["AccessRights"] = capo_pca_connector_ad.types.access_rights.serialize_json(
+    out["AccessRights"] = capo_pca_connector_ad.types.access_rights._serialize_json(
         value["access_rights"]
     )
     if "client_token" in value:

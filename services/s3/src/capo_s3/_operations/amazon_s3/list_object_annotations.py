@@ -49,15 +49,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidPrefix":
-            raise capo_s3.errors.invalid_prefix.InvalidPrefix.from_xml(
+            raise capo_s3.errors.invalid_prefix.InvalidPrefix._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchBucket":
-            raise capo_s3.errors.no_such_bucket.NoSuchBucket.from_xml(
+            raise capo_s3.errors.no_such_bucket.NoSuchBucket._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchKey":
-            raise capo_s3.errors.no_such_key.NoSuchKey.from_xml(
+            raise capo_s3.errors.no_such_key.NoSuchKey._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -68,14 +68,14 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.list_object_annotations_output.ListObjectAnnotationsOutput:
     out: capo_s3.types.list_object_annotations_output.ListObjectAnnotationsOutput = (
-        capo_s3.types.list_object_annotations_output.deserialize_xml(
+        capo_s3.types.list_object_annotations_output._deserialize_xml(
             fromstring(response.read())
         )
     )
     if "x-amz-object-version-id" in response.headers:
         out["object_version_id"] = response.headers["x-amz-object-version-id"]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -85,14 +85,14 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.list_object_annotations_output.ListObjectAnnotationsOutput:
     out: capo_s3.types.list_object_annotations_output.ListObjectAnnotationsOutput = (
-        capo_s3.types.list_object_annotations_output.deserialize_xml(
+        capo_s3.types.list_object_annotations_output._deserialize_xml(
             fromstring(await response.aread())
         )
     )
     if "x-amz-object-version-id" in response.headers:
         out["object_version_id"] = response.headers["x-amz-object-version-id"]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -174,7 +174,7 @@ def build_request(
         params.append(("continuation-token", input_["continuation_token"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:

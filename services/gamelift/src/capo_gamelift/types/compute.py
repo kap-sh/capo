@@ -71,7 +71,7 @@ class Compute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Compute:
+def _deserialize_aws_json_1_1(data: dict) -> Compute:
     out: Compute = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> Compute:
         import capo_gamelift.types.compute_status
 
         out["compute_status"] = (
-            capo_gamelift.types.compute_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.compute_status._deserialize_aws_json_1_1(
                 data["ComputeStatus"]
             )
         )
@@ -98,21 +98,21 @@ def deserialize_aws_json_1_1(data: dict) -> Compute:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("OperatingSystem") is not None:
         import capo_gamelift.types.operating_system
 
         out["operating_system"] = (
-            capo_gamelift.types.operating_system.deserialize_aws_json_1_1(
+            capo_gamelift.types.operating_system._deserialize_aws_json_1_1(
                 data["OperatingSystem"]
             )
         )
     if data.get("Type") is not None:
         import capo_gamelift.types.ec2_instance_type
 
-        out["type"] = capo_gamelift.types.ec2_instance_type.deserialize_aws_json_1_1(
+        out["type"] = capo_gamelift.types.ec2_instance_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("GameLiftServiceSdkEndpoint") is not None:
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> Compute:
         import capo_gamelift.types.container_attributes
 
         out["container_attributes"] = (
-            capo_gamelift.types.container_attributes.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_attributes._deserialize_aws_json_1_1(
                 data["ContainerAttributes"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> Compute:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Compute:
+def _deserialize_cbor(data: dict) -> Compute:
     out: Compute = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -154,7 +154,7 @@ def deserialize_cbor(data: dict) -> Compute:
     if data.get("ComputeStatus") is not None:
         import capo_gamelift.types.compute_status
 
-        out["compute_status"] = capo_gamelift.types.compute_status.deserialize_cbor(
+        out["compute_status"] = capo_gamelift.types.compute_status._deserialize_cbor(
             data["ComputeStatus"]
         )
     if data.get("Location") is not None:
@@ -162,19 +162,21 @@ def deserialize_cbor(data: dict) -> Compute:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("OperatingSystem") is not None:
         import capo_gamelift.types.operating_system
 
-        out["operating_system"] = capo_gamelift.types.operating_system.deserialize_cbor(
-            data["OperatingSystem"]
+        out["operating_system"] = (
+            capo_gamelift.types.operating_system._deserialize_cbor(
+                data["OperatingSystem"]
+            )
         )
     if data.get("Type") is not None:
         import capo_gamelift.types.ec2_instance_type
 
-        out["type"] = capo_gamelift.types.ec2_instance_type.deserialize_cbor(
+        out["type"] = capo_gamelift.types.ec2_instance_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("GameLiftServiceSdkEndpoint") is not None:
@@ -187,7 +189,7 @@ def deserialize_cbor(data: dict) -> Compute:
         import capo_gamelift.types.container_attributes
 
         out["container_attributes"] = (
-            capo_gamelift.types.container_attributes.deserialize_cbor(
+            capo_gamelift.types.container_attributes._deserialize_cbor(
                 data["ContainerAttributes"]
             )
         )
@@ -198,7 +200,7 @@ def deserialize_cbor(data: dict) -> Compute:
     return out
 
 
-def redact_sensitive(value: Compute) -> dict[str, Any]:
+def _redact_sensitive(value: Compute) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_address" in value:
         out["ip_address"] = "*** Sensitive Data Redacted ***"

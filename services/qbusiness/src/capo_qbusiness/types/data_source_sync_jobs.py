@@ -11,12 +11,12 @@ DataSourceSyncJobs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataSourceSyncJobs:
+def _deserialize_json(data: list) -> DataSourceSyncJobs:
     import capo_qbusiness.types.data_source_sync_job
 
     out: DataSourceSyncJobs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.data_source_sync_job.deserialize_json(item))
+        out.append(capo_qbusiness.types.data_source_sync_job._deserialize_json(item))
     return out

@@ -22,6 +22,6 @@ class ListProvisionedConcurrencyConfigsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProvisionedConcurrencyConfigsRequest) -> dict:
+def _serialize_json(value: ListProvisionedConcurrencyConfigsRequest) -> dict:
     out: dict = {}
     return out

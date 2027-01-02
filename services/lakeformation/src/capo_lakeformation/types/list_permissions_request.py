@@ -40,28 +40,28 @@ class ListPermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPermissionsRequest) -> dict:
+def _serialize_json(value: ListPermissionsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     if "principal" in value:
         import capo_lakeformation.types.data_lake_principal
 
-        out["Principal"] = capo_lakeformation.types.data_lake_principal.serialize_json(
+        out["Principal"] = capo_lakeformation.types.data_lake_principal._serialize_json(
             value["principal"]
         )
     if "resource_type" in value:
         import capo_lakeformation.types.data_lake_resource_type
 
         out["ResourceType"] = (
-            capo_lakeformation.types.data_lake_resource_type.serialize_json(
+            capo_lakeformation.types.data_lake_resource_type._serialize_json(
                 value["resource_type"]
             )
         )
     if "resource" in value:
         import capo_lakeformation.types.resource
 
-        out["Resource"] = capo_lakeformation.types.resource.serialize_json(
+        out["Resource"] = capo_lakeformation.types.resource._serialize_json(
             value["resource"]
         )
     if "next_token" in value:

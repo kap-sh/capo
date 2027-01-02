@@ -14,12 +14,12 @@ class PutLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutLoggingConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutLoggingConfigurationRequest) -> dict:
     out: dict = {}
     import capo_wafv2.types.logging_configuration
 
     out["LoggingConfiguration"] = (
-        capo_wafv2.types.logging_configuration.serialize_aws_json_1_1(
+        capo_wafv2.types.logging_configuration._serialize_aws_json_1_1(
             value["logging_configuration"]
         )
     )

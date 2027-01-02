@@ -10,5 +10,5 @@ RequestThrottledExceptionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RequestThrottledExceptionReason:
+def _deserialize_json(data: str) -> RequestThrottledExceptionReason:
     return cast(RequestThrottledExceptionReason, data)

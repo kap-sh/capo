@@ -17,16 +17,16 @@ class CapabilityConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapabilityConfigurationResponse:
+def _deserialize_json(data: dict) -> CapabilityConfigurationResponse:
     out: CapabilityConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("argoCd") is not None:
         import capo_eks.types.argo_cd_config_response
 
-        out["argo_cd"] = capo_eks.types.argo_cd_config_response.deserialize_json(
+        out["argo_cd"] = capo_eks.types.argo_cd_config_response._deserialize_json(
             data["argoCd"]
         )
     if data.get("ack") is not None:
         import capo_eks.types.ack_config_response
 
-        out["ack"] = capo_eks.types.ack_config_response.deserialize_json(data["ack"])
+        out["ack"] = capo_eks.types.ack_config_response._deserialize_json(data["ack"])
     return out

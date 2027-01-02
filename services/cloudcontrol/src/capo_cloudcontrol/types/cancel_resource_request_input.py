@@ -14,7 +14,7 @@ class CancelResourceRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelResourceRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: CancelResourceRequestInput) -> dict:
     out: dict = {}
     out["RequestToken"] = value["request_token"]
     return out

@@ -31,7 +31,7 @@ class DistributeImageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DistributeImageRequest) -> dict:
+def _serialize_json(value: DistributeImageRequest) -> dict:
     out: dict = {}
     out["sourceImage"] = value["source_image"]
     out["distributionConfigurationArn"] = value["distribution_configuration_arn"]
@@ -39,13 +39,13 @@ def serialize_json(value: DistributeImageRequest) -> dict:
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     out["clientToken"] = value["client_token"]
     if "logging_configuration" in value:
         import capo_imagebuilder.types.image_logging_configuration
 
         out["loggingConfiguration"] = (
-            capo_imagebuilder.types.image_logging_configuration.serialize_json(
+            capo_imagebuilder.types.image_logging_configuration._serialize_json(
                 value["logging_configuration"]
             )
         )

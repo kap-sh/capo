@@ -36,12 +36,12 @@ class StartSessionsStatisticsAggregationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSessionsStatisticsAggregationRequest) -> dict:
+def _serialize_json(value: StartSessionsStatisticsAggregationRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.sessions_statistics_resources
 
     out["resourceIds"] = (
-        capo_deadline.types.sessions_statistics_resources.serialize_json(
+        capo_deadline.types.sessions_statistics_resources._serialize_json(
             value["resource_ids"]
         )
     )
@@ -58,15 +58,15 @@ def serialize_json(value: StartSessionsStatisticsAggregationRequest) -> dict:
     if "period" in value:
         import capo_deadline.types.period
 
-        out["period"] = capo_deadline.types.period.serialize_json(value["period"])
+        out["period"] = capo_deadline.types.period._serialize_json(value["period"])
     import capo_deadline.types.usage_group_by
 
-    out["groupBy"] = capo_deadline.types.usage_group_by.serialize_json(
+    out["groupBy"] = capo_deadline.types.usage_group_by._serialize_json(
         value["group_by"]
     )
     import capo_deadline.types.usage_statistics
 
-    out["statistics"] = capo_deadline.types.usage_statistics.serialize_json(
+    out["statistics"] = capo_deadline.types.usage_statistics._serialize_json(
         value["statistics"]
     )
     return out

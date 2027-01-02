@@ -36,13 +36,13 @@ class RxNormAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RxNormAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> RxNormAttribute:
     out: RxNormAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_comprehendmedical.types.rx_norm_attribute_type
 
         out["type"] = (
-            capo_comprehendmedical.types.rx_norm_attribute_type.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.rx_norm_attribute_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> RxNormAttribute:
         import capo_comprehendmedical.types.rx_norm_trait_list
 
         out["traits"] = (
-            capo_comprehendmedical.types.rx_norm_trait_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.rx_norm_trait_list._deserialize_aws_json_1_1(
                 data["Traits"]
             )
         )
@@ -70,13 +70,13 @@ def deserialize_aws_json_1_1(data: dict) -> RxNormAttribute:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RxNormAttribute:
+def _deserialize_cbor(data: dict) -> RxNormAttribute:
     out: RxNormAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_comprehendmedical.types.rx_norm_attribute_type
 
         out["type"] = (
-            capo_comprehendmedical.types.rx_norm_attribute_type.deserialize_cbor(
+            capo_comprehendmedical.types.rx_norm_attribute_type._deserialize_cbor(
                 data["Type"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_cbor(data: dict) -> RxNormAttribute:
         import capo_comprehendmedical.types.rx_norm_trait_list
 
         out["traits"] = (
-            capo_comprehendmedical.types.rx_norm_trait_list.deserialize_cbor(
+            capo_comprehendmedical.types.rx_norm_trait_list._deserialize_cbor(
                 data["Traits"]
             )
         )

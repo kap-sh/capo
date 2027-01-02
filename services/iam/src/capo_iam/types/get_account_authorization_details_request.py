@@ -20,7 +20,7 @@ class GetAccountAuthorizationDetailsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetAccountAuthorizationDetailsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -29,7 +29,7 @@ def serialize_query(
     if "filter" in value:
         import capo_iam.types.entity_list_type
 
-        capo_iam.types.entity_list_type.serialize_query(
+        capo_iam.types.entity_list_type._serialize_query(
             value["filter"], pairs, f"{key_prefix}Filter"
         )
     if "max_items" in value:

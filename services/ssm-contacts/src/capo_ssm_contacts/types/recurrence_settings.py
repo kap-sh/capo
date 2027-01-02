@@ -37,13 +37,13 @@ class RecurrenceSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecurrenceSettings) -> dict:
+def _serialize_aws_json_1_1(value: RecurrenceSettings) -> dict:
     out: dict = {}
     if "monthly_settings" in value:
         import capo_ssm_contacts.types.monthly_settings
 
         out["MonthlySettings"] = (
-            capo_ssm_contacts.types.monthly_settings.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.monthly_settings._serialize_aws_json_1_1(
                 value["monthly_settings"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: RecurrenceSettings) -> dict:
         import capo_ssm_contacts.types.weekly_settings
 
         out["WeeklySettings"] = (
-            capo_ssm_contacts.types.weekly_settings.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.weekly_settings._serialize_aws_json_1_1(
                 value["weekly_settings"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: RecurrenceSettings) -> dict:
         import capo_ssm_contacts.types.daily_settings
 
         out["DailySettings"] = (
-            capo_ssm_contacts.types.daily_settings.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.daily_settings._serialize_aws_json_1_1(
                 value["daily_settings"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: RecurrenceSettings) -> dict:
         import capo_ssm_contacts.types.shift_coverages_map
 
         out["ShiftCoverages"] = (
-            capo_ssm_contacts.types.shift_coverages_map.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.shift_coverages_map._serialize_aws_json_1_1(
                 value["shift_coverages"]
             )
         )
@@ -76,13 +76,13 @@ def serialize_aws_json_1_1(value: RecurrenceSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecurrenceSettings:
+def _deserialize_aws_json_1_1(data: dict) -> RecurrenceSettings:
     out: RecurrenceSettings = {}  # type: ignore[typeddict-item]
     if data.get("MonthlySettings") is not None:
         import capo_ssm_contacts.types.monthly_settings
 
         out["monthly_settings"] = (
-            capo_ssm_contacts.types.monthly_settings.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.monthly_settings._deserialize_aws_json_1_1(
                 data["MonthlySettings"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecurrenceSettings:
         import capo_ssm_contacts.types.weekly_settings
 
         out["weekly_settings"] = (
-            capo_ssm_contacts.types.weekly_settings.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.weekly_settings._deserialize_aws_json_1_1(
                 data["WeeklySettings"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecurrenceSettings:
         import capo_ssm_contacts.types.daily_settings
 
         out["daily_settings"] = (
-            capo_ssm_contacts.types.daily_settings.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.daily_settings._deserialize_aws_json_1_1(
                 data["DailySettings"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecurrenceSettings:
         import capo_ssm_contacts.types.shift_coverages_map
 
         out["shift_coverages"] = (
-            capo_ssm_contacts.types.shift_coverages_map.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.shift_coverages_map._deserialize_aws_json_1_1(
                 data["ShiftCoverages"]
             )
         )

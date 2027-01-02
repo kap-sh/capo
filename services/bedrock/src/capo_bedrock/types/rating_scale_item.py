@@ -19,18 +19,18 @@ class RatingScaleItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RatingScaleItem) -> dict:
+def _serialize_json(value: RatingScaleItem) -> dict:
     out: dict = {}
     out["definition"] = value["definition"]
     import capo_bedrock.types.rating_scale_item_value
 
-    out["value"] = capo_bedrock.types.rating_scale_item_value.serialize_json(
+    out["value"] = capo_bedrock.types.rating_scale_item_value._serialize_json(
         value["value"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RatingScaleItem:
+def _deserialize_json(data: dict) -> RatingScaleItem:
     out: RatingScaleItem = {}  # type: ignore[typeddict-item]
     if data.get("definition") is not None:
         out["definition"] = data["definition"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> RatingScaleItem:
     if data.get("value") is not None:
         import capo_bedrock.types.rating_scale_item_value
 
-        out["value"] = capo_bedrock.types.rating_scale_item_value.deserialize_json(
+        out["value"] = capo_bedrock.types.rating_scale_item_value._deserialize_json(
             data["value"]
         )
     else:

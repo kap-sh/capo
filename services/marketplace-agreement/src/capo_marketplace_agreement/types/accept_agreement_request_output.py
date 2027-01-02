@@ -14,7 +14,7 @@ class AcceptAgreementRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AcceptAgreementRequestOutput:
+def _deserialize_aws_json_1_0(data: dict) -> AcceptAgreementRequestOutput:
     out: AcceptAgreementRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementId") is not None:
         out["agreement_id"] = data["agreementId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptAgreementRequestOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AcceptAgreementRequestOutput:
+def _deserialize_cbor(data: dict) -> AcceptAgreementRequestOutput:
     out: AcceptAgreementRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementId") is not None:
         out["agreement_id"] = data["agreementId"]

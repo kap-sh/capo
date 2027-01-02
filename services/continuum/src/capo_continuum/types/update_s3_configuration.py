@@ -19,7 +19,7 @@ class UpdateS3Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateS3Configuration) -> dict:
+def _serialize_json(value: UpdateS3Configuration) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     if "external_id" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: UpdateS3Configuration) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateS3Configuration) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateS3Configuration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "external_id" in value:
         out["external_id"] = "*** Sensitive Data Redacted ***"

@@ -9,7 +9,7 @@ Dashboards: TypeAlias = list["capo_cloudtrail.types.dashboard_detail.DashboardDe
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Dashboards:
+def _deserialize_aws_json_1_1(data: list) -> Dashboards:
     import capo_cloudtrail.types.dashboard_detail
 
     out: Dashboards = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Dashboards:
         if item is None:
             continue
         out.append(
-            capo_cloudtrail.types.dashboard_detail.deserialize_aws_json_1_1(item)
+            capo_cloudtrail.types.dashboard_detail._deserialize_aws_json_1_1(item)
         )
     return out

@@ -33,14 +33,16 @@ class CreateContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContactRequest) -> dict:
+def _serialize_json(value: CreateContactRequest) -> dict:
     out: dict = {}
     out["EmailAddress"] = value["email_address"]
     if "topic_preferences" in value:
         import capo_sesv2.types.topic_preference_list
 
-        out["TopicPreferences"] = capo_sesv2.types.topic_preference_list.serialize_json(
-            value["topic_preferences"]
+        out["TopicPreferences"] = (
+            capo_sesv2.types.topic_preference_list._serialize_json(
+                value["topic_preferences"]
+            )
         )
     if "unsubscribe_all" in value:
         out["UnsubscribeAll"] = value["unsubscribe_all"]
@@ -50,14 +52,14 @@ def serialize_json(value: CreateContactRequest) -> dict:
         import capo_sesv2.types.default_contact_subscription_status
 
         out["DefaultSubscriptionStatus"] = (
-            capo_sesv2.types.default_contact_subscription_status.serialize_json(
+            capo_sesv2.types.default_contact_subscription_status._serialize_json(
                 value["default_subscription_status"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes_data" in value:
         out["attributes_data"] = "*** Sensitive Data Redacted ***"

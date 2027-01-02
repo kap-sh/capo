@@ -37,12 +37,12 @@ class RedshiftDataSpec(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftDataSpec) -> dict:
+def _serialize_aws_json_1_1(value: RedshiftDataSpec) -> dict:
     out: dict = {}
     import capo_machine_learning.types.redshift_database
 
     out["DatabaseInformation"] = (
-        capo_machine_learning.types.redshift_database.serialize_aws_json_1_1(
+        capo_machine_learning.types.redshift_database._serialize_aws_json_1_1(
             value["database_information"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: RedshiftDataSpec) -> dict:
     import capo_machine_learning.types.redshift_database_credentials
 
     out["DatabaseCredentials"] = (
-        capo_machine_learning.types.redshift_database_credentials.serialize_aws_json_1_1(
+        capo_machine_learning.types.redshift_database_credentials._serialize_aws_json_1_1(
             value["database_credentials"]
         )
     )
@@ -64,13 +64,13 @@ def serialize_aws_json_1_1(value: RedshiftDataSpec) -> dict:
     return out
 
 
-def redact_sensitive(value: RedshiftDataSpec) -> dict[str, Any]:
+def _redact_sensitive(value: RedshiftDataSpec) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "database_credentials" in value:
         import capo_machine_learning.types.redshift_database_credentials
 
         out["database_credentials"] = (
-            capo_machine_learning.types.redshift_database_credentials.redact_sensitive(
+            capo_machine_learning.types.redshift_database_credentials._redact_sensitive(
                 value["database_credentials"]
             )
         )

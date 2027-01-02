@@ -200,7 +200,7 @@ class AsynctnbClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsynctnbClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -275,7 +275,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSolNetworkOperation")
         )
         input_: capo_tnb.types.cancel_sol_network_operation_input.CancelSolNetworkOperationInput = {
@@ -335,7 +335,7 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.create_sol_function_package_input
 
-            return capo_tnb.types.create_sol_function_package_input.redact_sensitive(
+            return capo_tnb.types.create_sol_function_package_input._redact_sensitive(
                 input_
             )
 
@@ -344,11 +344,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.create_sol_function_package_output
 
-            return capo_tnb.types.create_sol_function_package_output.redact_sensitive(
+            return capo_tnb.types.create_sol_function_package_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSolFunctionPackage",
@@ -420,7 +420,7 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.create_sol_network_instance_input
 
-            return capo_tnb.types.create_sol_network_instance_input.redact_sensitive(
+            return capo_tnb.types.create_sol_network_instance_input._redact_sensitive(
                 input_
             )
 
@@ -429,11 +429,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.create_sol_network_instance_output
 
-            return capo_tnb.types.create_sol_network_instance_output.redact_sensitive(
+            return capo_tnb.types.create_sol_network_instance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSolNetworkInstance",
@@ -505,7 +505,7 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.create_sol_network_package_input
 
-            return capo_tnb.types.create_sol_network_package_input.redact_sensitive(
+            return capo_tnb.types.create_sol_network_package_input._redact_sensitive(
                 input_
             )
 
@@ -514,11 +514,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.create_sol_network_package_output
 
-            return capo_tnb.types.create_sol_network_package_output.redact_sensitive(
+            return capo_tnb.types.create_sol_network_package_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSolNetworkPackage",
@@ -576,7 +576,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSolFunctionPackage")
         )
         input_: capo_tnb.types.delete_sol_function_package_input.DeleteSolFunctionPackageInput = {
@@ -629,7 +629,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSolNetworkInstance")
         )
         input_: capo_tnb.types.delete_sol_network_instance_input.DeleteSolNetworkInstanceInput = {
@@ -682,7 +682,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSolNetworkPackage")
         )
         input_: capo_tnb.types.delete_sol_network_package_input.DeleteSolNetworkPackageInput = {
@@ -742,11 +742,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.get_sol_function_instance_output
 
-            return capo_tnb.types.get_sol_function_instance_output.redact_sensitive(
+            return capo_tnb.types.get_sol_function_instance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSolFunctionInstance", redact_output=_redact_output),
         )
@@ -807,11 +807,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.get_sol_function_package_output
 
-            return capo_tnb.types.get_sol_function_package_output.redact_sensitive(
+            return capo_tnb.types.get_sol_function_package_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSolFunctionPackage", redact_output=_redact_output),
         )
@@ -869,7 +869,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSolFunctionPackageContent")
         )
         input_: capo_tnb.types.get_sol_function_package_content_input.GetSolFunctionPackageContentInput = {
@@ -927,7 +927,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSolFunctionPackageDescriptor")
         )
         input_: capo_tnb.types.get_sol_function_package_descriptor_input.GetSolFunctionPackageDescriptorInput = {
@@ -988,11 +988,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.get_sol_network_instance_output
 
-            return capo_tnb.types.get_sol_network_instance_output.redact_sensitive(
+            return capo_tnb.types.get_sol_network_instance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSolNetworkInstance", redact_output=_redact_output),
         )
@@ -1062,11 +1062,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.get_sol_network_operation_output
 
-            return capo_tnb.types.get_sol_network_operation_output.redact_sensitive(
+            return capo_tnb.types.get_sol_network_operation_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSolNetworkOperation", redact_output=_redact_output),
         )
@@ -1127,11 +1127,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.get_sol_network_package_output
 
-            return capo_tnb.types.get_sol_network_package_output.redact_sensitive(
+            return capo_tnb.types.get_sol_network_package_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSolNetworkPackage", redact_output=_redact_output),
         )
@@ -1189,7 +1189,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSolNetworkPackageContent")
         )
         input_: capo_tnb.types.get_sol_network_package_content_input.GetSolNetworkPackageContentInput = {
@@ -1245,7 +1245,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSolNetworkPackageDescriptor")
         )
         input_: capo_tnb.types.get_sol_network_package_descriptor_input.GetSolNetworkPackageDescriptorInput = {
@@ -1316,7 +1316,7 @@ class AsynctnbClient:
             import capo_tnb.types.instantiate_sol_network_instance_input
 
             return (
-                capo_tnb.types.instantiate_sol_network_instance_input.redact_sensitive(
+                capo_tnb.types.instantiate_sol_network_instance_input._redact_sensitive(
                     input_
                 )
             )
@@ -1326,13 +1326,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.instantiate_sol_network_instance_output
 
-            return (
-                capo_tnb.types.instantiate_sol_network_instance_output.redact_sensitive(
-                    output
-                )
+            return capo_tnb.types.instantiate_sol_network_instance_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InstantiateSolNetworkInstance",
@@ -1402,7 +1400,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSolFunctionInstances")
         )
         input_: capo_tnb.types.list_sol_function_instances_input.ListSolFunctionInstancesInput = {}
@@ -1490,7 +1488,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSolFunctionPackages")
         )
         input_: capo_tnb.types.list_sol_function_packages_input.ListSolFunctionPackagesInput = {}
@@ -1575,7 +1573,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSolNetworkInstances")
         )
         input_: capo_tnb.types.list_sol_network_instances_input.ListSolNetworkInstancesInput = {}
@@ -1666,7 +1664,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSolNetworkOperations")
         )
         input_: capo_tnb.types.list_sol_network_operations_input.ListSolNetworkOperationsInput = {}
@@ -1756,7 +1754,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSolNetworkPackages")
         )
         input_: capo_tnb.types.list_sol_network_packages_input.ListSolNetworkPackagesInput = {}
@@ -1835,9 +1833,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.list_tags_for_resource_output
 
-            return capo_tnb.types.list_tags_for_resource_output.redact_sensitive(output)
+            return capo_tnb.types.list_tags_for_resource_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -1905,12 +1905,12 @@ class AsynctnbClient:
             import capo_tnb.types.put_sol_function_package_content_input
 
             return (
-                capo_tnb.types.put_sol_function_package_content_input.redact_sensitive(
+                capo_tnb.types.put_sol_function_package_content_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutSolFunctionPackageContent", redact_input=_redact_input
@@ -1983,12 +1983,12 @@ class AsynctnbClient:
             import capo_tnb.types.put_sol_network_package_content_input
 
             return (
-                capo_tnb.types.put_sol_network_package_content_input.redact_sensitive(
+                capo_tnb.types.put_sol_network_package_content_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutSolNetworkPackageContent", redact_input=_redact_input),
         )
@@ -2049,9 +2049,9 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.tag_resource_input
 
-            return capo_tnb.types.tag_resource_input.redact_sensitive(input_)
+            return capo_tnb.types.tag_resource_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -2116,8 +2116,10 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.terminate_sol_network_instance_input
 
-            return capo_tnb.types.terminate_sol_network_instance_input.redact_sensitive(
-                input_
+            return (
+                capo_tnb.types.terminate_sol_network_instance_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -2126,12 +2128,12 @@ class AsynctnbClient:
             import capo_tnb.types.terminate_sol_network_instance_output
 
             return (
-                capo_tnb.types.terminate_sol_network_instance_output.redact_sensitive(
+                capo_tnb.types.terminate_sol_network_instance_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "TerminateSolNetworkInstance",
@@ -2190,7 +2192,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_tnb.types.untag_resource_input.UntagResourceInput = {
@@ -2251,7 +2253,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSolFunctionPackage")
         )
         input_: capo_tnb.types.update_sol_function_package_input.UpdateSolFunctionPackageInput = {
@@ -2328,7 +2330,7 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.update_sol_network_instance_input
 
-            return capo_tnb.types.update_sol_network_instance_input.redact_sensitive(
+            return capo_tnb.types.update_sol_network_instance_input._redact_sensitive(
                 input_
             )
 
@@ -2337,11 +2339,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.update_sol_network_instance_output
 
-            return capo_tnb.types.update_sol_network_instance_output.redact_sensitive(
+            return capo_tnb.types.update_sol_network_instance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSolNetworkInstance",
@@ -2415,7 +2417,7 @@ class AsynctnbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSolNetworkPackage")
         )
         input_: capo_tnb.types.update_sol_network_package_input.UpdateSolNetworkPackageInput = {
@@ -2482,11 +2484,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.validate_sol_function_package_content_input
 
-            return capo_tnb.types.validate_sol_function_package_content_input.redact_sensitive(
+            return capo_tnb.types.validate_sol_function_package_content_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ValidateSolFunctionPackageContent", redact_input=_redact_input
@@ -2558,11 +2560,11 @@ class AsynctnbClient:
         ) -> dict[str, Any]:
             import capo_tnb.types.validate_sol_network_package_content_input
 
-            return capo_tnb.types.validate_sol_network_package_content_input.redact_sensitive(
+            return capo_tnb.types.validate_sol_network_package_content_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ValidateSolNetworkPackageContent", redact_input=_redact_input

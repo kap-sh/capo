@@ -9,9 +9,9 @@ TrimStringWithKeys: TypeAlias = list["capo_cloudwatch_logs.types.with_key.WithKe
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrimStringWithKeys) -> list:
+def _serialize_aws_json_1_1(value: TrimStringWithKeys) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> TrimStringWithKeys:
+def _deserialize_aws_json_1_1(data: list) -> TrimStringWithKeys:
     return [item for item in data if item is not None]

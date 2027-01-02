@@ -9,5 +9,5 @@ TagValueList: TypeAlias = list["capo_ram.types.tag_value.TagValue"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagValueList) -> list:
+def _serialize_json(value: TagValueList) -> list:
     return list(value)

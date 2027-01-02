@@ -30,7 +30,7 @@ class ScheduledAuditMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScheduledAuditMetadata:
+def _deserialize_json(data: dict) -> ScheduledAuditMetadata:
     out: ScheduledAuditMetadata = {}  # type: ignore[typeddict-item]
     if data.get("scheduledAuditName") is not None:
         out["scheduled_audit_name"] = data["scheduledAuditName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ScheduledAuditMetadata:
     if data.get("frequency") is not None:
         import capo_iot.types.audit_frequency
 
-        out["frequency"] = capo_iot.types.audit_frequency.deserialize_json(
+        out["frequency"] = capo_iot.types.audit_frequency._deserialize_json(
             data["frequency"]
         )
     if data.get("dayOfMonth") is not None:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ScheduledAuditMetadata:
     if data.get("dayOfWeek") is not None:
         import capo_iot.types.day_of_week
 
-        out["day_of_week"] = capo_iot.types.day_of_week.deserialize_json(
+        out["day_of_week"] = capo_iot.types.day_of_week._deserialize_json(
             data["dayOfWeek"]
         )
     return out

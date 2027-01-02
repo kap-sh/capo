@@ -50,7 +50,7 @@ class ConnectorEntityField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorEntityField:
+def _deserialize_json(data: dict) -> ConnectorEntityField:
     out: ConnectorEntityField = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ConnectorEntityField:
         import capo_appflow.types.supported_field_type_details
 
         out["supported_field_type_details"] = (
-            capo_appflow.types.supported_field_type_details.deserialize_json(
+            capo_appflow.types.supported_field_type_details._deserialize_json(
                 data["supportedFieldTypeDetails"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> ConnectorEntityField:
         import capo_appflow.types.source_field_properties
 
         out["source_properties"] = (
-            capo_appflow.types.source_field_properties.deserialize_json(
+            capo_appflow.types.source_field_properties._deserialize_json(
                 data["sourceProperties"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> ConnectorEntityField:
         import capo_appflow.types.destination_field_properties
 
         out["destination_properties"] = (
-            capo_appflow.types.destination_field_properties.deserialize_json(
+            capo_appflow.types.destination_field_properties._deserialize_json(
                 data["destinationProperties"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> ConnectorEntityField:
         import capo_appflow.types.custom_properties
 
         out["custom_properties"] = (
-            capo_appflow.types.custom_properties.deserialize_json(
+            capo_appflow.types.custom_properties._deserialize_json(
                 data["customProperties"]
             )
         )

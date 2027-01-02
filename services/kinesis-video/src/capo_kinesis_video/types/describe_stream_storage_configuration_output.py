@@ -22,7 +22,7 @@ class DescribeStreamStorageConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeStreamStorageConfigurationOutput:
+def _deserialize_json(data: dict) -> DescribeStreamStorageConfigurationOutput:
     out: DescribeStreamStorageConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:
         out["stream_name"] = data["StreamName"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> DescribeStreamStorageConfigurationOutput:
         import capo_kinesis_video.types.stream_storage_configuration
 
         out["stream_storage_configuration"] = (
-            capo_kinesis_video.types.stream_storage_configuration.deserialize_json(
+            capo_kinesis_video.types.stream_storage_configuration._deserialize_json(
                 data["StreamStorageConfiguration"]
             )
         )

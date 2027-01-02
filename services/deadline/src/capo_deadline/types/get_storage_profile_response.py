@@ -37,7 +37,7 @@ class GetStorageProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetStorageProfileResponse:
+def _deserialize_json(data: dict) -> GetStorageProfileResponse:
     out: GetStorageProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageProfileId") is not None:
         out["storage_profile_id"] = data["storageProfileId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetStorageProfileResponse:
         import capo_deadline.types.storage_profile_operating_system_family
 
         out["os_family"] = (
-            capo_deadline.types.storage_profile_operating_system_family.deserialize_json(
+            capo_deadline.types.storage_profile_operating_system_family._deserialize_json(
                 data["osFamily"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetStorageProfileResponse:
     if data.get("createdAt") is not None:
         import capo_deadline.types.created_at
 
-        out["created_at"] = capo_deadline.types.created_at.deserialize_json(
+        out["created_at"] = capo_deadline.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetStorageProfileResponse:
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -88,20 +88,20 @@ def deserialize_json(data: dict) -> GetStorageProfileResponse:
         import capo_deadline.types.file_system_locations_list
 
         out["file_system_locations"] = (
-            capo_deadline.types.file_system_locations_list.deserialize_json(
+            capo_deadline.types.file_system_locations_list._deserialize_json(
                 data["fileSystemLocations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetStorageProfileResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetStorageProfileResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_system_locations" in value:
         import capo_deadline.types.file_system_locations_list
 
         out["file_system_locations"] = (
-            capo_deadline.types.file_system_locations_list.redact_sensitive(
+            capo_deadline.types.file_system_locations_list._redact_sensitive(
                 value["file_system_locations"]
             )
         )

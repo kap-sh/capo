@@ -12,19 +12,19 @@ IAMAuthMode: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: IAMAuthMode) -> str:
+def _to_query_text(value: IAMAuthMode) -> str:
     return value
 
 
-def from_query_text(text: str) -> IAMAuthMode:
+def _from_query_text(text: str) -> IAMAuthMode:
     return cast(IAMAuthMode, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: IAMAuthMode, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> IAMAuthMode:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> IAMAuthMode:
+    return _from_query_text(el.text or "")

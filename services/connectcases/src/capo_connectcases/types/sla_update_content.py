@@ -23,7 +23,7 @@ SlaUpdateContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlaUpdateContent) -> dict:
+def _serialize_json(value: SlaUpdateContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SlaUpdateContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: SlaUpdateContent) -> dict:
         import capo_connectcases.types.sla_update_configuration
 
         return {
-            "slaUpdateConfiguration": capo_connectcases.types.sla_update_configuration.serialize_json(
+            "slaUpdateConfiguration": capo_connectcases.types.sla_update_configuration._serialize_json(
                 value["slaUpdateConfiguration"]
             )
         }

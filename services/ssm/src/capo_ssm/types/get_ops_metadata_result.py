@@ -22,14 +22,14 @@ class GetOpsMetadataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetOpsMetadataResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetOpsMetadataResult:
     out: GetOpsMetadataResult = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
     if data.get("Metadata") is not None:
         import capo_ssm.types.metadata_map
 
-        out["metadata"] = capo_ssm.types.metadata_map.deserialize_aws_json_1_1(
+        out["metadata"] = capo_ssm.types.metadata_map._deserialize_aws_json_1_1(
             data["Metadata"]
         )
     if data.get("NextToken") is not None:

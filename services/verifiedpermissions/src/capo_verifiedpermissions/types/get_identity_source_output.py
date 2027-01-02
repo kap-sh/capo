@@ -39,13 +39,13 @@ class GetIdentitySourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetIdentitySourceOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetIdentitySourceOutput:
     out: GetIdentitySourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("createdDate") is not None:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["created_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["createdDate"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetIdentitySourceOutput:
         import capo_verifiedpermissions.types.identity_source_details
 
         out["details"] = (
-            capo_verifiedpermissions.types.identity_source_details.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.identity_source_details._deserialize_aws_json_1_0(
                 data["details"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetIdentitySourceOutput:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["last_updated_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["lastUpdatedDate"]
             )
         )
@@ -93,20 +93,20 @@ def deserialize_aws_json_1_0(data: dict) -> GetIdentitySourceOutput:
         import capo_verifiedpermissions.types.configuration_detail
 
         out["configuration"] = (
-            capo_verifiedpermissions.types.configuration_detail.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.configuration_detail._deserialize_aws_json_1_0(
                 data["configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetIdentitySourceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetIdentitySourceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:
         import capo_verifiedpermissions.types.identity_source_details
 
         out["details"] = (
-            capo_verifiedpermissions.types.identity_source_details.redact_sensitive(
+            capo_verifiedpermissions.types.identity_source_details._redact_sensitive(
                 value["details"]
             )
         )
@@ -116,7 +116,7 @@ def redact_sensitive(value: GetIdentitySourceOutput) -> dict[str, Any]:
         import capo_verifiedpermissions.types.configuration_detail
 
         out["configuration"] = (
-            capo_verifiedpermissions.types.configuration_detail.redact_sensitive(
+            capo_verifiedpermissions.types.configuration_detail._redact_sensitive(
                 value["configuration"]
             )
         )

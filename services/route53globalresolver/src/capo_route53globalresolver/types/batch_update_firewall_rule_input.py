@@ -14,12 +14,12 @@ class BatchUpdateFirewallRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateFirewallRuleInput) -> dict:
+def _serialize_json(value: BatchUpdateFirewallRuleInput) -> dict:
     out: dict = {}
     import capo_route53globalresolver.types.batch_update_firewall_rule_input_items
 
     out["firewallRules"] = (
-        capo_route53globalresolver.types.batch_update_firewall_rule_input_items.serialize_json(
+        capo_route53globalresolver.types.batch_update_firewall_rule_input_items._serialize_json(
             value["firewall_rules"]
         )
     )

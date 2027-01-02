@@ -19,14 +19,14 @@ class CreateAssessmentFrameworkControlSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssessmentFrameworkControlSet) -> dict:
+def _serialize_json(value: CreateAssessmentFrameworkControlSet) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "controls" in value:
         import capo_auditmanager.types.create_assessment_framework_controls
 
         out["controls"] = (
-            capo_auditmanager.types.create_assessment_framework_controls.serialize_json(
+            capo_auditmanager.types.create_assessment_framework_controls._serialize_json(
                 value["controls"]
             )
         )

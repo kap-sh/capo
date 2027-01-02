@@ -32,7 +32,7 @@ class CreateReferenceStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateReferenceStoreResponse:
+def _deserialize_json(data: dict) -> CreateReferenceStoreResponse:
     out: CreateReferenceStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> CreateReferenceStoreResponse:
     if data.get("sseConfig") is not None:
         import capo_omics.types.sse_config
 
-        out["sse_config"] = capo_omics.types.sse_config.deserialize_json(
+        out["sse_config"] = capo_omics.types.sse_config._deserialize_json(
             data["sseConfig"]
         )
     if data.get("creationTime") is not None:

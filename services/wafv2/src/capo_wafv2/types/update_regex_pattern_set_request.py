@@ -31,19 +31,19 @@ class UpdateRegexPatternSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateRegexPatternSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateRegexPatternSetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     out["Id"] = value["id"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_wafv2.types.regular_expression_list
 
     out["RegularExpressionList"] = (
-        capo_wafv2.types.regular_expression_list.serialize_aws_json_1_1(
+        capo_wafv2.types.regular_expression_list._serialize_aws_json_1_1(
             value["regular_expression_list"]
         )
     )

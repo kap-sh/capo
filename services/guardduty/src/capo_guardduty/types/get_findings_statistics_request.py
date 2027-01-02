@@ -33,32 +33,34 @@ class GetFindingsStatisticsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingsStatisticsRequest) -> dict:
+def _serialize_json(value: GetFindingsStatisticsRequest) -> dict:
     out: dict = {}
     if "finding_statistic_types" in value:
         import capo_guardduty.types.finding_statistic_types
 
         out["findingStatisticTypes"] = (
-            capo_guardduty.types.finding_statistic_types.serialize_json(
+            capo_guardduty.types.finding_statistic_types._serialize_json(
                 value["finding_statistic_types"]
             )
         )
     if "finding_criteria" in value:
         import capo_guardduty.types.finding_criteria
 
-        out["findingCriteria"] = capo_guardduty.types.finding_criteria.serialize_json(
+        out["findingCriteria"] = capo_guardduty.types.finding_criteria._serialize_json(
             value["finding_criteria"]
         )
     if "group_by" in value:
         import capo_guardduty.types.group_by_type
 
-        out["groupBy"] = capo_guardduty.types.group_by_type.serialize_json(
+        out["groupBy"] = capo_guardduty.types.group_by_type._serialize_json(
             value["group_by"]
         )
     if "order_by" in value:
         import capo_guardduty.types.order_by
 
-        out["orderBy"] = capo_guardduty.types.order_by.serialize_json(value["order_by"])
+        out["orderBy"] = capo_guardduty.types.order_by._serialize_json(
+            value["order_by"]
+        )
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     return out

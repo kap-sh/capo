@@ -26,7 +26,7 @@ class DescribeFirewallPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeFirewallPolicyResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeFirewallPolicyResponse:
     out: DescribeFirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeFirewallPolicyResponse:
         import capo_network_firewall.types.firewall_policy_response
 
         out["firewall_policy_response"] = (
-            capo_network_firewall.types.firewall_policy_response.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_policy_response._deserialize_aws_json_1_0(
                 data["FirewallPolicyResponse"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeFirewallPolicyResponse:
         import capo_network_firewall.types.firewall_policy
 
         out["firewall_policy"] = (
-            capo_network_firewall.types.firewall_policy.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_policy._deserialize_aws_json_1_0(
                 data["FirewallPolicy"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeFirewallPolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeFirewallPolicyResponse:
+def _deserialize_cbor(data: dict) -> DescribeFirewallPolicyResponse:
     out: DescribeFirewallPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
@@ -66,7 +66,7 @@ def deserialize_cbor(data: dict) -> DescribeFirewallPolicyResponse:
         import capo_network_firewall.types.firewall_policy_response
 
         out["firewall_policy_response"] = (
-            capo_network_firewall.types.firewall_policy_response.deserialize_cbor(
+            capo_network_firewall.types.firewall_policy_response._deserialize_cbor(
                 data["FirewallPolicyResponse"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> DescribeFirewallPolicyResponse:
         import capo_network_firewall.types.firewall_policy
 
         out["firewall_policy"] = (
-            capo_network_firewall.types.firewall_policy.deserialize_cbor(
+            capo_network_firewall.types.firewall_policy._deserialize_cbor(
                 data["FirewallPolicy"]
             )
         )

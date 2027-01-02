@@ -18,14 +18,14 @@ class GetContextKeysForPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetContextKeysForPolicyResponse:
+def _deserialize_query(el: Element) -> GetContextKeysForPolicyResponse:
     out: GetContextKeysForPolicyResponse = {}  # type: ignore[typeddict-item]
     child_context_key_names = el.find("ContextKeyNames")
     if child_context_key_names is not None:
         import capo_iam.types.context_key_names_result_list_type
 
         out["context_key_names"] = (
-            capo_iam.types.context_key_names_result_list_type.deserialize_query(
+            capo_iam.types.context_key_names_result_list_type._deserialize_query(
                 child_context_key_names
             )
         )

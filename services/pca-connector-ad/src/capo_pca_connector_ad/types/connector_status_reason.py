@@ -18,5 +18,5 @@ ConnectorStatusReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ConnectorStatusReason:
+def _deserialize_json(data: str) -> ConnectorStatusReason:
     return cast(ConnectorStatusReason, data)

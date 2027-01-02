@@ -20,20 +20,20 @@ class CloudWatchConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchConfig) -> dict:
+def _serialize_json(value: CloudWatchConfig) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     out["roleArn"] = value["role_arn"]
     if "large_data_delivery_s3_config" in value:
         import capo_bedrock.types.s3_config
 
-        out["largeDataDeliveryS3Config"] = capo_bedrock.types.s3_config.serialize_json(
+        out["largeDataDeliveryS3Config"] = capo_bedrock.types.s3_config._serialize_json(
             value["large_data_delivery_s3_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchConfig:
+def _deserialize_json(data: dict) -> CloudWatchConfig:
     out: CloudWatchConfig = {}  # type: ignore[typeddict-item]
     if data.get("logGroupName") is not None:
         out["log_group_name"] = data["logGroupName"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CloudWatchConfig:
         import capo_bedrock.types.s3_config
 
         out["large_data_delivery_s3_config"] = (
-            capo_bedrock.types.s3_config.deserialize_json(
+            capo_bedrock.types.s3_config._deserialize_json(
                 data["largeDataDeliveryS3Config"]
             )
         )

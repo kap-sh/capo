@@ -14,13 +14,13 @@ class DescribeTrustedAdvisorCheckRefreshStatusesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeTrustedAdvisorCheckRefreshStatusesRequest,
 ) -> dict:
     out: dict = {}
     import capo_support.types.string_list
 
-    out["checkIds"] = capo_support.types.string_list.serialize_aws_json_1_1(
+    out["checkIds"] = capo_support.types.string_list._serialize_aws_json_1_1(
         value["check_ids"]
     )
     return out

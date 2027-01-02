@@ -20,7 +20,7 @@ class EipAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EipAssociation:
+def _deserialize_aws_json_1_0(data: dict) -> EipAssociation:
     out: EipAssociation = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:
         out["association_id"] = data["associationId"]

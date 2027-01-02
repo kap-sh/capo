@@ -31,19 +31,19 @@ class TypedLinkAttributeDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypedLinkAttributeDefinition) -> dict:
+def _serialize_json(value: TypedLinkAttributeDefinition) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_clouddirectory.types.facet_attribute_type
 
-    out["Type"] = capo_clouddirectory.types.facet_attribute_type.serialize_json(
+    out["Type"] = capo_clouddirectory.types.facet_attribute_type._serialize_json(
         value["type"]
     )
     if "default_value" in value:
         import capo_clouddirectory.types.typed_attribute_value
 
         out["DefaultValue"] = (
-            capo_clouddirectory.types.typed_attribute_value.serialize_json(
+            capo_clouddirectory.types.typed_attribute_value._serialize_json(
                 value["default_value"]
             )
         )
@@ -51,18 +51,20 @@ def serialize_json(value: TypedLinkAttributeDefinition) -> dict:
     if "rules" in value:
         import capo_clouddirectory.types.rule_map
 
-        out["Rules"] = capo_clouddirectory.types.rule_map.serialize_json(value["rules"])
+        out["Rules"] = capo_clouddirectory.types.rule_map._serialize_json(
+            value["rules"]
+        )
     import capo_clouddirectory.types.required_attribute_behavior
 
     out["RequiredBehavior"] = (
-        capo_clouddirectory.types.required_attribute_behavior.serialize_json(
+        capo_clouddirectory.types.required_attribute_behavior._serialize_json(
             value["required_behavior"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TypedLinkAttributeDefinition:
+def _deserialize_json(data: dict) -> TypedLinkAttributeDefinition:
     out: TypedLinkAttributeDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -71,7 +73,7 @@ def deserialize_json(data: dict) -> TypedLinkAttributeDefinition:
     if data.get("Type") is not None:
         import capo_clouddirectory.types.facet_attribute_type
 
-        out["type"] = capo_clouddirectory.types.facet_attribute_type.deserialize_json(
+        out["type"] = capo_clouddirectory.types.facet_attribute_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -84,7 +86,7 @@ def deserialize_json(data: dict) -> TypedLinkAttributeDefinition:
         import capo_clouddirectory.types.typed_attribute_value
 
         out["default_value"] = (
-            capo_clouddirectory.types.typed_attribute_value.deserialize_json(
+            capo_clouddirectory.types.typed_attribute_value._deserialize_json(
                 data["DefaultValue"]
             )
         )
@@ -95,14 +97,14 @@ def deserialize_json(data: dict) -> TypedLinkAttributeDefinition:
     if data.get("Rules") is not None:
         import capo_clouddirectory.types.rule_map
 
-        out["rules"] = capo_clouddirectory.types.rule_map.deserialize_json(
+        out["rules"] = capo_clouddirectory.types.rule_map._deserialize_json(
             data["Rules"]
         )
     if data.get("RequiredBehavior") is not None:
         import capo_clouddirectory.types.required_attribute_behavior
 
         out["required_behavior"] = (
-            capo_clouddirectory.types.required_attribute_behavior.deserialize_json(
+            capo_clouddirectory.types.required_attribute_behavior._deserialize_json(
                 data["RequiredBehavior"]
             )
         )

@@ -28,7 +28,7 @@ class ListBotAnalyzerHistoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBotAnalyzerHistoryRequest) -> dict:
+def _serialize_json(value: ListBotAnalyzerHistoryRequest) -> dict:
     out: dict = {}
     if "locale_id" in value:
         out["localeId"] = value["locale_id"]

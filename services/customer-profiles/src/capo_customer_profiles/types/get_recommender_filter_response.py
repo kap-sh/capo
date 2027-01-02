@@ -40,7 +40,7 @@ class GetRecommenderFilterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecommenderFilterResponse:
+def _deserialize_json(data: dict) -> GetRecommenderFilterResponse:
     out: GetRecommenderFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("RecommenderFilterName") is not None:
         out["recommender_filter_name"] = data["RecommenderFilterName"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GetRecommenderFilterResponse:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> GetRecommenderFilterResponse:
         import capo_customer_profiles.types.recommender_filter_status
 
         out["status"] = (
-            capo_customer_profiles.types.recommender_filter_status.deserialize_json(
+            capo_customer_profiles.types.recommender_filter_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> GetRecommenderFilterResponse:
     if data.get("Tags") is not None:
         import capo_customer_profiles.types.tag_map
 
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
+        out["tags"] = capo_customer_profiles.types.tag_map._deserialize_json(
             data["Tags"]
         )
     else:
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> GetRecommenderFilterResponse:
     return out
 
 
-def redact_sensitive(value: GetRecommenderFilterResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRecommenderFilterResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommender_filter_expression" in value:
         out["recommender_filter_expression"] = "*** Sensitive Data Redacted ***"

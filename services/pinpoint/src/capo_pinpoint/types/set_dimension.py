@@ -17,35 +17,35 @@ class SetDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetDimension) -> dict:
+def _serialize_json(value: SetDimension) -> dict:
     out: dict = {}
     if "dimension_type" in value:
         import capo_pinpoint.types.dimension_type
 
-        out["DimensionType"] = capo_pinpoint.types.dimension_type.serialize_json(
+        out["DimensionType"] = capo_pinpoint.types.dimension_type._serialize_json(
             value["dimension_type"]
         )
     if "values" in value:
         import capo_pinpoint.types.list_of__string
 
-        out["Values"] = capo_pinpoint.types.list_of__string.serialize_json(
+        out["Values"] = capo_pinpoint.types.list_of__string._serialize_json(
             value["values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SetDimension:
+def _deserialize_json(data: dict) -> SetDimension:
     out: SetDimension = {}  # type: ignore[typeddict-item]
     if data.get("DimensionType") is not None:
         import capo_pinpoint.types.dimension_type
 
-        out["dimension_type"] = capo_pinpoint.types.dimension_type.deserialize_json(
+        out["dimension_type"] = capo_pinpoint.types.dimension_type._deserialize_json(
             data["DimensionType"]
         )
     if data.get("Values") is not None:
         import capo_pinpoint.types.list_of__string
 
-        out["values"] = capo_pinpoint.types.list_of__string.deserialize_json(
+        out["values"] = capo_pinpoint.types.list_of__string._deserialize_json(
             data["Values"]
         )
     return out

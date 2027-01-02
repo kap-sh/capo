@@ -7,10 +7,10 @@ ImageBuilderAttribute: TypeAlias = Literal["AGENT_ACCESS_CONFIG",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageBuilderAttribute) -> str:
+def _serialize_aws_json_1_1(value: ImageBuilderAttribute) -> str:
     return value
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImageBuilderAttribute) -> str:
+def _serialize_cbor(value: ImageBuilderAttribute) -> str:
     return value

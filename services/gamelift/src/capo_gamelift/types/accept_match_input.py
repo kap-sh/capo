@@ -24,7 +24,7 @@ class AcceptMatchInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceptMatchInput) -> dict:
+def _serialize_aws_json_1_1(value: AcceptMatchInput) -> dict:
     out: dict = {}
     if "ticket_id" in value:
         out["TicketId"] = value["ticket_id"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: AcceptMatchInput) -> dict:
         import capo_gamelift.types.player_ids_for_accept_match
 
         out["PlayerIds"] = (
-            capo_gamelift.types.player_ids_for_accept_match.serialize_aws_json_1_1(
+            capo_gamelift.types.player_ids_for_accept_match._serialize_aws_json_1_1(
                 value["player_ids"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: AcceptMatchInput) -> dict:
         import capo_gamelift.types.acceptance_type
 
         out["AcceptanceType"] = (
-            capo_gamelift.types.acceptance_type.serialize_aws_json_1_1(
+            capo_gamelift.types.acceptance_type._serialize_aws_json_1_1(
                 value["acceptance_type"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: AcceptMatchInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptMatchInput) -> dict:
+def _serialize_cbor(value: AcceptMatchInput) -> dict:
     out: dict = {}
     if "ticket_id" in value:
         out["TicketId"] = value["ticket_id"]
@@ -56,20 +56,20 @@ def serialize_cbor(value: AcceptMatchInput) -> dict:
         import capo_gamelift.types.player_ids_for_accept_match
 
         out["PlayerIds"] = (
-            capo_gamelift.types.player_ids_for_accept_match.serialize_cbor(
+            capo_gamelift.types.player_ids_for_accept_match._serialize_cbor(
                 value["player_ids"]
             )
         )
     if "acceptance_type" in value:
         import capo_gamelift.types.acceptance_type
 
-        out["AcceptanceType"] = capo_gamelift.types.acceptance_type.serialize_cbor(
+        out["AcceptanceType"] = capo_gamelift.types.acceptance_type._serialize_cbor(
             value["acceptance_type"]
         )
     return out
 
 
-def redact_sensitive(value: AcceptMatchInput) -> dict[str, Any]:
+def _redact_sensitive(value: AcceptMatchInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "player_ids" in value:
         out["player_ids"] = "*** Sensitive Data Redacted ***"

@@ -47,7 +47,7 @@ class AuthEventType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AuthEventType:
+def _deserialize_aws_json_1_1(data: dict) -> AuthEventType:
     out: AuthEventType = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthEventType:
         import capo_cognito_identity_provider.types.event_type
 
         out["event_type"] = (
-            capo_cognito_identity_provider.types.event_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.event_type._deserialize_aws_json_1_1(
                 data["EventType"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthEventType:
         import capo_cognito_identity_provider.types.date_type
 
         out["creation_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CreationDate"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthEventType:
         import capo_cognito_identity_provider.types.event_response_type
 
         out["event_response"] = (
-            capo_cognito_identity_provider.types.event_response_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.event_response_type._deserialize_aws_json_1_1(
                 data["EventResponse"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthEventType:
         import capo_cognito_identity_provider.types.event_risk_type
 
         out["event_risk"] = (
-            capo_cognito_identity_provider.types.event_risk_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.event_risk_type._deserialize_aws_json_1_1(
                 data["EventRisk"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthEventType:
         import capo_cognito_identity_provider.types.challenge_response_list_type
 
         out["challenge_responses"] = (
-            capo_cognito_identity_provider.types.challenge_response_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.challenge_response_list_type._deserialize_aws_json_1_1(
                 data["ChallengeResponses"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthEventType:
         import capo_cognito_identity_provider.types.event_context_data_type
 
         out["event_context_data"] = (
-            capo_cognito_identity_provider.types.event_context_data_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.event_context_data_type._deserialize_aws_json_1_1(
                 data["EventContextData"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthEventType:
         import capo_cognito_identity_provider.types.event_feedback_type
 
         out["event_feedback"] = (
-            capo_cognito_identity_provider.types.event_feedback_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.event_feedback_type._deserialize_aws_json_1_1(
                 data["EventFeedback"]
             )
         )

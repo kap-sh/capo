@@ -11,7 +11,7 @@ __listOfGroupCertificateAuthorityProperties: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfGroupCertificateAuthorityProperties:
+def _deserialize_json(data: list) -> __listOfGroupCertificateAuthorityProperties:
     import capo_greengrass.types.group_certificate_authority_properties
 
     out: __listOfGroupCertificateAuthorityProperties = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfGroupCertificateAuthorityProperties:
         if item is None:
             continue
         out.append(
-            capo_greengrass.types.group_certificate_authority_properties.deserialize_json(
+            capo_greengrass.types.group_certificate_authority_properties._deserialize_json(
                 item
             )
         )

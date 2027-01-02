@@ -11,20 +11,20 @@ EndpointInputConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointInputConfigurations) -> list:
+def _serialize_aws_json_1_1(value: EndpointInputConfigurations) -> list:
     import capo_sagemaker.types.endpoint_input_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.endpoint_input_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_input_configuration._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EndpointInputConfigurations:
+def _deserialize_aws_json_1_1(data: list) -> EndpointInputConfigurations:
     import capo_sagemaker.types.endpoint_input_configuration
 
     out: EndpointInputConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> EndpointInputConfigurations:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.endpoint_input_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_input_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

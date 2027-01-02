@@ -10,5 +10,5 @@ DomainType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DomainType:
+def _deserialize_json(data: str) -> DomainType:
     return cast(DomainType, data)

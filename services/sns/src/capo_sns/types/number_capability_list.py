@@ -13,19 +13,19 @@ NumberCapabilityList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NumberCapabilityList:
+def _deserialize_query(el: Element) -> NumberCapabilityList:
     import capo_sns.types.number_capability
 
     out: NumberCapabilityList = []
     for child in el.findall("member"):
-        out.append(capo_sns.types.number_capability.deserialize_query(child))
+        out.append(capo_sns.types.number_capability._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> NumberCapabilityList:
+def _deserialize_query_flat(parent: Element, tag: str) -> NumberCapabilityList:
     import capo_sns.types.number_capability
 
     out: NumberCapabilityList = []
     for child in parent.findall(tag):
-        out.append(capo_sns.types.number_capability.deserialize_query(child))
+        out.append(capo_sns.types.number_capability._deserialize_query(child))
     return out

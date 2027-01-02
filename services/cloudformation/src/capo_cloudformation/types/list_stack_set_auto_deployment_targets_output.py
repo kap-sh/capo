@@ -21,14 +21,14 @@ class ListStackSetAutoDeploymentTargetsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListStackSetAutoDeploymentTargetsOutput:
+def _deserialize_query(el: Element) -> ListStackSetAutoDeploymentTargetsOutput:
     out: ListStackSetAutoDeploymentTargetsOutput = {}  # type: ignore[typeddict-item]
     child_summaries = el.find("Summaries")
     if child_summaries is not None:
         import capo_cloudformation.types.stack_set_auto_deployment_target_summaries
 
         out["summaries"] = (
-            capo_cloudformation.types.stack_set_auto_deployment_target_summaries.deserialize_query(
+            capo_cloudformation.types.stack_set_auto_deployment_target_summaries._deserialize_query(
                 child_summaries
             )
         )

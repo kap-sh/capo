@@ -19,14 +19,14 @@ class SessionKeyAmex(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionKeyAmex) -> dict:
+def _serialize_json(value: SessionKeyAmex) -> dict:
     out: dict = {}
     out["PrimaryAccountNumber"] = value["primary_account_number"]
     out["PanSequenceNumber"] = value["pan_sequence_number"]
     return out
 
 
-def redact_sensitive(value: SessionKeyAmex) -> dict[str, Any]:
+def _redact_sensitive(value: SessionKeyAmex) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_account_number" in value:
         out["primary_account_number"] = "*** Sensitive Data Redacted ***"

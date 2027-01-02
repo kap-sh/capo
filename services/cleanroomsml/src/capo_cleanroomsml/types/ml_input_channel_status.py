@@ -15,5 +15,5 @@ MLInputChannelStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MLInputChannelStatus:
+def _deserialize_json(data: str) -> MLInputChannelStatus:
     return cast(MLInputChannelStatus, data)

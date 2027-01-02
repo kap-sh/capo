@@ -30,13 +30,13 @@ class ExperimentTemplateReportConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTemplateReportConfiguration:
+def _deserialize_json(data: dict) -> ExperimentTemplateReportConfiguration:
     out: ExperimentTemplateReportConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("outputs") is not None:
         import capo_fis.types.experiment_template_report_configuration_outputs
 
         out["outputs"] = (
-            capo_fis.types.experiment_template_report_configuration_outputs.deserialize_json(
+            capo_fis.types.experiment_template_report_configuration_outputs._deserialize_json(
                 data["outputs"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ExperimentTemplateReportConfiguration:
         import capo_fis.types.experiment_template_report_configuration_data_sources
 
         out["data_sources"] = (
-            capo_fis.types.experiment_template_report_configuration_data_sources.deserialize_json(
+            capo_fis.types.experiment_template_report_configuration_data_sources._deserialize_json(
                 data["dataSources"]
             )
         )

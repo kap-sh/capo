@@ -16,13 +16,13 @@ class UpdateGlobalTableOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateGlobalTableOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateGlobalTableOutput:
     out: UpdateGlobalTableOutput = {}  # type: ignore[typeddict-item]
     if data.get("GlobalTableDescription") is not None:
         import capo_dynamodb.types.global_table_description
 
         out["global_table_description"] = (
-            capo_dynamodb.types.global_table_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_table_description._deserialize_aws_json_1_0(
                 data["GlobalTableDescription"]
             )
         )

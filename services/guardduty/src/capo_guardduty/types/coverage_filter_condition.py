@@ -17,16 +17,16 @@ class CoverageFilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageFilterCondition) -> dict:
+def _serialize_json(value: CoverageFilterCondition) -> dict:
     out: dict = {}
     if "equals" in value:
         import capo_guardduty.types.equals
 
-        out["equals"] = capo_guardduty.types.equals.serialize_json(value["equals"])
+        out["equals"] = capo_guardduty.types.equals._serialize_json(value["equals"])
     if "not_equals" in value:
         import capo_guardduty.types.not_equals
 
-        out["notEquals"] = capo_guardduty.types.not_equals.serialize_json(
+        out["notEquals"] = capo_guardduty.types.not_equals._serialize_json(
             value["not_equals"]
         )
     return out

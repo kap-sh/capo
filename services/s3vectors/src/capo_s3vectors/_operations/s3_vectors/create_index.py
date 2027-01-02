@@ -42,39 +42,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_s3vectors.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_s3vectors.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_s3vectors.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_s3vectors.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "RequestTimeoutException":
-            raise capo_s3vectors.errors.request_timeout_exception.RequestTimeoutException.from_json(
+            raise capo_s3vectors.errors.request_timeout_exception.RequestTimeoutException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_s3vectors.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_s3vectors.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_s3vectors.errors.validation_exception.ValidationException.from_json(
+            raise capo_s3vectors.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_s3vectors.errors.conflict_exception.ConflictException.from_json(
+            raise capo_s3vectors.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_s3vectors.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_s3vectors.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_s3vectors.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_s3vectors.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_s3vectors.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_s3vectors.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -85,7 +85,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3vectors.types.create_index_output.CreateIndexOutput:
     out: capo_s3vectors.types.create_index_output.CreateIndexOutput = (
-        capo_s3vectors.types.create_index_output.deserialize_json(
+        capo_s3vectors.types.create_index_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -96,7 +96,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3vectors.types.create_index_output.CreateIndexOutput:
     out: capo_s3vectors.types.create_index_output.CreateIndexOutput = (
-        capo_s3vectors.types.create_index_output.deserialize_json(
+        capo_s3vectors.types.create_index_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -144,7 +144,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_s3vectors.types.create_index_input.serialize_json(input_), allow_nan=False
+        capo_s3vectors.types.create_index_input._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

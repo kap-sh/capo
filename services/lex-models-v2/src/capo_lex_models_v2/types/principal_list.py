@@ -9,10 +9,10 @@ PrincipalList: TypeAlias = list["capo_lex_models_v2.types.principal.Principal"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalList) -> list:
+def _serialize_json(value: PrincipalList) -> list:
     import capo_lex_models_v2.types.principal
 
     out: list = []
     for item in value:
-        out.append(capo_lex_models_v2.types.principal.serialize_json(item))
+        out.append(capo_lex_models_v2.types.principal._serialize_json(item))
     return out

@@ -24,7 +24,7 @@ class SnapmirrorPolicyRetentionRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapmirrorPolicyRetentionRule) -> dict:
+def _serialize_aws_json_1_1(value: SnapmirrorPolicyRetentionRule) -> dict:
     out: dict = {}
     if "label" in value:
         out["Label"] = value["label"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: SnapmirrorPolicyRetentionRule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SnapmirrorPolicyRetentionRule:
+def _deserialize_aws_json_1_1(data: dict) -> SnapmirrorPolicyRetentionRule:
     out: SnapmirrorPolicyRetentionRule = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         out["label"] = data["Label"]

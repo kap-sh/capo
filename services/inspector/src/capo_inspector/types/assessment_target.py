@@ -24,7 +24,7 @@ class AssessmentTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssessmentTarget:
+def _deserialize_aws_json_1_1(data: dict) -> AssessmentTarget:
     out: AssessmentTarget = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentTarget:
     if data.get("createdAt") is not None:
         import capo_inspector.types.timestamp
 
-        out["created_at"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_inspector.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentTarget:
     if data.get("updatedAt") is not None:
         import capo_inspector.types.timestamp
 
-        out["updated_at"] = capo_inspector.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_inspector.types.timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     else:

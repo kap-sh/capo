@@ -18,7 +18,7 @@ class WorkmailAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: WorkmailAction, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -27,7 +27,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}OrganizationArn", str(value["organization_arn"])))
 
 
-def deserialize_query(el: Element) -> WorkmailAction:
+def _deserialize_query(el: Element) -> WorkmailAction:
     out: WorkmailAction = {}  # type: ignore[typeddict-item]
     child_topic_arn = el.find("TopicArn")
     if child_topic_arn is not None:

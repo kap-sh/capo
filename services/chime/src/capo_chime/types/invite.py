@@ -23,26 +23,26 @@ class Invite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Invite:
+def _deserialize_json(data: dict) -> Invite:
     out: Invite = {}  # type: ignore[typeddict-item]
     if data.get("InviteId") is not None:
         out["invite_id"] = data["InviteId"]
     if data.get("Status") is not None:
         import capo_chime.types.invite_status
 
-        out["status"] = capo_chime.types.invite_status.deserialize_json(data["Status"])
+        out["status"] = capo_chime.types.invite_status._deserialize_json(data["Status"])
     if data.get("EmailAddress") is not None:
         out["email_address"] = data["EmailAddress"]
     if data.get("EmailStatus") is not None:
         import capo_chime.types.email_status
 
-        out["email_status"] = capo_chime.types.email_status.deserialize_json(
+        out["email_status"] = capo_chime.types.email_status._deserialize_json(
             data["EmailStatus"]
         )
     return out
 
 
-def redact_sensitive(value: Invite) -> dict[str, Any]:
+def _redact_sensitive(value: Invite) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

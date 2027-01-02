@@ -11,5 +11,5 @@ ServicePrincipalNameStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ServicePrincipalNameStatus:
+def _deserialize_json(data: str) -> ServicePrincipalNameStatus:
     return cast(ServicePrincipalNameStatus, data)

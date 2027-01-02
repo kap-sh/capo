@@ -89,16 +89,16 @@ class ApplicationResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_application_request
 
-            return capo_mgn.types.create_application_request.redact_sensitive(input_)
+            return capo_mgn.types.create_application_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.application.Application",
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateApplication",
@@ -158,7 +158,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_mgn.types.delete_application_request.DeleteApplicationRequest = {
@@ -218,9 +218,9 @@ class ApplicationResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_applications_response
 
-            return capo_mgn.types.list_applications_response.redact_sensitive(output)
+            return capo_mgn.types.list_applications_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListApplications", redact_output=_redact_output),
         )
@@ -280,9 +280,9 @@ class ApplicationResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ArchiveApplication", redact_output=_redact_output),
         )
@@ -337,7 +337,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateSourceServers")
         )
         input_: capo_mgn.types.associate_source_servers_request.AssociateSourceServersRequest = {
@@ -391,7 +391,7 @@ class ApplicationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateSourceServers")
         )
         input_: capo_mgn.types.disassociate_source_servers_request.DisassociateSourceServersRequest = {
@@ -446,9 +446,9 @@ class ApplicationResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UnarchiveApplication", redact_output=_redact_output),
         )
@@ -509,9 +509,9 @@ class ApplicationResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateApplication", redact_output=_redact_output),
         )
@@ -582,16 +582,16 @@ class AsyncApplicationResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_application_request
 
-            return capo_mgn.types.create_application_request.redact_sensitive(input_)
+            return capo_mgn.types.create_application_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.application.Application",
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateApplication",
@@ -652,7 +652,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_mgn.types.delete_application_request.DeleteApplicationRequest = {
@@ -713,9 +713,9 @@ class AsyncApplicationResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_applications_response
 
-            return capo_mgn.types.list_applications_response.redact_sensitive(output)
+            return capo_mgn.types.list_applications_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListApplications", redact_output=_redact_output),
         )
@@ -776,9 +776,9 @@ class AsyncApplicationResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ArchiveApplication", redact_output=_redact_output),
         )
@@ -834,7 +834,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateSourceServers")
         )
         input_: capo_mgn.types.associate_source_servers_request.AssociateSourceServersRequest = {
@@ -889,7 +889,7 @@ class AsyncApplicationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateSourceServers")
         )
         input_: capo_mgn.types.disassociate_source_servers_request.DisassociateSourceServersRequest = {
@@ -945,9 +945,9 @@ class AsyncApplicationResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UnarchiveApplication", redact_output=_redact_output),
         )
@@ -1009,9 +1009,9 @@ class AsyncApplicationResource:
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateApplication", redact_output=_redact_output),
         )

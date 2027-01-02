@@ -19,13 +19,13 @@ class ListPodIdentityAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPodIdentityAssociationsResponse:
+def _deserialize_json(data: dict) -> ListPodIdentityAssociationsResponse:
     out: ListPodIdentityAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("associations") is not None:
         import capo_eks.types.pod_identity_association_summaries
 
         out["associations"] = (
-            capo_eks.types.pod_identity_association_summaries.deserialize_json(
+            capo_eks.types.pod_identity_association_summaries._deserialize_json(
                 data["associations"]
             )
         )

@@ -16,13 +16,13 @@ class DescribeBatchInferenceJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeBatchInferenceJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeBatchInferenceJobResponse:
     out: DescribeBatchInferenceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchInferenceJob") is not None:
         import capo_personalize.types.batch_inference_job
 
         out["batch_inference_job"] = (
-            capo_personalize.types.batch_inference_job.deserialize_aws_json_1_1(
+            capo_personalize.types.batch_inference_job._deserialize_aws_json_1_1(
                 data["batchInferenceJob"]
             )
         )

@@ -10,6 +10,6 @@ class CreateConfigurationSetResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateConfigurationSetResponse:
+def _deserialize_query(el: Element) -> CreateConfigurationSetResponse:
     out: CreateConfigurationSetResponse = {}  # type: ignore[typeddict-item]
     return out

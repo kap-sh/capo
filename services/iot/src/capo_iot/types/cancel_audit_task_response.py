@@ -8,6 +8,6 @@ class CancelAuditTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelAuditTaskResponse:
+def _deserialize_json(data: dict) -> CancelAuditTaskResponse:
     out: CancelAuditTaskResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -21,14 +21,14 @@ class IdentityVerificationAttributes(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> IdentityVerificationAttributes:
+def _deserialize_query(el: Element) -> IdentityVerificationAttributes:
     out: IdentityVerificationAttributes = {}  # type: ignore[typeddict-item]
     child_verification_status = el.find("VerificationStatus")
     if child_verification_status is not None:
         import capo_ses.types.verification_status
 
         out["verification_status"] = (
-            capo_ses.types.verification_status.deserialize_query(
+            capo_ses.types.verification_status._deserialize_query(
                 child_verification_status
             )
         )

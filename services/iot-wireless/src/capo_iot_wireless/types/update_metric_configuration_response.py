@@ -8,6 +8,6 @@ class UpdateMetricConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateMetricConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateMetricConfigurationResponse:
     out: UpdateMetricConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

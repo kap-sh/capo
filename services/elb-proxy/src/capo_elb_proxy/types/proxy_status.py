@@ -17,12 +17,12 @@ class ProxyStatus(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProxyStatus:
+def _deserialize_cbor(data: dict) -> ProxyStatus:
     out: ProxyStatus = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_elb_proxy.types.proxy_status_code
 
-        out["code"] = capo_elb_proxy.types.proxy_status_code.deserialize_cbor(
+        out["code"] = capo_elb_proxy.types.proxy_status_code._deserialize_cbor(
             data["code"]
         )
     else:
@@ -34,8 +34,10 @@ def deserialize_cbor(data: dict) -> ProxyStatus:
     if data.get("reasons") is not None:
         import capo_elb_proxy.types.proxy_status_reason_list
 
-        out["reasons"] = capo_elb_proxy.types.proxy_status_reason_list.deserialize_cbor(
-            data["reasons"]
+        out["reasons"] = (
+            capo_elb_proxy.types.proxy_status_reason_list._deserialize_cbor(
+                data["reasons"]
+            )
         )
     else:
         out["reasons"] = []

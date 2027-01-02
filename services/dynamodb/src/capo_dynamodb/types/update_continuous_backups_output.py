@@ -16,13 +16,13 @@ class UpdateContinuousBackupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateContinuousBackupsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateContinuousBackupsOutput:
     out: UpdateContinuousBackupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ContinuousBackupsDescription") is not None:
         import capo_dynamodb.types.continuous_backups_description
 
         out["continuous_backups_description"] = (
-            capo_dynamodb.types.continuous_backups_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.continuous_backups_description._deserialize_aws_json_1_0(
                 data["ContinuousBackupsDescription"]
             )
         )

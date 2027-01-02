@@ -16,13 +16,13 @@ class DeleteLaunchTemplateResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteLaunchTemplateResult:
+def _deserialize_ec2_query(el: Element) -> DeleteLaunchTemplateResult:
     out: DeleteLaunchTemplateResult = {}  # type: ignore[typeddict-item]
     child_launch_template = el.find("launchTemplate")
     if child_launch_template is not None:
         import capo_ec2.types.launch_template
 
-        out["launch_template"] = capo_ec2.types.launch_template.deserialize_ec2_query(
+        out["launch_template"] = capo_ec2.types.launch_template._deserialize_ec2_query(
             child_launch_template
         )
     return out

@@ -22,7 +22,7 @@ class ResetParameterGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResetParameterGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: ResetParameterGroupRequest) -> dict:
     out: dict = {}
     out["ParameterGroupName"] = value["parameter_group_name"]
     if "all_parameters" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ResetParameterGroupRequest) -> dict:
         import capo_memorydb.types.parameter_name_list
 
         out["ParameterNames"] = (
-            capo_memorydb.types.parameter_name_list.serialize_aws_json_1_1(
+            capo_memorydb.types.parameter_name_list._serialize_aws_json_1_1(
                 value["parameter_names"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ResetParameterGroupRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResetParameterGroupRequest) -> dict:
+def _serialize_cbor(value: ResetParameterGroupRequest) -> dict:
     out: dict = {}
     out["ParameterGroupName"] = value["parameter_group_name"]
     if "all_parameters" in value:
@@ -47,7 +47,7 @@ def serialize_cbor(value: ResetParameterGroupRequest) -> dict:
     if "parameter_names" in value:
         import capo_memorydb.types.parameter_name_list
 
-        out["ParameterNames"] = capo_memorydb.types.parameter_name_list.serialize_cbor(
+        out["ParameterNames"] = capo_memorydb.types.parameter_name_list._serialize_cbor(
             value["parameter_names"]
         )
     return out

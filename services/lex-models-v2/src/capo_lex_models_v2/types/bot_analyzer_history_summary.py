@@ -22,13 +22,13 @@ class BotAnalyzerHistorySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BotAnalyzerHistorySummary:
+def _deserialize_json(data: dict) -> BotAnalyzerHistorySummary:
     out: BotAnalyzerHistorySummary = {}  # type: ignore[typeddict-item]
     if data.get("botAnalyzerStatus") is not None:
         import capo_lex_models_v2.types.bot_analyzer_status
 
         out["bot_analyzer_status"] = (
-            capo_lex_models_v2.types.bot_analyzer_status.deserialize_json(
+            capo_lex_models_v2.types.bot_analyzer_status._deserialize_json(
                 data["botAnalyzerStatus"]
             )
         )
@@ -41,8 +41,10 @@ def deserialize_json(data: dict) -> BotAnalyzerHistorySummary:
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("botAnalyzerRequestId") is not None:
         out["bot_analyzer_request_id"] = data["botAnalyzerRequestId"]

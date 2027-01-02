@@ -49,13 +49,13 @@ class CanvasAppSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CanvasAppSettings) -> dict:
+def _serialize_aws_json_1_1(value: CanvasAppSettings) -> dict:
     out: dict = {}
     if "time_series_forecasting_settings" in value:
         import capo_sagemaker.types.time_series_forecasting_settings
 
         out["TimeSeriesForecastingSettings"] = (
-            capo_sagemaker.types.time_series_forecasting_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.time_series_forecasting_settings._serialize_aws_json_1_1(
                 value["time_series_forecasting_settings"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: CanvasAppSettings) -> dict:
         import capo_sagemaker.types.model_register_settings
 
         out["ModelRegisterSettings"] = (
-            capo_sagemaker.types.model_register_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_register_settings._serialize_aws_json_1_1(
                 value["model_register_settings"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: CanvasAppSettings) -> dict:
         import capo_sagemaker.types.workspace_settings
 
         out["WorkspaceSettings"] = (
-            capo_sagemaker.types.workspace_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.workspace_settings._serialize_aws_json_1_1(
                 value["workspace_settings"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: CanvasAppSettings) -> dict:
         import capo_sagemaker.types.identity_provider_o_auth_settings
 
         out["IdentityProviderOAuthSettings"] = (
-            capo_sagemaker.types.identity_provider_o_auth_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.identity_provider_o_auth_settings._serialize_aws_json_1_1(
                 value["identity_provider_o_auth_settings"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: CanvasAppSettings) -> dict:
         import capo_sagemaker.types.direct_deploy_settings
 
         out["DirectDeploySettings"] = (
-            capo_sagemaker.types.direct_deploy_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.direct_deploy_settings._serialize_aws_json_1_1(
                 value["direct_deploy_settings"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: CanvasAppSettings) -> dict:
         import capo_sagemaker.types.kendra_settings
 
         out["KendraSettings"] = (
-            capo_sagemaker.types.kendra_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.kendra_settings._serialize_aws_json_1_1(
                 value["kendra_settings"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: CanvasAppSettings) -> dict:
         import capo_sagemaker.types.generative_ai_settings
 
         out["GenerativeAiSettings"] = (
-            capo_sagemaker.types.generative_ai_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.generative_ai_settings._serialize_aws_json_1_1(
                 value["generative_ai_settings"]
             )
         )
@@ -111,20 +111,20 @@ def serialize_aws_json_1_1(value: CanvasAppSettings) -> dict:
         import capo_sagemaker.types.emr_serverless_settings
 
         out["EmrServerlessSettings"] = (
-            capo_sagemaker.types.emr_serverless_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.emr_serverless_settings._serialize_aws_json_1_1(
                 value["emr_serverless_settings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CanvasAppSettings:
+def _deserialize_aws_json_1_1(data: dict) -> CanvasAppSettings:
     out: CanvasAppSettings = {}  # type: ignore[typeddict-item]
     if data.get("TimeSeriesForecastingSettings") is not None:
         import capo_sagemaker.types.time_series_forecasting_settings
 
         out["time_series_forecasting_settings"] = (
-            capo_sagemaker.types.time_series_forecasting_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.time_series_forecasting_settings._deserialize_aws_json_1_1(
                 data["TimeSeriesForecastingSettings"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> CanvasAppSettings:
         import capo_sagemaker.types.model_register_settings
 
         out["model_register_settings"] = (
-            capo_sagemaker.types.model_register_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_register_settings._deserialize_aws_json_1_1(
                 data["ModelRegisterSettings"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> CanvasAppSettings:
         import capo_sagemaker.types.workspace_settings
 
         out["workspace_settings"] = (
-            capo_sagemaker.types.workspace_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.workspace_settings._deserialize_aws_json_1_1(
                 data["WorkspaceSettings"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> CanvasAppSettings:
         import capo_sagemaker.types.identity_provider_o_auth_settings
 
         out["identity_provider_o_auth_settings"] = (
-            capo_sagemaker.types.identity_provider_o_auth_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.identity_provider_o_auth_settings._deserialize_aws_json_1_1(
                 data["IdentityProviderOAuthSettings"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_aws_json_1_1(data: dict) -> CanvasAppSettings:
         import capo_sagemaker.types.direct_deploy_settings
 
         out["direct_deploy_settings"] = (
-            capo_sagemaker.types.direct_deploy_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.direct_deploy_settings._deserialize_aws_json_1_1(
                 data["DirectDeploySettings"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_aws_json_1_1(data: dict) -> CanvasAppSettings:
         import capo_sagemaker.types.kendra_settings
 
         out["kendra_settings"] = (
-            capo_sagemaker.types.kendra_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.kendra_settings._deserialize_aws_json_1_1(
                 data["KendraSettings"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_aws_json_1_1(data: dict) -> CanvasAppSettings:
         import capo_sagemaker.types.generative_ai_settings
 
         out["generative_ai_settings"] = (
-            capo_sagemaker.types.generative_ai_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.generative_ai_settings._deserialize_aws_json_1_1(
                 data["GenerativeAiSettings"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_aws_json_1_1(data: dict) -> CanvasAppSettings:
         import capo_sagemaker.types.emr_serverless_settings
 
         out["emr_serverless_settings"] = (
-            capo_sagemaker.types.emr_serverless_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.emr_serverless_settings._deserialize_aws_json_1_1(
                 data["EmrServerlessSettings"]
             )
         )

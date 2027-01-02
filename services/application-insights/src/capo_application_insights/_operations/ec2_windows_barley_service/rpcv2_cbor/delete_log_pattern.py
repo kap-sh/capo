@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "BadRequestException":
-            raise capo_application_insights.errors.bad_request_exception.BadRequestException.from_cbor(
+            raise capo_application_insights.errors.bad_request_exception.BadRequestException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_application_insights.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_application_insights.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_application_insights.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_application_insights.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_application_insights.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_application_insights.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -121,7 +121,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_application_insights.types.delete_log_pattern_request.serialize_cbor(
+        capo_application_insights.types.delete_log_pattern_request._serialize_cbor(
             input_
         )
     )

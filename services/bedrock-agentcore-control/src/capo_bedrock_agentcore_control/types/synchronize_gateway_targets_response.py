@@ -16,26 +16,26 @@ class SynchronizeGatewayTargetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SynchronizeGatewayTargetsResponse:
+def _deserialize_json(data: dict) -> SynchronizeGatewayTargetsResponse:
     out: SynchronizeGatewayTargetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("targets") is not None:
         import capo_bedrock_agentcore_control.types.gateway_target_list
 
         out["targets"] = (
-            capo_bedrock_agentcore_control.types.gateway_target_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_target_list._deserialize_json(
                 data["targets"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SynchronizeGatewayTargetsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SynchronizeGatewayTargetsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "targets" in value:
         import capo_bedrock_agentcore_control.types.gateway_target_list
 
         out["targets"] = (
-            capo_bedrock_agentcore_control.types.gateway_target_list.redact_sensitive(
+            capo_bedrock_agentcore_control.types.gateway_target_list._redact_sensitive(
                 value["targets"]
             )
         )

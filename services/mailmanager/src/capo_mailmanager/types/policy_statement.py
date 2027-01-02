@@ -17,28 +17,30 @@ class PolicyStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PolicyStatement) -> dict:
+def _serialize_aws_json_1_0(value: PolicyStatement) -> dict:
     out: dict = {}
     import capo_mailmanager.types.policy_conditions
 
-    out["Conditions"] = capo_mailmanager.types.policy_conditions.serialize_aws_json_1_0(
-        value["conditions"]
+    out["Conditions"] = (
+        capo_mailmanager.types.policy_conditions._serialize_aws_json_1_0(
+            value["conditions"]
+        )
     )
     import capo_mailmanager.types.accept_action
 
-    out["Action"] = capo_mailmanager.types.accept_action.serialize_aws_json_1_0(
+    out["Action"] = capo_mailmanager.types.accept_action._serialize_aws_json_1_0(
         value["action"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PolicyStatement:
+def _deserialize_aws_json_1_0(data: dict) -> PolicyStatement:
     out: PolicyStatement = {}  # type: ignore[typeddict-item]
     if data.get("Conditions") is not None:
         import capo_mailmanager.types.policy_conditions
 
         out["conditions"] = (
-            capo_mailmanager.types.policy_conditions.deserialize_aws_json_1_0(
+            capo_mailmanager.types.policy_conditions._deserialize_aws_json_1_0(
                 data["Conditions"]
             )
         )
@@ -47,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> PolicyStatement:
     if data.get("Action") is not None:
         import capo_mailmanager.types.accept_action
 
-        out["action"] = capo_mailmanager.types.accept_action.deserialize_aws_json_1_0(
+        out["action"] = capo_mailmanager.types.accept_action._deserialize_aws_json_1_0(
             data["Action"]
         )
     else:
@@ -60,25 +62,27 @@ def deserialize_aws_json_1_0(data: dict) -> PolicyStatement:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicyStatement) -> dict:
+def _serialize_cbor(value: PolicyStatement) -> dict:
     out: dict = {}
     import capo_mailmanager.types.policy_conditions
 
-    out["Conditions"] = capo_mailmanager.types.policy_conditions.serialize_cbor(
+    out["Conditions"] = capo_mailmanager.types.policy_conditions._serialize_cbor(
         value["conditions"]
     )
     import capo_mailmanager.types.accept_action
 
-    out["Action"] = capo_mailmanager.types.accept_action.serialize_cbor(value["action"])
+    out["Action"] = capo_mailmanager.types.accept_action._serialize_cbor(
+        value["action"]
+    )
     return out
 
 
-def deserialize_cbor(data: dict) -> PolicyStatement:
+def _deserialize_cbor(data: dict) -> PolicyStatement:
     out: PolicyStatement = {}  # type: ignore[typeddict-item]
     if data.get("Conditions") is not None:
         import capo_mailmanager.types.policy_conditions
 
-        out["conditions"] = capo_mailmanager.types.policy_conditions.deserialize_cbor(
+        out["conditions"] = capo_mailmanager.types.policy_conditions._deserialize_cbor(
             data["Conditions"]
         )
     else:
@@ -86,7 +90,7 @@ def deserialize_cbor(data: dict) -> PolicyStatement:
     if data.get("Action") is not None:
         import capo_mailmanager.types.accept_action
 
-        out["action"] = capo_mailmanager.types.accept_action.deserialize_cbor(
+        out["action"] = capo_mailmanager.types.accept_action._deserialize_cbor(
             data["Action"]
         )
     else:

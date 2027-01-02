@@ -22,7 +22,7 @@ class CreateChannelInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelInput) -> dict:
+def _serialize_json(value: CreateChannelInput) -> dict:
     out: dict = {}
     out["channelName"] = value["channel_name"]
     if "channel_description" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: CreateChannelInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateChannelInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateChannelInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_name" in value:
         out["channel_name"] = "*** Sensitive Data Redacted ***"

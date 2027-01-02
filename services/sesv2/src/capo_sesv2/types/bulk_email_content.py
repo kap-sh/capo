@@ -14,10 +14,10 @@ class BulkEmailContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BulkEmailContent) -> dict:
+def _serialize_json(value: BulkEmailContent) -> dict:
     out: dict = {}
     if "template" in value:
         import capo_sesv2.types.template
 
-        out["Template"] = capo_sesv2.types.template.serialize_json(value["template"])
+        out["Template"] = capo_sesv2.types.template._serialize_json(value["template"])
     return out

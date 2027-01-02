@@ -23,7 +23,7 @@ class CaptureLimitsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptureLimitsConfig) -> dict:
+def _serialize_json(value: CaptureLimitsConfig) -> dict:
     out: dict = {}
     if "max_hits" in value:
         out["MaxHits"] = value["max_hits"]
@@ -44,7 +44,7 @@ def serialize_json(value: CaptureLimitsConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CaptureLimitsConfig:
+def _deserialize_json(data: dict) -> CaptureLimitsConfig:
     out: CaptureLimitsConfig = {}  # type: ignore[typeddict-item]
     if data.get("MaxHits") is not None:
         out["max_hits"] = data["MaxHits"]

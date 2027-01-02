@@ -32,7 +32,7 @@ class PipelineExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PipelineExecutionSummary:
+def _deserialize_json(data: dict) -> PipelineExecutionSummary:
     out: PipelineExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:
         out["pipeline_execution_id"] = data["pipelineExecutionId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> PipelineExecutionSummary:
         import capo_iotsitewise.types.pipeline_execution_status
 
         out["status"] = (
-            capo_iotsitewise.types.pipeline_execution_status.deserialize_json(
+            capo_iotsitewise.types.pipeline_execution_status._deserialize_json(
                 data["status"]
             )
         )
@@ -57,13 +57,13 @@ def deserialize_json(data: dict) -> PipelineExecutionSummary:
     if data.get("startTime") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["start_time"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["start_time"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["end_time"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["end_time"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["endTime"]
         )
     return out

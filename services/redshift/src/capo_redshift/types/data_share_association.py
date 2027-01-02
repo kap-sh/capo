@@ -35,7 +35,7 @@ class DataShareAssociation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DataShareAssociation:
+def _deserialize_query(el: Element) -> DataShareAssociation:
     out: DataShareAssociation = {}  # type: ignore[typeddict-item]
     child_consumer_identifier = el.find("ConsumerIdentifier")
     if child_consumer_identifier is not None:
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> DataShareAssociation:
     if child_status is not None:
         import capo_redshift.types.data_share_status
 
-        out["status"] = capo_redshift.types.data_share_status.deserialize_query(
+        out["status"] = capo_redshift.types.data_share_status._deserialize_query(
             child_status
         )
     child_consumer_region = el.find("ConsumerRegion")
@@ -54,14 +54,14 @@ def deserialize_query(el: Element) -> DataShareAssociation:
     if child_created_date is not None:
         import capo_redshift.types.t_stamp
 
-        out["created_date"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["created_date"] = capo_redshift.types.t_stamp._deserialize_query(
             child_created_date
         )
     child_status_change_date = el.find("StatusChangeDate")
     if child_status_change_date is not None:
         import capo_redshift.types.t_stamp
 
-        out["status_change_date"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["status_change_date"] = capo_redshift.types.t_stamp._deserialize_query(
             child_status_change_date
         )
     child_producer_allowed_writes = el.find("ProducerAllowedWrites")

@@ -11,5 +11,5 @@ ModelCardExportJobSortBy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelCardExportJobSortBy) -> str:
+def _serialize_aws_json_1_1(value: ModelCardExportJobSortBy) -> str:
     return value

@@ -20,7 +20,7 @@ class FilePaths(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilePaths) -> dict:
+def _serialize_json(value: FilePaths) -> dict:
     out: dict = {}
     if "file_path" in value:
         out["FilePath"] = value["file_path"]
@@ -33,7 +33,7 @@ def serialize_json(value: FilePaths) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FilePaths:
+def _deserialize_json(data: dict) -> FilePaths:
     out: FilePaths = {}  # type: ignore[typeddict-item]
     if data.get("FilePath") is not None:
         out["file_path"] = data["FilePath"]

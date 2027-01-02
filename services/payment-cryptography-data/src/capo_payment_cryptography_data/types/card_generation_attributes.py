@@ -66,7 +66,7 @@ CardGenerationAttributes: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CardGenerationAttributes) -> dict:
+def _serialize_json(value: CardGenerationAttributes) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CardGenerationAttributes: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -75,7 +75,7 @@ def serialize_json(value: CardGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.amex_card_security_code_version1
 
         return {
-            "AmexCardSecurityCodeVersion1": capo_payment_cryptography_data.types.amex_card_security_code_version1.serialize_json(
+            "AmexCardSecurityCodeVersion1": capo_payment_cryptography_data.types.amex_card_security_code_version1._serialize_json(
                 value["AmexCardSecurityCodeVersion1"]
             )
         }
@@ -83,7 +83,7 @@ def serialize_json(value: CardGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.amex_card_security_code_version2
 
         return {
-            "AmexCardSecurityCodeVersion2": capo_payment_cryptography_data.types.amex_card_security_code_version2.serialize_json(
+            "AmexCardSecurityCodeVersion2": capo_payment_cryptography_data.types.amex_card_security_code_version2._serialize_json(
                 value["AmexCardSecurityCodeVersion2"]
             )
         }
@@ -91,7 +91,7 @@ def serialize_json(value: CardGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.card_verification_value1
 
         return {
-            "CardVerificationValue1": capo_payment_cryptography_data.types.card_verification_value1.serialize_json(
+            "CardVerificationValue1": capo_payment_cryptography_data.types.card_verification_value1._serialize_json(
                 value["CardVerificationValue1"]
             )
         }
@@ -99,7 +99,7 @@ def serialize_json(value: CardGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.card_verification_value2
 
         return {
-            "CardVerificationValue2": capo_payment_cryptography_data.types.card_verification_value2.serialize_json(
+            "CardVerificationValue2": capo_payment_cryptography_data.types.card_verification_value2._serialize_json(
                 value["CardVerificationValue2"]
             )
         }
@@ -107,7 +107,7 @@ def serialize_json(value: CardGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.card_holder_verification_value
 
         return {
-            "CardHolderVerificationValue": capo_payment_cryptography_data.types.card_holder_verification_value.serialize_json(
+            "CardHolderVerificationValue": capo_payment_cryptography_data.types.card_holder_verification_value._serialize_json(
                 value["CardHolderVerificationValue"]
             )
         }
@@ -115,7 +115,7 @@ def serialize_json(value: CardGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.dynamic_card_verification_code
 
         return {
-            "DynamicCardVerificationCode": capo_payment_cryptography_data.types.dynamic_card_verification_code.serialize_json(
+            "DynamicCardVerificationCode": capo_payment_cryptography_data.types.dynamic_card_verification_code._serialize_json(
                 value["DynamicCardVerificationCode"]
             )
         }
@@ -123,7 +123,7 @@ def serialize_json(value: CardGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.dynamic_card_verification_value
 
         return {
-            "DynamicCardVerificationValue": capo_payment_cryptography_data.types.dynamic_card_verification_value.serialize_json(
+            "DynamicCardVerificationValue": capo_payment_cryptography_data.types.dynamic_card_verification_value._serialize_json(
                 value["DynamicCardVerificationValue"]
             )
         }
@@ -131,13 +131,13 @@ def serialize_json(value: CardGenerationAttributes) -> dict:
         raise SerializationError("CardGenerationAttributes: no variant present")
 
 
-def redact_sensitive(value: CardGenerationAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: CardGenerationAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "AmexCardSecurityCodeVersion1" in value:
         import capo_payment_cryptography_data.types.amex_card_security_code_version1
 
         out["AmexCardSecurityCodeVersion1"] = (
-            capo_payment_cryptography_data.types.amex_card_security_code_version1.redact_sensitive(
+            capo_payment_cryptography_data.types.amex_card_security_code_version1._redact_sensitive(
                 value["AmexCardSecurityCodeVersion1"]
             )
         )
@@ -145,7 +145,7 @@ def redact_sensitive(value: CardGenerationAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.amex_card_security_code_version2
 
         out["AmexCardSecurityCodeVersion2"] = (
-            capo_payment_cryptography_data.types.amex_card_security_code_version2.redact_sensitive(
+            capo_payment_cryptography_data.types.amex_card_security_code_version2._redact_sensitive(
                 value["AmexCardSecurityCodeVersion2"]
             )
         )
@@ -153,7 +153,7 @@ def redact_sensitive(value: CardGenerationAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.card_verification_value1
 
         out["CardVerificationValue1"] = (
-            capo_payment_cryptography_data.types.card_verification_value1.redact_sensitive(
+            capo_payment_cryptography_data.types.card_verification_value1._redact_sensitive(
                 value["CardVerificationValue1"]
             )
         )
@@ -161,7 +161,7 @@ def redact_sensitive(value: CardGenerationAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.card_verification_value2
 
         out["CardVerificationValue2"] = (
-            capo_payment_cryptography_data.types.card_verification_value2.redact_sensitive(
+            capo_payment_cryptography_data.types.card_verification_value2._redact_sensitive(
                 value["CardVerificationValue2"]
             )
         )
@@ -169,7 +169,7 @@ def redact_sensitive(value: CardGenerationAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.dynamic_card_verification_code
 
         out["DynamicCardVerificationCode"] = (
-            capo_payment_cryptography_data.types.dynamic_card_verification_code.redact_sensitive(
+            capo_payment_cryptography_data.types.dynamic_card_verification_code._redact_sensitive(
                 value["DynamicCardVerificationCode"]
             )
         )
@@ -177,7 +177,7 @@ def redact_sensitive(value: CardGenerationAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.dynamic_card_verification_value
 
         out["DynamicCardVerificationValue"] = (
-            capo_payment_cryptography_data.types.dynamic_card_verification_value.redact_sensitive(
+            capo_payment_cryptography_data.types.dynamic_card_verification_value._redact_sensitive(
                 value["DynamicCardVerificationValue"]
             )
         )

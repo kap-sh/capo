@@ -10,9 +10,9 @@ GatewayAlbProtocol: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayAlbProtocol) -> str:
+def _serialize_aws_json_1_1(value: GatewayAlbProtocol) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> GatewayAlbProtocol:
+def _deserialize_aws_json_1_1(data: str) -> GatewayAlbProtocol:
     return cast(GatewayAlbProtocol, data)

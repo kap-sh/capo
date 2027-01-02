@@ -10,9 +10,9 @@ RemoveRubyReserveAttributes: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveRubyReserveAttributes) -> str:
+def _serialize_json(value: RemoveRubyReserveAttributes) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RemoveRubyReserveAttributes:
+def _deserialize_json(data: str) -> RemoveRubyReserveAttributes:
     return cast(RemoveRubyReserveAttributes, data)

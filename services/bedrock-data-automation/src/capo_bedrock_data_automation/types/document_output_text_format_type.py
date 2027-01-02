@@ -11,9 +11,9 @@ DocumentOutputTextFormatType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentOutputTextFormatType) -> str:
+def _serialize_json(value: DocumentOutputTextFormatType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DocumentOutputTextFormatType:
+def _deserialize_json(data: str) -> DocumentOutputTextFormatType:
     return cast(DocumentOutputTextFormatType, data)

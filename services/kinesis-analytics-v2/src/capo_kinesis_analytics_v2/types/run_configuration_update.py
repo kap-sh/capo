@@ -21,13 +21,13 @@ class RunConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: RunConfigurationUpdate) -> dict:
     out: dict = {}
     if "flink_run_configuration" in value:
         import capo_kinesis_analytics_v2.types.flink_run_configuration
 
         out["FlinkRunConfiguration"] = (
-            capo_kinesis_analytics_v2.types.flink_run_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.flink_run_configuration._serialize_aws_json_1_1(
                 value["flink_run_configuration"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: RunConfigurationUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.application_restore_configuration
 
         out["ApplicationRestoreConfiguration"] = (
-            capo_kinesis_analytics_v2.types.application_restore_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_restore_configuration._serialize_aws_json_1_1(
                 value["application_restore_configuration"]
             )
         )

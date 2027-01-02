@@ -17,30 +17,30 @@ class PutAppsListRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAppsListRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAppsListRequest) -> dict:
     out: dict = {}
     import capo_fms.types.apps_list_data
 
-    out["AppsList"] = capo_fms.types.apps_list_data.serialize_aws_json_1_1(
+    out["AppsList"] = capo_fms.types.apps_list_data._serialize_aws_json_1_1(
         value["apps_list"]
     )
     if "tag_list" in value:
         import capo_fms.types.tag_list
 
-        out["TagList"] = capo_fms.types.tag_list.serialize_aws_json_1_1(
+        out["TagList"] = capo_fms.types.tag_list._serialize_aws_json_1_1(
             value["tag_list"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutAppsListRequest) -> dict:
+def _serialize_cbor(value: PutAppsListRequest) -> dict:
     out: dict = {}
     import capo_fms.types.apps_list_data
 
-    out["AppsList"] = capo_fms.types.apps_list_data.serialize_cbor(value["apps_list"])
+    out["AppsList"] = capo_fms.types.apps_list_data._serialize_cbor(value["apps_list"])
     if "tag_list" in value:
         import capo_fms.types.tag_list
 
-        out["TagList"] = capo_fms.types.tag_list.serialize_cbor(value["tag_list"])
+        out["TagList"] = capo_fms.types.tag_list._serialize_cbor(value["tag_list"])
     return out

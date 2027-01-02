@@ -25,7 +25,7 @@ class StartQualificationsAssociationTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartQualificationsAssociationTaskRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartQualificationsAssociationTaskRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: StartQualificationsAssociationTaskRequest) -> 
     import capo_partnercentral_account.types.qualifications_association_partner
 
     out["PrimaryPartner"] = (
-        capo_partnercentral_account.types.qualifications_association_partner.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.qualifications_association_partner._serialize_aws_json_1_0(
             value["primary_partner"]
         )
     )

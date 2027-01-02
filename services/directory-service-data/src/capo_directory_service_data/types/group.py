@@ -33,7 +33,7 @@ class Group(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Group:
+def _deserialize_json(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("SID") is not None:
         out["sid"] = data["SID"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> Group:
         import capo_directory_service_data.types.group_type
 
         out["group_type"] = (
-            capo_directory_service_data.types.group_type.deserialize_json(
+            capo_directory_service_data.types.group_type._deserialize_json(
                 data["GroupType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> Group:
         import capo_directory_service_data.types.group_scope
 
         out["group_scope"] = (
-            capo_directory_service_data.types.group_scope.deserialize_json(
+            capo_directory_service_data.types.group_scope._deserialize_json(
                 data["GroupScope"]
             )
         )
@@ -63,14 +63,14 @@ def deserialize_json(data: dict) -> Group:
         import capo_directory_service_data.types.attributes
 
         out["other_attributes"] = (
-            capo_directory_service_data.types.attributes.deserialize_json(
+            capo_directory_service_data.types.attributes._deserialize_json(
                 data["OtherAttributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Group) -> dict[str, Any]:
+def _redact_sensitive(value: Group) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distinguished_name" in value:
         out["distinguished_name"] = "*** Sensitive Data Redacted ***"
@@ -78,7 +78,7 @@ def redact_sensitive(value: Group) -> dict[str, Any]:
         import capo_directory_service_data.types.attributes
 
         out["other_attributes"] = (
-            capo_directory_service_data.types.attributes.redact_sensitive(
+            capo_directory_service_data.types.attributes._redact_sensitive(
                 value["other_attributes"]
             )
         )

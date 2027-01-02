@@ -14,13 +14,13 @@ class Evaluator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Evaluator) -> dict:
+def _serialize_json(value: Evaluator) -> dict:
     out: dict = {}
     out["evaluatorId"] = value["evaluator_id"]
     return out
 
 
-def deserialize_json(data: dict) -> Evaluator:
+def _deserialize_json(data: dict) -> Evaluator:
     out: Evaluator = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorId") is not None:
         out["evaluator_id"] = data["evaluatorId"]

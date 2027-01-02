@@ -30,7 +30,7 @@ ChangeSpecification: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChangeSpecification) -> dict:
+def _serialize_json(value: ChangeSpecification) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ChangeSpecification: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: ChangeSpecification) -> dict:
         import capo_cleanrooms.types.member_change_specification
 
         return {
-            "member": capo_cleanrooms.types.member_change_specification.serialize_json(
+            "member": capo_cleanrooms.types.member_change_specification._serialize_json(
                 value["member"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: ChangeSpecification) -> dict:
         import capo_cleanrooms.types.collaboration_change_specification
 
         return {
-            "collaboration": capo_cleanrooms.types.collaboration_change_specification.serialize_json(
+            "collaboration": capo_cleanrooms.types.collaboration_change_specification._serialize_json(
                 value["collaboration"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: ChangeSpecification) -> dict:
         raise SerializationError("ChangeSpecification: no variant present")
 
 
-def deserialize_json(data: dict) -> ChangeSpecification:
+def _deserialize_json(data: dict) -> ChangeSpecification:
     if data.get("member") is not None:
         import capo_cleanrooms.types.member_change_specification
 
         return {
-            "member": capo_cleanrooms.types.member_change_specification.deserialize_json(
+            "member": capo_cleanrooms.types.member_change_specification._deserialize_json(
                 data["member"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ChangeSpecification:
         import capo_cleanrooms.types.collaboration_change_specification
 
         return {
-            "collaboration": capo_cleanrooms.types.collaboration_change_specification.deserialize_json(
+            "collaboration": capo_cleanrooms.types.collaboration_change_specification._deserialize_json(
                 data["collaboration"]
             )
         }

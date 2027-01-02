@@ -28,12 +28,12 @@ class UpdateNotebookInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNotebookInput) -> dict:
+def _serialize_json(value: UpdateNotebookInput) -> dict:
     out: dict = {}
     out["Payload"] = value["payload"]
     import capo_athena.types.notebook_type
 
-    out["Type"] = capo_athena.types.notebook_type.serialize_json(value["type"])
+    out["Type"] = capo_athena.types.notebook_type._serialize_json(value["type"])
     if "session_id" in value:
         out["SessionId"] = value["session_id"]
     if "client_request_token" in value:

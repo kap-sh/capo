@@ -14,14 +14,14 @@ class VpcInfoCidrBlockSetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcInfoCidrBlockSetDetails) -> dict:
+def _serialize_json(value: VpcInfoCidrBlockSetDetails) -> dict:
     out: dict = {}
     if "cidr_block" in value:
         out["CidrBlock"] = value["cidr_block"]
     return out
 
 
-def deserialize_json(data: dict) -> VpcInfoCidrBlockSetDetails:
+def _deserialize_json(data: dict) -> VpcInfoCidrBlockSetDetails:
     out: VpcInfoCidrBlockSetDetails = {}  # type: ignore[typeddict-item]
     if data.get("CidrBlock") is not None:
         out["cidr_block"] = data["CidrBlock"]

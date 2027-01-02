@@ -32,14 +32,14 @@ class PutConfigurationAggregatorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutConfigurationAggregatorRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutConfigurationAggregatorRequest) -> dict:
     out: dict = {}
     out["ConfigurationAggregatorName"] = value["configuration_aggregator_name"]
     if "account_aggregation_sources" in value:
         import capo_config_service.types.account_aggregation_source_list
 
         out["AccountAggregationSources"] = (
-            capo_config_service.types.account_aggregation_source_list.serialize_aws_json_1_1(
+            capo_config_service.types.account_aggregation_source_list._serialize_aws_json_1_1(
                 value["account_aggregation_sources"]
             )
         )
@@ -47,21 +47,21 @@ def serialize_aws_json_1_1(value: PutConfigurationAggregatorRequest) -> dict:
         import capo_config_service.types.organization_aggregation_source
 
         out["OrganizationAggregationSource"] = (
-            capo_config_service.types.organization_aggregation_source.serialize_aws_json_1_1(
+            capo_config_service.types.organization_aggregation_source._serialize_aws_json_1_1(
                 value["organization_aggregation_source"]
             )
         )
     if "tags" in value:
         import capo_config_service.types.tags_list
 
-        out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "aggregator_filters" in value:
         import capo_config_service.types.aggregator_filters
 
         out["AggregatorFilters"] = (
-            capo_config_service.types.aggregator_filters.serialize_aws_json_1_1(
+            capo_config_service.types.aggregator_filters._serialize_aws_json_1_1(
                 value["aggregator_filters"]
             )
         )

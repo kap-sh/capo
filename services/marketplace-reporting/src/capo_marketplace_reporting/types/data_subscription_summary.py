@@ -15,7 +15,7 @@ class DataSubscriptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSubscriptionSummary:
+def _deserialize_json(data: dict) -> DataSubscriptionSummary:
     out: DataSubscriptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("dataSubscriptionIdentifier") is not None:
         out["data_subscription_identifier"] = data["dataSubscriptionIdentifier"]

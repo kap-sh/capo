@@ -11,7 +11,7 @@ class JwtKey(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> JwtKey:
+def _deserialize_aws_json_1_0(data: dict) -> JwtKey:
     out: JwtKey = {}  # type: ignore[typeddict-item]
     if data.get("secretArn") is not None:
         out["secret_arn"] = data["secretArn"]

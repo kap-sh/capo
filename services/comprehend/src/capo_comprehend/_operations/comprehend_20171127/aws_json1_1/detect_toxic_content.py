@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_comprehend.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_comprehend.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TextSizeLimitExceededException":
-            raise capo_comprehend.errors.text_size_limit_exceeded_exception.TextSizeLimitExceededException.from_aws_json_1_1(
+            raise capo_comprehend.errors.text_size_limit_exceeded_exception.TextSizeLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedLanguageException":
-            raise capo_comprehend.errors.unsupported_language_exception.UnsupportedLanguageException.from_aws_json_1_1(
+            raise capo_comprehend.errors.unsupported_language_exception.UnsupportedLanguageException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.detect_toxic_content_response.DetectToxicContentResponse:
-    out: capo_comprehend.types.detect_toxic_content_response.DetectToxicContentResponse = capo_comprehend.types.detect_toxic_content_response.deserialize_aws_json_1_1(
+    out: capo_comprehend.types.detect_toxic_content_response.DetectToxicContentResponse = capo_comprehend.types.detect_toxic_content_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -66,7 +66,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.detect_toxic_content_response.DetectToxicContentResponse:
-    out: capo_comprehend.types.detect_toxic_content_response.DetectToxicContentResponse = capo_comprehend.types.detect_toxic_content_response.deserialize_aws_json_1_1(
+    out: capo_comprehend.types.detect_toxic_content_response.DetectToxicContentResponse = capo_comprehend.types.detect_toxic_content_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -117,7 +117,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Comprehend_20171127.DetectToxicContent"
     body: bytes | None = json.dumps(
-        capo_comprehend.types.detect_toxic_content_request.serialize_aws_json_1_1(
+        capo_comprehend.types.detect_toxic_content_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

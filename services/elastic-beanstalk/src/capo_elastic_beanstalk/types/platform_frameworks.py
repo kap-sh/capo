@@ -13,23 +13,23 @@ PlatformFrameworks: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PlatformFrameworks:
+def _deserialize_query(el: Element) -> PlatformFrameworks:
     import capo_elastic_beanstalk.types.platform_framework
 
     out: PlatformFrameworks = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_beanstalk.types.platform_framework.deserialize_query(child)
+            capo_elastic_beanstalk.types.platform_framework._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> PlatformFrameworks:
+def _deserialize_query_flat(parent: Element, tag: str) -> PlatformFrameworks:
     import capo_elastic_beanstalk.types.platform_framework
 
     out: PlatformFrameworks = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_beanstalk.types.platform_framework.deserialize_query(child)
+            capo_elastic_beanstalk.types.platform_framework._deserialize_query(child)
         )
     return out

@@ -8,6 +8,6 @@ class DeleteWirelessDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWirelessDeviceResponse:
+def _deserialize_json(data: dict) -> DeleteWirelessDeviceResponse:
     out: DeleteWirelessDeviceResponse = {}  # type: ignore[typeddict-item]
     return out

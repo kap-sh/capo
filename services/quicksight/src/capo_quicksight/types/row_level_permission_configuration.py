@@ -19,13 +19,13 @@ class RowLevelPermissionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowLevelPermissionConfiguration) -> dict:
+def _serialize_json(value: RowLevelPermissionConfiguration) -> dict:
     out: dict = {}
     if "tag_configuration" in value:
         import capo_quicksight.types.row_level_permission_tag_configuration
 
         out["TagConfiguration"] = (
-            capo_quicksight.types.row_level_permission_tag_configuration.serialize_json(
+            capo_quicksight.types.row_level_permission_tag_configuration._serialize_json(
                 value["tag_configuration"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_json(value: RowLevelPermissionConfiguration) -> dict:
         import capo_quicksight.types.row_level_permission_data_set
 
         out["RowLevelPermissionDataSet"] = (
-            capo_quicksight.types.row_level_permission_data_set.serialize_json(
+            capo_quicksight.types.row_level_permission_data_set._serialize_json(
                 value["row_level_permission_data_set"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RowLevelPermissionConfiguration:
+def _deserialize_json(data: dict) -> RowLevelPermissionConfiguration:
     out: RowLevelPermissionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TagConfiguration") is not None:
         import capo_quicksight.types.row_level_permission_tag_configuration
 
         out["tag_configuration"] = (
-            capo_quicksight.types.row_level_permission_tag_configuration.deserialize_json(
+            capo_quicksight.types.row_level_permission_tag_configuration._deserialize_json(
                 data["TagConfiguration"]
             )
         )
@@ -54,20 +54,20 @@ def deserialize_json(data: dict) -> RowLevelPermissionConfiguration:
         import capo_quicksight.types.row_level_permission_data_set
 
         out["row_level_permission_data_set"] = (
-            capo_quicksight.types.row_level_permission_data_set.deserialize_json(
+            capo_quicksight.types.row_level_permission_data_set._deserialize_json(
                 data["RowLevelPermissionDataSet"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RowLevelPermissionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: RowLevelPermissionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tag_configuration" in value:
         import capo_quicksight.types.row_level_permission_tag_configuration
 
         out["tag_configuration"] = (
-            capo_quicksight.types.row_level_permission_tag_configuration.redact_sensitive(
+            capo_quicksight.types.row_level_permission_tag_configuration._redact_sensitive(
                 value["tag_configuration"]
             )
         )

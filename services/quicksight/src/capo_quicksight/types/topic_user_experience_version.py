@@ -9,9 +9,9 @@ TopicUserExperienceVersion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicUserExperienceVersion) -> str:
+def _serialize_json(value: TopicUserExperienceVersion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TopicUserExperienceVersion:
+def _deserialize_json(data: str) -> TopicUserExperienceVersion:
     return cast(TopicUserExperienceVersion, data)

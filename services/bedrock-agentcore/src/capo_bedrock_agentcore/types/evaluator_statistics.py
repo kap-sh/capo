@@ -9,7 +9,7 @@ class EvaluatorStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluatorStatistics:
+def _deserialize_json(data: dict) -> EvaluatorStatistics:
     out: EvaluatorStatistics = {}  # type: ignore[typeddict-item]
     if data.get("averageScore") is not None:
         out["average_score"] = float(data["averageScore"])

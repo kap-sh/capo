@@ -14,6 +14,6 @@ class DeleteReferenceStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteReferenceStoreRequest) -> dict:
+def _serialize_json(value: DeleteReferenceStoreRequest) -> dict:
     out: dict = {}
     return out

@@ -21,14 +21,14 @@ class DescribeDBProxyEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBProxyEndpointsResponse:
+def _deserialize_query(el: Element) -> DescribeDBProxyEndpointsResponse:
     out: DescribeDBProxyEndpointsResponse = {}  # type: ignore[typeddict-item]
     child_db_proxy_endpoints = el.find("DBProxyEndpoints")
     if child_db_proxy_endpoints is not None:
         import capo_rds.types.db_proxy_endpoint_list
 
         out["db_proxy_endpoints"] = (
-            capo_rds.types.db_proxy_endpoint_list.deserialize_query(
+            capo_rds.types.db_proxy_endpoint_list._deserialize_query(
                 child_db_proxy_endpoints
             )
         )

@@ -11,7 +11,7 @@ AgentRecommendationRemediations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentRecommendationRemediations:
+def _deserialize_json(data: list) -> AgentRecommendationRemediations:
     import capo_wellarchitected.types.agent_recommendation_remediation
 
     out: AgentRecommendationRemediations = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> AgentRecommendationRemediations:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.agent_recommendation_remediation.deserialize_json(
+            capo_wellarchitected.types.agent_recommendation_remediation._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AgentRecommendationRemediations) -> list[Any]:
+def _redact_sensitive(value: AgentRecommendationRemediations) -> list[Any]:
     import capo_wellarchitected.types.agent_recommendation_remediation
 
     return [
-        capo_wellarchitected.types.agent_recommendation_remediation.redact_sensitive(
+        capo_wellarchitected.types.agent_recommendation_remediation._redact_sensitive(
             item
         )
         for item in value

@@ -30,21 +30,21 @@ class InputOrigin(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputOrigin) -> dict:
+def _serialize_aws_json_1_1(value: InputOrigin) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "region_name" in value:
         import capo_lightsail.types.region_name
 
-        out["regionName"] = capo_lightsail.types.region_name.serialize_aws_json_1_1(
+        out["regionName"] = capo_lightsail.types.region_name._serialize_aws_json_1_1(
             value["region_name"]
         )
     if "protocol_policy" in value:
         import capo_lightsail.types.origin_protocol_policy_enum
 
         out["protocolPolicy"] = (
-            capo_lightsail.types.origin_protocol_policy_enum.serialize_aws_json_1_1(
+            capo_lightsail.types.origin_protocol_policy_enum._serialize_aws_json_1_1(
                 value["protocol_policy"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: InputOrigin) -> dict:
         import capo_lightsail.types.origin_ip_address_type_enum
 
         out["ipAddressType"] = (
-            capo_lightsail.types.origin_ip_address_type_enum.serialize_aws_json_1_1(
+            capo_lightsail.types.origin_ip_address_type_enum._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )

@@ -17,16 +17,16 @@ class ProfileLimitValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileLimitValue) -> dict:
+def _serialize_json(value: ProfileLimitValue) -> dict:
     out: dict = {}
     out["maxValue"] = value["max_value"]
     import capo_quicksight.types.limit_unit
 
-    out["unit"] = capo_quicksight.types.limit_unit.serialize_json(value["unit"])
+    out["unit"] = capo_quicksight.types.limit_unit._serialize_json(value["unit"])
     return out
 
 
-def deserialize_json(data: dict) -> ProfileLimitValue:
+def _deserialize_json(data: dict) -> ProfileLimitValue:
     out: ProfileLimitValue = {}  # type: ignore[typeddict-item]
     if data.get("maxValue") is not None:
         out["max_value"] = data["maxValue"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ProfileLimitValue:
     if data.get("unit") is not None:
         import capo_quicksight.types.limit_unit
 
-        out["unit"] = capo_quicksight.types.limit_unit.deserialize_json(data["unit"])
+        out["unit"] = capo_quicksight.types.limit_unit._deserialize_json(data["unit"])
     else:
         import typing
 

@@ -11,7 +11,7 @@ WorkspaceEnforcedPolicyErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyErrorList:
+def _deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyErrorList:
     import capo_workspaces.types.workspace_enforced_policy_error
 
     out: WorkspaceEnforcedPolicyErrorList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyErrorList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_enforced_policy_error.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_enforced_policy_error._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyErrorList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> WorkspaceEnforcedPolicyErrorList:
+def _deserialize_cbor(data: list) -> WorkspaceEnforcedPolicyErrorList:
     import capo_workspaces.types.workspace_enforced_policy_error
 
     out: WorkspaceEnforcedPolicyErrorList = []
@@ -35,6 +35,8 @@ def deserialize_cbor(data: list) -> WorkspaceEnforcedPolicyErrorList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_enforced_policy_error.deserialize_cbor(item)
+            capo_workspaces.types.workspace_enforced_policy_error._deserialize_cbor(
+                item
+            )
         )
     return out

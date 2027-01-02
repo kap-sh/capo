@@ -17,7 +17,7 @@ class VerifySMSSandboxPhoneNumberInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: VerifySMSSandboxPhoneNumberInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -25,7 +25,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}OneTimePassword", str(value["one_time_password"])))
 
 
-def redact_sensitive(value: VerifySMSSandboxPhoneNumberInput) -> dict[str, Any]:
+def _redact_sensitive(value: VerifySMSSandboxPhoneNumberInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phone_number" in value:
         out["phone_number"] = "*** Sensitive Data Redacted ***"

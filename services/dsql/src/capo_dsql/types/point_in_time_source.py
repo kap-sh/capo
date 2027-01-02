@@ -17,10 +17,12 @@ class PointInTimeSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PointInTimeSource) -> dict:
+def _serialize_json(value: PointInTimeSource) -> dict:
     out: dict = {}
     out["sourceClusterIdentifier"] = value["source_cluster_identifier"]
     import capo_dsql.types.point_in_time_target
 
-    out["target"] = capo_dsql.types.point_in_time_target.serialize_json(value["target"])
+    out["target"] = capo_dsql.types.point_in_time_target._serialize_json(
+        value["target"]
+    )
     return out

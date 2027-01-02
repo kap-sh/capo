@@ -57,7 +57,7 @@ class RuleCondition(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RuleCondition, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -66,37 +66,37 @@ def serialize_query(
     if "values" in value:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
-        capo_elastic_load_balancing_v2.types.list_of_string.serialize_query(
+        capo_elastic_load_balancing_v2.types.list_of_string._serialize_query(
             value["values"], pairs, f"{key_prefix}Values"
         )
     if "host_header_config" in value:
         import capo_elastic_load_balancing_v2.types.host_header_condition_config
 
-        capo_elastic_load_balancing_v2.types.host_header_condition_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.host_header_condition_config._serialize_query(
             value["host_header_config"], pairs, f"{key_prefix}HostHeaderConfig"
         )
     if "path_pattern_config" in value:
         import capo_elastic_load_balancing_v2.types.path_pattern_condition_config
 
-        capo_elastic_load_balancing_v2.types.path_pattern_condition_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.path_pattern_condition_config._serialize_query(
             value["path_pattern_config"], pairs, f"{key_prefix}PathPatternConfig"
         )
     if "http_header_config" in value:
         import capo_elastic_load_balancing_v2.types.http_header_condition_config
 
-        capo_elastic_load_balancing_v2.types.http_header_condition_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.http_header_condition_config._serialize_query(
             value["http_header_config"], pairs, f"{key_prefix}HttpHeaderConfig"
         )
     if "query_string_config" in value:
         import capo_elastic_load_balancing_v2.types.query_string_condition_config
 
-        capo_elastic_load_balancing_v2.types.query_string_condition_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.query_string_condition_config._serialize_query(
             value["query_string_config"], pairs, f"{key_prefix}QueryStringConfig"
         )
     if "http_request_method_config" in value:
         import capo_elastic_load_balancing_v2.types.http_request_method_condition_config
 
-        capo_elastic_load_balancing_v2.types.http_request_method_condition_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.http_request_method_condition_config._serialize_query(
             value["http_request_method_config"],
             pairs,
             f"{key_prefix}HttpRequestMethodConfig",
@@ -104,18 +104,18 @@ def serialize_query(
     if "source_ip_config" in value:
         import capo_elastic_load_balancing_v2.types.source_ip_condition_config
 
-        capo_elastic_load_balancing_v2.types.source_ip_condition_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.source_ip_condition_config._serialize_query(
             value["source_ip_config"], pairs, f"{key_prefix}SourceIpConfig"
         )
     if "regex_values" in value:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
-        capo_elastic_load_balancing_v2.types.list_of_string.serialize_query(
+        capo_elastic_load_balancing_v2.types.list_of_string._serialize_query(
             value["regex_values"], pairs, f"{key_prefix}RegexValues"
         )
 
 
-def deserialize_query(el: Element) -> RuleCondition:
+def _deserialize_query(el: Element) -> RuleCondition:
     out: RuleCondition = {}  # type: ignore[typeddict-item]
     child_field = el.find("Field")
     if child_field is not None:
@@ -125,7 +125,7 @@ def deserialize_query(el: Element) -> RuleCondition:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
         out["values"] = (
-            capo_elastic_load_balancing_v2.types.list_of_string.deserialize_query(
+            capo_elastic_load_balancing_v2.types.list_of_string._deserialize_query(
                 child_values
             )
         )
@@ -134,7 +134,7 @@ def deserialize_query(el: Element) -> RuleCondition:
         import capo_elastic_load_balancing_v2.types.host_header_condition_config
 
         out["host_header_config"] = (
-            capo_elastic_load_balancing_v2.types.host_header_condition_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.host_header_condition_config._deserialize_query(
                 child_host_header_config
             )
         )
@@ -143,7 +143,7 @@ def deserialize_query(el: Element) -> RuleCondition:
         import capo_elastic_load_balancing_v2.types.path_pattern_condition_config
 
         out["path_pattern_config"] = (
-            capo_elastic_load_balancing_v2.types.path_pattern_condition_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.path_pattern_condition_config._deserialize_query(
                 child_path_pattern_config
             )
         )
@@ -152,7 +152,7 @@ def deserialize_query(el: Element) -> RuleCondition:
         import capo_elastic_load_balancing_v2.types.http_header_condition_config
 
         out["http_header_config"] = (
-            capo_elastic_load_balancing_v2.types.http_header_condition_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.http_header_condition_config._deserialize_query(
                 child_http_header_config
             )
         )
@@ -161,7 +161,7 @@ def deserialize_query(el: Element) -> RuleCondition:
         import capo_elastic_load_balancing_v2.types.query_string_condition_config
 
         out["query_string_config"] = (
-            capo_elastic_load_balancing_v2.types.query_string_condition_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.query_string_condition_config._deserialize_query(
                 child_query_string_config
             )
         )
@@ -170,7 +170,7 @@ def deserialize_query(el: Element) -> RuleCondition:
         import capo_elastic_load_balancing_v2.types.http_request_method_condition_config
 
         out["http_request_method_config"] = (
-            capo_elastic_load_balancing_v2.types.http_request_method_condition_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.http_request_method_condition_config._deserialize_query(
                 child_http_request_method_config
             )
         )
@@ -179,7 +179,7 @@ def deserialize_query(el: Element) -> RuleCondition:
         import capo_elastic_load_balancing_v2.types.source_ip_condition_config
 
         out["source_ip_config"] = (
-            capo_elastic_load_balancing_v2.types.source_ip_condition_config.deserialize_query(
+            capo_elastic_load_balancing_v2.types.source_ip_condition_config._deserialize_query(
                 child_source_ip_config
             )
         )
@@ -188,7 +188,7 @@ def deserialize_query(el: Element) -> RuleCondition:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
         out["regex_values"] = (
-            capo_elastic_load_balancing_v2.types.list_of_string.deserialize_query(
+            capo_elastic_load_balancing_v2.types.list_of_string._deserialize_query(
                 child_regex_values
             )
         )

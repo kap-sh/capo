@@ -20,18 +20,18 @@ class CreateEventActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEventActionRequest) -> dict:
+def _serialize_json(value: CreateEventActionRequest) -> dict:
     out: dict = {}
     import capo_dataexchange.types.action
 
-    out["Action"] = capo_dataexchange.types.action.serialize_json(value["action"])
+    out["Action"] = capo_dataexchange.types.action._serialize_json(value["action"])
     import capo_dataexchange.types.event
 
-    out["Event"] = capo_dataexchange.types.event.serialize_json(value["event"])
+    out["Event"] = capo_dataexchange.types.event._serialize_json(value["event"])
     if "tags" in value:
         import capo_dataexchange.types.map_of__string
 
-        out["Tags"] = capo_dataexchange.types.map_of__string.serialize_json(
+        out["Tags"] = capo_dataexchange.types.map_of__string._serialize_json(
             value["tags"]
         )
     return out

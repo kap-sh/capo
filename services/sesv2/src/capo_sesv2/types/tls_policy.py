@@ -10,9 +10,9 @@ TlsPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TlsPolicy) -> str:
+def _serialize_json(value: TlsPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TlsPolicy:
+def _deserialize_json(data: str) -> TlsPolicy:
     return cast(TlsPolicy, data)

@@ -16,18 +16,18 @@ RuleClientCertificateAttribute: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleClientCertificateAttribute) -> str:
+def _serialize_aws_json_1_0(value: RuleClientCertificateAttribute) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> RuleClientCertificateAttribute:
+def _deserialize_aws_json_1_0(data: str) -> RuleClientCertificateAttribute:
     return cast(RuleClientCertificateAttribute, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleClientCertificateAttribute) -> str:
+def _serialize_cbor(value: RuleClientCertificateAttribute) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RuleClientCertificateAttribute:
+def _deserialize_cbor(data: str) -> RuleClientCertificateAttribute:
     return cast(RuleClientCertificateAttribute, data)

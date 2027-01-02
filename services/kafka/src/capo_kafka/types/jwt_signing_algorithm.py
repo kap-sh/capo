@@ -10,9 +10,9 @@ JwtSigningAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JwtSigningAlgorithm) -> str:
+def _serialize_json(value: JwtSigningAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JwtSigningAlgorithm:
+def _deserialize_json(data: str) -> JwtSigningAlgorithm:
     return cast(JwtSigningAlgorithm, data)

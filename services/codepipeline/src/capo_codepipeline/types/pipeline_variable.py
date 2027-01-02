@@ -17,7 +17,7 @@ class PipelineVariable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineVariable) -> dict:
+def _serialize_aws_json_1_1(value: PipelineVariable) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = value["value"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: PipelineVariable) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PipelineVariable) -> dict:
+def _serialize_cbor(value: PipelineVariable) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = value["value"]

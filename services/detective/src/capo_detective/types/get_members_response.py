@@ -21,13 +21,13 @@ class GetMembersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMembersResponse:
+def _deserialize_json(data: dict) -> GetMembersResponse:
     out: GetMembersResponse = {}  # type: ignore[typeddict-item]
     if data.get("MemberDetails") is not None:
         import capo_detective.types.member_detail_list
 
         out["member_details"] = (
-            capo_detective.types.member_detail_list.deserialize_json(
+            capo_detective.types.member_detail_list._deserialize_json(
                 data["MemberDetails"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> GetMembersResponse:
         import capo_detective.types.unprocessed_account_list
 
         out["unprocessed_accounts"] = (
-            capo_detective.types.unprocessed_account_list.deserialize_json(
+            capo_detective.types.unprocessed_account_list._deserialize_json(
                 data["UnprocessedAccounts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetMembersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetMembersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "member_details" in value:
         import capo_detective.types.member_detail_list
 
         out["member_details"] = (
-            capo_detective.types.member_detail_list.redact_sensitive(
+            capo_detective.types.member_detail_list._redact_sensitive(
                 value["member_details"]
             )
         )

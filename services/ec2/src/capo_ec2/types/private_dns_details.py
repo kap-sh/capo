@@ -16,7 +16,7 @@ class PrivateDnsDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PrivateDnsDetails:
+def _deserialize_ec2_query(el: Element) -> PrivateDnsDetails:
     out: PrivateDnsDetails = {}  # type: ignore[typeddict-item]
     child_private_dns_name = el.find("privateDnsName")
     if child_private_dns_name is not None:

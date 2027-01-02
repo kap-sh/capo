@@ -21,12 +21,12 @@ class DescribeFieldIndexesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFieldIndexesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFieldIndexesRequest) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.describe_field_indexes_log_group_identifiers
 
     out["logGroupIdentifiers"] = (
-        capo_cloudwatch_logs.types.describe_field_indexes_log_group_identifiers.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.describe_field_indexes_log_group_identifiers._serialize_aws_json_1_1(
             value["log_group_identifiers"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: DescribeFieldIndexesRequest) -> dict:
         import capo_cloudwatch_logs.types.index_categories
 
         out["indexCategories"] = (
-            capo_cloudwatch_logs.types.index_categories.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.index_categories._serialize_aws_json_1_1(
                 value["index_categories"]
             )
         )

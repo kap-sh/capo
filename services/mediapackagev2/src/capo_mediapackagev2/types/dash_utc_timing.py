@@ -18,13 +18,13 @@ class DashUtcTiming(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashUtcTiming) -> dict:
+def _serialize_json(value: DashUtcTiming) -> dict:
     out: dict = {}
     if "timing_mode" in value:
         import capo_mediapackagev2.types.dash_utc_timing_mode
 
         out["TimingMode"] = (
-            capo_mediapackagev2.types.dash_utc_timing_mode.serialize_json(
+            capo_mediapackagev2.types.dash_utc_timing_mode._serialize_json(
                 value["timing_mode"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_json(value: DashUtcTiming) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DashUtcTiming:
+def _deserialize_json(data: dict) -> DashUtcTiming:
     out: DashUtcTiming = {}  # type: ignore[typeddict-item]
     if data.get("TimingMode") is not None:
         import capo_mediapackagev2.types.dash_utc_timing_mode
 
         out["timing_mode"] = (
-            capo_mediapackagev2.types.dash_utc_timing_mode.deserialize_json(
+            capo_mediapackagev2.types.dash_utc_timing_mode._deserialize_json(
                 data["TimingMode"]
             )
         )

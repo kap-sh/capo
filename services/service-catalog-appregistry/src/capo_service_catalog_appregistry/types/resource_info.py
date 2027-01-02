@@ -32,7 +32,7 @@ class ResourceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceInfo:
+def _deserialize_json(data: dict) -> ResourceInfo:
     out: ResourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ResourceInfo:
         import capo_service_catalog_appregistry.types.resource_type
 
         out["resource_type"] = (
-            capo_service_catalog_appregistry.types.resource_type.deserialize_json(
+            capo_service_catalog_appregistry.types.resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ResourceInfo:
         import capo_service_catalog_appregistry.types.resource_details
 
         out["resource_details"] = (
-            capo_service_catalog_appregistry.types.resource_details.deserialize_json(
+            capo_service_catalog_appregistry.types.resource_details._deserialize_json(
                 data["resourceDetails"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ResourceInfo:
         import capo_service_catalog_appregistry.types.options
 
         out["options"] = (
-            capo_service_catalog_appregistry.types.options.deserialize_json(
+            capo_service_catalog_appregistry.types.options._deserialize_json(
                 data["options"]
             )
         )

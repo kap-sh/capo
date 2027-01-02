@@ -11,7 +11,7 @@ DetectorAdditionalConfigurationResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DetectorAdditionalConfigurationResults:
+def _deserialize_json(data: list) -> DetectorAdditionalConfigurationResults:
     import capo_guardduty.types.detector_additional_configuration_result
 
     out: DetectorAdditionalConfigurationResults = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DetectorAdditionalConfigurationResults:
         if item is None:
             continue
         out.append(
-            capo_guardduty.types.detector_additional_configuration_result.deserialize_json(
+            capo_guardduty.types.detector_additional_configuration_result._deserialize_json(
                 item
             )
         )

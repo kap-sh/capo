@@ -17,11 +17,11 @@ class UpdateAccountSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccountSettingsRequest) -> dict:
+def _serialize_json(value: UpdateAccountSettingsRequest) -> dict:
     out: dict = {}
     import capo_chime.types.account_settings
 
-    out["AccountSettings"] = capo_chime.types.account_settings.serialize_json(
+    out["AccountSettings"] = capo_chime.types.account_settings._serialize_json(
         value["account_settings"]
     )
     return out

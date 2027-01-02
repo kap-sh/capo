@@ -14,12 +14,12 @@ class MergeOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MergeOperation) -> dict:
+def _serialize_json(value: MergeOperation) -> dict:
     out: dict = {}
     if "merge_constructs" in value:
         import capo_mgn.types.merge_constructs
 
-        out["mergeConstructs"] = capo_mgn.types.merge_constructs.serialize_json(
+        out["mergeConstructs"] = capo_mgn.types.merge_constructs._serialize_json(
             value["merge_constructs"]
         )
     return out

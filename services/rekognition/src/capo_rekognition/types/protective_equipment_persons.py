@@ -11,7 +11,7 @@ ProtectiveEquipmentPersons: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProtectiveEquipmentPersons:
+def _deserialize_aws_json_1_1(data: list) -> ProtectiveEquipmentPersons:
     import capo_rekognition.types.protective_equipment_person
 
     out: ProtectiveEquipmentPersons = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ProtectiveEquipmentPersons:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.protective_equipment_person.deserialize_aws_json_1_1(
+            capo_rekognition.types.protective_equipment_person._deserialize_aws_json_1_1(
                 item
             )
         )

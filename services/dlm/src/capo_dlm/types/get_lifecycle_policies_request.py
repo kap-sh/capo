@@ -42,6 +42,6 @@ class GetLifecyclePoliciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLifecyclePoliciesRequest) -> dict:
+def _serialize_json(value: GetLifecyclePoliciesRequest) -> dict:
     out: dict = {}
     return out

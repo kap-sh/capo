@@ -14,7 +14,7 @@ class DisassociatePricingRulesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociatePricingRulesOutput:
+def _deserialize_json(data: dict) -> DisassociatePricingRulesOutput:
     out: DisassociatePricingRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

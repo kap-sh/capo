@@ -16,26 +16,26 @@ class ManifestProcessingRules(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManifestProcessingRules) -> dict:
+def _serialize_json(value: ManifestProcessingRules) -> dict:
     out: dict = {}
     if "ad_marker_passthrough" in value:
         import capo_mediatailor.types.ad_marker_passthrough
 
         out["AdMarkerPassthrough"] = (
-            capo_mediatailor.types.ad_marker_passthrough.serialize_json(
+            capo_mediatailor.types.ad_marker_passthrough._serialize_json(
                 value["ad_marker_passthrough"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ManifestProcessingRules:
+def _deserialize_json(data: dict) -> ManifestProcessingRules:
     out: ManifestProcessingRules = {}  # type: ignore[typeddict-item]
     if data.get("AdMarkerPassthrough") is not None:
         import capo_mediatailor.types.ad_marker_passthrough
 
         out["ad_marker_passthrough"] = (
-            capo_mediatailor.types.ad_marker_passthrough.deserialize_json(
+            capo_mediatailor.types.ad_marker_passthrough._deserialize_json(
                 data["AdMarkerPassthrough"]
             )
         )

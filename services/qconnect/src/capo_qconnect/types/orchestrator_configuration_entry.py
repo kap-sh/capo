@@ -19,7 +19,7 @@ class OrchestratorConfigurationEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrchestratorConfigurationEntry) -> dict:
+def _serialize_json(value: OrchestratorConfigurationEntry) -> dict:
     out: dict = {}
     if "ai_agent_id" in value:
         out["aiAgentId"] = value["ai_agent_id"]
@@ -27,7 +27,7 @@ def serialize_json(value: OrchestratorConfigurationEntry) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OrchestratorConfigurationEntry:
+def _deserialize_json(data: dict) -> OrchestratorConfigurationEntry:
     out: OrchestratorConfigurationEntry = {}  # type: ignore[typeddict-item]
     if data.get("aiAgentId") is not None:
         out["ai_agent_id"] = data["aiAgentId"]

@@ -34,7 +34,7 @@ class CreateInterconnectRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInterconnectRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateInterconnectRequest) -> dict:
     out: dict = {}
     out["interconnectName"] = value["interconnect_name"]
     out["bandwidth"] = value["bandwidth"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: CreateInterconnectRequest) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "provider_name" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: CreateInterconnectRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateInterconnectRequest) -> dict:
+def _serialize_cbor(value: CreateInterconnectRequest) -> dict:
     out: dict = {}
     out["interconnectName"] = value["interconnect_name"]
     out["bandwidth"] = value["bandwidth"]
@@ -65,7 +65,7 @@ def serialize_cbor(value: CreateInterconnectRequest) -> dict:
     if "tags" in value:
         import capo_direct_connect.types.tag_list
 
-        out["tags"] = capo_direct_connect.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_direct_connect.types.tag_list._serialize_cbor(value["tags"])
     if "provider_name" in value:
         out["providerName"] = value["provider_name"]
     if "request_mac_sec" in value:

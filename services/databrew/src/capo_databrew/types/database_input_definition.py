@@ -24,7 +24,7 @@ class DatabaseInputDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatabaseInputDefinition) -> dict:
+def _serialize_json(value: DatabaseInputDefinition) -> dict:
     out: dict = {}
     out["GlueConnectionName"] = value["glue_connection_name"]
     if "database_table_name" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: DatabaseInputDefinition) -> dict:
     if "temp_directory" in value:
         import capo_databrew.types.s3_location
 
-        out["TempDirectory"] = capo_databrew.types.s3_location.serialize_json(
+        out["TempDirectory"] = capo_databrew.types.s3_location._serialize_json(
             value["temp_directory"]
         )
     if "query_string" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: DatabaseInputDefinition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DatabaseInputDefinition:
+def _deserialize_json(data: dict) -> DatabaseInputDefinition:
     out: DatabaseInputDefinition = {}  # type: ignore[typeddict-item]
     if data.get("GlueConnectionName") is not None:
         out["glue_connection_name"] = data["GlueConnectionName"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> DatabaseInputDefinition:
     if data.get("TempDirectory") is not None:
         import capo_databrew.types.s3_location
 
-        out["temp_directory"] = capo_databrew.types.s3_location.deserialize_json(
+        out["temp_directory"] = capo_databrew.types.s3_location._deserialize_json(
             data["TempDirectory"]
         )
     if data.get("QueryString") is not None:

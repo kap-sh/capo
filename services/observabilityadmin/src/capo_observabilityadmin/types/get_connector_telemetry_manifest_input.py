@@ -16,7 +16,7 @@ class GetConnectorTelemetryManifestInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectorTelemetryManifestInput) -> dict:
+def _serialize_json(value: GetConnectorTelemetryManifestInput) -> dict:
     out: dict = {}
     out["ConnectorIdentifier"] = value["connector_identifier"]
     return out

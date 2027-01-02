@@ -14,14 +14,14 @@ class NegateReservedInstanceAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NegateReservedInstanceAction) -> dict:
+def _serialize_aws_json_1_0(value: NegateReservedInstanceAction) -> dict:
     out: dict = {}
     if "reserved_instances_id" in value:
         out["reservedInstancesId"] = value["reserved_instances_id"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NegateReservedInstanceAction:
+def _deserialize_aws_json_1_0(data: dict) -> NegateReservedInstanceAction:
     out: NegateReservedInstanceAction = {}  # type: ignore[typeddict-item]
     if data.get("reservedInstancesId") is not None:
         out["reserved_instances_id"] = data["reservedInstancesId"]

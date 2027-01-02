@@ -19,13 +19,13 @@ class ListClustersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListClustersResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListClustersResult:
     out: ListClustersResult = {}  # type: ignore[typeddict-item]
     if data.get("ClusterListEntries") is not None:
         import capo_snowball.types.cluster_list_entry_list
 
         out["cluster_list_entries"] = (
-            capo_snowball.types.cluster_list_entry_list.deserialize_aws_json_1_1(
+            capo_snowball.types.cluster_list_entry_list._deserialize_aws_json_1_1(
                 data["ClusterListEntries"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListClustersResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListClustersResult:
+def _deserialize_cbor(data: dict) -> ListClustersResult:
     out: ListClustersResult = {}  # type: ignore[typeddict-item]
     if data.get("ClusterListEntries") is not None:
         import capo_snowball.types.cluster_list_entry_list
 
         out["cluster_list_entries"] = (
-            capo_snowball.types.cluster_list_entry_list.deserialize_cbor(
+            capo_snowball.types.cluster_list_entry_list._deserialize_cbor(
                 data["ClusterListEntries"]
             )
         )

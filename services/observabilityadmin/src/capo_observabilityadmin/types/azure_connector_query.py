@@ -56,7 +56,7 @@ AzureConnectorQuery: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureConnectorQuery) -> dict:
+def _serialize_json(value: AzureConnectorQuery) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AzureConnectorQuery: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -65,7 +65,7 @@ def serialize_json(value: AzureConnectorQuery) -> dict:
         import capo_observabilityadmin.types.azure_management_groups_query
 
         return {
-            "ManagementGroups": capo_observabilityadmin.types.azure_management_groups_query.serialize_json(
+            "ManagementGroups": capo_observabilityadmin.types.azure_management_groups_query._serialize_json(
                 value["ManagementGroups"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: AzureConnectorQuery) -> dict:
         import capo_observabilityadmin.types.azure_subscriptions_query
 
         return {
-            "Subscriptions": capo_observabilityadmin.types.azure_subscriptions_query.serialize_json(
+            "Subscriptions": capo_observabilityadmin.types.azure_subscriptions_query._serialize_json(
                 value["Subscriptions"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_json(value: AzureConnectorQuery) -> dict:
         import capo_observabilityadmin.types.azure_resource_types_query
 
         return {
-            "ResourceTypes": capo_observabilityadmin.types.azure_resource_types_query.serialize_json(
+            "ResourceTypes": capo_observabilityadmin.types.azure_resource_types_query._serialize_json(
                 value["ResourceTypes"]
             )
         }
@@ -89,7 +89,7 @@ def serialize_json(value: AzureConnectorQuery) -> dict:
         import capo_observabilityadmin.types.azure_regions_query
 
         return {
-            "Regions": capo_observabilityadmin.types.azure_regions_query.serialize_json(
+            "Regions": capo_observabilityadmin.types.azure_regions_query._serialize_json(
                 value["Regions"]
             )
         }
@@ -97,7 +97,7 @@ def serialize_json(value: AzureConnectorQuery) -> dict:
         import capo_observabilityadmin.types.azure_resource_ids_query
 
         return {
-            "ResourceIds": capo_observabilityadmin.types.azure_resource_ids_query.serialize_json(
+            "ResourceIds": capo_observabilityadmin.types.azure_resource_ids_query._serialize_json(
                 value["ResourceIds"]
             )
         }
@@ -105,7 +105,7 @@ def serialize_json(value: AzureConnectorQuery) -> dict:
         import capo_observabilityadmin.types.azure_event_hubs_query
 
         return {
-            "EventHubs": capo_observabilityadmin.types.azure_event_hubs_query.serialize_json(
+            "EventHubs": capo_observabilityadmin.types.azure_event_hubs_query._serialize_json(
                 value["EventHubs"]
             )
         }

@@ -19,14 +19,14 @@ class SystemRolesFederationSetting(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SystemRolesFederationSetting, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "roles" in value:
         import capo_redshift.types.system_role_name_list
 
-        capo_redshift.types.system_role_name_list.serialize_query(
+        capo_redshift.types.system_role_name_list._serialize_query(
             value["roles"], pairs, f"{key_prefix}Roles"
         )
     if "inherited" in value:
@@ -35,13 +35,13 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> SystemRolesFederationSetting:
+def _deserialize_query(el: Element) -> SystemRolesFederationSetting:
     out: SystemRolesFederationSetting = {}  # type: ignore[typeddict-item]
     child_roles = el.find("Roles")
     if child_roles is not None:
         import capo_redshift.types.system_role_name_list
 
-        out["roles"] = capo_redshift.types.system_role_name_list.deserialize_query(
+        out["roles"] = capo_redshift.types.system_role_name_list._deserialize_query(
             child_roles
         )
     child_inherited = el.find("Inherited")

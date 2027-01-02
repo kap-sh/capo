@@ -14,7 +14,7 @@ class DescribeCacheReportInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCacheReportInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCacheReportInput) -> dict:
     out: dict = {}
     out["CacheReportARN"] = value["cache_report_arn"]
     return out

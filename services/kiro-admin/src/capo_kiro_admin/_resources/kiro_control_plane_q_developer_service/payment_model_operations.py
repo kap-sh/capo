@@ -73,7 +73,7 @@ class PaymentModelOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPaymentModelEligibility")
         )
         input_: capo_kiro_admin.types.get_payment_model_eligibility_request.GetPaymentModelEligibilityRequest = {}
@@ -137,7 +137,7 @@ class AsyncPaymentModelOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPaymentModelEligibility")
         )
         input_: capo_kiro_admin.types.get_payment_model_eligibility_request.GetPaymentModelEligibilityRequest = {}

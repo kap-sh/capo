@@ -16,6 +16,6 @@ class DeleteEntitlementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEntitlementRequest) -> dict:
+def _serialize_json(value: DeleteEntitlementRequest) -> dict:
     out: dict = {}
     return out

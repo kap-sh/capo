@@ -9,21 +9,21 @@ __listOfAudioTrack: TypeAlias = list["capo_medialive.types.audio_track.AudioTrac
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfAudioTrack) -> list:
+def _serialize_json(value: __listOfAudioTrack) -> list:
     import capo_medialive.types.audio_track
 
     out: list = []
     for item in value:
-        out.append(capo_medialive.types.audio_track.serialize_json(item))
+        out.append(capo_medialive.types.audio_track._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfAudioTrack:
+def _deserialize_json(data: list) -> __listOfAudioTrack:
     import capo_medialive.types.audio_track
 
     out: __listOfAudioTrack = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.audio_track.deserialize_json(item))
+        out.append(capo_medialive.types.audio_track._deserialize_json(item))
     return out

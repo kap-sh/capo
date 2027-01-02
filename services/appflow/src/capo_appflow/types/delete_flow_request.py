@@ -17,7 +17,7 @@ class DeleteFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteFlowRequest) -> dict:
+def _serialize_json(value: DeleteFlowRequest) -> dict:
     out: dict = {}
     out["flowName"] = value["flow_name"]
     if "force_delete" in value:

@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterSubnetGroupNotFoundFault":
-            raise capo_redshift.errors.cluster_subnet_group_not_found_fault.ClusterSubnetGroupNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_subnet_group_not_found_fault.ClusterSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterSubnetGroupStateFault":
-            raise capo_redshift.errors.invalid_cluster_subnet_group_state_fault.InvalidClusterSubnetGroupStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_subnet_group_state_fault.InvalidClusterSubnetGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterSubnetStateFault":
-            raise capo_redshift.errors.invalid_cluster_subnet_state_fault.InvalidClusterSubnetStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_subnet_state_fault.InvalidClusterSubnetStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -96,7 +96,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteClusterSubnetGroup"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.delete_cluster_subnet_group_message.serialize_query(
+    capo_redshift.types.delete_cluster_subnet_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

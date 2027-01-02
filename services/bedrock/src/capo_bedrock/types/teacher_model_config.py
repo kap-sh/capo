@@ -18,7 +18,7 @@ class TeacherModelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TeacherModelConfig) -> dict:
+def _serialize_json(value: TeacherModelConfig) -> dict:
     out: dict = {}
     out["teacherModelIdentifier"] = value["teacher_model_identifier"]
     if "max_response_length_for_inference" in value:
@@ -28,7 +28,7 @@ def serialize_json(value: TeacherModelConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TeacherModelConfig:
+def _deserialize_json(data: dict) -> TeacherModelConfig:
     out: TeacherModelConfig = {}  # type: ignore[typeddict-item]
     if data.get("teacherModelIdentifier") is not None:
         out["teacher_model_identifier"] = data["teacherModelIdentifier"]

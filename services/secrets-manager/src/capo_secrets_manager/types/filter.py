@@ -21,13 +21,13 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Filter) -> dict:
+def _serialize_aws_json_1_1(value: Filter) -> dict:
     out: dict = {}
     if "key" in value:
         import capo_secrets_manager.types.filter_name_string_type
 
         out["Key"] = (
-            capo_secrets_manager.types.filter_name_string_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.filter_name_string_type._serialize_aws_json_1_1(
                 value["key"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: Filter) -> dict:
         import capo_secrets_manager.types.filter_values_string_list
 
         out["Values"] = (
-            capo_secrets_manager.types.filter_values_string_list.serialize_aws_json_1_1(
+            capo_secrets_manager.types.filter_values_string_list._serialize_aws_json_1_1(
                 value["values"]
             )
         )

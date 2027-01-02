@@ -98,13 +98,13 @@ class ComboChartConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComboChartConfiguration) -> dict:
+def _serialize_json(value: ComboChartConfiguration) -> dict:
     out: dict = {}
     if "field_wells" in value:
         import capo_quicksight.types.combo_chart_field_wells
 
         out["FieldWells"] = (
-            capo_quicksight.types.combo_chart_field_wells.serialize_json(
+            capo_quicksight.types.combo_chart_field_wells._serialize_json(
                 value["field_wells"]
             )
         )
@@ -112,27 +112,29 @@ def serialize_json(value: ComboChartConfiguration) -> dict:
         import capo_quicksight.types.combo_chart_sort_configuration
 
         out["SortConfiguration"] = (
-            capo_quicksight.types.combo_chart_sort_configuration.serialize_json(
+            capo_quicksight.types.combo_chart_sort_configuration._serialize_json(
                 value["sort_configuration"]
             )
         )
     if "bars_arrangement" in value:
         import capo_quicksight.types.bars_arrangement
 
-        out["BarsArrangement"] = capo_quicksight.types.bars_arrangement.serialize_json(
+        out["BarsArrangement"] = capo_quicksight.types.bars_arrangement._serialize_json(
             value["bars_arrangement"]
         )
     if "category_axis" in value:
         import capo_quicksight.types.axis_display_options
 
-        out["CategoryAxis"] = capo_quicksight.types.axis_display_options.serialize_json(
-            value["category_axis"]
+        out["CategoryAxis"] = (
+            capo_quicksight.types.axis_display_options._serialize_json(
+                value["category_axis"]
+            )
         )
     if "category_label_options" in value:
         import capo_quicksight.types.chart_axis_label_options
 
         out["CategoryLabelOptions"] = (
-            capo_quicksight.types.chart_axis_label_options.serialize_json(
+            capo_quicksight.types.chart_axis_label_options._serialize_json(
                 value["category_label_options"]
             )
         )
@@ -140,7 +142,7 @@ def serialize_json(value: ComboChartConfiguration) -> dict:
         import capo_quicksight.types.axis_display_options
 
         out["PrimaryYAxisDisplayOptions"] = (
-            capo_quicksight.types.axis_display_options.serialize_json(
+            capo_quicksight.types.axis_display_options._serialize_json(
                 value["primary_y_axis_display_options"]
             )
         )
@@ -148,7 +150,7 @@ def serialize_json(value: ComboChartConfiguration) -> dict:
         import capo_quicksight.types.chart_axis_label_options
 
         out["PrimaryYAxisLabelOptions"] = (
-            capo_quicksight.types.chart_axis_label_options.serialize_json(
+            capo_quicksight.types.chart_axis_label_options._serialize_json(
                 value["primary_y_axis_label_options"]
             )
         )
@@ -156,7 +158,7 @@ def serialize_json(value: ComboChartConfiguration) -> dict:
         import capo_quicksight.types.axis_display_options
 
         out["SecondaryYAxisDisplayOptions"] = (
-            capo_quicksight.types.axis_display_options.serialize_json(
+            capo_quicksight.types.axis_display_options._serialize_json(
                 value["secondary_y_axis_display_options"]
             )
         )
@@ -164,7 +166,7 @@ def serialize_json(value: ComboChartConfiguration) -> dict:
         import capo_quicksight.types.chart_axis_label_options
 
         out["SecondaryYAxisLabelOptions"] = (
-            capo_quicksight.types.chart_axis_label_options.serialize_json(
+            capo_quicksight.types.chart_axis_label_options._serialize_json(
                 value["secondary_y_axis_label_options"]
             )
         )
@@ -172,7 +174,7 @@ def serialize_json(value: ComboChartConfiguration) -> dict:
         import capo_quicksight.types.single_axis_options
 
         out["SingleAxisOptions"] = (
-            capo_quicksight.types.single_axis_options.serialize_json(
+            capo_quicksight.types.single_axis_options._serialize_json(
                 value["single_axis_options"]
             )
         )
@@ -180,7 +182,7 @@ def serialize_json(value: ComboChartConfiguration) -> dict:
         import capo_quicksight.types.chart_axis_label_options
 
         out["ColorLabelOptions"] = (
-            capo_quicksight.types.chart_axis_label_options.serialize_json(
+            capo_quicksight.types.chart_axis_label_options._serialize_json(
                 value["color_label_options"]
             )
         )
@@ -188,72 +190,74 @@ def serialize_json(value: ComboChartConfiguration) -> dict:
         import capo_quicksight.types.combo_chart_default_series_settings
 
         out["DefaultSeriesSettings"] = (
-            capo_quicksight.types.combo_chart_default_series_settings.serialize_json(
+            capo_quicksight.types.combo_chart_default_series_settings._serialize_json(
                 value["default_series_settings"]
             )
         )
     if "series" in value:
         import capo_quicksight.types.combo_series_item_list
 
-        out["Series"] = capo_quicksight.types.combo_series_item_list.serialize_json(
+        out["Series"] = capo_quicksight.types.combo_series_item_list._serialize_json(
             value["series"]
         )
     if "legend" in value:
         import capo_quicksight.types.legend_options
 
-        out["Legend"] = capo_quicksight.types.legend_options.serialize_json(
+        out["Legend"] = capo_quicksight.types.legend_options._serialize_json(
             value["legend"]
         )
     if "bar_data_labels" in value:
         import capo_quicksight.types.data_label_options
 
-        out["BarDataLabels"] = capo_quicksight.types.data_label_options.serialize_json(
+        out["BarDataLabels"] = capo_quicksight.types.data_label_options._serialize_json(
             value["bar_data_labels"]
         )
     if "line_data_labels" in value:
         import capo_quicksight.types.data_label_options
 
-        out["LineDataLabels"] = capo_quicksight.types.data_label_options.serialize_json(
-            value["line_data_labels"]
+        out["LineDataLabels"] = (
+            capo_quicksight.types.data_label_options._serialize_json(
+                value["line_data_labels"]
+            )
         )
     if "tooltip" in value:
         import capo_quicksight.types.tooltip_options
 
-        out["Tooltip"] = capo_quicksight.types.tooltip_options.serialize_json(
+        out["Tooltip"] = capo_quicksight.types.tooltip_options._serialize_json(
             value["tooltip"]
         )
     if "reference_lines" in value:
         import capo_quicksight.types.reference_line_list
 
         out["ReferenceLines"] = (
-            capo_quicksight.types.reference_line_list.serialize_json(
+            capo_quicksight.types.reference_line_list._serialize_json(
                 value["reference_lines"]
             )
         )
     if "visual_palette" in value:
         import capo_quicksight.types.visual_palette
 
-        out["VisualPalette"] = capo_quicksight.types.visual_palette.serialize_json(
+        out["VisualPalette"] = capo_quicksight.types.visual_palette._serialize_json(
             value["visual_palette"]
         )
     if "interactions" in value:
         import capo_quicksight.types.visual_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.visual_interaction_options.serialize_json(
+            capo_quicksight.types.visual_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComboChartConfiguration:
+def _deserialize_json(data: dict) -> ComboChartConfiguration:
     out: ComboChartConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FieldWells") is not None:
         import capo_quicksight.types.combo_chart_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.combo_chart_field_wells.deserialize_json(
+            capo_quicksight.types.combo_chart_field_wells._deserialize_json(
                 data["FieldWells"]
             )
         )
@@ -261,7 +265,7 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.combo_chart_sort_configuration
 
         out["sort_configuration"] = (
-            capo_quicksight.types.combo_chart_sort_configuration.deserialize_json(
+            capo_quicksight.types.combo_chart_sort_configuration._deserialize_json(
                 data["SortConfiguration"]
             )
         )
@@ -269,7 +273,7 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.bars_arrangement
 
         out["bars_arrangement"] = (
-            capo_quicksight.types.bars_arrangement.deserialize_json(
+            capo_quicksight.types.bars_arrangement._deserialize_json(
                 data["BarsArrangement"]
             )
         )
@@ -277,7 +281,7 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.axis_display_options
 
         out["category_axis"] = (
-            capo_quicksight.types.axis_display_options.deserialize_json(
+            capo_quicksight.types.axis_display_options._deserialize_json(
                 data["CategoryAxis"]
             )
         )
@@ -285,7 +289,7 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.chart_axis_label_options
 
         out["category_label_options"] = (
-            capo_quicksight.types.chart_axis_label_options.deserialize_json(
+            capo_quicksight.types.chart_axis_label_options._deserialize_json(
                 data["CategoryLabelOptions"]
             )
         )
@@ -293,7 +297,7 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.axis_display_options
 
         out["primary_y_axis_display_options"] = (
-            capo_quicksight.types.axis_display_options.deserialize_json(
+            capo_quicksight.types.axis_display_options._deserialize_json(
                 data["PrimaryYAxisDisplayOptions"]
             )
         )
@@ -301,7 +305,7 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.chart_axis_label_options
 
         out["primary_y_axis_label_options"] = (
-            capo_quicksight.types.chart_axis_label_options.deserialize_json(
+            capo_quicksight.types.chart_axis_label_options._deserialize_json(
                 data["PrimaryYAxisLabelOptions"]
             )
         )
@@ -309,7 +313,7 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.axis_display_options
 
         out["secondary_y_axis_display_options"] = (
-            capo_quicksight.types.axis_display_options.deserialize_json(
+            capo_quicksight.types.axis_display_options._deserialize_json(
                 data["SecondaryYAxisDisplayOptions"]
             )
         )
@@ -317,7 +321,7 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.chart_axis_label_options
 
         out["secondary_y_axis_label_options"] = (
-            capo_quicksight.types.chart_axis_label_options.deserialize_json(
+            capo_quicksight.types.chart_axis_label_options._deserialize_json(
                 data["SecondaryYAxisLabelOptions"]
             )
         )
@@ -325,7 +329,7 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.single_axis_options
 
         out["single_axis_options"] = (
-            capo_quicksight.types.single_axis_options.deserialize_json(
+            capo_quicksight.types.single_axis_options._deserialize_json(
                 data["SingleAxisOptions"]
             )
         )
@@ -333,7 +337,7 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.chart_axis_label_options
 
         out["color_label_options"] = (
-            capo_quicksight.types.chart_axis_label_options.deserialize_json(
+            capo_quicksight.types.chart_axis_label_options._deserialize_json(
                 data["ColorLabelOptions"]
             )
         )
@@ -341,27 +345,27 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.combo_chart_default_series_settings
 
         out["default_series_settings"] = (
-            capo_quicksight.types.combo_chart_default_series_settings.deserialize_json(
+            capo_quicksight.types.combo_chart_default_series_settings._deserialize_json(
                 data["DefaultSeriesSettings"]
             )
         )
     if data.get("Series") is not None:
         import capo_quicksight.types.combo_series_item_list
 
-        out["series"] = capo_quicksight.types.combo_series_item_list.deserialize_json(
+        out["series"] = capo_quicksight.types.combo_series_item_list._deserialize_json(
             data["Series"]
         )
     if data.get("Legend") is not None:
         import capo_quicksight.types.legend_options
 
-        out["legend"] = capo_quicksight.types.legend_options.deserialize_json(
+        out["legend"] = capo_quicksight.types.legend_options._deserialize_json(
             data["Legend"]
         )
     if data.get("BarDataLabels") is not None:
         import capo_quicksight.types.data_label_options
 
         out["bar_data_labels"] = (
-            capo_quicksight.types.data_label_options.deserialize_json(
+            capo_quicksight.types.data_label_options._deserialize_json(
                 data["BarDataLabels"]
             )
         )
@@ -369,62 +373,62 @@ def deserialize_json(data: dict) -> ComboChartConfiguration:
         import capo_quicksight.types.data_label_options
 
         out["line_data_labels"] = (
-            capo_quicksight.types.data_label_options.deserialize_json(
+            capo_quicksight.types.data_label_options._deserialize_json(
                 data["LineDataLabels"]
             )
         )
     if data.get("Tooltip") is not None:
         import capo_quicksight.types.tooltip_options
 
-        out["tooltip"] = capo_quicksight.types.tooltip_options.deserialize_json(
+        out["tooltip"] = capo_quicksight.types.tooltip_options._deserialize_json(
             data["Tooltip"]
         )
     if data.get("ReferenceLines") is not None:
         import capo_quicksight.types.reference_line_list
 
         out["reference_lines"] = (
-            capo_quicksight.types.reference_line_list.deserialize_json(
+            capo_quicksight.types.reference_line_list._deserialize_json(
                 data["ReferenceLines"]
             )
         )
     if data.get("VisualPalette") is not None:
         import capo_quicksight.types.visual_palette
 
-        out["visual_palette"] = capo_quicksight.types.visual_palette.deserialize_json(
+        out["visual_palette"] = capo_quicksight.types.visual_palette._deserialize_json(
             data["VisualPalette"]
         )
     if data.get("Interactions") is not None:
         import capo_quicksight.types.visual_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.visual_interaction_options.deserialize_json(
+            capo_quicksight.types.visual_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ComboChartConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ComboChartConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_wells" in value:
         import capo_quicksight.types.combo_chart_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.combo_chart_field_wells.redact_sensitive(
+            capo_quicksight.types.combo_chart_field_wells._redact_sensitive(
                 value["field_wells"]
             )
         )
     if "series" in value:
         import capo_quicksight.types.combo_series_item_list
 
-        out["series"] = capo_quicksight.types.combo_series_item_list.redact_sensitive(
+        out["series"] = capo_quicksight.types.combo_series_item_list._redact_sensitive(
             value["series"]
         )
     if "bar_data_labels" in value:
         import capo_quicksight.types.data_label_options
 
         out["bar_data_labels"] = (
-            capo_quicksight.types.data_label_options.redact_sensitive(
+            capo_quicksight.types.data_label_options._redact_sensitive(
                 value["bar_data_labels"]
             )
         )
@@ -432,7 +436,7 @@ def redact_sensitive(value: ComboChartConfiguration) -> dict[str, Any]:
         import capo_quicksight.types.data_label_options
 
         out["line_data_labels"] = (
-            capo_quicksight.types.data_label_options.redact_sensitive(
+            capo_quicksight.types.data_label_options._redact_sensitive(
                 value["line_data_labels"]
             )
         )
@@ -440,14 +444,14 @@ def redact_sensitive(value: ComboChartConfiguration) -> dict[str, Any]:
         import capo_quicksight.types.reference_line_list
 
         out["reference_lines"] = (
-            capo_quicksight.types.reference_line_list.redact_sensitive(
+            capo_quicksight.types.reference_line_list._redact_sensitive(
                 value["reference_lines"]
             )
         )
     if "visual_palette" in value:
         import capo_quicksight.types.visual_palette
 
-        out["visual_palette"] = capo_quicksight.types.visual_palette.redact_sensitive(
+        out["visual_palette"] = capo_quicksight.types.visual_palette._redact_sensitive(
             value["visual_palette"]
         )
     return out

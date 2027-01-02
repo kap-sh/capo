@@ -26,22 +26,22 @@ class CreateDataCatalogInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataCatalogInput) -> dict:
+def _serialize_json(value: CreateDataCatalogInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_athena.types.data_catalog_type
 
-    out["Type"] = capo_athena.types.data_catalog_type.serialize_json(value["type"])
+    out["Type"] = capo_athena.types.data_catalog_type._serialize_json(value["type"])
     if "description" in value:
         out["Description"] = value["description"]
     if "parameters" in value:
         import capo_athena.types.parameters_map
 
-        out["Parameters"] = capo_athena.types.parameters_map.serialize_json(
+        out["Parameters"] = capo_athena.types.parameters_map._serialize_json(
             value["parameters"]
         )
     if "tags" in value:
         import capo_athena.types.tag_list
 
-        out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_athena.types.tag_list._serialize_json(value["tags"])
     return out

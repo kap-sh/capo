@@ -23,12 +23,12 @@ class SizingNasBackupConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SizingNasBackupConfiguration) -> dict:
+def _serialize_json(value: SizingNasBackupConfiguration) -> dict:
     out: dict = {}
     import capo_backup_external.types.sizing_nas_data_profile
 
     out["DataProfile"] = (
-        capo_backup_external.types.sizing_nas_data_profile.serialize_json(
+        capo_backup_external.types.sizing_nas_data_profile._serialize_json(
             value["data_profile"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_json(value: SizingNasBackupConfiguration) -> dict:
     import capo_backup_external.types.sizing_backup_rule_list
 
     out["BackupRules"] = (
-        capo_backup_external.types.sizing_backup_rule_list.serialize_json(
+        capo_backup_external.types.sizing_backup_rule_list._serialize_json(
             value["backup_rules"]
         )
     )

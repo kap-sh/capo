@@ -11,9 +11,9 @@ SubnetConnectivityScopeArnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubnetConnectivityScopeArnList) -> list:
+def _serialize_json(value: SubnetConnectivityScopeArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SubnetConnectivityScopeArnList:
+def _deserialize_json(data: list) -> SubnetConnectivityScopeArnList:
     return [item for item in data if item is not None]

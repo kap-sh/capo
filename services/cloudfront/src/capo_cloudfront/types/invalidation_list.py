@@ -31,7 +31,7 @@ class InvalidationList(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> InvalidationList:
+def _deserialize_xml(el: Element) -> InvalidationList:
     out: InvalidationList = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -60,7 +60,7 @@ def deserialize_xml(el: Element) -> InvalidationList:
     if child_items is not None:
         import capo_cloudfront.types.invalidation_summary_list
 
-        out["items"] = capo_cloudfront.types.invalidation_summary_list.deserialize_xml(
+        out["items"] = capo_cloudfront.types.invalidation_summary_list._deserialize_xml(
             child_items
         )
     return out

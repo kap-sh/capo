@@ -40,6 +40,6 @@ class GetPackageVersionAssetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPackageVersionAssetRequest) -> dict:
+def _serialize_json(value: GetPackageVersionAssetRequest) -> dict:
     out: dict = {}
     return out

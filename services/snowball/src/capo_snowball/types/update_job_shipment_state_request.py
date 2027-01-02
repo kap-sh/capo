@@ -17,24 +17,24 @@ class UpdateJobShipmentStateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateJobShipmentStateRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateJobShipmentStateRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     import capo_snowball.types.shipment_state
 
-    out["ShipmentState"] = capo_snowball.types.shipment_state.serialize_aws_json_1_1(
+    out["ShipmentState"] = capo_snowball.types.shipment_state._serialize_aws_json_1_1(
         value["shipment_state"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateJobShipmentStateRequest) -> dict:
+def _serialize_cbor(value: UpdateJobShipmentStateRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     import capo_snowball.types.shipment_state
 
-    out["ShipmentState"] = capo_snowball.types.shipment_state.serialize_cbor(
+    out["ShipmentState"] = capo_snowball.types.shipment_state._serialize_cbor(
         value["shipment_state"]
     )
     return out

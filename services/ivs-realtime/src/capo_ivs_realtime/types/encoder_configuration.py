@@ -25,7 +25,7 @@ class EncoderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EncoderConfiguration:
+def _deserialize_json(data: dict) -> EncoderConfiguration:
     out: EncoderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -36,9 +36,9 @@ def deserialize_json(data: dict) -> EncoderConfiguration:
     if data.get("video") is not None:
         import capo_ivs_realtime.types.video
 
-        out["video"] = capo_ivs_realtime.types.video.deserialize_json(data["video"])
+        out["video"] = capo_ivs_realtime.types.video._deserialize_json(data["video"])
     if data.get("tags") is not None:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._deserialize_json(data["tags"])
     return out

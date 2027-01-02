@@ -22,7 +22,7 @@ class Metric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Metric) -> dict:
+def _serialize_aws_json_1_0(value: Metric) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -31,13 +31,13 @@ def serialize_aws_json_1_0(value: Metric) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_aws_json_1_0(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_aws_json_1_0(
             value["dimensions"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Metric:
+def _deserialize_aws_json_1_0(data: dict) -> Metric:
     out: Metric = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]
@@ -46,14 +46,14 @@ def deserialize_aws_json_1_0(data: dict) -> Metric:
     if data.get("Dimensions") is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_aws_json_1_0(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_aws_json_1_0(
             data["Dimensions"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Metric, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Metric, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "namespace" in value:
         pairs.append((f"{key_prefix}Namespace", str(value["namespace"])))
@@ -62,12 +62,12 @@ def serialize_query(value: Metric, pairs: list[tuple[str, str]], prefix: str) ->
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        capo_cloudwatch.types.dimensions.serialize_query(
+        capo_cloudwatch.types.dimensions._serialize_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
 
 
-def deserialize_query(el: Element) -> Metric:
+def _deserialize_query(el: Element) -> Metric:
     out: Metric = {}  # type: ignore[typeddict-item]
     child_namespace = el.find("Namespace")
     if child_namespace is not None:
@@ -79,14 +79,14 @@ def deserialize_query(el: Element) -> Metric:
     if child_dimensions is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_query(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_query(
             child_dimensions
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Metric) -> dict:
+def _serialize_cbor(value: Metric) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -95,13 +95,13 @@ def serialize_cbor(value: Metric) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_cbor(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_cbor(
             value["dimensions"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> Metric:
+def _deserialize_cbor(data: dict) -> Metric:
     out: Metric = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]
@@ -110,7 +110,7 @@ def deserialize_cbor(data: dict) -> Metric:
     if data.get("Dimensions") is not None:
         import capo_cloudwatch.types.dimensions
 
-        out["dimensions"] = capo_cloudwatch.types.dimensions.deserialize_cbor(
+        out["dimensions"] = capo_cloudwatch.types.dimensions._deserialize_cbor(
             data["Dimensions"]
         )
     return out

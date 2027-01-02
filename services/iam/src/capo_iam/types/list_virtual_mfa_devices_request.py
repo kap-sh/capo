@@ -22,14 +22,14 @@ class ListVirtualMFADevicesRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListVirtualMFADevicesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "assignment_status" in value:
         import capo_iam.types.assignment_status_type
 
-        capo_iam.types.assignment_status_type.serialize_query(
+        capo_iam.types.assignment_status_type._serialize_query(
             value["assignment_status"], pairs, f"{key_prefix}AssignmentStatus"
         )
     if "marker" in value:

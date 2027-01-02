@@ -23,7 +23,7 @@ class FindingsReportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingsReportSummary:
+def _deserialize_json(data: dict) -> FindingsReportSummary:
     out: FindingsReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> FindingsReportSummary:
         import capo_codeguruprofiler.types.timestamp
 
         out["profile_start_time"] = (
-            capo_codeguruprofiler.types.timestamp.deserialize_json(
+            capo_codeguruprofiler.types.timestamp._deserialize_json(
                 data["profileStartTime"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> FindingsReportSummary:
         import capo_codeguruprofiler.types.timestamp
 
         out["profile_end_time"] = (
-            capo_codeguruprofiler.types.timestamp.deserialize_json(
+            capo_codeguruprofiler.types.timestamp._deserialize_json(
                 data["profileEndTime"]
             )
         )

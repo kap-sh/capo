@@ -31,7 +31,7 @@ class ActionConfigurationProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionConfigurationProperty) -> dict:
+def _serialize_aws_json_1_1(value: ActionConfigurationProperty) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["required"] = value.get("required", False)
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: ActionConfigurationProperty) -> dict:
         import capo_codepipeline.types.action_configuration_property_type
 
         out["type"] = (
-            capo_codepipeline.types.action_configuration_property_type.serialize_aws_json_1_1(
+            capo_codepipeline.types.action_configuration_property_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionConfigurationProperty:
+def _deserialize_aws_json_1_1(data: dict) -> ActionConfigurationProperty:
     out: ActionConfigurationProperty = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionConfigurationProperty:
         import capo_codepipeline.types.action_configuration_property_type
 
         out["type"] = (
-            capo_codepipeline.types.action_configuration_property_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_configuration_property_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionConfigurationProperty:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionConfigurationProperty) -> dict:
+def _serialize_cbor(value: ActionConfigurationProperty) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["required"] = value.get("required", False)
@@ -100,14 +100,14 @@ def serialize_cbor(value: ActionConfigurationProperty) -> dict:
         import capo_codepipeline.types.action_configuration_property_type
 
         out["type"] = (
-            capo_codepipeline.types.action_configuration_property_type.serialize_cbor(
+            capo_codepipeline.types.action_configuration_property_type._serialize_cbor(
                 value["type"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionConfigurationProperty:
+def _deserialize_cbor(data: dict) -> ActionConfigurationProperty:
     out: ActionConfigurationProperty = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -135,7 +135,7 @@ def deserialize_cbor(data: dict) -> ActionConfigurationProperty:
         import capo_codepipeline.types.action_configuration_property_type
 
         out["type"] = (
-            capo_codepipeline.types.action_configuration_property_type.deserialize_cbor(
+            capo_codepipeline.types.action_configuration_property_type._deserialize_cbor(
                 data["type"]
             )
         )

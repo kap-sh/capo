@@ -11,7 +11,7 @@ RecoveryPointList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RecoveryPointList:
+def _deserialize_aws_json_1_1(data: list) -> RecoveryPointList:
     import capo_redshift_serverless.types.recovery_point
 
     out: RecoveryPointList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> RecoveryPointList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.recovery_point.deserialize_aws_json_1_1(item)
+            capo_redshift_serverless.types.recovery_point._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

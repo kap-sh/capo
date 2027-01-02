@@ -36,12 +36,12 @@ class ClusterAutoPatchConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterAutoPatchConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterAutoPatchConfig) -> dict:
     out: dict = {}
     import capo_sagemaker.types.cluster_patching_strategy
 
     out["PatchingStrategy"] = (
-        capo_sagemaker.types.cluster_patching_strategy.serialize_aws_json_1_1(
+        capo_sagemaker.types.cluster_patching_strategy._serialize_aws_json_1_1(
             value["patching_strategy"]
         )
     )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: ClusterAutoPatchConfig) -> dict:
         import capo_sagemaker.types.cluster_patch_schedule
 
         out["PatchSchedule"] = (
-            capo_sagemaker.types.cluster_patch_schedule.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_patch_schedule._serialize_aws_json_1_1(
                 value["patch_schedule"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: ClusterAutoPatchConfig) -> dict:
         import capo_sagemaker.types.deployment_configuration
 
         out["DeploymentConfig"] = (
-            capo_sagemaker.types.deployment_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.deployment_configuration._serialize_aws_json_1_1(
                 value["deployment_config"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: ClusterAutoPatchConfig) -> dict:
         import capo_sagemaker.types.cluster_drain_policy
 
         out["DrainPolicy"] = (
-            capo_sagemaker.types.cluster_drain_policy.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_drain_policy._serialize_aws_json_1_1(
                 value["drain_policy"]
             )
         )

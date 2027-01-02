@@ -19,7 +19,7 @@ class RescoreResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RescoreResult:
+def _deserialize_aws_json_1_0(data: dict) -> RescoreResult:
     out: RescoreResult = {}  # type: ignore[typeddict-item]
     if data.get("RescoreId") is not None:
         out["rescore_id"] = data["RescoreId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> RescoreResult:
         import capo_kendra_ranking.types.rescore_result_item_list
 
         out["result_items"] = (
-            capo_kendra_ranking.types.rescore_result_item_list.deserialize_aws_json_1_0(
+            capo_kendra_ranking.types.rescore_result_item_list._deserialize_aws_json_1_0(
                 data["ResultItems"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> RescoreResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RescoreResult:
+def _deserialize_cbor(data: dict) -> RescoreResult:
     out: RescoreResult = {}  # type: ignore[typeddict-item]
     if data.get("RescoreId") is not None:
         out["rescore_id"] = data["RescoreId"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> RescoreResult:
         import capo_kendra_ranking.types.rescore_result_item_list
 
         out["result_items"] = (
-            capo_kendra_ranking.types.rescore_result_item_list.deserialize_cbor(
+            capo_kendra_ranking.types.rescore_result_item_list._deserialize_cbor(
                 data["ResultItems"]
             )
         )

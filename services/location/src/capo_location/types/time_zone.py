@@ -17,7 +17,7 @@ class TimeZone(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TimeZone:
+def _deserialize_json(data: dict) -> TimeZone:
     out: TimeZone = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> TimeZone:
     return out
 
 
-def redact_sensitive(value: TimeZone) -> dict[str, Any]:
+def _redact_sensitive(value: TimeZone) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

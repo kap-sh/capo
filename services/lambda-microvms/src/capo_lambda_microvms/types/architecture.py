@@ -9,9 +9,9 @@ Architecture: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Architecture) -> str:
+def _serialize_json(value: Architecture) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Architecture:
+def _deserialize_json(data: str) -> Architecture:
     return cast(Architecture, data)

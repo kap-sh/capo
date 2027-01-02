@@ -17,13 +17,13 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_cognito_identity_provider.types.user_pool_tags_type
 
     out["Tags"] = (
-        capo_cognito_identity_provider.types.user_pool_tags_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.user_pool_tags_type._serialize_aws_json_1_1(
             value["tags"]
         )
     )

@@ -21,26 +21,26 @@ class ParameterDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterDetail) -> dict:
+def _serialize_json(value: ParameterDetail) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_bedrock_agent.types.type
 
-    out["type"] = capo_bedrock_agent.types.type.serialize_json(value["type"])
+    out["type"] = capo_bedrock_agent.types.type._serialize_json(value["type"])
     if "required" in value:
         out["required"] = value["required"]
     return out
 
 
-def deserialize_json(data: dict) -> ParameterDetail:
+def _deserialize_json(data: dict) -> ParameterDetail:
     out: ParameterDetail = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.type
 
-        out["type"] = capo_bedrock_agent.types.type.deserialize_json(data["type"])
+        out["type"] = capo_bedrock_agent.types.type._deserialize_json(data["type"])
     else:
         import typing
 

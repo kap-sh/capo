@@ -11,7 +11,7 @@ EndpointGroups: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EndpointGroups:
+def _deserialize_aws_json_1_1(data: list) -> EndpointGroups:
     import capo_global_accelerator.types.endpoint_group
 
     out: EndpointGroups = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> EndpointGroups:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.endpoint_group.deserialize_aws_json_1_1(item)
+            capo_global_accelerator.types.endpoint_group._deserialize_aws_json_1_1(item)
         )
     return out

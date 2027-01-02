@@ -11,7 +11,7 @@ AuthenticationProfileSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AuthenticationProfileSummaryList:
+def _deserialize_json(data: list) -> AuthenticationProfileSummaryList:
     import capo_connect.types.authentication_profile_summary
 
     out: AuthenticationProfileSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AuthenticationProfileSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.authentication_profile_summary.deserialize_json(item)
+            capo_connect.types.authentication_profile_summary._deserialize_json(item)
         )
     return out

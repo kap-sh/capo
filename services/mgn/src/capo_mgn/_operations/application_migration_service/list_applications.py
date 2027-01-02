@@ -31,7 +31,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "UninitializedAccountException":
-            raise capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException.from_json(
+            raise capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException._from_json(
                 data, message, response=response
             )
         case _:
@@ -42,7 +42,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.list_applications_response.ListApplicationsResponse:
     out: capo_mgn.types.list_applications_response.ListApplicationsResponse = (
-        capo_mgn.types.list_applications_response.deserialize_json(
+        capo_mgn.types.list_applications_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -53,7 +53,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.list_applications_response.ListApplicationsResponse:
     out: capo_mgn.types.list_applications_response.ListApplicationsResponse = (
-        capo_mgn.types.list_applications_response.deserialize_json(
+        capo_mgn.types.list_applications_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -104,7 +104,8 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mgn.types.list_applications_request.serialize_json(input_), allow_nan=False
+        capo_mgn.types.list_applications_request._serialize_json(input_),
+        allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

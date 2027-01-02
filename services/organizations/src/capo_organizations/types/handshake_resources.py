@@ -11,7 +11,7 @@ HandshakeResources: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> HandshakeResources:
+def _deserialize_aws_json_1_1(data: list) -> HandshakeResources:
     import capo_organizations.types.handshake_resource
 
     out: HandshakeResources = []
@@ -19,15 +19,15 @@ def deserialize_aws_json_1_1(data: list) -> HandshakeResources:
         if item is None:
             continue
         out.append(
-            capo_organizations.types.handshake_resource.deserialize_aws_json_1_1(item)
+            capo_organizations.types.handshake_resource._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: HandshakeResources) -> list[Any]:
+def _redact_sensitive(value: HandshakeResources) -> list[Any]:
     import capo_organizations.types.handshake_resource
 
     return [
-        capo_organizations.types.handshake_resource.redact_sensitive(item)
+        capo_organizations.types.handshake_resource._redact_sensitive(item)
         for item in value
     ]

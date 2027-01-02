@@ -28,7 +28,7 @@ class LiveResourceDrift(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LiveResourceDrift:
+def _deserialize_query(el: Element) -> LiveResourceDrift:
     out: LiveResourceDrift = {}  # type: ignore[typeddict-item]
     child_previous_value = el.find("PreviousValue")
     if child_previous_value is not None:
@@ -41,7 +41,7 @@ def deserialize_query(el: Element) -> LiveResourceDrift:
         import capo_cloudformation.types.timestamp
 
         out["drift_detection_timestamp"] = (
-            capo_cloudformation.types.timestamp.deserialize_query(
+            capo_cloudformation.types.timestamp._deserialize_query(
                 child_drift_detection_timestamp
             )
         )

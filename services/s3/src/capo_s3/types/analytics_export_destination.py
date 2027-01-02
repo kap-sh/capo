@@ -19,23 +19,25 @@ class AnalyticsExportDestination(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AnalyticsExportDestination, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: AnalyticsExportDestination, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.analytics_s3_bucket_destination
 
-    capo_s3.types.analytics_s3_bucket_destination.serialize_xml(
+    capo_s3.types.analytics_s3_bucket_destination._serialize_xml(
         value["s3_bucket_destination"], el, "S3BucketDestination"
     )
 
 
-def deserialize_xml(el: Element) -> AnalyticsExportDestination:
+def _deserialize_xml(el: Element) -> AnalyticsExportDestination:
     out: AnalyticsExportDestination = {}  # type: ignore[typeddict-item]
     child_s3_bucket_destination = el.find("S3BucketDestination")
     if child_s3_bucket_destination is not None:
         import capo_s3.types.analytics_s3_bucket_destination
 
         out["s3_bucket_destination"] = (
-            capo_s3.types.analytics_s3_bucket_destination.deserialize_xml(
+            capo_s3.types.analytics_s3_bucket_destination._deserialize_xml(
                 child_s3_bucket_destination
             )
         )

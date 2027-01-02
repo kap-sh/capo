@@ -41,15 +41,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "DuplicateTagKeys":
-            raise capo_elastic_load_balancing.errors.duplicate_tag_keys_exception.DuplicateTagKeysException.from_query(
+            raise capo_elastic_load_balancing.errors.duplicate_tag_keys_exception.DuplicateTagKeysException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTags":
-            raise capo_elastic_load_balancing.errors.too_many_tags_exception.TooManyTagsException.from_query(
+            raise capo_elastic_load_balancing.errors.too_many_tags_exception.TooManyTagsException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "AddTags"))
     pairs.append(("Version", "2012-06-01"))
-    capo_elastic_load_balancing.types.add_tags_input.serialize_query(input_, pairs, "")
+    capo_elastic_load_balancing.types.add_tags_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

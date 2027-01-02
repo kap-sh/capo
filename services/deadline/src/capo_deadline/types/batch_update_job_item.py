@@ -54,7 +54,7 @@ class BatchUpdateJobItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateJobItem) -> dict:
+def _serialize_json(value: BatchUpdateJobItem) -> dict:
     out: dict = {}
     out["farmId"] = value["farm_id"]
     out["queueId"] = value["queue_id"]
@@ -63,7 +63,7 @@ def serialize_json(value: BatchUpdateJobItem) -> dict:
         import capo_deadline.types.job_target_task_run_status
 
         out["targetTaskRunStatus"] = (
-            capo_deadline.types.job_target_task_run_status.serialize_json(
+            capo_deadline.types.job_target_task_run_status._serialize_json(
                 value["target_task_run_status"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: BatchUpdateJobItem) -> dict:
         import capo_deadline.types.update_job_lifecycle_status
 
         out["lifecycleStatus"] = (
-            capo_deadline.types.update_job_lifecycle_status.serialize_json(
+            capo_deadline.types.update_job_lifecycle_status._serialize_json(
                 value["lifecycle_status"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: BatchUpdateJobItem) -> dict:
     return out
 
 
-def redact_sensitive(value: BatchUpdateJobItem) -> dict[str, Any]:
+def _redact_sensitive(value: BatchUpdateJobItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

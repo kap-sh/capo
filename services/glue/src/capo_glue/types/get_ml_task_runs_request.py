@@ -28,7 +28,7 @@ class GetMLTaskRunsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMLTaskRunsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetMLTaskRunsRequest) -> dict:
     out: dict = {}
     out["TransformId"] = value["transform_id"]
     if "next_token" in value:
@@ -38,13 +38,15 @@ def serialize_aws_json_1_1(value: GetMLTaskRunsRequest) -> dict:
     if "filter" in value:
         import capo_glue.types.task_run_filter_criteria
 
-        out["Filter"] = capo_glue.types.task_run_filter_criteria.serialize_aws_json_1_1(
-            value["filter"]
+        out["Filter"] = (
+            capo_glue.types.task_run_filter_criteria._serialize_aws_json_1_1(
+                value["filter"]
+            )
         )
     if "sort" in value:
         import capo_glue.types.task_run_sort_criteria
 
-        out["Sort"] = capo_glue.types.task_run_sort_criteria.serialize_aws_json_1_1(
+        out["Sort"] = capo_glue.types.task_run_sort_criteria._serialize_aws_json_1_1(
             value["sort"]
         )
     return out

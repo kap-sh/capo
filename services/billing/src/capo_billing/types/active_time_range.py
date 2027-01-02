@@ -16,19 +16,19 @@ class ActiveTimeRange(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActiveTimeRange) -> dict:
+def _serialize_aws_json_1_0(value: ActiveTimeRange) -> dict:
     out: dict = {}
     import capo_billing.types._prelude.timestamp
 
     out["activeAfterInclusive"] = (
-        capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
+        capo_billing.types._prelude.timestamp._serialize_aws_json_1_0(
             value["active_after_inclusive"]
         )
     )
     import capo_billing.types._prelude.timestamp
 
     out["activeBeforeInclusive"] = (
-        capo_billing.types._prelude.timestamp.serialize_aws_json_1_0(
+        capo_billing.types._prelude.timestamp._serialize_aws_json_1_0(
             value["active_before_inclusive"]
         )
     )

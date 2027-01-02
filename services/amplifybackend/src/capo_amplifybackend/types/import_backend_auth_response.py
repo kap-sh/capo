@@ -24,7 +24,7 @@ class ImportBackendAuthResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportBackendAuthResponse:
+def _deserialize_json(data: dict) -> ImportBackendAuthResponse:
     out: ImportBackendAuthResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]

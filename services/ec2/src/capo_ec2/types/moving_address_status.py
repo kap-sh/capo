@@ -19,13 +19,13 @@ class MovingAddressStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MovingAddressStatus:
+def _deserialize_ec2_query(el: Element) -> MovingAddressStatus:
     out: MovingAddressStatus = {}  # type: ignore[typeddict-item]
     child_move_status = el.find("moveStatus")
     if child_move_status is not None:
         import capo_ec2.types.move_status
 
-        out["move_status"] = capo_ec2.types.move_status.deserialize_ec2_query(
+        out["move_status"] = capo_ec2.types.move_status._deserialize_ec2_query(
             child_move_status
         )
     child_public_ip = el.find("publicIp")

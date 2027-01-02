@@ -16,13 +16,13 @@ class UpdateVoiceConnectorGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateVoiceConnectorGroupResponse:
+def _deserialize_json(data: dict) -> UpdateVoiceConnectorGroupResponse:
     out: UpdateVoiceConnectorGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("VoiceConnectorGroup") is not None:
         import capo_chime_sdk_voice.types.voice_connector_group
 
         out["voice_connector_group"] = (
-            capo_chime_sdk_voice.types.voice_connector_group.deserialize_json(
+            capo_chime_sdk_voice.types.voice_connector_group._deserialize_json(
                 data["VoiceConnectorGroup"]
             )
         )

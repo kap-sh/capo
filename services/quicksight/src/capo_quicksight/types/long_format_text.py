@@ -17,7 +17,7 @@ class LongFormatText(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LongFormatText) -> dict:
+def _serialize_json(value: LongFormatText) -> dict:
     out: dict = {}
     if "plain_text" in value:
         out["PlainText"] = value["plain_text"]
@@ -26,7 +26,7 @@ def serialize_json(value: LongFormatText) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LongFormatText:
+def _deserialize_json(data: dict) -> LongFormatText:
     out: LongFormatText = {}  # type: ignore[typeddict-item]
     if data.get("PlainText") is not None:
         out["plain_text"] = data["PlainText"]

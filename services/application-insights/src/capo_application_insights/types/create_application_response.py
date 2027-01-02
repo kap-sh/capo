@@ -16,13 +16,13 @@ class CreateApplicationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateApplicationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateApplicationResponse:
     out: CreateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationInfo") is not None:
         import capo_application_insights.types.application_info
 
         out["application_info"] = (
-            capo_application_insights.types.application_info.deserialize_aws_json_1_1(
+            capo_application_insights.types.application_info._deserialize_aws_json_1_1(
                 data["ApplicationInfo"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> CreateApplicationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateApplicationResponse:
+def _deserialize_cbor(data: dict) -> CreateApplicationResponse:
     out: CreateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationInfo") is not None:
         import capo_application_insights.types.application_info
 
         out["application_info"] = (
-            capo_application_insights.types.application_info.deserialize_cbor(
+            capo_application_insights.types.application_info._deserialize_cbor(
                 data["ApplicationInfo"]
             )
         )

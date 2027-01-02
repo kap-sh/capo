@@ -22,7 +22,7 @@ class ListResolverRuleAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResolverRuleAssociationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListResolverRuleAssociationsResponse:
     out: ListResolverRuleAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListResolverRuleAssociationsResponse
         import capo_route53resolver.types.resolver_rule_associations
 
         out["resolver_rule_associations"] = (
-            capo_route53resolver.types.resolver_rule_associations.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_rule_associations._deserialize_aws_json_1_1(
                 data["ResolverRuleAssociations"]
             )
         )

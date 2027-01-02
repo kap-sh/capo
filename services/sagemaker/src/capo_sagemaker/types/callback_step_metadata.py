@@ -22,7 +22,7 @@ class CallbackStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CallbackStepMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> CallbackStepMetadata:
     out: CallbackStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CallbackToken") is not None:
         out["callback_token"] = data["CallbackToken"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> CallbackStepMetadata:
         import capo_sagemaker.types.output_parameter_list
 
         out["output_parameters"] = (
-            capo_sagemaker.types.output_parameter_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.output_parameter_list._deserialize_aws_json_1_1(
                 data["OutputParameters"]
             )
         )

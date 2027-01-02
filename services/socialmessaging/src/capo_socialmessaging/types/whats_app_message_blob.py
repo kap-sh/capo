@@ -7,5 +7,5 @@ WhatsAppMessageBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppMessageBlob) -> str:
+def _serialize_json(value: WhatsAppMessageBlob) -> str:
     return base64.b64encode(value).decode("ascii")

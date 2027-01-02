@@ -130,11 +130,11 @@ class BrowserResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_browser_request
 
-            return capo_bedrock_agentcore_control.types.create_browser_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_browser_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBrowser", redact_input=_redact_input),
         )
@@ -209,11 +209,11 @@ class BrowserResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_browser_response
 
-            return capo_bedrock_agentcore_control.types.get_browser_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_browser_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBrowser", redact_output=_redact_output),
         )
@@ -269,7 +269,7 @@ class BrowserResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBrowser")
         )
         input_: capo_bedrock_agentcore_control.types.delete_browser_request.DeleteBrowserRequest = {
@@ -335,11 +335,11 @@ class BrowserResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_browsers_response
 
-            return capo_bedrock_agentcore_control.types.list_browsers_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_browsers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBrowsers", redact_output=_redact_output),
         )
@@ -441,11 +441,11 @@ class AsyncBrowserResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_browser_request
 
-            return capo_bedrock_agentcore_control.types.create_browser_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_browser_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBrowser", redact_input=_redact_input),
         )
@@ -521,11 +521,11 @@ class AsyncBrowserResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_browser_response
 
-            return capo_bedrock_agentcore_control.types.get_browser_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_browser_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetBrowser", redact_output=_redact_output),
         )
@@ -582,7 +582,7 @@ class AsyncBrowserResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBrowser")
         )
         input_: capo_bedrock_agentcore_control.types.delete_browser_request.DeleteBrowserRequest = {
@@ -649,11 +649,11 @@ class AsyncBrowserResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_browsers_response
 
-            return capo_bedrock_agentcore_control.types.list_browsers_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_browsers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBrowsers", redact_output=_redact_output),
         )

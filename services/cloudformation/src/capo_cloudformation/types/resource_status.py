@@ -37,9 +37,9 @@ ResourceStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ResourceStatus:
+def _from_query_text(text: str) -> ResourceStatus:
     return cast(ResourceStatus, text)
 
 
-def deserialize_query(el: Element) -> ResourceStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ResourceStatus:
+    return _from_query_text(el.text or "")

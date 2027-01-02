@@ -14,22 +14,22 @@ class BatchGetReportsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetReportsInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetReportsInput) -> dict:
     out: dict = {}
     import capo_codebuild.types.report_arns
 
-    out["reportArns"] = capo_codebuild.types.report_arns.serialize_aws_json_1_1(
+    out["reportArns"] = capo_codebuild.types.report_arns._serialize_aws_json_1_1(
         value["report_arns"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetReportsInput) -> dict:
+def _serialize_cbor(value: BatchGetReportsInput) -> dict:
     out: dict = {}
     import capo_codebuild.types.report_arns
 
-    out["reportArns"] = capo_codebuild.types.report_arns.serialize_cbor(
+    out["reportArns"] = capo_codebuild.types.report_arns._serialize_cbor(
         value["report_arns"]
     )
     return out

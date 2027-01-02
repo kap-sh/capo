@@ -24,14 +24,14 @@ class UpdateIntegrationResourcePropertyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateIntegrationResourcePropertyRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateIntegrationResourcePropertyRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "source_processing_properties" in value:
         import capo_glue.types.source_processing_properties
 
         out["SourceProcessingProperties"] = (
-            capo_glue.types.source_processing_properties.serialize_aws_json_1_1(
+            capo_glue.types.source_processing_properties._serialize_aws_json_1_1(
                 value["source_processing_properties"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateIntegrationResourcePropertyRequest) -> d
         import capo_glue.types.target_processing_properties
 
         out["TargetProcessingProperties"] = (
-            capo_glue.types.target_processing_properties.serialize_aws_json_1_1(
+            capo_glue.types.target_processing_properties._serialize_aws_json_1_1(
                 value["target_processing_properties"]
             )
         )

@@ -21,7 +21,7 @@ class DescribeIpamPrefixListResolversResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeIpamPrefixListResolversResult:
+def _deserialize_ec2_query(el: Element) -> DescribeIpamPrefixListResolversResult:
     out: DescribeIpamPrefixListResolversResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> DescribeIpamPrefixListResolversResult:
         import capo_ec2.types.ipam_prefix_list_resolver_set
 
         out["ipam_prefix_list_resolvers"] = (
-            capo_ec2.types.ipam_prefix_list_resolver_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver_set._deserialize_ec2_query(
                 child_ipam_prefix_list_resolvers
             )
         )

@@ -38,7 +38,7 @@ class PlayReadyDrm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlayReadyDrm) -> dict:
+def _serialize_json(value: PlayReadyDrm) -> dict:
     out: dict = {}
     if "format" in value:
         out["Format"] = value["format"]
@@ -55,7 +55,7 @@ def serialize_json(value: PlayReadyDrm) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PlayReadyDrm:
+def _deserialize_json(data: dict) -> PlayReadyDrm:
     out: PlayReadyDrm = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:
         out["format"] = data["Format"]

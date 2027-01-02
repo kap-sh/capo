@@ -22,7 +22,7 @@ class PutPremiumRepositoryCatalogDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPremiumRepositoryCatalogDataRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutPremiumRepositoryCatalogDataRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: PutPremiumRepositoryCatalogDataRequest) -> dic
     import capo_ecr_public.types.repository_catalog_data_input
 
     out["catalogData"] = (
-        capo_ecr_public.types.repository_catalog_data_input.serialize_aws_json_1_1(
+        capo_ecr_public.types.repository_catalog_data_input._serialize_aws_json_1_1(
             value["catalog_data"]
         )
     )

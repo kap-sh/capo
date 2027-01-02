@@ -9,9 +9,9 @@ QBusinessInsightsStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QBusinessInsightsStatus) -> str:
+def _serialize_json(value: QBusinessInsightsStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QBusinessInsightsStatus:
+def _deserialize_json(data: str) -> QBusinessInsightsStatus:
     return cast(QBusinessInsightsStatus, data)

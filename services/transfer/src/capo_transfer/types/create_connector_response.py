@@ -14,7 +14,7 @@ class CreateConnectorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateConnectorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateConnectorResponse:
     out: CreateConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorId") is not None:
         out["connector_id"] = data["ConnectorId"]

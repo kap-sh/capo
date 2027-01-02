@@ -9,12 +9,12 @@ StreamList: TypeAlias = list["capo_dsql.types.stream_summary.StreamSummary"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StreamList:
+def _deserialize_json(data: list) -> StreamList:
     import capo_dsql.types.stream_summary
 
     out: StreamList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dsql.types.stream_summary.deserialize_json(item))
+        out.append(capo_dsql.types.stream_summary._deserialize_json(item))
     return out

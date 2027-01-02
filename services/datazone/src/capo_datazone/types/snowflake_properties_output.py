@@ -27,7 +27,7 @@ class SnowflakePropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SnowflakePropertiesOutput:
+def _deserialize_json(data: dict) -> SnowflakePropertiesOutput:
     out: SnowflakePropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("snowflakeRole") is not None:
         out["snowflake_role"] = data["snowflakeRole"]
@@ -36,8 +36,10 @@ def deserialize_json(data: dict) -> SnowflakePropertiesOutput:
     if data.get("identityMapping") is not None:
         import capo_datazone.types.identity_mapping
 
-        out["identity_mapping"] = capo_datazone.types.identity_mapping.deserialize_json(
-            data["identityMapping"]
+        out["identity_mapping"] = (
+            capo_datazone.types.identity_mapping._deserialize_json(
+                data["identityMapping"]
+            )
         )
     else:
         raise DeserializationError(
@@ -46,7 +48,7 @@ def deserialize_json(data: dict) -> SnowflakePropertiesOutput:
     if data.get("lineageSync") is not None:
         import capo_datazone.types.lineage_sync_output
 
-        out["lineage_sync"] = capo_datazone.types.lineage_sync_output.deserialize_json(
+        out["lineage_sync"] = capo_datazone.types.lineage_sync_output._deserialize_json(
             data["lineageSync"]
         )
     else:
@@ -54,7 +56,7 @@ def deserialize_json(data: dict) -> SnowflakePropertiesOutput:
     if data.get("status") is not None:
         import capo_datazone.types.connection_status
 
-        out["status"] = capo_datazone.types.connection_status.deserialize_json(
+        out["status"] = capo_datazone.types.connection_status._deserialize_json(
             data["status"]
         )
     else:

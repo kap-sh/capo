@@ -11,7 +11,7 @@ AutoMLContainerDefinitions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AutoMLContainerDefinitions:
+def _deserialize_aws_json_1_1(data: list) -> AutoMLContainerDefinitions:
     import capo_sagemaker.types.auto_ml_container_definition
 
     out: AutoMLContainerDefinitions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AutoMLContainerDefinitions:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.auto_ml_container_definition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_container_definition._deserialize_aws_json_1_1(
                 item
             )
         )

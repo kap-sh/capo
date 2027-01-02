@@ -46,7 +46,7 @@ class UpdateAccountPoolOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAccountPoolOutput:
+def _deserialize_json(data: dict) -> UpdateAccountPoolOutput:
     out: UpdateAccountPoolOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -60,14 +60,14 @@ def deserialize_json(data: dict) -> UpdateAccountPoolOutput:
         import capo_datazone.types.resolution_strategy
 
         out["resolution_strategy"] = (
-            capo_datazone.types.resolution_strategy.deserialize_json(
+            capo_datazone.types.resolution_strategy._deserialize_json(
                 data["resolutionStrategy"]
             )
         )
     if data.get("accountSource") is not None:
         import capo_datazone.types.account_source
 
-        out["account_source"] = capo_datazone.types.account_source.deserialize_json(
+        out["account_source"] = capo_datazone.types.account_source._deserialize_json(
             data["accountSource"]
         )
     else:
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> UpdateAccountPoolOutput:
     return out
 
 
-def redact_sensitive(value: UpdateAccountPoolOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAccountPoolOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -104,7 +104,7 @@ def redact_sensitive(value: UpdateAccountPoolOutput) -> dict[str, Any]:
     if "account_source" in value:
         import capo_datazone.types.account_source
 
-        out["account_source"] = capo_datazone.types.account_source.redact_sensitive(
+        out["account_source"] = capo_datazone.types.account_source._redact_sensitive(
             value["account_source"]
         )
     return out

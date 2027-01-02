@@ -14,7 +14,7 @@ class DeleteVoiceConnectorExternalSystemsConfigurationRequest(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: DeleteVoiceConnectorExternalSystemsConfigurationRequest,
 ) -> dict:
     out: dict = {}

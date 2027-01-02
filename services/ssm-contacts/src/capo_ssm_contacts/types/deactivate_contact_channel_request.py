@@ -14,7 +14,7 @@ class DeactivateContactChannelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeactivateContactChannelRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeactivateContactChannelRequest) -> dict:
     out: dict = {}
     out["ContactChannelId"] = value["contact_channel_id"]
     return out

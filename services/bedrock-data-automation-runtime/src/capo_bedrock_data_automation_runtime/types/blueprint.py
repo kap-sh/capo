@@ -26,7 +26,7 @@ class Blueprint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Blueprint) -> dict:
+def _serialize_aws_json_1_1(value: Blueprint) -> dict:
     out: dict = {}
     out["blueprintArn"] = value["blueprint_arn"]
     if "version" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: Blueprint) -> dict:
         import capo_bedrock_data_automation_runtime.types.blueprint_stage
 
         out["stage"] = (
-            capo_bedrock_data_automation_runtime.types.blueprint_stage.serialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.blueprint_stage._serialize_aws_json_1_1(
                 value["stage"]
             )
         )

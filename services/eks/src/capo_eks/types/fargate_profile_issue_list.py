@@ -11,12 +11,12 @@ FargateProfileIssueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FargateProfileIssueList:
+def _deserialize_json(data: list) -> FargateProfileIssueList:
     import capo_eks.types.fargate_profile_issue
 
     out: FargateProfileIssueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.fargate_profile_issue.deserialize_json(item))
+        out.append(capo_eks.types.fargate_profile_issue._deserialize_json(item))
     return out

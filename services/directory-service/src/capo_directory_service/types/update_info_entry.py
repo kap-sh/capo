@@ -40,7 +40,7 @@ class UpdateInfoEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateInfoEntry:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateInfoEntry:
     out: UpdateInfoEntry = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateInfoEntry:
         import capo_directory_service.types.update_status
 
         out["status"] = (
-            capo_directory_service.types.update_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.update_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateInfoEntry:
         import capo_directory_service.types.update_value
 
         out["new_value"] = (
-            capo_directory_service.types.update_value.deserialize_aws_json_1_1(
+            capo_directory_service.types.update_value._deserialize_aws_json_1_1(
                 data["NewValue"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateInfoEntry:
         import capo_directory_service.types.update_value
 
         out["previous_value"] = (
-            capo_directory_service.types.update_value.deserialize_aws_json_1_1(
+            capo_directory_service.types.update_value._deserialize_aws_json_1_1(
                 data["PreviousValue"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateInfoEntry:
         import capo_directory_service.types.start_date_time
 
         out["start_time"] = (
-            capo_directory_service.types.start_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.start_date_time._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateInfoEntry:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.last_updated_date_time._deserialize_aws_json_1_1(
                 data["LastUpdatedDateTime"]
             )
         )
@@ -92,14 +92,14 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateInfoEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateInfoEntry:
+def _deserialize_cbor(data: dict) -> UpdateInfoEntry:
     out: UpdateInfoEntry = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]
     if data.get("Status") is not None:
         import capo_directory_service.types.update_status
 
-        out["status"] = capo_directory_service.types.update_status.deserialize_cbor(
+        out["status"] = capo_directory_service.types.update_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("StatusReason") is not None:
@@ -109,14 +109,14 @@ def deserialize_cbor(data: dict) -> UpdateInfoEntry:
     if data.get("NewValue") is not None:
         import capo_directory_service.types.update_value
 
-        out["new_value"] = capo_directory_service.types.update_value.deserialize_cbor(
+        out["new_value"] = capo_directory_service.types.update_value._deserialize_cbor(
             data["NewValue"]
         )
     if data.get("PreviousValue") is not None:
         import capo_directory_service.types.update_value
 
         out["previous_value"] = (
-            capo_directory_service.types.update_value.deserialize_cbor(
+            capo_directory_service.types.update_value._deserialize_cbor(
                 data["PreviousValue"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_cbor(data: dict) -> UpdateInfoEntry:
         import capo_directory_service.types.start_date_time
 
         out["start_time"] = (
-            capo_directory_service.types.start_date_time.deserialize_cbor(
+            capo_directory_service.types.start_date_time._deserialize_cbor(
                 data["StartTime"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_cbor(data: dict) -> UpdateInfoEntry:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_cbor(
+            capo_directory_service.types.last_updated_date_time._deserialize_cbor(
                 data["LastUpdatedDateTime"]
             )
         )

@@ -18,14 +18,14 @@ class ListDistributionsByOwnedResourceResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListDistributionsByOwnedResourceResult:
+def _deserialize_xml(el: Element) -> ListDistributionsByOwnedResourceResult:
     out: ListDistributionsByOwnedResourceResult = {}  # type: ignore[typeddict-item]
     child_distribution_list = el.find("DistributionList")
     if child_distribution_list is not None:
         import capo_cloudfront.types.distribution_id_owner_list
 
         out["distribution_list"] = (
-            capo_cloudfront.types.distribution_id_owner_list.deserialize_xml(
+            capo_cloudfront.types.distribution_id_owner_list._deserialize_xml(
                 child_distribution_list
             )
         )

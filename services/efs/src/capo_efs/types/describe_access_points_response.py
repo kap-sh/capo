@@ -19,13 +19,13 @@ class DescribeAccessPointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAccessPointsResponse:
+def _deserialize_json(data: dict) -> DescribeAccessPointsResponse:
     out: DescribeAccessPointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccessPoints") is not None:
         import capo_efs.types.access_point_descriptions
 
         out["access_points"] = (
-            capo_efs.types.access_point_descriptions.deserialize_json(
+            capo_efs.types.access_point_descriptions._deserialize_json(
                 data["AccessPoints"]
             )
         )

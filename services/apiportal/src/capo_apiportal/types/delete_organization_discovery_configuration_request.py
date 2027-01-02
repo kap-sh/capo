@@ -8,6 +8,6 @@ class DeleteOrganizationDiscoveryConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteOrganizationDiscoveryConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteOrganizationDiscoveryConfigurationRequest) -> dict:
     out: dict = {}
     return out

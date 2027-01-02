@@ -20,13 +20,13 @@ class PutEvaluationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutEvaluationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutEvaluationsRequest) -> dict:
     out: dict = {}
     if "evaluations" in value:
         import capo_config_service.types.evaluations
 
         out["Evaluations"] = (
-            capo_config_service.types.evaluations.serialize_aws_json_1_1(
+            capo_config_service.types.evaluations._serialize_aws_json_1_1(
                 value["evaluations"]
             )
         )

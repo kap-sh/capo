@@ -11,7 +11,7 @@ class Tool(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Tool:
+def _deserialize_json(data: dict) -> Tool:
     out: Tool = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

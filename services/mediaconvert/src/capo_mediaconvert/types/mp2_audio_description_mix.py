@@ -10,9 +10,9 @@ Mp2AudioDescriptionMix: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mp2AudioDescriptionMix) -> str:
+def _serialize_json(value: Mp2AudioDescriptionMix) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mp2AudioDescriptionMix:
+def _deserialize_json(data: str) -> Mp2AudioDescriptionMix:
     return cast(Mp2AudioDescriptionMix, data)

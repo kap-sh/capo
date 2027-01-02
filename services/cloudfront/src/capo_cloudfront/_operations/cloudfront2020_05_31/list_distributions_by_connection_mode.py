@@ -46,11 +46,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -64,7 +64,9 @@ def handle_response(
     out: capo_cloudfront.types.list_distributions_by_connection_mode_result.ListDistributionsByConnectionModeResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["distribution_list"] = (
-            capo_cloudfront.types.distribution_list.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.distribution_list._deserialize_xml(
+                fromstring(payload)
+            )
         )
     return out
 
@@ -76,7 +78,9 @@ async def async_handle_response(
     out: capo_cloudfront.types.list_distributions_by_connection_mode_result.ListDistributionsByConnectionModeResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["distribution_list"] = (
-            capo_cloudfront.types.distribution_list.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.distribution_list._deserialize_xml(
+                fromstring(payload)
+            )
         )
     return out
 
@@ -130,7 +134,7 @@ def build_request(
     url = url.replace(
         "{ConnectionMode}",
         quote(
-            capo_cloudfront.types.connection_mode.to_xml_text(
+            capo_cloudfront.types.connection_mode._to_xml_text(
                 input_["connection_mode"]
             ),
             safe="",

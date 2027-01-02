@@ -140,7 +140,7 @@ class WorkspaceDirectory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
+def _deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
     out: WorkspaceDirectory = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -153,14 +153,14 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
     if data.get("SubnetIds") is not None:
         import capo_workspaces.types.subnet_ids
 
-        out["subnet_ids"] = capo_workspaces.types.subnet_ids.deserialize_aws_json_1_1(
+        out["subnet_ids"] = capo_workspaces.types.subnet_ids._deserialize_aws_json_1_1(
             data["SubnetIds"]
         )
     if data.get("DnsIpAddresses") is not None:
         import capo_workspaces.types.dns_ip_addresses
 
         out["dns_ip_addresses"] = (
-            capo_workspaces.types.dns_ip_addresses.deserialize_aws_json_1_1(
+            capo_workspaces.types.dns_ip_addresses._deserialize_aws_json_1_1(
                 data["DnsIpAddresses"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.dns_ipv6_addresses
 
         out["dns_ipv6_addresses"] = (
-            capo_workspaces.types.dns_ipv6_addresses.deserialize_aws_json_1_1(
+            capo_workspaces.types.dns_ipv6_addresses._deserialize_aws_json_1_1(
                 data["DnsIpv6Addresses"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.workspace_directory_type
 
         out["directory_type"] = (
-            capo_workspaces.types.workspace_directory_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_directory_type._deserialize_aws_json_1_1(
                 data["DirectoryType"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.workspace_directory_state
 
         out["state"] = (
-            capo_workspaces.types.workspace_directory_state.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_directory_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.default_workspace_creation_properties
 
         out["workspace_creation_properties"] = (
-            capo_workspaces.types.default_workspace_creation_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.default_workspace_creation_properties._deserialize_aws_json_1_1(
                 data["WorkspaceCreationProperties"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.ip_group_id_list
 
         out["ip_group_ids"] = (
-            capo_workspaces.types.ip_group_id_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.ip_group_id_list._deserialize_aws_json_1_1(
                 data["ipGroupIds"]
             )
         )
@@ -214,21 +214,21 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.workspace_access_properties
 
         out["workspace_access_properties"] = (
-            capo_workspaces.types.workspace_access_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_access_properties._deserialize_aws_json_1_1(
                 data["WorkspaceAccessProperties"]
             )
         )
     if data.get("Tenancy") is not None:
         import capo_workspaces.types.tenancy
 
-        out["tenancy"] = capo_workspaces.types.tenancy.deserialize_aws_json_1_1(
+        out["tenancy"] = capo_workspaces.types.tenancy._deserialize_aws_json_1_1(
             data["Tenancy"]
         )
     if data.get("SelfservicePermissions") is not None:
         import capo_workspaces.types.selfservice_permissions
 
         out["selfservice_permissions"] = (
-            capo_workspaces.types.selfservice_permissions.deserialize_aws_json_1_1(
+            capo_workspaces.types.selfservice_permissions._deserialize_aws_json_1_1(
                 data["SelfservicePermissions"]
             )
         )
@@ -236,7 +236,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.saml_properties
 
         out["saml_properties"] = (
-            capo_workspaces.types.saml_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.saml_properties._deserialize_aws_json_1_1(
                 data["SamlProperties"]
             )
         )
@@ -244,7 +244,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.certificate_based_auth_properties
 
         out["certificate_based_auth_properties"] = (
-            capo_workspaces.types.certificate_based_auth_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.certificate_based_auth_properties._deserialize_aws_json_1_1(
                 data["CertificateBasedAuthProperties"]
             )
         )
@@ -252,7 +252,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.endpoint_encryption_mode
 
         out["endpoint_encryption_mode"] = (
-            capo_workspaces.types.endpoint_encryption_mode.deserialize_aws_json_1_1(
+            capo_workspaces.types.endpoint_encryption_mode._deserialize_aws_json_1_1(
                 data["EndpointEncryptionMode"]
             )
         )
@@ -260,7 +260,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.microsoft_entra_config
 
         out["microsoft_entra_config"] = (
-            capo_workspaces.types.microsoft_entra_config.deserialize_aws_json_1_1(
+            capo_workspaces.types.microsoft_entra_config._deserialize_aws_json_1_1(
                 data["MicrosoftEntraConfig"]
             )
         )
@@ -272,7 +272,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.user_identity_type
 
         out["user_identity_type"] = (
-            capo_workspaces.types.user_identity_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.user_identity_type._deserialize_aws_json_1_1(
                 data["UserIdentityType"]
             )
         )
@@ -280,21 +280,21 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.workspace_type
 
         out["workspace_type"] = (
-            capo_workspaces.types.workspace_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_type._deserialize_aws_json_1_1(
                 data["WorkspaceType"]
             )
         )
     if data.get("IDCConfig") is not None:
         import capo_workspaces.types.idc_config
 
-        out["idc_config"] = capo_workspaces.types.idc_config.deserialize_aws_json_1_1(
+        out["idc_config"] = capo_workspaces.types.idc_config._deserialize_aws_json_1_1(
             data["IDCConfig"]
         )
     if data.get("ActiveDirectoryConfig") is not None:
         import capo_workspaces.types.active_directory_config
 
         out["active_directory_config"] = (
-            capo_workspaces.types.active_directory_config.deserialize_aws_json_1_1(
+            capo_workspaces.types.active_directory_config._deserialize_aws_json_1_1(
                 data["ActiveDirectoryConfig"]
             )
         )
@@ -302,7 +302,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.streaming_properties
 
         out["streaming_properties"] = (
-            capo_workspaces.types.streaming_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.streaming_properties._deserialize_aws_json_1_1(
                 data["StreamingProperties"]
             )
         )
@@ -310,7 +310,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.workspace_os_user_mode
 
         out["workspace_os_user_mode"] = (
-            capo_workspaces.types.workspace_os_user_mode.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_os_user_mode._deserialize_aws_json_1_1(
                 data["WorkspaceOsUserMode"]
             )
         )
@@ -318,7 +318,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.iam_properties
 
         out["iam_properties"] = (
-            capo_workspaces.types.iam_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.iam_properties._deserialize_aws_json_1_1(
                 data["IamProperties"]
             )
         )
@@ -328,7 +328,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceDirectory:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkspaceDirectory:
+def _deserialize_cbor(data: dict) -> WorkspaceDirectory:
     out: WorkspaceDirectory = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -341,14 +341,14 @@ def deserialize_cbor(data: dict) -> WorkspaceDirectory:
     if data.get("SubnetIds") is not None:
         import capo_workspaces.types.subnet_ids
 
-        out["subnet_ids"] = capo_workspaces.types.subnet_ids.deserialize_cbor(
+        out["subnet_ids"] = capo_workspaces.types.subnet_ids._deserialize_cbor(
             data["SubnetIds"]
         )
     if data.get("DnsIpAddresses") is not None:
         import capo_workspaces.types.dns_ip_addresses
 
         out["dns_ip_addresses"] = (
-            capo_workspaces.types.dns_ip_addresses.deserialize_cbor(
+            capo_workspaces.types.dns_ip_addresses._deserialize_cbor(
                 data["DnsIpAddresses"]
             )
         )
@@ -356,7 +356,7 @@ def deserialize_cbor(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.dns_ipv6_addresses
 
         out["dns_ipv6_addresses"] = (
-            capo_workspaces.types.dns_ipv6_addresses.deserialize_cbor(
+            capo_workspaces.types.dns_ipv6_addresses._deserialize_cbor(
                 data["DnsIpv6Addresses"]
             )
         )
@@ -368,7 +368,7 @@ def deserialize_cbor(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.workspace_directory_type
 
         out["directory_type"] = (
-            capo_workspaces.types.workspace_directory_type.deserialize_cbor(
+            capo_workspaces.types.workspace_directory_type._deserialize_cbor(
                 data["DirectoryType"]
             )
         )
@@ -377,54 +377,60 @@ def deserialize_cbor(data: dict) -> WorkspaceDirectory:
     if data.get("State") is not None:
         import capo_workspaces.types.workspace_directory_state
 
-        out["state"] = capo_workspaces.types.workspace_directory_state.deserialize_cbor(
-            data["State"]
+        out["state"] = (
+            capo_workspaces.types.workspace_directory_state._deserialize_cbor(
+                data["State"]
+            )
         )
     if data.get("WorkspaceCreationProperties") is not None:
         import capo_workspaces.types.default_workspace_creation_properties
 
         out["workspace_creation_properties"] = (
-            capo_workspaces.types.default_workspace_creation_properties.deserialize_cbor(
+            capo_workspaces.types.default_workspace_creation_properties._deserialize_cbor(
                 data["WorkspaceCreationProperties"]
             )
         )
     if data.get("ipGroupIds") is not None:
         import capo_workspaces.types.ip_group_id_list
 
-        out["ip_group_ids"] = capo_workspaces.types.ip_group_id_list.deserialize_cbor(
+        out["ip_group_ids"] = capo_workspaces.types.ip_group_id_list._deserialize_cbor(
             data["ipGroupIds"]
         )
     if data.get("WorkspaceAccessProperties") is not None:
         import capo_workspaces.types.workspace_access_properties
 
         out["workspace_access_properties"] = (
-            capo_workspaces.types.workspace_access_properties.deserialize_cbor(
+            capo_workspaces.types.workspace_access_properties._deserialize_cbor(
                 data["WorkspaceAccessProperties"]
             )
         )
     if data.get("Tenancy") is not None:
         import capo_workspaces.types.tenancy
 
-        out["tenancy"] = capo_workspaces.types.tenancy.deserialize_cbor(data["Tenancy"])
+        out["tenancy"] = capo_workspaces.types.tenancy._deserialize_cbor(
+            data["Tenancy"]
+        )
     if data.get("SelfservicePermissions") is not None:
         import capo_workspaces.types.selfservice_permissions
 
         out["selfservice_permissions"] = (
-            capo_workspaces.types.selfservice_permissions.deserialize_cbor(
+            capo_workspaces.types.selfservice_permissions._deserialize_cbor(
                 data["SelfservicePermissions"]
             )
         )
     if data.get("SamlProperties") is not None:
         import capo_workspaces.types.saml_properties
 
-        out["saml_properties"] = capo_workspaces.types.saml_properties.deserialize_cbor(
-            data["SamlProperties"]
+        out["saml_properties"] = (
+            capo_workspaces.types.saml_properties._deserialize_cbor(
+                data["SamlProperties"]
+            )
         )
     if data.get("CertificateBasedAuthProperties") is not None:
         import capo_workspaces.types.certificate_based_auth_properties
 
         out["certificate_based_auth_properties"] = (
-            capo_workspaces.types.certificate_based_auth_properties.deserialize_cbor(
+            capo_workspaces.types.certificate_based_auth_properties._deserialize_cbor(
                 data["CertificateBasedAuthProperties"]
             )
         )
@@ -432,7 +438,7 @@ def deserialize_cbor(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.endpoint_encryption_mode
 
         out["endpoint_encryption_mode"] = (
-            capo_workspaces.types.endpoint_encryption_mode.deserialize_cbor(
+            capo_workspaces.types.endpoint_encryption_mode._deserialize_cbor(
                 data["EndpointEncryptionMode"]
             )
         )
@@ -440,7 +446,7 @@ def deserialize_cbor(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.microsoft_entra_config
 
         out["microsoft_entra_config"] = (
-            capo_workspaces.types.microsoft_entra_config.deserialize_cbor(
+            capo_workspaces.types.microsoft_entra_config._deserialize_cbor(
                 data["MicrosoftEntraConfig"]
             )
         )
@@ -452,27 +458,27 @@ def deserialize_cbor(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.user_identity_type
 
         out["user_identity_type"] = (
-            capo_workspaces.types.user_identity_type.deserialize_cbor(
+            capo_workspaces.types.user_identity_type._deserialize_cbor(
                 data["UserIdentityType"]
             )
         )
     if data.get("WorkspaceType") is not None:
         import capo_workspaces.types.workspace_type
 
-        out["workspace_type"] = capo_workspaces.types.workspace_type.deserialize_cbor(
+        out["workspace_type"] = capo_workspaces.types.workspace_type._deserialize_cbor(
             data["WorkspaceType"]
         )
     if data.get("IDCConfig") is not None:
         import capo_workspaces.types.idc_config
 
-        out["idc_config"] = capo_workspaces.types.idc_config.deserialize_cbor(
+        out["idc_config"] = capo_workspaces.types.idc_config._deserialize_cbor(
             data["IDCConfig"]
         )
     if data.get("ActiveDirectoryConfig") is not None:
         import capo_workspaces.types.active_directory_config
 
         out["active_directory_config"] = (
-            capo_workspaces.types.active_directory_config.deserialize_cbor(
+            capo_workspaces.types.active_directory_config._deserialize_cbor(
                 data["ActiveDirectoryConfig"]
             )
         )
@@ -480,7 +486,7 @@ def deserialize_cbor(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.streaming_properties
 
         out["streaming_properties"] = (
-            capo_workspaces.types.streaming_properties.deserialize_cbor(
+            capo_workspaces.types.streaming_properties._deserialize_cbor(
                 data["StreamingProperties"]
             )
         )
@@ -488,14 +494,14 @@ def deserialize_cbor(data: dict) -> WorkspaceDirectory:
         import capo_workspaces.types.workspace_os_user_mode
 
         out["workspace_os_user_mode"] = (
-            capo_workspaces.types.workspace_os_user_mode.deserialize_cbor(
+            capo_workspaces.types.workspace_os_user_mode._deserialize_cbor(
                 data["WorkspaceOsUserMode"]
             )
         )
     if data.get("IamProperties") is not None:
         import capo_workspaces.types.iam_properties
 
-        out["iam_properties"] = capo_workspaces.types.iam_properties.deserialize_cbor(
+        out["iam_properties"] = capo_workspaces.types.iam_properties._deserialize_cbor(
             data["IamProperties"]
         )
     if data.get("ErrorMessage") is not None:

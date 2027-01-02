@@ -19,7 +19,7 @@ class GetSellingSystemSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetSellingSystemSettingsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetSellingSystemSettingsResponse:
     out: GetSellingSystemSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]

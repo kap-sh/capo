@@ -59,20 +59,20 @@ class UpdateDistributionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDistributionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDistributionRequest) -> dict:
     out: dict = {}
     out["distributionName"] = value["distribution_name"]
     if "origin" in value:
         import capo_lightsail.types.input_origin
 
-        out["origin"] = capo_lightsail.types.input_origin.serialize_aws_json_1_1(
+        out["origin"] = capo_lightsail.types.input_origin._serialize_aws_json_1_1(
             value["origin"]
         )
     if "default_cache_behavior" in value:
         import capo_lightsail.types.cache_behavior
 
         out["defaultCacheBehavior"] = (
-            capo_lightsail.types.cache_behavior.serialize_aws_json_1_1(
+            capo_lightsail.types.cache_behavior._serialize_aws_json_1_1(
                 value["default_cache_behavior"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: UpdateDistributionRequest) -> dict:
         import capo_lightsail.types.cache_settings
 
         out["cacheBehaviorSettings"] = (
-            capo_lightsail.types.cache_settings.serialize_aws_json_1_1(
+            capo_lightsail.types.cache_settings._serialize_aws_json_1_1(
                 value["cache_behavior_settings"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: UpdateDistributionRequest) -> dict:
         import capo_lightsail.types.cache_behavior_list
 
         out["cacheBehaviors"] = (
-            capo_lightsail.types.cache_behavior_list.serialize_aws_json_1_1(
+            capo_lightsail.types.cache_behavior_list._serialize_aws_json_1_1(
                 value["cache_behaviors"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_aws_json_1_1(value: UpdateDistributionRequest) -> dict:
         import capo_lightsail.types.viewer_minimum_tls_protocol_version_enum
 
         out["viewerMinimumTlsProtocolVersion"] = (
-            capo_lightsail.types.viewer_minimum_tls_protocol_version_enum.serialize_aws_json_1_1(
+            capo_lightsail.types.viewer_minimum_tls_protocol_version_enum._serialize_aws_json_1_1(
                 value["viewer_minimum_tls_protocol_version"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_aws_json_1_1(value: UpdateDistributionRequest) -> dict:
         import capo_lightsail.types.distribution_custom_error_response_list
 
         out["customErrorResponses"] = (
-            capo_lightsail.types.distribution_custom_error_response_list.serialize_aws_json_1_1(
+            capo_lightsail.types.distribution_custom_error_response_list._serialize_aws_json_1_1(
                 value["custom_error_responses"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_aws_json_1_1(value: UpdateDistributionRequest) -> dict:
     if "waf_rules" in value:
         import capo_lightsail.types.waf_rule_list
 
-        out["wafRules"] = capo_lightsail.types.waf_rule_list.serialize_aws_json_1_1(
+        out["wafRules"] = capo_lightsail.types.waf_rule_list._serialize_aws_json_1_1(
             value["waf_rules"]
         )
     return out

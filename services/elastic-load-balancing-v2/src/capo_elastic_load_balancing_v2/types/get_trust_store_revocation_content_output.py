@@ -16,7 +16,7 @@ class GetTrustStoreRevocationContentOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetTrustStoreRevocationContentOutput:
+def _deserialize_query(el: Element) -> GetTrustStoreRevocationContentOutput:
     out: GetTrustStoreRevocationContentOutput = {}  # type: ignore[typeddict-item]
     child_location = el.find("Location")
     if child_location is not None:

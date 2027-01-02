@@ -16,13 +16,13 @@ class DeleteCarrierGatewayResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteCarrierGatewayResult:
+def _deserialize_ec2_query(el: Element) -> DeleteCarrierGatewayResult:
     out: DeleteCarrierGatewayResult = {}  # type: ignore[typeddict-item]
     child_carrier_gateway = el.find("carrierGateway")
     if child_carrier_gateway is not None:
         import capo_ec2.types.carrier_gateway
 
-        out["carrier_gateway"] = capo_ec2.types.carrier_gateway.deserialize_ec2_query(
+        out["carrier_gateway"] = capo_ec2.types.carrier_gateway._deserialize_ec2_query(
             child_carrier_gateway
         )
     return out

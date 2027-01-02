@@ -40,7 +40,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetStackPolicyResult")
     out: capo_cloudformation.types.get_stack_policy_output.GetStackPolicyOutput = (
-        capo_cloudformation.types.get_stack_policy_output.deserialize_query(
+        capo_cloudformation.types.get_stack_policy_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -53,7 +53,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetStackPolicyResult")
     out: capo_cloudformation.types.get_stack_policy_output.GetStackPolicyOutput = (
-        capo_cloudformation.types.get_stack_policy_output.deserialize_query(
+        capo_cloudformation.types.get_stack_policy_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -106,7 +106,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetStackPolicy"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.get_stack_policy_input.serialize_query(input_, pairs, "")
+    capo_cloudformation.types.get_stack_policy_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

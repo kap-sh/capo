@@ -31,7 +31,7 @@ class StartNetworkMigrationMappingUpdateConstruct(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNetworkMigrationMappingUpdateConstruct) -> dict:
+def _serialize_json(value: StartNetworkMigrationMappingUpdateConstruct) -> dict:
     out: dict = {}
     if "segment_id" in value:
         out["segmentID"] = value["segment_id"]
@@ -45,7 +45,7 @@ def serialize_json(value: StartNetworkMigrationMappingUpdateConstruct) -> dict:
     if "operation" in value:
         import capo_mgn.types.operation_union
 
-        out["operation"] = capo_mgn.types.operation_union.serialize_json(
+        out["operation"] = capo_mgn.types.operation_union._serialize_json(
             value["operation"]
         )
     return out

@@ -20,18 +20,20 @@ class HomeDirectoryMapEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HomeDirectoryMapEntry) -> dict:
+def _serialize_aws_json_1_1(value: HomeDirectoryMapEntry) -> dict:
     out: dict = {}
     out["Entry"] = value["entry"]
     out["Target"] = value["target"]
     if "type" in value:
         import capo_transfer.types.map_type
 
-        out["Type"] = capo_transfer.types.map_type.serialize_aws_json_1_1(value["type"])
+        out["Type"] = capo_transfer.types.map_type._serialize_aws_json_1_1(
+            value["type"]
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HomeDirectoryMapEntry:
+def _deserialize_aws_json_1_1(data: dict) -> HomeDirectoryMapEntry:
     out: HomeDirectoryMapEntry = {}  # type: ignore[typeddict-item]
     if data.get("Entry") is not None:
         out["entry"] = data["Entry"]
@@ -44,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> HomeDirectoryMapEntry:
     if data.get("Type") is not None:
         import capo_transfer.types.map_type
 
-        out["type"] = capo_transfer.types.map_type.deserialize_aws_json_1_1(
+        out["type"] = capo_transfer.types.map_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     return out

@@ -11,19 +11,19 @@ DomainStatusList: TypeAlias = list["capo_cloudsearch.types.domain_status.DomainS
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DomainStatusList:
+def _deserialize_query(el: Element) -> DomainStatusList:
     import capo_cloudsearch.types.domain_status
 
     out: DomainStatusList = []
     for child in el.findall("member"):
-        out.append(capo_cloudsearch.types.domain_status.deserialize_query(child))
+        out.append(capo_cloudsearch.types.domain_status._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DomainStatusList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DomainStatusList:
     import capo_cloudsearch.types.domain_status
 
     out: DomainStatusList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudsearch.types.domain_status.deserialize_query(child))
+        out.append(capo_cloudsearch.types.domain_status._deserialize_query(child))
     return out

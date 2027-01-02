@@ -293,7 +293,7 @@ class AsyncresiliencehubClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncresiliencehubClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -367,7 +367,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptResourceGroupingRecommendations")
         )
         input_: capo_resiliencehub.types.accept_resource_grouping_recommendations_request.AcceptResourceGroupingRecommendationsRequest = {
@@ -422,7 +422,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddDraftAppVersionResourceMappings")
         )
         input_: capo_resiliencehub.types.add_draft_app_version_resource_mappings_request.AddDraftAppVersionResourceMappingsRequest = {
@@ -475,7 +475,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateRecommendationStatus")
         )
         input_: capo_resiliencehub.types.batch_update_recommendation_status_request.BatchUpdateRecommendationStatusRequest = {
@@ -559,16 +559,18 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.create_app_request
 
-            return capo_resiliencehub.types.create_app_request.redact_sensitive(input_)
+            return capo_resiliencehub.types.create_app_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_resiliencehub.types.create_app_response.CreateAppResponse",
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.create_app_response
 
-            return capo_resiliencehub.types.create_app_response.redact_sensitive(output)
+            return capo_resiliencehub.types.create_app_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateApp", redact_input=_redact_input, redact_output=_redact_output
@@ -654,7 +656,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAppVersionAppComponent")
         )
         input_: capo_resiliencehub.types.create_app_version_app_component_request.CreateAppVersionAppComponentRequest = {
@@ -741,7 +743,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAppVersionResource")
         )
         input_: capo_resiliencehub.types.create_app_version_resource_request.CreateAppVersionResourceRequest = {
@@ -835,7 +837,7 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.create_recommendation_template_request
 
-            return capo_resiliencehub.types.create_recommendation_template_request.redact_sensitive(
+            return capo_resiliencehub.types.create_recommendation_template_request._redact_sensitive(
                 input_
             )
 
@@ -844,11 +846,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.create_recommendation_template_response
 
-            return capo_resiliencehub.types.create_recommendation_template_response.redact_sensitive(
+            return capo_resiliencehub.types.create_recommendation_template_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRecommendationTemplate",
@@ -941,7 +943,7 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.create_resiliency_policy_request
 
-            return capo_resiliencehub.types.create_resiliency_policy_request.redact_sensitive(
+            return capo_resiliencehub.types.create_resiliency_policy_request._redact_sensitive(
                 input_
             )
 
@@ -950,11 +952,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.create_resiliency_policy_response
 
-            return capo_resiliencehub.types.create_resiliency_policy_response.redact_sensitive(
+            return capo_resiliencehub.types.create_resiliency_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateResiliencyPolicy",
@@ -1028,7 +1030,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApp")
         )
         input_: capo_resiliencehub.types.delete_app_request.DeleteAppRequest = {
@@ -1088,7 +1090,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppAssessment")
         )
         input_: capo_resiliencehub.types.delete_app_assessment_request.DeleteAppAssessmentRequest = {
@@ -1156,7 +1158,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppInputSource")
         )
         input_: capo_resiliencehub.types.delete_app_input_source_request.DeleteAppInputSourceRequest = {
@@ -1222,7 +1224,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppVersionAppComponent")
         )
         input_: capo_resiliencehub.types.delete_app_version_app_component_request.DeleteAppVersionAppComponentRequest = {
@@ -1299,7 +1301,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppVersionResource")
         )
         input_: capo_resiliencehub.types.delete_app_version_resource_request.DeleteAppVersionResourceRequest = {
@@ -1366,7 +1368,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecommendationTemplate")
         )
         input_: capo_resiliencehub.types.delete_recommendation_template_request.DeleteRecommendationTemplateRequest = {
@@ -1424,7 +1426,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResiliencyPolicy")
         )
         input_: capo_resiliencehub.types.delete_resiliency_policy_request.DeleteResiliencyPolicyRequest = {
@@ -1482,11 +1484,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.describe_app_response
 
-            return capo_resiliencehub.types.describe_app_response.redact_sensitive(
+            return capo_resiliencehub.types.describe_app_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeApp", redact_output=_redact_output),
         )
@@ -1542,11 +1544,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.describe_app_assessment_response
 
-            return capo_resiliencehub.types.describe_app_assessment_response.redact_sensitive(
+            return capo_resiliencehub.types.describe_app_assessment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAppAssessment", redact_output=_redact_output),
         )
@@ -1599,7 +1601,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAppVersion")
         )
         input_: capo_resiliencehub.types.describe_app_version_request.DescribeAppVersionRequest = {
@@ -1655,7 +1657,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAppVersionAppComponent")
         )
         input_: capo_resiliencehub.types.describe_app_version_app_component_request.DescribeAppVersionAppComponentRequest = {
@@ -1728,7 +1730,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAppVersionResource")
         )
         input_: capo_resiliencehub.types.describe_app_version_resource_request.DescribeAppVersionResourceRequest = {
@@ -1793,7 +1795,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAppVersionResourcesResolutionStatus"),
         )
@@ -1849,7 +1851,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAppVersionTemplate")
         )
         input_: capo_resiliencehub.types.describe_app_version_template_request.DescribeAppVersionTemplateRequest = {
@@ -1900,7 +1902,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDraftAppVersionResourcesImportStatus"),
         )
@@ -1951,7 +1953,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetricsExport")
         )
         input_: capo_resiliencehub.types.describe_metrics_export_request.DescribeMetricsExportRequest = {
@@ -2006,11 +2008,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.describe_resiliency_policy_response
 
-            return capo_resiliencehub.types.describe_resiliency_policy_response.redact_sensitive(
+            return capo_resiliencehub.types.describe_resiliency_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeResiliencyPolicy", redact_output=_redact_output),
         )
@@ -2063,7 +2065,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeResourceGroupingRecommendationTask"),
         )
@@ -2132,7 +2134,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportResourcesToDraftAppVersion")
         )
         input_: capo_resiliencehub.types.import_resources_to_draft_app_version_request.ImportResourcesToDraftAppVersionRequest = {
@@ -2194,7 +2196,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAlarmRecommendations")
         )
         input_: capo_resiliencehub.types.list_alarm_recommendations_request.ListAlarmRecommendationsRequest = {
@@ -2273,7 +2275,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppAssessmentComplianceDrifts")
         )
         input_: capo_resiliencehub.types.list_app_assessment_compliance_drifts_request.ListAppAssessmentComplianceDriftsRequest = {
@@ -2352,7 +2354,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppAssessmentResourceDrifts")
         )
         input_: capo_resiliencehub.types.list_app_assessment_resource_drifts_request.ListAppAssessmentResourceDriftsRequest = {
@@ -2454,7 +2456,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppAssessments")
         )
         input_: capo_resiliencehub.types.list_app_assessments_request.ListAppAssessmentsRequest = {}
@@ -2564,7 +2566,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppComponentCompliances")
         )
         input_: capo_resiliencehub.types.list_app_component_compliances_request.ListAppComponentCompliancesRequest = {
@@ -2644,7 +2646,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppComponentRecommendations")
         )
         input_: capo_resiliencehub.types.list_app_component_recommendations_request.ListAppComponentRecommendationsRequest = {
@@ -2726,7 +2728,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppInputSources")
         )
         input_: capo_resiliencehub.types.list_app_input_sources_request.ListAppInputSourcesRequest = {
@@ -2824,7 +2826,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApps")
         )
         input_: capo_resiliencehub.types.list_apps_request.ListAppsRequest = {}
@@ -2933,7 +2935,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppVersionAppComponents")
         )
         input_: capo_resiliencehub.types.list_app_version_app_components_request.ListAppVersionAppComponentsRequest = {
@@ -3018,7 +3020,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppVersionResourceMappings")
         )
         input_: capo_resiliencehub.types.list_app_version_resource_mappings_request.ListAppVersionResourceMappingsRequest = {
@@ -3106,7 +3108,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppVersionResources")
         )
         input_: capo_resiliencehub.types.list_app_version_resources_request.ListAppVersionResourcesRequest = {
@@ -3196,7 +3198,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppVersions")
         )
         input_: capo_resiliencehub.types.list_app_versions_request.ListAppVersionsRequest = {
@@ -3291,7 +3293,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMetrics")
         )
         input_: capo_resiliencehub.types.list_metrics_request.ListMetricsRequest = {}
@@ -3405,11 +3407,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.list_recommendation_templates_response
 
-            return capo_resiliencehub.types.list_recommendation_templates_response.redact_sensitive(
+            return capo_resiliencehub.types.list_recommendation_templates_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListRecommendationTemplates", redact_output=_redact_output
@@ -3519,11 +3521,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.list_resiliency_policies_response
 
-            return capo_resiliencehub.types.list_resiliency_policies_response.redact_sensitive(
+            return capo_resiliencehub.types.list_resiliency_policies_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListResiliencyPolicies", redact_output=_redact_output),
         )
@@ -3604,7 +3606,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceGroupingRecommendations")
         )
         input_: capo_resiliencehub.types.list_resource_grouping_recommendations_request.ListResourceGroupingRecommendationsRequest = {}
@@ -3687,7 +3689,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSopRecommendations")
         )
         input_: capo_resiliencehub.types.list_sop_recommendations_request.ListSopRecommendationsRequest = {
@@ -3770,11 +3772,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.list_suggested_resiliency_policies_response
 
-            return capo_resiliencehub.types.list_suggested_resiliency_policies_response.redact_sensitive(
+            return capo_resiliencehub.types.list_suggested_resiliency_policies_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListSuggestedResiliencyPolicies", redact_output=_redact_output
@@ -3854,11 +3856,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.list_tags_for_resource_response
 
-            return capo_resiliencehub.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_resiliencehub.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -3914,7 +3916,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTestRecommendations")
         )
         input_: capo_resiliencehub.types.list_test_recommendations_request.ListTestRecommendationsRequest = {
@@ -3999,7 +4001,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUnsupportedAppVersionResources")
         )
         input_: capo_resiliencehub.types.list_unsupported_app_version_resources_request.ListUnsupportedAppVersionResourcesRequest = {
@@ -4087,7 +4089,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishAppVersion")
         )
         input_: capo_resiliencehub.types.publish_app_version_request.PublishAppVersionRequest = {
@@ -4142,7 +4144,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDraftAppVersionTemplate")
         )
         input_: capo_resiliencehub.types.put_draft_app_version_template_request.PutDraftAppVersionTemplateRequest = {
@@ -4195,7 +4197,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectResourceGroupingRecommendations")
         )
         input_: capo_resiliencehub.types.reject_resource_grouping_recommendations_request.RejectResourceGroupingRecommendationsRequest = {
@@ -4271,7 +4273,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveDraftAppVersionResourceMappings")
         )
         input_: capo_resiliencehub.types.remove_draft_app_version_resource_mappings_request.RemoveDraftAppVersionResourceMappingsRequest = {
@@ -4336,7 +4338,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResolveAppVersionResources")
         )
         input_: capo_resiliencehub.types.resolve_app_version_resources_request.ResolveAppVersionResourcesRequest = {
@@ -4405,7 +4407,7 @@ class AsyncresiliencehubClient:
             import capo_resiliencehub.types.start_app_assessment_request
 
             return (
-                capo_resiliencehub.types.start_app_assessment_request.redact_sensitive(
+                capo_resiliencehub.types.start_app_assessment_request._redact_sensitive(
                     input_
                 )
             )
@@ -4415,13 +4417,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.start_app_assessment_response
 
-            return (
-                capo_resiliencehub.types.start_app_assessment_response.redact_sensitive(
-                    output
-                )
+            return capo_resiliencehub.types.start_app_assessment_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartAppAssessment",
@@ -4488,7 +4488,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMetricsExport")
         )
         input_: capo_resiliencehub.types.start_metrics_export_request.StartMetricsExportRequest = {}
@@ -4542,7 +4542,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartResourceGroupingRecommendationTask"),
         )
@@ -4600,11 +4600,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.tag_resource_request
 
-            return capo_resiliencehub.types.tag_resource_request.redact_sensitive(
+            return capo_resiliencehub.types.tag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -4663,11 +4663,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.untag_resource_request
 
-            return capo_resiliencehub.types.untag_resource_request.redact_sensitive(
+            return capo_resiliencehub.types.untag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -4747,9 +4747,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.update_app_response
 
-            return capo_resiliencehub.types.update_app_response.redact_sensitive(output)
+            return capo_resiliencehub.types.update_app_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateApp", redact_output=_redact_output),
         )
@@ -4819,7 +4821,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAppVersion")
         )
         input_: capo_resiliencehub.types.update_app_version_request.UpdateAppVersionRequest = {
@@ -4882,7 +4884,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAppVersionAppComponent")
         )
         input_: capo_resiliencehub.types.update_app_version_app_component_request.UpdateAppVersionAppComponentRequest = {
@@ -4973,7 +4975,7 @@ class AsyncresiliencehubClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAppVersionResource")
         )
         input_: capo_resiliencehub.types.update_app_version_resource_request.UpdateAppVersionResourceRequest = {
@@ -5065,11 +5067,11 @@ class AsyncresiliencehubClient:
         ) -> dict[str, Any]:
             import capo_resiliencehub.types.update_resiliency_policy_response
 
-            return capo_resiliencehub.types.update_resiliency_policy_response.redact_sensitive(
+            return capo_resiliencehub.types.update_resiliency_policy_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateResiliencyPolicy", redact_output=_redact_output),
         )

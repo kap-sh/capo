@@ -19,13 +19,13 @@ class ListGitHubAccountTokenNamesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGitHubAccountTokenNamesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListGitHubAccountTokenNamesOutput:
     out: ListGitHubAccountTokenNamesOutput = {}  # type: ignore[typeddict-item]
     if data.get("tokenNameList") is not None:
         import capo_codedeploy.types.git_hub_account_token_name_list
 
         out["token_name_list"] = (
-            capo_codedeploy.types.git_hub_account_token_name_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.git_hub_account_token_name_list._deserialize_aws_json_1_1(
                 data["tokenNameList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListGitHubAccountTokenNamesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListGitHubAccountTokenNamesOutput:
+def _deserialize_cbor(data: dict) -> ListGitHubAccountTokenNamesOutput:
     out: ListGitHubAccountTokenNamesOutput = {}  # type: ignore[typeddict-item]
     if data.get("tokenNameList") is not None:
         import capo_codedeploy.types.git_hub_account_token_name_list
 
         out["token_name_list"] = (
-            capo_codedeploy.types.git_hub_account_token_name_list.deserialize_cbor(
+            capo_codedeploy.types.git_hub_account_token_name_list._deserialize_cbor(
                 data["tokenNameList"]
             )
         )

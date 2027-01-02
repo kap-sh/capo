@@ -31,7 +31,7 @@ class OpsAggregator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsAggregator) -> dict:
+def _serialize_aws_json_1_1(value: OpsAggregator) -> dict:
     out: dict = {}
     if "aggregator_type" in value:
         out["AggregatorType"] = value["aggregator_type"]
@@ -42,19 +42,19 @@ def serialize_aws_json_1_1(value: OpsAggregator) -> dict:
     if "values" in value:
         import capo_ssm.types.ops_aggregator_value_map
 
-        out["Values"] = capo_ssm.types.ops_aggregator_value_map.serialize_aws_json_1_1(
+        out["Values"] = capo_ssm.types.ops_aggregator_value_map._serialize_aws_json_1_1(
             value["values"]
         )
     if "filters" in value:
         import capo_ssm.types.ops_filter_list
 
-        out["Filters"] = capo_ssm.types.ops_filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_ssm.types.ops_filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     if "aggregators" in value:
         import capo_ssm.types.ops_aggregator_list
 
-        out["Aggregators"] = capo_ssm.types.ops_aggregator_list.serialize_aws_json_1_1(
+        out["Aggregators"] = capo_ssm.types.ops_aggregator_list._serialize_aws_json_1_1(
             value["aggregators"]
         )
     return out

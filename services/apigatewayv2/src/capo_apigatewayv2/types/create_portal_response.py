@@ -67,19 +67,19 @@ class CreatePortalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePortalResponse:
+def _deserialize_json(data: dict) -> CreatePortalResponse:
     out: CreatePortalResponse = {}  # type: ignore[typeddict-item]
     if data.get("authorization") is not None:
         import capo_apigatewayv2.types.authorization
 
-        out["authorization"] = capo_apigatewayv2.types.authorization.deserialize_json(
+        out["authorization"] = capo_apigatewayv2.types.authorization._deserialize_json(
             data["authorization"]
         )
     if data.get("endpointConfiguration") is not None:
         import capo_apigatewayv2.types.endpoint_configuration_response
 
         out["endpoint_configuration"] = (
-            capo_apigatewayv2.types.endpoint_configuration_response.deserialize_json(
+            capo_apigatewayv2.types.endpoint_configuration_response._deserialize_json(
                 data["endpointConfiguration"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> CreatePortalResponse:
         import capo_apigatewayv2.types.__list_of__string_min20_max2048
 
         out["included_portal_product_arns"] = (
-            capo_apigatewayv2.types.__list_of__string_min20_max2048.deserialize_json(
+            capo_apigatewayv2.types.__list_of__string_min20_max2048._deserialize_json(
                 data["includedPortalProductArns"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> CreatePortalResponse:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["last_modified"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["lastModified"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> CreatePortalResponse:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["last_published"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["lastPublished"]
             )
         )
@@ -114,16 +114,20 @@ def deserialize_json(data: dict) -> CreatePortalResponse:
     if data.get("portalContent") is not None:
         import capo_apigatewayv2.types.portal_content
 
-        out["portal_content"] = capo_apigatewayv2.types.portal_content.deserialize_json(
-            data["portalContent"]
+        out["portal_content"] = (
+            capo_apigatewayv2.types.portal_content._deserialize_json(
+                data["portalContent"]
+            )
         )
     if data.get("portalId") is not None:
         out["portal_id"] = data["portalId"]
     if data.get("publishStatus") is not None:
         import capo_apigatewayv2.types.publish_status
 
-        out["publish_status"] = capo_apigatewayv2.types.publish_status.deserialize_json(
-            data["publishStatus"]
+        out["publish_status"] = (
+            capo_apigatewayv2.types.publish_status._deserialize_json(
+                data["publishStatus"]
+            )
         )
     if data.get("rumAppMonitorName") is not None:
         out["rum_app_monitor_name"] = data["rumAppMonitorName"]
@@ -131,12 +135,12 @@ def deserialize_json(data: dict) -> CreatePortalResponse:
         import capo_apigatewayv2.types.status_exception
 
         out["status_exception"] = (
-            capo_apigatewayv2.types.status_exception.deserialize_json(
+            capo_apigatewayv2.types.status_exception._deserialize_json(
                 data["statusException"]
             )
         )
     if data.get("tags") is not None:
         import capo_apigatewayv2.types.tags
 
-        out["tags"] = capo_apigatewayv2.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_apigatewayv2.types.tags._deserialize_json(data["tags"])
     return out

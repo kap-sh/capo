@@ -21,7 +21,7 @@ class ScheduledActionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScheduledActionsMessage:
+def _deserialize_query(el: Element) -> ScheduledActionsMessage:
     out: ScheduledActionsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> ScheduledActionsMessage:
         import capo_redshift.types.scheduled_action_list
 
         out["scheduled_actions"] = (
-            capo_redshift.types.scheduled_action_list.deserialize_query(
+            capo_redshift.types.scheduled_action_list._deserialize_query(
                 child_scheduled_actions
             )
         )

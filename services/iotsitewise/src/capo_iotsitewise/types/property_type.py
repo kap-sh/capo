@@ -23,55 +23,55 @@ class PropertyType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyType) -> dict:
+def _serialize_json(value: PropertyType) -> dict:
     out: dict = {}
     if "attribute" in value:
         import capo_iotsitewise.types.attribute
 
-        out["attribute"] = capo_iotsitewise.types.attribute.serialize_json(
+        out["attribute"] = capo_iotsitewise.types.attribute._serialize_json(
             value["attribute"]
         )
     if "measurement" in value:
         import capo_iotsitewise.types.measurement
 
-        out["measurement"] = capo_iotsitewise.types.measurement.serialize_json(
+        out["measurement"] = capo_iotsitewise.types.measurement._serialize_json(
             value["measurement"]
         )
     if "transform" in value:
         import capo_iotsitewise.types.transform
 
-        out["transform"] = capo_iotsitewise.types.transform.serialize_json(
+        out["transform"] = capo_iotsitewise.types.transform._serialize_json(
             value["transform"]
         )
     if "metric" in value:
         import capo_iotsitewise.types.metric
 
-        out["metric"] = capo_iotsitewise.types.metric.serialize_json(value["metric"])
+        out["metric"] = capo_iotsitewise.types.metric._serialize_json(value["metric"])
     return out
 
 
-def deserialize_json(data: dict) -> PropertyType:
+def _deserialize_json(data: dict) -> PropertyType:
     out: PropertyType = {}  # type: ignore[typeddict-item]
     if data.get("attribute") is not None:
         import capo_iotsitewise.types.attribute
 
-        out["attribute"] = capo_iotsitewise.types.attribute.deserialize_json(
+        out["attribute"] = capo_iotsitewise.types.attribute._deserialize_json(
             data["attribute"]
         )
     if data.get("measurement") is not None:
         import capo_iotsitewise.types.measurement
 
-        out["measurement"] = capo_iotsitewise.types.measurement.deserialize_json(
+        out["measurement"] = capo_iotsitewise.types.measurement._deserialize_json(
             data["measurement"]
         )
     if data.get("transform") is not None:
         import capo_iotsitewise.types.transform
 
-        out["transform"] = capo_iotsitewise.types.transform.deserialize_json(
+        out["transform"] = capo_iotsitewise.types.transform._deserialize_json(
             data["transform"]
         )
     if data.get("metric") is not None:
         import capo_iotsitewise.types.metric
 
-        out["metric"] = capo_iotsitewise.types.metric.deserialize_json(data["metric"])
+        out["metric"] = capo_iotsitewise.types.metric._deserialize_json(data["metric"])
     return out

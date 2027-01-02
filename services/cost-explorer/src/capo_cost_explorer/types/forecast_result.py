@@ -25,13 +25,13 @@ class ForecastResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ForecastResult:
+def _deserialize_aws_json_1_1(data: dict) -> ForecastResult:
     out: ForecastResult = {}  # type: ignore[typeddict-item]
     if data.get("TimePeriod") is not None:
         import capo_cost_explorer.types.date_interval
 
         out["time_period"] = (
-            capo_cost_explorer.types.date_interval.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.date_interval._deserialize_aws_json_1_1(
                 data["TimePeriod"]
             )
         )

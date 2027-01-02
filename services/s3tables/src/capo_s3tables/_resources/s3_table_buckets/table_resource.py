@@ -130,7 +130,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CompleteTableMigration")
         )
         input_: capo_s3tables.types.complete_table_migration_request.CompleteTableMigrationRequest = {
@@ -198,7 +198,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTable")
         )
         input_: capo_s3tables.types.create_table_request.CreateTableRequest = {
@@ -265,7 +265,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTable")
         )
         input_: capo_s3tables.types.delete_table_request.DeleteTableRequest = {
@@ -321,7 +321,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetChannel")
         )
         input_: capo_s3tables.types.get_channel_request.GetChannelRequest = {
@@ -382,7 +382,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTable")
         )
         input_: capo_s3tables.types.get_table_request.GetTableRequest = {}
@@ -442,7 +442,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableMaintenanceConfiguration")
         )
         input_: capo_s3tables.types.get_table_maintenance_configuration_request.GetTableMaintenanceConfigurationRequest = {
@@ -498,7 +498,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableMaintenanceJobStatus")
         )
         input_: capo_s3tables.types.get_table_maintenance_job_status_request.GetTableMaintenanceJobStatusRequest = {
@@ -554,7 +554,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableMetadataLocation")
         )
         input_: capo_s3tables.types.get_table_metadata_location_request.GetTableMetadataLocationRequest = {
@@ -608,7 +608,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableMigration")
         )
         input_: capo_s3tables.types.get_table_migration_request.GetTableMigrationRequest = {}
@@ -660,7 +660,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableRecordExpirationConfiguration")
         )
         input_: capo_s3tables.types.get_table_record_expiration_configuration_request.GetTableRecordExpirationConfigurationRequest = {
@@ -710,7 +710,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableRecordExpirationJobStatus")
         )
         input_: capo_s3tables.types.get_table_record_expiration_job_status_request.GetTableRecordExpirationJobStatusRequest = {
@@ -764,7 +764,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableStorageClass")
         )
         input_: capo_s3tables.types.get_table_storage_class_request.GetTableStorageClassRequest = {
@@ -836,7 +836,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTableMigrations")
         )
         input_: capo_s3tables.types.list_table_migrations_request.ListTableMigrationsRequest = {}
@@ -910,7 +910,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTables")
         )
         input_: capo_s3tables.types.list_tables_request.ListTablesRequest = {
@@ -976,7 +976,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutRows")
         )
         input_: capo_s3tables.types.put_rows_request.PutRowsRequest = {
@@ -1038,7 +1038,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableMaintenanceConfiguration")
         )
         input_: capo_s3tables.types.put_table_maintenance_configuration_request.PutTableMaintenanceConfigurationRequest = {
@@ -1092,7 +1092,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableRecordExpirationConfiguration")
         )
         input_: capo_s3tables.types.put_table_record_expiration_configuration_request.PutTableRecordExpirationConfigurationRequest = {
@@ -1155,7 +1155,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RenameTable")
         )
         input_: capo_s3tables.types.rename_table_request.RenameTableRequest = {
@@ -1230,7 +1230,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartTableMigration")
         )
         input_: capo_s3tables.types.start_table_migration_request.StartTableMigrationRequest = {
@@ -1295,7 +1295,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SyncTableMigration")
         )
         input_: capo_s3tables.types.sync_table_migration_request.SyncTableMigrationRequest = {
@@ -1357,7 +1357,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTableMetadataLocation")
         )
         input_: capo_s3tables.types.update_table_metadata_location_request.UpdateTableMetadataLocationRequest = {
@@ -1418,7 +1418,7 @@ class TableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTableMigration")
         )
         input_: capo_s3tables.types.update_table_migration_request.UpdateTableMigrationRequest = {
@@ -1479,7 +1479,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CompleteTableMigration")
         )
         input_: capo_s3tables.types.complete_table_migration_request.CompleteTableMigrationRequest = {
@@ -1548,7 +1548,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTable")
         )
         input_: capo_s3tables.types.create_table_request.CreateTableRequest = {
@@ -1616,7 +1616,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTable")
         )
         input_: capo_s3tables.types.delete_table_request.DeleteTableRequest = {
@@ -1673,7 +1673,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetChannel")
         )
         input_: capo_s3tables.types.get_channel_request.GetChannelRequest = {
@@ -1735,7 +1735,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTable")
         )
         input_: capo_s3tables.types.get_table_request.GetTableRequest = {}
@@ -1796,7 +1796,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableMaintenanceConfiguration")
         )
         input_: capo_s3tables.types.get_table_maintenance_configuration_request.GetTableMaintenanceConfigurationRequest = {
@@ -1853,7 +1853,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableMaintenanceJobStatus")
         )
         input_: capo_s3tables.types.get_table_maintenance_job_status_request.GetTableMaintenanceJobStatusRequest = {
@@ -1910,7 +1910,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableMetadataLocation")
         )
         input_: capo_s3tables.types.get_table_metadata_location_request.GetTableMetadataLocationRequest = {
@@ -1965,7 +1965,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableMigration")
         )
         input_: capo_s3tables.types.get_table_migration_request.GetTableMigrationRequest = {}
@@ -2018,7 +2018,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableRecordExpirationConfiguration")
         )
         input_: capo_s3tables.types.get_table_record_expiration_configuration_request.GetTableRecordExpirationConfigurationRequest = {
@@ -2069,7 +2069,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableRecordExpirationJobStatus")
         )
         input_: capo_s3tables.types.get_table_record_expiration_job_status_request.GetTableRecordExpirationJobStatusRequest = {
@@ -2124,7 +2124,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableStorageClass")
         )
         input_: capo_s3tables.types.get_table_storage_class_request.GetTableStorageClassRequest = {
@@ -2197,7 +2197,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTableMigrations")
         )
         input_: capo_s3tables.types.list_table_migrations_request.ListTableMigrationsRequest = {}
@@ -2272,7 +2272,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTables")
         )
         input_: capo_s3tables.types.list_tables_request.ListTablesRequest = {
@@ -2341,7 +2341,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutRows")
         )
         input_: capo_s3tables.types.put_rows_request.PutRowsRequest = {
@@ -2404,7 +2404,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableMaintenanceConfiguration")
         )
         input_: capo_s3tables.types.put_table_maintenance_configuration_request.PutTableMaintenanceConfigurationRequest = {
@@ -2459,7 +2459,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutTableRecordExpirationConfiguration")
         )
         input_: capo_s3tables.types.put_table_record_expiration_configuration_request.PutTableRecordExpirationConfigurationRequest = {
@@ -2523,7 +2523,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RenameTable")
         )
         input_: capo_s3tables.types.rename_table_request.RenameTableRequest = {
@@ -2599,7 +2599,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartTableMigration")
         )
         input_: capo_s3tables.types.start_table_migration_request.StartTableMigrationRequest = {
@@ -2665,7 +2665,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SyncTableMigration")
         )
         input_: capo_s3tables.types.sync_table_migration_request.SyncTableMigrationRequest = {
@@ -2728,7 +2728,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTableMetadataLocation")
         )
         input_: capo_s3tables.types.update_table_metadata_location_request.UpdateTableMetadataLocationRequest = {
@@ -2790,7 +2790,7 @@ class AsyncTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTableMigration")
         )
         input_: capo_s3tables.types.update_table_migration_request.UpdateTableMigrationRequest = {

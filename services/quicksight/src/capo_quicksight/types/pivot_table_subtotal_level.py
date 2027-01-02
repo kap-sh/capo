@@ -10,9 +10,9 @@ PivotTableSubtotalLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableSubtotalLevel) -> str:
+def _serialize_json(value: PivotTableSubtotalLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PivotTableSubtotalLevel:
+def _deserialize_json(data: str) -> PivotTableSubtotalLevel:
     return cast(PivotTableSubtotalLevel, data)

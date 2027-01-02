@@ -20,21 +20,21 @@ class InputDocument(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InputDocument) -> dict:
+def _serialize_cbor(value: InputDocument) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_context.types.document_content_type
 
-    out["contentType"] = capo_context.types.document_content_type.serialize_cbor(
+    out["contentType"] = capo_context.types.document_content_type._serialize_cbor(
         value["content_type"]
     )
     import capo_context.types.document_bytes
 
-    out["content"] = capo_context.types.document_bytes.serialize_cbor(value["content"])
+    out["content"] = capo_context.types.document_bytes._serialize_cbor(value["content"])
     return out
 
 
-def redact_sensitive(value: InputDocument) -> dict[str, Any]:
+def _redact_sensitive(value: InputDocument) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

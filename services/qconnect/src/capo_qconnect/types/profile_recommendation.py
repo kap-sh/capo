@@ -19,7 +19,7 @@ class ProfileRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileRecommendation) -> dict:
+def _serialize_json(value: ProfileRecommendation) -> dict:
     out: dict = {}
     out["score"] = (
         "NaN"
@@ -33,13 +33,13 @@ def serialize_json(value: ProfileRecommendation) -> dict:
     if "catalog_item" in value:
         import capo_qconnect.types.profile_catalog_item
 
-        out["catalogItem"] = capo_qconnect.types.profile_catalog_item.serialize_json(
+        out["catalogItem"] = capo_qconnect.types.profile_catalog_item._serialize_json(
             value["catalog_item"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProfileRecommendation:
+def _deserialize_json(data: dict) -> ProfileRecommendation:
     out: ProfileRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("score") is not None:
         out["score"] = float(data["score"])
@@ -48,20 +48,24 @@ def deserialize_json(data: dict) -> ProfileRecommendation:
     if data.get("catalogItem") is not None:
         import capo_qconnect.types.profile_catalog_item
 
-        out["catalog_item"] = capo_qconnect.types.profile_catalog_item.deserialize_json(
-            data["catalogItem"]
+        out["catalog_item"] = (
+            capo_qconnect.types.profile_catalog_item._deserialize_json(
+                data["catalogItem"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: ProfileRecommendation) -> dict[str, Any]:
+def _redact_sensitive(value: ProfileRecommendation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "score" in value:
         out["score"] = "*** Sensitive Data Redacted ***"
     if "catalog_item" in value:
         import capo_qconnect.types.profile_catalog_item
 
-        out["catalog_item"] = capo_qconnect.types.profile_catalog_item.redact_sensitive(
-            value["catalog_item"]
+        out["catalog_item"] = (
+            capo_qconnect.types.profile_catalog_item._redact_sensitive(
+                value["catalog_item"]
+            )
         )
     return out

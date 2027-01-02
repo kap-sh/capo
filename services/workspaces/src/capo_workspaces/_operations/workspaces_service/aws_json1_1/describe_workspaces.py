@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValuesException":
-            raise capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException.from_aws_json_1_1(
+            raise capo_workspaces.errors.invalid_parameter_values_exception.InvalidParameterValuesException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceUnavailableException":
-            raise capo_workspaces.errors.resource_unavailable_exception.ResourceUnavailableException.from_aws_json_1_1(
+            raise capo_workspaces.errors.resource_unavailable_exception.ResourceUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.describe_workspaces_result.DescribeWorkspacesResult:
     out: capo_workspaces.types.describe_workspaces_result.DescribeWorkspacesResult = (
-        capo_workspaces.types.describe_workspaces_result.deserialize_aws_json_1_1(
+        capo_workspaces.types.describe_workspaces_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.describe_workspaces_result.DescribeWorkspacesResult:
     out: capo_workspaces.types.describe_workspaces_result.DescribeWorkspacesResult = (
-        capo_workspaces.types.describe_workspaces_result.deserialize_aws_json_1_1(
+        capo_workspaces.types.describe_workspaces_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "WorkspacesService.DescribeWorkspaces"
     body: bytes | None = json.dumps(
-        capo_workspaces.types.describe_workspaces_request.serialize_aws_json_1_1(
+        capo_workspaces.types.describe_workspaces_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

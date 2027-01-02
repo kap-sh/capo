@@ -28,14 +28,14 @@ class PutLogEventsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutLogEventsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutLogEventsRequest) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     out["logStreamName"] = value["log_stream_name"]
     import capo_cloudwatch_logs.types.input_log_events
 
     out["logEvents"] = (
-        capo_cloudwatch_logs.types.input_log_events.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.input_log_events._serialize_aws_json_1_1(
             value["log_events"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: PutLogEventsRequest) -> dict:
     if "entity" in value:
         import capo_cloudwatch_logs.types.entity
 
-        out["entity"] = capo_cloudwatch_logs.types.entity.serialize_aws_json_1_1(
+        out["entity"] = capo_cloudwatch_logs.types.entity._serialize_aws_json_1_1(
             value["entity"]
         )
     return out

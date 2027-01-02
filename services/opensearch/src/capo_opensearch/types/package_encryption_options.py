@@ -17,7 +17,7 @@ class PackageEncryptionOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageEncryptionOptions) -> dict:
+def _serialize_json(value: PackageEncryptionOptions) -> dict:
     out: dict = {}
     if "kms_key_identifier" in value:
         out["KmsKeyIdentifier"] = value["kms_key_identifier"]
@@ -25,7 +25,7 @@ def serialize_json(value: PackageEncryptionOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PackageEncryptionOptions:
+def _deserialize_json(data: dict) -> PackageEncryptionOptions:
     out: PackageEncryptionOptions = {}  # type: ignore[typeddict-item]
     if data.get("KmsKeyIdentifier") is not None:
         out["kms_key_identifier"] = data["KmsKeyIdentifier"]

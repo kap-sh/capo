@@ -21,12 +21,12 @@ class KnowledgeBaseAssociationConfigurationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseAssociationConfigurationData) -> dict:
+def _serialize_json(value: KnowledgeBaseAssociationConfigurationData) -> dict:
     out: dict = {}
     if "content_tag_filter" in value:
         import capo_qconnect.types.tag_filter
 
-        out["contentTagFilter"] = capo_qconnect.types.tag_filter.serialize_json(
+        out["contentTagFilter"] = capo_qconnect.types.tag_filter._serialize_json(
             value["content_tag_filter"]
         )
     if "max_results" in value:
@@ -38,12 +38,12 @@ def serialize_json(value: KnowledgeBaseAssociationConfigurationData) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KnowledgeBaseAssociationConfigurationData:
+def _deserialize_json(data: dict) -> KnowledgeBaseAssociationConfigurationData:
     out: KnowledgeBaseAssociationConfigurationData = {}  # type: ignore[typeddict-item]
     if data.get("contentTagFilter") is not None:
         import capo_qconnect.types.tag_filter
 
-        out["content_tag_filter"] = capo_qconnect.types.tag_filter.deserialize_json(
+        out["content_tag_filter"] = capo_qconnect.types.tag_filter._deserialize_json(
             data["contentTagFilter"]
         )
     if data.get("maxResults") is not None:

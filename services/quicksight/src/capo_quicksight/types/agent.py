@@ -63,19 +63,19 @@ class Agent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Agent:
+def _deserialize_json(data: dict) -> Agent:
     out: Agent = {}  # type: ignore[typeddict-item]
     if data.get("Spaces") is not None:
         import capo_quicksight.types.agent_spaces_list
 
-        out["spaces"] = capo_quicksight.types.agent_spaces_list.deserialize_json(
+        out["spaces"] = capo_quicksight.types.agent_spaces_list._deserialize_json(
             data["Spaces"]
         )
     if data.get("ActionConnectors") is not None:
         import capo_quicksight.types.agent_action_connectors_list
 
         out["action_connectors"] = (
-            capo_quicksight.types.agent_action_connectors_list.deserialize_json(
+            capo_quicksight.types.agent_action_connectors_list._deserialize_json(
                 data["ActionConnectors"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> Agent:
         import capo_quicksight.types.starter_prompt_list
 
         out["starter_prompts"] = (
-            capo_quicksight.types.starter_prompt_list.deserialize_json(
+            capo_quicksight.types.starter_prompt_list._deserialize_json(
                 data["StarterPrompts"]
             )
         )
@@ -108,8 +108,10 @@ def deserialize_json(data: dict) -> Agent:
     if data.get("AgentLifecycle") is not None:
         import capo_quicksight.types.agent_lifecycle
 
-        out["agent_lifecycle"] = capo_quicksight.types.agent_lifecycle.deserialize_json(
-            data["AgentLifecycle"]
+        out["agent_lifecycle"] = (
+            capo_quicksight.types.agent_lifecycle._deserialize_json(
+                data["AgentLifecycle"]
+            )
         )
     else:
         import typing
@@ -120,7 +122,7 @@ def deserialize_json(data: dict) -> Agent:
     if data.get("AgentStatus") is not None:
         import capo_quicksight.types.agent_status
 
-        out["agent_status"] = capo_quicksight.types.agent_status.deserialize_json(
+        out["agent_status"] = capo_quicksight.types.agent_status._deserialize_json(
             data["AgentStatus"]
         )
     else:
@@ -132,7 +134,7 @@ def deserialize_json(data: dict) -> Agent:
     if data.get("CreatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -147,7 +149,7 @@ def deserialize_json(data: dict) -> Agent:
         import capo_quicksight.types.custom_prompt_interface
 
         out["custom_prompt_interface"] = (
-            capo_quicksight.types.custom_prompt_interface.deserialize_json(
+            capo_quicksight.types.custom_prompt_interface._deserialize_json(
                 data["CustomPromptInterface"]
             )
         )
@@ -156,7 +158,7 @@ def deserialize_json(data: dict) -> Agent:
     if data.get("UpdatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["updated_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:
@@ -166,7 +168,7 @@ def deserialize_json(data: dict) -> Agent:
     return out
 
 
-def redact_sensitive(value: Agent) -> dict[str, Any]:
+def _redact_sensitive(value: Agent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "starter_prompts" in value:
         out["starter_prompts"] = "*** Sensitive Data Redacted ***"
@@ -176,7 +178,7 @@ def redact_sensitive(value: Agent) -> dict[str, Any]:
         import capo_quicksight.types.custom_prompt_interface
 
         out["custom_prompt_interface"] = (
-            capo_quicksight.types.custom_prompt_interface.redact_sensitive(
+            capo_quicksight.types.custom_prompt_interface._redact_sensitive(
                 value["custom_prompt_interface"]
             )
         )

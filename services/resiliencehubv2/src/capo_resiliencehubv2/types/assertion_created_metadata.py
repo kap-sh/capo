@@ -11,7 +11,7 @@ class AssertionCreatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssertionCreatedMetadata:
+def _deserialize_json(data: dict) -> AssertionCreatedMetadata:
     out: AssertionCreatedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("assertionId") is not None:
         out["assertion_id"] = data["assertionId"]

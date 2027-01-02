@@ -43,7 +43,7 @@ class RouterNetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouterNetworkInterface:
+def _deserialize_json(data: dict) -> RouterNetworkInterface:
     out: RouterNetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> RouterNetworkInterface:
         import capo_mediaconnect.types.router_network_interface_state
 
         out["state"] = (
-            capo_mediaconnect.types.router_network_interface_state.deserialize_json(
+            capo_mediaconnect.types.router_network_interface_state._deserialize_json(
                 data["state"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> RouterNetworkInterface:
         import capo_mediaconnect.types.router_network_interface_type
 
         out["network_interface_type"] = (
-            capo_mediaconnect.types.router_network_interface_type.deserialize_json(
+            capo_mediaconnect.types.router_network_interface_type._deserialize_json(
                 data["networkInterfaceType"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> RouterNetworkInterface:
         import capo_mediaconnect.types.router_network_interface_configuration
 
         out["configuration"] = (
-            capo_mediaconnect.types.router_network_interface_configuration.deserialize_json(
+            capo_mediaconnect.types.router_network_interface_configuration._deserialize_json(
                 data["configuration"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> RouterNetworkInterface:
     if data.get("tags") is not None:
         import capo_mediaconnect.types.__map_of_string
 
-        out["tags"] = capo_mediaconnect.types.__map_of_string.deserialize_json(
+        out["tags"] = capo_mediaconnect.types.__map_of_string._deserialize_json(
             data["tags"]
         )
     else:

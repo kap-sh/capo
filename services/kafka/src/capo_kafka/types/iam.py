@@ -14,14 +14,14 @@ class Iam(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Iam) -> dict:
+def _serialize_json(value: Iam) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> Iam:
+def _deserialize_json(data: dict) -> Iam:
     out: Iam = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

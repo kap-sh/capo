@@ -20,7 +20,7 @@ class PutObjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutObjectResponse:
+def _deserialize_json(data: dict) -> PutObjectResponse:
     out: PutObjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContentSHA256") is not None:
         out["content_sha256"] = data["ContentSHA256"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> PutObjectResponse:
         import capo_mediastore_data.types.storage_class
 
         out["storage_class"] = (
-            capo_mediastore_data.types.storage_class.deserialize_json(
+            capo_mediastore_data.types.storage_class._deserialize_json(
                 data["StorageClass"]
             )
         )

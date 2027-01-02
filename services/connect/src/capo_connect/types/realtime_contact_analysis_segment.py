@@ -58,12 +58,12 @@ RealtimeContactAnalysisSegment: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
+def _deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
     if data.get("Transcript") is not None:
         import capo_connect.types.real_time_contact_analysis_segment_transcript
 
         return {
-            "Transcript": capo_connect.types.real_time_contact_analysis_segment_transcript.deserialize_json(
+            "Transcript": capo_connect.types.real_time_contact_analysis_segment_transcript._deserialize_json(
                 data["Transcript"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
         import capo_connect.types.real_time_contact_analysis_segment_categories
 
         return {
-            "Categories": capo_connect.types.real_time_contact_analysis_segment_categories.deserialize_json(
+            "Categories": capo_connect.types.real_time_contact_analysis_segment_categories._deserialize_json(
                 data["Categories"]
             )
         }
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
         import capo_connect.types.real_time_contact_analysis_segment_issues
 
         return {
-            "Issues": capo_connect.types.real_time_contact_analysis_segment_issues.deserialize_json(
+            "Issues": capo_connect.types.real_time_contact_analysis_segment_issues._deserialize_json(
                 data["Issues"]
             )
         }
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
         import capo_connect.types.real_time_contact_analysis_segment_event
 
         return {
-            "Event": capo_connect.types.real_time_contact_analysis_segment_event.deserialize_json(
+            "Event": capo_connect.types.real_time_contact_analysis_segment_event._deserialize_json(
                 data["Event"]
             )
         }
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
         import capo_connect.types.real_time_contact_analysis_segment_attachments
 
         return {
-            "Attachments": capo_connect.types.real_time_contact_analysis_segment_attachments.deserialize_json(
+            "Attachments": capo_connect.types.real_time_contact_analysis_segment_attachments._deserialize_json(
                 data["Attachments"]
             )
         }
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
         import capo_connect.types.real_time_contact_analysis_segment_post_contact_summary
 
         return {
-            "PostContactSummary": capo_connect.types.real_time_contact_analysis_segment_post_contact_summary.deserialize_json(
+            "PostContactSummary": capo_connect.types.real_time_contact_analysis_segment_post_contact_summary._deserialize_json(
                 data["PostContactSummary"]
             )
         }
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
         import capo_connect.types.real_time_contact_analysis_segment_extracted_information
 
         return {
-            "ExtractedInformation": capo_connect.types.real_time_contact_analysis_segment_extracted_information.deserialize_json(
+            "ExtractedInformation": capo_connect.types.real_time_contact_analysis_segment_extracted_information._deserialize_json(
                 data["ExtractedInformation"]
             )
         }

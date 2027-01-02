@@ -47,21 +47,21 @@ class Observation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Observation:
+def _deserialize_json(data: dict) -> Observation:
     out: Observation = {}  # type: ignore[typeddict-item]
     if data.get("traceId") is not None:
         out["trace_id"] = data["traceId"]
     if data.get("type") is not None:
         import capo_bedrock_agent_runtime.types.type
 
-        out["type"] = capo_bedrock_agent_runtime.types.type.deserialize_json(
+        out["type"] = capo_bedrock_agent_runtime.types.type._deserialize_json(
             data["type"]
         )
     if data.get("actionGroupInvocationOutput") is not None:
         import capo_bedrock_agent_runtime.types.action_group_invocation_output
 
         out["action_group_invocation_output"] = (
-            capo_bedrock_agent_runtime.types.action_group_invocation_output.deserialize_json(
+            capo_bedrock_agent_runtime.types.action_group_invocation_output._deserialize_json(
                 data["actionGroupInvocationOutput"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> Observation:
         import capo_bedrock_agent_runtime.types.agent_collaborator_invocation_output
 
         out["agent_collaborator_invocation_output"] = (
-            capo_bedrock_agent_runtime.types.agent_collaborator_invocation_output.deserialize_json(
+            capo_bedrock_agent_runtime.types.agent_collaborator_invocation_output._deserialize_json(
                 data["agentCollaboratorInvocationOutput"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> Observation:
         import capo_bedrock_agent_runtime.types.knowledge_base_lookup_output
 
         out["knowledge_base_lookup_output"] = (
-            capo_bedrock_agent_runtime.types.knowledge_base_lookup_output.deserialize_json(
+            capo_bedrock_agent_runtime.types.knowledge_base_lookup_output._deserialize_json(
                 data["knowledgeBaseLookupOutput"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> Observation:
         import capo_bedrock_agent_runtime.types.final_response
 
         out["final_response"] = (
-            capo_bedrock_agent_runtime.types.final_response.deserialize_json(
+            capo_bedrock_agent_runtime.types.final_response._deserialize_json(
                 data["finalResponse"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> Observation:
         import capo_bedrock_agent_runtime.types.reprompt_response
 
         out["reprompt_response"] = (
-            capo_bedrock_agent_runtime.types.reprompt_response.deserialize_json(
+            capo_bedrock_agent_runtime.types.reprompt_response._deserialize_json(
                 data["repromptResponse"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> Observation:
         import capo_bedrock_agent_runtime.types.code_interpreter_invocation_output
 
         out["code_interpreter_invocation_output"] = (
-            capo_bedrock_agent_runtime.types.code_interpreter_invocation_output.deserialize_json(
+            capo_bedrock_agent_runtime.types.code_interpreter_invocation_output._deserialize_json(
                 data["codeInterpreterInvocationOutput"]
             )
         )

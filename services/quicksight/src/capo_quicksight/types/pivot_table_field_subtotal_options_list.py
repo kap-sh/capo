@@ -11,20 +11,20 @@ PivotTableFieldSubtotalOptionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableFieldSubtotalOptionsList) -> list:
+def _serialize_json(value: PivotTableFieldSubtotalOptionsList) -> list:
     import capo_quicksight.types.pivot_table_field_subtotal_options
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.pivot_table_field_subtotal_options.serialize_json(
+            capo_quicksight.types.pivot_table_field_subtotal_options._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> PivotTableFieldSubtotalOptionsList:
+def _deserialize_json(data: list) -> PivotTableFieldSubtotalOptionsList:
     import capo_quicksight.types.pivot_table_field_subtotal_options
 
     out: PivotTableFieldSubtotalOptionsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> PivotTableFieldSubtotalOptionsList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.pivot_table_field_subtotal_options.deserialize_json(
+            capo_quicksight.types.pivot_table_field_subtotal_options._deserialize_json(
                 item
             )
         )

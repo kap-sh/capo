@@ -33,7 +33,7 @@ class ChatResponseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChatResponseConfiguration:
+def _deserialize_json(data: dict) -> ChatResponseConfiguration:
     out: ChatResponseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("chatResponseConfigurationId") is not None:
         out["chat_response_configuration_id"] = data["chatResponseConfigurationId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ChatResponseConfiguration:
         import capo_qbusiness.types.chat_response_configuration_status
 
         out["status"] = (
-            capo_qbusiness.types.chat_response_configuration_status.deserialize_json(
+            capo_qbusiness.types.chat_response_configuration_status._deserialize_json(
                 data["status"]
             )
         )
@@ -67,13 +67,13 @@ def deserialize_json(data: dict) -> ChatResponseConfiguration:
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

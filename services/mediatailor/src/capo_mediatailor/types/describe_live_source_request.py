@@ -16,6 +16,6 @@ class DescribeLiveSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeLiveSourceRequest) -> dict:
+def _serialize_json(value: DescribeLiveSourceRequest) -> dict:
     out: dict = {}
     return out

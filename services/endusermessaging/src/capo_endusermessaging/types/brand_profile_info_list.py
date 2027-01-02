@@ -11,7 +11,7 @@ BrandProfileInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BrandProfileInfoList:
+def _deserialize_json(data: list) -> BrandProfileInfoList:
     import capo_endusermessaging.types.brand_profile_info
 
     out: BrandProfileInfoList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BrandProfileInfoList:
         if item is None:
             continue
         out.append(
-            capo_endusermessaging.types.brand_profile_info.deserialize_json(item)
+            capo_endusermessaging.types.brand_profile_info._deserialize_json(item)
         )
     return out

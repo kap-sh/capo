@@ -20,16 +20,16 @@ class Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Configuration:
+def _deserialize_json(data: dict) -> Configuration:
     out: Configuration = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
         import capo_appconfig.types.blob
 
-        out["content"] = capo_appconfig.types.blob.deserialize_json(data["Content"])
+        out["content"] = capo_appconfig.types.blob._deserialize_json(data["Content"])
     return out
 
 
-def redact_sensitive(value: Configuration) -> dict[str, Any]:
+def _redact_sensitive(value: Configuration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

@@ -21,7 +21,7 @@ class MotionImageInsertionFramerate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MotionImageInsertionFramerate) -> dict:
+def _serialize_json(value: MotionImageInsertionFramerate) -> dict:
     out: dict = {}
     if "framerate_denominator" in value:
         out["framerateDenominator"] = value["framerate_denominator"]
@@ -30,7 +30,7 @@ def serialize_json(value: MotionImageInsertionFramerate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MotionImageInsertionFramerate:
+def _deserialize_json(data: dict) -> MotionImageInsertionFramerate:
     out: MotionImageInsertionFramerate = {}  # type: ignore[typeddict-item]
     if data.get("framerateDenominator") is not None:
         out["framerate_denominator"] = data["framerateDenominator"]

@@ -11,12 +11,12 @@ ExperimentStopConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExperimentStopConditionList:
+def _deserialize_json(data: list) -> ExperimentStopConditionList:
     import capo_fis.types.experiment_stop_condition
 
     out: ExperimentStopConditionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fis.types.experiment_stop_condition.deserialize_json(item))
+        out.append(capo_fis.types.experiment_stop_condition._deserialize_json(item))
     return out

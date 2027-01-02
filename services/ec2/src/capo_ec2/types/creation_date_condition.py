@@ -18,7 +18,7 @@ class CreationDateCondition(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreationDateCondition:
+def _deserialize_ec2_query(el: Element) -> CreationDateCondition:
     out: CreationDateCondition = {}  # type: ignore[typeddict-item]
     child_maximum_days_since_created = el.find("maximumDaysSinceCreated")
     if child_maximum_days_since_created is not None:

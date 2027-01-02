@@ -8,6 +8,6 @@ class DisassociateWhatsAppBusinessAccountOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateWhatsAppBusinessAccountOutput:
+def _deserialize_json(data: dict) -> DisassociateWhatsAppBusinessAccountOutput:
     out: DisassociateWhatsAppBusinessAccountOutput = {}  # type: ignore[typeddict-item]
     return out

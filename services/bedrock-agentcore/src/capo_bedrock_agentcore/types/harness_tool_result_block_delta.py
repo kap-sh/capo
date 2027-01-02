@@ -28,7 +28,7 @@ HarnessToolResultBlockDelta: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessToolResultBlockDelta:
+def _deserialize_json(data: dict) -> HarnessToolResultBlockDelta:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("json") is not None:
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> HarnessToolResultBlockDelta:
         )
 
 
-def redact_sensitive(value: HarnessToolResultBlockDelta) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessToolResultBlockDelta) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

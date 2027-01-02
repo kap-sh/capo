@@ -25,7 +25,7 @@ class RecommendationAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationAction:
+def _deserialize_json(data: dict) -> RecommendationAction:
     out: RecommendationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> RecommendationAction:
         import capo_sesv2.types.recommendation_action_type
 
         out["action_type"] = (
-            capo_sesv2.types.recommendation_action_type.deserialize_json(
+            capo_sesv2.types.recommendation_action_type._deserialize_json(
                 data["ActionType"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> RecommendationAction:
     if data.get("Status") is not None:
         import capo_sesv2.types.recommendation_action_status
 
-        out["status"] = capo_sesv2.types.recommendation_action_status.deserialize_json(
+        out["status"] = capo_sesv2.types.recommendation_action_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> RecommendationAction:
         import capo_sesv2.types.recommendation_action_reversibility
 
         out["reversibility"] = (
-            capo_sesv2.types.recommendation_action_reversibility.deserialize_json(
+            capo_sesv2.types.recommendation_action_reversibility._deserialize_json(
                 data["Reversibility"]
             )
         )

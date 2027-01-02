@@ -19,7 +19,7 @@ class DescribeMetadataModelAssessmentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMetadataModelAssessmentsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMetadataModelAssessmentsResponse:
     out: DescribeMetadataModelAssessmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMetadataModelAssessmentsResp
         import capo_database_migration_service.types.schema_conversion_request_list
 
         out["requests"] = (
-            capo_database_migration_service.types.schema_conversion_request_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.schema_conversion_request_list._deserialize_aws_json_1_1(
                 data["Requests"]
             )
         )

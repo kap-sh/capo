@@ -55,7 +55,7 @@ class SamplingRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingRule) -> dict:
+def _serialize_json(value: SamplingRule) -> dict:
     out: dict = {}
     if "rule_name" in value:
         out["RuleName"] = value["rule_name"]
@@ -82,19 +82,19 @@ def serialize_json(value: SamplingRule) -> dict:
     if "attributes" in value:
         import capo_xray.types.attribute_map
 
-        out["Attributes"] = capo_xray.types.attribute_map.serialize_json(
+        out["Attributes"] = capo_xray.types.attribute_map._serialize_json(
             value["attributes"]
         )
     if "sampling_rate_boost" in value:
         import capo_xray.types.sampling_rate_boost
 
-        out["SamplingRateBoost"] = capo_xray.types.sampling_rate_boost.serialize_json(
+        out["SamplingRateBoost"] = capo_xray.types.sampling_rate_boost._serialize_json(
             value["sampling_rate_boost"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SamplingRule:
+def _deserialize_json(data: dict) -> SamplingRule:
     out: SamplingRule = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]
@@ -143,14 +143,14 @@ def deserialize_json(data: dict) -> SamplingRule:
     if data.get("Attributes") is not None:
         import capo_xray.types.attribute_map
 
-        out["attributes"] = capo_xray.types.attribute_map.deserialize_json(
+        out["attributes"] = capo_xray.types.attribute_map._deserialize_json(
             data["Attributes"]
         )
     if data.get("SamplingRateBoost") is not None:
         import capo_xray.types.sampling_rate_boost
 
         out["sampling_rate_boost"] = (
-            capo_xray.types.sampling_rate_boost.deserialize_json(
+            capo_xray.types.sampling_rate_boost._deserialize_json(
                 data["SamplingRateBoost"]
             )
         )

@@ -17,12 +17,12 @@ class PutConnectInstanceIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConnectInstanceIntegrationRequest) -> dict:
+def _serialize_json(value: PutConnectInstanceIntegrationRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.integration_config
 
     out["integrationConfig"] = (
-        capo_connectcampaignsv2.types.integration_config.serialize_json(
+        capo_connectcampaignsv2.types.integration_config._serialize_json(
             value["integration_config"]
         )
     )

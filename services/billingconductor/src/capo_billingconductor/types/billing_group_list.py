@@ -11,7 +11,7 @@ BillingGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BillingGroupList:
+def _deserialize_json(data: list) -> BillingGroupList:
     import capo_billingconductor.types.billing_group_list_element
 
     out: BillingGroupList = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> BillingGroupList:
         if item is None:
             continue
         out.append(
-            capo_billingconductor.types.billing_group_list_element.deserialize_json(
+            capo_billingconductor.types.billing_group_list_element._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: BillingGroupList) -> list[Any]:
+def _redact_sensitive(value: BillingGroupList) -> list[Any]:
     import capo_billingconductor.types.billing_group_list_element
 
     return [
-        capo_billingconductor.types.billing_group_list_element.redact_sensitive(item)
+        capo_billingconductor.types.billing_group_list_element._redact_sensitive(item)
         for item in value
     ]

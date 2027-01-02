@@ -14,7 +14,7 @@ class InvokeBlueprintOptimizationAsyncResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokeBlueprintOptimizationAsyncResponse:
+def _deserialize_json(data: dict) -> InvokeBlueprintOptimizationAsyncResponse:
     out: InvokeBlueprintOptimizationAsyncResponse = {}  # type: ignore[typeddict-item]
     if data.get("invocationArn") is not None:
         out["invocation_arn"] = data["invocationArn"]

@@ -11,18 +11,18 @@ EnvironmentRepositorySources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentRepositorySources) -> list:
+def _serialize_json(value: EnvironmentRepositorySources) -> list:
     import capo_continuum.types.environment_repository_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_continuum.types.environment_repository_source.serialize_json(item)
+            capo_continuum.types.environment_repository_source._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> EnvironmentRepositorySources:
+def _deserialize_json(data: list) -> EnvironmentRepositorySources:
     import capo_continuum.types.environment_repository_source
 
     out: EnvironmentRepositorySources = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> EnvironmentRepositorySources:
         if item is None:
             continue
         out.append(
-            capo_continuum.types.environment_repository_source.deserialize_json(item)
+            capo_continuum.types.environment_repository_source._deserialize_json(item)
         )
     return out

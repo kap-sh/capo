@@ -22,12 +22,12 @@ class KubernetesWorkload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesWorkload:
+def _deserialize_json(data: dict) -> KubernetesWorkload:
     out: KubernetesWorkload = {}  # type: ignore[typeddict-item]
     if data.get("containerUids") is not None:
         import capo_guardduty.types.container_uids
 
-        out["container_uids"] = capo_guardduty.types.container_uids.deserialize_json(
+        out["container_uids"] = capo_guardduty.types.container_uids._deserialize_json(
             data["containerUids"]
         )
     if data.get("namespace") is not None:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> KubernetesWorkload:
         import capo_guardduty.types.kubernetes_resources_types
 
         out["kubernetes_resources_types"] = (
-            capo_guardduty.types.kubernetes_resources_types.deserialize_json(
+            capo_guardduty.types.kubernetes_resources_types._deserialize_json(
                 data["type"]
             )
         )

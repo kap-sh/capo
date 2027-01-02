@@ -18,12 +18,12 @@ class DescribeFileCachesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFileCachesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFileCachesRequest) -> dict:
     out: dict = {}
     if "file_cache_ids" in value:
         import capo_fsx.types.file_cache_ids
 
-        out["FileCacheIds"] = capo_fsx.types.file_cache_ids.serialize_aws_json_1_1(
+        out["FileCacheIds"] = capo_fsx.types.file_cache_ids._serialize_aws_json_1_1(
             value["file_cache_ids"]
         )
     if "max_results" in value:

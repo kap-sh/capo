@@ -23,7 +23,7 @@ class ListReviewTemplateAnswersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListReviewTemplateAnswersOutput:
+def _deserialize_json(data: dict) -> ListReviewTemplateAnswersOutput:
     out: ListReviewTemplateAnswersOutput = {}  # type: ignore[typeddict-item]
     if data.get("TemplateArn") is not None:
         out["template_arn"] = data["TemplateArn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ListReviewTemplateAnswersOutput:
         import capo_wellarchitected.types.review_template_answer_summaries
 
         out["answer_summaries"] = (
-            capo_wellarchitected.types.review_template_answer_summaries.deserialize_json(
+            capo_wellarchitected.types.review_template_answer_summaries._deserialize_json(
                 data["AnswerSummaries"]
             )
         )

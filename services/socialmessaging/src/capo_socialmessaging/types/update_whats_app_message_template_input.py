@@ -49,7 +49,7 @@ class UpdateWhatsAppMessageTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWhatsAppMessageTemplateInput) -> dict:
+def _serialize_json(value: UpdateWhatsAppMessageTemplateInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "meta_template_id" in value:
@@ -66,7 +66,7 @@ def serialize_json(value: UpdateWhatsAppMessageTemplateInput) -> dict:
         import capo_socialmessaging.types.meta_template_components
 
         out["templateComponents"] = (
-            capo_socialmessaging.types.meta_template_components.serialize_json(
+            capo_socialmessaging.types.meta_template_components._serialize_json(
                 value["template_components"]
             )
         )

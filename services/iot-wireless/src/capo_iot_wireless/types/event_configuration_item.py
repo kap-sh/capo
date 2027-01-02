@@ -28,7 +28,7 @@ class EventConfigurationItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventConfigurationItem:
+def _deserialize_json(data: dict) -> EventConfigurationItem:
     out: EventConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> EventConfigurationItem:
         import capo_iot_wireless.types.identifier_type
 
         out["identifier_type"] = (
-            capo_iot_wireless.types.identifier_type.deserialize_json(
+            capo_iot_wireless.types.identifier_type._deserialize_json(
                 data["IdentifierType"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> EventConfigurationItem:
         import capo_iot_wireless.types.event_notification_partner_type
 
         out["partner_type"] = (
-            capo_iot_wireless.types.event_notification_partner_type.deserialize_json(
+            capo_iot_wireless.types.event_notification_partner_type._deserialize_json(
                 data["PartnerType"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> EventConfigurationItem:
         import capo_iot_wireless.types.event_notification_item_configurations
 
         out["events"] = (
-            capo_iot_wireless.types.event_notification_item_configurations.deserialize_json(
+            capo_iot_wireless.types.event_notification_item_configurations._deserialize_json(
                 data["Events"]
             )
         )

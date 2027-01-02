@@ -14,5 +14,5 @@ SignalAttackerGains: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SignalAttackerGains:
+def _deserialize_json(data: str) -> SignalAttackerGains:
     return cast(SignalAttackerGains, data)

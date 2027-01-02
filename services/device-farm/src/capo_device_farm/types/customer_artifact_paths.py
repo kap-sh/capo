@@ -22,19 +22,19 @@ class CustomerArtifactPaths(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomerArtifactPaths) -> dict:
+def _serialize_aws_json_1_1(value: CustomerArtifactPaths) -> dict:
     out: dict = {}
     if "ios_paths" in value:
         import capo_device_farm.types.ios_paths
 
-        out["iosPaths"] = capo_device_farm.types.ios_paths.serialize_aws_json_1_1(
+        out["iosPaths"] = capo_device_farm.types.ios_paths._serialize_aws_json_1_1(
             value["ios_paths"]
         )
     if "android_paths" in value:
         import capo_device_farm.types.android_paths
 
         out["androidPaths"] = (
-            capo_device_farm.types.android_paths.serialize_aws_json_1_1(
+            capo_device_farm.types.android_paths._serialize_aws_json_1_1(
                 value["android_paths"]
             )
         )
@@ -42,26 +42,26 @@ def serialize_aws_json_1_1(value: CustomerArtifactPaths) -> dict:
         import capo_device_farm.types.device_host_paths
 
         out["deviceHostPaths"] = (
-            capo_device_farm.types.device_host_paths.serialize_aws_json_1_1(
+            capo_device_farm.types.device_host_paths._serialize_aws_json_1_1(
                 value["device_host_paths"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomerArtifactPaths:
+def _deserialize_aws_json_1_1(data: dict) -> CustomerArtifactPaths:
     out: CustomerArtifactPaths = {}  # type: ignore[typeddict-item]
     if data.get("iosPaths") is not None:
         import capo_device_farm.types.ios_paths
 
-        out["ios_paths"] = capo_device_farm.types.ios_paths.deserialize_aws_json_1_1(
+        out["ios_paths"] = capo_device_farm.types.ios_paths._deserialize_aws_json_1_1(
             data["iosPaths"]
         )
     if data.get("androidPaths") is not None:
         import capo_device_farm.types.android_paths
 
         out["android_paths"] = (
-            capo_device_farm.types.android_paths.deserialize_aws_json_1_1(
+            capo_device_farm.types.android_paths._deserialize_aws_json_1_1(
                 data["androidPaths"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomerArtifactPaths:
         import capo_device_farm.types.device_host_paths
 
         out["device_host_paths"] = (
-            capo_device_farm.types.device_host_paths.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_host_paths._deserialize_aws_json_1_1(
                 data["deviceHostPaths"]
             )
         )

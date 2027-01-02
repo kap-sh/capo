@@ -21,7 +21,7 @@ class DescribeReplicationInstanceTaskLogsMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReplicationInstanceTaskLogsMessage) -> dict:
+def _serialize_aws_json_1_1(value: DescribeReplicationInstanceTaskLogsMessage) -> dict:
     out: dict = {}
     out["ReplicationInstanceArn"] = value["replication_instance_arn"]
     if "max_records" in value:

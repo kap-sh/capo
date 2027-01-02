@@ -34,14 +34,14 @@ class UpdateSpaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSpaceRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateSpaceRequest) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     if "memory_strategies" in value:
         import capo_opensearchmemory.types.memory_strategy_list
 
         out["memoryStrategies"] = (
-            capo_opensearchmemory.types.memory_strategy_list.serialize_aws_json_1_0(
+            capo_opensearchmemory.types.memory_strategy_list._serialize_aws_json_1_0(
                 value["memory_strategies"]
             )
         )
@@ -54,13 +54,13 @@ def serialize_aws_json_1_0(value: UpdateSpaceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateSpaceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSpaceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "memory_strategies" in value:
         import capo_opensearchmemory.types.memory_strategy_list
 
         out["memory_strategies"] = (
-            capo_opensearchmemory.types.memory_strategy_list.redact_sensitive(
+            capo_opensearchmemory.types.memory_strategy_list._redact_sensitive(
                 value["memory_strategies"]
             )
         )

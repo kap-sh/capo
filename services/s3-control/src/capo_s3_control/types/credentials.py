@@ -27,7 +27,7 @@ class Credentials(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Credentials:
+def _deserialize_xml(el: Element) -> Credentials:
     out: Credentials = {}  # type: ignore[typeddict-item]
     child_access_key_id = el.find("AccessKeyId")
     if child_access_key_id is not None:
@@ -42,7 +42,7 @@ def deserialize_xml(el: Element) -> Credentials:
     if child_expiration is not None:
         import capo_s3_control.types.expiration
 
-        out["expiration"] = capo_s3_control.types.expiration.deserialize_xml(
+        out["expiration"] = capo_s3_control.types.expiration._deserialize_xml(
             child_expiration
         )
     return out

@@ -19,13 +19,13 @@ class CreateCustomActionTypeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateCustomActionTypeOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateCustomActionTypeOutput:
     out: CreateCustomActionTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("actionType") is not None:
         import capo_codepipeline.types.action_type
 
         out["action_type"] = (
-            capo_codepipeline.types.action_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_type._deserialize_aws_json_1_1(
                 data["actionType"]
             )
         )
@@ -34,19 +34,19 @@ def deserialize_aws_json_1_1(data: dict) -> CreateCustomActionTypeOutput:
     if data.get("tags") is not None:
         import capo_codepipeline.types.tag_list
 
-        out["tags"] = capo_codepipeline.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_codepipeline.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateCustomActionTypeOutput:
+def _deserialize_cbor(data: dict) -> CreateCustomActionTypeOutput:
     out: CreateCustomActionTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("actionType") is not None:
         import capo_codepipeline.types.action_type
 
-        out["action_type"] = capo_codepipeline.types.action_type.deserialize_cbor(
+        out["action_type"] = capo_codepipeline.types.action_type._deserialize_cbor(
             data["actionType"]
         )
     else:
@@ -54,5 +54,5 @@ def deserialize_cbor(data: dict) -> CreateCustomActionTypeOutput:
     if data.get("tags") is not None:
         import capo_codepipeline.types.tag_list
 
-        out["tags"] = capo_codepipeline.types.tag_list.deserialize_cbor(data["tags"])
+        out["tags"] = capo_codepipeline.types.tag_list._deserialize_cbor(data["tags"])
     return out

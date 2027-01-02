@@ -17,7 +17,7 @@ class AssociateResourceSharePermissionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateResourceSharePermissionResponse:
+def _deserialize_json(data: dict) -> AssociateResourceSharePermissionResponse:
     out: AssociateResourceSharePermissionResponse = {}  # type: ignore[typeddict-item]
     if data.get("returnValue") is not None:
         out["return_value"] = data["returnValue"]

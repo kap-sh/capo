@@ -57,19 +57,19 @@ class FieldToMatch(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FieldToMatch) -> dict:
+def _serialize_aws_json_1_1(value: FieldToMatch) -> dict:
     out: dict = {}
     if "single_header" in value:
         import capo_wafv2.types.single_header
 
-        out["SingleHeader"] = capo_wafv2.types.single_header.serialize_aws_json_1_1(
+        out["SingleHeader"] = capo_wafv2.types.single_header._serialize_aws_json_1_1(
             value["single_header"]
         )
     if "single_query_argument" in value:
         import capo_wafv2.types.single_query_argument
 
         out["SingleQueryArgument"] = (
-            capo_wafv2.types.single_query_argument.serialize_aws_json_1_1(
+            capo_wafv2.types.single_query_argument._serialize_aws_json_1_1(
                 value["single_query_argument"]
             )
         )
@@ -77,88 +77,92 @@ def serialize_aws_json_1_1(value: FieldToMatch) -> dict:
         import capo_wafv2.types.all_query_arguments
 
         out["AllQueryArguments"] = (
-            capo_wafv2.types.all_query_arguments.serialize_aws_json_1_1(
+            capo_wafv2.types.all_query_arguments._serialize_aws_json_1_1(
                 value["all_query_arguments"]
             )
         )
     if "uri_path" in value:
         import capo_wafv2.types.uri_path
 
-        out["UriPath"] = capo_wafv2.types.uri_path.serialize_aws_json_1_1(
+        out["UriPath"] = capo_wafv2.types.uri_path._serialize_aws_json_1_1(
             value["uri_path"]
         )
     if "query_string" in value:
         import capo_wafv2.types.query_string
 
-        out["QueryString"] = capo_wafv2.types.query_string.serialize_aws_json_1_1(
+        out["QueryString"] = capo_wafv2.types.query_string._serialize_aws_json_1_1(
             value["query_string"]
         )
     if "body" in value:
         import capo_wafv2.types.body
 
-        out["Body"] = capo_wafv2.types.body.serialize_aws_json_1_1(value["body"])
+        out["Body"] = capo_wafv2.types.body._serialize_aws_json_1_1(value["body"])
     if "method" in value:
         import capo_wafv2.types.method
 
-        out["Method"] = capo_wafv2.types.method.serialize_aws_json_1_1(value["method"])
+        out["Method"] = capo_wafv2.types.method._serialize_aws_json_1_1(value["method"])
     if "json_body" in value:
         import capo_wafv2.types.json_body
 
-        out["JsonBody"] = capo_wafv2.types.json_body.serialize_aws_json_1_1(
+        out["JsonBody"] = capo_wafv2.types.json_body._serialize_aws_json_1_1(
             value["json_body"]
         )
     if "headers" in value:
         import capo_wafv2.types.headers
 
-        out["Headers"] = capo_wafv2.types.headers.serialize_aws_json_1_1(
+        out["Headers"] = capo_wafv2.types.headers._serialize_aws_json_1_1(
             value["headers"]
         )
     if "cookies" in value:
         import capo_wafv2.types.cookies
 
-        out["Cookies"] = capo_wafv2.types.cookies.serialize_aws_json_1_1(
+        out["Cookies"] = capo_wafv2.types.cookies._serialize_aws_json_1_1(
             value["cookies"]
         )
     if "header_order" in value:
         import capo_wafv2.types.header_order
 
-        out["HeaderOrder"] = capo_wafv2.types.header_order.serialize_aws_json_1_1(
+        out["HeaderOrder"] = capo_wafv2.types.header_order._serialize_aws_json_1_1(
             value["header_order"]
         )
     if "ja3_fingerprint" in value:
         import capo_wafv2.types.ja3_fingerprint
 
-        out["JA3Fingerprint"] = capo_wafv2.types.ja3_fingerprint.serialize_aws_json_1_1(
-            value["ja3_fingerprint"]
+        out["JA3Fingerprint"] = (
+            capo_wafv2.types.ja3_fingerprint._serialize_aws_json_1_1(
+                value["ja3_fingerprint"]
+            )
         )
     if "ja4_fingerprint" in value:
         import capo_wafv2.types.ja4_fingerprint
 
-        out["JA4Fingerprint"] = capo_wafv2.types.ja4_fingerprint.serialize_aws_json_1_1(
-            value["ja4_fingerprint"]
+        out["JA4Fingerprint"] = (
+            capo_wafv2.types.ja4_fingerprint._serialize_aws_json_1_1(
+                value["ja4_fingerprint"]
+            )
         )
     if "uri_fragment" in value:
         import capo_wafv2.types.uri_fragment
 
-        out["UriFragment"] = capo_wafv2.types.uri_fragment.serialize_aws_json_1_1(
+        out["UriFragment"] = capo_wafv2.types.uri_fragment._serialize_aws_json_1_1(
             value["uri_fragment"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FieldToMatch:
+def _deserialize_aws_json_1_1(data: dict) -> FieldToMatch:
     out: FieldToMatch = {}  # type: ignore[typeddict-item]
     if data.get("SingleHeader") is not None:
         import capo_wafv2.types.single_header
 
-        out["single_header"] = capo_wafv2.types.single_header.deserialize_aws_json_1_1(
+        out["single_header"] = capo_wafv2.types.single_header._deserialize_aws_json_1_1(
             data["SingleHeader"]
         )
     if data.get("SingleQueryArgument") is not None:
         import capo_wafv2.types.single_query_argument
 
         out["single_query_argument"] = (
-            capo_wafv2.types.single_query_argument.deserialize_aws_json_1_1(
+            capo_wafv2.types.single_query_argument._deserialize_aws_json_1_1(
                 data["SingleQueryArgument"]
             )
         )
@@ -166,59 +170,61 @@ def deserialize_aws_json_1_1(data: dict) -> FieldToMatch:
         import capo_wafv2.types.all_query_arguments
 
         out["all_query_arguments"] = (
-            capo_wafv2.types.all_query_arguments.deserialize_aws_json_1_1(
+            capo_wafv2.types.all_query_arguments._deserialize_aws_json_1_1(
                 data["AllQueryArguments"]
             )
         )
     if data.get("UriPath") is not None:
         import capo_wafv2.types.uri_path
 
-        out["uri_path"] = capo_wafv2.types.uri_path.deserialize_aws_json_1_1(
+        out["uri_path"] = capo_wafv2.types.uri_path._deserialize_aws_json_1_1(
             data["UriPath"]
         )
     if data.get("QueryString") is not None:
         import capo_wafv2.types.query_string
 
-        out["query_string"] = capo_wafv2.types.query_string.deserialize_aws_json_1_1(
+        out["query_string"] = capo_wafv2.types.query_string._deserialize_aws_json_1_1(
             data["QueryString"]
         )
     if data.get("Body") is not None:
         import capo_wafv2.types.body
 
-        out["body"] = capo_wafv2.types.body.deserialize_aws_json_1_1(data["Body"])
+        out["body"] = capo_wafv2.types.body._deserialize_aws_json_1_1(data["Body"])
     if data.get("Method") is not None:
         import capo_wafv2.types.method
 
-        out["method"] = capo_wafv2.types.method.deserialize_aws_json_1_1(data["Method"])
+        out["method"] = capo_wafv2.types.method._deserialize_aws_json_1_1(
+            data["Method"]
+        )
     if data.get("JsonBody") is not None:
         import capo_wafv2.types.json_body
 
-        out["json_body"] = capo_wafv2.types.json_body.deserialize_aws_json_1_1(
+        out["json_body"] = capo_wafv2.types.json_body._deserialize_aws_json_1_1(
             data["JsonBody"]
         )
     if data.get("Headers") is not None:
         import capo_wafv2.types.headers
 
-        out["headers"] = capo_wafv2.types.headers.deserialize_aws_json_1_1(
+        out["headers"] = capo_wafv2.types.headers._deserialize_aws_json_1_1(
             data["Headers"]
         )
     if data.get("Cookies") is not None:
         import capo_wafv2.types.cookies
 
-        out["cookies"] = capo_wafv2.types.cookies.deserialize_aws_json_1_1(
+        out["cookies"] = capo_wafv2.types.cookies._deserialize_aws_json_1_1(
             data["Cookies"]
         )
     if data.get("HeaderOrder") is not None:
         import capo_wafv2.types.header_order
 
-        out["header_order"] = capo_wafv2.types.header_order.deserialize_aws_json_1_1(
+        out["header_order"] = capo_wafv2.types.header_order._deserialize_aws_json_1_1(
             data["HeaderOrder"]
         )
     if data.get("JA3Fingerprint") is not None:
         import capo_wafv2.types.ja3_fingerprint
 
         out["ja3_fingerprint"] = (
-            capo_wafv2.types.ja3_fingerprint.deserialize_aws_json_1_1(
+            capo_wafv2.types.ja3_fingerprint._deserialize_aws_json_1_1(
                 data["JA3Fingerprint"]
             )
         )
@@ -226,14 +232,14 @@ def deserialize_aws_json_1_1(data: dict) -> FieldToMatch:
         import capo_wafv2.types.ja4_fingerprint
 
         out["ja4_fingerprint"] = (
-            capo_wafv2.types.ja4_fingerprint.deserialize_aws_json_1_1(
+            capo_wafv2.types.ja4_fingerprint._deserialize_aws_json_1_1(
                 data["JA4Fingerprint"]
             )
         )
     if data.get("UriFragment") is not None:
         import capo_wafv2.types.uri_fragment
 
-        out["uri_fragment"] = capo_wafv2.types.uri_fragment.deserialize_aws_json_1_1(
+        out["uri_fragment"] = capo_wafv2.types.uri_fragment._deserialize_aws_json_1_1(
             data["UriFragment"]
         )
     return out

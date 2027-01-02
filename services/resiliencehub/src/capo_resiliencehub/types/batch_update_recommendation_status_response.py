@@ -20,7 +20,7 @@ class BatchUpdateRecommendationStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateRecommendationStatusResponse:
+def _deserialize_json(data: dict) -> BatchUpdateRecommendationStatusResponse:
     out: BatchUpdateRecommendationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:
         out["app_arn"] = data["appArn"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> BatchUpdateRecommendationStatusResponse:
         import capo_resiliencehub.types.batch_update_recommendation_status_successful_entries
 
         out["successful_entries"] = (
-            capo_resiliencehub.types.batch_update_recommendation_status_successful_entries.deserialize_json(
+            capo_resiliencehub.types.batch_update_recommendation_status_successful_entries._deserialize_json(
                 data["successfulEntries"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> BatchUpdateRecommendationStatusResponse:
         import capo_resiliencehub.types.batch_update_recommendation_status_failed_entries
 
         out["failed_entries"] = (
-            capo_resiliencehub.types.batch_update_recommendation_status_failed_entries.deserialize_json(
+            capo_resiliencehub.types.batch_update_recommendation_status_failed_entries._deserialize_json(
                 data["failedEntries"]
             )
         )

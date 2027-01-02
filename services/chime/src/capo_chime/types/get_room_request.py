@@ -16,6 +16,6 @@ class GetRoomRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRoomRequest) -> dict:
+def _serialize_json(value: GetRoomRequest) -> dict:
     out: dict = {}
     return out

@@ -29,24 +29,24 @@ class LegendOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LegendOptions) -> dict:
+def _serialize_json(value: LegendOptions) -> dict:
     out: dict = {}
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "title" in value:
         import capo_quicksight.types.label_options
 
-        out["Title"] = capo_quicksight.types.label_options.serialize_json(
+        out["Title"] = capo_quicksight.types.label_options._serialize_json(
             value["title"]
         )
     if "position" in value:
         import capo_quicksight.types.legend_position
 
-        out["Position"] = capo_quicksight.types.legend_position.serialize_json(
+        out["Position"] = capo_quicksight.types.legend_position._serialize_json(
             value["position"]
         )
     if "width" in value:
@@ -57,31 +57,31 @@ def serialize_json(value: LegendOptions) -> dict:
         import capo_quicksight.types.font_configuration
 
         out["ValueFontConfiguration"] = (
-            capo_quicksight.types.font_configuration.serialize_json(
+            capo_quicksight.types.font_configuration._serialize_json(
                 value["value_font_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LegendOptions:
+def _deserialize_json(data: dict) -> LegendOptions:
     out: LegendOptions = {}  # type: ignore[typeddict-item]
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("Title") is not None:
         import capo_quicksight.types.label_options
 
-        out["title"] = capo_quicksight.types.label_options.deserialize_json(
+        out["title"] = capo_quicksight.types.label_options._deserialize_json(
             data["Title"]
         )
     if data.get("Position") is not None:
         import capo_quicksight.types.legend_position
 
-        out["position"] = capo_quicksight.types.legend_position.deserialize_json(
+        out["position"] = capo_quicksight.types.legend_position._deserialize_json(
             data["Position"]
         )
     if data.get("Width") is not None:
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> LegendOptions:
         import capo_quicksight.types.font_configuration
 
         out["value_font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["ValueFontConfiguration"]
             )
         )

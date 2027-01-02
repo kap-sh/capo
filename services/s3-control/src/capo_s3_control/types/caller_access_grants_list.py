@@ -13,23 +13,27 @@ CallerAccessGrantsList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CallerAccessGrantsList:
+def _deserialize_xml(el: Element) -> CallerAccessGrantsList:
     import capo_s3_control.types.list_caller_access_grants_entry
 
     out: CallerAccessGrantsList = []
     for child in el.findall("AccessGrant"):
         out.append(
-            capo_s3_control.types.list_caller_access_grants_entry.deserialize_xml(child)
+            capo_s3_control.types.list_caller_access_grants_entry._deserialize_xml(
+                child
+            )
         )
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> CallerAccessGrantsList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> CallerAccessGrantsList:
     import capo_s3_control.types.list_caller_access_grants_entry
 
     out: CallerAccessGrantsList = []
     for child in parent.findall(tag):
         out.append(
-            capo_s3_control.types.list_caller_access_grants_entry.deserialize_xml(child)
+            capo_s3_control.types.list_caller_access_grants_entry._deserialize_xml(
+                child
+            )
         )
     return out

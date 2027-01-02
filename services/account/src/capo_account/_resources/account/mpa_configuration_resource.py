@@ -79,11 +79,13 @@ class MpaConfigurationResource:
         ) -> dict[str, Any]:
             import capo_account.types.delete_mpa_configuration_request
 
-            return capo_account.types.delete_mpa_configuration_request.redact_sensitive(
-                input_
+            return (
+                capo_account.types.delete_mpa_configuration_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteMpaConfiguration", redact_input=_redact_input),
         )
@@ -130,7 +132,7 @@ class MpaConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMpaConfiguration")
         )
         input_: capo_account.types.get_mpa_configuration_request.GetMpaConfigurationRequest = {}
@@ -192,11 +194,11 @@ class MpaConfigurationResource:
         ) -> dict[str, Any]:
             import capo_account.types.put_mpa_configuration_request
 
-            return capo_account.types.put_mpa_configuration_request.redact_sensitive(
+            return capo_account.types.put_mpa_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutMpaConfiguration", redact_input=_redact_input),
         )
@@ -267,11 +269,13 @@ class AsyncMpaConfigurationResource:
         ) -> dict[str, Any]:
             import capo_account.types.delete_mpa_configuration_request
 
-            return capo_account.types.delete_mpa_configuration_request.redact_sensitive(
-                input_
+            return (
+                capo_account.types.delete_mpa_configuration_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteMpaConfiguration", redact_input=_redact_input),
         )
@@ -319,7 +323,7 @@ class AsyncMpaConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetMpaConfiguration")
         )
         input_: capo_account.types.get_mpa_configuration_request.GetMpaConfigurationRequest = {}
@@ -382,11 +386,11 @@ class AsyncMpaConfigurationResource:
         ) -> dict[str, Any]:
             import capo_account.types.put_mpa_configuration_request
 
-            return capo_account.types.put_mpa_configuration_request.redact_sensitive(
+            return capo_account.types.put_mpa_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PutMpaConfiguration", redact_input=_redact_input),
         )

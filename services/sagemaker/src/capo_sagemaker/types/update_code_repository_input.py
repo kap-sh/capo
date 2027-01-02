@@ -19,7 +19,7 @@ class UpdateCodeRepositoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCodeRepositoryInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCodeRepositoryInput) -> dict:
     out: dict = {}
     if "code_repository_name" in value:
         out["CodeRepositoryName"] = value["code_repository_name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: UpdateCodeRepositoryInput) -> dict:
         import capo_sagemaker.types.git_config_for_update
 
         out["GitConfig"] = (
-            capo_sagemaker.types.git_config_for_update.serialize_aws_json_1_1(
+            capo_sagemaker.types.git_config_for_update._serialize_aws_json_1_1(
                 value["git_config"]
             )
         )

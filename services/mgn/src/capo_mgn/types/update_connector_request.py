@@ -22,7 +22,7 @@ class UpdateConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectorRequest) -> dict:
+def _serialize_json(value: UpdateConnectorRequest) -> dict:
     out: dict = {}
     out["connectorID"] = value["connector_id"]
     if "name" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: UpdateConnectorRequest) -> dict:
         import capo_mgn.types.connector_ssm_command_config
 
         out["ssmCommandConfig"] = (
-            capo_mgn.types.connector_ssm_command_config.serialize_json(
+            capo_mgn.types.connector_ssm_command_config._serialize_json(
                 value["ssm_command_config"]
             )
         )

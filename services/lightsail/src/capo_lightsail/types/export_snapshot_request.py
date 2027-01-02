@@ -14,7 +14,7 @@ class ExportSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: ExportSnapshotRequest) -> dict:
     out: dict = {}
     out["sourceSnapshotName"] = value["source_snapshot_name"]
     return out

@@ -11,12 +11,12 @@ ExecutorsSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExecutorsSummaryList:
+def _deserialize_json(data: list) -> ExecutorsSummaryList:
     import capo_athena.types.executors_summary
 
     out: ExecutorsSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.executors_summary.deserialize_json(item))
+        out.append(capo_athena.types.executors_summary._deserialize_json(item))
     return out

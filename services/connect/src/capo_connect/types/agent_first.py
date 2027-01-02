@@ -14,19 +14,19 @@ class AgentFirst(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentFirst) -> dict:
+def _serialize_json(value: AgentFirst) -> dict:
     out: dict = {}
     if "preview" in value:
         import capo_connect.types.preview
 
-        out["Preview"] = capo_connect.types.preview.serialize_json(value["preview"])
+        out["Preview"] = capo_connect.types.preview._serialize_json(value["preview"])
     return out
 
 
-def deserialize_json(data: dict) -> AgentFirst:
+def _deserialize_json(data: dict) -> AgentFirst:
     out: AgentFirst = {}  # type: ignore[typeddict-item]
     if data.get("Preview") is not None:
         import capo_connect.types.preview
 
-        out["preview"] = capo_connect.types.preview.deserialize_json(data["Preview"])
+        out["preview"] = capo_connect.types.preview._deserialize_json(data["Preview"])
     return out

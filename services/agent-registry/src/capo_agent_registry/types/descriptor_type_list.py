@@ -6,5 +6,5 @@ DescriptorTypeList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DescriptorTypeList:
+def _deserialize_json(data: list) -> DescriptorTypeList:
     return [item for item in data if item is not None]

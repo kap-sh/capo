@@ -21,13 +21,13 @@ class UpdateTieringInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTieringInput) -> dict:
+def _serialize_json(value: UpdateTieringInput) -> dict:
     out: dict = {}
     if "free_tier" in value:
         import capo_billingconductor.types.update_free_tier_config
 
         out["FreeTier"] = (
-            capo_billingconductor.types.update_free_tier_config.serialize_json(
+            capo_billingconductor.types.update_free_tier_config._serialize_json(
                 value["free_tier"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: UpdateTieringInput) -> dict:
         import capo_billingconductor.types.custom_tiers_list
 
         out["CustomTiers"] = (
-            capo_billingconductor.types.custom_tiers_list.serialize_json(
+            capo_billingconductor.types.custom_tiers_list._serialize_json(
                 value["custom_tiers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> UpdateTieringInput:
+def _deserialize_json(data: dict) -> UpdateTieringInput:
     out: UpdateTieringInput = {}  # type: ignore[typeddict-item]
     if data.get("FreeTier") is not None:
         import capo_billingconductor.types.update_free_tier_config
 
         out["free_tier"] = (
-            capo_billingconductor.types.update_free_tier_config.deserialize_json(
+            capo_billingconductor.types.update_free_tier_config._deserialize_json(
                 data["FreeTier"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> UpdateTieringInput:
         import capo_billingconductor.types.custom_tiers_list
 
         out["custom_tiers"] = (
-            capo_billingconductor.types.custom_tiers_list.deserialize_json(
+            capo_billingconductor.types.custom_tiers_list._deserialize_json(
                 data["CustomTiers"]
             )
         )

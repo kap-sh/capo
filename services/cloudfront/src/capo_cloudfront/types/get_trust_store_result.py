@@ -19,13 +19,13 @@ class GetTrustStoreResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetTrustStoreResult:
+def _deserialize_xml(el: Element) -> GetTrustStoreResult:
     out: GetTrustStoreResult = {}  # type: ignore[typeddict-item]
     child_trust_store = el.find("TrustStore")
     if child_trust_store is not None:
         import capo_cloudfront.types.trust_store
 
-        out["trust_store"] = capo_cloudfront.types.trust_store.deserialize_xml(
+        out["trust_store"] = capo_cloudfront.types.trust_store._deserialize_xml(
             child_trust_store
         )
     return out

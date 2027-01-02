@@ -14,7 +14,7 @@ class ListTagsForResourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagsForResourceInput) -> dict:
+def _serialize_json(value: ListTagsForResourceInput) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     return out

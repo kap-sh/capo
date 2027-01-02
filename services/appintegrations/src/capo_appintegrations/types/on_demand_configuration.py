@@ -16,7 +16,7 @@ class OnDemandConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnDemandConfiguration) -> dict:
+def _serialize_json(value: OnDemandConfiguration) -> dict:
     out: dict = {}
     out["StartTime"] = value["start_time"]
     if "end_time" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: OnDemandConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OnDemandConfiguration:
+def _deserialize_json(data: dict) -> OnDemandConfiguration:
     out: OnDemandConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         out["start_time"] = data["StartTime"]

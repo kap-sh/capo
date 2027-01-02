@@ -11,9 +11,9 @@ ContentShareLayoutOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentShareLayoutOption) -> str:
+def _serialize_json(value: ContentShareLayoutOption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContentShareLayoutOption:
+def _deserialize_json(data: str) -> ContentShareLayoutOption:
     return cast(ContentShareLayoutOption, data)

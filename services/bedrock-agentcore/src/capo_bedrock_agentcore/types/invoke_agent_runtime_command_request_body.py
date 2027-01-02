@@ -11,7 +11,7 @@ class InvokeAgentRuntimeCommandRequestBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeAgentRuntimeCommandRequestBody) -> dict:
+def _serialize_json(value: InvokeAgentRuntimeCommandRequestBody) -> dict:
     out: dict = {}
     out["command"] = value["command"]
     if "timeout" in value:

@@ -19,13 +19,13 @@ class DescribeRetentionConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRetentionConfigurationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeRetentionConfigurationsRequest) -> dict:
     out: dict = {}
     if "retention_configuration_names" in value:
         import capo_config_service.types.retention_configuration_name_list
 
         out["RetentionConfigurationNames"] = (
-            capo_config_service.types.retention_configuration_name_list.serialize_aws_json_1_1(
+            capo_config_service.types.retention_configuration_name_list._serialize_aws_json_1_1(
                 value["retention_configuration_names"]
             )
         )

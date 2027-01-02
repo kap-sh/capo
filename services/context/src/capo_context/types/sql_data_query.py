@@ -19,7 +19,7 @@ SqlDataQuery: TypeAlias = SqlDataQuerySqlMember | UnknownUnionMember
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SqlDataQuery) -> dict:
+def _serialize_cbor(value: SqlDataQuery) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SqlDataQuery: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -27,15 +27,15 @@ def serialize_cbor(value: SqlDataQuery) -> dict:
     elif "sql" in value:
         import capo_context.types.sql_query
 
-        return {"sql": capo_context.types.sql_query.serialize_cbor(value["sql"])}
+        return {"sql": capo_context.types.sql_query._serialize_cbor(value["sql"])}
     else:
         raise SerializationError("SqlDataQuery: no variant present")
 
 
-def redact_sensitive(value: SqlDataQuery) -> dict[str, Any]:
+def _redact_sensitive(value: SqlDataQuery) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sql" in value:
         import capo_context.types.sql_query
 
-        out["sql"] = capo_context.types.sql_query.redact_sensitive(value["sql"])
+        out["sql"] = capo_context.types.sql_query._redact_sensitive(value["sql"])
     return out

@@ -22,7 +22,7 @@ class SetTimerAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetTimerAction) -> dict:
+def _serialize_json(value: SetTimerAction) -> dict:
     out: dict = {}
     out["timerName"] = value["timer_name"]
     if "seconds" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: SetTimerAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SetTimerAction:
+def _deserialize_json(data: dict) -> SetTimerAction:
     out: SetTimerAction = {}  # type: ignore[typeddict-item]
     if data.get("timerName") is not None:
         out["timer_name"] = data["timerName"]

@@ -17,12 +17,12 @@ class ListDevicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDevicesResponse:
+def _deserialize_json(data: dict) -> ListDevicesResponse:
     out: ListDevicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Devices") is not None:
         import capo_panorama.types.device_list
 
-        out["devices"] = capo_panorama.types.device_list.deserialize_json(
+        out["devices"] = capo_panorama.types.device_list._deserialize_json(
             data["Devices"]
         )
     else:

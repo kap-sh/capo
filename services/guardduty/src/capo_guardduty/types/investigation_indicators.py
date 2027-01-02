@@ -11,21 +11,21 @@ InvestigationIndicators: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InvestigationIndicators:
+def _deserialize_json(data: list) -> InvestigationIndicators:
     import capo_guardduty.types.investigation_indicator
 
     out: InvestigationIndicators = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.investigation_indicator.deserialize_json(item))
+        out.append(capo_guardduty.types.investigation_indicator._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: InvestigationIndicators) -> list[Any]:
+def _redact_sensitive(value: InvestigationIndicators) -> list[Any]:
     import capo_guardduty.types.investigation_indicator
 
     return [
-        capo_guardduty.types.investigation_indicator.redact_sensitive(item)
+        capo_guardduty.types.investigation_indicator._redact_sensitive(item)
         for item in value
     ]

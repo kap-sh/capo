@@ -9,21 +9,21 @@ __listOfTagValuePair: TypeAlias = list["capo_macie2.types.tag_value_pair.TagValu
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfTagValuePair) -> list:
+def _serialize_json(value: __listOfTagValuePair) -> list:
     import capo_macie2.types.tag_value_pair
 
     out: list = []
     for item in value:
-        out.append(capo_macie2.types.tag_value_pair.serialize_json(item))
+        out.append(capo_macie2.types.tag_value_pair._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfTagValuePair:
+def _deserialize_json(data: list) -> __listOfTagValuePair:
     import capo_macie2.types.tag_value_pair
 
     out: __listOfTagValuePair = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.tag_value_pair.deserialize_json(item))
+        out.append(capo_macie2.types.tag_value_pair._deserialize_json(item))
     return out

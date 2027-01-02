@@ -16,13 +16,13 @@ class SetLogDeliveryConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SetLogDeliveryConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SetLogDeliveryConfigurationResponse:
     out: SetLogDeliveryConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("LogDeliveryConfiguration") is not None:
         import capo_cognito_identity_provider.types.log_delivery_configuration_type
 
         out["log_delivery_configuration"] = (
-            capo_cognito_identity_provider.types.log_delivery_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.log_delivery_configuration_type._deserialize_aws_json_1_1(
                 data["LogDeliveryConfiguration"]
             )
         )

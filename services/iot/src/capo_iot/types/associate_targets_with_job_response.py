@@ -20,7 +20,7 @@ class AssociateTargetsWithJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateTargetsWithJobResponse:
+def _deserialize_json(data: dict) -> AssociateTargetsWithJobResponse:
     out: AssociateTargetsWithJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]

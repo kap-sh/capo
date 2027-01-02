@@ -21,18 +21,18 @@ class InferredState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InferredState:
+def _deserialize_json(data: dict) -> InferredState:
     out: InferredState = {}  # type: ignore[typeddict-item]
     if data.get("Position") is not None:
         import capo_location.types.position
 
-        out["position"] = capo_location.types.position.deserialize_json(
+        out["position"] = capo_location.types.position._deserialize_json(
             data["Position"]
         )
     if data.get("Accuracy") is not None:
         import capo_location.types.positional_accuracy
 
-        out["accuracy"] = capo_location.types.positional_accuracy.deserialize_json(
+        out["accuracy"] = capo_location.types.positional_accuracy._deserialize_json(
             data["Accuracy"]
         )
     if data.get("DeviationDistance") is not None:
@@ -44,14 +44,14 @@ def deserialize_json(data: dict) -> InferredState:
     return out
 
 
-def redact_sensitive(value: InferredState) -> dict[str, Any]:
+def _redact_sensitive(value: InferredState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "position" in value:
         out["position"] = "*** Sensitive Data Redacted ***"
     if "accuracy" in value:
         import capo_location.types.positional_accuracy
 
-        out["accuracy"] = capo_location.types.positional_accuracy.redact_sensitive(
+        out["accuracy"] = capo_location.types.positional_accuracy._redact_sensitive(
             value["accuracy"]
         )
     return out

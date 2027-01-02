@@ -17,7 +17,7 @@ class CheckDomainAvailabilityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CheckDomainAvailabilityRequest) -> dict:
+def _serialize_aws_json_1_1(value: CheckDomainAvailabilityRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "idn_lang_code" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: CheckDomainAvailabilityRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CheckDomainAvailabilityRequest) -> dict:
+def _serialize_cbor(value: CheckDomainAvailabilityRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "idn_lang_code" in value:

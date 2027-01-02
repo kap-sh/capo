@@ -9,9 +9,9 @@ OAuthScopeList: TypeAlias = list["capo_appflow.types.o_auth_scope.OAuthScope"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthScopeList) -> list:
+def _serialize_json(value: OAuthScopeList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> OAuthScopeList:
+def _deserialize_json(data: list) -> OAuthScopeList:
     return [item for item in data if item is not None]

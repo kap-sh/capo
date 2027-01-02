@@ -9,9 +9,9 @@ EngagementType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EngagementType) -> str:
+def _serialize_json(value: EngagementType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EngagementType:
+def _deserialize_json(data: str) -> EngagementType:
     return cast(EngagementType, data)

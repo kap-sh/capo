@@ -21,7 +21,7 @@ class ScheduleConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduleConfig) -> dict:
+def _serialize_aws_json_1_1(value: ScheduleConfig) -> dict:
     out: dict = {}
     if "schedule_expression" in value:
         out["ScheduleExpression"] = value["schedule_expression"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ScheduleConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScheduleConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ScheduleConfig:
     out: ScheduleConfig = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleExpression") is not None:
         out["schedule_expression"] = data["ScheduleExpression"]

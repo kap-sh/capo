@@ -27,7 +27,7 @@ class LaunchTemplateSpecification(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LaunchTemplateSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -43,7 +43,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Version", str(value["version"])))
 
 
-def deserialize_query(el: Element) -> LaunchTemplateSpecification:
+def _deserialize_query(el: Element) -> LaunchTemplateSpecification:
     out: LaunchTemplateSpecification = {}  # type: ignore[typeddict-item]
     child_launch_template_id = el.find("LaunchTemplateId")
     if child_launch_template_id is not None:

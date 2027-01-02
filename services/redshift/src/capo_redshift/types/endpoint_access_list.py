@@ -21,14 +21,14 @@ class EndpointAccessList(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EndpointAccessList:
+def _deserialize_query(el: Element) -> EndpointAccessList:
     out: EndpointAccessList = {}  # type: ignore[typeddict-item]
     child_endpoint_access_list = el.find("EndpointAccessList")
     if child_endpoint_access_list is not None:
         import capo_redshift.types.endpoint_accesses
 
         out["endpoint_access_list"] = (
-            capo_redshift.types.endpoint_accesses.deserialize_query(
+            capo_redshift.types.endpoint_accesses._deserialize_query(
                 child_endpoint_access_list
             )
         )

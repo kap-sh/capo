@@ -31,7 +31,7 @@ class ListedAgreement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListedAgreement:
+def _deserialize_aws_json_1_1(data: dict) -> ListedAgreement:
     out: ListedAgreement = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListedAgreement:
         import capo_transfer.types.agreement_status_type
 
         out["status"] = (
-            capo_transfer.types.agreement_status_type.deserialize_aws_json_1_1(
+            capo_transfer.types.agreement_status_type._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

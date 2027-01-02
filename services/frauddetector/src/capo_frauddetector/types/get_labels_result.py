@@ -17,12 +17,12 @@ class GetLabelsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLabelsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetLabelsResult:
     out: GetLabelsResult = {}  # type: ignore[typeddict-item]
     if data.get("labels") is not None:
         import capo_frauddetector.types.label_list
 
-        out["labels"] = capo_frauddetector.types.label_list.deserialize_aws_json_1_1(
+        out["labels"] = capo_frauddetector.types.label_list._deserialize_aws_json_1_1(
             data["labels"]
         )
     if data.get("nextToken") is not None:

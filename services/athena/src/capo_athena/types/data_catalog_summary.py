@@ -26,24 +26,26 @@ class DataCatalogSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataCatalogSummary:
+def _deserialize_json(data: dict) -> DataCatalogSummary:
     out: DataCatalogSummary = {}  # type: ignore[typeddict-item]
     if data.get("CatalogName") is not None:
         out["catalog_name"] = data["CatalogName"]
     if data.get("Type") is not None:
         import capo_athena.types.data_catalog_type
 
-        out["type"] = capo_athena.types.data_catalog_type.deserialize_json(data["Type"])
+        out["type"] = capo_athena.types.data_catalog_type._deserialize_json(
+            data["Type"]
+        )
     if data.get("Status") is not None:
         import capo_athena.types.data_catalog_status
 
-        out["status"] = capo_athena.types.data_catalog_status.deserialize_json(
+        out["status"] = capo_athena.types.data_catalog_status._deserialize_json(
             data["Status"]
         )
     if data.get("ConnectionType") is not None:
         import capo_athena.types.connection_type
 
-        out["connection_type"] = capo_athena.types.connection_type.deserialize_json(
+        out["connection_type"] = capo_athena.types.connection_type._deserialize_json(
             data["ConnectionType"]
         )
     if data.get("Error") is not None:

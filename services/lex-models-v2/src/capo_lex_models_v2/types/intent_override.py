@@ -19,20 +19,20 @@ class IntentOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentOverride) -> dict:
+def _serialize_json(value: IntentOverride) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "slots" in value:
         import capo_lex_models_v2.types.slot_value_override_map
 
-        out["slots"] = capo_lex_models_v2.types.slot_value_override_map.serialize_json(
+        out["slots"] = capo_lex_models_v2.types.slot_value_override_map._serialize_json(
             value["slots"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> IntentOverride:
+def _deserialize_json(data: dict) -> IntentOverride:
     out: IntentOverride = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> IntentOverride:
         import capo_lex_models_v2.types.slot_value_override_map
 
         out["slots"] = (
-            capo_lex_models_v2.types.slot_value_override_map.deserialize_json(
+            capo_lex_models_v2.types.slot_value_override_map._deserialize_json(
                 data["slots"]
             )
         )

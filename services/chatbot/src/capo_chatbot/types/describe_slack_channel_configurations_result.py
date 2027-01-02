@@ -19,7 +19,7 @@ class DescribeSlackChannelConfigurationsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeSlackChannelConfigurationsResult:
+def _deserialize_json(data: dict) -> DescribeSlackChannelConfigurationsResult:
     out: DescribeSlackChannelConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,20 +27,22 @@ def deserialize_json(data: dict) -> DescribeSlackChannelConfigurationsResult:
         import capo_chatbot.types.slack_channel_configuration_list
 
         out["slack_channel_configurations"] = (
-            capo_chatbot.types.slack_channel_configuration_list.deserialize_json(
+            capo_chatbot.types.slack_channel_configuration_list._deserialize_json(
                 data["SlackChannelConfigurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeSlackChannelConfigurationsResult) -> dict[str, Any]:
+def _redact_sensitive(
+    value: DescribeSlackChannelConfigurationsResult,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "slack_channel_configurations" in value:
         import capo_chatbot.types.slack_channel_configuration_list
 
         out["slack_channel_configurations"] = (
-            capo_chatbot.types.slack_channel_configuration_list.redact_sensitive(
+            capo_chatbot.types.slack_channel_configuration_list._redact_sensitive(
                 value["slack_channel_configurations"]
             )
         )

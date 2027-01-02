@@ -23,7 +23,7 @@ class CreateDelegationRequestResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateDelegationRequestResponse:
+def _deserialize_query(el: Element) -> CreateDelegationRequestResponse:
     out: CreateDelegationRequestResponse = {}  # type: ignore[typeddict-item]
     child_console_deep_link = el.find("ConsoleDeepLink")
     if child_console_deep_link is not None:

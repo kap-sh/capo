@@ -30,12 +30,12 @@ RouterInputMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouterInputMetadata:
+def _deserialize_json(data: dict) -> RouterInputMetadata:
     if data.get("transportStreamMediaInfo") is not None:
         import capo_mediaconnect.types.transport_media_info
 
         return {
-            "TransportStreamMediaInfo": capo_mediaconnect.types.transport_media_info.deserialize_json(
+            "TransportStreamMediaInfo": capo_mediaconnect.types.transport_media_info._deserialize_json(
                 data["transportStreamMediaInfo"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> RouterInputMetadata:
         import capo_mediaconnect.types.rtmp_source_metadata_info
 
         return {
-            "RtmpInfo": capo_mediaconnect.types.rtmp_source_metadata_info.deserialize_json(
+            "RtmpInfo": capo_mediaconnect.types.rtmp_source_metadata_info._deserialize_json(
                 data["rtmpInfo"]
             )
         }

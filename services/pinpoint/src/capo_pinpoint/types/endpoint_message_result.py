@@ -26,14 +26,14 @@ class EndpointMessageResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EndpointMessageResult:
+def _deserialize_json(data: dict) -> EndpointMessageResult:
     out: EndpointMessageResult = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
         out["address"] = data["Address"]
     if data.get("DeliveryStatus") is not None:
         import capo_pinpoint.types.delivery_status
 
-        out["delivery_status"] = capo_pinpoint.types.delivery_status.deserialize_json(
+        out["delivery_status"] = capo_pinpoint.types.delivery_status._deserialize_json(
             data["DeliveryStatus"]
         )
     if data.get("MessageId") is not None:

@@ -9,9 +9,9 @@ EmptyTargetResolutionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmptyTargetResolutionMode) -> str:
+def _serialize_json(value: EmptyTargetResolutionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EmptyTargetResolutionMode:
+def _deserialize_json(data: str) -> EmptyTargetResolutionMode:
     return cast(EmptyTargetResolutionMode, data)

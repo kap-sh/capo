@@ -22,7 +22,7 @@ class UpdateHttpNamespaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateHttpNamespaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateHttpNamespaceRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "updater_request_id" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: UpdateHttpNamespaceRequest) -> dict:
     import capo_servicediscovery.types.http_namespace_change
 
     out["Namespace"] = (
-        capo_servicediscovery.types.http_namespace_change.serialize_aws_json_1_1(
+        capo_servicediscovery.types.http_namespace_change._serialize_aws_json_1_1(
             value["namespace"]
         )
     )
@@ -38,14 +38,16 @@ def serialize_aws_json_1_1(value: UpdateHttpNamespaceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateHttpNamespaceRequest) -> dict:
+def _serialize_cbor(value: UpdateHttpNamespaceRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "updater_request_id" in value:
         out["UpdaterRequestId"] = value["updater_request_id"]
     import capo_servicediscovery.types.http_namespace_change
 
-    out["Namespace"] = capo_servicediscovery.types.http_namespace_change.serialize_cbor(
-        value["namespace"]
+    out["Namespace"] = (
+        capo_servicediscovery.types.http_namespace_change._serialize_cbor(
+            value["namespace"]
+        )
     )
     return out

@@ -30,7 +30,7 @@ class PatchBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PatchBody:
+def _deserialize_json(data: dict) -> PatchBody:
     out: PatchBody = {}  # type: ignore[typeddict-item]
     if data.get("patch") is not None:
         out["patch"] = data["patch"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> PatchBody:
     if data.get("format") is not None:
         import capo_continuum.types.patch_format
 
-        out["format"] = capo_continuum.types.patch_format.deserialize_json(
+        out["format"] = capo_continuum.types.patch_format._deserialize_json(
             data["format"]
         )
     if data.get("repositoryName") is not None:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> PatchBody:
     if data.get("delivery") is not None:
         import capo_continuum.types.patch_delivery
 
-        out["delivery"] = capo_continuum.types.patch_delivery.deserialize_json(
+        out["delivery"] = capo_continuum.types.patch_delivery._deserialize_json(
             data["delivery"]
         )
     return out

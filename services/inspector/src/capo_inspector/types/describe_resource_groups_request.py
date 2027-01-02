@@ -16,12 +16,12 @@ class DescribeResourceGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeResourceGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeResourceGroupsRequest) -> dict:
     out: dict = {}
     import capo_inspector.types.batch_describe_arn_list
 
     out["resourceGroupArns"] = (
-        capo_inspector.types.batch_describe_arn_list.serialize_aws_json_1_1(
+        capo_inspector.types.batch_describe_arn_list._serialize_aws_json_1_1(
             value["resource_group_arns"]
         )
     )

@@ -19,7 +19,7 @@ class SearchDatabasesByLFTagsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchDatabasesByLFTagsResponse:
+def _deserialize_json(data: dict) -> SearchDatabasesByLFTagsResponse:
     out: SearchDatabasesByLFTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> SearchDatabasesByLFTagsResponse:
         import capo_lakeformation.types.database_lf_tags_list
 
         out["database_list"] = (
-            capo_lakeformation.types.database_lf_tags_list.deserialize_json(
+            capo_lakeformation.types.database_lf_tags_list._deserialize_json(
                 data["DatabaseList"]
             )
         )

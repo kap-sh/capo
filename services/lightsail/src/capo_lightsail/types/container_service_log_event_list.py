@@ -11,7 +11,7 @@ ContainerServiceLogEventList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContainerServiceLogEventList:
+def _deserialize_aws_json_1_1(data: list) -> ContainerServiceLogEventList:
     import capo_lightsail.types.container_service_log_event
 
     out: ContainerServiceLogEventList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ContainerServiceLogEventList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.container_service_log_event.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_log_event._deserialize_aws_json_1_1(
                 item
             )
         )

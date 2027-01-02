@@ -49,7 +49,7 @@ class GetLayerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLayerResponse:
+def _deserialize_json(data: dict) -> GetLayerResponse:
     out: GetLayerResponse = {}  # type: ignore[typeddict-item]
     if data.get("LayerName") is not None:
         out["layer_name"] = data["LayerName"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> GetLayerResponse:
     if data.get("State") is not None:
         import capo_lambda.types.layer_state
 
-        out["state"] = capo_lambda.types.layer_state.deserialize_json(data["State"])
+        out["state"] = capo_lambda.types.layer_state._deserialize_json(data["State"])
     if data.get("LastModified") is not None:
         out["last_modified"] = data["LastModified"]
     if data.get("StateReason") is not None:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GetLayerResponse:
         import capo_lambda.types.layer_state_reason_code
 
         out["state_reason_code"] = (
-            capo_lambda.types.layer_state_reason_code.deserialize_json(
+            capo_lambda.types.layer_state_reason_code._deserialize_json(
                 data["StateReasonCode"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> GetLayerResponse:
         import capo_lambda.types.last_update_status
 
         out["last_update_status"] = (
-            capo_lambda.types.last_update_status.deserialize_json(
+            capo_lambda.types.last_update_status._deserialize_json(
                 data["LastUpdateStatus"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> GetLayerResponse:
         import capo_lambda.types.layer_last_update_status_reason_code
 
         out["last_update_status_reason_code"] = (
-            capo_lambda.types.layer_last_update_status_reason_code.deserialize_json(
+            capo_lambda.types.layer_last_update_status_reason_code._deserialize_json(
                 data["LastUpdateStatusReasonCode"]
             )
         )

@@ -16,13 +16,13 @@ class ListEnvironmentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListEnvironmentsResponse:
     out: ListEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("environments") is not None:
         import capo_interconnect.types.environment_list
 
         out["environments"] = (
-            capo_interconnect.types.environment_list.deserialize_aws_json_1_0(
+            capo_interconnect.types.environment_list._deserialize_aws_json_1_0(
                 data["environments"]
             )
         )
@@ -34,13 +34,15 @@ def deserialize_aws_json_1_0(data: dict) -> ListEnvironmentsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListEnvironmentsResponse:
+def _deserialize_cbor(data: dict) -> ListEnvironmentsResponse:
     out: ListEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("environments") is not None:
         import capo_interconnect.types.environment_list
 
-        out["environments"] = capo_interconnect.types.environment_list.deserialize_cbor(
-            data["environments"]
+        out["environments"] = (
+            capo_interconnect.types.environment_list._deserialize_cbor(
+                data["environments"]
+            )
         )
     else:
         out["environments"] = []

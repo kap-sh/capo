@@ -17,14 +17,14 @@ class DeleteIndexFieldResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteIndexFieldResponse:
+def _deserialize_query(el: Element) -> DeleteIndexFieldResponse:
     out: DeleteIndexFieldResponse = {}  # type: ignore[typeddict-item]
     child_index_field = el.find("IndexField")
     if child_index_field is not None:
         import capo_cloudsearch.types.index_field_status
 
         out["index_field"] = (
-            capo_cloudsearch.types.index_field_status.deserialize_query(
+            capo_cloudsearch.types.index_field_status._deserialize_query(
                 child_index_field
             )
         )

@@ -17,6 +17,6 @@ class ListKxEnvironmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKxEnvironmentsRequest) -> dict:
+def _serialize_json(value: ListKxEnvironmentsRequest) -> dict:
     out: dict = {}
     return out

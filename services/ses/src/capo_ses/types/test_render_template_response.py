@@ -16,7 +16,7 @@ class TestRenderTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TestRenderTemplateResponse:
+def _deserialize_query(el: Element) -> TestRenderTemplateResponse:
     out: TestRenderTemplateResponse = {}  # type: ignore[typeddict-item]
     child_rendered_template = el.find("RenderedTemplate")
     if child_rendered_template is not None:

@@ -24,13 +24,13 @@ class CreateMicrovmAuthTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMicrovmAuthTokenRequest) -> dict:
+def _serialize_json(value: CreateMicrovmAuthTokenRequest) -> dict:
     out: dict = {}
     out["expirationInMinutes"] = value["expiration_in_minutes"]
     import capo_lambda_microvms.types.list_of_port_specification
 
     out["allowedPorts"] = (
-        capo_lambda_microvms.types.list_of_port_specification.serialize_json(
+        capo_lambda_microvms.types.list_of_port_specification._serialize_json(
             value["allowed_ports"]
         )
     )

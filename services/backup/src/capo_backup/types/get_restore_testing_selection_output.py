@@ -16,13 +16,13 @@ class GetRestoreTestingSelectionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRestoreTestingSelectionOutput:
+def _deserialize_json(data: dict) -> GetRestoreTestingSelectionOutput:
     out: GetRestoreTestingSelectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("RestoreTestingSelection") is not None:
         import capo_backup.types.restore_testing_selection_for_get
 
         out["restore_testing_selection"] = (
-            capo_backup.types.restore_testing_selection_for_get.deserialize_json(
+            capo_backup.types.restore_testing_selection_for_get._deserialize_json(
                 data["RestoreTestingSelection"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> GetRestoreTestingSelectionOutput:
     return out
 
 
-def redact_sensitive(value: GetRestoreTestingSelectionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetRestoreTestingSelectionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "restore_testing_selection" in value:
         import capo_backup.types.restore_testing_selection_for_get
 
         out["restore_testing_selection"] = (
-            capo_backup.types.restore_testing_selection_for_get.redact_sensitive(
+            capo_backup.types.restore_testing_selection_for_get._redact_sensitive(
                 value["restore_testing_selection"]
             )
         )

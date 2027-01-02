@@ -9,9 +9,9 @@ stringList: TypeAlias = list["capo_backup.types.string.string"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: stringList) -> list:
+def _serialize_json(value: stringList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> stringList:
+def _deserialize_json(data: list) -> stringList:
     return [item for item in data if item is not None]

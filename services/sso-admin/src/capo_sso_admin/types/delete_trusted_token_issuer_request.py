@@ -16,7 +16,7 @@ class DeleteTrustedTokenIssuerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTrustedTokenIssuerRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTrustedTokenIssuerRequest) -> dict:
     out: dict = {}
     out["TrustedTokenIssuerArn"] = value["trusted_token_issuer_arn"]
     return out

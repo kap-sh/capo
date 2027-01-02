@@ -20,20 +20,20 @@ class CoverageDateFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageDateFilter) -> dict:
+def _serialize_json(value: CoverageDateFilter) -> dict:
     out: dict = {}
     if "start_inclusive" in value:
         import capo_inspector2.types.date_time_timestamp
 
         out["startInclusive"] = (
-            capo_inspector2.types.date_time_timestamp.serialize_json(
+            capo_inspector2.types.date_time_timestamp._serialize_json(
                 value["start_inclusive"]
             )
         )
     if "end_inclusive" in value:
         import capo_inspector2.types.date_time_timestamp
 
-        out["endInclusive"] = capo_inspector2.types.date_time_timestamp.serialize_json(
+        out["endInclusive"] = capo_inspector2.types.date_time_timestamp._serialize_json(
             value["end_inclusive"]
         )
     return out

@@ -9,14 +9,14 @@ class SourceCodeRepository(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceCodeRepository) -> dict:
+def _serialize_json(value: SourceCodeRepository) -> dict:
     out: dict = {}
     if "s3_location" in value:
         out["s3Location"] = value["s3_location"]
     return out
 
 
-def deserialize_json(data: dict) -> SourceCodeRepository:
+def _deserialize_json(data: dict) -> SourceCodeRepository:
     out: SourceCodeRepository = {}  # type: ignore[typeddict-item]
     if data.get("s3Location") is not None:
         out["s3_location"] = data["s3Location"]

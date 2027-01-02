@@ -16,7 +16,7 @@ class ResourceConflict(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceConflict:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceConflict:
     out: ResourceConflict = {}  # type: ignore[typeddict-item]
     if data.get("resourceId") is not None:
         out["resource_id"] = data["resourceId"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceConflict:
         import capo_verifiedpermissions.types.resource_type
 
         out["resource_type"] = (
-            capo_verifiedpermissions.types.resource_type.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.resource_type._deserialize_aws_json_1_0(
                 data["resourceType"]
             )
         )

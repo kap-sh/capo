@@ -24,13 +24,13 @@ class SampleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SampleResponse:
+def _deserialize_json(data: dict) -> SampleResponse:
     out: SampleResponse = {}  # type: ignore[typeddict-item]
     if data.get("sequences") is not None:
         import capo_sagemakertrainingsessionruntime.types.sampled_sequence_list
 
         out["sequences"] = (
-            capo_sagemakertrainingsessionruntime.types.sampled_sequence_list.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.sampled_sequence_list._deserialize_json(
                 data["sequences"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> SampleResponse:
         import capo_sagemakertrainingsessionruntime.types.double_list
 
         out["prompt_logprobs"] = (
-            capo_sagemakertrainingsessionruntime.types.double_list.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.double_list._deserialize_json(
                 data["promptLogprobs"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> SampleResponse:
         import capo_sagemakertrainingsessionruntime.types.topk_prompt_logprobs_list
 
         out["topk_prompt_logprobs"] = (
-            capo_sagemakertrainingsessionruntime.types.topk_prompt_logprobs_list.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.topk_prompt_logprobs_list._deserialize_json(
                 data["topkPromptLogprobs"]
             )
         )

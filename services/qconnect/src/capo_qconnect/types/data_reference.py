@@ -36,12 +36,12 @@ DataReference: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataReference:
+def _deserialize_json(data: dict) -> DataReference:
     if data.get("contentReference") is not None:
         import capo_qconnect.types.content_reference
 
         return {
-            "contentReference": capo_qconnect.types.content_reference.deserialize_json(
+            "contentReference": capo_qconnect.types.content_reference._deserialize_json(
                 data["contentReference"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> DataReference:
         import capo_qconnect.types.generative_reference
 
         return {
-            "generativeReference": capo_qconnect.types.generative_reference.deserialize_json(
+            "generativeReference": capo_qconnect.types.generative_reference._deserialize_json(
                 data["generativeReference"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> DataReference:
         import capo_qconnect.types.suggested_message_reference
 
         return {
-            "suggestedMessageReference": capo_qconnect.types.suggested_message_reference.deserialize_json(
+            "suggestedMessageReference": capo_qconnect.types.suggested_message_reference._deserialize_json(
                 data["suggestedMessageReference"]
             )
         }

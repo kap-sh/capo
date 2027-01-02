@@ -16,20 +16,20 @@ class BatchImportEvidenceToAssessmentControlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchImportEvidenceToAssessmentControlResponse:
+def _deserialize_json(data: dict) -> BatchImportEvidenceToAssessmentControlResponse:
     out: BatchImportEvidenceToAssessmentControlResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_auditmanager.types.batch_import_evidence_to_assessment_control_errors
 
         out["errors"] = (
-            capo_auditmanager.types.batch_import_evidence_to_assessment_control_errors.deserialize_json(
+            capo_auditmanager.types.batch_import_evidence_to_assessment_control_errors._deserialize_json(
                 data["errors"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: BatchImportEvidenceToAssessmentControlResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -37,7 +37,7 @@ def redact_sensitive(
         import capo_auditmanager.types.batch_import_evidence_to_assessment_control_errors
 
         out["errors"] = (
-            capo_auditmanager.types.batch_import_evidence_to_assessment_control_errors.redact_sensitive(
+            capo_auditmanager.types.batch_import_evidence_to_assessment_control_errors._redact_sensitive(
                 value["errors"]
             )
         )

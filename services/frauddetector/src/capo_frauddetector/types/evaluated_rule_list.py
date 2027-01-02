@@ -11,7 +11,7 @@ EvaluatedRuleList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EvaluatedRuleList:
+def _deserialize_aws_json_1_1(data: list) -> EvaluatedRuleList:
     import capo_frauddetector.types.evaluated_rule
 
     out: EvaluatedRuleList = []
@@ -19,14 +19,15 @@ def deserialize_aws_json_1_1(data: list) -> EvaluatedRuleList:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.evaluated_rule.deserialize_aws_json_1_1(item)
+            capo_frauddetector.types.evaluated_rule._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: EvaluatedRuleList) -> list[Any]:
+def _redact_sensitive(value: EvaluatedRuleList) -> list[Any]:
     import capo_frauddetector.types.evaluated_rule
 
     return [
-        capo_frauddetector.types.evaluated_rule.redact_sensitive(item) for item in value
+        capo_frauddetector.types.evaluated_rule._redact_sensitive(item)
+        for item in value
     ]

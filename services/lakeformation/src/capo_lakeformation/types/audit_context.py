@@ -16,7 +16,7 @@ class AuditContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditContext) -> dict:
+def _serialize_json(value: AuditContext) -> dict:
     out: dict = {}
     if "additional_audit_context" in value:
         out["AdditionalAuditContext"] = value["additional_audit_context"]

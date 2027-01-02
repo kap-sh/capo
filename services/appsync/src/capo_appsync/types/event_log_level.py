@@ -12,9 +12,9 @@ EventLogLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventLogLevel) -> str:
+def _serialize_json(value: EventLogLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EventLogLevel:
+def _deserialize_json(data: str) -> EventLogLevel:
     return cast(EventLogLevel, data)

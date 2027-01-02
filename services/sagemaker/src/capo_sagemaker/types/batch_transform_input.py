@@ -62,7 +62,7 @@ class BatchTransformInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchTransformInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchTransformInput) -> dict:
     out: dict = {}
     if "data_captured_destination_s3_uri" in value:
         out["DataCapturedDestinationS3Uri"] = value["data_captured_destination_s3_uri"]
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: BatchTransformInput) -> dict:
         import capo_sagemaker.types.monitoring_dataset_format
 
         out["DatasetFormat"] = (
-            capo_sagemaker.types.monitoring_dataset_format.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_dataset_format._serialize_aws_json_1_1(
                 value["dataset_format"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: BatchTransformInput) -> dict:
         import capo_sagemaker.types.processing_s3_input_mode
 
         out["S3InputMode"] = (
-            capo_sagemaker.types.processing_s3_input_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_input_mode._serialize_aws_json_1_1(
                 value["s3_input_mode"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: BatchTransformInput) -> dict:
         import capo_sagemaker.types.processing_s3_data_distribution_type
 
         out["S3DataDistributionType"] = (
-            capo_sagemaker.types.processing_s3_data_distribution_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_data_distribution_type._serialize_aws_json_1_1(
                 value["s3_data_distribution_type"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_aws_json_1_1(value: BatchTransformInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchTransformInput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchTransformInput:
     out: BatchTransformInput = {}  # type: ignore[typeddict-item]
     if data.get("DataCapturedDestinationS3Uri") is not None:
         out["data_captured_destination_s3_uri"] = data["DataCapturedDestinationS3Uri"]
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchTransformInput:
         import capo_sagemaker.types.monitoring_dataset_format
 
         out["dataset_format"] = (
-            capo_sagemaker.types.monitoring_dataset_format.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_dataset_format._deserialize_aws_json_1_1(
                 data["DatasetFormat"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchTransformInput:
         import capo_sagemaker.types.processing_s3_input_mode
 
         out["s3_input_mode"] = (
-            capo_sagemaker.types.processing_s3_input_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_input_mode._deserialize_aws_json_1_1(
                 data["S3InputMode"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchTransformInput:
         import capo_sagemaker.types.processing_s3_data_distribution_type
 
         out["s3_data_distribution_type"] = (
-            capo_sagemaker.types.processing_s3_data_distribution_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_s3_data_distribution_type._deserialize_aws_json_1_1(
                 data["S3DataDistributionType"]
             )
         )

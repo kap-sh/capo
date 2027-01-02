@@ -26,12 +26,12 @@ class GetSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSubscriptionResponse:
+def _deserialize_json(data: dict) -> GetSubscriptionResponse:
     out: GetSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscription") is not None:
         import capo_appmonetization.types.subscription
 
-        out["subscription"] = capo_appmonetization.types.subscription.deserialize_json(
+        out["subscription"] = capo_appmonetization.types.subscription._deserialize_json(
             data["subscription"]
         )
     else:
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetSubscriptionResponse:
         import capo_appmonetization.types.pending_change
 
         out["pending_change"] = (
-            capo_appmonetization.types.pending_change.deserialize_json(
+            capo_appmonetization.types.pending_change._deserialize_json(
                 data["pendingChange"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetSubscriptionResponse:
         import capo_appmonetization.types.timestamp
 
         out["current_period_ends_at"] = (
-            capo_appmonetization.types.timestamp.deserialize_json(
+            capo_appmonetization.types.timestamp._deserialize_json(
                 data["currentPeriodEndsAt"]
             )
         )

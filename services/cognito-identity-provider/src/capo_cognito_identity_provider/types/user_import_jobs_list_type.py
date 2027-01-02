@@ -11,7 +11,7 @@ UserImportJobsListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UserImportJobsListType:
+def _deserialize_aws_json_1_1(data: list) -> UserImportJobsListType:
     import capo_cognito_identity_provider.types.user_import_job_type
 
     out: UserImportJobsListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> UserImportJobsListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.user_import_job_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_import_job_type._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -24,7 +24,7 @@ class CreateSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSnapshotRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     out["SnapshotName"] = value["snapshot_name"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: CreateSnapshotRequest) -> dict:
     if "tags" in value:
         import capo_kinesis_analytics_v2.types.tags
 
-        out["Tags"] = capo_kinesis_analytics_v2.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_kinesis_analytics_v2.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

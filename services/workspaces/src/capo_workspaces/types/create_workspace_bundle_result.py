@@ -15,13 +15,13 @@ class CreateWorkspaceBundleResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceBundleResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceBundleResult:
     out: CreateWorkspaceBundleResult = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceBundle") is not None:
         import capo_workspaces.types.workspace_bundle
 
         out["workspace_bundle"] = (
-            capo_workspaces.types.workspace_bundle.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_bundle._deserialize_aws_json_1_1(
                 data["WorkspaceBundle"]
             )
         )
@@ -29,13 +29,13 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceBundleResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateWorkspaceBundleResult:
+def _deserialize_cbor(data: dict) -> CreateWorkspaceBundleResult:
     out: CreateWorkspaceBundleResult = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceBundle") is not None:
         import capo_workspaces.types.workspace_bundle
 
         out["workspace_bundle"] = (
-            capo_workspaces.types.workspace_bundle.deserialize_cbor(
+            capo_workspaces.types.workspace_bundle._deserialize_cbor(
                 data["WorkspaceBundle"]
             )
         )

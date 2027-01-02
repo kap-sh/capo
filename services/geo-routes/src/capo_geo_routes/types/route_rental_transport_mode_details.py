@@ -35,7 +35,7 @@ class RouteRentalTransportModeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteRentalTransportModeDetails:
+def _deserialize_json(data: dict) -> RouteRentalTransportModeDetails:
     out: RouteRentalTransportModeDetails = {}  # type: ignore[typeddict-item]
     if data.get("AvailableSeats") is not None:
         out["available_seats"] = data["AvailableSeats"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> RouteRentalTransportModeDetails:
     if data.get("Engine") is not None:
         import capo_geo_routes.types.route_engine_type
 
-        out["engine"] = capo_geo_routes.types.route_engine_type.deserialize_json(
+        out["engine"] = capo_geo_routes.types.route_engine_type._deserialize_json(
             data["Engine"]
         )
     if data.get("LicensePlate") is not None:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> RouteRentalTransportModeDetails:
     if data.get("Mode") is not None:
         import capo_geo_routes.types.route_rental_mode
 
-        out["mode"] = capo_geo_routes.types.route_rental_mode.deserialize_json(
+        out["mode"] = capo_geo_routes.types.route_rental_mode._deserialize_json(
             data["Mode"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> RouteRentalTransportModeDetails:
     return out
 
 
-def redact_sensitive(value: RouteRentalTransportModeDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RouteRentalTransportModeDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "available_seats" in value:
         out["available_seats"] = "*** Sensitive Data Redacted ***"

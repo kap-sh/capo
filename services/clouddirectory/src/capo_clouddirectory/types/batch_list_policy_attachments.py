@@ -20,11 +20,11 @@ class BatchListPolicyAttachments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchListPolicyAttachments) -> dict:
+def _serialize_json(value: BatchListPolicyAttachments) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.object_reference
 
-    out["PolicyReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["PolicyReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["policy_reference"]
     )
     if "next_token" in value:

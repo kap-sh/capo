@@ -18,28 +18,28 @@ class CertificateValidity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateValidity) -> dict:
+def _serialize_json(value: CertificateValidity) -> dict:
     out: dict = {}
     import capo_pca_connector_ad.types.validity_period
 
-    out["ValidityPeriod"] = capo_pca_connector_ad.types.validity_period.serialize_json(
+    out["ValidityPeriod"] = capo_pca_connector_ad.types.validity_period._serialize_json(
         value["validity_period"]
     )
     import capo_pca_connector_ad.types.validity_period
 
-    out["RenewalPeriod"] = capo_pca_connector_ad.types.validity_period.serialize_json(
+    out["RenewalPeriod"] = capo_pca_connector_ad.types.validity_period._serialize_json(
         value["renewal_period"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> CertificateValidity:
+def _deserialize_json(data: dict) -> CertificateValidity:
     out: CertificateValidity = {}  # type: ignore[typeddict-item]
     if data.get("ValidityPeriod") is not None:
         import capo_pca_connector_ad.types.validity_period
 
         out["validity_period"] = (
-            capo_pca_connector_ad.types.validity_period.deserialize_json(
+            capo_pca_connector_ad.types.validity_period._deserialize_json(
                 data["ValidityPeriod"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> CertificateValidity:
         import capo_pca_connector_ad.types.validity_period
 
         out["renewal_period"] = (
-            capo_pca_connector_ad.types.validity_period.deserialize_json(
+            capo_pca_connector_ad.types.validity_period._deserialize_json(
                 data["RenewalPeriod"]
             )
         )

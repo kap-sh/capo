@@ -14,7 +14,7 @@ class RegisterDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegisterDomainResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RegisterDomainResponse:
     out: RegisterDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegisterDomainResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RegisterDomainResponse:
+def _deserialize_cbor(data: dict) -> RegisterDomainResponse:
     out: RegisterDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]

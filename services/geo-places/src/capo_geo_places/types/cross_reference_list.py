@@ -11,20 +11,20 @@ CrossReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CrossReferenceList:
+def _deserialize_json(data: list) -> CrossReferenceList:
     import capo_geo_places.types.cross_reference
 
     out: CrossReferenceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_places.types.cross_reference.deserialize_json(item))
+        out.append(capo_geo_places.types.cross_reference._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: CrossReferenceList) -> list[Any]:
+def _redact_sensitive(value: CrossReferenceList) -> list[Any]:
     import capo_geo_places.types.cross_reference
 
     return [
-        capo_geo_places.types.cross_reference.redact_sensitive(item) for item in value
+        capo_geo_places.types.cross_reference._redact_sensitive(item) for item in value
     ]

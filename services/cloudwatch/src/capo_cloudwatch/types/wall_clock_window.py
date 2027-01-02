@@ -16,14 +16,14 @@ class WallClockWindow(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WallClockWindow) -> dict:
+def _serialize_aws_json_1_0(value: WallClockWindow) -> dict:
     out: dict = {}
     if "timezone" in value:
         out["Timezone"] = value["timezone"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> WallClockWindow:
+def _deserialize_aws_json_1_0(data: dict) -> WallClockWindow:
     out: WallClockWindow = {}  # type: ignore[typeddict-item]
     if data.get("Timezone") is not None:
         out["timezone"] = data["Timezone"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> WallClockWindow:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: WallClockWindow, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -39,7 +39,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Timezone", str(value["timezone"])))
 
 
-def deserialize_query(el: Element) -> WallClockWindow:
+def _deserialize_query(el: Element) -> WallClockWindow:
     out: WallClockWindow = {}  # type: ignore[typeddict-item]
     child_timezone = el.find("Timezone")
     if child_timezone is not None:
@@ -48,14 +48,14 @@ def deserialize_query(el: Element) -> WallClockWindow:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WallClockWindow) -> dict:
+def _serialize_cbor(value: WallClockWindow) -> dict:
     out: dict = {}
     if "timezone" in value:
         out["Timezone"] = value["timezone"]
     return out
 
 
-def deserialize_cbor(data: dict) -> WallClockWindow:
+def _deserialize_cbor(data: dict) -> WallClockWindow:
     out: WallClockWindow = {}  # type: ignore[typeddict-item]
     if data.get("Timezone") is not None:
         out["timezone"] = data["Timezone"]

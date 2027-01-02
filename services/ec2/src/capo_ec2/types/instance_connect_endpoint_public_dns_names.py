@@ -22,14 +22,14 @@ class InstanceConnectEndpointPublicDnsNames(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceConnectEndpointPublicDnsNames:
+def _deserialize_ec2_query(el: Element) -> InstanceConnectEndpointPublicDnsNames:
     out: InstanceConnectEndpointPublicDnsNames = {}  # type: ignore[typeddict-item]
     child_ipv4 = el.find("ipv4")
     if child_ipv4 is not None:
         import capo_ec2.types.instance_connect_endpoint_dns_names
 
         out["ipv4"] = (
-            capo_ec2.types.instance_connect_endpoint_dns_names.deserialize_ec2_query(
+            capo_ec2.types.instance_connect_endpoint_dns_names._deserialize_ec2_query(
                 child_ipv4
             )
         )
@@ -38,7 +38,7 @@ def deserialize_ec2_query(el: Element) -> InstanceConnectEndpointPublicDnsNames:
         import capo_ec2.types.instance_connect_endpoint_dns_names
 
         out["dualstack"] = (
-            capo_ec2.types.instance_connect_endpoint_dns_names.deserialize_ec2_query(
+            capo_ec2.types.instance_connect_endpoint_dns_names._deserialize_ec2_query(
                 child_dualstack
             )
         )

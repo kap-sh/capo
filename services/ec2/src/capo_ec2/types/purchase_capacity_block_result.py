@@ -26,14 +26,14 @@ class PurchaseCapacityBlockResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PurchaseCapacityBlockResult:
+def _deserialize_ec2_query(el: Element) -> PurchaseCapacityBlockResult:
     out: PurchaseCapacityBlockResult = {}  # type: ignore[typeddict-item]
     child_capacity_reservation = el.find("capacityReservation")
     if child_capacity_reservation is not None:
         import capo_ec2.types.capacity_reservation
 
         out["capacity_reservation"] = (
-            capo_ec2.types.capacity_reservation.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation._deserialize_ec2_query(
                 child_capacity_reservation
             )
         )
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> PurchaseCapacityBlockResult:
         import capo_ec2.types.capacity_block_set
 
         out["capacity_blocks"] = (
-            capo_ec2.types.capacity_block_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_block_set._deserialize_ec2_query(
                 child_capacity_blocks
             )
         )
@@ -51,7 +51,7 @@ def deserialize_ec2_query(el: Element) -> PurchaseCapacityBlockResult:
         import capo_ec2.types.capacity_reservation_set
 
         out["capacity_reservations"] = (
-            capo_ec2.types.capacity_reservation_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_set._deserialize_ec2_query(
                 child_capacity_reservations
             )
         )

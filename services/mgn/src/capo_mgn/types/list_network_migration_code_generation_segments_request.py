@@ -32,7 +32,7 @@ class ListNetworkMigrationCodeGenerationSegmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationCodeGenerationSegmentsRequest) -> dict:
+def _serialize_json(value: ListNetworkMigrationCodeGenerationSegmentsRequest) -> dict:
     out: dict = {}
     out["networkMigrationExecutionID"] = value["network_migration_execution_id"]
     out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
@@ -40,7 +40,7 @@ def serialize_json(value: ListNetworkMigrationCodeGenerationSegmentsRequest) -> 
         import capo_mgn.types.list_network_migration_code_generation_segments_filters
 
         out["filters"] = (
-            capo_mgn.types.list_network_migration_code_generation_segments_filters.serialize_json(
+            capo_mgn.types.list_network_migration_code_generation_segments_filters._serialize_json(
                 value["filters"]
             )
         )

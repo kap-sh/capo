@@ -9,12 +9,12 @@ CategoryList: TypeAlias = list["capo_marketplace_discovery.types.category.Catego
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CategoryList:
+def _deserialize_json(data: list) -> CategoryList:
     import capo_marketplace_discovery.types.category
 
     out: CategoryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_marketplace_discovery.types.category.deserialize_json(item))
+        out.append(capo_marketplace_discovery.types.category._deserialize_json(item))
     return out

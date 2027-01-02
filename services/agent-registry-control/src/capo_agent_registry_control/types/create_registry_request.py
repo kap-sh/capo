@@ -57,7 +57,7 @@ class CreateRegistryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRegistryRequest) -> dict:
+def _serialize_json(value: CreateRegistryRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -66,7 +66,7 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
         import capo_agent_registry_control.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_agent_registry_control.types.encryption_configuration.serialize_json(
+            capo_agent_registry_control.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
         import capo_agent_registry_control.types.discovery_configuration
 
         out["discoveryConfiguration"] = (
-            capo_agent_registry_control.types.discovery_configuration.serialize_json(
+            capo_agent_registry_control.types.discovery_configuration._serialize_json(
                 value["discovery_configuration"]
             )
         )
@@ -83,14 +83,14 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
     if "tags" in value:
         import capo_agent_registry_control.types.tags_map
 
-        out["tags"] = capo_agent_registry_control.types.tags_map.serialize_json(
+        out["tags"] = capo_agent_registry_control.types.tags_map._serialize_json(
             value["tags"]
         )
     if "approval_configuration" in value:
         import capo_agent_registry_control.types.approval_configuration
 
         out["approvalConfiguration"] = (
-            capo_agent_registry_control.types.approval_configuration.serialize_json(
+            capo_agent_registry_control.types.approval_configuration._serialize_json(
                 value["approval_configuration"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
         import capo_agent_registry_control.types.custom_metadata_schema_configuration
 
         out["customMetadataSchemaConfiguration"] = (
-            capo_agent_registry_control.types.custom_metadata_schema_configuration.serialize_json(
+            capo_agent_registry_control.types.custom_metadata_schema_configuration._serialize_json(
                 value["custom_metadata_schema_configuration"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
         import capo_agent_registry_control.types.auto_detection_configuration
 
         out["autoDetectionConfiguration"] = (
-            capo_agent_registry_control.types.auto_detection_configuration.serialize_json(
+            capo_agent_registry_control.types.auto_detection_configuration._serialize_json(
                 value["auto_detection_configuration"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateRegistryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRegistryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

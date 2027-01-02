@@ -42,19 +42,21 @@ class GetPaymentInstrumentBalanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPaymentInstrumentBalanceRequest) -> dict:
+def _serialize_json(value: GetPaymentInstrumentBalanceRequest) -> dict:
     out: dict = {}
     out["paymentManagerArn"] = value["payment_manager_arn"]
     out["paymentConnectorId"] = value["payment_connector_id"]
     out["paymentInstrumentId"] = value["payment_instrument_id"]
     import capo_bedrock_agentcore.types.blockchain_chain_id
 
-    out["chain"] = capo_bedrock_agentcore.types.blockchain_chain_id.serialize_json(
+    out["chain"] = capo_bedrock_agentcore.types.blockchain_chain_id._serialize_json(
         value["chain"]
     )
     import capo_bedrock_agentcore.types.instrument_balance_token
 
-    out["token"] = capo_bedrock_agentcore.types.instrument_balance_token.serialize_json(
-        value["token"]
+    out["token"] = (
+        capo_bedrock_agentcore.types.instrument_balance_token._serialize_json(
+            value["token"]
+        )
     )
     return out

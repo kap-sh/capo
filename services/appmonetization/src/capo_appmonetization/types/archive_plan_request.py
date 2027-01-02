@@ -17,6 +17,6 @@ class ArchivePlanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchivePlanRequest) -> dict:
+def _serialize_json(value: ArchivePlanRequest) -> dict:
     out: dict = {}
     return out

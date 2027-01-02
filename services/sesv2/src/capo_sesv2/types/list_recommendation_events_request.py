@@ -28,18 +28,18 @@ class ListRecommendationEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecommendationEventsRequest) -> dict:
+def _serialize_json(value: ListRecommendationEventsRequest) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_sesv2.types.recommendation_event_type
 
-        out["Type"] = capo_sesv2.types.recommendation_event_type.serialize_json(
+        out["Type"] = capo_sesv2.types.recommendation_event_type._serialize_json(
             value["type"]
         )
     if "sort_order" in value:
         import capo_sesv2.types.sort_order
 
-        out["SortOrder"] = capo_sesv2.types.sort_order.serialize_json(
+        out["SortOrder"] = capo_sesv2.types.sort_order._serialize_json(
             value["sort_order"]
         )
     if "next_token" in value:

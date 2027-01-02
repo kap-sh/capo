@@ -30,7 +30,7 @@ class UpdateKxVolumeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKxVolumeRequest) -> dict:
+def _serialize_json(value: UpdateKxVolumeRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateKxVolumeRequest) -> dict:
         import capo_finspace.types.kx_nas1_configuration
 
         out["nas1Configuration"] = (
-            capo_finspace.types.kx_nas1_configuration.serialize_json(
+            capo_finspace.types.kx_nas1_configuration._serialize_json(
                 value["nas1_configuration"]
             )
         )

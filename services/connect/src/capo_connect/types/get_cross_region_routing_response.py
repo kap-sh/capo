@@ -16,13 +16,13 @@ class GetCrossRegionRoutingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCrossRegionRoutingResponse:
+def _deserialize_json(data: dict) -> GetCrossRegionRoutingResponse:
     out: GetCrossRegionRoutingResponse = {}  # type: ignore[typeddict-item]
     if data.get("IsolatedRegions") is not None:
         import capo_connect.types.isolated_regions_list
 
         out["isolated_regions"] = (
-            capo_connect.types.isolated_regions_list.deserialize_json(
+            capo_connect.types.isolated_regions_list._deserialize_json(
                 data["IsolatedRegions"]
             )
         )

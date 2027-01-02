@@ -9,7 +9,7 @@ class InstanceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InstanceConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> InstanceConfiguration:
     out: InstanceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

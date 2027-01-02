@@ -19,7 +19,7 @@ class BrazilAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrazilAdditionalInfo:
+def _deserialize_json(data: dict) -> BrazilAdditionalInfo:
     out: BrazilAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("ccmCode") is not None:
         out["ccm_code"] = data["ccmCode"]

@@ -22,16 +22,16 @@ class CompareFacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompareFacesRequest) -> dict:
+def _serialize_aws_json_1_1(value: CompareFacesRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.image
 
-    out["SourceImage"] = capo_rekognition.types.image.serialize_aws_json_1_1(
+    out["SourceImage"] = capo_rekognition.types.image._serialize_aws_json_1_1(
         value["source_image"]
     )
     import capo_rekognition.types.image
 
-    out["TargetImage"] = capo_rekognition.types.image.serialize_aws_json_1_1(
+    out["TargetImage"] = capo_rekognition.types.image._serialize_aws_json_1_1(
         value["target_image"]
     )
     if "similarity_threshold" in value:
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: CompareFacesRequest) -> dict:
         import capo_rekognition.types.quality_filter
 
         out["QualityFilter"] = (
-            capo_rekognition.types.quality_filter.serialize_aws_json_1_1(
+            capo_rekognition.types.quality_filter._serialize_aws_json_1_1(
                 value["quality_filter"]
             )
         )

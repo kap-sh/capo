@@ -50,7 +50,7 @@ class ActiveViolation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActiveViolation:
+def _deserialize_json(data: dict) -> ActiveViolation:
     out: ActiveViolation = {}  # type: ignore[typeddict-item]
     if data.get("violationId") is not None:
         out["violation_id"] = data["violationId"]
@@ -61,25 +61,25 @@ def deserialize_json(data: dict) -> ActiveViolation:
     if data.get("behavior") is not None:
         import capo_iot.types.behavior
 
-        out["behavior"] = capo_iot.types.behavior.deserialize_json(data["behavior"])
+        out["behavior"] = capo_iot.types.behavior._deserialize_json(data["behavior"])
     if data.get("lastViolationValue") is not None:
         import capo_iot.types.metric_value
 
-        out["last_violation_value"] = capo_iot.types.metric_value.deserialize_json(
+        out["last_violation_value"] = capo_iot.types.metric_value._deserialize_json(
             data["lastViolationValue"]
         )
     if data.get("violationEventAdditionalInfo") is not None:
         import capo_iot.types.violation_event_additional_info
 
         out["violation_event_additional_info"] = (
-            capo_iot.types.violation_event_additional_info.deserialize_json(
+            capo_iot.types.violation_event_additional_info._deserialize_json(
                 data["violationEventAdditionalInfo"]
             )
         )
     if data.get("verificationState") is not None:
         import capo_iot.types.verification_state
 
-        out["verification_state"] = capo_iot.types.verification_state.deserialize_json(
+        out["verification_state"] = capo_iot.types.verification_state._deserialize_json(
             data["verificationState"]
         )
     if data.get("verificationStateDescription") is not None:
@@ -87,13 +87,13 @@ def deserialize_json(data: dict) -> ActiveViolation:
     if data.get("lastViolationTime") is not None:
         import capo_iot.types.timestamp
 
-        out["last_violation_time"] = capo_iot.types.timestamp.deserialize_json(
+        out["last_violation_time"] = capo_iot.types.timestamp._deserialize_json(
             data["lastViolationTime"]
         )
     if data.get("violationStartTime") is not None:
         import capo_iot.types.timestamp
 
-        out["violation_start_time"] = capo_iot.types.timestamp.deserialize_json(
+        out["violation_start_time"] = capo_iot.types.timestamp._deserialize_json(
             data["violationStartTime"]
         )
     return out

@@ -11,7 +11,7 @@ PortfolioDetails: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PortfolioDetails:
+def _deserialize_aws_json_1_1(data: list) -> PortfolioDetails:
     import capo_service_catalog.types.portfolio_detail
 
     out: PortfolioDetails = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> PortfolioDetails:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.portfolio_detail.deserialize_aws_json_1_1(item)
+            capo_service_catalog.types.portfolio_detail._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PortfolioDetails:
+def _deserialize_cbor(data: list) -> PortfolioDetails:
     import capo_service_catalog.types.portfolio_detail
 
     out: PortfolioDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_service_catalog.types.portfolio_detail.deserialize_cbor(item))
+        out.append(capo_service_catalog.types.portfolio_detail._deserialize_cbor(item))
     return out

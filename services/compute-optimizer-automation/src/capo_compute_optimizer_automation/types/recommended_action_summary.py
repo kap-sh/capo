@@ -18,7 +18,7 @@ class RecommendedActionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RecommendedActionSummary:
+def _deserialize_aws_json_1_0(data: dict) -> RecommendedActionSummary:
     out: RecommendedActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedActionSummary:
         import capo_compute_optimizer_automation.types.recommended_action_total
 
         out["total"] = (
-            capo_compute_optimizer_automation.types.recommended_action_total.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.recommended_action_total._deserialize_aws_json_1_0(
                 data["total"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedActionSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RecommendedActionSummary:
+def _deserialize_cbor(data: dict) -> RecommendedActionSummary:
     out: RecommendedActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -48,7 +48,7 @@ def deserialize_cbor(data: dict) -> RecommendedActionSummary:
         import capo_compute_optimizer_automation.types.recommended_action_total
 
         out["total"] = (
-            capo_compute_optimizer_automation.types.recommended_action_total.deserialize_cbor(
+            capo_compute_optimizer_automation.types.recommended_action_total._deserialize_cbor(
                 data["total"]
             )
         )

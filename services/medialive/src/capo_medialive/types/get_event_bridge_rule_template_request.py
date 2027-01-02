@@ -14,6 +14,6 @@ class GetEventBridgeRuleTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEventBridgeRuleTemplateRequest) -> dict:
+def _serialize_json(value: GetEventBridgeRuleTemplateRequest) -> dict:
     out: dict = {}
     return out

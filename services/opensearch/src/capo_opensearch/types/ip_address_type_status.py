@@ -18,12 +18,12 @@ class IPAddressTypeStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IPAddressTypeStatus:
+def _deserialize_json(data: dict) -> IPAddressTypeStatus:
     out: IPAddressTypeStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.ip_address_type
 
-        out["options"] = capo_opensearch.types.ip_address_type.deserialize_json(
+        out["options"] = capo_opensearch.types.ip_address_type._deserialize_json(
             data["Options"]
         )
     else:
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> IPAddressTypeStatus:
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     else:

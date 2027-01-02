@@ -11,7 +11,7 @@ SignatureDetectionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SignatureDetectionList:
+def _deserialize_aws_json_1_1(data: list) -> SignatureDetectionList:
     import capo_textract.types.signature_detection
 
     out: SignatureDetectionList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> SignatureDetectionList:
         if item is None:
             continue
         out.append(
-            capo_textract.types.signature_detection.deserialize_aws_json_1_1(item)
+            capo_textract.types.signature_detection._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SignatureDetectionList:
+def _deserialize_cbor(data: list) -> SignatureDetectionList:
     import capo_textract.types.signature_detection
 
     out: SignatureDetectionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_textract.types.signature_detection.deserialize_cbor(item))
+        out.append(capo_textract.types.signature_detection._deserialize_cbor(item))
     return out

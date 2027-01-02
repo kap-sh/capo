@@ -26,13 +26,13 @@ class UpdatePreferencesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdatePreferencesRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdatePreferencesRequest) -> dict:
     out: dict = {}
     if "savings_estimation_mode" in value:
         import capo_cost_optimization_hub.types.savings_estimation_mode
 
         out["savingsEstimationMode"] = (
-            capo_cost_optimization_hub.types.savings_estimation_mode.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.savings_estimation_mode._serialize_aws_json_1_0(
                 value["savings_estimation_mode"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: UpdatePreferencesRequest) -> dict:
         import capo_cost_optimization_hub.types.member_account_discount_visibility
 
         out["memberAccountDiscountVisibility"] = (
-            capo_cost_optimization_hub.types.member_account_discount_visibility.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.member_account_discount_visibility._serialize_aws_json_1_0(
                 value["member_account_discount_visibility"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: UpdatePreferencesRequest) -> dict:
         import capo_cost_optimization_hub.types.preferred_commitment
 
         out["preferredCommitment"] = (
-            capo_cost_optimization_hub.types.preferred_commitment.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.preferred_commitment._serialize_aws_json_1_0(
                 value["preferred_commitment"]
             )
         )

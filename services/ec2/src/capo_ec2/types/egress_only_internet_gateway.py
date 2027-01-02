@@ -26,14 +26,14 @@ class EgressOnlyInternetGateway(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EgressOnlyInternetGateway:
+def _deserialize_ec2_query(el: Element) -> EgressOnlyInternetGateway:
     out: EgressOnlyInternetGateway = {}  # type: ignore[typeddict-item]
     child_attachments = el.find("attachmentSet")
     if child_attachments is not None:
         import capo_ec2.types.internet_gateway_attachment_list
 
         out["attachments"] = (
-            capo_ec2.types.internet_gateway_attachment_list.deserialize_ec2_query(
+            capo_ec2.types.internet_gateway_attachment_list._deserialize_ec2_query(
                 child_attachments
             )
         )
@@ -46,5 +46,5 @@ def deserialize_ec2_query(el: Element) -> EgressOnlyInternetGateway:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

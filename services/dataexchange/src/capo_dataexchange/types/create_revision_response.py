@@ -46,7 +46,7 @@ class CreateRevisionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRevisionResponse:
+def _deserialize_json(data: dict) -> CreateRevisionResponse:
     out: CreateRevisionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CreateRevisionResponse:
     if data.get("CreatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["created_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["created_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("DataSetId") is not None:
@@ -71,13 +71,13 @@ def deserialize_json(data: dict) -> CreateRevisionResponse:
     if data.get("Tags") is not None:
         import capo_dataexchange.types.map_of__string
 
-        out["tags"] = capo_dataexchange.types.map_of__string.deserialize_json(
+        out["tags"] = capo_dataexchange.types.map_of__string._deserialize_json(
             data["Tags"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["updated_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("RevocationComment") is not None:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> CreateRevisionResponse:
     if data.get("RevokedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["revoked_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["revoked_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["RevokedAt"]
         )
     return out

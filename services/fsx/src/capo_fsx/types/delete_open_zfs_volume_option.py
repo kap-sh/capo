@@ -6,5 +6,5 @@ DeleteOpenZFSVolumeOption: TypeAlias = Literal["DELETE_CHILD_VOLUMES_AND_SNAPSHO
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteOpenZFSVolumeOption) -> str:
+def _serialize_aws_json_1_1(value: DeleteOpenZFSVolumeOption) -> str:
     return value

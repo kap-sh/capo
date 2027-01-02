@@ -14,11 +14,11 @@ class PutModelInvocationLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutModelInvocationLoggingConfigurationRequest) -> dict:
+def _serialize_json(value: PutModelInvocationLoggingConfigurationRequest) -> dict:
     out: dict = {}
     import capo_bedrock.types.logging_config
 
-    out["loggingConfig"] = capo_bedrock.types.logging_config.serialize_json(
+    out["loggingConfig"] = capo_bedrock.types.logging_config._serialize_json(
         value["logging_config"]
     )
     return out

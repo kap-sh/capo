@@ -17,14 +17,14 @@ class S3ReportOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ReportOutputConfiguration) -> dict:
+def _serialize_json(value: S3ReportOutputConfiguration) -> dict:
     out: dict = {}
     out["bucketPath"] = value["bucket_path"]
     out["bucketOwner"] = value["bucket_owner"]
     return out
 
 
-def deserialize_json(data: dict) -> S3ReportOutputConfiguration:
+def _deserialize_json(data: dict) -> S3ReportOutputConfiguration:
     out: S3ReportOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bucketPath") is not None:
         out["bucket_path"] = data["bucketPath"]

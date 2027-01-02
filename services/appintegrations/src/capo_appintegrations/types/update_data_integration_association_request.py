@@ -23,12 +23,12 @@ class UpdateDataIntegrationAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataIntegrationAssociationRequest) -> dict:
+def _serialize_json(value: UpdateDataIntegrationAssociationRequest) -> dict:
     out: dict = {}
     import capo_appintegrations.types.execution_configuration
 
     out["ExecutionConfiguration"] = (
-        capo_appintegrations.types.execution_configuration.serialize_json(
+        capo_appintegrations.types.execution_configuration._serialize_json(
             value["execution_configuration"]
         )
     )

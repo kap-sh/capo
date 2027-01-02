@@ -22,7 +22,7 @@ JobIdentifier: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobIdentifier) -> dict:
+def _serialize_json(value: JobIdentifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"JobIdentifier: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: JobIdentifier) -> dict:
         raise SerializationError("JobIdentifier: no variant present")
 
 
-def deserialize_json(data: dict) -> JobIdentifier:
+def _deserialize_json(data: dict) -> JobIdentifier:
     if data.get("fileName") is not None:
         return {"fileName": data["fileName"]}
     elif data.get("scriptName") is not None:

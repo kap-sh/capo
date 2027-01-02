@@ -16,12 +16,12 @@ class DeployAsApplicationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeployAsApplicationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DeployAsApplicationConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis_analytics_v2.types.s3_content_base_location
 
     out["S3ContentLocation"] = (
-        capo_kinesis_analytics_v2.types.s3_content_base_location.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.s3_content_base_location._serialize_aws_json_1_1(
             value["s3_content_location"]
         )
     )

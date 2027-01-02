@@ -28,7 +28,7 @@ class PutDeliverySourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutDeliverySourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutDeliverySourceRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["resourceArn"] = value["resource_arn"]
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(value: PutDeliverySourceRequest) -> dict:
     if "tags" in value:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     if "delivery_source_configuration" in value:
         import capo_cloudwatch_logs.types.delivery_source_configuration
 
         out["deliverySourceConfiguration"] = (
-            capo_cloudwatch_logs.types.delivery_source_configuration.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_source_configuration._serialize_aws_json_1_1(
                 value["delivery_source_configuration"]
             )
         )

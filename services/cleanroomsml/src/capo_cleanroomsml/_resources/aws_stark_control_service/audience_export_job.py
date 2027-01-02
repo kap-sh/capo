@@ -79,7 +79,7 @@ class AudienceExportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartAudienceExportJob")
         )
         input_: capo_cleanroomsml.types.start_audience_export_job_request.StartAudienceExportJobRequest = {
@@ -136,7 +136,7 @@ class AudienceExportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAudienceExportJobs")
         )
         input_: capo_cleanroomsml.types.list_audience_export_jobs_request.ListAudienceExportJobsRequest = {}
@@ -201,7 +201,7 @@ class AsyncAudienceExportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartAudienceExportJob")
         )
         input_: capo_cleanroomsml.types.start_audience_export_job_request.StartAudienceExportJobRequest = {
@@ -259,7 +259,7 @@ class AsyncAudienceExportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAudienceExportJobs")
         )
         input_: capo_cleanroomsml.types.list_audience_export_jobs_request.ListAudienceExportJobsRequest = {}

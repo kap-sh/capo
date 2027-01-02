@@ -243,7 +243,7 @@ class Asyncm2Client:
         self.application = AsyncApplication(self)
         self.environment = AsyncEnvironment(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[Asyncm2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -307,7 +307,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSignedBluinsightsUrl")
         )
 
@@ -357,7 +357,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEngineVersions")
         )
         input_: capo_m2.types.list_engine_versions_request.ListEngineVersionsRequest = {}
@@ -435,7 +435,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_m2.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -488,7 +488,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_m2.types.tag_resource_request.TagResourceRequest = {
@@ -541,7 +541,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_m2.types.untag_resource_request.UntagResourceRequest = {
@@ -609,7 +609,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_m2.types.create_application_request.CreateApplicationRequest = {
@@ -672,7 +672,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_m2.types.get_application_request.GetApplicationRequest = {
@@ -731,7 +731,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_m2.types.update_application_request.UpdateApplicationRequest = {
@@ -786,7 +786,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_m2.types.delete_application_request.DeleteApplicationRequest = {
@@ -841,7 +841,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_m2.types.list_applications_request.ListApplicationsRequest = {}
@@ -930,7 +930,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelBatchJobExecution")
         )
         input_: capo_m2.types.cancel_batch_job_execution_request.CancelBatchJobExecutionRequest = {
@@ -991,7 +991,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSetExportTask")
         )
         input_: capo_m2.types.create_data_set_export_task_request.CreateDataSetExportTaskRequest = {
@@ -1053,7 +1053,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSetImportTask")
         )
         input_: capo_m2.types.create_data_set_import_task_request.CreateDataSetImportTaskRequest = {
@@ -1115,7 +1115,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeployment")
         )
         input_: capo_m2.types.create_deployment_request.CreateDeploymentRequest = {
@@ -1173,7 +1173,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationFromEnvironment")
         )
         input_: capo_m2.types.delete_application_from_environment_request.DeleteApplicationFromEnvironmentRequest = {
@@ -1226,7 +1226,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplicationVersion")
         )
         input_: capo_m2.types.get_application_version_request.GetApplicationVersionRequest = {
@@ -1279,7 +1279,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBatchJobExecution")
         )
         input_: capo_m2.types.get_batch_job_execution_request.GetBatchJobExecutionRequest = {
@@ -1335,7 +1335,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSetDetails")
         )
         input_: capo_m2.types.get_data_set_details_request.GetDataSetDetailsRequest = {
@@ -1388,7 +1388,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSetExportTask")
         )
         input_: capo_m2.types.get_data_set_export_task_request.GetDataSetExportTaskRequest = {
@@ -1441,7 +1441,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSetImportTask")
         )
         input_: capo_m2.types.get_data_set_import_task_request.GetDataSetImportTaskRequest = {
@@ -1494,7 +1494,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeployment")
         )
         input_: capo_m2.types.get_deployment_request.GetDeploymentRequest = {
@@ -1549,7 +1549,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationVersions")
         )
         input_: capo_m2.types.list_application_versions_request.ListApplicationVersionsRequest = {
@@ -1633,7 +1633,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBatchJobDefinitions")
         )
         input_: capo_m2.types.list_batch_job_definitions_request.ListBatchJobDefinitionsRequest = {
@@ -1731,7 +1731,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBatchJobExecutions")
         )
         input_: capo_m2.types.list_batch_job_executions_request.ListBatchJobExecutionsRequest = {
@@ -1838,7 +1838,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBatchJobRestartPoints")
         )
         input_: capo_m2.types.list_batch_job_restart_points_request.ListBatchJobRestartPointsRequest = {
@@ -1895,7 +1895,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSetExportHistory")
         )
         input_: capo_m2.types.list_data_set_export_history_request.ListDataSetExportHistoryRequest = {
@@ -1977,7 +1977,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSetImportHistory")
         )
         input_: capo_m2.types.list_data_set_import_history_request.ListDataSetImportHistoryRequest = {
@@ -2066,7 +2066,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSets")
         )
         input_: capo_m2.types.list_data_sets_request.ListDataSetsRequest = {
@@ -2156,7 +2156,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_m2.types.list_deployments_request.ListDeploymentsRequest = {
@@ -2235,7 +2235,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartApplication")
         )
         input_: capo_m2.types.start_application_request.StartApplicationRequest = {
@@ -2296,7 +2296,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBatchJob")
         )
         input_: capo_m2.types.start_batch_job_request.StartBatchJobRequest = {
@@ -2354,7 +2354,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopApplication")
         )
         input_: capo_m2.types.stop_application_request.StopApplicationRequest = {
@@ -2443,7 +2443,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironment")
         )
         input_: capo_m2.types.create_environment_request.CreateEnvironmentRequest = {
@@ -2520,7 +2520,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironment")
         )
         input_: capo_m2.types.get_environment_request.GetEnvironmentRequest = {
@@ -2586,7 +2586,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironment")
         )
         input_: capo_m2.types.update_environment_request.UpdateEnvironmentRequest = {
@@ -2648,7 +2648,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_m2.types.delete_environment_request.DeleteEnvironmentRequest = {
@@ -2703,7 +2703,7 @@ class Asyncm2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_m2.types.list_environments_request.ListEnvironmentsRequest = {}

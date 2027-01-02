@@ -19,6 +19,6 @@ class DeleteMemoryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMemoryInput) -> dict:
+def _serialize_json(value: DeleteMemoryInput) -> dict:
     out: dict = {}
     return out

@@ -17,14 +17,14 @@ class ListNodesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNodesResponse:
+def _deserialize_json(data: dict) -> ListNodesResponse:
     out: ListNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("nodeInfoList") is not None:
         import capo_kafka.types.__list_of_node_info
 
-        out["node_info_list"] = capo_kafka.types.__list_of_node_info.deserialize_json(
+        out["node_info_list"] = capo_kafka.types.__list_of_node_info._deserialize_json(
             data["nodeInfoList"]
         )
     return out

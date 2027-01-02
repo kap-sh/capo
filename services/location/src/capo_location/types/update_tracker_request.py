@@ -33,7 +33,7 @@ class UpdateTrackerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTrackerRequest) -> dict:
+def _serialize_json(value: UpdateTrackerRequest) -> dict:
     out: dict = {}
     if "pricing_plan" in value:
         out["PricingPlan"] = value["pricing_plan"]

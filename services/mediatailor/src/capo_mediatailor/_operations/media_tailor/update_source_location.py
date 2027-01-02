@@ -43,7 +43,7 @@ def handle_response(
 ) -> (
     capo_mediatailor.types.update_source_location_response.UpdateSourceLocationResponse
 ):
-    out: capo_mediatailor.types.update_source_location_response.UpdateSourceLocationResponse = capo_mediatailor.types.update_source_location_response.deserialize_json(
+    out: capo_mediatailor.types.update_source_location_response.UpdateSourceLocationResponse = capo_mediatailor.types.update_source_location_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -54,7 +54,7 @@ async def async_handle_response(
 ) -> (
     capo_mediatailor.types.update_source_location_response.UpdateSourceLocationResponse
 ):
-    out: capo_mediatailor.types.update_source_location_response.UpdateSourceLocationResponse = capo_mediatailor.types.update_source_location_response.deserialize_json(
+    out: capo_mediatailor.types.update_source_location_response.UpdateSourceLocationResponse = capo_mediatailor.types.update_source_location_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -107,7 +107,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mediatailor.types.update_source_location_request.serialize_json(input_),
+        capo_mediatailor.types.update_source_location_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

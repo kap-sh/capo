@@ -9,9 +9,9 @@ EndpointAccessMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointAccessMode) -> str:
+def _serialize_json(value: EndpointAccessMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EndpointAccessMode:
+def _deserialize_json(data: str) -> EndpointAccessMode:
     return cast(EndpointAccessMode, data)

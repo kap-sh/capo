@@ -22,7 +22,7 @@ class CreateProjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProjectRequest) -> dict:
+def _serialize_json(value: CreateProjectRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     if "description" in value:

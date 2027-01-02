@@ -9,5 +9,5 @@ ExternalSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalSourceType) -> str:
+def _serialize_json(value: ExternalSourceType) -> str:
     return value

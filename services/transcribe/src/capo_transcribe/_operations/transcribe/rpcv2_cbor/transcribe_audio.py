@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "BadRequestException":
-            raise capo_transcribe.errors.bad_request_exception.BadRequestException.from_cbor(
+            raise capo_transcribe.errors.bad_request_exception.BadRequestException._from_cbor(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_transcribe.errors.internal_failure_exception.InternalFailureException.from_cbor(
+            raise capo_transcribe.errors.internal_failure_exception.InternalFailureException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_transcribe.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_transcribe.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_transcribe.types.transcribe_audio_response.TranscribeAudioResponse:
     out: capo_transcribe.types.transcribe_audio_response.TranscribeAudioResponse = (
-        capo_transcribe.types.transcribe_audio_response.deserialize_cbor(
+        capo_transcribe.types.transcribe_audio_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_transcribe.types.transcribe_audio_response.TranscribeAudioResponse:
     out: capo_transcribe.types.transcribe_audio_response.TranscribeAudioResponse = (
-        capo_transcribe.types.transcribe_audio_response.deserialize_cbor(
+        capo_transcribe.types.transcribe_audio_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -121,7 +121,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_transcribe.types.transcribe_audio_request.serialize_cbor(input_)
+        capo_transcribe.types.transcribe_audio_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

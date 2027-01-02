@@ -19,24 +19,24 @@ class UpdateDistributionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UpdateDistributionResult:
+def _deserialize_xml(el: Element) -> UpdateDistributionResult:
     out: UpdateDistributionResult = {}  # type: ignore[typeddict-item]
     child_distribution = el.find("Distribution")
     if child_distribution is not None:
         import capo_cloudfront.types.distribution
 
-        out["distribution"] = capo_cloudfront.types.distribution.deserialize_xml(
+        out["distribution"] = capo_cloudfront.types.distribution._deserialize_xml(
             child_distribution
         )
     return out
 
 
-def redact_sensitive(value: UpdateDistributionResult) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDistributionResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distribution" in value:
         import capo_cloudfront.types.distribution
 
-        out["distribution"] = capo_cloudfront.types.distribution.redact_sensitive(
+        out["distribution"] = capo_cloudfront.types.distribution._redact_sensitive(
             value["distribution"]
         )
     return out

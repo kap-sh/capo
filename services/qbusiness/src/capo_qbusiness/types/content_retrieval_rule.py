@@ -16,26 +16,26 @@ class ContentRetrievalRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentRetrievalRule) -> dict:
+def _serialize_json(value: ContentRetrievalRule) -> dict:
     out: dict = {}
     if "eligible_data_sources" in value:
         import capo_qbusiness.types.eligible_data_sources
 
         out["eligibleDataSources"] = (
-            capo_qbusiness.types.eligible_data_sources.serialize_json(
+            capo_qbusiness.types.eligible_data_sources._serialize_json(
                 value["eligible_data_sources"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContentRetrievalRule:
+def _deserialize_json(data: dict) -> ContentRetrievalRule:
     out: ContentRetrievalRule = {}  # type: ignore[typeddict-item]
     if data.get("eligibleDataSources") is not None:
         import capo_qbusiness.types.eligible_data_sources
 
         out["eligible_data_sources"] = (
-            capo_qbusiness.types.eligible_data_sources.deserialize_json(
+            capo_qbusiness.types.eligible_data_sources._deserialize_json(
                 data["eligibleDataSources"]
             )
         )

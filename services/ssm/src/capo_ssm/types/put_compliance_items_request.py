@@ -38,7 +38,7 @@ class PutComplianceItemsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutComplianceItemsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutComplianceItemsRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     out["ResourceType"] = value["resource_type"]
@@ -46,13 +46,13 @@ def serialize_aws_json_1_1(value: PutComplianceItemsRequest) -> dict:
     import capo_ssm.types.compliance_execution_summary
 
     out["ExecutionSummary"] = (
-        capo_ssm.types.compliance_execution_summary.serialize_aws_json_1_1(
+        capo_ssm.types.compliance_execution_summary._serialize_aws_json_1_1(
             value["execution_summary"]
         )
     )
     import capo_ssm.types.compliance_item_entry_list
 
-    out["Items"] = capo_ssm.types.compliance_item_entry_list.serialize_aws_json_1_1(
+    out["Items"] = capo_ssm.types.compliance_item_entry_list._serialize_aws_json_1_1(
         value["items"]
     )
     if "item_content_hash" in value:
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: PutComplianceItemsRequest) -> dict:
         import capo_ssm.types.compliance_upload_type
 
         out["UploadType"] = (
-            capo_ssm.types.compliance_upload_type.serialize_aws_json_1_1(
+            capo_ssm.types.compliance_upload_type._serialize_aws_json_1_1(
                 value["upload_type"]
             )
         )

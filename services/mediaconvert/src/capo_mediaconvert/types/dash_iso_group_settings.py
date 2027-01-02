@@ -133,13 +133,13 @@ class DashIsoGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoGroupSettings) -> dict:
+def _serialize_json(value: DashIsoGroupSettings) -> dict:
     out: dict = {}
     if "additional_manifests" in value:
         import capo_mediaconvert.types.__list_of_dash_additional_manifest
 
         out["additionalManifests"] = (
-            capo_mediaconvert.types.__list_of_dash_additional_manifest.serialize_json(
+            capo_mediaconvert.types.__list_of_dash_additional_manifest._serialize_json(
                 value["additional_manifests"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_group_audio_channel_config_scheme_id_uri
 
         out["audioChannelConfigSchemeIdUri"] = (
-            capo_mediaconvert.types.dash_iso_group_audio_channel_config_scheme_id_uri.serialize_json(
+            capo_mediaconvert.types.dash_iso_group_audio_channel_config_scheme_id_uri._serialize_json(
                 value["audio_channel_config_scheme_id_uri"]
             )
         )
@@ -157,7 +157,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping
 
         out["dashAdaptationSetGrouping"] = (
-            capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping.serialize_json(
+            capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping._serialize_json(
                 value["dash_adaptation_set_grouping"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_manifest_style
 
         out["dashManifestStyle"] = (
-            capo_mediaconvert.types.dash_manifest_style.serialize_json(
+            capo_mediaconvert.types.dash_manifest_style._serialize_json(
                 value["dash_manifest_style"]
             )
         )
@@ -179,7 +179,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.destination_settings
 
         out["destinationSettings"] = (
-            capo_mediaconvert.types.destination_settings.serialize_json(
+            capo_mediaconvert.types.destination_settings._serialize_json(
                 value["destination_settings"]
             )
         )
@@ -187,7 +187,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_encryption_settings
 
         out["encryption"] = (
-            capo_mediaconvert.types.dash_iso_encryption_settings.serialize_json(
+            capo_mediaconvert.types.dash_iso_encryption_settings._serialize_json(
                 value["encryption"]
             )
         )
@@ -195,7 +195,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_final_segment_fill
 
         out["finalSegmentFill"] = (
-            capo_mediaconvert.types.dash_iso_final_segment_fill.serialize_json(
+            capo_mediaconvert.types.dash_iso_final_segment_fill._serialize_json(
                 value["final_segment_fill"]
             )
         )
@@ -205,7 +205,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_hbbtv_compliance
 
         out["hbbtvCompliance"] = (
-            capo_mediaconvert.types.dash_iso_hbbtv_compliance.serialize_json(
+            capo_mediaconvert.types.dash_iso_hbbtv_compliance._serialize_json(
                 value["hbbtv_compliance"]
             )
         )
@@ -213,7 +213,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_image_based_trick_play
 
         out["imageBasedTrickPlay"] = (
-            capo_mediaconvert.types.dash_iso_image_based_trick_play.serialize_json(
+            capo_mediaconvert.types.dash_iso_image_based_trick_play._serialize_json(
                 value["image_based_trick_play"]
             )
         )
@@ -221,7 +221,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_image_based_trick_play_settings
 
         out["imageBasedTrickPlaySettings"] = (
-            capo_mediaconvert.types.dash_iso_image_based_trick_play_settings.serialize_json(
+            capo_mediaconvert.types.dash_iso_image_based_trick_play_settings._serialize_json(
                 value["image_based_trick_play_settings"]
             )
         )
@@ -229,7 +229,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.__list_of_dash_iso_image_based_trick_play_variant
 
         out["imageBasedTrickPlayVariants"] = (
-            capo_mediaconvert.types.__list_of_dash_iso_image_based_trick_play_variant.serialize_json(
+            capo_mediaconvert.types.__list_of_dash_iso_image_based_trick_play_variant._serialize_json(
                 value["image_based_trick_play_variants"]
             )
         )
@@ -249,21 +249,23 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_mpd_manifest_bandwidth_type
 
         out["mpdManifestBandwidthType"] = (
-            capo_mediaconvert.types.dash_iso_mpd_manifest_bandwidth_type.serialize_json(
+            capo_mediaconvert.types.dash_iso_mpd_manifest_bandwidth_type._serialize_json(
                 value["mpd_manifest_bandwidth_type"]
             )
         )
     if "mpd_profile" in value:
         import capo_mediaconvert.types.dash_iso_mpd_profile
 
-        out["mpdProfile"] = capo_mediaconvert.types.dash_iso_mpd_profile.serialize_json(
-            value["mpd_profile"]
+        out["mpdProfile"] = (
+            capo_mediaconvert.types.dash_iso_mpd_profile._serialize_json(
+                value["mpd_profile"]
+            )
         )
     if "pts_offset_handling_for_b_frames" in value:
         import capo_mediaconvert.types.dash_iso_pts_offset_handling_for_b_frames
 
         out["ptsOffsetHandlingForBFrames"] = (
-            capo_mediaconvert.types.dash_iso_pts_offset_handling_for_b_frames.serialize_json(
+            capo_mediaconvert.types.dash_iso_pts_offset_handling_for_b_frames._serialize_json(
                 value["pts_offset_handling_for_b_frames"]
             )
         )
@@ -271,7 +273,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_segment_control
 
         out["segmentControl"] = (
-            capo_mediaconvert.types.dash_iso_segment_control.serialize_json(
+            capo_mediaconvert.types.dash_iso_segment_control._serialize_json(
                 value["segment_control"]
             )
         )
@@ -281,7 +283,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_segment_length_control
 
         out["segmentLengthControl"] = (
-            capo_mediaconvert.types.dash_iso_segment_length_control.serialize_json(
+            capo_mediaconvert.types.dash_iso_segment_length_control._serialize_json(
                 value["segment_length_control"]
             )
         )
@@ -289,7 +291,7 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_video_composition_offsets
 
         out["videoCompositionOffsets"] = (
-            capo_mediaconvert.types.dash_iso_video_composition_offsets.serialize_json(
+            capo_mediaconvert.types.dash_iso_video_composition_offsets._serialize_json(
                 value["video_composition_offsets"]
             )
         )
@@ -297,20 +299,20 @@ def serialize_json(value: DashIsoGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_write_segment_timeline_in_representation
 
         out["writeSegmentTimelineInRepresentation"] = (
-            capo_mediaconvert.types.dash_iso_write_segment_timeline_in_representation.serialize_json(
+            capo_mediaconvert.types.dash_iso_write_segment_timeline_in_representation._serialize_json(
                 value["write_segment_timeline_in_representation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DashIsoGroupSettings:
+def _deserialize_json(data: dict) -> DashIsoGroupSettings:
     out: DashIsoGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("additionalManifests") is not None:
         import capo_mediaconvert.types.__list_of_dash_additional_manifest
 
         out["additional_manifests"] = (
-            capo_mediaconvert.types.__list_of_dash_additional_manifest.deserialize_json(
+            capo_mediaconvert.types.__list_of_dash_additional_manifest._deserialize_json(
                 data["additionalManifests"]
             )
         )
@@ -318,7 +320,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_group_audio_channel_config_scheme_id_uri
 
         out["audio_channel_config_scheme_id_uri"] = (
-            capo_mediaconvert.types.dash_iso_group_audio_channel_config_scheme_id_uri.deserialize_json(
+            capo_mediaconvert.types.dash_iso_group_audio_channel_config_scheme_id_uri._deserialize_json(
                 data["audioChannelConfigSchemeIdUri"]
             )
         )
@@ -328,7 +330,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping
 
         out["dash_adaptation_set_grouping"] = (
-            capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping.deserialize_json(
+            capo_mediaconvert.types.__list_of_dash_adaptation_set_grouping._deserialize_json(
                 data["dashAdaptationSetGrouping"]
             )
         )
@@ -340,7 +342,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_manifest_style
 
         out["dash_manifest_style"] = (
-            capo_mediaconvert.types.dash_manifest_style.deserialize_json(
+            capo_mediaconvert.types.dash_manifest_style._deserialize_json(
                 data["dashManifestStyle"]
             )
         )
@@ -350,7 +352,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.destination_settings
 
         out["destination_settings"] = (
-            capo_mediaconvert.types.destination_settings.deserialize_json(
+            capo_mediaconvert.types.destination_settings._deserialize_json(
                 data["destinationSettings"]
             )
         )
@@ -358,7 +360,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_encryption_settings
 
         out["encryption"] = (
-            capo_mediaconvert.types.dash_iso_encryption_settings.deserialize_json(
+            capo_mediaconvert.types.dash_iso_encryption_settings._deserialize_json(
                 data["encryption"]
             )
         )
@@ -366,7 +368,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_final_segment_fill
 
         out["final_segment_fill"] = (
-            capo_mediaconvert.types.dash_iso_final_segment_fill.deserialize_json(
+            capo_mediaconvert.types.dash_iso_final_segment_fill._deserialize_json(
                 data["finalSegmentFill"]
             )
         )
@@ -376,7 +378,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_hbbtv_compliance
 
         out["hbbtv_compliance"] = (
-            capo_mediaconvert.types.dash_iso_hbbtv_compliance.deserialize_json(
+            capo_mediaconvert.types.dash_iso_hbbtv_compliance._deserialize_json(
                 data["hbbtvCompliance"]
             )
         )
@@ -384,7 +386,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_image_based_trick_play
 
         out["image_based_trick_play"] = (
-            capo_mediaconvert.types.dash_iso_image_based_trick_play.deserialize_json(
+            capo_mediaconvert.types.dash_iso_image_based_trick_play._deserialize_json(
                 data["imageBasedTrickPlay"]
             )
         )
@@ -392,7 +394,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_image_based_trick_play_settings
 
         out["image_based_trick_play_settings"] = (
-            capo_mediaconvert.types.dash_iso_image_based_trick_play_settings.deserialize_json(
+            capo_mediaconvert.types.dash_iso_image_based_trick_play_settings._deserialize_json(
                 data["imageBasedTrickPlaySettings"]
             )
         )
@@ -400,7 +402,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.__list_of_dash_iso_image_based_trick_play_variant
 
         out["image_based_trick_play_variants"] = (
-            capo_mediaconvert.types.__list_of_dash_iso_image_based_trick_play_variant.deserialize_json(
+            capo_mediaconvert.types.__list_of_dash_iso_image_based_trick_play_variant._deserialize_json(
                 data["imageBasedTrickPlayVariants"]
             )
         )
@@ -412,7 +414,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_mpd_manifest_bandwidth_type
 
         out["mpd_manifest_bandwidth_type"] = (
-            capo_mediaconvert.types.dash_iso_mpd_manifest_bandwidth_type.deserialize_json(
+            capo_mediaconvert.types.dash_iso_mpd_manifest_bandwidth_type._deserialize_json(
                 data["mpdManifestBandwidthType"]
             )
         )
@@ -420,7 +422,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_mpd_profile
 
         out["mpd_profile"] = (
-            capo_mediaconvert.types.dash_iso_mpd_profile.deserialize_json(
+            capo_mediaconvert.types.dash_iso_mpd_profile._deserialize_json(
                 data["mpdProfile"]
             )
         )
@@ -428,7 +430,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_pts_offset_handling_for_b_frames
 
         out["pts_offset_handling_for_b_frames"] = (
-            capo_mediaconvert.types.dash_iso_pts_offset_handling_for_b_frames.deserialize_json(
+            capo_mediaconvert.types.dash_iso_pts_offset_handling_for_b_frames._deserialize_json(
                 data["ptsOffsetHandlingForBFrames"]
             )
         )
@@ -436,7 +438,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_segment_control
 
         out["segment_control"] = (
-            capo_mediaconvert.types.dash_iso_segment_control.deserialize_json(
+            capo_mediaconvert.types.dash_iso_segment_control._deserialize_json(
                 data["segmentControl"]
             )
         )
@@ -446,7 +448,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_segment_length_control
 
         out["segment_length_control"] = (
-            capo_mediaconvert.types.dash_iso_segment_length_control.deserialize_json(
+            capo_mediaconvert.types.dash_iso_segment_length_control._deserialize_json(
                 data["segmentLengthControl"]
             )
         )
@@ -454,7 +456,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_video_composition_offsets
 
         out["video_composition_offsets"] = (
-            capo_mediaconvert.types.dash_iso_video_composition_offsets.deserialize_json(
+            capo_mediaconvert.types.dash_iso_video_composition_offsets._deserialize_json(
                 data["videoCompositionOffsets"]
             )
         )
@@ -462,7 +464,7 @@ def deserialize_json(data: dict) -> DashIsoGroupSettings:
         import capo_mediaconvert.types.dash_iso_write_segment_timeline_in_representation
 
         out["write_segment_timeline_in_representation"] = (
-            capo_mediaconvert.types.dash_iso_write_segment_timeline_in_representation.deserialize_json(
+            capo_mediaconvert.types.dash_iso_write_segment_timeline_in_representation._deserialize_json(
                 data["writeSegmentTimelineInRepresentation"]
             )
         )

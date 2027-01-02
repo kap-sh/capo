@@ -20,6 +20,6 @@ class ListVPCConnectionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVPCConnectionsRequest) -> dict:
+def _serialize_json(value: ListVPCConnectionsRequest) -> dict:
     out: dict = {}
     return out

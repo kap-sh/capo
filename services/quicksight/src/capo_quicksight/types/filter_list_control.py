@@ -53,7 +53,7 @@ class FilterListControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterListControl) -> dict:
+def _serialize_json(value: FilterListControl) -> dict:
     out: dict = {}
     out["FilterControlId"] = value["filter_control_id"]
     out["Title"] = value.get("title", "")
@@ -62,21 +62,21 @@ def serialize_json(value: FilterListControl) -> dict:
         import capo_quicksight.types.list_control_display_options
 
         out["DisplayOptions"] = (
-            capo_quicksight.types.list_control_display_options.serialize_json(
+            capo_quicksight.types.list_control_display_options._serialize_json(
                 value["display_options"]
             )
         )
     if "type" in value:
         import capo_quicksight.types.sheet_control_list_type
 
-        out["Type"] = capo_quicksight.types.sheet_control_list_type.serialize_json(
+        out["Type"] = capo_quicksight.types.sheet_control_list_type._serialize_json(
             value["type"]
         )
     if "selectable_values" in value:
         import capo_quicksight.types.filter_selectable_values
 
         out["SelectableValues"] = (
-            capo_quicksight.types.filter_selectable_values.serialize_json(
+            capo_quicksight.types.filter_selectable_values._serialize_json(
                 value["selectable_values"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: FilterListControl) -> dict:
         import capo_quicksight.types.cascading_control_configuration
 
         out["CascadingControlConfiguration"] = (
-            capo_quicksight.types.cascading_control_configuration.serialize_json(
+            capo_quicksight.types.cascading_control_configuration._serialize_json(
                 value["cascading_control_configuration"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: FilterListControl) -> dict:
         import capo_quicksight.types.control_sort_configuration_list
 
         out["ControlSortConfigurations"] = (
-            capo_quicksight.types.control_sort_configuration_list.serialize_json(
+            capo_quicksight.types.control_sort_configuration_list._serialize_json(
                 value["control_sort_configurations"]
             )
         )
@@ -100,14 +100,14 @@ def serialize_json(value: FilterListControl) -> dict:
         import capo_quicksight.types.control_title_format_text
 
         out["ControlTitleFormatText"] = (
-            capo_quicksight.types.control_title_format_text.serialize_json(
+            capo_quicksight.types.control_title_format_text._serialize_json(
                 value["control_title_format_text"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FilterListControl:
+def _deserialize_json(data: dict) -> FilterListControl:
     out: FilterListControl = {}  # type: ignore[typeddict-item]
     if data.get("FilterControlId") is not None:
         out["filter_control_id"] = data["FilterControlId"]
@@ -125,21 +125,21 @@ def deserialize_json(data: dict) -> FilterListControl:
         import capo_quicksight.types.list_control_display_options
 
         out["display_options"] = (
-            capo_quicksight.types.list_control_display_options.deserialize_json(
+            capo_quicksight.types.list_control_display_options._deserialize_json(
                 data["DisplayOptions"]
             )
         )
     if data.get("Type") is not None:
         import capo_quicksight.types.sheet_control_list_type
 
-        out["type"] = capo_quicksight.types.sheet_control_list_type.deserialize_json(
+        out["type"] = capo_quicksight.types.sheet_control_list_type._deserialize_json(
             data["Type"]
         )
     if data.get("SelectableValues") is not None:
         import capo_quicksight.types.filter_selectable_values
 
         out["selectable_values"] = (
-            capo_quicksight.types.filter_selectable_values.deserialize_json(
+            capo_quicksight.types.filter_selectable_values._deserialize_json(
                 data["SelectableValues"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> FilterListControl:
         import capo_quicksight.types.cascading_control_configuration
 
         out["cascading_control_configuration"] = (
-            capo_quicksight.types.cascading_control_configuration.deserialize_json(
+            capo_quicksight.types.cascading_control_configuration._deserialize_json(
                 data["CascadingControlConfiguration"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> FilterListControl:
         import capo_quicksight.types.control_sort_configuration_list
 
         out["control_sort_configurations"] = (
-            capo_quicksight.types.control_sort_configuration_list.deserialize_json(
+            capo_quicksight.types.control_sort_configuration_list._deserialize_json(
                 data["ControlSortConfigurations"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> FilterListControl:
         import capo_quicksight.types.control_title_format_text
 
         out["control_title_format_text"] = (
-            capo_quicksight.types.control_title_format_text.deserialize_json(
+            capo_quicksight.types.control_title_format_text._deserialize_json(
                 data["ControlTitleFormatText"]
             )
         )

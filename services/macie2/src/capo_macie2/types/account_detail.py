@@ -16,7 +16,7 @@ class AccountDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountDetail) -> dict:
+def _serialize_json(value: AccountDetail) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["accountId"] = value["account_id"]

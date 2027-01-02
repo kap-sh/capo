@@ -11,21 +11,21 @@ JobStateTimeLimitActions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobStateTimeLimitActions) -> list:
+def _serialize_json(value: JobStateTimeLimitActions) -> list:
     import capo_batch.types.job_state_time_limit_action
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.job_state_time_limit_action.serialize_json(item))
+        out.append(capo_batch.types.job_state_time_limit_action._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> JobStateTimeLimitActions:
+def _deserialize_json(data: list) -> JobStateTimeLimitActions:
     import capo_batch.types.job_state_time_limit_action
 
     out: JobStateTimeLimitActions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.job_state_time_limit_action.deserialize_json(item))
+        out.append(capo_batch.types.job_state_time_limit_action._deserialize_json(item))
     return out

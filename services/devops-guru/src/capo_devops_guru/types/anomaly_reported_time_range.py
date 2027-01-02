@@ -16,12 +16,12 @@ class AnomalyReportedTimeRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnomalyReportedTimeRange:
+def _deserialize_json(data: dict) -> AnomalyReportedTimeRange:
     out: AnomalyReportedTimeRange = {}  # type: ignore[typeddict-item]
     if data.get("OpenTime") is not None:
         import capo_devops_guru.types.timestamp
 
-        out["open_time"] = capo_devops_guru.types.timestamp.deserialize_json(
+        out["open_time"] = capo_devops_guru.types.timestamp._deserialize_json(
             data["OpenTime"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> AnomalyReportedTimeRange:
     if data.get("CloseTime") is not None:
         import capo_devops_guru.types.timestamp
 
-        out["close_time"] = capo_devops_guru.types.timestamp.deserialize_json(
+        out["close_time"] = capo_devops_guru.types.timestamp._deserialize_json(
             data["CloseTime"]
         )
     return out

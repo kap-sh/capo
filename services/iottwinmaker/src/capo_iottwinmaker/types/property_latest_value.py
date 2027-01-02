@@ -21,13 +21,13 @@ class PropertyLatestValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertyLatestValue:
+def _deserialize_json(data: dict) -> PropertyLatestValue:
     out: PropertyLatestValue = {}  # type: ignore[typeddict-item]
     if data.get("propertyReference") is not None:
         import capo_iottwinmaker.types.entity_property_reference
 
         out["property_reference"] = (
-            capo_iottwinmaker.types.entity_property_reference.deserialize_json(
+            capo_iottwinmaker.types.entity_property_reference._deserialize_json(
                 data["propertyReference"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> PropertyLatestValue:
     if data.get("propertyValue") is not None:
         import capo_iottwinmaker.types.data_value
 
-        out["property_value"] = capo_iottwinmaker.types.data_value.deserialize_json(
+        out["property_value"] = capo_iottwinmaker.types.data_value._deserialize_json(
             data["propertyValue"]
         )
     return out

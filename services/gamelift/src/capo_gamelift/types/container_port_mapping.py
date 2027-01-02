@@ -19,7 +19,7 @@ class ContainerPortMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerPortMapping:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerPortMapping:
     out: ContainerPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("ContainerPort") is not None:
         out["container_port"] = data["ContainerPort"]
@@ -28,14 +28,14 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerPortMapping:
     if data.get("Protocol") is not None:
         import capo_gamelift.types.ip_protocol
 
-        out["protocol"] = capo_gamelift.types.ip_protocol.deserialize_aws_json_1_1(
+        out["protocol"] = capo_gamelift.types.ip_protocol._deserialize_aws_json_1_1(
             data["Protocol"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ContainerPortMapping:
+def _deserialize_cbor(data: dict) -> ContainerPortMapping:
     out: ContainerPortMapping = {}  # type: ignore[typeddict-item]
     if data.get("ContainerPort") is not None:
         out["container_port"] = data["ContainerPort"]
@@ -44,13 +44,13 @@ def deserialize_cbor(data: dict) -> ContainerPortMapping:
     if data.get("Protocol") is not None:
         import capo_gamelift.types.ip_protocol
 
-        out["protocol"] = capo_gamelift.types.ip_protocol.deserialize_cbor(
+        out["protocol"] = capo_gamelift.types.ip_protocol._deserialize_cbor(
             data["Protocol"]
         )
     return out
 
 
-def redact_sensitive(value: ContainerPortMapping) -> dict[str, Any]:
+def _redact_sensitive(value: ContainerPortMapping) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "container_port" in value:
         out["container_port"] = "*** Sensitive Data Redacted ***"

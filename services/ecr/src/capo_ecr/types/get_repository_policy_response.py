@@ -22,7 +22,7 @@ class GetRepositoryPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRepositoryPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRepositoryPolicyResponse:
     out: GetRepositoryPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]

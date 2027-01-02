@@ -9,12 +9,12 @@ ProbeList: TypeAlias = list["capo_networkmonitor.types.probe.Probe"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProbeList:
+def _deserialize_json(data: list) -> ProbeList:
     import capo_networkmonitor.types.probe
 
     out: ProbeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkmonitor.types.probe.deserialize_json(item))
+        out.append(capo_networkmonitor.types.probe._deserialize_json(item))
     return out

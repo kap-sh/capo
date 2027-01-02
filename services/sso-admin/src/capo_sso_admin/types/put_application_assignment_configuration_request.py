@@ -17,7 +17,9 @@ class PutApplicationAssignmentConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutApplicationAssignmentConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: PutApplicationAssignmentConfigurationRequest,
+) -> dict:
     out: dict = {}
     out["ApplicationArn"] = value["application_arn"]
     out["AssignmentRequired"] = value["assignment_required"]

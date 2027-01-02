@@ -13,19 +13,19 @@ InstanceIpv4PrefixList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceIpv4PrefixList:
+def _deserialize_ec2_query(el: Element) -> InstanceIpv4PrefixList:
     import capo_ec2.types.instance_ipv4_prefix
 
     out: InstanceIpv4PrefixList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.instance_ipv4_prefix.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_ipv4_prefix._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceIpv4PrefixList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceIpv4PrefixList:
     import capo_ec2.types.instance_ipv4_prefix
 
     out: InstanceIpv4PrefixList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.instance_ipv4_prefix.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_ipv4_prefix._deserialize_ec2_query(child))
     return out

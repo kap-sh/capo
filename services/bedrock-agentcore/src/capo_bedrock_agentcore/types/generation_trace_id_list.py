@@ -9,5 +9,5 @@ GenerationTraceIdList: TypeAlias = list["capo_bedrock_agentcore.types.trace_id.T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationTraceIdList) -> list:
+def _serialize_json(value: GenerationTraceIdList) -> list:
     return list(value)

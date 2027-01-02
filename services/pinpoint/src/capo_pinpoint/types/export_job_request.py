@@ -21,7 +21,7 @@ class ExportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportJobRequest) -> dict:
+def _serialize_json(value: ExportJobRequest) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]

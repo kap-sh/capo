@@ -20,32 +20,34 @@ class Scope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scope) -> dict:
+def _serialize_json(value: Scope) -> dict:
     out: dict = {}
     import capo_wellarchitected.types.pillars
 
-    out["pillars"] = capo_wellarchitected.types.pillars.serialize_json(value["pillars"])
+    out["pillars"] = capo_wellarchitected.types.pillars._serialize_json(
+        value["pillars"]
+    )
     if "goal_ids" in value:
         import capo_wellarchitected.types.goal_id_list
 
-        out["goalIds"] = capo_wellarchitected.types.goal_id_list.serialize_json(
+        out["goalIds"] = capo_wellarchitected.types.goal_id_list._serialize_json(
             value["goal_ids"]
         )
     if "items" in value:
         import capo_wellarchitected.types.pillar_items
 
-        out["items"] = capo_wellarchitected.types.pillar_items.serialize_json(
+        out["items"] = capo_wellarchitected.types.pillar_items._serialize_json(
             value["items"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Scope:
+def _deserialize_json(data: dict) -> Scope:
     out: Scope = {}  # type: ignore[typeddict-item]
     if data.get("pillars") is not None:
         import capo_wellarchitected.types.pillars
 
-        out["pillars"] = capo_wellarchitected.types.pillars.deserialize_json(
+        out["pillars"] = capo_wellarchitected.types.pillars._deserialize_json(
             data["pillars"]
         )
     else:
@@ -53,13 +55,13 @@ def deserialize_json(data: dict) -> Scope:
     if data.get("goalIds") is not None:
         import capo_wellarchitected.types.goal_id_list
 
-        out["goal_ids"] = capo_wellarchitected.types.goal_id_list.deserialize_json(
+        out["goal_ids"] = capo_wellarchitected.types.goal_id_list._deserialize_json(
             data["goalIds"]
         )
     if data.get("items") is not None:
         import capo_wellarchitected.types.pillar_items
 
-        out["items"] = capo_wellarchitected.types.pillar_items.deserialize_json(
+        out["items"] = capo_wellarchitected.types.pillar_items._deserialize_json(
             data["items"]
         )
     return out

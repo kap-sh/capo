@@ -35,7 +35,7 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Certificate:
+def _deserialize_json(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("thumbprint") is not None:
         out["thumbprint"] = data["thumbprint"]
@@ -46,20 +46,20 @@ def deserialize_json(data: dict) -> Certificate:
     if data.get("notValidBefore") is not None:
         import capo_workspaces_web.types.timestamp
 
-        out["not_valid_before"] = capo_workspaces_web.types.timestamp.deserialize_json(
+        out["not_valid_before"] = capo_workspaces_web.types.timestamp._deserialize_json(
             data["notValidBefore"]
         )
     if data.get("notValidAfter") is not None:
         import capo_workspaces_web.types.timestamp
 
-        out["not_valid_after"] = capo_workspaces_web.types.timestamp.deserialize_json(
+        out["not_valid_after"] = capo_workspaces_web.types.timestamp._deserialize_json(
             data["notValidAfter"]
         )
     if data.get("body") is not None:
         import capo_workspaces_web.types.certificate_authority_body
 
         out["body"] = (
-            capo_workspaces_web.types.certificate_authority_body.deserialize_json(
+            capo_workspaces_web.types.certificate_authority_body._deserialize_json(
                 data["body"]
             )
         )

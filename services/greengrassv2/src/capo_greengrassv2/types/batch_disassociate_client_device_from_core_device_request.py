@@ -19,13 +19,13 @@ class BatchDisassociateClientDeviceFromCoreDeviceRequest(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisassociateClientDeviceFromCoreDeviceRequest) -> dict:
+def _serialize_json(value: BatchDisassociateClientDeviceFromCoreDeviceRequest) -> dict:
     out: dict = {}
     if "entries" in value:
         import capo_greengrassv2.types.disassociate_client_device_from_core_device_entry_list
 
         out["entries"] = (
-            capo_greengrassv2.types.disassociate_client_device_from_core_device_entry_list.serialize_json(
+            capo_greengrassv2.types.disassociate_client_device_from_core_device_entry_list._serialize_json(
                 value["entries"]
             )
         )

@@ -9,10 +9,10 @@ TagFilters: TypeAlias = list["capo_cloudwatch_logs.types.tag_filter.TagFilter"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagFilters) -> list:
+def _serialize_aws_json_1_1(value: TagFilters) -> list:
     import capo_cloudwatch_logs.types.tag_filter
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatch_logs.types.tag_filter.serialize_aws_json_1_1(item))
+        out.append(capo_cloudwatch_logs.types.tag_filter._serialize_aws_json_1_1(item))
     return out

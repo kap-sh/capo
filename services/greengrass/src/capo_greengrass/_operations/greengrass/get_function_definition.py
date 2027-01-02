@@ -31,7 +31,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_greengrass.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_greengrass.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case _:
@@ -43,7 +43,7 @@ def handle_response(
 ) -> (
     capo_greengrass.types.get_function_definition_response.GetFunctionDefinitionResponse
 ):
-    out: capo_greengrass.types.get_function_definition_response.GetFunctionDefinitionResponse = capo_greengrass.types.get_function_definition_response.deserialize_json(
+    out: capo_greengrass.types.get_function_definition_response.GetFunctionDefinitionResponse = capo_greengrass.types.get_function_definition_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -54,7 +54,7 @@ async def async_handle_response(
 ) -> (
     capo_greengrass.types.get_function_definition_response.GetFunctionDefinitionResponse
 ):
-    out: capo_greengrass.types.get_function_definition_response.GetFunctionDefinitionResponse = capo_greengrass.types.get_function_definition_response.deserialize_json(
+    out: capo_greengrass.types.get_function_definition_response.GetFunctionDefinitionResponse = capo_greengrass.types.get_function_definition_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

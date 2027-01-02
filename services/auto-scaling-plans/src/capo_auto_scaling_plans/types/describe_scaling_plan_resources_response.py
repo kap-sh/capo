@@ -19,13 +19,13 @@ class DescribeScalingPlanResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeScalingPlanResourcesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeScalingPlanResourcesResponse:
     out: DescribeScalingPlanResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScalingPlanResources") is not None:
         import capo_auto_scaling_plans.types.scaling_plan_resources
 
         out["scaling_plan_resources"] = (
-            capo_auto_scaling_plans.types.scaling_plan_resources.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.scaling_plan_resources._deserialize_aws_json_1_1(
                 data["ScalingPlanResources"]
             )
         )

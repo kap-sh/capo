@@ -11,7 +11,7 @@ ConnectPeerSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectPeerSummaryList:
+def _deserialize_json(data: list) -> ConnectPeerSummaryList:
     import capo_networkmanager.types.connect_peer_summary
 
     out: ConnectPeerSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ConnectPeerSummaryList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.connect_peer_summary.deserialize_json(item)
+            capo_networkmanager.types.connect_peer_summary._deserialize_json(item)
         )
     return out

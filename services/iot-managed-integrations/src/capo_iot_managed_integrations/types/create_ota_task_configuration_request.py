@@ -31,7 +31,7 @@ class CreateOtaTaskConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOtaTaskConfigurationRequest) -> dict:
+def _serialize_json(value: CreateOtaTaskConfigurationRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -41,7 +41,7 @@ def serialize_json(value: CreateOtaTaskConfigurationRequest) -> dict:
         import capo_iot_managed_integrations.types.push_config
 
         out["PushConfig"] = (
-            capo_iot_managed_integrations.types.push_config.serialize_json(
+            capo_iot_managed_integrations.types.push_config._serialize_json(
                 value["push_config"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: CreateOtaTaskConfigurationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateOtaTaskConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOtaTaskConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

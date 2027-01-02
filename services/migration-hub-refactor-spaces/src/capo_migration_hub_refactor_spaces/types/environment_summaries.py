@@ -11,7 +11,7 @@ EnvironmentSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnvironmentSummaries:
+def _deserialize_json(data: list) -> EnvironmentSummaries:
     import capo_migration_hub_refactor_spaces.types.environment_summary
 
     out: EnvironmentSummaries = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> EnvironmentSummaries:
         if item is None:
             continue
         out.append(
-            capo_migration_hub_refactor_spaces.types.environment_summary.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.environment_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: EnvironmentSummaries) -> list[Any]:
+def _redact_sensitive(value: EnvironmentSummaries) -> list[Any]:
     import capo_migration_hub_refactor_spaces.types.environment_summary
 
     return [
-        capo_migration_hub_refactor_spaces.types.environment_summary.redact_sensitive(
+        capo_migration_hub_refactor_spaces.types.environment_summary._redact_sensitive(
             item
         )
         for item in value

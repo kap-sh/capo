@@ -16,18 +16,18 @@ class ActivityWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActivityWindow:
+def _deserialize_json(data: dict) -> ActivityWindow:
     out: ActivityWindow = {}  # type: ignore[typeddict-item]
     if data.get("firstSeenAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["first_seen_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["first_seen_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["firstSeenAt"]
         )
     if data.get("lastSeenAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["last_seen_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["last_seen_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["lastSeenAt"]
         )
     return out

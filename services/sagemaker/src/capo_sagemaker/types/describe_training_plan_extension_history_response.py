@@ -19,7 +19,7 @@ class DescribeTrainingPlanExtensionHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeTrainingPlanExtensionHistoryResponse:
     out: DescribeTrainingPlanExtensionHistoryResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.training_plan_extensions
 
         out["training_plan_extensions"] = (
-            capo_sagemaker.types.training_plan_extensions.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_extensions._deserialize_aws_json_1_1(
                 data["TrainingPlanExtensions"]
             )
         )

@@ -10,6 +10,6 @@ class SubmitMultiRegionAccessPointRoutesResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> SubmitMultiRegionAccessPointRoutesResult:
+def _deserialize_xml(el: Element) -> SubmitMultiRegionAccessPointRoutesResult:
     out: SubmitMultiRegionAccessPointRoutesResult = {}  # type: ignore[typeddict-item]
     return out

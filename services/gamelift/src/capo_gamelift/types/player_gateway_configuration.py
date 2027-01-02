@@ -16,26 +16,26 @@ class PlayerGatewayConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlayerGatewayConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: PlayerGatewayConfiguration) -> dict:
     out: dict = {}
     if "game_server_ip_protocol_supported" in value:
         import capo_gamelift.types.game_server_ip_protocol_supported
 
         out["GameServerIpProtocolSupported"] = (
-            capo_gamelift.types.game_server_ip_protocol_supported.serialize_aws_json_1_1(
+            capo_gamelift.types.game_server_ip_protocol_supported._serialize_aws_json_1_1(
                 value["game_server_ip_protocol_supported"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PlayerGatewayConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> PlayerGatewayConfiguration:
     out: PlayerGatewayConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("GameServerIpProtocolSupported") is not None:
         import capo_gamelift.types.game_server_ip_protocol_supported
 
         out["game_server_ip_protocol_supported"] = (
-            capo_gamelift.types.game_server_ip_protocol_supported.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_server_ip_protocol_supported._deserialize_aws_json_1_1(
                 data["GameServerIpProtocolSupported"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerGatewayConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PlayerGatewayConfiguration) -> dict:
+def _serialize_cbor(value: PlayerGatewayConfiguration) -> dict:
     out: dict = {}
     if "game_server_ip_protocol_supported" in value:
         import capo_gamelift.types.game_server_ip_protocol_supported
 
         out["GameServerIpProtocolSupported"] = (
-            capo_gamelift.types.game_server_ip_protocol_supported.serialize_cbor(
+            capo_gamelift.types.game_server_ip_protocol_supported._serialize_cbor(
                 value["game_server_ip_protocol_supported"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> PlayerGatewayConfiguration:
+def _deserialize_cbor(data: dict) -> PlayerGatewayConfiguration:
     out: PlayerGatewayConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("GameServerIpProtocolSupported") is not None:
         import capo_gamelift.types.game_server_ip_protocol_supported
 
         out["game_server_ip_protocol_supported"] = (
-            capo_gamelift.types.game_server_ip_protocol_supported.deserialize_cbor(
+            capo_gamelift.types.game_server_ip_protocol_supported._deserialize_cbor(
                 data["GameServerIpProtocolSupported"]
             )
         )

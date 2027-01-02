@@ -14,12 +14,12 @@ class UpdateBrandProfileFromRegistrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBrandProfileFromRegistrationOutput:
+def _deserialize_json(data: dict) -> UpdateBrandProfileFromRegistrationOutput:
     out: UpdateBrandProfileFromRegistrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_endusermessaging.types.job_results
 
-        out["results"] = capo_endusermessaging.types.job_results.deserialize_json(
+        out["results"] = capo_endusermessaging.types.job_results._deserialize_json(
             data["results"]
         )
     else:

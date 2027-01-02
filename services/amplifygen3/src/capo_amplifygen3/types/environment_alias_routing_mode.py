@@ -9,9 +9,9 @@ EnvironmentAliasRoutingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentAliasRoutingMode) -> str:
+def _serialize_json(value: EnvironmentAliasRoutingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EnvironmentAliasRoutingMode:
+def _deserialize_json(data: str) -> EnvironmentAliasRoutingMode:
     return cast(EnvironmentAliasRoutingMode, data)

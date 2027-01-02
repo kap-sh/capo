@@ -8,6 +8,6 @@ class UntagContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UntagContactResponse:
+def _deserialize_json(data: dict) -> UntagContactResponse:
     out: UntagContactResponse = {}  # type: ignore[typeddict-item]
     return out

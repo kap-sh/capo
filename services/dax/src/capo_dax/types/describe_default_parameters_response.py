@@ -17,14 +17,14 @@ class DescribeDefaultParametersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDefaultParametersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDefaultParametersResponse:
     out: DescribeDefaultParametersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Parameters") is not None:
         import capo_dax.types.parameter_list
 
-        out["parameters"] = capo_dax.types.parameter_list.deserialize_aws_json_1_1(
+        out["parameters"] = capo_dax.types.parameter_list._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     return out

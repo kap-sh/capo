@@ -27,13 +27,13 @@ class Processor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Processor) -> dict:
+def _serialize_json(value: Processor) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_chime_sdk_messaging.types.processor_configuration
 
     out["Configuration"] = (
-        capo_chime_sdk_messaging.types.processor_configuration.serialize_json(
+        capo_chime_sdk_messaging.types.processor_configuration._serialize_json(
             value["configuration"]
         )
     )
@@ -41,14 +41,14 @@ def serialize_json(value: Processor) -> dict:
     import capo_chime_sdk_messaging.types.fallback_action
 
     out["FallbackAction"] = (
-        capo_chime_sdk_messaging.types.fallback_action.serialize_json(
+        capo_chime_sdk_messaging.types.fallback_action._serialize_json(
             value["fallback_action"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> Processor:
+def _deserialize_json(data: dict) -> Processor:
     out: Processor = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Processor:
         import capo_chime_sdk_messaging.types.processor_configuration
 
         out["configuration"] = (
-            capo_chime_sdk_messaging.types.processor_configuration.deserialize_json(
+            capo_chime_sdk_messaging.types.processor_configuration._deserialize_json(
                 data["Configuration"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> Processor:
         import capo_chime_sdk_messaging.types.fallback_action
 
         out["fallback_action"] = (
-            capo_chime_sdk_messaging.types.fallback_action.deserialize_json(
+            capo_chime_sdk_messaging.types.fallback_action._deserialize_json(
                 data["FallbackAction"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> Processor:
     return out
 
 
-def redact_sensitive(value: Processor) -> dict[str, Any]:
+def _redact_sensitive(value: Processor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -19,13 +19,13 @@ class ReplacePermissionAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplacePermissionAssociationsResponse:
+def _deserialize_json(data: dict) -> ReplacePermissionAssociationsResponse:
     out: ReplacePermissionAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("replacePermissionAssociationsWork") is not None:
         import capo_ram.types.replace_permission_associations_work
 
         out["replace_permission_associations_work"] = (
-            capo_ram.types.replace_permission_associations_work.deserialize_json(
+            capo_ram.types.replace_permission_associations_work._deserialize_json(
                 data["replacePermissionAssociationsWork"]
             )
         )

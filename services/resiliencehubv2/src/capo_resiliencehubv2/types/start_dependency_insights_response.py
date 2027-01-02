@@ -16,13 +16,13 @@ class StartDependencyInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDependencyInsightsResponse:
+def _deserialize_json(data: dict) -> StartDependencyInsightsResponse:
     out: StartDependencyInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.dependency_insights_status
 
         out["status"] = (
-            capo_resiliencehubv2.types.dependency_insights_status.deserialize_json(
+            capo_resiliencehubv2.types.dependency_insights_status._deserialize_json(
                 data["status"]
             )
         )

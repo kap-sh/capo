@@ -47,27 +47,27 @@ class SavingsPlanRate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SavingsPlanRate:
+def _deserialize_json(data: dict) -> SavingsPlanRate:
     out: SavingsPlanRate = {}  # type: ignore[typeddict-item]
     if data.get("rate") is not None:
         out["rate"] = data["rate"]
     if data.get("currency") is not None:
         import capo_savingsplans.types.currency_code
 
-        out["currency"] = capo_savingsplans.types.currency_code.deserialize_json(
+        out["currency"] = capo_savingsplans.types.currency_code._deserialize_json(
             data["currency"]
         )
     if data.get("unit") is not None:
         import capo_savingsplans.types.savings_plan_rate_unit
 
-        out["unit"] = capo_savingsplans.types.savings_plan_rate_unit.deserialize_json(
+        out["unit"] = capo_savingsplans.types.savings_plan_rate_unit._deserialize_json(
             data["unit"]
         )
     if data.get("productType") is not None:
         import capo_savingsplans.types.savings_plan_product_type
 
         out["product_type"] = (
-            capo_savingsplans.types.savings_plan_product_type.deserialize_json(
+            capo_savingsplans.types.savings_plan_product_type._deserialize_json(
                 data["productType"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> SavingsPlanRate:
         import capo_savingsplans.types.savings_plan_rate_service_code
 
         out["service_code"] = (
-            capo_savingsplans.types.savings_plan_rate_service_code.deserialize_json(
+            capo_savingsplans.types.savings_plan_rate_service_code._deserialize_json(
                 data["serviceCode"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> SavingsPlanRate:
         import capo_savingsplans.types.savings_plan_rate_property_list
 
         out["properties"] = (
-            capo_savingsplans.types.savings_plan_rate_property_list.deserialize_json(
+            capo_savingsplans.types.savings_plan_rate_property_list._deserialize_json(
                 data["properties"]
             )
         )

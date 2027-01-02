@@ -22,7 +22,7 @@ class AttachDiskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachDiskRequest) -> dict:
+def _serialize_aws_json_1_1(value: AttachDiskRequest) -> dict:
     out: dict = {}
     out["diskName"] = value["disk_name"]
     out["instanceName"] = value["instance_name"]

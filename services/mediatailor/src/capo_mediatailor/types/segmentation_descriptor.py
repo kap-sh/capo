@@ -23,7 +23,7 @@ class SegmentationDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentationDescriptor) -> dict:
+def _serialize_json(value: SegmentationDescriptor) -> dict:
     out: dict = {}
     if "segmentation_event_id" in value:
         out["SegmentationEventId"] = value["segmentation_event_id"]
@@ -44,7 +44,7 @@ def serialize_json(value: SegmentationDescriptor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SegmentationDescriptor:
+def _deserialize_json(data: dict) -> SegmentationDescriptor:
     out: SegmentationDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("SegmentationEventId") is not None:
         out["segmentation_event_id"] = data["SegmentationEventId"]

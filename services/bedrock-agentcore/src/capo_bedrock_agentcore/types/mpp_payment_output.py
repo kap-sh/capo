@@ -21,7 +21,7 @@ class MppPaymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MppPaymentOutput:
+def _deserialize_json(data: dict) -> MppPaymentOutput:
     out: MppPaymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> MppPaymentOutput:
     return out
 
 
-def redact_sensitive(value: MppPaymentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: MppPaymentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payment_credential" in value:
         out["payment_credential"] = "*** Sensitive Data Redacted ***"

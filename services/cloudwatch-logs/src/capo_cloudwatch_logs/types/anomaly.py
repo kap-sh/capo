@@ -67,7 +67,7 @@ class Anomaly(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Anomaly:
+def _deserialize_aws_json_1_1(data: dict) -> Anomaly:
     out: Anomaly = {}  # type: ignore[typeddict-item]
     if data.get("anomalyId") is not None:
         out["anomaly_id"] = data["anomalyId"]
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> Anomaly:
     if data.get("state") is not None:
         import capo_cloudwatch_logs.types.state
 
-        out["state"] = capo_cloudwatch_logs.types.state.deserialize_aws_json_1_1(
+        out["state"] = capo_cloudwatch_logs.types.state._deserialize_aws_json_1_1(
             data["state"]
         )
     else:
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> Anomaly:
         import capo_cloudwatch_logs.types.histogram
 
         out["histogram"] = (
-            capo_cloudwatch_logs.types.histogram.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.histogram._deserialize_aws_json_1_1(
                 data["histogram"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> Anomaly:
         import capo_cloudwatch_logs.types.log_samples
 
         out["log_samples"] = (
-            capo_cloudwatch_logs.types.log_samples.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_samples._deserialize_aws_json_1_1(
                 data["logSamples"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> Anomaly:
         import capo_cloudwatch_logs.types.pattern_tokens
 
         out["pattern_tokens"] = (
-            capo_cloudwatch_logs.types.pattern_tokens.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.pattern_tokens._deserialize_aws_json_1_1(
                 data["patternTokens"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> Anomaly:
         import capo_cloudwatch_logs.types.log_group_arn_list
 
         out["log_group_arn_list"] = (
-            capo_cloudwatch_logs.types.log_group_arn_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_arn_list._deserialize_aws_json_1_1(
                 data["logGroupArnList"]
             )
         )

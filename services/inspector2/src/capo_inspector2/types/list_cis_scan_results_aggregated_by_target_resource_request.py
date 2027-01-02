@@ -35,14 +35,14 @@ class ListCisScanResultsAggregatedByTargetResourceRequest(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCisScanResultsAggregatedByTargetResourceRequest) -> dict:
+def _serialize_json(value: ListCisScanResultsAggregatedByTargetResourceRequest) -> dict:
     out: dict = {}
     out["scanArn"] = value["scan_arn"]
     if "filter_criteria" in value:
         import capo_inspector2.types.cis_scan_results_aggregated_by_target_resource_filter_criteria
 
         out["filterCriteria"] = (
-            capo_inspector2.types.cis_scan_results_aggregated_by_target_resource_filter_criteria.serialize_json(
+            capo_inspector2.types.cis_scan_results_aggregated_by_target_resource_filter_criteria._serialize_json(
                 value["filter_criteria"]
             )
         )
@@ -50,14 +50,14 @@ def serialize_json(value: ListCisScanResultsAggregatedByTargetResourceRequest) -
         import capo_inspector2.types.cis_scan_results_aggregated_by_target_resource_sort_by
 
         out["sortBy"] = (
-            capo_inspector2.types.cis_scan_results_aggregated_by_target_resource_sort_by.serialize_json(
+            capo_inspector2.types.cis_scan_results_aggregated_by_target_resource_sort_by._serialize_json(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_inspector2.types.cis_sort_order
 
-        out["sortOrder"] = capo_inspector2.types.cis_sort_order.serialize_json(
+        out["sortOrder"] = capo_inspector2.types.cis_sort_order._serialize_json(
             value["sort_order"]
         )
     if "next_token" in value:

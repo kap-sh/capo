@@ -18,13 +18,13 @@ class ListLogGroupsForQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLogGroupsForQueryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListLogGroupsForQueryResponse:
     out: ListLogGroupsForQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("logGroupIdentifiers") is not None:
         import capo_cloudwatch_logs.types.log_group_identifiers
 
         out["log_group_identifiers"] = (
-            capo_cloudwatch_logs.types.log_group_identifiers.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_identifiers._deserialize_aws_json_1_1(
                 data["logGroupIdentifiers"]
             )
         )

@@ -14,6 +14,6 @@ class StartResourceProviderSyncInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartResourceProviderSyncInput) -> dict:
+def _serialize_json(value: StartResourceProviderSyncInput) -> dict:
     out: dict = {}
     return out

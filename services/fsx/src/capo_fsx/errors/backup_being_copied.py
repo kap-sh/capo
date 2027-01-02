@@ -18,7 +18,7 @@ class BackupBeingCopied_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BackupBeingCopied_:
+def _deserialize_aws_json_1_1(data: dict) -> BackupBeingCopied_:
     out: BackupBeingCopied_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -50,7 +50,7 @@ class BackupBeingCopied(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "BackupBeingCopied":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

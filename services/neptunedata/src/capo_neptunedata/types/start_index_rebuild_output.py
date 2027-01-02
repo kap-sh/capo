@@ -25,12 +25,12 @@ class StartIndexRebuildOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartIndexRebuildOutput:
+def _deserialize_json(data: dict) -> StartIndexRebuildOutput:
     out: StartIndexRebuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_neptunedata.types.rebuild_status
 
-        out["status"] = capo_neptunedata.types.rebuild_status.deserialize_json(
+        out["status"] = capo_neptunedata.types.rebuild_status._deserialize_json(
             data["status"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> StartIndexRebuildOutput:
     if data.get("scope") is not None:
         import capo_neptunedata.types.scope
 
-        out["scope"] = capo_neptunedata.types.scope.deserialize_json(data["scope"])
+        out["scope"] = capo_neptunedata.types.scope._deserialize_json(data["scope"])
     else:
         import typing
 
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> StartIndexRebuildOutput:
         import capo_neptunedata.types.write_buffer_size
 
         out["write_buffer_size"] = (
-            capo_neptunedata.types.write_buffer_size.deserialize_json(
+            capo_neptunedata.types.write_buffer_size._deserialize_json(
                 data["writeBufferSize"]
             )
         )

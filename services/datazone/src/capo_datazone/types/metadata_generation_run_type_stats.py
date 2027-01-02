@@ -11,7 +11,7 @@ MetadataGenerationRunTypeStats: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetadataGenerationRunTypeStats:
+def _deserialize_json(data: list) -> MetadataGenerationRunTypeStats:
     import capo_datazone.types.metadata_generation_run_type_stat
 
     out: MetadataGenerationRunTypeStats = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> MetadataGenerationRunTypeStats:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.metadata_generation_run_type_stat.deserialize_json(item)
+            capo_datazone.types.metadata_generation_run_type_stat._deserialize_json(
+                item
+            )
         )
     return out

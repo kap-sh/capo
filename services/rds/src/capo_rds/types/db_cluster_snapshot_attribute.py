@@ -21,7 +21,7 @@ class DBClusterSnapshotAttribute(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterSnapshotAttribute:
+def _deserialize_query(el: Element) -> DBClusterSnapshotAttribute:
     out: DBClusterSnapshotAttribute = {}  # type: ignore[typeddict-item]
     child_attribute_name = el.find("AttributeName")
     if child_attribute_name is not None:
@@ -30,7 +30,9 @@ def deserialize_query(el: Element) -> DBClusterSnapshotAttribute:
     if child_attribute_values is not None:
         import capo_rds.types.attribute_value_list
 
-        out["attribute_values"] = capo_rds.types.attribute_value_list.deserialize_query(
-            child_attribute_values
+        out["attribute_values"] = (
+            capo_rds.types.attribute_value_list._deserialize_query(
+                child_attribute_values
+            )
         )
     return out

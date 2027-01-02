@@ -24,14 +24,14 @@ class DescribeFleetInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeFleetInstancesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeFleetInstancesResult:
     out: DescribeFleetInstancesResult = {}  # type: ignore[typeddict-item]
     child_active_instances = el.find("activeInstanceSet")
     if child_active_instances is not None:
         import capo_ec2.types.active_instance_set
 
         out["active_instances"] = (
-            capo_ec2.types.active_instance_set.deserialize_ec2_query(
+            capo_ec2.types.active_instance_set._deserialize_ec2_query(
                 child_active_instances
             )
         )

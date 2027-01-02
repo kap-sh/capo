@@ -36,7 +36,7 @@ class DateTimeConverter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DateTimeConverter) -> dict:
+def _serialize_aws_json_1_1(value: DateTimeConverter) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     out["target"] = value["target"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: DateTimeConverter) -> dict:
     import capo_cloudwatch_logs.types.match_patterns
 
     out["matchPatterns"] = (
-        capo_cloudwatch_logs.types.match_patterns.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.match_patterns._serialize_aws_json_1_1(
             value["match_patterns"]
         )
     )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: DateTimeConverter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DateTimeConverter:
+def _deserialize_aws_json_1_1(data: dict) -> DateTimeConverter:
     out: DateTimeConverter = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> DateTimeConverter:
         import capo_cloudwatch_logs.types.match_patterns
 
         out["match_patterns"] = (
-            capo_cloudwatch_logs.types.match_patterns.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.match_patterns._deserialize_aws_json_1_1(
                 data["matchPatterns"]
             )
         )

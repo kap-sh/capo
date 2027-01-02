@@ -11,12 +11,12 @@ PackageDetailsForAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageDetailsForAssociationList) -> list:
+def _serialize_json(value: PackageDetailsForAssociationList) -> list:
     import capo_opensearch.types.package_details_for_association
 
     out: list = []
     for item in value:
         out.append(
-            capo_opensearch.types.package_details_for_association.serialize_json(item)
+            capo_opensearch.types.package_details_for_association._serialize_json(item)
         )
     return out

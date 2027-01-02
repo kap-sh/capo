@@ -20,23 +20,25 @@ class TerminologyData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TerminologyData) -> dict:
+def _serialize_aws_json_1_1(value: TerminologyData) -> dict:
     out: dict = {}
     import capo_translate.types.terminology_file
 
-    out["File"] = capo_translate.types.terminology_file.serialize_aws_json_1_1(
+    out["File"] = capo_translate.types.terminology_file._serialize_aws_json_1_1(
         value["file"]
     )
     import capo_translate.types.terminology_data_format
 
-    out["Format"] = capo_translate.types.terminology_data_format.serialize_aws_json_1_1(
-        value["format"]
+    out["Format"] = (
+        capo_translate.types.terminology_data_format._serialize_aws_json_1_1(
+            value["format"]
+        )
     )
     if "directionality" in value:
         import capo_translate.types.directionality
 
         out["Directionality"] = (
-            capo_translate.types.directionality.serialize_aws_json_1_1(
+            capo_translate.types.directionality._serialize_aws_json_1_1(
                 value["directionality"]
             )
         )
@@ -44,26 +46,26 @@ def serialize_aws_json_1_1(value: TerminologyData) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TerminologyData) -> dict:
+def _serialize_cbor(value: TerminologyData) -> dict:
     out: dict = {}
     import capo_translate.types.terminology_file
 
-    out["File"] = capo_translate.types.terminology_file.serialize_cbor(value["file"])
+    out["File"] = capo_translate.types.terminology_file._serialize_cbor(value["file"])
     import capo_translate.types.terminology_data_format
 
-    out["Format"] = capo_translate.types.terminology_data_format.serialize_cbor(
+    out["Format"] = capo_translate.types.terminology_data_format._serialize_cbor(
         value["format"]
     )
     if "directionality" in value:
         import capo_translate.types.directionality
 
-        out["Directionality"] = capo_translate.types.directionality.serialize_cbor(
+        out["Directionality"] = capo_translate.types.directionality._serialize_cbor(
             value["directionality"]
         )
     return out
 
 
-def redact_sensitive(value: TerminologyData) -> dict[str, Any]:
+def _redact_sensitive(value: TerminologyData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file" in value:
         out["file"] = "*** Sensitive Data Redacted ***"

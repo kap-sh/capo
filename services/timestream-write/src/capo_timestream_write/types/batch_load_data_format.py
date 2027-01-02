@@ -6,9 +6,9 @@ BatchLoadDataFormat: TypeAlias = Literal["CSV",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchLoadDataFormat) -> str:
+def _serialize_aws_json_1_0(value: BatchLoadDataFormat) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> BatchLoadDataFormat:
+def _deserialize_aws_json_1_0(data: str) -> BatchLoadDataFormat:
     return cast(BatchLoadDataFormat, data)

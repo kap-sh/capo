@@ -11,12 +11,12 @@ FunctionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FunctionSummaryList:
+def _deserialize_json(data: list) -> FunctionSummaryList:
     import capo_lambda_web.types.function_summary
 
     out: FunctionSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda_web.types.function_summary.deserialize_json(item))
+        out.append(capo_lambda_web.types.function_summary._deserialize_json(item))
     return out

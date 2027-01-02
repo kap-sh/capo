@@ -18,13 +18,13 @@ class DetectTextFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectTextFilters) -> dict:
+def _serialize_aws_json_1_1(value: DetectTextFilters) -> dict:
     out: dict = {}
     if "word_filter" in value:
         import capo_rekognition.types.detection_filter
 
         out["WordFilter"] = (
-            capo_rekognition.types.detection_filter.serialize_aws_json_1_1(
+            capo_rekognition.types.detection_filter._serialize_aws_json_1_1(
                 value["word_filter"]
             )
         )
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: DetectTextFilters) -> dict:
         import capo_rekognition.types.regions_of_interest
 
         out["RegionsOfInterest"] = (
-            capo_rekognition.types.regions_of_interest.serialize_aws_json_1_1(
+            capo_rekognition.types.regions_of_interest._serialize_aws_json_1_1(
                 value["regions_of_interest"]
             )
         )

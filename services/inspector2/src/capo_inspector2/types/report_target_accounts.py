@@ -9,5 +9,5 @@ ReportTargetAccounts: TypeAlias = list["capo_inspector2.types.account_id.Account
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportTargetAccounts) -> list:
+def _serialize_json(value: ReportTargetAccounts) -> list:
     return list(value)

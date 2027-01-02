@@ -17,14 +17,14 @@ class GetThingConnectivityDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetThingConnectivityDataRequest) -> dict:
+def _serialize_json(value: GetThingConnectivityDataRequest) -> dict:
     out: dict = {}
     if "include_socket_information" in value:
         out["includeSocketInformation"] = value["include_socket_information"]
     return out
 
 
-def redact_sensitive(value: GetThingConnectivityDataRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetThingConnectivityDataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "thing_name" in value:
         out["thing_name"] = "*** Sensitive Data Redacted ***"

@@ -8,6 +8,6 @@ class UpdatePrimaryEmailAddressResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdatePrimaryEmailAddressResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdatePrimaryEmailAddressResponse:
     out: UpdatePrimaryEmailAddressResponse = {}  # type: ignore[typeddict-item]
     return out

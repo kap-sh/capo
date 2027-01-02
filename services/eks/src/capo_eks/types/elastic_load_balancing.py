@@ -19,27 +19,27 @@ class ElasticLoadBalancing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElasticLoadBalancing) -> dict:
+def _serialize_json(value: ElasticLoadBalancing) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     if "gateway_api" in value:
         import capo_eks.types.gateway_api_configuration
 
-        out["gatewayApi"] = capo_eks.types.gateway_api_configuration.serialize_json(
+        out["gatewayApi"] = capo_eks.types.gateway_api_configuration._serialize_json(
             value["gateway_api"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ElasticLoadBalancing:
+def _deserialize_json(data: dict) -> ElasticLoadBalancing:
     out: ElasticLoadBalancing = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
     if data.get("gatewayApi") is not None:
         import capo_eks.types.gateway_api_configuration
 
-        out["gateway_api"] = capo_eks.types.gateway_api_configuration.deserialize_json(
+        out["gateway_api"] = capo_eks.types.gateway_api_configuration._deserialize_json(
             data["gatewayApi"]
         )
     return out

@@ -26,12 +26,12 @@ ConsolidationConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConsolidationConfiguration:
+def _deserialize_json(data: dict) -> ConsolidationConfiguration:
     if data.get("customConsolidationConfiguration") is not None:
         import capo_bedrock_agentcore_control.types.custom_consolidation_configuration
 
         return {
-            "customConsolidationConfiguration": capo_bedrock_agentcore_control.types.custom_consolidation_configuration.deserialize_json(
+            "customConsolidationConfiguration": capo_bedrock_agentcore_control.types.custom_consolidation_configuration._deserialize_json(
                 data["customConsolidationConfiguration"]
             )
         }
@@ -46,13 +46,13 @@ def deserialize_json(data: dict) -> ConsolidationConfiguration:
         )
 
 
-def redact_sensitive(value: ConsolidationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ConsolidationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customConsolidationConfiguration" in value:
         import capo_bedrock_agentcore_control.types.custom_consolidation_configuration
 
         out["customConsolidationConfiguration"] = (
-            capo_bedrock_agentcore_control.types.custom_consolidation_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.custom_consolidation_configuration._redact_sensitive(
                 value["customConsolidationConfiguration"]
             )
         )

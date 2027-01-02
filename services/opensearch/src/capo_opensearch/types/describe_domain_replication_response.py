@@ -22,20 +22,20 @@ class DescribeDomainReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDomainReplicationResponse:
+def _deserialize_json(data: dict) -> DescribeDomainReplicationResponse:
     out: DescribeDomainReplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainArn") is not None:
         out["domain_arn"] = data["DomainArn"]
     if data.get("Role") is not None:
         import capo_opensearch.types.replication_role
 
-        out["role"] = capo_opensearch.types.replication_role.deserialize_json(
+        out["role"] = capo_opensearch.types.replication_role._deserialize_json(
             data["Role"]
         )
     if data.get("Peers") is not None:
         import capo_opensearch.types.replication_peer_list
 
-        out["peers"] = capo_opensearch.types.replication_peer_list.deserialize_json(
+        out["peers"] = capo_opensearch.types.replication_peer_list._deserialize_json(
             data["Peers"]
         )
     return out

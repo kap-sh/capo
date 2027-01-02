@@ -20,24 +20,24 @@ class AnomalyObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnomalyObject:
+def _deserialize_json(data: dict) -> AnomalyObject:
     out: AnomalyObject = {}  # type: ignore[typeddict-item]
     if data.get("profileType") is not None:
         import capo_guardduty.types.profile_type
 
-        out["profile_type"] = capo_guardduty.types.profile_type.deserialize_json(
+        out["profile_type"] = capo_guardduty.types.profile_type._deserialize_json(
             data["profileType"]
         )
     if data.get("profileSubtype") is not None:
         import capo_guardduty.types.profile_subtype
 
-        out["profile_subtype"] = capo_guardduty.types.profile_subtype.deserialize_json(
+        out["profile_subtype"] = capo_guardduty.types.profile_subtype._deserialize_json(
             data["profileSubtype"]
         )
     if data.get("observations") is not None:
         import capo_guardduty.types.observations
 
-        out["observations"] = capo_guardduty.types.observations.deserialize_json(
+        out["observations"] = capo_guardduty.types.observations._deserialize_json(
             data["observations"]
         )
     return out

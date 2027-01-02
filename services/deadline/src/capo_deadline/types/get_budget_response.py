@@ -58,7 +58,7 @@ class GetBudgetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBudgetResponse:
+def _deserialize_json(data: dict) -> GetBudgetResponse:
     out: GetBudgetResponse = {}  # type: ignore[typeddict-item]
     if data.get("budgetId") is not None:
         out["budget_id"] = data["budgetId"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> GetBudgetResponse:
         import capo_deadline.types.usage_tracking_resource
 
         out["usage_tracking_resource"] = (
-            capo_deadline.types.usage_tracking_resource.deserialize_json(
+            capo_deadline.types.usage_tracking_resource._deserialize_json(
                 data["usageTrackingResource"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> GetBudgetResponse:
     if data.get("status") is not None:
         import capo_deadline.types.budget_status
 
-        out["status"] = capo_deadline.types.budget_status.deserialize_json(
+        out["status"] = capo_deadline.types.budget_status._deserialize_json(
             data["status"]
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> GetBudgetResponse:
     if data.get("usages") is not None:
         import capo_deadline.types.consumed_usages
 
-        out["usages"] = capo_deadline.types.consumed_usages.deserialize_json(
+        out["usages"] = capo_deadline.types.consumed_usages._deserialize_json(
             data["usages"]
         )
     else:
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> GetBudgetResponse:
     if data.get("createdAt") is not None:
         import capo_deadline.types.created_at
 
-        out["created_at"] = capo_deadline.types.created_at.deserialize_json(
+        out["created_at"] = capo_deadline.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> GetBudgetResponse:
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("description") is not None:
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> GetBudgetResponse:
         import capo_deadline.types.response_budget_action_list
 
         out["actions"] = (
-            capo_deadline.types.response_budget_action_list.deserialize_json(
+            capo_deadline.types.response_budget_action_list._deserialize_json(
                 data["actions"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> GetBudgetResponse:
     if data.get("schedule") is not None:
         import capo_deadline.types.budget_schedule
 
-        out["schedule"] = capo_deadline.types.budget_schedule.deserialize_json(
+        out["schedule"] = capo_deadline.types.budget_schedule._deserialize_json(
             data["schedule"]
         )
     else:
@@ -147,13 +147,13 @@ def deserialize_json(data: dict) -> GetBudgetResponse:
     if data.get("queueStoppedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["queue_stopped_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["queue_stopped_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["queueStoppedAt"]
         )
     return out
 
 
-def redact_sensitive(value: GetBudgetResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetBudgetResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -161,7 +161,7 @@ def redact_sensitive(value: GetBudgetResponse) -> dict[str, Any]:
         import capo_deadline.types.response_budget_action_list
 
         out["actions"] = (
-            capo_deadline.types.response_budget_action_list.redact_sensitive(
+            capo_deadline.types.response_budget_action_list._redact_sensitive(
                 value["actions"]
             )
         )

@@ -17,7 +17,7 @@ class PasswordData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PasswordData:
+def _deserialize_aws_json_1_1(data: dict) -> PasswordData:
     out: PasswordData = {}  # type: ignore[typeddict-item]
     if data.get("ciphertext") is not None:
         out["ciphertext"] = data["ciphertext"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> PasswordData:
     return out
 
 
-def redact_sensitive(value: PasswordData) -> dict[str, Any]:
+def _redact_sensitive(value: PasswordData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ciphertext" in value:
         out["ciphertext"] = "*** Sensitive Data Redacted ***"

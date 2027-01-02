@@ -48,15 +48,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "HealthCheckAlreadyExists":
-            raise capo_route_53.errors.health_check_already_exists.HealthCheckAlreadyExists.from_xml(
+            raise capo_route_53.errors.health_check_already_exists.HealthCheckAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "TooManyHealthChecks":
-            raise capo_route_53.errors.too_many_health_checks.TooManyHealthChecks.from_xml(
+            raise capo_route_53.errors.too_many_health_checks.TooManyHealthChecks._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_health_check_response.CreateHealthCheckResponse:
     out: capo_route_53.types.create_health_check_response.CreateHealthCheckResponse = (
-        capo_route_53.types.create_health_check_response.deserialize_xml(
+        capo_route_53.types.create_health_check_response._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -82,7 +82,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_health_check_response.CreateHealthCheckResponse:
     out: capo_route_53.types.create_health_check_response.CreateHealthCheckResponse = (
-        capo_route_53.types.create_health_check_response.deserialize_xml(
+        capo_route_53.types.create_health_check_response._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -142,7 +142,7 @@ def build_request(
     if "caller_reference" in input_:
         SubElement(root, "CallerReference").text = input_["caller_reference"]
     if "health_check_config" in input_:
-        capo_route_53.types.health_check_config.serialize_xml(
+        capo_route_53.types.health_check_config._serialize_xml(
             input_["health_check_config"], root, "HealthCheckConfig"
         )
     body: bytes | None = tostring(root)

@@ -17,12 +17,12 @@ class ListJobTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListJobTemplatesResponse:
+def _deserialize_json(data: dict) -> ListJobTemplatesResponse:
     out: ListJobTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("templates") is not None:
         import capo_emr_containers.types.job_templates
 
-        out["templates"] = capo_emr_containers.types.job_templates.deserialize_json(
+        out["templates"] = capo_emr_containers.types.job_templates._deserialize_json(
             data["templates"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> ListJobTemplatesResponse:
     return out
 
 
-def redact_sensitive(value: ListJobTemplatesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListJobTemplatesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "templates" in value:
         import capo_emr_containers.types.job_templates
 
-        out["templates"] = capo_emr_containers.types.job_templates.redact_sensitive(
+        out["templates"] = capo_emr_containers.types.job_templates._redact_sensitive(
             value["templates"]
         )
     return out

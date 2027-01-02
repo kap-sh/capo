@@ -46,7 +46,7 @@ PhysicalTable: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhysicalTable) -> dict:
+def _serialize_json(value: PhysicalTable) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PhysicalTable: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: PhysicalTable) -> dict:
         import capo_quicksight.types.relational_table
 
         return {
-            "RelationalTable": capo_quicksight.types.relational_table.serialize_json(
+            "RelationalTable": capo_quicksight.types.relational_table._serialize_json(
                 value["RelationalTable"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: PhysicalTable) -> dict:
         import capo_quicksight.types.custom_sql
 
         return {
-            "CustomSql": capo_quicksight.types.custom_sql.serialize_json(
+            "CustomSql": capo_quicksight.types.custom_sql._serialize_json(
                 value["CustomSql"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: PhysicalTable) -> dict:
         import capo_quicksight.types.s3_source
 
         return {
-            "S3Source": capo_quicksight.types.s3_source.serialize_json(
+            "S3Source": capo_quicksight.types.s3_source._serialize_json(
                 value["S3Source"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: PhysicalTable) -> dict:
         import capo_quicksight.types.saa_s_table
 
         return {
-            "SaaSTable": capo_quicksight.types.saa_s_table.serialize_json(
+            "SaaSTable": capo_quicksight.types.saa_s_table._serialize_json(
                 value["SaaSTable"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_json(value: PhysicalTable) -> dict:
         import capo_quicksight.types.file_source
 
         return {
-            "FileSource": capo_quicksight.types.file_source.serialize_json(
+            "FileSource": capo_quicksight.types.file_source._serialize_json(
                 value["FileSource"]
             )
         }
@@ -95,12 +95,12 @@ def serialize_json(value: PhysicalTable) -> dict:
         raise SerializationError("PhysicalTable: no variant present")
 
 
-def deserialize_json(data: dict) -> PhysicalTable:
+def _deserialize_json(data: dict) -> PhysicalTable:
     if data.get("RelationalTable") is not None:
         import capo_quicksight.types.relational_table
 
         return {
-            "RelationalTable": capo_quicksight.types.relational_table.deserialize_json(
+            "RelationalTable": capo_quicksight.types.relational_table._deserialize_json(
                 data["RelationalTable"]
             )
         }
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> PhysicalTable:
         import capo_quicksight.types.custom_sql
 
         return {
-            "CustomSql": capo_quicksight.types.custom_sql.deserialize_json(
+            "CustomSql": capo_quicksight.types.custom_sql._deserialize_json(
                 data["CustomSql"]
             )
         }
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> PhysicalTable:
         import capo_quicksight.types.s3_source
 
         return {
-            "S3Source": capo_quicksight.types.s3_source.deserialize_json(
+            "S3Source": capo_quicksight.types.s3_source._deserialize_json(
                 data["S3Source"]
             )
         }
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> PhysicalTable:
         import capo_quicksight.types.saa_s_table
 
         return {
-            "SaaSTable": capo_quicksight.types.saa_s_table.deserialize_json(
+            "SaaSTable": capo_quicksight.types.saa_s_table._deserialize_json(
                 data["SaaSTable"]
             )
         }
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> PhysicalTable:
         import capo_quicksight.types.file_source
 
         return {
-            "FileSource": capo_quicksight.types.file_source.deserialize_json(
+            "FileSource": capo_quicksight.types.file_source._deserialize_json(
                 data["FileSource"]
             )
         }
@@ -145,12 +145,12 @@ def deserialize_json(data: dict) -> PhysicalTable:
         raise DeserializationError("PhysicalTable: no recognized variant key")
 
 
-def redact_sensitive(value: PhysicalTable) -> dict[str, Any]:
+def _redact_sensitive(value: PhysicalTable) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "CustomSql" in value:
         import capo_quicksight.types.custom_sql
 
-        out["CustomSql"] = capo_quicksight.types.custom_sql.redact_sensitive(
+        out["CustomSql"] = capo_quicksight.types.custom_sql._redact_sensitive(
             value["CustomSql"]
         )
     return out

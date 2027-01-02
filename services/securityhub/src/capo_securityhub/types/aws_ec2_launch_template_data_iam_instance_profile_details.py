@@ -16,7 +16,7 @@ class AwsEc2LaunchTemplateDataIamInstanceProfileDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataIamInstanceProfileDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataIamInstanceProfileDetails) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataIamInstanceProfileDetails) -> 
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataIamInstanceProfileDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataIamInstanceProfileDetails:
     out: AwsEc2LaunchTemplateDataIamInstanceProfileDetails = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

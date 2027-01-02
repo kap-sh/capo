@@ -9,12 +9,12 @@ Warnings: TypeAlias = list["capo_elastic_transcoder.types.warning.Warning"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Warnings:
+def _deserialize_json(data: list) -> Warnings:
     import capo_elastic_transcoder.types.warning
 
     out: Warnings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elastic_transcoder.types.warning.deserialize_json(item))
+        out.append(capo_elastic_transcoder.types.warning._deserialize_json(item))
     return out

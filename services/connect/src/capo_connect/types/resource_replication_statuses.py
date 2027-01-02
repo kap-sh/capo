@@ -11,7 +11,7 @@ ResourceReplicationStatuses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceReplicationStatuses:
+def _deserialize_json(data: list) -> ResourceReplicationStatuses:
     import capo_connect.types.resource_replication_status
 
     out: ResourceReplicationStatuses = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ResourceReplicationStatuses:
         if item is None:
             continue
         out.append(
-            capo_connect.types.resource_replication_status.deserialize_json(item)
+            capo_connect.types.resource_replication_status._deserialize_json(item)
         )
     return out

@@ -22,13 +22,13 @@ class ExecutionPausedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionPausedDetails:
+def _deserialize_json(data: dict) -> ExecutionPausedDetails:
     out: ExecutionPausedDetails = {}  # type: ignore[typeddict-item]
     if data.get("PauseRequestTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
         out["pause_request_timestamp"] = (
-            capo_lambda.types.execution_timestamp.deserialize_json(
+            capo_lambda.types.execution_timestamp._deserialize_json(
                 data["PauseRequestTimestamp"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ExecutionPausedDetails:
     if data.get("Reason") is not None:
         import capo_lambda.types.event_pause_reason
 
-        out["reason"] = capo_lambda.types.event_pause_reason.deserialize_json(
+        out["reason"] = capo_lambda.types.event_pause_reason._deserialize_json(
             data["Reason"]
         )
     if data.get("ExecutionTimeoutPaused") is not None:
@@ -51,12 +51,12 @@ def deserialize_json(data: dict) -> ExecutionPausedDetails:
     return out
 
 
-def redact_sensitive(value: ExecutionPausedDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ExecutionPausedDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "reason" in value:
         import capo_lambda.types.event_pause_reason
 
-        out["reason"] = capo_lambda.types.event_pause_reason.redact_sensitive(
+        out["reason"] = capo_lambda.types.event_pause_reason._redact_sensitive(
             value["reason"]
         )
     return out

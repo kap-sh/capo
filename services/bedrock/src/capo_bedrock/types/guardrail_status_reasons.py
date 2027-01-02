@@ -11,9 +11,9 @@ GuardrailStatusReasons: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailStatusReasons:
+def _deserialize_json(data: list) -> GuardrailStatusReasons:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: GuardrailStatusReasons) -> list[Any]:
+def _redact_sensitive(value: GuardrailStatusReasons) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

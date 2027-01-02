@@ -25,7 +25,7 @@ class UpdateCampaignOutboundCallConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCampaignOutboundCallConfigRequest) -> dict:
+def _serialize_json(value: UpdateCampaignOutboundCallConfigRequest) -> dict:
     out: dict = {}
     if "connect_contact_flow_id" in value:
         out["connectContactFlowId"] = value["connect_contact_flow_id"]
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateCampaignOutboundCallConfigRequest) -> dict:
         import capo_connectcampaigns.types.answer_machine_detection_config
 
         out["answerMachineDetectionConfig"] = (
-            capo_connectcampaigns.types.answer_machine_detection_config.serialize_json(
+            capo_connectcampaigns.types.answer_machine_detection_config._serialize_json(
                 value["answer_machine_detection_config"]
             )
         )

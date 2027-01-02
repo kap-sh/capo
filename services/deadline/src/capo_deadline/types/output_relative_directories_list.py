@@ -9,9 +9,9 @@ OutputRelativeDirectoriesList: TypeAlias = list["capo_deadline.types.string.Stri
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputRelativeDirectoriesList) -> list:
+def _serialize_json(value: OutputRelativeDirectoriesList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> OutputRelativeDirectoriesList:
+def _deserialize_json(data: list) -> OutputRelativeDirectoriesList:
     return [item for item in data if item is not None]

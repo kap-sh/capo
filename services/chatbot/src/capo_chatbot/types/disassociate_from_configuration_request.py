@@ -17,7 +17,7 @@ class DisassociateFromConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateFromConfigurationRequest) -> dict:
+def _serialize_json(value: DisassociateFromConfigurationRequest) -> dict:
     out: dict = {}
     out["Resource"] = value["resource"]
     out["ChatConfiguration"] = value["chat_configuration"]

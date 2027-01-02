@@ -36,31 +36,31 @@ class ListEphemeridesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEphemeridesRequest) -> dict:
+def _serialize_json(value: ListEphemeridesRequest) -> dict:
     out: dict = {}
     if "satellite_id" in value:
         out["satelliteId"] = value["satellite_id"]
     if "ephemeris_type" in value:
         import capo_groundstation.types.ephemeris_type
 
-        out["ephemerisType"] = capo_groundstation.types.ephemeris_type.serialize_json(
+        out["ephemerisType"] = capo_groundstation.types.ephemeris_type._serialize_json(
             value["ephemeris_type"]
         )
     import capo_groundstation.types._prelude.timestamp
 
-    out["startTime"] = capo_groundstation.types._prelude.timestamp.serialize_json(
+    out["startTime"] = capo_groundstation.types._prelude.timestamp._serialize_json(
         value["start_time"]
     )
     import capo_groundstation.types._prelude.timestamp
 
-    out["endTime"] = capo_groundstation.types._prelude.timestamp.serialize_json(
+    out["endTime"] = capo_groundstation.types._prelude.timestamp._serialize_json(
         value["end_time"]
     )
     if "status_list" in value:
         import capo_groundstation.types.ephemeris_status_list
 
         out["statusList"] = (
-            capo_groundstation.types.ephemeris_status_list.serialize_json(
+            capo_groundstation.types.ephemeris_status_list._serialize_json(
                 value["status_list"]
             )
         )

@@ -26,13 +26,13 @@ class CreateConfigurationSetEventDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfigurationSetEventDestinationRequest) -> dict:
+def _serialize_json(value: CreateConfigurationSetEventDestinationRequest) -> dict:
     out: dict = {}
     out["EventDestinationName"] = value["event_destination_name"]
     import capo_sesv2.types.event_destination_definition
 
     out["EventDestination"] = (
-        capo_sesv2.types.event_destination_definition.serialize_json(
+        capo_sesv2.types.event_destination_definition._serialize_json(
             value["event_destination"]
         )
     )

@@ -20,18 +20,18 @@ class CreateTelemetryRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTelemetryRuleInput) -> dict:
+def _serialize_json(value: CreateTelemetryRuleInput) -> dict:
     out: dict = {}
     out["RuleName"] = value["rule_name"]
     import capo_observabilityadmin.types.telemetry_rule
 
-    out["Rule"] = capo_observabilityadmin.types.telemetry_rule.serialize_json(
+    out["Rule"] = capo_observabilityadmin.types.telemetry_rule._serialize_json(
         value["rule"]
     )
     if "tags" in value:
         import capo_observabilityadmin.types.tag_map_input
 
-        out["Tags"] = capo_observabilityadmin.types.tag_map_input.serialize_json(
+        out["Tags"] = capo_observabilityadmin.types.tag_map_input._serialize_json(
             value["tags"]
         )
     return out

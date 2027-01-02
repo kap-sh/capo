@@ -25,20 +25,20 @@ class ServiceStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceStatistics:
+def _deserialize_json(data: dict) -> ServiceStatistics:
     out: ServiceStatistics = {}  # type: ignore[typeddict-item]
     if data.get("OkCount") is not None:
         out["ok_count"] = data["OkCount"]
     if data.get("ErrorStatistics") is not None:
         import capo_xray.types.error_statistics
 
-        out["error_statistics"] = capo_xray.types.error_statistics.deserialize_json(
+        out["error_statistics"] = capo_xray.types.error_statistics._deserialize_json(
             data["ErrorStatistics"]
         )
     if data.get("FaultStatistics") is not None:
         import capo_xray.types.fault_statistics
 
-        out["fault_statistics"] = capo_xray.types.fault_statistics.deserialize_json(
+        out["fault_statistics"] = capo_xray.types.fault_statistics._deserialize_json(
             data["FaultStatistics"]
         )
     if data.get("TotalCount") is not None:

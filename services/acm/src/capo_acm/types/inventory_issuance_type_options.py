@@ -8,6 +8,6 @@ class InventoryIssuanceTypeOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryIssuanceTypeOptions) -> dict:
+def _serialize_aws_json_1_1(value: InventoryIssuanceTypeOptions) -> dict:
     out: dict = {}
     return out

@@ -18,7 +18,7 @@ class IpamResourceTag(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamResourceTag:
+def _deserialize_ec2_query(el: Element) -> IpamResourceTag:
     out: IpamResourceTag = {}  # type: ignore[typeddict-item]
     child_key = el.find("key")
     if child_key is not None:

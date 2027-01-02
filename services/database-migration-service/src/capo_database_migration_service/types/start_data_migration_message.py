@@ -17,13 +17,13 @@ class StartDataMigrationMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartDataMigrationMessage) -> dict:
+def _serialize_aws_json_1_1(value: StartDataMigrationMessage) -> dict:
     out: dict = {}
     out["DataMigrationIdentifier"] = value["data_migration_identifier"]
     import capo_database_migration_service.types.start_replication_migration_type_value
 
     out["StartType"] = (
-        capo_database_migration_service.types.start_replication_migration_type_value.serialize_aws_json_1_1(
+        capo_database_migration_service.types.start_replication_migration_type_value._serialize_aws_json_1_1(
             value["start_type"]
         )
     )

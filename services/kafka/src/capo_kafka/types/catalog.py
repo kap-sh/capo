@@ -16,7 +16,7 @@ class Catalog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Catalog) -> dict:
+def _serialize_json(value: Catalog) -> dict:
     out: dict = {}
     if "catalog_arn" in value:
         out["catalogArn"] = value["catalog_arn"]
@@ -25,7 +25,7 @@ def serialize_json(value: Catalog) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Catalog:
+def _deserialize_json(data: dict) -> Catalog:
     out: Catalog = {}  # type: ignore[typeddict-item]
     if data.get("catalogArn") is not None:
         out["catalog_arn"] = data["catalogArn"]

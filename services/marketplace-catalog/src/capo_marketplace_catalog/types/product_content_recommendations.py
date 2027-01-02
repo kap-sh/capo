@@ -47,13 +47,13 @@ class ProductContentRecommendations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProductContentRecommendations:
+def _deserialize_json(data: dict) -> ProductContentRecommendations:
     out: ProductContentRecommendations = {}  # type: ignore[typeddict-item]
     if data.get("ProductTitle") is not None:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["product_title"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["ProductTitle"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ProductContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["short_description"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["ShortDescription"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ProductContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["long_description"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["LongDescription"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ProductContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["support_description"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["SupportDescription"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> ProductContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["highlights"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["Highlights"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> ProductContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["search_keywords"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["SearchKeywords"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> ProductContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["categories"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["Categories"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> ProductContentRecommendations:
         import capo_marketplace_catalog.types.content_recommendation
 
         out["additional_resources"] = (
-            capo_marketplace_catalog.types.content_recommendation.deserialize_json(
+            capo_marketplace_catalog.types.content_recommendation._deserialize_json(
                 data["AdditionalResources"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> ProductContentRecommendations:
         import capo_marketplace_catalog.types.citation_list
 
         out["citations"] = (
-            capo_marketplace_catalog.types.citation_list.deserialize_json(
+            capo_marketplace_catalog.types.citation_list._deserialize_json(
                 data["Citations"]
             )
         )

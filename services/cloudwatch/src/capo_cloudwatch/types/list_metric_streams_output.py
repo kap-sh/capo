@@ -21,7 +21,7 @@ class ListMetricStreamsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListMetricStreamsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListMetricStreamsOutput:
     out: ListMetricStreamsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListMetricStreamsOutput:
         import capo_cloudwatch.types.metric_stream_entries
 
         out["entries"] = (
-            capo_cloudwatch.types.metric_stream_entries.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_entries._deserialize_aws_json_1_0(
                 data["Entries"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListMetricStreamsOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListMetricStreamsOutput:
+def _deserialize_query(el: Element) -> ListMetricStreamsOutput:
     out: ListMetricStreamsOutput = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
@@ -46,21 +46,21 @@ def deserialize_query(el: Element) -> ListMetricStreamsOutput:
     if child_entries is not None:
         import capo_cloudwatch.types.metric_stream_entries
 
-        out["entries"] = capo_cloudwatch.types.metric_stream_entries.deserialize_query(
+        out["entries"] = capo_cloudwatch.types.metric_stream_entries._deserialize_query(
             child_entries
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListMetricStreamsOutput:
+def _deserialize_cbor(data: dict) -> ListMetricStreamsOutput:
     out: ListMetricStreamsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Entries") is not None:
         import capo_cloudwatch.types.metric_stream_entries
 
-        out["entries"] = capo_cloudwatch.types.metric_stream_entries.deserialize_cbor(
+        out["entries"] = capo_cloudwatch.types.metric_stream_entries._deserialize_cbor(
             data["Entries"]
         )
     return out

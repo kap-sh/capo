@@ -11,14 +11,14 @@ CustomerTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerTypeList) -> list:
+def _serialize_json(value: CustomerTypeList) -> list:
     import capo_appmonetization.types.customer_type
 
     out: list = []
     for item in value:
-        out.append(capo_appmonetization.types.customer_type.serialize_json(item))
+        out.append(capo_appmonetization.types.customer_type._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: CustomerTypeList) -> list[Any]:
+def _redact_sensitive(value: CustomerTypeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

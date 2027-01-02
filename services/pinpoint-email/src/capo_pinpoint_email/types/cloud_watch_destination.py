@@ -14,25 +14,25 @@ class CloudWatchDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchDestination) -> dict:
+def _serialize_json(value: CloudWatchDestination) -> dict:
     out: dict = {}
     import capo_pinpoint_email.types.cloud_watch_dimension_configurations
 
     out["DimensionConfigurations"] = (
-        capo_pinpoint_email.types.cloud_watch_dimension_configurations.serialize_json(
+        capo_pinpoint_email.types.cloud_watch_dimension_configurations._serialize_json(
             value["dimension_configurations"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchDestination:
+def _deserialize_json(data: dict) -> CloudWatchDestination:
     out: CloudWatchDestination = {}  # type: ignore[typeddict-item]
     if data.get("DimensionConfigurations") is not None:
         import capo_pinpoint_email.types.cloud_watch_dimension_configurations
 
         out["dimension_configurations"] = (
-            capo_pinpoint_email.types.cloud_watch_dimension_configurations.deserialize_json(
+            capo_pinpoint_email.types.cloud_watch_dimension_configurations._deserialize_json(
                 data["DimensionConfigurations"]
             )
         )

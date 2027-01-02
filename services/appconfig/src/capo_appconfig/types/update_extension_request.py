@@ -26,20 +26,20 @@ class UpdateExtensionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateExtensionRequest) -> dict:
+def _serialize_json(value: UpdateExtensionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     if "actions" in value:
         import capo_appconfig.types.actions_map
 
-        out["Actions"] = capo_appconfig.types.actions_map.serialize_json(
+        out["Actions"] = capo_appconfig.types.actions_map._serialize_json(
             value["actions"]
         )
     if "parameters" in value:
         import capo_appconfig.types.parameter_map
 
-        out["Parameters"] = capo_appconfig.types.parameter_map.serialize_json(
+        out["Parameters"] = capo_appconfig.types.parameter_map._serialize_json(
             value["parameters"]
         )
     if "version_number" in value:

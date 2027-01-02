@@ -18,7 +18,7 @@ class X12ElementLengthValidationRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12ElementLengthValidationRule) -> dict:
+def _serialize_aws_json_1_0(value: X12ElementLengthValidationRule) -> dict:
     out: dict = {}
     out["elementId"] = value["element_id"]
     out["maxLength"] = value["max_length"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_0(value: X12ElementLengthValidationRule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12ElementLengthValidationRule:
+def _deserialize_aws_json_1_0(data: dict) -> X12ElementLengthValidationRule:
     out: X12ElementLengthValidationRule = {}  # type: ignore[typeddict-item]
     if data.get("elementId") is not None:
         out["element_id"] = data["elementId"]

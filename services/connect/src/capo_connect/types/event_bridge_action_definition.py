@@ -14,13 +14,13 @@ class EventBridgeActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventBridgeActionDefinition) -> dict:
+def _serialize_json(value: EventBridgeActionDefinition) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> EventBridgeActionDefinition:
+def _deserialize_json(data: dict) -> EventBridgeActionDefinition:
     out: EventBridgeActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

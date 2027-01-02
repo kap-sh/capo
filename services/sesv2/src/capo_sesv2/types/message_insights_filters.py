@@ -43,43 +43,43 @@ class MessageInsightsFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageInsightsFilters) -> dict:
+def _serialize_json(value: MessageInsightsFilters) -> dict:
     out: dict = {}
     if "from_email_address" in value:
         import capo_sesv2.types.email_address_filter_list
 
         out["FromEmailAddress"] = (
-            capo_sesv2.types.email_address_filter_list.serialize_json(
+            capo_sesv2.types.email_address_filter_list._serialize_json(
                 value["from_email_address"]
             )
         )
     if "destination" in value:
         import capo_sesv2.types.email_address_filter_list
 
-        out["Destination"] = capo_sesv2.types.email_address_filter_list.serialize_json(
+        out["Destination"] = capo_sesv2.types.email_address_filter_list._serialize_json(
             value["destination"]
         )
     if "subject" in value:
         import capo_sesv2.types.email_subject_filter_list
 
-        out["Subject"] = capo_sesv2.types.email_subject_filter_list.serialize_json(
+        out["Subject"] = capo_sesv2.types.email_subject_filter_list._serialize_json(
             value["subject"]
         )
     if "isp" in value:
         import capo_sesv2.types.isp_filter_list
 
-        out["Isp"] = capo_sesv2.types.isp_filter_list.serialize_json(value["isp"])
+        out["Isp"] = capo_sesv2.types.isp_filter_list._serialize_json(value["isp"])
     if "tenant_name" in value:
         import capo_sesv2.types.tenant_name_filter_list
 
-        out["TenantName"] = capo_sesv2.types.tenant_name_filter_list.serialize_json(
+        out["TenantName"] = capo_sesv2.types.tenant_name_filter_list._serialize_json(
             value["tenant_name"]
         )
     if "last_delivery_event" in value:
         import capo_sesv2.types.last_delivery_event_list
 
         out["LastDeliveryEvent"] = (
-            capo_sesv2.types.last_delivery_event_list.serialize_json(
+            capo_sesv2.types.last_delivery_event_list._serialize_json(
                 value["last_delivery_event"]
             )
         )
@@ -87,20 +87,20 @@ def serialize_json(value: MessageInsightsFilters) -> dict:
         import capo_sesv2.types.last_engagement_event_list
 
         out["LastEngagementEvent"] = (
-            capo_sesv2.types.last_engagement_event_list.serialize_json(
+            capo_sesv2.types.last_engagement_event_list._serialize_json(
                 value["last_engagement_event"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MessageInsightsFilters:
+def _deserialize_json(data: dict) -> MessageInsightsFilters:
     out: MessageInsightsFilters = {}  # type: ignore[typeddict-item]
     if data.get("FromEmailAddress") is not None:
         import capo_sesv2.types.email_address_filter_list
 
         out["from_email_address"] = (
-            capo_sesv2.types.email_address_filter_list.deserialize_json(
+            capo_sesv2.types.email_address_filter_list._deserialize_json(
                 data["FromEmailAddress"]
             )
         )
@@ -108,31 +108,31 @@ def deserialize_json(data: dict) -> MessageInsightsFilters:
         import capo_sesv2.types.email_address_filter_list
 
         out["destination"] = (
-            capo_sesv2.types.email_address_filter_list.deserialize_json(
+            capo_sesv2.types.email_address_filter_list._deserialize_json(
                 data["Destination"]
             )
         )
     if data.get("Subject") is not None:
         import capo_sesv2.types.email_subject_filter_list
 
-        out["subject"] = capo_sesv2.types.email_subject_filter_list.deserialize_json(
+        out["subject"] = capo_sesv2.types.email_subject_filter_list._deserialize_json(
             data["Subject"]
         )
     if data.get("Isp") is not None:
         import capo_sesv2.types.isp_filter_list
 
-        out["isp"] = capo_sesv2.types.isp_filter_list.deserialize_json(data["Isp"])
+        out["isp"] = capo_sesv2.types.isp_filter_list._deserialize_json(data["Isp"])
     if data.get("TenantName") is not None:
         import capo_sesv2.types.tenant_name_filter_list
 
-        out["tenant_name"] = capo_sesv2.types.tenant_name_filter_list.deserialize_json(
+        out["tenant_name"] = capo_sesv2.types.tenant_name_filter_list._deserialize_json(
             data["TenantName"]
         )
     if data.get("LastDeliveryEvent") is not None:
         import capo_sesv2.types.last_delivery_event_list
 
         out["last_delivery_event"] = (
-            capo_sesv2.types.last_delivery_event_list.deserialize_json(
+            capo_sesv2.types.last_delivery_event_list._deserialize_json(
                 data["LastDeliveryEvent"]
             )
         )
@@ -140,20 +140,20 @@ def deserialize_json(data: dict) -> MessageInsightsFilters:
         import capo_sesv2.types.last_engagement_event_list
 
         out["last_engagement_event"] = (
-            capo_sesv2.types.last_engagement_event_list.deserialize_json(
+            capo_sesv2.types.last_engagement_event_list._deserialize_json(
                 data["LastEngagementEvent"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MessageInsightsFilters) -> dict[str, Any]:
+def _redact_sensitive(value: MessageInsightsFilters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "from_email_address" in value:
         import capo_sesv2.types.email_address_filter_list
 
         out["from_email_address"] = (
-            capo_sesv2.types.email_address_filter_list.redact_sensitive(
+            capo_sesv2.types.email_address_filter_list._redact_sensitive(
                 value["from_email_address"]
             )
         )
@@ -161,14 +161,14 @@ def redact_sensitive(value: MessageInsightsFilters) -> dict[str, Any]:
         import capo_sesv2.types.email_address_filter_list
 
         out["destination"] = (
-            capo_sesv2.types.email_address_filter_list.redact_sensitive(
+            capo_sesv2.types.email_address_filter_list._redact_sensitive(
                 value["destination"]
             )
         )
     if "subject" in value:
         import capo_sesv2.types.email_subject_filter_list
 
-        out["subject"] = capo_sesv2.types.email_subject_filter_list.redact_sensitive(
+        out["subject"] = capo_sesv2.types.email_subject_filter_list._redact_sensitive(
             value["subject"]
         )
     return out

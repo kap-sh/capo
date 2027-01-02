@@ -16,7 +16,7 @@ class RevokeMemberCertificateOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RevokeMemberCertificateOutput:
+def _deserialize_aws_json_1_1(data: dict) -> RevokeMemberCertificateOutput:
     out: RevokeMemberCertificateOutput = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
         out["certificate_arn"] = data["CertificateArn"]

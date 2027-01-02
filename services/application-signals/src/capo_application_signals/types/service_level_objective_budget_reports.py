@@ -11,7 +11,7 @@ ServiceLevelObjectiveBudgetReports: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceLevelObjectiveBudgetReports:
+def _deserialize_json(data: list) -> ServiceLevelObjectiveBudgetReports:
     import capo_application_signals.types.service_level_objective_budget_report
 
     out: ServiceLevelObjectiveBudgetReports = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ServiceLevelObjectiveBudgetReports:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.service_level_objective_budget_report.deserialize_json(
+            capo_application_signals.types.service_level_objective_budget_report._deserialize_json(
                 item
             )
         )

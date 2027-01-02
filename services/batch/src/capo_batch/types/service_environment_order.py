@@ -17,7 +17,7 @@ class ServiceEnvironmentOrder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceEnvironmentOrder) -> dict:
+def _serialize_json(value: ServiceEnvironmentOrder) -> dict:
     out: dict = {}
     if "order" in value:
         out["order"] = value["order"]
@@ -26,7 +26,7 @@ def serialize_json(value: ServiceEnvironmentOrder) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ServiceEnvironmentOrder:
+def _deserialize_json(data: dict) -> ServiceEnvironmentOrder:
     out: ServiceEnvironmentOrder = {}  # type: ignore[typeddict-item]
     if data.get("order") is not None:
         out["order"] = data["order"]

@@ -30,13 +30,13 @@ class CreateBackupAccessPointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBackupAccessPointRequest) -> dict:
+def _serialize_json(value: CreateBackupAccessPointRequest) -> dict:
     out: dict = {}
     if "access_point_metadata" in value:
         import capo_backup.types.access_point_metadata_map
 
         out["AccessPointMetadata"] = (
-            capo_backup.types.access_point_metadata_map.serialize_json(
+            capo_backup.types.access_point_metadata_map._serialize_json(
                 value["access_point_metadata"]
             )
         )
@@ -47,11 +47,11 @@ def serialize_json(value: CreateBackupAccessPointRequest) -> dict:
     if "tags" in value:
         import capo_backup.types.tag_map
 
-        out["Tags"] = capo_backup.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_backup.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateBackupAccessPointRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBackupAccessPointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_point_metadata" in value:
         out["access_point_metadata"] = "*** Sensitive Data Redacted ***"

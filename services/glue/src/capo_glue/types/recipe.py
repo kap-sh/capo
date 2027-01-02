@@ -23,30 +23,30 @@ class Recipe(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Recipe) -> dict:
+def _serialize_aws_json_1_1(value: Recipe) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     if "recipe_reference" in value:
         import capo_glue.types.recipe_reference
 
         out["RecipeReference"] = (
-            capo_glue.types.recipe_reference.serialize_aws_json_1_1(
+            capo_glue.types.recipe_reference._serialize_aws_json_1_1(
                 value["recipe_reference"]
             )
         )
     if "recipe_steps" in value:
         import capo_glue.types.recipe_steps
 
-        out["RecipeSteps"] = capo_glue.types.recipe_steps.serialize_aws_json_1_1(
+        out["RecipeSteps"] = capo_glue.types.recipe_steps._serialize_aws_json_1_1(
             value["recipe_steps"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Recipe:
+def _deserialize_aws_json_1_1(data: dict) -> Recipe:
     out: Recipe = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> Recipe:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -64,14 +64,14 @@ def deserialize_aws_json_1_1(data: dict) -> Recipe:
         import capo_glue.types.recipe_reference
 
         out["recipe_reference"] = (
-            capo_glue.types.recipe_reference.deserialize_aws_json_1_1(
+            capo_glue.types.recipe_reference._deserialize_aws_json_1_1(
                 data["RecipeReference"]
             )
         )
     if data.get("RecipeSteps") is not None:
         import capo_glue.types.recipe_steps
 
-        out["recipe_steps"] = capo_glue.types.recipe_steps.deserialize_aws_json_1_1(
+        out["recipe_steps"] = capo_glue.types.recipe_steps._deserialize_aws_json_1_1(
             data["RecipeSteps"]
         )
     return out

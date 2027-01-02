@@ -64,7 +64,7 @@ class GetExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetExportResponse:
+def _deserialize_json(data: dict) -> GetExportResponse:
     out: GetExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("exportArn") is not None:
         out["export_arn"] = data["exportArn"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> GetExportResponse:
     if data.get("exportStatus") is not None:
         import capo_simpledbv2.types.export_status
 
-        out["export_status"] = capo_simpledbv2.types.export_status.deserialize_json(
+        out["export_status"] = capo_simpledbv2.types.export_status._deserialize_json(
             data["exportStatus"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetExportResponse:
     if data.get("requestedAt") is not None:
         import capo_simpledbv2.types.requested_at
 
-        out["requested_at"] = capo_simpledbv2.types.requested_at.deserialize_json(
+        out["requested_at"] = capo_simpledbv2.types.requested_at._deserialize_json(
             data["requestedAt"]
         )
     else:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> GetExportResponse:
         import capo_simpledbv2.types.s3_sse_algorithm
 
         out["s3_sse_algorithm"] = (
-            capo_simpledbv2.types.s3_sse_algorithm.deserialize_json(
+            capo_simpledbv2.types.s3_sse_algorithm._deserialize_json(
                 data["s3SseAlgorithm"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> GetExportResponse:
         import capo_simpledbv2.types.export_data_cutoff_time
 
         out["export_data_cutoff_time"] = (
-            capo_simpledbv2.types.export_data_cutoff_time.deserialize_json(
+            capo_simpledbv2.types.export_data_cutoff_time._deserialize_json(
                 data["exportDataCutoffTime"]
             )
         )

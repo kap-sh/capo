@@ -9,9 +9,9 @@ X12TechnicalAcknowledgment: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12TechnicalAcknowledgment) -> str:
+def _serialize_aws_json_1_0(value: X12TechnicalAcknowledgment) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> X12TechnicalAcknowledgment:
+def _deserialize_aws_json_1_0(data: str) -> X12TechnicalAcknowledgment:
     return cast(X12TechnicalAcknowledgment, data)

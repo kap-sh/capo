@@ -17,13 +17,13 @@ class ListTrackersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTrackersResponse:
+def _deserialize_json(data: dict) -> ListTrackersResponse:
     out: ListTrackersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entries") is not None:
         import capo_location.types.list_trackers_response_entry_list
 
         out["entries"] = (
-            capo_location.types.list_trackers_response_entry_list.deserialize_json(
+            capo_location.types.list_trackers_response_entry_list._deserialize_json(
                 data["Entries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListTrackersResponse:
     return out
 
 
-def redact_sensitive(value: ListTrackersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListTrackersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entries" in value:
         import capo_location.types.list_trackers_response_entry_list
 
         out["entries"] = (
-            capo_location.types.list_trackers_response_entry_list.redact_sensitive(
+            capo_location.types.list_trackers_response_entry_list._redact_sensitive(
                 value["entries"]
             )
         )

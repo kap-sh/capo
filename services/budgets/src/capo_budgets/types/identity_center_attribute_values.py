@@ -22,12 +22,12 @@ class IdentityCenterAttributeValues(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityCenterAttributeValues) -> dict:
+def _serialize_aws_json_1_1(value: IdentityCenterAttributeValues) -> dict:
     out: dict = {}
     import capo_budgets.types.identity_center_attribute_name
 
     out["Key"] = (
-        capo_budgets.types.identity_center_attribute_name.serialize_aws_json_1_1(
+        capo_budgets.types.identity_center_attribute_name._serialize_aws_json_1_1(
             value["key"]
         )
     )
@@ -35,26 +35,26 @@ def serialize_aws_json_1_1(value: IdentityCenterAttributeValues) -> dict:
         import capo_budgets.types.identity_center_attribute_value_list
 
         out["Values"] = (
-            capo_budgets.types.identity_center_attribute_value_list.serialize_aws_json_1_1(
+            capo_budgets.types.identity_center_attribute_value_list._serialize_aws_json_1_1(
                 value["values"]
             )
         )
     if "match_options" in value:
         import capo_budgets.types.match_options
 
-        out["MatchOptions"] = capo_budgets.types.match_options.serialize_aws_json_1_1(
+        out["MatchOptions"] = capo_budgets.types.match_options._serialize_aws_json_1_1(
             value["match_options"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IdentityCenterAttributeValues:
+def _deserialize_aws_json_1_1(data: dict) -> IdentityCenterAttributeValues:
     out: IdentityCenterAttributeValues = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         import capo_budgets.types.identity_center_attribute_name
 
         out["key"] = (
-            capo_budgets.types.identity_center_attribute_name.deserialize_aws_json_1_1(
+            capo_budgets.types.identity_center_attribute_name._deserialize_aws_json_1_1(
                 data["Key"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityCenterAttributeValues:
         import capo_budgets.types.identity_center_attribute_value_list
 
         out["values"] = (
-            capo_budgets.types.identity_center_attribute_value_list.deserialize_aws_json_1_1(
+            capo_budgets.types.identity_center_attribute_value_list._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )
@@ -77,14 +77,14 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityCenterAttributeValues:
         import capo_budgets.types.match_options
 
         out["match_options"] = (
-            capo_budgets.types.match_options.deserialize_aws_json_1_1(
+            capo_budgets.types.match_options._deserialize_aws_json_1_1(
                 data["MatchOptions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: IdentityCenterAttributeValues) -> dict[str, Any]:
+def _redact_sensitive(value: IdentityCenterAttributeValues) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         out["values"] = "*** Sensitive Data Redacted ***"

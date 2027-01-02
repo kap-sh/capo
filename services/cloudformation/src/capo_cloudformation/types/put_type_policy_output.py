@@ -10,6 +10,6 @@ class PutTypePolicyOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PutTypePolicyOutput:
+def _deserialize_query(el: Element) -> PutTypePolicyOutput:
     out: PutTypePolicyOutput = {}  # type: ignore[typeddict-item]
     return out

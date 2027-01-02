@@ -17,13 +17,13 @@ class ListSocialConnectionsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListSocialConnectionsResponse:
+def _deserialize_cbor(data: dict) -> ListSocialConnectionsResponse:
     out: ListSocialConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_partnercentral_marketing.types.social_connection_summary_list
 
         out["items"] = (
-            capo_partnercentral_marketing.types.social_connection_summary_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.social_connection_summary_list._deserialize_cbor(
                 data["Items"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_cbor(data: dict) -> ListSocialConnectionsResponse:
     return out
 
 
-def redact_sensitive(value: ListSocialConnectionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListSocialConnectionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_partnercentral_marketing.types.social_connection_summary_list
 
         out["items"] = (
-            capo_partnercentral_marketing.types.social_connection_summary_list.redact_sensitive(
+            capo_partnercentral_marketing.types.social_connection_summary_list._redact_sensitive(
                 value["items"]
             )
         )

@@ -16,24 +16,26 @@ class CreateProtectedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProtectedResource) -> dict:
+def _serialize_json(value: CreateProtectedResource) -> dict:
     out: dict = {}
     if "s3_bucket" in value:
         import capo_guardduty.types.create_s3_bucket_resource
 
-        out["s3Bucket"] = capo_guardduty.types.create_s3_bucket_resource.serialize_json(
-            value["s3_bucket"]
+        out["s3Bucket"] = (
+            capo_guardduty.types.create_s3_bucket_resource._serialize_json(
+                value["s3_bucket"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CreateProtectedResource:
+def _deserialize_json(data: dict) -> CreateProtectedResource:
     out: CreateProtectedResource = {}  # type: ignore[typeddict-item]
     if data.get("s3Bucket") is not None:
         import capo_guardduty.types.create_s3_bucket_resource
 
         out["s3_bucket"] = (
-            capo_guardduty.types.create_s3_bucket_resource.deserialize_json(
+            capo_guardduty.types.create_s3_bucket_resource._deserialize_json(
                 data["s3Bucket"]
             )
         )

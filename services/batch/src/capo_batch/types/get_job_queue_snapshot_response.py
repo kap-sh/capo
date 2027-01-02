@@ -26,19 +26,21 @@ class GetJobQueueSnapshotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetJobQueueSnapshotResponse:
+def _deserialize_json(data: dict) -> GetJobQueueSnapshotResponse:
     out: GetJobQueueSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("frontOfQueue") is not None:
         import capo_batch.types.front_of_queue_detail
 
-        out["front_of_queue"] = capo_batch.types.front_of_queue_detail.deserialize_json(
-            data["frontOfQueue"]
+        out["front_of_queue"] = (
+            capo_batch.types.front_of_queue_detail._deserialize_json(
+                data["frontOfQueue"]
+            )
         )
     if data.get("frontOfQuotaShares") is not None:
         import capo_batch.types.front_of_quota_shares_detail
 
         out["front_of_quota_shares"] = (
-            capo_batch.types.front_of_quota_shares_detail.deserialize_json(
+            capo_batch.types.front_of_quota_shares_detail._deserialize_json(
                 data["frontOfQuotaShares"]
             )
         )
@@ -46,7 +48,7 @@ def deserialize_json(data: dict) -> GetJobQueueSnapshotResponse:
         import capo_batch.types.queue_snapshot_utilization_detail
 
         out["queue_utilization"] = (
-            capo_batch.types.queue_snapshot_utilization_detail.deserialize_json(
+            capo_batch.types.queue_snapshot_utilization_detail._deserialize_json(
                 data["queueUtilization"]
             )
         )

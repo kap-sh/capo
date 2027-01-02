@@ -20,7 +20,7 @@ class StartJobUpgradeAnalysisRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartJobUpgradeAnalysisRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartJobUpgradeAnalysisRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     if "analysis_id" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: StartJobUpgradeAnalysisRequest) -> dict:
     if "upgrade_consent" in value:
         import capo_glue.types.upgrade_consent
 
-        out["upgradeConsent"] = capo_glue.types.upgrade_consent.serialize_aws_json_1_1(
+        out["upgradeConsent"] = capo_glue.types.upgrade_consent._serialize_aws_json_1_1(
             value["upgrade_consent"]
         )
     return out

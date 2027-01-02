@@ -27,7 +27,7 @@ class AwsEc2LaunchTemplateDataMetadataOptionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataMetadataOptionsDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataMetadataOptionsDetails) -> dict:
     out: dict = {}
     if "http_endpoint" in value:
         out["HttpEndpoint"] = value["http_endpoint"]
@@ -42,7 +42,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataMetadataOptionsDetails) -> dic
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataMetadataOptionsDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataMetadataOptionsDetails:
     out: AwsEc2LaunchTemplateDataMetadataOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("HttpEndpoint") is not None:
         out["http_endpoint"] = data["HttpEndpoint"]

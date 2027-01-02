@@ -32,7 +32,7 @@ class CreateEngagementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEngagementRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateEngagementRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["ClientToken"] = value["client_token"]
@@ -44,20 +44,20 @@ def serialize_aws_json_1_0(value: CreateEngagementRequest) -> dict:
         import capo_partnercentral_selling.types.engagement_contexts
 
         out["Contexts"] = (
-            capo_partnercentral_selling.types.engagement_contexts.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_contexts._serialize_aws_json_1_0(
                 value["contexts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateEngagementRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEngagementRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contexts" in value:
         import capo_partnercentral_selling.types.engagement_contexts
 
         out["contexts"] = (
-            capo_partnercentral_selling.types.engagement_contexts.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_contexts._redact_sensitive(
                 value["contexts"]
             )
         )

@@ -10,9 +10,9 @@ TestCaseStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCaseStatus) -> str:
+def _serialize_json(value: TestCaseStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TestCaseStatus:
+def _deserialize_json(data: str) -> TestCaseStatus:
     return cast(TestCaseStatus, data)

@@ -14,14 +14,14 @@ class GetPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetPolicyRequest) -> dict:
     out: dict = {}
     out["PolicyId"] = value["policy_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPolicyRequest) -> dict:
+def _serialize_cbor(value: GetPolicyRequest) -> dict:
     out: dict = {}
     out["PolicyId"] = value["policy_id"]
     return out

@@ -35,12 +35,12 @@ class CreateWebAppRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWebAppRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWebAppRequest) -> dict:
     out: dict = {}
     import capo_transfer.types.web_app_identity_provider_details
 
     out["IdentityProviderDetails"] = (
-        capo_transfer.types.web_app_identity_provider_details.serialize_aws_json_1_1(
+        capo_transfer.types.web_app_identity_provider_details._serialize_aws_json_1_1(
             value["identity_provider_details"]
         )
     )
@@ -49,18 +49,18 @@ def serialize_aws_json_1_1(value: CreateWebAppRequest) -> dict:
     if "web_app_units" in value:
         import capo_transfer.types.web_app_units
 
-        out["WebAppUnits"] = capo_transfer.types.web_app_units.serialize_aws_json_1_1(
+        out["WebAppUnits"] = capo_transfer.types.web_app_units._serialize_aws_json_1_1(
             value["web_app_units"]
         )
     if "tags" in value:
         import capo_transfer.types.tags
 
-        out["Tags"] = capo_transfer.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_transfer.types.tags._serialize_aws_json_1_1(value["tags"])
     if "web_app_endpoint_policy" in value:
         import capo_transfer.types.web_app_endpoint_policy
 
         out["WebAppEndpointPolicy"] = (
-            capo_transfer.types.web_app_endpoint_policy.serialize_aws_json_1_1(
+            capo_transfer.types.web_app_endpoint_policy._serialize_aws_json_1_1(
                 value["web_app_endpoint_policy"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: CreateWebAppRequest) -> dict:
         import capo_transfer.types.web_app_endpoint_details
 
         out["EndpointDetails"] = (
-            capo_transfer.types.web_app_endpoint_details.serialize_aws_json_1_1(
+            capo_transfer.types.web_app_endpoint_details._serialize_aws_json_1_1(
                 value["endpoint_details"]
             )
         )

@@ -9,16 +9,16 @@ RedactedFields: TypeAlias = list["capo_waf_regional.types.field_to_match.FieldTo
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedactedFields) -> list:
+def _serialize_aws_json_1_1(value: RedactedFields) -> list:
     import capo_waf_regional.types.field_to_match
 
     out: list = []
     for item in value:
-        out.append(capo_waf_regional.types.field_to_match.serialize_aws_json_1_1(item))
+        out.append(capo_waf_regional.types.field_to_match._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RedactedFields:
+def _deserialize_aws_json_1_1(data: list) -> RedactedFields:
     import capo_waf_regional.types.field_to_match
 
     out: RedactedFields = []
@@ -26,6 +26,6 @@ def deserialize_aws_json_1_1(data: list) -> RedactedFields:
         if item is None:
             continue
         out.append(
-            capo_waf_regional.types.field_to_match.deserialize_aws_json_1_1(item)
+            capo_waf_regional.types.field_to_match._deserialize_aws_json_1_1(item)
         )
     return out

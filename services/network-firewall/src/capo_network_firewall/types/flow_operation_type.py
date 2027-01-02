@@ -9,18 +9,18 @@ FlowOperationType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FlowOperationType) -> str:
+def _serialize_aws_json_1_0(value: FlowOperationType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> FlowOperationType:
+def _deserialize_aws_json_1_0(data: str) -> FlowOperationType:
     return cast(FlowOperationType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FlowOperationType) -> str:
+def _serialize_cbor(value: FlowOperationType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> FlowOperationType:
+def _deserialize_cbor(data: str) -> FlowOperationType:
     return cast(FlowOperationType, data)

@@ -46,7 +46,7 @@ class SubStatementData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SubStatementData:
+def _deserialize_aws_json_1_1(data: dict) -> SubStatementData:
     out: SubStatementData = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> SubStatementData:
         import capo_redshift_data.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_redshift_data.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_data.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["CreatedAt"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> SubStatementData:
         import capo_redshift_data.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_redshift_data.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_redshift_data.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["UpdatedAt"]
             )
         )

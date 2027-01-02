@@ -28,7 +28,7 @@ class ListedFlow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListedFlow:
+def _deserialize_json(data: dict) -> ListedFlow:
     out: ListedFlow = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:
         out["availability_zone"] = data["availabilityZone"]
@@ -41,17 +41,17 @@ def deserialize_json(data: dict) -> ListedFlow:
     if data.get("sourceType") is not None:
         import capo_mediaconnect.types.source_type
 
-        out["source_type"] = capo_mediaconnect.types.source_type.deserialize_json(
+        out["source_type"] = capo_mediaconnect.types.source_type._deserialize_json(
             data["sourceType"]
         )
     if data.get("status") is not None:
         import capo_mediaconnect.types.status
 
-        out["status"] = capo_mediaconnect.types.status.deserialize_json(data["status"])
+        out["status"] = capo_mediaconnect.types.status._deserialize_json(data["status"])
     if data.get("maintenance") is not None:
         import capo_mediaconnect.types.maintenance
 
-        out["maintenance"] = capo_mediaconnect.types.maintenance.deserialize_json(
+        out["maintenance"] = capo_mediaconnect.types.maintenance._deserialize_json(
             data["maintenance"]
         )
     return out

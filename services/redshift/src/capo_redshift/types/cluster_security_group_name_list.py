@@ -9,7 +9,7 @@ ClusterSecurityGroupNameList: TypeAlias = list["capo_redshift.types.string.Strin
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ClusterSecurityGroupNameList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,7 +19,7 @@ def serialize_query(
         pairs.append((f"{prefix}.ClusterSecurityGroupName.{n}", str(item)))
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: ClusterSecurityGroupNameList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:

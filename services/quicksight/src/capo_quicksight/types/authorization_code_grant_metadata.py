@@ -26,7 +26,7 @@ class AuthorizationCodeGrantMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizationCodeGrantMetadata) -> dict:
+def _serialize_json(value: AuthorizationCodeGrantMetadata) -> dict:
     out: dict = {}
     out["BaseEndpoint"] = value["base_endpoint"]
     out["RedirectUrl"] = value["redirect_url"]
@@ -34,7 +34,7 @@ def serialize_json(value: AuthorizationCodeGrantMetadata) -> dict:
         import capo_quicksight.types.authorization_code_grant_credentials_source
 
         out["AuthorizationCodeGrantCredentialsSource"] = (
-            capo_quicksight.types.authorization_code_grant_credentials_source.serialize_json(
+            capo_quicksight.types.authorization_code_grant_credentials_source._serialize_json(
                 value["authorization_code_grant_credentials_source"]
             )
         )
@@ -42,20 +42,20 @@ def serialize_json(value: AuthorizationCodeGrantMetadata) -> dict:
         import capo_quicksight.types.authorization_code_grant_credentials_details
 
         out["AuthorizationCodeGrantCredentialsDetails"] = (
-            capo_quicksight.types.authorization_code_grant_credentials_details.serialize_json(
+            capo_quicksight.types.authorization_code_grant_credentials_details._serialize_json(
                 value["authorization_code_grant_credentials_details"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AuthorizationCodeGrantMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: AuthorizationCodeGrantMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_code_grant_credentials_details" in value:
         import capo_quicksight.types.authorization_code_grant_credentials_details
 
         out["authorization_code_grant_credentials_details"] = (
-            capo_quicksight.types.authorization_code_grant_credentials_details.redact_sensitive(
+            capo_quicksight.types.authorization_code_grant_credentials_details._redact_sensitive(
                 value["authorization_code_grant_credentials_details"]
             )
         )

@@ -29,28 +29,28 @@ class UpdateConfigurationSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationSetRequest) -> dict:
+def _serialize_json(value: UpdateConfigurationSetRequest) -> dict:
     out: dict = {}
     out["ConfigurationSetName"] = value["configuration_set_name"]
     if "message_security_options" in value:
         import capo_sesv2.types.message_security_options
 
         out["MessageSecurityOptions"] = (
-            capo_sesv2.types.message_security_options.serialize_json(
+            capo_sesv2.types.message_security_options._serialize_json(
                 value["message_security_options"]
             )
         )
     if "tracking_options" in value:
         import capo_sesv2.types.tracking_options
 
-        out["TrackingOptions"] = capo_sesv2.types.tracking_options.serialize_json(
+        out["TrackingOptions"] = capo_sesv2.types.tracking_options._serialize_json(
             value["tracking_options"]
         )
     if "contact_list_options" in value:
         import capo_sesv2.types.contact_list_options
 
         out["ContactListOptions"] = (
-            capo_sesv2.types.contact_list_options.serialize_json(
+            capo_sesv2.types.contact_list_options._serialize_json(
                 value["contact_list_options"]
             )
         )

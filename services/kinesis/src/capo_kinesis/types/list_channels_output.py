@@ -17,13 +17,13 @@ class ListChannelsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListChannelsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListChannelsOutput:
     out: ListChannelsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ChannelSummaries") is not None:
         import capo_kinesis.types.channel_summary_list
 
         out["channel_summaries"] = (
-            capo_kinesis.types.channel_summary_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.channel_summary_list._deserialize_aws_json_1_1(
                 data["ChannelSummaries"]
             )
         )

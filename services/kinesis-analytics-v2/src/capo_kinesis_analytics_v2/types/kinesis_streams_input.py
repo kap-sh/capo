@@ -14,7 +14,7 @@ class KinesisStreamsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KinesisStreamsInput) -> dict:
+def _serialize_aws_json_1_1(value: KinesisStreamsInput) -> dict:
     out: dict = {}
     out["ResourceARN"] = value["resource_arn"]
     return out

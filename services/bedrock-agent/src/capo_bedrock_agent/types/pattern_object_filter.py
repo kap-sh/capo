@@ -19,25 +19,25 @@ class PatternObjectFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatternObjectFilter) -> dict:
+def _serialize_json(value: PatternObjectFilter) -> dict:
     out: dict = {}
     out["objectType"] = value["object_type"]
     if "inclusion_filters" in value:
         import capo_bedrock_agent.types.filter_list
 
-        out["inclusionFilters"] = capo_bedrock_agent.types.filter_list.serialize_json(
+        out["inclusionFilters"] = capo_bedrock_agent.types.filter_list._serialize_json(
             value["inclusion_filters"]
         )
     if "exclusion_filters" in value:
         import capo_bedrock_agent.types.filter_list
 
-        out["exclusionFilters"] = capo_bedrock_agent.types.filter_list.serialize_json(
+        out["exclusionFilters"] = capo_bedrock_agent.types.filter_list._serialize_json(
             value["exclusion_filters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PatternObjectFilter:
+def _deserialize_json(data: dict) -> PatternObjectFilter:
     out: PatternObjectFilter = {}  # type: ignore[typeddict-item]
     if data.get("objectType") is not None:
         out["object_type"] = data["objectType"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> PatternObjectFilter:
         import capo_bedrock_agent.types.filter_list
 
         out["inclusion_filters"] = (
-            capo_bedrock_agent.types.filter_list.deserialize_json(
+            capo_bedrock_agent.types.filter_list._deserialize_json(
                 data["inclusionFilters"]
             )
         )
@@ -55,14 +55,14 @@ def deserialize_json(data: dict) -> PatternObjectFilter:
         import capo_bedrock_agent.types.filter_list
 
         out["exclusion_filters"] = (
-            capo_bedrock_agent.types.filter_list.deserialize_json(
+            capo_bedrock_agent.types.filter_list._deserialize_json(
                 data["exclusionFilters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PatternObjectFilter) -> dict[str, Any]:
+def _redact_sensitive(value: PatternObjectFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "object_type" in value:
         out["object_type"] = "*** Sensitive Data Redacted ***"

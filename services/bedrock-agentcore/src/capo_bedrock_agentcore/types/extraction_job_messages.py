@@ -21,12 +21,12 @@ ExtractionJobMessages: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExtractionJobMessages:
+def _deserialize_json(data: dict) -> ExtractionJobMessages:
     if data.get("messagesList") is not None:
         import capo_bedrock_agentcore.types.messages_list
 
         return {
-            "messagesList": capo_bedrock_agentcore.types.messages_list.deserialize_json(
+            "messagesList": capo_bedrock_agentcore.types.messages_list._deserialize_json(
                 data["messagesList"]
             )
         }

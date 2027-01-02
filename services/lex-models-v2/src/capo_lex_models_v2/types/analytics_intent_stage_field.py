@@ -9,9 +9,9 @@ AnalyticsIntentStageField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsIntentStageField) -> str:
+def _serialize_json(value: AnalyticsIntentStageField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyticsIntentStageField:
+def _deserialize_json(data: str) -> AnalyticsIntentStageField:
     return cast(AnalyticsIntentStageField, data)

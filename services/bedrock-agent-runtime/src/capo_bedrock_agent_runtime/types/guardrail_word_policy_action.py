@@ -6,5 +6,5 @@ GuardrailWordPolicyAction: TypeAlias = Literal["BLOCKED",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GuardrailWordPolicyAction:
+def _deserialize_json(data: str) -> GuardrailWordPolicyAction:
     return cast(GuardrailWordPolicyAction, data)

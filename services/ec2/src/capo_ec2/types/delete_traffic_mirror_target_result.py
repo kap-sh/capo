@@ -16,7 +16,7 @@ class DeleteTrafficMirrorTargetResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteTrafficMirrorTargetResult:
+def _deserialize_ec2_query(el: Element) -> DeleteTrafficMirrorTargetResult:
     out: DeleteTrafficMirrorTargetResult = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_target_id = el.find("trafficMirrorTargetId")
     if child_traffic_mirror_target_id is not None:

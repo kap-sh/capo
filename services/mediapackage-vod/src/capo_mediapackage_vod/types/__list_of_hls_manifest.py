@@ -11,21 +11,21 @@ __listOfHlsManifest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfHlsManifest) -> list:
+def _serialize_json(value: __listOfHlsManifest) -> list:
     import capo_mediapackage_vod.types.hls_manifest
 
     out: list = []
     for item in value:
-        out.append(capo_mediapackage_vod.types.hls_manifest.serialize_json(item))
+        out.append(capo_mediapackage_vod.types.hls_manifest._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfHlsManifest:
+def _deserialize_json(data: list) -> __listOfHlsManifest:
     import capo_mediapackage_vod.types.hls_manifest
 
     out: __listOfHlsManifest = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackage_vod.types.hls_manifest.deserialize_json(item))
+        out.append(capo_mediapackage_vod.types.hls_manifest._deserialize_json(item))
     return out

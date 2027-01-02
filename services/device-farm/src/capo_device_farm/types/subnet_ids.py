@@ -9,9 +9,9 @@ SubnetIds: TypeAlias = list["capo_device_farm.types.non_empty_string.NonEmptyStr
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubnetIds) -> list:
+def _serialize_aws_json_1_1(value: SubnetIds) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> SubnetIds:
+def _deserialize_aws_json_1_1(data: list) -> SubnetIds:
     return [item for item in data if item is not None]

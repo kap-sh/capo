@@ -21,7 +21,7 @@ class ElbGatewayResources(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ElbGatewayResources:
+def _deserialize_aws_json_1_1(data: dict) -> ElbGatewayResources:
     out: ElbGatewayResources = {}  # type: ignore[typeddict-item]
     if data.get("loadBalancerArn") is not None:
         out["load_balancer_arn"] = data["loadBalancerArn"]
@@ -32,7 +32,9 @@ def deserialize_aws_json_1_1(data: dict) -> ElbGatewayResources:
     if data.get("gatewayRouteArns") is not None:
         import capo_ecs.types.string_list
 
-        out["gateway_route_arns"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
-            data["gatewayRouteArns"]
+        out["gateway_route_arns"] = (
+            capo_ecs.types.string_list._deserialize_aws_json_1_1(
+                data["gatewayRouteArns"]
+            )
         )
     return out

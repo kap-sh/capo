@@ -16,12 +16,12 @@ class DeleteResourceExplorerSetupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteResourceExplorerSetupInput) -> dict:
+def _serialize_json(value: DeleteResourceExplorerSetupInput) -> dict:
     out: dict = {}
     if "region_list" in value:
         import capo_resource_explorer_2.types.region_list
 
-        out["RegionList"] = capo_resource_explorer_2.types.region_list.serialize_json(
+        out["RegionList"] = capo_resource_explorer_2.types.region_list._serialize_json(
             value["region_list"]
         )
     if "delete_in_all_regions" in value:

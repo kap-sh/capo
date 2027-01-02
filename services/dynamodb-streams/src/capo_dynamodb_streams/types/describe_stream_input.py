@@ -27,7 +27,7 @@ class DescribeStreamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeStreamInput) -> dict:
+def _serialize_aws_json_1_0(value: DescribeStreamInput) -> dict:
     out: dict = {}
     out["StreamArn"] = value["stream_arn"]
     if "limit" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: DescribeStreamInput) -> dict:
         import capo_dynamodb_streams.types.shard_filter
 
         out["ShardFilter"] = (
-            capo_dynamodb_streams.types.shard_filter.serialize_aws_json_1_0(
+            capo_dynamodb_streams.types.shard_filter._serialize_aws_json_1_0(
                 value["shard_filter"]
             )
         )

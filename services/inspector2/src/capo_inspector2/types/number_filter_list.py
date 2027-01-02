@@ -9,21 +9,21 @@ NumberFilterList: TypeAlias = list["capo_inspector2.types.number_filter.NumberFi
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumberFilterList) -> list:
+def _serialize_json(value: NumberFilterList) -> list:
     import capo_inspector2.types.number_filter
 
     out: list = []
     for item in value:
-        out.append(capo_inspector2.types.number_filter.serialize_json(item))
+        out.append(capo_inspector2.types.number_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> NumberFilterList:
+def _deserialize_json(data: list) -> NumberFilterList:
     import capo_inspector2.types.number_filter
 
     out: NumberFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.number_filter.deserialize_json(item))
+        out.append(capo_inspector2.types.number_filter._deserialize_json(item))
     return out

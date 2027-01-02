@@ -45,7 +45,7 @@ class UpdateEventDataStoreRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateEventDataStoreRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateEventDataStoreRequest) -> dict:
     out: dict = {}
     out["EventDataStore"] = value["event_data_store"]
     if "name" in value:
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: UpdateEventDataStoreRequest) -> dict:
         import capo_cloudtrail.types.advanced_event_selectors
 
         out["AdvancedEventSelectors"] = (
-            capo_cloudtrail.types.advanced_event_selectors.serialize_aws_json_1_1(
+            capo_cloudtrail.types.advanced_event_selectors._serialize_aws_json_1_1(
                 value["advanced_event_selectors"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: UpdateEventDataStoreRequest) -> dict:
     if "billing_mode" in value:
         import capo_cloudtrail.types.billing_mode
 
-        out["BillingMode"] = capo_cloudtrail.types.billing_mode.serialize_aws_json_1_1(
+        out["BillingMode"] = capo_cloudtrail.types.billing_mode._serialize_aws_json_1_1(
             value["billing_mode"]
         )
     return out

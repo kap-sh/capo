@@ -9,7 +9,7 @@ class S3ReportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> S3ReportOutput:
+def _deserialize_aws_json_1_0(data: dict) -> S3ReportOutput:
     out: S3ReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("s3ObjectKey") is not None:
         out["s3_object_key"] = data["s3ObjectKey"]
@@ -17,7 +17,7 @@ def deserialize_aws_json_1_0(data: dict) -> S3ReportOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> S3ReportOutput:
+def _deserialize_cbor(data: dict) -> S3ReportOutput:
     out: S3ReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("s3ObjectKey") is not None:
         out["s3_object_key"] = data["s3ObjectKey"]

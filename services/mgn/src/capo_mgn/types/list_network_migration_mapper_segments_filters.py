@@ -16,13 +16,13 @@ class ListNetworkMigrationMapperSegmentsFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationMapperSegmentsFilters) -> dict:
+def _serialize_json(value: ListNetworkMigrationMapperSegmentsFilters) -> dict:
     out: dict = {}
     if "segment_i_ds" in value:
         import capo_mgn.types.list_network_migration_mapper_segments_i_ds_filter
 
         out["segmentIDs"] = (
-            capo_mgn.types.list_network_migration_mapper_segments_i_ds_filter.serialize_json(
+            capo_mgn.types.list_network_migration_mapper_segments_i_ds_filter._serialize_json(
                 value["segment_i_ds"]
             )
         )

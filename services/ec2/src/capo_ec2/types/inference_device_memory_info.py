@@ -18,7 +18,7 @@ class InferenceDeviceMemoryInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InferenceDeviceMemoryInfo:
+def _deserialize_ec2_query(el: Element) -> InferenceDeviceMemoryInfo:
     out: InferenceDeviceMemoryInfo = {}  # type: ignore[typeddict-item]
     child_size_in_mi_b = el.find("sizeInMiB")
     if child_size_in_mi_b is not None:

@@ -41,7 +41,7 @@ class ListStackInstanceResourceDriftsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListStackInstanceResourceDriftsInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -56,7 +56,7 @@ def serialize_query(
     if "stack_instance_resource_drift_statuses" in value:
         import capo_cloudformation.types.stack_resource_drift_status_filters
 
-        capo_cloudformation.types.stack_resource_drift_status_filters.serialize_query(
+        capo_cloudformation.types.stack_resource_drift_status_filters._serialize_query(
             value["stack_instance_resource_drift_statuses"],
             pairs,
             f"{key_prefix}StackInstanceResourceDriftStatuses",
@@ -74,6 +74,6 @@ def serialize_query(
     if "call_as" in value:
         import capo_cloudformation.types.call_as
 
-        capo_cloudformation.types.call_as.serialize_query(
+        capo_cloudformation.types.call_as._serialize_query(
             value["call_as"], pairs, f"{key_prefix}CallAs"
         )

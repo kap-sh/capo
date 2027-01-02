@@ -11,5 +11,5 @@ PolicyInformationProviderRequiredFields: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyInformationProviderRequiredFields:
+def _deserialize_json(data: list) -> PolicyInformationProviderRequiredFields:
     return [item for item in data if item is not None]

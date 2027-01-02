@@ -11,21 +11,23 @@ ActiveContextsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveContextsList) -> list:
+def _serialize_json(value: ActiveContextsList) -> list:
     import capo_lex_runtime_service.types.active_context
 
     out: list = []
     for item in value:
-        out.append(capo_lex_runtime_service.types.active_context.serialize_json(item))
+        out.append(capo_lex_runtime_service.types.active_context._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ActiveContextsList:
+def _deserialize_json(data: list) -> ActiveContextsList:
     import capo_lex_runtime_service.types.active_context
 
     out: ActiveContextsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_runtime_service.types.active_context.deserialize_json(item))
+        out.append(
+            capo_lex_runtime_service.types.active_context._deserialize_json(item)
+        )
     return out

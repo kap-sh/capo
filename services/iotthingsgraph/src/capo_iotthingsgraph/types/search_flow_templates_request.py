@@ -22,13 +22,13 @@ class SearchFlowTemplatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchFlowTemplatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchFlowTemplatesRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_iotthingsgraph.types.flow_template_filters
 
         out["filters"] = (
-            capo_iotthingsgraph.types.flow_template_filters.serialize_aws_json_1_1(
+            capo_iotthingsgraph.types.flow_template_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

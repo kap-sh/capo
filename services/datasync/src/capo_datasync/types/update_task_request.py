@@ -40,25 +40,25 @@ class UpdateTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTaskRequest) -> dict:
     out: dict = {}
     out["TaskArn"] = value["task_arn"]
     if "options" in value:
         import capo_datasync.types.options
 
-        out["Options"] = capo_datasync.types.options.serialize_aws_json_1_1(
+        out["Options"] = capo_datasync.types.options._serialize_aws_json_1_1(
             value["options"]
         )
     if "excludes" in value:
         import capo_datasync.types.filter_list
 
-        out["Excludes"] = capo_datasync.types.filter_list.serialize_aws_json_1_1(
+        out["Excludes"] = capo_datasync.types.filter_list._serialize_aws_json_1_1(
             value["excludes"]
         )
     if "schedule" in value:
         import capo_datasync.types.task_schedule
 
-        out["Schedule"] = capo_datasync.types.task_schedule.serialize_aws_json_1_1(
+        out["Schedule"] = capo_datasync.types.task_schedule._serialize_aws_json_1_1(
             value["schedule"]
         )
     if "name" in value:
@@ -68,14 +68,14 @@ def serialize_aws_json_1_1(value: UpdateTaskRequest) -> dict:
     if "includes" in value:
         import capo_datasync.types.filter_list
 
-        out["Includes"] = capo_datasync.types.filter_list.serialize_aws_json_1_1(
+        out["Includes"] = capo_datasync.types.filter_list._serialize_aws_json_1_1(
             value["includes"]
         )
     if "manifest_config" in value:
         import capo_datasync.types.manifest_config
 
         out["ManifestConfig"] = (
-            capo_datasync.types.manifest_config.serialize_aws_json_1_1(
+            capo_datasync.types.manifest_config._serialize_aws_json_1_1(
                 value["manifest_config"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: UpdateTaskRequest) -> dict:
         import capo_datasync.types.task_report_config
 
         out["TaskReportConfig"] = (
-            capo_datasync.types.task_report_config.serialize_aws_json_1_1(
+            capo_datasync.types.task_report_config._serialize_aws_json_1_1(
                 value["task_report_config"]
             )
         )
@@ -91,23 +91,23 @@ def serialize_aws_json_1_1(value: UpdateTaskRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateTaskRequest) -> dict:
+def _serialize_cbor(value: UpdateTaskRequest) -> dict:
     out: dict = {}
     out["TaskArn"] = value["task_arn"]
     if "options" in value:
         import capo_datasync.types.options
 
-        out["Options"] = capo_datasync.types.options.serialize_cbor(value["options"])
+        out["Options"] = capo_datasync.types.options._serialize_cbor(value["options"])
     if "excludes" in value:
         import capo_datasync.types.filter_list
 
-        out["Excludes"] = capo_datasync.types.filter_list.serialize_cbor(
+        out["Excludes"] = capo_datasync.types.filter_list._serialize_cbor(
             value["excludes"]
         )
     if "schedule" in value:
         import capo_datasync.types.task_schedule
 
-        out["Schedule"] = capo_datasync.types.task_schedule.serialize_cbor(
+        out["Schedule"] = capo_datasync.types.task_schedule._serialize_cbor(
             value["schedule"]
         )
     if "name" in value:
@@ -117,19 +117,21 @@ def serialize_cbor(value: UpdateTaskRequest) -> dict:
     if "includes" in value:
         import capo_datasync.types.filter_list
 
-        out["Includes"] = capo_datasync.types.filter_list.serialize_cbor(
+        out["Includes"] = capo_datasync.types.filter_list._serialize_cbor(
             value["includes"]
         )
     if "manifest_config" in value:
         import capo_datasync.types.manifest_config
 
-        out["ManifestConfig"] = capo_datasync.types.manifest_config.serialize_cbor(
+        out["ManifestConfig"] = capo_datasync.types.manifest_config._serialize_cbor(
             value["manifest_config"]
         )
     if "task_report_config" in value:
         import capo_datasync.types.task_report_config
 
-        out["TaskReportConfig"] = capo_datasync.types.task_report_config.serialize_cbor(
-            value["task_report_config"]
+        out["TaskReportConfig"] = (
+            capo_datasync.types.task_report_config._serialize_cbor(
+                value["task_report_config"]
+            )
         )
     return out

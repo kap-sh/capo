@@ -16,26 +16,26 @@ class SectionBasedLayoutCanvasSizeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SectionBasedLayoutCanvasSizeOptions) -> dict:
+def _serialize_json(value: SectionBasedLayoutCanvasSizeOptions) -> dict:
     out: dict = {}
     if "paper_canvas_size_options" in value:
         import capo_quicksight.types.section_based_layout_paper_canvas_size_options
 
         out["PaperCanvasSizeOptions"] = (
-            capo_quicksight.types.section_based_layout_paper_canvas_size_options.serialize_json(
+            capo_quicksight.types.section_based_layout_paper_canvas_size_options._serialize_json(
                 value["paper_canvas_size_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SectionBasedLayoutCanvasSizeOptions:
+def _deserialize_json(data: dict) -> SectionBasedLayoutCanvasSizeOptions:
     out: SectionBasedLayoutCanvasSizeOptions = {}  # type: ignore[typeddict-item]
     if data.get("PaperCanvasSizeOptions") is not None:
         import capo_quicksight.types.section_based_layout_paper_canvas_size_options
 
         out["paper_canvas_size_options"] = (
-            capo_quicksight.types.section_based_layout_paper_canvas_size_options.deserialize_json(
+            capo_quicksight.types.section_based_layout_paper_canvas_size_options._deserialize_json(
                 data["PaperCanvasSizeOptions"]
             )
         )

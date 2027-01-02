@@ -19,15 +19,15 @@ class ReplicationConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ReplicationConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ReplicationConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Role").text = str(value["role"])
     import capo_s3.types.replication_rules
 
-    capo_s3.types.replication_rules.serialize_xml_flat(value["rules"], el, "Rule")
+    capo_s3.types.replication_rules._serialize_xml_flat(value["rules"], el, "Rule")
 
 
-def deserialize_xml(el: Element) -> ReplicationConfiguration:
+def _deserialize_xml(el: Element) -> ReplicationConfiguration:
     out: ReplicationConfiguration = {}  # type: ignore[typeddict-item]
     child_role = el.find("Role")
     if child_role is not None:
@@ -37,7 +37,7 @@ def deserialize_xml(el: Element) -> ReplicationConfiguration:
     if el.find("Rule") is not None:
         import capo_s3.types.replication_rules
 
-        out["rules"] = capo_s3.types.replication_rules.deserialize_xml_flat(el, "Rule")
+        out["rules"] = capo_s3.types.replication_rules._deserialize_xml_flat(el, "Rule")
     else:
         out["rules"] = []
     return out

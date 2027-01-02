@@ -11,20 +11,22 @@ AssetBundleExportJobDashboardOverridePropertiesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleExportJobDashboardOverridePropertiesList) -> list:
+def _serialize_json(value: AssetBundleExportJobDashboardOverridePropertiesList) -> list:
     import capo_quicksight.types.asset_bundle_export_job_dashboard_override_properties
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.asset_bundle_export_job_dashboard_override_properties.serialize_json(
+            capo_quicksight.types.asset_bundle_export_job_dashboard_override_properties._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AssetBundleExportJobDashboardOverridePropertiesList:
+def _deserialize_json(
+    data: list,
+) -> AssetBundleExportJobDashboardOverridePropertiesList:
     import capo_quicksight.types.asset_bundle_export_job_dashboard_override_properties
 
     out: AssetBundleExportJobDashboardOverridePropertiesList = []
@@ -32,7 +34,7 @@ def deserialize_json(data: list) -> AssetBundleExportJobDashboardOverridePropert
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.asset_bundle_export_job_dashboard_override_properties.deserialize_json(
+            capo_quicksight.types.asset_bundle_export_job_dashboard_override_properties._deserialize_json(
                 item
             )
         )

@@ -22,7 +22,7 @@ class RecoveryPlanExecutionServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryPlanExecutionServer:
+def _deserialize_json(data: dict) -> RecoveryPlanExecutionServer:
     out: RecoveryPlanExecutionServer = {}  # type: ignore[typeddict-item]
     if data.get("serverArn") is not None:
         out["server_arn"] = data["serverArn"]

@@ -17,24 +17,26 @@ class BudgetLimitDimension(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BudgetLimitDimension) -> dict:
+def _serialize_aws_json_1_1(value: BudgetLimitDimension) -> dict:
     out: dict = {}
     import capo_budgets.types.budget_limit_dimension_type
 
-    out["Type"] = capo_budgets.types.budget_limit_dimension_type.serialize_aws_json_1_1(
-        value["type"]
+    out["Type"] = (
+        capo_budgets.types.budget_limit_dimension_type._serialize_aws_json_1_1(
+            value["type"]
+        )
     )
     out["Key"] = value["key"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BudgetLimitDimension:
+def _deserialize_aws_json_1_1(data: dict) -> BudgetLimitDimension:
     out: BudgetLimitDimension = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_budgets.types.budget_limit_dimension_type
 
         out["type"] = (
-            capo_budgets.types.budget_limit_dimension_type.deserialize_aws_json_1_1(
+            capo_budgets.types.budget_limit_dimension_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )

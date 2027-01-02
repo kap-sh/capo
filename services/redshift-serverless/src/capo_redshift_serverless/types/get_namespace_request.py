@@ -14,7 +14,7 @@ class GetNamespaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetNamespaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetNamespaceRequest) -> dict:
     out: dict = {}
     out["namespaceName"] = value["namespace_name"]
     return out

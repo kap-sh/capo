@@ -17,18 +17,18 @@ class FlowNodeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowNodeOutput) -> dict:
+def _serialize_json(value: FlowNodeOutput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_bedrock_agent.types.flow_node_io_data_type
 
-    out["type"] = capo_bedrock_agent.types.flow_node_io_data_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.flow_node_io_data_type._serialize_json(
         value["type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> FlowNodeOutput:
+def _deserialize_json(data: dict) -> FlowNodeOutput:
     out: FlowNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> FlowNodeOutput:
     if data.get("type") is not None:
         import capo_bedrock_agent.types.flow_node_io_data_type
 
-        out["type"] = capo_bedrock_agent.types.flow_node_io_data_type.deserialize_json(
+        out["type"] = capo_bedrock_agent.types.flow_node_io_data_type._deserialize_json(
             data["type"]
         )
     else:

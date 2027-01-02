@@ -11,13 +11,13 @@ ImageAssociatedResourceTypeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageAssociatedResourceTypeList) -> list:
+def _serialize_aws_json_1_1(value: ImageAssociatedResourceTypeList) -> list:
     import capo_workspaces.types.image_associated_resource_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.image_associated_resource_type.serialize_aws_json_1_1(
+            capo_workspaces.types.image_associated_resource_type._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,12 +25,12 @@ def serialize_aws_json_1_1(value: ImageAssociatedResourceTypeList) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImageAssociatedResourceTypeList) -> list:
+def _serialize_cbor(value: ImageAssociatedResourceTypeList) -> list:
     import capo_workspaces.types.image_associated_resource_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.image_associated_resource_type.serialize_cbor(item)
+            capo_workspaces.types.image_associated_resource_type._serialize_cbor(item)
         )
     return out

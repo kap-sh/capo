@@ -37,7 +37,7 @@ class CreatePodIdentityAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePodIdentityAssociationRequest) -> dict:
+def _serialize_json(value: CreatePodIdentityAssociationRequest) -> dict:
     out: dict = {}
     out["namespace"] = value["namespace"]
     out["serviceAccount"] = value["service_account"]
@@ -47,7 +47,7 @@ def serialize_json(value: CreatePodIdentityAssociationRequest) -> dict:
     if "tags" in value:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_eks.types.tag_map._serialize_json(value["tags"])
     if "disable_session_tags" in value:
         out["disableSessionTags"] = value["disable_session_tags"]
     if "target_role_arn" in value:
@@ -58,7 +58,7 @@ def serialize_json(value: CreatePodIdentityAssociationRequest) -> dict:
         import capo_eks.types.workload_identity_config_request
 
         out["workloadIdentityConfig"] = (
-            capo_eks.types.workload_identity_config_request.serialize_json(
+            capo_eks.types.workload_identity_config_request._serialize_json(
                 value["workload_identity_config"]
             )
         )

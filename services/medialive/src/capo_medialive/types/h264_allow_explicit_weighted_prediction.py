@@ -10,9 +10,9 @@ H264AllowExplicitWeightedPrediction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264AllowExplicitWeightedPrediction) -> str:
+def _serialize_json(value: H264AllowExplicitWeightedPrediction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264AllowExplicitWeightedPrediction:
+def _deserialize_json(data: str) -> H264AllowExplicitWeightedPrediction:
     return cast(H264AllowExplicitWeightedPrediction, data)

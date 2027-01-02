@@ -16,13 +16,13 @@ class DescribeEventSourcesConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeEventSourcesConfigResponse:
+def _deserialize_json(data: dict) -> DescribeEventSourcesConfigResponse:
     out: DescribeEventSourcesConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventSources") is not None:
         import capo_devops_guru.types.event_sources_config
 
         out["event_sources"] = (
-            capo_devops_guru.types.event_sources_config.deserialize_json(
+            capo_devops_guru.types.event_sources_config._deserialize_json(
                 data["EventSources"]
             )
         )

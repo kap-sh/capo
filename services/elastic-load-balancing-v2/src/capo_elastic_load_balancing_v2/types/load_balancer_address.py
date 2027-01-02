@@ -31,7 +31,7 @@ class LoadBalancerAddress(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadBalancerAddress:
+def _deserialize_query(el: Element) -> LoadBalancerAddress:
     out: LoadBalancerAddress = {}  # type: ignore[typeddict-item]
     child_ip_address = el.find("IpAddress")
     if child_ip_address is not None:

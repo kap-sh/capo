@@ -21,7 +21,7 @@ class SpotPlacementScore(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SpotPlacementScore:
+def _deserialize_ec2_query(el: Element) -> SpotPlacementScore:
     out: SpotPlacementScore = {}  # type: ignore[typeddict-item]
     child_region = el.find("region")
     if child_region is not None:

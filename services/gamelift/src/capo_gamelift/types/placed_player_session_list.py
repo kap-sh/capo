@@ -11,7 +11,7 @@ PlacedPlayerSessionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PlacedPlayerSessionList:
+def _deserialize_aws_json_1_1(data: list) -> PlacedPlayerSessionList:
     import capo_gamelift.types.placed_player_session
 
     out: PlacedPlayerSessionList = []
@@ -19,27 +19,27 @@ def deserialize_aws_json_1_1(data: list) -> PlacedPlayerSessionList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.placed_player_session.deserialize_aws_json_1_1(item)
+            capo_gamelift.types.placed_player_session._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PlacedPlayerSessionList:
+def _deserialize_cbor(data: list) -> PlacedPlayerSessionList:
     import capo_gamelift.types.placed_player_session
 
     out: PlacedPlayerSessionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.placed_player_session.deserialize_cbor(item))
+        out.append(capo_gamelift.types.placed_player_session._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: PlacedPlayerSessionList) -> list[Any]:
+def _redact_sensitive(value: PlacedPlayerSessionList) -> list[Any]:
     import capo_gamelift.types.placed_player_session
 
     return [
-        capo_gamelift.types.placed_player_session.redact_sensitive(item)
+        capo_gamelift.types.placed_player_session._redact_sensitive(item)
         for item in value
     ]

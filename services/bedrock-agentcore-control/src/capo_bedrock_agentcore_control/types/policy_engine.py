@@ -52,7 +52,7 @@ class PolicyEngine(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyEngine:
+def _deserialize_json(data: dict) -> PolicyEngine:
     out: PolicyEngine = {}  # type: ignore[typeddict-item]
     if data.get("policyEngineId") is not None:
         out["policy_engine_id"] = data["policyEngineId"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> PolicyEngine:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> PolicyEngine:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> PolicyEngine:
         import capo_bedrock_agentcore_control.types.policy_engine_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.policy_engine_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_engine_status._deserialize_json(
                 data["status"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> PolicyEngine:
         import capo_bedrock_agentcore_control.types.policy_status_reasons
 
         out["status_reasons"] = (
-            capo_bedrock_agentcore_control.types.policy_status_reasons.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_status_reasons._deserialize_json(
                 data["statusReasons"]
             )
         )
@@ -123,14 +123,14 @@ def deserialize_json(data: dict) -> PolicyEngine:
         import capo_bedrock_agentcore_control.types.policy_information_provider_configurations
 
         out["policy_information_provider_configuration"] = (
-            capo_bedrock_agentcore_control.types.policy_information_provider_configurations.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_information_provider_configurations._deserialize_json(
                 data["policyInformationProviderConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PolicyEngine) -> dict[str, Any]:
+def _redact_sensitive(value: PolicyEngine) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

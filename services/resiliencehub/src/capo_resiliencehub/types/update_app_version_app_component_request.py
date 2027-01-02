@@ -26,7 +26,7 @@ class UpdateAppVersionAppComponentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppVersionAppComponentRequest) -> dict:
+def _serialize_json(value: UpdateAppVersionAppComponentRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     out["id"] = value["id"]
@@ -38,7 +38,7 @@ def serialize_json(value: UpdateAppVersionAppComponentRequest) -> dict:
         import capo_resiliencehub.types.additional_info_map
 
         out["additionalInfo"] = (
-            capo_resiliencehub.types.additional_info_map.serialize_json(
+            capo_resiliencehub.types.additional_info_map._serialize_json(
                 value["additional_info"]
             )
         )

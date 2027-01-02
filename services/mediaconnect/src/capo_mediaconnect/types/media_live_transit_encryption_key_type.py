@@ -9,9 +9,9 @@ MediaLiveTransitEncryptionKeyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaLiveTransitEncryptionKeyType) -> str:
+def _serialize_json(value: MediaLiveTransitEncryptionKeyType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MediaLiveTransitEncryptionKeyType:
+def _deserialize_json(data: str) -> MediaLiveTransitEncryptionKeyType:
     return cast(MediaLiveTransitEncryptionKeyType, data)

@@ -25,20 +25,20 @@ class ListFindingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFindingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFindingsRequest) -> dict:
     out: dict = {}
     if "assessment_run_arns" in value:
         import capo_inspector.types.list_parent_arn_list
 
         out["assessmentRunArns"] = (
-            capo_inspector.types.list_parent_arn_list.serialize_aws_json_1_1(
+            capo_inspector.types.list_parent_arn_list._serialize_aws_json_1_1(
                 value["assessment_run_arns"]
             )
         )
     if "filter" in value:
         import capo_inspector.types.finding_filter
 
-        out["filter"] = capo_inspector.types.finding_filter.serialize_aws_json_1_1(
+        out["filter"] = capo_inspector.types.finding_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     if "next_token" in value:

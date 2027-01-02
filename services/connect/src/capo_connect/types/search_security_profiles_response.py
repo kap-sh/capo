@@ -24,13 +24,13 @@ class SearchSecurityProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchSecurityProfilesResponse:
+def _deserialize_json(data: dict) -> SearchSecurityProfilesResponse:
     out: SearchSecurityProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecurityProfiles") is not None:
         import capo_connect.types.security_profiles_search_summary_list
 
         out["security_profiles"] = (
-            capo_connect.types.security_profiles_search_summary_list.deserialize_json(
+            capo_connect.types.security_profiles_search_summary_list._deserialize_json(
                 data["SecurityProfiles"]
             )
         )

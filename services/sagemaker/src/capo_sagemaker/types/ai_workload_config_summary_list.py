@@ -11,7 +11,7 @@ AIWorkloadConfigSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AIWorkloadConfigSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> AIWorkloadConfigSummaryList:
     import capo_sagemaker.types.ai_workload_config_summary
 
     out: AIWorkloadConfigSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AIWorkloadConfigSummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_workload_config_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_workload_config_summary._deserialize_aws_json_1_1(
                 item
             )
         )

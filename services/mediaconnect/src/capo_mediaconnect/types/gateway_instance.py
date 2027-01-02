@@ -37,13 +37,13 @@ class GatewayInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GatewayInstance:
+def _deserialize_json(data: dict) -> GatewayInstance:
     out: GatewayInstance = {}  # type: ignore[typeddict-item]
     if data.get("bridgePlacement") is not None:
         import capo_mediaconnect.types.bridge_placement
 
         out["bridge_placement"] = (
-            capo_mediaconnect.types.bridge_placement.deserialize_json(
+            capo_mediaconnect.types.bridge_placement._deserialize_json(
                 data["bridgePlacement"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GatewayInstance:
         import capo_mediaconnect.types.connection_status
 
         out["connection_status"] = (
-            capo_mediaconnect.types.connection_status.deserialize_json(
+            capo_mediaconnect.types.connection_status._deserialize_json(
                 data["connectionStatus"]
             )
         )
@@ -65,15 +65,17 @@ def deserialize_json(data: dict) -> GatewayInstance:
         import capo_mediaconnect.types.__list_of_message_detail
 
         out["instance_messages"] = (
-            capo_mediaconnect.types.__list_of_message_detail.deserialize_json(
+            capo_mediaconnect.types.__list_of_message_detail._deserialize_json(
                 data["instanceMessages"]
             )
         )
     if data.get("instanceState") is not None:
         import capo_mediaconnect.types.instance_state
 
-        out["instance_state"] = capo_mediaconnect.types.instance_state.deserialize_json(
-            data["instanceState"]
+        out["instance_state"] = (
+            capo_mediaconnect.types.instance_state._deserialize_json(
+                data["instanceState"]
+            )
         )
     if data.get("runningBridgeCount") is not None:
         out["running_bridge_count"] = data["runningBridgeCount"]

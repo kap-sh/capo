@@ -81,13 +81,13 @@ class GetCodeIssueOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCodeIssueOutput:
+def _deserialize_json(data: dict) -> GetCodeIssueOutput:
     out: GetCodeIssueOutput = {}  # type: ignore[typeddict-item]
     if data.get("sourceRepository") is not None:
         import capo_continuum.types.code_source_repository
 
         out["source_repository"] = (
-            capo_continuum.types.code_source_repository.deserialize_json(
+            capo_continuum.types.code_source_repository._deserialize_json(
                 data["sourceRepository"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> GetCodeIssueOutput:
     if data.get("severity") is not None:
         import capo_continuum.types.issue_severity
 
-        out["severity"] = capo_continuum.types.issue_severity.deserialize_json(
+        out["severity"] = capo_continuum.types.issue_severity._deserialize_json(
             data["severity"]
         )
     if data.get("confidence") is not None:
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> GetCodeIssueOutput:
     if data.get("findingIds") is not None:
         import capo_continuum.types.issue_finding_ids
 
-        out["finding_ids"] = capo_continuum.types.issue_finding_ids.deserialize_json(
+        out["finding_ids"] = capo_continuum.types.issue_finding_ids._deserialize_json(
             data["findingIds"]
         )
     else:
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> GetCodeIssueOutput:
     if data.get("status") is not None:
         import capo_continuum.types.issue_status
 
-        out["status"] = capo_continuum.types.issue_status.deserialize_json(
+        out["status"] = capo_continuum.types.issue_status._deserialize_json(
             data["status"]
         )
     else:
@@ -140,12 +140,12 @@ def deserialize_json(data: dict) -> GetCodeIssueOutput:
     if data.get("phase") is not None:
         import capo_continuum.types.issue_phase
 
-        out["phase"] = capo_continuum.types.issue_phase.deserialize_json(data["phase"])
+        out["phase"] = capo_continuum.types.issue_phase._deserialize_json(data["phase"])
     if data.get("statusReason") is not None:
         import capo_continuum.types.issue_status_reason
 
         out["status_reason"] = (
-            capo_continuum.types.issue_status_reason.deserialize_json(
+            capo_continuum.types.issue_status_reason._deserialize_json(
                 data["statusReason"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_json(data: dict) -> GetCodeIssueOutput:
         import capo_continuum.types.issue_evidence_availability
 
         out["evidence_availability"] = (
-            capo_continuum.types.issue_evidence_availability.deserialize_json(
+            capo_continuum.types.issue_evidence_availability._deserialize_json(
                 data["evidenceAvailability"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_json(data: dict) -> GetCodeIssueOutput:
         import capo_continuum.types.issue_patch_delivery
 
         out["patch_delivery"] = (
-            capo_continuum.types.issue_patch_delivery.deserialize_json(
+            capo_continuum.types.issue_patch_delivery._deserialize_json(
                 data["patchDelivery"]
             )
         )

@@ -11,7 +11,7 @@ MergeOptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MergeOptions:
+def _deserialize_aws_json_1_1(data: list) -> MergeOptions:
     import capo_codecommit.types.merge_option_type_enum
 
     out: MergeOptions = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> MergeOptions:
         if item is None:
             continue
         out.append(
-            capo_codecommit.types.merge_option_type_enum.deserialize_aws_json_1_1(item)
+            capo_codecommit.types.merge_option_type_enum._deserialize_aws_json_1_1(item)
         )
     return out

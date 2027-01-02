@@ -18,12 +18,12 @@ class CreateFieldLevelEncryptionConfigRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateFieldLevelEncryptionConfigRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.field_level_encryption_config
 
-    capo_cloudfront.types.field_level_encryption_config.serialize_xml(
+    capo_cloudfront.types.field_level_encryption_config._serialize_xml(
         value["field_level_encryption_config"], el, "FieldLevelEncryptionConfig"
     )

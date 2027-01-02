@@ -6,9 +6,9 @@ WorkflowType: TypeAlias = Literal["APPFLOW_INTEGRATION",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowType) -> str:
+def _serialize_json(value: WorkflowType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WorkflowType:
+def _deserialize_json(data: str) -> WorkflowType:
     return cast(WorkflowType, data)

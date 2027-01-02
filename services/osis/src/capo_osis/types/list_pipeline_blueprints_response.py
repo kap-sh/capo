@@ -16,13 +16,13 @@ class ListPipelineBlueprintsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPipelineBlueprintsResponse:
+def _deserialize_json(data: dict) -> ListPipelineBlueprintsResponse:
     out: ListPipelineBlueprintsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blueprints") is not None:
         import capo_osis.types.pipeline_blueprints_summary_list
 
         out["blueprints"] = (
-            capo_osis.types.pipeline_blueprints_summary_list.deserialize_json(
+            capo_osis.types.pipeline_blueprints_summary_list._deserialize_json(
                 data["Blueprints"]
             )
         )

@@ -39,27 +39,27 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServerException":
-            raise capo_comprehend.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_comprehend.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "KmsKeyValidationException":
-            raise capo_comprehend.errors.kms_key_validation_exception.KmsKeyValidationException.from_cbor(
+            raise capo_comprehend.errors.kms_key_validation_exception.KmsKeyValidationException._from_cbor(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_comprehend.errors.resource_in_use_exception.ResourceInUseException.from_cbor(
+            raise capo_comprehend.errors.resource_in_use_exception.ResourceInUseException._from_cbor(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_comprehend.errors.too_many_requests_exception.TooManyRequestsException.from_cbor(
+            raise capo_comprehend.errors.too_many_requests_exception.TooManyRequestsException._from_cbor(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_comprehend.errors.too_many_tags_exception.TooManyTagsException.from_cbor(
+            raise capo_comprehend.errors.too_many_tags_exception.TooManyTagsException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.start_pii_entities_detection_job_response.StartPiiEntitiesDetectionJobResponse:
-    out: capo_comprehend.types.start_pii_entities_detection_job_response.StartPiiEntitiesDetectionJobResponse = capo_comprehend.types.start_pii_entities_detection_job_response.deserialize_cbor(
+    out: capo_comprehend.types.start_pii_entities_detection_job_response.StartPiiEntitiesDetectionJobResponse = capo_comprehend.types.start_pii_entities_detection_job_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -78,7 +78,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.start_pii_entities_detection_job_response.StartPiiEntitiesDetectionJobResponse:
-    out: capo_comprehend.types.start_pii_entities_detection_job_response.StartPiiEntitiesDetectionJobResponse = capo_comprehend.types.start_pii_entities_detection_job_response.deserialize_cbor(
+    out: capo_comprehend.types.start_pii_entities_detection_job_response.StartPiiEntitiesDetectionJobResponse = capo_comprehend.types.start_pii_entities_detection_job_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -133,7 +133,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_comprehend.types.start_pii_entities_detection_job_request.serialize_cbor(
+        capo_comprehend.types.start_pii_entities_detection_job_request._serialize_cbor(
             input_
         )
     )

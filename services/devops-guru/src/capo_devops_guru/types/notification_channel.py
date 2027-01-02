@@ -21,7 +21,7 @@ class NotificationChannel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotificationChannel:
+def _deserialize_json(data: dict) -> NotificationChannel:
     out: NotificationChannel = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> NotificationChannel:
         import capo_devops_guru.types.notification_channel_config
 
         out["config"] = (
-            capo_devops_guru.types.notification_channel_config.deserialize_json(
+            capo_devops_guru.types.notification_channel_config._deserialize_json(
                 data["Config"]
             )
         )

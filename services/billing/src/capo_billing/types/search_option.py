@@ -6,5 +6,5 @@ SearchOption: TypeAlias = Literal["STARTS_WITH",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchOption) -> str:
+def _serialize_aws_json_1_0(value: SearchOption) -> str:
     return value

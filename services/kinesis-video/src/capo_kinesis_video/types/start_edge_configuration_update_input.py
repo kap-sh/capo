@@ -20,7 +20,7 @@ class StartEdgeConfigurationUpdateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartEdgeConfigurationUpdateInput) -> dict:
+def _serialize_json(value: StartEdgeConfigurationUpdateInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -28,18 +28,18 @@ def serialize_json(value: StartEdgeConfigurationUpdateInput) -> dict:
         out["StreamARN"] = value["stream_arn"]
     import capo_kinesis_video.types.edge_config
 
-    out["EdgeConfig"] = capo_kinesis_video.types.edge_config.serialize_json(
+    out["EdgeConfig"] = capo_kinesis_video.types.edge_config._serialize_json(
         value["edge_config"]
     )
     return out
 
 
-def redact_sensitive(value: StartEdgeConfigurationUpdateInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartEdgeConfigurationUpdateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "edge_config" in value:
         import capo_kinesis_video.types.edge_config
 
-        out["edge_config"] = capo_kinesis_video.types.edge_config.redact_sensitive(
+        out["edge_config"] = capo_kinesis_video.types.edge_config._redact_sensitive(
             value["edge_config"]
         )
     return out

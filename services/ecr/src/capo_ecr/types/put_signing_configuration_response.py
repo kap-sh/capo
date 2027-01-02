@@ -16,13 +16,13 @@ class PutSigningConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutSigningConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutSigningConfigurationResponse:
     out: PutSigningConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("signingConfiguration") is not None:
         import capo_ecr.types.signing_configuration
 
         out["signing_configuration"] = (
-            capo_ecr.types.signing_configuration.deserialize_aws_json_1_1(
+            capo_ecr.types.signing_configuration._deserialize_aws_json_1_1(
                 data["signingConfiguration"]
             )
         )

@@ -495,7 +495,7 @@ class CleanRoomsClient:
         self.membership_resource = MembershipResource(self)
         self.privacy_budget_template_resource = PrivacyBudgetTemplateResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CleanRoomsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -565,7 +565,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_cleanrooms.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -613,7 +613,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_cleanrooms.types.tag_resource_input.TagResourceInput = {
@@ -662,7 +662,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_cleanrooms.types.untag_resource_input.UntagResourceInput = {
@@ -745,7 +745,7 @@ class CleanRoomsClient:
             import capo_cleanrooms.types.create_analysis_template_input
 
             return (
-                capo_cleanrooms.types.create_analysis_template_input.redact_sensitive(
+                capo_cleanrooms.types.create_analysis_template_input._redact_sensitive(
                     input_
                 )
             )
@@ -756,12 +756,12 @@ class CleanRoomsClient:
             import capo_cleanrooms.types.create_analysis_template_output
 
             return (
-                capo_cleanrooms.types.create_analysis_template_output.redact_sensitive(
+                capo_cleanrooms.types.create_analysis_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAnalysisTemplate",
@@ -837,11 +837,11 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_analysis_template_output
 
-            return capo_cleanrooms.types.get_analysis_template_output.redact_sensitive(
+            return capo_cleanrooms.types.get_analysis_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAnalysisTemplate", redact_output=_redact_output),
         )
@@ -904,12 +904,12 @@ class CleanRoomsClient:
             import capo_cleanrooms.types.update_analysis_template_output
 
             return (
-                capo_cleanrooms.types.update_analysis_template_output.redact_sensitive(
+                capo_cleanrooms.types.update_analysis_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAnalysisTemplate", redact_output=_redact_output),
         )
@@ -964,7 +964,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAnalysisTemplate")
         )
         input_: capo_cleanrooms.types.delete_analysis_template_input.DeleteAnalysisTemplateInput = {
@@ -1020,7 +1020,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnalysisTemplates")
         )
         input_: capo_cleanrooms.types.list_analysis_templates_input.ListAnalysisTemplatesInput = {
@@ -1143,7 +1143,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCollaboration")
         )
         input_: capo_cleanrooms.types.create_collaboration_input.CreateCollaborationInput = {
@@ -1217,7 +1217,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCollaboration")
         )
         input_: capo_cleanrooms.types.get_collaboration_input.GetCollaborationInput = {
@@ -1277,7 +1277,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCollaboration")
         )
         input_: capo_cleanrooms.types.update_collaboration_input.UpdateCollaborationInput = {
@@ -1331,7 +1331,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCollaboration")
         )
         input_: capo_cleanrooms.types.delete_collaboration_input.DeleteCollaborationInput = {
@@ -1387,7 +1387,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollaborations")
         )
         input_: capo_cleanrooms.types.list_collaborations_input.ListCollaborationsInput = {}
@@ -1475,11 +1475,11 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.batch_get_collaboration_analysis_template_output
 
-            return capo_cleanrooms.types.batch_get_collaboration_analysis_template_output.redact_sensitive(
+            return capo_cleanrooms.types.batch_get_collaboration_analysis_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchGetCollaborationAnalysisTemplate", redact_output=_redact_output
@@ -1534,7 +1534,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetSchema")
         )
         input_: capo_cleanrooms.types.batch_get_schema_input.BatchGetSchemaInput = {
@@ -1586,7 +1586,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetSchemaAnalysisRule")
         )
         input_: capo_cleanrooms.types.batch_get_schema_analysis_rule_input.BatchGetSchemaAnalysisRuleInput = {
@@ -1640,7 +1640,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCollaborationChangeRequest")
         )
         input_: capo_cleanrooms.types.create_collaboration_change_request_input.CreateCollaborationChangeRequestInput = {
@@ -1693,7 +1693,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMember")
         )
         input_: capo_cleanrooms.types.delete_member_input.DeleteMemberInput = {
@@ -1750,11 +1750,11 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_collaboration_analysis_template_output
 
-            return capo_cleanrooms.types.get_collaboration_analysis_template_output.redact_sensitive(
+            return capo_cleanrooms.types.get_collaboration_analysis_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCollaborationAnalysisTemplate", redact_output=_redact_output
@@ -1809,7 +1809,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCollaborationChangeRequest")
         )
         input_: capo_cleanrooms.types.get_collaboration_change_request_input.GetCollaborationChangeRequestInput = {
@@ -1861,7 +1861,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCollaborationConfiguredAudienceModelAssociation"),
         )
@@ -1914,7 +1914,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCollaborationIdNamespaceAssociation")
         )
         input_: capo_cleanrooms.types.get_collaboration_id_namespace_association_input.GetCollaborationIdNamespaceAssociationInput = {
@@ -1966,7 +1966,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCollaborationPrivacyBudgetTemplate")
         )
         input_: capo_cleanrooms.types.get_collaboration_privacy_budget_template_input.GetCollaborationPrivacyBudgetTemplateInput = {
@@ -2018,7 +2018,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSchema")
         )
         input_: capo_cleanrooms.types.get_schema_input.GetSchemaInput = {
@@ -2072,7 +2072,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSchemaAnalysisRule")
         )
         input_: capo_cleanrooms.types.get_schema_analysis_rule_input.GetSchemaAnalysisRuleInput = {
@@ -2129,7 +2129,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollaborationAnalysisTemplates")
         )
         input_: capo_cleanrooms.types.list_collaboration_analysis_templates_input.ListCollaborationAnalysisTemplatesInput = {
@@ -2220,7 +2220,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollaborationChangeRequests")
         )
         input_: capo_cleanrooms.types.list_collaboration_change_requests_input.ListCollaborationChangeRequestsInput = {
@@ -2313,7 +2313,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationConfiguredAudienceModelAssociations"),
         )
@@ -2402,7 +2402,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationIdNamespaceAssociations"),
         )
@@ -2496,7 +2496,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollaborationPrivacyBudgets")
         )
         input_: capo_cleanrooms.types.list_collaboration_privacy_budgets_input.ListCollaborationPrivacyBudgetsInput = {
@@ -2592,7 +2592,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCollaborationPrivacyBudgetTemplates"),
         )
@@ -2680,7 +2680,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMembers")
         )
         input_: capo_cleanrooms.types.list_members_input.ListMembersInput = {
@@ -2767,7 +2767,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchemas")
         )
         input_: capo_cleanrooms.types.list_schemas_input.ListSchemasInput = {
@@ -2855,7 +2855,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCollaborationChangeRequest")
         )
         input_: capo_cleanrooms.types.update_collaboration_change_request_input.UpdateCollaborationChangeRequestInput = {
@@ -2920,7 +2920,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConfiguredAudienceModelAssociation"),
         )
@@ -2979,7 +2979,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguredAudienceModelAssociation")
         )
         input_: capo_cleanrooms.types.get_configured_audience_model_association_input.GetConfiguredAudienceModelAssociationInput = {
@@ -3039,7 +3039,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConfiguredAudienceModelAssociation"),
         )
@@ -3096,7 +3096,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteConfiguredAudienceModelAssociation"),
         )
@@ -3153,7 +3153,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListConfiguredAudienceModelAssociations"),
         )
@@ -3249,7 +3249,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.create_configured_table_association_input.CreateConfiguredTableAssociationInput = {
@@ -3307,7 +3307,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.get_configured_table_association_input.GetConfiguredTableAssociationInput = {
@@ -3366,7 +3366,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.update_configured_table_association_input.UpdateConfiguredTableAssociationInput = {
@@ -3423,7 +3423,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredTableAssociation")
         )
         input_: capo_cleanrooms.types.delete_configured_table_association_input.DeleteConfiguredTableAssociationInput = {
@@ -3479,7 +3479,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfiguredTableAssociations")
         )
         input_: capo_cleanrooms.types.list_configured_table_associations_input.ListConfiguredTableAssociationsInput = {
@@ -3567,7 +3567,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConfiguredTableAssociationAnalysisRule"),
         )
@@ -3625,7 +3625,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteConfiguredTableAssociationAnalysisRule"),
         )
@@ -3681,7 +3681,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetConfiguredTableAssociationAnalysisRule"),
         )
@@ -3740,7 +3740,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConfiguredTableAssociationAnalysisRule"),
         )
@@ -3811,7 +3811,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfiguredTable")
         )
         input_: capo_cleanrooms.types.create_configured_table_input.CreateConfiguredTableInput = {
@@ -3869,7 +3869,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguredTable")
         )
         input_: capo_cleanrooms.types.get_configured_table_input.GetConfiguredTableInput = {
@@ -3941,7 +3941,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfiguredTable")
         )
         input_: capo_cleanrooms.types.update_configured_table_input.UpdateConfiguredTableInput = {
@@ -4003,7 +4003,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredTable")
         )
         input_: capo_cleanrooms.types.delete_configured_table_input.DeleteConfiguredTableInput = {
@@ -4057,7 +4057,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfiguredTables")
         )
         input_: capo_cleanrooms.types.list_configured_tables_input.ListConfiguredTablesInput = {}
@@ -4138,7 +4138,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.create_configured_table_analysis_rule_input.CreateConfiguredTableAnalysisRuleInput = {
@@ -4192,7 +4192,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.delete_configured_table_analysis_rule_input.DeleteConfiguredTableAnalysisRuleInput = {
@@ -4244,7 +4244,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.get_configured_table_analysis_rule_input.GetConfiguredTableAnalysisRuleInput = {
@@ -4300,7 +4300,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfiguredTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.update_configured_table_analysis_rule_input.UpdateConfiguredTableAnalysisRuleInput = {
@@ -4365,7 +4365,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIdMappingTable")
         )
         input_: capo_cleanrooms.types.create_id_mapping_table_input.CreateIdMappingTableInput = {
@@ -4424,7 +4424,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdMappingTable")
         )
         input_: capo_cleanrooms.types.get_id_mapping_table_input.GetIdMappingTableInput = {
@@ -4482,7 +4482,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIdMappingTable")
         )
         input_: capo_cleanrooms.types.update_id_mapping_table_input.UpdateIdMappingTableInput = {
@@ -4538,7 +4538,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdMappingTable")
         )
         input_: capo_cleanrooms.types.delete_id_mapping_table_input.DeleteIdMappingTableInput = {
@@ -4596,7 +4596,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdMappingTables")
         )
         input_: capo_cleanrooms.types.list_id_mapping_tables_input.ListIdMappingTablesInput = {
@@ -4683,7 +4683,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PopulateIdMappingTable")
         )
         input_: capo_cleanrooms.types.populate_id_mapping_table_input.PopulateIdMappingTableInput = {
@@ -4751,7 +4751,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIdNamespaceAssociation")
         )
         input_: capo_cleanrooms.types.create_id_namespace_association_input.CreateIdNamespaceAssociationInput = {
@@ -4810,7 +4810,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdNamespaceAssociation")
         )
         input_: capo_cleanrooms.types.get_id_namespace_association_input.GetIdNamespaceAssociationInput = {
@@ -4874,7 +4874,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIdNamespaceAssociation")
         )
         input_: capo_cleanrooms.types.update_id_namespace_association_input.UpdateIdNamespaceAssociationInput = {
@@ -4932,7 +4932,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdNamespaceAssociation")
         )
         input_: capo_cleanrooms.types.delete_id_namespace_association_input.DeleteIdNamespaceAssociationInput = {
@@ -4988,7 +4988,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdNamespaceAssociations")
         )
         input_: capo_cleanrooms.types.list_id_namespace_associations_input.ListIdNamespaceAssociationsInput = {
@@ -5089,7 +5089,7 @@ class CleanRoomsClient:
             import capo_cleanrooms.types.create_intermediate_table_input
 
             return (
-                capo_cleanrooms.types.create_intermediate_table_input.redact_sensitive(
+                capo_cleanrooms.types.create_intermediate_table_input._redact_sensitive(
                     input_
                 )
             )
@@ -5099,13 +5099,11 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.create_intermediate_table_output
 
-            return (
-                capo_cleanrooms.types.create_intermediate_table_output.redact_sensitive(
-                    output
-                )
+            return capo_cleanrooms.types.create_intermediate_table_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateIntermediateTable",
@@ -5178,11 +5176,13 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_intermediate_table_output
 
-            return capo_cleanrooms.types.get_intermediate_table_output.redact_sensitive(
-                output
+            return (
+                capo_cleanrooms.types.get_intermediate_table_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetIntermediateTable", redact_output=_redact_output),
         )
@@ -5250,13 +5250,11 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.update_intermediate_table_output
 
-            return (
-                capo_cleanrooms.types.update_intermediate_table_output.redact_sensitive(
-                    output
-                )
+            return capo_cleanrooms.types.update_intermediate_table_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateIntermediateTable", redact_output=_redact_output),
         )
@@ -5316,7 +5314,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntermediateTable")
         )
         input_: capo_cleanrooms.types.delete_intermediate_table_input.DeleteIntermediateTableInput = {
@@ -5372,7 +5370,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntermediateTables")
         )
         input_: capo_cleanrooms.types.list_intermediate_tables_input.ListIntermediateTablesInput = {
@@ -5459,7 +5457,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.create_intermediate_table_analysis_rule_input.CreateIntermediateTableAnalysisRuleInput = {
@@ -5516,7 +5514,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.delete_intermediate_table_analysis_rule_input.DeleteIntermediateTableAnalysisRuleInput = {
@@ -5571,7 +5569,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.get_intermediate_table_analysis_rule_input.GetIntermediateTableAnalysisRuleInput = {
@@ -5630,7 +5628,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntermediateTableVersions")
         )
         input_: capo_cleanrooms.types.list_intermediate_table_versions_input.ListIntermediateTableVersionsInput = {
@@ -5731,11 +5729,11 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.populate_intermediate_table_input
 
-            return capo_cleanrooms.types.populate_intermediate_table_input.redact_sensitive(
+            return capo_cleanrooms.types.populate_intermediate_table_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PopulateIntermediateTable", redact_input=_redact_input),
         )
@@ -5799,7 +5797,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.update_intermediate_table_analysis_rule_input.UpdateIntermediateTableAnalysisRuleInput = {
@@ -5875,7 +5873,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMembership")
         )
         input_: capo_cleanrooms.types.create_membership_input.CreateMembershipInput = {
@@ -5939,7 +5937,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMembership")
         )
         input_: capo_cleanrooms.types.get_membership_input.GetMembershipInput = {
@@ -6009,7 +6007,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMembership")
         )
         input_: capo_cleanrooms.types.update_membership_input.UpdateMembershipInput = {
@@ -6073,7 +6071,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMembership")
         )
         input_: capo_cleanrooms.types.delete_membership_input.DeleteMembershipInput = {
@@ -6129,7 +6127,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMemberships")
         )
         input_: capo_cleanrooms.types.list_memberships_input.ListMembershipsInput = {}
@@ -6215,7 +6213,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisallowIntermediateTable")
         )
         input_: capo_cleanrooms.types.disallow_intermediate_table_input.DisallowIntermediateTableInput = {
@@ -6269,7 +6267,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAnalysisLogExport")
         )
         input_: capo_cleanrooms.types.get_analysis_log_export_input.GetAnalysisLogExportInput = {
@@ -6326,11 +6324,11 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_protected_job_output
 
-            return capo_cleanrooms.types.get_protected_job_output.redact_sensitive(
+            return capo_cleanrooms.types.get_protected_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProtectedJob", redact_output=_redact_output),
         )
@@ -6388,11 +6386,11 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_protected_query_output
 
-            return capo_cleanrooms.types.get_protected_query_output.redact_sensitive(
+            return capo_cleanrooms.types.get_protected_query_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetProtectedQuery", redact_output=_redact_output),
         )
@@ -6455,7 +6453,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAnalysisLogExports")
         )
         input_: capo_cleanrooms.types.list_analysis_log_exports_input.ListAnalysisLogExportsInput = {
@@ -6556,7 +6554,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPrivacyBudgets")
         )
         input_: capo_cleanrooms.types.list_privacy_budgets_input.ListPrivacyBudgetsInput = {
@@ -6654,7 +6652,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProtectedJobs")
         )
         input_: capo_cleanrooms.types.list_protected_jobs_input.ListProtectedJobsInput = {
@@ -6751,7 +6749,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProtectedQueries")
         )
         input_: capo_cleanrooms.types.list_protected_queries_input.ListProtectedQueriesInput = {
@@ -6842,7 +6840,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PreviewPrivacyImpact")
         )
         input_: capo_cleanrooms.types.preview_privacy_impact_input.PreviewPrivacyImpactInput = {
@@ -6899,7 +6897,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAnalysisLogExport")
         )
         input_: capo_cleanrooms.types.start_analysis_log_export_input.StartAnalysisLogExportInput = {
@@ -6973,7 +6971,7 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_job_input
 
-            return capo_cleanrooms.types.start_protected_job_input.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_job_input._redact_sensitive(
                 input_
             )
 
@@ -6982,11 +6980,11 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_job_output
 
-            return capo_cleanrooms.types.start_protected_job_output.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartProtectedJob",
@@ -7070,7 +7068,7 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_query_input
 
-            return capo_cleanrooms.types.start_protected_query_input.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_query_input._redact_sensitive(
                 input_
             )
 
@@ -7079,11 +7077,11 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.start_protected_query_output
 
-            return capo_cleanrooms.types.start_protected_query_output.redact_sensitive(
+            return capo_cleanrooms.types.start_protected_query_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartProtectedQuery",
@@ -7155,11 +7153,11 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.update_protected_job_output
 
-            return capo_cleanrooms.types.update_protected_job_output.redact_sensitive(
+            return capo_cleanrooms.types.update_protected_job_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateProtectedJob", redact_output=_redact_output),
         )
@@ -7223,11 +7221,13 @@ class CleanRoomsClient:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.update_protected_query_output
 
-            return capo_cleanrooms.types.update_protected_query_output.redact_sensitive(
-                output
+            return (
+                capo_cleanrooms.types.update_protected_query_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateProtectedQuery", redact_output=_redact_output),
         )
@@ -7291,7 +7291,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePrivacyBudgetTemplate")
         )
         input_: capo_cleanrooms.types.create_privacy_budget_template_input.CreatePrivacyBudgetTemplateInput = {
@@ -7348,7 +7348,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPrivacyBudgetTemplate")
         )
         input_: capo_cleanrooms.types.get_privacy_budget_template_input.GetPrivacyBudgetTemplateInput = {
@@ -7407,7 +7407,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePrivacyBudgetTemplate")
         )
         input_: capo_cleanrooms.types.update_privacy_budget_template_input.UpdatePrivacyBudgetTemplateInput = {
@@ -7462,7 +7462,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePrivacyBudgetTemplate")
         )
         input_: capo_cleanrooms.types.delete_privacy_budget_template_input.DeletePrivacyBudgetTemplateInput = {
@@ -7518,7 +7518,7 @@ class CleanRoomsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPrivacyBudgetTemplates")
         )
         input_: capo_cleanrooms.types.list_privacy_budget_templates_input.ListPrivacyBudgetTemplatesInput = {

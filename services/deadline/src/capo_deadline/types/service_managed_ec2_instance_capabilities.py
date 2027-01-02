@@ -59,57 +59,59 @@ class ServiceManagedEc2InstanceCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceManagedEc2InstanceCapabilities) -> dict:
+def _serialize_json(value: ServiceManagedEc2InstanceCapabilities) -> dict:
     out: dict = {}
     import capo_deadline.types.v_cpu_count_range
 
-    out["vCpuCount"] = capo_deadline.types.v_cpu_count_range.serialize_json(
+    out["vCpuCount"] = capo_deadline.types.v_cpu_count_range._serialize_json(
         value["v_cpu_count"]
     )
     import capo_deadline.types.memory_mi_b_range
 
-    out["memoryMiB"] = capo_deadline.types.memory_mi_b_range.serialize_json(
+    out["memoryMiB"] = capo_deadline.types.memory_mi_b_range._serialize_json(
         value["memory_mi_b"]
     )
     import capo_deadline.types.service_managed_fleet_operating_system_family
 
     out["osFamily"] = (
-        capo_deadline.types.service_managed_fleet_operating_system_family.serialize_json(
+        capo_deadline.types.service_managed_fleet_operating_system_family._serialize_json(
             value["os_family"]
         )
     )
     import capo_deadline.types.cpu_architecture_type
 
     out["cpuArchitectureType"] = (
-        capo_deadline.types.cpu_architecture_type.serialize_json(
+        capo_deadline.types.cpu_architecture_type._serialize_json(
             value["cpu_architecture_type"]
         )
     )
     if "root_ebs_volume" in value:
         import capo_deadline.types.ec2_ebs_volume
 
-        out["rootEbsVolume"] = capo_deadline.types.ec2_ebs_volume.serialize_json(
+        out["rootEbsVolume"] = capo_deadline.types.ec2_ebs_volume._serialize_json(
             value["root_ebs_volume"]
         )
     if "accelerator_capabilities" in value:
         import capo_deadline.types.accelerator_capabilities
 
         out["acceleratorCapabilities"] = (
-            capo_deadline.types.accelerator_capabilities.serialize_json(
+            capo_deadline.types.accelerator_capabilities._serialize_json(
                 value["accelerator_capabilities"]
             )
         )
     if "allowed_instance_types" in value:
         import capo_deadline.types.instance_types
 
-        out["allowedInstanceTypes"] = capo_deadline.types.instance_types.serialize_json(
-            value["allowed_instance_types"]
+        out["allowedInstanceTypes"] = (
+            capo_deadline.types.instance_types._serialize_json(
+                value["allowed_instance_types"]
+            )
         )
     if "excluded_instance_types" in value:
         import capo_deadline.types.instance_types
 
         out["excludedInstanceTypes"] = (
-            capo_deadline.types.instance_types.serialize_json(
+            capo_deadline.types.instance_types._serialize_json(
                 value["excluded_instance_types"]
             )
         )
@@ -117,7 +119,7 @@ def serialize_json(value: ServiceManagedEc2InstanceCapabilities) -> dict:
         import capo_deadline.types.custom_fleet_amount_capabilities
 
         out["customAmounts"] = (
-            capo_deadline.types.custom_fleet_amount_capabilities.serialize_json(
+            capo_deadline.types.custom_fleet_amount_capabilities._serialize_json(
                 value["custom_amounts"]
             )
         )
@@ -125,7 +127,7 @@ def serialize_json(value: ServiceManagedEc2InstanceCapabilities) -> dict:
         import capo_deadline.types.custom_fleet_attribute_capabilities
 
         out["customAttributes"] = (
-            capo_deadline.types.custom_fleet_attribute_capabilities.serialize_json(
+            capo_deadline.types.custom_fleet_attribute_capabilities._serialize_json(
                 value["custom_attributes"]
             )
         )
@@ -133,19 +135,19 @@ def serialize_json(value: ServiceManagedEc2InstanceCapabilities) -> dict:
         import capo_deadline.types.fleet_software_add_ons
 
         out["softwareAddOns"] = (
-            capo_deadline.types.fleet_software_add_ons.serialize_json(
+            capo_deadline.types.fleet_software_add_ons._serialize_json(
                 value["software_add_ons"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ServiceManagedEc2InstanceCapabilities:
+def _deserialize_json(data: dict) -> ServiceManagedEc2InstanceCapabilities:
     out: ServiceManagedEc2InstanceCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("vCpuCount") is not None:
         import capo_deadline.types.v_cpu_count_range
 
-        out["v_cpu_count"] = capo_deadline.types.v_cpu_count_range.deserialize_json(
+        out["v_cpu_count"] = capo_deadline.types.v_cpu_count_range._deserialize_json(
             data["vCpuCount"]
         )
     else:
@@ -155,7 +157,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2InstanceCapabilities:
     if data.get("memoryMiB") is not None:
         import capo_deadline.types.memory_mi_b_range
 
-        out["memory_mi_b"] = capo_deadline.types.memory_mi_b_range.deserialize_json(
+        out["memory_mi_b"] = capo_deadline.types.memory_mi_b_range._deserialize_json(
             data["memoryMiB"]
         )
     else:
@@ -166,7 +168,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2InstanceCapabilities:
         import capo_deadline.types.service_managed_fleet_operating_system_family
 
         out["os_family"] = (
-            capo_deadline.types.service_managed_fleet_operating_system_family.deserialize_json(
+            capo_deadline.types.service_managed_fleet_operating_system_family._deserialize_json(
                 data["osFamily"]
             )
         )
@@ -181,7 +183,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2InstanceCapabilities:
         import capo_deadline.types.cpu_architecture_type
 
         out["cpu_architecture_type"] = (
-            capo_deadline.types.cpu_architecture_type.deserialize_json(
+            capo_deadline.types.cpu_architecture_type._deserialize_json(
                 data["cpuArchitectureType"]
             )
         )
@@ -194,14 +196,14 @@ def deserialize_json(data: dict) -> ServiceManagedEc2InstanceCapabilities:
     if data.get("rootEbsVolume") is not None:
         import capo_deadline.types.ec2_ebs_volume
 
-        out["root_ebs_volume"] = capo_deadline.types.ec2_ebs_volume.deserialize_json(
+        out["root_ebs_volume"] = capo_deadline.types.ec2_ebs_volume._deserialize_json(
             data["rootEbsVolume"]
         )
     if data.get("acceleratorCapabilities") is not None:
         import capo_deadline.types.accelerator_capabilities
 
         out["accelerator_capabilities"] = (
-            capo_deadline.types.accelerator_capabilities.deserialize_json(
+            capo_deadline.types.accelerator_capabilities._deserialize_json(
                 data["acceleratorCapabilities"]
             )
         )
@@ -209,7 +211,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2InstanceCapabilities:
         import capo_deadline.types.instance_types
 
         out["allowed_instance_types"] = (
-            capo_deadline.types.instance_types.deserialize_json(
+            capo_deadline.types.instance_types._deserialize_json(
                 data["allowedInstanceTypes"]
             )
         )
@@ -217,7 +219,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2InstanceCapabilities:
         import capo_deadline.types.instance_types
 
         out["excluded_instance_types"] = (
-            capo_deadline.types.instance_types.deserialize_json(
+            capo_deadline.types.instance_types._deserialize_json(
                 data["excludedInstanceTypes"]
             )
         )
@@ -225,7 +227,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2InstanceCapabilities:
         import capo_deadline.types.custom_fleet_amount_capabilities
 
         out["custom_amounts"] = (
-            capo_deadline.types.custom_fleet_amount_capabilities.deserialize_json(
+            capo_deadline.types.custom_fleet_amount_capabilities._deserialize_json(
                 data["customAmounts"]
             )
         )
@@ -233,7 +235,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2InstanceCapabilities:
         import capo_deadline.types.custom_fleet_attribute_capabilities
 
         out["custom_attributes"] = (
-            capo_deadline.types.custom_fleet_attribute_capabilities.deserialize_json(
+            capo_deadline.types.custom_fleet_attribute_capabilities._deserialize_json(
                 data["customAttributes"]
             )
         )
@@ -241,7 +243,7 @@ def deserialize_json(data: dict) -> ServiceManagedEc2InstanceCapabilities:
         import capo_deadline.types.fleet_software_add_ons
 
         out["software_add_ons"] = (
-            capo_deadline.types.fleet_software_add_ons.deserialize_json(
+            capo_deadline.types.fleet_software_add_ons._deserialize_json(
                 data["softwareAddOns"]
             )
         )

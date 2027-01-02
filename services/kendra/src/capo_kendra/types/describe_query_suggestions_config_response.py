@@ -49,17 +49,17 @@ class DescribeQuerySuggestionsConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeQuerySuggestionsConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeQuerySuggestionsConfigResponse:
     out: DescribeQuerySuggestionsConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_kendra.types.mode
 
-        out["mode"] = capo_kendra.types.mode.deserialize_aws_json_1_1(data["Mode"])
+        out["mode"] = capo_kendra.types.mode._deserialize_aws_json_1_1(data["Mode"])
     if data.get("Status") is not None:
         import capo_kendra.types.query_suggestions_status
 
         out["status"] = (
-            capo_kendra.types.query_suggestions_status.deserialize_aws_json_1_1(
+            capo_kendra.types.query_suggestions_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -77,14 +77,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeQuerySuggestionsConfigRespon
         import capo_kendra.types.timestamp
 
         out["last_suggestions_build_time"] = (
-            capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+            capo_kendra.types.timestamp._deserialize_aws_json_1_1(
                 data["LastSuggestionsBuildTime"]
             )
         )
     if data.get("LastClearTime") is not None:
         import capo_kendra.types.timestamp
 
-        out["last_clear_time"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["last_clear_time"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["LastClearTime"]
         )
     if data.get("TotalSuggestionsCount") is not None:
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeQuerySuggestionsConfigRespon
         import capo_kendra.types.attribute_suggestions_describe_config
 
         out["attribute_suggestions_config"] = (
-            capo_kendra.types.attribute_suggestions_describe_config.deserialize_aws_json_1_1(
+            capo_kendra.types.attribute_suggestions_describe_config._deserialize_aws_json_1_1(
                 data["AttributeSuggestionsConfig"]
             )
         )

@@ -19,7 +19,7 @@ class AutomatedDiscoveryAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedDiscoveryAccount:
+def _deserialize_json(data: dict) -> AutomatedDiscoveryAccount:
     out: AutomatedDiscoveryAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> AutomatedDiscoveryAccount:
         import capo_macie2.types.automated_discovery_account_status
 
         out["status"] = (
-            capo_macie2.types.automated_discovery_account_status.deserialize_json(
+            capo_macie2.types.automated_discovery_account_status._deserialize_json(
                 data["status"]
             )
         )

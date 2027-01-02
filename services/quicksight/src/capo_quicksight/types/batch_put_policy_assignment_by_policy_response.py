@@ -20,7 +20,7 @@ class BatchPutPolicyAssignmentByPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutPolicyAssignmentByPolicyResponse:
+def _deserialize_json(data: dict) -> BatchPutPolicyAssignmentByPolicyResponse:
     out: BatchPutPolicyAssignmentByPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("PolicyArn") is not None:
         out["policy_arn"] = data["PolicyArn"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> BatchPutPolicyAssignmentByPolicyResponse:
         import capo_quicksight.types.batch_put_policy_assignment_success_list
 
         out["success"] = (
-            capo_quicksight.types.batch_put_policy_assignment_success_list.deserialize_json(
+            capo_quicksight.types.batch_put_policy_assignment_success_list._deserialize_json(
                 data["Success"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> BatchPutPolicyAssignmentByPolicyResponse:
         import capo_quicksight.types.batch_put_policy_assignment_error_list
 
         out["errors"] = (
-            capo_quicksight.types.batch_put_policy_assignment_error_list.deserialize_json(
+            capo_quicksight.types.batch_put_policy_assignment_error_list._deserialize_json(
                 data["Errors"]
             )
         )

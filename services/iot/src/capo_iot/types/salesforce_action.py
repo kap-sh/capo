@@ -17,14 +17,14 @@ class SalesforceAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SalesforceAction) -> dict:
+def _serialize_json(value: SalesforceAction) -> dict:
     out: dict = {}
     out["token"] = value["token"]
     out["url"] = value["url"]
     return out
 
 
-def deserialize_json(data: dict) -> SalesforceAction:
+def _deserialize_json(data: dict) -> SalesforceAction:
     out: SalesforceAction = {}  # type: ignore[typeddict-item]
     if data.get("token") is not None:
         out["token"] = data["token"]

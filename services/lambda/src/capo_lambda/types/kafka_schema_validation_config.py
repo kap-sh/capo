@@ -16,26 +16,26 @@ class KafkaSchemaValidationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaSchemaValidationConfig) -> dict:
+def _serialize_json(value: KafkaSchemaValidationConfig) -> dict:
     out: dict = {}
     if "attribute" in value:
         import capo_lambda.types.kafka_schema_validation_attribute
 
         out["Attribute"] = (
-            capo_lambda.types.kafka_schema_validation_attribute.serialize_json(
+            capo_lambda.types.kafka_schema_validation_attribute._serialize_json(
                 value["attribute"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KafkaSchemaValidationConfig:
+def _deserialize_json(data: dict) -> KafkaSchemaValidationConfig:
     out: KafkaSchemaValidationConfig = {}  # type: ignore[typeddict-item]
     if data.get("Attribute") is not None:
         import capo_lambda.types.kafka_schema_validation_attribute
 
         out["attribute"] = (
-            capo_lambda.types.kafka_schema_validation_attribute.deserialize_json(
+            capo_lambda.types.kafka_schema_validation_attribute._deserialize_json(
                 data["Attribute"]
             )
         )

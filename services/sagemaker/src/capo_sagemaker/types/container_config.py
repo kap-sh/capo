@@ -26,13 +26,13 @@ class ContainerConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerConfig) -> dict:
+def _serialize_aws_json_1_1(value: ContainerConfig) -> dict:
     out: dict = {}
     if "container_arguments" in value:
         import capo_sagemaker.types.custom_image_container_arguments
 
         out["ContainerArguments"] = (
-            capo_sagemaker.types.custom_image_container_arguments.serialize_aws_json_1_1(
+            capo_sagemaker.types.custom_image_container_arguments._serialize_aws_json_1_1(
                 value["container_arguments"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ContainerConfig) -> dict:
         import capo_sagemaker.types.custom_image_container_entrypoint
 
         out["ContainerEntrypoint"] = (
-            capo_sagemaker.types.custom_image_container_entrypoint.serialize_aws_json_1_1(
+            capo_sagemaker.types.custom_image_container_entrypoint._serialize_aws_json_1_1(
                 value["container_entrypoint"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: ContainerConfig) -> dict:
         import capo_sagemaker.types.custom_image_container_environment_variables
 
         out["ContainerEnvironmentVariables"] = (
-            capo_sagemaker.types.custom_image_container_environment_variables.serialize_aws_json_1_1(
+            capo_sagemaker.types.custom_image_container_environment_variables._serialize_aws_json_1_1(
                 value["container_environment_variables"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerConfig:
     out: ContainerConfig = {}  # type: ignore[typeddict-item]
     if data.get("ContainerArguments") is not None:
         import capo_sagemaker.types.custom_image_container_arguments
 
         out["container_arguments"] = (
-            capo_sagemaker.types.custom_image_container_arguments.deserialize_aws_json_1_1(
+            capo_sagemaker.types.custom_image_container_arguments._deserialize_aws_json_1_1(
                 data["ContainerArguments"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerConfig:
         import capo_sagemaker.types.custom_image_container_entrypoint
 
         out["container_entrypoint"] = (
-            capo_sagemaker.types.custom_image_container_entrypoint.deserialize_aws_json_1_1(
+            capo_sagemaker.types.custom_image_container_entrypoint._deserialize_aws_json_1_1(
                 data["ContainerEntrypoint"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerConfig:
         import capo_sagemaker.types.custom_image_container_environment_variables
 
         out["container_environment_variables"] = (
-            capo_sagemaker.types.custom_image_container_environment_variables.deserialize_aws_json_1_1(
+            capo_sagemaker.types.custom_image_container_environment_variables._deserialize_aws_json_1_1(
                 data["ContainerEnvironmentVariables"]
             )
         )

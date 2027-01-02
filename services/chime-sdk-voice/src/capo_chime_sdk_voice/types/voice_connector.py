@@ -54,7 +54,7 @@ class VoiceConnector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VoiceConnector:
+def _deserialize_json(data: dict) -> VoiceConnector:
     out: VoiceConnector = {}  # type: ignore[typeddict-item]
     if data.get("VoiceConnectorId") is not None:
         out["voice_connector_id"] = data["VoiceConnectorId"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> VoiceConnector:
         import capo_chime_sdk_voice.types.voice_connector_aws_region
 
         out["aws_region"] = (
-            capo_chime_sdk_voice.types.voice_connector_aws_region.deserialize_json(
+            capo_chime_sdk_voice.types.voice_connector_aws_region._deserialize_json(
                 data["AwsRegion"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> VoiceConnector:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> VoiceConnector:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
@@ -94,14 +94,14 @@ def deserialize_json(data: dict) -> VoiceConnector:
         import capo_chime_sdk_voice.types.voice_connector_integration_type
 
         out["integration_type"] = (
-            capo_chime_sdk_voice.types.voice_connector_integration_type.deserialize_json(
+            capo_chime_sdk_voice.types.voice_connector_integration_type._deserialize_json(
                 data["IntegrationType"]
             )
         )
     if data.get("NetworkType") is not None:
         import capo_chime_sdk_voice.types.network_type
 
-        out["network_type"] = capo_chime_sdk_voice.types.network_type.deserialize_json(
+        out["network_type"] = capo_chime_sdk_voice.types.network_type._deserialize_json(
             data["NetworkType"]
         )
     return out

@@ -11,5 +11,5 @@ BuildType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BuildType:
+def _deserialize_json(data: str) -> BuildType:
     return cast(BuildType, data)

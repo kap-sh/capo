@@ -16,7 +16,7 @@ class GdgAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GdgAttributes) -> dict:
+def _serialize_json(value: GdgAttributes) -> dict:
     out: dict = {}
     out["limit"] = value.get("limit", 0)
     if "roll_disposition" in value:

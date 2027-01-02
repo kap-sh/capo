@@ -14,7 +14,7 @@ class UpdateScheduleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateScheduleOutput:
+def _deserialize_json(data: dict) -> UpdateScheduleOutput:
     out: UpdateScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleArn") is not None:
         out["schedule_arn"] = data["ScheduleArn"]

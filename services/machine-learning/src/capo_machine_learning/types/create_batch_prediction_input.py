@@ -26,7 +26,7 @@ class CreateBatchPredictionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBatchPredictionInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateBatchPredictionInput) -> dict:
     out: dict = {}
     out["BatchPredictionId"] = value["batch_prediction_id"]
     if "batch_prediction_name" in value:

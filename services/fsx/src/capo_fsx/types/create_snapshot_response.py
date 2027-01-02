@@ -14,21 +14,21 @@ class CreateSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateSnapshotResponse:
     out: CreateSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Snapshot") is not None:
         import capo_fsx.types.snapshot
 
-        out["snapshot"] = capo_fsx.types.snapshot.deserialize_aws_json_1_1(
+        out["snapshot"] = capo_fsx.types.snapshot._deserialize_aws_json_1_1(
             data["Snapshot"]
         )
     return out
 
 
-def redact_sensitive(value: CreateSnapshotResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSnapshotResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "snapshot" in value:
         import capo_fsx.types.snapshot
 
-        out["snapshot"] = capo_fsx.types.snapshot.redact_sensitive(value["snapshot"])
+        out["snapshot"] = capo_fsx.types.snapshot._redact_sensitive(value["snapshot"])
     return out

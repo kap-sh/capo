@@ -16,13 +16,13 @@ class DataQualityEvaluationConfigListDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataQualityEvaluationConfigListDataSource:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityEvaluationConfigListDataSource:
     out: DataQualityEvaluationConfigListDataSource = {}  # type: ignore[typeddict-item]
     if data.get("GlueTables") is not None:
         import capo_glue.types.data_quality_evaluation_config_list_glue_tables
 
         out["glue_tables"] = (
-            capo_glue.types.data_quality_evaluation_config_list_glue_tables.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_config_list_glue_tables._deserialize_aws_json_1_1(
                 data["GlueTables"]
             )
         )

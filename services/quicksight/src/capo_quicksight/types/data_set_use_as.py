@@ -6,9 +6,9 @@ DataSetUseAs: TypeAlias = Literal["RLS_RULES",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetUseAs) -> str:
+def _serialize_json(value: DataSetUseAs) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataSetUseAs:
+def _deserialize_json(data: str) -> DataSetUseAs:
     return cast(DataSetUseAs, data)

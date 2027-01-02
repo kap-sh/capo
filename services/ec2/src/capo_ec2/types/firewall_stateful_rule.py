@@ -33,7 +33,7 @@ class FirewallStatefulRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FirewallStatefulRule:
+def _deserialize_ec2_query(el: Element) -> FirewallStatefulRule:
     out: FirewallStatefulRule = {}  # type: ignore[typeddict-item]
     child_rule_group_arn = el.find("ruleGroupArn")
     if child_rule_group_arn is not None:
@@ -42,29 +42,31 @@ def deserialize_ec2_query(el: Element) -> FirewallStatefulRule:
     if child_sources is not None:
         import capo_ec2.types.value_string_list
 
-        out["sources"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["sources"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_sources
         )
     child_destinations = el.find("destinationSet")
     if child_destinations is not None:
         import capo_ec2.types.value_string_list
 
-        out["destinations"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["destinations"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_destinations
         )
     child_source_ports = el.find("sourcePortSet")
     if child_source_ports is not None:
         import capo_ec2.types.port_range_list
 
-        out["source_ports"] = capo_ec2.types.port_range_list.deserialize_ec2_query(
+        out["source_ports"] = capo_ec2.types.port_range_list._deserialize_ec2_query(
             child_source_ports
         )
     child_destination_ports = el.find("destinationPortSet")
     if child_destination_ports is not None:
         import capo_ec2.types.port_range_list
 
-        out["destination_ports"] = capo_ec2.types.port_range_list.deserialize_ec2_query(
-            child_destination_ports
+        out["destination_ports"] = (
+            capo_ec2.types.port_range_list._deserialize_ec2_query(
+                child_destination_ports
+            )
         )
     child_protocol = el.find("protocol")
     if child_protocol is not None:

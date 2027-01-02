@@ -16,26 +16,26 @@ class IdentityProviderConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IdentityProviderConfiguration) -> dict:
+def _serialize_cbor(value: IdentityProviderConfiguration) -> dict:
     out: dict = {}
     if "identity_center_configuration" in value:
         import capo_cloudwatchomni.types.identity_center_configuration
 
         out["identityCenterConfiguration"] = (
-            capo_cloudwatchomni.types.identity_center_configuration.serialize_cbor(
+            capo_cloudwatchomni.types.identity_center_configuration._serialize_cbor(
                 value["identity_center_configuration"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> IdentityProviderConfiguration:
+def _deserialize_cbor(data: dict) -> IdentityProviderConfiguration:
     out: IdentityProviderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("identityCenterConfiguration") is not None:
         import capo_cloudwatchomni.types.identity_center_configuration
 
         out["identity_center_configuration"] = (
-            capo_cloudwatchomni.types.identity_center_configuration.deserialize_cbor(
+            capo_cloudwatchomni.types.identity_center_configuration._deserialize_cbor(
                 data["identityCenterConfiguration"]
             )
         )

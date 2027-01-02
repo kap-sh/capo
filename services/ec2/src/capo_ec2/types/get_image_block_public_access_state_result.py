@@ -19,7 +19,7 @@ class GetImageBlockPublicAccessStateResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetImageBlockPublicAccessStateResult:
+def _deserialize_ec2_query(el: Element) -> GetImageBlockPublicAccessStateResult:
     out: GetImageBlockPublicAccessStateResult = {}  # type: ignore[typeddict-item]
     child_image_block_public_access_state = el.find("imageBlockPublicAccessState")
     if child_image_block_public_access_state is not None:
@@ -30,7 +30,7 @@ def deserialize_ec2_query(el: Element) -> GetImageBlockPublicAccessStateResult:
     if child_managed_by is not None:
         import capo_ec2.types.managed_by
 
-        out["managed_by"] = capo_ec2.types.managed_by.deserialize_ec2_query(
+        out["managed_by"] = capo_ec2.types.managed_by._deserialize_ec2_query(
             child_managed_by
         )
     return out

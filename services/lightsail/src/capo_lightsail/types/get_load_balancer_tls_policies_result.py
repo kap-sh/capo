@@ -19,13 +19,13 @@ class GetLoadBalancerTlsPoliciesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLoadBalancerTlsPoliciesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetLoadBalancerTlsPoliciesResult:
     out: GetLoadBalancerTlsPoliciesResult = {}  # type: ignore[typeddict-item]
     if data.get("tlsPolicies") is not None:
         import capo_lightsail.types.load_balancer_tls_policy_list
 
         out["tls_policies"] = (
-            capo_lightsail.types.load_balancer_tls_policy_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_tls_policy_list._deserialize_aws_json_1_1(
                 data["tlsPolicies"]
             )
         )

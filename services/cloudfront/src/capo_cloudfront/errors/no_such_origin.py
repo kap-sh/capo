@@ -17,7 +17,7 @@ class NoSuchOrigin_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> NoSuchOrigin_:
+def _deserialize_xml(el: Element) -> NoSuchOrigin_:
     out: NoSuchOrigin_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:
@@ -48,7 +48,7 @@ class NoSuchOrigin(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "NoSuchOrigin":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

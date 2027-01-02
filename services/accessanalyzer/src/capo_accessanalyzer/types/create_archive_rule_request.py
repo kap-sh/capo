@@ -22,12 +22,12 @@ class CreateArchiveRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateArchiveRuleRequest) -> dict:
+def _serialize_json(value: CreateArchiveRuleRequest) -> dict:
     out: dict = {}
     out["ruleName"] = value["rule_name"]
     import capo_accessanalyzer.types.filter_criteria_map
 
-    out["filter"] = capo_accessanalyzer.types.filter_criteria_map.serialize_json(
+    out["filter"] = capo_accessanalyzer.types.filter_criteria_map._serialize_json(
         value["filter"]
     )
     if "client_token" in value:

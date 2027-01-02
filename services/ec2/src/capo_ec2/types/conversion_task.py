@@ -36,7 +36,7 @@ class ConversionTask(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ConversionTask:
+def _deserialize_ec2_query(el: Element) -> ConversionTask:
     out: ConversionTask = {}  # type: ignore[typeddict-item]
     child_conversion_task_id = el.find("conversionTaskId")
     if child_conversion_task_id is not None:
@@ -49,7 +49,7 @@ def deserialize_ec2_query(el: Element) -> ConversionTask:
         import capo_ec2.types.import_instance_task_details
 
         out["import_instance"] = (
-            capo_ec2.types.import_instance_task_details.deserialize_ec2_query(
+            capo_ec2.types.import_instance_task_details._deserialize_ec2_query(
                 child_import_instance
             )
         )
@@ -58,7 +58,7 @@ def deserialize_ec2_query(el: Element) -> ConversionTask:
         import capo_ec2.types.import_volume_task_details
 
         out["import_volume"] = (
-            capo_ec2.types.import_volume_task_details.deserialize_ec2_query(
+            capo_ec2.types.import_volume_task_details._deserialize_ec2_query(
                 child_import_volume
             )
         )
@@ -66,7 +66,7 @@ def deserialize_ec2_query(el: Element) -> ConversionTask:
     if child_state is not None:
         import capo_ec2.types.conversion_task_state
 
-        out["state"] = capo_ec2.types.conversion_task_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.conversion_task_state._deserialize_ec2_query(
             child_state
         )
     child_status_message = el.find("statusMessage")
@@ -76,17 +76,17 @@ def deserialize_ec2_query(el: Element) -> ConversionTask:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out
 
 
-def redact_sensitive(value: ConversionTask) -> dict[str, Any]:
+def _redact_sensitive(value: ConversionTask) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "import_instance" in value:
         import capo_ec2.types.import_instance_task_details
 
         out["import_instance"] = (
-            capo_ec2.types.import_instance_task_details.redact_sensitive(
+            capo_ec2.types.import_instance_task_details._redact_sensitive(
                 value["import_instance"]
             )
         )
@@ -94,7 +94,7 @@ def redact_sensitive(value: ConversionTask) -> dict[str, Any]:
         import capo_ec2.types.import_volume_task_details
 
         out["import_volume"] = (
-            capo_ec2.types.import_volume_task_details.redact_sensitive(
+            capo_ec2.types.import_volume_task_details._redact_sensitive(
                 value["import_volume"]
             )
         )

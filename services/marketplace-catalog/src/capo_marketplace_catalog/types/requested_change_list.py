@@ -9,10 +9,10 @@ RequestedChangeList: TypeAlias = list["capo_marketplace_catalog.types.change.Cha
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequestedChangeList) -> list:
+def _serialize_json(value: RequestedChangeList) -> list:
     import capo_marketplace_catalog.types.change
 
     out: list = []
     for item in value:
-        out.append(capo_marketplace_catalog.types.change.serialize_json(item))
+        out.append(capo_marketplace_catalog.types.change._serialize_json(item))
     return out

@@ -24,14 +24,14 @@ class ListPolicyVersionsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListPolicyVersionsResponse:
+def _deserialize_query(el: Element) -> ListPolicyVersionsResponse:
     out: ListPolicyVersionsResponse = {}  # type: ignore[typeddict-item]
     child_versions = el.find("Versions")
     if child_versions is not None:
         import capo_iam.types.policy_document_version_list_type
 
         out["versions"] = (
-            capo_iam.types.policy_document_version_list_type.deserialize_query(
+            capo_iam.types.policy_document_version_list_type._deserialize_query(
                 child_versions
             )
         )

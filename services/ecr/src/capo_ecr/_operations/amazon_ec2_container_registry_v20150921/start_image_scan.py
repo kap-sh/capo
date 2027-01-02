@@ -38,35 +38,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ImageArchivedException":
-            raise capo_ecr.errors.image_archived_exception.ImageArchivedException.from_aws_json_1_1(
+            raise capo_ecr.errors.image_archived_exception.ImageArchivedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ImageNotFoundException":
-            raise capo_ecr.errors.image_not_found_exception.ImageNotFoundException.from_aws_json_1_1(
+            raise capo_ecr.errors.image_not_found_exception.ImageNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_ecr.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecr.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_ecr.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_ecr.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryNotFoundException":
-            raise capo_ecr.errors.repository_not_found_exception.RepositoryNotFoundException.from_aws_json_1_1(
+            raise capo_ecr.errors.repository_not_found_exception.RepositoryNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecr.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecr.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedImageTypeException":
-            raise capo_ecr.errors.unsupported_image_type_exception.UnsupportedImageTypeException.from_aws_json_1_1(
+            raise capo_ecr.errors.unsupported_image_type_exception.UnsupportedImageTypeException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_ecr.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_ecr.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -77,7 +77,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.start_image_scan_response.StartImageScanResponse:
     out: capo_ecr.types.start_image_scan_response.StartImageScanResponse = (
-        capo_ecr.types.start_image_scan_response.deserialize_aws_json_1_1(
+        capo_ecr.types.start_image_scan_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -88,7 +88,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.start_image_scan_response.StartImageScanResponse:
     out: capo_ecr.types.start_image_scan_response.StartImageScanResponse = (
-        capo_ecr.types.start_image_scan_response.deserialize_aws_json_1_1(
+        capo_ecr.types.start_image_scan_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -140,7 +140,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonEC2ContainerRegistry_V20150921.StartImageScan"
     body: bytes | None = json.dumps(
-        capo_ecr.types.start_image_scan_request.serialize_aws_json_1_1(input_),
+        capo_ecr.types.start_image_scan_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

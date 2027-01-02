@@ -16,9 +16,11 @@ class LifecycleConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: LifecycleConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: LifecycleConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "rules" in value:
         import capo_s3_control.types.lifecycle_rules
 
-        capo_s3_control.types.lifecycle_rules.serialize_xml(value["rules"], el, "Rules")
+        capo_s3_control.types.lifecycle_rules._serialize_xml(
+            value["rules"], el, "Rules"
+        )

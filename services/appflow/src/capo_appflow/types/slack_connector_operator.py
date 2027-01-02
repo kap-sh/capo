@@ -26,9 +26,9 @@ SlackConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlackConnectorOperator) -> str:
+def _serialize_json(value: SlackConnectorOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SlackConnectorOperator:
+def _deserialize_json(data: str) -> SlackConnectorOperator:
     return cast(SlackConnectorOperator, data)

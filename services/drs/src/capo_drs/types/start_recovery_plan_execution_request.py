@@ -30,7 +30,7 @@ class StartRecoveryPlanExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRecoveryPlanExecutionRequest) -> dict:
+def _serialize_json(value: StartRecoveryPlanExecutionRequest) -> dict:
     out: dict = {}
     out["recoveryPlanArn"] = value["recovery_plan_arn"]
     out["mode"] = value["mode"]
@@ -40,18 +40,18 @@ def serialize_json(value: StartRecoveryPlanExecutionRequest) -> dict:
         import capo_drs.types.recovery_plan_execution_source_server_list
 
         out["sourceServers"] = (
-            capo_drs.types.recovery_plan_execution_source_server_list.serialize_json(
+            capo_drs.types.recovery_plan_execution_source_server_list._serialize_json(
                 value["source_servers"]
             )
         )
     if "tags" in value:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_drs.types.tags_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: StartRecoveryPlanExecutionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartRecoveryPlanExecutionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

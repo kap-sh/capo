@@ -19,7 +19,7 @@ class ExecuteScheduledReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExecuteScheduledReportRequest) -> dict:
+def _serialize_aws_json_1_0(value: ExecuteScheduledReportRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "client_token" in value:

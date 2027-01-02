@@ -16,14 +16,14 @@ class IncrementalPullConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncrementalPullConfig) -> dict:
+def _serialize_json(value: IncrementalPullConfig) -> dict:
     out: dict = {}
     if "datetime_type_field_name" in value:
         out["datetimeTypeFieldName"] = value["datetime_type_field_name"]
     return out
 
 
-def deserialize_json(data: dict) -> IncrementalPullConfig:
+def _deserialize_json(data: dict) -> IncrementalPullConfig:
     out: IncrementalPullConfig = {}  # type: ignore[typeddict-item]
     if data.get("datetimeTypeFieldName") is not None:
         out["datetime_type_field_name"] = data["datetimeTypeFieldName"]

@@ -31,23 +31,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConflictException":
-            raise capo_cloudwatch.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_cloudwatch.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "KmsAccessDeniedException":
-            raise capo_cloudwatch.errors.kms_access_denied_exception.KmsAccessDeniedException.from_cbor(
+            raise capo_cloudwatch.errors.kms_access_denied_exception.KmsAccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "KmsKeyDisabledException":
-            raise capo_cloudwatch.errors.kms_key_disabled_exception.KmsKeyDisabledException.from_cbor(
+            raise capo_cloudwatch.errors.kms_key_disabled_exception.KmsKeyDisabledException._from_cbor(
                 data, message, response=response
             )
         case "KmsKeyNotFoundException":
-            raise capo_cloudwatch.errors.kms_key_not_found_exception.KmsKeyNotFoundException.from_cbor(
+            raise capo_cloudwatch.errors.kms_key_not_found_exception.KmsKeyNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -121,7 +121,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_cloudwatch.types.associate_dataset_kms_key_input.serialize_cbor(input_)
+        capo_cloudwatch.types.associate_dataset_kms_key_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

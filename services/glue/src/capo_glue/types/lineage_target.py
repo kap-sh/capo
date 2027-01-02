@@ -14,13 +14,13 @@ class LineageTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LineageTarget) -> dict:
+def _serialize_aws_json_1_1(value: LineageTarget) -> dict:
     out: dict = {}
     out["ConnectionName"] = value["connection_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LineageTarget:
+def _deserialize_aws_json_1_1(data: dict) -> LineageTarget:
     out: LineageTarget = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionName") is not None:
         out["connection_name"] = data["ConnectionName"]

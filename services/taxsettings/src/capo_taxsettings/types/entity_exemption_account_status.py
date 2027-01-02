@@ -11,5 +11,5 @@ EntityExemptionAccountStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EntityExemptionAccountStatus:
+def _deserialize_json(data: str) -> EntityExemptionAccountStatus:
     return cast(EntityExemptionAccountStatus, data)

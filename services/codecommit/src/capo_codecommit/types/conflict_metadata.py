@@ -45,27 +45,27 @@ class ConflictMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConflictMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ConflictMetadata:
     out: ConflictMetadata = {}  # type: ignore[typeddict-item]
     if data.get("filePath") is not None:
         out["file_path"] = data["filePath"]
     if data.get("fileSizes") is not None:
         import capo_codecommit.types.file_sizes
 
-        out["file_sizes"] = capo_codecommit.types.file_sizes.deserialize_aws_json_1_1(
+        out["file_sizes"] = capo_codecommit.types.file_sizes._deserialize_aws_json_1_1(
             data["fileSizes"]
         )
     if data.get("fileModes") is not None:
         import capo_codecommit.types.file_modes
 
-        out["file_modes"] = capo_codecommit.types.file_modes.deserialize_aws_json_1_1(
+        out["file_modes"] = capo_codecommit.types.file_modes._deserialize_aws_json_1_1(
             data["fileModes"]
         )
     if data.get("objectTypes") is not None:
         import capo_codecommit.types.object_types
 
         out["object_types"] = (
-            capo_codecommit.types.object_types.deserialize_aws_json_1_1(
+            capo_codecommit.types.object_types._deserialize_aws_json_1_1(
                 data["objectTypes"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConflictMetadata:
         import capo_codecommit.types.is_binary_file
 
         out["is_binary_file"] = (
-            capo_codecommit.types.is_binary_file.deserialize_aws_json_1_1(
+            capo_codecommit.types.is_binary_file._deserialize_aws_json_1_1(
                 data["isBinaryFile"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConflictMetadata:
         import capo_codecommit.types.merge_operations
 
         out["merge_operations"] = (
-            capo_codecommit.types.merge_operations.deserialize_aws_json_1_1(
+            capo_codecommit.types.merge_operations._deserialize_aws_json_1_1(
                 data["mergeOperations"]
             )
         )

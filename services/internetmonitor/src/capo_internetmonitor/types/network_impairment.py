@@ -21,12 +21,12 @@ class NetworkImpairment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkImpairment:
+def _deserialize_json(data: dict) -> NetworkImpairment:
     out: NetworkImpairment = {}  # type: ignore[typeddict-item]
     if data.get("Networks") is not None:
         import capo_internetmonitor.types.network_list
 
-        out["networks"] = capo_internetmonitor.types.network_list.deserialize_json(
+        out["networks"] = capo_internetmonitor.types.network_list._deserialize_json(
             data["Networks"]
         )
     else:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> NetworkImpairment:
     if data.get("AsPath") is not None:
         import capo_internetmonitor.types.network_list
 
-        out["as_path"] = capo_internetmonitor.types.network_list.deserialize_json(
+        out["as_path"] = capo_internetmonitor.types.network_list._deserialize_json(
             data["AsPath"]
         )
     else:

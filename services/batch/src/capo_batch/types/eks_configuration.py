@@ -19,7 +19,7 @@ class EksConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksConfiguration) -> dict:
+def _serialize_json(value: EksConfiguration) -> dict:
     out: dict = {}
     if "eks_cluster_arn" in value:
         out["eksClusterArn"] = value["eks_cluster_arn"]
@@ -28,13 +28,13 @@ def serialize_json(value: EksConfiguration) -> dict:
     if "access_entry" in value:
         import capo_batch.types.eks_access_entry
 
-        out["accessEntry"] = capo_batch.types.eks_access_entry.serialize_json(
+        out["accessEntry"] = capo_batch.types.eks_access_entry._serialize_json(
             value["access_entry"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksConfiguration:
+def _deserialize_json(data: dict) -> EksConfiguration:
     out: EksConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("eksClusterArn") is not None:
         out["eks_cluster_arn"] = data["eksClusterArn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> EksConfiguration:
     if data.get("accessEntry") is not None:
         import capo_batch.types.eks_access_entry
 
-        out["access_entry"] = capo_batch.types.eks_access_entry.deserialize_json(
+        out["access_entry"] = capo_batch.types.eks_access_entry._deserialize_json(
             data["accessEntry"]
         )
     return out

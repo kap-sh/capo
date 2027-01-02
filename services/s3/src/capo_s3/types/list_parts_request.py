@@ -46,11 +46,11 @@ class ListPartsRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ListPartsRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ListPartsRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)
 
 
-def redact_sensitive(value: ListPartsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListPartsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sse_customer_key" in value:
         out["sse_customer_key"] = "*** Sensitive Data Redacted ***"

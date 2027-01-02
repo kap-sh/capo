@@ -9,5 +9,5 @@ FilterValues: TypeAlias = list["capo_networkmanager.types.filter_value.FilterVal
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterValues) -> list:
+def _serialize_json(value: FilterValues) -> list:
     return list(value)

@@ -22,7 +22,7 @@ class GetUsageLinesEstimatedCostEstimatedCost(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostEstimatedCost:
+def _deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostEstimatedCost:
     out: GetUsageLinesEstimatedCostEstimatedCost = {}  # type: ignore[typeddict-item]
     if data.get("usageAmount") is not None:
         out["usage_amount"] = float(data["usageAmount"])
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetUsageLinesEstimatedCostEstimatedC
         import capo_bcm_pricing_calculator.types.currency_code
 
         out["currency"] = (
-            capo_bcm_pricing_calculator.types.currency_code.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.currency_code._deserialize_aws_json_1_0(
                 data["currency"]
             )
         )

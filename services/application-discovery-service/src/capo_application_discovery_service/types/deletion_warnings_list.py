@@ -11,7 +11,7 @@ DeletionWarningsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DeletionWarningsList:
+def _deserialize_aws_json_1_1(data: list) -> DeletionWarningsList:
     import capo_application_discovery_service.types.deletion_warning
 
     out: DeletionWarningsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DeletionWarningsList:
         if item is None:
             continue
         out.append(
-            capo_application_discovery_service.types.deletion_warning.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.deletion_warning._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -19,36 +19,38 @@ class TableMaintenanceConfigurationValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableMaintenanceConfigurationValue) -> dict:
+def _serialize_json(value: TableMaintenanceConfigurationValue) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_s3tables.types.maintenance_status
 
-        out["status"] = capo_s3tables.types.maintenance_status.serialize_json(
+        out["status"] = capo_s3tables.types.maintenance_status._serialize_json(
             value["status"]
         )
     if "settings" in value:
         import capo_s3tables.types.table_maintenance_settings
 
-        out["settings"] = capo_s3tables.types.table_maintenance_settings.serialize_json(
-            value["settings"]
+        out["settings"] = (
+            capo_s3tables.types.table_maintenance_settings._serialize_json(
+                value["settings"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableMaintenanceConfigurationValue:
+def _deserialize_json(data: dict) -> TableMaintenanceConfigurationValue:
     out: TableMaintenanceConfigurationValue = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_s3tables.types.maintenance_status
 
-        out["status"] = capo_s3tables.types.maintenance_status.deserialize_json(
+        out["status"] = capo_s3tables.types.maintenance_status._deserialize_json(
             data["status"]
         )
     if data.get("settings") is not None:
         import capo_s3tables.types.table_maintenance_settings
 
         out["settings"] = (
-            capo_s3tables.types.table_maintenance_settings.deserialize_json(
+            capo_s3tables.types.table_maintenance_settings._deserialize_json(
                 data["settings"]
             )
         )

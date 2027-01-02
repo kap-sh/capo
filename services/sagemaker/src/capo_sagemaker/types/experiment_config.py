@@ -28,7 +28,7 @@ class ExperimentConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExperimentConfig) -> dict:
+def _serialize_aws_json_1_1(value: ExperimentConfig) -> dict:
     out: dict = {}
     if "experiment_name" in value:
         out["ExperimentName"] = value["experiment_name"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: ExperimentConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExperimentConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ExperimentConfig:
     out: ExperimentConfig = {}  # type: ignore[typeddict-item]
     if data.get("ExperimentName") is not None:
         out["experiment_name"] = data["ExperimentName"]

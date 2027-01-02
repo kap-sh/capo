@@ -30,7 +30,7 @@ class CanaryCodeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryCodeInput) -> dict:
+def _serialize_json(value: CanaryCodeInput) -> dict:
     out: dict = {}
     if "s3_bucket" in value:
         out["S3Bucket"] = value["s3_bucket"]
@@ -41,18 +41,18 @@ def serialize_json(value: CanaryCodeInput) -> dict:
     if "zip_file" in value:
         import capo_synthetics.types.blob
 
-        out["ZipFile"] = capo_synthetics.types.blob.serialize_json(value["zip_file"])
+        out["ZipFile"] = capo_synthetics.types.blob._serialize_json(value["zip_file"])
     out["Handler"] = value.get("handler", "")
     if "blueprint_types" in value:
         import capo_synthetics.types.blueprint_types
 
-        out["BlueprintTypes"] = capo_synthetics.types.blueprint_types.serialize_json(
+        out["BlueprintTypes"] = capo_synthetics.types.blueprint_types._serialize_json(
             value["blueprint_types"]
         )
     if "dependencies" in value:
         import capo_synthetics.types.dependencies
 
-        out["Dependencies"] = capo_synthetics.types.dependencies.serialize_json(
+        out["Dependencies"] = capo_synthetics.types.dependencies._serialize_json(
             value["dependencies"]
         )
     return out

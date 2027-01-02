@@ -11,7 +11,7 @@ AutomationRulesConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomationRulesConfigList:
+def _deserialize_json(data: list) -> AutomationRulesConfigList:
     import capo_securityhub.types.automation_rules_config
 
     out: AutomationRulesConfigList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AutomationRulesConfigList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.automation_rules_config.deserialize_json(item)
+            capo_securityhub.types.automation_rules_config._deserialize_json(item)
         )
     return out

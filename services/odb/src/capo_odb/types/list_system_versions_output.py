@@ -16,7 +16,7 @@ class ListSystemVersionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListSystemVersionsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListSystemVersionsOutput:
     out: ListSystemVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListSystemVersionsOutput:
         import capo_odb.types.system_version_list
 
         out["system_versions"] = (
-            capo_odb.types.system_version_list.deserialize_aws_json_1_0(
+            capo_odb.types.system_version_list._deserialize_aws_json_1_0(
                 data["systemVersions"]
             )
         )

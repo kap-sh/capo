@@ -35,7 +35,7 @@ class CreateEdgePackagingJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEdgePackagingJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateEdgePackagingJobRequest) -> dict:
     out: dict = {}
     if "edge_packaging_job_name" in value:
         out["EdgePackagingJobName"] = value["edge_packaging_job_name"]
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: CreateEdgePackagingJobRequest) -> dict:
         import capo_sagemaker.types.edge_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.edge_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.edge_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: CreateEdgePackagingJobRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

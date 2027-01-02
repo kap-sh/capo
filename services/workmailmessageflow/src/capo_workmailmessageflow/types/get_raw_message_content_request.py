@@ -14,6 +14,6 @@ class GetRawMessageContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRawMessageContentRequest) -> dict:
+def _serialize_json(value: GetRawMessageContentRequest) -> dict:
     out: dict = {}
     return out

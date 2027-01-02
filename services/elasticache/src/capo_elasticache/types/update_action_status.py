@@ -18,19 +18,19 @@ UpdateActionStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: UpdateActionStatus) -> str:
+def _to_query_text(value: UpdateActionStatus) -> str:
     return value
 
 
-def from_query_text(text: str) -> UpdateActionStatus:
+def _from_query_text(text: str) -> UpdateActionStatus:
     return cast(UpdateActionStatus, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: UpdateActionStatus, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> UpdateActionStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> UpdateActionStatus:
+    return _from_query_text(el.text or "")

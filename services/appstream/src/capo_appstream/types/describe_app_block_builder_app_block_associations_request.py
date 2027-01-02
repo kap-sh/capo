@@ -23,7 +23,7 @@ class DescribeAppBlockBuilderAppBlockAssociationsRequest(TypedDict, closed=True)
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeAppBlockBuilderAppBlockAssociationsRequest,
 ) -> dict:
     out: dict = {}
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAppBlockBuilderAppBlockAssociationsRequest) -> dict:
+def _serialize_cbor(value: DescribeAppBlockBuilderAppBlockAssociationsRequest) -> dict:
     out: dict = {}
     if "app_block_arn" in value:
         out["AppBlockArn"] = value["app_block_arn"]

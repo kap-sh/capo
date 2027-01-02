@@ -11,7 +11,7 @@ class ScalingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScalingConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: ScalingConfigurationRequest) -> dict:
     out: dict = {}
     out["minInstanceCount"] = value.get("min_instance_count", 0)
     out["maxInstanceCount"] = value.get("max_instance_count", 0)

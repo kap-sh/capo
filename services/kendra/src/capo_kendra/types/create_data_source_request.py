@@ -53,20 +53,20 @@ class CreateDataSourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataSourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDataSourceRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["IndexId"] = value["index_id"]
     import capo_kendra.types.data_source_type
 
-    out["Type"] = capo_kendra.types.data_source_type.serialize_aws_json_1_1(
+    out["Type"] = capo_kendra.types.data_source_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "configuration" in value:
         import capo_kendra.types.data_source_configuration
 
         out["Configuration"] = (
-            capo_kendra.types.data_source_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_configuration._serialize_aws_json_1_1(
                 value["configuration"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: CreateDataSourceRequest) -> dict:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_kendra.types.data_source_vpc_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: CreateDataSourceRequest) -> dict:
     if "tags" in value:
         import capo_kendra.types.tag_list
 
-        out["Tags"] = capo_kendra.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_kendra.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     if "language_code" in value:
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: CreateDataSourceRequest) -> dict:
         import capo_kendra.types.custom_document_enrichment_configuration
 
         out["CustomDocumentEnrichmentConfiguration"] = (
-            capo_kendra.types.custom_document_enrichment_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.custom_document_enrichment_configuration._serialize_aws_json_1_1(
                 value["custom_document_enrichment_configuration"]
             )
         )

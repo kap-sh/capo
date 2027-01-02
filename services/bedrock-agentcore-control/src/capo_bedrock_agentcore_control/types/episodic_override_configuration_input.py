@@ -26,13 +26,13 @@ class EpisodicOverrideConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EpisodicOverrideConfigurationInput) -> dict:
+def _serialize_json(value: EpisodicOverrideConfigurationInput) -> dict:
     out: dict = {}
     if "extraction" in value:
         import capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input
 
         out["extraction"] = (
-            capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input.serialize_json(
+            capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input._serialize_json(
                 value["extraction"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: EpisodicOverrideConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input
 
         out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input.serialize_json(
+            capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input._serialize_json(
                 value["consolidation"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: EpisodicOverrideConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input
 
         out["reflection"] = (
-            capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input.serialize_json(
+            capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input._serialize_json(
                 value["reflection"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EpisodicOverrideConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: EpisodicOverrideConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extraction" in value:
         import capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input
 
         out["extraction"] = (
-            capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_override_extraction_configuration_input._redact_sensitive(
                 value["extraction"]
             )
         )
@@ -69,7 +69,7 @@ def redact_sensitive(value: EpisodicOverrideConfigurationInput) -> dict[str, Any
         import capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input
 
         out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input._redact_sensitive(
                 value["consolidation"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: EpisodicOverrideConfigurationInput) -> dict[str, Any
         import capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input
 
         out["reflection"] = (
-            capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input._redact_sensitive(
                 value["reflection"]
             )
         )

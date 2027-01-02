@@ -63,7 +63,7 @@ class FunctionEndpointSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionEndpointSummary:
+def _deserialize_json(data: dict) -> FunctionEndpointSummary:
     out: FunctionEndpointSummary = {}  # type: ignore[typeddict-item]
     if data.get("endpointArn") is not None:
         out["endpoint_arn"] = data["endpointArn"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> FunctionEndpointSummary:
     if data.get("endpointType") is not None:
         import capo_lambda_web.types.endpoint_type
 
-        out["endpoint_type"] = capo_lambda_web.types.endpoint_type.deserialize_json(
+        out["endpoint_type"] = capo_lambda_web.types.endpoint_type._deserialize_json(
             data["endpointType"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> FunctionEndpointSummary:
     if data.get("authType") is not None:
         import capo_lambda_web.types.auth_type
 
-        out["auth_type"] = capo_lambda_web.types.auth_type.deserialize_json(
+        out["auth_type"] = capo_lambda_web.types.auth_type._deserialize_json(
             data["authType"]
         )
     else:
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> FunctionEndpointSummary:
         import capo_lambda_web.types.auto_deployment_mode
 
         out["auto_deployment_mode"] = (
-            capo_lambda_web.types.auto_deployment_mode.deserialize_json(
+            capo_lambda_web.types.auto_deployment_mode._deserialize_json(
                 data["autoDeploymentMode"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> FunctionEndpointSummary:
         import capo_lambda_web.types.revision_weight_list
 
         out["revision_weights"] = (
-            capo_lambda_web.types.revision_weight_list.deserialize_json(
+            capo_lambda_web.types.revision_weight_list._deserialize_json(
                 data["revisionWeights"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> FunctionEndpointSummary:
     if data.get("regions") is not None:
         import capo_lambda_web.types.region_list
 
-        out["regions"] = capo_lambda_web.types.region_list.deserialize_json(
+        out["regions"] = capo_lambda_web.types.region_list._deserialize_json(
             data["regions"]
         )
     else:
@@ -136,19 +136,21 @@ def deserialize_json(data: dict) -> FunctionEndpointSummary:
     if data.get("scalingConfig") is not None:
         import capo_lambda_web.types.scaling_config
 
-        out["scaling_config"] = capo_lambda_web.types.scaling_config.deserialize_json(
+        out["scaling_config"] = capo_lambda_web.types.scaling_config._deserialize_json(
             data["scalingConfig"]
         )
     if data.get("throttleConfig") is not None:
         import capo_lambda_web.types.throttle_config
 
-        out["throttle_config"] = capo_lambda_web.types.throttle_config.deserialize_json(
-            data["throttleConfig"]
+        out["throttle_config"] = (
+            capo_lambda_web.types.throttle_config._deserialize_json(
+                data["throttleConfig"]
+            )
         )
     if data.get("state") is not None:
         import capo_lambda_web.types.endpoint_state
 
-        out["state"] = capo_lambda_web.types.endpoint_state.deserialize_json(
+        out["state"] = capo_lambda_web.types.endpoint_state._deserialize_json(
             data["state"]
         )
     else:
@@ -165,7 +167,7 @@ def deserialize_json(data: dict) -> FunctionEndpointSummary:
         import capo_lambda_web.types.endpoint_update_status
 
         out["update_status"] = (
-            capo_lambda_web.types.endpoint_update_status.deserialize_json(
+            capo_lambda_web.types.endpoint_update_status._deserialize_json(
                 data["updateStatus"]
             )
         )
@@ -174,7 +176,7 @@ def deserialize_json(data: dict) -> FunctionEndpointSummary:
     if data.get("createdAt") is not None:
         import capo_lambda_web.types.date_time
 
-        out["created_at"] = capo_lambda_web.types.date_time.deserialize_json(
+        out["created_at"] = capo_lambda_web.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -184,7 +186,7 @@ def deserialize_json(data: dict) -> FunctionEndpointSummary:
     if data.get("updatedAt") is not None:
         import capo_lambda_web.types.date_time
 
-        out["updated_at"] = capo_lambda_web.types.date_time.deserialize_json(
+        out["updated_at"] = capo_lambda_web.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     else:

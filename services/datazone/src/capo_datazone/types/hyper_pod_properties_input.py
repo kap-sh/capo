@@ -9,7 +9,7 @@ class HyperPodPropertiesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HyperPodPropertiesInput) -> dict:
+def _serialize_json(value: HyperPodPropertiesInput) -> dict:
     out: dict = {}
     out["clusterName"] = value["cluster_name"]
     return out

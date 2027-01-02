@@ -46,7 +46,7 @@ ArrayValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArrayValue) -> dict:
+def _serialize_json(value: ArrayValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ArrayValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: ArrayValue) -> dict:
         import capo_rds_data.types.boolean_array
 
         return {
-            "booleanValues": capo_rds_data.types.boolean_array.serialize_json(
+            "booleanValues": capo_rds_data.types.boolean_array._serialize_json(
                 value["booleanValues"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: ArrayValue) -> dict:
         import capo_rds_data.types.long_array
 
         return {
-            "longValues": capo_rds_data.types.long_array.serialize_json(
+            "longValues": capo_rds_data.types.long_array._serialize_json(
                 value["longValues"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: ArrayValue) -> dict:
         import capo_rds_data.types.double_array
 
         return {
-            "doubleValues": capo_rds_data.types.double_array.serialize_json(
+            "doubleValues": capo_rds_data.types.double_array._serialize_json(
                 value["doubleValues"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: ArrayValue) -> dict:
         import capo_rds_data.types.string_array
 
         return {
-            "stringValues": capo_rds_data.types.string_array.serialize_json(
+            "stringValues": capo_rds_data.types.string_array._serialize_json(
                 value["stringValues"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_json(value: ArrayValue) -> dict:
         import capo_rds_data.types.array_of_array
 
         return {
-            "arrayValues": capo_rds_data.types.array_of_array.serialize_json(
+            "arrayValues": capo_rds_data.types.array_of_array._serialize_json(
                 value["arrayValues"]
             )
         }
@@ -95,12 +95,12 @@ def serialize_json(value: ArrayValue) -> dict:
         raise SerializationError("ArrayValue: no variant present")
 
 
-def deserialize_json(data: dict) -> ArrayValue:
+def _deserialize_json(data: dict) -> ArrayValue:
     if data.get("booleanValues") is not None:
         import capo_rds_data.types.boolean_array
 
         return {
-            "booleanValues": capo_rds_data.types.boolean_array.deserialize_json(
+            "booleanValues": capo_rds_data.types.boolean_array._deserialize_json(
                 data["booleanValues"]
             )
         }
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> ArrayValue:
         import capo_rds_data.types.long_array
 
         return {
-            "longValues": capo_rds_data.types.long_array.deserialize_json(
+            "longValues": capo_rds_data.types.long_array._deserialize_json(
                 data["longValues"]
             )
         }
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> ArrayValue:
         import capo_rds_data.types.double_array
 
         return {
-            "doubleValues": capo_rds_data.types.double_array.deserialize_json(
+            "doubleValues": capo_rds_data.types.double_array._deserialize_json(
                 data["doubleValues"]
             )
         }
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> ArrayValue:
         import capo_rds_data.types.string_array
 
         return {
-            "stringValues": capo_rds_data.types.string_array.deserialize_json(
+            "stringValues": capo_rds_data.types.string_array._deserialize_json(
                 data["stringValues"]
             )
         }
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> ArrayValue:
         import capo_rds_data.types.array_of_array
 
         return {
-            "arrayValues": capo_rds_data.types.array_of_array.deserialize_json(
+            "arrayValues": capo_rds_data.types.array_of_array._deserialize_json(
                 data["arrayValues"]
             )
         }

@@ -17,12 +17,12 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_json(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_iottwinmaker.types.tag_map
 
-        out["tags"] = capo_iottwinmaker.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_iottwinmaker.types.tag_map._deserialize_json(data["tags"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

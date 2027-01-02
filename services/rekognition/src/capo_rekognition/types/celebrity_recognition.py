@@ -17,7 +17,7 @@ class CelebrityRecognition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CelebrityRecognition:
+def _deserialize_aws_json_1_1(data: dict) -> CelebrityRecognition:
     out: CelebrityRecognition = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         out["timestamp"] = data["Timestamp"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> CelebrityRecognition:
         import capo_rekognition.types.celebrity_detail
 
         out["celebrity"] = (
-            capo_rekognition.types.celebrity_detail.deserialize_aws_json_1_1(
+            capo_rekognition.types.celebrity_detail._deserialize_aws_json_1_1(
                 data["Celebrity"]
             )
         )

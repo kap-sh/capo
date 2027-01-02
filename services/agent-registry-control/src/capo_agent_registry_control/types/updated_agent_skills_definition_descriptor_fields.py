@@ -26,13 +26,13 @@ class UpdatedAgentSkillsDefinitionDescriptorFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedAgentSkillsDefinitionDescriptorFields) -> dict:
+def _serialize_json(value: UpdatedAgentSkillsDefinitionDescriptorFields) -> dict:
     out: dict = {}
     if "data" in value:
         import capo_agent_registry_control.types.updated_descriptor_data
 
         out["data"] = (
-            capo_agent_registry_control.types.updated_descriptor_data.serialize_json(
+            capo_agent_registry_control.types.updated_descriptor_data._serialize_json(
                 value["data"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: UpdatedAgentSkillsDefinitionDescriptorFields) -> dict:
         import capo_agent_registry_control.types.updated_data_schema_version
 
         out["dataSchemaVersion"] = (
-            capo_agent_registry_control.types.updated_data_schema_version.serialize_json(
+            capo_agent_registry_control.types.updated_data_schema_version._serialize_json(
                 value["data_schema_version"]
             )
         )
@@ -48,14 +48,14 @@ def serialize_json(value: UpdatedAgentSkillsDefinitionDescriptorFields) -> dict:
         import capo_agent_registry_control.types.updated_agent_skills_additional_data
 
         out["additionalData"] = (
-            capo_agent_registry_control.types.updated_agent_skills_additional_data.serialize_json(
+            capo_agent_registry_control.types.updated_agent_skills_additional_data._serialize_json(
                 value["additional_data"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdatedAgentSkillsDefinitionDescriptorFields,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -63,7 +63,7 @@ def redact_sensitive(
         import capo_agent_registry_control.types.updated_descriptor_data
 
         out["data"] = (
-            capo_agent_registry_control.types.updated_descriptor_data.redact_sensitive(
+            capo_agent_registry_control.types.updated_descriptor_data._redact_sensitive(
                 value["data"]
             )
         )
@@ -71,7 +71,7 @@ def redact_sensitive(
         import capo_agent_registry_control.types.updated_agent_skills_additional_data
 
         out["additional_data"] = (
-            capo_agent_registry_control.types.updated_agent_skills_additional_data.redact_sensitive(
+            capo_agent_registry_control.types.updated_agent_skills_additional_data._redact_sensitive(
                 value["additional_data"]
             )
         )

@@ -33,7 +33,7 @@ class CustomerGateway(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CustomerGateway:
+def _deserialize_ec2_query(el: Element) -> CustomerGateway:
     out: CustomerGateway = {}  # type: ignore[typeddict-item]
     child_certificate_arn = el.find("certificateArn")
     if child_certificate_arn is not None:
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> CustomerGateway:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_bgp_asn_extended = el.find("bgpAsnExtended")
     if child_bgp_asn_extended is not None:
         out["bgp_asn_extended"] = str(child_bgp_asn_extended.text or "")

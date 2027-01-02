@@ -13,7 +13,7 @@ class ExecuteQueryOutput(TypedDict, closed=True):
     """<p>The query results.</p>"""
 
 
-def redact_sensitive(value: ExecuteQueryOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ExecuteQueryOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Streaming Data Redacted ***"

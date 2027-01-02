@@ -15,9 +15,9 @@ OperationType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> OperationType:
+def _from_query_text(text: str) -> OperationType:
     return cast(OperationType, text)
 
 
-def deserialize_query(el: Element) -> OperationType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> OperationType:
+    return _from_query_text(el.text or "")

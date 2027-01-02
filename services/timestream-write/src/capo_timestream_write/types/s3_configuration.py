@@ -29,7 +29,7 @@ class S3Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: S3Configuration) -> dict:
+def _serialize_aws_json_1_0(value: S3Configuration) -> dict:
     out: dict = {}
     if "bucket_name" in value:
         out["BucketName"] = value["bucket_name"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: S3Configuration) -> dict:
         import capo_timestream_write.types.s3_encryption_option
 
         out["EncryptionOption"] = (
-            capo_timestream_write.types.s3_encryption_option.serialize_aws_json_1_0(
+            capo_timestream_write.types.s3_encryption_option._serialize_aws_json_1_0(
                 value["encryption_option"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: S3Configuration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> S3Configuration:
+def _deserialize_aws_json_1_0(data: dict) -> S3Configuration:
     out: S3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> S3Configuration:
         import capo_timestream_write.types.s3_encryption_option
 
         out["encryption_option"] = (
-            capo_timestream_write.types.s3_encryption_option.deserialize_aws_json_1_0(
+            capo_timestream_write.types.s3_encryption_option._deserialize_aws_json_1_0(
                 data["EncryptionOption"]
             )
         )

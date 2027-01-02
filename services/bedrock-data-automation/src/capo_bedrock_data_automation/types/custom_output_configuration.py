@@ -19,13 +19,13 @@ class CustomOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomOutputConfiguration) -> dict:
+def _serialize_json(value: CustomOutputConfiguration) -> dict:
     out: dict = {}
     if "blueprints" in value:
         import capo_bedrock_data_automation.types.blueprint_items
 
         out["blueprints"] = (
-            capo_bedrock_data_automation.types.blueprint_items.serialize_json(
+            capo_bedrock_data_automation.types.blueprint_items._serialize_json(
                 value["blueprints"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_json(value: CustomOutputConfiguration) -> dict:
         import capo_bedrock_data_automation.types.document_custom_output_configuration
 
         out["document"] = (
-            capo_bedrock_data_automation.types.document_custom_output_configuration.serialize_json(
+            capo_bedrock_data_automation.types.document_custom_output_configuration._serialize_json(
                 value["document"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomOutputConfiguration:
+def _deserialize_json(data: dict) -> CustomOutputConfiguration:
     out: CustomOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("blueprints") is not None:
         import capo_bedrock_data_automation.types.blueprint_items
 
         out["blueprints"] = (
-            capo_bedrock_data_automation.types.blueprint_items.deserialize_json(
+            capo_bedrock_data_automation.types.blueprint_items._deserialize_json(
                 data["blueprints"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CustomOutputConfiguration:
         import capo_bedrock_data_automation.types.document_custom_output_configuration
 
         out["document"] = (
-            capo_bedrock_data_automation.types.document_custom_output_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.document_custom_output_configuration._deserialize_json(
                 data["document"]
             )
         )

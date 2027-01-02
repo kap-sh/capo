@@ -16,26 +16,26 @@ class DataTableAccessControlConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataTableAccessControlConfiguration) -> dict:
+def _serialize_json(value: DataTableAccessControlConfiguration) -> dict:
     out: dict = {}
     if "primary_attribute_access_control_configuration" in value:
         import capo_connect.types.primary_attribute_access_control_configuration_item
 
         out["PrimaryAttributeAccessControlConfiguration"] = (
-            capo_connect.types.primary_attribute_access_control_configuration_item.serialize_json(
+            capo_connect.types.primary_attribute_access_control_configuration_item._serialize_json(
                 value["primary_attribute_access_control_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataTableAccessControlConfiguration:
+def _deserialize_json(data: dict) -> DataTableAccessControlConfiguration:
     out: DataTableAccessControlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryAttributeAccessControlConfiguration") is not None:
         import capo_connect.types.primary_attribute_access_control_configuration_item
 
         out["primary_attribute_access_control_configuration"] = (
-            capo_connect.types.primary_attribute_access_control_configuration_item.deserialize_json(
+            capo_connect.types.primary_attribute_access_control_configuration_item._deserialize_json(
                 data["PrimaryAttributeAccessControlConfiguration"]
             )
         )

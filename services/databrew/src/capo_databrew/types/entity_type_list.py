@@ -9,9 +9,9 @@ EntityTypeList: TypeAlias = list["capo_databrew.types.entity_type.EntityType"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityTypeList) -> list:
+def _serialize_json(value: EntityTypeList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EntityTypeList:
+def _deserialize_json(data: list) -> EntityTypeList:
     return [item for item in data if item is not None]

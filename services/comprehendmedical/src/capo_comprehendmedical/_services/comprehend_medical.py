@@ -184,7 +184,7 @@ class ComprehendMedicalClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ComprehendMedicalClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -268,7 +268,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEntitiesDetectionV2Job")
         )
         input_: capo_comprehendmedical.types.describe_entities_detection_v2_job_request.DescribeEntitiesDetectionV2JobRequest = {
@@ -327,7 +327,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeICD10CMInferenceJob")
         )
         input_: capo_comprehendmedical.types.describe_icd10_cm_inference_job_request.DescribeICD10CMInferenceJobRequest = {
@@ -386,7 +386,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePHIDetectionJob")
         )
         input_: capo_comprehendmedical.types.describe_phi_detection_job_request.DescribePHIDetectionJobRequest = {
@@ -445,7 +445,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRxNormInferenceJob")
         )
         input_: capo_comprehendmedical.types.describe_rx_norm_inference_job_request.DescribeRxNormInferenceJobRequest = {
@@ -504,7 +504,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSNOMEDCTInferenceJob")
         )
         input_: capo_comprehendmedical.types.describe_snomedct_inference_job_request.DescribeSNOMEDCTInferenceJobRequest = {
@@ -565,7 +565,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectEntities")
         )
         input_: capo_comprehendmedical.types.detect_entities_request.DetectEntitiesRequest = {
@@ -626,7 +626,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectEntitiesV2")
         )
         input_: capo_comprehendmedical.types.detect_entities_v2_request.DetectEntitiesV2Request = {
@@ -687,7 +687,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectPHI")
         )
         input_: capo_comprehendmedical.types.detect_phi_request.DetectPHIRequest = {
@@ -748,7 +748,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InferICD10CM")
         )
         input_: capo_comprehendmedical.types.infer_icd10_cm_request.InferICD10CMRequest = {
@@ -809,7 +809,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InferRxNorm")
         )
         input_: capo_comprehendmedical.types.infer_rx_norm_request.InferRxNormRequest = {
@@ -870,7 +870,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InferSNOMEDCT")
         )
         input_: capo_comprehendmedical.types.infer_snomedct_request.InferSNOMEDCTRequest = {
@@ -937,7 +937,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntitiesDetectionV2Jobs")
         )
         input_: capo_comprehendmedical.types.list_entities_detection_v2_jobs_request.ListEntitiesDetectionV2JobsRequest = {}
@@ -1008,7 +1008,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListICD10CMInferenceJobs")
         )
         input_: capo_comprehendmedical.types.list_icd10_cm_inference_jobs_request.ListICD10CMInferenceJobsRequest = {}
@@ -1079,7 +1079,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPHIDetectionJobs")
         )
         input_: capo_comprehendmedical.types.list_phi_detection_jobs_request.ListPHIDetectionJobsRequest = {}
@@ -1150,7 +1150,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRxNormInferenceJobs")
         )
         input_: capo_comprehendmedical.types.list_rx_norm_inference_jobs_request.ListRxNormInferenceJobsRequest = {}
@@ -1220,7 +1220,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSNOMEDCTInferenceJobs")
         )
         input_: capo_comprehendmedical.types.list_snomedct_inference_jobs_request.ListSNOMEDCTInferenceJobsRequest = {}
@@ -1297,7 +1297,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartEntitiesDetectionV2Job")
         )
         input_: capo_comprehendmedical.types.start_entities_detection_v2_job_request.StartEntitiesDetectionV2JobRequest = {
@@ -1380,7 +1380,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartICD10CMInferenceJob")
         )
         input_: capo_comprehendmedical.types.start_icd10_cm_inference_job_request.StartICD10CMInferenceJobRequest = {
@@ -1463,7 +1463,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPHIDetectionJob")
         )
         input_: capo_comprehendmedical.types.start_phi_detection_job_request.StartPHIDetectionJobRequest = {
@@ -1546,7 +1546,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRxNormInferenceJob")
         )
         input_: capo_comprehendmedical.types.start_rx_norm_inference_job_request.StartRxNormInferenceJobRequest = {
@@ -1627,7 +1627,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSNOMEDCTInferenceJob")
         )
         input_: capo_comprehendmedical.types.start_snomedct_inference_job_request.StartSNOMEDCTInferenceJobRequest = {
@@ -1695,7 +1695,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopEntitiesDetectionV2Job")
         )
         input_: capo_comprehendmedical.types.stop_entities_detection_v2_job_request.StopEntitiesDetectionV2JobRequest = {
@@ -1753,7 +1753,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopICD10CMInferenceJob")
         )
         input_: capo_comprehendmedical.types.stop_icd10_cm_inference_job_request.StopICD10CMInferenceJobRequest = {
@@ -1811,7 +1811,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopPHIDetectionJob")
         )
         input_: capo_comprehendmedical.types.stop_phi_detection_job_request.StopPHIDetectionJobRequest = {
@@ -1869,7 +1869,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopRxNormInferenceJob")
         )
         input_: capo_comprehendmedical.types.stop_rx_norm_inference_job_request.StopRxNormInferenceJobRequest = {
@@ -1928,7 +1928,7 @@ class ComprehendMedicalClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopSNOMEDCTInferenceJob")
         )
         input_: capo_comprehendmedical.types.stop_snomedct_inference_job_request.StopSNOMEDCTInferenceJobRequest = {

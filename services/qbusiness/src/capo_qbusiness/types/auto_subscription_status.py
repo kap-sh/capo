@@ -9,9 +9,9 @@ AutoSubscriptionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoSubscriptionStatus) -> str:
+def _serialize_json(value: AutoSubscriptionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoSubscriptionStatus:
+def _deserialize_json(data: str) -> AutoSubscriptionStatus:
     return cast(AutoSubscriptionStatus, data)

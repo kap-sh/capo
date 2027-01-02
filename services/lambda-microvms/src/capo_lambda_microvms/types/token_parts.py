@@ -13,7 +13,7 @@ TokenParts: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TokenParts:
+def _deserialize_json(data: dict) -> TokenParts:
     out: TokenParts = {}
     for key, value in data.items():
         if value is None:
@@ -22,5 +22,5 @@ def deserialize_json(data: dict) -> TokenParts:
     return out
 
 
-def redact_sensitive(value: TokenParts) -> dict[str, Any]:
+def _redact_sensitive(value: TokenParts) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

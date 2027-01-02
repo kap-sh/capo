@@ -8,6 +8,6 @@ class CreateWorkGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWorkGroupOutput:
+def _deserialize_json(data: dict) -> CreateWorkGroupOutput:
     out: CreateWorkGroupOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -23,7 +23,7 @@ class StartReferenceImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartReferenceImportJobRequest) -> dict:
+def _serialize_json(value: StartReferenceImportJobRequest) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     if "client_token" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: StartReferenceImportJobRequest) -> dict:
     import capo_omics.types.start_reference_import_job_source_list
 
     out["sources"] = (
-        capo_omics.types.start_reference_import_job_source_list.serialize_json(
+        capo_omics.types.start_reference_import_job_source_list._serialize_json(
             value["sources"]
         )
     )

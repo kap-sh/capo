@@ -17,13 +17,13 @@ class GetStorageTierPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetStorageTierPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetStorageTierPolicyResponse:
     out: GetStorageTierPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("storageTier") is not None:
         import capo_cloudwatch_logs.types.storage_tier
 
         out["storage_tier"] = (
-            capo_cloudwatch_logs.types.storage_tier.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.storage_tier._deserialize_aws_json_1_1(
                 data["storageTier"]
             )
         )

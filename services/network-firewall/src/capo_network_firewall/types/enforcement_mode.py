@@ -6,18 +6,18 @@ EnforcementMode: TypeAlias = Literal["POLICY_CONTROLLED",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnforcementMode) -> str:
+def _serialize_aws_json_1_0(value: EnforcementMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> EnforcementMode:
+def _deserialize_aws_json_1_0(data: str) -> EnforcementMode:
     return cast(EnforcementMode, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnforcementMode) -> str:
+def _serialize_cbor(value: EnforcementMode) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> EnforcementMode:
+def _deserialize_cbor(data: str) -> EnforcementMode:
     return cast(EnforcementMode, data)

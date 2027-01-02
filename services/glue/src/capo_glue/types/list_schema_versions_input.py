@@ -22,11 +22,11 @@ class ListSchemaVersionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSchemaVersionsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListSchemaVersionsInput) -> dict:
     out: dict = {}
     import capo_glue.types.schema_id
 
-    out["SchemaId"] = capo_glue.types.schema_id.serialize_aws_json_1_1(
+    out["SchemaId"] = capo_glue.types.schema_id._serialize_aws_json_1_1(
         value["schema_id"]
     )
     if "max_results" in value:

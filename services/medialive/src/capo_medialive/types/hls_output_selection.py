@@ -11,9 +11,9 @@ HlsOutputSelection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsOutputSelection) -> str:
+def _serialize_json(value: HlsOutputSelection) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsOutputSelection:
+def _deserialize_json(data: str) -> HlsOutputSelection:
     return cast(HlsOutputSelection, data)

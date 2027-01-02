@@ -13,19 +13,19 @@ DBClusterGroupSnapshotList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterGroupSnapshotList:
+def _deserialize_query(el: Element) -> DBClusterGroupSnapshotList:
     import capo_rds.types.db_cluster_group_snapshot
 
     out: DBClusterGroupSnapshotList = []
     for child in el.findall("DBClusterGroupSnapshot"):
-        out.append(capo_rds.types.db_cluster_group_snapshot.deserialize_query(child))
+        out.append(capo_rds.types.db_cluster_group_snapshot._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBClusterGroupSnapshotList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBClusterGroupSnapshotList:
     import capo_rds.types.db_cluster_group_snapshot
 
     out: DBClusterGroupSnapshotList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_cluster_group_snapshot.deserialize_query(child))
+        out.append(capo_rds.types.db_cluster_group_snapshot._deserialize_query(child))
     return out

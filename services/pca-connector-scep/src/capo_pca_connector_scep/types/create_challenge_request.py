@@ -20,7 +20,7 @@ class CreateChallengeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChallengeRequest) -> dict:
+def _serialize_json(value: CreateChallengeRequest) -> dict:
     out: dict = {}
     out["ConnectorArn"] = value["connector_arn"]
     if "client_token" in value:
@@ -28,5 +28,5 @@ def serialize_json(value: CreateChallengeRequest) -> dict:
     if "tags" in value:
         import capo_pca_connector_scep.types.tags
 
-        out["Tags"] = capo_pca_connector_scep.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_pca_connector_scep.types.tags._serialize_json(value["tags"])
     return out

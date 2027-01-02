@@ -30,12 +30,12 @@ class GradualRolloutState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GradualRolloutState:
+def _deserialize_json(data: dict) -> GradualRolloutState:
     out: GradualRolloutState = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_amplifygen3.types.gradual_rollout_status
 
-        out["status"] = capo_amplifygen3.types.gradual_rollout_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.gradual_rollout_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GradualRolloutState:
         import capo_amplifygen3.types.routing_config
 
         out["source_routing_config"] = (
-            capo_amplifygen3.types.routing_config.deserialize_json(
+            capo_amplifygen3.types.routing_config._deserialize_json(
                 data["SourceRoutingConfig"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GradualRolloutState:
         import capo_amplifygen3.types.routing_config
 
         out["target_routing_config"] = (
-            capo_amplifygen3.types.routing_config.deserialize_json(
+            capo_amplifygen3.types.routing_config._deserialize_json(
                 data["TargetRoutingConfig"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> GradualRolloutState:
     if data.get("Schedule") is not None:
         import capo_amplifygen3.types.rollout_stage_list
 
-        out["schedule"] = capo_amplifygen3.types.rollout_stage_list.deserialize_json(
+        out["schedule"] = capo_amplifygen3.types.rollout_stage_list._deserialize_json(
             data["Schedule"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GradualRolloutState:
     if data.get("StartedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["started_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["StartedAt"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> GradualRolloutState:
     if data.get("EndedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["ended_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["ended_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["EndedAt"]
         )
     return out

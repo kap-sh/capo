@@ -47,7 +47,7 @@ class Service(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Service:
+def _deserialize_json(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceId") is not None:
         out["reference_id"] = data["ReferenceId"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> Service:
     if data.get("Names") is not None:
         import capo_xray.types.service_names
 
-        out["names"] = capo_xray.types.service_names.deserialize_json(data["Names"])
+        out["names"] = capo_xray.types.service_names._deserialize_json(data["Names"])
     if data.get("Root") is not None:
         out["root"] = data["Root"]
     if data.get("AccountId") is not None:
@@ -68,33 +68,35 @@ def deserialize_json(data: dict) -> Service:
     if data.get("StartTime") is not None:
         import capo_xray.types.timestamp
 
-        out["start_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["start_time"] = capo_xray.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_xray.types.timestamp
 
-        out["end_time"] = capo_xray.types.timestamp.deserialize_json(data["EndTime"])
+        out["end_time"] = capo_xray.types.timestamp._deserialize_json(data["EndTime"])
     if data.get("Edges") is not None:
         import capo_xray.types.edge_list
 
-        out["edges"] = capo_xray.types.edge_list.deserialize_json(data["Edges"])
+        out["edges"] = capo_xray.types.edge_list._deserialize_json(data["Edges"])
     if data.get("SummaryStatistics") is not None:
         import capo_xray.types.service_statistics
 
-        out["summary_statistics"] = capo_xray.types.service_statistics.deserialize_json(
-            data["SummaryStatistics"]
+        out["summary_statistics"] = (
+            capo_xray.types.service_statistics._deserialize_json(
+                data["SummaryStatistics"]
+            )
         )
     if data.get("DurationHistogram") is not None:
         import capo_xray.types.histogram
 
-        out["duration_histogram"] = capo_xray.types.histogram.deserialize_json(
+        out["duration_histogram"] = capo_xray.types.histogram._deserialize_json(
             data["DurationHistogram"]
         )
     if data.get("ResponseTimeHistogram") is not None:
         import capo_xray.types.histogram
 
-        out["response_time_histogram"] = capo_xray.types.histogram.deserialize_json(
+        out["response_time_histogram"] = capo_xray.types.histogram._deserialize_json(
             data["ResponseTimeHistogram"]
         )
     return out

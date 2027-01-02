@@ -28,7 +28,7 @@ class ListCustomVocabularyItemsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCustomVocabularyItemsResponse:
+def _deserialize_json(data: dict) -> ListCustomVocabularyItemsResponse:
     out: ListCustomVocabularyItemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ListCustomVocabularyItemsResponse:
         import capo_lex_models_v2.types.custom_vocabulary_items
 
         out["custom_vocabulary_items"] = (
-            capo_lex_models_v2.types.custom_vocabulary_items.deserialize_json(
+            capo_lex_models_v2.types.custom_vocabulary_items._deserialize_json(
                 data["customVocabularyItems"]
             )
         )

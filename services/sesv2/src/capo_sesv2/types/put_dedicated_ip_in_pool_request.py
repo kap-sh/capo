@@ -17,7 +17,7 @@ class PutDedicatedIpInPoolRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDedicatedIpInPoolRequest) -> dict:
+def _serialize_json(value: PutDedicatedIpInPoolRequest) -> dict:
     out: dict = {}
     out["DestinationPoolName"] = value["destination_pool_name"]
     return out

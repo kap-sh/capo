@@ -55,19 +55,19 @@ class UncompressedSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UncompressedSettings) -> dict:
+def _serialize_json(value: UncompressedSettings) -> dict:
     out: dict = {}
     if "fourcc" in value:
         import capo_mediaconvert.types.uncompressed_fourcc
 
-        out["fourcc"] = capo_mediaconvert.types.uncompressed_fourcc.serialize_json(
+        out["fourcc"] = capo_mediaconvert.types.uncompressed_fourcc._serialize_json(
             value["fourcc"]
         )
     if "framerate_control" in value:
         import capo_mediaconvert.types.uncompressed_framerate_control
 
         out["framerateControl"] = (
-            capo_mediaconvert.types.uncompressed_framerate_control.serialize_json(
+            capo_mediaconvert.types.uncompressed_framerate_control._serialize_json(
                 value["framerate_control"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: UncompressedSettings) -> dict:
         import capo_mediaconvert.types.uncompressed_framerate_conversion_algorithm
 
         out["framerateConversionAlgorithm"] = (
-            capo_mediaconvert.types.uncompressed_framerate_conversion_algorithm.serialize_json(
+            capo_mediaconvert.types.uncompressed_framerate_conversion_algorithm._serialize_json(
                 value["framerate_conversion_algorithm"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: UncompressedSettings) -> dict:
         import capo_mediaconvert.types.uncompressed_interlace_mode
 
         out["interlaceMode"] = (
-            capo_mediaconvert.types.uncompressed_interlace_mode.serialize_json(
+            capo_mediaconvert.types.uncompressed_interlace_mode._serialize_json(
                 value["interlace_mode"]
             )
         )
@@ -95,38 +95,38 @@ def serialize_json(value: UncompressedSettings) -> dict:
         import capo_mediaconvert.types.uncompressed_scan_type_conversion_mode
 
         out["scanTypeConversionMode"] = (
-            capo_mediaconvert.types.uncompressed_scan_type_conversion_mode.serialize_json(
+            capo_mediaconvert.types.uncompressed_scan_type_conversion_mode._serialize_json(
                 value["scan_type_conversion_mode"]
             )
         )
     if "slow_pal" in value:
         import capo_mediaconvert.types.uncompressed_slow_pal
 
-        out["slowPal"] = capo_mediaconvert.types.uncompressed_slow_pal.serialize_json(
+        out["slowPal"] = capo_mediaconvert.types.uncompressed_slow_pal._serialize_json(
             value["slow_pal"]
         )
     if "telecine" in value:
         import capo_mediaconvert.types.uncompressed_telecine
 
-        out["telecine"] = capo_mediaconvert.types.uncompressed_telecine.serialize_json(
+        out["telecine"] = capo_mediaconvert.types.uncompressed_telecine._serialize_json(
             value["telecine"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> UncompressedSettings:
+def _deserialize_json(data: dict) -> UncompressedSettings:
     out: UncompressedSettings = {}  # type: ignore[typeddict-item]
     if data.get("fourcc") is not None:
         import capo_mediaconvert.types.uncompressed_fourcc
 
-        out["fourcc"] = capo_mediaconvert.types.uncompressed_fourcc.deserialize_json(
+        out["fourcc"] = capo_mediaconvert.types.uncompressed_fourcc._deserialize_json(
             data["fourcc"]
         )
     if data.get("framerateControl") is not None:
         import capo_mediaconvert.types.uncompressed_framerate_control
 
         out["framerate_control"] = (
-            capo_mediaconvert.types.uncompressed_framerate_control.deserialize_json(
+            capo_mediaconvert.types.uncompressed_framerate_control._deserialize_json(
                 data["framerateControl"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> UncompressedSettings:
         import capo_mediaconvert.types.uncompressed_framerate_conversion_algorithm
 
         out["framerate_conversion_algorithm"] = (
-            capo_mediaconvert.types.uncompressed_framerate_conversion_algorithm.deserialize_json(
+            capo_mediaconvert.types.uncompressed_framerate_conversion_algorithm._deserialize_json(
                 data["framerateConversionAlgorithm"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> UncompressedSettings:
         import capo_mediaconvert.types.uncompressed_interlace_mode
 
         out["interlace_mode"] = (
-            capo_mediaconvert.types.uncompressed_interlace_mode.deserialize_json(
+            capo_mediaconvert.types.uncompressed_interlace_mode._deserialize_json(
                 data["interlaceMode"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> UncompressedSettings:
         import capo_mediaconvert.types.uncompressed_scan_type_conversion_mode
 
         out["scan_type_conversion_mode"] = (
-            capo_mediaconvert.types.uncompressed_scan_type_conversion_mode.deserialize_json(
+            capo_mediaconvert.types.uncompressed_scan_type_conversion_mode._deserialize_json(
                 data["scanTypeConversionMode"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> UncompressedSettings:
         import capo_mediaconvert.types.uncompressed_slow_pal
 
         out["slow_pal"] = (
-            capo_mediaconvert.types.uncompressed_slow_pal.deserialize_json(
+            capo_mediaconvert.types.uncompressed_slow_pal._deserialize_json(
                 data["slowPal"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> UncompressedSettings:
         import capo_mediaconvert.types.uncompressed_telecine
 
         out["telecine"] = (
-            capo_mediaconvert.types.uncompressed_telecine.deserialize_json(
+            capo_mediaconvert.types.uncompressed_telecine._deserialize_json(
                 data["telecine"]
             )
         )

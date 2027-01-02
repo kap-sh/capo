@@ -6,9 +6,9 @@ EvaluationFormMetricType: TypeAlias = Literal["BUSINESS_OUTCOME",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormMetricType) -> str:
+def _serialize_json(value: EvaluationFormMetricType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluationFormMetricType:
+def _deserialize_json(data: str) -> EvaluationFormMetricType:
     return cast(EvaluationFormMetricType, data)

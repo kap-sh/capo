@@ -19,13 +19,13 @@ class ListQuotesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQuotesOutput:
+def _deserialize_json(data: dict) -> ListQuotesOutput:
     out: ListQuotesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Quotes") is not None:
         import capo_outposts.types.quote_summary_list_definition
 
         out["quotes"] = (
-            capo_outposts.types.quote_summary_list_definition.deserialize_json(
+            capo_outposts.types.quote_summary_list_definition._deserialize_json(
                 data["Quotes"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListQuotesOutput:
     return out
 
 
-def redact_sensitive(value: ListQuotesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListQuotesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "quotes" in value:
         import capo_outposts.types.quote_summary_list_definition
 
         out["quotes"] = (
-            capo_outposts.types.quote_summary_list_definition.redact_sensitive(
+            capo_outposts.types.quote_summary_list_definition._redact_sensitive(
                 value["quotes"]
             )
         )

@@ -9,21 +9,21 @@ EnvironmentVariables: TypeAlias = list["capo_batch.types.key_value_pair.KeyValue
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentVariables) -> list:
+def _serialize_json(value: EnvironmentVariables) -> list:
     import capo_batch.types.key_value_pair
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.key_value_pair.serialize_json(item))
+        out.append(capo_batch.types.key_value_pair._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EnvironmentVariables:
+def _deserialize_json(data: list) -> EnvironmentVariables:
     import capo_batch.types.key_value_pair
 
     out: EnvironmentVariables = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.key_value_pair.deserialize_json(item))
+        out.append(capo_batch.types.key_value_pair._deserialize_json(item))
     return out

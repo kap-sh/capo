@@ -22,7 +22,7 @@ class DescribeSoftwareAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSoftwareAssociationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSoftwareAssociationsResult:
     out: DescribeSoftwareAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedResource") is not None:
         out["associated_resource"] = data["AssociatedResource"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSoftwareAssociationsResult:
         import capo_appstream.types.software_associations_list
 
         out["software_associations"] = (
-            capo_appstream.types.software_associations_list.deserialize_aws_json_1_1(
+            capo_appstream.types.software_associations_list._deserialize_aws_json_1_1(
                 data["SoftwareAssociations"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSoftwareAssociationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeSoftwareAssociationsResult:
+def _deserialize_cbor(data: dict) -> DescribeSoftwareAssociationsResult:
     out: DescribeSoftwareAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedResource") is not None:
         out["associated_resource"] = data["AssociatedResource"]
@@ -48,7 +48,7 @@ def deserialize_cbor(data: dict) -> DescribeSoftwareAssociationsResult:
         import capo_appstream.types.software_associations_list
 
         out["software_associations"] = (
-            capo_appstream.types.software_associations_list.deserialize_cbor(
+            capo_appstream.types.software_associations_list._deserialize_cbor(
                 data["SoftwareAssociations"]
             )
         )

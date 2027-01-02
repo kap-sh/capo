@@ -14,12 +14,12 @@ class DeleteSseConnectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSseConnectResponse:
+def _deserialize_json(data: dict) -> DeleteSseConnectResponse:
     out: DeleteSseConnectResponse = {}  # type: ignore[typeddict-item]
     if data.get("SseConnect") is not None:
         import capo_networkmanager.types.sse_connect
 
-        out["sse_connect"] = capo_networkmanager.types.sse_connect.deserialize_json(
+        out["sse_connect"] = capo_networkmanager.types.sse_connect._deserialize_json(
             data["SseConnect"]
         )
     return out

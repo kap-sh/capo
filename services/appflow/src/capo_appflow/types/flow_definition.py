@@ -63,7 +63,7 @@ class FlowDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowDefinition:
+def _deserialize_json(data: dict) -> FlowDefinition:
     out: FlowDefinition = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:
         out["flow_arn"] = data["flowArn"]
@@ -74,14 +74,14 @@ def deserialize_json(data: dict) -> FlowDefinition:
     if data.get("flowStatus") is not None:
         import capo_appflow.types.flow_status
 
-        out["flow_status"] = capo_appflow.types.flow_status.deserialize_json(
+        out["flow_status"] = capo_appflow.types.flow_status._deserialize_json(
             data["flowStatus"]
         )
     if data.get("sourceConnectorType") is not None:
         import capo_appflow.types.connector_type
 
         out["source_connector_type"] = (
-            capo_appflow.types.connector_type.deserialize_json(
+            capo_appflow.types.connector_type._deserialize_json(
                 data["sourceConnectorType"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> FlowDefinition:
         import capo_appflow.types.connector_type
 
         out["destination_connector_type"] = (
-            capo_appflow.types.connector_type.deserialize_json(
+            capo_appflow.types.connector_type._deserialize_json(
                 data["destinationConnectorType"]
             )
         )
@@ -100,17 +100,17 @@ def deserialize_json(data: dict) -> FlowDefinition:
     if data.get("triggerType") is not None:
         import capo_appflow.types.trigger_type
 
-        out["trigger_type"] = capo_appflow.types.trigger_type.deserialize_json(
+        out["trigger_type"] = capo_appflow.types.trigger_type._deserialize_json(
             data["triggerType"]
         )
     if data.get("createdAt") is not None:
         import capo_appflow.types.date
 
-        out["created_at"] = capo_appflow.types.date.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_appflow.types.date._deserialize_json(data["createdAt"])
     if data.get("lastUpdatedAt") is not None:
         import capo_appflow.types.date
 
-        out["last_updated_at"] = capo_appflow.types.date.deserialize_json(
+        out["last_updated_at"] = capo_appflow.types.date._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("createdBy") is not None:
@@ -120,12 +120,12 @@ def deserialize_json(data: dict) -> FlowDefinition:
     if data.get("tags") is not None:
         import capo_appflow.types.tag_map
 
-        out["tags"] = capo_appflow.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_appflow.types.tag_map._deserialize_json(data["tags"])
     if data.get("lastRunExecutionDetails") is not None:
         import capo_appflow.types.execution_details
 
         out["last_run_execution_details"] = (
-            capo_appflow.types.execution_details.deserialize_json(
+            capo_appflow.types.execution_details._deserialize_json(
                 data["lastRunExecutionDetails"]
             )
         )

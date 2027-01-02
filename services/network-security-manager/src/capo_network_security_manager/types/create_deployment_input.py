@@ -47,7 +47,7 @@ class CreateDeploymentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentInput) -> dict:
+def _serialize_json(value: CreateDeploymentInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -57,21 +57,21 @@ def serialize_json(value: CreateDeploymentInput) -> dict:
     import capo_network_security_manager.types.deployment_configuration
 
     out["deploymentConfiguration"] = (
-        capo_network_security_manager.types.deployment_configuration.serialize_json(
+        capo_network_security_manager.types.deployment_configuration._serialize_json(
             value["deployment_configuration"]
         )
     )
     import capo_network_security_manager.types.policy_reference_list
 
     out["associatedPolicyList"] = (
-        capo_network_security_manager.types.policy_reference_list.serialize_json(
+        capo_network_security_manager.types.policy_reference_list._serialize_json(
             value["associated_policy_list"]
         )
     )
     import capo_network_security_manager.types.scope_reference_list
 
     out["associatedScopeList"] = (
-        capo_network_security_manager.types.scope_reference_list.serialize_json(
+        capo_network_security_manager.types.scope_reference_list._serialize_json(
             value["associated_scope_list"]
         )
     )
@@ -80,7 +80,7 @@ def serialize_json(value: CreateDeploymentInput) -> dict:
     if "tags" in value:
         import capo_network_security_manager.types.tag_map
 
-        out["tags"] = capo_network_security_manager.types.tag_map.serialize_json(
+        out["tags"] = capo_network_security_manager.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

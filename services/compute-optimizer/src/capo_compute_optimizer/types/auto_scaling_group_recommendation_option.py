@@ -45,13 +45,13 @@ class AutoScalingGroupRecommendationOption(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendationOption:
+def _deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendationOption:
     out: AutoScalingGroupRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_compute_optimizer.types.auto_scaling_group_configuration
 
         out["configuration"] = (
-            capo_compute_optimizer.types.auto_scaling_group_configuration.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.auto_scaling_group_configuration._deserialize_aws_json_1_0(
                 data["configuration"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendationOption
         import capo_compute_optimizer.types.gpu_info
 
         out["instance_gpu_info"] = (
-            capo_compute_optimizer.types.gpu_info.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.gpu_info._deserialize_aws_json_1_0(
                 data["instanceGpuInfo"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendationOption
         import capo_compute_optimizer.types.projected_utilization_metrics
 
         out["projected_utilization_metrics"] = (
-            capo_compute_optimizer.types.projected_utilization_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.projected_utilization_metrics._deserialize_aws_json_1_0(
                 data["projectedUtilizationMetrics"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendationOption
         import capo_compute_optimizer.types.savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_aws_json_1_0(
                 data["savingsOpportunity"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendationOption
         import capo_compute_optimizer.types.auto_scaling_group_savings_opportunity_after_discounts
 
         out["savings_opportunity_after_discounts"] = (
-            capo_compute_optimizer.types.auto_scaling_group_savings_opportunity_after_discounts.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.auto_scaling_group_savings_opportunity_after_discounts._deserialize_aws_json_1_0(
                 data["savingsOpportunityAfterDiscounts"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendationOption
         import capo_compute_optimizer.types.migration_effort
 
         out["migration_effort"] = (
-            capo_compute_optimizer.types.migration_effort.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.migration_effort._deserialize_aws_json_1_0(
                 data["migrationEffort"]
             )
         )
@@ -107,13 +107,13 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingGroupRecommendationOption
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendationOption:
+def _deserialize_cbor(data: dict) -> AutoScalingGroupRecommendationOption:
     out: AutoScalingGroupRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_compute_optimizer.types.auto_scaling_group_configuration
 
         out["configuration"] = (
-            capo_compute_optimizer.types.auto_scaling_group_configuration.deserialize_cbor(
+            capo_compute_optimizer.types.auto_scaling_group_configuration._deserialize_cbor(
                 data["configuration"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendationOption:
         import capo_compute_optimizer.types.gpu_info
 
         out["instance_gpu_info"] = (
-            capo_compute_optimizer.types.gpu_info.deserialize_cbor(
+            capo_compute_optimizer.types.gpu_info._deserialize_cbor(
                 data["instanceGpuInfo"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendationOption:
         import capo_compute_optimizer.types.projected_utilization_metrics
 
         out["projected_utilization_metrics"] = (
-            capo_compute_optimizer.types.projected_utilization_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.projected_utilization_metrics._deserialize_cbor(
                 data["projectedUtilizationMetrics"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendationOption:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_cbor(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_cbor(
                 data["savingsOpportunity"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendationOption:
         import capo_compute_optimizer.types.auto_scaling_group_savings_opportunity_after_discounts
 
         out["savings_opportunity_after_discounts"] = (
-            capo_compute_optimizer.types.auto_scaling_group_savings_opportunity_after_discounts.deserialize_cbor(
+            capo_compute_optimizer.types.auto_scaling_group_savings_opportunity_after_discounts._deserialize_cbor(
                 data["savingsOpportunityAfterDiscounts"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_cbor(data: dict) -> AutoScalingGroupRecommendationOption:
         import capo_compute_optimizer.types.migration_effort
 
         out["migration_effort"] = (
-            capo_compute_optimizer.types.migration_effort.deserialize_cbor(
+            capo_compute_optimizer.types.migration_effort._deserialize_cbor(
                 data["migrationEffort"]
             )
         )

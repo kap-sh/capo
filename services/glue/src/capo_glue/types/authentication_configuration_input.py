@@ -42,13 +42,13 @@ class AuthenticationConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthenticationConfigurationInput) -> dict:
+def _serialize_aws_json_1_1(value: AuthenticationConfigurationInput) -> dict:
     out: dict = {}
     if "authentication_type" in value:
         import capo_glue.types.authentication_type
 
         out["AuthenticationType"] = (
-            capo_glue.types.authentication_type.serialize_aws_json_1_1(
+            capo_glue.types.authentication_type._serialize_aws_json_1_1(
                 value["authentication_type"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: AuthenticationConfigurationInput) -> dict:
         import capo_glue.types.o_auth2_properties_input
 
         out["OAuth2Properties"] = (
-            capo_glue.types.o_auth2_properties_input.serialize_aws_json_1_1(
+            capo_glue.types.o_auth2_properties_input._serialize_aws_json_1_1(
                 value["o_auth2_properties"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: AuthenticationConfigurationInput) -> dict:
         import capo_glue.types.credential_broker_properties
 
         out["CredentialBrokerProperties"] = (
-            capo_glue.types.credential_broker_properties.serialize_aws_json_1_1(
+            capo_glue.types.credential_broker_properties._serialize_aws_json_1_1(
                 value["credential_broker_properties"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: AuthenticationConfigurationInput) -> dict:
         import capo_glue.types.basic_authentication_credentials
 
         out["BasicAuthenticationCredentials"] = (
-            capo_glue.types.basic_authentication_credentials.serialize_aws_json_1_1(
+            capo_glue.types.basic_authentication_credentials._serialize_aws_json_1_1(
                 value["basic_authentication_credentials"]
             )
         )
@@ -84,20 +84,20 @@ def serialize_aws_json_1_1(value: AuthenticationConfigurationInput) -> dict:
         import capo_glue.types.credential_map
 
         out["CustomAuthenticationCredentials"] = (
-            capo_glue.types.credential_map.serialize_aws_json_1_1(
+            capo_glue.types.credential_map._serialize_aws_json_1_1(
                 value["custom_authentication_credentials"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AuthenticationConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: AuthenticationConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "o_auth2_properties" in value:
         import capo_glue.types.o_auth2_properties_input
 
         out["o_auth2_properties"] = (
-            capo_glue.types.o_auth2_properties_input.redact_sensitive(
+            capo_glue.types.o_auth2_properties_input._redact_sensitive(
                 value["o_auth2_properties"]
             )
         )
@@ -105,7 +105,7 @@ def redact_sensitive(value: AuthenticationConfigurationInput) -> dict[str, Any]:
         import capo_glue.types.basic_authentication_credentials
 
         out["basic_authentication_credentials"] = (
-            capo_glue.types.basic_authentication_credentials.redact_sensitive(
+            capo_glue.types.basic_authentication_credentials._redact_sensitive(
                 value["basic_authentication_credentials"]
             )
         )

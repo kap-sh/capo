@@ -45,7 +45,7 @@ class Campaign(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Campaign:
+def _deserialize_aws_json_1_1(data: dict) -> Campaign:
     out: Campaign = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> Campaign:
         import capo_personalize.types.campaign_config
 
         out["campaign_config"] = (
-            capo_personalize.types.campaign_config.deserialize_aws_json_1_1(
+            capo_personalize.types.campaign_config._deserialize_aws_json_1_1(
                 data["campaignConfig"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> Campaign:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> Campaign:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> Campaign:
         import capo_personalize.types.campaign_update_summary
 
         out["latest_campaign_update"] = (
-            capo_personalize.types.campaign_update_summary.deserialize_aws_json_1_1(
+            capo_personalize.types.campaign_update_summary._deserialize_aws_json_1_1(
                 data["latestCampaignUpdate"]
             )
         )

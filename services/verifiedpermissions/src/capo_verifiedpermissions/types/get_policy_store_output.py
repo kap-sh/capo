@@ -52,7 +52,7 @@ class GetPolicyStoreOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetPolicyStoreOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetPolicyStoreOutput:
     out: GetPolicyStoreOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyStoreId") is not None:
         out["policy_store_id"] = data["policyStoreId"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPolicyStoreOutput:
         import capo_verifiedpermissions.types.validation_settings
 
         out["validation_settings"] = (
-            capo_verifiedpermissions.types.validation_settings.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.validation_settings._deserialize_aws_json_1_0(
                 data["validationSettings"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPolicyStoreOutput:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["created_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["createdDate"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPolicyStoreOutput:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["last_updated_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["lastUpdatedDate"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPolicyStoreOutput:
         import capo_verifiedpermissions.types.deletion_protection
 
         out["deletion_protection"] = (
-            capo_verifiedpermissions.types.deletion_protection.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.deletion_protection._deserialize_aws_json_1_0(
                 data["deletionProtection"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPolicyStoreOutput:
         import capo_verifiedpermissions.types.encryption_state
 
         out["encryption_state"] = (
-            capo_verifiedpermissions.types.encryption_state.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.encryption_state._deserialize_aws_json_1_0(
                 data["encryptionState"]
             )
         )
@@ -122,20 +122,20 @@ def deserialize_aws_json_1_0(data: dict) -> GetPolicyStoreOutput:
         import capo_verifiedpermissions.types.cedar_version
 
         out["cedar_version"] = (
-            capo_verifiedpermissions.types.cedar_version.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.cedar_version._deserialize_aws_json_1_0(
                 data["cedarVersion"]
             )
         )
     if data.get("tags") is not None:
         import capo_verifiedpermissions.types.tag_map
 
-        out["tags"] = capo_verifiedpermissions.types.tag_map.deserialize_aws_json_1_0(
+        out["tags"] = capo_verifiedpermissions.types.tag_map._deserialize_aws_json_1_0(
             data["tags"]
         )
     return out
 
 
-def redact_sensitive(value: GetPolicyStoreOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetPolicyStoreOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

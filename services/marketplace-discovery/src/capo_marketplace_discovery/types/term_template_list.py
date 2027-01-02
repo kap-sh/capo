@@ -11,7 +11,7 @@ TermTemplateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TermTemplateList:
+def _deserialize_json(data: list) -> TermTemplateList:
     import capo_marketplace_discovery.types.term_template
 
     out: TermTemplateList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TermTemplateList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.term_template.deserialize_json(item)
+            capo_marketplace_discovery.types.term_template._deserialize_json(item)
         )
     return out

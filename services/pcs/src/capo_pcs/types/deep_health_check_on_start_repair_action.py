@@ -12,9 +12,9 @@ DeepHealthCheckOnStartRepairAction: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeepHealthCheckOnStartRepairAction) -> str:
+def _serialize_aws_json_1_0(value: DeepHealthCheckOnStartRepairAction) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> DeepHealthCheckOnStartRepairAction:
+def _deserialize_aws_json_1_0(data: str) -> DeepHealthCheckOnStartRepairAction:
     return cast(DeepHealthCheckOnStartRepairAction, data)

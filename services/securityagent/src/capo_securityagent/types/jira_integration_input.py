@@ -23,7 +23,7 @@ class JiraIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JiraIntegrationInput) -> dict:
+def _serialize_json(value: JiraIntegrationInput) -> dict:
     out: dict = {}
     out["installationId"] = value["installation_id"]
     out["code"] = value["code"]

@@ -16,12 +16,12 @@ class UpdateFlowEntitlementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateFlowEntitlementResponse:
+def _deserialize_json(data: dict) -> UpdateFlowEntitlementResponse:
     out: UpdateFlowEntitlementResponse = {}  # type: ignore[typeddict-item]
     if data.get("entitlement") is not None:
         import capo_mediaconnect.types.entitlement
 
-        out["entitlement"] = capo_mediaconnect.types.entitlement.deserialize_json(
+        out["entitlement"] = capo_mediaconnect.types.entitlement._deserialize_json(
             data["entitlement"]
         )
     if data.get("flowArn") is not None:

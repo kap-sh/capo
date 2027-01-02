@@ -22,7 +22,7 @@ class LivePreRollConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LivePreRollConfiguration) -> dict:
+def _serialize_json(value: LivePreRollConfiguration) -> dict:
     out: dict = {}
     if "ad_decision_server_url" in value:
         out["AdDecisionServerUrl"] = value["ad_decision_server_url"]
@@ -32,14 +32,14 @@ def serialize_json(value: LivePreRollConfiguration) -> dict:
         import capo_mediatailor.types.pre_roll_ad_decision_server_configuration
 
         out["AdDecisionServerConfiguration"] = (
-            capo_mediatailor.types.pre_roll_ad_decision_server_configuration.serialize_json(
+            capo_mediatailor.types.pre_roll_ad_decision_server_configuration._serialize_json(
                 value["ad_decision_server_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LivePreRollConfiguration:
+def _deserialize_json(data: dict) -> LivePreRollConfiguration:
     out: LivePreRollConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AdDecisionServerUrl") is not None:
         out["ad_decision_server_url"] = data["AdDecisionServerUrl"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> LivePreRollConfiguration:
         import capo_mediatailor.types.pre_roll_ad_decision_server_configuration
 
         out["ad_decision_server_configuration"] = (
-            capo_mediatailor.types.pre_roll_ad_decision_server_configuration.deserialize_json(
+            capo_mediatailor.types.pre_roll_ad_decision_server_configuration._deserialize_json(
                 data["AdDecisionServerConfiguration"]
             )
         )

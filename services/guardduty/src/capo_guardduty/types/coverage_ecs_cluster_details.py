@@ -22,21 +22,21 @@ class CoverageEcsClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoverageEcsClusterDetails:
+def _deserialize_json(data: dict) -> CoverageEcsClusterDetails:
     out: CoverageEcsClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]
     if data.get("fargateDetails") is not None:
         import capo_guardduty.types.fargate_details
 
-        out["fargate_details"] = capo_guardduty.types.fargate_details.deserialize_json(
+        out["fargate_details"] = capo_guardduty.types.fargate_details._deserialize_json(
             data["fargateDetails"]
         )
     if data.get("containerInstanceDetails") is not None:
         import capo_guardduty.types.container_instance_details
 
         out["container_instance_details"] = (
-            capo_guardduty.types.container_instance_details.deserialize_json(
+            capo_guardduty.types.container_instance_details._deserialize_json(
                 data["containerInstanceDetails"]
             )
         )

@@ -22,13 +22,15 @@ class Preview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Preview:
+def _deserialize_json(data: dict) -> Preview:
     out: Preview = {}  # type: ignore[typeddict-item]
     if data.get("previewStatus") is not None:
         import capo_apigatewayv2.types.preview_status
 
-        out["preview_status"] = capo_apigatewayv2.types.preview_status.deserialize_json(
-            data["previewStatus"]
+        out["preview_status"] = (
+            capo_apigatewayv2.types.preview_status._deserialize_json(
+                data["previewStatus"]
+            )
         )
     if data.get("previewUrl") is not None:
         out["preview_url"] = data["previewUrl"]
@@ -36,7 +38,7 @@ def deserialize_json(data: dict) -> Preview:
         import capo_apigatewayv2.types.status_exception
 
         out["status_exception"] = (
-            capo_apigatewayv2.types.status_exception.deserialize_json(
+            capo_apigatewayv2.types.status_exception._deserialize_json(
                 data["statusException"]
             )
         )

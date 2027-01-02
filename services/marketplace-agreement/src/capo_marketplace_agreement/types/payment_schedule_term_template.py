@@ -16,13 +16,13 @@ class PaymentScheduleTermTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PaymentScheduleTermTemplate:
+def _deserialize_aws_json_1_0(data: dict) -> PaymentScheduleTermTemplate:
     out: PaymentScheduleTermTemplate = {}  # type: ignore[typeddict-item]
     if data.get("schedule") is not None:
         import capo_marketplace_agreement.types.payment_schedule_entry_list
 
         out["schedule"] = (
-            capo_marketplace_agreement.types.payment_schedule_entry_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.payment_schedule_entry_list._deserialize_aws_json_1_0(
                 data["schedule"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentScheduleTermTemplate:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PaymentScheduleTermTemplate:
+def _deserialize_cbor(data: dict) -> PaymentScheduleTermTemplate:
     out: PaymentScheduleTermTemplate = {}  # type: ignore[typeddict-item]
     if data.get("schedule") is not None:
         import capo_marketplace_agreement.types.payment_schedule_entry_list
 
         out["schedule"] = (
-            capo_marketplace_agreement.types.payment_schedule_entry_list.deserialize_cbor(
+            capo_marketplace_agreement.types.payment_schedule_entry_list._deserialize_cbor(
                 data["schedule"]
             )
         )

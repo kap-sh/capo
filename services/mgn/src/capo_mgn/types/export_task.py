@@ -46,7 +46,7 @@ class ExportTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportTask:
+def _deserialize_json(data: dict) -> ExportTask:
     out: ExportTask = {}  # type: ignore[typeddict-item]
     if data.get("exportID") is not None:
         out["export_id"] = data["exportID"]
@@ -69,17 +69,17 @@ def deserialize_json(data: dict) -> ExportTask:
     if data.get("summary") is not None:
         import capo_mgn.types.export_task_summary
 
-        out["summary"] = capo_mgn.types.export_task_summary.deserialize_json(
+        out["summary"] = capo_mgn.types.export_task_summary._deserialize_json(
             data["summary"]
         )
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: ExportTask) -> dict[str, Any]:
+def _redact_sensitive(value: ExportTask) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

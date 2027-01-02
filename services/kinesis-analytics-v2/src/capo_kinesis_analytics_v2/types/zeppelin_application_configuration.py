@@ -31,13 +31,13 @@ class ZeppelinApplicationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ZeppelinApplicationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ZeppelinApplicationConfiguration) -> dict:
     out: dict = {}
     if "monitoring_configuration" in value:
         import capo_kinesis_analytics_v2.types.zeppelin_monitoring_configuration
 
         out["MonitoringConfiguration"] = (
-            capo_kinesis_analytics_v2.types.zeppelin_monitoring_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.zeppelin_monitoring_configuration._serialize_aws_json_1_1(
                 value["monitoring_configuration"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: ZeppelinApplicationConfiguration) -> dict:
         import capo_kinesis_analytics_v2.types.catalog_configuration
 
         out["CatalogConfiguration"] = (
-            capo_kinesis_analytics_v2.types.catalog_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.catalog_configuration._serialize_aws_json_1_1(
                 value["catalog_configuration"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: ZeppelinApplicationConfiguration) -> dict:
         import capo_kinesis_analytics_v2.types.deploy_as_application_configuration
 
         out["DeployAsApplicationConfiguration"] = (
-            capo_kinesis_analytics_v2.types.deploy_as_application_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.deploy_as_application_configuration._serialize_aws_json_1_1(
                 value["deploy_as_application_configuration"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: ZeppelinApplicationConfiguration) -> dict:
         import capo_kinesis_analytics_v2.types.custom_artifacts_configuration_list
 
         out["CustomArtifactsConfiguration"] = (
-            capo_kinesis_analytics_v2.types.custom_artifacts_configuration_list.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.custom_artifacts_configuration_list._serialize_aws_json_1_1(
                 value["custom_artifacts_configuration"]
             )
         )

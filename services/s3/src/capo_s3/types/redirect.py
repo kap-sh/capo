@@ -30,7 +30,7 @@ class Redirect(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Redirect, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Redirect, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "host_name" in value:
         SubElement(el, "HostName").text = str(value["host_name"])
@@ -39,7 +39,7 @@ def serialize_xml(value: Redirect, parent: Element, tag: str) -> None:
     if "protocol" in value:
         import capo_s3.types.protocol
 
-        capo_s3.types.protocol.serialize_xml(value["protocol"], el, "Protocol")
+        capo_s3.types.protocol._serialize_xml(value["protocol"], el, "Protocol")
     if "replace_key_prefix_with" in value:
         SubElement(el, "ReplaceKeyPrefixWith").text = str(
             value["replace_key_prefix_with"]
@@ -48,7 +48,7 @@ def serialize_xml(value: Redirect, parent: Element, tag: str) -> None:
         SubElement(el, "ReplaceKeyWith").text = str(value["replace_key_with"])
 
 
-def deserialize_xml(el: Element) -> Redirect:
+def _deserialize_xml(el: Element) -> Redirect:
     out: Redirect = {}  # type: ignore[typeddict-item]
     child_host_name = el.find("HostName")
     if child_host_name is not None:
@@ -60,7 +60,7 @@ def deserialize_xml(el: Element) -> Redirect:
     if child_protocol is not None:
         import capo_s3.types.protocol
 
-        out["protocol"] = capo_s3.types.protocol.deserialize_xml(child_protocol)
+        out["protocol"] = capo_s3.types.protocol._deserialize_xml(child_protocol)
     child_replace_key_prefix_with = el.find("ReplaceKeyPrefixWith")
     if child_replace_key_prefix_with is not None:
         out["replace_key_prefix_with"] = str(child_replace_key_prefix_with.text or "")

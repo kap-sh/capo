@@ -24,12 +24,12 @@ class CreateAccessPointForObjectLambdaRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateAccessPointForObjectLambdaRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.object_lambda_configuration
 
-    capo_s3_control.types.object_lambda_configuration.serialize_xml(
+    capo_s3_control.types.object_lambda_configuration._serialize_xml(
         value["configuration"], el, "Configuration"
     )

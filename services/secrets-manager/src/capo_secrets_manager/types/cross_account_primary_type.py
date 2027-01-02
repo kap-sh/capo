@@ -24,7 +24,7 @@ class CrossAccountPrimaryType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CrossAccountPrimaryType:
+def _deserialize_aws_json_1_1(data: dict) -> CrossAccountPrimaryType:
     out: CrossAccountPrimaryType = {}  # type: ignore[typeddict-item]
     if data.get("PrimarySecretARN") is not None:
         out["primary_secret_arn"] = data["PrimarySecretARN"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> CrossAccountPrimaryType:
         import capo_secrets_manager.types.status_type
 
         out["replication_status"] = (
-            capo_secrets_manager.types.status_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.status_type._deserialize_aws_json_1_1(
                 data["ReplicationStatus"]
             )
         )

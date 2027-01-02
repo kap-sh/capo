@@ -204,7 +204,7 @@ class AsyncEFSClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncEFSClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -286,7 +286,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessPoint")
         )
         input_: capo_efs.types.create_access_point_request.CreateAccessPointRequest = {
@@ -372,7 +372,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFileSystem")
         )
         input_: capo_efs.types.create_file_system_request.CreateFileSystemRequest = {
@@ -451,9 +451,11 @@ class AsyncEFSClient:
         ) -> dict[str, Any]:
             import capo_efs.types.create_mount_session_response
 
-            return capo_efs.types.create_mount_session_response.redact_sensitive(output)
+            return capo_efs.types.create_mount_session_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateMountSession", redact_output=_redact_output),
         )
@@ -537,7 +539,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMountTarget")
         )
         input_: capo_efs.types.create_mount_target_request.CreateMountTargetRequest = {
@@ -604,7 +606,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReplicationConfiguration")
         )
         input_: capo_efs.types.create_replication_configuration_request.CreateReplicationConfigurationRequest = {
@@ -659,7 +661,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTags")
         )
         input_: capo_efs.types.create_tags_request.CreateTagsRequest = {
@@ -706,7 +708,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessPoint")
         )
         input_: capo_efs.types.delete_access_point_request.DeleteAccessPointRequest = {
@@ -759,7 +761,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFileSystem")
         )
         input_: capo_efs.types.delete_file_system_request.DeleteFileSystemRequest = {
@@ -806,7 +808,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFileSystemPolicy")
         )
         input_: capo_efs.types.delete_file_system_policy_request.DeleteFileSystemPolicyRequest = {
@@ -860,7 +862,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMountTarget")
         )
         input_: capo_efs.types.delete_mount_target_request.DeleteMountTargetRequest = {
@@ -910,7 +912,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReplicationConfiguration")
         )
         input_: capo_efs.types.delete_replication_configuration_request.DeleteReplicationConfigurationRequest = {
@@ -966,7 +968,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTags")
         )
         input_: capo_efs.types.delete_tags_request.DeleteTagsRequest = {
@@ -1024,7 +1026,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccessPoints")
         )
         input_: capo_efs.types.describe_access_points_request.DescribeAccessPointsRequest = {}
@@ -1108,7 +1110,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountPreferences")
         )
         input_: capo_efs.types.describe_account_preferences_request.DescribeAccountPreferencesRequest = {}
@@ -1160,7 +1162,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBackupPolicy")
         )
         input_: capo_efs.types.describe_backup_policy_request.DescribeBackupPolicyRequest = {
@@ -1209,7 +1211,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFileSystemPolicy")
         )
         input_: capo_efs.types.describe_file_system_policy_request.DescribeFileSystemPolicyRequest = {
@@ -1263,7 +1265,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFileSystems")
         )
         input_: capo_efs.types.describe_file_systems_request.DescribeFileSystemsRequest = {}
@@ -1349,7 +1351,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLifecycleConfiguration")
         )
         input_: capo_efs.types.describe_lifecycle_configuration_request.DescribeLifecycleConfigurationRequest = {
@@ -1417,7 +1419,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMountTargets")
         )
         input_: capo_efs.types.describe_mount_targets_request.DescribeMountTargetsRequest = {}
@@ -1514,7 +1516,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMountTargetSecurityGroups")
         )
         input_: capo_efs.types.describe_mount_target_security_groups_request.DescribeMountTargetSecurityGroupsRequest = {
@@ -1568,7 +1570,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplicationConfigurations")
         )
         input_: capo_efs.types.describe_replication_configurations_request.DescribeReplicationConfigurationsRequest = {}
@@ -1654,7 +1656,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTags")
         )
         input_: capo_efs.types.describe_tags_request.DescribeTagsRequest = {
@@ -1735,7 +1737,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_efs.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1821,7 +1823,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyMountTargetSecurityGroups")
         )
         input_: capo_efs.types.modify_mount_target_security_groups_request.ModifyMountTargetSecurityGroupsRequest = {
@@ -1872,7 +1874,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountPreferences")
         )
         input_: capo_efs.types.put_account_preferences_request.PutAccountPreferencesRequest = {
@@ -1924,7 +1926,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBackupPolicy")
         )
         input_: capo_efs.types.put_backup_policy_request.PutBackupPolicyRequest = {
@@ -1981,7 +1983,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFileSystemPolicy")
         )
         input_: capo_efs.types.put_file_system_policy_request.PutFileSystemPolicyRequest = {
@@ -2043,7 +2045,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLifecycleConfiguration")
         )
         input_: capo_efs.types.put_lifecycle_configuration_request.PutLifecycleConfigurationRequest = {
@@ -2093,7 +2095,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_efs.types.tag_resource_request.TagResourceRequest = {
@@ -2143,7 +2145,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_efs.types.untag_resource_request.UntagResourceRequest = {
@@ -2204,7 +2206,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFileSystem")
         )
         input_: capo_efs.types.update_file_system_request.UpdateFileSystemRequest = {
@@ -2265,7 +2267,7 @@ class AsyncEFSClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFileSystemProtection")
         )
         input_: capo_efs.types.update_file_system_protection_request.UpdateFileSystemProtectionRequest = {

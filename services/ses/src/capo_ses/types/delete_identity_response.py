@@ -10,6 +10,6 @@ class DeleteIdentityResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteIdentityResponse:
+def _deserialize_query(el: Element) -> DeleteIdentityResponse:
     out: DeleteIdentityResponse = {}  # type: ignore[typeddict-item]
     return out

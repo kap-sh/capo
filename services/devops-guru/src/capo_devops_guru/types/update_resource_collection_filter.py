@@ -21,13 +21,13 @@ class UpdateResourceCollectionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceCollectionFilter) -> dict:
+def _serialize_json(value: UpdateResourceCollectionFilter) -> dict:
     out: dict = {}
     if "cloud_formation" in value:
         import capo_devops_guru.types.update_cloud_formation_collection_filter
 
         out["CloudFormation"] = (
-            capo_devops_guru.types.update_cloud_formation_collection_filter.serialize_json(
+            capo_devops_guru.types.update_cloud_formation_collection_filter._serialize_json(
                 value["cloud_formation"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateResourceCollectionFilter) -> dict:
         import capo_devops_guru.types.update_tag_collection_filters
 
         out["Tags"] = (
-            capo_devops_guru.types.update_tag_collection_filters.serialize_json(
+            capo_devops_guru.types.update_tag_collection_filters._serialize_json(
                 value["tags"]
             )
         )

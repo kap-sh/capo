@@ -11,20 +11,20 @@ EvaluatorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorList) -> list:
+def _serialize_json(value: EvaluatorList) -> list:
     import capo_bedrock_agentcore_control.types.evaluator_reference
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.evaluator_reference.serialize_json(
+            capo_bedrock_agentcore_control.types.evaluator_reference._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> EvaluatorList:
+def _deserialize_json(data: list) -> EvaluatorList:
     import capo_bedrock_agentcore_control.types.evaluator_reference
 
     out: EvaluatorList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> EvaluatorList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.evaluator_reference.deserialize_json(
+            capo_bedrock_agentcore_control.types.evaluator_reference._deserialize_json(
                 item
             )
         )

@@ -226,7 +226,7 @@ class GameLiftStreamsClient:
         self.application_resource = ApplicationResource(self)
         self.stream_group_resource = StreamGroupResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[GameLiftStreamsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -297,7 +297,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddStreamGroupLocations")
         )
         input_: capo_gameliftstreams.types.add_stream_group_locations_input.AddStreamGroupLocationsInput = {
@@ -350,7 +350,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateApplications")
         )
         input_: capo_gameliftstreams.types.associate_applications_input.AssociateApplicationsInput = {
@@ -408,11 +408,11 @@ class GameLiftStreamsClient:
         ) -> dict[str, Any]:
             import capo_gameliftstreams.types.create_stream_session_admin_shell_output
 
-            return capo_gameliftstreams.types.create_stream_session_admin_shell_output.redact_sensitive(
+            return capo_gameliftstreams.types.create_stream_session_admin_shell_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateStreamSessionAdminShell", redact_output=_redact_output
@@ -479,7 +479,7 @@ class GameLiftStreamsClient:
         ) -> dict[str, Any]:
             import capo_gameliftstreams.types.create_stream_session_connection_input
 
-            return capo_gameliftstreams.types.create_stream_session_connection_input.redact_sensitive(
+            return capo_gameliftstreams.types.create_stream_session_connection_input._redact_sensitive(
                 input_
             )
 
@@ -488,11 +488,11 @@ class GameLiftStreamsClient:
         ) -> dict[str, Any]:
             import capo_gameliftstreams.types.create_stream_session_connection_output
 
-            return capo_gameliftstreams.types.create_stream_session_connection_output.redact_sensitive(
+            return capo_gameliftstreams.types.create_stream_session_connection_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateStreamSessionConnection",
@@ -596,7 +596,7 @@ class GameLiftStreamsClient:
         ) -> dict[str, Any]:
             import capo_gameliftstreams.types.create_stream_url_input
 
-            return capo_gameliftstreams.types.create_stream_url_input.redact_sensitive(
+            return capo_gameliftstreams.types.create_stream_url_input._redact_sensitive(
                 input_
             )
 
@@ -605,11 +605,13 @@ class GameLiftStreamsClient:
         ) -> dict[str, Any]:
             import capo_gameliftstreams.types.create_stream_url_output
 
-            return capo_gameliftstreams.types.create_stream_url_output.redact_sensitive(
-                output
+            return (
+                capo_gameliftstreams.types.create_stream_url_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateStreamUrl",
@@ -688,7 +690,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateApplications")
         )
         input_: capo_gameliftstreams.types.disassociate_applications_input.DisassociateApplicationsInput = {
@@ -742,7 +744,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportStreamSessionFiles")
         )
         input_: capo_gameliftstreams.types.export_stream_session_files_input.ExportStreamSessionFilesInput = {
@@ -801,12 +803,12 @@ class GameLiftStreamsClient:
             import capo_gameliftstreams.types.get_stream_session_output
 
             return (
-                capo_gameliftstreams.types.get_stream_session_output.redact_sensitive(
+                capo_gameliftstreams.types.get_stream_session_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetStreamSession", redact_output=_redact_output),
         )
@@ -920,11 +922,11 @@ class GameLiftStreamsClient:
         ) -> dict[str, Any]:
             import capo_gameliftstreams.types.get_stream_url_output
 
-            return capo_gameliftstreams.types.get_stream_url_output.redact_sensitive(
+            return capo_gameliftstreams.types.get_stream_url_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetStreamUrl", redact_output=_redact_output),
         )
@@ -975,7 +977,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationShaderCaches")
         )
         input_: capo_gameliftstreams.types.list_application_shader_caches_input.ListApplicationShaderCachesInput = {
@@ -1043,13 +1045,11 @@ class GameLiftStreamsClient:
         ) -> dict[str, Any]:
             import capo_gameliftstreams.types.list_stream_sessions_output
 
-            return (
-                capo_gameliftstreams.types.list_stream_sessions_output.redact_sensitive(
-                    output
-                )
+            return capo_gameliftstreams.types.list_stream_sessions_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListStreamSessions", redact_output=_redact_output),
         )
@@ -1157,11 +1157,11 @@ class GameLiftStreamsClient:
         ) -> dict[str, Any]:
             import capo_gameliftstreams.types.list_stream_sessions_by_account_output
 
-            return capo_gameliftstreams.types.list_stream_sessions_by_account_output.redact_sensitive(
+            return capo_gameliftstreams.types.list_stream_sessions_by_account_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListStreamSessionsByAccount", redact_output=_redact_output
@@ -1267,11 +1267,11 @@ class GameLiftStreamsClient:
         ) -> dict[str, Any]:
             import capo_gameliftstreams.types.list_stream_urls_output
 
-            return capo_gameliftstreams.types.list_stream_urls_output.redact_sensitive(
+            return capo_gameliftstreams.types.list_stream_urls_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListStreamUrls", redact_output=_redact_output),
         )
@@ -1358,7 +1358,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_gameliftstreams.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1407,7 +1407,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveStreamGroupLocations")
         )
         input_: capo_gameliftstreams.types.remove_stream_group_locations_input.RemoveStreamGroupLocationsInput = {
@@ -1461,7 +1461,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeStreamUrl")
         )
         input_: capo_gameliftstreams.types.revoke_stream_url_input.RevokeStreamUrlInput = {
@@ -1566,7 +1566,7 @@ class GameLiftStreamsClient:
             import capo_gameliftstreams.types.start_stream_session_input
 
             return (
-                capo_gameliftstreams.types.start_stream_session_input.redact_sensitive(
+                capo_gameliftstreams.types.start_stream_session_input._redact_sensitive(
                     input_
                 )
             )
@@ -1576,13 +1576,11 @@ class GameLiftStreamsClient:
         ) -> dict[str, Any]:
             import capo_gameliftstreams.types.start_stream_session_output
 
-            return (
-                capo_gameliftstreams.types.start_stream_session_output.redact_sensitive(
-                    output
-                )
+            return capo_gameliftstreams.types.start_stream_session_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartStreamSession",
@@ -1665,7 +1663,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_gameliftstreams.types.tag_resource_request.TagResourceRequest = {
@@ -1715,7 +1713,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateStreamSession")
         )
         input_: capo_gameliftstreams.types.terminate_stream_session_input.TerminateStreamSessionInput = {
@@ -1766,7 +1764,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_gameliftstreams.types.untag_resource_request.UntagResourceRequest = {
@@ -1837,7 +1835,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_gameliftstreams.types.create_application_input.CreateApplicationInput = {
@@ -1898,7 +1896,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_gameliftstreams.types.get_application_input.GetApplicationInput = {
@@ -2054,7 +2052,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_gameliftstreams.types.update_application_input.UpdateApplicationInput = {
@@ -2108,7 +2106,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_gameliftstreams.types.delete_application_input.DeleteApplicationInput = {
@@ -2160,7 +2158,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_gameliftstreams.types.list_applications_input.ListApplicationsInput = {}
@@ -2255,7 +2253,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStreamGroup")
         )
         input_: capo_gameliftstreams.types.create_stream_group_input.CreateStreamGroupInput = {
@@ -2314,7 +2312,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStreamGroup")
         )
         input_: capo_gameliftstreams.types.get_stream_group_input.GetStreamGroupInput = {
@@ -2490,7 +2488,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStreamGroup")
         )
         input_: capo_gameliftstreams.types.update_stream_group_input.UpdateStreamGroupInput = {
@@ -2544,7 +2542,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStreamGroup")
         )
         input_: capo_gameliftstreams.types.delete_stream_group_input.DeleteStreamGroupInput = {
@@ -2596,7 +2594,7 @@ class GameLiftStreamsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreamGroups")
         )
         input_: capo_gameliftstreams.types.list_stream_groups_input.ListStreamGroupsInput = {}

@@ -45,7 +45,7 @@ class LaunchTemplateVersion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateVersion:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateVersion:
     out: LaunchTemplateVersion = {}  # type: ignore[typeddict-item]
     child_launch_template_id = el.find("launchTemplateId")
     if child_launch_template_id is not None:
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateVersion:
     if child_create_time is not None:
         import capo_ec2.types.date_time
 
-        out["create_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_time
         )
     child_created_by = el.find("createdBy")
@@ -77,7 +77,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateVersion:
         import capo_ec2.types.response_launch_template_data
 
         out["launch_template_data"] = (
-            capo_ec2.types.response_launch_template_data.deserialize_ec2_query(
+            capo_ec2.types.response_launch_template_data._deserialize_ec2_query(
                 child_launch_template_data
             )
         )
@@ -85,19 +85,19 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateVersion:
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     return out
 
 
-def redact_sensitive(value: LaunchTemplateVersion) -> dict[str, Any]:
+def _redact_sensitive(value: LaunchTemplateVersion) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "launch_template_data" in value:
         import capo_ec2.types.response_launch_template_data
 
         out["launch_template_data"] = (
-            capo_ec2.types.response_launch_template_data.redact_sensitive(
+            capo_ec2.types.response_launch_template_data._redact_sensitive(
                 value["launch_template_data"]
             )
         )

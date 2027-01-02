@@ -16,13 +16,13 @@ class GetFlowTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetFlowTemplateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetFlowTemplateResponse:
     out: GetFlowTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         import capo_iotthingsgraph.types.flow_template_description
 
         out["description"] = (
-            capo_iotthingsgraph.types.flow_template_description.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.flow_template_description._deserialize_aws_json_1_1(
                 data["description"]
             )
         )

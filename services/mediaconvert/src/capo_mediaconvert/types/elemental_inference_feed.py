@@ -19,7 +19,7 @@ class ElementalInferenceFeed(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ElementalInferenceFeed:
+def _deserialize_json(data: dict) -> ElementalInferenceFeed:
     out: ElementalInferenceFeed = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ElementalInferenceFeed:
         import capo_mediaconvert.types.elemental_inference_feed_management_state
 
         out["feed_management_state"] = (
-            capo_mediaconvert.types.elemental_inference_feed_management_state.deserialize_json(
+            capo_mediaconvert.types.elemental_inference_feed_management_state._deserialize_json(
                 data["feedManagementState"]
             )
         )

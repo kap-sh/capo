@@ -18,7 +18,7 @@ class DeleteStackInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteStackInstancesOutput:
+def _deserialize_query(el: Element) -> DeleteStackInstancesOutput:
     out: DeleteStackInstancesOutput = {}  # type: ignore[typeddict-item]
     child_operation_id = el.find("OperationId")
     if child_operation_id is not None:

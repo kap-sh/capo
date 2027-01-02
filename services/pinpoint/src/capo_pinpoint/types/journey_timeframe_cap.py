@@ -16,7 +16,7 @@ class JourneyTimeframeCap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JourneyTimeframeCap) -> dict:
+def _serialize_json(value: JourneyTimeframeCap) -> dict:
     out: dict = {}
     if "cap" in value:
         out["Cap"] = value["cap"]
@@ -25,7 +25,7 @@ def serialize_json(value: JourneyTimeframeCap) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> JourneyTimeframeCap:
+def _deserialize_json(data: dict) -> JourneyTimeframeCap:
     out: JourneyTimeframeCap = {}  # type: ignore[typeddict-item]
     if data.get("Cap") is not None:
         out["cap"] = data["Cap"]

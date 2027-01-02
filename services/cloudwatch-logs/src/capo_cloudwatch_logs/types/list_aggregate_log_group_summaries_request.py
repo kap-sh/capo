@@ -46,13 +46,13 @@ class ListAggregateLogGroupSummariesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAggregateLogGroupSummariesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAggregateLogGroupSummariesRequest) -> dict:
     out: dict = {}
     if "account_identifiers" in value:
         import capo_cloudwatch_logs.types.account_ids
 
         out["accountIdentifiers"] = (
-            capo_cloudwatch_logs.types.account_ids.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.account_ids._serialize_aws_json_1_1(
                 value["account_identifiers"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: ListAggregateLogGroupSummariesRequest) -> dict
         import capo_cloudwatch_logs.types.log_group_class
 
         out["logGroupClass"] = (
-            capo_cloudwatch_logs.types.log_group_class.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_class._serialize_aws_json_1_1(
                 value["log_group_class"]
             )
         )
@@ -72,14 +72,14 @@ def serialize_aws_json_1_1(value: ListAggregateLogGroupSummariesRequest) -> dict
         import capo_cloudwatch_logs.types.data_source_filters
 
         out["dataSources"] = (
-            capo_cloudwatch_logs.types.data_source_filters.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.data_source_filters._serialize_aws_json_1_1(
                 value["data_sources"]
             )
         )
     import capo_cloudwatch_logs.types.list_aggregate_log_group_summaries_group_by
 
     out["groupBy"] = (
-        capo_cloudwatch_logs.types.list_aggregate_log_group_summaries_group_by.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.list_aggregate_log_group_summaries_group_by._serialize_aws_json_1_1(
             value["group_by"]
         )
     )

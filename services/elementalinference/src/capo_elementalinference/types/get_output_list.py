@@ -9,12 +9,12 @@ GetOutputList: TypeAlias = list["capo_elementalinference.types.get_output.GetOut
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GetOutputList:
+def _deserialize_json(data: list) -> GetOutputList:
     import capo_elementalinference.types.get_output
 
     out: GetOutputList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elementalinference.types.get_output.deserialize_json(item))
+        out.append(capo_elementalinference.types.get_output._deserialize_json(item))
     return out

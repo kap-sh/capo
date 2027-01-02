@@ -17,10 +17,10 @@ class DomainPredicate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainPredicate) -> dict:
+def _serialize_aws_json_1_1(value: DomainPredicate) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_acm.types.domain_match
 
-    out["Match"] = capo_acm.types.domain_match.serialize_aws_json_1_1(value["match"])
+    out["Match"] = capo_acm.types.domain_match._serialize_aws_json_1_1(value["match"])
     return out

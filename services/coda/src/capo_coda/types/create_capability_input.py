@@ -42,14 +42,14 @@ class CreateCapabilityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateCapabilityInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateCapabilityInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     out["Name"] = value["name"]
     import capo_coda.types.capability_type
 
-    out["Type"] = capo_coda.types.capability_type.serialize_aws_json_1_0(value["type"])
+    out["Type"] = capo_coda.types.capability_type._serialize_aws_json_1_0(value["type"])
     if "description" in value:
         out["Description"] = value["description"]
     if "default_role_name" in value:
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: CreateCapabilityInput) -> dict:
         import capo_coda.types.managed_policy_arn_list
 
         out["ManagedPolicyArns"] = (
-            capo_coda.types.managed_policy_arn_list.serialize_aws_json_1_0(
+            capo_coda.types.managed_policy_arn_list._serialize_aws_json_1_0(
                 value["managed_policy_arns"]
             )
         )
@@ -68,12 +68,12 @@ def serialize_aws_json_1_0(value: CreateCapabilityInput) -> dict:
         import capo_coda.types.capability_parameter_definition_list
 
         out["ParameterDefinitions"] = (
-            capo_coda.types.capability_parameter_definition_list.serialize_aws_json_1_0(
+            capo_coda.types.capability_parameter_definition_list._serialize_aws_json_1_0(
                 value["parameter_definitions"]
             )
         )
     if "tags" in value:
         import capo_coda.types.tag_map
 
-        out["Tags"] = capo_coda.types.tag_map.serialize_aws_json_1_0(value["tags"])
+        out["Tags"] = capo_coda.types.tag_map._serialize_aws_json_1_0(value["tags"])
     return out

@@ -16,7 +16,7 @@ class Concurrency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Concurrency:
+def _deserialize_json(data: dict) -> Concurrency:
     out: Concurrency = {}  # type: ignore[typeddict-item]
     if data.get("ReservedConcurrentExecutions") is not None:
         out["reserved_concurrent_executions"] = data["ReservedConcurrentExecutions"]

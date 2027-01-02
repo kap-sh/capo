@@ -40,13 +40,15 @@ class RecommenderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderConfig) -> dict:
+def _serialize_json(value: RecommenderConfig) -> dict:
     out: dict = {}
     if "events_config" in value:
         import capo_customer_profiles.types.events_config
 
-        out["EventsConfig"] = capo_customer_profiles.types.events_config.serialize_json(
-            value["events_config"]
+        out["EventsConfig"] = (
+            capo_customer_profiles.types.events_config._serialize_json(
+                value["events_config"]
+            )
         )
     if "training_frequency" in value:
         out["TrainingFrequency"] = value["training_frequency"]
@@ -54,7 +56,7 @@ def serialize_json(value: RecommenderConfig) -> dict:
         import capo_customer_profiles.types.inference_config
 
         out["InferenceConfig"] = (
-            capo_customer_profiles.types.inference_config.serialize_json(
+            capo_customer_profiles.types.inference_config._serialize_json(
                 value["inference_config"]
             )
         )
@@ -62,7 +64,7 @@ def serialize_json(value: RecommenderConfig) -> dict:
         import capo_customer_profiles.types.included_columns
 
         out["IncludedColumns"] = (
-            capo_customer_profiles.types.included_columns.serialize_json(
+            capo_customer_profiles.types.included_columns._serialize_json(
                 value["included_columns"]
             )
         )
@@ -70,7 +72,7 @@ def serialize_json(value: RecommenderConfig) -> dict:
         import capo_customer_profiles.types.included_columns
 
         out["ExcludedColumns"] = (
-            capo_customer_profiles.types.included_columns.serialize_json(
+            capo_customer_profiles.types.included_columns._serialize_json(
                 value["excluded_columns"]
             )
         )
@@ -78,20 +80,20 @@ def serialize_json(value: RecommenderConfig) -> dict:
         import capo_customer_profiles.types.diversity_config
 
         out["DiversityConfig"] = (
-            capo_customer_profiles.types.diversity_config.serialize_json(
+            capo_customer_profiles.types.diversity_config._serialize_json(
                 value["diversity_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecommenderConfig:
+def _deserialize_json(data: dict) -> RecommenderConfig:
     out: RecommenderConfig = {}  # type: ignore[typeddict-item]
     if data.get("EventsConfig") is not None:
         import capo_customer_profiles.types.events_config
 
         out["events_config"] = (
-            capo_customer_profiles.types.events_config.deserialize_json(
+            capo_customer_profiles.types.events_config._deserialize_json(
                 data["EventsConfig"]
             )
         )
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> RecommenderConfig:
         import capo_customer_profiles.types.inference_config
 
         out["inference_config"] = (
-            capo_customer_profiles.types.inference_config.deserialize_json(
+            capo_customer_profiles.types.inference_config._deserialize_json(
                 data["InferenceConfig"]
             )
         )
@@ -109,7 +111,7 @@ def deserialize_json(data: dict) -> RecommenderConfig:
         import capo_customer_profiles.types.included_columns
 
         out["included_columns"] = (
-            capo_customer_profiles.types.included_columns.deserialize_json(
+            capo_customer_profiles.types.included_columns._deserialize_json(
                 data["IncludedColumns"]
             )
         )
@@ -117,7 +119,7 @@ def deserialize_json(data: dict) -> RecommenderConfig:
         import capo_customer_profiles.types.included_columns
 
         out["excluded_columns"] = (
-            capo_customer_profiles.types.included_columns.deserialize_json(
+            capo_customer_profiles.types.included_columns._deserialize_json(
                 data["ExcludedColumns"]
             )
         )
@@ -125,7 +127,7 @@ def deserialize_json(data: dict) -> RecommenderConfig:
         import capo_customer_profiles.types.diversity_config
 
         out["diversity_config"] = (
-            capo_customer_profiles.types.diversity_config.deserialize_json(
+            capo_customer_profiles.types.diversity_config._deserialize_json(
                 data["DiversityConfig"]
             )
         )

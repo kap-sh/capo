@@ -25,7 +25,7 @@ class CreateAssignmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateAssignmentRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateAssignmentRequest) -> dict:
     out: dict = {}
     if "principal_id" in value:
         out["principalId"] = value["principal_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: CreateAssignmentRequest) -> dict:
         import capo_kiro_admin.types.principal_type
 
         out["principalType"] = (
-            capo_kiro_admin.types.principal_type.serialize_aws_json_1_0(
+            capo_kiro_admin.types.principal_type._serialize_aws_json_1_0(
                 value["principal_type"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: CreateAssignmentRequest) -> dict:
         import capo_kiro_admin.types.subscription_type
 
         out["subscriptionType"] = (
-            capo_kiro_admin.types.subscription_type.serialize_aws_json_1_0(
+            capo_kiro_admin.types.subscription_type._serialize_aws_json_1_0(
                 value["subscription_type"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: CreateAssignmentRequest) -> dict:
         import capo_kiro_admin.types.assignment_type
 
         out["assignmentType"] = (
-            capo_kiro_admin.types.assignment_type.serialize_aws_json_1_0(
+            capo_kiro_admin.types.assignment_type._serialize_aws_json_1_0(
                 value["assignment_type"]
             )
         )
@@ -57,28 +57,28 @@ def serialize_aws_json_1_0(value: CreateAssignmentRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAssignmentRequest) -> dict:
+def _serialize_cbor(value: CreateAssignmentRequest) -> dict:
     out: dict = {}
     if "principal_id" in value:
         out["principalId"] = value["principal_id"]
     if "principal_type" in value:
         import capo_kiro_admin.types.principal_type
 
-        out["principalType"] = capo_kiro_admin.types.principal_type.serialize_cbor(
+        out["principalType"] = capo_kiro_admin.types.principal_type._serialize_cbor(
             value["principal_type"]
         )
     if "subscription_type" in value:
         import capo_kiro_admin.types.subscription_type
 
         out["subscriptionType"] = (
-            capo_kiro_admin.types.subscription_type.serialize_cbor(
+            capo_kiro_admin.types.subscription_type._serialize_cbor(
                 value["subscription_type"]
             )
         )
     if "assignment_type" in value:
         import capo_kiro_admin.types.assignment_type
 
-        out["assignmentType"] = capo_kiro_admin.types.assignment_type.serialize_cbor(
+        out["assignmentType"] = capo_kiro_admin.types.assignment_type._serialize_cbor(
             value["assignment_type"]
         )
     return out

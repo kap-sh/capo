@@ -19,7 +19,7 @@ class ResourceDistribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceDistribution:
+def _deserialize_json(data: dict) -> ResourceDistribution:
     out: ResourceDistribution = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]

@@ -20,7 +20,7 @@ class AgentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentConfiguration:
+def _deserialize_json(data: dict) -> AgentConfiguration:
     out: AgentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("shouldProfile") is not None:
         out["should_profile"] = data["shouldProfile"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> AgentConfiguration:
         import capo_codeguruprofiler.types.agent_parameters
 
         out["agent_parameters"] = (
-            capo_codeguruprofiler.types.agent_parameters.deserialize_json(
+            capo_codeguruprofiler.types.agent_parameters._deserialize_json(
                 data["agentParameters"]
             )
         )

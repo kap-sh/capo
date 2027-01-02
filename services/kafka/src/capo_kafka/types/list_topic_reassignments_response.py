@@ -19,7 +19,7 @@ class ListTopicReassignmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTopicReassignmentsResponse:
+def _deserialize_json(data: dict) -> ListTopicReassignmentsResponse:
     out: ListTopicReassignmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListTopicReassignmentsResponse:
         import capo_kafka.types.__list_of_topic_reassignment_info
 
         out["reassignments"] = (
-            capo_kafka.types.__list_of_topic_reassignment_info.deserialize_json(
+            capo_kafka.types.__list_of_topic_reassignment_info._deserialize_json(
                 data["reassignments"]
             )
         )

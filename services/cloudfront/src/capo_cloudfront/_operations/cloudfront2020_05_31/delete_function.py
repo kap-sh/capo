@@ -50,23 +50,23 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "FunctionInUse":
-            raise capo_cloudfront.errors.function_in_use.FunctionInUse.from_xml(
+            raise capo_cloudfront.errors.function_in_use.FunctionInUse._from_xml(
                 error_el, message, response=response
             )
         case "InvalidIfMatchVersion":
-            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion.from_xml(
+            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchFunctionExists":
-            raise capo_cloudfront.errors.no_such_function_exists.NoSuchFunctionExists.from_xml(
+            raise capo_cloudfront.errors.no_such_function_exists.NoSuchFunctionExists._from_xml(
                 error_el, message, response=response
             )
         case "PreconditionFailed":
-            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed.from_xml(
+            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:

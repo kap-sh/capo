@@ -11,9 +11,9 @@ AutoScalingGroupNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoScalingGroupNameList) -> list:
+def _serialize_json(value: AutoScalingGroupNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AutoScalingGroupNameList:
+def _deserialize_json(data: list) -> AutoScalingGroupNameList:
     return [item for item in data if item is not None]

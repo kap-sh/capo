@@ -16,13 +16,13 @@ class EvaluateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluateResponse:
+def _deserialize_json(data: dict) -> EvaluateResponse:
     out: EvaluateResponse = {}  # type: ignore[typeddict-item]
     if data.get("evaluationResults") is not None:
         import capo_bedrock_agentcore.types.evaluation_results
 
         out["evaluation_results"] = (
-            capo_bedrock_agentcore.types.evaluation_results.deserialize_json(
+            capo_bedrock_agentcore.types.evaluation_results._deserialize_json(
                 data["evaluationResults"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> EvaluateResponse:
     return out
 
 
-def redact_sensitive(value: EvaluateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "evaluation_results" in value:
         import capo_bedrock_agentcore.types.evaluation_results
 
         out["evaluation_results"] = (
-            capo_bedrock_agentcore.types.evaluation_results.redact_sensitive(
+            capo_bedrock_agentcore.types.evaluation_results._redact_sensitive(
                 value["evaluation_results"]
             )
         )

@@ -116,13 +116,11 @@ class BillingGroup:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.create_billing_group_input
 
-            return (
-                capo_billingconductor.types.create_billing_group_input.redact_sensitive(
-                    input_
-                )
+            return capo_billingconductor.types.create_billing_group_input._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBillingGroup", redact_input=_redact_input),
         )
@@ -209,10 +207,8 @@ class BillingGroup:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_billing_group_input
 
-            return (
-                capo_billingconductor.types.update_billing_group_input.redact_sensitive(
-                    input_
-                )
+            return capo_billingconductor.types.update_billing_group_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -220,11 +216,11 @@ class BillingGroup:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_billing_group_output
 
-            return capo_billingconductor.types.update_billing_group_output.redact_sensitive(
+            return capo_billingconductor.types.update_billing_group_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBillingGroup",
@@ -287,7 +283,7 @@ class BillingGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBillingGroup")
         )
         input_: capo_billingconductor.types.delete_billing_group_input.DeleteBillingGroupInput = {
@@ -355,13 +351,11 @@ class BillingGroup:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_billing_groups_output
 
-            return (
-                capo_billingconductor.types.list_billing_groups_output.redact_sensitive(
-                    output
-                )
+            return capo_billingconductor.types.list_billing_groups_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBillingGroups", redact_output=_redact_output),
         )
@@ -423,7 +417,7 @@ class BillingGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateAccounts")
         )
         input_: capo_billingconductor.types.associate_accounts_input.AssociateAccountsInput = {
@@ -476,7 +470,7 @@ class BillingGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateAccounts")
         )
         input_: capo_billingconductor.types.disassociate_accounts_input.DisassociateAccountsInput = {
@@ -556,13 +550,11 @@ class AsyncBillingGroup:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.create_billing_group_input
 
-            return (
-                capo_billingconductor.types.create_billing_group_input.redact_sensitive(
-                    input_
-                )
+            return capo_billingconductor.types.create_billing_group_input._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateBillingGroup", redact_input=_redact_input),
         )
@@ -650,10 +642,8 @@ class AsyncBillingGroup:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_billing_group_input
 
-            return (
-                capo_billingconductor.types.update_billing_group_input.redact_sensitive(
-                    input_
-                )
+            return capo_billingconductor.types.update_billing_group_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -661,11 +651,11 @@ class AsyncBillingGroup:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.update_billing_group_output
 
-            return capo_billingconductor.types.update_billing_group_output.redact_sensitive(
+            return capo_billingconductor.types.update_billing_group_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBillingGroup",
@@ -729,7 +719,7 @@ class AsyncBillingGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBillingGroup")
         )
         input_: capo_billingconductor.types.delete_billing_group_input.DeleteBillingGroupInput = {
@@ -798,13 +788,11 @@ class AsyncBillingGroup:
         ) -> dict[str, Any]:
             import capo_billingconductor.types.list_billing_groups_output
 
-            return (
-                capo_billingconductor.types.list_billing_groups_output.redact_sensitive(
-                    output
-                )
+            return capo_billingconductor.types.list_billing_groups_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListBillingGroups", redact_output=_redact_output),
         )
@@ -867,7 +855,7 @@ class AsyncBillingGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateAccounts")
         )
         input_: capo_billingconductor.types.associate_accounts_input.AssociateAccountsInput = {
@@ -921,7 +909,7 @@ class AsyncBillingGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateAccounts")
         )
         input_: capo_billingconductor.types.disassociate_accounts_input.DisassociateAccountsInput = {

@@ -6,5 +6,5 @@ ResourceNotFoundExceptionReason: TypeAlias = Literal["RESOURCE_NOT_FOUND",]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ResourceNotFoundExceptionReason:
+def _deserialize_cbor(data: str) -> ResourceNotFoundExceptionReason:
     return cast(ResourceNotFoundExceptionReason, data)

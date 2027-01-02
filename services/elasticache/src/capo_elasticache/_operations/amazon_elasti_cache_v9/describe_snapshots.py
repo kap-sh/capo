@@ -38,19 +38,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CacheClusterNotFound":
-            raise capo_elasticache.errors.cache_cluster_not_found_fault.CacheClusterNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_cluster_not_found_fault.CacheClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "SnapshotNotFoundFault":
-            raise capo_elasticache.errors.snapshot_not_found_fault.SnapshotNotFoundFault.from_query(
+            raise capo_elasticache.errors.snapshot_not_found_fault.SnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("DescribeSnapshotsResult")
-    out: capo_elasticache.types.describe_snapshots_list_message.DescribeSnapshotsListMessage = capo_elasticache.types.describe_snapshots_list_message.deserialize_query(
+    out: capo_elasticache.types.describe_snapshots_list_message.DescribeSnapshotsListMessage = capo_elasticache.types.describe_snapshots_list_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("DescribeSnapshotsResult")
-    out: capo_elasticache.types.describe_snapshots_list_message.DescribeSnapshotsListMessage = capo_elasticache.types.describe_snapshots_list_message.deserialize_query(
+    out: capo_elasticache.types.describe_snapshots_list_message.DescribeSnapshotsListMessage = capo_elasticache.types.describe_snapshots_list_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -129,7 +129,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeSnapshots"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.describe_snapshots_message.serialize_query(input_, pairs, "")
+    capo_elasticache.types.describe_snapshots_message._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

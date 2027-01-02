@@ -13,7 +13,7 @@ class InvokeModelWithBidirectionalStreamResponse(TypedDict, closed=True):
     """<p>Streaming response from the model in the format specified by the <code>BidirectionalOutputPayloadPart</code> header.</p>"""
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: InvokeModelWithBidirectionalStreamResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

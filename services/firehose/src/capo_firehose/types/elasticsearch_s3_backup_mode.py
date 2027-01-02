@@ -9,9 +9,9 @@ ElasticsearchS3BackupMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ElasticsearchS3BackupMode) -> str:
+def _serialize_aws_json_1_1(value: ElasticsearchS3BackupMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ElasticsearchS3BackupMode:
+def _deserialize_aws_json_1_1(data: str) -> ElasticsearchS3BackupMode:
     return cast(ElasticsearchS3BackupMode, data)

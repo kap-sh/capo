@@ -17,7 +17,7 @@ class RankingData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RankingData:
+def _deserialize_json(data: dict) -> RankingData:
     out: RankingData = {}  # type: ignore[typeddict-item]
     if data.get("relevanceScore") is not None:
         out["relevance_score"] = float(data["relevanceScore"])

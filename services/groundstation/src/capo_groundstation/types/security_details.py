@@ -22,17 +22,17 @@ class SecurityDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityDetails) -> dict:
+def _serialize_json(value: SecurityDetails) -> dict:
     out: dict = {}
     import capo_groundstation.types.subnet_list
 
-    out["subnetIds"] = capo_groundstation.types.subnet_list.serialize_json(
+    out["subnetIds"] = capo_groundstation.types.subnet_list._serialize_json(
         value["subnet_ids"]
     )
     import capo_groundstation.types.security_group_id_list
 
     out["securityGroupIds"] = (
-        capo_groundstation.types.security_group_id_list.serialize_json(
+        capo_groundstation.types.security_group_id_list._serialize_json(
             value["security_group_ids"]
         )
     )
@@ -40,12 +40,12 @@ def serialize_json(value: SecurityDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SecurityDetails:
+def _deserialize_json(data: dict) -> SecurityDetails:
     out: SecurityDetails = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:
         import capo_groundstation.types.subnet_list
 
-        out["subnet_ids"] = capo_groundstation.types.subnet_list.deserialize_json(
+        out["subnet_ids"] = capo_groundstation.types.subnet_list._deserialize_json(
             data["subnetIds"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> SecurityDetails:
         import capo_groundstation.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_groundstation.types.security_group_id_list.deserialize_json(
+            capo_groundstation.types.security_group_id_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )

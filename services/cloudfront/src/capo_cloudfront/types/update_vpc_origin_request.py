@@ -23,10 +23,10 @@ class UpdateVpcOriginRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: UpdateVpcOriginRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: UpdateVpcOriginRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.vpc_origin_endpoint_config
 
-    capo_cloudfront.types.vpc_origin_endpoint_config.serialize_xml(
+    capo_cloudfront.types.vpc_origin_endpoint_config._serialize_xml(
         value["vpc_origin_endpoint_config"], el, "VpcOriginEndpointConfig"
     )

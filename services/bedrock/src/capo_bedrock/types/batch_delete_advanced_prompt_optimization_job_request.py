@@ -14,12 +14,12 @@ class BatchDeleteAdvancedPromptOptimizationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteAdvancedPromptOptimizationJobRequest) -> dict:
+def _serialize_json(value: BatchDeleteAdvancedPromptOptimizationJobRequest) -> dict:
     out: dict = {}
     import capo_bedrock.types.advanced_prompt_optimization_job_identifiers
 
     out["jobIdentifiers"] = (
-        capo_bedrock.types.advanced_prompt_optimization_job_identifiers.serialize_json(
+        capo_bedrock.types.advanced_prompt_optimization_job_identifiers._serialize_json(
             value["job_identifiers"]
         )
     )

@@ -22,16 +22,16 @@ class CreateEncoderConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEncoderConfigurationRequest) -> dict:
+def _serialize_json(value: CreateEncoderConfigurationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "video" in value:
         import capo_ivs_realtime.types.video
 
-        out["video"] = capo_ivs_realtime.types.video.serialize_json(value["video"])
+        out["video"] = capo_ivs_realtime.types.video._serialize_json(value["video"])
     if "tags" in value:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._serialize_json(value["tags"])
     return out

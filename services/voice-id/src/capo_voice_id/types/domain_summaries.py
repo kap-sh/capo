@@ -9,18 +9,20 @@ DomainSummaries: TypeAlias = list["capo_voice_id.types.domain_summary.DomainSumm
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DomainSummaries:
+def _deserialize_aws_json_1_0(data: list) -> DomainSummaries:
     import capo_voice_id.types.domain_summary
 
     out: DomainSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_voice_id.types.domain_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_voice_id.types.domain_summary._deserialize_aws_json_1_0(item))
     return out
 
 
-def redact_sensitive(value: DomainSummaries) -> list[Any]:
+def _redact_sensitive(value: DomainSummaries) -> list[Any]:
     import capo_voice_id.types.domain_summary
 
-    return [capo_voice_id.types.domain_summary.redact_sensitive(item) for item in value]
+    return [
+        capo_voice_id.types.domain_summary._redact_sensitive(item) for item in value
+    ]

@@ -22,18 +22,18 @@ class ManagedAgent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ManagedAgent:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedAgent:
     out: ManagedAgent = {}  # type: ignore[typeddict-item]
     if data.get("lastStartedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["last_started_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["last_started_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["lastStartedAt"]
         )
     if data.get("name") is not None:
         import capo_ecs.types.managed_agent_name
 
-        out["name"] = capo_ecs.types.managed_agent_name.deserialize_aws_json_1_1(
+        out["name"] = capo_ecs.types.managed_agent_name._deserialize_aws_json_1_1(
             data["name"]
         )
     if data.get("reason") is not None:

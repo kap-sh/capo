@@ -176,12 +176,12 @@ class HeadObjectOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> HeadObjectOutput:
+def _deserialize_xml(el: Element) -> HeadObjectOutput:
     out: HeadObjectOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
-def redact_sensitive(value: HeadObjectOutput) -> dict[str, Any]:
+def _redact_sensitive(value: HeadObjectOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ssekms_key_id" in value:
         out["ssekms_key_id"] = "*** Sensitive Data Redacted ***"

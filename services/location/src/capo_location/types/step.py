@@ -23,12 +23,12 @@ class Step(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Step:
+def _deserialize_json(data: dict) -> Step:
     out: Step = {}  # type: ignore[typeddict-item]
     if data.get("StartPosition") is not None:
         import capo_location.types.position
 
-        out["start_position"] = capo_location.types.position.deserialize_json(
+        out["start_position"] = capo_location.types.position._deserialize_json(
             data["StartPosition"]
         )
     else:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> Step:
     if data.get("EndPosition") is not None:
         import capo_location.types.position
 
-        out["end_position"] = capo_location.types.position.deserialize_json(
+        out["end_position"] = capo_location.types.position._deserialize_json(
             data["EndPosition"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> Step:
     return out
 
 
-def redact_sensitive(value: Step) -> dict[str, Any]:
+def _redact_sensitive(value: Step) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "start_position" in value:
         out["start_position"] = "*** Sensitive Data Redacted ***"

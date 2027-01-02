@@ -17,7 +17,7 @@ class DeletePendingAggregationRequestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletePendingAggregationRequestRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeletePendingAggregationRequestRequest) -> dict:
     out: dict = {}
     out["RequesterAccountId"] = value["requester_account_id"]
     out["RequesterAwsRegion"] = value["requester_aws_region"]

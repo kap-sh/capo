@@ -6,9 +6,9 @@ TargetVisualOptions: TypeAlias = Literal["ALL_VISUALS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetVisualOptions) -> str:
+def _serialize_json(value: TargetVisualOptions) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TargetVisualOptions:
+def _deserialize_json(data: str) -> TargetVisualOptions:
     return cast(TargetVisualOptions, data)

@@ -16,14 +16,14 @@ class ActivityMetrics(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ActivityMetrics, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ActivityMetrics, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "IsEnabled").text = (
         "true" if value.get("is_enabled", False) else "false"
     )
 
 
-def deserialize_xml(el: Element) -> ActivityMetrics:
+def _deserialize_xml(el: Element) -> ActivityMetrics:
     out: ActivityMetrics = {}  # type: ignore[typeddict-item]
     child_is_enabled = el.find("IsEnabled")
     if child_is_enabled is not None:

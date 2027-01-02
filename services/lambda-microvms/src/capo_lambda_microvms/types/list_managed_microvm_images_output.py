@@ -17,7 +17,7 @@ class ListManagedMicrovmImagesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedMicrovmImagesOutput:
+def _deserialize_json(data: dict) -> ListManagedMicrovmImagesOutput:
     out: ListManagedMicrovmImagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListManagedMicrovmImagesOutput:
         import capo_lambda_microvms.types.managed_microvm_image_summary_list
 
         out["items"] = (
-            capo_lambda_microvms.types.managed_microvm_image_summary_list.deserialize_json(
+            capo_lambda_microvms.types.managed_microvm_image_summary_list._deserialize_json(
                 data["items"]
             )
         )

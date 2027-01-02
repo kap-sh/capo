@@ -28,7 +28,7 @@ class AuditSuppression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuditSuppression:
+def _deserialize_json(data: dict) -> AuditSuppression:
     out: AuditSuppression = {}  # type: ignore[typeddict-item]
     if data.get("checkName") is not None:
         out["check_name"] = data["checkName"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> AuditSuppression:
         import capo_iot.types.resource_identifier
 
         out["resource_identifier"] = (
-            capo_iot.types.resource_identifier.deserialize_json(
+            capo_iot.types.resource_identifier._deserialize_json(
                 data["resourceIdentifier"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AuditSuppression:
     if data.get("expirationDate") is not None:
         import capo_iot.types.timestamp
 
-        out["expiration_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["expiration_date"] = capo_iot.types.timestamp._deserialize_json(
             data["expirationDate"]
         )
     if data.get("suppressIndefinitely") is not None:

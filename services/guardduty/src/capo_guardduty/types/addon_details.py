@@ -16,7 +16,7 @@ class AddonDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddonDetails:
+def _deserialize_json(data: dict) -> AddonDetails:
     out: AddonDetails = {}  # type: ignore[typeddict-item]
     if data.get("addonVersion") is not None:
         out["addon_version"] = data["addonVersion"]

@@ -30,7 +30,7 @@ AreaOfInterestGeometry: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AreaOfInterestGeometry) -> dict:
+def _serialize_json(value: AreaOfInterestGeometry) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AreaOfInterestGeometry: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: AreaOfInterestGeometry) -> dict:
         import capo_sagemaker_geospatial.types.polygon_geometry_input
 
         return {
-            "PolygonGeometry": capo_sagemaker_geospatial.types.polygon_geometry_input.serialize_json(
+            "PolygonGeometry": capo_sagemaker_geospatial.types.polygon_geometry_input._serialize_json(
                 value["PolygonGeometry"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: AreaOfInterestGeometry) -> dict:
         import capo_sagemaker_geospatial.types.multi_polygon_geometry_input
 
         return {
-            "MultiPolygonGeometry": capo_sagemaker_geospatial.types.multi_polygon_geometry_input.serialize_json(
+            "MultiPolygonGeometry": capo_sagemaker_geospatial.types.multi_polygon_geometry_input._serialize_json(
                 value["MultiPolygonGeometry"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: AreaOfInterestGeometry) -> dict:
         raise SerializationError("AreaOfInterestGeometry: no variant present")
 
 
-def deserialize_json(data: dict) -> AreaOfInterestGeometry:
+def _deserialize_json(data: dict) -> AreaOfInterestGeometry:
     if data.get("PolygonGeometry") is not None:
         import capo_sagemaker_geospatial.types.polygon_geometry_input
 
         return {
-            "PolygonGeometry": capo_sagemaker_geospatial.types.polygon_geometry_input.deserialize_json(
+            "PolygonGeometry": capo_sagemaker_geospatial.types.polygon_geometry_input._deserialize_json(
                 data["PolygonGeometry"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> AreaOfInterestGeometry:
         import capo_sagemaker_geospatial.types.multi_polygon_geometry_input
 
         return {
-            "MultiPolygonGeometry": capo_sagemaker_geospatial.types.multi_polygon_geometry_input.deserialize_json(
+            "MultiPolygonGeometry": capo_sagemaker_geospatial.types.multi_polygon_geometry_input._deserialize_json(
                 data["MultiPolygonGeometry"]
             )
         }
@@ -81,13 +81,13 @@ def deserialize_json(data: dict) -> AreaOfInterestGeometry:
         raise DeserializationError("AreaOfInterestGeometry: no recognized variant key")
 
 
-def redact_sensitive(value: AreaOfInterestGeometry) -> dict[str, Any]:
+def _redact_sensitive(value: AreaOfInterestGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "PolygonGeometry" in value:
         import capo_sagemaker_geospatial.types.polygon_geometry_input
 
         out["PolygonGeometry"] = (
-            capo_sagemaker_geospatial.types.polygon_geometry_input.redact_sensitive(
+            capo_sagemaker_geospatial.types.polygon_geometry_input._redact_sensitive(
                 value["PolygonGeometry"]
             )
         )
@@ -95,7 +95,7 @@ def redact_sensitive(value: AreaOfInterestGeometry) -> dict[str, Any]:
         import capo_sagemaker_geospatial.types.multi_polygon_geometry_input
 
         out["MultiPolygonGeometry"] = (
-            capo_sagemaker_geospatial.types.multi_polygon_geometry_input.redact_sensitive(
+            capo_sagemaker_geospatial.types.multi_polygon_geometry_input._redact_sensitive(
                 value["MultiPolygonGeometry"]
             )
         )

@@ -14,23 +14,23 @@ class DeploymentController(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentController) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentController) -> dict:
     out: dict = {}
     import capo_ecs.types.deployment_controller_type
 
-    out["type"] = capo_ecs.types.deployment_controller_type.serialize_aws_json_1_1(
+    out["type"] = capo_ecs.types.deployment_controller_type._serialize_aws_json_1_1(
         value["type"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentController:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentController:
     out: DeploymentController = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_ecs.types.deployment_controller_type
 
         out["type"] = (
-            capo_ecs.types.deployment_controller_type.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_controller_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )

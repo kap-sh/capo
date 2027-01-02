@@ -17,9 +17,9 @@ class BatchGetDevicePositionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetDevicePositionRequest) -> dict:
+def _serialize_json(value: BatchGetDevicePositionRequest) -> dict:
     out: dict = {}
     import capo_location.types.id_list
 
-    out["DeviceIds"] = capo_location.types.id_list.serialize_json(value["device_ids"])
+    out["DeviceIds"] = capo_location.types.id_list._serialize_json(value["device_ids"])
     return out

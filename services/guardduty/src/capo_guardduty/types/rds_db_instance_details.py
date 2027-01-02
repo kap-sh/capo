@@ -27,7 +27,7 @@ class RdsDbInstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RdsDbInstanceDetails:
+def _deserialize_json(data: dict) -> RdsDbInstanceDetails:
     out: RdsDbInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("dbInstanceIdentifier") is not None:
         out["db_instance_identifier"] = data["dbInstanceIdentifier"]
@@ -44,5 +44,5 @@ def deserialize_json(data: dict) -> RdsDbInstanceDetails:
     if data.get("tags") is not None:
         import capo_guardduty.types.tags
 
-        out["tags"] = capo_guardduty.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tags._deserialize_json(data["tags"])
     return out

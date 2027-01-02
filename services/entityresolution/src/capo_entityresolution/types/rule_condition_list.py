@@ -11,21 +11,21 @@ RuleConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleConditionList) -> list:
+def _serialize_json(value: RuleConditionList) -> list:
     import capo_entityresolution.types.rule_condition
 
     out: list = []
     for item in value:
-        out.append(capo_entityresolution.types.rule_condition.serialize_json(item))
+        out.append(capo_entityresolution.types.rule_condition._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RuleConditionList:
+def _deserialize_json(data: list) -> RuleConditionList:
     import capo_entityresolution.types.rule_condition
 
     out: RuleConditionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_entityresolution.types.rule_condition.deserialize_json(item))
+        out.append(capo_entityresolution.types.rule_condition._deserialize_json(item))
     return out

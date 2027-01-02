@@ -17,12 +17,12 @@ class DissociateEntityFromThingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DissociateEntityFromThingRequest) -> dict:
+def _serialize_aws_json_1_1(value: DissociateEntityFromThingRequest) -> dict:
     out: dict = {}
     out["thingName"] = value["thing_name"]
     import capo_iotthingsgraph.types.entity_type
 
-    out["entityType"] = capo_iotthingsgraph.types.entity_type.serialize_aws_json_1_1(
+    out["entityType"] = capo_iotthingsgraph.types.entity_type._serialize_aws_json_1_1(
         value["entity_type"]
     )
     return out

@@ -14,11 +14,11 @@ class PutAgentPreferencesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAgentPreferencesRequest) -> dict:
+def _serialize_json(value: PutAgentPreferencesRequest) -> dict:
     out: dict = {}
     import capo_wellarchitected.types.preference_updates
 
-    out["preferences"] = capo_wellarchitected.types.preference_updates.serialize_json(
+    out["preferences"] = capo_wellarchitected.types.preference_updates._serialize_json(
         value["preferences"]
     )
     return out

@@ -8,6 +8,6 @@ class UpdateReplicationSetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateReplicationSetOutput:
+def _deserialize_json(data: dict) -> UpdateReplicationSetOutput:
     out: UpdateReplicationSetOutput = {}  # type: ignore[typeddict-item]
     return out

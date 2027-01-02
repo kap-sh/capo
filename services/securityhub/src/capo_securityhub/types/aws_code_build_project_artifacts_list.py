@@ -11,20 +11,20 @@ AwsCodeBuildProjectArtifactsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCodeBuildProjectArtifactsList) -> list:
+def _serialize_json(value: AwsCodeBuildProjectArtifactsList) -> list:
     import capo_securityhub.types.aws_code_build_project_artifacts_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_code_build_project_artifacts_details.serialize_json(
+            capo_securityhub.types.aws_code_build_project_artifacts_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsCodeBuildProjectArtifactsList:
+def _deserialize_json(data: list) -> AwsCodeBuildProjectArtifactsList:
     import capo_securityhub.types.aws_code_build_project_artifacts_details
 
     out: AwsCodeBuildProjectArtifactsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsCodeBuildProjectArtifactsList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_code_build_project_artifacts_details.deserialize_json(
+            capo_securityhub.types.aws_code_build_project_artifacts_details._deserialize_json(
                 item
             )
         )

@@ -32,7 +32,9 @@ class GetScalingConfigurationRecommendationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetScalingConfigurationRecommendationRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: GetScalingConfigurationRecommendationRequest,
+) -> dict:
     out: dict = {}
     if "inference_recommendations_job_name" in value:
         out["InferenceRecommendationsJobName"] = value[
@@ -48,7 +50,7 @@ def serialize_aws_json_1_1(value: GetScalingConfigurationRecommendationRequest) 
         import capo_sagemaker.types.scaling_policy_objective
 
         out["ScalingPolicyObjective"] = (
-            capo_sagemaker.types.scaling_policy_objective.serialize_aws_json_1_1(
+            capo_sagemaker.types.scaling_policy_objective._serialize_aws_json_1_1(
                 value["scaling_policy_objective"]
             )
         )

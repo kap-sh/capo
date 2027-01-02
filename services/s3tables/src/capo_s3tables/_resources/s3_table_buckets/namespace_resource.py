@@ -76,7 +76,7 @@ class NamespaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateNamespace")
         )
         input_: capo_s3tables.types.create_namespace_request.CreateNamespaceRequest = {
@@ -127,7 +127,7 @@ class NamespaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNamespace")
         )
         input_: capo_s3tables.types.delete_namespace_request.DeleteNamespaceRequest = {
@@ -181,7 +181,7 @@ class NamespaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNamespace")
         )
         input_: capo_s3tables.types.get_namespace_request.GetNamespaceRequest = {
@@ -241,7 +241,7 @@ class NamespaceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNamespaces")
         )
         input_: capo_s3tables.types.list_namespaces_request.ListNamespacesRequest = {
@@ -305,7 +305,7 @@ class AsyncNamespaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateNamespace")
         )
         input_: capo_s3tables.types.create_namespace_request.CreateNamespaceRequest = {
@@ -357,7 +357,7 @@ class AsyncNamespaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNamespace")
         )
         input_: capo_s3tables.types.delete_namespace_request.DeleteNamespaceRequest = {
@@ -412,7 +412,7 @@ class AsyncNamespaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetNamespace")
         )
         input_: capo_s3tables.types.get_namespace_request.GetNamespaceRequest = {
@@ -473,7 +473,7 @@ class AsyncNamespaceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNamespaces")
         )
         input_: capo_s3tables.types.list_namespaces_request.ListNamespacesRequest = {

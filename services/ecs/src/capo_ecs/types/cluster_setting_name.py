@@ -6,9 +6,9 @@ ClusterSettingName: TypeAlias = Literal["containerInsights",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterSettingName) -> str:
+def _serialize_aws_json_1_1(value: ClusterSettingName) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ClusterSettingName:
+def _deserialize_aws_json_1_1(data: str) -> ClusterSettingName:
     return cast(ClusterSettingName, data)

@@ -44,7 +44,7 @@ class InputUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputUpdate) -> dict:
+def _serialize_aws_json_1_1(value: InputUpdate) -> dict:
     out: dict = {}
     out["InputId"] = value["input_id"]
     if "name_prefix_update" in value:
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: InputUpdate) -> dict:
         import capo_kinesis_analytics.types.input_processing_configuration_update
 
         out["InputProcessingConfigurationUpdate"] = (
-            capo_kinesis_analytics.types.input_processing_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_processing_configuration_update._serialize_aws_json_1_1(
                 value["input_processing_configuration_update"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: InputUpdate) -> dict:
         import capo_kinesis_analytics.types.kinesis_streams_input_update
 
         out["KinesisStreamsInputUpdate"] = (
-            capo_kinesis_analytics.types.kinesis_streams_input_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.kinesis_streams_input_update._serialize_aws_json_1_1(
                 value["kinesis_streams_input_update"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: InputUpdate) -> dict:
         import capo_kinesis_analytics.types.kinesis_firehose_input_update
 
         out["KinesisFirehoseInputUpdate"] = (
-            capo_kinesis_analytics.types.kinesis_firehose_input_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.kinesis_firehose_input_update._serialize_aws_json_1_1(
                 value["kinesis_firehose_input_update"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: InputUpdate) -> dict:
         import capo_kinesis_analytics.types.input_schema_update
 
         out["InputSchemaUpdate"] = (
-            capo_kinesis_analytics.types.input_schema_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_schema_update._serialize_aws_json_1_1(
                 value["input_schema_update"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: InputUpdate) -> dict:
         import capo_kinesis_analytics.types.input_parallelism_update
 
         out["InputParallelismUpdate"] = (
-            capo_kinesis_analytics.types.input_parallelism_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_parallelism_update._serialize_aws_json_1_1(
                 value["input_parallelism_update"]
             )
         )

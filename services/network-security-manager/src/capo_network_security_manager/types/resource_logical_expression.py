@@ -52,7 +52,7 @@ ResourceLogicalExpression: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceLogicalExpression) -> dict:
+def _serialize_json(value: ResourceLogicalExpression) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ResourceLogicalExpression: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -61,7 +61,7 @@ def serialize_json(value: ResourceLogicalExpression) -> dict:
         import capo_network_security_manager.types.resource_criteria
 
         return {
-            "criteria": capo_network_security_manager.types.resource_criteria.serialize_json(
+            "criteria": capo_network_security_manager.types.resource_criteria._serialize_json(
                 value["criteria"]
             )
         }
@@ -69,7 +69,7 @@ def serialize_json(value: ResourceLogicalExpression) -> dict:
         import capo_network_security_manager.types.resource_logical_expression_list
 
         return {
-            "and": capo_network_security_manager.types.resource_logical_expression_list.serialize_json(
+            "and": capo_network_security_manager.types.resource_logical_expression_list._serialize_json(
                 value["and"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: ResourceLogicalExpression) -> dict:
         import capo_network_security_manager.types.resource_logical_expression_list
 
         return {
-            "or": capo_network_security_manager.types.resource_logical_expression_list.serialize_json(
+            "or": capo_network_security_manager.types.resource_logical_expression_list._serialize_json(
                 value["or"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_json(value: ResourceLogicalExpression) -> dict:
         import capo_network_security_manager.types.resource_logical_expression
 
         return {
-            "not": capo_network_security_manager.types.resource_logical_expression.serialize_json(
+            "not": capo_network_security_manager.types.resource_logical_expression._serialize_json(
                 value["not"]
             )
         }
@@ -93,12 +93,12 @@ def serialize_json(value: ResourceLogicalExpression) -> dict:
         raise SerializationError("ResourceLogicalExpression: no variant present")
 
 
-def deserialize_json(data: dict) -> ResourceLogicalExpression:
+def _deserialize_json(data: dict) -> ResourceLogicalExpression:
     if data.get("criteria") is not None:
         import capo_network_security_manager.types.resource_criteria
 
         return {
-            "criteria": capo_network_security_manager.types.resource_criteria.deserialize_json(
+            "criteria": capo_network_security_manager.types.resource_criteria._deserialize_json(
                 data["criteria"]
             )
         }
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> ResourceLogicalExpression:
         import capo_network_security_manager.types.resource_logical_expression_list
 
         return {
-            "and": capo_network_security_manager.types.resource_logical_expression_list.deserialize_json(
+            "and": capo_network_security_manager.types.resource_logical_expression_list._deserialize_json(
                 data["and"]
             )
         }
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> ResourceLogicalExpression:
         import capo_network_security_manager.types.resource_logical_expression_list
 
         return {
-            "or": capo_network_security_manager.types.resource_logical_expression_list.deserialize_json(
+            "or": capo_network_security_manager.types.resource_logical_expression_list._deserialize_json(
                 data["or"]
             )
         }
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> ResourceLogicalExpression:
         import capo_network_security_manager.types.resource_logical_expression
 
         return {
-            "not": capo_network_security_manager.types.resource_logical_expression.deserialize_json(
+            "not": capo_network_security_manager.types.resource_logical_expression._deserialize_json(
                 data["not"]
             )
         }

@@ -33,7 +33,7 @@ class DataIntegrationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataIntegrationEvent:
+def _deserialize_json(data: dict) -> DataIntegrationEvent:
     out: DataIntegrationEvent = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> DataIntegrationEvent:
         import capo_supplychain.types.data_integration_event_type
 
         out["event_type"] = (
-            capo_supplychain.types.data_integration_event_type.deserialize_json(
+            capo_supplychain.types.data_integration_event_type._deserialize_json(
                 data["eventType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> DataIntegrationEvent:
         import capo_supplychain.types._prelude.timestamp
 
         out["event_timestamp"] = (
-            capo_supplychain.types._prelude.timestamp.deserialize_json(
+            capo_supplychain.types._prelude.timestamp._deserialize_json(
                 data["eventTimestamp"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DataIntegrationEvent:
         import capo_supplychain.types.data_integration_event_dataset_target_details
 
         out["dataset_target_details"] = (
-            capo_supplychain.types.data_integration_event_dataset_target_details.deserialize_json(
+            capo_supplychain.types.data_integration_event_dataset_target_details._deserialize_json(
                 data["datasetTargetDetails"]
             )
         )

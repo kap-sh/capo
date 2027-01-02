@@ -178,7 +178,7 @@ class DescribeModelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
     out: DescribeModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
@@ -194,7 +194,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.labels_input_configuration
 
         out["labels_input_configuration"] = (
-            capo_lookoutequipment.types.labels_input_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.labels_input_configuration._deserialize_aws_json_1_0(
                 data["LabelsInputConfiguration"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["training_data_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["TrainingDataStartTime"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["training_data_end_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["TrainingDataEndTime"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["evaluation_data_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["EvaluationDataStartTime"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["evaluation_data_end_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["EvaluationDataEndTime"]
             )
         )
@@ -236,7 +236,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.data_pre_processing_configuration
 
         out["data_pre_processing_configuration"] = (
-            capo_lookoutequipment.types.data_pre_processing_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.data_pre_processing_configuration._deserialize_aws_json_1_0(
                 data["DataPreProcessingConfiguration"]
             )
         )
@@ -244,7 +244,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.model_status
 
         out["status"] = (
-            capo_lookoutequipment.types.model_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -252,7 +252,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["training_execution_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["TrainingExecutionStartTime"]
             )
         )
@@ -260,7 +260,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["training_execution_end_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["TrainingExecutionEndTime"]
             )
         )
@@ -272,7 +272,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["last_updated_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["LastUpdatedTime"]
             )
         )
@@ -280,7 +280,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["created_at"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -294,7 +294,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["import_job_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["ImportJobStartTime"]
             )
         )
@@ -302,7 +302,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["import_job_end_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["ImportJobEndTime"]
             )
         )
@@ -314,7 +314,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["model_version_activated_at"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["ModelVersionActivatedAt"]
             )
         )
@@ -326,7 +326,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["previous_model_version_activated_at"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["PreviousModelVersionActivatedAt"]
             )
         )
@@ -340,7 +340,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.model_version_status
 
         out["latest_scheduled_retraining_status"] = (
-            capo_lookoutequipment.types.model_version_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_version_status._deserialize_aws_json_1_0(
                 data["LatestScheduledRetrainingStatus"]
             )
         )
@@ -352,7 +352,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["latest_scheduled_retraining_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["LatestScheduledRetrainingStartTime"]
             )
         )
@@ -364,7 +364,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["next_scheduled_retraining_start_date"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["NextScheduledRetrainingStartDate"]
             )
         )
@@ -372,7 +372,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["accumulated_inference_data_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["AccumulatedInferenceDataStartTime"]
             )
         )
@@ -380,7 +380,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["accumulated_inference_data_end_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["AccumulatedInferenceDataEndTime"]
             )
         )
@@ -388,7 +388,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.retraining_scheduler_status
 
         out["retraining_scheduler_status"] = (
-            capo_lookoutequipment.types.retraining_scheduler_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.retraining_scheduler_status._deserialize_aws_json_1_0(
                 data["RetrainingSchedulerStatus"]
             )
         )
@@ -396,7 +396,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.model_diagnostics_output_configuration
 
         out["model_diagnostics_output_configuration"] = (
-            capo_lookoutequipment.types.model_diagnostics_output_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_diagnostics_output_configuration._deserialize_aws_json_1_0(
                 data["ModelDiagnosticsOutputConfiguration"]
             )
         )
@@ -404,7 +404,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeModelResponse:
         import capo_lookoutequipment.types.model_quality
 
         out["model_quality"] = (
-            capo_lookoutequipment.types.model_quality.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_quality._deserialize_aws_json_1_0(
                 data["ModelQuality"]
             )
         )

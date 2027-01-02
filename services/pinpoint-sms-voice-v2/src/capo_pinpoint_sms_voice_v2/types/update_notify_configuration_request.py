@@ -36,7 +36,7 @@ class UpdateNotifyConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateNotifyConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateNotifyConfigurationRequest) -> dict:
     out: dict = {}
     out["NotifyConfigurationId"] = value["notify_configuration_id"]
     if "default_template_id" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: UpdateNotifyConfigurationRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.iso_country_code_list
 
         out["EnabledCountries"] = (
-            capo_pinpoint_sms_voice_v2.types.iso_country_code_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.iso_country_code_list._serialize_aws_json_1_0(
                 value["enabled_countries"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: UpdateNotifyConfigurationRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list
 
         out["EnabledChannels"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list._serialize_aws_json_1_0(
                 value["enabled_channels"]
             )
         )

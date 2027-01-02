@@ -21,11 +21,11 @@ class StartPartnerAvailabilitySearchRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartPartnerAvailabilitySearchRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartPartnerAvailabilitySearchRequest) -> dict:
     out: dict = {}
     import capo_interconnect.types.address
 
-    out["address"] = capo_interconnect.types.address.serialize_aws_json_1_0(
+    out["address"] = capo_interconnect.types.address._serialize_aws_json_1_0(
         value["address"]
     )
     if "bandwidth" in value:
@@ -36,11 +36,11 @@ def serialize_aws_json_1_0(value: StartPartnerAvailabilitySearchRequest) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartPartnerAvailabilitySearchRequest) -> dict:
+def _serialize_cbor(value: StartPartnerAvailabilitySearchRequest) -> dict:
     out: dict = {}
     import capo_interconnect.types.address
 
-    out["address"] = capo_interconnect.types.address.serialize_cbor(value["address"])
+    out["address"] = capo_interconnect.types.address._serialize_cbor(value["address"])
     if "bandwidth" in value:
         out["bandwidth"] = value["bandwidth"]
     if "client_token" in value:
@@ -48,7 +48,7 @@ def serialize_cbor(value: StartPartnerAvailabilitySearchRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartPartnerAvailabilitySearchRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartPartnerAvailabilitySearchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "address" in value:
         out["address"] = "*** Sensitive Data Redacted ***"

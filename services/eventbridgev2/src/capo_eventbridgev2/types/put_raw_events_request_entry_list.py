@@ -11,21 +11,21 @@ PutRawEventsRequestEntryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutRawEventsRequestEntryList) -> list:
+def _serialize_cbor(value: PutRawEventsRequestEntryList) -> list:
     import capo_eventbridgev2.types.put_raw_events_request_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_eventbridgev2.types.put_raw_events_request_entry.serialize_cbor(item)
+            capo_eventbridgev2.types.put_raw_events_request_entry._serialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: PutRawEventsRequestEntryList) -> list[Any]:
+def _redact_sensitive(value: PutRawEventsRequestEntryList) -> list[Any]:
     import capo_eventbridgev2.types.put_raw_events_request_entry
 
     return [
-        capo_eventbridgev2.types.put_raw_events_request_entry.redact_sensitive(item)
+        capo_eventbridgev2.types.put_raw_events_request_entry._redact_sensitive(item)
         for item in value
     ]

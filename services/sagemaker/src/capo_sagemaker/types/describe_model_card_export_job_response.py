@@ -49,7 +49,7 @@ class DescribeModelCardExportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeModelCardExportJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeModelCardExportJobResponse:
     out: DescribeModelCardExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelCardExportJobName") is not None:
         out["model_card_export_job_name"] = data["ModelCardExportJobName"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelCardExportJobResponse:
         import capo_sagemaker.types.model_card_export_job_status
 
         out["status"] = (
-            capo_sagemaker.types.model_card_export_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_export_job_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -71,21 +71,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelCardExportJobResponse:
         import capo_sagemaker.types.model_card_export_output_config
 
         out["output_config"] = (
-            capo_sagemaker.types.model_card_export_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_export_output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["created_at"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("LastModifiedAt") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_at"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedAt"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelCardExportJobResponse:
         import capo_sagemaker.types.model_card_export_artifacts
 
         out["export_artifacts"] = (
-            capo_sagemaker.types.model_card_export_artifacts.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_export_artifacts._deserialize_aws_json_1_1(
                 data["ExportArtifacts"]
             )
         )

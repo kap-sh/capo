@@ -10,5 +10,5 @@ InsightsRefreshStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InsightsRefreshStatus:
+def _deserialize_json(data: str) -> InsightsRefreshStatus:
     return cast(InsightsRefreshStatus, data)

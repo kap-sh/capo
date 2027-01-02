@@ -17,9 +17,9 @@ class BatchDeleteReadSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteReadSetRequest) -> dict:
+def _serialize_json(value: BatchDeleteReadSetRequest) -> dict:
     out: dict = {}
     import capo_omics.types.read_set_id_list
 
-    out["ids"] = capo_omics.types.read_set_id_list.serialize_json(value["ids"])
+    out["ids"] = capo_omics.types.read_set_id_list._serialize_json(value["ids"])
     return out

@@ -17,6 +17,6 @@ class DeleteProvisioningTemplateVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProvisioningTemplateVersionRequest) -> dict:
+def _serialize_json(value: DeleteProvisioningTemplateVersionRequest) -> dict:
     out: dict = {}
     return out

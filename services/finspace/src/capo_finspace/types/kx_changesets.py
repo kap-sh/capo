@@ -11,12 +11,12 @@ KxChangesets: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> KxChangesets:
+def _deserialize_json(data: list) -> KxChangesets:
     import capo_finspace.types.kx_changeset_list_entry
 
     out: KxChangesets = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_finspace.types.kx_changeset_list_entry.deserialize_json(item))
+        out.append(capo_finspace.types.kx_changeset_list_entry._deserialize_json(item))
     return out

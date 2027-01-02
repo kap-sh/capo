@@ -104,7 +104,7 @@ class QuantumTaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateQuantumTask")
         )
         input_: capo_braket.types.create_quantum_task_request.CreateQuantumTaskRequest = {
@@ -174,7 +174,7 @@ class QuantumTaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetQuantumTask")
         )
         input_: capo_braket.types.get_quantum_task_request.GetQuantumTaskRequest = {
@@ -228,7 +228,7 @@ class QuantumTaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelQuantumTask")
         )
         input_: capo_braket.types.cancel_quantum_task_request.CancelQuantumTaskRequest = {
@@ -283,7 +283,7 @@ class QuantumTaskResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SearchQuantumTasks")
         )
         input_: capo_braket.types.search_quantum_tasks_request.SearchQuantumTasksRequest = {
@@ -366,7 +366,7 @@ class AsyncQuantumTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateQuantumTask")
         )
         input_: capo_braket.types.create_quantum_task_request.CreateQuantumTaskRequest = {
@@ -437,7 +437,7 @@ class AsyncQuantumTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetQuantumTask")
         )
         input_: capo_braket.types.get_quantum_task_request.GetQuantumTaskRequest = {
@@ -492,7 +492,7 @@ class AsyncQuantumTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelQuantumTask")
         )
         input_: capo_braket.types.cancel_quantum_task_request.CancelQuantumTaskRequest = {
@@ -548,7 +548,7 @@ class AsyncQuantumTaskResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SearchQuantumTasks")
         )
         input_: capo_braket.types.search_quantum_tasks_request.SearchQuantumTasksRequest = {

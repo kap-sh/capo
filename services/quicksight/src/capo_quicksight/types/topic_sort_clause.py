@@ -19,38 +19,38 @@ class TopicSortClause(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicSortClause) -> dict:
+def _serialize_json(value: TopicSortClause) -> dict:
     out: dict = {}
     if "operand" in value:
         import capo_quicksight.types.identifier
 
-        out["Operand"] = capo_quicksight.types.identifier.serialize_json(
+        out["Operand"] = capo_quicksight.types.identifier._serialize_json(
             value["operand"]
         )
     if "sort_direction" in value:
         import capo_quicksight.types.topic_sort_direction
 
         out["SortDirection"] = (
-            capo_quicksight.types.topic_sort_direction.serialize_json(
+            capo_quicksight.types.topic_sort_direction._serialize_json(
                 value["sort_direction"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicSortClause:
+def _deserialize_json(data: dict) -> TopicSortClause:
     out: TopicSortClause = {}  # type: ignore[typeddict-item]
     if data.get("Operand") is not None:
         import capo_quicksight.types.identifier
 
-        out["operand"] = capo_quicksight.types.identifier.deserialize_json(
+        out["operand"] = capo_quicksight.types.identifier._deserialize_json(
             data["Operand"]
         )
     if data.get("SortDirection") is not None:
         import capo_quicksight.types.topic_sort_direction
 
         out["sort_direction"] = (
-            capo_quicksight.types.topic_sort_direction.deserialize_json(
+            capo_quicksight.types.topic_sort_direction._deserialize_json(
                 data["SortDirection"]
             )
         )

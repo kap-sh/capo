@@ -21,13 +21,13 @@ class ManagedAutoScaling(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ManagedAutoScaling:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedAutoScaling:
     out: ManagedAutoScaling = {}  # type: ignore[typeddict-item]
     if data.get("scalableTarget") is not None:
         import capo_ecs.types.managed_scalable_target
 
         out["scalable_target"] = (
-            capo_ecs.types.managed_scalable_target.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_scalable_target._deserialize_aws_json_1_1(
                 data["scalableTarget"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedAutoScaling:
         import capo_ecs.types.managed_application_auto_scaling_policies
 
         out["application_auto_scaling_policies"] = (
-            capo_ecs.types.managed_application_auto_scaling_policies.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_application_auto_scaling_policies._deserialize_aws_json_1_1(
                 data["applicationAutoScalingPolicies"]
             )
         )

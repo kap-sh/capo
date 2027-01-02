@@ -17,12 +17,12 @@ class ListSecurityKeysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSecurityKeysResponse:
+def _deserialize_json(data: dict) -> ListSecurityKeysResponse:
     out: ListSecurityKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecurityKeys") is not None:
         import capo_connect.types.security_keys_list
 
-        out["security_keys"] = capo_connect.types.security_keys_list.deserialize_json(
+        out["security_keys"] = capo_connect.types.security_keys_list._deserialize_json(
             data["SecurityKeys"]
         )
     if data.get("NextToken") is not None:

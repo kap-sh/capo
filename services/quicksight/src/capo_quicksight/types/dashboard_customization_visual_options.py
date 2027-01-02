@@ -16,26 +16,26 @@ class DashboardCustomizationVisualOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardCustomizationVisualOptions) -> dict:
+def _serialize_json(value: DashboardCustomizationVisualOptions) -> dict:
     out: dict = {}
     if "fields_configuration" in value:
         import capo_quicksight.types.visual_customization_fields_configuration
 
         out["FieldsConfiguration"] = (
-            capo_quicksight.types.visual_customization_fields_configuration.serialize_json(
+            capo_quicksight.types.visual_customization_fields_configuration._serialize_json(
                 value["fields_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DashboardCustomizationVisualOptions:
+def _deserialize_json(data: dict) -> DashboardCustomizationVisualOptions:
     out: DashboardCustomizationVisualOptions = {}  # type: ignore[typeddict-item]
     if data.get("FieldsConfiguration") is not None:
         import capo_quicksight.types.visual_customization_fields_configuration
 
         out["fields_configuration"] = (
-            capo_quicksight.types.visual_customization_fields_configuration.deserialize_json(
+            capo_quicksight.types.visual_customization_fields_configuration._deserialize_json(
                 data["FieldsConfiguration"]
             )
         )

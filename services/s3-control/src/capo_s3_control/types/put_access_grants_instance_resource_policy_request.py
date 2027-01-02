@@ -22,7 +22,7 @@ class PutAccessGrantsInstanceResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutAccessGrantsInstanceResourcePolicyRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)

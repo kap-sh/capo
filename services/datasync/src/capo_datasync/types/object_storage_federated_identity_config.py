@@ -19,7 +19,7 @@ class ObjectStorageFederatedIdentityConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ObjectStorageFederatedIdentityConfig) -> dict:
+def _serialize_aws_json_1_1(value: ObjectStorageFederatedIdentityConfig) -> dict:
     out: dict = {}
     if "aws_iam_role" in value:
         out["AwsIamRole"] = value["aws_iam_role"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: ObjectStorageFederatedIdentityConfig) -> dict:
         import capo_datasync.types.object_storage_external_identity_config
 
         out["ExternalIdentity"] = (
-            capo_datasync.types.object_storage_external_identity_config.serialize_aws_json_1_1(
+            capo_datasync.types.object_storage_external_identity_config._serialize_aws_json_1_1(
                 value["external_identity"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ObjectStorageFederatedIdentityConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ObjectStorageFederatedIdentityConfig:
     out: ObjectStorageFederatedIdentityConfig = {}  # type: ignore[typeddict-item]
     if data.get("AwsIamRole") is not None:
         out["aws_iam_role"] = data["AwsIamRole"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ObjectStorageFederatedIdentityConfig
         import capo_datasync.types.object_storage_external_identity_config
 
         out["external_identity"] = (
-            capo_datasync.types.object_storage_external_identity_config.deserialize_aws_json_1_1(
+            capo_datasync.types.object_storage_external_identity_config._deserialize_aws_json_1_1(
                 data["ExternalIdentity"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ObjectStorageFederatedIdentityConfig
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ObjectStorageFederatedIdentityConfig) -> dict:
+def _serialize_cbor(value: ObjectStorageFederatedIdentityConfig) -> dict:
     out: dict = {}
     if "aws_iam_role" in value:
         out["AwsIamRole"] = value["aws_iam_role"]
@@ -58,14 +58,14 @@ def serialize_cbor(value: ObjectStorageFederatedIdentityConfig) -> dict:
         import capo_datasync.types.object_storage_external_identity_config
 
         out["ExternalIdentity"] = (
-            capo_datasync.types.object_storage_external_identity_config.serialize_cbor(
+            capo_datasync.types.object_storage_external_identity_config._serialize_cbor(
                 value["external_identity"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ObjectStorageFederatedIdentityConfig:
+def _deserialize_cbor(data: dict) -> ObjectStorageFederatedIdentityConfig:
     out: ObjectStorageFederatedIdentityConfig = {}  # type: ignore[typeddict-item]
     if data.get("AwsIamRole") is not None:
         out["aws_iam_role"] = data["AwsIamRole"]
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> ObjectStorageFederatedIdentityConfig:
         import capo_datasync.types.object_storage_external_identity_config
 
         out["external_identity"] = (
-            capo_datasync.types.object_storage_external_identity_config.deserialize_cbor(
+            capo_datasync.types.object_storage_external_identity_config._deserialize_cbor(
                 data["ExternalIdentity"]
             )
         )

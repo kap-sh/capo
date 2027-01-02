@@ -11,7 +11,7 @@ KnowledgeBaseRetrievalResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> KnowledgeBaseRetrievalResults:
+def _deserialize_json(data: list) -> KnowledgeBaseRetrievalResults:
     import capo_bedrock_agent_runtime.types.knowledge_base_retrieval_result
 
     out: KnowledgeBaseRetrievalResults = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> KnowledgeBaseRetrievalResults:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_result.deserialize_json(
+            capo_bedrock_agent_runtime.types.knowledge_base_retrieval_result._deserialize_json(
                 item
             )
         )

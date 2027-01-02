@@ -40,13 +40,13 @@ class GetResourceSharesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceSharesRequest) -> dict:
+def _serialize_json(value: GetResourceSharesRequest) -> dict:
     out: dict = {}
     if "resource_share_arns" in value:
         import capo_ram.types.resource_share_arn_list
 
         out["resourceShareArns"] = (
-            capo_ram.types.resource_share_arn_list.serialize_json(
+            capo_ram.types.resource_share_arn_list._serialize_json(
                 value["resource_share_arns"]
             )
         )
@@ -54,13 +54,13 @@ def serialize_json(value: GetResourceSharesRequest) -> dict:
         import capo_ram.types.resource_share_status
 
         out["resourceShareStatus"] = (
-            capo_ram.types.resource_share_status.serialize_json(
+            capo_ram.types.resource_share_status._serialize_json(
                 value["resource_share_status"]
             )
         )
     import capo_ram.types.resource_owner
 
-    out["resourceOwner"] = capo_ram.types.resource_owner.serialize_json(
+    out["resourceOwner"] = capo_ram.types.resource_owner._serialize_json(
         value["resource_owner"]
     )
     if "name" in value:
@@ -68,7 +68,7 @@ def serialize_json(value: GetResourceSharesRequest) -> dict:
     if "tag_filters" in value:
         import capo_ram.types.tag_filters
 
-        out["tagFilters"] = capo_ram.types.tag_filters.serialize_json(
+        out["tagFilters"] = capo_ram.types.tag_filters._serialize_json(
             value["tag_filters"]
         )
     if "next_token" in value:

@@ -19,7 +19,7 @@ class EventHoldDuration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: EventHoldDuration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: EventHoldDuration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "days" in value:
         SubElement(el, "Days").text = str(value["days"])
@@ -27,7 +27,7 @@ def serialize_xml(value: EventHoldDuration, parent: Element, tag: str) -> None:
         SubElement(el, "Years").text = str(value["years"])
 
 
-def deserialize_xml(el: Element) -> EventHoldDuration:
+def _deserialize_xml(el: Element) -> EventHoldDuration:
     out: EventHoldDuration = {}  # type: ignore[typeddict-item]
     child_days = el.find("Days")
     if child_days is not None:

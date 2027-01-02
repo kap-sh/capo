@@ -14,7 +14,7 @@ class DeleteChannelInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteChannelInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteChannelInput) -> dict:
     out: dict = {}
     out["ChannelARN"] = value["channel_arn"]
     return out

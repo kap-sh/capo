@@ -16,13 +16,13 @@ class TunedHPOParams(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TunedHPOParams:
+def _deserialize_aws_json_1_1(data: dict) -> TunedHPOParams:
     out: TunedHPOParams = {}  # type: ignore[typeddict-item]
     if data.get("algorithmHyperParameters") is not None:
         import capo_personalize.types.hyper_parameters
 
         out["algorithm_hyper_parameters"] = (
-            capo_personalize.types.hyper_parameters.deserialize_aws_json_1_1(
+            capo_personalize.types.hyper_parameters._deserialize_aws_json_1_1(
                 data["algorithmHyperParameters"]
             )
         )

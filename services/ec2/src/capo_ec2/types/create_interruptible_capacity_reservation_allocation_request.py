@@ -35,7 +35,7 @@ class CreateInterruptibleCapacityReservationAllocationRequest(TypedDict, closed=
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateInterruptibleCapacityReservationAllocationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -57,12 +57,12 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "zero_size_preference" in value:
         import capo_ec2.types.zero_size_preference
 
-        capo_ec2.types.zero_size_preference.serialize_ec2_query(
+        capo_ec2.types.zero_size_preference._serialize_ec2_query(
             value["zero_size_preference"], pairs, f"{key_prefix}ZeroSizePreference"
         )

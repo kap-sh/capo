@@ -50,15 +50,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchCachePolicy":
-            raise capo_cloudfront.errors.no_such_cache_policy.NoSuchCachePolicy.from_xml(
+            raise capo_cloudfront.errors.no_such_cache_policy.NoSuchCachePolicy._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_response(
     out: capo_cloudfront.types.list_distributions_by_cache_policy_id_result.ListDistributionsByCachePolicyIdResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["distribution_id_list"] = (
-            capo_cloudfront.types.distribution_id_list.deserialize_xml(
+            capo_cloudfront.types.distribution_id_list._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -86,7 +86,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.list_distributions_by_cache_policy_id_result.ListDistributionsByCachePolicyIdResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["distribution_id_list"] = (
-            capo_cloudfront.types.distribution_id_list.deserialize_xml(
+            capo_cloudfront.types.distribution_id_list._deserialize_xml(
                 fromstring(payload)
             )
         )

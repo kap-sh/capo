@@ -44,7 +44,7 @@ class GetCapacityReservationUsageResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetCapacityReservationUsageResult:
+def _deserialize_ec2_query(el: Element) -> GetCapacityReservationUsageResult:
     out: GetCapacityReservationUsageResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -65,7 +65,7 @@ def deserialize_ec2_query(el: Element) -> GetCapacityReservationUsageResult:
     if child_state is not None:
         import capo_ec2.types.capacity_reservation_state
 
-        out["state"] = capo_ec2.types.capacity_reservation_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.capacity_reservation_state._deserialize_ec2_query(
             child_state
         )
     child_instance_usages = el.find("instanceUsageSet")
@@ -73,7 +73,7 @@ def deserialize_ec2_query(el: Element) -> GetCapacityReservationUsageResult:
         import capo_ec2.types.instance_usage_set
 
         out["instance_usages"] = (
-            capo_ec2.types.instance_usage_set.deserialize_ec2_query(
+            capo_ec2.types.instance_usage_set._deserialize_ec2_query(
                 child_instance_usages
             )
         )
@@ -85,7 +85,7 @@ def deserialize_ec2_query(el: Element) -> GetCapacityReservationUsageResult:
         import capo_ec2.types.interruptible_capacity_allocation
 
         out["interruptible_capacity_allocation"] = (
-            capo_ec2.types.interruptible_capacity_allocation.deserialize_ec2_query(
+            capo_ec2.types.interruptible_capacity_allocation._deserialize_ec2_query(
                 child_interruptible_capacity_allocation
             )
         )
@@ -94,7 +94,7 @@ def deserialize_ec2_query(el: Element) -> GetCapacityReservationUsageResult:
         import capo_ec2.types.interruption_info
 
         out["interruption_info"] = (
-            capo_ec2.types.interruption_info.deserialize_ec2_query(
+            capo_ec2.types.interruption_info._deserialize_ec2_query(
                 child_interruption_info
             )
         )

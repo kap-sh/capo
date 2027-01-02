@@ -19,13 +19,13 @@ class ListRevenueAttributionAllocationsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListRevenueAttributionAllocationsOutput:
+def _deserialize_cbor(data: dict) -> ListRevenueAttributionAllocationsOutput:
     out: ListRevenueAttributionAllocationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("RevenueAttributionAllocationSummaries") is not None:
         import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary_list
 
         out["revenue_attribution_allocation_summaries"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary_list.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary_list._deserialize_cbor(
                 data["RevenueAttributionAllocationSummaries"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_cbor(data: dict) -> ListRevenueAttributionAllocationsOutput:
     return out
 
 
-def redact_sensitive(value: ListRevenueAttributionAllocationsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListRevenueAttributionAllocationsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "revenue_attribution_allocation_summaries" in value:
         import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary_list
 
         out["revenue_attribution_allocation_summaries"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary_list.redact_sensitive(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary_list._redact_sensitive(
                 value["revenue_attribution_allocation_summaries"]
             )
         )

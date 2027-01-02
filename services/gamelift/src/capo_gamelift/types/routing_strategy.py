@@ -20,12 +20,12 @@ class RoutingStrategy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RoutingStrategy) -> dict:
+def _serialize_aws_json_1_1(value: RoutingStrategy) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_gamelift.types.routing_strategy_type
 
-        out["Type"] = capo_gamelift.types.routing_strategy_type.serialize_aws_json_1_1(
+        out["Type"] = capo_gamelift.types.routing_strategy_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "fleet_id" in value:
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(value: RoutingStrategy) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RoutingStrategy:
+def _deserialize_aws_json_1_1(data: dict) -> RoutingStrategy:
     out: RoutingStrategy = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_gamelift.types.routing_strategy_type
 
         out["type"] = (
-            capo_gamelift.types.routing_strategy_type.deserialize_aws_json_1_1(
+            capo_gamelift.types.routing_strategy_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -53,12 +53,12 @@ def deserialize_aws_json_1_1(data: dict) -> RoutingStrategy:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RoutingStrategy) -> dict:
+def _serialize_cbor(value: RoutingStrategy) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_gamelift.types.routing_strategy_type
 
-        out["Type"] = capo_gamelift.types.routing_strategy_type.serialize_cbor(
+        out["Type"] = capo_gamelift.types.routing_strategy_type._serialize_cbor(
             value["type"]
         )
     if "fleet_id" in value:
@@ -68,12 +68,12 @@ def serialize_cbor(value: RoutingStrategy) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> RoutingStrategy:
+def _deserialize_cbor(data: dict) -> RoutingStrategy:
     out: RoutingStrategy = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_gamelift.types.routing_strategy_type
 
-        out["type"] = capo_gamelift.types.routing_strategy_type.deserialize_cbor(
+        out["type"] = capo_gamelift.types.routing_strategy_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("FleetId") is not None:

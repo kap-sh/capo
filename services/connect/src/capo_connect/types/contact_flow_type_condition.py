@@ -16,12 +16,12 @@ class ContactFlowTypeCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactFlowTypeCondition) -> dict:
+def _serialize_json(value: ContactFlowTypeCondition) -> dict:
     out: dict = {}
     if "contact_flow_type" in value:
         import capo_connect.types.contact_flow_type
 
-        out["ContactFlowType"] = capo_connect.types.contact_flow_type.serialize_json(
+        out["ContactFlowType"] = capo_connect.types.contact_flow_type._serialize_json(
             value["contact_flow_type"]
         )
     return out

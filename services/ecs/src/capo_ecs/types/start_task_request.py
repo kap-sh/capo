@@ -49,13 +49,13 @@ class StartTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartTaskRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
     import capo_ecs.types.string_list
 
-    out["containerInstances"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+    out["containerInstances"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
         value["container_instances"]
     )
     if "enable_ecs_managed_tags" in value:
@@ -68,20 +68,20 @@ def serialize_aws_json_1_1(value: StartTaskRequest) -> dict:
         import capo_ecs.types.network_configuration
 
         out["networkConfiguration"] = (
-            capo_ecs.types.network_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.network_configuration._serialize_aws_json_1_1(
                 value["network_configuration"]
             )
         )
     if "overrides" in value:
         import capo_ecs.types.task_override
 
-        out["overrides"] = capo_ecs.types.task_override.serialize_aws_json_1_1(
+        out["overrides"] = capo_ecs.types.task_override._serialize_aws_json_1_1(
             value["overrides"]
         )
     if "propagate_tags" in value:
         import capo_ecs.types.propagate_tags
 
-        out["propagateTags"] = capo_ecs.types.propagate_tags.serialize_aws_json_1_1(
+        out["propagateTags"] = capo_ecs.types.propagate_tags._serialize_aws_json_1_1(
             value["propagate_tags"]
         )
     if "reference_id" in value:
@@ -91,25 +91,25 @@ def serialize_aws_json_1_1(value: StartTaskRequest) -> dict:
     if "tags" in value:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     out["taskDefinition"] = value["task_definition"]
     if "volume_configurations" in value:
         import capo_ecs.types.task_volume_configurations
 
         out["volumeConfigurations"] = (
-            capo_ecs.types.task_volume_configurations.serialize_aws_json_1_1(
+            capo_ecs.types.task_volume_configurations._serialize_aws_json_1_1(
                 value["volume_configurations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartTaskRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "overrides" in value:
         import capo_ecs.types.task_override
 
-        out["overrides"] = capo_ecs.types.task_override.redact_sensitive(
+        out["overrides"] = capo_ecs.types.task_override._redact_sensitive(
             value["overrides"]
         )
     return out

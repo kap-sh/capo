@@ -19,13 +19,13 @@ class ListVpcEndpointsForDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVpcEndpointsForDomainResponse:
+def _deserialize_json(data: dict) -> ListVpcEndpointsForDomainResponse:
     out: ListVpcEndpointsForDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointSummaryList") is not None:
         import capo_opensearch.types.vpc_endpoint_summary_list
 
         out["vpc_endpoint_summary_list"] = (
-            capo_opensearch.types.vpc_endpoint_summary_list.deserialize_json(
+            capo_opensearch.types.vpc_endpoint_summary_list._deserialize_json(
                 data["VpcEndpointSummaryList"]
             )
         )

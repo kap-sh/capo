@@ -29,18 +29,18 @@ class MetricValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricValue) -> dict:
+def _serialize_json(value: MetricValue) -> dict:
     out: dict = {}
     if "count" in value:
         out["count"] = value["count"]
     if "cidrs" in value:
         import capo_iot.types.cidrs
 
-        out["cidrs"] = capo_iot.types.cidrs.serialize_json(value["cidrs"])
+        out["cidrs"] = capo_iot.types.cidrs._serialize_json(value["cidrs"])
     if "ports" in value:
         import capo_iot.types.ports
 
-        out["ports"] = capo_iot.types.ports.serialize_json(value["ports"])
+        out["ports"] = capo_iot.types.ports._serialize_json(value["ports"])
     if "number" in value:
         out["number"] = (
             "NaN"
@@ -54,34 +54,34 @@ def serialize_json(value: MetricValue) -> dict:
     if "numbers" in value:
         import capo_iot.types.number_list
 
-        out["numbers"] = capo_iot.types.number_list.serialize_json(value["numbers"])
+        out["numbers"] = capo_iot.types.number_list._serialize_json(value["numbers"])
     if "strings" in value:
         import capo_iot.types.string_list
 
-        out["strings"] = capo_iot.types.string_list.serialize_json(value["strings"])
+        out["strings"] = capo_iot.types.string_list._serialize_json(value["strings"])
     return out
 
 
-def deserialize_json(data: dict) -> MetricValue:
+def _deserialize_json(data: dict) -> MetricValue:
     out: MetricValue = {}  # type: ignore[typeddict-item]
     if data.get("count") is not None:
         out["count"] = data["count"]
     if data.get("cidrs") is not None:
         import capo_iot.types.cidrs
 
-        out["cidrs"] = capo_iot.types.cidrs.deserialize_json(data["cidrs"])
+        out["cidrs"] = capo_iot.types.cidrs._deserialize_json(data["cidrs"])
     if data.get("ports") is not None:
         import capo_iot.types.ports
 
-        out["ports"] = capo_iot.types.ports.deserialize_json(data["ports"])
+        out["ports"] = capo_iot.types.ports._deserialize_json(data["ports"])
     if data.get("number") is not None:
         out["number"] = float(data["number"])
     if data.get("numbers") is not None:
         import capo_iot.types.number_list
 
-        out["numbers"] = capo_iot.types.number_list.deserialize_json(data["numbers"])
+        out["numbers"] = capo_iot.types.number_list._deserialize_json(data["numbers"])
     if data.get("strings") is not None:
         import capo_iot.types.string_list
 
-        out["strings"] = capo_iot.types.string_list.deserialize_json(data["strings"])
+        out["strings"] = capo_iot.types.string_list._deserialize_json(data["strings"])
     return out

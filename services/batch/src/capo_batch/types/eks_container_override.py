@@ -31,7 +31,7 @@ class EksContainerOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksContainerOverride) -> dict:
+def _serialize_json(value: EksContainerOverride) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -40,16 +40,16 @@ def serialize_json(value: EksContainerOverride) -> dict:
     if "command" in value:
         import capo_batch.types.string_list
 
-        out["command"] = capo_batch.types.string_list.serialize_json(value["command"])
+        out["command"] = capo_batch.types.string_list._serialize_json(value["command"])
     if "args" in value:
         import capo_batch.types.string_list
 
-        out["args"] = capo_batch.types.string_list.serialize_json(value["args"])
+        out["args"] = capo_batch.types.string_list._serialize_json(value["args"])
     if "env" in value:
         import capo_batch.types.eks_container_environment_variables
 
         out["env"] = (
-            capo_batch.types.eks_container_environment_variables.serialize_json(
+            capo_batch.types.eks_container_environment_variables._serialize_json(
                 value["env"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: EksContainerOverride) -> dict:
         import capo_batch.types.eks_container_resource_requirements
 
         out["resources"] = (
-            capo_batch.types.eks_container_resource_requirements.serialize_json(
+            capo_batch.types.eks_container_resource_requirements._serialize_json(
                 value["resources"]
             )
         )

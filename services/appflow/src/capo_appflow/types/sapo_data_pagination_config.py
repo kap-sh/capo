@@ -14,13 +14,13 @@ class SAPODataPaginationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SAPODataPaginationConfig) -> dict:
+def _serialize_json(value: SAPODataPaginationConfig) -> dict:
     out: dict = {}
     out["maxPageSize"] = value["max_page_size"]
     return out
 
 
-def deserialize_json(data: dict) -> SAPODataPaginationConfig:
+def _deserialize_json(data: dict) -> SAPODataPaginationConfig:
     out: SAPODataPaginationConfig = {}  # type: ignore[typeddict-item]
     if data.get("maxPageSize") is not None:
         out["max_page_size"] = data["maxPageSize"]

@@ -34,19 +34,19 @@ class MonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitoringConfiguration) -> dict:
+def _serialize_json(value: MonitoringConfiguration) -> dict:
     out: dict = {}
     if "managed_logs" in value:
         import capo_emr_containers.types.managed_logs
 
-        out["managedLogs"] = capo_emr_containers.types.managed_logs.serialize_json(
+        out["managedLogs"] = capo_emr_containers.types.managed_logs._serialize_json(
             value["managed_logs"]
         )
     if "persistent_app_ui" in value:
         import capo_emr_containers.types.persistent_app_ui
 
         out["persistentAppUI"] = (
-            capo_emr_containers.types.persistent_app_ui.serialize_json(
+            capo_emr_containers.types.persistent_app_ui._serialize_json(
                 value["persistent_app_ui"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: MonitoringConfiguration) -> dict:
         import capo_emr_containers.types.cloud_watch_monitoring_configuration
 
         out["cloudWatchMonitoringConfiguration"] = (
-            capo_emr_containers.types.cloud_watch_monitoring_configuration.serialize_json(
+            capo_emr_containers.types.cloud_watch_monitoring_configuration._serialize_json(
                 value["cloud_watch_monitoring_configuration"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: MonitoringConfiguration) -> dict:
         import capo_emr_containers.types.s3_monitoring_configuration
 
         out["s3MonitoringConfiguration"] = (
-            capo_emr_containers.types.s3_monitoring_configuration.serialize_json(
+            capo_emr_containers.types.s3_monitoring_configuration._serialize_json(
                 value["s3_monitoring_configuration"]
             )
         )
@@ -70,26 +70,26 @@ def serialize_json(value: MonitoringConfiguration) -> dict:
         import capo_emr_containers.types.container_log_rotation_configuration
 
         out["containerLogRotationConfiguration"] = (
-            capo_emr_containers.types.container_log_rotation_configuration.serialize_json(
+            capo_emr_containers.types.container_log_rotation_configuration._serialize_json(
                 value["container_log_rotation_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MonitoringConfiguration:
+def _deserialize_json(data: dict) -> MonitoringConfiguration:
     out: MonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("managedLogs") is not None:
         import capo_emr_containers.types.managed_logs
 
-        out["managed_logs"] = capo_emr_containers.types.managed_logs.deserialize_json(
+        out["managed_logs"] = capo_emr_containers.types.managed_logs._deserialize_json(
             data["managedLogs"]
         )
     if data.get("persistentAppUI") is not None:
         import capo_emr_containers.types.persistent_app_ui
 
         out["persistent_app_ui"] = (
-            capo_emr_containers.types.persistent_app_ui.deserialize_json(
+            capo_emr_containers.types.persistent_app_ui._deserialize_json(
                 data["persistentAppUI"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> MonitoringConfiguration:
         import capo_emr_containers.types.cloud_watch_monitoring_configuration
 
         out["cloud_watch_monitoring_configuration"] = (
-            capo_emr_containers.types.cloud_watch_monitoring_configuration.deserialize_json(
+            capo_emr_containers.types.cloud_watch_monitoring_configuration._deserialize_json(
                 data["cloudWatchMonitoringConfiguration"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> MonitoringConfiguration:
         import capo_emr_containers.types.s3_monitoring_configuration
 
         out["s3_monitoring_configuration"] = (
-            capo_emr_containers.types.s3_monitoring_configuration.deserialize_json(
+            capo_emr_containers.types.s3_monitoring_configuration._deserialize_json(
                 data["s3MonitoringConfiguration"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> MonitoringConfiguration:
         import capo_emr_containers.types.container_log_rotation_configuration
 
         out["container_log_rotation_configuration"] = (
-            capo_emr_containers.types.container_log_rotation_configuration.deserialize_json(
+            capo_emr_containers.types.container_log_rotation_configuration._deserialize_json(
                 data["containerLogRotationConfiguration"]
             )
         )

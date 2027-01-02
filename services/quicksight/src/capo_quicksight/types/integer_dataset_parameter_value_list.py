@@ -11,9 +11,9 @@ IntegerDatasetParameterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegerDatasetParameterValueList) -> list:
+def _serialize_json(value: IntegerDatasetParameterValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IntegerDatasetParameterValueList:
+def _deserialize_json(data: list) -> IntegerDatasetParameterValueList:
     return [item for item in data if item is not None]

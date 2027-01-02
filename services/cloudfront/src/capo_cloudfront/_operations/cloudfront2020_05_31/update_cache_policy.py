@@ -61,47 +61,47 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "CachePolicyAlreadyExists":
-            raise capo_cloudfront.errors.cache_policy_already_exists.CachePolicyAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.cache_policy_already_exists.CachePolicyAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "IllegalUpdate":
-            raise capo_cloudfront.errors.illegal_update.IllegalUpdate.from_xml(
+            raise capo_cloudfront.errors.illegal_update.IllegalUpdate._from_xml(
                 error_el, message, response=response
             )
         case "InconsistentQuantities":
-            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities.from_xml(
+            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidIfMatchVersion":
-            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion.from_xml(
+            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchCachePolicy":
-            raise capo_cloudfront.errors.no_such_cache_policy.NoSuchCachePolicy.from_xml(
+            raise capo_cloudfront.errors.no_such_cache_policy.NoSuchCachePolicy._from_xml(
                 error_el, message, response=response
             )
         case "PreconditionFailed":
-            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed.from_xml(
+            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed._from_xml(
                 error_el, message, response=response
             )
         case "TooManyCookiesInCachePolicy":
-            raise capo_cloudfront.errors.too_many_cookies_in_cache_policy.TooManyCookiesInCachePolicy.from_xml(
+            raise capo_cloudfront.errors.too_many_cookies_in_cache_policy.TooManyCookiesInCachePolicy._from_xml(
                 error_el, message, response=response
             )
         case "TooManyHeadersInCachePolicy":
-            raise capo_cloudfront.errors.too_many_headers_in_cache_policy.TooManyHeadersInCachePolicy.from_xml(
+            raise capo_cloudfront.errors.too_many_headers_in_cache_policy.TooManyHeadersInCachePolicy._from_xml(
                 error_el, message, response=response
             )
         case "TooManyQueryStringsInCachePolicy":
-            raise capo_cloudfront.errors.too_many_query_strings_in_cache_policy.TooManyQueryStringsInCachePolicy.from_xml(
+            raise capo_cloudfront.errors.too_many_query_strings_in_cache_policy.TooManyQueryStringsInCachePolicy._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -114,7 +114,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.update_cache_policy_result.UpdateCachePolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["cache_policy"] = capo_cloudfront.types.cache_policy.deserialize_xml(
+        out["cache_policy"] = capo_cloudfront.types.cache_policy._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:
@@ -128,7 +128,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.update_cache_policy_result.UpdateCachePolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["cache_policy"] = capo_cloudfront.types.cache_policy.deserialize_xml(
+        out["cache_policy"] = capo_cloudfront.types.cache_policy._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:
@@ -183,7 +183,7 @@ def build_request(
     if "if_match" in input_:
         headers["If-Match"] = input_["if_match"]
     payload_root = Element("_")
-    capo_cloudfront.types.cache_policy_config.serialize_xml(
+    capo_cloudfront.types.cache_policy_config._serialize_xml(
         input_["cache_policy_config"], payload_root, "CachePolicyConfig"
     )
     body: bytes | None = tostring(payload_root[0])

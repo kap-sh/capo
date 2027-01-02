@@ -14,13 +14,13 @@ class Forecast(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Forecast:
+def _deserialize_aws_json_1_1(data: dict) -> Forecast:
     out: Forecast = {}  # type: ignore[typeddict-item]
     if data.get("Predictions") is not None:
         import capo_forecastquery.types.predictions
 
         out["predictions"] = (
-            capo_forecastquery.types.predictions.deserialize_aws_json_1_1(
+            capo_forecastquery.types.predictions._deserialize_aws_json_1_1(
                 data["Predictions"]
             )
         )

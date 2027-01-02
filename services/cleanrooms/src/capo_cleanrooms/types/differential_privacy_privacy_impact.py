@@ -14,13 +14,13 @@ class DifferentialPrivacyPrivacyImpact(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DifferentialPrivacyPrivacyImpact:
+def _deserialize_json(data: dict) -> DifferentialPrivacyPrivacyImpact:
     out: DifferentialPrivacyPrivacyImpact = {}  # type: ignore[typeddict-item]
     if data.get("aggregations") is not None:
         import capo_cleanrooms.types.differential_privacy_preview_aggregation_list
 
         out["aggregations"] = (
-            capo_cleanrooms.types.differential_privacy_preview_aggregation_list.deserialize_json(
+            capo_cleanrooms.types.differential_privacy_preview_aggregation_list._deserialize_json(
                 data["aggregations"]
             )
         )

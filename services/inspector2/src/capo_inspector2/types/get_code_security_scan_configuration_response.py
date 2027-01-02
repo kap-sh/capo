@@ -41,7 +41,7 @@ class GetCodeSecurityScanConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCodeSecurityScanConfigurationResponse:
+def _deserialize_json(data: dict) -> GetCodeSecurityScanConfigurationResponse:
     out: GetCodeSecurityScanConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanConfigurationArn") is not None:
         out["scan_configuration_arn"] = data["scanConfigurationArn"]
@@ -51,38 +51,38 @@ def deserialize_json(data: dict) -> GetCodeSecurityScanConfigurationResponse:
         import capo_inspector2.types.code_security_scan_configuration
 
         out["configuration"] = (
-            capo_inspector2.types.code_security_scan_configuration.deserialize_json(
+            capo_inspector2.types.code_security_scan_configuration._deserialize_json(
                 data["configuration"]
             )
         )
     if data.get("level") is not None:
         import capo_inspector2.types.configuration_level
 
-        out["level"] = capo_inspector2.types.configuration_level.deserialize_json(
+        out["level"] = capo_inspector2.types.configuration_level._deserialize_json(
             data["level"]
         )
     if data.get("scopeSettings") is not None:
         import capo_inspector2.types.scope_settings
 
-        out["scope_settings"] = capo_inspector2.types.scope_settings.deserialize_json(
+        out["scope_settings"] = capo_inspector2.types.scope_settings._deserialize_json(
             data["scopeSettings"]
         )
     if data.get("createdAt") is not None:
         import capo_inspector2.types._prelude.timestamp
 
-        out["created_at"] = capo_inspector2.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_inspector2.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_inspector2.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_inspector2.types._prelude.timestamp.deserialize_json(
+            capo_inspector2.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
     if data.get("tags") is not None:
         import capo_inspector2.types.tag_map
 
-        out["tags"] = capo_inspector2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_inspector2.types.tag_map._deserialize_json(data["tags"])
     return out

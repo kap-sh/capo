@@ -11,7 +11,7 @@ class AgentDiscoveryDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgentDiscoveryDetail:
+def _deserialize_aws_json_1_1(data: dict) -> AgentDiscoveryDetail:
     out: AgentDiscoveryDetail = {}  # type: ignore[typeddict-item]
     if data.get("Port") is not None:
         out["port"] = data["Port"]

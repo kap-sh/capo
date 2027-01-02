@@ -32,7 +32,7 @@ class SyncBlocker(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
+def _deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
     out: SyncBlocker = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_proton.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_proton.types.sync_blocker_contexts
 
         out["contexts"] = (
-            capo_proton.types.sync_blocker_contexts.deserialize_aws_json_1_0(
+            capo_proton.types.sync_blocker_contexts._deserialize_aws_json_1_0(
                 data["contexts"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlocker:
         import capo_proton.types._prelude.timestamp
 
         out["resolved_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["resolvedAt"]
             )
         )

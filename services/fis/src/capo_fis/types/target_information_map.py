@@ -13,7 +13,7 @@ TargetInformationMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TargetInformationMap:
+def _deserialize_json(data: dict) -> TargetInformationMap:
     out: TargetInformationMap = {}
     for key, value in data.items():
         if value is None:

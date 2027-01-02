@@ -9,9 +9,9 @@ GovernedAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GovernedAction) -> str:
+def _serialize_json(value: GovernedAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GovernedAction:
+def _deserialize_json(data: str) -> GovernedAction:
     return cast(GovernedAction, data)

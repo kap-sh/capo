@@ -28,7 +28,7 @@ class BatchCreateUserRequestItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateUserRequestItem) -> dict:
+def _serialize_json(value: BatchCreateUserRequestItem) -> dict:
     out: dict = {}
     if "first_name" in value:
         out["firstName"] = value["first_name"]
@@ -36,7 +36,7 @@ def serialize_json(value: BatchCreateUserRequestItem) -> dict:
         out["lastName"] = value["last_name"]
     import capo_wickr.types.security_group_id_list
 
-    out["securityGroupIds"] = capo_wickr.types.security_group_id_list.serialize_json(
+    out["securityGroupIds"] = capo_wickr.types.security_group_id_list._serialize_json(
         value["security_group_ids"]
     )
     out["username"] = value["username"]
@@ -49,7 +49,7 @@ def serialize_json(value: BatchCreateUserRequestItem) -> dict:
     return out
 
 
-def redact_sensitive(value: BatchCreateUserRequestItem) -> dict[str, Any]:
+def _redact_sensitive(value: BatchCreateUserRequestItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "first_name" in value:
         out["first_name"] = "*** Sensitive Data Redacted ***"

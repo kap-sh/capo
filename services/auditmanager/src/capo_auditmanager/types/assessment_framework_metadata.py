@@ -47,7 +47,7 @@ class AssessmentFrameworkMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentFrameworkMetadata:
+def _deserialize_json(data: dict) -> AssessmentFrameworkMetadata:
     out: AssessmentFrameworkMetadata = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AssessmentFrameworkMetadata:
     if data.get("type") is not None:
         import capo_auditmanager.types.framework_type
 
-        out["type"] = capo_auditmanager.types.framework_type.deserialize_json(
+        out["type"] = capo_auditmanager.types.framework_type._deserialize_json(
             data["type"]
         )
     if data.get("name") is not None:
@@ -78,19 +78,19 @@ def deserialize_json(data: dict) -> AssessmentFrameworkMetadata:
     if data.get("createdAt") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["created_at"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["created_at"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["last_updated_at"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: AssessmentFrameworkMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: AssessmentFrameworkMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "compliance_type" in value:
         out["compliance_type"] = "*** Sensitive Data Redacted ***"

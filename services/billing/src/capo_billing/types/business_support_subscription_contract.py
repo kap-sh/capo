@@ -22,7 +22,7 @@ class BusinessSupportSubscriptionContract(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BusinessSupportSubscriptionContract:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessSupportSubscriptionContract:
     out: BusinessSupportSubscriptionContract = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessSupportSubscriptionContract:
         import capo_billing.types._prelude.timestamp
 
         out["contract_start_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["contractStartDate"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessSupportSubscriptionContract:
         import capo_billing.types._prelude.timestamp
 
         out["contract_end_date"] = (
-            capo_billing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_billing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["contractEndDate"]
             )
         )

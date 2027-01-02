@@ -13,14 +13,14 @@ PublishedVersions: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PublishedVersions:
+def _deserialize_aws_json_1_1(data: dict) -> PublishedVersions:
     out: PublishedVersions = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_wafv2.types.managed_rule_set_version
 
-        out[key] = capo_wafv2.types.managed_rule_set_version.deserialize_aws_json_1_1(
+        out[key] = capo_wafv2.types.managed_rule_set_version._deserialize_aws_json_1_1(
             value
         )
     return out

@@ -44,7 +44,7 @@ class GetDomainUnitOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDomainUnitOutput:
+def _deserialize_json(data: dict) -> GetDomainUnitOutput:
     out: GetDomainUnitOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetDomainUnitOutput:
     if data.get("owners") is not None:
         import capo_datazone.types.domain_unit_owners
 
-        out["owners"] = capo_datazone.types.domain_unit_owners.deserialize_json(
+        out["owners"] = capo_datazone.types.domain_unit_owners._deserialize_json(
             data["owners"]
         )
     else:
@@ -73,13 +73,13 @@ def deserialize_json(data: dict) -> GetDomainUnitOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["last_updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["last_updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("createdBy") is not None:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> GetDomainUnitOutput:
     return out
 
 
-def redact_sensitive(value: GetDomainUnitOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetDomainUnitOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

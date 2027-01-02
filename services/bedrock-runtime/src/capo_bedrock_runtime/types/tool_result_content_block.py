@@ -50,7 +50,7 @@ ToolResultContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolResultContentBlock) -> dict:
+def _serialize_json(value: ToolResultContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ToolResultContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -63,7 +63,7 @@ def serialize_json(value: ToolResultContentBlock) -> dict:
         import capo_bedrock_runtime.types.image_block
 
         return {
-            "image": capo_bedrock_runtime.types.image_block.serialize_json(
+            "image": capo_bedrock_runtime.types.image_block._serialize_json(
                 value["image"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: ToolResultContentBlock) -> dict:
         import capo_bedrock_runtime.types.document_block
 
         return {
-            "document": capo_bedrock_runtime.types.document_block.serialize_json(
+            "document": capo_bedrock_runtime.types.document_block._serialize_json(
                 value["document"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: ToolResultContentBlock) -> dict:
         import capo_bedrock_runtime.types.video_block
 
         return {
-            "video": capo_bedrock_runtime.types.video_block.serialize_json(
+            "video": capo_bedrock_runtime.types.video_block._serialize_json(
                 value["video"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_json(value: ToolResultContentBlock) -> dict:
         import capo_bedrock_runtime.types.search_result_block
 
         return {
-            "searchResult": capo_bedrock_runtime.types.search_result_block.serialize_json(
+            "searchResult": capo_bedrock_runtime.types.search_result_block._serialize_json(
                 value["searchResult"]
             )
         }
@@ -95,7 +95,7 @@ def serialize_json(value: ToolResultContentBlock) -> dict:
         raise SerializationError("ToolResultContentBlock: no variant present")
 
 
-def deserialize_json(data: dict) -> ToolResultContentBlock:
+def _deserialize_json(data: dict) -> ToolResultContentBlock:
     if data.get("json") is not None:
         return {"json": data["json"]}
     elif data.get("text") is not None:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> ToolResultContentBlock:
         import capo_bedrock_runtime.types.image_block
 
         return {
-            "image": capo_bedrock_runtime.types.image_block.deserialize_json(
+            "image": capo_bedrock_runtime.types.image_block._deserialize_json(
                 data["image"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> ToolResultContentBlock:
         import capo_bedrock_runtime.types.document_block
 
         return {
-            "document": capo_bedrock_runtime.types.document_block.deserialize_json(
+            "document": capo_bedrock_runtime.types.document_block._deserialize_json(
                 data["document"]
             )
         }
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> ToolResultContentBlock:
         import capo_bedrock_runtime.types.video_block
 
         return {
-            "video": capo_bedrock_runtime.types.video_block.deserialize_json(
+            "video": capo_bedrock_runtime.types.video_block._deserialize_json(
                 data["video"]
             )
         }
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> ToolResultContentBlock:
         import capo_bedrock_runtime.types.search_result_block
 
         return {
-            "searchResult": capo_bedrock_runtime.types.search_result_block.deserialize_json(
+            "searchResult": capo_bedrock_runtime.types.search_result_block._deserialize_json(
                 data["searchResult"]
             )
         }
@@ -141,12 +141,12 @@ def deserialize_json(data: dict) -> ToolResultContentBlock:
         raise DeserializationError("ToolResultContentBlock: no recognized variant key")
 
 
-def redact_sensitive(value: ToolResultContentBlock) -> dict[str, Any]:
+def _redact_sensitive(value: ToolResultContentBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "image" in value:
         import capo_bedrock_runtime.types.image_block
 
-        out["image"] = capo_bedrock_runtime.types.image_block.redact_sensitive(
+        out["image"] = capo_bedrock_runtime.types.image_block._redact_sensitive(
             value["image"]
         )
     return out

@@ -23,7 +23,7 @@ class JourneyRunExecutionMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JourneyRunExecutionMetricsResponse:
+def _deserialize_json(data: dict) -> JourneyRunExecutionMetricsResponse:
     out: JourneyRunExecutionMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> JourneyRunExecutionMetricsResponse:
     if data.get("Metrics") is not None:
         import capo_pinpoint.types.map_of__string
 
-        out["metrics"] = capo_pinpoint.types.map_of__string.deserialize_json(
+        out["metrics"] = capo_pinpoint.types.map_of__string._deserialize_json(
             data["Metrics"]
         )
     if data.get("RunId") is not None:

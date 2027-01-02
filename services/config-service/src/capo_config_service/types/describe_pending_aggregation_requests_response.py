@@ -19,13 +19,13 @@ class DescribePendingAggregationRequestsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePendingAggregationRequestsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePendingAggregationRequestsResponse:
     out: DescribePendingAggregationRequestsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PendingAggregationRequests") is not None:
         import capo_config_service.types.pending_aggregation_request_list
 
         out["pending_aggregation_requests"] = (
-            capo_config_service.types.pending_aggregation_request_list.deserialize_aws_json_1_1(
+            capo_config_service.types.pending_aggregation_request_list._deserialize_aws_json_1_1(
                 data["PendingAggregationRequests"]
             )
         )

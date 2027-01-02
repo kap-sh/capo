@@ -20,7 +20,7 @@ class InvalidLambdaFunctionException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InvalidLambdaFunctionException_:
+def _deserialize_query(el: Element) -> InvalidLambdaFunctionException_:
     out: InvalidLambdaFunctionException_ = {}  # type: ignore[typeddict-item]
     child_function_arn = el.find("FunctionArn")
     if child_function_arn is not None:
@@ -54,7 +54,7 @@ class InvalidLambdaFunctionException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidLambdaFunctionException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

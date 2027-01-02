@@ -17,18 +17,18 @@ class AttributeValueUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttributeValueUpdate) -> dict:
+def _serialize_aws_json_1_0(value: AttributeValueUpdate) -> dict:
     out: dict = {}
     if "value" in value:
         import capo_dynamodb.types.attribute_value
 
-        out["Value"] = capo_dynamodb.types.attribute_value.serialize_aws_json_1_0(
+        out["Value"] = capo_dynamodb.types.attribute_value._serialize_aws_json_1_0(
             value["value"]
         )
     if "action" in value:
         import capo_dynamodb.types.attribute_action
 
-        out["Action"] = capo_dynamodb.types.attribute_action.serialize_aws_json_1_0(
+        out["Action"] = capo_dynamodb.types.attribute_action._serialize_aws_json_1_0(
             value["action"]
         )
     return out

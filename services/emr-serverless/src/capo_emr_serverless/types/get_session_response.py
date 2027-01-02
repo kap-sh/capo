@@ -16,12 +16,12 @@ class GetSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSessionResponse:
+def _deserialize_json(data: dict) -> GetSessionResponse:
     out: GetSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("session") is not None:
         import capo_emr_serverless.types.session
 
-        out["session"] = capo_emr_serverless.types.session.deserialize_json(
+        out["session"] = capo_emr_serverless.types.session._deserialize_json(
             data["session"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> GetSessionResponse:
     return out
 
 
-def redact_sensitive(value: GetSessionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSessionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session" in value:
         import capo_emr_serverless.types.session
 
-        out["session"] = capo_emr_serverless.types.session.redact_sensitive(
+        out["session"] = capo_emr_serverless.types.session._redact_sensitive(
             value["session"]
         )
     return out

@@ -20,7 +20,7 @@ class ListAutonomousDatabaseCharacterSetsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAutonomousDatabaseCharacterSetsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListAutonomousDatabaseCharacterSetsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: ListAutonomousDatabaseCharacterSetsInput) -> d
         import capo_odb.types.character_set_type
 
         out["characterSetType"] = (
-            capo_odb.types.character_set_type.serialize_aws_json_1_0(
+            capo_odb.types.character_set_type._serialize_aws_json_1_0(
                 value["character_set_type"]
             )
         )

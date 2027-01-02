@@ -32,20 +32,20 @@ class ExecutionRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionRecord:
+def _deserialize_json(data: dict) -> ExecutionRecord:
     out: ExecutionRecord = {}  # type: ignore[typeddict-item]
     if data.get("ObservationId") is not None:
         out["observation_id"] = data["ObservationId"]
     if data.get("Status") is not None:
         import capo_connect.types.execution_record_status
 
-        out["status"] = capo_connect.types.execution_record_status.deserialize_json(
+        out["status"] = capo_connect.types.execution_record_status._deserialize_json(
             data["Status"]
         )
     if data.get("Timestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["Timestamp"]
         )
     if data.get("Record") is not None:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ExecutionRecord:
     if data.get("RecordType") is not None:
         import capo_connect.types.record_type
 
-        out["record_type"] = capo_connect.types.record_type.deserialize_json(
+        out["record_type"] = capo_connect.types.record_type._deserialize_json(
             data["RecordType"]
         )
     return out

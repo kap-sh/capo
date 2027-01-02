@@ -19,13 +19,13 @@ class ListAutoMLJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAutoMLJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAutoMLJobsResponse:
     out: ListAutoMLJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AutoMLJobSummaries") is not None:
         import capo_sagemaker.types.auto_ml_job_summaries
 
         out["auto_ml_job_summaries"] = (
-            capo_sagemaker.types.auto_ml_job_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_summaries._deserialize_aws_json_1_1(
                 data["AutoMLJobSummaries"]
             )
         )

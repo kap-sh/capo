@@ -39,7 +39,7 @@ class Statistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Statistics:
+def _deserialize_aws_json_1_1(data: dict) -> Statistics:
     out: Statistics = {}  # type: ignore[typeddict-item]
     if data.get("Count") is not None:
         out["count"] = data["Count"]

@@ -8,11 +8,11 @@ class SchedulingMinPriorityOverrideAlwaysScheduleLast(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchedulingMinPriorityOverrideAlwaysScheduleLast) -> dict:
+def _serialize_json(value: SchedulingMinPriorityOverrideAlwaysScheduleLast) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> SchedulingMinPriorityOverrideAlwaysScheduleLast:
+def _deserialize_json(data: dict) -> SchedulingMinPriorityOverrideAlwaysScheduleLast:
     out: SchedulingMinPriorityOverrideAlwaysScheduleLast = {}  # type: ignore[typeddict-item]
     return out

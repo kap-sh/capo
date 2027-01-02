@@ -23,13 +23,13 @@ class ListAssessmentRunAgentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAssessmentRunAgentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAssessmentRunAgentsRequest) -> dict:
     out: dict = {}
     out["assessmentRunArn"] = value["assessment_run_arn"]
     if "filter" in value:
         import capo_inspector.types.agent_filter
 
-        out["filter"] = capo_inspector.types.agent_filter.serialize_aws_json_1_1(
+        out["filter"] = capo_inspector.types.agent_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     if "next_token" in value:

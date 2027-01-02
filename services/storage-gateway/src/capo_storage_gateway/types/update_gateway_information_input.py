@@ -30,7 +30,7 @@ class UpdateGatewayInformationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGatewayInformationInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGatewayInformationInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     if "gateway_name" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdateGatewayInformationInput) -> dict:
         import capo_storage_gateway.types.gateway_capacity
 
         out["GatewayCapacity"] = (
-            capo_storage_gateway.types.gateway_capacity.serialize_aws_json_1_1(
+            capo_storage_gateway.types.gateway_capacity._serialize_aws_json_1_1(
                 value["gateway_capacity"]
             )
         )

@@ -19,7 +19,7 @@ class ServiceJobPreemptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceJobPreemptionSummary:
+def _deserialize_json(data: dict) -> ServiceJobPreemptionSummary:
     out: ServiceJobPreemptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("preemptedAttemptCount") is not None:
         out["preempted_attempt_count"] = data["preemptedAttemptCount"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ServiceJobPreemptionSummary:
         import capo_batch.types.service_job_recent_preempted_attempt_list
 
         out["recent_preempted_attempts"] = (
-            capo_batch.types.service_job_recent_preempted_attempt_list.deserialize_json(
+            capo_batch.types.service_job_recent_preempted_attempt_list._deserialize_json(
                 data["recentPreemptedAttempts"]
             )
         )

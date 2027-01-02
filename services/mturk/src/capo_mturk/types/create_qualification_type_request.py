@@ -38,7 +38,7 @@ class CreateQualificationTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateQualificationTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateQualificationTypeRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "keywords" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: CreateQualificationTypeRequest) -> dict:
     import capo_mturk.types.qualification_type_status
 
     out["QualificationTypeStatus"] = (
-        capo_mturk.types.qualification_type_status.serialize_aws_json_1_1(
+        capo_mturk.types.qualification_type_status._serialize_aws_json_1_1(
             value["qualification_type_status"]
         )
     )

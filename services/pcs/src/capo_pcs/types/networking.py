@@ -22,26 +22,26 @@ class Networking(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Networking:
+def _deserialize_aws_json_1_0(data: dict) -> Networking:
     out: Networking = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:
         import capo_pcs.types.subnet_id_list
 
-        out["subnet_ids"] = capo_pcs.types.subnet_id_list.deserialize_aws_json_1_0(
+        out["subnet_ids"] = capo_pcs.types.subnet_id_list._deserialize_aws_json_1_0(
             data["subnetIds"]
         )
     if data.get("securityGroupIds") is not None:
         import capo_pcs.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_pcs.types.security_group_id_list.deserialize_aws_json_1_0(
+            capo_pcs.types.security_group_id_list._deserialize_aws_json_1_0(
                 data["securityGroupIds"]
             )
         )
     if data.get("networkType") is not None:
         import capo_pcs.types.network_type
 
-        out["network_type"] = capo_pcs.types.network_type.deserialize_aws_json_1_0(
+        out["network_type"] = capo_pcs.types.network_type._deserialize_aws_json_1_0(
             data["networkType"]
         )
     return out

@@ -11,13 +11,13 @@ CustomArtifactsConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomArtifactsConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: CustomArtifactsConfigurationList) -> list:
     import capo_kinesis_analytics_v2.types.custom_artifact_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_kinesis_analytics_v2.types.custom_artifact_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.custom_artifact_configuration._serialize_aws_json_1_1(
                 item
             )
         )

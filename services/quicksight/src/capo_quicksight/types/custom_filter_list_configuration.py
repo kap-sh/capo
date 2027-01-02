@@ -27,12 +27,12 @@ class CustomFilterListConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomFilterListConfiguration) -> dict:
+def _serialize_json(value: CustomFilterListConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.category_filter_match_operator
 
     out["MatchOperator"] = (
-        capo_quicksight.types.category_filter_match_operator.serialize_json(
+        capo_quicksight.types.category_filter_match_operator._serialize_json(
             value["match_operator"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_json(value: CustomFilterListConfiguration) -> dict:
         import capo_quicksight.types.category_value_list
 
         out["CategoryValues"] = (
-            capo_quicksight.types.category_value_list.serialize_json(
+            capo_quicksight.types.category_value_list._serialize_json(
                 value["category_values"]
             )
         )
@@ -48,25 +48,25 @@ def serialize_json(value: CustomFilterListConfiguration) -> dict:
         import capo_quicksight.types.category_filter_select_all_options
 
         out["SelectAllOptions"] = (
-            capo_quicksight.types.category_filter_select_all_options.serialize_json(
+            capo_quicksight.types.category_filter_select_all_options._serialize_json(
                 value["select_all_options"]
             )
         )
     import capo_quicksight.types.filter_null_option
 
-    out["NullOption"] = capo_quicksight.types.filter_null_option.serialize_json(
+    out["NullOption"] = capo_quicksight.types.filter_null_option._serialize_json(
         value["null_option"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> CustomFilterListConfiguration:
+def _deserialize_json(data: dict) -> CustomFilterListConfiguration:
     out: CustomFilterListConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MatchOperator") is not None:
         import capo_quicksight.types.category_filter_match_operator
 
         out["match_operator"] = (
-            capo_quicksight.types.category_filter_match_operator.deserialize_json(
+            capo_quicksight.types.category_filter_match_operator._deserialize_json(
                 data["MatchOperator"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> CustomFilterListConfiguration:
         import capo_quicksight.types.category_value_list
 
         out["category_values"] = (
-            capo_quicksight.types.category_value_list.deserialize_json(
+            capo_quicksight.types.category_value_list._deserialize_json(
                 data["CategoryValues"]
             )
         )
@@ -89,14 +89,14 @@ def deserialize_json(data: dict) -> CustomFilterListConfiguration:
         import capo_quicksight.types.category_filter_select_all_options
 
         out["select_all_options"] = (
-            capo_quicksight.types.category_filter_select_all_options.deserialize_json(
+            capo_quicksight.types.category_filter_select_all_options._deserialize_json(
                 data["SelectAllOptions"]
             )
         )
     if data.get("NullOption") is not None:
         import capo_quicksight.types.filter_null_option
 
-        out["null_option"] = capo_quicksight.types.filter_null_option.deserialize_json(
+        out["null_option"] = capo_quicksight.types.filter_null_option._deserialize_json(
             data["NullOption"]
         )
     else:

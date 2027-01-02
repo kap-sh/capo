@@ -58,7 +58,7 @@ class GetBootstrapBrokersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBootstrapBrokersResponse:
+def _deserialize_json(data: dict) -> GetBootstrapBrokersResponse:
     out: GetBootstrapBrokersResponse = {}  # type: ignore[typeddict-item]
     if data.get("bootstrapBrokerString") is not None:
         out["bootstrap_broker_string"] = data["bootstrapBrokerString"]

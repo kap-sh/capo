@@ -16,10 +16,10 @@ class BucketLifecycleConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: BucketLifecycleConfiguration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.lifecycle_rules
 
-    capo_s3.types.lifecycle_rules.serialize_xml_flat(value["rules"], el, "Rule")
+    capo_s3.types.lifecycle_rules._serialize_xml_flat(value["rules"], el, "Rule")

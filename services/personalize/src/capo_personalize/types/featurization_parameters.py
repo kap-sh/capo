@@ -13,7 +13,7 @@ FeaturizationParameters: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FeaturizationParameters:
+def _deserialize_aws_json_1_1(data: dict) -> FeaturizationParameters:
     out: FeaturizationParameters = {}
     for key, value in data.items():
         if value is None:

@@ -34,7 +34,7 @@ class CreateDomainLayoutRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainLayoutRequest) -> dict:
+def _serialize_json(value: CreateDomainLayoutRequest) -> dict:
     out: dict = {}
     out["Description"] = value["description"]
     out["DisplayName"] = value["display_name"]
@@ -42,18 +42,20 @@ def serialize_json(value: CreateDomainLayoutRequest) -> dict:
         out["IsDefault"] = value["is_default"]
     import capo_customer_profiles.types.layout_type
 
-    out["LayoutType"] = capo_customer_profiles.types.layout_type.serialize_json(
+    out["LayoutType"] = capo_customer_profiles.types.layout_type._serialize_json(
         value["layout_type"]
     )
     out["Layout"] = value["layout"]
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(value: CreateDomainLayoutRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDomainLayoutRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

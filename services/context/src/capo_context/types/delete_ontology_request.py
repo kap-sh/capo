@@ -14,7 +14,7 @@ class DeleteOntologyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteOntologyRequest) -> dict:
+def _serialize_cbor(value: DeleteOntologyRequest) -> dict:
     out: dict = {}
     out["ontologyId"] = value["ontology_id"]
     return out

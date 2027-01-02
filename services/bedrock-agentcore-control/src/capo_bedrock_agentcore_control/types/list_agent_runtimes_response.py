@@ -17,13 +17,13 @@ class ListAgentRuntimesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentRuntimesResponse:
+def _deserialize_json(data: dict) -> ListAgentRuntimesResponse:
     out: ListAgentRuntimesResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentRuntimes") is not None:
         import capo_bedrock_agentcore_control.types.agent_runtimes
 
         out["agent_runtimes"] = (
-            capo_bedrock_agentcore_control.types.agent_runtimes.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtimes._deserialize_json(
                 data["agentRuntimes"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAgentRuntimesResponse:
     return out
 
 
-def redact_sensitive(value: ListAgentRuntimesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAgentRuntimesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agent_runtimes" in value:
         import capo_bedrock_agentcore_control.types.agent_runtimes
 
         out["agent_runtimes"] = (
-            capo_bedrock_agentcore_control.types.agent_runtimes.redact_sensitive(
+            capo_bedrock_agentcore_control.types.agent_runtimes._redact_sensitive(
                 value["agent_runtimes"]
             )
         )

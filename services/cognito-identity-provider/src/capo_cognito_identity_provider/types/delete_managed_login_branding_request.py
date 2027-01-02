@@ -19,7 +19,7 @@ class DeleteManagedLoginBrandingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteManagedLoginBrandingRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteManagedLoginBrandingRequest) -> dict:
     out: dict = {}
     out["ManagedLoginBrandingId"] = value["managed_login_branding_id"]
     out["UserPoolId"] = value["user_pool_id"]

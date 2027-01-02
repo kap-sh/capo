@@ -23,17 +23,17 @@ class GenerateAccessLogsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateAccessLogsRequest) -> dict:
+def _serialize_json(value: GenerateAccessLogsRequest) -> dict:
     out: dict = {}
     if "start_time" in value:
         import capo_amplify.types.start_time
 
-        out["startTime"] = capo_amplify.types.start_time.serialize_json(
+        out["startTime"] = capo_amplify.types.start_time._serialize_json(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_amplify.types.end_time
 
-        out["endTime"] = capo_amplify.types.end_time.serialize_json(value["end_time"])
+        out["endTime"] = capo_amplify.types.end_time._serialize_json(value["end_time"])
     out["domainName"] = value["domain_name"]
     return out

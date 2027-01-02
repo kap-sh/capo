@@ -14,13 +14,13 @@ class ServiceNowConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNowConnectorProfileProperties) -> dict:
+def _serialize_json(value: ServiceNowConnectorProfileProperties) -> dict:
     out: dict = {}
     out["instanceUrl"] = value["instance_url"]
     return out
 
 
-def deserialize_json(data: dict) -> ServiceNowConnectorProfileProperties:
+def _deserialize_json(data: dict) -> ServiceNowConnectorProfileProperties:
     out: ServiceNowConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     if data.get("instanceUrl") is not None:
         out["instance_url"] = data["instanceUrl"]

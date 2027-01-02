@@ -62,7 +62,7 @@ class UpdateMobileDeviceAccessRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMobileDeviceAccessRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMobileDeviceAccessRuleRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["MobileDeviceAccessRuleId"] = value["mobile_device_access_rule_id"]
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: UpdateMobileDeviceAccessRuleRequest) -> dict:
     import capo_workmail.types.mobile_device_access_rule_effect
 
     out["Effect"] = (
-        capo_workmail.types.mobile_device_access_rule_effect.serialize_aws_json_1_1(
+        capo_workmail.types.mobile_device_access_rule_effect._serialize_aws_json_1_1(
             value["effect"]
         )
     )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: UpdateMobileDeviceAccessRuleRequest) -> dict:
         import capo_workmail.types.device_type_list
 
         out["DeviceTypes"] = (
-            capo_workmail.types.device_type_list.serialize_aws_json_1_1(
+            capo_workmail.types.device_type_list._serialize_aws_json_1_1(
                 value["device_types"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: UpdateMobileDeviceAccessRuleRequest) -> dict:
         import capo_workmail.types.device_type_list
 
         out["NotDeviceTypes"] = (
-            capo_workmail.types.device_type_list.serialize_aws_json_1_1(
+            capo_workmail.types.device_type_list._serialize_aws_json_1_1(
                 value["not_device_types"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: UpdateMobileDeviceAccessRuleRequest) -> dict:
         import capo_workmail.types.device_model_list
 
         out["DeviceModels"] = (
-            capo_workmail.types.device_model_list.serialize_aws_json_1_1(
+            capo_workmail.types.device_model_list._serialize_aws_json_1_1(
                 value["device_models"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: UpdateMobileDeviceAccessRuleRequest) -> dict:
         import capo_workmail.types.device_model_list
 
         out["NotDeviceModels"] = (
-            capo_workmail.types.device_model_list.serialize_aws_json_1_1(
+            capo_workmail.types.device_model_list._serialize_aws_json_1_1(
                 value["not_device_models"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_aws_json_1_1(value: UpdateMobileDeviceAccessRuleRequest) -> dict:
         import capo_workmail.types.device_operating_system_list
 
         out["DeviceOperatingSystems"] = (
-            capo_workmail.types.device_operating_system_list.serialize_aws_json_1_1(
+            capo_workmail.types.device_operating_system_list._serialize_aws_json_1_1(
                 value["device_operating_systems"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_aws_json_1_1(value: UpdateMobileDeviceAccessRuleRequest) -> dict:
         import capo_workmail.types.device_operating_system_list
 
         out["NotDeviceOperatingSystems"] = (
-            capo_workmail.types.device_operating_system_list.serialize_aws_json_1_1(
+            capo_workmail.types.device_operating_system_list._serialize_aws_json_1_1(
                 value["not_device_operating_systems"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_aws_json_1_1(value: UpdateMobileDeviceAccessRuleRequest) -> dict:
         import capo_workmail.types.device_user_agent_list
 
         out["DeviceUserAgents"] = (
-            capo_workmail.types.device_user_agent_list.serialize_aws_json_1_1(
+            capo_workmail.types.device_user_agent_list._serialize_aws_json_1_1(
                 value["device_user_agents"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_aws_json_1_1(value: UpdateMobileDeviceAccessRuleRequest) -> dict:
         import capo_workmail.types.device_user_agent_list
 
         out["NotDeviceUserAgents"] = (
-            capo_workmail.types.device_user_agent_list.serialize_aws_json_1_1(
+            capo_workmail.types.device_user_agent_list._serialize_aws_json_1_1(
                 value["not_device_user_agents"]
             )
         )

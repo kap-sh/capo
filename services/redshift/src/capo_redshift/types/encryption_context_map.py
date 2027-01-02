@@ -13,7 +13,7 @@ EncryptionContextMap: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     input_to_serialize: EncryptionContextMap, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     for n, (key, value) in enumerate(input_to_serialize.items(), 1):
@@ -21,7 +21,7 @@ def serialize_query(
         pairs.append((f"{prefix}.entry.{n}.value", str(value)))
 
 
-def deserialize_query(el: Element) -> EncryptionContextMap:
+def _deserialize_query(el: Element) -> EncryptionContextMap:
     out: EncryptionContextMap = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -34,7 +34,7 @@ def deserialize_query(el: Element) -> EncryptionContextMap:
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     input_to_serialize: EncryptionContextMap, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     for n, (key, value) in enumerate(input_to_serialize.items(), 1):
@@ -42,7 +42,7 @@ def serialize_query_flat(
         pairs.append((f"{prefix}.{n}.value", str(value)))
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EncryptionContextMap:
+def _deserialize_query_flat(parent: Element, tag: str) -> EncryptionContextMap:
     out: EncryptionContextMap = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")

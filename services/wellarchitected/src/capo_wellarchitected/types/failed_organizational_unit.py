@@ -18,7 +18,7 @@ class FailedOrganizationalUnit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailedOrganizationalUnit:
+def _deserialize_json(data: dict) -> FailedOrganizationalUnit:
     out: FailedOrganizationalUnit = {}  # type: ignore[typeddict-item]
     if data.get("organizationalUnitId") is not None:
         out["organizational_unit_id"] = data["organizationalUnitId"]

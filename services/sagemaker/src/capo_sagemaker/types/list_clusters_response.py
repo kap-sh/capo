@@ -19,7 +19,7 @@ class ListClustersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListClustersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListClustersResponse:
     out: ListClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListClustersResponse:
         import capo_sagemaker.types.cluster_summaries
 
         out["cluster_summaries"] = (
-            capo_sagemaker.types.cluster_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_summaries._deserialize_aws_json_1_1(
                 data["ClusterSummaries"]
             )
         )

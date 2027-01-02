@@ -21,7 +21,7 @@ class SelfManagedInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfManagedInput) -> dict:
+def _serialize_json(value: SelfManagedInput) -> dict:
     out: dict = {}
     out["resourceConfigurationId"] = value["resource_configuration_id"]
     if "certificate" in value:

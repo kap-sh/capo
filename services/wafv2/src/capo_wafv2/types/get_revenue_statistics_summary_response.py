@@ -16,13 +16,13 @@ class GetRevenueStatisticsSummaryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRevenueStatisticsSummaryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRevenueStatisticsSummaryResponse:
     out: GetRevenueStatisticsSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("RevenueBreakdown") is not None:
         import capo_wafv2.types.revenue_breakdown
 
         out["revenue_breakdown"] = (
-            capo_wafv2.types.revenue_breakdown.deserialize_aws_json_1_1(
+            capo_wafv2.types.revenue_breakdown._deserialize_aws_json_1_1(
                 data["RevenueBreakdown"]
             )
         )

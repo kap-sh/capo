@@ -9,7 +9,7 @@ class GetEndpointAccessRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEndpointAccessRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetEndpointAccessRequest) -> dict:
     out: dict = {}
     out["endpointName"] = value["endpoint_name"]
     return out

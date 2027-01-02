@@ -11,12 +11,12 @@ ContentClassifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentClassifiers) -> list:
+def _serialize_json(value: ContentClassifiers) -> list:
     import capo_sagemaker_a2i_runtime.types.content_classifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker_a2i_runtime.types.content_classifier.serialize_json(item)
+            capo_sagemaker_a2i_runtime.types.content_classifier._serialize_json(item)
         )
     return out

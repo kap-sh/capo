@@ -33,7 +33,7 @@ class ListFirewallRuleDomainsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFirewallRuleDomainsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFirewallRuleDomainsRequest) -> dict:
     out: dict = {}
     out["FirewallRuleGroupId"] = value["firewall_rule_group_id"]
     if "firewall_threat_protection_id" in value:
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ListFirewallRuleDomainsRequest) -> dict:
         import capo_route53resolver.types.list_firewall_rule_domains_query_options
 
         out["QueryOptions"] = (
-            capo_route53resolver.types.list_firewall_rule_domains_query_options.serialize_aws_json_1_1(
+            capo_route53resolver.types.list_firewall_rule_domains_query_options._serialize_aws_json_1_1(
                 value["query_options"]
             )
         )

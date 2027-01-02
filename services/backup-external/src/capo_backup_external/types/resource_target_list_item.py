@@ -44,7 +44,7 @@ class ResourceTargetListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceTargetListItem:
+def _deserialize_json(data: dict) -> ResourceTargetListItem:
     out: ResourceTargetListItem = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ResourceTargetListItem:
         import capo_backup_external.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ResourceTargetListItem:
         import capo_backup_external.types._prelude.timestamp
 
         out["last_synced_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["LastSyncedAt"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> ResourceTargetListItem:
         import capo_backup_external.types.resource_provider_type
 
         out["provider_type"] = (
-            capo_backup_external.types.resource_provider_type.deserialize_json(
+            capo_backup_external.types.resource_provider_type._deserialize_json(
                 data["ProviderType"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> ResourceTargetListItem:
         import capo_backup_external.types.resource_target_status
 
         out["status"] = (
-            capo_backup_external.types.resource_target_status.deserialize_json(
+            capo_backup_external.types.resource_target_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> ResourceTargetListItem:
         import capo_backup_external.types.resource_target_type
 
         out["target_type"] = (
-            capo_backup_external.types.resource_target_type.deserialize_json(
+            capo_backup_external.types.resource_target_type._deserialize_json(
                 data["TargetType"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> ResourceTargetListItem:
         import capo_backup_external.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_backup_external.types._prelude.timestamp.deserialize_json(
+            capo_backup_external.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

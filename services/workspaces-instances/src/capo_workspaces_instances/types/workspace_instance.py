@@ -26,13 +26,13 @@ class WorkspaceInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkspaceInstance:
+def _deserialize_aws_json_1_0(data: dict) -> WorkspaceInstance:
     out: WorkspaceInstance = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionState") is not None:
         import capo_workspaces_instances.types.provision_state_enum
 
         out["provision_state"] = (
-            capo_workspaces_instances.types.provision_state_enum.deserialize_aws_json_1_0(
+            capo_workspaces_instances.types.provision_state_enum._deserialize_aws_json_1_0(
                 data["ProvisionState"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkspaceInstance:
         import capo_workspaces_instances.types.ec2_managed_instance
 
         out["ec2_managed_instance"] = (
-            capo_workspaces_instances.types.ec2_managed_instance.deserialize_aws_json_1_0(
+            capo_workspaces_instances.types.ec2_managed_instance._deserialize_aws_json_1_0(
                 data["EC2ManagedInstance"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_aws_json_1_0(data: dict) -> WorkspaceInstance:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkspaceInstance:
+def _deserialize_cbor(data: dict) -> WorkspaceInstance:
     out: WorkspaceInstance = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionState") is not None:
         import capo_workspaces_instances.types.provision_state_enum
 
         out["provision_state"] = (
-            capo_workspaces_instances.types.provision_state_enum.deserialize_cbor(
+            capo_workspaces_instances.types.provision_state_enum._deserialize_cbor(
                 data["ProvisionState"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_cbor(data: dict) -> WorkspaceInstance:
         import capo_workspaces_instances.types.ec2_managed_instance
 
         out["ec2_managed_instance"] = (
-            capo_workspaces_instances.types.ec2_managed_instance.deserialize_cbor(
+            capo_workspaces_instances.types.ec2_managed_instance._deserialize_cbor(
                 data["EC2ManagedInstance"]
             )
         )

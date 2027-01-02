@@ -68,7 +68,7 @@ class PortalSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PortalSummary:
+def _deserialize_json(data: dict) -> PortalSummary:
     out: PortalSummary = {}  # type: ignore[typeddict-item]
     if data.get("portalArn") is not None:
         out["portal_arn"] = data["portalArn"]
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> PortalSummary:
     if data.get("creationDate") is not None:
         import capo_workspaces_web.types.timestamp
 
-        out["creation_date"] = capo_workspaces_web.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_workspaces_web.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     if data.get("browserSettingsArn") is not None:
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> PortalSummary:
     return out
 
 
-def redact_sensitive(value: PortalSummary) -> dict[str, Any]:
+def _redact_sensitive(value: PortalSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

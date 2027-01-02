@@ -16,7 +16,7 @@ class ExperimentTemplateReportConfigurationDataSourcesInput(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: ExperimentTemplateReportConfigurationDataSourcesInput,
 ) -> dict:
     out: dict = {}
@@ -24,7 +24,7 @@ def serialize_json(
         import capo_fis.types.report_configuration_cloud_watch_dashboard_input_list
 
         out["cloudWatchDashboards"] = (
-            capo_fis.types.report_configuration_cloud_watch_dashboard_input_list.serialize_json(
+            capo_fis.types.report_configuration_cloud_watch_dashboard_input_list._serialize_json(
                 value["cloud_watch_dashboards"]
             )
         )

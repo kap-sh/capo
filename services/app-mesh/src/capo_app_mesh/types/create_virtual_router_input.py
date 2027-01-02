@@ -27,16 +27,16 @@ class CreateVirtualRouterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVirtualRouterInput) -> dict:
+def _serialize_json(value: CreateVirtualRouterInput) -> dict:
     out: dict = {}
     out["virtualRouterName"] = value["virtual_router_name"]
     import capo_app_mesh.types.virtual_router_spec
 
-    out["spec"] = capo_app_mesh.types.virtual_router_spec.serialize_json(value["spec"])
+    out["spec"] = capo_app_mesh.types.virtual_router_spec._serialize_json(value["spec"])
     if "tags" in value:
         import capo_app_mesh.types.tag_list
 
-        out["tags"] = capo_app_mesh.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_app_mesh.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

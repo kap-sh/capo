@@ -51,7 +51,7 @@ class CreateApplicationVersionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateApplicationVersionMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -62,7 +62,7 @@ def serialize_query(
     if "source_build_information" in value:
         import capo_elastic_beanstalk.types.source_build_information
 
-        capo_elastic_beanstalk.types.source_build_information.serialize_query(
+        capo_elastic_beanstalk.types.source_build_information._serialize_query(
             value["source_build_information"],
             pairs,
             f"{key_prefix}SourceBuildInformation",
@@ -70,13 +70,13 @@ def serialize_query(
     if "source_bundle" in value:
         import capo_elastic_beanstalk.types.s3_location
 
-        capo_elastic_beanstalk.types.s3_location.serialize_query(
+        capo_elastic_beanstalk.types.s3_location._serialize_query(
             value["source_bundle"], pairs, f"{key_prefix}SourceBundle"
         )
     if "build_configuration" in value:
         import capo_elastic_beanstalk.types.build_configuration
 
-        capo_elastic_beanstalk.types.build_configuration.serialize_query(
+        capo_elastic_beanstalk.types.build_configuration._serialize_query(
             value["build_configuration"], pairs, f"{key_prefix}BuildConfiguration"
         )
     if "auto_create_application" in value:
@@ -91,12 +91,12 @@ def serialize_query(
     if "tags" in value:
         import capo_elastic_beanstalk.types.tags
 
-        capo_elastic_beanstalk.types.tags.serialize_query(
+        capo_elastic_beanstalk.types.tags._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "image_configuration" in value:
         import capo_elastic_beanstalk.types.image_configuration
 
-        capo_elastic_beanstalk.types.image_configuration.serialize_query(
+        capo_elastic_beanstalk.types.image_configuration._serialize_query(
             value["image_configuration"], pairs, f"{key_prefix}ImageConfiguration"
         )

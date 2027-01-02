@@ -24,7 +24,7 @@ class ListPendingInvitationResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPendingInvitationResourcesRequest) -> dict:
+def _serialize_json(value: ListPendingInvitationResourcesRequest) -> dict:
     out: dict = {}
     out["resourceShareInvitationArn"] = value["resource_share_invitation_arn"]
     if "next_token" in value:
@@ -35,7 +35,7 @@ def serialize_json(value: ListPendingInvitationResourcesRequest) -> dict:
         import capo_ram.types.resource_region_scope_filter
 
         out["resourceRegionScope"] = (
-            capo_ram.types.resource_region_scope_filter.serialize_json(
+            capo_ram.types.resource_region_scope_filter._serialize_json(
                 value["resource_region_scope"]
             )
         )

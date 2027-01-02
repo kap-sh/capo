@@ -7,5 +7,5 @@ JwkKeyType: TypeAlias = Literal["EC",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JwkKeyType) -> str:
+def _serialize_json(value: JwkKeyType) -> str:
     return value

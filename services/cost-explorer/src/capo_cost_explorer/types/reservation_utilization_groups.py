@@ -11,7 +11,7 @@ ReservationUtilizationGroups: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReservationUtilizationGroups:
+def _deserialize_aws_json_1_1(data: list) -> ReservationUtilizationGroups:
     import capo_cost_explorer.types.reservation_utilization_group
 
     out: ReservationUtilizationGroups = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ReservationUtilizationGroups:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.reservation_utilization_group.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.reservation_utilization_group._deserialize_aws_json_1_1(
                 item
             )
         )

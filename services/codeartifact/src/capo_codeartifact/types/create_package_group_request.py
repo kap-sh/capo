@@ -31,7 +31,7 @@ class CreatePackageGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackageGroupRequest) -> dict:
+def _serialize_json(value: CreatePackageGroupRequest) -> dict:
     out: dict = {}
     out["packageGroup"] = value["package_group"]
     if "contact_info" in value:
@@ -41,5 +41,5 @@ def serialize_json(value: CreatePackageGroupRequest) -> dict:
     if "tags" in value:
         import capo_codeartifact.types.tag_list
 
-        out["tags"] = capo_codeartifact.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_codeartifact.types.tag_list._serialize_json(value["tags"])
     return out

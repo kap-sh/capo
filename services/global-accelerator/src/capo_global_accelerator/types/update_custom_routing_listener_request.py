@@ -17,13 +17,13 @@ class UpdateCustomRoutingListenerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCustomRoutingListenerRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCustomRoutingListenerRequest) -> dict:
     out: dict = {}
     out["ListenerArn"] = value["listener_arn"]
     import capo_global_accelerator.types.port_ranges
 
     out["PortRanges"] = (
-        capo_global_accelerator.types.port_ranges.serialize_aws_json_1_1(
+        capo_global_accelerator.types.port_ranges._serialize_aws_json_1_1(
             value["port_ranges"]
         )
     )

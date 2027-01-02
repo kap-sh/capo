@@ -21,7 +21,7 @@ class ClusterDbRevisionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterDbRevisionsMessage:
+def _deserialize_query(el: Element) -> ClusterDbRevisionsMessage:
     out: ClusterDbRevisionsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_query(el: Element) -> ClusterDbRevisionsMessage:
         import capo_redshift.types.cluster_db_revisions_list
 
         out["cluster_db_revisions"] = (
-            capo_redshift.types.cluster_db_revisions_list.deserialize_query(
+            capo_redshift.types.cluster_db_revisions_list._deserialize_query(
                 child_cluster_db_revisions
             )
         )

@@ -144,7 +144,7 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[
             AsyncSageMakerFeatureStoreRuntimeClientConfig
@@ -227,7 +227,7 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetRecord")
         )
         input_: capo_sagemaker_featurestore_runtime.types.batch_get_record_request.BatchGetRecordRequest = {}
@@ -292,7 +292,7 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchWriteRecord")
         )
         input_: capo_sagemaker_featurestore_runtime.types.batch_write_record_request.BatchWriteRecordRequest = {}
@@ -359,7 +359,7 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecord")
         )
         input_: capo_sagemaker_featurestore_runtime.types.delete_record_request.DeleteRecordRequest = {
@@ -433,7 +433,7 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecord")
         )
         input_: capo_sagemaker_featurestore_runtime.types.get_record_request.GetRecordRequest = {
@@ -510,7 +510,7 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecords")
         )
         input_: capo_sagemaker_featurestore_runtime.types.list_records_request.ListRecordsRequest = {
@@ -611,7 +611,7 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRecord")
         )
         input_: capo_sagemaker_featurestore_runtime.types.put_record_request.PutRecordRequest = {
@@ -692,7 +692,7 @@ class AsyncSageMakerFeatureStoreRuntimeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRecord")
         )
         input_: capo_sagemaker_featurestore_runtime.types.update_record_request.UpdateRecordRequest = {

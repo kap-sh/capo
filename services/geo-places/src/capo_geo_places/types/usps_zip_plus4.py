@@ -16,20 +16,20 @@ class UspsZipPlus4(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UspsZipPlus4:
+def _deserialize_json(data: dict) -> UspsZipPlus4:
     out: UspsZipPlus4 = {}  # type: ignore[typeddict-item]
     if data.get("RecordTypeCode") is not None:
         import capo_geo_places.types.record_type_code
 
         out["record_type_code"] = (
-            capo_geo_places.types.record_type_code.deserialize_json(
+            capo_geo_places.types.record_type_code._deserialize_json(
                 data["RecordTypeCode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UspsZipPlus4) -> dict[str, Any]:
+def _redact_sensitive(value: UspsZipPlus4) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "record_type_code" in value:
         out["record_type_code"] = "*** Sensitive Data Redacted ***"

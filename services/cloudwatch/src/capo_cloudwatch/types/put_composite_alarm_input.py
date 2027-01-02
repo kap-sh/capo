@@ -54,7 +54,7 @@ class PutCompositeAlarmInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutCompositeAlarmInput) -> dict:
+def _serialize_aws_json_1_0(value: PutCompositeAlarmInput) -> dict:
     out: dict = {}
     if "actions_enabled" in value:
         out["ActionsEnabled"] = value["actions_enabled"]
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: PutCompositeAlarmInput) -> dict:
         import capo_cloudwatch.types.resource_list
 
         out["AlarmActions"] = (
-            capo_cloudwatch.types.resource_list.serialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_list._serialize_aws_json_1_0(
                 value["alarm_actions"]
             )
         )
@@ -76,20 +76,20 @@ def serialize_aws_json_1_0(value: PutCompositeAlarmInput) -> dict:
         import capo_cloudwatch.types.resource_list
 
         out["InsufficientDataActions"] = (
-            capo_cloudwatch.types.resource_list.serialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_list._serialize_aws_json_1_0(
                 value["insufficient_data_actions"]
             )
         )
     if "ok_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        out["OKActions"] = capo_cloudwatch.types.resource_list.serialize_aws_json_1_0(
+        out["OKActions"] = capo_cloudwatch.types.resource_list._serialize_aws_json_1_0(
             value["ok_actions"]
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "actions_suppressor" in value:
@@ -104,7 +104,7 @@ def serialize_aws_json_1_0(value: PutCompositeAlarmInput) -> dict:
         import capo_cloudwatch.types.action_configuration
 
         out["ActionConfiguration"] = (
-            capo_cloudwatch.types.action_configuration.serialize_aws_json_1_0(
+            capo_cloudwatch.types.action_configuration._serialize_aws_json_1_0(
                 value["action_configuration"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_aws_json_1_0(value: PutCompositeAlarmInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutCompositeAlarmInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -126,7 +126,7 @@ def serialize_query(
     if "alarm_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        capo_cloudwatch.types.resource_list.serialize_query(
+        capo_cloudwatch.types.resource_list._serialize_query(
             value["alarm_actions"], pairs, f"{key_prefix}AlarmActions"
         )
     if "alarm_description" in value:
@@ -138,7 +138,7 @@ def serialize_query(
     if "insufficient_data_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        capo_cloudwatch.types.resource_list.serialize_query(
+        capo_cloudwatch.types.resource_list._serialize_query(
             value["insufficient_data_actions"],
             pairs,
             f"{key_prefix}InsufficientDataActions",
@@ -146,13 +146,13 @@ def serialize_query(
     if "ok_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        capo_cloudwatch.types.resource_list.serialize_query(
+        capo_cloudwatch.types.resource_list._serialize_query(
             value["ok_actions"], pairs, f"{key_prefix}OKActions"
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        capo_cloudwatch.types.tag_list.serialize_query(
+        capo_cloudwatch.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "actions_suppressor" in value:
@@ -176,20 +176,20 @@ def serialize_query(
     if "action_configuration" in value:
         import capo_cloudwatch.types.action_configuration
 
-        capo_cloudwatch.types.action_configuration.serialize_query(
+        capo_cloudwatch.types.action_configuration._serialize_query(
             value["action_configuration"], pairs, f"{key_prefix}ActionConfiguration"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutCompositeAlarmInput) -> dict:
+def _serialize_cbor(value: PutCompositeAlarmInput) -> dict:
     out: dict = {}
     if "actions_enabled" in value:
         out["ActionsEnabled"] = value["actions_enabled"]
     if "alarm_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        out["AlarmActions"] = capo_cloudwatch.types.resource_list.serialize_cbor(
+        out["AlarmActions"] = capo_cloudwatch.types.resource_list._serialize_cbor(
             value["alarm_actions"]
         )
     if "alarm_description" in value:
@@ -202,20 +202,20 @@ def serialize_cbor(value: PutCompositeAlarmInput) -> dict:
         import capo_cloudwatch.types.resource_list
 
         out["InsufficientDataActions"] = (
-            capo_cloudwatch.types.resource_list.serialize_cbor(
+            capo_cloudwatch.types.resource_list._serialize_cbor(
                 value["insufficient_data_actions"]
             )
         )
     if "ok_actions" in value:
         import capo_cloudwatch.types.resource_list
 
-        out["OKActions"] = capo_cloudwatch.types.resource_list.serialize_cbor(
+        out["OKActions"] = capo_cloudwatch.types.resource_list._serialize_cbor(
             value["ok_actions"]
         )
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_cbor(value["tags"])
     if "actions_suppressor" in value:
         out["ActionsSuppressor"] = value["actions_suppressor"]
     if "actions_suppressor_wait_period" in value:
@@ -228,7 +228,7 @@ def serialize_cbor(value: PutCompositeAlarmInput) -> dict:
         import capo_cloudwatch.types.action_configuration
 
         out["ActionConfiguration"] = (
-            capo_cloudwatch.types.action_configuration.serialize_cbor(
+            capo_cloudwatch.types.action_configuration._serialize_cbor(
                 value["action_configuration"]
             )
         )

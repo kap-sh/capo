@@ -126,52 +126,54 @@ def build_request(
     url = endpoint.url.rstrip("/") + "/v2/styles/{Style}/descriptor"
     url = url.replace(
         "{Style}",
-        quote(capo_geo_maps.types.map_style.serialize_json(input_["style"]), safe=""),
+        quote(capo_geo_maps.types.map_style._serialize_json(input_["style"]), safe=""),
     )
     params: list[tuple[str, str]] = []
     if "color_scheme" in input_:
         params.append(
             (
                 "color-scheme",
-                capo_geo_maps.types.color_scheme.serialize_json(input_["color_scheme"]),
+                capo_geo_maps.types.color_scheme._serialize_json(
+                    input_["color_scheme"]
+                ),
             )
         )
     if "political_view" in input_:
         params.append(("political-view", input_["political_view"]))
     if "terrain" in input_:
         params.append(
-            ("terrain", capo_geo_maps.types.terrain.serialize_json(input_["terrain"]))
+            ("terrain", capo_geo_maps.types.terrain._serialize_json(input_["terrain"]))
         )
     if "contour_density" in input_:
         params.append(
             (
                 "contour-density",
-                capo_geo_maps.types.contour_density.serialize_json(
+                capo_geo_maps.types.contour_density._serialize_json(
                     input_["contour_density"]
                 ),
             )
         )
     if "traffic" in input_:
         params.append(
-            ("traffic", capo_geo_maps.types.traffic.serialize_json(input_["traffic"]))
+            ("traffic", capo_geo_maps.types.traffic._serialize_json(input_["traffic"]))
         )
     if "travel_modes" in input_:
         for item in input_["travel_modes"]:
             params.append(
-                ("travel-modes", capo_geo_maps.types.travel_mode.serialize_json(item))
+                ("travel-modes", capo_geo_maps.types.travel_mode._serialize_json(item))
             )
     if "buildings" in input_:
         params.append(
             (
                 "buildings",
-                capo_geo_maps.types.buildings.serialize_json(input_["buildings"]),
+                capo_geo_maps.types.buildings._serialize_json(input_["buildings"]),
             )
         )
     if "poi_density" in input_:
         params.append(
             (
                 "poi-density",
-                capo_geo_maps.types.poi_density.serialize_json(input_["poi_density"]),
+                capo_geo_maps.types.poi_density._serialize_json(input_["poi_density"]),
             )
         )
     if "poi_categories" in input_:
@@ -179,7 +181,7 @@ def build_request(
             params.append(
                 (
                     "poi-categories",
-                    capo_geo_maps.types.poi_category.serialize_json(item),
+                    capo_geo_maps.types.poi_category._serialize_json(item),
                 )
             )
     if "key" in input_:

@@ -28,7 +28,7 @@ class UpdateRelayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateRelayRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateRelayRequest) -> dict:
     out: dict = {}
     out["RelayId"] = value["relay_id"]
     if "relay_name" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: UpdateRelayRequest) -> dict:
         import capo_mailmanager.types.relay_authentication
 
         out["Authentication"] = (
-            capo_mailmanager.types.relay_authentication.serialize_aws_json_1_0(
+            capo_mailmanager.types.relay_authentication._serialize_aws_json_1_0(
                 value["authentication"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: UpdateRelayRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateRelayRequest) -> dict:
+def _serialize_cbor(value: UpdateRelayRequest) -> dict:
     out: dict = {}
     out["RelayId"] = value["relay_id"]
     if "relay_name" in value:
@@ -62,7 +62,7 @@ def serialize_cbor(value: UpdateRelayRequest) -> dict:
         import capo_mailmanager.types.relay_authentication
 
         out["Authentication"] = (
-            capo_mailmanager.types.relay_authentication.serialize_cbor(
+            capo_mailmanager.types.relay_authentication._serialize_cbor(
                 value["authentication"]
             )
         )

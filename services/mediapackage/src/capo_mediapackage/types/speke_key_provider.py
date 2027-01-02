@@ -29,7 +29,7 @@ class SpekeKeyProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpekeKeyProvider) -> dict:
+def _serialize_json(value: SpekeKeyProvider) -> dict:
     out: dict = {}
     if "certificate_arn" in value:
         out["certificateArn"] = value["certificate_arn"]
@@ -37,7 +37,7 @@ def serialize_json(value: SpekeKeyProvider) -> dict:
         import capo_mediapackage.types.encryption_contract_configuration
 
         out["encryptionContractConfiguration"] = (
-            capo_mediapackage.types.encryption_contract_configuration.serialize_json(
+            capo_mediapackage.types.encryption_contract_configuration._serialize_json(
                 value["encryption_contract_configuration"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: SpekeKeyProvider) -> dict:
     if "system_ids" in value:
         import capo_mediapackage.types.__list_of__string
 
-        out["systemIds"] = capo_mediapackage.types.__list_of__string.serialize_json(
+        out["systemIds"] = capo_mediapackage.types.__list_of__string._serialize_json(
             value["system_ids"]
         )
     if "url" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: SpekeKeyProvider) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SpekeKeyProvider:
+def _deserialize_json(data: dict) -> SpekeKeyProvider:
     out: SpekeKeyProvider = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:
         out["certificate_arn"] = data["certificateArn"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> SpekeKeyProvider:
         import capo_mediapackage.types.encryption_contract_configuration
 
         out["encryption_contract_configuration"] = (
-            capo_mediapackage.types.encryption_contract_configuration.deserialize_json(
+            capo_mediapackage.types.encryption_contract_configuration._deserialize_json(
                 data["encryptionContractConfiguration"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> SpekeKeyProvider:
     if data.get("systemIds") is not None:
         import capo_mediapackage.types.__list_of__string
 
-        out["system_ids"] = capo_mediapackage.types.__list_of__string.deserialize_json(
+        out["system_ids"] = capo_mediapackage.types.__list_of__string._deserialize_json(
             data["systemIds"]
         )
     if data.get("url") is not None:

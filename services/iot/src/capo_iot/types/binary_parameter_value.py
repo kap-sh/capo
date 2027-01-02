@@ -7,9 +7,9 @@ BinaryParameterValue: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BinaryParameterValue) -> str:
+def _serialize_json(value: BinaryParameterValue) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_json(data: str) -> BinaryParameterValue:
+def _deserialize_json(data: str) -> BinaryParameterValue:
     return base64.b64decode(data)

@@ -20,7 +20,7 @@ class ConditionExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionExpression) -> dict:
+def _serialize_json(value: ConditionExpression) -> dict:
     out: dict = {}
     out["Condition"] = value["condition"]
     if "value" in value:
@@ -29,7 +29,7 @@ def serialize_json(value: ConditionExpression) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConditionExpression:
+def _deserialize_json(data: dict) -> ConditionExpression:
     out: ConditionExpression = {}  # type: ignore[typeddict-item]
     if data.get("Condition") is not None:
         out["condition"] = data["Condition"]

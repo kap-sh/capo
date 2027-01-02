@@ -19,7 +19,7 @@ class TemplateSSMDocumentDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TemplateSSMDocumentDetails) -> dict:
+def _serialize_aws_json_1_1(value: TemplateSSMDocumentDetails) -> dict:
     out: dict = {}
     out["DocumentName"] = value["document_name"]
     if "document_version" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: TemplateSSMDocumentDetails) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TemplateSSMDocumentDetails:
+def _deserialize_aws_json_1_1(data: dict) -> TemplateSSMDocumentDetails:
     out: TemplateSSMDocumentDetails = {}  # type: ignore[typeddict-item]
     if data.get("DocumentName") is not None:
         out["document_name"] = data["DocumentName"]

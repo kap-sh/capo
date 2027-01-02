@@ -11,7 +11,7 @@ SecretVersionsListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SecretVersionsListType:
+def _deserialize_aws_json_1_1(data: list) -> SecretVersionsListType:
     import capo_secrets_manager.types.secret_versions_list_entry
 
     out: SecretVersionsListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SecretVersionsListType:
         if item is None:
             continue
         out.append(
-            capo_secrets_manager.types.secret_versions_list_entry.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_versions_list_entry._deserialize_aws_json_1_1(
                 item
             )
         )

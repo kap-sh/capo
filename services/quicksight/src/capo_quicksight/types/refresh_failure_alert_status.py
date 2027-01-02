@@ -9,9 +9,9 @@ RefreshFailureAlertStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RefreshFailureAlertStatus) -> str:
+def _serialize_json(value: RefreshFailureAlertStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RefreshFailureAlertStatus:
+def _deserialize_json(data: str) -> RefreshFailureAlertStatus:
     return cast(RefreshFailureAlertStatus, data)

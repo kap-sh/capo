@@ -22,7 +22,7 @@ class RegisteredAzureIdentityDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredAzureIdentityDetails) -> dict:
+def _serialize_json(value: RegisteredAzureIdentityDetails) -> dict:
     out: dict = {}
     out["tenantId"] = value["tenant_id"]
     out["clientId"] = value["client_id"]
@@ -30,14 +30,14 @@ def serialize_json(value: RegisteredAzureIdentityDetails) -> dict:
     import capo_devops_agent.types.web_identity_token_audience_list
 
     out["webIdentityTokenAudiences"] = (
-        capo_devops_agent.types.web_identity_token_audience_list.serialize_json(
+        capo_devops_agent.types.web_identity_token_audience_list._serialize_json(
             value["web_identity_token_audiences"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RegisteredAzureIdentityDetails:
+def _deserialize_json(data: dict) -> RegisteredAzureIdentityDetails:
     out: RegisteredAzureIdentityDetails = {}  # type: ignore[typeddict-item]
     if data.get("tenantId") is not None:
         out["tenant_id"] = data["tenantId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> RegisteredAzureIdentityDetails:
         import capo_devops_agent.types.web_identity_token_audience_list
 
         out["web_identity_token_audiences"] = (
-            capo_devops_agent.types.web_identity_token_audience_list.deserialize_json(
+            capo_devops_agent.types.web_identity_token_audience_list._deserialize_json(
                 data["webIdentityTokenAudiences"]
             )
         )

@@ -26,7 +26,7 @@ class CapabilitySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CapabilitySummary:
+def _deserialize_aws_json_1_0(data: dict) -> CapabilitySummary:
     out: CapabilitySummary = {}  # type: ignore[typeddict-item]
     if data.get("capabilityId") is not None:
         out["capability_id"] = data["capabilityId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilitySummary:
     if data.get("type") is not None:
         import capo_b2bi.types.capability_type
 
-        out["type"] = capo_b2bi.types.capability_type.deserialize_aws_json_1_0(
+        out["type"] = capo_b2bi.types.capability_type._deserialize_aws_json_1_0(
             data["type"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilitySummary:
     if data.get("createdAt") is not None:
         import capo_b2bi.types.created_date
 
-        out["created_at"] = capo_b2bi.types.created_date.deserialize_aws_json_1_0(
+        out["created_at"] = capo_b2bi.types.created_date._deserialize_aws_json_1_0(
             data["createdAt"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> CapabilitySummary:
     if data.get("modifiedAt") is not None:
         import capo_b2bi.types.modified_date
 
-        out["modified_at"] = capo_b2bi.types.modified_date.deserialize_aws_json_1_0(
+        out["modified_at"] = capo_b2bi.types.modified_date._deserialize_aws_json_1_0(
             data["modifiedAt"]
         )
     return out

@@ -21,13 +21,13 @@ class ListPortalProductsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPortalProductsResponse:
+def _deserialize_json(data: dict) -> ListPortalProductsResponse:
     out: ListPortalProductsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_apigatewayv2.types.__list_of_portal_product_summary
 
         out["items"] = (
-            capo_apigatewayv2.types.__list_of_portal_product_summary.deserialize_json(
+            capo_apigatewayv2.types.__list_of_portal_product_summary._deserialize_json(
                 data["items"]
             )
         )

@@ -23,7 +23,7 @@ class UpdateSyncBlockerOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateSyncBlockerOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateSyncBlockerOutput:
     out: UpdateSyncBlockerOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceName") is not None:
         out["resource_name"] = data["ResourceName"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateSyncBlockerOutput:
         import capo_codeconnections.types.sync_blocker
 
         out["sync_blocker"] = (
-            capo_codeconnections.types.sync_blocker.deserialize_aws_json_1_0(
+            capo_codeconnections.types.sync_blocker._deserialize_aws_json_1_0(
                 data["SyncBlocker"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateSyncBlockerOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateSyncBlockerOutput:
+def _deserialize_cbor(data: dict) -> UpdateSyncBlockerOutput:
     out: UpdateSyncBlockerOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceName") is not None:
         out["resource_name"] = data["ResourceName"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> UpdateSyncBlockerOutput:
     if data.get("SyncBlocker") is not None:
         import capo_codeconnections.types.sync_blocker
 
-        out["sync_blocker"] = capo_codeconnections.types.sync_blocker.deserialize_cbor(
+        out["sync_blocker"] = capo_codeconnections.types.sync_blocker._deserialize_cbor(
             data["SyncBlocker"]
         )
     else:

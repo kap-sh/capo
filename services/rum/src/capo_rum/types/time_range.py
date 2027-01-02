@@ -16,7 +16,7 @@ class TimeRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeRange) -> dict:
+def _serialize_json(value: TimeRange) -> dict:
     out: dict = {}
     out["After"] = value.get("after", 0)
     out["Before"] = value.get("before", 0)

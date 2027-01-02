@@ -21,7 +21,7 @@ class ApiGatewayProxyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiGatewayProxyInput) -> dict:
+def _serialize_json(value: ApiGatewayProxyInput) -> dict:
     out: dict = {}
     if "endpoint_type" in value:
         out["EndpointType"] = value["endpoint_type"]
@@ -30,7 +30,7 @@ def serialize_json(value: ApiGatewayProxyInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ApiGatewayProxyInput:
+def _deserialize_json(data: dict) -> ApiGatewayProxyInput:
     out: ApiGatewayProxyInput = {}  # type: ignore[typeddict-item]
     if data.get("EndpointType") is not None:
         out["endpoint_type"] = data["EndpointType"]

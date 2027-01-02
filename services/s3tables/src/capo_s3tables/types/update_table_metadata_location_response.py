@@ -26,7 +26,7 @@ class UpdateTableMetadataLocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTableMetadataLocationResponse:
+def _deserialize_json(data: dict) -> UpdateTableMetadataLocationResponse:
     out: UpdateTableMetadataLocationResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> UpdateTableMetadataLocationResponse:
     if data.get("namespace") is not None:
         import capo_s3tables.types.namespace_list
 
-        out["namespace"] = capo_s3tables.types.namespace_list.deserialize_json(
+        out["namespace"] = capo_s3tables.types.namespace_list._deserialize_json(
             data["namespace"]
         )
     else:

@@ -14,25 +14,25 @@ class ServiceReportConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceReportConfiguration) -> dict:
+def _serialize_json(value: ServiceReportConfiguration) -> dict:
     out: dict = {}
     import capo_resiliencehubv2.types.report_output_configuration_list
 
     out["reportOutputs"] = (
-        capo_resiliencehubv2.types.report_output_configuration_list.serialize_json(
+        capo_resiliencehubv2.types.report_output_configuration_list._serialize_json(
             value["report_outputs"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ServiceReportConfiguration:
+def _deserialize_json(data: dict) -> ServiceReportConfiguration:
     out: ServiceReportConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("reportOutputs") is not None:
         import capo_resiliencehubv2.types.report_output_configuration_list
 
         out["report_outputs"] = (
-            capo_resiliencehubv2.types.report_output_configuration_list.deserialize_json(
+            capo_resiliencehubv2.types.report_output_configuration_list._deserialize_json(
                 data["reportOutputs"]
             )
         )

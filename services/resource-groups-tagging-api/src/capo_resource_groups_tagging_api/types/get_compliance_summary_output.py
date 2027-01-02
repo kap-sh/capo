@@ -21,13 +21,13 @@ class GetComplianceSummaryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetComplianceSummaryOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetComplianceSummaryOutput:
     out: GetComplianceSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("SummaryList") is not None:
         import capo_resource_groups_tagging_api.types.summary_list
 
         out["summary_list"] = (
-            capo_resource_groups_tagging_api.types.summary_list.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.summary_list._deserialize_aws_json_1_1(
                 data["SummaryList"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetComplianceSummaryOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetComplianceSummaryOutput:
+def _deserialize_cbor(data: dict) -> GetComplianceSummaryOutput:
     out: GetComplianceSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("SummaryList") is not None:
         import capo_resource_groups_tagging_api.types.summary_list
 
         out["summary_list"] = (
-            capo_resource_groups_tagging_api.types.summary_list.deserialize_cbor(
+            capo_resource_groups_tagging_api.types.summary_list._deserialize_cbor(
                 data["SummaryList"]
             )
         )

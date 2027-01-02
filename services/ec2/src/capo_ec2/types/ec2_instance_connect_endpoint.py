@@ -77,7 +77,7 @@ class Ec2InstanceConnectEndpoint(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Ec2InstanceConnectEndpoint:
+def _deserialize_ec2_query(el: Element) -> Ec2InstanceConnectEndpoint:
     out: Ec2InstanceConnectEndpoint = {}  # type: ignore[typeddict-item]
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
@@ -97,7 +97,7 @@ def deserialize_ec2_query(el: Element) -> Ec2InstanceConnectEndpoint:
         import capo_ec2.types.ec2_instance_connect_endpoint_state
 
         out["state"] = (
-            capo_ec2.types.ec2_instance_connect_endpoint_state.deserialize_ec2_query(
+            capo_ec2.types.ec2_instance_connect_endpoint_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -115,7 +115,7 @@ def deserialize_ec2_query(el: Element) -> Ec2InstanceConnectEndpoint:
         import capo_ec2.types.network_interface_id_set
 
         out["network_interface_ids"] = (
-            capo_ec2.types.network_interface_id_set.deserialize_ec2_query(
+            capo_ec2.types.network_interface_id_set._deserialize_ec2_query(
                 child_network_interface_ids
             )
         )
@@ -129,7 +129,7 @@ def deserialize_ec2_query(el: Element) -> Ec2InstanceConnectEndpoint:
     if child_created_at is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["created_at"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["created_at"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_created_at
         )
     child_subnet_id = el.find("subnetId")
@@ -145,7 +145,7 @@ def deserialize_ec2_query(el: Element) -> Ec2InstanceConnectEndpoint:
         import capo_ec2.types.security_group_id_set
 
         out["security_group_ids"] = (
-            capo_ec2.types.security_group_id_set.deserialize_ec2_query(
+            capo_ec2.types.security_group_id_set._deserialize_ec2_query(
                 child_security_group_ids
             )
         )
@@ -153,12 +153,12 @@ def deserialize_ec2_query(el: Element) -> Ec2InstanceConnectEndpoint:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_ip_address_type = el.find("ipAddressType")
     if child_ip_address_type is not None:
         import capo_ec2.types.ip_address_type
 
-        out["ip_address_type"] = capo_ec2.types.ip_address_type.deserialize_ec2_query(
+        out["ip_address_type"] = capo_ec2.types.ip_address_type._deserialize_ec2_query(
             child_ip_address_type
         )
     child_public_dns_names = el.find("publicDnsNames")
@@ -166,7 +166,7 @@ def deserialize_ec2_query(el: Element) -> Ec2InstanceConnectEndpoint:
         import capo_ec2.types.instance_connect_endpoint_public_dns_names
 
         out["public_dns_names"] = (
-            capo_ec2.types.instance_connect_endpoint_public_dns_names.deserialize_ec2_query(
+            capo_ec2.types.instance_connect_endpoint_public_dns_names._deserialize_ec2_query(
                 child_public_dns_names
             )
         )

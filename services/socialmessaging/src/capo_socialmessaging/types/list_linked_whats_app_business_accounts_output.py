@@ -19,13 +19,13 @@ class ListLinkedWhatsAppBusinessAccountsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLinkedWhatsAppBusinessAccountsOutput:
+def _deserialize_json(data: dict) -> ListLinkedWhatsAppBusinessAccountsOutput:
     out: ListLinkedWhatsAppBusinessAccountsOutput = {}  # type: ignore[typeddict-item]
     if data.get("linkedAccounts") is not None:
         import capo_socialmessaging.types.linked_whats_app_business_account_summary_list
 
         out["linked_accounts"] = (
-            capo_socialmessaging.types.linked_whats_app_business_account_summary_list.deserialize_json(
+            capo_socialmessaging.types.linked_whats_app_business_account_summary_list._deserialize_json(
                 data["linkedAccounts"]
             )
         )

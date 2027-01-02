@@ -23,6 +23,6 @@ class DeleteRoleMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRoleMembershipRequest) -> dict:
+def _serialize_json(value: DeleteRoleMembershipRequest) -> dict:
     out: dict = {}
     return out

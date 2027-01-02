@@ -52,7 +52,7 @@ class PrivateConnectionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrivateConnectionSummary:
+def _deserialize_json(data: dict) -> PrivateConnectionSummary:
     out: PrivateConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -61,8 +61,10 @@ def deserialize_json(data: dict) -> PrivateConnectionSummary:
     if data.get("type") is not None:
         import capo_securityagent.types.private_connection_type
 
-        out["type"] = capo_securityagent.types.private_connection_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_securityagent.types.private_connection_type._deserialize_json(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -74,7 +76,7 @@ def deserialize_json(data: dict) -> PrivateConnectionSummary:
         import capo_securityagent.types.private_connection_status
 
         out["status"] = (
-            capo_securityagent.types.private_connection_status.deserialize_json(
+            capo_securityagent.types.private_connection_status._deserialize_json(
                 data["status"]
             )
         )
@@ -103,7 +105,7 @@ def deserialize_json(data: dict) -> PrivateConnectionSummary:
         import capo_securityagent.types.resource_config_dns_resolution
 
         out["dns_resolution"] = (
-            capo_securityagent.types.resource_config_dns_resolution.deserialize_json(
+            capo_securityagent.types.resource_config_dns_resolution._deserialize_json(
                 data["dnsResolution"]
             )
         )
@@ -112,5 +114,5 @@ def deserialize_json(data: dict) -> PrivateConnectionSummary:
     if data.get("tags") is not None:
         import capo_securityagent.types.tag_map
 
-        out["tags"] = capo_securityagent.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_securityagent.types.tag_map._deserialize_json(data["tags"])
     return out

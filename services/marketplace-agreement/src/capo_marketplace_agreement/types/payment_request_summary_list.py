@@ -11,7 +11,7 @@ PaymentRequestSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> PaymentRequestSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> PaymentRequestSummaryList:
     import capo_marketplace_agreement.types.payment_request_summary
 
     out: PaymentRequestSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> PaymentRequestSummaryList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.payment_request_summary.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.payment_request_summary._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> PaymentRequestSummaryList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PaymentRequestSummaryList:
+def _deserialize_cbor(data: list) -> PaymentRequestSummaryList:
     import capo_marketplace_agreement.types.payment_request_summary
 
     out: PaymentRequestSummaryList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> PaymentRequestSummaryList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.payment_request_summary.deserialize_cbor(
+            capo_marketplace_agreement.types.payment_request_summary._deserialize_cbor(
                 item
             )
         )

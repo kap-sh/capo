@@ -10,9 +10,9 @@ Eac3DcFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3DcFilter) -> str:
+def _serialize_json(value: Eac3DcFilter) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3DcFilter:
+def _deserialize_json(data: str) -> Eac3DcFilter:
     return cast(Eac3DcFilter, data)

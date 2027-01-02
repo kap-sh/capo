@@ -20,12 +20,12 @@ class DeployStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeployStep:
+def _deserialize_json(data: dict) -> DeployStep:
     out: DeployStep = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_amplifygen3.types.deployment_step_status
 
-        out["status"] = capo_amplifygen3.types.deployment_step_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.deployment_step_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -37,13 +37,13 @@ def deserialize_json(data: dict) -> DeployStep:
     if data.get("StartedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["started_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["StartedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["ended_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["ended_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["EndedAt"]
         )
     return out

@@ -14,7 +14,7 @@ class DeleteAgentSpaceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAgentSpaceOutput:
+def _deserialize_json(data: dict) -> DeleteAgentSpaceOutput:
     out: DeleteAgentSpaceOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:
         out["agent_space_id"] = data["agentSpaceId"]

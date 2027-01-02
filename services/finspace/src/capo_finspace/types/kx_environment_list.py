@@ -9,12 +9,12 @@ KxEnvironmentList: TypeAlias = list["capo_finspace.types.kx_environment.KxEnviro
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> KxEnvironmentList:
+def _deserialize_json(data: list) -> KxEnvironmentList:
     import capo_finspace.types.kx_environment
 
     out: KxEnvironmentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_finspace.types.kx_environment.deserialize_json(item))
+        out.append(capo_finspace.types.kx_environment._deserialize_json(item))
     return out

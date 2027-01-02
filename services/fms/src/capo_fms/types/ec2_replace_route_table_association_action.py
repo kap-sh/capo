@@ -21,14 +21,14 @@ class EC2ReplaceRouteTableAssociationAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EC2ReplaceRouteTableAssociationAction:
+def _deserialize_aws_json_1_1(data: dict) -> EC2ReplaceRouteTableAssociationAction:
     out: EC2ReplaceRouteTableAssociationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("AssociationId") is not None:
         import capo_fms.types.action_target
 
-        out["association_id"] = capo_fms.types.action_target.deserialize_aws_json_1_1(
+        out["association_id"] = capo_fms.types.action_target._deserialize_aws_json_1_1(
             data["AssociationId"]
         )
     else:
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> EC2ReplaceRouteTableAssociationActio
     if data.get("RouteTableId") is not None:
         import capo_fms.types.action_target
 
-        out["route_table_id"] = capo_fms.types.action_target.deserialize_aws_json_1_1(
+        out["route_table_id"] = capo_fms.types.action_target._deserialize_aws_json_1_1(
             data["RouteTableId"]
         )
     else:
@@ -49,14 +49,14 @@ def deserialize_aws_json_1_1(data: dict) -> EC2ReplaceRouteTableAssociationActio
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EC2ReplaceRouteTableAssociationAction:
+def _deserialize_cbor(data: dict) -> EC2ReplaceRouteTableAssociationAction:
     out: EC2ReplaceRouteTableAssociationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("AssociationId") is not None:
         import capo_fms.types.action_target
 
-        out["association_id"] = capo_fms.types.action_target.deserialize_cbor(
+        out["association_id"] = capo_fms.types.action_target._deserialize_cbor(
             data["AssociationId"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_cbor(data: dict) -> EC2ReplaceRouteTableAssociationAction:
     if data.get("RouteTableId") is not None:
         import capo_fms.types.action_target
 
-        out["route_table_id"] = capo_fms.types.action_target.deserialize_cbor(
+        out["route_table_id"] = capo_fms.types.action_target._deserialize_cbor(
             data["RouteTableId"]
         )
     else:

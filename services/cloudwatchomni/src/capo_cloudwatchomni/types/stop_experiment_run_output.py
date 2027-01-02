@@ -16,12 +16,12 @@ class StopExperimentRunOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StopExperimentRunOutput:
+def _deserialize_cbor(data: dict) -> StopExperimentRunOutput:
     out: StopExperimentRunOutput = {}  # type: ignore[typeddict-item]
     if data.get("run") is not None:
         import capo_cloudwatchomni.types.experiment_run_details
 
-        out["run"] = capo_cloudwatchomni.types.experiment_run_details.deserialize_cbor(
+        out["run"] = capo_cloudwatchomni.types.experiment_run_details._deserialize_cbor(
             data["run"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_cbor(data: dict) -> StopExperimentRunOutput:
     return out
 
 
-def redact_sensitive(value: StopExperimentRunOutput) -> dict[str, Any]:
+def _redact_sensitive(value: StopExperimentRunOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "run" in value:
         import capo_cloudwatchomni.types.experiment_run_details
 
-        out["run"] = capo_cloudwatchomni.types.experiment_run_details.redact_sensitive(
+        out["run"] = capo_cloudwatchomni.types.experiment_run_details._redact_sensitive(
             value["run"]
         )
     return out

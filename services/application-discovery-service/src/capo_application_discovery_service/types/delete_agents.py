@@ -11,13 +11,13 @@ DeleteAgents: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAgents) -> list:
+def _serialize_aws_json_1_1(value: DeleteAgents) -> list:
     import capo_application_discovery_service.types.delete_agent
 
     out: list = []
     for item in value:
         out.append(
-            capo_application_discovery_service.types.delete_agent.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.delete_agent._serialize_aws_json_1_1(
                 item
             )
         )

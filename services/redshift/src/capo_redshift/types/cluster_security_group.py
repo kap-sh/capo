@@ -29,7 +29,7 @@ class ClusterSecurityGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterSecurityGroup:
+def _deserialize_query(el: Element) -> ClusterSecurityGroup:
     out: ClusterSecurityGroup = {}  # type: ignore[typeddict-item]
     child_cluster_security_group_name = el.find("ClusterSecurityGroupName")
     if child_cluster_security_group_name is not None:
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> ClusterSecurityGroup:
         import capo_redshift.types.ec2_security_group_list
 
         out["ec2_security_groups"] = (
-            capo_redshift.types.ec2_security_group_list.deserialize_query(
+            capo_redshift.types.ec2_security_group_list._deserialize_query(
                 child_ec2_security_groups
             )
         )
@@ -52,12 +52,12 @@ def deserialize_query(el: Element) -> ClusterSecurityGroup:
     if child_ip_ranges is not None:
         import capo_redshift.types.ip_range_list
 
-        out["ip_ranges"] = capo_redshift.types.ip_range_list.deserialize_query(
+        out["ip_ranges"] = capo_redshift.types.ip_range_list._deserialize_query(
             child_ip_ranges
         )
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     return out

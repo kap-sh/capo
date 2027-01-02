@@ -59,7 +59,7 @@ class DocumentVersionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentVersionMetadata:
+def _deserialize_json(data: dict) -> DocumentVersionMetadata:
     out: DocumentVersionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -74,26 +74,28 @@ def deserialize_json(data: dict) -> DocumentVersionMetadata:
     if data.get("Status") is not None:
         import capo_workdocs.types.document_status_type
 
-        out["status"] = capo_workdocs.types.document_status_type.deserialize_json(
+        out["status"] = capo_workdocs.types.document_status_type._deserialize_json(
             data["Status"]
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_workdocs.types.timestamp_type
 
-        out["created_timestamp"] = capo_workdocs.types.timestamp_type.deserialize_json(
+        out["created_timestamp"] = capo_workdocs.types.timestamp_type._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("ModifiedTimestamp") is not None:
         import capo_workdocs.types.timestamp_type
 
-        out["modified_timestamp"] = capo_workdocs.types.timestamp_type.deserialize_json(
-            data["ModifiedTimestamp"]
+        out["modified_timestamp"] = (
+            capo_workdocs.types.timestamp_type._deserialize_json(
+                data["ModifiedTimestamp"]
+            )
         )
     if data.get("ContentCreatedTimestamp") is not None:
         import capo_workdocs.types.timestamp_type
 
         out["content_created_timestamp"] = (
-            capo_workdocs.types.timestamp_type.deserialize_json(
+            capo_workdocs.types.timestamp_type._deserialize_json(
                 data["ContentCreatedTimestamp"]
             )
         )
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> DocumentVersionMetadata:
         import capo_workdocs.types.timestamp_type
 
         out["content_modified_timestamp"] = (
-            capo_workdocs.types.timestamp_type.deserialize_json(
+            capo_workdocs.types.timestamp_type._deserialize_json(
                 data["ContentModifiedTimestamp"]
             )
         )
@@ -111,20 +113,20 @@ def deserialize_json(data: dict) -> DocumentVersionMetadata:
         import capo_workdocs.types.document_thumbnail_url_map
 
         out["thumbnail"] = (
-            capo_workdocs.types.document_thumbnail_url_map.deserialize_json(
+            capo_workdocs.types.document_thumbnail_url_map._deserialize_json(
                 data["Thumbnail"]
             )
         )
     if data.get("Source") is not None:
         import capo_workdocs.types.document_source_url_map
 
-        out["source"] = capo_workdocs.types.document_source_url_map.deserialize_json(
+        out["source"] = capo_workdocs.types.document_source_url_map._deserialize_json(
             data["Source"]
         )
     return out
 
 
-def redact_sensitive(value: DocumentVersionMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: DocumentVersionMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -132,14 +134,14 @@ def redact_sensitive(value: DocumentVersionMetadata) -> dict[str, Any]:
         import capo_workdocs.types.document_thumbnail_url_map
 
         out["thumbnail"] = (
-            capo_workdocs.types.document_thumbnail_url_map.redact_sensitive(
+            capo_workdocs.types.document_thumbnail_url_map._redact_sensitive(
                 value["thumbnail"]
             )
         )
     if "source" in value:
         import capo_workdocs.types.document_source_url_map
 
-        out["source"] = capo_workdocs.types.document_source_url_map.redact_sensitive(
+        out["source"] = capo_workdocs.types.document_source_url_map._redact_sensitive(
             value["source"]
         )
     return out

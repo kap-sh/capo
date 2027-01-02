@@ -16,13 +16,13 @@ class UpdateVirtualServiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateVirtualServiceOutput:
+def _deserialize_json(data: dict) -> UpdateVirtualServiceOutput:
     out: UpdateVirtualServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("virtualService") is not None:
         import capo_app_mesh.types.virtual_service_data
 
         out["virtual_service"] = (
-            capo_app_mesh.types.virtual_service_data.deserialize_json(
+            capo_app_mesh.types.virtual_service_data._deserialize_json(
                 data["virtualService"]
             )
         )

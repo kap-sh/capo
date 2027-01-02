@@ -26,13 +26,13 @@ class InferenceInputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InferenceInputConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: InferenceInputConfiguration) -> dict:
     out: dict = {}
     if "s3_input_configuration" in value:
         import capo_lookoutequipment.types.inference_s3_input_configuration
 
         out["S3InputConfiguration"] = (
-            capo_lookoutequipment.types.inference_s3_input_configuration.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_s3_input_configuration._serialize_aws_json_1_0(
                 value["s3_input_configuration"]
             )
         )
@@ -42,20 +42,20 @@ def serialize_aws_json_1_0(value: InferenceInputConfiguration) -> dict:
         import capo_lookoutequipment.types.inference_input_name_configuration
 
         out["InferenceInputNameConfiguration"] = (
-            capo_lookoutequipment.types.inference_input_name_configuration.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_input_name_configuration._serialize_aws_json_1_0(
                 value["inference_input_name_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InferenceInputConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> InferenceInputConfiguration:
     out: InferenceInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3InputConfiguration") is not None:
         import capo_lookoutequipment.types.inference_s3_input_configuration
 
         out["s3_input_configuration"] = (
-            capo_lookoutequipment.types.inference_s3_input_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_s3_input_configuration._deserialize_aws_json_1_0(
                 data["S3InputConfiguration"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceInputConfiguration:
         import capo_lookoutequipment.types.inference_input_name_configuration
 
         out["inference_input_name_configuration"] = (
-            capo_lookoutequipment.types.inference_input_name_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_input_name_configuration._deserialize_aws_json_1_0(
                 data["InferenceInputNameConfiguration"]
             )
         )

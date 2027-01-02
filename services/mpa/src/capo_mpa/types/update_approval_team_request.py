@@ -28,19 +28,19 @@ class UpdateApprovalTeamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApprovalTeamRequest) -> dict:
+def _serialize_json(value: UpdateApprovalTeamRequest) -> dict:
     out: dict = {}
     if "approval_strategy" in value:
         import capo_mpa.types.approval_strategy
 
-        out["ApprovalStrategy"] = capo_mpa.types.approval_strategy.serialize_json(
+        out["ApprovalStrategy"] = capo_mpa.types.approval_strategy._serialize_json(
             value["approval_strategy"]
         )
     if "approvers" in value:
         import capo_mpa.types.approval_team_request_approvers
 
         out["Approvers"] = (
-            capo_mpa.types.approval_team_request_approvers.serialize_json(
+            capo_mpa.types.approval_team_request_approvers._serialize_json(
                 value["approvers"]
             )
         )
@@ -49,13 +49,13 @@ def serialize_json(value: UpdateApprovalTeamRequest) -> dict:
     if "update_actions" in value:
         import capo_mpa.types.update_actions
 
-        out["UpdateActions"] = capo_mpa.types.update_actions.serialize_json(
+        out["UpdateActions"] = capo_mpa.types.update_actions._serialize_json(
             value["update_actions"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateApprovalTeamRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateApprovalTeamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

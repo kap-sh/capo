@@ -14,13 +14,13 @@ class SecretsManagerCertificateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecretsManagerCertificateConfiguration) -> dict:
+def _serialize_json(value: SecretsManagerCertificateConfiguration) -> dict:
     out: dict = {}
     out["secretArn"] = value["secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> SecretsManagerCertificateConfiguration:
+def _deserialize_json(data: dict) -> SecretsManagerCertificateConfiguration:
     out: SecretsManagerCertificateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("secretArn") is not None:
         out["secret_arn"] = data["secretArn"]

@@ -78,7 +78,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "tags_model" in input_:
         body: bytes | None = json.dumps(
-            capo_pinpoint.types.tags_model.serialize_json(input_["tags_model"]),
+            capo_pinpoint.types.tags_model._serialize_json(input_["tags_model"]),
             allow_nan=False,
         ).encode()
         headers["content-type"] = "application/json"

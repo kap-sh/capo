@@ -10,9 +10,9 @@ ResponseContentType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseContentType) -> str:
+def _serialize_aws_json_1_1(value: ResponseContentType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ResponseContentType:
+def _deserialize_aws_json_1_1(data: str) -> ResponseContentType:
     return cast(ResponseContentType, data)

@@ -24,9 +24,9 @@ ObjectStorageClass: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> ObjectStorageClass:
+def _from_xml_text(text: str) -> ObjectStorageClass:
     return cast(ObjectStorageClass, text)
 
 
-def deserialize_xml(el: Element) -> ObjectStorageClass:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ObjectStorageClass:
+    return _from_xml_text(el.text or "")

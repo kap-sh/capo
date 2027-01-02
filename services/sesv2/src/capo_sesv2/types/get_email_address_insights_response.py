@@ -16,13 +16,13 @@ class GetEmailAddressInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEmailAddressInsightsResponse:
+def _deserialize_json(data: dict) -> GetEmailAddressInsightsResponse:
     out: GetEmailAddressInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MailboxValidation") is not None:
         import capo_sesv2.types.mailbox_validation
 
         out["mailbox_validation"] = (
-            capo_sesv2.types.mailbox_validation.deserialize_json(
+            capo_sesv2.types.mailbox_validation._deserialize_json(
                 data["MailboxValidation"]
             )
         )

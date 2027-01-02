@@ -9,9 +9,9 @@ PromptTemplateType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptTemplateType) -> str:
+def _serialize_json(value: PromptTemplateType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PromptTemplateType:
+def _deserialize_json(data: str) -> PromptTemplateType:
     return cast(PromptTemplateType, data)

@@ -13,5 +13,5 @@ AutomatedInteractionSummaryFailureCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AutomatedInteractionSummaryFailureCode:
+def _deserialize_json(data: str) -> AutomatedInteractionSummaryFailureCode:
     return cast(AutomatedInteractionSummaryFailureCode, data)

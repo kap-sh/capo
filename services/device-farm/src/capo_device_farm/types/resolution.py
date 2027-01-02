@@ -16,7 +16,7 @@ class Resolution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Resolution:
+def _deserialize_aws_json_1_1(data: dict) -> Resolution:
     out: Resolution = {}  # type: ignore[typeddict-item]
     if data.get("width") is not None:
         out["width"] = data["width"]

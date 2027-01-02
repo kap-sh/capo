@@ -19,12 +19,12 @@ class ListSourceServerActionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSourceServerActionsResponse:
+def _deserialize_json(data: dict) -> ListSourceServerActionsResponse:
     out: ListSourceServerActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.source_server_action_documents
 
-        out["items"] = capo_mgn.types.source_server_action_documents.deserialize_json(
+        out["items"] = capo_mgn.types.source_server_action_documents._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

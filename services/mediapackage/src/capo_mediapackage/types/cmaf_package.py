@@ -28,19 +28,19 @@ class CmafPackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CmafPackage:
+def _deserialize_json(data: dict) -> CmafPackage:
     out: CmafPackage = {}  # type: ignore[typeddict-item]
     if data.get("encryption") is not None:
         import capo_mediapackage.types.cmaf_encryption
 
-        out["encryption"] = capo_mediapackage.types.cmaf_encryption.deserialize_json(
+        out["encryption"] = capo_mediapackage.types.cmaf_encryption._deserialize_json(
             data["encryption"]
         )
     if data.get("hlsManifests") is not None:
         import capo_mediapackage.types.__list_of_hls_manifest
 
         out["hls_manifests"] = (
-            capo_mediapackage.types.__list_of_hls_manifest.deserialize_json(
+            capo_mediapackage.types.__list_of_hls_manifest._deserialize_json(
                 data["hlsManifests"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> CmafPackage:
         import capo_mediapackage.types.stream_selection
 
         out["stream_selection"] = (
-            capo_mediapackage.types.stream_selection.deserialize_json(
+            capo_mediapackage.types.stream_selection._deserialize_json(
                 data["streamSelection"]
             )
         )

@@ -19,7 +19,7 @@ class InterruptionInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InterruptionInfo:
+def _deserialize_ec2_query(el: Element) -> InterruptionInfo:
     out: InterruptionInfo = {}  # type: ignore[typeddict-item]
     child_source_capacity_reservation_id = el.find("sourceCapacityReservationId")
     if child_source_capacity_reservation_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> InterruptionInfo:
         import capo_ec2.types.interruption_type
 
         out["interruption_type"] = (
-            capo_ec2.types.interruption_type.deserialize_ec2_query(
+            capo_ec2.types.interruption_type._deserialize_ec2_query(
                 child_interruption_type
             )
         )

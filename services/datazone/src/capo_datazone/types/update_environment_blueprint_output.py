@@ -51,7 +51,7 @@ class UpdateEnvironmentBlueprintOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateEnvironmentBlueprintOutput:
+def _deserialize_json(data: dict) -> UpdateEnvironmentBlueprintOutput:
     out: UpdateEnvironmentBlueprintOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> UpdateEnvironmentBlueprintOutput:
         import capo_datazone.types.provisioning_properties
 
         out["provisioning_properties"] = (
-            capo_datazone.types.provisioning_properties.deserialize_json(
+            capo_datazone.types.provisioning_properties._deserialize_json(
                 data["provisioningProperties"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> UpdateEnvironmentBlueprintOutput:
         import capo_datazone.types.deployment_properties
 
         out["deployment_properties"] = (
-            capo_datazone.types.deployment_properties.deserialize_json(
+            capo_datazone.types.deployment_properties._deserialize_json(
                 data["deploymentProperties"]
             )
         )
@@ -89,21 +89,21 @@ def deserialize_json(data: dict) -> UpdateEnvironmentBlueprintOutput:
         import capo_datazone.types.custom_parameter_list
 
         out["user_parameters"] = (
-            capo_datazone.types.custom_parameter_list.deserialize_json(
+            capo_datazone.types.custom_parameter_list._deserialize_json(
                 data["userParameters"]
             )
         )
     if data.get("glossaryTerms") is not None:
         import capo_datazone.types.glossary_terms
 
-        out["glossary_terms"] = capo_datazone.types.glossary_terms.deserialize_json(
+        out["glossary_terms"] = capo_datazone.types.glossary_terms._deserialize_json(
             data["glossaryTerms"]
         )
     if data.get("blueprintCategory") is not None:
         import capo_datazone.types.blueprint_category
 
         out["blueprint_category"] = (
-            capo_datazone.types.blueprint_category.deserialize_json(
+            capo_datazone.types.blueprint_category._deserialize_json(
                 data["blueprintCategory"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> UpdateEnvironmentBlueprintOutput:
     return out
 
 
-def redact_sensitive(value: UpdateEnvironmentBlueprintOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEnvironmentBlueprintOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -130,7 +130,7 @@ def redact_sensitive(value: UpdateEnvironmentBlueprintOutput) -> dict[str, Any]:
         import capo_datazone.types.custom_parameter_list
 
         out["user_parameters"] = (
-            capo_datazone.types.custom_parameter_list.redact_sensitive(
+            capo_datazone.types.custom_parameter_list._redact_sensitive(
                 value["user_parameters"]
             )
         )

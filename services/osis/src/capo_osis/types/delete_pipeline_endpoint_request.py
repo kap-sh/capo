@@ -14,6 +14,6 @@ class DeletePipelineEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePipelineEndpointRequest) -> dict:
+def _serialize_json(value: DeletePipelineEndpointRequest) -> dict:
     out: dict = {}
     return out

@@ -11,18 +11,18 @@ DataIntegrationFlowSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowSourceList) -> list:
+def _serialize_json(value: DataIntegrationFlowSourceList) -> list:
     import capo_supplychain.types.data_integration_flow_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_supplychain.types.data_integration_flow_source.serialize_json(item)
+            capo_supplychain.types.data_integration_flow_source._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> DataIntegrationFlowSourceList:
+def _deserialize_json(data: list) -> DataIntegrationFlowSourceList:
     import capo_supplychain.types.data_integration_flow_source
 
     out: DataIntegrationFlowSourceList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> DataIntegrationFlowSourceList:
         if item is None:
             continue
         out.append(
-            capo_supplychain.types.data_integration_flow_source.deserialize_json(item)
+            capo_supplychain.types.data_integration_flow_source._deserialize_json(item)
         )
     return out

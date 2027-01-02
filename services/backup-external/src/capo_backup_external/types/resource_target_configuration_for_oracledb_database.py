@@ -24,7 +24,7 @@ class ResourceTargetConfigurationForOracledbDatabase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetConfigurationForOracledbDatabase) -> dict:
+def _serialize_json(value: ResourceTargetConfigurationForOracledbDatabase) -> dict:
     out: dict = {}
     out["FullBackupAfterDays"] = value["full_backup_after_days"]
     if "full_backup_after_schedule_expression" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: ResourceTargetConfigurationForOracledbDatabase) -> dic
     return out
 
 
-def deserialize_json(data: dict) -> ResourceTargetConfigurationForOracledbDatabase:
+def _deserialize_json(data: dict) -> ResourceTargetConfigurationForOracledbDatabase:
     out: ResourceTargetConfigurationForOracledbDatabase = {}  # type: ignore[typeddict-item]
     if data.get("FullBackupAfterDays") is not None:
         out["full_backup_after_days"] = data["FullBackupAfterDays"]

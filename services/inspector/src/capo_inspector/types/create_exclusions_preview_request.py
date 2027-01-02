@@ -14,7 +14,7 @@ class CreateExclusionsPreviewRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateExclusionsPreviewRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateExclusionsPreviewRequest) -> dict:
     out: dict = {}
     out["assessmentTemplateArn"] = value["assessment_template_arn"]
     return out

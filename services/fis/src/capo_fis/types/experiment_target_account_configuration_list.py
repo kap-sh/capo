@@ -11,7 +11,7 @@ ExperimentTargetAccountConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExperimentTargetAccountConfigurationList:
+def _deserialize_json(data: list) -> ExperimentTargetAccountConfigurationList:
     import capo_fis.types.experiment_target_account_configuration_summary
 
     out: ExperimentTargetAccountConfigurationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ExperimentTargetAccountConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_fis.types.experiment_target_account_configuration_summary.deserialize_json(
+            capo_fis.types.experiment_target_account_configuration_summary._deserialize_json(
                 item
             )
         )

@@ -16,13 +16,13 @@ class CreateRoutingControlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRoutingControlResponse:
+def _deserialize_json(data: dict) -> CreateRoutingControlResponse:
     out: CreateRoutingControlResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoutingControl") is not None:
         import capo_route53_recovery_control_config.types.routing_control
 
         out["routing_control"] = (
-            capo_route53_recovery_control_config.types.routing_control.deserialize_json(
+            capo_route53_recovery_control_config.types.routing_control._deserialize_json(
                 data["RoutingControl"]
             )
         )

@@ -61,7 +61,7 @@ class CreateOnlineEvaluationConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOnlineEvaluationConfigRequest) -> dict:
+def _serialize_json(value: CreateOnlineEvaluationConfigRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -70,13 +70,13 @@ def serialize_json(value: CreateOnlineEvaluationConfigRequest) -> dict:
         out["description"] = value["description"]
     import capo_bedrock_agentcore_control.types.rule
 
-    out["rule"] = capo_bedrock_agentcore_control.types.rule.serialize_json(
+    out["rule"] = capo_bedrock_agentcore_control.types.rule._serialize_json(
         value["rule"]
     )
     import capo_bedrock_agentcore_control.types.data_source_config
 
     out["dataSourceConfig"] = (
-        capo_bedrock_agentcore_control.types.data_source_config.serialize_json(
+        capo_bedrock_agentcore_control.types.data_source_config._serialize_json(
             value["data_source_config"]
         )
     )
@@ -84,7 +84,7 @@ def serialize_json(value: CreateOnlineEvaluationConfigRequest) -> dict:
         import capo_bedrock_agentcore_control.types.evaluator_list
 
         out["evaluators"] = (
-            capo_bedrock_agentcore_control.types.evaluator_list.serialize_json(
+            capo_bedrock_agentcore_control.types.evaluator_list._serialize_json(
                 value["evaluators"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: CreateOnlineEvaluationConfigRequest) -> dict:
         import capo_bedrock_agentcore_control.types.insight_list
 
         out["insights"] = (
-            capo_bedrock_agentcore_control.types.insight_list.serialize_json(
+            capo_bedrock_agentcore_control.types.insight_list._serialize_json(
                 value["insights"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_json(value: CreateOnlineEvaluationConfigRequest) -> dict:
         import capo_bedrock_agentcore_control.types.clustering_config
 
         out["clusteringConfig"] = (
-            capo_bedrock_agentcore_control.types.clustering_config.serialize_json(
+            capo_bedrock_agentcore_control.types.clustering_config._serialize_json(
                 value["clustering_config"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: CreateOnlineEvaluationConfigRequest) -> dict:
         import capo_bedrock_agentcore_control.types.output_config
 
         out["outputConfig"] = (
-            capo_bedrock_agentcore_control.types.output_config.serialize_json(
+            capo_bedrock_agentcore_control.types.output_config._serialize_json(
                 value["output_config"]
             )
         )
@@ -117,13 +117,13 @@ def serialize_json(value: CreateOnlineEvaluationConfigRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateOnlineEvaluationConfigRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateOnlineEvaluationConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

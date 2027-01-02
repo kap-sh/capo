@@ -16,14 +16,14 @@ class AutoTrainingConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoTrainingConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoTrainingConfig) -> dict:
     out: dict = {}
     if "scheduling_expression" in value:
         out["schedulingExpression"] = value["scheduling_expression"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoTrainingConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoTrainingConfig:
     out: AutoTrainingConfig = {}  # type: ignore[typeddict-item]
     if data.get("schedulingExpression") is not None:
         out["scheduling_expression"] = data["schedulingExpression"]

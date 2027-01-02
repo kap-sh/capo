@@ -17,7 +17,7 @@ class EdgeTrafficStats(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EdgeTrafficStats:
+def _deserialize_cbor(data: dict) -> EdgeTrafficStats:
     out: EdgeTrafficStats = {}  # type: ignore[typeddict-item]
     if data.get("bytes") is not None:
         out["bytes"] = data["bytes"]

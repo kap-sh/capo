@@ -26,19 +26,19 @@ class CreateDimensionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDimensionRequest) -> dict:
+def _serialize_json(value: CreateDimensionRequest) -> dict:
     out: dict = {}
     import capo_iot.types.dimension_type
 
-    out["type"] = capo_iot.types.dimension_type.serialize_json(value["type"])
+    out["type"] = capo_iot.types.dimension_type._serialize_json(value["type"])
     import capo_iot.types.dimension_string_values
 
-    out["stringValues"] = capo_iot.types.dimension_string_values.serialize_json(
+    out["stringValues"] = capo_iot.types.dimension_string_values._serialize_json(
         value["string_values"]
     )
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     out["clientRequestToken"] = value["client_request_token"]
     return out

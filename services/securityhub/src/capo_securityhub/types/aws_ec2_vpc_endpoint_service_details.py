@@ -49,7 +49,7 @@ class AwsEc2VpcEndpointServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpcEndpointServiceDetails) -> dict:
+def _serialize_json(value: AwsEc2VpcEndpointServiceDetails) -> dict:
     out: dict = {}
     if "acceptance_required" in value:
         out["AcceptanceRequired"] = value["acceptance_required"]
@@ -57,7 +57,7 @@ def serialize_json(value: AwsEc2VpcEndpointServiceDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["AvailabilityZones"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["availability_zones"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_json(value: AwsEc2VpcEndpointServiceDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["BaseEndpointDnsNames"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["base_endpoint_dns_names"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: AwsEc2VpcEndpointServiceDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["GatewayLoadBalancerArns"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["gateway_load_balancer_arns"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: AwsEc2VpcEndpointServiceDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["NetworkLoadBalancerArns"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["network_load_balancer_arns"]
             )
         )
@@ -99,14 +99,14 @@ def serialize_json(value: AwsEc2VpcEndpointServiceDetails) -> dict:
         import capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_list
 
         out["ServiceType"] = (
-            capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_list.serialize_json(
+            capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_list._serialize_json(
                 value["service_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VpcEndpointServiceDetails:
+def _deserialize_json(data: dict) -> AwsEc2VpcEndpointServiceDetails:
     out: AwsEc2VpcEndpointServiceDetails = {}  # type: ignore[typeddict-item]
     if data.get("AcceptanceRequired") is not None:
         out["acceptance_required"] = data["AcceptanceRequired"]
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> AwsEc2VpcEndpointServiceDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["availability_zones"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["AvailabilityZones"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> AwsEc2VpcEndpointServiceDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["base_endpoint_dns_names"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["BaseEndpointDnsNames"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> AwsEc2VpcEndpointServiceDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["gateway_load_balancer_arns"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["GatewayLoadBalancerArns"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> AwsEc2VpcEndpointServiceDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["network_load_balancer_arns"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["NetworkLoadBalancerArns"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> AwsEc2VpcEndpointServiceDetails:
         import capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_list
 
         out["service_type"] = (
-            capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_vpc_endpoint_service_service_type_list._deserialize_json(
                 data["ServiceType"]
             )
         )

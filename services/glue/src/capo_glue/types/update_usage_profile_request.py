@@ -20,14 +20,16 @@ class UpdateUsageProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUsageProfileRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateUsageProfileRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_glue.types.profile_configuration
 
-    out["Configuration"] = capo_glue.types.profile_configuration.serialize_aws_json_1_1(
-        value["configuration"]
+    out["Configuration"] = (
+        capo_glue.types.profile_configuration._serialize_aws_json_1_1(
+            value["configuration"]
+        )
     )
     return out

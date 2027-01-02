@@ -23,13 +23,13 @@ class UpdatePushTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePushTemplateRequest) -> dict:
+def _serialize_json(value: UpdatePushTemplateRequest) -> dict:
     out: dict = {}
     if "push_notification_template_request" in value:
         import capo_pinpoint.types.push_notification_template_request
 
         out["PushNotificationTemplateRequest"] = (
-            capo_pinpoint.types.push_notification_template_request.serialize_json(
+            capo_pinpoint.types.push_notification_template_request._serialize_json(
                 value["push_notification_template_request"]
             )
         )

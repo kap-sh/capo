@@ -21,7 +21,7 @@ class GetSecurityGroupsForVpcResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetSecurityGroupsForVpcResult:
+def _deserialize_ec2_query(el: Element) -> GetSecurityGroupsForVpcResult:
     out: GetSecurityGroupsForVpcResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> GetSecurityGroupsForVpcResult:
         import capo_ec2.types.security_group_for_vpc_list
 
         out["security_group_for_vpcs"] = (
-            capo_ec2.types.security_group_for_vpc_list.deserialize_ec2_query(
+            capo_ec2.types.security_group_for_vpc_list._deserialize_ec2_query(
                 child_security_group_for_vpcs
             )
         )

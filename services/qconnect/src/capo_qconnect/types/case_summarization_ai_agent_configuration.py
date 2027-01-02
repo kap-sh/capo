@@ -23,7 +23,7 @@ class CaseSummarizationAIAgentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseSummarizationAIAgentConfiguration) -> dict:
+def _serialize_json(value: CaseSummarizationAIAgentConfiguration) -> dict:
     out: dict = {}
     if "case_summarization_ai_prompt_id" in value:
         out["caseSummarizationAIPromptId"] = value["case_summarization_ai_prompt_id"]
@@ -36,7 +36,7 @@ def serialize_json(value: CaseSummarizationAIAgentConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CaseSummarizationAIAgentConfiguration:
+def _deserialize_json(data: dict) -> CaseSummarizationAIAgentConfiguration:
     out: CaseSummarizationAIAgentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("caseSummarizationAIPromptId") is not None:
         out["case_summarization_ai_prompt_id"] = data["caseSummarizationAIPromptId"]

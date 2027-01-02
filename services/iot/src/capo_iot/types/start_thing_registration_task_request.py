@@ -23,7 +23,7 @@ class StartThingRegistrationTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartThingRegistrationTaskRequest) -> dict:
+def _serialize_json(value: StartThingRegistrationTaskRequest) -> dict:
     out: dict = {}
     out["templateBody"] = value["template_body"]
     out["inputFileBucket"] = value["input_file_bucket"]

@@ -14,7 +14,7 @@ class AssetLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetLocation:
+def _deserialize_json(data: dict) -> AssetLocation:
     out: AssetLocation = {}  # type: ignore[typeddict-item]
     if data.get("RackElevation") is not None:
         out["rack_elevation"] = float(data["RackElevation"])

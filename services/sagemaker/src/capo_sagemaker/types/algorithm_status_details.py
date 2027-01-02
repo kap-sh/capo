@@ -20,13 +20,13 @@ class AlgorithmStatusDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AlgorithmStatusDetails:
+def _deserialize_aws_json_1_1(data: dict) -> AlgorithmStatusDetails:
     out: AlgorithmStatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("ValidationStatuses") is not None:
         import capo_sagemaker.types.algorithm_status_item_list
 
         out["validation_statuses"] = (
-            capo_sagemaker.types.algorithm_status_item_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.algorithm_status_item_list._deserialize_aws_json_1_1(
                 data["ValidationStatuses"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlgorithmStatusDetails:
         import capo_sagemaker.types.algorithm_status_item_list
 
         out["image_scan_statuses"] = (
-            capo_sagemaker.types.algorithm_status_item_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.algorithm_status_item_list._deserialize_aws_json_1_1(
                 data["ImageScanStatuses"]
             )
         )

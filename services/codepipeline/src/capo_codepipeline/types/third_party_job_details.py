@@ -20,7 +20,7 @@ class ThirdPartyJobDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ThirdPartyJobDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ThirdPartyJobDetails:
     out: ThirdPartyJobDetails = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> ThirdPartyJobDetails:
         import capo_codepipeline.types.third_party_job_data
 
         out["data"] = (
-            capo_codepipeline.types.third_party_job_data.deserialize_aws_json_1_1(
+            capo_codepipeline.types.third_party_job_data._deserialize_aws_json_1_1(
                 data["data"]
             )
         )
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> ThirdPartyJobDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ThirdPartyJobDetails:
+def _deserialize_cbor(data: dict) -> ThirdPartyJobDetails:
     out: ThirdPartyJobDetails = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("data") is not None:
         import capo_codepipeline.types.third_party_job_data
 
-        out["data"] = capo_codepipeline.types.third_party_job_data.deserialize_cbor(
+        out["data"] = capo_codepipeline.types.third_party_job_data._deserialize_cbor(
             data["data"]
         )
     if data.get("nonce") is not None:
@@ -53,12 +53,12 @@ def deserialize_cbor(data: dict) -> ThirdPartyJobDetails:
     return out
 
 
-def redact_sensitive(value: ThirdPartyJobDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ThirdPartyJobDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         import capo_codepipeline.types.third_party_job_data
 
-        out["data"] = capo_codepipeline.types.third_party_job_data.redact_sensitive(
+        out["data"] = capo_codepipeline.types.third_party_job_data._redact_sensitive(
             value["data"]
         )
     return out

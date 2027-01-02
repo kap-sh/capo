@@ -11,12 +11,12 @@ FindingLocationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingLocationList:
+def _deserialize_json(data: list) -> FindingLocationList:
     import capo_continuum.types.finding_location
 
     out: FindingLocationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_continuum.types.finding_location.deserialize_json(item))
+        out.append(capo_continuum.types.finding_location._deserialize_json(item))
     return out

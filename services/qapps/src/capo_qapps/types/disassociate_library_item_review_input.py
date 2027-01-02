@@ -17,7 +17,7 @@ class DisassociateLibraryItemReviewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateLibraryItemReviewInput) -> dict:
+def _serialize_json(value: DisassociateLibraryItemReviewInput) -> dict:
     out: dict = {}
     out["libraryItemId"] = value["library_item_id"]
     return out

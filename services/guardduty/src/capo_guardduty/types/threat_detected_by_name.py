@@ -22,7 +22,7 @@ class ThreatDetectedByName(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThreatDetectedByName:
+def _deserialize_json(data: dict) -> ThreatDetectedByName:
     out: ThreatDetectedByName = {}  # type: ignore[typeddict-item]
     if data.get("itemCount") is not None:
         out["item_count"] = data["itemCount"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ThreatDetectedByName:
     if data.get("threatNames") is not None:
         import capo_guardduty.types.scan_threat_names
 
-        out["threat_names"] = capo_guardduty.types.scan_threat_names.deserialize_json(
+        out["threat_names"] = capo_guardduty.types.scan_threat_names._deserialize_json(
             data["threatNames"]
         )
     return out

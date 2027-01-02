@@ -33,11 +33,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InsufficientPermissionsException":
-            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException.from_aws_json_1_1(
+            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_config_service.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_remediation_exceptions_response.PutRemediationExceptionsResponse:
-    out: capo_config_service.types.put_remediation_exceptions_response.PutRemediationExceptionsResponse = capo_config_service.types.put_remediation_exceptions_response.deserialize_aws_json_1_1(
+    out: capo_config_service.types.put_remediation_exceptions_response.PutRemediationExceptionsResponse = capo_config_service.types.put_remediation_exceptions_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -56,7 +56,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_remediation_exceptions_response.PutRemediationExceptionsResponse:
-    out: capo_config_service.types.put_remediation_exceptions_response.PutRemediationExceptionsResponse = capo_config_service.types.put_remediation_exceptions_response.deserialize_aws_json_1_1(
+    out: capo_config_service.types.put_remediation_exceptions_response.PutRemediationExceptionsResponse = capo_config_service.types.put_remediation_exceptions_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -107,7 +107,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "StarlingDoveService.PutRemediationExceptions"
     body: bytes | None = json.dumps(
-        capo_config_service.types.put_remediation_exceptions_request.serialize_aws_json_1_1(
+        capo_config_service.types.put_remediation_exceptions_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

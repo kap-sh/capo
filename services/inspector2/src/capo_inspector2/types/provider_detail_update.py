@@ -28,7 +28,7 @@ ProviderDetailUpdate: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderDetailUpdate) -> dict:
+def _serialize_json(value: ProviderDetailUpdate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProviderDetailUpdate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: ProviderDetailUpdate) -> dict:
         import capo_inspector2.types.azure_provider_detail_update
 
         return {
-            "azure": capo_inspector2.types.azure_provider_detail_update.serialize_json(
+            "azure": capo_inspector2.types.azure_provider_detail_update._serialize_json(
                 value["azure"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: ProviderDetailUpdate) -> dict:
         import capo_inspector2.types.gcp_provider_detail_update
 
         return {
-            "gcp": capo_inspector2.types.gcp_provider_detail_update.serialize_json(
+            "gcp": capo_inspector2.types.gcp_provider_detail_update._serialize_json(
                 value["gcp"]
             )
         }

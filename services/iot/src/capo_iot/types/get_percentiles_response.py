@@ -14,12 +14,12 @@ class GetPercentilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPercentilesResponse:
+def _deserialize_json(data: dict) -> GetPercentilesResponse:
     out: GetPercentilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("percentiles") is not None:
         import capo_iot.types.percentiles
 
-        out["percentiles"] = capo_iot.types.percentiles.deserialize_json(
+        out["percentiles"] = capo_iot.types.percentiles._deserialize_json(
             data["percentiles"]
         )
     return out

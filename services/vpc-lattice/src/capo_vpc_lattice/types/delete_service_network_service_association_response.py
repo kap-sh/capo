@@ -26,7 +26,7 @@ class DeleteServiceNetworkServiceAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteServiceNetworkServiceAssociationResponse:
+def _deserialize_json(data: dict) -> DeleteServiceNetworkServiceAssociationResponse:
     out: DeleteServiceNetworkServiceAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

@@ -19,13 +19,13 @@ class ListBillingGroupCostReportsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBillingGroupCostReportsOutput:
+def _deserialize_json(data: dict) -> ListBillingGroupCostReportsOutput:
     out: ListBillingGroupCostReportsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BillingGroupCostReports") is not None:
         import capo_billingconductor.types.billing_group_cost_report_list
 
         out["billing_group_cost_reports"] = (
-            capo_billingconductor.types.billing_group_cost_report_list.deserialize_json(
+            capo_billingconductor.types.billing_group_cost_report_list._deserialize_json(
                 data["BillingGroupCostReports"]
             )
         )

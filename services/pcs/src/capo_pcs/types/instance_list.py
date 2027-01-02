@@ -9,21 +9,21 @@ InstanceList: TypeAlias = list["capo_pcs.types.instance_config.InstanceConfig"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceList) -> list:
+def _serialize_aws_json_1_0(value: InstanceList) -> list:
     import capo_pcs.types.instance_config
 
     out: list = []
     for item in value:
-        out.append(capo_pcs.types.instance_config.serialize_aws_json_1_0(item))
+        out.append(capo_pcs.types.instance_config._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> InstanceList:
+def _deserialize_aws_json_1_0(data: list) -> InstanceList:
     import capo_pcs.types.instance_config
 
     out: InstanceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pcs.types.instance_config.deserialize_aws_json_1_0(item))
+        out.append(capo_pcs.types.instance_config._deserialize_aws_json_1_0(item))
     return out

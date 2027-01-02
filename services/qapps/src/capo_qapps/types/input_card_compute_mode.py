@@ -9,9 +9,9 @@ InputCardComputeMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputCardComputeMode) -> str:
+def _serialize_json(value: InputCardComputeMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputCardComputeMode:
+def _deserialize_json(data: str) -> InputCardComputeMode:
     return cast(InputCardComputeMode, data)

@@ -16,7 +16,7 @@ class IamInstanceProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IamInstanceProfile:
+def _deserialize_json(data: dict) -> IamInstanceProfile:
     out: IamInstanceProfile = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

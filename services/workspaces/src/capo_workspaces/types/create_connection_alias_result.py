@@ -14,7 +14,7 @@ class CreateConnectionAliasResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateConnectionAliasResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateConnectionAliasResult:
     out: CreateConnectionAliasResult = {}  # type: ignore[typeddict-item]
     if data.get("AliasId") is not None:
         out["alias_id"] = data["AliasId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateConnectionAliasResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateConnectionAliasResult:
+def _deserialize_cbor(data: dict) -> CreateConnectionAliasResult:
     out: CreateConnectionAliasResult = {}  # type: ignore[typeddict-item]
     if data.get("AliasId") is not None:
         out["alias_id"] = data["AliasId"]

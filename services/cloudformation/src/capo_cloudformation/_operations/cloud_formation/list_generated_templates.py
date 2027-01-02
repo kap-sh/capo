@@ -40,7 +40,7 @@ def handle_response(
 ) -> capo_cloudformation.types.list_generated_templates_output.ListGeneratedTemplatesOutput:
     root = fromstring(response.read())
     result = root.find("ListGeneratedTemplatesResult")
-    out: capo_cloudformation.types.list_generated_templates_output.ListGeneratedTemplatesOutput = capo_cloudformation.types.list_generated_templates_output.deserialize_query(
+    out: capo_cloudformation.types.list_generated_templates_output.ListGeneratedTemplatesOutput = capo_cloudformation.types.list_generated_templates_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -51,7 +51,7 @@ async def async_handle_response(
 ) -> capo_cloudformation.types.list_generated_templates_output.ListGeneratedTemplatesOutput:
     root = fromstring(await response.aread())
     result = root.find("ListGeneratedTemplatesResult")
-    out: capo_cloudformation.types.list_generated_templates_output.ListGeneratedTemplatesOutput = capo_cloudformation.types.list_generated_templates_output.deserialize_query(
+    out: capo_cloudformation.types.list_generated_templates_output.ListGeneratedTemplatesOutput = capo_cloudformation.types.list_generated_templates_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -103,7 +103,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListGeneratedTemplates"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.list_generated_templates_input.serialize_query(
+    capo_cloudformation.types.list_generated_templates_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

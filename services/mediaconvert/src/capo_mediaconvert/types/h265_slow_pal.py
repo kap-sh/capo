@@ -10,9 +10,9 @@ H265SlowPal: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265SlowPal) -> str:
+def _serialize_json(value: H265SlowPal) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265SlowPal:
+def _deserialize_json(data: str) -> H265SlowPal:
     return cast(H265SlowPal, data)

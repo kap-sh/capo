@@ -17,13 +17,13 @@ class GetFreeTierUsageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetFreeTierUsageResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetFreeTierUsageResponse:
     out: GetFreeTierUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("freeTierUsages") is not None:
         import capo_freetier.types.free_tier_usages
 
         out["free_tier_usages"] = (
-            capo_freetier.types.free_tier_usages.deserialize_aws_json_1_0(
+            capo_freetier.types.free_tier_usages._deserialize_aws_json_1_0(
                 data["freeTierUsages"]
             )
         )

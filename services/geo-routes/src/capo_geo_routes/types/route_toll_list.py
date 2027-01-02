@@ -9,18 +9,18 @@ RouteTollList: TypeAlias = list["capo_geo_routes.types.route_toll.RouteToll"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteTollList:
+def _deserialize_json(data: list) -> RouteTollList:
     import capo_geo_routes.types.route_toll
 
     out: RouteTollList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_routes.types.route_toll.deserialize_json(item))
+        out.append(capo_geo_routes.types.route_toll._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RouteTollList) -> list[Any]:
+def _redact_sensitive(value: RouteTollList) -> list[Any]:
     import capo_geo_routes.types.route_toll
 
-    return [capo_geo_routes.types.route_toll.redact_sensitive(item) for item in value]
+    return [capo_geo_routes.types.route_toll._redact_sensitive(item) for item in value]

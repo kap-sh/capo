@@ -49,7 +49,7 @@ class CreateQueueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQueueRequest) -> dict:
+def _serialize_json(value: CreateQueueRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -58,7 +58,7 @@ def serialize_json(value: CreateQueueRequest) -> dict:
         import capo_connect.types.outbound_caller_config
 
         out["OutboundCallerConfig"] = (
-            capo_connect.types.outbound_caller_config.serialize_json(
+            capo_connect.types.outbound_caller_config._serialize_json(
                 value["outbound_caller_config"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: CreateQueueRequest) -> dict:
         import capo_connect.types.outbound_email_config
 
         out["OutboundEmailConfig"] = (
-            capo_connect.types.outbound_email_config.serialize_json(
+            capo_connect.types.outbound_email_config._serialize_json(
                 value["outbound_email_config"]
             )
         )
@@ -76,19 +76,19 @@ def serialize_json(value: CreateQueueRequest) -> dict:
     if "quick_connect_ids" in value:
         import capo_connect.types.quick_connects_list
 
-        out["QuickConnectIds"] = capo_connect.types.quick_connects_list.serialize_json(
+        out["QuickConnectIds"] = capo_connect.types.quick_connects_list._serialize_json(
             value["quick_connect_ids"]
         )
     if "email_addresses_config" in value:
         import capo_connect.types.email_address_config_list
 
         out["EmailAddressesConfig"] = (
-            capo_connect.types.email_address_config_list.serialize_json(
+            capo_connect.types.email_address_config_list._serialize_json(
                 value["email_addresses_config"]
             )
         )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

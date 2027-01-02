@@ -18,7 +18,7 @@ class DoubleConfigurationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DoubleConfigurationOptions:
+def _deserialize_json(data: dict) -> DoubleConfigurationOptions:
     out: DoubleConfigurationOptions = {}  # type: ignore[typeddict-item]
     if data.get("DefaultValue") is not None:
         out["default_value"] = float(data["DefaultValue"])

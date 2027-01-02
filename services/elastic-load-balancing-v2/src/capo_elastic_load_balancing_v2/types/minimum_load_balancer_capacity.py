@@ -18,7 +18,7 @@ class MinimumLoadBalancerCapacity(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MinimumLoadBalancerCapacity, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -26,7 +26,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}CapacityUnits", str(value["capacity_units"])))
 
 
-def deserialize_query(el: Element) -> MinimumLoadBalancerCapacity:
+def _deserialize_query(el: Element) -> MinimumLoadBalancerCapacity:
     out: MinimumLoadBalancerCapacity = {}  # type: ignore[typeddict-item]
     child_capacity_units = el.find("CapacityUnits")
     if child_capacity_units is not None:

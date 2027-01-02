@@ -19,7 +19,7 @@ class ListStudioLifecycleConfigsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListStudioLifecycleConfigsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListStudioLifecycleConfigsResponse:
     out: ListStudioLifecycleConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListStudioLifecycleConfigsResponse:
         import capo_sagemaker.types.studio_lifecycle_configs_list
 
         out["studio_lifecycle_configs"] = (
-            capo_sagemaker.types.studio_lifecycle_configs_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.studio_lifecycle_configs_list._deserialize_aws_json_1_1(
                 data["StudioLifecycleConfigs"]
             )
         )

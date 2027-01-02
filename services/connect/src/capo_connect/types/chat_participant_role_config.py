@@ -16,12 +16,12 @@ class ChatParticipantRoleConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatParticipantRoleConfig) -> dict:
+def _serialize_json(value: ChatParticipantRoleConfig) -> dict:
     out: dict = {}
     import capo_connect.types.participant_timer_config_list
 
     out["ParticipantTimerConfigList"] = (
-        capo_connect.types.participant_timer_config_list.serialize_json(
+        capo_connect.types.participant_timer_config_list._serialize_json(
             value["participant_timer_config_list"]
         )
     )

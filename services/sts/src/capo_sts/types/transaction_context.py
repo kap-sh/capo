@@ -18,27 +18,27 @@ class TransactionContext(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TransactionContext:
+def _deserialize_query(el: Element) -> TransactionContext:
     out: TransactionContext = {}  # type: ignore[typeddict-item]
     child_identity_provider = el.find("IdentityProvider")
     if child_identity_provider is not None:
         import capo_sts.types.transaction_context_identity_provider_map_type
 
         out["identity_provider"] = (
-            capo_sts.types.transaction_context_identity_provider_map_type.deserialize_query(
+            capo_sts.types.transaction_context_identity_provider_map_type._deserialize_query(
                 child_identity_provider
             )
         )
     return out
 
 
-def redact_sensitive(value: TransactionContext) -> dict[str, Any]:
+def _redact_sensitive(value: TransactionContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_provider" in value:
         import capo_sts.types.transaction_context_identity_provider_map_type
 
         out["identity_provider"] = (
-            capo_sts.types.transaction_context_identity_provider_map_type.redact_sensitive(
+            capo_sts.types.transaction_context_identity_provider_map_type._redact_sensitive(
                 value["identity_provider"]
             )
         )

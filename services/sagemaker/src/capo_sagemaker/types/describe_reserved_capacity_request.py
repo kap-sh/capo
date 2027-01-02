@@ -16,7 +16,7 @@ class DescribeReservedCapacityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReservedCapacityRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeReservedCapacityRequest) -> dict:
     out: dict = {}
     if "reserved_capacity_arn" in value:
         out["ReservedCapacityArn"] = value["reserved_capacity_arn"]

@@ -9,5 +9,5 @@ RepositoryNameList: TypeAlias = list["capo_ecr.types.repository_name.RepositoryN
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryNameList) -> list:
+def _serialize_aws_json_1_1(value: RepositoryNameList) -> list:
     return list(value)

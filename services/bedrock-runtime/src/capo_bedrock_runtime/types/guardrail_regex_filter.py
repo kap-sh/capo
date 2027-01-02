@@ -22,7 +22,7 @@ class GuardrailRegexFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailRegexFilter:
+def _deserialize_json(data: dict) -> GuardrailRegexFilter:
     out: GuardrailRegexFilter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> GuardrailRegexFilter:
         import capo_bedrock_runtime.types.guardrail_sensitive_information_policy_action
 
         out["action"] = (
-            capo_bedrock_runtime.types.guardrail_sensitive_information_policy_action.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_sensitive_information_policy_action._deserialize_json(
                 data["action"]
             )
         )

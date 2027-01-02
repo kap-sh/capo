@@ -11,20 +11,20 @@ ListOfDocumentReadFeatureTypes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOfDocumentReadFeatureTypes) -> list:
+def _serialize_aws_json_1_1(value: ListOfDocumentReadFeatureTypes) -> list:
     import capo_comprehend.types.document_read_feature_types
 
     out: list = []
     for item in value:
         out.append(
-            capo_comprehend.types.document_read_feature_types.serialize_aws_json_1_1(
+            capo_comprehend.types.document_read_feature_types._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ListOfDocumentReadFeatureTypes:
+def _deserialize_aws_json_1_1(data: list) -> ListOfDocumentReadFeatureTypes:
     import capo_comprehend.types.document_read_feature_types
 
     out: ListOfDocumentReadFeatureTypes = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ListOfDocumentReadFeatureTypes:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.document_read_feature_types.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_read_feature_types._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_1(data: list) -> ListOfDocumentReadFeatureTypes:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOfDocumentReadFeatureTypes) -> list:
+def _serialize_cbor(value: ListOfDocumentReadFeatureTypes) -> list:
     import capo_comprehend.types.document_read_feature_types
 
     out: list = []
     for item in value:
         out.append(
-            capo_comprehend.types.document_read_feature_types.serialize_cbor(item)
+            capo_comprehend.types.document_read_feature_types._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> ListOfDocumentReadFeatureTypes:
+def _deserialize_cbor(data: list) -> ListOfDocumentReadFeatureTypes:
     import capo_comprehend.types.document_read_feature_types
 
     out: ListOfDocumentReadFeatureTypes = []
@@ -59,6 +59,6 @@ def deserialize_cbor(data: list) -> ListOfDocumentReadFeatureTypes:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.document_read_feature_types.deserialize_cbor(item)
+            capo_comprehend.types.document_read_feature_types._deserialize_cbor(item)
         )
     return out

@@ -67,7 +67,7 @@ class GetDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeploymentResponse:
+def _deserialize_json(data: dict) -> GetDeploymentResponse:
     out: GetDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetArn") is not None:
         out["target_arn"] = data["targetArn"]
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
         import capo_greengrassv2.types.deployment_status
 
         out["deployment_status"] = (
-            capo_greengrassv2.types.deployment_status.deserialize_json(
+            capo_greengrassv2.types.deployment_status._deserialize_json(
                 data["deploymentStatus"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
         import capo_greengrassv2.types.component_deployment_specifications
 
         out["components"] = (
-            capo_greengrassv2.types.component_deployment_specifications.deserialize_json(
+            capo_greengrassv2.types.component_deployment_specifications._deserialize_json(
                 data["components"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
         import capo_greengrassv2.types.deployment_policies
 
         out["deployment_policies"] = (
-            capo_greengrassv2.types.deployment_policies.deserialize_json(
+            capo_greengrassv2.types.deployment_policies._deserialize_json(
                 data["deploymentPolicies"]
             )
         )
@@ -109,14 +109,14 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
         import capo_greengrassv2.types.deployment_io_t_job_configuration
 
         out["iot_job_configuration"] = (
-            capo_greengrassv2.types.deployment_io_t_job_configuration.deserialize_json(
+            capo_greengrassv2.types.deployment_io_t_job_configuration._deserialize_json(
                 data["iotJobConfiguration"]
             )
         )
     if data.get("creationTimestamp") is not None:
         import capo_greengrassv2.types.timestamp
 
-        out["creation_timestamp"] = capo_greengrassv2.types.timestamp.deserialize_json(
+        out["creation_timestamp"] = capo_greengrassv2.types.timestamp._deserialize_json(
             data["creationTimestamp"]
         )
     if data.get("isLatestForTarget") is not None:
@@ -128,5 +128,5 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
     if data.get("tags") is not None:
         import capo_greengrassv2.types.tag_map
 
-        out["tags"] = capo_greengrassv2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_greengrassv2.types.tag_map._deserialize_json(data["tags"])
     return out

@@ -25,13 +25,13 @@ class RouterInputSourceMetadataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouterInputSourceMetadataDetails:
+def _deserialize_json(data: dict) -> RouterInputSourceMetadataDetails:
     out: RouterInputSourceMetadataDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceMetadataMessages") is not None:
         import capo_mediaconnect.types.router_input_messages
 
         out["source_metadata_messages"] = (
-            capo_mediaconnect.types.router_input_messages.deserialize_json(
+            capo_mediaconnect.types.router_input_messages._deserialize_json(
                 data["sourceMetadataMessages"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> RouterInputSourceMetadataDetails:
         import capo_mediaconnect.types.router_input_metadata
 
         out["router_input_metadata"] = (
-            capo_mediaconnect.types.router_input_metadata.deserialize_json(
+            capo_mediaconnect.types.router_input_metadata._deserialize_json(
                 data["routerInputMetadata"]
             )
         )

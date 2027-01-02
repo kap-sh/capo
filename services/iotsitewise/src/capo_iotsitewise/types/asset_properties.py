@@ -9,12 +9,12 @@ AssetProperties: TypeAlias = list["capo_iotsitewise.types.asset_property.AssetPr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetProperties:
+def _deserialize_json(data: list) -> AssetProperties:
     import capo_iotsitewise.types.asset_property
 
     out: AssetProperties = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.asset_property.deserialize_json(item))
+        out.append(capo_iotsitewise.types.asset_property._deserialize_json(item))
     return out

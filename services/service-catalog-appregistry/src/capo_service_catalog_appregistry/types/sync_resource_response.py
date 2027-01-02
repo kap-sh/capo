@@ -24,7 +24,7 @@ class SyncResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SyncResourceResponse:
+def _deserialize_json(data: dict) -> SyncResourceResponse:
     out: SyncResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:
         out["application_arn"] = data["applicationArn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> SyncResourceResponse:
         import capo_service_catalog_appregistry.types.sync_action
 
         out["action_taken"] = (
-            capo_service_catalog_appregistry.types.sync_action.deserialize_json(
+            capo_service_catalog_appregistry.types.sync_action._deserialize_json(
                 data["actionTaken"]
             )
         )

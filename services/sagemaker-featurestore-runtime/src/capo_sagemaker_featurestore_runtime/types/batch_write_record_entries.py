@@ -11,13 +11,13 @@ BatchWriteRecordEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchWriteRecordEntries) -> list:
+def _serialize_json(value: BatchWriteRecordEntries) -> list:
     import capo_sagemaker_featurestore_runtime.types.batch_write_record_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker_featurestore_runtime.types.batch_write_record_entry.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.batch_write_record_entry._serialize_json(
                 item
             )
         )

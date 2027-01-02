@@ -24,7 +24,7 @@ AutomatedReasoningPolicyGenerateFidelityReportContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AutomatedReasoningPolicyGenerateFidelityReportContent,
 ) -> dict:
     if "$unknown" in value:
@@ -35,7 +35,7 @@ def serialize_json(
         import capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_document_list
 
         return {
-            "documents": capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_document_list.serialize_json(
+            "documents": capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_document_list._serialize_json(
                 value["documents"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(
         )
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyGenerateFidelityReportContent,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -53,7 +53,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_document_list
 
         out["documents"] = (
-            capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_document_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_generate_fidelity_report_document_list._redact_sensitive(
                 value["documents"]
             )
         )

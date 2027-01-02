@@ -28,7 +28,7 @@ SessionsStatisticsResources: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionsStatisticsResources) -> dict:
+def _serialize_json(value: SessionsStatisticsResources) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SessionsStatisticsResources: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,13 +37,13 @@ def serialize_json(value: SessionsStatisticsResources) -> dict:
         import capo_deadline.types.queue_ids
 
         return {
-            "queueIds": capo_deadline.types.queue_ids.serialize_json(value["queueIds"])
+            "queueIds": capo_deadline.types.queue_ids._serialize_json(value["queueIds"])
         }
     elif "fleetIds" in value:
         import capo_deadline.types.fleet_ids
 
         return {
-            "fleetIds": capo_deadline.types.fleet_ids.serialize_json(value["fleetIds"])
+            "fleetIds": capo_deadline.types.fleet_ids._serialize_json(value["fleetIds"])
         }
     else:
         raise SerializationError("SessionsStatisticsResources: no variant present")

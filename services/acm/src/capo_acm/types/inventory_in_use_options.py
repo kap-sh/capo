@@ -8,6 +8,6 @@ class InventoryInUseOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryInUseOptions) -> dict:
+def _serialize_aws_json_1_1(value: InventoryInUseOptions) -> dict:
     out: dict = {}
     return out

@@ -29,13 +29,13 @@ class AwsEcsTaskDefinitionVolumesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskDefinitionVolumesDetails) -> dict:
+def _serialize_json(value: AwsEcsTaskDefinitionVolumesDetails) -> dict:
     out: dict = {}
     if "docker_volume_configuration" in value:
         import capo_securityhub.types.aws_ecs_task_definition_volumes_docker_volume_configuration_details
 
         out["DockerVolumeConfiguration"] = (
-            capo_securityhub.types.aws_ecs_task_definition_volumes_docker_volume_configuration_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_volumes_docker_volume_configuration_details._serialize_json(
                 value["docker_volume_configuration"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: AwsEcsTaskDefinitionVolumesDetails) -> dict:
         import capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_details
 
         out["EfsVolumeConfiguration"] = (
-            capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_details._serialize_json(
                 value["efs_volume_configuration"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: AwsEcsTaskDefinitionVolumesDetails) -> dict:
         import capo_securityhub.types.aws_ecs_task_definition_volumes_host_details
 
         out["Host"] = (
-            capo_securityhub.types.aws_ecs_task_definition_volumes_host_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_volumes_host_details._serialize_json(
                 value["host"]
             )
         )
@@ -60,13 +60,13 @@ def serialize_json(value: AwsEcsTaskDefinitionVolumesDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsTaskDefinitionVolumesDetails:
+def _deserialize_json(data: dict) -> AwsEcsTaskDefinitionVolumesDetails:
     out: AwsEcsTaskDefinitionVolumesDetails = {}  # type: ignore[typeddict-item]
     if data.get("DockerVolumeConfiguration") is not None:
         import capo_securityhub.types.aws_ecs_task_definition_volumes_docker_volume_configuration_details
 
         out["docker_volume_configuration"] = (
-            capo_securityhub.types.aws_ecs_task_definition_volumes_docker_volume_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_volumes_docker_volume_configuration_details._deserialize_json(
                 data["DockerVolumeConfiguration"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionVolumesDetails:
         import capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_details
 
         out["efs_volume_configuration"] = (
-            capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_volumes_efs_volume_configuration_details._deserialize_json(
                 data["EfsVolumeConfiguration"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionVolumesDetails:
         import capo_securityhub.types.aws_ecs_task_definition_volumes_host_details
 
         out["host"] = (
-            capo_securityhub.types.aws_ecs_task_definition_volumes_host_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_volumes_host_details._deserialize_json(
                 data["Host"]
             )
         )

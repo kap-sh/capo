@@ -21,13 +21,13 @@ class DescribeDBShardGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBShardGroupsResponse:
+def _deserialize_query(el: Element) -> DescribeDBShardGroupsResponse:
     out: DescribeDBShardGroupsResponse = {}  # type: ignore[typeddict-item]
     child_db_shard_groups = el.find("DBShardGroups")
     if child_db_shard_groups is not None:
         import capo_rds.types.db_shard_groups_list
 
-        out["db_shard_groups"] = capo_rds.types.db_shard_groups_list.deserialize_query(
+        out["db_shard_groups"] = capo_rds.types.db_shard_groups_list._deserialize_query(
             child_db_shard_groups
         )
     child_marker = el.find("Marker")

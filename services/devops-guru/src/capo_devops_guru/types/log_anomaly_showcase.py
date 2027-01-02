@@ -16,13 +16,13 @@ class LogAnomalyShowcase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogAnomalyShowcase:
+def _deserialize_json(data: dict) -> LogAnomalyShowcase:
     out: LogAnomalyShowcase = {}  # type: ignore[typeddict-item]
     if data.get("LogAnomalyClasses") is not None:
         import capo_devops_guru.types.log_anomaly_classes
 
         out["log_anomaly_classes"] = (
-            capo_devops_guru.types.log_anomaly_classes.deserialize_json(
+            capo_devops_guru.types.log_anomaly_classes._deserialize_json(
                 data["LogAnomalyClasses"]
             )
         )

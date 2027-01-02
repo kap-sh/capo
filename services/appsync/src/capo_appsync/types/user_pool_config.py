@@ -21,13 +21,13 @@ class UserPoolConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserPoolConfig) -> dict:
+def _serialize_json(value: UserPoolConfig) -> dict:
     out: dict = {}
     out["userPoolId"] = value["user_pool_id"]
     out["awsRegion"] = value["aws_region"]
     import capo_appsync.types.default_action
 
-    out["defaultAction"] = capo_appsync.types.default_action.serialize_json(
+    out["defaultAction"] = capo_appsync.types.default_action._serialize_json(
         value["default_action"]
     )
     if "app_id_client_regex" in value:
@@ -35,7 +35,7 @@ def serialize_json(value: UserPoolConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UserPoolConfig:
+def _deserialize_json(data: dict) -> UserPoolConfig:
     out: UserPoolConfig = {}  # type: ignore[typeddict-item]
     if data.get("userPoolId") is not None:
         out["user_pool_id"] = data["userPoolId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> UserPoolConfig:
     if data.get("defaultAction") is not None:
         import capo_appsync.types.default_action
 
-        out["default_action"] = capo_appsync.types.default_action.deserialize_json(
+        out["default_action"] = capo_appsync.types.default_action._deserialize_json(
             data["defaultAction"]
         )
     else:

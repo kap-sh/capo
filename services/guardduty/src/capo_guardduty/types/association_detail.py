@@ -33,7 +33,7 @@ class AssociationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociationDetail:
+def _deserialize_json(data: dict) -> AssociationDetail:
     out: AssociationDetail = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:
         out["association_id"] = data["associationId"]
@@ -46,25 +46,25 @@ def deserialize_json(data: dict) -> AssociationDetail:
     if data.get("mode") is not None:
         import capo_guardduty.types.association_mode
 
-        out["mode"] = capo_guardduty.types.association_mode.deserialize_json(
+        out["mode"] = capo_guardduty.types.association_mode._deserialize_json(
             data["mode"]
         )
     if data.get("createdAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["created_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["created_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["updated_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("expiresAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["expires_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["expires_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["expiresAt"]
         )
     return out

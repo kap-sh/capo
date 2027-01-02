@@ -38,19 +38,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "InvalidServerlessCacheSnapshotStateFault":
-            raise capo_elasticache.errors.invalid_serverless_cache_snapshot_state_fault.InvalidServerlessCacheSnapshotStateFault.from_query(
+            raise capo_elasticache.errors.invalid_serverless_cache_snapshot_state_fault.InvalidServerlessCacheSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case "ServerlessCacheSnapshotNotFoundFault":
-            raise capo_elasticache.errors.serverless_cache_snapshot_not_found_fault.ServerlessCacheSnapshotNotFoundFault.from_query(
+            raise capo_elasticache.errors.serverless_cache_snapshot_not_found_fault.ServerlessCacheSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_elasticache.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_query(
+            raise capo_elasticache.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_elasticache.types.delete_serverless_cache_snapshot_response.DeleteServerlessCacheSnapshotResponse:
     root = fromstring(response.read())
     result = root.find("DeleteServerlessCacheSnapshotResult")
-    out: capo_elasticache.types.delete_serverless_cache_snapshot_response.DeleteServerlessCacheSnapshotResponse = capo_elasticache.types.delete_serverless_cache_snapshot_response.deserialize_query(
+    out: capo_elasticache.types.delete_serverless_cache_snapshot_response.DeleteServerlessCacheSnapshotResponse = capo_elasticache.types.delete_serverless_cache_snapshot_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> capo_elasticache.types.delete_serverless_cache_snapshot_response.DeleteServerlessCacheSnapshotResponse:
     root = fromstring(await response.aread())
     result = root.find("DeleteServerlessCacheSnapshotResult")
-    out: capo_elasticache.types.delete_serverless_cache_snapshot_response.DeleteServerlessCacheSnapshotResponse = capo_elasticache.types.delete_serverless_cache_snapshot_response.deserialize_query(
+    out: capo_elasticache.types.delete_serverless_cache_snapshot_response.DeleteServerlessCacheSnapshotResponse = capo_elasticache.types.delete_serverless_cache_snapshot_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteServerlessCacheSnapshot"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.delete_serverless_cache_snapshot_request.serialize_query(
+    capo_elasticache.types.delete_serverless_cache_snapshot_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

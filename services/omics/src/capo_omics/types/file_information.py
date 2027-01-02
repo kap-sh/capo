@@ -20,7 +20,7 @@ class FileInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FileInformation:
+def _deserialize_json(data: dict) -> FileInformation:
     out: FileInformation = {}  # type: ignore[typeddict-item]
     if data.get("totalParts") is not None:
         out["total_parts"] = data["totalParts"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> FileInformation:
     if data.get("s3Access") is not None:
         import capo_omics.types.read_set_s3_access
 
-        out["s3_access"] = capo_omics.types.read_set_s3_access.deserialize_json(
+        out["s3_access"] = capo_omics.types.read_set_s3_access._deserialize_json(
             data["s3Access"]
         )
     return out

@@ -20,7 +20,7 @@ class AddInstanceFleetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AddInstanceFleetOutput:
+def _deserialize_aws_json_1_1(data: dict) -> AddInstanceFleetOutput:
     out: AddInstanceFleetOutput = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:
         out["cluster_id"] = data["ClusterId"]

@@ -24,13 +24,13 @@ class CreateUserProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserProfileInput) -> dict:
+def _serialize_json(value: CreateUserProfileInput) -> dict:
     out: dict = {}
     out["userIdentifier"] = value["user_identifier"]
     if "user_type" in value:
         import capo_datazone.types.user_type
 
-        out["userType"] = capo_datazone.types.user_type.serialize_json(
+        out["userType"] = capo_datazone.types.user_type._serialize_json(
             value["user_type"]
         )
     if "session_name" in value:

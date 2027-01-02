@@ -22,7 +22,7 @@ class DisconnectParticipantRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisconnectParticipantRequest) -> dict:
+def _serialize_json(value: DisconnectParticipantRequest) -> dict:
     out: dict = {}
     out["stageArn"] = value["stage_arn"]
     out["participantId"] = value["participant_id"]

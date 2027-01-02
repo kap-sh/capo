@@ -18,13 +18,13 @@ class UpdateAnalyzerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAnalyzerRequest) -> dict:
+def _serialize_json(value: UpdateAnalyzerRequest) -> dict:
     out: dict = {}
     if "configuration" in value:
         import capo_accessanalyzer.types.analyzer_configuration
 
         out["configuration"] = (
-            capo_accessanalyzer.types.analyzer_configuration.serialize_json(
+            capo_accessanalyzer.types.analyzer_configuration._serialize_json(
                 value["configuration"]
             )
         )

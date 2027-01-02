@@ -37,7 +37,7 @@ TargetConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetConfiguration) -> dict:
+def _serialize_json(value: TargetConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TargetConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -46,7 +46,7 @@ def serialize_json(value: TargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.mcp_target_configuration
 
         return {
-            "mcp": capo_bedrock_agentcore_control.types.mcp_target_configuration.serialize_json(
+            "mcp": capo_bedrock_agentcore_control.types.mcp_target_configuration._serialize_json(
                 value["mcp"]
             )
         }
@@ -54,7 +54,7 @@ def serialize_json(value: TargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.http_target_configuration
 
         return {
-            "http": capo_bedrock_agentcore_control.types.http_target_configuration.serialize_json(
+            "http": capo_bedrock_agentcore_control.types.http_target_configuration._serialize_json(
                 value["http"]
             )
         }
@@ -62,7 +62,7 @@ def serialize_json(value: TargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.inference_target_configuration
 
         return {
-            "inference": capo_bedrock_agentcore_control.types.inference_target_configuration.serialize_json(
+            "inference": capo_bedrock_agentcore_control.types.inference_target_configuration._serialize_json(
                 value["inference"]
             )
         }
@@ -70,12 +70,12 @@ def serialize_json(value: TargetConfiguration) -> dict:
         raise SerializationError("TargetConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> TargetConfiguration:
+def _deserialize_json(data: dict) -> TargetConfiguration:
     if data.get("mcp") is not None:
         import capo_bedrock_agentcore_control.types.mcp_target_configuration
 
         return {
-            "mcp": capo_bedrock_agentcore_control.types.mcp_target_configuration.deserialize_json(
+            "mcp": capo_bedrock_agentcore_control.types.mcp_target_configuration._deserialize_json(
                 data["mcp"]
             )
         }
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> TargetConfiguration:
         import capo_bedrock_agentcore_control.types.http_target_configuration
 
         return {
-            "http": capo_bedrock_agentcore_control.types.http_target_configuration.deserialize_json(
+            "http": capo_bedrock_agentcore_control.types.http_target_configuration._deserialize_json(
                 data["http"]
             )
         }
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> TargetConfiguration:
         import capo_bedrock_agentcore_control.types.inference_target_configuration
 
         return {
-            "inference": capo_bedrock_agentcore_control.types.inference_target_configuration.deserialize_json(
+            "inference": capo_bedrock_agentcore_control.types.inference_target_configuration._deserialize_json(
                 data["inference"]
             )
         }
@@ -104,13 +104,13 @@ def deserialize_json(data: dict) -> TargetConfiguration:
         raise DeserializationError("TargetConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: TargetConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: TargetConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mcp" in value:
         import capo_bedrock_agentcore_control.types.mcp_target_configuration
 
         out["mcp"] = (
-            capo_bedrock_agentcore_control.types.mcp_target_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.mcp_target_configuration._redact_sensitive(
                 value["mcp"]
             )
         )
@@ -118,7 +118,7 @@ def redact_sensitive(value: TargetConfiguration) -> dict[str, Any]:
         import capo_bedrock_agentcore_control.types.http_target_configuration
 
         out["http"] = (
-            capo_bedrock_agentcore_control.types.http_target_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.http_target_configuration._redact_sensitive(
                 value["http"]
             )
         )

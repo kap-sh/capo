@@ -21,32 +21,34 @@ class NamedEntityDefinitionMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedEntityDefinitionMetric) -> dict:
+def _serialize_json(value: NamedEntityDefinitionMetric) -> dict:
     out: dict = {}
     if "aggregation" in value:
         import capo_quicksight.types.named_entity_agg_type
 
-        out["Aggregation"] = capo_quicksight.types.named_entity_agg_type.serialize_json(
-            value["aggregation"]
+        out["Aggregation"] = (
+            capo_quicksight.types.named_entity_agg_type._serialize_json(
+                value["aggregation"]
+            )
         )
     if "aggregation_function_parameters" in value:
         import capo_quicksight.types.aggregation_function_parameters
 
         out["AggregationFunctionParameters"] = (
-            capo_quicksight.types.aggregation_function_parameters.serialize_json(
+            capo_quicksight.types.aggregation_function_parameters._serialize_json(
                 value["aggregation_function_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NamedEntityDefinitionMetric:
+def _deserialize_json(data: dict) -> NamedEntityDefinitionMetric:
     out: NamedEntityDefinitionMetric = {}  # type: ignore[typeddict-item]
     if data.get("Aggregation") is not None:
         import capo_quicksight.types.named_entity_agg_type
 
         out["aggregation"] = (
-            capo_quicksight.types.named_entity_agg_type.deserialize_json(
+            capo_quicksight.types.named_entity_agg_type._deserialize_json(
                 data["Aggregation"]
             )
         )
@@ -54,7 +56,7 @@ def deserialize_json(data: dict) -> NamedEntityDefinitionMetric:
         import capo_quicksight.types.aggregation_function_parameters
 
         out["aggregation_function_parameters"] = (
-            capo_quicksight.types.aggregation_function_parameters.deserialize_json(
+            capo_quicksight.types.aggregation_function_parameters._deserialize_json(
                 data["AggregationFunctionParameters"]
             )
         )

@@ -40,7 +40,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "TrustStoreNotFound":
-            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.describe_trust_stores_output.DescribeTrustStoresOutput:
     root = fromstring(response.read())
     result = root.find("DescribeTrustStoresResult")
-    out: capo_elastic_load_balancing_v2.types.describe_trust_stores_output.DescribeTrustStoresOutput = capo_elastic_load_balancing_v2.types.describe_trust_stores_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.describe_trust_stores_output.DescribeTrustStoresOutput = capo_elastic_load_balancing_v2.types.describe_trust_stores_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.describe_trust_stores_output.DescribeTrustStoresOutput:
     root = fromstring(await response.aread())
     result = root.find("DescribeTrustStoresResult")
-    out: capo_elastic_load_balancing_v2.types.describe_trust_stores_output.DescribeTrustStoresOutput = capo_elastic_load_balancing_v2.types.describe_trust_stores_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.describe_trust_stores_output.DescribeTrustStoresOutput = capo_elastic_load_balancing_v2.types.describe_trust_stores_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -117,7 +117,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeTrustStores"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.describe_trust_stores_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.describe_trust_stores_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -20,12 +20,12 @@ class DescribeClustersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClustersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeClustersRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_cloudhsm_v2.types.filters
 
-        out["Filters"] = capo_cloudhsm_v2.types.filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_cloudhsm_v2.types.filters._serialize_aws_json_1_1(
             value["filters"]
         )
     if "next_token" in value:
@@ -36,12 +36,14 @@ def serialize_aws_json_1_1(value: DescribeClustersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeClustersRequest) -> dict:
+def _serialize_cbor(value: DescribeClustersRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_cloudhsm_v2.types.filters
 
-        out["Filters"] = capo_cloudhsm_v2.types.filters.serialize_cbor(value["filters"])
+        out["Filters"] = capo_cloudhsm_v2.types.filters._serialize_cbor(
+            value["filters"]
+        )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:

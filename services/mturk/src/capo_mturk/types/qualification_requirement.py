@@ -29,24 +29,24 @@ class QualificationRequirement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QualificationRequirement) -> dict:
+def _serialize_aws_json_1_1(value: QualificationRequirement) -> dict:
     out: dict = {}
     out["QualificationTypeId"] = value["qualification_type_id"]
     import capo_mturk.types.comparator
 
-    out["Comparator"] = capo_mturk.types.comparator.serialize_aws_json_1_1(
+    out["Comparator"] = capo_mturk.types.comparator._serialize_aws_json_1_1(
         value["comparator"]
     )
     if "integer_values" in value:
         import capo_mturk.types.integer_list
 
-        out["IntegerValues"] = capo_mturk.types.integer_list.serialize_aws_json_1_1(
+        out["IntegerValues"] = capo_mturk.types.integer_list._serialize_aws_json_1_1(
             value["integer_values"]
         )
     if "locale_values" in value:
         import capo_mturk.types.locale_list
 
-        out["LocaleValues"] = capo_mturk.types.locale_list.serialize_aws_json_1_1(
+        out["LocaleValues"] = capo_mturk.types.locale_list._serialize_aws_json_1_1(
             value["locale_values"]
         )
     if "required_to_preview" in value:
@@ -55,14 +55,14 @@ def serialize_aws_json_1_1(value: QualificationRequirement) -> dict:
         import capo_mturk.types.hit_access_actions
 
         out["ActionsGuarded"] = (
-            capo_mturk.types.hit_access_actions.serialize_aws_json_1_1(
+            capo_mturk.types.hit_access_actions._serialize_aws_json_1_1(
                 value["actions_guarded"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QualificationRequirement:
+def _deserialize_aws_json_1_1(data: dict) -> QualificationRequirement:
     out: QualificationRequirement = {}  # type: ignore[typeddict-item]
     if data.get("QualificationTypeId") is not None:
         out["qualification_type_id"] = data["QualificationTypeId"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> QualificationRequirement:
     if data.get("Comparator") is not None:
         import capo_mturk.types.comparator
 
-        out["comparator"] = capo_mturk.types.comparator.deserialize_aws_json_1_1(
+        out["comparator"] = capo_mturk.types.comparator._deserialize_aws_json_1_1(
             data["Comparator"]
         )
     else:
@@ -81,13 +81,13 @@ def deserialize_aws_json_1_1(data: dict) -> QualificationRequirement:
     if data.get("IntegerValues") is not None:
         import capo_mturk.types.integer_list
 
-        out["integer_values"] = capo_mturk.types.integer_list.deserialize_aws_json_1_1(
+        out["integer_values"] = capo_mturk.types.integer_list._deserialize_aws_json_1_1(
             data["IntegerValues"]
         )
     if data.get("LocaleValues") is not None:
         import capo_mturk.types.locale_list
 
-        out["locale_values"] = capo_mturk.types.locale_list.deserialize_aws_json_1_1(
+        out["locale_values"] = capo_mturk.types.locale_list._deserialize_aws_json_1_1(
             data["LocaleValues"]
         )
     if data.get("RequiredToPreview") is not None:
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> QualificationRequirement:
         import capo_mturk.types.hit_access_actions
 
         out["actions_guarded"] = (
-            capo_mturk.types.hit_access_actions.deserialize_aws_json_1_1(
+            capo_mturk.types.hit_access_actions._deserialize_aws_json_1_1(
                 data["ActionsGuarded"]
             )
         )

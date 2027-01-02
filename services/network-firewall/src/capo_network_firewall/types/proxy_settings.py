@@ -24,12 +24,12 @@ class ProxySettings(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProxySettings) -> dict:
+def _serialize_aws_json_1_0(value: ProxySettings) -> dict:
     out: dict = {}
     import capo_network_firewall.types.listener_properties
 
     out["ListenerProperties"] = (
-        capo_network_firewall.types.listener_properties.serialize_aws_json_1_0(
+        capo_network_firewall.types.listener_properties._serialize_aws_json_1_0(
             value["listener_properties"]
         )
     )
@@ -40,13 +40,13 @@ def serialize_aws_json_1_0(value: ProxySettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ProxySettings:
+def _deserialize_aws_json_1_0(data: dict) -> ProxySettings:
     out: ProxySettings = {}  # type: ignore[typeddict-item]
     if data.get("ListenerProperties") is not None:
         import capo_network_firewall.types.listener_properties
 
         out["listener_properties"] = (
-            capo_network_firewall.types.listener_properties.deserialize_aws_json_1_0(
+            capo_network_firewall.types.listener_properties._deserialize_aws_json_1_0(
                 data["ListenerProperties"]
             )
         )
@@ -60,12 +60,12 @@ def deserialize_aws_json_1_0(data: dict) -> ProxySettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxySettings) -> dict:
+def _serialize_cbor(value: ProxySettings) -> dict:
     out: dict = {}
     import capo_network_firewall.types.listener_properties
 
     out["ListenerProperties"] = (
-        capo_network_firewall.types.listener_properties.serialize_cbor(
+        capo_network_firewall.types.listener_properties._serialize_cbor(
             value["listener_properties"]
         )
     )
@@ -76,13 +76,13 @@ def serialize_cbor(value: ProxySettings) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ProxySettings:
+def _deserialize_cbor(data: dict) -> ProxySettings:
     out: ProxySettings = {}  # type: ignore[typeddict-item]
     if data.get("ListenerProperties") is not None:
         import capo_network_firewall.types.listener_properties
 
         out["listener_properties"] = (
-            capo_network_firewall.types.listener_properties.deserialize_cbor(
+            capo_network_firewall.types.listener_properties._deserialize_cbor(
                 data["ListenerProperties"]
             )
         )

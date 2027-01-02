@@ -16,7 +16,7 @@ class NegativeFormat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NegativeFormat) -> dict:
+def _serialize_json(value: NegativeFormat) -> dict:
     out: dict = {}
     if "prefix" in value:
         out["Prefix"] = value["prefix"]
@@ -25,7 +25,7 @@ def serialize_json(value: NegativeFormat) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NegativeFormat:
+def _deserialize_json(data: dict) -> NegativeFormat:
     out: NegativeFormat = {}  # type: ignore[typeddict-item]
     if data.get("Prefix") is not None:
         out["prefix"] = data["Prefix"]

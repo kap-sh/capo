@@ -19,13 +19,13 @@ class ListMemoryExtractionJobsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMemoryExtractionJobsOutput:
+def _deserialize_json(data: dict) -> ListMemoryExtractionJobsOutput:
     out: ListMemoryExtractionJobsOutput = {}  # type: ignore[typeddict-item]
     if data.get("jobs") is not None:
         import capo_bedrock_agentcore.types.extraction_job_metadata_list
 
         out["jobs"] = (
-            capo_bedrock_agentcore.types.extraction_job_metadata_list.deserialize_json(
+            capo_bedrock_agentcore.types.extraction_job_metadata_list._deserialize_json(
                 data["jobs"]
             )
         )

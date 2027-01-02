@@ -1740,7 +1740,7 @@ class SageMakerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SageMakerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -1818,7 +1818,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddAssociation")
         )
         input_: capo_sagemaker.types.add_association_request.AddAssociationRequest = {}
@@ -1891,7 +1891,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddCandidate")
         )
         input_: capo_sagemaker.types.add_candidate_request.AddCandidateRequest = {}
@@ -1964,7 +1964,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddInferenceGateway")
         )
         input_: capo_sagemaker.types.add_inference_gateway_request.AddInferenceGatewayRequest = {}
@@ -2014,7 +2014,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTags")
         )
         input_: capo_sagemaker.types.add_tags_input.AddTagsInput = {}
@@ -2068,7 +2068,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateTrialComponent")
         )
         input_: capo_sagemaker.types.associate_trial_component_request.AssociateTrialComponentRequest = {}
@@ -2124,7 +2124,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachClusterNodeNetworkInterface")
         )
         input_: capo_sagemaker.types.attach_cluster_node_network_interface_request.AttachClusterNodeNetworkInterfaceRequest = {}
@@ -2177,7 +2177,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachClusterNodeVolume")
         )
         input_: capo_sagemaker.types.attach_cluster_node_volume_request.AttachClusterNodeVolumeRequest = {}
@@ -2233,7 +2233,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchAddClusterNodes")
         )
         input_: capo_sagemaker.types.batch_add_cluster_nodes_request.BatchAddClusterNodesRequest = {
@@ -2293,7 +2293,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteClusterNodes")
         )
         input_: capo_sagemaker.types.batch_delete_cluster_nodes_request.BatchDeleteClusterNodesRequest = {}
@@ -2343,7 +2343,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDescribeModelPackage")
         )
         input_: capo_sagemaker.types.batch_describe_model_package_input.BatchDescribeModelPackageInput = {}
@@ -2398,7 +2398,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchRebootClusterNodes")
         )
         input_: capo_sagemaker.types.batch_reboot_cluster_nodes_request.BatchRebootClusterNodesRequest = {}
@@ -2457,7 +2457,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchReplaceClusterNodes")
         )
         input_: capo_sagemaker.types.batch_replace_cluster_nodes_request.BatchReplaceClusterNodesRequest = {}
@@ -2527,7 +2527,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAction")
         )
         input_: capo_sagemaker.types.create_action_request.CreateActionRequest = {}
@@ -2610,7 +2610,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAIBenchmarkJob")
         )
         input_: capo_sagemaker.types.create_ai_benchmark_job_request.CreateAIBenchmarkJobRequest = {}
@@ -2707,7 +2707,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAIRecommendationJob")
         )
         input_: capo_sagemaker.types.create_ai_recommendation_job_request.CreateAIRecommendationJobRequest = {}
@@ -2785,7 +2785,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAIWorkloadConfig")
         )
         input_: capo_sagemaker.types.create_ai_workload_config_request.CreateAIWorkloadConfigRequest = {}
@@ -2857,7 +2857,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAlgorithm")
         )
         input_: capo_sagemaker.types.create_algorithm_input.CreateAlgorithmInput = {}
@@ -2933,7 +2933,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApp")
         )
         input_: capo_sagemaker.types.create_app_request.CreateAppRequest = {}
@@ -3008,7 +3008,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAppImageConfig")
         )
         input_: capo_sagemaker.types.create_app_image_config_request.CreateAppImageConfigRequest = {}
@@ -3076,7 +3076,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateArtifact")
         )
         input_: capo_sagemaker.types.create_artifact_request.CreateArtifactRequest = {}
@@ -3164,7 +3164,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAutoMLJob")
         )
         input_: capo_sagemaker.types.create_auto_ml_job_request.CreateAutoMLJobRequest = {}
@@ -3270,7 +3270,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAutoMLJobV2")
         )
         input_: capo_sagemaker.types.create_auto_ml_job_v2_request.CreateAutoMLJobV2Request = {}
@@ -3374,7 +3374,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_sagemaker.types.create_cluster_request.CreateClusterRequest = {}
@@ -3461,7 +3461,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClusterExtension")
         )
         input_: capo_sagemaker.types.create_cluster_extension_request.CreateClusterExtensionRequest = {}
@@ -3530,7 +3530,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClusterSchedulerConfig")
         )
         input_: capo_sagemaker.types.create_cluster_scheduler_config_request.CreateClusterSchedulerConfigRequest = {}
@@ -3590,7 +3590,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCodeRepository")
         )
         input_: capo_sagemaker.types.create_code_repository_input.CreateCodeRepositoryInput = {}
@@ -3662,7 +3662,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCompilationJob")
         )
         input_: capo_sagemaker.types.create_compilation_job_request.CreateCompilationJobRequest = {}
@@ -3744,7 +3744,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateComputeQuota")
         )
         input_: capo_sagemaker.types.create_compute_quota_request.CreateComputeQuotaRequest = {}
@@ -3815,7 +3815,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContext")
         )
         input_: capo_sagemaker.types.create_context_request.CreateContextRequest = {}
@@ -3902,7 +3902,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataQualityJobDefinition")
         )
         input_: capo_sagemaker.types.create_data_quality_job_definition_request.CreateDataQualityJobDefinitionRequest = {}
@@ -3982,7 +3982,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeviceFleet")
         )
         input_: capo_sagemaker.types.create_device_fleet_request.CreateDeviceFleetRequest = {}
@@ -4080,7 +4080,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_sagemaker.types.create_domain_request.CreateDomainRequest = {}
@@ -4167,7 +4167,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEdgeDeploymentPlan")
         )
         input_: capo_sagemaker.types.create_edge_deployment_plan_request.CreateEdgeDeploymentPlanRequest = {}
@@ -4224,7 +4224,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEdgeDeploymentStage")
         )
         input_: capo_sagemaker.types.create_edge_deployment_stage_request.CreateEdgeDeploymentStageRequest = {}
@@ -4289,7 +4289,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEdgePackagingJob")
         )
         input_: capo_sagemaker.types.create_edge_packaging_job_request.CreateEdgePackagingJobRequest = {}
@@ -4359,7 +4359,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEndpoint")
         )
         input_: capo_sagemaker.types.create_endpoint_input.CreateEndpointInput = {}
@@ -4456,7 +4456,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEndpointConfig")
         )
         input_: capo_sagemaker.types.create_endpoint_config_input.CreateEndpointConfigInput = {}
@@ -4539,7 +4539,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExperiment")
         )
         input_: capo_sagemaker.types.create_experiment_request.CreateExperimentRequest = {}
@@ -4624,7 +4624,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFeatureGroup")
         )
         input_: capo_sagemaker.types.create_feature_group_request.CreateFeatureGroupRequest = {}
@@ -4710,7 +4710,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFlowDefinition")
         )
         input_: capo_sagemaker.types.create_flow_definition_request.CreateFlowDefinitionRequest = {}
@@ -4788,7 +4788,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGlobalInferenceGateway")
         )
         input_: capo_sagemaker.types.create_global_inference_gateway_request.CreateGlobalInferenceGatewayRequest = {}
@@ -4867,7 +4867,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHub")
         )
         input_: capo_sagemaker.types.create_hub_request.CreateHubRequest = {}
@@ -4943,7 +4943,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHubContentPresignedUrls")
         )
         input_: capo_sagemaker.types.create_hub_content_presigned_urls_request.CreateHubContentPresignedUrlsRequest = {}
@@ -5056,7 +5056,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHubContentReference")
         )
         input_: capo_sagemaker.types.create_hub_content_reference_request.CreateHubContentReferenceRequest = {}
@@ -5117,7 +5117,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHumanTaskUi")
         )
         input_: capo_sagemaker.types.create_human_task_ui_request.CreateHumanTaskUiRequest = {}
@@ -5189,7 +5189,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHyperParameterTuningJob")
         )
         input_: capo_sagemaker.types.create_hyper_parameter_tuning_job_request.CreateHyperParameterTuningJobRequest = {}
@@ -5261,7 +5261,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateImage")
         )
         input_: capo_sagemaker.types.create_image_request.CreateImageRequest = {}
@@ -5348,7 +5348,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateImageVersion")
         )
         input_: capo_sagemaker.types.create_image_version_request.CreateImageVersionRequest = {}
@@ -5436,7 +5436,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInferenceComponent")
         )
         input_: capo_sagemaker.types.create_inference_component_input.CreateInferenceComponentInput = {}
@@ -5530,7 +5530,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInferenceExperiment")
         )
         input_: capo_sagemaker.types.create_inference_experiment_request.CreateInferenceExperimentRequest = {}
@@ -5622,7 +5622,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInferenceRecommendationsJob")
         )
         input_: capo_sagemaker.types.create_inference_recommendations_job_request.CreateInferenceRecommendationsJobRequest = {}
@@ -5695,7 +5695,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInferenceRouter")
         )
         input_: capo_sagemaker.types.create_inference_router_input.CreateInferenceRouterInput = {}
@@ -5763,7 +5763,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJob")
         )
         input_: capo_sagemaker.types.create_job_request.CreateJobRequest = {}
@@ -5853,7 +5853,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLabelingJob")
         )
         input_: capo_sagemaker.types.create_labeling_job_request.CreateLabelingJobRequest = {}
@@ -5934,7 +5934,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLeaderboard")
         )
         input_: capo_sagemaker.types.create_leaderboard_request.CreateLeaderboardRequest = {}
@@ -6018,7 +6018,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMlflowApp")
         )
         input_: capo_sagemaker.types.create_mlflow_app_request.CreateMlflowAppRequest = {}
@@ -6113,7 +6113,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMlflowTrackingServer")
         )
         input_: capo_sagemaker.types.create_mlflow_tracking_server_request.CreateMlflowTrackingServerRequest = {}
@@ -6198,7 +6198,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModel")
         )
         input_: capo_sagemaker.types.create_model_input.CreateModelInput = {}
@@ -6289,7 +6289,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModelBiasJobDefinition")
         )
         input_: capo_sagemaker.types.create_model_bias_job_definition_request.CreateModelBiasJobDefinitionRequest = {}
@@ -6372,11 +6372,11 @@ class SageMakerClient:
         ) -> dict[str, Any]:
             import capo_sagemaker.types.create_model_card_request
 
-            return capo_sagemaker.types.create_model_card_request.redact_sensitive(
+            return capo_sagemaker.types.create_model_card_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateModelCard", redact_input=_redact_input),
         )
@@ -6444,7 +6444,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModelCardExportJob")
         )
         input_: capo_sagemaker.types.create_model_card_export_job_request.CreateModelCardExportJobRequest = {}
@@ -6527,7 +6527,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModelExplainabilityJobDefinition")
         )
         input_: capo_sagemaker.types.create_model_explainability_job_definition_request.CreateModelExplainabilityJobDefinitionRequest = {}
@@ -6621,7 +6621,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModelMonitorConfig")
         )
         input_: capo_sagemaker.types.create_model_monitor_config_request.CreateModelMonitorConfigRequest = {}
@@ -6772,11 +6772,11 @@ class SageMakerClient:
         ) -> dict[str, Any]:
             import capo_sagemaker.types.create_model_package_input
 
-            return capo_sagemaker.types.create_model_package_input.redact_sensitive(
+            return capo_sagemaker.types.create_model_package_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateModelPackage", redact_input=_redact_input),
         )
@@ -6885,7 +6885,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModelPackageGroup")
         )
         input_: capo_sagemaker.types.create_model_package_group_input.CreateModelPackageGroupInput = {}
@@ -6968,7 +6968,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModelQualityJobDefinition")
         )
         input_: capo_sagemaker.types.create_model_quality_job_definition_request.CreateModelQualityJobDefinitionRequest = {}
@@ -7040,7 +7040,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMonitoringSchedule")
         )
         input_: capo_sagemaker.types.create_monitoring_schedule_request.CreateMonitoringScheduleRequest = {}
@@ -7145,7 +7145,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNotebookInstance")
         )
         input_: capo_sagemaker.types.create_notebook_instance_input.CreateNotebookInstanceInput = {}
@@ -7236,7 +7236,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNotebookInstanceLifecycleConfig")
         )
         input_: capo_sagemaker.types.create_notebook_instance_lifecycle_config_input.CreateNotebookInstanceLifecycleConfigInput = {}
@@ -7331,7 +7331,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOptimizationJob")
         )
         input_: capo_sagemaker.types.create_optimization_job_request.CreateOptimizationJobRequest = {}
@@ -7437,7 +7437,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePartnerApp")
         )
         input_: capo_sagemaker.types.create_partner_app_request.CreatePartnerAppRequest = {}
@@ -7519,7 +7519,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePartnerAppPresignedUrl")
         )
         input_: capo_sagemaker.types.create_partner_app_presigned_url_request.CreatePartnerAppPresignedUrlRequest = {}
@@ -7606,7 +7606,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePipeline")
         )
         input_: capo_sagemaker.types.create_pipeline_request.CreatePipelineRequest = {}
@@ -7686,7 +7686,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePresignedDomainUrl")
         )
         input_: capo_sagemaker.types.create_presigned_domain_url_request.CreatePresignedDomainUrlRequest = {}
@@ -7751,7 +7751,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePresignedMlflowAppUrl")
         )
         input_: capo_sagemaker.types.create_presigned_mlflow_app_url_request.CreatePresignedMlflowAppUrlRequest = {}
@@ -7812,7 +7812,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePresignedMlflowTrackingServerUrl")
         )
         input_: capo_sagemaker.types.create_presigned_mlflow_tracking_server_url_request.CreatePresignedMlflowTrackingServerUrlRequest = {}
@@ -7868,7 +7868,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePresignedNotebookInstanceUrl")
         )
         input_: capo_sagemaker.types.create_presigned_notebook_instance_url_input.CreatePresignedNotebookInstanceUrlInput = {}
@@ -7956,7 +7956,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProcessingJob")
         )
         input_: capo_sagemaker.types.create_processing_job_request.CreateProcessingJobRequest = {}
@@ -8041,7 +8041,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProject")
         )
         input_: capo_sagemaker.types.create_project_input.CreateProjectInput = {}
@@ -8119,7 +8119,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSpace")
         )
         input_: capo_sagemaker.types.create_space_request.CreateSpaceRequest = {}
@@ -8188,7 +8188,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStudioLifecycleConfig")
         )
         input_: capo_sagemaker.types.create_studio_lifecycle_config_request.CreateStudioLifecycleConfigRequest = {}
@@ -8347,7 +8347,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrainingJob")
         )
         input_: capo_sagemaker.types.create_training_job_request.CreateTrainingJobRequest = {}
@@ -8466,7 +8466,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrainingPlan")
         )
         input_: capo_sagemaker.types.create_training_plan_request.CreateTrainingPlanRequest = {}
@@ -8543,7 +8543,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrainingSession")
         )
         input_: capo_sagemaker.types.create_training_session_request.CreateTrainingSessionRequest = {}
@@ -8655,7 +8655,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransformJob")
         )
         input_: capo_sagemaker.types.create_transform_job_request.CreateTransformJobRequest = {}
@@ -8742,7 +8742,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrial")
         )
         input_: capo_sagemaker.types.create_trial_request.CreateTrialRequest = {}
@@ -8826,7 +8826,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrialComponent")
         )
         input_: capo_sagemaker.types.create_trial_component_request.CreateTrialComponentRequest = {}
@@ -8908,7 +8908,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUserProfile")
         )
         input_: capo_sagemaker.types.create_user_profile_request.CreateUserProfileRequest = {}
@@ -8988,11 +8988,11 @@ class SageMakerClient:
         ) -> dict[str, Any]:
             import capo_sagemaker.types.create_workforce_request
 
-            return capo_sagemaker.types.create_workforce_request.redact_sensitive(
+            return capo_sagemaker.types.create_workforce_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWorkforce", redact_input=_redact_input),
         )
@@ -9073,7 +9073,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkteam")
         )
         input_: capo_sagemaker.types.create_workteam_request.CreateWorkteamRequest = {}
@@ -9132,7 +9132,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAction")
         )
         input_: capo_sagemaker.types.delete_action_request.DeleteActionRequest = {}
@@ -9179,7 +9179,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAIBenchmarkJob")
         )
         input_: capo_sagemaker.types.delete_ai_benchmark_job_request.DeleteAIBenchmarkJobRequest = {}
@@ -9226,7 +9226,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAIRecommendationJob")
         )
         input_: capo_sagemaker.types.delete_ai_recommendation_job_request.DeleteAIRecommendationJobRequest = {}
@@ -9274,7 +9274,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAIWorkloadConfig")
         )
         input_: capo_sagemaker.types.delete_ai_workload_config_request.DeleteAIWorkloadConfigRequest = {}
@@ -9317,7 +9317,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlgorithm")
         )
         input_: capo_sagemaker.types.delete_algorithm_input.DeleteAlgorithmInput = {}
@@ -9371,7 +9371,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApp")
         )
         input_: capo_sagemaker.types.delete_app_request.DeleteAppRequest = {}
@@ -9424,7 +9424,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppImageConfig")
         )
         input_: capo_sagemaker.types.delete_app_image_config_request.DeleteAppImageConfigRequest = {}
@@ -9471,7 +9471,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteArtifact")
         )
         input_: capo_sagemaker.types.delete_artifact_request.DeleteArtifactRequest = {}
@@ -9524,7 +9524,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssociation")
         )
         input_: capo_sagemaker.types.delete_association_request.DeleteAssociationRequest = {}
@@ -9577,7 +9577,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCandidate")
         )
         input_: capo_sagemaker.types.delete_candidate_request.DeleteCandidateRequest = {}
@@ -9627,7 +9627,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_sagemaker.types.delete_cluster_request.DeleteClusterRequest = {}
@@ -9678,7 +9678,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClusterExtension")
         )
         input_: capo_sagemaker.types.delete_cluster_extension_request.DeleteClusterExtensionRequest = {}
@@ -9725,7 +9725,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClusterSchedulerConfig")
         )
         input_: capo_sagemaker.types.delete_cluster_scheduler_config_request.DeleteClusterSchedulerConfigRequest = {}
@@ -9769,7 +9769,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCodeRepository")
         )
         input_: capo_sagemaker.types.delete_code_repository_input.DeleteCodeRepositoryInput = {}
@@ -9814,7 +9814,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCompilationJob")
         )
         input_: capo_sagemaker.types.delete_compilation_job_request.DeleteCompilationJobRequest = {}
@@ -9859,7 +9859,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteComputeQuota")
         )
         input_: capo_sagemaker.types.delete_compute_quota_request.DeleteComputeQuotaRequest = {}
@@ -9904,7 +9904,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContext")
         )
         input_: capo_sagemaker.types.delete_context_request.DeleteContextRequest = {}
@@ -9949,7 +9949,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataQualityJobDefinition")
         )
         input_: capo_sagemaker.types.delete_data_quality_job_definition_request.DeleteDataQualityJobDefinitionRequest = {}
@@ -9994,7 +9994,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeviceFleet")
         )
         input_: capo_sagemaker.types.delete_device_fleet_request.DeleteDeviceFleetRequest = {}
@@ -10042,7 +10042,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_sagemaker.types.delete_domain_request.DeleteDomainRequest = {}
@@ -10089,7 +10089,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEdgeDeploymentPlan")
         )
         input_: capo_sagemaker.types.delete_edge_deployment_plan_request.DeleteEdgeDeploymentPlanRequest = {}
@@ -10136,7 +10136,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEdgeDeploymentStage")
         )
         input_: capo_sagemaker.types.delete_edge_deployment_stage_request.DeleteEdgeDeploymentStageRequest = {}
@@ -10182,7 +10182,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEndpoint")
         )
         input_: capo_sagemaker.types.delete_endpoint_input.DeleteEndpointInput = {}
@@ -10226,7 +10226,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEndpointConfig")
         )
         input_: capo_sagemaker.types.delete_endpoint_config_input.DeleteEndpointConfigInput = {}
@@ -10273,7 +10273,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEndpointPolicy")
         )
         input_: capo_sagemaker.types.delete_endpoint_policy_request.DeleteEndpointPolicyRequest = {}
@@ -10320,7 +10320,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExperiment")
         )
         input_: capo_sagemaker.types.delete_experiment_request.DeleteExperimentRequest = {}
@@ -10365,7 +10365,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFeatureGroup")
         )
         input_: capo_sagemaker.types.delete_feature_group_request.DeleteFeatureGroupRequest = {}
@@ -10413,7 +10413,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFlowDefinition")
         )
         input_: capo_sagemaker.types.delete_flow_definition_request.DeleteFlowDefinitionRequest = {}
@@ -10460,7 +10460,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGlobalInferenceGateway")
         )
         input_: capo_sagemaker.types.delete_global_inference_gateway_request.DeleteGlobalInferenceGatewayRequest = {}
@@ -10504,7 +10504,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHub")
         )
         input_: capo_sagemaker.types.delete_hub_request.DeleteHubRequest = {}
@@ -10560,7 +10560,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHubContent")
         )
         input_: capo_sagemaker.types.delete_hub_content_request.DeleteHubContentRequest = {}
@@ -10617,7 +10617,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHubContentReference")
         )
         input_: capo_sagemaker.types.delete_hub_content_reference_request.DeleteHubContentReferenceRequest = {}
@@ -10668,7 +10668,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHumanTaskUi")
         )
         input_: capo_sagemaker.types.delete_human_task_ui_request.DeleteHumanTaskUiRequest = {}
@@ -10712,7 +10712,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHyperParameterTuningJob")
         )
         input_: capo_sagemaker.types.delete_hyper_parameter_tuning_job_request.DeleteHyperParameterTuningJobRequest = {}
@@ -10758,7 +10758,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImage")
         )
         input_: capo_sagemaker.types.delete_image_request.DeleteImageRequest = {}
@@ -10814,7 +10814,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImageVersion")
         )
         input_: capo_sagemaker.types.delete_image_version_request.DeleteImageVersionRequest = {}
@@ -10862,7 +10862,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInferenceComponent")
         )
         input_: capo_sagemaker.types.delete_inference_component_input.DeleteInferenceComponentInput = {}
@@ -10910,7 +10910,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInferenceExperiment")
         )
         input_: capo_sagemaker.types.delete_inference_experiment_request.DeleteInferenceExperimentRequest = {}
@@ -10956,7 +10956,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInferenceRouter")
         )
         input_: capo_sagemaker.types.delete_inference_router_input.DeleteInferenceRouterInput = {}
@@ -11004,7 +11004,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteJob")
         )
         input_: capo_sagemaker.types.delete_job_request.DeleteJobRequest = {}
@@ -11052,7 +11052,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLeaderboard")
         )
         input_: capo_sagemaker.types.delete_leaderboard_request.DeleteLeaderboardRequest = {}
@@ -11097,7 +11097,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMlflowApp")
         )
         input_: capo_sagemaker.types.delete_mlflow_app_request.DeleteMlflowAppRequest = {}
@@ -11144,7 +11144,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMlflowTrackingServer")
         )
         input_: capo_sagemaker.types.delete_mlflow_tracking_server_request.DeleteMlflowTrackingServerRequest = {}
@@ -11186,7 +11186,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModel")
         )
         input_: capo_sagemaker.types.delete_model_input.DeleteModelInput = {}
@@ -11231,7 +11231,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModelBiasJobDefinition")
         )
         input_: capo_sagemaker.types.delete_model_bias_job_definition_request.DeleteModelBiasJobDefinitionRequest = {}
@@ -11275,7 +11275,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModelCard")
         )
         input_: capo_sagemaker.types.delete_model_card_request.DeleteModelCardRequest = {}
@@ -11320,7 +11320,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModelExplainabilityJobDefinition")
         )
         input_: capo_sagemaker.types.delete_model_explainability_job_definition_request.DeleteModelExplainabilityJobDefinitionRequest = {}
@@ -11368,7 +11368,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModelMonitorConfig")
         )
         input_: capo_sagemaker.types.delete_model_monitor_config_request.DeleteModelMonitorConfigRequest = {}
@@ -11415,7 +11415,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModelPackage")
         )
         input_: capo_sagemaker.types.delete_model_package_input.DeleteModelPackageInput = {}
@@ -11460,7 +11460,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModelPackageGroup")
         )
         input_: capo_sagemaker.types.delete_model_package_group_input.DeleteModelPackageGroupInput = {}
@@ -11504,7 +11504,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModelPackageGroupPolicy")
         )
         input_: capo_sagemaker.types.delete_model_package_group_policy_input.DeleteModelPackageGroupPolicyInput = {}
@@ -11549,7 +11549,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModelQualityJobDefinition")
         )
         input_: capo_sagemaker.types.delete_model_quality_job_definition_request.DeleteModelQualityJobDefinitionRequest = {}
@@ -11594,7 +11594,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMonitoringSchedule")
         )
         input_: capo_sagemaker.types.delete_monitoring_schedule_request.DeleteMonitoringScheduleRequest = {}
@@ -11638,7 +11638,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotebookInstance")
         )
         input_: capo_sagemaker.types.delete_notebook_instance_input.DeleteNotebookInstanceInput = {}
@@ -11682,7 +11682,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotebookInstanceLifecycleConfig")
         )
         input_: capo_sagemaker.types.delete_notebook_instance_lifecycle_config_input.DeleteNotebookInstanceLifecycleConfigInput = {}
@@ -11729,7 +11729,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOptimizationJob")
         )
         input_: capo_sagemaker.types.delete_optimization_job_request.DeleteOptimizationJobRequest = {}
@@ -11777,7 +11777,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePartnerApp")
         )
         input_: capo_sagemaker.types.delete_partner_app_request.DeletePartnerAppRequest = {}
@@ -11832,7 +11832,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePipeline")
         )
         input_: capo_sagemaker.types.delete_pipeline_request.DeletePipelineRequest = {}
@@ -11881,7 +11881,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProcessingJob")
         )
         input_: capo_sagemaker.types.delete_processing_job_request.DeleteProcessingJobRequest = {}
@@ -11926,7 +11926,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProject")
         )
         input_: capo_sagemaker.types.delete_project_input.DeleteProjectInput = {}
@@ -11972,7 +11972,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSpace")
         )
         input_: capo_sagemaker.types.delete_space_request.DeleteSpaceRequest = {}
@@ -12020,7 +12020,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStudioLifecycleConfig")
         )
         input_: capo_sagemaker.types.delete_studio_lifecycle_config_request.DeleteStudioLifecycleConfigRequest = {}
@@ -12066,7 +12066,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTags")
         )
         input_: capo_sagemaker.types.delete_tags_input.DeleteTagsInput = {}
@@ -12114,7 +12114,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrainingJob")
         )
         input_: capo_sagemaker.types.delete_training_job_request.DeleteTrainingJobRequest = {}
@@ -12161,7 +12161,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrainingSession")
         )
         input_: capo_sagemaker.types.delete_training_session_request.DeleteTrainingSessionRequest = {}
@@ -12208,7 +12208,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrial")
         )
         input_: capo_sagemaker.types.delete_trial_request.DeleteTrialRequest = {}
@@ -12255,7 +12255,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrialComponent")
         )
         input_: capo_sagemaker.types.delete_trial_component_request.DeleteTrialComponentRequest = {}
@@ -12303,7 +12303,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserProfile")
         )
         input_: capo_sagemaker.types.delete_user_profile_request.DeleteUserProfileRequest = {}
@@ -12351,7 +12351,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkforce")
         )
         input_: capo_sagemaker.types.delete_workforce_request.DeleteWorkforceRequest = {}
@@ -12398,7 +12398,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkteam")
         )
         input_: capo_sagemaker.types.delete_workteam_request.DeleteWorkteamRequest = {}
@@ -12444,7 +12444,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterDevices")
         )
         input_: capo_sagemaker.types.deregister_devices_request.DeregisterDevicesRequest = {}
@@ -12493,7 +12493,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAction")
         )
         input_: capo_sagemaker.types.describe_action_request.DescribeActionRequest = {}
@@ -12540,7 +12540,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAIBenchmarkJob")
         )
         input_: capo_sagemaker.types.describe_ai_benchmark_job_request.DescribeAIBenchmarkJobRequest = {}
@@ -12587,7 +12587,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAIRecommendationJob")
         )
         input_: capo_sagemaker.types.describe_ai_recommendation_job_request.DescribeAIRecommendationJobRequest = {}
@@ -12634,7 +12634,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAIWorkloadConfig")
         )
         input_: capo_sagemaker.types.describe_ai_workload_config_request.DescribeAIWorkloadConfigRequest = {}
@@ -12678,7 +12678,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAlgorithm")
         )
         input_: capo_sagemaker.types.describe_algorithm_input.DescribeAlgorithmInput = {}
@@ -12733,7 +12733,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApp")
         )
         input_: capo_sagemaker.types.describe_app_request.DescribeAppRequest = {}
@@ -12788,7 +12788,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAppImageConfig")
         )
         input_: capo_sagemaker.types.describe_app_image_config_request.DescribeAppImageConfigRequest = {}
@@ -12833,7 +12833,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeArtifact")
         )
         input_: capo_sagemaker.types.describe_artifact_request.DescribeArtifactRequest = {}
@@ -12880,7 +12880,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAutoMLJob")
         )
         input_: capo_sagemaker.types.describe_auto_ml_job_request.DescribeAutoMLJobRequest = {}
@@ -12927,7 +12927,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAutoMLJobV2")
         )
         input_: capo_sagemaker.types.describe_auto_ml_job_v2_request.DescribeAutoMLJobV2Request = {}
@@ -12974,7 +12974,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapacityReservation")
         )
         input_: capo_sagemaker.types.describe_capacity_reservation_request.DescribeCapacityReservationRequest = {}
@@ -13021,7 +13021,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCluster")
         )
         input_: capo_sagemaker.types.describe_cluster_request.DescribeClusterRequest = {}
@@ -13070,7 +13070,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterEvent")
         )
         input_: capo_sagemaker.types.describe_cluster_event_request.DescribeClusterEventRequest = {}
@@ -13121,7 +13121,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterExtension")
         )
         input_: capo_sagemaker.types.describe_cluster_extension_request.DescribeClusterExtensionRequest = {}
@@ -13176,7 +13176,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterNode")
         )
         input_: capo_sagemaker.types.describe_cluster_node_request.DescribeClusterNodeRequest = {}
@@ -13231,7 +13231,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterOperation")
         )
         input_: capo_sagemaker.types.describe_cluster_operation_request.DescribeClusterOperationRequest = {}
@@ -13284,7 +13284,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterSchedulerConfig")
         )
         input_: capo_sagemaker.types.describe_cluster_scheduler_config_request.DescribeClusterSchedulerConfigRequest = {}
@@ -13334,7 +13334,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCodeRepository")
         )
         input_: capo_sagemaker.types.describe_code_repository_input.DescribeCodeRepositoryInput = {}
@@ -13381,7 +13381,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCompilationJob")
         )
         input_: capo_sagemaker.types.describe_compilation_job_request.DescribeCompilationJobRequest = {}
@@ -13430,7 +13430,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeComputeQuota")
         )
         input_: capo_sagemaker.types.describe_compute_quota_request.DescribeComputeQuotaRequest = {}
@@ -13479,7 +13479,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContext")
         )
         input_: capo_sagemaker.types.describe_context_request.DescribeContextRequest = {}
@@ -13526,7 +13526,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataQualityJobDefinition")
         )
         input_: capo_sagemaker.types.describe_data_quality_job_definition_request.DescribeDataQualityJobDefinitionRequest = {}
@@ -13577,7 +13577,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDevice")
         )
         input_: capo_sagemaker.types.describe_device_request.DescribeDeviceRequest = {}
@@ -13628,7 +13628,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDeviceFleet")
         )
         input_: capo_sagemaker.types.describe_device_fleet_request.DescribeDeviceFleetRequest = {}
@@ -13673,7 +13673,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomain")
         )
         input_: capo_sagemaker.types.describe_domain_request.DescribeDomainRequest = {}
@@ -13726,7 +13726,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEdgeDeploymentPlan")
         )
         input_: capo_sagemaker.types.describe_edge_deployment_plan_request.DescribeEdgeDeploymentPlanRequest = {}
@@ -13777,7 +13777,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEdgePackagingJob")
         )
         input_: capo_sagemaker.types.describe_edge_packaging_job_request.DescribeEdgePackagingJobRequest = {}
@@ -13823,7 +13823,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpoint")
         )
         input_: capo_sagemaker.types.describe_endpoint_input.DescribeEndpointInput = {}
@@ -13982,7 +13982,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpointConfig")
         )
         input_: capo_sagemaker.types.describe_endpoint_config_input.DescribeEndpointConfigInput = {}
@@ -14029,7 +14029,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExperiment")
         )
         input_: capo_sagemaker.types.describe_experiment_request.DescribeExperimentRequest = {}
@@ -14078,7 +14078,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFeatureGroup")
         )
         input_: capo_sagemaker.types.describe_feature_group_request.DescribeFeatureGroupRequest = {}
@@ -14129,7 +14129,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFeatureMetadata")
         )
         input_: capo_sagemaker.types.describe_feature_metadata_request.DescribeFeatureMetadataRequest = {}
@@ -14178,7 +14178,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFlowDefinition")
         )
         input_: capo_sagemaker.types.describe_flow_definition_request.DescribeFlowDefinitionRequest = {}
@@ -14225,7 +14225,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGlobalInferenceGateway")
         )
         input_: capo_sagemaker.types.describe_global_inference_gateway_request.DescribeGlobalInferenceGatewayRequest = {}
@@ -14270,7 +14270,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHub")
         )
         input_: capo_sagemaker.types.describe_hub_request.DescribeHubRequest = {}
@@ -14333,7 +14333,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHubContent")
         )
         input_: capo_sagemaker.types.describe_hub_content_request.DescribeHubContentRequest = {}
@@ -14388,7 +14388,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHumanTaskUi")
         )
         input_: capo_sagemaker.types.describe_human_task_ui_request.DescribeHumanTaskUiRequest = {}
@@ -14435,7 +14435,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHyperParameterTuningJob")
         )
         input_: capo_sagemaker.types.describe_hyper_parameter_tuning_job_request.DescribeHyperParameterTuningJobRequest = {}
@@ -14480,7 +14480,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImage")
         )
         input_: capo_sagemaker.types.describe_image_request.DescribeImageRequest = {}
@@ -14705,7 +14705,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImageVersion")
         )
         input_: capo_sagemaker.types.describe_image_version_request.DescribeImageVersionRequest = {}
@@ -14895,7 +14895,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInferenceComponent")
         )
         input_: capo_sagemaker.types.describe_inference_component_input.DescribeInferenceComponentInput = {}
@@ -14942,7 +14942,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInferenceExperiment")
         )
         input_: capo_sagemaker.types.describe_inference_experiment_request.DescribeInferenceExperimentRequest = {}
@@ -14989,7 +14989,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInferenceRecommendationsJob")
         )
         input_: capo_sagemaker.types.describe_inference_recommendations_job_request.DescribeInferenceRecommendationsJobRequest = {}
@@ -15036,7 +15036,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInferenceRouter")
         )
         input_: capo_sagemaker.types.describe_inference_router_input.DescribeInferenceRouterInput = {}
@@ -15083,7 +15083,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJob")
         )
         input_: capo_sagemaker.types.describe_job_request.DescribeJobRequest = {}
@@ -15134,7 +15134,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJobSchemaVersion")
         )
         input_: capo_sagemaker.types.describe_job_schema_version_request.DescribeJobSchemaVersionRequest = {}
@@ -15183,7 +15183,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLabelingJob")
         )
         input_: capo_sagemaker.types.describe_labeling_job_request.DescribeLabelingJobRequest = {}
@@ -15230,7 +15230,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLineageGroup")
         )
         input_: capo_sagemaker.types.describe_lineage_group_request.DescribeLineageGroupRequest = {}
@@ -15275,7 +15275,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMlflowApp")
         )
         input_: capo_sagemaker.types.describe_mlflow_app_request.DescribeMlflowAppRequest = {}
@@ -15322,7 +15322,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMlflowTrackingServer")
         )
         input_: capo_sagemaker.types.describe_mlflow_tracking_server_request.DescribeMlflowTrackingServerRequest = {}
@@ -15366,7 +15366,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeModel")
         )
         input_: capo_sagemaker.types.describe_model_input.DescribeModelInput = {}
@@ -15413,7 +15413,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeModelBiasJobDefinition")
         )
         input_: capo_sagemaker.types.describe_model_bias_job_definition_request.DescribeModelBiasJobDefinitionRequest = {}
@@ -15471,11 +15471,11 @@ class SageMakerClient:
         ) -> dict[str, Any]:
             import capo_sagemaker.types.describe_model_card_response
 
-            return capo_sagemaker.types.describe_model_card_response.redact_sensitive(
+            return capo_sagemaker.types.describe_model_card_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeModelCard", redact_output=_redact_output),
         )
@@ -15527,7 +15527,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeModelCardExportJob")
         )
         input_: capo_sagemaker.types.describe_model_card_export_job_request.DescribeModelCardExportJobRequest = {}
@@ -15574,7 +15574,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeModelExplainabilityJobDefinition"),
         )
@@ -15632,11 +15632,11 @@ class SageMakerClient:
         ) -> dict[str, Any]:
             import capo_sagemaker.types.describe_model_package_output
 
-            return capo_sagemaker.types.describe_model_package_output.redact_sensitive(
+            return capo_sagemaker.types.describe_model_package_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeModelPackage", redact_output=_redact_output),
         )
@@ -15685,7 +15685,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeModelPackageGroup")
         )
         input_: capo_sagemaker.types.describe_model_package_group_input.DescribeModelPackageGroupInput = {}
@@ -15732,7 +15732,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeModelQualityJobDefinition")
         )
         input_: capo_sagemaker.types.describe_model_quality_job_definition_request.DescribeModelQualityJobDefinitionRequest = {}
@@ -15779,7 +15779,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMonitoringSchedule")
         )
         input_: capo_sagemaker.types.describe_monitoring_schedule_request.DescribeMonitoringScheduleRequest = {}
@@ -15825,7 +15825,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNotebookInstance")
         )
         input_: capo_sagemaker.types.describe_notebook_instance_input.DescribeNotebookInstanceInput = {}
@@ -16044,7 +16044,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeNotebookInstanceLifecycleConfig"),
         )
@@ -16094,7 +16094,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOptimizationJob")
         )
         input_: capo_sagemaker.types.describe_optimization_job_request.DescribeOptimizationJobRequest = {}
@@ -16145,7 +16145,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePartnerApp")
         )
         input_: capo_sagemaker.types.describe_partner_app_request.DescribePartnerAppRequest = {}
@@ -16202,7 +16202,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePipeline")
         )
         input_: capo_sagemaker.types.describe_pipeline_request.DescribePipelineRequest = {}
@@ -16253,7 +16253,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePipelineDefinitionForExecution")
         )
         input_: capo_sagemaker.types.describe_pipeline_definition_for_execution_request.DescribePipelineDefinitionForExecutionRequest = {}
@@ -16300,7 +16300,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePipelineExecution")
         )
         input_: capo_sagemaker.types.describe_pipeline_execution_request.DescribePipelineExecutionRequest = {}
@@ -16347,7 +16347,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProcessingJob")
         )
         input_: capo_sagemaker.types.describe_processing_job_request.DescribeProcessingJobRequest = {}
@@ -16465,7 +16465,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProject")
         )
         input_: capo_sagemaker.types.describe_project_input.DescribeProjectInput = {}
@@ -16512,7 +16512,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedCapacity")
         )
         input_: capo_sagemaker.types.describe_reserved_capacity_request.DescribeReservedCapacityRequest = {}
@@ -16563,7 +16563,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourceAssociations")
         )
         input_: capo_sagemaker.types.describe_resource_associations_request.DescribeResourceAssociationsRequest = {}
@@ -16640,7 +16640,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSpace")
         )
         input_: capo_sagemaker.types.describe_space_request.DescribeSpaceRequest = {}
@@ -16689,7 +16689,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStudioLifecycleConfig")
         )
         input_: capo_sagemaker.types.describe_studio_lifecycle_config_request.DescribeStudioLifecycleConfigRequest = {}
@@ -16733,7 +16733,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSubscribedWorkteam")
         )
         input_: capo_sagemaker.types.describe_subscribed_workteam_request.DescribeSubscribedWorkteamRequest = {}
@@ -16780,7 +16780,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrainingJob")
         )
         input_: capo_sagemaker.types.describe_training_job_request.DescribeTrainingJobRequest = {}
@@ -16899,7 +16899,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrainingPlan")
         )
         input_: capo_sagemaker.types.describe_training_plan_request.DescribeTrainingPlanRequest = {}
@@ -16950,7 +16950,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrainingPlanExtensionHistory")
         )
         input_: capo_sagemaker.types.describe_training_plan_extension_history_request.DescribeTrainingPlanExtensionHistoryRequest = {}
@@ -17027,7 +17027,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrainingSession")
         )
         input_: capo_sagemaker.types.describe_training_session_request.DescribeTrainingSessionRequest = {}
@@ -17074,7 +17074,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTransformJob")
         )
         input_: capo_sagemaker.types.describe_transform_job_request.DescribeTransformJobRequest = {}
@@ -17193,7 +17193,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrial")
         )
         input_: capo_sagemaker.types.describe_trial_request.DescribeTrialRequest = {}
@@ -17240,7 +17240,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrialComponent")
         )
         input_: capo_sagemaker.types.describe_trial_component_request.DescribeTrialComponentRequest = {}
@@ -17290,7 +17290,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUserProfile")
         )
         input_: capo_sagemaker.types.describe_user_profile_request.DescribeUserProfileRequest = {}
@@ -17338,7 +17338,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkforce")
         )
         input_: capo_sagemaker.types.describe_workforce_request.DescribeWorkforceRequest = {}
@@ -17384,7 +17384,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeWorkteam")
         )
         input_: capo_sagemaker.types.describe_workteam_request.DescribeWorkteamRequest = {}
@@ -17433,7 +17433,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachClusterNodeVolume")
         )
         input_: capo_sagemaker.types.detach_cluster_node_volume_request.DetachClusterNodeVolumeRequest = {}
@@ -17475,7 +17475,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisableSagemakerServicecatalogPortfolio"),
         )
@@ -17525,7 +17525,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateTrialComponent")
         )
         input_: capo_sagemaker.types.disassociate_trial_component_request.DisassociateTrialComponentRequest = {}
@@ -17565,7 +17565,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableSagemakerServicecatalogPortfolio")
         )
         input_: capo_sagemaker.types.enable_sagemaker_servicecatalog_portfolio_input.EnableSagemakerServicecatalogPortfolioInput = {}
@@ -17612,7 +17612,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExtendTrainingPlan")
         )
         input_: capo_sagemaker.types.extend_training_plan_request.ExtendTrainingPlanRequest = {}
@@ -17665,7 +17665,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCandidate")
         )
         input_: capo_sagemaker.types.get_candidate_request.GetCandidateRequest = {}
@@ -17718,7 +17718,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapacityReservationUsage")
         )
         input_: capo_sagemaker.types.get_capacity_reservation_usage_request.GetCapacityReservationUsageRequest = {}
@@ -17794,7 +17794,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeviceFleetReport")
         )
         input_: capo_sagemaker.types.get_device_fleet_report_request.GetDeviceFleetReportRequest = {}
@@ -17841,7 +17841,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEndpointPolicy")
         )
         input_: capo_sagemaker.types.get_endpoint_policy_request.GetEndpointPolicyRequest = {}
@@ -17886,7 +17886,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLeaderboard")
         )
         input_: capo_sagemaker.types.get_leaderboard_request.GetLeaderboardRequest = {}
@@ -17933,7 +17933,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLineageGroupPolicy")
         )
         input_: capo_sagemaker.types.get_lineage_group_policy_request.GetLineageGroupPolicyRequest = {}
@@ -17980,7 +17980,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModelMonitorConfig")
         )
         input_: capo_sagemaker.types.get_model_monitor_config_request.GetModelMonitorConfigRequest = {}
@@ -18031,7 +18031,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModelMonitorExecution")
         )
         input_: capo_sagemaker.types.get_model_monitor_execution_request.GetModelMonitorExecutionRequest = {}
@@ -18081,7 +18081,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModelPackageGroupPolicy")
         )
         input_: capo_sagemaker.types.get_model_package_group_policy_input.GetModelPackageGroupPolicyInput = {}
@@ -18119,7 +18119,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSagemakerServicecatalogPortfolioStatus"),
         )
@@ -18179,7 +18179,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScalingConfigurationRecommendation")
         )
         input_: capo_sagemaker.types.get_scaling_configuration_recommendation_request.GetScalingConfigurationRecommendationRequest = {}
@@ -18237,7 +18237,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSearchSuggestions")
         )
         input_: capo_sagemaker.types.get_search_suggestions_request.GetSearchSuggestionsRequest = {}
@@ -18328,7 +18328,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportHubContent")
         )
         input_: capo_sagemaker.types.import_hub_content_request.ImportHubContentRequest = {}
@@ -18409,7 +18409,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListActions")
         )
         input_: capo_sagemaker.types.list_actions_request.ListActionsRequest = {}
@@ -18525,7 +18525,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAIBenchmarkJobs")
         )
         input_: capo_sagemaker.types.list_ai_benchmark_jobs_request.ListAIBenchmarkJobsRequest = {}
@@ -18653,7 +18653,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAIRecommendationJobs")
         )
         input_: capo_sagemaker.types.list_ai_recommendation_jobs_request.ListAIRecommendationJobsRequest = {}
@@ -18775,7 +18775,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAIWorkloadConfigs")
         )
         input_: capo_sagemaker.types.list_ai_workload_configs_request.ListAIWorkloadConfigsRequest = {}
@@ -18891,7 +18891,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAlgorithms")
         )
         input_: capo_sagemaker.types.list_algorithms_input.ListAlgorithmsInput = {}
@@ -19000,7 +19000,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAliases")
         )
         input_: capo_sagemaker.types.list_aliases_request.ListAliasesRequest = {}
@@ -19112,7 +19112,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppImageConfigs")
         )
         input_: capo_sagemaker.types.list_app_image_configs_request.ListAppImageConfigsRequest = {}
@@ -19236,7 +19236,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApps")
         )
         input_: capo_sagemaker.types.list_apps_request.ListAppsRequest = {}
@@ -19343,7 +19343,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListArtifacts")
         )
         input_: capo_sagemaker.types.list_artifacts_request.ListArtifactsRequest = {}
@@ -19466,7 +19466,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociations")
         )
         input_: capo_sagemaker.types.list_associations_request.ListAssociationsRequest = {}
@@ -19612,7 +19612,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutoMLJobs")
         )
         input_: capo_sagemaker.types.list_auto_ml_jobs_request.ListAutoMLJobsRequest = {}
@@ -19753,7 +19753,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCandidates")
         )
         input_: capo_sagemaker.types.list_candidates_request.ListCandidatesRequest = {}
@@ -19878,7 +19878,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCandidatesForAutoMLJob")
         )
         input_: capo_sagemaker.types.list_candidates_for_auto_ml_job_request.ListCandidatesForAutoMLJobRequest = {}
@@ -19984,7 +19984,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCapacityReservations")
         )
         input_: capo_sagemaker.types.list_capacity_reservations_request.ListCapacityReservationsRequest = {}
@@ -20089,7 +20089,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusterEvents")
         )
         input_: capo_sagemaker.types.list_cluster_events_request.ListClusterEventsRequest = {}
@@ -20216,7 +20216,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusterExtensions")
         )
         input_: capo_sagemaker.types.list_cluster_extensions_request.ListClusterExtensionsRequest = {}
@@ -20306,7 +20306,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusterExtensionVersions")
         )
         input_: capo_sagemaker.types.list_cluster_extension_versions_request.ListClusterExtensionVersionsRequest = {}
@@ -20407,7 +20407,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusterNodes")
         )
         input_: capo_sagemaker.types.list_cluster_nodes_request.ListClusterNodesRequest = {}
@@ -20544,7 +20544,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusterOperations")
         )
         input_: capo_sagemaker.types.list_cluster_operations_request.ListClusterOperationsRequest = {}
@@ -20676,7 +20676,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_sagemaker.types.list_clusters_request.ListClustersRequest = {}
@@ -20796,7 +20796,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusterSchedulerConfigs")
         )
         input_: capo_sagemaker.types.list_cluster_scheduler_configs_request.ListClusterSchedulerConfigsRequest = {}
@@ -20928,7 +20928,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeRepositories")
         )
         input_: capo_sagemaker.types.list_code_repositories_input.ListCodeRepositoriesInput = {}
@@ -21070,7 +21070,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCompilationJobs")
         )
         input_: capo_sagemaker.types.list_compilation_jobs_request.ListCompilationJobsRequest = {}
@@ -21202,7 +21202,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComputeQuotas")
         )
         input_: capo_sagemaker.types.list_compute_quotas_request.ListComputeQuotasRequest = {}
@@ -21317,7 +21317,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContexts")
         )
         input_: capo_sagemaker.types.list_contexts_request.ListContextsRequest = {}
@@ -21435,7 +21435,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataQualityJobDefinitions")
         )
         input_: capo_sagemaker.types.list_data_quality_job_definitions_request.ListDataQualityJobDefinitionsRequest = {}
@@ -21567,7 +21567,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeviceFleets")
         )
         input_: capo_sagemaker.types.list_device_fleets_request.ListDeviceFleetsRequest = {}
@@ -21691,7 +21691,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDevices")
         )
         input_: capo_sagemaker.types.list_devices_request.ListDevicesRequest = {}
@@ -21779,7 +21779,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_sagemaker.types.list_domains_request.ListDomainsRequest = {}
@@ -21881,7 +21881,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEdgeDeploymentPlans")
         )
         input_: capo_sagemaker.types.list_edge_deployment_plans_request.ListEdgeDeploymentPlansRequest = {}
@@ -22035,7 +22035,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEdgePackagingJobs")
         )
         input_: capo_sagemaker.types.list_edge_packaging_jobs_request.ListEdgePackagingJobsRequest = {}
@@ -22179,7 +22179,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEndpointConfigs")
         )
         input_: capo_sagemaker.types.list_endpoint_configs_input.ListEndpointConfigsInput = {}
@@ -22311,7 +22311,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEndpoints")
         )
         input_: capo_sagemaker.types.list_endpoints_input.ListEndpointsInput = {}
@@ -22439,7 +22439,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExperiments")
         )
         input_: capo_sagemaker.types.list_experiments_request.ListExperimentsRequest = {}
@@ -22557,7 +22557,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFeatureGroups")
         )
         input_: capo_sagemaker.types.list_feature_groups_request.ListFeatureGroupsRequest = {}
@@ -22681,7 +22681,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlowDefinitions")
         )
         input_: capo_sagemaker.types.list_flow_definitions_request.ListFlowDefinitionsRequest = {}
@@ -22775,7 +22775,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGlobalInferenceGateways")
         )
         input_: capo_sagemaker.types.list_global_inference_gateways_request.ListGlobalInferenceGatewaysRequest = {}
@@ -22884,7 +22884,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHubContents")
         )
         input_: capo_sagemaker.types.list_hub_contents_request.ListHubContentsRequest = {}
@@ -22981,7 +22981,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHubContentVersions")
         )
         input_: capo_sagemaker.types.list_hub_content_versions_request.ListHubContentVersionsRequest = {}
@@ -23071,7 +23071,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHubs")
         )
         input_: capo_sagemaker.types.list_hubs_request.ListHubsRequest = {}
@@ -23143,7 +23143,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHumanTaskUis")
         )
         input_: capo_sagemaker.types.list_human_task_uis_request.ListHumanTaskUisRequest = {}
@@ -23259,7 +23259,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHyperParameterTuningJobs")
         )
         input_: capo_sagemaker.types.list_hyper_parameter_tuning_jobs_request.ListHyperParameterTuningJobsRequest = {}
@@ -23401,7 +23401,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImages")
         )
         input_: capo_sagemaker.types.list_images_request.ListImagesRequest = {}
@@ -23538,7 +23538,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImageVersions")
         )
         input_: capo_sagemaker.types.list_image_versions_request.ListImageVersionsRequest = {}
@@ -23688,7 +23688,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInferenceComponents")
         )
         input_: capo_sagemaker.types.list_inference_components_input.ListInferenceComponentsInput = {}
@@ -23852,7 +23852,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInferenceExperiments")
         )
         input_: capo_sagemaker.types.list_inference_experiments_request.ListInferenceExperimentsRequest = {}
@@ -23987,7 +23987,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInferenceGateways")
         )
         input_: capo_sagemaker.types.list_inference_gateways_request.ListInferenceGatewaysRequest = {}
@@ -24109,7 +24109,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInferenceRecommendationsJobs")
         )
         input_: capo_sagemaker.types.list_inference_recommendations_jobs_request.ListInferenceRecommendationsJobsRequest = {}
@@ -24250,7 +24250,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInferenceRecommendationsJobSteps")
         )
         input_: capo_sagemaker.types.list_inference_recommendations_job_steps_request.ListInferenceRecommendationsJobStepsRequest = {}
@@ -24340,7 +24340,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInferenceRouters")
         )
         input_: capo_sagemaker.types.list_inference_routers_input.ListInferenceRoutersInput = {}
@@ -24440,7 +24440,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_sagemaker.types.list_jobs_request.ListJobsRequest = {}
@@ -24559,7 +24559,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobSchemaVersions")
         )
         input_: capo_sagemaker.types.list_job_schema_versions_request.ListJobSchemaVersionsRequest = {}
@@ -24661,7 +24661,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLabelingJobs")
         )
         input_: capo_sagemaker.types.list_labeling_jobs_request.ListLabelingJobsRequest = {}
@@ -24796,7 +24796,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLabelingJobsForWorkteam")
         )
         input_: capo_sagemaker.types.list_labeling_jobs_for_workteam_request.ListLabelingJobsForWorkteamRequest = {}
@@ -24900,7 +24900,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLeaderboards")
         )
         input_: capo_sagemaker.types.list_leaderboards_request.ListLeaderboardsRequest = {}
@@ -24982,7 +24982,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLineageGroups")
         )
         input_: capo_sagemaker.types.list_lineage_groups_request.ListLineageGroupsRequest = {}
@@ -25094,7 +25094,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMlflowApps")
         )
         input_: capo_sagemaker.types.list_mlflow_apps_request.ListMlflowAppsRequest = {}
@@ -25222,7 +25222,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMlflowTrackingServers")
         )
         input_: capo_sagemaker.types.list_mlflow_tracking_servers_request.ListMlflowTrackingServersRequest = {}
@@ -25344,7 +25344,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelBiasJobDefinitions")
         )
         input_: capo_sagemaker.types.list_model_bias_job_definitions_request.ListModelBiasJobDefinitionsRequest = {}
@@ -25476,7 +25476,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelCardExportJobs")
         )
         input_: capo_sagemaker.types.list_model_card_export_jobs_request.ListModelCardExportJobsRequest = {}
@@ -25614,7 +25614,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelCards")
         )
         input_: capo_sagemaker.types.list_model_cards_request.ListModelCardsRequest = {}
@@ -25743,7 +25743,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelCardVersions")
         )
         input_: capo_sagemaker.types.list_model_card_versions_request.ListModelCardVersionsRequest = {}
@@ -25871,7 +25871,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelExplainabilityJobDefinitions")
         )
         input_: capo_sagemaker.types.list_model_explainability_job_definitions_request.ListModelExplainabilityJobDefinitionsRequest = {}
@@ -25979,7 +25979,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelMetadata")
         )
         input_: capo_sagemaker.types.list_model_metadata_request.ListModelMetadataRequest = {}
@@ -26063,7 +26063,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelMonitorConfigs")
         )
         input_: capo_sagemaker.types.list_model_monitor_configs_request.ListModelMonitorConfigsRequest = {}
@@ -26157,7 +26157,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelMonitorExecutions")
         )
         input_: capo_sagemaker.types.list_model_monitor_executions_request.ListModelMonitorExecutionsRequest = {}
@@ -26271,7 +26271,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelPackageGroups")
         )
         input_: capo_sagemaker.types.list_model_package_groups_input.ListModelPackageGroupsInput = {}
@@ -26405,7 +26405,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelPackages")
         )
         input_: capo_sagemaker.types.list_model_packages_input.ListModelPackagesInput = {}
@@ -26543,7 +26543,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelQualityJobDefinitions")
         )
         input_: capo_sagemaker.types.list_model_quality_job_definitions_request.ListModelQualityJobDefinitionsRequest = {}
@@ -26665,7 +26665,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModels")
         )
         input_: capo_sagemaker.types.list_models_input.ListModelsInput = {}
@@ -26790,7 +26790,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMonitoringAlertHistory")
         )
         input_: capo_sagemaker.types.list_monitoring_alert_history_request.ListMonitoringAlertHistoryRequest = {}
@@ -26905,7 +26905,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMonitoringAlerts")
         )
         input_: capo_sagemaker.types.list_monitoring_alerts_request.ListMonitoringAlertsRequest = {}
@@ -27033,7 +27033,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMonitoringExecutions")
         )
         input_: capo_sagemaker.types.list_monitoring_executions_request.ListMonitoringExecutionsRequest = {}
@@ -27221,7 +27221,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMonitoringSchedules")
         )
         input_: capo_sagemaker.types.list_monitoring_schedules_request.ListMonitoringSchedulesRequest = {}
@@ -27383,7 +27383,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotebookInstanceLifecycleConfigs")
         )
         input_: capo_sagemaker.types.list_notebook_instance_lifecycle_configs_input.ListNotebookInstanceLifecycleConfigsInput = {}
@@ -27539,7 +27539,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotebookInstances")
         )
         input_: capo_sagemaker.types.list_notebook_instances_input.ListNotebookInstancesInput = {}
@@ -27715,7 +27715,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOptimizationJobs")
         )
         input_: capo_sagemaker.types.list_optimization_jobs_request.ListOptimizationJobsRequest = {}
@@ -27839,7 +27839,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPartnerApps")
         )
         input_: capo_sagemaker.types.list_partner_apps_request.ListPartnerAppsRequest = {}
@@ -27928,7 +27928,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelineExecutions")
         )
         input_: capo_sagemaker.types.list_pipeline_executions_request.ListPipelineExecutionsRequest = {}
@@ -28035,7 +28035,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelineExecutionSteps")
         )
         input_: capo_sagemaker.types.list_pipeline_execution_steps_request.ListPipelineExecutionStepsRequest = {}
@@ -28120,7 +28120,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelineParametersForExecution")
         )
         input_: capo_sagemaker.types.list_pipeline_parameters_for_execution_request.ListPipelineParametersForExecutionRequest = {}
@@ -28214,7 +28214,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelines")
         )
         input_: capo_sagemaker.types.list_pipelines_request.ListPipelinesRequest = {}
@@ -28325,7 +28325,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelineVersions")
         )
         input_: capo_sagemaker.types.list_pipeline_versions_request.ListPipelineVersionsRequest = {}
@@ -28443,7 +28443,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProcessingJobs")
         )
         input_: capo_sagemaker.types.list_processing_jobs_request.ListProcessingJobsRequest = {}
@@ -28575,7 +28575,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProjects")
         )
         input_: capo_sagemaker.types.list_projects_input.ListProjectsInput = {}
@@ -28697,7 +28697,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceCatalogs")
         )
         input_: capo_sagemaker.types.list_resource_catalogs_request.ListResourceCatalogsRequest = {}
@@ -28807,7 +28807,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSpaces")
         )
         input_: capo_sagemaker.types.list_spaces_request.ListSpacesRequest = {}
@@ -28907,7 +28907,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStageDevices")
         )
         input_: capo_sagemaker.types.list_stage_devices_request.ListStageDevicesRequest = {}
@@ -29028,7 +29028,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStudioLifecycleConfigs")
         )
         input_: capo_sagemaker.types.list_studio_lifecycle_configs_request.ListStudioLifecycleConfigsRequest = {}
@@ -29148,7 +29148,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubscribedWorkteams")
         )
         input_: capo_sagemaker.types.list_subscribed_workteams_request.ListSubscribedWorkteamsRequest = {}
@@ -29226,7 +29226,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_sagemaker.types.list_tags_input.ListTagsInput = {}
@@ -29338,7 +29338,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrainingJobs")
         )
         input_: capo_sagemaker.types.list_training_jobs_request.ListTrainingJobsRequest = {}
@@ -29479,7 +29479,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTrainingJobsForHyperParameterTuningJob"),
         )
@@ -29588,7 +29588,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrainingPlans")
         )
         input_: capo_sagemaker.types.list_training_plans_request.ListTrainingPlansRequest = {}
@@ -29700,7 +29700,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrainingSessions")
         )
         input_: capo_sagemaker.types.list_training_sessions_request.ListTrainingSessionsRequest = {}
@@ -29824,7 +29824,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTransformJobs")
         )
         input_: capo_sagemaker.types.list_transform_jobs_request.ListTransformJobsRequest = {}
@@ -29959,7 +29959,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrialComponents")
         )
         input_: capo_sagemaker.types.list_trial_components_request.ListTrialComponentsRequest = {}
@@ -30080,7 +30080,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTrials")
         )
         input_: capo_sagemaker.types.list_trials_request.ListTrialsRequest = {}
@@ -30183,7 +30183,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUltraServersByReservedCapacity")
         )
         input_: capo_sagemaker.types.list_ultra_servers_by_reserved_capacity_request.ListUltraServersByReservedCapacityRequest = {}
@@ -30271,7 +30271,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserProfiles")
         )
         input_: capo_sagemaker.types.list_user_profiles_request.ListUserProfilesRequest = {}
@@ -30371,7 +30371,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkforces")
         )
         input_: capo_sagemaker.types.list_workforces_request.ListWorkforcesRequest = {}
@@ -30467,7 +30467,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkteams")
         )
         input_: capo_sagemaker.types.list_workteams_request.ListWorkteamsRequest = {}
@@ -30580,7 +30580,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MoveClusterNodes")
         )
         input_: capo_sagemaker.types.move_cluster_nodes_request.MoveClusterNodesRequest = {}
@@ -30646,7 +30646,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEndpointPolicy")
         )
         input_: capo_sagemaker.types.put_endpoint_policy_request.PutEndpointPolicyRequest = {}
@@ -30699,7 +30699,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutModelPackageGroupPolicy")
         )
         input_: capo_sagemaker.types.put_model_package_group_policy_input.PutModelPackageGroupPolicyInput = {}
@@ -30766,7 +30766,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("QueryLineage")
         )
         input_: capo_sagemaker.types.query_lineage_request.QueryLineageRequest = {}
@@ -30867,7 +30867,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterDevices")
         )
         input_: capo_sagemaker.types.register_devices_request.RegisterDevicesRequest = {}
@@ -30931,7 +30931,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveInferenceGateway")
         )
         input_: capo_sagemaker.types.remove_inference_gateway_request.RemoveInferenceGatewayRequest = {}
@@ -30990,7 +30990,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RenderUiTemplate")
         )
         input_: capo_sagemaker.types.render_ui_template_request.RenderUiTemplateRequest = {}
@@ -31053,7 +31053,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RetryPipelineExecution")
         )
         input_: capo_sagemaker.types.retry_pipeline_execution_request.RetryPipelineExecutionRequest = {}
@@ -31127,9 +31127,9 @@ class SageMakerClient:
         ) -> dict[str, Any]:
             import capo_sagemaker.types.search_response
 
-            return capo_sagemaker.types.search_response.redact_sensitive(output)
+            return capo_sagemaker.types.search_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Search", redact_output=_redact_output)
         )
         input_: capo_sagemaker.types.search_request.SearchRequest = {}
@@ -31260,7 +31260,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchTrainingPlanOfferings")
         )
         input_: capo_sagemaker.types.search_training_plan_offerings_request.SearchTrainingPlanOfferingsRequest = {}
@@ -31331,7 +31331,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendPipelineExecutionStepFailure")
         )
         input_: capo_sagemaker.types.send_pipeline_execution_step_failure_request.SendPipelineExecutionStepFailureRequest = {}
@@ -31393,7 +31393,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendPipelineExecutionStepSuccess")
         )
         input_: capo_sagemaker.types.send_pipeline_execution_step_success_request.SendPipelineExecutionStepSuccessRequest = {}
@@ -31445,7 +31445,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartClusterHealthCheck")
         )
         input_: capo_sagemaker.types.start_cluster_health_check_request.StartClusterHealthCheckRequest = {
@@ -31492,7 +31492,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartEdgeDeploymentStage")
         )
         input_: capo_sagemaker.types.start_edge_deployment_stage_request.StartEdgeDeploymentStageRequest = {}
@@ -31542,7 +31542,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartInferenceExperiment")
         )
         input_: capo_sagemaker.types.start_inference_experiment_request.StartInferenceExperimentRequest = {}
@@ -31590,7 +31590,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMlflowTrackingServer")
         )
         input_: capo_sagemaker.types.start_mlflow_tracking_server_request.StartMlflowTrackingServerRequest = {}
@@ -31635,7 +31635,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMonitoringSchedule")
         )
         input_: capo_sagemaker.types.start_monitoring_schedule_request.StartMonitoringScheduleRequest = {}
@@ -31680,7 +31680,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartNotebookInstance")
         )
         input_: capo_sagemaker.types.start_notebook_instance_input.StartNotebookInstanceInput = {}
@@ -31767,7 +31767,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPipelineExecution")
         )
         input_: capo_sagemaker.types.start_pipeline_execution_request.StartPipelineExecutionRequest = {}
@@ -31836,7 +31836,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSession")
         )
         input_: capo_sagemaker.types.start_session_request.StartSessionRequest = {}
@@ -31885,7 +31885,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopAIBenchmarkJob")
         )
         input_: capo_sagemaker.types.stop_ai_benchmark_job_request.StopAIBenchmarkJobRequest = {}
@@ -31932,7 +31932,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopAIRecommendationJob")
         )
         input_: capo_sagemaker.types.stop_ai_recommendation_job_request.StopAIRecommendationJobRequest = {}
@@ -31977,7 +31977,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopAutoMLJob")
         )
         input_: capo_sagemaker.types.stop_auto_ml_job_request.StopAutoMLJobRequest = {}
@@ -32022,7 +32022,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopCompilationJob")
         )
         input_: capo_sagemaker.types.stop_compilation_job_request.StopCompilationJobRequest = {}
@@ -32068,7 +32068,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopEdgeDeploymentStage")
         )
         input_: capo_sagemaker.types.stop_edge_deployment_stage_request.StopEdgeDeploymentStageRequest = {}
@@ -32114,7 +32114,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopEdgePackagingJob")
         )
         input_: capo_sagemaker.types.stop_edge_packaging_job_request.StopEdgePackagingJobRequest = {}
@@ -32159,7 +32159,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopHyperParameterTuningJob")
         )
         input_: capo_sagemaker.types.stop_hyper_parameter_tuning_job_request.StopHyperParameterTuningJobRequest = {}
@@ -32223,7 +32223,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopInferenceExperiment")
         )
         input_: capo_sagemaker.types.stop_inference_experiment_request.StopInferenceExperimentRequest = {}
@@ -32276,7 +32276,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopInferenceRecommendationsJob")
         )
         input_: capo_sagemaker.types.stop_inference_recommendations_job_request.StopInferenceRecommendationsJobRequest = {}
@@ -32323,7 +32323,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopJob")
         )
         input_: capo_sagemaker.types.stop_job_request.StopJobRequest = {}
@@ -32370,7 +32370,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopLabelingJob")
         )
         input_: capo_sagemaker.types.stop_labeling_job_request.StopLabelingJobRequest = {}
@@ -32418,7 +32418,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopMlflowTrackingServer")
         )
         input_: capo_sagemaker.types.stop_mlflow_tracking_server_request.StopMlflowTrackingServerRequest = {}
@@ -32463,7 +32463,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopMonitoringSchedule")
         )
         input_: capo_sagemaker.types.stop_monitoring_schedule_request.StopMonitoringScheduleRequest = {}
@@ -32507,7 +32507,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopNotebookInstance")
         )
         input_: capo_sagemaker.types.stop_notebook_instance_input.StopNotebookInstanceInput = {}
@@ -32552,7 +32552,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopOptimizationJob")
         )
         input_: capo_sagemaker.types.stop_optimization_job_request.StopOptimizationJobRequest = {}
@@ -32604,7 +32604,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopPipelineExecution")
         )
         input_: capo_sagemaker.types.stop_pipeline_execution_request.StopPipelineExecutionRequest = {}
@@ -32652,7 +32652,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopProcessingJob")
         )
         input_: capo_sagemaker.types.stop_processing_job_request.StopProcessingJobRequest = {}
@@ -32697,7 +32697,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTrainingJob")
         )
         input_: capo_sagemaker.types.stop_training_job_request.StopTrainingJobRequest = {}
@@ -32744,7 +32744,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTrainingSession")
         )
         input_: capo_sagemaker.types.stop_training_session_request.StopTrainingSessionRequest = {}
@@ -32789,7 +32789,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTransformJob")
         )
         input_: capo_sagemaker.types.stop_transform_job_request.StopTransformJobRequest = {}
@@ -32851,7 +32851,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAction")
         )
         input_: capo_sagemaker.types.update_action_request.UpdateActionRequest = {}
@@ -32918,7 +32918,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAppImageConfig")
         )
         input_: capo_sagemaker.types.update_app_image_config_request.UpdateAppImageConfigRequest = {}
@@ -32982,7 +32982,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateArtifact")
         )
         input_: capo_sagemaker.types.update_artifact_request.UpdateArtifactRequest = {}
@@ -33074,7 +33074,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_sagemaker.types.update_cluster_request.UpdateClusterRequest = {}
@@ -33156,7 +33156,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClusterExtension")
         )
         input_: capo_sagemaker.types.update_cluster_extension_request.UpdateClusterExtensionRequest = {}
@@ -33224,7 +33224,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClusterSchedulerConfig")
         )
         input_: capo_sagemaker.types.update_cluster_scheduler_config_request.UpdateClusterSchedulerConfigRequest = {}
@@ -33288,7 +33288,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClusterSoftware")
         )
         input_: capo_sagemaker.types.update_cluster_software_request.UpdateClusterSoftwareRequest = {}
@@ -33347,7 +33347,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCodeRepository")
         )
         input_: capo_sagemaker.types.update_code_repository_input.UpdateCodeRepositoryInput = {}
@@ -33418,7 +33418,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateComputeQuota")
         )
         input_: capo_sagemaker.types.update_compute_quota_request.UpdateComputeQuotaRequest = {}
@@ -33486,7 +33486,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContext")
         )
         input_: capo_sagemaker.types.update_context_request.UpdateContextRequest = {}
@@ -33551,7 +33551,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDeviceFleet")
         )
         input_: capo_sagemaker.types.update_device_fleet_request.UpdateDeviceFleetRequest = {}
@@ -33605,7 +33605,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDevices")
         )
         input_: capo_sagemaker.types.update_devices_request.UpdateDevicesRequest = {}
@@ -33686,7 +33686,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomain")
         )
         input_: capo_sagemaker.types.update_domain_request.UpdateDomainRequest = {}
@@ -33771,7 +33771,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEndpoint")
         )
         input_: capo_sagemaker.types.update_endpoint_input.UpdateEndpointInput = {}
@@ -33834,7 +33834,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEndpointWeightsAndCapacities")
         )
         input_: capo_sagemaker.types.update_endpoint_weights_and_capacities_input.UpdateEndpointWeightsAndCapacitiesInput = {}
@@ -33892,7 +33892,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExperiment")
         )
         input_: capo_sagemaker.types.update_experiment_request.UpdateExperimentRequest = {}
@@ -33957,7 +33957,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFeatureGroup")
         )
         input_: capo_sagemaker.types.update_feature_group_request.UpdateFeatureGroupRequest = {}
@@ -34022,7 +34022,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFeatureMetadata")
         )
         input_: capo_sagemaker.types.update_feature_metadata_request.UpdateFeatureMetadataRequest = {}
@@ -34082,7 +34082,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGlobalInferenceGateway")
         )
         input_: capo_sagemaker.types.update_global_inference_gateway_request.UpdateGlobalInferenceGatewayRequest = {}
@@ -34141,7 +34141,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHub")
         )
         input_: capo_sagemaker.types.update_hub_request.UpdateHubRequest = {}
@@ -34225,7 +34225,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHubContent")
         )
         input_: capo_sagemaker.types.update_hub_content_request.UpdateHubContentRequest = {}
@@ -34299,7 +34299,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHubContentReference")
         )
         input_: capo_sagemaker.types.update_hub_content_reference_request.UpdateHubContentReferenceRequest = {}
@@ -34365,7 +34365,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateImage")
         )
         input_: capo_sagemaker.types.update_image_request.UpdateImageRequest = {}
@@ -34457,7 +34457,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateImageVersion")
         )
         input_: capo_sagemaker.types.update_image_version_request.UpdateImageVersionRequest = {}
@@ -34542,7 +34542,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInferenceComponent")
         )
         input_: capo_sagemaker.types.update_inference_component_input.UpdateInferenceComponentInput = {}
@@ -34601,7 +34601,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInferenceComponentRuntimeConfig")
         )
         input_: capo_sagemaker.types.update_inference_component_runtime_config_input.UpdateInferenceComponentRuntimeConfigInput = {}
@@ -34671,7 +34671,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInferenceExperiment")
         )
         input_: capo_sagemaker.types.update_inference_experiment_request.UpdateInferenceExperimentRequest = {}
@@ -34734,7 +34734,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInferenceRouter")
         )
         input_: capo_sagemaker.types.update_inference_router_input.UpdateInferenceRouterInput = {}
@@ -34806,7 +34806,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMlflowApp")
         )
         input_: capo_sagemaker.types.update_mlflow_app_request.UpdateMlflowAppRequest = {}
@@ -34891,7 +34891,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMlflowTrackingServer")
         )
         input_: capo_sagemaker.types.update_mlflow_tracking_server_request.UpdateMlflowTrackingServerRequest = {}
@@ -34965,11 +34965,11 @@ class SageMakerClient:
         ) -> dict[str, Any]:
             import capo_sagemaker.types.update_model_card_request
 
-            return capo_sagemaker.types.update_model_card_request.redact_sensitive(
+            return capo_sagemaker.types.update_model_card_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateModelCard", redact_input=_redact_input),
         )
@@ -35038,7 +35038,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateModelMonitorConfig")
         )
         input_: capo_sagemaker.types.update_model_monitor_config_request.UpdateModelMonitorConfigRequest = {}
@@ -35145,11 +35145,11 @@ class SageMakerClient:
         ) -> dict[str, Any]:
             import capo_sagemaker.types.update_model_package_input
 
-            return capo_sagemaker.types.update_model_package_input.redact_sensitive(
+            return capo_sagemaker.types.update_model_package_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateModelPackage", redact_input=_redact_input),
         )
@@ -35236,7 +35236,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMonitoringAlert")
         )
         input_: capo_sagemaker.types.update_monitoring_alert_request.UpdateMonitoringAlertRequest = {}
@@ -35294,7 +35294,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMonitoringSchedule")
         )
         input_: capo_sagemaker.types.update_monitoring_schedule_request.UpdateMonitoringScheduleRequest = {}
@@ -35399,7 +35399,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNotebookInstance")
         )
         input_: capo_sagemaker.types.update_notebook_instance_input.UpdateNotebookInstanceInput = {}
@@ -35490,7 +35490,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNotebookInstanceLifecycleConfig")
         )
         input_: capo_sagemaker.types.update_notebook_instance_lifecycle_config_input.UpdateNotebookInstanceLifecycleConfigInput = {}
@@ -35578,7 +35578,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePartnerApp")
         )
         input_: capo_sagemaker.types.update_partner_app_request.UpdatePartnerAppRequest = {}
@@ -35677,7 +35677,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePipeline")
         )
         input_: capo_sagemaker.types.update_pipeline_request.UpdatePipelineRequest = {}
@@ -35751,7 +35751,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePipelineExecution")
         )
         input_: capo_sagemaker.types.update_pipeline_execution_request.UpdatePipelineExecutionRequest = {}
@@ -35819,7 +35819,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePipelineVersion")
         )
         input_: capo_sagemaker.types.update_pipeline_version_request.UpdatePipelineVersionRequest = {}
@@ -35890,7 +35890,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProject")
         )
         input_: capo_sagemaker.types.update_project_input.UpdateProjectInput = {}
@@ -35957,7 +35957,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSpace")
         )
         input_: capo_sagemaker.types.update_space_request.UpdateSpaceRequest = {}
@@ -36027,7 +36027,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrainingJob")
         )
         input_: capo_sagemaker.types.update_training_job_request.UpdateTrainingJobRequest = {}
@@ -36089,7 +36089,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrainingPlan")
         )
         input_: capo_sagemaker.types.update_training_plan_request.UpdateTrainingPlanRequest = {}
@@ -36143,7 +36143,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrial")
         )
         input_: capo_sagemaker.types.update_trial_request.UpdateTrialRequest = {}
@@ -36229,7 +36229,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrialComponent")
         )
         input_: capo_sagemaker.types.update_trial_component_request.UpdateTrialComponentRequest = {}
@@ -36304,7 +36304,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserProfile")
         )
         input_: capo_sagemaker.types.update_user_profile_request.UpdateUserProfileRequest = {}
@@ -36374,11 +36374,11 @@ class SageMakerClient:
         ) -> dict[str, Any]:
             import capo_sagemaker.types.update_workforce_request
 
-            return capo_sagemaker.types.update_workforce_request.redact_sensitive(
+            return capo_sagemaker.types.update_workforce_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateWorkforce", redact_input=_redact_input),
         )
@@ -36448,7 +36448,7 @@ class SageMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkteam")
         )
         input_: capo_sagemaker.types.update_workteam_request.UpdateWorkteamRequest = {}

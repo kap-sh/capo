@@ -20,7 +20,7 @@ class ServerlessCacheConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServerlessCacheConfiguration:
+def _deserialize_query(el: Element) -> ServerlessCacheConfiguration:
     out: ServerlessCacheConfiguration = {}  # type: ignore[typeddict-item]
     child_serverless_cache_name = el.find("ServerlessCacheName")
     if child_serverless_cache_name is not None:

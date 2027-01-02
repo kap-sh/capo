@@ -17,7 +17,7 @@ class HttpEndpointDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HttpEndpointDescription:
+def _deserialize_aws_json_1_1(data: dict) -> HttpEndpointDescription:
     out: HttpEndpointDescription = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> HttpEndpointDescription:
     return out
 
 
-def redact_sensitive(value: HttpEndpointDescription) -> dict[str, Any]:
+def _redact_sensitive(value: HttpEndpointDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

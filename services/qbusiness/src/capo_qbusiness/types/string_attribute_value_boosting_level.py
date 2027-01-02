@@ -16,9 +16,9 @@ StringAttributeValueBoostingLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringAttributeValueBoostingLevel) -> str:
+def _serialize_json(value: StringAttributeValueBoostingLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StringAttributeValueBoostingLevel:
+def _deserialize_json(data: str) -> StringAttributeValueBoostingLevel:
     return cast(StringAttributeValueBoostingLevel, data)

@@ -29,13 +29,13 @@ class HttpParameters(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HttpParameters) -> dict:
+def _serialize_cbor(value: HttpParameters) -> dict:
     out: dict = {}
     if "path_parameter_values" in value:
         import capo_eventbridgev2.types.path_parameter_list
 
         out["PathParameterValues"] = (
-            capo_eventbridgev2.types.path_parameter_list.serialize_cbor(
+            capo_eventbridgev2.types.path_parameter_list._serialize_cbor(
                 value["path_parameter_values"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_cbor(value: HttpParameters) -> dict:
         import capo_eventbridgev2.types.header_parameters_map
 
         out["HeaderParameters"] = (
-            capo_eventbridgev2.types.header_parameters_map.serialize_cbor(
+            capo_eventbridgev2.types.header_parameters_map._serialize_cbor(
                 value["header_parameters"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_cbor(value: HttpParameters) -> dict:
         import capo_eventbridgev2.types.query_string_parameters_map
 
         out["QueryStringParameters"] = (
-            capo_eventbridgev2.types.query_string_parameters_map.serialize_cbor(
+            capo_eventbridgev2.types.query_string_parameters_map._serialize_cbor(
                 value["query_string_parameters"]
             )
         )
@@ -60,13 +60,13 @@ def serialize_cbor(value: HttpParameters) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> HttpParameters:
+def _deserialize_cbor(data: dict) -> HttpParameters:
     out: HttpParameters = {}  # type: ignore[typeddict-item]
     if data.get("PathParameterValues") is not None:
         import capo_eventbridgev2.types.path_parameter_list
 
         out["path_parameter_values"] = (
-            capo_eventbridgev2.types.path_parameter_list.deserialize_cbor(
+            capo_eventbridgev2.types.path_parameter_list._deserialize_cbor(
                 data["PathParameterValues"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> HttpParameters:
         import capo_eventbridgev2.types.header_parameters_map
 
         out["header_parameters"] = (
-            capo_eventbridgev2.types.header_parameters_map.deserialize_cbor(
+            capo_eventbridgev2.types.header_parameters_map._deserialize_cbor(
                 data["HeaderParameters"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> HttpParameters:
         import capo_eventbridgev2.types.query_string_parameters_map
 
         out["query_string_parameters"] = (
-            capo_eventbridgev2.types.query_string_parameters_map.deserialize_cbor(
+            capo_eventbridgev2.types.query_string_parameters_map._deserialize_cbor(
                 data["QueryStringParameters"]
             )
         )

@@ -16,13 +16,13 @@ class LineageRunDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LineageRunDetails:
+def _deserialize_json(data: dict) -> LineageRunDetails:
     out: LineageRunDetails = {}  # type: ignore[typeddict-item]
     if data.get("sqlQueryRunDetails") is not None:
         import capo_datazone.types.lineage_sql_query_run_details
 
         out["sql_query_run_details"] = (
-            capo_datazone.types.lineage_sql_query_run_details.deserialize_json(
+            capo_datazone.types.lineage_sql_query_run_details._deserialize_json(
                 data["sqlQueryRunDetails"]
             )
         )

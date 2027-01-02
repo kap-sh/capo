@@ -17,13 +17,13 @@ class BatchUpdateSecurityRequirementsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateSecurityRequirementsInput) -> dict:
+def _serialize_json(value: BatchUpdateSecurityRequirementsInput) -> dict:
     out: dict = {}
     out["packId"] = value["pack_id"]
     import capo_securityagent.types.update_security_requirement_entry_list
 
     out["securityRequirements"] = (
-        capo_securityagent.types.update_security_requirement_entry_list.serialize_json(
+        capo_securityagent.types.update_security_requirement_entry_list._serialize_json(
             value["security_requirements"]
         )
     )

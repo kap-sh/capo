@@ -41,39 +41,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_acm.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_acm.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_acm.errors.invalid_arn_exception.InvalidArnException.from_aws_json_1_1(
+            raise capo_acm.errors.invalid_arn_exception.InvalidArnException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_acm.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_acm.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagException":
-            raise capo_acm.errors.invalid_tag_exception.InvalidTagException.from_aws_json_1_1(
+            raise capo_acm.errors.invalid_tag_exception.InvalidTagException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_acm.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_acm.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_acm.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_acm.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TagPolicyException":
-            raise capo_acm.errors.tag_policy_exception.TagPolicyException.from_aws_json_1_1(
+            raise capo_acm.errors.tag_policy_exception.TagPolicyException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_acm.errors.too_many_tags_exception.TooManyTagsException.from_aws_json_1_1(
+            raise capo_acm.errors.too_many_tags_exception.TooManyTagsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_acm.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_acm.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -84,7 +84,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_acm.types.import_certificate_response.ImportCertificateResponse:
     out: capo_acm.types.import_certificate_response.ImportCertificateResponse = (
-        capo_acm.types.import_certificate_response.deserialize_aws_json_1_1(
+        capo_acm.types.import_certificate_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -95,7 +95,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_acm.types.import_certificate_response.ImportCertificateResponse:
     out: capo_acm.types.import_certificate_response.ImportCertificateResponse = (
-        capo_acm.types.import_certificate_response.deserialize_aws_json_1_1(
+        capo_acm.types.import_certificate_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -148,7 +148,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CertificateManager.ImportCertificate"
     body: bytes | None = json.dumps(
-        capo_acm.types.import_certificate_request.serialize_aws_json_1_1(input_),
+        capo_acm.types.import_certificate_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

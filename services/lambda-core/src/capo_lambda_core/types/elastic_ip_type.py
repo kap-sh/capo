@@ -10,9 +10,9 @@ ElasticIpType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElasticIpType) -> str:
+def _serialize_json(value: ElasticIpType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ElasticIpType:
+def _deserialize_json(data: str) -> ElasticIpType:
     return cast(ElasticIpType, data)

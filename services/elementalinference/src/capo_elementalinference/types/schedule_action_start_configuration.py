@@ -24,7 +24,7 @@ ScheduleActionStartConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleActionStartConfiguration) -> dict:
+def _serialize_json(value: ScheduleActionStartConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ScheduleActionStartConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: ScheduleActionStartConfiguration) -> dict:
         import capo_elementalinference.types.fixed_mode_schedule_action_start_settings
 
         return {
-            "fixedModeScheduleActionStartSettings": capo_elementalinference.types.fixed_mode_schedule_action_start_settings.serialize_json(
+            "fixedModeScheduleActionStartSettings": capo_elementalinference.types.fixed_mode_schedule_action_start_settings._serialize_json(
                 value["fixedModeScheduleActionStartSettings"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: ScheduleActionStartConfiguration) -> dict:
         raise SerializationError("ScheduleActionStartConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ScheduleActionStartConfiguration:
+def _deserialize_json(data: dict) -> ScheduleActionStartConfiguration:
     if data.get("fixedModeScheduleActionStartSettings") is not None:
         import capo_elementalinference.types.fixed_mode_schedule_action_start_settings
 
         return {
-            "fixedModeScheduleActionStartSettings": capo_elementalinference.types.fixed_mode_schedule_action_start_settings.deserialize_json(
+            "fixedModeScheduleActionStartSettings": capo_elementalinference.types.fixed_mode_schedule_action_start_settings._deserialize_json(
                 data["fixedModeScheduleActionStartSettings"]
             )
         }

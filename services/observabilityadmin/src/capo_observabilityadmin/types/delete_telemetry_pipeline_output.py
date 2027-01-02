@@ -8,6 +8,6 @@ class DeleteTelemetryPipelineOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteTelemetryPipelineOutput:
+def _deserialize_json(data: dict) -> DeleteTelemetryPipelineOutput:
     out: DeleteTelemetryPipelineOutput = {}  # type: ignore[typeddict-item]
     return out

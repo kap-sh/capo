@@ -11,12 +11,12 @@ ValidationMessageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ValidationMessageList:
+def _deserialize_json(data: list) -> ValidationMessageList:
     import capo_osis.types.validation_message
 
     out: ValidationMessageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_osis.types.validation_message.deserialize_json(item))
+        out.append(capo_osis.types.validation_message._deserialize_json(item))
     return out

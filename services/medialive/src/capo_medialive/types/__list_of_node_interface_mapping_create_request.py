@@ -11,13 +11,13 @@ __listOfNodeInterfaceMappingCreateRequest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfNodeInterfaceMappingCreateRequest) -> list:
+def _serialize_json(value: __listOfNodeInterfaceMappingCreateRequest) -> list:
     import capo_medialive.types.node_interface_mapping_create_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_medialive.types.node_interface_mapping_create_request.serialize_json(
+            capo_medialive.types.node_interface_mapping_create_request._serialize_json(
                 item
             )
         )

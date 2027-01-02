@@ -17,18 +17,18 @@ class HandshakeParty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HandshakeParty) -> dict:
+def _serialize_aws_json_1_1(value: HandshakeParty) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     import capo_organizations.types.handshake_party_type
 
-    out["Type"] = capo_organizations.types.handshake_party_type.serialize_aws_json_1_1(
+    out["Type"] = capo_organizations.types.handshake_party_type._serialize_aws_json_1_1(
         value["type"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HandshakeParty:
+def _deserialize_aws_json_1_1(data: dict) -> HandshakeParty:
     out: HandshakeParty = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> HandshakeParty:
         import capo_organizations.types.handshake_party_type
 
         out["type"] = (
-            capo_organizations.types.handshake_party_type.deserialize_aws_json_1_1(
+            capo_organizations.types.handshake_party_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> HandshakeParty:
     return out
 
 
-def redact_sensitive(value: HandshakeParty) -> dict[str, Any]:
+def _redact_sensitive(value: HandshakeParty) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "id" in value:
         out["id"] = "*** Sensitive Data Redacted ***"

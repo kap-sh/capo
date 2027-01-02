@@ -21,7 +21,7 @@ class CancelSpotFleetRequestsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CancelSpotFleetRequestsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -30,7 +30,7 @@ def serialize_ec2_query(
     if "spot_fleet_request_ids" in value:
         import capo_ec2.types.spot_fleet_request_id_list
 
-        capo_ec2.types.spot_fleet_request_id_list.serialize_ec2_query(
+        capo_ec2.types.spot_fleet_request_id_list._serialize_ec2_query(
             value["spot_fleet_request_ids"], pairs, f"{key_prefix}SpotFleetRequestId"
         )
     if "terminate_instances" in value:

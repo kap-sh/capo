@@ -16,13 +16,13 @@ class AllocateHostsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AllocateHostsResult:
+def _deserialize_ec2_query(el: Element) -> AllocateHostsResult:
     out: AllocateHostsResult = {}  # type: ignore[typeddict-item]
     child_host_ids = el.find("hostIdSet")
     if child_host_ids is not None:
         import capo_ec2.types.response_host_id_list
 
-        out["host_ids"] = capo_ec2.types.response_host_id_list.deserialize_ec2_query(
+        out["host_ids"] = capo_ec2.types.response_host_id_list._deserialize_ec2_query(
             child_host_ids
         )
     return out

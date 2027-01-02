@@ -21,13 +21,13 @@ class ListResiliencyGroupAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResiliencyGroupAssociationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListResiliencyGroupAssociationsResult:
     out: ListResiliencyGroupAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_direct_connect.types.resiliency_group_association_list
 
         out["items"] = (
-            capo_direct_connect.types.resiliency_group_association_list.deserialize_aws_json_1_1(
+            capo_direct_connect.types.resiliency_group_association_list._deserialize_aws_json_1_1(
                 data["items"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListResiliencyGroupAssociationsResul
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListResiliencyGroupAssociationsResult:
+def _deserialize_cbor(data: dict) -> ListResiliencyGroupAssociationsResult:
     out: ListResiliencyGroupAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_direct_connect.types.resiliency_group_association_list
 
         out["items"] = (
-            capo_direct_connect.types.resiliency_group_association_list.deserialize_cbor(
+            capo_direct_connect.types.resiliency_group_association_list._deserialize_cbor(
                 data["items"]
             )
         )

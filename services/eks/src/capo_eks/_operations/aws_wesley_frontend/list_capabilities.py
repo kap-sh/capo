@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_eks.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_eks.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_eks.errors.server_exception.ServerException.from_json(
+            raise capo_eks.errors.server_exception.ServerException._from_json(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_eks.types.list_capabilities_response.ListCapabilitiesResponse:
     out: capo_eks.types.list_capabilities_response.ListCapabilitiesResponse = (
-        capo_eks.types.list_capabilities_response.deserialize_json(
+        capo_eks.types.list_capabilities_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_eks.types.list_capabilities_response.ListCapabilitiesResponse:
     out: capo_eks.types.list_capabilities_response.ListCapabilitiesResponse = (
-        capo_eks.types.list_capabilities_response.deserialize_json(
+        capo_eks.types.list_capabilities_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

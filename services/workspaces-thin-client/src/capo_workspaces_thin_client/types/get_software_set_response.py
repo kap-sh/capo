@@ -16,13 +16,13 @@ class GetSoftwareSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSoftwareSetResponse:
+def _deserialize_json(data: dict) -> GetSoftwareSetResponse:
     out: GetSoftwareSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("softwareSet") is not None:
         import capo_workspaces_thin_client.types.software_set
 
         out["software_set"] = (
-            capo_workspaces_thin_client.types.software_set.deserialize_json(
+            capo_workspaces_thin_client.types.software_set._deserialize_json(
                 data["softwareSet"]
             )
         )

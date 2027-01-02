@@ -9,7 +9,7 @@ ArrayOfArray: TypeAlias = list["capo_rds_data.types.array_value.ArrayValue | Non
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArrayOfArray) -> list:
+def _serialize_json(value: ArrayOfArray) -> list:
     import capo_rds_data.types.array_value
 
     out: list = []
@@ -17,11 +17,11 @@ def serialize_json(value: ArrayOfArray) -> list:
         if item is None:
             out.append(None)
             continue
-        out.append(capo_rds_data.types.array_value.serialize_json(item))
+        out.append(capo_rds_data.types.array_value._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ArrayOfArray:
+def _deserialize_json(data: list) -> ArrayOfArray:
     import capo_rds_data.types.array_value
 
     out: ArrayOfArray = []
@@ -29,5 +29,5 @@ def deserialize_json(data: list) -> ArrayOfArray:
         if item is None:
             out.append(None)
             continue
-        out.append(capo_rds_data.types.array_value.deserialize_json(item))
+        out.append(capo_rds_data.types.array_value._deserialize_json(item))
     return out

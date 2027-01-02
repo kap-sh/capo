@@ -36,12 +36,12 @@ class CreateProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateProfileRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateProfileRequest) -> dict:
     out: dict = {}
     import capo_kiro_admin.types.identity_source
 
     out["identitySource"] = (
-        capo_kiro_admin.types.identity_source.serialize_aws_json_1_0(
+        capo_kiro_admin.types.identity_source._serialize_aws_json_1_0(
             value["identity_source"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: CreateProfileRequest) -> dict:
     import capo_kiro_admin.types.reference_tracker_configuration
 
     out["referenceTrackerConfiguration"] = (
-        capo_kiro_admin.types.reference_tracker_configuration.serialize_aws_json_1_0(
+        capo_kiro_admin.types.reference_tracker_configuration._serialize_aws_json_1_0(
             value["reference_tracker_configuration"]
         )
     )
@@ -62,18 +62,18 @@ def serialize_aws_json_1_0(value: CreateProfileRequest) -> dict:
     if "tags" in value:
         import capo_kiro_admin.types.tag_list
 
-        out["tags"] = capo_kiro_admin.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_kiro_admin.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProfileRequest) -> dict:
+def _serialize_cbor(value: CreateProfileRequest) -> dict:
     out: dict = {}
     import capo_kiro_admin.types.identity_source
 
-    out["identitySource"] = capo_kiro_admin.types.identity_source.serialize_cbor(
+    out["identitySource"] = capo_kiro_admin.types.identity_source._serialize_cbor(
         value["identity_source"]
     )
     out["profileName"] = value["profile_name"]
@@ -82,7 +82,7 @@ def serialize_cbor(value: CreateProfileRequest) -> dict:
     import capo_kiro_admin.types.reference_tracker_configuration
 
     out["referenceTrackerConfiguration"] = (
-        capo_kiro_admin.types.reference_tracker_configuration.serialize_cbor(
+        capo_kiro_admin.types.reference_tracker_configuration._serialize_cbor(
             value["reference_tracker_configuration"]
         )
     )
@@ -93,16 +93,18 @@ def serialize_cbor(value: CreateProfileRequest) -> dict:
     if "tags" in value:
         import capo_kiro_admin.types.tag_list
 
-        out["tags"] = capo_kiro_admin.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_kiro_admin.types.tag_list._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_source" in value:
         import capo_kiro_admin.types.identity_source
 
-        out["identity_source"] = capo_kiro_admin.types.identity_source.redact_sensitive(
-            value["identity_source"]
+        out["identity_source"] = (
+            capo_kiro_admin.types.identity_source._redact_sensitive(
+                value["identity_source"]
+            )
         )
     return out

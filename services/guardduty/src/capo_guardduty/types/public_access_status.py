@@ -9,5 +9,5 @@ PublicAccessStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PublicAccessStatus:
+def _deserialize_json(data: str) -> PublicAccessStatus:
     return cast(PublicAccessStatus, data)

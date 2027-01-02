@@ -24,28 +24,28 @@ class ImageRepository(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImageRepository) -> dict:
+def _serialize_aws_json_1_0(value: ImageRepository) -> dict:
     out: dict = {}
     out["ImageIdentifier"] = value["image_identifier"]
     if "image_configuration" in value:
         import capo_apprunner.types.image_configuration
 
         out["ImageConfiguration"] = (
-            capo_apprunner.types.image_configuration.serialize_aws_json_1_0(
+            capo_apprunner.types.image_configuration._serialize_aws_json_1_0(
                 value["image_configuration"]
             )
         )
     import capo_apprunner.types.image_repository_type
 
     out["ImageRepositoryType"] = (
-        capo_apprunner.types.image_repository_type.serialize_aws_json_1_0(
+        capo_apprunner.types.image_repository_type._serialize_aws_json_1_0(
             value["image_repository_type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ImageRepository:
+def _deserialize_aws_json_1_0(data: dict) -> ImageRepository:
     out: ImageRepository = {}  # type: ignore[typeddict-item]
     if data.get("ImageIdentifier") is not None:
         out["image_identifier"] = data["ImageIdentifier"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImageRepository:
         import capo_apprunner.types.image_configuration
 
         out["image_configuration"] = (
-            capo_apprunner.types.image_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.image_configuration._deserialize_aws_json_1_0(
                 data["ImageConfiguration"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> ImageRepository:
         import capo_apprunner.types.image_repository_type
 
         out["image_repository_type"] = (
-            capo_apprunner.types.image_repository_type.deserialize_aws_json_1_0(
+            capo_apprunner.types.image_repository_type._deserialize_aws_json_1_0(
                 data["ImageRepositoryType"]
             )
         )
@@ -76,13 +76,13 @@ def deserialize_aws_json_1_0(data: dict) -> ImageRepository:
     return out
 
 
-def redact_sensitive(value: ImageRepository) -> dict[str, Any]:
+def _redact_sensitive(value: ImageRepository) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "image_configuration" in value:
         import capo_apprunner.types.image_configuration
 
         out["image_configuration"] = (
-            capo_apprunner.types.image_configuration.redact_sensitive(
+            capo_apprunner.types.image_configuration._redact_sensitive(
                 value["image_configuration"]
             )
         )

@@ -28,7 +28,7 @@ class ManualSearchAIAgentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManualSearchAIAgentConfiguration) -> dict:
+def _serialize_json(value: ManualSearchAIAgentConfiguration) -> dict:
     out: dict = {}
     if "answer_generation_ai_prompt_id" in value:
         out["answerGenerationAIPromptId"] = value["answer_generation_ai_prompt_id"]
@@ -40,7 +40,7 @@ def serialize_json(value: ManualSearchAIAgentConfiguration) -> dict:
         import capo_qconnect.types.association_configuration_list
 
         out["associationConfigurations"] = (
-            capo_qconnect.types.association_configuration_list.serialize_json(
+            capo_qconnect.types.association_configuration_list._serialize_json(
                 value["association_configurations"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: ManualSearchAIAgentConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ManualSearchAIAgentConfiguration:
+def _deserialize_json(data: dict) -> ManualSearchAIAgentConfiguration:
     out: ManualSearchAIAgentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("answerGenerationAIPromptId") is not None:
         out["answer_generation_ai_prompt_id"] = data["answerGenerationAIPromptId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ManualSearchAIAgentConfiguration:
         import capo_qconnect.types.association_configuration_list
 
         out["association_configurations"] = (
-            capo_qconnect.types.association_configuration_list.deserialize_json(
+            capo_qconnect.types.association_configuration_list._deserialize_json(
                 data["associationConfigurations"]
             )
         )

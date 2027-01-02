@@ -11,12 +11,12 @@ RefreshSchedules: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RefreshSchedules:
+def _deserialize_json(data: list) -> RefreshSchedules:
     import capo_quicksight.types.refresh_schedule
 
     out: RefreshSchedules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.refresh_schedule.deserialize_json(item))
+        out.append(capo_quicksight.types.refresh_schedule._deserialize_json(item))
     return out

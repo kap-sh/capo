@@ -11,7 +11,7 @@ CentralizationRuleSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CentralizationRuleSummaries:
+def _deserialize_json(data: list) -> CentralizationRuleSummaries:
     import capo_observabilityadmin.types.centralization_rule_summary
 
     out: CentralizationRuleSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CentralizationRuleSummaries:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.centralization_rule_summary.deserialize_json(
+            capo_observabilityadmin.types.centralization_rule_summary._deserialize_json(
                 item
             )
         )

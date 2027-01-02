@@ -18,13 +18,13 @@ class ListBenefitApplicationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBenefitApplicationsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListBenefitApplicationsOutput:
     out: ListBenefitApplicationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BenefitApplicationSummaries") is not None:
         import capo_partnercentral_benefits.types.benefit_application_summaries
 
         out["benefit_application_summaries"] = (
-            capo_partnercentral_benefits.types.benefit_application_summaries.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_application_summaries._deserialize_aws_json_1_0(
                 data["BenefitApplicationSummaries"]
             )
         )

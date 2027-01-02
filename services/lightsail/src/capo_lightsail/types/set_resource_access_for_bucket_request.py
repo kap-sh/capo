@@ -20,13 +20,13 @@ class SetResourceAccessForBucketRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetResourceAccessForBucketRequest) -> dict:
+def _serialize_aws_json_1_1(value: SetResourceAccessForBucketRequest) -> dict:
     out: dict = {}
     out["resourceName"] = value["resource_name"]
     out["bucketName"] = value["bucket_name"]
     import capo_lightsail.types.resource_bucket_access
 
-    out["access"] = capo_lightsail.types.resource_bucket_access.serialize_aws_json_1_1(
+    out["access"] = capo_lightsail.types.resource_bucket_access._serialize_aws_json_1_1(
         value["access"]
     )
     return out

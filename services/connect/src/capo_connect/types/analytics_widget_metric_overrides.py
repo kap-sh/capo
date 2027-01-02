@@ -14,14 +14,14 @@ class AnalyticsWidgetMetricOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsWidgetMetricOverrides) -> dict:
+def _serialize_json(value: AnalyticsWidgetMetricOverrides) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsWidgetMetricOverrides:
+def _deserialize_json(data: dict) -> AnalyticsWidgetMetricOverrides:
     out: AnalyticsWidgetMetricOverrides = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

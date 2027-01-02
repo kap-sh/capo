@@ -31,15 +31,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_ecr.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecr.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecr.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecr.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_ecr.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_ecr.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.get_account_setting_response.GetAccountSettingResponse:
     out: capo_ecr.types.get_account_setting_response.GetAccountSettingResponse = (
-        capo_ecr.types.get_account_setting_response.deserialize_aws_json_1_1(
+        capo_ecr.types.get_account_setting_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.get_account_setting_response.GetAccountSettingResponse:
     out: capo_ecr.types.get_account_setting_response.GetAccountSettingResponse = (
-        capo_ecr.types.get_account_setting_response.deserialize_aws_json_1_1(
+        capo_ecr.types.get_account_setting_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -113,7 +113,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonEC2ContainerRegistry_V20150921.GetAccountSetting"
     body: bytes | None = json.dumps(
-        capo_ecr.types.get_account_setting_request.serialize_aws_json_1_1(input_),
+        capo_ecr.types.get_account_setting_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

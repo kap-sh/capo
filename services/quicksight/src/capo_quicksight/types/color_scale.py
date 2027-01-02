@@ -20,33 +20,33 @@ class ColorScale(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorScale) -> dict:
+def _serialize_json(value: ColorScale) -> dict:
     out: dict = {}
     import capo_quicksight.types.color_scale_color_list
 
-    out["Colors"] = capo_quicksight.types.color_scale_color_list.serialize_json(
+    out["Colors"] = capo_quicksight.types.color_scale_color_list._serialize_json(
         value["colors"]
     )
     import capo_quicksight.types.color_fill_type
 
-    out["ColorFillType"] = capo_quicksight.types.color_fill_type.serialize_json(
+    out["ColorFillType"] = capo_quicksight.types.color_fill_type._serialize_json(
         value["color_fill_type"]
     )
     if "null_value_color" in value:
         import capo_quicksight.types.data_color
 
-        out["NullValueColor"] = capo_quicksight.types.data_color.serialize_json(
+        out["NullValueColor"] = capo_quicksight.types.data_color._serialize_json(
             value["null_value_color"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColorScale:
+def _deserialize_json(data: dict) -> ColorScale:
     out: ColorScale = {}  # type: ignore[typeddict-item]
     if data.get("Colors") is not None:
         import capo_quicksight.types.color_scale_color_list
 
-        out["colors"] = capo_quicksight.types.color_scale_color_list.deserialize_json(
+        out["colors"] = capo_quicksight.types.color_scale_color_list._deserialize_json(
             data["Colors"]
         )
     else:
@@ -54,8 +54,10 @@ def deserialize_json(data: dict) -> ColorScale:
     if data.get("ColorFillType") is not None:
         import capo_quicksight.types.color_fill_type
 
-        out["color_fill_type"] = capo_quicksight.types.color_fill_type.deserialize_json(
-            data["ColorFillType"]
+        out["color_fill_type"] = (
+            capo_quicksight.types.color_fill_type._deserialize_json(
+                data["ColorFillType"]
+            )
         )
     else:
         import typing
@@ -66,7 +68,7 @@ def deserialize_json(data: dict) -> ColorScale:
     if data.get("NullValueColor") is not None:
         import capo_quicksight.types.data_color
 
-        out["null_value_color"] = capo_quicksight.types.data_color.deserialize_json(
+        out["null_value_color"] = capo_quicksight.types.data_color._deserialize_json(
             data["NullValueColor"]
         )
     return out

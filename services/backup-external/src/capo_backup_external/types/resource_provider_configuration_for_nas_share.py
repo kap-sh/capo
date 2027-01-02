@@ -16,18 +16,18 @@ class ResourceProviderConfigurationForNasShare(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceProviderConfigurationForNasShare) -> dict:
+def _serialize_json(value: ResourceProviderConfigurationForNasShare) -> dict:
     out: dict = {}
     out["SharePath"] = value["share_path"]
     import capo_backup_external.types.nas_protocol
 
-    out["Protocol"] = capo_backup_external.types.nas_protocol.serialize_json(
+    out["Protocol"] = capo_backup_external.types.nas_protocol._serialize_json(
         value["protocol"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceProviderConfigurationForNasShare:
+def _deserialize_json(data: dict) -> ResourceProviderConfigurationForNasShare:
     out: ResourceProviderConfigurationForNasShare = {}  # type: ignore[typeddict-item]
     if data.get("SharePath") is not None:
         out["share_path"] = data["SharePath"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ResourceProviderConfigurationForNasShare:
     if data.get("Protocol") is not None:
         import capo_backup_external.types.nas_protocol
 
-        out["protocol"] = capo_backup_external.types.nas_protocol.deserialize_json(
+        out["protocol"] = capo_backup_external.types.nas_protocol._deserialize_json(
             data["Protocol"]
         )
     else:

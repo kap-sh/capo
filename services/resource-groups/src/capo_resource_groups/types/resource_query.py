@@ -17,21 +17,21 @@ class ResourceQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceQuery) -> dict:
+def _serialize_json(value: ResourceQuery) -> dict:
     out: dict = {}
     import capo_resource_groups.types.query_type
 
-    out["Type"] = capo_resource_groups.types.query_type.serialize_json(value["type"])
+    out["Type"] = capo_resource_groups.types.query_type._serialize_json(value["type"])
     out["Query"] = value["query"]
     return out
 
 
-def deserialize_json(data: dict) -> ResourceQuery:
+def _deserialize_json(data: dict) -> ResourceQuery:
     out: ResourceQuery = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_resource_groups.types.query_type
 
-        out["type"] = capo_resource_groups.types.query_type.deserialize_json(
+        out["type"] = capo_resource_groups.types.query_type._deserialize_json(
             data["Type"]
         )
     else:

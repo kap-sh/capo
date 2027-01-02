@@ -20,13 +20,13 @@ class ContactConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactConfiguration) -> dict:
+def _serialize_json(value: ContactConfiguration) -> dict:
     out: dict = {}
     out["ContactId"] = value["contact_id"]
     if "participant_role" in value:
         import capo_connect.types.participant_role
 
-        out["ParticipantRole"] = capo_connect.types.participant_role.serialize_json(
+        out["ParticipantRole"] = capo_connect.types.participant_role._serialize_json(
             value["participant_role"]
         )
     out["IncludeRawMessage"] = value.get("include_raw_message", False)

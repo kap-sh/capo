@@ -115,7 +115,7 @@ class ResourceGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateResourceGateway")
         )
         input_: capo_vpc_lattice.types.create_resource_gateway_request.CreateResourceGatewayRequest = {
@@ -181,7 +181,7 @@ class ResourceGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetResourceGateway")
         )
         input_: capo_vpc_lattice.types.get_resource_gateway_request.GetResourceGatewayRequest = {
@@ -239,7 +239,7 @@ class ResourceGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateResourceGateway")
         )
         input_: capo_vpc_lattice.types.update_resource_gateway_request.UpdateResourceGatewayRequest = {
@@ -293,7 +293,7 @@ class ResourceGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteResourceGateway")
         )
         input_: capo_vpc_lattice.types.delete_resource_gateway_request.DeleteResourceGatewayRequest = {
@@ -343,7 +343,7 @@ class ResourceGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListResourceGateways")
         )
         input_: capo_vpc_lattice.types.list_resource_gateways_request.ListResourceGatewaysRequest = {}
@@ -428,7 +428,7 @@ class AsyncResourceGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateResourceGateway")
         )
         input_: capo_vpc_lattice.types.create_resource_gateway_request.CreateResourceGatewayRequest = {
@@ -495,7 +495,7 @@ class AsyncResourceGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetResourceGateway")
         )
         input_: capo_vpc_lattice.types.get_resource_gateway_request.GetResourceGatewayRequest = {
@@ -554,7 +554,7 @@ class AsyncResourceGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateResourceGateway")
         )
         input_: capo_vpc_lattice.types.update_resource_gateway_request.UpdateResourceGatewayRequest = {
@@ -609,7 +609,7 @@ class AsyncResourceGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteResourceGateway")
         )
         input_: capo_vpc_lattice.types.delete_resource_gateway_request.DeleteResourceGatewayRequest = {
@@ -660,7 +660,7 @@ class AsyncResourceGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListResourceGateways")
         )
         input_: capo_vpc_lattice.types.list_resource_gateways_request.ListResourceGatewaysRequest = {}

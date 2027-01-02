@@ -48,7 +48,7 @@ class TaskChannelSubtypeParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskChannelSubtypeParameters) -> dict:
+def _serialize_json(value: TaskChannelSubtypeParameters) -> dict:
     out: dict = {}
     out["taskName"] = value["task_name"]
     if "task_description" in value:
@@ -62,21 +62,21 @@ def serialize_json(value: TaskChannelSubtypeParameters) -> dict:
     if "attributes" in value:
         import capo_connectcampaignsv2.types.attributes
 
-        out["attributes"] = capo_connectcampaignsv2.types.attributes.serialize_json(
+        out["attributes"] = capo_connectcampaignsv2.types.attributes._serialize_json(
             value["attributes"]
         )
     if "references" in value:
         import capo_connectcampaignsv2.types.task_references
 
         out["references"] = (
-            capo_connectcampaignsv2.types.task_references.serialize_json(
+            capo_connectcampaignsv2.types.task_references._serialize_json(
                 value["references"]
             )
         )
     if "scheduled_time" in value:
         import capo_connectcampaignsv2.types.time_stamp
 
-        out["scheduledTime"] = capo_connectcampaignsv2.types.time_stamp.serialize_json(
+        out["scheduledTime"] = capo_connectcampaignsv2.types.time_stamp._serialize_json(
             value["scheduled_time"]
         )
     if "previous_contact_id" in value:
@@ -87,14 +87,14 @@ def serialize_json(value: TaskChannelSubtypeParameters) -> dict:
         import capo_connectcampaignsv2.types.segment_attributes
 
         out["segmentAttributes"] = (
-            capo_connectcampaignsv2.types.segment_attributes.serialize_json(
+            capo_connectcampaignsv2.types.segment_attributes._serialize_json(
                 value["segment_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TaskChannelSubtypeParameters) -> dict[str, Any]:
+def _redact_sensitive(value: TaskChannelSubtypeParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:
         out["attributes"] = "*** Sensitive Data Redacted ***"

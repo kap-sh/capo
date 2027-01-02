@@ -23,14 +23,14 @@ class UpdateUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateUserRequest) -> dict:
     out: dict = {}
     out["IdentityStoreId"] = value["identity_store_id"]
     out["UserId"] = value["user_id"]
     import capo_identitystore.types.attribute_operations
 
     out["Operations"] = (
-        capo_identitystore.types.attribute_operations.serialize_aws_json_1_1(
+        capo_identitystore.types.attribute_operations._serialize_aws_json_1_1(
             value["operations"]
         )
     )

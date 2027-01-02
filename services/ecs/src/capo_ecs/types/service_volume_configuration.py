@@ -19,21 +19,21 @@ class ServiceVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ServiceVolumeConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "managed_ebs_volume" in value:
         import capo_ecs.types.service_managed_ebs_volume_configuration
 
         out["managedEBSVolume"] = (
-            capo_ecs.types.service_managed_ebs_volume_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.service_managed_ebs_volume_configuration._serialize_aws_json_1_1(
                 value["managed_ebs_volume"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceVolumeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceVolumeConfiguration:
     out: ServiceVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceVolumeConfiguration:
         import capo_ecs.types.service_managed_ebs_volume_configuration
 
         out["managed_ebs_volume"] = (
-            capo_ecs.types.service_managed_ebs_volume_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.service_managed_ebs_volume_configuration._deserialize_aws_json_1_1(
                 data["managedEBSVolume"]
             )
         )

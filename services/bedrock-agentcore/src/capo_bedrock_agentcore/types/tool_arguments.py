@@ -44,7 +44,7 @@ class ToolArguments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolArguments) -> dict:
+def _serialize_json(value: ToolArguments) -> dict:
     out: dict = {}
     if "code" in value:
         out["code"] = value["code"]
@@ -52,7 +52,7 @@ def serialize_json(value: ToolArguments) -> dict:
         import capo_bedrock_agentcore.types.programming_language
 
         out["language"] = (
-            capo_bedrock_agentcore.types.programming_language.serialize_json(
+            capo_bedrock_agentcore.types.programming_language._serialize_json(
                 value["language"]
             )
         )
@@ -65,14 +65,14 @@ def serialize_json(value: ToolArguments) -> dict:
     if "paths" in value:
         import capo_bedrock_agentcore.types.string_list
 
-        out["paths"] = capo_bedrock_agentcore.types.string_list.serialize_json(
+        out["paths"] = capo_bedrock_agentcore.types.string_list._serialize_json(
             value["paths"]
         )
     if "content" in value:
         import capo_bedrock_agentcore.types.input_content_block_list
 
         out["content"] = (
-            capo_bedrock_agentcore.types.input_content_block_list.serialize_json(
+            capo_bedrock_agentcore.types.input_content_block_list._serialize_json(
                 value["content"]
             )
         )
@@ -83,19 +83,19 @@ def serialize_json(value: ToolArguments) -> dict:
     if "runtime" in value:
         import capo_bedrock_agentcore.types.language_runtime
 
-        out["runtime"] = capo_bedrock_agentcore.types.language_runtime.serialize_json(
+        out["runtime"] = capo_bedrock_agentcore.types.language_runtime._serialize_json(
             value["runtime"]
         )
     return out
 
 
-def redact_sensitive(value: ToolArguments) -> dict[str, Any]:
+def _redact_sensitive(value: ToolArguments) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock_agentcore.types.input_content_block_list
 
         out["content"] = (
-            capo_bedrock_agentcore.types.input_content_block_list.redact_sensitive(
+            capo_bedrock_agentcore.types.input_content_block_list._redact_sensitive(
                 value["content"]
             )
         )

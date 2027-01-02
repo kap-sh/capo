@@ -19,7 +19,7 @@ class ListCIMDPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCIMDPoliciesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCIMDPoliciesResponse:
     out: ListCIMDPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCIMDPoliciesResponse:
         import capo_cognito_identity_provider.types.cimd_policy_summary_list_type
 
         out["cimd_policies"] = (
-            capo_cognito_identity_provider.types.cimd_policy_summary_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.cimd_policy_summary_list_type._deserialize_aws_json_1_1(
                 data["CIMDPolicies"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListCIMDPoliciesResponse:
     return out
 
 
-def redact_sensitive(value: ListCIMDPoliciesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListCIMDPoliciesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cimd_policies" in value:
         import capo_cognito_identity_provider.types.cimd_policy_summary_list_type
 
         out["cimd_policies"] = (
-            capo_cognito_identity_provider.types.cimd_policy_summary_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.cimd_policy_summary_list_type._redact_sensitive(
                 value["cimd_policies"]
             )
         )

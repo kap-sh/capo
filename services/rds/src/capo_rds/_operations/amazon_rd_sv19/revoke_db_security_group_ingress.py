@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationNotFound":
-            raise capo_rds.errors.authorization_not_found_fault.AuthorizationNotFoundFault.from_query(
+            raise capo_rds.errors.authorization_not_found_fault.AuthorizationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSecurityGroupNotFound":
-            raise capo_rds.errors.db_security_group_not_found_fault.DBSecurityGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_security_group_not_found_fault.DBSecurityGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBSecurityGroupState":
-            raise capo_rds.errors.invalid_db_security_group_state_fault.InvalidDBSecurityGroupStateFault.from_query(
+            raise capo_rds.errors.invalid_db_security_group_state_fault.InvalidDBSecurityGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_rds.types.revoke_db_security_group_ingress_result.RevokeDBSecurityGroupIngressResult:
     root = fromstring(response.read())
     result = root.find("RevokeDBSecurityGroupIngressResult")
-    out: capo_rds.types.revoke_db_security_group_ingress_result.RevokeDBSecurityGroupIngressResult = capo_rds.types.revoke_db_security_group_ingress_result.deserialize_query(
+    out: capo_rds.types.revoke_db_security_group_ingress_result.RevokeDBSecurityGroupIngressResult = capo_rds.types.revoke_db_security_group_ingress_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_rds.types.revoke_db_security_group_ingress_result.RevokeDBSecurityGroupIngressResult:
     root = fromstring(await response.aread())
     result = root.find("RevokeDBSecurityGroupIngressResult")
-    out: capo_rds.types.revoke_db_security_group_ingress_result.RevokeDBSecurityGroupIngressResult = capo_rds.types.revoke_db_security_group_ingress_result.deserialize_query(
+    out: capo_rds.types.revoke_db_security_group_ingress_result.RevokeDBSecurityGroupIngressResult = capo_rds.types.revoke_db_security_group_ingress_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RevokeDBSecurityGroupIngress"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.revoke_db_security_group_ingress_message.serialize_query(
+    capo_rds.types.revoke_db_security_group_ingress_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

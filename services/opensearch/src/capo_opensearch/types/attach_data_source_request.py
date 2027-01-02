@@ -27,7 +27,7 @@ class AttachDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachDataSourceRequest) -> dict:
+def _serialize_json(value: AttachDataSourceRequest) -> dict:
     out: dict = {}
     out["dataSourceArn"] = value["data_source_arn"]
     if "workspace_id" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: AttachDataSourceRequest) -> dict:
         import capo_opensearch.types.workspace_configuration_input
 
         out["workspaceConfiguration"] = (
-            capo_opensearch.types.workspace_configuration_input.serialize_json(
+            capo_opensearch.types.workspace_configuration_input._serialize_json(
                 value["workspace_configuration"]
             )
         )

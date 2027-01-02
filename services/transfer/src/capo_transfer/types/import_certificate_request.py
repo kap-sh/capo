@@ -36,11 +36,11 @@ class ImportCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportCertificateRequest) -> dict:
     out: dict = {}
     import capo_transfer.types.certificate_usage_type
 
-    out["Usage"] = capo_transfer.types.certificate_usage_type.serialize_aws_json_1_1(
+    out["Usage"] = capo_transfer.types.certificate_usage_type._serialize_aws_json_1_1(
         value["usage"]
     )
     out["Certificate"] = value["certificate"]
@@ -51,13 +51,13 @@ def serialize_aws_json_1_1(value: ImportCertificateRequest) -> dict:
     if "active_date" in value:
         import capo_transfer.types.cert_date
 
-        out["ActiveDate"] = capo_transfer.types.cert_date.serialize_aws_json_1_1(
+        out["ActiveDate"] = capo_transfer.types.cert_date._serialize_aws_json_1_1(
             value["active_date"]
         )
     if "inactive_date" in value:
         import capo_transfer.types.cert_date
 
-        out["InactiveDate"] = capo_transfer.types.cert_date.serialize_aws_json_1_1(
+        out["InactiveDate"] = capo_transfer.types.cert_date._serialize_aws_json_1_1(
             value["inactive_date"]
         )
     if "description" in value:
@@ -65,11 +65,11 @@ def serialize_aws_json_1_1(value: ImportCertificateRequest) -> dict:
     if "tags" in value:
         import capo_transfer.types.tags
 
-        out["Tags"] = capo_transfer.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_transfer.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: ImportCertificateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ImportCertificateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate" in value:
         out["certificate"] = "*** Sensitive Data Redacted ***"

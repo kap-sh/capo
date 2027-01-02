@@ -19,13 +19,13 @@ class ListAttachedIndicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAttachedIndicesResponse:
+def _deserialize_json(data: dict) -> ListAttachedIndicesResponse:
     out: ListAttachedIndicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("IndexAttachments") is not None:
         import capo_clouddirectory.types.index_attachment_list
 
         out["index_attachments"] = (
-            capo_clouddirectory.types.index_attachment_list.deserialize_json(
+            capo_clouddirectory.types.index_attachment_list._deserialize_json(
                 data["IndexAttachments"]
             )
         )

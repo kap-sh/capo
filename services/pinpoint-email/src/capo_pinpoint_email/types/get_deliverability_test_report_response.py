@@ -32,13 +32,13 @@ class GetDeliverabilityTestReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeliverabilityTestReportResponse:
+def _deserialize_json(data: dict) -> GetDeliverabilityTestReportResponse:
     out: GetDeliverabilityTestReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeliverabilityTestReport") is not None:
         import capo_pinpoint_email.types.deliverability_test_report
 
         out["deliverability_test_report"] = (
-            capo_pinpoint_email.types.deliverability_test_report.deserialize_json(
+            capo_pinpoint_email.types.deliverability_test_report._deserialize_json(
                 data["DeliverabilityTestReport"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetDeliverabilityTestReportResponse:
         import capo_pinpoint_email.types.placement_statistics
 
         out["overall_placement"] = (
-            capo_pinpoint_email.types.placement_statistics.deserialize_json(
+            capo_pinpoint_email.types.placement_statistics._deserialize_json(
                 data["OverallPlacement"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetDeliverabilityTestReportResponse:
         import capo_pinpoint_email.types.isp_placements
 
         out["isp_placements"] = (
-            capo_pinpoint_email.types.isp_placements.deserialize_json(
+            capo_pinpoint_email.types.isp_placements._deserialize_json(
                 data["IspPlacements"]
             )
         )
@@ -73,5 +73,5 @@ def deserialize_json(data: dict) -> GetDeliverabilityTestReportResponse:
     if data.get("Tags") is not None:
         import capo_pinpoint_email.types.tag_list
 
-        out["tags"] = capo_pinpoint_email.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_pinpoint_email.types.tag_list._deserialize_json(data["Tags"])
     return out

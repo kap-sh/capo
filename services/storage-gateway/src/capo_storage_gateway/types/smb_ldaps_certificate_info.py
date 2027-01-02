@@ -25,7 +25,7 @@ class SMBLdapsCertificateInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SMBLdapsCertificateInfo:
+def _deserialize_aws_json_1_1(data: dict) -> SMBLdapsCertificateInfo:
     out: SMBLdapsCertificateInfo = {}  # type: ignore[typeddict-item]
     if data.get("CommonName") is not None:
         out["common_name"] = data["CommonName"]
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> SMBLdapsCertificateInfo:
     if data.get("ExpiresAt") is not None:
         import capo_storage_gateway.types.time
 
-        out["expires_at"] = capo_storage_gateway.types.time.deserialize_aws_json_1_1(
+        out["expires_at"] = capo_storage_gateway.types.time._deserialize_aws_json_1_1(
             data["ExpiresAt"]
         )
     if data.get("ImportedAt") is not None:
         import capo_storage_gateway.types.time
 
-        out["imported_at"] = capo_storage_gateway.types.time.deserialize_aws_json_1_1(
+        out["imported_at"] = capo_storage_gateway.types.time._deserialize_aws_json_1_1(
             data["ImportedAt"]
         )
     return out

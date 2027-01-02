@@ -334,7 +334,7 @@ class AppSyncClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AppSyncClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -406,7 +406,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateApi")
         )
         input_: capo_appsync.types.associate_api_request.AssociateApiRequest = {
@@ -465,7 +465,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateMergedGraphqlApi")
         )
         input_: capo_appsync.types.associate_merged_graphql_api_request.AssociateMergedGraphqlApiRequest = {
@@ -528,7 +528,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateSourceGraphqlApi")
         )
         input_: capo_appsync.types.associate_source_graphql_api_request.AssociateSourceGraphqlApiRequest = {
@@ -587,7 +587,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApi")
         )
         input_: capo_appsync.types.create_api_request.CreateApiRequest = {
@@ -659,7 +659,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApiCache")
         )
         input_: capo_appsync.types.create_api_cache_request.CreateApiCacheRequest = {
@@ -723,7 +723,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApiKey")
         )
         input_: capo_appsync.types.create_api_key_request.CreateApiKeyRequest = {
@@ -793,7 +793,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChannelNamespace")
         )
         input_: capo_appsync.types.create_channel_namespace_request.CreateChannelNamespaceRequest = {
@@ -893,7 +893,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSource")
         )
         input_: capo_appsync.types.create_data_source_request.CreateDataSourceRequest = {
@@ -967,7 +967,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomainName")
         )
         input_: capo_appsync.types.create_domain_name_request.CreateDomainNameRequest = {
@@ -1045,7 +1045,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFunction")
         )
         input_: capo_appsync.types.create_function_request.CreateFunctionRequest = {
@@ -1167,7 +1167,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGraphqlApi")
         )
         input_: capo_appsync.types.create_graphql_api_request.CreateGraphqlApiRequest = {
@@ -1288,7 +1288,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResolver")
         )
         input_: capo_appsync.types.create_resolver_request.CreateResolverRequest = {
@@ -1365,7 +1365,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateType")
         )
         input_: capo_appsync.types.create_type_request.CreateTypeRequest = {
@@ -1417,7 +1417,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApi")
         )
         input_: capo_appsync.types.delete_api_request.DeleteApiRequest = {
@@ -1466,7 +1466,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApiCache")
         )
         input_: capo_appsync.types.delete_api_cache_request.DeleteApiCacheRequest = {
@@ -1516,7 +1516,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApiKey")
         )
         input_: capo_appsync.types.delete_api_key_request.DeleteApiKeyRequest = {
@@ -1569,7 +1569,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannelNamespace")
         )
         input_: capo_appsync.types.delete_channel_namespace_request.DeleteChannelNamespaceRequest = {
@@ -1621,7 +1621,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSource")
         )
         input_: capo_appsync.types.delete_data_source_request.DeleteDataSourceRequest = {
@@ -1671,7 +1671,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainName")
         )
         input_: capo_appsync.types.delete_domain_name_request.DeleteDomainNameRequest = {
@@ -1722,7 +1722,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFunction")
         )
         input_: capo_appsync.types.delete_function_request.DeleteFunctionRequest = {
@@ -1773,7 +1773,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGraphqlApi")
         )
         input_: capo_appsync.types.delete_graphql_api_request.DeleteGraphqlApiRequest = {
@@ -1826,7 +1826,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResolver")
         )
         input_: capo_appsync.types.delete_resolver_request.DeleteResolverRequest = {
@@ -1879,7 +1879,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteType")
         )
         input_: capo_appsync.types.delete_type_request.DeleteTypeRequest = {
@@ -1929,7 +1929,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateApi")
         )
         input_: capo_appsync.types.disassociate_api_request.DisassociateApiRequest = {
@@ -1980,7 +1980,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateMergedGraphqlApi")
         )
         input_: capo_appsync.types.disassociate_merged_graphql_api_request.DisassociateMergedGraphqlApiRequest = {
@@ -2032,7 +2032,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateSourceGraphqlApi")
         )
         input_: capo_appsync.types.disassociate_source_graphql_api_request.DisassociateSourceGraphqlApiRequest = {
@@ -2086,7 +2086,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EvaluateCode")
         )
         input_: capo_appsync.types.evaluate_code_request.EvaluateCodeRequest = {
@@ -2139,7 +2139,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EvaluateMappingTemplate")
         )
         input_: capo_appsync.types.evaluate_mapping_template_request.EvaluateMappingTemplateRequest = {
@@ -2189,7 +2189,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FlushApiCache")
         )
         input_: capo_appsync.types.flush_api_cache_request.FlushApiCacheRequest = {
@@ -2236,7 +2236,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApi")
         )
         input_: capo_appsync.types.get_api_request.GetApiRequest = {"api_id": api_id}
@@ -2282,7 +2282,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApiAssociation")
         )
         input_: capo_appsync.types.get_api_association_request.GetApiAssociationRequest = {
@@ -2331,7 +2331,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApiCache")
         )
         input_: capo_appsync.types.get_api_cache_request.GetApiCacheRequest = {
@@ -2384,7 +2384,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChannelNamespace")
         )
         input_: capo_appsync.types.get_channel_namespace_request.GetChannelNamespaceRequest = {
@@ -2436,7 +2436,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSource")
         )
         input_: capo_appsync.types.get_data_source_request.GetDataSourceRequest = {
@@ -2492,7 +2492,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSourceIntrospection")
         )
         input_: capo_appsync.types.get_data_source_introspection_request.GetDataSourceIntrospectionRequest = {
@@ -2546,7 +2546,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainName")
         )
         input_: capo_appsync.types.get_domain_name_request.GetDomainNameRequest = {
@@ -2595,7 +2595,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFunction")
         )
         input_: capo_appsync.types.get_function_request.GetFunctionRequest = {
@@ -2645,7 +2645,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGraphqlApi")
         )
         input_: capo_appsync.types.get_graphql_api_request.GetGraphqlApiRequest = {
@@ -2694,7 +2694,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGraphqlApiEnvironmentVariables")
         )
         input_: capo_appsync.types.get_graphql_api_environment_variables_request.GetGraphqlApiEnvironmentVariablesRequest = {
@@ -2748,7 +2748,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntrospectionSchema")
         )
         input_: capo_appsync.types.get_introspection_schema_request.GetIntrospectionSchemaRequest = {
@@ -2802,7 +2802,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResolver")
         )
         input_: capo_appsync.types.get_resolver_request.GetResolverRequest = {
@@ -2852,7 +2852,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSchemaCreationStatus")
         )
         input_: capo_appsync.types.get_schema_creation_status_request.GetSchemaCreationStatusRequest = {
@@ -2902,7 +2902,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSourceApiAssociation")
         )
         input_: capo_appsync.types.get_source_api_association_request.GetSourceApiAssociationRequest = {
@@ -2954,7 +2954,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetType")
         )
         input_: capo_appsync.types.get_type_request.GetTypeRequest = {
@@ -3010,7 +3010,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApiKeys")
         )
         input_: capo_appsync.types.list_api_keys_request.ListApiKeysRequest = {
@@ -3091,7 +3091,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApis")
         )
         input_: capo_appsync.types.list_apis_request.ListApisRequest = {}
@@ -3171,7 +3171,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannelNamespaces")
         )
         input_: capo_appsync.types.list_channel_namespaces_request.ListChannelNamespacesRequest = {
@@ -3255,7 +3255,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSources")
         )
         input_: capo_appsync.types.list_data_sources_request.ListDataSourcesRequest = {
@@ -3336,7 +3336,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainNames")
         )
         input_: capo_appsync.types.list_domain_names_request.ListDomainNamesRequest = {}
@@ -3416,7 +3416,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFunctions")
         )
         input_: capo_appsync.types.list_functions_request.ListFunctionsRequest = {
@@ -3503,7 +3503,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGraphqlApis")
         )
         input_: capo_appsync.types.list_graphql_apis_request.ListGraphqlApisRequest = {}
@@ -3595,7 +3595,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResolvers")
         )
         input_: capo_appsync.types.list_resolvers_request.ListResolversRequest = {
@@ -3684,7 +3684,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResolversByFunction")
         )
         input_: capo_appsync.types.list_resolvers_by_function_request.ListResolversByFunctionRequest = {
@@ -3771,7 +3771,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourceApiAssociations")
         )
         input_: capo_appsync.types.list_source_api_associations_request.ListSourceApiAssociationsRequest = {
@@ -3853,7 +3853,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_appsync.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3910,7 +3910,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTypes")
         )
         input_: capo_appsync.types.list_types_request.ListTypesRequest = {
@@ -4002,7 +4002,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTypesByAssociation")
         )
         input_: capo_appsync.types.list_types_by_association_request.ListTypesByAssociationRequest = {
@@ -4090,7 +4090,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutGraphqlApiEnvironmentVariables")
         )
         input_: capo_appsync.types.put_graphql_api_environment_variables_request.PutGraphqlApiEnvironmentVariablesRequest = {
@@ -4141,7 +4141,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDataSourceIntrospection")
         )
         input_: capo_appsync.types.start_data_source_introspection_request.StartDataSourceIntrospectionRequest = {}
@@ -4194,7 +4194,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSchemaCreation")
         )
         input_: capo_appsync.types.start_schema_creation_request.StartSchemaCreationRequest = {
@@ -4246,7 +4246,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSchemaMerge")
         )
         input_: capo_appsync.types.start_schema_merge_request.StartSchemaMergeRequest = {
@@ -4299,7 +4299,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_appsync.types.tag_resource_request.TagResourceRequest = {
@@ -4352,7 +4352,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_appsync.types.untag_resource_request.UntagResourceRequest = {
@@ -4409,7 +4409,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApi")
         )
         input_: capo_appsync.types.update_api_request.UpdateApiRequest = {
@@ -4472,7 +4472,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApiCache")
         )
         input_: capo_appsync.types.update_api_cache_request.UpdateApiCacheRequest = {
@@ -4533,7 +4533,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApiKey")
         )
         input_: capo_appsync.types.update_api_key_request.UpdateApiKeyRequest = {
@@ -4602,7 +4602,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChannelNamespace")
         )
         input_: capo_appsync.types.update_channel_namespace_request.UpdateChannelNamespaceRequest = {
@@ -4700,7 +4700,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataSource")
         )
         input_: capo_appsync.types.update_data_source_request.UpdateDataSourceRequest = {
@@ -4773,7 +4773,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomainName")
         )
         input_: capo_appsync.types.update_domain_name_request.UpdateDomainNameRequest = {
@@ -4850,7 +4850,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFunction")
         )
         input_: capo_appsync.types.update_function_request.UpdateFunctionRequest = {
@@ -4965,7 +4965,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGraphqlApi")
         )
         input_: capo_appsync.types.update_graphql_api_request.UpdateGraphqlApiRequest = {
@@ -5081,7 +5081,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResolver")
         )
         input_: capo_appsync.types.update_resolver_request.UpdateResolverRequest = {
@@ -5162,7 +5162,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSourceApiAssociation")
         )
         input_: capo_appsync.types.update_source_api_association_request.UpdateSourceApiAssociationRequest = {
@@ -5222,7 +5222,7 @@ class AppSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateType")
         )
         input_: capo_appsync.types.update_type_request.UpdateTypeRequest = {

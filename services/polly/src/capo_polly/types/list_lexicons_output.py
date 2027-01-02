@@ -19,12 +19,12 @@ class ListLexiconsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLexiconsOutput:
+def _deserialize_json(data: dict) -> ListLexiconsOutput:
     out: ListLexiconsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Lexicons") is not None:
         import capo_polly.types.lexicon_description_list
 
-        out["lexicons"] = capo_polly.types.lexicon_description_list.deserialize_json(
+        out["lexicons"] = capo_polly.types.lexicon_description_list._deserialize_json(
             data["Lexicons"]
         )
     if data.get("NextToken") is not None:

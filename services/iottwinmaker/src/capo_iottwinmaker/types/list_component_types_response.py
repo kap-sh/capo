@@ -25,7 +25,7 @@ class ListComponentTypesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListComponentTypesResponse:
+def _deserialize_json(data: dict) -> ListComponentTypesResponse:
     out: ListComponentTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:
         out["workspace_id"] = data["workspaceId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ListComponentTypesResponse:
         import capo_iottwinmaker.types.component_type_summaries
 
         out["component_type_summaries"] = (
-            capo_iottwinmaker.types.component_type_summaries.deserialize_json(
+            capo_iottwinmaker.types.component_type_summaries._deserialize_json(
                 data["componentTypeSummaries"]
             )
         )

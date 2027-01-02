@@ -51,11 +51,11 @@ class ReverseGeocodeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReverseGeocodeRequest) -> dict:
+def _serialize_json(value: ReverseGeocodeRequest) -> dict:
     out: dict = {}
     import capo_geo_places.types.position
 
-    out["QueryPosition"] = capo_geo_places.types.position.serialize_json(
+    out["QueryPosition"] = capo_geo_places.types.position._serialize_json(
         value["query_position"]
     )
     if "query_radius" in value:
@@ -65,14 +65,14 @@ def serialize_json(value: ReverseGeocodeRequest) -> dict:
     if "filter" in value:
         import capo_geo_places.types.reverse_geocode_filter
 
-        out["Filter"] = capo_geo_places.types.reverse_geocode_filter.serialize_json(
+        out["Filter"] = capo_geo_places.types.reverse_geocode_filter._serialize_json(
             value["filter"]
         )
     if "additional_features" in value:
         import capo_geo_places.types.reverse_geocode_additional_feature_list
 
         out["AdditionalFeatures"] = (
-            capo_geo_places.types.reverse_geocode_additional_feature_list.serialize_json(
+            capo_geo_places.types.reverse_geocode_additional_feature_list._serialize_json(
                 value["additional_features"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: ReverseGeocodeRequest) -> dict:
         import capo_geo_places.types.reverse_geocode_intended_use
 
         out["IntendedUse"] = (
-            capo_geo_places.types.reverse_geocode_intended_use.serialize_json(
+            capo_geo_places.types.reverse_geocode_intended_use._serialize_json(
                 value["intended_use"]
             )
         )
@@ -102,14 +102,14 @@ def serialize_json(value: ReverseGeocodeRequest) -> dict:
         import capo_geo_places.types.reverse_geocode_address_names_mode
 
         out["AddressNamesMode"] = (
-            capo_geo_places.types.reverse_geocode_address_names_mode.serialize_json(
+            capo_geo_places.types.reverse_geocode_address_names_mode._serialize_json(
                 value["address_names_mode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ReverseGeocodeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ReverseGeocodeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_position" in value:
         out["query_position"] = "*** Sensitive Data Redacted ***"

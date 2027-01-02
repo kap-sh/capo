@@ -60,7 +60,7 @@ class JobFlowDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobFlowDetail:
+def _deserialize_aws_json_1_1(data: dict) -> JobFlowDetail:
     out: JobFlowDetail = {}  # type: ignore[typeddict-item]
     if data.get("JobFlowId") is not None:
         out["job_flow_id"] = data["JobFlowId"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobFlowDetail:
         import capo_emr.types.job_flow_execution_status_detail
 
         out["execution_status_detail"] = (
-            capo_emr.types.job_flow_execution_status_detail.deserialize_aws_json_1_1(
+            capo_emr.types.job_flow_execution_status_detail._deserialize_aws_json_1_1(
                 data["ExecutionStatusDetail"]
             )
         )
@@ -84,21 +84,21 @@ def deserialize_aws_json_1_1(data: dict) -> JobFlowDetail:
         import capo_emr.types.job_flow_instances_detail
 
         out["instances"] = (
-            capo_emr.types.job_flow_instances_detail.deserialize_aws_json_1_1(
+            capo_emr.types.job_flow_instances_detail._deserialize_aws_json_1_1(
                 data["Instances"]
             )
         )
     if data.get("Steps") is not None:
         import capo_emr.types.step_detail_list
 
-        out["steps"] = capo_emr.types.step_detail_list.deserialize_aws_json_1_1(
+        out["steps"] = capo_emr.types.step_detail_list._deserialize_aws_json_1_1(
             data["Steps"]
         )
     if data.get("BootstrapActions") is not None:
         import capo_emr.types.bootstrap_action_detail_list
 
         out["bootstrap_actions"] = (
-            capo_emr.types.bootstrap_action_detail_list.deserialize_aws_json_1_1(
+            capo_emr.types.bootstrap_action_detail_list._deserialize_aws_json_1_1(
                 data["BootstrapActions"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobFlowDetail:
         import capo_emr.types.supported_products_list
 
         out["supported_products"] = (
-            capo_emr.types.supported_products_list.deserialize_aws_json_1_1(
+            capo_emr.types.supported_products_list._deserialize_aws_json_1_1(
                 data["SupportedProducts"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobFlowDetail:
         import capo_emr.types.scale_down_behavior
 
         out["scale_down_behavior"] = (
-            capo_emr.types.scale_down_behavior.deserialize_aws_json_1_1(
+            capo_emr.types.scale_down_behavior._deserialize_aws_json_1_1(
                 data["ScaleDownBehavior"]
             )
         )

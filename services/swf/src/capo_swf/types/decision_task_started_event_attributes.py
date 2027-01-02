@@ -17,7 +17,7 @@ class DecisionTaskStartedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DecisionTaskStartedEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> DecisionTaskStartedEventAttributes:
     out: DecisionTaskStartedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("identity") is not None:
         out["identity"] = data["identity"]

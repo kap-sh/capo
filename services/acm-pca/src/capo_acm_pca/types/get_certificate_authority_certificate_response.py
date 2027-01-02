@@ -19,7 +19,7 @@ class GetCertificateAuthorityCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCertificateAuthorityCertificateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCertificateAuthorityCertificateResponse:
     out: GetCertificateAuthorityCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
         out["certificate"] = data["Certificate"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCertificateAuthorityCertificateRe
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetCertificateAuthorityCertificateResponse:
+def _deserialize_cbor(data: dict) -> GetCertificateAuthorityCertificateResponse:
     out: GetCertificateAuthorityCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
         out["certificate"] = data["Certificate"]

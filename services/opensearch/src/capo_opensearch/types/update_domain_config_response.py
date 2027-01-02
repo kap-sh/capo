@@ -24,12 +24,12 @@ class UpdateDomainConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDomainConfigResponse:
+def _deserialize_json(data: dict) -> UpdateDomainConfigResponse:
     out: UpdateDomainConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainConfig") is not None:
         import capo_opensearch.types.domain_config
 
-        out["domain_config"] = capo_opensearch.types.domain_config.deserialize_json(
+        out["domain_config"] = capo_opensearch.types.domain_config._deserialize_json(
             data["DomainConfig"]
         )
     else:
@@ -37,14 +37,16 @@ def deserialize_json(data: dict) -> UpdateDomainConfigResponse:
     if data.get("DryRunResults") is not None:
         import capo_opensearch.types.dry_run_results
 
-        out["dry_run_results"] = capo_opensearch.types.dry_run_results.deserialize_json(
-            data["DryRunResults"]
+        out["dry_run_results"] = (
+            capo_opensearch.types.dry_run_results._deserialize_json(
+                data["DryRunResults"]
+            )
         )
     if data.get("DryRunProgressStatus") is not None:
         import capo_opensearch.types.dry_run_progress_status
 
         out["dry_run_progress_status"] = (
-            capo_opensearch.types.dry_run_progress_status.deserialize_json(
+            capo_opensearch.types.dry_run_progress_status._deserialize_json(
                 data["DryRunProgressStatus"]
             )
         )

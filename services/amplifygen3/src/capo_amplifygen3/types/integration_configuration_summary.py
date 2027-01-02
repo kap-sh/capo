@@ -34,7 +34,7 @@ class IntegrationConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegrationConfigurationSummary:
+def _deserialize_json(data: dict) -> IntegrationConfigurationSummary:
     out: IntegrationConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationName") is not None:
         out["integration_name"] = data["IntegrationName"]
@@ -52,14 +52,14 @@ def deserialize_json(data: dict) -> IntegrationConfigurationSummary:
         import capo_amplifygen3.types.resource_configuration
 
         out["resource_configuration"] = (
-            capo_amplifygen3.types.resource_configuration.deserialize_json(
+            capo_amplifygen3.types.resource_configuration._deserialize_json(
                 data["ResourceConfiguration"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -69,14 +69,14 @@ def deserialize_json(data: dict) -> IntegrationConfigurationSummary:
     if data.get("UpdatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("EnvironmentVariables") is not None:
         import capo_amplifygen3.types.integration_environment_variable_list
 
         out["environment_variables"] = (
-            capo_amplifygen3.types.integration_environment_variable_list.deserialize_json(
+            capo_amplifygen3.types.integration_environment_variable_list._deserialize_json(
                 data["EnvironmentVariables"]
             )
         )
@@ -85,13 +85,13 @@ def deserialize_json(data: dict) -> IntegrationConfigurationSummary:
     return out
 
 
-def redact_sensitive(value: IntegrationConfigurationSummary) -> dict[str, Any]:
+def _redact_sensitive(value: IntegrationConfigurationSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         import capo_amplifygen3.types.integration_environment_variable_list
 
         out["environment_variables"] = (
-            capo_amplifygen3.types.integration_environment_variable_list.redact_sensitive(
+            capo_amplifygen3.types.integration_environment_variable_list._redact_sensitive(
                 value["environment_variables"]
             )
         )

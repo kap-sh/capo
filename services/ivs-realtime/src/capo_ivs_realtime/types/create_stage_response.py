@@ -19,30 +19,30 @@ class CreateStageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateStageResponse:
+def _deserialize_json(data: dict) -> CreateStageResponse:
     out: CreateStageResponse = {}  # type: ignore[typeddict-item]
     if data.get("stage") is not None:
         import capo_ivs_realtime.types.stage
 
-        out["stage"] = capo_ivs_realtime.types.stage.deserialize_json(data["stage"])
+        out["stage"] = capo_ivs_realtime.types.stage._deserialize_json(data["stage"])
     if data.get("participantTokens") is not None:
         import capo_ivs_realtime.types.participant_token_list
 
         out["participant_tokens"] = (
-            capo_ivs_realtime.types.participant_token_list.deserialize_json(
+            capo_ivs_realtime.types.participant_token_list._deserialize_json(
                 data["participantTokens"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateStageResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateStageResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "participant_tokens" in value:
         import capo_ivs_realtime.types.participant_token_list
 
         out["participant_tokens"] = (
-            capo_ivs_realtime.types.participant_token_list.redact_sensitive(
+            capo_ivs_realtime.types.participant_token_list._redact_sensitive(
                 value["participant_tokens"]
             )
         )

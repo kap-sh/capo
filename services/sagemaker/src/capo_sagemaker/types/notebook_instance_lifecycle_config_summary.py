@@ -29,7 +29,7 @@ class NotebookInstanceLifecycleConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceLifecycleConfigSummary:
+def _deserialize_aws_json_1_1(data: dict) -> NotebookInstanceLifecycleConfigSummary:
     out: NotebookInstanceLifecycleConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("NotebookInstanceLifecycleConfigName") is not None:
         out["notebook_instance_lifecycle_config_name"] = data[
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceLifecycleConfigSumma
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookInstanceLifecycleConfigSumma
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

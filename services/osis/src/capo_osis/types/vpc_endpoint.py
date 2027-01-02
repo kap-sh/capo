@@ -19,7 +19,7 @@ class VpcEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcEndpoint:
+def _deserialize_json(data: dict) -> VpcEndpoint:
     out: VpcEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointId") is not None:
         out["vpc_endpoint_id"] = data["VpcEndpointId"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> VpcEndpoint:
     if data.get("VpcOptions") is not None:
         import capo_osis.types.vpc_options
 
-        out["vpc_options"] = capo_osis.types.vpc_options.deserialize_json(
+        out["vpc_options"] = capo_osis.types.vpc_options._deserialize_json(
             data["VpcOptions"]
         )
     return out

@@ -13,5 +13,5 @@ FetchCriterionCondition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FetchCriterionCondition:
+def _deserialize_json(data: str) -> FetchCriterionCondition:
     return cast(FetchCriterionCondition, data)

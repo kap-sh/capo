@@ -19,7 +19,7 @@ CollectionConfig: TypeAlias = CollectionConfigVectorConfigMember | UnknownUnionM
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CollectionConfig) -> dict:
+def _serialize_aws_json_1_1(value: CollectionConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CollectionConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: CollectionConfig) -> dict:
         import capo_sagemaker.types.vector_config
 
         return {
-            "VectorConfig": capo_sagemaker.types.vector_config.serialize_aws_json_1_1(
+            "VectorConfig": capo_sagemaker.types.vector_config._serialize_aws_json_1_1(
                 value["VectorConfig"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: CollectionConfig) -> dict:
         raise SerializationError("CollectionConfig: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> CollectionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CollectionConfig:
     if data.get("VectorConfig") is not None:
         import capo_sagemaker.types.vector_config
 
         return {
-            "VectorConfig": capo_sagemaker.types.vector_config.deserialize_aws_json_1_1(
+            "VectorConfig": capo_sagemaker.types.vector_config._deserialize_aws_json_1_1(
                 data["VectorConfig"]
             )
         }

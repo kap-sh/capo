@@ -33,20 +33,20 @@ class PublishLayerVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishLayerVersionRequest) -> dict:
+def _serialize_json(value: PublishLayerVersionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     import capo_lambda.types.layer_version_content_input
 
-    out["Content"] = capo_lambda.types.layer_version_content_input.serialize_json(
+    out["Content"] = capo_lambda.types.layer_version_content_input._serialize_json(
         value["content"]
     )
     if "compatible_architectures" in value:
         import capo_lambda.types.compatible_architectures
 
         out["CompatibleArchitectures"] = (
-            capo_lambda.types.compatible_architectures.serialize_json(
+            capo_lambda.types.compatible_architectures._serialize_json(
                 value["compatible_architectures"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: PublishLayerVersionRequest) -> dict:
         import capo_lambda.types.compatible_runtimes
 
         out["CompatibleRuntimes"] = (
-            capo_lambda.types.compatible_runtimes.serialize_json(
+            capo_lambda.types.compatible_runtimes._serialize_json(
                 value["compatible_runtimes"]
             )
         )
@@ -63,12 +63,14 @@ def serialize_json(value: PublishLayerVersionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PublishLayerVersionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PublishLayerVersionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_lambda.types.layer_version_content_input
 
-        out["content"] = capo_lambda.types.layer_version_content_input.redact_sensitive(
-            value["content"]
+        out["content"] = (
+            capo_lambda.types.layer_version_content_input._redact_sensitive(
+                value["content"]
+            )
         )
     return out

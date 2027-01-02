@@ -34,12 +34,12 @@ class GetResourceConfigHistoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourceConfigHistoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetResourceConfigHistoryRequest) -> dict:
     out: dict = {}
     import capo_config_service.types.resource_type
 
     out["resourceType"] = (
-        capo_config_service.types.resource_type.serialize_aws_json_1_1(
+        capo_config_service.types.resource_type._serialize_aws_json_1_1(
             value["resource_type"]
         )
     )
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: GetResourceConfigHistoryRequest) -> dict:
     if "later_time" in value:
         import capo_config_service.types.later_time
 
-        out["laterTime"] = capo_config_service.types.later_time.serialize_aws_json_1_1(
+        out["laterTime"] = capo_config_service.types.later_time._serialize_aws_json_1_1(
             value["later_time"]
         )
     if "earlier_time" in value:
         import capo_config_service.types.earlier_time
 
         out["earlierTime"] = (
-            capo_config_service.types.earlier_time.serialize_aws_json_1_1(
+            capo_config_service.types.earlier_time._serialize_aws_json_1_1(
                 value["earlier_time"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: GetResourceConfigHistoryRequest) -> dict:
         import capo_config_service.types.chronological_order
 
         out["chronologicalOrder"] = (
-            capo_config_service.types.chronological_order.serialize_aws_json_1_1(
+            capo_config_service.types.chronological_order._serialize_aws_json_1_1(
                 value["chronological_order"]
             )
         )

@@ -27,7 +27,7 @@ class UpdateDetectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDetectorRequest) -> dict:
+def _serialize_json(value: UpdateDetectorRequest) -> dict:
     out: dict = {}
     out["messageId"] = value["message_id"]
     out["detectorModelName"] = value["detector_model_name"]
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateDetectorRequest) -> dict:
         out["keyValue"] = value["key_value"]
     import capo_iot_events_data.types.detector_state_definition
 
-    out["state"] = capo_iot_events_data.types.detector_state_definition.serialize_json(
+    out["state"] = capo_iot_events_data.types.detector_state_definition._serialize_json(
         value["state"]
     )
     return out

@@ -44,13 +44,13 @@ class GetComplianceSummaryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetComplianceSummaryInput) -> dict:
+def _serialize_aws_json_1_1(value: GetComplianceSummaryInput) -> dict:
     out: dict = {}
     if "target_id_filters" in value:
         import capo_resource_groups_tagging_api.types.target_id_filter_list
 
         out["TargetIdFilters"] = (
-            capo_resource_groups_tagging_api.types.target_id_filter_list.serialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.target_id_filter_list._serialize_aws_json_1_1(
                 value["target_id_filters"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: GetComplianceSummaryInput) -> dict:
         import capo_resource_groups_tagging_api.types.region_filter_list
 
         out["RegionFilters"] = (
-            capo_resource_groups_tagging_api.types.region_filter_list.serialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.region_filter_list._serialize_aws_json_1_1(
                 value["region_filters"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: GetComplianceSummaryInput) -> dict:
         import capo_resource_groups_tagging_api.types.resource_type_filter_list
 
         out["ResourceTypeFilters"] = (
-            capo_resource_groups_tagging_api.types.resource_type_filter_list.serialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.resource_type_filter_list._serialize_aws_json_1_1(
                 value["resource_type_filters"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: GetComplianceSummaryInput) -> dict:
         import capo_resource_groups_tagging_api.types.tag_key_filter_list
 
         out["TagKeyFilters"] = (
-            capo_resource_groups_tagging_api.types.tag_key_filter_list.serialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.tag_key_filter_list._serialize_aws_json_1_1(
                 value["tag_key_filters"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: GetComplianceSummaryInput) -> dict:
         import capo_resource_groups_tagging_api.types.group_by
 
         out["GroupBy"] = (
-            capo_resource_groups_tagging_api.types.group_by.serialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.group_by._serialize_aws_json_1_1(
                 value["group_by"]
             )
         )
@@ -94,13 +94,13 @@ def serialize_aws_json_1_1(value: GetComplianceSummaryInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetComplianceSummaryInput) -> dict:
+def _serialize_cbor(value: GetComplianceSummaryInput) -> dict:
     out: dict = {}
     if "target_id_filters" in value:
         import capo_resource_groups_tagging_api.types.target_id_filter_list
 
         out["TargetIdFilters"] = (
-            capo_resource_groups_tagging_api.types.target_id_filter_list.serialize_cbor(
+            capo_resource_groups_tagging_api.types.target_id_filter_list._serialize_cbor(
                 value["target_id_filters"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_cbor(value: GetComplianceSummaryInput) -> dict:
         import capo_resource_groups_tagging_api.types.region_filter_list
 
         out["RegionFilters"] = (
-            capo_resource_groups_tagging_api.types.region_filter_list.serialize_cbor(
+            capo_resource_groups_tagging_api.types.region_filter_list._serialize_cbor(
                 value["region_filters"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_cbor(value: GetComplianceSummaryInput) -> dict:
         import capo_resource_groups_tagging_api.types.resource_type_filter_list
 
         out["ResourceTypeFilters"] = (
-            capo_resource_groups_tagging_api.types.resource_type_filter_list.serialize_cbor(
+            capo_resource_groups_tagging_api.types.resource_type_filter_list._serialize_cbor(
                 value["resource_type_filters"]
             )
         )
@@ -124,15 +124,17 @@ def serialize_cbor(value: GetComplianceSummaryInput) -> dict:
         import capo_resource_groups_tagging_api.types.tag_key_filter_list
 
         out["TagKeyFilters"] = (
-            capo_resource_groups_tagging_api.types.tag_key_filter_list.serialize_cbor(
+            capo_resource_groups_tagging_api.types.tag_key_filter_list._serialize_cbor(
                 value["tag_key_filters"]
             )
         )
     if "group_by" in value:
         import capo_resource_groups_tagging_api.types.group_by
 
-        out["GroupBy"] = capo_resource_groups_tagging_api.types.group_by.serialize_cbor(
-            value["group_by"]
+        out["GroupBy"] = (
+            capo_resource_groups_tagging_api.types.group_by._serialize_cbor(
+                value["group_by"]
+            )
         )
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

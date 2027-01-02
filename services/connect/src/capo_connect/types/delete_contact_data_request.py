@@ -20,11 +20,11 @@ class DeleteContactDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteContactDataRequest) -> dict:
+def _serialize_json(value: DeleteContactDataRequest) -> dict:
     out: dict = {}
     import capo_connect.types.contact_fields
 
-    out["ContactFields"] = capo_connect.types.contact_fields.serialize_json(
+    out["ContactFields"] = capo_connect.types.contact_fields._serialize_json(
         value["contact_fields"]
     )
     return out

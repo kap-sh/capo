@@ -25,27 +25,27 @@ class CreateSignalingChannelInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSignalingChannelInput) -> dict:
+def _serialize_json(value: CreateSignalingChannelInput) -> dict:
     out: dict = {}
     out["ChannelName"] = value["channel_name"]
     if "channel_type" in value:
         import capo_kinesis_video.types.channel_type
 
-        out["ChannelType"] = capo_kinesis_video.types.channel_type.serialize_json(
+        out["ChannelType"] = capo_kinesis_video.types.channel_type._serialize_json(
             value["channel_type"]
         )
     if "single_master_configuration" in value:
         import capo_kinesis_video.types.single_master_configuration
 
         out["SingleMasterConfiguration"] = (
-            capo_kinesis_video.types.single_master_configuration.serialize_json(
+            capo_kinesis_video.types.single_master_configuration._serialize_json(
                 value["single_master_configuration"]
             )
         )
     if "tags" in value:
         import capo_kinesis_video.types.tag_on_create_list
 
-        out["Tags"] = capo_kinesis_video.types.tag_on_create_list.serialize_json(
+        out["Tags"] = capo_kinesis_video.types.tag_on_create_list._serialize_json(
             value["tags"]
         )
     return out

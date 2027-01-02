@@ -21,7 +21,7 @@ class StartSearchJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartSearchJobOutput:
+def _deserialize_json(data: dict) -> StartSearchJobOutput:
     out: StartSearchJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("SearchJobArn") is not None:
         out["search_job_arn"] = data["SearchJobArn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> StartSearchJobOutput:
         import capo_backupsearch.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["CreationTime"]
             )
         )

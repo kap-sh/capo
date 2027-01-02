@@ -19,38 +19,38 @@ class GeoMatchStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GeoMatchStatement) -> dict:
+def _serialize_aws_json_1_1(value: GeoMatchStatement) -> dict:
     out: dict = {}
     if "country_codes" in value:
         import capo_wafv2.types.country_codes
 
-        out["CountryCodes"] = capo_wafv2.types.country_codes.serialize_aws_json_1_1(
+        out["CountryCodes"] = capo_wafv2.types.country_codes._serialize_aws_json_1_1(
             value["country_codes"]
         )
     if "forwarded_ip_config" in value:
         import capo_wafv2.types.forwarded_ip_config
 
         out["ForwardedIPConfig"] = (
-            capo_wafv2.types.forwarded_ip_config.serialize_aws_json_1_1(
+            capo_wafv2.types.forwarded_ip_config._serialize_aws_json_1_1(
                 value["forwarded_ip_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GeoMatchStatement:
+def _deserialize_aws_json_1_1(data: dict) -> GeoMatchStatement:
     out: GeoMatchStatement = {}  # type: ignore[typeddict-item]
     if data.get("CountryCodes") is not None:
         import capo_wafv2.types.country_codes
 
-        out["country_codes"] = capo_wafv2.types.country_codes.deserialize_aws_json_1_1(
+        out["country_codes"] = capo_wafv2.types.country_codes._deserialize_aws_json_1_1(
             data["CountryCodes"]
         )
     if data.get("ForwardedIPConfig") is not None:
         import capo_wafv2.types.forwarded_ip_config
 
         out["forwarded_ip_config"] = (
-            capo_wafv2.types.forwarded_ip_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.forwarded_ip_config._deserialize_aws_json_1_1(
                 data["ForwardedIPConfig"]
             )
         )

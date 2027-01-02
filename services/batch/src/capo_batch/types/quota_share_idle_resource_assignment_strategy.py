@@ -6,9 +6,9 @@ QuotaShareIdleResourceAssignmentStrategy: TypeAlias = Literal["FIFO",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuotaShareIdleResourceAssignmentStrategy) -> str:
+def _serialize_json(value: QuotaShareIdleResourceAssignmentStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QuotaShareIdleResourceAssignmentStrategy:
+def _deserialize_json(data: str) -> QuotaShareIdleResourceAssignmentStrategy:
     return cast(QuotaShareIdleResourceAssignmentStrategy, data)

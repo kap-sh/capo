@@ -16,7 +16,7 @@ class GetEbsDefaultKmsKeyIdResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetEbsDefaultKmsKeyIdResult:
+def _deserialize_ec2_query(el: Element) -> GetEbsDefaultKmsKeyIdResult:
     out: GetEbsDefaultKmsKeyIdResult = {}  # type: ignore[typeddict-item]
     child_kms_key_id = el.find("kmsKeyId")
     if child_kms_key_id is not None:

@@ -50,10 +50,12 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.delete_objects_output.DeleteObjectsOutput:
     out: capo_s3.types.delete_objects_output.DeleteObjectsOutput = (
-        capo_s3.types.delete_objects_output.deserialize_xml(fromstring(response.read()))
+        capo_s3.types.delete_objects_output._deserialize_xml(
+            fromstring(response.read())
+        )
     )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -63,12 +65,12 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.delete_objects_output.DeleteObjectsOutput:
     out: capo_s3.types.delete_objects_output.DeleteObjectsOutput = (
-        capo_s3.types.delete_objects_output.deserialize_xml(
+        capo_s3.types.delete_objects_output._deserialize_xml(
             fromstring(await response.aread())
         )
     )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -144,7 +146,7 @@ def build_request(
     if "mfa" in input_:
         headers["x-amz-mfa"] = input_["mfa"]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "bypass_governance_retention" in input_:
@@ -155,10 +157,10 @@ def build_request(
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     payload_root = Element("_")
-    capo_s3.types.delete.serialize_xml(input_["delete"], payload_root, "Delete")
+    capo_s3.types.delete._serialize_xml(input_["delete"], payload_root, "Delete")
     body: bytes | None = tostring(payload_root[0])
     headers["content-type"] = "application/xml"
     capo_s3._checksums.set_request_checksum(

@@ -9,12 +9,12 @@ KeyValuePairList: TypeAlias = list["capo_macie2.types.key_value_pair.KeyValuePai
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> KeyValuePairList:
+def _deserialize_json(data: list) -> KeyValuePairList:
     import capo_macie2.types.key_value_pair
 
     out: KeyValuePairList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.key_value_pair.deserialize_json(item))
+        out.append(capo_macie2.types.key_value_pair._deserialize_json(item))
     return out

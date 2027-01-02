@@ -50,7 +50,7 @@ class Origin(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Origin, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Origin, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Id").text = str(value["id"])
     SubElement(el, "DomainName").text = str(value["domain_name"])
@@ -59,25 +59,25 @@ def serialize_xml(value: Origin, parent: Element, tag: str) -> None:
     if "custom_headers" in value:
         import capo_cloudfront.types.custom_headers
 
-        capo_cloudfront.types.custom_headers.serialize_xml(
+        capo_cloudfront.types.custom_headers._serialize_xml(
             value["custom_headers"], el, "CustomHeaders"
         )
     if "s3_origin_config" in value:
         import capo_cloudfront.types.s3_origin_config
 
-        capo_cloudfront.types.s3_origin_config.serialize_xml(
+        capo_cloudfront.types.s3_origin_config._serialize_xml(
             value["s3_origin_config"], el, "S3OriginConfig"
         )
     if "custom_origin_config" in value:
         import capo_cloudfront.types.custom_origin_config
 
-        capo_cloudfront.types.custom_origin_config.serialize_xml(
+        capo_cloudfront.types.custom_origin_config._serialize_xml(
             value["custom_origin_config"], el, "CustomOriginConfig"
         )
     if "vpc_origin_config" in value:
         import capo_cloudfront.types.vpc_origin_config
 
-        capo_cloudfront.types.vpc_origin_config.serialize_xml(
+        capo_cloudfront.types.vpc_origin_config._serialize_xml(
             value["vpc_origin_config"], el, "VpcOriginConfig"
         )
     if "connection_attempts" in value:
@@ -91,7 +91,7 @@ def serialize_xml(value: Origin, parent: Element, tag: str) -> None:
     if "origin_shield" in value:
         import capo_cloudfront.types.origin_shield
 
-        capo_cloudfront.types.origin_shield.serialize_xml(
+        capo_cloudfront.types.origin_shield._serialize_xml(
             value["origin_shield"], el, "OriginShield"
         )
     if "origin_access_control_id" in value:
@@ -100,7 +100,7 @@ def serialize_xml(value: Origin, parent: Element, tag: str) -> None:
         )
 
 
-def deserialize_xml(el: Element) -> Origin:
+def _deserialize_xml(el: Element) -> Origin:
     out: Origin = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -119,7 +119,7 @@ def deserialize_xml(el: Element) -> Origin:
     if child_custom_headers is not None:
         import capo_cloudfront.types.custom_headers
 
-        out["custom_headers"] = capo_cloudfront.types.custom_headers.deserialize_xml(
+        out["custom_headers"] = capo_cloudfront.types.custom_headers._deserialize_xml(
             child_custom_headers
         )
     child_s3_origin_config = el.find("S3OriginConfig")
@@ -127,7 +127,7 @@ def deserialize_xml(el: Element) -> Origin:
         import capo_cloudfront.types.s3_origin_config
 
         out["s3_origin_config"] = (
-            capo_cloudfront.types.s3_origin_config.deserialize_xml(
+            capo_cloudfront.types.s3_origin_config._deserialize_xml(
                 child_s3_origin_config
             )
         )
@@ -136,7 +136,7 @@ def deserialize_xml(el: Element) -> Origin:
         import capo_cloudfront.types.custom_origin_config
 
         out["custom_origin_config"] = (
-            capo_cloudfront.types.custom_origin_config.deserialize_xml(
+            capo_cloudfront.types.custom_origin_config._deserialize_xml(
                 child_custom_origin_config
             )
         )
@@ -145,7 +145,7 @@ def deserialize_xml(el: Element) -> Origin:
         import capo_cloudfront.types.vpc_origin_config
 
         out["vpc_origin_config"] = (
-            capo_cloudfront.types.vpc_origin_config.deserialize_xml(
+            capo_cloudfront.types.vpc_origin_config._deserialize_xml(
                 child_vpc_origin_config
             )
         )
@@ -164,7 +164,7 @@ def deserialize_xml(el: Element) -> Origin:
     if child_origin_shield is not None:
         import capo_cloudfront.types.origin_shield
 
-        out["origin_shield"] = capo_cloudfront.types.origin_shield.deserialize_xml(
+        out["origin_shield"] = capo_cloudfront.types.origin_shield._deserialize_xml(
             child_origin_shield
         )
     child_origin_access_control_id = el.find("OriginAccessControlId")
@@ -173,12 +173,12 @@ def deserialize_xml(el: Element) -> Origin:
     return out
 
 
-def redact_sensitive(value: Origin) -> dict[str, Any]:
+def _redact_sensitive(value: Origin) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_headers" in value:
         import capo_cloudfront.types.custom_headers
 
-        out["custom_headers"] = capo_cloudfront.types.custom_headers.redact_sensitive(
+        out["custom_headers"] = capo_cloudfront.types.custom_headers._redact_sensitive(
             value["custom_headers"]
         )
     return out

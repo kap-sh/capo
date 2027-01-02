@@ -37,7 +37,7 @@ class ServiceTemplateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ServiceTemplateSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ServiceTemplateSummary:
     out: ServiceTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceTemplateSummary:
         import capo_proton.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceTemplateSummary:
         import capo_proton.types._prelude.timestamp
 
         out["last_modified_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastModifiedAt"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceTemplateSummary:
     return out
 
 
-def redact_sensitive(value: ServiceTemplateSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceTemplateSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

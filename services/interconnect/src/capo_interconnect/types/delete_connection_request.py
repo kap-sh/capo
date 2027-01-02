@@ -16,7 +16,7 @@ class DeleteConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteConnectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteConnectionRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "client_token" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: DeleteConnectionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteConnectionRequest) -> dict:
+def _serialize_cbor(value: DeleteConnectionRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "client_token" in value:

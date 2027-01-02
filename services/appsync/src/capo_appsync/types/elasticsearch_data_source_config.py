@@ -16,14 +16,14 @@ class ElasticsearchDataSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElasticsearchDataSourceConfig) -> dict:
+def _serialize_json(value: ElasticsearchDataSourceConfig) -> dict:
     out: dict = {}
     out["endpoint"] = value["endpoint"]
     out["awsRegion"] = value["aws_region"]
     return out
 
 
-def deserialize_json(data: dict) -> ElasticsearchDataSourceConfig:
+def _deserialize_json(data: dict) -> ElasticsearchDataSourceConfig:
     out: ElasticsearchDataSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]

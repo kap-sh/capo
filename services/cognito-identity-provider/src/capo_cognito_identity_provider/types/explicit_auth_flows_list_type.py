@@ -11,20 +11,20 @@ ExplicitAuthFlowsListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExplicitAuthFlowsListType) -> list:
+def _serialize_aws_json_1_1(value: ExplicitAuthFlowsListType) -> list:
     import capo_cognito_identity_provider.types.explicit_auth_flows_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_cognito_identity_provider.types.explicit_auth_flows_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.explicit_auth_flows_type._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ExplicitAuthFlowsListType:
+def _deserialize_aws_json_1_1(data: list) -> ExplicitAuthFlowsListType:
     import capo_cognito_identity_provider.types.explicit_auth_flows_type
 
     out: ExplicitAuthFlowsListType = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ExplicitAuthFlowsListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.explicit_auth_flows_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.explicit_auth_flows_type._deserialize_aws_json_1_1(
                 item
             )
         )

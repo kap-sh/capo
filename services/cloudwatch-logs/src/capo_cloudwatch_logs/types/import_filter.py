@@ -16,7 +16,7 @@ class ImportFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportFilter) -> dict:
+def _serialize_aws_json_1_1(value: ImportFilter) -> dict:
     out: dict = {}
     if "start_event_time" in value:
         out["startEventTime"] = value["start_event_time"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: ImportFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImportFilter:
+def _deserialize_aws_json_1_1(data: dict) -> ImportFilter:
     out: ImportFilter = {}  # type: ignore[typeddict-item]
     if data.get("startEventTime") is not None:
         out["start_event_time"] = data["startEventTime"]

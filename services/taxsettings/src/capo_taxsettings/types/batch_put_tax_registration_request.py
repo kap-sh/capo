@@ -19,24 +19,24 @@ class BatchPutTaxRegistrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutTaxRegistrationRequest) -> dict:
+def _serialize_json(value: BatchPutTaxRegistrationRequest) -> dict:
     out: dict = {}
     import capo_taxsettings.types.account_ids
 
-    out["accountIds"] = capo_taxsettings.types.account_ids.serialize_json(
+    out["accountIds"] = capo_taxsettings.types.account_ids._serialize_json(
         value["account_ids"]
     )
     import capo_taxsettings.types.tax_registration_entry
 
     out["taxRegistrationEntry"] = (
-        capo_taxsettings.types.tax_registration_entry.serialize_json(
+        capo_taxsettings.types.tax_registration_entry._serialize_json(
             value["tax_registration_entry"]
         )
     )
     return out
 
 
-def redact_sensitive(value: BatchPutTaxRegistrationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchPutTaxRegistrationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tax_registration_entry" in value:
         out["tax_registration_entry"] = "*** Sensitive Data Redacted ***"

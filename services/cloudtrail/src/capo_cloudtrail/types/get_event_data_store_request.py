@@ -14,7 +14,7 @@ class GetEventDataStoreRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEventDataStoreRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetEventDataStoreRequest) -> dict:
     out: dict = {}
     out["EventDataStore"] = value["event_data_store"]
     return out

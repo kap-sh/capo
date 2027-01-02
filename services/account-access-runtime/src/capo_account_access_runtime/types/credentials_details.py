@@ -21,12 +21,12 @@ CredentialsDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CredentialsDetails:
+def _deserialize_json(data: dict) -> CredentialsDetails:
     if data.get("programmaticAccess") is not None:
         import capo_account_access_runtime.types.programmatic_access_details
 
         return {
-            "programmaticAccess": capo_account_access_runtime.types.programmatic_access_details.deserialize_json(
+            "programmaticAccess": capo_account_access_runtime.types.programmatic_access_details._deserialize_json(
                 data["programmaticAccess"]
             )
         }

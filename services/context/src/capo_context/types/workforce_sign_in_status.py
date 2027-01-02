@@ -9,9 +9,9 @@ WorkforceSignInStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkforceSignInStatus) -> str:
+def _serialize_cbor(value: WorkforceSignInStatus) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> WorkforceSignInStatus:
+def _deserialize_cbor(data: str) -> WorkforceSignInStatus:
     return cast(WorkforceSignInStatus, data)

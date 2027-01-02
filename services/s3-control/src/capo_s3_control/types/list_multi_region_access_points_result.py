@@ -23,14 +23,14 @@ class ListMultiRegionAccessPointsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListMultiRegionAccessPointsResult:
+def _deserialize_xml(el: Element) -> ListMultiRegionAccessPointsResult:
     out: ListMultiRegionAccessPointsResult = {}  # type: ignore[typeddict-item]
     child_access_points = el.find("AccessPoints")
     if child_access_points is not None:
         import capo_s3_control.types.multi_region_access_point_report_list
 
         out["access_points"] = (
-            capo_s3_control.types.multi_region_access_point_report_list.deserialize_xml(
+            capo_s3_control.types.multi_region_access_point_report_list._deserialize_xml(
                 child_access_points
             )
         )

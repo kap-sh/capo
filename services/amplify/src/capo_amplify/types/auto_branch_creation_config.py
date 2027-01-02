@@ -55,12 +55,12 @@ class AutoBranchCreationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoBranchCreationConfig) -> dict:
+def _serialize_json(value: AutoBranchCreationConfig) -> dict:
     out: dict = {}
     if "stage" in value:
         import capo_amplify.types.stage
 
-        out["stage"] = capo_amplify.types.stage.serialize_json(value["stage"])
+        out["stage"] = capo_amplify.types.stage._serialize_json(value["stage"])
     if "framework" in value:
         out["framework"] = value["framework"]
     if "enable_auto_build" in value:
@@ -69,7 +69,7 @@ def serialize_json(value: AutoBranchCreationConfig) -> dict:
         import capo_amplify.types.environment_variables
 
         out["environmentVariables"] = (
-            capo_amplify.types.environment_variables.serialize_json(
+            capo_amplify.types.environment_variables._serialize_json(
                 value["environment_variables"]
             )
         )
@@ -88,12 +88,12 @@ def serialize_json(value: AutoBranchCreationConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutoBranchCreationConfig:
+def _deserialize_json(data: dict) -> AutoBranchCreationConfig:
     out: AutoBranchCreationConfig = {}  # type: ignore[typeddict-item]
     if data.get("stage") is not None:
         import capo_amplify.types.stage
 
-        out["stage"] = capo_amplify.types.stage.deserialize_json(data["stage"])
+        out["stage"] = capo_amplify.types.stage._deserialize_json(data["stage"])
     if data.get("framework") is not None:
         out["framework"] = data["framework"]
     if data.get("enableAutoBuild") is not None:
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> AutoBranchCreationConfig:
         import capo_amplify.types.environment_variables
 
         out["environment_variables"] = (
-            capo_amplify.types.environment_variables.deserialize_json(
+            capo_amplify.types.environment_variables._deserialize_json(
                 data["environmentVariables"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> AutoBranchCreationConfig:
     return out
 
 
-def redact_sensitive(value: AutoBranchCreationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: AutoBranchCreationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_auth_credentials" in value:
         out["basic_auth_credentials"] = "*** Sensitive Data Redacted ***"

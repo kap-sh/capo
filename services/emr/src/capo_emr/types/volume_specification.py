@@ -22,7 +22,7 @@ class VolumeSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VolumeSpecification) -> dict:
+def _serialize_aws_json_1_1(value: VolumeSpecification) -> dict:
     out: dict = {}
     if "volume_type" in value:
         out["VolumeType"] = value["volume_type"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: VolumeSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VolumeSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> VolumeSpecification:
     out: VolumeSpecification = {}  # type: ignore[typeddict-item]
     if data.get("VolumeType") is not None:
         out["volume_type"] = data["VolumeType"]

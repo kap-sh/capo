@@ -32,7 +32,7 @@ class RecordingConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecordingConfigurationSummary:
+def _deserialize_json(data: dict) -> RecordingConfigurationSummary:
     out: RecordingConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> RecordingConfigurationSummary:
         import capo_ivs.types.destination_configuration
 
         out["destination_configuration"] = (
-            capo_ivs.types.destination_configuration.deserialize_json(
+            capo_ivs.types.destination_configuration._deserialize_json(
                 data["destinationConfiguration"]
             )
         )
@@ -59,5 +59,5 @@ def deserialize_json(data: dict) -> RecordingConfigurationSummary:
     if data.get("tags") is not None:
         import capo_ivs.types.tags
 
-        out["tags"] = capo_ivs.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs.types.tags._deserialize_json(data["tags"])
     return out

@@ -11,20 +11,20 @@ AwsCertificateManagerCertificateKeyUsages: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCertificateManagerCertificateKeyUsages) -> list:
+def _serialize_json(value: AwsCertificateManagerCertificateKeyUsages) -> list:
     import capo_securityhub.types.aws_certificate_manager_certificate_key_usage
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_certificate_manager_certificate_key_usage.serialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_key_usage._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsCertificateManagerCertificateKeyUsages:
+def _deserialize_json(data: list) -> AwsCertificateManagerCertificateKeyUsages:
     import capo_securityhub.types.aws_certificate_manager_certificate_key_usage
 
     out: AwsCertificateManagerCertificateKeyUsages = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsCertificateManagerCertificateKeyUsages:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_certificate_manager_certificate_key_usage.deserialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_key_usage._deserialize_json(
                 item
             )
         )

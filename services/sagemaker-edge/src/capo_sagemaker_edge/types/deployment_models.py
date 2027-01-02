@@ -11,10 +11,10 @@ DeploymentModels: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentModels) -> list:
+def _serialize_json(value: DeploymentModels) -> list:
     import capo_sagemaker_edge.types.deployment_model
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker_edge.types.deployment_model.serialize_json(item))
+        out.append(capo_sagemaker_edge.types.deployment_model._serialize_json(item))
     return out

@@ -27,19 +27,19 @@ class CustomCodeSigning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomCodeSigning) -> dict:
+def _serialize_json(value: CustomCodeSigning) -> dict:
     out: dict = {}
     if "signature" in value:
         import capo_iot.types.code_signing_signature
 
-        out["signature"] = capo_iot.types.code_signing_signature.serialize_json(
+        out["signature"] = capo_iot.types.code_signing_signature._serialize_json(
             value["signature"]
         )
     if "certificate_chain" in value:
         import capo_iot.types.code_signing_certificate_chain
 
         out["certificateChain"] = (
-            capo_iot.types.code_signing_certificate_chain.serialize_json(
+            capo_iot.types.code_signing_certificate_chain._serialize_json(
                 value["certificate_chain"]
             )
         )
@@ -50,19 +50,19 @@ def serialize_json(value: CustomCodeSigning) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomCodeSigning:
+def _deserialize_json(data: dict) -> CustomCodeSigning:
     out: CustomCodeSigning = {}  # type: ignore[typeddict-item]
     if data.get("signature") is not None:
         import capo_iot.types.code_signing_signature
 
-        out["signature"] = capo_iot.types.code_signing_signature.deserialize_json(
+        out["signature"] = capo_iot.types.code_signing_signature._deserialize_json(
             data["signature"]
         )
     if data.get("certificateChain") is not None:
         import capo_iot.types.code_signing_certificate_chain
 
         out["certificate_chain"] = (
-            capo_iot.types.code_signing_certificate_chain.deserialize_json(
+            capo_iot.types.code_signing_certificate_chain._deserialize_json(
                 data["certificateChain"]
             )
         )

@@ -25,19 +25,19 @@ class CreateOutboundCrossClusterSearchConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOutboundCrossClusterSearchConnectionRequest) -> dict:
+def _serialize_json(value: CreateOutboundCrossClusterSearchConnectionRequest) -> dict:
     out: dict = {}
     import capo_elasticsearch_service.types.domain_information
 
     out["SourceDomainInfo"] = (
-        capo_elasticsearch_service.types.domain_information.serialize_json(
+        capo_elasticsearch_service.types.domain_information._serialize_json(
             value["source_domain_info"]
         )
     )
     import capo_elasticsearch_service.types.domain_information
 
     out["DestinationDomainInfo"] = (
-        capo_elasticsearch_service.types.domain_information.serialize_json(
+        capo_elasticsearch_service.types.domain_information._serialize_json(
             value["destination_domain_info"]
         )
     )

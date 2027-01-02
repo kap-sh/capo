@@ -16,22 +16,22 @@ class DataDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataDestination) -> dict:
+def _serialize_aws_json_1_1(value: DataDestination) -> dict:
     out: dict = {}
     import capo_forecast.types.s3_config
 
-    out["S3Config"] = capo_forecast.types.s3_config.serialize_aws_json_1_1(
+    out["S3Config"] = capo_forecast.types.s3_config._serialize_aws_json_1_1(
         value["s3_config"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataDestination:
+def _deserialize_aws_json_1_1(data: dict) -> DataDestination:
     out: DataDestination = {}  # type: ignore[typeddict-item]
     if data.get("S3Config") is not None:
         import capo_forecast.types.s3_config
 
-        out["s3_config"] = capo_forecast.types.s3_config.deserialize_aws_json_1_1(
+        out["s3_config"] = capo_forecast.types.s3_config._deserialize_aws_json_1_1(
             data["S3Config"]
         )
     else:

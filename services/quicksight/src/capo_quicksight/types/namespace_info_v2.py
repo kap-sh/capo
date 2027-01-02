@@ -37,7 +37,7 @@ class NamespaceInfoV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NamespaceInfoV2:
+def _deserialize_json(data: dict) -> NamespaceInfoV2:
     out: NamespaceInfoV2 = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -49,21 +49,23 @@ def deserialize_json(data: dict) -> NamespaceInfoV2:
         import capo_quicksight.types.namespace_status
 
         out["creation_status"] = (
-            capo_quicksight.types.namespace_status.deserialize_json(
+            capo_quicksight.types.namespace_status._deserialize_json(
                 data["CreationStatus"]
             )
         )
     if data.get("IdentityStore") is not None:
         import capo_quicksight.types.identity_store
 
-        out["identity_store"] = capo_quicksight.types.identity_store.deserialize_json(
+        out["identity_store"] = capo_quicksight.types.identity_store._deserialize_json(
             data["IdentityStore"]
         )
     if data.get("NamespaceError") is not None:
         import capo_quicksight.types.namespace_error
 
-        out["namespace_error"] = capo_quicksight.types.namespace_error.deserialize_json(
-            data["NamespaceError"]
+        out["namespace_error"] = (
+            capo_quicksight.types.namespace_error._deserialize_json(
+                data["NamespaceError"]
+            )
         )
     if data.get("IamIdentityCenterApplicationArn") is not None:
         out["iam_identity_center_application_arn"] = data[

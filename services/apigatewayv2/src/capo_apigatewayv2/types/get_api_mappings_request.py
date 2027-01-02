@@ -18,6 +18,6 @@ class GetApiMappingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetApiMappingsRequest) -> dict:
+def _serialize_json(value: GetApiMappingsRequest) -> dict:
     out: dict = {}
     return out

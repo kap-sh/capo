@@ -16,13 +16,13 @@ class RouteServerBgpStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RouteServerBgpStatus:
+def _deserialize_ec2_query(el: Element) -> RouteServerBgpStatus:
     out: RouteServerBgpStatus = {}  # type: ignore[typeddict-item]
     child_status = el.find("status")
     if child_status is not None:
         import capo_ec2.types.route_server_bgp_state
 
-        out["status"] = capo_ec2.types.route_server_bgp_state.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.route_server_bgp_state._deserialize_ec2_query(
             child_status
         )
     return out

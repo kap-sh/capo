@@ -11,5 +11,5 @@ ContextFilterValueList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContextFilterValueList) -> list:
+def _serialize_cbor(value: ContextFilterValueList) -> list:
     return list(value)

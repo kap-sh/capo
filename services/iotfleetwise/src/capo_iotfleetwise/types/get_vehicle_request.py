@@ -14,7 +14,7 @@ class GetVehicleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetVehicleRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetVehicleRequest) -> dict:
     out: dict = {}
     out["vehicleName"] = value["vehicle_name"]
     return out

@@ -34,7 +34,7 @@ class EmailMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailMessage) -> dict:
+def _serialize_json(value: EmailMessage) -> dict:
     out: dict = {}
     if "body" in value:
         out["Body"] = value["body"]
@@ -45,26 +45,26 @@ def serialize_json(value: EmailMessage) -> dict:
     if "raw_email" in value:
         import capo_pinpoint.types.raw_email
 
-        out["RawEmail"] = capo_pinpoint.types.raw_email.serialize_json(
+        out["RawEmail"] = capo_pinpoint.types.raw_email._serialize_json(
             value["raw_email"]
         )
     if "reply_to_addresses" in value:
         import capo_pinpoint.types.list_of__string
 
-        out["ReplyToAddresses"] = capo_pinpoint.types.list_of__string.serialize_json(
+        out["ReplyToAddresses"] = capo_pinpoint.types.list_of__string._serialize_json(
             value["reply_to_addresses"]
         )
     if "simple_email" in value:
         import capo_pinpoint.types.simple_email
 
-        out["SimpleEmail"] = capo_pinpoint.types.simple_email.serialize_json(
+        out["SimpleEmail"] = capo_pinpoint.types.simple_email._serialize_json(
             value["simple_email"]
         )
     if "substitutions" in value:
         import capo_pinpoint.types.map_of_list_of__string
 
         out["Substitutions"] = (
-            capo_pinpoint.types.map_of_list_of__string.serialize_json(
+            capo_pinpoint.types.map_of_list_of__string._serialize_json(
                 value["substitutions"]
             )
         )

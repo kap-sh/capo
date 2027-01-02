@@ -14,10 +14,10 @@ ICD10CMAttributeType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ICD10CMAttributeType:
+def _deserialize_aws_json_1_1(data: str) -> ICD10CMAttributeType:
     return cast(ICD10CMAttributeType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ICD10CMAttributeType:
+def _deserialize_cbor(data: str) -> ICD10CMAttributeType:
     return cast(ICD10CMAttributeType, data)

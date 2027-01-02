@@ -25,14 +25,14 @@ class DescribeUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeUserRequest) -> dict:
+def _serialize_json(value: DescribeUserRequest) -> dict:
     out: dict = {}
     out["SAMAccountName"] = value["sam_account_name"]
     if "other_attributes" in value:
         import capo_directory_service_data.types.ldap_display_name_list
 
         out["OtherAttributes"] = (
-            capo_directory_service_data.types.ldap_display_name_list.serialize_json(
+            capo_directory_service_data.types.ldap_display_name_list._serialize_json(
                 value["other_attributes"]
             )
         )

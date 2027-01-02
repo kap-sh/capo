@@ -31,7 +31,7 @@ class GetAccessPointForObjectLambdaResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetAccessPointForObjectLambdaResult:
+def _deserialize_xml(el: Element) -> GetAccessPointForObjectLambdaResult:
     out: GetAccessPointForObjectLambdaResult = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -41,7 +41,7 @@ def deserialize_xml(el: Element) -> GetAccessPointForObjectLambdaResult:
         import capo_s3_control.types.public_access_block_configuration
 
         out["public_access_block_configuration"] = (
-            capo_s3_control.types.public_access_block_configuration.deserialize_xml(
+            capo_s3_control.types.public_access_block_configuration._deserialize_xml(
                 child_public_access_block_configuration
             )
         )
@@ -49,7 +49,7 @@ def deserialize_xml(el: Element) -> GetAccessPointForObjectLambdaResult:
     if child_creation_date is not None:
         import capo_s3_control.types.creation_date
 
-        out["creation_date"] = capo_s3_control.types.creation_date.deserialize_xml(
+        out["creation_date"] = capo_s3_control.types.creation_date._deserialize_xml(
             child_creation_date
         )
     child_alias = el.find("Alias")
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> GetAccessPointForObjectLambdaResult:
         import capo_s3_control.types.object_lambda_access_point_alias
 
         out["alias"] = (
-            capo_s3_control.types.object_lambda_access_point_alias.deserialize_xml(
+            capo_s3_control.types.object_lambda_access_point_alias._deserialize_xml(
                 child_alias
             )
         )

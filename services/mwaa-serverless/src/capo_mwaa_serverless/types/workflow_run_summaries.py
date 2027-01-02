@@ -11,7 +11,7 @@ WorkflowRunSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> WorkflowRunSummaries:
+def _deserialize_aws_json_1_0(data: list) -> WorkflowRunSummaries:
     import capo_mwaa_serverless.types.workflow_run_summary
 
     out: WorkflowRunSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> WorkflowRunSummaries:
         if item is None:
             continue
         out.append(
-            capo_mwaa_serverless.types.workflow_run_summary.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.workflow_run_summary._deserialize_aws_json_1_0(
                 item
             )
         )

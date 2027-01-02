@@ -22,21 +22,21 @@ class AssetListingItemAdditionalAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetListingItemAdditionalAttributes:
+def _deserialize_json(data: dict) -> AssetListingItemAdditionalAttributes:
     out: AssetListingItemAdditionalAttributes = {}  # type: ignore[typeddict-item]
     if data.get("forms") is not None:
         out["forms"] = data["forms"]
     if data.get("matchRationale") is not None:
         import capo_datazone.types.match_rationale
 
-        out["match_rationale"] = capo_datazone.types.match_rationale.deserialize_json(
+        out["match_rationale"] = capo_datazone.types.match_rationale._deserialize_json(
             data["matchRationale"]
         )
     if data.get("latestTimeSeriesDataPointForms") is not None:
         import capo_datazone.types.time_series_data_point_summary_form_output_list
 
         out["latest_time_series_data_point_forms"] = (
-            capo_datazone.types.time_series_data_point_summary_form_output_list.deserialize_json(
+            capo_datazone.types.time_series_data_point_summary_form_output_list._deserialize_json(
                 data["latestTimeSeriesDataPointForms"]
             )
         )

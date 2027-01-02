@@ -23,11 +23,11 @@ class UpdateFormRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFormRequest) -> dict:
+def _serialize_json(value: UpdateFormRequest) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.update_form_data
 
-    out["updatedForm"] = capo_amplifyuibuilder.types.update_form_data.serialize_json(
+    out["updatedForm"] = capo_amplifyuibuilder.types.update_form_data._serialize_json(
         value["updated_form"]
     )
     return out

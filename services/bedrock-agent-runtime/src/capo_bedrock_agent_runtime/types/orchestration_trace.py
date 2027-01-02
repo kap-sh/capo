@@ -48,12 +48,12 @@ OrchestrationTrace: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrchestrationTrace:
+def _deserialize_json(data: dict) -> OrchestrationTrace:
     if data.get("rationale") is not None:
         import capo_bedrock_agent_runtime.types.rationale
 
         return {
-            "rationale": capo_bedrock_agent_runtime.types.rationale.deserialize_json(
+            "rationale": capo_bedrock_agent_runtime.types.rationale._deserialize_json(
                 data["rationale"]
             )
         }
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> OrchestrationTrace:
         import capo_bedrock_agent_runtime.types.invocation_input
 
         return {
-            "invocationInput": capo_bedrock_agent_runtime.types.invocation_input.deserialize_json(
+            "invocationInput": capo_bedrock_agent_runtime.types.invocation_input._deserialize_json(
                 data["invocationInput"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> OrchestrationTrace:
         import capo_bedrock_agent_runtime.types.observation
 
         return {
-            "observation": capo_bedrock_agent_runtime.types.observation.deserialize_json(
+            "observation": capo_bedrock_agent_runtime.types.observation._deserialize_json(
                 data["observation"]
             )
         }
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> OrchestrationTrace:
         import capo_bedrock_agent_runtime.types.model_invocation_input
 
         return {
-            "modelInvocationInput": capo_bedrock_agent_runtime.types.model_invocation_input.deserialize_json(
+            "modelInvocationInput": capo_bedrock_agent_runtime.types.model_invocation_input._deserialize_json(
                 data["modelInvocationInput"]
             )
         }
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> OrchestrationTrace:
         import capo_bedrock_agent_runtime.types.orchestration_model_invocation_output
 
         return {
-            "modelInvocationOutput": capo_bedrock_agent_runtime.types.orchestration_model_invocation_output.deserialize_json(
+            "modelInvocationOutput": capo_bedrock_agent_runtime.types.orchestration_model_invocation_output._deserialize_json(
                 data["modelInvocationOutput"]
             )
         }

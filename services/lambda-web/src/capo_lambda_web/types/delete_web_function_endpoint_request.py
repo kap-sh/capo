@@ -17,6 +17,6 @@ class DeleteWebFunctionEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWebFunctionEndpointRequest) -> dict:
+def _serialize_json(value: DeleteWebFunctionEndpointRequest) -> dict:
     out: dict = {}
     return out

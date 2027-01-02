@@ -14,14 +14,14 @@ class DescribeVpcEndpointAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeVpcEndpointAssociationRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeVpcEndpointAssociationRequest) -> dict:
     out: dict = {}
     out["VpcEndpointAssociationArn"] = value["vpc_endpoint_association_arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeVpcEndpointAssociationRequest) -> dict:
+def _serialize_cbor(value: DescribeVpcEndpointAssociationRequest) -> dict:
     out: dict = {}
     out["VpcEndpointAssociationArn"] = value["vpc_endpoint_association_arn"]
     return out

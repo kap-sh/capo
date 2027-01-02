@@ -11,7 +11,7 @@ OfferTargetingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OfferTargetingList:
+def _deserialize_json(data: list) -> OfferTargetingList:
     import capo_marketplace_catalog.types.offer_targeting_string
 
     out: OfferTargetingList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> OfferTargetingList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_catalog.types.offer_targeting_string.deserialize_json(item)
+            capo_marketplace_catalog.types.offer_targeting_string._deserialize_json(
+                item
+            )
         )
     return out

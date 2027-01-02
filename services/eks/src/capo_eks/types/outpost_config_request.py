@@ -29,11 +29,11 @@ class OutpostConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutpostConfigRequest) -> dict:
+def _serialize_json(value: OutpostConfigRequest) -> dict:
     out: dict = {}
     import capo_eks.types.string_list
 
-    out["outpostArns"] = capo_eks.types.string_list.serialize_json(
+    out["outpostArns"] = capo_eks.types.string_list._serialize_json(
         value["outpost_arns"]
     )
     out["controlPlaneInstanceType"] = value["control_plane_instance_type"]
@@ -41,7 +41,7 @@ def serialize_json(value: OutpostConfigRequest) -> dict:
         import capo_eks.types.control_plane_placement_request
 
         out["controlPlanePlacement"] = (
-            capo_eks.types.control_plane_placement_request.serialize_json(
+            capo_eks.types.control_plane_placement_request._serialize_json(
                 value["control_plane_placement"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: OutpostConfigRequest) -> dict:
     if "etcd_placement" in value:
         import capo_eks.types.etcd_placement_request
 
-        out["etcdPlacement"] = capo_eks.types.etcd_placement_request.serialize_json(
+        out["etcdPlacement"] = capo_eks.types.etcd_placement_request._serialize_json(
             value["etcd_placement"]
         )
     return out

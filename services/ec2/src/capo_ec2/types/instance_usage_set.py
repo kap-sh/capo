@@ -11,19 +11,19 @@ InstanceUsageSet: TypeAlias = list["capo_ec2.types.instance_usage.InstanceUsage"
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceUsageSet:
+def _deserialize_ec2_query(el: Element) -> InstanceUsageSet:
     import capo_ec2.types.instance_usage
 
     out: InstanceUsageSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.instance_usage.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_usage._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceUsageSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceUsageSet:
     import capo_ec2.types.instance_usage
 
     out: InstanceUsageSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.instance_usage.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_usage._deserialize_ec2_query(child))
     return out

@@ -11,13 +11,13 @@ BatchStartViewerSessionRevocationViewerSessionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchStartViewerSessionRevocationViewerSessionList) -> list:
+def _serialize_json(value: BatchStartViewerSessionRevocationViewerSessionList) -> list:
     import capo_ivs.types.batch_start_viewer_session_revocation_viewer_session
 
     out: list = []
     for item in value:
         out.append(
-            capo_ivs.types.batch_start_viewer_session_revocation_viewer_session.serialize_json(
+            capo_ivs.types.batch_start_viewer_session_revocation_viewer_session._serialize_json(
                 item
             )
         )

@@ -20,12 +20,12 @@ class PartnerInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PartnerInfo:
+def _deserialize_aws_json_1_1(data: dict) -> PartnerInfo:
     out: PartnerInfo = {}  # type: ignore[typeddict-item]
     if data.get("enrolledAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["enrolled_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["enrolled_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["enrolledAt"]
         )
     else:
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> PartnerInfo:
     if data.get("tierName") is not None:
         import capo_lightsail.types.tier_name
 
-        out["tier_name"] = capo_lightsail.types.tier_name.deserialize_aws_json_1_1(
+        out["tier_name"] = capo_lightsail.types.tier_name._deserialize_aws_json_1_1(
             data["tierName"]
         )
     if data.get("status") is not None:
         import capo_lightsail.types.partner_status
 
-        out["status"] = capo_lightsail.types.partner_status.deserialize_aws_json_1_1(
+        out["status"] = capo_lightsail.types.partner_status._deserialize_aws_json_1_1(
             data["status"]
         )
     else:

@@ -40,15 +40,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidSchedule":
-            raise capo_redshift.errors.invalid_schedule_fault.InvalidScheduleFault.from_query(
+            raise capo_redshift.errors.invalid_schedule_fault.InvalidScheduleFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotScheduleNotFound":
-            raise capo_redshift.errors.snapshot_schedule_not_found_fault.SnapshotScheduleNotFoundFault.from_query(
+            raise capo_redshift.errors.snapshot_schedule_not_found_fault.SnapshotScheduleNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotScheduleUpdateInProgress":
-            raise capo_redshift.errors.snapshot_schedule_update_in_progress_fault.SnapshotScheduleUpdateInProgressFault.from_query(
+            raise capo_redshift.errors.snapshot_schedule_update_in_progress_fault.SnapshotScheduleUpdateInProgressFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ModifySnapshotScheduleResult")
     out: capo_redshift.types.snapshot_schedule.SnapshotSchedule = (
-        capo_redshift.types.snapshot_schedule.deserialize_query(
+        capo_redshift.types.snapshot_schedule._deserialize_query(
             result if result is not None else root
         )
     )
@@ -74,7 +74,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ModifySnapshotScheduleResult")
     out: capo_redshift.types.snapshot_schedule.SnapshotSchedule = (
-        capo_redshift.types.snapshot_schedule.deserialize_query(
+        capo_redshift.types.snapshot_schedule._deserialize_query(
             result if result is not None else root
         )
     )
@@ -127,7 +127,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifySnapshotSchedule"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.modify_snapshot_schedule_message.serialize_query(
+    capo_redshift.types.modify_snapshot_schedule_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

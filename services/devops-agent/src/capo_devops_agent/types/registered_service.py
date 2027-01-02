@@ -44,7 +44,7 @@ class RegisteredService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisteredService:
+def _deserialize_json(data: dict) -> RegisteredService:
     out: RegisteredService = {}  # type: ignore[typeddict-item]
     if data.get("serviceId") is not None:
         out["service_id"] = data["serviceId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> RegisteredService:
     if data.get("serviceType") is not None:
         import capo_devops_agent.types.service
 
-        out["service_type"] = capo_devops_agent.types.service.deserialize_json(
+        out["service_type"] = capo_devops_agent.types.service._deserialize_json(
             data["serviceType"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> RegisteredService:
         import capo_devops_agent.types.document_list
 
         out["accessible_resources"] = (
-            capo_devops_agent.types.document_list.deserialize_json(
+            capo_devops_agent.types.document_list._deserialize_json(
                 data["accessibleResources"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> RegisteredService:
         import capo_devops_agent.types.additional_service_details
 
         out["additional_service_details"] = (
-            capo_devops_agent.types.additional_service_details.deserialize_json(
+            capo_devops_agent.types.additional_service_details._deserialize_json(
                 data["additionalServiceDetails"]
             )
         )
@@ -97,13 +97,13 @@ def deserialize_json(data: dict) -> RegisteredService:
     return out
 
 
-def redact_sensitive(value: RegisteredService) -> dict[str, Any]:
+def _redact_sensitive(value: RegisteredService) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "additional_service_details" in value:
         import capo_devops_agent.types.additional_service_details
 
         out["additional_service_details"] = (
-            capo_devops_agent.types.additional_service_details.redact_sensitive(
+            capo_devops_agent.types.additional_service_details._redact_sensitive(
                 value["additional_service_details"]
             )
         )

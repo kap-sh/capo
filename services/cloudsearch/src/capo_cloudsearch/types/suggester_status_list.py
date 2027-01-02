@@ -13,19 +13,19 @@ SuggesterStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SuggesterStatusList:
+def _deserialize_query(el: Element) -> SuggesterStatusList:
     import capo_cloudsearch.types.suggester_status
 
     out: SuggesterStatusList = []
     for child in el.findall("member"):
-        out.append(capo_cloudsearch.types.suggester_status.deserialize_query(child))
+        out.append(capo_cloudsearch.types.suggester_status._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SuggesterStatusList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SuggesterStatusList:
     import capo_cloudsearch.types.suggester_status
 
     out: SuggesterStatusList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudsearch.types.suggester_status.deserialize_query(child))
+        out.append(capo_cloudsearch.types.suggester_status._deserialize_query(child))
     return out

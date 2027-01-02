@@ -14,6 +14,6 @@ class DescribeScheduledAuditRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeScheduledAuditRequest) -> dict:
+def _serialize_json(value: DescribeScheduledAuditRequest) -> dict:
     out: dict = {}
     return out

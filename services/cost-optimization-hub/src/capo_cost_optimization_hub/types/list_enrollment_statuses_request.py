@@ -21,7 +21,7 @@ class ListEnrollmentStatusesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEnrollmentStatusesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListEnrollmentStatusesRequest) -> dict:
     out: dict = {}
     if "include_organization_info" in value:
         out["includeOrganizationInfo"] = value["include_organization_info"]

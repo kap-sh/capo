@@ -17,6 +17,6 @@ class DescribeSpacePermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSpacePermissionsRequest) -> dict:
+def _serialize_json(value: DescribeSpacePermissionsRequest) -> dict:
     out: dict = {}
     return out

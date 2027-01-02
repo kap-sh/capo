@@ -19,7 +19,7 @@ class ListByteMatchSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListByteMatchSetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListByteMatchSetsResponse:
     out: ListByteMatchSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListByteMatchSetsResponse:
         import capo_waf.types.byte_match_set_summaries
 
         out["byte_match_sets"] = (
-            capo_waf.types.byte_match_set_summaries.deserialize_aws_json_1_1(
+            capo_waf.types.byte_match_set_summaries._deserialize_aws_json_1_1(
                 data["ByteMatchSets"]
             )
         )

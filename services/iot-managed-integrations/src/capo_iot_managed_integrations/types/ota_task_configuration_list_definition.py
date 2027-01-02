@@ -11,7 +11,7 @@ OtaTaskConfigurationListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OtaTaskConfigurationListDefinition:
+def _deserialize_json(data: list) -> OtaTaskConfigurationListDefinition:
     import capo_iot_managed_integrations.types.ota_task_configuration_summary
 
     out: OtaTaskConfigurationListDefinition = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> OtaTaskConfigurationListDefinition:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.ota_task_configuration_summary.deserialize_json(
+            capo_iot_managed_integrations.types.ota_task_configuration_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: OtaTaskConfigurationListDefinition) -> list[Any]:
+def _redact_sensitive(value: OtaTaskConfigurationListDefinition) -> list[Any]:
     import capo_iot_managed_integrations.types.ota_task_configuration_summary
 
     return [
-        capo_iot_managed_integrations.types.ota_task_configuration_summary.redact_sensitive(
+        capo_iot_managed_integrations.types.ota_task_configuration_summary._redact_sensitive(
             item
         )
         for item in value

@@ -74,7 +74,7 @@ class GetQueueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetQueueResponse:
+def _deserialize_json(data: dict) -> GetQueueResponse:
     out: GetQueueResponse = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:
         out["farm_id"] = data["farmId"]
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> GetQueueResponse:
     if data.get("status") is not None:
         import capo_deadline.types.queue_status
 
-        out["status"] = capo_deadline.types.queue_status.deserialize_json(
+        out["status"] = capo_deadline.types.queue_status._deserialize_json(
             data["status"]
         )
     else:
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> GetQueueResponse:
         import capo_deadline.types.default_queue_budget_action
 
         out["default_budget_action"] = (
-            capo_deadline.types.default_queue_budget_action.deserialize_json(
+            capo_deadline.types.default_queue_budget_action._deserialize_json(
                 data["defaultBudgetAction"]
             )
         )
@@ -117,14 +117,14 @@ def deserialize_json(data: dict) -> GetQueueResponse:
         import capo_deadline.types.queue_blocked_reason
 
         out["blocked_reason"] = (
-            capo_deadline.types.queue_blocked_reason.deserialize_json(
+            capo_deadline.types.queue_blocked_reason._deserialize_json(
                 data["blockedReason"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_deadline.types.created_at
 
-        out["created_at"] = capo_deadline.types.created_at.deserialize_json(
+        out["created_at"] = capo_deadline.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> GetQueueResponse:
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> GetQueueResponse:
         import capo_deadline.types.job_attachment_settings
 
         out["job_attachment_settings"] = (
-            capo_deadline.types.job_attachment_settings.deserialize_json(
+            capo_deadline.types.job_attachment_settings._deserialize_json(
                 data["jobAttachmentSettings"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> GetQueueResponse:
         import capo_deadline.types.required_file_system_location_names
 
         out["required_file_system_location_names"] = (
-            capo_deadline.types.required_file_system_location_names.deserialize_json(
+            capo_deadline.types.required_file_system_location_names._deserialize_json(
                 data["requiredFileSystemLocationNames"]
             )
         )
@@ -167,28 +167,28 @@ def deserialize_json(data: dict) -> GetQueueResponse:
         import capo_deadline.types.allowed_storage_profile_ids
 
         out["allowed_storage_profile_ids"] = (
-            capo_deadline.types.allowed_storage_profile_ids.deserialize_json(
+            capo_deadline.types.allowed_storage_profile_ids._deserialize_json(
                 data["allowedStorageProfileIds"]
             )
         )
     if data.get("jobRunAsUser") is not None:
         import capo_deadline.types.job_run_as_user
 
-        out["job_run_as_user"] = capo_deadline.types.job_run_as_user.deserialize_json(
+        out["job_run_as_user"] = capo_deadline.types.job_run_as_user._deserialize_json(
             data["jobRunAsUser"]
         )
     if data.get("schedulingConfiguration") is not None:
         import capo_deadline.types.scheduling_configuration
 
         out["scheduling_configuration"] = (
-            capo_deadline.types.scheduling_configuration.deserialize_json(
+            capo_deadline.types.scheduling_configuration._deserialize_json(
                 data["schedulingConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetQueueResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetQueueResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

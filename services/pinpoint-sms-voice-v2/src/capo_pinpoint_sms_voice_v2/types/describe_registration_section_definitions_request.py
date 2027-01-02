@@ -27,7 +27,7 @@ class DescribeRegistrationSectionDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: DescribeRegistrationSectionDefinitionsRequest,
 ) -> dict:
     out: dict = {}
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(
         import capo_pinpoint_sms_voice_v2.types.section_path_list
 
         out["SectionPaths"] = (
-            capo_pinpoint_sms_voice_v2.types.section_path_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.section_path_list._serialize_aws_json_1_0(
                 value["section_paths"]
             )
         )

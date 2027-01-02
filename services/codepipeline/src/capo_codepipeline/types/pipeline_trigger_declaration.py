@@ -19,32 +19,32 @@ class PipelineTriggerDeclaration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineTriggerDeclaration) -> dict:
+def _serialize_aws_json_1_1(value: PipelineTriggerDeclaration) -> dict:
     out: dict = {}
     import capo_codepipeline.types.pipeline_trigger_provider_type
 
     out["providerType"] = (
-        capo_codepipeline.types.pipeline_trigger_provider_type.serialize_aws_json_1_1(
+        capo_codepipeline.types.pipeline_trigger_provider_type._serialize_aws_json_1_1(
             value["provider_type"]
         )
     )
     import capo_codepipeline.types.git_configuration
 
     out["gitConfiguration"] = (
-        capo_codepipeline.types.git_configuration.serialize_aws_json_1_1(
+        capo_codepipeline.types.git_configuration._serialize_aws_json_1_1(
             value["git_configuration"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PipelineTriggerDeclaration:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineTriggerDeclaration:
     out: PipelineTriggerDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("providerType") is not None:
         import capo_codepipeline.types.pipeline_trigger_provider_type
 
         out["provider_type"] = (
-            capo_codepipeline.types.pipeline_trigger_provider_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_trigger_provider_type._deserialize_aws_json_1_1(
                 data["providerType"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineTriggerDeclaration:
         import capo_codepipeline.types.git_configuration
 
         out["git_configuration"] = (
-            capo_codepipeline.types.git_configuration.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_configuration._deserialize_aws_json_1_1(
                 data["gitConfiguration"]
             )
         )
@@ -71,30 +71,30 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineTriggerDeclaration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PipelineTriggerDeclaration) -> dict:
+def _serialize_cbor(value: PipelineTriggerDeclaration) -> dict:
     out: dict = {}
     import capo_codepipeline.types.pipeline_trigger_provider_type
 
     out["providerType"] = (
-        capo_codepipeline.types.pipeline_trigger_provider_type.serialize_cbor(
+        capo_codepipeline.types.pipeline_trigger_provider_type._serialize_cbor(
             value["provider_type"]
         )
     )
     import capo_codepipeline.types.git_configuration
 
-    out["gitConfiguration"] = capo_codepipeline.types.git_configuration.serialize_cbor(
+    out["gitConfiguration"] = capo_codepipeline.types.git_configuration._serialize_cbor(
         value["git_configuration"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> PipelineTriggerDeclaration:
+def _deserialize_cbor(data: dict) -> PipelineTriggerDeclaration:
     out: PipelineTriggerDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("providerType") is not None:
         import capo_codepipeline.types.pipeline_trigger_provider_type
 
         out["provider_type"] = (
-            capo_codepipeline.types.pipeline_trigger_provider_type.deserialize_cbor(
+            capo_codepipeline.types.pipeline_trigger_provider_type._deserialize_cbor(
                 data["providerType"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> PipelineTriggerDeclaration:
         import capo_codepipeline.types.git_configuration
 
         out["git_configuration"] = (
-            capo_codepipeline.types.git_configuration.deserialize_cbor(
+            capo_codepipeline.types.git_configuration._deserialize_cbor(
                 data["gitConfiguration"]
             )
         )

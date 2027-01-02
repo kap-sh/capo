@@ -8,6 +8,6 @@ class DeleteAssessmentFrameworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAssessmentFrameworkResponse:
+def _deserialize_json(data: dict) -> DeleteAssessmentFrameworkResponse:
     out: DeleteAssessmentFrameworkResponse = {}  # type: ignore[typeddict-item]
     return out

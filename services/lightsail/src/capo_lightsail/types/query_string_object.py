@@ -17,7 +17,7 @@ class QueryStringObject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryStringObject) -> dict:
+def _serialize_aws_json_1_1(value: QueryStringObject) -> dict:
     out: dict = {}
     if "option" in value:
         out["option"] = value["option"]
@@ -25,14 +25,14 @@ def serialize_aws_json_1_1(value: QueryStringObject) -> dict:
         import capo_lightsail.types.string_list
 
         out["queryStringsAllowList"] = (
-            capo_lightsail.types.string_list.serialize_aws_json_1_1(
+            capo_lightsail.types.string_list._serialize_aws_json_1_1(
                 value["query_strings_allow_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueryStringObject:
+def _deserialize_aws_json_1_1(data: dict) -> QueryStringObject:
     out: QueryStringObject = {}  # type: ignore[typeddict-item]
     if data.get("option") is not None:
         out["option"] = data["option"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueryStringObject:
         import capo_lightsail.types.string_list
 
         out["query_strings_allow_list"] = (
-            capo_lightsail.types.string_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.string_list._deserialize_aws_json_1_1(
                 data["queryStringsAllowList"]
             )
         )

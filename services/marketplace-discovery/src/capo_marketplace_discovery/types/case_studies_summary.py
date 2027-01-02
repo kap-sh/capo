@@ -16,7 +16,7 @@ class CaseStudiesSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CaseStudiesSummary:
+def _deserialize_json(data: dict) -> CaseStudiesSummary:
     out: CaseStudiesSummary = {}  # type: ignore[typeddict-item]
     if data.get("caseStudyCount") is not None:
         out["case_study_count"] = data["caseStudyCount"]

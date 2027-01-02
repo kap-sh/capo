@@ -9,9 +9,9 @@ UpdateSolNetworkType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSolNetworkType) -> str:
+def _serialize_json(value: UpdateSolNetworkType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UpdateSolNetworkType:
+def _deserialize_json(data: str) -> UpdateSolNetworkType:
     return cast(UpdateSolNetworkType, data)

@@ -36,7 +36,7 @@ class GetSupplyChainPolicyExceptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSupplyChainPolicyExceptionResponse:
+def _deserialize_json(data: dict) -> GetSupplyChainPolicyExceptionResponse:
     out: GetSupplyChainPolicyExceptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetSupplyChainPolicyExceptionResponse:
         import capo_continuum.types.supply_chain_policy_exception
 
         out["exception"] = (
-            capo_continuum.types.supply_chain_policy_exception.deserialize_json(
+            capo_continuum.types.supply_chain_policy_exception._deserialize_json(
                 data["exception"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> GetSupplyChainPolicyExceptionResponse:
     if data.get("status") is not None:
         import capo_continuum.types.exception_status
 
-        out["status"] = capo_continuum.types.exception_status.deserialize_json(
+        out["status"] = capo_continuum.types.exception_status._deserialize_json(
             data["status"]
         )
     else:
@@ -93,5 +93,5 @@ def deserialize_json(data: dict) -> GetSupplyChainPolicyExceptionResponse:
     if data.get("tags") is not None:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_continuum.types.tag_map._deserialize_json(data["tags"])
     return out

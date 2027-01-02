@@ -11,7 +11,7 @@ ConflictMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConflictMetadataList:
+def _deserialize_aws_json_1_1(data: list) -> ConflictMetadataList:
     import capo_codecommit.types.conflict_metadata
 
     out: ConflictMetadataList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ConflictMetadataList:
         if item is None:
             continue
         out.append(
-            capo_codecommit.types.conflict_metadata.deserialize_aws_json_1_1(item)
+            capo_codecommit.types.conflict_metadata._deserialize_aws_json_1_1(item)
         )
     return out

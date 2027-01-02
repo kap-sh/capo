@@ -9,9 +9,9 @@ ControlFindingGenerator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlFindingGenerator) -> str:
+def _serialize_json(value: ControlFindingGenerator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ControlFindingGenerator:
+def _deserialize_json(data: str) -> ControlFindingGenerator:
     return cast(ControlFindingGenerator, data)

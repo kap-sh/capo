@@ -17,14 +17,14 @@ class ListManagedApisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedApisResponse:
+def _deserialize_json(data: dict) -> ListManagedApisResponse:
     out: ListManagedApisResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("items") is not None:
         import capo_apiportal.types.managed_api_list
 
-        out["items"] = capo_apiportal.types.managed_api_list.deserialize_json(
+        out["items"] = capo_apiportal.types.managed_api_list._deserialize_json(
             data["items"]
         )
     else:

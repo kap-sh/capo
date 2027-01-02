@@ -21,17 +21,17 @@ class SearchContactsTimeRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchContactsTimeRange) -> dict:
+def _serialize_json(value: SearchContactsTimeRange) -> dict:
     out: dict = {}
     import capo_connect.types.search_contacts_time_range_type
 
-    out["Type"] = capo_connect.types.search_contacts_time_range_type.serialize_json(
+    out["Type"] = capo_connect.types.search_contacts_time_range_type._serialize_json(
         value["type"]
     )
     import capo_connect.types.timestamp
 
-    out["StartTime"] = capo_connect.types.timestamp.serialize_json(value["start_time"])
+    out["StartTime"] = capo_connect.types.timestamp._serialize_json(value["start_time"])
     import capo_connect.types.timestamp
 
-    out["EndTime"] = capo_connect.types.timestamp.serialize_json(value["end_time"])
+    out["EndTime"] = capo_connect.types.timestamp._serialize_json(value["end_time"])
     return out

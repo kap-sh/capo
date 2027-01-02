@@ -22,7 +22,7 @@ class ListTagsForResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTagsForResourceRequest) -> dict:
+def _serialize_json(value: ListTagsForResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "next_token" in value:

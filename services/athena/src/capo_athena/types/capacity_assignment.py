@@ -16,24 +16,24 @@ class CapacityAssignment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityAssignment) -> dict:
+def _serialize_json(value: CapacityAssignment) -> dict:
     out: dict = {}
     if "work_group_names" in value:
         import capo_athena.types.work_group_names_list
 
-        out["WorkGroupNames"] = capo_athena.types.work_group_names_list.serialize_json(
+        out["WorkGroupNames"] = capo_athena.types.work_group_names_list._serialize_json(
             value["work_group_names"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CapacityAssignment:
+def _deserialize_json(data: dict) -> CapacityAssignment:
     out: CapacityAssignment = {}  # type: ignore[typeddict-item]
     if data.get("WorkGroupNames") is not None:
         import capo_athena.types.work_group_names_list
 
         out["work_group_names"] = (
-            capo_athena.types.work_group_names_list.deserialize_json(
+            capo_athena.types.work_group_names_list._deserialize_json(
                 data["WorkGroupNames"]
             )
         )

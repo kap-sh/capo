@@ -14,13 +14,13 @@ class GetDeploymentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDeploymentOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetDeploymentOutput:
     out: GetDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentInfo") is not None:
         import capo_codedeploy.types.deployment_info
 
         out["deployment_info"] = (
-            capo_codedeploy.types.deployment_info.deserialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_info._deserialize_aws_json_1_1(
                 data["deploymentInfo"]
             )
         )
@@ -28,12 +28,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetDeploymentOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetDeploymentOutput:
+def _deserialize_cbor(data: dict) -> GetDeploymentOutput:
     out: GetDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentInfo") is not None:
         import capo_codedeploy.types.deployment_info
 
-        out["deployment_info"] = capo_codedeploy.types.deployment_info.deserialize_cbor(
-            data["deploymentInfo"]
+        out["deployment_info"] = (
+            capo_codedeploy.types.deployment_info._deserialize_cbor(
+                data["deploymentInfo"]
+            )
         )
     return out

@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ApplicationDoesNotExistException":
-            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.application_does_not_exist_exception.ApplicationDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ApplicationNameRequiredException":
-            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "BatchLimitExceededException":
-            raise capo_codedeploy.errors.batch_limit_exceeded_exception.BatchLimitExceededException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.batch_limit_exceeded_exception.BatchLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidApplicationNameException":
-            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRevisionException":
-            raise capo_codedeploy.errors.invalid_revision_exception.InvalidRevisionException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_revision_exception.InvalidRevisionException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RevisionRequiredException":
-            raise capo_codedeploy.errors.revision_required_exception.RevisionRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.revision_required_exception.RevisionRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.batch_get_application_revisions_output.BatchGetApplicationRevisionsOutput:
-    out: capo_codedeploy.types.batch_get_application_revisions_output.BatchGetApplicationRevisionsOutput = capo_codedeploy.types.batch_get_application_revisions_output.deserialize_aws_json_1_1(
+    out: capo_codedeploy.types.batch_get_application_revisions_output.BatchGetApplicationRevisionsOutput = capo_codedeploy.types.batch_get_application_revisions_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -75,7 +75,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.batch_get_application_revisions_output.BatchGetApplicationRevisionsOutput:
-    out: capo_codedeploy.types.batch_get_application_revisions_output.BatchGetApplicationRevisionsOutput = capo_codedeploy.types.batch_get_application_revisions_output.deserialize_aws_json_1_1(
+    out: capo_codedeploy.types.batch_get_application_revisions_output.BatchGetApplicationRevisionsOutput = capo_codedeploy.types.batch_get_application_revisions_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -126,7 +126,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.BatchGetApplicationRevisions"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.batch_get_application_revisions_input.serialize_aws_json_1_1(
+        capo_codedeploy.types.batch_get_application_revisions_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

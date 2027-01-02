@@ -41,7 +41,7 @@ class AppImageConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AppImageConfigDetails:
+def _deserialize_aws_json_1_1(data: dict) -> AppImageConfigDetails:
     out: AppImageConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("AppImageConfigArn") is not None:
         out["app_image_config_arn"] = data["AppImageConfigArn"]
@@ -50,14 +50,14 @@ def deserialize_aws_json_1_1(data: dict) -> AppImageConfigDetails:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppImageConfigDetails:
         import capo_sagemaker.types.kernel_gateway_image_config
 
         out["kernel_gateway_image_config"] = (
-            capo_sagemaker.types.kernel_gateway_image_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.kernel_gateway_image_config._deserialize_aws_json_1_1(
                 data["KernelGatewayImageConfig"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppImageConfigDetails:
         import capo_sagemaker.types.jupyter_lab_app_image_config
 
         out["jupyter_lab_app_image_config"] = (
-            capo_sagemaker.types.jupyter_lab_app_image_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.jupyter_lab_app_image_config._deserialize_aws_json_1_1(
                 data["JupyterLabAppImageConfig"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppImageConfigDetails:
         import capo_sagemaker.types.code_editor_app_image_config
 
         out["code_editor_app_image_config"] = (
-            capo_sagemaker.types.code_editor_app_image_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.code_editor_app_image_config._deserialize_aws_json_1_1(
                 data["CodeEditorAppImageConfig"]
             )
         )

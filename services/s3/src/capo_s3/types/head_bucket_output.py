@@ -32,6 +32,6 @@ class HeadBucketOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> HeadBucketOutput:
+def _deserialize_xml(el: Element) -> HeadBucketOutput:
     out: HeadBucketOutput = {}  # type: ignore[typeddict-item]
     return out

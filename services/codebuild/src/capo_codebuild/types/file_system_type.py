@@ -6,18 +6,18 @@ FileSystemType: TypeAlias = Literal["EFS",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FileSystemType) -> str:
+def _serialize_aws_json_1_1(value: FileSystemType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FileSystemType:
+def _deserialize_aws_json_1_1(data: str) -> FileSystemType:
     return cast(FileSystemType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FileSystemType) -> str:
+def _serialize_cbor(value: FileSystemType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> FileSystemType:
+def _deserialize_cbor(data: str) -> FileSystemType:
     return cast(FileSystemType, data)

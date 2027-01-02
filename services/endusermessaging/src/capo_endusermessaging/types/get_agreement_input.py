@@ -19,6 +19,6 @@ class GetAgreementInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgreementInput) -> dict:
+def _serialize_json(value: GetAgreementInput) -> dict:
     out: dict = {}
     return out

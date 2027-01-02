@@ -7,5 +7,5 @@ ResourceDataSyncLastModifiedTime: TypeAlias = datetime.datetime
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: float) -> ResourceDataSyncLastModifiedTime:
+def _deserialize_aws_json_1_1(data: float) -> ResourceDataSyncLastModifiedTime:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

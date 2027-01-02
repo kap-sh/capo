@@ -27,7 +27,7 @@ class CreateEnvironmentActionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEnvironmentActionOutput:
+def _deserialize_json(data: dict) -> CreateEnvironmentActionOutput:
     out: CreateEnvironmentActionOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> CreateEnvironmentActionOutput:
     if data.get("parameters") is not None:
         import capo_datazone.types.action_parameters
 
-        out["parameters"] = capo_datazone.types.action_parameters.deserialize_json(
+        out["parameters"] = capo_datazone.types.action_parameters._deserialize_json(
             data["parameters"]
         )
     else:

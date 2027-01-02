@@ -39,7 +39,7 @@ class PartnerAvailabilitySearchResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchResult:
+def _deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchResult:
     out: PartnerAvailabilitySearchResult = {}  # type: ignore[typeddict-item]
     if data.get("partnerId") is not None:
         out["partner_id"] = data["partnerId"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchResult:
         import capo_interconnect.types.address
 
         out["canonical_address"] = (
-            capo_interconnect.types.address.deserialize_aws_json_1_0(
+            capo_interconnect.types.address._deserialize_aws_json_1_0(
                 data["canonicalAddress"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchResult:
         import capo_interconnect.types.bandwidth_list
 
         out["available_bandwidths"] = (
-            capo_interconnect.types.bandwidth_list.deserialize_aws_json_1_0(
+            capo_interconnect.types.bandwidth_list._deserialize_aws_json_1_0(
                 data["availableBandwidths"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchResult:
         import capo_interconnect.types.estimated_installation_time
 
         out["estimated_installation_time"] = (
-            capo_interconnect.types.estimated_installation_time.deserialize_aws_json_1_0(
+            capo_interconnect.types.estimated_installation_time._deserialize_aws_json_1_0(
                 data["estimatedInstallationTime"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchResult:
         import capo_interconnect.types.port_type_list
 
         out["port_types"] = (
-            capo_interconnect.types.port_type_list.deserialize_aws_json_1_0(
+            capo_interconnect.types.port_type_list._deserialize_aws_json_1_0(
                 data["portTypes"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartnerAvailabilitySearchResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchResult:
+def _deserialize_cbor(data: dict) -> PartnerAvailabilitySearchResult:
     out: PartnerAvailabilitySearchResult = {}  # type: ignore[typeddict-item]
     if data.get("partnerId") is not None:
         out["partner_id"] = data["partnerId"]
@@ -114,7 +114,7 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchResult:
     if data.get("canonicalAddress") is not None:
         import capo_interconnect.types.address
 
-        out["canonical_address"] = capo_interconnect.types.address.deserialize_cbor(
+        out["canonical_address"] = capo_interconnect.types.address._deserialize_cbor(
             data["canonicalAddress"]
         )
     else:
@@ -125,7 +125,7 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchResult:
         import capo_interconnect.types.bandwidth_list
 
         out["available_bandwidths"] = (
-            capo_interconnect.types.bandwidth_list.deserialize_cbor(
+            capo_interconnect.types.bandwidth_list._deserialize_cbor(
                 data["availableBandwidths"]
             )
         )
@@ -139,14 +139,14 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchResult:
         import capo_interconnect.types.estimated_installation_time
 
         out["estimated_installation_time"] = (
-            capo_interconnect.types.estimated_installation_time.deserialize_cbor(
+            capo_interconnect.types.estimated_installation_time._deserialize_cbor(
                 data["estimatedInstallationTime"]
             )
         )
     if data.get("portTypes") is not None:
         import capo_interconnect.types.port_type_list
 
-        out["port_types"] = capo_interconnect.types.port_type_list.deserialize_cbor(
+        out["port_types"] = capo_interconnect.types.port_type_list._deserialize_cbor(
             data["portTypes"]
         )
     if data.get("sla") is not None:
@@ -158,7 +158,7 @@ def deserialize_cbor(data: dict) -> PartnerAvailabilitySearchResult:
     return out
 
 
-def redact_sensitive(value: PartnerAvailabilitySearchResult) -> dict[str, Any]:
+def _redact_sensitive(value: PartnerAvailabilitySearchResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "canonical_address" in value:
         out["canonical_address"] = "*** Sensitive Data Redacted ***"

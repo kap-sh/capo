@@ -28,7 +28,7 @@ RtmpPushNamingConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpPushNamingConfiguration) -> dict:
+def _serialize_json(value: RtmpPushNamingConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RtmpPushNamingConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: RtmpPushNamingConfiguration) -> dict:
         import capo_mediaconnect.types.manual_rtmp_push_naming_configuration
 
         return {
-            "manual": capo_mediaconnect.types.manual_rtmp_push_naming_configuration.serialize_json(
+            "manual": capo_mediaconnect.types.manual_rtmp_push_naming_configuration._serialize_json(
                 value["Manual"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: RtmpPushNamingConfiguration) -> dict:
         import capo_mediaconnect.types.automatic_rtmp_push_naming_configuration
 
         return {
-            "automatic": capo_mediaconnect.types.automatic_rtmp_push_naming_configuration.serialize_json(
+            "automatic": capo_mediaconnect.types.automatic_rtmp_push_naming_configuration._serialize_json(
                 value["Automatic"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: RtmpPushNamingConfiguration) -> dict:
         raise SerializationError("RtmpPushNamingConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> RtmpPushNamingConfiguration:
+def _deserialize_json(data: dict) -> RtmpPushNamingConfiguration:
     if data.get("manual") is not None:
         import capo_mediaconnect.types.manual_rtmp_push_naming_configuration
 
         return {
-            "Manual": capo_mediaconnect.types.manual_rtmp_push_naming_configuration.deserialize_json(
+            "Manual": capo_mediaconnect.types.manual_rtmp_push_naming_configuration._deserialize_json(
                 data["manual"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> RtmpPushNamingConfiguration:
         import capo_mediaconnect.types.automatic_rtmp_push_naming_configuration
 
         return {
-            "Automatic": capo_mediaconnect.types.automatic_rtmp_push_naming_configuration.deserialize_json(
+            "Automatic": capo_mediaconnect.types.automatic_rtmp_push_naming_configuration._deserialize_json(
                 data["automatic"]
             )
         }

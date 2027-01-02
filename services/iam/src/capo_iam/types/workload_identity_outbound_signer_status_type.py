@@ -13,9 +13,9 @@ workloadIdentityOutboundSignerStatusType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> workloadIdentityOutboundSignerStatusType:
+def _from_query_text(text: str) -> workloadIdentityOutboundSignerStatusType:
     return cast(workloadIdentityOutboundSignerStatusType, text)
 
 
-def deserialize_query(el: Element) -> workloadIdentityOutboundSignerStatusType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> workloadIdentityOutboundSignerStatusType:
+    return _from_query_text(el.text or "")

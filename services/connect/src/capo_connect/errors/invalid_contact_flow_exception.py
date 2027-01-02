@@ -17,12 +17,14 @@ class InvalidContactFlowException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidContactFlowException_:
+def _deserialize_json(data: dict) -> InvalidContactFlowException_:
     out: InvalidContactFlowException_ = {}  # type: ignore[typeddict-item]
     if data.get("problems") is not None:
         import capo_connect.types.problems
 
-        out["problems"] = capo_connect.types.problems.deserialize_json(data["problems"])
+        out["problems"] = capo_connect.types.problems._deserialize_json(
+            data["problems"]
+        )
     return out
 
 
@@ -49,7 +51,7 @@ class InvalidContactFlowException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidContactFlowException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

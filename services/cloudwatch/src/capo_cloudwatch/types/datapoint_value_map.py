@@ -15,7 +15,7 @@ DatapointValueMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DatapointValueMap:
+def _deserialize_aws_json_1_0(data: dict) -> DatapointValueMap:
     out: DatapointValueMap = {}
     for key, value in data.items():
         if value is None:
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> DatapointValueMap:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DatapointValueMap:
+def _deserialize_query(el: Element) -> DatapointValueMap:
     out: DatapointValueMap = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -38,7 +38,7 @@ def deserialize_query(el: Element) -> DatapointValueMap:
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DatapointValueMap:
+def _deserialize_query_flat(parent: Element, tag: str) -> DatapointValueMap:
     out: DatapointValueMap = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")
@@ -52,7 +52,7 @@ def deserialize_query_flat(parent: Element, tag: str) -> DatapointValueMap:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DatapointValueMap:
+def _deserialize_cbor(data: dict) -> DatapointValueMap:
     out: DatapointValueMap = {}
     for key, value in data.items():
         if value is None:

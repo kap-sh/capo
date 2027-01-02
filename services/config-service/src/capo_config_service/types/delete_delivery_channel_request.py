@@ -14,7 +14,7 @@ class DeleteDeliveryChannelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDeliveryChannelRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDeliveryChannelRequest) -> dict:
     out: dict = {}
     out["DeliveryChannelName"] = value["delivery_channel_name"]
     return out

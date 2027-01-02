@@ -13,19 +13,19 @@ HsmClientCertificateList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> HsmClientCertificateList:
+def _deserialize_query(el: Element) -> HsmClientCertificateList:
     import capo_redshift.types.hsm_client_certificate
 
     out: HsmClientCertificateList = []
     for child in el.findall("HsmClientCertificate"):
-        out.append(capo_redshift.types.hsm_client_certificate.deserialize_query(child))
+        out.append(capo_redshift.types.hsm_client_certificate._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> HsmClientCertificateList:
+def _deserialize_query_flat(parent: Element, tag: str) -> HsmClientCertificateList:
     import capo_redshift.types.hsm_client_certificate
 
     out: HsmClientCertificateList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.hsm_client_certificate.deserialize_query(child))
+        out.append(capo_redshift.types.hsm_client_certificate._deserialize_query(child))
     return out

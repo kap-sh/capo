@@ -6,9 +6,9 @@ ConcatenationSinkType: TypeAlias = Literal["S3Bucket",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConcatenationSinkType) -> str:
+def _serialize_json(value: ConcatenationSinkType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConcatenationSinkType:
+def _deserialize_json(data: str) -> ConcatenationSinkType:
     return cast(ConcatenationSinkType, data)

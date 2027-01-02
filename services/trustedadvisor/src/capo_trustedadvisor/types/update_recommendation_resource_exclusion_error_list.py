@@ -11,7 +11,7 @@ UpdateRecommendationResourceExclusionErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UpdateRecommendationResourceExclusionErrorList:
+def _deserialize_json(data: list) -> UpdateRecommendationResourceExclusionErrorList:
     import capo_trustedadvisor.types.update_recommendation_resource_exclusion_error
 
     out: UpdateRecommendationResourceExclusionErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> UpdateRecommendationResourceExclusionErrorLi
         if item is None:
             continue
         out.append(
-            capo_trustedadvisor.types.update_recommendation_resource_exclusion_error.deserialize_json(
+            capo_trustedadvisor.types.update_recommendation_resource_exclusion_error._deserialize_json(
                 item
             )
         )

@@ -20,7 +20,7 @@ class ConnectionTrackingSpecificationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ConnectionTrackingSpecificationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -41,7 +41,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}UdpTimeout", str(value["udp_timeout"])))
 
 
-def deserialize_ec2_query(el: Element) -> ConnectionTrackingSpecificationRequest:
+def _deserialize_ec2_query(el: Element) -> ConnectionTrackingSpecificationRequest:
     out: ConnectionTrackingSpecificationRequest = {}  # type: ignore[typeddict-item]
     child_tcp_established_timeout = el.find("TcpEstablishedTimeout")
     if child_tcp_established_timeout is not None:

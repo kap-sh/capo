@@ -26,7 +26,7 @@ class KnowledgeBaseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBaseSummary:
+def _deserialize_json(data: dict) -> KnowledgeBaseSummary:
     out: KnowledgeBaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -41,8 +41,10 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
     if data.get("status") is not None:
         import capo_bedrock_agent.types.knowledge_base_status
 
-        out["status"] = capo_bedrock_agent.types.knowledge_base_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_bedrock_agent.types.knowledge_base_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing
@@ -53,7 +55,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

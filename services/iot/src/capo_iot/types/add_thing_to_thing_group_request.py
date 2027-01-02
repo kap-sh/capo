@@ -28,7 +28,7 @@ class AddThingToThingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddThingToThingGroupRequest) -> dict:
+def _serialize_json(value: AddThingToThingGroupRequest) -> dict:
     out: dict = {}
     if "thing_group_name" in value:
         out["thingGroupName"] = value["thing_group_name"]

@@ -14,12 +14,12 @@ class UpdateCloneConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCloneConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCloneConfiguration) -> dict:
     out: dict = {}
     if "split_action" in value:
         import capo_fsx.types.clone_split_action
 
-        out["SplitAction"] = capo_fsx.types.clone_split_action.serialize_aws_json_1_1(
+        out["SplitAction"] = capo_fsx.types.clone_split_action._serialize_aws_json_1_1(
             value["split_action"]
         )
     return out

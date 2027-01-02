@@ -21,9 +21,9 @@ SupportedRfRegion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupportedRfRegion) -> str:
+def _serialize_json(value: SupportedRfRegion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SupportedRfRegion:
+def _deserialize_json(data: str) -> SupportedRfRegion:
     return cast(SupportedRfRegion, data)

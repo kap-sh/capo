@@ -152,7 +152,7 @@ class AsyncIoTEventsDataClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncIoTEventsDataClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -223,7 +223,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchAcknowledgeAlarm")
         )
         input_: capo_iot_events_data.types.batch_acknowledge_alarm_request.BatchAcknowledgeAlarmRequest = {
@@ -272,7 +272,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteDetector")
         )
         input_: capo_iot_events_data.types.batch_delete_detector_request.BatchDeleteDetectorRequest = {
@@ -321,7 +321,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDisableAlarm")
         )
         input_: capo_iot_events_data.types.batch_disable_alarm_request.BatchDisableAlarmRequest = {
@@ -370,7 +370,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchEnableAlarm")
         )
         input_: capo_iot_events_data.types.batch_enable_alarm_request.BatchEnableAlarmRequest = {
@@ -421,7 +421,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutMessage")
         )
         input_: capo_iot_events_data.types.batch_put_message_request.BatchPutMessageRequest = {
@@ -472,7 +472,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchResetAlarm")
         )
         input_: capo_iot_events_data.types.batch_reset_alarm_request.BatchResetAlarmRequest = {
@@ -521,7 +521,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchSnoozeAlarm")
         )
         input_: capo_iot_events_data.types.batch_snooze_alarm_request.BatchSnoozeAlarmRequest = {
@@ -570,7 +570,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateDetector")
         )
         input_: capo_iot_events_data.types.batch_update_detector_request.BatchUpdateDetectorRequest = {
@@ -622,7 +622,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAlarm")
         )
         input_: capo_iot_events_data.types.describe_alarm_request.DescribeAlarmRequest = {
@@ -678,7 +678,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDetector")
         )
         input_: capo_iot_events_data.types.describe_detector_request.DescribeDetectorRequest = {
@@ -736,7 +736,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAlarms")
         )
         input_: capo_iot_events_data.types.list_alarms_request.ListAlarmsRequest = {
@@ -798,7 +798,7 @@ class AsyncIoTEventsDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDetectors")
         )
         input_: capo_iot_events_data.types.list_detectors_request.ListDetectorsRequest = {

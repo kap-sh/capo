@@ -13,20 +13,20 @@ MetricStreamStatisticsConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricStreamStatisticsConfigurations) -> list:
+def _serialize_aws_json_1_0(value: MetricStreamStatisticsConfigurations) -> list:
     import capo_cloudwatch.types.metric_stream_statistics_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch.types.metric_stream_statistics_configuration.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_statistics_configuration._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> MetricStreamStatisticsConfigurations:
+def _deserialize_aws_json_1_0(data: list) -> MetricStreamStatisticsConfigurations:
     import capo_cloudwatch.types.metric_stream_statistics_configuration
 
     out: MetricStreamStatisticsConfigurations = []
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: list) -> MetricStreamStatisticsConfigurations
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.metric_stream_statistics_configuration.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_statistics_configuration._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: list) -> MetricStreamStatisticsConfigurations
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MetricStreamStatisticsConfigurations,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -53,25 +53,25 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.metric_stream_statistics_configuration.serialize_query(
+        capo_cloudwatch.types.metric_stream_statistics_configuration._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> MetricStreamStatisticsConfigurations:
+def _deserialize_query(el: Element) -> MetricStreamStatisticsConfigurations:
     import capo_cloudwatch.types.metric_stream_statistics_configuration
 
     out: MetricStreamStatisticsConfigurations = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudwatch.types.metric_stream_statistics_configuration.deserialize_query(
+            capo_cloudwatch.types.metric_stream_statistics_configuration._deserialize_query(
                 child
             )
         )
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: MetricStreamStatisticsConfigurations,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -82,12 +82,12 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_cloudwatch.types.metric_stream_statistics_configuration.serialize_query(
+        capo_cloudwatch.types.metric_stream_statistics_configuration._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> MetricStreamStatisticsConfigurations:
     import capo_cloudwatch.types.metric_stream_statistics_configuration
@@ -95,7 +95,7 @@ def deserialize_query_flat(
     out: MetricStreamStatisticsConfigurations = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudwatch.types.metric_stream_statistics_configuration.deserialize_query(
+            capo_cloudwatch.types.metric_stream_statistics_configuration._deserialize_query(
                 child
             )
         )
@@ -103,20 +103,20 @@ def deserialize_query_flat(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricStreamStatisticsConfigurations) -> list:
+def _serialize_cbor(value: MetricStreamStatisticsConfigurations) -> list:
     import capo_cloudwatch.types.metric_stream_statistics_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch.types.metric_stream_statistics_configuration.serialize_cbor(
+            capo_cloudwatch.types.metric_stream_statistics_configuration._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> MetricStreamStatisticsConfigurations:
+def _deserialize_cbor(data: list) -> MetricStreamStatisticsConfigurations:
     import capo_cloudwatch.types.metric_stream_statistics_configuration
 
     out: MetricStreamStatisticsConfigurations = []
@@ -124,7 +124,7 @@ def deserialize_cbor(data: list) -> MetricStreamStatisticsConfigurations:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.metric_stream_statistics_configuration.deserialize_cbor(
+            capo_cloudwatch.types.metric_stream_statistics_configuration._deserialize_cbor(
                 item
             )
         )

@@ -9,9 +9,9 @@ QueryExecutionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryExecutionMode) -> str:
+def _serialize_json(value: QueryExecutionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QueryExecutionMode:
+def _deserialize_json(data: str) -> QueryExecutionMode:
     return cast(QueryExecutionMode, data)

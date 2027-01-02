@@ -16,26 +16,26 @@ class UpdateMessageTemplateMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateMessageTemplateMetadataResponse:
+def _deserialize_json(data: dict) -> UpdateMessageTemplateMetadataResponse:
     out: UpdateMessageTemplateMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("messageTemplate") is not None:
         import capo_qconnect.types.message_template_data
 
         out["message_template"] = (
-            capo_qconnect.types.message_template_data.deserialize_json(
+            capo_qconnect.types.message_template_data._deserialize_json(
                 data["messageTemplate"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateMessageTemplateMetadataResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMessageTemplateMetadataResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message_template" in value:
         import capo_qconnect.types.message_template_data
 
         out["message_template"] = (
-            capo_qconnect.types.message_template_data.redact_sensitive(
+            capo_qconnect.types.message_template_data._redact_sensitive(
                 value["message_template"]
             )
         )

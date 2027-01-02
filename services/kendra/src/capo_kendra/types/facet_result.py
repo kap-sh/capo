@@ -26,7 +26,7 @@ class FacetResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FacetResult:
+def _deserialize_aws_json_1_1(data: dict) -> FacetResult:
     out: FacetResult = {}  # type: ignore[typeddict-item]
     if data.get("DocumentAttributeKey") is not None:
         out["document_attribute_key"] = data["DocumentAttributeKey"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> FacetResult:
         import capo_kendra.types.document_attribute_value_type
 
         out["document_attribute_value_type"] = (
-            capo_kendra.types.document_attribute_value_type.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_value_type._deserialize_aws_json_1_1(
                 data["DocumentAttributeValueType"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> FacetResult:
         import capo_kendra.types.document_attribute_value_count_pair_list
 
         out["document_attribute_value_count_pairs"] = (
-            capo_kendra.types.document_attribute_value_count_pair_list.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_value_count_pair_list._deserialize_aws_json_1_1(
                 data["DocumentAttributeValueCountPairs"]
             )
         )

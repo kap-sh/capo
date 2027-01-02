@@ -63,7 +63,7 @@ class HubConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetHubConfiguration")
         )
         input_: capo_iot_managed_integrations.types.get_hub_configuration_request.GetHubConfigurationRequest = {}
@@ -111,7 +111,7 @@ class HubConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutHubConfiguration")
         )
         input_: capo_iot_managed_integrations.types.put_hub_configuration_request.PutHubConfigurationRequest = {
@@ -163,7 +163,7 @@ class AsyncHubConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetHubConfiguration")
         )
         input_: capo_iot_managed_integrations.types.get_hub_configuration_request.GetHubConfigurationRequest = {}
@@ -212,7 +212,7 @@ class AsyncHubConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutHubConfiguration")
         )
         input_: capo_iot_managed_integrations.types.put_hub_configuration_request.PutHubConfigurationRequest = {

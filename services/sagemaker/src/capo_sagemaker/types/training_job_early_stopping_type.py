@@ -9,9 +9,9 @@ TrainingJobEarlyStoppingType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingJobEarlyStoppingType) -> str:
+def _serialize_aws_json_1_1(value: TrainingJobEarlyStoppingType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TrainingJobEarlyStoppingType:
+def _deserialize_aws_json_1_1(data: str) -> TrainingJobEarlyStoppingType:
     return cast(TrainingJobEarlyStoppingType, data)

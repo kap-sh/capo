@@ -29,14 +29,14 @@ class FacetAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FacetAttribute) -> dict:
+def _serialize_json(value: FacetAttribute) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "attribute_definition" in value:
         import capo_clouddirectory.types.facet_attribute_definition
 
         out["AttributeDefinition"] = (
-            capo_clouddirectory.types.facet_attribute_definition.serialize_json(
+            capo_clouddirectory.types.facet_attribute_definition._serialize_json(
                 value["attribute_definition"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: FacetAttribute) -> dict:
         import capo_clouddirectory.types.facet_attribute_reference
 
         out["AttributeReference"] = (
-            capo_clouddirectory.types.facet_attribute_reference.serialize_json(
+            capo_clouddirectory.types.facet_attribute_reference._serialize_json(
                 value["attribute_reference"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_json(value: FacetAttribute) -> dict:
         import capo_clouddirectory.types.required_attribute_behavior
 
         out["RequiredBehavior"] = (
-            capo_clouddirectory.types.required_attribute_behavior.serialize_json(
+            capo_clouddirectory.types.required_attribute_behavior._serialize_json(
                 value["required_behavior"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FacetAttribute:
+def _deserialize_json(data: dict) -> FacetAttribute:
     out: FacetAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> FacetAttribute:
         import capo_clouddirectory.types.facet_attribute_definition
 
         out["attribute_definition"] = (
-            capo_clouddirectory.types.facet_attribute_definition.deserialize_json(
+            capo_clouddirectory.types.facet_attribute_definition._deserialize_json(
                 data["AttributeDefinition"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> FacetAttribute:
         import capo_clouddirectory.types.facet_attribute_reference
 
         out["attribute_reference"] = (
-            capo_clouddirectory.types.facet_attribute_reference.deserialize_json(
+            capo_clouddirectory.types.facet_attribute_reference._deserialize_json(
                 data["AttributeReference"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> FacetAttribute:
         import capo_clouddirectory.types.required_attribute_behavior
 
         out["required_behavior"] = (
-            capo_clouddirectory.types.required_attribute_behavior.deserialize_json(
+            capo_clouddirectory.types.required_attribute_behavior._deserialize_json(
                 data["RequiredBehavior"]
             )
         )

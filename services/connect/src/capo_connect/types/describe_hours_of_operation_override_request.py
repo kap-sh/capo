@@ -22,6 +22,6 @@ class DescribeHoursOfOperationOverrideRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeHoursOfOperationOverrideRequest) -> dict:
+def _serialize_json(value: DescribeHoursOfOperationOverrideRequest) -> dict:
     out: dict = {}
     return out

@@ -21,7 +21,7 @@ class InputConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputConfigInput) -> dict:
+def _serialize_json(value: InputConfigInput) -> dict:
     out: dict = {}
     if "previous_earth_observation_job_arn" in value:
         out["PreviousEarthObservationJobArn"] = value[
@@ -31,20 +31,20 @@ def serialize_json(value: InputConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.raster_data_collection_query_input
 
         out["RasterDataCollectionQuery"] = (
-            capo_sagemaker_geospatial.types.raster_data_collection_query_input.serialize_json(
+            capo_sagemaker_geospatial.types.raster_data_collection_query_input._serialize_json(
                 value["raster_data_collection_query"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InputConfigInput) -> dict[str, Any]:
+def _redact_sensitive(value: InputConfigInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "raster_data_collection_query" in value:
         import capo_sagemaker_geospatial.types.raster_data_collection_query_input
 
         out["raster_data_collection_query"] = (
-            capo_sagemaker_geospatial.types.raster_data_collection_query_input.redact_sensitive(
+            capo_sagemaker_geospatial.types.raster_data_collection_query_input._redact_sensitive(
                 value["raster_data_collection_query"]
             )
         )

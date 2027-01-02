@@ -14,7 +14,7 @@ class StopImportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopImportRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopImportRequest) -> dict:
     out: dict = {}
     out["ImportId"] = value["import_id"]
     return out

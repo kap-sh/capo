@@ -34,7 +34,7 @@ class UpdateAgentRuntimeEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentRuntimeEndpointRequest) -> dict:
+def _serialize_json(value: UpdateAgentRuntimeEndpointRequest) -> dict:
     out: dict = {}
     if "agent_runtime_version" in value:
         out["agentRuntimeVersion"] = value["agent_runtime_version"]
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateAgentRuntimeEndpointRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateAgentRuntimeEndpointRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgentRuntimeEndpointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoint_name" in value:
         out["endpoint_name"] = "*** Sensitive Data Redacted ***"

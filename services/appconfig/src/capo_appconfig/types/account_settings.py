@@ -21,13 +21,13 @@ class AccountSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountSettings:
+def _deserialize_json(data: dict) -> AccountSettings:
     out: AccountSettings = {}  # type: ignore[typeddict-item]
     if data.get("DeletionProtection") is not None:
         import capo_appconfig.types.deletion_protection_settings
 
         out["deletion_protection"] = (
-            capo_appconfig.types.deletion_protection_settings.deserialize_json(
+            capo_appconfig.types.deletion_protection_settings._deserialize_json(
                 data["DeletionProtection"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> AccountSettings:
         import capo_appconfig.types.vended_metrics_settings
 
         out["vended_metrics"] = (
-            capo_appconfig.types.vended_metrics_settings.deserialize_json(
+            capo_appconfig.types.vended_metrics_settings._deserialize_json(
                 data["VendedMetrics"]
             )
         )

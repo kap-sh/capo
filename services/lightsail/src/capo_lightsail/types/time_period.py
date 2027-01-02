@@ -16,16 +16,18 @@ class TimePeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TimePeriod:
+def _deserialize_aws_json_1_1(data: dict) -> TimePeriod:
     out: TimePeriod = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:
         import capo_lightsail.types.iso_date
 
-        out["start"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["start"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["start"]
         )
     if data.get("end") is not None:
         import capo_lightsail.types.iso_date
 
-        out["end"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(data["end"])
+        out["end"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
+            data["end"]
+        )
     return out

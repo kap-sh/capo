@@ -17,7 +17,7 @@ class AwsElasticsearchDomainEncryptionAtRestOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElasticsearchDomainEncryptionAtRestOptions) -> dict:
+def _serialize_json(value: AwsElasticsearchDomainEncryptionAtRestOptions) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -26,7 +26,7 @@ def serialize_json(value: AwsElasticsearchDomainEncryptionAtRestOptions) -> dict
     return out
 
 
-def deserialize_json(data: dict) -> AwsElasticsearchDomainEncryptionAtRestOptions:
+def _deserialize_json(data: dict) -> AwsElasticsearchDomainEncryptionAtRestOptions:
     out: AwsElasticsearchDomainEncryptionAtRestOptions = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

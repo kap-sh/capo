@@ -9,9 +9,9 @@ NumericEqualityMatchOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumericEqualityMatchOperator) -> str:
+def _serialize_json(value: NumericEqualityMatchOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NumericEqualityMatchOperator:
+def _deserialize_json(data: str) -> NumericEqualityMatchOperator:
     return cast(NumericEqualityMatchOperator, data)

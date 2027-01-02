@@ -21,12 +21,12 @@ class ProcessorParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessorParameter) -> dict:
+def _serialize_aws_json_1_1(value: ProcessorParameter) -> dict:
     out: dict = {}
     import capo_firehose.types.processor_parameter_name
 
     out["ParameterName"] = (
-        capo_firehose.types.processor_parameter_name.serialize_aws_json_1_1(
+        capo_firehose.types.processor_parameter_name._serialize_aws_json_1_1(
             value["parameter_name"]
         )
     )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: ProcessorParameter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProcessorParameter:
+def _deserialize_aws_json_1_1(data: dict) -> ProcessorParameter:
     out: ProcessorParameter = {}  # type: ignore[typeddict-item]
     if data.get("ParameterName") is not None:
         import capo_firehose.types.processor_parameter_name
 
         out["parameter_name"] = (
-            capo_firehose.types.processor_parameter_name.deserialize_aws_json_1_1(
+            capo_firehose.types.processor_parameter_name._deserialize_aws_json_1_1(
                 data["ParameterName"]
             )
         )

@@ -62,19 +62,19 @@ class GetApprovalTeamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApprovalTeamResponse:
+def _deserialize_json(data: dict) -> GetApprovalTeamResponse:
     out: GetApprovalTeamResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["creation_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["creation_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("ApprovalStrategy") is not None:
         import capo_mpa.types.approval_strategy_response
 
         out["approval_strategy"] = (
-            capo_mpa.types.approval_strategy_response.deserialize_json(
+            capo_mpa.types.approval_strategy_response._deserialize_json(
                 data["ApprovalStrategy"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> GetApprovalTeamResponse:
         import capo_mpa.types.get_approval_team_response_approvers
 
         out["approvers"] = (
-            capo_mpa.types.get_approval_team_response_approvers.deserialize_json(
+            capo_mpa.types.get_approval_team_response_approvers._deserialize_json(
                 data["Approvers"]
             )
         )
@@ -97,13 +97,13 @@ def deserialize_json(data: dict) -> GetApprovalTeamResponse:
     if data.get("Status") is not None:
         import capo_mpa.types.approval_team_status
 
-        out["status"] = capo_mpa.types.approval_team_status.deserialize_json(
+        out["status"] = capo_mpa.types.approval_team_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusCode") is not None:
         import capo_mpa.types.approval_team_status_code
 
-        out["status_code"] = capo_mpa.types.approval_team_status_code.deserialize_json(
+        out["status_code"] = capo_mpa.types.approval_team_status_code._deserialize_json(
             data["StatusCode"]
         )
     if data.get("StatusMessage") is not None:
@@ -115,33 +115,33 @@ def deserialize_json(data: dict) -> GetApprovalTeamResponse:
     if data.get("Policies") is not None:
         import capo_mpa.types.policies_references
 
-        out["policies"] = capo_mpa.types.policies_references.deserialize_json(
+        out["policies"] = capo_mpa.types.policies_references._deserialize_json(
             data["Policies"]
         )
     if data.get("LastUpdateTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["last_update_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["last_update_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["LastUpdateTime"]
         )
     if data.get("PendingUpdate") is not None:
         import capo_mpa.types.pending_update
 
-        out["pending_update"] = capo_mpa.types.pending_update.deserialize_json(
+        out["pending_update"] = capo_mpa.types.pending_update._deserialize_json(
             data["PendingUpdate"]
         )
     if data.get("DeletionFailureDetails") is not None:
         import capo_mpa.types.deletion_failure_details_list
 
         out["deletion_failure_details"] = (
-            capo_mpa.types.deletion_failure_details_list.deserialize_json(
+            capo_mpa.types.deletion_failure_details_list._deserialize_json(
                 data["DeletionFailureDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetApprovalTeamResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetApprovalTeamResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

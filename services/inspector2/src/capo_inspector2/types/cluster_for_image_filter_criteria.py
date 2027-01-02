@@ -9,7 +9,7 @@ class ClusterForImageFilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterForImageFilterCriteria) -> dict:
+def _serialize_json(value: ClusterForImageFilterCriteria) -> dict:
     out: dict = {}
     out["resourceId"] = value["resource_id"]
     return out

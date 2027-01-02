@@ -41,14 +41,14 @@ class ParticipantMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParticipantMetrics:
+def _deserialize_json(data: dict) -> ParticipantMetrics:
     out: ParticipantMetrics = {}  # type: ignore[typeddict-item]
     if data.get("ParticipantId") is not None:
         out["participant_id"] = data["ParticipantId"]
     if data.get("ParticipantType") is not None:
         import capo_connect.types.participant_type
 
-        out["participant_type"] = capo_connect.types.participant_type.deserialize_json(
+        out["participant_type"] = capo_connect.types.participant_type._deserialize_json(
             data["ParticipantType"]
         )
     if data.get("ConversationAbandon") is not None:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ParticipantMetrics:
     if data.get("LastMessageTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["last_message_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_message_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["LastMessageTimestamp"]
         )
     return out

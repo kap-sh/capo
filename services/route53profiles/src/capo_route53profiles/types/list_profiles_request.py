@@ -17,6 +17,6 @@ class ListProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfilesRequest) -> dict:
+def _serialize_json(value: ListProfilesRequest) -> dict:
     out: dict = {}
     return out

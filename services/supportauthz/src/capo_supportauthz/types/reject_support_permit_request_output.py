@@ -14,7 +14,7 @@ class RejectSupportPermitRequestOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RejectSupportPermitRequestOutput:
+def _deserialize_json(data: dict) -> RejectSupportPermitRequestOutput:
     out: RejectSupportPermitRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("requestArn") is not None:
         out["request_arn"] = data["requestArn"]

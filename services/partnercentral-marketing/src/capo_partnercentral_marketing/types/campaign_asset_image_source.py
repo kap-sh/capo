@@ -24,7 +24,7 @@ class CampaignAssetImageSource(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignAssetImageSource) -> dict:
+def _serialize_cbor(value: CampaignAssetImageSource) -> dict:
     out: dict = {}
     out["CampaignIdentifier"] = value["campaign_identifier"]
     out["CampaignAssetIdentifier"] = value["campaign_asset_identifier"]
@@ -32,7 +32,7 @@ def serialize_cbor(value: CampaignAssetImageSource) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> CampaignAssetImageSource:
+def _deserialize_cbor(data: dict) -> CampaignAssetImageSource:
     out: CampaignAssetImageSource = {}  # type: ignore[typeddict-item]
     if data.get("CampaignIdentifier") is not None:
         out["campaign_identifier"] = data["CampaignIdentifier"]

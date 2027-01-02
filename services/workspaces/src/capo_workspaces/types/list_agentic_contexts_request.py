@@ -22,13 +22,13 @@ class ListAgenticContextsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAgenticContextsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAgenticContextsRequest) -> dict:
     out: dict = {}
     if "context_type" in value:
         import capo_workspaces.types.agentic_context_type
 
         out["ContextType"] = (
-            capo_workspaces.types.agentic_context_type.serialize_aws_json_1_1(
+            capo_workspaces.types.agentic_context_type._serialize_aws_json_1_1(
                 value["context_type"]
             )
         )
@@ -40,12 +40,12 @@ def serialize_aws_json_1_1(value: ListAgenticContextsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgenticContextsRequest) -> dict:
+def _serialize_cbor(value: ListAgenticContextsRequest) -> dict:
     out: dict = {}
     if "context_type" in value:
         import capo_workspaces.types.agentic_context_type
 
-        out["ContextType"] = capo_workspaces.types.agentic_context_type.serialize_cbor(
+        out["ContextType"] = capo_workspaces.types.agentic_context_type._serialize_cbor(
             value["context_type"]
         )
     if "max_results" in value:

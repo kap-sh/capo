@@ -11,12 +11,12 @@ ListOfImportJobResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfImportJobResponse:
+def _deserialize_json(data: list) -> ListOfImportJobResponse:
     import capo_pinpoint.types.import_job_response
 
     out: ListOfImportJobResponse = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint.types.import_job_response.deserialize_json(item))
+        out.append(capo_pinpoint.types.import_job_response._deserialize_json(item))
     return out

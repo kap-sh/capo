@@ -19,19 +19,19 @@ class GetRenewalPricingOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRenewalPricingOutput:
+def _deserialize_json(data: dict) -> GetRenewalPricingOutput:
     out: GetRenewalPricingOutput = {}  # type: ignore[typeddict-item]
     if data.get("PricingResult") is not None:
         import capo_outposts.types.pricing_result
 
-        out["pricing_result"] = capo_outposts.types.pricing_result.deserialize_json(
+        out["pricing_result"] = capo_outposts.types.pricing_result._deserialize_json(
             data["PricingResult"]
         )
     if data.get("PricingOptions") is not None:
         import capo_outposts.types.pricing_option_list
 
         out["pricing_options"] = (
-            capo_outposts.types.pricing_option_list.deserialize_json(
+            capo_outposts.types.pricing_option_list._deserialize_json(
                 data["PricingOptions"]
             )
         )

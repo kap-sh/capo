@@ -8,6 +8,6 @@ class DeleteUploadResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteUploadResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteUploadResult:
     out: DeleteUploadResult = {}  # type: ignore[typeddict-item]
     return out

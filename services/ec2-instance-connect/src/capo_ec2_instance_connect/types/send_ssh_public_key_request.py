@@ -25,7 +25,7 @@ class SendSSHPublicKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendSSHPublicKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: SendSSHPublicKeyRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["InstanceOSUser"] = value["instance_os_user"]

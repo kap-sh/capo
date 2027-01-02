@@ -33,7 +33,7 @@ class ProtectionGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProtectionGroup:
+def _deserialize_aws_json_1_1(data: dict) -> ProtectionGroup:
     out: ProtectionGroup = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionGroupId") is not None:
         out["protection_group_id"] = data["ProtectionGroupId"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectionGroup:
         import capo_shield.types.protection_group_aggregation
 
         out["aggregation"] = (
-            capo_shield.types.protection_group_aggregation.deserialize_aws_json_1_1(
+            capo_shield.types.protection_group_aggregation._deserialize_aws_json_1_1(
                 data["Aggregation"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectionGroup:
         import capo_shield.types.protection_group_pattern
 
         out["pattern"] = (
-            capo_shield.types.protection_group_pattern.deserialize_aws_json_1_1(
+            capo_shield.types.protection_group_pattern._deserialize_aws_json_1_1(
                 data["Pattern"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectionGroup:
         import capo_shield.types.protected_resource_type
 
         out["resource_type"] = (
-            capo_shield.types.protected_resource_type.deserialize_aws_json_1_1(
+            capo_shield.types.protected_resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectionGroup:
         import capo_shield.types.protection_group_members
 
         out["members"] = (
-            capo_shield.types.protection_group_members.deserialize_aws_json_1_1(
+            capo_shield.types.protection_group_members._deserialize_aws_json_1_1(
                 data["Members"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProtectionGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProtectionGroup:
+def _deserialize_cbor(data: dict) -> ProtectionGroup:
     out: ProtectionGroup = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionGroupId") is not None:
         out["protection_group_id"] = data["ProtectionGroupId"]
@@ -102,7 +102,7 @@ def deserialize_cbor(data: dict) -> ProtectionGroup:
         import capo_shield.types.protection_group_aggregation
 
         out["aggregation"] = (
-            capo_shield.types.protection_group_aggregation.deserialize_cbor(
+            capo_shield.types.protection_group_aggregation._deserialize_cbor(
                 data["Aggregation"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_cbor(data: dict) -> ProtectionGroup:
     if data.get("Pattern") is not None:
         import capo_shield.types.protection_group_pattern
 
-        out["pattern"] = capo_shield.types.protection_group_pattern.deserialize_cbor(
+        out["pattern"] = capo_shield.types.protection_group_pattern._deserialize_cbor(
             data["Pattern"]
         )
     else:
@@ -129,14 +129,14 @@ def deserialize_cbor(data: dict) -> ProtectionGroup:
         import capo_shield.types.protected_resource_type
 
         out["resource_type"] = (
-            capo_shield.types.protected_resource_type.deserialize_cbor(
+            capo_shield.types.protected_resource_type._deserialize_cbor(
                 data["ResourceType"]
             )
         )
     if data.get("Members") is not None:
         import capo_shield.types.protection_group_members
 
-        out["members"] = capo_shield.types.protection_group_members.deserialize_cbor(
+        out["members"] = capo_shield.types.protection_group_members._deserialize_cbor(
             data["Members"]
         )
     else:

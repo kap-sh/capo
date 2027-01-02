@@ -11,5 +11,5 @@ ParentHoursOfOperationIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParentHoursOfOperationIdList) -> list:
+def _serialize_json(value: ParentHoursOfOperationIdList) -> list:
     return list(value)

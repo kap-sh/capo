@@ -8,9 +8,9 @@ HookInvocationPoint: TypeAlias = Literal["PRE_PROVISION",]
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> HookInvocationPoint:
+def _from_query_text(text: str) -> HookInvocationPoint:
     return cast(HookInvocationPoint, text)
 
 
-def deserialize_query(el: Element) -> HookInvocationPoint:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> HookInvocationPoint:
+    return _from_query_text(el.text or "")

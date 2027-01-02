@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterGroupStateFault":
-            raise capo_memorydb.errors.invalid_parameter_group_state_fault.InvalidParameterGroupStateFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_group_state_fault.InvalidParameterGroupStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ParameterGroupAlreadyExistsFault":
-            raise capo_memorydb.errors.parameter_group_already_exists_fault.ParameterGroupAlreadyExistsFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.parameter_group_already_exists_fault.ParameterGroupAlreadyExistsFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ParameterGroupQuotaExceededFault":
-            raise capo_memorydb.errors.parameter_group_quota_exceeded_fault.ParameterGroupQuotaExceededFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.parameter_group_quota_exceeded_fault.ParameterGroupQuotaExceededFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_aws_json_1_1(
+            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.create_parameter_group_response.CreateParameterGroupResponse:
-    out: capo_memorydb.types.create_parameter_group_response.CreateParameterGroupResponse = capo_memorydb.types.create_parameter_group_response.deserialize_aws_json_1_1(
+    out: capo_memorydb.types.create_parameter_group_response.CreateParameterGroupResponse = capo_memorydb.types.create_parameter_group_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -80,7 +80,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.create_parameter_group_response.CreateParameterGroupResponse:
-    out: capo_memorydb.types.create_parameter_group_response.CreateParameterGroupResponse = capo_memorydb.types.create_parameter_group_response.deserialize_aws_json_1_1(
+    out: capo_memorydb.types.create_parameter_group_response.CreateParameterGroupResponse = capo_memorydb.types.create_parameter_group_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -131,7 +131,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonMemoryDB.CreateParameterGroup"
     body: bytes | None = json.dumps(
-        capo_memorydb.types.create_parameter_group_request.serialize_aws_json_1_1(
+        capo_memorydb.types.create_parameter_group_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -39,9 +39,9 @@ LifecycleState: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> LifecycleState:
+def _from_query_text(text: str) -> LifecycleState:
     return cast(LifecycleState, text)
 
 
-def deserialize_query(el: Element) -> LifecycleState:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> LifecycleState:
+    return _from_query_text(el.text or "")

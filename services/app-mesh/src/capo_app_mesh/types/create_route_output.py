@@ -16,12 +16,12 @@ class CreateRouteOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRouteOutput:
+def _deserialize_json(data: dict) -> CreateRouteOutput:
     out: CreateRouteOutput = {}  # type: ignore[typeddict-item]
     if data.get("route") is not None:
         import capo_app_mesh.types.route_data
 
-        out["route"] = capo_app_mesh.types.route_data.deserialize_json(data["route"])
+        out["route"] = capo_app_mesh.types.route_data._deserialize_json(data["route"])
     else:
         raise DeserializationError("CreateRouteOutput.route required")
     return out

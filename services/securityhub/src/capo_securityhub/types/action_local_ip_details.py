@@ -14,14 +14,14 @@ class ActionLocalIpDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionLocalIpDetails) -> dict:
+def _serialize_json(value: ActionLocalIpDetails) -> dict:
     out: dict = {}
     if "ip_address_v4" in value:
         out["IpAddressV4"] = value["ip_address_v4"]
     return out
 
 
-def deserialize_json(data: dict) -> ActionLocalIpDetails:
+def _deserialize_json(data: dict) -> ActionLocalIpDetails:
     out: ActionLocalIpDetails = {}  # type: ignore[typeddict-item]
     if data.get("IpAddressV4") is not None:
         out["ip_address_v4"] = data["IpAddressV4"]

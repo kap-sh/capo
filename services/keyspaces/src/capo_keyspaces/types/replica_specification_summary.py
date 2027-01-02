@@ -26,7 +26,7 @@ class ReplicaSpecificationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReplicaSpecificationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ReplicaSpecificationSummary:
     out: ReplicaSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaSpecificationSummary:
         import capo_keyspaces.types.capacity_specification_summary
 
         out["capacity_specification"] = (
-            capo_keyspaces.types.capacity_specification_summary.deserialize_aws_json_1_0(
+            capo_keyspaces.types.capacity_specification_summary._deserialize_aws_json_1_0(
                 data["capacitySpecification"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaSpecificationSummary:
         import capo_keyspaces.types.warm_throughput_specification_summary
 
         out["warm_throughput_specification"] = (
-            capo_keyspaces.types.warm_throughput_specification_summary.deserialize_aws_json_1_0(
+            capo_keyspaces.types.warm_throughput_specification_summary._deserialize_aws_json_1_0(
                 data["warmThroughputSpecification"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicaSpecificationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReplicaSpecificationSummary:
+def _deserialize_cbor(data: dict) -> ReplicaSpecificationSummary:
     out: ReplicaSpecificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> ReplicaSpecificationSummary:
         import capo_keyspaces.types.capacity_specification_summary
 
         out["capacity_specification"] = (
-            capo_keyspaces.types.capacity_specification_summary.deserialize_cbor(
+            capo_keyspaces.types.capacity_specification_summary._deserialize_cbor(
                 data["capacitySpecification"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> ReplicaSpecificationSummary:
         import capo_keyspaces.types.warm_throughput_specification_summary
 
         out["warm_throughput_specification"] = (
-            capo_keyspaces.types.warm_throughput_specification_summary.deserialize_cbor(
+            capo_keyspaces.types.warm_throughput_specification_summary._deserialize_cbor(
                 data["warmThroughputSpecification"]
             )
         )

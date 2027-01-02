@@ -22,7 +22,7 @@ WorkloadIdentityOutboundSignerConfiguration: TypeAlias = (
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: WorkloadIdentityOutboundSignerConfiguration,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -34,7 +34,7 @@ def serialize_query(
     elif "X509" in value:
         import capo_iam.types.workload_identity_private_ca
 
-        capo_iam.types.workload_identity_private_ca.serialize_query(
+        capo_iam.types.workload_identity_private_ca._serialize_query(
             value["X509"], pairs, f"{prefix}.X509"
         )
     else:
@@ -43,13 +43,13 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> WorkloadIdentityOutboundSignerConfiguration:
+def _deserialize_query(el: Element) -> WorkloadIdentityOutboundSignerConfiguration:
     for child in el:
         if child.tag == "X509":
             import capo_iam.types.workload_identity_private_ca
 
             return {
-                "X509": capo_iam.types.workload_identity_private_ca.deserialize_query(
+                "X509": capo_iam.types.workload_identity_private_ca._deserialize_query(
                     child
                 )
             }

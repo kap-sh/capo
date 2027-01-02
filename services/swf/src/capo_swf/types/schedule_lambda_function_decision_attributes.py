@@ -28,7 +28,7 @@ class ScheduleLambdaFunctionDecisionAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduleLambdaFunctionDecisionAttributes) -> dict:
+def _serialize_aws_json_1_0(value: ScheduleLambdaFunctionDecisionAttributes) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["name"] = value["name"]

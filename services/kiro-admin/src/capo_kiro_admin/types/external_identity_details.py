@@ -27,7 +27,7 @@ class ExternalIdentityDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExternalIdentityDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ExternalIdentityDetails:
     out: ExternalIdentityDetails = {}  # type: ignore[typeddict-item]
     if data.get("issuerUrl") is not None:
         out["issuer_url"] = data["issuerUrl"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExternalIdentityDetails:
         import capo_kiro_admin.types.subscription_start_type
 
         out["subscription_start_type"] = (
-            capo_kiro_admin.types.subscription_start_type.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.subscription_start_type._deserialize_aws_json_1_0(
                 data["subscriptionStartType"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExternalIdentityDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExternalIdentityDetails:
+def _deserialize_cbor(data: dict) -> ExternalIdentityDetails:
     out: ExternalIdentityDetails = {}  # type: ignore[typeddict-item]
     if data.get("issuerUrl") is not None:
         out["issuer_url"] = data["issuerUrl"]
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> ExternalIdentityDetails:
         import capo_kiro_admin.types.subscription_start_type
 
         out["subscription_start_type"] = (
-            capo_kiro_admin.types.subscription_start_type.deserialize_cbor(
+            capo_kiro_admin.types.subscription_start_type._deserialize_cbor(
                 data["subscriptionStartType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> ExternalIdentityDetails:
     return out
 
 
-def redact_sensitive(value: ExternalIdentityDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ExternalIdentityDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "issuer_url" in value:
         out["issuer_url"] = "*** Sensitive Data Redacted ***"

@@ -14,7 +14,7 @@ class StartApprovalTeamBaselineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartApprovalTeamBaselineResponse:
+def _deserialize_json(data: dict) -> StartApprovalTeamBaselineResponse:
     out: StartApprovalTeamBaselineResponse = {}  # type: ignore[typeddict-item]
     if data.get("BaselineSessionArn") is not None:
         out["baseline_session_arn"] = data["BaselineSessionArn"]

@@ -11,7 +11,7 @@ MaterializedViewRefreshTaskRunsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MaterializedViewRefreshTaskRunsList:
+def _deserialize_aws_json_1_1(data: list) -> MaterializedViewRefreshTaskRunsList:
     import capo_glue.types.materialized_view_refresh_task_run
 
     out: MaterializedViewRefreshTaskRunsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MaterializedViewRefreshTaskRunsList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.materialized_view_refresh_task_run.deserialize_aws_json_1_1(
+            capo_glue.types.materialized_view_refresh_task_run._deserialize_aws_json_1_1(
                 item
             )
         )

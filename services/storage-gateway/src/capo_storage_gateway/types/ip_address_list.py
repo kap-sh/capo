@@ -9,9 +9,9 @@ IpAddressList: TypeAlias = list["capo_storage_gateway.types.ipv4_address.IPV4Add
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpAddressList) -> list:
+def _serialize_aws_json_1_1(value: IpAddressList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> IpAddressList:
+def _deserialize_aws_json_1_1(data: list) -> IpAddressList:
     return [item for item in data if item is not None]

@@ -6,5 +6,5 @@ EventType: TypeAlias = Literal["STATE_CHANGE",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EventType:
+def _deserialize_json(data: str) -> EventType:
     return cast(EventType, data)

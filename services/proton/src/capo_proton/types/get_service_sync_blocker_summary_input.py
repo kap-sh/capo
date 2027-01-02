@@ -16,7 +16,7 @@ class GetServiceSyncBlockerSummaryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetServiceSyncBlockerSummaryInput) -> dict:
+def _serialize_aws_json_1_0(value: GetServiceSyncBlockerSummaryInput) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     if "service_instance_name" in value:

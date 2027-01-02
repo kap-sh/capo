@@ -39,7 +39,7 @@ class CreateServiceTemplateVersionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateServiceTemplateVersionInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateServiceTemplateVersionInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -51,33 +51,33 @@ def serialize_aws_json_1_0(value: CreateServiceTemplateVersionInput) -> dict:
     import capo_proton.types.template_version_source_input
 
     out["source"] = (
-        capo_proton.types.template_version_source_input.serialize_aws_json_1_0(
+        capo_proton.types.template_version_source_input._serialize_aws_json_1_0(
             value["source"]
         )
     )
     import capo_proton.types.compatible_environment_template_input_list
 
     out["compatibleEnvironmentTemplates"] = (
-        capo_proton.types.compatible_environment_template_input_list.serialize_aws_json_1_0(
+        capo_proton.types.compatible_environment_template_input_list._serialize_aws_json_1_0(
             value["compatible_environment_templates"]
         )
     )
     if "tags" in value:
         import capo_proton.types.tag_list
 
-        out["tags"] = capo_proton.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["tags"] = capo_proton.types.tag_list._serialize_aws_json_1_0(value["tags"])
     if "supported_component_sources" in value:
         import capo_proton.types.service_template_supported_component_source_input_list
 
         out["supportedComponentSources"] = (
-            capo_proton.types.service_template_supported_component_source_input_list.serialize_aws_json_1_0(
+            capo_proton.types.service_template_supported_component_source_input_list._serialize_aws_json_1_0(
                 value["supported_component_sources"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateServiceTemplateVersionInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateServiceTemplateVersionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

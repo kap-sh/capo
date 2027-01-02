@@ -16,16 +16,16 @@ class InExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InExpression) -> dict:
+def _serialize_json(value: InExpression) -> dict:
     out: dict = {}
     out["columnName"] = value["column_name"]
     import capo_datazone.types.string_list
 
-    out["values"] = capo_datazone.types.string_list.serialize_json(value["values"])
+    out["values"] = capo_datazone.types.string_list._serialize_json(value["values"])
     return out
 
 
-def deserialize_json(data: dict) -> InExpression:
+def _deserialize_json(data: dict) -> InExpression:
     out: InExpression = {}  # type: ignore[typeddict-item]
     if data.get("columnName") is not None:
         out["column_name"] = data["columnName"]
@@ -34,7 +34,9 @@ def deserialize_json(data: dict) -> InExpression:
     if data.get("values") is not None:
         import capo_datazone.types.string_list
 
-        out["values"] = capo_datazone.types.string_list.deserialize_json(data["values"])
+        out["values"] = capo_datazone.types.string_list._deserialize_json(
+            data["values"]
+        )
     else:
         out["values"] = []
     return out

@@ -55,7 +55,7 @@ class ActionExecutionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ActionExecutionDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ActionExecutionDetail:
     out: ActionExecutionDetail = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:
         out["pipeline_execution_id"] = data["pipelineExecutionId"]
@@ -70,14 +70,14 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecutionDetail:
     if data.get("startTime") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["start_time"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
             data["startTime"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_codepipeline.types.timestamp
 
         out["last_update_time"] = (
-            capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+            capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
                 data["lastUpdateTime"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecutionDetail:
         import capo_codepipeline.types.action_execution_status
 
         out["status"] = (
-            capo_codepipeline.types.action_execution_status.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_execution_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecutionDetail:
         import capo_codepipeline.types.action_execution_input
 
         out["input"] = (
-            capo_codepipeline.types.action_execution_input.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_execution_input._deserialize_aws_json_1_1(
                 data["input"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecutionDetail:
         import capo_codepipeline.types.action_execution_output
 
         out["output"] = (
-            capo_codepipeline.types.action_execution_output.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_execution_output._deserialize_aws_json_1_1(
                 data["output"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecutionDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ActionExecutionDetail:
+def _deserialize_cbor(data: dict) -> ActionExecutionDetail:
     out: ActionExecutionDetail = {}  # type: ignore[typeddict-item]
     if data.get("pipelineExecutionId") is not None:
         out["pipeline_execution_id"] = data["pipelineExecutionId"]
@@ -126,13 +126,13 @@ def deserialize_cbor(data: dict) -> ActionExecutionDetail:
     if data.get("startTime") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["start_time"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["startTime"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["last_update_time"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["last_update_time"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["lastUpdateTime"]
         )
     if data.get("updatedBy") is not None:
@@ -141,21 +141,21 @@ def deserialize_cbor(data: dict) -> ActionExecutionDetail:
         import capo_codepipeline.types.action_execution_status
 
         out["status"] = (
-            capo_codepipeline.types.action_execution_status.deserialize_cbor(
+            capo_codepipeline.types.action_execution_status._deserialize_cbor(
                 data["status"]
             )
         )
     if data.get("input") is not None:
         import capo_codepipeline.types.action_execution_input
 
-        out["input"] = capo_codepipeline.types.action_execution_input.deserialize_cbor(
+        out["input"] = capo_codepipeline.types.action_execution_input._deserialize_cbor(
             data["input"]
         )
     if data.get("output") is not None:
         import capo_codepipeline.types.action_execution_output
 
         out["output"] = (
-            capo_codepipeline.types.action_execution_output.deserialize_cbor(
+            capo_codepipeline.types.action_execution_output._deserialize_cbor(
                 data["output"]
             )
         )

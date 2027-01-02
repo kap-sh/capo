@@ -16,13 +16,13 @@ class NaturalLanguageQueryGenerationOptionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NaturalLanguageQueryGenerationOptionsInput) -> dict:
+def _serialize_json(value: NaturalLanguageQueryGenerationOptionsInput) -> dict:
     out: dict = {}
     if "desired_state" in value:
         import capo_opensearch.types.natural_language_query_generation_desired_state
 
         out["DesiredState"] = (
-            capo_opensearch.types.natural_language_query_generation_desired_state.serialize_json(
+            capo_opensearch.types.natural_language_query_generation_desired_state._serialize_json(
                 value["desired_state"]
             )
         )

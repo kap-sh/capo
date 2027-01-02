@@ -37,7 +37,7 @@ class ThreatModelJobTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThreatModelJobTask:
+def _deserialize_json(data: dict) -> ThreatModelJobTask:
     out: ThreatModelJobTask = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -57,14 +57,14 @@ def deserialize_json(data: dict) -> ThreatModelJobTask:
         import capo_securityagent.types.task_execution_status
 
         out["execution_status"] = (
-            capo_securityagent.types.task_execution_status.deserialize_json(
+            capo_securityagent.types.task_execution_status._deserialize_json(
                 data["executionStatus"]
             )
         )
     if data.get("logsLocation") is not None:
         import capo_securityagent.types.log_location
 
-        out["logs_location"] = capo_securityagent.types.log_location.deserialize_json(
+        out["logs_location"] = capo_securityagent.types.log_location._deserialize_json(
             data["logsLocation"]
         )
     if data.get("createdAt") is not None:

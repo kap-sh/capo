@@ -24,19 +24,19 @@ class InstanceGroupStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceGroupStatus:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceGroupStatus:
     out: InstanceGroupStatus = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_emr.types.instance_group_state
 
-        out["state"] = capo_emr.types.instance_group_state.deserialize_aws_json_1_1(
+        out["state"] = capo_emr.types.instance_group_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StateChangeReason") is not None:
         import capo_emr.types.instance_group_state_change_reason
 
         out["state_change_reason"] = (
-            capo_emr.types.instance_group_state_change_reason.deserialize_aws_json_1_1(
+            capo_emr.types.instance_group_state_change_reason._deserialize_aws_json_1_1(
                 data["StateChangeReason"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroupStatus:
         import capo_emr.types.instance_group_timeline
 
         out["timeline"] = (
-            capo_emr.types.instance_group_timeline.deserialize_aws_json_1_1(
+            capo_emr.types.instance_group_timeline._deserialize_aws_json_1_1(
                 data["Timeline"]
             )
         )

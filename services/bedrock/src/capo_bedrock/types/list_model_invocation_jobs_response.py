@@ -19,7 +19,7 @@ class ListModelInvocationJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListModelInvocationJobsResponse:
+def _deserialize_json(data: dict) -> ListModelInvocationJobsResponse:
     out: ListModelInvocationJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,20 +27,20 @@ def deserialize_json(data: dict) -> ListModelInvocationJobsResponse:
         import capo_bedrock.types.model_invocation_job_summaries
 
         out["invocation_job_summaries"] = (
-            capo_bedrock.types.model_invocation_job_summaries.deserialize_json(
+            capo_bedrock.types.model_invocation_job_summaries._deserialize_json(
                 data["invocationJobSummaries"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListModelInvocationJobsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListModelInvocationJobsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invocation_job_summaries" in value:
         import capo_bedrock.types.model_invocation_job_summaries
 
         out["invocation_job_summaries"] = (
-            capo_bedrock.types.model_invocation_job_summaries.redact_sensitive(
+            capo_bedrock.types.model_invocation_job_summaries._redact_sensitive(
                 value["invocation_job_summaries"]
             )
         )

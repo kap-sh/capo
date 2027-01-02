@@ -20,7 +20,7 @@ class StringAttributeConstraintsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StringAttributeConstraintsType) -> dict:
+def _serialize_aws_json_1_1(value: StringAttributeConstraintsType) -> dict:
     out: dict = {}
     if "min_length" in value:
         out["MinLength"] = value["min_length"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: StringAttributeConstraintsType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StringAttributeConstraintsType:
+def _deserialize_aws_json_1_1(data: dict) -> StringAttributeConstraintsType:
     out: StringAttributeConstraintsType = {}  # type: ignore[typeddict-item]
     if data.get("MinLength") is not None:
         out["min_length"] = data["MinLength"]

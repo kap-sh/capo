@@ -22,7 +22,7 @@ class PutResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutResourcePolicyRequest) -> dict:
+def _serialize_cbor(value: PutResourcePolicyRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["policy"] = value["policy"]

@@ -33,7 +33,7 @@ class GrantEntitlementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrantEntitlementRequest) -> dict:
+def _serialize_json(value: GrantEntitlementRequest) -> dict:
     out: dict = {}
     if "data_transfer_subscriber_fee_percent" in value:
         out["dataTransferSubscriberFeePercent"] = value[
@@ -44,14 +44,14 @@ def serialize_json(value: GrantEntitlementRequest) -> dict:
     if "encryption" in value:
         import capo_mediaconnect.types.encryption
 
-        out["encryption"] = capo_mediaconnect.types.encryption.serialize_json(
+        out["encryption"] = capo_mediaconnect.types.encryption._serialize_json(
             value["encryption"]
         )
     if "entitlement_status" in value:
         import capo_mediaconnect.types.entitlement_status
 
         out["entitlementStatus"] = (
-            capo_mediaconnect.types.entitlement_status.serialize_json(
+            capo_mediaconnect.types.entitlement_status._serialize_json(
                 value["entitlement_status"]
             )
         )
@@ -60,13 +60,15 @@ def serialize_json(value: GrantEntitlementRequest) -> dict:
     if "subscribers" in value:
         import capo_mediaconnect.types.__list_of_string
 
-        out["subscribers"] = capo_mediaconnect.types.__list_of_string.serialize_json(
+        out["subscribers"] = capo_mediaconnect.types.__list_of_string._serialize_json(
             value["subscribers"]
         )
     if "entitlement_tags" in value:
         import capo_mediaconnect.types.__map_of_string
 
-        out["entitlementTags"] = capo_mediaconnect.types.__map_of_string.serialize_json(
-            value["entitlement_tags"]
+        out["entitlementTags"] = (
+            capo_mediaconnect.types.__map_of_string._serialize_json(
+                value["entitlement_tags"]
+            )
         )
     return out

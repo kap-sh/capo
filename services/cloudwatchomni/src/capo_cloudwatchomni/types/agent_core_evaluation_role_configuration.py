@@ -8,6 +8,6 @@ class AgentCoreEvaluationRoleConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentCoreEvaluationRoleConfiguration) -> dict:
+def _serialize_cbor(value: AgentCoreEvaluationRoleConfiguration) -> dict:
     out: dict = {}
     return out

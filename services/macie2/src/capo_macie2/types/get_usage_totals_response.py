@@ -19,18 +19,18 @@ class GetUsageTotalsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUsageTotalsResponse:
+def _deserialize_json(data: dict) -> GetUsageTotalsResponse:
     out: GetUsageTotalsResponse = {}  # type: ignore[typeddict-item]
     if data.get("timeRange") is not None:
         import capo_macie2.types.time_range
 
-        out["time_range"] = capo_macie2.types.time_range.deserialize_json(
+        out["time_range"] = capo_macie2.types.time_range._deserialize_json(
             data["timeRange"]
         )
     if data.get("usageTotals") is not None:
         import capo_macie2.types.__list_of_usage_total
 
-        out["usage_totals"] = capo_macie2.types.__list_of_usage_total.deserialize_json(
+        out["usage_totals"] = capo_macie2.types.__list_of_usage_total._deserialize_json(
             data["usageTotals"]
         )
     return out

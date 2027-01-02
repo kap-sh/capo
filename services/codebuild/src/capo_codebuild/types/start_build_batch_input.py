@@ -132,14 +132,14 @@ class StartBuildBatchInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
+def _serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
     out: dict = {}
     out["projectName"] = value["project_name"]
     if "secondary_sources_override" in value:
         import capo_codebuild.types.project_sources
 
         out["secondarySourcesOverride"] = (
-            capo_codebuild.types.project_sources.serialize_aws_json_1_1(
+            capo_codebuild.types.project_sources._serialize_aws_json_1_1(
                 value["secondary_sources_override"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.project_secondary_source_versions
 
         out["secondarySourcesVersionOverride"] = (
-            capo_codebuild.types.project_secondary_source_versions.serialize_aws_json_1_1(
+            capo_codebuild.types.project_secondary_source_versions._serialize_aws_json_1_1(
                 value["secondary_sources_version_override"]
             )
         )
@@ -157,7 +157,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.project_artifacts
 
         out["artifactsOverride"] = (
-            capo_codebuild.types.project_artifacts.serialize_aws_json_1_1(
+            capo_codebuild.types.project_artifacts._serialize_aws_json_1_1(
                 value["artifacts_override"]
             )
         )
@@ -165,7 +165,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.project_artifacts_list
 
         out["secondaryArtifactsOverride"] = (
-            capo_codebuild.types.project_artifacts_list.serialize_aws_json_1_1(
+            capo_codebuild.types.project_artifacts_list._serialize_aws_json_1_1(
                 value["secondary_artifacts_override"]
             )
         )
@@ -173,7 +173,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.environment_variables
 
         out["environmentVariablesOverride"] = (
-            capo_codebuild.types.environment_variables.serialize_aws_json_1_1(
+            capo_codebuild.types.environment_variables._serialize_aws_json_1_1(
                 value["environment_variables_override"]
             )
         )
@@ -181,7 +181,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.source_type
 
         out["sourceTypeOverride"] = (
-            capo_codebuild.types.source_type.serialize_aws_json_1_1(
+            capo_codebuild.types.source_type._serialize_aws_json_1_1(
                 value["source_type_override"]
             )
         )
@@ -191,7 +191,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.source_auth
 
         out["sourceAuthOverride"] = (
-            capo_codebuild.types.source_auth.serialize_aws_json_1_1(
+            capo_codebuild.types.source_auth._serialize_aws_json_1_1(
                 value["source_auth_override"]
             )
         )
@@ -201,7 +201,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.git_submodules_config
 
         out["gitSubmodulesConfigOverride"] = (
-            capo_codebuild.types.git_submodules_config.serialize_aws_json_1_1(
+            capo_codebuild.types.git_submodules_config._serialize_aws_json_1_1(
                 value["git_submodules_config_override"]
             )
         )
@@ -217,7 +217,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.environment_type
 
         out["environmentTypeOverride"] = (
-            capo_codebuild.types.environment_type.serialize_aws_json_1_1(
+            capo_codebuild.types.environment_type._serialize_aws_json_1_1(
                 value["environment_type_override"]
             )
         )
@@ -227,7 +227,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.compute_type
 
         out["computeTypeOverride"] = (
-            capo_codebuild.types.compute_type.serialize_aws_json_1_1(
+            capo_codebuild.types.compute_type._serialize_aws_json_1_1(
                 value["compute_type_override"]
             )
         )
@@ -237,7 +237,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.project_cache
 
         out["cacheOverride"] = (
-            capo_codebuild.types.project_cache.serialize_aws_json_1_1(
+            capo_codebuild.types.project_cache._serialize_aws_json_1_1(
                 value["cache_override"]
             )
         )
@@ -261,7 +261,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.logs_config
 
         out["logsConfigOverride"] = (
-            capo_codebuild.types.logs_config.serialize_aws_json_1_1(
+            capo_codebuild.types.logs_config._serialize_aws_json_1_1(
                 value["logs_config_override"]
             )
         )
@@ -269,7 +269,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.registry_credential
 
         out["registryCredentialOverride"] = (
-            capo_codebuild.types.registry_credential.serialize_aws_json_1_1(
+            capo_codebuild.types.registry_credential._serialize_aws_json_1_1(
                 value["registry_credential_override"]
             )
         )
@@ -277,7 +277,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.image_pull_credentials_type
 
         out["imagePullCredentialsTypeOverride"] = (
-            capo_codebuild.types.image_pull_credentials_type.serialize_aws_json_1_1(
+            capo_codebuild.types.image_pull_credentials_type._serialize_aws_json_1_1(
                 value["image_pull_credentials_type_override"]
             )
         )
@@ -285,7 +285,7 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.project_build_batch_config
 
         out["buildBatchConfigOverride"] = (
-            capo_codebuild.types.project_build_batch_config.serialize_aws_json_1_1(
+            capo_codebuild.types.project_build_batch_config._serialize_aws_json_1_1(
                 value["build_batch_config_override"]
             )
         )
@@ -295,14 +295,14 @@ def serialize_aws_json_1_1(value: StartBuildBatchInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartBuildBatchInput) -> dict:
+def _serialize_cbor(value: StartBuildBatchInput) -> dict:
     out: dict = {}
     out["projectName"] = value["project_name"]
     if "secondary_sources_override" in value:
         import capo_codebuild.types.project_sources
 
         out["secondarySourcesOverride"] = (
-            capo_codebuild.types.project_sources.serialize_cbor(
+            capo_codebuild.types.project_sources._serialize_cbor(
                 value["secondary_sources_override"]
             )
         )
@@ -310,7 +310,7 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.project_secondary_source_versions
 
         out["secondarySourcesVersionOverride"] = (
-            capo_codebuild.types.project_secondary_source_versions.serialize_cbor(
+            capo_codebuild.types.project_secondary_source_versions._serialize_cbor(
                 value["secondary_sources_version_override"]
             )
         )
@@ -320,7 +320,7 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.project_artifacts
 
         out["artifactsOverride"] = (
-            capo_codebuild.types.project_artifacts.serialize_cbor(
+            capo_codebuild.types.project_artifacts._serialize_cbor(
                 value["artifacts_override"]
             )
         )
@@ -328,7 +328,7 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.project_artifacts_list
 
         out["secondaryArtifactsOverride"] = (
-            capo_codebuild.types.project_artifacts_list.serialize_cbor(
+            capo_codebuild.types.project_artifacts_list._serialize_cbor(
                 value["secondary_artifacts_override"]
             )
         )
@@ -336,14 +336,14 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.environment_variables
 
         out["environmentVariablesOverride"] = (
-            capo_codebuild.types.environment_variables.serialize_cbor(
+            capo_codebuild.types.environment_variables._serialize_cbor(
                 value["environment_variables_override"]
             )
         )
     if "source_type_override" in value:
         import capo_codebuild.types.source_type
 
-        out["sourceTypeOverride"] = capo_codebuild.types.source_type.serialize_cbor(
+        out["sourceTypeOverride"] = capo_codebuild.types.source_type._serialize_cbor(
             value["source_type_override"]
         )
     if "source_location_override" in value:
@@ -351,7 +351,7 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
     if "source_auth_override" in value:
         import capo_codebuild.types.source_auth
 
-        out["sourceAuthOverride"] = capo_codebuild.types.source_auth.serialize_cbor(
+        out["sourceAuthOverride"] = capo_codebuild.types.source_auth._serialize_cbor(
             value["source_auth_override"]
         )
     if "git_clone_depth_override" in value:
@@ -360,7 +360,7 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.git_submodules_config
 
         out["gitSubmodulesConfigOverride"] = (
-            capo_codebuild.types.git_submodules_config.serialize_cbor(
+            capo_codebuild.types.git_submodules_config._serialize_cbor(
                 value["git_submodules_config_override"]
             )
         )
@@ -376,7 +376,7 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.environment_type
 
         out["environmentTypeOverride"] = (
-            capo_codebuild.types.environment_type.serialize_cbor(
+            capo_codebuild.types.environment_type._serialize_cbor(
                 value["environment_type_override"]
             )
         )
@@ -385,7 +385,7 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
     if "compute_type_override" in value:
         import capo_codebuild.types.compute_type
 
-        out["computeTypeOverride"] = capo_codebuild.types.compute_type.serialize_cbor(
+        out["computeTypeOverride"] = capo_codebuild.types.compute_type._serialize_cbor(
             value["compute_type_override"]
         )
     if "certificate_override" in value:
@@ -393,7 +393,7 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
     if "cache_override" in value:
         import capo_codebuild.types.project_cache
 
-        out["cacheOverride"] = capo_codebuild.types.project_cache.serialize_cbor(
+        out["cacheOverride"] = capo_codebuild.types.project_cache._serialize_cbor(
             value["cache_override"]
         )
     if "service_role_override" in value:
@@ -415,14 +415,14 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
     if "logs_config_override" in value:
         import capo_codebuild.types.logs_config
 
-        out["logsConfigOverride"] = capo_codebuild.types.logs_config.serialize_cbor(
+        out["logsConfigOverride"] = capo_codebuild.types.logs_config._serialize_cbor(
             value["logs_config_override"]
         )
     if "registry_credential_override" in value:
         import capo_codebuild.types.registry_credential
 
         out["registryCredentialOverride"] = (
-            capo_codebuild.types.registry_credential.serialize_cbor(
+            capo_codebuild.types.registry_credential._serialize_cbor(
                 value["registry_credential_override"]
             )
         )
@@ -430,7 +430,7 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.image_pull_credentials_type
 
         out["imagePullCredentialsTypeOverride"] = (
-            capo_codebuild.types.image_pull_credentials_type.serialize_cbor(
+            capo_codebuild.types.image_pull_credentials_type._serialize_cbor(
                 value["image_pull_credentials_type_override"]
             )
         )
@@ -438,7 +438,7 @@ def serialize_cbor(value: StartBuildBatchInput) -> dict:
         import capo_codebuild.types.project_build_batch_config
 
         out["buildBatchConfigOverride"] = (
-            capo_codebuild.types.project_build_batch_config.serialize_cbor(
+            capo_codebuild.types.project_build_batch_config._serialize_cbor(
                 value["build_batch_config_override"]
             )
         )

@@ -19,28 +19,28 @@ class AssetBundleResourcePermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleResourcePermissions) -> dict:
+def _serialize_json(value: AssetBundleResourcePermissions) -> dict:
     out: dict = {}
     import capo_quicksight.types.asset_bundle_principal_list
 
     out["Principals"] = (
-        capo_quicksight.types.asset_bundle_principal_list.serialize_json(
+        capo_quicksight.types.asset_bundle_principal_list._serialize_json(
             value["principals"]
         )
     )
     import capo_quicksight.types.action_list
 
-    out["Actions"] = capo_quicksight.types.action_list.serialize_json(value["actions"])
+    out["Actions"] = capo_quicksight.types.action_list._serialize_json(value["actions"])
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleResourcePermissions:
+def _deserialize_json(data: dict) -> AssetBundleResourcePermissions:
     out: AssetBundleResourcePermissions = {}  # type: ignore[typeddict-item]
     if data.get("Principals") is not None:
         import capo_quicksight.types.asset_bundle_principal_list
 
         out["principals"] = (
-            capo_quicksight.types.asset_bundle_principal_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_principal_list._deserialize_json(
                 data["Principals"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> AssetBundleResourcePermissions:
     if data.get("Actions") is not None:
         import capo_quicksight.types.action_list
 
-        out["actions"] = capo_quicksight.types.action_list.deserialize_json(
+        out["actions"] = capo_quicksight.types.action_list._deserialize_json(
             data["Actions"]
         )
     else:

@@ -16,13 +16,13 @@ class PutResourcePolicyResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PutResourcePolicyResult:
+def _deserialize_query(el: Element) -> PutResourcePolicyResult:
     out: PutResourcePolicyResult = {}  # type: ignore[typeddict-item]
     child_resource_policy = el.find("ResourcePolicy")
     if child_resource_policy is not None:
         import capo_redshift.types.resource_policy
 
-        out["resource_policy"] = capo_redshift.types.resource_policy.deserialize_query(
+        out["resource_policy"] = capo_redshift.types.resource_policy._deserialize_query(
             child_resource_policy
         )
     return out

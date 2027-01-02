@@ -14,21 +14,21 @@ class CustomerContact(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerContact) -> dict:
+def _serialize_aws_json_1_0(value: CustomerContact) -> dict:
     out: dict = {}
     if "email" in value:
         out["email"] = value["email"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomerContact:
+def _deserialize_aws_json_1_0(data: dict) -> CustomerContact:
     out: CustomerContact = {}  # type: ignore[typeddict-item]
     if data.get("email") is not None:
         out["email"] = data["email"]
     return out
 
 
-def redact_sensitive(value: CustomerContact) -> dict[str, Any]:
+def _redact_sensitive(value: CustomerContact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

@@ -29,7 +29,7 @@ class UpdateArtifactRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateArtifactRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateArtifactRequest) -> dict:
     out: dict = {}
     if "artifact_arn" in value:
         out["ArtifactArn"] = value["artifact_arn"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateArtifactRequest) -> dict:
         import capo_sagemaker.types.artifact_properties
 
         out["Properties"] = (
-            capo_sagemaker.types.artifact_properties.serialize_aws_json_1_1(
+            capo_sagemaker.types.artifact_properties._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: UpdateArtifactRequest) -> dict:
         import capo_sagemaker.types.list_lineage_entity_parameter_key
 
         out["PropertiesToRemove"] = (
-            capo_sagemaker.types.list_lineage_entity_parameter_key.serialize_aws_json_1_1(
+            capo_sagemaker.types.list_lineage_entity_parameter_key._serialize_aws_json_1_1(
                 value["properties_to_remove"]
             )
         )

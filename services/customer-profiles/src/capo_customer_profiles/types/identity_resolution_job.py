@@ -38,7 +38,7 @@ class IdentityResolutionJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentityResolutionJob:
+def _deserialize_json(data: dict) -> IdentityResolutionJob:
     out: IdentityResolutionJob = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -48,33 +48,35 @@ def deserialize_json(data: dict) -> IdentityResolutionJob:
         import capo_customer_profiles.types.identity_resolution_job_status
 
         out["status"] = (
-            capo_customer_profiles.types.identity_resolution_job_status.deserialize_json(
+            capo_customer_profiles.types.identity_resolution_job_status._deserialize_json(
                 data["Status"]
             )
         )
     if data.get("JobStartTime") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["job_start_time"] = capo_customer_profiles.types.timestamp.deserialize_json(
-            data["JobStartTime"]
+        out["job_start_time"] = (
+            capo_customer_profiles.types.timestamp._deserialize_json(
+                data["JobStartTime"]
+            )
         )
     if data.get("JobEndTime") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["job_end_time"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["job_end_time"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["JobEndTime"]
         )
     if data.get("JobStats") is not None:
         import capo_customer_profiles.types.job_stats
 
-        out["job_stats"] = capo_customer_profiles.types.job_stats.deserialize_json(
+        out["job_stats"] = capo_customer_profiles.types.job_stats._deserialize_json(
             data["JobStats"]
         )
     if data.get("ExportingLocation") is not None:
         import capo_customer_profiles.types.exporting_location
 
         out["exporting_location"] = (
-            capo_customer_profiles.types.exporting_location.deserialize_json(
+            capo_customer_profiles.types.exporting_location._deserialize_json(
                 data["ExportingLocation"]
             )
         )

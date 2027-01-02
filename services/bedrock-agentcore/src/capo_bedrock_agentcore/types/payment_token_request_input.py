@@ -40,7 +40,7 @@ PaymentTokenRequestInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentTokenRequestInput) -> dict:
+def _serialize_json(value: PaymentTokenRequestInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PaymentTokenRequestInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: PaymentTokenRequestInput) -> dict:
         import capo_bedrock_agentcore.types.coinbase_cdp_token_request_input
 
         return {
-            "coinbaseCdpTokenRequest": capo_bedrock_agentcore.types.coinbase_cdp_token_request_input.serialize_json(
+            "coinbaseCdpTokenRequest": capo_bedrock_agentcore.types.coinbase_cdp_token_request_input._serialize_json(
                 value["coinbaseCdpTokenRequest"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: PaymentTokenRequestInput) -> dict:
         import capo_bedrock_agentcore.types.stripe_privy_token_request_input
 
         return {
-            "stripePrivyTokenRequest": capo_bedrock_agentcore.types.stripe_privy_token_request_input.serialize_json(
+            "stripePrivyTokenRequest": capo_bedrock_agentcore.types.stripe_privy_token_request_input._serialize_json(
                 value["stripePrivyTokenRequest"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: PaymentTokenRequestInput) -> dict:
         import capo_bedrock_agentcore.types.stripe_token_request_input
 
         return {
-            "stripeTokenRequest": capo_bedrock_agentcore.types.stripe_token_request_input.serialize_json(
+            "stripeTokenRequest": capo_bedrock_agentcore.types.stripe_token_request_input._serialize_json(
                 value["stripeTokenRequest"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: PaymentTokenRequestInput) -> dict:
         import capo_bedrock_agentcore.types.pay_pal_token_request_input
 
         return {
-            "payPalTokenRequest": capo_bedrock_agentcore.types.pay_pal_token_request_input.serialize_json(
+            "payPalTokenRequest": capo_bedrock_agentcore.types.pay_pal_token_request_input._serialize_json(
                 value["payPalTokenRequest"]
             )
         }
@@ -81,13 +81,13 @@ def serialize_json(value: PaymentTokenRequestInput) -> dict:
         raise SerializationError("PaymentTokenRequestInput: no variant present")
 
 
-def redact_sensitive(value: PaymentTokenRequestInput) -> dict[str, Any]:
+def _redact_sensitive(value: PaymentTokenRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stripePrivyTokenRequest" in value:
         import capo_bedrock_agentcore.types.stripe_privy_token_request_input
 
         out["stripePrivyTokenRequest"] = (
-            capo_bedrock_agentcore.types.stripe_privy_token_request_input.redact_sensitive(
+            capo_bedrock_agentcore.types.stripe_privy_token_request_input._redact_sensitive(
                 value["stripePrivyTokenRequest"]
             )
         )

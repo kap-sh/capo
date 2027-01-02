@@ -24,34 +24,34 @@ class IcebergOptimizationPropertiesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IcebergOptimizationPropertiesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergOptimizationPropertiesOutput:
     out: IcebergOptimizationPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
     if data.get("Compaction") is not None:
         import capo_glue.types.parameters_map
 
-        out["compaction"] = capo_glue.types.parameters_map.deserialize_aws_json_1_1(
+        out["compaction"] = capo_glue.types.parameters_map._deserialize_aws_json_1_1(
             data["Compaction"]
         )
     if data.get("Retention") is not None:
         import capo_glue.types.parameters_map
 
-        out["retention"] = capo_glue.types.parameters_map.deserialize_aws_json_1_1(
+        out["retention"] = capo_glue.types.parameters_map._deserialize_aws_json_1_1(
             data["Retention"]
         )
     if data.get("OrphanFileDeletion") is not None:
         import capo_glue.types.parameters_map
 
         out["orphan_file_deletion"] = (
-            capo_glue.types.parameters_map.deserialize_aws_json_1_1(
+            capo_glue.types.parameters_map._deserialize_aws_json_1_1(
                 data["OrphanFileDeletion"]
             )
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_glue.types.timestamp
 
-        out["last_updated_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_updated_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastUpdatedTime"]
         )
     return out

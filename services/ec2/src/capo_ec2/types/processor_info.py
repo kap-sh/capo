@@ -33,14 +33,14 @@ class ProcessorInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ProcessorInfo:
+def _deserialize_ec2_query(el: Element) -> ProcessorInfo:
     out: ProcessorInfo = {}  # type: ignore[typeddict-item]
     child_supported_architectures = el.find("supportedArchitectures")
     if child_supported_architectures is not None:
         import capo_ec2.types.architecture_type_list
 
         out["supported_architectures"] = (
-            capo_ec2.types.architecture_type_list.deserialize_ec2_query(
+            capo_ec2.types.architecture_type_list._deserialize_ec2_query(
                 child_supported_architectures
             )
         )
@@ -54,7 +54,7 @@ def deserialize_ec2_query(el: Element) -> ProcessorInfo:
         import capo_ec2.types.supported_additional_processor_feature_list
 
         out["supported_features"] = (
-            capo_ec2.types.supported_additional_processor_feature_list.deserialize_ec2_query(
+            capo_ec2.types.supported_additional_processor_feature_list._deserialize_ec2_query(
                 child_supported_features
             )
         )

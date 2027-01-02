@@ -22,13 +22,15 @@ class ImportCertificateAuthorityCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportCertificateAuthorityCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: ImportCertificateAuthorityCertificateRequest,
+) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     import capo_acm_pca.types.certificate_body_blob
 
     out["Certificate"] = (
-        capo_acm_pca.types.certificate_body_blob.serialize_aws_json_1_1(
+        capo_acm_pca.types.certificate_body_blob._serialize_aws_json_1_1(
             value["certificate"]
         )
     )
@@ -36,7 +38,7 @@ def serialize_aws_json_1_1(value: ImportCertificateAuthorityCertificateRequest) 
         import capo_acm_pca.types.certificate_chain_blob
 
         out["CertificateChain"] = (
-            capo_acm_pca.types.certificate_chain_blob.serialize_aws_json_1_1(
+            capo_acm_pca.types.certificate_chain_blob._serialize_aws_json_1_1(
                 value["certificate_chain"]
             )
         )
@@ -44,19 +46,19 @@ def serialize_aws_json_1_1(value: ImportCertificateAuthorityCertificateRequest) 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportCertificateAuthorityCertificateRequest) -> dict:
+def _serialize_cbor(value: ImportCertificateAuthorityCertificateRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     import capo_acm_pca.types.certificate_body_blob
 
-    out["Certificate"] = capo_acm_pca.types.certificate_body_blob.serialize_cbor(
+    out["Certificate"] = capo_acm_pca.types.certificate_body_blob._serialize_cbor(
         value["certificate"]
     )
     if "certificate_chain" in value:
         import capo_acm_pca.types.certificate_chain_blob
 
         out["CertificateChain"] = (
-            capo_acm_pca.types.certificate_chain_blob.serialize_cbor(
+            capo_acm_pca.types.certificate_chain_blob._serialize_cbor(
                 value["certificate_chain"]
             )
         )

@@ -17,12 +17,12 @@ class ResourceAccessPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceAccessPolicy) -> dict:
+def _serialize_json(value: ResourceAccessPolicy) -> dict:
     out: dict = {}
     if "permission" in value:
         import capo_greengrass.types.permission
 
-        out["Permission"] = capo_greengrass.types.permission.serialize_json(
+        out["Permission"] = capo_greengrass.types.permission._serialize_json(
             value["permission"]
         )
     if "resource_id" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: ResourceAccessPolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResourceAccessPolicy:
+def _deserialize_json(data: dict) -> ResourceAccessPolicy:
     out: ResourceAccessPolicy = {}  # type: ignore[typeddict-item]
     if data.get("Permission") is not None:
         import capo_greengrass.types.permission
 
-        out["permission"] = capo_greengrass.types.permission.deserialize_json(
+        out["permission"] = capo_greengrass.types.permission._deserialize_json(
             data["Permission"]
         )
     if data.get("ResourceId") is not None:

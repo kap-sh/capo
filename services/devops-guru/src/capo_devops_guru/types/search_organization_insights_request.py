@@ -32,25 +32,25 @@ class SearchOrganizationInsightsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchOrganizationInsightsRequest) -> dict:
+def _serialize_json(value: SearchOrganizationInsightsRequest) -> dict:
     out: dict = {}
     import capo_devops_guru.types.search_insights_account_id_list
 
     out["AccountIds"] = (
-        capo_devops_guru.types.search_insights_account_id_list.serialize_json(
+        capo_devops_guru.types.search_insights_account_id_list._serialize_json(
             value["account_ids"]
         )
     )
     import capo_devops_guru.types.start_time_range
 
-    out["StartTimeRange"] = capo_devops_guru.types.start_time_range.serialize_json(
+    out["StartTimeRange"] = capo_devops_guru.types.start_time_range._serialize_json(
         value["start_time_range"]
     )
     if "filters" in value:
         import capo_devops_guru.types.search_organization_insights_filters
 
         out["Filters"] = (
-            capo_devops_guru.types.search_organization_insights_filters.serialize_json(
+            capo_devops_guru.types.search_organization_insights_filters._serialize_json(
                 value["filters"]
             )
         )
@@ -60,5 +60,5 @@ def serialize_json(value: SearchOrganizationInsightsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     import capo_devops_guru.types.insight_type
 
-    out["Type"] = capo_devops_guru.types.insight_type.serialize_json(value["type"])
+    out["Type"] = capo_devops_guru.types.insight_type._serialize_json(value["type"])
     return out

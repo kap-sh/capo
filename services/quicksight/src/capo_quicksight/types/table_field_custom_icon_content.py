@@ -16,23 +16,23 @@ class TableFieldCustomIconContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableFieldCustomIconContent) -> dict:
+def _serialize_json(value: TableFieldCustomIconContent) -> dict:
     out: dict = {}
     if "icon" in value:
         import capo_quicksight.types.table_field_icon_set_type
 
-        out["Icon"] = capo_quicksight.types.table_field_icon_set_type.serialize_json(
+        out["Icon"] = capo_quicksight.types.table_field_icon_set_type._serialize_json(
             value["icon"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableFieldCustomIconContent:
+def _deserialize_json(data: dict) -> TableFieldCustomIconContent:
     out: TableFieldCustomIconContent = {}  # type: ignore[typeddict-item]
     if data.get("Icon") is not None:
         import capo_quicksight.types.table_field_icon_set_type
 
-        out["icon"] = capo_quicksight.types.table_field_icon_set_type.deserialize_json(
+        out["icon"] = capo_quicksight.types.table_field_icon_set_type._deserialize_json(
             data["Icon"]
         )
     return out

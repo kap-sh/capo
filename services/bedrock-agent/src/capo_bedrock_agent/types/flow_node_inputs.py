@@ -11,30 +11,30 @@ FlowNodeInputs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowNodeInputs) -> list:
+def _serialize_json(value: FlowNodeInputs) -> list:
     import capo_bedrock_agent.types.flow_node_input
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.flow_node_input.serialize_json(item))
+        out.append(capo_bedrock_agent.types.flow_node_input._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FlowNodeInputs:
+def _deserialize_json(data: list) -> FlowNodeInputs:
     import capo_bedrock_agent.types.flow_node_input
 
     out: FlowNodeInputs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agent.types.flow_node_input.deserialize_json(item))
+        out.append(capo_bedrock_agent.types.flow_node_input._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: FlowNodeInputs) -> list[Any]:
+def _redact_sensitive(value: FlowNodeInputs) -> list[Any]:
     import capo_bedrock_agent.types.flow_node_input
 
     return [
-        capo_bedrock_agent.types.flow_node_input.redact_sensitive(item)
+        capo_bedrock_agent.types.flow_node_input._redact_sensitive(item)
         for item in value
     ]

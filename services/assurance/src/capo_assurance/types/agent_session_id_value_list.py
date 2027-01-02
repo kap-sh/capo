@@ -11,5 +11,5 @@ AgentSessionIdValueList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentSessionIdValueList) -> list:
+def _serialize_cbor(value: AgentSessionIdValueList) -> list:
     return list(value)

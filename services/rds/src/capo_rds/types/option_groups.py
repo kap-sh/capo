@@ -21,14 +21,16 @@ class OptionGroups(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionGroups:
+def _deserialize_query(el: Element) -> OptionGroups:
     out: OptionGroups = {}  # type: ignore[typeddict-item]
     child_option_groups_list = el.find("OptionGroupsList")
     if child_option_groups_list is not None:
         import capo_rds.types.option_groups_list
 
-        out["option_groups_list"] = capo_rds.types.option_groups_list.deserialize_query(
-            child_option_groups_list
+        out["option_groups_list"] = (
+            capo_rds.types.option_groups_list._deserialize_query(
+                child_option_groups_list
+            )
         )
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -36,12 +38,12 @@ def deserialize_query(el: Element) -> OptionGroups:
     return out
 
 
-def redact_sensitive(value: OptionGroups) -> dict[str, Any]:
+def _redact_sensitive(value: OptionGroups) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "option_groups_list" in value:
         import capo_rds.types.option_groups_list
 
-        out["option_groups_list"] = capo_rds.types.option_groups_list.redact_sensitive(
+        out["option_groups_list"] = capo_rds.types.option_groups_list._redact_sensitive(
             value["option_groups_list"]
         )
     return out

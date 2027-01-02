@@ -42,39 +42,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_acm_pca.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArgsException":
-            raise capo_acm_pca.errors.invalid_args_exception.InvalidArgsException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.invalid_args_exception.InvalidArgsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArnException":
-            raise capo_acm_pca.errors.invalid_arn_exception.InvalidArnException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.invalid_arn_exception.InvalidArnException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidStateException":
-            raise capo_acm_pca.errors.invalid_state_exception.InvalidStateException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.invalid_state_exception.InvalidStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_acm_pca.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MalformedCSRException":
-            raise capo_acm_pca.errors.malformed_csr_exception.MalformedCSRException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.malformed_csr_exception.MalformedCSRException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RequestFailedException":
-            raise capo_acm_pca.errors.request_failed_exception.RequestFailedException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.request_failed_exception.RequestFailedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RequestInProgressException":
-            raise capo_acm_pca.errors.request_in_progress_exception.RequestInProgressException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.request_in_progress_exception.RequestInProgressException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -85,7 +85,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_acm_pca.types.issue_certificate_response.IssueCertificateResponse:
     out: capo_acm_pca.types.issue_certificate_response.IssueCertificateResponse = (
-        capo_acm_pca.types.issue_certificate_response.deserialize_aws_json_1_1(
+        capo_acm_pca.types.issue_certificate_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -96,7 +96,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_acm_pca.types.issue_certificate_response.IssueCertificateResponse:
     out: capo_acm_pca.types.issue_certificate_response.IssueCertificateResponse = (
-        capo_acm_pca.types.issue_certificate_response.deserialize_aws_json_1_1(
+        capo_acm_pca.types.issue_certificate_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -148,7 +148,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ACMPrivateCA.IssueCertificate"
     body: bytes | None = json.dumps(
-        capo_acm_pca.types.issue_certificate_request.serialize_aws_json_1_1(input_),
+        capo_acm_pca.types.issue_certificate_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

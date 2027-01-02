@@ -11,7 +11,7 @@ NetworkInterfaceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NetworkInterfaceList:
+def _deserialize_aws_json_1_1(data: list) -> NetworkInterfaceList:
     import capo_redshift_serverless.types.network_interface
 
     out: NetworkInterfaceList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> NetworkInterfaceList:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.network_interface.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.network_interface._deserialize_aws_json_1_1(
                 item
             )
         )

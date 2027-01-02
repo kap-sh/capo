@@ -23,30 +23,30 @@ class SimpleEmail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimpleEmail) -> dict:
+def _serialize_json(value: SimpleEmail) -> dict:
     out: dict = {}
     if "html_part" in value:
         import capo_pinpoint.types.simple_email_part
 
-        out["HtmlPart"] = capo_pinpoint.types.simple_email_part.serialize_json(
+        out["HtmlPart"] = capo_pinpoint.types.simple_email_part._serialize_json(
             value["html_part"]
         )
     if "subject" in value:
         import capo_pinpoint.types.simple_email_part
 
-        out["Subject"] = capo_pinpoint.types.simple_email_part.serialize_json(
+        out["Subject"] = capo_pinpoint.types.simple_email_part._serialize_json(
             value["subject"]
         )
     if "text_part" in value:
         import capo_pinpoint.types.simple_email_part
 
-        out["TextPart"] = capo_pinpoint.types.simple_email_part.serialize_json(
+        out["TextPart"] = capo_pinpoint.types.simple_email_part._serialize_json(
             value["text_part"]
         )
     if "headers" in value:
         import capo_pinpoint.types.list_of_message_header
 
-        out["Headers"] = capo_pinpoint.types.list_of_message_header.serialize_json(
+        out["Headers"] = capo_pinpoint.types.list_of_message_header._serialize_json(
             value["headers"]
         )
     return out

@@ -26,7 +26,7 @@ class AutomatedReasoningPolicyReportSourceDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyReportSourceDocument:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyReportSourceDocument:
     out: AutomatedReasoningPolicyReportSourceDocument = {}  # type: ignore[typeddict-item]
     if data.get("documentName") is not None:
         out["document_name"] = data["documentName"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyReportSourceDocument
         import capo_bedrock.types.automated_reasoning_policy_atomic_statement_list
 
         out["atomic_statements"] = (
-            capo_bedrock.types.automated_reasoning_policy_atomic_statement_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_atomic_statement_list._deserialize_json(
                 data["atomicStatements"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyReportSourceDocument
         import capo_bedrock.types.automated_reasoning_policy_annotated_chunk_list
 
         out["document_content"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotated_chunk_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_annotated_chunk_list._deserialize_json(
                 data["documentContent"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyReportSourceDocument
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyReportSourceDocument,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -73,7 +73,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_atomic_statement_list
 
         out["atomic_statements"] = (
-            capo_bedrock.types.automated_reasoning_policy_atomic_statement_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_atomic_statement_list._redact_sensitive(
                 value["atomic_statements"]
             )
         )
@@ -81,7 +81,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_annotated_chunk_list
 
         out["document_content"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotated_chunk_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_annotated_chunk_list._redact_sensitive(
                 value["document_content"]
             )
         )

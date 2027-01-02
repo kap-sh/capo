@@ -10,9 +10,9 @@ Quality: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Quality) -> str:
+def _serialize_json(value: Quality) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Quality:
+def _deserialize_json(data: str) -> Quality:
     return cast(Quality, data)

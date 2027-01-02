@@ -16,13 +16,13 @@ class ListResourceSnapshotJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListResourceSnapshotJobsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListResourceSnapshotJobsResponse:
     out: ListResourceSnapshotJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceSnapshotJobSummaries") is not None:
         import capo_partnercentral_selling.types.resource_snapshot_job_summary_list
 
         out["resource_snapshot_job_summaries"] = (
-            capo_partnercentral_selling.types.resource_snapshot_job_summary_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.resource_snapshot_job_summary_list._deserialize_aws_json_1_0(
                 data["ResourceSnapshotJobSummaries"]
             )
         )

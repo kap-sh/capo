@@ -26,7 +26,7 @@ class ReadSetUploadPartListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadSetUploadPartListItem:
+def _deserialize_json(data: dict) -> ReadSetUploadPartListItem:
     out: ReadSetUploadPartListItem = {}  # type: ignore[typeddict-item]
     if data.get("partNumber") is not None:
         out["part_number"] = data["partNumber"]

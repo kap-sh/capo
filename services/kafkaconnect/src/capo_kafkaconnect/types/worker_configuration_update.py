@@ -17,7 +17,7 @@ class WorkerConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerConfigurationUpdate) -> dict:
+def _serialize_json(value: WorkerConfigurationUpdate) -> dict:
     out: dict = {}
     out["revision"] = value["revision"]
     out["workerConfigurationArn"] = value["worker_configuration_arn"]

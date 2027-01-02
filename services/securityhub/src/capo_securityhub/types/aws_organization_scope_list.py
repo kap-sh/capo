@@ -11,21 +11,23 @@ AwsOrganizationScopeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsOrganizationScopeList) -> list:
+def _serialize_json(value: AwsOrganizationScopeList) -> list:
     import capo_securityhub.types.aws_organization_scope
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.aws_organization_scope.serialize_json(item))
+        out.append(capo_securityhub.types.aws_organization_scope._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AwsOrganizationScopeList:
+def _deserialize_json(data: list) -> AwsOrganizationScopeList:
     import capo_securityhub.types.aws_organization_scope
 
     out: AwsOrganizationScopeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.aws_organization_scope.deserialize_json(item))
+        out.append(
+            capo_securityhub.types.aws_organization_scope._deserialize_json(item)
+        )
     return out

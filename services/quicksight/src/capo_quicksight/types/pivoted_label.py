@@ -20,7 +20,7 @@ class PivotedLabel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotedLabel) -> dict:
+def _serialize_json(value: PivotedLabel) -> dict:
     out: dict = {}
     out["LabelName"] = value["label_name"]
     out["NewColumnName"] = value["new_column_name"]
@@ -28,7 +28,7 @@ def serialize_json(value: PivotedLabel) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PivotedLabel:
+def _deserialize_json(data: dict) -> PivotedLabel:
     out: PivotedLabel = {}  # type: ignore[typeddict-item]
     if data.get("LabelName") is not None:
         out["label_name"] = data["LabelName"]

@@ -11,7 +11,7 @@ RouteSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteSummaries:
+def _deserialize_json(data: list) -> RouteSummaries:
     import capo_migration_hub_refactor_spaces.types.route_summary
 
     out: RouteSummaries = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> RouteSummaries:
         if item is None:
             continue
         out.append(
-            capo_migration_hub_refactor_spaces.types.route_summary.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.route_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteSummaries) -> list[Any]:
+def _redact_sensitive(value: RouteSummaries) -> list[Any]:
     import capo_migration_hub_refactor_spaces.types.route_summary
 
     return [
-        capo_migration_hub_refactor_spaces.types.route_summary.redact_sensitive(item)
+        capo_migration_hub_refactor_spaces.types.route_summary._redact_sensitive(item)
         for item in value
     ]

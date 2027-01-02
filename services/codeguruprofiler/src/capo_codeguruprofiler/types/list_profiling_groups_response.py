@@ -26,13 +26,13 @@ class ListProfilingGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProfilingGroupsResponse:
+def _deserialize_json(data: dict) -> ListProfilingGroupsResponse:
     out: ListProfilingGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("profilingGroupNames") is not None:
         import capo_codeguruprofiler.types.profiling_group_names
 
         out["profiling_group_names"] = (
-            capo_codeguruprofiler.types.profiling_group_names.deserialize_json(
+            capo_codeguruprofiler.types.profiling_group_names._deserialize_json(
                 data["profilingGroupNames"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ListProfilingGroupsResponse:
         import capo_codeguruprofiler.types.profiling_group_descriptions
 
         out["profiling_groups"] = (
-            capo_codeguruprofiler.types.profiling_group_descriptions.deserialize_json(
+            capo_codeguruprofiler.types.profiling_group_descriptions._deserialize_json(
                 data["profilingGroups"]
             )
         )

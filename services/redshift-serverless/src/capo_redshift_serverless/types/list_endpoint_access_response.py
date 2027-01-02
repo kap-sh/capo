@@ -16,7 +16,7 @@ class ListEndpointAccessResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEndpointAccessResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListEndpointAccessResponse:
     out: ListEndpointAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListEndpointAccessResponse:
         import capo_redshift_serverless.types.endpoint_access_list
 
         out["endpoints"] = (
-            capo_redshift_serverless.types.endpoint_access_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.endpoint_access_list._deserialize_aws_json_1_1(
                 data["endpoints"]
             )
         )

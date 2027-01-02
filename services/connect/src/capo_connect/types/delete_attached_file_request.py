@@ -20,6 +20,6 @@ class DeleteAttachedFileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAttachedFileRequest) -> dict:
+def _serialize_json(value: DeleteAttachedFileRequest) -> dict:
     out: dict = {}
     return out

@@ -20,7 +20,7 @@ class ControlReferenceDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ControlReferenceDetail:
+def _deserialize_cbor(data: dict) -> ControlReferenceDetail:
     out: ControlReferenceDetail = {}  # type: ignore[typeddict-item]
     if data.get("framework") is not None:
         out["framework"] = data["framework"]
@@ -37,7 +37,7 @@ def deserialize_cbor(data: dict) -> ControlReferenceDetail:
     if data.get("linkSource") is not None:
         import capo_assurance.types.link_source
 
-        out["link_source"] = capo_assurance.types.link_source.deserialize_cbor(
+        out["link_source"] = capo_assurance.types.link_source._deserialize_cbor(
             data["linkSource"]
         )
     return out

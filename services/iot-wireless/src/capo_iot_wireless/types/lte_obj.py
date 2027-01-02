@@ -43,7 +43,7 @@ class LteObj(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LteObj) -> dict:
+def _serialize_json(value: LteObj) -> dict:
     out: dict = {}
     out["Mcc"] = value["mcc"]
     out["Mnc"] = value["mnc"]
@@ -53,7 +53,7 @@ def serialize_json(value: LteObj) -> dict:
     if "lte_local_id" in value:
         import capo_iot_wireless.types.lte_local_id
 
-        out["LteLocalId"] = capo_iot_wireless.types.lte_local_id.serialize_json(
+        out["LteLocalId"] = capo_iot_wireless.types.lte_local_id._serialize_json(
             value["lte_local_id"]
         )
     if "lte_timing_advance" in value:
@@ -74,7 +74,7 @@ def serialize_json(value: LteObj) -> dict:
     if "lte_nmr" in value:
         import capo_iot_wireless.types.lte_nmr_list
 
-        out["LteNmr"] = capo_iot_wireless.types.lte_nmr_list.serialize_json(
+        out["LteNmr"] = capo_iot_wireless.types.lte_nmr_list._serialize_json(
             value["lte_nmr"]
         )
     return out

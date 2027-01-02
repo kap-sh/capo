@@ -27,7 +27,7 @@ class CreatePermissionGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePermissionGroupRequest) -> dict:
+def _serialize_json(value: CreatePermissionGroupRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -35,7 +35,7 @@ def serialize_json(value: CreatePermissionGroupRequest) -> dict:
     import capo_finspace_data.types.application_permission_list
 
     out["applicationPermissions"] = (
-        capo_finspace_data.types.application_permission_list.serialize_json(
+        capo_finspace_data.types.application_permission_list._serialize_json(
             value["application_permissions"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_json(value: CreatePermissionGroupRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreatePermissionGroupRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePermissionGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

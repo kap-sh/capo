@@ -36,7 +36,7 @@ class S3TableIntegrationSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3TableIntegrationSource:
+def _deserialize_aws_json_1_1(data: dict) -> S3TableIntegrationSource:
     out: S3TableIntegrationSource = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3TableIntegrationSource:
         import capo_cloudwatch_logs.types.data_source
 
         out["data_source"] = (
-            capo_cloudwatch_logs.types.data_source.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.data_source._deserialize_aws_json_1_1(
                 data["dataSource"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3TableIntegrationSource:
         import capo_cloudwatch_logs.types.s3_table_integration_source_status
 
         out["status"] = (
-            capo_cloudwatch_logs.types.s3_table_integration_source_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.s3_table_integration_source_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

@@ -24,7 +24,7 @@ class GenerateRandomRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerateRandomRequest) -> dict:
+def _serialize_aws_json_1_1(value: GenerateRandomRequest) -> dict:
     out: dict = {}
     if "number_of_bytes" in value:
         out["NumberOfBytes"] = value["number_of_bytes"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: GenerateRandomRequest) -> dict:
     if "recipient" in value:
         import capo_kms.types.recipient_info
 
-        out["Recipient"] = capo_kms.types.recipient_info.serialize_aws_json_1_1(
+        out["Recipient"] = capo_kms.types.recipient_info._serialize_aws_json_1_1(
             value["recipient"]
         )
     return out

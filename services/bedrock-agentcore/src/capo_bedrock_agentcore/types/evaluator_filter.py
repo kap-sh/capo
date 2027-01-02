@@ -30,7 +30,7 @@ class EvaluatorFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorFilter) -> dict:
+def _serialize_json(value: EvaluatorFilter) -> dict:
     out: dict = {}
     out["evaluatorId"] = value["evaluator_id"]
     if "evaluation_dimension_name" in value:
@@ -38,27 +38,27 @@ def serialize_json(value: EvaluatorFilter) -> dict:
     import capo_bedrock_agentcore.types.generation_filter_operator
 
     out["operator"] = (
-        capo_bedrock_agentcore.types.generation_filter_operator.serialize_json(
+        capo_bedrock_agentcore.types.generation_filter_operator._serialize_json(
             value["operator"]
         )
     )
     import capo_bedrock_agentcore.types.generation_filter_value
 
-    out["value"] = capo_bedrock_agentcore.types.generation_filter_value.serialize_json(
+    out["value"] = capo_bedrock_agentcore.types.generation_filter_value._serialize_json(
         value["value"]
     )
     if "aggregation" in value:
         import capo_bedrock_agentcore.types.result_aggregation
 
         out["aggregation"] = (
-            capo_bedrock_agentcore.types.result_aggregation.serialize_json(
+            capo_bedrock_agentcore.types.result_aggregation._serialize_json(
                 value["aggregation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluatorFilter:
+def _deserialize_json(data: dict) -> EvaluatorFilter:
     out: EvaluatorFilter = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorId") is not None:
         out["evaluator_id"] = data["evaluatorId"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> EvaluatorFilter:
         import capo_bedrock_agentcore.types.generation_filter_operator
 
         out["operator"] = (
-            capo_bedrock_agentcore.types.generation_filter_operator.deserialize_json(
+            capo_bedrock_agentcore.types.generation_filter_operator._deserialize_json(
                 data["operator"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> EvaluatorFilter:
         import capo_bedrock_agentcore.types.generation_filter_value
 
         out["value"] = (
-            capo_bedrock_agentcore.types.generation_filter_value.deserialize_json(
+            capo_bedrock_agentcore.types.generation_filter_value._deserialize_json(
                 data["value"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> EvaluatorFilter:
         import capo_bedrock_agentcore.types.result_aggregation
 
         out["aggregation"] = (
-            capo_bedrock_agentcore.types.result_aggregation.deserialize_json(
+            capo_bedrock_agentcore.types.result_aggregation._deserialize_json(
                 data["aggregation"]
             )
         )

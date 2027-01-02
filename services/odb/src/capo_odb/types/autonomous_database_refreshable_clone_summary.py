@@ -21,7 +21,7 @@ class AutonomousDatabaseRefreshableCloneSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseRefreshableCloneSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseRefreshableCloneSummary:
     out: AutonomousDatabaseRefreshableCloneSummary = {}  # type: ignore[typeddict-item]
     if data.get("autonomousDatabaseId") is not None:
         out["autonomous_database_id"] = data["autonomousDatabaseId"]

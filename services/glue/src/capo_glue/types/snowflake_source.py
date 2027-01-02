@@ -22,24 +22,24 @@ class SnowflakeSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnowflakeSource) -> dict:
+def _serialize_aws_json_1_1(value: SnowflakeSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.snowflake_node_data
 
-    out["Data"] = capo_glue.types.snowflake_node_data.serialize_aws_json_1_1(
+    out["Data"] = capo_glue.types.snowflake_node_data._serialize_aws_json_1_1(
         value["data"]
     )
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SnowflakeSource:
+def _deserialize_aws_json_1_1(data: dict) -> SnowflakeSource:
     out: SnowflakeSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeSource:
     if data.get("Data") is not None:
         import capo_glue.types.snowflake_node_data
 
-        out["data"] = capo_glue.types.snowflake_node_data.deserialize_aws_json_1_1(
+        out["data"] = capo_glue.types.snowflake_node_data._deserialize_aws_json_1_1(
             data["Data"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeSource:
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

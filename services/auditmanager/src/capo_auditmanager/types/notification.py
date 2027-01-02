@@ -37,7 +37,7 @@ class Notification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Notification:
+def _deserialize_json(data: dict) -> Notification:
     out: Notification = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> Notification:
     if data.get("eventTime") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["event_time"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["event_time"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["eventTime"]
         )
     if data.get("source") is not None:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> Notification:
     return out
 
 
-def redact_sensitive(value: Notification) -> dict[str, Any]:
+def _redact_sensitive(value: Notification) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assessment_name" in value:
         out["assessment_name"] = "*** Sensitive Data Redacted ***"

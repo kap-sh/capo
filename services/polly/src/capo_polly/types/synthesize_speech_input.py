@@ -40,27 +40,27 @@ class SynthesizeSpeechInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SynthesizeSpeechInput) -> dict:
+def _serialize_json(value: SynthesizeSpeechInput) -> dict:
     out: dict = {}
     if "engine" in value:
         import capo_polly.types.engine
 
-        out["Engine"] = capo_polly.types.engine.serialize_json(value["engine"])
+        out["Engine"] = capo_polly.types.engine._serialize_json(value["engine"])
     if "language_code" in value:
         import capo_polly.types.language_code
 
-        out["LanguageCode"] = capo_polly.types.language_code.serialize_json(
+        out["LanguageCode"] = capo_polly.types.language_code._serialize_json(
             value["language_code"]
         )
     if "lexicon_names" in value:
         import capo_polly.types.lexicon_name_list
 
-        out["LexiconNames"] = capo_polly.types.lexicon_name_list.serialize_json(
+        out["LexiconNames"] = capo_polly.types.lexicon_name_list._serialize_json(
             value["lexicon_names"]
         )
     import capo_polly.types.output_format
 
-    out["OutputFormat"] = capo_polly.types.output_format.serialize_json(
+    out["OutputFormat"] = capo_polly.types.output_format._serialize_json(
         value["output_format"]
     )
     if "sample_rate" in value:
@@ -68,15 +68,15 @@ def serialize_json(value: SynthesizeSpeechInput) -> dict:
     if "speech_mark_types" in value:
         import capo_polly.types.speech_mark_type_list
 
-        out["SpeechMarkTypes"] = capo_polly.types.speech_mark_type_list.serialize_json(
+        out["SpeechMarkTypes"] = capo_polly.types.speech_mark_type_list._serialize_json(
             value["speech_mark_types"]
         )
     out["Text"] = value["text"]
     if "text_type" in value:
         import capo_polly.types.text_type
 
-        out["TextType"] = capo_polly.types.text_type.serialize_json(value["text_type"])
+        out["TextType"] = capo_polly.types.text_type._serialize_json(value["text_type"])
     import capo_polly.types.voice_id
 
-    out["VoiceId"] = capo_polly.types.voice_id.serialize_json(value["voice_id"])
+    out["VoiceId"] = capo_polly.types.voice_id._serialize_json(value["voice_id"])
     return out

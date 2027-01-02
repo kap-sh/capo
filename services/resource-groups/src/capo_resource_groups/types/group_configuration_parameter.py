@@ -19,21 +19,21 @@ class GroupConfigurationParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupConfigurationParameter) -> dict:
+def _serialize_json(value: GroupConfigurationParameter) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "values" in value:
         import capo_resource_groups.types.group_configuration_parameter_value_list
 
         out["Values"] = (
-            capo_resource_groups.types.group_configuration_parameter_value_list.serialize_json(
+            capo_resource_groups.types.group_configuration_parameter_value_list._serialize_json(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GroupConfigurationParameter:
+def _deserialize_json(data: dict) -> GroupConfigurationParameter:
     out: GroupConfigurationParameter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GroupConfigurationParameter:
         import capo_resource_groups.types.group_configuration_parameter_value_list
 
         out["values"] = (
-            capo_resource_groups.types.group_configuration_parameter_value_list.deserialize_json(
+            capo_resource_groups.types.group_configuration_parameter_value_list._deserialize_json(
                 data["Values"]
             )
         )

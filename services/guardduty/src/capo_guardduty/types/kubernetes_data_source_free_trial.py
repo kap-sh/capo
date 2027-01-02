@@ -16,13 +16,13 @@ class KubernetesDataSourceFreeTrial(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesDataSourceFreeTrial:
+def _deserialize_json(data: dict) -> KubernetesDataSourceFreeTrial:
     out: KubernetesDataSourceFreeTrial = {}  # type: ignore[typeddict-item]
     if data.get("auditLogs") is not None:
         import capo_guardduty.types.data_source_free_trial
 
         out["audit_logs"] = (
-            capo_guardduty.types.data_source_free_trial.deserialize_json(
+            capo_guardduty.types.data_source_free_trial._deserialize_json(
                 data["auditLogs"]
             )
         )

@@ -9,21 +9,21 @@ Dimensions: TypeAlias = list["capo_iot_wireless.types.dimension.Dimension"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Dimensions) -> list:
+def _serialize_json(value: Dimensions) -> list:
     import capo_iot_wireless.types.dimension
 
     out: list = []
     for item in value:
-        out.append(capo_iot_wireless.types.dimension.serialize_json(item))
+        out.append(capo_iot_wireless.types.dimension._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Dimensions:
+def _deserialize_json(data: list) -> Dimensions:
     import capo_iot_wireless.types.dimension
 
     out: Dimensions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_wireless.types.dimension.deserialize_json(item))
+        out.append(capo_iot_wireless.types.dimension._deserialize_json(item))
     return out

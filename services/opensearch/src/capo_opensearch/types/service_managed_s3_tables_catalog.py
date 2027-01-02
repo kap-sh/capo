@@ -16,26 +16,26 @@ class ServiceManagedS3TablesCatalog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceManagedS3TablesCatalog) -> dict:
+def _serialize_json(value: ServiceManagedS3TablesCatalog) -> dict:
     out: dict = {}
     if "encryption_configuration" in value:
         import capo_opensearch.types.s3_tables_encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_opensearch.types.s3_tables_encryption_configuration.serialize_json(
+            capo_opensearch.types.s3_tables_encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ServiceManagedS3TablesCatalog:
+def _deserialize_json(data: dict) -> ServiceManagedS3TablesCatalog:
     out: ServiceManagedS3TablesCatalog = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionConfiguration") is not None:
         import capo_opensearch.types.s3_tables_encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_opensearch.types.s3_tables_encryption_configuration.deserialize_json(
+            capo_opensearch.types.s3_tables_encryption_configuration._deserialize_json(
                 data["EncryptionConfiguration"]
             )
         )

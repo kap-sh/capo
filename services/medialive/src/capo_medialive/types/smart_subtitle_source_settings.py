@@ -19,13 +19,13 @@ class SmartSubtitleSourceSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmartSubtitleSourceSettings) -> dict:
+def _serialize_json(value: SmartSubtitleSourceSettings) -> dict:
     out: dict = {}
     if "caption_synchronization_mode" in value:
         import capo_medialive.types.caption_synchronization_mode
 
         out["captionSynchronizationMode"] = (
-            capo_medialive.types.caption_synchronization_mode.serialize_json(
+            capo_medialive.types.caption_synchronization_mode._serialize_json(
                 value["caption_synchronization_mode"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: SmartSubtitleSourceSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SmartSubtitleSourceSettings:
+def _deserialize_json(data: dict) -> SmartSubtitleSourceSettings:
     out: SmartSubtitleSourceSettings = {}  # type: ignore[typeddict-item]
     if data.get("captionSynchronizationMode") is not None:
         import capo_medialive.types.caption_synchronization_mode
 
         out["caption_synchronization_mode"] = (
-            capo_medialive.types.caption_synchronization_mode.deserialize_json(
+            capo_medialive.types.caption_synchronization_mode._deserialize_json(
                 data["captionSynchronizationMode"]
             )
         )

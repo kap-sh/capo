@@ -16,13 +16,13 @@ class StartCanaryDryRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartCanaryDryRunResponse:
+def _deserialize_json(data: dict) -> StartCanaryDryRunResponse:
     out: StartCanaryDryRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("DryRunConfig") is not None:
         import capo_synthetics.types.dry_run_config_output
 
         out["dry_run_config"] = (
-            capo_synthetics.types.dry_run_config_output.deserialize_json(
+            capo_synthetics.types.dry_run_config_output._deserialize_json(
                 data["DryRunConfig"]
             )
         )

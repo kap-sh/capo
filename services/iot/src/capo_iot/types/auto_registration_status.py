@@ -9,9 +9,9 @@ AutoRegistrationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoRegistrationStatus) -> str:
+def _serialize_json(value: AutoRegistrationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoRegistrationStatus:
+def _deserialize_json(data: str) -> AutoRegistrationStatus:
     return cast(AutoRegistrationStatus, data)

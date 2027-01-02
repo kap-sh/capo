@@ -16,13 +16,13 @@ class CommonControlFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommonControlFilter) -> dict:
+def _serialize_json(value: CommonControlFilter) -> dict:
     out: dict = {}
     if "objectives" in value:
         import capo_controlcatalog.types.objective_resource_filter_list
 
         out["Objectives"] = (
-            capo_controlcatalog.types.objective_resource_filter_list.serialize_json(
+            capo_controlcatalog.types.objective_resource_filter_list._serialize_json(
                 value["objectives"]
             )
         )

@@ -28,7 +28,7 @@ class CfnTemplateProviderDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CfnTemplateProviderDetail:
+def _deserialize_aws_json_1_1(data: dict) -> CfnTemplateProviderDetail:
     out: CfnTemplateProviderDetail = {}  # type: ignore[typeddict-item]
     if data.get("TemplateName") is not None:
         out["template_name"] = data["TemplateName"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> CfnTemplateProviderDetail:
         import capo_sagemaker.types.cfn_stack_parameters
 
         out["parameters"] = (
-            capo_sagemaker.types.cfn_stack_parameters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cfn_stack_parameters._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> CfnTemplateProviderDetail:
         import capo_sagemaker.types.cfn_stack_detail
 
         out["stack_detail"] = (
-            capo_sagemaker.types.cfn_stack_detail.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cfn_stack_detail._deserialize_aws_json_1_1(
                 data["StackDetail"]
             )
         )

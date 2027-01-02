@@ -19,18 +19,18 @@ class SendTestEventNotificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendTestEventNotificationRequest) -> dict:
+def _serialize_aws_json_1_1(value: SendTestEventNotificationRequest) -> dict:
     out: dict = {}
     import capo_mturk.types.notification_specification
 
     out["Notification"] = (
-        capo_mturk.types.notification_specification.serialize_aws_json_1_1(
+        capo_mturk.types.notification_specification._serialize_aws_json_1_1(
             value["notification"]
         )
     )
     import capo_mturk.types.event_type
 
-    out["TestEventType"] = capo_mturk.types.event_type.serialize_aws_json_1_1(
+    out["TestEventType"] = capo_mturk.types.event_type._serialize_aws_json_1_1(
         value["test_event_type"]
     )
     return out

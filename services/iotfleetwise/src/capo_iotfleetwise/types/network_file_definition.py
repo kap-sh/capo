@@ -21,7 +21,7 @@ NetworkFileDefinition: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NetworkFileDefinition) -> dict:
+def _serialize_aws_json_1_0(value: NetworkFileDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"NetworkFileDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: NetworkFileDefinition) -> dict:
         import capo_iotfleetwise.types.can_dbc_definition
 
         return {
-            "canDbc": capo_iotfleetwise.types.can_dbc_definition.serialize_aws_json_1_0(
+            "canDbc": capo_iotfleetwise.types.can_dbc_definition._serialize_aws_json_1_0(
                 value["canDbc"]
             )
         }

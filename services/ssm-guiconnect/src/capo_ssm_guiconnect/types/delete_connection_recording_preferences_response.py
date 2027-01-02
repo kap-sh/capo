@@ -14,7 +14,7 @@ class DeleteConnectionRecordingPreferencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteConnectionRecordingPreferencesResponse:
+def _deserialize_json(data: dict) -> DeleteConnectionRecordingPreferencesResponse:
     out: DeleteConnectionRecordingPreferencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClientToken") is not None:
         out["client_token"] = data["ClientToken"]

@@ -22,13 +22,13 @@ class ListAppVersionResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppVersionResourcesResponse:
+def _deserialize_json(data: dict) -> ListAppVersionResourcesResponse:
     out: ListAppVersionResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("physicalResources") is not None:
         import capo_resiliencehub.types.physical_resource_list
 
         out["physical_resources"] = (
-            capo_resiliencehub.types.physical_resource_list.deserialize_json(
+            capo_resiliencehub.types.physical_resource_list._deserialize_json(
                 data["physicalResources"]
             )
         )

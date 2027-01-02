@@ -32,7 +32,7 @@ class ContainerOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerOverrides) -> dict:
+def _serialize_json(value: ContainerOverrides) -> dict:
     out: dict = {}
     if "vcpus" in value:
         out["vcpus"] = value["vcpus"]
@@ -41,20 +41,20 @@ def serialize_json(value: ContainerOverrides) -> dict:
     if "command" in value:
         import capo_batch.types.string_list
 
-        out["command"] = capo_batch.types.string_list.serialize_json(value["command"])
+        out["command"] = capo_batch.types.string_list._serialize_json(value["command"])
     if "instance_type" in value:
         out["instanceType"] = value["instance_type"]
     if "environment" in value:
         import capo_batch.types.environment_variables
 
-        out["environment"] = capo_batch.types.environment_variables.serialize_json(
+        out["environment"] = capo_batch.types.environment_variables._serialize_json(
             value["environment"]
         )
     if "resource_requirements" in value:
         import capo_batch.types.resource_requirements
 
         out["resourceRequirements"] = (
-            capo_batch.types.resource_requirements.serialize_json(
+            capo_batch.types.resource_requirements._serialize_json(
                 value["resource_requirements"]
             )
         )

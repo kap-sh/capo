@@ -24,7 +24,7 @@ class PatientInsightsPatientContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatientInsightsPatientContext) -> dict:
+def _serialize_json(value: PatientInsightsPatientContext) -> dict:
     out: dict = {}
     out["patientId"] = value["patient_id"]
     if "date_of_birth" in value:
@@ -32,13 +32,13 @@ def serialize_json(value: PatientInsightsPatientContext) -> dict:
     if "pronouns" in value:
         import capo_connecthealth.types.pronouns
 
-        out["pronouns"] = capo_connecthealth.types.pronouns.serialize_json(
+        out["pronouns"] = capo_connecthealth.types.pronouns._serialize_json(
             value["pronouns"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PatientInsightsPatientContext:
+def _deserialize_json(data: dict) -> PatientInsightsPatientContext:
     out: PatientInsightsPatientContext = {}  # type: ignore[typeddict-item]
     if data.get("patientId") is not None:
         out["patient_id"] = data["patientId"]
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> PatientInsightsPatientContext:
     if data.get("pronouns") is not None:
         import capo_connecthealth.types.pronouns
 
-        out["pronouns"] = capo_connecthealth.types.pronouns.deserialize_json(
+        out["pronouns"] = capo_connecthealth.types.pronouns._deserialize_json(
             data["pronouns"]
         )
     return out
 
 
-def redact_sensitive(value: PatientInsightsPatientContext) -> dict[str, Any]:
+def _redact_sensitive(value: PatientInsightsPatientContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "patient_id" in value:
         out["patient_id"] = "*** Sensitive Data Redacted ***"

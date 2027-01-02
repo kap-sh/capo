@@ -55,7 +55,7 @@ class GetDataViewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataViewResponse:
+def _deserialize_json(data: dict) -> GetDataViewResponse:
     out: GetDataViewResponse = {}  # type: ignore[typeddict-item]
     if data.get("autoUpdate") is not None:
         out["auto_update"] = data["autoUpdate"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetDataViewResponse:
         import capo_finspace_data.types.partition_column_list
 
         out["partition_columns"] = (
-            capo_finspace_data.types.partition_column_list.deserialize_json(
+            capo_finspace_data.types.partition_column_list._deserialize_json(
                 data["partitionColumns"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> GetDataViewResponse:
         import capo_finspace_data.types.data_view_error_info
 
         out["error_info"] = (
-            capo_finspace_data.types.data_view_error_info.deserialize_json(
+            capo_finspace_data.types.data_view_error_info._deserialize_json(
                 data["errorInfo"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetDataViewResponse:
         import capo_finspace_data.types.sort_column_list
 
         out["sort_columns"] = (
-            capo_finspace_data.types.sort_column_list.deserialize_json(
+            capo_finspace_data.types.sort_column_list._deserialize_json(
                 data["sortColumns"]
             )
         )
@@ -105,14 +105,14 @@ def deserialize_json(data: dict) -> GetDataViewResponse:
         import capo_finspace_data.types.data_view_destination_type_params
 
         out["destination_type_params"] = (
-            capo_finspace_data.types.data_view_destination_type_params.deserialize_json(
+            capo_finspace_data.types.data_view_destination_type_params._deserialize_json(
                 data["destinationTypeParams"]
             )
         )
     if data.get("status") is not None:
         import capo_finspace_data.types.data_view_status
 
-        out["status"] = capo_finspace_data.types.data_view_status.deserialize_json(
+        out["status"] = capo_finspace_data.types.data_view_status._deserialize_json(
             data["status"]
         )
     return out

@@ -11,19 +11,19 @@ InstanceMetadataHttpTokensState: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: InstanceMetadataHttpTokensState) -> str:
+def _to_query_text(value: InstanceMetadataHttpTokensState) -> str:
     return value
 
 
-def from_query_text(text: str) -> InstanceMetadataHttpTokensState:
+def _from_query_text(text: str) -> InstanceMetadataHttpTokensState:
     return cast(InstanceMetadataHttpTokensState, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: InstanceMetadataHttpTokensState, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> InstanceMetadataHttpTokensState:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> InstanceMetadataHttpTokensState:
+    return _from_query_text(el.text or "")

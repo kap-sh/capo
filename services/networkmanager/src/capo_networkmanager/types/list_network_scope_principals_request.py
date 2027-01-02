@@ -23,6 +23,6 @@ class ListNetworkScopePrincipalsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkScopePrincipalsRequest) -> dict:
+def _serialize_json(value: ListNetworkScopePrincipalsRequest) -> dict:
     out: dict = {}
     return out

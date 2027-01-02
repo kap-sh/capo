@@ -18,7 +18,7 @@ class PlayerLatencyPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlayerLatencyPolicy) -> dict:
+def _serialize_aws_json_1_1(value: PlayerLatencyPolicy) -> dict:
     out: dict = {}
     if "maximum_individual_player_latency_milliseconds" in value:
         out["MaximumIndividualPlayerLatencyMilliseconds"] = value[
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: PlayerLatencyPolicy) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PlayerLatencyPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> PlayerLatencyPolicy:
     out: PlayerLatencyPolicy = {}  # type: ignore[typeddict-item]
     if data.get("MaximumIndividualPlayerLatencyMilliseconds") is not None:
         out["maximum_individual_player_latency_milliseconds"] = data[
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerLatencyPolicy:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PlayerLatencyPolicy) -> dict:
+def _serialize_cbor(value: PlayerLatencyPolicy) -> dict:
     out: dict = {}
     if "maximum_individual_player_latency_milliseconds" in value:
         out["MaximumIndividualPlayerLatencyMilliseconds"] = value[
@@ -52,7 +52,7 @@ def serialize_cbor(value: PlayerLatencyPolicy) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> PlayerLatencyPolicy:
+def _deserialize_cbor(data: dict) -> PlayerLatencyPolicy:
     out: PlayerLatencyPolicy = {}  # type: ignore[typeddict-item]
     if data.get("MaximumIndividualPlayerLatencyMilliseconds") is not None:
         out["maximum_individual_player_latency_milliseconds"] = data[

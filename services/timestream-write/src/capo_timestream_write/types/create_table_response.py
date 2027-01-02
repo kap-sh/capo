@@ -14,12 +14,12 @@ class CreateTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateTableResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateTableResponse:
     out: CreateTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("Table") is not None:
         import capo_timestream_write.types.table
 
-        out["table"] = capo_timestream_write.types.table.deserialize_aws_json_1_0(
+        out["table"] = capo_timestream_write.types.table._deserialize_aws_json_1_0(
             data["Table"]
         )
     return out

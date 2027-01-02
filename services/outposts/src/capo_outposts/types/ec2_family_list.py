@@ -9,5 +9,5 @@ EC2FamilyList: TypeAlias = list["capo_outposts.types.family.Family"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EC2FamilyList) -> list:
+def _serialize_json(value: EC2FamilyList) -> list:
     return list(value)

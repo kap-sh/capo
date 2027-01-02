@@ -14,7 +14,7 @@ class CreateLocationHdfsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateLocationHdfsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateLocationHdfsResponse:
     out: CreateLocationHdfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLocationHdfsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateLocationHdfsResponse:
+def _deserialize_cbor(data: dict) -> CreateLocationHdfsResponse:
     out: CreateLocationHdfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]

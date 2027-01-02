@@ -116,13 +116,13 @@ class ElasticsearchDomainConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
+def _deserialize_json(data: dict) -> ElasticsearchDomainConfig:
     out: ElasticsearchDomainConfig = {}  # type: ignore[typeddict-item]
     if data.get("ElasticsearchVersion") is not None:
         import capo_elasticsearch_service.types.elasticsearch_version_status
 
         out["elasticsearch_version"] = (
-            capo_elasticsearch_service.types.elasticsearch_version_status.deserialize_json(
+            capo_elasticsearch_service.types.elasticsearch_version_status._deserialize_json(
                 data["ElasticsearchVersion"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.elasticsearch_cluster_config_status
 
         out["elasticsearch_cluster_config"] = (
-            capo_elasticsearch_service.types.elasticsearch_cluster_config_status.deserialize_json(
+            capo_elasticsearch_service.types.elasticsearch_cluster_config_status._deserialize_json(
                 data["ElasticsearchClusterConfig"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.ebs_options_status
 
         out["ebs_options"] = (
-            capo_elasticsearch_service.types.ebs_options_status.deserialize_json(
+            capo_elasticsearch_service.types.ebs_options_status._deserialize_json(
                 data["EBSOptions"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.access_policies_status
 
         out["access_policies"] = (
-            capo_elasticsearch_service.types.access_policies_status.deserialize_json(
+            capo_elasticsearch_service.types.access_policies_status._deserialize_json(
                 data["AccessPolicies"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.snapshot_options_status
 
         out["snapshot_options"] = (
-            capo_elasticsearch_service.types.snapshot_options_status.deserialize_json(
+            capo_elasticsearch_service.types.snapshot_options_status._deserialize_json(
                 data["SnapshotOptions"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.vpc_derived_info_status
 
         out["vpc_options"] = (
-            capo_elasticsearch_service.types.vpc_derived_info_status.deserialize_json(
+            capo_elasticsearch_service.types.vpc_derived_info_status._deserialize_json(
                 data["VPCOptions"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.cognito_options_status
 
         out["cognito_options"] = (
-            capo_elasticsearch_service.types.cognito_options_status.deserialize_json(
+            capo_elasticsearch_service.types.cognito_options_status._deserialize_json(
                 data["CognitoOptions"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.encryption_at_rest_options_status
 
         out["encryption_at_rest_options"] = (
-            capo_elasticsearch_service.types.encryption_at_rest_options_status.deserialize_json(
+            capo_elasticsearch_service.types.encryption_at_rest_options_status._deserialize_json(
                 data["EncryptionAtRestOptions"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.node_to_node_encryption_options_status
 
         out["node_to_node_encryption_options"] = (
-            capo_elasticsearch_service.types.node_to_node_encryption_options_status.deserialize_json(
+            capo_elasticsearch_service.types.node_to_node_encryption_options_status._deserialize_json(
                 data["NodeToNodeEncryptionOptions"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.advanced_options_status
 
         out["advanced_options"] = (
-            capo_elasticsearch_service.types.advanced_options_status.deserialize_json(
+            capo_elasticsearch_service.types.advanced_options_status._deserialize_json(
                 data["AdvancedOptions"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.log_publishing_options_status
 
         out["log_publishing_options"] = (
-            capo_elasticsearch_service.types.log_publishing_options_status.deserialize_json(
+            capo_elasticsearch_service.types.log_publishing_options_status._deserialize_json(
                 data["LogPublishingOptions"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.catalog_options_status
 
         out["catalog_options"] = (
-            capo_elasticsearch_service.types.catalog_options_status.deserialize_json(
+            capo_elasticsearch_service.types.catalog_options_status._deserialize_json(
                 data["CatalogOptions"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.domain_endpoint_options_status
 
         out["domain_endpoint_options"] = (
-            capo_elasticsearch_service.types.domain_endpoint_options_status.deserialize_json(
+            capo_elasticsearch_service.types.domain_endpoint_options_status._deserialize_json(
                 data["DomainEndpointOptions"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.advanced_security_options_status
 
         out["advanced_security_options"] = (
-            capo_elasticsearch_service.types.advanced_security_options_status.deserialize_json(
+            capo_elasticsearch_service.types.advanced_security_options_status._deserialize_json(
                 data["AdvancedSecurityOptions"]
             )
         )
@@ -234,7 +234,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.auto_tune_options_status
 
         out["auto_tune_options"] = (
-            capo_elasticsearch_service.types.auto_tune_options_status.deserialize_json(
+            capo_elasticsearch_service.types.auto_tune_options_status._deserialize_json(
                 data["AutoTuneOptions"]
             )
         )
@@ -242,7 +242,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.change_progress_details
 
         out["change_progress_details"] = (
-            capo_elasticsearch_service.types.change_progress_details.deserialize_json(
+            capo_elasticsearch_service.types.change_progress_details._deserialize_json(
                 data["ChangeProgressDetails"]
             )
         )
@@ -250,7 +250,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.modifying_properties_list
 
         out["modifying_properties"] = (
-            capo_elasticsearch_service.types.modifying_properties_list.deserialize_json(
+            capo_elasticsearch_service.types.modifying_properties_list._deserialize_json(
                 data["ModifyingProperties"]
             )
         )
@@ -258,7 +258,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.deployment_strategy_options_status
 
         out["deployment_strategy_options"] = (
-            capo_elasticsearch_service.types.deployment_strategy_options_status.deserialize_json(
+            capo_elasticsearch_service.types.deployment_strategy_options_status._deserialize_json(
                 data["DeploymentStrategyOptions"]
             )
         )
@@ -266,7 +266,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.automated_snapshot_pause_options_status
 
         out["automated_snapshot_pause_options"] = (
-            capo_elasticsearch_service.types.automated_snapshot_pause_options_status.deserialize_json(
+            capo_elasticsearch_service.types.automated_snapshot_pause_options_status._deserialize_json(
                 data["AutomatedSnapshotPauseOptions"]
             )
         )
@@ -274,7 +274,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.use_case_status
 
         out["use_case"] = (
-            capo_elasticsearch_service.types.use_case_status.deserialize_json(
+            capo_elasticsearch_service.types.use_case_status._deserialize_json(
                 data["UseCase"]
             )
         )
@@ -282,7 +282,7 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         import capo_elasticsearch_service.types.engine_mode_status
 
         out["engine_mode"] = (
-            capo_elasticsearch_service.types.engine_mode_status.deserialize_json(
+            capo_elasticsearch_service.types.engine_mode_status._deserialize_json(
                 data["EngineMode"]
             )
         )

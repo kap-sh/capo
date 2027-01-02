@@ -20,7 +20,7 @@ class CalculatedColumn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculatedColumn) -> dict:
+def _serialize_json(value: CalculatedColumn) -> dict:
     out: dict = {}
     out["ColumnName"] = value["column_name"]
     out["ColumnId"] = value["column_id"]
@@ -28,7 +28,7 @@ def serialize_json(value: CalculatedColumn) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CalculatedColumn:
+def _deserialize_json(data: dict) -> CalculatedColumn:
     out: CalculatedColumn = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CalculatedColumn:
     return out
 
 
-def redact_sensitive(value: CalculatedColumn) -> dict[str, Any]:
+def _redact_sensitive(value: CalculatedColumn) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

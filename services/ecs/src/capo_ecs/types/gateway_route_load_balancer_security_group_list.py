@@ -11,7 +11,7 @@ GatewayRouteLoadBalancerSecurityGroupList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> GatewayRouteLoadBalancerSecurityGroupList:
+def _deserialize_aws_json_1_1(data: list) -> GatewayRouteLoadBalancerSecurityGroupList:
     import capo_ecs.types.gateway_route_load_balancer_security_group
 
     out: GatewayRouteLoadBalancerSecurityGroupList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> GatewayRouteLoadBalancerSecurityGrou
         if item is None:
             continue
         out.append(
-            capo_ecs.types.gateway_route_load_balancer_security_group.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_route_load_balancer_security_group._deserialize_aws_json_1_1(
                 item
             )
         )

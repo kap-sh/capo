@@ -17,7 +17,7 @@ class StartBulkAssociateWirelessDeviceWithMulticastGroupRequest(TypedDict, close
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: StartBulkAssociateWirelessDeviceWithMulticastGroupRequest,
 ) -> dict:
     out: dict = {}
@@ -26,5 +26,5 @@ def serialize_json(
     if "tags" in value:
         import capo_iot_wireless.types.tag_list
 
-        out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_iot_wireless.types.tag_list._serialize_json(value["tags"])
     return out

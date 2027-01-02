@@ -9,5 +9,5 @@ AccountIdList: TypeAlias = list["capo_devops_guru.types.aws_account_id.AwsAccoun
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountIdList) -> list:
+def _serialize_json(value: AccountIdList) -> list:
     return list(value)

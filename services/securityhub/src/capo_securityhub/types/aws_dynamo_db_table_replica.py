@@ -36,13 +36,13 @@ class AwsDynamoDbTableReplica(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableReplica) -> dict:
+def _serialize_json(value: AwsDynamoDbTableReplica) -> dict:
     out: dict = {}
     if "global_secondary_indexes" in value:
         import capo_securityhub.types.aws_dynamo_db_table_replica_global_secondary_index_list
 
         out["GlobalSecondaryIndexes"] = (
-            capo_securityhub.types.aws_dynamo_db_table_replica_global_secondary_index_list.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_replica_global_secondary_index_list._serialize_json(
                 value["global_secondary_indexes"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: AwsDynamoDbTableReplica) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override
 
         out["ProvisionedThroughputOverride"] = (
-            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override._serialize_json(
                 value["provisioned_throughput_override"]
             )
         )
@@ -65,13 +65,13 @@ def serialize_json(value: AwsDynamoDbTableReplica) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsDynamoDbTableReplica:
+def _deserialize_json(data: dict) -> AwsDynamoDbTableReplica:
     out: AwsDynamoDbTableReplica = {}  # type: ignore[typeddict-item]
     if data.get("GlobalSecondaryIndexes") is not None:
         import capo_securityhub.types.aws_dynamo_db_table_replica_global_secondary_index_list
 
         out["global_secondary_indexes"] = (
-            capo_securityhub.types.aws_dynamo_db_table_replica_global_secondary_index_list.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_replica_global_secondary_index_list._deserialize_json(
                 data["GlobalSecondaryIndexes"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableReplica:
         import capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override
 
         out["provisioned_throughput_override"] = (
-            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override._deserialize_json(
                 data["ProvisionedThroughputOverride"]
             )
         )

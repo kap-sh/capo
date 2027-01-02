@@ -49,13 +49,13 @@ class AIRecommendationDeploymentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationDeploymentConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationDeploymentConfiguration:
     out: AIRecommendationDeploymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3") is not None:
         import capo_sagemaker.types.ai_recommendation_deployment_s3_channel_list
 
         out["s3"] = (
-            capo_sagemaker.types.ai_recommendation_deployment_s3_channel_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_deployment_s3_channel_list._deserialize_aws_json_1_1(
                 data["S3"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationDeploymentConfigurat
         import capo_sagemaker.types.ai_recommendation_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.ai_recommendation_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationDeploymentConfigurat
         import capo_sagemaker.types.environment_map
 
         out["environment_variables"] = (
-            capo_sagemaker.types.environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.environment_map._deserialize_aws_json_1_1(
                 data["EnvironmentVariables"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationDeploymentConfigurat
         import capo_sagemaker.types.ai_recommendation_routing_config
 
         out["routing_config"] = (
-            capo_sagemaker.types.ai_recommendation_routing_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_routing_config._deserialize_aws_json_1_1(
                 data["RoutingConfig"]
             )
         )

@@ -17,35 +17,35 @@ class VideoMonitoringSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoMonitoringSetting) -> dict:
+def _serialize_json(value: VideoMonitoringSetting) -> dict:
     out: dict = {}
     if "black_frames" in value:
         import capo_mediaconnect.types.black_frames
 
-        out["blackFrames"] = capo_mediaconnect.types.black_frames.serialize_json(
+        out["blackFrames"] = capo_mediaconnect.types.black_frames._serialize_json(
             value["black_frames"]
         )
     if "frozen_frames" in value:
         import capo_mediaconnect.types.frozen_frames
 
-        out["frozenFrames"] = capo_mediaconnect.types.frozen_frames.serialize_json(
+        out["frozenFrames"] = capo_mediaconnect.types.frozen_frames._serialize_json(
             value["frozen_frames"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoMonitoringSetting:
+def _deserialize_json(data: dict) -> VideoMonitoringSetting:
     out: VideoMonitoringSetting = {}  # type: ignore[typeddict-item]
     if data.get("blackFrames") is not None:
         import capo_mediaconnect.types.black_frames
 
-        out["black_frames"] = capo_mediaconnect.types.black_frames.deserialize_json(
+        out["black_frames"] = capo_mediaconnect.types.black_frames._deserialize_json(
             data["blackFrames"]
         )
     if data.get("frozenFrames") is not None:
         import capo_mediaconnect.types.frozen_frames
 
-        out["frozen_frames"] = capo_mediaconnect.types.frozen_frames.deserialize_json(
+        out["frozen_frames"] = capo_mediaconnect.types.frozen_frames._deserialize_json(
             data["frozenFrames"]
         )
     return out

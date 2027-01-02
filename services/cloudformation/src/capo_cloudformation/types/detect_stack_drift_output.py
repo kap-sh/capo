@@ -18,7 +18,7 @@ class DetectStackDriftOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DetectStackDriftOutput:
+def _deserialize_query(el: Element) -> DetectStackDriftOutput:
     out: DetectStackDriftOutput = {}  # type: ignore[typeddict-item]
     child_stack_drift_detection_id = el.find("StackDriftDetectionId")
     if child_stack_drift_detection_id is not None:

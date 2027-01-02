@@ -19,13 +19,15 @@ class ListMaterializedViewRefreshTaskRunsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMaterializedViewRefreshTaskRunsResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> ListMaterializedViewRefreshTaskRunsResponse:
     out: ListMaterializedViewRefreshTaskRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MaterializedViewRefreshTaskRuns") is not None:
         import capo_glue.types.materialized_view_refresh_task_runs_list
 
         out["materialized_view_refresh_task_runs"] = (
-            capo_glue.types.materialized_view_refresh_task_runs_list.deserialize_aws_json_1_1(
+            capo_glue.types.materialized_view_refresh_task_runs_list._deserialize_aws_json_1_1(
                 data["MaterializedViewRefreshTaskRuns"]
             )
         )

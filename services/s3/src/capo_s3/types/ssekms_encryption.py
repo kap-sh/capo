@@ -19,7 +19,7 @@ class SSEKMSEncryption(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: SSEKMSEncryption, parent: Element, tag: str) -> None:
+def _serialize_xml(value: SSEKMSEncryption, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "KMSKeyArn").text = str(value["kms_key_arn"])
     if "bucket_key_enabled" in value:
@@ -28,7 +28,7 @@ def serialize_xml(value: SSEKMSEncryption, parent: Element, tag: str) -> None:
         )
 
 
-def redact_sensitive(value: SSEKMSEncryption) -> dict[str, Any]:
+def _redact_sensitive(value: SSEKMSEncryption) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_arn" in value:
         out["kms_key_arn"] = "*** Sensitive Data Redacted ***"

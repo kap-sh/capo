@@ -13,10 +13,10 @@ ReputationEntityFilter: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ReputationEntityFilter) -> dict:
+def _serialize_json(input_to_serialize: ReputationEntityFilter) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_sesv2.types.reputation_entity_filter_key
 
-        out[capo_sesv2.types.reputation_entity_filter_key.serialize_json(key)] = value
+        out[capo_sesv2.types.reputation_entity_filter_key._serialize_json(key)] = value
     return out

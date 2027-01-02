@@ -20,12 +20,12 @@ class CreateProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProfileRequest) -> dict:
+def _serialize_json(value: CreateProfileRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["ClientToken"] = value["client_token"]
     if "tags" in value:
         import capo_route53profiles.types.tag_list
 
-        out["Tags"] = capo_route53profiles.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_route53profiles.types.tag_list._serialize_json(value["tags"])
     return out

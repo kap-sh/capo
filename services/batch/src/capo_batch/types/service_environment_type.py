@@ -6,9 +6,9 @@ ServiceEnvironmentType: TypeAlias = Literal["SAGEMAKER_TRAINING",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceEnvironmentType) -> str:
+def _serialize_json(value: ServiceEnvironmentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServiceEnvironmentType:
+def _deserialize_json(data: str) -> ServiceEnvironmentType:
     return cast(ServiceEnvironmentType, data)

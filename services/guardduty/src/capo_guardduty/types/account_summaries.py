@@ -11,12 +11,12 @@ AccountSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccountSummaries:
+def _deserialize_json(data: list) -> AccountSummaries:
     import capo_guardduty.types.account_summary
 
     out: AccountSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.account_summary.deserialize_json(item))
+        out.append(capo_guardduty.types.account_summary._deserialize_json(item))
     return out

@@ -9,10 +9,10 @@ LambdaFunctionRecommendationFilterName: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LambdaFunctionRecommendationFilterName) -> str:
+def _serialize_aws_json_1_0(value: LambdaFunctionRecommendationFilterName) -> str:
     return value
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LambdaFunctionRecommendationFilterName) -> str:
+def _serialize_cbor(value: LambdaFunctionRecommendationFilterName) -> str:
     return value

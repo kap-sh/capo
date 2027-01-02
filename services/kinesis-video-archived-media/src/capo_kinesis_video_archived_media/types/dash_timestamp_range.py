@@ -20,13 +20,13 @@ class DASHTimestampRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DASHTimestampRange) -> dict:
+def _serialize_json(value: DASHTimestampRange) -> dict:
     out: dict = {}
     if "start_timestamp" in value:
         import capo_kinesis_video_archived_media.types.timestamp
 
         out["StartTimestamp"] = (
-            capo_kinesis_video_archived_media.types.timestamp.serialize_json(
+            capo_kinesis_video_archived_media.types.timestamp._serialize_json(
                 value["start_timestamp"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_json(value: DASHTimestampRange) -> dict:
         import capo_kinesis_video_archived_media.types.timestamp
 
         out["EndTimestamp"] = (
-            capo_kinesis_video_archived_media.types.timestamp.serialize_json(
+            capo_kinesis_video_archived_media.types.timestamp._serialize_json(
                 value["end_timestamp"]
             )
         )

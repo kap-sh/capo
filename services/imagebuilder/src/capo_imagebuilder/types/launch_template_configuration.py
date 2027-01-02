@@ -20,7 +20,7 @@ class LaunchTemplateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchTemplateConfiguration) -> dict:
+def _serialize_json(value: LaunchTemplateConfiguration) -> dict:
     out: dict = {}
     out["launchTemplateId"] = value["launch_template_id"]
     if "account_id" in value:
@@ -29,7 +29,7 @@ def serialize_json(value: LaunchTemplateConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LaunchTemplateConfiguration:
+def _deserialize_json(data: dict) -> LaunchTemplateConfiguration:
     out: LaunchTemplateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("launchTemplateId") is not None:
         out["launch_template_id"] = data["launchTemplateId"]

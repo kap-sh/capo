@@ -16,24 +16,24 @@ class OptInFeature(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OptInFeature) -> dict:
+def _serialize_json(value: OptInFeature) -> dict:
     out: dict = {}
     import capo_security_ir.types.opt_in_feature_name
 
-    out["featureName"] = capo_security_ir.types.opt_in_feature_name.serialize_json(
+    out["featureName"] = capo_security_ir.types.opt_in_feature_name._serialize_json(
         value["feature_name"]
     )
     out["isEnabled"] = value["is_enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> OptInFeature:
+def _deserialize_json(data: dict) -> OptInFeature:
     out: OptInFeature = {}  # type: ignore[typeddict-item]
     if data.get("featureName") is not None:
         import capo_security_ir.types.opt_in_feature_name
 
         out["feature_name"] = (
-            capo_security_ir.types.opt_in_feature_name.deserialize_json(
+            capo_security_ir.types.opt_in_feature_name._deserialize_json(
                 data["featureName"]
             )
         )

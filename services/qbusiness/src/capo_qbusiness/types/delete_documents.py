@@ -9,10 +9,10 @@ DeleteDocuments: TypeAlias = list["capo_qbusiness.types.delete_document.DeleteDo
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDocuments) -> list:
+def _serialize_json(value: DeleteDocuments) -> list:
     import capo_qbusiness.types.delete_document
 
     out: list = []
     for item in value:
-        out.append(capo_qbusiness.types.delete_document.serialize_json(item))
+        out.append(capo_qbusiness.types.delete_document._serialize_json(item))
     return out

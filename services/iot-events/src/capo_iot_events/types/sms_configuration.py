@@ -22,7 +22,7 @@ class SMSConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SMSConfiguration) -> dict:
+def _serialize_json(value: SMSConfiguration) -> dict:
     out: dict = {}
     if "sender_id" in value:
         out["senderId"] = value["sender_id"]
@@ -30,13 +30,13 @@ def serialize_json(value: SMSConfiguration) -> dict:
         out["additionalMessage"] = value["additional_message"]
     import capo_iot_events.types.recipient_details
 
-    out["recipients"] = capo_iot_events.types.recipient_details.serialize_json(
+    out["recipients"] = capo_iot_events.types.recipient_details._serialize_json(
         value["recipients"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SMSConfiguration:
+def _deserialize_json(data: dict) -> SMSConfiguration:
     out: SMSConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("senderId") is not None:
         out["sender_id"] = data["senderId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> SMSConfiguration:
     if data.get("recipients") is not None:
         import capo_iot_events.types.recipient_details
 
-        out["recipients"] = capo_iot_events.types.recipient_details.deserialize_json(
+        out["recipients"] = capo_iot_events.types.recipient_details._deserialize_json(
             data["recipients"]
         )
     else:

@@ -18,7 +18,7 @@ class GetStackPolicyOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetStackPolicyOutput:
+def _deserialize_query(el: Element) -> GetStackPolicyOutput:
     out: GetStackPolicyOutput = {}  # type: ignore[typeddict-item]
     child_stack_policy_body = el.find("StackPolicyBody")
     if child_stack_policy_body is not None:

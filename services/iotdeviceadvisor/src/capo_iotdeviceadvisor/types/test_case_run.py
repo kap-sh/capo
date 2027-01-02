@@ -43,7 +43,7 @@ class TestCaseRun(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestCaseRun:
+def _deserialize_json(data: dict) -> TestCaseRun:
     out: TestCaseRun = {}  # type: ignore[typeddict-item]
     if data.get("testCaseRunId") is not None:
         out["test_case_run_id"] = data["testCaseRunId"]
@@ -54,19 +54,19 @@ def deserialize_json(data: dict) -> TestCaseRun:
     if data.get("status") is not None:
         import capo_iotdeviceadvisor.types.status
 
-        out["status"] = capo_iotdeviceadvisor.types.status.deserialize_json(
+        out["status"] = capo_iotdeviceadvisor.types.status._deserialize_json(
             data["status"]
         )
     if data.get("startTime") is not None:
         import capo_iotdeviceadvisor.types.timestamp
 
-        out["start_time"] = capo_iotdeviceadvisor.types.timestamp.deserialize_json(
+        out["start_time"] = capo_iotdeviceadvisor.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_iotdeviceadvisor.types.timestamp
 
-        out["end_time"] = capo_iotdeviceadvisor.types.timestamp.deserialize_json(
+        out["end_time"] = capo_iotdeviceadvisor.types.timestamp._deserialize_json(
             data["endTime"]
         )
     if data.get("logUrl") is not None:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> TestCaseRun:
         import capo_iotdeviceadvisor.types.test_case_scenarios_list
 
         out["test_scenarios"] = (
-            capo_iotdeviceadvisor.types.test_case_scenarios_list.deserialize_json(
+            capo_iotdeviceadvisor.types.test_case_scenarios_list._deserialize_json(
                 data["testScenarios"]
             )
         )

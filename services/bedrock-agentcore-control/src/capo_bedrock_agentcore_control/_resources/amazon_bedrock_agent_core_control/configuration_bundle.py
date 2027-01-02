@@ -124,11 +124,11 @@ class ConfigurationBundle:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_configuration_bundle_request
 
-            return capo_bedrock_agentcore_control.types.create_configuration_bundle_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_configuration_bundle_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateConfigurationBundle", redact_input=_redact_input),
         )
@@ -203,11 +203,11 @@ class ConfigurationBundle:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_configuration_bundle_response
 
-            return capo_bedrock_agentcore_control.types.get_configuration_bundle_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_configuration_bundle_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetConfigurationBundle", redact_output=_redact_output),
         )
@@ -297,11 +297,11 @@ class ConfigurationBundle:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_configuration_bundle_request
 
-            return capo_bedrock_agentcore_control.types.update_configuration_bundle_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_configuration_bundle_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateConfigurationBundle", redact_input=_redact_input),
         )
@@ -369,7 +369,7 @@ class ConfigurationBundle:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationBundle")
         )
         input_: capo_bedrock_agentcore_control.types.delete_configuration_bundle_request.DeleteConfigurationBundleRequest = {
@@ -424,11 +424,11 @@ class ConfigurationBundle:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_configuration_bundles_response
 
-            return capo_bedrock_agentcore_control.types.list_configuration_bundles_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_configuration_bundles_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListConfigurationBundles", redact_output=_redact_output),
         )
@@ -487,11 +487,11 @@ class ConfigurationBundle:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_configuration_bundle_version_response
 
-            return capo_bedrock_agentcore_control.types.get_configuration_bundle_version_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_configuration_bundle_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetConfigurationBundleVersion", redact_output=_redact_output
@@ -552,7 +552,7 @@ class ConfigurationBundle:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConfigurationBundleVersions")
         )
         input_: capo_bedrock_agentcore_control.types.list_configuration_bundle_versions_request.ListConfigurationBundleVersionsRequest = {
@@ -645,11 +645,11 @@ class AsyncConfigurationBundle:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_configuration_bundle_request
 
-            return capo_bedrock_agentcore_control.types.create_configuration_bundle_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_configuration_bundle_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateConfigurationBundle", redact_input=_redact_input),
         )
@@ -725,11 +725,11 @@ class AsyncConfigurationBundle:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_configuration_bundle_response
 
-            return capo_bedrock_agentcore_control.types.get_configuration_bundle_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_configuration_bundle_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetConfigurationBundle", redact_output=_redact_output),
         )
@@ -820,11 +820,11 @@ class AsyncConfigurationBundle:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_configuration_bundle_request
 
-            return capo_bedrock_agentcore_control.types.update_configuration_bundle_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_configuration_bundle_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateConfigurationBundle", redact_input=_redact_input),
         )
@@ -893,7 +893,7 @@ class AsyncConfigurationBundle:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfigurationBundle")
         )
         input_: capo_bedrock_agentcore_control.types.delete_configuration_bundle_request.DeleteConfigurationBundleRequest = {
@@ -949,11 +949,11 @@ class AsyncConfigurationBundle:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_configuration_bundles_response
 
-            return capo_bedrock_agentcore_control.types.list_configuration_bundles_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_configuration_bundles_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListConfigurationBundles", redact_output=_redact_output),
         )
@@ -1013,11 +1013,11 @@ class AsyncConfigurationBundle:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_configuration_bundle_version_response
 
-            return capo_bedrock_agentcore_control.types.get_configuration_bundle_version_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_configuration_bundle_version_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetConfigurationBundleVersion", redact_output=_redact_output
@@ -1079,7 +1079,7 @@ class AsyncConfigurationBundle:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConfigurationBundleVersions")
         )
         input_: capo_bedrock_agentcore_control.types.list_configuration_bundle_versions_request.ListConfigurationBundleVersionsRequest = {

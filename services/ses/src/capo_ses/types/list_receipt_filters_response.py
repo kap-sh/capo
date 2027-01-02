@@ -16,13 +16,13 @@ class ListReceiptFiltersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListReceiptFiltersResponse:
+def _deserialize_query(el: Element) -> ListReceiptFiltersResponse:
     out: ListReceiptFiltersResponse = {}  # type: ignore[typeddict-item]
     child_filters = el.find("Filters")
     if child_filters is not None:
         import capo_ses.types.receipt_filter_list
 
-        out["filters"] = capo_ses.types.receipt_filter_list.deserialize_query(
+        out["filters"] = capo_ses.types.receipt_filter_list._deserialize_query(
             child_filters
         )
     return out

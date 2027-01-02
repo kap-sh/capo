@@ -21,19 +21,19 @@ class GetFunctionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetFunctionResult:
+def _deserialize_xml(el: Element) -> GetFunctionResult:
     out: GetFunctionResult = {}  # type: ignore[typeddict-item]
     child_function_code = el.find("FunctionCode")
     if child_function_code is not None:
         import capo_cloudfront.types.function_blob
 
-        out["function_code"] = capo_cloudfront.types.function_blob.deserialize_xml(
+        out["function_code"] = capo_cloudfront.types.function_blob._deserialize_xml(
             child_function_code
         )
     return out
 
 
-def redact_sensitive(value: GetFunctionResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetFunctionResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "function_code" in value:
         out["function_code"] = "*** Sensitive Data Redacted ***"

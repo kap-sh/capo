@@ -14,23 +14,23 @@ class GetSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSettingsResponse:
+def _deserialize_json(data: dict) -> GetSettingsResponse:
     out: GetSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("settings") is not None:
         import capo_auditmanager.types.settings
 
-        out["settings"] = capo_auditmanager.types.settings.deserialize_json(
+        out["settings"] = capo_auditmanager.types.settings._deserialize_json(
             data["settings"]
         )
     return out
 
 
-def redact_sensitive(value: GetSettingsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSettingsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "settings" in value:
         import capo_auditmanager.types.settings
 
-        out["settings"] = capo_auditmanager.types.settings.redact_sensitive(
+        out["settings"] = capo_auditmanager.types.settings._redact_sensitive(
             value["settings"]
         )
     return out

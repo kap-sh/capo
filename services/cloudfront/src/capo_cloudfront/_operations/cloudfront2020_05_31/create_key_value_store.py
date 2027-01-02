@@ -56,27 +56,27 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "EntityAlreadyExists":
-            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "EntityLimitExceeded":
-            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded.from_xml(
+            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "EntitySizeLimitExceeded":
-            raise capo_cloudfront.errors.entity_size_limit_exceeded.EntitySizeLimitExceeded.from_xml(
+            raise capo_cloudfront.errors.entity_size_limit_exceeded.EntitySizeLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -89,7 +89,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.create_key_value_store_result.CreateKeyValueStoreResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["key_value_store"] = capo_cloudfront.types.key_value_store.deserialize_xml(
+        out["key_value_store"] = capo_cloudfront.types.key_value_store._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:
@@ -105,7 +105,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.create_key_value_store_result.CreateKeyValueStoreResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["key_value_store"] = capo_cloudfront.types.key_value_store.deserialize_xml(
+        out["key_value_store"] = capo_cloudfront.types.key_value_store._deserialize_xml(
             fromstring(payload)
         )
     if "ETag" in response.headers:
@@ -167,11 +167,11 @@ def build_request(
     if "comment" in input_:
         SubElement(root, "Comment").text = input_["comment"]
     if "import_source" in input_:
-        capo_cloudfront.types.import_source.serialize_xml(
+        capo_cloudfront.types.import_source._serialize_xml(
             input_["import_source"], root, "ImportSource"
         )
     if "tags" in input_:
-        capo_cloudfront.types.tags.serialize_xml(input_["tags"], root, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

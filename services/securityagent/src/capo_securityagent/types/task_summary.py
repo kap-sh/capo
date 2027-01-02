@@ -37,7 +37,7 @@ class TaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskSummary:
+def _deserialize_json(data: dict) -> TaskSummary:
     out: TaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -54,14 +54,14 @@ def deserialize_json(data: dict) -> TaskSummary:
     if data.get("riskType") is not None:
         import capo_securityagent.types.risk_type
 
-        out["risk_type"] = capo_securityagent.types.risk_type.deserialize_json(
+        out["risk_type"] = capo_securityagent.types.risk_type._deserialize_json(
             data["riskType"]
         )
     if data.get("executionStatus") is not None:
         import capo_securityagent.types.task_execution_status
 
         out["execution_status"] = (
-            capo_securityagent.types.task_execution_status.deserialize_json(
+            capo_securityagent.types.task_execution_status._deserialize_json(
                 data["executionStatus"]
             )
         )

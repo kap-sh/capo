@@ -61,13 +61,13 @@ class CaptionDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionDestinationSettings) -> dict:
+def _serialize_json(value: CaptionDestinationSettings) -> dict:
     out: dict = {}
     if "burnin_destination_settings" in value:
         import capo_mediaconvert.types.burnin_destination_settings
 
         out["burninDestinationSettings"] = (
-            capo_mediaconvert.types.burnin_destination_settings.serialize_json(
+            capo_mediaconvert.types.burnin_destination_settings._serialize_json(
                 value["burnin_destination_settings"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: CaptionDestinationSettings) -> dict:
         import capo_mediaconvert.types.caption_destination_type
 
         out["destinationType"] = (
-            capo_mediaconvert.types.caption_destination_type.serialize_json(
+            capo_mediaconvert.types.caption_destination_type._serialize_json(
                 value["destination_type"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: CaptionDestinationSettings) -> dict:
         import capo_mediaconvert.types.dvb_sub_destination_settings
 
         out["dvbSubDestinationSettings"] = (
-            capo_mediaconvert.types.dvb_sub_destination_settings.serialize_json(
+            capo_mediaconvert.types.dvb_sub_destination_settings._serialize_json(
                 value["dvb_sub_destination_settings"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: CaptionDestinationSettings) -> dict:
         import capo_mediaconvert.types.embedded_destination_settings
 
         out["embeddedDestinationSettings"] = (
-            capo_mediaconvert.types.embedded_destination_settings.serialize_json(
+            capo_mediaconvert.types.embedded_destination_settings._serialize_json(
                 value["embedded_destination_settings"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: CaptionDestinationSettings) -> dict:
         import capo_mediaconvert.types.imsc_destination_settings
 
         out["imscDestinationSettings"] = (
-            capo_mediaconvert.types.imsc_destination_settings.serialize_json(
+            capo_mediaconvert.types.imsc_destination_settings._serialize_json(
                 value["imsc_destination_settings"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: CaptionDestinationSettings) -> dict:
         import capo_mediaconvert.types.scc_destination_settings
 
         out["sccDestinationSettings"] = (
-            capo_mediaconvert.types.scc_destination_settings.serialize_json(
+            capo_mediaconvert.types.scc_destination_settings._serialize_json(
                 value["scc_destination_settings"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: CaptionDestinationSettings) -> dict:
         import capo_mediaconvert.types.srt_destination_settings
 
         out["srtDestinationSettings"] = (
-            capo_mediaconvert.types.srt_destination_settings.serialize_json(
+            capo_mediaconvert.types.srt_destination_settings._serialize_json(
                 value["srt_destination_settings"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: CaptionDestinationSettings) -> dict:
         import capo_mediaconvert.types.teletext_destination_settings
 
         out["teletextDestinationSettings"] = (
-            capo_mediaconvert.types.teletext_destination_settings.serialize_json(
+            capo_mediaconvert.types.teletext_destination_settings._serialize_json(
                 value["teletext_destination_settings"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: CaptionDestinationSettings) -> dict:
         import capo_mediaconvert.types.ttml_destination_settings
 
         out["ttmlDestinationSettings"] = (
-            capo_mediaconvert.types.ttml_destination_settings.serialize_json(
+            capo_mediaconvert.types.ttml_destination_settings._serialize_json(
                 value["ttml_destination_settings"]
             )
         )
@@ -139,20 +139,20 @@ def serialize_json(value: CaptionDestinationSettings) -> dict:
         import capo_mediaconvert.types.webvtt_destination_settings
 
         out["webvttDestinationSettings"] = (
-            capo_mediaconvert.types.webvtt_destination_settings.serialize_json(
+            capo_mediaconvert.types.webvtt_destination_settings._serialize_json(
                 value["webvtt_destination_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CaptionDestinationSettings:
+def _deserialize_json(data: dict) -> CaptionDestinationSettings:
     out: CaptionDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("burninDestinationSettings") is not None:
         import capo_mediaconvert.types.burnin_destination_settings
 
         out["burnin_destination_settings"] = (
-            capo_mediaconvert.types.burnin_destination_settings.deserialize_json(
+            capo_mediaconvert.types.burnin_destination_settings._deserialize_json(
                 data["burninDestinationSettings"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_json(data: dict) -> CaptionDestinationSettings:
         import capo_mediaconvert.types.caption_destination_type
 
         out["destination_type"] = (
-            capo_mediaconvert.types.caption_destination_type.deserialize_json(
+            capo_mediaconvert.types.caption_destination_type._deserialize_json(
                 data["destinationType"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_json(data: dict) -> CaptionDestinationSettings:
         import capo_mediaconvert.types.dvb_sub_destination_settings
 
         out["dvb_sub_destination_settings"] = (
-            capo_mediaconvert.types.dvb_sub_destination_settings.deserialize_json(
+            capo_mediaconvert.types.dvb_sub_destination_settings._deserialize_json(
                 data["dvbSubDestinationSettings"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_json(data: dict) -> CaptionDestinationSettings:
         import capo_mediaconvert.types.embedded_destination_settings
 
         out["embedded_destination_settings"] = (
-            capo_mediaconvert.types.embedded_destination_settings.deserialize_json(
+            capo_mediaconvert.types.embedded_destination_settings._deserialize_json(
                 data["embeddedDestinationSettings"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_json(data: dict) -> CaptionDestinationSettings:
         import capo_mediaconvert.types.imsc_destination_settings
 
         out["imsc_destination_settings"] = (
-            capo_mediaconvert.types.imsc_destination_settings.deserialize_json(
+            capo_mediaconvert.types.imsc_destination_settings._deserialize_json(
                 data["imscDestinationSettings"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_json(data: dict) -> CaptionDestinationSettings:
         import capo_mediaconvert.types.scc_destination_settings
 
         out["scc_destination_settings"] = (
-            capo_mediaconvert.types.scc_destination_settings.deserialize_json(
+            capo_mediaconvert.types.scc_destination_settings._deserialize_json(
                 data["sccDestinationSettings"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_json(data: dict) -> CaptionDestinationSettings:
         import capo_mediaconvert.types.srt_destination_settings
 
         out["srt_destination_settings"] = (
-            capo_mediaconvert.types.srt_destination_settings.deserialize_json(
+            capo_mediaconvert.types.srt_destination_settings._deserialize_json(
                 data["srtDestinationSettings"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_json(data: dict) -> CaptionDestinationSettings:
         import capo_mediaconvert.types.teletext_destination_settings
 
         out["teletext_destination_settings"] = (
-            capo_mediaconvert.types.teletext_destination_settings.deserialize_json(
+            capo_mediaconvert.types.teletext_destination_settings._deserialize_json(
                 data["teletextDestinationSettings"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_json(data: dict) -> CaptionDestinationSettings:
         import capo_mediaconvert.types.ttml_destination_settings
 
         out["ttml_destination_settings"] = (
-            capo_mediaconvert.types.ttml_destination_settings.deserialize_json(
+            capo_mediaconvert.types.ttml_destination_settings._deserialize_json(
                 data["ttmlDestinationSettings"]
             )
         )
@@ -224,7 +224,7 @@ def deserialize_json(data: dict) -> CaptionDestinationSettings:
         import capo_mediaconvert.types.webvtt_destination_settings
 
         out["webvtt_destination_settings"] = (
-            capo_mediaconvert.types.webvtt_destination_settings.deserialize_json(
+            capo_mediaconvert.types.webvtt_destination_settings._deserialize_json(
                 data["webvttDestinationSettings"]
             )
         )

@@ -23,7 +23,7 @@ class RouteMatrixEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteMatrixEntry:
+def _deserialize_json(data: dict) -> RouteMatrixEntry:
     out: RouteMatrixEntry = {}  # type: ignore[typeddict-item]
     if data.get("Distance") is not None:
         out["distance"] = float(data["Distance"])
@@ -32,13 +32,13 @@ def deserialize_json(data: dict) -> RouteMatrixEntry:
     if data.get("Error") is not None:
         import capo_location.types.route_matrix_entry_error
 
-        out["error"] = capo_location.types.route_matrix_entry_error.deserialize_json(
+        out["error"] = capo_location.types.route_matrix_entry_error._deserialize_json(
             data["Error"]
         )
     return out
 
 
-def redact_sensitive(value: RouteMatrixEntry) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distance" in value:
         out["distance"] = "*** Sensitive Data Redacted ***"

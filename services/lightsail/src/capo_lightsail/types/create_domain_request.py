@@ -17,13 +17,13 @@ class CreateDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDomainRequest) -> dict:
     out: dict = {}
     out["domainName"] = value["domain_name"]
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

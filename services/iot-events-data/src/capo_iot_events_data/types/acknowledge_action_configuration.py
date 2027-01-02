@@ -14,7 +14,7 @@ class AcknowledgeActionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AcknowledgeActionConfiguration:
+def _deserialize_json(data: dict) -> AcknowledgeActionConfiguration:
     out: AcknowledgeActionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("note") is not None:
         out["note"] = data["note"]

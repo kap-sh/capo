@@ -16,7 +16,7 @@ class ModifyConversionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModifyConversionConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ModifyConversionConfigurationResponse:
     out: ModifyConversionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("MigrationProjectIdentifier") is not None:
         out["migration_project_identifier"] = data["MigrationProjectIdentifier"]

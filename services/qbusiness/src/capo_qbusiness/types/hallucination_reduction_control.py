@@ -9,9 +9,9 @@ HallucinationReductionControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HallucinationReductionControl) -> str:
+def _serialize_json(value: HallucinationReductionControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HallucinationReductionControl:
+def _deserialize_json(data: str) -> HallucinationReductionControl:
     return cast(HallucinationReductionControl, data)

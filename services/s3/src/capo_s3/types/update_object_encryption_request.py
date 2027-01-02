@@ -38,23 +38,23 @@ class UpdateObjectEncryptionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateObjectEncryptionRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.object_encryption
 
-    capo_s3.types.object_encryption.serialize_xml(
+    capo_s3.types.object_encryption._serialize_xml(
         value["object_encryption"], el, "ObjectEncryption"
     )
 
 
-def redact_sensitive(value: UpdateObjectEncryptionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateObjectEncryptionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "object_encryption" in value:
         import capo_s3.types.object_encryption
 
-        out["object_encryption"] = capo_s3.types.object_encryption.redact_sensitive(
+        out["object_encryption"] = capo_s3.types.object_encryption._redact_sensitive(
             value["object_encryption"]
         )
     return out

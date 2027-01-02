@@ -17,18 +17,18 @@ class UtteranceDataSortBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UtteranceDataSortBy) -> dict:
+def _serialize_json(value: UtteranceDataSortBy) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.analytics_utterance_sort_by_name
 
     out["name"] = (
-        capo_lex_models_v2.types.analytics_utterance_sort_by_name.serialize_json(
+        capo_lex_models_v2.types.analytics_utterance_sort_by_name._serialize_json(
             value["name"]
         )
     )
     import capo_lex_models_v2.types.analytics_sort_order
 
-    out["order"] = capo_lex_models_v2.types.analytics_sort_order.serialize_json(
+    out["order"] = capo_lex_models_v2.types.analytics_sort_order._serialize_json(
         value["order"]
     )
     return out

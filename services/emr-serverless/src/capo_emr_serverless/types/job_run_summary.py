@@ -62,7 +62,7 @@ class JobRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobRunSummary:
+def _deserialize_json(data: dict) -> JobRunSummary:
     out: JobRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> JobRunSummary:
     if data.get("createdAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["created_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["created_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> JobRunSummary:
     if data.get("updatedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["updated_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["updated_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -127,20 +127,20 @@ def deserialize_json(data: dict) -> JobRunSummary:
     if data.get("attemptCreatedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["attempt_created_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["attempt_created_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["attemptCreatedAt"]
         )
     if data.get("attemptUpdatedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["attempt_updated_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["attempt_updated_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["attemptUpdatedAt"]
         )
     if data.get("flexExecution") is not None:
         import capo_emr_serverless.types.flex_execution
 
         out["flex_execution"] = (
-            capo_emr_serverless.types.flex_execution.deserialize_json(
+            capo_emr_serverless.types.flex_execution._deserialize_json(
                 data["flexExecution"]
             )
         )

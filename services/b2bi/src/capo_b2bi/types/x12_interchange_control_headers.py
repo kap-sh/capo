@@ -39,7 +39,7 @@ class X12InterchangeControlHeaders(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12InterchangeControlHeaders) -> dict:
+def _serialize_aws_json_1_0(value: X12InterchangeControlHeaders) -> dict:
     out: dict = {}
     if "sender_id_qualifier" in value:
         out["senderIdQualifier"] = value["sender_id_qualifier"]
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: X12InterchangeControlHeaders) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12InterchangeControlHeaders:
+def _deserialize_aws_json_1_0(data: dict) -> X12InterchangeControlHeaders:
     out: X12InterchangeControlHeaders = {}  # type: ignore[typeddict-item]
     if data.get("senderIdQualifier") is not None:
         out["sender_id_qualifier"] = data["senderIdQualifier"]

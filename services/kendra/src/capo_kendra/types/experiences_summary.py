@@ -26,7 +26,7 @@ class ExperiencesSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExperiencesSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ExperiencesSummary:
     out: ExperiencesSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -35,20 +35,20 @@ def deserialize_aws_json_1_1(data: dict) -> ExperiencesSummary:
     if data.get("CreatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["created_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("Status") is not None:
         import capo_kendra.types.experience_status
 
-        out["status"] = capo_kendra.types.experience_status.deserialize_aws_json_1_1(
+        out["status"] = capo_kendra.types.experience_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Endpoints") is not None:
         import capo_kendra.types.experience_endpoints
 
         out["endpoints"] = (
-            capo_kendra.types.experience_endpoints.deserialize_aws_json_1_1(
+            capo_kendra.types.experience_endpoints._deserialize_aws_json_1_1(
                 data["Endpoints"]
             )
         )

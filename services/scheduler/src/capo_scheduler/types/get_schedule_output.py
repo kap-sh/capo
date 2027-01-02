@@ -68,7 +68,7 @@ class GetScheduleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetScheduleOutput:
+def _deserialize_json(data: dict) -> GetScheduleOutput:
     out: GetScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -81,13 +81,13 @@ def deserialize_json(data: dict) -> GetScheduleOutput:
     if data.get("StartDate") is not None:
         import capo_scheduler.types.start_date
 
-        out["start_date"] = capo_scheduler.types.start_date.deserialize_json(
+        out["start_date"] = capo_scheduler.types.start_date._deserialize_json(
             data["StartDate"]
         )
     if data.get("EndDate") is not None:
         import capo_scheduler.types.end_date
 
-        out["end_date"] = capo_scheduler.types.end_date.deserialize_json(
+        out["end_date"] = capo_scheduler.types.end_date._deserialize_json(
             data["EndDate"]
         )
     if data.get("Description") is not None:
@@ -99,14 +99,14 @@ def deserialize_json(data: dict) -> GetScheduleOutput:
     if data.get("CreationDate") is not None:
         import capo_scheduler.types.creation_date
 
-        out["creation_date"] = capo_scheduler.types.creation_date.deserialize_json(
+        out["creation_date"] = capo_scheduler.types.creation_date._deserialize_json(
             data["CreationDate"]
         )
     if data.get("LastModificationDate") is not None:
         import capo_scheduler.types.last_modification_date
 
         out["last_modification_date"] = (
-            capo_scheduler.types.last_modification_date.deserialize_json(
+            capo_scheduler.types.last_modification_date._deserialize_json(
                 data["LastModificationDate"]
             )
         )
@@ -115,12 +115,12 @@ def deserialize_json(data: dict) -> GetScheduleOutput:
     if data.get("Target") is not None:
         import capo_scheduler.types.target
 
-        out["target"] = capo_scheduler.types.target.deserialize_json(data["Target"])
+        out["target"] = capo_scheduler.types.target._deserialize_json(data["Target"])
     if data.get("FlexibleTimeWindow") is not None:
         import capo_scheduler.types.flexible_time_window
 
         out["flexible_time_window"] = (
-            capo_scheduler.types.flexible_time_window.deserialize_json(
+            capo_scheduler.types.flexible_time_window._deserialize_json(
                 data["FlexibleTimeWindow"]
             )
         )

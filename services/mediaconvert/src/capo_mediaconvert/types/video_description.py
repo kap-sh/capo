@@ -85,25 +85,25 @@ class VideoDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoDescription) -> dict:
+def _serialize_json(value: VideoDescription) -> dict:
     out: dict = {}
     if "afd_signaling" in value:
         import capo_mediaconvert.types.afd_signaling
 
-        out["afdSignaling"] = capo_mediaconvert.types.afd_signaling.serialize_json(
+        out["afdSignaling"] = capo_mediaconvert.types.afd_signaling._serialize_json(
             value["afd_signaling"]
         )
     if "anti_alias" in value:
         import capo_mediaconvert.types.anti_alias
 
-        out["antiAlias"] = capo_mediaconvert.types.anti_alias.serialize_json(
+        out["antiAlias"] = capo_mediaconvert.types.anti_alias._serialize_json(
             value["anti_alias"]
         )
     if "chroma_position_mode" in value:
         import capo_mediaconvert.types.chroma_position_mode
 
         out["chromaPositionMode"] = (
-            capo_mediaconvert.types.chroma_position_mode.serialize_json(
+            capo_mediaconvert.types.chroma_position_mode._serialize_json(
                 value["chroma_position_mode"]
             )
         )
@@ -111,25 +111,25 @@ def serialize_json(value: VideoDescription) -> dict:
         import capo_mediaconvert.types.video_codec_settings
 
         out["codecSettings"] = (
-            capo_mediaconvert.types.video_codec_settings.serialize_json(
+            capo_mediaconvert.types.video_codec_settings._serialize_json(
                 value["codec_settings"]
             )
         )
     if "color_metadata" in value:
         import capo_mediaconvert.types.color_metadata
 
-        out["colorMetadata"] = capo_mediaconvert.types.color_metadata.serialize_json(
+        out["colorMetadata"] = capo_mediaconvert.types.color_metadata._serialize_json(
             value["color_metadata"]
         )
     if "crop" in value:
         import capo_mediaconvert.types.rectangle
 
-        out["crop"] = capo_mediaconvert.types.rectangle.serialize_json(value["crop"])
+        out["crop"] = capo_mediaconvert.types.rectangle._serialize_json(value["crop"])
     if "drop_frame_timecode" in value:
         import capo_mediaconvert.types.drop_frame_timecode
 
         out["dropFrameTimecode"] = (
-            capo_mediaconvert.types.drop_frame_timecode.serialize_json(
+            capo_mediaconvert.types.drop_frame_timecode._serialize_json(
                 value["drop_frame_timecode"]
             )
         )
@@ -137,7 +137,7 @@ def serialize_json(value: VideoDescription) -> dict:
         import capo_mediaconvert.types.dynamic_multiview_settings
 
         out["dynamicMultiviewSettings"] = (
-            capo_mediaconvert.types.dynamic_multiview_settings.serialize_json(
+            capo_mediaconvert.types.dynamic_multiview_settings._serialize_json(
                 value["dynamic_multiview_settings"]
             )
         )
@@ -148,20 +148,20 @@ def serialize_json(value: VideoDescription) -> dict:
     if "position" in value:
         import capo_mediaconvert.types.rectangle
 
-        out["position"] = capo_mediaconvert.types.rectangle.serialize_json(
+        out["position"] = capo_mediaconvert.types.rectangle._serialize_json(
             value["position"]
         )
     if "respond_to_afd" in value:
         import capo_mediaconvert.types.respond_to_afd
 
-        out["respondToAfd"] = capo_mediaconvert.types.respond_to_afd.serialize_json(
+        out["respondToAfd"] = capo_mediaconvert.types.respond_to_afd._serialize_json(
             value["respond_to_afd"]
         )
     if "scaling_behavior" in value:
         import capo_mediaconvert.types.scaling_behavior
 
         out["scalingBehavior"] = (
-            capo_mediaconvert.types.scaling_behavior.serialize_json(
+            capo_mediaconvert.types.scaling_behavior._serialize_json(
                 value["scaling_behavior"]
             )
         )
@@ -171,21 +171,21 @@ def serialize_json(value: VideoDescription) -> dict:
         import capo_mediaconvert.types.video_timecode_insertion
 
         out["timecodeInsertion"] = (
-            capo_mediaconvert.types.video_timecode_insertion.serialize_json(
+            capo_mediaconvert.types.video_timecode_insertion._serialize_json(
                 value["timecode_insertion"]
             )
         )
     if "timecode_track" in value:
         import capo_mediaconvert.types.timecode_track
 
-        out["timecodeTrack"] = capo_mediaconvert.types.timecode_track.serialize_json(
+        out["timecodeTrack"] = capo_mediaconvert.types.timecode_track._serialize_json(
             value["timecode_track"]
         )
     if "video_preprocessors" in value:
         import capo_mediaconvert.types.video_preprocessor
 
         out["videoPreprocessors"] = (
-            capo_mediaconvert.types.video_preprocessor.serialize_json(
+            capo_mediaconvert.types.video_preprocessor._serialize_json(
                 value["video_preprocessors"]
             )
         )
@@ -194,25 +194,25 @@ def serialize_json(value: VideoDescription) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VideoDescription:
+def _deserialize_json(data: dict) -> VideoDescription:
     out: VideoDescription = {}  # type: ignore[typeddict-item]
     if data.get("afdSignaling") is not None:
         import capo_mediaconvert.types.afd_signaling
 
-        out["afd_signaling"] = capo_mediaconvert.types.afd_signaling.deserialize_json(
+        out["afd_signaling"] = capo_mediaconvert.types.afd_signaling._deserialize_json(
             data["afdSignaling"]
         )
     if data.get("antiAlias") is not None:
         import capo_mediaconvert.types.anti_alias
 
-        out["anti_alias"] = capo_mediaconvert.types.anti_alias.deserialize_json(
+        out["anti_alias"] = capo_mediaconvert.types.anti_alias._deserialize_json(
             data["antiAlias"]
         )
     if data.get("chromaPositionMode") is not None:
         import capo_mediaconvert.types.chroma_position_mode
 
         out["chroma_position_mode"] = (
-            capo_mediaconvert.types.chroma_position_mode.deserialize_json(
+            capo_mediaconvert.types.chroma_position_mode._deserialize_json(
                 data["chromaPositionMode"]
             )
         )
@@ -220,25 +220,27 @@ def deserialize_json(data: dict) -> VideoDescription:
         import capo_mediaconvert.types.video_codec_settings
 
         out["codec_settings"] = (
-            capo_mediaconvert.types.video_codec_settings.deserialize_json(
+            capo_mediaconvert.types.video_codec_settings._deserialize_json(
                 data["codecSettings"]
             )
         )
     if data.get("colorMetadata") is not None:
         import capo_mediaconvert.types.color_metadata
 
-        out["color_metadata"] = capo_mediaconvert.types.color_metadata.deserialize_json(
-            data["colorMetadata"]
+        out["color_metadata"] = (
+            capo_mediaconvert.types.color_metadata._deserialize_json(
+                data["colorMetadata"]
+            )
         )
     if data.get("crop") is not None:
         import capo_mediaconvert.types.rectangle
 
-        out["crop"] = capo_mediaconvert.types.rectangle.deserialize_json(data["crop"])
+        out["crop"] = capo_mediaconvert.types.rectangle._deserialize_json(data["crop"])
     if data.get("dropFrameTimecode") is not None:
         import capo_mediaconvert.types.drop_frame_timecode
 
         out["drop_frame_timecode"] = (
-            capo_mediaconvert.types.drop_frame_timecode.deserialize_json(
+            capo_mediaconvert.types.drop_frame_timecode._deserialize_json(
                 data["dropFrameTimecode"]
             )
         )
@@ -246,7 +248,7 @@ def deserialize_json(data: dict) -> VideoDescription:
         import capo_mediaconvert.types.dynamic_multiview_settings
 
         out["dynamic_multiview_settings"] = (
-            capo_mediaconvert.types.dynamic_multiview_settings.deserialize_json(
+            capo_mediaconvert.types.dynamic_multiview_settings._deserialize_json(
                 data["dynamicMultiviewSettings"]
             )
         )
@@ -257,20 +259,22 @@ def deserialize_json(data: dict) -> VideoDescription:
     if data.get("position") is not None:
         import capo_mediaconvert.types.rectangle
 
-        out["position"] = capo_mediaconvert.types.rectangle.deserialize_json(
+        out["position"] = capo_mediaconvert.types.rectangle._deserialize_json(
             data["position"]
         )
     if data.get("respondToAfd") is not None:
         import capo_mediaconvert.types.respond_to_afd
 
-        out["respond_to_afd"] = capo_mediaconvert.types.respond_to_afd.deserialize_json(
-            data["respondToAfd"]
+        out["respond_to_afd"] = (
+            capo_mediaconvert.types.respond_to_afd._deserialize_json(
+                data["respondToAfd"]
+            )
         )
     if data.get("scalingBehavior") is not None:
         import capo_mediaconvert.types.scaling_behavior
 
         out["scaling_behavior"] = (
-            capo_mediaconvert.types.scaling_behavior.deserialize_json(
+            capo_mediaconvert.types.scaling_behavior._deserialize_json(
                 data["scalingBehavior"]
             )
         )
@@ -280,21 +284,23 @@ def deserialize_json(data: dict) -> VideoDescription:
         import capo_mediaconvert.types.video_timecode_insertion
 
         out["timecode_insertion"] = (
-            capo_mediaconvert.types.video_timecode_insertion.deserialize_json(
+            capo_mediaconvert.types.video_timecode_insertion._deserialize_json(
                 data["timecodeInsertion"]
             )
         )
     if data.get("timecodeTrack") is not None:
         import capo_mediaconvert.types.timecode_track
 
-        out["timecode_track"] = capo_mediaconvert.types.timecode_track.deserialize_json(
-            data["timecodeTrack"]
+        out["timecode_track"] = (
+            capo_mediaconvert.types.timecode_track._deserialize_json(
+                data["timecodeTrack"]
+            )
         )
     if data.get("videoPreprocessors") is not None:
         import capo_mediaconvert.types.video_preprocessor
 
         out["video_preprocessors"] = (
-            capo_mediaconvert.types.video_preprocessor.deserialize_json(
+            capo_mediaconvert.types.video_preprocessor._deserialize_json(
                 data["videoPreprocessors"]
             )
         )

@@ -21,13 +21,13 @@ class LastExecutionStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LastExecutionStatus:
+def _deserialize_json(data: dict) -> LastExecutionStatus:
     out: LastExecutionStatus = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionStatus") is not None:
         import capo_appintegrations.types.execution_status
 
         out["execution_status"] = (
-            capo_appintegrations.types.execution_status.deserialize_json(
+            capo_appintegrations.types.execution_status._deserialize_json(
                 data["ExecutionStatus"]
             )
         )

@@ -18,7 +18,7 @@ class CreateCloudFormationTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCloudFormationTemplateRequest) -> dict:
+def _serialize_json(value: CreateCloudFormationTemplateRequest) -> dict:
     out: dict = {}
     if "semantic_version" in value:
         out["semanticVersion"] = value["semantic_version"]

@@ -44,7 +44,7 @@ class ModifyTrafficMirrorSessionRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyTrafficMirrorSessionRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -82,7 +82,7 @@ def serialize_ec2_query(
     if "remove_fields" in value:
         import capo_ec2.types.traffic_mirror_session_field_list
 
-        capo_ec2.types.traffic_mirror_session_field_list.serialize_ec2_query(
+        capo_ec2.types.traffic_mirror_session_field_list._serialize_ec2_query(
             value["remove_fields"], pairs, f"{key_prefix}RemoveField"
         )
     if "dry_run" in value:

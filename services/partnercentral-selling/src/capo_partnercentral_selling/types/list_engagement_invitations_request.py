@@ -49,7 +49,7 @@ class ListEngagementInvitationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEngagementInvitationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListEngagementInvitationsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "max_results" in value:
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: ListEngagementInvitationsRequest) -> dict:
         import capo_partnercentral_selling.types.opportunity_engagement_invitation_sort
 
         out["Sort"] = (
-            capo_partnercentral_selling.types.opportunity_engagement_invitation_sort.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_engagement_invitation_sort._serialize_aws_json_1_0(
                 value["sort"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_aws_json_1_0(value: ListEngagementInvitationsRequest) -> dict:
         import capo_partnercentral_selling.types.engagement_invitations_payload_type
 
         out["PayloadType"] = (
-            capo_partnercentral_selling.types.engagement_invitations_payload_type.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_invitations_payload_type._serialize_aws_json_1_0(
                 value["payload_type"]
             )
         )
     import capo_partnercentral_selling.types.participant_type
 
     out["ParticipantType"] = (
-        capo_partnercentral_selling.types.participant_type.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.participant_type._serialize_aws_json_1_0(
             value["participant_type"]
         )
     )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_0(value: ListEngagementInvitationsRequest) -> dict:
         import capo_partnercentral_selling.types.invitation_status_list
 
         out["Status"] = (
-            capo_partnercentral_selling.types.invitation_status_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.invitation_status_list._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_0(value: ListEngagementInvitationsRequest) -> dict:
         import capo_partnercentral_selling.types.engagement_identifiers
 
         out["EngagementIdentifier"] = (
-            capo_partnercentral_selling.types.engagement_identifiers.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_identifiers._serialize_aws_json_1_0(
                 value["engagement_identifier"]
             )
         )
@@ -99,20 +99,20 @@ def serialize_aws_json_1_0(value: ListEngagementInvitationsRequest) -> dict:
         import capo_partnercentral_selling.types.aws_account_id_or_alias_list
 
         out["SenderAwsAccountId"] = (
-            capo_partnercentral_selling.types.aws_account_id_or_alias_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_account_id_or_alias_list._serialize_aws_json_1_0(
                 value["sender_aws_account_id"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListEngagementInvitationsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListEngagementInvitationsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sender_aws_account_id" in value:
         import capo_partnercentral_selling.types.aws_account_id_or_alias_list
 
         out["sender_aws_account_id"] = (
-            capo_partnercentral_selling.types.aws_account_id_or_alias_list.redact_sensitive(
+            capo_partnercentral_selling.types.aws_account_id_or_alias_list._redact_sensitive(
                 value["sender_aws_account_id"]
             )
         )

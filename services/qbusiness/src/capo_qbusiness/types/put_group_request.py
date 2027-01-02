@@ -31,17 +31,17 @@ class PutGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutGroupRequest) -> dict:
+def _serialize_json(value: PutGroupRequest) -> dict:
     out: dict = {}
     out["groupName"] = value["group_name"]
     if "data_source_id" in value:
         out["dataSourceId"] = value["data_source_id"]
     import capo_qbusiness.types.membership_type
 
-    out["type"] = capo_qbusiness.types.membership_type.serialize_json(value["type"])
+    out["type"] = capo_qbusiness.types.membership_type._serialize_json(value["type"])
     import capo_qbusiness.types.group_members
 
-    out["groupMembers"] = capo_qbusiness.types.group_members.serialize_json(
+    out["groupMembers"] = capo_qbusiness.types.group_members._serialize_json(
         value["group_members"]
     )
     if "role_arn" in value:

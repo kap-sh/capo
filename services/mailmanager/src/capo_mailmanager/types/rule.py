@@ -22,7 +22,7 @@ class Rule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Rule) -> dict:
+def _serialize_aws_json_1_0(value: Rule) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -30,25 +30,25 @@ def serialize_aws_json_1_0(value: Rule) -> dict:
         import capo_mailmanager.types.rule_conditions
 
         out["Conditions"] = (
-            capo_mailmanager.types.rule_conditions.serialize_aws_json_1_0(
+            capo_mailmanager.types.rule_conditions._serialize_aws_json_1_0(
                 value["conditions"]
             )
         )
     if "unless" in value:
         import capo_mailmanager.types.rule_conditions
 
-        out["Unless"] = capo_mailmanager.types.rule_conditions.serialize_aws_json_1_0(
+        out["Unless"] = capo_mailmanager.types.rule_conditions._serialize_aws_json_1_0(
             value["unless"]
         )
     import capo_mailmanager.types.rule_actions
 
-    out["Actions"] = capo_mailmanager.types.rule_actions.serialize_aws_json_1_0(
+    out["Actions"] = capo_mailmanager.types.rule_actions._serialize_aws_json_1_0(
         value["actions"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Rule:
+def _deserialize_aws_json_1_0(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -56,20 +56,22 @@ def deserialize_aws_json_1_0(data: dict) -> Rule:
         import capo_mailmanager.types.rule_conditions
 
         out["conditions"] = (
-            capo_mailmanager.types.rule_conditions.deserialize_aws_json_1_0(
+            capo_mailmanager.types.rule_conditions._deserialize_aws_json_1_0(
                 data["Conditions"]
             )
         )
     if data.get("Unless") is not None:
         import capo_mailmanager.types.rule_conditions
 
-        out["unless"] = capo_mailmanager.types.rule_conditions.deserialize_aws_json_1_0(
-            data["Unless"]
+        out["unless"] = (
+            capo_mailmanager.types.rule_conditions._deserialize_aws_json_1_0(
+                data["Unless"]
+            )
         )
     if data.get("Actions") is not None:
         import capo_mailmanager.types.rule_actions
 
-        out["actions"] = capo_mailmanager.types.rule_actions.deserialize_aws_json_1_0(
+        out["actions"] = capo_mailmanager.types.rule_actions._deserialize_aws_json_1_0(
             data["Actions"]
         )
     else:
@@ -78,50 +80,50 @@ def deserialize_aws_json_1_0(data: dict) -> Rule:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Rule) -> dict:
+def _serialize_cbor(value: Rule) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "conditions" in value:
         import capo_mailmanager.types.rule_conditions
 
-        out["Conditions"] = capo_mailmanager.types.rule_conditions.serialize_cbor(
+        out["Conditions"] = capo_mailmanager.types.rule_conditions._serialize_cbor(
             value["conditions"]
         )
     if "unless" in value:
         import capo_mailmanager.types.rule_conditions
 
-        out["Unless"] = capo_mailmanager.types.rule_conditions.serialize_cbor(
+        out["Unless"] = capo_mailmanager.types.rule_conditions._serialize_cbor(
             value["unless"]
         )
     import capo_mailmanager.types.rule_actions
 
-    out["Actions"] = capo_mailmanager.types.rule_actions.serialize_cbor(
+    out["Actions"] = capo_mailmanager.types.rule_actions._serialize_cbor(
         value["actions"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> Rule:
+def _deserialize_cbor(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Conditions") is not None:
         import capo_mailmanager.types.rule_conditions
 
-        out["conditions"] = capo_mailmanager.types.rule_conditions.deserialize_cbor(
+        out["conditions"] = capo_mailmanager.types.rule_conditions._deserialize_cbor(
             data["Conditions"]
         )
     if data.get("Unless") is not None:
         import capo_mailmanager.types.rule_conditions
 
-        out["unless"] = capo_mailmanager.types.rule_conditions.deserialize_cbor(
+        out["unless"] = capo_mailmanager.types.rule_conditions._deserialize_cbor(
             data["Unless"]
         )
     if data.get("Actions") is not None:
         import capo_mailmanager.types.rule_actions
 
-        out["actions"] = capo_mailmanager.types.rule_actions.deserialize_cbor(
+        out["actions"] = capo_mailmanager.types.rule_actions._deserialize_cbor(
             data["Actions"]
         )
     else:
@@ -129,24 +131,24 @@ def deserialize_cbor(data: dict) -> Rule:
     return out
 
 
-def redact_sensitive(value: Rule) -> dict[str, Any]:
+def _redact_sensitive(value: Rule) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "conditions" in value:
         import capo_mailmanager.types.rule_conditions
 
-        out["conditions"] = capo_mailmanager.types.rule_conditions.redact_sensitive(
+        out["conditions"] = capo_mailmanager.types.rule_conditions._redact_sensitive(
             value["conditions"]
         )
     if "unless" in value:
         import capo_mailmanager.types.rule_conditions
 
-        out["unless"] = capo_mailmanager.types.rule_conditions.redact_sensitive(
+        out["unless"] = capo_mailmanager.types.rule_conditions._redact_sensitive(
             value["unless"]
         )
     if "actions" in value:
         import capo_mailmanager.types.rule_actions
 
-        out["actions"] = capo_mailmanager.types.rule_actions.redact_sensitive(
+        out["actions"] = capo_mailmanager.types.rule_actions._redact_sensitive(
             value["actions"]
         )
     return out

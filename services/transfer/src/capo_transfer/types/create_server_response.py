@@ -14,7 +14,7 @@ class CreateServerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateServerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateServerResponse:
     out: CreateServerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServerId") is not None:
         out["server_id"] = data["ServerId"]

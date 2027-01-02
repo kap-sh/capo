@@ -19,7 +19,7 @@ class GetSerialConsoleAccessStatusResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetSerialConsoleAccessStatusResult:
+def _deserialize_ec2_query(el: Element) -> GetSerialConsoleAccessStatusResult:
     out: GetSerialConsoleAccessStatusResult = {}  # type: ignore[typeddict-item]
     child_serial_console_access_enabled = el.find("serialConsoleAccessEnabled")
     if child_serial_console_access_enabled is not None:
@@ -30,7 +30,7 @@ def deserialize_ec2_query(el: Element) -> GetSerialConsoleAccessStatusResult:
     if child_managed_by is not None:
         import capo_ec2.types.managed_by
 
-        out["managed_by"] = capo_ec2.types.managed_by.deserialize_ec2_query(
+        out["managed_by"] = capo_ec2.types.managed_by._deserialize_ec2_query(
             child_managed_by
         )
     return out

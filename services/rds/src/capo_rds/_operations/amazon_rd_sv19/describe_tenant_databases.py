@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeTenantDatabasesResult")
     out: capo_rds.types.tenant_databases_message.TenantDatabasesMessage = (
-        capo_rds.types.tenant_databases_message.deserialize_query(
+        capo_rds.types.tenant_databases_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeTenantDatabasesResult")
     out: capo_rds.types.tenant_databases_message.TenantDatabasesMessage = (
-        capo_rds.types.tenant_databases_message.deserialize_query(
+        capo_rds.types.tenant_databases_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeTenantDatabases"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_tenant_databases_message.serialize_query(input_, pairs, "")
+    capo_rds.types.describe_tenant_databases_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

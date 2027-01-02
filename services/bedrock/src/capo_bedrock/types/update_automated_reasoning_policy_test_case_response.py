@@ -19,7 +19,7 @@ class UpdateAutomatedReasoningPolicyTestCaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAutomatedReasoningPolicyTestCaseResponse:
+def _deserialize_json(data: dict) -> UpdateAutomatedReasoningPolicyTestCaseResponse:
     out: UpdateAutomatedReasoningPolicyTestCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:
         out["policy_arn"] = data["policyArn"]

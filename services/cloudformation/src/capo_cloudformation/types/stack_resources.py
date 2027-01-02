@@ -13,19 +13,19 @@ StackResources: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackResources:
+def _deserialize_query(el: Element) -> StackResources:
     import capo_cloudformation.types.stack_resource
 
     out: StackResources = []
     for child in el.findall("member"):
-        out.append(capo_cloudformation.types.stack_resource.deserialize_query(child))
+        out.append(capo_cloudformation.types.stack_resource._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> StackResources:
+def _deserialize_query_flat(parent: Element, tag: str) -> StackResources:
     import capo_cloudformation.types.stack_resource
 
     out: StackResources = []
     for child in parent.findall(tag):
-        out.append(capo_cloudformation.types.stack_resource.deserialize_query(child))
+        out.append(capo_cloudformation.types.stack_resource._deserialize_query(child))
     return out

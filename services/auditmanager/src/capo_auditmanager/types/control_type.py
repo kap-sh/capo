@@ -10,9 +10,9 @@ ControlType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlType) -> str:
+def _serialize_json(value: ControlType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ControlType:
+def _deserialize_json(data: str) -> ControlType:
     return cast(ControlType, data)

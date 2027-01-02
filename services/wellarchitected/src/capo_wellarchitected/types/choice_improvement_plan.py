@@ -20,7 +20,7 @@ class ChoiceImprovementPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChoiceImprovementPlan:
+def _deserialize_json(data: dict) -> ChoiceImprovementPlan:
     out: ChoiceImprovementPlan = {}  # type: ignore[typeddict-item]
     if data.get("ChoiceId") is not None:
         out["choice_id"] = data["ChoiceId"]

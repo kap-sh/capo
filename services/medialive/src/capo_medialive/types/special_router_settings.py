@@ -14,7 +14,7 @@ class SpecialRouterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpecialRouterSettings) -> dict:
+def _serialize_json(value: SpecialRouterSettings) -> dict:
     out: dict = {}
     if "router_arn" in value:
         out["routerArn"] = value["router_arn"]

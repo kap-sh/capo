@@ -25,7 +25,7 @@ class DeleteFirewallRuleEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFirewallRuleEntry) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFirewallRuleEntry) -> dict:
     out: dict = {}
     out["FirewallRuleGroupId"] = value["firewall_rule_group_id"]
     if "firewall_domain_list_id" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: DeleteFirewallRuleEntry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteFirewallRuleEntry:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteFirewallRuleEntry:
     out: DeleteFirewallRuleEntry = {}  # type: ignore[typeddict-item]
     if data.get("FirewallRuleGroupId") is not None:
         out["firewall_rule_group_id"] = data["FirewallRuleGroupId"]

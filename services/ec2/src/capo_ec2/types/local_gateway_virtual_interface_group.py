@@ -47,7 +47,7 @@ class LocalGatewayVirtualInterfaceGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LocalGatewayVirtualInterfaceGroup:
+def _deserialize_ec2_query(el: Element) -> LocalGatewayVirtualInterfaceGroup:
     out: LocalGatewayVirtualInterfaceGroup = {}  # type: ignore[typeddict-item]
     child_local_gateway_virtual_interface_group_id = el.find(
         "localGatewayVirtualInterfaceGroupId"
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> LocalGatewayVirtualInterfaceGroup:
         import capo_ec2.types.local_gateway_virtual_interface_id_set
 
         out["local_gateway_virtual_interface_ids"] = (
-            capo_ec2.types.local_gateway_virtual_interface_id_set.deserialize_ec2_query(
+            capo_ec2.types.local_gateway_virtual_interface_id_set._deserialize_ec2_query(
                 child_local_gateway_virtual_interface_ids
             )
         )
@@ -90,13 +90,13 @@ def deserialize_ec2_query(el: Element) -> LocalGatewayVirtualInterfaceGroup:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_configuration_state = el.find("configurationState")
     if child_configuration_state is not None:
         import capo_ec2.types.local_gateway_virtual_interface_group_configuration_state
 
         out["configuration_state"] = (
-            capo_ec2.types.local_gateway_virtual_interface_group_configuration_state.deserialize_ec2_query(
+            capo_ec2.types.local_gateway_virtual_interface_group_configuration_state._deserialize_ec2_query(
                 child_configuration_state
             )
         )

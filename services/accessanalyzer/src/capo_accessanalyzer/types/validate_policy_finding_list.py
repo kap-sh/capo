@@ -11,7 +11,7 @@ ValidatePolicyFindingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ValidatePolicyFindingList:
+def _deserialize_json(data: list) -> ValidatePolicyFindingList:
     import capo_accessanalyzer.types.validate_policy_finding
 
     out: ValidatePolicyFindingList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ValidatePolicyFindingList:
         if item is None:
             continue
         out.append(
-            capo_accessanalyzer.types.validate_policy_finding.deserialize_json(item)
+            capo_accessanalyzer.types.validate_policy_finding._deserialize_json(item)
         )
     return out

@@ -11,7 +11,7 @@ ExpressGatewayServiceConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExpressGatewayServiceConfigurations:
+def _deserialize_aws_json_1_1(data: list) -> ExpressGatewayServiceConfigurations:
     import capo_ecs.types.express_gateway_service_configuration
 
     out: ExpressGatewayServiceConfigurations = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_1(data: list) -> ExpressGatewayServiceConfigurations:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.express_gateway_service_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_configuration._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ExpressGatewayServiceConfigurations) -> list[Any]:
+def _redact_sensitive(value: ExpressGatewayServiceConfigurations) -> list[Any]:
     import capo_ecs.types.express_gateway_service_configuration
 
     return [
-        capo_ecs.types.express_gateway_service_configuration.redact_sensitive(item)
+        capo_ecs.types.express_gateway_service_configuration._redact_sensitive(item)
         for item in value
     ]

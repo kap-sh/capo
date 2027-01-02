@@ -21,13 +21,13 @@ class AdsInteractionLog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdsInteractionLog) -> dict:
+def _serialize_json(value: AdsInteractionLog) -> dict:
     out: dict = {}
     if "publish_opt_in_event_types" in value:
         import capo_mediatailor.types.__ads_interaction_publish_opt_in_event_types_list
 
         out["PublishOptInEventTypes"] = (
-            capo_mediatailor.types.__ads_interaction_publish_opt_in_event_types_list.serialize_json(
+            capo_mediatailor.types.__ads_interaction_publish_opt_in_event_types_list._serialize_json(
                 value["publish_opt_in_event_types"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AdsInteractionLog) -> dict:
         import capo_mediatailor.types.__ads_interaction_exclude_event_types_list
 
         out["ExcludeEventTypes"] = (
-            capo_mediatailor.types.__ads_interaction_exclude_event_types_list.serialize_json(
+            capo_mediatailor.types.__ads_interaction_exclude_event_types_list._serialize_json(
                 value["exclude_event_types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AdsInteractionLog:
+def _deserialize_json(data: dict) -> AdsInteractionLog:
     out: AdsInteractionLog = {}  # type: ignore[typeddict-item]
     if data.get("PublishOptInEventTypes") is not None:
         import capo_mediatailor.types.__ads_interaction_publish_opt_in_event_types_list
 
         out["publish_opt_in_event_types"] = (
-            capo_mediatailor.types.__ads_interaction_publish_opt_in_event_types_list.deserialize_json(
+            capo_mediatailor.types.__ads_interaction_publish_opt_in_event_types_list._deserialize_json(
                 data["PublishOptInEventTypes"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AdsInteractionLog:
         import capo_mediatailor.types.__ads_interaction_exclude_event_types_list
 
         out["exclude_event_types"] = (
-            capo_mediatailor.types.__ads_interaction_exclude_event_types_list.deserialize_json(
+            capo_mediatailor.types.__ads_interaction_exclude_event_types_list._deserialize_json(
                 data["ExcludeEventTypes"]
             )
         )

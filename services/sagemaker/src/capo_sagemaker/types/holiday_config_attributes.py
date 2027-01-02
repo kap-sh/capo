@@ -14,14 +14,14 @@ class HolidayConfigAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HolidayConfigAttributes) -> dict:
+def _serialize_aws_json_1_1(value: HolidayConfigAttributes) -> dict:
     out: dict = {}
     if "country_code" in value:
         out["CountryCode"] = value["country_code"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HolidayConfigAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> HolidayConfigAttributes:
     out: HolidayConfigAttributes = {}  # type: ignore[typeddict-item]
     if data.get("CountryCode") is not None:
         out["country_code"] = data["CountryCode"]

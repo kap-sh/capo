@@ -45,19 +45,19 @@ class CustomOriginConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CustomOriginConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CustomOriginConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "HTTPPort").text = str(value["http_port"])
     SubElement(el, "HTTPSPort").text = str(value["https_port"])
     import capo_cloudfront.types.origin_protocol_policy
 
-    capo_cloudfront.types.origin_protocol_policy.serialize_xml(
+    capo_cloudfront.types.origin_protocol_policy._serialize_xml(
         value["origin_protocol_policy"], el, "OriginProtocolPolicy"
     )
     if "origin_ssl_protocols" in value:
         import capo_cloudfront.types.origin_ssl_protocols
 
-        capo_cloudfront.types.origin_ssl_protocols.serialize_xml(
+        capo_cloudfront.types.origin_ssl_protocols._serialize_xml(
             value["origin_ssl_protocols"], el, "OriginSslProtocols"
         )
     if "origin_read_timeout" in value:
@@ -69,24 +69,24 @@ def serialize_xml(value: CustomOriginConfig, parent: Element, tag: str) -> None:
     if "ip_address_type" in value:
         import capo_cloudfront.types.ip_address_type
 
-        capo_cloudfront.types.ip_address_type.serialize_xml(
+        capo_cloudfront.types.ip_address_type._serialize_xml(
             value["ip_address_type"], el, "IpAddressType"
         )
     if "origin_mtls_config" in value:
         import capo_cloudfront.types.origin_mtls_config
 
-        capo_cloudfront.types.origin_mtls_config.serialize_xml(
+        capo_cloudfront.types.origin_mtls_config._serialize_xml(
             value["origin_mtls_config"], el, "OriginMtlsConfig"
         )
     if "origin_http_version" in value:
         import capo_cloudfront.types.origin_http_version
 
-        capo_cloudfront.types.origin_http_version.serialize_xml(
+        capo_cloudfront.types.origin_http_version._serialize_xml(
             value["origin_http_version"], el, "OriginHttpVersion"
         )
 
 
-def deserialize_xml(el: Element) -> CustomOriginConfig:
+def _deserialize_xml(el: Element) -> CustomOriginConfig:
     out: CustomOriginConfig = {}  # type: ignore[typeddict-item]
     child_http_port = el.find("HTTPPort")
     if child_http_port is not None:
@@ -103,7 +103,7 @@ def deserialize_xml(el: Element) -> CustomOriginConfig:
         import capo_cloudfront.types.origin_protocol_policy
 
         out["origin_protocol_policy"] = (
-            capo_cloudfront.types.origin_protocol_policy.deserialize_xml(
+            capo_cloudfront.types.origin_protocol_policy._deserialize_xml(
                 child_origin_protocol_policy
             )
         )
@@ -118,7 +118,7 @@ def deserialize_xml(el: Element) -> CustomOriginConfig:
         import capo_cloudfront.types.origin_ssl_protocols
 
         out["origin_ssl_protocols"] = (
-            capo_cloudfront.types.origin_ssl_protocols.deserialize_xml(
+            capo_cloudfront.types.origin_ssl_protocols._deserialize_xml(
                 child_origin_ssl_protocols
             )
         )
@@ -132,7 +132,7 @@ def deserialize_xml(el: Element) -> CustomOriginConfig:
     if child_ip_address_type is not None:
         import capo_cloudfront.types.ip_address_type
 
-        out["ip_address_type"] = capo_cloudfront.types.ip_address_type.deserialize_xml(
+        out["ip_address_type"] = capo_cloudfront.types.ip_address_type._deserialize_xml(
             child_ip_address_type
         )
     child_origin_mtls_config = el.find("OriginMtlsConfig")
@@ -140,7 +140,7 @@ def deserialize_xml(el: Element) -> CustomOriginConfig:
         import capo_cloudfront.types.origin_mtls_config
 
         out["origin_mtls_config"] = (
-            capo_cloudfront.types.origin_mtls_config.deserialize_xml(
+            capo_cloudfront.types.origin_mtls_config._deserialize_xml(
                 child_origin_mtls_config
             )
         )
@@ -149,7 +149,7 @@ def deserialize_xml(el: Element) -> CustomOriginConfig:
         import capo_cloudfront.types.origin_http_version
 
         out["origin_http_version"] = (
-            capo_cloudfront.types.origin_http_version.deserialize_xml(
+            capo_cloudfront.types.origin_http_version._deserialize_xml(
                 child_origin_http_version
             )
         )

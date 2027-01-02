@@ -25,7 +25,7 @@ class ListInferenceEventsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListInferenceEventsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListInferenceEventsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -35,14 +35,14 @@ def serialize_aws_json_1_0(value: ListInferenceEventsRequest) -> dict:
     import capo_lookoutequipment.types.timestamp
 
     out["IntervalStartTime"] = (
-        capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+        capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
             value["interval_start_time"]
         )
     )
     import capo_lookoutequipment.types.timestamp
 
     out["IntervalEndTime"] = (
-        capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+        capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
             value["interval_end_time"]
         )
     )

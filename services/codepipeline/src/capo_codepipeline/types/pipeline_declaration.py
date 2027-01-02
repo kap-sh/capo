@@ -47,7 +47,7 @@ class PipelineDeclaration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineDeclaration) -> dict:
+def _serialize_aws_json_1_1(value: PipelineDeclaration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["roleArn"] = value["role_arn"]
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: PipelineDeclaration) -> dict:
         import capo_codepipeline.types.artifact_store
 
         out["artifactStore"] = (
-            capo_codepipeline.types.artifact_store.serialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_store._serialize_aws_json_1_1(
                 value["artifact_store"]
             )
         )
@@ -63,14 +63,14 @@ def serialize_aws_json_1_1(value: PipelineDeclaration) -> dict:
         import capo_codepipeline.types.artifact_store_map
 
         out["artifactStores"] = (
-            capo_codepipeline.types.artifact_store_map.serialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_store_map._serialize_aws_json_1_1(
                 value["artifact_stores"]
             )
         )
     import capo_codepipeline.types.pipeline_stage_declaration_list
 
     out["stages"] = (
-        capo_codepipeline.types.pipeline_stage_declaration_list.serialize_aws_json_1_1(
+        capo_codepipeline.types.pipeline_stage_declaration_list._serialize_aws_json_1_1(
             value["stages"]
         )
     )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: PipelineDeclaration) -> dict:
         import capo_codepipeline.types.execution_mode
 
         out["executionMode"] = (
-            capo_codepipeline.types.execution_mode.serialize_aws_json_1_1(
+            capo_codepipeline.types.execution_mode._serialize_aws_json_1_1(
                 value["execution_mode"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: PipelineDeclaration) -> dict:
         import capo_codepipeline.types.pipeline_type
 
         out["pipelineType"] = (
-            capo_codepipeline.types.pipeline_type.serialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_type._serialize_aws_json_1_1(
                 value["pipeline_type"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: PipelineDeclaration) -> dict:
         import capo_codepipeline.types.pipeline_variable_declaration_list
 
         out["variables"] = (
-            capo_codepipeline.types.pipeline_variable_declaration_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_variable_declaration_list._serialize_aws_json_1_1(
                 value["variables"]
             )
         )
@@ -104,14 +104,14 @@ def serialize_aws_json_1_1(value: PipelineDeclaration) -> dict:
         import capo_codepipeline.types.pipeline_trigger_declaration_list
 
         out["triggers"] = (
-            capo_codepipeline.types.pipeline_trigger_declaration_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_trigger_declaration_list._serialize_aws_json_1_1(
                 value["triggers"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PipelineDeclaration:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineDeclaration:
     out: PipelineDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineDeclaration:
         import capo_codepipeline.types.artifact_store
 
         out["artifact_store"] = (
-            capo_codepipeline.types.artifact_store.deserialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_store._deserialize_aws_json_1_1(
                 data["artifactStore"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineDeclaration:
         import capo_codepipeline.types.artifact_store_map
 
         out["artifact_stores"] = (
-            capo_codepipeline.types.artifact_store_map.deserialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_store_map._deserialize_aws_json_1_1(
                 data["artifactStores"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineDeclaration:
         import capo_codepipeline.types.pipeline_stage_declaration_list
 
         out["stages"] = (
-            capo_codepipeline.types.pipeline_stage_declaration_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_stage_declaration_list._deserialize_aws_json_1_1(
                 data["stages"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineDeclaration:
         import capo_codepipeline.types.execution_mode
 
         out["execution_mode"] = (
-            capo_codepipeline.types.execution_mode.deserialize_aws_json_1_1(
+            capo_codepipeline.types.execution_mode._deserialize_aws_json_1_1(
                 data["executionMode"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineDeclaration:
         import capo_codepipeline.types.pipeline_type
 
         out["pipeline_type"] = (
-            capo_codepipeline.types.pipeline_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_type._deserialize_aws_json_1_1(
                 data["pipelineType"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineDeclaration:
         import capo_codepipeline.types.pipeline_variable_declaration_list
 
         out["variables"] = (
-            capo_codepipeline.types.pipeline_variable_declaration_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_variable_declaration_list._deserialize_aws_json_1_1(
                 data["variables"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineDeclaration:
         import capo_codepipeline.types.pipeline_trigger_declaration_list
 
         out["triggers"] = (
-            capo_codepipeline.types.pipeline_trigger_declaration_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_trigger_declaration_list._deserialize_aws_json_1_1(
                 data["triggers"]
             )
         )
@@ -185,28 +185,28 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineDeclaration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PipelineDeclaration) -> dict:
+def _serialize_cbor(value: PipelineDeclaration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["roleArn"] = value["role_arn"]
     if "artifact_store" in value:
         import capo_codepipeline.types.artifact_store
 
-        out["artifactStore"] = capo_codepipeline.types.artifact_store.serialize_cbor(
+        out["artifactStore"] = capo_codepipeline.types.artifact_store._serialize_cbor(
             value["artifact_store"]
         )
     if "artifact_stores" in value:
         import capo_codepipeline.types.artifact_store_map
 
         out["artifactStores"] = (
-            capo_codepipeline.types.artifact_store_map.serialize_cbor(
+            capo_codepipeline.types.artifact_store_map._serialize_cbor(
                 value["artifact_stores"]
             )
         )
     import capo_codepipeline.types.pipeline_stage_declaration_list
 
     out["stages"] = (
-        capo_codepipeline.types.pipeline_stage_declaration_list.serialize_cbor(
+        capo_codepipeline.types.pipeline_stage_declaration_list._serialize_cbor(
             value["stages"]
         )
     )
@@ -215,20 +215,20 @@ def serialize_cbor(value: PipelineDeclaration) -> dict:
     if "execution_mode" in value:
         import capo_codepipeline.types.execution_mode
 
-        out["executionMode"] = capo_codepipeline.types.execution_mode.serialize_cbor(
+        out["executionMode"] = capo_codepipeline.types.execution_mode._serialize_cbor(
             value["execution_mode"]
         )
     if "pipeline_type" in value:
         import capo_codepipeline.types.pipeline_type
 
-        out["pipelineType"] = capo_codepipeline.types.pipeline_type.serialize_cbor(
+        out["pipelineType"] = capo_codepipeline.types.pipeline_type._serialize_cbor(
             value["pipeline_type"]
         )
     if "variables" in value:
         import capo_codepipeline.types.pipeline_variable_declaration_list
 
         out["variables"] = (
-            capo_codepipeline.types.pipeline_variable_declaration_list.serialize_cbor(
+            capo_codepipeline.types.pipeline_variable_declaration_list._serialize_cbor(
                 value["variables"]
             )
         )
@@ -236,14 +236,14 @@ def serialize_cbor(value: PipelineDeclaration) -> dict:
         import capo_codepipeline.types.pipeline_trigger_declaration_list
 
         out["triggers"] = (
-            capo_codepipeline.types.pipeline_trigger_declaration_list.serialize_cbor(
+            capo_codepipeline.types.pipeline_trigger_declaration_list._serialize_cbor(
                 value["triggers"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> PipelineDeclaration:
+def _deserialize_cbor(data: dict) -> PipelineDeclaration:
     out: PipelineDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -256,14 +256,16 @@ def deserialize_cbor(data: dict) -> PipelineDeclaration:
     if data.get("artifactStore") is not None:
         import capo_codepipeline.types.artifact_store
 
-        out["artifact_store"] = capo_codepipeline.types.artifact_store.deserialize_cbor(
-            data["artifactStore"]
+        out["artifact_store"] = (
+            capo_codepipeline.types.artifact_store._deserialize_cbor(
+                data["artifactStore"]
+            )
         )
     if data.get("artifactStores") is not None:
         import capo_codepipeline.types.artifact_store_map
 
         out["artifact_stores"] = (
-            capo_codepipeline.types.artifact_store_map.deserialize_cbor(
+            capo_codepipeline.types.artifact_store_map._deserialize_cbor(
                 data["artifactStores"]
             )
         )
@@ -271,7 +273,7 @@ def deserialize_cbor(data: dict) -> PipelineDeclaration:
         import capo_codepipeline.types.pipeline_stage_declaration_list
 
         out["stages"] = (
-            capo_codepipeline.types.pipeline_stage_declaration_list.deserialize_cbor(
+            capo_codepipeline.types.pipeline_stage_declaration_list._deserialize_cbor(
                 data["stages"]
             )
         )
@@ -282,20 +284,22 @@ def deserialize_cbor(data: dict) -> PipelineDeclaration:
     if data.get("executionMode") is not None:
         import capo_codepipeline.types.execution_mode
 
-        out["execution_mode"] = capo_codepipeline.types.execution_mode.deserialize_cbor(
-            data["executionMode"]
+        out["execution_mode"] = (
+            capo_codepipeline.types.execution_mode._deserialize_cbor(
+                data["executionMode"]
+            )
         )
     if data.get("pipelineType") is not None:
         import capo_codepipeline.types.pipeline_type
 
-        out["pipeline_type"] = capo_codepipeline.types.pipeline_type.deserialize_cbor(
+        out["pipeline_type"] = capo_codepipeline.types.pipeline_type._deserialize_cbor(
             data["pipelineType"]
         )
     if data.get("variables") is not None:
         import capo_codepipeline.types.pipeline_variable_declaration_list
 
         out["variables"] = (
-            capo_codepipeline.types.pipeline_variable_declaration_list.deserialize_cbor(
+            capo_codepipeline.types.pipeline_variable_declaration_list._deserialize_cbor(
                 data["variables"]
             )
         )
@@ -303,7 +307,7 @@ def deserialize_cbor(data: dict) -> PipelineDeclaration:
         import capo_codepipeline.types.pipeline_trigger_declaration_list
 
         out["triggers"] = (
-            capo_codepipeline.types.pipeline_trigger_declaration_list.deserialize_cbor(
+            capo_codepipeline.types.pipeline_trigger_declaration_list._deserialize_cbor(
                 data["triggers"]
             )
         )

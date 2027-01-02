@@ -19,7 +19,7 @@ class Query(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Query) -> dict:
+def _serialize_aws_json_1_1(value: Query) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     if "alias" in value:
@@ -27,13 +27,13 @@ def serialize_aws_json_1_1(value: Query) -> dict:
     if "pages" in value:
         import capo_textract.types.query_pages
 
-        out["Pages"] = capo_textract.types.query_pages.serialize_aws_json_1_1(
+        out["Pages"] = capo_textract.types.query_pages._serialize_aws_json_1_1(
             value["pages"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Query:
+def _deserialize_aws_json_1_1(data: dict) -> Query:
     out: Query = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
@@ -44,14 +44,14 @@ def deserialize_aws_json_1_1(data: dict) -> Query:
     if data.get("Pages") is not None:
         import capo_textract.types.query_pages
 
-        out["pages"] = capo_textract.types.query_pages.deserialize_aws_json_1_1(
+        out["pages"] = capo_textract.types.query_pages._deserialize_aws_json_1_1(
             data["Pages"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Query) -> dict:
+def _serialize_cbor(value: Query) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     if "alias" in value:
@@ -59,11 +59,11 @@ def serialize_cbor(value: Query) -> dict:
     if "pages" in value:
         import capo_textract.types.query_pages
 
-        out["Pages"] = capo_textract.types.query_pages.serialize_cbor(value["pages"])
+        out["Pages"] = capo_textract.types.query_pages._serialize_cbor(value["pages"])
     return out
 
 
-def deserialize_cbor(data: dict) -> Query:
+def _deserialize_cbor(data: dict) -> Query:
     out: Query = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
@@ -74,5 +74,5 @@ def deserialize_cbor(data: dict) -> Query:
     if data.get("Pages") is not None:
         import capo_textract.types.query_pages
 
-        out["pages"] = capo_textract.types.query_pages.deserialize_cbor(data["Pages"])
+        out["pages"] = capo_textract.types.query_pages._deserialize_cbor(data["Pages"])
     return out

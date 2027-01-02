@@ -16,26 +16,26 @@ class ConnectivityFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectivityFilter) -> dict:
+def _serialize_json(value: ConnectivityFilter) -> dict:
     out: dict = {}
     if "include_socket_information" in value:
         import capo_iot.types.fleet_indexing_api_list
 
         out["includeSocketInformation"] = (
-            capo_iot.types.fleet_indexing_api_list.serialize_json(
+            capo_iot.types.fleet_indexing_api_list._serialize_json(
                 value["include_socket_information"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConnectivityFilter:
+def _deserialize_json(data: dict) -> ConnectivityFilter:
     out: ConnectivityFilter = {}  # type: ignore[typeddict-item]
     if data.get("includeSocketInformation") is not None:
         import capo_iot.types.fleet_indexing_api_list
 
         out["include_socket_information"] = (
-            capo_iot.types.fleet_indexing_api_list.deserialize_json(
+            capo_iot.types.fleet_indexing_api_list._deserialize_json(
                 data["includeSocketInformation"]
             )
         )

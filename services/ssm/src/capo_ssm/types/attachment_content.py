@@ -26,7 +26,7 @@ class AttachmentContent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AttachmentContent:
+def _deserialize_aws_json_1_1(data: dict) -> AttachmentContent:
     out: AttachmentContent = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -39,8 +39,10 @@ def deserialize_aws_json_1_1(data: dict) -> AttachmentContent:
     if data.get("HashType") is not None:
         import capo_ssm.types.attachment_hash_type
 
-        out["hash_type"] = capo_ssm.types.attachment_hash_type.deserialize_aws_json_1_1(
-            data["HashType"]
+        out["hash_type"] = (
+            capo_ssm.types.attachment_hash_type._deserialize_aws_json_1_1(
+                data["HashType"]
+            )
         )
     if data.get("Url") is not None:
         out["url"] = data["Url"]

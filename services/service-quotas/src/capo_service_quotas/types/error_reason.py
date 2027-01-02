@@ -17,13 +17,13 @@ class ErrorReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ErrorReason:
+def _deserialize_aws_json_1_1(data: dict) -> ErrorReason:
     out: ErrorReason = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         import capo_service_quotas.types.error_code
 
         out["error_code"] = (
-            capo_service_quotas.types.error_code.deserialize_aws_json_1_1(
+            capo_service_quotas.types.error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )

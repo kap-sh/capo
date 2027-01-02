@@ -26,13 +26,13 @@ class InstancePreference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstancePreference) -> dict:
+def _serialize_aws_json_1_1(value: InstancePreference) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_sagemaker.types.training_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.training_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -42,20 +42,20 @@ def serialize_aws_json_1_1(value: InstancePreference) -> dict:
         import capo_sagemaker.types.training_plan_arn_list
 
         out["TrainingPlanArns"] = (
-            capo_sagemaker.types.training_plan_arn_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_arn_list._serialize_aws_json_1_1(
                 value["training_plan_arns"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InstancePreference:
+def _deserialize_aws_json_1_1(data: dict) -> InstancePreference:
     out: InstancePreference = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_sagemaker.types.training_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.training_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstancePreference:
         import capo_sagemaker.types.training_plan_arn_list
 
         out["training_plan_arns"] = (
-            capo_sagemaker.types.training_plan_arn_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_arn_list._deserialize_aws_json_1_1(
                 data["TrainingPlanArns"]
             )
         )

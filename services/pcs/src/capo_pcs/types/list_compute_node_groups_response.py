@@ -16,13 +16,13 @@ class ListComputeNodeGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListComputeNodeGroupsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListComputeNodeGroupsResponse:
     out: ListComputeNodeGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("computeNodeGroups") is not None:
         import capo_pcs.types.compute_node_group_list
 
         out["compute_node_groups"] = (
-            capo_pcs.types.compute_node_group_list.deserialize_aws_json_1_0(
+            capo_pcs.types.compute_node_group_list._deserialize_aws_json_1_0(
                 data["computeNodeGroups"]
             )
         )

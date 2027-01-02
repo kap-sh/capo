@@ -162,9 +162,9 @@ class Case:
         ) -> dict[str, Any]:
             import capo_security_ir.types.create_case_request
 
-            return capo_security_ir.types.create_case_request.redact_sensitive(input_)
+            return capo_security_ir.types.create_case_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCase", redact_input=_redact_input)
         )
         input_: capo_security_ir.types.create_case_request.CreateCaseRequest = {
@@ -244,9 +244,9 @@ class Case:
         ) -> dict[str, Any]:
             import capo_security_ir.types.get_case_response
 
-            return capo_security_ir.types.get_case_response.redact_sensitive(output)
+            return capo_security_ir.types.get_case_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCase", redact_output=_redact_output)
         )
         input_: capo_security_ir.types.get_case_request.GetCaseRequest = {
@@ -363,9 +363,9 @@ class Case:
         ) -> dict[str, Any]:
             import capo_security_ir.types.update_case_request
 
-            return capo_security_ir.types.update_case_request.redact_sensitive(input_)
+            return capo_security_ir.types.update_case_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCase", redact_input=_redact_input)
         )
         input_: capo_security_ir.types.update_case_request.UpdateCaseRequest = {
@@ -466,9 +466,9 @@ class Case:
         ) -> dict[str, Any]:
             import capo_security_ir.types.list_cases_response
 
-            return capo_security_ir.types.list_cases_response.redact_sensitive(output)
+            return capo_security_ir.types.list_cases_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCases", redact_output=_redact_output),
         )
@@ -529,7 +529,7 @@ class Case:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CloseCase")
         )
         input_: capo_security_ir.types.close_case_request.CloseCaseRequest = {
@@ -598,11 +598,11 @@ class Case:
         ) -> dict[str, Any]:
             import capo_security_ir.types.create_case_comment_request
 
-            return capo_security_ir.types.create_case_comment_request.redact_sensitive(
+            return capo_security_ir.types.create_case_comment_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCaseComment", redact_input=_redact_input),
         )
@@ -672,11 +672,11 @@ class Case:
         ) -> dict[str, Any]:
             import capo_security_ir.types.get_case_attachment_download_url_response
 
-            return capo_security_ir.types.get_case_attachment_download_url_response.redact_sensitive(
+            return capo_security_ir.types.get_case_attachment_download_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCaseAttachmentDownloadUrl", redact_output=_redact_output
@@ -749,7 +749,7 @@ class Case:
         ) -> dict[str, Any]:
             import capo_security_ir.types.get_case_attachment_upload_url_request
 
-            return capo_security_ir.types.get_case_attachment_upload_url_request.redact_sensitive(
+            return capo_security_ir.types.get_case_attachment_upload_url_request._redact_sensitive(
                 input_
             )
 
@@ -758,11 +758,11 @@ class Case:
         ) -> dict[str, Any]:
             import capo_security_ir.types.get_case_attachment_upload_url_response
 
-            return capo_security_ir.types.get_case_attachment_upload_url_response.redact_sensitive(
+            return capo_security_ir.types.get_case_attachment_upload_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCaseAttachmentUploadUrl",
@@ -834,7 +834,7 @@ class Case:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCaseEdits")
         )
         input_: capo_security_ir.types.list_case_edits_request.ListCaseEditsRequest = {
@@ -905,11 +905,11 @@ class Case:
         ) -> dict[str, Any]:
             import capo_security_ir.types.list_comments_response
 
-            return capo_security_ir.types.list_comments_response.redact_sensitive(
+            return capo_security_ir.types.list_comments_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListComments", redact_output=_redact_output),
         )
@@ -978,7 +978,7 @@ class Case:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListInvestigations")
         )
         input_: capo_security_ir.types.list_investigations_request.ListInvestigationsRequest = {
@@ -1051,7 +1051,7 @@ class Case:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SendFeedback")
         )
         input_: capo_security_ir.types.send_feedback_request.SendFeedbackRequest = {
@@ -1124,7 +1124,7 @@ class Case:
         ) -> dict[str, Any]:
             import capo_security_ir.types.update_case_comment_request
 
-            return capo_security_ir.types.update_case_comment_request.redact_sensitive(
+            return capo_security_ir.types.update_case_comment_request._redact_sensitive(
                 input_
             )
 
@@ -1133,11 +1133,13 @@ class Case:
         ) -> dict[str, Any]:
             import capo_security_ir.types.update_case_comment_response
 
-            return capo_security_ir.types.update_case_comment_response.redact_sensitive(
-                output
+            return (
+                capo_security_ir.types.update_case_comment_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateCaseComment",
@@ -1204,7 +1206,7 @@ class Case:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCaseStatus")
         )
         input_: capo_security_ir.types.update_case_status_request.UpdateCaseStatusRequest = {
@@ -1265,7 +1267,7 @@ class Case:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateResolverType")
         )
         input_: capo_security_ir.types.update_resolver_type_request.UpdateResolverTypeRequest = {
@@ -1363,9 +1365,9 @@ class AsyncCase:
         ) -> dict[str, Any]:
             import capo_security_ir.types.create_case_request
 
-            return capo_security_ir.types.create_case_request.redact_sensitive(input_)
+            return capo_security_ir.types.create_case_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCase", redact_input=_redact_input)
         )
         input_: capo_security_ir.types.create_case_request.CreateCaseRequest = {
@@ -1446,9 +1448,9 @@ class AsyncCase:
         ) -> dict[str, Any]:
             import capo_security_ir.types.get_case_response
 
-            return capo_security_ir.types.get_case_response.redact_sensitive(output)
+            return capo_security_ir.types.get_case_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCase", redact_output=_redact_output)
         )
         input_: capo_security_ir.types.get_case_request.GetCaseRequest = {
@@ -1566,9 +1568,9 @@ class AsyncCase:
         ) -> dict[str, Any]:
             import capo_security_ir.types.update_case_request
 
-            return capo_security_ir.types.update_case_request.redact_sensitive(input_)
+            return capo_security_ir.types.update_case_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCase", redact_input=_redact_input)
         )
         input_: capo_security_ir.types.update_case_request.UpdateCaseRequest = {
@@ -1670,9 +1672,9 @@ class AsyncCase:
         ) -> dict[str, Any]:
             import capo_security_ir.types.list_cases_response
 
-            return capo_security_ir.types.list_cases_response.redact_sensitive(output)
+            return capo_security_ir.types.list_cases_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCases", redact_output=_redact_output),
         )
@@ -1734,7 +1736,7 @@ class AsyncCase:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CloseCase")
         )
         input_: capo_security_ir.types.close_case_request.CloseCaseRequest = {
@@ -1804,11 +1806,11 @@ class AsyncCase:
         ) -> dict[str, Any]:
             import capo_security_ir.types.create_case_comment_request
 
-            return capo_security_ir.types.create_case_comment_request.redact_sensitive(
+            return capo_security_ir.types.create_case_comment_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCaseComment", redact_input=_redact_input),
         )
@@ -1879,11 +1881,11 @@ class AsyncCase:
         ) -> dict[str, Any]:
             import capo_security_ir.types.get_case_attachment_download_url_response
 
-            return capo_security_ir.types.get_case_attachment_download_url_response.redact_sensitive(
+            return capo_security_ir.types.get_case_attachment_download_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCaseAttachmentDownloadUrl", redact_output=_redact_output
@@ -1957,7 +1959,7 @@ class AsyncCase:
         ) -> dict[str, Any]:
             import capo_security_ir.types.get_case_attachment_upload_url_request
 
-            return capo_security_ir.types.get_case_attachment_upload_url_request.redact_sensitive(
+            return capo_security_ir.types.get_case_attachment_upload_url_request._redact_sensitive(
                 input_
             )
 
@@ -1966,11 +1968,11 @@ class AsyncCase:
         ) -> dict[str, Any]:
             import capo_security_ir.types.get_case_attachment_upload_url_response
 
-            return capo_security_ir.types.get_case_attachment_upload_url_response.redact_sensitive(
+            return capo_security_ir.types.get_case_attachment_upload_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCaseAttachmentUploadUrl",
@@ -2043,7 +2045,7 @@ class AsyncCase:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCaseEdits")
         )
         input_: capo_security_ir.types.list_case_edits_request.ListCaseEditsRequest = {
@@ -2115,11 +2117,11 @@ class AsyncCase:
         ) -> dict[str, Any]:
             import capo_security_ir.types.list_comments_response
 
-            return capo_security_ir.types.list_comments_response.redact_sensitive(
+            return capo_security_ir.types.list_comments_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListComments", redact_output=_redact_output),
         )
@@ -2189,7 +2191,7 @@ class AsyncCase:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListInvestigations")
         )
         input_: capo_security_ir.types.list_investigations_request.ListInvestigationsRequest = {
@@ -2263,7 +2265,7 @@ class AsyncCase:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SendFeedback")
         )
         input_: capo_security_ir.types.send_feedback_request.SendFeedbackRequest = {
@@ -2337,7 +2339,7 @@ class AsyncCase:
         ) -> dict[str, Any]:
             import capo_security_ir.types.update_case_comment_request
 
-            return capo_security_ir.types.update_case_comment_request.redact_sensitive(
+            return capo_security_ir.types.update_case_comment_request._redact_sensitive(
                 input_
             )
 
@@ -2346,11 +2348,13 @@ class AsyncCase:
         ) -> dict[str, Any]:
             import capo_security_ir.types.update_case_comment_response
 
-            return capo_security_ir.types.update_case_comment_response.redact_sensitive(
-                output
+            return (
+                capo_security_ir.types.update_case_comment_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateCaseComment",
@@ -2418,7 +2422,7 @@ class AsyncCase:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCaseStatus")
         )
         input_: capo_security_ir.types.update_case_status_request.UpdateCaseStatusRequest = {
@@ -2480,7 +2484,7 @@ class AsyncCase:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateResolverType")
         )
         input_: capo_security_ir.types.update_resolver_type_request.UpdateResolverTypeRequest = {

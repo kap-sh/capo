@@ -29,11 +29,11 @@ class UpdateTrustStoreRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: UpdateTrustStoreRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: UpdateTrustStoreRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "ca_certificates_bundle_source" in value:
         import capo_cloudfront.types.ca_certificates_bundle_source
 
-        capo_cloudfront.types.ca_certificates_bundle_source.serialize_xml(
+        capo_cloudfront.types.ca_certificates_bundle_source._serialize_xml(
             value["ca_certificates_bundle_source"], el, "CaCertificatesBundleSource"
         )

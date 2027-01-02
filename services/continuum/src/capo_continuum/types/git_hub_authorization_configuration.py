@@ -20,7 +20,7 @@ class GitHubAuthorizationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitHubAuthorizationConfiguration) -> dict:
+def _serialize_json(value: GitHubAuthorizationConfiguration) -> dict:
     out: dict = {}
     out["authorizationCode"] = value["authorization_code"]
     out["state"] = value["state"]
@@ -29,7 +29,7 @@ def serialize_json(value: GitHubAuthorizationConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: GitHubAuthorizationConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: GitHubAuthorizationConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_code" in value:
         out["authorization_code"] = "*** Sensitive Data Redacted ***"

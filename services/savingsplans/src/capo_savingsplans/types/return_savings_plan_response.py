@@ -16,7 +16,7 @@ class ReturnSavingsPlanResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReturnSavingsPlanResponse:
+def _deserialize_json(data: dict) -> ReturnSavingsPlanResponse:
     out: ReturnSavingsPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("savingsPlanId") is not None:
         out["savings_plan_id"] = data["savingsPlanId"]

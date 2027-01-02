@@ -35,7 +35,7 @@ class SearchJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchJobSummary:
+def _deserialize_json(data: dict) -> SearchJobSummary:
     out: SearchJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("SearchJobIdentifier") is not None:
         out["search_job_identifier"] = data["SearchJobIdentifier"]
@@ -46,14 +46,14 @@ def deserialize_json(data: dict) -> SearchJobSummary:
     if data.get("Status") is not None:
         import capo_backupsearch.types.search_job_state
 
-        out["status"] = capo_backupsearch.types.search_job_state.deserialize_json(
+        out["status"] = capo_backupsearch.types.search_job_state._deserialize_json(
             data["Status"]
         )
     if data.get("CreationTime") is not None:
         import capo_backupsearch.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["CreationTime"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> SearchJobSummary:
         import capo_backupsearch.types._prelude.timestamp
 
         out["completion_time"] = (
-            capo_backupsearch.types._prelude.timestamp.deserialize_json(
+            capo_backupsearch.types._prelude.timestamp._deserialize_json(
                 data["CompletionTime"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> SearchJobSummary:
         import capo_backupsearch.types.search_scope_summary
 
         out["search_scope_summary"] = (
-            capo_backupsearch.types.search_scope_summary.deserialize_json(
+            capo_backupsearch.types.search_scope_summary._deserialize_json(
                 data["SearchScopeSummary"]
             )
         )

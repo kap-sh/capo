@@ -13,7 +13,7 @@ class BatchDeleteSuccessfulDeletion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteSuccessfulDeletion:
+def _deserialize_json(data: dict) -> BatchDeleteSuccessfulDeletion:
     out: BatchDeleteSuccessfulDeletion = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]

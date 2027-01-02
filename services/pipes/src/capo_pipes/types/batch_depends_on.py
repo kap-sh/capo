@@ -11,21 +11,21 @@ BatchDependsOn: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDependsOn) -> list:
+def _serialize_json(value: BatchDependsOn) -> list:
     import capo_pipes.types.batch_job_dependency
 
     out: list = []
     for item in value:
-        out.append(capo_pipes.types.batch_job_dependency.serialize_json(item))
+        out.append(capo_pipes.types.batch_job_dependency._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> BatchDependsOn:
+def _deserialize_json(data: list) -> BatchDependsOn:
     import capo_pipes.types.batch_job_dependency
 
     out: BatchDependsOn = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pipes.types.batch_job_dependency.deserialize_json(item))
+        out.append(capo_pipes.types.batch_job_dependency._deserialize_json(item))
     return out

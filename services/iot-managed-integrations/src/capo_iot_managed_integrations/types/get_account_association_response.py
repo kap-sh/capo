@@ -55,7 +55,7 @@ class GetAccountAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountAssociationResponse:
+def _deserialize_json(data: dict) -> GetAccountAssociationResponse:
     out: GetAccountAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountAssociationId") is not None:
         out["account_association_id"] = data["AccountAssociationId"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetAccountAssociationResponse:
         import capo_iot_managed_integrations.types.association_state
 
         out["association_state"] = (
-            capo_iot_managed_integrations.types.association_state.deserialize_json(
+            capo_iot_managed_integrations.types.association_state._deserialize_json(
                 data["AssociationState"]
             )
         )
@@ -92,21 +92,21 @@ def deserialize_json(data: dict) -> GetAccountAssociationResponse:
     if data.get("Tags") is not None:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
+        out["tags"] = capo_iot_managed_integrations.types.tags_map._deserialize_json(
             data["Tags"]
         )
     if data.get("GeneralAuthorization") is not None:
         import capo_iot_managed_integrations.types.general_authorization_name
 
         out["general_authorization"] = (
-            capo_iot_managed_integrations.types.general_authorization_name.deserialize_json(
+            capo_iot_managed_integrations.types.general_authorization_name._deserialize_json(
                 data["GeneralAuthorization"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetAccountAssociationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAccountAssociationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "o_auth_authorization_url" in value:
         out["o_auth_authorization_url"] = "*** Sensitive Data Redacted ***"

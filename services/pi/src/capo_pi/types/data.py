@@ -16,13 +16,13 @@ class Data(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Data:
+def _deserialize_aws_json_1_1(data: dict) -> Data:
     out: Data = {}  # type: ignore[typeddict-item]
     if data.get("PerformanceInsightsMetric") is not None:
         import capo_pi.types.performance_insights_metric
 
         out["performance_insights_metric"] = (
-            capo_pi.types.performance_insights_metric.deserialize_aws_json_1_1(
+            capo_pi.types.performance_insights_metric._deserialize_aws_json_1_1(
                 data["PerformanceInsightsMetric"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> Data:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Data:
+def _deserialize_cbor(data: dict) -> Data:
     out: Data = {}  # type: ignore[typeddict-item]
     if data.get("PerformanceInsightsMetric") is not None:
         import capo_pi.types.performance_insights_metric
 
         out["performance_insights_metric"] = (
-            capo_pi.types.performance_insights_metric.deserialize_cbor(
+            capo_pi.types.performance_insights_metric._deserialize_cbor(
                 data["PerformanceInsightsMetric"]
             )
         )

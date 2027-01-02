@@ -39,7 +39,7 @@ class NodeInputField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeInputField:
+def _deserialize_json(data: dict) -> NodeInputField:
     out: NodeInputField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> NodeInputField:
         import capo_bedrock_agent_runtime.types.node_execution_content
 
         out["content"] = (
-            capo_bedrock_agent_runtime.types.node_execution_content.deserialize_json(
+            capo_bedrock_agent_runtime.types.node_execution_content._deserialize_json(
                 data["content"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> NodeInputField:
         import capo_bedrock_agent_runtime.types.node_input_source
 
         out["source"] = (
-            capo_bedrock_agent_runtime.types.node_input_source.deserialize_json(
+            capo_bedrock_agent_runtime.types.node_input_source._deserialize_json(
                 data["source"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> NodeInputField:
         import capo_bedrock_agent_runtime.types.flow_node_io_data_type
 
         out["type"] = (
-            capo_bedrock_agent_runtime.types.flow_node_io_data_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_node_io_data_type._deserialize_json(
                 data["type"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> NodeInputField:
         import capo_bedrock_agent_runtime.types.flow_node_input_category
 
         out["category"] = (
-            capo_bedrock_agent_runtime.types.flow_node_input_category.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_node_input_category._deserialize_json(
                 data["category"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> NodeInputField:
         import capo_bedrock_agent_runtime.types.node_input_execution_chain
 
         out["execution_chain"] = (
-            capo_bedrock_agent_runtime.types.node_input_execution_chain.deserialize_json(
+            capo_bedrock_agent_runtime.types.node_input_execution_chain._deserialize_json(
                 data["executionChain"]
             )
         )

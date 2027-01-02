@@ -11,12 +11,12 @@ PerFindingResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PerFindingResults:
+def _deserialize_json(data: list) -> PerFindingResults:
     import capo_continuum.types.per_finding_result
 
     out: PerFindingResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_continuum.types.per_finding_result.deserialize_json(item))
+        out.append(capo_continuum.types.per_finding_result._deserialize_json(item))
     return out

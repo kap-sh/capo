@@ -47,7 +47,7 @@ class EnabledControlDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnabledControlDetails:
+def _deserialize_json(data: dict) -> EnabledControlDetails:
     out: EnabledControlDetails = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> EnabledControlDetails:
         import capo_controltower.types.enablement_status_summary
 
         out["status_summary"] = (
-            capo_controltower.types.enablement_status_summary.deserialize_json(
+            capo_controltower.types.enablement_status_summary._deserialize_json(
                 data["statusSummary"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> EnabledControlDetails:
         import capo_controltower.types.drift_status_summary
 
         out["drift_status_summary"] = (
-            capo_controltower.types.drift_status_summary.deserialize_json(
+            capo_controltower.types.drift_status_summary._deserialize_json(
                 data["driftStatusSummary"]
             )
         )
@@ -76,14 +76,16 @@ def deserialize_json(data: dict) -> EnabledControlDetails:
     if data.get("targetRegions") is not None:
         import capo_controltower.types.target_regions
 
-        out["target_regions"] = capo_controltower.types.target_regions.deserialize_json(
-            data["targetRegions"]
+        out["target_regions"] = (
+            capo_controltower.types.target_regions._deserialize_json(
+                data["targetRegions"]
+            )
         )
     if data.get("parameters") is not None:
         import capo_controltower.types.enabled_control_parameter_summaries
 
         out["parameters"] = (
-            capo_controltower.types.enabled_control_parameter_summaries.deserialize_json(
+            capo_controltower.types.enabled_control_parameter_summaries._deserialize_json(
                 data["parameters"]
             )
         )

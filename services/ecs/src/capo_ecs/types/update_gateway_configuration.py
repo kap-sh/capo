@@ -23,7 +23,7 @@ UpdateGatewayConfiguration: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGatewayConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGatewayConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UpdateGatewayConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: UpdateGatewayConfiguration) -> dict:
         import capo_ecs.types.update_gateway_alb_configuration
 
         return {
-            "hostSharedAlb": capo_ecs.types.update_gateway_alb_configuration.serialize_aws_json_1_1(
+            "hostSharedAlb": capo_ecs.types.update_gateway_alb_configuration._serialize_aws_json_1_1(
                 value["hostSharedAlb"]
             )
         }

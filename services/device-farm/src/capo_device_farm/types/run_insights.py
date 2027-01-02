@@ -17,29 +17,29 @@ class RunInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RunInsights:
+def _deserialize_aws_json_1_1(data: dict) -> RunInsights:
     out: RunInsights = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_device_farm.types.report_status
 
-        out["status"] = capo_device_farm.types.report_status.deserialize_aws_json_1_1(
+        out["status"] = capo_device_farm.types.report_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("jobReport") is not None:
         import capo_device_farm.types.job_report
 
-        out["job_report"] = capo_device_farm.types.job_report.deserialize_aws_json_1_1(
+        out["job_report"] = capo_device_farm.types.job_report._deserialize_aws_json_1_1(
             data["jobReport"]
         )
     return out
 
 
-def redact_sensitive(value: RunInsights) -> dict[str, Any]:
+def _redact_sensitive(value: RunInsights) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_report" in value:
         import capo_device_farm.types.job_report
 
-        out["job_report"] = capo_device_farm.types.job_report.redact_sensitive(
+        out["job_report"] = capo_device_farm.types.job_report._redact_sensitive(
             value["job_report"]
         )
     return out

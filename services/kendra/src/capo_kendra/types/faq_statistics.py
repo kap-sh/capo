@@ -16,7 +16,7 @@ class FaqStatistics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FaqStatistics:
+def _deserialize_aws_json_1_1(data: dict) -> FaqStatistics:
     out: FaqStatistics = {}  # type: ignore[typeddict-item]
     if data.get("IndexedQuestionAnswersCount") is not None:
         out["indexed_question_answers_count"] = data["IndexedQuestionAnswersCount"]

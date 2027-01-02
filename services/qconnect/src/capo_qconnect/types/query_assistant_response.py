@@ -17,12 +17,12 @@ class QueryAssistantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryAssistantResponse:
+def _deserialize_json(data: dict) -> QueryAssistantResponse:
     out: QueryAssistantResponse = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_qconnect.types.query_results_list
 
-        out["results"] = capo_qconnect.types.query_results_list.deserialize_json(
+        out["results"] = capo_qconnect.types.query_results_list._deserialize_json(
             data["results"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> QueryAssistantResponse:
     return out
 
 
-def redact_sensitive(value: QueryAssistantResponse) -> dict[str, Any]:
+def _redact_sensitive(value: QueryAssistantResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "results" in value:
         import capo_qconnect.types.query_results_list
 
-        out["results"] = capo_qconnect.types.query_results_list.redact_sensitive(
+        out["results"] = capo_qconnect.types.query_results_list._redact_sensitive(
             value["results"]
         )
     return out

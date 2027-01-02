@@ -21,7 +21,7 @@ class ListThreatModelJobsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThreatModelJobsInput) -> dict:
+def _serialize_json(value: ListThreatModelJobsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

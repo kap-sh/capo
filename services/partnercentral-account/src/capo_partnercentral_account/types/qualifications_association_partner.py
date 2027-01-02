@@ -21,7 +21,7 @@ class QualificationsAssociationPartner(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: QualificationsAssociationPartner) -> dict:
+def _serialize_aws_json_1_0(value: QualificationsAssociationPartner) -> dict:
     out: dict = {}
     if "profile_id" in value:
         out["ProfileId"] = value["profile_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: QualificationsAssociationPartner) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> QualificationsAssociationPartner:
+def _deserialize_aws_json_1_0(data: dict) -> QualificationsAssociationPartner:
     out: QualificationsAssociationPartner = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:
         out["profile_id"] = data["ProfileId"]

@@ -21,13 +21,13 @@ class Urls(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Urls) -> dict:
+def _serialize_aws_json_1_1(value: Urls) -> dict:
     out: dict = {}
     if "seed_url_configuration" in value:
         import capo_kendra.types.seed_url_configuration
 
         out["SeedUrlConfiguration"] = (
-            capo_kendra.types.seed_url_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.seed_url_configuration._serialize_aws_json_1_1(
                 value["seed_url_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: Urls) -> dict:
         import capo_kendra.types.site_maps_configuration
 
         out["SiteMapsConfiguration"] = (
-            capo_kendra.types.site_maps_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.site_maps_configuration._serialize_aws_json_1_1(
                 value["site_maps_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Urls:
+def _deserialize_aws_json_1_1(data: dict) -> Urls:
     out: Urls = {}  # type: ignore[typeddict-item]
     if data.get("SeedUrlConfiguration") is not None:
         import capo_kendra.types.seed_url_configuration
 
         out["seed_url_configuration"] = (
-            capo_kendra.types.seed_url_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.seed_url_configuration._deserialize_aws_json_1_1(
                 data["SeedUrlConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> Urls:
         import capo_kendra.types.site_maps_configuration
 
         out["site_maps_configuration"] = (
-            capo_kendra.types.site_maps_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.site_maps_configuration._deserialize_aws_json_1_1(
                 data["SiteMapsConfiguration"]
             )
         )

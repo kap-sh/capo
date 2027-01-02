@@ -21,14 +21,14 @@ class ProductInformationFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductInformationFilter) -> dict:
+def _serialize_aws_json_1_1(value: ProductInformationFilter) -> dict:
     out: dict = {}
     out["ProductInformationFilterName"] = value["product_information_filter_name"]
     if "product_information_filter_value" in value:
         import capo_license_manager.types.string_list
 
         out["ProductInformationFilterValue"] = (
-            capo_license_manager.types.string_list.serialize_aws_json_1_1(
+            capo_license_manager.types.string_list._serialize_aws_json_1_1(
                 value["product_information_filter_value"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ProductInformationFilter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProductInformationFilter:
+def _deserialize_aws_json_1_1(data: dict) -> ProductInformationFilter:
     out: ProductInformationFilter = {}  # type: ignore[typeddict-item]
     if data.get("ProductInformationFilterName") is not None:
         out["product_information_filter_name"] = data["ProductInformationFilterName"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductInformationFilter:
         import capo_license_manager.types.string_list
 
         out["product_information_filter_value"] = (
-            capo_license_manager.types.string_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.string_list._deserialize_aws_json_1_1(
                 data["ProductInformationFilterValue"]
             )
         )

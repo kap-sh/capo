@@ -17,12 +17,12 @@ class Duration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Duration) -> dict:
+def _serialize_json(value: Duration) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_connectscheduling.types.duration_unit
 
-    out["Unit"] = capo_connectscheduling.types.duration_unit.serialize_json(
+    out["Unit"] = capo_connectscheduling.types.duration_unit._serialize_json(
         value["unit"]
     )
     return out

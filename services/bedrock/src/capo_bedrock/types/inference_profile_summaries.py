@@ -11,21 +11,21 @@ InferenceProfileSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InferenceProfileSummaries:
+def _deserialize_json(data: list) -> InferenceProfileSummaries:
     import capo_bedrock.types.inference_profile_summary
 
     out: InferenceProfileSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.inference_profile_summary.deserialize_json(item))
+        out.append(capo_bedrock.types.inference_profile_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: InferenceProfileSummaries) -> list[Any]:
+def _redact_sensitive(value: InferenceProfileSummaries) -> list[Any]:
     import capo_bedrock.types.inference_profile_summary
 
     return [
-        capo_bedrock.types.inference_profile_summary.redact_sensitive(item)
+        capo_bedrock.types.inference_profile_summary._redact_sensitive(item)
         for item in value
     ]

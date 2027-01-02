@@ -19,7 +19,7 @@ class ParticipantTokenCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParticipantTokenCredentials:
+def _deserialize_json(data: dict) -> ParticipantTokenCredentials:
     out: ParticipantTokenCredentials = {}  # type: ignore[typeddict-item]
     if data.get("ParticipantToken") is not None:
         out["participant_token"] = data["ParticipantToken"]

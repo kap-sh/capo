@@ -16,13 +16,13 @@ class GetSessionEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSessionEndpointResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSessionEndpointResponse:
     out: GetSessionEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("SparkConnect") is not None:
         import capo_glue.types.session_endpoint
 
         out["spark_connect"] = (
-            capo_glue.types.session_endpoint.deserialize_aws_json_1_1(
+            capo_glue.types.session_endpoint._deserialize_aws_json_1_1(
                 data["SparkConnect"]
             )
         )
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> GetSessionEndpointResponse:
     return out
 
 
-def redact_sensitive(value: GetSessionEndpointResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSessionEndpointResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spark_connect" in value:
         import capo_glue.types.session_endpoint
 
-        out["spark_connect"] = capo_glue.types.session_endpoint.redact_sensitive(
+        out["spark_connect"] = capo_glue.types.session_endpoint._redact_sensitive(
             value["spark_connect"]
         )
     return out

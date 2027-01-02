@@ -19,12 +19,12 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EncryptionConfiguration) -> dict:
+def _serialize_cbor(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.encryption_strategy
 
     out["encryptionStrategy"] = (
-        capo_cloudwatchomni.types.encryption_strategy.serialize_cbor(
+        capo_cloudwatchomni.types.encryption_strategy._serialize_cbor(
             value["encryption_strategy"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_cbor(value: EncryptionConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> EncryptionConfiguration:
+def _deserialize_cbor(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("encryptionStrategy") is not None:
         import capo_cloudwatchomni.types.encryption_strategy
 
         out["encryption_strategy"] = (
-            capo_cloudwatchomni.types.encryption_strategy.deserialize_cbor(
+            capo_cloudwatchomni.types.encryption_strategy._deserialize_cbor(
                 data["encryptionStrategy"]
             )
         )

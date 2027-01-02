@@ -24,7 +24,7 @@ class ProductInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProductInformation:
+def _deserialize_json(data: dict) -> ProductInformation:
     out: ProductInformation = {}  # type: ignore[typeddict-item]
     if data.get("productId") is not None:
         out["product_id"] = data["productId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ProductInformation:
         import capo_marketplace_discovery.types.seller_information
 
         out["manufacturer"] = (
-            capo_marketplace_discovery.types.seller_information.deserialize_json(
+            capo_marketplace_discovery.types.seller_information._deserialize_json(
                 data["manufacturer"]
             )
         )

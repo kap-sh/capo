@@ -13,7 +13,7 @@ MetricQueryFilterMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: MetricQueryFilterMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: MetricQueryFilterMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
@@ -21,7 +21,7 @@ def serialize_aws_json_1_1(input_to_serialize: MetricQueryFilterMap) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: MetricQueryFilterMap) -> dict:
+def _serialize_cbor(input_to_serialize: MetricQueryFilterMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

@@ -26,7 +26,7 @@ class NotificationEventAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotificationEventAttachment:
+def _deserialize_json(data: dict) -> NotificationEventAttachment:
     out: NotificationEventAttachment = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> NotificationEventAttachment:
     return out
 
 
-def redact_sensitive(value: NotificationEventAttachment) -> dict[str, Any]:
+def _redact_sensitive(value: NotificationEventAttachment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attachment_download_url" in value:
         out["attachment_download_url"] = "*** Sensitive Data Redacted ***"

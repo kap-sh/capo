@@ -17,13 +17,13 @@ class PrivateCaCertificateAuthorityArnPredicate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrivateCaCertificateAuthorityArnPredicate) -> dict:
+def _serialize_aws_json_1_1(value: PrivateCaCertificateAuthorityArnPredicate) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_acm.types.private_ca_certificate_authority_relationship
 
     out["Relationship"] = (
-        capo_acm.types.private_ca_certificate_authority_relationship.serialize_aws_json_1_1(
+        capo_acm.types.private_ca_certificate_authority_relationship._serialize_aws_json_1_1(
             value["relationship"]
         )
     )

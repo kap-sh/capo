@@ -21,38 +21,40 @@ class AudioChannelTaggingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioChannelTaggingSettings) -> dict:
+def _serialize_json(value: AudioChannelTaggingSettings) -> dict:
     out: dict = {}
     if "channel_tag" in value:
         import capo_mediaconvert.types.audio_channel_tag
 
-        out["channelTag"] = capo_mediaconvert.types.audio_channel_tag.serialize_json(
+        out["channelTag"] = capo_mediaconvert.types.audio_channel_tag._serialize_json(
             value["channel_tag"]
         )
     if "channel_tags" in value:
         import capo_mediaconvert.types.__list_of_audio_channel_tag
 
         out["channelTags"] = (
-            capo_mediaconvert.types.__list_of_audio_channel_tag.serialize_json(
+            capo_mediaconvert.types.__list_of_audio_channel_tag._serialize_json(
                 value["channel_tags"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioChannelTaggingSettings:
+def _deserialize_json(data: dict) -> AudioChannelTaggingSettings:
     out: AudioChannelTaggingSettings = {}  # type: ignore[typeddict-item]
     if data.get("channelTag") is not None:
         import capo_mediaconvert.types.audio_channel_tag
 
-        out["channel_tag"] = capo_mediaconvert.types.audio_channel_tag.deserialize_json(
-            data["channelTag"]
+        out["channel_tag"] = (
+            capo_mediaconvert.types.audio_channel_tag._deserialize_json(
+                data["channelTag"]
+            )
         )
     if data.get("channelTags") is not None:
         import capo_mediaconvert.types.__list_of_audio_channel_tag
 
         out["channel_tags"] = (
-            capo_mediaconvert.types.__list_of_audio_channel_tag.deserialize_json(
+            capo_mediaconvert.types.__list_of_audio_channel_tag._deserialize_json(
                 data["channelTags"]
             )
         )

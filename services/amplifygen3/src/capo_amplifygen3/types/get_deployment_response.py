@@ -75,7 +75,7 @@ class GetDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDeploymentResponse:
+def _deserialize_json(data: dict) -> GetDeploymentResponse:
     out: GetDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:
         out["app_name"] = data["AppName"]
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
         import capo_amplifygen3.types.deployment_source_config
 
         out["source_config"] = (
-            capo_amplifygen3.types.deployment_source_config.deserialize_json(
+            capo_amplifygen3.types.deployment_source_config._deserialize_json(
                 data["SourceConfig"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
     if data.get("Status") is not None:
         import capo_amplifygen3.types.deployment_status
 
-        out["status"] = capo_amplifygen3.types.deployment_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.deployment_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -120,21 +120,21 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
     if data.get("Aliases") is not None:
         import capo_amplifygen3.types.alias_summary_list
 
-        out["aliases"] = capo_amplifygen3.types.alias_summary_list.deserialize_json(
+        out["aliases"] = capo_amplifygen3.types.alias_summary_list._deserialize_json(
             data["Aliases"]
         )
     if data.get("EnvironmentVariables") is not None:
         import capo_amplifygen3.types.environment_variable_output_list
 
         out["environment_variables"] = (
-            capo_amplifygen3.types.environment_variable_output_list.deserialize_json(
+            capo_amplifygen3.types.environment_variable_output_list._deserialize_json(
                 data["EnvironmentVariables"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -144,19 +144,19 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
     if data.get("StartedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["started_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["StartedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["ended_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["ended_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["EndedAt"]
         )
     if data.get("ExpiredAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["expired_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["expired_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["ExpiredAt"]
         )
     if data.get("StatusReason") is not None:
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
         import capo_amplifygen3.types.deployment_status_reason_code
 
         out["status_reason_code"] = (
-            capo_amplifygen3.types.deployment_status_reason_code.deserialize_json(
+            capo_amplifygen3.types.deployment_status_reason_code._deserialize_json(
                 data["StatusReasonCode"]
             )
         )
@@ -174,31 +174,31 @@ def deserialize_json(data: dict) -> GetDeploymentResponse:
     if data.get("Branch") is not None:
         import capo_amplifygen3.types.deployment_branch
 
-        out["branch"] = capo_amplifygen3.types.deployment_branch.deserialize_json(
+        out["branch"] = capo_amplifygen3.types.deployment_branch._deserialize_json(
             data["Branch"]
         )
     if data.get("Backend") is not None:
         import capo_amplifygen3.types.deployment_backend
 
-        out["backend"] = capo_amplifygen3.types.deployment_backend.deserialize_json(
+        out["backend"] = capo_amplifygen3.types.deployment_backend._deserialize_json(
             data["Backend"]
         )
     if data.get("Steps") is not None:
         import capo_amplifygen3.types.deployment_steps
 
-        out["steps"] = capo_amplifygen3.types.deployment_steps.deserialize_json(
+        out["steps"] = capo_amplifygen3.types.deployment_steps._deserialize_json(
             data["Steps"]
         )
     return out
 
 
-def redact_sensitive(value: GetDeploymentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDeploymentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         import capo_amplifygen3.types.environment_variable_output_list
 
         out["environment_variables"] = (
-            capo_amplifygen3.types.environment_variable_output_list.redact_sensitive(
+            capo_amplifygen3.types.environment_variable_output_list._redact_sensitive(
                 value["environment_variables"]
             )
         )

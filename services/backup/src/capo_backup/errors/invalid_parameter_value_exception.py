@@ -21,7 +21,7 @@ class InvalidParameterValueException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidParameterValueException_:
+def _deserialize_json(data: dict) -> InvalidParameterValueException_:
     out: InvalidParameterValueException_ = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -57,7 +57,7 @@ class InvalidParameterValueException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidParameterValueException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

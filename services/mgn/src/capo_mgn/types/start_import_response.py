@@ -14,23 +14,23 @@ class StartImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartImportResponse:
+def _deserialize_json(data: dict) -> StartImportResponse:
     out: StartImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("importTask") is not None:
         import capo_mgn.types.import_task
 
-        out["import_task"] = capo_mgn.types.import_task.deserialize_json(
+        out["import_task"] = capo_mgn.types.import_task._deserialize_json(
             data["importTask"]
         )
     return out
 
 
-def redact_sensitive(value: StartImportResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartImportResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "import_task" in value:
         import capo_mgn.types.import_task
 
-        out["import_task"] = capo_mgn.types.import_task.redact_sensitive(
+        out["import_task"] = capo_mgn.types.import_task._redact_sensitive(
             value["import_task"]
         )
     return out

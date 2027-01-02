@@ -26,26 +26,26 @@ class GetFindingHistoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingHistoryRequest) -> dict:
+def _serialize_json(value: GetFindingHistoryRequest) -> dict:
     out: dict = {}
     if "finding_identifier" in value:
         import capo_securityhub.types.aws_security_finding_identifier
 
         out["FindingIdentifier"] = (
-            capo_securityhub.types.aws_security_finding_identifier.serialize_json(
+            capo_securityhub.types.aws_security_finding_identifier._serialize_json(
                 value["finding_identifier"]
             )
         )
     if "start_time" in value:
         import capo_securityhub.types.timestamp
 
-        out["StartTime"] = capo_securityhub.types.timestamp.serialize_json(
+        out["StartTime"] = capo_securityhub.types.timestamp._serialize_json(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_securityhub.types.timestamp
 
-        out["EndTime"] = capo_securityhub.types.timestamp.serialize_json(
+        out["EndTime"] = capo_securityhub.types.timestamp._serialize_json(
             value["end_time"]
         )
     if "next_token" in value:

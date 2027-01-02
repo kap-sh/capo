@@ -43,7 +43,7 @@ class ModifyManagedPrefixListRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyManagedPrefixListRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -58,13 +58,13 @@ def serialize_ec2_query(
     if "add_entries" in value:
         import capo_ec2.types.add_prefix_list_entries
 
-        capo_ec2.types.add_prefix_list_entries.serialize_ec2_query(
+        capo_ec2.types.add_prefix_list_entries._serialize_ec2_query(
             value["add_entries"], pairs, f"{key_prefix}AddEntry"
         )
     if "remove_entries" in value:
         import capo_ec2.types.remove_prefix_list_entries
 
-        capo_ec2.types.remove_prefix_list_entries.serialize_ec2_query(
+        capo_ec2.types.remove_prefix_list_entries._serialize_ec2_query(
             value["remove_entries"], pairs, f"{key_prefix}RemoveEntry"
         )
     if "max_entries" in value:

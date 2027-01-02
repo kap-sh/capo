@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ConflictException":
-            raise capo_cloudwatch.errors.conflict_exception.ConflictException.from_query(
+            raise capo_cloudwatch.errors.conflict_exception.ConflictException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterInput":
-            raise capo_cloudwatch.errors.dashboard_invalid_input_error.DashboardInvalidInputError.from_query(
+            raise capo_cloudwatch.errors.dashboard_invalid_input_error.DashboardInvalidInputError._from_query(
                 error_el, message, response=response
             )
         case "InternalServiceError":
-            raise capo_cloudwatch.errors.internal_service_fault.InternalServiceFault.from_query(
+            raise capo_cloudwatch.errors.internal_service_fault.InternalServiceFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("PutDashboardResult")
     out: capo_cloudwatch.types.put_dashboard_output.PutDashboardOutput = (
-        capo_cloudwatch.types.put_dashboard_output.deserialize_query(
+        capo_cloudwatch.types.put_dashboard_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -72,7 +72,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("PutDashboardResult")
     out: capo_cloudwatch.types.put_dashboard_output.PutDashboardOutput = (
-        capo_cloudwatch.types.put_dashboard_output.deserialize_query(
+        capo_cloudwatch.types.put_dashboard_output._deserialize_query(
             result if result is not None else root
         )
     )
@@ -125,7 +125,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PutDashboard"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.put_dashboard_input.serialize_query(input_, pairs, "")
+    capo_cloudwatch.types.put_dashboard_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

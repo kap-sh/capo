@@ -26,17 +26,17 @@ class ExecuteActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteActionRequest) -> dict:
+def _serialize_json(value: ExecuteActionRequest) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.target_resource
 
-    out["targetResource"] = capo_iotsitewise.types.target_resource.serialize_json(
+    out["targetResource"] = capo_iotsitewise.types.target_resource._serialize_json(
         value["target_resource"]
     )
     out["actionDefinitionId"] = value["action_definition_id"]
     import capo_iotsitewise.types.action_payload
 
-    out["actionPayload"] = capo_iotsitewise.types.action_payload.serialize_json(
+    out["actionPayload"] = capo_iotsitewise.types.action_payload._serialize_json(
         value["action_payload"]
     )
     if "client_token" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: ExecuteActionRequest) -> dict:
     if "resolve_to" in value:
         import capo_iotsitewise.types.resolve_to
 
-        out["resolveTo"] = capo_iotsitewise.types.resolve_to.serialize_json(
+        out["resolveTo"] = capo_iotsitewise.types.resolve_to._serialize_json(
             value["resolve_to"]
         )
     return out

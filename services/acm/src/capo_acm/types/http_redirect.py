@@ -16,7 +16,7 @@ class HttpRedirect(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HttpRedirect:
+def _deserialize_aws_json_1_1(data: dict) -> HttpRedirect:
     out: HttpRedirect = {}  # type: ignore[typeddict-item]
     if data.get("RedirectFrom") is not None:
         out["redirect_from"] = data["RedirectFrom"]

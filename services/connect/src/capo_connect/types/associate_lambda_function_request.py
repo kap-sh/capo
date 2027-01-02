@@ -20,7 +20,7 @@ class AssociateLambdaFunctionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateLambdaFunctionRequest) -> dict:
+def _serialize_json(value: AssociateLambdaFunctionRequest) -> dict:
     out: dict = {}
     out["FunctionArn"] = value["function_arn"]
     if "client_token" in value:

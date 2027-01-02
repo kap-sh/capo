@@ -11,12 +11,12 @@ DocumentAclConditions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DocumentAclConditions:
+def _deserialize_json(data: list) -> DocumentAclConditions:
     import capo_qbusiness.types.document_acl_condition
 
     out: DocumentAclConditions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.document_acl_condition.deserialize_json(item))
+        out.append(capo_qbusiness.types.document_acl_condition._deserialize_json(item))
     return out

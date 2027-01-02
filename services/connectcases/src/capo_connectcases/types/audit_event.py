@@ -38,7 +38,7 @@ class AuditEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuditEvent:
+def _deserialize_json(data: dict) -> AuditEvent:
     out: AuditEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AuditEvent:
         import capo_connectcases.types.audit_event_date_time
 
         out["performed_time"] = (
-            capo_connectcases.types.audit_event_date_time.deserialize_json(
+            capo_connectcases.types.audit_event_date_time._deserialize_json(
                 data["performedTime"]
             )
         )
@@ -67,8 +67,10 @@ def deserialize_json(data: dict) -> AuditEvent:
     if data.get("fields") is not None:
         import capo_connectcases.types.audit_event_field_list
 
-        out["fields"] = capo_connectcases.types.audit_event_field_list.deserialize_json(
-            data["fields"]
+        out["fields"] = (
+            capo_connectcases.types.audit_event_field_list._deserialize_json(
+                data["fields"]
+            )
         )
     else:
         out["fields"] = []
@@ -76,7 +78,7 @@ def deserialize_json(data: dict) -> AuditEvent:
         import capo_connectcases.types.audit_event_performed_by
 
         out["performed_by"] = (
-            capo_connectcases.types.audit_event_performed_by.deserialize_json(
+            capo_connectcases.types.audit_event_performed_by._deserialize_json(
                 data["performedBy"]
             )
         )
@@ -84,20 +86,20 @@ def deserialize_json(data: dict) -> AuditEvent:
         import capo_connectcases.types.audit_merge_metadata
 
         out["merge_metadata"] = (
-            capo_connectcases.types.audit_merge_metadata.deserialize_json(
+            capo_connectcases.types.audit_merge_metadata._deserialize_json(
                 data["mergeMetadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AuditEvent) -> dict[str, Any]:
+def _redact_sensitive(value: AuditEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "performed_by" in value:
         import capo_connectcases.types.audit_event_performed_by
 
         out["performed_by"] = (
-            capo_connectcases.types.audit_event_performed_by.redact_sensitive(
+            capo_connectcases.types.audit_event_performed_by._redact_sensitive(
                 value["performed_by"]
             )
         )

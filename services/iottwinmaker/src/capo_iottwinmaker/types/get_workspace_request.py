@@ -14,6 +14,6 @@ class GetWorkspaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkspaceRequest) -> dict:
+def _serialize_json(value: GetWorkspaceRequest) -> dict:
     out: dict = {}
     return out

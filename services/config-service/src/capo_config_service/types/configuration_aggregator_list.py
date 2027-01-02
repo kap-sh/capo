@@ -11,7 +11,7 @@ ConfigurationAggregatorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConfigurationAggregatorList:
+def _deserialize_aws_json_1_1(data: list) -> ConfigurationAggregatorList:
     import capo_config_service.types.configuration_aggregator
 
     out: ConfigurationAggregatorList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ConfigurationAggregatorList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.configuration_aggregator.deserialize_aws_json_1_1(
+            capo_config_service.types.configuration_aggregator._deserialize_aws_json_1_1(
                 item
             )
         )

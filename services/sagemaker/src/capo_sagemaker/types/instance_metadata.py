@@ -35,7 +35,7 @@ class InstanceMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceMetadata:
     out: InstanceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CustomerEni") is not None:
         out["customer_eni"] = data["CustomerEni"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceMetadata:
         import capo_sagemaker.types.additional_enis
 
         out["additional_enis"] = (
-            capo_sagemaker.types.additional_enis.deserialize_aws_json_1_1(
+            capo_sagemaker.types.additional_enis._deserialize_aws_json_1_1(
                 data["AdditionalEnis"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceMetadata:
         import capo_sagemaker.types.instance_requirements_eni_configurations
 
         out["instance_requirements_eni_configurations"] = (
-            capo_sagemaker.types.instance_requirements_eni_configurations.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_requirements_eni_configurations._deserialize_aws_json_1_1(
                 data["InstanceRequirementsEniConfigurations"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceMetadata:
         import capo_sagemaker.types.capacity_reservation
 
         out["capacity_reservation"] = (
-            capo_sagemaker.types.capacity_reservation.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation._deserialize_aws_json_1_1(
                 data["CapacityReservation"]
             )
         )

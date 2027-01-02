@@ -9,7 +9,7 @@ class HibernationOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: HibernationOptionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: HibernationOptionsRequest) -> dict:
     out: dict = {}
     if "configured" in value:
         out["Configured"] = value["configured"]
@@ -17,7 +17,7 @@ def serialize_aws_json_1_0(value: HibernationOptionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: HibernationOptionsRequest) -> dict:
+def _serialize_cbor(value: HibernationOptionsRequest) -> dict:
     out: dict = {}
     if "configured" in value:
         out["Configured"] = value["configured"]

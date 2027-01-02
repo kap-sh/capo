@@ -21,13 +21,13 @@ class BatchGetAgentSpacesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetAgentSpacesOutput:
+def _deserialize_json(data: dict) -> BatchGetAgentSpacesOutput:
     out: BatchGetAgentSpacesOutput = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaces") is not None:
         import capo_securityagent.types.agent_space_list
 
         out["agent_spaces"] = (
-            capo_securityagent.types.agent_space_list.deserialize_json(
+            capo_securityagent.types.agent_space_list._deserialize_json(
                 data["agentSpaces"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchGetAgentSpacesOutput:
         import capo_securityagent.types.agent_space_id_list
 
         out["not_found"] = (
-            capo_securityagent.types.agent_space_id_list.deserialize_json(
+            capo_securityagent.types.agent_space_id_list._deserialize_json(
                 data["notFound"]
             )
         )

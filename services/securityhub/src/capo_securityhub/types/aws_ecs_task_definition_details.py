@@ -62,13 +62,13 @@ class AwsEcsTaskDefinitionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskDefinitionDetails) -> dict:
+def _serialize_json(value: AwsEcsTaskDefinitionDetails) -> dict:
     out: dict = {}
     if "container_definitions" in value:
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_list
 
         out["ContainerDefinitions"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_list._serialize_json(
                 value["container_definitions"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: AwsEcsTaskDefinitionDetails) -> dict:
         import capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_list
 
         out["InferenceAccelerators"] = (
-            capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_list._serialize_json(
                 value["inference_accelerators"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: AwsEcsTaskDefinitionDetails) -> dict:
         import capo_securityhub.types.aws_ecs_task_definition_placement_constraints_list
 
         out["PlacementConstraints"] = (
-            capo_securityhub.types.aws_ecs_task_definition_placement_constraints_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_placement_constraints_list._serialize_json(
                 value["placement_constraints"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: AwsEcsTaskDefinitionDetails) -> dict:
         import capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_details
 
         out["ProxyConfiguration"] = (
-            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_details._serialize_json(
                 value["proxy_configuration"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: AwsEcsTaskDefinitionDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["RequiresCompatibilities"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["requires_compatibilities"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_json(value: AwsEcsTaskDefinitionDetails) -> dict:
         import capo_securityhub.types.aws_ecs_task_definition_volumes_list
 
         out["Volumes"] = (
-            capo_securityhub.types.aws_ecs_task_definition_volumes_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_volumes_list._serialize_json(
                 value["volumes"]
             )
         )
@@ -133,13 +133,13 @@ def serialize_json(value: AwsEcsTaskDefinitionDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsTaskDefinitionDetails:
+def _deserialize_json(data: dict) -> AwsEcsTaskDefinitionDetails:
     out: AwsEcsTaskDefinitionDetails = {}  # type: ignore[typeddict-item]
     if data.get("ContainerDefinitions") is not None:
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_list
 
         out["container_definitions"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_list._deserialize_json(
                 data["ContainerDefinitions"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionDetails:
         import capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_list
 
         out["inference_accelerators"] = (
-            capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_list._deserialize_json(
                 data["InferenceAccelerators"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionDetails:
         import capo_securityhub.types.aws_ecs_task_definition_placement_constraints_list
 
         out["placement_constraints"] = (
-            capo_securityhub.types.aws_ecs_task_definition_placement_constraints_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_placement_constraints_list._deserialize_json(
                 data["PlacementConstraints"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionDetails:
         import capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_details
 
         out["proxy_configuration"] = (
-            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_proxy_configuration_details._deserialize_json(
                 data["ProxyConfiguration"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["requires_compatibilities"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["RequiresCompatibilities"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionDetails:
         import capo_securityhub.types.aws_ecs_task_definition_volumes_list
 
         out["volumes"] = (
-            capo_securityhub.types.aws_ecs_task_definition_volumes_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_volumes_list._deserialize_json(
                 data["Volumes"]
             )
         )

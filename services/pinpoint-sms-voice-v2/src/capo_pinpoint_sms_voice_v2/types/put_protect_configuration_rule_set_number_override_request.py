@@ -31,7 +31,7 @@ class PutProtectConfigurationRuleSetNumberOverrideRequest(TypedDict, closed=True
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: PutProtectConfigurationRuleSetNumberOverrideRequest,
 ) -> dict:
     out: dict = {}
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["ExpirationTimestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._serialize_aws_json_1_0(
                 value["expiration_timestamp"]
             )
         )

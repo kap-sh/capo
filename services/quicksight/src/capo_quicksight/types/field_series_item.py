@@ -22,26 +22,26 @@ class FieldSeriesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldSeriesItem) -> dict:
+def _serialize_json(value: FieldSeriesItem) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     import capo_quicksight.types.axis_binding
 
-    out["AxisBinding"] = capo_quicksight.types.axis_binding.serialize_json(
+    out["AxisBinding"] = capo_quicksight.types.axis_binding._serialize_json(
         value["axis_binding"]
     )
     if "settings" in value:
         import capo_quicksight.types.line_chart_series_settings
 
         out["Settings"] = (
-            capo_quicksight.types.line_chart_series_settings.serialize_json(
+            capo_quicksight.types.line_chart_series_settings._serialize_json(
                 value["settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FieldSeriesItem:
+def _deserialize_json(data: dict) -> FieldSeriesItem:
     out: FieldSeriesItem = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> FieldSeriesItem:
     if data.get("AxisBinding") is not None:
         import capo_quicksight.types.axis_binding
 
-        out["axis_binding"] = capo_quicksight.types.axis_binding.deserialize_json(
+        out["axis_binding"] = capo_quicksight.types.axis_binding._deserialize_json(
             data["AxisBinding"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> FieldSeriesItem:
         import capo_quicksight.types.line_chart_series_settings
 
         out["settings"] = (
-            capo_quicksight.types.line_chart_series_settings.deserialize_json(
+            capo_quicksight.types.line_chart_series_settings._deserialize_json(
                 data["Settings"]
             )
         )

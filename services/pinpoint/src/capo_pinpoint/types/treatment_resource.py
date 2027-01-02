@@ -42,13 +42,13 @@ class TreatmentResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TreatmentResource:
+def _deserialize_json(data: dict) -> TreatmentResource:
     out: TreatmentResource = {}  # type: ignore[typeddict-item]
     if data.get("CustomDeliveryConfiguration") is not None:
         import capo_pinpoint.types.custom_delivery_configuration
 
         out["custom_delivery_configuration"] = (
-            capo_pinpoint.types.custom_delivery_configuration.deserialize_json(
+            capo_pinpoint.types.custom_delivery_configuration._deserialize_json(
                 data["CustomDeliveryConfiguration"]
             )
         )
@@ -58,14 +58,14 @@ def deserialize_json(data: dict) -> TreatmentResource:
         import capo_pinpoint.types.message_configuration
 
         out["message_configuration"] = (
-            capo_pinpoint.types.message_configuration.deserialize_json(
+            capo_pinpoint.types.message_configuration._deserialize_json(
                 data["MessageConfiguration"]
             )
         )
     if data.get("Schedule") is not None:
         import capo_pinpoint.types.schedule
 
-        out["schedule"] = capo_pinpoint.types.schedule.deserialize_json(
+        out["schedule"] = capo_pinpoint.types.schedule._deserialize_json(
             data["Schedule"]
         )
     if data.get("SizePercent") is not None:
@@ -73,14 +73,14 @@ def deserialize_json(data: dict) -> TreatmentResource:
     if data.get("State") is not None:
         import capo_pinpoint.types.campaign_state
 
-        out["state"] = capo_pinpoint.types.campaign_state.deserialize_json(
+        out["state"] = capo_pinpoint.types.campaign_state._deserialize_json(
             data["State"]
         )
     if data.get("TemplateConfiguration") is not None:
         import capo_pinpoint.types.template_configuration
 
         out["template_configuration"] = (
-            capo_pinpoint.types.template_configuration.deserialize_json(
+            capo_pinpoint.types.template_configuration._deserialize_json(
                 data["TemplateConfiguration"]
             )
         )

@@ -25,23 +25,23 @@ class StartTestExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTestExecutionRequest) -> dict:
+def _serialize_json(value: StartTestExecutionRequest) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.test_execution_target
 
-    out["target"] = capo_lex_models_v2.types.test_execution_target.serialize_json(
+    out["target"] = capo_lex_models_v2.types.test_execution_target._serialize_json(
         value["target"]
     )
     import capo_lex_models_v2.types.test_execution_api_mode
 
-    out["apiMode"] = capo_lex_models_v2.types.test_execution_api_mode.serialize_json(
+    out["apiMode"] = capo_lex_models_v2.types.test_execution_api_mode._serialize_json(
         value["api_mode"]
     )
     if "test_execution_modality" in value:
         import capo_lex_models_v2.types.test_execution_modality
 
         out["testExecutionModality"] = (
-            capo_lex_models_v2.types.test_execution_modality.serialize_json(
+            capo_lex_models_v2.types.test_execution_modality._serialize_json(
                 value["test_execution_modality"]
             )
         )

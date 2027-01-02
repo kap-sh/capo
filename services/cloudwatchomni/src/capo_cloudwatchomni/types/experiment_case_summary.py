@@ -31,7 +31,7 @@ class ExperimentCaseSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExperimentCaseSummary:
+def _deserialize_cbor(data: dict) -> ExperimentCaseSummary:
     out: ExperimentCaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("casesTotal") is not None:
         out["cases_total"] = data["casesTotal"]

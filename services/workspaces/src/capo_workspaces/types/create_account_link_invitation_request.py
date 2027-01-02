@@ -17,7 +17,7 @@ class CreateAccountLinkInvitationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAccountLinkInvitationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAccountLinkInvitationRequest) -> dict:
     out: dict = {}
     out["TargetAccountId"] = value["target_account_id"]
     if "client_token" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: CreateAccountLinkInvitationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAccountLinkInvitationRequest) -> dict:
+def _serialize_cbor(value: CreateAccountLinkInvitationRequest) -> dict:
     out: dict = {}
     out["TargetAccountId"] = value["target_account_id"]
     if "client_token" in value:

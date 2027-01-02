@@ -20,7 +20,7 @@ class ClusterMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterMetadata:
     out: ClusterMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FailureMessage") is not None:
         out["failure_message"] = data["FailureMessage"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterMetadata:
         import capo_sagemaker.types.eks_role_access_entries
 
         out["eks_role_access_entries"] = (
-            capo_sagemaker.types.eks_role_access_entries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.eks_role_access_entries._deserialize_aws_json_1_1(
                 data["EksRoleAccessEntries"]
             )
         )

@@ -14,13 +14,13 @@ class GetConnectionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetConnectionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetConnectionOutput:
     out: GetConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:
         import capo_codeconnections.types.connection
 
         out["connection"] = (
-            capo_codeconnections.types.connection.deserialize_aws_json_1_0(
+            capo_codeconnections.types.connection._deserialize_aws_json_1_0(
                 data["Connection"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_0(data: dict) -> GetConnectionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetConnectionOutput:
+def _deserialize_cbor(data: dict) -> GetConnectionOutput:
     out: GetConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:
         import capo_codeconnections.types.connection
 
-        out["connection"] = capo_codeconnections.types.connection.deserialize_cbor(
+        out["connection"] = capo_codeconnections.types.connection._deserialize_cbor(
             data["Connection"]
         )
     return out

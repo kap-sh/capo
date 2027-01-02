@@ -34,7 +34,7 @@ class CreateConfiguredAudienceModelAssociationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfiguredAudienceModelAssociationInput) -> dict:
+def _serialize_json(value: CreateConfiguredAudienceModelAssociationInput) -> dict:
     out: dict = {}
     out["configuredAudienceModelArn"] = value["configured_audience_model_arn"]
     out["configuredAudienceModelAssociationName"] = value[
@@ -44,7 +44,7 @@ def serialize_json(value: CreateConfiguredAudienceModelAssociationInput) -> dict
     if "tags" in value:
         import capo_cleanrooms.types.tag_map
 
-        out["tags"] = capo_cleanrooms.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanrooms.types.tag_map._serialize_json(value["tags"])
     if "description" in value:
         out["description"] = value["description"]
     return out

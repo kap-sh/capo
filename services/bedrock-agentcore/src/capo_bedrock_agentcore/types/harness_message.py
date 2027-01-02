@@ -19,28 +19,32 @@ class HarnessMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessMessage) -> dict:
+def _serialize_json(value: HarnessMessage) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.harness_conversation_role
 
-    out["role"] = capo_bedrock_agentcore.types.harness_conversation_role.serialize_json(
-        value["role"]
+    out["role"] = (
+        capo_bedrock_agentcore.types.harness_conversation_role._serialize_json(
+            value["role"]
+        )
     )
     import capo_bedrock_agentcore.types.harness_content_blocks
 
-    out["content"] = capo_bedrock_agentcore.types.harness_content_blocks.serialize_json(
-        value["content"]
+    out["content"] = (
+        capo_bedrock_agentcore.types.harness_content_blocks._serialize_json(
+            value["content"]
+        )
     )
     return out
 
 
-def redact_sensitive(value: HarnessMessage) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock_agentcore.types.harness_content_blocks
 
         out["content"] = (
-            capo_bedrock_agentcore.types.harness_content_blocks.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_content_blocks._redact_sensitive(
                 value["content"]
             )
         )

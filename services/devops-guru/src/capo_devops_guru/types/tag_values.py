@@ -9,9 +9,9 @@ TagValues: TypeAlias = list["capo_devops_guru.types.tag_value.TagValue"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagValues) -> list:
+def _serialize_json(value: TagValues) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TagValues:
+def _deserialize_json(data: list) -> TagValues:
     return [item for item in data if item is not None]

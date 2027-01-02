@@ -22,7 +22,7 @@ class GetUserPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetUserPolicyResponse:
+def _deserialize_query(el: Element) -> GetUserPolicyResponse:
     out: GetUserPolicyResponse = {}  # type: ignore[typeddict-item]
     child_user_name = el.find("UserName")
     if child_user_name is not None:

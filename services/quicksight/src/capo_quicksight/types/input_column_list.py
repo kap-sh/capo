@@ -9,21 +9,21 @@ InputColumnList: TypeAlias = list["capo_quicksight.types.input_column.InputColum
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputColumnList) -> list:
+def _serialize_json(value: InputColumnList) -> list:
     import capo_quicksight.types.input_column
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.input_column.serialize_json(item))
+        out.append(capo_quicksight.types.input_column._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> InputColumnList:
+def _deserialize_json(data: list) -> InputColumnList:
     import capo_quicksight.types.input_column
 
     out: InputColumnList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.input_column.deserialize_json(item))
+        out.append(capo_quicksight.types.input_column._deserialize_json(item))
     return out

@@ -31,14 +31,14 @@ class AnonymousUserDashboardEmbeddingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnonymousUserDashboardEmbeddingConfiguration) -> dict:
+def _serialize_json(value: AnonymousUserDashboardEmbeddingConfiguration) -> dict:
     out: dict = {}
     out["InitialDashboardId"] = value["initial_dashboard_id"]
     if "enabled_features" in value:
         import capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_enabled_features
 
         out["EnabledFeatures"] = (
-            capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_enabled_features.serialize_json(
+            capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_enabled_features._serialize_json(
                 value["enabled_features"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: AnonymousUserDashboardEmbeddingConfiguration) -> dict:
         import capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_disabled_features
 
         out["DisabledFeatures"] = (
-            capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_disabled_features.serialize_json(
+            capo_quicksight.types.anonymous_user_dashboard_embedding_configuration_disabled_features._serialize_json(
                 value["disabled_features"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: AnonymousUserDashboardEmbeddingConfiguration) -> dict:
         import capo_quicksight.types.anonymous_user_dashboard_feature_configurations
 
         out["FeatureConfigurations"] = (
-            capo_quicksight.types.anonymous_user_dashboard_feature_configurations.serialize_json(
+            capo_quicksight.types.anonymous_user_dashboard_feature_configurations._serialize_json(
                 value["feature_configurations"]
             )
         )

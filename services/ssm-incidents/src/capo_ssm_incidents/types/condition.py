@@ -34,7 +34,7 @@ Condition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Condition) -> dict:
+def _serialize_json(value: Condition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Condition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: Condition) -> dict:
         import capo_ssm_incidents.types._prelude.timestamp
 
         return {
-            "before": capo_ssm_incidents.types._prelude.timestamp.serialize_json(
+            "before": capo_ssm_incidents.types._prelude.timestamp._serialize_json(
                 value["before"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: Condition) -> dict:
         import capo_ssm_incidents.types._prelude.timestamp
 
         return {
-            "after": capo_ssm_incidents.types._prelude.timestamp.serialize_json(
+            "after": capo_ssm_incidents.types._prelude.timestamp._serialize_json(
                 value["after"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: Condition) -> dict:
         import capo_ssm_incidents.types.attribute_value_list
 
         return {
-            "equals": capo_ssm_incidents.types.attribute_value_list.serialize_json(
+            "equals": capo_ssm_incidents.types.attribute_value_list._serialize_json(
                 value["equals"]
             )
         }

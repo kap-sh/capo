@@ -16,13 +16,13 @@ class GetCollaborationIdNamespaceAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCollaborationIdNamespaceAssociationOutput:
+def _deserialize_json(data: dict) -> GetCollaborationIdNamespaceAssociationOutput:
     out: GetCollaborationIdNamespaceAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("collaborationIdNamespaceAssociation") is not None:
         import capo_cleanrooms.types.collaboration_id_namespace_association
 
         out["collaboration_id_namespace_association"] = (
-            capo_cleanrooms.types.collaboration_id_namespace_association.deserialize_json(
+            capo_cleanrooms.types.collaboration_id_namespace_association._deserialize_json(
                 data["collaborationIdNamespaceAssociation"]
             )
         )

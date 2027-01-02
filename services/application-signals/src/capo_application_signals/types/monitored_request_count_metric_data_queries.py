@@ -35,7 +35,7 @@ MonitoredRequestCountMetricDataQueries: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitoredRequestCountMetricDataQueries) -> dict:
+def _serialize_json(value: MonitoredRequestCountMetricDataQueries) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MonitoredRequestCountMetricDataQueries: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -44,7 +44,7 @@ def serialize_json(value: MonitoredRequestCountMetricDataQueries) -> dict:
         import capo_application_signals.types.metric_data_queries
 
         return {
-            "GoodCountMetric": capo_application_signals.types.metric_data_queries.serialize_json(
+            "GoodCountMetric": capo_application_signals.types.metric_data_queries._serialize_json(
                 value["GoodCountMetric"]
             )
         }
@@ -52,7 +52,7 @@ def serialize_json(value: MonitoredRequestCountMetricDataQueries) -> dict:
         import capo_application_signals.types.metric_data_queries
 
         return {
-            "BadCountMetric": capo_application_signals.types.metric_data_queries.serialize_json(
+            "BadCountMetric": capo_application_signals.types.metric_data_queries._serialize_json(
                 value["BadCountMetric"]
             )
         }
@@ -62,12 +62,12 @@ def serialize_json(value: MonitoredRequestCountMetricDataQueries) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> MonitoredRequestCountMetricDataQueries:
+def _deserialize_json(data: dict) -> MonitoredRequestCountMetricDataQueries:
     if data.get("GoodCountMetric") is not None:
         import capo_application_signals.types.metric_data_queries
 
         return {
-            "GoodCountMetric": capo_application_signals.types.metric_data_queries.deserialize_json(
+            "GoodCountMetric": capo_application_signals.types.metric_data_queries._deserialize_json(
                 data["GoodCountMetric"]
             )
         }
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> MonitoredRequestCountMetricDataQueries:
         import capo_application_signals.types.metric_data_queries
 
         return {
-            "BadCountMetric": capo_application_signals.types.metric_data_queries.deserialize_json(
+            "BadCountMetric": capo_application_signals.types.metric_data_queries._deserialize_json(
                 data["BadCountMetric"]
             )
         }

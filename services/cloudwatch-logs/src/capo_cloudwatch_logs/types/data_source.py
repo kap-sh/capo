@@ -17,7 +17,7 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSource) -> dict:
+def _serialize_aws_json_1_1(value: DataSource) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "type" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: DataSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataSource:
+def _deserialize_aws_json_1_1(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

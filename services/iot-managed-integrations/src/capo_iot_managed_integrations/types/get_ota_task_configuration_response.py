@@ -34,7 +34,7 @@ class GetOtaTaskConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOtaTaskConfigurationResponse:
+def _deserialize_json(data: dict) -> GetOtaTaskConfigurationResponse:
     out: GetOtaTaskConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskConfigurationId") is not None:
         out["task_configuration_id"] = data["TaskConfigurationId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GetOtaTaskConfigurationResponse:
         import capo_iot_managed_integrations.types.push_config
 
         out["push_config"] = (
-            capo_iot_managed_integrations.types.push_config.deserialize_json(
+            capo_iot_managed_integrations.types.push_config._deserialize_json(
                 data["PushConfig"]
             )
         )
@@ -54,14 +54,14 @@ def deserialize_json(data: dict) -> GetOtaTaskConfigurationResponse:
         import capo_iot_managed_integrations.types.created_at
 
         out["created_at"] = (
-            capo_iot_managed_integrations.types.created_at.deserialize_json(
+            capo_iot_managed_integrations.types.created_at._deserialize_json(
                 data["CreatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetOtaTaskConfigurationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetOtaTaskConfigurationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -20,13 +20,13 @@ class ExportFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportFilter) -> dict:
+def _serialize_json(value: ExportFilter) -> dict:
     out: dict = {}
     if "vertex_filter" in value:
         import capo_neptune_graph.types.export_filter_per_label_map
 
         out["vertexFilter"] = (
-            capo_neptune_graph.types.export_filter_per_label_map.serialize_json(
+            capo_neptune_graph.types.export_filter_per_label_map._serialize_json(
                 value["vertex_filter"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_json(value: ExportFilter) -> dict:
         import capo_neptune_graph.types.export_filter_per_label_map
 
         out["edgeFilter"] = (
-            capo_neptune_graph.types.export_filter_per_label_map.serialize_json(
+            capo_neptune_graph.types.export_filter_per_label_map._serialize_json(
                 value["edge_filter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExportFilter:
+def _deserialize_json(data: dict) -> ExportFilter:
     out: ExportFilter = {}  # type: ignore[typeddict-item]
     if data.get("vertexFilter") is not None:
         import capo_neptune_graph.types.export_filter_per_label_map
 
         out["vertex_filter"] = (
-            capo_neptune_graph.types.export_filter_per_label_map.deserialize_json(
+            capo_neptune_graph.types.export_filter_per_label_map._deserialize_json(
                 data["vertexFilter"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ExportFilter:
         import capo_neptune_graph.types.export_filter_per_label_map
 
         out["edge_filter"] = (
-            capo_neptune_graph.types.export_filter_per_label_map.deserialize_json(
+            capo_neptune_graph.types.export_filter_per_label_map._deserialize_json(
                 data["edgeFilter"]
             )
         )

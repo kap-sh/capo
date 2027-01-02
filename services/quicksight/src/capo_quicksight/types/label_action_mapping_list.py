@@ -11,21 +11,21 @@ LabelActionMappingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LabelActionMappingList) -> list:
+def _serialize_json(value: LabelActionMappingList) -> list:
     import capo_quicksight.types.label_action_mapping
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.label_action_mapping.serialize_json(item))
+        out.append(capo_quicksight.types.label_action_mapping._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> LabelActionMappingList:
+def _deserialize_json(data: list) -> LabelActionMappingList:
     import capo_quicksight.types.label_action_mapping
 
     out: LabelActionMappingList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.label_action_mapping.deserialize_json(item))
+        out.append(capo_quicksight.types.label_action_mapping._deserialize_json(item))
     return out

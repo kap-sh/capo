@@ -17,18 +17,18 @@ class TagFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagFilter) -> dict:
+def _serialize_json(value: TagFilter) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_observabilityadmin.types.tag_filter_values
 
-    out["Values"] = capo_observabilityadmin.types.tag_filter_values.serialize_json(
+    out["Values"] = capo_observabilityadmin.types.tag_filter_values._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TagFilter:
+def _deserialize_json(data: dict) -> TagFilter:
     out: TagFilter = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> TagFilter:
         import capo_observabilityadmin.types.tag_filter_values
 
         out["values"] = (
-            capo_observabilityadmin.types.tag_filter_values.deserialize_json(
+            capo_observabilityadmin.types.tag_filter_values._deserialize_json(
                 data["Values"]
             )
         )

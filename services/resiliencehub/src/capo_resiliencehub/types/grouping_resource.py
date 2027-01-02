@@ -31,7 +31,7 @@ class GroupingResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroupingResource:
+def _deserialize_json(data: dict) -> GroupingResource:
     out: GroupingResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceName") is not None:
         out["resource_name"] = data["resourceName"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GroupingResource:
         import capo_resiliencehub.types.physical_resource_id
 
         out["physical_resource_id"] = (
-            capo_resiliencehub.types.physical_resource_id.deserialize_json(
+            capo_resiliencehub.types.physical_resource_id._deserialize_json(
                 data["physicalResourceId"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GroupingResource:
         import capo_resiliencehub.types.logical_resource_id
 
         out["logical_resource_id"] = (
-            capo_resiliencehub.types.logical_resource_id.deserialize_json(
+            capo_resiliencehub.types.logical_resource_id._deserialize_json(
                 data["logicalResourceId"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GroupingResource:
         import capo_resiliencehub.types.string255_list
 
         out["source_app_component_ids"] = (
-            capo_resiliencehub.types.string255_list.deserialize_json(
+            capo_resiliencehub.types.string255_list._deserialize_json(
                 data["sourceAppComponentIds"]
             )
         )

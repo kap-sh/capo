@@ -10,9 +10,9 @@ H265ScanTypeConversionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265ScanTypeConversionMode) -> str:
+def _serialize_json(value: H265ScanTypeConversionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265ScanTypeConversionMode:
+def _deserialize_json(data: str) -> H265ScanTypeConversionMode:
     return cast(H265ScanTypeConversionMode, data)

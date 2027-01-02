@@ -29,13 +29,13 @@ class AlarmState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AlarmState:
+def _deserialize_json(data: dict) -> AlarmState:
     out: AlarmState = {}  # type: ignore[typeddict-item]
     if data.get("stateName") is not None:
         import capo_iot_events_data.types.alarm_state_name
 
         out["state_name"] = (
-            capo_iot_events_data.types.alarm_state_name.deserialize_json(
+            capo_iot_events_data.types.alarm_state_name._deserialize_json(
                 data["stateName"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> AlarmState:
         import capo_iot_events_data.types.rule_evaluation
 
         out["rule_evaluation"] = (
-            capo_iot_events_data.types.rule_evaluation.deserialize_json(
+            capo_iot_events_data.types.rule_evaluation._deserialize_json(
                 data["ruleEvaluation"]
             )
         )
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> AlarmState:
         import capo_iot_events_data.types.customer_action
 
         out["customer_action"] = (
-            capo_iot_events_data.types.customer_action.deserialize_json(
+            capo_iot_events_data.types.customer_action._deserialize_json(
                 data["customerAction"]
             )
         )
     if data.get("systemEvent") is not None:
         import capo_iot_events_data.types.system_event
 
-        out["system_event"] = capo_iot_events_data.types.system_event.deserialize_json(
+        out["system_event"] = capo_iot_events_data.types.system_event._deserialize_json(
             data["systemEvent"]
         )
     return out

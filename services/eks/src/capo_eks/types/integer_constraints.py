@@ -16,7 +16,7 @@ class IntegerConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegerConstraints:
+def _deserialize_json(data: dict) -> IntegerConstraints:
     out: IntegerConstraints = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

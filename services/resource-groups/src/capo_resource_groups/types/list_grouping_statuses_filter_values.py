@@ -11,5 +11,5 @@ ListGroupingStatusesFilterValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGroupingStatusesFilterValues) -> list:
+def _serialize_json(value: ListGroupingStatusesFilterValues) -> list:
     return list(value)

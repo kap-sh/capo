@@ -19,19 +19,19 @@ class ContainerServiceDeploymentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerServiceDeploymentRequest) -> dict:
+def _serialize_aws_json_1_1(value: ContainerServiceDeploymentRequest) -> dict:
     out: dict = {}
     if "containers" in value:
         import capo_lightsail.types.container_map
 
-        out["containers"] = capo_lightsail.types.container_map.serialize_aws_json_1_1(
+        out["containers"] = capo_lightsail.types.container_map._serialize_aws_json_1_1(
             value["containers"]
         )
     if "public_endpoint" in value:
         import capo_lightsail.types.endpoint_request
 
         out["publicEndpoint"] = (
-            capo_lightsail.types.endpoint_request.serialize_aws_json_1_1(
+            capo_lightsail.types.endpoint_request._serialize_aws_json_1_1(
                 value["public_endpoint"]
             )
         )

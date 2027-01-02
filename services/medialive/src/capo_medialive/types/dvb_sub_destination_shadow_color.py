@@ -11,9 +11,9 @@ DvbSubDestinationShadowColor: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubDestinationShadowColor) -> str:
+def _serialize_json(value: DvbSubDestinationShadowColor) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DvbSubDestinationShadowColor:
+def _deserialize_json(data: str) -> DvbSubDestinationShadowColor:
     return cast(DvbSubDestinationShadowColor, data)

@@ -10,6 +10,8 @@ class PutWorkloadIdentityProviderResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PutWorkloadIdentityProviderResourcePolicyResponse:
+def _deserialize_query(
+    el: Element,
+) -> PutWorkloadIdentityProviderResourcePolicyResponse:
     out: PutWorkloadIdentityProviderResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     return out

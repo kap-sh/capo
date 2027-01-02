@@ -17,6 +17,6 @@ class ListSuggestedResiliencyPoliciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSuggestedResiliencyPoliciesRequest) -> dict:
+def _serialize_json(value: ListSuggestedResiliencyPoliciesRequest) -> dict:
     out: dict = {}
     return out

@@ -22,7 +22,7 @@ class SyncTableMigrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyncTableMigrationRequest) -> dict:
+def _serialize_json(value: SyncTableMigrationRequest) -> dict:
     out: dict = {}
     out["roleARN"] = value["role_arn"]
     out["tableARN"] = value["table_arn"]
@@ -31,7 +31,7 @@ def serialize_json(value: SyncTableMigrationRequest) -> dict:
     import capo_s3tables.types.migration_output_configuration
 
     out["migrationOutput"] = (
-        capo_s3tables.types.migration_output_configuration.serialize_json(
+        capo_s3tables.types.migration_output_configuration._serialize_json(
             value["migration_output"]
         )
     )

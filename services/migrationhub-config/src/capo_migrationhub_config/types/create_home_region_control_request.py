@@ -20,12 +20,12 @@ class CreateHomeRegionControlRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateHomeRegionControlRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateHomeRegionControlRequest) -> dict:
     out: dict = {}
     out["HomeRegion"] = value["home_region"]
     import capo_migrationhub_config.types.target
 
-    out["Target"] = capo_migrationhub_config.types.target.serialize_aws_json_1_1(
+    out["Target"] = capo_migrationhub_config.types.target._serialize_aws_json_1_1(
         value["target"]
     )
     if "dry_run" in value:

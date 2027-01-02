@@ -17,7 +17,7 @@ class GetDbServerInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetDbServerInput) -> dict:
+def _serialize_aws_json_1_0(value: GetDbServerInput) -> dict:
     out: dict = {}
     out["cloudExadataInfrastructureId"] = value["cloud_exadata_infrastructure_id"]
     out["dbServerId"] = value["db_server_id"]

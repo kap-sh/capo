@@ -22,7 +22,7 @@ class CreatePullRequestApprovalRuleInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePullRequestApprovalRuleInput) -> dict:
+def _serialize_aws_json_1_1(value: CreatePullRequestApprovalRuleInput) -> dict:
     out: dict = {}
     out["pullRequestId"] = value["pull_request_id"]
     out["approvalRuleName"] = value["approval_rule_name"]

@@ -18,14 +18,14 @@ class DeleteTransitGatewayVpcAttachmentResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteTransitGatewayVpcAttachmentResult:
+def _deserialize_ec2_query(el: Element) -> DeleteTransitGatewayVpcAttachmentResult:
     out: DeleteTransitGatewayVpcAttachmentResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_vpc_attachment = el.find("transitGatewayVpcAttachment")
     if child_transit_gateway_vpc_attachment is not None:
         import capo_ec2.types.transit_gateway_vpc_attachment
 
         out["transit_gateway_vpc_attachment"] = (
-            capo_ec2.types.transit_gateway_vpc_attachment.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_vpc_attachment._deserialize_ec2_query(
                 child_transit_gateway_vpc_attachment
             )
         )

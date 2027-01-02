@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ConfigurationSetDoesNotExist":
-            raise capo_ses.errors.configuration_set_does_not_exist_exception.ConfigurationSetDoesNotExistException.from_query(
+            raise capo_ses.errors.configuration_set_does_not_exist_exception.ConfigurationSetDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case "EventDestinationDoesNotExist":
-            raise capo_ses.errors.event_destination_does_not_exist_exception.EventDestinationDoesNotExistException.from_query(
+            raise capo_ses.errors.event_destination_does_not_exist_exception.EventDestinationDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -108,7 +108,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteConfigurationSetEventDestination"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.delete_configuration_set_event_destination_request.serialize_query(
+    capo_ses.types.delete_configuration_set_event_destination_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

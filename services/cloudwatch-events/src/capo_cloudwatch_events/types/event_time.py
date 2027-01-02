@@ -7,7 +7,7 @@ EventTime: TypeAlias = datetime.datetime
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventTime) -> float:
+def _serialize_aws_json_1_1(value: EventTime) -> float:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo

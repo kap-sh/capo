@@ -8,6 +8,6 @@ class PutConfigurationSetDeliveryOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutConfigurationSetDeliveryOptionsResponse:
+def _deserialize_json(data: dict) -> PutConfigurationSetDeliveryOptionsResponse:
     out: PutConfigurationSetDeliveryOptionsResponse = {}  # type: ignore[typeddict-item]
     return out

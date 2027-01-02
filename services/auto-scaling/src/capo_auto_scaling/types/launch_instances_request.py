@@ -40,7 +40,7 @@ class LaunchInstancesRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LaunchInstancesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -57,24 +57,24 @@ def serialize_query(
     if "availability_zones" in value:
         import capo_auto_scaling.types.availability_zones_limit1
 
-        capo_auto_scaling.types.availability_zones_limit1.serialize_query(
+        capo_auto_scaling.types.availability_zones_limit1._serialize_query(
             value["availability_zones"], pairs, f"{key_prefix}AvailabilityZones"
         )
     if "availability_zone_ids" in value:
         import capo_auto_scaling.types.availability_zone_ids_limit1
 
-        capo_auto_scaling.types.availability_zone_ids_limit1.serialize_query(
+        capo_auto_scaling.types.availability_zone_ids_limit1._serialize_query(
             value["availability_zone_ids"], pairs, f"{key_prefix}AvailabilityZoneIds"
         )
     if "subnet_ids" in value:
         import capo_auto_scaling.types.subnet_ids_limit1
 
-        capo_auto_scaling.types.subnet_ids_limit1.serialize_query(
+        capo_auto_scaling.types.subnet_ids_limit1._serialize_query(
             value["subnet_ids"], pairs, f"{key_prefix}SubnetIds"
         )
     if "retry_strategy" in value:
         import capo_auto_scaling.types.retry_strategy
 
-        capo_auto_scaling.types.retry_strategy.serialize_query(
+        capo_auto_scaling.types.retry_strategy._serialize_query(
             value["retry_strategy"], pairs, f"{key_prefix}RetryStrategy"
         )

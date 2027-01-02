@@ -14,13 +14,13 @@ class BatchDisassociateFindingIssueOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDisassociateFindingIssueOutput:
+def _deserialize_json(data: dict) -> BatchDisassociateFindingIssueOutput:
     out: BatchDisassociateFindingIssueOutput = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_securityagent.types.batch_disassociate_finding_issue_errors
 
         out["errors"] = (
-            capo_securityagent.types.batch_disassociate_finding_issue_errors.deserialize_json(
+            capo_securityagent.types.batch_disassociate_finding_issue_errors._deserialize_json(
                 data["errors"]
             )
         )

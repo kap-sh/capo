@@ -18,14 +18,14 @@ class SetIpAddressTypeOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetIpAddressTypeOutput:
+def _deserialize_query(el: Element) -> SetIpAddressTypeOutput:
     out: SetIpAddressTypeOutput = {}  # type: ignore[typeddict-item]
     child_ip_address_type = el.find("IpAddressType")
     if child_ip_address_type is not None:
         import capo_elastic_load_balancing_v2.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_elastic_load_balancing_v2.types.ip_address_type.deserialize_query(
+            capo_elastic_load_balancing_v2.types.ip_address_type._deserialize_query(
                 child_ip_address_type
             )
         )

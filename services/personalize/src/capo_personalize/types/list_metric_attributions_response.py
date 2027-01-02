@@ -19,13 +19,13 @@ class ListMetricAttributionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMetricAttributionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMetricAttributionsResponse:
     out: ListMetricAttributionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricAttributions") is not None:
         import capo_personalize.types.metric_attributions
 
         out["metric_attributions"] = (
-            capo_personalize.types.metric_attributions.deserialize_aws_json_1_1(
+            capo_personalize.types.metric_attributions._deserialize_aws_json_1_1(
                 data["metricAttributions"]
             )
         )

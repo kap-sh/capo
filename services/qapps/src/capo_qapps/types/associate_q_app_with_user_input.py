@@ -17,7 +17,7 @@ class AssociateQAppWithUserInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateQAppWithUserInput) -> dict:
+def _serialize_json(value: AssociateQAppWithUserInput) -> dict:
     out: dict = {}
     out["appId"] = value["app_id"]
     return out

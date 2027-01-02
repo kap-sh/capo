@@ -19,7 +19,7 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Filter) -> dict:
+def _serialize_aws_json_1_0(value: Filter) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
         import capo_marketplace_agreement.types.filter_value_list
 
         out["values"] = (
-            capo_marketplace_agreement.types.filter_value_list.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.filter_value_list._serialize_aws_json_1_0(
                 value["values"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Filter) -> dict:
+def _serialize_cbor(value: Filter) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -43,7 +43,7 @@ def serialize_cbor(value: Filter) -> dict:
         import capo_marketplace_agreement.types.filter_value_list
 
         out["values"] = (
-            capo_marketplace_agreement.types.filter_value_list.serialize_cbor(
+            capo_marketplace_agreement.types.filter_value_list._serialize_cbor(
                 value["values"]
             )
         )

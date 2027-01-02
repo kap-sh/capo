@@ -16,7 +16,7 @@ class AttachmentStateChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachmentStateChange) -> dict:
+def _serialize_aws_json_1_1(value: AttachmentStateChange) -> dict:
     out: dict = {}
     out["attachmentArn"] = value["attachment_arn"]
     out["status"] = value["status"]

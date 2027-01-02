@@ -26,12 +26,12 @@ Message: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Message:
+def _deserialize_json(data: dict) -> Message:
     if data.get("userMessage") is not None:
         import capo_devops_agent.types.user_message
 
         return {
-            "userMessage": capo_devops_agent.types.user_message.deserialize_json(
+            "userMessage": capo_devops_agent.types.user_message._deserialize_json(
                 data["userMessage"]
             )
         }
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> Message:
         import capo_devops_agent.types.assistant_message
 
         return {
-            "assistantMessage": capo_devops_agent.types.assistant_message.deserialize_json(
+            "assistantMessage": capo_devops_agent.types.assistant_message._deserialize_json(
                 data["assistantMessage"]
             )
         }

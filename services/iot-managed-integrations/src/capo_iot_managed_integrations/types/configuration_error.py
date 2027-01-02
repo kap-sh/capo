@@ -21,7 +21,7 @@ class ConfigurationError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationError:
+def _deserialize_json(data: dict) -> ConfigurationError:
     out: ConfigurationError = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]

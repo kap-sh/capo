@@ -14,13 +14,13 @@ class ListPrivateConnectionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPrivateConnectionsOutput:
+def _deserialize_json(data: dict) -> ListPrivateConnectionsOutput:
     out: ListPrivateConnectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("privateConnections") is not None:
         import capo_devops_agent.types.private_connection_summary_list
 
         out["private_connections"] = (
-            capo_devops_agent.types.private_connection_summary_list.deserialize_json(
+            capo_devops_agent.types.private_connection_summary_list._deserialize_json(
                 data["privateConnections"]
             )
         )

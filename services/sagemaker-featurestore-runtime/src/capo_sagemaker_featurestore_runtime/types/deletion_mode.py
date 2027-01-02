@@ -9,5 +9,5 @@ DeletionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletionMode) -> str:
+def _serialize_json(value: DeletionMode) -> str:
     return value

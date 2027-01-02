@@ -21,13 +21,13 @@ class CreateKeyValueStoreResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateKeyValueStoreResult:
+def _deserialize_xml(el: Element) -> CreateKeyValueStoreResult:
     out: CreateKeyValueStoreResult = {}  # type: ignore[typeddict-item]
     child_key_value_store = el.find("KeyValueStore")
     if child_key_value_store is not None:
         import capo_cloudfront.types.key_value_store
 
-        out["key_value_store"] = capo_cloudfront.types.key_value_store.deserialize_xml(
+        out["key_value_store"] = capo_cloudfront.types.key_value_store._deserialize_xml(
             child_key_value_store
         )
     return out

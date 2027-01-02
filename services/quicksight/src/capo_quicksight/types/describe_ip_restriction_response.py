@@ -38,7 +38,7 @@ class DescribeIpRestrictionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeIpRestrictionResponse:
+def _deserialize_json(data: dict) -> DescribeIpRestrictionResponse:
     out: DescribeIpRestrictionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:
         out["aws_account_id"] = data["AwsAccountId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> DescribeIpRestrictionResponse:
         import capo_quicksight.types.ip_restriction_rule_map
 
         out["ip_restriction_rule_map"] = (
-            capo_quicksight.types.ip_restriction_rule_map.deserialize_json(
+            capo_quicksight.types.ip_restriction_rule_map._deserialize_json(
                 data["IpRestrictionRuleMap"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> DescribeIpRestrictionResponse:
         import capo_quicksight.types.vpc_id_restriction_rule_map
 
         out["vpc_id_restriction_rule_map"] = (
-            capo_quicksight.types.vpc_id_restriction_rule_map.deserialize_json(
+            capo_quicksight.types.vpc_id_restriction_rule_map._deserialize_json(
                 data["VpcIdRestrictionRuleMap"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> DescribeIpRestrictionResponse:
         import capo_quicksight.types.vpc_endpoint_id_restriction_rule_map
 
         out["vpc_endpoint_id_restriction_rule_map"] = (
-            capo_quicksight.types.vpc_endpoint_id_restriction_rule_map.deserialize_json(
+            capo_quicksight.types.vpc_endpoint_id_restriction_rule_map._deserialize_json(
                 data["VpcEndpointIdRestrictionRuleMap"]
             )
         )

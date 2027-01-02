@@ -18,7 +18,7 @@ class ExportTaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportTaskSummary:
+def _deserialize_json(data: dict) -> ExportTaskSummary:
     out: ExportTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("serversCount") is not None:
         out["servers_count"] = data["serversCount"]

@@ -13,7 +13,7 @@ TemplateParameterInputMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TemplateParameterInputMap) -> dict:
+def _serialize_json(input_to_serialize: TemplateParameterInputMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

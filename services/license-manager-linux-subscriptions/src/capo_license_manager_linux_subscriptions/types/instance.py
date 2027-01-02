@@ -44,7 +44,7 @@ class Instance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Instance:
+def _deserialize_json(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("AmiId") is not None:
         out["ami_id"] = data["AmiId"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Instance:
         import capo_license_manager_linux_subscriptions.types.product_code_list
 
         out["product_code"] = (
-            capo_license_manager_linux_subscriptions.types.product_code_list.deserialize_json(
+            capo_license_manager_linux_subscriptions.types.product_code_list._deserialize_json(
                 data["ProductCode"]
             )
         )

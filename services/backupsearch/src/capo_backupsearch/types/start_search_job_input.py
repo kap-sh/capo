@@ -29,12 +29,12 @@ class StartSearchJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSearchJobInput) -> dict:
+def _serialize_json(value: StartSearchJobInput) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_backupsearch.types.tag_map
 
-        out["Tags"] = capo_backupsearch.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_backupsearch.types.tag_map._serialize_json(value["tags"])
     if "name" in value:
         out["Name"] = value["name"]
     if "encryption_key_arn" in value:
@@ -43,13 +43,13 @@ def serialize_json(value: StartSearchJobInput) -> dict:
         out["ClientToken"] = value["client_token"]
     import capo_backupsearch.types.search_scope
 
-    out["SearchScope"] = capo_backupsearch.types.search_scope.serialize_json(
+    out["SearchScope"] = capo_backupsearch.types.search_scope._serialize_json(
         value["search_scope"]
     )
     if "item_filters" in value:
         import capo_backupsearch.types.item_filters
 
-        out["ItemFilters"] = capo_backupsearch.types.item_filters.serialize_json(
+        out["ItemFilters"] = capo_backupsearch.types.item_filters._serialize_json(
             value["item_filters"]
         )
     return out

@@ -18,13 +18,13 @@ class UpdateGatewayInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGatewayInstanceResponse:
+def _deserialize_json(data: dict) -> UpdateGatewayInstanceResponse:
     out: UpdateGatewayInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("bridgePlacement") is not None:
         import capo_mediaconnect.types.bridge_placement
 
         out["bridge_placement"] = (
-            capo_mediaconnect.types.bridge_placement.deserialize_json(
+            capo_mediaconnect.types.bridge_placement._deserialize_json(
                 data["bridgePlacement"]
             )
         )

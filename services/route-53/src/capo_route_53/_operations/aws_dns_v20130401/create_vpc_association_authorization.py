@@ -49,23 +49,23 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "ConcurrentModification":
-            raise capo_route_53.errors.concurrent_modification.ConcurrentModification.from_xml(
+            raise capo_route_53.errors.concurrent_modification.ConcurrentModification._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "InvalidVPCId":
-            raise capo_route_53.errors.invalid_vpc_id.InvalidVPCId.from_xml(
+            raise capo_route_53.errors.invalid_vpc_id.InvalidVPCId._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case "TooManyVPCAssociationAuthorizations":
-            raise capo_route_53.errors.too_many_vpc_association_authorizations.TooManyVPCAssociationAuthorizations.from_xml(
+            raise capo_route_53.errors.too_many_vpc_association_authorizations.TooManyVPCAssociationAuthorizations._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_vpc_association_authorization_response.CreateVPCAssociationAuthorizationResponse:
-    out: capo_route_53.types.create_vpc_association_authorization_response.CreateVPCAssociationAuthorizationResponse = capo_route_53.types.create_vpc_association_authorization_response.deserialize_xml(
+    out: capo_route_53.types.create_vpc_association_authorization_response.CreateVPCAssociationAuthorizationResponse = capo_route_53.types.create_vpc_association_authorization_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -84,7 +84,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_vpc_association_authorization_response.CreateVPCAssociationAuthorizationResponse:
-    out: capo_route_53.types.create_vpc_association_authorization_response.CreateVPCAssociationAuthorizationResponse = capo_route_53.types.create_vpc_association_authorization_response.deserialize_xml(
+    out: capo_route_53.types.create_vpc_association_authorization_response.CreateVPCAssociationAuthorizationResponse = capo_route_53.types.create_vpc_association_authorization_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -144,7 +144,7 @@ def build_request(
 
     root = Element("CreateVPCAssociationAuthorizationRequest")
     if "vpc" in input_:
-        capo_route_53.types.vpc.serialize_xml(input_["vpc"], root, "VPC")
+        capo_route_53.types.vpc._serialize_xml(input_["vpc"], root, "VPC")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

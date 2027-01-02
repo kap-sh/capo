@@ -18,13 +18,13 @@ class UpdateVoiceChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVoiceChannelRequest) -> dict:
+def _serialize_json(value: UpdateVoiceChannelRequest) -> dict:
     out: dict = {}
     if "voice_channel_request" in value:
         import capo_pinpoint.types.voice_channel_request
 
         out["VoiceChannelRequest"] = (
-            capo_pinpoint.types.voice_channel_request.serialize_json(
+            capo_pinpoint.types.voice_channel_request._serialize_json(
                 value["voice_channel_request"]
             )
         )

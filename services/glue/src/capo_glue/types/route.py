@@ -20,21 +20,23 @@ class Route(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Route) -> dict:
+def _serialize_aws_json_1_1(value: Route) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     import capo_glue.types.group_filters_list
 
-    out["GroupFiltersList"] = capo_glue.types.group_filters_list.serialize_aws_json_1_1(
-        value["group_filters_list"]
+    out["GroupFiltersList"] = (
+        capo_glue.types.group_filters_list._serialize_aws_json_1_1(
+            value["group_filters_list"]
+        )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Route:
+def _deserialize_aws_json_1_1(data: dict) -> Route:
     out: Route = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -43,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> Route:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -52,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Route:
         import capo_glue.types.group_filters_list
 
         out["group_filters_list"] = (
-            capo_glue.types.group_filters_list.deserialize_aws_json_1_1(
+            capo_glue.types.group_filters_list._deserialize_aws_json_1_1(
                 data["GroupFiltersList"]
             )
         )

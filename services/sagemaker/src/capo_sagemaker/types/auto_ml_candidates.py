@@ -11,7 +11,7 @@ AutoMLCandidates: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AutoMLCandidates:
+def _deserialize_aws_json_1_1(data: list) -> AutoMLCandidates:
     import capo_sagemaker.types.auto_ml_candidate
 
     out: AutoMLCandidates = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AutoMLCandidates:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.auto_ml_candidate.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.auto_ml_candidate._deserialize_aws_json_1_1(item)
         )
     return out

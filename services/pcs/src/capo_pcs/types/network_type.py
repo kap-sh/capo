@@ -9,9 +9,9 @@ NetworkType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NetworkType) -> str:
+def _serialize_aws_json_1_0(value: NetworkType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> NetworkType:
+def _deserialize_aws_json_1_0(data: str) -> NetworkType:
     return cast(NetworkType, data)

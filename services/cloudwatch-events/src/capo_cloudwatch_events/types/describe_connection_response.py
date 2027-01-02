@@ -58,7 +58,7 @@ class DescribeConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeConnectionResponse:
     out: DescribeConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:
         out["connection_arn"] = data["ConnectionArn"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionResponse:
         import capo_cloudwatch_events.types.connection_state
 
         out["connection_state"] = (
-            capo_cloudwatch_events.types.connection_state.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_state._deserialize_aws_json_1_1(
                 data["ConnectionState"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionResponse:
         import capo_cloudwatch_events.types.connection_authorization_type
 
         out["authorization_type"] = (
-            capo_cloudwatch_events.types.connection_authorization_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_authorization_type._deserialize_aws_json_1_1(
                 data["AuthorizationType"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionResponse:
         import capo_cloudwatch_events.types.connection_auth_response_parameters
 
         out["auth_parameters"] = (
-            capo_cloudwatch_events.types.connection_auth_response_parameters.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_auth_response_parameters._deserialize_aws_json_1_1(
                 data["AuthParameters"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionResponse:
         import capo_cloudwatch_events.types.timestamp
 
         out["creation_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionResponse:
         import capo_cloudwatch_events.types.timestamp
 
         out["last_modified_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -114,20 +114,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConnectionResponse:
         import capo_cloudwatch_events.types.timestamp
 
         out["last_authorized_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["LastAuthorizedTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeConnectionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeConnectionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_parameters" in value:
         import capo_cloudwatch_events.types.connection_auth_response_parameters
 
         out["auth_parameters"] = (
-            capo_cloudwatch_events.types.connection_auth_response_parameters.redact_sensitive(
+            capo_cloudwatch_events.types.connection_auth_response_parameters._redact_sensitive(
                 value["auth_parameters"]
             )
         )

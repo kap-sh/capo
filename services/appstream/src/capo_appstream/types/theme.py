@@ -38,14 +38,14 @@ class Theme(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Theme:
+def _deserialize_aws_json_1_1(data: dict) -> Theme:
     out: Theme = {}  # type: ignore[typeddict-item]
     if data.get("StackName") is not None:
         out["stack_name"] = data["StackName"]
     if data.get("State") is not None:
         import capo_appstream.types.theme_state
 
-        out["state"] = capo_appstream.types.theme_state.deserialize_aws_json_1_1(
+        out["state"] = capo_appstream.types.theme_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("ThemeTitleText") is not None:
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> Theme:
         import capo_appstream.types.theme_styling
 
         out["theme_styling"] = (
-            capo_appstream.types.theme_styling.deserialize_aws_json_1_1(
+            capo_appstream.types.theme_styling._deserialize_aws_json_1_1(
                 data["ThemeStyling"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> Theme:
         import capo_appstream.types.theme_footer_links
 
         out["theme_footer_links"] = (
-            capo_appstream.types.theme_footer_links.deserialize_aws_json_1_1(
+            capo_appstream.types.theme_footer_links._deserialize_aws_json_1_1(
                 data["ThemeFooterLinks"]
             )
         )
@@ -73,34 +73,34 @@ def deserialize_aws_json_1_1(data: dict) -> Theme:
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Theme:
+def _deserialize_cbor(data: dict) -> Theme:
     out: Theme = {}  # type: ignore[typeddict-item]
     if data.get("StackName") is not None:
         out["stack_name"] = data["StackName"]
     if data.get("State") is not None:
         import capo_appstream.types.theme_state
 
-        out["state"] = capo_appstream.types.theme_state.deserialize_cbor(data["State"])
+        out["state"] = capo_appstream.types.theme_state._deserialize_cbor(data["State"])
     if data.get("ThemeTitleText") is not None:
         out["theme_title_text"] = data["ThemeTitleText"]
     if data.get("ThemeStyling") is not None:
         import capo_appstream.types.theme_styling
 
-        out["theme_styling"] = capo_appstream.types.theme_styling.deserialize_cbor(
+        out["theme_styling"] = capo_appstream.types.theme_styling._deserialize_cbor(
             data["ThemeStyling"]
         )
     if data.get("ThemeFooterLinks") is not None:
         import capo_appstream.types.theme_footer_links
 
         out["theme_footer_links"] = (
-            capo_appstream.types.theme_footer_links.deserialize_cbor(
+            capo_appstream.types.theme_footer_links._deserialize_cbor(
                 data["ThemeFooterLinks"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_cbor(data: dict) -> Theme:
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["CreatedTime"]
         )
     return out

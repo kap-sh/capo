@@ -21,74 +21,74 @@ class SankeyDiagramAggregatedFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SankeyDiagramAggregatedFieldWells) -> dict:
+def _serialize_json(value: SankeyDiagramAggregatedFieldWells) -> dict:
     out: dict = {}
     if "source" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["Source"] = capo_quicksight.types.dimension_field_list.serialize_json(
+        out["Source"] = capo_quicksight.types.dimension_field_list._serialize_json(
             value["source"]
         )
     if "destination" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["Destination"] = capo_quicksight.types.dimension_field_list.serialize_json(
+        out["Destination"] = capo_quicksight.types.dimension_field_list._serialize_json(
             value["destination"]
         )
     if "weight" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["Weight"] = capo_quicksight.types.measure_field_list.serialize_json(
+        out["Weight"] = capo_quicksight.types.measure_field_list._serialize_json(
             value["weight"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SankeyDiagramAggregatedFieldWells:
+def _deserialize_json(data: dict) -> SankeyDiagramAggregatedFieldWells:
     out: SankeyDiagramAggregatedFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("Source") is not None:
         import capo_quicksight.types.dimension_field_list
 
-        out["source"] = capo_quicksight.types.dimension_field_list.deserialize_json(
+        out["source"] = capo_quicksight.types.dimension_field_list._deserialize_json(
             data["Source"]
         )
     if data.get("Destination") is not None:
         import capo_quicksight.types.dimension_field_list
 
         out["destination"] = (
-            capo_quicksight.types.dimension_field_list.deserialize_json(
+            capo_quicksight.types.dimension_field_list._deserialize_json(
                 data["Destination"]
             )
         )
     if data.get("Weight") is not None:
         import capo_quicksight.types.measure_field_list
 
-        out["weight"] = capo_quicksight.types.measure_field_list.deserialize_json(
+        out["weight"] = capo_quicksight.types.measure_field_list._deserialize_json(
             data["Weight"]
         )
     return out
 
 
-def redact_sensitive(value: SankeyDiagramAggregatedFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: SankeyDiagramAggregatedFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["source"] = capo_quicksight.types.dimension_field_list.redact_sensitive(
+        out["source"] = capo_quicksight.types.dimension_field_list._redact_sensitive(
             value["source"]
         )
     if "destination" in value:
         import capo_quicksight.types.dimension_field_list
 
         out["destination"] = (
-            capo_quicksight.types.dimension_field_list.redact_sensitive(
+            capo_quicksight.types.dimension_field_list._redact_sensitive(
                 value["destination"]
             )
         )
     if "weight" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["weight"] = capo_quicksight.types.measure_field_list.redact_sensitive(
+        out["weight"] = capo_quicksight.types.measure_field_list._redact_sensitive(
             value["weight"]
         )
     return out

@@ -22,7 +22,7 @@ class DescribeTestCasesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTestCasesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTestCasesInput) -> dict:
     out: dict = {}
     out["reportArn"] = value["report_arn"]
     if "next_token" in value:
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: DescribeTestCasesInput) -> dict:
     if "filter" in value:
         import capo_codebuild.types.test_case_filter
 
-        out["filter"] = capo_codebuild.types.test_case_filter.serialize_aws_json_1_1(
+        out["filter"] = capo_codebuild.types.test_case_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTestCasesInput) -> dict:
+def _serialize_cbor(value: DescribeTestCasesInput) -> dict:
     out: dict = {}
     out["reportArn"] = value["report_arn"]
     if "next_token" in value:
@@ -49,7 +49,7 @@ def serialize_cbor(value: DescribeTestCasesInput) -> dict:
     if "filter" in value:
         import capo_codebuild.types.test_case_filter
 
-        out["filter"] = capo_codebuild.types.test_case_filter.serialize_cbor(
+        out["filter"] = capo_codebuild.types.test_case_filter._serialize_cbor(
             value["filter"]
         )
     return out

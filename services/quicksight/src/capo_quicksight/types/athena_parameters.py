@@ -24,7 +24,7 @@ class AthenaParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AthenaParameters) -> dict:
+def _serialize_json(value: AthenaParameters) -> dict:
     out: dict = {}
     if "work_group" in value:
         out["WorkGroup"] = value["work_group"]
@@ -36,14 +36,14 @@ def serialize_json(value: AthenaParameters) -> dict:
         import capo_quicksight.types.identity_center_configuration
 
         out["IdentityCenterConfiguration"] = (
-            capo_quicksight.types.identity_center_configuration.serialize_json(
+            capo_quicksight.types.identity_center_configuration._serialize_json(
                 value["identity_center_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AthenaParameters:
+def _deserialize_json(data: dict) -> AthenaParameters:
     out: AthenaParameters = {}  # type: ignore[typeddict-item]
     if data.get("WorkGroup") is not None:
         out["work_group"] = data["WorkGroup"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> AthenaParameters:
         import capo_quicksight.types.identity_center_configuration
 
         out["identity_center_configuration"] = (
-            capo_quicksight.types.identity_center_configuration.deserialize_json(
+            capo_quicksight.types.identity_center_configuration._deserialize_json(
                 data["IdentityCenterConfiguration"]
             )
         )

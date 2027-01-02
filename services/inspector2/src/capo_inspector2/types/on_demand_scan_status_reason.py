@@ -13,5 +13,5 @@ OnDemandScanStatusReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OnDemandScanStatusReason:
+def _deserialize_json(data: str) -> OnDemandScanStatusReason:
     return cast(OnDemandScanStatusReason, data)

@@ -18,7 +18,7 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkInterface:
+def _deserialize_json(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("attachmentId") is not None:
         out["attachment_id"] = data["attachmentId"]

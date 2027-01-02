@@ -11,10 +11,12 @@ WaterAllocationTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaterAllocationTypeList) -> list:
+def _serialize_json(value: WaterAllocationTypeList) -> list:
     import capo_sustainability.types.water_allocation_type
 
     out: list = []
     for item in value:
-        out.append(capo_sustainability.types.water_allocation_type.serialize_json(item))
+        out.append(
+            capo_sustainability.types.water_allocation_type._serialize_json(item)
+        )
     return out

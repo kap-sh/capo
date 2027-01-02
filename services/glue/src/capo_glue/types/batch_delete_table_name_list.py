@@ -9,5 +9,5 @@ BatchDeleteTableNameList: TypeAlias = list["capo_glue.types.name_string.NameStri
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDeleteTableNameList) -> list:
+def _serialize_aws_json_1_1(value: BatchDeleteTableNameList) -> list:
     return list(value)

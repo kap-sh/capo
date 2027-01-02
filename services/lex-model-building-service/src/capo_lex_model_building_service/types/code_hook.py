@@ -19,14 +19,14 @@ class CodeHook(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeHook) -> dict:
+def _serialize_json(value: CodeHook) -> dict:
     out: dict = {}
     out["uri"] = value["uri"]
     out["messageVersion"] = value["message_version"]
     return out
 
 
-def deserialize_json(data: dict) -> CodeHook:
+def _deserialize_json(data: dict) -> CodeHook:
     out: CodeHook = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:
         out["uri"] = data["uri"]

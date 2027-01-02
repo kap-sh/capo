@@ -17,7 +17,7 @@ class DeleteRecommendationTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRecommendationTemplateRequest) -> dict:
+def _serialize_json(value: DeleteRecommendationTemplateRequest) -> dict:
     out: dict = {}
     out["recommendationTemplateArn"] = value["recommendation_template_arn"]
     if "client_token" in value:

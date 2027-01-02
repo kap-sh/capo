@@ -17,7 +17,7 @@ class AssetInstanceTypeCapacity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetInstanceTypeCapacity:
+def _deserialize_json(data: dict) -> AssetInstanceTypeCapacity:
     out: AssetInstanceTypeCapacity = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         out["instance_type"] = data["InstanceType"]

@@ -11,7 +11,7 @@ ResourceFindingsSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceFindingsSummaryList:
+def _deserialize_json(data: list) -> ResourceFindingsSummaryList:
     import capo_securityhub.types.resource_findings_summary
 
     out: ResourceFindingsSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ResourceFindingsSummaryList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.resource_findings_summary.deserialize_json(item)
+            capo_securityhub.types.resource_findings_summary._deserialize_json(item)
         )
     return out

@@ -11,7 +11,7 @@ RevenueShareProductAccountDetailList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RevenueShareProductAccountDetailList:
+def _deserialize_cbor(data: list) -> RevenueShareProductAccountDetailList:
     import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail
 
     out: RevenueShareProductAccountDetailList = []
@@ -19,18 +19,18 @@ def deserialize_cbor(data: list) -> RevenueShareProductAccountDetailList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail._deserialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: RevenueShareProductAccountDetailList) -> list[Any]:
+def _redact_sensitive(value: RevenueShareProductAccountDetailList) -> list[Any]:
     import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail
 
     return [
-        capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail.redact_sensitive(
+        capo_partnercentral_revenue_measurement.types.revenue_share_product_account_detail._redact_sensitive(
             item
         )
         for item in value

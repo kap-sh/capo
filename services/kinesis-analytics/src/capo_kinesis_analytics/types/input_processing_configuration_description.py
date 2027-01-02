@@ -16,13 +16,13 @@ class InputProcessingConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InputProcessingConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> InputProcessingConfigurationDescription:
     out: InputProcessingConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("InputLambdaProcessorDescription") is not None:
         import capo_kinesis_analytics.types.input_lambda_processor_description
 
         out["input_lambda_processor_description"] = (
-            capo_kinesis_analytics.types.input_lambda_processor_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_lambda_processor_description._deserialize_aws_json_1_1(
                 data["InputLambdaProcessorDescription"]
             )
         )

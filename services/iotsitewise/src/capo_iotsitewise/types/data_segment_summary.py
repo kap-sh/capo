@@ -35,7 +35,7 @@ class DataSegmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSegmentSummary:
+def _deserialize_json(data: dict) -> DataSegmentSummary:
     out: DataSegmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("sourceDatasetId") is not None:
         out["source_dataset_id"] = data["sourceDatasetId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> DataSegmentSummary:
     if data.get("startTimestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["start_timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["start_timestamp"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["startTimestamp"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DataSegmentSummary:
     if data.get("endTimestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["end_timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["end_timestamp"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["endTimestamp"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> DataSegmentSummary:
     if data.get("dataType") is not None:
         import capo_iotsitewise.types.property_data_type
 
-        out["data_type"] = capo_iotsitewise.types.property_data_type.deserialize_json(
+        out["data_type"] = capo_iotsitewise.types.property_data_type._deserialize_json(
             data["dataType"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> DataSegmentSummary:
         import capo_iotsitewise.types.data_segment_enrichment
 
         out["enrichment"] = (
-            capo_iotsitewise.types.data_segment_enrichment.deserialize_json(
+            capo_iotsitewise.types.data_segment_enrichment._deserialize_json(
                 data["enrichment"]
             )
         )

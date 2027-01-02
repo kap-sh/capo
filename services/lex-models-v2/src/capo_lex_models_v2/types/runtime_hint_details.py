@@ -21,13 +21,13 @@ class RuntimeHintDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuntimeHintDetails:
+def _deserialize_json(data: dict) -> RuntimeHintDetails:
     out: RuntimeHintDetails = {}  # type: ignore[typeddict-item]
     if data.get("runtimeHintValues") is not None:
         import capo_lex_models_v2.types.runtime_hint_values_list
 
         out["runtime_hint_values"] = (
-            capo_lex_models_v2.types.runtime_hint_values_list.deserialize_json(
+            capo_lex_models_v2.types.runtime_hint_values_list._deserialize_json(
                 data["runtimeHintValues"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> RuntimeHintDetails:
         import capo_lex_models_v2.types.slot_hints_slot_map
 
         out["sub_slot_hints"] = (
-            capo_lex_models_v2.types.slot_hints_slot_map.deserialize_json(
+            capo_lex_models_v2.types.slot_hints_slot_map._deserialize_json(
                 data["subSlotHints"]
             )
         )

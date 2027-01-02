@@ -11,20 +11,20 @@ ApiGatewayToolOverrides: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiGatewayToolOverrides) -> list:
+def _serialize_json(value: ApiGatewayToolOverrides) -> list:
     import capo_bedrock_agentcore_control.types.api_gateway_tool_override
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.api_gateway_tool_override.serialize_json(
+            capo_bedrock_agentcore_control.types.api_gateway_tool_override._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ApiGatewayToolOverrides:
+def _deserialize_json(data: list) -> ApiGatewayToolOverrides:
     import capo_bedrock_agentcore_control.types.api_gateway_tool_override
 
     out: ApiGatewayToolOverrides = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ApiGatewayToolOverrides:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.api_gateway_tool_override.deserialize_json(
+            capo_bedrock_agentcore_control.types.api_gateway_tool_override._deserialize_json(
                 item
             )
         )

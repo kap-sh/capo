@@ -7,5 +7,5 @@ DisassociationMode: TypeAlias = Literal["WAIT_FOR_REPLICATION",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisassociationMode) -> str:
+def _serialize_aws_json_1_0(value: DisassociationMode) -> str:
     return value

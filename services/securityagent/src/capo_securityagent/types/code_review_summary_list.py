@@ -11,12 +11,12 @@ CodeReviewSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeReviewSummaryList:
+def _deserialize_json(data: list) -> CodeReviewSummaryList:
     import capo_securityagent.types.code_review_summary
 
     out: CodeReviewSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.code_review_summary.deserialize_json(item))
+        out.append(capo_securityagent.types.code_review_summary._deserialize_json(item))
     return out

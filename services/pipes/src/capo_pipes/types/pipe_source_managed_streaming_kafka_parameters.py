@@ -35,7 +35,7 @@ class PipeSourceManagedStreamingKafkaParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeSourceManagedStreamingKafkaParameters) -> dict:
+def _serialize_json(value: PipeSourceManagedStreamingKafkaParameters) -> dict:
     out: dict = {}
     out["TopicName"] = value["topic_name"]
     if "starting_position" in value:
@@ -51,13 +51,13 @@ def serialize_json(value: PipeSourceManagedStreamingKafkaParameters) -> dict:
     if "credentials" in value:
         import capo_pipes.types.msk_access_credentials
 
-        out["Credentials"] = capo_pipes.types.msk_access_credentials.serialize_json(
+        out["Credentials"] = capo_pipes.types.msk_access_credentials._serialize_json(
             value["credentials"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipeSourceManagedStreamingKafkaParameters:
+def _deserialize_json(data: dict) -> PipeSourceManagedStreamingKafkaParameters:
     out: PipeSourceManagedStreamingKafkaParameters = {}  # type: ignore[typeddict-item]
     if data.get("TopicName") is not None:
         out["topic_name"] = data["TopicName"]
@@ -76,13 +76,13 @@ def deserialize_json(data: dict) -> PipeSourceManagedStreamingKafkaParameters:
     if data.get("Credentials") is not None:
         import capo_pipes.types.msk_access_credentials
 
-        out["credentials"] = capo_pipes.types.msk_access_credentials.deserialize_json(
+        out["credentials"] = capo_pipes.types.msk_access_credentials._deserialize_json(
             data["Credentials"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: PipeSourceManagedStreamingKafkaParameters,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

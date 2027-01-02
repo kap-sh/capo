@@ -43,7 +43,7 @@ class PutAwsServiceEventRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAwsServiceEventRequest) -> dict:
+def _serialize_json(value: PutAwsServiceEventRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -54,7 +54,7 @@ def serialize_json(value: PutAwsServiceEventRequest) -> dict:
         out["quantity"] = value["quantity"]
     import capo_appmonetization.types.timestamp
 
-    out["timestamp"] = capo_appmonetization.types.timestamp.serialize_json(
+    out["timestamp"] = capo_appmonetization.types.timestamp._serialize_json(
         value["timestamp"]
     )
     if "aws_region" in value:
@@ -62,7 +62,7 @@ def serialize_json(value: PutAwsServiceEventRequest) -> dict:
     if "properties" in value:
         import capo_appmonetization.types.event_properties
 
-        out["properties"] = capo_appmonetization.types.event_properties.serialize_json(
+        out["properties"] = capo_appmonetization.types.event_properties._serialize_json(
             value["properties"]
         )
     return out

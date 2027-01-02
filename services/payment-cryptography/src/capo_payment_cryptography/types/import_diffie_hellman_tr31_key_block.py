@@ -46,7 +46,7 @@ class ImportDiffieHellmanTr31KeyBlock(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportDiffieHellmanTr31KeyBlock) -> dict:
+def _serialize_aws_json_1_0(value: ImportDiffieHellmanTr31KeyBlock) -> dict:
     out: dict = {}
     out["PrivateKeyIdentifier"] = value["private_key_identifier"]
     out["CertificateAuthorityPublicKeyIdentifier"] = value[
@@ -56,28 +56,28 @@ def serialize_aws_json_1_0(value: ImportDiffieHellmanTr31KeyBlock) -> dict:
     import capo_payment_cryptography.types.symmetric_key_algorithm
 
     out["DeriveKeyAlgorithm"] = (
-        capo_payment_cryptography.types.symmetric_key_algorithm.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.symmetric_key_algorithm._serialize_aws_json_1_0(
             value["derive_key_algorithm"]
         )
     )
     import capo_payment_cryptography.types.key_derivation_function
 
     out["KeyDerivationFunction"] = (
-        capo_payment_cryptography.types.key_derivation_function.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.key_derivation_function._serialize_aws_json_1_0(
             value["key_derivation_function"]
         )
     )
     import capo_payment_cryptography.types.key_derivation_hash_algorithm
 
     out["KeyDerivationHashAlgorithm"] = (
-        capo_payment_cryptography.types.key_derivation_hash_algorithm.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.key_derivation_hash_algorithm._serialize_aws_json_1_0(
             value["key_derivation_hash_algorithm"]
         )
     )
     import capo_payment_cryptography.types.diffie_hellman_derivation_data
 
     out["DerivationData"] = (
-        capo_payment_cryptography.types.diffie_hellman_derivation_data.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.diffie_hellman_derivation_data._serialize_aws_json_1_0(
             value["derivation_data"]
         )
     )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_0(value: ImportDiffieHellmanTr31KeyBlock) -> dict:
     return out
 
 
-def redact_sensitive(value: ImportDiffieHellmanTr31KeyBlock) -> dict[str, Any]:
+def _redact_sensitive(value: ImportDiffieHellmanTr31KeyBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key_block" in value:
         out["wrapped_key_block"] = "*** Sensitive Data Redacted ***"

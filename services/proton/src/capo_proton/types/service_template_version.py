@@ -52,7 +52,7 @@ class ServiceTemplateVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ServiceTemplateVersion:
+def _deserialize_aws_json_1_0(data: dict) -> ServiceTemplateVersion:
     out: ServiceTemplateVersion = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:
         out["template_name"] = data["templateName"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceTemplateVersion:
         import capo_proton.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceTemplateVersion:
         import capo_proton.types._prelude.timestamp
 
         out["last_modified_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastModifiedAt"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceTemplateVersion:
         import capo_proton.types.compatible_environment_template_list
 
         out["compatible_environment_templates"] = (
-            capo_proton.types.compatible_environment_template_list.deserialize_aws_json_1_0(
+            capo_proton.types.compatible_environment_template_list._deserialize_aws_json_1_0(
                 data["compatibleEnvironmentTemplates"]
             )
         )
@@ -122,14 +122,14 @@ def deserialize_aws_json_1_0(data: dict) -> ServiceTemplateVersion:
         import capo_proton.types.service_template_supported_component_source_input_list
 
         out["supported_component_sources"] = (
-            capo_proton.types.service_template_supported_component_source_input_list.deserialize_aws_json_1_0(
+            capo_proton.types.service_template_supported_component_source_input_list._deserialize_aws_json_1_0(
                 data["supportedComponentSources"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ServiceTemplateVersion) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceTemplateVersion) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "status_message" in value:
         out["status_message"] = "*** Sensitive Data Redacted ***"

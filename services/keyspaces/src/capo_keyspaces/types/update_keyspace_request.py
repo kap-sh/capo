@@ -22,13 +22,13 @@ class UpdateKeyspaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateKeyspaceRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateKeyspaceRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     import capo_keyspaces.types.replication_specification
 
     out["replicationSpecification"] = (
-        capo_keyspaces.types.replication_specification.serialize_aws_json_1_0(
+        capo_keyspaces.types.replication_specification._serialize_aws_json_1_0(
             value["replication_specification"]
         )
     )
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: UpdateKeyspaceRequest) -> dict:
         import capo_keyspaces.types.client_side_timestamps
 
         out["clientSideTimestamps"] = (
-            capo_keyspaces.types.client_side_timestamps.serialize_aws_json_1_0(
+            capo_keyspaces.types.client_side_timestamps._serialize_aws_json_1_0(
                 value["client_side_timestamps"]
             )
         )
@@ -44,13 +44,13 @@ def serialize_aws_json_1_0(value: UpdateKeyspaceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateKeyspaceRequest) -> dict:
+def _serialize_cbor(value: UpdateKeyspaceRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     import capo_keyspaces.types.replication_specification
 
     out["replicationSpecification"] = (
-        capo_keyspaces.types.replication_specification.serialize_cbor(
+        capo_keyspaces.types.replication_specification._serialize_cbor(
             value["replication_specification"]
         )
     )
@@ -58,7 +58,7 @@ def serialize_cbor(value: UpdateKeyspaceRequest) -> dict:
         import capo_keyspaces.types.client_side_timestamps
 
         out["clientSideTimestamps"] = (
-            capo_keyspaces.types.client_side_timestamps.serialize_cbor(
+            capo_keyspaces.types.client_side_timestamps._serialize_cbor(
                 value["client_side_timestamps"]
             )
         )

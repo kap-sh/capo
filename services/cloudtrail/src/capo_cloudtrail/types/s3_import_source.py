@@ -18,7 +18,7 @@ class S3ImportSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3ImportSource) -> dict:
+def _serialize_aws_json_1_1(value: S3ImportSource) -> dict:
     out: dict = {}
     out["S3LocationUri"] = value["s3_location_uri"]
     out["S3BucketRegion"] = value["s3_bucket_region"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: S3ImportSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3ImportSource:
+def _deserialize_aws_json_1_1(data: dict) -> S3ImportSource:
     out: S3ImportSource = {}  # type: ignore[typeddict-item]
     if data.get("S3LocationUri") is not None:
         out["s3_location_uri"] = data["S3LocationUri"]

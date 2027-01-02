@@ -24,7 +24,7 @@ class CreatePermissionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePermissionVersionRequest) -> dict:
+def _serialize_json(value: CreatePermissionVersionRequest) -> dict:
     out: dict = {}
     out["permissionArn"] = value["permission_arn"]
     out["policyTemplate"] = value["policy_template"]
@@ -32,7 +32,7 @@ def serialize_json(value: CreatePermissionVersionRequest) -> dict:
         import capo_ram.types.permission_template_parameter_declaration_list
 
         out["permissionTemplateParameters"] = (
-            capo_ram.types.permission_template_parameter_declaration_list.serialize_json(
+            capo_ram.types.permission_template_parameter_declaration_list._serialize_json(
                 value["permission_template_parameters"]
             )
         )

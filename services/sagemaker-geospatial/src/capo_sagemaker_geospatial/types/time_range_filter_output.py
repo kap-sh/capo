@@ -16,7 +16,7 @@ class TimeRangeFilterOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TimeRangeFilterOutput:
+def _deserialize_json(data: dict) -> TimeRangeFilterOutput:
     out: TimeRangeFilterOutput = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import datetime

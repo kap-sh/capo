@@ -40,7 +40,7 @@ class Queue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Queue:
+def _deserialize_aws_json_1_0(data: dict) -> Queue:
     out: Queue = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> Queue:
     if data.get("status") is not None:
         import capo_pcs.types.queue_status
 
-        out["status"] = capo_pcs.types.queue_status.deserialize_aws_json_1_0(
+        out["status"] = capo_pcs.types.queue_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(data: dict) -> Queue:
         import capo_pcs.types.compute_node_group_configuration_list
 
         out["compute_node_group_configurations"] = (
-            capo_pcs.types.compute_node_group_configuration_list.deserialize_aws_json_1_0(
+            capo_pcs.types.compute_node_group_configuration_list._deserialize_aws_json_1_0(
                 data["computeNodeGroupConfigurations"]
             )
         )
@@ -104,14 +104,14 @@ def deserialize_aws_json_1_0(data: dict) -> Queue:
         import capo_pcs.types.queue_slurm_configuration
 
         out["slurm_configuration"] = (
-            capo_pcs.types.queue_slurm_configuration.deserialize_aws_json_1_0(
+            capo_pcs.types.queue_slurm_configuration._deserialize_aws_json_1_0(
                 data["slurmConfiguration"]
             )
         )
     if data.get("errorInfo") is not None:
         import capo_pcs.types.error_info_list
 
-        out["error_info"] = capo_pcs.types.error_info_list.deserialize_aws_json_1_0(
+        out["error_info"] = capo_pcs.types.error_info_list._deserialize_aws_json_1_0(
             data["errorInfo"]
         )
     return out

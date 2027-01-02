@@ -105,13 +105,13 @@ class ConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorProfileProperties) -> dict:
+def _serialize_json(value: ConnectorProfileProperties) -> dict:
     out: dict = {}
     if "amplitude" in value:
         import capo_appflow.types.amplitude_connector_profile_properties
 
         out["Amplitude"] = (
-            capo_appflow.types.amplitude_connector_profile_properties.serialize_json(
+            capo_appflow.types.amplitude_connector_profile_properties._serialize_json(
                 value["amplitude"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.datadog_connector_profile_properties
 
         out["Datadog"] = (
-            capo_appflow.types.datadog_connector_profile_properties.serialize_json(
+            capo_appflow.types.datadog_connector_profile_properties._serialize_json(
                 value["datadog"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.dynatrace_connector_profile_properties
 
         out["Dynatrace"] = (
-            capo_appflow.types.dynatrace_connector_profile_properties.serialize_json(
+            capo_appflow.types.dynatrace_connector_profile_properties._serialize_json(
                 value["dynatrace"]
             )
         )
@@ -135,7 +135,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.google_analytics_connector_profile_properties
 
         out["GoogleAnalytics"] = (
-            capo_appflow.types.google_analytics_connector_profile_properties.serialize_json(
+            capo_appflow.types.google_analytics_connector_profile_properties._serialize_json(
                 value["google_analytics"]
             )
         )
@@ -143,7 +143,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.honeycode_connector_profile_properties
 
         out["Honeycode"] = (
-            capo_appflow.types.honeycode_connector_profile_properties.serialize_json(
+            capo_appflow.types.honeycode_connector_profile_properties._serialize_json(
                 value["honeycode"]
             )
         )
@@ -151,7 +151,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.infor_nexus_connector_profile_properties
 
         out["InforNexus"] = (
-            capo_appflow.types.infor_nexus_connector_profile_properties.serialize_json(
+            capo_appflow.types.infor_nexus_connector_profile_properties._serialize_json(
                 value["infor_nexus"]
             )
         )
@@ -159,7 +159,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.marketo_connector_profile_properties
 
         out["Marketo"] = (
-            capo_appflow.types.marketo_connector_profile_properties.serialize_json(
+            capo_appflow.types.marketo_connector_profile_properties._serialize_json(
                 value["marketo"]
             )
         )
@@ -167,7 +167,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.redshift_connector_profile_properties
 
         out["Redshift"] = (
-            capo_appflow.types.redshift_connector_profile_properties.serialize_json(
+            capo_appflow.types.redshift_connector_profile_properties._serialize_json(
                 value["redshift"]
             )
         )
@@ -175,7 +175,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.salesforce_connector_profile_properties
 
         out["Salesforce"] = (
-            capo_appflow.types.salesforce_connector_profile_properties.serialize_json(
+            capo_appflow.types.salesforce_connector_profile_properties._serialize_json(
                 value["salesforce"]
             )
         )
@@ -183,7 +183,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.service_now_connector_profile_properties
 
         out["ServiceNow"] = (
-            capo_appflow.types.service_now_connector_profile_properties.serialize_json(
+            capo_appflow.types.service_now_connector_profile_properties._serialize_json(
                 value["service_now"]
             )
         )
@@ -191,7 +191,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.singular_connector_profile_properties
 
         out["Singular"] = (
-            capo_appflow.types.singular_connector_profile_properties.serialize_json(
+            capo_appflow.types.singular_connector_profile_properties._serialize_json(
                 value["singular"]
             )
         )
@@ -199,7 +199,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.slack_connector_profile_properties
 
         out["Slack"] = (
-            capo_appflow.types.slack_connector_profile_properties.serialize_json(
+            capo_appflow.types.slack_connector_profile_properties._serialize_json(
                 value["slack"]
             )
         )
@@ -207,7 +207,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.snowflake_connector_profile_properties
 
         out["Snowflake"] = (
-            capo_appflow.types.snowflake_connector_profile_properties.serialize_json(
+            capo_appflow.types.snowflake_connector_profile_properties._serialize_json(
                 value["snowflake"]
             )
         )
@@ -215,7 +215,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.trendmicro_connector_profile_properties
 
         out["Trendmicro"] = (
-            capo_appflow.types.trendmicro_connector_profile_properties.serialize_json(
+            capo_appflow.types.trendmicro_connector_profile_properties._serialize_json(
                 value["trendmicro"]
             )
         )
@@ -223,7 +223,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.veeva_connector_profile_properties
 
         out["Veeva"] = (
-            capo_appflow.types.veeva_connector_profile_properties.serialize_json(
+            capo_appflow.types.veeva_connector_profile_properties._serialize_json(
                 value["veeva"]
             )
         )
@@ -231,7 +231,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.zendesk_connector_profile_properties
 
         out["Zendesk"] = (
-            capo_appflow.types.zendesk_connector_profile_properties.serialize_json(
+            capo_appflow.types.zendesk_connector_profile_properties._serialize_json(
                 value["zendesk"]
             )
         )
@@ -239,7 +239,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.sapo_data_connector_profile_properties
 
         out["SAPOData"] = (
-            capo_appflow.types.sapo_data_connector_profile_properties.serialize_json(
+            capo_appflow.types.sapo_data_connector_profile_properties._serialize_json(
                 value["sapo_data"]
             )
         )
@@ -247,7 +247,7 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.custom_connector_profile_properties
 
         out["CustomConnector"] = (
-            capo_appflow.types.custom_connector_profile_properties.serialize_json(
+            capo_appflow.types.custom_connector_profile_properties._serialize_json(
                 value["custom_connector"]
             )
         )
@@ -255,20 +255,20 @@ def serialize_json(value: ConnectorProfileProperties) -> dict:
         import capo_appflow.types.pardot_connector_profile_properties
 
         out["Pardot"] = (
-            capo_appflow.types.pardot_connector_profile_properties.serialize_json(
+            capo_appflow.types.pardot_connector_profile_properties._serialize_json(
                 value["pardot"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConnectorProfileProperties:
+def _deserialize_json(data: dict) -> ConnectorProfileProperties:
     out: ConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     if data.get("Amplitude") is not None:
         import capo_appflow.types.amplitude_connector_profile_properties
 
         out["amplitude"] = (
-            capo_appflow.types.amplitude_connector_profile_properties.deserialize_json(
+            capo_appflow.types.amplitude_connector_profile_properties._deserialize_json(
                 data["Amplitude"]
             )
         )
@@ -276,7 +276,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.datadog_connector_profile_properties
 
         out["datadog"] = (
-            capo_appflow.types.datadog_connector_profile_properties.deserialize_json(
+            capo_appflow.types.datadog_connector_profile_properties._deserialize_json(
                 data["Datadog"]
             )
         )
@@ -284,7 +284,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.dynatrace_connector_profile_properties
 
         out["dynatrace"] = (
-            capo_appflow.types.dynatrace_connector_profile_properties.deserialize_json(
+            capo_appflow.types.dynatrace_connector_profile_properties._deserialize_json(
                 data["Dynatrace"]
             )
         )
@@ -292,7 +292,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.google_analytics_connector_profile_properties
 
         out["google_analytics"] = (
-            capo_appflow.types.google_analytics_connector_profile_properties.deserialize_json(
+            capo_appflow.types.google_analytics_connector_profile_properties._deserialize_json(
                 data["GoogleAnalytics"]
             )
         )
@@ -300,7 +300,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.honeycode_connector_profile_properties
 
         out["honeycode"] = (
-            capo_appflow.types.honeycode_connector_profile_properties.deserialize_json(
+            capo_appflow.types.honeycode_connector_profile_properties._deserialize_json(
                 data["Honeycode"]
             )
         )
@@ -308,7 +308,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.infor_nexus_connector_profile_properties
 
         out["infor_nexus"] = (
-            capo_appflow.types.infor_nexus_connector_profile_properties.deserialize_json(
+            capo_appflow.types.infor_nexus_connector_profile_properties._deserialize_json(
                 data["InforNexus"]
             )
         )
@@ -316,7 +316,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.marketo_connector_profile_properties
 
         out["marketo"] = (
-            capo_appflow.types.marketo_connector_profile_properties.deserialize_json(
+            capo_appflow.types.marketo_connector_profile_properties._deserialize_json(
                 data["Marketo"]
             )
         )
@@ -324,7 +324,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.redshift_connector_profile_properties
 
         out["redshift"] = (
-            capo_appflow.types.redshift_connector_profile_properties.deserialize_json(
+            capo_appflow.types.redshift_connector_profile_properties._deserialize_json(
                 data["Redshift"]
             )
         )
@@ -332,7 +332,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.salesforce_connector_profile_properties
 
         out["salesforce"] = (
-            capo_appflow.types.salesforce_connector_profile_properties.deserialize_json(
+            capo_appflow.types.salesforce_connector_profile_properties._deserialize_json(
                 data["Salesforce"]
             )
         )
@@ -340,7 +340,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.service_now_connector_profile_properties
 
         out["service_now"] = (
-            capo_appflow.types.service_now_connector_profile_properties.deserialize_json(
+            capo_appflow.types.service_now_connector_profile_properties._deserialize_json(
                 data["ServiceNow"]
             )
         )
@@ -348,7 +348,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.singular_connector_profile_properties
 
         out["singular"] = (
-            capo_appflow.types.singular_connector_profile_properties.deserialize_json(
+            capo_appflow.types.singular_connector_profile_properties._deserialize_json(
                 data["Singular"]
             )
         )
@@ -356,7 +356,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.slack_connector_profile_properties
 
         out["slack"] = (
-            capo_appflow.types.slack_connector_profile_properties.deserialize_json(
+            capo_appflow.types.slack_connector_profile_properties._deserialize_json(
                 data["Slack"]
             )
         )
@@ -364,7 +364,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.snowflake_connector_profile_properties
 
         out["snowflake"] = (
-            capo_appflow.types.snowflake_connector_profile_properties.deserialize_json(
+            capo_appflow.types.snowflake_connector_profile_properties._deserialize_json(
                 data["Snowflake"]
             )
         )
@@ -372,7 +372,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.trendmicro_connector_profile_properties
 
         out["trendmicro"] = (
-            capo_appflow.types.trendmicro_connector_profile_properties.deserialize_json(
+            capo_appflow.types.trendmicro_connector_profile_properties._deserialize_json(
                 data["Trendmicro"]
             )
         )
@@ -380,7 +380,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.veeva_connector_profile_properties
 
         out["veeva"] = (
-            capo_appflow.types.veeva_connector_profile_properties.deserialize_json(
+            capo_appflow.types.veeva_connector_profile_properties._deserialize_json(
                 data["Veeva"]
             )
         )
@@ -388,7 +388,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.zendesk_connector_profile_properties
 
         out["zendesk"] = (
-            capo_appflow.types.zendesk_connector_profile_properties.deserialize_json(
+            capo_appflow.types.zendesk_connector_profile_properties._deserialize_json(
                 data["Zendesk"]
             )
         )
@@ -396,7 +396,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.sapo_data_connector_profile_properties
 
         out["sapo_data"] = (
-            capo_appflow.types.sapo_data_connector_profile_properties.deserialize_json(
+            capo_appflow.types.sapo_data_connector_profile_properties._deserialize_json(
                 data["SAPOData"]
             )
         )
@@ -404,7 +404,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.custom_connector_profile_properties
 
         out["custom_connector"] = (
-            capo_appflow.types.custom_connector_profile_properties.deserialize_json(
+            capo_appflow.types.custom_connector_profile_properties._deserialize_json(
                 data["CustomConnector"]
             )
         )
@@ -412,7 +412,7 @@ def deserialize_json(data: dict) -> ConnectorProfileProperties:
         import capo_appflow.types.pardot_connector_profile_properties
 
         out["pardot"] = (
-            capo_appflow.types.pardot_connector_profile_properties.deserialize_json(
+            capo_appflow.types.pardot_connector_profile_properties._deserialize_json(
                 data["Pardot"]
             )
         )

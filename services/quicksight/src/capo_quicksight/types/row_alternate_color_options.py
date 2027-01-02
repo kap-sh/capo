@@ -23,19 +23,19 @@ class RowAlternateColorOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowAlternateColorOptions) -> dict:
+def _serialize_json(value: RowAlternateColorOptions) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_quicksight.types.widget_status
 
-        out["Status"] = capo_quicksight.types.widget_status.serialize_json(
+        out["Status"] = capo_quicksight.types.widget_status._serialize_json(
             value["status"]
         )
     if "row_alternate_colors" in value:
         import capo_quicksight.types.row_alternate_color_list
 
         out["RowAlternateColors"] = (
-            capo_quicksight.types.row_alternate_color_list.serialize_json(
+            capo_quicksight.types.row_alternate_color_list._serialize_json(
                 value["row_alternate_colors"]
             )
         )
@@ -43,26 +43,26 @@ def serialize_json(value: RowAlternateColorOptions) -> dict:
         import capo_quicksight.types.widget_status
 
         out["UsePrimaryBackgroundColor"] = (
-            capo_quicksight.types.widget_status.serialize_json(
+            capo_quicksight.types.widget_status._serialize_json(
                 value["use_primary_background_color"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RowAlternateColorOptions:
+def _deserialize_json(data: dict) -> RowAlternateColorOptions:
     out: RowAlternateColorOptions = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_quicksight.types.widget_status
 
-        out["status"] = capo_quicksight.types.widget_status.deserialize_json(
+        out["status"] = capo_quicksight.types.widget_status._deserialize_json(
             data["Status"]
         )
     if data.get("RowAlternateColors") is not None:
         import capo_quicksight.types.row_alternate_color_list
 
         out["row_alternate_colors"] = (
-            capo_quicksight.types.row_alternate_color_list.deserialize_json(
+            capo_quicksight.types.row_alternate_color_list._deserialize_json(
                 data["RowAlternateColors"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> RowAlternateColorOptions:
         import capo_quicksight.types.widget_status
 
         out["use_primary_background_color"] = (
-            capo_quicksight.types.widget_status.deserialize_json(
+            capo_quicksight.types.widget_status._deserialize_json(
                 data["UsePrimaryBackgroundColor"]
             )
         )

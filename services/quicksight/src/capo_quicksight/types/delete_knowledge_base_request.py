@@ -17,6 +17,6 @@ class DeleteKnowledgeBaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKnowledgeBaseRequest) -> dict:
+def _serialize_json(value: DeleteKnowledgeBaseRequest) -> dict:
     out: dict = {}
     return out

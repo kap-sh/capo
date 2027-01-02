@@ -29,7 +29,7 @@ class OidcOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> OidcOptions:
+def _deserialize_ec2_query(el: Element) -> OidcOptions:
     out: OidcOptions = {}  # type: ignore[typeddict-item]
     child_issuer = el.find("issuer")
     if child_issuer is not None:
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> OidcOptions:
     return out
 
 
-def redact_sensitive(value: OidcOptions) -> dict[str, Any]:
+def _redact_sensitive(value: OidcOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

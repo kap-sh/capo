@@ -21,13 +21,13 @@ class CreateTieringInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTieringInput) -> dict:
+def _serialize_json(value: CreateTieringInput) -> dict:
     out: dict = {}
     if "free_tier" in value:
         import capo_billingconductor.types.create_free_tier_config
 
         out["FreeTier"] = (
-            capo_billingconductor.types.create_free_tier_config.serialize_json(
+            capo_billingconductor.types.create_free_tier_config._serialize_json(
                 value["free_tier"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: CreateTieringInput) -> dict:
         import capo_billingconductor.types.custom_tiers_list
 
         out["CustomTiers"] = (
-            capo_billingconductor.types.custom_tiers_list.serialize_json(
+            capo_billingconductor.types.custom_tiers_list._serialize_json(
                 value["custom_tiers"]
             )
         )

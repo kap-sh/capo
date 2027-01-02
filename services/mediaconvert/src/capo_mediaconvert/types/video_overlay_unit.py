@@ -10,9 +10,9 @@ VideoOverlayUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoOverlayUnit) -> str:
+def _serialize_json(value: VideoOverlayUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VideoOverlayUnit:
+def _deserialize_json(data: str) -> VideoOverlayUnit:
     return cast(VideoOverlayUnit, data)

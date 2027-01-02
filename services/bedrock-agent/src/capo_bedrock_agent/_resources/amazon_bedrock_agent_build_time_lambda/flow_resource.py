@@ -114,18 +114,20 @@ class FlowResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_flow_request
 
-            return capo_bedrock_agent.types.create_flow_request.redact_sensitive(input_)
+            return capo_bedrock_agent.types.create_flow_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_bedrock_agent.types.create_flow_response.CreateFlowResponse",
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_flow_response
 
-            return capo_bedrock_agent.types.create_flow_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFlow", redact_input=_redact_input, redact_output=_redact_output
@@ -198,9 +200,9 @@ class FlowResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_flow_response
 
-            return capo_bedrock_agent.types.get_flow_response.redact_sensitive(output)
+            return capo_bedrock_agent.types.get_flow_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFlow", redact_output=_redact_output)
         )
         input_: capo_bedrock_agent.types.get_flow_request.GetFlowRequest = {
@@ -274,18 +276,20 @@ class FlowResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_flow_request
 
-            return capo_bedrock_agent.types.update_flow_request.redact_sensitive(input_)
+            return capo_bedrock_agent.types.update_flow_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_bedrock_agent.types.update_flow_response.UpdateFlowResponse",
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_flow_response
 
-            return capo_bedrock_agent.types.update_flow_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateFlow", redact_input=_redact_input, redact_output=_redact_output
@@ -348,7 +352,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFlow")
         )
         input_: capo_bedrock_agent.types.delete_flow_request.DeleteFlowRequest = {
@@ -400,7 +404,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFlows")
         )
         input_: capo_bedrock_agent.types.list_flows_request.ListFlowsRequest = {}
@@ -453,7 +457,7 @@ class FlowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PrepareFlow")
         )
         input_: capo_bedrock_agent.types.prepare_flow_request.PrepareFlowRequest = {
@@ -534,18 +538,20 @@ class AsyncFlowResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_flow_request
 
-            return capo_bedrock_agent.types.create_flow_request.redact_sensitive(input_)
+            return capo_bedrock_agent.types.create_flow_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_bedrock_agent.types.create_flow_response.CreateFlowResponse",
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_flow_response
 
-            return capo_bedrock_agent.types.create_flow_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFlow", redact_input=_redact_input, redact_output=_redact_output
@@ -619,9 +625,9 @@ class AsyncFlowResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_flow_response
 
-            return capo_bedrock_agent.types.get_flow_response.redact_sensitive(output)
+            return capo_bedrock_agent.types.get_flow_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFlow", redact_output=_redact_output)
         )
         input_: capo_bedrock_agent.types.get_flow_request.GetFlowRequest = {
@@ -696,18 +702,20 @@ class AsyncFlowResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_flow_request
 
-            return capo_bedrock_agent.types.update_flow_request.redact_sensitive(input_)
+            return capo_bedrock_agent.types.update_flow_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_bedrock_agent.types.update_flow_response.UpdateFlowResponse",
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_flow_response
 
-            return capo_bedrock_agent.types.update_flow_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_flow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateFlow", redact_input=_redact_input, redact_output=_redact_output
@@ -771,7 +779,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFlow")
         )
         input_: capo_bedrock_agent.types.delete_flow_request.DeleteFlowRequest = {
@@ -824,7 +832,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFlows")
         )
         input_: capo_bedrock_agent.types.list_flows_request.ListFlowsRequest = {}
@@ -878,7 +886,7 @@ class AsyncFlowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PrepareFlow")
         )
         input_: capo_bedrock_agent.types.prepare_flow_request.PrepareFlowRequest = {

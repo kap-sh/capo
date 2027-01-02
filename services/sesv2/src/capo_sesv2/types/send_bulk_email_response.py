@@ -16,13 +16,13 @@ class SendBulkEmailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendBulkEmailResponse:
+def _deserialize_json(data: dict) -> SendBulkEmailResponse:
     out: SendBulkEmailResponse = {}  # type: ignore[typeddict-item]
     if data.get("BulkEmailEntryResults") is not None:
         import capo_sesv2.types.bulk_email_entry_result_list
 
         out["bulk_email_entry_results"] = (
-            capo_sesv2.types.bulk_email_entry_result_list.deserialize_json(
+            capo_sesv2.types.bulk_email_entry_result_list._deserialize_json(
                 data["BulkEmailEntryResults"]
             )
         )

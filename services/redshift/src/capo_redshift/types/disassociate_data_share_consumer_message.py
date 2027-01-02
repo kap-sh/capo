@@ -23,7 +23,7 @@ class DisassociateDataShareConsumerMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DisassociateDataShareConsumerMessage,
     pairs: list[tuple[str, str]],
     prefix: str,

@@ -11,20 +11,20 @@ IndustrySegmentList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IndustrySegmentList) -> list:
+def _serialize_aws_json_1_0(value: IndustrySegmentList) -> list:
     import capo_partnercentral_account.types.industry_segment
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_account.types.industry_segment.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.industry_segment._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> IndustrySegmentList:
+def _deserialize_aws_json_1_0(data: list) -> IndustrySegmentList:
     import capo_partnercentral_account.types.industry_segment
 
     out: IndustrySegmentList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> IndustrySegmentList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_account.types.industry_segment.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.industry_segment._deserialize_aws_json_1_0(
                 item
             )
         )

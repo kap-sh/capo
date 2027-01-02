@@ -16,13 +16,13 @@ class GetControlOperationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetControlOperationOutput:
+def _deserialize_json(data: dict) -> GetControlOperationOutput:
     out: GetControlOperationOutput = {}  # type: ignore[typeddict-item]
     if data.get("controlOperation") is not None:
         import capo_controltower.types.control_operation
 
         out["control_operation"] = (
-            capo_controltower.types.control_operation.deserialize_json(
+            capo_controltower.types.control_operation._deserialize_json(
                 data["controlOperation"]
             )
         )

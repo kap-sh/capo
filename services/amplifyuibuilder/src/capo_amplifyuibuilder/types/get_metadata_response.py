@@ -14,12 +14,12 @@ class GetMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMetadataResponse:
+def _deserialize_json(data: dict) -> GetMetadataResponse:
     out: GetMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("features") is not None:
         import capo_amplifyuibuilder.types.features_map
 
-        out["features"] = capo_amplifyuibuilder.types.features_map.deserialize_json(
+        out["features"] = capo_amplifyuibuilder.types.features_map._deserialize_json(
             data["features"]
         )
     else:

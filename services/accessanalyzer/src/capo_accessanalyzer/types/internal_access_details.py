@@ -49,24 +49,26 @@ class InternalAccessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InternalAccessDetails:
+def _deserialize_json(data: dict) -> InternalAccessDetails:
     out: InternalAccessDetails = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_accessanalyzer.types.action_list
 
-        out["action"] = capo_accessanalyzer.types.action_list.deserialize_json(
+        out["action"] = capo_accessanalyzer.types.action_list._deserialize_json(
             data["action"]
         )
     if data.get("condition") is not None:
         import capo_accessanalyzer.types.condition_key_map
 
-        out["condition"] = capo_accessanalyzer.types.condition_key_map.deserialize_json(
-            data["condition"]
+        out["condition"] = (
+            capo_accessanalyzer.types.condition_key_map._deserialize_json(
+                data["condition"]
+            )
         )
     if data.get("principal") is not None:
         import capo_accessanalyzer.types.principal_map
 
-        out["principal"] = capo_accessanalyzer.types.principal_map.deserialize_json(
+        out["principal"] = capo_accessanalyzer.types.principal_map._deserialize_json(
             data["principal"]
         )
     if data.get("principalOwnerAccount") is not None:
@@ -78,8 +80,10 @@ def deserialize_json(data: dict) -> InternalAccessDetails:
     if data.get("sources") is not None:
         import capo_accessanalyzer.types.finding_source_list
 
-        out["sources"] = capo_accessanalyzer.types.finding_source_list.deserialize_json(
-            data["sources"]
+        out["sources"] = (
+            capo_accessanalyzer.types.finding_source_list._deserialize_json(
+                data["sources"]
+            )
         )
     if data.get("resourceControlPolicyRestriction") is not None:
         out["resource_control_policy_restriction"] = data[

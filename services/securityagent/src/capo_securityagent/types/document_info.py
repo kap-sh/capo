@@ -20,7 +20,7 @@ class DocumentInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentInfo) -> dict:
+def _serialize_json(value: DocumentInfo) -> dict:
     out: dict = {}
     if "s3_location" in value:
         out["s3Location"] = value["s3_location"]
@@ -30,14 +30,14 @@ def serialize_json(value: DocumentInfo) -> dict:
         import capo_securityagent.types.integrated_document
 
         out["integratedDocument"] = (
-            capo_securityagent.types.integrated_document.serialize_json(
+            capo_securityagent.types.integrated_document._serialize_json(
                 value["integrated_document"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentInfo:
+def _deserialize_json(data: dict) -> DocumentInfo:
     out: DocumentInfo = {}  # type: ignore[typeddict-item]
     if data.get("s3Location") is not None:
         out["s3_location"] = data["s3Location"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> DocumentInfo:
         import capo_securityagent.types.integrated_document
 
         out["integrated_document"] = (
-            capo_securityagent.types.integrated_document.deserialize_json(
+            capo_securityagent.types.integrated_document._deserialize_json(
                 data["integratedDocument"]
             )
         )

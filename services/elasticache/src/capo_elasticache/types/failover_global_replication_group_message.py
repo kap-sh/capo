@@ -18,7 +18,7 @@ class FailoverGlobalReplicationGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: FailoverGlobalReplicationGroupMessage,
     pairs: list[tuple[str, str]],
     prefix: str,

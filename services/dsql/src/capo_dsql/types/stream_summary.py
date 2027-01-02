@@ -26,7 +26,7 @@ class StreamSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamSummary:
+def _deserialize_json(data: dict) -> StreamSummary:
     out: StreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("clusterIdentifier") is not None:
         out["cluster_identifier"] = data["clusterIdentifier"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> StreamSummary:
     if data.get("creationTime") is not None:
         import capo_dsql.types.stream_creation_time
 
-        out["creation_time"] = capo_dsql.types.stream_creation_time.deserialize_json(
+        out["creation_time"] = capo_dsql.types.stream_creation_time._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> StreamSummary:
     if data.get("status") is not None:
         import capo_dsql.types.stream_status
 
-        out["status"] = capo_dsql.types.stream_status.deserialize_json(data["status"])
+        out["status"] = capo_dsql.types.stream_status._deserialize_json(data["status"])
     else:
         import typing
 

@@ -37,7 +37,7 @@ class SendRawEmailRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SendRawEmailRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -46,12 +46,12 @@ def serialize_query(
     if "destinations" in value:
         import capo_ses.types.address_list
 
-        capo_ses.types.address_list.serialize_query(
+        capo_ses.types.address_list._serialize_query(
             value["destinations"], pairs, f"{key_prefix}Destinations"
         )
     import capo_ses.types.raw_message
 
-    capo_ses.types.raw_message.serialize_query(
+    capo_ses.types.raw_message._serialize_query(
         value["raw_message"], pairs, f"{key_prefix}RawMessage"
     )
     if "from_arn" in value:
@@ -63,7 +63,7 @@ def serialize_query(
     if "tags" in value:
         import capo_ses.types.message_tag_list
 
-        capo_ses.types.message_tag_list.serialize_query(
+        capo_ses.types.message_tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "configuration_set_name" in value:

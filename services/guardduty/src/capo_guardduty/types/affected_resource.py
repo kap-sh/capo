@@ -21,15 +21,17 @@ class AffectedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AffectedResource:
+def _deserialize_json(data: dict) -> AffectedResource:
     out: AffectedResource = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
     if data.get("type") is not None:
         import capo_guardduty.types.investigation_resource_type
 
-        out["type"] = capo_guardduty.types.investigation_resource_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_guardduty.types.investigation_resource_type._deserialize_json(
+                data["type"]
+            )
         )
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

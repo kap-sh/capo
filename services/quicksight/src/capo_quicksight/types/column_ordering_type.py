@@ -10,9 +10,9 @@ ColumnOrderingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnOrderingType) -> str:
+def _serialize_json(value: ColumnOrderingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ColumnOrderingType:
+def _deserialize_json(data: str) -> ColumnOrderingType:
     return cast(ColumnOrderingType, data)

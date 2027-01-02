@@ -33,7 +33,7 @@ DestinationEndpointFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationEndpointFilter) -> dict:
+def _serialize_json(value: DestinationEndpointFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DestinationEndpointFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -42,7 +42,7 @@ def serialize_json(value: DestinationEndpointFilter) -> dict:
         import capo_mediaconnect.types.string_list
 
         return {
-            "regionNames": capo_mediaconnect.types.string_list.serialize_json(
+            "regionNames": capo_mediaconnect.types.string_list._serialize_json(
                 value["RegionNames"]
             )
         }
@@ -50,7 +50,7 @@ def serialize_json(value: DestinationEndpointFilter) -> dict:
         import capo_mediaconnect.types.destination_endpoint_type_list
 
         return {
-            "destinationTypes": capo_mediaconnect.types.destination_endpoint_type_list.serialize_json(
+            "destinationTypes": capo_mediaconnect.types.destination_endpoint_type_list._serialize_json(
                 value["DestinationTypes"]
             )
         }
@@ -58,7 +58,7 @@ def serialize_json(value: DestinationEndpointFilter) -> dict:
         import capo_mediaconnect.types.string_list
 
         return {
-            "nameContains": capo_mediaconnect.types.string_list.serialize_json(
+            "nameContains": capo_mediaconnect.types.string_list._serialize_json(
                 value["NameContains"]
             )
         }

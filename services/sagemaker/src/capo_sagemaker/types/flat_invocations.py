@@ -9,9 +9,9 @@ FlatInvocations: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlatInvocations) -> str:
+def _serialize_aws_json_1_1(value: FlatInvocations) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FlatInvocations:
+def _deserialize_aws_json_1_1(data: str) -> FlatInvocations:
     return cast(FlatInvocations, data)

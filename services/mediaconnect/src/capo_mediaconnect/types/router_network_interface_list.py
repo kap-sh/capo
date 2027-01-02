@@ -11,7 +11,7 @@ RouterNetworkInterfaceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouterNetworkInterfaceList:
+def _deserialize_json(data: list) -> RouterNetworkInterfaceList:
     import capo_mediaconnect.types.router_network_interface
 
     out: RouterNetworkInterfaceList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> RouterNetworkInterfaceList:
         if item is None:
             continue
         out.append(
-            capo_mediaconnect.types.router_network_interface.deserialize_json(item)
+            capo_mediaconnect.types.router_network_interface._deserialize_json(item)
         )
     return out

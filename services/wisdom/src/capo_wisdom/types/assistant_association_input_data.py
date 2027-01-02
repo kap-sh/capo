@@ -21,7 +21,7 @@ AssistantAssociationInputData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssistantAssociationInputData) -> dict:
+def _serialize_json(value: AssistantAssociationInputData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AssistantAssociationInputData: cannot serialize unknown variant {value['$unknown']['name']!r}"

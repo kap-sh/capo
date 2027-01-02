@@ -17,18 +17,18 @@ class CustomActionURLOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomActionURLOperation) -> dict:
+def _serialize_json(value: CustomActionURLOperation) -> dict:
     out: dict = {}
     out["URLTemplate"] = value["url_template"]
     import capo_quicksight.types.url_target_configuration
 
-    out["URLTarget"] = capo_quicksight.types.url_target_configuration.serialize_json(
+    out["URLTarget"] = capo_quicksight.types.url_target_configuration._serialize_json(
         value["url_target"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> CustomActionURLOperation:
+def _deserialize_json(data: dict) -> CustomActionURLOperation:
     out: CustomActionURLOperation = {}  # type: ignore[typeddict-item]
     if data.get("URLTemplate") is not None:
         out["url_template"] = data["URLTemplate"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> CustomActionURLOperation:
         import capo_quicksight.types.url_target_configuration
 
         out["url_target"] = (
-            capo_quicksight.types.url_target_configuration.deserialize_json(
+            capo_quicksight.types.url_target_configuration._deserialize_json(
                 data["URLTarget"]
             )
         )

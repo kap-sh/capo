@@ -30,7 +30,7 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Member:
+def _deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> Member:
     if data.get("InvitedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["invited_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["invited_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["InvitedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

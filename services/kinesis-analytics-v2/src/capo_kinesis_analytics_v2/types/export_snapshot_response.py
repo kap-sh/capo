@@ -19,7 +19,7 @@ class ExportSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportSnapshotResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ExportSnapshotResponse:
     out: ExportSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotOperationId") is not None:
         out["snapshot_operation_id"] = data["SnapshotOperationId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportSnapshotResponse:
         import capo_kinesis_analytics_v2.types.snapshot_operation_status
 
         out["snapshot_operation_status"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation_status.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_operation_status._deserialize_aws_json_1_1(
                 data["SnapshotOperationStatus"]
             )
         )

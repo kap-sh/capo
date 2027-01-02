@@ -43,7 +43,7 @@ class CreateWorkspaceImageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceImageResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceImageResult:
     out: CreateWorkspaceImageResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
         out["image_id"] = data["ImageId"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceImageResult:
         import capo_workspaces.types.operating_system
 
         out["operating_system"] = (
-            capo_workspaces.types.operating_system.deserialize_aws_json_1_1(
+            capo_workspaces.types.operating_system._deserialize_aws_json_1_1(
                 data["OperatingSystem"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceImageResult:
         import capo_workspaces.types.workspace_image_state
 
         out["state"] = (
-            capo_workspaces.types.workspace_image_state.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_image_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -71,14 +71,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceImageResult:
         import capo_workspaces.types.workspace_image_required_tenancy
 
         out["required_tenancy"] = (
-            capo_workspaces.types.workspace_image_required_tenancy.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_image_required_tenancy._deserialize_aws_json_1_1(
                 data["RequiredTenancy"]
             )
         )
     if data.get("Created") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["Created"]
         )
     if data.get("OwnerAccountId") is not None:
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkspaceImageResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateWorkspaceImageResult:
+def _deserialize_cbor(data: dict) -> CreateWorkspaceImageResult:
     out: CreateWorkspaceImageResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
         out["image_id"] = data["ImageId"]
@@ -99,28 +99,28 @@ def deserialize_cbor(data: dict) -> CreateWorkspaceImageResult:
         import capo_workspaces.types.operating_system
 
         out["operating_system"] = (
-            capo_workspaces.types.operating_system.deserialize_cbor(
+            capo_workspaces.types.operating_system._deserialize_cbor(
                 data["OperatingSystem"]
             )
         )
     if data.get("State") is not None:
         import capo_workspaces.types.workspace_image_state
 
-        out["state"] = capo_workspaces.types.workspace_image_state.deserialize_cbor(
+        out["state"] = capo_workspaces.types.workspace_image_state._deserialize_cbor(
             data["State"]
         )
     if data.get("RequiredTenancy") is not None:
         import capo_workspaces.types.workspace_image_required_tenancy
 
         out["required_tenancy"] = (
-            capo_workspaces.types.workspace_image_required_tenancy.deserialize_cbor(
+            capo_workspaces.types.workspace_image_required_tenancy._deserialize_cbor(
                 data["RequiredTenancy"]
             )
         )
     if data.get("Created") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["created"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["Created"]
         )
     if data.get("OwnerAccountId") is not None:

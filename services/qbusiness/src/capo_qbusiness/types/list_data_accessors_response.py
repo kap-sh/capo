@@ -17,12 +17,12 @@ class ListDataAccessorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataAccessorsResponse:
+def _deserialize_json(data: dict) -> ListDataAccessorsResponse:
     out: ListDataAccessorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataAccessors") is not None:
         import capo_qbusiness.types.data_accessors
 
-        out["data_accessors"] = capo_qbusiness.types.data_accessors.deserialize_json(
+        out["data_accessors"] = capo_qbusiness.types.data_accessors._deserialize_json(
             data["dataAccessors"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> ListDataAccessorsResponse:
     return out
 
 
-def redact_sensitive(value: ListDataAccessorsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDataAccessorsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_accessors" in value:
         import capo_qbusiness.types.data_accessors
 
-        out["data_accessors"] = capo_qbusiness.types.data_accessors.redact_sensitive(
+        out["data_accessors"] = capo_qbusiness.types.data_accessors._redact_sensitive(
             value["data_accessors"]
         )
     return out

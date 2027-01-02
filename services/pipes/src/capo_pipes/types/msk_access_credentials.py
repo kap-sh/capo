@@ -27,7 +27,7 @@ MSKAccessCredentials: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MSKAccessCredentials) -> dict:
+def _serialize_json(value: MSKAccessCredentials) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MSKAccessCredentials: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: MSKAccessCredentials) -> dict:
         raise SerializationError("MSKAccessCredentials: no variant present")
 
 
-def deserialize_json(data: dict) -> MSKAccessCredentials:
+def _deserialize_json(data: dict) -> MSKAccessCredentials:
     if data.get("SaslScram512Auth") is not None:
         return {"SaslScram512Auth": data["SaslScram512Auth"]}
     elif data.get("ClientCertificateTlsAuth") is not None:

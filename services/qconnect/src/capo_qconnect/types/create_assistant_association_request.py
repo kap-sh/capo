@@ -26,13 +26,13 @@ class CreateAssistantAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssistantAssociationRequest) -> dict:
+def _serialize_json(value: CreateAssistantAssociationRequest) -> dict:
     out: dict = {}
     out["associationType"] = value["association_type"]
     import capo_qconnect.types.assistant_association_input_data
 
     out["association"] = (
-        capo_qconnect.types.assistant_association_input_data.serialize_json(
+        capo_qconnect.types.assistant_association_input_data._serialize_json(
             value["association"]
         )
     )
@@ -41,5 +41,5 @@ def serialize_json(value: CreateAssistantAssociationRequest) -> dict:
     if "tags" in value:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qconnect.types.tags._serialize_json(value["tags"])
     return out

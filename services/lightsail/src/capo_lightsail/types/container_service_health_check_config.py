@@ -25,7 +25,7 @@ class ContainerServiceHealthCheckConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerServiceHealthCheckConfig) -> dict:
+def _serialize_aws_json_1_1(value: ContainerServiceHealthCheckConfig) -> dict:
     out: dict = {}
     if "healthy_threshold" in value:
         out["healthyThreshold"] = value["healthy_threshold"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ContainerServiceHealthCheckConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerServiceHealthCheckConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerServiceHealthCheckConfig:
     out: ContainerServiceHealthCheckConfig = {}  # type: ignore[typeddict-item]
     if data.get("healthyThreshold") is not None:
         out["healthy_threshold"] = data["healthyThreshold"]

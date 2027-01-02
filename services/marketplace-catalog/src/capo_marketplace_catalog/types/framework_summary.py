@@ -44,12 +44,12 @@ FrameworkSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FrameworkSummary:
+def _deserialize_json(data: dict) -> FrameworkSummary:
     if data.get("AMISecuritySummary") is not None:
         import capo_marketplace_catalog.types.ami_security_summary
 
         return {
-            "AMISecuritySummary": capo_marketplace_catalog.types.ami_security_summary.deserialize_json(
+            "AMISecuritySummary": capo_marketplace_catalog.types.ami_security_summary._deserialize_json(
                 data["AMISecuritySummary"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> FrameworkSummary:
         import capo_marketplace_catalog.types.container_security_summary
 
         return {
-            "ContainerSecuritySummary": capo_marketplace_catalog.types.container_security_summary.deserialize_json(
+            "ContainerSecuritySummary": capo_marketplace_catalog.types.container_security_summary._deserialize_json(
                 data["ContainerSecuritySummary"]
             )
         }
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> FrameworkSummary:
         import capo_marketplace_catalog.types.listing_quality_summary
 
         return {
-            "ListingQualitySummary": capo_marketplace_catalog.types.listing_quality_summary.deserialize_json(
+            "ListingQualitySummary": capo_marketplace_catalog.types.listing_quality_summary._deserialize_json(
                 data["ListingQualitySummary"]
             )
         }
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> FrameworkSummary:
         import capo_marketplace_catalog.types.listing_recommendations_summary
 
         return {
-            "ListingRecommendationsSummary": capo_marketplace_catalog.types.listing_recommendations_summary.deserialize_json(
+            "ListingRecommendationsSummary": capo_marketplace_catalog.types.listing_recommendations_summary._deserialize_json(
                 data["ListingRecommendationsSummary"]
             )
         }

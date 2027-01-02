@@ -16,7 +16,7 @@ class LoRaWANConnectionStatusEventNotificationConfigurations(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: LoRaWANConnectionStatusEventNotificationConfigurations,
 ) -> dict:
     out: dict = {}
@@ -24,14 +24,14 @@ def serialize_json(
         import capo_iot_wireless.types.event_notification_topic_status
 
         out["GatewayEuiEventTopic"] = (
-            capo_iot_wireless.types.event_notification_topic_status.serialize_json(
+            capo_iot_wireless.types.event_notification_topic_status._serialize_json(
                 value["gateway_eui_event_topic"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> LoRaWANConnectionStatusEventNotificationConfigurations:
     out: LoRaWANConnectionStatusEventNotificationConfigurations = {}  # type: ignore[typeddict-item]
@@ -39,7 +39,7 @@ def deserialize_json(
         import capo_iot_wireless.types.event_notification_topic_status
 
         out["gateway_eui_event_topic"] = (
-            capo_iot_wireless.types.event_notification_topic_status.deserialize_json(
+            capo_iot_wireless.types.event_notification_topic_status._deserialize_json(
                 data["GatewayEuiEventTopic"]
             )
         )

@@ -11,15 +11,15 @@ class EndEvent(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> EndEvent:
+def _deserialize_xml(el: Element) -> EndEvent:
     out: EndEvent = {}  # type: ignore[typeddict-item]
     return out
 
 
-def deserialize_event_xml(message: Message) -> EndEvent:
+def _deserialize_event_xml(message: Message) -> EndEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: EndEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_xml(fromstring(payload))
+        out = _deserialize_xml(fromstring(payload))
     return out

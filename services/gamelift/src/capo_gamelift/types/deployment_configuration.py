@@ -26,13 +26,13 @@ class DeploymentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
     out: dict = {}
     if "protection_strategy" in value:
         import capo_gamelift.types.deployment_protection_strategy
 
         out["ProtectionStrategy"] = (
-            capo_gamelift.types.deployment_protection_strategy.serialize_aws_json_1_1(
+            capo_gamelift.types.deployment_protection_strategy._serialize_aws_json_1_1(
                 value["protection_strategy"]
             )
         )
@@ -42,20 +42,20 @@ def serialize_aws_json_1_1(value: DeploymentConfiguration) -> dict:
         import capo_gamelift.types.deployment_impairment_strategy
 
         out["ImpairmentStrategy"] = (
-            capo_gamelift.types.deployment_impairment_strategy.serialize_aws_json_1_1(
+            capo_gamelift.types.deployment_impairment_strategy._serialize_aws_json_1_1(
                 value["impairment_strategy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
     out: DeploymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionStrategy") is not None:
         import capo_gamelift.types.deployment_protection_strategy
 
         out["protection_strategy"] = (
-            capo_gamelift.types.deployment_protection_strategy.deserialize_aws_json_1_1(
+            capo_gamelift.types.deployment_protection_strategy._deserialize_aws_json_1_1(
                 data["ProtectionStrategy"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
         import capo_gamelift.types.deployment_impairment_strategy
 
         out["impairment_strategy"] = (
-            capo_gamelift.types.deployment_impairment_strategy.deserialize_aws_json_1_1(
+            capo_gamelift.types.deployment_impairment_strategy._deserialize_aws_json_1_1(
                 data["ImpairmentStrategy"]
             )
         )
@@ -73,13 +73,13 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeploymentConfiguration) -> dict:
+def _serialize_cbor(value: DeploymentConfiguration) -> dict:
     out: dict = {}
     if "protection_strategy" in value:
         import capo_gamelift.types.deployment_protection_strategy
 
         out["ProtectionStrategy"] = (
-            capo_gamelift.types.deployment_protection_strategy.serialize_cbor(
+            capo_gamelift.types.deployment_protection_strategy._serialize_cbor(
                 value["protection_strategy"]
             )
         )
@@ -89,20 +89,20 @@ def serialize_cbor(value: DeploymentConfiguration) -> dict:
         import capo_gamelift.types.deployment_impairment_strategy
 
         out["ImpairmentStrategy"] = (
-            capo_gamelift.types.deployment_impairment_strategy.serialize_cbor(
+            capo_gamelift.types.deployment_impairment_strategy._serialize_cbor(
                 value["impairment_strategy"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> DeploymentConfiguration:
+def _deserialize_cbor(data: dict) -> DeploymentConfiguration:
     out: DeploymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ProtectionStrategy") is not None:
         import capo_gamelift.types.deployment_protection_strategy
 
         out["protection_strategy"] = (
-            capo_gamelift.types.deployment_protection_strategy.deserialize_cbor(
+            capo_gamelift.types.deployment_protection_strategy._deserialize_cbor(
                 data["ProtectionStrategy"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_cbor(data: dict) -> DeploymentConfiguration:
         import capo_gamelift.types.deployment_impairment_strategy
 
         out["impairment_strategy"] = (
-            capo_gamelift.types.deployment_impairment_strategy.deserialize_cbor(
+            capo_gamelift.types.deployment_impairment_strategy._deserialize_cbor(
                 data["ImpairmentStrategy"]
             )
         )

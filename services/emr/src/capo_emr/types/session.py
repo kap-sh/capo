@@ -67,7 +67,7 @@ class Session(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Session:
+def _deserialize_aws_json_1_1(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
     if data.get("State") is not None:
         import capo_emr.types.session_state
 
-        out["state"] = capo_emr.types.session_state.deserialize_aws_json_1_1(
+        out["state"] = capo_emr.types.session_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StateChangeReason") is not None:
@@ -94,36 +94,36 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
     if data.get("CreatedAt") is not None:
         import capo_emr.types.date
 
-        out["created_at"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_emr.types.date
 
-        out["updated_at"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("StartedAt") is not None:
         import capo_emr.types.date
 
-        out["started_at"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["started_at"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["StartedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_emr.types.date
 
-        out["ended_at"] = capo_emr.types.date.deserialize_aws_json_1_1(data["EndedAt"])
+        out["ended_at"] = capo_emr.types.date._deserialize_aws_json_1_1(data["EndedAt"])
     if data.get("IdleSince") is not None:
         import capo_emr.types.date
 
-        out["idle_since"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["idle_since"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["IdleSince"]
         )
     if data.get("EngineConfigurations") is not None:
         import capo_emr.types.configuration_list
 
         out["engine_configurations"] = (
-            capo_emr.types.configuration_list.deserialize_aws_json_1_1(
+            capo_emr.types.configuration_list._deserialize_aws_json_1_1(
                 data["EngineConfigurations"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
         import capo_emr.types.session_monitoring_configuration
 
         out["monitoring_configuration"] = (
-            capo_emr.types.session_monitoring_configuration.deserialize_aws_json_1_1(
+            capo_emr.types.session_monitoring_configuration._deserialize_aws_json_1_1(
                 data["MonitoringConfiguration"]
             )
         )
@@ -142,5 +142,5 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
     if data.get("Tags") is not None:
         import capo_emr.types.tag_list
 
-        out["tags"] = capo_emr.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_emr.types.tag_list._deserialize_aws_json_1_1(data["Tags"])
     return out

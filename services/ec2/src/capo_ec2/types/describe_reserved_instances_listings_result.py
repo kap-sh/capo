@@ -18,14 +18,14 @@ class DescribeReservedInstancesListingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeReservedInstancesListingsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeReservedInstancesListingsResult:
     out: DescribeReservedInstancesListingsResult = {}  # type: ignore[typeddict-item]
     child_reserved_instances_listings = el.find("reservedInstancesListingsSet")
     if child_reserved_instances_listings is not None:
         import capo_ec2.types.reserved_instances_listing_list
 
         out["reserved_instances_listings"] = (
-            capo_ec2.types.reserved_instances_listing_list.deserialize_ec2_query(
+            capo_ec2.types.reserved_instances_listing_list._deserialize_ec2_query(
                 child_reserved_instances_listings
             )
         )

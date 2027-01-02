@@ -26,13 +26,13 @@ class PrivacyConfigurationPolicies(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivacyConfigurationPolicies) -> dict:
+def _serialize_json(value: PrivacyConfigurationPolicies) -> dict:
     out: dict = {}
     if "trained_models" in value:
         import capo_cleanroomsml.types.trained_models_configuration_policy
 
         out["trainedModels"] = (
-            capo_cleanroomsml.types.trained_models_configuration_policy.serialize_json(
+            capo_cleanroomsml.types.trained_models_configuration_policy._serialize_json(
                 value["trained_models"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: PrivacyConfigurationPolicies) -> dict:
         import capo_cleanroomsml.types.trained_model_exports_configuration_policy
 
         out["trainedModelExports"] = (
-            capo_cleanroomsml.types.trained_model_exports_configuration_policy.serialize_json(
+            capo_cleanroomsml.types.trained_model_exports_configuration_policy._serialize_json(
                 value["trained_model_exports"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: PrivacyConfigurationPolicies) -> dict:
         import capo_cleanroomsml.types.trained_model_inference_jobs_configuration_policy
 
         out["trainedModelInferenceJobs"] = (
-            capo_cleanroomsml.types.trained_model_inference_jobs_configuration_policy.serialize_json(
+            capo_cleanroomsml.types.trained_model_inference_jobs_configuration_policy._serialize_json(
                 value["trained_model_inference_jobs"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PrivacyConfigurationPolicies:
+def _deserialize_json(data: dict) -> PrivacyConfigurationPolicies:
     out: PrivacyConfigurationPolicies = {}  # type: ignore[typeddict-item]
     if data.get("trainedModels") is not None:
         import capo_cleanroomsml.types.trained_models_configuration_policy
 
         out["trained_models"] = (
-            capo_cleanroomsml.types.trained_models_configuration_policy.deserialize_json(
+            capo_cleanroomsml.types.trained_models_configuration_policy._deserialize_json(
                 data["trainedModels"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> PrivacyConfigurationPolicies:
         import capo_cleanroomsml.types.trained_model_exports_configuration_policy
 
         out["trained_model_exports"] = (
-            capo_cleanroomsml.types.trained_model_exports_configuration_policy.deserialize_json(
+            capo_cleanroomsml.types.trained_model_exports_configuration_policy._deserialize_json(
                 data["trainedModelExports"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> PrivacyConfigurationPolicies:
         import capo_cleanroomsml.types.trained_model_inference_jobs_configuration_policy
 
         out["trained_model_inference_jobs"] = (
-            capo_cleanroomsml.types.trained_model_inference_jobs_configuration_policy.deserialize_json(
+            capo_cleanroomsml.types.trained_model_inference_jobs_configuration_policy._deserialize_json(
                 data["trainedModelInferenceJobs"]
             )
         )

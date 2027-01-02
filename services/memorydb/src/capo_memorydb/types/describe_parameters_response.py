@@ -17,7 +17,7 @@ class DescribeParametersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeParametersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeParametersResponse:
     out: DescribeParametersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeParametersResponse:
         import capo_memorydb.types.parameters_list
 
         out["parameters"] = (
-            capo_memorydb.types.parameters_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.parameters_list._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeParametersResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeParametersResponse:
+def _deserialize_cbor(data: dict) -> DescribeParametersResponse:
     out: DescribeParametersResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Parameters") is not None:
         import capo_memorydb.types.parameters_list
 
-        out["parameters"] = capo_memorydb.types.parameters_list.deserialize_cbor(
+        out["parameters"] = capo_memorydb.types.parameters_list._deserialize_cbor(
             data["Parameters"]
         )
     return out

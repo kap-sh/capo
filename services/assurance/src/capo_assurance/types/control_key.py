@@ -20,7 +20,7 @@ class ControlKey(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ControlKey) -> dict:
+def _serialize_cbor(value: ControlKey) -> dict:
     out: dict = {}
     out["framework"] = value["framework"]
     out["frameworkVersion"] = value["framework_version"]
@@ -28,7 +28,7 @@ def serialize_cbor(value: ControlKey) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ControlKey:
+def _deserialize_cbor(data: dict) -> ControlKey:
     out: ControlKey = {}  # type: ignore[typeddict-item]
     if data.get("framework") is not None:
         out["framework"] = data["framework"]

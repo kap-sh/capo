@@ -17,14 +17,14 @@ class DataTransformationS3Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataTransformationS3Configuration) -> dict:
+def _serialize_aws_json_1_0(value: DataTransformationS3Configuration) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     out["KmsKeyId"] = value["kms_key_id"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DataTransformationS3Configuration:
+def _deserialize_aws_json_1_0(data: dict) -> DataTransformationS3Configuration:
     out: DataTransformationS3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]

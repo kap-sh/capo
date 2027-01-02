@@ -35,7 +35,7 @@ class AthenaDatasetDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AthenaDatasetDefinition) -> dict:
+def _serialize_aws_json_1_1(value: AthenaDatasetDefinition) -> dict:
     out: dict = {}
     if "catalog" in value:
         out["Catalog"] = value["catalog"]
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: AthenaDatasetDefinition) -> dict:
         import capo_sagemaker.types.athena_result_format
 
         out["OutputFormat"] = (
-            capo_sagemaker.types.athena_result_format.serialize_aws_json_1_1(
+            capo_sagemaker.types.athena_result_format._serialize_aws_json_1_1(
                 value["output_format"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_aws_json_1_1(value: AthenaDatasetDefinition) -> dict:
         import capo_sagemaker.types.athena_result_compression_type
 
         out["OutputCompression"] = (
-            capo_sagemaker.types.athena_result_compression_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.athena_result_compression_type._serialize_aws_json_1_1(
                 value["output_compression"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AthenaDatasetDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> AthenaDatasetDefinition:
     out: AthenaDatasetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> AthenaDatasetDefinition:
         import capo_sagemaker.types.athena_result_format
 
         out["output_format"] = (
-            capo_sagemaker.types.athena_result_format.deserialize_aws_json_1_1(
+            capo_sagemaker.types.athena_result_format._deserialize_aws_json_1_1(
                 data["OutputFormat"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> AthenaDatasetDefinition:
         import capo_sagemaker.types.athena_result_compression_type
 
         out["output_compression"] = (
-            capo_sagemaker.types.athena_result_compression_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.athena_result_compression_type._deserialize_aws_json_1_1(
                 data["OutputCompression"]
             )
         )

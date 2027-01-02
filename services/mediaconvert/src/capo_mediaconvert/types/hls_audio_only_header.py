@@ -10,9 +10,9 @@ HlsAudioOnlyHeader: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsAudioOnlyHeader) -> str:
+def _serialize_json(value: HlsAudioOnlyHeader) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsAudioOnlyHeader:
+def _deserialize_json(data: str) -> HlsAudioOnlyHeader:
     return cast(HlsAudioOnlyHeader, data)

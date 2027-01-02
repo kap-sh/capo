@@ -11,12 +11,12 @@ LandingZoneOperationTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LandingZoneOperationTypes) -> list:
+def _serialize_json(value: LandingZoneOperationTypes) -> list:
     import capo_controltower.types.landing_zone_operation_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_controltower.types.landing_zone_operation_type.serialize_json(item)
+            capo_controltower.types.landing_zone_operation_type._serialize_json(item)
         )
     return out

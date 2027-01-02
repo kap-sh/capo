@@ -18,7 +18,7 @@ class CreateAssertionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssertionRequest) -> dict:
+def _serialize_json(value: CreateAssertionRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     out["text"] = value["text"]

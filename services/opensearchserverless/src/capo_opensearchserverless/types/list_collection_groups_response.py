@@ -18,13 +18,13 @@ class ListCollectionGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListCollectionGroupsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListCollectionGroupsResponse:
     out: ListCollectionGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("collectionGroupSummaries") is not None:
         import capo_opensearchserverless.types.collection_group_summaries
 
         out["collection_group_summaries"] = (
-            capo_opensearchserverless.types.collection_group_summaries.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_group_summaries._deserialize_aws_json_1_0(
                 data["collectionGroupSummaries"]
             )
         )

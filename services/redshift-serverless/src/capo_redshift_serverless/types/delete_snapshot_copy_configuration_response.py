@@ -16,13 +16,13 @@ class DeleteSnapshotCopyConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteSnapshotCopyConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteSnapshotCopyConfigurationResponse:
     out: DeleteSnapshotCopyConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("snapshotCopyConfiguration") is not None:
         import capo_redshift_serverless.types.snapshot_copy_configuration
 
         out["snapshot_copy_configuration"] = (
-            capo_redshift_serverless.types.snapshot_copy_configuration.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.snapshot_copy_configuration._deserialize_aws_json_1_1(
                 data["snapshotCopyConfiguration"]
             )
         )

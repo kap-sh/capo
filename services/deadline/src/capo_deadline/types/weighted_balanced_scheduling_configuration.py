@@ -38,7 +38,7 @@ class WeightedBalancedSchedulingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WeightedBalancedSchedulingConfiguration) -> dict:
+def _serialize_json(value: WeightedBalancedSchedulingConfiguration) -> dict:
     out: dict = {}
     out["priorityWeight"] = (
         "NaN"
@@ -83,7 +83,7 @@ def serialize_json(value: WeightedBalancedSchedulingConfiguration) -> dict:
         import capo_deadline.types.scheduling_max_priority_override
 
         out["maxPriorityOverride"] = (
-            capo_deadline.types.scheduling_max_priority_override.serialize_json(
+            capo_deadline.types.scheduling_max_priority_override._serialize_json(
                 value["max_priority_override"]
             )
         )
@@ -91,14 +91,14 @@ def serialize_json(value: WeightedBalancedSchedulingConfiguration) -> dict:
         import capo_deadline.types.scheduling_min_priority_override
 
         out["minPriorityOverride"] = (
-            capo_deadline.types.scheduling_min_priority_override.serialize_json(
+            capo_deadline.types.scheduling_min_priority_override._serialize_json(
                 value["min_priority_override"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WeightedBalancedSchedulingConfiguration:
+def _deserialize_json(data: dict) -> WeightedBalancedSchedulingConfiguration:
     out: WeightedBalancedSchedulingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("priorityWeight") is not None:
         out["priority_weight"] = float(data["priorityWeight"])
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> WeightedBalancedSchedulingConfiguration:
         import capo_deadline.types.scheduling_max_priority_override
 
         out["max_priority_override"] = (
-            capo_deadline.types.scheduling_max_priority_override.deserialize_json(
+            capo_deadline.types.scheduling_max_priority_override._deserialize_json(
                 data["maxPriorityOverride"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> WeightedBalancedSchedulingConfiguration:
         import capo_deadline.types.scheduling_min_priority_override
 
         out["min_priority_override"] = (
-            capo_deadline.types.scheduling_min_priority_override.deserialize_json(
+            capo_deadline.types.scheduling_min_priority_override._deserialize_json(
                 data["minPriorityOverride"]
             )
         )

@@ -38,7 +38,7 @@ class Comment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Comment:
+def _deserialize_json(data: dict) -> Comment:
     out: Comment = {}  # type: ignore[typeddict-item]
     if data.get("CommentId") is not None:
         out["comment_id"] = data["CommentId"]
@@ -53,26 +53,26 @@ def deserialize_json(data: dict) -> Comment:
     if data.get("Contributor") is not None:
         import capo_workdocs.types.user
 
-        out["contributor"] = capo_workdocs.types.user.deserialize_json(
+        out["contributor"] = capo_workdocs.types.user._deserialize_json(
             data["Contributor"]
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_workdocs.types.timestamp_type
 
-        out["created_timestamp"] = capo_workdocs.types.timestamp_type.deserialize_json(
+        out["created_timestamp"] = capo_workdocs.types.timestamp_type._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("Status") is not None:
         import capo_workdocs.types.comment_status_type
 
-        out["status"] = capo_workdocs.types.comment_status_type.deserialize_json(
+        out["status"] = capo_workdocs.types.comment_status_type._deserialize_json(
             data["Status"]
         )
     if data.get("Visibility") is not None:
         import capo_workdocs.types.comment_visibility_type
 
         out["visibility"] = (
-            capo_workdocs.types.comment_visibility_type.deserialize_json(
+            capo_workdocs.types.comment_visibility_type._deserialize_json(
                 data["Visibility"]
             )
         )
@@ -81,14 +81,14 @@ def deserialize_json(data: dict) -> Comment:
     return out
 
 
-def redact_sensitive(value: Comment) -> dict[str, Any]:
+def _redact_sensitive(value: Comment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"
     if "contributor" in value:
         import capo_workdocs.types.user
 
-        out["contributor"] = capo_workdocs.types.user.redact_sensitive(
+        out["contributor"] = capo_workdocs.types.user._redact_sensitive(
             value["contributor"]
         )
     return out

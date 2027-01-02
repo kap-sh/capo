@@ -24,7 +24,7 @@ class UpdateReputationEntityPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReputationEntityPolicyRequest) -> dict:
+def _serialize_json(value: UpdateReputationEntityPolicyRequest) -> dict:
     out: dict = {}
     out["ReputationEntityPolicy"] = value["reputation_entity_policy"]
     return out

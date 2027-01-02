@@ -19,13 +19,13 @@ class DescribeClientAuthenticationSettingsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeClientAuthenticationSettingsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeClientAuthenticationSettingsResult:
     out: DescribeClientAuthenticationSettingsResult = {}  # type: ignore[typeddict-item]
     if data.get("ClientAuthenticationSettingsInfo") is not None:
         import capo_directory_service.types.client_authentication_settings_info
 
         out["client_authentication_settings_info"] = (
-            capo_directory_service.types.client_authentication_settings_info.deserialize_aws_json_1_1(
+            capo_directory_service.types.client_authentication_settings_info._deserialize_aws_json_1_1(
                 data["ClientAuthenticationSettingsInfo"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClientAuthenticationSettings
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeClientAuthenticationSettingsResult:
+def _deserialize_cbor(data: dict) -> DescribeClientAuthenticationSettingsResult:
     out: DescribeClientAuthenticationSettingsResult = {}  # type: ignore[typeddict-item]
     if data.get("ClientAuthenticationSettingsInfo") is not None:
         import capo_directory_service.types.client_authentication_settings_info
 
         out["client_authentication_settings_info"] = (
-            capo_directory_service.types.client_authentication_settings_info.deserialize_cbor(
+            capo_directory_service.types.client_authentication_settings_info._deserialize_cbor(
                 data["ClientAuthenticationSettingsInfo"]
             )
         )

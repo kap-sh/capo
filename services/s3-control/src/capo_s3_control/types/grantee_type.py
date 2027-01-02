@@ -13,17 +13,17 @@ GranteeType: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: GranteeType) -> str:
+def _to_xml_text(value: GranteeType) -> str:
     return value
 
 
-def from_xml_text(text: str) -> GranteeType:
+def _from_xml_text(text: str) -> GranteeType:
     return cast(GranteeType, text)
 
 
-def serialize_xml(value: GranteeType, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: GranteeType, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> GranteeType:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> GranteeType:
+    return _from_xml_text(el.text or "")

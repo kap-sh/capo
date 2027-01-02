@@ -21,13 +21,13 @@ class CreateFleetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateFleetOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateFleetOutput:
     out: CreateFleetOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetAttributes") is not None:
         import capo_gamelift.types.fleet_attributes
 
         out["fleet_attributes"] = (
-            capo_gamelift.types.fleet_attributes.deserialize_aws_json_1_1(
+            capo_gamelift.types.fleet_attributes._deserialize_aws_json_1_1(
                 data["FleetAttributes"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateFleetOutput:
         import capo_gamelift.types.location_state_list
 
         out["location_states"] = (
-            capo_gamelift.types.location_state_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.location_state_list._deserialize_aws_json_1_1(
                 data["LocationStates"]
             )
         )
@@ -43,19 +43,21 @@ def deserialize_aws_json_1_1(data: dict) -> CreateFleetOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateFleetOutput:
+def _deserialize_cbor(data: dict) -> CreateFleetOutput:
     out: CreateFleetOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetAttributes") is not None:
         import capo_gamelift.types.fleet_attributes
 
-        out["fleet_attributes"] = capo_gamelift.types.fleet_attributes.deserialize_cbor(
-            data["FleetAttributes"]
+        out["fleet_attributes"] = (
+            capo_gamelift.types.fleet_attributes._deserialize_cbor(
+                data["FleetAttributes"]
+            )
         )
     if data.get("LocationStates") is not None:
         import capo_gamelift.types.location_state_list
 
         out["location_states"] = (
-            capo_gamelift.types.location_state_list.deserialize_cbor(
+            capo_gamelift.types.location_state_list._deserialize_cbor(
                 data["LocationStates"]
             )
         )

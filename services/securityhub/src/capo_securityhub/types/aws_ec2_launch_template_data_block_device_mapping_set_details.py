@@ -23,7 +23,9 @@ class AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails) -> dict:
+def _serialize_json(
+    value: AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails,
+) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["DeviceName"] = value["device_name"]
@@ -31,7 +33,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails) 
         import capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_ebs_details
 
         out["Ebs"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_ebs_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_ebs_details._serialize_json(
                 value["ebs"]
             )
         )
@@ -42,7 +44,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails) 
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails:
     out: AwsEc2LaunchTemplateDataBlockDeviceMappingSetDetails = {}  # type: ignore[typeddict-item]
@@ -52,7 +54,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_ebs_details
 
         out["ebs"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_ebs_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_block_device_mapping_set_ebs_details._deserialize_json(
                 data["Ebs"]
             )
         )

@@ -24,11 +24,11 @@ class UpdateVirtualNodeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVirtualNodeInput) -> dict:
+def _serialize_json(value: UpdateVirtualNodeInput) -> dict:
     out: dict = {}
     import capo_app_mesh.types.virtual_node_spec
 
-    out["spec"] = capo_app_mesh.types.virtual_node_spec.serialize_json(value["spec"])
+    out["spec"] = capo_app_mesh.types.virtual_node_spec._serialize_json(value["spec"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

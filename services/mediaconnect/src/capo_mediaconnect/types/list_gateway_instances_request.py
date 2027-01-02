@@ -18,6 +18,6 @@ class ListGatewayInstancesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGatewayInstancesRequest) -> dict:
+def _serialize_json(value: ListGatewayInstancesRequest) -> dict:
     out: dict = {}
     return out

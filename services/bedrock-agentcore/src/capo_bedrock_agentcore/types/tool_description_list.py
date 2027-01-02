@@ -11,18 +11,18 @@ ToolDescriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolDescriptionList) -> list:
+def _serialize_json(value: ToolDescriptionList) -> list:
     import capo_bedrock_agentcore.types.tool_description_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore.types.tool_description_input.serialize_json(item)
+            capo_bedrock_agentcore.types.tool_description_input._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ToolDescriptionList:
+def _deserialize_json(data: list) -> ToolDescriptionList:
     import capo_bedrock_agentcore.types.tool_description_input
 
     out: ToolDescriptionList = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> ToolDescriptionList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.tool_description_input.deserialize_json(item)
+            capo_bedrock_agentcore.types.tool_description_input._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: ToolDescriptionList) -> list[Any]:
+def _redact_sensitive(value: ToolDescriptionList) -> list[Any]:
     import capo_bedrock_agentcore.types.tool_description_input
 
     return [
-        capo_bedrock_agentcore.types.tool_description_input.redact_sensitive(item)
+        capo_bedrock_agentcore.types.tool_description_input._redact_sensitive(item)
         for item in value
     ]

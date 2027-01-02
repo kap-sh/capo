@@ -97,9 +97,11 @@ class SourceNetworkResource:
         ) -> dict[str, Any]:
             import capo_drs.types.create_source_network_request
 
-            return capo_drs.types.create_source_network_request.redact_sensitive(input_)
+            return capo_drs.types.create_source_network_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateSourceNetwork", redact_input=_redact_input),
         )
@@ -153,7 +155,7 @@ class SourceNetworkResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSourceNetwork")
         )
         input_: capo_drs.types.delete_source_network_request.DeleteSourceNetworkRequest = {
@@ -214,11 +216,11 @@ class SourceNetworkResource:
         ) -> dict[str, Any]:
             import capo_drs.types.describe_source_networks_response
 
-            return capo_drs.types.describe_source_networks_response.redact_sensitive(
+            return capo_drs.types.describe_source_networks_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeSourceNetworks", redact_output=_redact_output),
         )
@@ -282,7 +284,7 @@ class SourceNetworkResource:
             import capo_drs.types.associate_source_network_stack_request
 
             return (
-                capo_drs.types.associate_source_network_stack_request.redact_sensitive(
+                capo_drs.types.associate_source_network_stack_request._redact_sensitive(
                     input_
                 )
             )
@@ -292,13 +294,11 @@ class SourceNetworkResource:
         ) -> dict[str, Any]:
             import capo_drs.types.associate_source_network_stack_response
 
-            return (
-                capo_drs.types.associate_source_network_stack_response.redact_sensitive(
-                    output
-                )
+            return capo_drs.types.associate_source_network_stack_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateSourceNetworkStack",
@@ -354,7 +354,7 @@ class SourceNetworkResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportSourceNetworkCfnTemplate")
         )
         input_: capo_drs.types.export_source_network_cfn_template_request.ExportSourceNetworkCfnTemplateRequest = {
@@ -408,11 +408,11 @@ class SourceNetworkResource:
         ) -> dict[str, Any]:
             import capo_drs.types.start_source_network_replication_response
 
-            return capo_drs.types.start_source_network_replication_response.redact_sensitive(
+            return capo_drs.types.start_source_network_replication_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartSourceNetworkReplication", redact_output=_redact_output
@@ -470,11 +470,11 @@ class SourceNetworkResource:
         ) -> dict[str, Any]:
             import capo_drs.types.stop_source_network_replication_response
 
-            return capo_drs.types.stop_source_network_replication_response.redact_sensitive(
+            return capo_drs.types.stop_source_network_replication_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StopSourceNetworkReplication", redact_output=_redact_output
@@ -537,7 +537,7 @@ class SourceNetworkResource:
             import capo_drs.types.start_source_network_recovery_request
 
             return (
-                capo_drs.types.start_source_network_recovery_request.redact_sensitive(
+                capo_drs.types.start_source_network_recovery_request._redact_sensitive(
                     input_
                 )
             )
@@ -548,12 +548,12 @@ class SourceNetworkResource:
             import capo_drs.types.start_source_network_recovery_response
 
             return (
-                capo_drs.types.start_source_network_recovery_response.redact_sensitive(
+                capo_drs.types.start_source_network_recovery_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartSourceNetworkRecovery",
@@ -630,9 +630,11 @@ class AsyncSourceNetworkResource:
         ) -> dict[str, Any]:
             import capo_drs.types.create_source_network_request
 
-            return capo_drs.types.create_source_network_request.redact_sensitive(input_)
+            return capo_drs.types.create_source_network_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateSourceNetwork", redact_input=_redact_input),
         )
@@ -687,7 +689,7 @@ class AsyncSourceNetworkResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSourceNetwork")
         )
         input_: capo_drs.types.delete_source_network_request.DeleteSourceNetworkRequest = {
@@ -749,11 +751,11 @@ class AsyncSourceNetworkResource:
         ) -> dict[str, Any]:
             import capo_drs.types.describe_source_networks_response
 
-            return capo_drs.types.describe_source_networks_response.redact_sensitive(
+            return capo_drs.types.describe_source_networks_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeSourceNetworks", redact_output=_redact_output),
         )
@@ -818,7 +820,7 @@ class AsyncSourceNetworkResource:
             import capo_drs.types.associate_source_network_stack_request
 
             return (
-                capo_drs.types.associate_source_network_stack_request.redact_sensitive(
+                capo_drs.types.associate_source_network_stack_request._redact_sensitive(
                     input_
                 )
             )
@@ -828,13 +830,11 @@ class AsyncSourceNetworkResource:
         ) -> dict[str, Any]:
             import capo_drs.types.associate_source_network_stack_response
 
-            return (
-                capo_drs.types.associate_source_network_stack_response.redact_sensitive(
-                    output
-                )
+            return capo_drs.types.associate_source_network_stack_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateSourceNetworkStack",
@@ -891,7 +891,7 @@ class AsyncSourceNetworkResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ExportSourceNetworkCfnTemplate")
         )
         input_: capo_drs.types.export_source_network_cfn_template_request.ExportSourceNetworkCfnTemplateRequest = {
@@ -946,11 +946,11 @@ class AsyncSourceNetworkResource:
         ) -> dict[str, Any]:
             import capo_drs.types.start_source_network_replication_response
 
-            return capo_drs.types.start_source_network_replication_response.redact_sensitive(
+            return capo_drs.types.start_source_network_replication_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartSourceNetworkReplication", redact_output=_redact_output
@@ -1009,11 +1009,11 @@ class AsyncSourceNetworkResource:
         ) -> dict[str, Any]:
             import capo_drs.types.stop_source_network_replication_response
 
-            return capo_drs.types.stop_source_network_replication_response.redact_sensitive(
+            return capo_drs.types.stop_source_network_replication_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StopSourceNetworkReplication", redact_output=_redact_output
@@ -1077,7 +1077,7 @@ class AsyncSourceNetworkResource:
             import capo_drs.types.start_source_network_recovery_request
 
             return (
-                capo_drs.types.start_source_network_recovery_request.redact_sensitive(
+                capo_drs.types.start_source_network_recovery_request._redact_sensitive(
                     input_
                 )
             )
@@ -1088,12 +1088,12 @@ class AsyncSourceNetworkResource:
             import capo_drs.types.start_source_network_recovery_response
 
             return (
-                capo_drs.types.start_source_network_recovery_response.redact_sensitive(
+                capo_drs.types.start_source_network_recovery_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "StartSourceNetworkRecovery",

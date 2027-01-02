@@ -163,7 +163,7 @@ class TaxSettingsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[TaxSettingsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -237,11 +237,11 @@ class TaxSettingsClient:
         ) -> dict[str, Any]:
             import capo_taxsettings.types.batch_delete_tax_registration_response
 
-            return capo_taxsettings.types.batch_delete_tax_registration_response.redact_sensitive(
+            return capo_taxsettings.types.batch_delete_tax_registration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchDeleteTaxRegistration", redact_output=_redact_output
@@ -291,7 +291,7 @@ class TaxSettingsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetTaxExemptions")
         )
         input_: capo_taxsettings.types.batch_get_tax_exemptions_request.BatchGetTaxExemptionsRequest = {
@@ -345,7 +345,7 @@ class TaxSettingsClient:
         ) -> dict[str, Any]:
             import capo_taxsettings.types.batch_put_tax_registration_request
 
-            return capo_taxsettings.types.batch_put_tax_registration_request.redact_sensitive(
+            return capo_taxsettings.types.batch_put_tax_registration_request._redact_sensitive(
                 input_
             )
 
@@ -354,11 +354,11 @@ class TaxSettingsClient:
         ) -> dict[str, Any]:
             import capo_taxsettings.types.batch_put_tax_registration_response
 
-            return capo_taxsettings.types.batch_put_tax_registration_response.redact_sensitive(
+            return capo_taxsettings.types.batch_put_tax_registration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchPutTaxRegistration",
@@ -412,7 +412,7 @@ class TaxSettingsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSupplementalTaxRegistration")
         )
         input_: capo_taxsettings.types.delete_supplemental_tax_registration_request.DeleteSupplementalTaxRegistrationRequest = {
@@ -460,7 +460,7 @@ class TaxSettingsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTaxRegistration")
         )
         input_: capo_taxsettings.types.delete_tax_registration_request.DeleteTaxRegistrationRequest = {}
@@ -501,7 +501,7 @@ class TaxSettingsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTaxExemptionTypes")
         )
         input_: capo_taxsettings.types.get_tax_exemption_types_request.GetTaxExemptionTypesRequest = {}
@@ -542,7 +542,7 @@ class TaxSettingsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTaxInheritance")
         )
         input_: capo_taxsettings.types.get_tax_inheritance_request.GetTaxInheritanceRequest = {}
@@ -593,12 +593,12 @@ class TaxSettingsClient:
             import capo_taxsettings.types.get_tax_registration_response
 
             return (
-                capo_taxsettings.types.get_tax_registration_response.redact_sensitive(
+                capo_taxsettings.types.get_tax_registration_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTaxRegistration", redact_output=_redact_output),
         )
@@ -649,7 +649,7 @@ class TaxSettingsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTaxRegistrationDocument")
         )
         input_: capo_taxsettings.types.get_tax_registration_document_request.GetTaxRegistrationDocumentRequest = {
@@ -707,11 +707,11 @@ class TaxSettingsClient:
         ) -> dict[str, Any]:
             import capo_taxsettings.types.list_supplemental_tax_registrations_response
 
-            return capo_taxsettings.types.list_supplemental_tax_registrations_response.redact_sensitive(
+            return capo_taxsettings.types.list_supplemental_tax_registrations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListSupplementalTaxRegistrations", redact_output=_redact_output
@@ -793,7 +793,7 @@ class TaxSettingsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTaxExemptions")
         )
         input_: capo_taxsettings.types.list_tax_exemptions_request.ListTaxExemptionsRequest = {}
@@ -875,13 +875,11 @@ class TaxSettingsClient:
         ) -> dict[str, Any]:
             import capo_taxsettings.types.list_tax_registrations_response
 
-            return (
-                capo_taxsettings.types.list_tax_registrations_response.redact_sensitive(
-                    output
-                )
+            return capo_taxsettings.types.list_tax_registrations_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTaxRegistrations", redact_output=_redact_output),
         )
@@ -960,11 +958,11 @@ class TaxSettingsClient:
         ) -> dict[str, Any]:
             import capo_taxsettings.types.put_supplemental_tax_registration_request
 
-            return capo_taxsettings.types.put_supplemental_tax_registration_request.redact_sensitive(
+            return capo_taxsettings.types.put_supplemental_tax_registration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutSupplementalTaxRegistration", redact_input=_redact_input
@@ -1021,7 +1019,7 @@ class TaxSettingsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTaxExemption")
         )
         input_: capo_taxsettings.types.put_tax_exemption_request.PutTaxExemptionRequest = {
@@ -1076,7 +1074,7 @@ class TaxSettingsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTaxInheritance")
         )
         input_: capo_taxsettings.types.put_tax_inheritance_request.PutTaxInheritanceRequest = {}
@@ -1130,11 +1128,13 @@ class TaxSettingsClient:
         ) -> dict[str, Any]:
             import capo_taxsettings.types.put_tax_registration_request
 
-            return capo_taxsettings.types.put_tax_registration_request.redact_sensitive(
-                input_
+            return (
+                capo_taxsettings.types.put_tax_registration_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutTaxRegistration", redact_input=_redact_input),
         )

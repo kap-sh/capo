@@ -8,6 +8,6 @@ class WorkflowsServerlessPropertiesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowsServerlessPropertiesInput) -> dict:
+def _serialize_json(value: WorkflowsServerlessPropertiesInput) -> dict:
     out: dict = {}
     return out

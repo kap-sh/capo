@@ -33,7 +33,7 @@ class UpdateAgentAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentAliasRequest) -> dict:
+def _serialize_json(value: UpdateAgentAliasRequest) -> dict:
     out: dict = {}
     out["agentAliasName"] = value["agent_alias_name"]
     if "description" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateAgentAliasRequest) -> dict:
         import capo_bedrock_agent.types.agent_alias_routing_configuration
 
         out["routingConfiguration"] = (
-            capo_bedrock_agent.types.agent_alias_routing_configuration.serialize_json(
+            capo_bedrock_agent.types.agent_alias_routing_configuration._serialize_json(
                 value["routing_configuration"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateAgentAliasRequest) -> dict:
         import capo_bedrock_agent.types.alias_invocation_state
 
         out["aliasInvocationState"] = (
-            capo_bedrock_agent.types.alias_invocation_state.serialize_json(
+            capo_bedrock_agent.types.alias_invocation_state._serialize_json(
                 value["alias_invocation_state"]
             )
         )

@@ -39,7 +39,7 @@ class CreateGrantRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGrantRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateGrantRequest) -> dict:
     out: dict = {}
     out["ClientToken"] = value["client_token"]
     out["GrantName"] = value["grant_name"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: CreateGrantRequest) -> dict:
     import capo_license_manager.types.principal_arn_list
 
     out["Principals"] = (
-        capo_license_manager.types.principal_arn_list.serialize_aws_json_1_1(
+        capo_license_manager.types.principal_arn_list._serialize_aws_json_1_1(
             value["principals"]
         )
     )
@@ -55,26 +55,28 @@ def serialize_aws_json_1_1(value: CreateGrantRequest) -> dict:
     import capo_license_manager.types.allowed_operation_list
 
     out["AllowedOperations"] = (
-        capo_license_manager.types.allowed_operation_list.serialize_aws_json_1_1(
+        capo_license_manager.types.allowed_operation_list._serialize_aws_json_1_1(
             value["allowed_operations"]
         )
     )
     if "tags" in value:
         import capo_license_manager.types.tag_list
 
-        out["Tags"] = capo_license_manager.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_license_manager.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "grant_type" in value:
         import capo_license_manager.types.grant_type
 
-        out["GrantType"] = capo_license_manager.types.grant_type.serialize_aws_json_1_1(
-            value["grant_type"]
+        out["GrantType"] = (
+            capo_license_manager.types.grant_type._serialize_aws_json_1_1(
+                value["grant_type"]
+            )
         )
     if "options" in value:
         import capo_license_manager.types.options
 
-        out["Options"] = capo_license_manager.types.options.serialize_aws_json_1_1(
+        out["Options"] = capo_license_manager.types.options._serialize_aws_json_1_1(
             value["options"]
         )
     return out

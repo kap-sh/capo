@@ -16,12 +16,12 @@ class AssociatePackagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatePackagesRequest) -> dict:
+def _serialize_json(value: AssociatePackagesRequest) -> dict:
     out: dict = {}
     import capo_opensearch.types.package_details_for_association_list
 
     out["PackageList"] = (
-        capo_opensearch.types.package_details_for_association_list.serialize_json(
+        capo_opensearch.types.package_details_for_association_list._serialize_json(
             value["package_list"]
         )
     )

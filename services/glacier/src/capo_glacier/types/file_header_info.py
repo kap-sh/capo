@@ -10,9 +10,9 @@ FileHeaderInfo: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FileHeaderInfo) -> str:
+def _serialize_json(value: FileHeaderInfo) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FileHeaderInfo:
+def _deserialize_json(data: str) -> FileHeaderInfo:
     return cast(FileHeaderInfo, data)

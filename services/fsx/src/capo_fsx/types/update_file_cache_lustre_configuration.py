@@ -13,7 +13,7 @@ class UpdateFileCacheLustreConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFileCacheLustreConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFileCacheLustreConfiguration) -> dict:
     out: dict = {}
     if "weekly_maintenance_start_time" in value:
         out["WeeklyMaintenanceStartTime"] = value["weekly_maintenance_start_time"]

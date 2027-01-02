@@ -60,7 +60,7 @@ class CreateWorkgroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkgroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateWorkgroupRequest) -> dict:
     out: dict = {}
     out["workgroupName"] = value["workgroup_name"]
     out["namespaceName"] = value["namespace_name"]
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: CreateWorkgroupRequest) -> dict:
         import capo_redshift_serverless.types.config_parameter_list
 
         out["configParameters"] = (
-            capo_redshift_serverless.types.config_parameter_list.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.config_parameter_list._serialize_aws_json_1_1(
                 value["config_parameters"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: CreateWorkgroupRequest) -> dict:
         import capo_redshift_serverless.types.security_group_id_list
 
         out["securityGroupIds"] = (
-            capo_redshift_serverless.types.security_group_id_list.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.security_group_id_list._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: CreateWorkgroupRequest) -> dict:
         import capo_redshift_serverless.types.subnet_id_list
 
         out["subnetIds"] = (
-            capo_redshift_serverless.types.subnet_id_list.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.subnet_id_list._serialize_aws_json_1_1(
                 value["subnet_ids"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: CreateWorkgroupRequest) -> dict:
     if "tags" in value:
         import capo_redshift_serverless.types.tag_list
 
-        out["tags"] = capo_redshift_serverless.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_redshift_serverless.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "port" in value:
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: CreateWorkgroupRequest) -> dict:
         import capo_redshift_serverless.types.performance_target
 
         out["pricePerformanceTarget"] = (
-            capo_redshift_serverless.types.performance_target.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.performance_target._serialize_aws_json_1_1(
                 value["price_performance_target"]
             )
         )

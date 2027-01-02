@@ -22,18 +22,20 @@ class AssociationExecutionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociationExecutionFilter) -> dict:
+def _serialize_aws_json_1_1(value: AssociationExecutionFilter) -> dict:
     out: dict = {}
     import capo_ssm.types.association_execution_filter_key
 
-    out["Key"] = capo_ssm.types.association_execution_filter_key.serialize_aws_json_1_1(
-        value["key"]
+    out["Key"] = (
+        capo_ssm.types.association_execution_filter_key._serialize_aws_json_1_1(
+            value["key"]
+        )
     )
     out["Value"] = value["value"]
     import capo_ssm.types.association_filter_operator_type
 
     out["Type"] = (
-        capo_ssm.types.association_filter_operator_type.serialize_aws_json_1_1(
+        capo_ssm.types.association_filter_operator_type._serialize_aws_json_1_1(
             value["type"]
         )
     )

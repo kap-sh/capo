@@ -20,32 +20,34 @@ class IframeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IframeConfig) -> dict:
+def _serialize_json(value: IframeConfig) -> dict:
     out: dict = {}
     if "allow" in value:
         import capo_appintegrations.types.iframe_permission_list
 
-        out["Allow"] = capo_appintegrations.types.iframe_permission_list.serialize_json(
-            value["allow"]
+        out["Allow"] = (
+            capo_appintegrations.types.iframe_permission_list._serialize_json(
+                value["allow"]
+            )
         )
     if "sandbox" in value:
         import capo_appintegrations.types.iframe_permission_list
 
         out["Sandbox"] = (
-            capo_appintegrations.types.iframe_permission_list.serialize_json(
+            capo_appintegrations.types.iframe_permission_list._serialize_json(
                 value["sandbox"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IframeConfig:
+def _deserialize_json(data: dict) -> IframeConfig:
     out: IframeConfig = {}  # type: ignore[typeddict-item]
     if data.get("Allow") is not None:
         import capo_appintegrations.types.iframe_permission_list
 
         out["allow"] = (
-            capo_appintegrations.types.iframe_permission_list.deserialize_json(
+            capo_appintegrations.types.iframe_permission_list._deserialize_json(
                 data["Allow"]
             )
         )
@@ -53,7 +55,7 @@ def deserialize_json(data: dict) -> IframeConfig:
         import capo_appintegrations.types.iframe_permission_list
 
         out["sandbox"] = (
-            capo_appintegrations.types.iframe_permission_list.deserialize_json(
+            capo_appintegrations.types.iframe_permission_list._deserialize_json(
                 data["Sandbox"]
             )
         )

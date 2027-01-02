@@ -35,7 +35,7 @@ class EksContainerSecurityContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksContainerSecurityContext) -> dict:
+def _serialize_json(value: EksContainerSecurityContext) -> dict:
     out: dict = {}
     if "run_as_user" in value:
         out["runAsUser"] = value["run_as_user"]
@@ -53,20 +53,20 @@ def serialize_json(value: EksContainerSecurityContext) -> dict:
         import capo_batch.types.eks_container_linux_capabilities
 
         out["capabilities"] = (
-            capo_batch.types.eks_container_linux_capabilities.serialize_json(
+            capo_batch.types.eks_container_linux_capabilities._serialize_json(
                 value["capabilities"]
             )
         )
     if "seccomp_profile" in value:
         import capo_batch.types.eks_seccomp_profile
 
-        out["seccompProfile"] = capo_batch.types.eks_seccomp_profile.serialize_json(
+        out["seccompProfile"] = capo_batch.types.eks_seccomp_profile._serialize_json(
             value["seccomp_profile"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksContainerSecurityContext:
+def _deserialize_json(data: dict) -> EksContainerSecurityContext:
     out: EksContainerSecurityContext = {}  # type: ignore[typeddict-item]
     if data.get("runAsUser") is not None:
         out["run_as_user"] = data["runAsUser"]
@@ -84,14 +84,14 @@ def deserialize_json(data: dict) -> EksContainerSecurityContext:
         import capo_batch.types.eks_container_linux_capabilities
 
         out["capabilities"] = (
-            capo_batch.types.eks_container_linux_capabilities.deserialize_json(
+            capo_batch.types.eks_container_linux_capabilities._deserialize_json(
                 data["capabilities"]
             )
         )
     if data.get("seccompProfile") is not None:
         import capo_batch.types.eks_seccomp_profile
 
-        out["seccomp_profile"] = capo_batch.types.eks_seccomp_profile.deserialize_json(
+        out["seccomp_profile"] = capo_batch.types.eks_seccomp_profile._deserialize_json(
             data["seccompProfile"]
         )
     return out

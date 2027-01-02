@@ -36,28 +36,28 @@ class GetContextGraphInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetContextGraphInput) -> dict:
+def _serialize_cbor(value: GetContextGraphInput) -> dict:
     out: dict = {}
     if "node_filters" in value:
         import capo_cloudwatchomni.types.node_filters
 
-        out["nodeFilters"] = capo_cloudwatchomni.types.node_filters.serialize_cbor(
+        out["nodeFilters"] = capo_cloudwatchomni.types.node_filters._serialize_cbor(
             value["node_filters"]
         )
     if "edge_filters" in value:
         import capo_cloudwatchomni.types.edge_filters
 
-        out["edgeFilters"] = capo_cloudwatchomni.types.edge_filters.serialize_cbor(
+        out["edgeFilters"] = capo_cloudwatchomni.types.edge_filters._serialize_cbor(
             value["edge_filters"]
         )
     import capo_cloudwatchomni.types._prelude.timestamp
 
-    out["startTime"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
+    out["startTime"] = capo_cloudwatchomni.types._prelude.timestamp._serialize_cbor(
         value["start_time"]
     )
     import capo_cloudwatchomni.types._prelude.timestamp
 
-    out["endTime"] = capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
+    out["endTime"] = capo_cloudwatchomni.types._prelude.timestamp._serialize_cbor(
         value["end_time"]
     )
     if "depth" in value:

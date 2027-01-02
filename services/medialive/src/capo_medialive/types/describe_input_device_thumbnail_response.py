@@ -25,7 +25,7 @@ class DescribeInputDeviceThumbnailResponse(TypedDict, closed=True):
     """The date and time the thumbnail was last updated at the device."""
 
 
-def redact_sensitive(value: DescribeInputDeviceThumbnailResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeInputDeviceThumbnailResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Streaming Data Redacted ***"

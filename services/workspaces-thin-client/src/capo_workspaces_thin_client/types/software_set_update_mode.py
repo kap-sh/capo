@@ -9,9 +9,9 @@ SoftwareSetUpdateMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareSetUpdateMode) -> str:
+def _serialize_json(value: SoftwareSetUpdateMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SoftwareSetUpdateMode:
+def _deserialize_json(data: str) -> SoftwareSetUpdateMode:
     return cast(SoftwareSetUpdateMode, data)

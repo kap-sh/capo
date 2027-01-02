@@ -9,12 +9,12 @@ PlanList: TypeAlias = list["capo_appmonetization.types.plan.Plan"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PlanList:
+def _deserialize_json(data: list) -> PlanList:
     import capo_appmonetization.types.plan
 
     out: PlanList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appmonetization.types.plan.deserialize_json(item))
+        out.append(capo_appmonetization.types.plan._deserialize_json(item))
     return out

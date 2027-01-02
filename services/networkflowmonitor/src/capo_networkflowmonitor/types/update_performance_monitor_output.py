@@ -36,7 +36,7 @@ class UpdatePerformanceMonitorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdatePerformanceMonitorOutput:
+def _deserialize_json(data: dict) -> UpdatePerformanceMonitorOutput:
     out: UpdatePerformanceMonitorOutput = {}  # type: ignore[typeddict-item]
     if data.get("monitorArn") is not None:
         out["monitor_arn"] = data["monitorArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> UpdatePerformanceMonitorOutput:
         import capo_networkflowmonitor.types.monitor_status
 
         out["monitor_status"] = (
-            capo_networkflowmonitor.types.monitor_status.deserialize_json(
+            capo_networkflowmonitor.types.monitor_status._deserialize_json(
                 data["monitorStatus"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> UpdatePerformanceMonitorOutput:
         import capo_networkflowmonitor.types.performance_monitor_type
 
         out["monitor_type"] = (
-            capo_networkflowmonitor.types.performance_monitor_type.deserialize_json(
+            capo_networkflowmonitor.types.performance_monitor_type._deserialize_json(
                 data["monitorType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> UpdatePerformanceMonitorOutput:
         import capo_networkflowmonitor.types.performance_monitor_targets
 
         out["targets"] = (
-            capo_networkflowmonitor.types.performance_monitor_targets.deserialize_json(
+            capo_networkflowmonitor.types.performance_monitor_targets._deserialize_json(
                 data["targets"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> UpdatePerformanceMonitorOutput:
         import capo_networkflowmonitor.types.iso8601_timestamp
 
         out["created_at"] = (
-            capo_networkflowmonitor.types.iso8601_timestamp.deserialize_json(
+            capo_networkflowmonitor.types.iso8601_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> UpdatePerformanceMonitorOutput:
         import capo_networkflowmonitor.types.iso8601_timestamp
 
         out["modified_at"] = (
-            capo_networkflowmonitor.types.iso8601_timestamp.deserialize_json(
+            capo_networkflowmonitor.types.iso8601_timestamp._deserialize_json(
                 data["modifiedAt"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> UpdatePerformanceMonitorOutput:
     if data.get("tags") is not None:
         import capo_networkflowmonitor.types.tag_map
 
-        out["tags"] = capo_networkflowmonitor.types.tag_map.deserialize_json(
+        out["tags"] = capo_networkflowmonitor.types.tag_map._deserialize_json(
             data["tags"]
         )
     return out

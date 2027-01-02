@@ -11,7 +11,7 @@ BotLocaleHistoryEventsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BotLocaleHistoryEventsList:
+def _deserialize_json(data: list) -> BotLocaleHistoryEventsList:
     import capo_lex_models_v2.types.bot_locale_history_event
 
     out: BotLocaleHistoryEventsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BotLocaleHistoryEventsList:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.bot_locale_history_event.deserialize_json(item)
+            capo_lex_models_v2.types.bot_locale_history_event._deserialize_json(item)
         )
     return out

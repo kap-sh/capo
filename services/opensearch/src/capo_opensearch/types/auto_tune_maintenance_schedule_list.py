@@ -11,18 +11,18 @@ AutoTuneMaintenanceScheduleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTuneMaintenanceScheduleList) -> list:
+def _serialize_json(value: AutoTuneMaintenanceScheduleList) -> list:
     import capo_opensearch.types.auto_tune_maintenance_schedule
 
     out: list = []
     for item in value:
         out.append(
-            capo_opensearch.types.auto_tune_maintenance_schedule.serialize_json(item)
+            capo_opensearch.types.auto_tune_maintenance_schedule._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AutoTuneMaintenanceScheduleList:
+def _deserialize_json(data: list) -> AutoTuneMaintenanceScheduleList:
     import capo_opensearch.types.auto_tune_maintenance_schedule
 
     out: AutoTuneMaintenanceScheduleList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AutoTuneMaintenanceScheduleList:
         if item is None:
             continue
         out.append(
-            capo_opensearch.types.auto_tune_maintenance_schedule.deserialize_json(item)
+            capo_opensearch.types.auto_tune_maintenance_schedule._deserialize_json(item)
         )
     return out

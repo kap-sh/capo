@@ -17,12 +17,12 @@ class GetFindingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsResponse:
+def _deserialize_json(data: dict) -> GetFindingsResponse:
     out: GetFindingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("findings") is not None:
         import capo_codeguru_security.types.findings
 
-        out["findings"] = capo_codeguru_security.types.findings.deserialize_json(
+        out["findings"] = capo_codeguru_security.types.findings._deserialize_json(
             data["findings"]
         )
     if data.get("nextToken") is not None:

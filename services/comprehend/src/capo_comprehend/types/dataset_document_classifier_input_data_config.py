@@ -17,7 +17,7 @@ class DatasetDocumentClassifierInputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetDocumentClassifierInputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: DatasetDocumentClassifierInputDataConfig) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "label_delimiter" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: DatasetDocumentClassifierInputDataConfig) -> d
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DatasetDocumentClassifierInputDataConfig) -> dict:
+def _serialize_cbor(value: DatasetDocumentClassifierInputDataConfig) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "label_delimiter" in value:

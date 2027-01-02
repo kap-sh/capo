@@ -43,7 +43,7 @@ class VpcBlockPublicAccessOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessOptions:
+def _deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessOptions:
     out: VpcBlockPublicAccessOptions = {}  # type: ignore[typeddict-item]
     child_aws_account_id = el.find("awsAccountId")
     if child_aws_account_id is not None:
@@ -56,7 +56,7 @@ def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessOptions:
         import capo_ec2.types.vpc_block_public_access_state
 
         out["state"] = (
-            capo_ec2.types.vpc_block_public_access_state.deserialize_ec2_query(
+            capo_ec2.types.vpc_block_public_access_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -65,7 +65,7 @@ def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessOptions:
         import capo_ec2.types.internet_gateway_block_mode
 
         out["internet_gateway_block_mode"] = (
-            capo_ec2.types.internet_gateway_block_mode.deserialize_ec2_query(
+            capo_ec2.types.internet_gateway_block_mode._deserialize_ec2_query(
                 child_internet_gateway_block_mode
             )
         )
@@ -77,7 +77,7 @@ def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessOptions:
         import capo_ec2.types.millisecond_date_time
 
         out["last_update_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_last_update_timestamp
             )
         )
@@ -85,7 +85,7 @@ def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessOptions:
     if child_managed_by is not None:
         import capo_ec2.types.managed_by
 
-        out["managed_by"] = capo_ec2.types.managed_by.deserialize_ec2_query(
+        out["managed_by"] = capo_ec2.types.managed_by._deserialize_ec2_query(
             child_managed_by
         )
     child_exclusions_allowed = el.find("exclusionsAllowed")
@@ -93,7 +93,7 @@ def deserialize_ec2_query(el: Element) -> VpcBlockPublicAccessOptions:
         import capo_ec2.types.vpc_block_public_access_exclusions_allowed
 
         out["exclusions_allowed"] = (
-            capo_ec2.types.vpc_block_public_access_exclusions_allowed.deserialize_ec2_query(
+            capo_ec2.types.vpc_block_public_access_exclusions_allowed._deserialize_ec2_query(
                 child_exclusions_allowed
             )
         )

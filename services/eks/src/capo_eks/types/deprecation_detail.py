@@ -23,7 +23,7 @@ class DeprecationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeprecationDetail:
+def _deserialize_json(data: dict) -> DeprecationDetail:
     out: DeprecationDetail = {}  # type: ignore[typeddict-item]
     if data.get("usage") is not None:
         out["usage"] = data["usage"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> DeprecationDetail:
     if data.get("clientStats") is not None:
         import capo_eks.types.client_stats
 
-        out["client_stats"] = capo_eks.types.client_stats.deserialize_json(
+        out["client_stats"] = capo_eks.types.client_stats._deserialize_json(
             data["clientStats"]
         )
     return out

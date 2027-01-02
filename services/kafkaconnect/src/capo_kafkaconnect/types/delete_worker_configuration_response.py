@@ -19,7 +19,7 @@ class DeleteWorkerConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWorkerConfigurationResponse:
+def _deserialize_json(data: dict) -> DeleteWorkerConfigurationResponse:
     out: DeleteWorkerConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("workerConfigurationArn") is not None:
         out["worker_configuration_arn"] = data["workerConfigurationArn"]

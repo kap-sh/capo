@@ -22,13 +22,13 @@ class ListMFADevicesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListMFADevicesResponse:
+def _deserialize_query(el: Element) -> ListMFADevicesResponse:
     out: ListMFADevicesResponse = {}  # type: ignore[typeddict-item]
     child_mfa_devices = el.find("MFADevices")
     if child_mfa_devices is not None:
         import capo_iam.types.mfa_device_list_type
 
-        out["mfa_devices"] = capo_iam.types.mfa_device_list_type.deserialize_query(
+        out["mfa_devices"] = capo_iam.types.mfa_device_list_type._deserialize_query(
             child_mfa_devices
         )
     else:

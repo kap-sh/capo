@@ -11,5 +11,5 @@ FilterStringListValue: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FilterStringListValue) -> list:
+def _serialize_cbor(value: FilterStringListValue) -> list:
     return list(value)

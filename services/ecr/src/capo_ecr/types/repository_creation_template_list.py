@@ -11,7 +11,7 @@ RepositoryCreationTemplateList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RepositoryCreationTemplateList:
+def _deserialize_aws_json_1_1(data: list) -> RepositoryCreationTemplateList:
     import capo_ecr.types.repository_creation_template
 
     out: RepositoryCreationTemplateList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> RepositoryCreationTemplateList:
         if item is None:
             continue
         out.append(
-            capo_ecr.types.repository_creation_template.deserialize_aws_json_1_1(item)
+            capo_ecr.types.repository_creation_template._deserialize_aws_json_1_1(item)
         )
     return out

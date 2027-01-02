@@ -16,13 +16,13 @@ class AutoTuneDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutoTuneDetails:
+def _deserialize_json(data: dict) -> AutoTuneDetails:
     out: AutoTuneDetails = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledAutoTuneDetails") is not None:
         import capo_opensearch.types.scheduled_auto_tune_details
 
         out["scheduled_auto_tune_details"] = (
-            capo_opensearch.types.scheduled_auto_tune_details.deserialize_json(
+            capo_opensearch.types.scheduled_auto_tune_details._deserialize_json(
                 data["ScheduledAutoTuneDetails"]
             )
         )

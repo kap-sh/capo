@@ -11,7 +11,7 @@ SqlInjectionMatchTuples: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SqlInjectionMatchTuples:
+def _deserialize_aws_json_1_1(data: list) -> SqlInjectionMatchTuples:
     import capo_waf.types.sql_injection_match_tuple
 
     out: SqlInjectionMatchTuples = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SqlInjectionMatchTuples:
         if item is None:
             continue
         out.append(
-            capo_waf.types.sql_injection_match_tuple.deserialize_aws_json_1_1(item)
+            capo_waf.types.sql_injection_match_tuple._deserialize_aws_json_1_1(item)
         )
     return out

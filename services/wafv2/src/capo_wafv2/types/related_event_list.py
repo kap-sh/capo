@@ -9,12 +9,12 @@ RelatedEventList: TypeAlias = list["capo_wafv2.types.related_event.RelatedEvent"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RelatedEventList:
+def _deserialize_aws_json_1_1(data: list) -> RelatedEventList:
     import capo_wafv2.types.related_event
 
     out: RelatedEventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wafv2.types.related_event.deserialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.related_event._deserialize_aws_json_1_1(item))
     return out

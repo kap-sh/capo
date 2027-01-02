@@ -17,13 +17,13 @@ class UpdateHostedZoneCommentResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UpdateHostedZoneCommentResponse:
+def _deserialize_xml(el: Element) -> UpdateHostedZoneCommentResponse:
     out: UpdateHostedZoneCommentResponse = {}  # type: ignore[typeddict-item]
     child_hosted_zone = el.find("HostedZone")
     if child_hosted_zone is not None:
         import capo_route_53.types.hosted_zone
 
-        out["hosted_zone"] = capo_route_53.types.hosted_zone.deserialize_xml(
+        out["hosted_zone"] = capo_route_53.types.hosted_zone._deserialize_xml(
             child_hosted_zone
         )
     else:

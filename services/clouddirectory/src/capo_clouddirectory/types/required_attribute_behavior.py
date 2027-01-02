@@ -9,9 +9,9 @@ RequiredAttributeBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RequiredAttributeBehavior) -> str:
+def _serialize_json(value: RequiredAttributeBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RequiredAttributeBehavior:
+def _deserialize_json(data: str) -> RequiredAttributeBehavior:
     return cast(RequiredAttributeBehavior, data)

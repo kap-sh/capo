@@ -11,9 +11,9 @@ RepositoryTriggerEventEnum: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryTriggerEventEnum) -> str:
+def _serialize_aws_json_1_1(value: RepositoryTriggerEventEnum) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RepositoryTriggerEventEnum:
+def _deserialize_aws_json_1_1(data: str) -> RepositoryTriggerEventEnum:
     return cast(RepositoryTriggerEventEnum, data)

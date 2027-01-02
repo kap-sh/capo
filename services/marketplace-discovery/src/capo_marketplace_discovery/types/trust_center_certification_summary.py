@@ -21,7 +21,7 @@ class TrustCenterCertificationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrustCenterCertificationSummary:
+def _deserialize_json(data: dict) -> TrustCenterCertificationSummary:
     out: TrustCenterCertificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("certificationType") is not None:
         out["certification_type"] = data["certificationType"]

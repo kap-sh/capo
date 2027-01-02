@@ -17,6 +17,6 @@ class GetMedicalCodingJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMedicalCodingJobRequest) -> dict:
+def _serialize_json(value: GetMedicalCodingJobRequest) -> dict:
     out: dict = {}
     return out

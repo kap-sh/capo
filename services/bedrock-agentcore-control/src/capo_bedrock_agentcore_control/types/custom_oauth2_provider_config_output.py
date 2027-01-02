@@ -56,13 +56,13 @@ class CustomOauth2ProviderConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomOauth2ProviderConfigOutput:
+def _deserialize_json(data: dict) -> CustomOauth2ProviderConfigOutput:
     out: CustomOauth2ProviderConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("oauthDiscovery") is not None:
         import capo_bedrock_agentcore_control.types.oauth2_discovery
 
         out["oauth_discovery"] = (
-            capo_bedrock_agentcore_control.types.oauth2_discovery.deserialize_json(
+            capo_bedrock_agentcore_control.types.oauth2_discovery._deserialize_json(
                 data["oauthDiscovery"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> CustomOauth2ProviderConfigOutput:
         import capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_config_type
 
         out["on_behalf_of_token_exchange_config"] = (
-            capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_config_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.on_behalf_of_token_exchange_config_type._deserialize_json(
                 data["onBehalfOfTokenExchangeConfig"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> CustomOauth2ProviderConfigOutput:
         import capo_bedrock_agentcore_control.types.token_refresh_config_type
 
         out["token_refresh_config"] = (
-            capo_bedrock_agentcore_control.types.token_refresh_config_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.token_refresh_config_type._deserialize_json(
                 data["tokenRefreshConfig"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> CustomOauth2ProviderConfigOutput:
         import capo_bedrock_agentcore_control.types.client_authentication_method_type
 
         out["client_authentication_method"] = (
-            capo_bedrock_agentcore_control.types.client_authentication_method_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.client_authentication_method_type._deserialize_json(
                 data["clientAuthenticationMethod"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> CustomOauth2ProviderConfigOutput:
         import capo_bedrock_agentcore_control.types.private_endpoint
 
         out["private_endpoint"] = (
-            capo_bedrock_agentcore_control.types.private_endpoint.deserialize_json(
+            capo_bedrock_agentcore_control.types.private_endpoint._deserialize_json(
                 data["privateEndpoint"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> CustomOauth2ProviderConfigOutput:
         import capo_bedrock_agentcore_control.types.private_endpoint_overrides
 
         out["private_endpoint_overrides"] = (
-            capo_bedrock_agentcore_control.types.private_endpoint_overrides.deserialize_json(
+            capo_bedrock_agentcore_control.types.private_endpoint_overrides._deserialize_json(
                 data["privateEndpointOverrides"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> CustomOauth2ProviderConfigOutput:
         import capo_bedrock_agentcore_control.types.certificate_configuration_list
 
         out["certificate_configurations"] = (
-            capo_bedrock_agentcore_control.types.certificate_configuration_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.certificate_configuration_list._deserialize_json(
                 data["certificateConfigurations"]
             )
         )
@@ -122,20 +122,20 @@ def deserialize_json(data: dict) -> CustomOauth2ProviderConfigOutput:
         import capo_bedrock_agentcore_control.types.private_key_jwt_config
 
         out["private_key_jwt_config"] = (
-            capo_bedrock_agentcore_control.types.private_key_jwt_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.private_key_jwt_config._deserialize_json(
                 data["privateKeyJwtConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomOauth2ProviderConfigOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CustomOauth2ProviderConfigOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_key_jwt_config" in value:
         import capo_bedrock_agentcore_control.types.private_key_jwt_config
 
         out["private_key_jwt_config"] = (
-            capo_bedrock_agentcore_control.types.private_key_jwt_config.redact_sensitive(
+            capo_bedrock_agentcore_control.types.private_key_jwt_config._redact_sensitive(
                 value["private_key_jwt_config"]
             )
         )

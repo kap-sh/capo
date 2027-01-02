@@ -26,12 +26,12 @@ class CustomActionLambdaConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomActionLambdaConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: CustomActionLambdaConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     import capo_arc_region_switch.types.lambda_list
 
-    out["lambdas"] = capo_arc_region_switch.types.lambda_list.serialize_aws_json_1_0(
+    out["lambdas"] = capo_arc_region_switch.types.lambda_list._serialize_aws_json_1_0(
         value["lambdas"]
     )
     out["retryIntervalMinutes"] = (
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: CustomActionLambdaConfiguration) -> dict:
     import capo_arc_region_switch.types.region_to_run_in
 
     out["regionToRun"] = (
-        capo_arc_region_switch.types.region_to_run_in.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.region_to_run_in._serialize_aws_json_1_0(
             value["region_to_run"]
         )
     )
@@ -54,14 +54,14 @@ def serialize_aws_json_1_0(value: CustomActionLambdaConfiguration) -> dict:
         import capo_arc_region_switch.types.lambda_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.lambda_ungraceful.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.lambda_ungraceful._serialize_aws_json_1_0(
                 value["ungraceful"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomActionLambdaConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> CustomActionLambdaConfiguration:
     out: CustomActionLambdaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomActionLambdaConfiguration:
         import capo_arc_region_switch.types.lambda_list
 
         out["lambdas"] = (
-            capo_arc_region_switch.types.lambda_list.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.lambda_list._deserialize_aws_json_1_0(
                 data["lambdas"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomActionLambdaConfiguration:
         import capo_arc_region_switch.types.region_to_run_in
 
         out["region_to_run"] = (
-            capo_arc_region_switch.types.region_to_run_in.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.region_to_run_in._deserialize_aws_json_1_0(
                 data["regionToRun"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomActionLambdaConfiguration:
         import capo_arc_region_switch.types.lambda_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.lambda_ungraceful.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.lambda_ungraceful._deserialize_aws_json_1_0(
                 data["ungraceful"]
             )
         )
@@ -107,32 +107,32 @@ def deserialize_aws_json_1_0(data: dict) -> CustomActionLambdaConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomActionLambdaConfiguration) -> dict:
+def _serialize_cbor(value: CustomActionLambdaConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     import capo_arc_region_switch.types.lambda_list
 
-    out["lambdas"] = capo_arc_region_switch.types.lambda_list.serialize_cbor(
+    out["lambdas"] = capo_arc_region_switch.types.lambda_list._serialize_cbor(
         value["lambdas"]
     )
     out["retryIntervalMinutes"] = value["retry_interval_minutes"]
     import capo_arc_region_switch.types.region_to_run_in
 
-    out["regionToRun"] = capo_arc_region_switch.types.region_to_run_in.serialize_cbor(
+    out["regionToRun"] = capo_arc_region_switch.types.region_to_run_in._serialize_cbor(
         value["region_to_run"]
     )
     if "ungraceful" in value:
         import capo_arc_region_switch.types.lambda_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.lambda_ungraceful.serialize_cbor(
+            capo_arc_region_switch.types.lambda_ungraceful._serialize_cbor(
                 value["ungraceful"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> CustomActionLambdaConfiguration:
+def _deserialize_cbor(data: dict) -> CustomActionLambdaConfiguration:
     out: CustomActionLambdaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -141,7 +141,7 @@ def deserialize_cbor(data: dict) -> CustomActionLambdaConfiguration:
     if data.get("lambdas") is not None:
         import capo_arc_region_switch.types.lambda_list
 
-        out["lambdas"] = capo_arc_region_switch.types.lambda_list.deserialize_cbor(
+        out["lambdas"] = capo_arc_region_switch.types.lambda_list._deserialize_cbor(
             data["lambdas"]
         )
     else:
@@ -154,7 +154,7 @@ def deserialize_cbor(data: dict) -> CustomActionLambdaConfiguration:
         import capo_arc_region_switch.types.region_to_run_in
 
         out["region_to_run"] = (
-            capo_arc_region_switch.types.region_to_run_in.deserialize_cbor(
+            capo_arc_region_switch.types.region_to_run_in._deserialize_cbor(
                 data["regionToRun"]
             )
         )
@@ -168,19 +168,19 @@ def deserialize_cbor(data: dict) -> CustomActionLambdaConfiguration:
         import capo_arc_region_switch.types.lambda_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.lambda_ungraceful.deserialize_cbor(
+            capo_arc_region_switch.types.lambda_ungraceful._deserialize_cbor(
                 data["ungraceful"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CustomActionLambdaConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CustomActionLambdaConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "lambdas" in value:
         import capo_arc_region_switch.types.lambda_list
 
-        out["lambdas"] = capo_arc_region_switch.types.lambda_list.redact_sensitive(
+        out["lambdas"] = capo_arc_region_switch.types.lambda_list._redact_sensitive(
             value["lambdas"]
         )
     return out

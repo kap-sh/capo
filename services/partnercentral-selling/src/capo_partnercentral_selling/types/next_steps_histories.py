@@ -11,20 +11,20 @@ NextStepsHistories: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NextStepsHistories) -> list:
+def _serialize_aws_json_1_0(value: NextStepsHistories) -> list:
     import capo_partnercentral_selling.types.next_steps_history
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.next_steps_history.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.next_steps_history._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> NextStepsHistories:
+def _deserialize_aws_json_1_0(data: list) -> NextStepsHistories:
     import capo_partnercentral_selling.types.next_steps_history
 
     out: NextStepsHistories = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> NextStepsHistories:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.next_steps_history.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.next_steps_history._deserialize_aws_json_1_0(
                 item
             )
         )

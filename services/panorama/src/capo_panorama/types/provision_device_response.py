@@ -26,7 +26,7 @@ class ProvisionDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProvisionDeviceResponse:
+def _deserialize_json(data: dict) -> ProvisionDeviceResponse:
     out: ProvisionDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceId") is not None:
         out["device_id"] = data["DeviceId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ProvisionDeviceResponse:
     if data.get("Certificates") is not None:
         import capo_panorama.types.certificates
 
-        out["certificates"] = capo_panorama.types.certificates.deserialize_json(
+        out["certificates"] = capo_panorama.types.certificates._deserialize_json(
             data["Certificates"]
         )
     if data.get("IotThingName") is not None:

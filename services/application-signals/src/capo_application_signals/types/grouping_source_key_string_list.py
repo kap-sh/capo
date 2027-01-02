@@ -11,9 +11,9 @@ GroupingSourceKeyStringList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupingSourceKeyStringList) -> list:
+def _serialize_json(value: GroupingSourceKeyStringList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> GroupingSourceKeyStringList:
+def _deserialize_json(data: list) -> GroupingSourceKeyStringList:
     return [item for item in data if item is not None]

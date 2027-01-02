@@ -79,7 +79,7 @@ class SavingsPlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SavingsPlan:
+def _deserialize_json(data: dict) -> SavingsPlan:
     out: SavingsPlan = {}  # type: ignore[typeddict-item]
     if data.get("offeringId") is not None:
         out["offering_id"] = data["offeringId"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> SavingsPlan:
     if data.get("state") is not None:
         import capo_savingsplans.types.savings_plan_state
 
-        out["state"] = capo_savingsplans.types.savings_plan_state.deserialize_json(
+        out["state"] = capo_savingsplans.types.savings_plan_state._deserialize_json(
             data["state"]
         )
     if data.get("region") is not None:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> SavingsPlan:
         import capo_savingsplans.types.savings_plan_type
 
         out["savings_plan_type"] = (
-            capo_savingsplans.types.savings_plan_type.deserialize_json(
+            capo_savingsplans.types.savings_plan_type._deserialize_json(
                 data["savingsPlanType"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> SavingsPlan:
         import capo_savingsplans.types.savings_plan_payment_option
 
         out["payment_option"] = (
-            capo_savingsplans.types.savings_plan_payment_option.deserialize_json(
+            capo_savingsplans.types.savings_plan_payment_option._deserialize_json(
                 data["paymentOption"]
             )
         )
@@ -123,14 +123,14 @@ def deserialize_json(data: dict) -> SavingsPlan:
         import capo_savingsplans.types.savings_plan_product_type_list
 
         out["product_types"] = (
-            capo_savingsplans.types.savings_plan_product_type_list.deserialize_json(
+            capo_savingsplans.types.savings_plan_product_type_list._deserialize_json(
                 data["productTypes"]
             )
         )
     if data.get("currency") is not None:
         import capo_savingsplans.types.currency_code
 
-        out["currency"] = capo_savingsplans.types.currency_code.deserialize_json(
+        out["currency"] = capo_savingsplans.types.currency_code._deserialize_json(
             data["currency"]
         )
     if data.get("commitment") is not None:
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> SavingsPlan:
     if data.get("tags") is not None:
         import capo_savingsplans.types.tag_map
 
-        out["tags"] = capo_savingsplans.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_savingsplans.types.tag_map._deserialize_json(data["tags"])
     if data.get("returnableUntil") is not None:
         out["returnable_until"] = data["returnableUntil"]
     return out

@@ -33,7 +33,7 @@ class AccessDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccessDetail:
+def _deserialize_query(el: Element) -> AccessDetail:
     out: AccessDetail = {}  # type: ignore[typeddict-item]
     child_service_name = el.find("ServiceName")
     if child_service_name is not None:
@@ -55,7 +55,7 @@ def deserialize_query(el: Element) -> AccessDetail:
     if child_last_authenticated_time is not None:
         import capo_iam.types.date_type
 
-        out["last_authenticated_time"] = capo_iam.types.date_type.deserialize_query(
+        out["last_authenticated_time"] = capo_iam.types.date_type._deserialize_query(
             child_last_authenticated_time
         )
     child_total_authenticated_entities = el.find("TotalAuthenticatedEntities")

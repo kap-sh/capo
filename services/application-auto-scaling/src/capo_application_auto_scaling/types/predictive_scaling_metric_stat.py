@@ -24,12 +24,12 @@ class PredictiveScalingMetricStat(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictiveScalingMetricStat) -> dict:
+def _serialize_aws_json_1_1(value: PredictiveScalingMetricStat) -> dict:
     out: dict = {}
     import capo_application_auto_scaling.types.predictive_scaling_metric
 
     out["Metric"] = (
-        capo_application_auto_scaling.types.predictive_scaling_metric.serialize_aws_json_1_1(
+        capo_application_auto_scaling.types.predictive_scaling_metric._serialize_aws_json_1_1(
             value["metric"]
         )
     )
@@ -39,13 +39,13 @@ def serialize_aws_json_1_1(value: PredictiveScalingMetricStat) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PredictiveScalingMetricStat:
+def _deserialize_aws_json_1_1(data: dict) -> PredictiveScalingMetricStat:
     out: PredictiveScalingMetricStat = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         import capo_application_auto_scaling.types.predictive_scaling_metric
 
         out["metric"] = (
-            capo_application_auto_scaling.types.predictive_scaling_metric.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_metric._deserialize_aws_json_1_1(
                 data["Metric"]
             )
         )

@@ -36,12 +36,12 @@ class CodegenGenericDataRelationshipType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodegenGenericDataRelationshipType) -> dict:
+def _serialize_json(value: CodegenGenericDataRelationshipType) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.generic_data_relationship_type
 
     out["type"] = (
-        capo_amplifyuibuilder.types.generic_data_relationship_type.serialize_json(
+        capo_amplifyuibuilder.types.generic_data_relationship_type._serialize_json(
             value["type"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_json(value: CodegenGenericDataRelationshipType) -> dict:
         import capo_amplifyuibuilder.types.related_model_fields_list
 
         out["relatedModelFields"] = (
-            capo_amplifyuibuilder.types.related_model_fields_list.serialize_json(
+            capo_amplifyuibuilder.types.related_model_fields_list._serialize_json(
                 value["related_model_fields"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: CodegenGenericDataRelationshipType) -> dict:
         import capo_amplifyuibuilder.types.associated_fields_list
 
         out["associatedFields"] = (
-            capo_amplifyuibuilder.types.associated_fields_list.serialize_json(
+            capo_amplifyuibuilder.types.associated_fields_list._serialize_json(
                 value["associated_fields"]
             )
         )
@@ -75,13 +75,13 @@ def serialize_json(value: CodegenGenericDataRelationshipType) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CodegenGenericDataRelationshipType:
+def _deserialize_json(data: dict) -> CodegenGenericDataRelationshipType:
     out: CodegenGenericDataRelationshipType = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_amplifyuibuilder.types.generic_data_relationship_type
 
         out["type"] = (
-            capo_amplifyuibuilder.types.generic_data_relationship_type.deserialize_json(
+            capo_amplifyuibuilder.types.generic_data_relationship_type._deserialize_json(
                 data["type"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> CodegenGenericDataRelationshipType:
         import capo_amplifyuibuilder.types.related_model_fields_list
 
         out["related_model_fields"] = (
-            capo_amplifyuibuilder.types.related_model_fields_list.deserialize_json(
+            capo_amplifyuibuilder.types.related_model_fields_list._deserialize_json(
                 data["relatedModelFields"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> CodegenGenericDataRelationshipType:
         import capo_amplifyuibuilder.types.associated_fields_list
 
         out["associated_fields"] = (
-            capo_amplifyuibuilder.types.associated_fields_list.deserialize_json(
+            capo_amplifyuibuilder.types.associated_fields_list._deserialize_json(
                 data["associatedFields"]
             )
         )

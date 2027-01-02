@@ -19,7 +19,7 @@ class WavSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WavSettings) -> dict:
+def _serialize_json(value: WavSettings) -> dict:
     out: dict = {}
     if "bit_depth" in value:
         out["bitDepth"] = (
@@ -34,7 +34,7 @@ def serialize_json(value: WavSettings) -> dict:
     if "coding_mode" in value:
         import capo_medialive.types.wav_coding_mode
 
-        out["codingMode"] = capo_medialive.types.wav_coding_mode.serialize_json(
+        out["codingMode"] = capo_medialive.types.wav_coding_mode._serialize_json(
             value["coding_mode"]
         )
     if "sample_rate" in value:
@@ -50,14 +50,14 @@ def serialize_json(value: WavSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WavSettings:
+def _deserialize_json(data: dict) -> WavSettings:
     out: WavSettings = {}  # type: ignore[typeddict-item]
     if data.get("bitDepth") is not None:
         out["bit_depth"] = float(data["bitDepth"])
     if data.get("codingMode") is not None:
         import capo_medialive.types.wav_coding_mode
 
-        out["coding_mode"] = capo_medialive.types.wav_coding_mode.deserialize_json(
+        out["coding_mode"] = capo_medialive.types.wav_coding_mode._deserialize_json(
             data["codingMode"]
         )
     if data.get("sampleRate") is not None:

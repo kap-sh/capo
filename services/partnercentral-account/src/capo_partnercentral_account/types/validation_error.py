@@ -30,12 +30,12 @@ ValidationError: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ValidationError:
+def _deserialize_aws_json_1_0(data: dict) -> ValidationError:
     if data.get("FieldValidationError") is not None:
         import capo_partnercentral_account.types.field_validation_error
 
         return {
-            "FieldValidationError": capo_partnercentral_account.types.field_validation_error.deserialize_aws_json_1_0(
+            "FieldValidationError": capo_partnercentral_account.types.field_validation_error._deserialize_aws_json_1_0(
                 data["FieldValidationError"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> ValidationError:
         import capo_partnercentral_account.types.business_validation_error
 
         return {
-            "BusinessValidationError": capo_partnercentral_account.types.business_validation_error.deserialize_aws_json_1_0(
+            "BusinessValidationError": capo_partnercentral_account.types.business_validation_error._deserialize_aws_json_1_0(
                 data["BusinessValidationError"]
             )
         }

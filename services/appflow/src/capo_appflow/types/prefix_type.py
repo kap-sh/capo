@@ -10,9 +10,9 @@ PrefixType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrefixType) -> str:
+def _serialize_json(value: PrefixType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PrefixType:
+def _deserialize_json(data: str) -> PrefixType:
     return cast(PrefixType, data)

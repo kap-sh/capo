@@ -20,7 +20,7 @@ class ListEnvironmentOutputsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEnvironmentOutputsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListEnvironmentOutputsInput) -> dict:
     out: dict = {}
     out["environmentName"] = value["environment_name"]
     if "next_token" in value:

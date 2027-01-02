@@ -23,7 +23,7 @@ class SuccessfulAssociationResponseObject(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SuccessfulAssociationResponseObject:
+def _deserialize_ec2_query(el: Element) -> SuccessfulAssociationResponseObject:
     out: SuccessfulAssociationResponseObject = {}  # type: ignore[typeddict-item]
     child_application_status_check_id = el.find("applicationStatusCheckId")
     if child_application_status_check_id is not None:

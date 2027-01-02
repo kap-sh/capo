@@ -11,9 +11,9 @@ ExportDimensionValue: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportDimensionValue) -> list:
+def _serialize_json(value: ExportDimensionValue) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ExportDimensionValue:
+def _deserialize_json(data: list) -> ExportDimensionValue:
     return [item for item in data if item is not None]

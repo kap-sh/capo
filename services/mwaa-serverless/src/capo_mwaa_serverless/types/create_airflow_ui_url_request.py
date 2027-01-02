@@ -21,7 +21,7 @@ class CreateAirflowUiUrlRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateAirflowUiUrlRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateAirflowUiUrlRequest) -> dict:
     out: dict = {}
     if "expires_in_seconds" in value:
         out["ExpiresInSeconds"] = value["expires_in_seconds"]

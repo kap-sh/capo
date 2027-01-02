@@ -34,41 +34,41 @@ class CreateDatasetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDatasetRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDatasetRequest) -> dict:
     out: dict = {}
     out["DatasetName"] = value["dataset_name"]
     import capo_forecast.types.domain
 
-    out["Domain"] = capo_forecast.types.domain.serialize_aws_json_1_1(value["domain"])
+    out["Domain"] = capo_forecast.types.domain._serialize_aws_json_1_1(value["domain"])
     import capo_forecast.types.dataset_type
 
-    out["DatasetType"] = capo_forecast.types.dataset_type.serialize_aws_json_1_1(
+    out["DatasetType"] = capo_forecast.types.dataset_type._serialize_aws_json_1_1(
         value["dataset_type"]
     )
     if "data_frequency" in value:
         out["DataFrequency"] = value["data_frequency"]
     import capo_forecast.types.schema
 
-    out["Schema"] = capo_forecast.types.schema.serialize_aws_json_1_1(value["schema"])
+    out["Schema"] = capo_forecast.types.schema._serialize_aws_json_1_1(value["schema"])
     if "encryption_config" in value:
         import capo_forecast.types.encryption_config
 
         out["EncryptionConfig"] = (
-            capo_forecast.types.encryption_config.serialize_aws_json_1_1(
+            capo_forecast.types.encryption_config._serialize_aws_json_1_1(
                 value["encryption_config"]
             )
         )
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_forecast.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateDatasetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDatasetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_forecast.types.tags._redact_sensitive(value["tags"])
     return out

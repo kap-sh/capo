@@ -24,14 +24,14 @@ class ToolResultStructuredContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ToolResultStructuredContent:
+def _deserialize_json(data: dict) -> ToolResultStructuredContent:
     out: ToolResultStructuredContent = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
     if data.get("taskStatus") is not None:
         import capo_bedrock_agentcore.types.task_status
 
-        out["task_status"] = capo_bedrock_agentcore.types.task_status.deserialize_json(
+        out["task_status"] = capo_bedrock_agentcore.types.task_status._deserialize_json(
             data["taskStatus"]
         )
     if data.get("stdout") is not None:

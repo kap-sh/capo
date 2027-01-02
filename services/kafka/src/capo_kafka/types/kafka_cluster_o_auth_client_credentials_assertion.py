@@ -21,22 +21,24 @@ class KafkaClusterOAuthClientCredentialsAssertion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterOAuthClientCredentialsAssertion) -> dict:
+def _serialize_json(value: KafkaClusterOAuthClientCredentialsAssertion) -> dict:
     out: dict = {}
     if "audience" in value:
         out["audience"] = value["audience"]
     if "signing_algorithm" in value:
         import capo_kafka.types.jwt_signing_algorithm
 
-        out["signingAlgorithm"] = capo_kafka.types.jwt_signing_algorithm.serialize_json(
-            value["signing_algorithm"]
+        out["signingAlgorithm"] = (
+            capo_kafka.types.jwt_signing_algorithm._serialize_json(
+                value["signing_algorithm"]
+            )
         )
     if "token_request_secret_arn" in value:
         out["tokenRequestSecretArn"] = value["token_request_secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> KafkaClusterOAuthClientCredentialsAssertion:
+def _deserialize_json(data: dict) -> KafkaClusterOAuthClientCredentialsAssertion:
     out: KafkaClusterOAuthClientCredentialsAssertion = {}  # type: ignore[typeddict-item]
     if data.get("audience") is not None:
         out["audience"] = data["audience"]
@@ -44,7 +46,7 @@ def deserialize_json(data: dict) -> KafkaClusterOAuthClientCredentialsAssertion:
         import capo_kafka.types.jwt_signing_algorithm
 
         out["signing_algorithm"] = (
-            capo_kafka.types.jwt_signing_algorithm.deserialize_json(
+            capo_kafka.types.jwt_signing_algorithm._deserialize_json(
                 data["signingAlgorithm"]
             )
         )

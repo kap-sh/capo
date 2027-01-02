@@ -22,7 +22,7 @@ class DataIntegrationFlowS3TargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowS3TargetConfiguration) -> dict:
+def _serialize_json(value: DataIntegrationFlowS3TargetConfiguration) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     out["prefix"] = value["prefix"]
@@ -30,14 +30,14 @@ def serialize_json(value: DataIntegrationFlowS3TargetConfiguration) -> dict:
         import capo_supplychain.types.data_integration_flow_s3_options
 
         out["options"] = (
-            capo_supplychain.types.data_integration_flow_s3_options.serialize_json(
+            capo_supplychain.types.data_integration_flow_s3_options._serialize_json(
                 value["options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataIntegrationFlowS3TargetConfiguration:
+def _deserialize_json(data: dict) -> DataIntegrationFlowS3TargetConfiguration:
     out: DataIntegrationFlowS3TargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlowS3TargetConfiguration:
         import capo_supplychain.types.data_integration_flow_s3_options
 
         out["options"] = (
-            capo_supplychain.types.data_integration_flow_s3_options.deserialize_json(
+            capo_supplychain.types.data_integration_flow_s3_options._deserialize_json(
                 data["options"]
             )
         )

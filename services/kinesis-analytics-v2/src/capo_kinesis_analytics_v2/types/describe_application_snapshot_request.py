@@ -17,7 +17,7 @@ class DescribeApplicationSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApplicationSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeApplicationSnapshotRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     out["SnapshotName"] = value["snapshot_name"]

@@ -16,14 +16,14 @@ class InferenceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceConfig) -> dict:
+def _serialize_json(value: InferenceConfig) -> dict:
     out: dict = {}
     if "min_provisioned_tps" in value:
         out["MinProvisionedTPS"] = value["min_provisioned_tps"]
     return out
 
 
-def deserialize_json(data: dict) -> InferenceConfig:
+def _deserialize_json(data: dict) -> InferenceConfig:
     out: InferenceConfig = {}  # type: ignore[typeddict-item]
     if data.get("MinProvisionedTPS") is not None:
         out["min_provisioned_tps"] = data["MinProvisionedTPS"]

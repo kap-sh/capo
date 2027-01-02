@@ -22,7 +22,7 @@ class SensitiveDataResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitiveDataResult) -> dict:
+def _serialize_json(value: SensitiveDataResult) -> dict:
     out: dict = {}
     if "category" in value:
         out["Category"] = value["category"]
@@ -30,7 +30,7 @@ def serialize_json(value: SensitiveDataResult) -> dict:
         import capo_securityhub.types.sensitive_data_detections_list
 
         out["Detections"] = (
-            capo_securityhub.types.sensitive_data_detections_list.serialize_json(
+            capo_securityhub.types.sensitive_data_detections_list._serialize_json(
                 value["detections"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: SensitiveDataResult) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SensitiveDataResult:
+def _deserialize_json(data: dict) -> SensitiveDataResult:
     out: SensitiveDataResult = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         out["category"] = data["Category"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> SensitiveDataResult:
         import capo_securityhub.types.sensitive_data_detections_list
 
         out["detections"] = (
-            capo_securityhub.types.sensitive_data_detections_list.deserialize_json(
+            capo_securityhub.types.sensitive_data_detections_list._deserialize_json(
                 data["Detections"]
             )
         )

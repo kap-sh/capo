@@ -53,7 +53,7 @@ class BackupVaultListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BackupVaultListMember:
+def _deserialize_json(data: dict) -> BackupVaultListMember:
     out: BackupVaultListMember = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultName") is not None:
         out["backup_vault_name"] = data["BackupVaultName"]
@@ -62,19 +62,19 @@ def deserialize_json(data: dict) -> BackupVaultListMember:
     if data.get("VaultType") is not None:
         import capo_backup.types.vault_type
 
-        out["vault_type"] = capo_backup.types.vault_type.deserialize_json(
+        out["vault_type"] = capo_backup.types.vault_type._deserialize_json(
             data["VaultType"]
         )
     if data.get("VaultState") is not None:
         import capo_backup.types.vault_state
 
-        out["vault_state"] = capo_backup.types.vault_state.deserialize_json(
+        out["vault_state"] = capo_backup.types.vault_state._deserialize_json(
             data["VaultState"]
         )
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("EncryptionKeyArn") is not None:
@@ -94,14 +94,14 @@ def deserialize_json(data: dict) -> BackupVaultListMember:
     if data.get("LockDate") is not None:
         import capo_backup.types.timestamp
 
-        out["lock_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["lock_date"] = capo_backup.types.timestamp._deserialize_json(
             data["LockDate"]
         )
     if data.get("EncryptionKeyType") is not None:
         import capo_backup.types.encryption_key_type
 
         out["encryption_key_type"] = (
-            capo_backup.types.encryption_key_type.deserialize_json(
+            capo_backup.types.encryption_key_type._deserialize_json(
                 data["EncryptionKeyType"]
             )
         )

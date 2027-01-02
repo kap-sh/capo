@@ -16,7 +16,7 @@ class InputParallelismUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputParallelismUpdate) -> dict:
+def _serialize_aws_json_1_1(value: InputParallelismUpdate) -> dict:
     out: dict = {}
     if "count_update" in value:
         out["CountUpdate"] = value["count_update"]

@@ -10,9 +10,9 @@ M2tsTimedMetadataBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M2tsTimedMetadataBehavior) -> str:
+def _serialize_json(value: M2tsTimedMetadataBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M2tsTimedMetadataBehavior:
+def _deserialize_json(data: str) -> M2tsTimedMetadataBehavior:
     return cast(M2tsTimedMetadataBehavior, data)

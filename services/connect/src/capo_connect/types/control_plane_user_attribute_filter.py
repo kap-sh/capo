@@ -27,33 +27,35 @@ class ControlPlaneUserAttributeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlPlaneUserAttributeFilter) -> dict:
+def _serialize_json(value: ControlPlaneUserAttributeFilter) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect.types.attribute_or_condition_list
 
         out["OrConditions"] = (
-            capo_connect.types.attribute_or_condition_list.serialize_json(
+            capo_connect.types.attribute_or_condition_list._serialize_json(
                 value["or_conditions"]
             )
         )
     if "and_condition" in value:
         import capo_connect.types.attribute_and_condition
 
-        out["AndCondition"] = capo_connect.types.attribute_and_condition.serialize_json(
-            value["and_condition"]
+        out["AndCondition"] = (
+            capo_connect.types.attribute_and_condition._serialize_json(
+                value["and_condition"]
+            )
         )
     if "tag_condition" in value:
         import capo_connect.types.tag_condition
 
-        out["TagCondition"] = capo_connect.types.tag_condition.serialize_json(
+        out["TagCondition"] = capo_connect.types.tag_condition._serialize_json(
             value["tag_condition"]
         )
     if "hierarchy_group_condition" in value:
         import capo_connect.types.hierarchy_group_condition
 
         out["HierarchyGroupCondition"] = (
-            capo_connect.types.hierarchy_group_condition.serialize_json(
+            capo_connect.types.hierarchy_group_condition._serialize_json(
                 value["hierarchy_group_condition"]
             )
         )

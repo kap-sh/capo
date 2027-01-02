@@ -24,19 +24,19 @@ class LifecyclePolicyDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyDetail) -> dict:
+def _serialize_json(value: LifecyclePolicyDetail) -> dict:
     out: dict = {}
     import capo_imagebuilder.types.lifecycle_policy_detail_action
 
     out["action"] = (
-        capo_imagebuilder.types.lifecycle_policy_detail_action.serialize_json(
+        capo_imagebuilder.types.lifecycle_policy_detail_action._serialize_json(
             value["action"]
         )
     )
     import capo_imagebuilder.types.lifecycle_policy_detail_filter
 
     out["filter"] = (
-        capo_imagebuilder.types.lifecycle_policy_detail_filter.serialize_json(
+        capo_imagebuilder.types.lifecycle_policy_detail_filter._serialize_json(
             value["filter"]
         )
     )
@@ -44,20 +44,20 @@ def serialize_json(value: LifecyclePolicyDetail) -> dict:
         import capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules
 
         out["exclusionRules"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules.serialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules._serialize_json(
                 value["exclusion_rules"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LifecyclePolicyDetail:
+def _deserialize_json(data: dict) -> LifecyclePolicyDetail:
     out: LifecyclePolicyDetail = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_imagebuilder.types.lifecycle_policy_detail_action
 
         out["action"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_action.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_action._deserialize_json(
                 data["action"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> LifecyclePolicyDetail:
         import capo_imagebuilder.types.lifecycle_policy_detail_filter
 
         out["filter"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_filter.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_filter._deserialize_json(
                 data["filter"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> LifecyclePolicyDetail:
         import capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules
 
         out["exclusion_rules"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules._deserialize_json(
                 data["exclusionRules"]
             )
         )

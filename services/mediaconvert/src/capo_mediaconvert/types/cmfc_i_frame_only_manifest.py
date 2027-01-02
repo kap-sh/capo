@@ -10,9 +10,9 @@ CmfcIFrameOnlyManifest: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmfcIFrameOnlyManifest) -> str:
+def _serialize_json(value: CmfcIFrameOnlyManifest) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmfcIFrameOnlyManifest:
+def _deserialize_json(data: str) -> CmfcIFrameOnlyManifest:
     return cast(CmfcIFrameOnlyManifest, data)

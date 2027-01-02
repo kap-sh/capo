@@ -24,21 +24,21 @@ class GuardrailInvocationMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailInvocationMetrics:
+def _deserialize_json(data: dict) -> GuardrailInvocationMetrics:
     out: GuardrailInvocationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("guardrailProcessingLatency") is not None:
         out["guardrail_processing_latency"] = data["guardrailProcessingLatency"]
     if data.get("usage") is not None:
         import capo_bedrock_runtime.types.guardrail_usage
 
-        out["usage"] = capo_bedrock_runtime.types.guardrail_usage.deserialize_json(
+        out["usage"] = capo_bedrock_runtime.types.guardrail_usage._deserialize_json(
             data["usage"]
         )
     if data.get("guardrailCoverage") is not None:
         import capo_bedrock_runtime.types.guardrail_coverage
 
         out["guardrail_coverage"] = (
-            capo_bedrock_runtime.types.guardrail_coverage.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_coverage._deserialize_json(
                 data["guardrailCoverage"]
             )
         )

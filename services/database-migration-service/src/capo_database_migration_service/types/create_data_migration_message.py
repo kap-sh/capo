@@ -53,7 +53,7 @@ class CreateDataMigrationMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataMigrationMessage) -> dict:
+def _serialize_aws_json_1_1(value: CreateDataMigrationMessage) -> dict:
     out: dict = {}
     if "data_migration_name" in value:
         out["DataMigrationName"] = value["data_migration_name"]
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: CreateDataMigrationMessage) -> dict:
     import capo_database_migration_service.types.migration_type_value
 
     out["DataMigrationType"] = (
-        capo_database_migration_service.types.migration_type_value.serialize_aws_json_1_1(
+        capo_database_migration_service.types.migration_type_value._serialize_aws_json_1_1(
             value["data_migration_type"]
         )
     )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: CreateDataMigrationMessage) -> dict:
         import capo_database_migration_service.types.source_data_settings
 
         out["SourceDataSettings"] = (
-            capo_database_migration_service.types.source_data_settings.serialize_aws_json_1_1(
+            capo_database_migration_service.types.source_data_settings._serialize_aws_json_1_1(
                 value["source_data_settings"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: CreateDataMigrationMessage) -> dict:
         import capo_database_migration_service.types.target_data_settings
 
         out["TargetDataSettings"] = (
-            capo_database_migration_service.types.target_data_settings.serialize_aws_json_1_1(
+            capo_database_migration_service.types.target_data_settings._serialize_aws_json_1_1(
                 value["target_data_settings"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: CreateDataMigrationMessage) -> dict:
         import capo_database_migration_service.types.tag_list
 
         out["Tags"] = (
-            capo_database_migration_service.types.tag_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.tag_list._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: CreateDataMigrationMessage) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateDataMigrationMessage) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataMigrationMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "selection_rules" in value:
         out["selection_rules"] = "*** Sensitive Data Redacted ***"

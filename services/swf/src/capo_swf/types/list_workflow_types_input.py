@@ -29,7 +29,7 @@ class ListWorkflowTypesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListWorkflowTypesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListWorkflowTypesInput) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     if "name" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: ListWorkflowTypesInput) -> dict:
     import capo_swf.types.registration_status
 
     out["registrationStatus"] = (
-        capo_swf.types.registration_status.serialize_aws_json_1_0(
+        capo_swf.types.registration_status._serialize_aws_json_1_0(
             value["registration_status"]
         )
     )

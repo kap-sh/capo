@@ -16,12 +16,12 @@ class StopCalculationExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopCalculationExecutionResponse:
+def _deserialize_json(data: dict) -> StopCalculationExecutionResponse:
     out: StopCalculationExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_athena.types.calculation_execution_state
 
-        out["state"] = capo_athena.types.calculation_execution_state.deserialize_json(
+        out["state"] = capo_athena.types.calculation_execution_state._deserialize_json(
             data["State"]
         )
     return out

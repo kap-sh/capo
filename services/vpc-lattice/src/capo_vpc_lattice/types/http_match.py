@@ -22,40 +22,40 @@ class HttpMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpMatch) -> dict:
+def _serialize_json(value: HttpMatch) -> dict:
     out: dict = {}
     if "method" in value:
         out["method"] = value["method"]
     if "path_match" in value:
         import capo_vpc_lattice.types.path_match
 
-        out["pathMatch"] = capo_vpc_lattice.types.path_match.serialize_json(
+        out["pathMatch"] = capo_vpc_lattice.types.path_match._serialize_json(
             value["path_match"]
         )
     if "header_matches" in value:
         import capo_vpc_lattice.types.header_match_list
 
-        out["headerMatches"] = capo_vpc_lattice.types.header_match_list.serialize_json(
+        out["headerMatches"] = capo_vpc_lattice.types.header_match_list._serialize_json(
             value["header_matches"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HttpMatch:
+def _deserialize_json(data: dict) -> HttpMatch:
     out: HttpMatch = {}  # type: ignore[typeddict-item]
     if data.get("method") is not None:
         out["method"] = data["method"]
     if data.get("pathMatch") is not None:
         import capo_vpc_lattice.types.path_match
 
-        out["path_match"] = capo_vpc_lattice.types.path_match.deserialize_json(
+        out["path_match"] = capo_vpc_lattice.types.path_match._deserialize_json(
             data["pathMatch"]
         )
     if data.get("headerMatches") is not None:
         import capo_vpc_lattice.types.header_match_list
 
         out["header_matches"] = (
-            capo_vpc_lattice.types.header_match_list.deserialize_json(
+            capo_vpc_lattice.types.header_match_list._deserialize_json(
                 data["headerMatches"]
             )
         )

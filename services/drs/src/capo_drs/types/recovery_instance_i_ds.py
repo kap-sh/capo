@@ -11,5 +11,5 @@ RecoveryInstanceIDs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryInstanceIDs) -> list:
+def _serialize_json(value: RecoveryInstanceIDs) -> list:
     return list(value)

@@ -16,26 +16,26 @@ class GetInstanceAccessDetailsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetInstanceAccessDetailsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetInstanceAccessDetailsResult:
     out: GetInstanceAccessDetailsResult = {}  # type: ignore[typeddict-item]
     if data.get("accessDetails") is not None:
         import capo_lightsail.types.instance_access_details
 
         out["access_details"] = (
-            capo_lightsail.types.instance_access_details.deserialize_aws_json_1_1(
+            capo_lightsail.types.instance_access_details._deserialize_aws_json_1_1(
                 data["accessDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetInstanceAccessDetailsResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetInstanceAccessDetailsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_details" in value:
         import capo_lightsail.types.instance_access_details
 
         out["access_details"] = (
-            capo_lightsail.types.instance_access_details.redact_sensitive(
+            capo_lightsail.types.instance_access_details._redact_sensitive(
                 value["access_details"]
             )
         )

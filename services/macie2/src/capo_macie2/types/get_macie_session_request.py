@@ -8,6 +8,6 @@ class GetMacieSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMacieSessionRequest) -> dict:
+def _serialize_json(value: GetMacieSessionRequest) -> dict:
     out: dict = {}
     return out

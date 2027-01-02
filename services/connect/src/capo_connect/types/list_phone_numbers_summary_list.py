@@ -11,12 +11,14 @@ ListPhoneNumbersSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListPhoneNumbersSummaryList:
+def _deserialize_json(data: list) -> ListPhoneNumbersSummaryList:
     import capo_connect.types.list_phone_numbers_summary
 
     out: ListPhoneNumbersSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.list_phone_numbers_summary.deserialize_json(item))
+        out.append(
+            capo_connect.types.list_phone_numbers_summary._deserialize_json(item)
+        )
     return out

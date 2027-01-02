@@ -14,13 +14,13 @@ class ZeppelinMonitoringConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ZeppelinMonitoringConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ZeppelinMonitoringConfigurationDescription:
     out: ZeppelinMonitoringConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("LogLevel") is not None:
         import capo_kinesis_analytics_v2.types.log_level
 
         out["log_level"] = (
-            capo_kinesis_analytics_v2.types.log_level.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.log_level._deserialize_aws_json_1_1(
                 data["LogLevel"]
             )
         )

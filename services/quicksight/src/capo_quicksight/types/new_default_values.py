@@ -31,13 +31,13 @@ class NewDefaultValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NewDefaultValues) -> dict:
+def _serialize_json(value: NewDefaultValues) -> dict:
     out: dict = {}
     if "string_static_values" in value:
         import capo_quicksight.types.string_dataset_parameter_value_list
 
         out["StringStaticValues"] = (
-            capo_quicksight.types.string_dataset_parameter_value_list.serialize_json(
+            capo_quicksight.types.string_dataset_parameter_value_list._serialize_json(
                 value["string_static_values"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: NewDefaultValues) -> dict:
         import capo_quicksight.types.decimal_dataset_parameter_value_list
 
         out["DecimalStaticValues"] = (
-            capo_quicksight.types.decimal_dataset_parameter_value_list.serialize_json(
+            capo_quicksight.types.decimal_dataset_parameter_value_list._serialize_json(
                 value["decimal_static_values"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: NewDefaultValues) -> dict:
         import capo_quicksight.types.date_time_dataset_parameter_value_list
 
         out["DateTimeStaticValues"] = (
-            capo_quicksight.types.date_time_dataset_parameter_value_list.serialize_json(
+            capo_quicksight.types.date_time_dataset_parameter_value_list._serialize_json(
                 value["date_time_static_values"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: NewDefaultValues) -> dict:
         import capo_quicksight.types.integer_dataset_parameter_value_list
 
         out["IntegerStaticValues"] = (
-            capo_quicksight.types.integer_dataset_parameter_value_list.serialize_json(
+            capo_quicksight.types.integer_dataset_parameter_value_list._serialize_json(
                 value["integer_static_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NewDefaultValues:
+def _deserialize_json(data: dict) -> NewDefaultValues:
     out: NewDefaultValues = {}  # type: ignore[typeddict-item]
     if data.get("StringStaticValues") is not None:
         import capo_quicksight.types.string_dataset_parameter_value_list
 
         out["string_static_values"] = (
-            capo_quicksight.types.string_dataset_parameter_value_list.deserialize_json(
+            capo_quicksight.types.string_dataset_parameter_value_list._deserialize_json(
                 data["StringStaticValues"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> NewDefaultValues:
         import capo_quicksight.types.decimal_dataset_parameter_value_list
 
         out["decimal_static_values"] = (
-            capo_quicksight.types.decimal_dataset_parameter_value_list.deserialize_json(
+            capo_quicksight.types.decimal_dataset_parameter_value_list._deserialize_json(
                 data["DecimalStaticValues"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> NewDefaultValues:
         import capo_quicksight.types.date_time_dataset_parameter_value_list
 
         out["date_time_static_values"] = (
-            capo_quicksight.types.date_time_dataset_parameter_value_list.deserialize_json(
+            capo_quicksight.types.date_time_dataset_parameter_value_list._deserialize_json(
                 data["DateTimeStaticValues"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> NewDefaultValues:
         import capo_quicksight.types.integer_dataset_parameter_value_list
 
         out["integer_static_values"] = (
-            capo_quicksight.types.integer_dataset_parameter_value_list.deserialize_json(
+            capo_quicksight.types.integer_dataset_parameter_value_list._deserialize_json(
                 data["IntegerStaticValues"]
             )
         )

@@ -42,47 +42,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "EventDataStoreARNInvalidException":
-            raise capo_cloudtrail.errors.event_data_store_arn_invalid_exception.EventDataStoreARNInvalidException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.event_data_store_arn_invalid_exception.EventDataStoreARNInvalidException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EventDataStoreNotFoundException":
-            raise capo_cloudtrail.errors.event_data_store_not_found_exception.EventDataStoreNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.event_data_store_not_found_exception.EventDataStoreNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InactiveEventDataStoreException":
-            raise capo_cloudtrail.errors.inactive_event_data_store_exception.InactiveEventDataStoreException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.inactive_event_data_store_exception.InactiveEventDataStoreException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InsufficientEncryptionPolicyException":
-            raise capo_cloudtrail.errors.insufficient_encryption_policy_exception.InsufficientEncryptionPolicyException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.insufficient_encryption_policy_exception.InsufficientEncryptionPolicyException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidMaxResultsException":
-            raise capo_cloudtrail.errors.invalid_max_results_exception.InvalidMaxResultsException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_max_results_exception.InvalidMaxResultsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_cloudtrail.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cloudtrail.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoManagementAccountSLRExistsException":
-            raise capo_cloudtrail.errors.no_management_account_slr_exists_exception.NoManagementAccountSLRExistsException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.no_management_account_slr_exists_exception.NoManagementAccountSLRExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "QueryIdNotFoundException":
-            raise capo_cloudtrail.errors.query_id_not_found_exception.QueryIdNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.query_id_not_found_exception.QueryIdNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -93,7 +93,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.get_query_results_response.GetQueryResultsResponse:
     out: capo_cloudtrail.types.get_query_results_response.GetQueryResultsResponse = (
-        capo_cloudtrail.types.get_query_results_response.deserialize_aws_json_1_1(
+        capo_cloudtrail.types.get_query_results_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -104,7 +104,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.get_query_results_response.GetQueryResultsResponse:
     out: capo_cloudtrail.types.get_query_results_response.GetQueryResultsResponse = (
-        capo_cloudtrail.types.get_query_results_response.deserialize_aws_json_1_1(
+        capo_cloudtrail.types.get_query_results_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -156,7 +156,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CloudTrail_20131101.GetQueryResults"
     body: bytes | None = json.dumps(
-        capo_cloudtrail.types.get_query_results_request.serialize_aws_json_1_1(input_),
+        capo_cloudtrail.types.get_query_results_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

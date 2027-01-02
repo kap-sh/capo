@@ -20,7 +20,7 @@ class AwsRdsDbParameterGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbParameterGroup) -> dict:
+def _serialize_json(value: AwsRdsDbParameterGroup) -> dict:
     out: dict = {}
     if "db_parameter_group_name" in value:
         out["DbParameterGroupName"] = value["db_parameter_group_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsRdsDbParameterGroup) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbParameterGroup:
+def _deserialize_json(data: dict) -> AwsRdsDbParameterGroup:
     out: AwsRdsDbParameterGroup = {}  # type: ignore[typeddict-item]
     if data.get("DbParameterGroupName") is not None:
         out["db_parameter_group_name"] = data["DbParameterGroupName"]

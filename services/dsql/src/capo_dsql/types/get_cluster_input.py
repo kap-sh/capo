@@ -17,6 +17,6 @@ class GetClusterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetClusterInput) -> dict:
+def _serialize_json(value: GetClusterInput) -> dict:
     out: dict = {}
     return out

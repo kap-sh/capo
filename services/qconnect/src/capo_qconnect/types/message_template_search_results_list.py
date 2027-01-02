@@ -11,7 +11,7 @@ MessageTemplateSearchResultsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MessageTemplateSearchResultsList:
+def _deserialize_json(data: list) -> MessageTemplateSearchResultsList:
     import capo_qconnect.types.message_template_search_result_data
 
     out: MessageTemplateSearchResultsList = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> MessageTemplateSearchResultsList:
         if item is None:
             continue
         out.append(
-            capo_qconnect.types.message_template_search_result_data.deserialize_json(
+            capo_qconnect.types.message_template_search_result_data._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: MessageTemplateSearchResultsList) -> list[Any]:
+def _redact_sensitive(value: MessageTemplateSearchResultsList) -> list[Any]:
     import capo_qconnect.types.message_template_search_result_data
 
     return [
-        capo_qconnect.types.message_template_search_result_data.redact_sensitive(item)
+        capo_qconnect.types.message_template_search_result_data._redact_sensitive(item)
         for item in value
     ]

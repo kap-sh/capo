@@ -9,12 +9,12 @@ __listOfAlert: TypeAlias = list["capo_mediatailor.types.alert.Alert"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfAlert:
+def _deserialize_json(data: list) -> __listOfAlert:
     import capo_mediatailor.types.alert
 
     out: __listOfAlert = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediatailor.types.alert.deserialize_json(item))
+        out.append(capo_mediatailor.types.alert._deserialize_json(item))
     return out

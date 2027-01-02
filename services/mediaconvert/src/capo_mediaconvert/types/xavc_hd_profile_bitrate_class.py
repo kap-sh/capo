@@ -11,9 +11,9 @@ XavcHdProfileBitrateClass: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcHdProfileBitrateClass) -> str:
+def _serialize_json(value: XavcHdProfileBitrateClass) -> str:
     return value
 
 
-def deserialize_json(data: str) -> XavcHdProfileBitrateClass:
+def _deserialize_json(data: str) -> XavcHdProfileBitrateClass:
     return cast(XavcHdProfileBitrateClass, data)

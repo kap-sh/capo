@@ -32,7 +32,7 @@ CaCertificateSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaCertificateSource) -> dict:
+def _serialize_json(value: CaCertificateSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CaCertificateSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_json(value: CaCertificateSource) -> dict:
         raise SerializationError("CaCertificateSource: no variant present")
 
 
-def deserialize_json(data: dict) -> CaCertificateSource:
+def _deserialize_json(data: dict) -> CaCertificateSource:
     if data.get("inlinePem") is not None:
         return {"inlinePem": data["inlinePem"]}
     elif data.get("artifactId") is not None:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> CaCertificateSource:
         raise DeserializationError("CaCertificateSource: no recognized variant key")
 
 
-def redact_sensitive(value: CaCertificateSource) -> dict[str, Any]:
+def _redact_sensitive(value: CaCertificateSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inlinePem" in value:
         out["inlinePem"] = "*** Sensitive Data Redacted ***"

@@ -16,26 +16,26 @@ class ActiveSpeakerOnlyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveSpeakerOnlyConfiguration) -> dict:
+def _serialize_json(value: ActiveSpeakerOnlyConfiguration) -> dict:
     out: dict = {}
     if "active_speaker_position" in value:
         import capo_chime_sdk_media_pipelines.types.active_speaker_position
 
         out["ActiveSpeakerPosition"] = (
-            capo_chime_sdk_media_pipelines.types.active_speaker_position.serialize_json(
+            capo_chime_sdk_media_pipelines.types.active_speaker_position._serialize_json(
                 value["active_speaker_position"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ActiveSpeakerOnlyConfiguration:
+def _deserialize_json(data: dict) -> ActiveSpeakerOnlyConfiguration:
     out: ActiveSpeakerOnlyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ActiveSpeakerPosition") is not None:
         import capo_chime_sdk_media_pipelines.types.active_speaker_position
 
         out["active_speaker_position"] = (
-            capo_chime_sdk_media_pipelines.types.active_speaker_position.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.active_speaker_position._deserialize_json(
                 data["ActiveSpeakerPosition"]
             )
         )

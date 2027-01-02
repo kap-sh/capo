@@ -16,13 +16,13 @@ class DescribeTagsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeTagsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "resource_arns" in value:
         import capo_elastic_load_balancing_v2.types.resource_arns
 
-        capo_elastic_load_balancing_v2.types.resource_arns.serialize_query(
+        capo_elastic_load_balancing_v2.types.resource_arns._serialize_query(
             value["resource_arns"], pairs, f"{key_prefix}ResourceArns"
         )

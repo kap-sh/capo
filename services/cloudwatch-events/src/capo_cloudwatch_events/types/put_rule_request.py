@@ -43,7 +43,7 @@ class PutRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutRuleRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "schedule_expression" in value:
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: PutRuleRequest) -> dict:
     if "state" in value:
         import capo_cloudwatch_events.types.rule_state
 
-        out["State"] = capo_cloudwatch_events.types.rule_state.serialize_aws_json_1_1(
+        out["State"] = capo_cloudwatch_events.types.rule_state._serialize_aws_json_1_1(
             value["state"]
         )
     if "description" in value:
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: PutRuleRequest) -> dict:
     if "tags" in value:
         import capo_cloudwatch_events.types.tag_list
 
-        out["Tags"] = capo_cloudwatch_events.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_cloudwatch_events.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "event_bus_name" in value:

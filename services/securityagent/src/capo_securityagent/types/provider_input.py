@@ -60,7 +60,7 @@ ProviderInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderInput) -> dict:
+def _serialize_json(value: ProviderInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProviderInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -69,7 +69,7 @@ def serialize_json(value: ProviderInput) -> dict:
         import capo_securityagent.types.git_hub_integration_input
 
         return {
-            "github": capo_securityagent.types.git_hub_integration_input.serialize_json(
+            "github": capo_securityagent.types.git_hub_integration_input._serialize_json(
                 value["github"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: ProviderInput) -> dict:
         import capo_securityagent.types.git_lab_integration_input
 
         return {
-            "gitlab": capo_securityagent.types.git_lab_integration_input.serialize_json(
+            "gitlab": capo_securityagent.types.git_lab_integration_input._serialize_json(
                 value["gitlab"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_json(value: ProviderInput) -> dict:
         import capo_securityagent.types.bitbucket_integration_input
 
         return {
-            "bitbucket": capo_securityagent.types.bitbucket_integration_input.serialize_json(
+            "bitbucket": capo_securityagent.types.bitbucket_integration_input._serialize_json(
                 value["bitbucket"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_json(value: ProviderInput) -> dict:
         import capo_securityagent.types.confluence_integration_input
 
         return {
-            "confluence": capo_securityagent.types.confluence_integration_input.serialize_json(
+            "confluence": capo_securityagent.types.confluence_integration_input._serialize_json(
                 value["confluence"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_json(value: ProviderInput) -> dict:
         import capo_securityagent.types.azure_dev_ops_integration_input
 
         return {
-            "azureDevOps": capo_securityagent.types.azure_dev_ops_integration_input.serialize_json(
+            "azureDevOps": capo_securityagent.types.azure_dev_ops_integration_input._serialize_json(
                 value["azureDevOps"]
             )
         }
@@ -109,7 +109,7 @@ def serialize_json(value: ProviderInput) -> dict:
         import capo_securityagent.types.bitbucket_data_center_integration_input
 
         return {
-            "bitbucketDataCenter": capo_securityagent.types.bitbucket_data_center_integration_input.serialize_json(
+            "bitbucketDataCenter": capo_securityagent.types.bitbucket_data_center_integration_input._serialize_json(
                 value["bitbucketDataCenter"]
             )
         }
@@ -117,7 +117,7 @@ def serialize_json(value: ProviderInput) -> dict:
         import capo_securityagent.types.jira_integration_input
 
         return {
-            "jira": capo_securityagent.types.jira_integration_input.serialize_json(
+            "jira": capo_securityagent.types.jira_integration_input._serialize_json(
                 value["jira"]
             )
         }
@@ -125,13 +125,13 @@ def serialize_json(value: ProviderInput) -> dict:
         raise SerializationError("ProviderInput: no variant present")
 
 
-def redact_sensitive(value: ProviderInput) -> dict[str, Any]:
+def _redact_sensitive(value: ProviderInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "gitlab" in value:
         import capo_securityagent.types.git_lab_integration_input
 
         out["gitlab"] = (
-            capo_securityagent.types.git_lab_integration_input.redact_sensitive(
+            capo_securityagent.types.git_lab_integration_input._redact_sensitive(
                 value["gitlab"]
             )
         )

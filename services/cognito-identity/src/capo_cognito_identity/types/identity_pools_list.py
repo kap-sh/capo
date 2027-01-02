@@ -11,7 +11,7 @@ IdentityPoolsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IdentityPoolsList:
+def _deserialize_aws_json_1_1(data: list) -> IdentityPoolsList:
     import capo_cognito_identity.types.identity_pool_short_description
 
     out: IdentityPoolsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> IdentityPoolsList:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity.types.identity_pool_short_description.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.identity_pool_short_description._deserialize_aws_json_1_1(
                 item
             )
         )

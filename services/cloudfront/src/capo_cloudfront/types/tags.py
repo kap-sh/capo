@@ -16,19 +16,19 @@ class Tags(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Tags, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Tags, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "items" in value:
         import capo_cloudfront.types.tag_list
 
-        capo_cloudfront.types.tag_list.serialize_xml(value["items"], el, "Items")
+        capo_cloudfront.types.tag_list._serialize_xml(value["items"], el, "Items")
 
 
-def deserialize_xml(el: Element) -> Tags:
+def _deserialize_xml(el: Element) -> Tags:
     out: Tags = {}  # type: ignore[typeddict-item]
     child_items = el.find("Items")
     if child_items is not None:
         import capo_cloudfront.types.tag_list
 
-        out["items"] = capo_cloudfront.types.tag_list.deserialize_xml(child_items)
+        out["items"] = capo_cloudfront.types.tag_list._deserialize_xml(child_items)
     return out

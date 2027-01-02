@@ -22,7 +22,7 @@ class FilePath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FilePath:
+def _deserialize_json(data: dict) -> FilePath:
     out: FilePath = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> FilePath:
         import capo_codeguru_security.types.code_snippet
 
         out["code_snippet"] = (
-            capo_codeguru_security.types.code_snippet.deserialize_json(
+            capo_codeguru_security.types.code_snippet._deserialize_json(
                 data["codeSnippet"]
             )
         )

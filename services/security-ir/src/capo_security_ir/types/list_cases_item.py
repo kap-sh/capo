@@ -42,7 +42,7 @@ class ListCasesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCasesItem:
+def _deserialize_json(data: dict) -> ListCasesItem:
     out: ListCasesItem = {}  # type: ignore[typeddict-item]
     if data.get("caseId") is not None:
         out["case_id"] = data["caseId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ListCasesItem:
         import capo_security_ir.types._prelude.timestamp
 
         out["last_updated_date"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedDate"]
             )
         )
@@ -64,46 +64,48 @@ def deserialize_json(data: dict) -> ListCasesItem:
         import capo_security_ir.types.engagement_type
 
         out["engagement_type"] = (
-            capo_security_ir.types.engagement_type.deserialize_json(
+            capo_security_ir.types.engagement_type._deserialize_json(
                 data["engagementType"]
             )
         )
     if data.get("caseStatus") is not None:
         import capo_security_ir.types.case_status
 
-        out["case_status"] = capo_security_ir.types.case_status.deserialize_json(
+        out["case_status"] = capo_security_ir.types.case_status._deserialize_json(
             data["caseStatus"]
         )
     if data.get("createdDate") is not None:
         import capo_security_ir.types._prelude.timestamp
 
         out["created_date"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )
     if data.get("closedDate") is not None:
         import capo_security_ir.types._prelude.timestamp
 
-        out["closed_date"] = capo_security_ir.types._prelude.timestamp.deserialize_json(
-            data["closedDate"]
+        out["closed_date"] = (
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
+                data["closedDate"]
+            )
         )
     if data.get("resolverType") is not None:
         import capo_security_ir.types.resolver_type
 
-        out["resolver_type"] = capo_security_ir.types.resolver_type.deserialize_json(
+        out["resolver_type"] = capo_security_ir.types.resolver_type._deserialize_json(
             data["resolverType"]
         )
     if data.get("pendingAction") is not None:
         import capo_security_ir.types.pending_action
 
-        out["pending_action"] = capo_security_ir.types.pending_action.deserialize_json(
+        out["pending_action"] = capo_security_ir.types.pending_action._deserialize_json(
             data["pendingAction"]
         )
     return out
 
 
-def redact_sensitive(value: ListCasesItem) -> dict[str, Any]:
+def _redact_sensitive(value: ListCasesItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

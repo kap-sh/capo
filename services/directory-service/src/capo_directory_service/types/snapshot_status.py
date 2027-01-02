@@ -10,10 +10,10 @@ SnapshotStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> SnapshotStatus:
+def _deserialize_aws_json_1_1(data: str) -> SnapshotStatus:
     return cast(SnapshotStatus, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> SnapshotStatus:
+def _deserialize_cbor(data: str) -> SnapshotStatus:
     return cast(SnapshotStatus, data)

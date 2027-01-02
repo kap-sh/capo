@@ -11,19 +11,19 @@ DelegationSets: TypeAlias = list["capo_route_53.types.delegation_set.DelegationS
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DelegationSets:
+def _deserialize_xml(el: Element) -> DelegationSets:
     import capo_route_53.types.delegation_set
 
     out: DelegationSets = []
     for child in el.findall("DelegationSet"):
-        out.append(capo_route_53.types.delegation_set.deserialize_xml(child))
+        out.append(capo_route_53.types.delegation_set._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> DelegationSets:
+def _deserialize_xml_flat(parent: Element, tag: str) -> DelegationSets:
     import capo_route_53.types.delegation_set
 
     out: DelegationSets = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.delegation_set.deserialize_xml(child))
+        out.append(capo_route_53.types.delegation_set._deserialize_xml(child))
     return out

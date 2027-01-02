@@ -16,14 +16,14 @@ class GuardrailAutomatedReasoningInputTextReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAutomatedReasoningInputTextReference:
+def _deserialize_json(data: dict) -> GuardrailAutomatedReasoningInputTextReference:
     out: GuardrailAutomatedReasoningInputTextReference = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GuardrailAutomatedReasoningInputTextReference,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

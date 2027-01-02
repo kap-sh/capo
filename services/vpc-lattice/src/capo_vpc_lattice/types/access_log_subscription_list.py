@@ -11,7 +11,7 @@ AccessLogSubscriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessLogSubscriptionList:
+def _deserialize_json(data: list) -> AccessLogSubscriptionList:
     import capo_vpc_lattice.types.access_log_subscription_summary
 
     out: AccessLogSubscriptionList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AccessLogSubscriptionList:
         if item is None:
             continue
         out.append(
-            capo_vpc_lattice.types.access_log_subscription_summary.deserialize_json(
+            capo_vpc_lattice.types.access_log_subscription_summary._deserialize_json(
                 item
             )
         )

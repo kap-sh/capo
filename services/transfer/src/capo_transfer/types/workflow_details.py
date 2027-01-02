@@ -21,13 +21,13 @@ class WorkflowDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkflowDetails) -> dict:
+def _serialize_aws_json_1_1(value: WorkflowDetails) -> dict:
     out: dict = {}
     if "on_upload" in value:
         import capo_transfer.types.on_upload_workflow_details
 
         out["OnUpload"] = (
-            capo_transfer.types.on_upload_workflow_details.serialize_aws_json_1_1(
+            capo_transfer.types.on_upload_workflow_details._serialize_aws_json_1_1(
                 value["on_upload"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: WorkflowDetails) -> dict:
         import capo_transfer.types.on_partial_upload_workflow_details
 
         out["OnPartialUpload"] = (
-            capo_transfer.types.on_partial_upload_workflow_details.serialize_aws_json_1_1(
+            capo_transfer.types.on_partial_upload_workflow_details._serialize_aws_json_1_1(
                 value["on_partial_upload"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkflowDetails:
+def _deserialize_aws_json_1_1(data: dict) -> WorkflowDetails:
     out: WorkflowDetails = {}  # type: ignore[typeddict-item]
     if data.get("OnUpload") is not None:
         import capo_transfer.types.on_upload_workflow_details
 
         out["on_upload"] = (
-            capo_transfer.types.on_upload_workflow_details.deserialize_aws_json_1_1(
+            capo_transfer.types.on_upload_workflow_details._deserialize_aws_json_1_1(
                 data["OnUpload"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkflowDetails:
         import capo_transfer.types.on_partial_upload_workflow_details
 
         out["on_partial_upload"] = (
-            capo_transfer.types.on_partial_upload_workflow_details.deserialize_aws_json_1_1(
+            capo_transfer.types.on_partial_upload_workflow_details._deserialize_aws_json_1_1(
                 data["OnPartialUpload"]
             )
         )

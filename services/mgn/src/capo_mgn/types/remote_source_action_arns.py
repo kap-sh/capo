@@ -11,9 +11,9 @@ RemoteSourceActionArns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteSourceActionArns) -> list:
+def _serialize_json(value: RemoteSourceActionArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RemoteSourceActionArns:
+def _deserialize_json(data: list) -> RemoteSourceActionArns:
     return [item for item in data if item is not None]

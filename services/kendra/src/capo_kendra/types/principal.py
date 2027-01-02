@@ -23,15 +23,17 @@ class Principal(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Principal) -> dict:
+def _serialize_aws_json_1_1(value: Principal) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_kendra.types.principal_type
 
-    out["Type"] = capo_kendra.types.principal_type.serialize_aws_json_1_1(value["type"])
+    out["Type"] = capo_kendra.types.principal_type._serialize_aws_json_1_1(
+        value["type"]
+    )
     import capo_kendra.types.read_access_type
 
-    out["Access"] = capo_kendra.types.read_access_type.serialize_aws_json_1_1(
+    out["Access"] = capo_kendra.types.read_access_type._serialize_aws_json_1_1(
         value["access"]
     )
     if "data_source_id" in value:
@@ -39,7 +41,7 @@ def serialize_aws_json_1_1(value: Principal) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Principal:
+def _deserialize_aws_json_1_1(data: dict) -> Principal:
     out: Principal = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -48,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> Principal:
     if data.get("Type") is not None:
         import capo_kendra.types.principal_type
 
-        out["type"] = capo_kendra.types.principal_type.deserialize_aws_json_1_1(
+        out["type"] = capo_kendra.types.principal_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     else:
@@ -58,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> Principal:
     if data.get("Access") is not None:
         import capo_kendra.types.read_access_type
 
-        out["access"] = capo_kendra.types.read_access_type.deserialize_aws_json_1_1(
+        out["access"] = capo_kendra.types.read_access_type._deserialize_aws_json_1_1(
             data["Access"]
         )
     else:

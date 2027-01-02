@@ -9,21 +9,21 @@ OrderList: TypeAlias = list["capo_glue.types.order.Order"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrderList) -> list:
+def _serialize_aws_json_1_1(value: OrderList) -> list:
     import capo_glue.types.order
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.order.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.order._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> OrderList:
+def _deserialize_aws_json_1_1(data: list) -> OrderList:
     import capo_glue.types.order
 
     out: OrderList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.order.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.order._deserialize_aws_json_1_1(item))
     return out

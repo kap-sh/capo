@@ -17,26 +17,28 @@ class DocumentTypeListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DocumentTypeListItem:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentTypeListItem:
     out: DocumentTypeListItem = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
         out["page"] = data["Page"]
     if data.get("Type") is not None:
         import capo_comprehend.types.document_type
 
-        out["type"] = capo_comprehend.types.document_type.deserialize_aws_json_1_1(
+        out["type"] = capo_comprehend.types.document_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DocumentTypeListItem:
+def _deserialize_cbor(data: dict) -> DocumentTypeListItem:
     out: DocumentTypeListItem = {}  # type: ignore[typeddict-item]
     if data.get("Page") is not None:
         out["page"] = data["Page"]
     if data.get("Type") is not None:
         import capo_comprehend.types.document_type
 
-        out["type"] = capo_comprehend.types.document_type.deserialize_cbor(data["Type"])
+        out["type"] = capo_comprehend.types.document_type._deserialize_cbor(
+            data["Type"]
+        )
     return out

@@ -11,9 +11,9 @@ NotifyUseCaseList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NotifyUseCaseList) -> list:
+def _serialize_aws_json_1_0(value: NotifyUseCaseList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> NotifyUseCaseList:
+def _deserialize_aws_json_1_0(data: list) -> NotifyUseCaseList:
     return [item for item in data if item is not None]

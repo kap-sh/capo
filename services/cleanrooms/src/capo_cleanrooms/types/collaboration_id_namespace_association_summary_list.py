@@ -11,7 +11,7 @@ CollaborationIdNamespaceAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CollaborationIdNamespaceAssociationSummaryList:
+def _deserialize_json(data: list) -> CollaborationIdNamespaceAssociationSummaryList:
     import capo_cleanrooms.types.collaboration_id_namespace_association_summary
 
     out: CollaborationIdNamespaceAssociationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CollaborationIdNamespaceAssociationSummaryLi
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.collaboration_id_namespace_association_summary.deserialize_json(
+            capo_cleanrooms.types.collaboration_id_namespace_association_summary._deserialize_json(
                 item
             )
         )

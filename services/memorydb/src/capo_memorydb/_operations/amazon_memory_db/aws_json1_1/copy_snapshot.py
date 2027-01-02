@@ -38,35 +38,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidSnapshotStateFault":
-            raise capo_memorydb.errors.invalid_snapshot_state_fault.InvalidSnapshotStateFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_snapshot_state_fault.InvalidSnapshotStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SnapshotAlreadyExistsFault":
-            raise capo_memorydb.errors.snapshot_already_exists_fault.SnapshotAlreadyExistsFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.snapshot_already_exists_fault.SnapshotAlreadyExistsFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SnapshotNotFoundFault":
-            raise capo_memorydb.errors.snapshot_not_found_fault.SnapshotNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.snapshot_not_found_fault.SnapshotNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SnapshotQuotaExceededFault":
-            raise capo_memorydb.errors.snapshot_quota_exceeded_fault.SnapshotQuotaExceededFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.snapshot_quota_exceeded_fault.SnapshotQuotaExceededFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_aws_json_1_1(
+            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -77,7 +77,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.copy_snapshot_response.CopySnapshotResponse:
     out: capo_memorydb.types.copy_snapshot_response.CopySnapshotResponse = (
-        capo_memorydb.types.copy_snapshot_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.copy_snapshot_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -88,7 +88,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.copy_snapshot_response.CopySnapshotResponse:
     out: capo_memorydb.types.copy_snapshot_response.CopySnapshotResponse = (
-        capo_memorydb.types.copy_snapshot_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.copy_snapshot_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -140,7 +140,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonMemoryDB.CopySnapshot"
     body: bytes | None = json.dumps(
-        capo_memorydb.types.copy_snapshot_request.serialize_aws_json_1_1(input_),
+        capo_memorydb.types.copy_snapshot_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

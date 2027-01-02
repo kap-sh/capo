@@ -16,13 +16,13 @@ class OrganizationKubernetesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationKubernetesConfiguration) -> dict:
+def _serialize_json(value: OrganizationKubernetesConfiguration) -> dict:
     out: dict = {}
     if "audit_logs" in value:
         import capo_guardduty.types.organization_kubernetes_audit_logs_configuration
 
         out["auditLogs"] = (
-            capo_guardduty.types.organization_kubernetes_audit_logs_configuration.serialize_json(
+            capo_guardduty.types.organization_kubernetes_audit_logs_configuration._serialize_json(
                 value["audit_logs"]
             )
         )

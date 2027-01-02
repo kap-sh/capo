@@ -28,7 +28,7 @@ class CreateReferenceStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateReferenceStoreRequest) -> dict:
+def _serialize_json(value: CreateReferenceStoreRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -36,13 +36,13 @@ def serialize_json(value: CreateReferenceStoreRequest) -> dict:
     if "sse_config" in value:
         import capo_omics.types.sse_config
 
-        out["sseConfig"] = capo_omics.types.sse_config.serialize_json(
+        out["sseConfig"] = capo_omics.types.sse_config._serialize_json(
             value["sse_config"]
         )
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

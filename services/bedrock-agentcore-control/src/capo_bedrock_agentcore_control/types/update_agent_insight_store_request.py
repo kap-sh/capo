@@ -29,7 +29,7 @@ class UpdateAgentInsightStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentInsightStoreRequest) -> dict:
+def _serialize_json(value: UpdateAgentInsightStoreRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -37,7 +37,7 @@ def serialize_json(value: UpdateAgentInsightStoreRequest) -> dict:
         import capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status
 
         out["enablementStatus"] = (
-            capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status.serialize_json(
+            capo_bedrock_agentcore_control.types.agent_insight_store_enablement_status._serialize_json(
                 value["enablement_status"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateAgentInsightStoreRequest) -> dict:
         import capo_bedrock_agentcore_control.types.agent_insight_store_encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_bedrock_agentcore_control.types.agent_insight_store_encryption_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.agent_insight_store_encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )

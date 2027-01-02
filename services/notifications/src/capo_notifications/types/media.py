@@ -9,12 +9,12 @@ Media: TypeAlias = list["capo_notifications.types.media_element.MediaElement"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Media:
+def _deserialize_json(data: list) -> Media:
     import capo_notifications.types.media_element
 
     out: Media = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_notifications.types.media_element.deserialize_json(item))
+        out.append(capo_notifications.types.media_element._deserialize_json(item))
     return out

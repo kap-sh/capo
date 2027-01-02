@@ -39,13 +39,13 @@ class ReferenceLineLabelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceLineLabelConfiguration) -> dict:
+def _serialize_json(value: ReferenceLineLabelConfiguration) -> dict:
     out: dict = {}
     if "value_label_configuration" in value:
         import capo_quicksight.types.reference_line_value_label_configuration
 
         out["ValueLabelConfiguration"] = (
-            capo_quicksight.types.reference_line_value_label_configuration.serialize_json(
+            capo_quicksight.types.reference_line_value_label_configuration._serialize_json(
                 value["value_label_configuration"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: ReferenceLineLabelConfiguration) -> dict:
         import capo_quicksight.types.reference_line_custom_label_configuration
 
         out["CustomLabelConfiguration"] = (
-            capo_quicksight.types.reference_line_custom_label_configuration.serialize_json(
+            capo_quicksight.types.reference_line_custom_label_configuration._serialize_json(
                 value["custom_label_configuration"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: ReferenceLineLabelConfiguration) -> dict:
         import capo_quicksight.types.font_configuration
 
         out["FontConfiguration"] = (
-            capo_quicksight.types.font_configuration.serialize_json(
+            capo_quicksight.types.font_configuration._serialize_json(
                 value["font_configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: ReferenceLineLabelConfiguration) -> dict:
         import capo_quicksight.types.reference_line_label_horizontal_position
 
         out["HorizontalPosition"] = (
-            capo_quicksight.types.reference_line_label_horizontal_position.serialize_json(
+            capo_quicksight.types.reference_line_label_horizontal_position._serialize_json(
                 value["horizontal_position"]
             )
         )
@@ -79,20 +79,20 @@ def serialize_json(value: ReferenceLineLabelConfiguration) -> dict:
         import capo_quicksight.types.reference_line_label_vertical_position
 
         out["VerticalPosition"] = (
-            capo_quicksight.types.reference_line_label_vertical_position.serialize_json(
+            capo_quicksight.types.reference_line_label_vertical_position._serialize_json(
                 value["vertical_position"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ReferenceLineLabelConfiguration:
+def _deserialize_json(data: dict) -> ReferenceLineLabelConfiguration:
     out: ReferenceLineLabelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ValueLabelConfiguration") is not None:
         import capo_quicksight.types.reference_line_value_label_configuration
 
         out["value_label_configuration"] = (
-            capo_quicksight.types.reference_line_value_label_configuration.deserialize_json(
+            capo_quicksight.types.reference_line_value_label_configuration._deserialize_json(
                 data["ValueLabelConfiguration"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> ReferenceLineLabelConfiguration:
         import capo_quicksight.types.reference_line_custom_label_configuration
 
         out["custom_label_configuration"] = (
-            capo_quicksight.types.reference_line_custom_label_configuration.deserialize_json(
+            capo_quicksight.types.reference_line_custom_label_configuration._deserialize_json(
                 data["CustomLabelConfiguration"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> ReferenceLineLabelConfiguration:
         import capo_quicksight.types.font_configuration
 
         out["font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["FontConfiguration"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> ReferenceLineLabelConfiguration:
         import capo_quicksight.types.reference_line_label_horizontal_position
 
         out["horizontal_position"] = (
-            capo_quicksight.types.reference_line_label_horizontal_position.deserialize_json(
+            capo_quicksight.types.reference_line_label_horizontal_position._deserialize_json(
                 data["HorizontalPosition"]
             )
         )
@@ -126,20 +126,20 @@ def deserialize_json(data: dict) -> ReferenceLineLabelConfiguration:
         import capo_quicksight.types.reference_line_label_vertical_position
 
         out["vertical_position"] = (
-            capo_quicksight.types.reference_line_label_vertical_position.deserialize_json(
+            capo_quicksight.types.reference_line_label_vertical_position._deserialize_json(
                 data["VerticalPosition"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ReferenceLineLabelConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ReferenceLineLabelConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value_label_configuration" in value:
         import capo_quicksight.types.reference_line_value_label_configuration
 
         out["value_label_configuration"] = (
-            capo_quicksight.types.reference_line_value_label_configuration.redact_sensitive(
+            capo_quicksight.types.reference_line_value_label_configuration._redact_sensitive(
                 value["value_label_configuration"]
             )
         )

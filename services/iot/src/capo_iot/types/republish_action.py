@@ -23,7 +23,7 @@ class RepublishAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepublishAction) -> dict:
+def _serialize_json(value: RepublishAction) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["topic"] = value["topic"]
@@ -32,11 +32,11 @@ def serialize_json(value: RepublishAction) -> dict:
     if "headers" in value:
         import capo_iot.types.mqtt_headers
 
-        out["headers"] = capo_iot.types.mqtt_headers.serialize_json(value["headers"])
+        out["headers"] = capo_iot.types.mqtt_headers._serialize_json(value["headers"])
     return out
 
 
-def deserialize_json(data: dict) -> RepublishAction:
+def _deserialize_json(data: dict) -> RepublishAction:
     out: RepublishAction = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -51,5 +51,5 @@ def deserialize_json(data: dict) -> RepublishAction:
     if data.get("headers") is not None:
         import capo_iot.types.mqtt_headers
 
-        out["headers"] = capo_iot.types.mqtt_headers.deserialize_json(data["headers"])
+        out["headers"] = capo_iot.types.mqtt_headers._deserialize_json(data["headers"])
     return out

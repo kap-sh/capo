@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_chime.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_chime.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_chime.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_chime.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_chime.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_chime.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceFailureException":
-            raise capo_chime.errors.service_failure_exception.ServiceFailureException.from_json(
+            raise capo_chime.errors.service_failure_exception.ServiceFailureException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_chime.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_chime.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottledClientException":
-            raise capo_chime.errors.throttled_client_exception.ThrottledClientException.from_json(
+            raise capo_chime.errors.throttled_client_exception.ThrottledClientException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedClientException":
-            raise capo_chime.errors.unauthorized_client_exception.UnauthorizedClientException.from_json(
+            raise capo_chime.errors.unauthorized_client_exception.UnauthorizedClientException._from_json(
                 data, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_chime.types.get_account_response.GetAccountResponse:
     out: capo_chime.types.get_account_response.GetAccountResponse = (
-        capo_chime.types.get_account_response.deserialize_json(
+        capo_chime.types.get_account_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -83,7 +83,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_chime.types.get_account_response.GetAccountResponse:
     out: capo_chime.types.get_account_response.GetAccountResponse = (
-        capo_chime.types.get_account_response.deserialize_json(
+        capo_chime.types.get_account_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

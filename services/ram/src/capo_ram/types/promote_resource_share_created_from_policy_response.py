@@ -14,7 +14,7 @@ class PromoteResourceShareCreatedFromPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PromoteResourceShareCreatedFromPolicyResponse:
+def _deserialize_json(data: dict) -> PromoteResourceShareCreatedFromPolicyResponse:
     out: PromoteResourceShareCreatedFromPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("returnValue") is not None:
         out["return_value"] = data["returnValue"]

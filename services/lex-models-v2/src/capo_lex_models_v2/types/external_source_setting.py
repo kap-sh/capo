@@ -16,26 +16,26 @@ class ExternalSourceSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalSourceSetting) -> dict:
+def _serialize_json(value: ExternalSourceSetting) -> dict:
     out: dict = {}
     if "grammar_slot_type_setting" in value:
         import capo_lex_models_v2.types.grammar_slot_type_setting
 
         out["grammarSlotTypeSetting"] = (
-            capo_lex_models_v2.types.grammar_slot_type_setting.serialize_json(
+            capo_lex_models_v2.types.grammar_slot_type_setting._serialize_json(
                 value["grammar_slot_type_setting"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExternalSourceSetting:
+def _deserialize_json(data: dict) -> ExternalSourceSetting:
     out: ExternalSourceSetting = {}  # type: ignore[typeddict-item]
     if data.get("grammarSlotTypeSetting") is not None:
         import capo_lex_models_v2.types.grammar_slot_type_setting
 
         out["grammar_slot_type_setting"] = (
-            capo_lex_models_v2.types.grammar_slot_type_setting.deserialize_json(
+            capo_lex_models_v2.types.grammar_slot_type_setting._deserialize_json(
                 data["grammarSlotTypeSetting"]
             )
         )

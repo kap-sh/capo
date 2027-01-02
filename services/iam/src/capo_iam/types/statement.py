@@ -28,7 +28,7 @@ class Statement(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Statement:
+def _deserialize_query(el: Element) -> Statement:
     out: Statement = {}  # type: ignore[typeddict-item]
     child_source_policy_id = el.find("SourcePolicyId")
     if child_source_policy_id is not None:
@@ -37,21 +37,23 @@ def deserialize_query(el: Element) -> Statement:
     if child_source_policy_type is not None:
         import capo_iam.types.policy_source_type
 
-        out["source_policy_type"] = capo_iam.types.policy_source_type.deserialize_query(
-            child_source_policy_type
+        out["source_policy_type"] = (
+            capo_iam.types.policy_source_type._deserialize_query(
+                child_source_policy_type
+            )
         )
     child_start_position = el.find("StartPosition")
     if child_start_position is not None:
         import capo_iam.types.position
 
-        out["start_position"] = capo_iam.types.position.deserialize_query(
+        out["start_position"] = capo_iam.types.position._deserialize_query(
             child_start_position
         )
     child_end_position = el.find("EndPosition")
     if child_end_position is not None:
         import capo_iam.types.position
 
-        out["end_position"] = capo_iam.types.position.deserialize_query(
+        out["end_position"] = capo_iam.types.position._deserialize_query(
             child_end_position
         )
     return out

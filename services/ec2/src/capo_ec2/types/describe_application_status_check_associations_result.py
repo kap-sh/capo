@@ -24,7 +24,7 @@ class DescribeApplicationStatusCheckAssociationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DescribeApplicationStatusCheckAssociationsResult:
     out: DescribeApplicationStatusCheckAssociationsResult = {}  # type: ignore[typeddict-item]
@@ -33,7 +33,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.application_status_check_association_set
 
         out["associations"] = (
-            capo_ec2.types.application_status_check_association_set.deserialize_ec2_query(
+            capo_ec2.types.application_status_check_association_set._deserialize_ec2_query(
                 child_associations
             )
         )
@@ -44,5 +44,5 @@ def deserialize_ec2_query(
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

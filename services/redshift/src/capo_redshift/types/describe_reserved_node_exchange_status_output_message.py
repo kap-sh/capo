@@ -21,7 +21,7 @@ class DescribeReservedNodeExchangeStatusOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeReservedNodeExchangeStatusOutputMessage:
+def _deserialize_query(el: Element) -> DescribeReservedNodeExchangeStatusOutputMessage:
     out: DescribeReservedNodeExchangeStatusOutputMessage = {}  # type: ignore[typeddict-item]
     child_reserved_node_exchange_status_details = el.find(
         "ReservedNodeExchangeStatusDetails"
@@ -30,7 +30,7 @@ def deserialize_query(el: Element) -> DescribeReservedNodeExchangeStatusOutputMe
         import capo_redshift.types.reserved_node_exchange_status_list
 
         out["reserved_node_exchange_status_details"] = (
-            capo_redshift.types.reserved_node_exchange_status_list.deserialize_query(
+            capo_redshift.types.reserved_node_exchange_status_list._deserialize_query(
                 child_reserved_node_exchange_status_details
             )
         )

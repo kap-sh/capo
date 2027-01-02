@@ -15,7 +15,7 @@ class InstanceIdFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceIdFilter) -> dict:
+def _serialize_json(value: InstanceIdFilter) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     out["operator"] = value["operator"]

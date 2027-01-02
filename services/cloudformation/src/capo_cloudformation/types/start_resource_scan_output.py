@@ -18,7 +18,7 @@ class StartResourceScanOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StartResourceScanOutput:
+def _deserialize_query(el: Element) -> StartResourceScanOutput:
     out: StartResourceScanOutput = {}  # type: ignore[typeddict-item]
     child_resource_scan_id = el.find("ResourceScanId")
     if child_resource_scan_id is not None:

@@ -22,7 +22,7 @@ class HttpEndpointConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpEndpointConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: HttpEndpointConfiguration) -> dict:
     out: dict = {}
     out["Url"] = value["url"]
     if "name" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: HttpEndpointConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: HttpEndpointConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: HttpEndpointConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

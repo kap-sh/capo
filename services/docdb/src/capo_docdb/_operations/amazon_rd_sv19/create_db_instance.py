@@ -50,63 +50,63 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationNotFound":
-            raise capo_docdb.errors.authorization_not_found_fault.AuthorizationNotFoundFault.from_query(
+            raise capo_docdb.errors.authorization_not_found_fault.AuthorizationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":
-            raise capo_docdb.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_docdb.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceAlreadyExists":
-            raise capo_docdb.errors.db_instance_already_exists_fault.DBInstanceAlreadyExistsFault.from_query(
+            raise capo_docdb.errors.db_instance_already_exists_fault.DBInstanceAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBParameterGroupNotFound":
-            raise capo_docdb.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault.from_query(
+            raise capo_docdb.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSecurityGroupNotFound":
-            raise capo_docdb.errors.db_security_group_not_found_fault.DBSecurityGroupNotFoundFault.from_query(
+            raise capo_docdb.errors.db_security_group_not_found_fault.DBSecurityGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSubnetGroupDoesNotCoverEnoughAZs":
-            raise capo_docdb.errors.db_subnet_group_does_not_cover_enough_a_zs.DBSubnetGroupDoesNotCoverEnoughAZs.from_query(
+            raise capo_docdb.errors.db_subnet_group_does_not_cover_enough_a_zs.DBSubnetGroupDoesNotCoverEnoughAZs._from_query(
                 error_el, message, response=response
             )
         case "DBSubnetGroupNotFoundFault":
-            raise capo_docdb.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault.from_query(
+            raise capo_docdb.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InstanceQuotaExceeded":
-            raise capo_docdb.errors.instance_quota_exceeded_fault.InstanceQuotaExceededFault.from_query(
+            raise capo_docdb.errors.instance_quota_exceeded_fault.InstanceQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientDBInstanceCapacity":
-            raise capo_docdb.errors.insufficient_db_instance_capacity_fault.InsufficientDBInstanceCapacityFault.from_query(
+            raise capo_docdb.errors.insufficient_db_instance_capacity_fault.InsufficientDBInstanceCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_docdb.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_docdb.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_docdb.errors.invalid_subnet.InvalidSubnet.from_query(
+            raise capo_docdb.errors.invalid_subnet.InvalidSubnet._from_query(
                 error_el, message, response=response
             )
         case "InvalidVPCNetworkStateFault":
-            raise capo_docdb.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault.from_query(
+            raise capo_docdb.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault._from_query(
                 error_el, message, response=response
             )
         case "KMSKeyNotAccessibleFault":
-            raise capo_docdb.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault.from_query(
+            raise capo_docdb.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault._from_query(
                 error_el, message, response=response
             )
         case "StorageQuotaExceeded":
-            raise capo_docdb.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault.from_query(
+            raise capo_docdb.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "StorageTypeNotSupported":
-            raise capo_docdb.errors.storage_type_not_supported_fault.StorageTypeNotSupportedFault.from_query(
+            raise capo_docdb.errors.storage_type_not_supported_fault.StorageTypeNotSupportedFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -119,7 +119,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateDBInstanceResult")
     out: capo_docdb.types.create_db_instance_result.CreateDBInstanceResult = (
-        capo_docdb.types.create_db_instance_result.deserialize_query(
+        capo_docdb.types.create_db_instance_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -132,7 +132,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateDBInstanceResult")
     out: capo_docdb.types.create_db_instance_result.CreateDBInstanceResult = (
-        capo_docdb.types.create_db_instance_result.deserialize_query(
+        capo_docdb.types.create_db_instance_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -185,7 +185,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateDBInstance"))
     pairs.append(("Version", "2014-10-31"))
-    capo_docdb.types.create_db_instance_message.serialize_query(input_, pairs, "")
+    capo_docdb.types.create_db_instance_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

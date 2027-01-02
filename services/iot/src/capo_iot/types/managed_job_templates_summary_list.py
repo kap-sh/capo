@@ -11,12 +11,12 @@ ManagedJobTemplatesSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedJobTemplatesSummaryList:
+def _deserialize_json(data: list) -> ManagedJobTemplatesSummaryList:
     import capo_iot.types.managed_job_template_summary
 
     out: ManagedJobTemplatesSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.managed_job_template_summary.deserialize_json(item))
+        out.append(capo_iot.types.managed_job_template_summary._deserialize_json(item))
     return out

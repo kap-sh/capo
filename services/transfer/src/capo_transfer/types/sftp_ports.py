@@ -11,18 +11,18 @@ SftpPorts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SftpPorts) -> list:
+def _serialize_aws_json_1_1(value: SftpPorts) -> list:
     import capo_transfer.types.sftp_port_with_options
 
     out: list = []
     for item in value:
         out.append(
-            capo_transfer.types.sftp_port_with_options.serialize_aws_json_1_1(item)
+            capo_transfer.types.sftp_port_with_options._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SftpPorts:
+def _deserialize_aws_json_1_1(data: list) -> SftpPorts:
     import capo_transfer.types.sftp_port_with_options
 
     out: SftpPorts = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> SftpPorts:
         if item is None:
             continue
         out.append(
-            capo_transfer.types.sftp_port_with_options.deserialize_aws_json_1_1(item)
+            capo_transfer.types.sftp_port_with_options._deserialize_aws_json_1_1(item)
         )
     return out

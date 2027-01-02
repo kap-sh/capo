@@ -63,7 +63,7 @@ class BatchGetSessionItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetSessionItem:
+def _deserialize_json(data: dict) -> BatchGetSessionItem:
     out: BatchGetSessionItem = {}  # type: ignore[typeddict-item]
     if data.get("farmId") is not None:
         out["farm_id"] = data["farmId"]
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> BatchGetSessionItem:
     if data.get("startedAt") is not None:
         import capo_deadline.types.started_at
 
-        out["started_at"] = capo_deadline.types.started_at.deserialize_json(
+        out["started_at"] = capo_deadline.types.started_at._deserialize_json(
             data["startedAt"]
         )
     else:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> BatchGetSessionItem:
         import capo_deadline.types.session_lifecycle_status
 
         out["lifecycle_status"] = (
-            capo_deadline.types.session_lifecycle_status.deserialize_json(
+            capo_deadline.types.session_lifecycle_status._deserialize_json(
                 data["lifecycleStatus"]
             )
         )
@@ -116,19 +116,21 @@ def deserialize_json(data: dict) -> BatchGetSessionItem:
     if data.get("endedAt") is not None:
         import capo_deadline.types.ended_at
 
-        out["ended_at"] = capo_deadline.types.ended_at.deserialize_json(data["endedAt"])
+        out["ended_at"] = capo_deadline.types.ended_at._deserialize_json(
+            data["endedAt"]
+        )
     if data.get("targetLifecycleStatus") is not None:
         import capo_deadline.types.session_lifecycle_target_status
 
         out["target_lifecycle_status"] = (
-            capo_deadline.types.session_lifecycle_target_status.deserialize_json(
+            capo_deadline.types.session_lifecycle_target_status._deserialize_json(
                 data["targetLifecycleStatus"]
             )
         )
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -136,21 +138,23 @@ def deserialize_json(data: dict) -> BatchGetSessionItem:
     if data.get("log") is not None:
         import capo_deadline.types.log_configuration
 
-        out["log"] = capo_deadline.types.log_configuration.deserialize_json(data["log"])
+        out["log"] = capo_deadline.types.log_configuration._deserialize_json(
+            data["log"]
+        )
     else:
         raise DeserializationError("BatchGetSessionItem.log required")
     if data.get("hostProperties") is not None:
         import capo_deadline.types.host_properties_response
 
         out["host_properties"] = (
-            capo_deadline.types.host_properties_response.deserialize_json(
+            capo_deadline.types.host_properties_response._deserialize_json(
                 data["hostProperties"]
             )
         )
     if data.get("workerLog") is not None:
         import capo_deadline.types.log_configuration
 
-        out["worker_log"] = capo_deadline.types.log_configuration.deserialize_json(
+        out["worker_log"] = capo_deadline.types.log_configuration._deserialize_json(
             data["workerLog"]
         )
     return out

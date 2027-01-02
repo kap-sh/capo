@@ -16,7 +16,7 @@ class LaunchTemplate(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LaunchTemplate:
+def _deserialize_query(el: Element) -> LaunchTemplate:
     out: LaunchTemplate = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:

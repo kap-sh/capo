@@ -17,12 +17,12 @@ class ListAppsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppsResult:
+def _deserialize_json(data: dict) -> ListAppsResult:
     out: ListAppsResult = {}  # type: ignore[typeddict-item]
     if data.get("apps") is not None:
         import capo_amplify.types.apps
 
-        out["apps"] = capo_amplify.types.apps.deserialize_json(data["apps"])
+        out["apps"] = capo_amplify.types.apps._deserialize_json(data["apps"])
     else:
         out["apps"] = []
     if data.get("nextToken") is not None:
@@ -30,10 +30,10 @@ def deserialize_json(data: dict) -> ListAppsResult:
     return out
 
 
-def redact_sensitive(value: ListAppsResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListAppsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "apps" in value:
         import capo_amplify.types.apps
 
-        out["apps"] = capo_amplify.types.apps.redact_sensitive(value["apps"])
+        out["apps"] = capo_amplify.types.apps._redact_sensitive(value["apps"])
     return out

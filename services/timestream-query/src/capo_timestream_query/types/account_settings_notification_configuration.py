@@ -18,13 +18,13 @@ class AccountSettingsNotificationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountSettingsNotificationConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: AccountSettingsNotificationConfiguration) -> dict:
     out: dict = {}
     if "sns_configuration" in value:
         import capo_timestream_query.types.sns_configuration
 
         out["SnsConfiguration"] = (
-            capo_timestream_query.types.sns_configuration.serialize_aws_json_1_0(
+            capo_timestream_query.types.sns_configuration._serialize_aws_json_1_0(
                 value["sns_configuration"]
             )
         )
@@ -32,13 +32,13 @@ def serialize_aws_json_1_0(value: AccountSettingsNotificationConfiguration) -> d
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AccountSettingsNotificationConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> AccountSettingsNotificationConfiguration:
     out: AccountSettingsNotificationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SnsConfiguration") is not None:
         import capo_timestream_query.types.sns_configuration
 
         out["sns_configuration"] = (
-            capo_timestream_query.types.sns_configuration.deserialize_aws_json_1_0(
+            capo_timestream_query.types.sns_configuration._deserialize_aws_json_1_0(
                 data["SnsConfiguration"]
             )
         )

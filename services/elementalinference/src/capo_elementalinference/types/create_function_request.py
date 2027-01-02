@@ -39,12 +39,12 @@ class CreateFunctionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFunctionRequest) -> dict:
+def _serialize_json(value: CreateFunctionRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_elementalinference.types.function_target
 
-    out["target"] = capo_elementalinference.types.function_target.serialize_json(
+    out["target"] = capo_elementalinference.types.function_target._serialize_json(
         value["target"]
     )
     out["requestExpression"] = value["request_expression"]
@@ -56,20 +56,20 @@ def serialize_json(value: CreateFunctionRequest) -> dict:
         import capo_elementalinference.types.event_bridge_delivery_mode
 
         out["eventBridgeDelivery"] = (
-            capo_elementalinference.types.event_bridge_delivery_mode.serialize_json(
+            capo_elementalinference.types.event_bridge_delivery_mode._serialize_json(
                 value["event_bridge_delivery"]
             )
         )
     if "tags" in value:
         import capo_elementalinference.types.tag_map
 
-        out["tags"] = capo_elementalinference.types.tag_map.serialize_json(
+        out["tags"] = capo_elementalinference.types.tag_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateFunctionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFunctionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_expression" in value:
         out["request_expression"] = "*** Sensitive Data Redacted ***"

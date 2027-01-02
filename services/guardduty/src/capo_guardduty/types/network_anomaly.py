@@ -30,7 +30,7 @@ class NetworkAnomaly(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkAnomaly:
+def _deserialize_json(data: dict) -> NetworkAnomaly:
     out: NetworkAnomaly = {}  # type: ignore[typeddict-item]
     if data.get("baselineBytes") is not None:
         out["baseline_bytes"] = data["baselineBytes"]

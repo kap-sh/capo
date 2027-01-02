@@ -11,7 +11,7 @@ OrganizationalUnits: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OrganizationalUnits:
+def _deserialize_aws_json_1_1(data: list) -> OrganizationalUnits:
     import capo_organizations.types.organizational_unit
 
     out: OrganizationalUnits = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> OrganizationalUnits:
         if item is None:
             continue
         out.append(
-            capo_organizations.types.organizational_unit.deserialize_aws_json_1_1(item)
+            capo_organizations.types.organizational_unit._deserialize_aws_json_1_1(item)
         )
     return out

@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestError":
-            raise capo_wickr.errors.bad_request_error.BadRequestError.from_json(
+            raise capo_wickr.errors.bad_request_error.BadRequestError._from_json(
                 data, message, response=response
             )
         case "ForbiddenError":
-            raise capo_wickr.errors.forbidden_error.ForbiddenError.from_json(
+            raise capo_wickr.errors.forbidden_error.ForbiddenError._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_wickr.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_wickr.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case "RateLimitError":
-            raise capo_wickr.errors.rate_limit_error.RateLimitError.from_json(
+            raise capo_wickr.errors.rate_limit_error.RateLimitError._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundError":
-            raise capo_wickr.errors.resource_not_found_error.ResourceNotFoundError.from_json(
+            raise capo_wickr.errors.resource_not_found_error.ResourceNotFoundError._from_json(
                 data, message, response=response
             )
         case "UnauthorizedError":
-            raise capo_wickr.errors.unauthorized_error.UnauthorizedError.from_json(
+            raise capo_wickr.errors.unauthorized_error.UnauthorizedError._from_json(
                 data, message, response=response
             )
         case "ValidationError":
-            raise capo_wickr.errors.validation_error.ValidationError.from_json(
+            raise capo_wickr.errors.validation_error.ValidationError._from_json(
                 data, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_wickr.types.register_oidc_config_test_response.RegisterOidcConfigTestResponse:
-    out: capo_wickr.types.register_oidc_config_test_response.RegisterOidcConfigTestResponse = capo_wickr.types.register_oidc_config_test_response.deserialize_json(
+    out: capo_wickr.types.register_oidc_config_test_response.RegisterOidcConfigTestResponse = capo_wickr.types.register_oidc_config_test_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -80,7 +80,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_wickr.types.register_oidc_config_test_response.RegisterOidcConfigTestResponse:
-    out: capo_wickr.types.register_oidc_config_test_response.RegisterOidcConfigTestResponse = capo_wickr.types.register_oidc_config_test_response.deserialize_json(
+    out: capo_wickr.types.register_oidc_config_test_response.RegisterOidcConfigTestResponse = capo_wickr.types.register_oidc_config_test_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -131,7 +131,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_wickr.types.register_oidc_config_test_request.serialize_json(input_),
+        capo_wickr.types.register_oidc_config_test_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

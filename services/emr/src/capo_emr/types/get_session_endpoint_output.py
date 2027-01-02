@@ -23,7 +23,7 @@ class GetSessionEndpointOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSessionEndpointOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetSessionEndpointOutput:
     out: GetSessionEndpointOutput = {}  # type: ignore[typeddict-item]
     if data.get("Endpoint") is not None:
         out["endpoint"] = data["Endpoint"]
@@ -33,27 +33,27 @@ def deserialize_aws_json_1_1(data: dict) -> GetSessionEndpointOutput:
         import capo_emr.types.date
 
         out["auth_token_expiration_time"] = (
-            capo_emr.types.date.deserialize_aws_json_1_1(
+            capo_emr.types.date._deserialize_aws_json_1_1(
                 data["AuthTokenExpirationTime"]
             )
         )
     if data.get("Credentials") is not None:
         import capo_emr.types.credentials
 
-        out["credentials"] = capo_emr.types.credentials.deserialize_aws_json_1_1(
+        out["credentials"] = capo_emr.types.credentials._deserialize_aws_json_1_1(
             data["Credentials"]
         )
     return out
 
 
-def redact_sensitive(value: GetSessionEndpointOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetSessionEndpointOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_token" in value:
         out["auth_token"] = "*** Sensitive Data Redacted ***"
     if "credentials" in value:
         import capo_emr.types.credentials
 
-        out["credentials"] = capo_emr.types.credentials.redact_sensitive(
+        out["credentials"] = capo_emr.types.credentials._redact_sensitive(
             value["credentials"]
         )
     return out

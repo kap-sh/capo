@@ -11,19 +11,19 @@ CidrBlockSet: TypeAlias = list["capo_ec2.types.cidr_block.CidrBlock"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CidrBlockSet:
+def _deserialize_ec2_query(el: Element) -> CidrBlockSet:
     import capo_ec2.types.cidr_block
 
     out: CidrBlockSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.cidr_block.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.cidr_block._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> CidrBlockSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> CidrBlockSet:
     import capo_ec2.types.cidr_block
 
     out: CidrBlockSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.cidr_block.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.cidr_block._deserialize_ec2_query(child))
     return out

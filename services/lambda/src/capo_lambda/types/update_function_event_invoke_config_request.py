@@ -34,7 +34,7 @@ class UpdateFunctionEventInvokeConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFunctionEventInvokeConfigRequest) -> dict:
+def _serialize_json(value: UpdateFunctionEventInvokeConfigRequest) -> dict:
     out: dict = {}
     if "maximum_retry_attempts" in value:
         out["MaximumRetryAttempts"] = value["maximum_retry_attempts"]
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateFunctionEventInvokeConfigRequest) -> dict:
     if "destination_config" in value:
         import capo_lambda.types.destination_config
 
-        out["DestinationConfig"] = capo_lambda.types.destination_config.serialize_json(
+        out["DestinationConfig"] = capo_lambda.types.destination_config._serialize_json(
             value["destination_config"]
         )
     return out

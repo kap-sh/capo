@@ -50,7 +50,7 @@ class Meeting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Meeting:
+def _deserialize_json(data: dict) -> Meeting:
     out: Meeting = {}  # type: ignore[typeddict-item]
     if data.get("MeetingId") is not None:
         out["meeting_id"] = data["MeetingId"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Meeting:
         import capo_chime_sdk_meetings.types.media_placement
 
         out["media_placement"] = (
-            capo_chime_sdk_meetings.types.media_placement.deserialize_json(
+            capo_chime_sdk_meetings.types.media_placement._deserialize_json(
                 data["MediaPlacement"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> Meeting:
         import capo_chime_sdk_meetings.types.meeting_features_configuration
 
         out["meeting_features"] = (
-            capo_chime_sdk_meetings.types.meeting_features_configuration.deserialize_json(
+            capo_chime_sdk_meetings.types.meeting_features_configuration._deserialize_json(
                 data["MeetingFeatures"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> Meeting:
         import capo_chime_sdk_meetings.types.tenant_id_list
 
         out["tenant_ids"] = (
-            capo_chime_sdk_meetings.types.tenant_id_list.deserialize_json(
+            capo_chime_sdk_meetings.types.tenant_id_list._deserialize_json(
                 data["TenantIds"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> Meeting:
     return out
 
 
-def redact_sensitive(value: Meeting) -> dict[str, Any]:
+def _redact_sensitive(value: Meeting) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "meeting_host_id" in value:
         out["meeting_host_id"] = "*** Sensitive Data Redacted ***"

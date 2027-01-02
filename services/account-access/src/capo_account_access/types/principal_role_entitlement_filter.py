@@ -20,12 +20,12 @@ class PrincipalRoleEntitlementFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalRoleEntitlementFilter) -> dict:
+def _serialize_json(value: PrincipalRoleEntitlementFilter) -> dict:
     out: dict = {}
     if "principal" in value:
         import capo_account_access.types.principal_filter
 
-        out["principal"] = capo_account_access.types.principal_filter.serialize_json(
+        out["principal"] = capo_account_access.types.principal_filter._serialize_json(
             value["principal"]
         )
     if "role_arn" in value:

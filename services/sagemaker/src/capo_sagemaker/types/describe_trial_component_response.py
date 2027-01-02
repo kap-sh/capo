@@ -82,7 +82,7 @@ class DescribeTrialComponentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTrialComponentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTrialComponentResponse:
     out: DescribeTrialComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrialComponentName") is not None:
         out["trial_component_name"] = data["TrialComponentName"]
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrialComponentResponse:
         import capo_sagemaker.types.trial_component_source
 
         out["source"] = (
-            capo_sagemaker.types.trial_component_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_source._deserialize_aws_json_1_1(
                 data["Source"]
             )
         )
@@ -102,39 +102,39 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrialComponentResponse:
         import capo_sagemaker.types.trial_component_status
 
         out["status"] = (
-            capo_sagemaker.types.trial_component_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrialComponentResponse:
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrialComponentResponse:
         import capo_sagemaker.types.trial_component_parameters
 
         out["parameters"] = (
-            capo_sagemaker.types.trial_component_parameters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_parameters._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrialComponentResponse:
         import capo_sagemaker.types.trial_component_artifacts
 
         out["input_artifacts"] = (
-            capo_sagemaker.types.trial_component_artifacts.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_artifacts._deserialize_aws_json_1_1(
                 data["InputArtifacts"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrialComponentResponse:
         import capo_sagemaker.types.trial_component_artifacts
 
         out["output_artifacts"] = (
-            capo_sagemaker.types.trial_component_artifacts.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_artifacts._deserialize_aws_json_1_1(
                 data["OutputArtifacts"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrialComponentResponse:
         import capo_sagemaker.types.metadata_properties
 
         out["metadata_properties"] = (
-            capo_sagemaker.types.metadata_properties.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metadata_properties._deserialize_aws_json_1_1(
                 data["MetadataProperties"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrialComponentResponse:
         import capo_sagemaker.types.trial_component_metric_summaries
 
         out["metrics"] = (
-            capo_sagemaker.types.trial_component_metric_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_metric_summaries._deserialize_aws_json_1_1(
                 data["Metrics"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrialComponentResponse:
         import capo_sagemaker.types.trial_component_sources
 
         out["sources"] = (
-            capo_sagemaker.types.trial_component_sources.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_sources._deserialize_aws_json_1_1(
                 data["Sources"]
             )
         )

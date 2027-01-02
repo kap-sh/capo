@@ -8,6 +8,6 @@ class DeleteRuntimeAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteRuntimeAliasResponse:
+def _deserialize_json(data: dict) -> DeleteRuntimeAliasResponse:
     out: DeleteRuntimeAliasResponse = {}  # type: ignore[typeddict-item]
     return out

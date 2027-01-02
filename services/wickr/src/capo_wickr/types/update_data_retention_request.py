@@ -17,11 +17,11 @@ class UpdateDataRetentionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataRetentionRequest) -> dict:
+def _serialize_json(value: UpdateDataRetentionRequest) -> dict:
     out: dict = {}
     import capo_wickr.types.data_retention_action_type
 
-    out["actionType"] = capo_wickr.types.data_retention_action_type.serialize_json(
+    out["actionType"] = capo_wickr.types.data_retention_action_type._serialize_json(
         value["action_type"]
     )
     return out

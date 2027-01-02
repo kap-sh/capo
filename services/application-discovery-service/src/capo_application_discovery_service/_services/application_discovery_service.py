@@ -212,7 +212,7 @@ class ApplicationDiscoveryServiceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ApplicationDiscoveryServiceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -285,7 +285,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateConfigurationItemsToApplication"),
         )
@@ -335,7 +335,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteAgents")
         )
         input_: capo_application_discovery_service.types.batch_delete_agents_request.BatchDeleteAgentsRequest = {
@@ -388,7 +388,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteImportData")
         )
         input_: capo_application_discovery_service.types.batch_delete_import_data_request.BatchDeleteImportDataRequest = {
@@ -447,7 +447,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_application_discovery_service.types.create_application_request.CreateApplicationRequest = {
@@ -503,7 +503,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTags")
         )
         input_: capo_application_discovery_service.types.create_tags_request.CreateTagsRequest = {
@@ -553,7 +553,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplications")
         )
         input_: capo_application_discovery_service.types.delete_applications_request.DeleteApplicationsRequest = {
@@ -607,7 +607,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTags")
         )
         input_: capo_application_discovery_service.types.delete_tags_request.DeleteTagsRequest = {
@@ -677,11 +677,11 @@ class ApplicationDiscoveryServiceClient:
         ) -> dict[str, Any]:
             import capo_application_discovery_service.types.describe_agents_response
 
-            return capo_application_discovery_service.types.describe_agents_response.redact_sensitive(
+            return capo_application_discovery_service.types.describe_agents_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAgents", redact_output=_redact_output),
         )
@@ -770,7 +770,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBatchDeleteConfigurationTask")
         )
         input_: capo_application_discovery_service.types.describe_batch_delete_configuration_task_request.DescribeBatchDeleteConfigurationTaskRequest = {
@@ -819,7 +819,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigurations")
         )
         input_: capo_application_discovery_service.types.describe_configurations_request.DescribeConfigurationsRequest = {
@@ -880,7 +880,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeContinuousExports")
         )
         input_: capo_application_discovery_service.types.describe_continuous_exports_request.DescribeContinuousExportsRequest = {}
@@ -974,7 +974,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExportConfigurations")
         )
         input_: capo_application_discovery_service.types.describe_export_configurations_request.DescribeExportConfigurationsRequest = {}
@@ -1071,7 +1071,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExportTasks")
         )
         input_: capo_application_discovery_service.types.describe_export_tasks_request.DescribeExportTasksRequest = {}
@@ -1170,7 +1170,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImportTasks")
         )
         input_: capo_application_discovery_service.types.describe_import_tasks_request.DescribeImportTasksRequest = {}
@@ -1264,7 +1264,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTags")
         )
         input_: capo_application_discovery_service.types.describe_tags_request.DescribeTagsRequest = {}
@@ -1349,7 +1349,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateConfigurationItemsFromApplication"),
         )
@@ -1397,7 +1397,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportConfigurations")
         )
 
@@ -1439,7 +1439,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDiscoverySummary")
         )
         input_: capo_application_discovery_service.types.get_discovery_summary_request.GetDiscoverySummaryRequest = {}
@@ -1503,7 +1503,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurations")
         )
         input_: capo_application_discovery_service.types.list_configurations_request.ListConfigurationsRequest = {
@@ -1614,7 +1614,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServerNeighbors")
         )
         input_: capo_application_discovery_service.types.list_server_neighbors_request.ListServerNeighborsRequest = {
@@ -1675,7 +1675,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBatchDeleteConfigurationTask")
         )
         input_: capo_application_discovery_service.types.start_batch_delete_configuration_task_request.StartBatchDeleteConfigurationTaskRequest = {
@@ -1724,7 +1724,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartContinuousExport")
         )
         input_: capo_application_discovery_service.types.start_continuous_export_request.StartContinuousExportRequest = {}
@@ -1771,7 +1771,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDataCollectionByAgentIds")
         )
         input_: capo_application_discovery_service.types.start_data_collection_by_agent_ids_request.StartDataCollectionByAgentIdsRequest = {
@@ -1839,7 +1839,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartExportTask")
         )
         input_: capo_application_discovery_service.types.start_export_task_request.StartExportTaskRequest = {}
@@ -1903,7 +1903,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartImportTask")
         )
         input_: capo_application_discovery_service.types.start_import_task_request.StartImportTaskRequest = {
@@ -1959,7 +1959,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopContinuousExport")
         )
         input_: capo_application_discovery_service.types.stop_continuous_export_request.StopContinuousExportRequest = {
@@ -2008,7 +2008,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDataCollectionByAgentIds")
         )
         input_: capo_application_discovery_service.types.stop_data_collection_by_agent_ids_request.StopDataCollectionByAgentIdsRequest = {
@@ -2069,7 +2069,7 @@ class ApplicationDiscoveryServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_application_discovery_service.types.update_application_request.UpdateApplicationRequest = {

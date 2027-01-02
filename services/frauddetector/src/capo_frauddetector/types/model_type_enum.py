@@ -10,9 +10,9 @@ ModelTypeEnum: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelTypeEnum) -> str:
+def _serialize_aws_json_1_1(value: ModelTypeEnum) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ModelTypeEnum:
+def _deserialize_aws_json_1_1(data: str) -> ModelTypeEnum:
     return cast(ModelTypeEnum, data)

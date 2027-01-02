@@ -19,10 +19,10 @@ class DomainItem(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DomainItem, parent: Element, tag: str) -> None:
+def _serialize_xml(value: DomainItem, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Domain").text = str(value["domain"])
     if "serve_on" in value:
         import capo_cloudfront.types.serve_on
 
-        capo_cloudfront.types.serve_on.serialize_xml(value["serve_on"], el, "ServeOn")
+        capo_cloudfront.types.serve_on._serialize_xml(value["serve_on"], el, "ServeOn")

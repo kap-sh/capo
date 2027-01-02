@@ -27,7 +27,7 @@ class Function(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Function) -> dict:
+def _serialize_json(value: Function) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -35,21 +35,21 @@ def serialize_json(value: Function) -> dict:
     if "parameters" in value:
         import capo_bedrock_agent.types.parameter_map
 
-        out["parameters"] = capo_bedrock_agent.types.parameter_map.serialize_json(
+        out["parameters"] = capo_bedrock_agent.types.parameter_map._serialize_json(
             value["parameters"]
         )
     if "require_confirmation" in value:
         import capo_bedrock_agent.types.require_confirmation
 
         out["requireConfirmation"] = (
-            capo_bedrock_agent.types.require_confirmation.serialize_json(
+            capo_bedrock_agent.types.require_confirmation._serialize_json(
                 value["require_confirmation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Function:
+def _deserialize_json(data: dict) -> Function:
     out: Function = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -60,14 +60,14 @@ def deserialize_json(data: dict) -> Function:
     if data.get("parameters") is not None:
         import capo_bedrock_agent.types.parameter_map
 
-        out["parameters"] = capo_bedrock_agent.types.parameter_map.deserialize_json(
+        out["parameters"] = capo_bedrock_agent.types.parameter_map._deserialize_json(
             data["parameters"]
         )
     if data.get("requireConfirmation") is not None:
         import capo_bedrock_agent.types.require_confirmation
 
         out["require_confirmation"] = (
-            capo_bedrock_agent.types.require_confirmation.deserialize_json(
+            capo_bedrock_agent.types.require_confirmation._deserialize_json(
                 data["requireConfirmation"]
             )
         )

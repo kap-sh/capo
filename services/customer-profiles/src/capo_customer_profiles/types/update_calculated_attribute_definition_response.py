@@ -54,7 +54,7 @@ class UpdateCalculatedAttributeDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCalculatedAttributeDefinitionResponse:
+def _deserialize_json(data: dict) -> UpdateCalculatedAttributeDefinitionResponse:
     out: UpdateCalculatedAttributeDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CalculatedAttributeName") is not None:
         out["calculated_attribute_name"] = data["CalculatedAttributeName"]
@@ -65,34 +65,34 @@ def deserialize_json(data: dict) -> UpdateCalculatedAttributeDefinitionResponse:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
     if data.get("Statistic") is not None:
         import capo_customer_profiles.types.statistic
 
-        out["statistic"] = capo_customer_profiles.types.statistic.deserialize_json(
+        out["statistic"] = capo_customer_profiles.types.statistic._deserialize_json(
             data["Statistic"]
         )
     if data.get("Conditions") is not None:
         import capo_customer_profiles.types.conditions
 
-        out["conditions"] = capo_customer_profiles.types.conditions.deserialize_json(
+        out["conditions"] = capo_customer_profiles.types.conditions._deserialize_json(
             data["Conditions"]
         )
     if data.get("AttributeDetails") is not None:
         import capo_customer_profiles.types.attribute_details
 
         out["attribute_details"] = (
-            capo_customer_profiles.types.attribute_details.deserialize_json(
+            capo_customer_profiles.types.attribute_details._deserialize_json(
                 data["AttributeDetails"]
             )
         )
@@ -101,25 +101,25 @@ def deserialize_json(data: dict) -> UpdateCalculatedAttributeDefinitionResponse:
     if data.get("Status") is not None:
         import capo_customer_profiles.types.readiness_status
 
-        out["status"] = capo_customer_profiles.types.readiness_status.deserialize_json(
+        out["status"] = capo_customer_profiles.types.readiness_status._deserialize_json(
             data["Status"]
         )
     if data.get("Readiness") is not None:
         import capo_customer_profiles.types.readiness
 
-        out["readiness"] = capo_customer_profiles.types.readiness.deserialize_json(
+        out["readiness"] = capo_customer_profiles.types.readiness._deserialize_json(
             data["Readiness"]
         )
     if data.get("Tags") is not None:
         import capo_customer_profiles.types.tag_map
 
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
+        out["tags"] = capo_customer_profiles.types.tag_map._deserialize_json(
             data["Tags"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdateCalculatedAttributeDefinitionResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

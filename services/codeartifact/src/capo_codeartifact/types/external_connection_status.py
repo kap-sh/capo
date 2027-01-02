@@ -6,5 +6,5 @@ ExternalConnectionStatus: TypeAlias = Literal["Available",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ExternalConnectionStatus:
+def _deserialize_json(data: str) -> ExternalConnectionStatus:
     return cast(ExternalConnectionStatus, data)

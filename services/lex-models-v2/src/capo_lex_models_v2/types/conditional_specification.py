@@ -26,27 +26,27 @@ class ConditionalSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionalSpecification) -> dict:
+def _serialize_json(value: ConditionalSpecification) -> dict:
     out: dict = {}
     out["active"] = value["active"]
     import capo_lex_models_v2.types.conditional_branches
 
     out["conditionalBranches"] = (
-        capo_lex_models_v2.types.conditional_branches.serialize_json(
+        capo_lex_models_v2.types.conditional_branches._serialize_json(
             value["conditional_branches"]
         )
     )
     import capo_lex_models_v2.types.default_conditional_branch
 
     out["defaultBranch"] = (
-        capo_lex_models_v2.types.default_conditional_branch.serialize_json(
+        capo_lex_models_v2.types.default_conditional_branch._serialize_json(
             value["default_branch"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ConditionalSpecification:
+def _deserialize_json(data: dict) -> ConditionalSpecification:
     out: ConditionalSpecification = {}  # type: ignore[typeddict-item]
     if data.get("active") is not None:
         out["active"] = data["active"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ConditionalSpecification:
         import capo_lex_models_v2.types.conditional_branches
 
         out["conditional_branches"] = (
-            capo_lex_models_v2.types.conditional_branches.deserialize_json(
+            capo_lex_models_v2.types.conditional_branches._deserialize_json(
                 data["conditionalBranches"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ConditionalSpecification:
         import capo_lex_models_v2.types.default_conditional_branch
 
         out["default_branch"] = (
-            capo_lex_models_v2.types.default_conditional_branch.deserialize_json(
+            capo_lex_models_v2.types.default_conditional_branch._deserialize_json(
                 data["defaultBranch"]
             )
         )

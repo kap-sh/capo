@@ -17,18 +17,18 @@ class TextTransformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TextTransformation) -> dict:
+def _serialize_aws_json_1_1(value: TextTransformation) -> dict:
     out: dict = {}
     out["Priority"] = value.get("priority", 0)
     import capo_wafv2.types.text_transformation_type
 
-    out["Type"] = capo_wafv2.types.text_transformation_type.serialize_aws_json_1_1(
+    out["Type"] = capo_wafv2.types.text_transformation_type._serialize_aws_json_1_1(
         value["type"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TextTransformation:
+def _deserialize_aws_json_1_1(data: dict) -> TextTransformation:
     out: TextTransformation = {}  # type: ignore[typeddict-item]
     if data.get("Priority") is not None:
         out["priority"] = data["Priority"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> TextTransformation:
         import capo_wafv2.types.text_transformation_type
 
         out["type"] = (
-            capo_wafv2.types.text_transformation_type.deserialize_aws_json_1_1(
+            capo_wafv2.types.text_transformation_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )

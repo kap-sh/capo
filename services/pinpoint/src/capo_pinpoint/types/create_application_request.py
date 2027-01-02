@@ -17,12 +17,12 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationRequest) -> dict:
+def _serialize_json(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "tags" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._serialize_json(value["tags"])
     return out

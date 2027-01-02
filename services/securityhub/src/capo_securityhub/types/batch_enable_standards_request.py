@@ -16,13 +16,13 @@ class BatchEnableStandardsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchEnableStandardsRequest) -> dict:
+def _serialize_json(value: BatchEnableStandardsRequest) -> dict:
     out: dict = {}
     if "standards_subscription_requests" in value:
         import capo_securityhub.types.standards_subscription_requests
 
         out["StandardsSubscriptionRequests"] = (
-            capo_securityhub.types.standards_subscription_requests.serialize_json(
+            capo_securityhub.types.standards_subscription_requests._serialize_json(
                 value["standards_subscription_requests"]
             )
         )

@@ -19,13 +19,13 @@ class DescribeDomainControllersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDomainControllersResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDomainControllersResult:
     out: DescribeDomainControllersResult = {}  # type: ignore[typeddict-item]
     if data.get("DomainControllers") is not None:
         import capo_directory_service.types.domain_controllers
 
         out["domain_controllers"] = (
-            capo_directory_service.types.domain_controllers.deserialize_aws_json_1_1(
+            capo_directory_service.types.domain_controllers._deserialize_aws_json_1_1(
                 data["DomainControllers"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDomainControllersResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeDomainControllersResult:
+def _deserialize_cbor(data: dict) -> DescribeDomainControllersResult:
     out: DescribeDomainControllersResult = {}  # type: ignore[typeddict-item]
     if data.get("DomainControllers") is not None:
         import capo_directory_service.types.domain_controllers
 
         out["domain_controllers"] = (
-            capo_directory_service.types.domain_controllers.deserialize_cbor(
+            capo_directory_service.types.domain_controllers._deserialize_cbor(
                 data["DomainControllers"]
             )
         )

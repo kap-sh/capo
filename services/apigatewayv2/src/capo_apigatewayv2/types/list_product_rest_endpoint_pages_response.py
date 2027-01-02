@@ -19,13 +19,13 @@ class ListProductRestEndpointPagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProductRestEndpointPagesResponse:
+def _deserialize_json(data: dict) -> ListProductRestEndpointPagesResponse:
     out: ListProductRestEndpointPagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_apigatewayv2.types.__list_of_product_rest_endpoint_page_summary_no_body
 
         out["items"] = (
-            capo_apigatewayv2.types.__list_of_product_rest_endpoint_page_summary_no_body.deserialize_json(
+            capo_apigatewayv2.types.__list_of_product_rest_endpoint_page_summary_no_body._deserialize_json(
                 data["items"]
             )
         )

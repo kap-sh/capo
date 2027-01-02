@@ -28,6 +28,6 @@ class ListDependenciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDependenciesRequest) -> dict:
+def _serialize_json(value: ListDependenciesRequest) -> dict:
     out: dict = {}
     return out

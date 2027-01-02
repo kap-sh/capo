@@ -11,13 +11,13 @@ LifecyclePolicyIdentifiers: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LifecyclePolicyIdentifiers) -> list:
+def _serialize_aws_json_1_0(value: LifecyclePolicyIdentifiers) -> list:
     import capo_opensearchserverless.types.lifecycle_policy_identifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_opensearchserverless.types.lifecycle_policy_identifier.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.lifecycle_policy_identifier._serialize_aws_json_1_0(
                 item
             )
         )

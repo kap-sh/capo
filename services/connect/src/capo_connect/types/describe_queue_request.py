@@ -17,6 +17,6 @@ class DescribeQueueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeQueueRequest) -> dict:
+def _serialize_json(value: DescribeQueueRequest) -> dict:
     out: dict = {}
     return out

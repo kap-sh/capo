@@ -11,9 +11,9 @@ DimensionKeys: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DimensionKeys) -> list:
+def _serialize_json(value: DimensionKeys) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DimensionKeys:
+def _deserialize_json(data: list) -> DimensionKeys:
     return [item for item in data if item is not None]

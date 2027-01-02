@@ -25,7 +25,7 @@ AudioSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioSource) -> dict:
+def _serialize_json(value: AudioSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AudioSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -34,7 +34,7 @@ def serialize_json(value: AudioSource) -> dict:
         import capo_bedrock_runtime.types._prelude.blob
 
         return {
-            "bytes": capo_bedrock_runtime.types._prelude.blob.serialize_json(
+            "bytes": capo_bedrock_runtime.types._prelude.blob._serialize_json(
                 value["bytes"]
             )
         }
@@ -42,7 +42,7 @@ def serialize_json(value: AudioSource) -> dict:
         import capo_bedrock_runtime.types.s3_location
 
         return {
-            "s3Location": capo_bedrock_runtime.types.s3_location.serialize_json(
+            "s3Location": capo_bedrock_runtime.types.s3_location._serialize_json(
                 value["s3Location"]
             )
         }
@@ -50,12 +50,12 @@ def serialize_json(value: AudioSource) -> dict:
         raise SerializationError("AudioSource: no variant present")
 
 
-def deserialize_json(data: dict) -> AudioSource:
+def _deserialize_json(data: dict) -> AudioSource:
     if data.get("bytes") is not None:
         import capo_bedrock_runtime.types._prelude.blob
 
         return {
-            "bytes": capo_bedrock_runtime.types._prelude.blob.deserialize_json(
+            "bytes": capo_bedrock_runtime.types._prelude.blob._deserialize_json(
                 data["bytes"]
             )
         }
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> AudioSource:
         import capo_bedrock_runtime.types.s3_location
 
         return {
-            "s3Location": capo_bedrock_runtime.types.s3_location.deserialize_json(
+            "s3Location": capo_bedrock_runtime.types.s3_location._deserialize_json(
                 data["s3Location"]
             )
         }

@@ -46,7 +46,7 @@ class ParticipantToken(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParticipantToken:
+def _deserialize_json(data: dict) -> ParticipantToken:
     out: ParticipantToken = {}  # type: ignore[typeddict-item]
     if data.get("participantId") is not None:
         out["participant_id"] = data["participantId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ParticipantToken:
         import capo_ivs_realtime.types.participant_token_attributes
 
         out["attributes"] = (
-            capo_ivs_realtime.types.participant_token_attributes.deserialize_json(
+            capo_ivs_realtime.types.participant_token_attributes._deserialize_json(
                 data["attributes"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ParticipantToken:
         import capo_ivs_realtime.types.participant_token_capabilities
 
         out["capabilities"] = (
-            capo_ivs_realtime.types.participant_token_capabilities.deserialize_json(
+            capo_ivs_realtime.types.participant_token_capabilities._deserialize_json(
                 data["capabilities"]
             )
         )
@@ -76,14 +76,14 @@ def deserialize_json(data: dict) -> ParticipantToken:
         import capo_ivs_realtime.types.participant_token_expiration_time
 
         out["expiration_time"] = (
-            capo_ivs_realtime.types.participant_token_expiration_time.deserialize_json(
+            capo_ivs_realtime.types.participant_token_expiration_time._deserialize_json(
                 data["expirationTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ParticipantToken) -> dict[str, Any]:
+def _redact_sensitive(value: ParticipantToken) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:
         out["token"] = "*** Sensitive Data Redacted ***"

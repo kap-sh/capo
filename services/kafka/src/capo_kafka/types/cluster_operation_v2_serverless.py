@@ -25,13 +25,13 @@ class ClusterOperationV2Serverless(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterOperationV2Serverless:
+def _deserialize_json(data: dict) -> ClusterOperationV2Serverless:
     out: ClusterOperationV2Serverless = {}  # type: ignore[typeddict-item]
     if data.get("sourceClusterInfo") is not None:
         import capo_kafka.types.serverless_connectivity_info
 
         out["source_cluster_info"] = (
-            capo_kafka.types.serverless_connectivity_info.deserialize_json(
+            capo_kafka.types.serverless_connectivity_info._deserialize_json(
                 data["sourceClusterInfo"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ClusterOperationV2Serverless:
         import capo_kafka.types.serverless_connectivity_info
 
         out["target_cluster_info"] = (
-            capo_kafka.types.serverless_connectivity_info.deserialize_json(
+            capo_kafka.types.serverless_connectivity_info._deserialize_json(
                 data["targetClusterInfo"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ClusterOperationV2Serverless:
         import capo_kafka.types.vpc_connection_info_serverless
 
         out["vpc_connection_info"] = (
-            capo_kafka.types.vpc_connection_info_serverless.deserialize_json(
+            capo_kafka.types.vpc_connection_info_serverless._deserialize_json(
                 data["vpcConnectionInfo"]
             )
         )

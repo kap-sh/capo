@@ -9,9 +9,9 @@ HttpTokens: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpTokens) -> str:
+def _serialize_aws_json_1_1(value: HttpTokens) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> HttpTokens:
+def _deserialize_aws_json_1_1(data: str) -> HttpTokens:
     return cast(HttpTokens, data)

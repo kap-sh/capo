@@ -16,14 +16,14 @@ class SpaceIdleSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpaceIdleSettings) -> dict:
+def _serialize_aws_json_1_1(value: SpaceIdleSettings) -> dict:
     out: dict = {}
     if "idle_timeout_in_minutes" in value:
         out["IdleTimeoutInMinutes"] = value["idle_timeout_in_minutes"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SpaceIdleSettings:
+def _deserialize_aws_json_1_1(data: dict) -> SpaceIdleSettings:
     out: SpaceIdleSettings = {}  # type: ignore[typeddict-item]
     if data.get("IdleTimeoutInMinutes") is not None:
         out["idle_timeout_in_minutes"] = data["IdleTimeoutInMinutes"]

@@ -101,7 +101,7 @@ class Listener:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateListener")
         )
         input_: capo_vpc_lattice.types.create_listener_request.CreateListenerRequest = {
@@ -162,7 +162,7 @@ class Listener:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetListener")
         )
         input_: capo_vpc_lattice.types.get_listener_request.GetListenerRequest = {
@@ -218,7 +218,7 @@ class Listener:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateListener")
         )
         input_: capo_vpc_lattice.types.update_listener_request.UpdateListenerRequest = {
@@ -272,7 +272,7 @@ class Listener:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteListener")
         )
         input_: capo_vpc_lattice.types.delete_listener_request.DeleteListenerRequest = {
@@ -326,7 +326,7 @@ class Listener:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListListeners")
         )
         input_: capo_vpc_lattice.types.list_listeners_request.ListListenersRequest = {
@@ -401,7 +401,7 @@ class AsyncListener:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateListener")
         )
         input_: capo_vpc_lattice.types.create_listener_request.CreateListenerRequest = {
@@ -463,7 +463,7 @@ class AsyncListener:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetListener")
         )
         input_: capo_vpc_lattice.types.get_listener_request.GetListenerRequest = {
@@ -520,7 +520,7 @@ class AsyncListener:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateListener")
         )
         input_: capo_vpc_lattice.types.update_listener_request.UpdateListenerRequest = {
@@ -575,7 +575,7 @@ class AsyncListener:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteListener")
         )
         input_: capo_vpc_lattice.types.delete_listener_request.DeleteListenerRequest = {
@@ -630,7 +630,7 @@ class AsyncListener:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListListeners")
         )
         input_: capo_vpc_lattice.types.list_listeners_request.ListListenersRequest = {

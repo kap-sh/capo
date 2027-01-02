@@ -11,7 +11,7 @@ ChallengeMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChallengeMetadataList:
+def _deserialize_json(data: list) -> ChallengeMetadataList:
     import capo_pca_connector_scep.types.challenge_metadata_summary
 
     out: ChallengeMetadataList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ChallengeMetadataList:
         if item is None:
             continue
         out.append(
-            capo_pca_connector_scep.types.challenge_metadata_summary.deserialize_json(
+            capo_pca_connector_scep.types.challenge_metadata_summary._deserialize_json(
                 item
             )
         )

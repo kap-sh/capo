@@ -64,7 +64,7 @@ class GetCustomerAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountResponse:
     out: GetCustomerAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountResponse:
         import capo_partnercentral_selling.types.enrichment_status
 
         out["enrichment_status"] = (
-            capo_partnercentral_selling.types.enrichment_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.enrichment_status._deserialize_aws_json_1_0(
                 data["EnrichmentStatus"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["created_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedDate"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["last_modified_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["LastModifiedDate"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountResponse:
         import capo_partnercentral_selling.types.issue_list
 
         out["issues"] = (
-            capo_partnercentral_selling.types.issue_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.issue_list._deserialize_aws_json_1_0(
                 data["Issues"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountResponse:
         import capo_partnercentral_selling.types.aws_enrichment
 
         out["aws_enrichment"] = (
-            capo_partnercentral_selling.types.aws_enrichment.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_enrichment._deserialize_aws_json_1_0(
                 data["AwsEnrichment"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountResponse:
         import capo_partnercentral_selling.types.customer_account_failure_reason
 
         out["reason_code"] = (
-            capo_partnercentral_selling.types.customer_account_failure_reason.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_account_failure_reason._deserialize_aws_json_1_0(
                 data["ReasonCode"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountResponse:
         import capo_partnercentral_selling.types.customer_account_data
 
         out["account"] = (
-            capo_partnercentral_selling.types.customer_account_data.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_account_data._deserialize_aws_json_1_0(
                 data["Account"]
             )
         )
@@ -164,20 +164,20 @@ def deserialize_aws_json_1_0(data: dict) -> GetCustomerAccountResponse:
         import capo_partnercentral_selling.types.tag_list
 
         out["tags"] = (
-            capo_partnercentral_selling.types.tag_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.tag_list._deserialize_aws_json_1_0(
                 data["Tags"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetCustomerAccountResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCustomerAccountResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account" in value:
         import capo_partnercentral_selling.types.customer_account_data
 
         out["account"] = (
-            capo_partnercentral_selling.types.customer_account_data.redact_sensitive(
+            capo_partnercentral_selling.types.customer_account_data._redact_sensitive(
                 value["account"]
             )
         )

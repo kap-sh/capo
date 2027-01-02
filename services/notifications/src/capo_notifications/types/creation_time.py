@@ -7,5 +7,5 @@ CreationTime: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CreationTime:
+def _deserialize_json(data: str) -> CreationTime:
     return datetime.datetime.fromisoformat(data.replace("Z", "+00:00"))

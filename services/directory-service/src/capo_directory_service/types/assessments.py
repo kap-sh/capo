@@ -11,7 +11,7 @@ Assessments: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Assessments:
+def _deserialize_aws_json_1_1(data: list) -> Assessments:
     import capo_directory_service.types.assessment_summary
 
     out: Assessments = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> Assessments:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.assessment_summary.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessment_summary._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> Assessments:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> Assessments:
+def _deserialize_cbor(data: list) -> Assessments:
     import capo_directory_service.types.assessment_summary
 
     out: Assessments = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> Assessments:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.assessment_summary.deserialize_cbor(item)
+            capo_directory_service.types.assessment_summary._deserialize_cbor(item)
         )
     return out

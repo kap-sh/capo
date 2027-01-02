@@ -14,12 +14,12 @@ class GetSuiteResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSuiteResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetSuiteResult:
     out: GetSuiteResult = {}  # type: ignore[typeddict-item]
     if data.get("suite") is not None:
         import capo_device_farm.types.suite
 
-        out["suite"] = capo_device_farm.types.suite.deserialize_aws_json_1_1(
+        out["suite"] = capo_device_farm.types.suite._deserialize_aws_json_1_1(
             data["suite"]
         )
     return out

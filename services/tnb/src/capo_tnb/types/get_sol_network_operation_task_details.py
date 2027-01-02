@@ -28,26 +28,26 @@ class GetSolNetworkOperationTaskDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSolNetworkOperationTaskDetails:
+def _deserialize_json(data: dict) -> GetSolNetworkOperationTaskDetails:
     out: GetSolNetworkOperationTaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("taskName") is not None:
         out["task_name"] = data["taskName"]
     if data.get("taskContext") is not None:
         import capo_tnb.types.string_map
 
-        out["task_context"] = capo_tnb.types.string_map.deserialize_json(
+        out["task_context"] = capo_tnb.types.string_map._deserialize_json(
             data["taskContext"]
         )
     if data.get("taskErrorDetails") is not None:
         import capo_tnb.types.error_info
 
-        out["task_error_details"] = capo_tnb.types.error_info.deserialize_json(
+        out["task_error_details"] = capo_tnb.types.error_info._deserialize_json(
             data["taskErrorDetails"]
         )
     if data.get("taskStatus") is not None:
         import capo_tnb.types.task_status
 
-        out["task_status"] = capo_tnb.types.task_status.deserialize_json(
+        out["task_status"] = capo_tnb.types.task_status._deserialize_json(
             data["taskStatus"]
         )
     if data.get("taskStartTime") is not None:

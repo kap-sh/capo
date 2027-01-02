@@ -23,7 +23,9 @@ class FastLaunchLaunchTemplateSpecificationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FastLaunchLaunchTemplateSpecificationResponse:
+def _deserialize_ec2_query(
+    el: Element,
+) -> FastLaunchLaunchTemplateSpecificationResponse:
     out: FastLaunchLaunchTemplateSpecificationResponse = {}  # type: ignore[typeddict-item]
     child_launch_template_id = el.find("launchTemplateId")
     if child_launch_template_id is not None:

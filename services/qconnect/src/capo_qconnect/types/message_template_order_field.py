@@ -17,7 +17,7 @@ class MessageTemplateOrderField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateOrderField) -> dict:
+def _serialize_json(value: MessageTemplateOrderField) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "order" in value:

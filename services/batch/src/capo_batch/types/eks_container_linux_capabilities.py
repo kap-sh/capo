@@ -20,13 +20,13 @@ class EksContainerLinuxCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksContainerLinuxCapabilities) -> dict:
+def _serialize_json(value: EksContainerLinuxCapabilities) -> dict:
     out: dict = {}
     if "add" in value:
         import capo_batch.types.eks_container_linux_capability_list
 
         out["add"] = (
-            capo_batch.types.eks_container_linux_capability_list.serialize_json(
+            capo_batch.types.eks_container_linux_capability_list._serialize_json(
                 value["add"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_json(value: EksContainerLinuxCapabilities) -> dict:
         import capo_batch.types.eks_container_linux_capability_list
 
         out["drop"] = (
-            capo_batch.types.eks_container_linux_capability_list.serialize_json(
+            capo_batch.types.eks_container_linux_capability_list._serialize_json(
                 value["drop"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksContainerLinuxCapabilities:
+def _deserialize_json(data: dict) -> EksContainerLinuxCapabilities:
     out: EksContainerLinuxCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("add") is not None:
         import capo_batch.types.eks_container_linux_capability_list
 
         out["add"] = (
-            capo_batch.types.eks_container_linux_capability_list.deserialize_json(
+            capo_batch.types.eks_container_linux_capability_list._deserialize_json(
                 data["add"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> EksContainerLinuxCapabilities:
         import capo_batch.types.eks_container_linux_capability_list
 
         out["drop"] = (
-            capo_batch.types.eks_container_linux_capability_list.deserialize_json(
+            capo_batch.types.eks_container_linux_capability_list._deserialize_json(
                 data["drop"]
             )
         )

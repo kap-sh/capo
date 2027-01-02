@@ -17,12 +17,12 @@ class DescribeRootFoldersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeRootFoldersResponse:
+def _deserialize_json(data: dict) -> DescribeRootFoldersResponse:
     out: DescribeRootFoldersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Folders") is not None:
         import capo_workdocs.types.folder_metadata_list
 
-        out["folders"] = capo_workdocs.types.folder_metadata_list.deserialize_json(
+        out["folders"] = capo_workdocs.types.folder_metadata_list._deserialize_json(
             data["Folders"]
         )
     if data.get("Marker") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> DescribeRootFoldersResponse:
     return out
 
 
-def redact_sensitive(value: DescribeRootFoldersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeRootFoldersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "folders" in value:
         import capo_workdocs.types.folder_metadata_list
 
-        out["folders"] = capo_workdocs.types.folder_metadata_list.redact_sensitive(
+        out["folders"] = capo_workdocs.types.folder_metadata_list._redact_sensitive(
             value["folders"]
         )
     return out

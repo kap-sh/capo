@@ -25,7 +25,7 @@ class ListModelManifestsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListModelManifestsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListModelManifestsRequest) -> dict:
     out: dict = {}
     if "signal_catalog_arn" in value:
         out["signalCatalogArn"] = value["signal_catalog_arn"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: ListModelManifestsRequest) -> dict:
         import capo_iotfleetwise.types.list_response_scope
 
         out["listResponseScope"] = (
-            capo_iotfleetwise.types.list_response_scope.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.list_response_scope._serialize_aws_json_1_0(
                 value["list_response_scope"]
             )
         )

@@ -8,6 +8,6 @@ class GetVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetVersionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetVersionsRequest) -> dict:
     out: dict = {}
     return out

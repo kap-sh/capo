@@ -20,7 +20,7 @@ class DetectorState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectorState:
+def _deserialize_json(data: dict) -> DetectorState:
     out: DetectorState = {}  # type: ignore[typeddict-item]
     if data.get("stateName") is not None:
         out["state_name"] = data["stateName"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> DetectorState:
     if data.get("variables") is not None:
         import capo_iot_events_data.types.variables
 
-        out["variables"] = capo_iot_events_data.types.variables.deserialize_json(
+        out["variables"] = capo_iot_events_data.types.variables._deserialize_json(
             data["variables"]
         )
     else:
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> DetectorState:
     if data.get("timers") is not None:
         import capo_iot_events_data.types.timers
 
-        out["timers"] = capo_iot_events_data.types.timers.deserialize_json(
+        out["timers"] = capo_iot_events_data.types.timers._deserialize_json(
             data["timers"]
         )
     else:

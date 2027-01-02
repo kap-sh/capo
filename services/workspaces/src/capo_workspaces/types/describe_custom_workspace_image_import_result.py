@@ -52,7 +52,7 @@ class DescribeCustomWorkspaceImageImportResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCustomWorkspaceImageImportResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCustomWorkspaceImageImportResult:
     out: DescribeCustomWorkspaceImageImportResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
         out["image_id"] = data["ImageId"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCustomWorkspaceImageImportRe
         import capo_workspaces.types.custom_workspace_image_import_state
 
         out["state"] = (
-            capo_workspaces.types.custom_workspace_image_import_state.deserialize_aws_json_1_1(
+            capo_workspaces.types.custom_workspace_image_import_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -73,14 +73,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCustomWorkspaceImageImportRe
     if data.get("Created") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["Created"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_workspaces.types.timestamp
 
         out["last_updated_time"] = (
-            capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+            capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCustomWorkspaceImageImportRe
         import capo_workspaces.types.image_source_identifier
 
         out["image_source"] = (
-            capo_workspaces.types.image_source_identifier.deserialize_aws_json_1_1(
+            capo_workspaces.types.image_source_identifier._deserialize_aws_json_1_1(
                 data["ImageSource"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCustomWorkspaceImageImportRe
         import capo_workspaces.types.custom_workspace_image_import_error_details_list
 
         out["error_details"] = (
-            capo_workspaces.types.custom_workspace_image_import_error_details_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.custom_workspace_image_import_error_details_list._deserialize_aws_json_1_1(
                 data["ErrorDetails"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCustomWorkspaceImageImportRe
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeCustomWorkspaceImageImportResult:
+def _deserialize_cbor(data: dict) -> DescribeCustomWorkspaceImageImportResult:
     out: DescribeCustomWorkspaceImageImportResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
         out["image_id"] = data["ImageId"]
@@ -116,7 +116,7 @@ def deserialize_cbor(data: dict) -> DescribeCustomWorkspaceImageImportResult:
         import capo_workspaces.types.custom_workspace_image_import_state
 
         out["state"] = (
-            capo_workspaces.types.custom_workspace_image_import_state.deserialize_cbor(
+            capo_workspaces.types.custom_workspace_image_import_state._deserialize_cbor(
                 data["State"]
             )
         )
@@ -127,20 +127,20 @@ def deserialize_cbor(data: dict) -> DescribeCustomWorkspaceImageImportResult:
     if data.get("Created") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["created"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["Created"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["last_updated_time"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["last_updated_time"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["LastUpdatedTime"]
         )
     if data.get("ImageSource") is not None:
         import capo_workspaces.types.image_source_identifier
 
         out["image_source"] = (
-            capo_workspaces.types.image_source_identifier.deserialize_cbor(
+            capo_workspaces.types.image_source_identifier._deserialize_cbor(
                 data["ImageSource"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_cbor(data: dict) -> DescribeCustomWorkspaceImageImportResult:
         import capo_workspaces.types.custom_workspace_image_import_error_details_list
 
         out["error_details"] = (
-            capo_workspaces.types.custom_workspace_image_import_error_details_list.deserialize_cbor(
+            capo_workspaces.types.custom_workspace_image_import_error_details_list._deserialize_cbor(
                 data["ErrorDetails"]
             )
         )

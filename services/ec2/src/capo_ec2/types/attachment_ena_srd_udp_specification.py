@@ -16,7 +16,7 @@ class AttachmentEnaSrdUdpSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AttachmentEnaSrdUdpSpecification:
+def _deserialize_ec2_query(el: Element) -> AttachmentEnaSrdUdpSpecification:
     out: AttachmentEnaSrdUdpSpecification = {}  # type: ignore[typeddict-item]
     child_ena_srd_udp_enabled = el.find("enaSrdUdpEnabled")
     if child_ena_srd_udp_enabled is not None:

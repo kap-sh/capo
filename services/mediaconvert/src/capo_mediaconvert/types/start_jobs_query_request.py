@@ -27,13 +27,13 @@ class StartJobsQueryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartJobsQueryRequest) -> dict:
+def _serialize_json(value: StartJobsQueryRequest) -> dict:
     out: dict = {}
     if "filter_list" in value:
         import capo_mediaconvert.types.__list_of_jobs_query_filter
 
         out["filterList"] = (
-            capo_mediaconvert.types.__list_of_jobs_query_filter.serialize_json(
+            capo_mediaconvert.types.__list_of_jobs_query_filter._serialize_json(
                 value["filter_list"]
             )
         )
@@ -44,5 +44,5 @@ def serialize_json(value: StartJobsQueryRequest) -> dict:
     if "order" in value:
         import capo_mediaconvert.types.order
 
-        out["order"] = capo_mediaconvert.types.order.serialize_json(value["order"])
+        out["order"] = capo_mediaconvert.types.order._serialize_json(value["order"])
     return out

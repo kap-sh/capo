@@ -51,7 +51,7 @@ class ConfigRuleEvaluationStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfigRuleEvaluationStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigRuleEvaluationStatus:
     out: ConfigRuleEvaluationStatus = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRuleName") is not None:
         out["config_rule_name"] = data["ConfigRuleName"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRuleEvaluationStatus:
         import capo_config_service.types.date
 
         out["last_successful_invocation_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastSuccessfulInvocationTime"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRuleEvaluationStatus:
         import capo_config_service.types.date
 
         out["last_failed_invocation_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastFailedInvocationTime"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRuleEvaluationStatus:
         import capo_config_service.types.date
 
         out["last_successful_evaluation_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastSuccessfulEvaluationTime"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRuleEvaluationStatus:
         import capo_config_service.types.date
 
         out["last_failed_evaluation_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastFailedEvaluationTime"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRuleEvaluationStatus:
         import capo_config_service.types.date
 
         out["first_activated_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["FirstActivatedTime"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRuleEvaluationStatus:
         import capo_config_service.types.date
 
         out["last_deactivated_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastDeactivatedTime"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRuleEvaluationStatus:
         import capo_config_service.types.date
 
         out["last_debug_log_delivery_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastDebugLogDeliveryTime"]
             )
         )

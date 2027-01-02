@@ -29,7 +29,7 @@ class ElasticInferenceAcceleratorAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ElasticInferenceAcceleratorAssociation:
+def _deserialize_ec2_query(el: Element) -> ElasticInferenceAcceleratorAssociation:
     out: ElasticInferenceAcceleratorAssociation = {}  # type: ignore[typeddict-item]
     child_elastic_inference_accelerator_arn = el.find("elasticInferenceAcceleratorArn")
     if child_elastic_inference_accelerator_arn is not None:
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> ElasticInferenceAcceleratorAssociation
         import capo_ec2.types.date_time
 
         out["elastic_inference_accelerator_association_time"] = (
-            capo_ec2.types.date_time.deserialize_ec2_query(
+            capo_ec2.types.date_time._deserialize_ec2_query(
                 child_elastic_inference_accelerator_association_time
             )
         )

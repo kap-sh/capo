@@ -10,9 +10,9 @@ VpcProtocol: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcProtocol) -> str:
+def _serialize_json(value: VpcProtocol) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VpcProtocol:
+def _deserialize_json(data: str) -> VpcProtocol:
     return cast(VpcProtocol, data)

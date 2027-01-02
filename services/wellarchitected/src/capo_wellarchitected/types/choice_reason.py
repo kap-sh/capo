@@ -12,9 +12,9 @@ ChoiceReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChoiceReason) -> str:
+def _serialize_json(value: ChoiceReason) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ChoiceReason:
+def _deserialize_json(data: str) -> ChoiceReason:
     return cast(ChoiceReason, data)

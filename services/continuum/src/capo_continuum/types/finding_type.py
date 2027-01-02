@@ -10,5 +10,5 @@ FindingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FindingType:
+def _deserialize_json(data: str) -> FindingType:
     return cast(FindingType, data)

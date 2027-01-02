@@ -25,7 +25,7 @@ class Receipt(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Receipt:
+def _deserialize_aws_json_1_1(data: dict) -> Receipt:
     out: Receipt = {}  # type: ignore[typeddict-item]
     if data.get("ContactChannelArn") is not None:
         out["contact_channel_arn"] = data["ContactChannelArn"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> Receipt:
         import capo_ssm_contacts.types.receipt_type
 
         out["receipt_type"] = (
-            capo_ssm_contacts.types.receipt_type.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.receipt_type._deserialize_aws_json_1_1(
                 data["ReceiptType"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> Receipt:
         import capo_ssm_contacts.types.date_time
 
         out["receipt_time"] = (
-            capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
                 data["ReceiptTime"]
             )
         )

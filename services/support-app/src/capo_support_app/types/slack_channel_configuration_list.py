@@ -11,7 +11,7 @@ slackChannelConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> slackChannelConfigurationList:
+def _deserialize_json(data: list) -> slackChannelConfigurationList:
     import capo_support_app.types.slack_channel_configuration
 
     out: slackChannelConfigurationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> slackChannelConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_support_app.types.slack_channel_configuration.deserialize_json(item)
+            capo_support_app.types.slack_channel_configuration._deserialize_json(item)
         )
     return out

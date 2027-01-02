@@ -9,9 +9,9 @@ BehaviorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BehaviorType) -> str:
+def _serialize_json(value: BehaviorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BehaviorType:
+def _deserialize_json(data: str) -> BehaviorType:
     return cast(BehaviorType, data)

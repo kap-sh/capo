@@ -42,12 +42,12 @@ class Actuator(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Actuator) -> dict:
+def _serialize_aws_json_1_0(value: Actuator) -> dict:
     out: dict = {}
     out["fullyQualifiedName"] = value["fully_qualified_name"]
     import capo_iotfleetwise.types.node_data_type
 
-    out["dataType"] = capo_iotfleetwise.types.node_data_type.serialize_aws_json_1_0(
+    out["dataType"] = capo_iotfleetwise.types.node_data_type._serialize_aws_json_1_0(
         value["data_type"]
     )
     if "description" in value:
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: Actuator) -> dict:
         import capo_iotfleetwise.types.list_of_strings
 
         out["allowedValues"] = (
-            capo_iotfleetwise.types.list_of_strings.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.list_of_strings._serialize_aws_json_1_0(
                 value["allowed_values"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_0(value: Actuator) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Actuator:
+def _deserialize_aws_json_1_0(data: dict) -> Actuator:
     out: Actuator = {}  # type: ignore[typeddict-item]
     if data.get("fullyQualifiedName") is not None:
         out["fully_qualified_name"] = data["fullyQualifiedName"]
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> Actuator:
         import capo_iotfleetwise.types.node_data_type
 
         out["data_type"] = (
-            capo_iotfleetwise.types.node_data_type.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.node_data_type._deserialize_aws_json_1_0(
                 data["dataType"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> Actuator:
         import capo_iotfleetwise.types.list_of_strings
 
         out["allowed_values"] = (
-            capo_iotfleetwise.types.list_of_strings.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.list_of_strings._deserialize_aws_json_1_0(
                 data["allowedValues"]
             )
         )

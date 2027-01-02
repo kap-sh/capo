@@ -16,35 +16,35 @@ class OcsfStringFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OcsfStringFilter) -> dict:
+def _serialize_json(value: OcsfStringFilter) -> dict:
     out: dict = {}
     if "field_name" in value:
         import capo_securityhub.types.ocsf_string_field
 
-        out["FieldName"] = capo_securityhub.types.ocsf_string_field.serialize_json(
+        out["FieldName"] = capo_securityhub.types.ocsf_string_field._serialize_json(
             value["field_name"]
         )
     if "filter" in value:
         import capo_securityhub.types.string_filter
 
-        out["Filter"] = capo_securityhub.types.string_filter.serialize_json(
+        out["Filter"] = capo_securityhub.types.string_filter._serialize_json(
             value["filter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OcsfStringFilter:
+def _deserialize_json(data: dict) -> OcsfStringFilter:
     out: OcsfStringFilter = {}  # type: ignore[typeddict-item]
     if data.get("FieldName") is not None:
         import capo_securityhub.types.ocsf_string_field
 
-        out["field_name"] = capo_securityhub.types.ocsf_string_field.deserialize_json(
+        out["field_name"] = capo_securityhub.types.ocsf_string_field._deserialize_json(
             data["FieldName"]
         )
     if data.get("Filter") is not None:
         import capo_securityhub.types.string_filter
 
-        out["filter"] = capo_securityhub.types.string_filter.deserialize_json(
+        out["filter"] = capo_securityhub.types.string_filter._deserialize_json(
             data["Filter"]
         )
     return out

@@ -15,9 +15,9 @@ RuleOperator: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleOperator) -> str:
+def _serialize_aws_json_1_1(value: RuleOperator) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RuleOperator:
+def _deserialize_aws_json_1_1(data: str) -> RuleOperator:
     return cast(RuleOperator, data)

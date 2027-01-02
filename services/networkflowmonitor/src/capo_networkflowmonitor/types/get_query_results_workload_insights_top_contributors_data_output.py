@@ -19,14 +19,14 @@ class GetQueryResultsWorkloadInsightsTopContributorsDataOutput(TypedDict, closed
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> GetQueryResultsWorkloadInsightsTopContributorsDataOutput:
     out: GetQueryResultsWorkloadInsightsTopContributorsDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("unit") is not None:
         import capo_networkflowmonitor.types.metric_unit
 
-        out["unit"] = capo_networkflowmonitor.types.metric_unit.deserialize_json(
+        out["unit"] = capo_networkflowmonitor.types.metric_unit._deserialize_json(
             data["unit"]
         )
     else:
@@ -39,7 +39,7 @@ def deserialize_json(
         import capo_networkflowmonitor.types.workload_insights_top_contributors_data_points
 
         out["datapoints"] = (
-            capo_networkflowmonitor.types.workload_insights_top_contributors_data_points.deserialize_json(
+            capo_networkflowmonitor.types.workload_insights_top_contributors_data_points._deserialize_json(
                 data["datapoints"]
             )
         )

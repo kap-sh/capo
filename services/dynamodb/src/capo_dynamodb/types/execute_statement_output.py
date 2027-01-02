@@ -24,12 +24,12 @@ class ExecuteStatementOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExecuteStatementOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ExecuteStatementOutput:
     out: ExecuteStatementOutput = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_dynamodb.types.item_list
 
-        out["items"] = capo_dynamodb.types.item_list.deserialize_aws_json_1_0(
+        out["items"] = capo_dynamodb.types.item_list._deserialize_aws_json_1_0(
             data["Items"]
         )
     if data.get("NextToken") is not None:
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_0(data: dict) -> ExecuteStatementOutput:
         import capo_dynamodb.types.consumed_capacity
 
         out["consumed_capacity"] = (
-            capo_dynamodb.types.consumed_capacity.deserialize_aws_json_1_0(
+            capo_dynamodb.types.consumed_capacity._deserialize_aws_json_1_0(
                 data["ConsumedCapacity"]
             )
         )
     if data.get("LastEvaluatedKey") is not None:
         import capo_dynamodb.types.key
 
-        out["last_evaluated_key"] = capo_dynamodb.types.key.deserialize_aws_json_1_0(
+        out["last_evaluated_key"] = capo_dynamodb.types.key._deserialize_aws_json_1_0(
             data["LastEvaluatedKey"]
         )
     return out

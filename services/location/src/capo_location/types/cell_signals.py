@@ -14,11 +14,11 @@ class CellSignals(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CellSignals) -> dict:
+def _serialize_json(value: CellSignals) -> dict:
     out: dict = {}
     import capo_location.types.lte_cell_details_list
 
-    out["LteCellDetails"] = capo_location.types.lte_cell_details_list.serialize_json(
+    out["LteCellDetails"] = capo_location.types.lte_cell_details_list._serialize_json(
         value["lte_cell_details"]
     )
     return out

@@ -23,11 +23,11 @@ class SendFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendFeedbackRequest) -> dict:
+def _serialize_json(value: SendFeedbackRequest) -> dict:
     out: dict = {}
     import capo_security_ir.types.usefulness_rating
 
-    out["usefulness"] = capo_security_ir.types.usefulness_rating.serialize_json(
+    out["usefulness"] = capo_security_ir.types.usefulness_rating._serialize_json(
         value["usefulness"]
     )
     if "comment" in value:

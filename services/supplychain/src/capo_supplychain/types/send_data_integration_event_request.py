@@ -37,12 +37,12 @@ class SendDataIntegrationEventRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendDataIntegrationEventRequest) -> dict:
+def _serialize_json(value: SendDataIntegrationEventRequest) -> dict:
     out: dict = {}
     import capo_supplychain.types.data_integration_event_type
 
     out["eventType"] = (
-        capo_supplychain.types.data_integration_event_type.serialize_json(
+        capo_supplychain.types.data_integration_event_type._serialize_json(
             value["event_type"]
         )
     )
@@ -56,14 +56,14 @@ def serialize_json(value: SendDataIntegrationEventRequest) -> dict:
         import capo_supplychain.types.data_integration_event_dataset_target_configuration
 
         out["datasetTarget"] = (
-            capo_supplychain.types.data_integration_event_dataset_target_configuration.serialize_json(
+            capo_supplychain.types.data_integration_event_dataset_target_configuration._serialize_json(
                 value["dataset_target"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SendDataIntegrationEventRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SendDataIntegrationEventRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         out["data"] = "*** Sensitive Data Redacted ***"

@@ -30,7 +30,7 @@ CryptogramAuthResponse: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CryptogramAuthResponse) -> dict:
+def _serialize_json(value: CryptogramAuthResponse) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CryptogramAuthResponse: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: CryptogramAuthResponse) -> dict:
         import capo_payment_cryptography_data.types.cryptogram_verification_arpc_method1
 
         return {
-            "ArpcMethod1": capo_payment_cryptography_data.types.cryptogram_verification_arpc_method1.serialize_json(
+            "ArpcMethod1": capo_payment_cryptography_data.types.cryptogram_verification_arpc_method1._serialize_json(
                 value["ArpcMethod1"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: CryptogramAuthResponse) -> dict:
         import capo_payment_cryptography_data.types.cryptogram_verification_arpc_method2
 
         return {
-            "ArpcMethod2": capo_payment_cryptography_data.types.cryptogram_verification_arpc_method2.serialize_json(
+            "ArpcMethod2": capo_payment_cryptography_data.types.cryptogram_verification_arpc_method2._serialize_json(
                 value["ArpcMethod2"]
             )
         }
@@ -55,13 +55,13 @@ def serialize_json(value: CryptogramAuthResponse) -> dict:
         raise SerializationError("CryptogramAuthResponse: no variant present")
 
 
-def redact_sensitive(value: CryptogramAuthResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CryptogramAuthResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ArpcMethod2" in value:
         import capo_payment_cryptography_data.types.cryptogram_verification_arpc_method2
 
         out["ArpcMethod2"] = (
-            capo_payment_cryptography_data.types.cryptogram_verification_arpc_method2.redact_sensitive(
+            capo_payment_cryptography_data.types.cryptogram_verification_arpc_method2._redact_sensitive(
                 value["ArpcMethod2"]
             )
         )

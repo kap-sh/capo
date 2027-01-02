@@ -29,13 +29,13 @@ class ListProblemsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListProblemsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListProblemsResponse:
     out: ListProblemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProblemList") is not None:
         import capo_application_insights.types.problem_list
 
         out["problem_list"] = (
-            capo_application_insights.types.problem_list.deserialize_aws_json_1_1(
+            capo_application_insights.types.problem_list._deserialize_aws_json_1_1(
                 data["ProblemList"]
             )
         )
@@ -49,13 +49,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListProblemsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListProblemsResponse:
+def _deserialize_cbor(data: dict) -> ListProblemsResponse:
     out: ListProblemsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProblemList") is not None:
         import capo_application_insights.types.problem_list
 
         out["problem_list"] = (
-            capo_application_insights.types.problem_list.deserialize_cbor(
+            capo_application_insights.types.problem_list._deserialize_cbor(
                 data["ProblemList"]
             )
         )

@@ -23,7 +23,7 @@ class CreateAttachedFileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAttachedFileResponse:
+def _deserialize_json(data: dict) -> CreateAttachedFileResponse:
     out: CreateAttachedFileResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileArn") is not None:
         out["file_arn"] = data["FileArn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> CreateAttachedFileResponse:
     if data.get("FileStatus") is not None:
         import capo_connect.types.file_status_type
 
-        out["file_status"] = capo_connect.types.file_status_type.deserialize_json(
+        out["file_status"] = capo_connect.types.file_status_type._deserialize_json(
             data["FileStatus"]
         )
     return out

@@ -48,7 +48,7 @@ DocumentAttributeBoostingConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAttributeBoostingConfiguration) -> dict:
+def _serialize_json(value: DocumentAttributeBoostingConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DocumentAttributeBoostingConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -57,7 +57,7 @@ def serialize_json(value: DocumentAttributeBoostingConfiguration) -> dict:
         import capo_qbusiness.types.number_attribute_boosting_configuration
 
         return {
-            "numberConfiguration": capo_qbusiness.types.number_attribute_boosting_configuration.serialize_json(
+            "numberConfiguration": capo_qbusiness.types.number_attribute_boosting_configuration._serialize_json(
                 value["numberConfiguration"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: DocumentAttributeBoostingConfiguration) -> dict:
         import capo_qbusiness.types.string_attribute_boosting_configuration
 
         return {
-            "stringConfiguration": capo_qbusiness.types.string_attribute_boosting_configuration.serialize_json(
+            "stringConfiguration": capo_qbusiness.types.string_attribute_boosting_configuration._serialize_json(
                 value["stringConfiguration"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: DocumentAttributeBoostingConfiguration) -> dict:
         import capo_qbusiness.types.date_attribute_boosting_configuration
 
         return {
-            "dateConfiguration": capo_qbusiness.types.date_attribute_boosting_configuration.serialize_json(
+            "dateConfiguration": capo_qbusiness.types.date_attribute_boosting_configuration._serialize_json(
                 value["dateConfiguration"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_json(value: DocumentAttributeBoostingConfiguration) -> dict:
         import capo_qbusiness.types.string_list_attribute_boosting_configuration
 
         return {
-            "stringListConfiguration": capo_qbusiness.types.string_list_attribute_boosting_configuration.serialize_json(
+            "stringListConfiguration": capo_qbusiness.types.string_list_attribute_boosting_configuration._serialize_json(
                 value["stringListConfiguration"]
             )
         }
@@ -91,12 +91,12 @@ def serialize_json(value: DocumentAttributeBoostingConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> DocumentAttributeBoostingConfiguration:
+def _deserialize_json(data: dict) -> DocumentAttributeBoostingConfiguration:
     if data.get("numberConfiguration") is not None:
         import capo_qbusiness.types.number_attribute_boosting_configuration
 
         return {
-            "numberConfiguration": capo_qbusiness.types.number_attribute_boosting_configuration.deserialize_json(
+            "numberConfiguration": capo_qbusiness.types.number_attribute_boosting_configuration._deserialize_json(
                 data["numberConfiguration"]
             )
         }
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> DocumentAttributeBoostingConfiguration:
         import capo_qbusiness.types.string_attribute_boosting_configuration
 
         return {
-            "stringConfiguration": capo_qbusiness.types.string_attribute_boosting_configuration.deserialize_json(
+            "stringConfiguration": capo_qbusiness.types.string_attribute_boosting_configuration._deserialize_json(
                 data["stringConfiguration"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> DocumentAttributeBoostingConfiguration:
         import capo_qbusiness.types.date_attribute_boosting_configuration
 
         return {
-            "dateConfiguration": capo_qbusiness.types.date_attribute_boosting_configuration.deserialize_json(
+            "dateConfiguration": capo_qbusiness.types.date_attribute_boosting_configuration._deserialize_json(
                 data["dateConfiguration"]
             )
         }
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> DocumentAttributeBoostingConfiguration:
         import capo_qbusiness.types.string_list_attribute_boosting_configuration
 
         return {
-            "stringListConfiguration": capo_qbusiness.types.string_list_attribute_boosting_configuration.deserialize_json(
+            "stringListConfiguration": capo_qbusiness.types.string_list_attribute_boosting_configuration._deserialize_json(
                 data["stringListConfiguration"]
             )
         }

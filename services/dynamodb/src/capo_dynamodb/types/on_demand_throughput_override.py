@@ -14,14 +14,14 @@ class OnDemandThroughputOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OnDemandThroughputOverride) -> dict:
+def _serialize_aws_json_1_0(value: OnDemandThroughputOverride) -> dict:
     out: dict = {}
     if "max_read_request_units" in value:
         out["MaxReadRequestUnits"] = value["max_read_request_units"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OnDemandThroughputOverride:
+def _deserialize_aws_json_1_0(data: dict) -> OnDemandThroughputOverride:
     out: OnDemandThroughputOverride = {}  # type: ignore[typeddict-item]
     if data.get("MaxReadRequestUnits") is not None:
         out["max_read_request_units"] = data["MaxReadRequestUnits"]

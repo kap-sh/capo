@@ -22,14 +22,14 @@ class CreateMountSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMountSessionRequest) -> dict:
+def _serialize_json(value: CreateMountSessionRequest) -> dict:
     out: dict = {}
     if "preferred_availability_zone_id" in value:
         out["PreferredAvailabilityZoneId"] = value["preferred_availability_zone_id"]
     if "network_origin" in value:
         import capo_efs.types.network_origin
 
-        out["NetworkOrigin"] = capo_efs.types.network_origin.serialize_json(
+        out["NetworkOrigin"] = capo_efs.types.network_origin._serialize_json(
             value["network_origin"]
         )
     return out

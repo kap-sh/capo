@@ -20,7 +20,7 @@ class ResetChannelStateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResetChannelStateResponse:
+def _deserialize_json(data: dict) -> ResetChannelStateResponse:
     out: ResetChannelStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelGroupName") is not None:
         out["channel_group_name"] = data["ChannelGroupName"]
@@ -37,8 +37,10 @@ def deserialize_json(data: dict) -> ResetChannelStateResponse:
     if data.get("ResetAt") is not None:
         import capo_mediapackagev2.types._prelude.timestamp
 
-        out["reset_at"] = capo_mediapackagev2.types._prelude.timestamp.deserialize_json(
-            data["ResetAt"]
+        out["reset_at"] = (
+            capo_mediapackagev2.types._prelude.timestamp._deserialize_json(
+                data["ResetAt"]
+            )
         )
     else:
         import datetime

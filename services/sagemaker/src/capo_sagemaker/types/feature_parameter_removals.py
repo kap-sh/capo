@@ -11,5 +11,5 @@ FeatureParameterRemovals: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeatureParameterRemovals) -> list:
+def _serialize_aws_json_1_1(value: FeatureParameterRemovals) -> list:
     return list(value)

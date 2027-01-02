@@ -22,12 +22,12 @@ class ListMetricsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListMetricsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListMetricsOutput:
     out: ListMetricsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
         import capo_cloudwatch.types.metrics
 
-        out["metrics"] = capo_cloudwatch.types.metrics.deserialize_aws_json_1_0(
+        out["metrics"] = capo_cloudwatch.types.metrics._deserialize_aws_json_1_0(
             data["Metrics"]
         )
     if data.get("NextToken") is not None:
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListMetricsOutput:
         import capo_cloudwatch.types.owning_accounts
 
         out["owning_accounts"] = (
-            capo_cloudwatch.types.owning_accounts.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.owning_accounts._deserialize_aws_json_1_0(
                 data["OwningAccounts"]
             )
         )
@@ -44,13 +44,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListMetricsOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListMetricsOutput:
+def _deserialize_query(el: Element) -> ListMetricsOutput:
     out: ListMetricsOutput = {}  # type: ignore[typeddict-item]
     child_metrics = el.find("Metrics")
     if child_metrics is not None:
         import capo_cloudwatch.types.metrics
 
-        out["metrics"] = capo_cloudwatch.types.metrics.deserialize_query(child_metrics)
+        out["metrics"] = capo_cloudwatch.types.metrics._deserialize_query(child_metrics)
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
         out["next_token"] = str(child_next_token.text or "")
@@ -59,7 +59,7 @@ def deserialize_query(el: Element) -> ListMetricsOutput:
         import capo_cloudwatch.types.owning_accounts
 
         out["owning_accounts"] = (
-            capo_cloudwatch.types.owning_accounts.deserialize_query(
+            capo_cloudwatch.types.owning_accounts._deserialize_query(
                 child_owning_accounts
             )
         )
@@ -67,18 +67,22 @@ def deserialize_query(el: Element) -> ListMetricsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListMetricsOutput:
+def _deserialize_cbor(data: dict) -> ListMetricsOutput:
     out: ListMetricsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
         import capo_cloudwatch.types.metrics
 
-        out["metrics"] = capo_cloudwatch.types.metrics.deserialize_cbor(data["Metrics"])
+        out["metrics"] = capo_cloudwatch.types.metrics._deserialize_cbor(
+            data["Metrics"]
+        )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("OwningAccounts") is not None:
         import capo_cloudwatch.types.owning_accounts
 
-        out["owning_accounts"] = capo_cloudwatch.types.owning_accounts.deserialize_cbor(
-            data["OwningAccounts"]
+        out["owning_accounts"] = (
+            capo_cloudwatch.types.owning_accounts._deserialize_cbor(
+                data["OwningAccounts"]
+            )
         )
     return out

@@ -21,7 +21,7 @@ class UpdateDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDeploymentRequest) -> dict:
+def _serialize_json(value: UpdateDeploymentRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]

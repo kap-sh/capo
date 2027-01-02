@@ -11,18 +11,18 @@ AgentSpacePreferences: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AgentSpacePreferences) -> dict:
+def _serialize_json(input_to_serialize: AgentSpacePreferences) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_devops_agent.types.agent_space_preference_key
 
-        out[capo_devops_agent.types.agent_space_preference_key.serialize_json(key)] = (
+        out[capo_devops_agent.types.agent_space_preference_key._serialize_json(key)] = (
             value
         )
     return out
 
 
-def deserialize_json(data: dict) -> AgentSpacePreferences:
+def _deserialize_json(data: dict) -> AgentSpacePreferences:
     out: AgentSpacePreferences = {}
     for key, value in data.items():
         import capo_devops_agent.types.agent_space_preference_key
@@ -30,6 +30,6 @@ def deserialize_json(data: dict) -> AgentSpacePreferences:
         if value is None:
             continue
         out[
-            capo_devops_agent.types.agent_space_preference_key.deserialize_json(key)
+            capo_devops_agent.types.agent_space_preference_key._deserialize_json(key)
         ] = value
     return out

@@ -25,7 +25,7 @@ class DescribeImportTaskBatchesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeImportTaskBatchesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeImportTaskBatchesResponse:
     out: DescribeImportTaskBatchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("importSourceArn") is not None:
         out["import_source_arn"] = data["importSourceArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImportTaskBatchesResponse:
         import capo_cloudwatch_logs.types.import_batch_list
 
         out["import_batches"] = (
-            capo_cloudwatch_logs.types.import_batch_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.import_batch_list._deserialize_aws_json_1_1(
                 data["importBatches"]
             )
         )

@@ -23,9 +23,9 @@ StatusUpdateInterval: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatusUpdateInterval) -> str:
+def _serialize_json(value: StatusUpdateInterval) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StatusUpdateInterval:
+def _deserialize_json(data: str) -> StatusUpdateInterval:
     return cast(StatusUpdateInterval, data)

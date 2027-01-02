@@ -31,7 +31,7 @@ class ListInferenceGatewaysRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInferenceGatewaysRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListInferenceGatewaysRequest) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["Identifier"] = value["identifier"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ListInferenceGatewaysRequest) -> dict:
         import capo_sagemaker.types.global_inference_gateway_member_filters
 
         out["Filters"] = (
-            capo_sagemaker.types.global_inference_gateway_member_filters.serialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_member_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

@@ -14,6 +14,6 @@ class GetAssociatedRoleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssociatedRoleRequest) -> dict:
+def _serialize_json(value: GetAssociatedRoleRequest) -> dict:
     out: dict = {}
     return out

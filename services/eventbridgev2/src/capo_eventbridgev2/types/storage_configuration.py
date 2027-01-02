@@ -16,7 +16,7 @@ class StorageConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StorageConfiguration) -> dict:
+def _serialize_cbor(value: StorageConfiguration) -> dict:
     out: dict = {}
     if "retention_period_in_days" in value:
         out["RetentionPeriodInDays"] = value["retention_period_in_days"]

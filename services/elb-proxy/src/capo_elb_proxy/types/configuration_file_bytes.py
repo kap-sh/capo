@@ -7,9 +7,9 @@ ConfigurationFileBytes: TypeAlias = bytes
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfigurationFileBytes) -> ConfigurationFileBytes:
+def _serialize_cbor(value: ConfigurationFileBytes) -> ConfigurationFileBytes:
     return value
 
 
-def deserialize_cbor(data: ConfigurationFileBytes) -> ConfigurationFileBytes:
+def _deserialize_cbor(data: ConfigurationFileBytes) -> ConfigurationFileBytes:
     return data

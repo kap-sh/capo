@@ -29,12 +29,12 @@ class UpdateAutomatedReasoningPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAutomatedReasoningPolicyRequest) -> dict:
+def _serialize_json(value: UpdateAutomatedReasoningPolicyRequest) -> dict:
     out: dict = {}
     import capo_bedrock.types.automated_reasoning_policy_definition
 
     out["policyDefinition"] = (
-        capo_bedrock.types.automated_reasoning_policy_definition.serialize_json(
+        capo_bedrock.types.automated_reasoning_policy_definition._serialize_json(
             value["policy_definition"]
         )
     )
@@ -45,13 +45,13 @@ def serialize_json(value: UpdateAutomatedReasoningPolicyRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateAutomatedReasoningPolicyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAutomatedReasoningPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy_definition" in value:
         import capo_bedrock.types.automated_reasoning_policy_definition
 
         out["policy_definition"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition._redact_sensitive(
                 value["policy_definition"]
             )
         )

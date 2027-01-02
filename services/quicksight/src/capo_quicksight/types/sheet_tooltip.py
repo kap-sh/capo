@@ -16,14 +16,14 @@ class SheetTooltip(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetTooltip) -> dict:
+def _serialize_json(value: SheetTooltip) -> dict:
     out: dict = {}
     if "sheet_id" in value:
         out["SheetId"] = value["sheet_id"]
     return out
 
 
-def deserialize_json(data: dict) -> SheetTooltip:
+def _deserialize_json(data: dict) -> SheetTooltip:
     out: SheetTooltip = {}  # type: ignore[typeddict-item]
     if data.get("SheetId") is not None:
         out["sheet_id"] = data["SheetId"]

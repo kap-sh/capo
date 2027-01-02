@@ -17,13 +17,13 @@ class ListWebFunctionEndpointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWebFunctionEndpointsResponse:
+def _deserialize_json(data: dict) -> ListWebFunctionEndpointsResponse:
     out: ListWebFunctionEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("endpoints") is not None:
         import capo_lambda_web.types.function_endpoint_summary_list
 
         out["endpoints"] = (
-            capo_lambda_web.types.function_endpoint_summary_list.deserialize_json(
+            capo_lambda_web.types.function_endpoint_summary_list._deserialize_json(
                 data["endpoints"]
             )
         )

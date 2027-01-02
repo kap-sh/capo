@@ -10,9 +10,9 @@ DomainEngineMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainEngineMode) -> str:
+def _serialize_json(value: DomainEngineMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DomainEngineMode:
+def _deserialize_json(data: str) -> DomainEngineMode:
     return cast(DomainEngineMode, data)

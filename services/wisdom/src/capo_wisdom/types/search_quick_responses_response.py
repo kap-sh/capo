@@ -17,13 +17,13 @@ class SearchQuickResponsesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchQuickResponsesResponse:
+def _deserialize_json(data: dict) -> SearchQuickResponsesResponse:
     out: SearchQuickResponsesResponse = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_wisdom.types.quick_response_search_results_list
 
         out["results"] = (
-            capo_wisdom.types.quick_response_search_results_list.deserialize_json(
+            capo_wisdom.types.quick_response_search_results_list._deserialize_json(
                 data["results"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> SearchQuickResponsesResponse:
     return out
 
 
-def redact_sensitive(value: SearchQuickResponsesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchQuickResponsesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "results" in value:
         import capo_wisdom.types.quick_response_search_results_list
 
         out["results"] = (
-            capo_wisdom.types.quick_response_search_results_list.redact_sensitive(
+            capo_wisdom.types.quick_response_search_results_list._redact_sensitive(
                 value["results"]
             )
         )

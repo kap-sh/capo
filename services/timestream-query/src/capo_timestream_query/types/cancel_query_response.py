@@ -14,7 +14,7 @@ class CancelQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancelQueryResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CancelQueryResponse:
     out: CancelQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("CancellationMessage") is not None:
         out["cancellation_message"] = data["CancellationMessage"]

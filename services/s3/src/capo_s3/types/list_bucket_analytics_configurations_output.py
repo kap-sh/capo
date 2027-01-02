@@ -27,7 +27,7 @@ class ListBucketAnalyticsConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListBucketAnalyticsConfigurationsOutput:
+def _deserialize_xml(el: Element) -> ListBucketAnalyticsConfigurationsOutput:
     out: ListBucketAnalyticsConfigurationsOutput = {}  # type: ignore[typeddict-item]
     child_is_truncated = el.find("IsTruncated")
     if child_is_truncated is not None:
@@ -42,7 +42,7 @@ def deserialize_xml(el: Element) -> ListBucketAnalyticsConfigurationsOutput:
         import capo_s3.types.analytics_configuration_list
 
         out["analytics_configuration_list"] = (
-            capo_s3.types.analytics_configuration_list.deserialize_xml_flat(
+            capo_s3.types.analytics_configuration_list._deserialize_xml_flat(
                 el, "AnalyticsConfiguration"
             )
         )

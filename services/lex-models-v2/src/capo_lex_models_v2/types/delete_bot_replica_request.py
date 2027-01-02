@@ -17,6 +17,6 @@ class DeleteBotReplicaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBotReplicaRequest) -> dict:
+def _serialize_json(value: DeleteBotReplicaRequest) -> dict:
     out: dict = {}
     return out

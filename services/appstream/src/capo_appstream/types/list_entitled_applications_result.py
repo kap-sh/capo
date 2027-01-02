@@ -19,13 +19,13 @@ class ListEntitledApplicationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEntitledApplicationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListEntitledApplicationsResult:
     out: ListEntitledApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("EntitledApplications") is not None:
         import capo_appstream.types.entitled_application_list
 
         out["entitled_applications"] = (
-            capo_appstream.types.entitled_application_list.deserialize_aws_json_1_1(
+            capo_appstream.types.entitled_application_list._deserialize_aws_json_1_1(
                 data["EntitledApplications"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListEntitledApplicationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListEntitledApplicationsResult:
+def _deserialize_cbor(data: dict) -> ListEntitledApplicationsResult:
     out: ListEntitledApplicationsResult = {}  # type: ignore[typeddict-item]
     if data.get("EntitledApplications") is not None:
         import capo_appstream.types.entitled_application_list
 
         out["entitled_applications"] = (
-            capo_appstream.types.entitled_application_list.deserialize_cbor(
+            capo_appstream.types.entitled_application_list._deserialize_cbor(
                 data["EntitledApplications"]
             )
         )

@@ -20,12 +20,12 @@ class BatchDeleteTopicReviewedAnswerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteTopicReviewedAnswerRequest) -> dict:
+def _serialize_json(value: BatchDeleteTopicReviewedAnswerRequest) -> dict:
     out: dict = {}
     if "answer_ids" in value:
         import capo_quicksight.types.answer_ids
 
-        out["AnswerIds"] = capo_quicksight.types.answer_ids.serialize_json(
+        out["AnswerIds"] = capo_quicksight.types.answer_ids._serialize_json(
             value["answer_ids"]
         )
     return out

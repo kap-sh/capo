@@ -55,20 +55,20 @@ class RouteLeg(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteLeg:
+def _deserialize_json(data: dict) -> RouteLeg:
     out: RouteLeg = {}  # type: ignore[typeddict-item]
     if data.get("FerryLegDetails") is not None:
         import capo_geo_routes.types.route_ferry_leg_details
 
         out["ferry_leg_details"] = (
-            capo_geo_routes.types.route_ferry_leg_details.deserialize_json(
+            capo_geo_routes.types.route_ferry_leg_details._deserialize_json(
                 data["FerryLegDetails"]
             )
         )
     if data.get("Geometry") is not None:
         import capo_geo_routes.types.route_leg_geometry
 
-        out["geometry"] = capo_geo_routes.types.route_leg_geometry.deserialize_json(
+        out["geometry"] = capo_geo_routes.types.route_leg_geometry._deserialize_json(
             data["Geometry"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> RouteLeg:
         import capo_geo_routes.types.route_pedestrian_leg_details
 
         out["pedestrian_leg_details"] = (
-            capo_geo_routes.types.route_pedestrian_leg_details.deserialize_json(
+            capo_geo_routes.types.route_pedestrian_leg_details._deserialize_json(
                 data["PedestrianLegDetails"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> RouteLeg:
         import capo_geo_routes.types.route_leg_travel_mode
 
         out["travel_mode"] = (
-            capo_geo_routes.types.route_leg_travel_mode.deserialize_json(
+            capo_geo_routes.types.route_leg_travel_mode._deserialize_json(
                 data["TravelMode"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> RouteLeg:
     if data.get("Type") is not None:
         import capo_geo_routes.types.route_leg_type
 
-        out["type"] = capo_geo_routes.types.route_leg_type.deserialize_json(
+        out["type"] = capo_geo_routes.types.route_leg_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> RouteLeg:
         import capo_geo_routes.types.route_vehicle_leg_details
 
         out["vehicle_leg_details"] = (
-            capo_geo_routes.types.route_vehicle_leg_details.deserialize_json(
+            capo_geo_routes.types.route_vehicle_leg_details._deserialize_json(
                 data["VehicleLegDetails"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> RouteLeg:
         import capo_geo_routes.types.route_rental_leg_details
 
         out["rental_leg_details"] = (
-            capo_geo_routes.types.route_rental_leg_details.deserialize_json(
+            capo_geo_routes.types.route_rental_leg_details._deserialize_json(
                 data["RentalLegDetails"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> RouteLeg:
         import capo_geo_routes.types.route_taxi_leg_details
 
         out["taxi_leg_details"] = (
-            capo_geo_routes.types.route_taxi_leg_details.deserialize_json(
+            capo_geo_routes.types.route_taxi_leg_details._deserialize_json(
                 data["TaxiLegDetails"]
             )
         )
@@ -137,34 +137,34 @@ def deserialize_json(data: dict) -> RouteLeg:
         import capo_geo_routes.types.route_transit_leg_details
 
         out["transit_leg_details"] = (
-            capo_geo_routes.types.route_transit_leg_details.deserialize_json(
+            capo_geo_routes.types.route_transit_leg_details._deserialize_json(
                 data["TransitLegDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteLeg) -> dict[str, Any]:
+def _redact_sensitive(value: RouteLeg) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ferry_leg_details" in value:
         import capo_geo_routes.types.route_ferry_leg_details
 
         out["ferry_leg_details"] = (
-            capo_geo_routes.types.route_ferry_leg_details.redact_sensitive(
+            capo_geo_routes.types.route_ferry_leg_details._redact_sensitive(
                 value["ferry_leg_details"]
             )
         )
     if "geometry" in value:
         import capo_geo_routes.types.route_leg_geometry
 
-        out["geometry"] = capo_geo_routes.types.route_leg_geometry.redact_sensitive(
+        out["geometry"] = capo_geo_routes.types.route_leg_geometry._redact_sensitive(
             value["geometry"]
         )
     if "pedestrian_leg_details" in value:
         import capo_geo_routes.types.route_pedestrian_leg_details
 
         out["pedestrian_leg_details"] = (
-            capo_geo_routes.types.route_pedestrian_leg_details.redact_sensitive(
+            capo_geo_routes.types.route_pedestrian_leg_details._redact_sensitive(
                 value["pedestrian_leg_details"]
             )
         )
@@ -176,7 +176,7 @@ def redact_sensitive(value: RouteLeg) -> dict[str, Any]:
         import capo_geo_routes.types.route_vehicle_leg_details
 
         out["vehicle_leg_details"] = (
-            capo_geo_routes.types.route_vehicle_leg_details.redact_sensitive(
+            capo_geo_routes.types.route_vehicle_leg_details._redact_sensitive(
                 value["vehicle_leg_details"]
             )
         )
@@ -184,7 +184,7 @@ def redact_sensitive(value: RouteLeg) -> dict[str, Any]:
         import capo_geo_routes.types.route_rental_leg_details
 
         out["rental_leg_details"] = (
-            capo_geo_routes.types.route_rental_leg_details.redact_sensitive(
+            capo_geo_routes.types.route_rental_leg_details._redact_sensitive(
                 value["rental_leg_details"]
             )
         )
@@ -192,7 +192,7 @@ def redact_sensitive(value: RouteLeg) -> dict[str, Any]:
         import capo_geo_routes.types.route_taxi_leg_details
 
         out["taxi_leg_details"] = (
-            capo_geo_routes.types.route_taxi_leg_details.redact_sensitive(
+            capo_geo_routes.types.route_taxi_leg_details._redact_sensitive(
                 value["taxi_leg_details"]
             )
         )
@@ -200,7 +200,7 @@ def redact_sensitive(value: RouteLeg) -> dict[str, Any]:
         import capo_geo_routes.types.route_transit_leg_details
 
         out["transit_leg_details"] = (
-            capo_geo_routes.types.route_transit_leg_details.redact_sensitive(
+            capo_geo_routes.types.route_transit_leg_details._redact_sensitive(
                 value["transit_leg_details"]
             )
         )

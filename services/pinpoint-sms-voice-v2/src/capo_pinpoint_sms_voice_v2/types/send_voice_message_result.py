@@ -9,7 +9,7 @@ class SendVoiceMessageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SendVoiceMessageResult:
+def _deserialize_aws_json_1_0(data: dict) -> SendVoiceMessageResult:
     out: SendVoiceMessageResult = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:
         out["message_id"] = data["MessageId"]

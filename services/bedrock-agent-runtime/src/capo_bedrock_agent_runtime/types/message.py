@@ -17,28 +17,28 @@ class Message(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Message) -> dict:
+def _serialize_json(value: Message) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.conversation_role
 
-    out["role"] = capo_bedrock_agent_runtime.types.conversation_role.serialize_json(
+    out["role"] = capo_bedrock_agent_runtime.types.conversation_role._serialize_json(
         value["role"]
     )
     import capo_bedrock_agent_runtime.types.content_blocks
 
-    out["content"] = capo_bedrock_agent_runtime.types.content_blocks.serialize_json(
+    out["content"] = capo_bedrock_agent_runtime.types.content_blocks._serialize_json(
         value["content"]
     )
     return out
 
 
-def redact_sensitive(value: Message) -> dict[str, Any]:
+def _redact_sensitive(value: Message) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock_agent_runtime.types.content_blocks
 
         out["content"] = (
-            capo_bedrock_agent_runtime.types.content_blocks.redact_sensitive(
+            capo_bedrock_agent_runtime.types.content_blocks._redact_sensitive(
                 value["content"]
             )
         )

@@ -52,7 +52,7 @@ class LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest(
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -70,7 +70,7 @@ def serialize_ec2_query(
     if "private_ip_addresses" in value:
         import capo_ec2.types.secondary_interface_private_ip_address_specification_list_request
 
-        capo_ec2.types.secondary_interface_private_ip_address_specification_list_request.serialize_ec2_query(
+        capo_ec2.types.secondary_interface_private_ip_address_specification_list_request._serialize_ec2_query(
             value["private_ip_addresses"], pairs, f"{key_prefix}PrivateIpAddress"
         )
     if "private_ip_address_count" in value:
@@ -87,7 +87,7 @@ def serialize_ec2_query(
     if "interface_type" in value:
         import capo_ec2.types.secondary_interface_type
 
-        capo_ec2.types.secondary_interface_type.serialize_ec2_query(
+        capo_ec2.types.secondary_interface_type._serialize_ec2_query(
             value["interface_type"], pairs, f"{key_prefix}InterfaceType"
         )
     if "network_card_index" in value:
@@ -97,7 +97,7 @@ def serialize_ec2_query(
     if "ipv6_addresses" in value:
         import capo_ec2.types.launch_template_secondary_interface_ipv6_address_list_request
 
-        capo_ec2.types.launch_template_secondary_interface_ipv6_address_list_request.serialize_ec2_query(
+        capo_ec2.types.launch_template_secondary_interface_ipv6_address_list_request._serialize_ec2_query(
             value["ipv6_addresses"], pairs, f"{key_prefix}Ipv6Address"
         )
     if "ipv6_address_count" in value:
@@ -109,6 +109,6 @@ def serialize_ec2_query(
     if "vlan_mode" in value:
         import capo_ec2.types.secondary_interface_vlan_mode
 
-        capo_ec2.types.secondary_interface_vlan_mode.serialize_ec2_query(
+        capo_ec2.types.secondary_interface_vlan_mode._serialize_ec2_query(
             value["vlan_mode"], pairs, f"{key_prefix}VlanMode"
         )

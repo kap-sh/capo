@@ -25,12 +25,12 @@ class IdentityInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentityInfo:
+def _deserialize_json(data: dict) -> IdentityInfo:
     out: IdentityInfo = {}  # type: ignore[typeddict-item]
     if data.get("IdentityType") is not None:
         import capo_sesv2.types.identity_type
 
-        out["identity_type"] = capo_sesv2.types.identity_type.deserialize_json(
+        out["identity_type"] = capo_sesv2.types.identity_type._deserialize_json(
             data["IdentityType"]
         )
     if data.get("IdentityName") is not None:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> IdentityInfo:
         import capo_sesv2.types.verification_status
 
         out["verification_status"] = (
-            capo_sesv2.types.verification_status.deserialize_json(
+            capo_sesv2.types.verification_status._deserialize_json(
                 data["VerificationStatus"]
             )
         )

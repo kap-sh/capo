@@ -18,7 +18,7 @@ class InputSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSourceRequest) -> dict:
+def _serialize_json(value: InputSourceRequest) -> dict:
     out: dict = {}
     if "password_param" in value:
         out["passwordParam"] = value["password_param"]

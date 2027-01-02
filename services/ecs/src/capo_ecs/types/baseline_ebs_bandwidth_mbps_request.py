@@ -16,7 +16,7 @@ class BaselineEbsBandwidthMbpsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BaselineEbsBandwidthMbpsRequest) -> dict:
+def _serialize_aws_json_1_1(value: BaselineEbsBandwidthMbpsRequest) -> dict:
     out: dict = {}
     if "min" in value:
         out["min"] = value["min"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: BaselineEbsBandwidthMbpsRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BaselineEbsBandwidthMbpsRequest:
+def _deserialize_aws_json_1_1(data: dict) -> BaselineEbsBandwidthMbpsRequest:
     out: BaselineEbsBandwidthMbpsRequest = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

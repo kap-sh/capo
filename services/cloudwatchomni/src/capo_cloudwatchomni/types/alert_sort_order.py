@@ -10,5 +10,5 @@ AlertSortOrder: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlertSortOrder) -> str:
+def _serialize_cbor(value: AlertSortOrder) -> str:
     return value

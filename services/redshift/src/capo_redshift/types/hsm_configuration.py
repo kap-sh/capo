@@ -25,7 +25,7 @@ class HsmConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> HsmConfiguration:
+def _deserialize_query(el: Element) -> HsmConfiguration:
     out: HsmConfiguration = {}  # type: ignore[typeddict-item]
     child_hsm_configuration_identifier = el.find("HsmConfigurationIdentifier")
     if child_hsm_configuration_identifier is not None:
@@ -45,5 +45,5 @@ def deserialize_query(el: Element) -> HsmConfiguration:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     return out

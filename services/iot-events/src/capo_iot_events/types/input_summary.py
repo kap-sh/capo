@@ -30,7 +30,7 @@ class InputSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputSummary:
+def _deserialize_json(data: dict) -> InputSummary:
     out: InputSummary = {}  # type: ignore[typeddict-item]
     if data.get("inputName") is not None:
         out["input_name"] = data["inputName"]
@@ -41,19 +41,19 @@ def deserialize_json(data: dict) -> InputSummary:
     if data.get("creationTime") is not None:
         import capo_iot_events.types.timestamp
 
-        out["creation_time"] = capo_iot_events.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_iot_events.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdateTime") is not None:
         import capo_iot_events.types.timestamp
 
-        out["last_update_time"] = capo_iot_events.types.timestamp.deserialize_json(
+        out["last_update_time"] = capo_iot_events.types.timestamp._deserialize_json(
             data["lastUpdateTime"]
         )
     if data.get("status") is not None:
         import capo_iot_events.types.input_status
 
-        out["status"] = capo_iot_events.types.input_status.deserialize_json(
+        out["status"] = capo_iot_events.types.input_status._deserialize_json(
             data["status"]
         )
     return out

@@ -16,23 +16,23 @@ class EnrichmentStrategyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnrichmentStrategyConfiguration) -> dict:
+def _serialize_json(value: EnrichmentStrategyConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.enrichment_strategy_method
 
-    out["method"] = capo_bedrock_agent.types.enrichment_strategy_method.serialize_json(
+    out["method"] = capo_bedrock_agent.types.enrichment_strategy_method._serialize_json(
         value["method"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> EnrichmentStrategyConfiguration:
+def _deserialize_json(data: dict) -> EnrichmentStrategyConfiguration:
     out: EnrichmentStrategyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("method") is not None:
         import capo_bedrock_agent.types.enrichment_strategy_method
 
         out["method"] = (
-            capo_bedrock_agent.types.enrichment_strategy_method.deserialize_json(
+            capo_bedrock_agent.types.enrichment_strategy_method._deserialize_json(
                 data["method"]
             )
         )

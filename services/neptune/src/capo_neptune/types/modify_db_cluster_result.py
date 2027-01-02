@@ -15,13 +15,13 @@ class ModifyDBClusterResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyDBClusterResult:
+def _deserialize_query(el: Element) -> ModifyDBClusterResult:
     out: ModifyDBClusterResult = {}  # type: ignore[typeddict-item]
     child_db_cluster = el.find("DBCluster")
     if child_db_cluster is not None:
         import capo_neptune.types.db_cluster
 
-        out["db_cluster"] = capo_neptune.types.db_cluster.deserialize_query(
+        out["db_cluster"] = capo_neptune.types.db_cluster._deserialize_query(
             child_db_cluster
         )
     return out

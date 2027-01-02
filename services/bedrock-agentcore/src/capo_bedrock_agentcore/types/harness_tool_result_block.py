@@ -27,13 +27,13 @@ class HarnessToolResultBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessToolResultBlock) -> dict:
+def _serialize_json(value: HarnessToolResultBlock) -> dict:
     out: dict = {}
     out["toolUseId"] = value["tool_use_id"]
     import capo_bedrock_agentcore.types.harness_tool_result_content_blocks
 
     out["content"] = (
-        capo_bedrock_agentcore.types.harness_tool_result_content_blocks.serialize_json(
+        capo_bedrock_agentcore.types.harness_tool_result_content_blocks._serialize_json(
             value["content"]
         )
     )
@@ -41,26 +41,28 @@ def serialize_json(value: HarnessToolResultBlock) -> dict:
         import capo_bedrock_agentcore.types.harness_tool_use_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.harness_tool_use_status.serialize_json(
+            capo_bedrock_agentcore.types.harness_tool_use_status._serialize_json(
                 value["status"]
             )
         )
     if "type" in value:
         import capo_bedrock_agentcore.types.harness_tool_use_type
 
-        out["type"] = capo_bedrock_agentcore.types.harness_tool_use_type.serialize_json(
-            value["type"]
+        out["type"] = (
+            capo_bedrock_agentcore.types.harness_tool_use_type._serialize_json(
+                value["type"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: HarnessToolResultBlock) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessToolResultBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock_agentcore.types.harness_tool_result_content_blocks
 
         out["content"] = (
-            capo_bedrock_agentcore.types.harness_tool_result_content_blocks.redact_sensitive(
+            capo_bedrock_agentcore.types.harness_tool_result_content_blocks._redact_sensitive(
                 value["content"]
             )
         )

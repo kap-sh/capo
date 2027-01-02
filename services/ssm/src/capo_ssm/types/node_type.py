@@ -19,12 +19,12 @@ NodeType: TypeAlias = NodeTypeInstanceMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NodeType:
+def _deserialize_aws_json_1_1(data: dict) -> NodeType:
     if data.get("Instance") is not None:
         import capo_ssm.types.instance_info
 
         return {
-            "Instance": capo_ssm.types.instance_info.deserialize_aws_json_1_1(
+            "Instance": capo_ssm.types.instance_info._deserialize_aws_json_1_1(
                 data["Instance"]
             )
         }
@@ -37,12 +37,12 @@ def deserialize_aws_json_1_1(data: dict) -> NodeType:
         raise DeserializationError("NodeType: no recognized variant key")
 
 
-def redact_sensitive(value: NodeType) -> dict[str, Any]:
+def _redact_sensitive(value: NodeType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "Instance" in value:
         import capo_ssm.types.instance_info
 
-        out["Instance"] = capo_ssm.types.instance_info.redact_sensitive(
+        out["Instance"] = capo_ssm.types.instance_info._redact_sensitive(
             value["Instance"]
         )
     return out

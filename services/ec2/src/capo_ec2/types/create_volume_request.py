@@ -70,7 +70,7 @@ class CreateVolumeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateVolumeRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -97,13 +97,13 @@ def serialize_ec2_query(
     if "volume_type" in value:
         import capo_ec2.types.volume_type
 
-        capo_ec2.types.volume_type.serialize_ec2_query(
+        capo_ec2.types.volume_type._serialize_ec2_query(
             value["volume_type"], pairs, f"{key_prefix}VolumeType"
         )
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "multi_attach_enabled" in value:
@@ -120,7 +120,7 @@ def serialize_ec2_query(
     if "volume_placement" in value:
         import capo_ec2.types.volume_placement
 
-        capo_ec2.types.volume_placement.serialize_ec2_query(
+        capo_ec2.types.volume_placement._serialize_ec2_query(
             value["volume_placement"], pairs, f"{key_prefix}VolumePlacement"
         )
     if "volume_initialization_rate" in value:
@@ -133,13 +133,13 @@ def serialize_ec2_query(
     if "operator" in value:
         import capo_ec2.types.operator_request
 
-        capo_ec2.types.operator_request.serialize_ec2_query(
+        capo_ec2.types.operator_request._serialize_ec2_query(
             value["operator"], pairs, f"{key_prefix}Operator"
         )
     if "multi_availability_zone_configuration" in value:
         import capo_ec2.types.multi_availability_zone_volume_configuration_request
 
-        capo_ec2.types.multi_availability_zone_volume_configuration_request.serialize_ec2_query(
+        capo_ec2.types.multi_availability_zone_volume_configuration_request._serialize_ec2_query(
             value["multi_availability_zone_configuration"],
             pairs,
             f"{key_prefix}MultiAvailabilityZoneConfiguration",
@@ -147,7 +147,7 @@ def serialize_ec2_query(
     if "trim_on_attach" in value:
         import capo_ec2.types.trim_on_attach
 
-        capo_ec2.types.trim_on_attach.serialize_ec2_query(
+        capo_ec2.types.trim_on_attach._serialize_ec2_query(
             value["trim_on_attach"], pairs, f"{key_prefix}TrimOnAttach"
         )
     if "dry_run" in value:

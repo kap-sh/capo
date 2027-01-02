@@ -19,17 +19,17 @@ class RerankSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankSource) -> dict:
+def _serialize_json(value: RerankSource) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.rerank_source_type
 
-    out["type"] = capo_bedrock_agent_runtime.types.rerank_source_type.serialize_json(
+    out["type"] = capo_bedrock_agent_runtime.types.rerank_source_type._serialize_json(
         value["type"]
     )
     import capo_bedrock_agent_runtime.types.rerank_document
 
     out["inlineDocumentSource"] = (
-        capo_bedrock_agent_runtime.types.rerank_document.serialize_json(
+        capo_bedrock_agent_runtime.types.rerank_document._serialize_json(
             value["inline_document_source"]
         )
     )

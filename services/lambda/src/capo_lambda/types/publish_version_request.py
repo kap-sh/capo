@@ -27,7 +27,7 @@ class PublishVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishVersionRequest) -> dict:
+def _serialize_json(value: PublishVersionRequest) -> dict:
     out: dict = {}
     if "code_sha256" in value:
         out["CodeSha256"] = value["code_sha256"]
@@ -39,7 +39,7 @@ def serialize_json(value: PublishVersionRequest) -> dict:
         import capo_lambda.types.function_version_latest_published
 
         out["PublishTo"] = (
-            capo_lambda.types.function_version_latest_published.serialize_json(
+            capo_lambda.types.function_version_latest_published._serialize_json(
                 value["publish_to"]
             )
         )

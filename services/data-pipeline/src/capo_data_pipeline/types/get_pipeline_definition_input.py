@@ -17,7 +17,7 @@ class GetPipelineDefinitionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPipelineDefinitionInput) -> dict:
+def _serialize_aws_json_1_1(value: GetPipelineDefinitionInput) -> dict:
     out: dict = {}
     out["pipelineId"] = value["pipeline_id"]
     if "version" in value:

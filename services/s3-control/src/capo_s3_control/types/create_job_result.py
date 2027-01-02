@@ -16,7 +16,7 @@ class CreateJobResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateJobResult:
+def _deserialize_xml(el: Element) -> CreateJobResult:
     out: CreateJobResult = {}  # type: ignore[typeddict-item]
     child_job_id = el.find("JobId")
     if child_job_id is not None:

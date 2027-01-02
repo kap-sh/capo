@@ -16,7 +16,7 @@ class GetDataProtectionPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetDataProtectionPolicyResponse:
+def _deserialize_query(el: Element) -> GetDataProtectionPolicyResponse:
     out: GetDataProtectionPolicyResponse = {}  # type: ignore[typeddict-item]
     child_data_protection_policy = el.find("DataProtectionPolicy")
     if child_data_protection_policy is not None:

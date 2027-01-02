@@ -24,13 +24,13 @@ class ComputationModelDataBindingValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputationModelDataBindingValue) -> dict:
+def _serialize_json(value: ComputationModelDataBindingValue) -> dict:
     out: dict = {}
     if "asset_model_property" in value:
         import capo_iotsitewise.types.asset_model_property_binding_value
 
         out["assetModelProperty"] = (
-            capo_iotsitewise.types.asset_model_property_binding_value.serialize_json(
+            capo_iotsitewise.types.asset_model_property_binding_value._serialize_json(
                 value["asset_model_property"]
             )
         )
@@ -38,26 +38,26 @@ def serialize_json(value: ComputationModelDataBindingValue) -> dict:
         import capo_iotsitewise.types.asset_property_binding_value
 
         out["assetProperty"] = (
-            capo_iotsitewise.types.asset_property_binding_value.serialize_json(
+            capo_iotsitewise.types.asset_property_binding_value._serialize_json(
                 value["asset_property"]
             )
         )
     if "list" in value:
         import capo_iotsitewise.types.binding_value_list
 
-        out["list"] = capo_iotsitewise.types.binding_value_list.serialize_json(
+        out["list"] = capo_iotsitewise.types.binding_value_list._serialize_json(
             value["list"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComputationModelDataBindingValue:
+def _deserialize_json(data: dict) -> ComputationModelDataBindingValue:
     out: ComputationModelDataBindingValue = {}  # type: ignore[typeddict-item]
     if data.get("assetModelProperty") is not None:
         import capo_iotsitewise.types.asset_model_property_binding_value
 
         out["asset_model_property"] = (
-            capo_iotsitewise.types.asset_model_property_binding_value.deserialize_json(
+            capo_iotsitewise.types.asset_model_property_binding_value._deserialize_json(
                 data["assetModelProperty"]
             )
         )
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> ComputationModelDataBindingValue:
         import capo_iotsitewise.types.asset_property_binding_value
 
         out["asset_property"] = (
-            capo_iotsitewise.types.asset_property_binding_value.deserialize_json(
+            capo_iotsitewise.types.asset_property_binding_value._deserialize_json(
                 data["assetProperty"]
             )
         )
     if data.get("list") is not None:
         import capo_iotsitewise.types.binding_value_list
 
-        out["list"] = capo_iotsitewise.types.binding_value_list.deserialize_json(
+        out["list"] = capo_iotsitewise.types.binding_value_list._deserialize_json(
             data["list"]
         )
     return out

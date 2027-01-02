@@ -17,12 +17,12 @@ class ApplicationSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationSettingsRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.application_settings_status_enum
 
     out["Status"] = (
-        capo_workspaces.types.application_settings_status_enum.serialize_aws_json_1_1(
+        capo_workspaces.types.application_settings_status_enum._serialize_aws_json_1_1(
             value["status"]
         )
     )
@@ -32,12 +32,12 @@ def serialize_aws_json_1_1(value: ApplicationSettingsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ApplicationSettingsRequest) -> dict:
+def _serialize_cbor(value: ApplicationSettingsRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.application_settings_status_enum
 
     out["Status"] = (
-        capo_workspaces.types.application_settings_status_enum.serialize_cbor(
+        capo_workspaces.types.application_settings_status_enum._serialize_cbor(
             value["status"]
         )
     )

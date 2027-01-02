@@ -26,7 +26,7 @@ class DeleteApplicationVpcConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteApplicationVpcConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteApplicationVpcConfigurationResponse:
     out: DeleteApplicationVpcConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationARN") is not None:
         out["application_arn"] = data["ApplicationARN"]

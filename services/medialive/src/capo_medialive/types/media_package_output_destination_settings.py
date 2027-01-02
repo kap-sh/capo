@@ -24,7 +24,7 @@ class MediaPackageOutputDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPackageOutputDestinationSettings) -> dict:
+def _serialize_json(value: MediaPackageOutputDestinationSettings) -> dict:
     out: dict = {}
     if "channel_id" in value:
         out["channelId"] = value["channel_id"]
@@ -39,7 +39,7 @@ def serialize_json(value: MediaPackageOutputDestinationSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MediaPackageOutputDestinationSettings:
+def _deserialize_json(data: dict) -> MediaPackageOutputDestinationSettings:
     out: MediaPackageOutputDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("channelId") is not None:
         out["channel_id"] = data["channelId"]

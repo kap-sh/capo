@@ -8,6 +8,6 @@ class DeleteDashboardResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteDashboardResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteDashboardResponse:
     out: DeleteDashboardResponse = {}  # type: ignore[typeddict-item]
     return out

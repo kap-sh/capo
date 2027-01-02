@@ -9,5 +9,5 @@ UploadAvailability: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UploadAvailability) -> str:
+def _serialize_json(value: UploadAvailability) -> str:
     return value

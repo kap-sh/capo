@@ -158,7 +158,7 @@ class AsyncAIOpsClient:
         self.investigation_group = AsyncInvestigationGroup(self)
         self.investigation_group_policy = AsyncInvestigationGroupPolicy(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAIOpsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -232,7 +232,7 @@ class AsyncAIOpsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_aiops.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -286,7 +286,7 @@ class AsyncAIOpsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_aiops.types.tag_resource_request.TagResourceRequest = {
@@ -341,7 +341,7 @@ class AsyncAIOpsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_aiops.types.untag_resource_request.UntagResourceRequest = {
@@ -419,7 +419,7 @@ class AsyncAIOpsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInvestigationGroup")
         )
         input_: capo_aiops.types.create_investigation_group_input.CreateInvestigationGroupInput = {
@@ -488,7 +488,7 @@ class AsyncAIOpsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvestigationGroup")
         )
         input_: capo_aiops.types.get_investigation_group_request.GetInvestigationGroupRequest = {
@@ -560,7 +560,7 @@ class AsyncAIOpsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInvestigationGroup")
         )
         input_: capo_aiops.types.update_investigation_group_request.UpdateInvestigationGroupRequest = {
@@ -624,7 +624,7 @@ class AsyncAIOpsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInvestigationGroup")
         )
         input_: capo_aiops.types.delete_investigation_group_request.DeleteInvestigationGroupRequest = {
@@ -685,7 +685,7 @@ class AsyncAIOpsClient:
         ) -> dict[str, Any]:
             import capo_aiops.types.list_investigation_groups_input
 
-            return capo_aiops.types.list_investigation_groups_input.redact_sensitive(
+            return capo_aiops.types.list_investigation_groups_input._redact_sensitive(
                 input_
             )
 
@@ -694,11 +694,11 @@ class AsyncAIOpsClient:
         ) -> dict[str, Any]:
             import capo_aiops.types.list_investigation_groups_output
 
-            return capo_aiops.types.list_investigation_groups_output.redact_sensitive(
+            return capo_aiops.types.list_investigation_groups_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListInvestigationGroups",
@@ -783,7 +783,7 @@ class AsyncAIOpsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutInvestigationGroupPolicy")
         )
         input_: capo_aiops.types.put_investigation_group_policy_request.PutInvestigationGroupPolicyRequest = {
@@ -836,7 +836,7 @@ class AsyncAIOpsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvestigationGroupPolicy")
         )
         input_: capo_aiops.types.get_investigation_group_policy_request.GetInvestigationGroupPolicyRequest = {
@@ -888,7 +888,7 @@ class AsyncAIOpsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInvestigationGroupPolicy")
         )
         input_: capo_aiops.types.delete_investigation_group_policy_request.DeleteInvestigationGroupPolicyRequest = {

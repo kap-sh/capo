@@ -19,12 +19,12 @@ class ListSipRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSipRulesResponse:
+def _deserialize_json(data: dict) -> ListSipRulesResponse:
     out: ListSipRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SipRules") is not None:
         import capo_chime_sdk_voice.types.sip_rule_list
 
-        out["sip_rules"] = capo_chime_sdk_voice.types.sip_rule_list.deserialize_json(
+        out["sip_rules"] = capo_chime_sdk_voice.types.sip_rule_list._deserialize_json(
             data["SipRules"]
         )
     if data.get("NextToken") is not None:

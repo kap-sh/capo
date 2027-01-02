@@ -18,7 +18,7 @@ class PopulationAnalysisSqlParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PopulationAnalysisSqlParameters) -> dict:
+def _serialize_json(value: PopulationAnalysisSqlParameters) -> dict:
     out: dict = {}
     if "query_string" in value:
         out["queryString"] = value["query_string"]
@@ -27,7 +27,7 @@ def serialize_json(value: PopulationAnalysisSqlParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PopulationAnalysisSqlParameters:
+def _deserialize_json(data: dict) -> PopulationAnalysisSqlParameters:
     out: PopulationAnalysisSqlParameters = {}  # type: ignore[typeddict-item]
     if data.get("queryString") is not None:
         out["query_string"] = data["queryString"]

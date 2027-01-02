@@ -10,9 +10,9 @@ CmafWriteHLSManifest: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafWriteHLSManifest) -> str:
+def _serialize_json(value: CmafWriteHLSManifest) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafWriteHLSManifest:
+def _deserialize_json(data: str) -> CmafWriteHLSManifest:
     return cast(CmafWriteHLSManifest, data)

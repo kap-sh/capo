@@ -24,30 +24,30 @@ class AssetsSyncConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssetsSyncConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AssetsSyncConfiguration) -> dict:
     out: dict = {}
     import capo_glue.types.sync_status
 
-    out["Status"] = capo_glue.types.sync_status.serialize_aws_json_1_1(value["status"])
+    out["Status"] = capo_glue.types.sync_status._serialize_aws_json_1_1(value["status"])
     if "refresh_interval_minutes" in value:
         out["RefreshIntervalMinutes"] = value["refresh_interval_minutes"]
     if "managed_crawler_details" in value:
         import capo_glue.types.managed_crawler_details
 
         out["ManagedCrawlerDetails"] = (
-            capo_glue.types.managed_crawler_details.serialize_aws_json_1_1(
+            capo_glue.types.managed_crawler_details._serialize_aws_json_1_1(
                 value["managed_crawler_details"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AssetsSyncConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AssetsSyncConfiguration:
     out: AssetsSyncConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_glue.types.sync_status
 
-        out["status"] = capo_glue.types.sync_status.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.sync_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssetsSyncConfiguration:
         import capo_glue.types.managed_crawler_details
 
         out["managed_crawler_details"] = (
-            capo_glue.types.managed_crawler_details.deserialize_aws_json_1_1(
+            capo_glue.types.managed_crawler_details._deserialize_aws_json_1_1(
                 data["ManagedCrawlerDetails"]
             )
         )

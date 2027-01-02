@@ -21,14 +21,14 @@ class DescribeClassicLinkInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeClassicLinkInstancesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeClassicLinkInstancesResult:
     out: DescribeClassicLinkInstancesResult = {}  # type: ignore[typeddict-item]
     child_instances = el.find("instancesSet")
     if child_instances is not None:
         import capo_ec2.types.classic_link_instance_list
 
         out["instances"] = (
-            capo_ec2.types.classic_link_instance_list.deserialize_ec2_query(
+            capo_ec2.types.classic_link_instance_list._deserialize_ec2_query(
                 child_instances
             )
         )

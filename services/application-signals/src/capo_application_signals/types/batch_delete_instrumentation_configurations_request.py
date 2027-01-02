@@ -14,12 +14,12 @@ class BatchDeleteInstrumentationConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteInstrumentationConfigurationsRequest) -> dict:
+def _serialize_json(value: BatchDeleteInstrumentationConfigurationsRequest) -> dict:
     out: dict = {}
     import capo_application_signals.types.batch_delete_deletion_target
 
     out["DeletionTarget"] = (
-        capo_application_signals.types.batch_delete_deletion_target.serialize_json(
+        capo_application_signals.types.batch_delete_deletion_target._serialize_json(
             value["deletion_target"]
         )
     )

@@ -17,12 +17,12 @@ class ListBudgetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBudgetsResponse:
+def _deserialize_json(data: dict) -> ListBudgetsResponse:
     out: ListBudgetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("budgets") is not None:
         import capo_deadline.types.budget_summaries
 
-        out["budgets"] = capo_deadline.types.budget_summaries.deserialize_json(
+        out["budgets"] = capo_deadline.types.budget_summaries._deserialize_json(
             data["budgets"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListBudgetsResponse:
     return out
 
 
-def redact_sensitive(value: ListBudgetsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListBudgetsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "budgets" in value:
         import capo_deadline.types.budget_summaries
 
-        out["budgets"] = capo_deadline.types.budget_summaries.redact_sensitive(
+        out["budgets"] = capo_deadline.types.budget_summaries._redact_sensitive(
             value["budgets"]
         )
     return out

@@ -9,9 +9,9 @@ ValueWhenUnsetOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValueWhenUnsetOption) -> str:
+def _serialize_json(value: ValueWhenUnsetOption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ValueWhenUnsetOption:
+def _deserialize_json(data: str) -> ValueWhenUnsetOption:
     return cast(ValueWhenUnsetOption, data)

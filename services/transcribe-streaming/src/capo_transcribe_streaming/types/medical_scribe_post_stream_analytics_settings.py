@@ -16,25 +16,25 @@ class MedicalScribePostStreamAnalyticsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribePostStreamAnalyticsSettings) -> dict:
+def _serialize_json(value: MedicalScribePostStreamAnalyticsSettings) -> dict:
     out: dict = {}
     import capo_transcribe_streaming.types.clinical_note_generation_settings
 
     out["ClinicalNoteGenerationSettings"] = (
-        capo_transcribe_streaming.types.clinical_note_generation_settings.serialize_json(
+        capo_transcribe_streaming.types.clinical_note_generation_settings._serialize_json(
             value["clinical_note_generation_settings"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MedicalScribePostStreamAnalyticsSettings:
+def _deserialize_json(data: dict) -> MedicalScribePostStreamAnalyticsSettings:
     out: MedicalScribePostStreamAnalyticsSettings = {}  # type: ignore[typeddict-item]
     if data.get("ClinicalNoteGenerationSettings") is not None:
         import capo_transcribe_streaming.types.clinical_note_generation_settings
 
         out["clinical_note_generation_settings"] = (
-            capo_transcribe_streaming.types.clinical_note_generation_settings.deserialize_json(
+            capo_transcribe_streaming.types.clinical_note_generation_settings._deserialize_json(
                 data["ClinicalNoteGenerationSettings"]
             )
         )

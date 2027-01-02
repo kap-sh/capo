@@ -26,12 +26,12 @@ class EffectiveLimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EffectiveLimit:
+def _deserialize_json(data: dict) -> EffectiveLimit:
     out: EffectiveLimit = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         import capo_quicksight.types.resource_type
 
-        out["resource_type"] = capo_quicksight.types.resource_type.deserialize_json(
+        out["resource_type"] = capo_quicksight.types.resource_type._deserialize_json(
             data["resourceType"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> EffectiveLimit:
     if data.get("limitUnit") is not None:
         import capo_quicksight.types.limit_unit
 
-        out["limit_unit"] = capo_quicksight.types.limit_unit.deserialize_json(
+        out["limit_unit"] = capo_quicksight.types.limit_unit._deserialize_json(
             data["limitUnit"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> EffectiveLimit:
     if data.get("source") is not None:
         import capo_quicksight.types.limit_source
 
-        out["source"] = capo_quicksight.types.limit_source.deserialize_json(
+        out["source"] = capo_quicksight.types.limit_source._deserialize_json(
             data["source"]
         )
     else:

@@ -25,7 +25,7 @@ class RouteToll(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteToll:
+def _deserialize_json(data: dict) -> RouteToll:
     out: RouteToll = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:
         out["country"] = data["Country"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> RouteToll:
         import capo_geo_routes.types.route_toll_payment_site_list
 
         out["payment_sites"] = (
-            capo_geo_routes.types.route_toll_payment_site_list.deserialize_json(
+            capo_geo_routes.types.route_toll_payment_site_list._deserialize_json(
                 data["PaymentSites"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RouteToll:
     if data.get("Rates") is not None:
         import capo_geo_routes.types.route_toll_rate_list
 
-        out["rates"] = capo_geo_routes.types.route_toll_rate_list.deserialize_json(
+        out["rates"] = capo_geo_routes.types.route_toll_rate_list._deserialize_json(
             data["Rates"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> RouteToll:
     if data.get("Systems") is not None:
         import capo_geo_routes.types.index_list
 
-        out["systems"] = capo_geo_routes.types.index_list.deserialize_json(
+        out["systems"] = capo_geo_routes.types.index_list._deserialize_json(
             data["Systems"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> RouteToll:
     return out
 
 
-def redact_sensitive(value: RouteToll) -> dict[str, Any]:
+def _redact_sensitive(value: RouteToll) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "country" in value:
         out["country"] = "*** Sensitive Data Redacted ***"
@@ -66,14 +66,14 @@ def redact_sensitive(value: RouteToll) -> dict[str, Any]:
         import capo_geo_routes.types.route_toll_payment_site_list
 
         out["payment_sites"] = (
-            capo_geo_routes.types.route_toll_payment_site_list.redact_sensitive(
+            capo_geo_routes.types.route_toll_payment_site_list._redact_sensitive(
                 value["payment_sites"]
             )
         )
     if "rates" in value:
         import capo_geo_routes.types.route_toll_rate_list
 
-        out["rates"] = capo_geo_routes.types.route_toll_rate_list.redact_sensitive(
+        out["rates"] = capo_geo_routes.types.route_toll_rate_list._redact_sensitive(
             value["rates"]
         )
     return out

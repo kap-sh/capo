@@ -47,7 +47,7 @@ class EvaluationMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationMetadata:
+def _deserialize_json(data: dict) -> EvaluationMetadata:
     out: EvaluationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:
         out["contact_id"] = data["ContactId"]
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> EvaluationMetadata:
     if data.get("Score") is not None:
         import capo_connect.types.evaluation_score
 
-        out["score"] = capo_connect.types.evaluation_score.deserialize_json(
+        out["score"] = capo_connect.types.evaluation_score._deserialize_json(
             data["Score"]
         )
     if data.get("AutoEvaluation") is not None:
         import capo_connect.types.auto_evaluation_details
 
         out["auto_evaluation"] = (
-            capo_connect.types.auto_evaluation_details.deserialize_json(
+            capo_connect.types.auto_evaluation_details._deserialize_json(
                 data["AutoEvaluation"]
             )
         )
@@ -79,21 +79,21 @@ def deserialize_json(data: dict) -> EvaluationMetadata:
         import capo_connect.types.evaluation_acknowledgement
 
         out["acknowledgement"] = (
-            capo_connect.types.evaluation_acknowledgement.deserialize_json(
+            capo_connect.types.evaluation_acknowledgement._deserialize_json(
                 data["Acknowledgement"]
             )
         )
     if data.get("Review") is not None:
         import capo_connect.types.evaluation_review_metadata
 
-        out["review"] = capo_connect.types.evaluation_review_metadata.deserialize_json(
+        out["review"] = capo_connect.types.evaluation_review_metadata._deserialize_json(
             data["Review"]
         )
     if data.get("ContactParticipant") is not None:
         import capo_connect.types.evaluation_contact_participant
 
         out["contact_participant"] = (
-            capo_connect.types.evaluation_contact_participant.deserialize_json(
+            capo_connect.types.evaluation_contact_participant._deserialize_json(
                 data["ContactParticipant"]
             )
         )

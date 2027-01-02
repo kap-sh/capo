@@ -41,13 +41,13 @@ class RelatedEntityIdentifiers(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RelatedEntityIdentifiers:
+def _deserialize_aws_json_1_0(data: dict) -> RelatedEntityIdentifiers:
     out: RelatedEntityIdentifiers = {}  # type: ignore[typeddict-item]
     if data.get("AwsMarketplaceOffers") is not None:
         import capo_partnercentral_selling.types.aws_marketplace_offer_identifiers
 
         out["aws_marketplace_offers"] = (
-            capo_partnercentral_selling.types.aws_marketplace_offer_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_marketplace_offer_identifiers._deserialize_aws_json_1_0(
                 data["AwsMarketplaceOffers"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelatedEntityIdentifiers:
         import capo_partnercentral_selling.types.aws_marketplace_offer_set_identifiers
 
         out["aws_marketplace_offer_sets"] = (
-            capo_partnercentral_selling.types.aws_marketplace_offer_set_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_marketplace_offer_set_identifiers._deserialize_aws_json_1_0(
                 data["AwsMarketplaceOfferSets"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelatedEntityIdentifiers:
         import capo_partnercentral_selling.types.solution_identifiers
 
         out["solutions"] = (
-            capo_partnercentral_selling.types.solution_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.solution_identifiers._deserialize_aws_json_1_0(
                 data["Solutions"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelatedEntityIdentifiers:
         import capo_partnercentral_selling.types.aws_product_identifiers
 
         out["aws_products"] = (
-            capo_partnercentral_selling.types.aws_product_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_product_identifiers._deserialize_aws_json_1_0(
                 data["AwsProducts"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelatedEntityIdentifiers:
         import capo_partnercentral_selling.types.aws_marketplace_solution_identifiers
 
         out["aws_marketplace_solutions"] = (
-            capo_partnercentral_selling.types.aws_marketplace_solution_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_marketplace_solution_identifiers._deserialize_aws_json_1_0(
                 data["AwsMarketplaceSolutions"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> RelatedEntityIdentifiers:
         import capo_partnercentral_selling.types.aws_marketplace_product_identifiers
 
         out["aws_marketplace_products"] = (
-            capo_partnercentral_selling.types.aws_marketplace_product_identifiers.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_marketplace_product_identifiers._deserialize_aws_json_1_0(
                 data["AwsMarketplaceProducts"]
             )
         )

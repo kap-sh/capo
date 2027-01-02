@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceContention":
-            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault.from_query(
+            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DetachInstancesResult")
     out: capo_auto_scaling.types.detach_instances_answer.DetachInstancesAnswer = (
-        capo_auto_scaling.types.detach_instances_answer.deserialize_query(
+        capo_auto_scaling.types.detach_instances_answer._deserialize_query(
             result if result is not None else root
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DetachInstancesResult")
     out: capo_auto_scaling.types.detach_instances_answer.DetachInstancesAnswer = (
-        capo_auto_scaling.types.detach_instances_answer.deserialize_query(
+        capo_auto_scaling.types.detach_instances_answer._deserialize_query(
             result if result is not None else root
         )
     )
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DetachInstances"))
     pairs.append(("Version", "2011-01-01"))
-    capo_auto_scaling.types.detach_instances_query.serialize_query(input_, pairs, "")
+    capo_auto_scaling.types.detach_instances_query._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

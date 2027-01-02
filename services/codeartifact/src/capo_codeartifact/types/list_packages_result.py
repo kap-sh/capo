@@ -19,13 +19,15 @@ class ListPackagesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPackagesResult:
+def _deserialize_json(data: dict) -> ListPackagesResult:
     out: ListPackagesResult = {}  # type: ignore[typeddict-item]
     if data.get("packages") is not None:
         import capo_codeartifact.types.package_summary_list
 
-        out["packages"] = capo_codeartifact.types.package_summary_list.deserialize_json(
-            data["packages"]
+        out["packages"] = (
+            capo_codeartifact.types.package_summary_list._deserialize_json(
+                data["packages"]
+            )
         )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]

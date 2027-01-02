@@ -6,5 +6,5 @@ ImportFilterName: TypeAlias = Literal["ImportResourceType",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportFilterName) -> str:
+def _serialize_json(value: ImportFilterName) -> str:
     return value

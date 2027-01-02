@@ -20,14 +20,16 @@ class UpdateChannelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateChannelRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateChannelRequest) -> dict:
     out: dict = {}
     out["Channel"] = value["channel"]
     if "destinations" in value:
         import capo_cloudtrail.types.destinations
 
-        out["Destinations"] = capo_cloudtrail.types.destinations.serialize_aws_json_1_1(
-            value["destinations"]
+        out["Destinations"] = (
+            capo_cloudtrail.types.destinations._serialize_aws_json_1_1(
+                value["destinations"]
+            )
         )
     if "name" in value:
         out["Name"] = value["name"]

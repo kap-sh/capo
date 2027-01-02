@@ -9,9 +9,9 @@ RecipeOutputFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecipeOutputFormat) -> str:
+def _serialize_json(value: RecipeOutputFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RecipeOutputFormat:
+def _deserialize_json(data: str) -> RecipeOutputFormat:
     return cast(RecipeOutputFormat, data)

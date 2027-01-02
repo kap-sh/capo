@@ -19,13 +19,13 @@ class InputTransformer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputTransformer) -> dict:
+def _serialize_aws_json_1_1(value: InputTransformer) -> dict:
     out: dict = {}
     if "input_paths_map" in value:
         import capo_cloudwatch_events.types.transformer_paths
 
         out["InputPathsMap"] = (
-            capo_cloudwatch_events.types.transformer_paths.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.transformer_paths._serialize_aws_json_1_1(
                 value["input_paths_map"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: InputTransformer) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InputTransformer:
+def _deserialize_aws_json_1_1(data: dict) -> InputTransformer:
     out: InputTransformer = {}  # type: ignore[typeddict-item]
     if data.get("InputPathsMap") is not None:
         import capo_cloudwatch_events.types.transformer_paths
 
         out["input_paths_map"] = (
-            capo_cloudwatch_events.types.transformer_paths.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.transformer_paths._deserialize_aws_json_1_1(
                 data["InputPathsMap"]
             )
         )

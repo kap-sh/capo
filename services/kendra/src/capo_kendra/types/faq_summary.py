@@ -31,7 +31,7 @@ class FaqSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FaqSummary:
+def _deserialize_aws_json_1_1(data: dict) -> FaqSummary:
     out: FaqSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -40,26 +40,28 @@ def deserialize_aws_json_1_1(data: dict) -> FaqSummary:
     if data.get("Status") is not None:
         import capo_kendra.types.faq_status
 
-        out["status"] = capo_kendra.types.faq_status.deserialize_aws_json_1_1(
+        out["status"] = capo_kendra.types.faq_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("CreatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["created_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["updated_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("FileFormat") is not None:
         import capo_kendra.types.faq_file_format
 
-        out["file_format"] = capo_kendra.types.faq_file_format.deserialize_aws_json_1_1(
-            data["FileFormat"]
+        out["file_format"] = (
+            capo_kendra.types.faq_file_format._deserialize_aws_json_1_1(
+                data["FileFormat"]
+            )
         )
     if data.get("LanguageCode") is not None:
         out["language_code"] = data["LanguageCode"]

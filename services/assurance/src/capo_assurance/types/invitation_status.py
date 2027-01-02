@@ -13,9 +13,9 @@ InvitationStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvitationStatus) -> str:
+def _serialize_cbor(value: InvitationStatus) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> InvitationStatus:
+def _deserialize_cbor(data: str) -> InvitationStatus:
     return cast(InvitationStatus, data)

@@ -11,9 +11,9 @@ DistributionResourceType: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> DistributionResourceType:
+def _from_xml_text(text: str) -> DistributionResourceType:
     return cast(DistributionResourceType, text)
 
 
-def deserialize_xml(el: Element) -> DistributionResourceType:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> DistributionResourceType:
+    return _from_xml_text(el.text or "")

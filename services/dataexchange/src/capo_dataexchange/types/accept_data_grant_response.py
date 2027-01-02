@@ -54,7 +54,7 @@ class AcceptDataGrantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AcceptDataGrantResponse:
+def _deserialize_json(data: dict) -> AcceptDataGrantResponse:
     out: AcceptDataGrantResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -75,13 +75,13 @@ def deserialize_json(data: dict) -> AcceptDataGrantResponse:
     if data.get("AcceptedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["accepted_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["accepted_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["AcceptedAt"]
         )
     if data.get("EndsAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["ends_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["ends_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["EndsAt"]
         )
     if data.get("GrantDistributionScope") is not None:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> AcceptDataGrantResponse:
     if data.get("CreatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["created_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["created_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> AcceptDataGrantResponse:
     if data.get("UpdatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["updated_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:

@@ -23,10 +23,12 @@ class ImportWorkspaceMediaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportWorkspaceMediaRequest) -> dict:
+def _serialize_json(value: ImportWorkspaceMediaRequest) -> dict:
     out: dict = {}
     import capo_connect.types.media_type
 
-    out["MediaType"] = capo_connect.types.media_type.serialize_json(value["media_type"])
+    out["MediaType"] = capo_connect.types.media_type._serialize_json(
+        value["media_type"]
+    )
     out["MediaSource"] = value["media_source"]
     return out

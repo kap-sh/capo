@@ -11,10 +11,10 @@ BatchUpdateTaskItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateTaskItems) -> list:
+def _serialize_json(value: BatchUpdateTaskItems) -> list:
     import capo_deadline.types.batch_update_task_item
 
     out: list = []
     for item in value:
-        out.append(capo_deadline.types.batch_update_task_item.serialize_json(item))
+        out.append(capo_deadline.types.batch_update_task_item._serialize_json(item))
     return out

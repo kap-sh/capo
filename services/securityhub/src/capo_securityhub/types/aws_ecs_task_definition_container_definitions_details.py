@@ -156,12 +156,12 @@ class AwsEcsTaskDefinitionContainerDefinitionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> dict:
+def _serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> dict:
     out: dict = {}
     if "command" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Command"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Command"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["command"]
         )
     if "cpu" in value:
@@ -170,7 +170,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_depends_on_list
 
         out["DependsOn"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_depends_on_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_depends_on_list._serialize_json(
                 value["depends_on"]
             )
         )
@@ -180,41 +180,45 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.non_empty_string_list
 
         out["DnsSearchDomains"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["dns_search_domains"]
             )
         )
     if "dns_servers" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["DnsServers"] = capo_securityhub.types.non_empty_string_list.serialize_json(
-            value["dns_servers"]
+        out["DnsServers"] = (
+            capo_securityhub.types.non_empty_string_list._serialize_json(
+                value["dns_servers"]
+            )
         )
     if "docker_labels" in value:
         import capo_securityhub.types.field_map
 
-        out["DockerLabels"] = capo_securityhub.types.field_map.serialize_json(
+        out["DockerLabels"] = capo_securityhub.types.field_map._serialize_json(
             value["docker_labels"]
         )
     if "docker_security_options" in value:
         import capo_securityhub.types.non_empty_string_list
 
         out["DockerSecurityOptions"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["docker_security_options"]
             )
         )
     if "entry_point" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["EntryPoint"] = capo_securityhub.types.non_empty_string_list.serialize_json(
-            value["entry_point"]
+        out["EntryPoint"] = (
+            capo_securityhub.types.non_empty_string_list._serialize_json(
+                value["entry_point"]
+            )
         )
     if "environment" in value:
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_list
 
         out["Environment"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_list._serialize_json(
                 value["environment"]
             )
         )
@@ -222,7 +226,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_files_list
 
         out["EnvironmentFiles"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_files_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_files_list._serialize_json(
                 value["environment_files"]
             )
         )
@@ -232,7 +236,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_extra_hosts_list
 
         out["ExtraHosts"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_extra_hosts_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_extra_hosts_list._serialize_json(
                 value["extra_hosts"]
             )
         )
@@ -240,7 +244,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_firelens_configuration_details
 
         out["FirelensConfiguration"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_firelens_configuration_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_firelens_configuration_details._serialize_json(
                 value["firelens_configuration"]
             )
         )
@@ -248,7 +252,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_health_check_details
 
         out["HealthCheck"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_health_check_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_health_check_details._serialize_json(
                 value["health_check"]
             )
         )
@@ -261,14 +265,14 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
     if "links" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Links"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Links"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["links"]
         )
     if "linux_parameters" in value:
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_details
 
         out["LinuxParameters"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_details._serialize_json(
                 value["linux_parameters"]
             )
         )
@@ -276,7 +280,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_details
 
         out["LogConfiguration"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_details._serialize_json(
                 value["log_configuration"]
             )
         )
@@ -288,7 +292,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_list
 
         out["MountPoints"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_list._serialize_json(
                 value["mount_points"]
             )
         )
@@ -298,7 +302,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_port_mappings_list
 
         out["PortMappings"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_port_mappings_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_port_mappings_list._serialize_json(
                 value["port_mappings"]
             )
         )
@@ -312,7 +316,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_repository_credentials_details
 
         out["RepositoryCredentials"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_repository_credentials_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_repository_credentials_details._serialize_json(
                 value["repository_credentials"]
             )
         )
@@ -320,7 +324,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_resource_requirements_list
 
         out["ResourceRequirements"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_resource_requirements_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_resource_requirements_list._serialize_json(
                 value["resource_requirements"]
             )
         )
@@ -328,7 +332,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_list
 
         out["Secrets"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_list._serialize_json(
                 value["secrets"]
             )
         )
@@ -340,7 +344,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_system_controls_list
 
         out["SystemControls"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_system_controls_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_system_controls_list._serialize_json(
                 value["system_controls"]
             )
         )
@@ -348,7 +352,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_list
 
         out["Ulimits"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_list._serialize_json(
                 value["ulimits"]
             )
         )
@@ -358,7 +362,7 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_list
 
         out["VolumesFrom"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_list.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_list._serialize_json(
                 value["volumes_from"]
             )
         )
@@ -367,12 +371,12 @@ def serialize_json(value: AwsEcsTaskDefinitionContainerDefinitionsDetails) -> di
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDetails:
+def _deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDetails:
     out: AwsEcsTaskDefinitionContainerDefinitionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Command") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["command"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["command"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Command"]
         )
     if data.get("Cpu") is not None:
@@ -381,7 +385,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_depends_on_list
 
         out["depends_on"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_depends_on_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_depends_on_list._deserialize_json(
                 data["DependsOn"]
             )
         )
@@ -391,7 +395,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.non_empty_string_list
 
         out["dns_search_domains"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["DnsSearchDomains"]
             )
         )
@@ -399,21 +403,21 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.non_empty_string_list
 
         out["dns_servers"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["DnsServers"]
             )
         )
     if data.get("DockerLabels") is not None:
         import capo_securityhub.types.field_map
 
-        out["docker_labels"] = capo_securityhub.types.field_map.deserialize_json(
+        out["docker_labels"] = capo_securityhub.types.field_map._deserialize_json(
             data["DockerLabels"]
         )
     if data.get("DockerSecurityOptions") is not None:
         import capo_securityhub.types.non_empty_string_list
 
         out["docker_security_options"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["DockerSecurityOptions"]
             )
         )
@@ -421,7 +425,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.non_empty_string_list
 
         out["entry_point"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["EntryPoint"]
             )
         )
@@ -429,7 +433,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_list
 
         out["environment"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_list._deserialize_json(
                 data["Environment"]
             )
         )
@@ -437,7 +441,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_files_list
 
         out["environment_files"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_files_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_environment_files_list._deserialize_json(
                 data["EnvironmentFiles"]
             )
         )
@@ -447,7 +451,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_extra_hosts_list
 
         out["extra_hosts"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_extra_hosts_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_extra_hosts_list._deserialize_json(
                 data["ExtraHosts"]
             )
         )
@@ -455,7 +459,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_firelens_configuration_details
 
         out["firelens_configuration"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_firelens_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_firelens_configuration_details._deserialize_json(
                 data["FirelensConfiguration"]
             )
         )
@@ -463,7 +467,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_health_check_details
 
         out["health_check"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_health_check_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_health_check_details._deserialize_json(
                 data["HealthCheck"]
             )
         )
@@ -476,14 +480,14 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
     if data.get("Links") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["links"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["links"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Links"]
         )
     if data.get("LinuxParameters") is not None:
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_details
 
         out["linux_parameters"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_linux_parameters_details._deserialize_json(
                 data["LinuxParameters"]
             )
         )
@@ -491,7 +495,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_details
 
         out["log_configuration"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_log_configuration_details._deserialize_json(
                 data["LogConfiguration"]
             )
         )
@@ -503,7 +507,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_list
 
         out["mount_points"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_list._deserialize_json(
                 data["MountPoints"]
             )
         )
@@ -513,7 +517,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_port_mappings_list
 
         out["port_mappings"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_port_mappings_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_port_mappings_list._deserialize_json(
                 data["PortMappings"]
             )
         )
@@ -527,7 +531,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_repository_credentials_details
 
         out["repository_credentials"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_repository_credentials_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_repository_credentials_details._deserialize_json(
                 data["RepositoryCredentials"]
             )
         )
@@ -535,7 +539,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_resource_requirements_list
 
         out["resource_requirements"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_resource_requirements_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_resource_requirements_list._deserialize_json(
                 data["ResourceRequirements"]
             )
         )
@@ -543,7 +547,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_list
 
         out["secrets"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_secrets_list._deserialize_json(
                 data["Secrets"]
             )
         )
@@ -555,7 +559,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_system_controls_list
 
         out["system_controls"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_system_controls_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_system_controls_list._deserialize_json(
                 data["SystemControls"]
             )
         )
@@ -563,7 +567,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_list
 
         out["ulimits"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_ulimits_list._deserialize_json(
                 data["Ulimits"]
             )
         )
@@ -573,7 +577,7 @@ def deserialize_json(data: dict) -> AwsEcsTaskDefinitionContainerDefinitionsDeta
         import capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_list
 
         out["volumes_from"] = (
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_list.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_volumes_from_list._deserialize_json(
                 data["VolumesFrom"]
             )
         )

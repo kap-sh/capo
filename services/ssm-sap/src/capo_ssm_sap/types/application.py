@@ -45,14 +45,16 @@ class Application(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Application:
+def _deserialize_json(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Type") is not None:
         import capo_ssm_sap.types.application_type
 
-        out["type"] = capo_ssm_sap.types.application_type.deserialize_json(data["Type"])
+        out["type"] = capo_ssm_sap.types.application_type._deserialize_json(
+            data["Type"]
+        )
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("AppRegistryArn") is not None:
@@ -60,27 +62,27 @@ def deserialize_json(data: dict) -> Application:
     if data.get("Status") is not None:
         import capo_ssm_sap.types.application_status
 
-        out["status"] = capo_ssm_sap.types.application_status.deserialize_json(
+        out["status"] = capo_ssm_sap.types.application_status._deserialize_json(
             data["Status"]
         )
     if data.get("DiscoveryStatus") is not None:
         import capo_ssm_sap.types.application_discovery_status
 
         out["discovery_status"] = (
-            capo_ssm_sap.types.application_discovery_status.deserialize_json(
+            capo_ssm_sap.types.application_discovery_status._deserialize_json(
                 data["DiscoveryStatus"]
             )
         )
     if data.get("Components") is not None:
         import capo_ssm_sap.types.component_id_list
 
-        out["components"] = capo_ssm_sap.types.component_id_list.deserialize_json(
+        out["components"] = capo_ssm_sap.types.component_id_list._deserialize_json(
             data["Components"]
         )
     if data.get("LastUpdated") is not None:
         import capo_ssm_sap.types._prelude.timestamp
 
-        out["last_updated"] = capo_ssm_sap.types._prelude.timestamp.deserialize_json(
+        out["last_updated"] = capo_ssm_sap.types._prelude.timestamp._deserialize_json(
             data["LastUpdated"]
         )
     if data.get("StatusMessage") is not None:
@@ -89,7 +91,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_ssm_sap.types.application_arn_list
 
         out["associated_application_arns"] = (
-            capo_ssm_sap.types.application_arn_list.deserialize_json(
+            capo_ssm_sap.types.application_arn_list._deserialize_json(
                 data["AssociatedApplicationArns"]
             )
         )

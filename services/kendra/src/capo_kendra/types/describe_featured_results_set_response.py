@@ -49,7 +49,7 @@ class DescribeFeaturedResultsSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFeaturedResultsSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFeaturedResultsSetResponse:
     out: DescribeFeaturedResultsSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeaturedResultsSetId") is not None:
         out["featured_results_set_id"] = data["FeaturedResultsSetId"]
@@ -61,21 +61,23 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeaturedResultsSetResponse:
         import capo_kendra.types.featured_results_set_status
 
         out["status"] = (
-            capo_kendra.types.featured_results_set_status.deserialize_aws_json_1_1(
+            capo_kendra.types.featured_results_set_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("QueryTexts") is not None:
         import capo_kendra.types.query_text_list
 
-        out["query_texts"] = capo_kendra.types.query_text_list.deserialize_aws_json_1_1(
-            data["QueryTexts"]
+        out["query_texts"] = (
+            capo_kendra.types.query_text_list._deserialize_aws_json_1_1(
+                data["QueryTexts"]
+            )
         )
     if data.get("FeaturedDocumentsWithMetadata") is not None:
         import capo_kendra.types.featured_document_with_metadata_list
 
         out["featured_documents_with_metadata"] = (
-            capo_kendra.types.featured_document_with_metadata_list.deserialize_aws_json_1_1(
+            capo_kendra.types.featured_document_with_metadata_list._deserialize_aws_json_1_1(
                 data["FeaturedDocumentsWithMetadata"]
             )
         )
@@ -83,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeaturedResultsSetResponse:
         import capo_kendra.types.featured_document_missing_list
 
         out["featured_documents_missing"] = (
-            capo_kendra.types.featured_document_missing_list.deserialize_aws_json_1_1(
+            capo_kendra.types.featured_document_missing_list._deserialize_aws_json_1_1(
                 data["FeaturedDocumentsMissing"]
             )
         )

@@ -61,13 +61,13 @@ class PrincipalOfferFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalOfferFilters) -> dict:
+def _serialize_json(value: PrincipalOfferFilters) -> dict:
     out: dict = {}
     if "entity_id" in value:
         import capo_marketplace_catalog.types.principal_offer_entity_id_filter
 
         out["EntityId"] = (
-            capo_marketplace_catalog.types.principal_offer_entity_id_filter.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_entity_id_filter._serialize_json(
                 value["entity_id"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: PrincipalOfferFilters) -> dict:
         import capo_marketplace_catalog.types.principal_offer_name_filter
 
         out["Name"] = (
-            capo_marketplace_catalog.types.principal_offer_name_filter.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_name_filter._serialize_json(
                 value["name"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: PrincipalOfferFilters) -> dict:
         import capo_marketplace_catalog.types.principal_offer_release_date_filter
 
         out["ReleaseDate"] = (
-            capo_marketplace_catalog.types.principal_offer_release_date_filter.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_release_date_filter._serialize_json(
                 value["release_date"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: PrincipalOfferFilters) -> dict:
         import capo_marketplace_catalog.types.principal_offer_availability_end_date_filter
 
         out["AvailabilityEndDate"] = (
-            capo_marketplace_catalog.types.principal_offer_availability_end_date_filter.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_availability_end_date_filter._serialize_json(
                 value["availability_end_date"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: PrincipalOfferFilters) -> dict:
         import capo_marketplace_catalog.types.principal_offer_buyer_accounts_filter
 
         out["BuyerAccounts"] = (
-            capo_marketplace_catalog.types.principal_offer_buyer_accounts_filter.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_buyer_accounts_filter._serialize_json(
                 value["buyer_accounts"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: PrincipalOfferFilters) -> dict:
         import capo_marketplace_catalog.types.principal_offer_state_filter
 
         out["State"] = (
-            capo_marketplace_catalog.types.principal_offer_state_filter.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_state_filter._serialize_json(
                 value["state"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: PrincipalOfferFilters) -> dict:
         import capo_marketplace_catalog.types.principal_offer_last_modified_date_filter
 
         out["LastModifiedDate"] = (
-            capo_marketplace_catalog.types.principal_offer_last_modified_date_filter.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_last_modified_date_filter._serialize_json(
                 value["last_modified_date"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: PrincipalOfferFilters) -> dict:
         import capo_marketplace_catalog.types.principal_offer_target_agreement_id_filter
 
         out["TargetAgreementId"] = (
-            capo_marketplace_catalog.types.principal_offer_target_agreement_id_filter.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_target_agreement_id_filter._serialize_json(
                 value["target_agreement_id"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: PrincipalOfferFilters) -> dict:
         import capo_marketplace_catalog.types.principal_offer_target_agreement_intent_filter
 
         out["TargetAgreementIntent"] = (
-            capo_marketplace_catalog.types.principal_offer_target_agreement_intent_filter.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_target_agreement_intent_filter._serialize_json(
                 value["target_agreement_intent"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_json(value: PrincipalOfferFilters) -> dict:
         import capo_marketplace_catalog.types.principal_offer_acceptance_strategy_filter
 
         out["AcceptanceStrategy"] = (
-            capo_marketplace_catalog.types.principal_offer_acceptance_strategy_filter.serialize_json(
+            capo_marketplace_catalog.types.principal_offer_acceptance_strategy_filter._serialize_json(
                 value["acceptance_strategy"]
             )
         )

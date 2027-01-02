@@ -11,7 +11,7 @@ DocumentClassificationJobPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DocumentClassificationJobPropertiesList:
+def _deserialize_aws_json_1_1(data: list) -> DocumentClassificationJobPropertiesList:
     import capo_comprehend.types.document_classification_job_properties
 
     out: DocumentClassificationJobPropertiesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DocumentClassificationJobPropertiesL
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.document_classification_job_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classification_job_properties._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> DocumentClassificationJobPropertiesL
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DocumentClassificationJobPropertiesList:
+def _deserialize_cbor(data: list) -> DocumentClassificationJobPropertiesList:
     import capo_comprehend.types.document_classification_job_properties
 
     out: DocumentClassificationJobPropertiesList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> DocumentClassificationJobPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.document_classification_job_properties.deserialize_cbor(
+            capo_comprehend.types.document_classification_job_properties._deserialize_cbor(
                 item
             )
         )

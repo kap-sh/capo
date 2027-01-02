@@ -14,20 +14,20 @@ class DeleteRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteRequest) -> dict:
     out: dict = {}
     import capo_dynamodb.types.key
 
-    out["Key"] = capo_dynamodb.types.key.serialize_aws_json_1_0(value["key"])
+    out["Key"] = capo_dynamodb.types.key._serialize_aws_json_1_0(value["key"])
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DeleteRequest:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteRequest:
     out: DeleteRequest = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         import capo_dynamodb.types.key
 
-        out["key"] = capo_dynamodb.types.key.deserialize_aws_json_1_0(data["Key"])
+        out["key"] = capo_dynamodb.types.key._deserialize_aws_json_1_0(data["Key"])
     else:
         out["key"] = {}
     return out

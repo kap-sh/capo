@@ -22,7 +22,7 @@ class ListEnvironmentsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEnvironmentsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListEnvironmentsInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: ListEnvironmentsInput) -> dict:
         import capo_proton.types.environment_template_filter_list
 
         out["environmentTemplates"] = (
-            capo_proton.types.environment_template_filter_list.serialize_aws_json_1_0(
+            capo_proton.types.environment_template_filter_list._serialize_aws_json_1_0(
                 value["environment_templates"]
             )
         )

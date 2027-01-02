@@ -14,7 +14,7 @@ class GetByteMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetByteMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetByteMatchSetRequest) -> dict:
     out: dict = {}
     out["ByteMatchSetId"] = value["byte_match_set_id"]
     return out

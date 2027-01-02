@@ -21,32 +21,32 @@ class SearchTextFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTextFilter) -> dict:
+def _serialize_json(value: SearchTextFilter) -> dict:
     out: dict = {}
     if "bounding_box" in value:
         import capo_geo_places.types.bounding_box
 
-        out["BoundingBox"] = capo_geo_places.types.bounding_box.serialize_json(
+        out["BoundingBox"] = capo_geo_places.types.bounding_box._serialize_json(
             value["bounding_box"]
         )
     if "circle" in value:
         import capo_geo_places.types.filter_circle
 
-        out["Circle"] = capo_geo_places.types.filter_circle.serialize_json(
+        out["Circle"] = capo_geo_places.types.filter_circle._serialize_json(
             value["circle"]
         )
     if "include_countries" in value:
         import capo_geo_places.types.country_code_list
 
         out["IncludeCountries"] = (
-            capo_geo_places.types.country_code_list.serialize_json(
+            capo_geo_places.types.country_code_list._serialize_json(
                 value["include_countries"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchTextFilter) -> dict[str, Any]:
+def _redact_sensitive(value: SearchTextFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bounding_box" in value:
         out["bounding_box"] = "*** Sensitive Data Redacted ***"
@@ -56,7 +56,7 @@ def redact_sensitive(value: SearchTextFilter) -> dict[str, Any]:
         import capo_geo_places.types.country_code_list
 
         out["include_countries"] = (
-            capo_geo_places.types.country_code_list.redact_sensitive(
+            capo_geo_places.types.country_code_list._redact_sensitive(
                 value["include_countries"]
             )
         )

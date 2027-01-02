@@ -36,31 +36,31 @@ class ReserveContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReserveContactRequest) -> dict:
+def _serialize_json(value: ReserveContactRequest) -> dict:
     out: dict = {}
     out["missionProfileArn"] = value["mission_profile_arn"]
     if "satellite_arn" in value:
         out["satelliteArn"] = value["satellite_arn"]
     import capo_groundstation.types._prelude.timestamp
 
-    out["startTime"] = capo_groundstation.types._prelude.timestamp.serialize_json(
+    out["startTime"] = capo_groundstation.types._prelude.timestamp._serialize_json(
         value["start_time"]
     )
     import capo_groundstation.types._prelude.timestamp
 
-    out["endTime"] = capo_groundstation.types._prelude.timestamp.serialize_json(
+    out["endTime"] = capo_groundstation.types._prelude.timestamp._serialize_json(
         value["end_time"]
     )
     out["groundStation"] = value["ground_station"]
     if "tags" in value:
         import capo_groundstation.types.tags_map
 
-        out["tags"] = capo_groundstation.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_groundstation.types.tags_map._serialize_json(value["tags"])
     if "tracking_overrides" in value:
         import capo_groundstation.types.tracking_overrides
 
         out["trackingOverrides"] = (
-            capo_groundstation.types.tracking_overrides.serialize_json(
+            capo_groundstation.types.tracking_overrides._serialize_json(
                 value["tracking_overrides"]
             )
         )

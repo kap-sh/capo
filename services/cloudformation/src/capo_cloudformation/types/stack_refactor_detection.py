@@ -11,9 +11,9 @@ StackRefactorDetection: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> StackRefactorDetection:
+def _from_query_text(text: str) -> StackRefactorDetection:
     return cast(StackRefactorDetection, text)
 
 
-def deserialize_query(el: Element) -> StackRefactorDetection:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> StackRefactorDetection:
+    return _from_query_text(el.text or "")

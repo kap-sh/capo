@@ -23,14 +23,14 @@ class DestinationOptionsResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DestinationOptionsResponse:
+def _deserialize_ec2_query(el: Element) -> DestinationOptionsResponse:
     out: DestinationOptionsResponse = {}  # type: ignore[typeddict-item]
     child_file_format = el.find("fileFormat")
     if child_file_format is not None:
         import capo_ec2.types.destination_file_format
 
         out["file_format"] = (
-            capo_ec2.types.destination_file_format.deserialize_ec2_query(
+            capo_ec2.types.destination_file_format._deserialize_ec2_query(
                 child_file_format
             )
         )

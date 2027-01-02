@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServiceFault":
-            raise capo_cloudwatch.errors.internal_service_fault.InternalServiceFault.from_cbor(
+            raise capo_cloudwatch.errors.internal_service_fault.InternalServiceFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_cloudwatch.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_cloudwatch.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "MissingRequiredParameterException":
-            raise capo_cloudwatch.errors.missing_required_parameter_exception.MissingRequiredParameterException.from_cbor(
+            raise capo_cloudwatch.errors.missing_required_parameter_exception.MissingRequiredParameterException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -100,7 +100,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_cloudwatch.types.put_metric_data_input.serialize_cbor(input_)
+        capo_cloudwatch.types.put_metric_data_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     body = capo_cloudwatch._compression.compress_request(

@@ -14,6 +14,6 @@ class DeleteLifecyclePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLifecyclePolicyRequest) -> dict:
+def _serialize_json(value: DeleteLifecyclePolicyRequest) -> dict:
     out: dict = {}
     return out

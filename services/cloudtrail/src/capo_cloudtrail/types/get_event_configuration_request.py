@@ -16,7 +16,7 @@ class GetEventConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEventConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetEventConfigurationRequest) -> dict:
     out: dict = {}
     if "trail_name" in value:
         out["TrailName"] = value["trail_name"]

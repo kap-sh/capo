@@ -11,12 +11,12 @@ SortDefinitions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SortDefinitions) -> list:
+def _serialize_aws_json_1_1(value: SortDefinitions) -> list:
     import capo_cost_explorer.types.sort_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_cost_explorer.types.sort_definition.serialize_aws_json_1_1(item)
+            capo_cost_explorer.types.sort_definition._serialize_aws_json_1_1(item)
         )
     return out

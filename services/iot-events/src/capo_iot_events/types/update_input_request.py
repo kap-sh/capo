@@ -22,13 +22,13 @@ class UpdateInputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInputRequest) -> dict:
+def _serialize_json(value: UpdateInputRequest) -> dict:
     out: dict = {}
     if "input_description" in value:
         out["inputDescription"] = value["input_description"]
     import capo_iot_events.types.input_definition
 
-    out["inputDefinition"] = capo_iot_events.types.input_definition.serialize_json(
+    out["inputDefinition"] = capo_iot_events.types.input_definition._serialize_json(
         value["input_definition"]
     )
     return out

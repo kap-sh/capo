@@ -82,7 +82,7 @@ class Snapshot(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Snapshot:
+def _deserialize_ec2_query(el: Element) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     child_owner_alias = el.find("ownerAlias")
     if child_owner_alias is not None:
@@ -94,12 +94,12 @@ def deserialize_ec2_query(el: Element) -> Snapshot:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_storage_tier = el.find("storageTier")
     if child_storage_tier is not None:
         import capo_ec2.types.storage_tier
 
-        out["storage_tier"] = capo_ec2.types.storage_tier.deserialize_ec2_query(
+        out["storage_tier"] = capo_ec2.types.storage_tier._deserialize_ec2_query(
             child_storage_tier
         )
     child_restore_expiry_time = el.find("restoreExpiryTime")
@@ -107,7 +107,7 @@ def deserialize_ec2_query(el: Element) -> Snapshot:
         import capo_ec2.types.millisecond_date_time
 
         out["restore_expiry_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_restore_expiry_time
             )
         )
@@ -115,7 +115,7 @@ def deserialize_ec2_query(el: Element) -> Snapshot:
     if child_sse_type is not None:
         import capo_ec2.types.sse_type
 
-        out["sse_type"] = capo_ec2.types.sse_type.deserialize_ec2_query(child_sse_type)
+        out["sse_type"] = capo_ec2.types.sse_type._deserialize_ec2_query(child_sse_type)
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
         out["availability_zone"] = str(child_availability_zone.text or "")
@@ -123,7 +123,7 @@ def deserialize_ec2_query(el: Element) -> Snapshot:
     if child_transfer_type is not None:
         import capo_ec2.types.transfer_type
 
-        out["transfer_type"] = capo_ec2.types.transfer_type.deserialize_ec2_query(
+        out["transfer_type"] = capo_ec2.types.transfer_type._deserialize_ec2_query(
             child_transfer_type
         )
     child_completion_duration_minutes = el.find("completionDurationMinutes")
@@ -136,7 +136,7 @@ def deserialize_ec2_query(el: Element) -> Snapshot:
         import capo_ec2.types.millisecond_date_time
 
         out["completion_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_completion_time
             )
         )
@@ -150,7 +150,7 @@ def deserialize_ec2_query(el: Element) -> Snapshot:
         import capo_ec2.types.associated_kms_key_set
 
         out["associated_kms_keys"] = (
-            capo_ec2.types.associated_kms_key_set.deserialize_ec2_query(
+            capo_ec2.types.associated_kms_key_set._deserialize_ec2_query(
                 child_associated_kms_keys
             )
         )
@@ -164,7 +164,7 @@ def deserialize_ec2_query(el: Element) -> Snapshot:
     if child_state is not None:
         import capo_ec2.types.snapshot_state
 
-        out["state"] = capo_ec2.types.snapshot_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.snapshot_state._deserialize_ec2_query(child_state)
     child_state_message = el.find("statusMessage")
     if child_state_message is not None:
         out["state_message"] = str(child_state_message.text or "")
@@ -172,7 +172,7 @@ def deserialize_ec2_query(el: Element) -> Snapshot:
     if child_start_time is not None:
         import capo_ec2.types.date_time
 
-        out["start_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["start_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_start_time
         )
     child_progress = el.find("progress")

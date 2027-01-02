@@ -17,7 +17,7 @@ class UniqueAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UniqueAttribute) -> dict:
+def _serialize_aws_json_1_1(value: UniqueAttribute) -> dict:
     out: dict = {}
     out["AttributePath"] = value["attribute_path"]
     out["AttributeValue"] = value["attribute_value"]

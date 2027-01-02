@@ -27,7 +27,7 @@ class PackageVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageVersionSummary:
+def _deserialize_json(data: dict) -> PackageVersionSummary:
     out: PackageVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -38,8 +38,10 @@ def deserialize_json(data: dict) -> PackageVersionSummary:
     if data.get("status") is not None:
         import capo_codeartifact.types.package_version_status
 
-        out["status"] = capo_codeartifact.types.package_version_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_codeartifact.types.package_version_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing
@@ -50,7 +52,9 @@ def deserialize_json(data: dict) -> PackageVersionSummary:
     if data.get("origin") is not None:
         import capo_codeartifact.types.package_version_origin
 
-        out["origin"] = capo_codeartifact.types.package_version_origin.deserialize_json(
-            data["origin"]
+        out["origin"] = (
+            capo_codeartifact.types.package_version_origin._deserialize_json(
+                data["origin"]
+            )
         )
     return out

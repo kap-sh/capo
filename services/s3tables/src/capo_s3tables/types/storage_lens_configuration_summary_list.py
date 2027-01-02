@@ -11,7 +11,7 @@ StorageLensConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StorageLensConfigurationSummaryList:
+def _deserialize_json(data: list) -> StorageLensConfigurationSummaryList:
     import capo_s3tables.types.storage_lens_configuration_summary
 
     out: StorageLensConfigurationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> StorageLensConfigurationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_s3tables.types.storage_lens_configuration_summary.deserialize_json(
+            capo_s3tables.types.storage_lens_configuration_summary._deserialize_json(
                 item
             )
         )

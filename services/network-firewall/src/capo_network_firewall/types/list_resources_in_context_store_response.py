@@ -19,13 +19,13 @@ class ListResourcesInContextStoreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListResourcesInContextStoreResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListResourcesInContextStoreResponse:
     out: ListResourcesInContextStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceContexts") is not None:
         import capo_network_firewall.types.resource_contexts
 
         out["resource_contexts"] = (
-            capo_network_firewall.types.resource_contexts.deserialize_aws_json_1_0(
+            capo_network_firewall.types.resource_contexts._deserialize_aws_json_1_0(
                 data["ResourceContexts"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListResourcesInContextStoreResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListResourcesInContextStoreResponse:
+def _deserialize_cbor(data: dict) -> ListResourcesInContextStoreResponse:
     out: ListResourcesInContextStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceContexts") is not None:
         import capo_network_firewall.types.resource_contexts
 
         out["resource_contexts"] = (
-            capo_network_firewall.types.resource_contexts.deserialize_cbor(
+            capo_network_firewall.types.resource_contexts._deserialize_cbor(
                 data["ResourceContexts"]
             )
         )

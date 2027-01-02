@@ -20,7 +20,7 @@ class DeleteDictionaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDictionaryResponse:
+def _deserialize_json(data: dict) -> DeleteDictionaryResponse:
     out: DeleteDictionaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> DeleteDictionaryResponse:
         import capo_elementalinference.types.dictionary_status
 
         out["status"] = (
-            capo_elementalinference.types.dictionary_status.deserialize_json(
+            capo_elementalinference.types.dictionary_status._deserialize_json(
                 data["status"]
             )
         )

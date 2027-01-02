@@ -17,7 +17,7 @@ class Domain(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Domain) -> dict:
+def _serialize_aws_json_1_1(value: Domain) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "hosted_zone_id" in value:

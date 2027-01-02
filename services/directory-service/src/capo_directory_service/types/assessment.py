@@ -78,7 +78,7 @@ class Assessment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Assessment:
+def _deserialize_aws_json_1_1(data: dict) -> Assessment:
     out: Assessment = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentId") is not None:
         out["assessment_id"] = data["AssessmentId"]
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> Assessment:
         import capo_directory_service.types.assessment_start_time
 
         out["start_time"] = (
-            capo_directory_service.types.assessment_start_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessment_start_time._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> Assessment:
         import capo_directory_service.types.last_update_date_time
 
         out["last_update_date_time"] = (
-            capo_directory_service.types.last_update_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.last_update_date_time._deserialize_aws_json_1_1(
                 data["LastUpdateDateTime"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> Assessment:
         import capo_directory_service.types.customer_dns_ips
 
         out["customer_dns_ips"] = (
-            capo_directory_service.types.customer_dns_ips.deserialize_aws_json_1_1(
+            capo_directory_service.types.customer_dns_ips._deserialize_aws_json_1_1(
                 data["CustomerDnsIps"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> Assessment:
         import capo_directory_service.types.subnet_ids
 
         out["subnet_ids"] = (
-            capo_directory_service.types.subnet_ids.deserialize_aws_json_1_1(
+            capo_directory_service.types.subnet_ids._deserialize_aws_json_1_1(
                 data["SubnetIds"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> Assessment:
         import capo_directory_service.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_directory_service.types.security_group_ids.deserialize_aws_json_1_1(
+            capo_directory_service.types.security_group_ids._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> Assessment:
         import capo_directory_service.types.assessment_instance_ids
 
         out["self_managed_instance_ids"] = (
-            capo_directory_service.types.assessment_instance_ids.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessment_instance_ids._deserialize_aws_json_1_1(
                 data["SelfManagedInstanceIds"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> Assessment:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Assessment:
+def _deserialize_cbor(data: dict) -> Assessment:
     out: Assessment = {}  # type: ignore[typeddict-item]
     if data.get("AssessmentId") is not None:
         out["assessment_id"] = data["AssessmentId"]
@@ -162,7 +162,7 @@ def deserialize_cbor(data: dict) -> Assessment:
         import capo_directory_service.types.assessment_start_time
 
         out["start_time"] = (
-            capo_directory_service.types.assessment_start_time.deserialize_cbor(
+            capo_directory_service.types.assessment_start_time._deserialize_cbor(
                 data["StartTime"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_cbor(data: dict) -> Assessment:
         import capo_directory_service.types.last_update_date_time
 
         out["last_update_date_time"] = (
-            capo_directory_service.types.last_update_date_time.deserialize_cbor(
+            capo_directory_service.types.last_update_date_time._deserialize_cbor(
                 data["LastUpdateDateTime"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_cbor(data: dict) -> Assessment:
         import capo_directory_service.types.customer_dns_ips
 
         out["customer_dns_ips"] = (
-            capo_directory_service.types.customer_dns_ips.deserialize_cbor(
+            capo_directory_service.types.customer_dns_ips._deserialize_cbor(
                 data["CustomerDnsIps"]
             )
         )
@@ -193,14 +193,14 @@ def deserialize_cbor(data: dict) -> Assessment:
     if data.get("SubnetIds") is not None:
         import capo_directory_service.types.subnet_ids
 
-        out["subnet_ids"] = capo_directory_service.types.subnet_ids.deserialize_cbor(
+        out["subnet_ids"] = capo_directory_service.types.subnet_ids._deserialize_cbor(
             data["SubnetIds"]
         )
     if data.get("SecurityGroupIds") is not None:
         import capo_directory_service.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_directory_service.types.security_group_ids.deserialize_cbor(
+            capo_directory_service.types.security_group_ids._deserialize_cbor(
                 data["SecurityGroupIds"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_cbor(data: dict) -> Assessment:
         import capo_directory_service.types.assessment_instance_ids
 
         out["self_managed_instance_ids"] = (
-            capo_directory_service.types.assessment_instance_ids.deserialize_cbor(
+            capo_directory_service.types.assessment_instance_ids._deserialize_cbor(
                 data["SelfManagedInstanceIds"]
             )
         )

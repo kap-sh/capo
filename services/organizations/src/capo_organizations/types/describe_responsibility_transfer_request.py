@@ -14,7 +14,7 @@ class DescribeResponsibilityTransferRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeResponsibilityTransferRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeResponsibilityTransferRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     return out

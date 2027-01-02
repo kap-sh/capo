@@ -43,12 +43,12 @@ class CreateConnectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectionInput) -> dict:
+def _serialize_json(value: CreateConnectionInput) -> dict:
     out: dict = {}
     if "aws_location" in value:
         import capo_datazone.types.aws_location
 
-        out["awsLocation"] = capo_datazone.types.aws_location.serialize_json(
+        out["awsLocation"] = capo_datazone.types.aws_location._serialize_json(
             value["aws_location"]
         )
     if "client_token" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: CreateConnectionInput) -> dict:
     if "configurations" in value:
         import capo_datazone.types.configurations
 
-        out["configurations"] = capo_datazone.types.configurations.serialize_json(
+        out["configurations"] = capo_datazone.types.configurations._serialize_json(
             value["configurations"]
         )
     if "description" in value:
@@ -67,7 +67,7 @@ def serialize_json(value: CreateConnectionInput) -> dict:
     if "props" in value:
         import capo_datazone.types.connection_properties_input
 
-        out["props"] = capo_datazone.types.connection_properties_input.serialize_json(
+        out["props"] = capo_datazone.types.connection_properties_input._serialize_json(
             value["props"]
         )
     if "enable_trusted_identity_propagation" in value:
@@ -77,20 +77,22 @@ def serialize_json(value: CreateConnectionInput) -> dict:
     if "scope" in value:
         import capo_datazone.types.connection_scope
 
-        out["scope"] = capo_datazone.types.connection_scope.serialize_json(
+        out["scope"] = capo_datazone.types.connection_scope._serialize_json(
             value["scope"]
         )
     return out
 
 
-def redact_sensitive(value: CreateConnectionInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConnectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
     if "props" in value:
         import capo_datazone.types.connection_properties_input
 
-        out["props"] = capo_datazone.types.connection_properties_input.redact_sensitive(
-            value["props"]
+        out["props"] = (
+            capo_datazone.types.connection_properties_input._redact_sensitive(
+                value["props"]
+            )
         )
     return out

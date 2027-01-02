@@ -14,7 +14,7 @@ class CreditPool(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreditPool:
+def _deserialize_aws_json_1_0(data: dict) -> CreditPool:
     out: CreditPool = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreditPool:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreditPool:
+def _deserialize_cbor(data: dict) -> CreditPool:
     out: CreditPool = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

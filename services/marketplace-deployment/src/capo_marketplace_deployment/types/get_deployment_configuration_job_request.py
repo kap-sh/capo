@@ -25,6 +25,6 @@ class GetDeploymentConfigurationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDeploymentConfigurationJobRequest) -> dict:
+def _serialize_json(value: GetDeploymentConfigurationJobRequest) -> dict:
     out: dict = {}
     return out

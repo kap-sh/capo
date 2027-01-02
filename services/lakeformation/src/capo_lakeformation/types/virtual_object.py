@@ -17,7 +17,7 @@ class VirtualObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualObject) -> dict:
+def _serialize_json(value: VirtualObject) -> dict:
     out: dict = {}
     out["Uri"] = value["uri"]
     if "e_tag" in value:

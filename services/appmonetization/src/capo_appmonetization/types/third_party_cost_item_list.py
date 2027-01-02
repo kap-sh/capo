@@ -11,7 +11,7 @@ ThirdPartyCostItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ThirdPartyCostItemList:
+def _deserialize_json(data: list) -> ThirdPartyCostItemList:
     import capo_appmonetization.types.third_party_cost_item
 
     out: ThirdPartyCostItemList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ThirdPartyCostItemList:
         if item is None:
             continue
         out.append(
-            capo_appmonetization.types.third_party_cost_item.deserialize_json(item)
+            capo_appmonetization.types.third_party_cost_item._deserialize_json(item)
         )
     return out

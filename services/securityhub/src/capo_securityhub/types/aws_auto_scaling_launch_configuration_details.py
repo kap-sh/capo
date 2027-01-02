@@ -73,7 +73,7 @@ class AwsAutoScalingLaunchConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAutoScalingLaunchConfigurationDetails) -> dict:
+def _serialize_json(value: AwsAutoScalingLaunchConfigurationDetails) -> dict:
     out: dict = {}
     if "associate_public_ip_address" in value:
         out["AssociatePublicIpAddress"] = value["associate_public_ip_address"]
@@ -81,7 +81,7 @@ def serialize_json(value: AwsAutoScalingLaunchConfigurationDetails) -> dict:
         import capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_list
 
         out["BlockDeviceMappings"] = (
-            capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_list.serialize_json(
+            capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_list._serialize_json(
                 value["block_device_mappings"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: AwsAutoScalingLaunchConfigurationDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["ClassicLinkVpcSecurityGroups"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["classic_link_vpc_security_groups"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: AwsAutoScalingLaunchConfigurationDetails) -> dict:
         import capo_securityhub.types.aws_auto_scaling_launch_configuration_instance_monitoring_details
 
         out["InstanceMonitoring"] = (
-            capo_securityhub.types.aws_auto_scaling_launch_configuration_instance_monitoring_details.serialize_json(
+            capo_securityhub.types.aws_auto_scaling_launch_configuration_instance_monitoring_details._serialize_json(
                 value["instance_monitoring"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_json(value: AwsAutoScalingLaunchConfigurationDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["SecurityGroups"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["security_groups"]
             )
         )
@@ -139,14 +139,14 @@ def serialize_json(value: AwsAutoScalingLaunchConfigurationDetails) -> dict:
         import capo_securityhub.types.aws_auto_scaling_launch_configuration_metadata_options
 
         out["MetadataOptions"] = (
-            capo_securityhub.types.aws_auto_scaling_launch_configuration_metadata_options.serialize_json(
+            capo_securityhub.types.aws_auto_scaling_launch_configuration_metadata_options._serialize_json(
                 value["metadata_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsAutoScalingLaunchConfigurationDetails:
+def _deserialize_json(data: dict) -> AwsAutoScalingLaunchConfigurationDetails:
     out: AwsAutoScalingLaunchConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssociatePublicIpAddress") is not None:
         out["associate_public_ip_address"] = data["AssociatePublicIpAddress"]
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> AwsAutoScalingLaunchConfigurationDetails:
         import capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_list
 
         out["block_device_mappings"] = (
-            capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_list.deserialize_json(
+            capo_securityhub.types.aws_auto_scaling_launch_configuration_block_device_mappings_list._deserialize_json(
                 data["BlockDeviceMappings"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> AwsAutoScalingLaunchConfigurationDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["classic_link_vpc_security_groups"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["ClassicLinkVpcSecurityGroups"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> AwsAutoScalingLaunchConfigurationDetails:
         import capo_securityhub.types.aws_auto_scaling_launch_configuration_instance_monitoring_details
 
         out["instance_monitoring"] = (
-            capo_securityhub.types.aws_auto_scaling_launch_configuration_instance_monitoring_details.deserialize_json(
+            capo_securityhub.types.aws_auto_scaling_launch_configuration_instance_monitoring_details._deserialize_json(
                 data["InstanceMonitoring"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_json(data: dict) -> AwsAutoScalingLaunchConfigurationDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["security_groups"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["SecurityGroups"]
             )
         )
@@ -212,7 +212,7 @@ def deserialize_json(data: dict) -> AwsAutoScalingLaunchConfigurationDetails:
         import capo_securityhub.types.aws_auto_scaling_launch_configuration_metadata_options
 
         out["metadata_options"] = (
-            capo_securityhub.types.aws_auto_scaling_launch_configuration_metadata_options.deserialize_json(
+            capo_securityhub.types.aws_auto_scaling_launch_configuration_metadata_options._deserialize_json(
                 data["MetadataOptions"]
             )
         )

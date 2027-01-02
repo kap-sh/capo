@@ -19,12 +19,12 @@ PrivacyBudgets: TypeAlias = PrivacyBudgetsAccessBudgetsMember | UnknownUnionMemb
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrivacyBudgets:
+def _deserialize_json(data: dict) -> PrivacyBudgets:
     if data.get("accessBudgets") is not None:
         import capo_cleanroomsml.types.access_budgets
 
         return {
-            "accessBudgets": capo_cleanroomsml.types.access_budgets.deserialize_json(
+            "accessBudgets": capo_cleanroomsml.types.access_budgets._deserialize_json(
                 data["accessBudgets"]
             )
         }

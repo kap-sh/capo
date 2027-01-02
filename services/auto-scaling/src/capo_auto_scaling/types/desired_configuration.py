@@ -23,32 +23,32 @@ class DesiredConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DesiredConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "launch_template" in value:
         import capo_auto_scaling.types.launch_template_specification
 
-        capo_auto_scaling.types.launch_template_specification.serialize_query(
+        capo_auto_scaling.types.launch_template_specification._serialize_query(
             value["launch_template"], pairs, f"{key_prefix}LaunchTemplate"
         )
     if "mixed_instances_policy" in value:
         import capo_auto_scaling.types.mixed_instances_policy
 
-        capo_auto_scaling.types.mixed_instances_policy.serialize_query(
+        capo_auto_scaling.types.mixed_instances_policy._serialize_query(
             value["mixed_instances_policy"], pairs, f"{key_prefix}MixedInstancesPolicy"
         )
 
 
-def deserialize_query(el: Element) -> DesiredConfiguration:
+def _deserialize_query(el: Element) -> DesiredConfiguration:
     out: DesiredConfiguration = {}  # type: ignore[typeddict-item]
     child_launch_template = el.find("LaunchTemplate")
     if child_launch_template is not None:
         import capo_auto_scaling.types.launch_template_specification
 
         out["launch_template"] = (
-            capo_auto_scaling.types.launch_template_specification.deserialize_query(
+            capo_auto_scaling.types.launch_template_specification._deserialize_query(
                 child_launch_template
             )
         )
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> DesiredConfiguration:
         import capo_auto_scaling.types.mixed_instances_policy
 
         out["mixed_instances_policy"] = (
-            capo_auto_scaling.types.mixed_instances_policy.deserialize_query(
+            capo_auto_scaling.types.mixed_instances_policy._deserialize_query(
                 child_mixed_instances_policy
             )
         )

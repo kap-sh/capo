@@ -30,7 +30,7 @@ class UpdateLicenseAssetRulesetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLicenseAssetRulesetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLicenseAssetRulesetRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateLicenseAssetRulesetRequest) -> dict:
     import capo_license_manager.types.license_asset_rule_list
 
     out["Rules"] = (
-        capo_license_manager.types.license_asset_rule_list.serialize_aws_json_1_1(
+        capo_license_manager.types.license_asset_rule_list._serialize_aws_json_1_1(
             value["rules"]
         )
     )

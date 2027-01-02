@@ -40,7 +40,7 @@ class SelfManagedActiveDirectoryConfigurationUpdates(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: SelfManagedActiveDirectoryConfigurationUpdates,
 ) -> dict:
     out: dict = {}
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(
     if "dns_ips" in value:
         import capo_fsx.types.dns_ips
 
-        out["DnsIps"] = capo_fsx.types.dns_ips.serialize_aws_json_1_1(value["dns_ips"])
+        out["DnsIps"] = capo_fsx.types.dns_ips._serialize_aws_json_1_1(value["dns_ips"])
     if "domain_name" in value:
         out["DomainName"] = value["domain_name"]
     if "organizational_unit_distinguished_name" in value:
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: SelfManagedActiveDirectoryConfigurationUpdates,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

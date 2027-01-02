@@ -34,7 +34,7 @@ class GetServiceSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetServiceSettingsResponse:
+def _deserialize_json(data: dict) -> GetServiceSettingsResponse:
     out: GetServiceSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LinuxSubscriptionsDiscovery") is not None:
         out["linux_subscriptions_discovery"] = data["LinuxSubscriptionsDiscovery"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GetServiceSettingsResponse:
         import capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings
 
         out["linux_subscriptions_discovery_settings"] = (
-            capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings.deserialize_json(
+            capo_license_manager_linux_subscriptions.types.linux_subscriptions_discovery_settings._deserialize_json(
                 data["LinuxSubscriptionsDiscoverySettings"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> GetServiceSettingsResponse:
         import capo_license_manager_linux_subscriptions.types.string_map
 
         out["status_message"] = (
-            capo_license_manager_linux_subscriptions.types.string_map.deserialize_json(
+            capo_license_manager_linux_subscriptions.types.string_map._deserialize_json(
                 data["StatusMessage"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> GetServiceSettingsResponse:
         import capo_license_manager_linux_subscriptions.types.string_list
 
         out["home_regions"] = (
-            capo_license_manager_linux_subscriptions.types.string_list.deserialize_json(
+            capo_license_manager_linux_subscriptions.types.string_list._deserialize_json(
                 data["HomeRegions"]
             )
         )

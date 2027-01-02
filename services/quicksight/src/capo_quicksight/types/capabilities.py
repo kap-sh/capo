@@ -2512,37 +2512,37 @@ class Capabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Capabilities) -> dict:
+def _serialize_json(value: Capabilities) -> dict:
     out: dict = {}
     if "export_to_csv" in value:
         import capo_quicksight.types.capability_state
 
-        out["ExportToCsv"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ExportToCsv"] = capo_quicksight.types.capability_state._serialize_json(
             value["export_to_csv"]
         )
     if "export_to_excel" in value:
         import capo_quicksight.types.capability_state
 
-        out["ExportToExcel"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ExportToExcel"] = capo_quicksight.types.capability_state._serialize_json(
             value["export_to_excel"]
         )
     if "export_to_pdf" in value:
         import capo_quicksight.types.capability_state
 
-        out["ExportToPdf"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ExportToPdf"] = capo_quicksight.types.capability_state._serialize_json(
             value["export_to_pdf"]
         )
     if "print_reports" in value:
         import capo_quicksight.types.capability_state
 
-        out["PrintReports"] = capo_quicksight.types.capability_state.serialize_json(
+        out["PrintReports"] = capo_quicksight.types.capability_state._serialize_json(
             value["print_reports"]
         )
     if "create_and_update_themes" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateThemes"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_themes"]
             )
         )
@@ -2550,35 +2550,35 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["AddOrRunAnomalyDetectionForAnalyses"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["add_or_run_anomaly_detection_for_analyses"]
             )
         )
     if "share_analyses" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareAnalyses"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareAnalyses"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_analyses"]
         )
     if "create_and_update_datasets" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateDatasets"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_datasets"]
             )
         )
     if "share_datasets" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareDatasets"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareDatasets"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_datasets"]
         )
     if "subscribe_dashboard_email_reports" in value:
         import capo_quicksight.types.capability_state
 
         out["SubscribeDashboardEmailReports"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["subscribe_dashboard_email_reports"]
             )
         )
@@ -2586,21 +2586,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateDashboardEmailReports"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_dashboard_email_reports"]
             )
         )
     if "share_dashboards" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareDashboards"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareDashboards"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_dashboards"]
         )
     if "create_and_update_threshold_alerts" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateThresholdAlerts"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_threshold_alerts"]
             )
         )
@@ -2608,7 +2608,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["RenameSharedFolders"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["rename_shared_folders"]
             )
         )
@@ -2616,7 +2616,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateSharedFolders"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_shared_folders"]
             )
         )
@@ -2624,21 +2624,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateDataSources"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_data_sources"]
             )
         )
     if "share_data_sources" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareDataSources"] = capo_quicksight.types.capability_state.serialize_json(
-            value["share_data_sources"]
+        out["ShareDataSources"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["share_data_sources"]
+            )
         )
     if "view_account_spice_capacity" in value:
         import capo_quicksight.types.capability_state
 
         out["ViewAccountSPICECapacity"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["view_account_spice_capacity"]
             )
         )
@@ -2646,7 +2648,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateSPICEDataset"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_spice_dataset"]
             )
         )
@@ -2654,7 +2656,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ExportToPdfInScheduledReports"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["export_to_pdf_in_scheduled_reports"]
             )
         )
@@ -2662,7 +2664,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ExportToCsvInScheduledReports"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["export_to_csv_in_scheduled_reports"]
             )
         )
@@ -2670,7 +2672,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ExportToExcelInScheduledReports"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["export_to_excel_in_scheduled_reports"]
             )
         )
@@ -2678,59 +2680,59 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["IncludeContentInScheduledReportsEmail"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["include_content_in_scheduled_reports_email"]
             )
         )
     if "dashboard" in value:
         import capo_quicksight.types.capability_state
 
-        out["Dashboard"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Dashboard"] = capo_quicksight.types.capability_state._serialize_json(
             value["dashboard"]
         )
     if "analysis" in value:
         import capo_quicksight.types.capability_state
 
-        out["Analysis"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Analysis"] = capo_quicksight.types.capability_state._serialize_json(
             value["analysis"]
         )
     if "automate" in value:
         import capo_quicksight.types.capability_state
 
-        out["Automate"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Automate"] = capo_quicksight.types.capability_state._serialize_json(
             value["automate"]
         )
     if "flow" in value:
         import capo_quicksight.types.capability_state
 
-        out["Flow"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Flow"] = capo_quicksight.types.capability_state._serialize_json(
             value["flow"]
         )
     if "apps" in value:
         import capo_quicksight.types.capability_state
 
-        out["Apps"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Apps"] = capo_quicksight.types.capability_state._serialize_json(
             value["apps"]
         )
     if "create_and_update_apps" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateApps"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_apps"]
             )
         )
     if "share_apps" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareApps"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareApps"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_apps"]
         )
     if "invoke_apps_ai_inference" in value:
         import capo_quicksight.types.capability_state
 
         out["InvokeAppsAIInference"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["invoke_apps_ai_inference"]
             )
         )
@@ -2738,7 +2740,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["AccessAppsNativeDataStore"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["access_apps_native_data_store"]
             )
         )
@@ -2746,21 +2748,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["PublishWithoutApproval"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["publish_without_approval"]
             )
         )
     if "use_bedrock_models" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseBedrockModels"] = capo_quicksight.types.capability_state.serialize_json(
-            value["use_bedrock_models"]
+        out["UseBedrockModels"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["use_bedrock_models"]
+            )
         )
     if "perform_flow_ui_task" in value:
         import capo_quicksight.types.capability_state
 
         out["PerformFlowUiTask"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["perform_flow_ui_task"]
             )
         )
@@ -2768,7 +2772,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ApproveFlowShareRequests"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["approve_flow_share_requests"]
             )
         )
@@ -2776,21 +2780,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseAgentWebSearch"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_agent_web_search"]
             )
         )
     if "knowledge_base" in value:
         import capo_quicksight.types.capability_state
 
-        out["KnowledgeBase"] = capo_quicksight.types.capability_state.serialize_json(
+        out["KnowledgeBase"] = capo_quicksight.types.capability_state._serialize_json(
             value["knowledge_base"]
         )
     if "create_and_update_knowledge_bases" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateKnowledgeBases"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_knowledge_bases"]
             )
         )
@@ -2798,7 +2802,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareKnowledgeBases"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_knowledge_bases"]
             )
         )
@@ -2806,7 +2810,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SharePointKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_point_knowledge_base"]
             )
         )
@@ -2814,7 +2818,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSharePointKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_share_point_knowledge_base"]
             )
         )
@@ -2822,7 +2826,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSharePointKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_share_point_knowledge_base"]
             )
         )
@@ -2830,7 +2834,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSharePointKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_share_point_knowledge_base"]
             )
         )
@@ -2838,7 +2842,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["GoogleDriveKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["google_drive_knowledge_base"]
             )
         )
@@ -2846,7 +2850,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGoogleDriveKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_google_drive_knowledge_base"]
             )
         )
@@ -2854,7 +2858,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleDriveKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_drive_knowledge_base"]
             )
         )
@@ -2862,7 +2866,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseGoogleDriveKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_google_drive_knowledge_base"]
             )
         )
@@ -2870,7 +2874,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["WebCrawlerKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["web_crawler_knowledge_base"]
             )
         )
@@ -2878,7 +2882,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateWebCrawlerKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_web_crawler_knowledge_base"]
             )
         )
@@ -2886,7 +2890,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareWebCrawlerKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_web_crawler_knowledge_base"]
             )
         )
@@ -2894,21 +2898,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseWebCrawlerKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_web_crawler_knowledge_base"]
             )
         )
     if "s3_knowledge_base" in value:
         import capo_quicksight.types.capability_state
 
-        out["S3KnowledgeBase"] = capo_quicksight.types.capability_state.serialize_json(
+        out["S3KnowledgeBase"] = capo_quicksight.types.capability_state._serialize_json(
             value["s3_knowledge_base"]
         )
     if "create_and_update_s3_knowledge_base" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateS3KnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_s3_knowledge_base"]
             )
         )
@@ -2916,7 +2920,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareS3KnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_s3_knowledge_base"]
             )
         )
@@ -2924,7 +2928,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseS3KnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_s3_knowledge_base"]
             )
         )
@@ -2932,7 +2936,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ConfluenceKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["confluence_knowledge_base"]
             )
         )
@@ -2940,7 +2944,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateConfluenceKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_confluence_knowledge_base"]
             )
         )
@@ -2948,7 +2952,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareConfluenceKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_confluence_knowledge_base"]
             )
         )
@@ -2956,7 +2960,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseConfluenceKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_confluence_knowledge_base"]
             )
         )
@@ -2964,7 +2968,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["OneDriveKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["one_drive_knowledge_base"]
             )
         )
@@ -2972,7 +2976,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateOneDriveKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_one_drive_knowledge_base"]
             )
         )
@@ -2980,7 +2984,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareOneDriveKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_one_drive_knowledge_base"]
             )
         )
@@ -2988,7 +2992,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseOneDriveKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_one_drive_knowledge_base"]
             )
         )
@@ -2996,7 +3000,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["QBusinessKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["q_business_knowledge_base"]
             )
         )
@@ -3004,7 +3008,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateQBusinessKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_q_business_knowledge_base"]
             )
         )
@@ -3012,7 +3016,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareQBusinessKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_q_business_knowledge_base"]
             )
         )
@@ -3020,7 +3024,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseQBusinessKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_q_business_knowledge_base"]
             )
         )
@@ -3028,7 +3032,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["BedrockManagedKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["bedrock_managed_knowledge_base"]
             )
         )
@@ -3036,7 +3040,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateBedrockManagedKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_bedrock_managed_knowledge_base"]
             )
         )
@@ -3044,7 +3048,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareBedrockManagedKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_bedrock_managed_knowledge_base"]
             )
         )
@@ -3052,21 +3056,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseBedrockManagedKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_bedrock_managed_knowledge_base"]
             )
         )
     if "box_knowledge_base" in value:
         import capo_quicksight.types.capability_state
 
-        out["BoxKnowledgeBase"] = capo_quicksight.types.capability_state.serialize_json(
-            value["box_knowledge_base"]
+        out["BoxKnowledgeBase"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["box_knowledge_base"]
+            )
         )
     if "create_and_update_box_knowledge_base" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateBoxKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_box_knowledge_base"]
             )
         )
@@ -3074,7 +3080,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareBoxKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_box_knowledge_base"]
             )
         )
@@ -3082,21 +3088,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseBoxKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_box_knowledge_base"]
             )
         )
     if "idc_knowledge_base" in value:
         import capo_quicksight.types.capability_state
 
-        out["IDCKnowledgeBase"] = capo_quicksight.types.capability_state.serialize_json(
-            value["idc_knowledge_base"]
+        out["IDCKnowledgeBase"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["idc_knowledge_base"]
+            )
         )
     if "create_and_update_idc_knowledge_base" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateIDCKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_idc_knowledge_base"]
             )
         )
@@ -3104,7 +3112,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareIDCKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_idc_knowledge_base"]
             )
         )
@@ -3112,21 +3120,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseIDCKnowledgeBase"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_idc_knowledge_base"]
             )
         )
     if "action" in value:
         import capo_quicksight.types.capability_state
 
-        out["Action"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Action"] = capo_quicksight.types.capability_state._serialize_json(
             value["action"]
         )
     if "generic_http_action" in value:
         import capo_quicksight.types.capability_state
 
         out["GenericHTTPAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["generic_http_action"]
             )
         )
@@ -3134,7 +3142,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGenericHTTPAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_generic_http_action"]
             )
         )
@@ -3142,7 +3150,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGenericHTTPAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_generic_http_action"]
             )
         )
@@ -3150,73 +3158,79 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseGenericHTTPAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_generic_http_action"]
             )
         )
     if "asana_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["AsanaAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["AsanaAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["asana_action"]
         )
     if "create_and_update_asana_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateAsanaAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_asana_action"]
             )
         )
     if "share_asana_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareAsanaAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["share_asana_action"]
+        out["ShareAsanaAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["share_asana_action"]
+            )
         )
     if "use_asana_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseAsanaAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseAsanaAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_asana_action"]
         )
     if "slack_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["SlackAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["SlackAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["slack_action"]
         )
     if "create_and_update_slack_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSlackAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_slack_action"]
             )
         )
     if "share_slack_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareSlackAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["share_slack_action"]
+        out["ShareSlackAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["share_slack_action"]
+            )
         )
     if "use_slack_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseSlackAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseSlackAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_slack_action"]
         )
     if "service_now_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ServiceNowAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["service_now_action"]
+        out["ServiceNowAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["service_now_action"]
+            )
         )
     if "create_and_update_service_now_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateServiceNowAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_service_now_action"]
             )
         )
@@ -3224,7 +3238,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareServiceNowAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_service_now_action"]
             )
         )
@@ -3232,21 +3246,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseServiceNowAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_service_now_action"]
             )
         )
     if "salesforce_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["SalesforceAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["salesforce_action"]
+        out["SalesforceAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["salesforce_action"]
+            )
         )
     if "create_and_update_salesforce_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSalesforceAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_salesforce_action"]
             )
         )
@@ -3254,7 +3270,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSalesforceAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_salesforce_action"]
             )
         )
@@ -3262,21 +3278,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSalesforceAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_salesforce_action"]
             )
         )
     if "ms_exchange_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["MSExchangeAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["ms_exchange_action"]
+        out["MSExchangeAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["ms_exchange_action"]
+            )
         )
     if "create_and_update_ms_exchange_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateMSExchangeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_ms_exchange_action"]
             )
         )
@@ -3284,7 +3302,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareMSExchangeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_ms_exchange_action"]
             )
         )
@@ -3292,21 +3310,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseMSExchangeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_ms_exchange_action"]
             )
         )
     if "pager_duty_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["PagerDutyAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["PagerDutyAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["pager_duty_action"]
         )
     if "create_and_update_pager_duty_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdatePagerDutyAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_pager_duty_action"]
             )
         )
@@ -3314,7 +3332,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SharePagerDutyAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_pager_duty_action"]
             )
         )
@@ -3322,47 +3340,49 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UsePagerDutyAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_pager_duty_action"]
             )
         )
     if "jira_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["JiraAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["JiraAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["jira_action"]
         )
     if "create_and_update_jira_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateJiraAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_jira_action"]
             )
         )
     if "share_jira_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareJiraAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareJiraAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_jira_action"]
         )
     if "use_jira_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseJiraAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseJiraAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_jira_action"]
         )
     if "confluence_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ConfluenceAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["confluence_action"]
+        out["ConfluenceAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["confluence_action"]
+            )
         )
     if "create_and_update_confluence_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateConfluenceAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_confluence_action"]
             )
         )
@@ -3370,7 +3390,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareConfluenceAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_confluence_action"]
             )
         )
@@ -3378,21 +3398,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseConfluenceAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_confluence_action"]
             )
         )
     if "one_drive_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["OneDriveAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["OneDriveAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["one_drive_action"]
         )
     if "create_and_update_one_drive_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateOneDriveAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_one_drive_action"]
             )
         )
@@ -3400,7 +3420,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareOneDriveAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_one_drive_action"]
             )
         )
@@ -3408,21 +3428,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseOneDriveAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_one_drive_action"]
             )
         )
     if "share_point_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["SharePointAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["share_point_action"]
+        out["SharePointAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["share_point_action"]
+            )
         )
     if "create_and_update_share_point_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSharePointAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_share_point_action"]
             )
         )
@@ -3430,7 +3452,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSharePointAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_share_point_action"]
             )
         )
@@ -3438,21 +3460,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSharePointAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_share_point_action"]
             )
         )
     if "ms_teams_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["MSTeamsAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["MSTeamsAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["ms_teams_action"]
         )
     if "create_and_update_ms_teams_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateMSTeamsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_ms_teams_action"]
             )
         )
@@ -3460,21 +3482,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareMSTeamsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_ms_teams_action"]
             )
         )
     if "use_ms_teams_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseMSTeamsAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["use_ms_teams_action"]
+        out["UseMSTeamsAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["use_ms_teams_action"]
+            )
         )
     if "google_calendar_action" in value:
         import capo_quicksight.types.capability_state
 
         out["GoogleCalendarAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["google_calendar_action"]
             )
         )
@@ -3482,7 +3506,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGoogleCalendarAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_google_calendar_action"]
             )
         )
@@ -3490,7 +3514,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleCalendarAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_calendar_action"]
             )
         )
@@ -3498,21 +3522,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseGoogleCalendarAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_google_calendar_action"]
             )
         )
     if "zendesk_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ZendeskAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ZendeskAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["zendesk_action"]
         )
     if "create_and_update_zendesk_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateZendeskAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_zendesk_action"]
             )
         )
@@ -3520,27 +3544,31 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareZendeskAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_zendesk_action"]
             )
         )
     if "use_zendesk_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseZendeskAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["use_zendesk_action"]
+        out["UseZendeskAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["use_zendesk_action"]
+            )
         )
     if "smartsheet_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["SmartsheetAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["smartsheet_action"]
+        out["SmartsheetAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["smartsheet_action"]
+            )
         )
     if "create_and_update_smartsheet_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSmartsheetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_smartsheet_action"]
             )
         )
@@ -3548,7 +3576,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSmartsheetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_smartsheet_action"]
             )
         )
@@ -3556,7 +3584,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSmartsheetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_smartsheet_action"]
             )
         )
@@ -3564,7 +3592,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SAPBusinessPartnerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["sap_business_partner_action"]
             )
         )
@@ -3572,7 +3600,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSAPBusinessPartnerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_sap_business_partner_action"]
             )
         )
@@ -3580,7 +3608,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSAPBusinessPartnerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_sap_business_partner_action"]
             )
         )
@@ -3588,7 +3616,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSAPBusinessPartnerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_sap_business_partner_action"]
             )
         )
@@ -3596,7 +3624,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SAPProductMasterDataAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["sap_product_master_data_action"]
             )
         )
@@ -3604,7 +3632,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSAPProductMasterDataAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_sap_product_master_data_action"]
             )
         )
@@ -3612,7 +3640,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSAPProductMasterDataAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_sap_product_master_data_action"]
             )
         )
@@ -3620,7 +3648,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSAPProductMasterDataAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_sap_product_master_data_action"]
             )
         )
@@ -3628,7 +3656,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SAPPhysicalInventoryAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["sap_physical_inventory_action"]
             )
         )
@@ -3636,7 +3664,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSAPPhysicalInventoryAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_sap_physical_inventory_action"]
             )
         )
@@ -3644,7 +3672,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSAPPhysicalInventoryAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_sap_physical_inventory_action"]
             )
         )
@@ -3652,7 +3680,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSAPPhysicalInventoryAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_sap_physical_inventory_action"]
             )
         )
@@ -3660,7 +3688,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SAPBillOfMaterialAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["sap_bill_of_material_action"]
             )
         )
@@ -3668,7 +3696,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSAPBillOfMaterialAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_sap_bill_of_material_action"]
             )
         )
@@ -3676,7 +3704,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSAPBillOfMaterialAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_sap_bill_of_material_action"]
             )
         )
@@ -3684,7 +3712,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSAPBillOfMaterialAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_sap_bill_of_material_action"]
             )
         )
@@ -3692,7 +3720,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SAPMaterialStockAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["sap_material_stock_action"]
             )
         )
@@ -3700,7 +3728,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSAPMaterialStockAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_sap_material_stock_action"]
             )
         )
@@ -3708,7 +3736,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSAPMaterialStockAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_sap_material_stock_action"]
             )
         )
@@ -3716,21 +3744,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSAPMaterialStockAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_sap_material_stock_action"]
             )
         )
     if "fact_set_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["FactSetAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["FactSetAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["fact_set_action"]
         )
     if "create_and_update_fact_set_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateFactSetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_fact_set_action"]
             )
         )
@@ -3738,21 +3766,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareFactSetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_fact_set_action"]
             )
         )
     if "use_fact_set_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseFactSetAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["use_fact_set_action"]
+        out["UseFactSetAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["use_fact_set_action"]
+            )
         )
     if "amazon_s_three_action" in value:
         import capo_quicksight.types.capability_state
 
         out["AmazonSThreeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["amazon_s_three_action"]
             )
         )
@@ -3760,7 +3790,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateAmazonSThreeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_amazon_s_three_action"]
             )
         )
@@ -3768,7 +3798,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareAmazonSThreeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_amazon_s_three_action"]
             )
         )
@@ -3776,21 +3806,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseAmazonSThreeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_amazon_s_three_action"]
             )
         )
     if "textract_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["TextractAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["TextractAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["textract_action"]
         )
     if "create_and_update_textract_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateTextractAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_textract_action"]
             )
         )
@@ -3798,7 +3828,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareTextractAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_textract_action"]
             )
         )
@@ -3806,21 +3836,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseTextractAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_textract_action"]
             )
         )
     if "comprehend_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ComprehendAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["comprehend_action"]
+        out["ComprehendAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["comprehend_action"]
+            )
         )
     if "create_and_update_comprehend_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateComprehendAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_comprehend_action"]
             )
         )
@@ -3828,7 +3860,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareComprehendAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_comprehend_action"]
             )
         )
@@ -3836,7 +3868,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseComprehendAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_comprehend_action"]
             )
         )
@@ -3844,7 +3876,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ComprehendMedicalAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["comprehend_medical_action"]
             )
         )
@@ -3852,7 +3884,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateComprehendMedicalAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_comprehend_medical_action"]
             )
         )
@@ -3860,7 +3892,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareComprehendMedicalAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_comprehend_medical_action"]
             )
         )
@@ -3868,7 +3900,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseComprehendMedicalAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_comprehend_medical_action"]
             )
         )
@@ -3876,7 +3908,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["AmazonBedrockARSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["amazon_bedrock_ars_action"]
             )
         )
@@ -3884,7 +3916,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateAmazonBedrockARSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_amazon_bedrock_ars_action"]
             )
         )
@@ -3892,7 +3924,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareAmazonBedrockARSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_amazon_bedrock_ars_action"]
             )
         )
@@ -3900,7 +3932,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseAmazonBedrockARSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_amazon_bedrock_ars_action"]
             )
         )
@@ -3908,7 +3940,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["AmazonBedrockFSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["amazon_bedrock_fs_action"]
             )
         )
@@ -3916,7 +3948,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateAmazonBedrockFSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_amazon_bedrock_fs_action"]
             )
         )
@@ -3924,7 +3956,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareAmazonBedrockFSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_amazon_bedrock_fs_action"]
             )
         )
@@ -3932,7 +3964,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseAmazonBedrockFSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_amazon_bedrock_fs_action"]
             )
         )
@@ -3940,7 +3972,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["AmazonBedrockKRSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["amazon_bedrock_krs_action"]
             )
         )
@@ -3948,7 +3980,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateAmazonBedrockKRSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_amazon_bedrock_krs_action"]
             )
         )
@@ -3956,7 +3988,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareAmazonBedrockKRSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_amazon_bedrock_krs_action"]
             )
         )
@@ -3964,47 +3996,47 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseAmazonBedrockKRSAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_amazon_bedrock_krs_action"]
             )
         )
     if "mcp_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["MCPAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["MCPAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["mcp_action"]
         )
     if "create_and_update_mcp_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateMCPAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_mcp_action"]
             )
         )
     if "share_mcp_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareMCPAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareMCPAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_mcp_action"]
         )
     if "use_mcp_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseMCPAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseMCPAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_mcp_action"]
         )
     if "local_mcp_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["LocalMCPAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["LocalMCPAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["local_mcp_action"]
         )
     if "create_and_update_local_mcp_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateLocalMCPAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_local_mcp_action"]
             )
         )
@@ -4012,21 +4044,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseLocalMCPAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_local_mcp_action"]
             )
         )
     if "open_api_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["OpenAPIAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["OpenAPIAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["open_api_action"]
         )
     if "create_and_update_open_api_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateOpenAPIAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_open_api_action"]
             )
         )
@@ -4034,27 +4066,29 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareOpenAPIAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_open_api_action"]
             )
         )
     if "use_open_api_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseOpenAPIAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["use_open_api_action"]
+        out["UseOpenAPIAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["use_open_api_action"]
+            )
         )
     if "sand_pgmi_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["SandPGMIAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["SandPGMIAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["sand_pgmi_action"]
         )
     if "create_and_update_sand_pgmi_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSandPGMIAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_sand_pgmi_action"]
             )
         )
@@ -4062,7 +4096,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSandPGMIAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_sand_pgmi_action"]
             )
         )
@@ -4070,7 +4104,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSandPGMIAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_sand_pgmi_action"]
             )
         )
@@ -4078,7 +4112,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SandPGlobalEnergyAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["sand_p_global_energy_action"]
             )
         )
@@ -4086,7 +4120,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSandPGlobalEnergyAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_sand_p_global_energy_action"]
             )
         )
@@ -4094,7 +4128,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSandPGlobalEnergyAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_sand_p_global_energy_action"]
             )
         )
@@ -4102,21 +4136,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSandPGlobalEnergyAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_sand_p_global_energy_action"]
             )
         )
     if "bamboo_hr_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["BambooHRAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["BambooHRAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["bamboo_hr_action"]
         )
     if "create_and_update_bamboo_hr_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateBambooHRAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_bamboo_hr_action"]
             )
         )
@@ -4124,7 +4158,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareBambooHRAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_bamboo_hr_action"]
             )
         )
@@ -4132,21 +4166,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseBambooHRAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_bamboo_hr_action"]
             )
         )
     if "box_agent_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["BoxAgentAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["BoxAgentAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["box_agent_action"]
         )
     if "create_and_update_box_agent_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateBoxAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_box_agent_action"]
             )
         )
@@ -4154,7 +4188,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareBoxAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_box_agent_action"]
             )
         )
@@ -4162,21 +4196,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseBoxAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_box_agent_action"]
             )
         )
     if "canva_agent_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["CanvaAgentAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["canva_agent_action"]
+        out["CanvaAgentAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["canva_agent_action"]
+            )
         )
     if "create_and_update_canva_agent_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateCanvaAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_canva_agent_action"]
             )
         )
@@ -4184,7 +4220,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareCanvaAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_canva_agent_action"]
             )
         )
@@ -4192,21 +4228,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseCanvaAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_canva_agent_action"]
             )
         )
     if "github_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["GithubAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["GithubAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["github_action"]
         )
     if "create_and_update_github_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGithubAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_github_action"]
             )
         )
@@ -4214,27 +4250,27 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGithubAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_github_action"]
             )
         )
     if "use_github_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseGithubAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseGithubAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_github_action"]
         )
     if "notion_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["NotionAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["NotionAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["notion_action"]
         )
     if "create_and_update_notion_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateNotionAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_notion_action"]
             )
         )
@@ -4242,27 +4278,27 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareNotionAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_notion_action"]
             )
         )
     if "use_notion_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseNotionAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseNotionAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_notion_action"]
         )
     if "linear_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["LinearAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["LinearAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["linear_action"]
         )
     if "create_and_update_linear_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateLinearAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_linear_action"]
             )
         )
@@ -4270,21 +4306,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareLinearAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_linear_action"]
             )
         )
     if "use_linear_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseLinearAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseLinearAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_linear_action"]
         )
     if "hugging_face_action" in value:
         import capo_quicksight.types.capability_state
 
         out["HuggingFaceAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["hugging_face_action"]
             )
         )
@@ -4292,7 +4328,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateHuggingFaceAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_hugging_face_action"]
             )
         )
@@ -4300,7 +4336,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareHuggingFaceAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_hugging_face_action"]
             )
         )
@@ -4308,21 +4344,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseHuggingFaceAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_hugging_face_action"]
             )
         )
     if "monday_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["MondayAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["MondayAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["monday_action"]
         )
     if "create_and_update_monday_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateMondayAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_monday_action"]
             )
         )
@@ -4330,27 +4366,27 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareMondayAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_monday_action"]
             )
         )
     if "use_monday_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseMondayAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseMondayAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_monday_action"]
         )
     if "hubspot_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["HubspotAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["HubspotAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["hubspot_action"]
         )
     if "create_and_update_hubspot_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateHubspotAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_hubspot_action"]
             )
         )
@@ -4358,27 +4394,29 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareHubspotAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_hubspot_action"]
             )
         )
     if "use_hubspot_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseHubspotAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["use_hubspot_action"]
+        out["UseHubspotAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["use_hubspot_action"]
+            )
         )
     if "intercom_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["IntercomAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["IntercomAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["intercom_action"]
         )
     if "create_and_update_intercom_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateIntercomAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_intercom_action"]
             )
         )
@@ -4386,7 +4424,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareIntercomAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_intercom_action"]
             )
         )
@@ -4394,21 +4432,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseIntercomAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_intercom_action"]
             )
         )
     if "new_relic_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["NewRelicAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["NewRelicAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["new_relic_action"]
         )
     if "create_and_update_new_relic_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateNewRelicAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_new_relic_action"]
             )
         )
@@ -4416,7 +4454,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareNewRelicAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_new_relic_action"]
             )
         )
@@ -4424,7 +4462,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseNewRelicAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_new_relic_action"]
             )
         )
@@ -4432,7 +4470,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["PagerDutyAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["pager_duty_agent_action"]
             )
         )
@@ -4440,7 +4478,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdatePagerDutyAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_pager_duty_agent_action"]
             )
         )
@@ -4448,7 +4486,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SharePagerDutyAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_pager_duty_agent_action"]
             )
         )
@@ -4456,7 +4494,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UsePagerDutyAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_pager_duty_agent_action"]
             )
         )
@@ -4464,7 +4502,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["VisierAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["visier_agent_action"]
             )
         )
@@ -4472,7 +4510,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateVisierAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_visier_agent_action"]
             )
         )
@@ -4480,7 +4518,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareVisierAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_visier_agent_action"]
             )
         )
@@ -4488,47 +4526,47 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseVisierAgentAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_visier_agent_action"]
             )
         )
     if "zoom_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ZoomAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ZoomAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["zoom_action"]
         )
     if "create_and_update_zoom_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateZoomAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_zoom_action"]
             )
         )
     if "share_zoom_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareZoomAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareZoomAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_zoom_action"]
         )
     if "use_zoom_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseZoomAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseZoomAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_zoom_action"]
         )
     if "snow_flake_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["SnowFlakeAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["SnowFlakeAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["snow_flake_action"]
         )
     if "create_and_update_snow_flake_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateSnowFlakeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_snow_flake_action"]
             )
         )
@@ -4536,7 +4574,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSnowFlakeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_snow_flake_action"]
             )
         )
@@ -4544,21 +4582,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseSnowFlakeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_snow_flake_action"]
             )
         )
     if "zapier_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ZapierAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ZapierAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["zapier_action"]
         )
     if "create_and_update_zapier_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateZapierAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_zapier_action"]
             )
         )
@@ -4566,27 +4604,27 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareZapierAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_zapier_action"]
             )
         )
     if "use_zapier_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseZapierAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseZapierAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_zapier_action"]
         )
     if "airtable_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["AirtableAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["AirtableAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["airtable_action"]
         )
     if "create_and_update_airtable_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateAirtableAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_airtable_action"]
             )
         )
@@ -4594,7 +4632,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareAirtableAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_airtable_action"]
             )
         )
@@ -4602,21 +4640,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseAirtableAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_airtable_action"]
             )
         )
     if "dropbox_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["DropboxAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["DropboxAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["dropbox_action"]
         )
     if "create_and_update_dropbox_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateDropboxAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_dropbox_action"]
             )
         )
@@ -4624,47 +4662,51 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareDropboxAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_dropbox_action"]
             )
         )
     if "use_dropbox_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseDropboxAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["use_dropbox_action"]
+        out["UseDropboxAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["use_dropbox_action"]
+            )
         )
     if "gmail_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["GmailAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["GmailAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["gmail_action"]
         )
     if "create_and_update_gmail_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGmailAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_gmail_action"]
             )
         )
     if "share_gmail_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareGmailAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["share_gmail_action"]
+        out["ShareGmailAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["share_gmail_action"]
+            )
         )
     if "use_gmail_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseGmailAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseGmailAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_gmail_action"]
         )
     if "google_analytics_action" in value:
         import capo_quicksight.types.capability_state
 
         out["GoogleAnalyticsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["google_analytics_action"]
             )
         )
@@ -4672,7 +4714,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGoogleAnalyticsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_google_analytics_action"]
             )
         )
@@ -4680,7 +4722,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleAnalyticsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_analytics_action"]
             )
         )
@@ -4688,21 +4730,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseGoogleAnalyticsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_google_analytics_action"]
             )
         )
     if "google_docs_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["GoogleDocsAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["google_docs_action"]
+        out["GoogleDocsAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["google_docs_action"]
+            )
         )
     if "create_and_update_google_docs_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGoogleDocsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_google_docs_action"]
             )
         )
@@ -4710,7 +4754,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleDocsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_docs_action"]
             )
         )
@@ -4718,7 +4762,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseGoogleDocsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_google_docs_action"]
             )
         )
@@ -4726,7 +4770,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["GoogleDriveAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["google_drive_action"]
             )
         )
@@ -4734,7 +4778,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGoogleDriveAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_google_drive_action"]
             )
         )
@@ -4742,7 +4786,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleDriveAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_drive_action"]
             )
         )
@@ -4750,21 +4794,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseGoogleDriveAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_google_drive_action"]
             )
         )
     if "google_meet_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["GoogleMeetAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["google_meet_action"]
+        out["GoogleMeetAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["google_meet_action"]
+            )
         )
     if "create_and_update_google_meet_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGoogleMeetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_google_meet_action"]
             )
         )
@@ -4772,7 +4818,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleMeetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_meet_action"]
             )
         )
@@ -4780,7 +4826,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseGoogleMeetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_google_meet_action"]
             )
         )
@@ -4788,7 +4834,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["GoogleSheetsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["google_sheets_action"]
             )
         )
@@ -4796,7 +4842,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGoogleSheetsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_google_sheets_action"]
             )
         )
@@ -4804,7 +4850,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleSheetsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_sheets_action"]
             )
         )
@@ -4812,7 +4858,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseGoogleSheetsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_google_sheets_action"]
             )
         )
@@ -4820,7 +4866,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["GoogleSlidesAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["google_slides_action"]
             )
         )
@@ -4828,7 +4874,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGoogleSlidesAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_google_slides_action"]
             )
         )
@@ -4836,7 +4882,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleSlidesAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_slides_action"]
             )
         )
@@ -4844,21 +4890,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseGoogleSlidesAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_google_slides_action"]
             )
         )
     if "quick_books_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["QuickBooksAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["quick_books_action"]
+        out["QuickBooksAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["quick_books_action"]
+            )
         )
     if "create_and_update_quick_books_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateQuickBooksAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_quick_books_action"]
             )
         )
@@ -4866,7 +4914,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareQuickBooksAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_quick_books_action"]
             )
         )
@@ -4874,47 +4922,49 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseQuickBooksAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_quick_books_action"]
             )
         )
     if "figma_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["FigmaAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["FigmaAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["figma_action"]
         )
     if "create_and_update_figma_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateFigmaAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_figma_action"]
             )
         )
     if "share_figma_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareFigmaAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["share_figma_action"]
+        out["ShareFigmaAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["share_figma_action"]
+            )
         )
     if "use_figma_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseFigmaAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseFigmaAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_figma_action"]
         )
     if "whats_app_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["WhatsAppAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["WhatsAppAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["whats_app_action"]
         )
     if "create_and_update_whats_app_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateWhatsAppAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_whats_app_action"]
             )
         )
@@ -4922,7 +4972,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareWhatsAppAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_whats_app_action"]
             )
         )
@@ -4930,21 +4980,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseWhatsAppAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_whats_app_action"]
             )
         )
     if "google_chat_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["GoogleChatAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["google_chat_action"]
+        out["GoogleChatAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["google_chat_action"]
+            )
         )
     if "create_and_update_google_chat_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGoogleChatAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_google_chat_action"]
             )
         )
@@ -4952,7 +5004,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleChatAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_chat_action"]
             )
         )
@@ -4960,21 +5012,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseGoogleChatAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_google_chat_action"]
             )
         )
     if "one_note_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["OneNoteAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["OneNoteAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["one_note_action"]
         )
     if "create_and_update_one_note_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateOneNoteAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_one_note_action"]
             )
         )
@@ -4982,27 +5034,29 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareOneNoteAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_one_note_action"]
             )
         )
     if "use_one_note_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseOneNoteAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["use_one_note_action"]
+        out["UseOneNoteAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["use_one_note_action"]
+            )
         )
     if "shopify_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShopifyAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShopifyAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["shopify_action"]
         )
     if "create_and_update_shopify_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateShopifyAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_shopify_action"]
             )
         )
@@ -5010,47 +5064,51 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareShopifyAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_shopify_action"]
             )
         )
     if "use_shopify_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseShopifyAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["use_shopify_action"]
+        out["UseShopifyAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["use_shopify_action"]
+            )
         )
     if "adobe_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["AdobeAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["AdobeAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["adobe_action"]
         )
     if "create_and_update_adobe_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateAdobeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_adobe_action"]
             )
         )
     if "share_adobe_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareAdobeAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["share_adobe_action"]
+        out["ShareAdobeAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["share_adobe_action"]
+            )
         )
     if "use_adobe_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseAdobeAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseAdobeAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_adobe_action"]
         )
     if "cisco_webex_vidcast_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CiscoWebexVidcastAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["cisco_webex_vidcast_action"]
             )
         )
@@ -5058,7 +5116,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateCiscoWebexVidcastAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_cisco_webex_vidcast_action"]
             )
         )
@@ -5066,7 +5124,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareCiscoWebexVidcastAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_cisco_webex_vidcast_action"]
             )
         )
@@ -5074,7 +5132,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseCiscoWebexVidcastAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_cisco_webex_vidcast_action"]
             )
         )
@@ -5082,7 +5140,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CiscoWebexMeetingsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["cisco_webex_meetings_action"]
             )
         )
@@ -5090,7 +5148,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateCiscoWebexMeetingsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_cisco_webex_meetings_action"]
             )
         )
@@ -5098,7 +5156,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareCiscoWebexMeetingsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_cisco_webex_meetings_action"]
             )
         )
@@ -5106,7 +5164,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseCiscoWebexMeetingsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_cisco_webex_meetings_action"]
             )
         )
@@ -5114,7 +5172,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["DunAndBradstreetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["dun_and_bradstreet_action"]
             )
         )
@@ -5122,7 +5180,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateDunAndBradstreetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_dun_and_bradstreet_action"]
             )
         )
@@ -5130,7 +5188,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareDunAndBradstreetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_dun_and_bradstreet_action"]
             )
         )
@@ -5138,21 +5196,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseDunAndBradstreetAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_dun_and_bradstreet_action"]
             )
         )
     if "hg_insights_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["HGInsightsAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["hg_insights_action"]
+        out["HGInsightsAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["hg_insights_action"]
+            )
         )
     if "create_and_update_hg_insights_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateHGInsightsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_hg_insights_action"]
             )
         )
@@ -5160,7 +5220,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareHGInsightsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_hg_insights_action"]
             )
         )
@@ -5168,21 +5228,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseHGInsightsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_hg_insights_action"]
             )
         )
     if "zoom_info_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ZoomInfoAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ZoomInfoAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["zoom_info_action"]
         )
     if "create_and_update_zoom_info_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateZoomInfoAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_zoom_info_action"]
             )
         )
@@ -5190,7 +5250,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareZoomInfoAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_zoom_info_action"]
             )
         )
@@ -5198,21 +5258,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseZoomInfoAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_zoom_info_action"]
             )
         )
     if "moodys_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["MoodysAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["MoodysAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["moodys_action"]
         )
     if "create_and_update_moodys_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateMoodysAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_moodys_action"]
             )
         )
@@ -5220,79 +5280,79 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareMoodysAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_moodys_action"]
             )
         )
     if "use_moodys_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseMoodysAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseMoodysAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_moodys_action"]
         )
     if "bee_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["BeeAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["BeeAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["bee_action"]
         )
     if "create_and_update_bee_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateBeeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_bee_action"]
             )
         )
     if "share_bee_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareBeeAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareBeeAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_bee_action"]
         )
     if "use_bee_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseBeeAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseBeeAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_bee_action"]
         )
     if "gong_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["GongAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["GongAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["gong_action"]
         )
     if "create_and_update_gong_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateGongAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_gong_action"]
             )
         )
     if "share_gong_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareGongAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareGongAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_gong_action"]
         )
     if "use_gong_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseGongAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseGongAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_gong_action"]
         )
     if "amplitude_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["AmplitudeAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["AmplitudeAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["amplitude_action"]
         )
     if "create_and_update_amplitude_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateAmplitudeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_amplitude_action"]
             )
         )
@@ -5300,7 +5360,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareAmplitudeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_amplitude_action"]
             )
         )
@@ -5308,7 +5368,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseAmplitudeAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_amplitude_action"]
             )
         )
@@ -5316,7 +5376,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["AmazonSellingPartnerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["amazon_selling_partner_action"]
             )
         )
@@ -5324,7 +5384,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateAmazonSellingPartnerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_amazon_selling_partner_action"]
             )
         )
@@ -5332,7 +5392,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareAmazonSellingPartnerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_amazon_selling_partner_action"]
             )
         )
@@ -5340,21 +5400,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseAmazonSellingPartnerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_amazon_selling_partner_action"]
             )
         )
     if "docusign_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["DocusignAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["DocusignAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["docusign_action"]
         )
     if "create_and_update_docusign_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateDocusignAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_docusign_action"]
             )
         )
@@ -5362,7 +5422,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareDocusignAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_docusign_action"]
             )
         )
@@ -5370,21 +5430,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseDocusignAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_docusign_action"]
             )
         )
     if "epiq_ai_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["EpiqAIAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["EpiqAIAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["epiq_ai_action"]
         )
     if "create_and_update_epiq_ai_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateEpiqAIAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_epiq_ai_action"]
             )
         )
@@ -5392,21 +5452,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareEpiqAIAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_epiq_ai_action"]
             )
         )
     if "use_epiq_ai_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseEpiqAIAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseEpiqAIAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_epiq_ai_action"]
         )
     if "informatica_catalog_discovery_action" in value:
         import capo_quicksight.types.capability_state
 
         out["InformaticaCatalogDiscoveryAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["informatica_catalog_discovery_action"]
             )
         )
@@ -5414,7 +5474,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateInformaticaCatalogDiscoveryAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_informatica_catalog_discovery_action"]
             )
         )
@@ -5422,7 +5482,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareInformaticaCatalogDiscoveryAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_informatica_catalog_discovery_action"]
             )
         )
@@ -5430,7 +5490,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseInformaticaCatalogDiscoveryAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_informatica_catalog_discovery_action"]
             )
         )
@@ -5438,7 +5498,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["InformaticaDataExplorerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["informatica_data_explorer_action"]
             )
         )
@@ -5446,7 +5506,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateInformaticaDataExplorerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_informatica_data_explorer_action"]
             )
         )
@@ -5454,7 +5514,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareInformaticaDataExplorerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_informatica_data_explorer_action"]
             )
         )
@@ -5462,7 +5522,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseInformaticaDataExplorerAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_informatica_data_explorer_action"]
             )
         )
@@ -5470,7 +5530,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["NetDocumentsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["net_documents_action"]
             )
         )
@@ -5478,7 +5538,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateNetDocumentsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_net_documents_action"]
             )
         )
@@ -5486,7 +5546,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareNetDocumentsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_net_documents_action"]
             )
         )
@@ -5494,21 +5554,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseNetDocumentsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_net_documents_action"]
             )
         )
     if "verisk_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["VeriskAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["VeriskAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["verisk_action"]
         )
     if "create_and_update_verisk_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateVeriskAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_verisk_action"]
             )
         )
@@ -5516,21 +5576,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareVeriskAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_verisk_action"]
             )
         )
     if "use_verisk_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseVeriskAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseVeriskAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_verisk_action"]
         )
     if "harvey_legal_ai_action" in value:
         import capo_quicksight.types.capability_state
 
         out["HarveyLegalAIAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["harvey_legal_ai_action"]
             )
         )
@@ -5538,7 +5598,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateHarveyLegalAIAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_harvey_legal_ai_action"]
             )
         )
@@ -5546,7 +5606,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareHarveyLegalAIAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_harvey_legal_ai_action"]
             )
         )
@@ -5554,7 +5614,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseHarveyLegalAIAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_harvey_legal_ai_action"]
             )
         )
@@ -5562,7 +5622,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["AWSEventsCentralAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["aws_events_central_action"]
             )
         )
@@ -5570,7 +5630,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateAWSEventsCentralAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_aws_events_central_action"]
             )
         )
@@ -5578,7 +5638,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareAWSEventsCentralAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_aws_events_central_action"]
             )
         )
@@ -5586,21 +5646,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseAWSEventsCentralAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_aws_events_central_action"]
             )
         )
     if "tableau_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["TableauAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["TableauAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["tableau_action"]
         )
     if "create_and_update_tableau_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateTableauAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_tableau_action"]
             )
         )
@@ -5608,53 +5668,55 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareTableauAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_tableau_action"]
             )
         )
     if "use_tableau_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseTableauAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["use_tableau_action"]
+        out["UseTableauAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["use_tableau_action"]
+            )
         )
     if "clio_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ClioAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ClioAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["clio_action"]
         )
     if "create_and_update_clio_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateClioAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_clio_action"]
             )
         )
     if "share_clio_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareClioAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareClioAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_clio_action"]
         )
     if "use_clio_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseClioAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseClioAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_clio_action"]
         )
     if "legora_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["LegoraAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["LegoraAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["legora_action"]
         )
     if "create_and_update_legora_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateLegoraAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_legora_action"]
             )
         )
@@ -5662,27 +5724,27 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareLegoraAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_legora_action"]
             )
         )
     if "use_legora_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseLegoraAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseLegoraAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_legora_action"]
         )
     if "meta_ads_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["MetaAdsAction"] = capo_quicksight.types.capability_state.serialize_json(
+        out["MetaAdsAction"] = capo_quicksight.types.capability_state._serialize_json(
             value["meta_ads_action"]
         )
     if "create_and_update_meta_ads_action" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateMetaAdsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_meta_ads_action"]
             )
         )
@@ -5690,33 +5752,35 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareMetaAdsAction"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_meta_ads_action"]
             )
         )
     if "use_meta_ads_action" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseMetaAdsAction"] = capo_quicksight.types.capability_state.serialize_json(
-            value["use_meta_ads_action"]
+        out["UseMetaAdsAction"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["use_meta_ads_action"]
+            )
         )
     if "topic" in value:
         import capo_quicksight.types.capability_state
 
-        out["Topic"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Topic"] = capo_quicksight.types.capability_state._serialize_json(
             value["topic"]
         )
     if "edit_visual_with_q" in value:
         import capo_quicksight.types.capability_state
 
-        out["EditVisualWithQ"] = capo_quicksight.types.capability_state.serialize_json(
+        out["EditVisualWithQ"] = capo_quicksight.types.capability_state._serialize_json(
             value["edit_visual_with_q"]
         )
     if "build_calculated_field_with_q" in value:
         import capo_quicksight.types.capability_state
 
         out["BuildCalculatedFieldWithQ"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["build_calculated_field_with_q"]
             )
         )
@@ -5724,71 +5788,73 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateDashboardExecutiveSummaryWithQ"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_dashboard_executive_summary_with_q"]
             )
         )
     if "space" in value:
         import capo_quicksight.types.capability_state
 
-        out["Space"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Space"] = capo_quicksight.types.capability_state._serialize_json(
             value["space"]
         )
     if "create_spaces" in value:
         import capo_quicksight.types.capability_state
 
-        out["CreateSpaces"] = capo_quicksight.types.capability_state.serialize_json(
+        out["CreateSpaces"] = capo_quicksight.types.capability_state._serialize_json(
             value["create_spaces"]
         )
     if "share_spaces" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareSpaces"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareSpaces"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_spaces"]
         )
     if "chat_agent" in value:
         import capo_quicksight.types.capability_state
 
-        out["ChatAgent"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ChatAgent"] = capo_quicksight.types.capability_state._serialize_json(
             value["chat_agent"]
         )
     if "create_chat_agents" in value:
         import capo_quicksight.types.capability_state
 
-        out["CreateChatAgents"] = capo_quicksight.types.capability_state.serialize_json(
-            value["create_chat_agents"]
+        out["CreateChatAgents"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["create_chat_agents"]
+            )
         )
     if "share_chat_agents" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareChatAgents"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareChatAgents"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_chat_agents"]
         )
     if "research" in value:
         import capo_quicksight.types.capability_state
 
-        out["Research"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Research"] = capo_quicksight.types.capability_state._serialize_json(
             value["research"]
         )
     if "self_upgrade_user_role" in value:
         import capo_quicksight.types.capability_state
 
         out["SelfUpgradeUserRole"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["self_upgrade_user_role"]
             )
         )
     if "extension" in value:
         import capo_quicksight.types.capability_state
 
-        out["Extension"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Extension"] = capo_quicksight.types.capability_state._serialize_json(
             value["extension"]
         )
     if "use_browser_extension" in value:
         import capo_quicksight.types.capability_state
 
         out["UseBrowserExtension"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_browser_extension"]
             )
         )
@@ -5796,7 +5862,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseWordAddInExtension"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_word_add_in_extension"]
             )
         )
@@ -5804,7 +5870,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseOutlookAddInExtension"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_outlook_add_in_extension"]
             )
         )
@@ -5812,7 +5878,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UseExcelAddInExtension"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_excel_add_in_extension"]
             )
         )
@@ -5820,7 +5886,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UsePowerpointAddInExtension"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_powerpoint_add_in_extension"]
             )
         )
@@ -5828,45 +5894,47 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ManageSharedFolders"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["manage_shared_folders"]
             )
         )
     if "generate_analyses" in value:
         import capo_quicksight.types.capability_state
 
-        out["GenerateAnalyses"] = capo_quicksight.types.capability_state.serialize_json(
-            value["generate_analyses"]
+        out["GenerateAnalyses"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["generate_analyses"]
+            )
         )
     if "story" in value:
         import capo_quicksight.types.capability_state
 
-        out["Story"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Story"] = capo_quicksight.types.capability_state._serialize_json(
             value["story"]
         )
     if "scenario" in value:
         import capo_quicksight.types.capability_state
 
-        out["Scenario"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Scenario"] = capo_quicksight.types.capability_state._serialize_json(
             value["scenario"]
         )
     if "trigger" in value:
         import capo_quicksight.types.capability_state
 
-        out["Trigger"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Trigger"] = capo_quicksight.types.capability_state._serialize_json(
             value["trigger"]
         )
     if "schedule_trigger" in value:
         import capo_quicksight.types.capability_state
 
-        out["ScheduleTrigger"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ScheduleTrigger"] = capo_quicksight.types.capability_state._serialize_json(
             value["schedule_trigger"]
         )
     if "inbound_email_trigger" in value:
         import capo_quicksight.types.capability_state
 
         out["InboundEmailTrigger"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["inbound_email_trigger"]
             )
         )
@@ -5874,21 +5942,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["QuickEventTrigger"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["quick_event_trigger"]
             )
         )
     if "file_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["FileDataSource"] = capo_quicksight.types.capability_state.serialize_json(
+        out["FileDataSource"] = capo_quicksight.types.capability_state._serialize_json(
             value["file_data_source"]
         )
     if "create_file_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateFileDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_file_data_source"]
             )
         )
@@ -5896,7 +5964,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateFileDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_file_data_source"]
             )
         )
@@ -5904,21 +5972,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareFileDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_file_data_source"]
             )
         )
     if "s3_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["S3DataSource"] = capo_quicksight.types.capability_state.serialize_json(
+        out["S3DataSource"] = capo_quicksight.types.capability_state._serialize_json(
             value["s3_data_source"]
         )
     if "create_s3_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateS3DataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_s3_data_source"]
             )
         )
@@ -5926,7 +5994,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateS3DataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_s3_data_source"]
             )
         )
@@ -5934,7 +6002,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareS3DataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_s3_data_source"]
             )
         )
@@ -5942,7 +6010,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["S3AnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["s3_analytics_data_source"]
             )
         )
@@ -5950,7 +6018,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateS3AnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_s3_analytics_data_source"]
             )
         )
@@ -5958,7 +6026,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateS3AnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_s3_analytics_data_source"]
             )
         )
@@ -5966,7 +6034,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareS3AnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_s3_analytics_data_source"]
             )
         )
@@ -5974,7 +6042,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["S3TablesDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["s3_tables_data_source"]
             )
         )
@@ -5982,7 +6050,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateS3TablesDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_s3_tables_data_source"]
             )
         )
@@ -5990,7 +6058,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateS3TablesDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_s3_tables_data_source"]
             )
         )
@@ -5998,21 +6066,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareS3TablesDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_s3_tables_data_source"]
             )
         )
     if "athena_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["AthenaDataSource"] = capo_quicksight.types.capability_state.serialize_json(
-            value["athena_data_source"]
+        out["AthenaDataSource"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["athena_data_source"]
+            )
         )
     if "create_athena_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAthenaDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_athena_data_source"]
             )
         )
@@ -6020,7 +6090,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateAthenaDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_athena_data_source"]
             )
         )
@@ -6028,21 +6098,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareAthenaDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_athena_data_source"]
             )
         )
     if "rds_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["RdsDataSource"] = capo_quicksight.types.capability_state.serialize_json(
+        out["RdsDataSource"] = capo_quicksight.types.capability_state._serialize_json(
             value["rds_data_source"]
         )
     if "create_rds_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateRdsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_rds_data_source"]
             )
         )
@@ -6050,7 +6120,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateRdsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_rds_data_source"]
             )
         )
@@ -6058,7 +6128,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareRdsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_rds_data_source"]
             )
         )
@@ -6066,7 +6136,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["RedshiftAutoDiscoveredDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["redshift_auto_discovered_data_source"]
             )
         )
@@ -6074,7 +6144,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateRedshiftAutoDiscoveredDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_redshift_auto_discovered_data_source"]
             )
         )
@@ -6082,7 +6152,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateRedshiftAutoDiscoveredDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_redshift_auto_discovered_data_source"]
             )
         )
@@ -6090,7 +6160,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareRedshiftAutoDiscoveredDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_redshift_auto_discovered_data_source"]
             )
         )
@@ -6098,7 +6168,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["RedshiftManualDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["redshift_manual_data_source"]
             )
         )
@@ -6106,7 +6176,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateRedshiftManualDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_redshift_manual_data_source"]
             )
         )
@@ -6114,7 +6184,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateRedshiftManualDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_redshift_manual_data_source"]
             )
         )
@@ -6122,7 +6192,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareRedshiftManualDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_redshift_manual_data_source"]
             )
         )
@@ -6130,7 +6200,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["OpenSearchDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["open_search_data_source"]
             )
         )
@@ -6138,7 +6208,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateOpenSearchDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_open_search_data_source"]
             )
         )
@@ -6146,7 +6216,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateOpenSearchDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_open_search_data_source"]
             )
         )
@@ -6154,7 +6224,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareOpenSearchDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_open_search_data_source"]
             )
         )
@@ -6162,7 +6232,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["TimestreamDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["timestream_data_source"]
             )
         )
@@ -6170,7 +6240,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateTimestreamDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_timestream_data_source"]
             )
         )
@@ -6178,7 +6248,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateTimestreamDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_timestream_data_source"]
             )
         )
@@ -6186,21 +6256,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareTimestreamDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_timestream_data_source"]
             )
         )
     if "aurora_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["AuroraDataSource"] = capo_quicksight.types.capability_state.serialize_json(
-            value["aurora_data_source"]
+        out["AuroraDataSource"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["aurora_data_source"]
+            )
         )
     if "create_aurora_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAuroraDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_aurora_data_source"]
             )
         )
@@ -6208,7 +6280,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateAuroraDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_aurora_data_source"]
             )
         )
@@ -6216,21 +6288,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareAuroraDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_aurora_data_source"]
             )
         )
     if "my_sql_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["MySqlDataSource"] = capo_quicksight.types.capability_state.serialize_json(
+        out["MySqlDataSource"] = capo_quicksight.types.capability_state._serialize_json(
             value["my_sql_data_source"]
         )
     if "create_my_sql_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateMySqlDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_my_sql_data_source"]
             )
         )
@@ -6238,7 +6310,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateMySqlDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_my_sql_data_source"]
             )
         )
@@ -6246,7 +6318,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareMySqlDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_my_sql_data_source"]
             )
         )
@@ -6254,7 +6326,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["PostgreSqlDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["postgre_sql_data_source"]
             )
         )
@@ -6262,7 +6334,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreatePostgreSqlDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_postgre_sql_data_source"]
             )
         )
@@ -6270,7 +6342,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdatePostgreSqlDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_postgre_sql_data_source"]
             )
         )
@@ -6278,21 +6350,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SharePostgreSqlDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_postgre_sql_data_source"]
             )
         )
     if "oracle_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["OracleDataSource"] = capo_quicksight.types.capability_state.serialize_json(
-            value["oracle_data_source"]
+        out["OracleDataSource"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["oracle_data_source"]
+            )
         )
     if "create_oracle_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateOracleDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_oracle_data_source"]
             )
         )
@@ -6300,7 +6374,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateOracleDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_oracle_data_source"]
             )
         )
@@ -6308,7 +6382,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareOracleDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_oracle_data_source"]
             )
         )
@@ -6316,7 +6390,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SqlServerDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["sql_server_data_source"]
             )
         )
@@ -6324,7 +6398,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateSqlServerDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_sql_server_data_source"]
             )
         )
@@ -6332,7 +6406,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateSqlServerDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_sql_server_data_source"]
             )
         )
@@ -6340,7 +6414,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSqlServerDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_sql_server_data_source"]
             )
         )
@@ -6348,7 +6422,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["MariaDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["maria_db_data_source"]
             )
         )
@@ -6356,7 +6430,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateMariaDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_maria_db_data_source"]
             )
         )
@@ -6364,7 +6438,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateMariaDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_maria_db_data_source"]
             )
         )
@@ -6372,7 +6446,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareMariaDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_maria_db_data_source"]
             )
         )
@@ -6380,7 +6454,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SnowflakeDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["snowflake_data_source"]
             )
         )
@@ -6388,7 +6462,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateSnowflakeDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_snowflake_data_source"]
             )
         )
@@ -6396,7 +6470,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateSnowflakeDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_snowflake_data_source"]
             )
         )
@@ -6404,7 +6478,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSnowflakeDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_snowflake_data_source"]
             )
         )
@@ -6412,7 +6486,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["GoogleBigQueryDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["google_big_query_data_source"]
             )
         )
@@ -6420,7 +6494,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateGoogleBigQueryDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_google_big_query_data_source"]
             )
         )
@@ -6428,7 +6502,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateGoogleBigQueryDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_google_big_query_data_source"]
             )
         )
@@ -6436,7 +6510,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleBigQueryDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_big_query_data_source"]
             )
         )
@@ -6444,7 +6518,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["DatabricksDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["databricks_data_source"]
             )
         )
@@ -6452,7 +6526,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateDatabricksDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_databricks_data_source"]
             )
         )
@@ -6460,7 +6534,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateDatabricksDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_databricks_data_source"]
             )
         )
@@ -6468,7 +6542,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareDatabricksDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_databricks_data_source"]
             )
         )
@@ -6476,7 +6550,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["StarburstDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["starburst_data_source"]
             )
         )
@@ -6484,7 +6558,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateStarburstDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_starburst_data_source"]
             )
         )
@@ -6492,7 +6566,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateStarburstDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_starburst_data_source"]
             )
         )
@@ -6500,21 +6574,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareStarburstDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_starburst_data_source"]
             )
         )
     if "trino_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["TrinoDataSource"] = capo_quicksight.types.capability_state.serialize_json(
+        out["TrinoDataSource"] = capo_quicksight.types.capability_state._serialize_json(
             value["trino_data_source"]
         )
     if "create_trino_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateTrinoDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_trino_data_source"]
             )
         )
@@ -6522,7 +6596,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateTrinoDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_trino_data_source"]
             )
         )
@@ -6530,21 +6604,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareTrinoDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_trino_data_source"]
             )
         )
     if "impala_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["ImpalaDataSource"] = capo_quicksight.types.capability_state.serialize_json(
-            value["impala_data_source"]
+        out["ImpalaDataSource"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["impala_data_source"]
+            )
         )
     if "create_impala_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateImpalaDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_impala_data_source"]
             )
         )
@@ -6552,7 +6628,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateImpalaDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_impala_data_source"]
             )
         )
@@ -6560,7 +6636,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareImpalaDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_impala_data_source"]
             )
         )
@@ -6568,7 +6644,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["TeradataDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["teradata_data_source"]
             )
         )
@@ -6576,7 +6652,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateTeradataDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_teradata_data_source"]
             )
         )
@@ -6584,7 +6660,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateTeradataDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_teradata_data_source"]
             )
         )
@@ -6592,21 +6668,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareTeradataDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_teradata_data_source"]
             )
         )
     if "presto_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["PrestoDataSource"] = capo_quicksight.types.capability_state.serialize_json(
-            value["presto_data_source"]
+        out["PrestoDataSource"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["presto_data_source"]
+            )
         )
     if "create_presto_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreatePrestoDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_presto_data_source"]
             )
         )
@@ -6614,7 +6692,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdatePrestoDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_presto_data_source"]
             )
         )
@@ -6622,21 +6700,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SharePrestoDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_presto_data_source"]
             )
         )
     if "spark_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["SparkDataSource"] = capo_quicksight.types.capability_state.serialize_json(
+        out["SparkDataSource"] = capo_quicksight.types.capability_state._serialize_json(
             value["spark_data_source"]
         )
     if "create_spark_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateSparkDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_spark_data_source"]
             )
         )
@@ -6644,7 +6722,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateSparkDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_spark_data_source"]
             )
         )
@@ -6652,21 +6730,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSparkDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_spark_data_source"]
             )
         )
     if "exasol_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["ExasolDataSource"] = capo_quicksight.types.capability_state.serialize_json(
-            value["exasol_data_source"]
+        out["ExasolDataSource"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["exasol_data_source"]
+            )
         )
     if "create_exasol_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateExasolDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_exasol_data_source"]
             )
         )
@@ -6674,7 +6754,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateExasolDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_exasol_data_source"]
             )
         )
@@ -6682,21 +6762,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareExasolDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_exasol_data_source"]
             )
         )
     if "db2_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["Db2DataSource"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Db2DataSource"] = capo_quicksight.types.capability_state._serialize_json(
             value["db2_data_source"]
         )
     if "create_db2_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateDb2DataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_db2_data_source"]
             )
         )
@@ -6704,7 +6784,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateDb2DataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_db2_data_source"]
             )
         )
@@ -6712,7 +6792,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareDb2DataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_db2_data_source"]
             )
         )
@@ -6720,7 +6800,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SapHanaDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["sap_hana_data_source"]
             )
         )
@@ -6728,7 +6808,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateSapHanaDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_sap_hana_data_source"]
             )
         )
@@ -6736,7 +6816,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateSapHanaDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_sap_hana_data_source"]
             )
         )
@@ -6744,21 +6824,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSapHanaDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_sap_hana_data_source"]
             )
         )
     if "denodo_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["DenodoDataSource"] = capo_quicksight.types.capability_state.serialize_json(
-            value["denodo_data_source"]
+        out["DenodoDataSource"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["denodo_data_source"]
+            )
         )
     if "create_denodo_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateDenodoDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_denodo_data_source"]
             )
         )
@@ -6766,7 +6848,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateDenodoDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_denodo_data_source"]
             )
         )
@@ -6774,21 +6856,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareDenodoDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_denodo_data_source"]
             )
         )
     if "dremio_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["DremioDataSource"] = capo_quicksight.types.capability_state.serialize_json(
-            value["dremio_data_source"]
+        out["DremioDataSource"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["dremio_data_source"]
+            )
         )
     if "create_dremio_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateDremioDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_dremio_data_source"]
             )
         )
@@ -6796,7 +6880,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateDremioDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_dremio_data_source"]
             )
         )
@@ -6804,7 +6888,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareDremioDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_dremio_data_source"]
             )
         )
@@ -6812,7 +6896,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SalesforceDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["salesforce_data_source"]
             )
         )
@@ -6820,7 +6904,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateSalesforceDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_salesforce_data_source"]
             )
         )
@@ -6828,7 +6912,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateSalesforceDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_salesforce_data_source"]
             )
         )
@@ -6836,7 +6920,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSalesforceDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_salesforce_data_source"]
             )
         )
@@ -6844,7 +6928,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["RadiantDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["radiant_data_source"]
             )
         )
@@ -6852,7 +6936,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateRadiantDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_radiant_data_source"]
             )
         )
@@ -6860,7 +6944,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateRadiantDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_radiant_data_source"]
             )
         )
@@ -6868,21 +6952,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareRadiantDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_radiant_data_source"]
             )
         )
     if "pay_pal_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["PayPalDataSource"] = capo_quicksight.types.capability_state.serialize_json(
-            value["pay_pal_data_source"]
+        out["PayPalDataSource"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["pay_pal_data_source"]
+            )
         )
     if "create_pay_pal_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreatePayPalDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_pay_pal_data_source"]
             )
         )
@@ -6890,7 +6976,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdatePayPalDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_pay_pal_data_source"]
             )
         )
@@ -6898,21 +6984,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SharePayPalDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_pay_pal_data_source"]
             )
         )
     if "square_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["SquareDataSource"] = capo_quicksight.types.capability_state.serialize_json(
-            value["square_data_source"]
+        out["SquareDataSource"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["square_data_source"]
+            )
         )
     if "create_square_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateSquareDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_square_data_source"]
             )
         )
@@ -6920,7 +7008,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateSquareDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_square_data_source"]
             )
         )
@@ -6928,21 +7016,23 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareSquareDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_square_data_source"]
             )
         )
     if "git_hub_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["GitHubDataSource"] = capo_quicksight.types.capability_state.serialize_json(
-            value["git_hub_data_source"]
+        out["GitHubDataSource"] = (
+            capo_quicksight.types.capability_state._serialize_json(
+                value["git_hub_data_source"]
+            )
         )
     if "create_git_hub_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateGitHubDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_git_hub_data_source"]
             )
         )
@@ -6950,7 +7040,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateGitHubDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_git_hub_data_source"]
             )
         )
@@ -6958,7 +7048,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGitHubDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_git_hub_data_source"]
             )
         )
@@ -6966,7 +7056,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["TwitterDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["twitter_data_source"]
             )
         )
@@ -6974,7 +7064,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateTwitterDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_twitter_data_source"]
             )
         )
@@ -6982,7 +7072,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateTwitterDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_twitter_data_source"]
             )
         )
@@ -6990,21 +7080,21 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareTwitterDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_twitter_data_source"]
             )
         )
     if "jira_data_source" in value:
         import capo_quicksight.types.capability_state
 
-        out["JiraDataSource"] = capo_quicksight.types.capability_state.serialize_json(
+        out["JiraDataSource"] = capo_quicksight.types.capability_state._serialize_json(
             value["jira_data_source"]
         )
     if "create_jira_data_source" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateJiraDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_jira_data_source"]
             )
         )
@@ -7012,7 +7102,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateJiraDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_jira_data_source"]
             )
         )
@@ -7020,7 +7110,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareJiraDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_jira_data_source"]
             )
         )
@@ -7028,7 +7118,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ServiceNowDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["service_now_data_source"]
             )
         )
@@ -7036,7 +7126,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateServiceNowDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_service_now_data_source"]
             )
         )
@@ -7044,7 +7134,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateServiceNowDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_service_now_data_source"]
             )
         )
@@ -7052,7 +7142,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareServiceNowDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_service_now_data_source"]
             )
         )
@@ -7060,7 +7150,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["AdobeAnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["adobe_analytics_data_source"]
             )
         )
@@ -7068,7 +7158,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateAdobeAnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_adobe_analytics_data_source"]
             )
         )
@@ -7076,7 +7166,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateAdobeAnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_adobe_analytics_data_source"]
             )
         )
@@ -7084,7 +7174,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareAdobeAnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_adobe_analytics_data_source"]
             )
         )
@@ -7092,7 +7182,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["GoogleAnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["google_analytics_data_source"]
             )
         )
@@ -7100,7 +7190,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateGoogleAnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_google_analytics_data_source"]
             )
         )
@@ -7108,7 +7198,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateGoogleAnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_google_analytics_data_source"]
             )
         )
@@ -7116,7 +7206,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleAnalyticsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_analytics_data_source"]
             )
         )
@@ -7124,7 +7214,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["GoogleSheetsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["google_sheets_data_source"]
             )
         )
@@ -7132,7 +7222,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateGoogleSheetsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_google_sheets_data_source"]
             )
         )
@@ -7140,7 +7230,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateGoogleSheetsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_google_sheets_data_source"]
             )
         )
@@ -7148,7 +7238,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareGoogleSheetsDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_google_sheets_data_source"]
             )
         )
@@ -7156,7 +7246,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["DocumentDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["document_db_data_source"]
             )
         )
@@ -7164,7 +7254,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateDocumentDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_document_db_data_source"]
             )
         )
@@ -7172,7 +7262,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateDocumentDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_document_db_data_source"]
             )
         )
@@ -7180,7 +7270,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareDocumentDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_document_db_data_source"]
             )
         )
@@ -7188,7 +7278,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["MongoDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["mongo_db_data_source"]
             )
         )
@@ -7196,7 +7286,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateMongoDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_mongo_db_data_source"]
             )
         )
@@ -7204,7 +7294,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateMongoDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_mongo_db_data_source"]
             )
         )
@@ -7212,7 +7302,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareMongoDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_mongo_db_data_source"]
             )
         )
@@ -7220,7 +7310,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["MongoAtlasDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["mongo_atlas_data_source"]
             )
         )
@@ -7228,7 +7318,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateMongoAtlasDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_mongo_atlas_data_source"]
             )
         )
@@ -7236,7 +7326,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateMongoAtlasDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_mongo_atlas_data_source"]
             )
         )
@@ -7244,7 +7334,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareMongoAtlasDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_mongo_atlas_data_source"]
             )
         )
@@ -7252,7 +7342,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["DynamoDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["dynamo_db_data_source"]
             )
         )
@@ -7260,7 +7350,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["CreateDynamoDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_dynamo_db_data_source"]
             )
         )
@@ -7268,7 +7358,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["UpdateDynamoDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["update_dynamo_db_data_source"]
             )
         )
@@ -7276,7 +7366,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["ShareDynamoDbDataSource"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_dynamo_db_data_source"]
             )
         )
@@ -7284,7 +7374,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["RemoteManagedBrowserAutomation"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["remote_managed_browser_automation"]
             )
         )
@@ -7292,145 +7382,145 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["BrowserAutomation"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["browser_automation"]
             )
         )
     if "engram_builder" in value:
         import capo_quicksight.types.capability_state
 
-        out["EngramBuilder"] = capo_quicksight.types.capability_state.serialize_json(
+        out["EngramBuilder"] = capo_quicksight.types.capability_state._serialize_json(
             value["engram_builder"]
         )
     if "knowledge_memory" in value:
         import capo_quicksight.types.capability_state
 
-        out["KnowledgeMemory"] = capo_quicksight.types.capability_state.serialize_json(
+        out["KnowledgeMemory"] = capo_quicksight.types.capability_state._serialize_json(
             value["knowledge_memory"]
         )
     if "create_and_update_brand_kit" in value:
         import capo_quicksight.types.capability_state
 
         out["CreateAndUpdateBrandKit"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["create_and_update_brand_kit"]
             )
         )
     if "code_execution" in value:
         import capo_quicksight.types.capability_state
 
-        out["CodeExecution"] = capo_quicksight.types.capability_state.serialize_json(
+        out["CodeExecution"] = capo_quicksight.types.capability_state._serialize_json(
             value["code_execution"]
         )
     if "share_flows" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareFlows"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareFlows"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_flows"]
         )
     if "share_flows_with_namespace" in value:
         import capo_quicksight.types.capability_state
 
         out["ShareFlowsWithNamespace"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_flows_with_namespace"]
             )
         )
     if "image_generation" in value:
         import capo_quicksight.types.capability_state
 
-        out["ImageGeneration"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ImageGeneration"] = capo_quicksight.types.capability_state._serialize_json(
             value["image_generation"]
         )
     if "task_management" in value:
         import capo_quicksight.types.capability_state
 
-        out["TaskManagement"] = capo_quicksight.types.capability_state.serialize_json(
+        out["TaskManagement"] = capo_quicksight.types.capability_state._serialize_json(
             value["task_management"]
         )
     if "quick_desktop" in value:
         import capo_quicksight.types.capability_state
 
-        out["QuickDesktop"] = capo_quicksight.types.capability_state.serialize_json(
+        out["QuickDesktop"] = capo_quicksight.types.capability_state._serialize_json(
             value["quick_desktop"]
         )
     if "chat_notifications" in value:
         import capo_quicksight.types.capability_state
 
         out["ChatNotifications"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["chat_notifications"]
             )
         )
     if "skill" in value:
         import capo_quicksight.types.capability_state
 
-        out["Skill"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Skill"] = capo_quicksight.types.capability_state._serialize_json(
             value["skill"]
         )
     if "share_skill" in value:
         import capo_quicksight.types.capability_state
 
-        out["ShareSkill"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ShareSkill"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_skill"]
         )
     if "share_skill_with_namespace" in value:
         import capo_quicksight.types.capability_state
 
         out["ShareSkillWithNamespace"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["share_skill_with_namespace"]
             )
         )
     if "plugin" in value:
         import capo_quicksight.types.capability_state
 
-        out["Plugin"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Plugin"] = capo_quicksight.types.capability_state._serialize_json(
             value["plugin"]
         )
     if "share_plugin" in value:
         import capo_quicksight.types.capability_state
 
-        out["SharePlugin"] = capo_quicksight.types.capability_state.serialize_json(
+        out["SharePlugin"] = capo_quicksight.types.capability_state._serialize_json(
             value["share_plugin"]
         )
     if "use_smart_approvals" in value:
         import capo_quicksight.types.capability_state
 
         out["UseSmartApprovals"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["use_smart_approvals"]
             )
         )
     if "use_voice_mode" in value:
         import capo_quicksight.types.capability_state
 
-        out["UseVoiceMode"] = capo_quicksight.types.capability_state.serialize_json(
+        out["UseVoiceMode"] = capo_quicksight.types.capability_state._serialize_json(
             value["use_voice_mode"]
         )
     if "manage_triggers" in value:
         import capo_quicksight.types.capability_state
 
-        out["ManageTriggers"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ManageTriggers"] = capo_quicksight.types.capability_state._serialize_json(
             value["manage_triggers"]
         )
     if "briefing" in value:
         import capo_quicksight.types.capability_state
 
-        out["Briefing"] = capo_quicksight.types.capability_state.serialize_json(
+        out["Briefing"] = capo_quicksight.types.capability_state._serialize_json(
             value["briefing"]
         )
     if "acp_agents" in value:
         import capo_quicksight.types.capability_state
 
-        out["ACPAgents"] = capo_quicksight.types.capability_state.serialize_json(
+        out["ACPAgents"] = capo_quicksight.types.capability_state._serialize_json(
             value["acp_agents"]
         )
     if "set_skill_default_install" in value:
         import capo_quicksight.types.capability_state
 
         out["SetSkillDefaultInstall"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["set_skill_default_install"]
             )
         )
@@ -7438,7 +7528,7 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SetSkillDefaultInstallForNamespace"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["set_skill_default_install_for_namespace"]
             )
         )
@@ -7446,46 +7536,46 @@ def serialize_json(value: Capabilities) -> dict:
         import capo_quicksight.types.capability_state
 
         out["SetChatAgentDefaultInstall"] = (
-            capo_quicksight.types.capability_state.serialize_json(
+            capo_quicksight.types.capability_state._serialize_json(
                 value["set_chat_agent_default_install"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Capabilities:
+def _deserialize_json(data: dict) -> Capabilities:
     out: Capabilities = {}  # type: ignore[typeddict-item]
     if data.get("ExportToCsv") is not None:
         import capo_quicksight.types.capability_state
 
-        out["export_to_csv"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["export_to_csv"] = capo_quicksight.types.capability_state._deserialize_json(
             data["ExportToCsv"]
         )
     if data.get("ExportToExcel") is not None:
         import capo_quicksight.types.capability_state
 
         out["export_to_excel"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ExportToExcel"]
             )
         )
     if data.get("ExportToPdf") is not None:
         import capo_quicksight.types.capability_state
 
-        out["export_to_pdf"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["export_to_pdf"] = capo_quicksight.types.capability_state._deserialize_json(
             data["ExportToPdf"]
         )
     if data.get("PrintReports") is not None:
         import capo_quicksight.types.capability_state
 
-        out["print_reports"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["print_reports"] = capo_quicksight.types.capability_state._deserialize_json(
             data["PrintReports"]
         )
     if data.get("CreateAndUpdateThemes") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_themes"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateThemes"]
             )
         )
@@ -7493,35 +7583,39 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["add_or_run_anomaly_detection_for_analyses"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AddOrRunAnomalyDetectionForAnalyses"]
             )
         )
     if data.get("ShareAnalyses") is not None:
         import capo_quicksight.types.capability_state
 
-        out["share_analyses"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["ShareAnalyses"]
+        out["share_analyses"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["ShareAnalyses"]
+            )
         )
     if data.get("CreateAndUpdateDatasets") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_datasets"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateDatasets"]
             )
         )
     if data.get("ShareDatasets") is not None:
         import capo_quicksight.types.capability_state
 
-        out["share_datasets"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["ShareDatasets"]
+        out["share_datasets"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["ShareDatasets"]
+            )
         )
     if data.get("SubscribeDashboardEmailReports") is not None:
         import capo_quicksight.types.capability_state
 
         out["subscribe_dashboard_email_reports"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SubscribeDashboardEmailReports"]
             )
         )
@@ -7529,7 +7623,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_dashboard_email_reports"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateDashboardEmailReports"]
             )
         )
@@ -7537,7 +7631,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_dashboards"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareDashboards"]
             )
         )
@@ -7545,7 +7639,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_threshold_alerts"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateThresholdAlerts"]
             )
         )
@@ -7553,7 +7647,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["rename_shared_folders"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["RenameSharedFolders"]
             )
         )
@@ -7561,7 +7655,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_shared_folders"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateSharedFolders"]
             )
         )
@@ -7569,7 +7663,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_data_sources"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateDataSources"]
             )
         )
@@ -7577,7 +7671,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_data_sources"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareDataSources"]
             )
         )
@@ -7585,7 +7679,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["view_account_spice_capacity"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ViewAccountSPICECapacity"]
             )
         )
@@ -7593,7 +7687,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_spice_dataset"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateSPICEDataset"]
             )
         )
@@ -7601,7 +7695,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["export_to_pdf_in_scheduled_reports"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ExportToPdfInScheduledReports"]
             )
         )
@@ -7609,7 +7703,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["export_to_csv_in_scheduled_reports"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ExportToCsvInScheduledReports"]
             )
         )
@@ -7617,7 +7711,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["export_to_excel_in_scheduled_reports"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ExportToExcelInScheduledReports"]
             )
         )
@@ -7625,59 +7719,59 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["include_content_in_scheduled_reports_email"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["IncludeContentInScheduledReportsEmail"]
             )
         )
     if data.get("Dashboard") is not None:
         import capo_quicksight.types.capability_state
 
-        out["dashboard"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["dashboard"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Dashboard"]
         )
     if data.get("Analysis") is not None:
         import capo_quicksight.types.capability_state
 
-        out["analysis"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["analysis"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Analysis"]
         )
     if data.get("Automate") is not None:
         import capo_quicksight.types.capability_state
 
-        out["automate"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["automate"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Automate"]
         )
     if data.get("Flow") is not None:
         import capo_quicksight.types.capability_state
 
-        out["flow"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["flow"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Flow"]
         )
     if data.get("Apps") is not None:
         import capo_quicksight.types.capability_state
 
-        out["apps"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["apps"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Apps"]
         )
     if data.get("CreateAndUpdateApps") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_apps"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateApps"]
             )
         )
     if data.get("ShareApps") is not None:
         import capo_quicksight.types.capability_state
 
-        out["share_apps"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["share_apps"] = capo_quicksight.types.capability_state._deserialize_json(
             data["ShareApps"]
         )
     if data.get("InvokeAppsAIInference") is not None:
         import capo_quicksight.types.capability_state
 
         out["invoke_apps_ai_inference"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["InvokeAppsAIInference"]
             )
         )
@@ -7685,7 +7779,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["access_apps_native_data_store"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AccessAppsNativeDataStore"]
             )
         )
@@ -7693,7 +7787,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["publish_without_approval"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["PublishWithoutApproval"]
             )
         )
@@ -7701,7 +7795,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_bedrock_models"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseBedrockModels"]
             )
         )
@@ -7709,7 +7803,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["perform_flow_ui_task"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["PerformFlowUiTask"]
             )
         )
@@ -7717,7 +7811,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["approve_flow_share_requests"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ApproveFlowShareRequests"]
             )
         )
@@ -7725,21 +7819,23 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_agent_web_search"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseAgentWebSearch"]
             )
         )
     if data.get("KnowledgeBase") is not None:
         import capo_quicksight.types.capability_state
 
-        out["knowledge_base"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["KnowledgeBase"]
+        out["knowledge_base"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["KnowledgeBase"]
+            )
         )
     if data.get("CreateAndUpdateKnowledgeBases") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_knowledge_bases"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateKnowledgeBases"]
             )
         )
@@ -7747,7 +7843,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_knowledge_bases"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareKnowledgeBases"]
             )
         )
@@ -7755,7 +7851,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_point_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SharePointKnowledgeBase"]
             )
         )
@@ -7763,7 +7859,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_share_point_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSharePointKnowledgeBase"]
             )
         )
@@ -7771,7 +7867,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_share_point_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSharePointKnowledgeBase"]
             )
         )
@@ -7779,7 +7875,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_share_point_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSharePointKnowledgeBase"]
             )
         )
@@ -7787,7 +7883,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_drive_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleDriveKnowledgeBase"]
             )
         )
@@ -7795,7 +7891,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_google_drive_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGoogleDriveKnowledgeBase"]
             )
         )
@@ -7803,7 +7899,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_drive_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleDriveKnowledgeBase"]
             )
         )
@@ -7811,7 +7907,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_google_drive_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGoogleDriveKnowledgeBase"]
             )
         )
@@ -7819,7 +7915,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["web_crawler_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["WebCrawlerKnowledgeBase"]
             )
         )
@@ -7827,7 +7923,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_web_crawler_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateWebCrawlerKnowledgeBase"]
             )
         )
@@ -7835,7 +7931,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_web_crawler_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareWebCrawlerKnowledgeBase"]
             )
         )
@@ -7843,7 +7939,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_web_crawler_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseWebCrawlerKnowledgeBase"]
             )
         )
@@ -7851,7 +7947,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["s3_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["S3KnowledgeBase"]
             )
         )
@@ -7859,7 +7955,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_s3_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateS3KnowledgeBase"]
             )
         )
@@ -7867,7 +7963,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_s3_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareS3KnowledgeBase"]
             )
         )
@@ -7875,7 +7971,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_s3_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseS3KnowledgeBase"]
             )
         )
@@ -7883,7 +7979,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["confluence_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ConfluenceKnowledgeBase"]
             )
         )
@@ -7891,7 +7987,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_confluence_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateConfluenceKnowledgeBase"]
             )
         )
@@ -7899,7 +7995,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_confluence_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareConfluenceKnowledgeBase"]
             )
         )
@@ -7907,7 +8003,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_confluence_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseConfluenceKnowledgeBase"]
             )
         )
@@ -7915,7 +8011,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["one_drive_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["OneDriveKnowledgeBase"]
             )
         )
@@ -7923,7 +8019,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_one_drive_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateOneDriveKnowledgeBase"]
             )
         )
@@ -7931,7 +8027,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_one_drive_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareOneDriveKnowledgeBase"]
             )
         )
@@ -7939,7 +8035,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_one_drive_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseOneDriveKnowledgeBase"]
             )
         )
@@ -7947,7 +8043,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["q_business_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["QBusinessKnowledgeBase"]
             )
         )
@@ -7955,7 +8051,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_q_business_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateQBusinessKnowledgeBase"]
             )
         )
@@ -7963,7 +8059,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_q_business_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareQBusinessKnowledgeBase"]
             )
         )
@@ -7971,7 +8067,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_q_business_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseQBusinessKnowledgeBase"]
             )
         )
@@ -7979,7 +8075,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["bedrock_managed_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["BedrockManagedKnowledgeBase"]
             )
         )
@@ -7987,7 +8083,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_bedrock_managed_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateBedrockManagedKnowledgeBase"]
             )
         )
@@ -7995,7 +8091,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_bedrock_managed_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareBedrockManagedKnowledgeBase"]
             )
         )
@@ -8003,7 +8099,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_bedrock_managed_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseBedrockManagedKnowledgeBase"]
             )
         )
@@ -8011,7 +8107,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["box_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["BoxKnowledgeBase"]
             )
         )
@@ -8019,7 +8115,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_box_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateBoxKnowledgeBase"]
             )
         )
@@ -8027,7 +8123,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_box_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareBoxKnowledgeBase"]
             )
         )
@@ -8035,7 +8131,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_box_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseBoxKnowledgeBase"]
             )
         )
@@ -8043,7 +8139,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["idc_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["IDCKnowledgeBase"]
             )
         )
@@ -8051,7 +8147,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_idc_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateIDCKnowledgeBase"]
             )
         )
@@ -8059,7 +8155,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_idc_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareIDCKnowledgeBase"]
             )
         )
@@ -8067,21 +8163,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_idc_knowledge_base"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseIDCKnowledgeBase"]
             )
         )
     if data.get("Action") is not None:
         import capo_quicksight.types.capability_state
 
-        out["action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Action"]
         )
     if data.get("GenericHTTPAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["generic_http_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GenericHTTPAction"]
             )
         )
@@ -8089,7 +8185,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_generic_http_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGenericHTTPAction"]
             )
         )
@@ -8097,7 +8193,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_generic_http_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGenericHTTPAction"]
             )
         )
@@ -8105,21 +8201,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_generic_http_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGenericHTTPAction"]
             )
         )
     if data.get("AsanaAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["asana_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["asana_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["AsanaAction"]
         )
     if data.get("CreateAndUpdateAsanaAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_asana_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateAsanaAction"]
             )
         )
@@ -8127,7 +8223,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_asana_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAsanaAction"]
             )
         )
@@ -8135,21 +8231,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_asana_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseAsanaAction"]
             )
         )
     if data.get("SlackAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["slack_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["slack_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["SlackAction"]
         )
     if data.get("CreateAndUpdateSlackAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_slack_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSlackAction"]
             )
         )
@@ -8157,7 +8253,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_slack_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSlackAction"]
             )
         )
@@ -8165,7 +8261,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_slack_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSlackAction"]
             )
         )
@@ -8173,7 +8269,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["service_now_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ServiceNowAction"]
             )
         )
@@ -8181,7 +8277,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_service_now_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateServiceNowAction"]
             )
         )
@@ -8189,7 +8285,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_service_now_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareServiceNowAction"]
             )
         )
@@ -8197,7 +8293,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_service_now_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseServiceNowAction"]
             )
         )
@@ -8205,7 +8301,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["salesforce_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SalesforceAction"]
             )
         )
@@ -8213,7 +8309,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_salesforce_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSalesforceAction"]
             )
         )
@@ -8221,7 +8317,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_salesforce_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSalesforceAction"]
             )
         )
@@ -8229,7 +8325,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_salesforce_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSalesforceAction"]
             )
         )
@@ -8237,7 +8333,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["ms_exchange_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["MSExchangeAction"]
             )
         )
@@ -8245,7 +8341,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_ms_exchange_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateMSExchangeAction"]
             )
         )
@@ -8253,7 +8349,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_ms_exchange_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareMSExchangeAction"]
             )
         )
@@ -8261,7 +8357,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_ms_exchange_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseMSExchangeAction"]
             )
         )
@@ -8269,7 +8365,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["pager_duty_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["PagerDutyAction"]
             )
         )
@@ -8277,7 +8373,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_pager_duty_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdatePagerDutyAction"]
             )
         )
@@ -8285,7 +8381,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_pager_duty_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SharePagerDutyAction"]
             )
         )
@@ -8293,21 +8389,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_pager_duty_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UsePagerDutyAction"]
             )
         )
     if data.get("JiraAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["jira_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["jira_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["JiraAction"]
         )
     if data.get("CreateAndUpdateJiraAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_jira_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateJiraAction"]
             )
         )
@@ -8315,7 +8411,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_jira_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareJiraAction"]
             )
         )
@@ -8323,7 +8419,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_jira_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseJiraAction"]
             )
         )
@@ -8331,7 +8427,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["confluence_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ConfluenceAction"]
             )
         )
@@ -8339,7 +8435,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_confluence_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateConfluenceAction"]
             )
         )
@@ -8347,7 +8443,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_confluence_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareConfluenceAction"]
             )
         )
@@ -8355,7 +8451,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_confluence_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseConfluenceAction"]
             )
         )
@@ -8363,7 +8459,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["one_drive_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["OneDriveAction"]
             )
         )
@@ -8371,7 +8467,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_one_drive_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateOneDriveAction"]
             )
         )
@@ -8379,7 +8475,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_one_drive_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareOneDriveAction"]
             )
         )
@@ -8387,7 +8483,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_one_drive_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseOneDriveAction"]
             )
         )
@@ -8395,7 +8491,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_point_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SharePointAction"]
             )
         )
@@ -8403,7 +8499,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_share_point_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSharePointAction"]
             )
         )
@@ -8411,7 +8507,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_share_point_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSharePointAction"]
             )
         )
@@ -8419,7 +8515,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_share_point_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSharePointAction"]
             )
         )
@@ -8427,7 +8523,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["ms_teams_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["MSTeamsAction"]
             )
         )
@@ -8435,7 +8531,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_ms_teams_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateMSTeamsAction"]
             )
         )
@@ -8443,7 +8539,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_ms_teams_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareMSTeamsAction"]
             )
         )
@@ -8451,7 +8547,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_ms_teams_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseMSTeamsAction"]
             )
         )
@@ -8459,7 +8555,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_calendar_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleCalendarAction"]
             )
         )
@@ -8467,7 +8563,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_google_calendar_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGoogleCalendarAction"]
             )
         )
@@ -8475,7 +8571,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_calendar_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleCalendarAction"]
             )
         )
@@ -8483,21 +8579,23 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_google_calendar_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGoogleCalendarAction"]
             )
         )
     if data.get("ZendeskAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["zendesk_action"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["ZendeskAction"]
+        out["zendesk_action"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["ZendeskAction"]
+            )
         )
     if data.get("CreateAndUpdateZendeskAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_zendesk_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateZendeskAction"]
             )
         )
@@ -8505,7 +8603,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_zendesk_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareZendeskAction"]
             )
         )
@@ -8513,7 +8611,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_zendesk_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseZendeskAction"]
             )
         )
@@ -8521,7 +8619,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["smartsheet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SmartsheetAction"]
             )
         )
@@ -8529,7 +8627,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_smartsheet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSmartsheetAction"]
             )
         )
@@ -8537,7 +8635,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_smartsheet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSmartsheetAction"]
             )
         )
@@ -8545,7 +8643,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_smartsheet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSmartsheetAction"]
             )
         )
@@ -8553,7 +8651,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["sap_business_partner_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SAPBusinessPartnerAction"]
             )
         )
@@ -8561,7 +8659,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_sap_business_partner_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSAPBusinessPartnerAction"]
             )
         )
@@ -8569,7 +8667,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_sap_business_partner_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSAPBusinessPartnerAction"]
             )
         )
@@ -8577,7 +8675,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_sap_business_partner_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSAPBusinessPartnerAction"]
             )
         )
@@ -8585,7 +8683,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["sap_product_master_data_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SAPProductMasterDataAction"]
             )
         )
@@ -8593,7 +8691,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_sap_product_master_data_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSAPProductMasterDataAction"]
             )
         )
@@ -8601,7 +8699,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_sap_product_master_data_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSAPProductMasterDataAction"]
             )
         )
@@ -8609,7 +8707,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_sap_product_master_data_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSAPProductMasterDataAction"]
             )
         )
@@ -8617,7 +8715,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["sap_physical_inventory_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SAPPhysicalInventoryAction"]
             )
         )
@@ -8625,7 +8723,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_sap_physical_inventory_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSAPPhysicalInventoryAction"]
             )
         )
@@ -8633,7 +8731,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_sap_physical_inventory_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSAPPhysicalInventoryAction"]
             )
         )
@@ -8641,7 +8739,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_sap_physical_inventory_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSAPPhysicalInventoryAction"]
             )
         )
@@ -8649,7 +8747,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["sap_bill_of_material_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SAPBillOfMaterialAction"]
             )
         )
@@ -8657,7 +8755,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_sap_bill_of_material_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSAPBillOfMaterialAction"]
             )
         )
@@ -8665,7 +8763,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_sap_bill_of_material_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSAPBillOfMaterialAction"]
             )
         )
@@ -8673,7 +8771,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_sap_bill_of_material_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSAPBillOfMaterialAction"]
             )
         )
@@ -8681,7 +8779,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["sap_material_stock_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SAPMaterialStockAction"]
             )
         )
@@ -8689,7 +8787,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_sap_material_stock_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSAPMaterialStockAction"]
             )
         )
@@ -8697,7 +8795,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_sap_material_stock_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSAPMaterialStockAction"]
             )
         )
@@ -8705,7 +8803,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_sap_material_stock_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSAPMaterialStockAction"]
             )
         )
@@ -8713,7 +8811,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["fact_set_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["FactSetAction"]
             )
         )
@@ -8721,7 +8819,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_fact_set_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateFactSetAction"]
             )
         )
@@ -8729,7 +8827,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_fact_set_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareFactSetAction"]
             )
         )
@@ -8737,7 +8835,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_fact_set_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseFactSetAction"]
             )
         )
@@ -8745,7 +8843,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["amazon_s_three_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AmazonSThreeAction"]
             )
         )
@@ -8753,7 +8851,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_amazon_s_three_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateAmazonSThreeAction"]
             )
         )
@@ -8761,7 +8859,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_amazon_s_three_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAmazonSThreeAction"]
             )
         )
@@ -8769,7 +8867,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_amazon_s_three_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseAmazonSThreeAction"]
             )
         )
@@ -8777,7 +8875,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["textract_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["TextractAction"]
             )
         )
@@ -8785,7 +8883,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_textract_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateTextractAction"]
             )
         )
@@ -8793,7 +8891,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_textract_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareTextractAction"]
             )
         )
@@ -8801,7 +8899,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_textract_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseTextractAction"]
             )
         )
@@ -8809,7 +8907,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["comprehend_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ComprehendAction"]
             )
         )
@@ -8817,7 +8915,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_comprehend_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateComprehendAction"]
             )
         )
@@ -8825,7 +8923,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_comprehend_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareComprehendAction"]
             )
         )
@@ -8833,7 +8931,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_comprehend_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseComprehendAction"]
             )
         )
@@ -8841,7 +8939,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["comprehend_medical_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ComprehendMedicalAction"]
             )
         )
@@ -8849,7 +8947,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_comprehend_medical_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateComprehendMedicalAction"]
             )
         )
@@ -8857,7 +8955,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_comprehend_medical_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareComprehendMedicalAction"]
             )
         )
@@ -8865,7 +8963,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_comprehend_medical_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseComprehendMedicalAction"]
             )
         )
@@ -8873,7 +8971,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["amazon_bedrock_ars_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AmazonBedrockARSAction"]
             )
         )
@@ -8881,7 +8979,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_amazon_bedrock_ars_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateAmazonBedrockARSAction"]
             )
         )
@@ -8889,7 +8987,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_amazon_bedrock_ars_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAmazonBedrockARSAction"]
             )
         )
@@ -8897,7 +8995,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_amazon_bedrock_ars_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseAmazonBedrockARSAction"]
             )
         )
@@ -8905,7 +9003,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["amazon_bedrock_fs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AmazonBedrockFSAction"]
             )
         )
@@ -8913,7 +9011,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_amazon_bedrock_fs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateAmazonBedrockFSAction"]
             )
         )
@@ -8921,7 +9019,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_amazon_bedrock_fs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAmazonBedrockFSAction"]
             )
         )
@@ -8929,7 +9027,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_amazon_bedrock_fs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseAmazonBedrockFSAction"]
             )
         )
@@ -8937,7 +9035,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["amazon_bedrock_krs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AmazonBedrockKRSAction"]
             )
         )
@@ -8945,7 +9043,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_amazon_bedrock_krs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateAmazonBedrockKRSAction"]
             )
         )
@@ -8953,7 +9051,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_amazon_bedrock_krs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAmazonBedrockKRSAction"]
             )
         )
@@ -8961,21 +9059,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_amazon_bedrock_krs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseAmazonBedrockKRSAction"]
             )
         )
     if data.get("MCPAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["mcp_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["mcp_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["MCPAction"]
         )
     if data.get("CreateAndUpdateMCPAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_mcp_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateMCPAction"]
             )
         )
@@ -8983,21 +9081,23 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_mcp_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareMCPAction"]
             )
         )
     if data.get("UseMCPAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["use_mcp_action"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["UseMCPAction"]
+        out["use_mcp_action"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["UseMCPAction"]
+            )
         )
     if data.get("LocalMCPAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["local_mcp_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["LocalMCPAction"]
             )
         )
@@ -9005,7 +9105,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_local_mcp_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateLocalMCPAction"]
             )
         )
@@ -9013,7 +9113,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_local_mcp_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseLocalMCPAction"]
             )
         )
@@ -9021,7 +9121,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["open_api_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["OpenAPIAction"]
             )
         )
@@ -9029,7 +9129,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_open_api_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateOpenAPIAction"]
             )
         )
@@ -9037,7 +9137,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_open_api_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareOpenAPIAction"]
             )
         )
@@ -9045,7 +9145,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_open_api_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseOpenAPIAction"]
             )
         )
@@ -9053,7 +9153,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["sand_pgmi_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SandPGMIAction"]
             )
         )
@@ -9061,7 +9161,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_sand_pgmi_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSandPGMIAction"]
             )
         )
@@ -9069,7 +9169,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_sand_pgmi_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSandPGMIAction"]
             )
         )
@@ -9077,7 +9177,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_sand_pgmi_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSandPGMIAction"]
             )
         )
@@ -9085,7 +9185,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["sand_p_global_energy_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SandPGlobalEnergyAction"]
             )
         )
@@ -9093,7 +9193,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_sand_p_global_energy_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSandPGlobalEnergyAction"]
             )
         )
@@ -9101,7 +9201,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_sand_p_global_energy_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSandPGlobalEnergyAction"]
             )
         )
@@ -9109,7 +9209,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_sand_p_global_energy_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSandPGlobalEnergyAction"]
             )
         )
@@ -9117,7 +9217,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["bamboo_hr_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["BambooHRAction"]
             )
         )
@@ -9125,7 +9225,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_bamboo_hr_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateBambooHRAction"]
             )
         )
@@ -9133,7 +9233,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_bamboo_hr_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareBambooHRAction"]
             )
         )
@@ -9141,7 +9241,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_bamboo_hr_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseBambooHRAction"]
             )
         )
@@ -9149,7 +9249,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["box_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["BoxAgentAction"]
             )
         )
@@ -9157,7 +9257,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_box_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateBoxAgentAction"]
             )
         )
@@ -9165,7 +9265,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_box_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareBoxAgentAction"]
             )
         )
@@ -9173,7 +9273,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_box_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseBoxAgentAction"]
             )
         )
@@ -9181,7 +9281,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["canva_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CanvaAgentAction"]
             )
         )
@@ -9189,7 +9289,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_canva_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateCanvaAgentAction"]
             )
         )
@@ -9197,7 +9297,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_canva_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareCanvaAgentAction"]
             )
         )
@@ -9205,21 +9305,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_canva_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseCanvaAgentAction"]
             )
         )
     if data.get("GithubAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["github_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["github_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["GithubAction"]
         )
     if data.get("CreateAndUpdateGithubAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_github_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGithubAction"]
             )
         )
@@ -9227,7 +9327,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_github_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGithubAction"]
             )
         )
@@ -9235,21 +9335,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_github_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGithubAction"]
             )
         )
     if data.get("NotionAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["notion_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["notion_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["NotionAction"]
         )
     if data.get("CreateAndUpdateNotionAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_notion_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateNotionAction"]
             )
         )
@@ -9257,7 +9357,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_notion_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareNotionAction"]
             )
         )
@@ -9265,21 +9365,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_notion_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseNotionAction"]
             )
         )
     if data.get("LinearAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["linear_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["linear_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["LinearAction"]
         )
     if data.get("CreateAndUpdateLinearAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_linear_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateLinearAction"]
             )
         )
@@ -9287,7 +9387,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_linear_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareLinearAction"]
             )
         )
@@ -9295,7 +9395,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_linear_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseLinearAction"]
             )
         )
@@ -9303,7 +9403,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["hugging_face_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["HuggingFaceAction"]
             )
         )
@@ -9311,7 +9411,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_hugging_face_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateHuggingFaceAction"]
             )
         )
@@ -9319,7 +9419,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_hugging_face_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareHuggingFaceAction"]
             )
         )
@@ -9327,21 +9427,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_hugging_face_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseHuggingFaceAction"]
             )
         )
     if data.get("MondayAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["monday_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["monday_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["MondayAction"]
         )
     if data.get("CreateAndUpdateMondayAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_monday_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateMondayAction"]
             )
         )
@@ -9349,7 +9449,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_monday_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareMondayAction"]
             )
         )
@@ -9357,21 +9457,23 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_monday_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseMondayAction"]
             )
         )
     if data.get("HubspotAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["hubspot_action"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["HubspotAction"]
+        out["hubspot_action"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["HubspotAction"]
+            )
         )
     if data.get("CreateAndUpdateHubspotAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_hubspot_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateHubspotAction"]
             )
         )
@@ -9379,7 +9481,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_hubspot_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareHubspotAction"]
             )
         )
@@ -9387,7 +9489,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_hubspot_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseHubspotAction"]
             )
         )
@@ -9395,7 +9497,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["intercom_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["IntercomAction"]
             )
         )
@@ -9403,7 +9505,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_intercom_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateIntercomAction"]
             )
         )
@@ -9411,7 +9513,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_intercom_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareIntercomAction"]
             )
         )
@@ -9419,7 +9521,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_intercom_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseIntercomAction"]
             )
         )
@@ -9427,7 +9529,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["new_relic_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["NewRelicAction"]
             )
         )
@@ -9435,7 +9537,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_new_relic_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateNewRelicAction"]
             )
         )
@@ -9443,7 +9545,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_new_relic_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareNewRelicAction"]
             )
         )
@@ -9451,7 +9553,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_new_relic_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseNewRelicAction"]
             )
         )
@@ -9459,7 +9561,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["pager_duty_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["PagerDutyAgentAction"]
             )
         )
@@ -9467,7 +9569,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_pager_duty_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdatePagerDutyAgentAction"]
             )
         )
@@ -9475,7 +9577,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_pager_duty_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SharePagerDutyAgentAction"]
             )
         )
@@ -9483,7 +9585,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_pager_duty_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UsePagerDutyAgentAction"]
             )
         )
@@ -9491,7 +9593,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["visier_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["VisierAgentAction"]
             )
         )
@@ -9499,7 +9601,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_visier_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateVisierAgentAction"]
             )
         )
@@ -9507,7 +9609,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_visier_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareVisierAgentAction"]
             )
         )
@@ -9515,21 +9617,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_visier_agent_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseVisierAgentAction"]
             )
         )
     if data.get("ZoomAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["zoom_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["zoom_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["ZoomAction"]
         )
     if data.get("CreateAndUpdateZoomAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_zoom_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateZoomAction"]
             )
         )
@@ -9537,7 +9639,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_zoom_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareZoomAction"]
             )
         )
@@ -9545,7 +9647,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_zoom_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseZoomAction"]
             )
         )
@@ -9553,7 +9655,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["snow_flake_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SnowFlakeAction"]
             )
         )
@@ -9561,7 +9663,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_snow_flake_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateSnowFlakeAction"]
             )
         )
@@ -9569,7 +9671,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_snow_flake_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSnowFlakeAction"]
             )
         )
@@ -9577,21 +9679,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_snow_flake_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSnowFlakeAction"]
             )
         )
     if data.get("ZapierAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["zapier_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["zapier_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["ZapierAction"]
         )
     if data.get("CreateAndUpdateZapierAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_zapier_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateZapierAction"]
             )
         )
@@ -9599,7 +9701,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_zapier_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareZapierAction"]
             )
         )
@@ -9607,7 +9709,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_zapier_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseZapierAction"]
             )
         )
@@ -9615,7 +9717,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["airtable_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AirtableAction"]
             )
         )
@@ -9623,7 +9725,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_airtable_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateAirtableAction"]
             )
         )
@@ -9631,7 +9733,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_airtable_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAirtableAction"]
             )
         )
@@ -9639,21 +9741,23 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_airtable_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseAirtableAction"]
             )
         )
     if data.get("DropboxAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["dropbox_action"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["DropboxAction"]
+        out["dropbox_action"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["DropboxAction"]
+            )
         )
     if data.get("CreateAndUpdateDropboxAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_dropbox_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateDropboxAction"]
             )
         )
@@ -9661,7 +9765,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_dropbox_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareDropboxAction"]
             )
         )
@@ -9669,21 +9773,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_dropbox_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseDropboxAction"]
             )
         )
     if data.get("GmailAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["gmail_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["gmail_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["GmailAction"]
         )
     if data.get("CreateAndUpdateGmailAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_gmail_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGmailAction"]
             )
         )
@@ -9691,7 +9795,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_gmail_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGmailAction"]
             )
         )
@@ -9699,7 +9803,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_gmail_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGmailAction"]
             )
         )
@@ -9707,7 +9811,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_analytics_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleAnalyticsAction"]
             )
         )
@@ -9715,7 +9819,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_google_analytics_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGoogleAnalyticsAction"]
             )
         )
@@ -9723,7 +9827,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_analytics_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleAnalyticsAction"]
             )
         )
@@ -9731,7 +9835,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_google_analytics_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGoogleAnalyticsAction"]
             )
         )
@@ -9739,7 +9843,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_docs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleDocsAction"]
             )
         )
@@ -9747,7 +9851,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_google_docs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGoogleDocsAction"]
             )
         )
@@ -9755,7 +9859,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_docs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleDocsAction"]
             )
         )
@@ -9763,7 +9867,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_google_docs_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGoogleDocsAction"]
             )
         )
@@ -9771,7 +9875,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_drive_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleDriveAction"]
             )
         )
@@ -9779,7 +9883,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_google_drive_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGoogleDriveAction"]
             )
         )
@@ -9787,7 +9891,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_drive_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleDriveAction"]
             )
         )
@@ -9795,7 +9899,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_google_drive_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGoogleDriveAction"]
             )
         )
@@ -9803,7 +9907,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_meet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleMeetAction"]
             )
         )
@@ -9811,7 +9915,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_google_meet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGoogleMeetAction"]
             )
         )
@@ -9819,7 +9923,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_meet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleMeetAction"]
             )
         )
@@ -9827,7 +9931,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_google_meet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGoogleMeetAction"]
             )
         )
@@ -9835,7 +9939,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_sheets_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleSheetsAction"]
             )
         )
@@ -9843,7 +9947,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_google_sheets_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGoogleSheetsAction"]
             )
         )
@@ -9851,7 +9955,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_sheets_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleSheetsAction"]
             )
         )
@@ -9859,7 +9963,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_google_sheets_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGoogleSheetsAction"]
             )
         )
@@ -9867,7 +9971,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_slides_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleSlidesAction"]
             )
         )
@@ -9875,7 +9979,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_google_slides_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGoogleSlidesAction"]
             )
         )
@@ -9883,7 +9987,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_slides_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleSlidesAction"]
             )
         )
@@ -9891,7 +9995,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_google_slides_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGoogleSlidesAction"]
             )
         )
@@ -9899,7 +10003,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["quick_books_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["QuickBooksAction"]
             )
         )
@@ -9907,7 +10011,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_quick_books_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateQuickBooksAction"]
             )
         )
@@ -9915,7 +10019,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_quick_books_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareQuickBooksAction"]
             )
         )
@@ -9923,21 +10027,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_quick_books_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseQuickBooksAction"]
             )
         )
     if data.get("FigmaAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["figma_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["figma_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["FigmaAction"]
         )
     if data.get("CreateAndUpdateFigmaAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_figma_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateFigmaAction"]
             )
         )
@@ -9945,7 +10049,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_figma_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareFigmaAction"]
             )
         )
@@ -9953,7 +10057,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_figma_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseFigmaAction"]
             )
         )
@@ -9961,7 +10065,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["whats_app_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["WhatsAppAction"]
             )
         )
@@ -9969,7 +10073,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_whats_app_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateWhatsAppAction"]
             )
         )
@@ -9977,7 +10081,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_whats_app_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareWhatsAppAction"]
             )
         )
@@ -9985,7 +10089,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_whats_app_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseWhatsAppAction"]
             )
         )
@@ -9993,7 +10097,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_chat_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleChatAction"]
             )
         )
@@ -10001,7 +10105,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_google_chat_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGoogleChatAction"]
             )
         )
@@ -10009,7 +10113,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_chat_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleChatAction"]
             )
         )
@@ -10017,7 +10121,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_google_chat_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGoogleChatAction"]
             )
         )
@@ -10025,7 +10129,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["one_note_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["OneNoteAction"]
             )
         )
@@ -10033,7 +10137,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_one_note_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateOneNoteAction"]
             )
         )
@@ -10041,7 +10145,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_one_note_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareOneNoteAction"]
             )
         )
@@ -10049,21 +10153,23 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_one_note_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseOneNoteAction"]
             )
         )
     if data.get("ShopifyAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["shopify_action"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["ShopifyAction"]
+        out["shopify_action"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["ShopifyAction"]
+            )
         )
     if data.get("CreateAndUpdateShopifyAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_shopify_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateShopifyAction"]
             )
         )
@@ -10071,7 +10177,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_shopify_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareShopifyAction"]
             )
         )
@@ -10079,21 +10185,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_shopify_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseShopifyAction"]
             )
         )
     if data.get("AdobeAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["adobe_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["adobe_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["AdobeAction"]
         )
     if data.get("CreateAndUpdateAdobeAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_adobe_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateAdobeAction"]
             )
         )
@@ -10101,7 +10207,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_adobe_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAdobeAction"]
             )
         )
@@ -10109,7 +10215,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_adobe_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseAdobeAction"]
             )
         )
@@ -10117,7 +10223,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["cisco_webex_vidcast_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CiscoWebexVidcastAction"]
             )
         )
@@ -10125,7 +10231,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_cisco_webex_vidcast_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateCiscoWebexVidcastAction"]
             )
         )
@@ -10133,7 +10239,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_cisco_webex_vidcast_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareCiscoWebexVidcastAction"]
             )
         )
@@ -10141,7 +10247,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_cisco_webex_vidcast_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseCiscoWebexVidcastAction"]
             )
         )
@@ -10149,7 +10255,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["cisco_webex_meetings_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CiscoWebexMeetingsAction"]
             )
         )
@@ -10157,7 +10263,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_cisco_webex_meetings_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateCiscoWebexMeetingsAction"]
             )
         )
@@ -10165,7 +10271,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_cisco_webex_meetings_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareCiscoWebexMeetingsAction"]
             )
         )
@@ -10173,7 +10279,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_cisco_webex_meetings_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseCiscoWebexMeetingsAction"]
             )
         )
@@ -10181,7 +10287,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["dun_and_bradstreet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["DunAndBradstreetAction"]
             )
         )
@@ -10189,7 +10295,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_dun_and_bradstreet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateDunAndBradstreetAction"]
             )
         )
@@ -10197,7 +10303,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_dun_and_bradstreet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareDunAndBradstreetAction"]
             )
         )
@@ -10205,7 +10311,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_dun_and_bradstreet_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseDunAndBradstreetAction"]
             )
         )
@@ -10213,7 +10319,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["hg_insights_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["HGInsightsAction"]
             )
         )
@@ -10221,7 +10327,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_hg_insights_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateHGInsightsAction"]
             )
         )
@@ -10229,7 +10335,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_hg_insights_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareHGInsightsAction"]
             )
         )
@@ -10237,7 +10343,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_hg_insights_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseHGInsightsAction"]
             )
         )
@@ -10245,7 +10351,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["zoom_info_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ZoomInfoAction"]
             )
         )
@@ -10253,7 +10359,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_zoom_info_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateZoomInfoAction"]
             )
         )
@@ -10261,7 +10367,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_zoom_info_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareZoomInfoAction"]
             )
         )
@@ -10269,21 +10375,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_zoom_info_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseZoomInfoAction"]
             )
         )
     if data.get("MoodysAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["moodys_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["moodys_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["MoodysAction"]
         )
     if data.get("CreateAndUpdateMoodysAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_moodys_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateMoodysAction"]
             )
         )
@@ -10291,7 +10397,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_moodys_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareMoodysAction"]
             )
         )
@@ -10299,21 +10405,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_moodys_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseMoodysAction"]
             )
         )
     if data.get("BeeAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["bee_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["bee_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["BeeAction"]
         )
     if data.get("CreateAndUpdateBeeAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_bee_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateBeeAction"]
             )
         )
@@ -10321,27 +10427,29 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_bee_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareBeeAction"]
             )
         )
     if data.get("UseBeeAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["use_bee_action"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["UseBeeAction"]
+        out["use_bee_action"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["UseBeeAction"]
+            )
         )
     if data.get("GongAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["gong_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["gong_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["GongAction"]
         )
     if data.get("CreateAndUpdateGongAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_gong_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateGongAction"]
             )
         )
@@ -10349,7 +10457,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_gong_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGongAction"]
             )
         )
@@ -10357,7 +10465,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_gong_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseGongAction"]
             )
         )
@@ -10365,7 +10473,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["amplitude_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AmplitudeAction"]
             )
         )
@@ -10373,7 +10481,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_amplitude_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateAmplitudeAction"]
             )
         )
@@ -10381,7 +10489,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_amplitude_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAmplitudeAction"]
             )
         )
@@ -10389,7 +10497,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_amplitude_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseAmplitudeAction"]
             )
         )
@@ -10397,7 +10505,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["amazon_selling_partner_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AmazonSellingPartnerAction"]
             )
         )
@@ -10405,7 +10513,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_amazon_selling_partner_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateAmazonSellingPartnerAction"]
             )
         )
@@ -10413,7 +10521,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_amazon_selling_partner_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAmazonSellingPartnerAction"]
             )
         )
@@ -10421,7 +10529,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_amazon_selling_partner_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseAmazonSellingPartnerAction"]
             )
         )
@@ -10429,7 +10537,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["docusign_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["DocusignAction"]
             )
         )
@@ -10437,7 +10545,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_docusign_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateDocusignAction"]
             )
         )
@@ -10445,7 +10553,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_docusign_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareDocusignAction"]
             )
         )
@@ -10453,21 +10561,23 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_docusign_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseDocusignAction"]
             )
         )
     if data.get("EpiqAIAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["epiq_ai_action"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["EpiqAIAction"]
+        out["epiq_ai_action"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["EpiqAIAction"]
+            )
         )
     if data.get("CreateAndUpdateEpiqAIAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_epiq_ai_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateEpiqAIAction"]
             )
         )
@@ -10475,7 +10585,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_epiq_ai_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareEpiqAIAction"]
             )
         )
@@ -10483,7 +10593,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_epiq_ai_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseEpiqAIAction"]
             )
         )
@@ -10491,7 +10601,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["informatica_catalog_discovery_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["InformaticaCatalogDiscoveryAction"]
             )
         )
@@ -10499,7 +10609,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_informatica_catalog_discovery_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateInformaticaCatalogDiscoveryAction"]
             )
         )
@@ -10507,7 +10617,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_informatica_catalog_discovery_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareInformaticaCatalogDiscoveryAction"]
             )
         )
@@ -10515,7 +10625,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_informatica_catalog_discovery_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseInformaticaCatalogDiscoveryAction"]
             )
         )
@@ -10523,7 +10633,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["informatica_data_explorer_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["InformaticaDataExplorerAction"]
             )
         )
@@ -10531,7 +10641,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_informatica_data_explorer_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateInformaticaDataExplorerAction"]
             )
         )
@@ -10539,7 +10649,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_informatica_data_explorer_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareInformaticaDataExplorerAction"]
             )
         )
@@ -10547,7 +10657,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_informatica_data_explorer_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseInformaticaDataExplorerAction"]
             )
         )
@@ -10555,7 +10665,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["net_documents_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["NetDocumentsAction"]
             )
         )
@@ -10563,7 +10673,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_net_documents_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateNetDocumentsAction"]
             )
         )
@@ -10571,7 +10681,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_net_documents_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareNetDocumentsAction"]
             )
         )
@@ -10579,21 +10689,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_net_documents_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseNetDocumentsAction"]
             )
         )
     if data.get("VeriskAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["verisk_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["verisk_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["VeriskAction"]
         )
     if data.get("CreateAndUpdateVeriskAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_verisk_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateVeriskAction"]
             )
         )
@@ -10601,7 +10711,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_verisk_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareVeriskAction"]
             )
         )
@@ -10609,7 +10719,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_verisk_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseVeriskAction"]
             )
         )
@@ -10617,7 +10727,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["harvey_legal_ai_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["HarveyLegalAIAction"]
             )
         )
@@ -10625,7 +10735,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_harvey_legal_ai_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateHarveyLegalAIAction"]
             )
         )
@@ -10633,7 +10743,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_harvey_legal_ai_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareHarveyLegalAIAction"]
             )
         )
@@ -10641,7 +10751,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_harvey_legal_ai_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseHarveyLegalAIAction"]
             )
         )
@@ -10649,7 +10759,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["aws_events_central_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AWSEventsCentralAction"]
             )
         )
@@ -10657,7 +10767,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_aws_events_central_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateAWSEventsCentralAction"]
             )
         )
@@ -10665,7 +10775,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_aws_events_central_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAWSEventsCentralAction"]
             )
         )
@@ -10673,21 +10783,23 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_aws_events_central_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseAWSEventsCentralAction"]
             )
         )
     if data.get("TableauAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["tableau_action"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["TableauAction"]
+        out["tableau_action"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["TableauAction"]
+            )
         )
     if data.get("CreateAndUpdateTableauAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_tableau_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateTableauAction"]
             )
         )
@@ -10695,7 +10807,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_tableau_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareTableauAction"]
             )
         )
@@ -10703,21 +10815,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_tableau_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseTableauAction"]
             )
         )
     if data.get("ClioAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["clio_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["clio_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["ClioAction"]
         )
     if data.get("CreateAndUpdateClioAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_clio_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateClioAction"]
             )
         )
@@ -10725,7 +10837,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_clio_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareClioAction"]
             )
         )
@@ -10733,21 +10845,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_clio_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseClioAction"]
             )
         )
     if data.get("LegoraAction") is not None:
         import capo_quicksight.types.capability_state
 
-        out["legora_action"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["legora_action"] = capo_quicksight.types.capability_state._deserialize_json(
             data["LegoraAction"]
         )
     if data.get("CreateAndUpdateLegoraAction") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_legora_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateLegoraAction"]
             )
         )
@@ -10755,7 +10867,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_legora_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareLegoraAction"]
             )
         )
@@ -10763,7 +10875,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_legora_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseLegoraAction"]
             )
         )
@@ -10771,7 +10883,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["meta_ads_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["MetaAdsAction"]
             )
         )
@@ -10779,7 +10891,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_meta_ads_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateMetaAdsAction"]
             )
         )
@@ -10787,7 +10899,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_meta_ads_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareMetaAdsAction"]
             )
         )
@@ -10795,21 +10907,21 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_meta_ads_action"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseMetaAdsAction"]
             )
         )
     if data.get("Topic") is not None:
         import capo_quicksight.types.capability_state
 
-        out["topic"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["topic"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Topic"]
         )
     if data.get("EditVisualWithQ") is not None:
         import capo_quicksight.types.capability_state
 
         out["edit_visual_with_q"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["EditVisualWithQ"]
             )
         )
@@ -10817,7 +10929,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["build_calculated_field_with_q"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["BuildCalculatedFieldWithQ"]
             )
         )
@@ -10825,39 +10937,39 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_dashboard_executive_summary_with_q"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateDashboardExecutiveSummaryWithQ"]
             )
         )
     if data.get("Space") is not None:
         import capo_quicksight.types.capability_state
 
-        out["space"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["space"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Space"]
         )
     if data.get("CreateSpaces") is not None:
         import capo_quicksight.types.capability_state
 
-        out["create_spaces"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["create_spaces"] = capo_quicksight.types.capability_state._deserialize_json(
             data["CreateSpaces"]
         )
     if data.get("ShareSpaces") is not None:
         import capo_quicksight.types.capability_state
 
-        out["share_spaces"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["share_spaces"] = capo_quicksight.types.capability_state._deserialize_json(
             data["ShareSpaces"]
         )
     if data.get("ChatAgent") is not None:
         import capo_quicksight.types.capability_state
 
-        out["chat_agent"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["chat_agent"] = capo_quicksight.types.capability_state._deserialize_json(
             data["ChatAgent"]
         )
     if data.get("CreateChatAgents") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_chat_agents"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateChatAgents"]
             )
         )
@@ -10865,35 +10977,35 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_chat_agents"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareChatAgents"]
             )
         )
     if data.get("Research") is not None:
         import capo_quicksight.types.capability_state
 
-        out["research"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["research"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Research"]
         )
     if data.get("SelfUpgradeUserRole") is not None:
         import capo_quicksight.types.capability_state
 
         out["self_upgrade_user_role"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SelfUpgradeUserRole"]
             )
         )
     if data.get("Extension") is not None:
         import capo_quicksight.types.capability_state
 
-        out["extension"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["extension"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Extension"]
         )
     if data.get("UseBrowserExtension") is not None:
         import capo_quicksight.types.capability_state
 
         out["use_browser_extension"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseBrowserExtension"]
             )
         )
@@ -10901,7 +11013,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_word_add_in_extension"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseWordAddInExtension"]
             )
         )
@@ -10909,7 +11021,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_outlook_add_in_extension"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseOutlookAddInExtension"]
             )
         )
@@ -10917,7 +11029,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_excel_add_in_extension"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseExcelAddInExtension"]
             )
         )
@@ -10925,7 +11037,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["use_powerpoint_add_in_extension"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UsePowerpointAddInExtension"]
             )
         )
@@ -10933,7 +11045,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["manage_shared_folders"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ManageSharedFolders"]
             )
         )
@@ -10941,33 +11053,33 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["generate_analyses"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GenerateAnalyses"]
             )
         )
     if data.get("Story") is not None:
         import capo_quicksight.types.capability_state
 
-        out["story"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["story"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Story"]
         )
     if data.get("Scenario") is not None:
         import capo_quicksight.types.capability_state
 
-        out["scenario"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["scenario"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Scenario"]
         )
     if data.get("Trigger") is not None:
         import capo_quicksight.types.capability_state
 
-        out["trigger"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["trigger"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Trigger"]
         )
     if data.get("ScheduleTrigger") is not None:
         import capo_quicksight.types.capability_state
 
         out["schedule_trigger"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ScheduleTrigger"]
             )
         )
@@ -10975,7 +11087,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["inbound_email_trigger"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["InboundEmailTrigger"]
             )
         )
@@ -10983,7 +11095,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["quick_event_trigger"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["QuickEventTrigger"]
             )
         )
@@ -10991,7 +11103,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["file_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["FileDataSource"]
             )
         )
@@ -10999,7 +11111,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_file_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateFileDataSource"]
             )
         )
@@ -11007,7 +11119,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_file_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateFileDataSource"]
             )
         )
@@ -11015,21 +11127,23 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_file_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareFileDataSource"]
             )
         )
     if data.get("S3DataSource") is not None:
         import capo_quicksight.types.capability_state
 
-        out["s3_data_source"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["S3DataSource"]
+        out["s3_data_source"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["S3DataSource"]
+            )
         )
     if data.get("CreateS3DataSource") is not None:
         import capo_quicksight.types.capability_state
 
         out["create_s3_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateS3DataSource"]
             )
         )
@@ -11037,7 +11151,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_s3_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateS3DataSource"]
             )
         )
@@ -11045,7 +11159,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_s3_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareS3DataSource"]
             )
         )
@@ -11053,7 +11167,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["s3_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["S3AnalyticsDataSource"]
             )
         )
@@ -11061,7 +11175,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_s3_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateS3AnalyticsDataSource"]
             )
         )
@@ -11069,7 +11183,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_s3_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateS3AnalyticsDataSource"]
             )
         )
@@ -11077,7 +11191,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_s3_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareS3AnalyticsDataSource"]
             )
         )
@@ -11085,7 +11199,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["s3_tables_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["S3TablesDataSource"]
             )
         )
@@ -11093,7 +11207,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_s3_tables_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateS3TablesDataSource"]
             )
         )
@@ -11101,7 +11215,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_s3_tables_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateS3TablesDataSource"]
             )
         )
@@ -11109,7 +11223,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_s3_tables_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareS3TablesDataSource"]
             )
         )
@@ -11117,7 +11231,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["athena_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AthenaDataSource"]
             )
         )
@@ -11125,7 +11239,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_athena_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAthenaDataSource"]
             )
         )
@@ -11133,7 +11247,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_athena_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateAthenaDataSource"]
             )
         )
@@ -11141,7 +11255,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_athena_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAthenaDataSource"]
             )
         )
@@ -11149,7 +11263,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["rds_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["RdsDataSource"]
             )
         )
@@ -11157,7 +11271,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_rds_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateRdsDataSource"]
             )
         )
@@ -11165,7 +11279,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_rds_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateRdsDataSource"]
             )
         )
@@ -11173,7 +11287,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_rds_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareRdsDataSource"]
             )
         )
@@ -11181,7 +11295,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["redshift_auto_discovered_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["RedshiftAutoDiscoveredDataSource"]
             )
         )
@@ -11189,7 +11303,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_redshift_auto_discovered_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateRedshiftAutoDiscoveredDataSource"]
             )
         )
@@ -11197,7 +11311,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_redshift_auto_discovered_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateRedshiftAutoDiscoveredDataSource"]
             )
         )
@@ -11205,7 +11319,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_redshift_auto_discovered_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareRedshiftAutoDiscoveredDataSource"]
             )
         )
@@ -11213,7 +11327,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["redshift_manual_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["RedshiftManualDataSource"]
             )
         )
@@ -11221,7 +11335,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_redshift_manual_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateRedshiftManualDataSource"]
             )
         )
@@ -11229,7 +11343,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_redshift_manual_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateRedshiftManualDataSource"]
             )
         )
@@ -11237,7 +11351,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_redshift_manual_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareRedshiftManualDataSource"]
             )
         )
@@ -11245,7 +11359,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["open_search_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["OpenSearchDataSource"]
             )
         )
@@ -11253,7 +11367,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_open_search_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateOpenSearchDataSource"]
             )
         )
@@ -11261,7 +11375,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_open_search_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateOpenSearchDataSource"]
             )
         )
@@ -11269,7 +11383,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_open_search_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareOpenSearchDataSource"]
             )
         )
@@ -11277,7 +11391,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["timestream_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["TimestreamDataSource"]
             )
         )
@@ -11285,7 +11399,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_timestream_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateTimestreamDataSource"]
             )
         )
@@ -11293,7 +11407,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_timestream_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateTimestreamDataSource"]
             )
         )
@@ -11301,7 +11415,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_timestream_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareTimestreamDataSource"]
             )
         )
@@ -11309,7 +11423,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["aurora_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AuroraDataSource"]
             )
         )
@@ -11317,7 +11431,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_aurora_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAuroraDataSource"]
             )
         )
@@ -11325,7 +11439,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_aurora_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateAuroraDataSource"]
             )
         )
@@ -11333,7 +11447,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_aurora_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAuroraDataSource"]
             )
         )
@@ -11341,7 +11455,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["my_sql_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["MySqlDataSource"]
             )
         )
@@ -11349,7 +11463,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_my_sql_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateMySqlDataSource"]
             )
         )
@@ -11357,7 +11471,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_my_sql_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateMySqlDataSource"]
             )
         )
@@ -11365,7 +11479,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_my_sql_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareMySqlDataSource"]
             )
         )
@@ -11373,7 +11487,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["postgre_sql_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["PostgreSqlDataSource"]
             )
         )
@@ -11381,7 +11495,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_postgre_sql_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreatePostgreSqlDataSource"]
             )
         )
@@ -11389,7 +11503,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_postgre_sql_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdatePostgreSqlDataSource"]
             )
         )
@@ -11397,7 +11511,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_postgre_sql_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SharePostgreSqlDataSource"]
             )
         )
@@ -11405,7 +11519,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["oracle_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["OracleDataSource"]
             )
         )
@@ -11413,7 +11527,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_oracle_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateOracleDataSource"]
             )
         )
@@ -11421,7 +11535,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_oracle_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateOracleDataSource"]
             )
         )
@@ -11429,7 +11543,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_oracle_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareOracleDataSource"]
             )
         )
@@ -11437,7 +11551,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["sql_server_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SqlServerDataSource"]
             )
         )
@@ -11445,7 +11559,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_sql_server_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateSqlServerDataSource"]
             )
         )
@@ -11453,7 +11567,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_sql_server_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateSqlServerDataSource"]
             )
         )
@@ -11461,7 +11575,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_sql_server_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSqlServerDataSource"]
             )
         )
@@ -11469,7 +11583,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["maria_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["MariaDbDataSource"]
             )
         )
@@ -11477,7 +11591,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_maria_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateMariaDbDataSource"]
             )
         )
@@ -11485,7 +11599,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_maria_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateMariaDbDataSource"]
             )
         )
@@ -11493,7 +11607,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_maria_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareMariaDbDataSource"]
             )
         )
@@ -11501,7 +11615,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["snowflake_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SnowflakeDataSource"]
             )
         )
@@ -11509,7 +11623,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_snowflake_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateSnowflakeDataSource"]
             )
         )
@@ -11517,7 +11631,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_snowflake_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateSnowflakeDataSource"]
             )
         )
@@ -11525,7 +11639,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_snowflake_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSnowflakeDataSource"]
             )
         )
@@ -11533,7 +11647,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_big_query_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleBigQueryDataSource"]
             )
         )
@@ -11541,7 +11655,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_google_big_query_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateGoogleBigQueryDataSource"]
             )
         )
@@ -11549,7 +11663,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_google_big_query_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateGoogleBigQueryDataSource"]
             )
         )
@@ -11557,7 +11671,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_big_query_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleBigQueryDataSource"]
             )
         )
@@ -11565,7 +11679,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["databricks_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["DatabricksDataSource"]
             )
         )
@@ -11573,7 +11687,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_databricks_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateDatabricksDataSource"]
             )
         )
@@ -11581,7 +11695,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_databricks_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateDatabricksDataSource"]
             )
         )
@@ -11589,7 +11703,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_databricks_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareDatabricksDataSource"]
             )
         )
@@ -11597,7 +11711,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["starburst_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["StarburstDataSource"]
             )
         )
@@ -11605,7 +11719,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_starburst_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateStarburstDataSource"]
             )
         )
@@ -11613,7 +11727,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_starburst_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateStarburstDataSource"]
             )
         )
@@ -11621,7 +11735,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_starburst_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareStarburstDataSource"]
             )
         )
@@ -11629,7 +11743,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["trino_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["TrinoDataSource"]
             )
         )
@@ -11637,7 +11751,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_trino_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateTrinoDataSource"]
             )
         )
@@ -11645,7 +11759,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_trino_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateTrinoDataSource"]
             )
         )
@@ -11653,7 +11767,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_trino_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareTrinoDataSource"]
             )
         )
@@ -11661,7 +11775,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["impala_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ImpalaDataSource"]
             )
         )
@@ -11669,7 +11783,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_impala_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateImpalaDataSource"]
             )
         )
@@ -11677,7 +11791,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_impala_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateImpalaDataSource"]
             )
         )
@@ -11685,7 +11799,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_impala_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareImpalaDataSource"]
             )
         )
@@ -11693,7 +11807,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["teradata_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["TeradataDataSource"]
             )
         )
@@ -11701,7 +11815,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_teradata_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateTeradataDataSource"]
             )
         )
@@ -11709,7 +11823,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_teradata_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateTeradataDataSource"]
             )
         )
@@ -11717,7 +11831,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_teradata_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareTeradataDataSource"]
             )
         )
@@ -11725,7 +11839,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["presto_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["PrestoDataSource"]
             )
         )
@@ -11733,7 +11847,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_presto_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreatePrestoDataSource"]
             )
         )
@@ -11741,7 +11855,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_presto_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdatePrestoDataSource"]
             )
         )
@@ -11749,7 +11863,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_presto_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SharePrestoDataSource"]
             )
         )
@@ -11757,7 +11871,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["spark_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SparkDataSource"]
             )
         )
@@ -11765,7 +11879,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_spark_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateSparkDataSource"]
             )
         )
@@ -11773,7 +11887,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_spark_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateSparkDataSource"]
             )
         )
@@ -11781,7 +11895,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_spark_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSparkDataSource"]
             )
         )
@@ -11789,7 +11903,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["exasol_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ExasolDataSource"]
             )
         )
@@ -11797,7 +11911,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_exasol_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateExasolDataSource"]
             )
         )
@@ -11805,7 +11919,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_exasol_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateExasolDataSource"]
             )
         )
@@ -11813,7 +11927,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_exasol_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareExasolDataSource"]
             )
         )
@@ -11821,7 +11935,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["db2_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["Db2DataSource"]
             )
         )
@@ -11829,7 +11943,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_db2_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateDb2DataSource"]
             )
         )
@@ -11837,7 +11951,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_db2_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateDb2DataSource"]
             )
         )
@@ -11845,7 +11959,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_db2_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareDb2DataSource"]
             )
         )
@@ -11853,7 +11967,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["sap_hana_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SapHanaDataSource"]
             )
         )
@@ -11861,7 +11975,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_sap_hana_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateSapHanaDataSource"]
             )
         )
@@ -11869,7 +11983,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_sap_hana_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateSapHanaDataSource"]
             )
         )
@@ -11877,7 +11991,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_sap_hana_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSapHanaDataSource"]
             )
         )
@@ -11885,7 +11999,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["denodo_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["DenodoDataSource"]
             )
         )
@@ -11893,7 +12007,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_denodo_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateDenodoDataSource"]
             )
         )
@@ -11901,7 +12015,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_denodo_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateDenodoDataSource"]
             )
         )
@@ -11909,7 +12023,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_denodo_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareDenodoDataSource"]
             )
         )
@@ -11917,7 +12031,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["dremio_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["DremioDataSource"]
             )
         )
@@ -11925,7 +12039,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_dremio_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateDremioDataSource"]
             )
         )
@@ -11933,7 +12047,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_dremio_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateDremioDataSource"]
             )
         )
@@ -11941,7 +12055,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_dremio_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareDremioDataSource"]
             )
         )
@@ -11949,7 +12063,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["salesforce_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SalesforceDataSource"]
             )
         )
@@ -11957,7 +12071,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_salesforce_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateSalesforceDataSource"]
             )
         )
@@ -11965,7 +12079,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_salesforce_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateSalesforceDataSource"]
             )
         )
@@ -11973,7 +12087,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_salesforce_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSalesforceDataSource"]
             )
         )
@@ -11981,7 +12095,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["radiant_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["RadiantDataSource"]
             )
         )
@@ -11989,7 +12103,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_radiant_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateRadiantDataSource"]
             )
         )
@@ -11997,7 +12111,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_radiant_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateRadiantDataSource"]
             )
         )
@@ -12005,7 +12119,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_radiant_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareRadiantDataSource"]
             )
         )
@@ -12013,7 +12127,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["pay_pal_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["PayPalDataSource"]
             )
         )
@@ -12021,7 +12135,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_pay_pal_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreatePayPalDataSource"]
             )
         )
@@ -12029,7 +12143,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_pay_pal_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdatePayPalDataSource"]
             )
         )
@@ -12037,7 +12151,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_pay_pal_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SharePayPalDataSource"]
             )
         )
@@ -12045,7 +12159,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["square_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SquareDataSource"]
             )
         )
@@ -12053,7 +12167,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_square_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateSquareDataSource"]
             )
         )
@@ -12061,7 +12175,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_square_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateSquareDataSource"]
             )
         )
@@ -12069,7 +12183,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_square_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSquareDataSource"]
             )
         )
@@ -12077,7 +12191,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["git_hub_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GitHubDataSource"]
             )
         )
@@ -12085,7 +12199,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_git_hub_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateGitHubDataSource"]
             )
         )
@@ -12093,7 +12207,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_git_hub_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateGitHubDataSource"]
             )
         )
@@ -12101,7 +12215,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_git_hub_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGitHubDataSource"]
             )
         )
@@ -12109,7 +12223,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["twitter_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["TwitterDataSource"]
             )
         )
@@ -12117,7 +12231,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_twitter_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateTwitterDataSource"]
             )
         )
@@ -12125,7 +12239,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_twitter_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateTwitterDataSource"]
             )
         )
@@ -12133,7 +12247,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_twitter_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareTwitterDataSource"]
             )
         )
@@ -12141,7 +12255,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["jira_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["JiraDataSource"]
             )
         )
@@ -12149,7 +12263,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_jira_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateJiraDataSource"]
             )
         )
@@ -12157,7 +12271,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_jira_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateJiraDataSource"]
             )
         )
@@ -12165,7 +12279,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_jira_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareJiraDataSource"]
             )
         )
@@ -12173,7 +12287,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["service_now_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ServiceNowDataSource"]
             )
         )
@@ -12181,7 +12295,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_service_now_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateServiceNowDataSource"]
             )
         )
@@ -12189,7 +12303,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_service_now_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateServiceNowDataSource"]
             )
         )
@@ -12197,7 +12311,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_service_now_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareServiceNowDataSource"]
             )
         )
@@ -12205,7 +12319,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["adobe_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["AdobeAnalyticsDataSource"]
             )
         )
@@ -12213,7 +12327,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_adobe_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAdobeAnalyticsDataSource"]
             )
         )
@@ -12221,7 +12335,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_adobe_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateAdobeAnalyticsDataSource"]
             )
         )
@@ -12229,7 +12343,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_adobe_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareAdobeAnalyticsDataSource"]
             )
         )
@@ -12237,7 +12351,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleAnalyticsDataSource"]
             )
         )
@@ -12245,7 +12359,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_google_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateGoogleAnalyticsDataSource"]
             )
         )
@@ -12253,7 +12367,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_google_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateGoogleAnalyticsDataSource"]
             )
         )
@@ -12261,7 +12375,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_analytics_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleAnalyticsDataSource"]
             )
         )
@@ -12269,7 +12383,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["google_sheets_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["GoogleSheetsDataSource"]
             )
         )
@@ -12277,7 +12391,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_google_sheets_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateGoogleSheetsDataSource"]
             )
         )
@@ -12285,7 +12399,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_google_sheets_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateGoogleSheetsDataSource"]
             )
         )
@@ -12293,7 +12407,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_google_sheets_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareGoogleSheetsDataSource"]
             )
         )
@@ -12301,7 +12415,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["document_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["DocumentDbDataSource"]
             )
         )
@@ -12309,7 +12423,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_document_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateDocumentDbDataSource"]
             )
         )
@@ -12317,7 +12431,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_document_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateDocumentDbDataSource"]
             )
         )
@@ -12325,7 +12439,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_document_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareDocumentDbDataSource"]
             )
         )
@@ -12333,7 +12447,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["mongo_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["MongoDbDataSource"]
             )
         )
@@ -12341,7 +12455,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_mongo_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateMongoDbDataSource"]
             )
         )
@@ -12349,7 +12463,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_mongo_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateMongoDbDataSource"]
             )
         )
@@ -12357,7 +12471,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_mongo_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareMongoDbDataSource"]
             )
         )
@@ -12365,7 +12479,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["mongo_atlas_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["MongoAtlasDataSource"]
             )
         )
@@ -12373,7 +12487,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_mongo_atlas_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateMongoAtlasDataSource"]
             )
         )
@@ -12381,7 +12495,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_mongo_atlas_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateMongoAtlasDataSource"]
             )
         )
@@ -12389,7 +12503,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_mongo_atlas_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareMongoAtlasDataSource"]
             )
         )
@@ -12397,7 +12511,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["dynamo_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["DynamoDbDataSource"]
             )
         )
@@ -12405,7 +12519,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_dynamo_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateDynamoDbDataSource"]
             )
         )
@@ -12413,7 +12527,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["update_dynamo_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UpdateDynamoDbDataSource"]
             )
         )
@@ -12421,7 +12535,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["share_dynamo_db_data_source"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareDynamoDbDataSource"]
             )
         )
@@ -12429,7 +12543,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["remote_managed_browser_automation"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["RemoteManagedBrowserAutomation"]
             )
         )
@@ -12437,21 +12551,23 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["browser_automation"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["BrowserAutomation"]
             )
         )
     if data.get("EngramBuilder") is not None:
         import capo_quicksight.types.capability_state
 
-        out["engram_builder"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["EngramBuilder"]
+        out["engram_builder"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["EngramBuilder"]
+            )
         )
     if data.get("KnowledgeMemory") is not None:
         import capo_quicksight.types.capability_state
 
         out["knowledge_memory"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["KnowledgeMemory"]
             )
         )
@@ -12459,27 +12575,29 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["create_and_update_brand_kit"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["CreateAndUpdateBrandKit"]
             )
         )
     if data.get("CodeExecution") is not None:
         import capo_quicksight.types.capability_state
 
-        out["code_execution"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["CodeExecution"]
+        out["code_execution"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["CodeExecution"]
+            )
         )
     if data.get("ShareFlows") is not None:
         import capo_quicksight.types.capability_state
 
-        out["share_flows"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["share_flows"] = capo_quicksight.types.capability_state._deserialize_json(
             data["ShareFlows"]
         )
     if data.get("ShareFlowsWithNamespace") is not None:
         import capo_quicksight.types.capability_state
 
         out["share_flows_with_namespace"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareFlowsWithNamespace"]
             )
         )
@@ -12487,7 +12605,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["image_generation"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ImageGeneration"]
             )
         )
@@ -12495,95 +12613,97 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["task_management"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["TaskManagement"]
             )
         )
     if data.get("QuickDesktop") is not None:
         import capo_quicksight.types.capability_state
 
-        out["quick_desktop"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["quick_desktop"] = capo_quicksight.types.capability_state._deserialize_json(
             data["QuickDesktop"]
         )
     if data.get("ChatNotifications") is not None:
         import capo_quicksight.types.capability_state
 
         out["chat_notifications"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ChatNotifications"]
             )
         )
     if data.get("Skill") is not None:
         import capo_quicksight.types.capability_state
 
-        out["skill"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["skill"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Skill"]
         )
     if data.get("ShareSkill") is not None:
         import capo_quicksight.types.capability_state
 
-        out["share_skill"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["share_skill"] = capo_quicksight.types.capability_state._deserialize_json(
             data["ShareSkill"]
         )
     if data.get("ShareSkillWithNamespace") is not None:
         import capo_quicksight.types.capability_state
 
         out["share_skill_with_namespace"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ShareSkillWithNamespace"]
             )
         )
     if data.get("Plugin") is not None:
         import capo_quicksight.types.capability_state
 
-        out["plugin"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["plugin"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Plugin"]
         )
     if data.get("SharePlugin") is not None:
         import capo_quicksight.types.capability_state
 
-        out["share_plugin"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["share_plugin"] = capo_quicksight.types.capability_state._deserialize_json(
             data["SharePlugin"]
         )
     if data.get("UseSmartApprovals") is not None:
         import capo_quicksight.types.capability_state
 
         out["use_smart_approvals"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["UseSmartApprovals"]
             )
         )
     if data.get("UseVoiceMode") is not None:
         import capo_quicksight.types.capability_state
 
-        out["use_voice_mode"] = capo_quicksight.types.capability_state.deserialize_json(
-            data["UseVoiceMode"]
+        out["use_voice_mode"] = (
+            capo_quicksight.types.capability_state._deserialize_json(
+                data["UseVoiceMode"]
+            )
         )
     if data.get("ManageTriggers") is not None:
         import capo_quicksight.types.capability_state
 
         out["manage_triggers"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["ManageTriggers"]
             )
         )
     if data.get("Briefing") is not None:
         import capo_quicksight.types.capability_state
 
-        out["briefing"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["briefing"] = capo_quicksight.types.capability_state._deserialize_json(
             data["Briefing"]
         )
     if data.get("ACPAgents") is not None:
         import capo_quicksight.types.capability_state
 
-        out["acp_agents"] = capo_quicksight.types.capability_state.deserialize_json(
+        out["acp_agents"] = capo_quicksight.types.capability_state._deserialize_json(
             data["ACPAgents"]
         )
     if data.get("SetSkillDefaultInstall") is not None:
         import capo_quicksight.types.capability_state
 
         out["set_skill_default_install"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SetSkillDefaultInstall"]
             )
         )
@@ -12591,7 +12711,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["set_skill_default_install_for_namespace"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SetSkillDefaultInstallForNamespace"]
             )
         )
@@ -12599,7 +12719,7 @@ def deserialize_json(data: dict) -> Capabilities:
         import capo_quicksight.types.capability_state
 
         out["set_chat_agent_default_install"] = (
-            capo_quicksight.types.capability_state.deserialize_json(
+            capo_quicksight.types.capability_state._deserialize_json(
                 data["SetChatAgentDefaultInstall"]
             )
         )

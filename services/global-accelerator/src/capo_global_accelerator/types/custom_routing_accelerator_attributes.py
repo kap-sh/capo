@@ -25,7 +25,7 @@ class CustomRoutingAcceleratorAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CustomRoutingAcceleratorAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> CustomRoutingAcceleratorAttributes:
     out: CustomRoutingAcceleratorAttributes = {}  # type: ignore[typeddict-item]
     if data.get("FlowLogsEnabled") is not None:
         out["flow_logs_enabled"] = data["FlowLogsEnabled"]

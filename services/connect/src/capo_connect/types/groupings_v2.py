@@ -9,5 +9,5 @@ GroupingsV2: TypeAlias = list["capo_connect.types.grouping_v2.GroupingV2"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupingsV2) -> list:
+def _serialize_json(value: GroupingsV2) -> list:
     return list(value)

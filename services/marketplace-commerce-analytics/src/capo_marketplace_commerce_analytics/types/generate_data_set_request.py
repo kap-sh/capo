@@ -36,19 +36,19 @@ class GenerateDataSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerateDataSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: GenerateDataSetRequest) -> dict:
     out: dict = {}
     import capo_marketplace_commerce_analytics.types.data_set_type
 
     out["dataSetType"] = (
-        capo_marketplace_commerce_analytics.types.data_set_type.serialize_aws_json_1_1(
+        capo_marketplace_commerce_analytics.types.data_set_type._serialize_aws_json_1_1(
             value["data_set_type"]
         )
     )
     import capo_marketplace_commerce_analytics.types.data_set_publication_date
 
     out["dataSetPublicationDate"] = (
-        capo_marketplace_commerce_analytics.types.data_set_publication_date.serialize_aws_json_1_1(
+        capo_marketplace_commerce_analytics.types.data_set_publication_date._serialize_aws_json_1_1(
             value["data_set_publication_date"]
         )
     )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: GenerateDataSetRequest) -> dict:
         import capo_marketplace_commerce_analytics.types.customer_defined_values
 
         out["customerDefinedValues"] = (
-            capo_marketplace_commerce_analytics.types.customer_defined_values.serialize_aws_json_1_1(
+            capo_marketplace_commerce_analytics.types.customer_defined_values._serialize_aws_json_1_1(
                 value["customer_defined_values"]
             )
         )

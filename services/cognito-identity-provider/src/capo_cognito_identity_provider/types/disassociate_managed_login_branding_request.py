@@ -22,7 +22,7 @@ class DisassociateManagedLoginBrandingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateManagedLoginBrandingRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateManagedLoginBrandingRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["ManagedLoginBrandingId"] = value["managed_login_branding_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: DisassociateManagedLoginBrandingRequest) -> di
     return out
 
 
-def redact_sensitive(value: DisassociateManagedLoginBrandingRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DisassociateManagedLoginBrandingRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

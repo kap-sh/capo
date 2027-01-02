@@ -20,7 +20,7 @@ class MergePullRequestByFastForwardInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MergePullRequestByFastForwardInput) -> dict:
+def _serialize_aws_json_1_1(value: MergePullRequestByFastForwardInput) -> dict:
     out: dict = {}
     out["pullRequestId"] = value["pull_request_id"]
     out["repositoryName"] = value["repository_name"]

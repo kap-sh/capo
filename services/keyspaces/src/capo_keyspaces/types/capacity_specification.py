@@ -23,7 +23,7 @@ class CapacitySpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapacitySpecification) -> dict:
+def _serialize_aws_json_1_0(value: CapacitySpecification) -> dict:
     out: dict = {}
     out["throughputMode"] = value["throughput_mode"]
     if "read_capacity_units" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: CapacitySpecification) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CapacitySpecification) -> dict:
+def _serialize_cbor(value: CapacitySpecification) -> dict:
     out: dict = {}
     out["throughputMode"] = value["throughput_mode"]
     if "read_capacity_units" in value:

@@ -37,7 +37,7 @@ class SupportedInstanceType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SupportedInstanceType:
+def _deserialize_aws_json_1_1(data: dict) -> SupportedInstanceType:
     out: SupportedInstanceType = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

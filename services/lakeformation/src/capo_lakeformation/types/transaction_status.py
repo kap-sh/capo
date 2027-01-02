@@ -11,5 +11,5 @@ TransactionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TransactionStatus:
+def _deserialize_json(data: str) -> TransactionStatus:
     return cast(TransactionStatus, data)

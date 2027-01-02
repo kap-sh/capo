@@ -21,13 +21,13 @@ class ListConfigurationHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListConfigurationHistoryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListConfigurationHistoryResponse:
     out: ListConfigurationHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventList") is not None:
         import capo_application_insights.types.configuration_event_list
 
         out["event_list"] = (
-            capo_application_insights.types.configuration_event_list.deserialize_aws_json_1_1(
+            capo_application_insights.types.configuration_event_list._deserialize_aws_json_1_1(
                 data["EventList"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListConfigurationHistoryResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListConfigurationHistoryResponse:
+def _deserialize_cbor(data: dict) -> ListConfigurationHistoryResponse:
     out: ListConfigurationHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventList") is not None:
         import capo_application_insights.types.configuration_event_list
 
         out["event_list"] = (
-            capo_application_insights.types.configuration_event_list.deserialize_cbor(
+            capo_application_insights.types.configuration_event_list._deserialize_cbor(
                 data["EventList"]
             )
         )

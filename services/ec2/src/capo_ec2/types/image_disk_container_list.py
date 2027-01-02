@@ -11,7 +11,7 @@ ImageDiskContainerList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ImageDiskContainerList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,14 +19,14 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.image_disk_container
 
-        capo_ec2.types.image_disk_container.serialize_ec2_query(
+        capo_ec2.types.image_disk_container._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def redact_sensitive(value: ImageDiskContainerList) -> list[Any]:
+def _redact_sensitive(value: ImageDiskContainerList) -> list[Any]:
     import capo_ec2.types.image_disk_container
 
     return [
-        capo_ec2.types.image_disk_container.redact_sensitive(item) for item in value
+        capo_ec2.types.image_disk_container._redact_sensitive(item) for item in value
     ]

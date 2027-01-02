@@ -9,12 +9,12 @@ ImageVersionList: TypeAlias = list["capo_imagebuilder.types.image_version.ImageV
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ImageVersionList:
+def _deserialize_json(data: list) -> ImageVersionList:
     import capo_imagebuilder.types.image_version
 
     out: ImageVersionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_imagebuilder.types.image_version.deserialize_json(item))
+        out.append(capo_imagebuilder.types.image_version._deserialize_json(item))
     return out

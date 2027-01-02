@@ -26,7 +26,7 @@ class GetIntegrationResourcePropertyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetIntegrationResourcePropertyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetIntegrationResourcePropertyResponse:
     out: GetIntegrationResourcePropertyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetIntegrationResourcePropertyRespon
         import capo_glue.types.source_processing_properties
 
         out["source_processing_properties"] = (
-            capo_glue.types.source_processing_properties.deserialize_aws_json_1_1(
+            capo_glue.types.source_processing_properties._deserialize_aws_json_1_1(
                 data["SourceProcessingProperties"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetIntegrationResourcePropertyRespon
         import capo_glue.types.target_processing_properties
 
         out["target_processing_properties"] = (
-            capo_glue.types.target_processing_properties.deserialize_aws_json_1_1(
+            capo_glue.types.target_processing_properties._deserialize_aws_json_1_1(
                 data["TargetProcessingProperties"]
             )
         )

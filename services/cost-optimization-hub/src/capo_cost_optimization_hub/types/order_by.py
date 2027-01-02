@@ -16,14 +16,14 @@ class OrderBy(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OrderBy) -> dict:
+def _serialize_aws_json_1_0(value: OrderBy) -> dict:
     out: dict = {}
     if "dimension" in value:
         out["dimension"] = value["dimension"]
     if "order" in value:
         import capo_cost_optimization_hub.types.order
 
-        out["order"] = capo_cost_optimization_hub.types.order.serialize_aws_json_1_0(
+        out["order"] = capo_cost_optimization_hub.types.order._serialize_aws_json_1_0(
             value["order"]
         )
     return out

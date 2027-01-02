@@ -24,7 +24,7 @@ class UpdateProvisionedProductPropertiesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateProvisionedProductPropertiesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateProvisionedProductPropertiesOutput:
     out: UpdateProvisionedProductPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductId") is not None:
         out["provisioned_product_id"] = data["ProvisionedProductId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateProvisionedProductPropertiesOu
         import capo_service_catalog.types.provisioned_product_properties
 
         out["provisioned_product_properties"] = (
-            capo_service_catalog.types.provisioned_product_properties.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioned_product_properties._deserialize_aws_json_1_1(
                 data["ProvisionedProductProperties"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateProvisionedProductPropertiesOu
         import capo_service_catalog.types.record_status
 
         out["status"] = (
-            capo_service_catalog.types.record_status.deserialize_aws_json_1_1(
+            capo_service_catalog.types.record_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateProvisionedProductPropertiesOu
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateProvisionedProductPropertiesOutput:
+def _deserialize_cbor(data: dict) -> UpdateProvisionedProductPropertiesOutput:
     out: UpdateProvisionedProductPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductId") is not None:
         out["provisioned_product_id"] = data["ProvisionedProductId"]
@@ -58,7 +58,7 @@ def deserialize_cbor(data: dict) -> UpdateProvisionedProductPropertiesOutput:
         import capo_service_catalog.types.provisioned_product_properties
 
         out["provisioned_product_properties"] = (
-            capo_service_catalog.types.provisioned_product_properties.deserialize_cbor(
+            capo_service_catalog.types.provisioned_product_properties._deserialize_cbor(
                 data["ProvisionedProductProperties"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> UpdateProvisionedProductPropertiesOutput:
     if data.get("Status") is not None:
         import capo_service_catalog.types.record_status
 
-        out["status"] = capo_service_catalog.types.record_status.deserialize_cbor(
+        out["status"] = capo_service_catalog.types.record_status._deserialize_cbor(
             data["Status"]
         )
     return out

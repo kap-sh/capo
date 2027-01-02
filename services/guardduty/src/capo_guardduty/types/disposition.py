@@ -12,5 +12,5 @@ Disposition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Disposition:
+def _deserialize_json(data: str) -> Disposition:
     return cast(Disposition, data)

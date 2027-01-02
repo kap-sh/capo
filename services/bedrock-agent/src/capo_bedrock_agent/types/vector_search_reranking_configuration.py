@@ -19,12 +19,12 @@ class VectorSearchRerankingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorSearchRerankingConfiguration) -> dict:
+def _serialize_json(value: VectorSearchRerankingConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.vector_search_reranking_configuration_type
 
     out["type"] = (
-        capo_bedrock_agent.types.vector_search_reranking_configuration_type.serialize_json(
+        capo_bedrock_agent.types.vector_search_reranking_configuration_type._serialize_json(
             value["type"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: VectorSearchRerankingConfiguration) -> dict:
         import capo_bedrock_agent.types.vector_search_bedrock_reranking_configuration
 
         out["bedrockRerankingConfiguration"] = (
-            capo_bedrock_agent.types.vector_search_bedrock_reranking_configuration.serialize_json(
+            capo_bedrock_agent.types.vector_search_bedrock_reranking_configuration._serialize_json(
                 value["bedrock_reranking_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VectorSearchRerankingConfiguration:
+def _deserialize_json(data: dict) -> VectorSearchRerankingConfiguration:
     out: VectorSearchRerankingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.vector_search_reranking_configuration_type
 
         out["type"] = (
-            capo_bedrock_agent.types.vector_search_reranking_configuration_type.deserialize_json(
+            capo_bedrock_agent.types.vector_search_reranking_configuration_type._deserialize_json(
                 data["type"]
             )
         )
@@ -60,20 +60,20 @@ def deserialize_json(data: dict) -> VectorSearchRerankingConfiguration:
         import capo_bedrock_agent.types.vector_search_bedrock_reranking_configuration
 
         out["bedrock_reranking_configuration"] = (
-            capo_bedrock_agent.types.vector_search_bedrock_reranking_configuration.deserialize_json(
+            capo_bedrock_agent.types.vector_search_bedrock_reranking_configuration._deserialize_json(
                 data["bedrockRerankingConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: VectorSearchRerankingConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: VectorSearchRerankingConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bedrock_reranking_configuration" in value:
         import capo_bedrock_agent.types.vector_search_bedrock_reranking_configuration
 
         out["bedrock_reranking_configuration"] = (
-            capo_bedrock_agent.types.vector_search_bedrock_reranking_configuration.redact_sensitive(
+            capo_bedrock_agent.types.vector_search_bedrock_reranking_configuration._redact_sensitive(
                 value["bedrock_reranking_configuration"]
             )
         )

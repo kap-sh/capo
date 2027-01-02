@@ -14,11 +14,11 @@ class DeprecationRequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeprecationRequestDetails) -> dict:
+def _serialize_json(value: DeprecationRequestDetails) -> dict:
     out: dict = {}
     import capo_dataexchange.types.timestamp
 
-    out["DeprecationAt"] = capo_dataexchange.types.timestamp.serialize_json(
+    out["DeprecationAt"] = capo_dataexchange.types.timestamp._serialize_json(
         value["deprecation_at"]
     )
     return out

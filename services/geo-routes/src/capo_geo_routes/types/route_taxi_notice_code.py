@@ -9,5 +9,5 @@ RouteTaxiNoticeCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteTaxiNoticeCode:
+def _deserialize_json(data: str) -> RouteTaxiNoticeCode:
     return cast(RouteTaxiNoticeCode, data)

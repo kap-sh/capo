@@ -9,12 +9,12 @@ RevisionDag: TypeAlias = list["capo_codecommit.types.file_version.FileVersion"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RevisionDag:
+def _deserialize_aws_json_1_1(data: list) -> RevisionDag:
     import capo_codecommit.types.file_version
 
     out: RevisionDag = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codecommit.types.file_version.deserialize_aws_json_1_1(item))
+        out.append(capo_codecommit.types.file_version._deserialize_aws_json_1_1(item))
     return out

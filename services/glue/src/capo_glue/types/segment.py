@@ -17,7 +17,7 @@ class Segment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Segment) -> dict:
+def _serialize_aws_json_1_1(value: Segment) -> dict:
     out: dict = {}
     out["SegmentNumber"] = value.get("segment_number", 0)
     out["TotalSegments"] = value["total_segments"]

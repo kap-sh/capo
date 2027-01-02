@@ -26,7 +26,7 @@ class TenantInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TenantInfo:
+def _deserialize_json(data: dict) -> TenantInfo:
     out: TenantInfo = {}  # type: ignore[typeddict-item]
     if data.get("TenantName") is not None:
         out["tenant_name"] = data["TenantName"]
@@ -37,13 +37,13 @@ def deserialize_json(data: dict) -> TenantInfo:
     if data.get("CreatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["created_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("SendingStatus") is not None:
         import capo_sesv2.types.sending_status
 
-        out["sending_status"] = capo_sesv2.types.sending_status.deserialize_json(
+        out["sending_status"] = capo_sesv2.types.sending_status._deserialize_json(
             data["SendingStatus"]
         )
     return out

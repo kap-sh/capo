@@ -11,7 +11,7 @@ RetrieveResultItemList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RetrieveResultItemList:
+def _deserialize_aws_json_1_1(data: list) -> RetrieveResultItemList:
     import capo_kendra.types.retrieve_result_item
 
     out: RetrieveResultItemList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> RetrieveResultItemList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.retrieve_result_item.deserialize_aws_json_1_1(item)
+            capo_kendra.types.retrieve_result_item._deserialize_aws_json_1_1(item)
         )
     return out

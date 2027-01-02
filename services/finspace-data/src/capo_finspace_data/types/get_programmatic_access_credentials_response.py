@@ -19,12 +19,12 @@ class GetProgrammaticAccessCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProgrammaticAccessCredentialsResponse:
+def _deserialize_json(data: dict) -> GetProgrammaticAccessCredentialsResponse:
     out: GetProgrammaticAccessCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentials") is not None:
         import capo_finspace_data.types.credentials
 
-        out["credentials"] = capo_finspace_data.types.credentials.deserialize_json(
+        out["credentials"] = capo_finspace_data.types.credentials._deserialize_json(
             data["credentials"]
         )
     if data.get("durationInMinutes") is not None:
@@ -32,7 +32,9 @@ def deserialize_json(data: dict) -> GetProgrammaticAccessCredentialsResponse:
     return out
 
 
-def redact_sensitive(value: GetProgrammaticAccessCredentialsResponse) -> dict[str, Any]:
+def _redact_sensitive(
+    value: GetProgrammaticAccessCredentialsResponse,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

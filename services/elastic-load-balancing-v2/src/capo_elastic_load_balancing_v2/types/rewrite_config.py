@@ -20,7 +20,7 @@ class RewriteConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RewriteConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -30,7 +30,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Replace", str(value["replace"])))
 
 
-def deserialize_query(el: Element) -> RewriteConfig:
+def _deserialize_query(el: Element) -> RewriteConfig:
     out: RewriteConfig = {}  # type: ignore[typeddict-item]
     child_regex = el.find("Regex")
     if child_regex is not None:

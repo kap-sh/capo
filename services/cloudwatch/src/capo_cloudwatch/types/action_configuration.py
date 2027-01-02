@@ -18,26 +18,26 @@ class ActionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ActionConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ActionConfiguration) -> dict:
     out: dict = {}
     if "alarm_tags_propagation" in value:
         import capo_cloudwatch.types.alarm_tags_propagation
 
         out["AlarmTagsPropagation"] = (
-            capo_cloudwatch.types.alarm_tags_propagation.serialize_aws_json_1_0(
+            capo_cloudwatch.types.alarm_tags_propagation._serialize_aws_json_1_0(
                 value["alarm_tags_propagation"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ActionConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ActionConfiguration:
     out: ActionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AlarmTagsPropagation") is not None:
         import capo_cloudwatch.types.alarm_tags_propagation
 
         out["alarm_tags_propagation"] = (
-            capo_cloudwatch.types.alarm_tags_propagation.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.alarm_tags_propagation._deserialize_aws_json_1_0(
                 data["AlarmTagsPropagation"]
             )
         )
@@ -45,26 +45,26 @@ def deserialize_aws_json_1_0(data: dict) -> ActionConfiguration:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ActionConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "alarm_tags_propagation" in value:
         import capo_cloudwatch.types.alarm_tags_propagation
 
-        capo_cloudwatch.types.alarm_tags_propagation.serialize_query(
+        capo_cloudwatch.types.alarm_tags_propagation._serialize_query(
             value["alarm_tags_propagation"], pairs, f"{key_prefix}AlarmTagsPropagation"
         )
 
 
-def deserialize_query(el: Element) -> ActionConfiguration:
+def _deserialize_query(el: Element) -> ActionConfiguration:
     out: ActionConfiguration = {}  # type: ignore[typeddict-item]
     child_alarm_tags_propagation = el.find("AlarmTagsPropagation")
     if child_alarm_tags_propagation is not None:
         import capo_cloudwatch.types.alarm_tags_propagation
 
         out["alarm_tags_propagation"] = (
-            capo_cloudwatch.types.alarm_tags_propagation.deserialize_query(
+            capo_cloudwatch.types.alarm_tags_propagation._deserialize_query(
                 child_alarm_tags_propagation
             )
         )
@@ -72,26 +72,26 @@ def deserialize_query(el: Element) -> ActionConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionConfiguration) -> dict:
+def _serialize_cbor(value: ActionConfiguration) -> dict:
     out: dict = {}
     if "alarm_tags_propagation" in value:
         import capo_cloudwatch.types.alarm_tags_propagation
 
         out["AlarmTagsPropagation"] = (
-            capo_cloudwatch.types.alarm_tags_propagation.serialize_cbor(
+            capo_cloudwatch.types.alarm_tags_propagation._serialize_cbor(
                 value["alarm_tags_propagation"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionConfiguration:
+def _deserialize_cbor(data: dict) -> ActionConfiguration:
     out: ActionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AlarmTagsPropagation") is not None:
         import capo_cloudwatch.types.alarm_tags_propagation
 
         out["alarm_tags_propagation"] = (
-            capo_cloudwatch.types.alarm_tags_propagation.deserialize_cbor(
+            capo_cloudwatch.types.alarm_tags_propagation._deserialize_cbor(
                 data["AlarmTagsPropagation"]
             )
         )

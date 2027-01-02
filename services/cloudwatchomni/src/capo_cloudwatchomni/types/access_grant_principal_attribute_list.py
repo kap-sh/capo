@@ -11,20 +11,20 @@ AccessGrantPrincipalAttributeList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessGrantPrincipalAttributeList) -> list:
+def _serialize_cbor(value: AccessGrantPrincipalAttributeList) -> list:
     import capo_cloudwatchomni.types.access_grant_principal_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatchomni.types.access_grant_principal_attribute.serialize_cbor(
+            capo_cloudwatchomni.types.access_grant_principal_attribute._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> AccessGrantPrincipalAttributeList:
+def _deserialize_cbor(data: list) -> AccessGrantPrincipalAttributeList:
     import capo_cloudwatchomni.types.access_grant_principal_attribute
 
     out: AccessGrantPrincipalAttributeList = []
@@ -32,7 +32,7 @@ def deserialize_cbor(data: list) -> AccessGrantPrincipalAttributeList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatchomni.types.access_grant_principal_attribute.deserialize_cbor(
+            capo_cloudwatchomni.types.access_grant_principal_attribute._deserialize_cbor(
                 item
             )
         )

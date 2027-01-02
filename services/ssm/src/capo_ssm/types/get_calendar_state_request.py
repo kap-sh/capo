@@ -17,12 +17,12 @@ class GetCalendarStateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCalendarStateRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCalendarStateRequest) -> dict:
     out: dict = {}
     import capo_ssm.types.calendar_name_or_arn_list
 
     out["CalendarNames"] = (
-        capo_ssm.types.calendar_name_or_arn_list.serialize_aws_json_1_1(
+        capo_ssm.types.calendar_name_or_arn_list._serialize_aws_json_1_1(
             value["calendar_names"]
         )
     )

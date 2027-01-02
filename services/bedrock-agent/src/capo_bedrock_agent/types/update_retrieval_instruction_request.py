@@ -24,12 +24,12 @@ class UpdateRetrievalInstructionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRetrievalInstructionRequest) -> dict:
+def _serialize_json(value: UpdateRetrievalInstructionRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.retrieval_instruction_content
 
     out["instruction"] = (
-        capo_bedrock_agent.types.retrieval_instruction_content.serialize_json(
+        capo_bedrock_agent.types.retrieval_instruction_content._serialize_json(
             value["instruction"]
         )
     )
@@ -38,7 +38,7 @@ def serialize_json(value: UpdateRetrievalInstructionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateRetrievalInstructionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRetrievalInstructionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instruction" in value:
         out["instruction"] = "*** Sensitive Data Redacted ***"

@@ -30,20 +30,20 @@ class EndpointDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointDetails) -> dict:
+def _serialize_aws_json_1_1(value: EndpointDetails) -> dict:
     out: dict = {}
     if "address_allocation_ids" in value:
         import capo_transfer.types.address_allocation_ids
 
         out["AddressAllocationIds"] = (
-            capo_transfer.types.address_allocation_ids.serialize_aws_json_1_1(
+            capo_transfer.types.address_allocation_ids._serialize_aws_json_1_1(
                 value["address_allocation_ids"]
             )
         )
     if "subnet_ids" in value:
         import capo_transfer.types.subnet_ids
 
-        out["SubnetIds"] = capo_transfer.types.subnet_ids.serialize_aws_json_1_1(
+        out["SubnetIds"] = capo_transfer.types.subnet_ids._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     if "vpc_endpoint_id" in value:
@@ -54,27 +54,27 @@ def serialize_aws_json_1_1(value: EndpointDetails) -> dict:
         import capo_transfer.types.security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_transfer.types.security_group_ids.serialize_aws_json_1_1(
+            capo_transfer.types.security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EndpointDetails:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointDetails:
     out: EndpointDetails = {}  # type: ignore[typeddict-item]
     if data.get("AddressAllocationIds") is not None:
         import capo_transfer.types.address_allocation_ids
 
         out["address_allocation_ids"] = (
-            capo_transfer.types.address_allocation_ids.deserialize_aws_json_1_1(
+            capo_transfer.types.address_allocation_ids._deserialize_aws_json_1_1(
                 data["AddressAllocationIds"]
             )
         )
     if data.get("SubnetIds") is not None:
         import capo_transfer.types.subnet_ids
 
-        out["subnet_ids"] = capo_transfer.types.subnet_ids.deserialize_aws_json_1_1(
+        out["subnet_ids"] = capo_transfer.types.subnet_ids._deserialize_aws_json_1_1(
             data["SubnetIds"]
         )
     if data.get("VpcEndpointId") is not None:
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointDetails:
         import capo_transfer.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_transfer.types.security_group_ids.deserialize_aws_json_1_1(
+            capo_transfer.types.security_group_ids._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )

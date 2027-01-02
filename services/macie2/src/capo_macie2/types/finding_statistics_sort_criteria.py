@@ -19,18 +19,18 @@ class FindingStatisticsSortCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingStatisticsSortCriteria) -> dict:
+def _serialize_json(value: FindingStatisticsSortCriteria) -> dict:
     out: dict = {}
     if "attribute_name" in value:
         import capo_macie2.types.finding_statistics_sort_attribute_name
 
         out["attributeName"] = (
-            capo_macie2.types.finding_statistics_sort_attribute_name.serialize_json(
+            capo_macie2.types.finding_statistics_sort_attribute_name._serialize_json(
                 value["attribute_name"]
             )
         )
     if "order_by" in value:
         import capo_macie2.types.order_by
 
-        out["orderBy"] = capo_macie2.types.order_by.serialize_json(value["order_by"])
+        out["orderBy"] = capo_macie2.types.order_by._serialize_json(value["order_by"])
     return out

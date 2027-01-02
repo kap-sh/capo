@@ -21,7 +21,7 @@ class WAFFeatureNotIncludedInPricingPlanException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> WAFFeatureNotIncludedInPricingPlanException_:
     out: WAFFeatureNotIncludedInPricingPlanException_ = {}  # type: ignore[typeddict-item]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(
         import capo_wafv2.types.disallowed_features
 
         out["disallowed_features"] = (
-            capo_wafv2.types.disallowed_features.deserialize_aws_json_1_1(
+            capo_wafv2.types.disallowed_features._deserialize_aws_json_1_1(
                 data["DisallowedFeatures"]
             )
         )
@@ -61,7 +61,7 @@ class WAFFeatureNotIncludedInPricingPlanException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "WAFFeatureNotIncludedInPricingPlanException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

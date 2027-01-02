@@ -14,9 +14,9 @@ class RawMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RawMessage) -> dict:
+def _serialize_json(value: RawMessage) -> dict:
     out: dict = {}
     import capo_sesv2.types.raw_message_data
 
-    out["Data"] = capo_sesv2.types.raw_message_data.serialize_json(value["data"])
+    out["Data"] = capo_sesv2.types.raw_message_data._serialize_json(value["data"])
     return out

@@ -21,7 +21,7 @@ SubstituteStringEntry = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubstituteStringEntry) -> dict:
+def _serialize_aws_json_1_1(value: SubstituteStringEntry) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     out["from"] = value["from"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: SubstituteStringEntry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SubstituteStringEntry:
+def _deserialize_aws_json_1_1(data: dict) -> SubstituteStringEntry:
     out: SubstituteStringEntry = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]

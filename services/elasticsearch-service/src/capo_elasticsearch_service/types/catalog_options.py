@@ -19,21 +19,21 @@ class CatalogOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CatalogOptions) -> dict:
+def _serialize_json(value: CatalogOptions) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "catalog" in value:
         import capo_elasticsearch_service.types.catalog_configuration
 
         out["Catalog"] = (
-            capo_elasticsearch_service.types.catalog_configuration.serialize_json(
+            capo_elasticsearch_service.types.catalog_configuration._serialize_json(
                 value["catalog"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CatalogOptions:
+def _deserialize_json(data: dict) -> CatalogOptions:
     out: CatalogOptions = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CatalogOptions:
         import capo_elasticsearch_service.types.catalog_configuration
 
         out["catalog"] = (
-            capo_elasticsearch_service.types.catalog_configuration.deserialize_json(
+            capo_elasticsearch_service.types.catalog_configuration._deserialize_json(
                 data["Catalog"]
             )
         )

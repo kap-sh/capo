@@ -11,19 +11,19 @@ DeleteMarkerReplicationStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: DeleteMarkerReplicationStatus) -> str:
+def _to_xml_text(value: DeleteMarkerReplicationStatus) -> str:
     return value
 
 
-def from_xml_text(text: str) -> DeleteMarkerReplicationStatus:
+def _from_xml_text(text: str) -> DeleteMarkerReplicationStatus:
     return cast(DeleteMarkerReplicationStatus, text)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: DeleteMarkerReplicationStatus, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> DeleteMarkerReplicationStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> DeleteMarkerReplicationStatus:
+    return _from_xml_text(el.text or "")

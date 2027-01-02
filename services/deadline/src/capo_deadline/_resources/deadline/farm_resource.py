@@ -139,9 +139,9 @@ class FarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_farm_request
 
-            return capo_deadline.types.create_farm_request.redact_sensitive(input_)
+            return capo_deadline.types.create_farm_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFarm", redact_input=_redact_input)
         )
         input_: capo_deadline.types.create_farm_request.CreateFarmRequest = {
@@ -204,9 +204,9 @@ class FarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_farm_response
 
-            return capo_deadline.types.get_farm_response.redact_sensitive(output)
+            return capo_deadline.types.get_farm_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFarm", redact_output=_redact_output)
         )
         input_: capo_deadline.types.get_farm_request.GetFarmRequest = {
@@ -268,9 +268,9 @@ class FarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_farm_request
 
-            return capo_deadline.types.update_farm_request.redact_sensitive(input_)
+            return capo_deadline.types.update_farm_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFarm", redact_input=_redact_input)
         )
         input_: capo_deadline.types.update_farm_request.UpdateFarmRequest = {
@@ -325,7 +325,7 @@ class FarmResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFarm")
         )
         input_: capo_deadline.types.delete_farm_request.DeleteFarmRequest = {
@@ -379,7 +379,7 @@ class FarmResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFarms")
         )
         input_: capo_deadline.types.list_farms_request.ListFarmsRequest = {}
@@ -443,7 +443,7 @@ class FarmResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateMemberToFarm")
         )
         input_: capo_deadline.types.associate_member_to_farm_request.AssociateMemberToFarmRequest = {
@@ -514,9 +514,9 @@ class FarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_limit_request
 
-            return capo_deadline.types.create_limit_request.redact_sensitive(input_)
+            return capo_deadline.types.create_limit_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateLimit", redact_input=_redact_input),
         )
@@ -590,11 +590,11 @@ class FarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_storage_profile_request
 
-            return capo_deadline.types.create_storage_profile_request.redact_sensitive(
+            return capo_deadline.types.create_storage_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateStorageProfile", redact_input=_redact_input),
         )
@@ -652,7 +652,7 @@ class FarmResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLimit")
         )
         input_: capo_deadline.types.delete_limit_request.DeleteLimitRequest = {
@@ -703,7 +703,7 @@ class FarmResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteStorageProfile")
         )
         input_: capo_deadline.types.delete_storage_profile_request.DeleteStorageProfileRequest = {
@@ -755,7 +755,7 @@ class FarmResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateMemberFromFarm")
         )
         input_: capo_deadline.types.disassociate_member_from_farm_request.DisassociateMemberFromFarmRequest = {
@@ -812,9 +812,9 @@ class FarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_limit_response
 
-            return capo_deadline.types.get_limit_response.redact_sensitive(output)
+            return capo_deadline.types.get_limit_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLimit", redact_output=_redact_output)
         )
         input_: capo_deadline.types.get_limit_request.GetLimitRequest = {
@@ -871,11 +871,11 @@ class FarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_storage_profile_response
 
-            return capo_deadline.types.get_storage_profile_response.redact_sensitive(
+            return capo_deadline.types.get_storage_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetStorageProfile", redact_output=_redact_output),
         )
@@ -930,7 +930,7 @@ class FarmResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFarmMembers")
         )
         input_: capo_deadline.types.list_farm_members_request.ListFarmMembersRequest = {
@@ -987,7 +987,7 @@ class FarmResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLimits")
         )
         input_: capo_deadline.types.list_limits_request.ListLimitsRequest = {
@@ -1046,7 +1046,7 @@ class FarmResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListStorageProfiles")
         )
         input_: capo_deadline.types.list_storage_profiles_request.ListStorageProfilesRequest = {
@@ -1112,9 +1112,9 @@ class FarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_limit_request
 
-            return capo_deadline.types.update_limit_request.redact_sensitive(input_)
+            return capo_deadline.types.update_limit_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateLimit", redact_input=_redact_input),
         )
@@ -1194,11 +1194,11 @@ class FarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_storage_profile_request
 
-            return capo_deadline.types.update_storage_profile_request.redact_sensitive(
+            return capo_deadline.types.update_storage_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateStorageProfile", redact_input=_redact_input),
         )
@@ -1284,9 +1284,9 @@ class AsyncFarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_farm_request
 
-            return capo_deadline.types.create_farm_request.redact_sensitive(input_)
+            return capo_deadline.types.create_farm_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateFarm", redact_input=_redact_input)
         )
         input_: capo_deadline.types.create_farm_request.CreateFarmRequest = {
@@ -1352,9 +1352,9 @@ class AsyncFarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_farm_response
 
-            return capo_deadline.types.get_farm_response.redact_sensitive(output)
+            return capo_deadline.types.get_farm_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetFarm", redact_output=_redact_output)
         )
         input_: capo_deadline.types.get_farm_request.GetFarmRequest = {
@@ -1417,9 +1417,9 @@ class AsyncFarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_farm_request
 
-            return capo_deadline.types.update_farm_request.redact_sensitive(input_)
+            return capo_deadline.types.update_farm_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateFarm", redact_input=_redact_input)
         )
         input_: capo_deadline.types.update_farm_request.UpdateFarmRequest = {
@@ -1475,7 +1475,7 @@ class AsyncFarmResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteFarm")
         )
         input_: capo_deadline.types.delete_farm_request.DeleteFarmRequest = {
@@ -1530,7 +1530,7 @@ class AsyncFarmResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFarms")
         )
         input_: capo_deadline.types.list_farms_request.ListFarmsRequest = {}
@@ -1595,7 +1595,7 @@ class AsyncFarmResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateMemberToFarm")
         )
         input_: capo_deadline.types.associate_member_to_farm_request.AssociateMemberToFarmRequest = {
@@ -1667,9 +1667,9 @@ class AsyncFarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_limit_request
 
-            return capo_deadline.types.create_limit_request.redact_sensitive(input_)
+            return capo_deadline.types.create_limit_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateLimit", redact_input=_redact_input),
         )
@@ -1744,11 +1744,11 @@ class AsyncFarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.create_storage_profile_request
 
-            return capo_deadline.types.create_storage_profile_request.redact_sensitive(
+            return capo_deadline.types.create_storage_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateStorageProfile", redact_input=_redact_input),
         )
@@ -1807,7 +1807,7 @@ class AsyncFarmResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLimit")
         )
         input_: capo_deadline.types.delete_limit_request.DeleteLimitRequest = {
@@ -1859,7 +1859,7 @@ class AsyncFarmResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteStorageProfile")
         )
         input_: capo_deadline.types.delete_storage_profile_request.DeleteStorageProfileRequest = {
@@ -1912,7 +1912,7 @@ class AsyncFarmResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateMemberFromFarm")
         )
         input_: capo_deadline.types.disassociate_member_from_farm_request.DisassociateMemberFromFarmRequest = {
@@ -1970,9 +1970,9 @@ class AsyncFarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_limit_response
 
-            return capo_deadline.types.get_limit_response.redact_sensitive(output)
+            return capo_deadline.types.get_limit_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLimit", redact_output=_redact_output)
         )
         input_: capo_deadline.types.get_limit_request.GetLimitRequest = {
@@ -2030,11 +2030,11 @@ class AsyncFarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.get_storage_profile_response
 
-            return capo_deadline.types.get_storage_profile_response.redact_sensitive(
+            return capo_deadline.types.get_storage_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetStorageProfile", redact_output=_redact_output),
         )
@@ -2090,7 +2090,7 @@ class AsyncFarmResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFarmMembers")
         )
         input_: capo_deadline.types.list_farm_members_request.ListFarmMembersRequest = {
@@ -2148,7 +2148,7 @@ class AsyncFarmResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLimits")
         )
         input_: capo_deadline.types.list_limits_request.ListLimitsRequest = {
@@ -2208,7 +2208,7 @@ class AsyncFarmResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListStorageProfiles")
         )
         input_: capo_deadline.types.list_storage_profiles_request.ListStorageProfilesRequest = {
@@ -2275,9 +2275,9 @@ class AsyncFarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_limit_request
 
-            return capo_deadline.types.update_limit_request.redact_sensitive(input_)
+            return capo_deadline.types.update_limit_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateLimit", redact_input=_redact_input),
         )
@@ -2358,11 +2358,11 @@ class AsyncFarmResource:
         ) -> dict[str, Any]:
             import capo_deadline.types.update_storage_profile_request
 
-            return capo_deadline.types.update_storage_profile_request.redact_sensitive(
+            return capo_deadline.types.update_storage_profile_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateStorageProfile", redact_input=_redact_input),
         )

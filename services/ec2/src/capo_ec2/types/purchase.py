@@ -37,14 +37,14 @@ class Purchase(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Purchase:
+def _deserialize_ec2_query(el: Element) -> Purchase:
     out: Purchase = {}  # type: ignore[typeddict-item]
     child_currency_code = el.find("currencyCode")
     if child_currency_code is not None:
         import capo_ec2.types.currency_code_values
 
         out["currency_code"] = (
-            capo_ec2.types.currency_code_values.deserialize_ec2_query(
+            capo_ec2.types.currency_code_values._deserialize_ec2_query(
                 child_currency_code
             )
         )
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> Purchase:
     if child_host_id_set is not None:
         import capo_ec2.types.response_host_id_set
 
-        out["host_id_set"] = capo_ec2.types.response_host_id_set.deserialize_ec2_query(
+        out["host_id_set"] = capo_ec2.types.response_host_id_set._deserialize_ec2_query(
             child_host_id_set
         )
     child_host_reservation_id = el.find("hostReservationId")
@@ -71,7 +71,7 @@ def deserialize_ec2_query(el: Element) -> Purchase:
     if child_payment_option is not None:
         import capo_ec2.types.payment_option
 
-        out["payment_option"] = capo_ec2.types.payment_option.deserialize_ec2_query(
+        out["payment_option"] = capo_ec2.types.payment_option._deserialize_ec2_query(
             child_payment_option
         )
     child_upfront_price = el.find("upfrontPrice")

@@ -26,6 +26,6 @@ class DescribeFolderResolvedPermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFolderResolvedPermissionsRequest) -> dict:
+def _serialize_json(value: DescribeFolderResolvedPermissionsRequest) -> dict:
     out: dict = {}
     return out

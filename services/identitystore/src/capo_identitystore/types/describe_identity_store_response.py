@@ -22,7 +22,7 @@ class DescribeIdentityStoreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeIdentityStoreResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeIdentityStoreResponse:
     out: DescribeIdentityStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityStoreId") is not None:
         out["identity_store_id"] = data["IdentityStoreId"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeIdentityStoreResponse:
         import capo_identitystore.types.network_configuration_details
 
         out["network_configuration"] = (
-            capo_identitystore.types.network_configuration_details.deserialize_aws_json_1_1(
+            capo_identitystore.types.network_configuration_details._deserialize_aws_json_1_1(
                 data["NetworkConfiguration"]
             )
         )

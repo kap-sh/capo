@@ -19,7 +19,7 @@ class CreateProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProfileOutput:
+def _deserialize_json(data: dict) -> CreateProfileOutput:
     out: CreateProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProfileArn") is not None:
         out["profile_arn"] = data["ProfileArn"]

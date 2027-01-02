@@ -54,7 +54,7 @@ class ServiceLevelObjectiveSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceLevelObjectiveSummary:
+def _deserialize_json(data: dict) -> ServiceLevelObjectiveSummary:
     out: ServiceLevelObjectiveSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ServiceLevelObjectiveSummary:
         import capo_application_signals.types.attributes
 
         out["key_attributes"] = (
-            capo_application_signals.types.attributes.deserialize_json(
+            capo_application_signals.types.attributes._deserialize_json(
                 data["KeyAttributes"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ServiceLevelObjectiveSummary:
         import capo_application_signals.types.dependency_config
 
         out["dependency_config"] = (
-            capo_application_signals.types.dependency_config.deserialize_json(
+            capo_application_signals.types.dependency_config._deserialize_json(
                 data["DependencyConfig"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ServiceLevelObjectiveSummary:
         import capo_application_signals.types._prelude.timestamp
 
         out["created_time"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["CreatedTime"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ServiceLevelObjectiveSummary:
         import capo_application_signals.types.evaluation_type
 
         out["evaluation_type"] = (
-            capo_application_signals.types.evaluation_type.deserialize_json(
+            capo_application_signals.types.evaluation_type._deserialize_json(
                 data["EvaluationType"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> ServiceLevelObjectiveSummary:
         import capo_application_signals.types.metric_source_type
 
         out["metric_source_type"] = (
-            capo_application_signals.types.metric_source_type.deserialize_json(
+            capo_application_signals.types.metric_source_type._deserialize_json(
                 data["MetricSourceType"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> ServiceLevelObjectiveSummary:
         import capo_application_signals.types.metric_source
 
         out["metric_source"] = (
-            capo_application_signals.types.metric_source.deserialize_json(
+            capo_application_signals.types.metric_source._deserialize_json(
                 data["MetricSource"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> ServiceLevelObjectiveSummary:
         import capo_application_signals.types.composite_sli_config
 
         out["composite_sli_config"] = (
-            capo_application_signals.types.composite_sli_config.deserialize_json(
+            capo_application_signals.types.composite_sli_config._deserialize_json(
                 data["CompositeSliConfig"]
             )
         )

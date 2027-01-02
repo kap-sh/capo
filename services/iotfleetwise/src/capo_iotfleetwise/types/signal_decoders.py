@@ -9,16 +9,16 @@ SignalDecoders: TypeAlias = list["capo_iotfleetwise.types.signal_decoder.SignalD
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SignalDecoders) -> list:
+def _serialize_aws_json_1_0(value: SignalDecoders) -> list:
     import capo_iotfleetwise.types.signal_decoder
 
     out: list = []
     for item in value:
-        out.append(capo_iotfleetwise.types.signal_decoder.serialize_aws_json_1_0(item))
+        out.append(capo_iotfleetwise.types.signal_decoder._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> SignalDecoders:
+def _deserialize_aws_json_1_0(data: list) -> SignalDecoders:
     import capo_iotfleetwise.types.signal_decoder
 
     out: SignalDecoders = []
@@ -26,6 +26,6 @@ def deserialize_aws_json_1_0(data: list) -> SignalDecoders:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.signal_decoder.deserialize_aws_json_1_0(item)
+            capo_iotfleetwise.types.signal_decoder._deserialize_aws_json_1_0(item)
         )
     return out

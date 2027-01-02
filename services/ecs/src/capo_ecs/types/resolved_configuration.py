@@ -21,13 +21,13 @@ class ResolvedConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolvedConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ResolvedConfiguration:
     out: ResolvedConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("loadBalancers") is not None:
         import capo_ecs.types.service_revision_load_balancers
 
         out["load_balancers"] = (
-            capo_ecs.types.service_revision_load_balancers.deserialize_aws_json_1_1(
+            capo_ecs.types.service_revision_load_balancers._deserialize_aws_json_1_1(
                 data["loadBalancers"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolvedConfiguration:
         import capo_ecs.types.service_revision_vpc_lattice_configurations
 
         out["vpc_lattice_configurations"] = (
-            capo_ecs.types.service_revision_vpc_lattice_configurations.deserialize_aws_json_1_1(
+            capo_ecs.types.service_revision_vpc_lattice_configurations._deserialize_aws_json_1_1(
                 data["vpcLatticeConfigurations"]
             )
         )

@@ -14,14 +14,14 @@ class DisableDomainAutoRenewRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisableDomainAutoRenewRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisableDomainAutoRenewRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisableDomainAutoRenewRequest) -> dict:
+def _serialize_cbor(value: DisableDomainAutoRenewRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     return out

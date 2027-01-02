@@ -19,6 +19,6 @@ class ListSolNetworkOperationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSolNetworkOperationsInput) -> dict:
+def _serialize_json(value: ListSolNetworkOperationsInput) -> dict:
     out: dict = {}
     return out

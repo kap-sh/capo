@@ -19,7 +19,7 @@ class DeleteBudgetActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteBudgetActionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteBudgetActionResponse:
     out: DeleteBudgetActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteBudgetActionResponse:
     if data.get("Action") is not None:
         import capo_budgets.types.action
 
-        out["action"] = capo_budgets.types.action.deserialize_aws_json_1_1(
+        out["action"] = capo_budgets.types.action._deserialize_aws_json_1_1(
             data["Action"]
         )
     else:
@@ -40,10 +40,10 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteBudgetActionResponse:
     return out
 
 
-def redact_sensitive(value: DeleteBudgetActionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DeleteBudgetActionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action" in value:
         import capo_budgets.types.action
 
-        out["action"] = capo_budgets.types.action.redact_sensitive(value["action"])
+        out["action"] = capo_budgets.types.action._redact_sensitive(value["action"])
     return out

@@ -15,9 +15,9 @@ ConfigCapabilityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigCapabilityType) -> str:
+def _serialize_json(value: ConfigCapabilityType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConfigCapabilityType:
+def _deserialize_json(data: str) -> ConfigCapabilityType:
     return cast(ConfigCapabilityType, data)

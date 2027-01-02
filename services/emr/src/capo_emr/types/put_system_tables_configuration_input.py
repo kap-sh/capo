@@ -16,13 +16,13 @@ class PutSystemTablesConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutSystemTablesConfigurationInput) -> dict:
+def _serialize_aws_json_1_1(value: PutSystemTablesConfigurationInput) -> dict:
     out: dict = {}
     if "platforms" in value:
         import capo_emr.types.system_tables_configuration_list
 
         out["Platforms"] = (
-            capo_emr.types.system_tables_configuration_list.serialize_aws_json_1_1(
+            capo_emr.types.system_tables_configuration_list._serialize_aws_json_1_1(
                 value["platforms"]
             )
         )

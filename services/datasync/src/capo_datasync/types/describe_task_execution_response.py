@@ -112,7 +112,7 @@ class DescribeTaskExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTaskExecutionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTaskExecutionResponse:
     out: DescribeTaskExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutionArn") is not None:
         out["task_execution_arn"] = data["TaskExecutionArn"]
@@ -120,40 +120,40 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_execution_status
 
         out["status"] = (
-            capo_datasync.types.task_execution_status.deserialize_aws_json_1_1(
+            capo_datasync.types.task_execution_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("Options") is not None:
         import capo_datasync.types.options
 
-        out["options"] = capo_datasync.types.options.deserialize_aws_json_1_1(
+        out["options"] = capo_datasync.types.options._deserialize_aws_json_1_1(
             data["Options"]
         )
     if data.get("Excludes") is not None:
         import capo_datasync.types.filter_list
 
-        out["excludes"] = capo_datasync.types.filter_list.deserialize_aws_json_1_1(
+        out["excludes"] = capo_datasync.types.filter_list._deserialize_aws_json_1_1(
             data["Excludes"]
         )
     if data.get("Includes") is not None:
         import capo_datasync.types.filter_list
 
-        out["includes"] = capo_datasync.types.filter_list.deserialize_aws_json_1_1(
+        out["includes"] = capo_datasync.types.filter_list._deserialize_aws_json_1_1(
             data["Includes"]
         )
     if data.get("ManifestConfig") is not None:
         import capo_datasync.types.manifest_config
 
         out["manifest_config"] = (
-            capo_datasync.types.manifest_config.deserialize_aws_json_1_1(
+            capo_datasync.types.manifest_config._deserialize_aws_json_1_1(
                 data["ManifestConfig"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_datasync.types.time
 
-        out["start_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EstimatedFilesToTransfer") is not None:
@@ -184,7 +184,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_execution_result_detail
 
         out["result"] = (
-            capo_datasync.types.task_execution_result_detail.deserialize_aws_json_1_1(
+            capo_datasync.types.task_execution_result_detail._deserialize_aws_json_1_1(
                 data["Result"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_report_config
 
         out["task_report_config"] = (
-            capo_datasync.types.task_report_config.deserialize_aws_json_1_1(
+            capo_datasync.types.task_report_config._deserialize_aws_json_1_1(
                 data["TaskReportConfig"]
             )
         )
@@ -212,7 +212,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.report_result
 
         out["report_result"] = (
-            capo_datasync.types.report_result.deserialize_aws_json_1_1(
+            capo_datasync.types.report_result._deserialize_aws_json_1_1(
                 data["ReportResult"]
             )
         )
@@ -223,7 +223,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTaskExecutionResponse:
     if data.get("TaskMode") is not None:
         import capo_datasync.types.task_mode
 
-        out["task_mode"] = capo_datasync.types.task_mode.deserialize_aws_json_1_1(
+        out["task_mode"] = capo_datasync.types.task_mode._deserialize_aws_json_1_1(
             data["TaskMode"]
         )
     if data.get("FilesPrepared") is not None:
@@ -234,7 +234,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_execution_files_listed_detail
 
         out["files_listed"] = (
-            capo_datasync.types.task_execution_files_listed_detail.deserialize_aws_json_1_1(
+            capo_datasync.types.task_execution_files_listed_detail._deserialize_aws_json_1_1(
                 data["FilesListed"]
             )
         )
@@ -242,7 +242,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_execution_files_failed_detail
 
         out["files_failed"] = (
-            capo_datasync.types.task_execution_files_failed_detail.deserialize_aws_json_1_1(
+            capo_datasync.types.task_execution_files_failed_detail._deserialize_aws_json_1_1(
                 data["FilesFailed"]
             )
         )
@@ -264,7 +264,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_execution_folders_listed_detail
 
         out["folders_listed"] = (
-            capo_datasync.types.task_execution_folders_listed_detail.deserialize_aws_json_1_1(
+            capo_datasync.types.task_execution_folders_listed_detail._deserialize_aws_json_1_1(
                 data["FoldersListed"]
             )
         )
@@ -272,62 +272,64 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_execution_folders_failed_detail
 
         out["folders_failed"] = (
-            capo_datasync.types.task_execution_folders_failed_detail.deserialize_aws_json_1_1(
+            capo_datasync.types.task_execution_folders_failed_detail._deserialize_aws_json_1_1(
                 data["FoldersFailed"]
             )
         )
     if data.get("LaunchTime") is not None:
         import capo_datasync.types.time
 
-        out["launch_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["launch_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["LaunchTime"]
         )
     if data.get("EndTime") is not None:
         import capo_datasync.types.time
 
-        out["end_time"] = capo_datasync.types.time.deserialize_aws_json_1_1(
+        out["end_time"] = capo_datasync.types.time._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeTaskExecutionResponse:
+def _deserialize_cbor(data: dict) -> DescribeTaskExecutionResponse:
     out: DescribeTaskExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutionArn") is not None:
         out["task_execution_arn"] = data["TaskExecutionArn"]
     if data.get("Status") is not None:
         import capo_datasync.types.task_execution_status
 
-        out["status"] = capo_datasync.types.task_execution_status.deserialize_cbor(
+        out["status"] = capo_datasync.types.task_execution_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("Options") is not None:
         import capo_datasync.types.options
 
-        out["options"] = capo_datasync.types.options.deserialize_cbor(data["Options"])
+        out["options"] = capo_datasync.types.options._deserialize_cbor(data["Options"])
     if data.get("Excludes") is not None:
         import capo_datasync.types.filter_list
 
-        out["excludes"] = capo_datasync.types.filter_list.deserialize_cbor(
+        out["excludes"] = capo_datasync.types.filter_list._deserialize_cbor(
             data["Excludes"]
         )
     if data.get("Includes") is not None:
         import capo_datasync.types.filter_list
 
-        out["includes"] = capo_datasync.types.filter_list.deserialize_cbor(
+        out["includes"] = capo_datasync.types.filter_list._deserialize_cbor(
             data["Includes"]
         )
     if data.get("ManifestConfig") is not None:
         import capo_datasync.types.manifest_config
 
-        out["manifest_config"] = capo_datasync.types.manifest_config.deserialize_cbor(
+        out["manifest_config"] = capo_datasync.types.manifest_config._deserialize_cbor(
             data["ManifestConfig"]
         )
     if data.get("StartTime") is not None:
         import capo_datasync.types.time
 
-        out["start_time"] = capo_datasync.types.time.deserialize_cbor(data["StartTime"])
+        out["start_time"] = capo_datasync.types.time._deserialize_cbor(
+            data["StartTime"]
+        )
     if data.get("EstimatedFilesToTransfer") is not None:
         out["estimated_files_to_transfer"] = data["EstimatedFilesToTransfer"]
     else:
@@ -356,7 +358,7 @@ def deserialize_cbor(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_execution_result_detail
 
         out["result"] = (
-            capo_datasync.types.task_execution_result_detail.deserialize_cbor(
+            capo_datasync.types.task_execution_result_detail._deserialize_cbor(
                 data["Result"]
             )
         )
@@ -364,7 +366,7 @@ def deserialize_cbor(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_report_config
 
         out["task_report_config"] = (
-            capo_datasync.types.task_report_config.deserialize_cbor(
+            capo_datasync.types.task_report_config._deserialize_cbor(
                 data["TaskReportConfig"]
             )
         )
@@ -383,7 +385,7 @@ def deserialize_cbor(data: dict) -> DescribeTaskExecutionResponse:
     if data.get("ReportResult") is not None:
         import capo_datasync.types.report_result
 
-        out["report_result"] = capo_datasync.types.report_result.deserialize_cbor(
+        out["report_result"] = capo_datasync.types.report_result._deserialize_cbor(
             data["ReportResult"]
         )
     if data.get("EstimatedFilesToDelete") is not None:
@@ -393,7 +395,7 @@ def deserialize_cbor(data: dict) -> DescribeTaskExecutionResponse:
     if data.get("TaskMode") is not None:
         import capo_datasync.types.task_mode
 
-        out["task_mode"] = capo_datasync.types.task_mode.deserialize_cbor(
+        out["task_mode"] = capo_datasync.types.task_mode._deserialize_cbor(
             data["TaskMode"]
         )
     if data.get("FilesPrepared") is not None:
@@ -404,7 +406,7 @@ def deserialize_cbor(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_execution_files_listed_detail
 
         out["files_listed"] = (
-            capo_datasync.types.task_execution_files_listed_detail.deserialize_cbor(
+            capo_datasync.types.task_execution_files_listed_detail._deserialize_cbor(
                 data["FilesListed"]
             )
         )
@@ -412,7 +414,7 @@ def deserialize_cbor(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_execution_files_failed_detail
 
         out["files_failed"] = (
-            capo_datasync.types.task_execution_files_failed_detail.deserialize_cbor(
+            capo_datasync.types.task_execution_files_failed_detail._deserialize_cbor(
                 data["FilesFailed"]
             )
         )
@@ -434,7 +436,7 @@ def deserialize_cbor(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_execution_folders_listed_detail
 
         out["folders_listed"] = (
-            capo_datasync.types.task_execution_folders_listed_detail.deserialize_cbor(
+            capo_datasync.types.task_execution_folders_listed_detail._deserialize_cbor(
                 data["FoldersListed"]
             )
         )
@@ -442,18 +444,18 @@ def deserialize_cbor(data: dict) -> DescribeTaskExecutionResponse:
         import capo_datasync.types.task_execution_folders_failed_detail
 
         out["folders_failed"] = (
-            capo_datasync.types.task_execution_folders_failed_detail.deserialize_cbor(
+            capo_datasync.types.task_execution_folders_failed_detail._deserialize_cbor(
                 data["FoldersFailed"]
             )
         )
     if data.get("LaunchTime") is not None:
         import capo_datasync.types.time
 
-        out["launch_time"] = capo_datasync.types.time.deserialize_cbor(
+        out["launch_time"] = capo_datasync.types.time._deserialize_cbor(
             data["LaunchTime"]
         )
     if data.get("EndTime") is not None:
         import capo_datasync.types.time
 
-        out["end_time"] = capo_datasync.types.time.deserialize_cbor(data["EndTime"])
+        out["end_time"] = capo_datasync.types.time._deserialize_cbor(data["EndTime"])
     return out

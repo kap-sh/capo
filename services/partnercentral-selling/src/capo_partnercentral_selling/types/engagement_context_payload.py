@@ -42,7 +42,7 @@ EngagementContextPayload: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementContextPayload) -> dict:
+def _serialize_aws_json_1_0(value: EngagementContextPayload) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EngagementContextPayload: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: EngagementContextPayload) -> dict:
         import capo_partnercentral_selling.types.customer_projects_context
 
         return {
-            "CustomerProject": capo_partnercentral_selling.types.customer_projects_context.serialize_aws_json_1_0(
+            "CustomerProject": capo_partnercentral_selling.types.customer_projects_context._serialize_aws_json_1_0(
                 value["CustomerProject"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: EngagementContextPayload) -> dict:
         import capo_partnercentral_selling.types.lead_context
 
         return {
-            "Lead": capo_partnercentral_selling.types.lead_context.serialize_aws_json_1_0(
+            "Lead": capo_partnercentral_selling.types.lead_context._serialize_aws_json_1_0(
                 value["Lead"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: EngagementContextPayload) -> dict:
         import capo_partnercentral_selling.types.prospecting_result
 
         return {
-            "ProspectingResult": capo_partnercentral_selling.types.prospecting_result.serialize_aws_json_1_0(
+            "ProspectingResult": capo_partnercentral_selling.types.prospecting_result._serialize_aws_json_1_0(
                 value["ProspectingResult"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_aws_json_1_0(value: EngagementContextPayload) -> dict:
         import capo_partnercentral_selling.types.customer_account_context
 
         return {
-            "CustomerAccount": capo_partnercentral_selling.types.customer_account_context.serialize_aws_json_1_0(
+            "CustomerAccount": capo_partnercentral_selling.types.customer_account_context._serialize_aws_json_1_0(
                 value["CustomerAccount"]
             )
         }
@@ -83,12 +83,12 @@ def serialize_aws_json_1_0(value: EngagementContextPayload) -> dict:
         raise SerializationError("EngagementContextPayload: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> EngagementContextPayload:
+def _deserialize_aws_json_1_0(data: dict) -> EngagementContextPayload:
     if data.get("CustomerProject") is not None:
         import capo_partnercentral_selling.types.customer_projects_context
 
         return {
-            "CustomerProject": capo_partnercentral_selling.types.customer_projects_context.deserialize_aws_json_1_0(
+            "CustomerProject": capo_partnercentral_selling.types.customer_projects_context._deserialize_aws_json_1_0(
                 data["CustomerProject"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementContextPayload:
         import capo_partnercentral_selling.types.lead_context
 
         return {
-            "Lead": capo_partnercentral_selling.types.lead_context.deserialize_aws_json_1_0(
+            "Lead": capo_partnercentral_selling.types.lead_context._deserialize_aws_json_1_0(
                 data["Lead"]
             )
         }
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementContextPayload:
         import capo_partnercentral_selling.types.prospecting_result
 
         return {
-            "ProspectingResult": capo_partnercentral_selling.types.prospecting_result.deserialize_aws_json_1_0(
+            "ProspectingResult": capo_partnercentral_selling.types.prospecting_result._deserialize_aws_json_1_0(
                 data["ProspectingResult"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementContextPayload:
         import capo_partnercentral_selling.types.customer_account_context
 
         return {
-            "CustomerAccount": capo_partnercentral_selling.types.customer_account_context.deserialize_aws_json_1_0(
+            "CustomerAccount": capo_partnercentral_selling.types.customer_account_context._deserialize_aws_json_1_0(
                 data["CustomerAccount"]
             )
         }
@@ -127,27 +127,27 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementContextPayload:
         )
 
 
-def redact_sensitive(value: EngagementContextPayload) -> dict[str, Any]:
+def _redact_sensitive(value: EngagementContextPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "CustomerProject" in value:
         import capo_partnercentral_selling.types.customer_projects_context
 
         out["CustomerProject"] = (
-            capo_partnercentral_selling.types.customer_projects_context.redact_sensitive(
+            capo_partnercentral_selling.types.customer_projects_context._redact_sensitive(
                 value["CustomerProject"]
             )
         )
     if "Lead" in value:
         import capo_partnercentral_selling.types.lead_context
 
-        out["Lead"] = capo_partnercentral_selling.types.lead_context.redact_sensitive(
+        out["Lead"] = capo_partnercentral_selling.types.lead_context._redact_sensitive(
             value["Lead"]
         )
     if "ProspectingResult" in value:
         import capo_partnercentral_selling.types.prospecting_result
 
         out["ProspectingResult"] = (
-            capo_partnercentral_selling.types.prospecting_result.redact_sensitive(
+            capo_partnercentral_selling.types.prospecting_result._redact_sensitive(
                 value["ProspectingResult"]
             )
         )
@@ -155,7 +155,7 @@ def redact_sensitive(value: EngagementContextPayload) -> dict[str, Any]:
         import capo_partnercentral_selling.types.customer_account_context
 
         out["CustomerAccount"] = (
-            capo_partnercentral_selling.types.customer_account_context.redact_sensitive(
+            capo_partnercentral_selling.types.customer_account_context._redact_sensitive(
                 value["CustomerAccount"]
             )
         )

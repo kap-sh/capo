@@ -46,122 +46,124 @@ class VideoPreprocessor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoPreprocessor) -> dict:
+def _serialize_json(value: VideoPreprocessor) -> dict:
     out: dict = {}
     if "color_corrector" in value:
         import capo_mediaconvert.types.color_corrector
 
-        out["colorCorrector"] = capo_mediaconvert.types.color_corrector.serialize_json(
+        out["colorCorrector"] = capo_mediaconvert.types.color_corrector._serialize_json(
             value["color_corrector"]
         )
     if "deinterlacer" in value:
         import capo_mediaconvert.types.deinterlacer
 
-        out["deinterlacer"] = capo_mediaconvert.types.deinterlacer.serialize_json(
+        out["deinterlacer"] = capo_mediaconvert.types.deinterlacer._serialize_json(
             value["deinterlacer"]
         )
     if "dolby_vision" in value:
         import capo_mediaconvert.types.dolby_vision
 
-        out["dolbyVision"] = capo_mediaconvert.types.dolby_vision.serialize_json(
+        out["dolbyVision"] = capo_mediaconvert.types.dolby_vision._serialize_json(
             value["dolby_vision"]
         )
     if "duration_control" in value:
         import capo_mediaconvert.types.duration_control
 
         out["durationControl"] = (
-            capo_mediaconvert.types.duration_control.serialize_json(
+            capo_mediaconvert.types.duration_control._serialize_json(
                 value["duration_control"]
             )
         )
     if "hdr10_plus" in value:
         import capo_mediaconvert.types.hdr10_plus
 
-        out["hdr10Plus"] = capo_mediaconvert.types.hdr10_plus.serialize_json(
+        out["hdr10Plus"] = capo_mediaconvert.types.hdr10_plus._serialize_json(
             value["hdr10_plus"]
         )
     if "image_inserter" in value:
         import capo_mediaconvert.types.image_inserter
 
-        out["imageInserter"] = capo_mediaconvert.types.image_inserter.serialize_json(
+        out["imageInserter"] = capo_mediaconvert.types.image_inserter._serialize_json(
             value["image_inserter"]
         )
     if "noise_reducer" in value:
         import capo_mediaconvert.types.noise_reducer
 
-        out["noiseReducer"] = capo_mediaconvert.types.noise_reducer.serialize_json(
+        out["noiseReducer"] = capo_mediaconvert.types.noise_reducer._serialize_json(
             value["noise_reducer"]
         )
     if "partner_watermarking" in value:
         import capo_mediaconvert.types.partner_watermarking
 
         out["partnerWatermarking"] = (
-            capo_mediaconvert.types.partner_watermarking.serialize_json(
+            capo_mediaconvert.types.partner_watermarking._serialize_json(
                 value["partner_watermarking"]
             )
         )
     if "timecode_burnin" in value:
         import capo_mediaconvert.types.timecode_burnin
 
-        out["timecodeBurnin"] = capo_mediaconvert.types.timecode_burnin.serialize_json(
+        out["timecodeBurnin"] = capo_mediaconvert.types.timecode_burnin._serialize_json(
             value["timecode_burnin"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoPreprocessor:
+def _deserialize_json(data: dict) -> VideoPreprocessor:
     out: VideoPreprocessor = {}  # type: ignore[typeddict-item]
     if data.get("colorCorrector") is not None:
         import capo_mediaconvert.types.color_corrector
 
         out["color_corrector"] = (
-            capo_mediaconvert.types.color_corrector.deserialize_json(
+            capo_mediaconvert.types.color_corrector._deserialize_json(
                 data["colorCorrector"]
             )
         )
     if data.get("deinterlacer") is not None:
         import capo_mediaconvert.types.deinterlacer
 
-        out["deinterlacer"] = capo_mediaconvert.types.deinterlacer.deserialize_json(
+        out["deinterlacer"] = capo_mediaconvert.types.deinterlacer._deserialize_json(
             data["deinterlacer"]
         )
     if data.get("dolbyVision") is not None:
         import capo_mediaconvert.types.dolby_vision
 
-        out["dolby_vision"] = capo_mediaconvert.types.dolby_vision.deserialize_json(
+        out["dolby_vision"] = capo_mediaconvert.types.dolby_vision._deserialize_json(
             data["dolbyVision"]
         )
     if data.get("durationControl") is not None:
         import capo_mediaconvert.types.duration_control
 
         out["duration_control"] = (
-            capo_mediaconvert.types.duration_control.deserialize_json(
+            capo_mediaconvert.types.duration_control._deserialize_json(
                 data["durationControl"]
             )
         )
     if data.get("hdr10Plus") is not None:
         import capo_mediaconvert.types.hdr10_plus
 
-        out["hdr10_plus"] = capo_mediaconvert.types.hdr10_plus.deserialize_json(
+        out["hdr10_plus"] = capo_mediaconvert.types.hdr10_plus._deserialize_json(
             data["hdr10Plus"]
         )
     if data.get("imageInserter") is not None:
         import capo_mediaconvert.types.image_inserter
 
-        out["image_inserter"] = capo_mediaconvert.types.image_inserter.deserialize_json(
-            data["imageInserter"]
+        out["image_inserter"] = (
+            capo_mediaconvert.types.image_inserter._deserialize_json(
+                data["imageInserter"]
+            )
         )
     if data.get("noiseReducer") is not None:
         import capo_mediaconvert.types.noise_reducer
 
-        out["noise_reducer"] = capo_mediaconvert.types.noise_reducer.deserialize_json(
+        out["noise_reducer"] = capo_mediaconvert.types.noise_reducer._deserialize_json(
             data["noiseReducer"]
         )
     if data.get("partnerWatermarking") is not None:
         import capo_mediaconvert.types.partner_watermarking
 
         out["partner_watermarking"] = (
-            capo_mediaconvert.types.partner_watermarking.deserialize_json(
+            capo_mediaconvert.types.partner_watermarking._deserialize_json(
                 data["partnerWatermarking"]
             )
         )
@@ -169,7 +171,7 @@ def deserialize_json(data: dict) -> VideoPreprocessor:
         import capo_mediaconvert.types.timecode_burnin
 
         out["timecode_burnin"] = (
-            capo_mediaconvert.types.timecode_burnin.deserialize_json(
+            capo_mediaconvert.types.timecode_burnin._deserialize_json(
                 data["timecodeBurnin"]
             )
         )

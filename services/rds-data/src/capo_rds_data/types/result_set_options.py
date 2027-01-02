@@ -19,20 +19,20 @@ class ResultSetOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResultSetOptions) -> dict:
+def _serialize_json(value: ResultSetOptions) -> dict:
     out: dict = {}
     if "decimal_return_type" in value:
         import capo_rds_data.types.decimal_return_type
 
         out["decimalReturnType"] = (
-            capo_rds_data.types.decimal_return_type.serialize_json(
+            capo_rds_data.types.decimal_return_type._serialize_json(
                 value["decimal_return_type"]
             )
         )
     if "long_return_type" in value:
         import capo_rds_data.types.long_return_type
 
-        out["longReturnType"] = capo_rds_data.types.long_return_type.serialize_json(
+        out["longReturnType"] = capo_rds_data.types.long_return_type._serialize_json(
             value["long_return_type"]
         )
     return out

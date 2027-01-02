@@ -41,25 +41,25 @@ class SearchPlaceIndexForSuggestionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchPlaceIndexForSuggestionsRequest) -> dict:
+def _serialize_json(value: SearchPlaceIndexForSuggestionsRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     if "bias_position" in value:
         import capo_location.types.position
 
-        out["BiasPosition"] = capo_location.types.position.serialize_json(
+        out["BiasPosition"] = capo_location.types.position._serialize_json(
             value["bias_position"]
         )
     if "filter_b_box" in value:
         import capo_location.types.bounding_box
 
-        out["FilterBBox"] = capo_location.types.bounding_box.serialize_json(
+        out["FilterBBox"] = capo_location.types.bounding_box._serialize_json(
             value["filter_b_box"]
         )
     if "filter_countries" in value:
         import capo_location.types.country_code_list
 
-        out["FilterCountries"] = capo_location.types.country_code_list.serialize_json(
+        out["FilterCountries"] = capo_location.types.country_code_list._serialize_json(
             value["filter_countries"]
         )
     if "max_results" in value:
@@ -70,14 +70,14 @@ def serialize_json(value: SearchPlaceIndexForSuggestionsRequest) -> dict:
         import capo_location.types.filter_place_category_list
 
         out["FilterCategories"] = (
-            capo_location.types.filter_place_category_list.serialize_json(
+            capo_location.types.filter_place_category_list._serialize_json(
                 value["filter_categories"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SearchPlaceIndexForSuggestionsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchPlaceIndexForSuggestionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"
@@ -89,7 +89,7 @@ def redact_sensitive(value: SearchPlaceIndexForSuggestionsRequest) -> dict[str, 
         import capo_location.types.country_code_list
 
         out["filter_countries"] = (
-            capo_location.types.country_code_list.redact_sensitive(
+            capo_location.types.country_code_list._redact_sensitive(
                 value["filter_countries"]
             )
         )
@@ -97,7 +97,7 @@ def redact_sensitive(value: SearchPlaceIndexForSuggestionsRequest) -> dict[str, 
         import capo_location.types.filter_place_category_list
 
         out["filter_categories"] = (
-            capo_location.types.filter_place_category_list.redact_sensitive(
+            capo_location.types.filter_place_category_list._redact_sensitive(
                 value["filter_categories"]
             )
         )

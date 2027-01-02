@@ -14,6 +14,6 @@ class DeleteVoiceConnectorProxyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVoiceConnectorProxyRequest) -> dict:
+def _serialize_json(value: DeleteVoiceConnectorProxyRequest) -> dict:
     out: dict = {}
     return out

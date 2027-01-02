@@ -24,13 +24,13 @@ class AgenticRuntimeState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgenticRuntimeState:
+def _deserialize_aws_json_1_1(data: dict) -> AgenticRuntimeState:
     out: AgenticRuntimeState = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_workspaces.types.agentic_runtime_status
 
         out["status"] = (
-            capo_workspaces.types.agentic_runtime_status.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_runtime_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticRuntimeState:
         import capo_workspaces.types.agentic_runtime_error_code
 
         out["error_code"] = (
-            capo_workspaces.types.agentic_runtime_error_code.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_runtime_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -54,12 +54,12 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticRuntimeState:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgenticRuntimeState:
+def _deserialize_cbor(data: dict) -> AgenticRuntimeState:
     out: AgenticRuntimeState = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_workspaces.types.agentic_runtime_status
 
-        out["status"] = capo_workspaces.types.agentic_runtime_status.deserialize_cbor(
+        out["status"] = capo_workspaces.types.agentic_runtime_status._deserialize_cbor(
             data["Status"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_cbor(data: dict) -> AgenticRuntimeState:
         import capo_workspaces.types.agentic_runtime_error_code
 
         out["error_code"] = (
-            capo_workspaces.types.agentic_runtime_error_code.deserialize_cbor(
+            capo_workspaces.types.agentic_runtime_error_code._deserialize_cbor(
                 data["ErrorCode"]
             )
         )

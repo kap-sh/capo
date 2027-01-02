@@ -18,13 +18,13 @@ class UpdateDataProtectionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataProtectionSettingsResponse:
+def _deserialize_json(data: dict) -> UpdateDataProtectionSettingsResponse:
     out: UpdateDataProtectionSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataProtectionSettings") is not None:
         import capo_workspaces_web.types.data_protection_settings
 
         out["data_protection_settings"] = (
-            capo_workspaces_web.types.data_protection_settings.deserialize_json(
+            capo_workspaces_web.types.data_protection_settings._deserialize_json(
                 data["dataProtectionSettings"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_json(data: dict) -> UpdateDataProtectionSettingsResponse:
     return out
 
 
-def redact_sensitive(value: UpdateDataProtectionSettingsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDataProtectionSettingsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_protection_settings" in value:
         import capo_workspaces_web.types.data_protection_settings
 
         out["data_protection_settings"] = (
-            capo_workspaces_web.types.data_protection_settings.redact_sensitive(
+            capo_workspaces_web.types.data_protection_settings._redact_sensitive(
                 value["data_protection_settings"]
             )
         )

@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "RuleDoesNotExist":
-            raise capo_ses.errors.rule_does_not_exist_exception.RuleDoesNotExistException.from_query(
+            raise capo_ses.errors.rule_does_not_exist_exception.RuleDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case "RuleSetDoesNotExist":
-            raise capo_ses.errors.rule_set_does_not_exist_exception.RuleSetDoesNotExistException.from_query(
+            raise capo_ses.errors.rule_set_does_not_exist_exception.RuleSetDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -108,7 +108,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "SetReceiptRulePosition"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.set_receipt_rule_position_request.serialize_query(input_, pairs, "")
+    capo_ses.types.set_receipt_rule_position_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

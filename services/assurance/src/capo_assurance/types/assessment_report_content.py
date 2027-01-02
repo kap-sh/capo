@@ -7,5 +7,5 @@ AssessmentReportContent: TypeAlias = bytes
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: AssessmentReportContent) -> AssessmentReportContent:
+def _deserialize_cbor(data: AssessmentReportContent) -> AssessmentReportContent:
     return data

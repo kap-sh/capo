@@ -31,7 +31,7 @@ class InvokeAgentRuntimeCommandResponse(TypedDict, closed=True):
     """<p>The streaming output from the command execution. This stream contains events that provide real-time updates including standard output, standard error, and completion status.</p>"""
 
 
-def redact_sensitive(value: InvokeAgentRuntimeCommandResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeAgentRuntimeCommandResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream" in value:
         out["stream"] = "*** Streaming Data Redacted ***"

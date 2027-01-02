@@ -29,7 +29,7 @@ class RightsizingRecommendationMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendationMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendationMetadata:
     out: RightsizingRecommendationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:
         out["recommendation_id"] = data["RecommendationId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendationMetadata:
         import capo_cost_explorer.types.lookback_period_in_days
 
         out["lookback_period_in_days"] = (
-            capo_cost_explorer.types.lookback_period_in_days.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.lookback_period_in_days._deserialize_aws_json_1_1(
                 data["LookbackPeriodInDays"]
             )
         )

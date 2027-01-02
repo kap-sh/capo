@@ -22,42 +22,42 @@ class RowLevelResultsOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RowLevelResultsOptions) -> dict:
+def _serialize_aws_json_1_1(value: RowLevelResultsOptions) -> dict:
     out: dict = {}
     if "max_rows_to_write" in value:
         out["MaxRowsToWrite"] = value["max_rows_to_write"]
     if "result_type" in value:
         import capo_glue.types.result_type_enum
 
-        out["ResultType"] = capo_glue.types.result_type_enum.serialize_aws_json_1_1(
+        out["ResultType"] = capo_glue.types.result_type_enum._serialize_aws_json_1_1(
             value["result_type"]
         )
     if "catalog_table_config" in value:
         import capo_glue.types.catalog_table_config_options
 
         out["CatalogTableConfig"] = (
-            capo_glue.types.catalog_table_config_options.serialize_aws_json_1_1(
+            capo_glue.types.catalog_table_config_options._serialize_aws_json_1_1(
                 value["catalog_table_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RowLevelResultsOptions:
+def _deserialize_aws_json_1_1(data: dict) -> RowLevelResultsOptions:
     out: RowLevelResultsOptions = {}  # type: ignore[typeddict-item]
     if data.get("MaxRowsToWrite") is not None:
         out["max_rows_to_write"] = data["MaxRowsToWrite"]
     if data.get("ResultType") is not None:
         import capo_glue.types.result_type_enum
 
-        out["result_type"] = capo_glue.types.result_type_enum.deserialize_aws_json_1_1(
+        out["result_type"] = capo_glue.types.result_type_enum._deserialize_aws_json_1_1(
             data["ResultType"]
         )
     if data.get("CatalogTableConfig") is not None:
         import capo_glue.types.catalog_table_config_options
 
         out["catalog_table_config"] = (
-            capo_glue.types.catalog_table_config_options.deserialize_aws_json_1_1(
+            capo_glue.types.catalog_table_config_options._deserialize_aws_json_1_1(
                 data["CatalogTableConfig"]
             )
         )

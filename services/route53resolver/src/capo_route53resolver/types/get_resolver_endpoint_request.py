@@ -14,7 +14,7 @@ class GetResolverEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResolverEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetResolverEndpointRequest) -> dict:
     out: dict = {}
     out["ResolverEndpointId"] = value["resolver_endpoint_id"]
     return out

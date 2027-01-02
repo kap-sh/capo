@@ -14,12 +14,12 @@ class GetTrustStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTrustStoreResponse:
+def _deserialize_json(data: dict) -> GetTrustStoreResponse:
     out: GetTrustStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("trustStore") is not None:
         import capo_workspaces_web.types.trust_store
 
-        out["trust_store"] = capo_workspaces_web.types.trust_store.deserialize_json(
+        out["trust_store"] = capo_workspaces_web.types.trust_store._deserialize_json(
             data["trustStore"]
         )
     return out

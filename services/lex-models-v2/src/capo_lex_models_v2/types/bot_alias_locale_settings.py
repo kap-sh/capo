@@ -19,21 +19,21 @@ class BotAliasLocaleSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotAliasLocaleSettings) -> dict:
+def _serialize_json(value: BotAliasLocaleSettings) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "code_hook_specification" in value:
         import capo_lex_models_v2.types.code_hook_specification
 
         out["codeHookSpecification"] = (
-            capo_lex_models_v2.types.code_hook_specification.serialize_json(
+            capo_lex_models_v2.types.code_hook_specification._serialize_json(
                 value["code_hook_specification"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BotAliasLocaleSettings:
+def _deserialize_json(data: dict) -> BotAliasLocaleSettings:
     out: BotAliasLocaleSettings = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> BotAliasLocaleSettings:
         import capo_lex_models_v2.types.code_hook_specification
 
         out["code_hook_specification"] = (
-            capo_lex_models_v2.types.code_hook_specification.deserialize_json(
+            capo_lex_models_v2.types.code_hook_specification._deserialize_json(
                 data["codeHookSpecification"]
             )
         )

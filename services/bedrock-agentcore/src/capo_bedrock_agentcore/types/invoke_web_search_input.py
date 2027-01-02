@@ -28,7 +28,7 @@ class InvokeWebSearchInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeWebSearchInput) -> dict:
+def _serialize_json(value: InvokeWebSearchInput) -> dict:
     out: dict = {}
     out["searchQuery"] = value["search_query"]
     if "max_results" in value:
@@ -36,14 +36,16 @@ def serialize_json(value: InvokeWebSearchInput) -> dict:
     if "filters" in value:
         import capo_bedrock_agentcore.types.web_search_filters
 
-        out["filters"] = capo_bedrock_agentcore.types.web_search_filters.serialize_json(
-            value["filters"]
+        out["filters"] = (
+            capo_bedrock_agentcore.types.web_search_filters._serialize_json(
+                value["filters"]
+            )
         )
     if "user_location" in value:
         import capo_bedrock_agentcore.types.web_search_user_location
 
         out["userLocation"] = (
-            capo_bedrock_agentcore.types.web_search_user_location.serialize_json(
+            capo_bedrock_agentcore.types.web_search_user_location._serialize_json(
                 value["user_location"]
             )
         )

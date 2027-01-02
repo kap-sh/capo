@@ -25,13 +25,13 @@ class MediaStreamSink(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaStreamSink) -> dict:
+def _serialize_json(value: MediaStreamSink) -> dict:
     out: dict = {}
     out["SinkArn"] = value["sink_arn"]
     import capo_chime_sdk_media_pipelines.types.media_stream_pipeline_sink_type
 
     out["SinkType"] = (
-        capo_chime_sdk_media_pipelines.types.media_stream_pipeline_sink_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.media_stream_pipeline_sink_type._serialize_json(
             value["sink_type"]
         )
     )
@@ -39,14 +39,14 @@ def serialize_json(value: MediaStreamSink) -> dict:
     import capo_chime_sdk_media_pipelines.types.media_stream_type
 
     out["MediaStreamType"] = (
-        capo_chime_sdk_media_pipelines.types.media_stream_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.media_stream_type._serialize_json(
             value["media_stream_type"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MediaStreamSink:
+def _deserialize_json(data: dict) -> MediaStreamSink:
     out: MediaStreamSink = {}  # type: ignore[typeddict-item]
     if data.get("SinkArn") is not None:
         out["sink_arn"] = data["SinkArn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> MediaStreamSink:
         import capo_chime_sdk_media_pipelines.types.media_stream_pipeline_sink_type
 
         out["sink_type"] = (
-            capo_chime_sdk_media_pipelines.types.media_stream_pipeline_sink_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_stream_pipeline_sink_type._deserialize_json(
                 data["SinkType"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> MediaStreamSink:
         import capo_chime_sdk_media_pipelines.types.media_stream_type
 
         out["media_stream_type"] = (
-            capo_chime_sdk_media_pipelines.types.media_stream_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_stream_type._deserialize_json(
                 data["MediaStreamType"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> MediaStreamSink:
     return out
 
 
-def redact_sensitive(value: MediaStreamSink) -> dict[str, Any]:
+def _redact_sensitive(value: MediaStreamSink) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sink_arn" in value:
         out["sink_arn"] = "*** Sensitive Data Redacted ***"

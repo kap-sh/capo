@@ -22,7 +22,7 @@ class DeletePremiumRepositoryPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeletePremiumRepositoryPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeletePremiumRepositoryPolicyResponse:
     out: DeletePremiumRepositoryPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]

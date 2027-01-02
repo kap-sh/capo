@@ -20,11 +20,11 @@ class PutAuditEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAuditEventsRequest) -> dict:
+def _serialize_json(value: PutAuditEventsRequest) -> dict:
     out: dict = {}
     import capo_cloudtrail_data.types.audit_events
 
-    out["auditEvents"] = capo_cloudtrail_data.types.audit_events.serialize_json(
+    out["auditEvents"] = capo_cloudtrail_data.types.audit_events._serialize_json(
         value["audit_events"]
     )
     return out

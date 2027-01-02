@@ -35,7 +35,7 @@ class FirewallDomainListsItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FirewallDomainListsItem:
+def _deserialize_json(data: dict) -> FirewallDomainListsItem:
     out: FirewallDomainListsItem = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> FirewallDomainListsItem:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["created_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> FirewallDomainListsItem:
         import capo_route53globalresolver.types.cr_resource_status
 
         out["status"] = (
-            capo_route53globalresolver.types.cr_resource_status.deserialize_json(
+            capo_route53globalresolver.types.cr_resource_status._deserialize_json(
                 data["status"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> FirewallDomainListsItem:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["updated_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["updatedAt"]
             )
         )

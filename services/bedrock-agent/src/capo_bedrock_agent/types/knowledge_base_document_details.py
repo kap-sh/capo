@@ -11,7 +11,7 @@ KnowledgeBaseDocumentDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> KnowledgeBaseDocumentDetails:
+def _deserialize_json(data: list) -> KnowledgeBaseDocumentDetails:
     import capo_bedrock_agent.types.knowledge_base_document_detail
 
     out: KnowledgeBaseDocumentDetails = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> KnowledgeBaseDocumentDetails:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.knowledge_base_document_detail.deserialize_json(
+            capo_bedrock_agent.types.knowledge_base_document_detail._deserialize_json(
                 item
             )
         )

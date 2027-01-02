@@ -25,12 +25,12 @@ ExtractionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExtractionConfiguration:
+def _deserialize_json(data: dict) -> ExtractionConfiguration:
     if data.get("customExtractionConfiguration") is not None:
         import capo_bedrock_agentcore_control.types.custom_extraction_configuration
 
         return {
-            "customExtractionConfiguration": capo_bedrock_agentcore_control.types.custom_extraction_configuration.deserialize_json(
+            "customExtractionConfiguration": capo_bedrock_agentcore_control.types.custom_extraction_configuration._deserialize_json(
                 data["customExtractionConfiguration"]
             )
         }
@@ -43,13 +43,13 @@ def deserialize_json(data: dict) -> ExtractionConfiguration:
         raise DeserializationError("ExtractionConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: ExtractionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ExtractionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customExtractionConfiguration" in value:
         import capo_bedrock_agentcore_control.types.custom_extraction_configuration
 
         out["customExtractionConfiguration"] = (
-            capo_bedrock_agentcore_control.types.custom_extraction_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.custom_extraction_configuration._redact_sensitive(
                 value["customExtractionConfiguration"]
             )
         )

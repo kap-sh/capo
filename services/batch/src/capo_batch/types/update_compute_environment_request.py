@@ -40,21 +40,21 @@ class UpdateComputeEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateComputeEnvironmentRequest) -> dict:
+def _serialize_json(value: UpdateComputeEnvironmentRequest) -> dict:
     out: dict = {}
     if "compute_environment" in value:
         out["computeEnvironment"] = value["compute_environment"]
     if "state" in value:
         import capo_batch.types.ce_state
 
-        out["state"] = capo_batch.types.ce_state.serialize_json(value["state"])
+        out["state"] = capo_batch.types.ce_state._serialize_json(value["state"])
     if "unmanagedv_cpus" in value:
         out["unmanagedvCpus"] = value["unmanagedv_cpus"]
     if "compute_resources" in value:
         import capo_batch.types.compute_resource_update
 
         out["computeResources"] = (
-            capo_batch.types.compute_resource_update.serialize_json(
+            capo_batch.types.compute_resource_update._serialize_json(
                 value["compute_resources"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: UpdateComputeEnvironmentRequest) -> dict:
     if "update_policy" in value:
         import capo_batch.types.update_policy
 
-        out["updatePolicy"] = capo_batch.types.update_policy.serialize_json(
+        out["updatePolicy"] = capo_batch.types.update_policy._serialize_json(
             value["update_policy"]
         )
     if "context" in value:
@@ -71,14 +71,14 @@ def serialize_json(value: UpdateComputeEnvironmentRequest) -> dict:
     if "ecs_settings" in value:
         import capo_batch.types.ecs_settings
 
-        out["ecsSettings"] = capo_batch.types.ecs_settings.serialize_json(
+        out["ecsSettings"] = capo_batch.types.ecs_settings._serialize_json(
             value["ecs_settings"]
         )
     if "eks_configuration" in value:
         import capo_batch.types.eks_configuration_update
 
         out["eksConfiguration"] = (
-            capo_batch.types.eks_configuration_update.serialize_json(
+            capo_batch.types.eks_configuration_update._serialize_json(
                 value["eks_configuration"]
             )
         )

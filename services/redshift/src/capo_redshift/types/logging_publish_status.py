@@ -18,14 +18,14 @@ class LoggingPublishStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoggingPublishStatus:
+def _deserialize_query(el: Element) -> LoggingPublishStatus:
     out: LoggingPublishStatus = {}  # type: ignore[typeddict-item]
     child_s3_tables = el.find("S3Tables")
     if child_s3_tables is not None:
         import capo_redshift.types.s3_table_publish_status
 
         out["s3_tables"] = (
-            capo_redshift.types.s3_table_publish_status.deserialize_query(
+            capo_redshift.types.s3_table_publish_status._deserialize_query(
                 child_s3_tables
             )
         )

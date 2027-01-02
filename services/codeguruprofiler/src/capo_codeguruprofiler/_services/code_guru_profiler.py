@@ -196,7 +196,7 @@ class CodeGuruProfilerClient:
         # resources
         self.profiling_group = ProfilingGroup(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CodeGuruProfilerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -273,7 +273,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindingsReportAccountSummary")
         )
         input_: capo_codeguruprofiler.types.get_findings_report_account_summary_request.GetFindingsReportAccountSummaryRequest = {}
@@ -350,7 +350,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_codeguruprofiler.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -399,7 +399,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_codeguruprofiler.types.tag_resource_request.TagResourceRequest = {
@@ -449,7 +449,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_codeguruprofiler.types.untag_resource_request.UntagResourceRequest = {
@@ -513,7 +513,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProfilingGroup")
         )
         input_: capo_codeguruprofiler.types.create_profiling_group_request.CreateProfilingGroupRequest = {
@@ -570,7 +570,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProfilingGroup")
         )
         input_: capo_codeguruprofiler.types.describe_profiling_group_request.DescribeProfilingGroupRequest = {
@@ -621,7 +621,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProfilingGroup")
         )
         input_: capo_codeguruprofiler.types.update_profiling_group_request.UpdateProfilingGroupRequest = {
@@ -671,7 +671,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfilingGroup")
         )
         input_: capo_codeguruprofiler.types.delete_profiling_group_request.DeleteProfilingGroupRequest = {
@@ -725,7 +725,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfilingGroups")
         )
         input_: capo_codeguruprofiler.types.list_profiling_groups_request.ListProfilingGroupsRequest = {}
@@ -807,7 +807,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddNotificationChannels")
         )
         input_: capo_codeguruprofiler.types.add_notification_channels_request.AddNotificationChannelsRequest = {
@@ -870,7 +870,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetFrameMetricData")
         )
         input_: capo_codeguruprofiler.types.batch_get_frame_metric_data_request.BatchGetFrameMetricDataRequest = {
@@ -934,7 +934,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfigureAgent")
         )
         input_: capo_codeguruprofiler.types.configure_agent_request.ConfigureAgentRequest = {
@@ -986,7 +986,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNotificationConfiguration")
         )
         input_: capo_codeguruprofiler.types.get_notification_configuration_request.GetNotificationConfigurationRequest = {
@@ -1033,7 +1033,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicy")
         )
         input_: capo_codeguruprofiler.types.get_policy_request.GetPolicyRequest = {
@@ -1091,7 +1091,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProfile")
         )
         input_: capo_codeguruprofiler.types.get_profile_request.GetProfileRequest = {
@@ -1155,7 +1155,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRecommendations")
         )
         input_: capo_codeguruprofiler.types.get_recommendations_request.GetRecommendationsRequest = {
@@ -1221,7 +1221,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindingsReports")
         )
         input_: capo_codeguruprofiler.types.list_findings_reports_request.ListFindingsReportsRequest = {
@@ -1325,7 +1325,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProfileTimes")
         )
         input_: capo_codeguruprofiler.types.list_profile_times_request.ListProfileTimesRequest = {
@@ -1426,7 +1426,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PostAgentProfile")
         )
         input_: capo_codeguruprofiler.types.post_agent_profile_request.PostAgentProfileRequest = {
@@ -1488,7 +1488,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPermission")
         )
         input_: capo_codeguruprofiler.types.put_permission_request.PutPermissionRequest = {
@@ -1542,7 +1542,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveNotificationChannel")
         )
         input_: capo_codeguruprofiler.types.remove_notification_channel_request.RemoveNotificationChannelRequest = {
@@ -1596,7 +1596,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemovePermission")
         )
         input_: capo_codeguruprofiler.types.remove_permission_request.RemovePermissionRequest = {
@@ -1652,7 +1652,7 @@ class CodeGuruProfilerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubmitFeedback")
         )
         input_: capo_codeguruprofiler.types.submit_feedback_request.SubmitFeedbackRequest = {

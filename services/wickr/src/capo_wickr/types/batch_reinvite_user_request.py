@@ -20,15 +20,15 @@ class BatchReinviteUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchReinviteUserRequest) -> dict:
+def _serialize_json(value: BatchReinviteUserRequest) -> dict:
     out: dict = {}
     import capo_wickr.types.user_ids
 
-    out["userIds"] = capo_wickr.types.user_ids.serialize_json(value["user_ids"])
+    out["userIds"] = capo_wickr.types.user_ids._serialize_json(value["user_ids"])
     return out
 
 
-def redact_sensitive(value: BatchReinviteUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchReinviteUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

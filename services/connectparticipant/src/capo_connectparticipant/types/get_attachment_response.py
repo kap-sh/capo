@@ -26,7 +26,7 @@ class GetAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAttachmentResponse:
+def _deserialize_json(data: dict) -> GetAttachmentResponse:
     out: GetAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]

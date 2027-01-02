@@ -15,26 +15,26 @@ class MotionGraphicsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MotionGraphicsSettings) -> dict:
+def _serialize_json(value: MotionGraphicsSettings) -> dict:
     out: dict = {}
     if "html_motion_graphics_settings" in value:
         import capo_medialive.types.html_motion_graphics_settings
 
         out["htmlMotionGraphicsSettings"] = (
-            capo_medialive.types.html_motion_graphics_settings.serialize_json(
+            capo_medialive.types.html_motion_graphics_settings._serialize_json(
                 value["html_motion_graphics_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MotionGraphicsSettings:
+def _deserialize_json(data: dict) -> MotionGraphicsSettings:
     out: MotionGraphicsSettings = {}  # type: ignore[typeddict-item]
     if data.get("htmlMotionGraphicsSettings") is not None:
         import capo_medialive.types.html_motion_graphics_settings
 
         out["html_motion_graphics_settings"] = (
-            capo_medialive.types.html_motion_graphics_settings.deserialize_json(
+            capo_medialive.types.html_motion_graphics_settings._deserialize_json(
                 data["htmlMotionGraphicsSettings"]
             )
         )

@@ -17,32 +17,32 @@ class CostCategorySplitChargeRuleParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostCategorySplitChargeRuleParameter) -> dict:
+def _serialize_aws_json_1_1(value: CostCategorySplitChargeRuleParameter) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.cost_category_split_charge_rule_parameter_type
 
     out["Type"] = (
-        capo_cost_explorer.types.cost_category_split_charge_rule_parameter_type.serialize_aws_json_1_1(
+        capo_cost_explorer.types.cost_category_split_charge_rule_parameter_type._serialize_aws_json_1_1(
             value["type"]
         )
     )
     import capo_cost_explorer.types.cost_category_split_charge_rule_parameter_values_list
 
     out["Values"] = (
-        capo_cost_explorer.types.cost_category_split_charge_rule_parameter_values_list.serialize_aws_json_1_1(
+        capo_cost_explorer.types.cost_category_split_charge_rule_parameter_values_list._serialize_aws_json_1_1(
             value["values"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CostCategorySplitChargeRuleParameter:
+def _deserialize_aws_json_1_1(data: dict) -> CostCategorySplitChargeRuleParameter:
     out: CostCategorySplitChargeRuleParameter = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_cost_explorer.types.cost_category_split_charge_rule_parameter_type
 
         out["type"] = (
-            capo_cost_explorer.types.cost_category_split_charge_rule_parameter_type.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_split_charge_rule_parameter_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategorySplitChargeRuleParameter
         import capo_cost_explorer.types.cost_category_split_charge_rule_parameter_values_list
 
         out["values"] = (
-            capo_cost_explorer.types.cost_category_split_charge_rule_parameter_values_list.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_split_charge_rule_parameter_values_list._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )

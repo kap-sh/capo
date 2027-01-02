@@ -19,14 +19,14 @@ class NestedFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NestedFilters) -> dict:
+def _serialize_aws_json_1_1(value: NestedFilters) -> dict:
     out: dict = {}
     if "nested_property_name" in value:
         out["NestedPropertyName"] = value["nested_property_name"]
     if "filters" in value:
         import capo_sagemaker.types.filter_list
 
-        out["Filters"] = capo_sagemaker.types.filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_sagemaker.types.filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     return out

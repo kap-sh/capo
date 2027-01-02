@@ -16,13 +16,13 @@ class DisassociateExternalConnectionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateExternalConnectionResult:
+def _deserialize_json(data: dict) -> DisassociateExternalConnectionResult:
     out: DisassociateExternalConnectionResult = {}  # type: ignore[typeddict-item]
     if data.get("repository") is not None:
         import capo_codeartifact.types.repository_description
 
         out["repository"] = (
-            capo_codeartifact.types.repository_description.deserialize_json(
+            capo_codeartifact.types.repository_description._deserialize_json(
                 data["repository"]
             )
         )

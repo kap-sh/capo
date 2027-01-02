@@ -19,7 +19,7 @@ class GetUtterancesViewResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUtterancesViewResponse:
+def _deserialize_json(data: dict) -> GetUtterancesViewResponse:
     out: GetUtterancesViewResponse = {}  # type: ignore[typeddict-item]
     if data.get("botName") is not None:
         out["bot_name"] = data["botName"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> GetUtterancesViewResponse:
         import capo_lex_model_building_service.types.lists_of_utterances
 
         out["utterances"] = (
-            capo_lex_model_building_service.types.lists_of_utterances.deserialize_json(
+            capo_lex_model_building_service.types.lists_of_utterances._deserialize_json(
                 data["utterances"]
             )
         )

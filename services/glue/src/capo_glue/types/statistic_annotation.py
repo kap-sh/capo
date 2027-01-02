@@ -24,7 +24,7 @@ class StatisticAnnotation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StatisticAnnotation:
+def _deserialize_aws_json_1_1(data: dict) -> StatisticAnnotation:
     out: StatisticAnnotation = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:
         out["profile_id"] = data["ProfileId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatisticAnnotation:
         import capo_glue.types.timestamp
 
         out["statistic_recorded_on"] = (
-            capo_glue.types.timestamp.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp._deserialize_aws_json_1_1(
                 data["StatisticRecordedOn"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> StatisticAnnotation:
         import capo_glue.types.timestamped_inclusion_annotation
 
         out["inclusion_annotation"] = (
-            capo_glue.types.timestamped_inclusion_annotation.deserialize_aws_json_1_1(
+            capo_glue.types.timestamped_inclusion_annotation._deserialize_aws_json_1_1(
                 data["InclusionAnnotation"]
             )
         )

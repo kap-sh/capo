@@ -21,13 +21,13 @@ class BarSeriesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BarSeriesItem) -> dict:
+def _serialize_json(value: BarSeriesItem) -> dict:
     out: dict = {}
     if "field_bar_series_item" in value:
         import capo_quicksight.types.field_bar_series_item
 
         out["FieldBarSeriesItem"] = (
-            capo_quicksight.types.field_bar_series_item.serialize_json(
+            capo_quicksight.types.field_bar_series_item._serialize_json(
                 value["field_bar_series_item"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: BarSeriesItem) -> dict:
         import capo_quicksight.types.data_field_bar_series_item
 
         out["DataFieldBarSeriesItem"] = (
-            capo_quicksight.types.data_field_bar_series_item.serialize_json(
+            capo_quicksight.types.data_field_bar_series_item._serialize_json(
                 value["data_field_bar_series_item"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BarSeriesItem:
+def _deserialize_json(data: dict) -> BarSeriesItem:
     out: BarSeriesItem = {}  # type: ignore[typeddict-item]
     if data.get("FieldBarSeriesItem") is not None:
         import capo_quicksight.types.field_bar_series_item
 
         out["field_bar_series_item"] = (
-            capo_quicksight.types.field_bar_series_item.deserialize_json(
+            capo_quicksight.types.field_bar_series_item._deserialize_json(
                 data["FieldBarSeriesItem"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> BarSeriesItem:
         import capo_quicksight.types.data_field_bar_series_item
 
         out["data_field_bar_series_item"] = (
-            capo_quicksight.types.data_field_bar_series_item.deserialize_json(
+            capo_quicksight.types.data_field_bar_series_item._deserialize_json(
                 data["DataFieldBarSeriesItem"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BarSeriesItem) -> dict[str, Any]:
+def _redact_sensitive(value: BarSeriesItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_field_bar_series_item" in value:
         import capo_quicksight.types.data_field_bar_series_item
 
         out["data_field_bar_series_item"] = (
-            capo_quicksight.types.data_field_bar_series_item.redact_sensitive(
+            capo_quicksight.types.data_field_bar_series_item._redact_sensitive(
                 value["data_field_bar_series_item"]
             )
         )

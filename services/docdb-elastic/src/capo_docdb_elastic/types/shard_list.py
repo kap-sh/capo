@@ -9,12 +9,12 @@ ShardList: TypeAlias = list["capo_docdb_elastic.types.shard.Shard"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ShardList:
+def _deserialize_json(data: list) -> ShardList:
     import capo_docdb_elastic.types.shard
 
     out: ShardList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_docdb_elastic.types.shard.deserialize_json(item))
+        out.append(capo_docdb_elastic.types.shard._deserialize_json(item))
     return out

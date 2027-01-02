@@ -22,27 +22,27 @@ class GetCredentialReportResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetCredentialReportResponse:
+def _deserialize_query(el: Element) -> GetCredentialReportResponse:
     out: GetCredentialReportResponse = {}  # type: ignore[typeddict-item]
     child_content = el.find("Content")
     if child_content is not None:
         import capo_iam.types.report_content_type
 
-        out["content"] = capo_iam.types.report_content_type.deserialize_query(
+        out["content"] = capo_iam.types.report_content_type._deserialize_query(
             child_content
         )
     child_report_format = el.find("ReportFormat")
     if child_report_format is not None:
         import capo_iam.types.report_format_type
 
-        out["report_format"] = capo_iam.types.report_format_type.deserialize_query(
+        out["report_format"] = capo_iam.types.report_format_type._deserialize_query(
             child_report_format
         )
     child_generated_time = el.find("GeneratedTime")
     if child_generated_time is not None:
         import capo_iam.types.date_type
 
-        out["generated_time"] = capo_iam.types.date_type.deserialize_query(
+        out["generated_time"] = capo_iam.types.date_type._deserialize_query(
             child_generated_time
         )
     return out

@@ -8,6 +8,6 @@ class StartTelemetryPipelineRefreshOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartTelemetryPipelineRefreshOutput:
+def _deserialize_json(data: dict) -> StartTelemetryPipelineRefreshOutput:
     out: StartTelemetryPipelineRefreshOutput = {}  # type: ignore[typeddict-item]
     return out

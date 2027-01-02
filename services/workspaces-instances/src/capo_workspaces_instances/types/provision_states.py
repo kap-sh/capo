@@ -11,13 +11,13 @@ ProvisionStates: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProvisionStates) -> list:
+def _serialize_aws_json_1_0(value: ProvisionStates) -> list:
     import capo_workspaces_instances.types.provision_state_enum
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.provision_state_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.provision_state_enum._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,12 +25,12 @@ def serialize_aws_json_1_0(value: ProvisionStates) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProvisionStates) -> list:
+def _serialize_cbor(value: ProvisionStates) -> list:
     import capo_workspaces_instances.types.provision_state_enum
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.provision_state_enum.serialize_cbor(item)
+            capo_workspaces_instances.types.provision_state_enum._serialize_cbor(item)
         )
     return out

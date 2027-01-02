@@ -40,9 +40,9 @@ CommercialRegion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommercialRegion) -> str:
+def _serialize_json(value: CommercialRegion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CommercialRegion:
+def _deserialize_json(data: str) -> CommercialRegion:
     return cast(CommercialRegion, data)

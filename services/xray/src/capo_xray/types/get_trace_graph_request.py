@@ -17,11 +17,11 @@ class GetTraceGraphRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTraceGraphRequest) -> dict:
+def _serialize_json(value: GetTraceGraphRequest) -> dict:
     out: dict = {}
     import capo_xray.types.trace_id_list
 
-    out["TraceIds"] = capo_xray.types.trace_id_list.serialize_json(value["trace_ids"])
+    out["TraceIds"] = capo_xray.types.trace_id_list._serialize_json(value["trace_ids"])
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out

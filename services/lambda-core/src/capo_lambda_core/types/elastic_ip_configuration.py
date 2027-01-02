@@ -14,20 +14,20 @@ class ElasticIpConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElasticIpConfiguration) -> dict:
+def _serialize_json(value: ElasticIpConfiguration) -> dict:
     out: dict = {}
     import capo_lambda_core.types.elastic_ip_type
 
-    out["Type"] = capo_lambda_core.types.elastic_ip_type.serialize_json(value["type"])
+    out["Type"] = capo_lambda_core.types.elastic_ip_type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> ElasticIpConfiguration:
+def _deserialize_json(data: dict) -> ElasticIpConfiguration:
     out: ElasticIpConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_lambda_core.types.elastic_ip_type
 
-        out["type"] = capo_lambda_core.types.elastic_ip_type.deserialize_json(
+        out["type"] = capo_lambda_core.types.elastic_ip_type._deserialize_json(
             data["Type"]
         )
     else:

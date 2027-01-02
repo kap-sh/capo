@@ -24,14 +24,14 @@ class UpdateCertificateAuthorityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCertificateAuthorityRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCertificateAuthorityRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     if "revocation_configuration" in value:
         import capo_acm_pca.types.revocation_configuration
 
         out["RevocationConfiguration"] = (
-            capo_acm_pca.types.revocation_configuration.serialize_aws_json_1_1(
+            capo_acm_pca.types.revocation_configuration._serialize_aws_json_1_1(
                 value["revocation_configuration"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateCertificateAuthorityRequest) -> dict:
         import capo_acm_pca.types.certificate_authority_status
 
         out["Status"] = (
-            capo_acm_pca.types.certificate_authority_status.serialize_aws_json_1_1(
+            capo_acm_pca.types.certificate_authority_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -47,21 +47,21 @@ def serialize_aws_json_1_1(value: UpdateCertificateAuthorityRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateCertificateAuthorityRequest) -> dict:
+def _serialize_cbor(value: UpdateCertificateAuthorityRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     if "revocation_configuration" in value:
         import capo_acm_pca.types.revocation_configuration
 
         out["RevocationConfiguration"] = (
-            capo_acm_pca.types.revocation_configuration.serialize_cbor(
+            capo_acm_pca.types.revocation_configuration._serialize_cbor(
                 value["revocation_configuration"]
             )
         )
     if "status" in value:
         import capo_acm_pca.types.certificate_authority_status
 
-        out["Status"] = capo_acm_pca.types.certificate_authority_status.serialize_cbor(
+        out["Status"] = capo_acm_pca.types.certificate_authority_status._serialize_cbor(
             value["status"]
         )
     return out

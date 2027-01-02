@@ -14,14 +14,14 @@ class BatchGetRepositoryScanningConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: BatchGetRepositoryScanningConfigurationRequest,
 ) -> dict:
     out: dict = {}
     import capo_ecr.types.scanning_configuration_repository_name_list
 
     out["repositoryNames"] = (
-        capo_ecr.types.scanning_configuration_repository_name_list.serialize_aws_json_1_1(
+        capo_ecr.types.scanning_configuration_repository_name_list._serialize_aws_json_1_1(
             value["repository_names"]
         )
     )

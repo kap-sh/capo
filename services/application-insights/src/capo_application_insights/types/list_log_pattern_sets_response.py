@@ -29,7 +29,7 @@ class ListLogPatternSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLogPatternSetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListLogPatternSetsResponse:
     out: ListLogPatternSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:
         out["resource_group_name"] = data["ResourceGroupName"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListLogPatternSetsResponse:
         import capo_application_insights.types.log_pattern_set_list
 
         out["log_pattern_sets"] = (
-            capo_application_insights.types.log_pattern_set_list.deserialize_aws_json_1_1(
+            capo_application_insights.types.log_pattern_set_list._deserialize_aws_json_1_1(
                 data["LogPatternSets"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListLogPatternSetsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListLogPatternSetsResponse:
+def _deserialize_cbor(data: dict) -> ListLogPatternSetsResponse:
     out: ListLogPatternSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceGroupName") is not None:
         out["resource_group_name"] = data["ResourceGroupName"]
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> ListLogPatternSetsResponse:
         import capo_application_insights.types.log_pattern_set_list
 
         out["log_pattern_sets"] = (
-            capo_application_insights.types.log_pattern_set_list.deserialize_cbor(
+            capo_application_insights.types.log_pattern_set_list._deserialize_cbor(
                 data["LogPatternSets"]
             )
         )

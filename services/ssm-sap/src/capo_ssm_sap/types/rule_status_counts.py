@@ -17,7 +17,7 @@ class RuleStatusCounts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuleStatusCounts:
+def _deserialize_json(data: dict) -> RuleStatusCounts:
     out: RuleStatusCounts = {}  # type: ignore[typeddict-item]
     if data.get("Failed") is not None:
         out["failed"] = data["Failed"]

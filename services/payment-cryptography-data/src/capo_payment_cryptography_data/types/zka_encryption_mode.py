@@ -6,5 +6,5 @@ ZkaEncryptionMode: TypeAlias = Literal["CBC",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ZkaEncryptionMode) -> str:
+def _serialize_json(value: ZkaEncryptionMode) -> str:
     return value

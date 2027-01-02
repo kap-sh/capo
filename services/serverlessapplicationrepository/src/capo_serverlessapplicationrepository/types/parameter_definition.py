@@ -63,7 +63,7 @@ class ParameterDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParameterDefinition:
+def _deserialize_json(data: dict) -> ParameterDefinition:
     out: ParameterDefinition = {}  # type: ignore[typeddict-item]
     if data.get("allowedPattern") is not None:
         out["allowed_pattern"] = data["allowedPattern"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ParameterDefinition:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["allowed_values"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.deserialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._deserialize_json(
                 data["allowedValues"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ParameterDefinition:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["referenced_by_resources"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.deserialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._deserialize_json(
                 data["referencedByResources"]
             )
         )

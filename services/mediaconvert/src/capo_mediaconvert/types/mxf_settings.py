@@ -34,33 +34,33 @@ class MxfSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MxfSettings) -> dict:
+def _serialize_json(value: MxfSettings) -> dict:
     out: dict = {}
     if "afd_signaling" in value:
         import capo_mediaconvert.types.mxf_afd_signaling
 
-        out["afdSignaling"] = capo_mediaconvert.types.mxf_afd_signaling.serialize_json(
+        out["afdSignaling"] = capo_mediaconvert.types.mxf_afd_signaling._serialize_json(
             value["afd_signaling"]
         )
     if "as10_profile_settings" in value:
         import capo_mediaconvert.types.mxf_as10_profile_settings
 
         out["as10ProfileSettings"] = (
-            capo_mediaconvert.types.mxf_as10_profile_settings.serialize_json(
+            capo_mediaconvert.types.mxf_as10_profile_settings._serialize_json(
                 value["as10_profile_settings"]
             )
         )
     if "profile" in value:
         import capo_mediaconvert.types.mxf_profile
 
-        out["profile"] = capo_mediaconvert.types.mxf_profile.serialize_json(
+        out["profile"] = capo_mediaconvert.types.mxf_profile._serialize_json(
             value["profile"]
         )
     if "uncompressed_audio_wrapping" in value:
         import capo_mediaconvert.types.mxf_uncompressed_audio_wrapping
 
         out["uncompressedAudioWrapping"] = (
-            capo_mediaconvert.types.mxf_uncompressed_audio_wrapping.serialize_json(
+            capo_mediaconvert.types.mxf_uncompressed_audio_wrapping._serialize_json(
                 value["uncompressed_audio_wrapping"]
             )
         )
@@ -68,20 +68,20 @@ def serialize_json(value: MxfSettings) -> dict:
         import capo_mediaconvert.types.mxf_xavc_profile_settings
 
         out["xavcProfileSettings"] = (
-            capo_mediaconvert.types.mxf_xavc_profile_settings.serialize_json(
+            capo_mediaconvert.types.mxf_xavc_profile_settings._serialize_json(
                 value["xavc_profile_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MxfSettings:
+def _deserialize_json(data: dict) -> MxfSettings:
     out: MxfSettings = {}  # type: ignore[typeddict-item]
     if data.get("afdSignaling") is not None:
         import capo_mediaconvert.types.mxf_afd_signaling
 
         out["afd_signaling"] = (
-            capo_mediaconvert.types.mxf_afd_signaling.deserialize_json(
+            capo_mediaconvert.types.mxf_afd_signaling._deserialize_json(
                 data["afdSignaling"]
             )
         )
@@ -89,21 +89,21 @@ def deserialize_json(data: dict) -> MxfSettings:
         import capo_mediaconvert.types.mxf_as10_profile_settings
 
         out["as10_profile_settings"] = (
-            capo_mediaconvert.types.mxf_as10_profile_settings.deserialize_json(
+            capo_mediaconvert.types.mxf_as10_profile_settings._deserialize_json(
                 data["as10ProfileSettings"]
             )
         )
     if data.get("profile") is not None:
         import capo_mediaconvert.types.mxf_profile
 
-        out["profile"] = capo_mediaconvert.types.mxf_profile.deserialize_json(
+        out["profile"] = capo_mediaconvert.types.mxf_profile._deserialize_json(
             data["profile"]
         )
     if data.get("uncompressedAudioWrapping") is not None:
         import capo_mediaconvert.types.mxf_uncompressed_audio_wrapping
 
         out["uncompressed_audio_wrapping"] = (
-            capo_mediaconvert.types.mxf_uncompressed_audio_wrapping.deserialize_json(
+            capo_mediaconvert.types.mxf_uncompressed_audio_wrapping._deserialize_json(
                 data["uncompressedAudioWrapping"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> MxfSettings:
         import capo_mediaconvert.types.mxf_xavc_profile_settings
 
         out["xavc_profile_settings"] = (
-            capo_mediaconvert.types.mxf_xavc_profile_settings.deserialize_json(
+            capo_mediaconvert.types.mxf_xavc_profile_settings._deserialize_json(
                 data["xavcProfileSettings"]
             )
         )

@@ -11,20 +11,20 @@ AssetBundleImportJobVPCConnectionOverrideTagsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobVPCConnectionOverrideTagsList) -> list:
+def _serialize_json(value: AssetBundleImportJobVPCConnectionOverrideTagsList) -> list:
     import capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AssetBundleImportJobVPCConnectionOverrideTagsList:
+def _deserialize_json(data: list) -> AssetBundleImportJobVPCConnectionOverrideTagsList:
     import capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags
 
     out: AssetBundleImportJobVPCConnectionOverrideTagsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AssetBundleImportJobVPCConnectionOverrideTag
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_vpc_connection_override_tags._deserialize_json(
                 item
             )
         )

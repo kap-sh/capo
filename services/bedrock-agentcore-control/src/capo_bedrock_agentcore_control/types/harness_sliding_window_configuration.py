@@ -9,14 +9,14 @@ class HarnessSlidingWindowConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessSlidingWindowConfiguration) -> dict:
+def _serialize_json(value: HarnessSlidingWindowConfiguration) -> dict:
     out: dict = {}
     if "messages_count" in value:
         out["messagesCount"] = value["messages_count"]
     return out
 
 
-def deserialize_json(data: dict) -> HarnessSlidingWindowConfiguration:
+def _deserialize_json(data: dict) -> HarnessSlidingWindowConfiguration:
     out: HarnessSlidingWindowConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("messagesCount") is not None:
         out["messages_count"] = data["messagesCount"]

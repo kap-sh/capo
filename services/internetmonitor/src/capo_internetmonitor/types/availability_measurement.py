@@ -13,7 +13,7 @@ class AvailabilityMeasurement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AvailabilityMeasurement:
+def _deserialize_json(data: dict) -> AvailabilityMeasurement:
     out: AvailabilityMeasurement = {}  # type: ignore[typeddict-item]
     if data.get("ExperienceScore") is not None:
         out["experience_score"] = float(data["ExperienceScore"])

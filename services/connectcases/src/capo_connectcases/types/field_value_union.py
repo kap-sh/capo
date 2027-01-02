@@ -42,7 +42,7 @@ FieldValueUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldValueUnion) -> dict:
+def _serialize_json(value: FieldValueUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FieldValueUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -67,7 +67,7 @@ def serialize_json(value: FieldValueUnion) -> dict:
         import capo_connectcases.types.empty_field_value
 
         return {
-            "emptyValue": capo_connectcases.types.empty_field_value.serialize_json(
+            "emptyValue": capo_connectcases.types.empty_field_value._serialize_json(
                 value["emptyValue"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: FieldValueUnion) -> dict:
         raise SerializationError("FieldValueUnion: no variant present")
 
 
-def deserialize_json(data: dict) -> FieldValueUnion:
+def _deserialize_json(data: dict) -> FieldValueUnion:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     elif data.get("doubleValue") is not None:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> FieldValueUnion:
         import capo_connectcases.types.empty_field_value
 
         return {
-            "emptyValue": capo_connectcases.types.empty_field_value.deserialize_json(
+            "emptyValue": capo_connectcases.types.empty_field_value._deserialize_json(
                 data["emptyValue"]
             )
         }

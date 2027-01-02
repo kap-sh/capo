@@ -24,19 +24,19 @@ class CreateExportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateExportRequest) -> dict:
+def _serialize_json(value: CreateExportRequest) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.export_resource_specification
 
     out["resourceSpecification"] = (
-        capo_lex_models_v2.types.export_resource_specification.serialize_json(
+        capo_lex_models_v2.types.export_resource_specification._serialize_json(
             value["resource_specification"]
         )
     )
     import capo_lex_models_v2.types.import_export_file_format
 
     out["fileFormat"] = (
-        capo_lex_models_v2.types.import_export_file_format.serialize_json(
+        capo_lex_models_v2.types.import_export_file_format._serialize_json(
             value["file_format"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_json(value: CreateExportRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateExportRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateExportRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_password" in value:
         out["file_password"] = "*** Sensitive Data Redacted ***"

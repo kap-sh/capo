@@ -21,13 +21,13 @@ class BatchGetAgenticConnectorResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticConnectorResult:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticConnectorResult:
     out: BatchGetAgenticConnectorResult = {}  # type: ignore[typeddict-item]
     if data.get("Connectors") is not None:
         import capo_workspaces.types.agentic_connector_detail_list
 
         out["connectors"] = (
-            capo_workspaces.types.agentic_connector_detail_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_detail_list._deserialize_aws_json_1_1(
                 data["Connectors"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticConnectorResult:
         import capo_workspaces.types.agentic_connector_error_list
 
         out["errors"] = (
-            capo_workspaces.types.agentic_connector_error_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_connector_error_list._deserialize_aws_json_1_1(
                 data["Errors"]
             )
         )
@@ -47,13 +47,13 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetAgenticConnectorResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetAgenticConnectorResult:
+def _deserialize_cbor(data: dict) -> BatchGetAgenticConnectorResult:
     out: BatchGetAgenticConnectorResult = {}  # type: ignore[typeddict-item]
     if data.get("Connectors") is not None:
         import capo_workspaces.types.agentic_connector_detail_list
 
         out["connectors"] = (
-            capo_workspaces.types.agentic_connector_detail_list.deserialize_cbor(
+            capo_workspaces.types.agentic_connector_detail_list._deserialize_cbor(
                 data["Connectors"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> BatchGetAgenticConnectorResult:
         import capo_workspaces.types.agentic_connector_error_list
 
         out["errors"] = (
-            capo_workspaces.types.agentic_connector_error_list.deserialize_cbor(
+            capo_workspaces.types.agentic_connector_error_list._deserialize_cbor(
                 data["Errors"]
             )
         )

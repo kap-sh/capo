@@ -19,7 +19,7 @@ PacingStrategy: TypeAlias = PacingStrategyAbandonmentRateMember | UnknownUnionMe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PacingStrategy) -> dict:
+def _serialize_json(value: PacingStrategy) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PacingStrategy: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: PacingStrategy) -> dict:
         import capo_connectcampaignsv2.types.abandonment_rate_pacing_config
 
         return {
-            "abandonmentRate": capo_connectcampaignsv2.types.abandonment_rate_pacing_config.serialize_json(
+            "abandonmentRate": capo_connectcampaignsv2.types.abandonment_rate_pacing_config._serialize_json(
                 value["abandonmentRate"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: PacingStrategy) -> dict:
         raise SerializationError("PacingStrategy: no variant present")
 
 
-def deserialize_json(data: dict) -> PacingStrategy:
+def _deserialize_json(data: dict) -> PacingStrategy:
     if data.get("abandonmentRate") is not None:
         import capo_connectcampaignsv2.types.abandonment_rate_pacing_config
 
         return {
-            "abandonmentRate": capo_connectcampaignsv2.types.abandonment_rate_pacing_config.deserialize_json(
+            "abandonmentRate": capo_connectcampaignsv2.types.abandonment_rate_pacing_config._deserialize_json(
                 data["abandonmentRate"]
             )
         }

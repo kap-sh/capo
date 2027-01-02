@@ -33,25 +33,25 @@ class EngineTranscribeMedicalSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EngineTranscribeMedicalSettings) -> dict:
+def _serialize_json(value: EngineTranscribeMedicalSettings) -> dict:
     out: dict = {}
     import capo_chime_sdk_meetings.types.transcribe_medical_language_code
 
     out["LanguageCode"] = (
-        capo_chime_sdk_meetings.types.transcribe_medical_language_code.serialize_json(
+        capo_chime_sdk_meetings.types.transcribe_medical_language_code._serialize_json(
             value["language_code"]
         )
     )
     import capo_chime_sdk_meetings.types.transcribe_medical_specialty
 
     out["Specialty"] = (
-        capo_chime_sdk_meetings.types.transcribe_medical_specialty.serialize_json(
+        capo_chime_sdk_meetings.types.transcribe_medical_specialty._serialize_json(
             value["specialty"]
         )
     )
     import capo_chime_sdk_meetings.types.transcribe_medical_type
 
-    out["Type"] = capo_chime_sdk_meetings.types.transcribe_medical_type.serialize_json(
+    out["Type"] = capo_chime_sdk_meetings.types.transcribe_medical_type._serialize_json(
         value["type"]
     )
     if "vocabulary_name" in value:
@@ -60,7 +60,7 @@ def serialize_json(value: EngineTranscribeMedicalSettings) -> dict:
         import capo_chime_sdk_meetings.types.transcribe_medical_region
 
         out["Region"] = (
-            capo_chime_sdk_meetings.types.transcribe_medical_region.serialize_json(
+            capo_chime_sdk_meetings.types.transcribe_medical_region._serialize_json(
                 value["region"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: EngineTranscribeMedicalSettings) -> dict:
         import capo_chime_sdk_meetings.types.transcribe_medical_content_identification_type
 
         out["ContentIdentificationType"] = (
-            capo_chime_sdk_meetings.types.transcribe_medical_content_identification_type.serialize_json(
+            capo_chime_sdk_meetings.types.transcribe_medical_content_identification_type._serialize_json(
                 value["content_identification_type"]
             )
         )

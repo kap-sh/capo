@@ -9,12 +9,12 @@ TableObjectList: TypeAlias = list["capo_lakeformation.types.table_object.TableOb
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TableObjectList:
+def _deserialize_json(data: list) -> TableObjectList:
     import capo_lakeformation.types.table_object
 
     out: TableObjectList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.table_object.deserialize_json(item))
+        out.append(capo_lakeformation.types.table_object._deserialize_json(item))
     return out

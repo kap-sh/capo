@@ -10,5 +10,5 @@ DifferenceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DifferenceType:
+def _deserialize_json(data: str) -> DifferenceType:
     return cast(DifferenceType, data)

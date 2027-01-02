@@ -17,13 +17,13 @@ class ListIntermediateTableVersionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIntermediateTableVersionsOutput:
+def _deserialize_json(data: dict) -> ListIntermediateTableVersionsOutput:
     out: ListIntermediateTableVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("intermediateTableVersionSummaries") is not None:
         import capo_cleanrooms.types.intermediate_table_version_summary_list
 
         out["intermediate_table_version_summaries"] = (
-            capo_cleanrooms.types.intermediate_table_version_summary_list.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_version_summary_list._deserialize_json(
                 data["intermediateTableVersionSummaries"]
             )
         )

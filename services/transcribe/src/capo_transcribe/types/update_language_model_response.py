@@ -20,7 +20,7 @@ class UpdateLanguageModelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateLanguageModelResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateLanguageModelResponse:
     out: UpdateLanguageModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateLanguageModelResponse:
         import capo_transcribe.types.model_status
 
         out["model_status"] = (
-            capo_transcribe.types.model_status.deserialize_aws_json_1_1(
+            capo_transcribe.types.model_status._deserialize_aws_json_1_1(
                 data["ModelStatus"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateLanguageModelResponse:
         import capo_transcribe.types.date_time
 
         out["last_modified_time"] = (
-            capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+            capo_transcribe.types.date_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -44,20 +44,20 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateLanguageModelResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateLanguageModelResponse:
+def _deserialize_cbor(data: dict) -> UpdateLanguageModelResponse:
     out: UpdateLanguageModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
     if data.get("ModelStatus") is not None:
         import capo_transcribe.types.model_status
 
-        out["model_status"] = capo_transcribe.types.model_status.deserialize_cbor(
+        out["model_status"] = capo_transcribe.types.model_status._deserialize_cbor(
             data["ModelStatus"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["last_modified_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["last_modified_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["LastModifiedTime"]
         )
     return out

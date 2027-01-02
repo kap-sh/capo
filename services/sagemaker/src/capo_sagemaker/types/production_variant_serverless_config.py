@@ -26,7 +26,7 @@ class ProductionVariantServerlessConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductionVariantServerlessConfig) -> dict:
+def _serialize_aws_json_1_1(value: ProductionVariantServerlessConfig) -> dict:
     out: dict = {}
     if "memory_size_in_mb" in value:
         out["MemorySizeInMB"] = value["memory_size_in_mb"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: ProductionVariantServerlessConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProductionVariantServerlessConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ProductionVariantServerlessConfig:
     out: ProductionVariantServerlessConfig = {}  # type: ignore[typeddict-item]
     if data.get("MemorySizeInMB") is not None:
         out["memory_size_in_mb"] = data["MemorySizeInMB"]

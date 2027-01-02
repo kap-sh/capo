@@ -19,17 +19,17 @@ class ResultSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResultSet:
+def _deserialize_json(data: dict) -> ResultSet:
     out: ResultSet = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:
         import capo_athena.types.row_list
 
-        out["rows"] = capo_athena.types.row_list.deserialize_json(data["Rows"])
+        out["rows"] = capo_athena.types.row_list._deserialize_json(data["Rows"])
     if data.get("ResultSetMetadata") is not None:
         import capo_athena.types.result_set_metadata
 
         out["result_set_metadata"] = (
-            capo_athena.types.result_set_metadata.deserialize_json(
+            capo_athena.types.result_set_metadata._deserialize_json(
                 data["ResultSetMetadata"]
             )
         )

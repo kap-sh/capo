@@ -16,7 +16,7 @@ class DeleteNotificationRuleResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteNotificationRuleResult:
+def _deserialize_json(data: dict) -> DeleteNotificationRuleResult:
     out: DeleteNotificationRuleResult = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

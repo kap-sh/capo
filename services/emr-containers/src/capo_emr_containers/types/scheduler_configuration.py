@@ -21,7 +21,7 @@ class SchedulerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchedulerConfiguration) -> dict:
+def _serialize_json(value: SchedulerConfiguration) -> dict:
     out: dict = {}
     if "max_in_queue_job_runs" in value:
         out["maxInQueueJobRuns"] = value["max_in_queue_job_runs"]
@@ -30,7 +30,7 @@ def serialize_json(value: SchedulerConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SchedulerConfiguration:
+def _deserialize_json(data: dict) -> SchedulerConfiguration:
     out: SchedulerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("maxInQueueJobRuns") is not None:
         out["max_in_queue_job_runs"] = data["maxInQueueJobRuns"]

@@ -223,7 +223,7 @@ class BedrockRuntimeClient:
         self.inference_resource = InferenceResource(self)
         self.tokenizer_resource = TokenizerResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[BedrockRuntimeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -302,12 +302,12 @@ class BedrockRuntimeClient:
             import capo_bedrock_runtime.types.get_async_invoke_response
 
             return (
-                capo_bedrock_runtime.types.get_async_invoke_response.redact_sensitive(
+                capo_bedrock_runtime.types.get_async_invoke_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAsyncInvoke", redact_output=_redact_output),
         )
@@ -385,13 +385,11 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.list_async_invokes_response
 
-            return (
-                capo_bedrock_runtime.types.list_async_invokes_response.redact_sensitive(
-                    output
-                )
+            return capo_bedrock_runtime.types.list_async_invokes_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAsyncInvokes", redact_output=_redact_output),
         )
@@ -516,12 +514,12 @@ class BedrockRuntimeClient:
             import capo_bedrock_runtime.types.start_async_invoke_request
 
             return (
-                capo_bedrock_runtime.types.start_async_invoke_request.redact_sensitive(
+                capo_bedrock_runtime.types.start_async_invoke_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartAsyncInvoke", redact_input=_redact_input),
         )
@@ -595,7 +593,7 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.apply_guardrail_request
 
-            return capo_bedrock_runtime.types.apply_guardrail_request.redact_sensitive(
+            return capo_bedrock_runtime.types.apply_guardrail_request._redact_sensitive(
                 input_
             )
 
@@ -604,11 +602,13 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.apply_guardrail_response
 
-            return capo_bedrock_runtime.types.apply_guardrail_response.redact_sensitive(
-                output
+            return (
+                capo_bedrock_runtime.types.apply_guardrail_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ApplyGuardrail",
@@ -674,11 +674,11 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_guardrail_checks_request
 
-            return capo_bedrock_runtime.types.invoke_guardrail_checks_request.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_guardrail_checks_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("InvokeGuardrailChecks", redact_input=_redact_input),
         )
@@ -786,16 +786,18 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_request
 
-            return capo_bedrock_runtime.types.converse_request.redact_sensitive(input_)
+            return capo_bedrock_runtime.types.converse_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_bedrock_runtime.types.converse_response.ConverseResponse",
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_response
 
-            return capo_bedrock_runtime.types.converse_response.redact_sensitive(output)
+            return capo_bedrock_runtime.types.converse_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "Converse", redact_input=_redact_input, redact_output=_redact_output
@@ -934,7 +936,7 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_stream_request
 
-            return capo_bedrock_runtime.types.converse_stream_request.redact_sensitive(
+            return capo_bedrock_runtime.types.converse_stream_request._redact_sensitive(
                 input_
             )
 
@@ -943,11 +945,13 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.converse_stream_response
 
-            return capo_bedrock_runtime.types.converse_stream_response.redact_sensitive(
-                output
+            return (
+                capo_bedrock_runtime.types.converse_stream_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ConverseStream",
@@ -1073,7 +1077,7 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_request
 
-            return capo_bedrock_runtime.types.invoke_model_request.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_request._redact_sensitive(
                 input_
             )
 
@@ -1082,11 +1086,11 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_response
 
-            return capo_bedrock_runtime.types.invoke_model_response.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeModel", redact_input=_redact_input, redact_output=_redact_output
@@ -1173,7 +1177,7 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_request
 
-            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_request.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_request._redact_sensitive(
                 input_
             )
 
@@ -1182,11 +1186,11 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_response
 
-            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_response.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_bidirectional_stream_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeModelWithBidirectionalStream",
@@ -1288,7 +1292,7 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_response_stream_request
 
-            return capo_bedrock_runtime.types.invoke_model_with_response_stream_request.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_response_stream_request._redact_sensitive(
                 input_
             )
 
@@ -1297,11 +1301,11 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.invoke_model_with_response_stream_response
 
-            return capo_bedrock_runtime.types.invoke_model_with_response_stream_response.redact_sensitive(
+            return capo_bedrock_runtime.types.invoke_model_with_response_stream_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeModelWithResponseStream",
@@ -1385,11 +1389,11 @@ class BedrockRuntimeClient:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.count_tokens_request
 
-            return capo_bedrock_runtime.types.count_tokens_request.redact_sensitive(
+            return capo_bedrock_runtime.types.count_tokens_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CountTokens", redact_input=_redact_input),
         )

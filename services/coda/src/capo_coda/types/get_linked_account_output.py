@@ -16,13 +16,13 @@ class GetLinkedAccountOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetLinkedAccountOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetLinkedAccountOutput:
     out: GetLinkedAccountOutput = {}  # type: ignore[typeddict-item]
     if data.get("LinkedAccount") is not None:
         import capo_coda.types.linked_account_detail
 
         out["linked_account"] = (
-            capo_coda.types.linked_account_detail.deserialize_aws_json_1_0(
+            capo_coda.types.linked_account_detail._deserialize_aws_json_1_0(
                 data["LinkedAccount"]
             )
         )

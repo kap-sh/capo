@@ -30,7 +30,7 @@ class GetProtectionStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetProtectionStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetProtectionStatusRequest) -> dict:
     out: dict = {}
     out["PolicyId"] = value["policy_id"]
     if "member_account_id" in value:
@@ -38,13 +38,13 @@ def serialize_aws_json_1_1(value: GetProtectionStatusRequest) -> dict:
     if "start_time" in value:
         import capo_fms.types.time_stamp
 
-        out["StartTime"] = capo_fms.types.time_stamp.serialize_aws_json_1_1(
+        out["StartTime"] = capo_fms.types.time_stamp._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_fms.types.time_stamp
 
-        out["EndTime"] = capo_fms.types.time_stamp.serialize_aws_json_1_1(
+        out["EndTime"] = capo_fms.types.time_stamp._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "next_token" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: GetProtectionStatusRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetProtectionStatusRequest) -> dict:
+def _serialize_cbor(value: GetProtectionStatusRequest) -> dict:
     out: dict = {}
     out["PolicyId"] = value["policy_id"]
     if "member_account_id" in value:
@@ -63,11 +63,13 @@ def serialize_cbor(value: GetProtectionStatusRequest) -> dict:
     if "start_time" in value:
         import capo_fms.types.time_stamp
 
-        out["StartTime"] = capo_fms.types.time_stamp.serialize_cbor(value["start_time"])
+        out["StartTime"] = capo_fms.types.time_stamp._serialize_cbor(
+            value["start_time"]
+        )
     if "end_time" in value:
         import capo_fms.types.time_stamp
 
-        out["EndTime"] = capo_fms.types.time_stamp.serialize_cbor(value["end_time"])
+        out["EndTime"] = capo_fms.types.time_stamp._serialize_cbor(value["end_time"])
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:

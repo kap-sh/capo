@@ -35,7 +35,7 @@ class UpdatePricingRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePricingRuleInput) -> dict:
+def _serialize_json(value: UpdatePricingRuleInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     if "name" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: UpdatePricingRuleInput) -> dict:
     if "type" in value:
         import capo_billingconductor.types.pricing_rule_type
 
-        out["Type"] = capo_billingconductor.types.pricing_rule_type.serialize_json(
+        out["Type"] = capo_billingconductor.types.pricing_rule_type._serialize_json(
             value["type"]
         )
     if "modifier_percentage" in value:
@@ -62,14 +62,14 @@ def serialize_json(value: UpdatePricingRuleInput) -> dict:
         import capo_billingconductor.types.update_tiering_input
 
         out["Tiering"] = (
-            capo_billingconductor.types.update_tiering_input.serialize_json(
+            capo_billingconductor.types.update_tiering_input._serialize_json(
                 value["tiering"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatePricingRuleInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePricingRuleInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

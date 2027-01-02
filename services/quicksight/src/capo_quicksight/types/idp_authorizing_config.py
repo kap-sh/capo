@@ -26,13 +26,13 @@ class IdpAuthorizingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdpAuthorizingConfig:
+def _deserialize_json(data: dict) -> IdpAuthorizingConfig:
     out: IdpAuthorizingConfig = {}  # type: ignore[typeddict-item]
     if data.get("IdpAuthorizingType") is not None:
         import capo_quicksight.types.idp_authorizing_type
 
         out["idp_authorizing_type"] = (
-            capo_quicksight.types.idp_authorizing_type.deserialize_json(
+            capo_quicksight.types.idp_authorizing_type._deserialize_json(
                 data["IdpAuthorizingType"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> IdpAuthorizingConfig:
         import capo_quicksight.types.idp_authorizing_configuration_detail
 
         out["idp_authorizing_configuration_detail"] = (
-            capo_quicksight.types.idp_authorizing_configuration_detail.deserialize_json(
+            capo_quicksight.types.idp_authorizing_configuration_detail._deserialize_json(
                 data["IdpAuthorizingConfigurationDetail"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> IdpAuthorizingConfig:
         import capo_quicksight.types.idc_trusted_token_issuer_config
 
         out["idc_trusted_token_issuer_configuration"] = (
-            capo_quicksight.types.idc_trusted_token_issuer_config.deserialize_json(
+            capo_quicksight.types.idc_trusted_token_issuer_config._deserialize_json(
                 data["IdcTrustedTokenIssuerConfiguration"]
             )
         )

@@ -9,21 +9,21 @@ PrimaryValuesSet: TypeAlias = list["capo_connect.types.primary_value.PrimaryValu
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrimaryValuesSet) -> list:
+def _serialize_json(value: PrimaryValuesSet) -> list:
     import capo_connect.types.primary_value
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.primary_value.serialize_json(item))
+        out.append(capo_connect.types.primary_value._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PrimaryValuesSet:
+def _deserialize_json(data: list) -> PrimaryValuesSet:
     import capo_connect.types.primary_value
 
     out: PrimaryValuesSet = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.primary_value.deserialize_json(item))
+        out.append(capo_connect.types.primary_value._deserialize_json(item))
     return out

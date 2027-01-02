@@ -11,7 +11,7 @@ ProvisioningTemplateVersionListing: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProvisioningTemplateVersionListing:
+def _deserialize_json(data: list) -> ProvisioningTemplateVersionListing:
     import capo_iot.types.provisioning_template_version_summary
 
     out: ProvisioningTemplateVersionListing = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ProvisioningTemplateVersionListing:
         if item is None:
             continue
         out.append(
-            capo_iot.types.provisioning_template_version_summary.deserialize_json(item)
+            capo_iot.types.provisioning_template_version_summary._deserialize_json(item)
         )
     return out

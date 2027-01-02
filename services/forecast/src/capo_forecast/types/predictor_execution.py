@@ -19,7 +19,7 @@ class PredictorExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PredictorExecution:
+def _deserialize_aws_json_1_1(data: dict) -> PredictorExecution:
     out: PredictorExecution = {}  # type: ignore[typeddict-item]
     if data.get("AlgorithmArn") is not None:
         out["algorithm_arn"] = data["AlgorithmArn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictorExecution:
         import capo_forecast.types.test_window_details
 
         out["test_windows"] = (
-            capo_forecast.types.test_window_details.deserialize_aws_json_1_1(
+            capo_forecast.types.test_window_details._deserialize_aws_json_1_1(
                 data["TestWindows"]
             )
         )

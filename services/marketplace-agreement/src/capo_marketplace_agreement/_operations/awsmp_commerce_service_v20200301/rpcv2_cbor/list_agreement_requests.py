@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_marketplace_agreement.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_marketplace_agreement.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_marketplace_agreement.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_marketplace_agreement.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_marketplace_agreement.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_marketplace_agreement.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_marketplace_agreement.types.list_agreement_requests_output.ListAgreementRequestsOutput:
-    out: capo_marketplace_agreement.types.list_agreement_requests_output.ListAgreementRequestsOutput = capo_marketplace_agreement.types.list_agreement_requests_output.deserialize_cbor(
+    out: capo_marketplace_agreement.types.list_agreement_requests_output.ListAgreementRequestsOutput = capo_marketplace_agreement.types.list_agreement_requests_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -66,7 +66,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_marketplace_agreement.types.list_agreement_requests_output.ListAgreementRequestsOutput:
-    out: capo_marketplace_agreement.types.list_agreement_requests_output.ListAgreementRequestsOutput = capo_marketplace_agreement.types.list_agreement_requests_output.deserialize_cbor(
+    out: capo_marketplace_agreement.types.list_agreement_requests_output.ListAgreementRequestsOutput = capo_marketplace_agreement.types.list_agreement_requests_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_marketplace_agreement.types.list_agreement_requests_input.serialize_cbor(
+        capo_marketplace_agreement.types.list_agreement_requests_input._serialize_cbor(
             input_
         )
     )

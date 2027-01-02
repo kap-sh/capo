@@ -22,19 +22,19 @@ class UpdateChannelClassRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelClassRequest) -> dict:
+def _serialize_json(value: UpdateChannelClassRequest) -> dict:
     out: dict = {}
     if "channel_class" in value:
         import capo_medialive.types.channel_class
 
-        out["channelClass"] = capo_medialive.types.channel_class.serialize_json(
+        out["channelClass"] = capo_medialive.types.channel_class._serialize_json(
             value["channel_class"]
         )
     if "destinations" in value:
         import capo_medialive.types.__list_of_output_destination
 
         out["destinations"] = (
-            capo_medialive.types.__list_of_output_destination.serialize_json(
+            capo_medialive.types.__list_of_output_destination._serialize_json(
                 value["destinations"]
             )
         )

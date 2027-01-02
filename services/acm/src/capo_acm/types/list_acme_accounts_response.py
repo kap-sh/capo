@@ -16,13 +16,13 @@ class ListAcmeAccountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAcmeAccountsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAcmeAccountsResponse:
     out: ListAcmeAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AcmeAccounts") is not None:
         import capo_acm.types.acme_account_list
 
         out["acme_accounts"] = (
-            capo_acm.types.acme_account_list.deserialize_aws_json_1_1(
+            capo_acm.types.acme_account_list._deserialize_aws_json_1_1(
                 data["AcmeAccounts"]
             )
         )
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListAcmeAccountsResponse:
     return out
 
 
-def redact_sensitive(value: ListAcmeAccountsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAcmeAccountsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "acme_accounts" in value:
         import capo_acm.types.acme_account_list
 
-        out["acme_accounts"] = capo_acm.types.acme_account_list.redact_sensitive(
+        out["acme_accounts"] = capo_acm.types.acme_account_list._redact_sensitive(
             value["acme_accounts"]
         )
     return out

@@ -11,7 +11,7 @@ TermsDescriptionListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TermsDescriptionListType:
+def _deserialize_aws_json_1_1(data: list) -> TermsDescriptionListType:
     import capo_cognito_identity_provider.types.terms_description_type
 
     out: TermsDescriptionListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TermsDescriptionListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.terms_description_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.terms_description_type._deserialize_aws_json_1_1(
                 item
             )
         )

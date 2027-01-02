@@ -78,7 +78,7 @@ class CommonControlResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCommonControls")
         )
         input_: capo_controlcatalog.types.list_common_controls_request.ListCommonControlsRequest = {}
@@ -146,7 +146,7 @@ class AsyncCommonControlResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCommonControls")
         )
         input_: capo_controlcatalog.types.list_common_controls_request.ListCommonControlsRequest = {}

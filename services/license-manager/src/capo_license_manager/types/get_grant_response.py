@@ -14,12 +14,12 @@ class GetGrantResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetGrantResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetGrantResponse:
     out: GetGrantResponse = {}  # type: ignore[typeddict-item]
     if data.get("Grant") is not None:
         import capo_license_manager.types.grant
 
-        out["grant"] = capo_license_manager.types.grant.deserialize_aws_json_1_1(
+        out["grant"] = capo_license_manager.types.grant._deserialize_aws_json_1_1(
             data["Grant"]
         )
     return out

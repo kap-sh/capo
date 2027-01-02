@@ -19,7 +19,7 @@ class FSxLustreFileSystemConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FSxLustreFileSystemConfig) -> dict:
+def _serialize_aws_json_1_1(value: FSxLustreFileSystemConfig) -> dict:
     out: dict = {}
     if "file_system_id" in value:
         out["FileSystemId"] = value["file_system_id"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: FSxLustreFileSystemConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FSxLustreFileSystemConfig:
+def _deserialize_aws_json_1_1(data: dict) -> FSxLustreFileSystemConfig:
     out: FSxLustreFileSystemConfig = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemId") is not None:
         out["file_system_id"] = data["FileSystemId"]

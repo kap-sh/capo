@@ -8,6 +8,6 @@ class DeleteFormTypeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteFormTypeOutput:
+def _deserialize_json(data: dict) -> DeleteFormTypeOutput:
     out: DeleteFormTypeOutput = {}  # type: ignore[typeddict-item]
     return out

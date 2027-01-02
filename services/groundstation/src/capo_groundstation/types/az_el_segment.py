@@ -21,7 +21,7 @@ class AzElSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzElSegment) -> dict:
+def _serialize_json(value: AzElSegment) -> dict:
     out: dict = {}
     import capo_groundstation._protocol.serialize
 
@@ -30,12 +30,12 @@ def serialize_json(value: AzElSegment) -> dict:
     )
     import capo_groundstation.types.iso8601_time_range
 
-    out["validTimeRange"] = capo_groundstation.types.iso8601_time_range.serialize_json(
+    out["validTimeRange"] = capo_groundstation.types.iso8601_time_range._serialize_json(
         value["valid_time_range"]
     )
     import capo_groundstation.types.time_az_el_list
 
-    out["azElList"] = capo_groundstation.types.time_az_el_list.serialize_json(
+    out["azElList"] = capo_groundstation.types.time_az_el_list._serialize_json(
         value["az_el_list"]
     )
     return out

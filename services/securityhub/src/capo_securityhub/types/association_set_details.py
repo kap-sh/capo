@@ -32,13 +32,13 @@ class AssociationSetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationSetDetails) -> dict:
+def _serialize_json(value: AssociationSetDetails) -> dict:
     out: dict = {}
     if "association_state" in value:
         import capo_securityhub.types.association_state_details
 
         out["AssociationState"] = (
-            capo_securityhub.types.association_state_details.serialize_json(
+            capo_securityhub.types.association_state_details._serialize_json(
                 value["association_state"]
             )
         )
@@ -55,13 +55,13 @@ def serialize_json(value: AssociationSetDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssociationSetDetails:
+def _deserialize_json(data: dict) -> AssociationSetDetails:
     out: AssociationSetDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssociationState") is not None:
         import capo_securityhub.types.association_state_details
 
         out["association_state"] = (
-            capo_securityhub.types.association_state_details.deserialize_json(
+            capo_securityhub.types.association_state_details._deserialize_json(
                 data["AssociationState"]
             )
         )

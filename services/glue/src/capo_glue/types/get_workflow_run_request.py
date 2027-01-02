@@ -20,7 +20,7 @@ class GetWorkflowRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetWorkflowRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetWorkflowRunRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["RunId"] = value["run_id"]

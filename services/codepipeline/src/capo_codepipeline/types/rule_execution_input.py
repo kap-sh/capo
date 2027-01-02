@@ -35,13 +35,13 @@ class RuleExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RuleExecutionInput:
+def _deserialize_aws_json_1_1(data: dict) -> RuleExecutionInput:
     out: RuleExecutionInput = {}  # type: ignore[typeddict-item]
     if data.get("ruleTypeId") is not None:
         import capo_codepipeline.types.rule_type_id
 
         out["rule_type_id"] = (
-            capo_codepipeline.types.rule_type_id.deserialize_aws_json_1_1(
+            capo_codepipeline.types.rule_type_id._deserialize_aws_json_1_1(
                 data["ruleTypeId"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleExecutionInput:
         import capo_codepipeline.types.rule_configuration_map
 
         out["configuration"] = (
-            capo_codepipeline.types.rule_configuration_map.deserialize_aws_json_1_1(
+            capo_codepipeline.types.rule_configuration_map._deserialize_aws_json_1_1(
                 data["configuration"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleExecutionInput:
         import capo_codepipeline.types.resolved_rule_configuration_map
 
         out["resolved_configuration"] = (
-            capo_codepipeline.types.resolved_rule_configuration_map.deserialize_aws_json_1_1(
+            capo_codepipeline.types.resolved_rule_configuration_map._deserialize_aws_json_1_1(
                 data["resolvedConfiguration"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleExecutionInput:
         import capo_codepipeline.types.artifact_detail_list
 
         out["input_artifacts"] = (
-            capo_codepipeline.types.artifact_detail_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_detail_list._deserialize_aws_json_1_1(
                 data["inputArtifacts"]
             )
         )
@@ -77,19 +77,19 @@ def deserialize_aws_json_1_1(data: dict) -> RuleExecutionInput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RuleExecutionInput:
+def _deserialize_cbor(data: dict) -> RuleExecutionInput:
     out: RuleExecutionInput = {}  # type: ignore[typeddict-item]
     if data.get("ruleTypeId") is not None:
         import capo_codepipeline.types.rule_type_id
 
-        out["rule_type_id"] = capo_codepipeline.types.rule_type_id.deserialize_cbor(
+        out["rule_type_id"] = capo_codepipeline.types.rule_type_id._deserialize_cbor(
             data["ruleTypeId"]
         )
     if data.get("configuration") is not None:
         import capo_codepipeline.types.rule_configuration_map
 
         out["configuration"] = (
-            capo_codepipeline.types.rule_configuration_map.deserialize_cbor(
+            capo_codepipeline.types.rule_configuration_map._deserialize_cbor(
                 data["configuration"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> RuleExecutionInput:
         import capo_codepipeline.types.resolved_rule_configuration_map
 
         out["resolved_configuration"] = (
-            capo_codepipeline.types.resolved_rule_configuration_map.deserialize_cbor(
+            capo_codepipeline.types.resolved_rule_configuration_map._deserialize_cbor(
                 data["resolvedConfiguration"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> RuleExecutionInput:
         import capo_codepipeline.types.artifact_detail_list
 
         out["input_artifacts"] = (
-            capo_codepipeline.types.artifact_detail_list.deserialize_cbor(
+            capo_codepipeline.types.artifact_detail_list._deserialize_cbor(
                 data["inputArtifacts"]
             )
         )

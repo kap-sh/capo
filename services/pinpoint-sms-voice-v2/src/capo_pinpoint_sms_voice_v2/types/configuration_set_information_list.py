@@ -11,7 +11,7 @@ ConfigurationSetInformationList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ConfigurationSetInformationList:
+def _deserialize_aws_json_1_0(data: list) -> ConfigurationSetInformationList:
     import capo_pinpoint_sms_voice_v2.types.configuration_set_information
 
     out: ConfigurationSetInformationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ConfigurationSetInformationList:
         if item is None:
             continue
         out.append(
-            capo_pinpoint_sms_voice_v2.types.configuration_set_information.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.configuration_set_information._deserialize_aws_json_1_0(
                 item
             )
         )

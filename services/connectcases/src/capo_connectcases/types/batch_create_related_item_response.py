@@ -17,13 +17,13 @@ class BatchCreateRelatedItemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchCreateRelatedItemResponse:
+def _deserialize_json(data: dict) -> BatchCreateRelatedItemResponse:
     out: BatchCreateRelatedItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("successfulItems") is not None:
         import capo_connectcases.types.batch_create_related_item_success_entry_list
 
         out["successful_items"] = (
-            capo_connectcases.types.batch_create_related_item_success_entry_list.deserialize_json(
+            capo_connectcases.types.batch_create_related_item_success_entry_list._deserialize_json(
                 data["successfulItems"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchCreateRelatedItemResponse:
         import capo_connectcases.types.batch_create_related_item_error_entry_list
 
         out["failed_items"] = (
-            capo_connectcases.types.batch_create_related_item_error_entry_list.deserialize_json(
+            capo_connectcases.types.batch_create_related_item_error_entry_list._deserialize_json(
                 data["failedItems"]
             )
         )

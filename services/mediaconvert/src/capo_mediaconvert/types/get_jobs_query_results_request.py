@@ -14,6 +14,6 @@ class GetJobsQueryResultsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetJobsQueryResultsRequest) -> dict:
+def _serialize_json(value: GetJobsQueryResultsRequest) -> dict:
     out: dict = {}
     return out

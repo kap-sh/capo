@@ -140,13 +140,13 @@ class ResourceViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
     out: ResourceViolation = {}  # type: ignore[typeddict-item]
     if data.get("AwsVPCSecurityGroupViolation") is not None:
         import capo_fms.types.aws_vpc_security_group_violation
 
         out["aws_vpc_security_group_violation"] = (
-            capo_fms.types.aws_vpc_security_group_violation.deserialize_aws_json_1_1(
+            capo_fms.types.aws_vpc_security_group_violation._deserialize_aws_json_1_1(
                 data["AwsVPCSecurityGroupViolation"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.aws_ec2_network_interface_violation
 
         out["aws_ec2_network_interface_violation"] = (
-            capo_fms.types.aws_ec2_network_interface_violation.deserialize_aws_json_1_1(
+            capo_fms.types.aws_ec2_network_interface_violation._deserialize_aws_json_1_1(
                 data["AwsEc2NetworkInterfaceViolation"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.aws_ec2_instance_violation
 
         out["aws_ec2_instance_violation"] = (
-            capo_fms.types.aws_ec2_instance_violation.deserialize_aws_json_1_1(
+            capo_fms.types.aws_ec2_instance_violation._deserialize_aws_json_1_1(
                 data["AwsEc2InstanceViolation"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_missing_firewall_violation
 
         out["network_firewall_missing_firewall_violation"] = (
-            capo_fms.types.network_firewall_missing_firewall_violation.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_missing_firewall_violation._deserialize_aws_json_1_1(
                 data["NetworkFirewallMissingFirewallViolation"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_missing_subnet_violation
 
         out["network_firewall_missing_subnet_violation"] = (
-            capo_fms.types.network_firewall_missing_subnet_violation.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_missing_subnet_violation._deserialize_aws_json_1_1(
                 data["NetworkFirewallMissingSubnetViolation"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_missing_expected_rt_violation
 
         out["network_firewall_missing_expected_rt_violation"] = (
-            capo_fms.types.network_firewall_missing_expected_rt_violation.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_missing_expected_rt_violation._deserialize_aws_json_1_1(
                 data["NetworkFirewallMissingExpectedRTViolation"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_policy_modified_violation
 
         out["network_firewall_policy_modified_violation"] = (
-            capo_fms.types.network_firewall_policy_modified_violation.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_policy_modified_violation._deserialize_aws_json_1_1(
                 data["NetworkFirewallPolicyModifiedViolation"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_internet_traffic_not_inspected_violation
 
         out["network_firewall_internet_traffic_not_inspected_violation"] = (
-            capo_fms.types.network_firewall_internet_traffic_not_inspected_violation.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_internet_traffic_not_inspected_violation._deserialize_aws_json_1_1(
                 data["NetworkFirewallInternetTrafficNotInspectedViolation"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_invalid_route_configuration_violation
 
         out["network_firewall_invalid_route_configuration_violation"] = (
-            capo_fms.types.network_firewall_invalid_route_configuration_violation.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_invalid_route_configuration_violation._deserialize_aws_json_1_1(
                 data["NetworkFirewallInvalidRouteConfigurationViolation"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_black_hole_route_detected_violation
 
         out["network_firewall_black_hole_route_detected_violation"] = (
-            capo_fms.types.network_firewall_black_hole_route_detected_violation.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_black_hole_route_detected_violation._deserialize_aws_json_1_1(
                 data["NetworkFirewallBlackHoleRouteDetectedViolation"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_unexpected_firewall_routes_violation
 
         out["network_firewall_unexpected_firewall_routes_violation"] = (
-            capo_fms.types.network_firewall_unexpected_firewall_routes_violation.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_unexpected_firewall_routes_violation._deserialize_aws_json_1_1(
                 data["NetworkFirewallUnexpectedFirewallRoutesViolation"]
             )
         )
@@ -234,7 +234,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_unexpected_gateway_routes_violation
 
         out["network_firewall_unexpected_gateway_routes_violation"] = (
-            capo_fms.types.network_firewall_unexpected_gateway_routes_violation.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_unexpected_gateway_routes_violation._deserialize_aws_json_1_1(
                 data["NetworkFirewallUnexpectedGatewayRoutesViolation"]
             )
         )
@@ -242,7 +242,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_missing_expected_routes_violation
 
         out["network_firewall_missing_expected_routes_violation"] = (
-            capo_fms.types.network_firewall_missing_expected_routes_violation.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_missing_expected_routes_violation._deserialize_aws_json_1_1(
                 data["NetworkFirewallMissingExpectedRoutesViolation"]
             )
         )
@@ -250,7 +250,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.dns_rule_group_priority_conflict_violation
 
         out["dns_rule_group_priority_conflict_violation"] = (
-            capo_fms.types.dns_rule_group_priority_conflict_violation.deserialize_aws_json_1_1(
+            capo_fms.types.dns_rule_group_priority_conflict_violation._deserialize_aws_json_1_1(
                 data["DnsRuleGroupPriorityConflictViolation"]
             )
         )
@@ -258,7 +258,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.dns_duplicate_rule_group_violation
 
         out["dns_duplicate_rule_group_violation"] = (
-            capo_fms.types.dns_duplicate_rule_group_violation.deserialize_aws_json_1_1(
+            capo_fms.types.dns_duplicate_rule_group_violation._deserialize_aws_json_1_1(
                 data["DnsDuplicateRuleGroupViolation"]
             )
         )
@@ -266,7 +266,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.dns_rule_group_limit_exceeded_violation
 
         out["dns_rule_group_limit_exceeded_violation"] = (
-            capo_fms.types.dns_rule_group_limit_exceeded_violation.deserialize_aws_json_1_1(
+            capo_fms.types.dns_rule_group_limit_exceeded_violation._deserialize_aws_json_1_1(
                 data["DnsRuleGroupLimitExceededViolation"]
             )
         )
@@ -274,7 +274,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.firewall_subnet_is_out_of_scope_violation
 
         out["firewall_subnet_is_out_of_scope_violation"] = (
-            capo_fms.types.firewall_subnet_is_out_of_scope_violation.deserialize_aws_json_1_1(
+            capo_fms.types.firewall_subnet_is_out_of_scope_violation._deserialize_aws_json_1_1(
                 data["FirewallSubnetIsOutOfScopeViolation"]
             )
         )
@@ -282,7 +282,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.route_has_out_of_scope_endpoint_violation
 
         out["route_has_out_of_scope_endpoint_violation"] = (
-            capo_fms.types.route_has_out_of_scope_endpoint_violation.deserialize_aws_json_1_1(
+            capo_fms.types.route_has_out_of_scope_endpoint_violation._deserialize_aws_json_1_1(
                 data["RouteHasOutOfScopeEndpointViolation"]
             )
         )
@@ -290,7 +290,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.third_party_firewall_missing_firewall_violation
 
         out["third_party_firewall_missing_firewall_violation"] = (
-            capo_fms.types.third_party_firewall_missing_firewall_violation.deserialize_aws_json_1_1(
+            capo_fms.types.third_party_firewall_missing_firewall_violation._deserialize_aws_json_1_1(
                 data["ThirdPartyFirewallMissingFirewallViolation"]
             )
         )
@@ -298,7 +298,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.third_party_firewall_missing_subnet_violation
 
         out["third_party_firewall_missing_subnet_violation"] = (
-            capo_fms.types.third_party_firewall_missing_subnet_violation.deserialize_aws_json_1_1(
+            capo_fms.types.third_party_firewall_missing_subnet_violation._deserialize_aws_json_1_1(
                 data["ThirdPartyFirewallMissingSubnetViolation"]
             )
         )
@@ -306,7 +306,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.third_party_firewall_missing_expected_route_table_violation
 
         out["third_party_firewall_missing_expected_route_table_violation"] = (
-            capo_fms.types.third_party_firewall_missing_expected_route_table_violation.deserialize_aws_json_1_1(
+            capo_fms.types.third_party_firewall_missing_expected_route_table_violation._deserialize_aws_json_1_1(
                 data["ThirdPartyFirewallMissingExpectedRouteTableViolation"]
             )
         )
@@ -314,7 +314,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.firewall_subnet_missing_vpc_endpoint_violation
 
         out["firewall_subnet_missing_vpc_endpoint_violation"] = (
-            capo_fms.types.firewall_subnet_missing_vpc_endpoint_violation.deserialize_aws_json_1_1(
+            capo_fms.types.firewall_subnet_missing_vpc_endpoint_violation._deserialize_aws_json_1_1(
                 data["FirewallSubnetMissingVPCEndpointViolation"]
             )
         )
@@ -322,7 +322,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.invalid_network_acl_entries_violation
 
         out["invalid_network_acl_entries_violation"] = (
-            capo_fms.types.invalid_network_acl_entries_violation.deserialize_aws_json_1_1(
+            capo_fms.types.invalid_network_acl_entries_violation._deserialize_aws_json_1_1(
                 data["InvalidNetworkAclEntriesViolation"]
             )
         )
@@ -330,7 +330,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.possible_remediation_actions
 
         out["possible_remediation_actions"] = (
-            capo_fms.types.possible_remediation_actions.deserialize_aws_json_1_1(
+            capo_fms.types.possible_remediation_actions._deserialize_aws_json_1_1(
                 data["PossibleRemediationActions"]
             )
         )
@@ -338,7 +338,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.web_acl_has_incompatible_configuration_violation
 
         out["web_acl_has_incompatible_configuration_violation"] = (
-            capo_fms.types.web_acl_has_incompatible_configuration_violation.deserialize_aws_json_1_1(
+            capo_fms.types.web_acl_has_incompatible_configuration_violation._deserialize_aws_json_1_1(
                 data["WebACLHasIncompatibleConfigurationViolation"]
             )
         )
@@ -346,7 +346,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
         import capo_fms.types.web_acl_has_out_of_scope_resources_violation
 
         out["web_acl_has_out_of_scope_resources_violation"] = (
-            capo_fms.types.web_acl_has_out_of_scope_resources_violation.deserialize_aws_json_1_1(
+            capo_fms.types.web_acl_has_out_of_scope_resources_violation._deserialize_aws_json_1_1(
                 data["WebACLHasOutOfScopeResourcesViolation"]
             )
         )
@@ -354,13 +354,13 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceViolation:
+def _deserialize_cbor(data: dict) -> ResourceViolation:
     out: ResourceViolation = {}  # type: ignore[typeddict-item]
     if data.get("AwsVPCSecurityGroupViolation") is not None:
         import capo_fms.types.aws_vpc_security_group_violation
 
         out["aws_vpc_security_group_violation"] = (
-            capo_fms.types.aws_vpc_security_group_violation.deserialize_cbor(
+            capo_fms.types.aws_vpc_security_group_violation._deserialize_cbor(
                 data["AwsVPCSecurityGroupViolation"]
             )
         )
@@ -368,7 +368,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.aws_ec2_network_interface_violation
 
         out["aws_ec2_network_interface_violation"] = (
-            capo_fms.types.aws_ec2_network_interface_violation.deserialize_cbor(
+            capo_fms.types.aws_ec2_network_interface_violation._deserialize_cbor(
                 data["AwsEc2NetworkInterfaceViolation"]
             )
         )
@@ -376,7 +376,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.aws_ec2_instance_violation
 
         out["aws_ec2_instance_violation"] = (
-            capo_fms.types.aws_ec2_instance_violation.deserialize_cbor(
+            capo_fms.types.aws_ec2_instance_violation._deserialize_cbor(
                 data["AwsEc2InstanceViolation"]
             )
         )
@@ -384,7 +384,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_missing_firewall_violation
 
         out["network_firewall_missing_firewall_violation"] = (
-            capo_fms.types.network_firewall_missing_firewall_violation.deserialize_cbor(
+            capo_fms.types.network_firewall_missing_firewall_violation._deserialize_cbor(
                 data["NetworkFirewallMissingFirewallViolation"]
             )
         )
@@ -392,7 +392,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_missing_subnet_violation
 
         out["network_firewall_missing_subnet_violation"] = (
-            capo_fms.types.network_firewall_missing_subnet_violation.deserialize_cbor(
+            capo_fms.types.network_firewall_missing_subnet_violation._deserialize_cbor(
                 data["NetworkFirewallMissingSubnetViolation"]
             )
         )
@@ -400,7 +400,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_missing_expected_rt_violation
 
         out["network_firewall_missing_expected_rt_violation"] = (
-            capo_fms.types.network_firewall_missing_expected_rt_violation.deserialize_cbor(
+            capo_fms.types.network_firewall_missing_expected_rt_violation._deserialize_cbor(
                 data["NetworkFirewallMissingExpectedRTViolation"]
             )
         )
@@ -408,7 +408,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_policy_modified_violation
 
         out["network_firewall_policy_modified_violation"] = (
-            capo_fms.types.network_firewall_policy_modified_violation.deserialize_cbor(
+            capo_fms.types.network_firewall_policy_modified_violation._deserialize_cbor(
                 data["NetworkFirewallPolicyModifiedViolation"]
             )
         )
@@ -416,7 +416,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_internet_traffic_not_inspected_violation
 
         out["network_firewall_internet_traffic_not_inspected_violation"] = (
-            capo_fms.types.network_firewall_internet_traffic_not_inspected_violation.deserialize_cbor(
+            capo_fms.types.network_firewall_internet_traffic_not_inspected_violation._deserialize_cbor(
                 data["NetworkFirewallInternetTrafficNotInspectedViolation"]
             )
         )
@@ -424,7 +424,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_invalid_route_configuration_violation
 
         out["network_firewall_invalid_route_configuration_violation"] = (
-            capo_fms.types.network_firewall_invalid_route_configuration_violation.deserialize_cbor(
+            capo_fms.types.network_firewall_invalid_route_configuration_violation._deserialize_cbor(
                 data["NetworkFirewallInvalidRouteConfigurationViolation"]
             )
         )
@@ -432,7 +432,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_black_hole_route_detected_violation
 
         out["network_firewall_black_hole_route_detected_violation"] = (
-            capo_fms.types.network_firewall_black_hole_route_detected_violation.deserialize_cbor(
+            capo_fms.types.network_firewall_black_hole_route_detected_violation._deserialize_cbor(
                 data["NetworkFirewallBlackHoleRouteDetectedViolation"]
             )
         )
@@ -440,7 +440,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_unexpected_firewall_routes_violation
 
         out["network_firewall_unexpected_firewall_routes_violation"] = (
-            capo_fms.types.network_firewall_unexpected_firewall_routes_violation.deserialize_cbor(
+            capo_fms.types.network_firewall_unexpected_firewall_routes_violation._deserialize_cbor(
                 data["NetworkFirewallUnexpectedFirewallRoutesViolation"]
             )
         )
@@ -448,7 +448,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_unexpected_gateway_routes_violation
 
         out["network_firewall_unexpected_gateway_routes_violation"] = (
-            capo_fms.types.network_firewall_unexpected_gateway_routes_violation.deserialize_cbor(
+            capo_fms.types.network_firewall_unexpected_gateway_routes_violation._deserialize_cbor(
                 data["NetworkFirewallUnexpectedGatewayRoutesViolation"]
             )
         )
@@ -456,7 +456,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.network_firewall_missing_expected_routes_violation
 
         out["network_firewall_missing_expected_routes_violation"] = (
-            capo_fms.types.network_firewall_missing_expected_routes_violation.deserialize_cbor(
+            capo_fms.types.network_firewall_missing_expected_routes_violation._deserialize_cbor(
                 data["NetworkFirewallMissingExpectedRoutesViolation"]
             )
         )
@@ -464,7 +464,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.dns_rule_group_priority_conflict_violation
 
         out["dns_rule_group_priority_conflict_violation"] = (
-            capo_fms.types.dns_rule_group_priority_conflict_violation.deserialize_cbor(
+            capo_fms.types.dns_rule_group_priority_conflict_violation._deserialize_cbor(
                 data["DnsRuleGroupPriorityConflictViolation"]
             )
         )
@@ -472,7 +472,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.dns_duplicate_rule_group_violation
 
         out["dns_duplicate_rule_group_violation"] = (
-            capo_fms.types.dns_duplicate_rule_group_violation.deserialize_cbor(
+            capo_fms.types.dns_duplicate_rule_group_violation._deserialize_cbor(
                 data["DnsDuplicateRuleGroupViolation"]
             )
         )
@@ -480,7 +480,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.dns_rule_group_limit_exceeded_violation
 
         out["dns_rule_group_limit_exceeded_violation"] = (
-            capo_fms.types.dns_rule_group_limit_exceeded_violation.deserialize_cbor(
+            capo_fms.types.dns_rule_group_limit_exceeded_violation._deserialize_cbor(
                 data["DnsRuleGroupLimitExceededViolation"]
             )
         )
@@ -488,7 +488,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.firewall_subnet_is_out_of_scope_violation
 
         out["firewall_subnet_is_out_of_scope_violation"] = (
-            capo_fms.types.firewall_subnet_is_out_of_scope_violation.deserialize_cbor(
+            capo_fms.types.firewall_subnet_is_out_of_scope_violation._deserialize_cbor(
                 data["FirewallSubnetIsOutOfScopeViolation"]
             )
         )
@@ -496,7 +496,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.route_has_out_of_scope_endpoint_violation
 
         out["route_has_out_of_scope_endpoint_violation"] = (
-            capo_fms.types.route_has_out_of_scope_endpoint_violation.deserialize_cbor(
+            capo_fms.types.route_has_out_of_scope_endpoint_violation._deserialize_cbor(
                 data["RouteHasOutOfScopeEndpointViolation"]
             )
         )
@@ -504,7 +504,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.third_party_firewall_missing_firewall_violation
 
         out["third_party_firewall_missing_firewall_violation"] = (
-            capo_fms.types.third_party_firewall_missing_firewall_violation.deserialize_cbor(
+            capo_fms.types.third_party_firewall_missing_firewall_violation._deserialize_cbor(
                 data["ThirdPartyFirewallMissingFirewallViolation"]
             )
         )
@@ -512,7 +512,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.third_party_firewall_missing_subnet_violation
 
         out["third_party_firewall_missing_subnet_violation"] = (
-            capo_fms.types.third_party_firewall_missing_subnet_violation.deserialize_cbor(
+            capo_fms.types.third_party_firewall_missing_subnet_violation._deserialize_cbor(
                 data["ThirdPartyFirewallMissingSubnetViolation"]
             )
         )
@@ -520,7 +520,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.third_party_firewall_missing_expected_route_table_violation
 
         out["third_party_firewall_missing_expected_route_table_violation"] = (
-            capo_fms.types.third_party_firewall_missing_expected_route_table_violation.deserialize_cbor(
+            capo_fms.types.third_party_firewall_missing_expected_route_table_violation._deserialize_cbor(
                 data["ThirdPartyFirewallMissingExpectedRouteTableViolation"]
             )
         )
@@ -528,7 +528,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.firewall_subnet_missing_vpc_endpoint_violation
 
         out["firewall_subnet_missing_vpc_endpoint_violation"] = (
-            capo_fms.types.firewall_subnet_missing_vpc_endpoint_violation.deserialize_cbor(
+            capo_fms.types.firewall_subnet_missing_vpc_endpoint_violation._deserialize_cbor(
                 data["FirewallSubnetMissingVPCEndpointViolation"]
             )
         )
@@ -536,7 +536,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.invalid_network_acl_entries_violation
 
         out["invalid_network_acl_entries_violation"] = (
-            capo_fms.types.invalid_network_acl_entries_violation.deserialize_cbor(
+            capo_fms.types.invalid_network_acl_entries_violation._deserialize_cbor(
                 data["InvalidNetworkAclEntriesViolation"]
             )
         )
@@ -544,7 +544,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.possible_remediation_actions
 
         out["possible_remediation_actions"] = (
-            capo_fms.types.possible_remediation_actions.deserialize_cbor(
+            capo_fms.types.possible_remediation_actions._deserialize_cbor(
                 data["PossibleRemediationActions"]
             )
         )
@@ -552,7 +552,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.web_acl_has_incompatible_configuration_violation
 
         out["web_acl_has_incompatible_configuration_violation"] = (
-            capo_fms.types.web_acl_has_incompatible_configuration_violation.deserialize_cbor(
+            capo_fms.types.web_acl_has_incompatible_configuration_violation._deserialize_cbor(
                 data["WebACLHasIncompatibleConfigurationViolation"]
             )
         )
@@ -560,7 +560,7 @@ def deserialize_cbor(data: dict) -> ResourceViolation:
         import capo_fms.types.web_acl_has_out_of_scope_resources_violation
 
         out["web_acl_has_out_of_scope_resources_violation"] = (
-            capo_fms.types.web_acl_has_out_of_scope_resources_violation.deserialize_cbor(
+            capo_fms.types.web_acl_has_out_of_scope_resources_violation._deserialize_cbor(
                 data["WebACLHasOutOfScopeResourcesViolation"]
             )
         )

@@ -9,12 +9,12 @@ Instances: TypeAlias = list["capo_rekognition.types.instance.Instance"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Instances:
+def _deserialize_aws_json_1_1(data: list) -> Instances:
     import capo_rekognition.types.instance
 
     out: Instances = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rekognition.types.instance.deserialize_aws_json_1_1(item))
+        out.append(capo_rekognition.types.instance._deserialize_aws_json_1_1(item))
     return out

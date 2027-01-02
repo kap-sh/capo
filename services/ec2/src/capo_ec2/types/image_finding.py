@@ -38,7 +38,7 @@ class ImageFinding(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageFinding:
+def _deserialize_ec2_query(el: Element) -> ImageFinding:
     out: ImageFinding = {}  # type: ignore[typeddict-item]
     child_fix_available = el.find("fixAvailable")
     if child_fix_available is not None:
@@ -51,7 +51,7 @@ def deserialize_ec2_query(el: Element) -> ImageFinding:
         import capo_ec2.types.millisecond_date_time
 
         out["first_observed_at"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_first_observed_at
             )
         )
@@ -59,7 +59,7 @@ def deserialize_ec2_query(el: Element) -> ImageFinding:
     if child_updated_at is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["updated_at"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["updated_at"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_updated_at
         )
     child_title = el.find("title")
@@ -69,14 +69,14 @@ def deserialize_ec2_query(el: Element) -> ImageFinding:
     if child_paths is not None:
         import capo_ec2.types.image_finding_path_set
 
-        out["paths"] = capo_ec2.types.image_finding_path_set.deserialize_ec2_query(
+        out["paths"] = capo_ec2.types.image_finding_path_set._deserialize_ec2_query(
             child_paths
         )
     child_severity_label = el.find("severityLabel")
     if child_severity_label is not None:
         import capo_ec2.types.severity_label
 
-        out["severity_label"] = capo_ec2.types.severity_label.deserialize_ec2_query(
+        out["severity_label"] = capo_ec2.types.severity_label._deserialize_ec2_query(
             child_severity_label
         )
     child_snapshot_id = el.find("snapshotId")

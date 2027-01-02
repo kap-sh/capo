@@ -30,7 +30,7 @@ class BatchUpdateCustomVocabularyItemResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateCustomVocabularyItemResponse:
+def _deserialize_json(data: dict) -> BatchUpdateCustomVocabularyItemResponse:
     out: BatchUpdateCustomVocabularyItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> BatchUpdateCustomVocabularyItemResponse:
         import capo_lex_models_v2.types.failed_custom_vocabulary_items
 
         out["errors"] = (
-            capo_lex_models_v2.types.failed_custom_vocabulary_items.deserialize_json(
+            capo_lex_models_v2.types.failed_custom_vocabulary_items._deserialize_json(
                 data["errors"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> BatchUpdateCustomVocabularyItemResponse:
         import capo_lex_models_v2.types.custom_vocabulary_items
 
         out["resources"] = (
-            capo_lex_models_v2.types.custom_vocabulary_items.deserialize_json(
+            capo_lex_models_v2.types.custom_vocabulary_items._deserialize_json(
                 data["resources"]
             )
         )

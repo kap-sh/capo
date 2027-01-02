@@ -14,14 +14,14 @@ class Replica(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Replica) -> dict:
+def _serialize_aws_json_1_0(value: Replica) -> dict:
     out: dict = {}
     if "region_name" in value:
         out["RegionName"] = value["region_name"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Replica:
+def _deserialize_aws_json_1_0(data: dict) -> Replica:
     out: Replica = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]

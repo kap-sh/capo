@@ -14,12 +14,12 @@ class GetWorkingLocationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkingLocationRequest) -> dict:
+def _serialize_json(value: GetWorkingLocationRequest) -> dict:
     out: dict = {}
     if "location_type" in value:
         import capo_finspace_data.types.location_type
 
-        out["locationType"] = capo_finspace_data.types.location_type.serialize_json(
+        out["locationType"] = capo_finspace_data.types.location_type._serialize_json(
             value["location_type"]
         )
     return out

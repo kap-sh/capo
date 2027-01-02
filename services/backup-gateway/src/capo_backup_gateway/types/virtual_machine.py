@@ -28,7 +28,7 @@ class VirtualMachine(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VirtualMachine:
+def _deserialize_aws_json_1_0(data: dict) -> VirtualMachine:
     out: VirtualMachine = {}  # type: ignore[typeddict-item]
     if data.get("HostName") is not None:
         out["host_name"] = data["HostName"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> VirtualMachine:
         import capo_backup_gateway.types.time
 
         out["last_backup_date"] = (
-            capo_backup_gateway.types.time.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.time._deserialize_aws_json_1_0(
                 data["LastBackupDate"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> VirtualMachine:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VirtualMachine:
+def _deserialize_cbor(data: dict) -> VirtualMachine:
     out: VirtualMachine = {}  # type: ignore[typeddict-item]
     if data.get("HostName") is not None:
         out["host_name"] = data["HostName"]
@@ -67,7 +67,7 @@ def deserialize_cbor(data: dict) -> VirtualMachine:
     if data.get("LastBackupDate") is not None:
         import capo_backup_gateway.types.time
 
-        out["last_backup_date"] = capo_backup_gateway.types.time.deserialize_cbor(
+        out["last_backup_date"] = capo_backup_gateway.types.time._deserialize_cbor(
             data["LastBackupDate"]
         )
     return out

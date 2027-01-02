@@ -21,13 +21,13 @@ class AfterContactWorkConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AfterContactWorkConfig) -> dict:
+def _serialize_json(value: AfterContactWorkConfig) -> dict:
     out: dict = {}
     if "after_contact_work_mode" in value:
         import capo_connect.types.after_contact_work_mode
 
         out["AfterContactWorkMode"] = (
-            capo_connect.types.after_contact_work_mode.serialize_json(
+            capo_connect.types.after_contact_work_mode._serialize_json(
                 value["after_contact_work_mode"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: AfterContactWorkConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AfterContactWorkConfig:
+def _deserialize_json(data: dict) -> AfterContactWorkConfig:
     out: AfterContactWorkConfig = {}  # type: ignore[typeddict-item]
     if data.get("AfterContactWorkMode") is not None:
         import capo_connect.types.after_contact_work_mode
 
         out["after_contact_work_mode"] = (
-            capo_connect.types.after_contact_work_mode.deserialize_json(
+            capo_connect.types.after_contact_work_mode._deserialize_json(
                 data["AfterContactWorkMode"]
             )
         )

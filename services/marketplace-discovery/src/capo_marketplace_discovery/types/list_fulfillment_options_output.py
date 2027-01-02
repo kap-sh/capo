@@ -19,7 +19,7 @@ class ListFulfillmentOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFulfillmentOptionsOutput:
+def _deserialize_json(data: dict) -> ListFulfillmentOptionsOutput:
     out: ListFulfillmentOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("locale") is not None:
         out["locale"] = data["locale"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListFulfillmentOptionsOutput:
         import capo_marketplace_discovery.types.fulfillment_options_list
 
         out["fulfillment_options"] = (
-            capo_marketplace_discovery.types.fulfillment_options_list.deserialize_json(
+            capo_marketplace_discovery.types.fulfillment_options_list._deserialize_json(
                 data["fulfillmentOptions"]
             )
         )

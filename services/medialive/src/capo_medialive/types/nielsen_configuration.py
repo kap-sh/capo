@@ -19,7 +19,7 @@ class NielsenConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NielsenConfiguration) -> dict:
+def _serialize_json(value: NielsenConfiguration) -> dict:
     out: dict = {}
     if "distributor_id" in value:
         out["distributorId"] = value["distributor_id"]
@@ -27,14 +27,14 @@ def serialize_json(value: NielsenConfiguration) -> dict:
         import capo_medialive.types.nielsen_pcm_to_id3_tagging_state
 
         out["nielsenPcmToId3Tagging"] = (
-            capo_medialive.types.nielsen_pcm_to_id3_tagging_state.serialize_json(
+            capo_medialive.types.nielsen_pcm_to_id3_tagging_state._serialize_json(
                 value["nielsen_pcm_to_id3_tagging"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NielsenConfiguration:
+def _deserialize_json(data: dict) -> NielsenConfiguration:
     out: NielsenConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("distributorId") is not None:
         out["distributor_id"] = data["distributorId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> NielsenConfiguration:
         import capo_medialive.types.nielsen_pcm_to_id3_tagging_state
 
         out["nielsen_pcm_to_id3_tagging"] = (
-            capo_medialive.types.nielsen_pcm_to_id3_tagging_state.deserialize_json(
+            capo_medialive.types.nielsen_pcm_to_id3_tagging_state._deserialize_json(
                 data["nielsenPcmToId3Tagging"]
             )
         )

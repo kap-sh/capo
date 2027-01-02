@@ -11,5 +11,5 @@ ImageScanFindingsFilterValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageScanFindingsFilterValues) -> list:
+def _serialize_json(value: ImageScanFindingsFilterValues) -> list:
     return list(value)

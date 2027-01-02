@@ -16,7 +16,7 @@ class ImageQuality(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageQuality:
+def _deserialize_aws_json_1_1(data: dict) -> ImageQuality:
     out: ImageQuality = {}  # type: ignore[typeddict-item]
     if data.get("Brightness") is not None:
         out["brightness"] = float(data["Brightness"])

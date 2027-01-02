@@ -121,11 +121,11 @@ class GeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.create_geofence_collection_response
 
-            return capo_location.types.create_geofence_collection_response.redact_sensitive(
+            return capo_location.types.create_geofence_collection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateGeofenceCollection", redact_output=_redact_output),
         )
@@ -190,11 +190,11 @@ class GeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.describe_geofence_collection_response
 
-            return capo_location.types.describe_geofence_collection_response.redact_sensitive(
+            return capo_location.types.describe_geofence_collection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeGeofenceCollection", redact_output=_redact_output
@@ -259,11 +259,11 @@ class GeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.update_geofence_collection_response
 
-            return capo_location.types.update_geofence_collection_response.redact_sensitive(
+            return capo_location.types.update_geofence_collection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateGeofenceCollection", redact_output=_redact_output),
         )
@@ -319,7 +319,7 @@ class GeofenceCollectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGeofenceCollection")
         )
         input_: capo_location.types.delete_geofence_collection_request.DeleteGeofenceCollectionRequest = {
@@ -374,13 +374,11 @@ class GeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_geofence_collections_response
 
-            return (
-                capo_location.types.list_geofence_collections_response.redact_sensitive(
-                    output
-                )
+            return capo_location.types.list_geofence_collections_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListGeofenceCollections", redact_output=_redact_output),
         )
@@ -436,7 +434,7 @@ class GeofenceCollectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchDeleteGeofence")
         )
         input_: capo_location.types.batch_delete_geofence_request.BatchDeleteGeofenceRequest = {
@@ -494,7 +492,7 @@ class GeofenceCollectionResource:
             import capo_location.types.batch_evaluate_geofences_request
 
             return (
-                capo_location.types.batch_evaluate_geofences_request.redact_sensitive(
+                capo_location.types.batch_evaluate_geofences_request._redact_sensitive(
                     input_
                 )
             )
@@ -505,12 +503,12 @@ class GeofenceCollectionResource:
             import capo_location.types.batch_evaluate_geofences_response
 
             return (
-                capo_location.types.batch_evaluate_geofences_response.redact_sensitive(
+                capo_location.types.batch_evaluate_geofences_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchEvaluateGeofences",
@@ -572,7 +570,7 @@ class GeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.batch_put_geofence_request
 
-            return capo_location.types.batch_put_geofence_request.redact_sensitive(
+            return capo_location.types.batch_put_geofence_request._redact_sensitive(
                 input_
             )
 
@@ -581,11 +579,11 @@ class GeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.batch_put_geofence_response
 
-            return capo_location.types.batch_put_geofence_response.redact_sensitive(
+            return capo_location.types.batch_put_geofence_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchPutGeofence",
@@ -660,7 +658,7 @@ class GeofenceCollectionResource:
             import capo_location.types.forecast_geofence_events_request
 
             return (
-                capo_location.types.forecast_geofence_events_request.redact_sensitive(
+                capo_location.types.forecast_geofence_events_request._redact_sensitive(
                     input_
                 )
             )
@@ -671,12 +669,12 @@ class GeofenceCollectionResource:
             import capo_location.types.forecast_geofence_events_response
 
             return (
-                capo_location.types.forecast_geofence_events_response.redact_sensitive(
+                capo_location.types.forecast_geofence_events_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ForecastGeofenceEvents",
@@ -748,9 +746,9 @@ class GeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_geofence_response
 
-            return capo_location.types.get_geofence_response.redact_sensitive(output)
+            return capo_location.types.get_geofence_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetGeofence", redact_output=_redact_output),
         )
@@ -810,9 +808,9 @@ class GeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_geofences_response
 
-            return capo_location.types.list_geofences_response.redact_sensitive(output)
+            return capo_location.types.list_geofences_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListGeofences", redact_output=_redact_output),
         )
@@ -880,16 +878,16 @@ class GeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.put_geofence_request
 
-            return capo_location.types.put_geofence_request.redact_sensitive(input_)
+            return capo_location.types.put_geofence_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.put_geofence_response.PutGeofenceResponse",
         ) -> dict[str, Any]:
             import capo_location.types.put_geofence_response
 
-            return capo_location.types.put_geofence_response.redact_sensitive(output)
+            return capo_location.types.put_geofence_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "PutGeofence", redact_input=_redact_input, redact_output=_redact_output
@@ -969,11 +967,11 @@ class AsyncGeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.create_geofence_collection_response
 
-            return capo_location.types.create_geofence_collection_response.redact_sensitive(
+            return capo_location.types.create_geofence_collection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateGeofenceCollection", redact_output=_redact_output),
         )
@@ -1039,11 +1037,11 @@ class AsyncGeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.describe_geofence_collection_response
 
-            return capo_location.types.describe_geofence_collection_response.redact_sensitive(
+            return capo_location.types.describe_geofence_collection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeGeofenceCollection", redact_output=_redact_output
@@ -1109,11 +1107,11 @@ class AsyncGeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.update_geofence_collection_response
 
-            return capo_location.types.update_geofence_collection_response.redact_sensitive(
+            return capo_location.types.update_geofence_collection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateGeofenceCollection", redact_output=_redact_output),
         )
@@ -1170,7 +1168,7 @@ class AsyncGeofenceCollectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGeofenceCollection")
         )
         input_: capo_location.types.delete_geofence_collection_request.DeleteGeofenceCollectionRequest = {
@@ -1226,13 +1224,11 @@ class AsyncGeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_geofence_collections_response
 
-            return (
-                capo_location.types.list_geofence_collections_response.redact_sensitive(
-                    output
-                )
+            return capo_location.types.list_geofence_collections_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListGeofenceCollections", redact_output=_redact_output),
         )
@@ -1289,7 +1285,7 @@ class AsyncGeofenceCollectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchDeleteGeofence")
         )
         input_: capo_location.types.batch_delete_geofence_request.BatchDeleteGeofenceRequest = {
@@ -1348,7 +1344,7 @@ class AsyncGeofenceCollectionResource:
             import capo_location.types.batch_evaluate_geofences_request
 
             return (
-                capo_location.types.batch_evaluate_geofences_request.redact_sensitive(
+                capo_location.types.batch_evaluate_geofences_request._redact_sensitive(
                     input_
                 )
             )
@@ -1359,12 +1355,12 @@ class AsyncGeofenceCollectionResource:
             import capo_location.types.batch_evaluate_geofences_response
 
             return (
-                capo_location.types.batch_evaluate_geofences_response.redact_sensitive(
+                capo_location.types.batch_evaluate_geofences_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchEvaluateGeofences",
@@ -1427,7 +1423,7 @@ class AsyncGeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.batch_put_geofence_request
 
-            return capo_location.types.batch_put_geofence_request.redact_sensitive(
+            return capo_location.types.batch_put_geofence_request._redact_sensitive(
                 input_
             )
 
@@ -1436,11 +1432,11 @@ class AsyncGeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.batch_put_geofence_response
 
-            return capo_location.types.batch_put_geofence_response.redact_sensitive(
+            return capo_location.types.batch_put_geofence_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchPutGeofence",
@@ -1516,7 +1512,7 @@ class AsyncGeofenceCollectionResource:
             import capo_location.types.forecast_geofence_events_request
 
             return (
-                capo_location.types.forecast_geofence_events_request.redact_sensitive(
+                capo_location.types.forecast_geofence_events_request._redact_sensitive(
                     input_
                 )
             )
@@ -1527,12 +1523,12 @@ class AsyncGeofenceCollectionResource:
             import capo_location.types.forecast_geofence_events_response
 
             return (
-                capo_location.types.forecast_geofence_events_response.redact_sensitive(
+                capo_location.types.forecast_geofence_events_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ForecastGeofenceEvents",
@@ -1605,9 +1601,9 @@ class AsyncGeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.get_geofence_response
 
-            return capo_location.types.get_geofence_response.redact_sensitive(output)
+            return capo_location.types.get_geofence_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetGeofence", redact_output=_redact_output),
         )
@@ -1668,9 +1664,9 @@ class AsyncGeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_geofences_response
 
-            return capo_location.types.list_geofences_response.redact_sensitive(output)
+            return capo_location.types.list_geofences_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListGeofences", redact_output=_redact_output),
         )
@@ -1739,16 +1735,16 @@ class AsyncGeofenceCollectionResource:
         ) -> dict[str, Any]:
             import capo_location.types.put_geofence_request
 
-            return capo_location.types.put_geofence_request.redact_sensitive(input_)
+            return capo_location.types.put_geofence_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.put_geofence_response.PutGeofenceResponse",
         ) -> dict[str, Any]:
             import capo_location.types.put_geofence_response
 
-            return capo_location.types.put_geofence_response.redact_sensitive(output)
+            return capo_location.types.put_geofence_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "PutGeofence", redact_input=_redact_input, redact_output=_redact_output

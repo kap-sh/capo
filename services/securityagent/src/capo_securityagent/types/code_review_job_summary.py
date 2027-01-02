@@ -26,7 +26,7 @@ class CodeReviewJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeReviewJobSummary:
+def _deserialize_json(data: dict) -> CodeReviewJobSummary:
     out: CodeReviewJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("codeReviewJobId") is not None:
         out["code_review_job_id"] = data["codeReviewJobId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> CodeReviewJobSummary:
     if data.get("status") is not None:
         import capo_securityagent.types.job_status
 
-        out["status"] = capo_securityagent.types.job_status.deserialize_json(
+        out["status"] = capo_securityagent.types.job_status._deserialize_json(
             data["status"]
         )
     if data.get("createdAt") is not None:

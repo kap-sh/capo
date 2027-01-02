@@ -37,7 +37,7 @@ class SubscribedAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscribedAsset:
+def _deserialize_json(data: dict) -> SubscribedAsset:
     out: SubscribedAsset = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:
         out["asset_id"] = data["assetId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> SubscribedAsset:
     if data.get("status") is not None:
         import capo_datazone.types.subscription_grant_status
 
-        out["status"] = capo_datazone.types.subscription_grant_status.deserialize_json(
+        out["status"] = capo_datazone.types.subscription_grant_status._deserialize_json(
             data["status"]
         )
     else:
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> SubscribedAsset:
     if data.get("failureCause") is not None:
         import capo_datazone.types.failure_cause
 
-        out["failure_cause"] = capo_datazone.types.failure_cause.deserialize_json(
+        out["failure_cause"] = capo_datazone.types.failure_cause._deserialize_json(
             data["failureCause"]
         )
     if data.get("grantedTimestamp") is not None:
         import capo_datazone.types._prelude.timestamp
 
         out["granted_timestamp"] = (
-            capo_datazone.types._prelude.timestamp.deserialize_json(
+            capo_datazone.types._prelude.timestamp._deserialize_json(
                 data["grantedTimestamp"]
             )
         )
@@ -79,20 +79,20 @@ def deserialize_json(data: dict) -> SubscribedAsset:
         import capo_datazone.types._prelude.timestamp
 
         out["failure_timestamp"] = (
-            capo_datazone.types._prelude.timestamp.deserialize_json(
+            capo_datazone.types._prelude.timestamp._deserialize_json(
                 data["failureTimestamp"]
             )
         )
     if data.get("assetScope") is not None:
         import capo_datazone.types.asset_scope
 
-        out["asset_scope"] = capo_datazone.types.asset_scope.deserialize_json(
+        out["asset_scope"] = capo_datazone.types.asset_scope._deserialize_json(
             data["assetScope"]
         )
     if data.get("permissions") is not None:
         import capo_datazone.types.permissions
 
-        out["permissions"] = capo_datazone.types.permissions.deserialize_json(
+        out["permissions"] = capo_datazone.types.permissions._deserialize_json(
             data["permissions"]
         )
     return out

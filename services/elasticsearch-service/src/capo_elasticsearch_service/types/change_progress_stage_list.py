@@ -11,7 +11,7 @@ ChangeProgressStageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChangeProgressStageList:
+def _deserialize_json(data: list) -> ChangeProgressStageList:
     import capo_elasticsearch_service.types.change_progress_stage
 
     out: ChangeProgressStageList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ChangeProgressStageList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.change_progress_stage.deserialize_json(
+            capo_elasticsearch_service.types.change_progress_stage._deserialize_json(
                 item
             )
         )

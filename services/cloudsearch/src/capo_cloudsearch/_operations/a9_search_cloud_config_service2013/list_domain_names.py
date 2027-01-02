@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BaseException":
-            raise capo_cloudsearch.errors.base_exception.BaseException.from_query(
+            raise capo_cloudsearch.errors.base_exception.BaseException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ListDomainNamesResult")
     out: capo_cloudsearch.types.list_domain_names_response.ListDomainNamesResponse = (
-        capo_cloudsearch.types.list_domain_names_response.deserialize_query(
+        capo_cloudsearch.types.list_domain_names_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -60,7 +60,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ListDomainNamesResult")
     out: capo_cloudsearch.types.list_domain_names_response.ListDomainNamesResponse = (
-        capo_cloudsearch.types.list_domain_names_response.deserialize_query(
+        capo_cloudsearch.types.list_domain_names_response._deserialize_query(
             result if result is not None else root
         )
     )

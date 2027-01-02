@@ -9,5 +9,5 @@ DetectionSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DetectionSource:
+def _deserialize_json(data: str) -> DetectionSource:
     return cast(DetectionSource, data)

@@ -19,7 +19,7 @@ class AudioQualityMetricsInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AudioQualityMetricsInfo:
+def _deserialize_json(data: dict) -> AudioQualityMetricsInfo:
     out: AudioQualityMetricsInfo = {}  # type: ignore[typeddict-item]
     if data.get("QualityScore") is not None:
         out["quality_score"] = float(data["QualityScore"])
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> AudioQualityMetricsInfo:
         import capo_connect.types.potential_audio_quality_issues
 
         out["potential_quality_issues"] = (
-            capo_connect.types.potential_audio_quality_issues.deserialize_json(
+            capo_connect.types.potential_audio_quality_issues._deserialize_json(
                 data["PotentialQualityIssues"]
             )
         )

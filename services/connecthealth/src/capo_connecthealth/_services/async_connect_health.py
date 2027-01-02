@@ -197,7 +197,7 @@ class AsyncConnectHealthClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncConnectHealthClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -267,7 +267,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ActivateSubscription")
         )
         input_: capo_connecthealth.types.activate_subscription_input.ActivateSubscriptionInput = {
@@ -326,7 +326,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataset")
         )
         input_: capo_connecthealth.types.create_dataset_input.CreateDatasetInput = {
@@ -385,7 +385,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_connecthealth.types.create_domain_input.CreateDomainInput = {
@@ -441,7 +441,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSubscription")
         )
         input_: capo_connecthealth.types.create_subscription_input.CreateSubscriptionInput = {
@@ -492,7 +492,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeactivateSubscription")
         )
         input_: capo_connecthealth.types.deactivate_subscription_input.DeactivateSubscriptionInput = {
@@ -546,7 +546,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataset")
         )
         input_: capo_connecthealth.types.delete_dataset_input.DeleteDatasetInput = {
@@ -593,7 +593,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_connecthealth.types.delete_domain_input.DeleteDomainInput = {
@@ -645,7 +645,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataset")
         )
         input_: capo_connecthealth.types.get_dataset_input.GetDatasetInput = {
@@ -692,7 +692,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomain")
         )
         input_: capo_connecthealth.types.get_domain_input.GetDomainInput = {
@@ -749,11 +749,11 @@ class AsyncConnectHealthClient:
         ) -> dict[str, Any]:
             import capo_connecthealth.types.get_medical_coding_job_response
 
-            return capo_connecthealth.types.get_medical_coding_job_response.redact_sensitive(
+            return capo_connecthealth.types.get_medical_coding_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMedicalCodingJob", redact_output=_redact_output),
         )
@@ -809,7 +809,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMedicalScribeListeningSession")
         )
         input_: capo_connecthealth.types.get_medical_scribe_listening_session_input.GetMedicalScribeListeningSessionInput = {
@@ -868,11 +868,11 @@ class AsyncConnectHealthClient:
         ) -> dict[str, Any]:
             import capo_connecthealth.types.get_patient_insights_job_response
 
-            return capo_connecthealth.types.get_patient_insights_job_response.redact_sensitive(
+            return capo_connecthealth.types.get_patient_insights_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPatientInsightsJob", redact_output=_redact_output),
         )
@@ -925,7 +925,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSubscription")
         )
         input_: capo_connecthealth.types.get_subscription_input.GetSubscriptionInput = {
@@ -982,7 +982,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasets")
         )
         input_: capo_connecthealth.types.list_datasets_input.ListDatasetsInput = {
@@ -1063,7 +1063,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_connecthealth.types.list_domains_input.ListDomainsInput = {}
@@ -1144,7 +1144,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubscriptions")
         )
         input_: capo_connecthealth.types.list_subscriptions_input.ListSubscriptionsInput = {
@@ -1217,7 +1217,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_connecthealth.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -1291,11 +1291,11 @@ class AsyncConnectHealthClient:
         ) -> dict[str, Any]:
             import capo_connecthealth.types.start_medical_coding_job_request
 
-            return capo_connecthealth.types.start_medical_coding_job_request.redact_sensitive(
+            return capo_connecthealth.types.start_medical_coding_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartMedicalCodingJob", redact_input=_redact_input),
         )
@@ -1379,7 +1379,7 @@ class AsyncConnectHealthClient:
         ) -> dict[str, Any]:
             import capo_connecthealth.types.start_medical_scribe_listening_session_input
 
-            return capo_connecthealth.types.start_medical_scribe_listening_session_input.redact_sensitive(
+            return capo_connecthealth.types.start_medical_scribe_listening_session_input._redact_sensitive(
                 input_
             )
 
@@ -1388,11 +1388,11 @@ class AsyncConnectHealthClient:
         ) -> dict[str, Any]:
             import capo_connecthealth.types.start_medical_scribe_listening_session_output
 
-            return capo_connecthealth.types.start_medical_scribe_listening_session_output.redact_sensitive(
+            return capo_connecthealth.types.start_medical_scribe_listening_session_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartMedicalScribeListeningSession",
@@ -1478,11 +1478,11 @@ class AsyncConnectHealthClient:
         ) -> dict[str, Any]:
             import capo_connecthealth.types.start_patient_insights_job_request
 
-            return capo_connecthealth.types.start_patient_insights_job_request.redact_sensitive(
+            return capo_connecthealth.types.start_patient_insights_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartPatientInsightsJob", redact_input=_redact_input),
         )
@@ -1569,11 +1569,11 @@ class AsyncConnectHealthClient:
         ) -> dict[str, Any]:
             import capo_connecthealth.types.submit_feedback_request
 
-            return capo_connecthealth.types.submit_feedback_request.redact_sensitive(
+            return capo_connecthealth.types.submit_feedback_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SubmitFeedback", redact_input=_redact_input),
         )
@@ -1631,7 +1631,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_connecthealth.types.tag_resource_input.TagResourceInput = {
@@ -1677,7 +1677,7 @@ class AsyncConnectHealthClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_connecthealth.types.untag_resource_input.UntagResourceInput = {

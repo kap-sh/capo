@@ -21,13 +21,13 @@ class OutputChannelMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputChannelMapping) -> dict:
+def _serialize_json(value: OutputChannelMapping) -> dict:
     out: dict = {}
     if "input_channels" in value:
         import capo_mediaconvert.types.__list_of__integer_min_negative60_max6
 
         out["inputChannels"] = (
-            capo_mediaconvert.types.__list_of__integer_min_negative60_max6.serialize_json(
+            capo_mediaconvert.types.__list_of__integer_min_negative60_max6._serialize_json(
                 value["input_channels"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: OutputChannelMapping) -> dict:
         import capo_mediaconvert.types.__list_of__double_min_negative60_max6
 
         out["inputChannelsFineTune"] = (
-            capo_mediaconvert.types.__list_of__double_min_negative60_max6.serialize_json(
+            capo_mediaconvert.types.__list_of__double_min_negative60_max6._serialize_json(
                 value["input_channels_fine_tune"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutputChannelMapping:
+def _deserialize_json(data: dict) -> OutputChannelMapping:
     out: OutputChannelMapping = {}  # type: ignore[typeddict-item]
     if data.get("inputChannels") is not None:
         import capo_mediaconvert.types.__list_of__integer_min_negative60_max6
 
         out["input_channels"] = (
-            capo_mediaconvert.types.__list_of__integer_min_negative60_max6.deserialize_json(
+            capo_mediaconvert.types.__list_of__integer_min_negative60_max6._deserialize_json(
                 data["inputChannels"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> OutputChannelMapping:
         import capo_mediaconvert.types.__list_of__double_min_negative60_max6
 
         out["input_channels_fine_tune"] = (
-            capo_mediaconvert.types.__list_of__double_min_negative60_max6.deserialize_json(
+            capo_mediaconvert.types.__list_of__double_min_negative60_max6._deserialize_json(
                 data["inputChannelsFineTune"]
             )
         )

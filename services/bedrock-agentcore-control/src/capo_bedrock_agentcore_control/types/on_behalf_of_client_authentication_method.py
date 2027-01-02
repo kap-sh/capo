@@ -6,9 +6,9 @@ OnBehalfOfClientAuthenticationMethod: TypeAlias = Literal["NO_CLIENT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnBehalfOfClientAuthenticationMethod) -> str:
+def _serialize_json(value: OnBehalfOfClientAuthenticationMethod) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OnBehalfOfClientAuthenticationMethod:
+def _deserialize_json(data: str) -> OnBehalfOfClientAuthenticationMethod:
     return cast(OnBehalfOfClientAuthenticationMethod, data)

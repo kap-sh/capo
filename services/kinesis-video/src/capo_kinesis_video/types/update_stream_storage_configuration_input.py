@@ -23,7 +23,7 @@ class UpdateStreamStorageConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateStreamStorageConfigurationInput) -> dict:
+def _serialize_json(value: UpdateStreamStorageConfigurationInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -33,7 +33,7 @@ def serialize_json(value: UpdateStreamStorageConfigurationInput) -> dict:
     import capo_kinesis_video.types.stream_storage_configuration
 
     out["StreamStorageConfiguration"] = (
-        capo_kinesis_video.types.stream_storage_configuration.serialize_json(
+        capo_kinesis_video.types.stream_storage_configuration._serialize_json(
             value["stream_storage_configuration"]
         )
     )

@@ -11,7 +11,7 @@ SnapshotCopyConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SnapshotCopyConfigurations:
+def _deserialize_aws_json_1_1(data: list) -> SnapshotCopyConfigurations:
     import capo_redshift_serverless.types.snapshot_copy_configuration
 
     out: SnapshotCopyConfigurations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SnapshotCopyConfigurations:
         if item is None:
             continue
         out.append(
-            capo_redshift_serverless.types.snapshot_copy_configuration.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.snapshot_copy_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

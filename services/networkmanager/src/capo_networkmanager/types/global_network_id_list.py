@@ -11,5 +11,5 @@ GlobalNetworkIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlobalNetworkIdList) -> list:
+def _serialize_json(value: GlobalNetworkIdList) -> list:
     return list(value)

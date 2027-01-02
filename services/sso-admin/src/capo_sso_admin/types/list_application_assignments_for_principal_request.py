@@ -31,7 +31,7 @@ class ListApplicationAssignmentsForPrincipalRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: ListApplicationAssignmentsForPrincipalRequest,
 ) -> dict:
     out: dict = {}
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(
     out["PrincipalId"] = value["principal_id"]
     import capo_sso_admin.types.principal_type
 
-    out["PrincipalType"] = capo_sso_admin.types.principal_type.serialize_aws_json_1_1(
+    out["PrincipalType"] = capo_sso_admin.types.principal_type._serialize_aws_json_1_1(
         value["principal_type"]
     )
     if "filter" in value:
         import capo_sso_admin.types.list_application_assignments_filter
 
         out["Filter"] = (
-            capo_sso_admin.types.list_application_assignments_filter.serialize_aws_json_1_1(
+            capo_sso_admin.types.list_application_assignments_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )

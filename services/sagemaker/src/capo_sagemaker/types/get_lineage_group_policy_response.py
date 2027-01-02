@@ -21,7 +21,7 @@ class GetLineageGroupPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLineageGroupPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetLineageGroupPolicyResponse:
     out: GetLineageGroupPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("LineageGroupArn") is not None:
         out["lineage_group_arn"] = data["LineageGroupArn"]

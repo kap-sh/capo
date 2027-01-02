@@ -19,13 +19,13 @@ class DescribeInstancePatchStatesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstancePatchStatesResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInstancePatchStatesResult:
     out: DescribeInstancePatchStatesResult = {}  # type: ignore[typeddict-item]
     if data.get("InstancePatchStates") is not None:
         import capo_ssm.types.instance_patch_state_list
 
         out["instance_patch_states"] = (
-            capo_ssm.types.instance_patch_state_list.deserialize_aws_json_1_1(
+            capo_ssm.types.instance_patch_state_list._deserialize_aws_json_1_1(
                 data["InstancePatchStates"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInstancePatchStatesResult:
     return out
 
 
-def redact_sensitive(value: DescribeInstancePatchStatesResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeInstancePatchStatesResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_patch_states" in value:
         import capo_ssm.types.instance_patch_state_list
 
         out["instance_patch_states"] = (
-            capo_ssm.types.instance_patch_state_list.redact_sensitive(
+            capo_ssm.types.instance_patch_state_list._redact_sensitive(
                 value["instance_patch_states"]
             )
         )

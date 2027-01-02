@@ -25,7 +25,7 @@ class EngagementProspectingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EngagementProspectingResult:
+def _deserialize_aws_json_1_0(data: dict) -> EngagementProspectingResult:
     out: EngagementProspectingResult = {}  # type: ignore[typeddict-item]
     if data.get("EngagementIdentifier") is not None:
         out["engagement_identifier"] = data["EngagementIdentifier"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementProspectingResult:
         import capo_partnercentral_selling.types.prospecting_task_status
 
         out["status"] = (
-            capo_partnercentral_selling.types.prospecting_task_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_task_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

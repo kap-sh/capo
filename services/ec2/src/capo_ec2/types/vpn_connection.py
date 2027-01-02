@@ -60,7 +60,7 @@ class VpnConnection(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpnConnection:
+def _deserialize_ec2_query(el: Element) -> VpnConnection:
     out: VpnConnection = {}  # type: ignore[typeddict-item]
     child_category = el.find("category")
     if child_category is not None:
@@ -84,7 +84,7 @@ def deserialize_ec2_query(el: Element) -> VpnConnection:
         import capo_ec2.types.gateway_association_state
 
         out["gateway_association_state"] = (
-            capo_ec2.types.gateway_association_state.deserialize_ec2_query(
+            capo_ec2.types.gateway_association_state._deserialize_ec2_query(
                 child_gateway_association_state
             )
         )
@@ -92,26 +92,26 @@ def deserialize_ec2_query(el: Element) -> VpnConnection:
     if child_options is not None:
         import capo_ec2.types.vpn_connection_options
 
-        out["options"] = capo_ec2.types.vpn_connection_options.deserialize_ec2_query(
+        out["options"] = capo_ec2.types.vpn_connection_options._deserialize_ec2_query(
             child_options
         )
     child_routes = el.find("routes")
     if child_routes is not None:
         import capo_ec2.types.vpn_static_route_list
 
-        out["routes"] = capo_ec2.types.vpn_static_route_list.deserialize_ec2_query(
+        out["routes"] = capo_ec2.types.vpn_static_route_list._deserialize_ec2_query(
             child_routes
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_vgw_telemetry = el.find("vgwTelemetry")
     if child_vgw_telemetry is not None:
         import capo_ec2.types.vgw_telemetry_list
 
-        out["vgw_telemetry"] = capo_ec2.types.vgw_telemetry_list.deserialize_ec2_query(
+        out["vgw_telemetry"] = capo_ec2.types.vgw_telemetry_list._deserialize_ec2_query(
             child_vgw_telemetry
         )
     child_pre_shared_key_arn = el.find("preSharedKeyArn")
@@ -124,7 +124,7 @@ def deserialize_ec2_query(el: Element) -> VpnConnection:
     if child_state is not None:
         import capo_ec2.types.vpn_state
 
-        out["state"] = capo_ec2.types.vpn_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.vpn_state._deserialize_ec2_query(child_state)
     child_customer_gateway_configuration = el.find("customerGatewayConfiguration")
     if child_customer_gateway_configuration is not None:
         out["customer_gateway_configuration"] = str(
@@ -134,7 +134,7 @@ def deserialize_ec2_query(el: Element) -> VpnConnection:
     if child_type is not None:
         import capo_ec2.types.gateway_type
 
-        out["type"] = capo_ec2.types.gateway_type.deserialize_ec2_query(child_type)
+        out["type"] = capo_ec2.types.gateway_type._deserialize_ec2_query(child_type)
     child_customer_gateway_id = el.find("customerGatewayId")
     if child_customer_gateway_id is not None:
         out["customer_gateway_id"] = str(child_customer_gateway_id.text or "")
@@ -144,12 +144,12 @@ def deserialize_ec2_query(el: Element) -> VpnConnection:
     return out
 
 
-def redact_sensitive(value: VpnConnection) -> dict[str, Any]:
+def _redact_sensitive(value: VpnConnection) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "options" in value:
         import capo_ec2.types.vpn_connection_options
 
-        out["options"] = capo_ec2.types.vpn_connection_options.redact_sensitive(
+        out["options"] = capo_ec2.types.vpn_connection_options._redact_sensitive(
             value["options"]
         )
     if "customer_gateway_configuration" in value:

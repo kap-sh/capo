@@ -11,7 +11,7 @@ ConnectionTypeVariantList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConnectionTypeVariantList:
+def _deserialize_aws_json_1_1(data: list) -> ConnectionTypeVariantList:
     import capo_glue.types.connection_type_variant
 
     out: ConnectionTypeVariantList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ConnectionTypeVariantList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.connection_type_variant.deserialize_aws_json_1_1(item)
+            capo_glue.types.connection_type_variant._deserialize_aws_json_1_1(item)
         )
     return out

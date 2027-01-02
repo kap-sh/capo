@@ -17,13 +17,13 @@ class BatchUpdateCaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateCaseResponse:
+def _deserialize_json(data: dict) -> BatchUpdateCaseResponse:
     out: BatchUpdateCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("successfulCases") is not None:
         import capo_connectcases.types.batch_update_case_success_entry_list
 
         out["successful_cases"] = (
-            capo_connectcases.types.batch_update_case_success_entry_list.deserialize_json(
+            capo_connectcases.types.batch_update_case_success_entry_list._deserialize_json(
                 data["successfulCases"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchUpdateCaseResponse:
         import capo_connectcases.types.batch_update_case_error_entry_list
 
         out["failed_cases"] = (
-            capo_connectcases.types.batch_update_case_error_entry_list.deserialize_json(
+            capo_connectcases.types.batch_update_case_error_entry_list._deserialize_json(
                 data["failedCases"]
             )
         )

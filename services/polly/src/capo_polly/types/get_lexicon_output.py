@@ -19,27 +19,27 @@ class GetLexiconOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLexiconOutput:
+def _deserialize_json(data: dict) -> GetLexiconOutput:
     out: GetLexiconOutput = {}  # type: ignore[typeddict-item]
     if data.get("Lexicon") is not None:
         import capo_polly.types.lexicon
 
-        out["lexicon"] = capo_polly.types.lexicon.deserialize_json(data["Lexicon"])
+        out["lexicon"] = capo_polly.types.lexicon._deserialize_json(data["Lexicon"])
     if data.get("LexiconAttributes") is not None:
         import capo_polly.types.lexicon_attributes
 
         out["lexicon_attributes"] = (
-            capo_polly.types.lexicon_attributes.deserialize_json(
+            capo_polly.types.lexicon_attributes._deserialize_json(
                 data["LexiconAttributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetLexiconOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetLexiconOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "lexicon" in value:
         import capo_polly.types.lexicon
 
-        out["lexicon"] = capo_polly.types.lexicon.redact_sensitive(value["lexicon"])
+        out["lexicon"] = capo_polly.types.lexicon._redact_sensitive(value["lexicon"])
     return out

@@ -19,7 +19,7 @@ class CreateRegistryRecordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRegistryRecordResponse:
+def _deserialize_json(data: dict) -> CreateRegistryRecordResponse:
     out: CreateRegistryRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("recordArn") is not None:
         out["record_arn"] = data["recordArn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> CreateRegistryRecordResponse:
         import capo_bedrock_agentcore_control.types.registry_record_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.registry_record_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.registry_record_status._deserialize_json(
                 data["status"]
             )
         )

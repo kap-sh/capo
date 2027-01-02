@@ -13,20 +13,20 @@ DocumentAttributeBoostingOverrideMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: DocumentAttributeBoostingOverrideMap) -> dict:
+def _serialize_json(input_to_serialize: DocumentAttributeBoostingOverrideMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_qbusiness.types.document_attribute_boosting_configuration
 
         out[key] = (
-            capo_qbusiness.types.document_attribute_boosting_configuration.serialize_json(
+            capo_qbusiness.types.document_attribute_boosting_configuration._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentAttributeBoostingOverrideMap:
+def _deserialize_json(data: dict) -> DocumentAttributeBoostingOverrideMap:
     out: DocumentAttributeBoostingOverrideMap = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> DocumentAttributeBoostingOverrideMap:
         import capo_qbusiness.types.document_attribute_boosting_configuration
 
         out[key] = (
-            capo_qbusiness.types.document_attribute_boosting_configuration.deserialize_json(
+            capo_qbusiness.types.document_attribute_boosting_configuration._deserialize_json(
                 value
             )
         )

@@ -22,7 +22,7 @@ class GetLabelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLabelsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLabelsRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]

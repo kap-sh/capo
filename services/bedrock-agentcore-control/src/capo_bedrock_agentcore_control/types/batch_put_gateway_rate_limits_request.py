@@ -24,14 +24,14 @@ class BatchPutGatewayRateLimitsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutGatewayRateLimitsRequest) -> dict:
+def _serialize_json(value: BatchPutGatewayRateLimitsRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_bedrock_agentcore_control.types.batch_put_limit_entries
 
     out["rateLimits"] = (
-        capo_bedrock_agentcore_control.types.batch_put_limit_entries.serialize_json(
+        capo_bedrock_agentcore_control.types.batch_put_limit_entries._serialize_json(
             value["rate_limits"]
         )
     )

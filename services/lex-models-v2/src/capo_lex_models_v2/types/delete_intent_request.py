@@ -22,6 +22,6 @@ class DeleteIntentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIntentRequest) -> dict:
+def _serialize_json(value: DeleteIntentRequest) -> dict:
     out: dict = {}
     return out

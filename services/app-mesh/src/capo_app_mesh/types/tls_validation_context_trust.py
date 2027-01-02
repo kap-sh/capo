@@ -34,7 +34,7 @@ TlsValidationContextTrust: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TlsValidationContextTrust) -> dict:
+def _serialize_json(value: TlsValidationContextTrust) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TlsValidationContextTrust: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: TlsValidationContextTrust) -> dict:
         import capo_app_mesh.types.tls_validation_context_acm_trust
 
         return {
-            "acm": capo_app_mesh.types.tls_validation_context_acm_trust.serialize_json(
+            "acm": capo_app_mesh.types.tls_validation_context_acm_trust._serialize_json(
                 value["acm"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: TlsValidationContextTrust) -> dict:
         import capo_app_mesh.types.tls_validation_context_file_trust
 
         return {
-            "file": capo_app_mesh.types.tls_validation_context_file_trust.serialize_json(
+            "file": capo_app_mesh.types.tls_validation_context_file_trust._serialize_json(
                 value["file"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: TlsValidationContextTrust) -> dict:
         import capo_app_mesh.types.tls_validation_context_sds_trust
 
         return {
-            "sds": capo_app_mesh.types.tls_validation_context_sds_trust.serialize_json(
+            "sds": capo_app_mesh.types.tls_validation_context_sds_trust._serialize_json(
                 value["sds"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: TlsValidationContextTrust) -> dict:
         raise SerializationError("TlsValidationContextTrust: no variant present")
 
 
-def deserialize_json(data: dict) -> TlsValidationContextTrust:
+def _deserialize_json(data: dict) -> TlsValidationContextTrust:
     if data.get("acm") is not None:
         import capo_app_mesh.types.tls_validation_context_acm_trust
 
         return {
-            "acm": capo_app_mesh.types.tls_validation_context_acm_trust.deserialize_json(
+            "acm": capo_app_mesh.types.tls_validation_context_acm_trust._deserialize_json(
                 data["acm"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> TlsValidationContextTrust:
         import capo_app_mesh.types.tls_validation_context_file_trust
 
         return {
-            "file": capo_app_mesh.types.tls_validation_context_file_trust.deserialize_json(
+            "file": capo_app_mesh.types.tls_validation_context_file_trust._deserialize_json(
                 data["file"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> TlsValidationContextTrust:
         import capo_app_mesh.types.tls_validation_context_sds_trust
 
         return {
-            "sds": capo_app_mesh.types.tls_validation_context_sds_trust.deserialize_json(
+            "sds": capo_app_mesh.types.tls_validation_context_sds_trust._deserialize_json(
                 data["sds"]
             )
         }

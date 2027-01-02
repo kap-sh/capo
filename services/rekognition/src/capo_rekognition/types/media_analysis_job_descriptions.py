@@ -11,7 +11,7 @@ MediaAnalysisJobDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MediaAnalysisJobDescriptions:
+def _deserialize_aws_json_1_1(data: list) -> MediaAnalysisJobDescriptions:
     import capo_rekognition.types.media_analysis_job_description
 
     out: MediaAnalysisJobDescriptions = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MediaAnalysisJobDescriptions:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.media_analysis_job_description.deserialize_aws_json_1_1(
+            capo_rekognition.types.media_analysis_job_description._deserialize_aws_json_1_1(
                 item
             )
         )

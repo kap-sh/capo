@@ -12,9 +12,9 @@ FolderName: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FolderName) -> str:
+def _serialize_aws_json_1_1(value: FolderName) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FolderName:
+def _deserialize_aws_json_1_1(data: str) -> FolderName:
     return cast(FolderName, data)

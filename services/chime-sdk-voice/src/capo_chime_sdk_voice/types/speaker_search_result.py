@@ -19,7 +19,7 @@ class SpeakerSearchResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpeakerSearchResult:
+def _deserialize_json(data: dict) -> SpeakerSearchResult:
     out: SpeakerSearchResult = {}  # type: ignore[typeddict-item]
     if data.get("ConfidenceScore") is not None:
         out["confidence_score"] = float(data["ConfidenceScore"])

@@ -17,11 +17,11 @@ class GetEntitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEntitiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetEntitiesRequest) -> dict:
     out: dict = {}
     import capo_iotthingsgraph.types.urns
 
-    out["ids"] = capo_iotthingsgraph.types.urns.serialize_aws_json_1_1(value["ids"])
+    out["ids"] = capo_iotthingsgraph.types.urns._serialize_aws_json_1_1(value["ids"])
     if "namespace_version" in value:
         out["namespaceVersion"] = value["namespace_version"]
     return out

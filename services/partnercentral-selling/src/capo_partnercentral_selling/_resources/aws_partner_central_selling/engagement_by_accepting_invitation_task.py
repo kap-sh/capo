@@ -86,7 +86,7 @@ class EngagementByAcceptingInvitationTask:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartEngagementByAcceptingInvitationTask"),
         )
@@ -166,7 +166,7 @@ class EngagementByAcceptingInvitationTask:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEngagementByAcceptingInvitationTasks"),
         )
@@ -248,7 +248,7 @@ class AsyncEngagementByAcceptingInvitationTask:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartEngagementByAcceptingInvitationTask"),
         )
@@ -329,7 +329,7 @@ class AsyncEngagementByAcceptingInvitationTask:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEngagementByAcceptingInvitationTasks"),
         )

@@ -18,7 +18,7 @@ class Column(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Column:
+def _deserialize_aws_json_1_1(data: dict) -> Column:
     out: Column = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

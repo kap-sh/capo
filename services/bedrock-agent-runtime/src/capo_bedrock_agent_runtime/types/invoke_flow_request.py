@@ -34,11 +34,11 @@ class InvokeFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeFlowRequest) -> dict:
+def _serialize_json(value: InvokeFlowRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.flow_inputs
 
-    out["inputs"] = capo_bedrock_agent_runtime.types.flow_inputs.serialize_json(
+    out["inputs"] = capo_bedrock_agent_runtime.types.flow_inputs._serialize_json(
         value["inputs"]
     )
     if "enable_trace" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: InvokeFlowRequest) -> dict:
         import capo_bedrock_agent_runtime.types.model_performance_configuration
 
         out["modelPerformanceConfiguration"] = (
-            capo_bedrock_agent_runtime.types.model_performance_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.model_performance_configuration._serialize_json(
                 value["model_performance_configuration"]
             )
         )
@@ -56,12 +56,12 @@ def serialize_json(value: InvokeFlowRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: InvokeFlowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inputs" in value:
         import capo_bedrock_agent_runtime.types.flow_inputs
 
-        out["inputs"] = capo_bedrock_agent_runtime.types.flow_inputs.redact_sensitive(
+        out["inputs"] = capo_bedrock_agent_runtime.types.flow_inputs._redact_sensitive(
             value["inputs"]
         )
     return out

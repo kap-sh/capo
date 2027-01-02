@@ -19,13 +19,13 @@ class GetAssetPropertyValueHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAssetPropertyValueHistoryResponse:
+def _deserialize_json(data: dict) -> GetAssetPropertyValueHistoryResponse:
     out: GetAssetPropertyValueHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetPropertyValueHistory") is not None:
         import capo_iotsitewise.types.asset_property_value_history
 
         out["asset_property_value_history"] = (
-            capo_iotsitewise.types.asset_property_value_history.deserialize_json(
+            capo_iotsitewise.types.asset_property_value_history._deserialize_json(
                 data["assetPropertyValueHistory"]
             )
         )

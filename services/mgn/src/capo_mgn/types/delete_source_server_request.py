@@ -17,7 +17,7 @@ class DeleteSourceServerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSourceServerRequest) -> dict:
+def _serialize_json(value: DeleteSourceServerRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     if "account_id" in value:

@@ -21,7 +21,7 @@ class InferenceComponentStartupParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentStartupParameters) -> dict:
+def _serialize_aws_json_1_1(value: InferenceComponentStartupParameters) -> dict:
     out: dict = {}
     if "model_data_download_timeout_in_seconds" in value:
         out["ModelDataDownloadTimeoutInSeconds"] = value[
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: InferenceComponentStartupParameters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentStartupParameters:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceComponentStartupParameters:
     out: InferenceComponentStartupParameters = {}  # type: ignore[typeddict-item]
     if data.get("ModelDataDownloadTimeoutInSeconds") is not None:
         out["model_data_download_timeout_in_seconds"] = data[

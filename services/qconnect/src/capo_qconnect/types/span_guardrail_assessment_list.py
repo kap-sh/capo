@@ -11,12 +11,14 @@ SpanGuardrailAssessmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpanGuardrailAssessmentList:
+def _deserialize_json(data: list) -> SpanGuardrailAssessmentList:
     import capo_qconnect.types.span_guardrail_assessment
 
     out: SpanGuardrailAssessmentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.span_guardrail_assessment.deserialize_json(item))
+        out.append(
+            capo_qconnect.types.span_guardrail_assessment._deserialize_json(item)
+        )
     return out

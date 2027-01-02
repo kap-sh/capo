@@ -29,7 +29,7 @@ class ScheduledInstanceRecurrence(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ScheduledInstanceRecurrence:
+def _deserialize_ec2_query(el: Element) -> ScheduledInstanceRecurrence:
     out: ScheduledInstanceRecurrence = {}  # type: ignore[typeddict-item]
     child_frequency = el.find("frequency")
     if child_frequency is not None:
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> ScheduledInstanceRecurrence:
         import capo_ec2.types.occurrence_day_set
 
         out["occurrence_day_set"] = (
-            capo_ec2.types.occurrence_day_set.deserialize_ec2_query(
+            capo_ec2.types.occurrence_day_set._deserialize_ec2_query(
                 child_occurrence_day_set
             )
         )

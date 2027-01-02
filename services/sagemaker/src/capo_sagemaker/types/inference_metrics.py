@@ -16,7 +16,7 @@ class InferenceMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InferenceMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceMetrics:
     out: InferenceMetrics = {}  # type: ignore[typeddict-item]
     if data.get("MaxInvocations") is not None:
         out["max_invocations"] = data["MaxInvocations"]

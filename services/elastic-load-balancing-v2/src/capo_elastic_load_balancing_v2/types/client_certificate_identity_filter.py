@@ -33,40 +33,40 @@ class ClientCertificateIdentityFilter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ClientCertificateIdentityFilter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "field" in value:
         import capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_field
 
-        capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_field.serialize_query(
+        capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_field._serialize_query(
             value["field"], pairs, f"{key_prefix}Field"
         )
     if "action" in value:
         import capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_action
 
-        capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_action.serialize_query(
+        capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_action._serialize_query(
             value["action"], pairs, f"{key_prefix}Action"
         )
     if "match_type" in value:
         import capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_match_type
 
-        capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_match_type.serialize_query(
+        capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_match_type._serialize_query(
             value["match_type"], pairs, f"{key_prefix}MatchType"
         )
     if "value" in value:
         pairs.append((f"{key_prefix}Value", str(value["value"])))
 
 
-def deserialize_query(el: Element) -> ClientCertificateIdentityFilter:
+def _deserialize_query(el: Element) -> ClientCertificateIdentityFilter:
     out: ClientCertificateIdentityFilter = {}  # type: ignore[typeddict-item]
     child_field = el.find("Field")
     if child_field is not None:
         import capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_field
 
         out["field"] = (
-            capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_field.deserialize_query(
+            capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_field._deserialize_query(
                 child_field
             )
         )
@@ -75,7 +75,7 @@ def deserialize_query(el: Element) -> ClientCertificateIdentityFilter:
         import capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_action
 
         out["action"] = (
-            capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_action.deserialize_query(
+            capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_action._deserialize_query(
                 child_action
             )
         )
@@ -84,7 +84,7 @@ def deserialize_query(el: Element) -> ClientCertificateIdentityFilter:
         import capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_match_type
 
         out["match_type"] = (
-            capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_match_type.deserialize_query(
+            capo_elastic_load_balancing_v2.types.client_certificate_identity_filter_match_type._deserialize_query(
                 child_match_type
             )
         )

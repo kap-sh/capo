@@ -16,13 +16,13 @@ class ResourceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceDetails:
     out: ResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("awsEcrContainerImage") is not None:
         import capo_ecr.types.aws_ecr_container_image_details
 
         out["aws_ecr_container_image"] = (
-            capo_ecr.types.aws_ecr_container_image_details.deserialize_aws_json_1_1(
+            capo_ecr.types.aws_ecr_container_image_details._deserialize_aws_json_1_1(
                 data["awsEcrContainerImage"]
             )
         )

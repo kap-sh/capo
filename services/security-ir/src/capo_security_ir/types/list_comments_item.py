@@ -28,7 +28,7 @@ class ListCommentsItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCommentsItem:
+def _deserialize_json(data: dict) -> ListCommentsItem:
     out: ListCommentsItem = {}  # type: ignore[typeddict-item]
     if data.get("commentId") is not None:
         out["comment_id"] = data["commentId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ListCommentsItem:
         import capo_security_ir.types._prelude.timestamp
 
         out["created_date"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ListCommentsItem:
         import capo_security_ir.types._prelude.timestamp
 
         out["last_updated_date"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedDate"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ListCommentsItem:
     return out
 
 
-def redact_sensitive(value: ListCommentsItem) -> dict[str, Any]:
+def _redact_sensitive(value: ListCommentsItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

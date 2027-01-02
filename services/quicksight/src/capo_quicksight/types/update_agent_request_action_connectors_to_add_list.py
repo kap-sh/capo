@@ -11,5 +11,5 @@ UpdateAgentRequestActionConnectorsToAddList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentRequestActionConnectorsToAddList) -> list:
+def _serialize_json(value: UpdateAgentRequestActionConnectorsToAddList) -> list:
     return list(value)

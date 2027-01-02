@@ -30,7 +30,7 @@ class CreateCoreNetworkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCoreNetworkRequest) -> dict:
+def _serialize_json(value: CreateCoreNetworkRequest) -> dict:
     out: dict = {}
     out["GlobalNetworkId"] = value["global_network_id"]
     if "description" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: CreateCoreNetworkRequest) -> dict:
     if "tags" in value:
         import capo_networkmanager.types.tag_list
 
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_networkmanager.types.tag_list._serialize_json(value["tags"])
     if "policy_document" in value:
         out["PolicyDocument"] = value["policy_document"]
     if "client_token" in value:

@@ -6,5 +6,5 @@ Strings: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Strings:
+def _deserialize_json(data: list) -> Strings:
     return [item for item in data if item is not None]

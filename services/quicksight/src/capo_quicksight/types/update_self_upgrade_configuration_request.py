@@ -20,11 +20,13 @@ class UpdateSelfUpgradeConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSelfUpgradeConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateSelfUpgradeConfigurationRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.self_upgrade_status
 
-    out["SelfUpgradeStatus"] = capo_quicksight.types.self_upgrade_status.serialize_json(
-        value["self_upgrade_status"]
+    out["SelfUpgradeStatus"] = (
+        capo_quicksight.types.self_upgrade_status._serialize_json(
+            value["self_upgrade_status"]
+        )
     )
     return out

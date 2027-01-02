@@ -16,12 +16,12 @@ class ComputationModelStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComputationModelStatus:
+def _deserialize_json(data: dict) -> ComputationModelStatus:
     out: ComputationModelStatus = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_iotsitewise.types.computation_model_state
 
-        out["state"] = capo_iotsitewise.types.computation_model_state.deserialize_json(
+        out["state"] = capo_iotsitewise.types.computation_model_state._deserialize_json(
             data["state"]
         )
     else:
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ComputationModelStatus:
     if data.get("error") is not None:
         import capo_iotsitewise.types.error_details
 
-        out["error"] = capo_iotsitewise.types.error_details.deserialize_json(
+        out["error"] = capo_iotsitewise.types.error_details._deserialize_json(
             data["error"]
         )
     return out

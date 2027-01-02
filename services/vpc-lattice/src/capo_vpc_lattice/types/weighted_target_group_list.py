@@ -11,21 +11,21 @@ WeightedTargetGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WeightedTargetGroupList) -> list:
+def _serialize_json(value: WeightedTargetGroupList) -> list:
     import capo_vpc_lattice.types.weighted_target_group
 
     out: list = []
     for item in value:
-        out.append(capo_vpc_lattice.types.weighted_target_group.serialize_json(item))
+        out.append(capo_vpc_lattice.types.weighted_target_group._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> WeightedTargetGroupList:
+def _deserialize_json(data: list) -> WeightedTargetGroupList:
     import capo_vpc_lattice.types.weighted_target_group
 
     out: WeightedTargetGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_vpc_lattice.types.weighted_target_group.deserialize_json(item))
+        out.append(capo_vpc_lattice.types.weighted_target_group._deserialize_json(item))
     return out

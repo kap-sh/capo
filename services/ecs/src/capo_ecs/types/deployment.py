@@ -81,7 +81,7 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Deployment:
+def _deserialize_aws_json_1_1(data: dict) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -108,27 +108,27 @@ def deserialize_aws_json_1_1(data: dict) -> Deployment:
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["updated_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     if data.get("capacityProviderStrategy") is not None:
         import capo_ecs.types.capacity_provider_strategy
 
         out["capacity_provider_strategy"] = (
-            capo_ecs.types.capacity_provider_strategy.deserialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_strategy._deserialize_aws_json_1_1(
                 data["capacityProviderStrategy"]
             )
         )
     if data.get("launchType") is not None:
         import capo_ecs.types.launch_type
 
-        out["launch_type"] = capo_ecs.types.launch_type.deserialize_aws_json_1_1(
+        out["launch_type"] = capo_ecs.types.launch_type._deserialize_aws_json_1_1(
             data["launchType"]
         )
     if data.get("platformVersion") is not None:
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> Deployment:
         import capo_ecs.types.network_configuration
 
         out["network_configuration"] = (
-            capo_ecs.types.network_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.network_configuration._deserialize_aws_json_1_1(
                 data["networkConfiguration"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> Deployment:
         import capo_ecs.types.deployment_rollout_state
 
         out["rollout_state"] = (
-            capo_ecs.types.deployment_rollout_state.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_rollout_state._deserialize_aws_json_1_1(
                 data["rolloutState"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> Deployment:
         import capo_ecs.types.service_connect_configuration
 
         out["service_connect_configuration"] = (
-            capo_ecs.types.service_connect_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_configuration._deserialize_aws_json_1_1(
                 data["serviceConnectConfiguration"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> Deployment:
         import capo_ecs.types.service_connect_service_resource_list
 
         out["service_connect_resources"] = (
-            capo_ecs.types.service_connect_service_resource_list.deserialize_aws_json_1_1(
+            capo_ecs.types.service_connect_service_resource_list._deserialize_aws_json_1_1(
                 data["serviceConnectResources"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_aws_json_1_1(data: dict) -> Deployment:
         import capo_ecs.types.service_volume_configurations
 
         out["volume_configurations"] = (
-            capo_ecs.types.service_volume_configurations.deserialize_aws_json_1_1(
+            capo_ecs.types.service_volume_configurations._deserialize_aws_json_1_1(
                 data["volumeConfigurations"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_aws_json_1_1(data: dict) -> Deployment:
         import capo_ecs.types.deployment_ephemeral_storage
 
         out["fargate_ephemeral_storage"] = (
-            capo_ecs.types.deployment_ephemeral_storage.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_ephemeral_storage._deserialize_aws_json_1_1(
                 data["fargateEphemeralStorage"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_aws_json_1_1(data: dict) -> Deployment:
         import capo_ecs.types.vpc_lattice_configurations
 
         out["vpc_lattice_configurations"] = (
-            capo_ecs.types.vpc_lattice_configurations.deserialize_aws_json_1_1(
+            capo_ecs.types.vpc_lattice_configurations._deserialize_aws_json_1_1(
                 data["vpcLatticeConfigurations"]
             )
         )

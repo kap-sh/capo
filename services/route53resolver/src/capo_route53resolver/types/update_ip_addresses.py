@@ -11,12 +11,12 @@ UpdateIpAddresses: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateIpAddresses) -> list:
+def _serialize_aws_json_1_1(value: UpdateIpAddresses) -> list:
     import capo_route53resolver.types.update_ip_address
 
     out: list = []
     for item in value:
         out.append(
-            capo_route53resolver.types.update_ip_address.serialize_aws_json_1_1(item)
+            capo_route53resolver.types.update_ip_address._serialize_aws_json_1_1(item)
         )
     return out

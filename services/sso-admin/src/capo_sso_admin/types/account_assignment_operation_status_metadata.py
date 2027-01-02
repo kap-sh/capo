@@ -20,12 +20,12 @@ class AccountAssignmentOperationStatusMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccountAssignmentOperationStatusMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> AccountAssignmentOperationStatusMetadata:
     out: AccountAssignmentOperationStatusMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sso_admin.types.status_values
 
-        out["status"] = capo_sso_admin.types.status_values.deserialize_aws_json_1_1(
+        out["status"] = capo_sso_admin.types.status_values._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("RequestId") is not None:
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountAssignmentOperationStatusMeta
     if data.get("CreatedDate") is not None:
         import capo_sso_admin.types.date
 
-        out["created_date"] = capo_sso_admin.types.date.deserialize_aws_json_1_1(
+        out["created_date"] = capo_sso_admin.types.date._deserialize_aws_json_1_1(
             data["CreatedDate"]
         )
     return out

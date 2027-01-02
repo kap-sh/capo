@@ -27,13 +27,15 @@ class ListBuiltInIntentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBuiltInIntentsRequest) -> dict:
+def _serialize_json(value: ListBuiltInIntentsRequest) -> dict:
     out: dict = {}
     if "sort_by" in value:
         import capo_lex_models_v2.types.built_in_intent_sort_by
 
-        out["sortBy"] = capo_lex_models_v2.types.built_in_intent_sort_by.serialize_json(
-            value["sort_by"]
+        out["sortBy"] = (
+            capo_lex_models_v2.types.built_in_intent_sort_by._serialize_json(
+                value["sort_by"]
+            )
         )
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

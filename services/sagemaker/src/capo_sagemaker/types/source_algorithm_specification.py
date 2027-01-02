@@ -16,26 +16,26 @@ class SourceAlgorithmSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceAlgorithmSpecification) -> dict:
+def _serialize_aws_json_1_1(value: SourceAlgorithmSpecification) -> dict:
     out: dict = {}
     if "source_algorithms" in value:
         import capo_sagemaker.types.source_algorithm_list
 
         out["SourceAlgorithms"] = (
-            capo_sagemaker.types.source_algorithm_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.source_algorithm_list._serialize_aws_json_1_1(
                 value["source_algorithms"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceAlgorithmSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> SourceAlgorithmSpecification:
     out: SourceAlgorithmSpecification = {}  # type: ignore[typeddict-item]
     if data.get("SourceAlgorithms") is not None:
         import capo_sagemaker.types.source_algorithm_list
 
         out["source_algorithms"] = (
-            capo_sagemaker.types.source_algorithm_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.source_algorithm_list._deserialize_aws_json_1_1(
                 data["SourceAlgorithms"]
             )
         )

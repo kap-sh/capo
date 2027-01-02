@@ -52,27 +52,27 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "IllegalDelete":
-            raise capo_cloudfront.errors.illegal_delete.IllegalDelete.from_xml(
+            raise capo_cloudfront.errors.illegal_delete.IllegalDelete._from_xml(
                 error_el, message, response=response
             )
         case "InvalidIfMatchVersion":
-            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion.from_xml(
+            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchResponseHeadersPolicy":
-            raise capo_cloudfront.errors.no_such_response_headers_policy.NoSuchResponseHeadersPolicy.from_xml(
+            raise capo_cloudfront.errors.no_such_response_headers_policy.NoSuchResponseHeadersPolicy._from_xml(
                 error_el, message, response=response
             )
         case "PreconditionFailed":
-            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed.from_xml(
+            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed._from_xml(
                 error_el, message, response=response
             )
         case "ResponseHeadersPolicyInUse":
-            raise capo_cloudfront.errors.response_headers_policy_in_use.ResponseHeadersPolicyInUse.from_xml(
+            raise capo_cloudfront.errors.response_headers_policy_in_use.ResponseHeadersPolicyInUse._from_xml(
                 error_el, message, response=response
             )
         case _:

@@ -52,13 +52,13 @@ class ServiceJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceJobSummary:
+def _deserialize_json(data: dict) -> ServiceJobSummary:
     out: ServiceJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("latestAttempt") is not None:
         import capo_batch.types.latest_service_job_attempt
 
         out["latest_attempt"] = (
-            capo_batch.types.latest_service_job_attempt.deserialize_json(
+            capo_batch.types.latest_service_job_attempt._deserialize_json(
                 data["latestAttempt"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ServiceJobSummary:
         import capo_batch.types.service_job_capacity_usage_summary_list
 
         out["capacity_usage"] = (
-            capo_batch.types.service_job_capacity_usage_summary_list.deserialize_json(
+            capo_batch.types.service_job_capacity_usage_summary_list._deserialize_json(
                 data["capacityUsage"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ServiceJobSummary:
     if data.get("serviceJobType") is not None:
         import capo_batch.types.service_job_type
 
-        out["service_job_type"] = capo_batch.types.service_job_type.deserialize_json(
+        out["service_job_type"] = capo_batch.types.service_job_type._deserialize_json(
             data["serviceJobType"]
         )
     if data.get("shareIdentifier") is not None:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> ServiceJobSummary:
     if data.get("status") is not None:
         import capo_batch.types.service_job_status
 
-        out["status"] = capo_batch.types.service_job_status.deserialize_json(
+        out["status"] = capo_batch.types.service_job_status._deserialize_json(
             data["status"]
         )
     if data.get("statusReason") is not None:

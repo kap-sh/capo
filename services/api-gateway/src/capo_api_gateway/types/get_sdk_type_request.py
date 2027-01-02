@@ -14,6 +14,6 @@ class GetSdkTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSdkTypeRequest) -> dict:
+def _serialize_json(value: GetSdkTypeRequest) -> dict:
     out: dict = {}
     return out

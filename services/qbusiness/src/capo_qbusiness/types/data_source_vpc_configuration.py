@@ -17,27 +17,27 @@ class DataSourceVpcConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceVpcConfiguration) -> dict:
+def _serialize_json(value: DataSourceVpcConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.subnet_ids
 
-    out["subnetIds"] = capo_qbusiness.types.subnet_ids.serialize_json(
+    out["subnetIds"] = capo_qbusiness.types.subnet_ids._serialize_json(
         value["subnet_ids"]
     )
     import capo_qbusiness.types.security_group_ids
 
-    out["securityGroupIds"] = capo_qbusiness.types.security_group_ids.serialize_json(
+    out["securityGroupIds"] = capo_qbusiness.types.security_group_ids._serialize_json(
         value["security_group_ids"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DataSourceVpcConfiguration:
+def _deserialize_json(data: dict) -> DataSourceVpcConfiguration:
     out: DataSourceVpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:
         import capo_qbusiness.types.subnet_ids
 
-        out["subnet_ids"] = capo_qbusiness.types.subnet_ids.deserialize_json(
+        out["subnet_ids"] = capo_qbusiness.types.subnet_ids._deserialize_json(
             data["subnetIds"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> DataSourceVpcConfiguration:
         import capo_qbusiness.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_qbusiness.types.security_group_ids.deserialize_json(
+            capo_qbusiness.types.security_group_ids._deserialize_json(
                 data["securityGroupIds"]
             )
         )

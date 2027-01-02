@@ -79,7 +79,7 @@ class Extension:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExtension")
         )
         input_: capo_cloudextensions.types.get_extension_input.GetExtensionInput = {
@@ -133,7 +133,7 @@ class Extension:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExtensions")
         )
         input_: capo_cloudextensions.types.list_extensions_input.ListExtensionsInput = {}
@@ -194,7 +194,7 @@ class Extension:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExtensionVersions")
         )
         input_: capo_cloudextensions.types.list_extension_versions_input.ListExtensionVersionsInput = {
@@ -259,7 +259,7 @@ class AsyncExtension:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetExtension")
         )
         input_: capo_cloudextensions.types.get_extension_input.GetExtensionInput = {
@@ -314,7 +314,7 @@ class AsyncExtension:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExtensions")
         )
         input_: capo_cloudextensions.types.list_extensions_input.ListExtensionsInput = {}
@@ -376,7 +376,7 @@ class AsyncExtension:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListExtensionVersions")
         )
         input_: capo_cloudextensions.types.list_extension_versions_input.ListExtensionVersionsInput = {

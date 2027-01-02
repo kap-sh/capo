@@ -52,26 +52,26 @@ class PutRecommendationPreferencesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutRecommendationPreferencesRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutRecommendationPreferencesRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer.types.resource_type
 
     out["resourceType"] = (
-        capo_compute_optimizer.types.resource_type.serialize_aws_json_1_0(
+        capo_compute_optimizer.types.resource_type._serialize_aws_json_1_0(
             value["resource_type"]
         )
     )
     if "scope" in value:
         import capo_compute_optimizer.types.scope
 
-        out["scope"] = capo_compute_optimizer.types.scope.serialize_aws_json_1_0(
+        out["scope"] = capo_compute_optimizer.types.scope._serialize_aws_json_1_0(
             value["scope"]
         )
     if "enhanced_infrastructure_metrics" in value:
         import capo_compute_optimizer.types.enhanced_infrastructure_metrics
 
         out["enhancedInfrastructureMetrics"] = (
-            capo_compute_optimizer.types.enhanced_infrastructure_metrics.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.enhanced_infrastructure_metrics._serialize_aws_json_1_0(
                 value["enhanced_infrastructure_metrics"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_0(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.inferred_workload_types_preference
 
         out["inferredWorkloadTypes"] = (
-            capo_compute_optimizer.types.inferred_workload_types_preference.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.inferred_workload_types_preference._serialize_aws_json_1_0(
                 value["inferred_workload_types"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_0(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.external_metrics_preference
 
         out["externalMetricsPreference"] = (
-            capo_compute_optimizer.types.external_metrics_preference.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.external_metrics_preference._serialize_aws_json_1_0(
                 value["external_metrics_preference"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_0(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.look_back_period_preference
 
         out["lookBackPeriod"] = (
-            capo_compute_optimizer.types.look_back_period_preference.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.look_back_period_preference._serialize_aws_json_1_0(
                 value["look_back_period"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_0(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.utilization_preferences
 
         out["utilizationPreferences"] = (
-            capo_compute_optimizer.types.utilization_preferences.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.utilization_preferences._serialize_aws_json_1_0(
                 value["utilization_preferences"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_aws_json_1_0(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.preferred_resources
 
         out["preferredResources"] = (
-            capo_compute_optimizer.types.preferred_resources.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.preferred_resources._serialize_aws_json_1_0(
                 value["preferred_resources"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_aws_json_1_0(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.savings_estimation_mode
 
         out["savingsEstimationMode"] = (
-            capo_compute_optimizer.types.savings_estimation_mode.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.savings_estimation_mode._serialize_aws_json_1_0(
                 value["savings_estimation_mode"]
             )
         )
@@ -127,22 +127,24 @@ def serialize_aws_json_1_0(value: PutRecommendationPreferencesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutRecommendationPreferencesRequest) -> dict:
+def _serialize_cbor(value: PutRecommendationPreferencesRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer.types.resource_type
 
-    out["resourceType"] = capo_compute_optimizer.types.resource_type.serialize_cbor(
+    out["resourceType"] = capo_compute_optimizer.types.resource_type._serialize_cbor(
         value["resource_type"]
     )
     if "scope" in value:
         import capo_compute_optimizer.types.scope
 
-        out["scope"] = capo_compute_optimizer.types.scope.serialize_cbor(value["scope"])
+        out["scope"] = capo_compute_optimizer.types.scope._serialize_cbor(
+            value["scope"]
+        )
     if "enhanced_infrastructure_metrics" in value:
         import capo_compute_optimizer.types.enhanced_infrastructure_metrics
 
         out["enhancedInfrastructureMetrics"] = (
-            capo_compute_optimizer.types.enhanced_infrastructure_metrics.serialize_cbor(
+            capo_compute_optimizer.types.enhanced_infrastructure_metrics._serialize_cbor(
                 value["enhanced_infrastructure_metrics"]
             )
         )
@@ -150,7 +152,7 @@ def serialize_cbor(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.inferred_workload_types_preference
 
         out["inferredWorkloadTypes"] = (
-            capo_compute_optimizer.types.inferred_workload_types_preference.serialize_cbor(
+            capo_compute_optimizer.types.inferred_workload_types_preference._serialize_cbor(
                 value["inferred_workload_types"]
             )
         )
@@ -158,7 +160,7 @@ def serialize_cbor(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.external_metrics_preference
 
         out["externalMetricsPreference"] = (
-            capo_compute_optimizer.types.external_metrics_preference.serialize_cbor(
+            capo_compute_optimizer.types.external_metrics_preference._serialize_cbor(
                 value["external_metrics_preference"]
             )
         )
@@ -166,7 +168,7 @@ def serialize_cbor(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.look_back_period_preference
 
         out["lookBackPeriod"] = (
-            capo_compute_optimizer.types.look_back_period_preference.serialize_cbor(
+            capo_compute_optimizer.types.look_back_period_preference._serialize_cbor(
                 value["look_back_period"]
             )
         )
@@ -174,7 +176,7 @@ def serialize_cbor(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.utilization_preferences
 
         out["utilizationPreferences"] = (
-            capo_compute_optimizer.types.utilization_preferences.serialize_cbor(
+            capo_compute_optimizer.types.utilization_preferences._serialize_cbor(
                 value["utilization_preferences"]
             )
         )
@@ -182,7 +184,7 @@ def serialize_cbor(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.preferred_resources
 
         out["preferredResources"] = (
-            capo_compute_optimizer.types.preferred_resources.serialize_cbor(
+            capo_compute_optimizer.types.preferred_resources._serialize_cbor(
                 value["preferred_resources"]
             )
         )
@@ -190,7 +192,7 @@ def serialize_cbor(value: PutRecommendationPreferencesRequest) -> dict:
         import capo_compute_optimizer.types.savings_estimation_mode
 
         out["savingsEstimationMode"] = (
-            capo_compute_optimizer.types.savings_estimation_mode.serialize_cbor(
+            capo_compute_optimizer.types.savings_estimation_mode._serialize_cbor(
                 value["savings_estimation_mode"]
             )
         )

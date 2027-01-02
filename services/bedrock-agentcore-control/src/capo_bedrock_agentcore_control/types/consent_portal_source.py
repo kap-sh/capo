@@ -17,20 +17,20 @@ class ConsentPortalSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsentPortalSource) -> dict:
+def _serialize_json(value: ConsentPortalSource) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     import capo_bedrock_agentcore_control.types.consent_portal_source_type
 
     out["type"] = (
-        capo_bedrock_agentcore_control.types.consent_portal_source_type.serialize_json(
+        capo_bedrock_agentcore_control.types.consent_portal_source_type._serialize_json(
             value["type"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ConsentPortalSource:
+def _deserialize_json(data: dict) -> ConsentPortalSource:
     out: ConsentPortalSource = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ConsentPortalSource:
         import capo_bedrock_agentcore_control.types.consent_portal_source_type
 
         out["type"] = (
-            capo_bedrock_agentcore_control.types.consent_portal_source_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.consent_portal_source_type._deserialize_json(
                 data["type"]
             )
         )

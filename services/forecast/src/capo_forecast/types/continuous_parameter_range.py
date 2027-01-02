@@ -22,7 +22,7 @@ class ContinuousParameterRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContinuousParameterRange) -> dict:
+def _serialize_aws_json_1_1(value: ContinuousParameterRange) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["MaxValue"] = (
@@ -46,13 +46,13 @@ def serialize_aws_json_1_1(value: ContinuousParameterRange) -> dict:
     if "scaling_type" in value:
         import capo_forecast.types.scaling_type
 
-        out["ScalingType"] = capo_forecast.types.scaling_type.serialize_aws_json_1_1(
+        out["ScalingType"] = capo_forecast.types.scaling_type._serialize_aws_json_1_1(
             value["scaling_type"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContinuousParameterRange:
+def _deserialize_aws_json_1_1(data: dict) -> ContinuousParameterRange:
     out: ContinuousParameterRange = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -69,7 +69,9 @@ def deserialize_aws_json_1_1(data: dict) -> ContinuousParameterRange:
     if data.get("ScalingType") is not None:
         import capo_forecast.types.scaling_type
 
-        out["scaling_type"] = capo_forecast.types.scaling_type.deserialize_aws_json_1_1(
-            data["ScalingType"]
+        out["scaling_type"] = (
+            capo_forecast.types.scaling_type._deserialize_aws_json_1_1(
+                data["ScalingType"]
+            )
         )
     return out

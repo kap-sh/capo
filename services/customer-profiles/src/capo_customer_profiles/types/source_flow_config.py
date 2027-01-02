@@ -29,14 +29,14 @@ class SourceFlowConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceFlowConfig) -> dict:
+def _serialize_json(value: SourceFlowConfig) -> dict:
     out: dict = {}
     if "connector_profile_name" in value:
         out["ConnectorProfileName"] = value["connector_profile_name"]
     import capo_customer_profiles.types.source_connector_type
 
     out["ConnectorType"] = (
-        capo_customer_profiles.types.source_connector_type.serialize_json(
+        capo_customer_profiles.types.source_connector_type._serialize_json(
             value["connector_type"]
         )
     )
@@ -44,14 +44,14 @@ def serialize_json(value: SourceFlowConfig) -> dict:
         import capo_customer_profiles.types.incremental_pull_config
 
         out["IncrementalPullConfig"] = (
-            capo_customer_profiles.types.incremental_pull_config.serialize_json(
+            capo_customer_profiles.types.incremental_pull_config._serialize_json(
                 value["incremental_pull_config"]
             )
         )
     import capo_customer_profiles.types.source_connector_properties
 
     out["SourceConnectorProperties"] = (
-        capo_customer_profiles.types.source_connector_properties.serialize_json(
+        capo_customer_profiles.types.source_connector_properties._serialize_json(
             value["source_connector_properties"]
         )
     )

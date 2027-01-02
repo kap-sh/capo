@@ -13,7 +13,7 @@ class Progress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Progress:
+def _deserialize_json(data: dict) -> Progress:
     out: Progress = {}  # type: ignore[typeddict-item]
     if data.get("stepsCompleted") is not None:
         out["steps_completed"] = data["stepsCompleted"]

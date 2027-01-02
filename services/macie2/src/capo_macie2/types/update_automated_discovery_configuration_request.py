@@ -21,20 +21,20 @@ class UpdateAutomatedDiscoveryConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAutomatedDiscoveryConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateAutomatedDiscoveryConfigurationRequest) -> dict:
     out: dict = {}
     if "auto_enable_organization_members" in value:
         import capo_macie2.types.auto_enable_mode
 
         out["autoEnableOrganizationMembers"] = (
-            capo_macie2.types.auto_enable_mode.serialize_json(
+            capo_macie2.types.auto_enable_mode._serialize_json(
                 value["auto_enable_organization_members"]
             )
         )
     if "status" in value:
         import capo_macie2.types.automated_discovery_status
 
-        out["status"] = capo_macie2.types.automated_discovery_status.serialize_json(
+        out["status"] = capo_macie2.types.automated_discovery_status._serialize_json(
             value["status"]
         )
     return out

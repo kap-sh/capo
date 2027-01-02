@@ -19,7 +19,7 @@ class DescribePortfolioSharesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioSharesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePortfolioSharesOutput:
     out: DescribePortfolioSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextPageToken") is not None:
         out["next_page_token"] = data["NextPageToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioSharesOutput:
         import capo_service_catalog.types.portfolio_share_details
 
         out["portfolio_share_details"] = (
-            capo_service_catalog.types.portfolio_share_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.portfolio_share_details._deserialize_aws_json_1_1(
                 data["PortfolioShareDetails"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioSharesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribePortfolioSharesOutput:
+def _deserialize_cbor(data: dict) -> DescribePortfolioSharesOutput:
     out: DescribePortfolioSharesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextPageToken") is not None:
         out["next_page_token"] = data["NextPageToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> DescribePortfolioSharesOutput:
         import capo_service_catalog.types.portfolio_share_details
 
         out["portfolio_share_details"] = (
-            capo_service_catalog.types.portfolio_share_details.deserialize_cbor(
+            capo_service_catalog.types.portfolio_share_details._deserialize_cbor(
                 data["PortfolioShareDetails"]
             )
         )

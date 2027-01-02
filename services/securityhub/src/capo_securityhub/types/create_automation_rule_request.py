@@ -36,16 +36,16 @@ class CreateAutomationRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAutomationRuleRequest) -> dict:
+def _serialize_json(value: CreateAutomationRuleRequest) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_securityhub.types.tag_map
 
-        out["Tags"] = capo_securityhub.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_securityhub.types.tag_map._serialize_json(value["tags"])
     if "rule_status" in value:
         import capo_securityhub.types.rule_status
 
-        out["RuleStatus"] = capo_securityhub.types.rule_status.serialize_json(
+        out["RuleStatus"] = capo_securityhub.types.rule_status._serialize_json(
             value["rule_status"]
         )
     if "rule_order" in value:
@@ -60,14 +60,14 @@ def serialize_json(value: CreateAutomationRuleRequest) -> dict:
         import capo_securityhub.types.automation_rules_finding_filters
 
         out["Criteria"] = (
-            capo_securityhub.types.automation_rules_finding_filters.serialize_json(
+            capo_securityhub.types.automation_rules_finding_filters._serialize_json(
                 value["criteria"]
             )
         )
     if "actions" in value:
         import capo_securityhub.types.action_list
 
-        out["Actions"] = capo_securityhub.types.action_list.serialize_json(
+        out["Actions"] = capo_securityhub.types.action_list._serialize_json(
             value["actions"]
         )
     return out

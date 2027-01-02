@@ -25,7 +25,7 @@ class RoleCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoleCredentials:
+def _deserialize_json(data: dict) -> RoleCredentials:
     out: RoleCredentials = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RoleCredentials:
     return out
 
 
-def redact_sensitive(value: RoleCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: RoleCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_access_key" in value:
         out["secret_access_key"] = "*** Sensitive Data Redacted ***"

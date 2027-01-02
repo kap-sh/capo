@@ -17,12 +17,12 @@ class ListSigningJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSigningJobsResponse:
+def _deserialize_json(data: dict) -> ListSigningJobsResponse:
     out: ListSigningJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobs") is not None:
         import capo_signer.types.signing_jobs
 
-        out["jobs"] = capo_signer.types.signing_jobs.deserialize_json(data["jobs"])
+        out["jobs"] = capo_signer.types.signing_jobs._deserialize_json(data["jobs"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

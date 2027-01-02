@@ -9,12 +9,12 @@ ProjectMembers: TypeAlias = list["capo_datazone.types.project_member.ProjectMemb
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProjectMembers:
+def _deserialize_json(data: list) -> ProjectMembers:
     import capo_datazone.types.project_member
 
     out: ProjectMembers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.project_member.deserialize_json(item))
+        out.append(capo_datazone.types.project_member._deserialize_json(item))
     return out

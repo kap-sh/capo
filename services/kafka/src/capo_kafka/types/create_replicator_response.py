@@ -19,7 +19,7 @@ class CreateReplicatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateReplicatorResponse:
+def _deserialize_json(data: dict) -> CreateReplicatorResponse:
     out: CreateReplicatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("replicatorArn") is not None:
         out["replicator_arn"] = data["replicatorArn"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> CreateReplicatorResponse:
     if data.get("replicatorState") is not None:
         import capo_kafka.types.replicator_state
 
-        out["replicator_state"] = capo_kafka.types.replicator_state.deserialize_json(
+        out["replicator_state"] = capo_kafka.types.replicator_state._deserialize_json(
             data["replicatorState"]
         )
     return out

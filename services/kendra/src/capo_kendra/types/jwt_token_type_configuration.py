@@ -36,11 +36,11 @@ class JwtTokenTypeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JwtTokenTypeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: JwtTokenTypeConfiguration) -> dict:
     out: dict = {}
     import capo_kendra.types.key_location
 
-    out["KeyLocation"] = capo_kendra.types.key_location.serialize_aws_json_1_1(
+    out["KeyLocation"] = capo_kendra.types.key_location._serialize_aws_json_1_1(
         value["key_location"]
     )
     if "url" in value:
@@ -58,12 +58,12 @@ def serialize_aws_json_1_1(value: JwtTokenTypeConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JwtTokenTypeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> JwtTokenTypeConfiguration:
     out: JwtTokenTypeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KeyLocation") is not None:
         import capo_kendra.types.key_location
 
-        out["key_location"] = capo_kendra.types.key_location.deserialize_aws_json_1_1(
+        out["key_location"] = capo_kendra.types.key_location._deserialize_aws_json_1_1(
             data["KeyLocation"]
         )
     else:

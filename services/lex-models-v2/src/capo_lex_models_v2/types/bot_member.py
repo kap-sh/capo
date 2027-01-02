@@ -26,7 +26,7 @@ class BotMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotMember) -> dict:
+def _serialize_json(value: BotMember) -> dict:
     out: dict = {}
     out["botMemberId"] = value["bot_member_id"]
     out["botMemberName"] = value["bot_member_name"]
@@ -36,7 +36,7 @@ def serialize_json(value: BotMember) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BotMember:
+def _deserialize_json(data: dict) -> BotMember:
     out: BotMember = {}  # type: ignore[typeddict-item]
     if data.get("botMemberId") is not None:
         out["bot_member_id"] = data["botMemberId"]

@@ -25,7 +25,7 @@ class AccountAssociationsListElement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountAssociationsListElement:
+def _deserialize_json(data: dict) -> AccountAssociationsListElement:
     out: AccountAssociationsListElement = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> AccountAssociationsListElement:
     return out
 
 
-def redact_sensitive(value: AccountAssociationsListElement) -> dict[str, Any]:
+def _redact_sensitive(value: AccountAssociationsListElement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_name" in value:
         out["account_name"] = "*** Sensitive Data Redacted ***"

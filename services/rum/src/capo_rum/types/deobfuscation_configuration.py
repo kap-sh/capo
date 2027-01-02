@@ -16,26 +16,26 @@ class DeobfuscationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeobfuscationConfiguration) -> dict:
+def _serialize_json(value: DeobfuscationConfiguration) -> dict:
     out: dict = {}
     if "java_script_source_maps" in value:
         import capo_rum.types.java_script_source_maps
 
         out["JavaScriptSourceMaps"] = (
-            capo_rum.types.java_script_source_maps.serialize_json(
+            capo_rum.types.java_script_source_maps._serialize_json(
                 value["java_script_source_maps"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DeobfuscationConfiguration:
+def _deserialize_json(data: dict) -> DeobfuscationConfiguration:
     out: DeobfuscationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("JavaScriptSourceMaps") is not None:
         import capo_rum.types.java_script_source_maps
 
         out["java_script_source_maps"] = (
-            capo_rum.types.java_script_source_maps.deserialize_json(
+            capo_rum.types.java_script_source_maps._deserialize_json(
                 data["JavaScriptSourceMaps"]
             )
         )

@@ -37,12 +37,12 @@ class SourceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SourceConfiguration) -> dict:
     out: dict = {}
     if "request_method" in value:
         import capo_glue.types.http_method
 
-        out["RequestMethod"] = capo_glue.types.http_method.serialize_aws_json_1_1(
+        out["RequestMethod"] = capo_glue.types.http_method._serialize_aws_json_1_1(
             value["request_method"]
         )
     if "request_path" in value:
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: SourceConfiguration) -> dict:
         import capo_glue.types.connector_property_list
 
         out["RequestParameters"] = (
-            capo_glue.types.connector_property_list.serialize_aws_json_1_1(
+            capo_glue.types.connector_property_list._serialize_aws_json_1_1(
                 value["request_parameters"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: SourceConfiguration) -> dict:
         import capo_glue.types.response_configuration
 
         out["ResponseConfiguration"] = (
-            capo_glue.types.response_configuration.serialize_aws_json_1_1(
+            capo_glue.types.response_configuration._serialize_aws_json_1_1(
                 value["response_configuration"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: SourceConfiguration) -> dict:
         import capo_glue.types.pagination_configuration
 
         out["PaginationConfiguration"] = (
-            capo_glue.types.pagination_configuration.serialize_aws_json_1_1(
+            capo_glue.types.pagination_configuration._serialize_aws_json_1_1(
                 value["pagination_configuration"]
             )
         )
@@ -75,19 +75,19 @@ def serialize_aws_json_1_1(value: SourceConfiguration) -> dict:
         import capo_glue.types.filter_configuration
 
         out["FilterConfiguration"] = (
-            capo_glue.types.filter_configuration.serialize_aws_json_1_1(
+            capo_glue.types.filter_configuration._serialize_aws_json_1_1(
                 value["filter_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SourceConfiguration:
     out: SourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RequestMethod") is not None:
         import capo_glue.types.http_method
 
-        out["request_method"] = capo_glue.types.http_method.deserialize_aws_json_1_1(
+        out["request_method"] = capo_glue.types.http_method._deserialize_aws_json_1_1(
             data["RequestMethod"]
         )
     if data.get("RequestPath") is not None:
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceConfiguration:
         import capo_glue.types.connector_property_list
 
         out["request_parameters"] = (
-            capo_glue.types.connector_property_list.deserialize_aws_json_1_1(
+            capo_glue.types.connector_property_list._deserialize_aws_json_1_1(
                 data["RequestParameters"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceConfiguration:
         import capo_glue.types.response_configuration
 
         out["response_configuration"] = (
-            capo_glue.types.response_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.response_configuration._deserialize_aws_json_1_1(
                 data["ResponseConfiguration"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceConfiguration:
         import capo_glue.types.pagination_configuration
 
         out["pagination_configuration"] = (
-            capo_glue.types.pagination_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.pagination_configuration._deserialize_aws_json_1_1(
                 data["PaginationConfiguration"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceConfiguration:
         import capo_glue.types.filter_configuration
 
         out["filter_configuration"] = (
-            capo_glue.types.filter_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.filter_configuration._deserialize_aws_json_1_1(
                 data["FilterConfiguration"]
             )
         )

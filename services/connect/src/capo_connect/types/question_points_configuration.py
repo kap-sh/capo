@@ -19,7 +19,7 @@ class QuestionPointsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuestionPointsConfiguration) -> dict:
+def _serialize_json(value: QuestionPointsConfiguration) -> dict:
     out: dict = {}
     out["MaxPointValue"] = value.get("max_point_value", 0)
     out["MinPointValue"] = value.get("min_point_value", 0)
@@ -27,7 +27,7 @@ def serialize_json(value: QuestionPointsConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> QuestionPointsConfiguration:
+def _deserialize_json(data: dict) -> QuestionPointsConfiguration:
     out: QuestionPointsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MaxPointValue") is not None:
         out["max_point_value"] = data["MaxPointValue"]

@@ -14,19 +14,19 @@ class CreateCommentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCommentResponse:
+def _deserialize_json(data: dict) -> CreateCommentResponse:
     out: CreateCommentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Comment") is not None:
         import capo_workdocs.types.comment
 
-        out["comment"] = capo_workdocs.types.comment.deserialize_json(data["Comment"])
+        out["comment"] = capo_workdocs.types.comment._deserialize_json(data["Comment"])
     return out
 
 
-def redact_sensitive(value: CreateCommentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCommentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comment" in value:
         import capo_workdocs.types.comment
 
-        out["comment"] = capo_workdocs.types.comment.redact_sensitive(value["comment"])
+        out["comment"] = capo_workdocs.types.comment._redact_sensitive(value["comment"])
     return out

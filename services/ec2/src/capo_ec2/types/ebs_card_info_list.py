@@ -11,19 +11,19 @@ EbsCardInfoList: TypeAlias = list["capo_ec2.types.ebs_card_info.EbsCardInfo"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EbsCardInfoList:
+def _deserialize_ec2_query(el: Element) -> EbsCardInfoList:
     import capo_ec2.types.ebs_card_info
 
     out: EbsCardInfoList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.ebs_card_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ebs_card_info._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> EbsCardInfoList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> EbsCardInfoList:
     import capo_ec2.types.ebs_card_info
 
     out: EbsCardInfoList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.ebs_card_info.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ebs_card_info._deserialize_ec2_query(child))
     return out

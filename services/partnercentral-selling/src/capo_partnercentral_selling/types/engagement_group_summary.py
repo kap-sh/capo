@@ -44,7 +44,7 @@ class EngagementGroupSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EngagementGroupSummary:
+def _deserialize_aws_json_1_0(data: dict) -> EngagementGroupSummary:
     out: EngagementGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementGroupSummary:
         import capo_partnercentral_selling.types.readiness_level
 
         out["readiness_level"] = (
-            capo_partnercentral_selling.types.readiness_level.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.readiness_level._deserialize_aws_json_1_0(
                 data["ReadinessLevel"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> EngagementGroupSummary:
         import capo_partnercentral_selling.types.date_time
 
         out["updated_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )

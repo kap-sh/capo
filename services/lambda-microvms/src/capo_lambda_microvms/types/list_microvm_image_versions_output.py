@@ -17,7 +17,7 @@ class ListMicrovmImageVersionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMicrovmImageVersionsOutput:
+def _deserialize_json(data: dict) -> ListMicrovmImageVersionsOutput:
     out: ListMicrovmImageVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListMicrovmImageVersionsOutput:
         import capo_lambda_microvms.types.microvm_image_version_summary_list
 
         out["items"] = (
-            capo_lambda_microvms.types.microvm_image_version_summary_list.deserialize_json(
+            capo_lambda_microvms.types.microvm_image_version_summary_list._deserialize_json(
                 data["items"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListMicrovmImageVersionsOutput:
     return out
 
 
-def redact_sensitive(value: ListMicrovmImageVersionsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListMicrovmImageVersionsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_lambda_microvms.types.microvm_image_version_summary_list
 
         out["items"] = (
-            capo_lambda_microvms.types.microvm_image_version_summary_list.redact_sensitive(
+            capo_lambda_microvms.types.microvm_image_version_summary_list._redact_sensitive(
                 value["items"]
             )
         )

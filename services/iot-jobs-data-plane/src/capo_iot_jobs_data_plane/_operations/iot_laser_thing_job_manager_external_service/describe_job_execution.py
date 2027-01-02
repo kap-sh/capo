@@ -39,27 +39,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CertificateValidationException":
-            raise capo_iot_jobs_data_plane.errors.certificate_validation_exception.CertificateValidationException.from_json(
+            raise capo_iot_jobs_data_plane.errors.certificate_validation_exception.CertificateValidationException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iot_jobs_data_plane.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iot_jobs_data_plane.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_iot_jobs_data_plane.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_iot_jobs_data_plane.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_iot_jobs_data_plane.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_iot_jobs_data_plane.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "TerminalStateException":
-            raise capo_iot_jobs_data_plane.errors.terminal_state_exception.TerminalStateException.from_json(
+            raise capo_iot_jobs_data_plane.errors.terminal_state_exception.TerminalStateException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iot_jobs_data_plane.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iot_jobs_data_plane.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iot_jobs_data_plane.types.describe_job_execution_response.DescribeJobExecutionResponse:
-    out: capo_iot_jobs_data_plane.types.describe_job_execution_response.DescribeJobExecutionResponse = capo_iot_jobs_data_plane.types.describe_job_execution_response.deserialize_json(
+    out: capo_iot_jobs_data_plane.types.describe_job_execution_response.DescribeJobExecutionResponse = capo_iot_jobs_data_plane.types.describe_job_execution_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -78,7 +78,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot_jobs_data_plane.types.describe_job_execution_response.DescribeJobExecutionResponse:
-    out: capo_iot_jobs_data_plane.types.describe_job_execution_response.DescribeJobExecutionResponse = capo_iot_jobs_data_plane.types.describe_job_execution_response.deserialize_json(
+    out: capo_iot_jobs_data_plane.types.describe_job_execution_response.DescribeJobExecutionResponse = capo_iot_jobs_data_plane.types.describe_job_execution_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

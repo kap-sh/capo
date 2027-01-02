@@ -32,12 +32,12 @@ class BatchGetFrameMetricDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetFrameMetricDataRequest) -> dict:
+def _serialize_json(value: BatchGetFrameMetricDataRequest) -> dict:
     out: dict = {}
     if "frame_metrics" in value:
         import capo_codeguruprofiler.types.frame_metrics
 
-        out["frameMetrics"] = capo_codeguruprofiler.types.frame_metrics.serialize_json(
+        out["frameMetrics"] = capo_codeguruprofiler.types.frame_metrics._serialize_json(
             value["frame_metrics"]
         )
     return out

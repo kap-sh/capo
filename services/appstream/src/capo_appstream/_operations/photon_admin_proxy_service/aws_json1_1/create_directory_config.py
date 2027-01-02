@@ -39,31 +39,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidAccountStatusException":
-            raise capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException.from_aws_json_1_1(
+            raise capo_appstream.errors.invalid_account_status_exception.InvalidAccountStatusException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRoleException":
-            raise capo_appstream.errors.invalid_role_exception.InvalidRoleException.from_aws_json_1_1(
+            raise capo_appstream.errors.invalid_role_exception.InvalidRoleException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_appstream.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceAlreadyExistsException":
-            raise capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException.from_aws_json_1_1(
+            raise capo_appstream.errors.resource_already_exists_exception.ResourceAlreadyExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.create_directory_config_result.CreateDirectoryConfigResult:
-    out: capo_appstream.types.create_directory_config_result.CreateDirectoryConfigResult = capo_appstream.types.create_directory_config_result.deserialize_aws_json_1_1(
+    out: capo_appstream.types.create_directory_config_result.CreateDirectoryConfigResult = capo_appstream.types.create_directory_config_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -82,7 +82,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.create_directory_config_result.CreateDirectoryConfigResult:
-    out: capo_appstream.types.create_directory_config_result.CreateDirectoryConfigResult = capo_appstream.types.create_directory_config_result.deserialize_aws_json_1_1(
+    out: capo_appstream.types.create_directory_config_result.CreateDirectoryConfigResult = capo_appstream.types.create_directory_config_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -133,7 +133,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "PhotonAdminProxyService.CreateDirectoryConfig"
     body: bytes | None = json.dumps(
-        capo_appstream.types.create_directory_config_request.serialize_aws_json_1_1(
+        capo_appstream.types.create_directory_config_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

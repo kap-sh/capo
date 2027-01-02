@@ -26,7 +26,7 @@ class CreateProductPageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProductPageResponse:
+def _deserialize_json(data: dict) -> CreateProductPageResponse:
     out: CreateProductPageResponse = {}  # type: ignore[typeddict-item]
     if data.get("productPageId") is not None:
         out["product_page_id"] = data["productPageId"]
@@ -39,13 +39,13 @@ def deserialize_json(data: dict) -> CreateProductPageResponse:
     if data.get("displayContent") is not None:
         import capo_apiportal.types.display_content
 
-        out["display_content"] = capo_apiportal.types.display_content.deserialize_json(
+        out["display_content"] = capo_apiportal.types.display_content._deserialize_json(
             data["displayContent"]
         )
     if data.get("updatedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["updated_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -55,5 +55,5 @@ def deserialize_json(data: dict) -> CreateProductPageResponse:
     if data.get("tags") is not None:
         import capo_apiportal.types.tags
 
-        out["tags"] = capo_apiportal.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_apiportal.types.tags._deserialize_json(data["tags"])
     return out

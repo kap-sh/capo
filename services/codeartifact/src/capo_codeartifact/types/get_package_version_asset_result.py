@@ -26,7 +26,7 @@ class GetPackageVersionAssetResult(TypedDict, closed=True):
     """<p> The name of the package version revision that contains the downloaded asset. </p>"""
 
 
-def redact_sensitive(value: GetPackageVersionAssetResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetPackageVersionAssetResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "asset" in value:
         out["asset"] = "*** Streaming Data Redacted ***"

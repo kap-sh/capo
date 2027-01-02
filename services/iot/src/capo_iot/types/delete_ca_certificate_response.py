@@ -8,6 +8,6 @@ class DeleteCACertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCACertificateResponse:
+def _deserialize_json(data: dict) -> DeleteCACertificateResponse:
     out: DeleteCACertificateResponse = {}  # type: ignore[typeddict-item]
     return out

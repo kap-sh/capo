@@ -45,7 +45,7 @@ class ListObjectsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListObjectsOutput:
+def _deserialize_xml(el: Element) -> ListObjectsOutput:
     out: ListObjectsOutput = {}  # type: ignore[typeddict-item]
     child_is_truncated = el.find("IsTruncated")
     if child_is_truncated is not None:
@@ -59,7 +59,9 @@ def deserialize_xml(el: Element) -> ListObjectsOutput:
     if el.find("Contents") is not None:
         import capo_s3.types.object_list
 
-        out["contents"] = capo_s3.types.object_list.deserialize_xml_flat(el, "Contents")
+        out["contents"] = capo_s3.types.object_list._deserialize_xml_flat(
+            el, "Contents"
+        )
     child_name = el.find("Name")
     if child_name is not None:
         out["name"] = str(child_name.text or "")
@@ -75,14 +77,14 @@ def deserialize_xml(el: Element) -> ListObjectsOutput:
     if el.find("CommonPrefixes") is not None:
         import capo_s3.types.common_prefix_list
 
-        out["common_prefixes"] = capo_s3.types.common_prefix_list.deserialize_xml_flat(
+        out["common_prefixes"] = capo_s3.types.common_prefix_list._deserialize_xml_flat(
             el, "CommonPrefixes"
         )
     child_encoding_type = el.find("EncodingType")
     if child_encoding_type is not None:
         import capo_s3.types.encoding_type
 
-        out["encoding_type"] = capo_s3.types.encoding_type.deserialize_xml(
+        out["encoding_type"] = capo_s3.types.encoding_type._deserialize_xml(
             child_encoding_type
         )
     return out

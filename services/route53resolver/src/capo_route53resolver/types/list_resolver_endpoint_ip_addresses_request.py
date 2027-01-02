@@ -20,7 +20,7 @@ class ListResolverEndpointIpAddressesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResolverEndpointIpAddressesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListResolverEndpointIpAddressesRequest) -> dict:
     out: dict = {}
     out["ResolverEndpointId"] = value["resolver_endpoint_id"]
     if "max_results" in value:

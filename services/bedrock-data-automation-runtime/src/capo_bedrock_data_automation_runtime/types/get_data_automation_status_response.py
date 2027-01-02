@@ -33,13 +33,13 @@ class GetDataAutomationStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDataAutomationStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDataAutomationStatusResponse:
     out: GetDataAutomationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_bedrock_data_automation_runtime.types.automation_job_status
 
         out["status"] = (
-            capo_bedrock_data_automation_runtime.types.automation_job_status.deserialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.automation_job_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDataAutomationStatusResponse:
         import capo_bedrock_data_automation_runtime.types.output_configuration
 
         out["output_configuration"] = (
-            capo_bedrock_data_automation_runtime.types.output_configuration.deserialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types.output_configuration._deserialize_aws_json_1_1(
                 data["outputConfiguration"]
             )
         )

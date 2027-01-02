@@ -19,7 +19,7 @@ class NotificationSettingKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationSettingKey) -> dict:
+def _serialize_json(value: NotificationSettingKey) -> dict:
     out: dict = {}
     out["event"] = value["event"]
     if "channel" in value:

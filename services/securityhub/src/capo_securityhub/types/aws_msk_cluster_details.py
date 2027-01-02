@@ -16,26 +16,26 @@ class AwsMskClusterDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsMskClusterDetails) -> dict:
+def _serialize_json(value: AwsMskClusterDetails) -> dict:
     out: dict = {}
     if "cluster_info" in value:
         import capo_securityhub.types.aws_msk_cluster_cluster_info_details
 
         out["ClusterInfo"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_details.serialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_details._serialize_json(
                 value["cluster_info"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsMskClusterDetails:
+def _deserialize_json(data: dict) -> AwsMskClusterDetails:
     out: AwsMskClusterDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClusterInfo") is not None:
         import capo_securityhub.types.aws_msk_cluster_cluster_info_details
 
         out["cluster_info"] = (
-            capo_securityhub.types.aws_msk_cluster_cluster_info_details.deserialize_json(
+            capo_securityhub.types.aws_msk_cluster_cluster_info_details._deserialize_json(
                 data["ClusterInfo"]
             )
         )

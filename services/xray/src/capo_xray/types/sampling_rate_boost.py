@@ -19,7 +19,7 @@ class SamplingRateBoost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingRateBoost) -> dict:
+def _serialize_json(value: SamplingRateBoost) -> dict:
     out: dict = {}
     out["MaxRate"] = (
         "NaN"
@@ -34,7 +34,7 @@ def serialize_json(value: SamplingRateBoost) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SamplingRateBoost:
+def _deserialize_json(data: dict) -> SamplingRateBoost:
     out: SamplingRateBoost = {}  # type: ignore[typeddict-item]
     if data.get("MaxRate") is not None:
         out["max_rate"] = float(data["MaxRate"])

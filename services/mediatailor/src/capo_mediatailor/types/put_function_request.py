@@ -62,11 +62,11 @@ class PutFunctionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutFunctionRequest) -> dict:
+def _serialize_json(value: PutFunctionRequest) -> dict:
     out: dict = {}
     import capo_mediatailor.types.function_type
 
-    out["FunctionType"] = capo_mediatailor.types.function_type.serialize_json(
+    out["FunctionType"] = capo_mediatailor.types.function_type._serialize_json(
         value["function_type"]
     )
     if "description" in value:
@@ -75,7 +75,7 @@ def serialize_json(value: PutFunctionRequest) -> dict:
         import capo_mediatailor.types.http_request_configuration
 
         out["HttpRequestConfiguration"] = (
-            capo_mediatailor.types.http_request_configuration.serialize_json(
+            capo_mediatailor.types.http_request_configuration._serialize_json(
                 value["http_request_configuration"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: PutFunctionRequest) -> dict:
         import capo_mediatailor.types.aws_service_request_configuration
 
         out["AwsServiceRequestConfiguration"] = (
-            capo_mediatailor.types.aws_service_request_configuration.serialize_json(
+            capo_mediatailor.types.aws_service_request_configuration._serialize_json(
                 value["aws_service_request_configuration"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: PutFunctionRequest) -> dict:
         import capo_mediatailor.types.custom_output_configuration
 
         out["CustomOutputConfiguration"] = (
-            capo_mediatailor.types.custom_output_configuration.serialize_json(
+            capo_mediatailor.types.custom_output_configuration._serialize_json(
                 value["custom_output_configuration"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: PutFunctionRequest) -> dict:
         import capo_mediatailor.types.concurrent_executor_configuration
 
         out["ConcurrentExecutorConfiguration"] = (
-            capo_mediatailor.types.concurrent_executor_configuration.serialize_json(
+            capo_mediatailor.types.concurrent_executor_configuration._serialize_json(
                 value["concurrent_executor_configuration"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: PutFunctionRequest) -> dict:
         import capo_mediatailor.types.sequential_executor_configuration
 
         out["SequentialExecutorConfiguration"] = (
-            capo_mediatailor.types.sequential_executor_configuration.serialize_json(
+            capo_mediatailor.types.sequential_executor_configuration._serialize_json(
                 value["sequential_executor_configuration"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: PutFunctionRequest) -> dict:
         import capo_mediatailor.types.vast_request_configuration
 
         out["VastRequestConfiguration"] = (
-            capo_mediatailor.types.vast_request_configuration.serialize_json(
+            capo_mediatailor.types.vast_request_configuration._serialize_json(
                 value["vast_request_configuration"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: PutFunctionRequest) -> dict:
         import capo_mediatailor.types.hls_tag_processor_configuration
 
         out["HlsTagProcessorConfiguration"] = (
-            capo_mediatailor.types.hls_tag_processor_configuration.serialize_json(
+            capo_mediatailor.types.hls_tag_processor_configuration._serialize_json(
                 value["hls_tag_processor_configuration"]
             )
         )
@@ -131,14 +131,14 @@ def serialize_json(value: PutFunctionRequest) -> dict:
         import capo_mediatailor.types.dash_node_processor_configuration
 
         out["DashNodeProcessorConfiguration"] = (
-            capo_mediatailor.types.dash_node_processor_configuration.serialize_json(
+            capo_mediatailor.types.dash_node_processor_configuration._serialize_json(
                 value["dash_node_processor_configuration"]
             )
         )
     if "tags" in value:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._serialize_json(
             value["tags"]
         )
     return out

@@ -29,7 +29,7 @@ class LambdaFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LambdaFunction:
+def _deserialize_json(data: dict) -> LambdaFunction:
     out: LambdaFunction = {}  # type: ignore[typeddict-item]
     if data.get("functionName") is not None:
         out["function_name"] = data["functionName"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> LambdaFunction:
     if data.get("updatedAt") is not None:
         import capo_guardduty.types.timestamp
 
-        out["updated_at"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_guardduty.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("vpcConfigurationSummary") is not None:

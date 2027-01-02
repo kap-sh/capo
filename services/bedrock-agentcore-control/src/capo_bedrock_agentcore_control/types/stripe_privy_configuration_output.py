@@ -40,7 +40,7 @@ class StripePrivyConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StripePrivyConfigurationOutput:
+def _deserialize_json(data: dict) -> StripePrivyConfigurationOutput:
     out: StripePrivyConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> StripePrivyConfigurationOutput:
         import capo_bedrock_agentcore_control.types.secret
 
         out["app_secret_arn"] = (
-            capo_bedrock_agentcore_control.types.secret.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret._deserialize_json(
                 data["appSecretArn"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> StripePrivyConfigurationOutput:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["app_secret_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._deserialize_json(
                 data["appSecretSource"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> StripePrivyConfigurationOutput:
         import capo_bedrock_agentcore_control.types.secret
 
         out["authorization_private_key_arn"] = (
-            capo_bedrock_agentcore_control.types.secret.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret._deserialize_json(
                 data["authorizationPrivateKeyArn"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> StripePrivyConfigurationOutput:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["authorization_private_key_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._deserialize_json(
                 data["authorizationPrivateKeySource"]
             )
         )

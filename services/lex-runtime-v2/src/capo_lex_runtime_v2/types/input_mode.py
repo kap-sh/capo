@@ -10,5 +10,5 @@ InputMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InputMode:
+def _deserialize_json(data: str) -> InputMode:
     return cast(InputMode, data)

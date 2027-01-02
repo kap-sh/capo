@@ -13,7 +13,7 @@ class FloatSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FloatSetting:
+def _deserialize_json(data: dict) -> FloatSetting:
     out: FloatSetting = {}  # type: ignore[typeddict-item]
     if data.get("default") is not None:
         out["default"] = float(data["default"])

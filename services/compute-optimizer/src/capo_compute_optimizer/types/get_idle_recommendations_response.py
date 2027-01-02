@@ -24,7 +24,7 @@ class GetIdleRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetIdleRecommendationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetIdleRecommendationsResponse:
     out: GetIdleRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetIdleRecommendationsResponse:
         import capo_compute_optimizer.types.idle_recommendations
 
         out["idle_recommendations"] = (
-            capo_compute_optimizer.types.idle_recommendations.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_recommendations._deserialize_aws_json_1_0(
                 data["idleRecommendations"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetIdleRecommendationsResponse:
         import capo_compute_optimizer.types.idle_recommendation_errors
 
         out["errors"] = (
-            capo_compute_optimizer.types.idle_recommendation_errors.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_recommendation_errors._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetIdleRecommendationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetIdleRecommendationsResponse:
+def _deserialize_cbor(data: dict) -> GetIdleRecommendationsResponse:
     out: GetIdleRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> GetIdleRecommendationsResponse:
         import capo_compute_optimizer.types.idle_recommendations
 
         out["idle_recommendations"] = (
-            capo_compute_optimizer.types.idle_recommendations.deserialize_cbor(
+            capo_compute_optimizer.types.idle_recommendations._deserialize_cbor(
                 data["idleRecommendations"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> GetIdleRecommendationsResponse:
         import capo_compute_optimizer.types.idle_recommendation_errors
 
         out["errors"] = (
-            capo_compute_optimizer.types.idle_recommendation_errors.deserialize_cbor(
+            capo_compute_optimizer.types.idle_recommendation_errors._deserialize_cbor(
                 data["errors"]
             )
         )

@@ -11,16 +11,16 @@ MuteTargetAlarmNameList: TypeAlias = list["capo_cloudwatch.types.name.Name"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MuteTargetAlarmNameList) -> list:
+def _serialize_aws_json_1_0(value: MuteTargetAlarmNameList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> MuteTargetAlarmNameList:
+def _deserialize_aws_json_1_0(data: list) -> MuteTargetAlarmNameList:
     return [item for item in data if item is not None]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MuteTargetAlarmNameList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -30,14 +30,14 @@ def serialize_query(
         pairs.append((f"{prefix}.member.{n}", str(item)))
 
 
-def deserialize_query(el: Element) -> MuteTargetAlarmNameList:
+def _deserialize_query(el: Element) -> MuteTargetAlarmNameList:
     out: MuteTargetAlarmNameList = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: MuteTargetAlarmNameList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -47,7 +47,7 @@ def serialize_query_flat(
         pairs.append((f"{prefix}.{n}", str(item)))
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> MuteTargetAlarmNameList:
+def _deserialize_query_flat(parent: Element, tag: str) -> MuteTargetAlarmNameList:
     out: MuteTargetAlarmNameList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))
@@ -55,9 +55,9 @@ def deserialize_query_flat(parent: Element, tag: str) -> MuteTargetAlarmNameList
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MuteTargetAlarmNameList) -> list:
+def _serialize_cbor(value: MuteTargetAlarmNameList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> MuteTargetAlarmNameList:
+def _deserialize_cbor(data: list) -> MuteTargetAlarmNameList:
     return [item for item in data if item is not None]

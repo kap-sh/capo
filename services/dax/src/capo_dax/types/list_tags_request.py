@@ -16,7 +16,7 @@ class ListTagsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTagsRequest) -> dict:
     out: dict = {}
     out["ResourceName"] = value["resource_name"]
     if "next_token" in value:

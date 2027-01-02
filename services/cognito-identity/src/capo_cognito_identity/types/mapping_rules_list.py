@@ -11,18 +11,18 @@ MappingRulesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MappingRulesList) -> list:
+def _serialize_aws_json_1_1(value: MappingRulesList) -> list:
     import capo_cognito_identity.types.mapping_rule
 
     out: list = []
     for item in value:
         out.append(
-            capo_cognito_identity.types.mapping_rule.serialize_aws_json_1_1(item)
+            capo_cognito_identity.types.mapping_rule._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> MappingRulesList:
+def _deserialize_aws_json_1_1(data: list) -> MappingRulesList:
     import capo_cognito_identity.types.mapping_rule
 
     out: MappingRulesList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> MappingRulesList:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity.types.mapping_rule.deserialize_aws_json_1_1(item)
+            capo_cognito_identity.types.mapping_rule._deserialize_aws_json_1_1(item)
         )
     return out

@@ -16,12 +16,12 @@ class DescribeVpcEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeVpcEndpointsRequest) -> dict:
+def _serialize_json(value: DescribeVpcEndpointsRequest) -> dict:
     out: dict = {}
     import capo_elasticsearch_service.types.vpc_endpoint_id_list
 
     out["VpcEndpointIds"] = (
-        capo_elasticsearch_service.types.vpc_endpoint_id_list.serialize_json(
+        capo_elasticsearch_service.types.vpc_endpoint_id_list._serialize_json(
             value["vpc_endpoint_ids"]
         )
     )

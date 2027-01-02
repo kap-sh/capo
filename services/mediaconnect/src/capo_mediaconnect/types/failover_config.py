@@ -24,12 +24,12 @@ class FailoverConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailoverConfig) -> dict:
+def _serialize_json(value: FailoverConfig) -> dict:
     out: dict = {}
     if "failover_mode" in value:
         import capo_mediaconnect.types.failover_mode
 
-        out["failoverMode"] = capo_mediaconnect.types.failover_mode.serialize_json(
+        out["failoverMode"] = capo_mediaconnect.types.failover_mode._serialize_json(
             value["failover_mode"]
         )
     if "recovery_window" in value:
@@ -37,22 +37,22 @@ def serialize_json(value: FailoverConfig) -> dict:
     if "source_priority" in value:
         import capo_mediaconnect.types.source_priority
 
-        out["sourcePriority"] = capo_mediaconnect.types.source_priority.serialize_json(
+        out["sourcePriority"] = capo_mediaconnect.types.source_priority._serialize_json(
             value["source_priority"]
         )
     if "state" in value:
         import capo_mediaconnect.types.state
 
-        out["state"] = capo_mediaconnect.types.state.serialize_json(value["state"])
+        out["state"] = capo_mediaconnect.types.state._serialize_json(value["state"])
     return out
 
 
-def deserialize_json(data: dict) -> FailoverConfig:
+def _deserialize_json(data: dict) -> FailoverConfig:
     out: FailoverConfig = {}  # type: ignore[typeddict-item]
     if data.get("failoverMode") is not None:
         import capo_mediaconnect.types.failover_mode
 
-        out["failover_mode"] = capo_mediaconnect.types.failover_mode.deserialize_json(
+        out["failover_mode"] = capo_mediaconnect.types.failover_mode._deserialize_json(
             data["failoverMode"]
         )
     if data.get("recoveryWindow") is not None:
@@ -61,12 +61,12 @@ def deserialize_json(data: dict) -> FailoverConfig:
         import capo_mediaconnect.types.source_priority
 
         out["source_priority"] = (
-            capo_mediaconnect.types.source_priority.deserialize_json(
+            capo_mediaconnect.types.source_priority._deserialize_json(
                 data["sourcePriority"]
             )
         )
     if data.get("state") is not None:
         import capo_mediaconnect.types.state
 
-        out["state"] = capo_mediaconnect.types.state.deserialize_json(data["state"])
+        out["state"] = capo_mediaconnect.types.state._deserialize_json(data["state"])
     return out

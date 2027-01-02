@@ -11,12 +11,12 @@ TerminateJobsErrorDetailList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TerminateJobsErrorDetailList:
+def _deserialize_json(data: list) -> TerminateJobsErrorDetailList:
     import capo_batch.types.terminate_jobs_error_detail
 
     out: TerminateJobsErrorDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.terminate_jobs_error_detail.deserialize_json(item))
+        out.append(capo_batch.types.terminate_jobs_error_detail._deserialize_json(item))
     return out

@@ -11,7 +11,7 @@ class KeyspacesMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> KeyspacesMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> KeyspacesMetadata:
     out: KeyspacesMetadata = {}  # type: ignore[typeddict-item]
     if data.get("expirationTime") is not None:
         out["expiration_time"] = data["expirationTime"]

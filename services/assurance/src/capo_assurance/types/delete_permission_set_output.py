@@ -8,6 +8,6 @@ class DeletePermissionSetOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeletePermissionSetOutput:
+def _deserialize_cbor(data: dict) -> DeletePermissionSetOutput:
     out: DeletePermissionSetOutput = {}  # type: ignore[typeddict-item]
     return out

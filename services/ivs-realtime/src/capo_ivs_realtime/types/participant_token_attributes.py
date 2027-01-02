@@ -11,14 +11,14 @@ ParticipantTokenAttributes: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ParticipantTokenAttributes) -> dict:
+def _serialize_json(input_to_serialize: ParticipantTokenAttributes) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> ParticipantTokenAttributes:
+def _deserialize_json(data: dict) -> ParticipantTokenAttributes:
     out: ParticipantTokenAttributes = {}
     for key, value in data.items():
         if value is None:

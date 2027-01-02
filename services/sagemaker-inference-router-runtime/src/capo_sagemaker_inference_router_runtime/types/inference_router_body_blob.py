@@ -8,9 +8,9 @@ InferenceRouterBodyBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceRouterBodyBlob) -> str:
+def _serialize_json(value: InferenceRouterBodyBlob) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_json(data: str) -> InferenceRouterBodyBlob:
+def _deserialize_json(data: str) -> InferenceRouterBodyBlob:
     return base64.b64decode(data)

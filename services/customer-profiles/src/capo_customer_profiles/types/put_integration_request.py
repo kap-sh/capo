@@ -44,7 +44,7 @@ class PutIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutIntegrationRequest) -> dict:
+def _serialize_json(value: PutIntegrationRequest) -> dict:
     out: dict = {}
     if "uri" in value:
         out["Uri"] = value["uri"]
@@ -54,19 +54,21 @@ def serialize_json(value: PutIntegrationRequest) -> dict:
         import capo_customer_profiles.types.object_type_names
 
         out["ObjectTypeNames"] = (
-            capo_customer_profiles.types.object_type_names.serialize_json(
+            capo_customer_profiles.types.object_type_names._serialize_json(
                 value["object_type_names"]
             )
         )
     if "tags" in value:
         import capo_customer_profiles.types.tag_map
 
-        out["Tags"] = capo_customer_profiles.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_customer_profiles.types.tag_map._serialize_json(
+            value["tags"]
+        )
     if "flow_definition" in value:
         import capo_customer_profiles.types.flow_definition
 
         out["FlowDefinition"] = (
-            capo_customer_profiles.types.flow_definition.serialize_json(
+            capo_customer_profiles.types.flow_definition._serialize_json(
                 value["flow_definition"]
             )
         )
@@ -76,18 +78,20 @@ def serialize_json(value: PutIntegrationRequest) -> dict:
         import capo_customer_profiles.types.event_trigger_names
 
         out["EventTriggerNames"] = (
-            capo_customer_profiles.types.event_trigger_names.serialize_json(
+            capo_customer_profiles.types.event_trigger_names._serialize_json(
                 value["event_trigger_names"]
             )
         )
     if "scope" in value:
         import capo_customer_profiles.types.scope
 
-        out["Scope"] = capo_customer_profiles.types.scope.serialize_json(value["scope"])
+        out["Scope"] = capo_customer_profiles.types.scope._serialize_json(
+            value["scope"]
+        )
     return out
 
 
-def redact_sensitive(value: PutIntegrationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutIntegrationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flow_definition" in value:
         out["flow_definition"] = "*** Sensitive Data Redacted ***"

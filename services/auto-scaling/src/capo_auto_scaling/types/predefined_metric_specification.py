@@ -23,28 +23,28 @@ class PredefinedMetricSpecification(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PredefinedMetricSpecification, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "predefined_metric_type" in value:
         import capo_auto_scaling.types.metric_type
 
-        capo_auto_scaling.types.metric_type.serialize_query(
+        capo_auto_scaling.types.metric_type._serialize_query(
             value["predefined_metric_type"], pairs, f"{key_prefix}PredefinedMetricType"
         )
     if "resource_label" in value:
         pairs.append((f"{key_prefix}ResourceLabel", str(value["resource_label"])))
 
 
-def deserialize_query(el: Element) -> PredefinedMetricSpecification:
+def _deserialize_query(el: Element) -> PredefinedMetricSpecification:
     out: PredefinedMetricSpecification = {}  # type: ignore[typeddict-item]
     child_predefined_metric_type = el.find("PredefinedMetricType")
     if child_predefined_metric_type is not None:
         import capo_auto_scaling.types.metric_type
 
         out["predefined_metric_type"] = (
-            capo_auto_scaling.types.metric_type.deserialize_query(
+            capo_auto_scaling.types.metric_type._deserialize_query(
                 child_predefined_metric_type
             )
         )

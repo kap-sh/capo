@@ -11,19 +11,19 @@ PublicIpv4PoolSet: TypeAlias = list["capo_ec2.types.public_ipv4_pool.PublicIpv4P
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PublicIpv4PoolSet:
+def _deserialize_ec2_query(el: Element) -> PublicIpv4PoolSet:
     import capo_ec2.types.public_ipv4_pool
 
     out: PublicIpv4PoolSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.public_ipv4_pool.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.public_ipv4_pool._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> PublicIpv4PoolSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> PublicIpv4PoolSet:
     import capo_ec2.types.public_ipv4_pool
 
     out: PublicIpv4PoolSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.public_ipv4_pool.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.public_ipv4_pool._deserialize_ec2_query(child))
     return out

@@ -20,7 +20,7 @@ class UpdateEncryptionKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEncryptionKeyRequest) -> dict:
+def _serialize_json(value: UpdateEncryptionKeyRequest) -> dict:
     out: dict = {}
     out["kmsKeyId"] = value["kms_key_id"]
     out["scanType"] = value["scan_type"]

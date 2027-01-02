@@ -19,13 +19,13 @@ class ListNetworkMigrationDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNetworkMigrationDefinitionsResponse:
+def _deserialize_json(data: dict) -> ListNetworkMigrationDefinitionsResponse:
     out: ListNetworkMigrationDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.network_migration_definition_summaries_list
 
         out["items"] = (
-            capo_mgn.types.network_migration_definition_summaries_list.deserialize_json(
+            capo_mgn.types.network_migration_definition_summaries_list._deserialize_json(
                 data["items"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListNetworkMigrationDefinitionsResponse:
     return out
 
 
-def redact_sensitive(value: ListNetworkMigrationDefinitionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListNetworkMigrationDefinitionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_mgn.types.network_migration_definition_summaries_list
 
         out["items"] = (
-            capo_mgn.types.network_migration_definition_summaries_list.redact_sensitive(
+            capo_mgn.types.network_migration_definition_summaries_list._redact_sensitive(
                 value["items"]
             )
         )

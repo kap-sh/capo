@@ -20,13 +20,13 @@ class DatabaseList(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseList) -> dict:
+def _serialize_aws_json_1_1(value: DatabaseList) -> dict:
     out: dict = {}
     if "include" in value:
         import capo_firehose.types.database_include_or_exclude_list
 
         out["Include"] = (
-            capo_firehose.types.database_include_or_exclude_list.serialize_aws_json_1_1(
+            capo_firehose.types.database_include_or_exclude_list._serialize_aws_json_1_1(
                 value["include"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: DatabaseList) -> dict:
         import capo_firehose.types.database_include_or_exclude_list
 
         out["Exclude"] = (
-            capo_firehose.types.database_include_or_exclude_list.serialize_aws_json_1_1(
+            capo_firehose.types.database_include_or_exclude_list._serialize_aws_json_1_1(
                 value["exclude"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DatabaseList:
+def _deserialize_aws_json_1_1(data: dict) -> DatabaseList:
     out: DatabaseList = {}  # type: ignore[typeddict-item]
     if data.get("Include") is not None:
         import capo_firehose.types.database_include_or_exclude_list
 
         out["include"] = (
-            capo_firehose.types.database_include_or_exclude_list.deserialize_aws_json_1_1(
+            capo_firehose.types.database_include_or_exclude_list._deserialize_aws_json_1_1(
                 data["Include"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatabaseList:
         import capo_firehose.types.database_include_or_exclude_list
 
         out["exclude"] = (
-            capo_firehose.types.database_include_or_exclude_list.deserialize_aws_json_1_1(
+            capo_firehose.types.database_include_or_exclude_list._deserialize_aws_json_1_1(
                 data["Exclude"]
             )
         )

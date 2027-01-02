@@ -17,7 +17,7 @@ class Channel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Channel:
+def _deserialize_aws_json_1_1(data: dict) -> Channel:
     out: Channel = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:
         out["channel_arn"] = data["ChannelArn"]

@@ -11,9 +11,9 @@ TopicScheduleType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicScheduleType) -> str:
+def _serialize_json(value: TopicScheduleType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TopicScheduleType:
+def _deserialize_json(data: str) -> TopicScheduleType:
     return cast(TopicScheduleType, data)

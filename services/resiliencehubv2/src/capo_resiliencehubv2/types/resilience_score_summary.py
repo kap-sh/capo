@@ -16,14 +16,14 @@ class ResilienceScoreSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResilienceScoreSummary:
+def _deserialize_json(data: dict) -> ResilienceScoreSummary:
     out: ResilienceScoreSummary = {}  # type: ignore[typeddict-item]
     if data.get("score") is not None:
         out["score"] = float(data["score"])
     if data.get("band") is not None:
         import capo_resiliencehubv2.types.score_band
 
-        out["band"] = capo_resiliencehubv2.types.score_band.deserialize_json(
+        out["band"] = capo_resiliencehubv2.types.score_band._deserialize_json(
             data["band"]
         )
     return out

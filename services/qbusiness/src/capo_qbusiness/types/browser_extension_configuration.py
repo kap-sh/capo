@@ -16,25 +16,25 @@ class BrowserExtensionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserExtensionConfiguration) -> dict:
+def _serialize_json(value: BrowserExtensionConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.browser_extension_list
 
     out["enabledBrowserExtensions"] = (
-        capo_qbusiness.types.browser_extension_list.serialize_json(
+        capo_qbusiness.types.browser_extension_list._serialize_json(
             value["enabled_browser_extensions"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> BrowserExtensionConfiguration:
+def _deserialize_json(data: dict) -> BrowserExtensionConfiguration:
     out: BrowserExtensionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabledBrowserExtensions") is not None:
         import capo_qbusiness.types.browser_extension_list
 
         out["enabled_browser_extensions"] = (
-            capo_qbusiness.types.browser_extension_list.deserialize_json(
+            capo_qbusiness.types.browser_extension_list._deserialize_json(
                 data["enabledBrowserExtensions"]
             )
         )

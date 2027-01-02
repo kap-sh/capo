@@ -14,12 +14,12 @@ class BatchGetOnPremisesInstancesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetOnPremisesInstancesInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetOnPremisesInstancesInput) -> dict:
     out: dict = {}
     import capo_codedeploy.types.instance_name_list
 
     out["instanceNames"] = (
-        capo_codedeploy.types.instance_name_list.serialize_aws_json_1_1(
+        capo_codedeploy.types.instance_name_list._serialize_aws_json_1_1(
             value["instance_names"]
         )
     )
@@ -27,11 +27,11 @@ def serialize_aws_json_1_1(value: BatchGetOnPremisesInstancesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetOnPremisesInstancesInput) -> dict:
+def _serialize_cbor(value: BatchGetOnPremisesInstancesInput) -> dict:
     out: dict = {}
     import capo_codedeploy.types.instance_name_list
 
-    out["instanceNames"] = capo_codedeploy.types.instance_name_list.serialize_cbor(
+    out["instanceNames"] = capo_codedeploy.types.instance_name_list._serialize_cbor(
         value["instance_names"]
     )
     return out

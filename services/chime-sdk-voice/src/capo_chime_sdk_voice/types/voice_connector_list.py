@@ -11,12 +11,12 @@ VoiceConnectorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VoiceConnectorList:
+def _deserialize_json(data: list) -> VoiceConnectorList:
     import capo_chime_sdk_voice.types.voice_connector
 
     out: VoiceConnectorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime_sdk_voice.types.voice_connector.deserialize_json(item))
+        out.append(capo_chime_sdk_voice.types.voice_connector._deserialize_json(item))
     return out

@@ -19,14 +19,14 @@ class Rollback(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Rollback:
+def _deserialize_aws_json_1_1(data: dict) -> Rollback:
     out: Rollback = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
         out["reason"] = data["reason"]
     if data.get("startedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["started_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["started_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["startedAt"]
         )
     if data.get("serviceRevisionArn") is not None:

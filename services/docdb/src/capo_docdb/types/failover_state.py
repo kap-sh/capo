@@ -24,13 +24,15 @@ class FailoverState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> FailoverState:
+def _deserialize_query(el: Element) -> FailoverState:
     out: FailoverState = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_docdb.types.failover_status
 
-        out["status"] = capo_docdb.types.failover_status.deserialize_query(child_status)
+        out["status"] = capo_docdb.types.failover_status._deserialize_query(
+            child_status
+        )
     child_from_db_cluster_arn = el.find("FromDbClusterArn")
     if child_from_db_cluster_arn is not None:
         out["from_db_cluster_arn"] = str(child_from_db_cluster_arn.text or "")

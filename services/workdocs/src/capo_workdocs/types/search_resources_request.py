@@ -48,7 +48,7 @@ class SearchResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesRequest) -> dict:
+def _serialize_json(value: SearchResourcesRequest) -> dict:
     out: dict = {}
     if "query_text" in value:
         out["QueryText"] = value["query_text"]
@@ -56,7 +56,7 @@ def serialize_json(value: SearchResourcesRequest) -> dict:
         import capo_workdocs.types.search_query_scope_type_list
 
         out["QueryScopes"] = (
-            capo_workdocs.types.search_query_scope_type_list.serialize_json(
+            capo_workdocs.types.search_query_scope_type_list._serialize_json(
                 value["query_scopes"]
             )
         )
@@ -66,18 +66,18 @@ def serialize_json(value: SearchResourcesRequest) -> dict:
         import capo_workdocs.types.additional_response_fields_list
 
         out["AdditionalResponseFields"] = (
-            capo_workdocs.types.additional_response_fields_list.serialize_json(
+            capo_workdocs.types.additional_response_fields_list._serialize_json(
                 value["additional_response_fields"]
             )
         )
     if "filters" in value:
         import capo_workdocs.types.filters
 
-        out["Filters"] = capo_workdocs.types.filters.serialize_json(value["filters"])
+        out["Filters"] = capo_workdocs.types.filters._serialize_json(value["filters"])
     if "order_by" in value:
         import capo_workdocs.types.search_result_sort_list
 
-        out["OrderBy"] = capo_workdocs.types.search_result_sort_list.serialize_json(
+        out["OrderBy"] = capo_workdocs.types.search_result_sort_list._serialize_json(
             value["order_by"]
         )
     if "limit" in value:
@@ -87,7 +87,7 @@ def serialize_json(value: SearchResourcesRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: SearchResourcesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchResourcesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"

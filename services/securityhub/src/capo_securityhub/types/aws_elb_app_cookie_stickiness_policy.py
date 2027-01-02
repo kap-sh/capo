@@ -16,7 +16,7 @@ class AwsElbAppCookieStickinessPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbAppCookieStickinessPolicy) -> dict:
+def _serialize_json(value: AwsElbAppCookieStickinessPolicy) -> dict:
     out: dict = {}
     if "cookie_name" in value:
         out["CookieName"] = value["cookie_name"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsElbAppCookieStickinessPolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbAppCookieStickinessPolicy:
+def _deserialize_json(data: dict) -> AwsElbAppCookieStickinessPolicy:
     out: AwsElbAppCookieStickinessPolicy = {}  # type: ignore[typeddict-item]
     if data.get("CookieName") is not None:
         out["cookie_name"] = data["CookieName"]

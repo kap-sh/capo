@@ -25,12 +25,12 @@ class ModelVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelVersion) -> dict:
+def _serialize_aws_json_1_1(value: ModelVersion) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     import capo_frauddetector.types.model_type_enum
 
-    out["modelType"] = capo_frauddetector.types.model_type_enum.serialize_aws_json_1_1(
+    out["modelType"] = capo_frauddetector.types.model_type_enum._serialize_aws_json_1_1(
         value["model_type"]
     )
     out["modelVersionNumber"] = value["model_version_number"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ModelVersion) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelVersion:
+def _deserialize_aws_json_1_1(data: dict) -> ModelVersion:
     out: ModelVersion = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:
         out["model_id"] = data["modelId"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelVersion:
         import capo_frauddetector.types.model_type_enum
 
         out["model_type"] = (
-            capo_frauddetector.types.model_type_enum.deserialize_aws_json_1_1(
+            capo_frauddetector.types.model_type_enum._deserialize_aws_json_1_1(
                 data["modelType"]
             )
         )

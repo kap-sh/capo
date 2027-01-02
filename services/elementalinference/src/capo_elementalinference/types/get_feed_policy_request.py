@@ -14,6 +14,6 @@ class GetFeedPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFeedPolicyRequest) -> dict:
+def _serialize_json(value: GetFeedPolicyRequest) -> dict:
     out: dict = {}
     return out

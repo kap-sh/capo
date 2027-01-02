@@ -30,7 +30,7 @@ class UpdateImageBuilderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateImageBuilderRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateImageBuilderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: UpdateImageBuilderRequest) -> dict:
         import capo_appstream.types.image_builder_agent_access_config_for_update
 
         out["AgentAccessConfig"] = (
-            capo_appstream.types.image_builder_agent_access_config_for_update.serialize_aws_json_1_1(
+            capo_appstream.types.image_builder_agent_access_config_for_update._serialize_aws_json_1_1(
                 value["agent_access_config"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: UpdateImageBuilderRequest) -> dict:
         import capo_appstream.types.image_builder_attributes
 
         out["AttributesToDelete"] = (
-            capo_appstream.types.image_builder_attributes.serialize_aws_json_1_1(
+            capo_appstream.types.image_builder_attributes._serialize_aws_json_1_1(
                 value["attributes_to_delete"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: UpdateImageBuilderRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateImageBuilderRequest) -> dict:
+def _serialize_cbor(value: UpdateImageBuilderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -70,7 +70,7 @@ def serialize_cbor(value: UpdateImageBuilderRequest) -> dict:
         import capo_appstream.types.image_builder_agent_access_config_for_update
 
         out["AgentAccessConfig"] = (
-            capo_appstream.types.image_builder_agent_access_config_for_update.serialize_cbor(
+            capo_appstream.types.image_builder_agent_access_config_for_update._serialize_cbor(
                 value["agent_access_config"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_cbor(value: UpdateImageBuilderRequest) -> dict:
         import capo_appstream.types.image_builder_attributes
 
         out["AttributesToDelete"] = (
-            capo_appstream.types.image_builder_attributes.serialize_cbor(
+            capo_appstream.types.image_builder_attributes._serialize_cbor(
                 value["attributes_to_delete"]
             )
         )

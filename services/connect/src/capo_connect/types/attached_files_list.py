@@ -9,12 +9,12 @@ AttachedFilesList: TypeAlias = list["capo_connect.types.attached_file.AttachedFi
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AttachedFilesList:
+def _deserialize_json(data: list) -> AttachedFilesList:
     import capo_connect.types.attached_file
 
     out: AttachedFilesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.attached_file.deserialize_json(item))
+        out.append(capo_connect.types.attached_file._deserialize_json(item))
     return out

@@ -9,10 +9,10 @@ VolumeFilters: TypeAlias = list["capo_fsx.types.volume_filter.VolumeFilter"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VolumeFilters) -> list:
+def _serialize_aws_json_1_1(value: VolumeFilters) -> list:
     import capo_fsx.types.volume_filter
 
     out: list = []
     for item in value:
-        out.append(capo_fsx.types.volume_filter.serialize_aws_json_1_1(item))
+        out.append(capo_fsx.types.volume_filter._serialize_aws_json_1_1(item))
     return out

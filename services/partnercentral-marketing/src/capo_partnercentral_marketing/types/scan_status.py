@@ -11,5 +11,5 @@ ScanStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ScanStatus:
+def _deserialize_cbor(data: str) -> ScanStatus:
     return cast(ScanStatus, data)

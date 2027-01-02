@@ -36,13 +36,13 @@ class ControlOperationFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlOperationFilter) -> dict:
+def _serialize_json(value: ControlOperationFilter) -> dict:
     out: dict = {}
     if "control_identifiers" in value:
         import capo_controltower.types.control_identifiers
 
         out["controlIdentifiers"] = (
-            capo_controltower.types.control_identifiers.serialize_json(
+            capo_controltower.types.control_identifiers._serialize_json(
                 value["control_identifiers"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: ControlOperationFilter) -> dict:
         import capo_controltower.types.target_identifiers
 
         out["targetIdentifiers"] = (
-            capo_controltower.types.target_identifiers.serialize_json(
+            capo_controltower.types.target_identifiers._serialize_json(
                 value["target_identifiers"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: ControlOperationFilter) -> dict:
         import capo_controltower.types.enabled_control_identifiers
 
         out["enabledControlIdentifiers"] = (
-            capo_controltower.types.enabled_control_identifiers.serialize_json(
+            capo_controltower.types.enabled_control_identifiers._serialize_json(
                 value["enabled_control_identifiers"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: ControlOperationFilter) -> dict:
         import capo_controltower.types.control_operation_statuses
 
         out["statuses"] = (
-            capo_controltower.types.control_operation_statuses.serialize_json(
+            capo_controltower.types.control_operation_statuses._serialize_json(
                 value["statuses"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: ControlOperationFilter) -> dict:
         import capo_controltower.types.control_operation_types
 
         out["controlOperationTypes"] = (
-            capo_controltower.types.control_operation_types.serialize_json(
+            capo_controltower.types.control_operation_types._serialize_json(
                 value["control_operation_types"]
             )
         )

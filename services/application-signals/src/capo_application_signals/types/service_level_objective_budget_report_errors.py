@@ -11,7 +11,7 @@ ServiceLevelObjectiveBudgetReportErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceLevelObjectiveBudgetReportErrors:
+def _deserialize_json(data: list) -> ServiceLevelObjectiveBudgetReportErrors:
     import capo_application_signals.types.service_level_objective_budget_report_error
 
     out: ServiceLevelObjectiveBudgetReportErrors = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ServiceLevelObjectiveBudgetReportErrors:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.service_level_objective_budget_report_error.deserialize_json(
+            capo_application_signals.types.service_level_objective_budget_report_error._deserialize_json(
                 item
             )
         )

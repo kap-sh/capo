@@ -19,13 +19,13 @@ class ListOrganizationPortfolioAccessOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListOrganizationPortfolioAccessOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListOrganizationPortfolioAccessOutput:
     out: ListOrganizationPortfolioAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationNodes") is not None:
         import capo_service_catalog.types.organization_nodes
 
         out["organization_nodes"] = (
-            capo_service_catalog.types.organization_nodes.deserialize_aws_json_1_1(
+            capo_service_catalog.types.organization_nodes._deserialize_aws_json_1_1(
                 data["OrganizationNodes"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListOrganizationPortfolioAccessOutpu
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListOrganizationPortfolioAccessOutput:
+def _deserialize_cbor(data: dict) -> ListOrganizationPortfolioAccessOutput:
     out: ListOrganizationPortfolioAccessOutput = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationNodes") is not None:
         import capo_service_catalog.types.organization_nodes
 
         out["organization_nodes"] = (
-            capo_service_catalog.types.organization_nodes.deserialize_cbor(
+            capo_service_catalog.types.organization_nodes._deserialize_cbor(
                 data["OrganizationNodes"]
             )
         )

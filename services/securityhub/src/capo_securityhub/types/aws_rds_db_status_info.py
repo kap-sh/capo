@@ -21,7 +21,7 @@ class AwsRdsDbStatusInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbStatusInfo) -> dict:
+def _serialize_json(value: AwsRdsDbStatusInfo) -> dict:
     out: dict = {}
     if "status_type" in value:
         out["StatusType"] = value["status_type"]
@@ -34,7 +34,7 @@ def serialize_json(value: AwsRdsDbStatusInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbStatusInfo:
+def _deserialize_json(data: dict) -> AwsRdsDbStatusInfo:
     out: AwsRdsDbStatusInfo = {}  # type: ignore[typeddict-item]
     if data.get("StatusType") is not None:
         out["status_type"] = data["StatusType"]

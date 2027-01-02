@@ -14,6 +14,6 @@ class GetGuestUserHistoryCountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGuestUserHistoryCountRequest) -> dict:
+def _serialize_json(value: GetGuestUserHistoryCountRequest) -> dict:
     out: dict = {}
     return out

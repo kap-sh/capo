@@ -14,14 +14,14 @@ class EncryptionAtRest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionAtRest) -> dict:
+def _serialize_json(value: EncryptionAtRest) -> dict:
     out: dict = {}
     if "data_volume_kms_key_id" in value:
         out["dataVolumeKMSKeyId"] = value["data_volume_kms_key_id"]
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionAtRest:
+def _deserialize_json(data: dict) -> EncryptionAtRest:
     out: EncryptionAtRest = {}  # type: ignore[typeddict-item]
     if data.get("dataVolumeKMSKeyId") is not None:
         out["data_volume_kms_key_id"] = data["dataVolumeKMSKeyId"]

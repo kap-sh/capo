@@ -17,6 +17,6 @@ class DescribeQAppPermissionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeQAppPermissionsInput) -> dict:
+def _serialize_json(value: DescribeQAppPermissionsInput) -> dict:
     out: dict = {}
     return out

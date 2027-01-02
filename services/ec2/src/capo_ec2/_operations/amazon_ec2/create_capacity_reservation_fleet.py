@@ -46,7 +46,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ec2.types.create_capacity_reservation_fleet_result.CreateCapacityReservationFleetResult:
-    out: capo_ec2.types.create_capacity_reservation_fleet_result.CreateCapacityReservationFleetResult = capo_ec2.types.create_capacity_reservation_fleet_result.deserialize_ec2_query(
+    out: capo_ec2.types.create_capacity_reservation_fleet_result.CreateCapacityReservationFleetResult = capo_ec2.types.create_capacity_reservation_fleet_result._deserialize_ec2_query(
         fromstring(response.read())
     )
     return out
@@ -55,7 +55,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ec2.types.create_capacity_reservation_fleet_result.CreateCapacityReservationFleetResult:
-    out: capo_ec2.types.create_capacity_reservation_fleet_result.CreateCapacityReservationFleetResult = capo_ec2.types.create_capacity_reservation_fleet_result.deserialize_ec2_query(
+    out: capo_ec2.types.create_capacity_reservation_fleet_result.CreateCapacityReservationFleetResult = capo_ec2.types.create_capacity_reservation_fleet_result._deserialize_ec2_query(
         fromstring(await response.aread())
     )
     return out
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateCapacityReservationFleet"))
     pairs.append(("Version", "2016-11-15"))
-    capo_ec2.types.create_capacity_reservation_fleet_request.serialize_ec2_query(
+    capo_ec2.types.create_capacity_reservation_fleet_request._serialize_ec2_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

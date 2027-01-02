@@ -82,7 +82,7 @@ class GetEngagementInvitationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetEngagementInvitationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetEngagementInvitationResponse:
     out: GetEngagementInvitationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEngagementInvitationResponse:
         import capo_partnercentral_selling.types.engagement_invitation_payload_type
 
         out["payload_type"] = (
-            capo_partnercentral_selling.types.engagement_invitation_payload_type.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_invitation_payload_type._deserialize_aws_json_1_0(
                 data["PayloadType"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEngagementInvitationResponse:
         import capo_partnercentral_selling.types.invitation_status
 
         out["status"] = (
-            capo_partnercentral_selling.types.invitation_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.invitation_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEngagementInvitationResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["invitation_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["InvitationDate"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEngagementInvitationResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["expiration_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["ExpirationDate"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEngagementInvitationResponse:
         import capo_partnercentral_selling.types.receiver
 
         out["receiver"] = (
-            capo_partnercentral_selling.types.receiver.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.receiver._deserialize_aws_json_1_0(
                 data["Receiver"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEngagementInvitationResponse:
         import capo_partnercentral_selling.types.payload
 
         out["payload"] = (
-            capo_partnercentral_selling.types.payload.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.payload._deserialize_aws_json_1_0(
                 data["Payload"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEngagementInvitationResponse:
         import capo_partnercentral_selling.types.engagement_member_summaries
 
         out["existing_members"] = (
-            capo_partnercentral_selling.types.engagement_member_summaries.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_member_summaries._deserialize_aws_json_1_0(
                 data["ExistingMembers"]
             )
         )
@@ -168,27 +168,27 @@ def deserialize_aws_json_1_0(data: dict) -> GetEngagementInvitationResponse:
         import capo_partnercentral_selling.types.enrichment_context
 
         out["enrichment_context"] = (
-            capo_partnercentral_selling.types.enrichment_context.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.enrichment_context._deserialize_aws_json_1_0(
                 data["EnrichmentContext"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetEngagementInvitationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetEngagementInvitationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sender_aws_account_id" in value:
         out["sender_aws_account_id"] = "*** Sensitive Data Redacted ***"
     if "receiver" in value:
         import capo_partnercentral_selling.types.receiver
 
-        out["receiver"] = capo_partnercentral_selling.types.receiver.redact_sensitive(
+        out["receiver"] = capo_partnercentral_selling.types.receiver._redact_sensitive(
             value["receiver"]
         )
     if "payload" in value:
         import capo_partnercentral_selling.types.payload
 
-        out["payload"] = capo_partnercentral_selling.types.payload.redact_sensitive(
+        out["payload"] = capo_partnercentral_selling.types.payload._redact_sensitive(
             value["payload"]
         )
     if "invitation_message" in value:
@@ -197,7 +197,7 @@ def redact_sensitive(value: GetEngagementInvitationResponse) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_member_summaries
 
         out["existing_members"] = (
-            capo_partnercentral_selling.types.engagement_member_summaries.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_member_summaries._redact_sensitive(
                 value["existing_members"]
             )
         )
@@ -205,7 +205,7 @@ def redact_sensitive(value: GetEngagementInvitationResponse) -> dict[str, Any]:
         import capo_partnercentral_selling.types.enrichment_context
 
         out["enrichment_context"] = (
-            capo_partnercentral_selling.types.enrichment_context.redact_sensitive(
+            capo_partnercentral_selling.types.enrichment_context._redact_sensitive(
                 value["enrichment_context"]
             )
         )

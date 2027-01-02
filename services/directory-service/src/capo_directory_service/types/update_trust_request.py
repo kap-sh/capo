@@ -19,14 +19,14 @@ class UpdateTrustRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTrustRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTrustRequest) -> dict:
     out: dict = {}
     out["TrustId"] = value["trust_id"]
     if "selective_auth" in value:
         import capo_directory_service.types.selective_auth
 
         out["SelectiveAuth"] = (
-            capo_directory_service.types.selective_auth.serialize_aws_json_1_1(
+            capo_directory_service.types.selective_auth._serialize_aws_json_1_1(
                 value["selective_auth"]
             )
         )
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: UpdateTrustRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateTrustRequest) -> dict:
+def _serialize_cbor(value: UpdateTrustRequest) -> dict:
     out: dict = {}
     out["TrustId"] = value["trust_id"]
     if "selective_auth" in value:
         import capo_directory_service.types.selective_auth
 
         out["SelectiveAuth"] = (
-            capo_directory_service.types.selective_auth.serialize_cbor(
+            capo_directory_service.types.selective_auth._serialize_cbor(
                 value["selective_auth"]
             )
         )

@@ -11,29 +11,29 @@ PhoneNumberConfigs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberConfigs) -> list:
+def _serialize_json(value: PhoneNumberConfigs) -> list:
     import capo_connect.types.phone_number_config
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.phone_number_config.serialize_json(item))
+        out.append(capo_connect.types.phone_number_config._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PhoneNumberConfigs:
+def _deserialize_json(data: list) -> PhoneNumberConfigs:
     import capo_connect.types.phone_number_config
 
     out: PhoneNumberConfigs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.phone_number_config.deserialize_json(item))
+        out.append(capo_connect.types.phone_number_config._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: PhoneNumberConfigs) -> list[Any]:
+def _redact_sensitive(value: PhoneNumberConfigs) -> list[Any]:
     import capo_connect.types.phone_number_config
 
     return [
-        capo_connect.types.phone_number_config.redact_sensitive(item) for item in value
+        capo_connect.types.phone_number_config._redact_sensitive(item) for item in value
     ]

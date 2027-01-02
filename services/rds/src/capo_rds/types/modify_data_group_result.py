@@ -15,13 +15,13 @@ class ModifyDataGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyDataGroupResult:
+def _deserialize_query(el: Element) -> ModifyDataGroupResult:
     out: ModifyDataGroupResult = {}  # type: ignore[typeddict-item]
     child_data_group = el.find("DataGroup")
     if child_data_group is not None:
         import capo_rds.types.data_group
 
-        out["data_group"] = capo_rds.types.data_group.deserialize_query(
+        out["data_group"] = capo_rds.types.data_group._deserialize_query(
             child_data_group
         )
     return out

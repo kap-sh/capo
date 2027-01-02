@@ -17,12 +17,12 @@ class TargetContainerRepository(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetContainerRepository) -> dict:
+def _serialize_json(value: TargetContainerRepository) -> dict:
     out: dict = {}
     import capo_imagebuilder.types.container_repository_service
 
     out["service"] = (
-        capo_imagebuilder.types.container_repository_service.serialize_json(
+        capo_imagebuilder.types.container_repository_service._serialize_json(
             value["service"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_json(value: TargetContainerRepository) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TargetContainerRepository:
+def _deserialize_json(data: dict) -> TargetContainerRepository:
     out: TargetContainerRepository = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         import capo_imagebuilder.types.container_repository_service
 
         out["service"] = (
-            capo_imagebuilder.types.container_repository_service.deserialize_json(
+            capo_imagebuilder.types.container_repository_service._deserialize_json(
                 data["service"]
             )
         )

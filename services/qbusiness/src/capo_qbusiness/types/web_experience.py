@@ -29,20 +29,20 @@ class WebExperience(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WebExperience:
+def _deserialize_json(data: dict) -> WebExperience:
     out: WebExperience = {}  # type: ignore[typeddict-item]
     if data.get("webExperienceId") is not None:
         out["web_experience_id"] = data["webExperienceId"]
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("defaultEndpoint") is not None:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> WebExperience:
     if data.get("status") is not None:
         import capo_qbusiness.types.web_experience_status
 
-        out["status"] = capo_qbusiness.types.web_experience_status.deserialize_json(
+        out["status"] = capo_qbusiness.types.web_experience_status._deserialize_json(
             data["status"]
         )
     return out

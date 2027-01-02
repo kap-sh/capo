@@ -13,28 +13,28 @@ DistributionSummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DistributionSummaryList:
+def _deserialize_xml(el: Element) -> DistributionSummaryList:
     import capo_cloudfront.types.distribution_summary
 
     out: DistributionSummaryList = []
     for child in el.findall("DistributionSummary"):
-        out.append(capo_cloudfront.types.distribution_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.distribution_summary._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> DistributionSummaryList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> DistributionSummaryList:
     import capo_cloudfront.types.distribution_summary
 
     out: DistributionSummaryList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.distribution_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.distribution_summary._deserialize_xml(child))
     return out
 
 
-def redact_sensitive(value: DistributionSummaryList) -> list[Any]:
+def _redact_sensitive(value: DistributionSummaryList) -> list[Any]:
     import capo_cloudfront.types.distribution_summary
 
     return [
-        capo_cloudfront.types.distribution_summary.redact_sensitive(item)
+        capo_cloudfront.types.distribution_summary._redact_sensitive(item)
         for item in value
     ]

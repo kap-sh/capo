@@ -49,7 +49,7 @@ def handle_response(
     out: capo_s3.types.put_bucket_lifecycle_configuration_output.PutBucketLifecycleConfigurationOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-transition-default-minimum-object-size" in response.headers:
         out["transition_default_minimum_object_size"] = (
-            capo_s3.types.transition_default_minimum_object_size.from_xml_text(
+            capo_s3.types.transition_default_minimum_object_size._from_xml_text(
                 response.headers["x-amz-transition-default-minimum-object-size"]
             )
         )
@@ -62,7 +62,7 @@ async def async_handle_response(
     out: capo_s3.types.put_bucket_lifecycle_configuration_output.PutBucketLifecycleConfigurationOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-transition-default-minimum-object-size" in response.headers:
         out["transition_default_minimum_object_size"] = (
-            capo_s3.types.transition_default_minimum_object_size.from_xml_text(
+            capo_s3.types.transition_default_minimum_object_size._from_xml_text(
                 response.headers["x-amz-transition-default-minimum-object-size"]
             )
         )
@@ -138,19 +138,19 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "transition_default_minimum_object_size" in input_:
         headers["x-amz-transition-default-minimum-object-size"] = (
-            capo_s3.types.transition_default_minimum_object_size.to_xml_text(
+            capo_s3.types.transition_default_minimum_object_size._to_xml_text(
                 input_["transition_default_minimum_object_size"]
             )
         )
     if "lifecycle_configuration" in input_:
         payload_root = Element("_")
-        capo_s3.types.bucket_lifecycle_configuration.serialize_xml(
+        capo_s3.types.bucket_lifecycle_configuration._serialize_xml(
             input_["lifecycle_configuration"], payload_root, "LifecycleConfiguration"
         )
         body: bytes | None = tostring(payload_root[0])

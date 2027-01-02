@@ -11,7 +11,7 @@ ResourceEvaluations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceEvaluations:
+def _deserialize_aws_json_1_1(data: list) -> ResourceEvaluations:
     import capo_config_service.types.resource_evaluation
 
     out: ResourceEvaluations = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> ResourceEvaluations:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.resource_evaluation.deserialize_aws_json_1_1(item)
+            capo_config_service.types.resource_evaluation._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

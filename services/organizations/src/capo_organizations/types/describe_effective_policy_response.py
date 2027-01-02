@@ -16,13 +16,13 @@ class DescribeEffectivePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEffectivePolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEffectivePolicyResponse:
     out: DescribeEffectivePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("EffectivePolicy") is not None:
         import capo_organizations.types.effective_policy
 
         out["effective_policy"] = (
-            capo_organizations.types.effective_policy.deserialize_aws_json_1_1(
+            capo_organizations.types.effective_policy._deserialize_aws_json_1_1(
                 data["EffectivePolicy"]
             )
         )

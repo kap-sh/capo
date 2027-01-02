@@ -22,32 +22,32 @@ class RequestInspection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RequestInspection) -> dict:
+def _serialize_aws_json_1_1(value: RequestInspection) -> dict:
     out: dict = {}
     import capo_wafv2.types.payload_type
 
-    out["PayloadType"] = capo_wafv2.types.payload_type.serialize_aws_json_1_1(
+    out["PayloadType"] = capo_wafv2.types.payload_type._serialize_aws_json_1_1(
         value["payload_type"]
     )
     import capo_wafv2.types.username_field
 
-    out["UsernameField"] = capo_wafv2.types.username_field.serialize_aws_json_1_1(
+    out["UsernameField"] = capo_wafv2.types.username_field._serialize_aws_json_1_1(
         value["username_field"]
     )
     import capo_wafv2.types.password_field
 
-    out["PasswordField"] = capo_wafv2.types.password_field.serialize_aws_json_1_1(
+    out["PasswordField"] = capo_wafv2.types.password_field._serialize_aws_json_1_1(
         value["password_field"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RequestInspection:
+def _deserialize_aws_json_1_1(data: dict) -> RequestInspection:
     out: RequestInspection = {}  # type: ignore[typeddict-item]
     if data.get("PayloadType") is not None:
         import capo_wafv2.types.payload_type
 
-        out["payload_type"] = capo_wafv2.types.payload_type.deserialize_aws_json_1_1(
+        out["payload_type"] = capo_wafv2.types.payload_type._deserialize_aws_json_1_1(
             data["PayloadType"]
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> RequestInspection:
         import capo_wafv2.types.username_field
 
         out["username_field"] = (
-            capo_wafv2.types.username_field.deserialize_aws_json_1_1(
+            capo_wafv2.types.username_field._deserialize_aws_json_1_1(
                 data["UsernameField"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> RequestInspection:
         import capo_wafv2.types.password_field
 
         out["password_field"] = (
-            capo_wafv2.types.password_field.deserialize_aws_json_1_1(
+            capo_wafv2.types.password_field._deserialize_aws_json_1_1(
                 data["PasswordField"]
             )
         )

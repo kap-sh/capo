@@ -17,7 +17,7 @@ class DescribeProxyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeProxyRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeProxyRequest) -> dict:
     out: dict = {}
     if "proxy_name" in value:
         out["ProxyName"] = value["proxy_name"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: DescribeProxyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeProxyRequest) -> dict:
+def _serialize_cbor(value: DescribeProxyRequest) -> dict:
     out: dict = {}
     if "proxy_name" in value:
         out["ProxyName"] = value["proxy_name"]

@@ -22,7 +22,7 @@ class GetQuotaUtilizationReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetQuotaUtilizationReportRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetQuotaUtilizationReportRequest) -> dict:
     out: dict = {}
     out["ReportId"] = value["report_id"]
     if "next_token" in value:

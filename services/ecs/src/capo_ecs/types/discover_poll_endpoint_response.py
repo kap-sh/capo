@@ -18,7 +18,7 @@ class DiscoverPollEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DiscoverPollEndpointResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DiscoverPollEndpointResponse:
     out: DiscoverPollEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]

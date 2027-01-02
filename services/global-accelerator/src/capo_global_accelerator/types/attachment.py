@@ -30,7 +30,7 @@ class Attachment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Attachment:
+def _deserialize_aws_json_1_1(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentArn") is not None:
         out["attachment_arn"] = data["AttachmentArn"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> Attachment:
         import capo_global_accelerator.types.principals
 
         out["principals"] = (
-            capo_global_accelerator.types.principals.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.principals._deserialize_aws_json_1_1(
                 data["Principals"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> Attachment:
         import capo_global_accelerator.types.resources
 
         out["resources"] = (
-            capo_global_accelerator.types.resources.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.resources._deserialize_aws_json_1_1(
                 data["Resources"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> Attachment:
         import capo_global_accelerator.types.timestamp
 
         out["last_modified_time"] = (
-            capo_global_accelerator.types.timestamp.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> Attachment:
         import capo_global_accelerator.types.timestamp
 
         out["created_time"] = (
-            capo_global_accelerator.types.timestamp.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.timestamp._deserialize_aws_json_1_1(
                 data["CreatedTime"]
             )
         )

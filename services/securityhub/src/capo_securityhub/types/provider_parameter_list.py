@@ -11,19 +11,19 @@ ProviderParameterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderParameterList) -> list:
+def _serialize_json(value: ProviderParameterList) -> list:
     import capo_securityhub.types.provider_parameter
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.provider_parameter.serialize_json(item))
+        out.append(capo_securityhub.types.provider_parameter._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: ProviderParameterList) -> list[Any]:
+def _redact_sensitive(value: ProviderParameterList) -> list[Any]:
     import capo_securityhub.types.provider_parameter
 
     return [
-        capo_securityhub.types.provider_parameter.redact_sensitive(item)
+        capo_securityhub.types.provider_parameter._redact_sensitive(item)
         for item in value
     ]

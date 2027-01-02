@@ -13,6 +13,6 @@ class PauseCampaignRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PauseCampaignRequest) -> dict:
+def _serialize_json(value: PauseCampaignRequest) -> dict:
     out: dict = {}
     return out

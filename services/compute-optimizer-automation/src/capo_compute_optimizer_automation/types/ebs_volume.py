@@ -16,13 +16,13 @@ class EbsVolume(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EbsVolume:
+def _deserialize_aws_json_1_0(data: dict) -> EbsVolume:
     out: EbsVolume = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_compute_optimizer_automation.types.ebs_volume_configuration
 
         out["configuration"] = (
-            capo_compute_optimizer_automation.types.ebs_volume_configuration.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.ebs_volume_configuration._deserialize_aws_json_1_0(
                 data["configuration"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_0(data: dict) -> EbsVolume:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EbsVolume:
+def _deserialize_cbor(data: dict) -> EbsVolume:
     out: EbsVolume = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_compute_optimizer_automation.types.ebs_volume_configuration
 
         out["configuration"] = (
-            capo_compute_optimizer_automation.types.ebs_volume_configuration.deserialize_cbor(
+            capo_compute_optimizer_automation.types.ebs_volume_configuration._deserialize_cbor(
                 data["configuration"]
             )
         )

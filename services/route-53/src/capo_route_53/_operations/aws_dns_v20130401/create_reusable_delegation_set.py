@@ -51,31 +51,31 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "DelegationSetAlreadyCreated":
-            raise capo_route_53.errors.delegation_set_already_created.DelegationSetAlreadyCreated.from_xml(
+            raise capo_route_53.errors.delegation_set_already_created.DelegationSetAlreadyCreated._from_xml(
                 error_el, message, response=response
             )
         case "DelegationSetAlreadyReusable":
-            raise capo_route_53.errors.delegation_set_already_reusable.DelegationSetAlreadyReusable.from_xml(
+            raise capo_route_53.errors.delegation_set_already_reusable.DelegationSetAlreadyReusable._from_xml(
                 error_el, message, response=response
             )
         case "DelegationSetNotAvailable":
-            raise capo_route_53.errors.delegation_set_not_available.DelegationSetNotAvailable.from_xml(
+            raise capo_route_53.errors.delegation_set_not_available.DelegationSetNotAvailable._from_xml(
                 error_el, message, response=response
             )
         case "HostedZoneNotFound":
-            raise capo_route_53.errors.hosted_zone_not_found.HostedZoneNotFound.from_xml(
+            raise capo_route_53.errors.hosted_zone_not_found.HostedZoneNotFound._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_route_53.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_route_53.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "LimitsExceeded":
-            raise capo_route_53.errors.limits_exceeded.LimitsExceeded.from_xml(
+            raise capo_route_53.errors.limits_exceeded.LimitsExceeded._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -85,7 +85,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_reusable_delegation_set_response.CreateReusableDelegationSetResponse:
-    out: capo_route_53.types.create_reusable_delegation_set_response.CreateReusableDelegationSetResponse = capo_route_53.types.create_reusable_delegation_set_response.deserialize_xml(
+    out: capo_route_53.types.create_reusable_delegation_set_response.CreateReusableDelegationSetResponse = capo_route_53.types.create_reusable_delegation_set_response._deserialize_xml(
         fromstring(response.read())
     )
     if "Location" in response.headers:
@@ -98,7 +98,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_reusable_delegation_set_response.CreateReusableDelegationSetResponse:
-    out: capo_route_53.types.create_reusable_delegation_set_response.CreateReusableDelegationSetResponse = capo_route_53.types.create_reusable_delegation_set_response.deserialize_xml(
+    out: capo_route_53.types.create_reusable_delegation_set_response.CreateReusableDelegationSetResponse = capo_route_53.types.create_reusable_delegation_set_response._deserialize_xml(
         fromstring(await response.aread())
     )
     if "Location" in response.headers:

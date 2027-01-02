@@ -19,19 +19,19 @@ class BackfillError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BackfillError:
+def _deserialize_aws_json_1_1(data: dict) -> BackfillError:
     out: BackfillError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_glue.types.backfill_error_code
 
-        out["code"] = capo_glue.types.backfill_error_code.deserialize_aws_json_1_1(
+        out["code"] = capo_glue.types.backfill_error_code._deserialize_aws_json_1_1(
             data["Code"]
         )
     if data.get("Partitions") is not None:
         import capo_glue.types.backfill_errored_partitions_list
 
         out["partitions"] = (
-            capo_glue.types.backfill_errored_partitions_list.deserialize_aws_json_1_1(
+            capo_glue.types.backfill_errored_partitions_list._deserialize_aws_json_1_1(
                 data["Partitions"]
             )
         )

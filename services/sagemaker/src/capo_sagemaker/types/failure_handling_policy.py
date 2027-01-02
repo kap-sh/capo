@@ -9,9 +9,9 @@ FailureHandlingPolicy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FailureHandlingPolicy) -> str:
+def _serialize_aws_json_1_1(value: FailureHandlingPolicy) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FailureHandlingPolicy:
+def _deserialize_aws_json_1_1(data: str) -> FailureHandlingPolicy:
     return cast(FailureHandlingPolicy, data)

@@ -19,13 +19,13 @@ class InstancePoolSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstancePoolSummary:
+def _deserialize_aws_json_1_1(data: dict) -> InstancePoolSummary:
     out: InstancePoolSummary = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_sagemaker.types.production_variant_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.production_variant_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )

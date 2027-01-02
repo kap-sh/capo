@@ -127,7 +127,7 @@ class Image(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Image:
+def _deserialize_ec2_query(el: Element) -> Image:
     out: Image = {}  # type: ignore[typeddict-item]
     child_platform_details = el.find("platformDetails")
     if child_platform_details is not None:
@@ -140,7 +140,7 @@ def deserialize_ec2_query(el: Element) -> Image:
         import capo_ec2.types.block_device_mapping_list
 
         out["block_device_mappings"] = (
-            capo_ec2.types.block_device_mapping_list.deserialize_ec2_query(
+            capo_ec2.types.block_device_mapping_list._deserialize_ec2_query(
                 child_block_device_mappings
             )
         )
@@ -154,7 +154,7 @@ def deserialize_ec2_query(el: Element) -> Image:
     if child_hypervisor is not None:
         import capo_ec2.types.hypervisor_type
 
-        out["hypervisor"] = capo_ec2.types.hypervisor_type.deserialize_ec2_query(
+        out["hypervisor"] = capo_ec2.types.hypervisor_type._deserialize_ec2_query(
             child_hypervisor
         )
     child_image_owner_alias = el.find("imageOwnerAlias")
@@ -170,7 +170,7 @@ def deserialize_ec2_query(el: Element) -> Image:
     if child_root_device_type is not None:
         import capo_ec2.types.device_type
 
-        out["root_device_type"] = capo_ec2.types.device_type.deserialize_ec2_query(
+        out["root_device_type"] = capo_ec2.types.device_type._deserialize_ec2_query(
             child_root_device_type
         )
     child_sriov_net_support = el.find("sriovNetSupport")
@@ -180,20 +180,20 @@ def deserialize_ec2_query(el: Element) -> Image:
     if child_state_reason is not None:
         import capo_ec2.types.state_reason
 
-        out["state_reason"] = capo_ec2.types.state_reason.deserialize_ec2_query(
+        out["state_reason"] = capo_ec2.types.state_reason._deserialize_ec2_query(
             child_state_reason
         )
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_virtualization_type = el.find("virtualizationType")
     if child_virtualization_type is not None:
         import capo_ec2.types.virtualization_type
 
         out["virtualization_type"] = (
-            capo_ec2.types.virtualization_type.deserialize_ec2_query(
+            capo_ec2.types.virtualization_type._deserialize_ec2_query(
                 child_virtualization_type
             )
         )
@@ -201,14 +201,14 @@ def deserialize_ec2_query(el: Element) -> Image:
     if child_boot_mode is not None:
         import capo_ec2.types.boot_mode_values
 
-        out["boot_mode"] = capo_ec2.types.boot_mode_values.deserialize_ec2_query(
+        out["boot_mode"] = capo_ec2.types.boot_mode_values._deserialize_ec2_query(
             child_boot_mode
         )
     child_tpm_support = el.find("tpmSupport")
     if child_tpm_support is not None:
         import capo_ec2.types.tpm_support_values
 
-        out["tpm_support"] = capo_ec2.types.tpm_support_values.deserialize_ec2_query(
+        out["tpm_support"] = capo_ec2.types.tpm_support_values._deserialize_ec2_query(
             child_tpm_support
         )
     child_deprecation_time = el.find("deprecationTime")
@@ -218,7 +218,7 @@ def deserialize_ec2_query(el: Element) -> Image:
     if child_imds_support is not None:
         import capo_ec2.types.imds_support_values
 
-        out["imds_support"] = capo_ec2.types.imds_support_values.deserialize_ec2_query(
+        out["imds_support"] = capo_ec2.types.imds_support_values._deserialize_ec2_query(
             child_imds_support
         )
     child_source_instance_id = el.find("sourceInstanceId")
@@ -256,7 +256,7 @@ def deserialize_ec2_query(el: Element) -> Image:
         import capo_ec2.types.image_watermark_list
 
         out["image_watermarks"] = (
-            capo_ec2.types.image_watermark_list.deserialize_ec2_query(
+            capo_ec2.types.image_watermark_list._deserialize_ec2_query(
                 child_image_watermarks
             )
         )
@@ -264,7 +264,7 @@ def deserialize_ec2_query(el: Element) -> Image:
     if child_scan_results is not None:
         import capo_ec2.types.scan_results
 
-        out["scan_results"] = capo_ec2.types.scan_results.deserialize_ec2_query(
+        out["scan_results"] = capo_ec2.types.scan_results._deserialize_ec2_query(
             child_scan_results
         )
     child_instance_type_specification = el.find("instanceTypeSpecification")
@@ -272,7 +272,7 @@ def deserialize_ec2_query(el: Element) -> Image:
         import capo_ec2.types.instance_type_specification
 
         out["instance_type_specification"] = (
-            capo_ec2.types.instance_type_specification.deserialize_ec2_query(
+            capo_ec2.types.instance_type_specification._deserialize_ec2_query(
                 child_instance_type_specification
             )
         )
@@ -281,7 +281,7 @@ def deserialize_ec2_query(el: Element) -> Image:
         import capo_ec2.types.owner_organization_path_list
 
         out["owner_organization_paths"] = (
-            capo_ec2.types.owner_organization_path_list.deserialize_ec2_query(
+            capo_ec2.types.owner_organization_path_list._deserialize_ec2_query(
                 child_owner_organization_paths
             )
         )
@@ -295,7 +295,7 @@ def deserialize_ec2_query(el: Element) -> Image:
     if child_state is not None:
         import capo_ec2.types.image_state
 
-        out["state"] = capo_ec2.types.image_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.image_state._deserialize_ec2_query(child_state)
     child_owner_id = el.find("imageOwnerId")
     if child_owner_id is not None:
         out["owner_id"] = str(child_owner_id.text or "")
@@ -309,21 +309,21 @@ def deserialize_ec2_query(el: Element) -> Image:
     if child_product_codes is not None:
         import capo_ec2.types.product_code_list
 
-        out["product_codes"] = capo_ec2.types.product_code_list.deserialize_ec2_query(
+        out["product_codes"] = capo_ec2.types.product_code_list._deserialize_ec2_query(
             child_product_codes
         )
     child_architecture = el.find("architecture")
     if child_architecture is not None:
         import capo_ec2.types.architecture_values
 
-        out["architecture"] = capo_ec2.types.architecture_values.deserialize_ec2_query(
+        out["architecture"] = capo_ec2.types.architecture_values._deserialize_ec2_query(
             child_architecture
         )
     child_image_type = el.find("imageType")
     if child_image_type is not None:
         import capo_ec2.types.image_type_values
 
-        out["image_type"] = capo_ec2.types.image_type_values.deserialize_ec2_query(
+        out["image_type"] = capo_ec2.types.image_type_values._deserialize_ec2_query(
             child_image_type
         )
     child_kernel_id = el.find("kernelId")
@@ -336,7 +336,7 @@ def deserialize_ec2_query(el: Element) -> Image:
     if child_platform is not None:
         import capo_ec2.types.platform_values
 
-        out["platform"] = capo_ec2.types.platform_values.deserialize_ec2_query(
+        out["platform"] = capo_ec2.types.platform_values._deserialize_ec2_query(
             child_platform
         )
     return out

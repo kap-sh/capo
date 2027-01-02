@@ -14,14 +14,14 @@ class EvaluationReviewNotificationRecipientValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationReviewNotificationRecipientValue) -> dict:
+def _serialize_json(value: EvaluationReviewNotificationRecipientValue) -> dict:
     out: dict = {}
     if "user_id" in value:
         out["UserId"] = value["user_id"]
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationReviewNotificationRecipientValue:
+def _deserialize_json(data: dict) -> EvaluationReviewNotificationRecipientValue:
     out: EvaluationReviewNotificationRecipientValue = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:
         out["user_id"] = data["UserId"]

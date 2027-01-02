@@ -26,13 +26,13 @@ class EnvironmentWebConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentWebConfig:
+def _deserialize_json(data: dict) -> EnvironmentWebConfig:
     out: EnvironmentWebConfig = {}  # type: ignore[typeddict-item]
     if data.get("AccessLogConfig") is not None:
         import capo_amplifygen3.types.access_log_config
 
         out["access_log_config"] = (
-            capo_amplifygen3.types.access_log_config.deserialize_json(
+            capo_amplifygen3.types.access_log_config._deserialize_json(
                 data["AccessLogConfig"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> EnvironmentWebConfig:
         import capo_amplifygen3.types.environment_alias_config
 
         out["environment_alias_config"] = (
-            capo_amplifygen3.types.environment_alias_config.deserialize_json(
+            capo_amplifygen3.types.environment_alias_config._deserialize_json(
                 data["EnvironmentAliasConfig"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> EnvironmentWebConfig:
         import capo_amplifygen3.types.skew_protection_config
 
         out["skew_protection_config"] = (
-            capo_amplifygen3.types.skew_protection_config.deserialize_json(
+            capo_amplifygen3.types.skew_protection_config._deserialize_json(
                 data["SkewProtectionConfig"]
             )
         )

@@ -14,7 +14,7 @@ class StopGameSessionPlacementInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopGameSessionPlacementInput) -> dict:
+def _serialize_aws_json_1_1(value: StopGameSessionPlacementInput) -> dict:
     out: dict = {}
     if "placement_id" in value:
         out["PlacementId"] = value["placement_id"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: StopGameSessionPlacementInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopGameSessionPlacementInput) -> dict:
+def _serialize_cbor(value: StopGameSessionPlacementInput) -> dict:
     out: dict = {}
     if "placement_id" in value:
         out["PlacementId"] = value["placement_id"]

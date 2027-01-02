@@ -46,19 +46,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "ConcurrentModification":
-            raise capo_route_53.errors.concurrent_modification.ConcurrentModification.from_xml(
+            raise capo_route_53.errors.concurrent_modification.ConcurrentModification._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchTrafficPolicy":
-            raise capo_route_53.errors.no_such_traffic_policy.NoSuchTrafficPolicy.from_xml(
+            raise capo_route_53.errors.no_such_traffic_policy.NoSuchTrafficPolicy._from_xml(
                 error_el, message, response=response
             )
         case "TrafficPolicyInUse":
-            raise capo_route_53.errors.traffic_policy_in_use.TrafficPolicyInUse.from_xml(
+            raise capo_route_53.errors.traffic_policy_in_use.TrafficPolicyInUse._from_xml(
                 error_el, message, response=response
             )
         case _:

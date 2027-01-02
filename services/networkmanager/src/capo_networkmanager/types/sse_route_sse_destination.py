@@ -22,7 +22,7 @@ class SseRouteSseDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SseRouteSseDestination:
+def _deserialize_json(data: dict) -> SseRouteSseDestination:
     out: SseRouteSseDestination = {}  # type: ignore[typeddict-item]
     if data.get("SseRegion") is not None:
         out["sse_region"] = data["SseRegion"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> SseRouteSseDestination:
         import capo_networkmanager.types.sse_route_type
 
         out["sse_route_type"] = (
-            capo_networkmanager.types.sse_route_type.deserialize_json(
+            capo_networkmanager.types.sse_route_type._deserialize_json(
                 data["SseRouteType"]
             )
         )

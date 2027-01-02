@@ -19,7 +19,7 @@ class DeleteFleetsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DeleteFleetsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,7 +28,7 @@ def serialize_ec2_query(
     if "fleet_ids" in value:
         import capo_ec2.types.fleet_id_set
 
-        capo_ec2.types.fleet_id_set.serialize_ec2_query(
+        capo_ec2.types.fleet_id_set._serialize_ec2_query(
             value["fleet_ids"], pairs, f"{key_prefix}FleetId"
         )
     if "terminate_instances" in value:

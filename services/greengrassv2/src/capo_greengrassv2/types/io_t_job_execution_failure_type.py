@@ -11,9 +11,9 @@ IoTJobExecutionFailureType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IoTJobExecutionFailureType) -> str:
+def _serialize_json(value: IoTJobExecutionFailureType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IoTJobExecutionFailureType:
+def _deserialize_json(data: str) -> IoTJobExecutionFailureType:
     return cast(IoTJobExecutionFailureType, data)

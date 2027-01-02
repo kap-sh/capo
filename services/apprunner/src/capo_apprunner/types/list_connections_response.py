@@ -19,13 +19,13 @@ class ListConnectionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListConnectionsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListConnectionsResponse:
     out: ListConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionSummaryList") is not None:
         import capo_apprunner.types.connection_summary_list
 
         out["connection_summary_list"] = (
-            capo_apprunner.types.connection_summary_list.deserialize_aws_json_1_0(
+            capo_apprunner.types.connection_summary_list._deserialize_aws_json_1_0(
                 data["ConnectionSummaryList"]
             )
         )

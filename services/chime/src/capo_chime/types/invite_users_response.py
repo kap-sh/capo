@@ -14,19 +14,21 @@ class InviteUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InviteUsersResponse:
+def _deserialize_json(data: dict) -> InviteUsersResponse:
     out: InviteUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Invites") is not None:
         import capo_chime.types.invite_list
 
-        out["invites"] = capo_chime.types.invite_list.deserialize_json(data["Invites"])
+        out["invites"] = capo_chime.types.invite_list._deserialize_json(data["Invites"])
     return out
 
 
-def redact_sensitive(value: InviteUsersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InviteUsersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invites" in value:
         import capo_chime.types.invite_list
 
-        out["invites"] = capo_chime.types.invite_list.redact_sensitive(value["invites"])
+        out["invites"] = capo_chime.types.invite_list._redact_sensitive(
+            value["invites"]
+        )
     return out

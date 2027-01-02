@@ -175,7 +175,7 @@ class AsyncLaunchWizardClient:
         self.settings_set = AsyncSettingsSet(self)
         self.workload = AsyncWorkload(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncLaunchWizardClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -250,7 +250,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_launch_wizard.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -305,7 +305,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_launch_wizard.types.tag_resource_input.TagResourceInput = {
@@ -361,7 +361,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_launch_wizard.types.untag_resource_input.UntagResourceInput = {
@@ -434,11 +434,11 @@ class AsyncLaunchWizardClient:
         ) -> dict[str, Any]:
             import capo_launch_wizard.types.create_deployment_input
 
-            return capo_launch_wizard.types.create_deployment_input.redact_sensitive(
+            return capo_launch_wizard.types.create_deployment_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDeployment", redact_input=_redact_input),
         )
@@ -504,11 +504,11 @@ class AsyncLaunchWizardClient:
         ) -> dict[str, Any]:
             import capo_launch_wizard.types.get_deployment_output
 
-            return capo_launch_wizard.types.get_deployment_output.redact_sensitive(
+            return capo_launch_wizard.types.get_deployment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDeployment", redact_output=_redact_output),
         )
@@ -585,11 +585,11 @@ class AsyncLaunchWizardClient:
         ) -> dict[str, Any]:
             import capo_launch_wizard.types.update_deployment_input
 
-            return capo_launch_wizard.types.update_deployment_input.redact_sensitive(
+            return capo_launch_wizard.types.update_deployment_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDeployment", redact_input=_redact_input),
         )
@@ -653,7 +653,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeployment")
         )
         input_: capo_launch_wizard.types.delete_deployment_input.DeleteDeploymentInput = {
@@ -713,7 +713,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_launch_wizard.types.list_deployments_input.ListDeploymentsInput = {}
@@ -804,7 +804,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeploymentEvents")
         )
         input_: capo_launch_wizard.types.list_deployment_events_input.ListDeploymentEventsInput = {
@@ -887,7 +887,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkload")
         )
         input_: capo_launch_wizard.types.get_workload_input.GetWorkloadInput = {
@@ -943,7 +943,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloads")
         )
         input_: capo_launch_wizard.types.list_workloads_input.ListWorkloadsInput = {}
@@ -1024,7 +1024,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkloadDeploymentPattern")
         )
         input_: capo_launch_wizard.types.get_workload_deployment_pattern_input.GetWorkloadDeploymentPatternInput = {
@@ -1084,7 +1084,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloadDeploymentPatterns")
         )
         input_: capo_launch_wizard.types.list_workload_deployment_patterns_input.ListWorkloadDeploymentPatternsInput = {
@@ -1165,7 +1165,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeploymentPatternVersion")
         )
         input_: capo_launch_wizard.types.get_deployment_pattern_version_input.GetDeploymentPatternVersionInput = {
@@ -1233,7 +1233,7 @@ class AsyncLaunchWizardClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeploymentPatternVersions")
         )
         input_: capo_launch_wizard.types.list_deployment_pattern_versions_input.ListDeploymentPatternVersionsInput = {

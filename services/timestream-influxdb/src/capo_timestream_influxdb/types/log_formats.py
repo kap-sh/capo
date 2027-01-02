@@ -6,9 +6,9 @@ LogFormats: TypeAlias = Literal["full",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LogFormats) -> str:
+def _serialize_aws_json_1_0(value: LogFormats) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> LogFormats:
+def _deserialize_aws_json_1_0(data: str) -> LogFormats:
     return cast(LogFormats, data)

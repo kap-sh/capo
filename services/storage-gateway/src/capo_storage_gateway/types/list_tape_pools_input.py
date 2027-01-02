@@ -22,12 +22,12 @@ class ListTapePoolsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTapePoolsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListTapePoolsInput) -> dict:
     out: dict = {}
     if "pool_ar_ns" in value:
         import capo_storage_gateway.types.pool_ar_ns
 
-        out["PoolARNs"] = capo_storage_gateway.types.pool_ar_ns.serialize_aws_json_1_1(
+        out["PoolARNs"] = capo_storage_gateway.types.pool_ar_ns._serialize_aws_json_1_1(
             value["pool_ar_ns"]
         )
     if "marker" in value:

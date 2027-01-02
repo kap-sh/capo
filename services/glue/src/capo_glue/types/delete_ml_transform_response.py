@@ -14,7 +14,7 @@ class DeleteMLTransformResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteMLTransformResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteMLTransformResponse:
     out: DeleteMLTransformResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransformId") is not None:
         out["transform_id"] = data["TransformId"]

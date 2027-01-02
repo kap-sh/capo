@@ -11,7 +11,7 @@ FleetLaunchTemplateConfigListRequest: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FleetLaunchTemplateConfigListRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -21,15 +21,15 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.fleet_launch_template_config_request
 
-        capo_ec2.types.fleet_launch_template_config_request.serialize_ec2_query(
+        capo_ec2.types.fleet_launch_template_config_request._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def redact_sensitive(value: FleetLaunchTemplateConfigListRequest) -> list[Any]:
+def _redact_sensitive(value: FleetLaunchTemplateConfigListRequest) -> list[Any]:
     import capo_ec2.types.fleet_launch_template_config_request
 
     return [
-        capo_ec2.types.fleet_launch_template_config_request.redact_sensitive(item)
+        capo_ec2.types.fleet_launch_template_config_request._redact_sensitive(item)
         for item in value
     ]

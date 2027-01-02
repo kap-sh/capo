@@ -19,13 +19,13 @@ class ListInstancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInstancesResponse:
+def _deserialize_json(data: dict) -> ListInstancesResponse:
     out: ListInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceSummaryList") is not None:
         import capo_connect.types.instance_summary_list
 
         out["instance_summary_list"] = (
-            capo_connect.types.instance_summary_list.deserialize_json(
+            capo_connect.types.instance_summary_list._deserialize_json(
                 data["InstanceSummaryList"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListInstancesResponse:
     return out
 
 
-def redact_sensitive(value: ListInstancesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListInstancesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_summary_list" in value:
         import capo_connect.types.instance_summary_list
 
         out["instance_summary_list"] = (
-            capo_connect.types.instance_summary_list.redact_sensitive(
+            capo_connect.types.instance_summary_list._redact_sensitive(
                 value["instance_summary_list"]
             )
         )

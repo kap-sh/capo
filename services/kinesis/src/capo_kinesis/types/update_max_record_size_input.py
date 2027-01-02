@@ -22,7 +22,7 @@ class UpdateMaxRecordSizeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMaxRecordSizeInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMaxRecordSizeInput) -> dict:
     out: dict = {}
     if "stream_arn" in value:
         out["StreamARN"] = value["stream_arn"]

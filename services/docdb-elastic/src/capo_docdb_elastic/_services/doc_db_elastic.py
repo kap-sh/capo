@@ -167,7 +167,7 @@ class DocDBElasticClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[DocDBElasticClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -245,7 +245,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApplyPendingMaintenanceAction")
         )
         input_: capo_docdb_elastic.types.apply_pending_maintenance_action_input.ApplyPendingMaintenanceActionInput = {
@@ -314,7 +314,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyClusterSnapshot")
         )
         input_: capo_docdb_elastic.types.copy_cluster_snapshot_input.CopyClusterSnapshotInput = {
@@ -406,11 +406,11 @@ class DocDBElasticClient:
         ) -> dict[str, Any]:
             import capo_docdb_elastic.types.create_cluster_input
 
-            return capo_docdb_elastic.types.create_cluster_input.redact_sensitive(
+            return capo_docdb_elastic.types.create_cluster_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCluster", redact_input=_redact_input),
         )
@@ -490,7 +490,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClusterSnapshot")
         )
         input_: capo_docdb_elastic.types.create_cluster_snapshot_input.CreateClusterSnapshotInput = {
@@ -543,7 +543,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_docdb_elastic.types.delete_cluster_input.DeleteClusterInput = {
@@ -593,7 +593,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClusterSnapshot")
         )
         input_: capo_docdb_elastic.types.delete_cluster_snapshot_input.DeleteClusterSnapshotInput = {
@@ -642,7 +642,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCluster")
         )
         input_: capo_docdb_elastic.types.get_cluster_input.GetClusterInput = {
@@ -693,7 +693,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetClusterSnapshot")
         )
         input_: capo_docdb_elastic.types.get_cluster_snapshot_input.GetClusterSnapshotInput = {
@@ -743,7 +743,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPendingMaintenanceAction")
         )
         input_: capo_docdb_elastic.types.get_pending_maintenance_action_input.GetPendingMaintenanceActionInput = {
@@ -795,7 +795,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_docdb_elastic.types.list_clusters_input.ListClustersInput = {}
@@ -877,7 +877,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusterSnapshots")
         )
         input_: capo_docdb_elastic.types.list_cluster_snapshots_input.ListClusterSnapshotsInput = {}
@@ -963,7 +963,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPendingMaintenanceActions")
         )
         input_: capo_docdb_elastic.types.list_pending_maintenance_actions_input.ListPendingMaintenanceActionsInput = {}
@@ -1037,7 +1037,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_docdb_elastic.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1104,7 +1104,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreClusterFromSnapshot")
         )
         input_: capo_docdb_elastic.types.restore_cluster_from_snapshot_input.RestoreClusterFromSnapshotInput = {
@@ -1172,7 +1172,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCluster")
         )
         input_: capo_docdb_elastic.types.start_cluster_input.StartClusterInput = {
@@ -1227,7 +1227,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopCluster")
         )
         input_: capo_docdb_elastic.types.stop_cluster_input.StopClusterInput = {
@@ -1277,7 +1277,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_docdb_elastic.types.tag_resource_request.TagResourceRequest = {
@@ -1328,7 +1328,7 @@ class DocDBElasticClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_docdb_elastic.types.untag_resource_request.UntagResourceRequest = {
@@ -1410,11 +1410,11 @@ class DocDBElasticClient:
         ) -> dict[str, Any]:
             import capo_docdb_elastic.types.update_cluster_input
 
-            return capo_docdb_elastic.types.update_cluster_input.redact_sensitive(
+            return capo_docdb_elastic.types.update_cluster_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCluster", redact_input=_redact_input),
         )

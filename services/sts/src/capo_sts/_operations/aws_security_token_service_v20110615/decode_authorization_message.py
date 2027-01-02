@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidAuthorizationMessageException":
-            raise capo_sts.errors.invalid_authorization_message_exception.InvalidAuthorizationMessageException.from_query(
+            raise capo_sts.errors.invalid_authorization_message_exception.InvalidAuthorizationMessageException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
 ) -> capo_sts.types.decode_authorization_message_response.DecodeAuthorizationMessageResponse:
     root = fromstring(response.read())
     result = root.find("DecodeAuthorizationMessageResult")
-    out: capo_sts.types.decode_authorization_message_response.DecodeAuthorizationMessageResponse = capo_sts.types.decode_authorization_message_response.deserialize_query(
+    out: capo_sts.types.decode_authorization_message_response.DecodeAuthorizationMessageResponse = capo_sts.types.decode_authorization_message_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -58,7 +58,7 @@ async def async_handle_response(
 ) -> capo_sts.types.decode_authorization_message_response.DecodeAuthorizationMessageResponse:
     root = fromstring(await response.aread())
     result = root.find("DecodeAuthorizationMessageResult")
-    out: capo_sts.types.decode_authorization_message_response.DecodeAuthorizationMessageResponse = capo_sts.types.decode_authorization_message_response.deserialize_query(
+    out: capo_sts.types.decode_authorization_message_response.DecodeAuthorizationMessageResponse = capo_sts.types.decode_authorization_message_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DecodeAuthorizationMessage"))
     pairs.append(("Version", "2011-06-15"))
-    capo_sts.types.decode_authorization_message_request.serialize_query(
+    capo_sts.types.decode_authorization_message_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

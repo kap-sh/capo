@@ -14,6 +14,6 @@ class DeleteBaiduChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBaiduChannelRequest) -> dict:
+def _serialize_json(value: DeleteBaiduChannelRequest) -> dict:
     out: dict = {}
     return out

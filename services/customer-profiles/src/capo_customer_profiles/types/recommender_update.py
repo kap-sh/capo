@@ -33,13 +33,13 @@ class RecommenderUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommenderUpdate:
+def _deserialize_json(data: dict) -> RecommenderUpdate:
     out: RecommenderUpdate = {}  # type: ignore[typeddict-item]
     if data.get("RecommenderConfig") is not None:
         import capo_customer_profiles.types.recommender_config
 
         out["recommender_config"] = (
-            capo_customer_profiles.types.recommender_config.deserialize_json(
+            capo_customer_profiles.types.recommender_config._deserialize_json(
                 data["RecommenderConfig"]
             )
         )
@@ -47,21 +47,21 @@ def deserialize_json(data: dict) -> RecommenderUpdate:
         import capo_customer_profiles.types.recommender_status
 
         out["status"] = (
-            capo_customer_profiles.types.recommender_status.deserialize_json(
+            capo_customer_profiles.types.recommender_status._deserialize_json(
                 data["Status"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )

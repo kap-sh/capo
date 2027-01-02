@@ -32,7 +32,7 @@ class StartActivityStreamResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StartActivityStreamResponse:
+def _deserialize_query(el: Element) -> StartActivityStreamResponse:
     out: StartActivityStreamResponse = {}  # type: ignore[typeddict-item]
     child_kms_key_id = el.find("KmsKeyId")
     if child_kms_key_id is not None:
@@ -44,14 +44,14 @@ def deserialize_query(el: Element) -> StartActivityStreamResponse:
     if child_status is not None:
         import capo_rds.types.activity_stream_status
 
-        out["status"] = capo_rds.types.activity_stream_status.deserialize_query(
+        out["status"] = capo_rds.types.activity_stream_status._deserialize_query(
             child_status
         )
     child_mode = el.find("Mode")
     if child_mode is not None:
         import capo_rds.types.activity_stream_mode
 
-        out["mode"] = capo_rds.types.activity_stream_mode.deserialize_query(child_mode)
+        out["mode"] = capo_rds.types.activity_stream_mode._deserialize_query(child_mode)
     child_engine_native_audit_fields_included = el.find(
         "EngineNativeAuditFieldsIncluded"
     )

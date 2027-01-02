@@ -14,23 +14,23 @@ class NodeResourcesFitConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeResourcesFitConfig) -> dict:
+def _serialize_json(value: NodeResourcesFitConfig) -> dict:
     out: dict = {}
     if "scoring_strategy" in value:
         import capo_eks.types.scoring_strategy
 
-        out["scoringStrategy"] = capo_eks.types.scoring_strategy.serialize_json(
+        out["scoringStrategy"] = capo_eks.types.scoring_strategy._serialize_json(
             value["scoring_strategy"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NodeResourcesFitConfig:
+def _deserialize_json(data: dict) -> NodeResourcesFitConfig:
     out: NodeResourcesFitConfig = {}  # type: ignore[typeddict-item]
     if data.get("scoringStrategy") is not None:
         import capo_eks.types.scoring_strategy
 
-        out["scoring_strategy"] = capo_eks.types.scoring_strategy.deserialize_json(
+        out["scoring_strategy"] = capo_eks.types.scoring_strategy._deserialize_json(
             data["scoringStrategy"]
         )
     return out

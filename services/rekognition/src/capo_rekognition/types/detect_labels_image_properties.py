@@ -31,13 +31,13 @@ class DetectLabelsImageProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectLabelsImageProperties:
+def _deserialize_aws_json_1_1(data: dict) -> DetectLabelsImageProperties:
     out: DetectLabelsImageProperties = {}  # type: ignore[typeddict-item]
     if data.get("Quality") is not None:
         import capo_rekognition.types.detect_labels_image_quality
 
         out["quality"] = (
-            capo_rekognition.types.detect_labels_image_quality.deserialize_aws_json_1_1(
+            capo_rekognition.types.detect_labels_image_quality._deserialize_aws_json_1_1(
                 data["Quality"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetectLabelsImageProperties:
         import capo_rekognition.types.dominant_colors
 
         out["dominant_colors"] = (
-            capo_rekognition.types.dominant_colors.deserialize_aws_json_1_1(
+            capo_rekognition.types.dominant_colors._deserialize_aws_json_1_1(
                 data["DominantColors"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetectLabelsImageProperties:
         import capo_rekognition.types.detect_labels_image_foreground
 
         out["foreground"] = (
-            capo_rekognition.types.detect_labels_image_foreground.deserialize_aws_json_1_1(
+            capo_rekognition.types.detect_labels_image_foreground._deserialize_aws_json_1_1(
                 data["Foreground"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetectLabelsImageProperties:
         import capo_rekognition.types.detect_labels_image_background
 
         out["background"] = (
-            capo_rekognition.types.detect_labels_image_background.deserialize_aws_json_1_1(
+            capo_rekognition.types.detect_labels_image_background._deserialize_aws_json_1_1(
                 data["Background"]
             )
         )

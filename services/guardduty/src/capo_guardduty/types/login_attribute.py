@@ -21,7 +21,7 @@ class LoginAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoginAttribute:
+def _deserialize_json(data: dict) -> LoginAttribute:
     out: LoginAttribute = {}  # type: ignore[typeddict-item]
     if data.get("user") is not None:
         out["user"] = data["user"]

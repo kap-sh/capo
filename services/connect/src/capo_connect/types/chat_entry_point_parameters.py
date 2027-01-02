@@ -14,14 +14,14 @@ class ChatEntryPointParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatEntryPointParameters) -> dict:
+def _serialize_json(value: ChatEntryPointParameters) -> dict:
     out: dict = {}
     if "flow_id" in value:
         out["FlowId"] = value["flow_id"]
     return out
 
 
-def deserialize_json(data: dict) -> ChatEntryPointParameters:
+def _deserialize_json(data: dict) -> ChatEntryPointParameters:
     out: ChatEntryPointParameters = {}  # type: ignore[typeddict-item]
     if data.get("FlowId") is not None:
         out["flow_id"] = data["FlowId"]

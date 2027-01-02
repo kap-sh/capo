@@ -38,7 +38,7 @@ class ExtensionDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExtensionDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ExtensionDetails:
     out: ExtensionDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExtensionDetails:
     if data.get("Status") is not None:
         import capo_sagemaker.types.extension_status
 
-        out["status"] = capo_sagemaker.types.extension_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.extension_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("ConfigurationValues") is not None:
@@ -59,14 +59,14 @@ def deserialize_aws_json_1_1(data: dict) -> ExtensionDetails:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

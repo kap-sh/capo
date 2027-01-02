@@ -6,5 +6,5 @@ FunctionVersionLatestPublished: TypeAlias = Literal["LATEST_PUBLISHED",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionVersionLatestPublished) -> str:
+def _serialize_json(value: FunctionVersionLatestPublished) -> str:
     return value

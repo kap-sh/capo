@@ -17,7 +17,7 @@ class CustomPluginDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomPluginDescription:
+def _deserialize_json(data: dict) -> CustomPluginDescription:
     out: CustomPluginDescription = {}  # type: ignore[typeddict-item]
     if data.get("customPluginArn") is not None:
         out["custom_plugin_arn"] = data["customPluginArn"]

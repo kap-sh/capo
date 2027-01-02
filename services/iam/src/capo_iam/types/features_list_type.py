@@ -11,19 +11,19 @@ FeaturesListType: TypeAlias = list["capo_iam.types.feature_type.FeatureType"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> FeaturesListType:
+def _deserialize_query(el: Element) -> FeaturesListType:
     import capo_iam.types.feature_type
 
     out: FeaturesListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.feature_type.deserialize_query(child))
+        out.append(capo_iam.types.feature_type._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> FeaturesListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> FeaturesListType:
     import capo_iam.types.feature_type
 
     out: FeaturesListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.feature_type.deserialize_query(child))
+        out.append(capo_iam.types.feature_type._deserialize_query(child))
     return out

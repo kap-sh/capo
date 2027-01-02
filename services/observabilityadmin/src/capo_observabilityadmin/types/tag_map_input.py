@@ -13,7 +13,7 @@ TagMapInput: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TagMapInput) -> dict:
+def _serialize_json(input_to_serialize: TagMapInput) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

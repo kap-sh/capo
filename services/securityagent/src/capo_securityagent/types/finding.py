@@ -88,7 +88,7 @@ class Finding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Finding:
+def _deserialize_json(data: dict) -> Finding:
     out: Finding = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:
         out["finding_id"] = data["findingId"]
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("status") is not None:
         import capo_securityagent.types.finding_status
 
-        out["status"] = capo_securityagent.types.finding_status.deserialize_json(
+        out["status"] = capo_securityagent.types.finding_status._deserialize_json(
             data["status"]
         )
     if data.get("riskType") is not None:
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("riskLevel") is not None:
         import capo_securityagent.types.risk_level
 
-        out["risk_level"] = capo_securityagent.types.risk_level.deserialize_json(
+        out["risk_level"] = capo_securityagent.types.risk_level._deserialize_json(
             data["riskLevel"]
         )
     if data.get("riskScore") is not None:
@@ -133,14 +133,14 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("confidence") is not None:
         import capo_securityagent.types.confidence_level
 
-        out["confidence"] = capo_securityagent.types.confidence_level.deserialize_json(
+        out["confidence"] = capo_securityagent.types.confidence_level._deserialize_json(
             data["confidence"]
         )
     if data.get("validationStatus") is not None:
         import capo_securityagent.types.validation_status
 
         out["validation_status"] = (
-            capo_securityagent.types.validation_status.deserialize_json(
+            capo_securityagent.types.validation_status._deserialize_json(
                 data["validationStatus"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_securityagent.types.code_remediation_task
 
         out["code_remediation_task"] = (
-            capo_securityagent.types.code_remediation_task.deserialize_json(
+            capo_securityagent.types.code_remediation_task._deserialize_json(
                 data["codeRemediationTask"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_securityagent.types.code_location_list
 
         out["code_locations"] = (
-            capo_securityagent.types.code_location_list.deserialize_json(
+            capo_securityagent.types.code_location_list._deserialize_json(
                 data["codeLocations"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_securityagent.types.verification_script
 
         out["verification_script"] = (
-            capo_securityagent.types.verification_script.deserialize_json(
+            capo_securityagent.types.verification_script._deserialize_json(
                 data["verificationScript"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_securityagent.types.string_list
 
         out["revalidation_job_ids"] = (
-            capo_securityagent.types.string_list.deserialize_json(
+            capo_securityagent.types.string_list._deserialize_json(
                 data["revalidationJobIds"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("linkedIssue") is not None:
         import capo_securityagent.types.linked_issue
 
-        out["linked_issue"] = capo_securityagent.types.linked_issue.deserialize_json(
+        out["linked_issue"] = capo_securityagent.types.linked_issue._deserialize_json(
             data["linkedIssue"]
         )
     if data.get("createdAt") is not None:

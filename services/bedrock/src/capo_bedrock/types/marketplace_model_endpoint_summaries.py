@@ -11,7 +11,7 @@ MarketplaceModelEndpointSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MarketplaceModelEndpointSummaries:
+def _deserialize_json(data: list) -> MarketplaceModelEndpointSummaries:
     import capo_bedrock.types.marketplace_model_endpoint_summary
 
     out: MarketplaceModelEndpointSummaries = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> MarketplaceModelEndpointSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.marketplace_model_endpoint_summary.deserialize_json(item)
+            capo_bedrock.types.marketplace_model_endpoint_summary._deserialize_json(
+                item
+            )
         )
     return out

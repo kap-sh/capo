@@ -25,18 +25,18 @@ class CastColumnTypeOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CastColumnTypeOperation) -> dict:
+def _serialize_json(value: CastColumnTypeOperation) -> dict:
     out: dict = {}
     out["ColumnName"] = value["column_name"]
     import capo_quicksight.types.column_data_type
 
-    out["NewColumnType"] = capo_quicksight.types.column_data_type.serialize_json(
+    out["NewColumnType"] = capo_quicksight.types.column_data_type._serialize_json(
         value["new_column_type"]
     )
     if "sub_type" in value:
         import capo_quicksight.types.column_data_sub_type
 
-        out["SubType"] = capo_quicksight.types.column_data_sub_type.serialize_json(
+        out["SubType"] = capo_quicksight.types.column_data_sub_type._serialize_json(
             value["sub_type"]
         )
     if "format" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: CastColumnTypeOperation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CastColumnTypeOperation:
+def _deserialize_json(data: dict) -> CastColumnTypeOperation:
     out: CastColumnTypeOperation = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> CastColumnTypeOperation:
         import capo_quicksight.types.column_data_type
 
         out["new_column_type"] = (
-            capo_quicksight.types.column_data_type.deserialize_json(
+            capo_quicksight.types.column_data_type._deserialize_json(
                 data["NewColumnType"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> CastColumnTypeOperation:
     if data.get("SubType") is not None:
         import capo_quicksight.types.column_data_sub_type
 
-        out["sub_type"] = capo_quicksight.types.column_data_sub_type.deserialize_json(
+        out["sub_type"] = capo_quicksight.types.column_data_sub_type._deserialize_json(
             data["SubType"]
         )
     if data.get("Format") is not None:

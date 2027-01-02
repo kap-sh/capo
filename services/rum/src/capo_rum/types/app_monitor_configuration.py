@@ -35,26 +35,26 @@ class AppMonitorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppMonitorConfiguration) -> dict:
+def _serialize_json(value: AppMonitorConfiguration) -> dict:
     out: dict = {}
     if "identity_pool_id" in value:
         out["IdentityPoolId"] = value["identity_pool_id"]
     if "excluded_pages" in value:
         import capo_rum.types.pages
 
-        out["ExcludedPages"] = capo_rum.types.pages.serialize_json(
+        out["ExcludedPages"] = capo_rum.types.pages._serialize_json(
             value["excluded_pages"]
         )
     if "included_pages" in value:
         import capo_rum.types.pages
 
-        out["IncludedPages"] = capo_rum.types.pages.serialize_json(
+        out["IncludedPages"] = capo_rum.types.pages._serialize_json(
             value["included_pages"]
         )
     if "favorite_pages" in value:
         import capo_rum.types.favorite_pages
 
-        out["FavoritePages"] = capo_rum.types.favorite_pages.serialize_json(
+        out["FavoritePages"] = capo_rum.types.favorite_pages._serialize_json(
             value["favorite_pages"]
         )
     out["SessionSampleRate"] = (
@@ -73,7 +73,7 @@ def serialize_json(value: AppMonitorConfiguration) -> dict:
     if "telemetries" in value:
         import capo_rum.types.telemetries
 
-        out["Telemetries"] = capo_rum.types.telemetries.serialize_json(
+        out["Telemetries"] = capo_rum.types.telemetries._serialize_json(
             value["telemetries"]
         )
     if "enable_x_ray" in value:
@@ -81,26 +81,26 @@ def serialize_json(value: AppMonitorConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AppMonitorConfiguration:
+def _deserialize_json(data: dict) -> AppMonitorConfiguration:
     out: AppMonitorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IdentityPoolId") is not None:
         out["identity_pool_id"] = data["IdentityPoolId"]
     if data.get("ExcludedPages") is not None:
         import capo_rum.types.pages
 
-        out["excluded_pages"] = capo_rum.types.pages.deserialize_json(
+        out["excluded_pages"] = capo_rum.types.pages._deserialize_json(
             data["ExcludedPages"]
         )
     if data.get("IncludedPages") is not None:
         import capo_rum.types.pages
 
-        out["included_pages"] = capo_rum.types.pages.deserialize_json(
+        out["included_pages"] = capo_rum.types.pages._deserialize_json(
             data["IncludedPages"]
         )
     if data.get("FavoritePages") is not None:
         import capo_rum.types.favorite_pages
 
-        out["favorite_pages"] = capo_rum.types.favorite_pages.deserialize_json(
+        out["favorite_pages"] = capo_rum.types.favorite_pages._deserialize_json(
             data["FavoritePages"]
         )
     if data.get("SessionSampleRate") is not None:
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> AppMonitorConfiguration:
     if data.get("Telemetries") is not None:
         import capo_rum.types.telemetries
 
-        out["telemetries"] = capo_rum.types.telemetries.deserialize_json(
+        out["telemetries"] = capo_rum.types.telemetries._deserialize_json(
             data["Telemetries"]
         )
     if data.get("EnableXRay") is not None:

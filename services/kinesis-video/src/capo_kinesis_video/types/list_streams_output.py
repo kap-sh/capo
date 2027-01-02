@@ -19,13 +19,13 @@ class ListStreamsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListStreamsOutput:
+def _deserialize_json(data: dict) -> ListStreamsOutput:
     out: ListStreamsOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamInfoList") is not None:
         import capo_kinesis_video.types.stream_info_list
 
         out["stream_info_list"] = (
-            capo_kinesis_video.types.stream_info_list.deserialize_json(
+            capo_kinesis_video.types.stream_info_list._deserialize_json(
                 data["StreamInfoList"]
             )
         )

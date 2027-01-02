@@ -17,14 +17,14 @@ class PerVariantOnlineEvaluationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerVariantOnlineEvaluationConfig) -> dict:
+def _serialize_json(value: PerVariantOnlineEvaluationConfig) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["onlineEvaluationConfigArn"] = value["online_evaluation_config_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> PerVariantOnlineEvaluationConfig:
+def _deserialize_json(data: dict) -> PerVariantOnlineEvaluationConfig:
     out: PerVariantOnlineEvaluationConfig = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

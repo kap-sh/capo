@@ -9,12 +9,12 @@ RuleResultList: TypeAlias = list["capo_ssm_sap.types.rule_result.RuleResult"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RuleResultList:
+def _deserialize_json(data: list) -> RuleResultList:
     import capo_ssm_sap.types.rule_result
 
     out: RuleResultList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_sap.types.rule_result.deserialize_json(item))
+        out.append(capo_ssm_sap.types.rule_result._deserialize_json(item))
     return out

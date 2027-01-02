@@ -11,7 +11,7 @@ AdminAccountSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AdminAccountSummaryList:
+def _deserialize_json(data: list) -> AdminAccountSummaryList:
     import capo_network_security_manager.types.admin_account_summary
 
     out: AdminAccountSummaryList = []
@@ -19,17 +19,19 @@ def deserialize_json(data: list) -> AdminAccountSummaryList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.admin_account_summary.deserialize_json(
+            capo_network_security_manager.types.admin_account_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AdminAccountSummaryList) -> list[Any]:
+def _redact_sensitive(value: AdminAccountSummaryList) -> list[Any]:
     import capo_network_security_manager.types.admin_account_summary
 
     return [
-        capo_network_security_manager.types.admin_account_summary.redact_sensitive(item)
+        capo_network_security_manager.types.admin_account_summary._redact_sensitive(
+            item
+        )
         for item in value
     ]

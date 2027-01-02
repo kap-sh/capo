@@ -21,12 +21,12 @@ class ImportAssetsFromS3RequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportAssetsFromS3RequestDetails) -> dict:
+def _serialize_json(value: ImportAssetsFromS3RequestDetails) -> dict:
     out: dict = {}
     import capo_dataexchange.types.list_of_asset_source_entry
 
     out["AssetSources"] = (
-        capo_dataexchange.types.list_of_asset_source_entry.serialize_json(
+        capo_dataexchange.types.list_of_asset_source_entry._serialize_json(
             value["asset_sources"]
         )
     )

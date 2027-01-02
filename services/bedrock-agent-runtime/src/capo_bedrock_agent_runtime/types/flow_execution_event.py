@@ -82,12 +82,12 @@ FlowExecutionEvent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowExecutionEvent:
+def _deserialize_json(data: dict) -> FlowExecutionEvent:
     if data.get("flowInputEvent") is not None:
         import capo_bedrock_agent_runtime.types.flow_execution_input_event
 
         return {
-            "flowInputEvent": capo_bedrock_agent_runtime.types.flow_execution_input_event.deserialize_json(
+            "flowInputEvent": capo_bedrock_agent_runtime.types.flow_execution_input_event._deserialize_json(
                 data["flowInputEvent"]
             )
         }
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> FlowExecutionEvent:
         import capo_bedrock_agent_runtime.types.flow_execution_output_event
 
         return {
-            "flowOutputEvent": capo_bedrock_agent_runtime.types.flow_execution_output_event.deserialize_json(
+            "flowOutputEvent": capo_bedrock_agent_runtime.types.flow_execution_output_event._deserialize_json(
                 data["flowOutputEvent"]
             )
         }
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> FlowExecutionEvent:
         import capo_bedrock_agent_runtime.types.node_input_event
 
         return {
-            "nodeInputEvent": capo_bedrock_agent_runtime.types.node_input_event.deserialize_json(
+            "nodeInputEvent": capo_bedrock_agent_runtime.types.node_input_event._deserialize_json(
                 data["nodeInputEvent"]
             )
         }
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> FlowExecutionEvent:
         import capo_bedrock_agent_runtime.types.node_output_event
 
         return {
-            "nodeOutputEvent": capo_bedrock_agent_runtime.types.node_output_event.deserialize_json(
+            "nodeOutputEvent": capo_bedrock_agent_runtime.types.node_output_event._deserialize_json(
                 data["nodeOutputEvent"]
             )
         }
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> FlowExecutionEvent:
         import capo_bedrock_agent_runtime.types.condition_result_event
 
         return {
-            "conditionResultEvent": capo_bedrock_agent_runtime.types.condition_result_event.deserialize_json(
+            "conditionResultEvent": capo_bedrock_agent_runtime.types.condition_result_event._deserialize_json(
                 data["conditionResultEvent"]
             )
         }
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> FlowExecutionEvent:
         import capo_bedrock_agent_runtime.types.node_failure_event
 
         return {
-            "nodeFailureEvent": capo_bedrock_agent_runtime.types.node_failure_event.deserialize_json(
+            "nodeFailureEvent": capo_bedrock_agent_runtime.types.node_failure_event._deserialize_json(
                 data["nodeFailureEvent"]
             )
         }
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> FlowExecutionEvent:
         import capo_bedrock_agent_runtime.types.flow_failure_event
 
         return {
-            "flowFailureEvent": capo_bedrock_agent_runtime.types.flow_failure_event.deserialize_json(
+            "flowFailureEvent": capo_bedrock_agent_runtime.types.flow_failure_event._deserialize_json(
                 data["flowFailureEvent"]
             )
         }
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> FlowExecutionEvent:
         import capo_bedrock_agent_runtime.types.node_action_event
 
         return {
-            "nodeActionEvent": capo_bedrock_agent_runtime.types.node_action_event.deserialize_json(
+            "nodeActionEvent": capo_bedrock_agent_runtime.types.node_action_event._deserialize_json(
                 data["nodeActionEvent"]
             )
         }
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> FlowExecutionEvent:
         import capo_bedrock_agent_runtime.types.node_dependency_event
 
         return {
-            "nodeDependencyEvent": capo_bedrock_agent_runtime.types.node_dependency_event.deserialize_json(
+            "nodeDependencyEvent": capo_bedrock_agent_runtime.types.node_dependency_event._deserialize_json(
                 data["nodeDependencyEvent"]
             )
         }
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> FlowExecutionEvent:
         raise DeserializationError("FlowExecutionEvent: no recognized variant key")
 
 
-def redact_sensitive(value: FlowExecutionEvent) -> dict[str, Any]:
+def _redact_sensitive(value: FlowExecutionEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "flowInputEvent" in value:
         out["flowInputEvent"] = "*** Sensitive Data Redacted ***"

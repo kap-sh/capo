@@ -10,5 +10,5 @@ SuccessCode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> SuccessCode:
+def _deserialize_cbor(data: str) -> SuccessCode:
     return cast(SuccessCode, data)

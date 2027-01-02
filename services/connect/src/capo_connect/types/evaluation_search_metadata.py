@@ -70,7 +70,7 @@ class EvaluationSearchMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationSearchMetadata:
+def _deserialize_json(data: dict) -> EvaluationSearchMetadata:
     out: EvaluationSearchMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:
         out["contact_id"] = data["ContactId"]
@@ -104,14 +104,14 @@ def deserialize_json(data: dict) -> EvaluationSearchMetadata:
         import capo_connect.types.auto_evaluation_status
 
         out["auto_evaluation_status"] = (
-            capo_connect.types.auto_evaluation_status.deserialize_json(
+            capo_connect.types.auto_evaluation_status._deserialize_json(
                 data["AutoEvaluationStatus"]
             )
         )
     if data.get("AcknowledgedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["acknowledged_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["acknowledged_time"] = capo_connect.types.timestamp._deserialize_json(
             data["AcknowledgedTime"]
         )
     if data.get("AcknowledgedBy") is not None:
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> EvaluationSearchMetadata:
         import capo_connect.types.contact_participant_role
 
         out["contact_participant_role"] = (
-            capo_connect.types.contact_participant_role.deserialize_json(
+            capo_connect.types.contact_participant_role._deserialize_json(
                 data["ContactParticipantRole"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> EvaluationSearchMetadata:
         import capo_connect.types.performance_category_name
 
         out["performance_category"] = (
-            capo_connect.types.performance_category_name.deserialize_json(
+            capo_connect.types.performance_category_name._deserialize_json(
                 data["PerformanceCategory"]
             )
         )

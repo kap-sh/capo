@@ -9,5 +9,5 @@ AllowedValues: TypeAlias = list["capo_launch_wizard.types.value_string.ValueStri
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AllowedValues:
+def _deserialize_json(data: list) -> AllowedValues:
     return [item for item in data if item is not None]

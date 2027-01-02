@@ -22,17 +22,17 @@ class CreateJobForDevicesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobForDevicesRequest) -> dict:
+def _serialize_json(value: CreateJobForDevicesRequest) -> dict:
     out: dict = {}
     import capo_panorama.types.device_id_list
 
-    out["DeviceIds"] = capo_panorama.types.device_id_list.serialize_json(
+    out["DeviceIds"] = capo_panorama.types.device_id_list._serialize_json(
         value["device_ids"]
     )
     if "device_job_config" in value:
         import capo_panorama.types.device_job_config
 
-        out["DeviceJobConfig"] = capo_panorama.types.device_job_config.serialize_json(
+        out["DeviceJobConfig"] = capo_panorama.types.device_job_config._serialize_json(
             value["device_job_config"]
         )
     out["JobType"] = value["job_type"]

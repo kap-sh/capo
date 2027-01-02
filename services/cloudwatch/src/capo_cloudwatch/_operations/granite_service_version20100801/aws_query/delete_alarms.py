@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceConflict":
-            raise capo_cloudwatch.errors.resource_conflict.ResourceConflict.from_query(
+            raise capo_cloudwatch.errors.resource_conflict.ResourceConflict._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFound":
-            raise capo_cloudwatch.errors.resource_not_found.ResourceNotFound.from_query(
+            raise capo_cloudwatch.errors.resource_not_found.ResourceNotFound._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -92,7 +92,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteAlarms"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.delete_alarms_input.serialize_query(input_, pairs, "")
+    capo_cloudwatch.types.delete_alarms_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

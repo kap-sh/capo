@@ -14,13 +14,13 @@ class ListResourcesForWebACLResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResourcesForWebACLResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListResourcesForWebACLResponse:
     out: ListResourcesForWebACLResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArns") is not None:
         import capo_waf_regional.types.resource_arns
 
         out["resource_arns"] = (
-            capo_waf_regional.types.resource_arns.deserialize_aws_json_1_1(
+            capo_waf_regional.types.resource_arns._deserialize_aws_json_1_1(
                 data["ResourceArns"]
             )
         )

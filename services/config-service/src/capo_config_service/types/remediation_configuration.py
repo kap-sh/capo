@@ -61,13 +61,13 @@ class RemediationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemediationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: RemediationConfiguration) -> dict:
     out: dict = {}
     out["ConfigRuleName"] = value["config_rule_name"]
     import capo_config_service.types.remediation_target_type
 
     out["TargetType"] = (
-        capo_config_service.types.remediation_target_type.serialize_aws_json_1_1(
+        capo_config_service.types.remediation_target_type._serialize_aws_json_1_1(
             value["target_type"]
         )
     )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: RemediationConfiguration) -> dict:
         import capo_config_service.types.remediation_parameters
 
         out["Parameters"] = (
-            capo_config_service.types.remediation_parameters.serialize_aws_json_1_1(
+            capo_config_service.types.remediation_parameters._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: RemediationConfiguration) -> dict:
         import capo_config_service.types.execution_controls
 
         out["ExecutionControls"] = (
-            capo_config_service.types.execution_controls.serialize_aws_json_1_1(
+            capo_config_service.types.execution_controls._serialize_aws_json_1_1(
                 value["execution_controls"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_1(value: RemediationConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RemediationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> RemediationConfiguration:
     out: RemediationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRuleName") is not None:
         out["config_rule_name"] = data["ConfigRuleName"]
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationConfiguration:
         import capo_config_service.types.remediation_target_type
 
         out["target_type"] = (
-            capo_config_service.types.remediation_target_type.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_target_type._deserialize_aws_json_1_1(
                 data["TargetType"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationConfiguration:
         import capo_config_service.types.remediation_parameters
 
         out["parameters"] = (
-            capo_config_service.types.remediation_parameters.deserialize_aws_json_1_1(
+            capo_config_service.types.remediation_parameters._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationConfiguration:
         import capo_config_service.types.execution_controls
 
         out["execution_controls"] = (
-            capo_config_service.types.execution_controls.deserialize_aws_json_1_1(
+            capo_config_service.types.execution_controls._deserialize_aws_json_1_1(
                 data["ExecutionControls"]
             )
         )

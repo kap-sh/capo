@@ -9,14 +9,14 @@ class AutoStartConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoStartConfig) -> dict:
+def _serialize_json(value: AutoStartConfig) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> AutoStartConfig:
+def _deserialize_json(data: dict) -> AutoStartConfig:
     out: AutoStartConfig = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

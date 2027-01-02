@@ -24,13 +24,13 @@ class ResourceTargetDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceTargetDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceTargetDefinition:
     out: ResourceTargetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Attribute") is not None:
         import capo_service_catalog.types.resource_attribute
 
         out["attribute"] = (
-            capo_service_catalog.types.resource_attribute.deserialize_aws_json_1_1(
+            capo_service_catalog.types.resource_attribute._deserialize_aws_json_1_1(
                 data["Attribute"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceTargetDefinition:
         import capo_service_catalog.types.requires_recreation
 
         out["requires_recreation"] = (
-            capo_service_catalog.types.requires_recreation.deserialize_aws_json_1_1(
+            capo_service_catalog.types.requires_recreation._deserialize_aws_json_1_1(
                 data["RequiresRecreation"]
             )
         )
@@ -48,13 +48,13 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceTargetDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceTargetDefinition:
+def _deserialize_cbor(data: dict) -> ResourceTargetDefinition:
     out: ResourceTargetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Attribute") is not None:
         import capo_service_catalog.types.resource_attribute
 
         out["attribute"] = (
-            capo_service_catalog.types.resource_attribute.deserialize_cbor(
+            capo_service_catalog.types.resource_attribute._deserialize_cbor(
                 data["Attribute"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> ResourceTargetDefinition:
         import capo_service_catalog.types.requires_recreation
 
         out["requires_recreation"] = (
-            capo_service_catalog.types.requires_recreation.deserialize_cbor(
+            capo_service_catalog.types.requires_recreation._deserialize_cbor(
                 data["RequiresRecreation"]
             )
         )

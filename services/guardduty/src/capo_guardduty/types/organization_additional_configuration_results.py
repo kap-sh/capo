@@ -11,7 +11,7 @@ OrganizationAdditionalConfigurationResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OrganizationAdditionalConfigurationResults:
+def _deserialize_json(data: list) -> OrganizationAdditionalConfigurationResults:
     import capo_guardduty.types.organization_additional_configuration_result
 
     out: OrganizationAdditionalConfigurationResults = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> OrganizationAdditionalConfigurationResults:
         if item is None:
             continue
         out.append(
-            capo_guardduty.types.organization_additional_configuration_result.deserialize_json(
+            capo_guardduty.types.organization_additional_configuration_result._deserialize_json(
                 item
             )
         )

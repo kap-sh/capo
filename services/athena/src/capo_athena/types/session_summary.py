@@ -26,7 +26,7 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionSummary:
+def _deserialize_json(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> SessionSummary:
     if data.get("EngineVersion") is not None:
         import capo_athena.types.engine_version
 
-        out["engine_version"] = capo_athena.types.engine_version.deserialize_json(
+        out["engine_version"] = capo_athena.types.engine_version._deserialize_json(
             data["EngineVersion"]
         )
     if data.get("NotebookVersion") is not None:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> SessionSummary:
     if data.get("Status") is not None:
         import capo_athena.types.session_status
 
-        out["status"] = capo_athena.types.session_status.deserialize_json(
+        out["status"] = capo_athena.types.session_status._deserialize_json(
             data["Status"]
         )
     return out

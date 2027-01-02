@@ -90,7 +90,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.DeleteResourcesByExternalId"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.delete_resources_by_external_id_input.serialize_aws_json_1_1(
+        capo_codedeploy.types.delete_resources_by_external_id_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

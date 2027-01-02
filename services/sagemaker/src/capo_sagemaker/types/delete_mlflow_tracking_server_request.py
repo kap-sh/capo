@@ -16,7 +16,7 @@ class DeleteMlflowTrackingServerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteMlflowTrackingServerRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteMlflowTrackingServerRequest) -> dict:
     out: dict = {}
     if "tracking_server_name" in value:
         out["TrackingServerName"] = value["tracking_server_name"]

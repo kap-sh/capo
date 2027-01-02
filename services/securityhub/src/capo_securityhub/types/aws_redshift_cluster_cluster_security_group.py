@@ -18,7 +18,7 @@ class AwsRedshiftClusterClusterSecurityGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterClusterSecurityGroup) -> dict:
+def _serialize_json(value: AwsRedshiftClusterClusterSecurityGroup) -> dict:
     out: dict = {}
     if "cluster_security_group_name" in value:
         out["ClusterSecurityGroupName"] = value["cluster_security_group_name"]
@@ -27,7 +27,7 @@ def serialize_json(value: AwsRedshiftClusterClusterSecurityGroup) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterClusterSecurityGroup:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterClusterSecurityGroup:
     out: AwsRedshiftClusterClusterSecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("ClusterSecurityGroupName") is not None:
         out["cluster_security_group_name"] = data["ClusterSecurityGroupName"]

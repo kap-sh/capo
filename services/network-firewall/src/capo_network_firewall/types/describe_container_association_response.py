@@ -53,7 +53,7 @@ class DescribeContainerAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeContainerAssociationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeContainerAssociationResponse:
     out: DescribeContainerAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContainerAssociationName") is not None:
         out["container_association_name"] = data["ContainerAssociationName"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeContainerAssociationResponse
         import capo_network_firewall.types.container_monitoring_type
 
         out["type"] = (
-            capo_network_firewall.types.container_monitoring_type.deserialize_aws_json_1_0(
+            capo_network_firewall.types.container_monitoring_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeContainerAssociationResponse
         import capo_network_firewall.types.container_monitoring_configurations
 
         out["container_monitoring_configurations"] = (
-            capo_network_firewall.types.container_monitoring_configurations.deserialize_aws_json_1_0(
+            capo_network_firewall.types.container_monitoring_configurations._deserialize_aws_json_1_0(
                 data["ContainerMonitoringConfigurations"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeContainerAssociationResponse
         import capo_network_firewall.types.container_association_status
 
         out["status"] = (
-            capo_network_firewall.types.container_association_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.container_association_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -91,14 +91,14 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeContainerAssociationResponse
         import capo_network_firewall.types.container_association_last_updated_time
 
         out["last_updated_time"] = (
-            capo_network_firewall.types.container_association_last_updated_time.deserialize_aws_json_1_0(
+            capo_network_firewall.types.container_association_last_updated_time._deserialize_aws_json_1_0(
                 data["LastUpdatedTime"]
             )
         )
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_aws_json_1_0(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_aws_json_1_0(
             data["Tags"]
         )
     if data.get("UpdateToken") is not None:
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeContainerAssociationResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeContainerAssociationResponse:
+def _deserialize_cbor(data: dict) -> DescribeContainerAssociationResponse:
     out: DescribeContainerAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContainerAssociationName") is not None:
         out["container_association_name"] = data["ContainerAssociationName"]
@@ -119,7 +119,7 @@ def deserialize_cbor(data: dict) -> DescribeContainerAssociationResponse:
         import capo_network_firewall.types.container_monitoring_type
 
         out["type"] = (
-            capo_network_firewall.types.container_monitoring_type.deserialize_cbor(
+            capo_network_firewall.types.container_monitoring_type._deserialize_cbor(
                 data["Type"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_cbor(data: dict) -> DescribeContainerAssociationResponse:
         import capo_network_firewall.types.container_monitoring_configurations
 
         out["container_monitoring_configurations"] = (
-            capo_network_firewall.types.container_monitoring_configurations.deserialize_cbor(
+            capo_network_firewall.types.container_monitoring_configurations._deserialize_cbor(
                 data["ContainerMonitoringConfigurations"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_cbor(data: dict) -> DescribeContainerAssociationResponse:
         import capo_network_firewall.types.container_association_status
 
         out["status"] = (
-            capo_network_firewall.types.container_association_status.deserialize_cbor(
+            capo_network_firewall.types.container_association_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -145,14 +145,14 @@ def deserialize_cbor(data: dict) -> DescribeContainerAssociationResponse:
         import capo_network_firewall.types.container_association_last_updated_time
 
         out["last_updated_time"] = (
-            capo_network_firewall.types.container_association_last_updated_time.deserialize_cbor(
+            capo_network_firewall.types.container_association_last_updated_time._deserialize_cbor(
                 data["LastUpdatedTime"]
             )
         )
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_cbor(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_cbor(
             data["Tags"]
         )
     if data.get("UpdateToken") is not None:

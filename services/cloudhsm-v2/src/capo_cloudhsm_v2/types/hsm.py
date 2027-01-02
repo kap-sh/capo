@@ -41,7 +41,7 @@ class Hsm(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Hsm:
+def _deserialize_aws_json_1_1(data: dict) -> Hsm:
     out: Hsm = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZone") is not None:
         out["availability_zone"] = data["AvailabilityZone"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> Hsm:
     if data.get("State") is not None:
         import capo_cloudhsm_v2.types.hsm_state
 
-        out["state"] = capo_cloudhsm_v2.types.hsm_state.deserialize_aws_json_1_1(
+        out["state"] = capo_cloudhsm_v2.types.hsm_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StateMessage") is not None:
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> Hsm:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Hsm:
+def _deserialize_cbor(data: dict) -> Hsm:
     out: Hsm = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZone") is not None:
         out["availability_zone"] = data["AvailabilityZone"]
@@ -96,7 +96,7 @@ def deserialize_cbor(data: dict) -> Hsm:
     if data.get("State") is not None:
         import capo_cloudhsm_v2.types.hsm_state
 
-        out["state"] = capo_cloudhsm_v2.types.hsm_state.deserialize_cbor(data["State"])
+        out["state"] = capo_cloudhsm_v2.types.hsm_state._deserialize_cbor(data["State"])
     if data.get("StateMessage") is not None:
         out["state_message"] = data["StateMessage"]
     return out

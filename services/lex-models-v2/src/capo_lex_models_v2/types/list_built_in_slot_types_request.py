@@ -27,13 +27,13 @@ class ListBuiltInSlotTypesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBuiltInSlotTypesRequest) -> dict:
+def _serialize_json(value: ListBuiltInSlotTypesRequest) -> dict:
     out: dict = {}
     if "sort_by" in value:
         import capo_lex_models_v2.types.built_in_slot_type_sort_by
 
         out["sortBy"] = (
-            capo_lex_models_v2.types.built_in_slot_type_sort_by.serialize_json(
+            capo_lex_models_v2.types.built_in_slot_type_sort_by._serialize_json(
                 value["sort_by"]
             )
         )

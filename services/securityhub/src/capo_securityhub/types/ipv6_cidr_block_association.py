@@ -24,7 +24,7 @@ class Ipv6CidrBlockAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ipv6CidrBlockAssociation) -> dict:
+def _serialize_json(value: Ipv6CidrBlockAssociation) -> dict:
     out: dict = {}
     if "association_id" in value:
         out["AssociationId"] = value["association_id"]
@@ -35,7 +35,7 @@ def serialize_json(value: Ipv6CidrBlockAssociation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Ipv6CidrBlockAssociation:
+def _deserialize_json(data: dict) -> Ipv6CidrBlockAssociation:
     out: Ipv6CidrBlockAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]

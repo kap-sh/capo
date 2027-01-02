@@ -23,7 +23,7 @@ class CreateUserGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateUserGroupMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -34,12 +34,12 @@ def serialize_query(
     if "user_ids" in value:
         import capo_elasticache.types.user_id_list_input
 
-        capo_elasticache.types.user_id_list_input.serialize_query(
+        capo_elasticache.types.user_id_list_input._serialize_query(
             value["user_ids"], pairs, f"{key_prefix}UserIds"
         )
     if "tags" in value:
         import capo_elasticache.types.tag_list
 
-        capo_elasticache.types.tag_list.serialize_query(
+        capo_elasticache.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )

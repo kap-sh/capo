@@ -17,7 +17,7 @@ class AddStreamGroupLocationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddStreamGroupLocationsOutput:
+def _deserialize_json(data: dict) -> AddStreamGroupLocationsOutput:
     out: AddStreamGroupLocationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> AddStreamGroupLocationsOutput:
     if data.get("Locations") is not None:
         import capo_gameliftstreams.types.location_states
 
-        out["locations"] = capo_gameliftstreams.types.location_states.deserialize_json(
+        out["locations"] = capo_gameliftstreams.types.location_states._deserialize_json(
             data["Locations"]
         )
     else:

@@ -80,7 +80,7 @@ class GetCaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCaseResponse:
+def _deserialize_json(data: dict) -> GetCaseResponse:
     out: GetCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -91,14 +91,14 @@ def deserialize_json(data: dict) -> GetCaseResponse:
     if data.get("caseStatus") is not None:
         import capo_security_ir.types.case_status
 
-        out["case_status"] = capo_security_ir.types.case_status.deserialize_json(
+        out["case_status"] = capo_security_ir.types.case_status._deserialize_json(
             data["caseStatus"]
         )
     if data.get("engagementType") is not None:
         import capo_security_ir.types.engagement_type
 
         out["engagement_type"] = (
-            capo_security_ir.types.engagement_type.deserialize_json(
+            capo_security_ir.types.engagement_type._deserialize_json(
                 data["engagementType"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> GetCaseResponse:
         import capo_security_ir.types._prelude.timestamp
 
         out["reported_incident_start_date"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["reportedIncidentStartDate"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> GetCaseResponse:
         import capo_security_ir.types._prelude.timestamp
 
         out["actual_incident_start_date"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["actualIncidentStartDate"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> GetCaseResponse:
         import capo_security_ir.types.impacted_aws_region_list
 
         out["impacted_aws_regions"] = (
-            capo_security_ir.types.impacted_aws_region_list.deserialize_json(
+            capo_security_ir.types.impacted_aws_region_list._deserialize_json(
                 data["impactedAwsRegions"]
             )
         )
@@ -130,35 +130,35 @@ def deserialize_json(data: dict) -> GetCaseResponse:
         import capo_security_ir.types.threat_actor_ip_list
 
         out["threat_actor_ip_addresses"] = (
-            capo_security_ir.types.threat_actor_ip_list.deserialize_json(
+            capo_security_ir.types.threat_actor_ip_list._deserialize_json(
                 data["threatActorIpAddresses"]
             )
         )
     if data.get("pendingAction") is not None:
         import capo_security_ir.types.pending_action
 
-        out["pending_action"] = capo_security_ir.types.pending_action.deserialize_json(
+        out["pending_action"] = capo_security_ir.types.pending_action._deserialize_json(
             data["pendingAction"]
         )
     if data.get("impactedAccounts") is not None:
         import capo_security_ir.types.impacted_accounts
 
         out["impacted_accounts"] = (
-            capo_security_ir.types.impacted_accounts.deserialize_json(
+            capo_security_ir.types.impacted_accounts._deserialize_json(
                 data["impactedAccounts"]
             )
         )
     if data.get("watchers") is not None:
         import capo_security_ir.types.watchers
 
-        out["watchers"] = capo_security_ir.types.watchers.deserialize_json(
+        out["watchers"] = capo_security_ir.types.watchers._deserialize_json(
             data["watchers"]
         )
     if data.get("createdDate") is not None:
         import capo_security_ir.types._prelude.timestamp
 
         out["created_date"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -166,27 +166,27 @@ def deserialize_json(data: dict) -> GetCaseResponse:
         import capo_security_ir.types._prelude.timestamp
 
         out["last_updated_date"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedDate"]
             )
         )
     if data.get("closureCode") is not None:
         import capo_security_ir.types.closure_code
 
-        out["closure_code"] = capo_security_ir.types.closure_code.deserialize_json(
+        out["closure_code"] = capo_security_ir.types.closure_code._deserialize_json(
             data["closureCode"]
         )
     if data.get("resolverType") is not None:
         import capo_security_ir.types.resolver_type
 
-        out["resolver_type"] = capo_security_ir.types.resolver_type.deserialize_json(
+        out["resolver_type"] = capo_security_ir.types.resolver_type._deserialize_json(
             data["resolverType"]
         )
     if data.get("impactedServices") is not None:
         import capo_security_ir.types.impacted_services_list
 
         out["impacted_services"] = (
-            capo_security_ir.types.impacted_services_list.deserialize_json(
+            capo_security_ir.types.impacted_services_list._deserialize_json(
                 data["impactedServices"]
             )
         )
@@ -194,26 +194,28 @@ def deserialize_json(data: dict) -> GetCaseResponse:
         import capo_security_ir.types.case_attachments_list
 
         out["case_attachments"] = (
-            capo_security_ir.types.case_attachments_list.deserialize_json(
+            capo_security_ir.types.case_attachments_list._deserialize_json(
                 data["caseAttachments"]
             )
         )
     if data.get("closedDate") is not None:
         import capo_security_ir.types._prelude.timestamp
 
-        out["closed_date"] = capo_security_ir.types._prelude.timestamp.deserialize_json(
-            data["closedDate"]
+        out["closed_date"] = (
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
+                data["closedDate"]
+            )
         )
     if data.get("caseMetadata") is not None:
         import capo_security_ir.types.case_metadata
 
-        out["case_metadata"] = capo_security_ir.types.case_metadata.deserialize_json(
+        out["case_metadata"] = capo_security_ir.types.case_metadata._deserialize_json(
             data["caseMetadata"]
         )
     return out
 
 
-def redact_sensitive(value: GetCaseResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCaseResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"
@@ -223,21 +225,21 @@ def redact_sensitive(value: GetCaseResponse) -> dict[str, Any]:
         import capo_security_ir.types.threat_actor_ip_list
 
         out["threat_actor_ip_addresses"] = (
-            capo_security_ir.types.threat_actor_ip_list.redact_sensitive(
+            capo_security_ir.types.threat_actor_ip_list._redact_sensitive(
                 value["threat_actor_ip_addresses"]
             )
         )
     if "watchers" in value:
         import capo_security_ir.types.watchers
 
-        out["watchers"] = capo_security_ir.types.watchers.redact_sensitive(
+        out["watchers"] = capo_security_ir.types.watchers._redact_sensitive(
             value["watchers"]
         )
     if "case_attachments" in value:
         import capo_security_ir.types.case_attachments_list
 
         out["case_attachments"] = (
-            capo_security_ir.types.case_attachments_list.redact_sensitive(
+            capo_security_ir.types.case_attachments_list._redact_sensitive(
                 value["case_attachments"]
             )
         )

@@ -8,6 +8,6 @@ class DisableImportFindingsForProductResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisableImportFindingsForProductResponse:
+def _deserialize_json(data: dict) -> DisableImportFindingsForProductResponse:
     out: DisableImportFindingsForProductResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -24,7 +24,7 @@ class AgentSkillsDefinitionDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentSkillsDefinitionDescriptor:
+def _deserialize_json(data: dict) -> AgentSkillsDefinitionDescriptor:
     out: AgentSkillsDefinitionDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:
         out["data"] = data["data"]
@@ -34,14 +34,14 @@ def deserialize_json(data: dict) -> AgentSkillsDefinitionDescriptor:
         import capo_agent_registry.types.agent_skills_additional_data
 
         out["additional_data"] = (
-            capo_agent_registry.types.agent_skills_additional_data.deserialize_json(
+            capo_agent_registry.types.agent_skills_additional_data._deserialize_json(
                 data["additionalData"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AgentSkillsDefinitionDescriptor) -> dict[str, Any]:
+def _redact_sensitive(value: AgentSkillsDefinitionDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         out["data"] = "*** Sensitive Data Redacted ***"
@@ -49,7 +49,7 @@ def redact_sensitive(value: AgentSkillsDefinitionDescriptor) -> dict[str, Any]:
         import capo_agent_registry.types.agent_skills_additional_data
 
         out["additional_data"] = (
-            capo_agent_registry.types.agent_skills_additional_data.redact_sensitive(
+            capo_agent_registry.types.agent_skills_additional_data._redact_sensitive(
                 value["additional_data"]
             )
         )

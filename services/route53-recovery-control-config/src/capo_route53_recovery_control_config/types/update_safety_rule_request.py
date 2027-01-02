@@ -21,13 +21,13 @@ class UpdateSafetyRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSafetyRuleRequest) -> dict:
+def _serialize_json(value: UpdateSafetyRuleRequest) -> dict:
     out: dict = {}
     if "assertion_rule_update" in value:
         import capo_route53_recovery_control_config.types.assertion_rule_update
 
         out["AssertionRuleUpdate"] = (
-            capo_route53_recovery_control_config.types.assertion_rule_update.serialize_json(
+            capo_route53_recovery_control_config.types.assertion_rule_update._serialize_json(
                 value["assertion_rule_update"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateSafetyRuleRequest) -> dict:
         import capo_route53_recovery_control_config.types.gating_rule_update
 
         out["GatingRuleUpdate"] = (
-            capo_route53_recovery_control_config.types.gating_rule_update.serialize_json(
+            capo_route53_recovery_control_config.types.gating_rule_update._serialize_json(
                 value["gating_rule_update"]
             )
         )

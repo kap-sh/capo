@@ -36,13 +36,13 @@ class CreateConnectionAuthRequestParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConnectionAuthRequestParameters) -> dict:
+def _serialize_aws_json_1_1(value: CreateConnectionAuthRequestParameters) -> dict:
     out: dict = {}
     if "basic_auth_parameters" in value:
         import capo_eventbridge.types.create_connection_basic_auth_request_parameters
 
         out["BasicAuthParameters"] = (
-            capo_eventbridge.types.create_connection_basic_auth_request_parameters.serialize_aws_json_1_1(
+            capo_eventbridge.types.create_connection_basic_auth_request_parameters._serialize_aws_json_1_1(
                 value["basic_auth_parameters"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: CreateConnectionAuthRequestParameters) -> dict
         import capo_eventbridge.types.create_connection_o_auth_request_parameters
 
         out["OAuthParameters"] = (
-            capo_eventbridge.types.create_connection_o_auth_request_parameters.serialize_aws_json_1_1(
+            capo_eventbridge.types.create_connection_o_auth_request_parameters._serialize_aws_json_1_1(
                 value["o_auth_parameters"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: CreateConnectionAuthRequestParameters) -> dict
         import capo_eventbridge.types.create_connection_api_key_auth_request_parameters
 
         out["ApiKeyAuthParameters"] = (
-            capo_eventbridge.types.create_connection_api_key_auth_request_parameters.serialize_aws_json_1_1(
+            capo_eventbridge.types.create_connection_api_key_auth_request_parameters._serialize_aws_json_1_1(
                 value["api_key_auth_parameters"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: CreateConnectionAuthRequestParameters) -> dict
         import capo_eventbridge.types.connection_http_parameters
 
         out["InvocationHttpParameters"] = (
-            capo_eventbridge.types.connection_http_parameters.serialize_aws_json_1_1(
+            capo_eventbridge.types.connection_http_parameters._serialize_aws_json_1_1(
                 value["invocation_http_parameters"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_aws_json_1_1(value: CreateConnectionAuthRequestParameters) -> dict
         import capo_eventbridge.types.connectivity_resource_parameters
 
         out["ConnectivityParameters"] = (
-            capo_eventbridge.types.connectivity_resource_parameters.serialize_aws_json_1_1(
+            capo_eventbridge.types.connectivity_resource_parameters._serialize_aws_json_1_1(
                 value["connectivity_parameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateConnectionAuthRequestParameters) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConnectionAuthRequestParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_auth_parameters" in value:
         import capo_eventbridge.types.create_connection_basic_auth_request_parameters
 
         out["basic_auth_parameters"] = (
-            capo_eventbridge.types.create_connection_basic_auth_request_parameters.redact_sensitive(
+            capo_eventbridge.types.create_connection_basic_auth_request_parameters._redact_sensitive(
                 value["basic_auth_parameters"]
             )
         )
@@ -95,7 +95,7 @@ def redact_sensitive(value: CreateConnectionAuthRequestParameters) -> dict[str, 
         import capo_eventbridge.types.create_connection_o_auth_request_parameters
 
         out["o_auth_parameters"] = (
-            capo_eventbridge.types.create_connection_o_auth_request_parameters.redact_sensitive(
+            capo_eventbridge.types.create_connection_o_auth_request_parameters._redact_sensitive(
                 value["o_auth_parameters"]
             )
         )
@@ -103,7 +103,7 @@ def redact_sensitive(value: CreateConnectionAuthRequestParameters) -> dict[str, 
         import capo_eventbridge.types.create_connection_api_key_auth_request_parameters
 
         out["api_key_auth_parameters"] = (
-            capo_eventbridge.types.create_connection_api_key_auth_request_parameters.redact_sensitive(
+            capo_eventbridge.types.create_connection_api_key_auth_request_parameters._redact_sensitive(
                 value["api_key_auth_parameters"]
             )
         )
@@ -111,7 +111,7 @@ def redact_sensitive(value: CreateConnectionAuthRequestParameters) -> dict[str, 
         import capo_eventbridge.types.connection_http_parameters
 
         out["invocation_http_parameters"] = (
-            capo_eventbridge.types.connection_http_parameters.redact_sensitive(
+            capo_eventbridge.types.connection_http_parameters._redact_sensitive(
                 value["invocation_http_parameters"]
             )
         )

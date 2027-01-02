@@ -11,9 +11,9 @@ LustreAccessAuditLogLevel: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LustreAccessAuditLogLevel) -> str:
+def _serialize_aws_json_1_1(value: LustreAccessAuditLogLevel) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LustreAccessAuditLogLevel:
+def _deserialize_aws_json_1_1(data: str) -> LustreAccessAuditLogLevel:
     return cast(LustreAccessAuditLogLevel, data)

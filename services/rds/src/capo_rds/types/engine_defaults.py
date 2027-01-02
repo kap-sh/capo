@@ -21,7 +21,7 @@ class EngineDefaults(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EngineDefaults:
+def _deserialize_query(el: Element) -> EngineDefaults:
     out: EngineDefaults = {}  # type: ignore[typeddict-item]
     child_db_parameter_group_family = el.find("DBParameterGroupFamily")
     if child_db_parameter_group_family is not None:
@@ -35,7 +35,7 @@ def deserialize_query(el: Element) -> EngineDefaults:
     if child_parameters is not None:
         import capo_rds.types.parameters_list
 
-        out["parameters"] = capo_rds.types.parameters_list.deserialize_query(
+        out["parameters"] = capo_rds.types.parameters_list._deserialize_query(
             child_parameters
         )
     return out

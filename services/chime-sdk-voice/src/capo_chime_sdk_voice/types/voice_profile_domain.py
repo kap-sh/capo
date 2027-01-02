@@ -43,7 +43,7 @@ class VoiceProfileDomain(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VoiceProfileDomain:
+def _deserialize_json(data: dict) -> VoiceProfileDomain:
     out: VoiceProfileDomain = {}  # type: ignore[typeddict-item]
     if data.get("VoiceProfileDomainId") is not None:
         out["voice_profile_domain_id"] = data["VoiceProfileDomainId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> VoiceProfileDomain:
         import capo_chime_sdk_voice.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_chime_sdk_voice.types.server_side_encryption_configuration.deserialize_json(
+            capo_chime_sdk_voice.types.server_side_encryption_configuration._deserialize_json(
                 data["ServerSideEncryptionConfiguration"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> VoiceProfileDomain:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -73,14 +73,14 @@ def deserialize_json(data: dict) -> VoiceProfileDomain:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
     return out
 
 
-def redact_sensitive(value: VoiceProfileDomain) -> dict[str, Any]:
+def _redact_sensitive(value: VoiceProfileDomain) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "voice_profile_domain_arn" in value:
         out["voice_profile_domain_arn"] = "*** Sensitive Data Redacted ***"
@@ -88,7 +88,7 @@ def redact_sensitive(value: VoiceProfileDomain) -> dict[str, Any]:
         import capo_chime_sdk_voice.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_chime_sdk_voice.types.server_side_encryption_configuration.redact_sensitive(
+            capo_chime_sdk_voice.types.server_side_encryption_configuration._redact_sensitive(
                 value["server_side_encryption_configuration"]
             )
         )

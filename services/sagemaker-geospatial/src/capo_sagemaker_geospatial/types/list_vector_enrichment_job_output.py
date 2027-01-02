@@ -17,13 +17,13 @@ class ListVectorEnrichmentJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVectorEnrichmentJobOutput:
+def _deserialize_json(data: dict) -> ListVectorEnrichmentJobOutput:
     out: ListVectorEnrichmentJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("VectorEnrichmentJobSummaries") is not None:
         import capo_sagemaker_geospatial.types.vector_enrichment_job_list
 
         out["vector_enrichment_job_summaries"] = (
-            capo_sagemaker_geospatial.types.vector_enrichment_job_list.deserialize_json(
+            capo_sagemaker_geospatial.types.vector_enrichment_job_list._deserialize_json(
                 data["VectorEnrichmentJobSummaries"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ListVectorEnrichmentJobOutput:
     return out
 
 
-def redact_sensitive(value: ListVectorEnrichmentJobOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListVectorEnrichmentJobOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

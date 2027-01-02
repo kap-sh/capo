@@ -7,5 +7,5 @@ WhatsAppCallEventBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppCallEventBlob) -> str:
+def _serialize_json(value: WhatsAppCallEventBlob) -> str:
     return base64.b64encode(value).decode("ascii")

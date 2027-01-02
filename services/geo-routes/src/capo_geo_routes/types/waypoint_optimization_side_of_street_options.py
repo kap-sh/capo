@@ -19,23 +19,23 @@ class WaypointOptimizationSideOfStreetOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationSideOfStreetOptions) -> dict:
+def _serialize_json(value: WaypointOptimizationSideOfStreetOptions) -> dict:
     out: dict = {}
     import capo_geo_routes.types.position
 
-    out["Position"] = capo_geo_routes.types.position.serialize_json(value["position"])
+    out["Position"] = capo_geo_routes.types.position._serialize_json(value["position"])
     if "use_with" in value:
         import capo_geo_routes.types.side_of_street_matching_strategy
 
         out["UseWith"] = (
-            capo_geo_routes.types.side_of_street_matching_strategy.serialize_json(
+            capo_geo_routes.types.side_of_street_matching_strategy._serialize_json(
                 value["use_with"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationSideOfStreetOptions) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationSideOfStreetOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "position" in value:
         out["position"] = "*** Sensitive Data Redacted ***"

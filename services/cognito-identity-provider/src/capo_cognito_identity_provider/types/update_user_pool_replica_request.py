@@ -22,14 +22,14 @@ class UpdateUserPoolReplicaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateUserPoolReplicaRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateUserPoolReplicaRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["RegionName"] = value["region_name"]
     import capo_cognito_identity_provider.types.update_replica_status_type
 
     out["Status"] = (
-        capo_cognito_identity_provider.types.update_replica_status_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.update_replica_status_type._serialize_aws_json_1_1(
             value["status"]
         )
     )

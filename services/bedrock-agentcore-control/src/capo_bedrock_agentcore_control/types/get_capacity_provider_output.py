@@ -52,7 +52,7 @@ class GetCapacityProviderOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCapacityProviderOutput:
+def _deserialize_json(data: dict) -> GetCapacityProviderOutput:
     out: GetCapacityProviderOutput = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviderId") is not None:
         out["capacity_provider_id"] = data["capacityProviderId"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> GetCapacityProviderOutput:
         import capo_bedrock_agentcore_control.types.capacity_provider_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.capacity_provider_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.capacity_provider_status._deserialize_json(
                 data["status"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> GetCapacityProviderOutput:
         import capo_bedrock_agentcore_control.types.capacity_provider_status_code
 
         out["status_code"] = (
-            capo_bedrock_agentcore_control.types.capacity_provider_status_code.deserialize_json(
+            capo_bedrock_agentcore_control.types.capacity_provider_status_code._deserialize_json(
                 data["statusCode"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> GetCapacityProviderOutput:
         import capo_bedrock_agentcore_control.types.permissions_configuration
 
         out["permissions_configuration"] = (
-            capo_bedrock_agentcore_control.types.permissions_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.permissions_configuration._deserialize_json(
                 data["permissionsConfiguration"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> GetCapacityProviderOutput:
         import capo_bedrock_agentcore_control.types.compute_configuration
 
         out["compute_configuration"] = (
-            capo_bedrock_agentcore_control.types.compute_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.compute_configuration._deserialize_json(
                 data["computeConfiguration"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> GetCapacityProviderOutput:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> GetCapacityProviderOutput:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> GetCapacityProviderOutput:
     return out
 
 
-def redact_sensitive(value: GetCapacityProviderOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetCapacityProviderOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

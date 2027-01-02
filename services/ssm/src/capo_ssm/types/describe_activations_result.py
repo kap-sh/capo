@@ -17,13 +17,13 @@ class DescribeActivationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeActivationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeActivationsResult:
     out: DescribeActivationsResult = {}  # type: ignore[typeddict-item]
     if data.get("ActivationList") is not None:
         import capo_ssm.types.activation_list
 
         out["activation_list"] = (
-            capo_ssm.types.activation_list.deserialize_aws_json_1_1(
+            capo_ssm.types.activation_list._deserialize_aws_json_1_1(
                 data["ActivationList"]
             )
         )

@@ -28,13 +28,13 @@ class DeleteMarkerEntry(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeleteMarkerEntry:
+def _deserialize_xml(el: Element) -> DeleteMarkerEntry:
     out: DeleteMarkerEntry = {}  # type: ignore[typeddict-item]
     child_owner = el.find("Owner")
     if child_owner is not None:
         import capo_s3.types.owner
 
-        out["owner"] = capo_s3.types.owner.deserialize_xml(child_owner)
+        out["owner"] = capo_s3.types.owner._deserialize_xml(child_owner)
     child_key = el.find("Key")
     if child_key is not None:
         out["key"] = str(child_key.text or "")
@@ -48,7 +48,7 @@ def deserialize_xml(el: Element) -> DeleteMarkerEntry:
     if child_last_modified is not None:
         import capo_s3.types.last_modified
 
-        out["last_modified"] = capo_s3.types.last_modified.deserialize_xml(
+        out["last_modified"] = capo_s3.types.last_modified._deserialize_xml(
             child_last_modified
         )
     return out

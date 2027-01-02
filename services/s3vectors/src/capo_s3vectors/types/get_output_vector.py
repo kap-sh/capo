@@ -20,7 +20,7 @@ class GetOutputVector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOutputVector:
+def _deserialize_json(data: dict) -> GetOutputVector:
     out: GetOutputVector = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> GetOutputVector:
     if data.get("data") is not None:
         import capo_s3vectors.types.vector_data
 
-        out["data"] = capo_s3vectors.types.vector_data.deserialize_json(data["data"])
+        out["data"] = capo_s3vectors.types.vector_data._deserialize_json(data["data"])
     if data.get("metadata") is not None:
         out["metadata"] = data["metadata"]
     return out

@@ -6,9 +6,9 @@ ManagedStorageType: TypeAlias = Literal["Restricted",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedStorageType) -> str:
+def _serialize_aws_json_1_1(value: ManagedStorageType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ManagedStorageType:
+def _deserialize_aws_json_1_1(data: str) -> ManagedStorageType:
     return cast(ManagedStorageType, data)

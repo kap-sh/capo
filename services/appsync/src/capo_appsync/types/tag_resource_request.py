@@ -17,9 +17,9 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagResourceRequest) -> dict:
+def _serialize_json(value: TagResourceRequest) -> dict:
     out: dict = {}
     import capo_appsync.types.tag_map
 
-    out["tags"] = capo_appsync.types.tag_map.serialize_json(value["tags"])
+    out["tags"] = capo_appsync.types.tag_map._serialize_json(value["tags"])
     return out

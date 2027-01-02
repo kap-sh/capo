@@ -20,7 +20,7 @@ class PackageAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageAggregationResponse:
+def _deserialize_json(data: dict) -> PackageAggregationResponse:
     out: PackageAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("packageName") is not None:
         out["package_name"] = data["packageName"]
@@ -31,7 +31,9 @@ def deserialize_json(data: dict) -> PackageAggregationResponse:
     if data.get("severityCounts") is not None:
         import capo_inspector2.types.severity_counts
 
-        out["severity_counts"] = capo_inspector2.types.severity_counts.deserialize_json(
-            data["severityCounts"]
+        out["severity_counts"] = (
+            capo_inspector2.types.severity_counts._deserialize_json(
+                data["severityCounts"]
+            )
         )
     return out

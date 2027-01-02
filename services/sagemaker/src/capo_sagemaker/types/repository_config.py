@@ -16,26 +16,26 @@ class RepositoryConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryConfig) -> dict:
+def _serialize_aws_json_1_1(value: RepositoryConfig) -> dict:
     out: dict = {}
     if "code_commit_config" in value:
         import capo_sagemaker.types.code_commit_config
 
         out["CodeCommitConfig"] = (
-            capo_sagemaker.types.code_commit_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.code_commit_config._serialize_aws_json_1_1(
                 value["code_commit_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RepositoryConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RepositoryConfig:
     out: RepositoryConfig = {}  # type: ignore[typeddict-item]
     if data.get("CodeCommitConfig") is not None:
         import capo_sagemaker.types.code_commit_config
 
         out["code_commit_config"] = (
-            capo_sagemaker.types.code_commit_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.code_commit_config._deserialize_aws_json_1_1(
                 data["CodeCommitConfig"]
             )
         )

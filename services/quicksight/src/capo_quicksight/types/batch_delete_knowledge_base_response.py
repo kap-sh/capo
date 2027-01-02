@@ -23,13 +23,13 @@ class BatchDeleteKnowledgeBaseResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteKnowledgeBaseResponse:
+def _deserialize_json(data: dict) -> BatchDeleteKnowledgeBaseResponse:
     out: BatchDeleteKnowledgeBaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("Deleted") is not None:
         import capo_quicksight.types.batch_delete_knowledge_base_success_list
 
         out["deleted"] = (
-            capo_quicksight.types.batch_delete_knowledge_base_success_list.deserialize_json(
+            capo_quicksight.types.batch_delete_knowledge_base_success_list._deserialize_json(
                 data["Deleted"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> BatchDeleteKnowledgeBaseResponse:
         import capo_quicksight.types.batch_delete_knowledge_base_failure_list
 
         out["errors"] = (
-            capo_quicksight.types.batch_delete_knowledge_base_failure_list.deserialize_json(
+            capo_quicksight.types.batch_delete_knowledge_base_failure_list._deserialize_json(
                 data["Errors"]
             )
         )

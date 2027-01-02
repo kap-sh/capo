@@ -25,7 +25,7 @@ class OAuth2Credentials(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OAuth2Credentials) -> dict:
+def _serialize_aws_json_1_1(value: OAuth2Credentials) -> dict:
     out: dict = {}
     if "user_managed_client_application_client_secret" in value:
         out["UserManagedClientApplicationClientSecret"] = value[
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: OAuth2Credentials) -> dict:
     return out
 
 
-def redact_sensitive(value: OAuth2Credentials) -> dict[str, Any]:
+def _redact_sensitive(value: OAuth2Credentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_managed_client_application_client_secret" in value:
         out["user_managed_client_application_client_secret"] = (

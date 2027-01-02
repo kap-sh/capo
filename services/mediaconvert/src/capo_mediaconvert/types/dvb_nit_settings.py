@@ -26,7 +26,7 @@ class DvbNitSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbNitSettings) -> dict:
+def _serialize_json(value: DvbNitSettings) -> dict:
     out: dict = {}
     if "network_id" in value:
         out["networkId"] = value["network_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: DvbNitSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DvbNitSettings:
+def _deserialize_json(data: dict) -> DvbNitSettings:
     out: DvbNitSettings = {}  # type: ignore[typeddict-item]
     if data.get("networkId") is not None:
         out["network_id"] = data["networkId"]

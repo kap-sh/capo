@@ -8,6 +8,6 @@ class UpdateAccessPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAccessPolicyResponse:
+def _deserialize_json(data: dict) -> UpdateAccessPolicyResponse:
     out: UpdateAccessPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

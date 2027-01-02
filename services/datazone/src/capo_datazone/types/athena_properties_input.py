@@ -9,7 +9,7 @@ class AthenaPropertiesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AthenaPropertiesInput) -> dict:
+def _serialize_json(value: AthenaPropertiesInput) -> dict:
     out: dict = {}
     if "workgroup_name" in value:
         out["workgroupName"] = value["workgroup_name"]

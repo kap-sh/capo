@@ -22,26 +22,26 @@ class ListenerTls(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListenerTls) -> dict:
+def _serialize_json(value: ListenerTls) -> dict:
     out: dict = {}
     out["mode"] = value["mode"]
     import capo_app_mesh.types.listener_tls_certificate
 
-    out["certificate"] = capo_app_mesh.types.listener_tls_certificate.serialize_json(
+    out["certificate"] = capo_app_mesh.types.listener_tls_certificate._serialize_json(
         value["certificate"]
     )
     if "validation" in value:
         import capo_app_mesh.types.listener_tls_validation_context
 
         out["validation"] = (
-            capo_app_mesh.types.listener_tls_validation_context.serialize_json(
+            capo_app_mesh.types.listener_tls_validation_context._serialize_json(
                 value["validation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ListenerTls:
+def _deserialize_json(data: dict) -> ListenerTls:
     out: ListenerTls = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         out["mode"] = data["mode"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ListenerTls:
         import capo_app_mesh.types.listener_tls_certificate
 
         out["certificate"] = (
-            capo_app_mesh.types.listener_tls_certificate.deserialize_json(
+            capo_app_mesh.types.listener_tls_certificate._deserialize_json(
                 data["certificate"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ListenerTls:
         import capo_app_mesh.types.listener_tls_validation_context
 
         out["validation"] = (
-            capo_app_mesh.types.listener_tls_validation_context.deserialize_json(
+            capo_app_mesh.types.listener_tls_validation_context._deserialize_json(
                 data["validation"]
             )
         )

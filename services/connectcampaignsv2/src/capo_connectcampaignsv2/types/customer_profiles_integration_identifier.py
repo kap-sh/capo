@@ -13,7 +13,7 @@ class CustomerProfilesIntegrationIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerProfilesIntegrationIdentifier) -> dict:
+def _serialize_json(value: CustomerProfilesIntegrationIdentifier) -> dict:
     out: dict = {}
     out["domainArn"] = value["domain_arn"]
     return out

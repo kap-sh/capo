@@ -11,19 +11,19 @@ ReservedNodeList: TypeAlias = list["capo_redshift.types.reserved_node.ReservedNo
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedNodeList:
+def _deserialize_query(el: Element) -> ReservedNodeList:
     import capo_redshift.types.reserved_node
 
     out: ReservedNodeList = []
     for child in el.findall("ReservedNode"):
-        out.append(capo_redshift.types.reserved_node.deserialize_query(child))
+        out.append(capo_redshift.types.reserved_node._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ReservedNodeList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ReservedNodeList:
     import capo_redshift.types.reserved_node
 
     out: ReservedNodeList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.reserved_node.deserialize_query(child))
+        out.append(capo_redshift.types.reserved_node._deserialize_query(child))
     return out

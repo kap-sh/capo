@@ -31,7 +31,7 @@ class CapacityManagerMonitoredTagKey(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityManagerMonitoredTagKey:
+def _deserialize_ec2_query(el: Element) -> CapacityManagerMonitoredTagKey:
     out: CapacityManagerMonitoredTagKey = {}  # type: ignore[typeddict-item]
     child_tag_key = el.find("tagKey")
     if child_tag_key is not None:
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerMonitoredTagKey:
         import capo_ec2.types.capacity_manager_monitored_tag_key_status
 
         out["status"] = (
-            capo_ec2.types.capacity_manager_monitored_tag_key_status.deserialize_ec2_query(
+            capo_ec2.types.capacity_manager_monitored_tag_key_status._deserialize_ec2_query(
                 child_status
             )
         )
@@ -58,7 +58,7 @@ def deserialize_ec2_query(el: Element) -> CapacityManagerMonitoredTagKey:
         import capo_ec2.types.millisecond_date_time
 
         out["earliest_datapoint_timestamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_earliest_datapoint_timestamp
             )
         )

@@ -54,7 +54,7 @@ class DeliveryStreamDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeliveryStreamDescription:
+def _deserialize_aws_json_1_1(data: dict) -> DeliveryStreamDescription:
     out: DeliveryStreamDescription = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryStreamName") is not None:
         out["delivery_stream_name"] = data["DeliveryStreamName"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryStreamDescription:
         import capo_firehose.types.delivery_stream_status
 
         out["delivery_stream_status"] = (
-            capo_firehose.types.delivery_stream_status.deserialize_aws_json_1_1(
+            capo_firehose.types.delivery_stream_status._deserialize_aws_json_1_1(
                 data["DeliveryStreamStatus"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryStreamDescription:
         import capo_firehose.types.failure_description
 
         out["failure_description"] = (
-            capo_firehose.types.failure_description.deserialize_aws_json_1_1(
+            capo_firehose.types.failure_description._deserialize_aws_json_1_1(
                 data["FailureDescription"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryStreamDescription:
         import capo_firehose.types.delivery_stream_encryption_configuration
 
         out["delivery_stream_encryption_configuration"] = (
-            capo_firehose.types.delivery_stream_encryption_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.delivery_stream_encryption_configuration._deserialize_aws_json_1_1(
                 data["DeliveryStreamEncryptionConfiguration"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryStreamDescription:
         import capo_firehose.types.delivery_stream_type
 
         out["delivery_stream_type"] = (
-            capo_firehose.types.delivery_stream_type.deserialize_aws_json_1_1(
+            capo_firehose.types.delivery_stream_type._deserialize_aws_json_1_1(
                 data["DeliveryStreamType"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryStreamDescription:
         import capo_firehose.types.timestamp
 
         out["create_timestamp"] = (
-            capo_firehose.types.timestamp.deserialize_aws_json_1_1(
+            capo_firehose.types.timestamp._deserialize_aws_json_1_1(
                 data["CreateTimestamp"]
             )
         )
@@ -124,21 +124,23 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryStreamDescription:
         import capo_firehose.types.timestamp
 
         out["last_update_timestamp"] = (
-            capo_firehose.types.timestamp.deserialize_aws_json_1_1(
+            capo_firehose.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdateTimestamp"]
             )
         )
     if data.get("Source") is not None:
         import capo_firehose.types.source_description
 
-        out["source"] = capo_firehose.types.source_description.deserialize_aws_json_1_1(
-            data["Source"]
+        out["source"] = (
+            capo_firehose.types.source_description._deserialize_aws_json_1_1(
+                data["Source"]
+            )
         )
     if data.get("Destinations") is not None:
         import capo_firehose.types.destination_description_list
 
         out["destinations"] = (
-            capo_firehose.types.destination_description_list.deserialize_aws_json_1_1(
+            capo_firehose.types.destination_description_list._deserialize_aws_json_1_1(
                 data["Destinations"]
             )
         )
@@ -151,13 +153,13 @@ def deserialize_aws_json_1_1(data: dict) -> DeliveryStreamDescription:
     return out
 
 
-def redact_sensitive(value: DeliveryStreamDescription) -> dict[str, Any]:
+def _redact_sensitive(value: DeliveryStreamDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destinations" in value:
         import capo_firehose.types.destination_description_list
 
         out["destinations"] = (
-            capo_firehose.types.destination_description_list.redact_sensitive(
+            capo_firehose.types.destination_description_list._redact_sensitive(
                 value["destinations"]
             )
         )

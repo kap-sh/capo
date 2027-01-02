@@ -19,7 +19,7 @@ class PrimaryEmailMpaStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrimaryEmailMpaStatus:
+def _deserialize_json(data: dict) -> PrimaryEmailMpaStatus:
     out: PrimaryEmailMpaStatus = {}  # type: ignore[typeddict-item]
     if data.get("SessionArn") is not None:
         out["session_arn"] = data["SessionArn"]

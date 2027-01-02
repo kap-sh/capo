@@ -11,7 +11,7 @@ PolicyTemplatesList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> PolicyTemplatesList:
+def _deserialize_aws_json_1_0(data: list) -> PolicyTemplatesList:
     import capo_verifiedpermissions.types.policy_template_item
 
     out: PolicyTemplatesList = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_0(data: list) -> PolicyTemplatesList:
         if item is None:
             continue
         out.append(
-            capo_verifiedpermissions.types.policy_template_item.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.policy_template_item._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: PolicyTemplatesList) -> list[Any]:
+def _redact_sensitive(value: PolicyTemplatesList) -> list[Any]:
     import capo_verifiedpermissions.types.policy_template_item
 
     return [
-        capo_verifiedpermissions.types.policy_template_item.redact_sensitive(item)
+        capo_verifiedpermissions.types.policy_template_item._redact_sensitive(item)
         for item in value
     ]

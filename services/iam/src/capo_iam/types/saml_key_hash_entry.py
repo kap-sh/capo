@@ -19,7 +19,7 @@ class SAMLKeyHashEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SAMLKeyHashEntry:
+def _deserialize_query(el: Element) -> SAMLKeyHashEntry:
     out: SAMLKeyHashEntry = {}  # type: ignore[typeddict-item]
     child_issuer_url = el.find("IssuerURL")
     if child_issuer_url is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> SAMLKeyHashEntry:
     if child_key_hashes is not None:
         import capo_iam.types.key_hash_list_type
 
-        out["key_hashes"] = capo_iam.types.key_hash_list_type.deserialize_query(
+        out["key_hashes"] = capo_iam.types.key_hash_list_type._deserialize_query(
             child_key_hashes
         )
     return out

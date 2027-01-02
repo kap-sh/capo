@@ -20,16 +20,16 @@ class UpdateAssessmentFrameworkShareRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssessmentFrameworkShareRequest) -> dict:
+def _serialize_json(value: UpdateAssessmentFrameworkShareRequest) -> dict:
     out: dict = {}
     import capo_auditmanager.types.share_request_type
 
-    out["requestType"] = capo_auditmanager.types.share_request_type.serialize_json(
+    out["requestType"] = capo_auditmanager.types.share_request_type._serialize_json(
         value["request_type"]
     )
     import capo_auditmanager.types.share_request_action
 
-    out["action"] = capo_auditmanager.types.share_request_action.serialize_json(
+    out["action"] = capo_auditmanager.types.share_request_action._serialize_json(
         value["action"]
     )
     return out

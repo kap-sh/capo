@@ -38,7 +38,7 @@ class AssociatedPermission(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedPermission:
+def _deserialize_json(data: dict) -> AssociatedPermission:
     out: AssociatedPermission = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -53,13 +53,13 @@ def deserialize_json(data: dict) -> AssociatedPermission:
     if data.get("featureSet") is not None:
         import capo_ram.types.permission_feature_set
 
-        out["feature_set"] = capo_ram.types.permission_feature_set.deserialize_json(
+        out["feature_set"] = capo_ram.types.permission_feature_set._deserialize_json(
             data["featureSet"]
         )
     if data.get("lastUpdatedTime") is not None:
         import capo_ram.types.date_time
 
-        out["last_updated_time"] = capo_ram.types.date_time.deserialize_json(
+        out["last_updated_time"] = capo_ram.types.date_time._deserialize_json(
             data["lastUpdatedTime"]
         )
     if data.get("resourceShareArn") is not None:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> AssociatedPermission:
         import capo_ram.types.permission_template_parameter_list
 
         out["permission_template_parameters"] = (
-            capo_ram.types.permission_template_parameter_list.deserialize_json(
+            capo_ram.types.permission_template_parameter_list._deserialize_json(
                 data["permissionTemplateParameters"]
             )
         )

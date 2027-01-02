@@ -16,14 +16,14 @@ class AssetPropertyBindingValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetPropertyBindingValue) -> dict:
+def _serialize_json(value: AssetPropertyBindingValue) -> dict:
     out: dict = {}
     out["assetId"] = value["asset_id"]
     out["propertyId"] = value["property_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AssetPropertyBindingValue:
+def _deserialize_json(data: dict) -> AssetPropertyBindingValue:
     out: AssetPropertyBindingValue = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:
         out["asset_id"] = data["assetId"]

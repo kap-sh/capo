@@ -23,12 +23,12 @@ class BatchUpdateExclusionWindowsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateExclusionWindowsInput) -> dict:
+def _serialize_json(value: BatchUpdateExclusionWindowsInput) -> dict:
     out: dict = {}
     import capo_application_signals.types.service_level_objective_ids
 
     out["SloIds"] = (
-        capo_application_signals.types.service_level_objective_ids.serialize_json(
+        capo_application_signals.types.service_level_objective_ids._serialize_json(
             value["slo_ids"]
         )
     )
@@ -36,7 +36,7 @@ def serialize_json(value: BatchUpdateExclusionWindowsInput) -> dict:
         import capo_application_signals.types.exclusion_windows
 
         out["AddExclusionWindows"] = (
-            capo_application_signals.types.exclusion_windows.serialize_json(
+            capo_application_signals.types.exclusion_windows._serialize_json(
                 value["add_exclusion_windows"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: BatchUpdateExclusionWindowsInput) -> dict:
         import capo_application_signals.types.exclusion_windows
 
         out["RemoveExclusionWindows"] = (
-            capo_application_signals.types.exclusion_windows.serialize_json(
+            capo_application_signals.types.exclusion_windows._serialize_json(
                 value["remove_exclusion_windows"]
             )
         )

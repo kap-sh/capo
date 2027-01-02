@@ -27,20 +27,20 @@ class SelectParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectParameters) -> dict:
+def _serialize_json(value: SelectParameters) -> dict:
     out: dict = {}
     if "input_serialization" in value:
         import capo_glacier.types.input_serialization
 
         out["InputSerialization"] = (
-            capo_glacier.types.input_serialization.serialize_json(
+            capo_glacier.types.input_serialization._serialize_json(
                 value["input_serialization"]
             )
         )
     if "expression_type" in value:
         import capo_glacier.types.expression_type
 
-        out["ExpressionType"] = capo_glacier.types.expression_type.serialize_json(
+        out["ExpressionType"] = capo_glacier.types.expression_type._serialize_json(
             value["expression_type"]
         )
     if "expression" in value:
@@ -49,27 +49,27 @@ def serialize_json(value: SelectParameters) -> dict:
         import capo_glacier.types.output_serialization
 
         out["OutputSerialization"] = (
-            capo_glacier.types.output_serialization.serialize_json(
+            capo_glacier.types.output_serialization._serialize_json(
                 value["output_serialization"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SelectParameters:
+def _deserialize_json(data: dict) -> SelectParameters:
     out: SelectParameters = {}  # type: ignore[typeddict-item]
     if data.get("InputSerialization") is not None:
         import capo_glacier.types.input_serialization
 
         out["input_serialization"] = (
-            capo_glacier.types.input_serialization.deserialize_json(
+            capo_glacier.types.input_serialization._deserialize_json(
                 data["InputSerialization"]
             )
         )
     if data.get("ExpressionType") is not None:
         import capo_glacier.types.expression_type
 
-        out["expression_type"] = capo_glacier.types.expression_type.deserialize_json(
+        out["expression_type"] = capo_glacier.types.expression_type._deserialize_json(
             data["ExpressionType"]
         )
     if data.get("Expression") is not None:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> SelectParameters:
         import capo_glacier.types.output_serialization
 
         out["output_serialization"] = (
-            capo_glacier.types.output_serialization.deserialize_json(
+            capo_glacier.types.output_serialization._deserialize_json(
                 data["OutputSerialization"]
             )
         )

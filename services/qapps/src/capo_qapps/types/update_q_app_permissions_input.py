@@ -26,14 +26,14 @@ class UpdateQAppPermissionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQAppPermissionsInput) -> dict:
+def _serialize_json(value: UpdateQAppPermissionsInput) -> dict:
     out: dict = {}
     out["appId"] = value["app_id"]
     if "grant_permissions" in value:
         import capo_qapps.types.permissions_input_list
 
         out["grantPermissions"] = (
-            capo_qapps.types.permissions_input_list.serialize_json(
+            capo_qapps.types.permissions_input_list._serialize_json(
                 value["grant_permissions"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: UpdateQAppPermissionsInput) -> dict:
         import capo_qapps.types.permissions_input_list
 
         out["revokePermissions"] = (
-            capo_qapps.types.permissions_input_list.serialize_json(
+            capo_qapps.types.permissions_input_list._serialize_json(
                 value["revoke_permissions"]
             )
         )

@@ -10,6 +10,6 @@ class PutStorageLensConfigurationTaggingResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PutStorageLensConfigurationTaggingResult:
+def _deserialize_xml(el: Element) -> PutStorageLensConfigurationTaggingResult:
     out: PutStorageLensConfigurationTaggingResult = {}  # type: ignore[typeddict-item]
     return out

@@ -43,7 +43,7 @@ class CreateNotifyConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateNotifyConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateNotifyConfigurationRequest) -> dict:
     out: dict = {}
     out["DisplayName"] = value["display_name"]
     out["UseCase"] = value["use_case"]
@@ -55,14 +55,14 @@ def serialize_aws_json_1_0(value: CreateNotifyConfigurationRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.iso_country_code_list
 
         out["EnabledCountries"] = (
-            capo_pinpoint_sms_voice_v2.types.iso_country_code_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.iso_country_code_list._serialize_aws_json_1_0(
                 value["enabled_countries"]
             )
         )
     import capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list
 
     out["EnabledChannels"] = (
-        capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list._serialize_aws_json_1_0(
             value["enabled_channels"]
         )
     )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_0(value: CreateNotifyConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_pinpoint_sms_voice_v2.types.tag_list
 
-        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

@@ -10,9 +10,9 @@ MonitoringProblemType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringProblemType) -> str:
+def _serialize_aws_json_1_1(value: MonitoringProblemType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MonitoringProblemType:
+def _deserialize_aws_json_1_1(data: str) -> MonitoringProblemType:
     return cast(MonitoringProblemType, data)

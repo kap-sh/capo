@@ -68,7 +68,7 @@ class ConfigRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigRule) -> dict:
+def _serialize_aws_json_1_1(value: ConfigRule) -> dict:
     out: dict = {}
     if "config_rule_name" in value:
         out["ConfigRuleName"] = value["config_rule_name"]
@@ -81,12 +81,12 @@ def serialize_aws_json_1_1(value: ConfigRule) -> dict:
     if "scope" in value:
         import capo_config_service.types.scope
 
-        out["Scope"] = capo_config_service.types.scope.serialize_aws_json_1_1(
+        out["Scope"] = capo_config_service.types.scope._serialize_aws_json_1_1(
             value["scope"]
         )
     import capo_config_service.types.source
 
-    out["Source"] = capo_config_service.types.source.serialize_aws_json_1_1(
+    out["Source"] = capo_config_service.types.source._serialize_aws_json_1_1(
         value["source"]
     )
     if "input_parameters" in value:
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: ConfigRule) -> dict:
         import capo_config_service.types.maximum_execution_frequency
 
         out["MaximumExecutionFrequency"] = (
-            capo_config_service.types.maximum_execution_frequency.serialize_aws_json_1_1(
+            capo_config_service.types.maximum_execution_frequency._serialize_aws_json_1_1(
                 value["maximum_execution_frequency"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: ConfigRule) -> dict:
         import capo_config_service.types.config_rule_state
 
         out["ConfigRuleState"] = (
-            capo_config_service.types.config_rule_state.serialize_aws_json_1_1(
+            capo_config_service.types.config_rule_state._serialize_aws_json_1_1(
                 value["config_rule_state"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: ConfigRule) -> dict:
         import capo_config_service.types.evaluation_modes
 
         out["EvaluationModes"] = (
-            capo_config_service.types.evaluation_modes.serialize_aws_json_1_1(
+            capo_config_service.types.evaluation_modes._serialize_aws_json_1_1(
                 value["evaluation_modes"]
             )
         )
@@ -121,14 +121,14 @@ def serialize_aws_json_1_1(value: ConfigRule) -> dict:
         import capo_config_service.types.rule_evaluation_visibility
 
         out["RuleEvaluationVisibility"] = (
-            capo_config_service.types.rule_evaluation_visibility.serialize_aws_json_1_1(
+            capo_config_service.types.rule_evaluation_visibility._serialize_aws_json_1_1(
                 value["rule_evaluation_visibility"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfigRule:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigRule:
     out: ConfigRule = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRuleName") is not None:
         out["config_rule_name"] = data["ConfigRuleName"]
@@ -141,13 +141,13 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRule:
     if data.get("Scope") is not None:
         import capo_config_service.types.scope
 
-        out["scope"] = capo_config_service.types.scope.deserialize_aws_json_1_1(
+        out["scope"] = capo_config_service.types.scope._deserialize_aws_json_1_1(
             data["Scope"]
         )
     if data.get("Source") is not None:
         import capo_config_service.types.source
 
-        out["source"] = capo_config_service.types.source.deserialize_aws_json_1_1(
+        out["source"] = capo_config_service.types.source._deserialize_aws_json_1_1(
             data["Source"]
         )
     else:
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRule:
         import capo_config_service.types.maximum_execution_frequency
 
         out["maximum_execution_frequency"] = (
-            capo_config_service.types.maximum_execution_frequency.deserialize_aws_json_1_1(
+            capo_config_service.types.maximum_execution_frequency._deserialize_aws_json_1_1(
                 data["MaximumExecutionFrequency"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRule:
         import capo_config_service.types.config_rule_state
 
         out["config_rule_state"] = (
-            capo_config_service.types.config_rule_state.deserialize_aws_json_1_1(
+            capo_config_service.types.config_rule_state._deserialize_aws_json_1_1(
                 data["ConfigRuleState"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRule:
         import capo_config_service.types.evaluation_modes
 
         out["evaluation_modes"] = (
-            capo_config_service.types.evaluation_modes.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluation_modes._deserialize_aws_json_1_1(
                 data["EvaluationModes"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigRule:
         import capo_config_service.types.rule_evaluation_visibility
 
         out["rule_evaluation_visibility"] = (
-            capo_config_service.types.rule_evaluation_visibility.deserialize_aws_json_1_1(
+            capo_config_service.types.rule_evaluation_visibility._deserialize_aws_json_1_1(
                 data["RuleEvaluationVisibility"]
             )
         )

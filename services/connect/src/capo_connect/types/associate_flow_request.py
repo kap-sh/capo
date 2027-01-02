@@ -24,14 +24,14 @@ class AssociateFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateFlowRequest) -> dict:
+def _serialize_json(value: AssociateFlowRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     out["FlowId"] = value["flow_id"]
     import capo_connect.types.flow_association_resource_type
 
     out["ResourceType"] = (
-        capo_connect.types.flow_association_resource_type.serialize_json(
+        capo_connect.types.flow_association_resource_type._serialize_json(
             value["resource_type"]
         )
     )

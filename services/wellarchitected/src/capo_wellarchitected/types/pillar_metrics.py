@@ -9,12 +9,12 @@ PillarMetrics: TypeAlias = list["capo_wellarchitected.types.pillar_metric.Pillar
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PillarMetrics:
+def _deserialize_json(data: list) -> PillarMetrics:
     import capo_wellarchitected.types.pillar_metric
 
     out: PillarMetrics = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.pillar_metric.deserialize_json(item))
+        out.append(capo_wellarchitected.types.pillar_metric._deserialize_json(item))
     return out

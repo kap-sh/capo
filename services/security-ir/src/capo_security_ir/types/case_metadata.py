@@ -11,21 +11,21 @@ CaseMetadata: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseMetadata) -> list:
+def _serialize_json(value: CaseMetadata) -> list:
     import capo_security_ir.types.case_metadata_entry
 
     out: list = []
     for item in value:
-        out.append(capo_security_ir.types.case_metadata_entry.serialize_json(item))
+        out.append(capo_security_ir.types.case_metadata_entry._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CaseMetadata:
+def _deserialize_json(data: list) -> CaseMetadata:
     import capo_security_ir.types.case_metadata_entry
 
     out: CaseMetadata = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_security_ir.types.case_metadata_entry.deserialize_json(item))
+        out.append(capo_security_ir.types.case_metadata_entry._deserialize_json(item))
     return out

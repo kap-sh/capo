@@ -9,9 +9,9 @@ CompressionEnum: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompressionEnum) -> str:
+def _serialize_aws_json_1_1(value: CompressionEnum) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CompressionEnum:
+def _deserialize_aws_json_1_1(data: str) -> CompressionEnum:
     return cast(CompressionEnum, data)

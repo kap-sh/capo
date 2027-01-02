@@ -33,21 +33,21 @@ class InlineAgentTracePart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InlineAgentTracePart:
+def _deserialize_json(data: dict) -> InlineAgentTracePart:
     out: InlineAgentTracePart = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
     if data.get("trace") is not None:
         import capo_bedrock_agent_runtime.types.trace
 
-        out["trace"] = capo_bedrock_agent_runtime.types.trace.deserialize_json(
+        out["trace"] = capo_bedrock_agent_runtime.types.trace._deserialize_json(
             data["trace"]
         )
     if data.get("callerChain") is not None:
         import capo_bedrock_agent_runtime.types.caller_chain
 
         out["caller_chain"] = (
-            capo_bedrock_agent_runtime.types.caller_chain.deserialize_json(
+            capo_bedrock_agent_runtime.types.caller_chain._deserialize_json(
                 data["callerChain"]
             )
         )
@@ -62,10 +62,10 @@ def deserialize_json(data: dict) -> InlineAgentTracePart:
     return out
 
 
-def deserialize_event_json(message: Message) -> InlineAgentTracePart:
+def _deserialize_event_json(message: Message) -> InlineAgentTracePart:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: InlineAgentTracePart = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

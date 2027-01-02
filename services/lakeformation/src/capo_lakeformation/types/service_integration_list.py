@@ -11,18 +11,18 @@ ServiceIntegrationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceIntegrationList) -> list:
+def _serialize_json(value: ServiceIntegrationList) -> list:
     import capo_lakeformation.types.service_integration_union
 
     out: list = []
     for item in value:
         out.append(
-            capo_lakeformation.types.service_integration_union.serialize_json(item)
+            capo_lakeformation.types.service_integration_union._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ServiceIntegrationList:
+def _deserialize_json(data: list) -> ServiceIntegrationList:
     import capo_lakeformation.types.service_integration_union
 
     out: ServiceIntegrationList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> ServiceIntegrationList:
         if item is None:
             continue
         out.append(
-            capo_lakeformation.types.service_integration_union.deserialize_json(item)
+            capo_lakeformation.types.service_integration_union._deserialize_json(item)
         )
     return out

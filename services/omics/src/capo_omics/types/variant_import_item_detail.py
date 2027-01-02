@@ -20,7 +20,7 @@ class VariantImportItemDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VariantImportItemDetail:
+def _deserialize_json(data: dict) -> VariantImportItemDetail:
     out: VariantImportItemDetail = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]

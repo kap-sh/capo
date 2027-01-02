@@ -70,14 +70,14 @@ class FileCacheCreating(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FileCacheCreating:
+def _deserialize_aws_json_1_1(data: dict) -> FileCacheCreating:
     out: FileCacheCreating = {}  # type: ignore[typeddict-item]
     if data.get("OwnerId") is not None:
         out["owner_id"] = data["OwnerId"]
     if data.get("CreationTime") is not None:
         import capo_fsx.types.creation_time
 
-        out["creation_time"] = capo_fsx.types.creation_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_fsx.types.creation_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("FileCacheId") is not None:
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileCacheCreating:
         import capo_fsx.types.file_cache_type
 
         out["file_cache_type"] = (
-            capo_fsx.types.file_cache_type.deserialize_aws_json_1_1(
+            capo_fsx.types.file_cache_type._deserialize_aws_json_1_1(
                 data["FileCacheType"]
             )
         )
@@ -95,14 +95,16 @@ def deserialize_aws_json_1_1(data: dict) -> FileCacheCreating:
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.file_cache_lifecycle
 
-        out["lifecycle"] = capo_fsx.types.file_cache_lifecycle.deserialize_aws_json_1_1(
-            data["Lifecycle"]
+        out["lifecycle"] = (
+            capo_fsx.types.file_cache_lifecycle._deserialize_aws_json_1_1(
+                data["Lifecycle"]
+            )
         )
     if data.get("FailureDetails") is not None:
         import capo_fsx.types.file_cache_failure_details
 
         out["failure_details"] = (
-            capo_fsx.types.file_cache_failure_details.deserialize_aws_json_1_1(
+            capo_fsx.types.file_cache_failure_details._deserialize_aws_json_1_1(
                 data["FailureDetails"]
             )
         )
@@ -113,14 +115,14 @@ def deserialize_aws_json_1_1(data: dict) -> FileCacheCreating:
     if data.get("SubnetIds") is not None:
         import capo_fsx.types.subnet_ids
 
-        out["subnet_ids"] = capo_fsx.types.subnet_ids.deserialize_aws_json_1_1(
+        out["subnet_ids"] = capo_fsx.types.subnet_ids._deserialize_aws_json_1_1(
             data["SubnetIds"]
         )
     if data.get("NetworkInterfaceIds") is not None:
         import capo_fsx.types.network_interface_ids
 
         out["network_interface_ids"] = (
-            capo_fsx.types.network_interface_ids.deserialize_aws_json_1_1(
+            capo_fsx.types.network_interface_ids._deserialize_aws_json_1_1(
                 data["NetworkInterfaceIds"]
             )
         )
@@ -133,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileCacheCreating:
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("CopyTagsToDataRepositoryAssociations") is not None:
         out["copy_tags_to_data_repository_associations"] = data[
             "CopyTagsToDataRepositoryAssociations"
@@ -142,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileCacheCreating:
         import capo_fsx.types.file_cache_lustre_configuration
 
         out["lustre_configuration"] = (
-            capo_fsx.types.file_cache_lustre_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.file_cache_lustre_configuration._deserialize_aws_json_1_1(
                 data["LustreConfiguration"]
             )
         )
@@ -150,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileCacheCreating:
         import capo_fsx.types.data_repository_association_ids
 
         out["data_repository_association_ids"] = (
-            capo_fsx.types.data_repository_association_ids.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_association_ids._deserialize_aws_json_1_1(
                 data["DataRepositoryAssociationIds"]
             )
         )

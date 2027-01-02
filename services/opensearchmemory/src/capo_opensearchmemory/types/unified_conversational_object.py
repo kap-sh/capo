@@ -14,23 +14,23 @@ class UnifiedConversationalObject(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UnifiedConversationalObject) -> dict:
+def _serialize_aws_json_1_0(value: UnifiedConversationalObject) -> dict:
     out: dict = {}
     import capo_opensearchmemory.types.message_list
 
-    out["messages"] = capo_opensearchmemory.types.message_list.serialize_aws_json_1_0(
+    out["messages"] = capo_opensearchmemory.types.message_list._serialize_aws_json_1_0(
         value["messages"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> UnifiedConversationalObject:
+def _deserialize_aws_json_1_0(data: dict) -> UnifiedConversationalObject:
     out: UnifiedConversationalObject = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:
         import capo_opensearchmemory.types.message_list
 
         out["messages"] = (
-            capo_opensearchmemory.types.message_list.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.message_list._deserialize_aws_json_1_0(
                 data["messages"]
             )
         )
@@ -39,12 +39,12 @@ def deserialize_aws_json_1_0(data: dict) -> UnifiedConversationalObject:
     return out
 
 
-def redact_sensitive(value: UnifiedConversationalObject) -> dict[str, Any]:
+def _redact_sensitive(value: UnifiedConversationalObject) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_opensearchmemory.types.message_list
 
-        out["messages"] = capo_opensearchmemory.types.message_list.redact_sensitive(
+        out["messages"] = capo_opensearchmemory.types.message_list._redact_sensitive(
             value["messages"]
         )
     return out

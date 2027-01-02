@@ -20,22 +20,24 @@ class ListJobsFilterTerm(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListJobsFilterTerm) -> dict:
+def _serialize_json(value: ListJobsFilterTerm) -> dict:
     out: dict = {}
     if "comparator" in value:
         import capo_macie2.types.job_comparator
 
-        out["comparator"] = capo_macie2.types.job_comparator.serialize_json(
+        out["comparator"] = capo_macie2.types.job_comparator._serialize_json(
             value["comparator"]
         )
     if "key" in value:
         import capo_macie2.types.list_jobs_filter_key
 
-        out["key"] = capo_macie2.types.list_jobs_filter_key.serialize_json(value["key"])
+        out["key"] = capo_macie2.types.list_jobs_filter_key._serialize_json(
+            value["key"]
+        )
     if "values" in value:
         import capo_macie2.types.__list_of__string
 
-        out["values"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["values"] = capo_macie2.types.__list_of__string._serialize_json(
             value["values"]
         )
     return out

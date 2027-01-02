@@ -11,21 +11,23 @@ TargetResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetResourceList) -> list:
+def _serialize_json(value: TargetResourceList) -> list:
     import capo_networkflowmonitor.types.target_resource
 
     out: list = []
     for item in value:
-        out.append(capo_networkflowmonitor.types.target_resource.serialize_json(item))
+        out.append(capo_networkflowmonitor.types.target_resource._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TargetResourceList:
+def _deserialize_json(data: list) -> TargetResourceList:
     import capo_networkflowmonitor.types.target_resource
 
     out: TargetResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkflowmonitor.types.target_resource.deserialize_json(item))
+        out.append(
+            capo_networkflowmonitor.types.target_resource._deserialize_json(item)
+        )
     return out

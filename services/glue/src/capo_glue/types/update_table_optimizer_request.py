@@ -27,20 +27,20 @@ class UpdateTableOptimizerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTableOptimizerRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTableOptimizerRequest) -> dict:
     out: dict = {}
     out["CatalogId"] = value["catalog_id"]
     out["DatabaseName"] = value["database_name"]
     out["TableName"] = value["table_name"]
     import capo_glue.types.table_optimizer_type
 
-    out["Type"] = capo_glue.types.table_optimizer_type.serialize_aws_json_1_1(
+    out["Type"] = capo_glue.types.table_optimizer_type._serialize_aws_json_1_1(
         value["type"]
     )
     import capo_glue.types.table_optimizer_configuration
 
     out["TableOptimizerConfiguration"] = (
-        capo_glue.types.table_optimizer_configuration.serialize_aws_json_1_1(
+        capo_glue.types.table_optimizer_configuration._serialize_aws_json_1_1(
             value["table_optimizer_configuration"]
         )
     )

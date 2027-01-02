@@ -11,7 +11,7 @@ GetUsageLinesEstimatedCostLineItemList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> GetUsageLinesEstimatedCostLineItemList:
+def _deserialize_aws_json_1_0(data: list) -> GetUsageLinesEstimatedCostLineItemList:
     import capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_line_item
 
     out: GetUsageLinesEstimatedCostLineItemList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> GetUsageLinesEstimatedCostLineItemLi
         if item is None:
             continue
         out.append(
-            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_line_item.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_line_item._deserialize_aws_json_1_0(
                 item
             )
         )

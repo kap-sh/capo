@@ -26,7 +26,7 @@ class KeyPair(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> KeyPair:
+def _deserialize_ec2_query(el: Element) -> KeyPair:
     out: KeyPair = {}  # type: ignore[typeddict-item]
     child_key_pair_id = el.find("keyPairId")
     if child_key_pair_id is not None:
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> KeyPair:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_key_name = el.find("keyName")
     if child_key_name is not None:
         out["key_name"] = str(child_key_name.text or "")
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> KeyPair:
     return out
 
 
-def redact_sensitive(value: KeyPair) -> dict[str, Any]:
+def _redact_sensitive(value: KeyPair) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_material" in value:
         out["key_material"] = "*** Sensitive Data Redacted ***"

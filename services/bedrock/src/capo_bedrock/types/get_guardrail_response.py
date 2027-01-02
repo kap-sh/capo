@@ -93,7 +93,7 @@ class GetGuardrailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetGuardrailResponse:
+def _deserialize_json(data: dict) -> GetGuardrailResponse:
     out: GetGuardrailResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> GetGuardrailResponse:
     if data.get("status") is not None:
         import capo_bedrock.types.guardrail_status
 
-        out["status"] = capo_bedrock.types.guardrail_status.deserialize_json(
+        out["status"] = capo_bedrock.types.guardrail_status._deserialize_json(
             data["status"]
         )
     else:
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> GetGuardrailResponse:
         import capo_bedrock.types.guardrail_topic_policy
 
         out["topic_policy"] = (
-            capo_bedrock.types.guardrail_topic_policy.deserialize_json(
+            capo_bedrock.types.guardrail_topic_policy._deserialize_json(
                 data["topicPolicy"]
             )
         )
@@ -137,21 +137,21 @@ def deserialize_json(data: dict) -> GetGuardrailResponse:
         import capo_bedrock.types.guardrail_content_policy
 
         out["content_policy"] = (
-            capo_bedrock.types.guardrail_content_policy.deserialize_json(
+            capo_bedrock.types.guardrail_content_policy._deserialize_json(
                 data["contentPolicy"]
             )
         )
     if data.get("wordPolicy") is not None:
         import capo_bedrock.types.guardrail_word_policy
 
-        out["word_policy"] = capo_bedrock.types.guardrail_word_policy.deserialize_json(
+        out["word_policy"] = capo_bedrock.types.guardrail_word_policy._deserialize_json(
             data["wordPolicy"]
         )
     if data.get("sensitiveInformationPolicy") is not None:
         import capo_bedrock.types.guardrail_sensitive_information_policy
 
         out["sensitive_information_policy"] = (
-            capo_bedrock.types.guardrail_sensitive_information_policy.deserialize_json(
+            capo_bedrock.types.guardrail_sensitive_information_policy._deserialize_json(
                 data["sensitiveInformationPolicy"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> GetGuardrailResponse:
         import capo_bedrock.types.guardrail_contextual_grounding_policy
 
         out["contextual_grounding_policy"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_policy.deserialize_json(
+            capo_bedrock.types.guardrail_contextual_grounding_policy._deserialize_json(
                 data["contextualGroundingPolicy"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> GetGuardrailResponse:
         import capo_bedrock.types.guardrail_automated_reasoning_policy
 
         out["automated_reasoning_policy"] = (
-            capo_bedrock.types.guardrail_automated_reasoning_policy.deserialize_json(
+            capo_bedrock.types.guardrail_automated_reasoning_policy._deserialize_json(
                 data["automatedReasoningPolicy"]
             )
         )
@@ -175,14 +175,14 @@ def deserialize_json(data: dict) -> GetGuardrailResponse:
         import capo_bedrock.types.guardrail_cross_region_details
 
         out["cross_region_details"] = (
-            capo_bedrock.types.guardrail_cross_region_details.deserialize_json(
+            capo_bedrock.types.guardrail_cross_region_details._deserialize_json(
                 data["crossRegionDetails"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["created_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -192,7 +192,7 @@ def deserialize_json(data: dict) -> GetGuardrailResponse:
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -203,7 +203,7 @@ def deserialize_json(data: dict) -> GetGuardrailResponse:
         import capo_bedrock.types.guardrail_status_reasons
 
         out["status_reasons"] = (
-            capo_bedrock.types.guardrail_status_reasons.deserialize_json(
+            capo_bedrock.types.guardrail_status_reasons._deserialize_json(
                 data["statusReasons"]
             )
         )
@@ -211,7 +211,7 @@ def deserialize_json(data: dict) -> GetGuardrailResponse:
         import capo_bedrock.types.guardrail_failure_recommendations
 
         out["failure_recommendations"] = (
-            capo_bedrock.types.guardrail_failure_recommendations.deserialize_json(
+            capo_bedrock.types.guardrail_failure_recommendations._deserialize_json(
                 data["failureRecommendations"]
             )
         )
@@ -228,7 +228,7 @@ def deserialize_json(data: dict) -> GetGuardrailResponse:
     return out
 
 
-def redact_sensitive(value: GetGuardrailResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetGuardrailResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -238,7 +238,7 @@ def redact_sensitive(value: GetGuardrailResponse) -> dict[str, Any]:
         import capo_bedrock.types.guardrail_topic_policy
 
         out["topic_policy"] = (
-            capo_bedrock.types.guardrail_topic_policy.redact_sensitive(
+            capo_bedrock.types.guardrail_topic_policy._redact_sensitive(
                 value["topic_policy"]
             )
         )
@@ -246,21 +246,21 @@ def redact_sensitive(value: GetGuardrailResponse) -> dict[str, Any]:
         import capo_bedrock.types.guardrail_content_policy
 
         out["content_policy"] = (
-            capo_bedrock.types.guardrail_content_policy.redact_sensitive(
+            capo_bedrock.types.guardrail_content_policy._redact_sensitive(
                 value["content_policy"]
             )
         )
     if "word_policy" in value:
         import capo_bedrock.types.guardrail_word_policy
 
-        out["word_policy"] = capo_bedrock.types.guardrail_word_policy.redact_sensitive(
+        out["word_policy"] = capo_bedrock.types.guardrail_word_policy._redact_sensitive(
             value["word_policy"]
         )
     if "contextual_grounding_policy" in value:
         import capo_bedrock.types.guardrail_contextual_grounding_policy
 
         out["contextual_grounding_policy"] = (
-            capo_bedrock.types.guardrail_contextual_grounding_policy.redact_sensitive(
+            capo_bedrock.types.guardrail_contextual_grounding_policy._redact_sensitive(
                 value["contextual_grounding_policy"]
             )
         )
@@ -268,7 +268,7 @@ def redact_sensitive(value: GetGuardrailResponse) -> dict[str, Any]:
         import capo_bedrock.types.guardrail_status_reasons
 
         out["status_reasons"] = (
-            capo_bedrock.types.guardrail_status_reasons.redact_sensitive(
+            capo_bedrock.types.guardrail_status_reasons._redact_sensitive(
                 value["status_reasons"]
             )
         )
@@ -276,7 +276,7 @@ def redact_sensitive(value: GetGuardrailResponse) -> dict[str, Any]:
         import capo_bedrock.types.guardrail_failure_recommendations
 
         out["failure_recommendations"] = (
-            capo_bedrock.types.guardrail_failure_recommendations.redact_sensitive(
+            capo_bedrock.types.guardrail_failure_recommendations._redact_sensitive(
                 value["failure_recommendations"]
             )
         )

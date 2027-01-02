@@ -11,21 +11,21 @@ UpdateResourcePermissionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourcePermissionList) -> list:
+def _serialize_json(value: UpdateResourcePermissionList) -> list:
     import capo_quicksight.types.resource_permission
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.resource_permission.serialize_json(item))
+        out.append(capo_quicksight.types.resource_permission._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> UpdateResourcePermissionList:
+def _deserialize_json(data: list) -> UpdateResourcePermissionList:
     import capo_quicksight.types.resource_permission
 
     out: UpdateResourcePermissionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.resource_permission.deserialize_json(item))
+        out.append(capo_quicksight.types.resource_permission._deserialize_json(item))
     return out

@@ -56,7 +56,7 @@ class ModifyTargetGroupInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyTargetGroupInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -65,7 +65,7 @@ def serialize_query(
     if "health_check_protocol" in value:
         import capo_elastic_load_balancing_v2.types.protocol_enum
 
-        capo_elastic_load_balancing_v2.types.protocol_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.protocol_enum._serialize_query(
             value["health_check_protocol"], pairs, f"{key_prefix}HealthCheckProtocol"
         )
     if "health_check_port" in value:
@@ -110,6 +110,6 @@ def serialize_query(
     if "matcher" in value:
         import capo_elastic_load_balancing_v2.types.matcher
 
-        capo_elastic_load_balancing_v2.types.matcher.serialize_query(
+        capo_elastic_load_balancing_v2.types.matcher._serialize_query(
             value["matcher"], pairs, f"{key_prefix}Matcher"
         )

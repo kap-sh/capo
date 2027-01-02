@@ -26,7 +26,7 @@ class AllocateConnectionOnInterconnectRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AllocateConnectionOnInterconnectRequest) -> dict:
+def _serialize_aws_json_1_1(value: AllocateConnectionOnInterconnectRequest) -> dict:
     out: dict = {}
     out["bandwidth"] = value["bandwidth"]
     out["connectionName"] = value["connection_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: AllocateConnectionOnInterconnectRequest) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AllocateConnectionOnInterconnectRequest) -> dict:
+def _serialize_cbor(value: AllocateConnectionOnInterconnectRequest) -> dict:
     out: dict = {}
     out["bandwidth"] = value["bandwidth"]
     out["connectionName"] = value["connection_name"]

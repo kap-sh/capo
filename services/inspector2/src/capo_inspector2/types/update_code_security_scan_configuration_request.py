@@ -19,13 +19,13 @@ class UpdateCodeSecurityScanConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCodeSecurityScanConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateCodeSecurityScanConfigurationRequest) -> dict:
     out: dict = {}
     out["scanConfigurationArn"] = value["scan_configuration_arn"]
     import capo_inspector2.types.code_security_scan_configuration
 
     out["configuration"] = (
-        capo_inspector2.types.code_security_scan_configuration.serialize_json(
+        capo_inspector2.types.code_security_scan_configuration._serialize_json(
             value["configuration"]
         )
     )

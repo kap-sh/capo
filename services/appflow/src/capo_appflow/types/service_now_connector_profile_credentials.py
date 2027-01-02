@@ -22,7 +22,7 @@ class ServiceNowConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNowConnectorProfileCredentials) -> dict:
+def _serialize_json(value: ServiceNowConnectorProfileCredentials) -> dict:
     out: dict = {}
     if "username" in value:
         out["username"] = value["username"]
@@ -32,14 +32,14 @@ def serialize_json(value: ServiceNowConnectorProfileCredentials) -> dict:
         import capo_appflow.types.o_auth2_credentials
 
         out["oAuth2Credentials"] = (
-            capo_appflow.types.o_auth2_credentials.serialize_json(
+            capo_appflow.types.o_auth2_credentials._serialize_json(
                 value["o_auth2_credentials"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ServiceNowConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceNowConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"
@@ -47,7 +47,7 @@ def redact_sensitive(value: ServiceNowConnectorProfileCredentials) -> dict[str, 
         import capo_appflow.types.o_auth2_credentials
 
         out["o_auth2_credentials"] = (
-            capo_appflow.types.o_auth2_credentials.redact_sensitive(
+            capo_appflow.types.o_auth2_credentials._redact_sensitive(
                 value["o_auth2_credentials"]
             )
         )

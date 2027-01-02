@@ -19,21 +19,21 @@ class AdvancedEventSelector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdvancedEventSelector) -> dict:
+def _serialize_aws_json_1_1(value: AdvancedEventSelector) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     import capo_cloudtrail.types.advanced_field_selectors
 
     out["FieldSelectors"] = (
-        capo_cloudtrail.types.advanced_field_selectors.serialize_aws_json_1_1(
+        capo_cloudtrail.types.advanced_field_selectors._serialize_aws_json_1_1(
             value["field_selectors"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdvancedEventSelector:
+def _deserialize_aws_json_1_1(data: dict) -> AdvancedEventSelector:
     out: AdvancedEventSelector = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdvancedEventSelector:
         import capo_cloudtrail.types.advanced_field_selectors
 
         out["field_selectors"] = (
-            capo_cloudtrail.types.advanced_field_selectors.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.advanced_field_selectors._deserialize_aws_json_1_1(
                 data["FieldSelectors"]
             )
         )

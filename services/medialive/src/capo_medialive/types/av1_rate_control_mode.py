@@ -10,9 +10,9 @@ Av1RateControlMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Av1RateControlMode) -> str:
+def _serialize_json(value: Av1RateControlMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Av1RateControlMode:
+def _deserialize_json(data: str) -> Av1RateControlMode:
     return cast(Av1RateControlMode, data)

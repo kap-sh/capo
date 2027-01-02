@@ -17,13 +17,13 @@ class DisassociateReplicationGroupMemberAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisassociateReplicationGroupMemberAction) -> dict:
+def _serialize_aws_json_1_0(value: DisassociateReplicationGroupMemberAction) -> dict:
     out: dict = {}
     out["RegionName"] = value["region_name"]
     import capo_dynamodb.types.disassociation_mode
 
     out["DisassociationMode"] = (
-        capo_dynamodb.types.disassociation_mode.serialize_aws_json_1_0(
+        capo_dynamodb.types.disassociation_mode._serialize_aws_json_1_0(
             value["disassociation_mode"]
         )
     )

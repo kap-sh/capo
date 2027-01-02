@@ -69,13 +69,13 @@ class GeocodeParsedQueryAddressComponents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
+def _deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
     out: GeocodeParsedQueryAddressComponents = {}  # type: ignore[typeddict-item]
     if data.get("Country") is not None:
         import capo_geo_places.types.parsed_query_component_list
 
         out["country"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["Country"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["region"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["Region"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["sub_region"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["SubRegion"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["locality"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["Locality"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["district"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["District"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["sub_district"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["SubDistrict"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["postal_code"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["PostalCode"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["block"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["Block"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["sub_block"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["SubBlock"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["street"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["Street"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["address_number"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["AddressNumber"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["building"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["Building"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_secondary_address_component_list
 
         out["secondary_address_components"] = (
-            capo_geo_places.types.parsed_query_secondary_address_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_secondary_address_component_list._deserialize_json(
                 data["SecondaryAddressComponents"]
             )
         )
@@ -179,20 +179,20 @@ def deserialize_json(data: dict) -> GeocodeParsedQueryAddressComponents:
         import capo_geo_places.types.parsed_query_component_list
 
         out["other_components"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["OtherComponents"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, Any]:
+def _redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "country" in value:
         import capo_geo_places.types.parsed_query_component_list
 
         out["country"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["country"]
             )
         )
@@ -200,7 +200,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["region"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["region"]
             )
         )
@@ -208,7 +208,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["sub_region"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["sub_region"]
             )
         )
@@ -216,7 +216,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["locality"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["locality"]
             )
         )
@@ -224,7 +224,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["district"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["district"]
             )
         )
@@ -232,7 +232,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["sub_district"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["sub_district"]
             )
         )
@@ -240,7 +240,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["postal_code"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["postal_code"]
             )
         )
@@ -248,7 +248,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["block"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["block"]
             )
         )
@@ -256,7 +256,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["sub_block"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["sub_block"]
             )
         )
@@ -264,7 +264,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["street"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["street"]
             )
         )
@@ -272,7 +272,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["address_number"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["address_number"]
             )
         )
@@ -280,7 +280,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["building"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["building"]
             )
         )
@@ -288,7 +288,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_secondary_address_component_list
 
         out["secondary_address_components"] = (
-            capo_geo_places.types.parsed_query_secondary_address_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_secondary_address_component_list._redact_sensitive(
                 value["secondary_address_components"]
             )
         )
@@ -296,7 +296,7 @@ def redact_sensitive(value: GeocodeParsedQueryAddressComponents) -> dict[str, An
         import capo_geo_places.types.parsed_query_component_list
 
         out["other_components"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["other_components"]
             )
         )

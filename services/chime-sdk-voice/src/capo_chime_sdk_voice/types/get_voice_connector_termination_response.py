@@ -14,23 +14,23 @@ class GetVoiceConnectorTerminationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetVoiceConnectorTerminationResponse:
+def _deserialize_json(data: dict) -> GetVoiceConnectorTerminationResponse:
     out: GetVoiceConnectorTerminationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Termination") is not None:
         import capo_chime_sdk_voice.types.termination
 
-        out["termination"] = capo_chime_sdk_voice.types.termination.deserialize_json(
+        out["termination"] = capo_chime_sdk_voice.types.termination._deserialize_json(
             data["Termination"]
         )
     return out
 
 
-def redact_sensitive(value: GetVoiceConnectorTerminationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetVoiceConnectorTerminationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "termination" in value:
         import capo_chime_sdk_voice.types.termination
 
-        out["termination"] = capo_chime_sdk_voice.types.termination.redact_sensitive(
+        out["termination"] = capo_chime_sdk_voice.types.termination._redact_sensitive(
             value["termination"]
         )
     return out

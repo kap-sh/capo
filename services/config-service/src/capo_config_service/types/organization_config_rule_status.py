@@ -27,7 +27,7 @@ class OrganizationConfigRuleStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRuleStatus:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRuleStatus:
     out: OrganizationConfigRuleStatus = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationConfigRuleName") is not None:
         out["organization_config_rule_name"] = data["OrganizationConfigRuleName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRuleStatus:
         import capo_config_service.types.organization_rule_status
 
         out["organization_rule_status"] = (
-            capo_config_service.types.organization_rule_status.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_rule_status._deserialize_aws_json_1_1(
                 data["OrganizationRuleStatus"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRuleStatus:
         import capo_config_service.types.date
 
         out["last_update_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastUpdateTime"]
             )
         )

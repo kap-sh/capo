@@ -17,7 +17,7 @@ class DeleteLogStreamRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteLogStreamRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteLogStreamRequest) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     out["logStreamName"] = value["log_stream_name"]

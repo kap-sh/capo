@@ -16,13 +16,13 @@ class OutputGroupDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutputGroupDetail:
+def _deserialize_json(data: dict) -> OutputGroupDetail:
     out: OutputGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("outputDetails") is not None:
         import capo_mediaconvert.types.__list_of_output_detail
 
         out["output_details"] = (
-            capo_mediaconvert.types.__list_of_output_detail.deserialize_json(
+            capo_mediaconvert.types.__list_of_output_detail._deserialize_json(
                 data["outputDetails"]
             )
         )

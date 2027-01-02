@@ -12,9 +12,9 @@ OAuth2GrantType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OAuth2GrantType) -> str:
+def _serialize_aws_json_1_1(value: OAuth2GrantType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OAuth2GrantType:
+def _deserialize_aws_json_1_1(data: str) -> OAuth2GrantType:
     return cast(OAuth2GrantType, data)

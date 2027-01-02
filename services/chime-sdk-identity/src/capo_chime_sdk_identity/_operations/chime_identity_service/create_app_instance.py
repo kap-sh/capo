@@ -40,35 +40,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_chime_sdk_identity.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_chime_sdk_identity.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_chime_sdk_identity.errors.conflict_exception.ConflictException.from_json(
+            raise capo_chime_sdk_identity.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_chime_sdk_identity.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_chime_sdk_identity.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "ResourceLimitExceededException":
-            raise capo_chime_sdk_identity.errors.resource_limit_exceeded_exception.ResourceLimitExceededException.from_json(
+            raise capo_chime_sdk_identity.errors.resource_limit_exceeded_exception.ResourceLimitExceededException._from_json(
                 data, message, response=response
             )
         case "ServiceFailureException":
-            raise capo_chime_sdk_identity.errors.service_failure_exception.ServiceFailureException.from_json(
+            raise capo_chime_sdk_identity.errors.service_failure_exception.ServiceFailureException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_chime_sdk_identity.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_chime_sdk_identity.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottledClientException":
-            raise capo_chime_sdk_identity.errors.throttled_client_exception.ThrottledClientException.from_json(
+            raise capo_chime_sdk_identity.errors.throttled_client_exception.ThrottledClientException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedClientException":
-            raise capo_chime_sdk_identity.errors.unauthorized_client_exception.UnauthorizedClientException.from_json(
+            raise capo_chime_sdk_identity.errors.unauthorized_client_exception.UnauthorizedClientException._from_json(
                 data, message, response=response
             )
         case _:
@@ -80,7 +80,7 @@ def handle_response(
 ) -> (
     capo_chime_sdk_identity.types.create_app_instance_response.CreateAppInstanceResponse
 ):
-    out: capo_chime_sdk_identity.types.create_app_instance_response.CreateAppInstanceResponse = capo_chime_sdk_identity.types.create_app_instance_response.deserialize_json(
+    out: capo_chime_sdk_identity.types.create_app_instance_response.CreateAppInstanceResponse = capo_chime_sdk_identity.types.create_app_instance_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -91,7 +91,7 @@ async def async_handle_response(
 ) -> (
     capo_chime_sdk_identity.types.create_app_instance_response.CreateAppInstanceResponse
 ):
-    out: capo_chime_sdk_identity.types.create_app_instance_response.CreateAppInstanceResponse = capo_chime_sdk_identity.types.create_app_instance_response.deserialize_json(
+    out: capo_chime_sdk_identity.types.create_app_instance_response.CreateAppInstanceResponse = capo_chime_sdk_identity.types.create_app_instance_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -141,7 +141,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_chime_sdk_identity.types.create_app_instance_request.serialize_json(
+        capo_chime_sdk_identity.types.create_app_instance_request._serialize_json(
             input_
         ),
         allow_nan=False,

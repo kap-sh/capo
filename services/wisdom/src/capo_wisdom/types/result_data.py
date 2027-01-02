@@ -22,7 +22,7 @@ class ResultData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResultData:
+def _deserialize_json(data: dict) -> ResultData:
     out: ResultData = {}  # type: ignore[typeddict-item]
     if data.get("resultId") is not None:
         out["result_id"] = data["resultId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ResultData:
     if data.get("document") is not None:
         import capo_wisdom.types.document
 
-        out["document"] = capo_wisdom.types.document.deserialize_json(data["document"])
+        out["document"] = capo_wisdom.types.document._deserialize_json(data["document"])
     else:
         raise DeserializationError("ResultData.document required")
     if data.get("relevanceScore") is not None:
@@ -41,10 +41,12 @@ def deserialize_json(data: dict) -> ResultData:
     return out
 
 
-def redact_sensitive(value: ResultData) -> dict[str, Any]:
+def _redact_sensitive(value: ResultData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document" in value:
         import capo_wisdom.types.document
 
-        out["document"] = capo_wisdom.types.document.redact_sensitive(value["document"])
+        out["document"] = capo_wisdom.types.document._redact_sensitive(
+            value["document"]
+        )
     return out

@@ -24,7 +24,7 @@ class GlueRunConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GlueRunConfigurationOutput:
+def _deserialize_json(data: dict) -> GlueRunConfigurationOutput:
     out: GlueRunConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> GlueRunConfigurationOutput:
         import capo_datazone.types.relational_filter_configurations
 
         out["relational_filter_configurations"] = (
-            capo_datazone.types.relational_filter_configurations.deserialize_json(
+            capo_datazone.types.relational_filter_configurations._deserialize_json(
                 data["relationalFilterConfigurations"]
             )
         )

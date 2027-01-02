@@ -21,7 +21,7 @@ class GetRecommendationReportDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecommendationReportDetailsResponse:
+def _deserialize_json(data: dict) -> GetRecommendationReportDetailsResponse:
     out: GetRecommendationReportDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> GetRecommendationReportDetailsResponse:
         import capo_migrationhubstrategy.types.recommendation_report_details
 
         out["recommendation_report_details"] = (
-            capo_migrationhubstrategy.types.recommendation_report_details.deserialize_json(
+            capo_migrationhubstrategy.types.recommendation_report_details._deserialize_json(
                 data["recommendationReportDetails"]
             )
         )

@@ -16,12 +16,14 @@ class MediaStreamAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaStreamAttributesRequest) -> dict:
+def _serialize_json(value: MediaStreamAttributesRequest) -> dict:
     out: dict = {}
     if "fmtp" in value:
         import capo_mediaconnect.types.fmtp_request
 
-        out["fmtp"] = capo_mediaconnect.types.fmtp_request.serialize_json(value["fmtp"])
+        out["fmtp"] = capo_mediaconnect.types.fmtp_request._serialize_json(
+            value["fmtp"]
+        )
     if "lang" in value:
         out["lang"] = value["lang"]
     return out

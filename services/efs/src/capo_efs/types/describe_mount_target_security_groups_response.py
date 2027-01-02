@@ -14,12 +14,12 @@ class DescribeMountTargetSecurityGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeMountTargetSecurityGroupsResponse:
+def _deserialize_json(data: dict) -> DescribeMountTargetSecurityGroupsResponse:
     out: DescribeMountTargetSecurityGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecurityGroups") is not None:
         import capo_efs.types.security_groups
 
-        out["security_groups"] = capo_efs.types.security_groups.deserialize_json(
+        out["security_groups"] = capo_efs.types.security_groups._deserialize_json(
             data["SecurityGroups"]
         )
     else:

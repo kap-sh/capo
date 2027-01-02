@@ -19,13 +19,13 @@ class ListConnectorScanConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConnectorScanConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListConnectorScanConfigurationsResponse:
     out: ListConnectorScanConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("scanConfigurations") is not None:
         import capo_inspector2.types.connector_scan_configuration_item_list
 
         out["scan_configurations"] = (
-            capo_inspector2.types.connector_scan_configuration_item_list.deserialize_json(
+            capo_inspector2.types.connector_scan_configuration_item_list._deserialize_json(
                 data["scanConfigurations"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ListConnectorScanConfigurationsResponse:
     return out
 
 
-def redact_sensitive(value: ListConnectorScanConfigurationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListConnectorScanConfigurationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

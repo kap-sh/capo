@@ -8,7 +8,7 @@ class GetSMSSandboxAccountStatusInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetSMSSandboxAccountStatusInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     pass

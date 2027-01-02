@@ -19,14 +19,14 @@ class RecommendationDiversityConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationDiversityConfig) -> dict:
+def _serialize_json(value: RecommendationDiversityConfig) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "values" in value:
         import capo_customer_profiles.types.diversity_values_map
 
         out["Values"] = (
-            capo_customer_profiles.types.diversity_values_map.serialize_json(
+            capo_customer_profiles.types.diversity_values_map._serialize_json(
                 value["values"]
             )
         )

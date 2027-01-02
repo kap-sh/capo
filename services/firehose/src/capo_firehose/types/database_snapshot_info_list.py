@@ -11,7 +11,7 @@ DatabaseSnapshotInfoList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DatabaseSnapshotInfoList:
+def _deserialize_aws_json_1_1(data: list) -> DatabaseSnapshotInfoList:
     import capo_firehose.types.database_snapshot_info
 
     out: DatabaseSnapshotInfoList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> DatabaseSnapshotInfoList:
         if item is None:
             continue
         out.append(
-            capo_firehose.types.database_snapshot_info.deserialize_aws_json_1_1(item)
+            capo_firehose.types.database_snapshot_info._deserialize_aws_json_1_1(item)
         )
     return out

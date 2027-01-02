@@ -9,10 +9,10 @@ QueueTypes: TypeAlias = list["capo_connect.types.queue_type.QueueType"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueTypes) -> list:
+def _serialize_json(value: QueueTypes) -> list:
     import capo_connect.types.queue_type
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.queue_type.serialize_json(item))
+        out.append(capo_connect.types.queue_type._serialize_json(item))
     return out

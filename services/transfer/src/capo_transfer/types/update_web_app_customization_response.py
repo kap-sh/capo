@@ -14,7 +14,7 @@ class UpdateWebAppCustomizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateWebAppCustomizationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateWebAppCustomizationResponse:
     out: UpdateWebAppCustomizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("WebAppId") is not None:
         out["web_app_id"] = data["WebAppId"]

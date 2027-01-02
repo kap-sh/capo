@@ -24,7 +24,7 @@ class AwsWafv2CustomResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2CustomResponseDetails) -> dict:
+def _serialize_json(value: AwsWafv2CustomResponseDetails) -> dict:
     out: dict = {}
     if "custom_response_body_key" in value:
         out["CustomResponseBodyKey"] = value["custom_response_body_key"]
@@ -34,14 +34,14 @@ def serialize_json(value: AwsWafv2CustomResponseDetails) -> dict:
         import capo_securityhub.types.aws_wafv2_insert_headers_list
 
         out["ResponseHeaders"] = (
-            capo_securityhub.types.aws_wafv2_insert_headers_list.serialize_json(
+            capo_securityhub.types.aws_wafv2_insert_headers_list._serialize_json(
                 value["response_headers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafv2CustomResponseDetails:
+def _deserialize_json(data: dict) -> AwsWafv2CustomResponseDetails:
     out: AwsWafv2CustomResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("CustomResponseBodyKey") is not None:
         out["custom_response_body_key"] = data["CustomResponseBodyKey"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> AwsWafv2CustomResponseDetails:
         import capo_securityhub.types.aws_wafv2_insert_headers_list
 
         out["response_headers"] = (
-            capo_securityhub.types.aws_wafv2_insert_headers_list.deserialize_json(
+            capo_securityhub.types.aws_wafv2_insert_headers_list._deserialize_json(
                 data["ResponseHeaders"]
             )
         )

@@ -17,6 +17,6 @@ class CancelIngestionJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelIngestionJobRequest) -> dict:
+def _serialize_json(value: CancelIngestionJobRequest) -> dict:
     out: dict = {}
     return out

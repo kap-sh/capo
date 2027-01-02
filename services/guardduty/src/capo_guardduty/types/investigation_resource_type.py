@@ -20,5 +20,5 @@ InvestigationResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InvestigationResourceType:
+def _deserialize_json(data: str) -> InvestigationResourceType:
     return cast(InvestigationResourceType, data)

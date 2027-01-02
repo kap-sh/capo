@@ -11,7 +11,7 @@ DetectionRuleOrgConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DetectionRuleOrgConfigurationSummaryList:
+def _deserialize_json(data: list) -> DetectionRuleOrgConfigurationSummaryList:
     import capo_guardduty.types.detection_rule_org_configuration_summary
 
     out: DetectionRuleOrgConfigurationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DetectionRuleOrgConfigurationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_guardduty.types.detection_rule_org_configuration_summary.deserialize_json(
+            capo_guardduty.types.detection_rule_org_configuration_summary._deserialize_json(
                 item
             )
         )

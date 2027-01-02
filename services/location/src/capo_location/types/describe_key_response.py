@@ -39,7 +39,7 @@ class DescribeKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeKeyResponse:
+def _deserialize_json(data: dict) -> DescribeKeyResponse:
     out: DescribeKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -56,15 +56,17 @@ def deserialize_json(data: dict) -> DescribeKeyResponse:
     if data.get("Restrictions") is not None:
         import capo_location.types.api_key_restrictions
 
-        out["restrictions"] = capo_location.types.api_key_restrictions.deserialize_json(
-            data["Restrictions"]
+        out["restrictions"] = (
+            capo_location.types.api_key_restrictions._deserialize_json(
+                data["Restrictions"]
+            )
         )
     else:
         raise DeserializationError("DescribeKeyResponse.restrictions required")
     if data.get("CreateTime") is not None:
         import capo_location.types.timestamp
 
-        out["create_time"] = capo_location.types.timestamp.deserialize_json(
+        out["create_time"] = capo_location.types.timestamp._deserialize_json(
             data["CreateTime"]
         )
     else:
@@ -76,7 +78,7 @@ def deserialize_json(data: dict) -> DescribeKeyResponse:
     if data.get("ExpireTime") is not None:
         import capo_location.types.timestamp
 
-        out["expire_time"] = capo_location.types.timestamp.deserialize_json(
+        out["expire_time"] = capo_location.types.timestamp._deserialize_json(
             data["ExpireTime"]
         )
     else:
@@ -88,7 +90,7 @@ def deserialize_json(data: dict) -> DescribeKeyResponse:
     if data.get("UpdateTime") is not None:
         import capo_location.types.timestamp
 
-        out["update_time"] = capo_location.types.timestamp.deserialize_json(
+        out["update_time"] = capo_location.types.timestamp._deserialize_json(
             data["UpdateTime"]
         )
     else:
@@ -102,19 +104,21 @@ def deserialize_json(data: dict) -> DescribeKeyResponse:
     if data.get("Tags") is not None:
         import capo_location.types.tag_map
 
-        out["tags"] = capo_location.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_location.types.tag_map._deserialize_json(data["Tags"])
     return out
 
 
-def redact_sensitive(value: DescribeKeyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeKeyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"
     if "restrictions" in value:
         import capo_location.types.api_key_restrictions
 
-        out["restrictions"] = capo_location.types.api_key_restrictions.redact_sensitive(
-            value["restrictions"]
+        out["restrictions"] = (
+            capo_location.types.api_key_restrictions._redact_sensitive(
+                value["restrictions"]
+            )
         )
     if "create_time" in value:
         out["create_time"] = "*** Sensitive Data Redacted ***"

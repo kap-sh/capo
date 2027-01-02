@@ -38,19 +38,19 @@ class PutSigningProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutSigningProfileRequest) -> dict:
+def _serialize_json(value: PutSigningProfileRequest) -> dict:
     out: dict = {}
     if "signing_material" in value:
         import capo_signer.types.signing_material
 
-        out["signingMaterial"] = capo_signer.types.signing_material.serialize_json(
+        out["signingMaterial"] = capo_signer.types.signing_material._serialize_json(
             value["signing_material"]
         )
     if "signature_validity_period" in value:
         import capo_signer.types.signature_validity_period
 
         out["signatureValidityPeriod"] = (
-            capo_signer.types.signature_validity_period.serialize_json(
+            capo_signer.types.signature_validity_period._serialize_json(
                 value["signature_validity_period"]
             )
         )
@@ -58,17 +58,17 @@ def serialize_json(value: PutSigningProfileRequest) -> dict:
     if "overrides" in value:
         import capo_signer.types.signing_platform_overrides
 
-        out["overrides"] = capo_signer.types.signing_platform_overrides.serialize_json(
+        out["overrides"] = capo_signer.types.signing_platform_overrides._serialize_json(
             value["overrides"]
         )
     if "signing_parameters" in value:
         import capo_signer.types.signing_parameters
 
-        out["signingParameters"] = capo_signer.types.signing_parameters.serialize_json(
+        out["signingParameters"] = capo_signer.types.signing_parameters._serialize_json(
             value["signing_parameters"]
         )
     if "tags" in value:
         import capo_signer.types.tag_map
 
-        out["tags"] = capo_signer.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_signer.types.tag_map._serialize_json(value["tags"])
     return out

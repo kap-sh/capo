@@ -22,7 +22,7 @@ class AwsLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLocation) -> dict:
+def _serialize_json(value: AwsLocation) -> dict:
     out: dict = {}
     if "access_role" in value:
         out["accessRole"] = value["access_role"]
@@ -35,7 +35,7 @@ def serialize_json(value: AwsLocation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsLocation:
+def _deserialize_json(data: dict) -> AwsLocation:
     out: AwsLocation = {}  # type: ignore[typeddict-item]
     if data.get("accessRole") is not None:
         out["access_role"] = data["accessRole"]

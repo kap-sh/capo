@@ -24,6 +24,6 @@ class GetBotsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBotsRequest) -> dict:
+def _serialize_json(value: GetBotsRequest) -> dict:
     out: dict = {}
     return out

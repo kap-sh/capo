@@ -21,7 +21,7 @@ class ListSourcesForS3TableIntegrationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSourcesForS3TableIntegrationRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListSourcesForS3TableIntegrationRequest) -> dict:
     out: dict = {}
     out["integrationArn"] = value["integration_arn"]
     if "max_results" in value:

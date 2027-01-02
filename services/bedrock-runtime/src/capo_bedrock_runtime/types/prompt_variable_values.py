@@ -16,7 +16,7 @@ PromptVariableValues: TypeAlias = PromptVariableValuesTextMember | UnknownUnionM
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptVariableValues) -> dict:
+def _serialize_json(value: PromptVariableValues) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PromptVariableValues: cannot serialize unknown variant {value['$unknown']['name']!r}"

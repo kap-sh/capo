@@ -36,23 +36,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_pinpoint.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_pinpoint.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_pinpoint.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_pinpoint.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_pinpoint.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_pinpoint.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "MethodNotAllowedException":
-            raise capo_pinpoint.errors.method_not_allowed_exception.MethodNotAllowedException.from_json(
+            raise capo_pinpoint.errors.method_not_allowed_exception.MethodNotAllowedException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_pinpoint.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_pinpoint.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_response(
     out: capo_pinpoint.types.create_sms_template_response.CreateSmsTemplateResponse = {}  # type: ignore[typeddict-item]
     if payload:
         out["create_template_message_body"] = (
-            capo_pinpoint.types.create_template_message_body.deserialize_json(
+            capo_pinpoint.types.create_template_message_body._deserialize_json(
                 json.loads(payload)
             )
         )
@@ -80,7 +80,7 @@ async def async_handle_response(
     out: capo_pinpoint.types.create_sms_template_response.CreateSmsTemplateResponse = {}  # type: ignore[typeddict-item]
     if payload:
         out["create_template_message_body"] = (
-            capo_pinpoint.types.create_template_message_body.deserialize_json(
+            capo_pinpoint.types.create_template_message_body._deserialize_json(
                 json.loads(payload)
             )
         )
@@ -133,7 +133,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "sms_template_request" in input_:
         body: bytes | None = json.dumps(
-            capo_pinpoint.types.sms_template_request.serialize_json(
+            capo_pinpoint.types.sms_template_request._serialize_json(
                 input_["sms_template_request"]
             ),
             allow_nan=False,

@@ -13,20 +13,20 @@ BatchDescribeTypeConfigurationsErrors: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BatchDescribeTypeConfigurationsErrors:
+def _deserialize_query(el: Element) -> BatchDescribeTypeConfigurationsErrors:
     import capo_cloudformation.types.batch_describe_type_configurations_error
 
     out: BatchDescribeTypeConfigurationsErrors = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudformation.types.batch_describe_type_configurations_error.deserialize_query(
+            capo_cloudformation.types.batch_describe_type_configurations_error._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> BatchDescribeTypeConfigurationsErrors:
     import capo_cloudformation.types.batch_describe_type_configurations_error
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: BatchDescribeTypeConfigurationsErrors = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudformation.types.batch_describe_type_configurations_error.deserialize_query(
+            capo_cloudformation.types.batch_describe_type_configurations_error._deserialize_query(
                 child
             )
         )

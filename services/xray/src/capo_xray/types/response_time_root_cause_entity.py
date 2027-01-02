@@ -20,7 +20,7 @@ class ResponseTimeRootCauseEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResponseTimeRootCauseEntity:
+def _deserialize_json(data: dict) -> ResponseTimeRootCauseEntity:
     out: ResponseTimeRootCauseEntity = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

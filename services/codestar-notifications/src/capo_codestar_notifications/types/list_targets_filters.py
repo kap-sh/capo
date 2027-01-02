@@ -11,12 +11,12 @@ ListTargetsFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTargetsFilters) -> list:
+def _serialize_json(value: ListTargetsFilters) -> list:
     import capo_codestar_notifications.types.list_targets_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_codestar_notifications.types.list_targets_filter.serialize_json(item)
+            capo_codestar_notifications.types.list_targets_filter._serialize_json(item)
         )
     return out

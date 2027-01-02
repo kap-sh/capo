@@ -18,9 +18,9 @@ PaperSize: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaperSize) -> str:
+def _serialize_json(value: PaperSize) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PaperSize:
+def _deserialize_json(data: str) -> PaperSize:
     return cast(PaperSize, data)

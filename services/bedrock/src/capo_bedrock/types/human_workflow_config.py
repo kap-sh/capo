@@ -21,7 +21,7 @@ class HumanWorkflowConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HumanWorkflowConfig) -> dict:
+def _serialize_json(value: HumanWorkflowConfig) -> dict:
     out: dict = {}
     out["flowDefinitionArn"] = value["flow_definition_arn"]
     if "instructions" in value:
@@ -29,7 +29,7 @@ def serialize_json(value: HumanWorkflowConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HumanWorkflowConfig:
+def _deserialize_json(data: dict) -> HumanWorkflowConfig:
     out: HumanWorkflowConfig = {}  # type: ignore[typeddict-item]
     if data.get("flowDefinitionArn") is not None:
         out["flow_definition_arn"] = data["flowDefinitionArn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> HumanWorkflowConfig:
     return out
 
 
-def redact_sensitive(value: HumanWorkflowConfig) -> dict[str, Any]:
+def _redact_sensitive(value: HumanWorkflowConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instructions" in value:
         out["instructions"] = "*** Sensitive Data Redacted ***"

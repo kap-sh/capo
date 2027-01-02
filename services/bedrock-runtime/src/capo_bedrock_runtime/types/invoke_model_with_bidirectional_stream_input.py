@@ -23,7 +23,7 @@ InvokeModelWithBidirectionalStreamInput: TypeAlias = AnyIterator[
 ]
 
 
-def serialize_event_json(value: _InvokeModelWithBidirectionalStreamInput) -> bytes:
+def _serialize_event_json(value: _InvokeModelWithBidirectionalStreamInput) -> bytes:
     match value:
         case {"$unknown": {"name": name}}:
             raise ValueError(
@@ -32,7 +32,7 @@ def serialize_event_json(value: _InvokeModelWithBidirectionalStreamInput) -> byt
         case {"chunk": payload}:
             import capo_bedrock_runtime.types.bidirectional_input_payload_part
 
-            return capo_bedrock_runtime.types.bidirectional_input_payload_part.serialize_event_json(
+            return capo_bedrock_runtime.types.bidirectional_input_payload_part._serialize_event_json(
                 payload
             )
         case _:

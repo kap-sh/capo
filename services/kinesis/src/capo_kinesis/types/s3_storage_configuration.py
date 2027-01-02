@@ -30,7 +30,7 @@ class S3StorageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3StorageConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: S3StorageConfiguration) -> dict:
     out: dict = {}
     out["BucketARN"] = value["bucket_arn"]
     out["ExpectedBucketOwner"] = value["expected_bucket_owner"]
@@ -40,21 +40,21 @@ def serialize_aws_json_1_1(value: S3StorageConfiguration) -> dict:
         import capo_kinesis.types.s3_storage_class
 
         out["StorageClass"] = (
-            capo_kinesis.types.s3_storage_class.serialize_aws_json_1_1(
+            capo_kinesis.types.s3_storage_class._serialize_aws_json_1_1(
                 value["storage_class"]
             )
         )
     import capo_kinesis.types.s3_compression_type
 
     out["CompressionType"] = (
-        capo_kinesis.types.s3_compression_type.serialize_aws_json_1_1(
+        capo_kinesis.types.s3_compression_type._serialize_aws_json_1_1(
             value["compression_type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3StorageConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> S3StorageConfiguration:
     out: S3StorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BucketARN") is not None:
         out["bucket_arn"] = data["BucketARN"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3StorageConfiguration:
         import capo_kinesis.types.s3_storage_class
 
         out["storage_class"] = (
-            capo_kinesis.types.s3_storage_class.deserialize_aws_json_1_1(
+            capo_kinesis.types.s3_storage_class._deserialize_aws_json_1_1(
                 data["StorageClass"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3StorageConfiguration:
         import capo_kinesis.types.s3_compression_type
 
         out["compression_type"] = (
-            capo_kinesis.types.s3_compression_type.deserialize_aws_json_1_1(
+            capo_kinesis.types.s3_compression_type._deserialize_aws_json_1_1(
                 data["CompressionType"]
             )
         )

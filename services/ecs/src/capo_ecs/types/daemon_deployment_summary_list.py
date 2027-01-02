@@ -11,7 +11,7 @@ DaemonDeploymentSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DaemonDeploymentSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> DaemonDeploymentSummaryList:
     import capo_ecs.types.daemon_deployment_summary
 
     out: DaemonDeploymentSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> DaemonDeploymentSummaryList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.daemon_deployment_summary.deserialize_aws_json_1_1(item)
+            capo_ecs.types.daemon_deployment_summary._deserialize_aws_json_1_1(item)
         )
     return out

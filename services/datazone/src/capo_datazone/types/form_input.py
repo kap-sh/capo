@@ -24,7 +24,7 @@ class FormInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormInput) -> dict:
+def _serialize_json(value: FormInput) -> dict:
     out: dict = {}
     out["formName"] = value["form_name"]
     if "type_identifier" in value:

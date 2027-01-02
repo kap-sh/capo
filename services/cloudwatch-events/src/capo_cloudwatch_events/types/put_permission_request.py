@@ -31,7 +31,7 @@ class PutPermissionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPermissionRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutPermissionRequest) -> dict:
     out: dict = {}
     if "event_bus_name" in value:
         out["EventBusName"] = value["event_bus_name"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: PutPermissionRequest) -> dict:
         import capo_cloudwatch_events.types.condition
 
         out["Condition"] = (
-            capo_cloudwatch_events.types.condition.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.condition._serialize_aws_json_1_1(
                 value["condition"]
             )
         )

@@ -25,9 +25,9 @@ TemporalFilterStrength: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemporalFilterStrength) -> str:
+def _serialize_json(value: TemporalFilterStrength) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TemporalFilterStrength:
+def _deserialize_json(data: str) -> TemporalFilterStrength:
     return cast(TemporalFilterStrength, data)

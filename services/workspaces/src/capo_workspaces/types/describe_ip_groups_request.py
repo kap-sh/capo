@@ -20,13 +20,15 @@ class DescribeIpGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeIpGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeIpGroupsRequest) -> dict:
     out: dict = {}
     if "group_ids" in value:
         import capo_workspaces.types.ip_group_id_list
 
-        out["GroupIds"] = capo_workspaces.types.ip_group_id_list.serialize_aws_json_1_1(
-            value["group_ids"]
+        out["GroupIds"] = (
+            capo_workspaces.types.ip_group_id_list._serialize_aws_json_1_1(
+                value["group_ids"]
+            )
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -36,12 +38,12 @@ def serialize_aws_json_1_1(value: DescribeIpGroupsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeIpGroupsRequest) -> dict:
+def _serialize_cbor(value: DescribeIpGroupsRequest) -> dict:
     out: dict = {}
     if "group_ids" in value:
         import capo_workspaces.types.ip_group_id_list
 
-        out["GroupIds"] = capo_workspaces.types.ip_group_id_list.serialize_cbor(
+        out["GroupIds"] = capo_workspaces.types.ip_group_id_list._serialize_cbor(
             value["group_ids"]
         )
     if "next_token" in value:

@@ -20,7 +20,7 @@ class AvailableProcessorFeature(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AvailableProcessorFeature:
+def _deserialize_query(el: Element) -> AvailableProcessorFeature:
     out: AvailableProcessorFeature = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

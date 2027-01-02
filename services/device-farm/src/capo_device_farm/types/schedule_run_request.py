@@ -43,7 +43,7 @@ class ScheduleRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduleRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: ScheduleRunRequest) -> dict:
     out: dict = {}
     out["projectArn"] = value["project_arn"]
     if "app_arn" in value:
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: ScheduleRunRequest) -> dict:
         import capo_device_farm.types.device_selection_configuration
 
         out["deviceSelectionConfiguration"] = (
-            capo_device_farm.types.device_selection_configuration.serialize_aws_json_1_1(
+            capo_device_farm.types.device_selection_configuration._serialize_aws_json_1_1(
                 value["device_selection_configuration"]
             )
         )
@@ -62,14 +62,14 @@ def serialize_aws_json_1_1(value: ScheduleRunRequest) -> dict:
         out["name"] = value["name"]
     import capo_device_farm.types.schedule_run_test
 
-    out["test"] = capo_device_farm.types.schedule_run_test.serialize_aws_json_1_1(
+    out["test"] = capo_device_farm.types.schedule_run_test._serialize_aws_json_1_1(
         value["test"]
     )
     if "configuration" in value:
         import capo_device_farm.types.schedule_run_configuration
 
         out["configuration"] = (
-            capo_device_farm.types.schedule_run_configuration.serialize_aws_json_1_1(
+            capo_device_farm.types.schedule_run_configuration._serialize_aws_json_1_1(
                 value["configuration"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: ScheduleRunRequest) -> dict:
         import capo_device_farm.types.execution_configuration
 
         out["executionConfiguration"] = (
-            capo_device_farm.types.execution_configuration.serialize_aws_json_1_1(
+            capo_device_farm.types.execution_configuration._serialize_aws_json_1_1(
                 value["execution_configuration"]
             )
         )

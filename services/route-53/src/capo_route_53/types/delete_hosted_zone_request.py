@@ -16,5 +16,5 @@ class DeleteHostedZoneRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DeleteHostedZoneRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: DeleteHostedZoneRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)

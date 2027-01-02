@@ -14,13 +14,13 @@ class HarvestedDashManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarvestedDashManifest) -> dict:
+def _serialize_json(value: HarvestedDashManifest) -> dict:
     out: dict = {}
     out["ManifestName"] = value["manifest_name"]
     return out
 
 
-def deserialize_json(data: dict) -> HarvestedDashManifest:
+def _deserialize_json(data: dict) -> HarvestedDashManifest:
     out: HarvestedDashManifest = {}  # type: ignore[typeddict-item]
     if data.get("ManifestName") is not None:
         out["manifest_name"] = data["ManifestName"]

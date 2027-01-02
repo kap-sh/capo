@@ -19,7 +19,7 @@ class AggregationListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationListItem) -> dict:
+def _serialize_json(value: AggregationListItem) -> dict:
     out: dict = {}
     out["attribute"] = value["attribute"]
     if "display_value" in value:

@@ -30,22 +30,22 @@ class ByteMatchStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ByteMatchStatement) -> dict:
+def _serialize_aws_json_1_1(value: ByteMatchStatement) -> dict:
     out: dict = {}
     import capo_wafv2.types.search_string
 
-    out["SearchString"] = capo_wafv2.types.search_string.serialize_aws_json_1_1(
+    out["SearchString"] = capo_wafv2.types.search_string._serialize_aws_json_1_1(
         value["search_string"]
     )
     import capo_wafv2.types.field_to_match
 
-    out["FieldToMatch"] = capo_wafv2.types.field_to_match.serialize_aws_json_1_1(
+    out["FieldToMatch"] = capo_wafv2.types.field_to_match._serialize_aws_json_1_1(
         value["field_to_match"]
     )
     import capo_wafv2.types.text_transformations
 
     out["TextTransformations"] = (
-        capo_wafv2.types.text_transformations.serialize_aws_json_1_1(
+        capo_wafv2.types.text_transformations._serialize_aws_json_1_1(
             value["text_transformations"]
         )
     )
@@ -53,26 +53,26 @@ def serialize_aws_json_1_1(value: ByteMatchStatement) -> dict:
         import capo_wafv2.types.pre_parse_text_transformations
 
         out["PreParseTextTransformations"] = (
-            capo_wafv2.types.pre_parse_text_transformations.serialize_aws_json_1_1(
+            capo_wafv2.types.pre_parse_text_transformations._serialize_aws_json_1_1(
                 value["pre_parse_text_transformations"]
             )
         )
     import capo_wafv2.types.positional_constraint
 
     out["PositionalConstraint"] = (
-        capo_wafv2.types.positional_constraint.serialize_aws_json_1_1(
+        capo_wafv2.types.positional_constraint._serialize_aws_json_1_1(
             value["positional_constraint"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ByteMatchStatement:
+def _deserialize_aws_json_1_1(data: dict) -> ByteMatchStatement:
     out: ByteMatchStatement = {}  # type: ignore[typeddict-item]
     if data.get("SearchString") is not None:
         import capo_wafv2.types.search_string
 
-        out["search_string"] = capo_wafv2.types.search_string.deserialize_aws_json_1_1(
+        out["search_string"] = capo_wafv2.types.search_string._deserialize_aws_json_1_1(
             data["SearchString"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> ByteMatchStatement:
         import capo_wafv2.types.field_to_match
 
         out["field_to_match"] = (
-            capo_wafv2.types.field_to_match.deserialize_aws_json_1_1(
+            capo_wafv2.types.field_to_match._deserialize_aws_json_1_1(
                 data["FieldToMatch"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> ByteMatchStatement:
         import capo_wafv2.types.text_transformations
 
         out["text_transformations"] = (
-            capo_wafv2.types.text_transformations.deserialize_aws_json_1_1(
+            capo_wafv2.types.text_transformations._deserialize_aws_json_1_1(
                 data["TextTransformations"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> ByteMatchStatement:
         import capo_wafv2.types.pre_parse_text_transformations
 
         out["pre_parse_text_transformations"] = (
-            capo_wafv2.types.pre_parse_text_transformations.deserialize_aws_json_1_1(
+            capo_wafv2.types.pre_parse_text_transformations._deserialize_aws_json_1_1(
                 data["PreParseTextTransformations"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> ByteMatchStatement:
         import capo_wafv2.types.positional_constraint
 
         out["positional_constraint"] = (
-            capo_wafv2.types.positional_constraint.deserialize_aws_json_1_1(
+            capo_wafv2.types.positional_constraint._deserialize_aws_json_1_1(
                 data["PositionalConstraint"]
             )
         )

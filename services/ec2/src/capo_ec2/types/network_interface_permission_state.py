@@ -21,14 +21,14 @@ class NetworkInterfacePermissionState(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInterfacePermissionState:
+def _deserialize_ec2_query(el: Element) -> NetworkInterfacePermissionState:
     out: NetworkInterfacePermissionState = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.network_interface_permission_state_code
 
         out["state"] = (
-            capo_ec2.types.network_interface_permission_state_code.deserialize_ec2_query(
+            capo_ec2.types.network_interface_permission_state_code._deserialize_ec2_query(
                 child_state
             )
         )

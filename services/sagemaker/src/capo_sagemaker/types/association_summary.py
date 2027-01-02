@@ -44,7 +44,7 @@ class AssociationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AssociationSummary:
     out: AssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("SourceArn") is not None:
         out["source_arn"] = data["SourceArn"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationSummary:
         import capo_sagemaker.types.association_edge_type
 
         out["association_type"] = (
-            capo_sagemaker.types.association_edge_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.association_edge_type._deserialize_aws_json_1_1(
                 data["AssociationType"]
             )
         )
@@ -69,13 +69,13 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     return out

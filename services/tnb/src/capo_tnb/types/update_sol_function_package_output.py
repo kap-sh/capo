@@ -14,12 +14,12 @@ class UpdateSolFunctionPackageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSolFunctionPackageOutput:
+def _deserialize_json(data: dict) -> UpdateSolFunctionPackageOutput:
     out: UpdateSolFunctionPackageOutput = {}  # type: ignore[typeddict-item]
     if data.get("operationalState") is not None:
         import capo_tnb.types.operational_state
 
-        out["operational_state"] = capo_tnb.types.operational_state.deserialize_json(
+        out["operational_state"] = capo_tnb.types.operational_state._deserialize_json(
             data["operationalState"]
         )
     else:

@@ -11,7 +11,7 @@ class GenerateRuleConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerateRuleConfigurationResponse:
+def _deserialize_json(data: dict) -> GenerateRuleConfigurationResponse:
     out: GenerateRuleConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         out["configuration"] = data["configuration"]

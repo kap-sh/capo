@@ -17,35 +17,37 @@ class BarChartDefaultSeriesSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BarChartDefaultSeriesSettings) -> dict:
+def _serialize_json(value: BarChartDefaultSeriesSettings) -> dict:
     out: dict = {}
     if "decal_settings" in value:
         import capo_quicksight.types.decal_settings
 
-        out["DecalSettings"] = capo_quicksight.types.decal_settings.serialize_json(
+        out["DecalSettings"] = capo_quicksight.types.decal_settings._serialize_json(
             value["decal_settings"]
         )
     if "border_settings" in value:
         import capo_quicksight.types.border_settings
 
-        out["BorderSettings"] = capo_quicksight.types.border_settings.serialize_json(
+        out["BorderSettings"] = capo_quicksight.types.border_settings._serialize_json(
             value["border_settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BarChartDefaultSeriesSettings:
+def _deserialize_json(data: dict) -> BarChartDefaultSeriesSettings:
     out: BarChartDefaultSeriesSettings = {}  # type: ignore[typeddict-item]
     if data.get("DecalSettings") is not None:
         import capo_quicksight.types.decal_settings
 
-        out["decal_settings"] = capo_quicksight.types.decal_settings.deserialize_json(
+        out["decal_settings"] = capo_quicksight.types.decal_settings._deserialize_json(
             data["DecalSettings"]
         )
     if data.get("BorderSettings") is not None:
         import capo_quicksight.types.border_settings
 
-        out["border_settings"] = capo_quicksight.types.border_settings.deserialize_json(
-            data["BorderSettings"]
+        out["border_settings"] = (
+            capo_quicksight.types.border_settings._deserialize_json(
+                data["BorderSettings"]
+            )
         )
     return out

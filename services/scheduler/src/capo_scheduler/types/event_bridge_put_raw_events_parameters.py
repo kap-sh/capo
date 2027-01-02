@@ -16,24 +16,26 @@ class EventBridgePutRawEventsParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventBridgePutRawEventsParameters) -> dict:
+def _serialize_json(value: EventBridgePutRawEventsParameters) -> dict:
     out: dict = {}
     if "metadata" in value:
         import capo_scheduler.types.event_bridge_metadata_map
 
-        out["Metadata"] = capo_scheduler.types.event_bridge_metadata_map.serialize_json(
-            value["metadata"]
+        out["Metadata"] = (
+            capo_scheduler.types.event_bridge_metadata_map._serialize_json(
+                value["metadata"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EventBridgePutRawEventsParameters:
+def _deserialize_json(data: dict) -> EventBridgePutRawEventsParameters:
     out: EventBridgePutRawEventsParameters = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:
         import capo_scheduler.types.event_bridge_metadata_map
 
         out["metadata"] = (
-            capo_scheduler.types.event_bridge_metadata_map.deserialize_json(
+            capo_scheduler.types.event_bridge_metadata_map._deserialize_json(
                 data["Metadata"]
             )
         )

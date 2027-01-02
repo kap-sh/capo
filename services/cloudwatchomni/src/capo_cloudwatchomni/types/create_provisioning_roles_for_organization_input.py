@@ -30,7 +30,7 @@ class CreateProvisioningRolesForOrganizationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProvisioningRolesForOrganizationInput) -> dict:
+def _serialize_cbor(value: CreateProvisioningRolesForOrganizationInput) -> dict:
     out: dict = {}
     out["domainId"] = value["domain_id"]
     out["targetAccountId"] = value["target_account_id"]
@@ -38,7 +38,7 @@ def serialize_cbor(value: CreateProvisioningRolesForOrganizationInput) -> dict:
         import capo_cloudwatchomni.types.space_data_access_role_configuration
 
         out["spaceDataAccessRoleConfiguration"] = (
-            capo_cloudwatchomni.types.space_data_access_role_configuration.serialize_cbor(
+            capo_cloudwatchomni.types.space_data_access_role_configuration._serialize_cbor(
                 value["space_data_access_role_configuration"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_cbor(value: CreateProvisioningRolesForOrganizationInput) -> dict:
         import capo_cloudwatchomni.types.agent_core_evaluation_role_configuration
 
         out["agentCoreEvaluationRoleConfiguration"] = (
-            capo_cloudwatchomni.types.agent_core_evaluation_role_configuration.serialize_cbor(
+            capo_cloudwatchomni.types.agent_core_evaluation_role_configuration._serialize_cbor(
                 value["agent_core_evaluation_role_configuration"]
             )
         )

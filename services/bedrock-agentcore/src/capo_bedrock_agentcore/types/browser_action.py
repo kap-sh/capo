@@ -68,7 +68,7 @@ BrowserAction: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserAction) -> dict:
+def _serialize_json(value: BrowserAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"BrowserAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -77,7 +77,7 @@ def serialize_json(value: BrowserAction) -> dict:
         import capo_bedrock_agentcore.types.mouse_click_arguments
 
         return {
-            "mouseClick": capo_bedrock_agentcore.types.mouse_click_arguments.serialize_json(
+            "mouseClick": capo_bedrock_agentcore.types.mouse_click_arguments._serialize_json(
                 value["mouseClick"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_json(value: BrowserAction) -> dict:
         import capo_bedrock_agentcore.types.mouse_move_arguments
 
         return {
-            "mouseMove": capo_bedrock_agentcore.types.mouse_move_arguments.serialize_json(
+            "mouseMove": capo_bedrock_agentcore.types.mouse_move_arguments._serialize_json(
                 value["mouseMove"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_json(value: BrowserAction) -> dict:
         import capo_bedrock_agentcore.types.mouse_drag_arguments
 
         return {
-            "mouseDrag": capo_bedrock_agentcore.types.mouse_drag_arguments.serialize_json(
+            "mouseDrag": capo_bedrock_agentcore.types.mouse_drag_arguments._serialize_json(
                 value["mouseDrag"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_json(value: BrowserAction) -> dict:
         import capo_bedrock_agentcore.types.mouse_scroll_arguments
 
         return {
-            "mouseScroll": capo_bedrock_agentcore.types.mouse_scroll_arguments.serialize_json(
+            "mouseScroll": capo_bedrock_agentcore.types.mouse_scroll_arguments._serialize_json(
                 value["mouseScroll"]
             )
         }
@@ -109,7 +109,7 @@ def serialize_json(value: BrowserAction) -> dict:
         import capo_bedrock_agentcore.types.key_type_arguments
 
         return {
-            "keyType": capo_bedrock_agentcore.types.key_type_arguments.serialize_json(
+            "keyType": capo_bedrock_agentcore.types.key_type_arguments._serialize_json(
                 value["keyType"]
             )
         }
@@ -117,7 +117,7 @@ def serialize_json(value: BrowserAction) -> dict:
         import capo_bedrock_agentcore.types.key_press_arguments
 
         return {
-            "keyPress": capo_bedrock_agentcore.types.key_press_arguments.serialize_json(
+            "keyPress": capo_bedrock_agentcore.types.key_press_arguments._serialize_json(
                 value["keyPress"]
             )
         }
@@ -125,7 +125,7 @@ def serialize_json(value: BrowserAction) -> dict:
         import capo_bedrock_agentcore.types.key_shortcut_arguments
 
         return {
-            "keyShortcut": capo_bedrock_agentcore.types.key_shortcut_arguments.serialize_json(
+            "keyShortcut": capo_bedrock_agentcore.types.key_shortcut_arguments._serialize_json(
                 value["keyShortcut"]
             )
         }
@@ -133,7 +133,7 @@ def serialize_json(value: BrowserAction) -> dict:
         import capo_bedrock_agentcore.types.screenshot_arguments
 
         return {
-            "screenshot": capo_bedrock_agentcore.types.screenshot_arguments.serialize_json(
+            "screenshot": capo_bedrock_agentcore.types.screenshot_arguments._serialize_json(
                 value["screenshot"]
             )
         }

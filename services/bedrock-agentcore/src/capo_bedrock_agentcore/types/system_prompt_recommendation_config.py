@@ -24,19 +24,19 @@ class SystemPromptRecommendationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemPromptRecommendationConfig) -> dict:
+def _serialize_json(value: SystemPromptRecommendationConfig) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.system_prompt_config
 
     out["systemPrompt"] = (
-        capo_bedrock_agentcore.types.system_prompt_config.serialize_json(
+        capo_bedrock_agentcore.types.system_prompt_config._serialize_json(
             value["system_prompt"]
         )
     )
     import capo_bedrock_agentcore.types.agent_traces_config
 
     out["agentTraces"] = (
-        capo_bedrock_agentcore.types.agent_traces_config.serialize_json(
+        capo_bedrock_agentcore.types.agent_traces_config._serialize_json(
             value["agent_traces"]
         )
     )
@@ -44,20 +44,20 @@ def serialize_json(value: SystemPromptRecommendationConfig) -> dict:
         import capo_bedrock_agentcore.types.recommendation_evaluation_config
 
         out["evaluationConfig"] = (
-            capo_bedrock_agentcore.types.recommendation_evaluation_config.serialize_json(
+            capo_bedrock_agentcore.types.recommendation_evaluation_config._serialize_json(
                 value["evaluation_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SystemPromptRecommendationConfig:
+def _deserialize_json(data: dict) -> SystemPromptRecommendationConfig:
     out: SystemPromptRecommendationConfig = {}  # type: ignore[typeddict-item]
     if data.get("systemPrompt") is not None:
         import capo_bedrock_agentcore.types.system_prompt_config
 
         out["system_prompt"] = (
-            capo_bedrock_agentcore.types.system_prompt_config.deserialize_json(
+            capo_bedrock_agentcore.types.system_prompt_config._deserialize_json(
                 data["systemPrompt"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> SystemPromptRecommendationConfig:
         import capo_bedrock_agentcore.types.agent_traces_config
 
         out["agent_traces"] = (
-            capo_bedrock_agentcore.types.agent_traces_config.deserialize_json(
+            capo_bedrock_agentcore.types.agent_traces_config._deserialize_json(
                 data["agentTraces"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_json(data: dict) -> SystemPromptRecommendationConfig:
         import capo_bedrock_agentcore.types.recommendation_evaluation_config
 
         out["evaluation_config"] = (
-            capo_bedrock_agentcore.types.recommendation_evaluation_config.deserialize_json(
+            capo_bedrock_agentcore.types.recommendation_evaluation_config._deserialize_json(
                 data["evaluationConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SystemPromptRecommendationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: SystemPromptRecommendationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "system_prompt" in value:
         import capo_bedrock_agentcore.types.system_prompt_config
 
         out["system_prompt"] = (
-            capo_bedrock_agentcore.types.system_prompt_config.redact_sensitive(
+            capo_bedrock_agentcore.types.system_prompt_config._redact_sensitive(
                 value["system_prompt"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: SystemPromptRecommendationConfig) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.agent_traces_config
 
         out["agent_traces"] = (
-            capo_bedrock_agentcore.types.agent_traces_config.redact_sensitive(
+            capo_bedrock_agentcore.types.agent_traces_config._redact_sensitive(
                 value["agent_traces"]
             )
         )

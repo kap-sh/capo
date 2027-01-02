@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ResourceNotFoundException":
-            raise capo_arc_region_switch.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_arc_region_switch.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "RetryableConflictException":
-            raise capo_arc_region_switch.errors.retryable_conflict_exception.RetryableConflictException.from_cbor(
+            raise capo_arc_region_switch.errors.retryable_conflict_exception.RetryableConflictException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_arc_region_switch.types.update_plan_response.UpdatePlanResponse:
     out: capo_arc_region_switch.types.update_plan_response.UpdatePlanResponse = (
-        capo_arc_region_switch.types.update_plan_response.deserialize_cbor(
+        capo_arc_region_switch.types.update_plan_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_arc_region_switch.types.update_plan_response.UpdatePlanResponse:
     out: capo_arc_region_switch.types.update_plan_response.UpdatePlanResponse = (
-        capo_arc_region_switch.types.update_plan_response.deserialize_cbor(
+        capo_arc_region_switch.types.update_plan_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -115,7 +115,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_arc_region_switch.types.update_plan_request.serialize_cbor(input_)
+        capo_arc_region_switch.types.update_plan_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

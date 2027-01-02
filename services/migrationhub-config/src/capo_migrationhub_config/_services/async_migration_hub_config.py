@@ -130,7 +130,7 @@ class AsyncMigrationHubConfigClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMigrationHubConfigClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -207,7 +207,7 @@ class AsyncMigrationHubConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHomeRegionControl")
         )
         input_: capo_migrationhub_config.types.create_home_region_control_request.CreateHomeRegionControlRequest = {
@@ -260,7 +260,7 @@ class AsyncMigrationHubConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHomeRegionControl")
         )
         input_: capo_migrationhub_config.types.delete_home_region_control_request.DeleteHomeRegionControlRequest = {
@@ -324,7 +324,7 @@ class AsyncMigrationHubConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHomeRegionControls")
         )
         input_: capo_migrationhub_config.types.describe_home_region_controls_request.DescribeHomeRegionControlsRequest = {}
@@ -408,7 +408,7 @@ class AsyncMigrationHubConfigClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHomeRegion")
         )
         input_: capo_migrationhub_config.types.get_home_region_request.GetHomeRegionRequest = {}

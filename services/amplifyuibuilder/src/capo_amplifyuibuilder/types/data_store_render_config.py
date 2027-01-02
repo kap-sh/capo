@@ -8,11 +8,11 @@ class DataStoreRenderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataStoreRenderConfig) -> dict:
+def _serialize_json(value: DataStoreRenderConfig) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> DataStoreRenderConfig:
+def _deserialize_json(data: dict) -> DataStoreRenderConfig:
     out: DataStoreRenderConfig = {}  # type: ignore[typeddict-item]
     return out

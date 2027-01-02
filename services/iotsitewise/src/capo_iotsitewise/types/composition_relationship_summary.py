@@ -19,7 +19,7 @@ class CompositionRelationshipSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CompositionRelationshipSummary:
+def _deserialize_json(data: dict) -> CompositionRelationshipSummary:
     out: CompositionRelationshipSummary = {}  # type: ignore[typeddict-item]
     if data.get("assetModelId") is not None:
         out["asset_model_id"] = data["assetModelId"]

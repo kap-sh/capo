@@ -39,7 +39,7 @@ class ReportDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReportDefinition:
+def _deserialize_json(data: dict) -> ReportDefinition:
     out: ReportDefinition = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]
@@ -49,21 +49,21 @@ def deserialize_json(data: dict) -> ReportDefinition:
         import capo_applicationcostprofiler.types.report_frequency
 
         out["report_frequency"] = (
-            capo_applicationcostprofiler.types.report_frequency.deserialize_json(
+            capo_applicationcostprofiler.types.report_frequency._deserialize_json(
                 data["reportFrequency"]
             )
         )
     if data.get("format") is not None:
         import capo_applicationcostprofiler.types.format
 
-        out["format"] = capo_applicationcostprofiler.types.format.deserialize_json(
+        out["format"] = capo_applicationcostprofiler.types.format._deserialize_json(
             data["format"]
         )
     if data.get("destinationS3Location") is not None:
         import capo_applicationcostprofiler.types.s3_location
 
         out["destination_s3_location"] = (
-            capo_applicationcostprofiler.types.s3_location.deserialize_json(
+            capo_applicationcostprofiler.types.s3_location._deserialize_json(
                 data["destinationS3Location"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ReportDefinition:
         import capo_applicationcostprofiler.types.timestamp
 
         out["created_at"] = (
-            capo_applicationcostprofiler.types.timestamp.deserialize_json(
+            capo_applicationcostprofiler.types.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ReportDefinition:
         import capo_applicationcostprofiler.types.timestamp
 
         out["last_updated_at"] = (
-            capo_applicationcostprofiler.types.timestamp.deserialize_json(
+            capo_applicationcostprofiler.types.timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

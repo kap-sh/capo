@@ -23,16 +23,18 @@ class ListGatewaysRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGatewaysRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListGatewaysRequest) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_ecs.types.string_list
 
-        out["names"] = capo_ecs.types.string_list.serialize_aws_json_1_1(value["names"])
+        out["names"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
+            value["names"]
+        )
     if "status" in value:
         import capo_ecs.types.gateway_status_list
 
-        out["status"] = capo_ecs.types.gateway_status_list.serialize_aws_json_1_1(
+        out["status"] = capo_ecs.types.gateway_status_list._serialize_aws_json_1_1(
             value["status"]
         )
     if "max_results" in value:

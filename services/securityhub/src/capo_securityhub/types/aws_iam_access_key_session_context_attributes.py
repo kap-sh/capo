@@ -17,7 +17,7 @@ class AwsIamAccessKeySessionContextAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamAccessKeySessionContextAttributes) -> dict:
+def _serialize_json(value: AwsIamAccessKeySessionContextAttributes) -> dict:
     out: dict = {}
     if "mfa_authenticated" in value:
         out["MfaAuthenticated"] = value["mfa_authenticated"]
@@ -26,7 +26,7 @@ def serialize_json(value: AwsIamAccessKeySessionContextAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamAccessKeySessionContextAttributes:
+def _deserialize_json(data: dict) -> AwsIamAccessKeySessionContextAttributes:
     out: AwsIamAccessKeySessionContextAttributes = {}  # type: ignore[typeddict-item]
     if data.get("MfaAuthenticated") is not None:
         out["mfa_authenticated"] = data["MfaAuthenticated"]

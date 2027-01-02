@@ -4,7 +4,7 @@ import datetime
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: datetime.datetime) -> float:
+def _serialize_aws_json_1_0(value: datetime.datetime) -> float:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -14,5 +14,5 @@ def serialize_aws_json_1_0(value: datetime.datetime) -> float:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: datetime.datetime) -> datetime.datetime:
+def _serialize_cbor(value: datetime.datetime) -> datetime.datetime:
     return value

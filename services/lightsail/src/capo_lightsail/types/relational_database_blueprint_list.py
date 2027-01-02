@@ -11,7 +11,7 @@ RelationalDatabaseBlueprintList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RelationalDatabaseBlueprintList:
+def _deserialize_aws_json_1_1(data: list) -> RelationalDatabaseBlueprintList:
     import capo_lightsail.types.relational_database_blueprint
 
     out: RelationalDatabaseBlueprintList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RelationalDatabaseBlueprintList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.relational_database_blueprint.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_blueprint._deserialize_aws_json_1_1(
                 item
             )
         )

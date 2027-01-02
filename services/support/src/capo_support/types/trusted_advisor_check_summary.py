@@ -28,7 +28,7 @@ class TrustedAdvisorCheckSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorCheckSummary:
+def _deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorCheckSummary:
     out: TrustedAdvisorCheckSummary = {}  # type: ignore[typeddict-item]
     if data.get("checkId") is not None:
         out["check_id"] = data["checkId"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorCheckSummary:
         import capo_support.types.trusted_advisor_resources_summary
 
         out["resources_summary"] = (
-            capo_support.types.trusted_advisor_resources_summary.deserialize_aws_json_1_1(
+            capo_support.types.trusted_advisor_resources_summary._deserialize_aws_json_1_1(
                 data["resourcesSummary"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrustedAdvisorCheckSummary:
         import capo_support.types.trusted_advisor_category_specific_summary
 
         out["category_specific_summary"] = (
-            capo_support.types.trusted_advisor_category_specific_summary.deserialize_aws_json_1_1(
+            capo_support.types.trusted_advisor_category_specific_summary._deserialize_aws_json_1_1(
                 data["categorySpecificSummary"]
             )
         )

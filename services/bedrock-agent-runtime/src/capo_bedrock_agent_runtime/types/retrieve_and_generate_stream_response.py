@@ -16,7 +16,7 @@ class RetrieveAndGenerateStreamResponse(TypedDict, closed=True):
     """<p>The session ID.</p>"""
 
 
-def redact_sensitive(value: RetrieveAndGenerateStreamResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieveAndGenerateStreamResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream" in value:
         out["stream"] = "*** Streaming Data Redacted ***"

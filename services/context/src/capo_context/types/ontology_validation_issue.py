@@ -24,7 +24,7 @@ class OntologyValidationIssue(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OntologyValidationIssue:
+def _deserialize_cbor(data: dict) -> OntologyValidationIssue:
     out: OntologyValidationIssue = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]
@@ -41,7 +41,7 @@ def deserialize_cbor(data: dict) -> OntologyValidationIssue:
     return out
 
 
-def redact_sensitive(value: OntologyValidationIssue) -> dict[str, Any]:
+def _redact_sensitive(value: OntologyValidationIssue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

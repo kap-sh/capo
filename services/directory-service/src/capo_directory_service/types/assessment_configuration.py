@@ -31,12 +31,12 @@ class AssessmentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AssessmentConfiguration) -> dict:
     out: dict = {}
     import capo_directory_service.types.customer_dns_ips
 
     out["CustomerDnsIps"] = (
-        capo_directory_service.types.customer_dns_ips.serialize_aws_json_1_1(
+        capo_directory_service.types.customer_dns_ips._serialize_aws_json_1_1(
             value["customer_dns_ips"]
         )
     )
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: AssessmentConfiguration) -> dict:
     import capo_directory_service.types.directory_vpc_settings
 
     out["VpcSettings"] = (
-        capo_directory_service.types.directory_vpc_settings.serialize_aws_json_1_1(
+        capo_directory_service.types.directory_vpc_settings._serialize_aws_json_1_1(
             value["vpc_settings"]
         )
     )
     import capo_directory_service.types.assessment_instance_ids
 
     out["InstanceIds"] = (
-        capo_directory_service.types.assessment_instance_ids.serialize_aws_json_1_1(
+        capo_directory_service.types.assessment_instance_ids._serialize_aws_json_1_1(
             value["instance_ids"]
         )
     )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: AssessmentConfiguration) -> dict:
         import capo_directory_service.types.security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_directory_service.types.security_group_ids.serialize_aws_json_1_1(
+            capo_directory_service.types.security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
@@ -67,12 +67,12 @@ def serialize_aws_json_1_1(value: AssessmentConfiguration) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssessmentConfiguration) -> dict:
+def _serialize_cbor(value: AssessmentConfiguration) -> dict:
     out: dict = {}
     import capo_directory_service.types.customer_dns_ips
 
     out["CustomerDnsIps"] = (
-        capo_directory_service.types.customer_dns_ips.serialize_cbor(
+        capo_directory_service.types.customer_dns_ips._serialize_cbor(
             value["customer_dns_ips"]
         )
     )
@@ -80,14 +80,14 @@ def serialize_cbor(value: AssessmentConfiguration) -> dict:
     import capo_directory_service.types.directory_vpc_settings
 
     out["VpcSettings"] = (
-        capo_directory_service.types.directory_vpc_settings.serialize_cbor(
+        capo_directory_service.types.directory_vpc_settings._serialize_cbor(
             value["vpc_settings"]
         )
     )
     import capo_directory_service.types.assessment_instance_ids
 
     out["InstanceIds"] = (
-        capo_directory_service.types.assessment_instance_ids.serialize_cbor(
+        capo_directory_service.types.assessment_instance_ids._serialize_cbor(
             value["instance_ids"]
         )
     )
@@ -95,7 +95,7 @@ def serialize_cbor(value: AssessmentConfiguration) -> dict:
         import capo_directory_service.types.security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_directory_service.types.security_group_ids.serialize_cbor(
+            capo_directory_service.types.security_group_ids._serialize_cbor(
                 value["security_group_ids"]
             )
         )

@@ -21,5 +21,5 @@ FindingsTrendsStringField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingsTrendsStringField) -> str:
+def _serialize_json(value: FindingsTrendsStringField) -> str:
     return value

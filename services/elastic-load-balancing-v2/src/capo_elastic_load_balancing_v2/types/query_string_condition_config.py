@@ -18,26 +18,26 @@ class QueryStringConditionConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: QueryStringConditionConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "values" in value:
         import capo_elastic_load_balancing_v2.types.query_string_key_value_pair_list
 
-        capo_elastic_load_balancing_v2.types.query_string_key_value_pair_list.serialize_query(
+        capo_elastic_load_balancing_v2.types.query_string_key_value_pair_list._serialize_query(
             value["values"], pairs, f"{key_prefix}Values"
         )
 
 
-def deserialize_query(el: Element) -> QueryStringConditionConfig:
+def _deserialize_query(el: Element) -> QueryStringConditionConfig:
     out: QueryStringConditionConfig = {}  # type: ignore[typeddict-item]
     child_values = el.find("Values")
     if child_values is not None:
         import capo_elastic_load_balancing_v2.types.query_string_key_value_pair_list
 
         out["values"] = (
-            capo_elastic_load_balancing_v2.types.query_string_key_value_pair_list.deserialize_query(
+            capo_elastic_load_balancing_v2.types.query_string_key_value_pair_list._deserialize_query(
                 child_values
             )
         )

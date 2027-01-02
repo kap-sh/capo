@@ -42,7 +42,7 @@ class SipMediaApplication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SipMediaApplication:
+def _deserialize_json(data: dict) -> SipMediaApplication:
     out: SipMediaApplication = {}  # type: ignore[typeddict-item]
     if data.get("SipMediaApplicationId") is not None:
         out["sip_media_application_id"] = data["SipMediaApplicationId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> SipMediaApplication:
         import capo_chime_sdk_voice.types.sip_media_application_endpoint_list
 
         out["endpoints"] = (
-            capo_chime_sdk_voice.types.sip_media_application_endpoint_list.deserialize_json(
+            capo_chime_sdk_voice.types.sip_media_application_endpoint_list._deserialize_json(
                 data["Endpoints"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> SipMediaApplication:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> SipMediaApplication:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
@@ -79,13 +79,13 @@ def deserialize_json(data: dict) -> SipMediaApplication:
     return out
 
 
-def redact_sensitive(value: SipMediaApplication) -> dict[str, Any]:
+def _redact_sensitive(value: SipMediaApplication) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoints" in value:
         import capo_chime_sdk_voice.types.sip_media_application_endpoint_list
 
         out["endpoints"] = (
-            capo_chime_sdk_voice.types.sip_media_application_endpoint_list.redact_sensitive(
+            capo_chime_sdk_voice.types.sip_media_application_endpoint_list._redact_sensitive(
                 value["endpoints"]
             )
         )

@@ -14,7 +14,7 @@ class DeleteConsentPortalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConsentPortalRequest) -> dict:
+def _serialize_json(value: DeleteConsentPortalRequest) -> dict:
     out: dict = {}
     out["consentPortalIdentifier"] = value["consent_portal_identifier"]
     return out

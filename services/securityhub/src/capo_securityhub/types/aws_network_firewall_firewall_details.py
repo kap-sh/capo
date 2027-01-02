@@ -40,7 +40,7 @@ class AwsNetworkFirewallFirewallDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsNetworkFirewallFirewallDetails) -> dict:
+def _serialize_json(value: AwsNetworkFirewallFirewallDetails) -> dict:
     out: dict = {}
     if "delete_protection" in value:
         out["DeleteProtection"] = value["delete_protection"]
@@ -64,7 +64,7 @@ def serialize_json(value: AwsNetworkFirewallFirewallDetails) -> dict:
         import capo_securityhub.types.aws_network_firewall_firewall_subnet_mappings_list
 
         out["SubnetMappings"] = (
-            capo_securityhub.types.aws_network_firewall_firewall_subnet_mappings_list.serialize_json(
+            capo_securityhub.types.aws_network_firewall_firewall_subnet_mappings_list._serialize_json(
                 value["subnet_mappings"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: AwsNetworkFirewallFirewallDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsNetworkFirewallFirewallDetails:
+def _deserialize_json(data: dict) -> AwsNetworkFirewallFirewallDetails:
     out: AwsNetworkFirewallFirewallDetails = {}  # type: ignore[typeddict-item]
     if data.get("DeleteProtection") is not None:
         out["delete_protection"] = data["DeleteProtection"]
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> AwsNetworkFirewallFirewallDetails:
         import capo_securityhub.types.aws_network_firewall_firewall_subnet_mappings_list
 
         out["subnet_mappings"] = (
-            capo_securityhub.types.aws_network_firewall_firewall_subnet_mappings_list.deserialize_json(
+            capo_securityhub.types.aws_network_firewall_firewall_subnet_mappings_list._deserialize_json(
                 data["SubnetMappings"]
             )
         )

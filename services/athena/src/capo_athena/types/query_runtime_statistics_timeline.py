@@ -24,7 +24,7 @@ class QueryRuntimeStatisticsTimeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryRuntimeStatisticsTimeline:
+def _deserialize_json(data: dict) -> QueryRuntimeStatisticsTimeline:
     out: QueryRuntimeStatisticsTimeline = {}  # type: ignore[typeddict-item]
     if data.get("QueryQueueTimeInMillis") is not None:
         out["query_queue_time_in_millis"] = data["QueryQueueTimeInMillis"]

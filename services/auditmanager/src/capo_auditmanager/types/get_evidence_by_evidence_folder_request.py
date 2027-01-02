@@ -25,6 +25,6 @@ class GetEvidenceByEvidenceFolderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEvidenceByEvidenceFolderRequest) -> dict:
+def _serialize_json(value: GetEvidenceByEvidenceFolderRequest) -> dict:
     out: dict = {}
     return out

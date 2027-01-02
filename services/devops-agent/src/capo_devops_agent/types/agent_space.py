@@ -42,7 +42,7 @@ class AgentSpace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentSpace:
+def _deserialize_json(data: dict) -> AgentSpace:
     out: AgentSpace = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AgentSpace:
         import capo_devops_agent.types.agent_space_preferences
 
         out["preferences"] = (
-            capo_devops_agent.types.agent_space_preferences.deserialize_json(
+            capo_devops_agent.types.agent_space_preferences._deserialize_json(
                 data["preferences"]
             )
         )
@@ -90,14 +90,14 @@ def deserialize_json(data: dict) -> AgentSpace:
         import capo_devops_agent.types.aws_source_mode
 
         out["aws_source_mode"] = (
-            capo_devops_agent.types.aws_source_mode.deserialize_json(
+            capo_devops_agent.types.aws_source_mode._deserialize_json(
                 data["awsSourceMode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AgentSpace) -> dict[str, Any]:
+def _redact_sensitive(value: AgentSpace) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -20,7 +20,7 @@ class SignalGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SignalGroup:
+def _deserialize_json(data: dict) -> SignalGroup:
     out: SignalGroup = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:
         out["finding_type"] = data["findingType"]

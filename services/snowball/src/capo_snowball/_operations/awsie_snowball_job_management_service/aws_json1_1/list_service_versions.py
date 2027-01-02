@@ -33,11 +33,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidNextTokenException":
-            raise capo_snowball.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_snowball.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidResourceException":
-            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException.from_aws_json_1_1(
+            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.list_service_versions_result.ListServiceVersionsResult:
     out: capo_snowball.types.list_service_versions_result.ListServiceVersionsResult = (
-        capo_snowball.types.list_service_versions_result.deserialize_aws_json_1_1(
+        capo_snowball.types.list_service_versions_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -59,7 +59,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.list_service_versions_result.ListServiceVersionsResult:
     out: capo_snowball.types.list_service_versions_result.ListServiceVersionsResult = (
-        capo_snowball.types.list_service_versions_result.deserialize_aws_json_1_1(
+        capo_snowball.types.list_service_versions_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -111,7 +111,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSIESnowballJobManagementService.ListServiceVersions"
     body: bytes | None = json.dumps(
-        capo_snowball.types.list_service_versions_request.serialize_aws_json_1_1(
+        capo_snowball.types.list_service_versions_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

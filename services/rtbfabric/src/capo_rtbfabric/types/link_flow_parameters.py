@@ -26,19 +26,21 @@ LinkFlowParameters: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LinkFlowParameters:
+def _deserialize_json(data: dict) -> LinkFlowParameters:
     if data.get("modules") is not None:
         import capo_rtbfabric.types.module_configuration_list
 
         return {
-            "modules": capo_rtbfabric.types.module_configuration_list.deserialize_json(
+            "modules": capo_rtbfabric.types.module_configuration_list._deserialize_json(
                 data["modules"]
             )
         }
     elif data.get("flows") is not None:
         import capo_rtbfabric.types.flow_list
 
-        return {"flows": capo_rtbfabric.types.flow_list.deserialize_json(data["flows"])}
+        return {
+            "flows": capo_rtbfabric.types.flow_list._deserialize_json(data["flows"])
+        }
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None

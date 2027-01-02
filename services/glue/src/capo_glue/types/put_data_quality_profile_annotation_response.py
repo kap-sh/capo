@@ -8,6 +8,6 @@ class PutDataQualityProfileAnnotationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutDataQualityProfileAnnotationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutDataQualityProfileAnnotationResponse:
     out: PutDataQualityProfileAnnotationResponse = {}  # type: ignore[typeddict-item]
     return out

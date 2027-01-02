@@ -23,7 +23,7 @@ class FleetBlockDeviceMappingRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FleetBlockDeviceMappingRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -34,7 +34,7 @@ def serialize_ec2_query(
     if "ebs" in value:
         import capo_ec2.types.fleet_ebs_block_device_request
 
-        capo_ec2.types.fleet_ebs_block_device_request.serialize_ec2_query(
+        capo_ec2.types.fleet_ebs_block_device_request._serialize_ec2_query(
             value["ebs"], pairs, f"{key_prefix}Ebs"
         )
     if "no_device" in value:

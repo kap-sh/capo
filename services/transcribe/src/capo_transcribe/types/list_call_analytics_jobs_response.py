@@ -24,13 +24,13 @@ class ListCallAnalyticsJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsJobsResponse:
     out: ListCallAnalyticsJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_transcribe.types.call_analytics_job_status
 
         out["status"] = (
-            capo_transcribe.types.call_analytics_job_status.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_job_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsJobsResponse:
         import capo_transcribe.types.call_analytics_job_summaries
 
         out["call_analytics_job_summaries"] = (
-            capo_transcribe.types.call_analytics_job_summaries.deserialize_aws_json_1_1(
+            capo_transcribe.types.call_analytics_job_summaries._deserialize_aws_json_1_1(
                 data["CallAnalyticsJobSummaries"]
             )
         )
@@ -48,13 +48,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListCallAnalyticsJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCallAnalyticsJobsResponse:
+def _deserialize_cbor(data: dict) -> ListCallAnalyticsJobsResponse:
     out: ListCallAnalyticsJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_transcribe.types.call_analytics_job_status
 
         out["status"] = (
-            capo_transcribe.types.call_analytics_job_status.deserialize_cbor(
+            capo_transcribe.types.call_analytics_job_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> ListCallAnalyticsJobsResponse:
         import capo_transcribe.types.call_analytics_job_summaries
 
         out["call_analytics_job_summaries"] = (
-            capo_transcribe.types.call_analytics_job_summaries.deserialize_cbor(
+            capo_transcribe.types.call_analytics_job_summaries._deserialize_cbor(
                 data["CallAnalyticsJobSummaries"]
             )
         )

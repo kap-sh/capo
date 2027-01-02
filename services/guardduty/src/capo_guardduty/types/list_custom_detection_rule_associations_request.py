@@ -25,6 +25,6 @@ class ListCustomDetectionRuleAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomDetectionRuleAssociationsRequest) -> dict:
+def _serialize_json(value: ListCustomDetectionRuleAssociationsRequest) -> dict:
     out: dict = {}
     return out

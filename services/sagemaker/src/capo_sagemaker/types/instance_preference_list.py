@@ -11,18 +11,18 @@ InstancePreferenceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstancePreferenceList) -> list:
+def _serialize_aws_json_1_1(value: InstancePreferenceList) -> list:
     import capo_sagemaker.types.instance_preference
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.instance_preference.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.instance_preference._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> InstancePreferenceList:
+def _deserialize_aws_json_1_1(data: list) -> InstancePreferenceList:
     import capo_sagemaker.types.instance_preference
 
     out: InstancePreferenceList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> InstancePreferenceList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.instance_preference.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.instance_preference._deserialize_aws_json_1_1(item)
         )
     return out

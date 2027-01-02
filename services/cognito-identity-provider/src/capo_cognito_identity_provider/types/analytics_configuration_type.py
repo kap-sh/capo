@@ -31,7 +31,7 @@ class AnalyticsConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnalyticsConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: AnalyticsConfigurationType) -> dict:
     out: dict = {}
     if "application_id" in value:
         out["ApplicationId"] = value["application_id"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: AnalyticsConfigurationType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AnalyticsConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> AnalyticsConfigurationType:
     out: AnalyticsConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]

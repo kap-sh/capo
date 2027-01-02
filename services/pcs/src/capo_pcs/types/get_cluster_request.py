@@ -14,7 +14,7 @@ class GetClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetClusterRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetClusterRequest) -> dict:
     out: dict = {}
     out["clusterIdentifier"] = value["cluster_identifier"]
     return out

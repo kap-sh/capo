@@ -29,7 +29,7 @@ class StandardDestinationEndpointConnectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StandardDestinationEndpointConnectionDetails:
+def _deserialize_json(data: dict) -> StandardDestinationEndpointConnectionDetails:
     out: StandardDestinationEndpointConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceIpAddress") is not None:
         out["source_ip_address"] = data["sourceIpAddress"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> StandardDestinationEndpointConnectionDetails
         import capo_mediaconnect.types.endpoint_encryption_type
 
         out["source_encryption_type"] = (
-            capo_mediaconnect.types.endpoint_encryption_type.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_type._deserialize_json(
                 data["sourceEncryptionType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> StandardDestinationEndpointConnectionDetails
         import capo_mediaconnect.types.endpoint_encryption_configuration
 
         out["source_encryption_configuration"] = (
-            capo_mediaconnect.types.endpoint_encryption_configuration.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_configuration._deserialize_json(
                 data["sourceEncryptionConfiguration"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> StandardDestinationEndpointConnectionDetails
         import capo_mediaconnect.types.source_endpoint_type
 
         out["source_endpoint_type"] = (
-            capo_mediaconnect.types.source_endpoint_type.deserialize_json(
+            capo_mediaconnect.types.source_endpoint_type._deserialize_json(
                 data["sourceEndpointType"]
             )
         )

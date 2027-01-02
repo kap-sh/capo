@@ -19,13 +19,13 @@ class ImportAssetsFromRedshiftDataSharesResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportAssetsFromRedshiftDataSharesResponseDetails:
+def _deserialize_json(data: dict) -> ImportAssetsFromRedshiftDataSharesResponseDetails:
     out: ImportAssetsFromRedshiftDataSharesResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssetSources") is not None:
         import capo_dataexchange.types.list_of_redshift_data_share_asset_source_entry
 
         out["asset_sources"] = (
-            capo_dataexchange.types.list_of_redshift_data_share_asset_source_entry.deserialize_json(
+            capo_dataexchange.types.list_of_redshift_data_share_asset_source_entry._deserialize_json(
                 data["AssetSources"]
             )
         )

@@ -10,9 +10,9 @@ CmafTimedMetadataPassthrough: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafTimedMetadataPassthrough) -> str:
+def _serialize_json(value: CmafTimedMetadataPassthrough) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafTimedMetadataPassthrough:
+def _deserialize_json(data: str) -> CmafTimedMetadataPassthrough:
     return cast(CmafTimedMetadataPassthrough, data)

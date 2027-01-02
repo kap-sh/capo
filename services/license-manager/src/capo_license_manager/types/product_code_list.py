@@ -11,20 +11,20 @@ ProductCodeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductCodeList) -> list:
+def _serialize_aws_json_1_1(value: ProductCodeList) -> list:
     import capo_license_manager.types.product_code_list_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_license_manager.types.product_code_list_item.serialize_aws_json_1_1(
+            capo_license_manager.types.product_code_list_item._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ProductCodeList:
+def _deserialize_aws_json_1_1(data: list) -> ProductCodeList:
     import capo_license_manager.types.product_code_list_item
 
     out: ProductCodeList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ProductCodeList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.product_code_list_item.deserialize_aws_json_1_1(
+            capo_license_manager.types.product_code_list_item._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -52,7 +52,7 @@ class ListJobsResponseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListJobsResponseEntry:
+def _deserialize_json(data: dict) -> ListJobsResponseEntry:
     out: ListJobsResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         out["action"] = data["Action"]
@@ -61,13 +61,15 @@ def deserialize_json(data: dict) -> ListJobsResponseEntry:
     if data.get("ActionOptions") is not None:
         import capo_location.types.job_action_options
 
-        out["action_options"] = capo_location.types.job_action_options.deserialize_json(
-            data["ActionOptions"]
+        out["action_options"] = (
+            capo_location.types.job_action_options._deserialize_json(
+                data["ActionOptions"]
+            )
         )
     if data.get("CreatedAt") is not None:
         import capo_location.types.timestamp
 
-        out["created_at"] = capo_location.types.timestamp.deserialize_json(
+        out["created_at"] = capo_location.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -81,17 +83,17 @@ def deserialize_json(data: dict) -> ListJobsResponseEntry:
     if data.get("EndedAt") is not None:
         import capo_location.types.timestamp
 
-        out["ended_at"] = capo_location.types.timestamp.deserialize_json(
+        out["ended_at"] = capo_location.types.timestamp._deserialize_json(
             data["EndedAt"]
         )
     if data.get("Error") is not None:
         import capo_location.types.job_error
 
-        out["error"] = capo_location.types.job_error.deserialize_json(data["Error"])
+        out["error"] = capo_location.types.job_error._deserialize_json(data["Error"])
     if data.get("InputOptions") is not None:
         import capo_location.types.job_input_options
 
-        out["input_options"] = capo_location.types.job_input_options.deserialize_json(
+        out["input_options"] = capo_location.types.job_input_options._deserialize_json(
             data["InputOptions"]
         )
     else:
@@ -109,8 +111,10 @@ def deserialize_json(data: dict) -> ListJobsResponseEntry:
     if data.get("OutputOptions") is not None:
         import capo_location.types.job_output_options
 
-        out["output_options"] = capo_location.types.job_output_options.deserialize_json(
-            data["OutputOptions"]
+        out["output_options"] = (
+            capo_location.types.job_output_options._deserialize_json(
+                data["OutputOptions"]
+            )
         )
     else:
         raise DeserializationError("ListJobsResponseEntry.output_options required")
@@ -121,7 +125,7 @@ def deserialize_json(data: dict) -> ListJobsResponseEntry:
     if data.get("UpdatedAt") is not None:
         import capo_location.types.timestamp
 
-        out["updated_at"] = capo_location.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_location.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:
@@ -131,7 +135,7 @@ def deserialize_json(data: dict) -> ListJobsResponseEntry:
     return out
 
 
-def redact_sensitive(value: ListJobsResponseEntry) -> dict[str, Any]:
+def _redact_sensitive(value: ListJobsResponseEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "created_at" in value:
         out["created_at"] = "*** Sensitive Data Redacted ***"

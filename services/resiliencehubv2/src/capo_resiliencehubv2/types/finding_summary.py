@@ -44,7 +44,7 @@ class FindingSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingSummary:
+def _deserialize_json(data: dict) -> FindingSummary:
     out: FindingSummary = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
@@ -58,27 +58,27 @@ def deserialize_json(data: dict) -> FindingSummary:
         import capo_resiliencehubv2.types.failure_category
 
         out["failure_category"] = (
-            capo_resiliencehubv2.types.failure_category.deserialize_json(
+            capo_resiliencehubv2.types.failure_category._deserialize_json(
                 data["failureCategory"]
             )
         )
     if data.get("severity") is not None:
         import capo_resiliencehubv2.types.finding_severity
 
-        out["severity"] = capo_resiliencehubv2.types.finding_severity.deserialize_json(
+        out["severity"] = capo_resiliencehubv2.types.finding_severity._deserialize_json(
             data["severity"]
         )
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.finding_status
 
-        out["status"] = capo_resiliencehubv2.types.finding_status.deserialize_json(
+        out["status"] = capo_resiliencehubv2.types.finding_status._deserialize_json(
             data["status"]
         )
     if data.get("policyComponent") is not None:
         import capo_resiliencehubv2.types.policy_component
 
         out["policy_component"] = (
-            capo_resiliencehubv2.types.policy_component.deserialize_json(
+            capo_resiliencehubv2.types.policy_component._deserialize_json(
                 data["policyComponent"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> FindingSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

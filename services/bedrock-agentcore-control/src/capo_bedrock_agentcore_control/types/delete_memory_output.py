@@ -19,7 +19,7 @@ class DeleteMemoryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteMemoryOutput:
+def _deserialize_json(data: dict) -> DeleteMemoryOutput:
     out: DeleteMemoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("memoryId") is not None:
         out["memory_id"] = data["memoryId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> DeleteMemoryOutput:
         import capo_bedrock_agentcore_control.types.memory_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.memory_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.memory_status._deserialize_json(
                 data["status"]
             )
         )

@@ -21,13 +21,13 @@ class TranscriptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscriptionConfiguration) -> dict:
+def _serialize_json(value: TranscriptionConfiguration) -> dict:
     out: dict = {}
     if "engine_transcribe_settings" in value:
         import capo_chime_sdk_meetings.types.engine_transcribe_settings
 
         out["EngineTranscribeSettings"] = (
-            capo_chime_sdk_meetings.types.engine_transcribe_settings.serialize_json(
+            capo_chime_sdk_meetings.types.engine_transcribe_settings._serialize_json(
                 value["engine_transcribe_settings"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: TranscriptionConfiguration) -> dict:
         import capo_chime_sdk_meetings.types.engine_transcribe_medical_settings
 
         out["EngineTranscribeMedicalSettings"] = (
-            capo_chime_sdk_meetings.types.engine_transcribe_medical_settings.serialize_json(
+            capo_chime_sdk_meetings.types.engine_transcribe_medical_settings._serialize_json(
                 value["engine_transcribe_medical_settings"]
             )
         )

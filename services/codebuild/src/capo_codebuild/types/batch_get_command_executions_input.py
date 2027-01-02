@@ -19,13 +19,13 @@ class BatchGetCommandExecutionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetCommandExecutionsInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetCommandExecutionsInput) -> dict:
     out: dict = {}
     out["sandboxId"] = value["sandbox_id"]
     import capo_codebuild.types.command_execution_ids
 
     out["commandExecutionIds"] = (
-        capo_codebuild.types.command_execution_ids.serialize_aws_json_1_1(
+        capo_codebuild.types.command_execution_ids._serialize_aws_json_1_1(
             value["command_execution_ids"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: BatchGetCommandExecutionsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetCommandExecutionsInput) -> dict:
+def _serialize_cbor(value: BatchGetCommandExecutionsInput) -> dict:
     out: dict = {}
     out["sandboxId"] = value["sandbox_id"]
     import capo_codebuild.types.command_execution_ids
 
     out["commandExecutionIds"] = (
-        capo_codebuild.types.command_execution_ids.serialize_cbor(
+        capo_codebuild.types.command_execution_ids._serialize_cbor(
             value["command_execution_ids"]
         )
     )

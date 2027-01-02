@@ -9,9 +9,9 @@ MultiSelectQuestionRuleCategoryAutomationCondition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiSelectQuestionRuleCategoryAutomationCondition) -> str:
+def _serialize_json(value: MultiSelectQuestionRuleCategoryAutomationCondition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MultiSelectQuestionRuleCategoryAutomationCondition:
+def _deserialize_json(data: str) -> MultiSelectQuestionRuleCategoryAutomationCondition:
     return cast(MultiSelectQuestionRuleCategoryAutomationCondition, data)

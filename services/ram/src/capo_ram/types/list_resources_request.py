@@ -37,11 +37,11 @@ class ListResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourcesRequest) -> dict:
+def _serialize_json(value: ListResourcesRequest) -> dict:
     out: dict = {}
     import capo_ram.types.resource_owner
 
-    out["resourceOwner"] = capo_ram.types.resource_owner.serialize_json(
+    out["resourceOwner"] = capo_ram.types.resource_owner._serialize_json(
         value["resource_owner"]
     )
     if "principal" in value:
@@ -51,14 +51,14 @@ def serialize_json(value: ListResourcesRequest) -> dict:
     if "resource_arns" in value:
         import capo_ram.types.resource_arn_list
 
-        out["resourceArns"] = capo_ram.types.resource_arn_list.serialize_json(
+        out["resourceArns"] = capo_ram.types.resource_arn_list._serialize_json(
             value["resource_arns"]
         )
     if "resource_share_arns" in value:
         import capo_ram.types.resource_share_arn_list
 
         out["resourceShareArns"] = (
-            capo_ram.types.resource_share_arn_list.serialize_json(
+            capo_ram.types.resource_share_arn_list._serialize_json(
                 value["resource_share_arns"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: ListResourcesRequest) -> dict:
         import capo_ram.types.resource_region_scope_filter
 
         out["resourceRegionScope"] = (
-            capo_ram.types.resource_region_scope_filter.serialize_json(
+            capo_ram.types.resource_region_scope_filter._serialize_json(
                 value["resource_region_scope"]
             )
         )

@@ -16,7 +16,7 @@ class UpdateSMBFileShareVisibilityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSMBFileShareVisibilityInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSMBFileShareVisibilityInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     out["FileSharesVisible"] = value["file_shares_visible"]

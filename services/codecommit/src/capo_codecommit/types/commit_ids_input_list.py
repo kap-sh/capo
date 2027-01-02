@@ -9,5 +9,5 @@ CommitIdsInputList: TypeAlias = list["capo_codecommit.types.object_id.ObjectId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommitIdsInputList) -> list:
+def _serialize_aws_json_1_1(value: CommitIdsInputList) -> list:
     return list(value)

@@ -32,7 +32,7 @@ class FailedDataSegmentAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailedDataSegmentAssociation:
+def _deserialize_json(data: dict) -> FailedDataSegmentAssociation:
     out: FailedDataSegmentAssociation = {}  # type: ignore[typeddict-item]
     if data.get("sourceDatasetId") is not None:
         out["source_dataset_id"] = data["sourceDatasetId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> FailedDataSegmentAssociation:
     if data.get("startTimestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["start_timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["start_timestamp"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["startTimestamp"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> FailedDataSegmentAssociation:
     if data.get("endTimestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["end_timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["end_timestamp"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["endTimestamp"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> FailedDataSegmentAssociation:
         import capo_iotsitewise.types.data_segment_error_code
 
         out["error_code"] = (
-            capo_iotsitewise.types.data_segment_error_code.deserialize_json(
+            capo_iotsitewise.types.data_segment_error_code._deserialize_json(
                 data["errorCode"]
             )
         )

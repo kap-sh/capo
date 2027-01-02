@@ -11,19 +11,19 @@ LoadPermissionList: TypeAlias = list["capo_ec2.types.load_permission.LoadPermiss
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LoadPermissionList:
+def _deserialize_ec2_query(el: Element) -> LoadPermissionList:
     import capo_ec2.types.load_permission
 
     out: LoadPermissionList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.load_permission.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.load_permission._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> LoadPermissionList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> LoadPermissionList:
     import capo_ec2.types.load_permission
 
     out: LoadPermissionList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.load_permission.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.load_permission._deserialize_ec2_query(child))
     return out

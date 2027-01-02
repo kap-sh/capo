@@ -51,7 +51,7 @@ class FleetCapacityReservation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FleetCapacityReservation:
+def _deserialize_ec2_query(el: Element) -> FleetCapacityReservation:
     out: FleetCapacityReservation = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_id = el.find("capacityReservationId")
     if child_capacity_reservation_id is not None:
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> FleetCapacityReservation:
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_instance_platform = el.find("instancePlatform")
@@ -71,7 +71,7 @@ def deserialize_ec2_query(el: Element) -> FleetCapacityReservation:
         import capo_ec2.types.capacity_reservation_instance_platform
 
         out["instance_platform"] = (
-            capo_ec2.types.capacity_reservation_instance_platform.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_instance_platform._deserialize_ec2_query(
                 child_instance_platform
             )
         )
@@ -91,8 +91,10 @@ def deserialize_ec2_query(el: Element) -> FleetCapacityReservation:
     if child_create_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["create_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_create_date
+        out["create_date"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_create_date
+            )
         )
     child_weight = el.find("weight")
     if child_weight is not None:

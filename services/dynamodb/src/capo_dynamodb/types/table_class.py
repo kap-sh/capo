@@ -9,9 +9,9 @@ TableClass: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TableClass) -> str:
+def _serialize_aws_json_1_0(value: TableClass) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> TableClass:
+def _deserialize_aws_json_1_0(data: str) -> TableClass:
     return cast(TableClass, data)

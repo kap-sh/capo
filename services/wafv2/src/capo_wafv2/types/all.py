@@ -8,11 +8,11 @@ class All(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: All) -> dict:
+def _serialize_aws_json_1_1(value: All) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> All:
+def _deserialize_aws_json_1_1(data: dict) -> All:
     out: All = {}  # type: ignore[typeddict-item]
     return out

@@ -21,19 +21,19 @@ class DeploymentFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentFilter) -> dict:
+def _serialize_json(value: DeploymentFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_launch_wizard.types.deployment_filter_key
 
-        out["name"] = capo_launch_wizard.types.deployment_filter_key.serialize_json(
+        out["name"] = capo_launch_wizard.types.deployment_filter_key._serialize_json(
             value["name"]
         )
     if "values" in value:
         import capo_launch_wizard.types.deployment_filter_values
 
         out["values"] = (
-            capo_launch_wizard.types.deployment_filter_values.serialize_json(
+            capo_launch_wizard.types.deployment_filter_values._serialize_json(
                 value["values"]
             )
         )

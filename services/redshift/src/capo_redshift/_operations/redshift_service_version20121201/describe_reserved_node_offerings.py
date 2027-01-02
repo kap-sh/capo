@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DependentServiceUnavailableFault":
-            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault.from_query(
+            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedNodeOfferingNotFound":
-            raise capo_redshift.errors.reserved_node_offering_not_found_fault.ReservedNodeOfferingNotFoundFault.from_query(
+            raise capo_redshift.errors.reserved_node_offering_not_found_fault.ReservedNodeOfferingNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_redshift.types.reserved_node_offerings_message.ReservedNodeOfferingsMessage:
     root = fromstring(response.read())
     result = root.find("DescribeReservedNodeOfferingsResult")
-    out: capo_redshift.types.reserved_node_offerings_message.ReservedNodeOfferingsMessage = capo_redshift.types.reserved_node_offerings_message.deserialize_query(
+    out: capo_redshift.types.reserved_node_offerings_message.ReservedNodeOfferingsMessage = capo_redshift.types.reserved_node_offerings_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.reserved_node_offerings_message.ReservedNodeOfferingsMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeReservedNodeOfferingsResult")
-    out: capo_redshift.types.reserved_node_offerings_message.ReservedNodeOfferingsMessage = capo_redshift.types.reserved_node_offerings_message.deserialize_query(
+    out: capo_redshift.types.reserved_node_offerings_message.ReservedNodeOfferingsMessage = capo_redshift.types.reserved_node_offerings_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeReservedNodeOfferings"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_reserved_node_offerings_message.serialize_query(
+    capo_redshift.types.describe_reserved_node_offerings_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

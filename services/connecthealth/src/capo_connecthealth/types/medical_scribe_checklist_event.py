@@ -19,7 +19,7 @@ class MedicalScribeChecklistEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalScribeChecklistEvent:
+def _deserialize_json(data: dict) -> MedicalScribeChecklistEvent:
     out: MedicalScribeChecklistEvent = {}  # type: ignore[typeddict-item]
     if data.get("snapshotVersion") is not None:
         out["snapshot_version"] = data["snapshotVersion"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> MedicalScribeChecklistEvent:
     if data.get("checklists") is not None:
         import capo_connecthealth.types.checklist_list
 
-        out["checklists"] = capo_connecthealth.types.checklist_list.deserialize_json(
+        out["checklists"] = capo_connecthealth.types.checklist_list._deserialize_json(
             data["checklists"]
         )
     else:
@@ -36,21 +36,21 @@ def deserialize_json(data: dict) -> MedicalScribeChecklistEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> MedicalScribeChecklistEvent:
+def _deserialize_event_json(message: Message) -> MedicalScribeChecklistEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: MedicalScribeChecklistEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: MedicalScribeChecklistEvent) -> dict[str, Any]:
+def _redact_sensitive(value: MedicalScribeChecklistEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "checklists" in value:
         import capo_connecthealth.types.checklist_list
 
-        out["checklists"] = capo_connecthealth.types.checklist_list.redact_sensitive(
+        out["checklists"] = capo_connecthealth.types.checklist_list._redact_sensitive(
             value["checklists"]
         )
     return out

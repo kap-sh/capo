@@ -34,7 +34,7 @@ StructuredMessage: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StructuredMessage) -> dict:
+def _serialize_aws_json_1_0(value: StructuredMessage) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"StructuredMessage: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: StructuredMessage) -> dict:
         import capo_iotfleetwise.types.primitive_message_definition
 
         return {
-            "primitiveMessageDefinition": capo_iotfleetwise.types.primitive_message_definition.serialize_aws_json_1_0(
+            "primitiveMessageDefinition": capo_iotfleetwise.types.primitive_message_definition._serialize_aws_json_1_0(
                 value["primitiveMessageDefinition"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: StructuredMessage) -> dict:
         import capo_iotfleetwise.types.structured_message_list_definition
 
         return {
-            "structuredMessageListDefinition": capo_iotfleetwise.types.structured_message_list_definition.serialize_aws_json_1_0(
+            "structuredMessageListDefinition": capo_iotfleetwise.types.structured_message_list_definition._serialize_aws_json_1_0(
                 value["structuredMessageListDefinition"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: StructuredMessage) -> dict:
         import capo_iotfleetwise.types.structured_message_definition
 
         return {
-            "structuredMessageDefinition": capo_iotfleetwise.types.structured_message_definition.serialize_aws_json_1_0(
+            "structuredMessageDefinition": capo_iotfleetwise.types.structured_message_definition._serialize_aws_json_1_0(
                 value["structuredMessageDefinition"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_aws_json_1_0(value: StructuredMessage) -> dict:
         raise SerializationError("StructuredMessage: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> StructuredMessage:
+def _deserialize_aws_json_1_0(data: dict) -> StructuredMessage:
     if data.get("primitiveMessageDefinition") is not None:
         import capo_iotfleetwise.types.primitive_message_definition
 
         return {
-            "primitiveMessageDefinition": capo_iotfleetwise.types.primitive_message_definition.deserialize_aws_json_1_0(
+            "primitiveMessageDefinition": capo_iotfleetwise.types.primitive_message_definition._deserialize_aws_json_1_0(
                 data["primitiveMessageDefinition"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> StructuredMessage:
         import capo_iotfleetwise.types.structured_message_list_definition
 
         return {
-            "structuredMessageListDefinition": capo_iotfleetwise.types.structured_message_list_definition.deserialize_aws_json_1_0(
+            "structuredMessageListDefinition": capo_iotfleetwise.types.structured_message_list_definition._deserialize_aws_json_1_0(
                 data["structuredMessageListDefinition"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> StructuredMessage:
         import capo_iotfleetwise.types.structured_message_definition
 
         return {
-            "structuredMessageDefinition": capo_iotfleetwise.types.structured_message_definition.deserialize_aws_json_1_0(
+            "structuredMessageDefinition": capo_iotfleetwise.types.structured_message_definition._deserialize_aws_json_1_0(
                 data["structuredMessageDefinition"]
             )
         }

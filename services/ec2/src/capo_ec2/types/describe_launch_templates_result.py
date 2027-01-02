@@ -21,14 +21,14 @@ class DescribeLaunchTemplatesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeLaunchTemplatesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeLaunchTemplatesResult:
     out: DescribeLaunchTemplatesResult = {}  # type: ignore[typeddict-item]
     child_launch_templates = el.find("launchTemplates")
     if child_launch_templates is not None:
         import capo_ec2.types.launch_template_set
 
         out["launch_templates"] = (
-            capo_ec2.types.launch_template_set.deserialize_ec2_query(
+            capo_ec2.types.launch_template_set._deserialize_ec2_query(
                 child_launch_templates
             )
         )

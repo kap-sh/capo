@@ -17,7 +17,7 @@ class IamIdentityCenter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IamIdentityCenter) -> dict:
+def _serialize_json(value: IamIdentityCenter) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     out["Region"] = value["region"]

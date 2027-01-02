@@ -36,7 +36,7 @@ class Script(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Script:
+def _deserialize_aws_json_1_1(data: dict) -> Script:
     out: Script = {}  # type: ignore[typeddict-item]
     if data.get("ScriptId") is not None:
         out["script_id"] = data["ScriptId"]
@@ -51,14 +51,14 @@ def deserialize_aws_json_1_1(data: dict) -> Script:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("StorageLocation") is not None:
         import capo_gamelift.types.s3_location
 
         out["storage_location"] = (
-            capo_gamelift.types.s3_location.deserialize_aws_json_1_1(
+            capo_gamelift.types.s3_location._deserialize_aws_json_1_1(
                 data["StorageLocation"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> Script:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Script:
+def _deserialize_cbor(data: dict) -> Script:
     out: Script = {}  # type: ignore[typeddict-item]
     if data.get("ScriptId") is not None:
         out["script_id"] = data["ScriptId"]
@@ -83,13 +83,13 @@ def deserialize_cbor(data: dict) -> Script:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("StorageLocation") is not None:
         import capo_gamelift.types.s3_location
 
-        out["storage_location"] = capo_gamelift.types.s3_location.deserialize_cbor(
+        out["storage_location"] = capo_gamelift.types.s3_location._deserialize_cbor(
             data["StorageLocation"]
         )
     if data.get("NodeJsVersion") is not None:

@@ -45,11 +45,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchOriginRequestPolicy":
-            raise capo_cloudfront.errors.no_such_origin_request_policy.NoSuchOriginRequestPolicy.from_xml(
+            raise capo_cloudfront.errors.no_such_origin_request_policy.NoSuchOriginRequestPolicy._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_response(
     out: capo_cloudfront.types.get_origin_request_policy_result.GetOriginRequestPolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["origin_request_policy"] = (
-            capo_cloudfront.types.origin_request_policy.deserialize_xml(
+            capo_cloudfront.types.origin_request_policy._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -83,7 +83,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.get_origin_request_policy_result.GetOriginRequestPolicyResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["origin_request_policy"] = (
-            capo_cloudfront.types.origin_request_policy.deserialize_xml(
+            capo_cloudfront.types.origin_request_policy._deserialize_xml(
                 fromstring(payload)
             )
         )

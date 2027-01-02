@@ -17,22 +17,22 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagResourceInput) -> dict:
+def _serialize_aws_json_1_0(value: TagResourceInput) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_codeconnections.types.tag_list
 
-    out["Tags"] = capo_codeconnections.types.tag_list.serialize_aws_json_1_0(
+    out["Tags"] = capo_codeconnections.types.tag_list._serialize_aws_json_1_0(
         value["tags"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagResourceInput) -> dict:
+def _serialize_cbor(value: TagResourceInput) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_codeconnections.types.tag_list
 
-    out["Tags"] = capo_codeconnections.types.tag_list.serialize_cbor(value["tags"])
+    out["Tags"] = capo_codeconnections.types.tag_list._serialize_cbor(value["tags"])
     return out

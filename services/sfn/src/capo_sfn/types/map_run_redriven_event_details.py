@@ -17,7 +17,7 @@ class MapRunRedrivenEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MapRunRedrivenEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> MapRunRedrivenEventDetails:
     out: MapRunRedrivenEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("mapRunArn") is not None:
         out["map_run_arn"] = data["mapRunArn"]

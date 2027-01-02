@@ -32,13 +32,13 @@ class ApplicationStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ApplicationStatus:
+def _deserialize_ec2_query(el: Element) -> ApplicationStatus:
     out: ApplicationStatus = {}  # type: ignore[typeddict-item]
     child_status = el.find("status")
     if child_status is not None:
         import capo_ec2.types.application_status_enum
 
-        out["status"] = capo_ec2.types.application_status_enum.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.application_status_enum._deserialize_ec2_query(
             child_status
         )
     child_status_time_stamp = el.find("statusTimeStamp")
@@ -46,7 +46,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatus:
         import capo_ec2.types.millisecond_date_time
 
         out["status_time_stamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_status_time_stamp
             )
         )
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatus:
         import capo_ec2.types.millisecond_date_time
 
         out["status_since"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_status_since
             )
         )
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatus:
     if child_resume_at is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["resume_at"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["resume_at"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_resume_at
         )
     child_details = el.find("detailSet")
@@ -71,7 +71,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatus:
         import capo_ec2.types.application_status_detail_set
 
         out["details"] = (
-            capo_ec2.types.application_status_detail_set.deserialize_ec2_query(
+            capo_ec2.types.application_status_detail_set._deserialize_ec2_query(
                 child_details
             )
         )

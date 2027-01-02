@@ -30,12 +30,12 @@ class ForecastGeofenceEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForecastGeofenceEventsRequest) -> dict:
+def _serialize_json(value: ForecastGeofenceEventsRequest) -> dict:
     out: dict = {}
     import capo_location.types.forecast_geofence_events_device_state
 
     out["DeviceState"] = (
-        capo_location.types.forecast_geofence_events_device_state.serialize_json(
+        capo_location.types.forecast_geofence_events_device_state._serialize_json(
             value["device_state"]
         )
     )
@@ -60,13 +60,13 @@ def serialize_json(value: ForecastGeofenceEventsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ForecastGeofenceEventsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ForecastGeofenceEventsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "device_state" in value:
         import capo_location.types.forecast_geofence_events_device_state
 
         out["device_state"] = (
-            capo_location.types.forecast_geofence_events_device_state.redact_sensitive(
+            capo_location.types.forecast_geofence_events_device_state._redact_sensitive(
                 value["device_state"]
             )
         )

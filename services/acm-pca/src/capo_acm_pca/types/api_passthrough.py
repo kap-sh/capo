@@ -16,36 +16,36 @@ class ApiPassthrough(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApiPassthrough) -> dict:
+def _serialize_aws_json_1_1(value: ApiPassthrough) -> dict:
     out: dict = {}
     if "extensions" in value:
         import capo_acm_pca.types.extensions
 
-        out["Extensions"] = capo_acm_pca.types.extensions.serialize_aws_json_1_1(
+        out["Extensions"] = capo_acm_pca.types.extensions._serialize_aws_json_1_1(
             value["extensions"]
         )
     if "subject" in value:
         import capo_acm_pca.types.asn1_subject
 
-        out["Subject"] = capo_acm_pca.types.asn1_subject.serialize_aws_json_1_1(
+        out["Subject"] = capo_acm_pca.types.asn1_subject._serialize_aws_json_1_1(
             value["subject"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ApiPassthrough) -> dict:
+def _serialize_cbor(value: ApiPassthrough) -> dict:
     out: dict = {}
     if "extensions" in value:
         import capo_acm_pca.types.extensions
 
-        out["Extensions"] = capo_acm_pca.types.extensions.serialize_cbor(
+        out["Extensions"] = capo_acm_pca.types.extensions._serialize_cbor(
             value["extensions"]
         )
     if "subject" in value:
         import capo_acm_pca.types.asn1_subject
 
-        out["Subject"] = capo_acm_pca.types.asn1_subject.serialize_cbor(
+        out["Subject"] = capo_acm_pca.types.asn1_subject._serialize_cbor(
             value["subject"]
         )
     return out

@@ -94,7 +94,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ElasticMapReduce.RemoveManagedScalingPolicy"
     body: bytes | None = json.dumps(
-        capo_emr.types.remove_managed_scaling_policy_input.serialize_aws_json_1_1(
+        capo_emr.types.remove_managed_scaling_policy_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

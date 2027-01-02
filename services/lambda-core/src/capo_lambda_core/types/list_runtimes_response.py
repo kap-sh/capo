@@ -16,14 +16,14 @@ class ListRuntimesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRuntimesResponse:
+def _deserialize_json(data: dict) -> ListRuntimesResponse:
     out: ListRuntimesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Items") is not None:
         import capo_lambda_core.types.runtime_list
 
-        out["items"] = capo_lambda_core.types.runtime_list.deserialize_json(
+        out["items"] = capo_lambda_core.types.runtime_list._deserialize_json(
             data["Items"]
         )
     else:

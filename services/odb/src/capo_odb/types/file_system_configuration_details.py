@@ -11,7 +11,7 @@ class FileSystemConfigurationDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FileSystemConfigurationDetails) -> dict:
+def _serialize_aws_json_1_0(value: FileSystemConfigurationDetails) -> dict:
     out: dict = {}
     if "mount_point" in value:
         out["mountPoint"] = value["mount_point"]
@@ -20,7 +20,7 @@ def serialize_aws_json_1_0(value: FileSystemConfigurationDetails) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> FileSystemConfigurationDetails:
+def _deserialize_aws_json_1_0(data: dict) -> FileSystemConfigurationDetails:
     out: FileSystemConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("mountPoint") is not None:
         out["mount_point"] = data["mountPoint"]

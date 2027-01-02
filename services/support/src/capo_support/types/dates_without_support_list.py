@@ -11,12 +11,12 @@ DatesWithoutSupportList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DatesWithoutSupportList:
+def _deserialize_aws_json_1_1(data: list) -> DatesWithoutSupportList:
     import capo_support.types.date_interval
 
     out: DatesWithoutSupportList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_support.types.date_interval.deserialize_aws_json_1_1(item))
+        out.append(capo_support.types.date_interval._deserialize_aws_json_1_1(item))
     return out

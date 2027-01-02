@@ -21,25 +21,25 @@ class PutChannelMembershipPreferencesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutChannelMembershipPreferencesRequest) -> dict:
+def _serialize_json(value: PutChannelMembershipPreferencesRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_messaging.types.channel_membership_preferences
 
     out["Preferences"] = (
-        capo_chime_sdk_messaging.types.channel_membership_preferences.serialize_json(
+        capo_chime_sdk_messaging.types.channel_membership_preferences._serialize_json(
             value["preferences"]
         )
     )
     return out
 
 
-def redact_sensitive(value: PutChannelMembershipPreferencesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutChannelMembershipPreferencesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "preferences" in value:
         import capo_chime_sdk_messaging.types.channel_membership_preferences
 
         out["preferences"] = (
-            capo_chime_sdk_messaging.types.channel_membership_preferences.redact_sensitive(
+            capo_chime_sdk_messaging.types.channel_membership_preferences._redact_sensitive(
                 value["preferences"]
             )
         )

@@ -68,7 +68,7 @@ class CreateSecurityProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSecurityProfileRequest) -> dict:
+def _serialize_json(value: CreateSecurityProfileRequest) -> dict:
     out: dict = {}
     out["SecurityProfileName"] = value["security_profile_name"]
     if "description" in value:
@@ -76,18 +76,18 @@ def serialize_json(value: CreateSecurityProfileRequest) -> dict:
     if "permissions" in value:
         import capo_connect.types.permissions_list
 
-        out["Permissions"] = capo_connect.types.permissions_list.serialize_json(
+        out["Permissions"] = capo_connect.types.permissions_list._serialize_json(
             value["permissions"]
         )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     if "allowed_access_control_tags" in value:
         import capo_connect.types.allowed_access_control_tags
 
         out["AllowedAccessControlTags"] = (
-            capo_connect.types.allowed_access_control_tags.serialize_json(
+            capo_connect.types.allowed_access_control_tags._serialize_json(
                 value["allowed_access_control_tags"]
             )
         )
@@ -95,21 +95,21 @@ def serialize_json(value: CreateSecurityProfileRequest) -> dict:
         import capo_connect.types.tag_restricted_resource_list
 
         out["TagRestrictedResources"] = (
-            capo_connect.types.tag_restricted_resource_list.serialize_json(
+            capo_connect.types.tag_restricted_resource_list._serialize_json(
                 value["tag_restricted_resources"]
             )
         )
     if "applications" in value:
         import capo_connect.types.applications
 
-        out["Applications"] = capo_connect.types.applications.serialize_json(
+        out["Applications"] = capo_connect.types.applications._serialize_json(
             value["applications"]
         )
     if "hierarchy_restricted_resources" in value:
         import capo_connect.types.hierarchy_restricted_resource_list
 
         out["HierarchyRestrictedResources"] = (
-            capo_connect.types.hierarchy_restricted_resource_list.serialize_json(
+            capo_connect.types.hierarchy_restricted_resource_list._serialize_json(
                 value["hierarchy_restricted_resources"]
             )
         )
@@ -121,21 +121,21 @@ def serialize_json(value: CreateSecurityProfileRequest) -> dict:
         import capo_connect.types.allowed_flow_modules
 
         out["AllowedFlowModules"] = (
-            capo_connect.types.allowed_flow_modules.serialize_json(
+            capo_connect.types.allowed_flow_modules._serialize_json(
                 value["allowed_flow_modules"]
             )
         )
     if "allowed_ai_agents" in value:
         import capo_connect.types.allowed_ai_agents
 
-        out["AllowedAIAgents"] = capo_connect.types.allowed_ai_agents.serialize_json(
+        out["AllowedAIAgents"] = capo_connect.types.allowed_ai_agents._serialize_json(
             value["allowed_ai_agents"]
         )
     if "granular_access_control_configuration" in value:
         import capo_connect.types.granular_access_control_configuration
 
         out["GranularAccessControlConfiguration"] = (
-            capo_connect.types.granular_access_control_configuration.serialize_json(
+            capo_connect.types.granular_access_control_configuration._serialize_json(
                 value["granular_access_control_configuration"]
             )
         )

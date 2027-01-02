@@ -11,7 +11,7 @@ FlowExecutionSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlowExecutionSummaries:
+def _deserialize_json(data: list) -> FlowExecutionSummaries:
     import capo_bedrock_agent_runtime.types.flow_execution_summary
 
     out: FlowExecutionSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> FlowExecutionSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.flow_execution_summary.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_execution_summary._deserialize_json(
                 item
             )
         )

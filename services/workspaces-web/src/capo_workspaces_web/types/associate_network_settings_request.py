@@ -16,6 +16,6 @@ class AssociateNetworkSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateNetworkSettingsRequest) -> dict:
+def _serialize_json(value: AssociateNetworkSettingsRequest) -> dict:
     out: dict = {}
     return out

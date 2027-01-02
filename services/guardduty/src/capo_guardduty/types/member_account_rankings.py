@@ -11,12 +11,12 @@ MemberAccountRankings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MemberAccountRankings:
+def _deserialize_json(data: list) -> MemberAccountRankings:
     import capo_guardduty.types.member_account_ranking
 
     out: MemberAccountRankings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.member_account_ranking.deserialize_json(item))
+        out.append(capo_guardduty.types.member_account_ranking._deserialize_json(item))
     return out

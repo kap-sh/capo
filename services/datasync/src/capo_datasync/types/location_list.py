@@ -11,7 +11,7 @@ LocationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LocationList:
+def _deserialize_aws_json_1_1(data: list) -> LocationList:
     import capo_datasync.types.location_list_entry
 
     out: LocationList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> LocationList:
         if item is None:
             continue
         out.append(
-            capo_datasync.types.location_list_entry.deserialize_aws_json_1_1(item)
+            capo_datasync.types.location_list_entry._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LocationList:
+def _deserialize_cbor(data: list) -> LocationList:
     import capo_datasync.types.location_list_entry
 
     out: LocationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datasync.types.location_list_entry.deserialize_cbor(item))
+        out.append(capo_datasync.types.location_list_entry._deserialize_cbor(item))
     return out

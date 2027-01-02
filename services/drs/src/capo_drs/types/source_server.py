@@ -70,7 +70,7 @@ class SourceServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceServer:
+def _deserialize_json(data: dict) -> SourceServer:
     out: SourceServer = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:
         out["source_server_id"] = data["sourceServerID"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> SourceServer:
     if data.get("tags") is not None:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_drs.types.tags_map._deserialize_json(data["tags"])
     if data.get("recoveryInstanceId") is not None:
         out["recovery_instance_id"] = data["recoveryInstanceId"]
     if data.get("lastLaunchResult") is not None:
@@ -88,33 +88,33 @@ def deserialize_json(data: dict) -> SourceServer:
         import capo_drs.types.data_replication_info
 
         out["data_replication_info"] = (
-            capo_drs.types.data_replication_info.deserialize_json(
+            capo_drs.types.data_replication_info._deserialize_json(
                 data["dataReplicationInfo"]
             )
         )
     if data.get("lifeCycle") is not None:
         import capo_drs.types.life_cycle
 
-        out["life_cycle"] = capo_drs.types.life_cycle.deserialize_json(
+        out["life_cycle"] = capo_drs.types.life_cycle._deserialize_json(
             data["lifeCycle"]
         )
     if data.get("sourceProperties") is not None:
         import capo_drs.types.source_properties
 
-        out["source_properties"] = capo_drs.types.source_properties.deserialize_json(
+        out["source_properties"] = capo_drs.types.source_properties._deserialize_json(
             data["sourceProperties"]
         )
     if data.get("stagingArea") is not None:
         import capo_drs.types.staging_area
 
-        out["staging_area"] = capo_drs.types.staging_area.deserialize_json(
+        out["staging_area"] = capo_drs.types.staging_area._deserialize_json(
             data["stagingArea"]
         )
     if data.get("sourceCloudProperties") is not None:
         import capo_drs.types.source_cloud_properties
 
         out["source_cloud_properties"] = (
-            capo_drs.types.source_cloud_properties.deserialize_json(
+            capo_drs.types.source_cloud_properties._deserialize_json(
                 data["sourceCloudProperties"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> SourceServer:
     return out
 
 
-def redact_sensitive(value: SourceServer) -> dict[str, Any]:
+def _redact_sensitive(value: SourceServer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

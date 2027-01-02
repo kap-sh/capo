@@ -26,13 +26,13 @@ class GetPipelineDefinitionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPipelineDefinitionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetPipelineDefinitionOutput:
     out: GetPipelineDefinitionOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipelineObjects") is not None:
         import capo_data_pipeline.types.pipeline_object_list
 
         out["pipeline_objects"] = (
-            capo_data_pipeline.types.pipeline_object_list.deserialize_aws_json_1_1(
+            capo_data_pipeline.types.pipeline_object_list._deserialize_aws_json_1_1(
                 data["pipelineObjects"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPipelineDefinitionOutput:
         import capo_data_pipeline.types.parameter_object_list
 
         out["parameter_objects"] = (
-            capo_data_pipeline.types.parameter_object_list.deserialize_aws_json_1_1(
+            capo_data_pipeline.types.parameter_object_list._deserialize_aws_json_1_1(
                 data["parameterObjects"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPipelineDefinitionOutput:
         import capo_data_pipeline.types.parameter_value_list
 
         out["parameter_values"] = (
-            capo_data_pipeline.types.parameter_value_list.deserialize_aws_json_1_1(
+            capo_data_pipeline.types.parameter_value_list._deserialize_aws_json_1_1(
                 data["parameterValues"]
             )
         )

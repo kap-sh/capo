@@ -17,7 +17,7 @@ class FuotaTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FuotaTask:
+def _deserialize_json(data: dict) -> FuotaTask:
     out: FuotaTask = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

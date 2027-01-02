@@ -21,7 +21,7 @@ class Condition(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Condition, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Condition, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "http_error_code_returned_equals" in value:
         SubElement(el, "HttpErrorCodeReturnedEquals").text = str(
@@ -31,7 +31,7 @@ def serialize_xml(value: Condition, parent: Element, tag: str) -> None:
         SubElement(el, "KeyPrefixEquals").text = str(value["key_prefix_equals"])
 
 
-def deserialize_xml(el: Element) -> Condition:
+def _deserialize_xml(el: Element) -> Condition:
     out: Condition = {}  # type: ignore[typeddict-item]
     child_http_error_code_returned_equals = el.find("HttpErrorCodeReturnedEquals")
     if child_http_error_code_returned_equals is not None:

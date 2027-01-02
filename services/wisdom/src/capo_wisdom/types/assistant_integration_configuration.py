@@ -14,7 +14,7 @@ class AssistantIntegrationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssistantIntegrationConfiguration:
+def _deserialize_json(data: dict) -> AssistantIntegrationConfiguration:
     out: AssistantIntegrationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("topicIntegrationArn") is not None:
         out["topic_integration_arn"] = data["topicIntegrationArn"]

@@ -25,14 +25,14 @@ class CreateVpcEndpointAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateVpcEndpointAssociationRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateVpcEndpointAssociationRequest) -> dict:
     out: dict = {}
     out["FirewallArn"] = value["firewall_arn"]
     out["VpcId"] = value["vpc_id"]
     import capo_network_firewall.types.subnet_mapping
 
     out["SubnetMapping"] = (
-        capo_network_firewall.types.subnet_mapping.serialize_aws_json_1_0(
+        capo_network_firewall.types.subnet_mapping._serialize_aws_json_1_0(
             value["subnet_mapping"]
         )
     )
@@ -41,20 +41,20 @@ def serialize_aws_json_1_0(value: CreateVpcEndpointAssociationRequest) -> dict:
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateVpcEndpointAssociationRequest) -> dict:
+def _serialize_cbor(value: CreateVpcEndpointAssociationRequest) -> dict:
     out: dict = {}
     out["FirewallArn"] = value["firewall_arn"]
     out["VpcId"] = value["vpc_id"]
     import capo_network_firewall.types.subnet_mapping
 
-    out["SubnetMapping"] = capo_network_firewall.types.subnet_mapping.serialize_cbor(
+    out["SubnetMapping"] = capo_network_firewall.types.subnet_mapping._serialize_cbor(
         value["subnet_mapping"]
     )
     if "description" in value:
@@ -62,5 +62,7 @@ def serialize_cbor(value: CreateVpcEndpointAssociationRequest) -> dict:
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_cbor(
+            value["tags"]
+        )
     return out

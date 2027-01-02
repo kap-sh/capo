@@ -16,13 +16,13 @@ class DeleteManagedPrefixListResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteManagedPrefixListResult:
+def _deserialize_ec2_query(el: Element) -> DeleteManagedPrefixListResult:
     out: DeleteManagedPrefixListResult = {}  # type: ignore[typeddict-item]
     child_prefix_list = el.find("prefixList")
     if child_prefix_list is not None:
         import capo_ec2.types.managed_prefix_list
 
-        out["prefix_list"] = capo_ec2.types.managed_prefix_list.deserialize_ec2_query(
+        out["prefix_list"] = capo_ec2.types.managed_prefix_list._deserialize_ec2_query(
             child_prefix_list
         )
     return out

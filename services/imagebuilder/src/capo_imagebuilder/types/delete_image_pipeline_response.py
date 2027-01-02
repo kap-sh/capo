@@ -19,7 +19,7 @@ class DeleteImagePipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteImagePipelineResponse:
+def _deserialize_json(data: dict) -> DeleteImagePipelineResponse:
     out: DeleteImagePipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]

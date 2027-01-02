@@ -13,10 +13,10 @@ class AssociateEipToVlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AssociateEipToVlanResponse:
+def _deserialize_aws_json_1_0(data: dict) -> AssociateEipToVlanResponse:
     out: AssociateEipToVlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("vlan") is not None:
         import capo_evs.types.vlan
 
-        out["vlan"] = capo_evs.types.vlan.deserialize_aws_json_1_0(data["vlan"])
+        out["vlan"] = capo_evs.types.vlan._deserialize_aws_json_1_0(data["vlan"])
     return out

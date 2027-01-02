@@ -22,7 +22,7 @@ class DescribeConformancePackComplianceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConformancePackComplianceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeConformancePackComplianceResponse:
     out: DescribeConformancePackComplianceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConformancePackName") is not None:
         out["conformance_pack_name"] = data["ConformancePackName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConformancePackComplianceRes
         import capo_config_service.types.conformance_pack_rule_compliance_list
 
         out["conformance_pack_rule_compliance_list"] = (
-            capo_config_service.types.conformance_pack_rule_compliance_list.deserialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_rule_compliance_list._deserialize_aws_json_1_1(
                 data["ConformancePackRuleComplianceList"]
             )
         )

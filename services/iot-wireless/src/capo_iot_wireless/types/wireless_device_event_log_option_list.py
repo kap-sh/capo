@@ -11,20 +11,20 @@ WirelessDeviceEventLogOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessDeviceEventLogOptionList) -> list:
+def _serialize_json(value: WirelessDeviceEventLogOptionList) -> list:
     import capo_iot_wireless.types.wireless_device_event_log_option
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_wireless.types.wireless_device_event_log_option.serialize_json(
+            capo_iot_wireless.types.wireless_device_event_log_option._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> WirelessDeviceEventLogOptionList:
+def _deserialize_json(data: list) -> WirelessDeviceEventLogOptionList:
     import capo_iot_wireless.types.wireless_device_event_log_option
 
     out: WirelessDeviceEventLogOptionList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> WirelessDeviceEventLogOptionList:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.wireless_device_event_log_option.deserialize_json(
+            capo_iot_wireless.types.wireless_device_event_log_option._deserialize_json(
                 item
             )
         )

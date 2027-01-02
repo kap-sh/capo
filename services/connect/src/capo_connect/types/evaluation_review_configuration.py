@@ -17,12 +17,12 @@ class EvaluationReviewConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationReviewConfiguration) -> dict:
+def _serialize_json(value: EvaluationReviewConfiguration) -> dict:
     out: dict = {}
     import capo_connect.types.evaluation_review_notification_recipient_list
 
     out["ReviewNotificationRecipients"] = (
-        capo_connect.types.evaluation_review_notification_recipient_list.serialize_json(
+        capo_connect.types.evaluation_review_notification_recipient_list._serialize_json(
             value["review_notification_recipients"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_json(value: EvaluationReviewConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationReviewConfiguration:
+def _deserialize_json(data: dict) -> EvaluationReviewConfiguration:
     out: EvaluationReviewConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ReviewNotificationRecipients") is not None:
         import capo_connect.types.evaluation_review_notification_recipient_list
 
         out["review_notification_recipients"] = (
-            capo_connect.types.evaluation_review_notification_recipient_list.deserialize_json(
+            capo_connect.types.evaluation_review_notification_recipient_list._deserialize_json(
                 data["ReviewNotificationRecipients"]
             )
         )

@@ -28,7 +28,7 @@ class CreatePersistentAppUIInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePersistentAppUIInput) -> dict:
+def _serialize_aws_json_1_1(value: CreatePersistentAppUIInput) -> dict:
     out: dict = {}
     if "target_resource_arn" in value:
         out["TargetResourceArn"] = value["target_resource_arn"]
@@ -36,20 +36,20 @@ def serialize_aws_json_1_1(value: CreatePersistentAppUIInput) -> dict:
         import capo_emr.types.emr_containers_config
 
         out["EMRContainersConfig"] = (
-            capo_emr.types.emr_containers_config.serialize_aws_json_1_1(
+            capo_emr.types.emr_containers_config._serialize_aws_json_1_1(
                 value["emr_containers_config"]
             )
         )
     if "tags" in value:
         import capo_emr.types.tag_list
 
-        out["Tags"] = capo_emr.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_emr.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "x_referer" in value:
         out["XReferer"] = value["x_referer"]
     if "profiler_type" in value:
         import capo_emr.types.profiler_type
 
-        out["ProfilerType"] = capo_emr.types.profiler_type.serialize_aws_json_1_1(
+        out["ProfilerType"] = capo_emr.types.profiler_type._serialize_aws_json_1_1(
             value["profiler_type"]
         )
     return out

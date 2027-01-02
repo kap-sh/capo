@@ -16,26 +16,26 @@ class SccDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SccDestinationSettings) -> dict:
+def _serialize_json(value: SccDestinationSettings) -> dict:
     out: dict = {}
     if "framerate" in value:
         import capo_mediaconvert.types.scc_destination_framerate
 
         out["framerate"] = (
-            capo_mediaconvert.types.scc_destination_framerate.serialize_json(
+            capo_mediaconvert.types.scc_destination_framerate._serialize_json(
                 value["framerate"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SccDestinationSettings:
+def _deserialize_json(data: dict) -> SccDestinationSettings:
     out: SccDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("framerate") is not None:
         import capo_mediaconvert.types.scc_destination_framerate
 
         out["framerate"] = (
-            capo_mediaconvert.types.scc_destination_framerate.deserialize_json(
+            capo_mediaconvert.types.scc_destination_framerate._deserialize_json(
                 data["framerate"]
             )
         )

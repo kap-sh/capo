@@ -52,23 +52,23 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "FunctionAlreadyExists":
-            raise capo_cloudfront.errors.function_already_exists.FunctionAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.function_already_exists.FunctionAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "FunctionSizeLimitExceeded":
-            raise capo_cloudfront.errors.function_size_limit_exceeded.FunctionSizeLimitExceeded.from_xml(
+            raise capo_cloudfront.errors.function_size_limit_exceeded.FunctionSizeLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "TooManyFunctions":
-            raise capo_cloudfront.errors.too_many_functions.TooManyFunctions.from_xml(
+            raise capo_cloudfront.errors.too_many_functions.TooManyFunctions._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -82,7 +82,7 @@ def handle_response(
     out: capo_cloudfront.types.create_function_result.CreateFunctionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["function_summary"] = (
-            capo_cloudfront.types.function_summary.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.function_summary._deserialize_xml(fromstring(payload))
         )
     if "Location" in response.headers:
         out["location"] = response.headers["Location"]
@@ -98,7 +98,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.create_function_result.CreateFunctionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["function_summary"] = (
-            capo_cloudfront.types.function_summary.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.function_summary._deserialize_xml(fromstring(payload))
         )
     if "Location" in response.headers:
         out["location"] = response.headers["Location"]
@@ -158,15 +158,15 @@ def build_request(
     if "name" in input_:
         SubElement(root, "Name").text = input_["name"]
     if "function_config" in input_:
-        capo_cloudfront.types.function_config.serialize_xml(
+        capo_cloudfront.types.function_config._serialize_xml(
             input_["function_config"], root, "FunctionConfig"
         )
     if "function_code" in input_:
-        capo_cloudfront.types.function_blob.serialize_xml(
+        capo_cloudfront.types.function_blob._serialize_xml(
             input_["function_code"], root, "FunctionCode"
         )
     if "tags" in input_:
-        capo_cloudfront.types.tags.serialize_xml(input_["tags"], root, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

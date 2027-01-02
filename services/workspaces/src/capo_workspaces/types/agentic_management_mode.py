@@ -9,18 +9,18 @@ AgenticManagementMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgenticManagementMode) -> str:
+def _serialize_aws_json_1_1(value: AgenticManagementMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AgenticManagementMode:
+def _deserialize_aws_json_1_1(data: str) -> AgenticManagementMode:
     return cast(AgenticManagementMode, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticManagementMode) -> str:
+def _serialize_cbor(value: AgenticManagementMode) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> AgenticManagementMode:
+def _deserialize_cbor(data: str) -> AgenticManagementMode:
     return cast(AgenticManagementMode, data)

@@ -79,7 +79,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteVerifiedEmailAddress"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.delete_verified_email_address_request.serialize_query(
+    capo_ses.types.delete_verified_email_address_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

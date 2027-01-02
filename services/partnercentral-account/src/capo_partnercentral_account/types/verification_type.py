@@ -9,9 +9,9 @@ VerificationType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VerificationType) -> str:
+def _serialize_aws_json_1_0(value: VerificationType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> VerificationType:
+def _deserialize_aws_json_1_0(data: str) -> VerificationType:
     return cast(VerificationType, data)

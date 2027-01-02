@@ -20,13 +20,13 @@ class UpdateBillingTransferPreferenceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBillingTransferPreferenceInput) -> dict:
+def _serialize_json(value: UpdateBillingTransferPreferenceInput) -> dict:
     out: dict = {}
     out["ResponsibilityTransferArn"] = value["responsibility_transfer_arn"]
     import capo_billingconductor.types.auto_transfer_billing_group_creation_preference
 
     out["AutoBillingTransferBillingGroupCreation"] = (
-        capo_billingconductor.types.auto_transfer_billing_group_creation_preference.serialize_json(
+        capo_billingconductor.types.auto_transfer_billing_group_creation_preference._serialize_json(
             value["auto_billing_transfer_billing_group_creation"]
         )
     )

@@ -18,13 +18,13 @@ class GetServiceTemplateVersionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetServiceTemplateVersionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetServiceTemplateVersionOutput:
     out: GetServiceTemplateVersionOutput = {}  # type: ignore[typeddict-item]
     if data.get("serviceTemplateVersion") is not None:
         import capo_proton.types.service_template_version
 
         out["service_template_version"] = (
-            capo_proton.types.service_template_version.deserialize_aws_json_1_0(
+            capo_proton.types.service_template_version._deserialize_aws_json_1_0(
                 data["serviceTemplateVersion"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> GetServiceTemplateVersionOutput:
     return out
 
 
-def redact_sensitive(value: GetServiceTemplateVersionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetServiceTemplateVersionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_template_version" in value:
         import capo_proton.types.service_template_version
 
         out["service_template_version"] = (
-            capo_proton.types.service_template_version.redact_sensitive(
+            capo_proton.types.service_template_version._redact_sensitive(
                 value["service_template_version"]
             )
         )

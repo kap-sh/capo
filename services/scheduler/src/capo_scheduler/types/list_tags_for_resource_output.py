@@ -14,10 +14,10 @@ class ListTagsForResourceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsForResourceOutput:
+def _deserialize_json(data: dict) -> ListTagsForResourceOutput:
     out: ListTagsForResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_scheduler.types.tag_list
 
-        out["tags"] = capo_scheduler.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_scheduler.types.tag_list._deserialize_json(data["Tags"])
     return out

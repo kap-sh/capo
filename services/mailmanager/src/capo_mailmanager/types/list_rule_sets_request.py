@@ -20,12 +20,12 @@ class ListRuleSetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRuleSetsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListRuleSetsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_mailmanager.types.rule_set_filter
 
-        out["Filter"] = capo_mailmanager.types.rule_set_filter.serialize_aws_json_1_0(
+        out["Filter"] = capo_mailmanager.types.rule_set_filter._serialize_aws_json_1_0(
             value["filter"]
         )
     if "next_token" in value:
@@ -36,12 +36,12 @@ def serialize_aws_json_1_0(value: ListRuleSetsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRuleSetsRequest) -> dict:
+def _serialize_cbor(value: ListRuleSetsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_mailmanager.types.rule_set_filter
 
-        out["Filter"] = capo_mailmanager.types.rule_set_filter.serialize_cbor(
+        out["Filter"] = capo_mailmanager.types.rule_set_filter._serialize_cbor(
             value["filter"]
         )
     if "next_token" in value:

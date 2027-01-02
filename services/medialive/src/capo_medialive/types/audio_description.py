@@ -70,13 +70,13 @@ class AudioDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioDescription) -> dict:
+def _serialize_json(value: AudioDescription) -> dict:
     out: dict = {}
     if "audio_normalization_settings" in value:
         import capo_medialive.types.audio_normalization_settings
 
         out["audioNormalizationSettings"] = (
-            capo_medialive.types.audio_normalization_settings.serialize_json(
+            capo_medialive.types.audio_normalization_settings._serialize_json(
                 value["audio_normalization_settings"]
             )
         )
@@ -85,14 +85,14 @@ def serialize_json(value: AudioDescription) -> dict:
     if "audio_type" in value:
         import capo_medialive.types.audio_type
 
-        out["audioType"] = capo_medialive.types.audio_type.serialize_json(
+        out["audioType"] = capo_medialive.types.audio_type._serialize_json(
             value["audio_type"]
         )
     if "audio_type_control" in value:
         import capo_medialive.types.audio_description_audio_type_control
 
         out["audioTypeControl"] = (
-            capo_medialive.types.audio_description_audio_type_control.serialize_json(
+            capo_medialive.types.audio_description_audio_type_control._serialize_json(
                 value["audio_type_control"]
             )
         )
@@ -100,15 +100,17 @@ def serialize_json(value: AudioDescription) -> dict:
         import capo_medialive.types.audio_watermark_settings
 
         out["audioWatermarkingSettings"] = (
-            capo_medialive.types.audio_watermark_settings.serialize_json(
+            capo_medialive.types.audio_watermark_settings._serialize_json(
                 value["audio_watermarking_settings"]
             )
         )
     if "codec_settings" in value:
         import capo_medialive.types.audio_codec_settings
 
-        out["codecSettings"] = capo_medialive.types.audio_codec_settings.serialize_json(
-            value["codec_settings"]
+        out["codecSettings"] = (
+            capo_medialive.types.audio_codec_settings._serialize_json(
+                value["codec_settings"]
+            )
         )
     if "language_code" in value:
         out["languageCode"] = value["language_code"]
@@ -116,7 +118,7 @@ def serialize_json(value: AudioDescription) -> dict:
         import capo_medialive.types.audio_description_language_code_control
 
         out["languageCodeControl"] = (
-            capo_medialive.types.audio_description_language_code_control.serialize_json(
+            capo_medialive.types.audio_description_language_code_control._serialize_json(
                 value["language_code_control"]
             )
         )
@@ -125,7 +127,7 @@ def serialize_json(value: AudioDescription) -> dict:
     if "remix_settings" in value:
         import capo_medialive.types.remix_settings
 
-        out["remixSettings"] = capo_medialive.types.remix_settings.serialize_json(
+        out["remixSettings"] = capo_medialive.types.remix_settings._serialize_json(
             value["remix_settings"]
         )
     if "stream_name" in value:
@@ -134,7 +136,7 @@ def serialize_json(value: AudioDescription) -> dict:
         import capo_medialive.types.__list_of_dash_role_audio
 
         out["audioDashRoles"] = (
-            capo_medialive.types.__list_of_dash_role_audio.serialize_json(
+            capo_medialive.types.__list_of_dash_role_audio._serialize_json(
                 value["audio_dash_roles"]
             )
         )
@@ -142,7 +144,7 @@ def serialize_json(value: AudioDescription) -> dict:
         import capo_medialive.types.dvb_dash_accessibility
 
         out["dvbDashAccessibility"] = (
-            capo_medialive.types.dvb_dash_accessibility.serialize_json(
+            capo_medialive.types.dvb_dash_accessibility._serialize_json(
                 value["dvb_dash_accessibility"]
             )
         )
@@ -151,13 +153,13 @@ def serialize_json(value: AudioDescription) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioDescription:
+def _deserialize_json(data: dict) -> AudioDescription:
     out: AudioDescription = {}  # type: ignore[typeddict-item]
     if data.get("audioNormalizationSettings") is not None:
         import capo_medialive.types.audio_normalization_settings
 
         out["audio_normalization_settings"] = (
-            capo_medialive.types.audio_normalization_settings.deserialize_json(
+            capo_medialive.types.audio_normalization_settings._deserialize_json(
                 data["audioNormalizationSettings"]
             )
         )
@@ -166,14 +168,14 @@ def deserialize_json(data: dict) -> AudioDescription:
     if data.get("audioType") is not None:
         import capo_medialive.types.audio_type
 
-        out["audio_type"] = capo_medialive.types.audio_type.deserialize_json(
+        out["audio_type"] = capo_medialive.types.audio_type._deserialize_json(
             data["audioType"]
         )
     if data.get("audioTypeControl") is not None:
         import capo_medialive.types.audio_description_audio_type_control
 
         out["audio_type_control"] = (
-            capo_medialive.types.audio_description_audio_type_control.deserialize_json(
+            capo_medialive.types.audio_description_audio_type_control._deserialize_json(
                 data["audioTypeControl"]
             )
         )
@@ -181,7 +183,7 @@ def deserialize_json(data: dict) -> AudioDescription:
         import capo_medialive.types.audio_watermark_settings
 
         out["audio_watermarking_settings"] = (
-            capo_medialive.types.audio_watermark_settings.deserialize_json(
+            capo_medialive.types.audio_watermark_settings._deserialize_json(
                 data["audioWatermarkingSettings"]
             )
         )
@@ -189,7 +191,7 @@ def deserialize_json(data: dict) -> AudioDescription:
         import capo_medialive.types.audio_codec_settings
 
         out["codec_settings"] = (
-            capo_medialive.types.audio_codec_settings.deserialize_json(
+            capo_medialive.types.audio_codec_settings._deserialize_json(
                 data["codecSettings"]
             )
         )
@@ -199,7 +201,7 @@ def deserialize_json(data: dict) -> AudioDescription:
         import capo_medialive.types.audio_description_language_code_control
 
         out["language_code_control"] = (
-            capo_medialive.types.audio_description_language_code_control.deserialize_json(
+            capo_medialive.types.audio_description_language_code_control._deserialize_json(
                 data["languageCodeControl"]
             )
         )
@@ -208,7 +210,7 @@ def deserialize_json(data: dict) -> AudioDescription:
     if data.get("remixSettings") is not None:
         import capo_medialive.types.remix_settings
 
-        out["remix_settings"] = capo_medialive.types.remix_settings.deserialize_json(
+        out["remix_settings"] = capo_medialive.types.remix_settings._deserialize_json(
             data["remixSettings"]
         )
     if data.get("streamName") is not None:
@@ -217,7 +219,7 @@ def deserialize_json(data: dict) -> AudioDescription:
         import capo_medialive.types.__list_of_dash_role_audio
 
         out["audio_dash_roles"] = (
-            capo_medialive.types.__list_of_dash_role_audio.deserialize_json(
+            capo_medialive.types.__list_of_dash_role_audio._deserialize_json(
                 data["audioDashRoles"]
             )
         )
@@ -225,7 +227,7 @@ def deserialize_json(data: dict) -> AudioDescription:
         import capo_medialive.types.dvb_dash_accessibility
 
         out["dvb_dash_accessibility"] = (
-            capo_medialive.types.dvb_dash_accessibility.deserialize_json(
+            capo_medialive.types.dvb_dash_accessibility._deserialize_json(
                 data["dvbDashAccessibility"]
             )
         )

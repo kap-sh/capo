@@ -17,7 +17,7 @@ class LoraConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoraConfig) -> dict:
+def _serialize_aws_json_1_1(value: LoraConfig) -> dict:
     out: dict = {}
     if "rank" in value:
         out["Rank"] = value["rank"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: LoraConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LoraConfig:
+def _deserialize_aws_json_1_1(data: dict) -> LoraConfig:
     out: LoraConfig = {}  # type: ignore[typeddict-item]
     if data.get("Rank") is not None:
         out["rank"] = data["Rank"]

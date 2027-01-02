@@ -19,12 +19,12 @@ class CloudWatchLogsDeliveryConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchLogsDeliveryConfigRequest) -> dict:
+def _serialize_json(value: CloudWatchLogsDeliveryConfigRequest) -> dict:
     out: dict = {}
     import capo_amplifygen3.types.cloud_watch_logs_delivery_status
 
     out["Status"] = (
-        capo_amplifygen3.types.cloud_watch_logs_delivery_status.serialize_json(
+        capo_amplifygen3.types.cloud_watch_logs_delivery_status._serialize_json(
             value["status"]
         )
     )

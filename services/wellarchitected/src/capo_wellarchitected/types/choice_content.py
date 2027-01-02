@@ -19,7 +19,7 @@ class ChoiceContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChoiceContent:
+def _deserialize_json(data: dict) -> ChoiceContent:
     out: ChoiceContent = {}  # type: ignore[typeddict-item]
     if data.get("DisplayText") is not None:
         out["display_text"] = data["DisplayText"]

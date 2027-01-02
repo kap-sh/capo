@@ -45,7 +45,7 @@ class CreateCodeInterpreterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCodeInterpreterRequest) -> dict:
+def _serialize_json(value: CreateCodeInterpreterRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -55,7 +55,7 @@ def serialize_json(value: CreateCodeInterpreterRequest) -> dict:
     import capo_bedrock_agentcore_control.types.code_interpreter_network_configuration
 
     out["networkConfiguration"] = (
-        capo_bedrock_agentcore_control.types.code_interpreter_network_configuration.serialize_json(
+        capo_bedrock_agentcore_control.types.code_interpreter_network_configuration._serialize_json(
             value["network_configuration"]
         )
     )
@@ -63,7 +63,7 @@ def serialize_json(value: CreateCodeInterpreterRequest) -> dict:
         import capo_bedrock_agentcore_control.types.certificates
 
         out["certificates"] = (
-            capo_bedrock_agentcore_control.types.certificates.serialize_json(
+            capo_bedrock_agentcore_control.types.certificates._serialize_json(
                 value["certificates"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: CreateCodeInterpreterRequest) -> dict:
         import capo_bedrock_agentcore_control.types.tools_file_system_configurations
 
         out["filesystemConfigurations"] = (
-            capo_bedrock_agentcore_control.types.tools_file_system_configurations.serialize_json(
+            capo_bedrock_agentcore_control.types.tools_file_system_configurations._serialize_json(
                 value["filesystem_configurations"]
             )
         )
@@ -80,13 +80,13 @@ def serialize_json(value: CreateCodeInterpreterRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateCodeInterpreterRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCodeInterpreterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

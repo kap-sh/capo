@@ -17,13 +17,13 @@ class DisassociateWorkspaceAgenticContextsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateWorkspaceAgenticContextsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateWorkspaceAgenticContextsRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     import capo_workspaces.types.workspace_agentic_context_id_list
 
     out["AgenticContextIds"] = (
-        capo_workspaces.types.workspace_agentic_context_id_list.serialize_aws_json_1_1(
+        capo_workspaces.types.workspace_agentic_context_id_list._serialize_aws_json_1_1(
             value["agentic_context_ids"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_aws_json_1_1(value: DisassociateWorkspaceAgenticContextsRequest) -
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateWorkspaceAgenticContextsRequest) -> dict:
+def _serialize_cbor(value: DisassociateWorkspaceAgenticContextsRequest) -> dict:
     out: dict = {}
     out["WorkspaceId"] = value["workspace_id"]
     import capo_workspaces.types.workspace_agentic_context_id_list
 
     out["AgenticContextIds"] = (
-        capo_workspaces.types.workspace_agentic_context_id_list.serialize_cbor(
+        capo_workspaces.types.workspace_agentic_context_id_list._serialize_cbor(
             value["agentic_context_ids"]
         )
     )

@@ -26,13 +26,13 @@ class Node(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Node:
+def _deserialize_json(data: dict) -> Node:
     out: Node = {}  # type: ignore[typeddict-item]
     if data.get("KeyAttributes") is not None:
         import capo_application_signals.types.attributes
 
         out["key_attributes"] = (
-            capo_application_signals.types.attributes.deserialize_json(
+            capo_application_signals.types.attributes._deserialize_json(
                 data["KeyAttributes"]
             )
         )

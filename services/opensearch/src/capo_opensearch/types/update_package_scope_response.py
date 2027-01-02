@@ -24,7 +24,7 @@ class UpdatePackageScopeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdatePackageScopeResponse:
+def _deserialize_json(data: dict) -> UpdatePackageScopeResponse:
     out: UpdatePackageScopeResponse = {}  # type: ignore[typeddict-item]
     if data.get("PackageID") is not None:
         out["package_id"] = data["PackageID"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> UpdatePackageScopeResponse:
         import capo_opensearch.types.package_scope_operation_enum
 
         out["operation"] = (
-            capo_opensearch.types.package_scope_operation_enum.deserialize_json(
+            capo_opensearch.types.package_scope_operation_enum._deserialize_json(
                 data["Operation"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> UpdatePackageScopeResponse:
         import capo_opensearch.types.package_user_list
 
         out["package_user_list"] = (
-            capo_opensearch.types.package_user_list.deserialize_json(
+            capo_opensearch.types.package_user_list._deserialize_json(
                 data["PackageUserList"]
             )
         )

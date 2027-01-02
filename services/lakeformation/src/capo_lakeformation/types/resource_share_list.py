@@ -11,5 +11,5 @@ ResourceShareList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceShareList:
+def _deserialize_json(data: list) -> ResourceShareList:
     return [item for item in data if item is not None]

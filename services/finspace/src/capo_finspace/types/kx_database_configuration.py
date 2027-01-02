@@ -30,14 +30,14 @@ class KxDatabaseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxDatabaseConfiguration) -> dict:
+def _serialize_json(value: KxDatabaseConfiguration) -> dict:
     out: dict = {}
     out["databaseName"] = value["database_name"]
     if "cache_configurations" in value:
         import capo_finspace.types.kx_database_cache_configurations
 
         out["cacheConfigurations"] = (
-            capo_finspace.types.kx_database_cache_configurations.serialize_json(
+            capo_finspace.types.kx_database_cache_configurations._serialize_json(
                 value["cache_configurations"]
             )
         )
@@ -49,14 +49,14 @@ def serialize_json(value: KxDatabaseConfiguration) -> dict:
         import capo_finspace.types.kx_dataview_configuration
 
         out["dataviewConfiguration"] = (
-            capo_finspace.types.kx_dataview_configuration.serialize_json(
+            capo_finspace.types.kx_dataview_configuration._serialize_json(
                 value["dataview_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KxDatabaseConfiguration:
+def _deserialize_json(data: dict) -> KxDatabaseConfiguration:
     out: KxDatabaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("databaseName") is not None:
         out["database_name"] = data["databaseName"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> KxDatabaseConfiguration:
         import capo_finspace.types.kx_database_cache_configurations
 
         out["cache_configurations"] = (
-            capo_finspace.types.kx_database_cache_configurations.deserialize_json(
+            capo_finspace.types.kx_database_cache_configurations._deserialize_json(
                 data["cacheConfigurations"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> KxDatabaseConfiguration:
         import capo_finspace.types.kx_dataview_configuration
 
         out["dataview_configuration"] = (
-            capo_finspace.types.kx_dataview_configuration.deserialize_json(
+            capo_finspace.types.kx_dataview_configuration._deserialize_json(
                 data["dataviewConfiguration"]
             )
         )

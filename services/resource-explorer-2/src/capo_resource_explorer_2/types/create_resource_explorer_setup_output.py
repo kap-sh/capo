@@ -9,7 +9,7 @@ class CreateResourceExplorerSetupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateResourceExplorerSetupOutput:
+def _deserialize_json(data: dict) -> CreateResourceExplorerSetupOutput:
     out: CreateResourceExplorerSetupOutput = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]

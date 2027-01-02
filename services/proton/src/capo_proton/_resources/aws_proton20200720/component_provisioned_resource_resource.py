@@ -67,7 +67,7 @@ class ComponentProvisionedResourceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListComponentProvisionedResources")
         )
         input_: capo_proton.types.list_component_provisioned_resources_input.ListComponentProvisionedResourcesInput = {
@@ -128,7 +128,7 @@ class AsyncComponentProvisionedResourceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListComponentProvisionedResources")
         )
         input_: capo_proton.types.list_component_provisioned_resources_input.ListComponentProvisionedResourcesInput = {

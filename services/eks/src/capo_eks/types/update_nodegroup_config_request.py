@@ -42,42 +42,42 @@ class UpdateNodegroupConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNodegroupConfigRequest) -> dict:
+def _serialize_json(value: UpdateNodegroupConfigRequest) -> dict:
     out: dict = {}
     if "labels" in value:
         import capo_eks.types.update_labels_payload
 
-        out["labels"] = capo_eks.types.update_labels_payload.serialize_json(
+        out["labels"] = capo_eks.types.update_labels_payload._serialize_json(
             value["labels"]
         )
     if "taints" in value:
         import capo_eks.types.update_taints_payload
 
-        out["taints"] = capo_eks.types.update_taints_payload.serialize_json(
+        out["taints"] = capo_eks.types.update_taints_payload._serialize_json(
             value["taints"]
         )
     if "scaling_config" in value:
         import capo_eks.types.nodegroup_scaling_config
 
-        out["scalingConfig"] = capo_eks.types.nodegroup_scaling_config.serialize_json(
+        out["scalingConfig"] = capo_eks.types.nodegroup_scaling_config._serialize_json(
             value["scaling_config"]
         )
     if "update_config" in value:
         import capo_eks.types.nodegroup_update_config
 
-        out["updateConfig"] = capo_eks.types.nodegroup_update_config.serialize_json(
+        out["updateConfig"] = capo_eks.types.nodegroup_update_config._serialize_json(
             value["update_config"]
         )
     if "node_repair_config" in value:
         import capo_eks.types.node_repair_config
 
-        out["nodeRepairConfig"] = capo_eks.types.node_repair_config.serialize_json(
+        out["nodeRepairConfig"] = capo_eks.types.node_repair_config._serialize_json(
             value["node_repair_config"]
         )
     if "warm_pool_config" in value:
         import capo_eks.types.warm_pool_config
 
-        out["warmPoolConfig"] = capo_eks.types.warm_pool_config.serialize_json(
+        out["warmPoolConfig"] = capo_eks.types.warm_pool_config._serialize_json(
             value["warm_pool_config"]
         )
     if "client_request_token" in value:

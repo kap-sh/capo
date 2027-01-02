@@ -40,7 +40,7 @@ class AssessmentSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssessmentSummary:
+def _deserialize_cbor(data: dict) -> AssessmentSummary:
     out: AssessmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("assessmentId") is not None:
         out["assessment_id"] = data["assessmentId"]
@@ -65,7 +65,7 @@ def deserialize_cbor(data: dict) -> AssessmentSummary:
     if data.get("status") is not None:
         import capo_assurance.types.assessment_status
 
-        out["status"] = capo_assurance.types.assessment_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.assessment_status._deserialize_cbor(
             data["status"]
         )
     if data.get("outcomePercentage") is not None:
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> AssessmentSummary:
     if data.get("createdAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["created_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -83,13 +83,13 @@ def deserialize_cbor(data: dict) -> AssessmentSummary:
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     if data.get("trigger") is not None:
         import capo_assurance.types.assessment_trigger
 
-        out["trigger"] = capo_assurance.types.assessment_trigger.deserialize_cbor(
+        out["trigger"] = capo_assurance.types.assessment_trigger._deserialize_cbor(
             data["trigger"]
         )
     return out

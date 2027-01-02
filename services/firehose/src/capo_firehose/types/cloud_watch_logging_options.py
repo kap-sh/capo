@@ -20,7 +20,7 @@ class CloudWatchLoggingOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchLoggingOptions) -> dict:
+def _serialize_aws_json_1_1(value: CloudWatchLoggingOptions) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: CloudWatchLoggingOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CloudWatchLoggingOptions:
+def _deserialize_aws_json_1_1(data: dict) -> CloudWatchLoggingOptions:
     out: CloudWatchLoggingOptions = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

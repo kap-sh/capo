@@ -17,14 +17,14 @@ class TagInfoForResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TagInfoForResource:
+def _deserialize_aws_json_1_1(data: dict) -> TagInfoForResource:
     out: TagInfoForResource = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
         out["resource_arn"] = data["ResourceARN"]
     if data.get("TagList") is not None:
         import capo_waf.types.tag_list
 
-        out["tag_list"] = capo_waf.types.tag_list.deserialize_aws_json_1_1(
+        out["tag_list"] = capo_waf.types.tag_list._deserialize_aws_json_1_1(
             data["TagList"]
         )
     return out

@@ -14,6 +14,6 @@ class DescribeGeofenceCollectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeGeofenceCollectionRequest) -> dict:
+def _serialize_json(value: DescribeGeofenceCollectionRequest) -> dict:
     out: dict = {}
     return out

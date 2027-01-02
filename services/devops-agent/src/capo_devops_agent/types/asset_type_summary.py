@@ -16,7 +16,7 @@ class AssetTypeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetTypeSummary:
+def _deserialize_json(data: dict) -> AssetTypeSummary:
     out: AssetTypeSummary = {}  # type: ignore[typeddict-item]
     if data.get("assetType") is not None:
         out["asset_type"] = data["assetType"]

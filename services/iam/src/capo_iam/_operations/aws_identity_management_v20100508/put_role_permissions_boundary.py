@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidInput":
-            raise capo_iam.errors.invalid_input_exception.InvalidInputException.from_query(
+            raise capo_iam.errors.invalid_input_exception.InvalidInputException._from_query(
                 error_el, message, response=response
             )
         case "NoSuchEntity":
-            raise capo_iam.errors.no_such_entity_exception.NoSuchEntityException.from_query(
+            raise capo_iam.errors.no_such_entity_exception.NoSuchEntityException._from_query(
                 error_el, message, response=response
             )
         case "PolicyNotAttachable":
-            raise capo_iam.errors.policy_not_attachable_exception.PolicyNotAttachableException.from_query(
+            raise capo_iam.errors.policy_not_attachable_exception.PolicyNotAttachableException._from_query(
                 error_el, message, response=response
             )
         case "ServiceFailure":
-            raise capo_iam.errors.service_failure_exception.ServiceFailureException.from_query(
+            raise capo_iam.errors.service_failure_exception.ServiceFailureException._from_query(
                 error_el, message, response=response
             )
         case "UnmodifiableEntity":
-            raise capo_iam.errors.unmodifiable_entity_exception.UnmodifiableEntityException.from_query(
+            raise capo_iam.errors.unmodifiable_entity_exception.UnmodifiableEntityException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -106,7 +106,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PutRolePermissionsBoundary"))
     pairs.append(("Version", "2010-05-08"))
-    capo_iam.types.put_role_permissions_boundary_request.serialize_query(
+    capo_iam.types.put_role_permissions_boundary_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

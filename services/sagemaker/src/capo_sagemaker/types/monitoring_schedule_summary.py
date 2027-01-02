@@ -42,7 +42,7 @@ class MonitoringScheduleSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MonitoringScheduleSummary:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringScheduleSummary:
     out: MonitoringScheduleSummary = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringScheduleName") is not None:
         out["monitoring_schedule_name"] = data["MonitoringScheduleName"]
@@ -51,14 +51,14 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringScheduleSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringScheduleSummary:
         import capo_sagemaker.types.schedule_status
 
         out["monitoring_schedule_status"] = (
-            capo_sagemaker.types.schedule_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.schedule_status._deserialize_aws_json_1_1(
                 data["MonitoringScheduleStatus"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringScheduleSummary:
         import capo_sagemaker.types.monitoring_type
 
         out["monitoring_type"] = (
-            capo_sagemaker.types.monitoring_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_type._deserialize_aws_json_1_1(
                 data["MonitoringType"]
             )
         )

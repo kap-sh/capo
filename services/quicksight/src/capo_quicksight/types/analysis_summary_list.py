@@ -11,12 +11,12 @@ AnalysisSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalysisSummaryList:
+def _deserialize_json(data: list) -> AnalysisSummaryList:
     import capo_quicksight.types.analysis_summary
 
     out: AnalysisSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.analysis_summary.deserialize_json(item))
+        out.append(capo_quicksight.types.analysis_summary._deserialize_json(item))
     return out

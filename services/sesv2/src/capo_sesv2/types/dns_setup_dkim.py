@@ -8,6 +8,6 @@ class DnsSetupDkim(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsSetupDkim) -> dict:
+def _serialize_json(value: DnsSetupDkim) -> dict:
     out: dict = {}
     return out

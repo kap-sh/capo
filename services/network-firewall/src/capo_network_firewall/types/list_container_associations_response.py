@@ -21,13 +21,13 @@ class ListContainerAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListContainerAssociationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListContainerAssociationsResponse:
     out: ListContainerAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContainerAssociations") is not None:
         import capo_network_firewall.types.container_associations
 
         out["container_associations"] = (
-            capo_network_firewall.types.container_associations.deserialize_aws_json_1_0(
+            capo_network_firewall.types.container_associations._deserialize_aws_json_1_0(
                 data["ContainerAssociations"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListContainerAssociationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListContainerAssociationsResponse:
+def _deserialize_cbor(data: dict) -> ListContainerAssociationsResponse:
     out: ListContainerAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContainerAssociations") is not None:
         import capo_network_firewall.types.container_associations
 
         out["container_associations"] = (
-            capo_network_firewall.types.container_associations.deserialize_cbor(
+            capo_network_firewall.types.container_associations._deserialize_cbor(
                 data["ContainerAssociations"]
             )
         )

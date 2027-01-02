@@ -11,7 +11,7 @@ ComputeNodeExecutionDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ComputeNodeExecutionDetailsList:
+def _deserialize_json(data: list) -> ComputeNodeExecutionDetailsList:
     import capo_iotsitewise.types.compute_node_execution_details
 
     out: ComputeNodeExecutionDetailsList = []
@@ -19,15 +19,17 @@ def deserialize_json(data: list) -> ComputeNodeExecutionDetailsList:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.compute_node_execution_details.deserialize_json(item)
+            capo_iotsitewise.types.compute_node_execution_details._deserialize_json(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: ComputeNodeExecutionDetailsList) -> list[Any]:
+def _redact_sensitive(value: ComputeNodeExecutionDetailsList) -> list[Any]:
     import capo_iotsitewise.types.compute_node_execution_details
 
     return [
-        capo_iotsitewise.types.compute_node_execution_details.redact_sensitive(item)
+        capo_iotsitewise.types.compute_node_execution_details._redact_sensitive(item)
         for item in value
     ]

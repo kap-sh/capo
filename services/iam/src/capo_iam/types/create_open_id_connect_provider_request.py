@@ -33,7 +33,7 @@ class CreateOpenIDConnectProviderRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateOpenIDConnectProviderRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -41,25 +41,25 @@ def serialize_query(
     if "client_id_list" in value:
         import capo_iam.types.client_id_list_type
 
-        capo_iam.types.client_id_list_type.serialize_query(
+        capo_iam.types.client_id_list_type._serialize_query(
             value["client_id_list"], pairs, f"{key_prefix}ClientIDList"
         )
     if "thumbprint_list" in value:
         import capo_iam.types.thumbprint_list_type
 
-        capo_iam.types.thumbprint_list_type.serialize_query(
+        capo_iam.types.thumbprint_list_type._serialize_query(
             value["thumbprint_list"], pairs, f"{key_prefix}ThumbprintList"
         )
     if "tags" in value:
         import capo_iam.types.tag_list_type
 
-        capo_iam.types.tag_list_type.serialize_query(
+        capo_iam.types.tag_list_type._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "context_provider" in value:
         import capo_iam.types.context_provider
 
-        capo_iam.types.context_provider.serialize_query(
+        capo_iam.types.context_provider._serialize_query(
             value["context_provider"], pairs, f"{key_prefix}ContextProvider"
         )
     if "identity_center_instance_arn" in value:

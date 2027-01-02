@@ -118,12 +118,12 @@ AcceptedTerm: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
+def _deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
     if data.get("legalTerm") is not None:
         import capo_marketplace_agreement.types.legal_term
 
         return {
-            "legalTerm": capo_marketplace_agreement.types.legal_term.deserialize_aws_json_1_0(
+            "legalTerm": capo_marketplace_agreement.types.legal_term._deserialize_aws_json_1_0(
                 data["legalTerm"]
             )
         }
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.support_term
 
         return {
-            "supportTerm": capo_marketplace_agreement.types.support_term.deserialize_aws_json_1_0(
+            "supportTerm": capo_marketplace_agreement.types.support_term._deserialize_aws_json_1_0(
                 data["supportTerm"]
             )
         }
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.renewal_term
 
         return {
-            "renewalTerm": capo_marketplace_agreement.types.renewal_term.deserialize_aws_json_1_0(
+            "renewalTerm": capo_marketplace_agreement.types.renewal_term._deserialize_aws_json_1_0(
                 data["renewalTerm"]
             )
         }
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.usage_based_pricing_term
 
         return {
-            "usageBasedPricingTerm": capo_marketplace_agreement.types.usage_based_pricing_term.deserialize_aws_json_1_0(
+            "usageBasedPricingTerm": capo_marketplace_agreement.types.usage_based_pricing_term._deserialize_aws_json_1_0(
                 data["usageBasedPricingTerm"]
             )
         }
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.configurable_upfront_pricing_term
 
         return {
-            "configurableUpfrontPricingTerm": capo_marketplace_agreement.types.configurable_upfront_pricing_term.deserialize_aws_json_1_0(
+            "configurableUpfrontPricingTerm": capo_marketplace_agreement.types.configurable_upfront_pricing_term._deserialize_aws_json_1_0(
                 data["configurableUpfrontPricingTerm"]
             )
         }
@@ -163,7 +163,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.byol_pricing_term
 
         return {
-            "byolPricingTerm": capo_marketplace_agreement.types.byol_pricing_term.deserialize_aws_json_1_0(
+            "byolPricingTerm": capo_marketplace_agreement.types.byol_pricing_term._deserialize_aws_json_1_0(
                 data["byolPricingTerm"]
             )
         }
@@ -171,7 +171,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.recurring_payment_term
 
         return {
-            "recurringPaymentTerm": capo_marketplace_agreement.types.recurring_payment_term.deserialize_aws_json_1_0(
+            "recurringPaymentTerm": capo_marketplace_agreement.types.recurring_payment_term._deserialize_aws_json_1_0(
                 data["recurringPaymentTerm"]
             )
         }
@@ -179,7 +179,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.validity_term
 
         return {
-            "validityTerm": capo_marketplace_agreement.types.validity_term.deserialize_aws_json_1_0(
+            "validityTerm": capo_marketplace_agreement.types.validity_term._deserialize_aws_json_1_0(
                 data["validityTerm"]
             )
         }
@@ -187,7 +187,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.payment_schedule_term
 
         return {
-            "paymentScheduleTerm": capo_marketplace_agreement.types.payment_schedule_term.deserialize_aws_json_1_0(
+            "paymentScheduleTerm": capo_marketplace_agreement.types.payment_schedule_term._deserialize_aws_json_1_0(
                 data["paymentScheduleTerm"]
             )
         }
@@ -195,7 +195,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.free_trial_pricing_term
 
         return {
-            "freeTrialPricingTerm": capo_marketplace_agreement.types.free_trial_pricing_term.deserialize_aws_json_1_0(
+            "freeTrialPricingTerm": capo_marketplace_agreement.types.free_trial_pricing_term._deserialize_aws_json_1_0(
                 data["freeTrialPricingTerm"]
             )
         }
@@ -203,7 +203,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.fixed_upfront_pricing_term
 
         return {
-            "fixedUpfrontPricingTerm": capo_marketplace_agreement.types.fixed_upfront_pricing_term.deserialize_aws_json_1_0(
+            "fixedUpfrontPricingTerm": capo_marketplace_agreement.types.fixed_upfront_pricing_term._deserialize_aws_json_1_0(
                 data["fixedUpfrontPricingTerm"]
             )
         }
@@ -211,7 +211,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.variable_payment_term
 
         return {
-            "variablePaymentTerm": capo_marketplace_agreement.types.variable_payment_term.deserialize_aws_json_1_0(
+            "variablePaymentTerm": capo_marketplace_agreement.types.variable_payment_term._deserialize_aws_json_1_0(
                 data["variablePaymentTerm"]
             )
         }
@@ -219,7 +219,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.net_payment_term
 
         return {
-            "netPaymentTerm": capo_marketplace_agreement.types.net_payment_term.deserialize_aws_json_1_0(
+            "netPaymentTerm": capo_marketplace_agreement.types.net_payment_term._deserialize_aws_json_1_0(
                 data["netPaymentTerm"]
             )
         }
@@ -227,7 +227,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.discount_pricing_term
 
         return {
-            "discountPricingTerm": capo_marketplace_agreement.types.discount_pricing_term.deserialize_aws_json_1_0(
+            "discountPricingTerm": capo_marketplace_agreement.types.discount_pricing_term._deserialize_aws_json_1_0(
                 data["discountPricingTerm"]
             )
         }
@@ -235,7 +235,7 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.commitment_term
 
         return {
-            "commitmentTerm": capo_marketplace_agreement.types.commitment_term.deserialize_aws_json_1_0(
+            "commitmentTerm": capo_marketplace_agreement.types.commitment_term._deserialize_aws_json_1_0(
                 data["commitmentTerm"]
             )
         }
@@ -249,12 +249,12 @@ def deserialize_aws_json_1_0(data: dict) -> AcceptedTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AcceptedTerm:
+def _deserialize_cbor(data: dict) -> AcceptedTerm:
     if data.get("legalTerm") is not None:
         import capo_marketplace_agreement.types.legal_term
 
         return {
-            "legalTerm": capo_marketplace_agreement.types.legal_term.deserialize_cbor(
+            "legalTerm": capo_marketplace_agreement.types.legal_term._deserialize_cbor(
                 data["legalTerm"]
             )
         }
@@ -262,7 +262,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.support_term
 
         return {
-            "supportTerm": capo_marketplace_agreement.types.support_term.deserialize_cbor(
+            "supportTerm": capo_marketplace_agreement.types.support_term._deserialize_cbor(
                 data["supportTerm"]
             )
         }
@@ -270,7 +270,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.renewal_term
 
         return {
-            "renewalTerm": capo_marketplace_agreement.types.renewal_term.deserialize_cbor(
+            "renewalTerm": capo_marketplace_agreement.types.renewal_term._deserialize_cbor(
                 data["renewalTerm"]
             )
         }
@@ -278,7 +278,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.usage_based_pricing_term
 
         return {
-            "usageBasedPricingTerm": capo_marketplace_agreement.types.usage_based_pricing_term.deserialize_cbor(
+            "usageBasedPricingTerm": capo_marketplace_agreement.types.usage_based_pricing_term._deserialize_cbor(
                 data["usageBasedPricingTerm"]
             )
         }
@@ -286,7 +286,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.configurable_upfront_pricing_term
 
         return {
-            "configurableUpfrontPricingTerm": capo_marketplace_agreement.types.configurable_upfront_pricing_term.deserialize_cbor(
+            "configurableUpfrontPricingTerm": capo_marketplace_agreement.types.configurable_upfront_pricing_term._deserialize_cbor(
                 data["configurableUpfrontPricingTerm"]
             )
         }
@@ -294,7 +294,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.byol_pricing_term
 
         return {
-            "byolPricingTerm": capo_marketplace_agreement.types.byol_pricing_term.deserialize_cbor(
+            "byolPricingTerm": capo_marketplace_agreement.types.byol_pricing_term._deserialize_cbor(
                 data["byolPricingTerm"]
             )
         }
@@ -302,7 +302,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.recurring_payment_term
 
         return {
-            "recurringPaymentTerm": capo_marketplace_agreement.types.recurring_payment_term.deserialize_cbor(
+            "recurringPaymentTerm": capo_marketplace_agreement.types.recurring_payment_term._deserialize_cbor(
                 data["recurringPaymentTerm"]
             )
         }
@@ -310,7 +310,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.validity_term
 
         return {
-            "validityTerm": capo_marketplace_agreement.types.validity_term.deserialize_cbor(
+            "validityTerm": capo_marketplace_agreement.types.validity_term._deserialize_cbor(
                 data["validityTerm"]
             )
         }
@@ -318,7 +318,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.payment_schedule_term
 
         return {
-            "paymentScheduleTerm": capo_marketplace_agreement.types.payment_schedule_term.deserialize_cbor(
+            "paymentScheduleTerm": capo_marketplace_agreement.types.payment_schedule_term._deserialize_cbor(
                 data["paymentScheduleTerm"]
             )
         }
@@ -326,7 +326,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.free_trial_pricing_term
 
         return {
-            "freeTrialPricingTerm": capo_marketplace_agreement.types.free_trial_pricing_term.deserialize_cbor(
+            "freeTrialPricingTerm": capo_marketplace_agreement.types.free_trial_pricing_term._deserialize_cbor(
                 data["freeTrialPricingTerm"]
             )
         }
@@ -334,7 +334,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.fixed_upfront_pricing_term
 
         return {
-            "fixedUpfrontPricingTerm": capo_marketplace_agreement.types.fixed_upfront_pricing_term.deserialize_cbor(
+            "fixedUpfrontPricingTerm": capo_marketplace_agreement.types.fixed_upfront_pricing_term._deserialize_cbor(
                 data["fixedUpfrontPricingTerm"]
             )
         }
@@ -342,7 +342,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.variable_payment_term
 
         return {
-            "variablePaymentTerm": capo_marketplace_agreement.types.variable_payment_term.deserialize_cbor(
+            "variablePaymentTerm": capo_marketplace_agreement.types.variable_payment_term._deserialize_cbor(
                 data["variablePaymentTerm"]
             )
         }
@@ -350,7 +350,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.net_payment_term
 
         return {
-            "netPaymentTerm": capo_marketplace_agreement.types.net_payment_term.deserialize_cbor(
+            "netPaymentTerm": capo_marketplace_agreement.types.net_payment_term._deserialize_cbor(
                 data["netPaymentTerm"]
             )
         }
@@ -358,7 +358,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.discount_pricing_term
 
         return {
-            "discountPricingTerm": capo_marketplace_agreement.types.discount_pricing_term.deserialize_cbor(
+            "discountPricingTerm": capo_marketplace_agreement.types.discount_pricing_term._deserialize_cbor(
                 data["discountPricingTerm"]
             )
         }
@@ -366,7 +366,7 @@ def deserialize_cbor(data: dict) -> AcceptedTerm:
         import capo_marketplace_agreement.types.commitment_term
 
         return {
-            "commitmentTerm": capo_marketplace_agreement.types.commitment_term.deserialize_cbor(
+            "commitmentTerm": capo_marketplace_agreement.types.commitment_term._deserialize_cbor(
                 data["commitmentTerm"]
             )
         }

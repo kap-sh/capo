@@ -21,7 +21,7 @@ class CloudWatchOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: CloudWatchOutputConfig) -> dict:
     out: dict = {}
     if "cloud_watch_log_group_name" in value:
         out["CloudWatchLogGroupName"] = value["cloud_watch_log_group_name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: CloudWatchOutputConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CloudWatchOutputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CloudWatchOutputConfig:
     out: CloudWatchOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogGroupName") is not None:
         out["cloud_watch_log_group_name"] = data["CloudWatchLogGroupName"]

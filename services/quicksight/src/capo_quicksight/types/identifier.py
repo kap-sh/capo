@@ -14,13 +14,13 @@ class Identifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Identifier) -> dict:
+def _serialize_json(value: Identifier) -> dict:
     out: dict = {}
     out["Identity"] = value["identity"]
     return out
 
 
-def deserialize_json(data: dict) -> Identifier:
+def _deserialize_json(data: dict) -> Identifier:
     out: Identifier = {}  # type: ignore[typeddict-item]
     if data.get("Identity") is not None:
         out["identity"] = data["Identity"]

@@ -36,31 +36,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_pricing.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_pricing.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ExpiredNextTokenException":
-            raise capo_pricing.errors.expired_next_token_exception.ExpiredNextTokenException.from_aws_json_1_1(
+            raise capo_pricing.errors.expired_next_token_exception.ExpiredNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalErrorException":
-            raise capo_pricing.errors.internal_error_exception.InternalErrorException.from_aws_json_1_1(
+            raise capo_pricing.errors.internal_error_exception.InternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_pricing.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_pricing.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_pricing.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_pricing.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_pricing.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_pricing.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_pricing.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_pricing.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_pricing.types.get_attribute_values_response.GetAttributeValuesResponse:
     out: capo_pricing.types.get_attribute_values_response.GetAttributeValuesResponse = (
-        capo_pricing.types.get_attribute_values_response.deserialize_aws_json_1_1(
+        capo_pricing.types.get_attribute_values_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -82,7 +82,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_pricing.types.get_attribute_values_response.GetAttributeValuesResponse:
     out: capo_pricing.types.get_attribute_values_response.GetAttributeValuesResponse = (
-        capo_pricing.types.get_attribute_values_response.deserialize_aws_json_1_1(
+        capo_pricing.types.get_attribute_values_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSPriceListService.GetAttributeValues"
     body: bytes | None = json.dumps(
-        capo_pricing.types.get_attribute_values_request.serialize_aws_json_1_1(input_),
+        capo_pricing.types.get_attribute_values_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

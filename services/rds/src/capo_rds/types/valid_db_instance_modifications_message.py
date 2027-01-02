@@ -31,13 +31,13 @@ class ValidDBInstanceModificationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ValidDBInstanceModificationsMessage:
+def _deserialize_query(el: Element) -> ValidDBInstanceModificationsMessage:
     out: ValidDBInstanceModificationsMessage = {}  # type: ignore[typeddict-item]
     child_storage = el.find("Storage")
     if child_storage is not None:
         import capo_rds.types.valid_storage_options_list
 
-        out["storage"] = capo_rds.types.valid_storage_options_list.deserialize_query(
+        out["storage"] = capo_rds.types.valid_storage_options_list._deserialize_query(
             child_storage
         )
     child_valid_processor_features = el.find("ValidProcessorFeatures")
@@ -45,7 +45,7 @@ def deserialize_query(el: Element) -> ValidDBInstanceModificationsMessage:
         import capo_rds.types.available_processor_feature_list
 
         out["valid_processor_features"] = (
-            capo_rds.types.available_processor_feature_list.deserialize_query(
+            capo_rds.types.available_processor_feature_list._deserialize_query(
                 child_valid_processor_features
             )
         )
@@ -59,7 +59,7 @@ def deserialize_query(el: Element) -> ValidDBInstanceModificationsMessage:
         import capo_rds.types.valid_additional_storage_options
 
         out["additional_storage"] = (
-            capo_rds.types.valid_additional_storage_options.deserialize_query(
+            capo_rds.types.valid_additional_storage_options._deserialize_query(
                 child_additional_storage
             )
         )

@@ -40,13 +40,13 @@ class ResourceChange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceChange:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceChange:
     out: ResourceChange = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_service_catalog.types.change_action
 
         out["action"] = (
-            capo_service_catalog.types.change_action.deserialize_aws_json_1_1(
+            capo_service_catalog.types.change_action._deserialize_aws_json_1_1(
                 data["Action"]
             )
         )
@@ -60,21 +60,21 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceChange:
         import capo_service_catalog.types.replacement
 
         out["replacement"] = (
-            capo_service_catalog.types.replacement.deserialize_aws_json_1_1(
+            capo_service_catalog.types.replacement._deserialize_aws_json_1_1(
                 data["Replacement"]
             )
         )
     if data.get("Scope") is not None:
         import capo_service_catalog.types.scope
 
-        out["scope"] = capo_service_catalog.types.scope.deserialize_aws_json_1_1(
+        out["scope"] = capo_service_catalog.types.scope._deserialize_aws_json_1_1(
             data["Scope"]
         )
     if data.get("Details") is not None:
         import capo_service_catalog.types.resource_change_details
 
         out["details"] = (
-            capo_service_catalog.types.resource_change_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.resource_change_details._deserialize_aws_json_1_1(
                 data["Details"]
             )
         )
@@ -82,12 +82,12 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceChange:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceChange:
+def _deserialize_cbor(data: dict) -> ResourceChange:
     out: ResourceChange = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_service_catalog.types.change_action
 
-        out["action"] = capo_service_catalog.types.change_action.deserialize_cbor(
+        out["action"] = capo_service_catalog.types.change_action._deserialize_cbor(
             data["Action"]
         )
     if data.get("LogicalResourceId") is not None:
@@ -99,18 +99,18 @@ def deserialize_cbor(data: dict) -> ResourceChange:
     if data.get("Replacement") is not None:
         import capo_service_catalog.types.replacement
 
-        out["replacement"] = capo_service_catalog.types.replacement.deserialize_cbor(
+        out["replacement"] = capo_service_catalog.types.replacement._deserialize_cbor(
             data["Replacement"]
         )
     if data.get("Scope") is not None:
         import capo_service_catalog.types.scope
 
-        out["scope"] = capo_service_catalog.types.scope.deserialize_cbor(data["Scope"])
+        out["scope"] = capo_service_catalog.types.scope._deserialize_cbor(data["Scope"])
     if data.get("Details") is not None:
         import capo_service_catalog.types.resource_change_details
 
         out["details"] = (
-            capo_service_catalog.types.resource_change_details.deserialize_cbor(
+            capo_service_catalog.types.resource_change_details._deserialize_cbor(
                 data["Details"]
             )
         )

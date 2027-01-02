@@ -11,7 +11,7 @@ ConfigurationIssueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfigurationIssueList:
+def _deserialize_json(data: list) -> ConfigurationIssueList:
     import capo_network_security_manager.types.configuration_issue
 
     out: ConfigurationIssueList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConfigurationIssueList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.configuration_issue.deserialize_json(
+            capo_network_security_manager.types.configuration_issue._deserialize_json(
                 item
             )
         )

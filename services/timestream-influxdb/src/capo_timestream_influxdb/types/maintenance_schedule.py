@@ -19,14 +19,14 @@ class MaintenanceSchedule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MaintenanceSchedule) -> dict:
+def _serialize_aws_json_1_0(value: MaintenanceSchedule) -> dict:
     out: dict = {}
     out["timezone"] = value["timezone"]
     out["preferredMaintenanceWindow"] = value["preferred_maintenance_window"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MaintenanceSchedule:
+def _deserialize_aws_json_1_0(data: dict) -> MaintenanceSchedule:
     out: MaintenanceSchedule = {}  # type: ignore[typeddict-item]
     if data.get("timezone") is not None:
         out["timezone"] = data["timezone"]

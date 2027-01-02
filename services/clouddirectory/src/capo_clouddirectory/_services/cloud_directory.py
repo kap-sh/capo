@@ -285,7 +285,7 @@ class CloudDirectoryClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CloudDirectoryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -373,7 +373,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddFacetToObject")
         )
         input_: capo_clouddirectory.types.add_facet_to_object_request.AddFacetToObjectRequest = {
@@ -437,7 +437,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApplySchema")
         )
         input_: capo_clouddirectory.types.apply_schema_request.ApplySchemaRequest = {
@@ -504,7 +504,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachObject")
         )
         input_: capo_clouddirectory.types.attach_object_request.AttachObjectRequest = {
@@ -569,7 +569,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachPolicy")
         )
         input_: capo_clouddirectory.types.attach_policy_request.AttachPolicyRequest = {
@@ -636,7 +636,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachToIndex")
         )
         input_: capo_clouddirectory.types.attach_to_index_request.AttachToIndexRequest = {
@@ -705,7 +705,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachTypedLink")
         )
         input_: capo_clouddirectory.types.attach_typed_link_request.AttachTypedLinkRequest = {
@@ -771,7 +771,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchRead")
         )
         input_: capo_clouddirectory.types.batch_read_request.BatchReadRequest = {
@@ -833,7 +833,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchWrite")
         )
         input_: capo_clouddirectory.types.batch_write_request.BatchWriteRequest = {
@@ -893,7 +893,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDirectory")
         )
         input_: capo_clouddirectory.types.create_directory_request.CreateDirectoryRequest = {
@@ -967,7 +967,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFacet")
         )
         input_: capo_clouddirectory.types.create_facet_request.CreateFacetRequest = {
@@ -1044,7 +1044,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIndex")
         )
         input_: capo_clouddirectory.types.create_index_request.CreateIndexRequest = {
@@ -1122,7 +1122,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateObject")
         )
         input_: capo_clouddirectory.types.create_object_request.CreateObjectRequest = {
@@ -1185,7 +1185,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSchema")
         )
         input_: capo_clouddirectory.types.create_schema_request.CreateSchemaRequest = {
@@ -1246,7 +1246,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTypedLinkFacet")
         )
         input_: capo_clouddirectory.types.create_typed_link_facet_request.CreateTypedLinkFacetRequest = {
@@ -1305,7 +1305,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDirectory")
         )
         input_: capo_clouddirectory.types.delete_directory_request.DeleteDirectoryRequest = {
@@ -1365,7 +1365,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFacet")
         )
         input_: capo_clouddirectory.types.delete_facet_request.DeleteFacetRequest = {
@@ -1426,7 +1426,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteObject")
         )
         input_: capo_clouddirectory.types.delete_object_request.DeleteObjectRequest = {
@@ -1484,7 +1484,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchema")
         )
         input_: capo_clouddirectory.types.delete_schema_request.DeleteSchemaRequest = {
@@ -1543,7 +1543,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTypedLinkFacet")
         )
         input_: capo_clouddirectory.types.delete_typed_link_facet_request.DeleteTypedLinkFacetRequest = {
@@ -1607,7 +1607,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachFromIndex")
         )
         input_: capo_clouddirectory.types.detach_from_index_request.DetachFromIndexRequest = {
@@ -1671,7 +1671,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachObject")
         )
         input_: capo_clouddirectory.types.detach_object_request.DetachObjectRequest = {
@@ -1735,7 +1735,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachPolicy")
         )
         input_: capo_clouddirectory.types.detach_policy_request.DetachPolicyRequest = {
@@ -1795,7 +1795,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachTypedLink")
         )
         input_: capo_clouddirectory.types.detach_typed_link_request.DetachTypedLinkRequest = {
@@ -1855,7 +1855,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableDirectory")
         )
         input_: capo_clouddirectory.types.disable_directory_request.DisableDirectoryRequest = {
@@ -1912,7 +1912,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableDirectory")
         )
         input_: capo_clouddirectory.types.enable_directory_request.EnableDirectoryRequest = {
@@ -1963,7 +1963,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAppliedSchemaVersion")
         )
         input_: capo_clouddirectory.types.get_applied_schema_version_request.GetAppliedSchemaVersionRequest = {
@@ -2018,7 +2018,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDirectory")
         )
         input_: capo_clouddirectory.types.get_directory_request.GetDirectoryRequest = {
@@ -2077,7 +2077,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFacet")
         )
         input_: capo_clouddirectory.types.get_facet_request.GetFacetRequest = {
@@ -2139,7 +2139,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLinkAttributes")
         )
         input_: capo_clouddirectory.types.get_link_attributes_request.GetLinkAttributesRequest = {
@@ -2206,7 +2206,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetObjectAttributes")
         )
         input_: capo_clouddirectory.types.get_object_attributes_request.GetObjectAttributesRequest = {
@@ -2274,7 +2274,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetObjectInformation")
         )
         input_: capo_clouddirectory.types.get_object_information_request.GetObjectInformationRequest = {
@@ -2335,7 +2335,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSchemaAsJson")
         )
         input_: capo_clouddirectory.types.get_schema_as_json_request.GetSchemaAsJsonRequest = {
@@ -2395,7 +2395,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTypedLinkFacetInformation")
         )
         input_: capo_clouddirectory.types.get_typed_link_facet_information_request.GetTypedLinkFacetInformationRequest = {
@@ -2461,7 +2461,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppliedSchemaArns")
         )
         input_: capo_clouddirectory.types.list_applied_schema_arns_request.ListAppliedSchemaArnsRequest = {
@@ -2562,7 +2562,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttachedIndices")
         )
         input_: capo_clouddirectory.types.list_attached_indices_request.ListAttachedIndicesRequest = {
@@ -2660,7 +2660,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDevelopmentSchemaArns")
         )
         input_: capo_clouddirectory.types.list_development_schema_arns_request.ListDevelopmentSchemaArnsRequest = {}
@@ -2748,7 +2748,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDirectories")
         )
         input_: capo_clouddirectory.types.list_directories_request.ListDirectoriesRequest = {}
@@ -2844,7 +2844,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFacetAttributes")
         )
         input_: capo_clouddirectory.types.list_facet_attributes_request.ListFacetAttributesRequest = {
@@ -2938,7 +2938,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFacetNames")
         )
         input_: capo_clouddirectory.types.list_facet_names_request.ListFacetNamesRequest = {
@@ -3045,7 +3045,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIncomingTypedLinks")
         )
         input_: capo_clouddirectory.types.list_incoming_typed_links_request.ListIncomingTypedLinksRequest = {
@@ -3132,7 +3132,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIndex")
         )
         input_: capo_clouddirectory.types.list_index_request.ListIndexRequest = {
@@ -3231,7 +3231,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedSchemaArns")
         )
         input_: capo_clouddirectory.types.list_managed_schema_arns_request.ListManagedSchemaArnsRequest = {}
@@ -3334,7 +3334,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObjectAttributes")
         )
         input_: capo_clouddirectory.types.list_object_attributes_request.ListObjectAttributesRequest = {
@@ -3448,7 +3448,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObjectChildren")
         )
         input_: capo_clouddirectory.types.list_object_children_request.ListObjectChildrenRequest = {
@@ -3546,7 +3546,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObjectParentPaths")
         )
         input_: capo_clouddirectory.types.list_object_parent_paths_request.ListObjectParentPathsRequest = {
@@ -3647,7 +3647,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObjectParents")
         )
         input_: capo_clouddirectory.types.list_object_parents_request.ListObjectParentsRequest = {
@@ -3757,7 +3757,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListObjectPolicies")
         )
         input_: capo_clouddirectory.types.list_object_policies_request.ListObjectPoliciesRequest = {
@@ -3868,7 +3868,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOutgoingTypedLinks")
         )
         input_: capo_clouddirectory.types.list_outgoing_typed_links_request.ListOutgoingTypedLinksRequest = {
@@ -3945,7 +3945,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyAttachments")
         )
         input_: capo_clouddirectory.types.list_policy_attachments_request.ListPolicyAttachmentsRequest = {
@@ -4040,7 +4040,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPublishedSchemaArns")
         )
         input_: capo_clouddirectory.types.list_published_schema_arns_request.ListPublishedSchemaArnsRequest = {}
@@ -4126,7 +4126,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_clouddirectory.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -4215,7 +4215,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTypedLinkFacetAttributes")
         )
         input_: capo_clouddirectory.types.list_typed_link_facet_attributes_request.ListTypedLinkFacetAttributesRequest = {
@@ -4304,7 +4304,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTypedLinkFacetNames")
         )
         input_: capo_clouddirectory.types.list_typed_link_facet_names_request.ListTypedLinkFacetNamesRequest = {
@@ -4393,7 +4393,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("LookupPolicy")
         )
         input_: capo_clouddirectory.types.lookup_policy_request.LookupPolicyRequest = {
@@ -4482,7 +4482,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishSchema")
         )
         input_: capo_clouddirectory.types.publish_schema_request.PublishSchemaRequest = {
@@ -4541,7 +4541,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSchemaFromJson")
         )
         input_: capo_clouddirectory.types.put_schema_from_json_request.PutSchemaFromJsonRequest = {
@@ -4599,7 +4599,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveFacetFromObject")
         )
         input_: capo_clouddirectory.types.remove_facet_from_object_request.RemoveFacetFromObjectRequest = {
@@ -4655,7 +4655,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_clouddirectory.types.tag_resource_request.TagResourceRequest = {
@@ -4710,7 +4710,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_clouddirectory.types.untag_resource_request.UntagResourceRequest = {
@@ -4776,7 +4776,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFacet")
         )
         input_: capo_clouddirectory.types.update_facet_request.UpdateFacetRequest = {
@@ -4838,7 +4838,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLinkAttributes")
         )
         input_: capo_clouddirectory.types.update_link_attributes_request.UpdateLinkAttributesRequest = {
@@ -4898,7 +4898,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateObjectAttributes")
         )
         input_: capo_clouddirectory.types.update_object_attributes_request.UpdateObjectAttributesRequest = {
@@ -4953,7 +4953,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSchema")
         )
         input_: capo_clouddirectory.types.update_schema_request.UpdateSchemaRequest = {
@@ -5015,7 +5015,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTypedLinkFacet")
         )
         input_: capo_clouddirectory.types.update_typed_link_facet_request.UpdateTypedLinkFacetRequest = {
@@ -5075,7 +5075,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpgradeAppliedSchema")
         )
         input_: capo_clouddirectory.types.upgrade_applied_schema_request.UpgradeAppliedSchemaRequest = {
@@ -5137,7 +5137,7 @@ class CloudDirectoryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpgradePublishedSchema")
         )
         input_: capo_clouddirectory.types.upgrade_published_schema_request.UpgradePublishedSchemaRequest = {

@@ -11,12 +11,12 @@ PutAssetPropertyValueEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAssetPropertyValueEntries) -> list:
+def _serialize_json(value: PutAssetPropertyValueEntries) -> list:
     import capo_iotsitewise.types.put_asset_property_value_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotsitewise.types.put_asset_property_value_entry.serialize_json(item)
+            capo_iotsitewise.types.put_asset_property_value_entry._serialize_json(item)
         )
     return out

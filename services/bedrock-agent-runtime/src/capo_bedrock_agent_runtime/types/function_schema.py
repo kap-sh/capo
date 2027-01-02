@@ -19,7 +19,7 @@ FunctionSchema: TypeAlias = FunctionSchemaFunctionsMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionSchema) -> dict:
+def _serialize_json(value: FunctionSchema) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FunctionSchema: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: FunctionSchema) -> dict:
         import capo_bedrock_agent_runtime.types.functions
 
         return {
-            "functions": capo_bedrock_agent_runtime.types.functions.serialize_json(
+            "functions": capo_bedrock_agent_runtime.types.functions._serialize_json(
                 value["functions"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: FunctionSchema) -> dict:
         raise SerializationError("FunctionSchema: no variant present")
 
 
-def redact_sensitive(value: FunctionSchema) -> dict[str, Any]:
+def _redact_sensitive(value: FunctionSchema) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "functions" in value:
         import capo_bedrock_agent_runtime.types.functions
 
-        out["functions"] = capo_bedrock_agent_runtime.types.functions.redact_sensitive(
+        out["functions"] = capo_bedrock_agent_runtime.types.functions._redact_sensitive(
             value["functions"]
         )
     return out

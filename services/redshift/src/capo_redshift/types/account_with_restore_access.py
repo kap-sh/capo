@@ -18,7 +18,7 @@ class AccountWithRestoreAccess(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccountWithRestoreAccess:
+def _deserialize_query(el: Element) -> AccountWithRestoreAccess:
     out: AccountWithRestoreAccess = {}  # type: ignore[typeddict-item]
     child_account_id = el.find("AccountId")
     if child_account_id is not None:

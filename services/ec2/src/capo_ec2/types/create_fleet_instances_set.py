@@ -13,19 +13,19 @@ CreateFleetInstancesSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateFleetInstancesSet:
+def _deserialize_ec2_query(el: Element) -> CreateFleetInstancesSet:
     import capo_ec2.types.create_fleet_instance
 
     out: CreateFleetInstancesSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.create_fleet_instance.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.create_fleet_instance._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> CreateFleetInstancesSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> CreateFleetInstancesSet:
     import capo_ec2.types.create_fleet_instance
 
     out: CreateFleetInstancesSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.create_fleet_instance.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.create_fleet_instance._deserialize_ec2_query(child))
     return out

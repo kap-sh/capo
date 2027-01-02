@@ -53,7 +53,7 @@ class UpdateAgentActionGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentActionGroupRequest) -> dict:
+def _serialize_json(value: UpdateAgentActionGroupRequest) -> dict:
     out: dict = {}
     out["actionGroupName"] = value["action_group_name"]
     if "description" in value:
@@ -62,7 +62,7 @@ def serialize_json(value: UpdateAgentActionGroupRequest) -> dict:
         import capo_bedrock_agent.types.action_group_signature
 
         out["parentActionGroupSignature"] = (
-            capo_bedrock_agent.types.action_group_signature.serialize_json(
+            capo_bedrock_agent.types.action_group_signature._serialize_json(
                 value["parent_action_group_signature"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateAgentActionGroupRequest) -> dict:
         import capo_bedrock_agent.types.action_group_signature_params
 
         out["parentActionGroupSignatureParams"] = (
-            capo_bedrock_agent.types.action_group_signature_params.serialize_json(
+            capo_bedrock_agent.types.action_group_signature_params._serialize_json(
                 value["parent_action_group_signature_params"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: UpdateAgentActionGroupRequest) -> dict:
         import capo_bedrock_agent.types.action_group_executor
 
         out["actionGroupExecutor"] = (
-            capo_bedrock_agent.types.action_group_executor.serialize_json(
+            capo_bedrock_agent.types.action_group_executor._serialize_json(
                 value["action_group_executor"]
             )
         )
@@ -86,31 +86,33 @@ def serialize_json(value: UpdateAgentActionGroupRequest) -> dict:
         import capo_bedrock_agent.types.action_group_state
 
         out["actionGroupState"] = (
-            capo_bedrock_agent.types.action_group_state.serialize_json(
+            capo_bedrock_agent.types.action_group_state._serialize_json(
                 value["action_group_state"]
             )
         )
     if "api_schema" in value:
         import capo_bedrock_agent.types.api_schema
 
-        out["apiSchema"] = capo_bedrock_agent.types.api_schema.serialize_json(
+        out["apiSchema"] = capo_bedrock_agent.types.api_schema._serialize_json(
             value["api_schema"]
         )
     if "function_schema" in value:
         import capo_bedrock_agent.types.function_schema
 
-        out["functionSchema"] = capo_bedrock_agent.types.function_schema.serialize_json(
-            value["function_schema"]
+        out["functionSchema"] = (
+            capo_bedrock_agent.types.function_schema._serialize_json(
+                value["function_schema"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: UpdateAgentActionGroupRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgentActionGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_schema" in value:
         import capo_bedrock_agent.types.api_schema
 
-        out["api_schema"] = capo_bedrock_agent.types.api_schema.redact_sensitive(
+        out["api_schema"] = capo_bedrock_agent.types.api_schema._redact_sensitive(
             value["api_schema"]
         )
     return out

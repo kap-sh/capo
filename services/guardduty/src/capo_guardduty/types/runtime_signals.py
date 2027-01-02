@@ -19,12 +19,12 @@ class RuntimeSignals(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuntimeSignals:
+def _deserialize_json(data: dict) -> RuntimeSignals:
     out: RuntimeSignals = {}  # type: ignore[typeddict-item]
     if data.get("signalGroups") is not None:
         import capo_guardduty.types.signal_groups
 
-        out["signal_groups"] = capo_guardduty.types.signal_groups.deserialize_json(
+        out["signal_groups"] = capo_guardduty.types.signal_groups._deserialize_json(
             data["signalGroups"]
         )
     if data.get("keyObservation") is not None:

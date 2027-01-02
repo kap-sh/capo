@@ -18,7 +18,7 @@ class JobStats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobStats:
+def _deserialize_json(data: dict) -> JobStats:
     out: JobStats = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfProfilesReviewed") is not None:
         out["number_of_profiles_reviewed"] = data["NumberOfProfilesReviewed"]

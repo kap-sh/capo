@@ -23,7 +23,7 @@ OutgoingKeyMaterial: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutgoingKeyMaterial) -> dict:
+def _serialize_json(value: OutgoingKeyMaterial) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OutgoingKeyMaterial: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: OutgoingKeyMaterial) -> dict:
         import capo_payment_cryptography_data.types.outgoing_tr31_key_block
 
         return {
-            "Tr31KeyBlock": capo_payment_cryptography_data.types.outgoing_tr31_key_block.serialize_json(
+            "Tr31KeyBlock": capo_payment_cryptography_data.types.outgoing_tr31_key_block._serialize_json(
                 value["Tr31KeyBlock"]
             )
         }

@@ -14,12 +14,12 @@ class AdvancedConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedConfiguration) -> dict:
+def _serialize_json(value: AdvancedConfiguration) -> dict:
     out: dict = {}
     if "wi_fi_cellular" in value:
         import capo_iot_wireless.types.wi_fi_cellular
 
-        out["WiFiCellular"] = capo_iot_wireless.types.wi_fi_cellular.serialize_json(
+        out["WiFiCellular"] = capo_iot_wireless.types.wi_fi_cellular._serialize_json(
             value["wi_fi_cellular"]
         )
     return out

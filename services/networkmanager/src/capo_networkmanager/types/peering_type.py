@@ -6,9 +6,9 @@ PeeringType: TypeAlias = Literal["TRANSIT_GATEWAY",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PeeringType) -> str:
+def _serialize_json(value: PeeringType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PeeringType:
+def _deserialize_json(data: str) -> PeeringType:
     return cast(PeeringType, data)

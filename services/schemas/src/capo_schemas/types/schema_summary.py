@@ -27,12 +27,12 @@ class SchemaSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SchemaSummary:
+def _deserialize_json(data: dict) -> SchemaSummary:
     out: SchemaSummary = {}  # type: ignore[typeddict-item]
     if data.get("LastModified") is not None:
         import capo_schemas.types.__timestamp_iso8601
 
-        out["last_modified"] = capo_schemas.types.__timestamp_iso8601.deserialize_json(
+        out["last_modified"] = capo_schemas.types.__timestamp_iso8601._deserialize_json(
             data["LastModified"]
         )
     if data.get("SchemaArn") is not None:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> SchemaSummary:
     if data.get("tags") is not None:
         import capo_schemas.types.tags
 
-        out["tags"] = capo_schemas.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_schemas.types.tags._deserialize_json(data["tags"])
     if data.get("VersionCount") is not None:
         out["version_count"] = data["VersionCount"]
     return out

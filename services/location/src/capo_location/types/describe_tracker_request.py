@@ -14,6 +14,6 @@ class DescribeTrackerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTrackerRequest) -> dict:
+def _serialize_json(value: DescribeTrackerRequest) -> dict:
     out: dict = {}
     return out

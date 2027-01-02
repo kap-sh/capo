@@ -19,7 +19,7 @@ TargetDefinition: TypeAlias = TargetDefinitionKinesisMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetDefinition) -> dict:
+def _serialize_json(value: TargetDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TargetDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: TargetDefinition) -> dict:
         import capo_dsql.types.kinesis_target_definition
 
         return {
-            "kinesis": capo_dsql.types.kinesis_target_definition.serialize_json(
+            "kinesis": capo_dsql.types.kinesis_target_definition._serialize_json(
                 value["kinesis"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: TargetDefinition) -> dict:
         raise SerializationError("TargetDefinition: no variant present")
 
 
-def deserialize_json(data: dict) -> TargetDefinition:
+def _deserialize_json(data: dict) -> TargetDefinition:
     if data.get("kinesis") is not None:
         import capo_dsql.types.kinesis_target_definition
 
         return {
-            "kinesis": capo_dsql.types.kinesis_target_definition.deserialize_json(
+            "kinesis": capo_dsql.types.kinesis_target_definition._deserialize_json(
                 data["kinesis"]
             )
         }

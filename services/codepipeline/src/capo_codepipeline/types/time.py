@@ -7,7 +7,7 @@ Time: TypeAlias = datetime.datetime
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Time) -> float:
+def _serialize_aws_json_1_1(value: Time) -> float:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -17,5 +17,5 @@ def serialize_aws_json_1_1(value: Time) -> float:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Time) -> Time:
+def _serialize_cbor(value: Time) -> Time:
     return value

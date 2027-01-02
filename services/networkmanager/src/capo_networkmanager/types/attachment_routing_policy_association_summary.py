@@ -28,7 +28,7 @@ class AttachmentRoutingPolicyAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttachmentRoutingPolicyAssociationSummary:
+def _deserialize_json(data: dict) -> AttachmentRoutingPolicyAssociationSummary:
     out: AttachmentRoutingPolicyAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentId") is not None:
         out["attachment_id"] = data["AttachmentId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> AttachmentRoutingPolicyAssociationSummary:
         import capo_networkmanager.types.constrained_string_list
 
         out["pending_routing_policies"] = (
-            capo_networkmanager.types.constrained_string_list.deserialize_json(
+            capo_networkmanager.types.constrained_string_list._deserialize_json(
                 data["PendingRoutingPolicies"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AttachmentRoutingPolicyAssociationSummary:
         import capo_networkmanager.types.constrained_string_list
 
         out["associated_routing_policies"] = (
-            capo_networkmanager.types.constrained_string_list.deserialize_json(
+            capo_networkmanager.types.constrained_string_list._deserialize_json(
                 data["AssociatedRoutingPolicies"]
             )
         )

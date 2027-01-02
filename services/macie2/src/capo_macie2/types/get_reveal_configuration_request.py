@@ -8,6 +8,6 @@ class GetRevealConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRevealConfigurationRequest) -> dict:
+def _serialize_json(value: GetRevealConfigurationRequest) -> dict:
     out: dict = {}
     return out

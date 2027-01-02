@@ -9,9 +9,9 @@ LogGroupArns: TypeAlias = list["capo_securityagent.types.log_group_arn.LogGroupA
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogGroupArns) -> list:
+def _serialize_json(value: LogGroupArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> LogGroupArns:
+def _deserialize_json(data: list) -> LogGroupArns:
     return [item for item in data if item is not None]

@@ -9,5 +9,5 @@ Identifiers: TypeAlias = list["capo_gameliftstreams.types.identifier.Identifier"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Identifiers) -> list:
+def _serialize_json(value: Identifiers) -> list:
     return list(value)

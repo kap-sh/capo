@@ -19,7 +19,7 @@ PromptGenAiResource: TypeAlias = PromptGenAiResourceAgentMember | UnknownUnionMe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptGenAiResource) -> dict:
+def _serialize_json(value: PromptGenAiResource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PromptGenAiResource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: PromptGenAiResource) -> dict:
         import capo_bedrock_agent.types.prompt_agent_resource
 
         return {
-            "agent": capo_bedrock_agent.types.prompt_agent_resource.serialize_json(
+            "agent": capo_bedrock_agent.types.prompt_agent_resource._serialize_json(
                 value["agent"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: PromptGenAiResource) -> dict:
         raise SerializationError("PromptGenAiResource: no variant present")
 
 
-def deserialize_json(data: dict) -> PromptGenAiResource:
+def _deserialize_json(data: dict) -> PromptGenAiResource:
     if data.get("agent") is not None:
         import capo_bedrock_agent.types.prompt_agent_resource
 
         return {
-            "agent": capo_bedrock_agent.types.prompt_agent_resource.deserialize_json(
+            "agent": capo_bedrock_agent.types.prompt_agent_resource._deserialize_json(
                 data["agent"]
             )
         }

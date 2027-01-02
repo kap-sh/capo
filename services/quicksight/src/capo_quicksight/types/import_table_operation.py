@@ -21,18 +21,18 @@ class ImportTableOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportTableOperation) -> dict:
+def _serialize_json(value: ImportTableOperation) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     import capo_quicksight.types.import_table_operation_source
 
-    out["Source"] = capo_quicksight.types.import_table_operation_source.serialize_json(
+    out["Source"] = capo_quicksight.types.import_table_operation_source._serialize_json(
         value["source"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ImportTableOperation:
+def _deserialize_json(data: dict) -> ImportTableOperation:
     out: ImportTableOperation = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ImportTableOperation:
         import capo_quicksight.types.import_table_operation_source
 
         out["source"] = (
-            capo_quicksight.types.import_table_operation_source.deserialize_json(
+            capo_quicksight.types.import_table_operation_source._deserialize_json(
                 data["Source"]
             )
         )

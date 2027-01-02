@@ -11,12 +11,12 @@ S3BucketDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> S3BucketDetails:
+def _deserialize_json(data: list) -> S3BucketDetails:
     import capo_guardduty.types.s3_bucket_detail
 
     out: S3BucketDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.s3_bucket_detail.deserialize_json(item))
+        out.append(capo_guardduty.types.s3_bucket_detail._deserialize_json(item))
     return out

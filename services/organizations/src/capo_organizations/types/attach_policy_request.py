@@ -17,7 +17,7 @@ class AttachPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: AttachPolicyRequest) -> dict:
     out: dict = {}
     out["PolicyId"] = value["policy_id"]
     out["TargetId"] = value["target_id"]

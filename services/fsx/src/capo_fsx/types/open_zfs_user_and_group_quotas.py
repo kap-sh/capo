@@ -11,18 +11,18 @@ OpenZFSUserAndGroupQuotas: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenZFSUserAndGroupQuotas) -> list:
+def _serialize_aws_json_1_1(value: OpenZFSUserAndGroupQuotas) -> list:
     import capo_fsx.types.open_zfs_user_or_group_quota
 
     out: list = []
     for item in value:
         out.append(
-            capo_fsx.types.open_zfs_user_or_group_quota.serialize_aws_json_1_1(item)
+            capo_fsx.types.open_zfs_user_or_group_quota._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> OpenZFSUserAndGroupQuotas:
+def _deserialize_aws_json_1_1(data: list) -> OpenZFSUserAndGroupQuotas:
     import capo_fsx.types.open_zfs_user_or_group_quota
 
     out: OpenZFSUserAndGroupQuotas = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> OpenZFSUserAndGroupQuotas:
         if item is None:
             continue
         out.append(
-            capo_fsx.types.open_zfs_user_or_group_quota.deserialize_aws_json_1_1(item)
+            capo_fsx.types.open_zfs_user_or_group_quota._deserialize_aws_json_1_1(item)
         )
     return out

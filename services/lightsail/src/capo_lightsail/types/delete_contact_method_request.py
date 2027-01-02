@@ -14,11 +14,11 @@ class DeleteContactMethodRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteContactMethodRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteContactMethodRequest) -> dict:
     out: dict = {}
     import capo_lightsail.types.contact_protocol
 
-    out["protocol"] = capo_lightsail.types.contact_protocol.serialize_aws_json_1_1(
+    out["protocol"] = capo_lightsail.types.contact_protocol._serialize_aws_json_1_1(
         value["protocol"]
     )
     return out

@@ -9,5 +9,5 @@ InputTags: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InputTags:
+def _deserialize_json(data: str) -> InputTags:
     return cast(InputTags, data)

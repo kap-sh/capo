@@ -10,9 +10,9 @@ DataQualityEvaluationConfigTrigger: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityEvaluationConfigTrigger) -> str:
+def _serialize_aws_json_1_1(value: DataQualityEvaluationConfigTrigger) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DataQualityEvaluationConfigTrigger:
+def _deserialize_aws_json_1_1(data: str) -> DataQualityEvaluationConfigTrigger:
     return cast(DataQualityEvaluationConfigTrigger, data)

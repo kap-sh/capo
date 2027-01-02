@@ -30,33 +30,33 @@ class LookupEventsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LookupEventsRequest) -> dict:
+def _serialize_aws_json_1_1(value: LookupEventsRequest) -> dict:
     out: dict = {}
     if "lookup_attributes" in value:
         import capo_cloudtrail.types.lookup_attributes_list
 
         out["LookupAttributes"] = (
-            capo_cloudtrail.types.lookup_attributes_list.serialize_aws_json_1_1(
+            capo_cloudtrail.types.lookup_attributes_list._serialize_aws_json_1_1(
                 value["lookup_attributes"]
             )
         )
     if "start_time" in value:
         import capo_cloudtrail.types.date
 
-        out["StartTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
+        out["StartTime"] = capo_cloudtrail.types.date._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_cloudtrail.types.date
 
-        out["EndTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
+        out["EndTime"] = capo_cloudtrail.types.date._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "event_category" in value:
         import capo_cloudtrail.types.event_category
 
         out["EventCategory"] = (
-            capo_cloudtrail.types.event_category.serialize_aws_json_1_1(
+            capo_cloudtrail.types.event_category._serialize_aws_json_1_1(
                 value["event_category"]
             )
         )

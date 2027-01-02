@@ -22,54 +22,56 @@ class EventsDetectionJobFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventsDetectionJobFilter) -> dict:
+def _serialize_aws_json_1_1(value: EventsDetectionJobFilter) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
     if "job_status" in value:
         import capo_comprehend.types.job_status
 
-        out["JobStatus"] = capo_comprehend.types.job_status.serialize_aws_json_1_1(
+        out["JobStatus"] = capo_comprehend.types.job_status._serialize_aws_json_1_1(
             value["job_status"]
         )
     if "submit_time_before" in value:
         import capo_comprehend.types.timestamp
 
         out["SubmitTimeBefore"] = (
-            capo_comprehend.types.timestamp.serialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._serialize_aws_json_1_1(
                 value["submit_time_before"]
             )
         )
     if "submit_time_after" in value:
         import capo_comprehend.types.timestamp
 
-        out["SubmitTimeAfter"] = capo_comprehend.types.timestamp.serialize_aws_json_1_1(
-            value["submit_time_after"]
+        out["SubmitTimeAfter"] = (
+            capo_comprehend.types.timestamp._serialize_aws_json_1_1(
+                value["submit_time_after"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventsDetectionJobFilter) -> dict:
+def _serialize_cbor(value: EventsDetectionJobFilter) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
     if "job_status" in value:
         import capo_comprehend.types.job_status
 
-        out["JobStatus"] = capo_comprehend.types.job_status.serialize_cbor(
+        out["JobStatus"] = capo_comprehend.types.job_status._serialize_cbor(
             value["job_status"]
         )
     if "submit_time_before" in value:
         import capo_comprehend.types.timestamp
 
-        out["SubmitTimeBefore"] = capo_comprehend.types.timestamp.serialize_cbor(
+        out["SubmitTimeBefore"] = capo_comprehend.types.timestamp._serialize_cbor(
             value["submit_time_before"]
         )
     if "submit_time_after" in value:
         import capo_comprehend.types.timestamp
 
-        out["SubmitTimeAfter"] = capo_comprehend.types.timestamp.serialize_cbor(
+        out["SubmitTimeAfter"] = capo_comprehend.types.timestamp._serialize_cbor(
             value["submit_time_after"]
         )
     return out

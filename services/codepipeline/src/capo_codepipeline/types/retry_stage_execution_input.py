@@ -25,28 +25,28 @@ class RetryStageExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetryStageExecutionInput) -> dict:
+def _serialize_aws_json_1_1(value: RetryStageExecutionInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["stageName"] = value["stage_name"]
     out["pipelineExecutionId"] = value["pipeline_execution_id"]
     import capo_codepipeline.types.stage_retry_mode
 
-    out["retryMode"] = capo_codepipeline.types.stage_retry_mode.serialize_aws_json_1_1(
+    out["retryMode"] = capo_codepipeline.types.stage_retry_mode._serialize_aws_json_1_1(
         value["retry_mode"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetryStageExecutionInput) -> dict:
+def _serialize_cbor(value: RetryStageExecutionInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["stageName"] = value["stage_name"]
     out["pipelineExecutionId"] = value["pipeline_execution_id"]
     import capo_codepipeline.types.stage_retry_mode
 
-    out["retryMode"] = capo_codepipeline.types.stage_retry_mode.serialize_cbor(
+    out["retryMode"] = capo_codepipeline.types.stage_retry_mode._serialize_cbor(
         value["retry_mode"]
     )
     return out

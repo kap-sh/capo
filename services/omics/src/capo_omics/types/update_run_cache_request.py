@@ -25,7 +25,7 @@ class UpdateRunCacheRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRunCacheRequest) -> dict:
+def _serialize_json(value: UpdateRunCacheRequest) -> dict:
     out: dict = {}
     if "cache_behavior" in value:
         out["cacheBehavior"] = value["cache_behavior"]

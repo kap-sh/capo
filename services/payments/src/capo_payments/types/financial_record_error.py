@@ -19,12 +19,12 @@ class FinancialRecordError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FinancialRecordError:
+def _deserialize_aws_json_1_0(data: dict) -> FinancialRecordError:
     out: FinancialRecordError = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         import capo_payments.types.financial_record_key
 
-        out["key"] = capo_payments.types.financial_record_key.deserialize_aws_json_1_0(
+        out["key"] = capo_payments.types.financial_record_key._deserialize_aws_json_1_0(
             data["key"]
         )
     else:
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> FinancialRecordError:
     if data.get("code") is not None:
         import capo_payments.types.batch_error_code
 
-        out["code"] = capo_payments.types.batch_error_code.deserialize_aws_json_1_0(
+        out["code"] = capo_payments.types.batch_error_code._deserialize_aws_json_1_0(
             data["code"]
         )
     else:

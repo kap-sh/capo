@@ -14,22 +14,22 @@ class ReplicationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ReplicationConfiguration) -> dict:
     out: dict = {}
     import capo_ecr.types.replication_rule_list
 
-    out["rules"] = capo_ecr.types.replication_rule_list.serialize_aws_json_1_1(
+    out["rules"] = capo_ecr.types.replication_rule_list._serialize_aws_json_1_1(
         value["rules"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReplicationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationConfiguration:
     out: ReplicationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("rules") is not None:
         import capo_ecr.types.replication_rule_list
 
-        out["rules"] = capo_ecr.types.replication_rule_list.deserialize_aws_json_1_1(
+        out["rules"] = capo_ecr.types.replication_rule_list._deserialize_aws_json_1_1(
             data["rules"]
         )
     else:

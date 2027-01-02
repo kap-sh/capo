@@ -29,7 +29,7 @@ class Marketing(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Marketing) -> dict:
+def _serialize_aws_json_1_0(value: Marketing) -> dict:
     out: dict = {}
     if "campaign_name" in value:
         out["CampaignName"] = value["campaign_name"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: Marketing) -> dict:
         import capo_partnercentral_selling.types.marketing_source
 
         out["Source"] = (
-            capo_partnercentral_selling.types.marketing_source.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.marketing_source._serialize_aws_json_1_0(
                 value["source"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: Marketing) -> dict:
         import capo_partnercentral_selling.types.use_cases
 
         out["UseCases"] = (
-            capo_partnercentral_selling.types.use_cases.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.use_cases._serialize_aws_json_1_0(
                 value["use_cases"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: Marketing) -> dict:
         import capo_partnercentral_selling.types.channels
 
         out["Channels"] = (
-            capo_partnercentral_selling.types.channels.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.channels._serialize_aws_json_1_0(
                 value["channels"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_aws_json_1_0(value: Marketing) -> dict:
         import capo_partnercentral_selling.types.aws_funding_used
 
         out["AwsFundingUsed"] = (
-            capo_partnercentral_selling.types.aws_funding_used.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_funding_used._serialize_aws_json_1_0(
                 value["aws_funding_used"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Marketing:
+def _deserialize_aws_json_1_0(data: dict) -> Marketing:
     out: Marketing = {}  # type: ignore[typeddict-item]
     if data.get("CampaignName") is not None:
         out["campaign_name"] = data["CampaignName"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> Marketing:
         import capo_partnercentral_selling.types.marketing_source
 
         out["source"] = (
-            capo_partnercentral_selling.types.marketing_source.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.marketing_source._deserialize_aws_json_1_0(
                 data["Source"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> Marketing:
         import capo_partnercentral_selling.types.use_cases
 
         out["use_cases"] = (
-            capo_partnercentral_selling.types.use_cases.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.use_cases._deserialize_aws_json_1_0(
                 data["UseCases"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> Marketing:
         import capo_partnercentral_selling.types.channels
 
         out["channels"] = (
-            capo_partnercentral_selling.types.channels.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.channels._deserialize_aws_json_1_0(
                 data["Channels"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_0(data: dict) -> Marketing:
         import capo_partnercentral_selling.types.aws_funding_used
 
         out["aws_funding_used"] = (
-            capo_partnercentral_selling.types.aws_funding_used.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_funding_used._deserialize_aws_json_1_0(
                 data["AwsFundingUsed"]
             )
         )

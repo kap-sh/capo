@@ -13,19 +13,19 @@ Endpoints: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: Endpoints) -> dict:
+def _serialize_json(input_to_serialize: Endpoints) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_lambda.types.end_point_type
         import capo_lambda.types.endpoint_lists
 
-        out[capo_lambda.types.end_point_type.serialize_json(key)] = (
-            capo_lambda.types.endpoint_lists.serialize_json(value)
+        out[capo_lambda.types.end_point_type._serialize_json(key)] = (
+            capo_lambda.types.endpoint_lists._serialize_json(value)
         )
     return out
 
 
-def deserialize_json(data: dict) -> Endpoints:
+def _deserialize_json(data: dict) -> Endpoints:
     out: Endpoints = {}
     for key, value in data.items():
         import capo_lambda.types.end_point_type
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> Endpoints:
             continue
         import capo_lambda.types.endpoint_lists
 
-        out[capo_lambda.types.end_point_type.deserialize_json(key)] = (
-            capo_lambda.types.endpoint_lists.deserialize_json(value)
+        out[capo_lambda.types.end_point_type._deserialize_json(key)] = (
+            capo_lambda.types.endpoint_lists._deserialize_json(value)
         )
     return out

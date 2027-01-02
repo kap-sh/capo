@@ -9,5 +9,5 @@ AnalyticsInterval: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsInterval) -> str:
+def _serialize_json(value: AnalyticsInterval) -> str:
     return value

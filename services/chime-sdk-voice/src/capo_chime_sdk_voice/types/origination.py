@@ -19,13 +19,13 @@ class Origination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Origination) -> dict:
+def _serialize_json(value: Origination) -> dict:
     out: dict = {}
     if "routes" in value:
         import capo_chime_sdk_voice.types.origination_route_list
 
         out["Routes"] = (
-            capo_chime_sdk_voice.types.origination_route_list.serialize_json(
+            capo_chime_sdk_voice.types.origination_route_list._serialize_json(
                 value["routes"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: Origination) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Origination:
+def _deserialize_json(data: dict) -> Origination:
     out: Origination = {}  # type: ignore[typeddict-item]
     if data.get("Routes") is not None:
         import capo_chime_sdk_voice.types.origination_route_list
 
         out["routes"] = (
-            capo_chime_sdk_voice.types.origination_route_list.deserialize_json(
+            capo_chime_sdk_voice.types.origination_route_list._deserialize_json(
                 data["Routes"]
             )
         )

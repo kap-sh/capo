@@ -284,7 +284,7 @@ class ConnectCasesClient:
         self.layout = Layout(self)
         self.template = Template(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ConnectCasesClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -355,7 +355,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_connectcases.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -404,7 +404,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_connectcases.types.tag_resource_request.TagResourceRequest = {
@@ -454,7 +454,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_connectcases.types.untag_resource_request.UntagResourceRequest = {
@@ -533,9 +533,9 @@ class ConnectCasesClient:
         ) -> dict[str, Any]:
             import capo_connectcases.types.create_case_request
 
-            return capo_connectcases.types.create_case_request.redact_sensitive(input_)
+            return capo_connectcases.types.create_case_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCase", redact_input=_redact_input)
         )
         input_: capo_connectcases.types.create_case_request.CreateCaseRequest = {
@@ -615,7 +615,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCase")
         )
         input_: capo_connectcases.types.get_case_request.GetCaseRequest = {
@@ -726,9 +726,9 @@ class ConnectCasesClient:
         ) -> dict[str, Any]:
             import capo_connectcases.types.update_case_request
 
-            return capo_connectcases.types.update_case_request.redact_sensitive(input_)
+            return capo_connectcases.types.update_case_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCase", redact_input=_redact_input)
         )
         input_: capo_connectcases.types.update_case_request.UpdateCaseRequest = {
@@ -797,7 +797,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCase")
         )
         input_: capo_connectcases.types.delete_case_request.DeleteCaseRequest = {
@@ -860,13 +860,11 @@ class ConnectCasesClient:
         ) -> dict[str, Any]:
             import capo_connectcases.types.get_case_audit_events_response
 
-            return (
-                capo_connectcases.types.get_case_audit_events_response.redact_sensitive(
-                    output
-                )
+            return capo_connectcases.types.get_case_audit_events_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCaseAuditEvents", redact_output=_redact_output),
         )
@@ -947,7 +945,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMergeCasesStatus")
         )
         input_: capo_connectcases.types.get_merge_cases_status_request.GetMergeCasesStatusRequest = {
@@ -1018,11 +1016,11 @@ class ConnectCasesClient:
         ) -> dict[str, Any]:
             import capo_connectcases.types.start_merge_cases_request
 
-            return capo_connectcases.types.start_merge_cases_request.redact_sensitive(
+            return capo_connectcases.types.start_merge_cases_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartMergeCases", redact_input=_redact_input),
         )
@@ -1095,11 +1093,11 @@ class ConnectCasesClient:
         ) -> dict[str, Any]:
             import capo_connectcases.types.batch_create_related_item_request
 
-            return capo_connectcases.types.batch_create_related_item_request.redact_sensitive(
+            return capo_connectcases.types.batch_create_related_item_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchCreateRelatedItem", redact_input=_redact_input),
         )
@@ -1178,11 +1176,11 @@ class ConnectCasesClient:
         ) -> dict[str, Any]:
             import capo_connectcases.types.batch_update_case_request
 
-            return capo_connectcases.types.batch_update_case_request.redact_sensitive(
+            return capo_connectcases.types.batch_update_case_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchUpdateCase", redact_input=_redact_input),
         )
@@ -1251,7 +1249,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCasesForContact")
         )
         input_: capo_connectcases.types.list_cases_for_contact_request.ListCasesForContactRequest = {
@@ -1343,7 +1341,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchCases")
         )
         input_: capo_connectcases.types.search_cases_request.SearchCasesRequest = {
@@ -1459,11 +1457,13 @@ class ConnectCasesClient:
         ) -> dict[str, Any]:
             import capo_connectcases.types.create_related_item_request
 
-            return capo_connectcases.types.create_related_item_request.redact_sensitive(
-                input_
+            return (
+                capo_connectcases.types.create_related_item_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRelatedItem", redact_input=_redact_input),
         )
@@ -1541,8 +1541,10 @@ class ConnectCasesClient:
         ) -> dict[str, Any]:
             import capo_connectcases.types.update_related_item_request
 
-            return capo_connectcases.types.update_related_item_request.redact_sensitive(
-                input_
+            return (
+                capo_connectcases.types.update_related_item_request._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -1551,12 +1553,12 @@ class ConnectCasesClient:
             import capo_connectcases.types.update_related_item_response
 
             return (
-                capo_connectcases.types.update_related_item_response.redact_sensitive(
+                capo_connectcases.types.update_related_item_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateRelatedItem",
@@ -1628,7 +1630,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRelatedItem")
         )
         input_: capo_connectcases.types.delete_related_item_request.DeleteRelatedItemRequest = {
@@ -1701,7 +1703,7 @@ class ConnectCasesClient:
             import capo_connectcases.types.search_related_items_request
 
             return (
-                capo_connectcases.types.search_related_items_request.redact_sensitive(
+                capo_connectcases.types.search_related_items_request._redact_sensitive(
                     input_
                 )
             )
@@ -1712,12 +1714,12 @@ class ConnectCasesClient:
             import capo_connectcases.types.search_related_items_response
 
             return (
-                capo_connectcases.types.search_related_items_response.redact_sensitive(
+                capo_connectcases.types.search_related_items_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchRelatedItems",
@@ -1824,7 +1826,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCaseRule")
         )
         input_: capo_connectcases.types.create_case_rule_request.CreateCaseRuleRequest = {
@@ -1895,7 +1897,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCaseRule")
         )
         input_: capo_connectcases.types.update_case_rule_request.UpdateCaseRuleRequest = {
@@ -1959,7 +1961,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCaseRule")
         )
         input_: capo_connectcases.types.delete_case_rule_request.DeleteCaseRuleRequest = {
@@ -2015,7 +2017,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCaseRules")
         )
         input_: capo_connectcases.types.list_case_rules_request.ListCaseRulesRequest = {
@@ -2096,7 +2098,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCaseRule")
         )
         input_: capo_connectcases.types.batch_get_case_rule_request.BatchGetCaseRuleRequest = {
@@ -2147,7 +2149,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_connectcases.types.create_domain_request.CreateDomainRequest = {
@@ -2196,7 +2198,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomain")
         )
         input_: capo_connectcases.types.get_domain_request.GetDomainRequest = {
@@ -2246,7 +2248,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_connectcases.types.delete_domain_request.DeleteDomainRequest = {
@@ -2296,7 +2298,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_connectcases.types.list_domains_request.ListDomainsRequest = {}
@@ -2367,7 +2369,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCaseEventConfiguration")
         )
         input_: capo_connectcases.types.get_case_event_configuration_request.GetCaseEventConfigurationRequest = {
@@ -2419,7 +2421,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutCaseEventConfiguration")
         )
         input_: capo_connectcases.types.put_case_event_configuration_request.PutCaseEventConfigurationRequest = {
@@ -2486,7 +2488,7 @@ class ConnectCasesClient:
         ) -> dict[str, Any]:
             import capo_connectcases.types.search_all_related_items_request
 
-            return capo_connectcases.types.search_all_related_items_request.redact_sensitive(
+            return capo_connectcases.types.search_all_related_items_request._redact_sensitive(
                 input_
             )
 
@@ -2495,11 +2497,11 @@ class ConnectCasesClient:
         ) -> dict[str, Any]:
             import capo_connectcases.types.search_all_related_items_response
 
-            return capo_connectcases.types.search_all_related_items_response.redact_sensitive(
+            return capo_connectcases.types.search_all_related_items_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchAllRelatedItems",
@@ -2607,7 +2609,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateField")
         )
         input_: capo_connectcases.types.create_field_request.CreateFieldRequest = {
@@ -2679,7 +2681,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateField")
         )
         input_: capo_connectcases.types.update_field_request.UpdateFieldRequest = {
@@ -2745,7 +2747,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteField")
         )
         input_: capo_connectcases.types.delete_field_request.DeleteFieldRequest = {
@@ -2801,7 +2803,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFields")
         )
         input_: capo_connectcases.types.list_fields_request.ListFieldsRequest = {
@@ -2881,7 +2883,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutFieldOptions")
         )
         input_: capo_connectcases.types.batch_put_field_options_request.BatchPutFieldOptionsRequest = {
@@ -2940,7 +2942,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFieldOptions")
         )
         input_: capo_connectcases.types.list_field_options_request.ListFieldOptionsRequest = {
@@ -3024,7 +3026,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetField")
         )
         input_: capo_connectcases.types.batch_get_field_request.BatchGetFieldRequest = {
@@ -3080,7 +3082,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLayout")
         )
         input_: capo_connectcases.types.create_layout_request.CreateLayoutRequest = {
@@ -3137,7 +3139,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLayout")
         )
         input_: capo_connectcases.types.get_layout_request.GetLayoutRequest = {
@@ -3203,7 +3205,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLayout")
         )
         input_: capo_connectcases.types.update_layout_request.UpdateLayoutRequest = {
@@ -3266,7 +3268,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLayout")
         )
         input_: capo_connectcases.types.delete_layout_request.DeleteLayoutRequest = {
@@ -3322,7 +3324,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLayouts")
         )
         input_: capo_connectcases.types.list_layouts_request.ListLayoutsRequest = {
@@ -3425,7 +3427,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTemplate")
         )
         input_: capo_connectcases.types.create_template_request.CreateTemplateRequest = {
@@ -3493,7 +3495,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_connectcases.types.get_template_request.GetTemplateRequest = {
@@ -3579,7 +3581,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTemplate")
         )
         input_: capo_connectcases.types.update_template_request.UpdateTemplateRequest = {
@@ -3652,7 +3654,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_connectcases.types.delete_template_request.DeleteTemplateRequest = {
@@ -3712,7 +3714,7 @@ class ConnectCasesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_connectcases.types.list_templates_request.ListTemplatesRequest = {

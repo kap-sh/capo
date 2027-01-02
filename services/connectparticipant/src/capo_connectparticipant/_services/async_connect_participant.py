@@ -162,7 +162,7 @@ class AsyncConnectParticipantClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncConnectParticipantClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -235,7 +235,7 @@ class AsyncConnectParticipantClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelParticipantAuthentication")
         )
         input_: capo_connectparticipant.types.cancel_participant_authentication_request.CancelParticipantAuthenticationRequest = {
@@ -293,7 +293,7 @@ class AsyncConnectParticipantClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompleteAttachmentUpload")
         )
         input_: capo_connectparticipant.types.complete_attachment_upload_request.CompleteAttachmentUploadRequest = {
@@ -357,11 +357,11 @@ class AsyncConnectParticipantClient:
         ) -> dict[str, Any]:
             import capo_connectparticipant.types.create_participant_connection_response
 
-            return capo_connectparticipant.types.create_participant_connection_response.redact_sensitive(
+            return capo_connectparticipant.types.create_participant_connection_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateParticipantConnection", redact_output=_redact_output
@@ -426,12 +426,12 @@ class AsyncConnectParticipantClient:
             import capo_connectparticipant.types.describe_view_response
 
             return (
-                capo_connectparticipant.types.describe_view_response.redact_sensitive(
+                capo_connectparticipant.types.describe_view_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeView", redact_output=_redact_output),
         )
@@ -486,7 +486,7 @@ class AsyncConnectParticipantClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisconnectParticipant")
         )
         input_: capo_connectparticipant.types.disconnect_participant_request.DisconnectParticipantRequest = {
@@ -548,7 +548,7 @@ class AsyncConnectParticipantClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAttachment")
         )
         input_: capo_connectparticipant.types.get_attachment_request.GetAttachmentRequest = {
@@ -606,7 +606,7 @@ class AsyncConnectParticipantClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAuthenticationUrl")
         )
         input_: capo_connectparticipant.types.get_authentication_url_request.GetAuthenticationUrlRequest = {
@@ -679,7 +679,7 @@ class AsyncConnectParticipantClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTranscript")
         )
         input_: capo_connectparticipant.types.get_transcript_request.GetTranscriptRequest = {
@@ -791,7 +791,7 @@ class AsyncConnectParticipantClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendEvent")
         )
         input_: capo_connectparticipant.types.send_event_request.SendEventRequest = {
@@ -854,7 +854,7 @@ class AsyncConnectParticipantClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendMessage")
         )
         input_: capo_connectparticipant.types.send_message_request.SendMessageRequest = {
@@ -919,7 +919,7 @@ class AsyncConnectParticipantClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAttachmentUpload")
         )
         input_: capo_connectparticipant.types.start_attachment_upload_request.StartAttachmentUploadRequest = {

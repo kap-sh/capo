@@ -18,7 +18,7 @@ class PrimaryEndpoint(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PrimaryEndpoint:
+def _deserialize_query(el: Element) -> PrimaryEndpoint:
     out: PrimaryEndpoint = {}  # type: ignore[typeddict-item]
     child_address = el.find("Address")
     if child_address is not None:

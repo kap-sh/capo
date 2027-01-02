@@ -19,7 +19,7 @@ class RecoveryInstanceDataReplicationError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryInstanceDataReplicationError:
+def _deserialize_json(data: dict) -> RecoveryInstanceDataReplicationError:
     out: RecoveryInstanceDataReplicationError = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:
         out["error"] = data["error"]

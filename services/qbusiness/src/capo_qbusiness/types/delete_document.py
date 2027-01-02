@@ -14,7 +14,7 @@ class DeleteDocument(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDocument) -> dict:
+def _serialize_json(value: DeleteDocument) -> dict:
     out: dict = {}
     out["documentId"] = value["document_id"]
     return out

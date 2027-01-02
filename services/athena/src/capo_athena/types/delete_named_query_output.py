@@ -8,6 +8,6 @@ class DeleteNamedQueryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteNamedQueryOutput:
+def _deserialize_json(data: dict) -> DeleteNamedQueryOutput:
     out: DeleteNamedQueryOutput = {}  # type: ignore[typeddict-item]
     return out

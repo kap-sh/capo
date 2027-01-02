@@ -17,16 +17,16 @@ class IngestionJobSortBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestionJobSortBy) -> dict:
+def _serialize_json(value: IngestionJobSortBy) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.ingestion_job_sort_by_attribute
 
     out["attribute"] = (
-        capo_bedrock_agent.types.ingestion_job_sort_by_attribute.serialize_json(
+        capo_bedrock_agent.types.ingestion_job_sort_by_attribute._serialize_json(
             value["attribute"]
         )
     )
     import capo_bedrock_agent.types.sort_order
 
-    out["order"] = capo_bedrock_agent.types.sort_order.serialize_json(value["order"])
+    out["order"] = capo_bedrock_agent.types.sort_order._serialize_json(value["order"])
     return out

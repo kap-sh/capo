@@ -11,7 +11,7 @@ MetricQueryTimestamps: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetricQueryTimestamps:
+def _deserialize_json(data: list) -> MetricQueryTimestamps:
     import capo_iot_wireless.types.metric_query_timestamp
 
     out: MetricQueryTimestamps = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> MetricQueryTimestamps:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.metric_query_timestamp.deserialize_json(item)
+            capo_iot_wireless.types.metric_query_timestamp._deserialize_json(item)
         )
     return out

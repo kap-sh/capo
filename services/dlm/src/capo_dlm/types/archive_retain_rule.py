@@ -16,26 +16,26 @@ class ArchiveRetainRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchiveRetainRule) -> dict:
+def _serialize_json(value: ArchiveRetainRule) -> dict:
     out: dict = {}
     if "retention_archive_tier" in value:
         import capo_dlm.types.retention_archive_tier
 
         out["RetentionArchiveTier"] = (
-            capo_dlm.types.retention_archive_tier.serialize_json(
+            capo_dlm.types.retention_archive_tier._serialize_json(
                 value["retention_archive_tier"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ArchiveRetainRule:
+def _deserialize_json(data: dict) -> ArchiveRetainRule:
     out: ArchiveRetainRule = {}  # type: ignore[typeddict-item]
     if data.get("RetentionArchiveTier") is not None:
         import capo_dlm.types.retention_archive_tier
 
         out["retention_archive_tier"] = (
-            capo_dlm.types.retention_archive_tier.deserialize_json(
+            capo_dlm.types.retention_archive_tier._deserialize_json(
                 data["RetentionArchiveTier"]
             )
         )

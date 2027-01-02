@@ -11,12 +11,12 @@ WorkflowVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkflowVersionList:
+def _deserialize_json(data: list) -> WorkflowVersionList:
     import capo_imagebuilder.types.workflow_version
 
     out: WorkflowVersionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_imagebuilder.types.workflow_version.deserialize_json(item))
+        out.append(capo_imagebuilder.types.workflow_version._deserialize_json(item))
     return out

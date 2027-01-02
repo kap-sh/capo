@@ -11,7 +11,7 @@ RestorationListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RestorationListType:
+def _deserialize_aws_json_1_1(data: list) -> RestorationListType:
     import capo_cognito_identity_provider.types.restoration_description_type
 
     out: RestorationListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RestorationListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.restoration_description_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.restoration_description_type._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -11,12 +11,12 @@ WorkGroupsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkGroupsList:
+def _deserialize_json(data: list) -> WorkGroupsList:
     import capo_athena.types.work_group_summary
 
     out: WorkGroupsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.work_group_summary.deserialize_json(item))
+        out.append(capo_athena.types.work_group_summary._deserialize_json(item))
     return out

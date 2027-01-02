@@ -21,13 +21,13 @@ class GetContactInformationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetContactInformationResponse:
+def _deserialize_json(data: dict) -> GetContactInformationResponse:
     out: GetContactInformationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactInformation") is not None:
         import capo_account.types.contact_information
 
         out["contact_information"] = (
-            capo_account.types.contact_information.deserialize_json(
+            capo_account.types.contact_information._deserialize_json(
                 data["ContactInformation"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> GetContactInformationResponse:
     return out
 
 
-def redact_sensitive(value: GetContactInformationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetContactInformationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contact_information" in value:
         import capo_account.types.contact_information
 
         out["contact_information"] = (
-            capo_account.types.contact_information.redact_sensitive(
+            capo_account.types.contact_information._redact_sensitive(
                 value["contact_information"]
             )
         )

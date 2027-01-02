@@ -16,20 +16,20 @@ class DailySchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DailySchedule) -> dict:
+def _serialize_json(value: DailySchedule) -> dict:
     out: dict = {}
     import capo_inspector2.types.time
 
-    out["startTime"] = capo_inspector2.types.time.serialize_json(value["start_time"])
+    out["startTime"] = capo_inspector2.types.time._serialize_json(value["start_time"])
     return out
 
 
-def deserialize_json(data: dict) -> DailySchedule:
+def _deserialize_json(data: dict) -> DailySchedule:
     out: DailySchedule = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_inspector2.types.time
 
-        out["start_time"] = capo_inspector2.types.time.deserialize_json(
+        out["start_time"] = capo_inspector2.types.time._deserialize_json(
             data["startTime"]
         )
     else:

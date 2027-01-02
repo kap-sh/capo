@@ -36,7 +36,7 @@ class CreateEndpointResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
     out: CreateEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
         import capo_eventbridge.types.routing_config
 
         out["routing_config"] = (
-            capo_eventbridge.types.routing_config.deserialize_aws_json_1_1(
+            capo_eventbridge.types.routing_config._deserialize_aws_json_1_1(
                 data["RoutingConfig"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
         import capo_eventbridge.types.replication_config
 
         out["replication_config"] = (
-            capo_eventbridge.types.replication_config.deserialize_aws_json_1_1(
+            capo_eventbridge.types.replication_config._deserialize_aws_json_1_1(
                 data["ReplicationConfig"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
         import capo_eventbridge.types.endpoint_event_bus_list
 
         out["event_buses"] = (
-            capo_eventbridge.types.endpoint_event_bus_list.deserialize_aws_json_1_1(
+            capo_eventbridge.types.endpoint_event_bus_list._deserialize_aws_json_1_1(
                 data["EventBuses"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateEndpointResponse:
     if data.get("State") is not None:
         import capo_eventbridge.types.endpoint_state
 
-        out["state"] = capo_eventbridge.types.endpoint_state.deserialize_aws_json_1_1(
+        out["state"] = capo_eventbridge.types.endpoint_state._deserialize_aws_json_1_1(
             data["State"]
         )
     return out

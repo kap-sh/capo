@@ -19,7 +19,7 @@ class DescribePointInTimeRecoveryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePointInTimeRecoveryRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribePointInTimeRecoveryRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["RestoreId"] = value["restore_id"]

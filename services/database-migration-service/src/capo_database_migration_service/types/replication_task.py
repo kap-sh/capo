@@ -83,7 +83,7 @@ class ReplicationTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplicationTask:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationTask:
     out: ReplicationTask = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationTaskIdentifier") is not None:
         out["replication_task_identifier"] = data["ReplicationTaskIdentifier"]
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationTask:
         import capo_database_migration_service.types.migration_type_value
 
         out["migration_type"] = (
-            capo_database_migration_service.types.migration_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.migration_type_value._deserialize_aws_json_1_1(
                 data["MigrationType"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationTask:
         import capo_database_migration_service.types.t_stamp
 
         out["replication_task_creation_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ReplicationTaskCreationDate"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationTask:
         import capo_database_migration_service.types.t_stamp
 
         out["replication_task_start_date"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ReplicationTaskStartDate"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationTask:
         import capo_database_migration_service.types.replication_task_stats
 
         out["replication_task_stats"] = (
-            capo_database_migration_service.types.replication_task_stats.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_task_stats._deserialize_aws_json_1_1(
                 data["ReplicationTaskStats"]
             )
         )

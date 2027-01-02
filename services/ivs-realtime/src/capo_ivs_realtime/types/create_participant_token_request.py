@@ -34,7 +34,7 @@ class CreateParticipantTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateParticipantTokenRequest) -> dict:
+def _serialize_json(value: CreateParticipantTokenRequest) -> dict:
     out: dict = {}
     out["stageArn"] = value["stage_arn"]
     if "duration" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: CreateParticipantTokenRequest) -> dict:
         import capo_ivs_realtime.types.participant_token_attributes
 
         out["attributes"] = (
-            capo_ivs_realtime.types.participant_token_attributes.serialize_json(
+            capo_ivs_realtime.types.participant_token_attributes._serialize_json(
                 value["attributes"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: CreateParticipantTokenRequest) -> dict:
         import capo_ivs_realtime.types.participant_token_capabilities
 
         out["capabilities"] = (
-            capo_ivs_realtime.types.participant_token_capabilities.serialize_json(
+            capo_ivs_realtime.types.participant_token_capabilities._serialize_json(
                 value["capabilities"]
             )
         )

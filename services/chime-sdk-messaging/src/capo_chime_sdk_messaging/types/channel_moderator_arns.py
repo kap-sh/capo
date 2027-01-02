@@ -11,5 +11,5 @@ ChannelModeratorArns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelModeratorArns) -> list:
+def _serialize_json(value: ChannelModeratorArns) -> list:
     return list(value)

@@ -10,9 +10,9 @@ H265ColorMetadata: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265ColorMetadata) -> str:
+def _serialize_json(value: H265ColorMetadata) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265ColorMetadata:
+def _deserialize_json(data: str) -> H265ColorMetadata:
     return cast(H265ColorMetadata, data)

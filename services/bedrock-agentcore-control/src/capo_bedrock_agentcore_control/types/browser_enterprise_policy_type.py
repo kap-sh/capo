@@ -9,9 +9,9 @@ BrowserEnterprisePolicyType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserEnterprisePolicyType) -> str:
+def _serialize_json(value: BrowserEnterprisePolicyType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BrowserEnterprisePolicyType:
+def _deserialize_json(data: str) -> BrowserEnterprisePolicyType:
     return cast(BrowserEnterprisePolicyType, data)

@@ -13,5 +13,5 @@ ProfileSubtype: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ProfileSubtype:
+def _deserialize_json(data: str) -> ProfileSubtype:
     return cast(ProfileSubtype, data)

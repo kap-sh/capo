@@ -19,19 +19,19 @@ class AdditionalFlowInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdditionalFlowInfo:
+def _deserialize_json(data: dict) -> AdditionalFlowInfo:
     out: AdditionalFlowInfo = {}  # type: ignore[typeddict-item]
     if data.get("network") is not None:
         import capo_networkflowmonitor.types.network
 
-        out["network"] = capo_networkflowmonitor.types.network.deserialize_json(
+        out["network"] = capo_networkflowmonitor.types.network._deserialize_json(
             data["network"]
         )
     if data.get("clientLocation") is not None:
         import capo_networkflowmonitor.types.client_location
 
         out["client_location"] = (
-            capo_networkflowmonitor.types.client_location.deserialize_json(
+            capo_networkflowmonitor.types.client_location._deserialize_json(
                 data["clientLocation"]
             )
         )

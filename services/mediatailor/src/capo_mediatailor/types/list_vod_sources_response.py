@@ -17,12 +17,12 @@ class ListVodSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVodSourcesResponse:
+def _deserialize_json(data: dict) -> ListVodSourcesResponse:
     out: ListVodSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_mediatailor.types.__list_of_vod_source
 
-        out["items"] = capo_mediatailor.types.__list_of_vod_source.deserialize_json(
+        out["items"] = capo_mediatailor.types.__list_of_vod_source._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:

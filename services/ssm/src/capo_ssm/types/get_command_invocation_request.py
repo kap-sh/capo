@@ -20,7 +20,7 @@ class GetCommandInvocationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCommandInvocationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCommandInvocationRequest) -> dict:
     out: dict = {}
     out["CommandId"] = value["command_id"]
     out["InstanceId"] = value["instance_id"]

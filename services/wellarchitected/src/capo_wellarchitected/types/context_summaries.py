@@ -11,21 +11,21 @@ ContextSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContextSummaries:
+def _deserialize_json(data: list) -> ContextSummaries:
     import capo_wellarchitected.types.context_summary
 
     out: ContextSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.context_summary.deserialize_json(item))
+        out.append(capo_wellarchitected.types.context_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ContextSummaries) -> list[Any]:
+def _redact_sensitive(value: ContextSummaries) -> list[Any]:
     import capo_wellarchitected.types.context_summary
 
     return [
-        capo_wellarchitected.types.context_summary.redact_sensitive(item)
+        capo_wellarchitected.types.context_summary._redact_sensitive(item)
         for item in value
     ]

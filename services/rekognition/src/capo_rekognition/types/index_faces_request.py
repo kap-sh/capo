@@ -31,19 +31,19 @@ class IndexFacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IndexFacesRequest) -> dict:
+def _serialize_aws_json_1_1(value: IndexFacesRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     import capo_rekognition.types.image
 
-    out["Image"] = capo_rekognition.types.image.serialize_aws_json_1_1(value["image"])
+    out["Image"] = capo_rekognition.types.image._serialize_aws_json_1_1(value["image"])
     if "external_image_id" in value:
         out["ExternalImageId"] = value["external_image_id"]
     if "detection_attributes" in value:
         import capo_rekognition.types.attributes
 
         out["DetectionAttributes"] = (
-            capo_rekognition.types.attributes.serialize_aws_json_1_1(
+            capo_rekognition.types.attributes._serialize_aws_json_1_1(
                 value["detection_attributes"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: IndexFacesRequest) -> dict:
         import capo_rekognition.types.quality_filter
 
         out["QualityFilter"] = (
-            capo_rekognition.types.quality_filter.serialize_aws_json_1_1(
+            capo_rekognition.types.quality_filter._serialize_aws_json_1_1(
                 value["quality_filter"]
             )
         )

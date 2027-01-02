@@ -52,7 +52,7 @@ class RecommendationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationDetails:
+def _deserialize_json(data: dict) -> RecommendationDetails:
     out: RecommendationDetails = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:
         out["recommendation_id"] = data["RecommendationId"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> RecommendationDetails:
     if data.get("Type") is not None:
         import capo_sesv2.types.recommendation_type
 
-        out["type"] = capo_sesv2.types.recommendation_type.deserialize_json(
+        out["type"] = capo_sesv2.types.recommendation_type._deserialize_json(
             data["Type"]
         )
     if data.get("Description") is not None:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> RecommendationDetails:
     if data.get("Status") is not None:
         import capo_sesv2.types.recommendation_status
 
-        out["status"] = capo_sesv2.types.recommendation_status.deserialize_json(
+        out["status"] = capo_sesv2.types.recommendation_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -85,13 +85,13 @@ def deserialize_json(data: dict) -> RecommendationDetails:
     if data.get("Impact") is not None:
         import capo_sesv2.types.recommendation_impact
 
-        out["impact"] = capo_sesv2.types.recommendation_impact.deserialize_json(
+        out["impact"] = capo_sesv2.types.recommendation_impact._deserialize_json(
             data["Impact"]
         )
     if data.get("Vital") is not None:
         import capo_sesv2.types.health_vital_name
 
-        out["vital"] = capo_sesv2.types.health_vital_name.deserialize_json(
+        out["vital"] = capo_sesv2.types.health_vital_name._deserialize_json(
             data["Vital"]
         )
     if data.get("SuccessCondition") is not None:
@@ -99,19 +99,19 @@ def deserialize_json(data: dict) -> RecommendationDetails:
     if data.get("CreatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["created_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("LastUpdatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["last_updated_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["last_updated_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["LastUpdatedTimestamp"]
         )
     if data.get("Action") is not None:
         import capo_sesv2.types.recommendation_action
 
-        out["action"] = capo_sesv2.types.recommendation_action.deserialize_json(
+        out["action"] = capo_sesv2.types.recommendation_action._deserialize_json(
             data["Action"]
         )
     return out

@@ -9,9 +9,9 @@ FilterStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterStatus) -> str:
+def _serialize_json(value: FilterStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FilterStatus:
+def _deserialize_json(data: str) -> FilterStatus:
     return cast(FilterStatus, data)

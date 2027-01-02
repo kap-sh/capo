@@ -13,9 +13,9 @@ TransitGatewayPolicyTableState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> TransitGatewayPolicyTableState:
+def _from_ec2_query_text(text: str) -> TransitGatewayPolicyTableState:
     return cast(TransitGatewayPolicyTableState, text)
 
 
-def deserialize_ec2_query(el: Element) -> TransitGatewayPolicyTableState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> TransitGatewayPolicyTableState:
+    return _from_ec2_query_text(el.text or "")

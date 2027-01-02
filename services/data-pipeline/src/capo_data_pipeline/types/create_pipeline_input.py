@@ -22,7 +22,7 @@ class CreatePipelineInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePipelineInput) -> dict:
+def _serialize_aws_json_1_1(value: CreatePipelineInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["uniqueId"] = value["unique_id"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: CreatePipelineInput) -> dict:
     if "tags" in value:
         import capo_data_pipeline.types.tag_list
 
-        out["tags"] = capo_data_pipeline.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_data_pipeline.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

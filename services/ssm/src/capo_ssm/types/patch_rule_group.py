@@ -14,22 +14,22 @@ class PatchRuleGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatchRuleGroup) -> dict:
+def _serialize_aws_json_1_1(value: PatchRuleGroup) -> dict:
     out: dict = {}
     import capo_ssm.types.patch_rule_list
 
-    out["PatchRules"] = capo_ssm.types.patch_rule_list.serialize_aws_json_1_1(
+    out["PatchRules"] = capo_ssm.types.patch_rule_list._serialize_aws_json_1_1(
         value["patch_rules"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PatchRuleGroup:
+def _deserialize_aws_json_1_1(data: dict) -> PatchRuleGroup:
     out: PatchRuleGroup = {}  # type: ignore[typeddict-item]
     if data.get("PatchRules") is not None:
         import capo_ssm.types.patch_rule_list
 
-        out["patch_rules"] = capo_ssm.types.patch_rule_list.deserialize_aws_json_1_1(
+        out["patch_rules"] = capo_ssm.types.patch_rule_list._deserialize_aws_json_1_1(
             data["PatchRules"]
         )
     else:

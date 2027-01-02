@@ -45,7 +45,7 @@ class DescribeEventsMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventsMessage) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEventsMessage) -> dict:
     out: dict = {}
     if "source_identifier" in value:
         out["SourceIdentifier"] = value["source_identifier"]
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: DescribeEventsMessage) -> dict:
         import capo_database_migration_service.types.source_type
 
         out["SourceType"] = (
-            capo_database_migration_service.types.source_type.serialize_aws_json_1_1(
+            capo_database_migration_service.types.source_type._serialize_aws_json_1_1(
                 value["source_type"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: DescribeEventsMessage) -> dict:
         import capo_database_migration_service.types.t_stamp
 
         out["StartTime"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._serialize_aws_json_1_1(
                 value["start_time"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: DescribeEventsMessage) -> dict:
         import capo_database_migration_service.types.t_stamp
 
         out["EndTime"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._serialize_aws_json_1_1(
                 value["end_time"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: DescribeEventsMessage) -> dict:
         import capo_database_migration_service.types.event_categories_list
 
         out["EventCategories"] = (
-            capo_database_migration_service.types.event_categories_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.event_categories_list._serialize_aws_json_1_1(
                 value["event_categories"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: DescribeEventsMessage) -> dict:
         import capo_database_migration_service.types.filter_list
 
         out["Filters"] = (
-            capo_database_migration_service.types.filter_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

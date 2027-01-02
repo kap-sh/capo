@@ -17,7 +17,7 @@ class AcceptQualificationRequestRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceptQualificationRequestRequest) -> dict:
+def _serialize_aws_json_1_1(value: AcceptQualificationRequestRequest) -> dict:
     out: dict = {}
     out["QualificationRequestId"] = value["qualification_request_id"]
     if "integer_value" in value:

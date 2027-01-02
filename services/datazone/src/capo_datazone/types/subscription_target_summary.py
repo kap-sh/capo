@@ -63,7 +63,7 @@ class SubscriptionTargetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscriptionTargetSummary:
+def _deserialize_json(data: dict) -> SubscriptionTargetSummary:
     out: SubscriptionTargetSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> SubscriptionTargetSummary:
         import capo_datazone.types.authorized_principal_identifiers
 
         out["authorized_principals"] = (
-            capo_datazone.types.authorized_principal_identifiers.deserialize_json(
+            capo_datazone.types.authorized_principal_identifiers._deserialize_json(
                 data["authorizedPrincipals"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> SubscriptionTargetSummary:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> SubscriptionTargetSummary:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("manageAccessRole") is not None:
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> SubscriptionTargetSummary:
         import capo_datazone.types.applicable_asset_types
 
         out["applicable_asset_types"] = (
-            capo_datazone.types.applicable_asset_types.deserialize_json(
+            capo_datazone.types.applicable_asset_types._deserialize_json(
                 data["applicableAssetTypes"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> SubscriptionTargetSummary:
         import capo_datazone.types.subscription_target_forms
 
         out["subscription_target_config"] = (
-            capo_datazone.types.subscription_target_forms.deserialize_json(
+            capo_datazone.types.subscription_target_forms._deserialize_json(
                 data["subscriptionTargetConfig"]
             )
         )
@@ -151,14 +151,14 @@ def deserialize_json(data: dict) -> SubscriptionTargetSummary:
         import capo_datazone.types.subscription_grant_creation_mode
 
         out["subscription_grant_creation_mode"] = (
-            capo_datazone.types.subscription_grant_creation_mode.deserialize_json(
+            capo_datazone.types.subscription_grant_creation_mode._deserialize_json(
                 data["subscriptionGrantCreationMode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SubscriptionTargetSummary) -> dict[str, Any]:
+def _redact_sensitive(value: SubscriptionTargetSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

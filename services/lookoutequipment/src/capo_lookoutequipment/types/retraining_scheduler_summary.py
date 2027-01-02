@@ -37,7 +37,7 @@ class RetrainingSchedulerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RetrainingSchedulerSummary:
+def _deserialize_aws_json_1_0(data: dict) -> RetrainingSchedulerSummary:
     out: RetrainingSchedulerSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> RetrainingSchedulerSummary:
         import capo_lookoutequipment.types.retraining_scheduler_status
 
         out["status"] = (
-            capo_lookoutequipment.types.retraining_scheduler_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.retraining_scheduler_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> RetrainingSchedulerSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["retraining_start_date"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["RetrainingStartDate"]
             )
         )

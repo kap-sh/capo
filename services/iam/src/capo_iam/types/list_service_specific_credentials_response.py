@@ -24,14 +24,14 @@ class ListServiceSpecificCredentialsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListServiceSpecificCredentialsResponse:
+def _deserialize_query(el: Element) -> ListServiceSpecificCredentialsResponse:
     out: ListServiceSpecificCredentialsResponse = {}  # type: ignore[typeddict-item]
     child_service_specific_credentials = el.find("ServiceSpecificCredentials")
     if child_service_specific_credentials is not None:
         import capo_iam.types.service_specific_credentials_list_type
 
         out["service_specific_credentials"] = (
-            capo_iam.types.service_specific_credentials_list_type.deserialize_query(
+            capo_iam.types.service_specific_credentials_list_type._deserialize_query(
                 child_service_specific_credentials
             )
         )

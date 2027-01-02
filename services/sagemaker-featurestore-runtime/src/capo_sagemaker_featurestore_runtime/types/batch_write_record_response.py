@@ -21,13 +21,13 @@ class BatchWriteRecordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchWriteRecordResponse:
+def _deserialize_json(data: dict) -> BatchWriteRecordResponse:
     out: BatchWriteRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_sagemaker_featurestore_runtime.types.batch_write_record_errors
 
         out["errors"] = (
-            capo_sagemaker_featurestore_runtime.types.batch_write_record_errors.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.batch_write_record_errors._deserialize_json(
                 data["Errors"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchWriteRecordResponse:
         import capo_sagemaker_featurestore_runtime.types.unprocessed_batch_write_record_entries
 
         out["unprocessed_entries"] = (
-            capo_sagemaker_featurestore_runtime.types.unprocessed_batch_write_record_entries.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.unprocessed_batch_write_record_entries._deserialize_json(
                 data["UnprocessedEntries"]
             )
         )

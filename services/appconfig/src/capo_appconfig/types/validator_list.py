@@ -9,27 +9,27 @@ ValidatorList: TypeAlias = list["capo_appconfig.types.validator.Validator"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidatorList) -> list:
+def _serialize_json(value: ValidatorList) -> list:
     import capo_appconfig.types.validator
 
     out: list = []
     for item in value:
-        out.append(capo_appconfig.types.validator.serialize_json(item))
+        out.append(capo_appconfig.types.validator._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ValidatorList:
+def _deserialize_json(data: list) -> ValidatorList:
     import capo_appconfig.types.validator
 
     out: ValidatorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appconfig.types.validator.deserialize_json(item))
+        out.append(capo_appconfig.types.validator._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ValidatorList) -> list[Any]:
+def _redact_sensitive(value: ValidatorList) -> list[Any]:
     import capo_appconfig.types.validator
 
-    return [capo_appconfig.types.validator.redact_sensitive(item) for item in value]
+    return [capo_appconfig.types.validator._redact_sensitive(item) for item in value]

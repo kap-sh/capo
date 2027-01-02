@@ -19,34 +19,38 @@ class LogConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogConfiguration) -> dict:
+def _serialize_cbor(value: LogConfiguration) -> dict:
     out: dict = {}
     if "level" in value:
         import capo_eventbridgev2.types.log_level
 
-        out["Level"] = capo_eventbridgev2.types.log_level.serialize_cbor(value["level"])
+        out["Level"] = capo_eventbridgev2.types.log_level._serialize_cbor(
+            value["level"]
+        )
     if "include_payload" in value:
         import capo_eventbridgev2.types.include_payload
 
-        out["IncludePayload"] = capo_eventbridgev2.types.include_payload.serialize_cbor(
-            value["include_payload"]
+        out["IncludePayload"] = (
+            capo_eventbridgev2.types.include_payload._serialize_cbor(
+                value["include_payload"]
+            )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> LogConfiguration:
+def _deserialize_cbor(data: dict) -> LogConfiguration:
     out: LogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Level") is not None:
         import capo_eventbridgev2.types.log_level
 
-        out["level"] = capo_eventbridgev2.types.log_level.deserialize_cbor(
+        out["level"] = capo_eventbridgev2.types.log_level._deserialize_cbor(
             data["Level"]
         )
     if data.get("IncludePayload") is not None:
         import capo_eventbridgev2.types.include_payload
 
         out["include_payload"] = (
-            capo_eventbridgev2.types.include_payload.deserialize_cbor(
+            capo_eventbridgev2.types.include_payload._deserialize_cbor(
                 data["IncludePayload"]
             )
         )

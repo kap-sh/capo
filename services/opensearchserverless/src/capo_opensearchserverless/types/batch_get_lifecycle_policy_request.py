@@ -14,12 +14,12 @@ class BatchGetLifecyclePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetLifecyclePolicyRequest) -> dict:
+def _serialize_aws_json_1_0(value: BatchGetLifecyclePolicyRequest) -> dict:
     out: dict = {}
     import capo_opensearchserverless.types.lifecycle_policy_identifiers
 
     out["identifiers"] = (
-        capo_opensearchserverless.types.lifecycle_policy_identifiers.serialize_aws_json_1_0(
+        capo_opensearchserverless.types.lifecycle_policy_identifiers._serialize_aws_json_1_0(
             value["identifiers"]
         )
     )

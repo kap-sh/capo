@@ -19,7 +19,7 @@ class S3ConnectionConfig(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3ConnectionConfig) -> dict:
+def _serialize_cbor(value: S3ConnectionConfig) -> dict:
     out: dict = {}
     out["sourceUri"] = value["source_uri"]
     if "expected_bucket_owner" in value:

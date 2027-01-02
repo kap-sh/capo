@@ -14,23 +14,23 @@ class InstallToRemoteAccessSessionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstallToRemoteAccessSessionResult:
+def _deserialize_aws_json_1_1(data: dict) -> InstallToRemoteAccessSessionResult:
     out: InstallToRemoteAccessSessionResult = {}  # type: ignore[typeddict-item]
     if data.get("appUpload") is not None:
         import capo_device_farm.types.upload
 
-        out["app_upload"] = capo_device_farm.types.upload.deserialize_aws_json_1_1(
+        out["app_upload"] = capo_device_farm.types.upload._deserialize_aws_json_1_1(
             data["appUpload"]
         )
     return out
 
 
-def redact_sensitive(value: InstallToRemoteAccessSessionResult) -> dict[str, Any]:
+def _redact_sensitive(value: InstallToRemoteAccessSessionResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_upload" in value:
         import capo_device_farm.types.upload
 
-        out["app_upload"] = capo_device_farm.types.upload.redact_sensitive(
+        out["app_upload"] = capo_device_farm.types.upload._redact_sensitive(
             value["app_upload"]
         )
     return out

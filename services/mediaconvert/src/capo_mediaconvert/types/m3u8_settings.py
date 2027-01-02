@@ -106,13 +106,13 @@ class M3u8Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M3u8Settings) -> dict:
+def _serialize_json(value: M3u8Settings) -> dict:
     out: dict = {}
     if "audio_duration" in value:
         import capo_mediaconvert.types.m3u8_audio_duration
 
         out["audioDuration"] = (
-            capo_mediaconvert.types.m3u8_audio_duration.serialize_json(
+            capo_mediaconvert.types.m3u8_audio_duration._serialize_json(
                 value["audio_duration"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_json(value: M3u8Settings) -> dict:
         import capo_mediaconvert.types.__list_of__integer_min32_max8182
 
         out["audioPids"] = (
-            capo_mediaconvert.types.__list_of__integer_min32_max8182.serialize_json(
+            capo_mediaconvert.types.__list_of__integer_min32_max8182._serialize_json(
                 value["audio_pids"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_json(value: M3u8Settings) -> dict:
         import capo_mediaconvert.types.m3u8_data_pts_control
 
         out["dataPTSControl"] = (
-            capo_mediaconvert.types.m3u8_data_pts_control.serialize_json(
+            capo_mediaconvert.types.m3u8_data_pts_control._serialize_json(
                 value["data_pts_control"]
             )
         )
@@ -141,7 +141,7 @@ def serialize_json(value: M3u8Settings) -> dict:
     if "nielsen_id3" in value:
         import capo_mediaconvert.types.m3u8_nielsen_id3
 
-        out["nielsenId3"] = capo_mediaconvert.types.m3u8_nielsen_id3.serialize_json(
+        out["nielsenId3"] = capo_mediaconvert.types.m3u8_nielsen_id3._serialize_json(
             value["nielsen_id3"]
         )
     if "pat_interval" in value:
@@ -149,7 +149,7 @@ def serialize_json(value: M3u8Settings) -> dict:
     if "pcr_control" in value:
         import capo_mediaconvert.types.m3u8_pcr_control
 
-        out["pcrControl"] = capo_mediaconvert.types.m3u8_pcr_control.serialize_json(
+        out["pcrControl"] = capo_mediaconvert.types.m3u8_pcr_control._serialize_json(
             value["pcr_control"]
         )
     if "pcr_pid" in value:
@@ -167,7 +167,7 @@ def serialize_json(value: M3u8Settings) -> dict:
     if "pts_offset_mode" in value:
         import capo_mediaconvert.types.ts_pts_offset
 
-        out["ptsOffsetMode"] = capo_mediaconvert.types.ts_pts_offset.serialize_json(
+        out["ptsOffsetMode"] = capo_mediaconvert.types.ts_pts_offset._serialize_json(
             value["pts_offset_mode"]
         )
     if "scte35_pid" in value:
@@ -175,13 +175,15 @@ def serialize_json(value: M3u8Settings) -> dict:
     if "scte35_source" in value:
         import capo_mediaconvert.types.m3u8_scte35_source
 
-        out["scte35Source"] = capo_mediaconvert.types.m3u8_scte35_source.serialize_json(
-            value["scte35_source"]
+        out["scte35Source"] = (
+            capo_mediaconvert.types.m3u8_scte35_source._serialize_json(
+                value["scte35_source"]
+            )
         )
     if "timed_metadata" in value:
         import capo_mediaconvert.types.timed_metadata
 
-        out["timedMetadata"] = capo_mediaconvert.types.timed_metadata.serialize_json(
+        out["timedMetadata"] = capo_mediaconvert.types.timed_metadata._serialize_json(
             value["timed_metadata"]
         )
     if "timed_metadata_pid" in value:
@@ -193,13 +195,13 @@ def serialize_json(value: M3u8Settings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> M3u8Settings:
+def _deserialize_json(data: dict) -> M3u8Settings:
     out: M3u8Settings = {}  # type: ignore[typeddict-item]
     if data.get("audioDuration") is not None:
         import capo_mediaconvert.types.m3u8_audio_duration
 
         out["audio_duration"] = (
-            capo_mediaconvert.types.m3u8_audio_duration.deserialize_json(
+            capo_mediaconvert.types.m3u8_audio_duration._deserialize_json(
                 data["audioDuration"]
             )
         )
@@ -209,7 +211,7 @@ def deserialize_json(data: dict) -> M3u8Settings:
         import capo_mediaconvert.types.__list_of__integer_min32_max8182
 
         out["audio_pids"] = (
-            capo_mediaconvert.types.__list_of__integer_min32_max8182.deserialize_json(
+            capo_mediaconvert.types.__list_of__integer_min32_max8182._deserialize_json(
                 data["audioPids"]
             )
         )
@@ -219,7 +221,7 @@ def deserialize_json(data: dict) -> M3u8Settings:
         import capo_mediaconvert.types.m3u8_data_pts_control
 
         out["data_pts_control"] = (
-            capo_mediaconvert.types.m3u8_data_pts_control.deserialize_json(
+            capo_mediaconvert.types.m3u8_data_pts_control._deserialize_json(
                 data["dataPTSControl"]
             )
         )
@@ -228,7 +230,7 @@ def deserialize_json(data: dict) -> M3u8Settings:
     if data.get("nielsenId3") is not None:
         import capo_mediaconvert.types.m3u8_nielsen_id3
 
-        out["nielsen_id3"] = capo_mediaconvert.types.m3u8_nielsen_id3.deserialize_json(
+        out["nielsen_id3"] = capo_mediaconvert.types.m3u8_nielsen_id3._deserialize_json(
             data["nielsenId3"]
         )
     if data.get("patInterval") is not None:
@@ -236,7 +238,7 @@ def deserialize_json(data: dict) -> M3u8Settings:
     if data.get("pcrControl") is not None:
         import capo_mediaconvert.types.m3u8_pcr_control
 
-        out["pcr_control"] = capo_mediaconvert.types.m3u8_pcr_control.deserialize_json(
+        out["pcr_control"] = capo_mediaconvert.types.m3u8_pcr_control._deserialize_json(
             data["pcrControl"]
         )
     if data.get("pcrPid") is not None:
@@ -254,8 +256,10 @@ def deserialize_json(data: dict) -> M3u8Settings:
     if data.get("ptsOffsetMode") is not None:
         import capo_mediaconvert.types.ts_pts_offset
 
-        out["pts_offset_mode"] = capo_mediaconvert.types.ts_pts_offset.deserialize_json(
-            data["ptsOffsetMode"]
+        out["pts_offset_mode"] = (
+            capo_mediaconvert.types.ts_pts_offset._deserialize_json(
+                data["ptsOffsetMode"]
+            )
         )
     if data.get("scte35Pid") is not None:
         out["scte35_pid"] = data["scte35Pid"]
@@ -263,15 +267,17 @@ def deserialize_json(data: dict) -> M3u8Settings:
         import capo_mediaconvert.types.m3u8_scte35_source
 
         out["scte35_source"] = (
-            capo_mediaconvert.types.m3u8_scte35_source.deserialize_json(
+            capo_mediaconvert.types.m3u8_scte35_source._deserialize_json(
                 data["scte35Source"]
             )
         )
     if data.get("timedMetadata") is not None:
         import capo_mediaconvert.types.timed_metadata
 
-        out["timed_metadata"] = capo_mediaconvert.types.timed_metadata.deserialize_json(
-            data["timedMetadata"]
+        out["timed_metadata"] = (
+            capo_mediaconvert.types.timed_metadata._deserialize_json(
+                data["timedMetadata"]
+            )
         )
     if data.get("timedMetadataPid") is not None:
         out["timed_metadata_pid"] = data["timedMetadataPid"]

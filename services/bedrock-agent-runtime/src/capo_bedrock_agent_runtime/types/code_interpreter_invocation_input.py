@@ -16,14 +16,14 @@ class CodeInterpreterInvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeInterpreterInvocationInput:
+def _deserialize_json(data: dict) -> CodeInterpreterInvocationInput:
     out: CodeInterpreterInvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]
     if data.get("files") is not None:
         import capo_bedrock_agent_runtime.types.files
 
-        out["files"] = capo_bedrock_agent_runtime.types.files.deserialize_json(
+        out["files"] = capo_bedrock_agent_runtime.types.files._deserialize_json(
             data["files"]
         )
     return out

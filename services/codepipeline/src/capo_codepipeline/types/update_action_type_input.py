@@ -14,12 +14,12 @@ class UpdateActionTypeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateActionTypeInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateActionTypeInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.action_type_declaration
 
     out["actionType"] = (
-        capo_codepipeline.types.action_type_declaration.serialize_aws_json_1_1(
+        capo_codepipeline.types.action_type_declaration._serialize_aws_json_1_1(
             value["action_type"]
         )
     )
@@ -27,11 +27,11 @@ def serialize_aws_json_1_1(value: UpdateActionTypeInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateActionTypeInput) -> dict:
+def _serialize_cbor(value: UpdateActionTypeInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.action_type_declaration
 
-    out["actionType"] = capo_codepipeline.types.action_type_declaration.serialize_cbor(
+    out["actionType"] = capo_codepipeline.types.action_type_declaration._serialize_cbor(
         value["action_type"]
     )
     return out

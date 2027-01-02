@@ -24,26 +24,28 @@ class ApplianceNetworkConfigurationForGetAppliance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplianceNetworkConfigurationForGetAppliance:
+def _deserialize_json(data: dict) -> ApplianceNetworkConfigurationForGetAppliance:
     out: ApplianceNetworkConfigurationForGetAppliance = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
     if data.get("SearchDomains") is not None:
         import capo_backup_external.types.string_list
 
-        out["search_domains"] = capo_backup_external.types.string_list.deserialize_json(
-            data["SearchDomains"]
+        out["search_domains"] = (
+            capo_backup_external.types.string_list._deserialize_json(
+                data["SearchDomains"]
+            )
         )
     if data.get("DnsServers") is not None:
         import capo_backup_external.types.string_list
 
-        out["dns_servers"] = capo_backup_external.types.string_list.deserialize_json(
+        out["dns_servers"] = capo_backup_external.types.string_list._deserialize_json(
             data["DnsServers"]
         )
     if data.get("NtpServers") is not None:
         import capo_backup_external.types.string_list
 
-        out["ntp_servers"] = capo_backup_external.types.string_list.deserialize_json(
+        out["ntp_servers"] = capo_backup_external.types.string_list._deserialize_json(
             data["NtpServers"]
         )
     if data.get("SubnetGateway") is not None:

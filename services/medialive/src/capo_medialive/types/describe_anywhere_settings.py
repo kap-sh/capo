@@ -16,7 +16,7 @@ class DescribeAnywhereSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAnywhereSettings:
+def _deserialize_json(data: dict) -> DescribeAnywhereSettings:
     out: DescribeAnywhereSettings = {}  # type: ignore[typeddict-item]
     if data.get("channelPlacementGroupId") is not None:
         out["channel_placement_group_id"] = data["channelPlacementGroupId"]

@@ -17,17 +17,17 @@ class DetectProfileObjectTypeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectProfileObjectTypeRequest) -> dict:
+def _serialize_json(value: DetectProfileObjectTypeRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.objects
 
-    out["Objects"] = capo_customer_profiles.types.objects.serialize_json(
+    out["Objects"] = capo_customer_profiles.types.objects._serialize_json(
         value["objects"]
     )
     return out
 
 
-def redact_sensitive(value: DetectProfileObjectTypeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DetectProfileObjectTypeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "objects" in value:
         out["objects"] = "*** Sensitive Data Redacted ***"

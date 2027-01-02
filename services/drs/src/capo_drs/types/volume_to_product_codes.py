@@ -13,12 +13,12 @@ VolumeToProductCodes: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VolumeToProductCodes:
+def _deserialize_json(data: dict) -> VolumeToProductCodes:
     out: VolumeToProductCodes = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_drs.types.product_codes
 
-        out[key] = capo_drs.types.product_codes.deserialize_json(value)
+        out[key] = capo_drs.types.product_codes._deserialize_json(value)
     return out

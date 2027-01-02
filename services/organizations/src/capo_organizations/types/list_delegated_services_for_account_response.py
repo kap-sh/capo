@@ -19,13 +19,13 @@ class ListDelegatedServicesForAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDelegatedServicesForAccountResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDelegatedServicesForAccountResponse:
     out: ListDelegatedServicesForAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("DelegatedServices") is not None:
         import capo_organizations.types.delegated_services
 
         out["delegated_services"] = (
-            capo_organizations.types.delegated_services.deserialize_aws_json_1_1(
+            capo_organizations.types.delegated_services._deserialize_aws_json_1_1(
                 data["DelegatedServices"]
             )
         )

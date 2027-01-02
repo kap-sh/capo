@@ -26,23 +26,23 @@ class GenerateMacRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GenerateMacRequest) -> dict:
+def _serialize_aws_json_1_1(value: GenerateMacRequest) -> dict:
     out: dict = {}
     import capo_kms.types.plaintext_type
 
-    out["Message"] = capo_kms.types.plaintext_type.serialize_aws_json_1_1(
+    out["Message"] = capo_kms.types.plaintext_type._serialize_aws_json_1_1(
         value["message"]
     )
     out["KeyId"] = value["key_id"]
     import capo_kms.types.mac_algorithm_spec
 
-    out["MacAlgorithm"] = capo_kms.types.mac_algorithm_spec.serialize_aws_json_1_1(
+    out["MacAlgorithm"] = capo_kms.types.mac_algorithm_spec._serialize_aws_json_1_1(
         value["mac_algorithm"]
     )
     if "grant_tokens" in value:
         import capo_kms.types.grant_token_list
 
-        out["GrantTokens"] = capo_kms.types.grant_token_list.serialize_aws_json_1_1(
+        out["GrantTokens"] = capo_kms.types.grant_token_list._serialize_aws_json_1_1(
             value["grant_tokens"]
         )
     if "dry_run" in value:
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: GenerateMacRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: GenerateMacRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateMacRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

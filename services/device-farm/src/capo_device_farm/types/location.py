@@ -16,7 +16,7 @@ class Location(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Location) -> dict:
+def _serialize_aws_json_1_1(value: Location) -> dict:
     out: dict = {}
     out["latitude"] = (
         "NaN"
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: Location) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Location:
+def _deserialize_aws_json_1_1(data: dict) -> Location:
     out: Location = {}  # type: ignore[typeddict-item]
     if data.get("latitude") is not None:
         out["latitude"] = float(data["latitude"])

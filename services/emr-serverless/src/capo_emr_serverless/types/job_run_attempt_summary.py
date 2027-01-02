@@ -60,7 +60,7 @@ class JobRunAttemptSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobRunAttemptSummary:
+def _deserialize_json(data: dict) -> JobRunAttemptSummary:
     out: JobRunAttemptSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> JobRunAttemptSummary:
     if data.get("jobCreatedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["job_created_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["job_created_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["jobCreatedAt"]
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> JobRunAttemptSummary:
     if data.get("createdAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["created_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["created_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> JobRunAttemptSummary:
     if data.get("updatedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["updated_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["updated_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> JobRunAttemptSummary:
         import capo_emr_serverless.types.flex_execution
 
         out["flex_execution"] = (
-            capo_emr_serverless.types.flex_execution.deserialize_json(
+            capo_emr_serverless.types.flex_execution._deserialize_json(
                 data["flexExecution"]
             )
         )

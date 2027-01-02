@@ -9,9 +9,9 @@ FailoverInputSourcePriorityMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailoverInputSourcePriorityMode) -> str:
+def _serialize_json(value: FailoverInputSourcePriorityMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FailoverInputSourcePriorityMode:
+def _deserialize_json(data: str) -> FailoverInputSourcePriorityMode:
     return cast(FailoverInputSourcePriorityMode, data)

@@ -16,14 +16,14 @@ class GetAddonSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAddonSubscriptionRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetAddonSubscriptionRequest) -> dict:
     out: dict = {}
     out["AddonSubscriptionId"] = value["addon_subscription_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAddonSubscriptionRequest) -> dict:
+def _serialize_cbor(value: GetAddonSubscriptionRequest) -> dict:
     out: dict = {}
     out["AddonSubscriptionId"] = value["addon_subscription_id"]
     return out

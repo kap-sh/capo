@@ -14,13 +14,13 @@ class RealTimeContactAnalysisIssueDetected(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RealTimeContactAnalysisIssueDetected:
+def _deserialize_json(data: dict) -> RealTimeContactAnalysisIssueDetected:
     out: RealTimeContactAnalysisIssueDetected = {}  # type: ignore[typeddict-item]
     if data.get("TranscriptItems") is not None:
         import capo_connect.types.real_time_contact_analysis_transcript_items_with_content
 
         out["transcript_items"] = (
-            capo_connect.types.real_time_contact_analysis_transcript_items_with_content.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_transcript_items_with_content._deserialize_json(
                 data["TranscriptItems"]
             )
         )

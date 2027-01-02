@@ -16,7 +16,7 @@ class DisableIpamOrganizationAdminAccountResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DisableIpamOrganizationAdminAccountResult:
+def _deserialize_ec2_query(el: Element) -> DisableIpamOrganizationAdminAccountResult:
     out: DisableIpamOrganizationAdminAccountResult = {}  # type: ignore[typeddict-item]
     child_success = el.find("success")
     if child_success is not None:

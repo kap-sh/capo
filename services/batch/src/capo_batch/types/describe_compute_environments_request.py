@@ -20,12 +20,12 @@ class DescribeComputeEnvironmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeComputeEnvironmentsRequest) -> dict:
+def _serialize_json(value: DescribeComputeEnvironmentsRequest) -> dict:
     out: dict = {}
     if "compute_environments" in value:
         import capo_batch.types.string_list
 
-        out["computeEnvironments"] = capo_batch.types.string_list.serialize_json(
+        out["computeEnvironments"] = capo_batch.types.string_list._serialize_json(
             value["compute_environments"]
         )
     if "max_results" in value:

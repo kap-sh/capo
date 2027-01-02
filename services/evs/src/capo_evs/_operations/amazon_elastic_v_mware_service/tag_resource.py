@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceNotFoundException":
-            raise capo_evs.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_evs.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_evs.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_0(
+            raise capo_evs.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "TagPolicyException":
-            raise capo_evs.errors.tag_policy_exception.TagPolicyException.from_aws_json_1_0(
+            raise capo_evs.errors.tag_policy_exception.TagPolicyException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_evs.errors.too_many_tags_exception.TooManyTagsException.from_aws_json_1_0(
+            raise capo_evs.errors.too_many_tags_exception.TooManyTagsException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -111,7 +111,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonElasticVMwareService.TagResource"
     body: bytes | None = json.dumps(
-        capo_evs.types.tag_resource_request.serialize_aws_json_1_0(input_),
+        capo_evs.types.tag_resource_request._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

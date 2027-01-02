@@ -24,7 +24,7 @@ class QueryGenerationColumn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryGenerationColumn) -> dict:
+def _serialize_json(value: QueryGenerationColumn) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -33,13 +33,13 @@ def serialize_json(value: QueryGenerationColumn) -> dict:
     if "inclusion" in value:
         import capo_bedrock_agent.types.include_exclude
 
-        out["inclusion"] = capo_bedrock_agent.types.include_exclude.serialize_json(
+        out["inclusion"] = capo_bedrock_agent.types.include_exclude._serialize_json(
             value["inclusion"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> QueryGenerationColumn:
+def _deserialize_json(data: dict) -> QueryGenerationColumn:
     out: QueryGenerationColumn = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> QueryGenerationColumn:
     if data.get("inclusion") is not None:
         import capo_bedrock_agent.types.include_exclude
 
-        out["inclusion"] = capo_bedrock_agent.types.include_exclude.deserialize_json(
+        out["inclusion"] = capo_bedrock_agent.types.include_exclude._deserialize_json(
             data["inclusion"]
         )
     return out

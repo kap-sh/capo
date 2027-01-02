@@ -24,7 +24,7 @@ class CollectionFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CollectionFilters) -> dict:
+def _serialize_aws_json_1_0(value: CollectionFilters) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]

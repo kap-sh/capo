@@ -11,12 +11,12 @@ ExperimentRunSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExperimentRunSummaryList:
+def _deserialize_json(data: list) -> ExperimentRunSummaryList:
     import capo_appconfig.types.experiment_run_summary
 
     out: ExperimentRunSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appconfig.types.experiment_run_summary.deserialize_json(item))
+        out.append(capo_appconfig.types.experiment_run_summary._deserialize_json(item))
     return out

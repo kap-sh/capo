@@ -14,7 +14,7 @@ class StopOptimizationJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopOptimizationJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopOptimizationJobRequest) -> dict:
     out: dict = {}
     if "optimization_job_name" in value:
         out["OptimizationJobName"] = value["optimization_job_name"]

@@ -27,7 +27,7 @@ class InputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputConfig) -> dict:
+def _serialize_aws_json_1_1(value: InputConfig) -> dict:
     out: dict = {}
     if "s3_uri" in value:
         out["S3Uri"] = value["s3_uri"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: InputConfig) -> dict:
     if "framework" in value:
         import capo_sagemaker.types.framework
 
-        out["Framework"] = capo_sagemaker.types.framework.serialize_aws_json_1_1(
+        out["Framework"] = capo_sagemaker.types.framework._serialize_aws_json_1_1(
             value["framework"]
         )
     if "framework_version" in value:
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: InputConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> InputConfig:
     out: InputConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> InputConfig:
     if data.get("Framework") is not None:
         import capo_sagemaker.types.framework
 
-        out["framework"] = capo_sagemaker.types.framework.deserialize_aws_json_1_1(
+        out["framework"] = capo_sagemaker.types.framework._deserialize_aws_json_1_1(
             data["Framework"]
         )
     if data.get("FrameworkVersion") is not None:

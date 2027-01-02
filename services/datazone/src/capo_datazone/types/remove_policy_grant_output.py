@@ -8,6 +8,6 @@ class RemovePolicyGrantOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemovePolicyGrantOutput:
+def _deserialize_json(data: dict) -> RemovePolicyGrantOutput:
     out: RemovePolicyGrantOutput = {}  # type: ignore[typeddict-item]
     return out

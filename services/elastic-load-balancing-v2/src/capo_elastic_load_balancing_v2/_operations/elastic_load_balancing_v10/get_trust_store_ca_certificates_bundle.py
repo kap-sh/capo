@@ -37,7 +37,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "TrustStoreNotFound":
-            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.trust_store_not_found_exception.TrustStoreNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_output.GetTrustStoreCaCertificatesBundleOutput:
     root = fromstring(response.read())
     result = root.find("GetTrustStoreCaCertificatesBundleResult")
-    out: capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_output.GetTrustStoreCaCertificatesBundleOutput = capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_output.GetTrustStoreCaCertificatesBundleOutput = capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -60,7 +60,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_output.GetTrustStoreCaCertificatesBundleOutput:
     root = fromstring(await response.aread())
     result = root.find("GetTrustStoreCaCertificatesBundleResult")
-    out: capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_output.GetTrustStoreCaCertificatesBundleOutput = capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_output.GetTrustStoreCaCertificatesBundleOutput = capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetTrustStoreCaCertificatesBundle"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -14,7 +14,7 @@ class CreateFreeTierConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFreeTierConfig) -> dict:
+def _serialize_json(value: CreateFreeTierConfig) -> dict:
     out: dict = {}
     out["Activated"] = value["activated"]
     return out

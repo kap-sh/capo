@@ -9,14 +9,14 @@ WaypointPositionList: TypeAlias = list["capo_location.types.position.Position"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointPositionList) -> list:
+def _serialize_json(value: WaypointPositionList) -> list:
     import capo_location.types.position
 
     out: list = []
     for item in value:
-        out.append(capo_location.types.position.serialize_json(item))
+        out.append(capo_location.types.position._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: WaypointPositionList) -> list[Any]:
+def _redact_sensitive(value: WaypointPositionList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

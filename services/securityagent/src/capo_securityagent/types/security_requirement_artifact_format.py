@@ -12,5 +12,5 @@ SecurityRequirementArtifactFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityRequirementArtifactFormat) -> str:
+def _serialize_json(value: SecurityRequirementArtifactFormat) -> str:
     return value

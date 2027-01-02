@@ -64,7 +64,7 @@ class SensorStatisticsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
+def _deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
     out: SensorStatisticsSummary = {}  # type: ignore[typeddict-item]
     if data.get("ComponentName") is not None:
         out["component_name"] = data["ComponentName"]
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
         import capo_lookoutequipment.types.count_percent
 
         out["missing_values"] = (
-            capo_lookoutequipment.types.count_percent.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.count_percent._deserialize_aws_json_1_0(
                 data["MissingValues"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
         import capo_lookoutequipment.types.count_percent
 
         out["invalid_values"] = (
-            capo_lookoutequipment.types.count_percent.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.count_percent._deserialize_aws_json_1_0(
                 data["InvalidValues"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
         import capo_lookoutequipment.types.count_percent
 
         out["invalid_date_entries"] = (
-            capo_lookoutequipment.types.count_percent.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.count_percent._deserialize_aws_json_1_0(
                 data["InvalidDateEntries"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
         import capo_lookoutequipment.types.count_percent
 
         out["duplicate_timestamps"] = (
-            capo_lookoutequipment.types.count_percent.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.count_percent._deserialize_aws_json_1_0(
                 data["DuplicateTimestamps"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
         import capo_lookoutequipment.types.categorical_values
 
         out["categorical_values"] = (
-            capo_lookoutequipment.types.categorical_values.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.categorical_values._deserialize_aws_json_1_0(
                 data["CategoricalValues"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
         import capo_lookoutequipment.types.multiple_operating_modes
 
         out["multiple_operating_modes"] = (
-            capo_lookoutequipment.types.multiple_operating_modes.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.multiple_operating_modes._deserialize_aws_json_1_0(
                 data["MultipleOperatingModes"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
         import capo_lookoutequipment.types.large_timestamp_gaps
 
         out["large_timestamp_gaps"] = (
-            capo_lookoutequipment.types.large_timestamp_gaps.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.large_timestamp_gaps._deserialize_aws_json_1_0(
                 data["LargeTimestampGaps"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
         import capo_lookoutequipment.types.monotonic_values
 
         out["monotonic_values"] = (
-            capo_lookoutequipment.types.monotonic_values.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.monotonic_values._deserialize_aws_json_1_0(
                 data["MonotonicValues"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["data_start_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["DataStartTime"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_0(data: dict) -> SensorStatisticsSummary:
         import capo_lookoutequipment.types.timestamp
 
         out["data_end_time"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["DataEndTime"]
             )
         )

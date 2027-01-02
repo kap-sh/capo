@@ -11,7 +11,7 @@ EnabledControlParameterSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnabledControlParameterSummaries:
+def _deserialize_json(data: list) -> EnabledControlParameterSummaries:
     import capo_controltower.types.enabled_control_parameter_summary
 
     out: EnabledControlParameterSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> EnabledControlParameterSummaries:
         if item is None:
             continue
         out.append(
-            capo_controltower.types.enabled_control_parameter_summary.deserialize_json(
+            capo_controltower.types.enabled_control_parameter_summary._deserialize_json(
                 item
             )
         )

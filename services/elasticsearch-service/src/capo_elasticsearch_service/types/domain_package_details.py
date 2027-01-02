@@ -51,7 +51,7 @@ class DomainPackageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainPackageDetails:
+def _deserialize_json(data: dict) -> DomainPackageDetails:
     out: DomainPackageDetails = {}  # type: ignore[typeddict-item]
     if data.get("PackageID") is not None:
         out["package_id"] = data["PackageID"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DomainPackageDetails:
         import capo_elasticsearch_service.types.package_type
 
         out["package_type"] = (
-            capo_elasticsearch_service.types.package_type.deserialize_json(
+            capo_elasticsearch_service.types.package_type._deserialize_json(
                 data["PackageType"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DomainPackageDetails:
         import capo_elasticsearch_service.types.last_updated
 
         out["last_updated"] = (
-            capo_elasticsearch_service.types.last_updated.deserialize_json(
+            capo_elasticsearch_service.types.last_updated._deserialize_json(
                 data["LastUpdated"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> DomainPackageDetails:
         import capo_elasticsearch_service.types.domain_package_status
 
         out["domain_package_status"] = (
-            capo_elasticsearch_service.types.domain_package_status.deserialize_json(
+            capo_elasticsearch_service.types.domain_package_status._deserialize_json(
                 data["DomainPackageStatus"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> DomainPackageDetails:
         import capo_elasticsearch_service.types.error_details
 
         out["error_details"] = (
-            capo_elasticsearch_service.types.error_details.deserialize_json(
+            capo_elasticsearch_service.types.error_details._deserialize_json(
                 data["ErrorDetails"]
             )
         )

@@ -126,7 +126,7 @@ class ServiceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServicePrimaryTaskSet")
         )
         input_: capo_ecs.types.update_service_primary_task_set_request.UpdateServicePrimaryTaskSetRequest = {
@@ -220,7 +220,7 @@ class ServiceResource:
             import capo_ecs.types.create_express_gateway_service_request
 
             return (
-                capo_ecs.types.create_express_gateway_service_request.redact_sensitive(
+                capo_ecs.types.create_express_gateway_service_request._redact_sensitive(
                     input_
                 )
             )
@@ -230,13 +230,11 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.create_express_gateway_service_response
 
-            return (
-                capo_ecs.types.create_express_gateway_service_response.redact_sensitive(
-                    output
-                )
+            return capo_ecs.types.create_express_gateway_service_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateExpressGatewayService",
@@ -422,7 +420,7 @@ class ServiceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateService")
         )
         input_: capo_ecs.types.create_service_request.CreateServiceRequest = {
@@ -535,13 +533,11 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.delete_express_gateway_service_response
 
-            return (
-                capo_ecs.types.delete_express_gateway_service_response.redact_sensitive(
-                    output
-                )
+            return capo_ecs.types.delete_express_gateway_service_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteExpressGatewayService", redact_output=_redact_output
@@ -604,7 +600,7 @@ class ServiceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteService")
         )
         input_: capo_ecs.types.delete_service_request.DeleteServiceRequest = {
@@ -668,11 +664,11 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.describe_express_gateway_service_response
 
-            return capo_ecs.types.describe_express_gateway_service_response.redact_sensitive(
+            return capo_ecs.types.describe_express_gateway_service_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeExpressGatewayService", redact_output=_redact_output
@@ -740,7 +736,7 @@ class ServiceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeServices")
         )
         input_: capo_ecs.types.describe_services_request.DescribeServicesRequest = {
@@ -813,7 +809,7 @@ class ServiceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServiceDeployments")
         )
         input_: capo_ecs.types.list_service_deployments_request.ListServiceDeploymentsRequest = {
@@ -892,7 +888,7 @@ class ServiceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_ecs.types.list_services_request.ListServicesRequest = {}
@@ -965,7 +961,7 @@ class ServiceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopServiceDeployment")
         )
         input_: capo_ecs.types.stop_service_deployment_request.StopServiceDeploymentRequest = {
@@ -1053,7 +1049,7 @@ class ServiceResource:
             import capo_ecs.types.update_express_gateway_service_request
 
             return (
-                capo_ecs.types.update_express_gateway_service_request.redact_sensitive(
+                capo_ecs.types.update_express_gateway_service_request._redact_sensitive(
                     input_
                 )
             )
@@ -1063,13 +1059,11 @@ class ServiceResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.update_express_gateway_service_response
 
-            return (
-                capo_ecs.types.update_express_gateway_service_response.redact_sensitive(
-                    output
-                )
+            return capo_ecs.types.update_express_gateway_service_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateExpressGatewayService",
@@ -1244,7 +1238,7 @@ class ServiceResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateService")
         )
         input_: capo_ecs.types.update_service_request.UpdateServiceRequest = {
@@ -1361,7 +1355,7 @@ class AsyncServiceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServicePrimaryTaskSet")
         )
         input_: capo_ecs.types.update_service_primary_task_set_request.UpdateServicePrimaryTaskSetRequest = {
@@ -1456,7 +1450,7 @@ class AsyncServiceResource:
             import capo_ecs.types.create_express_gateway_service_request
 
             return (
-                capo_ecs.types.create_express_gateway_service_request.redact_sensitive(
+                capo_ecs.types.create_express_gateway_service_request._redact_sensitive(
                     input_
                 )
             )
@@ -1466,13 +1460,11 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.create_express_gateway_service_response
 
-            return (
-                capo_ecs.types.create_express_gateway_service_response.redact_sensitive(
-                    output
-                )
+            return capo_ecs.types.create_express_gateway_service_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateExpressGatewayService",
@@ -1659,7 +1651,7 @@ class AsyncServiceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateService")
         )
         input_: capo_ecs.types.create_service_request.CreateServiceRequest = {
@@ -1773,13 +1765,11 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.delete_express_gateway_service_response
 
-            return (
-                capo_ecs.types.delete_express_gateway_service_response.redact_sensitive(
-                    output
-                )
+            return capo_ecs.types.delete_express_gateway_service_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteExpressGatewayService", redact_output=_redact_output
@@ -1843,7 +1833,7 @@ class AsyncServiceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteService")
         )
         input_: capo_ecs.types.delete_service_request.DeleteServiceRequest = {
@@ -1908,11 +1898,11 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.describe_express_gateway_service_response
 
-            return capo_ecs.types.describe_express_gateway_service_response.redact_sensitive(
+            return capo_ecs.types.describe_express_gateway_service_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeExpressGatewayService", redact_output=_redact_output
@@ -1981,7 +1971,7 @@ class AsyncServiceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeServices")
         )
         input_: capo_ecs.types.describe_services_request.DescribeServicesRequest = {
@@ -2055,7 +2045,7 @@ class AsyncServiceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServiceDeployments")
         )
         input_: capo_ecs.types.list_service_deployments_request.ListServiceDeploymentsRequest = {
@@ -2135,7 +2125,7 @@ class AsyncServiceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_ecs.types.list_services_request.ListServicesRequest = {}
@@ -2209,7 +2199,7 @@ class AsyncServiceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopServiceDeployment")
         )
         input_: capo_ecs.types.stop_service_deployment_request.StopServiceDeploymentRequest = {
@@ -2298,7 +2288,7 @@ class AsyncServiceResource:
             import capo_ecs.types.update_express_gateway_service_request
 
             return (
-                capo_ecs.types.update_express_gateway_service_request.redact_sensitive(
+                capo_ecs.types.update_express_gateway_service_request._redact_sensitive(
                     input_
                 )
             )
@@ -2308,13 +2298,11 @@ class AsyncServiceResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.update_express_gateway_service_response
 
-            return (
-                capo_ecs.types.update_express_gateway_service_response.redact_sensitive(
-                    output
-                )
+            return capo_ecs.types.update_express_gateway_service_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateExpressGatewayService",
@@ -2490,7 +2478,7 @@ class AsyncServiceResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateService")
         )
         input_: capo_ecs.types.update_service_request.UpdateServiceRequest = {

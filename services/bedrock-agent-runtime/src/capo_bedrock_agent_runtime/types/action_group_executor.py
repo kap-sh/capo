@@ -34,7 +34,7 @@ ActionGroupExecutor: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionGroupExecutor) -> dict:
+def _serialize_json(value: ActionGroupExecutor) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ActionGroupExecutor: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: ActionGroupExecutor) -> dict:
         import capo_bedrock_agent_runtime.types.custom_control_method
 
         return {
-            "customControl": capo_bedrock_agent_runtime.types.custom_control_method.serialize_json(
+            "customControl": capo_bedrock_agent_runtime.types.custom_control_method._serialize_json(
                 value["customControl"]
             )
         }

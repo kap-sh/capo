@@ -10,9 +10,9 @@ GifFramerateControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GifFramerateControl) -> str:
+def _serialize_json(value: GifFramerateControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GifFramerateControl:
+def _deserialize_json(data: str) -> GifFramerateControl:
     return cast(GifFramerateControl, data)

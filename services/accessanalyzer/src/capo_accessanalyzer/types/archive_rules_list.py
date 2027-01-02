@@ -11,7 +11,7 @@ ArchiveRulesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ArchiveRulesList:
+def _deserialize_json(data: list) -> ArchiveRulesList:
     import capo_accessanalyzer.types.archive_rule_summary
 
     out: ArchiveRulesList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ArchiveRulesList:
         if item is None:
             continue
         out.append(
-            capo_accessanalyzer.types.archive_rule_summary.deserialize_json(item)
+            capo_accessanalyzer.types.archive_rule_summary._deserialize_json(item)
         )
     return out

@@ -20,7 +20,7 @@ class JobEventDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobEventDetails:
+def _deserialize_json(data: dict) -> JobEventDetails:
     out: JobEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("eventType") is not None:
         out["event_type"] = data["eventType"]

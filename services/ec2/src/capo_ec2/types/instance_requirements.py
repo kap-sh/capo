@@ -126,38 +126,38 @@ class InstanceRequirements(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: InstanceRequirements, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "v_cpu_count" in value:
         import capo_ec2.types.v_cpu_count_range
 
-        capo_ec2.types.v_cpu_count_range.serialize_ec2_query(
+        capo_ec2.types.v_cpu_count_range._serialize_ec2_query(
             value["v_cpu_count"], pairs, f"{key_prefix}VCpuCount"
         )
     if "memory_mi_b" in value:
         import capo_ec2.types.memory_mi_b
 
-        capo_ec2.types.memory_mi_b.serialize_ec2_query(
+        capo_ec2.types.memory_mi_b._serialize_ec2_query(
             value["memory_mi_b"], pairs, f"{key_prefix}MemoryMiB"
         )
     if "cpu_manufacturers" in value:
         import capo_ec2.types.cpu_manufacturer_set
 
-        capo_ec2.types.cpu_manufacturer_set.serialize_ec2_query(
+        capo_ec2.types.cpu_manufacturer_set._serialize_ec2_query(
             value["cpu_manufacturers"], pairs, f"{key_prefix}CpuManufacturerSet"
         )
     if "memory_gi_b_per_v_cpu" in value:
         import capo_ec2.types.memory_gi_b_per_v_cpu
 
-        capo_ec2.types.memory_gi_b_per_v_cpu.serialize_ec2_query(
+        capo_ec2.types.memory_gi_b_per_v_cpu._serialize_ec2_query(
             value["memory_gi_b_per_v_cpu"], pairs, f"{key_prefix}MemoryGiBPerVCpu"
         )
     if "excluded_instance_types" in value:
         import capo_ec2.types.excluded_instance_type_set
 
-        capo_ec2.types.excluded_instance_type_set.serialize_ec2_query(
+        capo_ec2.types.excluded_instance_type_set._serialize_ec2_query(
             value["excluded_instance_types"],
             pairs,
             f"{key_prefix}ExcludedInstanceTypeSet",
@@ -165,7 +165,7 @@ def serialize_ec2_query(
     if "instance_generations" in value:
         import capo_ec2.types.instance_generation_set
 
-        capo_ec2.types.instance_generation_set.serialize_ec2_query(
+        capo_ec2.types.instance_generation_set._serialize_ec2_query(
             value["instance_generations"], pairs, f"{key_prefix}InstanceGenerationSet"
         )
     if "spot_max_price_percentage_over_lowest_price" in value:
@@ -185,13 +185,13 @@ def serialize_ec2_query(
     if "bare_metal" in value:
         import capo_ec2.types.bare_metal
 
-        capo_ec2.types.bare_metal.serialize_ec2_query(
+        capo_ec2.types.bare_metal._serialize_ec2_query(
             value["bare_metal"], pairs, f"{key_prefix}BareMetal"
         )
     if "burstable_performance" in value:
         import capo_ec2.types.burstable_performance
 
-        capo_ec2.types.burstable_performance.serialize_ec2_query(
+        capo_ec2.types.burstable_performance._serialize_ec2_query(
             value["burstable_performance"], pairs, f"{key_prefix}BurstablePerformance"
         )
     if "require_hibernate_support" in value:
@@ -204,7 +204,7 @@ def serialize_ec2_query(
     if "network_interface_count" in value:
         import capo_ec2.types.network_interface_count
 
-        capo_ec2.types.network_interface_count.serialize_ec2_query(
+        capo_ec2.types.network_interface_count._serialize_ec2_query(
             value["network_interface_count"],
             pairs,
             f"{key_prefix}NetworkInterfaceCount",
@@ -212,25 +212,25 @@ def serialize_ec2_query(
     if "local_storage" in value:
         import capo_ec2.types.local_storage
 
-        capo_ec2.types.local_storage.serialize_ec2_query(
+        capo_ec2.types.local_storage._serialize_ec2_query(
             value["local_storage"], pairs, f"{key_prefix}LocalStorage"
         )
     if "local_storage_types" in value:
         import capo_ec2.types.local_storage_type_set
 
-        capo_ec2.types.local_storage_type_set.serialize_ec2_query(
+        capo_ec2.types.local_storage_type_set._serialize_ec2_query(
             value["local_storage_types"], pairs, f"{key_prefix}LocalStorageTypeSet"
         )
     if "total_local_storage_gb" in value:
         import capo_ec2.types.total_local_storage_gb
 
-        capo_ec2.types.total_local_storage_gb.serialize_ec2_query(
+        capo_ec2.types.total_local_storage_gb._serialize_ec2_query(
             value["total_local_storage_gb"], pairs, f"{key_prefix}TotalLocalStorageGB"
         )
     if "baseline_ebs_bandwidth_mbps" in value:
         import capo_ec2.types.baseline_ebs_bandwidth_mbps
 
-        capo_ec2.types.baseline_ebs_bandwidth_mbps.serialize_ec2_query(
+        capo_ec2.types.baseline_ebs_bandwidth_mbps._serialize_ec2_query(
             value["baseline_ebs_bandwidth_mbps"],
             pairs,
             f"{key_prefix}BaselineEbsBandwidthMbps",
@@ -238,19 +238,19 @@ def serialize_ec2_query(
     if "accelerator_types" in value:
         import capo_ec2.types.accelerator_type_set
 
-        capo_ec2.types.accelerator_type_set.serialize_ec2_query(
+        capo_ec2.types.accelerator_type_set._serialize_ec2_query(
             value["accelerator_types"], pairs, f"{key_prefix}AcceleratorTypeSet"
         )
     if "accelerator_count" in value:
         import capo_ec2.types.accelerator_count
 
-        capo_ec2.types.accelerator_count.serialize_ec2_query(
+        capo_ec2.types.accelerator_count._serialize_ec2_query(
             value["accelerator_count"], pairs, f"{key_prefix}AcceleratorCount"
         )
     if "accelerator_manufacturers" in value:
         import capo_ec2.types.accelerator_manufacturer_set
 
-        capo_ec2.types.accelerator_manufacturer_set.serialize_ec2_query(
+        capo_ec2.types.accelerator_manufacturer_set._serialize_ec2_query(
             value["accelerator_manufacturers"],
             pairs,
             f"{key_prefix}AcceleratorManufacturerSet",
@@ -258,13 +258,13 @@ def serialize_ec2_query(
     if "accelerator_names" in value:
         import capo_ec2.types.accelerator_name_set
 
-        capo_ec2.types.accelerator_name_set.serialize_ec2_query(
+        capo_ec2.types.accelerator_name_set._serialize_ec2_query(
             value["accelerator_names"], pairs, f"{key_prefix}AcceleratorNameSet"
         )
     if "accelerator_total_memory_mi_b" in value:
         import capo_ec2.types.accelerator_total_memory_mi_b
 
-        capo_ec2.types.accelerator_total_memory_mi_b.serialize_ec2_query(
+        capo_ec2.types.accelerator_total_memory_mi_b._serialize_ec2_query(
             value["accelerator_total_memory_mi_b"],
             pairs,
             f"{key_prefix}AcceleratorTotalMemoryMiB",
@@ -272,13 +272,13 @@ def serialize_ec2_query(
     if "network_bandwidth_gbps" in value:
         import capo_ec2.types.network_bandwidth_gbps
 
-        capo_ec2.types.network_bandwidth_gbps.serialize_ec2_query(
+        capo_ec2.types.network_bandwidth_gbps._serialize_ec2_query(
             value["network_bandwidth_gbps"], pairs, f"{key_prefix}NetworkBandwidthGbps"
         )
     if "allowed_instance_types" in value:
         import capo_ec2.types.allowed_instance_type_set
 
-        capo_ec2.types.allowed_instance_type_set.serialize_ec2_query(
+        capo_ec2.types.allowed_instance_type_set._serialize_ec2_query(
             value["allowed_instance_types"],
             pairs,
             f"{key_prefix}AllowedInstanceTypeSet",
@@ -293,7 +293,7 @@ def serialize_ec2_query(
     if "baseline_performance_factors" in value:
         import capo_ec2.types.baseline_performance_factors
 
-        capo_ec2.types.baseline_performance_factors.serialize_ec2_query(
+        capo_ec2.types.baseline_performance_factors._serialize_ec2_query(
             value["baseline_performance_factors"],
             pairs,
             f"{key_prefix}BaselinePerformanceFactors",
@@ -307,20 +307,20 @@ def serialize_ec2_query(
         )
 
 
-def deserialize_ec2_query(el: Element) -> InstanceRequirements:
+def _deserialize_ec2_query(el: Element) -> InstanceRequirements:
     out: InstanceRequirements = {}  # type: ignore[typeddict-item]
     child_v_cpu_count = el.find("vCpuCount")
     if child_v_cpu_count is not None:
         import capo_ec2.types.v_cpu_count_range
 
-        out["v_cpu_count"] = capo_ec2.types.v_cpu_count_range.deserialize_ec2_query(
+        out["v_cpu_count"] = capo_ec2.types.v_cpu_count_range._deserialize_ec2_query(
             child_v_cpu_count
         )
     child_memory_mi_b = el.find("memoryMiB")
     if child_memory_mi_b is not None:
         import capo_ec2.types.memory_mi_b
 
-        out["memory_mi_b"] = capo_ec2.types.memory_mi_b.deserialize_ec2_query(
+        out["memory_mi_b"] = capo_ec2.types.memory_mi_b._deserialize_ec2_query(
             child_memory_mi_b
         )
     child_cpu_manufacturers = el.find("cpuManufacturerSet")
@@ -328,7 +328,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.cpu_manufacturer_set
 
         out["cpu_manufacturers"] = (
-            capo_ec2.types.cpu_manufacturer_set.deserialize_ec2_query(
+            capo_ec2.types.cpu_manufacturer_set._deserialize_ec2_query(
                 child_cpu_manufacturers
             )
         )
@@ -337,7 +337,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.memory_gi_b_per_v_cpu
 
         out["memory_gi_b_per_v_cpu"] = (
-            capo_ec2.types.memory_gi_b_per_v_cpu.deserialize_ec2_query(
+            capo_ec2.types.memory_gi_b_per_v_cpu._deserialize_ec2_query(
                 child_memory_gi_b_per_v_cpu
             )
         )
@@ -346,7 +346,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.excluded_instance_type_set
 
         out["excluded_instance_types"] = (
-            capo_ec2.types.excluded_instance_type_set.deserialize_ec2_query(
+            capo_ec2.types.excluded_instance_type_set._deserialize_ec2_query(
                 child_excluded_instance_types
             )
         )
@@ -355,7 +355,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.instance_generation_set
 
         out["instance_generations"] = (
-            capo_ec2.types.instance_generation_set.deserialize_ec2_query(
+            capo_ec2.types.instance_generation_set._deserialize_ec2_query(
                 child_instance_generations
             )
         )
@@ -377,7 +377,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
     if child_bare_metal is not None:
         import capo_ec2.types.bare_metal
 
-        out["bare_metal"] = capo_ec2.types.bare_metal.deserialize_ec2_query(
+        out["bare_metal"] = capo_ec2.types.bare_metal._deserialize_ec2_query(
             child_bare_metal
         )
     child_burstable_performance = el.find("burstablePerformance")
@@ -385,7 +385,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.burstable_performance
 
         out["burstable_performance"] = (
-            capo_ec2.types.burstable_performance.deserialize_ec2_query(
+            capo_ec2.types.burstable_performance._deserialize_ec2_query(
                 child_burstable_performance
             )
         )
@@ -399,7 +399,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.network_interface_count
 
         out["network_interface_count"] = (
-            capo_ec2.types.network_interface_count.deserialize_ec2_query(
+            capo_ec2.types.network_interface_count._deserialize_ec2_query(
                 child_network_interface_count
             )
         )
@@ -407,7 +407,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
     if child_local_storage is not None:
         import capo_ec2.types.local_storage
 
-        out["local_storage"] = capo_ec2.types.local_storage.deserialize_ec2_query(
+        out["local_storage"] = capo_ec2.types.local_storage._deserialize_ec2_query(
             child_local_storage
         )
     child_local_storage_types = el.find("localStorageTypeSet")
@@ -415,7 +415,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.local_storage_type_set
 
         out["local_storage_types"] = (
-            capo_ec2.types.local_storage_type_set.deserialize_ec2_query(
+            capo_ec2.types.local_storage_type_set._deserialize_ec2_query(
                 child_local_storage_types
             )
         )
@@ -424,7 +424,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.total_local_storage_gb
 
         out["total_local_storage_gb"] = (
-            capo_ec2.types.total_local_storage_gb.deserialize_ec2_query(
+            capo_ec2.types.total_local_storage_gb._deserialize_ec2_query(
                 child_total_local_storage_gb
             )
         )
@@ -433,7 +433,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.baseline_ebs_bandwidth_mbps
 
         out["baseline_ebs_bandwidth_mbps"] = (
-            capo_ec2.types.baseline_ebs_bandwidth_mbps.deserialize_ec2_query(
+            capo_ec2.types.baseline_ebs_bandwidth_mbps._deserialize_ec2_query(
                 child_baseline_ebs_bandwidth_mbps
             )
         )
@@ -442,7 +442,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.accelerator_type_set
 
         out["accelerator_types"] = (
-            capo_ec2.types.accelerator_type_set.deserialize_ec2_query(
+            capo_ec2.types.accelerator_type_set._deserialize_ec2_query(
                 child_accelerator_types
             )
         )
@@ -451,7 +451,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.accelerator_count
 
         out["accelerator_count"] = (
-            capo_ec2.types.accelerator_count.deserialize_ec2_query(
+            capo_ec2.types.accelerator_count._deserialize_ec2_query(
                 child_accelerator_count
             )
         )
@@ -460,7 +460,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.accelerator_manufacturer_set
 
         out["accelerator_manufacturers"] = (
-            capo_ec2.types.accelerator_manufacturer_set.deserialize_ec2_query(
+            capo_ec2.types.accelerator_manufacturer_set._deserialize_ec2_query(
                 child_accelerator_manufacturers
             )
         )
@@ -469,7 +469,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.accelerator_name_set
 
         out["accelerator_names"] = (
-            capo_ec2.types.accelerator_name_set.deserialize_ec2_query(
+            capo_ec2.types.accelerator_name_set._deserialize_ec2_query(
                 child_accelerator_names
             )
         )
@@ -478,7 +478,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.accelerator_total_memory_mi_b
 
         out["accelerator_total_memory_mi_b"] = (
-            capo_ec2.types.accelerator_total_memory_mi_b.deserialize_ec2_query(
+            capo_ec2.types.accelerator_total_memory_mi_b._deserialize_ec2_query(
                 child_accelerator_total_memory_mi_b
             )
         )
@@ -487,7 +487,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.network_bandwidth_gbps
 
         out["network_bandwidth_gbps"] = (
-            capo_ec2.types.network_bandwidth_gbps.deserialize_ec2_query(
+            capo_ec2.types.network_bandwidth_gbps._deserialize_ec2_query(
                 child_network_bandwidth_gbps
             )
         )
@@ -496,7 +496,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.allowed_instance_type_set
 
         out["allowed_instance_types"] = (
-            capo_ec2.types.allowed_instance_type_set.deserialize_ec2_query(
+            capo_ec2.types.allowed_instance_type_set._deserialize_ec2_query(
                 child_allowed_instance_types
             )
         )
@@ -512,7 +512,7 @@ def deserialize_ec2_query(el: Element) -> InstanceRequirements:
         import capo_ec2.types.baseline_performance_factors
 
         out["baseline_performance_factors"] = (
-            capo_ec2.types.baseline_performance_factors.deserialize_ec2_query(
+            capo_ec2.types.baseline_performance_factors._deserialize_ec2_query(
                 child_baseline_performance_factors
             )
         )

@@ -37,7 +37,7 @@ class DeletePullThroughCacheRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeletePullThroughCacheRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeletePullThroughCacheRuleResponse:
     out: DeletePullThroughCacheRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ecrRepositoryPrefix") is not None:
         out["ecr_repository_prefix"] = data["ecrRepositoryPrefix"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeletePullThroughCacheRuleResponse:
     if data.get("createdAt") is not None:
         import capo_ecr.types.creation_timestamp
 
-        out["created_at"] = capo_ecr.types.creation_timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecr.types.creation_timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("registryId") is not None:

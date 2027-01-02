@@ -19,7 +19,7 @@ class ListConnectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConnectorsResponse:
+def _deserialize_json(data: dict) -> ListConnectorsResponse:
     out: ListConnectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListConnectorsResponse:
         import capo_securityhub.types.cspm_connector_summary_list
 
         out["connectors"] = (
-            capo_securityhub.types.cspm_connector_summary_list.deserialize_json(
+            capo_securityhub.types.cspm_connector_summary_list._deserialize_json(
                 data["Connectors"]
             )
         )

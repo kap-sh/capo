@@ -10,9 +10,9 @@ DbStorageType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DbStorageType) -> str:
+def _serialize_aws_json_1_0(value: DbStorageType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> DbStorageType:
+def _deserialize_aws_json_1_0(data: str) -> DbStorageType:
     return cast(DbStorageType, data)

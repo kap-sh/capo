@@ -23,17 +23,17 @@ class RuleTypeId(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleTypeId) -> dict:
+def _serialize_aws_json_1_1(value: RuleTypeId) -> dict:
     out: dict = {}
     import capo_codepipeline.types.rule_category
 
-    out["category"] = capo_codepipeline.types.rule_category.serialize_aws_json_1_1(
+    out["category"] = capo_codepipeline.types.rule_category._serialize_aws_json_1_1(
         value["category"]
     )
     if "owner" in value:
         import capo_codepipeline.types.rule_owner
 
-        out["owner"] = capo_codepipeline.types.rule_owner.serialize_aws_json_1_1(
+        out["owner"] = capo_codepipeline.types.rule_owner._serialize_aws_json_1_1(
             value["owner"]
         )
     out["provider"] = value["provider"]
@@ -42,13 +42,13 @@ def serialize_aws_json_1_1(value: RuleTypeId) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RuleTypeId:
+def _deserialize_aws_json_1_1(data: dict) -> RuleTypeId:
     out: RuleTypeId = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_codepipeline.types.rule_category
 
         out["category"] = (
-            capo_codepipeline.types.rule_category.deserialize_aws_json_1_1(
+            capo_codepipeline.types.rule_category._deserialize_aws_json_1_1(
                 data["category"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleTypeId:
     if data.get("owner") is not None:
         import capo_codepipeline.types.rule_owner
 
-        out["owner"] = capo_codepipeline.types.rule_owner.deserialize_aws_json_1_1(
+        out["owner"] = capo_codepipeline.types.rule_owner._deserialize_aws_json_1_1(
             data["owner"]
         )
     if data.get("provider") is not None:
@@ -74,29 +74,31 @@ def deserialize_aws_json_1_1(data: dict) -> RuleTypeId:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleTypeId) -> dict:
+def _serialize_cbor(value: RuleTypeId) -> dict:
     out: dict = {}
     import capo_codepipeline.types.rule_category
 
-    out["category"] = capo_codepipeline.types.rule_category.serialize_cbor(
+    out["category"] = capo_codepipeline.types.rule_category._serialize_cbor(
         value["category"]
     )
     if "owner" in value:
         import capo_codepipeline.types.rule_owner
 
-        out["owner"] = capo_codepipeline.types.rule_owner.serialize_cbor(value["owner"])
+        out["owner"] = capo_codepipeline.types.rule_owner._serialize_cbor(
+            value["owner"]
+        )
     out["provider"] = value["provider"]
     if "version" in value:
         out["version"] = value["version"]
     return out
 
 
-def deserialize_cbor(data: dict) -> RuleTypeId:
+def _deserialize_cbor(data: dict) -> RuleTypeId:
     out: RuleTypeId = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_codepipeline.types.rule_category
 
-        out["category"] = capo_codepipeline.types.rule_category.deserialize_cbor(
+        out["category"] = capo_codepipeline.types.rule_category._deserialize_cbor(
             data["category"]
         )
     else:
@@ -108,7 +110,7 @@ def deserialize_cbor(data: dict) -> RuleTypeId:
     if data.get("owner") is not None:
         import capo_codepipeline.types.rule_owner
 
-        out["owner"] = capo_codepipeline.types.rule_owner.deserialize_cbor(
+        out["owner"] = capo_codepipeline.types.rule_owner._deserialize_cbor(
             data["owner"]
         )
     if data.get("provider") is not None:

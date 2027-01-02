@@ -13,26 +13,28 @@ MultiRegionAccessPointReportList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> MultiRegionAccessPointReportList:
+def _deserialize_xml(el: Element) -> MultiRegionAccessPointReportList:
     import capo_s3_control.types.multi_region_access_point_report
 
     out: MultiRegionAccessPointReportList = []
     for child in el.findall("AccessPoint"):
         out.append(
-            capo_s3_control.types.multi_region_access_point_report.deserialize_xml(
+            capo_s3_control.types.multi_region_access_point_report._deserialize_xml(
                 child
             )
         )
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> MultiRegionAccessPointReportList:
+def _deserialize_xml_flat(
+    parent: Element, tag: str
+) -> MultiRegionAccessPointReportList:
     import capo_s3_control.types.multi_region_access_point_report
 
     out: MultiRegionAccessPointReportList = []
     for child in parent.findall(tag):
         out.append(
-            capo_s3_control.types.multi_region_access_point_report.deserialize_xml(
+            capo_s3_control.types.multi_region_access_point_report._deserialize_xml(
                 child
             )
         )

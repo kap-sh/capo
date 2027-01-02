@@ -22,7 +22,7 @@ class EnableSsoRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnableSsoRequest) -> dict:
+def _serialize_aws_json_1_1(value: EnableSsoRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "user_name" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: EnableSsoRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnableSsoRequest) -> dict:
+def _serialize_cbor(value: EnableSsoRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "user_name" in value:
@@ -43,7 +43,7 @@ def serialize_cbor(value: EnableSsoRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: EnableSsoRequest) -> dict[str, Any]:
+def _redact_sensitive(value: EnableSsoRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

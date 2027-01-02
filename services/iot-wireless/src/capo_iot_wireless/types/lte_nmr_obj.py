@@ -26,7 +26,7 @@ class LteNmrObj(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LteNmrObj) -> dict:
+def _serialize_json(value: LteNmrObj) -> dict:
     out: dict = {}
     out["Pci"] = value["pci"]
     out["Earfcn"] = value["earfcn"]

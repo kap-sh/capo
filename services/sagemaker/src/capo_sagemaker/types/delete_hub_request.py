@@ -14,7 +14,7 @@ class DeleteHubRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteHubRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteHubRequest) -> dict:
     out: dict = {}
     if "hub_name" in value:
         out["HubName"] = value["hub_name"]

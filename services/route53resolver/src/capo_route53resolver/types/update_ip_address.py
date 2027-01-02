@@ -17,7 +17,7 @@ class UpdateIpAddress(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateIpAddress) -> dict:
+def _serialize_aws_json_1_1(value: UpdateIpAddress) -> dict:
     out: dict = {}
     out["IpId"] = value["ip_id"]
     out["Ipv6"] = value["ipv6"]

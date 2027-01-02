@@ -22,14 +22,14 @@ class UpdateCognitoUserPoolConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateCognitoUserPoolConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: UpdateCognitoUserPoolConfiguration) -> dict:
     out: dict = {}
     out["userPoolArn"] = value["user_pool_arn"]
     if "client_ids" in value:
         import capo_verifiedpermissions.types.client_ids
 
         out["clientIds"] = (
-            capo_verifiedpermissions.types.client_ids.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.client_ids._serialize_aws_json_1_0(
                 value["client_ids"]
             )
         )
@@ -37,26 +37,26 @@ def serialize_aws_json_1_0(value: UpdateCognitoUserPoolConfiguration) -> dict:
         import capo_verifiedpermissions.types.update_cognito_group_configuration
 
         out["groupConfiguration"] = (
-            capo_verifiedpermissions.types.update_cognito_group_configuration.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.update_cognito_group_configuration._serialize_aws_json_1_0(
                 value["group_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateCognitoUserPoolConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCognitoUserPoolConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_ids" in value:
         import capo_verifiedpermissions.types.client_ids
 
-        out["client_ids"] = capo_verifiedpermissions.types.client_ids.redact_sensitive(
+        out["client_ids"] = capo_verifiedpermissions.types.client_ids._redact_sensitive(
             value["client_ids"]
         )
     if "group_configuration" in value:
         import capo_verifiedpermissions.types.update_cognito_group_configuration
 
         out["group_configuration"] = (
-            capo_verifiedpermissions.types.update_cognito_group_configuration.redact_sensitive(
+            capo_verifiedpermissions.types.update_cognito_group_configuration._redact_sensitive(
                 value["group_configuration"]
             )
         )

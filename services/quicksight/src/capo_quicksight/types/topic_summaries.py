@@ -9,12 +9,12 @@ TopicSummaries: TypeAlias = list["capo_quicksight.types.topic_summary.TopicSumma
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TopicSummaries:
+def _deserialize_json(data: list) -> TopicSummaries:
     import capo_quicksight.types.topic_summary
 
     out: TopicSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.topic_summary.deserialize_json(item))
+        out.append(capo_quicksight.types.topic_summary._deserialize_json(item))
     return out

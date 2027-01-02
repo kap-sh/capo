@@ -17,7 +17,7 @@ class KeyStoreAccessOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyStoreAccessOption) -> dict:
+def _serialize_json(value: KeyStoreAccessOption) -> dict:
     out: dict = {}
     if "key_access_role_arn" in value:
         out["KeyAccessRoleArn"] = value["key_access_role_arn"]
@@ -25,7 +25,7 @@ def serialize_json(value: KeyStoreAccessOption) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KeyStoreAccessOption:
+def _deserialize_json(data: dict) -> KeyStoreAccessOption:
     out: KeyStoreAccessOption = {}  # type: ignore[typeddict-item]
     if data.get("KeyAccessRoleArn") is not None:
         out["key_access_role_arn"] = data["KeyAccessRoleArn"]

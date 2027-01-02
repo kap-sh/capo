@@ -27,29 +27,29 @@ class OriginAccessControlConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: OriginAccessControlConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: OriginAccessControlConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     if "description" in value:
         SubElement(el, "Description").text = str(value["description"])
     import capo_cloudfront.types.origin_access_control_signing_protocols
 
-    capo_cloudfront.types.origin_access_control_signing_protocols.serialize_xml(
+    capo_cloudfront.types.origin_access_control_signing_protocols._serialize_xml(
         value["signing_protocol"], el, "SigningProtocol"
     )
     import capo_cloudfront.types.origin_access_control_signing_behaviors
 
-    capo_cloudfront.types.origin_access_control_signing_behaviors.serialize_xml(
+    capo_cloudfront.types.origin_access_control_signing_behaviors._serialize_xml(
         value["signing_behavior"], el, "SigningBehavior"
     )
     import capo_cloudfront.types.origin_access_control_origin_types
 
-    capo_cloudfront.types.origin_access_control_origin_types.serialize_xml(
+    capo_cloudfront.types.origin_access_control_origin_types._serialize_xml(
         value["origin_access_control_origin_type"], el, "OriginAccessControlOriginType"
     )
 
 
-def deserialize_xml(el: Element) -> OriginAccessControlConfig:
+def _deserialize_xml(el: Element) -> OriginAccessControlConfig:
     out: OriginAccessControlConfig = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -64,7 +64,7 @@ def deserialize_xml(el: Element) -> OriginAccessControlConfig:
         import capo_cloudfront.types.origin_access_control_signing_protocols
 
         out["signing_protocol"] = (
-            capo_cloudfront.types.origin_access_control_signing_protocols.deserialize_xml(
+            capo_cloudfront.types.origin_access_control_signing_protocols._deserialize_xml(
                 child_signing_protocol
             )
         )
@@ -80,7 +80,7 @@ def deserialize_xml(el: Element) -> OriginAccessControlConfig:
         import capo_cloudfront.types.origin_access_control_signing_behaviors
 
         out["signing_behavior"] = (
-            capo_cloudfront.types.origin_access_control_signing_behaviors.deserialize_xml(
+            capo_cloudfront.types.origin_access_control_signing_behaviors._deserialize_xml(
                 child_signing_behavior
             )
         )
@@ -96,7 +96,7 @@ def deserialize_xml(el: Element) -> OriginAccessControlConfig:
         import capo_cloudfront.types.origin_access_control_origin_types
 
         out["origin_access_control_origin_type"] = (
-            capo_cloudfront.types.origin_access_control_origin_types.deserialize_xml(
+            capo_cloudfront.types.origin_access_control_origin_types._deserialize_xml(
                 child_origin_access_control_origin_type
             )
         )

@@ -10,9 +10,9 @@ TestTemplateEvaluationCriteria: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestTemplateEvaluationCriteria) -> str:
+def _serialize_json(value: TestTemplateEvaluationCriteria) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TestTemplateEvaluationCriteria:
+def _deserialize_json(data: str) -> TestTemplateEvaluationCriteria:
     return cast(TestTemplateEvaluationCriteria, data)

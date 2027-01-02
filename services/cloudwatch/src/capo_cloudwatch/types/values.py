@@ -9,7 +9,7 @@ Values: TypeAlias = list["capo_cloudwatch.types.datapoint_value.DatapointValue"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Values) -> list:
+def _serialize_aws_json_1_0(value: Values) -> list:
     return [
         (
             "NaN"
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: Values) -> list:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Values, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Values, pairs: list[tuple[str, str]], prefix: str) -> None:
     if not value:
         pairs.append((prefix, ""))
         return
@@ -46,7 +46,7 @@ def serialize_query(value: Values, pairs: list[tuple[str, str]], prefix: str) ->
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: Values, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -70,5 +70,5 @@ def serialize_query_flat(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Values) -> list:
+def _serialize_cbor(value: Values) -> list:
     return list(value)

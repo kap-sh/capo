@@ -59,7 +59,7 @@ class IncidentRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IncidentRecord:
+def _deserialize_json(data: dict) -> IncidentRecord:
     out: IncidentRecord = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> IncidentRecord:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> IncidentRecord:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["resolved_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["resolvedTime"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> IncidentRecord:
         import capo_ssm_incidents.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_ssm_incidents.types._prelude.timestamp.deserialize_json(
+            capo_ssm_incidents.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> IncidentRecord:
         import capo_ssm_incidents.types.automation_execution_set
 
         out["automation_executions"] = (
-            capo_ssm_incidents.types.automation_execution_set.deserialize_json(
+            capo_ssm_incidents.types.automation_execution_set._deserialize_json(
                 data["automationExecutions"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> IncidentRecord:
         import capo_ssm_incidents.types.incident_record_source
 
         out["incident_record_source"] = (
-            capo_ssm_incidents.types.incident_record_source.deserialize_json(
+            capo_ssm_incidents.types.incident_record_source._deserialize_json(
                 data["incidentRecordSource"]
             )
         )
@@ -144,14 +144,14 @@ def deserialize_json(data: dict) -> IncidentRecord:
     if data.get("chatChannel") is not None:
         import capo_ssm_incidents.types.chat_channel
 
-        out["chat_channel"] = capo_ssm_incidents.types.chat_channel.deserialize_json(
+        out["chat_channel"] = capo_ssm_incidents.types.chat_channel._deserialize_json(
             data["chatChannel"]
         )
     if data.get("notificationTargets") is not None:
         import capo_ssm_incidents.types.notification_target_set
 
         out["notification_targets"] = (
-            capo_ssm_incidents.types.notification_target_set.deserialize_json(
+            capo_ssm_incidents.types.notification_target_set._deserialize_json(
                 data["notificationTargets"]
             )
         )

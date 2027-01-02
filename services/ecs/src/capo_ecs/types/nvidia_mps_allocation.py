@@ -16,7 +16,7 @@ class NvidiaMpsAllocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NvidiaMpsAllocation) -> dict:
+def _serialize_aws_json_1_1(value: NvidiaMpsAllocation) -> dict:
     out: dict = {}
     out["memory"] = value["memory"]
     if "max_compute_percent" in value:
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: NvidiaMpsAllocation) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NvidiaMpsAllocation:
+def _deserialize_aws_json_1_1(data: dict) -> NvidiaMpsAllocation:
     out: NvidiaMpsAllocation = {}  # type: ignore[typeddict-item]
     if data.get("memory") is not None:
         out["memory"] = data["memory"]

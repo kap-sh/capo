@@ -17,6 +17,6 @@ class ListVoiceConnectorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListVoiceConnectorsRequest) -> dict:
+def _serialize_json(value: ListVoiceConnectorsRequest) -> dict:
     out: dict = {}
     return out

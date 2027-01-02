@@ -17,22 +17,22 @@ class CountTokensRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CountTokensRequest) -> dict:
+def _serialize_json(value: CountTokensRequest) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.count_tokens_input
 
-    out["input"] = capo_bedrock_runtime.types.count_tokens_input.serialize_json(
+    out["input"] = capo_bedrock_runtime.types.count_tokens_input._serialize_json(
         value["input"]
     )
     return out
 
 
-def redact_sensitive(value: CountTokensRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CountTokensRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         import capo_bedrock_runtime.types.count_tokens_input
 
-        out["input"] = capo_bedrock_runtime.types.count_tokens_input.redact_sensitive(
+        out["input"] = capo_bedrock_runtime.types.count_tokens_input._redact_sensitive(
             value["input"]
         )
     return out

@@ -20,7 +20,7 @@ class DocumentClass(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DocumentClass:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentClass:
     out: DocumentClass = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentClass:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DocumentClass:
+def _deserialize_cbor(data: dict) -> DocumentClass:
     out: DocumentClass = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

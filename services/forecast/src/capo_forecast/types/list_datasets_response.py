@@ -17,12 +17,12 @@ class ListDatasetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDatasetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDatasetsResponse:
     out: ListDatasetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Datasets") is not None:
         import capo_forecast.types.datasets
 
-        out["datasets"] = capo_forecast.types.datasets.deserialize_aws_json_1_1(
+        out["datasets"] = capo_forecast.types.datasets._deserialize_aws_json_1_1(
             data["Datasets"]
         )
     if data.get("NextToken") is not None:

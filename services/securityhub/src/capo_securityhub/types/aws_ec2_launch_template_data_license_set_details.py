@@ -16,14 +16,14 @@ class AwsEc2LaunchTemplateDataLicenseSetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataLicenseSetDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataLicenseSetDetails) -> dict:
     out: dict = {}
     if "license_configuration_arn" in value:
         out["LicenseConfigurationArn"] = value["license_configuration_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataLicenseSetDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataLicenseSetDetails:
     out: AwsEc2LaunchTemplateDataLicenseSetDetails = {}  # type: ignore[typeddict-item]
     if data.get("LicenseConfigurationArn") is not None:
         out["license_configuration_arn"] = data["LicenseConfigurationArn"]

@@ -9,9 +9,9 @@ LicenseAssetRulesetArnList: TypeAlias = list["capo_license_manager.types.arn.Arn
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseAssetRulesetArnList) -> list:
+def _serialize_aws_json_1_1(value: LicenseAssetRulesetArnList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> LicenseAssetRulesetArnList:
+def _deserialize_aws_json_1_1(data: list) -> LicenseAssetRulesetArnList:
     return [item for item in data if item is not None]

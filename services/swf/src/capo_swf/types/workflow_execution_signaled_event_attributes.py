@@ -25,7 +25,7 @@ class WorkflowExecutionSignaledEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionSignaledEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionSignaledEventAttributes:
     out: WorkflowExecutionSignaledEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("signalName") is not None:
         out["signal_name"] = data["signalName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionSignaledEventAttrib
         import capo_swf.types.workflow_execution
 
         out["external_workflow_execution"] = (
-            capo_swf.types.workflow_execution.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution._deserialize_aws_json_1_0(
                 data["externalWorkflowExecution"]
             )
         )

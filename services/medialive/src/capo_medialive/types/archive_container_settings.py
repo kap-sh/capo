@@ -15,35 +15,35 @@ class ArchiveContainerSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchiveContainerSettings) -> dict:
+def _serialize_json(value: ArchiveContainerSettings) -> dict:
     out: dict = {}
     if "m2ts_settings" in value:
         import capo_medialive.types.m2ts_settings
 
-        out["m2tsSettings"] = capo_medialive.types.m2ts_settings.serialize_json(
+        out["m2tsSettings"] = capo_medialive.types.m2ts_settings._serialize_json(
             value["m2ts_settings"]
         )
     if "raw_settings" in value:
         import capo_medialive.types.raw_settings
 
-        out["rawSettings"] = capo_medialive.types.raw_settings.serialize_json(
+        out["rawSettings"] = capo_medialive.types.raw_settings._serialize_json(
             value["raw_settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ArchiveContainerSettings:
+def _deserialize_json(data: dict) -> ArchiveContainerSettings:
     out: ArchiveContainerSettings = {}  # type: ignore[typeddict-item]
     if data.get("m2tsSettings") is not None:
         import capo_medialive.types.m2ts_settings
 
-        out["m2ts_settings"] = capo_medialive.types.m2ts_settings.deserialize_json(
+        out["m2ts_settings"] = capo_medialive.types.m2ts_settings._deserialize_json(
             data["m2tsSettings"]
         )
     if data.get("rawSettings") is not None:
         import capo_medialive.types.raw_settings
 
-        out["raw_settings"] = capo_medialive.types.raw_settings.deserialize_json(
+        out["raw_settings"] = capo_medialive.types.raw_settings._deserialize_json(
             data["rawSettings"]
         )
     return out

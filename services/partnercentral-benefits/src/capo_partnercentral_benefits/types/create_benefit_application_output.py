@@ -20,7 +20,7 @@ class CreateBenefitApplicationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateBenefitApplicationOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateBenefitApplicationOutput:
     out: CreateBenefitApplicationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

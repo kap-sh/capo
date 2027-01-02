@@ -16,7 +16,7 @@ class LambdaEvaluatorConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaEvaluatorConfig) -> dict:
+def _serialize_json(value: LambdaEvaluatorConfig) -> dict:
     out: dict = {}
     out["lambdaArn"] = value["lambda_arn"]
     if "lambda_timeout_in_seconds" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: LambdaEvaluatorConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LambdaEvaluatorConfig:
+def _deserialize_json(data: dict) -> LambdaEvaluatorConfig:
     out: LambdaEvaluatorConfig = {}  # type: ignore[typeddict-item]
     if data.get("lambdaArn") is not None:
         out["lambda_arn"] = data["lambdaArn"]

@@ -31,7 +31,7 @@ class EndpointDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EndpointDescription:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointDescription:
     out: EndpointDescription = {}  # type: ignore[typeddict-item]
     if data.get("EndpointId") is not None:
         out["endpoint_id"] = data["EndpointId"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointDescription:
         import capo_global_accelerator.types.health_state
 
         out["health_state"] = (
-            capo_global_accelerator.types.health_state.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.health_state._deserialize_aws_json_1_1(
                 data["HealthState"]
             )
         )

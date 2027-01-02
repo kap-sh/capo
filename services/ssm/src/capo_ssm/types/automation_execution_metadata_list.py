@@ -11,7 +11,7 @@ AutomationExecutionMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AutomationExecutionMetadataList:
+def _deserialize_aws_json_1_1(data: list) -> AutomationExecutionMetadataList:
     import capo_ssm.types.automation_execution_metadata
 
     out: AutomationExecutionMetadataList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AutomationExecutionMetadataList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.automation_execution_metadata.deserialize_aws_json_1_1(item)
+            capo_ssm.types.automation_execution_metadata._deserialize_aws_json_1_1(item)
         )
     return out

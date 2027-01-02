@@ -16,7 +16,7 @@ class ApacheKafkaCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApacheKafkaCluster) -> dict:
+def _serialize_json(value: ApacheKafkaCluster) -> dict:
     out: dict = {}
     if "apache_kafka_cluster_id" in value:
         out["apacheKafkaClusterId"] = value["apache_kafka_cluster_id"]
@@ -25,7 +25,7 @@ def serialize_json(value: ApacheKafkaCluster) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ApacheKafkaCluster:
+def _deserialize_json(data: dict) -> ApacheKafkaCluster:
     out: ApacheKafkaCluster = {}  # type: ignore[typeddict-item]
     if data.get("apacheKafkaClusterId") is not None:
         out["apache_kafka_cluster_id"] = data["apacheKafkaClusterId"]

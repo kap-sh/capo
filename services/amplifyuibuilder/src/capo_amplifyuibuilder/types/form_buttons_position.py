@@ -10,9 +10,9 @@ FormButtonsPosition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormButtonsPosition) -> str:
+def _serialize_json(value: FormButtonsPosition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FormButtonsPosition:
+def _deserialize_json(data: str) -> FormButtonsPosition:
     return cast(FormButtonsPosition, data)

@@ -19,7 +19,7 @@ class Service(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Service:
+def _deserialize_aws_json_1_1(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("ServiceCode") is not None:
         out["service_code"] = data["ServiceCode"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> Service:
         import capo_pricing.types.attribute_name_list
 
         out["attribute_names"] = (
-            capo_pricing.types.attribute_name_list.deserialize_aws_json_1_1(
+            capo_pricing.types.attribute_name_list._deserialize_aws_json_1_1(
                 data["AttributeNames"]
             )
         )

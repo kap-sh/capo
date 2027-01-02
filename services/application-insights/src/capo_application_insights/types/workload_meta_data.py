@@ -13,7 +13,7 @@ WorkloadMetaData: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkloadMetaData:
+def _deserialize_aws_json_1_1(data: dict) -> WorkloadMetaData:
     out: WorkloadMetaData = {}
     for key, value in data.items():
         if value is None:
@@ -23,7 +23,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkloadMetaData:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkloadMetaData:
+def _deserialize_cbor(data: dict) -> WorkloadMetaData:
     out: WorkloadMetaData = {}
     for key, value in data.items():
         if value is None:

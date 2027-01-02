@@ -24,19 +24,19 @@ class TargetTableConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetTableConfig) -> dict:
+def _serialize_aws_json_1_1(value: TargetTableConfig) -> dict:
     out: dict = {}
     if "unnest_spec" in value:
         import capo_glue.types.unnest_spec
 
-        out["UnnestSpec"] = capo_glue.types.unnest_spec.serialize_aws_json_1_1(
+        out["UnnestSpec"] = capo_glue.types.unnest_spec._serialize_aws_json_1_1(
             value["unnest_spec"]
         )
     if "partition_spec" in value:
         import capo_glue.types.integration_partition_spec_list
 
         out["PartitionSpec"] = (
-            capo_glue.types.integration_partition_spec_list.serialize_aws_json_1_1(
+            capo_glue.types.integration_partition_spec_list._serialize_aws_json_1_1(
                 value["partition_spec"]
             )
         )
@@ -47,19 +47,19 @@ def serialize_aws_json_1_1(value: TargetTableConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetTableConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TargetTableConfig:
     out: TargetTableConfig = {}  # type: ignore[typeddict-item]
     if data.get("UnnestSpec") is not None:
         import capo_glue.types.unnest_spec
 
-        out["unnest_spec"] = capo_glue.types.unnest_spec.deserialize_aws_json_1_1(
+        out["unnest_spec"] = capo_glue.types.unnest_spec._deserialize_aws_json_1_1(
             data["UnnestSpec"]
         )
     if data.get("PartitionSpec") is not None:
         import capo_glue.types.integration_partition_spec_list
 
         out["partition_spec"] = (
-            capo_glue.types.integration_partition_spec_list.deserialize_aws_json_1_1(
+            capo_glue.types.integration_partition_spec_list._deserialize_aws_json_1_1(
                 data["PartitionSpec"]
             )
         )

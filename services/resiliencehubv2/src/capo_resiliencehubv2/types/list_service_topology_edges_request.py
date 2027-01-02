@@ -17,6 +17,6 @@ class ListServiceTopologyEdgesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServiceTopologyEdgesRequest) -> dict:
+def _serialize_json(value: ListServiceTopologyEdgesRequest) -> dict:
     out: dict = {}
     return out

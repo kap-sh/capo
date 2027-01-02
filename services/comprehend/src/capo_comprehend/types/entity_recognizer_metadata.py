@@ -26,7 +26,7 @@ class EntityRecognizerMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadata:
     out: EntityRecognizerMetadata = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfTrainedDocuments") is not None:
         out["number_of_trained_documents"] = data["NumberOfTrainedDocuments"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadata:
         import capo_comprehend.types.entity_recognizer_evaluation_metrics
 
         out["evaluation_metrics"] = (
-            capo_comprehend.types.entity_recognizer_evaluation_metrics.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_evaluation_metrics._deserialize_aws_json_1_1(
                 data["EvaluationMetrics"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadata:
         import capo_comprehend.types.entity_recognizer_metadata_entity_types_list
 
         out["entity_types"] = (
-            capo_comprehend.types.entity_recognizer_metadata_entity_types_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_metadata_entity_types_list._deserialize_aws_json_1_1(
                 data["EntityTypes"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EntityRecognizerMetadata:
+def _deserialize_cbor(data: dict) -> EntityRecognizerMetadata:
     out: EntityRecognizerMetadata = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfTrainedDocuments") is not None:
         out["number_of_trained_documents"] = data["NumberOfTrainedDocuments"]
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerMetadata:
         import capo_comprehend.types.entity_recognizer_evaluation_metrics
 
         out["evaluation_metrics"] = (
-            capo_comprehend.types.entity_recognizer_evaluation_metrics.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_evaluation_metrics._deserialize_cbor(
                 data["EvaluationMetrics"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerMetadata:
         import capo_comprehend.types.entity_recognizer_metadata_entity_types_list
 
         out["entity_types"] = (
-            capo_comprehend.types.entity_recognizer_metadata_entity_types_list.deserialize_cbor(
+            capo_comprehend.types.entity_recognizer_metadata_entity_types_list._deserialize_cbor(
                 data["EntityTypes"]
             )
         )

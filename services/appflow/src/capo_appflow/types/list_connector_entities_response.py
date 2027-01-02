@@ -17,13 +17,13 @@ class ListConnectorEntitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConnectorEntitiesResponse:
+def _deserialize_json(data: dict) -> ListConnectorEntitiesResponse:
     out: ListConnectorEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorEntityMap") is not None:
         import capo_appflow.types.connector_entity_map
 
         out["connector_entity_map"] = (
-            capo_appflow.types.connector_entity_map.deserialize_json(
+            capo_appflow.types.connector_entity_map._deserialize_json(
                 data["connectorEntityMap"]
             )
         )

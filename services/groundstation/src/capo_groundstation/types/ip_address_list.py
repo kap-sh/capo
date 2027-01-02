@@ -9,5 +9,5 @@ IpAddressList: TypeAlias = list["capo_groundstation.types.ip_v4_address.IpV4Addr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IpAddressList) -> list:
+def _serialize_json(value: IpAddressList) -> list:
     return list(value)

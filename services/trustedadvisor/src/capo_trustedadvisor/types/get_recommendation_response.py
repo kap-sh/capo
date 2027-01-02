@@ -16,26 +16,26 @@ class GetRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecommendationResponse:
+def _deserialize_json(data: dict) -> GetRecommendationResponse:
     out: GetRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendation") is not None:
         import capo_trustedadvisor.types.recommendation
 
         out["recommendation"] = (
-            capo_trustedadvisor.types.recommendation.deserialize_json(
+            capo_trustedadvisor.types.recommendation._deserialize_json(
                 data["recommendation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetRecommendationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRecommendationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommendation" in value:
         import capo_trustedadvisor.types.recommendation
 
         out["recommendation"] = (
-            capo_trustedadvisor.types.recommendation.redact_sensitive(
+            capo_trustedadvisor.types.recommendation._redact_sensitive(
                 value["recommendation"]
             )
         )

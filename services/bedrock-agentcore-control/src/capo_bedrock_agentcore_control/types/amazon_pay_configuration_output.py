@@ -40,7 +40,7 @@ class AmazonPayConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AmazonPayConfigurationOutput:
+def _deserialize_json(data: dict) -> AmazonPayConfigurationOutput:
     out: AmazonPayConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("merchantId") is not None:
         out["merchant_id"] = data["merchantId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AmazonPayConfigurationOutput:
         import capo_bedrock_agentcore_control.types.secret
 
         out["authorization_token_arn"] = (
-            capo_bedrock_agentcore_control.types.secret.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret._deserialize_json(
                 data["authorizationTokenArn"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> AmazonPayConfigurationOutput:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["authorization_token_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._deserialize_json(
                 data["authorizationTokenSource"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> AmazonPayConfigurationOutput:
         import capo_bedrock_agentcore_control.types.amazon_pay_environment_type
 
         out["environment"] = (
-            capo_bedrock_agentcore_control.types.amazon_pay_environment_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.amazon_pay_environment_type._deserialize_json(
                 data["environment"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AmazonPayConfigurationOutput:
         import capo_bedrock_agentcore_control.types.amazon_pay_region_type
 
         out["amazon_pay_region"] = (
-            capo_bedrock_agentcore_control.types.amazon_pay_region_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.amazon_pay_region_type._deserialize_json(
                 data["amazonPayRegion"]
             )
         )

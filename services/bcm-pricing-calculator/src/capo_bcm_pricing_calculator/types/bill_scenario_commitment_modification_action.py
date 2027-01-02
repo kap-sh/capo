@@ -50,7 +50,7 @@ BillScenarioCommitmentModificationAction: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillScenarioCommitmentModificationAction) -> dict:
+def _serialize_aws_json_1_0(value: BillScenarioCommitmentModificationAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"BillScenarioCommitmentModificationAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: BillScenarioCommitmentModificationAction) -> d
         import capo_bcm_pricing_calculator.types.add_reserved_instance_action
 
         return {
-            "addReservedInstanceAction": capo_bcm_pricing_calculator.types.add_reserved_instance_action.serialize_aws_json_1_0(
+            "addReservedInstanceAction": capo_bcm_pricing_calculator.types.add_reserved_instance_action._serialize_aws_json_1_0(
                 value["addReservedInstanceAction"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: BillScenarioCommitmentModificationAction) -> d
         import capo_bcm_pricing_calculator.types.add_savings_plan_action
 
         return {
-            "addSavingsPlanAction": capo_bcm_pricing_calculator.types.add_savings_plan_action.serialize_aws_json_1_0(
+            "addSavingsPlanAction": capo_bcm_pricing_calculator.types.add_savings_plan_action._serialize_aws_json_1_0(
                 value["addSavingsPlanAction"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_aws_json_1_0(value: BillScenarioCommitmentModificationAction) -> d
         import capo_bcm_pricing_calculator.types.negate_reserved_instance_action
 
         return {
-            "negateReservedInstanceAction": capo_bcm_pricing_calculator.types.negate_reserved_instance_action.serialize_aws_json_1_0(
+            "negateReservedInstanceAction": capo_bcm_pricing_calculator.types.negate_reserved_instance_action._serialize_aws_json_1_0(
                 value["negateReservedInstanceAction"]
             )
         }
@@ -83,7 +83,7 @@ def serialize_aws_json_1_0(value: BillScenarioCommitmentModificationAction) -> d
         import capo_bcm_pricing_calculator.types.negate_savings_plan_action
 
         return {
-            "negateSavingsPlanAction": capo_bcm_pricing_calculator.types.negate_savings_plan_action.serialize_aws_json_1_0(
+            "negateSavingsPlanAction": capo_bcm_pricing_calculator.types.negate_savings_plan_action._serialize_aws_json_1_0(
                 value["negateSavingsPlanAction"]
             )
         }
@@ -93,12 +93,12 @@ def serialize_aws_json_1_0(value: BillScenarioCommitmentModificationAction) -> d
         )
 
 
-def deserialize_aws_json_1_0(data: dict) -> BillScenarioCommitmentModificationAction:
+def _deserialize_aws_json_1_0(data: dict) -> BillScenarioCommitmentModificationAction:
     if data.get("addReservedInstanceAction") is not None:
         import capo_bcm_pricing_calculator.types.add_reserved_instance_action
 
         return {
-            "addReservedInstanceAction": capo_bcm_pricing_calculator.types.add_reserved_instance_action.deserialize_aws_json_1_0(
+            "addReservedInstanceAction": capo_bcm_pricing_calculator.types.add_reserved_instance_action._deserialize_aws_json_1_0(
                 data["addReservedInstanceAction"]
             )
         }
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillScenarioCommitmentModificationAc
         import capo_bcm_pricing_calculator.types.add_savings_plan_action
 
         return {
-            "addSavingsPlanAction": capo_bcm_pricing_calculator.types.add_savings_plan_action.deserialize_aws_json_1_0(
+            "addSavingsPlanAction": capo_bcm_pricing_calculator.types.add_savings_plan_action._deserialize_aws_json_1_0(
                 data["addSavingsPlanAction"]
             )
         }
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillScenarioCommitmentModificationAc
         import capo_bcm_pricing_calculator.types.negate_reserved_instance_action
 
         return {
-            "negateReservedInstanceAction": capo_bcm_pricing_calculator.types.negate_reserved_instance_action.deserialize_aws_json_1_0(
+            "negateReservedInstanceAction": capo_bcm_pricing_calculator.types.negate_reserved_instance_action._deserialize_aws_json_1_0(
                 data["negateReservedInstanceAction"]
             )
         }
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillScenarioCommitmentModificationAc
         import capo_bcm_pricing_calculator.types.negate_savings_plan_action
 
         return {
-            "negateSavingsPlanAction": capo_bcm_pricing_calculator.types.negate_savings_plan_action.deserialize_aws_json_1_0(
+            "negateSavingsPlanAction": capo_bcm_pricing_calculator.types.negate_savings_plan_action._deserialize_aws_json_1_0(
                 data["negateSavingsPlanAction"]
             )
         }

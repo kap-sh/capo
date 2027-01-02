@@ -16,7 +16,7 @@ class SystemControl(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemControl) -> dict:
+def _serialize_aws_json_1_1(value: SystemControl) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["namespace"] = value["namespace"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: SystemControl) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SystemControl:
+def _deserialize_aws_json_1_1(data: dict) -> SystemControl:
     out: SystemControl = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:
         out["namespace"] = data["namespace"]

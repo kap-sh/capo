@@ -22,18 +22,18 @@ class AddLFTagsToResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddLFTagsToResourceRequest) -> dict:
+def _serialize_json(value: AddLFTagsToResourceRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     import capo_lakeformation.types.resource
 
-    out["Resource"] = capo_lakeformation.types.resource.serialize_json(
+    out["Resource"] = capo_lakeformation.types.resource._serialize_json(
         value["resource"]
     )
     import capo_lakeformation.types.lf_tags_list
 
-    out["LFTags"] = capo_lakeformation.types.lf_tags_list.serialize_json(
+    out["LFTags"] = capo_lakeformation.types.lf_tags_list._serialize_json(
         value["lf_tags"]
     )
     return out

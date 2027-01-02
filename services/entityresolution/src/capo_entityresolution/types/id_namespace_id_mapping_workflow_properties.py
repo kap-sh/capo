@@ -24,18 +24,18 @@ class IdNamespaceIdMappingWorkflowProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdNamespaceIdMappingWorkflowProperties) -> dict:
+def _serialize_json(value: IdNamespaceIdMappingWorkflowProperties) -> dict:
     out: dict = {}
     import capo_entityresolution.types.id_mapping_type
 
-    out["idMappingType"] = capo_entityresolution.types.id_mapping_type.serialize_json(
+    out["idMappingType"] = capo_entityresolution.types.id_mapping_type._serialize_json(
         value["id_mapping_type"]
     )
     if "rule_based_properties" in value:
         import capo_entityresolution.types.namespace_rule_based_properties
 
         out["ruleBasedProperties"] = (
-            capo_entityresolution.types.namespace_rule_based_properties.serialize_json(
+            capo_entityresolution.types.namespace_rule_based_properties._serialize_json(
                 value["rule_based_properties"]
             )
         )
@@ -43,20 +43,20 @@ def serialize_json(value: IdNamespaceIdMappingWorkflowProperties) -> dict:
         import capo_entityresolution.types.namespace_provider_properties
 
         out["providerProperties"] = (
-            capo_entityresolution.types.namespace_provider_properties.serialize_json(
+            capo_entityresolution.types.namespace_provider_properties._serialize_json(
                 value["provider_properties"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IdNamespaceIdMappingWorkflowProperties:
+def _deserialize_json(data: dict) -> IdNamespaceIdMappingWorkflowProperties:
     out: IdNamespaceIdMappingWorkflowProperties = {}  # type: ignore[typeddict-item]
     if data.get("idMappingType") is not None:
         import capo_entityresolution.types.id_mapping_type
 
         out["id_mapping_type"] = (
-            capo_entityresolution.types.id_mapping_type.deserialize_json(
+            capo_entityresolution.types.id_mapping_type._deserialize_json(
                 data["idMappingType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> IdNamespaceIdMappingWorkflowProperties:
         import capo_entityresolution.types.namespace_rule_based_properties
 
         out["rule_based_properties"] = (
-            capo_entityresolution.types.namespace_rule_based_properties.deserialize_json(
+            capo_entityresolution.types.namespace_rule_based_properties._deserialize_json(
                 data["ruleBasedProperties"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> IdNamespaceIdMappingWorkflowProperties:
         import capo_entityresolution.types.namespace_provider_properties
 
         out["provider_properties"] = (
-            capo_entityresolution.types.namespace_provider_properties.deserialize_json(
+            capo_entityresolution.types.namespace_provider_properties._deserialize_json(
                 data["providerProperties"]
             )
         )

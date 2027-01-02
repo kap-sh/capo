@@ -8,11 +8,13 @@ AssetBundleExportJobRefreshSchedulePropertyToOverride: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleExportJobRefreshSchedulePropertyToOverride) -> str:
+def _serialize_json(
+    value: AssetBundleExportJobRefreshSchedulePropertyToOverride,
+) -> str:
     return value
 
 
-def deserialize_json(
+def _deserialize_json(
     data: str,
 ) -> AssetBundleExportJobRefreshSchedulePropertyToOverride:
     return cast(AssetBundleExportJobRefreshSchedulePropertyToOverride, data)

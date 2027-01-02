@@ -11,7 +11,7 @@ BatchPutGeofenceSuccessList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchPutGeofenceSuccessList:
+def _deserialize_json(data: list) -> BatchPutGeofenceSuccessList:
     import capo_location.types.batch_put_geofence_success
 
     out: BatchPutGeofenceSuccessList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> BatchPutGeofenceSuccessList:
         if item is None:
             continue
         out.append(
-            capo_location.types.batch_put_geofence_success.deserialize_json(item)
+            capo_location.types.batch_put_geofence_success._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: BatchPutGeofenceSuccessList) -> list[Any]:
+def _redact_sensitive(value: BatchPutGeofenceSuccessList) -> list[Any]:
     import capo_location.types.batch_put_geofence_success
 
     return [
-        capo_location.types.batch_put_geofence_success.redact_sensitive(item)
+        capo_location.types.batch_put_geofence_success._redact_sensitive(item)
         for item in value
     ]

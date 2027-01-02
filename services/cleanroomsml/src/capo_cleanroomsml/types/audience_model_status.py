@@ -14,5 +14,5 @@ AudienceModelStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AudienceModelStatus:
+def _deserialize_json(data: str) -> AudienceModelStatus:
     return cast(AudienceModelStatus, data)

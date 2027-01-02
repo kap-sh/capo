@@ -19,13 +19,13 @@ class ListFindingsFiltersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFindingsFiltersResponse:
+def _deserialize_json(data: dict) -> ListFindingsFiltersResponse:
     out: ListFindingsFiltersResponse = {}  # type: ignore[typeddict-item]
     if data.get("findingsFilterListItems") is not None:
         import capo_macie2.types.__list_of_findings_filter_list_item
 
         out["findings_filter_list_items"] = (
-            capo_macie2.types.__list_of_findings_filter_list_item.deserialize_json(
+            capo_macie2.types.__list_of_findings_filter_list_item._deserialize_json(
                 data["findingsFilterListItems"]
             )
         )

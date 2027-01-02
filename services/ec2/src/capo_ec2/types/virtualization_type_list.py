@@ -13,19 +13,19 @@ VirtualizationTypeList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VirtualizationTypeList:
+def _deserialize_ec2_query(el: Element) -> VirtualizationTypeList:
     import capo_ec2.types.virtualization_type
 
     out: VirtualizationTypeList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.virtualization_type.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.virtualization_type._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> VirtualizationTypeList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> VirtualizationTypeList:
     import capo_ec2.types.virtualization_type
 
     out: VirtualizationTypeList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.virtualization_type.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.virtualization_type._deserialize_ec2_query(child))
     return out

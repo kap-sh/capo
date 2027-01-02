@@ -16,11 +16,11 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     import capo_mwaa_serverless.types.encryption_type
 
-    out["Type"] = capo_mwaa_serverless.types.encryption_type.serialize_aws_json_1_0(
+    out["Type"] = capo_mwaa_serverless.types.encryption_type._serialize_aws_json_1_0(
         value["type"]
     )
     if "kms_key_id" in value:
@@ -28,13 +28,13 @@ def serialize_aws_json_1_0(value: EncryptionConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EncryptionConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_mwaa_serverless.types.encryption_type
 
         out["type"] = (
-            capo_mwaa_serverless.types.encryption_type.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.encryption_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )

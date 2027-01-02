@@ -10,9 +10,9 @@ CmafTargetDurationCompatibilityMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafTargetDurationCompatibilityMode) -> str:
+def _serialize_json(value: CmafTargetDurationCompatibilityMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafTargetDurationCompatibilityMode:
+def _deserialize_json(data: str) -> CmafTargetDurationCompatibilityMode:
     return cast(CmafTargetDurationCompatibilityMode, data)

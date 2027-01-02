@@ -37,7 +37,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.list_live_sources_response.ListLiveSourcesResponse:
     out: capo_mediatailor.types.list_live_sources_response.ListLiveSourcesResponse = (
-        capo_mediatailor.types.list_live_sources_response.deserialize_json(
+        capo_mediatailor.types.list_live_sources_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -48,7 +48,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.list_live_sources_response.ListLiveSourcesResponse:
     out: capo_mediatailor.types.list_live_sources_response.ListLiveSourcesResponse = (
-        capo_mediatailor.types.list_live_sources_response.deserialize_json(
+        capo_mediatailor.types.list_live_sources_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

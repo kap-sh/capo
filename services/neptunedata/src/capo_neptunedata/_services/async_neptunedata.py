@@ -222,7 +222,7 @@ class AsyncneptunedataClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncneptunedataClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -303,7 +303,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelGremlinQuery")
         )
         input_: capo_neptunedata.types.cancel_gremlin_query_input.CancelGremlinQueryInput = {
@@ -364,7 +364,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelIndexRebuild")
         )
         input_: capo_neptunedata.types.cancel_index_rebuild_input.CancelIndexRebuildInput = {
@@ -422,7 +422,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelLoaderJob")
         )
         input_: capo_neptunedata.types.cancel_loader_job_input.CancelLoaderJobInput = {
@@ -482,7 +482,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMLDataProcessingJob")
         )
         input_: capo_neptunedata.types.cancel_ml_data_processing_job_input.CancelMLDataProcessingJobInput = {
@@ -546,7 +546,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMLModelTrainingJob")
         )
         input_: capo_neptunedata.types.cancel_ml_model_training_job_input.CancelMLModelTrainingJobInput = {
@@ -610,7 +610,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMLModelTransformJob")
         )
         input_: capo_neptunedata.types.cancel_ml_model_transform_job_input.CancelMLModelTransformJobInput = {
@@ -676,7 +676,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelOpenCypherQuery")
         )
         input_: capo_neptunedata.types.cancel_open_cypher_query_input.CancelOpenCypherQueryInput = {
@@ -750,7 +750,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMLEndpoint")
         )
         input_: capo_neptunedata.types.create_ml_endpoint_input.CreateMLEndpointInput = {}
@@ -826,7 +826,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMLEndpoint")
         )
         input_: capo_neptunedata.types.delete_ml_endpoint_input.DeleteMLEndpointInput = {
@@ -882,7 +882,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePropertygraphStatistics")
         )
 
@@ -931,7 +931,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSparqlStatistics")
         )
 
@@ -988,7 +988,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteFastReset")
         )
         input_: capo_neptunedata.types.execute_fast_reset_input.ExecuteFastResetInput = {
@@ -1056,7 +1056,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteGremlinExplainQuery")
         )
         input_: capo_neptunedata.types.execute_gremlin_explain_query_input.ExecuteGremlinExplainQueryInput = {
@@ -1130,7 +1130,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteGremlinProfileQuery")
         )
         input_: capo_neptunedata.types.execute_gremlin_profile_query_input.ExecuteGremlinProfileQueryInput = {
@@ -1208,7 +1208,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteGremlinQuery")
         )
         input_: capo_neptunedata.types.execute_gremlin_query_input.ExecuteGremlinQueryInput = {
@@ -1281,7 +1281,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteOpenCypherExplainQuery")
         )
         input_: capo_neptunedata.types.execute_open_cypher_explain_query_input.ExecuteOpenCypherExplainQueryInput = {
@@ -1353,7 +1353,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteOpenCypherQuery")
         )
         input_: capo_neptunedata.types.execute_open_cypher_query_input.ExecuteOpenCypherQueryInput = {
@@ -1402,7 +1402,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEngineStatus")
         )
 
@@ -1460,7 +1460,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGremlinQueryStatus")
         )
         input_: capo_neptunedata.types.get_gremlin_query_status_input.GetGremlinQueryStatusInput = {
@@ -1517,7 +1517,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIndexRebuildStatus")
         )
         input_: capo_neptunedata.types.get_index_rebuild_status_input.GetIndexRebuildStatusInput = {
@@ -1587,7 +1587,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLoaderJobStatus")
         )
         input_: capo_neptunedata.types.get_loader_job_status_input.GetLoaderJobStatusInput = {
@@ -1653,7 +1653,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMLDataProcessingJob")
         )
         input_: capo_neptunedata.types.get_ml_data_processing_job_input.GetMLDataProcessingJobInput = {
@@ -1713,7 +1713,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMLEndpoint")
         )
         input_: capo_neptunedata.types.get_ml_endpoint_input.GetMLEndpointInput = {
@@ -1773,7 +1773,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMLModelTrainingJob")
         )
         input_: capo_neptunedata.types.get_ml_model_training_job_input.GetMLModelTrainingJobInput = {
@@ -1833,7 +1833,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMLModelTransformJob")
         )
         input_: capo_neptunedata.types.get_ml_model_transform_job_input.GetMLModelTransformJobInput = {
@@ -1897,7 +1897,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOpenCypherQueryStatus")
         )
         input_: capo_neptunedata.types.get_open_cypher_query_status_input.GetOpenCypherQueryStatusInput = {
@@ -1949,7 +1949,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPropertygraphStatistics")
         )
 
@@ -2013,7 +2013,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPropertygraphStream")
         )
         input_: capo_neptunedata.types.get_propertygraph_stream_input.GetPropertygraphStreamInput = {}
@@ -2081,7 +2081,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPropertygraphSummary")
         )
         input_: capo_neptunedata.types.get_propertygraph_summary_input.GetPropertygraphSummaryInput = {}
@@ -2141,7 +2141,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRDFGraphSummary")
         )
         input_: capo_neptunedata.types.get_rdf_graph_summary_input.GetRDFGraphSummaryInput = {}
@@ -2195,7 +2195,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSparqlStatistics")
         )
 
@@ -2259,7 +2259,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSparqlStream")
         )
         input_: capo_neptunedata.types.get_sparql_stream_input.GetSparqlStreamInput = {}
@@ -2318,7 +2318,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStorageInfo")
         )
 
@@ -2376,7 +2376,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGremlinQueries")
         )
         input_: capo_neptunedata.types.list_gremlin_queries_input.ListGremlinQueriesInput = {}
@@ -2426,7 +2426,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIndexRebuilds")
         )
 
@@ -2484,7 +2484,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLoaderJobs")
         )
         input_: capo_neptunedata.types.list_loader_jobs_input.ListLoaderJobsInput = {}
@@ -2546,7 +2546,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMLDataProcessingJobs")
         )
         input_: capo_neptunedata.types.list_ml_data_processing_jobs_input.ListMLDataProcessingJobsInput = {}
@@ -2608,7 +2608,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMLEndpoints")
         )
         input_: capo_neptunedata.types.list_ml_endpoints_input.ListMLEndpointsInput = {}
@@ -2670,7 +2670,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMLModelTrainingJobs")
         )
         input_: capo_neptunedata.types.list_ml_model_training_jobs_input.ListMLModelTrainingJobsInput = {}
@@ -2732,7 +2732,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMLModelTransformJobs")
         )
         input_: capo_neptunedata.types.list_ml_model_transform_jobs_input.ListMLModelTransformJobsInput = {}
@@ -2796,7 +2796,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOpenCypherQueries")
         )
         input_: capo_neptunedata.types.list_open_cypher_queries_input.ListOpenCypherQueriesInput = {}
@@ -2856,7 +2856,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ManagePropertygraphStatistics")
         )
         input_: capo_neptunedata.types.manage_propertygraph_statistics_input.ManagePropertygraphStatisticsInput = {}
@@ -2916,7 +2916,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ManageSparqlStatistics")
         )
         input_: capo_neptunedata.types.manage_sparql_statistics_input.ManageSparqlStatisticsInput = {}
@@ -2987,7 +2987,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartIndexRebuild")
         )
         input_: capo_neptunedata.types.start_index_rebuild_input.StartIndexRebuildInput = {}
@@ -3079,7 +3079,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartLoaderJob")
         )
         input_: capo_neptunedata.types.start_loader_job_input.StartLoaderJobInput = {
@@ -3188,7 +3188,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMLDataProcessingJob")
         )
         input_: capo_neptunedata.types.start_ml_data_processing_job_input.StartMLDataProcessingJobInput = {
@@ -3311,7 +3311,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMLModelTrainingJob")
         )
         input_: capo_neptunedata.types.start_ml_model_training_job_input.StartMLModelTrainingJobInput = {
@@ -3434,7 +3434,7 @@ class AsyncneptunedataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMLModelTransformJob")
         )
         input_: capo_neptunedata.types.start_ml_model_transform_job_input.StartMLModelTransformJobInput = {

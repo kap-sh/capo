@@ -20,7 +20,7 @@ class GetPatchBaselineForPatchGroupResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPatchBaselineForPatchGroupResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetPatchBaselineForPatchGroupResult:
     out: GetPatchBaselineForPatchGroupResult = {}  # type: ignore[typeddict-item]
     if data.get("BaselineId") is not None:
         out["baseline_id"] = data["BaselineId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPatchBaselineForPatchGroupResult:
         import capo_ssm.types.operating_system
 
         out["operating_system"] = (
-            capo_ssm.types.operating_system.deserialize_aws_json_1_1(
+            capo_ssm.types.operating_system._deserialize_aws_json_1_1(
                 data["OperatingSystem"]
             )
         )

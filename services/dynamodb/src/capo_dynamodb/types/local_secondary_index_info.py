@@ -20,20 +20,20 @@ class LocalSecondaryIndexInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LocalSecondaryIndexInfo:
+def _deserialize_aws_json_1_0(data: dict) -> LocalSecondaryIndexInfo:
     out: LocalSecondaryIndexInfo = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:
         out["index_name"] = data["IndexName"]
     if data.get("KeySchema") is not None:
         import capo_dynamodb.types.key_schema
 
-        out["key_schema"] = capo_dynamodb.types.key_schema.deserialize_aws_json_1_0(
+        out["key_schema"] = capo_dynamodb.types.key_schema._deserialize_aws_json_1_0(
             data["KeySchema"]
         )
     if data.get("Projection") is not None:
         import capo_dynamodb.types.projection
 
-        out["projection"] = capo_dynamodb.types.projection.deserialize_aws_json_1_0(
+        out["projection"] = capo_dynamodb.types.projection._deserialize_aws_json_1_0(
             data["Projection"]
         )
     return out

@@ -36,13 +36,13 @@ class SavingsPlans(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SavingsPlans) -> dict:
+def _serialize_aws_json_1_1(value: SavingsPlans) -> dict:
     out: dict = {}
     if "payment_option" in value:
         import capo_cost_explorer.types.payment_option
 
         out["PaymentOption"] = (
-            capo_cost_explorer.types.payment_option.serialize_aws_json_1_1(
+            capo_cost_explorer.types.payment_option._serialize_aws_json_1_1(
                 value["payment_option"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: SavingsPlans) -> dict:
         import capo_cost_explorer.types.supported_savings_plans_type
 
         out["SavingsPlansType"] = (
-            capo_cost_explorer.types.supported_savings_plans_type.serialize_aws_json_1_1(
+            capo_cost_explorer.types.supported_savings_plans_type._serialize_aws_json_1_1(
                 value["savings_plans_type"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: SavingsPlans) -> dict:
         import capo_cost_explorer.types.term_in_years
 
         out["TermInYears"] = (
-            capo_cost_explorer.types.term_in_years.serialize_aws_json_1_1(
+            capo_cost_explorer.types.term_in_years._serialize_aws_json_1_1(
                 value["term_in_years"]
             )
         )
@@ -81,13 +81,13 @@ def serialize_aws_json_1_1(value: SavingsPlans) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SavingsPlans:
+def _deserialize_aws_json_1_1(data: dict) -> SavingsPlans:
     out: SavingsPlans = {}  # type: ignore[typeddict-item]
     if data.get("PaymentOption") is not None:
         import capo_cost_explorer.types.payment_option
 
         out["payment_option"] = (
-            capo_cost_explorer.types.payment_option.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.payment_option._deserialize_aws_json_1_1(
                 data["PaymentOption"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlans:
         import capo_cost_explorer.types.supported_savings_plans_type
 
         out["savings_plans_type"] = (
-            capo_cost_explorer.types.supported_savings_plans_type.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.supported_savings_plans_type._deserialize_aws_json_1_1(
                 data["SavingsPlansType"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlans:
         import capo_cost_explorer.types.term_in_years
 
         out["term_in_years"] = (
-            capo_cost_explorer.types.term_in_years.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.term_in_years._deserialize_aws_json_1_1(
                 data["TermInYears"]
             )
         )

@@ -14,14 +14,14 @@ class DeleteApplicationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteApplicationInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteApplicationInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteApplicationInput) -> dict:
+def _serialize_cbor(value: DeleteApplicationInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     return out

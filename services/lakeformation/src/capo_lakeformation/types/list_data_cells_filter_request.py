@@ -20,12 +20,12 @@ class ListDataCellsFilterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataCellsFilterRequest) -> dict:
+def _serialize_json(value: ListDataCellsFilterRequest) -> dict:
     out: dict = {}
     if "table" in value:
         import capo_lakeformation.types.table_resource
 
-        out["Table"] = capo_lakeformation.types.table_resource.serialize_json(
+        out["Table"] = capo_lakeformation.types.table_resource._serialize_json(
             value["table"]
         )
     if "next_token" in value:

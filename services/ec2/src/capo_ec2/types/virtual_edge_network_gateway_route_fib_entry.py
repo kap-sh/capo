@@ -31,7 +31,7 @@ class VirtualEdgeNetworkGatewayRouteFibEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteFibEntry:
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteFibEntry:
     out: VirtualEdgeNetworkGatewayRouteFibEntry = {}  # type: ignore[typeddict-item]
     child_ipv4_destination_cidr_block = el.find("ipv4DestinationCidrBlock")
     if child_ipv4_destination_cidr_block is not None:
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteFibEntry
         import capo_ec2.types.virtual_edge_network_gateway_route_target_type
 
         out["target_type"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_target_type.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_target_type._deserialize_ec2_query(
                 child_target_type
             )
         )
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteFibEntry
         import capo_ec2.types.virtual_edge_network_gateway_route_target_list
 
         out["targets"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_target_list.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_target_list._deserialize_ec2_query(
                 child_targets
             )
         )

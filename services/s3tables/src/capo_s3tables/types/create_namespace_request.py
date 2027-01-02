@@ -17,11 +17,11 @@ class CreateNamespaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNamespaceRequest) -> dict:
+def _serialize_json(value: CreateNamespaceRequest) -> dict:
     out: dict = {}
     import capo_s3tables.types.namespace_list
 
-    out["namespace"] = capo_s3tables.types.namespace_list.serialize_json(
+    out["namespace"] = capo_s3tables.types.namespace_list._serialize_json(
         value["namespace"]
     )
     return out

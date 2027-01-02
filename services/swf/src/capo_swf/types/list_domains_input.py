@@ -23,14 +23,14 @@ class ListDomainsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDomainsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListDomainsInput) -> dict:
     out: dict = {}
     if "next_page_token" in value:
         out["nextPageToken"] = value["next_page_token"]
     import capo_swf.types.registration_status
 
     out["registrationStatus"] = (
-        capo_swf.types.registration_status.serialize_aws_json_1_0(
+        capo_swf.types.registration_status._serialize_aws_json_1_0(
             value["registration_status"]
         )
     )

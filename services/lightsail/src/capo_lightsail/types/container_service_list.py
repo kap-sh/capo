@@ -11,7 +11,7 @@ ContainerServiceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContainerServiceList:
+def _deserialize_aws_json_1_1(data: list) -> ContainerServiceList:
     import capo_lightsail.types.container_service
 
     out: ContainerServiceList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ContainerServiceList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.container_service.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.container_service._deserialize_aws_json_1_1(item)
         )
     return out

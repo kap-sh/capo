@@ -83,7 +83,7 @@ class CreateDataSourceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataSourceOutput:
+def _deserialize_json(data: dict) -> CreateDataSourceOutput:
     out: CreateDataSourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> CreateDataSourceOutput:
     if data.get("status") is not None:
         import capo_datazone.types.data_source_status
 
-        out["status"] = capo_datazone.types.data_source_status.deserialize_json(
+        out["status"] = capo_datazone.types.data_source_status._deserialize_json(
             data["status"]
         )
     if data.get("type") is not None:
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> CreateDataSourceOutput:
         import capo_datazone.types.data_source_configuration_output
 
         out["configuration"] = (
-            capo_datazone.types.data_source_configuration_output.deserialize_json(
+            capo_datazone.types.data_source_configuration_output._deserialize_json(
                 data["configuration"]
             )
         )
@@ -127,14 +127,14 @@ def deserialize_json(data: dict) -> CreateDataSourceOutput:
         import capo_datazone.types.recommendation_configuration
 
         out["recommendation"] = (
-            capo_datazone.types.recommendation_configuration.deserialize_json(
+            capo_datazone.types.recommendation_configuration._deserialize_json(
                 data["recommendation"]
             )
         )
     if data.get("enableSetting") is not None:
         import capo_datazone.types.enable_setting
 
-        out["enable_setting"] = capo_datazone.types.enable_setting.deserialize_json(
+        out["enable_setting"] = capo_datazone.types.enable_setting._deserialize_json(
             data["enableSetting"]
         )
     if data.get("publishOnImport") is not None:
@@ -143,35 +143,35 @@ def deserialize_json(data: dict) -> CreateDataSourceOutput:
         import capo_datazone.types.form_output_list
 
         out["asset_forms_output"] = (
-            capo_datazone.types.form_output_list.deserialize_json(
+            capo_datazone.types.form_output_list._deserialize_json(
                 data["assetFormsOutput"]
             )
         )
     if data.get("schedule") is not None:
         import capo_datazone.types.schedule_configuration
 
-        out["schedule"] = capo_datazone.types.schedule_configuration.deserialize_json(
+        out["schedule"] = capo_datazone.types.schedule_configuration._deserialize_json(
             data["schedule"]
         )
     if data.get("lastRunStatus") is not None:
         import capo_datazone.types.data_source_run_status
 
         out["last_run_status"] = (
-            capo_datazone.types.data_source_run_status.deserialize_json(
+            capo_datazone.types.data_source_run_status._deserialize_json(
                 data["lastRunStatus"]
             )
         )
     if data.get("lastRunAt") is not None:
         import capo_datazone.types.date_time
 
-        out["last_run_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["last_run_at"] = capo_datazone.types.date_time._deserialize_json(
             data["lastRunAt"]
         )
     if data.get("lastRunErrorMessage") is not None:
         import capo_datazone.types.data_source_error_message
 
         out["last_run_error_message"] = (
-            capo_datazone.types.data_source_error_message.deserialize_json(
+            capo_datazone.types.data_source_error_message._deserialize_json(
                 data["lastRunErrorMessage"]
             )
         )
@@ -179,26 +179,26 @@ def deserialize_json(data: dict) -> CreateDataSourceOutput:
         import capo_datazone.types.data_source_error_message
 
         out["error_message"] = (
-            capo_datazone.types.data_source_error_message.deserialize_json(
+            capo_datazone.types.data_source_error_message._deserialize_json(
                 data["errorMessage"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_datazone.types.date_time
 
-        out["created_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["created_at"] = capo_datazone.types.date_time._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_datazone.types.date_time
 
-        out["updated_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["updated_at"] = capo_datazone.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: CreateDataSourceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataSourceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -208,7 +208,7 @@ def redact_sensitive(value: CreateDataSourceOutput) -> dict[str, Any]:
         import capo_datazone.types.form_output_list
 
         out["asset_forms_output"] = (
-            capo_datazone.types.form_output_list.redact_sensitive(
+            capo_datazone.types.form_output_list._redact_sensitive(
                 value["asset_forms_output"]
             )
         )

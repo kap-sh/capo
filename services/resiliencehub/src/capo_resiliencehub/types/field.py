@@ -19,14 +19,14 @@ class Field(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Field) -> dict:
+def _serialize_json(value: Field) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "aggregation" in value:
         import capo_resiliencehub.types.field_aggregation_type
 
         out["aggregation"] = (
-            capo_resiliencehub.types.field_aggregation_type.serialize_json(
+            capo_resiliencehub.types.field_aggregation_type._serialize_json(
                 value["aggregation"]
             )
         )

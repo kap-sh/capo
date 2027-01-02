@@ -11,21 +11,21 @@ SampleUtterancesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleUtterancesList) -> list:
+def _serialize_json(value: SampleUtterancesList) -> list:
     import capo_lex_models_v2.types.sample_utterance
 
     out: list = []
     for item in value:
-        out.append(capo_lex_models_v2.types.sample_utterance.serialize_json(item))
+        out.append(capo_lex_models_v2.types.sample_utterance._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SampleUtterancesList:
+def _deserialize_json(data: list) -> SampleUtterancesList:
     import capo_lex_models_v2.types.sample_utterance
 
     out: SampleUtterancesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_models_v2.types.sample_utterance.deserialize_json(item))
+        out.append(capo_lex_models_v2.types.sample_utterance._deserialize_json(item))
     return out

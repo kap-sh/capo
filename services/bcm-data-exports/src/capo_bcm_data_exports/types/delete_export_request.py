@@ -14,7 +14,7 @@ class DeleteExportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteExportRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteExportRequest) -> dict:
     out: dict = {}
     out["ExportArn"] = value["export_arn"]
     return out

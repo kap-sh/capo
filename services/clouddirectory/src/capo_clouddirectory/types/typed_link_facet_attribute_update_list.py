@@ -11,13 +11,13 @@ TypedLinkFacetAttributeUpdateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypedLinkFacetAttributeUpdateList) -> list:
+def _serialize_json(value: TypedLinkFacetAttributeUpdateList) -> list:
     import capo_clouddirectory.types.typed_link_facet_attribute_update
 
     out: list = []
     for item in value:
         out.append(
-            capo_clouddirectory.types.typed_link_facet_attribute_update.serialize_json(
+            capo_clouddirectory.types.typed_link_facet_attribute_update._serialize_json(
                 item
             )
         )

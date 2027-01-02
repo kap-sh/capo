@@ -19,19 +19,19 @@ class MetricDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDimension) -> dict:
+def _serialize_json(value: MetricDimension) -> dict:
     out: dict = {}
     out["dimensionName"] = value["dimension_name"]
     if "operator" in value:
         import capo_iot.types.dimension_value_operator
 
-        out["operator"] = capo_iot.types.dimension_value_operator.serialize_json(
+        out["operator"] = capo_iot.types.dimension_value_operator._serialize_json(
             value["operator"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MetricDimension:
+def _deserialize_json(data: dict) -> MetricDimension:
     out: MetricDimension = {}  # type: ignore[typeddict-item]
     if data.get("dimensionName") is not None:
         out["dimension_name"] = data["dimensionName"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> MetricDimension:
     if data.get("operator") is not None:
         import capo_iot.types.dimension_value_operator
 
-        out["operator"] = capo_iot.types.dimension_value_operator.deserialize_json(
+        out["operator"] = capo_iot.types.dimension_value_operator._deserialize_json(
             data["operator"]
         )
     return out

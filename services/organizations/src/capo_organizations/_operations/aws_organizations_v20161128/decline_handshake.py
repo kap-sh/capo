@@ -37,35 +37,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_organizations.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_organizations.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConcurrentModificationException":
-            raise capo_organizations.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_organizations.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "HandshakeAlreadyInStateException":
-            raise capo_organizations.errors.handshake_already_in_state_exception.HandshakeAlreadyInStateException.from_aws_json_1_1(
+            raise capo_organizations.errors.handshake_already_in_state_exception.HandshakeAlreadyInStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "HandshakeNotFoundException":
-            raise capo_organizations.errors.handshake_not_found_exception.HandshakeNotFoundException.from_aws_json_1_1(
+            raise capo_organizations.errors.handshake_not_found_exception.HandshakeNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidHandshakeTransitionException":
-            raise capo_organizations.errors.invalid_handshake_transition_exception.InvalidHandshakeTransitionException.from_aws_json_1_1(
+            raise capo_organizations.errors.invalid_handshake_transition_exception.InvalidHandshakeTransitionException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_organizations.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_organizations.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_organizations.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_organizations.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_organizations.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_organizations.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_organizations.types.decline_handshake_response.DeclineHandshakeResponse:
-    out: capo_organizations.types.decline_handshake_response.DeclineHandshakeResponse = capo_organizations.types.decline_handshake_response.deserialize_aws_json_1_1(
+    out: capo_organizations.types.decline_handshake_response.DeclineHandshakeResponse = capo_organizations.types.decline_handshake_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -84,7 +84,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_organizations.types.decline_handshake_response.DeclineHandshakeResponse:
-    out: capo_organizations.types.decline_handshake_response.DeclineHandshakeResponse = capo_organizations.types.decline_handshake_response.deserialize_aws_json_1_1(
+    out: capo_organizations.types.decline_handshake_response.DeclineHandshakeResponse = capo_organizations.types.decline_handshake_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -135,7 +135,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSOrganizationsV20161128.DeclineHandshake"
     body: bytes | None = json.dumps(
-        capo_organizations.types.decline_handshake_request.serialize_aws_json_1_1(
+        capo_organizations.types.decline_handshake_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -11,7 +11,7 @@ AgentInsightSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentInsightSummaryList:
+def _deserialize_json(data: list) -> AgentInsightSummaryList:
     import capo_bedrock_agentcore.types.agent_insight_summary
 
     out: AgentInsightSummaryList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> AgentInsightSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.agent_insight_summary.deserialize_json(item)
+            capo_bedrock_agentcore.types.agent_insight_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: AgentInsightSummaryList) -> list[Any]:
+def _redact_sensitive(value: AgentInsightSummaryList) -> list[Any]:
     import capo_bedrock_agentcore.types.agent_insight_summary
 
     return [
-        capo_bedrock_agentcore.types.agent_insight_summary.redact_sensitive(item)
+        capo_bedrock_agentcore.types.agent_insight_summary._redact_sensitive(item)
         for item in value
     ]

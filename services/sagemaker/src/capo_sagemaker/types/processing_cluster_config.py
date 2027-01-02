@@ -42,7 +42,7 @@ class ProcessingClusterConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingClusterConfig) -> dict:
+def _serialize_aws_json_1_1(value: ProcessingClusterConfig) -> dict:
     out: dict = {}
     if "instance_count" in value:
         out["InstanceCount"] = value["instance_count"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: ProcessingClusterConfig) -> dict:
         import capo_sagemaker.types.processing_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.processing_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: ProcessingClusterConfig) -> dict:
         import capo_sagemaker.types.processing_instance_preference_list
 
         out["InstancePreferences"] = (
-            capo_sagemaker.types.processing_instance_preference_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_instance_preference_list._serialize_aws_json_1_1(
                 value["instance_preferences"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: ProcessingClusterConfig) -> dict:
         import capo_sagemaker.types.processing_instance_type
 
         out["SelectedInstanceType"] = (
-            capo_sagemaker.types.processing_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_instance_type._serialize_aws_json_1_1(
                 value["selected_instance_type"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: ProcessingClusterConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProcessingClusterConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ProcessingClusterConfig:
     out: ProcessingClusterConfig = {}  # type: ignore[typeddict-item]
     if data.get("InstanceCount") is not None:
         out["instance_count"] = data["InstanceCount"]
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingClusterConfig:
         import capo_sagemaker.types.processing_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.processing_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingClusterConfig:
         import capo_sagemaker.types.processing_instance_preference_list
 
         out["instance_preferences"] = (
-            capo_sagemaker.types.processing_instance_preference_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_instance_preference_list._deserialize_aws_json_1_1(
                 data["InstancePreferences"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingClusterConfig:
         import capo_sagemaker.types.processing_instance_type
 
         out["selected_instance_type"] = (
-            capo_sagemaker.types.processing_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_instance_type._deserialize_aws_json_1_1(
                 data["SelectedInstanceType"]
             )
         )

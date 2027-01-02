@@ -86,13 +86,13 @@ class DashboardPublishOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardPublishOptions) -> dict:
+def _serialize_json(value: DashboardPublishOptions) -> dict:
     out: dict = {}
     if "ad_hoc_filtering_option" in value:
         import capo_quicksight.types.ad_hoc_filtering_option
 
         out["AdHocFilteringOption"] = (
-            capo_quicksight.types.ad_hoc_filtering_option.serialize_json(
+            capo_quicksight.types.ad_hoc_filtering_option._serialize_json(
                 value["ad_hoc_filtering_option"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.export_to_csv_option
 
         out["ExportToCSVOption"] = (
-            capo_quicksight.types.export_to_csv_option.serialize_json(
+            capo_quicksight.types.export_to_csv_option._serialize_json(
                 value["export_to_csv_option"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.sheet_controls_option
 
         out["SheetControlsOption"] = (
-            capo_quicksight.types.sheet_controls_option.serialize_json(
+            capo_quicksight.types.sheet_controls_option._serialize_json(
                 value["sheet_controls_option"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.dashboard_visual_publish_options
 
         out["VisualPublishOptions"] = (
-            capo_quicksight.types.dashboard_visual_publish_options.serialize_json(
+            capo_quicksight.types.dashboard_visual_publish_options._serialize_json(
                 value["visual_publish_options"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.sheet_layout_element_maximization_option
 
         out["SheetLayoutElementMaximizationOption"] = (
-            capo_quicksight.types.sheet_layout_element_maximization_option.serialize_json(
+            capo_quicksight.types.sheet_layout_element_maximization_option._serialize_json(
                 value["sheet_layout_element_maximization_option"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.visual_menu_option
 
         out["VisualMenuOption"] = (
-            capo_quicksight.types.visual_menu_option.serialize_json(
+            capo_quicksight.types.visual_menu_option._serialize_json(
                 value["visual_menu_option"]
             )
         )
@@ -140,7 +140,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.visual_axis_sort_option
 
         out["VisualAxisSortOption"] = (
-            capo_quicksight.types.visual_axis_sort_option.serialize_json(
+            capo_quicksight.types.visual_axis_sort_option._serialize_json(
                 value["visual_axis_sort_option"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.export_with_hidden_fields_option
 
         out["ExportWithHiddenFieldsOption"] = (
-            capo_quicksight.types.export_with_hidden_fields_option.serialize_json(
+            capo_quicksight.types.export_with_hidden_fields_option._serialize_json(
                 value["export_with_hidden_fields_option"]
             )
         )
@@ -156,7 +156,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.data_point_drill_up_down_option
 
         out["DataPointDrillUpDownOption"] = (
-            capo_quicksight.types.data_point_drill_up_down_option.serialize_json(
+            capo_quicksight.types.data_point_drill_up_down_option._serialize_json(
                 value["data_point_drill_up_down_option"]
             )
         )
@@ -164,7 +164,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.data_point_menu_label_option
 
         out["DataPointMenuLabelOption"] = (
-            capo_quicksight.types.data_point_menu_label_option.serialize_json(
+            capo_quicksight.types.data_point_menu_label_option._serialize_json(
                 value["data_point_menu_label_option"]
             )
         )
@@ -172,7 +172,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.data_point_tooltip_option
 
         out["DataPointTooltipOption"] = (
-            capo_quicksight.types.data_point_tooltip_option.serialize_json(
+            capo_quicksight.types.data_point_tooltip_option._serialize_json(
                 value["data_point_tooltip_option"]
             )
         )
@@ -180,7 +180,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.data_qa_enabled_option
 
         out["DataQAEnabledOption"] = (
-            capo_quicksight.types.data_qa_enabled_option.serialize_json(
+            capo_quicksight.types.data_qa_enabled_option._serialize_json(
                 value["data_qa_enabled_option"]
             )
         )
@@ -188,7 +188,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.quick_suite_actions_option
 
         out["QuickSuiteActionsOption"] = (
-            capo_quicksight.types.quick_suite_actions_option.serialize_json(
+            capo_quicksight.types.quick_suite_actions_option._serialize_json(
                 value["quick_suite_actions_option"]
             )
         )
@@ -196,7 +196,7 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.executive_summary_option
 
         out["ExecutiveSummaryOption"] = (
-            capo_quicksight.types.executive_summary_option.serialize_json(
+            capo_quicksight.types.executive_summary_option._serialize_json(
                 value["executive_summary_option"]
             )
         )
@@ -204,20 +204,20 @@ def serialize_json(value: DashboardPublishOptions) -> dict:
         import capo_quicksight.types.data_stories_sharing_option
 
         out["DataStoriesSharingOption"] = (
-            capo_quicksight.types.data_stories_sharing_option.serialize_json(
+            capo_quicksight.types.data_stories_sharing_option._serialize_json(
                 value["data_stories_sharing_option"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DashboardPublishOptions:
+def _deserialize_json(data: dict) -> DashboardPublishOptions:
     out: DashboardPublishOptions = {}  # type: ignore[typeddict-item]
     if data.get("AdHocFilteringOption") is not None:
         import capo_quicksight.types.ad_hoc_filtering_option
 
         out["ad_hoc_filtering_option"] = (
-            capo_quicksight.types.ad_hoc_filtering_option.deserialize_json(
+            capo_quicksight.types.ad_hoc_filtering_option._deserialize_json(
                 data["AdHocFilteringOption"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.export_to_csv_option
 
         out["export_to_csv_option"] = (
-            capo_quicksight.types.export_to_csv_option.deserialize_json(
+            capo_quicksight.types.export_to_csv_option._deserialize_json(
                 data["ExportToCSVOption"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.sheet_controls_option
 
         out["sheet_controls_option"] = (
-            capo_quicksight.types.sheet_controls_option.deserialize_json(
+            capo_quicksight.types.sheet_controls_option._deserialize_json(
                 data["SheetControlsOption"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.dashboard_visual_publish_options
 
         out["visual_publish_options"] = (
-            capo_quicksight.types.dashboard_visual_publish_options.deserialize_json(
+            capo_quicksight.types.dashboard_visual_publish_options._deserialize_json(
                 data["VisualPublishOptions"]
             )
         )
@@ -249,7 +249,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.sheet_layout_element_maximization_option
 
         out["sheet_layout_element_maximization_option"] = (
-            capo_quicksight.types.sheet_layout_element_maximization_option.deserialize_json(
+            capo_quicksight.types.sheet_layout_element_maximization_option._deserialize_json(
                 data["SheetLayoutElementMaximizationOption"]
             )
         )
@@ -257,7 +257,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.visual_menu_option
 
         out["visual_menu_option"] = (
-            capo_quicksight.types.visual_menu_option.deserialize_json(
+            capo_quicksight.types.visual_menu_option._deserialize_json(
                 data["VisualMenuOption"]
             )
         )
@@ -265,7 +265,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.visual_axis_sort_option
 
         out["visual_axis_sort_option"] = (
-            capo_quicksight.types.visual_axis_sort_option.deserialize_json(
+            capo_quicksight.types.visual_axis_sort_option._deserialize_json(
                 data["VisualAxisSortOption"]
             )
         )
@@ -273,7 +273,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.export_with_hidden_fields_option
 
         out["export_with_hidden_fields_option"] = (
-            capo_quicksight.types.export_with_hidden_fields_option.deserialize_json(
+            capo_quicksight.types.export_with_hidden_fields_option._deserialize_json(
                 data["ExportWithHiddenFieldsOption"]
             )
         )
@@ -281,7 +281,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.data_point_drill_up_down_option
 
         out["data_point_drill_up_down_option"] = (
-            capo_quicksight.types.data_point_drill_up_down_option.deserialize_json(
+            capo_quicksight.types.data_point_drill_up_down_option._deserialize_json(
                 data["DataPointDrillUpDownOption"]
             )
         )
@@ -289,7 +289,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.data_point_menu_label_option
 
         out["data_point_menu_label_option"] = (
-            capo_quicksight.types.data_point_menu_label_option.deserialize_json(
+            capo_quicksight.types.data_point_menu_label_option._deserialize_json(
                 data["DataPointMenuLabelOption"]
             )
         )
@@ -297,7 +297,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.data_point_tooltip_option
 
         out["data_point_tooltip_option"] = (
-            capo_quicksight.types.data_point_tooltip_option.deserialize_json(
+            capo_quicksight.types.data_point_tooltip_option._deserialize_json(
                 data["DataPointTooltipOption"]
             )
         )
@@ -305,7 +305,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.data_qa_enabled_option
 
         out["data_qa_enabled_option"] = (
-            capo_quicksight.types.data_qa_enabled_option.deserialize_json(
+            capo_quicksight.types.data_qa_enabled_option._deserialize_json(
                 data["DataQAEnabledOption"]
             )
         )
@@ -313,7 +313,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.quick_suite_actions_option
 
         out["quick_suite_actions_option"] = (
-            capo_quicksight.types.quick_suite_actions_option.deserialize_json(
+            capo_quicksight.types.quick_suite_actions_option._deserialize_json(
                 data["QuickSuiteActionsOption"]
             )
         )
@@ -321,7 +321,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.executive_summary_option
 
         out["executive_summary_option"] = (
-            capo_quicksight.types.executive_summary_option.deserialize_json(
+            capo_quicksight.types.executive_summary_option._deserialize_json(
                 data["ExecutiveSummaryOption"]
             )
         )
@@ -329,7 +329,7 @@ def deserialize_json(data: dict) -> DashboardPublishOptions:
         import capo_quicksight.types.data_stories_sharing_option
 
         out["data_stories_sharing_option"] = (
-            capo_quicksight.types.data_stories_sharing_option.deserialize_json(
+            capo_quicksight.types.data_stories_sharing_option._deserialize_json(
                 data["DataStoriesSharingOption"]
             )
         )

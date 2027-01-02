@@ -8,6 +8,6 @@ class AutomatedReasoningCheckTooComplexFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningCheckTooComplexFinding:
+def _deserialize_json(data: dict) -> AutomatedReasoningCheckTooComplexFinding:
     out: AutomatedReasoningCheckTooComplexFinding = {}  # type: ignore[typeddict-item]
     return out

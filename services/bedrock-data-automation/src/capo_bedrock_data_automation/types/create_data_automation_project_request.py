@@ -49,7 +49,7 @@ class CreateDataAutomationProjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataAutomationProjectRequest) -> dict:
+def _serialize_json(value: CreateDataAutomationProjectRequest) -> dict:
     out: dict = {}
     out["projectName"] = value["project_name"]
     if "project_description" in value:
@@ -58,7 +58,7 @@ def serialize_json(value: CreateDataAutomationProjectRequest) -> dict:
         import capo_bedrock_data_automation.types.data_automation_project_stage
 
         out["projectStage"] = (
-            capo_bedrock_data_automation.types.data_automation_project_stage.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_stage._serialize_json(
                 value["project_stage"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_json(value: CreateDataAutomationProjectRequest) -> dict:
         import capo_bedrock_data_automation.types.data_automation_project_type
 
         out["projectType"] = (
-            capo_bedrock_data_automation.types.data_automation_project_type.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_type._serialize_json(
                 value["project_type"]
             )
         )
     import capo_bedrock_data_automation.types.standard_output_configuration
 
     out["standardOutputConfiguration"] = (
-        capo_bedrock_data_automation.types.standard_output_configuration.serialize_json(
+        capo_bedrock_data_automation.types.standard_output_configuration._serialize_json(
             value["standard_output_configuration"]
         )
     )
@@ -81,7 +81,7 @@ def serialize_json(value: CreateDataAutomationProjectRequest) -> dict:
         import capo_bedrock_data_automation.types.custom_output_configuration
 
         out["customOutputConfiguration"] = (
-            capo_bedrock_data_automation.types.custom_output_configuration.serialize_json(
+            capo_bedrock_data_automation.types.custom_output_configuration._serialize_json(
                 value["custom_output_configuration"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: CreateDataAutomationProjectRequest) -> dict:
         import capo_bedrock_data_automation.types.override_configuration
 
         out["overrideConfiguration"] = (
-            capo_bedrock_data_automation.types.override_configuration.serialize_json(
+            capo_bedrock_data_automation.types.override_configuration._serialize_json(
                 value["override_configuration"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: CreateDataAutomationProjectRequest) -> dict:
         import capo_bedrock_data_automation.types.data_automation_library_configuration
 
         out["dataAutomationLibraryConfiguration"] = (
-            capo_bedrock_data_automation.types.data_automation_library_configuration.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_configuration._serialize_json(
                 value["data_automation_library_configuration"]
             )
         )
@@ -107,20 +107,20 @@ def serialize_json(value: CreateDataAutomationProjectRequest) -> dict:
         import capo_bedrock_data_automation.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_bedrock_data_automation.types.encryption_configuration.serialize_json(
+            capo_bedrock_data_automation.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_bedrock_data_automation.types.tag_list
 
-        out["tags"] = capo_bedrock_data_automation.types.tag_list.serialize_json(
+        out["tags"] = capo_bedrock_data_automation.types.tag_list._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateDataAutomationProjectRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataAutomationProjectRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "project_name" in value:
         out["project_name"] = "*** Sensitive Data Redacted ***"

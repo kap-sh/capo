@@ -24,14 +24,14 @@ class ClientCredentialsGrantMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientCredentialsGrantMetadata) -> dict:
+def _serialize_json(value: ClientCredentialsGrantMetadata) -> dict:
     out: dict = {}
     out["BaseEndpoint"] = value["base_endpoint"]
     if "client_credentials_source" in value:
         import capo_quicksight.types.client_credentials_source
 
         out["ClientCredentialsSource"] = (
-            capo_quicksight.types.client_credentials_source.serialize_json(
+            capo_quicksight.types.client_credentials_source._serialize_json(
                 value["client_credentials_source"]
             )
         )
@@ -39,20 +39,20 @@ def serialize_json(value: ClientCredentialsGrantMetadata) -> dict:
         import capo_quicksight.types.client_credentials_details
 
         out["ClientCredentialsDetails"] = (
-            capo_quicksight.types.client_credentials_details.serialize_json(
+            capo_quicksight.types.client_credentials_details._serialize_json(
                 value["client_credentials_details"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ClientCredentialsGrantMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: ClientCredentialsGrantMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_credentials_details" in value:
         import capo_quicksight.types.client_credentials_details
 
         out["client_credentials_details"] = (
-            capo_quicksight.types.client_credentials_details.redact_sensitive(
+            capo_quicksight.types.client_credentials_details._redact_sensitive(
                 value["client_credentials_details"]
             )
         )

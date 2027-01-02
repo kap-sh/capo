@@ -25,12 +25,12 @@ class GetRecordsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRecordsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetRecordsOutput:
     out: GetRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Records") is not None:
         import capo_kinesis.types.record_list
 
-        out["records"] = capo_kinesis.types.record_list.deserialize_aws_json_1_1(
+        out["records"] = capo_kinesis.types.record_list._deserialize_aws_json_1_1(
             data["Records"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetRecordsOutput:
         import capo_kinesis.types.child_shard_list
 
         out["child_shards"] = (
-            capo_kinesis.types.child_shard_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.child_shard_list._deserialize_aws_json_1_1(
                 data["ChildShards"]
             )
         )

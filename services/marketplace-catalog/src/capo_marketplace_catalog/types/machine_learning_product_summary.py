@@ -21,7 +21,7 @@ class MachineLearningProductSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MachineLearningProductSummary:
+def _deserialize_json(data: dict) -> MachineLearningProductSummary:
     out: MachineLearningProductSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProductTitle") is not None:
         out["product_title"] = data["ProductTitle"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> MachineLearningProductSummary:
         import capo_marketplace_catalog.types.machine_learning_product_visibility_string
 
         out["visibility"] = (
-            capo_marketplace_catalog.types.machine_learning_product_visibility_string.deserialize_json(
+            capo_marketplace_catalog.types.machine_learning_product_visibility_string._deserialize_json(
                 data["Visibility"]
             )
         )

@@ -14,7 +14,7 @@ class UserNameOrEmailFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserNameOrEmailFilter) -> dict:
+def _serialize_json(value: UserNameOrEmailFilter) -> dict:
     out: dict = {}
     out["prefix"] = value["prefix"]
     return out

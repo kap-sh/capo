@@ -21,7 +21,7 @@ class Attachment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Attachment:
+def _deserialize_aws_json_1_1(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> Attachment:
     if data.get("details") is not None:
         import capo_ecs.types.attachment_details
 
-        out["details"] = capo_ecs.types.attachment_details.deserialize_aws_json_1_1(
+        out["details"] = capo_ecs.types.attachment_details._deserialize_aws_json_1_1(
             data["details"]
         )
     return out

@@ -9,9 +9,9 @@ DataSourceIdList: TypeAlias = list["capo_kendra.types.data_source_id.DataSourceI
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSourceIdList) -> list:
+def _serialize_aws_json_1_1(value: DataSourceIdList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> DataSourceIdList:
+def _deserialize_aws_json_1_1(data: list) -> DataSourceIdList:
     return [item for item in data if item is not None]

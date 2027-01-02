@@ -19,13 +19,13 @@ class ListDocumentClassifierSummariesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDocumentClassifierSummariesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDocumentClassifierSummariesResponse:
     out: ListDocumentClassifierSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierSummariesList") is not None:
         import capo_comprehend.types.document_classifier_summaries_list
 
         out["document_classifier_summaries_list"] = (
-            capo_comprehend.types.document_classifier_summaries_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_summaries_list._deserialize_aws_json_1_1(
                 data["DocumentClassifierSummariesList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListDocumentClassifierSummariesRespo
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDocumentClassifierSummariesResponse:
+def _deserialize_cbor(data: dict) -> ListDocumentClassifierSummariesResponse:
     out: ListDocumentClassifierSummariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentClassifierSummariesList") is not None:
         import capo_comprehend.types.document_classifier_summaries_list
 
         out["document_classifier_summaries_list"] = (
-            capo_comprehend.types.document_classifier_summaries_list.deserialize_cbor(
+            capo_comprehend.types.document_classifier_summaries_list._deserialize_cbor(
                 data["DocumentClassifierSummariesList"]
             )
         )

@@ -11,7 +11,7 @@ UnprocessedPreparedStatementNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UnprocessedPreparedStatementNameList:
+def _deserialize_json(data: list) -> UnprocessedPreparedStatementNameList:
     import capo_athena.types.unprocessed_prepared_statement_name
 
     out: UnprocessedPreparedStatementNameList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> UnprocessedPreparedStatementNameList:
         if item is None:
             continue
         out.append(
-            capo_athena.types.unprocessed_prepared_statement_name.deserialize_json(item)
+            capo_athena.types.unprocessed_prepared_statement_name._deserialize_json(
+                item
+            )
         )
     return out

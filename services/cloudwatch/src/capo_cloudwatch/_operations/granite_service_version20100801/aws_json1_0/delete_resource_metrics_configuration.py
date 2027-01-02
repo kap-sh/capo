@@ -29,7 +29,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceNotFoundException":
-            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_cloudwatch.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -97,7 +97,7 @@ def build_request(
         "GraniteServiceVersion20100801.DeleteResourceMetricsConfiguration"
     )
     body: bytes | None = json.dumps(
-        capo_cloudwatch.types.delete_resource_metrics_configuration_input.serialize_aws_json_1_0(
+        capo_cloudwatch.types.delete_resource_metrics_configuration_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

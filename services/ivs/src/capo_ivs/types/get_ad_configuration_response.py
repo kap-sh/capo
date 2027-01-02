@@ -14,12 +14,12 @@ class GetAdConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAdConfigurationResponse:
+def _deserialize_json(data: dict) -> GetAdConfigurationResponse:
     out: GetAdConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("adConfiguration") is not None:
         import capo_ivs.types.ad_configuration
 
-        out["ad_configuration"] = capo_ivs.types.ad_configuration.deserialize_json(
+        out["ad_configuration"] = capo_ivs.types.ad_configuration._deserialize_json(
             data["adConfiguration"]
         )
     return out

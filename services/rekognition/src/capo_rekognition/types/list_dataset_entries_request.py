@@ -36,14 +36,14 @@ class ListDatasetEntriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDatasetEntriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDatasetEntriesRequest) -> dict:
     out: dict = {}
     out["DatasetArn"] = value["dataset_arn"]
     if "contains_labels" in value:
         import capo_rekognition.types.dataset_labels
 
         out["ContainsLabels"] = (
-            capo_rekognition.types.dataset_labels.serialize_aws_json_1_1(
+            capo_rekognition.types.dataset_labels._serialize_aws_json_1_1(
                 value["contains_labels"]
             )
         )

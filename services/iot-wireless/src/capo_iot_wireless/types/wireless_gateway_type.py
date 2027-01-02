@@ -7,9 +7,9 @@ WirelessGatewayType: TypeAlias = Literal["LoRaWAN",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessGatewayType) -> str:
+def _serialize_json(value: WirelessGatewayType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WirelessGatewayType:
+def _deserialize_json(data: str) -> WirelessGatewayType:
     return cast(WirelessGatewayType, data)

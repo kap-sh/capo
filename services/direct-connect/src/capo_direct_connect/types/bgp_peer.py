@@ -52,7 +52,7 @@ class BGPPeer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BGPPeer:
+def _deserialize_aws_json_1_1(data: dict) -> BGPPeer:
     out: BGPPeer = {}  # type: ignore[typeddict-item]
     if data.get("bgpPeerId") is not None:
         out["bgp_peer_id"] = data["bgpPeerId"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> BGPPeer:
         import capo_direct_connect.types.address_family
 
         out["address_family"] = (
-            capo_direct_connect.types.address_family.deserialize_aws_json_1_1(
+            capo_direct_connect.types.address_family._deserialize_aws_json_1_1(
                 data["addressFamily"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> BGPPeer:
         import capo_direct_connect.types.bgp_peer_state
 
         out["bgp_peer_state"] = (
-            capo_direct_connect.types.bgp_peer_state.deserialize_aws_json_1_1(
+            capo_direct_connect.types.bgp_peer_state._deserialize_aws_json_1_1(
                 data["bgpPeerState"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> BGPPeer:
         import capo_direct_connect.types.bgp_status
 
         out["bgp_status"] = (
-            capo_direct_connect.types.bgp_status.deserialize_aws_json_1_1(
+            capo_direct_connect.types.bgp_status._deserialize_aws_json_1_1(
                 data["bgpStatus"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> BGPPeer:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BGPPeer:
+def _deserialize_cbor(data: dict) -> BGPPeer:
     out: BGPPeer = {}  # type: ignore[typeddict-item]
     if data.get("bgpPeerId") is not None:
         out["bgp_peer_id"] = data["bgpPeerId"]
@@ -116,7 +116,7 @@ def deserialize_cbor(data: dict) -> BGPPeer:
         import capo_direct_connect.types.address_family
 
         out["address_family"] = (
-            capo_direct_connect.types.address_family.deserialize_cbor(
+            capo_direct_connect.types.address_family._deserialize_cbor(
                 data["addressFamily"]
             )
         )
@@ -128,14 +128,14 @@ def deserialize_cbor(data: dict) -> BGPPeer:
         import capo_direct_connect.types.bgp_peer_state
 
         out["bgp_peer_state"] = (
-            capo_direct_connect.types.bgp_peer_state.deserialize_cbor(
+            capo_direct_connect.types.bgp_peer_state._deserialize_cbor(
                 data["bgpPeerState"]
             )
         )
     if data.get("bgpStatus") is not None:
         import capo_direct_connect.types.bgp_status
 
-        out["bgp_status"] = capo_direct_connect.types.bgp_status.deserialize_cbor(
+        out["bgp_status"] = capo_direct_connect.types.bgp_status._deserialize_cbor(
             data["bgpStatus"]
         )
     if data.get("awsDeviceV2") is not None:

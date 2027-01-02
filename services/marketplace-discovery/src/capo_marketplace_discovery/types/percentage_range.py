@@ -18,7 +18,7 @@ class PercentageRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PercentageRange:
+def _deserialize_json(data: dict) -> PercentageRange:
     out: PercentageRange = {}  # type: ignore[typeddict-item]
     if data.get("minimumValue") is not None:
         out["minimum_value"] = data["minimumValue"]

@@ -62,7 +62,7 @@ class RegistryRecordSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegistryRecordSummary:
+def _deserialize_json(data: dict) -> RegistryRecordSummary:
     out: RegistryRecordSummary = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:
         out["registry_arn"] = data["registryArn"]
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
     if data.get("recordType") is not None:
         import capo_agent_registry.types.record_type
 
-        out["record_type"] = capo_agent_registry.types.record_type.deserialize_json(
+        out["record_type"] = capo_agent_registry.types.record_type._deserialize_json(
             data["recordType"]
         )
     else:
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
     if data.get("descriptors") is not None:
         import capo_agent_registry.types.descriptors
 
-        out["descriptors"] = capo_agent_registry.types.descriptors.deserialize_json(
+        out["descriptors"] = capo_agent_registry.types.descriptors._deserialize_json(
             data["descriptors"]
         )
     else:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
         import capo_agent_registry.types.registry_record_status
 
         out["status"] = (
-            capo_agent_registry.types.registry_record_status.deserialize_json(
+            capo_agent_registry.types.registry_record_status._deserialize_json(
                 data["status"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
     if data.get("createdAt") is not None:
         import capo_agent_registry.types.date_timestamp
 
-        out["created_at"] = capo_agent_registry.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_agent_registry.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
     if data.get("updatedAt") is not None:
         import capo_agent_registry.types.date_timestamp
 
-        out["updated_at"] = capo_agent_registry.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_agent_registry.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -148,21 +148,21 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
         import capo_agent_registry.types.registry_record_artifact_download
 
         out["artifact"] = (
-            capo_agent_registry.types.registry_record_artifact_download.deserialize_json(
+            capo_agent_registry.types.registry_record_artifact_download._deserialize_json(
                 data["artifact"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RegistryRecordSummary) -> dict[str, Any]:
+def _redact_sensitive(value: RegistryRecordSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
     if "descriptors" in value:
         import capo_agent_registry.types.descriptors
 
-        out["descriptors"] = capo_agent_registry.types.descriptors.redact_sensitive(
+        out["descriptors"] = capo_agent_registry.types.descriptors._redact_sensitive(
             value["descriptors"]
         )
     if "custom_metadata" in value:
@@ -171,7 +171,7 @@ def redact_sensitive(value: RegistryRecordSummary) -> dict[str, Any]:
         import capo_agent_registry.types.registry_record_artifact_download
 
         out["artifact"] = (
-            capo_agent_registry.types.registry_record_artifact_download.redact_sensitive(
+            capo_agent_registry.types.registry_record_artifact_download._redact_sensitive(
                 value["artifact"]
             )
         )

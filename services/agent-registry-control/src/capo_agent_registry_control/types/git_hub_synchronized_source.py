@@ -20,7 +20,7 @@ class GitHubSynchronizedSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GitHubSynchronizedSource:
+def _deserialize_json(data: dict) -> GitHubSynchronizedSource:
     out: GitHubSynchronizedSource = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> GitHubSynchronizedSource:
         import capo_agent_registry_control.types.date_timestamp
 
         out["synchronized_at"] = (
-            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+            capo_agent_registry_control.types.date_timestamp._deserialize_json(
                 data["synchronizedAt"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GitHubSynchronizedSource:
     return out
 
 
-def redact_sensitive(value: GitHubSynchronizedSource) -> dict[str, Any]:
+def _redact_sensitive(value: GitHubSynchronizedSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

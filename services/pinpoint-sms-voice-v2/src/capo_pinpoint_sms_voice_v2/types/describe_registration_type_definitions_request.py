@@ -27,13 +27,13 @@ class DescribeRegistrationTypeDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRegistrationTypeDefinitionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeRegistrationTypeDefinitionsRequest) -> dict:
     out: dict = {}
     if "registration_types" in value:
         import capo_pinpoint_sms_voice_v2.types.registration_type_list
 
         out["RegistrationTypes"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_type_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_type_list._serialize_aws_json_1_0(
                 value["registration_types"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: DescribeRegistrationTypeDefinitionsRequest) ->
         import capo_pinpoint_sms_voice_v2.types.registration_type_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_type_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_type_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

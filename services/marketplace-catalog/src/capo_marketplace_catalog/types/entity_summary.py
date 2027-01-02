@@ -89,7 +89,7 @@ class EntitySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EntitySummary:
+def _deserialize_json(data: dict) -> EntitySummary:
     out: EntitySummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> EntitySummary:
         import capo_marketplace_catalog.types.ami_product_summary
 
         out["ami_product_summary"] = (
-            capo_marketplace_catalog.types.ami_product_summary.deserialize_json(
+            capo_marketplace_catalog.types.ami_product_summary._deserialize_json(
                 data["AmiProductSummary"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> EntitySummary:
         import capo_marketplace_catalog.types.container_product_summary
 
         out["container_product_summary"] = (
-            capo_marketplace_catalog.types.container_product_summary.deserialize_json(
+            capo_marketplace_catalog.types.container_product_summary._deserialize_json(
                 data["ContainerProductSummary"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> EntitySummary:
         import capo_marketplace_catalog.types.data_product_summary
 
         out["data_product_summary"] = (
-            capo_marketplace_catalog.types.data_product_summary.deserialize_json(
+            capo_marketplace_catalog.types.data_product_summary._deserialize_json(
                 data["DataProductSummary"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> EntitySummary:
         import capo_marketplace_catalog.types.saa_s_product_summary
 
         out["saa_s_product_summary"] = (
-            capo_marketplace_catalog.types.saa_s_product_summary.deserialize_json(
+            capo_marketplace_catalog.types.saa_s_product_summary._deserialize_json(
                 data["SaaSProductSummary"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> EntitySummary:
         import capo_marketplace_catalog.types.offer_summary
 
         out["offer_summary"] = (
-            capo_marketplace_catalog.types.offer_summary.deserialize_json(
+            capo_marketplace_catalog.types.offer_summary._deserialize_json(
                 data["OfferSummary"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> EntitySummary:
         import capo_marketplace_catalog.types.principal_offer_summary
 
         out["principal_offer_summary"] = (
-            capo_marketplace_catalog.types.principal_offer_summary.deserialize_json(
+            capo_marketplace_catalog.types.principal_offer_summary._deserialize_json(
                 data["PrincipalOfferSummary"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> EntitySummary:
         import capo_marketplace_catalog.types.resale_authorization_summary
 
         out["resale_authorization_summary"] = (
-            capo_marketplace_catalog.types.resale_authorization_summary.deserialize_json(
+            capo_marketplace_catalog.types.resale_authorization_summary._deserialize_json(
                 data["ResaleAuthorizationSummary"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> EntitySummary:
         import capo_marketplace_catalog.types.machine_learning_product_summary
 
         out["machine_learning_product_summary"] = (
-            capo_marketplace_catalog.types.machine_learning_product_summary.deserialize_json(
+            capo_marketplace_catalog.types.machine_learning_product_summary._deserialize_json(
                 data["MachineLearningProductSummary"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> EntitySummary:
         import capo_marketplace_catalog.types.offer_set_summary
 
         out["offer_set_summary"] = (
-            capo_marketplace_catalog.types.offer_set_summary.deserialize_json(
+            capo_marketplace_catalog.types.offer_set_summary._deserialize_json(
                 data["OfferSetSummary"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> EntitySummary:
         import capo_marketplace_catalog.types.express_private_offer_configuration_summary
 
         out["express_private_offer_configuration_summary"] = (
-            capo_marketplace_catalog.types.express_private_offer_configuration_summary.deserialize_json(
+            capo_marketplace_catalog.types.express_private_offer_configuration_summary._deserialize_json(
                 data["ExpressPrivateOfferConfigurationSummary"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> EntitySummary:
         import capo_marketplace_catalog.types.subsidiary_authorization_summary
 
         out["subsidiary_authorization_summary"] = (
-            capo_marketplace_catalog.types.subsidiary_authorization_summary.deserialize_json(
+            capo_marketplace_catalog.types.subsidiary_authorization_summary._deserialize_json(
                 data["SubsidiaryAuthorizationSummary"]
             )
         )

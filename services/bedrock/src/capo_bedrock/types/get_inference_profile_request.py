@@ -21,6 +21,6 @@ class GetInferenceProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInferenceProfileRequest) -> dict:
+def _serialize_json(value: GetInferenceProfileRequest) -> dict:
     out: dict = {}
     return out

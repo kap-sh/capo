@@ -20,24 +20,24 @@ class ExcludePeriodConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExcludePeriodConfiguration) -> dict:
+def _serialize_json(value: ExcludePeriodConfiguration) -> dict:
     out: dict = {}
     out["Amount"] = value["amount"]
     import capo_quicksight.types.time_granularity
 
-    out["Granularity"] = capo_quicksight.types.time_granularity.serialize_json(
+    out["Granularity"] = capo_quicksight.types.time_granularity._serialize_json(
         value["granularity"]
     )
     if "status" in value:
         import capo_quicksight.types.widget_status
 
-        out["Status"] = capo_quicksight.types.widget_status.serialize_json(
+        out["Status"] = capo_quicksight.types.widget_status._serialize_json(
             value["status"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExcludePeriodConfiguration:
+def _deserialize_json(data: dict) -> ExcludePeriodConfiguration:
     out: ExcludePeriodConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Amount") is not None:
         out["amount"] = data["Amount"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ExcludePeriodConfiguration:
     if data.get("Granularity") is not None:
         import capo_quicksight.types.time_granularity
 
-        out["granularity"] = capo_quicksight.types.time_granularity.deserialize_json(
+        out["granularity"] = capo_quicksight.types.time_granularity._deserialize_json(
             data["Granularity"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ExcludePeriodConfiguration:
     if data.get("Status") is not None:
         import capo_quicksight.types.widget_status
 
-        out["status"] = capo_quicksight.types.widget_status.deserialize_json(
+        out["status"] = capo_quicksight.types.widget_status._deserialize_json(
             data["Status"]
         )
     return out

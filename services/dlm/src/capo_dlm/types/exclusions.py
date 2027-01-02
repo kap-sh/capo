@@ -24,7 +24,7 @@ class Exclusions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Exclusions) -> dict:
+def _serialize_json(value: Exclusions) -> dict:
     out: dict = {}
     if "exclude_boot_volumes" in value:
         out["ExcludeBootVolumes"] = value["exclude_boot_volumes"]
@@ -32,20 +32,20 @@ def serialize_json(value: Exclusions) -> dict:
         import capo_dlm.types.exclude_volume_types_list
 
         out["ExcludeVolumeTypes"] = (
-            capo_dlm.types.exclude_volume_types_list.serialize_json(
+            capo_dlm.types.exclude_volume_types_list._serialize_json(
                 value["exclude_volume_types"]
             )
         )
     if "exclude_tags" in value:
         import capo_dlm.types.exclude_tags_list
 
-        out["ExcludeTags"] = capo_dlm.types.exclude_tags_list.serialize_json(
+        out["ExcludeTags"] = capo_dlm.types.exclude_tags_list._serialize_json(
             value["exclude_tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Exclusions:
+def _deserialize_json(data: dict) -> Exclusions:
     out: Exclusions = {}  # type: ignore[typeddict-item]
     if data.get("ExcludeBootVolumes") is not None:
         out["exclude_boot_volumes"] = data["ExcludeBootVolumes"]
@@ -53,14 +53,14 @@ def deserialize_json(data: dict) -> Exclusions:
         import capo_dlm.types.exclude_volume_types_list
 
         out["exclude_volume_types"] = (
-            capo_dlm.types.exclude_volume_types_list.deserialize_json(
+            capo_dlm.types.exclude_volume_types_list._deserialize_json(
                 data["ExcludeVolumeTypes"]
             )
         )
     if data.get("ExcludeTags") is not None:
         import capo_dlm.types.exclude_tags_list
 
-        out["exclude_tags"] = capo_dlm.types.exclude_tags_list.deserialize_json(
+        out["exclude_tags"] = capo_dlm.types.exclude_tags_list._deserialize_json(
             data["ExcludeTags"]
         )
     return out

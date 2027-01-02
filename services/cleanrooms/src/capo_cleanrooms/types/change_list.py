@@ -9,12 +9,12 @@ ChangeList: TypeAlias = list["capo_cleanrooms.types.change.Change"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChangeList:
+def _deserialize_json(data: list) -> ChangeList:
     import capo_cleanrooms.types.change
 
     out: ChangeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanrooms.types.change.deserialize_json(item))
+        out.append(capo_cleanrooms.types.change._deserialize_json(item))
     return out

@@ -24,7 +24,7 @@ class PutRecordsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutRecordsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PutRecordsOutput:
     out: PutRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("FailedRecordCount") is not None:
         out["failed_record_count"] = data["FailedRecordCount"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutRecordsOutput:
         import capo_kinesis.types.put_records_result_entry_list
 
         out["records"] = (
-            capo_kinesis.types.put_records_result_entry_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.put_records_result_entry_list._deserialize_aws_json_1_1(
                 data["Records"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutRecordsOutput:
         import capo_kinesis.types.encryption_type
 
         out["encryption_type"] = (
-            capo_kinesis.types.encryption_type.deserialize_aws_json_1_1(
+            capo_kinesis.types.encryption_type._deserialize_aws_json_1_1(
                 data["EncryptionType"]
             )
         )

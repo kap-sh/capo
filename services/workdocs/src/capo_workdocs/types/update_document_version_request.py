@@ -27,20 +27,20 @@ class UpdateDocumentVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDocumentVersionRequest) -> dict:
+def _serialize_json(value: UpdateDocumentVersionRequest) -> dict:
     out: dict = {}
     if "version_status" in value:
         import capo_workdocs.types.document_version_status
 
         out["VersionStatus"] = (
-            capo_workdocs.types.document_version_status.serialize_json(
+            capo_workdocs.types.document_version_status._serialize_json(
                 value["version_status"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateDocumentVersionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDocumentVersionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"

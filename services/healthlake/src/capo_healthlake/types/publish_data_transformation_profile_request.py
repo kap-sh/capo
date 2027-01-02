@@ -27,12 +27,12 @@ class PublishDataTransformationProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PublishDataTransformationProfileRequest) -> dict:
+def _serialize_aws_json_1_0(value: PublishDataTransformationProfileRequest) -> dict:
     out: dict = {}
     out["ProfileId"] = value["profile_id"]
     import capo_healthlake.types.source_format
 
-    out["SourceFormat"] = capo_healthlake.types.source_format.serialize_aws_json_1_0(
+    out["SourceFormat"] = capo_healthlake.types.source_format._serialize_aws_json_1_0(
         value["source_format"]
     )
     if "from_existing_version" in value:

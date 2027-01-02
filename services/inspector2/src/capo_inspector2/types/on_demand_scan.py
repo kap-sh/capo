@@ -34,7 +34,7 @@ class OnDemandScan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OnDemandScan:
+def _deserialize_json(data: dict) -> OnDemandScan:
     out: OnDemandScan = {}  # type: ignore[typeddict-item]
     if data.get("scanId") is not None:
         out["scan_id"] = data["scanId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> OnDemandScan:
         import capo_inspector2.types.on_demand_resource_type
 
         out["resource_type"] = (
-            capo_inspector2.types.on_demand_resource_type.deserialize_json(
+            capo_inspector2.types.on_demand_resource_type._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> OnDemandScan:
         import capo_inspector2.types.on_demand_scan_status
 
         out["scan_status"] = (
-            capo_inspector2.types.on_demand_scan_status.deserialize_json(
+            capo_inspector2.types.on_demand_scan_status._deserialize_json(
                 data["scanStatus"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> OnDemandScan:
         import capo_inspector2.types.on_demand_scan_status_reason
 
         out["scan_status_reason"] = (
-            capo_inspector2.types.on_demand_scan_status_reason.deserialize_json(
+            capo_inspector2.types.on_demand_scan_status_reason._deserialize_json(
                 data["scanStatusReason"]
             )
         )

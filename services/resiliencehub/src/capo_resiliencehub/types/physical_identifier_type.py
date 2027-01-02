@@ -9,9 +9,9 @@ PhysicalIdentifierType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhysicalIdentifierType) -> str:
+def _serialize_json(value: PhysicalIdentifierType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PhysicalIdentifierType:
+def _deserialize_json(data: str) -> PhysicalIdentifierType:
     return cast(PhysicalIdentifierType, data)

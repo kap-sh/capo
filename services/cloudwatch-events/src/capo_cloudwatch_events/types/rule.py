@@ -46,7 +46,7 @@ class Rule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Rule:
+def _deserialize_aws_json_1_1(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,8 +57,10 @@ def deserialize_aws_json_1_1(data: dict) -> Rule:
     if data.get("State") is not None:
         import capo_cloudwatch_events.types.rule_state
 
-        out["state"] = capo_cloudwatch_events.types.rule_state.deserialize_aws_json_1_1(
-            data["State"]
+        out["state"] = (
+            capo_cloudwatch_events.types.rule_state._deserialize_aws_json_1_1(
+                data["State"]
+            )
         )
     if data.get("Description") is not None:
         out["description"] = data["Description"]

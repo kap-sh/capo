@@ -140,7 +140,7 @@ class IoTJobsDataPlaneClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[IoTJobsDataPlaneClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -222,7 +222,7 @@ class IoTJobsDataPlaneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJobExecution")
         )
         input_: capo_iot_jobs_data_plane.types.describe_job_execution_request.DescribeJobExecutionRequest = {
@@ -276,7 +276,7 @@ class IoTJobsDataPlaneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPendingJobExecutions")
         )
         input_: capo_iot_jobs_data_plane.types.get_pending_job_executions_request.GetPendingJobExecutionsRequest = {
@@ -340,7 +340,7 @@ class IoTJobsDataPlaneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCommandExecution")
         )
         input_: capo_iot_jobs_data_plane.types.start_command_execution_request.StartCommandExecutionRequest = {
@@ -405,7 +405,7 @@ class IoTJobsDataPlaneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartNextPendingJobExecution")
         )
         input_: capo_iot_jobs_data_plane.types.start_next_pending_job_execution_request.StartNextPendingJobExecutionRequest = {
@@ -487,7 +487,7 @@ class IoTJobsDataPlaneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJobExecution")
         )
         input_: capo_iot_jobs_data_plane.types.update_job_execution_request.UpdateJobExecutionRequest = {

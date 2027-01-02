@@ -21,12 +21,12 @@ class EvaluationFormTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormTargetConfiguration) -> dict:
+def _serialize_json(value: EvaluationFormTargetConfiguration) -> dict:
     out: dict = {}
     import capo_connect.types.contact_interaction_type
 
     out["ContactInteractionType"] = (
-        capo_connect.types.contact_interaction_type.serialize_json(
+        capo_connect.types.contact_interaction_type._serialize_json(
             value["contact_interaction_type"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_json(value: EvaluationFormTargetConfiguration) -> dict:
         import capo_connect.types.evaluation_form_automated_participant_role
 
         out["AutomatedParticipantRole"] = (
-            capo_connect.types.evaluation_form_automated_participant_role.serialize_json(
+            capo_connect.types.evaluation_form_automated_participant_role._serialize_json(
                 value["automated_participant_role"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormTargetConfiguration:
+def _deserialize_json(data: dict) -> EvaluationFormTargetConfiguration:
     out: EvaluationFormTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ContactInteractionType") is not None:
         import capo_connect.types.contact_interaction_type
 
         out["contact_interaction_type"] = (
-            capo_connect.types.contact_interaction_type.deserialize_json(
+            capo_connect.types.contact_interaction_type._deserialize_json(
                 data["ContactInteractionType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> EvaluationFormTargetConfiguration:
         import capo_connect.types.evaluation_form_automated_participant_role
 
         out["automated_participant_role"] = (
-            capo_connect.types.evaluation_form_automated_participant_role.deserialize_json(
+            capo_connect.types.evaluation_form_automated_participant_role._deserialize_json(
                 data["AutomatedParticipantRole"]
             )
         )

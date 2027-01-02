@@ -22,7 +22,7 @@ class TopicRefreshDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TopicRefreshDetails:
+def _deserialize_json(data: dict) -> TopicRefreshDetails:
     out: TopicRefreshDetails = {}  # type: ignore[typeddict-item]
     if data.get("RefreshArn") is not None:
         out["refresh_arn"] = data["RefreshArn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> TopicRefreshDetails:
         import capo_quicksight.types.topic_refresh_status
 
         out["refresh_status"] = (
-            capo_quicksight.types.topic_refresh_status.deserialize_json(
+            capo_quicksight.types.topic_refresh_status._deserialize_json(
                 data["RefreshStatus"]
             )
         )

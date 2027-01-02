@@ -13,10 +13,10 @@ class StopPipelineResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopPipelineResponse:
+def _deserialize_json(data: dict) -> StopPipelineResponse:
     out: StopPipelineResponse = {}  # type: ignore[typeddict-item]
     if data.get("Pipeline") is not None:
         import capo_osis.types.pipeline
 
-        out["pipeline"] = capo_osis.types.pipeline.deserialize_json(data["Pipeline"])
+        out["pipeline"] = capo_osis.types.pipeline._deserialize_json(data["Pipeline"])
     return out

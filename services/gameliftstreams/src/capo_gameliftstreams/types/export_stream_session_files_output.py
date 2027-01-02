@@ -8,6 +8,6 @@ class ExportStreamSessionFilesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportStreamSessionFilesOutput:
+def _deserialize_json(data: dict) -> ExportStreamSessionFilesOutput:
     out: ExportStreamSessionFilesOutput = {}  # type: ignore[typeddict-item]
     return out

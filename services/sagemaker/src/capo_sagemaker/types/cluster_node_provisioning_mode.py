@@ -6,9 +6,9 @@ ClusterNodeProvisioningMode: TypeAlias = Literal["Continuous",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterNodeProvisioningMode) -> str:
+def _serialize_aws_json_1_1(value: ClusterNodeProvisioningMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ClusterNodeProvisioningMode:
+def _deserialize_aws_json_1_1(data: str) -> ClusterNodeProvisioningMode:
     return cast(ClusterNodeProvisioningMode, data)

@@ -36,13 +36,13 @@ class EksAttemptDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EksAttemptDetail:
+def _deserialize_json(data: dict) -> EksAttemptDetail:
     out: EksAttemptDetail = {}  # type: ignore[typeddict-item]
     if data.get("containers") is not None:
         import capo_batch.types.eks_attempt_container_details
 
         out["containers"] = (
-            capo_batch.types.eks_attempt_container_details.deserialize_json(
+            capo_batch.types.eks_attempt_container_details._deserialize_json(
                 data["containers"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> EksAttemptDetail:
         import capo_batch.types.eks_attempt_container_details
 
         out["init_containers"] = (
-            capo_batch.types.eks_attempt_container_details.deserialize_json(
+            capo_batch.types.eks_attempt_container_details._deserialize_json(
                 data["initContainers"]
             )
         )

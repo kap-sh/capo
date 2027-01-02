@@ -290,7 +290,7 @@ class LicenseManagerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[LicenseManagerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -363,7 +363,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptGrant")
         )
         input_: capo_license_manager.types.accept_grant_request.AcceptGrantRequest = {
@@ -417,7 +417,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckInLicense")
         )
         input_: capo_license_manager.types.check_in_license_request.CheckInLicenseRequest = {
@@ -486,7 +486,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckoutBorrowLicense")
         )
         input_: capo_license_manager.types.checkout_borrow_license_request.CheckoutBorrowLicenseRequest = {
@@ -559,7 +559,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckoutLicense")
         )
         input_: capo_license_manager.types.checkout_license_request.CheckoutLicenseRequest = {
@@ -634,7 +634,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGrant")
         )
         input_: capo_license_manager.types.create_grant_request.CreateGrantRequest = {
@@ -714,7 +714,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGrantVersion")
         )
         input_: capo_license_manager.types.create_grant_version_request.CreateGrantVersionRequest = {
@@ -802,7 +802,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicense")
         )
         input_: capo_license_manager.types.create_license_request.CreateLicenseRequest = {
@@ -881,7 +881,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseAssetGroup")
         )
         input_: capo_license_manager.types.create_license_asset_group_request.CreateLicenseAssetGroupRequest = {
@@ -950,7 +950,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseAssetRuleset")
         )
         input_: capo_license_manager.types.create_license_asset_ruleset_request.CreateLicenseAssetRulesetRequest = {
@@ -1032,7 +1032,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseConfiguration")
         )
         input_: capo_license_manager.types.create_license_configuration_request.CreateLicenseConfigurationRequest = {
@@ -1103,7 +1103,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseConversionTaskForResource")
         )
         input_: capo_license_manager.types.create_license_conversion_task_for_resource_request.CreateLicenseConversionTaskForResourceRequest = {
@@ -1169,7 +1169,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseManagerReportGenerator")
         )
         input_: capo_license_manager.types.create_license_manager_report_generator_request.CreateLicenseManagerReportGeneratorRequest = {
@@ -1255,7 +1255,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseVersion")
         )
         input_: capo_license_manager.types.create_license_version_request.CreateLicenseVersionRequest = {
@@ -1334,7 +1334,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateToken")
         )
         input_: capo_license_manager.types.create_token_request.CreateTokenRequest = {
@@ -1398,7 +1398,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGrant")
         )
         input_: capo_license_manager.types.delete_grant_request.DeleteGrantRequest = {
@@ -1455,7 +1455,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicense")
         )
         input_: capo_license_manager.types.delete_license_request.DeleteLicenseRequest = {
@@ -1506,7 +1506,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicenseAssetGroup")
         )
         input_: capo_license_manager.types.delete_license_asset_group_request.DeleteLicenseAssetGroupRequest = {
@@ -1556,7 +1556,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicenseAssetRuleset")
         )
         input_: capo_license_manager.types.delete_license_asset_ruleset_request.DeleteLicenseAssetRulesetRequest = {
@@ -1605,7 +1605,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicenseConfiguration")
         )
         input_: capo_license_manager.types.delete_license_configuration_request.DeleteLicenseConfigurationRequest = {
@@ -1657,7 +1657,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicenseManagerReportGenerator")
         )
         input_: capo_license_manager.types.delete_license_manager_report_generator_request.DeleteLicenseManagerReportGeneratorRequest = {
@@ -1708,7 +1708,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteToken")
         )
         input_: capo_license_manager.types.delete_token_request.DeleteTokenRequest = {
@@ -1761,7 +1761,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExtendLicenseConsumption")
         )
         input_: capo_license_manager.types.extend_license_consumption_request.ExtendLicenseConsumptionRequest = {
@@ -1816,7 +1816,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessToken")
         )
         input_: capo_license_manager.types.get_access_token_request.GetAccessTokenRequest = {
@@ -1871,7 +1871,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGrant")
         )
         input_: capo_license_manager.types.get_grant_request.GetGrantRequest = {
@@ -1925,7 +1925,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicense")
         )
         input_: capo_license_manager.types.get_license_request.GetLicenseRequest = {
@@ -1977,7 +1977,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseAssetGroup")
         )
         input_: capo_license_manager.types.get_license_asset_group_request.GetLicenseAssetGroupRequest = {
@@ -2027,7 +2027,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseAssetRuleset")
         )
         input_: capo_license_manager.types.get_license_asset_ruleset_request.GetLicenseAssetRulesetRequest = {
@@ -2076,7 +2076,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseConfiguration")
         )
         input_: capo_license_manager.types.get_license_configuration_request.GetLicenseConfigurationRequest = {
@@ -2125,7 +2125,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseConversionTask")
         )
         input_: capo_license_manager.types.get_license_conversion_task_request.GetLicenseConversionTaskRequest = {
@@ -2177,7 +2177,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseManagerReportGenerator")
         )
         input_: capo_license_manager.types.get_license_manager_report_generator_request.GetLicenseManagerReportGeneratorRequest = {
@@ -2229,7 +2229,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseUsage")
         )
         input_: capo_license_manager.types.get_license_usage_request.GetLicenseUsageRequest = {
@@ -2271,7 +2271,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceSettings")
         )
         input_: capo_license_manager.types.get_service_settings_request.GetServiceSettingsRequest = {}
@@ -2327,7 +2327,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssetsForLicenseAssetGroup")
         )
         input_: capo_license_manager.types.list_assets_for_license_asset_group_request.ListAssetsForLicenseAssetGroupRequest = {
@@ -2388,7 +2388,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAssociationsForLicenseConfiguration"),
         )
@@ -2452,7 +2452,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDistributedGrants")
         )
         input_: capo_license_manager.types.list_distributed_grants_request.ListDistributedGrantsRequest = {}
@@ -2513,7 +2513,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListFailuresForLicenseConfigurationOperations"),
         )
@@ -2574,7 +2574,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseAssetGroups")
         )
         input_: capo_license_manager.types.list_license_asset_groups_request.ListLicenseAssetGroupsRequest = {}
@@ -2638,7 +2638,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseAssetRulesets")
         )
         input_: capo_license_manager.types.list_license_asset_rulesets_request.ListLicenseAssetRulesetsRequest = {}
@@ -2706,7 +2706,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseConfigurations")
         )
         input_: capo_license_manager.types.list_license_configurations_request.ListLicenseConfigurationsRequest = {}
@@ -2772,7 +2772,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListLicenseConfigurationsForOrganization"),
         )
@@ -2834,7 +2834,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseConversionTasks")
         )
         input_: capo_license_manager.types.list_license_conversion_tasks_request.ListLicenseConversionTasksRequest = {}
@@ -2896,7 +2896,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseManagerReportGenerators")
         )
         input_: capo_license_manager.types.list_license_manager_report_generators_request.ListLicenseManagerReportGeneratorsRequest = {}
@@ -2958,7 +2958,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenses")
         )
         input_: capo_license_manager.types.list_licenses_request.ListLicensesRequest = {}
@@ -3019,7 +3019,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseSpecificationsForResource")
         )
         input_: capo_license_manager.types.list_license_specifications_for_resource_request.ListLicenseSpecificationsForResourceRequest = {
@@ -3078,7 +3078,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseVersions")
         )
         input_: capo_license_manager.types.list_license_versions_request.ListLicenseVersionsRequest = {
@@ -3141,7 +3141,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReceivedGrants")
         )
         input_: capo_license_manager.types.list_received_grants_request.ListReceivedGrantsRequest = {}
@@ -3206,7 +3206,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReceivedGrantsForOrganization")
         )
         input_: capo_license_manager.types.list_received_grants_for_organization_request.ListReceivedGrantsForOrganizationRequest = {
@@ -3271,7 +3271,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReceivedLicenses")
         )
         input_: capo_license_manager.types.list_received_licenses_request.ListReceivedLicensesRequest = {}
@@ -3334,7 +3334,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReceivedLicensesForOrganization")
         )
         input_: capo_license_manager.types.list_received_licenses_for_organization_request.ListReceivedLicensesForOrganizationRequest = {}
@@ -3397,7 +3397,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceInventory")
         )
         input_: capo_license_manager.types.list_resource_inventory_request.ListResourceInventoryRequest = {}
@@ -3451,7 +3451,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_license_manager.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3508,7 +3508,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTokens")
         )
         input_: capo_license_manager.types.list_tokens_request.ListTokensRequest = {}
@@ -3572,7 +3572,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsageForLicenseConfiguration")
         )
         input_: capo_license_manager.types.list_usage_for_license_configuration_request.ListUsageForLicenseConfigurationRequest = {
@@ -3629,7 +3629,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectGrant")
         )
         input_: capo_license_manager.types.reject_grant_request.RejectGrantRequest = {
@@ -3681,7 +3681,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_license_manager.types.tag_resource_request.TagResourceRequest = {
@@ -3734,7 +3734,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_license_manager.types.untag_resource_request.UntagResourceRequest = {
@@ -3809,7 +3809,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLicenseAssetGroup")
         )
         input_: capo_license_manager.types.update_license_asset_group_request.UpdateLicenseAssetGroupRequest = {
@@ -3885,7 +3885,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLicenseAssetRuleset")
         )
         input_: capo_license_manager.types.update_license_asset_ruleset_request.UpdateLicenseAssetRulesetRequest = {
@@ -3970,7 +3970,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLicenseConfiguration")
         )
         input_: capo_license_manager.types.update_license_configuration_request.UpdateLicenseConfigurationRequest = {
@@ -4052,7 +4052,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLicenseManagerReportGenerator")
         )
         input_: capo_license_manager.types.update_license_manager_report_generator_request.UpdateLicenseManagerReportGeneratorRequest = {
@@ -4119,7 +4119,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLicenseSpecificationsForResource")
         )
         input_: capo_license_manager.types.update_license_specifications_for_resource_request.UpdateLicenseSpecificationsForResourceRequest = {
@@ -4188,7 +4188,7 @@ class LicenseManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceSettings")
         )
         input_: capo_license_manager.types.update_service_settings_request.UpdateServiceSettingsRequest = {}

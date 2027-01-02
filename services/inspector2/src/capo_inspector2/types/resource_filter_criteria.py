@@ -89,13 +89,13 @@ class ResourceFilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceFilterCriteria) -> dict:
+def _serialize_json(value: ResourceFilterCriteria) -> dict:
     out: dict = {}
     if "account_id" in value:
         import capo_inspector2.types.resource_string_filter_list
 
         out["accountId"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["account_id"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["resourceId"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["resource_id"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["resourceType"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["resource_type"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["ecrRepositoryName"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["ecr_repository_name"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["lambdaFunctionName"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["lambda_function_name"]
             )
         )
@@ -135,7 +135,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["ecrImageTags"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["ecr_image_tags"]
             )
         )
@@ -143,7 +143,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_map_filter_list
 
         out["ec2InstanceTags"] = (
-            capo_inspector2.types.resource_map_filter_list.serialize_json(
+            capo_inspector2.types.resource_map_filter_list._serialize_json(
                 value["ec2_instance_tags"]
             )
         )
@@ -151,7 +151,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_map_filter_list
 
         out["lambdaFunctionTags"] = (
-            capo_inspector2.types.resource_map_filter_list.serialize_json(
+            capo_inspector2.types.resource_map_filter_list._serialize_json(
                 value["lambda_function_tags"]
             )
         )
@@ -159,7 +159,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloudProvider"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["cloud_provider"]
             )
         )
@@ -167,7 +167,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloudProviderAccountId"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["cloud_provider_account_id"]
             )
         )
@@ -175,7 +175,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloudProviderOrgId"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["cloud_provider_org_id"]
             )
         )
@@ -183,7 +183,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloudProviderRegion"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["cloud_provider_region"]
             )
         )
@@ -191,7 +191,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_map_filter_list
 
         out["cloudVmInstanceTags"] = (
-            capo_inspector2.types.resource_map_filter_list.serialize_json(
+            capo_inspector2.types.resource_map_filter_list._serialize_json(
                 value["cloud_vm_instance_tags"]
             )
         )
@@ -199,7 +199,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloudContainerImageTags"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["cloud_container_image_tags"]
             )
         )
@@ -207,7 +207,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloudContainerRepositoryName"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["cloud_container_repository_name"]
             )
         )
@@ -215,7 +215,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloudContainerRegistryName"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["cloud_container_registry_name"]
             )
         )
@@ -223,7 +223,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloudServerlessFunctionName"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["cloud_serverless_function_name"]
             )
         )
@@ -231,7 +231,7 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloudServerlessFunctionRuntime"] = (
-            capo_inspector2.types.resource_string_filter_list.serialize_json(
+            capo_inspector2.types.resource_string_filter_list._serialize_json(
                 value["cloud_serverless_function_runtime"]
             )
         )
@@ -239,20 +239,20 @@ def serialize_json(value: ResourceFilterCriteria) -> dict:
         import capo_inspector2.types.resource_map_filter_list
 
         out["cloudServerlessFunctionTags"] = (
-            capo_inspector2.types.resource_map_filter_list.serialize_json(
+            capo_inspector2.types.resource_map_filter_list._serialize_json(
                 value["cloud_serverless_function_tags"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceFilterCriteria:
+def _deserialize_json(data: dict) -> ResourceFilterCriteria:
     out: ResourceFilterCriteria = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         import capo_inspector2.types.resource_string_filter_list
 
         out["account_id"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["accountId"]
             )
         )
@@ -260,7 +260,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["resource_id"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["resourceId"]
             )
         )
@@ -268,7 +268,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["resource_type"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["resourceType"]
             )
         )
@@ -276,7 +276,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["ecr_repository_name"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["ecrRepositoryName"]
             )
         )
@@ -284,7 +284,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["lambda_function_name"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["lambdaFunctionName"]
             )
         )
@@ -292,7 +292,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["ecr_image_tags"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["ecrImageTags"]
             )
         )
@@ -300,7 +300,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_map_filter_list
 
         out["ec2_instance_tags"] = (
-            capo_inspector2.types.resource_map_filter_list.deserialize_json(
+            capo_inspector2.types.resource_map_filter_list._deserialize_json(
                 data["ec2InstanceTags"]
             )
         )
@@ -308,7 +308,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_map_filter_list
 
         out["lambda_function_tags"] = (
-            capo_inspector2.types.resource_map_filter_list.deserialize_json(
+            capo_inspector2.types.resource_map_filter_list._deserialize_json(
                 data["lambdaFunctionTags"]
             )
         )
@@ -316,7 +316,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloud_provider"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["cloudProvider"]
             )
         )
@@ -324,7 +324,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloud_provider_account_id"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["cloudProviderAccountId"]
             )
         )
@@ -332,7 +332,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloud_provider_org_id"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["cloudProviderOrgId"]
             )
         )
@@ -340,7 +340,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloud_provider_region"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["cloudProviderRegion"]
             )
         )
@@ -348,7 +348,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_map_filter_list
 
         out["cloud_vm_instance_tags"] = (
-            capo_inspector2.types.resource_map_filter_list.deserialize_json(
+            capo_inspector2.types.resource_map_filter_list._deserialize_json(
                 data["cloudVmInstanceTags"]
             )
         )
@@ -356,7 +356,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloud_container_image_tags"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["cloudContainerImageTags"]
             )
         )
@@ -364,7 +364,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloud_container_repository_name"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["cloudContainerRepositoryName"]
             )
         )
@@ -372,7 +372,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloud_container_registry_name"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["cloudContainerRegistryName"]
             )
         )
@@ -380,7 +380,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloud_serverless_function_name"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["cloudServerlessFunctionName"]
             )
         )
@@ -388,7 +388,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_string_filter_list
 
         out["cloud_serverless_function_runtime"] = (
-            capo_inspector2.types.resource_string_filter_list.deserialize_json(
+            capo_inspector2.types.resource_string_filter_list._deserialize_json(
                 data["cloudServerlessFunctionRuntime"]
             )
         )
@@ -396,7 +396,7 @@ def deserialize_json(data: dict) -> ResourceFilterCriteria:
         import capo_inspector2.types.resource_map_filter_list
 
         out["cloud_serverless_function_tags"] = (
-            capo_inspector2.types.resource_map_filter_list.deserialize_json(
+            capo_inspector2.types.resource_map_filter_list._deserialize_json(
                 data["cloudServerlessFunctionTags"]
             )
         )

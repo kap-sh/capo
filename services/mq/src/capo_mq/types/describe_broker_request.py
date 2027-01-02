@@ -14,6 +14,6 @@ class DescribeBrokerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBrokerRequest) -> dict:
+def _serialize_json(value: DescribeBrokerRequest) -> dict:
     out: dict = {}
     return out

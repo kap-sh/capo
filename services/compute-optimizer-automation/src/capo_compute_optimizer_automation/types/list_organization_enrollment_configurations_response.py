@@ -19,7 +19,7 @@ class ListOrganizationEnrollmentConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListOrganizationEnrollmentConfigurationsResponse:
     out: ListOrganizationEnrollmentConfigurationsResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(
         import capo_compute_optimizer_automation.types.organization_enrollment_configurations
 
         out["organization_enrollment_configurations"] = (
-            capo_compute_optimizer_automation.types.organization_enrollment_configurations.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_enrollment_configurations._deserialize_aws_json_1_0(
                 data["organizationEnrollmentConfigurations"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListOrganizationEnrollmentConfigurationsResponse:
+def _deserialize_cbor(data: dict) -> ListOrganizationEnrollmentConfigurationsResponse:
     out: ListOrganizationEnrollmentConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("organizationEnrollmentConfigurations") is not None:
         import capo_compute_optimizer_automation.types.organization_enrollment_configurations
 
         out["organization_enrollment_configurations"] = (
-            capo_compute_optimizer_automation.types.organization_enrollment_configurations.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_enrollment_configurations._deserialize_cbor(
                 data["organizationEnrollmentConfigurations"]
             )
         )

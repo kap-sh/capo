@@ -38,7 +38,7 @@ class Ec2ImageBuilderComponentFulfillmentOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Ec2ImageBuilderComponentFulfillmentOption:
+def _deserialize_json(data: dict) -> Ec2ImageBuilderComponentFulfillmentOption:
     out: Ec2ImageBuilderComponentFulfillmentOption = {}  # type: ignore[typeddict-item]
     if data.get("fulfillmentOptionId") is not None:
         out["fulfillment_option_id"] = data["fulfillmentOptionId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> Ec2ImageBuilderComponentFulfillmentOption:
         import capo_marketplace_discovery.types.fulfillment_option_type
 
         out["fulfillment_option_type"] = (
-            capo_marketplace_discovery.types.fulfillment_option_type.deserialize_json(
+            capo_marketplace_discovery.types.fulfillment_option_type._deserialize_json(
                 data["fulfillmentOptionType"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> Ec2ImageBuilderComponentFulfillmentOption:
         import capo_marketplace_discovery.types.container_operating_system_list
 
         out["operating_systems"] = (
-            capo_marketplace_discovery.types.container_operating_system_list.deserialize_json(
+            capo_marketplace_discovery.types.container_operating_system_list._deserialize_json(
                 data["operatingSystems"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> Ec2ImageBuilderComponentFulfillmentOption:
         import capo_marketplace_discovery.types.aws_supported_service_list
 
         out["aws_supported_services"] = (
-            capo_marketplace_discovery.types.aws_supported_service_list.deserialize_json(
+            capo_marketplace_discovery.types.aws_supported_service_list._deserialize_json(
                 data["awsSupportedServices"]
             )
         )

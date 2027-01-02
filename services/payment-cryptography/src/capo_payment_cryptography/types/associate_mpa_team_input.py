@@ -22,12 +22,12 @@ class AssociateMpaTeamInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateMpaTeamInput) -> dict:
+def _serialize_aws_json_1_0(value: AssociateMpaTeamInput) -> dict:
     out: dict = {}
     import capo_payment_cryptography.types.mpa_operation
 
     out["Action"] = (
-        capo_payment_cryptography.types.mpa_operation.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.mpa_operation._serialize_aws_json_1_0(
             value["action"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: AssociateMpaTeamInput) -> dict:
     return out
 
 
-def redact_sensitive(value: AssociateMpaTeamInput) -> dict[str, Any]:
+def _redact_sensitive(value: AssociateMpaTeamInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "requester_comment" in value:
         out["requester_comment"] = "*** Sensitive Data Redacted ***"

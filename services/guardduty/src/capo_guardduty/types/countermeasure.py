@@ -22,18 +22,18 @@ class Countermeasure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Countermeasure:
+def _deserialize_json(data: dict) -> Countermeasure:
     out: Countermeasure = {}  # type: ignore[typeddict-item]
     if data.get("defenseTactic") is not None:
         import capo_guardduty.types.defense_tactic
 
-        out["defense_tactic"] = capo_guardduty.types.defense_tactic.deserialize_json(
+        out["defense_tactic"] = capo_guardduty.types.defense_tactic._deserialize_json(
             data["defenseTactic"]
         )
     if data.get("actions") is not None:
         import capo_guardduty.types.countermeasure_actions
 
-        out["actions"] = capo_guardduty.types.countermeasure_actions.deserialize_json(
+        out["actions"] = capo_guardduty.types.countermeasure_actions._deserialize_json(
             data["actions"]
         )
     if data.get("description") is not None:

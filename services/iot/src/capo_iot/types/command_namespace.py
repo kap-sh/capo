@@ -9,9 +9,9 @@ CommandNamespace: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandNamespace) -> str:
+def _serialize_json(value: CommandNamespace) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CommandNamespace:
+def _deserialize_json(data: str) -> CommandNamespace:
     return cast(CommandNamespace, data)

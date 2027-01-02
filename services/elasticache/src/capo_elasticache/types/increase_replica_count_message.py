@@ -27,7 +27,7 @@ class IncreaseReplicaCountMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: IncreaseReplicaCountMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,7 +40,7 @@ def serialize_query(
     if "replica_configuration" in value:
         import capo_elasticache.types.replica_configuration_list
 
-        capo_elasticache.types.replica_configuration_list.serialize_query(
+        capo_elasticache.types.replica_configuration_list._serialize_query(
             value["replica_configuration"], pairs, f"{key_prefix}ReplicaConfiguration"
         )
     if "apply_immediately" in value:

@@ -9,9 +9,9 @@ ContainerMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerMode) -> str:
+def _serialize_aws_json_1_1(value: ContainerMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ContainerMode:
+def _deserialize_aws_json_1_1(data: str) -> ContainerMode:
     return cast(ContainerMode, data)

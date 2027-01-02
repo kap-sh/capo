@@ -17,19 +17,19 @@ class CustomerAccountSort(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerAccountSort) -> dict:
+def _serialize_aws_json_1_0(value: CustomerAccountSort) -> dict:
     out: dict = {}
     import capo_partnercentral_selling.types.sortable_field
 
     out["SortBy"] = (
-        capo_partnercentral_selling.types.sortable_field.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.sortable_field._serialize_aws_json_1_0(
             value["sort_by"]
         )
     )
     import capo_partnercentral_selling.types.sort_order
 
     out["SortOrder"] = (
-        capo_partnercentral_selling.types.sort_order.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.sort_order._serialize_aws_json_1_0(
             value["sort_order"]
         )
     )

@@ -41,19 +41,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidTarget":
-            raise capo_elastic_load_balancing_v2.errors.invalid_target_exception.InvalidTargetException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.invalid_target_exception.InvalidTargetException._from_query(
                 error_el, message, response=response
             )
         case "TargetGroupNotFound":
-            raise capo_elastic_load_balancing_v2.errors.target_group_not_found_exception.TargetGroupNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.target_group_not_found_exception.TargetGroupNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TooManyRegistrationsForTargetId":
-            raise capo_elastic_load_balancing_v2.errors.too_many_registrations_for_target_id_exception.TooManyRegistrationsForTargetIdException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_registrations_for_target_id_exception.TooManyRegistrationsForTargetIdException._from_query(
                 error_el, message, response=response
             )
         case "TooManyTargets":
-            raise capo_elastic_load_balancing_v2.errors.too_many_targets_exception.TooManyTargetsException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.too_many_targets_exception.TooManyTargetsException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -124,7 +124,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RegisterTargets"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.register_targets_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.register_targets_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

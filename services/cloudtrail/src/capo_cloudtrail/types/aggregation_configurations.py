@@ -11,18 +11,20 @@ AggregationConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregationConfigurations) -> list:
+def _serialize_aws_json_1_1(value: AggregationConfigurations) -> list:
     import capo_cloudtrail.types.aggregation_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudtrail.types.aggregation_configuration.serialize_aws_json_1_1(item)
+            capo_cloudtrail.types.aggregation_configuration._serialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AggregationConfigurations:
+def _deserialize_aws_json_1_1(data: list) -> AggregationConfigurations:
     import capo_cloudtrail.types.aggregation_configuration
 
     out: AggregationConfigurations = []
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> AggregationConfigurations:
         if item is None:
             continue
         out.append(
-            capo_cloudtrail.types.aggregation_configuration.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.aggregation_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -11,12 +11,12 @@ __listOfMulticastSource: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfMulticastSource:
+def _deserialize_json(data: list) -> __listOfMulticastSource:
     import capo_medialive.types.multicast_source
 
     out: __listOfMulticastSource = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.multicast_source.deserialize_json(item))
+        out.append(capo_medialive.types.multicast_source._deserialize_json(item))
     return out

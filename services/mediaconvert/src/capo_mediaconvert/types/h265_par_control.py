@@ -10,9 +10,9 @@ H265ParControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265ParControl) -> str:
+def _serialize_json(value: H265ParControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265ParControl:
+def _deserialize_json(data: str) -> H265ParControl:
     return cast(H265ParControl, data)

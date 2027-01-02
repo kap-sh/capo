@@ -36,23 +36,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_mediaconnect.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_mediaconnect.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_mediaconnect.errors.conflict_exception.ConflictException.from_json(
+            raise capo_mediaconnect.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_mediaconnect.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_mediaconnect.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_mediaconnect.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_mediaconnect.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_mediaconnect.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_mediaconnect.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
 ) -> (
     capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse
 ):
-    out: capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse = capo_mediaconnect.types.batch_get_router_input_response.deserialize_json(
+    out: capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse = capo_mediaconnect.types.batch_get_router_input_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> (
     capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse
 ):
-    out: capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse = capo_mediaconnect.types.batch_get_router_input_response.deserialize_json(
+    out: capo_mediaconnect.types.batch_get_router_input_response.BatchGetRouterInputResponse = capo_mediaconnect.types.batch_get_router_input_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

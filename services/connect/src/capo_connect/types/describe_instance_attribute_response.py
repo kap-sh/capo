@@ -14,12 +14,12 @@ class DescribeInstanceAttributeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeInstanceAttributeResponse:
+def _deserialize_json(data: dict) -> DescribeInstanceAttributeResponse:
     out: DescribeInstanceAttributeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Attribute") is not None:
         import capo_connect.types.attribute
 
-        out["attribute"] = capo_connect.types.attribute.deserialize_json(
+        out["attribute"] = capo_connect.types.attribute._deserialize_json(
             data["Attribute"]
         )
     return out

@@ -26,23 +26,23 @@ class CreateChangesetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChangesetRequest) -> dict:
+def _serialize_json(value: CreateChangesetRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_finspace_data.types.change_type
 
-    out["changeType"] = capo_finspace_data.types.change_type.serialize_json(
+    out["changeType"] = capo_finspace_data.types.change_type._serialize_json(
         value["change_type"]
     )
     import capo_finspace_data.types.source_params
 
-    out["sourceParams"] = capo_finspace_data.types.source_params.serialize_json(
+    out["sourceParams"] = capo_finspace_data.types.source_params._serialize_json(
         value["source_params"]
     )
     import capo_finspace_data.types.format_params
 
-    out["formatParams"] = capo_finspace_data.types.format_params.serialize_json(
+    out["formatParams"] = capo_finspace_data.types.format_params._serialize_json(
         value["format_params"]
     )
     return out

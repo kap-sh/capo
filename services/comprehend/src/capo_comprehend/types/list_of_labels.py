@@ -9,24 +9,24 @@ ListOfLabels: TypeAlias = list["capo_comprehend.types.document_label.DocumentLab
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfLabels:
+def _deserialize_aws_json_1_1(data: list) -> ListOfLabels:
     import capo_comprehend.types.document_label
 
     out: ListOfLabels = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.document_label.deserialize_aws_json_1_1(item))
+        out.append(capo_comprehend.types.document_label._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ListOfLabels:
+def _deserialize_cbor(data: list) -> ListOfLabels:
     import capo_comprehend.types.document_label
 
     out: ListOfLabels = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_comprehend.types.document_label.deserialize_cbor(item))
+        out.append(capo_comprehend.types.document_label._deserialize_cbor(item))
     return out

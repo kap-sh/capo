@@ -22,7 +22,7 @@ class DescribeJobLogItemsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeJobLogItemsRequest) -> dict:
+def _serialize_json(value: DescribeJobLogItemsRequest) -> dict:
     out: dict = {}
     out["jobID"] = value["job_id"]
     if "max_results" in value:

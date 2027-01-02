@@ -24,7 +24,7 @@ Principal: TypeAlias = PrincipalUserMember | PrincipalGroupMember | UnknownUnion
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Principal) -> dict:
+def _serialize_json(value: Principal) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Principal: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,13 +33,15 @@ def serialize_json(value: Principal) -> dict:
         import capo_qbusiness.types.principal_user
 
         return {
-            "user": capo_qbusiness.types.principal_user.serialize_json(value["user"])
+            "user": capo_qbusiness.types.principal_user._serialize_json(value["user"])
         }
     elif "group" in value:
         import capo_qbusiness.types.principal_group
 
         return {
-            "group": capo_qbusiness.types.principal_group.serialize_json(value["group"])
+            "group": capo_qbusiness.types.principal_group._serialize_json(
+                value["group"]
+            )
         }
     else:
         raise SerializationError("Principal: no variant present")

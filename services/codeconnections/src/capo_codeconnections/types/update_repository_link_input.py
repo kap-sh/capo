@@ -22,7 +22,7 @@ class UpdateRepositoryLinkInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateRepositoryLinkInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateRepositoryLinkInput) -> dict:
     out: dict = {}
     if "connection_arn" in value:
         out["ConnectionArn"] = value["connection_arn"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: UpdateRepositoryLinkInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateRepositoryLinkInput) -> dict:
+def _serialize_cbor(value: UpdateRepositoryLinkInput) -> dict:
     out: dict = {}
     if "connection_arn" in value:
         out["ConnectionArn"] = value["connection_arn"]

@@ -55,7 +55,7 @@ class GetRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRuleOutput:
+def _deserialize_json(data: dict) -> GetRuleOutput:
     out: GetRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetRuleOutput:
     if data.get("ruleType") is not None:
         import capo_datazone.types.rule_type
 
-        out["rule_type"] = capo_datazone.types.rule_type.deserialize_json(
+        out["rule_type"] = capo_datazone.types.rule_type._deserialize_json(
             data["ruleType"]
         )
     else:
@@ -82,13 +82,17 @@ def deserialize_json(data: dict) -> GetRuleOutput:
     if data.get("target") is not None:
         import capo_datazone.types.rule_target
 
-        out["target"] = capo_datazone.types.rule_target.deserialize_json(data["target"])
+        out["target"] = capo_datazone.types.rule_target._deserialize_json(
+            data["target"]
+        )
     else:
         out["target"] = {"$unknown": {"name": ""}}
     if data.get("action") is not None:
         import capo_datazone.types.rule_action
 
-        out["action"] = capo_datazone.types.rule_action.deserialize_json(data["action"])
+        out["action"] = capo_datazone.types.rule_action._deserialize_json(
+            data["action"]
+        )
     else:
         import typing
 
@@ -96,19 +100,21 @@ def deserialize_json(data: dict) -> GetRuleOutput:
     if data.get("scope") is not None:
         import capo_datazone.types.rule_scope
 
-        out["scope"] = capo_datazone.types.rule_scope.deserialize_json(data["scope"])
+        out["scope"] = capo_datazone.types.rule_scope._deserialize_json(data["scope"])
     else:
         raise DeserializationError("GetRuleOutput.scope required")
     if data.get("detail") is not None:
         import capo_datazone.types.rule_detail
 
-        out["detail"] = capo_datazone.types.rule_detail.deserialize_json(data["detail"])
+        out["detail"] = capo_datazone.types.rule_detail._deserialize_json(
+            data["detail"]
+        )
     else:
         out["detail"] = {"$unknown": {"name": ""}}
     if data.get("targetType") is not None:
         import capo_datazone.types.rule_target_type
 
-        out["target_type"] = capo_datazone.types.rule_target_type.deserialize_json(
+        out["target_type"] = capo_datazone.types.rule_target_type._deserialize_json(
             data["targetType"]
         )
     if data.get("description") is not None:
@@ -116,7 +122,7 @@ def deserialize_json(data: dict) -> GetRuleOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -126,7 +132,7 @@ def deserialize_json(data: dict) -> GetRuleOutput:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -144,7 +150,7 @@ def deserialize_json(data: dict) -> GetRuleOutput:
     return out
 
 
-def redact_sensitive(value: GetRuleOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetRuleOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -34,13 +34,13 @@ class ConsumerGroupReplication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsumerGroupReplication) -> dict:
+def _serialize_json(value: ConsumerGroupReplication) -> dict:
     out: dict = {}
     if "consumer_groups_to_exclude" in value:
         import capo_kafka.types.__list_of__string_max256
 
         out["consumerGroupsToExclude"] = (
-            capo_kafka.types.__list_of__string_max256.serialize_json(
+            capo_kafka.types.__list_of__string_max256._serialize_json(
                 value["consumer_groups_to_exclude"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: ConsumerGroupReplication) -> dict:
         import capo_kafka.types.__list_of__string_max256
 
         out["consumerGroupsToReplicate"] = (
-            capo_kafka.types.__list_of__string_max256.serialize_json(
+            capo_kafka.types.__list_of__string_max256._serialize_json(
                 value["consumer_groups_to_replicate"]
             )
         )
@@ -64,20 +64,20 @@ def serialize_json(value: ConsumerGroupReplication) -> dict:
         import capo_kafka.types.consumer_group_offset_sync_mode
 
         out["consumerGroupOffsetSyncMode"] = (
-            capo_kafka.types.consumer_group_offset_sync_mode.serialize_json(
+            capo_kafka.types.consumer_group_offset_sync_mode._serialize_json(
                 value["consumer_group_offset_sync_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConsumerGroupReplication:
+def _deserialize_json(data: dict) -> ConsumerGroupReplication:
     out: ConsumerGroupReplication = {}  # type: ignore[typeddict-item]
     if data.get("consumerGroupsToExclude") is not None:
         import capo_kafka.types.__list_of__string_max256
 
         out["consumer_groups_to_exclude"] = (
-            capo_kafka.types.__list_of__string_max256.deserialize_json(
+            capo_kafka.types.__list_of__string_max256._deserialize_json(
                 data["consumerGroupsToExclude"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> ConsumerGroupReplication:
         import capo_kafka.types.__list_of__string_max256
 
         out["consumer_groups_to_replicate"] = (
-            capo_kafka.types.__list_of__string_max256.deserialize_json(
+            capo_kafka.types.__list_of__string_max256._deserialize_json(
                 data["consumerGroupsToReplicate"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> ConsumerGroupReplication:
         import capo_kafka.types.consumer_group_offset_sync_mode
 
         out["consumer_group_offset_sync_mode"] = (
-            capo_kafka.types.consumer_group_offset_sync_mode.deserialize_json(
+            capo_kafka.types.consumer_group_offset_sync_mode._deserialize_json(
                 data["consumerGroupOffsetSyncMode"]
             )
         )

@@ -41,7 +41,7 @@ class CreateKnowledgeBaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
+def _serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -51,7 +51,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_wisdom.types.source_configuration
 
         out["sourceConfiguration"] = (
-            capo_wisdom.types.source_configuration.serialize_json(
+            capo_wisdom.types.source_configuration._serialize_json(
                 value["source_configuration"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_wisdom.types.rendering_configuration
 
         out["renderingConfiguration"] = (
-            capo_wisdom.types.rendering_configuration.serialize_json(
+            capo_wisdom.types.rendering_configuration._serialize_json(
                 value["rendering_configuration"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_wisdom.types.server_side_encryption_configuration
 
         out["serverSideEncryptionConfiguration"] = (
-            capo_wisdom.types.server_side_encryption_configuration.serialize_json(
+            capo_wisdom.types.server_side_encryption_configuration._serialize_json(
                 value["server_side_encryption_configuration"]
             )
         )
@@ -76,5 +76,5 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
     if "tags" in value:
         import capo_wisdom.types.tags
 
-        out["tags"] = capo_wisdom.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_wisdom.types.tags._serialize_json(value["tags"])
     return out

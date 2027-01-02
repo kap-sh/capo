@@ -11,12 +11,12 @@ DlpSettingSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DlpSettingSummaryList:
+def _deserialize_json(data: list) -> DlpSettingSummaryList:
     import capo_quicksight.types.dlp_setting_summary
 
     out: DlpSettingSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.dlp_setting_summary.deserialize_json(item))
+        out.append(capo_quicksight.types.dlp_setting_summary._deserialize_json(item))
     return out

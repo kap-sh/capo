@@ -26,14 +26,14 @@ class LatestRevokeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LatestRevokeRequest:
+def _deserialize_json(data: dict) -> LatestRevokeRequest:
     out: LatestRevokeRequest = {}  # type: ignore[typeddict-item]
     if data.get("MpaSessionArn") is not None:
         out["mpa_session_arn"] = data["MpaSessionArn"]
     if data.get("Status") is not None:
         import capo_backup.types.mpa_revoke_session_status
 
-        out["status"] = capo_backup.types.mpa_revoke_session_status.deserialize_json(
+        out["status"] = capo_backup.types.mpa_revoke_session_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -41,13 +41,13 @@ def deserialize_json(data: dict) -> LatestRevokeRequest:
     if data.get("InitiationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["initiation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["initiation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["InitiationDate"]
         )
     if data.get("ExpiryDate") is not None:
         import capo_backup.types.timestamp
 
-        out["expiry_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["expiry_date"] = capo_backup.types.timestamp._deserialize_json(
             data["ExpiryDate"]
         )
     return out

@@ -11,7 +11,7 @@ EventSourceMappingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EventSourceMappingsList:
+def _deserialize_json(data: list) -> EventSourceMappingsList:
     import capo_lambda.types.event_source_mapping_configuration
 
     out: EventSourceMappingsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EventSourceMappingsList:
         if item is None:
             continue
         out.append(
-            capo_lambda.types.event_source_mapping_configuration.deserialize_json(item)
+            capo_lambda.types.event_source_mapping_configuration._deserialize_json(item)
         )
     return out

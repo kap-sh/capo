@@ -11,12 +11,14 @@ SimplifiedApplicationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SimplifiedApplicationList:
+def _deserialize_aws_json_1_1(data: list) -> SimplifiedApplicationList:
     import capo_emr.types.simplified_application
 
     out: SimplifiedApplicationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr.types.simplified_application.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_emr.types.simplified_application._deserialize_aws_json_1_1(item)
+        )
     return out

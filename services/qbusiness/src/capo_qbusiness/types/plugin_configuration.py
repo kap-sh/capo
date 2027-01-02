@@ -14,7 +14,7 @@ class PluginConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginConfiguration) -> dict:
+def _serialize_json(value: PluginConfiguration) -> dict:
     out: dict = {}
     out["pluginId"] = value["plugin_id"]
     return out

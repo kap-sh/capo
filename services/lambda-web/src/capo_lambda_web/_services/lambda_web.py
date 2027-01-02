@@ -186,7 +186,7 @@ class LambdaWebClient:
         # resources
         self.web_function = WebFunction(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[LambdaWebClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -260,7 +260,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_lambda_web.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -311,7 +311,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_lambda_web.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -352,7 +352,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWebAccountSettings")
         )
         input_: capo_lambda_web.types.get_web_account_settings_request.GetWebAccountSettingsRequest = {}
@@ -399,7 +399,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_lambda_web.types.list_tags_request.ListTagsRequest = {
@@ -456,7 +456,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_lambda_web.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -510,7 +510,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_lambda_web.types.tag_resource_request.TagResourceRequest = {
@@ -561,7 +561,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_lambda_web.types.untag_resource_request.UntagResourceRequest = {
@@ -628,11 +628,11 @@ class LambdaWebClient:
         ) -> dict[str, Any]:
             import capo_lambda_web.types.create_web_function_request
 
-            return capo_lambda_web.types.create_web_function_request.redact_sensitive(
+            return capo_lambda_web.types.create_web_function_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWebFunction", redact_input=_redact_input),
         )
@@ -688,7 +688,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWebFunction")
         )
         input_: capo_lambda_web.types.get_web_function_request.GetWebFunctionRequest = {
@@ -846,7 +846,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWebFunction")
         )
         input_: capo_lambda_web.types.delete_web_function_request.DeleteWebFunctionRequest = {
@@ -898,7 +898,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWebFunctions")
         )
         input_: capo_lambda_web.types.list_web_functions_request.ListWebFunctionsRequest = {}
@@ -1003,7 +1003,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWebFunctionEndpoint")
         )
         input_: capo_lambda_web.types.create_web_function_endpoint_request.CreateWebFunctionEndpointRequest = {
@@ -1069,7 +1069,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWebFunctionEndpoint")
         )
         input_: capo_lambda_web.types.get_web_function_endpoint_request.GetWebFunctionEndpointRequest = {
@@ -1325,7 +1325,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWebFunctionEndpoint")
         )
         input_: capo_lambda_web.types.update_web_function_endpoint_request.UpdateWebFunctionEndpointRequest = {
@@ -1388,7 +1388,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWebFunctionEndpoint")
         )
         input_: capo_lambda_web.types.delete_web_function_endpoint_request.DeleteWebFunctionEndpointRequest = {
@@ -1444,7 +1444,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWebFunctionEndpoints")
         )
         input_: capo_lambda_web.types.list_web_function_endpoints_request.ListWebFunctionEndpointsRequest = {
@@ -1540,7 +1540,7 @@ class LambdaWebClient:
         ) -> dict[str, Any]:
             import capo_lambda_web.types.create_web_function_revision_request
 
-            return capo_lambda_web.types.create_web_function_revision_request.redact_sensitive(
+            return capo_lambda_web.types.create_web_function_revision_request._redact_sensitive(
                 input_
             )
 
@@ -1549,11 +1549,11 @@ class LambdaWebClient:
         ) -> dict[str, Any]:
             import capo_lambda_web.types.create_web_function_revision_response
 
-            return capo_lambda_web.types.create_web_function_revision_response.redact_sensitive(
+            return capo_lambda_web.types.create_web_function_revision_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWebFunctionRevision",
@@ -1620,11 +1620,11 @@ class LambdaWebClient:
         ) -> dict[str, Any]:
             import capo_lambda_web.types.get_web_function_revision_response
 
-            return capo_lambda_web.types.get_web_function_revision_response.redact_sensitive(
+            return capo_lambda_web.types.get_web_function_revision_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetWebFunctionRevision", redact_output=_redact_output),
         )
@@ -1736,7 +1736,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWebFunctionRevision")
         )
         input_: capo_lambda_web.types.delete_web_function_revision_request.DeleteWebFunctionRevisionRequest = {
@@ -1792,7 +1792,7 @@ class LambdaWebClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWebFunctionRevisions")
         )
         input_: capo_lambda_web.types.list_web_function_revisions_request.ListWebFunctionRevisionsRequest = {

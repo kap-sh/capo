@@ -9,9 +9,9 @@ LabelDetectionSortBy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelDetectionSortBy) -> str:
+def _serialize_aws_json_1_1(value: LabelDetectionSortBy) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LabelDetectionSortBy:
+def _deserialize_aws_json_1_1(data: str) -> LabelDetectionSortBy:
     return cast(LabelDetectionSortBy, data)

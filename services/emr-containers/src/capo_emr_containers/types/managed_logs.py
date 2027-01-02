@@ -19,13 +19,13 @@ class ManagedLogs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedLogs) -> dict:
+def _serialize_json(value: ManagedLogs) -> dict:
     out: dict = {}
     if "allow_aws_to_retain_logs" in value:
         import capo_emr_containers.types.allow_aws_to_retain_logs
 
         out["allowAWSToRetainLogs"] = (
-            capo_emr_containers.types.allow_aws_to_retain_logs.serialize_json(
+            capo_emr_containers.types.allow_aws_to_retain_logs._serialize_json(
                 value["allow_aws_to_retain_logs"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: ManagedLogs) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ManagedLogs:
+def _deserialize_json(data: dict) -> ManagedLogs:
     out: ManagedLogs = {}  # type: ignore[typeddict-item]
     if data.get("allowAWSToRetainLogs") is not None:
         import capo_emr_containers.types.allow_aws_to_retain_logs
 
         out["allow_aws_to_retain_logs"] = (
-            capo_emr_containers.types.allow_aws_to_retain_logs.deserialize_json(
+            capo_emr_containers.types.allow_aws_to_retain_logs._deserialize_json(
                 data["allowAWSToRetainLogs"]
             )
         )

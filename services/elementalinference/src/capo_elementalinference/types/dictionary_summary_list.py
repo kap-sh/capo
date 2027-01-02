@@ -11,7 +11,7 @@ DictionarySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DictionarySummaryList:
+def _deserialize_json(data: list) -> DictionarySummaryList:
     import capo_elementalinference.types.dictionary_summary
 
     out: DictionarySummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DictionarySummaryList:
         if item is None:
             continue
         out.append(
-            capo_elementalinference.types.dictionary_summary.deserialize_json(item)
+            capo_elementalinference.types.dictionary_summary._deserialize_json(item)
         )
     return out

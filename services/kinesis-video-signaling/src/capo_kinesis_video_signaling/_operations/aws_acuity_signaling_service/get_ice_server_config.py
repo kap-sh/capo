@@ -39,27 +39,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientLimitExceededException":
-            raise capo_kinesis_video_signaling.errors.client_limit_exceeded_exception.ClientLimitExceededException.from_json(
+            raise capo_kinesis_video_signaling.errors.client_limit_exceeded_exception.ClientLimitExceededException._from_json(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_kinesis_video_signaling.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_kinesis_video_signaling.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "InvalidClientException":
-            raise capo_kinesis_video_signaling.errors.invalid_client_exception.InvalidClientException.from_json(
+            raise capo_kinesis_video_signaling.errors.invalid_client_exception.InvalidClientException._from_json(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_kinesis_video_signaling.errors.not_authorized_exception.NotAuthorizedException.from_json(
+            raise capo_kinesis_video_signaling.errors.not_authorized_exception.NotAuthorizedException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_kinesis_video_signaling.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_kinesis_video_signaling.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "SessionExpiredException":
-            raise capo_kinesis_video_signaling.errors.session_expired_exception.SessionExpiredException.from_json(
+            raise capo_kinesis_video_signaling.errors.session_expired_exception.SessionExpiredException._from_json(
                 data, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_kinesis_video_signaling.types.get_ice_server_config_response.GetIceServerConfigResponse:
-    out: capo_kinesis_video_signaling.types.get_ice_server_config_response.GetIceServerConfigResponse = capo_kinesis_video_signaling.types.get_ice_server_config_response.deserialize_json(
+    out: capo_kinesis_video_signaling.types.get_ice_server_config_response.GetIceServerConfigResponse = capo_kinesis_video_signaling.types.get_ice_server_config_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -78,7 +78,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kinesis_video_signaling.types.get_ice_server_config_response.GetIceServerConfigResponse:
-    out: capo_kinesis_video_signaling.types.get_ice_server_config_response.GetIceServerConfigResponse = capo_kinesis_video_signaling.types.get_ice_server_config_response.deserialize_json(
+    out: capo_kinesis_video_signaling.types.get_ice_server_config_response.GetIceServerConfigResponse = capo_kinesis_video_signaling.types.get_ice_server_config_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -130,7 +130,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_kinesis_video_signaling.types.get_ice_server_config_request.serialize_json(
+        capo_kinesis_video_signaling.types.get_ice_server_config_request._serialize_json(
             input_
         ),
         allow_nan=False,

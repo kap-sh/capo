@@ -17,11 +17,11 @@ class PutBackupPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutBackupPolicyRequest) -> dict:
+def _serialize_json(value: PutBackupPolicyRequest) -> dict:
     out: dict = {}
     import capo_efs.types.backup_policy
 
-    out["BackupPolicy"] = capo_efs.types.backup_policy.serialize_json(
+    out["BackupPolicy"] = capo_efs.types.backup_policy._serialize_json(
         value["backup_policy"]
     )
     return out

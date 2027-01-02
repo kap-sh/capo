@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceNotFoundException":
-            raise capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_mgn.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "UninitializedAccountException":
-            raise capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException.from_json(
+            raise capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException._from_json(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.list_template_actions_response.ListTemplateActionsResponse:
     out: capo_mgn.types.list_template_actions_response.ListTemplateActionsResponse = (
-        capo_mgn.types.list_template_actions_response.deserialize_json(
+        capo_mgn.types.list_template_actions_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.list_template_actions_response.ListTemplateActionsResponse:
     out: capo_mgn.types.list_template_actions_response.ListTemplateActionsResponse = (
-        capo_mgn.types.list_template_actions_response.deserialize_json(
+        capo_mgn.types.list_template_actions_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -109,7 +109,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mgn.types.list_template_actions_request.serialize_json(input_),
+        capo_mgn.types.list_template_actions_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

@@ -31,41 +31,45 @@ class DescribeConfigurationSetResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeConfigurationSetResponse:
+def _deserialize_query(el: Element) -> DescribeConfigurationSetResponse:
     out: DescribeConfigurationSetResponse = {}  # type: ignore[typeddict-item]
     child_configuration_set = el.find("ConfigurationSet")
     if child_configuration_set is not None:
         import capo_ses.types.configuration_set
 
-        out["configuration_set"] = capo_ses.types.configuration_set.deserialize_query(
+        out["configuration_set"] = capo_ses.types.configuration_set._deserialize_query(
             child_configuration_set
         )
     child_event_destinations = el.find("EventDestinations")
     if child_event_destinations is not None:
         import capo_ses.types.event_destinations
 
-        out["event_destinations"] = capo_ses.types.event_destinations.deserialize_query(
-            child_event_destinations
+        out["event_destinations"] = (
+            capo_ses.types.event_destinations._deserialize_query(
+                child_event_destinations
+            )
         )
     child_tracking_options = el.find("TrackingOptions")
     if child_tracking_options is not None:
         import capo_ses.types.tracking_options
 
-        out["tracking_options"] = capo_ses.types.tracking_options.deserialize_query(
+        out["tracking_options"] = capo_ses.types.tracking_options._deserialize_query(
             child_tracking_options
         )
     child_delivery_options = el.find("DeliveryOptions")
     if child_delivery_options is not None:
         import capo_ses.types.delivery_options
 
-        out["delivery_options"] = capo_ses.types.delivery_options.deserialize_query(
+        out["delivery_options"] = capo_ses.types.delivery_options._deserialize_query(
             child_delivery_options
         )
     child_reputation_options = el.find("ReputationOptions")
     if child_reputation_options is not None:
         import capo_ses.types.reputation_options
 
-        out["reputation_options"] = capo_ses.types.reputation_options.deserialize_query(
-            child_reputation_options
+        out["reputation_options"] = (
+            capo_ses.types.reputation_options._deserialize_query(
+                child_reputation_options
+            )
         )
     return out

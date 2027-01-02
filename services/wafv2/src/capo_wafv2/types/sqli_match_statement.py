@@ -29,17 +29,17 @@ class SqliMatchStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqliMatchStatement) -> dict:
+def _serialize_aws_json_1_1(value: SqliMatchStatement) -> dict:
     out: dict = {}
     import capo_wafv2.types.field_to_match
 
-    out["FieldToMatch"] = capo_wafv2.types.field_to_match.serialize_aws_json_1_1(
+    out["FieldToMatch"] = capo_wafv2.types.field_to_match._serialize_aws_json_1_1(
         value["field_to_match"]
     )
     import capo_wafv2.types.text_transformations
 
     out["TextTransformations"] = (
-        capo_wafv2.types.text_transformations.serialize_aws_json_1_1(
+        capo_wafv2.types.text_transformations._serialize_aws_json_1_1(
             value["text_transformations"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: SqliMatchStatement) -> dict:
         import capo_wafv2.types.pre_parse_text_transformations
 
         out["PreParseTextTransformations"] = (
-            capo_wafv2.types.pre_parse_text_transformations.serialize_aws_json_1_1(
+            capo_wafv2.types.pre_parse_text_transformations._serialize_aws_json_1_1(
                 value["pre_parse_text_transformations"]
             )
         )
@@ -55,20 +55,20 @@ def serialize_aws_json_1_1(value: SqliMatchStatement) -> dict:
         import capo_wafv2.types.sensitivity_level
 
         out["SensitivityLevel"] = (
-            capo_wafv2.types.sensitivity_level.serialize_aws_json_1_1(
+            capo_wafv2.types.sensitivity_level._serialize_aws_json_1_1(
                 value["sensitivity_level"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SqliMatchStatement:
+def _deserialize_aws_json_1_1(data: dict) -> SqliMatchStatement:
     out: SqliMatchStatement = {}  # type: ignore[typeddict-item]
     if data.get("FieldToMatch") is not None:
         import capo_wafv2.types.field_to_match
 
         out["field_to_match"] = (
-            capo_wafv2.types.field_to_match.deserialize_aws_json_1_1(
+            capo_wafv2.types.field_to_match._deserialize_aws_json_1_1(
                 data["FieldToMatch"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> SqliMatchStatement:
         import capo_wafv2.types.text_transformations
 
         out["text_transformations"] = (
-            capo_wafv2.types.text_transformations.deserialize_aws_json_1_1(
+            capo_wafv2.types.text_transformations._deserialize_aws_json_1_1(
                 data["TextTransformations"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> SqliMatchStatement:
         import capo_wafv2.types.pre_parse_text_transformations
 
         out["pre_parse_text_transformations"] = (
-            capo_wafv2.types.pre_parse_text_transformations.deserialize_aws_json_1_1(
+            capo_wafv2.types.pre_parse_text_transformations._deserialize_aws_json_1_1(
                 data["PreParseTextTransformations"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> SqliMatchStatement:
         import capo_wafv2.types.sensitivity_level
 
         out["sensitivity_level"] = (
-            capo_wafv2.types.sensitivity_level.deserialize_aws_json_1_1(
+            capo_wafv2.types.sensitivity_level._deserialize_aws_json_1_1(
                 data["SensitivityLevel"]
             )
         )

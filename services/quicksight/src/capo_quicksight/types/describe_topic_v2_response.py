@@ -30,7 +30,7 @@ class DescribeTopicV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTopicV2Response:
+def _deserialize_json(data: dict) -> DescribeTopicV2Response:
     out: DescribeTopicV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -39,14 +39,14 @@ def deserialize_json(data: dict) -> DescribeTopicV2Response:
     if data.get("Topic") is not None:
         import capo_quicksight.types.topic_v2_details
 
-        out["topic"] = capo_quicksight.types.topic_v2_details.deserialize_json(
+        out["topic"] = capo_quicksight.types.topic_v2_details._deserialize_json(
             data["Topic"]
         )
     if data.get("CustomInstructions") is not None:
         import capo_quicksight.types.custom_instructions
 
         out["custom_instructions"] = (
-            capo_quicksight.types.custom_instructions.deserialize_json(
+            capo_quicksight.types.custom_instructions._deserialize_json(
                 data["CustomInstructions"]
             )
         )
@@ -55,13 +55,13 @@ def deserialize_json(data: dict) -> DescribeTopicV2Response:
     return out
 
 
-def redact_sensitive(value: DescribeTopicV2Response) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeTopicV2Response) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_instructions" in value:
         import capo_quicksight.types.custom_instructions
 
         out["custom_instructions"] = (
-            capo_quicksight.types.custom_instructions.redact_sensitive(
+            capo_quicksight.types.custom_instructions._redact_sensitive(
                 value["custom_instructions"]
             )
         )

@@ -16,13 +16,13 @@ class ObjectiveFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectiveFilter) -> dict:
+def _serialize_json(value: ObjectiveFilter) -> dict:
     out: dict = {}
     if "domains" in value:
         import capo_controlcatalog.types.domain_resource_filter_list
 
         out["Domains"] = (
-            capo_controlcatalog.types.domain_resource_filter_list.serialize_json(
+            capo_controlcatalog.types.domain_resource_filter_list._serialize_json(
                 value["domains"]
             )
         )

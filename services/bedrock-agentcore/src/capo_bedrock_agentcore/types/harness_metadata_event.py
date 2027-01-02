@@ -21,13 +21,13 @@ class HarnessMetadataEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessMetadataEvent:
+def _deserialize_json(data: dict) -> HarnessMetadataEvent:
     out: HarnessMetadataEvent = {}  # type: ignore[typeddict-item]
     if data.get("usage") is not None:
         import capo_bedrock_agentcore.types.harness_token_usage
 
         out["usage"] = (
-            capo_bedrock_agentcore.types.harness_token_usage.deserialize_json(
+            capo_bedrock_agentcore.types.harness_token_usage._deserialize_json(
                 data["usage"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> HarnessMetadataEvent:
         import capo_bedrock_agentcore.types.harness_stream_metrics
 
         out["metrics"] = (
-            capo_bedrock_agentcore.types.harness_stream_metrics.deserialize_json(
+            capo_bedrock_agentcore.types.harness_stream_metrics._deserialize_json(
                 data["metrics"]
             )
         )
@@ -46,10 +46,10 @@ def deserialize_json(data: dict) -> HarnessMetadataEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> HarnessMetadataEvent:
+def _deserialize_event_json(message: Message) -> HarnessMetadataEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: HarnessMetadataEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

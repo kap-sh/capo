@@ -11,7 +11,7 @@ ConnectionAliasList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConnectionAliasList:
+def _deserialize_aws_json_1_1(data: list) -> ConnectionAliasList:
     import capo_workspaces.types.connection_alias
 
     out: ConnectionAliasList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ConnectionAliasList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.connection_alias.deserialize_aws_json_1_1(item)
+            capo_workspaces.types.connection_alias._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ConnectionAliasList:
+def _deserialize_cbor(data: list) -> ConnectionAliasList:
     import capo_workspaces.types.connection_alias
 
     out: ConnectionAliasList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces.types.connection_alias.deserialize_cbor(item))
+        out.append(capo_workspaces.types.connection_alias._deserialize_cbor(item))
     return out

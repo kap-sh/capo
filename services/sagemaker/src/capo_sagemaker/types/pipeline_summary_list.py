@@ -11,12 +11,14 @@ PipelineSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PipelineSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> PipelineSummaryList:
     import capo_sagemaker.types.pipeline_summary
 
     out: PipelineSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.pipeline_summary.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_sagemaker.types.pipeline_summary._deserialize_aws_json_1_1(item)
+        )
     return out

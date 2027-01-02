@@ -23,13 +23,13 @@ class ListActionConnectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListActionConnectorsResponse:
+def _deserialize_json(data: dict) -> ListActionConnectorsResponse:
     out: ListActionConnectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActionConnectorSummaries") is not None:
         import capo_quicksight.types.action_connector_summary_list
 
         out["action_connector_summaries"] = (
-            capo_quicksight.types.action_connector_summary_list.deserialize_json(
+            capo_quicksight.types.action_connector_summary_list._deserialize_json(
                 data["ActionConnectorSummaries"]
             )
         )
@@ -42,13 +42,13 @@ def deserialize_json(data: dict) -> ListActionConnectorsResponse:
     return out
 
 
-def redact_sensitive(value: ListActionConnectorsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListActionConnectorsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action_connector_summaries" in value:
         import capo_quicksight.types.action_connector_summary_list
 
         out["action_connector_summaries"] = (
-            capo_quicksight.types.action_connector_summary_list.redact_sensitive(
+            capo_quicksight.types.action_connector_summary_list._redact_sensitive(
                 value["action_connector_summaries"]
             )
         )

@@ -9,9 +9,9 @@ IpAddressList: TypeAlias = list["capo_workspaces_web.types.ip_address.IpAddress"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IpAddressList:
+def _deserialize_json(data: list) -> IpAddressList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: IpAddressList) -> list[Any]:
+def _redact_sensitive(value: IpAddressList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

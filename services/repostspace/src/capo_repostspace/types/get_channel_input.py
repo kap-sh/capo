@@ -17,6 +17,6 @@ class GetChannelInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelInput) -> dict:
+def _serialize_json(value: GetChannelInput) -> dict:
     out: dict = {}
     return out

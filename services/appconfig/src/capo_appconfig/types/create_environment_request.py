@@ -25,7 +25,7 @@ class CreateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentRequest) -> dict:
+def _serialize_json(value: CreateEnvironmentRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -33,11 +33,11 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
     if "monitors" in value:
         import capo_appconfig.types.monitor_list
 
-        out["Monitors"] = capo_appconfig.types.monitor_list.serialize_json(
+        out["Monitors"] = capo_appconfig.types.monitor_list._serialize_json(
             value["monitors"]
         )
     if "tags" in value:
         import capo_appconfig.types.tag_map
 
-        out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appconfig.types.tag_map._serialize_json(value["tags"])
     return out

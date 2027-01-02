@@ -48,7 +48,7 @@ class Integration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Integration:
+def _deserialize_cbor(data: dict) -> Integration:
     out: Integration = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> Integration:
         import capo_cloudwatchomni.types.integration_type
 
         out["integration_type"] = (
-            capo_cloudwatchomni.types.integration_type.deserialize_cbor(
+            capo_cloudwatchomni.types.integration_type._deserialize_cbor(
                 data["integrationType"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> Integration:
     if data.get("status") is not None:
         import capo_cloudwatchomni.types.integration_status
 
-        out["status"] = capo_cloudwatchomni.types.integration_status.deserialize_cbor(
+        out["status"] = capo_cloudwatchomni.types.integration_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_cbor(data: dict) -> Integration:
     if data.get("authType") is not None:
         import capo_cloudwatchomni.types.auth_type
 
-        out["auth_type"] = capo_cloudwatchomni.types.auth_type.deserialize_cbor(
+        out["auth_type"] = capo_cloudwatchomni.types.auth_type._deserialize_cbor(
             data["authType"]
         )
     if data.get("credentialArn") is not None:
@@ -100,7 +100,7 @@ def deserialize_cbor(data: dict) -> Integration:
         import capo_cloudwatchomni.types.string_map
 
         out["integration_attributes"] = (
-            capo_cloudwatchomni.types.string_map.deserialize_cbor(
+            capo_cloudwatchomni.types.string_map._deserialize_cbor(
                 data["integrationAttributes"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_cbor(data: dict) -> Integration:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -120,12 +120,12 @@ def deserialize_cbor(data: dict) -> Integration:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )
     if data.get("scope") is not None:
         import capo_cloudwatchomni.types.scope
 
-        out["scope"] = capo_cloudwatchomni.types.scope.deserialize_cbor(data["scope"])
+        out["scope"] = capo_cloudwatchomni.types.scope._deserialize_cbor(data["scope"])
     return out

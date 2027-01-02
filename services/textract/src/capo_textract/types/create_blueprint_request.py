@@ -30,7 +30,7 @@ class CreateBlueprintRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBlueprintRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateBlueprintRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -40,19 +40,19 @@ def serialize_aws_json_1_1(value: CreateBlueprintRequest) -> dict:
         import capo_textract.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_textract.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_textract.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_textract.types.tag_map
 
-        out["Tags"] = capo_textract.types.tag_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_textract.types.tag_map._serialize_aws_json_1_1(value["tags"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateBlueprintRequest) -> dict:
+def _serialize_cbor(value: CreateBlueprintRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -62,12 +62,12 @@ def serialize_cbor(value: CreateBlueprintRequest) -> dict:
         import capo_textract.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_textract.types.encryption_configuration.serialize_cbor(
+            capo_textract.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_textract.types.tag_map
 
-        out["Tags"] = capo_textract.types.tag_map.serialize_cbor(value["tags"])
+        out["Tags"] = capo_textract.types.tag_map._serialize_cbor(value["tags"])
     return out

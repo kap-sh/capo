@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_startups.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_startups.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_startups.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_startups.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_startups.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_startups.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_startups.types.get_spend_summary_output.GetSpendSummaryOutput:
     out: capo_startups.types.get_spend_summary_output.GetSpendSummaryOutput = (
-        capo_startups.types.get_spend_summary_output.deserialize_cbor(
+        capo_startups.types.get_spend_summary_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_startups.types.get_spend_summary_output.GetSpendSummaryOutput:
     out: capo_startups.types.get_spend_summary_output.GetSpendSummaryOutput = (
-        capo_startups.types.get_spend_summary_output.deserialize_cbor(
+        capo_startups.types.get_spend_summary_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )

@@ -11,20 +11,20 @@ AfterContactWorkConfigs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AfterContactWorkConfigs) -> list:
+def _serialize_json(value: AfterContactWorkConfigs) -> list:
     import capo_connect.types.after_contact_work_config_per_channel
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.after_contact_work_config_per_channel.serialize_json(
+            capo_connect.types.after_contact_work_config_per_channel._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AfterContactWorkConfigs:
+def _deserialize_json(data: list) -> AfterContactWorkConfigs:
     import capo_connect.types.after_contact_work_config_per_channel
 
     out: AfterContactWorkConfigs = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AfterContactWorkConfigs:
         if item is None:
             continue
         out.append(
-            capo_connect.types.after_contact_work_config_per_channel.deserialize_json(
+            capo_connect.types.after_contact_work_config_per_channel._deserialize_json(
                 item
             )
         )

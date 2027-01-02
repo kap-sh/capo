@@ -29,7 +29,7 @@ class FindingTypeClassification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingTypeClassification:
+def _deserialize_json(data: dict) -> FindingTypeClassification:
     out: FindingTypeClassification = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:
         out["finding_type"] = data["findingType"]

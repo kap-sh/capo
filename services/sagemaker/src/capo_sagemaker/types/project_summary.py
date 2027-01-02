@@ -36,7 +36,7 @@ class ProjectSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
     out: ProjectSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProjectName") is not None:
         out["project_name"] = data["ProjectName"]
@@ -49,14 +49,14 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("ProjectStatus") is not None:
         import capo_sagemaker.types.project_status
 
         out["project_status"] = (
-            capo_sagemaker.types.project_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.project_status._deserialize_aws_json_1_1(
                 data["ProjectStatus"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectSummary:
         import capo_sagemaker.types.project_type
 
         out["project_type"] = (
-            capo_sagemaker.types.project_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.project_type._deserialize_aws_json_1_1(
                 data["ProjectType"]
             )
         )

@@ -10,9 +10,9 @@ RuleState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleState) -> str:
+def _serialize_aws_json_1_1(value: RuleState) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RuleState:
+def _deserialize_aws_json_1_1(data: str) -> RuleState:
     return cast(RuleState, data)

@@ -20,7 +20,7 @@ class ListInstancesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInstancesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListInstancesRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     if "next_token" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ListInstancesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListInstancesRequest) -> dict:
+def _serialize_cbor(value: ListInstancesRequest) -> dict:
     out: dict = {}
     out["ServiceId"] = value["service_id"]
     if "next_token" in value:

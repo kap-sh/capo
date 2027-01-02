@@ -19,13 +19,13 @@ class ListConstraintsForPortfolioOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListConstraintsForPortfolioOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListConstraintsForPortfolioOutput:
     out: ListConstraintsForPortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintDetails") is not None:
         import capo_service_catalog.types.constraint_details
 
         out["constraint_details"] = (
-            capo_service_catalog.types.constraint_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.constraint_details._deserialize_aws_json_1_1(
                 data["ConstraintDetails"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListConstraintsForPortfolioOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListConstraintsForPortfolioOutput:
+def _deserialize_cbor(data: dict) -> ListConstraintsForPortfolioOutput:
     out: ListConstraintsForPortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintDetails") is not None:
         import capo_service_catalog.types.constraint_details
 
         out["constraint_details"] = (
-            capo_service_catalog.types.constraint_details.deserialize_cbor(
+            capo_service_catalog.types.constraint_details._deserialize_cbor(
                 data["ConstraintDetails"]
             )
         )

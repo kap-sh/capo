@@ -41,13 +41,13 @@ class ListCertificatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCertificatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCertificatesRequest) -> dict:
     out: dict = {}
     if "certificate_statuses" in value:
         import capo_acm.types.certificate_statuses
 
         out["CertificateStatuses"] = (
-            capo_acm.types.certificate_statuses.serialize_aws_json_1_1(
+            capo_acm.types.certificate_statuses._serialize_aws_json_1_1(
                 value["certificate_statuses"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ListCertificatesRequest) -> dict:
         import capo_acm.types.certificate_key_pair_origins
 
         out["CertificateKeyPairOrigins"] = (
-            capo_acm.types.certificate_key_pair_origins.serialize_aws_json_1_1(
+            capo_acm.types.certificate_key_pair_origins._serialize_aws_json_1_1(
                 value["certificate_key_pair_origins"]
             )
         )
@@ -63,14 +63,14 @@ def serialize_aws_json_1_1(value: ListCertificatesRequest) -> dict:
         import capo_acm.types.root_hierarchy_types
 
         out["RootHierarchyTypes"] = (
-            capo_acm.types.root_hierarchy_types.serialize_aws_json_1_1(
+            capo_acm.types.root_hierarchy_types._serialize_aws_json_1_1(
                 value["root_hierarchy_types"]
             )
         )
     if "includes" in value:
         import capo_acm.types.filters
 
-        out["Includes"] = capo_acm.types.filters.serialize_aws_json_1_1(
+        out["Includes"] = capo_acm.types.filters._serialize_aws_json_1_1(
             value["includes"]
         )
     if "next_token" in value:
@@ -80,11 +80,11 @@ def serialize_aws_json_1_1(value: ListCertificatesRequest) -> dict:
     if "sort_by" in value:
         import capo_acm.types.sort_by
 
-        out["SortBy"] = capo_acm.types.sort_by.serialize_aws_json_1_1(value["sort_by"])
+        out["SortBy"] = capo_acm.types.sort_by._serialize_aws_json_1_1(value["sort_by"])
     if "sort_order" in value:
         import capo_acm.types.sort_order
 
-        out["SortOrder"] = capo_acm.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_acm.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     return out

@@ -17,7 +17,7 @@ class CopyDestinationImageSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyDestinationImageSet) -> dict:
+def _serialize_json(value: CopyDestinationImageSet) -> dict:
     out: dict = {}
     out["imageSetId"] = value["image_set_id"]
     out["latestVersionId"] = value["latest_version_id"]

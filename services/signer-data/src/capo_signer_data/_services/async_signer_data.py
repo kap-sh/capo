@@ -120,7 +120,7 @@ class AsyncSignerDataClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSignerDataClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -205,7 +205,7 @@ class AsyncSignerDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRevocationStatus")
         )
         input_: capo_signer_data.types.get_revocation_status_request.GetRevocationStatusRequest = {

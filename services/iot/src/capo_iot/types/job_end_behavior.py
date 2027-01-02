@@ -10,9 +10,9 @@ JobEndBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobEndBehavior) -> str:
+def _serialize_json(value: JobEndBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JobEndBehavior:
+def _deserialize_json(data: str) -> JobEndBehavior:
     return cast(JobEndBehavior, data)

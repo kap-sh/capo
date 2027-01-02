@@ -31,7 +31,7 @@ class TrafficSourceState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrafficSourceState:
+def _deserialize_query(el: Element) -> TrafficSourceState:
     out: TrafficSourceState = {}  # type: ignore[typeddict-item]
     child_traffic_source = el.find("TrafficSource")
     if child_traffic_source is not None:

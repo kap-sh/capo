@@ -11,9 +11,9 @@ UserContextModeForRetrieval: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserContextModeForRetrieval) -> str:
+def _serialize_json(value: UserContextModeForRetrieval) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UserContextModeForRetrieval:
+def _deserialize_json(data: str) -> UserContextModeForRetrieval:
     return cast(UserContextModeForRetrieval, data)

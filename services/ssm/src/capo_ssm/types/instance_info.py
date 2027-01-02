@@ -61,7 +61,7 @@ class InstanceInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceInfo:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceInfo:
     out: InstanceInfo = {}  # type: ignore[typeddict-item]
     if data.get("AgentType") is not None:
         out["agent_type"] = data["AgentType"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceInfo:
     if data.get("ManagedStatus") is not None:
         import capo_ssm.types.managed_status
 
-        out["managed_status"] = capo_ssm.types.managed_status.deserialize_aws_json_1_1(
+        out["managed_status"] = capo_ssm.types.managed_status._deserialize_aws_json_1_1(
             data["ManagedStatus"]
         )
     if data.get("Name") is not None:
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceInfo:
     if data.get("PlatformType") is not None:
         import capo_ssm.types.platform_type
 
-        out["platform_type"] = capo_ssm.types.platform_type.deserialize_aws_json_1_1(
+        out["platform_type"] = capo_ssm.types.platform_type._deserialize_aws_json_1_1(
             data["PlatformType"]
         )
     if data.get("PlatformName") is not None:
@@ -94,13 +94,13 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceInfo:
     if data.get("ResourceType") is not None:
         import capo_ssm.types.resource_type
 
-        out["resource_type"] = capo_ssm.types.resource_type.deserialize_aws_json_1_1(
+        out["resource_type"] = capo_ssm.types.resource_type._deserialize_aws_json_1_1(
             data["ResourceType"]
         )
     if data.get("SourceType") is not None:
         import capo_ssm.types.source_type
 
-        out["source_type"] = capo_ssm.types.source_type.deserialize_aws_json_1_1(
+        out["source_type"] = capo_ssm.types.source_type._deserialize_aws_json_1_1(
             data["SourceType"]
         )
     if data.get("SourceId") is not None:
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceInfo:
     return out
 
 
-def redact_sensitive(value: InstanceInfo) -> dict[str, Any]:
+def _redact_sensitive(value: InstanceInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_address" in value:
         out["ip_address"] = "*** Sensitive Data Redacted ***"

@@ -38,13 +38,13 @@ class GetAutomatedDiscoveryConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAutomatedDiscoveryConfigurationResponse:
+def _deserialize_json(data: dict) -> GetAutomatedDiscoveryConfigurationResponse:
     out: GetAutomatedDiscoveryConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("autoEnableOrganizationMembers") is not None:
         import capo_macie2.types.auto_enable_mode
 
         out["auto_enable_organization_members"] = (
-            capo_macie2.types.auto_enable_mode.deserialize_json(
+            capo_macie2.types.auto_enable_mode._deserialize_json(
                 data["autoEnableOrganizationMembers"]
             )
         )
@@ -53,19 +53,19 @@ def deserialize_json(data: dict) -> GetAutomatedDiscoveryConfigurationResponse:
     if data.get("disabledAt") is not None:
         import capo_macie2.types.timestamp
 
-        out["disabled_at"] = capo_macie2.types.timestamp.deserialize_json(
+        out["disabled_at"] = capo_macie2.types.timestamp._deserialize_json(
             data["disabledAt"]
         )
     if data.get("firstEnabledAt") is not None:
         import capo_macie2.types.timestamp
 
-        out["first_enabled_at"] = capo_macie2.types.timestamp.deserialize_json(
+        out["first_enabled_at"] = capo_macie2.types.timestamp._deserialize_json(
             data["firstEnabledAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_macie2.types.timestamp
 
-        out["last_updated_at"] = capo_macie2.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_macie2.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("sensitivityInspectionTemplateId") is not None:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> GetAutomatedDiscoveryConfigurationResponse:
     if data.get("status") is not None:
         import capo_macie2.types.automated_discovery_status
 
-        out["status"] = capo_macie2.types.automated_discovery_status.deserialize_json(
+        out["status"] = capo_macie2.types.automated_discovery_status._deserialize_json(
             data["status"]
         )
     return out

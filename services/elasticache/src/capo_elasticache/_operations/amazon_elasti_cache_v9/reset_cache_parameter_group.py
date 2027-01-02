@@ -39,23 +39,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CacheParameterGroupNotFound":
-            raise capo_elasticache.errors.cache_parameter_group_not_found_fault.CacheParameterGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_parameter_group_not_found_fault.CacheParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidCacheParameterGroupState":
-            raise capo_elasticache.errors.invalid_cache_parameter_group_state_fault.InvalidCacheParameterGroupStateFault.from_query(
+            raise capo_elasticache.errors.invalid_cache_parameter_group_state_fault.InvalidCacheParameterGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidGlobalReplicationGroupState":
-            raise capo_elasticache.errors.invalid_global_replication_group_state_fault.InvalidGlobalReplicationGroupStateFault.from_query(
+            raise capo_elasticache.errors.invalid_global_replication_group_state_fault.InvalidGlobalReplicationGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
 ) -> capo_elasticache.types.cache_parameter_group_name_message.CacheParameterGroupNameMessage:
     root = fromstring(response.read())
     result = root.find("ResetCacheParameterGroupResult")
-    out: capo_elasticache.types.cache_parameter_group_name_message.CacheParameterGroupNameMessage = capo_elasticache.types.cache_parameter_group_name_message.deserialize_query(
+    out: capo_elasticache.types.cache_parameter_group_name_message.CacheParameterGroupNameMessage = capo_elasticache.types.cache_parameter_group_name_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -78,7 +78,7 @@ async def async_handle_response(
 ) -> capo_elasticache.types.cache_parameter_group_name_message.CacheParameterGroupNameMessage:
     root = fromstring(await response.aread())
     result = root.find("ResetCacheParameterGroupResult")
-    out: capo_elasticache.types.cache_parameter_group_name_message.CacheParameterGroupNameMessage = capo_elasticache.types.cache_parameter_group_name_message.deserialize_query(
+    out: capo_elasticache.types.cache_parameter_group_name_message.CacheParameterGroupNameMessage = capo_elasticache.types.cache_parameter_group_name_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -130,7 +130,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ResetCacheParameterGroup"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.reset_cache_parameter_group_message.serialize_query(
+    capo_elasticache.types.reset_cache_parameter_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

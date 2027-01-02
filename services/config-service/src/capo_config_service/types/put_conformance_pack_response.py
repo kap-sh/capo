@@ -16,7 +16,7 @@ class PutConformancePackResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutConformancePackResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutConformancePackResponse:
     out: PutConformancePackResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConformancePackArn") is not None:
         out["conformance_pack_arn"] = data["ConformancePackArn"]

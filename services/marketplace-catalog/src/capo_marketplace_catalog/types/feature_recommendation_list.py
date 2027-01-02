@@ -11,7 +11,7 @@ FeatureRecommendationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FeatureRecommendationList:
+def _deserialize_json(data: list) -> FeatureRecommendationList:
     import capo_marketplace_catalog.types.feature_recommendation
 
     out: FeatureRecommendationList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> FeatureRecommendationList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_catalog.types.feature_recommendation.deserialize_json(item)
+            capo_marketplace_catalog.types.feature_recommendation._deserialize_json(
+                item
+            )
         )
     return out

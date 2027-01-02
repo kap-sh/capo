@@ -10,9 +10,9 @@ EbuTtDFillLineGapControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbuTtDFillLineGapControl) -> str:
+def _serialize_json(value: EbuTtDFillLineGapControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EbuTtDFillLineGapControl:
+def _deserialize_json(data: str) -> EbuTtDFillLineGapControl:
     return cast(EbuTtDFillLineGapControl, data)

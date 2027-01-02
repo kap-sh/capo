@@ -14,13 +14,13 @@ class BotVersionLocaleDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotVersionLocaleDetails) -> dict:
+def _serialize_json(value: BotVersionLocaleDetails) -> dict:
     out: dict = {}
     out["sourceBotVersion"] = value["source_bot_version"]
     return out
 
 
-def deserialize_json(data: dict) -> BotVersionLocaleDetails:
+def _deserialize_json(data: dict) -> BotVersionLocaleDetails:
     out: BotVersionLocaleDetails = {}  # type: ignore[typeddict-item]
     if data.get("sourceBotVersion") is not None:
         out["source_bot_version"] = data["sourceBotVersion"]

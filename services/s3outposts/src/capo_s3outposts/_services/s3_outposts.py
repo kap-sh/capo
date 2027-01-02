@@ -135,7 +135,7 @@ class S3OutpostsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[S3OutpostsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -220,7 +220,7 @@ class S3OutpostsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEndpoint")
         )
         input_: capo_s3outposts.types.create_endpoint_request.CreateEndpointRequest = {
@@ -276,7 +276,7 @@ class S3OutpostsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEndpoint")
         )
         input_: capo_s3outposts.types.delete_endpoint_request.DeleteEndpointRequest = {
@@ -328,7 +328,7 @@ class S3OutpostsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEndpoints")
         )
         input_: capo_s3outposts.types.list_endpoints_request.ListEndpointsRequest = {}
@@ -402,7 +402,7 @@ class S3OutpostsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOutpostsWithS3")
         )
         input_: capo_s3outposts.types.list_outposts_with_s3_request.ListOutpostsWithS3Request = {}
@@ -479,7 +479,7 @@ class S3OutpostsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSharedEndpoints")
         )
         input_: capo_s3outposts.types.list_shared_endpoints_request.ListSharedEndpointsRequest = {

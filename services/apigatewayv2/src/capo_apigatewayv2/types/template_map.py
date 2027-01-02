@@ -13,14 +13,14 @@ TemplateMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TemplateMap) -> dict:
+def _serialize_json(input_to_serialize: TemplateMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> TemplateMap:
+def _deserialize_json(data: dict) -> TemplateMap:
     out: TemplateMap = {}
     for key, value in data.items():
         if value is None:

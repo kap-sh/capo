@@ -9,17 +9,17 @@ EncodingType: TypeAlias = Literal["url",]
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: EncodingType) -> str:
+def _to_xml_text(value: EncodingType) -> str:
     return value
 
 
-def from_xml_text(text: str) -> EncodingType:
+def _from_xml_text(text: str) -> EncodingType:
     return cast(EncodingType, text)
 
 
-def serialize_xml(value: EncodingType, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: EncodingType, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> EncodingType:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> EncodingType:
+    return _from_xml_text(el.text or "")

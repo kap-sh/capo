@@ -32,12 +32,12 @@ class KmsGrantConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KmsGrantConfiguration) -> dict:
+def _serialize_json(value: KmsGrantConfiguration) -> dict:
     out: dict = {}
     import capo_accessanalyzer.types.kms_grant_operations_list
 
     out["operations"] = (
-        capo_accessanalyzer.types.kms_grant_operations_list.serialize_json(
+        capo_accessanalyzer.types.kms_grant_operations_list._serialize_json(
             value["operations"]
         )
     )
@@ -48,7 +48,7 @@ def serialize_json(value: KmsGrantConfiguration) -> dict:
         import capo_accessanalyzer.types.kms_grant_constraints
 
         out["constraints"] = (
-            capo_accessanalyzer.types.kms_grant_constraints.serialize_json(
+            capo_accessanalyzer.types.kms_grant_constraints._serialize_json(
                 value["constraints"]
             )
         )
@@ -56,13 +56,13 @@ def serialize_json(value: KmsGrantConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KmsGrantConfiguration:
+def _deserialize_json(data: dict) -> KmsGrantConfiguration:
     out: KmsGrantConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("operations") is not None:
         import capo_accessanalyzer.types.kms_grant_operations_list
 
         out["operations"] = (
-            capo_accessanalyzer.types.kms_grant_operations_list.deserialize_json(
+            capo_accessanalyzer.types.kms_grant_operations_list._deserialize_json(
                 data["operations"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> KmsGrantConfiguration:
         import capo_accessanalyzer.types.kms_grant_constraints
 
         out["constraints"] = (
-            capo_accessanalyzer.types.kms_grant_constraints.deserialize_json(
+            capo_accessanalyzer.types.kms_grant_constraints._deserialize_json(
                 data["constraints"]
             )
         )

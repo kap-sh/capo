@@ -40,7 +40,7 @@ ResourceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceConfiguration) -> dict:
+def _serialize_json(value: ResourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ResourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,13 +49,13 @@ def serialize_json(value: ResourceConfiguration) -> dict:
         import capo_amplifygen3.types.s3_configuration
 
         return {
-            "S3": capo_amplifygen3.types.s3_configuration.serialize_json(value["S3"])
+            "S3": capo_amplifygen3.types.s3_configuration._serialize_json(value["S3"])
         }
     elif "Dsql" in value:
         import capo_amplifygen3.types.dsql_configuration
 
         return {
-            "Dsql": capo_amplifygen3.types.dsql_configuration.serialize_json(
+            "Dsql": capo_amplifygen3.types.dsql_configuration._serialize_json(
                 value["Dsql"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: ResourceConfiguration) -> dict:
         import capo_amplifygen3.types.bedrock_configuration
 
         return {
-            "Bedrock": capo_amplifygen3.types.bedrock_configuration.serialize_json(
+            "Bedrock": capo_amplifygen3.types.bedrock_configuration._serialize_json(
                 value["Bedrock"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: ResourceConfiguration) -> dict:
         import capo_amplifygen3.types.custom_configuration
 
         return {
-            "Custom": capo_amplifygen3.types.custom_configuration.serialize_json(
+            "Custom": capo_amplifygen3.types.custom_configuration._serialize_json(
                 value["Custom"]
             )
         }
@@ -79,18 +79,18 @@ def serialize_json(value: ResourceConfiguration) -> dict:
         raise SerializationError("ResourceConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ResourceConfiguration:
+def _deserialize_json(data: dict) -> ResourceConfiguration:
     if data.get("S3") is not None:
         import capo_amplifygen3.types.s3_configuration
 
         return {
-            "S3": capo_amplifygen3.types.s3_configuration.deserialize_json(data["S3"])
+            "S3": capo_amplifygen3.types.s3_configuration._deserialize_json(data["S3"])
         }
     elif data.get("Dsql") is not None:
         import capo_amplifygen3.types.dsql_configuration
 
         return {
-            "Dsql": capo_amplifygen3.types.dsql_configuration.deserialize_json(
+            "Dsql": capo_amplifygen3.types.dsql_configuration._deserialize_json(
                 data["Dsql"]
             )
         }
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> ResourceConfiguration:
         import capo_amplifygen3.types.bedrock_configuration
 
         return {
-            "Bedrock": capo_amplifygen3.types.bedrock_configuration.deserialize_json(
+            "Bedrock": capo_amplifygen3.types.bedrock_configuration._deserialize_json(
                 data["Bedrock"]
             )
         }
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> ResourceConfiguration:
         import capo_amplifygen3.types.custom_configuration
 
         return {
-            "Custom": capo_amplifygen3.types.custom_configuration.deserialize_json(
+            "Custom": capo_amplifygen3.types.custom_configuration._deserialize_json(
                 data["Custom"]
             )
         }

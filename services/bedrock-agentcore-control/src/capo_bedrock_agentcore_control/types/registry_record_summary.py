@@ -48,7 +48,7 @@ class RegistryRecordSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegistryRecordSummary:
+def _deserialize_json(data: dict) -> RegistryRecordSummary:
     out: RegistryRecordSummary = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:
         out["registry_arn"] = data["registryArn"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
         import capo_bedrock_agentcore_control.types.descriptor_type
 
         out["descriptor_type"] = (
-            capo_bedrock_agentcore_control.types.descriptor_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.descriptor_type._deserialize_json(
                 data["descriptorType"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
         import capo_bedrock_agentcore_control.types.registry_record_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.registry_record_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.registry_record_status._deserialize_json(
                 data["status"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
     return out
 
 
-def redact_sensitive(value: RegistryRecordSummary) -> dict[str, Any]:
+def _redact_sensitive(value: RegistryRecordSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

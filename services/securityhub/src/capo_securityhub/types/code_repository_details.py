@@ -20,7 +20,7 @@ class CodeRepositoryDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeRepositoryDetails) -> dict:
+def _serialize_json(value: CodeRepositoryDetails) -> dict:
     out: dict = {}
     if "provider_type" in value:
         out["ProviderType"] = value["provider_type"]
@@ -31,7 +31,7 @@ def serialize_json(value: CodeRepositoryDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CodeRepositoryDetails:
+def _deserialize_json(data: dict) -> CodeRepositoryDetails:
     out: CodeRepositoryDetails = {}  # type: ignore[typeddict-item]
     if data.get("ProviderType") is not None:
         out["provider_type"] = data["ProviderType"]

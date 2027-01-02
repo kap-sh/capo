@@ -20,13 +20,13 @@ class DescribeApplicationAssignmentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationAssignmentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeApplicationAssignmentResponse:
     out: DescribeApplicationAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalType") is not None:
         import capo_sso_admin.types.principal_type
 
         out["principal_type"] = (
-            capo_sso_admin.types.principal_type.deserialize_aws_json_1_1(
+            capo_sso_admin.types.principal_type._deserialize_aws_json_1_1(
                 data["PrincipalType"]
             )
         )

@@ -28,18 +28,18 @@ class NotificationAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationAction) -> dict:
+def _serialize_json(value: NotificationAction) -> dict:
     out: dict = {}
     import capo_iot_events.types.notification_target_actions
 
-    out["action"] = capo_iot_events.types.notification_target_actions.serialize_json(
+    out["action"] = capo_iot_events.types.notification_target_actions._serialize_json(
         value["action"]
     )
     if "sms_configurations" in value:
         import capo_iot_events.types.sms_configurations
 
         out["smsConfigurations"] = (
-            capo_iot_events.types.sms_configurations.serialize_json(
+            capo_iot_events.types.sms_configurations._serialize_json(
                 value["sms_configurations"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: NotificationAction) -> dict:
         import capo_iot_events.types.email_configurations
 
         out["emailConfigurations"] = (
-            capo_iot_events.types.email_configurations.serialize_json(
+            capo_iot_events.types.email_configurations._serialize_json(
                 value["email_configurations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NotificationAction:
+def _deserialize_json(data: dict) -> NotificationAction:
     out: NotificationAction = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_iot_events.types.notification_target_actions
 
         out["action"] = (
-            capo_iot_events.types.notification_target_actions.deserialize_json(
+            capo_iot_events.types.notification_target_actions._deserialize_json(
                 data["action"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> NotificationAction:
         import capo_iot_events.types.sms_configurations
 
         out["sms_configurations"] = (
-            capo_iot_events.types.sms_configurations.deserialize_json(
+            capo_iot_events.types.sms_configurations._deserialize_json(
                 data["smsConfigurations"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> NotificationAction:
         import capo_iot_events.types.email_configurations
 
         out["email_configurations"] = (
-            capo_iot_events.types.email_configurations.deserialize_json(
+            capo_iot_events.types.email_configurations._deserialize_json(
                 data["emailConfigurations"]
             )
         )

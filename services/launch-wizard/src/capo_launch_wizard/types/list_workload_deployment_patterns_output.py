@@ -19,13 +19,13 @@ class ListWorkloadDeploymentPatternsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkloadDeploymentPatternsOutput:
+def _deserialize_json(data: dict) -> ListWorkloadDeploymentPatternsOutput:
     out: ListWorkloadDeploymentPatternsOutput = {}  # type: ignore[typeddict-item]
     if data.get("workloadDeploymentPatterns") is not None:
         import capo_launch_wizard.types.workload_deployment_pattern_data_summary_list
 
         out["workload_deployment_patterns"] = (
-            capo_launch_wizard.types.workload_deployment_pattern_data_summary_list.deserialize_json(
+            capo_launch_wizard.types.workload_deployment_pattern_data_summary_list._deserialize_json(
                 data["workloadDeploymentPatterns"]
             )
         )

@@ -14,23 +14,23 @@ class TrainingData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingData) -> dict:
+def _serialize_aws_json_1_1(value: TrainingData) -> dict:
     out: dict = {}
     if "assets" in value:
         import capo_rekognition.types.assets
 
-        out["Assets"] = capo_rekognition.types.assets.serialize_aws_json_1_1(
+        out["Assets"] = capo_rekognition.types.assets._serialize_aws_json_1_1(
             value["assets"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrainingData:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingData:
     out: TrainingData = {}  # type: ignore[typeddict-item]
     if data.get("Assets") is not None:
         import capo_rekognition.types.assets
 
-        out["assets"] = capo_rekognition.types.assets.deserialize_aws_json_1_1(
+        out["assets"] = capo_rekognition.types.assets._deserialize_aws_json_1_1(
             data["Assets"]
         )
     return out

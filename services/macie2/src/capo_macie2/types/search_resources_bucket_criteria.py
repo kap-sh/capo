@@ -20,13 +20,13 @@ class SearchResourcesBucketCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesBucketCriteria) -> dict:
+def _serialize_json(value: SearchResourcesBucketCriteria) -> dict:
     out: dict = {}
     if "excludes" in value:
         import capo_macie2.types.search_resources_criteria_block
 
         out["excludes"] = (
-            capo_macie2.types.search_resources_criteria_block.serialize_json(
+            capo_macie2.types.search_resources_criteria_block._serialize_json(
                 value["excludes"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_json(value: SearchResourcesBucketCriteria) -> dict:
         import capo_macie2.types.search_resources_criteria_block
 
         out["includes"] = (
-            capo_macie2.types.search_resources_criteria_block.serialize_json(
+            capo_macie2.types.search_resources_criteria_block._serialize_json(
                 value["includes"]
             )
         )

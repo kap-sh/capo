@@ -10,9 +10,9 @@ DolbyVisionMapping: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DolbyVisionMapping) -> str:
+def _serialize_json(value: DolbyVisionMapping) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DolbyVisionMapping:
+def _deserialize_json(data: str) -> DolbyVisionMapping:
     return cast(DolbyVisionMapping, data)

@@ -24,6 +24,6 @@ class ListAttributeGroupsForApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAttributeGroupsForApplicationRequest) -> dict:
+def _serialize_json(value: ListAttributeGroupsForApplicationRequest) -> dict:
     out: dict = {}
     return out

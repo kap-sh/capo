@@ -20,7 +20,7 @@ class TransferCertificateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransferCertificateRequest) -> dict:
+def _serialize_json(value: TransferCertificateRequest) -> dict:
     out: dict = {}
     if "transfer_message" in value:
         out["transferMessage"] = value["transfer_message"]

@@ -17,14 +17,14 @@ class WafConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WafConfig:
+def _deserialize_aws_json_1_1(data: dict) -> WafConfig:
     out: WafConfig = {}  # type: ignore[typeddict-item]
     if data.get("isWafEnabled") is not None:
         out["is_waf_enabled"] = data["isWafEnabled"]
     if data.get("wafRules") is not None:
         import capo_lightsail.types.waf_rule_list
 
-        out["waf_rules"] = capo_lightsail.types.waf_rule_list.deserialize_aws_json_1_1(
+        out["waf_rules"] = capo_lightsail.types.waf_rule_list._deserialize_aws_json_1_1(
             data["wafRules"]
         )
     return out

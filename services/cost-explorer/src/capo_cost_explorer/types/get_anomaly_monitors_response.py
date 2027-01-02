@@ -19,13 +19,13 @@ class GetAnomalyMonitorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAnomalyMonitorsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAnomalyMonitorsResponse:
     out: GetAnomalyMonitorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnomalyMonitors") is not None:
         import capo_cost_explorer.types.anomaly_monitors
 
         out["anomaly_monitors"] = (
-            capo_cost_explorer.types.anomaly_monitors.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.anomaly_monitors._deserialize_aws_json_1_1(
                 data["AnomalyMonitors"]
             )
         )

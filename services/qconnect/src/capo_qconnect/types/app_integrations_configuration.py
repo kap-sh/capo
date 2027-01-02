@@ -19,19 +19,19 @@ class AppIntegrationsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppIntegrationsConfiguration) -> dict:
+def _serialize_json(value: AppIntegrationsConfiguration) -> dict:
     out: dict = {}
     out["appIntegrationArn"] = value["app_integration_arn"]
     if "object_fields" in value:
         import capo_qconnect.types.object_fields_list
 
-        out["objectFields"] = capo_qconnect.types.object_fields_list.serialize_json(
+        out["objectFields"] = capo_qconnect.types.object_fields_list._serialize_json(
             value["object_fields"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AppIntegrationsConfiguration:
+def _deserialize_json(data: dict) -> AppIntegrationsConfiguration:
     out: AppIntegrationsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("appIntegrationArn") is not None:
         out["app_integration_arn"] = data["appIntegrationArn"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AppIntegrationsConfiguration:
     if data.get("objectFields") is not None:
         import capo_qconnect.types.object_fields_list
 
-        out["object_fields"] = capo_qconnect.types.object_fields_list.deserialize_json(
+        out["object_fields"] = capo_qconnect.types.object_fields_list._deserialize_json(
             data["objectFields"]
         )
     return out

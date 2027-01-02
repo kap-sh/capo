@@ -23,26 +23,26 @@ class Hit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Hit:
+def _deserialize_json(data: dict) -> Hit:
     out: Hit = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("fields") is not None:
         import capo_cloudsearch_domain.types.fields
 
-        out["fields"] = capo_cloudsearch_domain.types.fields.deserialize_json(
+        out["fields"] = capo_cloudsearch_domain.types.fields._deserialize_json(
             data["fields"]
         )
     if data.get("exprs") is not None:
         import capo_cloudsearch_domain.types.exprs
 
-        out["exprs"] = capo_cloudsearch_domain.types.exprs.deserialize_json(
+        out["exprs"] = capo_cloudsearch_domain.types.exprs._deserialize_json(
             data["exprs"]
         )
     if data.get("highlights") is not None:
         import capo_cloudsearch_domain.types.highlights
 
-        out["highlights"] = capo_cloudsearch_domain.types.highlights.deserialize_json(
+        out["highlights"] = capo_cloudsearch_domain.types.highlights._deserialize_json(
             data["highlights"]
         )
     return out

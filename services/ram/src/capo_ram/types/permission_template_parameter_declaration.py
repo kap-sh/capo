@@ -21,14 +21,14 @@ class PermissionTemplateParameterDeclaration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionTemplateParameterDeclaration) -> dict:
+def _serialize_json(value: PermissionTemplateParameterDeclaration) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "type" in value:
         import capo_ram.types.permission_template_parameter_type
 
-        out["type"] = capo_ram.types.permission_template_parameter_type.serialize_json(
+        out["type"] = capo_ram.types.permission_template_parameter_type._serialize_json(
             value["type"]
         )
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: PermissionTemplateParameterDeclaration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PermissionTemplateParameterDeclaration:
+def _deserialize_json(data: dict) -> PermissionTemplateParameterDeclaration:
     out: PermissionTemplateParameterDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> PermissionTemplateParameterDeclaration:
         import capo_ram.types.permission_template_parameter_type
 
         out["type"] = (
-            capo_ram.types.permission_template_parameter_type.deserialize_json(
+            capo_ram.types.permission_template_parameter_type._deserialize_json(
                 data["type"]
             )
         )

@@ -23,33 +23,33 @@ class Filters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Filters) -> dict:
+def _serialize_aws_json_1_0(value: Filters) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_invoicing.types.invoice_unit_names
 
-        out["Names"] = capo_invoicing.types.invoice_unit_names.serialize_aws_json_1_0(
+        out["Names"] = capo_invoicing.types.invoice_unit_names._serialize_aws_json_1_0(
             value["names"]
         )
     if "invoice_receivers" in value:
         import capo_invoicing.types.account_id_list
 
         out["InvoiceReceivers"] = (
-            capo_invoicing.types.account_id_list.serialize_aws_json_1_0(
+            capo_invoicing.types.account_id_list._serialize_aws_json_1_0(
                 value["invoice_receivers"]
             )
         )
     if "accounts" in value:
         import capo_invoicing.types.account_id_list
 
-        out["Accounts"] = capo_invoicing.types.account_id_list.serialize_aws_json_1_0(
+        out["Accounts"] = capo_invoicing.types.account_id_list._serialize_aws_json_1_0(
             value["accounts"]
         )
     if "bill_source_accounts" in value:
         import capo_invoicing.types.account_id_list
 
         out["BillSourceAccounts"] = (
-            capo_invoicing.types.account_id_list.serialize_aws_json_1_0(
+            capo_invoicing.types.account_id_list._serialize_aws_json_1_0(
                 value["bill_source_accounts"]
             )
         )

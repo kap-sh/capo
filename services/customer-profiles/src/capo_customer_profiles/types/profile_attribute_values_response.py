@@ -27,7 +27,7 @@ class ProfileAttributeValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileAttributeValuesResponse:
+def _deserialize_json(data: dict) -> ProfileAttributeValuesResponse:
     out: ProfileAttributeValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ProfileAttributeValuesResponse:
         import capo_customer_profiles.types.attribute_value_item_list
 
         out["items"] = (
-            capo_customer_profiles.types.attribute_value_item_list.deserialize_json(
+            capo_customer_profiles.types.attribute_value_item_list._deserialize_json(
                 data["Items"]
             )
         )

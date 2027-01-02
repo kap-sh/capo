@@ -27,20 +27,20 @@ class GetDevicePositionHistoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDevicePositionHistoryRequest) -> dict:
+def _serialize_json(value: GetDevicePositionHistoryRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "start_time_inclusive" in value:
         import capo_location.types.timestamp
 
-        out["StartTimeInclusive"] = capo_location.types.timestamp.serialize_json(
+        out["StartTimeInclusive"] = capo_location.types.timestamp._serialize_json(
             value["start_time_inclusive"]
         )
     if "end_time_exclusive" in value:
         import capo_location.types.timestamp
 
-        out["EndTimeExclusive"] = capo_location.types.timestamp.serialize_json(
+        out["EndTimeExclusive"] = capo_location.types.timestamp._serialize_json(
             value["end_time_exclusive"]
         )
     if "max_results" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: GetDevicePositionHistoryRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: GetDevicePositionHistoryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetDevicePositionHistoryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "start_time_inclusive" in value:
         out["start_time_inclusive"] = "*** Sensitive Data Redacted ***"

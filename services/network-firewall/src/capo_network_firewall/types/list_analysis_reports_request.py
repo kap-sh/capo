@@ -27,7 +27,7 @@ class ListAnalysisReportsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAnalysisReportsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListAnalysisReportsRequest) -> dict:
     out: dict = {}
     if "firewall_name" in value:
         out["FirewallName"] = value["firewall_name"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: ListAnalysisReportsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAnalysisReportsRequest) -> dict:
+def _serialize_cbor(value: ListAnalysisReportsRequest) -> dict:
     out: dict = {}
     if "firewall_name" in value:
         out["FirewallName"] = value["firewall_name"]

@@ -11,7 +11,7 @@ ClusterInstanceGroupDetailsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ClusterInstanceGroupDetailsList:
+def _deserialize_aws_json_1_1(data: list) -> ClusterInstanceGroupDetailsList:
     import capo_sagemaker.types.cluster_instance_group_details
 
     out: ClusterInstanceGroupDetailsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ClusterInstanceGroupDetailsList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.cluster_instance_group_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_group_details._deserialize_aws_json_1_1(
                 item
             )
         )

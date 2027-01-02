@@ -16,25 +16,25 @@ class ChimeSdkMeetingConcatenationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChimeSdkMeetingConcatenationConfiguration) -> dict:
+def _serialize_json(value: ChimeSdkMeetingConcatenationConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.artifacts_concatenation_configuration
 
     out["ArtifactsConfiguration"] = (
-        capo_chime_sdk_media_pipelines.types.artifacts_concatenation_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.artifacts_concatenation_configuration._serialize_json(
             value["artifacts_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ChimeSdkMeetingConcatenationConfiguration:
+def _deserialize_json(data: dict) -> ChimeSdkMeetingConcatenationConfiguration:
     out: ChimeSdkMeetingConcatenationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ArtifactsConfiguration") is not None:
         import capo_chime_sdk_media_pipelines.types.artifacts_concatenation_configuration
 
         out["artifacts_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.artifacts_concatenation_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.artifacts_concatenation_configuration._deserialize_json(
                 data["ArtifactsConfiguration"]
             )
         )

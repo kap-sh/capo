@@ -11,12 +11,12 @@ UpdateOpenZFSVolumeOptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateOpenZFSVolumeOptions) -> list:
+def _serialize_aws_json_1_1(value: UpdateOpenZFSVolumeOptions) -> list:
     import capo_fsx.types.update_open_zfs_volume_option
 
     out: list = []
     for item in value:
         out.append(
-            capo_fsx.types.update_open_zfs_volume_option.serialize_aws_json_1_1(item)
+            capo_fsx.types.update_open_zfs_volume_option._serialize_aws_json_1_1(item)
         )
     return out

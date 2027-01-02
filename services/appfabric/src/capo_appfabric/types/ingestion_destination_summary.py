@@ -14,7 +14,7 @@ class IngestionDestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestionDestinationSummary:
+def _deserialize_json(data: dict) -> IngestionDestinationSummary:
     out: IngestionDestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

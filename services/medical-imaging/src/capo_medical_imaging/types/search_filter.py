@@ -19,30 +19,30 @@ class SearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFilter) -> dict:
+def _serialize_json(value: SearchFilter) -> dict:
     out: dict = {}
     import capo_medical_imaging.types.search_by_attribute_values
 
     out["values"] = (
-        capo_medical_imaging.types.search_by_attribute_values.serialize_json(
+        capo_medical_imaging.types.search_by_attribute_values._serialize_json(
             value["values"]
         )
     )
     import capo_medical_imaging.types.operator
 
-    out["operator"] = capo_medical_imaging.types.operator.serialize_json(
+    out["operator"] = capo_medical_imaging.types.operator._serialize_json(
         value["operator"]
     )
     return out
 
 
-def redact_sensitive(value: SearchFilter) -> dict[str, Any]:
+def _redact_sensitive(value: SearchFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_medical_imaging.types.search_by_attribute_values
 
         out["values"] = (
-            capo_medical_imaging.types.search_by_attribute_values.redact_sensitive(
+            capo_medical_imaging.types.search_by_attribute_values._redact_sensitive(
                 value["values"]
             )
         )

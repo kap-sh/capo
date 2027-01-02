@@ -9,9 +9,9 @@ Subnets: TypeAlias = list["capo_scheduler.types.subnet.Subnet"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Subnets) -> list:
+def _serialize_json(value: Subnets) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> Subnets:
+def _deserialize_json(data: list) -> Subnets:
     return [item for item in data if item is not None]

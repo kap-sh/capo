@@ -28,7 +28,7 @@ class DeploymentEventDataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentEventDataSummary:
+def _deserialize_json(data: dict) -> DeploymentEventDataSummary:
     out: DeploymentEventDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> DeploymentEventDataSummary:
     if data.get("status") is not None:
         import capo_launch_wizard.types.event_status
 
-        out["status"] = capo_launch_wizard.types.event_status.deserialize_json(
+        out["status"] = capo_launch_wizard.types.event_status._deserialize_json(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -45,14 +45,16 @@ def deserialize_json(data: dict) -> DeploymentEventDataSummary:
     if data.get("timestamp") is not None:
         import capo_launch_wizard.types._prelude.timestamp
 
-        out["timestamp"] = capo_launch_wizard.types._prelude.timestamp.deserialize_json(
-            data["timestamp"]
+        out["timestamp"] = (
+            capo_launch_wizard.types._prelude.timestamp._deserialize_json(
+                data["timestamp"]
+            )
         )
     if data.get("metadata") is not None:
         import capo_launch_wizard.types.deployment_event_metadata
 
         out["metadata"] = (
-            capo_launch_wizard.types.deployment_event_metadata.deserialize_json(
+            capo_launch_wizard.types.deployment_event_metadata._deserialize_json(
                 data["metadata"]
             )
         )

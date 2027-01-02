@@ -28,7 +28,7 @@ class SelectionCriteria(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: SelectionCriteria, parent: Element, tag: str) -> None:
+def _serialize_xml(value: SelectionCriteria, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "delimiter" in value:
         SubElement(el, "Delimiter").text = str(value["delimiter"])
@@ -47,7 +47,7 @@ def serialize_xml(value: SelectionCriteria, parent: Element, tag: str) -> None:
         )
 
 
-def deserialize_xml(el: Element) -> SelectionCriteria:
+def _deserialize_xml(el: Element) -> SelectionCriteria:
     out: SelectionCriteria = {}  # type: ignore[typeddict-item]
     child_delimiter = el.find("Delimiter")
     if child_delimiter is not None:

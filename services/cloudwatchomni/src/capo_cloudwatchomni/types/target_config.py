@@ -36,7 +36,7 @@ TargetConfig: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetConfig) -> dict:
+def _serialize_cbor(value: TargetConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TargetConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_cbor(value: TargetConfig) -> dict:
         import capo_cloudwatchomni.types.agent_core_runtime_target
 
         return {
-            "agentCoreRuntime": capo_cloudwatchomni.types.agent_core_runtime_target.serialize_cbor(
+            "agentCoreRuntime": capo_cloudwatchomni.types.agent_core_runtime_target._serialize_cbor(
                 value["agentCoreRuntime"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_cbor(value: TargetConfig) -> dict:
         import capo_cloudwatchomni.types.https_endpoint_target
 
         return {
-            "httpsEndpoint": capo_cloudwatchomni.types.https_endpoint_target.serialize_cbor(
+            "httpsEndpoint": capo_cloudwatchomni.types.https_endpoint_target._serialize_cbor(
                 value["httpsEndpoint"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_cbor(value: TargetConfig) -> dict:
         import capo_cloudwatchomni.types.custom_target
 
         return {
-            "custom": capo_cloudwatchomni.types.custom_target.serialize_cbor(
+            "custom": capo_cloudwatchomni.types.custom_target._serialize_cbor(
                 value["custom"]
             )
         }
@@ -69,12 +69,12 @@ def serialize_cbor(value: TargetConfig) -> dict:
         raise SerializationError("TargetConfig: no variant present")
 
 
-def deserialize_cbor(data: dict) -> TargetConfig:
+def _deserialize_cbor(data: dict) -> TargetConfig:
     if data.get("agentCoreRuntime") is not None:
         import capo_cloudwatchomni.types.agent_core_runtime_target
 
         return {
-            "agentCoreRuntime": capo_cloudwatchomni.types.agent_core_runtime_target.deserialize_cbor(
+            "agentCoreRuntime": capo_cloudwatchomni.types.agent_core_runtime_target._deserialize_cbor(
                 data["agentCoreRuntime"]
             )
         }
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> TargetConfig:
         import capo_cloudwatchomni.types.https_endpoint_target
 
         return {
-            "httpsEndpoint": capo_cloudwatchomni.types.https_endpoint_target.deserialize_cbor(
+            "httpsEndpoint": capo_cloudwatchomni.types.https_endpoint_target._deserialize_cbor(
                 data["httpsEndpoint"]
             )
         }
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> TargetConfig:
         import capo_cloudwatchomni.types.custom_target
 
         return {
-            "custom": capo_cloudwatchomni.types.custom_target.deserialize_cbor(
+            "custom": capo_cloudwatchomni.types.custom_target._deserialize_cbor(
                 data["custom"]
             )
         }
@@ -103,13 +103,13 @@ def deserialize_cbor(data: dict) -> TargetConfig:
         raise DeserializationError("TargetConfig: no recognized variant key")
 
 
-def redact_sensitive(value: TargetConfig) -> dict[str, Any]:
+def _redact_sensitive(value: TargetConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agentCoreRuntime" in value:
         import capo_cloudwatchomni.types.agent_core_runtime_target
 
         out["agentCoreRuntime"] = (
-            capo_cloudwatchomni.types.agent_core_runtime_target.redact_sensitive(
+            capo_cloudwatchomni.types.agent_core_runtime_target._redact_sensitive(
                 value["agentCoreRuntime"]
             )
         )

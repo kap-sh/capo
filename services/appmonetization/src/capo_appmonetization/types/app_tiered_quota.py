@@ -21,12 +21,12 @@ class AppTieredQuota(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppTieredQuota) -> dict:
+def _serialize_json(value: AppTieredQuota) -> dict:
     out: dict = {}
     out["includedQuantity"] = value["included_quantity"]
     import capo_appmonetization.types.tiered_price
 
-    out["tieredPrice"] = capo_appmonetization.types.tiered_price.serialize_json(
+    out["tieredPrice"] = capo_appmonetization.types.tiered_price._serialize_json(
         value["tiered_price"]
     )
     if "max_quantity" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: AppTieredQuota) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AppTieredQuota:
+def _deserialize_json(data: dict) -> AppTieredQuota:
     out: AppTieredQuota = {}  # type: ignore[typeddict-item]
     if data.get("includedQuantity") is not None:
         out["included_quantity"] = data["includedQuantity"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> AppTieredQuota:
     if data.get("tieredPrice") is not None:
         import capo_appmonetization.types.tiered_price
 
-        out["tiered_price"] = capo_appmonetization.types.tiered_price.deserialize_json(
+        out["tiered_price"] = capo_appmonetization.types.tiered_price._deserialize_json(
             data["tieredPrice"]
         )
     else:

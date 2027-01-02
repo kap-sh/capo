@@ -20,7 +20,7 @@ class RegisterSubscriptionProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterSubscriptionProviderRequest) -> dict:
+def _serialize_json(value: RegisterSubscriptionProviderRequest) -> dict:
     out: dict = {}
     out["SubscriptionProviderSource"] = value["subscription_provider_source"]
     out["SecretArn"] = value["secret_arn"]
@@ -28,14 +28,14 @@ def serialize_json(value: RegisterSubscriptionProviderRequest) -> dict:
         import capo_license_manager_linux_subscriptions.types.tags
 
         out["Tags"] = (
-            capo_license_manager_linux_subscriptions.types.tags.serialize_json(
+            capo_license_manager_linux_subscriptions.types.tags._serialize_json(
                 value["tags"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RegisterSubscriptionProviderRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterSubscriptionProviderRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

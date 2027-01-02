@@ -17,12 +17,12 @@ class UserSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserSummary:
+def _deserialize_json(data: dict) -> UserSummary:
     out: UserSummary = {}  # type: ignore[typeddict-item]
     if data.get("pendingChange") is not None:
         import capo_mq.types.change_type
 
-        out["pending_change"] = capo_mq.types.change_type.deserialize_json(
+        out["pending_change"] = capo_mq.types.change_type._deserialize_json(
             data["pendingChange"]
         )
     if data.get("username") is not None:

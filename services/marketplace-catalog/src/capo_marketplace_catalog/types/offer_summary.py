@@ -75,7 +75,7 @@ class OfferSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OfferSummary:
+def _deserialize_json(data: dict) -> OfferSummary:
     out: OfferSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> OfferSummary:
         import capo_marketplace_catalog.types.offer_buyer_accounts_list
 
         out["buyer_accounts"] = (
-            capo_marketplace_catalog.types.offer_buyer_accounts_list.deserialize_json(
+            capo_marketplace_catalog.types.offer_buyer_accounts_list._deserialize_json(
                 data["BuyerAccounts"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> OfferSummary:
         import capo_marketplace_catalog.types.offer_state_string
 
         out["state"] = (
-            capo_marketplace_catalog.types.offer_state_string.deserialize_json(
+            capo_marketplace_catalog.types.offer_state_string._deserialize_json(
                 data["State"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> OfferSummary:
         import capo_marketplace_catalog.types.offer_targeting_list
 
         out["targeting"] = (
-            capo_marketplace_catalog.types.offer_targeting_list.deserialize_json(
+            capo_marketplace_catalog.types.offer_targeting_list._deserialize_json(
                 data["Targeting"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> OfferSummary:
         import capo_marketplace_catalog.types.offer_target_agreement_intent_string
 
         out["target_agreement_intent"] = (
-            capo_marketplace_catalog.types.offer_target_agreement_intent_string.deserialize_json(
+            capo_marketplace_catalog.types.offer_target_agreement_intent_string._deserialize_json(
                 data["TargetAgreementIntent"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> OfferSummary:
         import capo_marketplace_catalog.types.offer_created_by_source_string
 
         out["created_by_source"] = (
-            capo_marketplace_catalog.types.offer_created_by_source_string.deserialize_json(
+            capo_marketplace_catalog.types.offer_created_by_source_string._deserialize_json(
                 data["CreatedBySource"]
             )
         )

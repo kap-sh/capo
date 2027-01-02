@@ -8,6 +8,6 @@ class GetInsightsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInsightsRequest) -> dict:
+def _serialize_json(value: GetInsightsRequest) -> dict:
     out: dict = {}
     return out

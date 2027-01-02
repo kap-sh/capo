@@ -12,5 +12,5 @@ ClusterField: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterField) -> str:
+def _serialize_aws_json_1_1(value: ClusterField) -> str:
     return value

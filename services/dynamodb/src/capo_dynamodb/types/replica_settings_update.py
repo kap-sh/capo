@@ -32,7 +32,7 @@ class ReplicaSettingsUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaSettingsUpdate) -> dict:
+def _serialize_aws_json_1_0(value: ReplicaSettingsUpdate) -> dict:
     out: dict = {}
     out["RegionName"] = value["region_name"]
     if "replica_provisioned_read_capacity_units" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: ReplicaSettingsUpdate) -> dict:
         import capo_dynamodb.types.auto_scaling_settings_update
 
         out["ReplicaProvisionedReadCapacityAutoScalingSettingsUpdate"] = (
-            capo_dynamodb.types.auto_scaling_settings_update.serialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_settings_update._serialize_aws_json_1_0(
                 value["replica_provisioned_read_capacity_auto_scaling_settings_update"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: ReplicaSettingsUpdate) -> dict:
         import capo_dynamodb.types.replica_global_secondary_index_settings_update_list
 
         out["ReplicaGlobalSecondaryIndexSettingsUpdate"] = (
-            capo_dynamodb.types.replica_global_secondary_index_settings_update_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.replica_global_secondary_index_settings_update_list._serialize_aws_json_1_0(
                 value["replica_global_secondary_index_settings_update"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: ReplicaSettingsUpdate) -> dict:
         import capo_dynamodb.types.table_class
 
         out["ReplicaTableClass"] = (
-            capo_dynamodb.types.table_class.serialize_aws_json_1_0(
+            capo_dynamodb.types.table_class._serialize_aws_json_1_0(
                 value["replica_table_class"]
             )
         )

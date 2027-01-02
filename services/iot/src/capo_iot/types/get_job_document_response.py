@@ -14,7 +14,7 @@ class GetJobDocumentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetJobDocumentResponse:
+def _deserialize_json(data: dict) -> GetJobDocumentResponse:
     out: GetJobDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("document") is not None:
         out["document"] = data["document"]

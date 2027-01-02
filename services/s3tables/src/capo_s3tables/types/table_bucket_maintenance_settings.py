@@ -24,7 +24,7 @@ TableBucketMaintenanceSettings: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableBucketMaintenanceSettings) -> dict:
+def _serialize_json(value: TableBucketMaintenanceSettings) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TableBucketMaintenanceSettings: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: TableBucketMaintenanceSettings) -> dict:
         import capo_s3tables.types.iceberg_unreferenced_file_removal_settings
 
         return {
-            "icebergUnreferencedFileRemoval": capo_s3tables.types.iceberg_unreferenced_file_removal_settings.serialize_json(
+            "icebergUnreferencedFileRemoval": capo_s3tables.types.iceberg_unreferenced_file_removal_settings._serialize_json(
                 value["icebergUnreferencedFileRemoval"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: TableBucketMaintenanceSettings) -> dict:
         raise SerializationError("TableBucketMaintenanceSettings: no variant present")
 
 
-def deserialize_json(data: dict) -> TableBucketMaintenanceSettings:
+def _deserialize_json(data: dict) -> TableBucketMaintenanceSettings:
     if data.get("icebergUnreferencedFileRemoval") is not None:
         import capo_s3tables.types.iceberg_unreferenced_file_removal_settings
 
         return {
-            "icebergUnreferencedFileRemoval": capo_s3tables.types.iceberg_unreferenced_file_removal_settings.deserialize_json(
+            "icebergUnreferencedFileRemoval": capo_s3tables.types.iceberg_unreferenced_file_removal_settings._deserialize_json(
                 data["icebergUnreferencedFileRemoval"]
             )
         }

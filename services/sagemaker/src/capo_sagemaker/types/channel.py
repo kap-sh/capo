@@ -38,14 +38,14 @@ class Channel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Channel) -> dict:
+def _serialize_aws_json_1_1(value: Channel) -> dict:
     out: dict = {}
     if "channel_name" in value:
         out["ChannelName"] = value["channel_name"]
     if "data_source" in value:
         import capo_sagemaker.types.data_source
 
-        out["DataSource"] = capo_sagemaker.types.data_source.serialize_aws_json_1_1(
+        out["DataSource"] = capo_sagemaker.types.data_source._serialize_aws_json_1_1(
             value["data_source"]
         )
     if "content_type" in value:
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: Channel) -> dict:
         import capo_sagemaker.types.compression_type
 
         out["CompressionType"] = (
-            capo_sagemaker.types.compression_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.compression_type._serialize_aws_json_1_1(
                 value["compression_type"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: Channel) -> dict:
         import capo_sagemaker.types.record_wrapper
 
         out["RecordWrapperType"] = (
-            capo_sagemaker.types.record_wrapper.serialize_aws_json_1_1(
+            capo_sagemaker.types.record_wrapper._serialize_aws_json_1_1(
                 value["record_wrapper_type"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: Channel) -> dict:
         import capo_sagemaker.types.training_input_mode
 
         out["InputMode"] = (
-            capo_sagemaker.types.training_input_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_input_mode._serialize_aws_json_1_1(
                 value["input_mode"]
             )
         )
@@ -78,21 +78,21 @@ def serialize_aws_json_1_1(value: Channel) -> dict:
         import capo_sagemaker.types.shuffle_config
 
         out["ShuffleConfig"] = (
-            capo_sagemaker.types.shuffle_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.shuffle_config._serialize_aws_json_1_1(
                 value["shuffle_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Channel:
+def _deserialize_aws_json_1_1(data: dict) -> Channel:
     out: Channel = {}  # type: ignore[typeddict-item]
     if data.get("ChannelName") is not None:
         out["channel_name"] = data["ChannelName"]
     if data.get("DataSource") is not None:
         import capo_sagemaker.types.data_source
 
-        out["data_source"] = capo_sagemaker.types.data_source.deserialize_aws_json_1_1(
+        out["data_source"] = capo_sagemaker.types.data_source._deserialize_aws_json_1_1(
             data["DataSource"]
         )
     if data.get("ContentType") is not None:
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> Channel:
         import capo_sagemaker.types.compression_type
 
         out["compression_type"] = (
-            capo_sagemaker.types.compression_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.compression_type._deserialize_aws_json_1_1(
                 data["CompressionType"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> Channel:
         import capo_sagemaker.types.record_wrapper
 
         out["record_wrapper_type"] = (
-            capo_sagemaker.types.record_wrapper.deserialize_aws_json_1_1(
+            capo_sagemaker.types.record_wrapper._deserialize_aws_json_1_1(
                 data["RecordWrapperType"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> Channel:
         import capo_sagemaker.types.training_input_mode
 
         out["input_mode"] = (
-            capo_sagemaker.types.training_input_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_input_mode._deserialize_aws_json_1_1(
                 data["InputMode"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> Channel:
         import capo_sagemaker.types.shuffle_config
 
         out["shuffle_config"] = (
-            capo_sagemaker.types.shuffle_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.shuffle_config._deserialize_aws_json_1_1(
                 data["ShuffleConfig"]
             )
         )

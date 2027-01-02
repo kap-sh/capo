@@ -6,5 +6,5 @@ RuleSchema: TypeAlias = Literal["CloudTrail",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RuleSchema:
+def _deserialize_json(data: str) -> RuleSchema:
     return cast(RuleSchema, data)

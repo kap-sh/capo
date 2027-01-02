@@ -17,28 +17,28 @@ class ProxyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProxyConfiguration) -> dict:
+def _serialize_json(value: ProxyConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.proxies
 
-    out["proxies"] = capo_bedrock_agentcore.types.proxies.serialize_json(
+    out["proxies"] = capo_bedrock_agentcore.types.proxies._serialize_json(
         value["proxies"]
     )
     if "bypass" in value:
         import capo_bedrock_agentcore.types.proxy_bypass
 
-        out["bypass"] = capo_bedrock_agentcore.types.proxy_bypass.serialize_json(
+        out["bypass"] = capo_bedrock_agentcore.types.proxy_bypass._serialize_json(
             value["bypass"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProxyConfiguration:
+def _deserialize_json(data: dict) -> ProxyConfiguration:
     out: ProxyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("proxies") is not None:
         import capo_bedrock_agentcore.types.proxies
 
-        out["proxies"] = capo_bedrock_agentcore.types.proxies.deserialize_json(
+        out["proxies"] = capo_bedrock_agentcore.types.proxies._deserialize_json(
             data["proxies"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ProxyConfiguration:
     if data.get("bypass") is not None:
         import capo_bedrock_agentcore.types.proxy_bypass
 
-        out["bypass"] = capo_bedrock_agentcore.types.proxy_bypass.deserialize_json(
+        out["bypass"] = capo_bedrock_agentcore.types.proxy_bypass._deserialize_json(
             data["bypass"]
         )
     return out

@@ -18,7 +18,7 @@ class AuditEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditEvent) -> dict:
+def _serialize_json(value: AuditEvent) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["eventData"] = value["event_data"]

@@ -14,13 +14,13 @@ class TargetRef(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetRef) -> dict:
+def _serialize_json(value: TargetRef) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> TargetRef:
+def _deserialize_json(data: dict) -> TargetRef:
     out: TargetRef = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

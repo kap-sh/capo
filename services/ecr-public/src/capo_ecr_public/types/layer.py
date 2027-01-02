@@ -27,7 +27,7 @@ class Layer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Layer:
+def _deserialize_aws_json_1_1(data: dict) -> Layer:
     out: Layer = {}  # type: ignore[typeddict-item]
     if data.get("layerDigest") is not None:
         out["layer_digest"] = data["layerDigest"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> Layer:
         import capo_ecr_public.types.layer_availability
 
         out["layer_availability"] = (
-            capo_ecr_public.types.layer_availability.deserialize_aws_json_1_1(
+            capo_ecr_public.types.layer_availability._deserialize_aws_json_1_1(
                 data["layerAvailability"]
             )
         )

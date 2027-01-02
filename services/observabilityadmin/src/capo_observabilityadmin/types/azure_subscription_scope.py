@@ -28,7 +28,7 @@ AzureSubscriptionScope: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureSubscriptionScope) -> dict:
+def _serialize_json(value: AzureSubscriptionScope) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AzureSubscriptionScope: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: AzureSubscriptionScope) -> dict:
         import capo_observabilityadmin.types.all_subscriptions
 
         return {
-            "All": capo_observabilityadmin.types.all_subscriptions.serialize_json(
+            "All": capo_observabilityadmin.types.all_subscriptions._serialize_json(
                 value["All"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: AzureSubscriptionScope) -> dict:
         import capo_observabilityadmin.types.azure_subscription_id_list
 
         return {
-            "Ids": capo_observabilityadmin.types.azure_subscription_id_list.serialize_json(
+            "Ids": capo_observabilityadmin.types.azure_subscription_id_list._serialize_json(
                 value["Ids"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: AzureSubscriptionScope) -> dict:
         raise SerializationError("AzureSubscriptionScope: no variant present")
 
 
-def deserialize_json(data: dict) -> AzureSubscriptionScope:
+def _deserialize_json(data: dict) -> AzureSubscriptionScope:
     if data.get("All") is not None:
         import capo_observabilityadmin.types.all_subscriptions
 
         return {
-            "All": capo_observabilityadmin.types.all_subscriptions.deserialize_json(
+            "All": capo_observabilityadmin.types.all_subscriptions._deserialize_json(
                 data["All"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AzureSubscriptionScope:
         import capo_observabilityadmin.types.azure_subscription_id_list
 
         return {
-            "Ids": capo_observabilityadmin.types.azure_subscription_id_list.deserialize_json(
+            "Ids": capo_observabilityadmin.types.azure_subscription_id_list._deserialize_json(
                 data["Ids"]
             )
         }

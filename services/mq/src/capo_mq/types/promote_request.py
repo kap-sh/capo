@@ -17,10 +17,10 @@ class PromoteRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromoteRequest) -> dict:
+def _serialize_json(value: PromoteRequest) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_mq.types.promote_mode
 
-        out["mode"] = capo_mq.types.promote_mode.serialize_json(value["mode"])
+        out["mode"] = capo_mq.types.promote_mode._serialize_json(value["mode"])
     return out

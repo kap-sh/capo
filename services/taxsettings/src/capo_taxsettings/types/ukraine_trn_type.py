@@ -9,9 +9,9 @@ UkraineTrnType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UkraineTrnType) -> str:
+def _serialize_json(value: UkraineTrnType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UkraineTrnType:
+def _deserialize_json(data: str) -> UkraineTrnType:
     return cast(UkraineTrnType, data)

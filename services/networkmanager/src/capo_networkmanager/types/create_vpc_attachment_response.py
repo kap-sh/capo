@@ -16,13 +16,13 @@ class CreateVpcAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateVpcAttachmentResponse:
+def _deserialize_json(data: dict) -> CreateVpcAttachmentResponse:
     out: CreateVpcAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcAttachment") is not None:
         import capo_networkmanager.types.vpc_attachment
 
         out["vpc_attachment"] = (
-            capo_networkmanager.types.vpc_attachment.deserialize_json(
+            capo_networkmanager.types.vpc_attachment._deserialize_json(
                 data["VpcAttachment"]
             )
         )

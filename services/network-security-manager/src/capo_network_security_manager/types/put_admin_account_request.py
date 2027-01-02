@@ -22,7 +22,7 @@ class PutAdminAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAdminAccountRequest) -> dict:
+def _serialize_json(value: PutAdminAccountRequest) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     out["priority"] = value["priority"]
@@ -30,7 +30,7 @@ def serialize_json(value: PutAdminAccountRequest) -> dict:
         import capo_network_security_manager.types.admin_scope_input
 
         out["adminScope"] = (
-            capo_network_security_manager.types.admin_scope_input.serialize_json(
+            capo_network_security_manager.types.admin_scope_input._serialize_json(
                 value["admin_scope"]
             )
         )

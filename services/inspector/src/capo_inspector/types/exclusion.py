@@ -27,7 +27,7 @@ class Exclusion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Exclusion:
+def _deserialize_aws_json_1_1(data: dict) -> Exclusion:
     out: Exclusion = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> Exclusion:
     if data.get("scopes") is not None:
         import capo_inspector.types.scope_list
 
-        out["scopes"] = capo_inspector.types.scope_list.deserialize_aws_json_1_1(
+        out["scopes"] = capo_inspector.types.scope_list._deserialize_aws_json_1_1(
             data["scopes"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> Exclusion:
         import capo_inspector.types.attribute_list
 
         out["attributes"] = (
-            capo_inspector.types.attribute_list.deserialize_aws_json_1_1(
+            capo_inspector.types.attribute_list._deserialize_aws_json_1_1(
                 data["attributes"]
             )
         )

@@ -54,7 +54,7 @@ class AccessGrant(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AccessGrant:
+def _deserialize_cbor(data: dict) -> AccessGrant:
     out: AccessGrant = {}  # type: ignore[typeddict-item]
     if data.get("grantId") is not None:
         out["grant_id"] = data["grantId"]
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> AccessGrant:
         import capo_cloudwatchomni.types.access_grant_principal
 
         out["principal"] = (
-            capo_cloudwatchomni.types.access_grant_principal.deserialize_cbor(
+            capo_cloudwatchomni.types.access_grant_principal._deserialize_cbor(
                 data["principal"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_cbor(data: dict) -> AccessGrant:
         import capo_cloudwatchomni.types.access_grant_permission
 
         out["permission"] = (
-            capo_cloudwatchomni.types.access_grant_permission.deserialize_cbor(
+            capo_cloudwatchomni.types.access_grant_permission._deserialize_cbor(
                 data["permission"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_cbor(data: dict) -> AccessGrant:
         import capo_cloudwatchomni.types.access_grant_type
 
         out["grant_type"] = (
-            capo_cloudwatchomni.types.access_grant_type.deserialize_cbor(
+            capo_cloudwatchomni.types.access_grant_type._deserialize_cbor(
                 data["grantType"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_cbor(data: dict) -> AccessGrant:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_cbor(data: dict) -> AccessGrant:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_cbor(data: dict) -> AccessGrant:
         import capo_cloudwatchomni.types.scoped_actions_list
 
         out["scoped_actions"] = (
-            capo_cloudwatchomni.types.scoped_actions_list.deserialize_cbor(
+            capo_cloudwatchomni.types.scoped_actions_list._deserialize_cbor(
                 data["scopedActions"]
             )
         )

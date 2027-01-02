@@ -18,7 +18,7 @@ class DescribeBudgetNotificationsForAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeBudgetNotificationsForAccountResponse:
     out: DescribeBudgetNotificationsForAccountResponse = {}  # type: ignore[typeddict-item]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(
         import capo_budgets.types.budget_notifications_for_account_list
 
         out["budget_notifications_for_account"] = (
-            capo_budgets.types.budget_notifications_for_account_list.deserialize_aws_json_1_1(
+            capo_budgets.types.budget_notifications_for_account_list._deserialize_aws_json_1_1(
                 data["BudgetNotificationsForAccount"]
             )
         )

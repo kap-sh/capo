@@ -24,7 +24,7 @@ class AwsAppSyncGraphQlApiUserPoolConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAppSyncGraphQlApiUserPoolConfigDetails) -> dict:
+def _serialize_json(value: AwsAppSyncGraphQlApiUserPoolConfigDetails) -> dict:
     out: dict = {}
     if "app_id_client_regex" in value:
         out["AppIdClientRegex"] = value["app_id_client_regex"]
@@ -37,7 +37,7 @@ def serialize_json(value: AwsAppSyncGraphQlApiUserPoolConfigDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsAppSyncGraphQlApiUserPoolConfigDetails:
+def _deserialize_json(data: dict) -> AwsAppSyncGraphQlApiUserPoolConfigDetails:
     out: AwsAppSyncGraphQlApiUserPoolConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("AppIdClientRegex") is not None:
         out["app_id_client_regex"] = data["AppIdClientRegex"]

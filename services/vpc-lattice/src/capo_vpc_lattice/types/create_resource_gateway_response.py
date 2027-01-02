@@ -53,7 +53,7 @@ class CreateResourceGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateResourceGatewayResponse:
+def _deserialize_json(data: dict) -> CreateResourceGatewayResponse:
     out: CreateResourceGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -68,14 +68,14 @@ def deserialize_json(data: dict) -> CreateResourceGatewayResponse:
     if data.get("subnetIds") is not None:
         import capo_vpc_lattice.types.subnet_list
 
-        out["subnet_ids"] = capo_vpc_lattice.types.subnet_list.deserialize_json(
+        out["subnet_ids"] = capo_vpc_lattice.types.subnet_list._deserialize_json(
             data["subnetIds"]
         )
     if data.get("securityGroupIds") is not None:
         import capo_vpc_lattice.types.security_group_list
 
         out["security_group_ids"] = (
-            capo_vpc_lattice.types.security_group_list.deserialize_json(
+            capo_vpc_lattice.types.security_group_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )

@@ -20,7 +20,7 @@ class ListTaskExecutionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTaskExecutionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTaskExecutionsRequest) -> dict:
     out: dict = {}
     if "task_arn" in value:
         out["TaskArn"] = value["task_arn"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ListTaskExecutionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTaskExecutionsRequest) -> dict:
+def _serialize_cbor(value: ListTaskExecutionsRequest) -> dict:
     out: dict = {}
     if "task_arn" in value:
         out["TaskArn"] = value["task_arn"]

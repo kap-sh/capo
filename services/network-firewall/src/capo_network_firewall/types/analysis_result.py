@@ -26,13 +26,13 @@ class AnalysisResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AnalysisResult:
+def _deserialize_aws_json_1_0(data: dict) -> AnalysisResult:
     out: AnalysisResult = {}  # type: ignore[typeddict-item]
     if data.get("IdentifiedRuleIds") is not None:
         import capo_network_firewall.types.rule_id_list
 
         out["identified_rule_ids"] = (
-            capo_network_firewall.types.rule_id_list.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_id_list._deserialize_aws_json_1_0(
                 data["IdentifiedRuleIds"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnalysisResult:
         import capo_network_firewall.types.identified_type
 
         out["identified_type"] = (
-            capo_network_firewall.types.identified_type.deserialize_aws_json_1_0(
+            capo_network_firewall.types.identified_type._deserialize_aws_json_1_0(
                 data["IdentifiedType"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_aws_json_1_0(data: dict) -> AnalysisResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AnalysisResult:
+def _deserialize_cbor(data: dict) -> AnalysisResult:
     out: AnalysisResult = {}  # type: ignore[typeddict-item]
     if data.get("IdentifiedRuleIds") is not None:
         import capo_network_firewall.types.rule_id_list
 
         out["identified_rule_ids"] = (
-            capo_network_firewall.types.rule_id_list.deserialize_cbor(
+            capo_network_firewall.types.rule_id_list._deserialize_cbor(
                 data["IdentifiedRuleIds"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> AnalysisResult:
         import capo_network_firewall.types.identified_type
 
         out["identified_type"] = (
-            capo_network_firewall.types.identified_type.deserialize_cbor(
+            capo_network_firewall.types.identified_type._deserialize_cbor(
                 data["IdentifiedType"]
             )
         )

@@ -16,7 +16,7 @@ class DeleteBillingViewRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteBillingViewRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteBillingViewRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "force" in value:

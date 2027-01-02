@@ -16,12 +16,12 @@ class BatchUpdateVehicleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchUpdateVehicleRequest) -> dict:
+def _serialize_aws_json_1_0(value: BatchUpdateVehicleRequest) -> dict:
     out: dict = {}
     import capo_iotfleetwise.types.update_vehicle_request_items
 
     out["vehicles"] = (
-        capo_iotfleetwise.types.update_vehicle_request_items.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.update_vehicle_request_items._serialize_aws_json_1_0(
             value["vehicles"]
         )
     )

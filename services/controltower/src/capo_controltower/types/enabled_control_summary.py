@@ -39,7 +39,7 @@ class EnabledControlSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnabledControlSummary:
+def _deserialize_json(data: dict) -> EnabledControlSummary:
     out: EnabledControlSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> EnabledControlSummary:
         import capo_controltower.types.enablement_status_summary
 
         out["status_summary"] = (
-            capo_controltower.types.enablement_status_summary.deserialize_json(
+            capo_controltower.types.enablement_status_summary._deserialize_json(
                 data["statusSummary"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> EnabledControlSummary:
         import capo_controltower.types.drift_status_summary
 
         out["drift_status_summary"] = (
-            capo_controltower.types.drift_status_summary.deserialize_json(
+            capo_controltower.types.drift_status_summary._deserialize_json(
                 data["driftStatusSummary"]
             )
         )

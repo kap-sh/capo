@@ -16,26 +16,26 @@ class UpdatedAgUiDescriptorFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedAgUiDescriptorFields) -> dict:
+def _serialize_json(value: UpdatedAgUiDescriptorFields) -> dict:
     out: dict = {}
     if "source" in value:
         import capo_agent_registry_control.types.updated_descriptor_source
 
         out["source"] = (
-            capo_agent_registry_control.types.updated_descriptor_source.serialize_json(
+            capo_agent_registry_control.types.updated_descriptor_source._serialize_json(
                 value["source"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatedAgUiDescriptorFields) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedAgUiDescriptorFields) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         import capo_agent_registry_control.types.updated_descriptor_source
 
         out["source"] = (
-            capo_agent_registry_control.types.updated_descriptor_source.redact_sensitive(
+            capo_agent_registry_control.types.updated_descriptor_source._redact_sensitive(
                 value["source"]
             )
         )

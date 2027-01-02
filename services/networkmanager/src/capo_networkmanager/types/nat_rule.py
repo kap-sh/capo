@@ -22,7 +22,7 @@ class NatRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NatRule:
+def _deserialize_json(data: dict) -> NatRule:
     out: NatRule = {}  # type: ignore[typeddict-item]
     if data.get("RuleNumber") is not None:
         out["rule_number"] = data["RuleNumber"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> NatRule:
     if data.get("State") is not None:
         import capo_networkmanager.types.nat_rule_state
 
-        out["state"] = capo_networkmanager.types.nat_rule_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.nat_rule_state._deserialize_json(
             data["State"]
         )
     return out

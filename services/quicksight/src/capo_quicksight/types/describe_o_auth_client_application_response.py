@@ -22,13 +22,13 @@ class DescribeOAuthClientApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeOAuthClientApplicationResponse:
+def _deserialize_json(data: dict) -> DescribeOAuthClientApplicationResponse:
     out: DescribeOAuthClientApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OAuthClientApplication") is not None:
         import capo_quicksight.types.o_auth_client_application
 
         out["o_auth_client_application"] = (
-            capo_quicksight.types.o_auth_client_application.deserialize_json(
+            capo_quicksight.types.o_auth_client_application._deserialize_json(
                 data["OAuthClientApplication"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_json(data: dict) -> DescribeOAuthClientApplicationResponse:
     return out
 
 
-def redact_sensitive(value: DescribeOAuthClientApplicationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeOAuthClientApplicationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "o_auth_client_application" in value:
         import capo_quicksight.types.o_auth_client_application
 
         out["o_auth_client_application"] = (
-            capo_quicksight.types.o_auth_client_application.redact_sensitive(
+            capo_quicksight.types.o_auth_client_application._redact_sensitive(
                 value["o_auth_client_application"]
             )
         )

@@ -22,14 +22,14 @@ class HistoryRecordEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> HistoryRecordEntry:
+def _deserialize_ec2_query(el: Element) -> HistoryRecordEntry:
     out: HistoryRecordEntry = {}  # type: ignore[typeddict-item]
     child_event_information = el.find("eventInformation")
     if child_event_information is not None:
         import capo_ec2.types.event_information
 
         out["event_information"] = (
-            capo_ec2.types.event_information.deserialize_ec2_query(
+            capo_ec2.types.event_information._deserialize_ec2_query(
                 child_event_information
             )
         )
@@ -37,14 +37,14 @@ def deserialize_ec2_query(el: Element) -> HistoryRecordEntry:
     if child_event_type is not None:
         import capo_ec2.types.fleet_event_type
 
-        out["event_type"] = capo_ec2.types.fleet_event_type.deserialize_ec2_query(
+        out["event_type"] = capo_ec2.types.fleet_event_type._deserialize_ec2_query(
             child_event_type
         )
     child_timestamp = el.find("timestamp")
     if child_timestamp is not None:
         import capo_ec2.types.date_time
 
-        out["timestamp"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["timestamp"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_timestamp
         )
     return out

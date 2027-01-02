@@ -23,7 +23,7 @@ class KnowledgeBaseIngestionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBaseIngestionSummary:
+def _deserialize_json(data: dict) -> KnowledgeBaseIngestionSummary:
     out: KnowledgeBaseIngestionSummary = {}  # type: ignore[typeddict-item]
     if data.get("IngestionId") is not None:
         out["ingestion_id"] = data["IngestionId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseIngestionSummary:
         import capo_quicksight.types.kb_ingestion_status
 
         out["ingestion_status"] = (
-            capo_quicksight.types.kb_ingestion_status.deserialize_json(
+            capo_quicksight.types.kb_ingestion_status._deserialize_json(
                 data["IngestionStatus"]
             )
         )
@@ -46,13 +46,13 @@ def deserialize_json(data: dict) -> KnowledgeBaseIngestionSummary:
     if data.get("StartTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["start_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["start_time"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["end_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["end_time"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["EndTime"]
         )
     return out

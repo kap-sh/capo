@@ -16,7 +16,7 @@ class CreatePlatformApplicationResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreatePlatformApplicationResponse:
+def _deserialize_query(el: Element) -> CreatePlatformApplicationResponse:
     out: CreatePlatformApplicationResponse = {}  # type: ignore[typeddict-item]
     child_platform_application_arn = el.find("PlatformApplicationArn")
     if child_platform_application_arn is not None:

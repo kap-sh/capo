@@ -43,7 +43,7 @@ class CodeSecurityScanConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeSecurityScanConfigurationSummary:
+def _deserialize_json(data: dict) -> CodeSecurityScanConfigurationSummary:
     out: CodeSecurityScanConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("scanConfigurationArn") is not None:
         out["scan_configuration_arn"] = data["scanConfigurationArn"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CodeSecurityScanConfigurationSummary:
         import capo_inspector2.types.periodic_scan_frequency
 
         out["periodic_scan_frequency"] = (
-            capo_inspector2.types.periodic_scan_frequency.deserialize_json(
+            capo_inspector2.types.periodic_scan_frequency._deserialize_json(
                 data["periodicScanFrequency"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> CodeSecurityScanConfigurationSummary:
         import capo_inspector2.types.continuous_integration_scan_supported_events
 
         out["continuous_integration_scan_supported_events"] = (
-            capo_inspector2.types.continuous_integration_scan_supported_events.deserialize_json(
+            capo_inspector2.types.continuous_integration_scan_supported_events._deserialize_json(
                 data["continuousIntegrationScanSupportedEvents"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> CodeSecurityScanConfigurationSummary:
         import capo_inspector2.types.rule_set_categories
 
         out["rule_set_categories"] = (
-            capo_inspector2.types.rule_set_categories.deserialize_json(
+            capo_inspector2.types.rule_set_categories._deserialize_json(
                 data["ruleSetCategories"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> CodeSecurityScanConfigurationSummary:
     if data.get("scopeSettings") is not None:
         import capo_inspector2.types.scope_settings
 
-        out["scope_settings"] = capo_inspector2.types.scope_settings.deserialize_json(
+        out["scope_settings"] = capo_inspector2.types.scope_settings._deserialize_json(
             data["scopeSettings"]
         )
     return out

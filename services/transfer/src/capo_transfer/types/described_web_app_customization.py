@@ -28,7 +28,7 @@ class DescribedWebAppCustomization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedWebAppCustomization:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedWebAppCustomization:
     out: DescribedWebAppCustomization = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedWebAppCustomization:
         import capo_transfer.types.web_app_logo_file
 
         out["logo_file"] = (
-            capo_transfer.types.web_app_logo_file.deserialize_aws_json_1_1(
+            capo_transfer.types.web_app_logo_file._deserialize_aws_json_1_1(
                 data["LogoFile"]
             )
         )
@@ -52,14 +52,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedWebAppCustomization:
         import capo_transfer.types.web_app_favicon_file
 
         out["favicon_file"] = (
-            capo_transfer.types.web_app_favicon_file.deserialize_aws_json_1_1(
+            capo_transfer.types.web_app_favicon_file._deserialize_aws_json_1_1(
                 data["FaviconFile"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribedWebAppCustomization) -> dict[str, Any]:
+def _redact_sensitive(value: DescribedWebAppCustomization) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logo_file" in value:
         out["logo_file"] = "*** Sensitive Data Redacted ***"

@@ -17,13 +17,13 @@ class BatchGetCollaborationAnalysisTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetCollaborationAnalysisTemplateOutput:
+def _deserialize_json(data: dict) -> BatchGetCollaborationAnalysisTemplateOutput:
     out: BatchGetCollaborationAnalysisTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("collaborationAnalysisTemplates") is not None:
         import capo_cleanrooms.types.collaboration_analysis_template_list
 
         out["collaboration_analysis_templates"] = (
-            capo_cleanrooms.types.collaboration_analysis_template_list.deserialize_json(
+            capo_cleanrooms.types.collaboration_analysis_template_list._deserialize_json(
                 data["collaborationAnalysisTemplates"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchGetCollaborationAnalysisTemplateOutput:
         import capo_cleanrooms.types.batch_get_collaboration_analysis_template_error_list
 
         out["errors"] = (
-            capo_cleanrooms.types.batch_get_collaboration_analysis_template_error_list.deserialize_json(
+            capo_cleanrooms.types.batch_get_collaboration_analysis_template_error_list._deserialize_json(
                 data["errors"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> BatchGetCollaborationAnalysisTemplateOutput:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: BatchGetCollaborationAnalysisTemplateOutput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -50,7 +50,7 @@ def redact_sensitive(
         import capo_cleanrooms.types.collaboration_analysis_template_list
 
         out["collaboration_analysis_templates"] = (
-            capo_cleanrooms.types.collaboration_analysis_template_list.redact_sensitive(
+            capo_cleanrooms.types.collaboration_analysis_template_list._redact_sensitive(
                 value["collaboration_analysis_templates"]
             )
         )

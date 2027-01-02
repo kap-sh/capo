@@ -19,13 +19,13 @@ class ListSchemaExtensionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSchemaExtensionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListSchemaExtensionsResult:
     out: ListSchemaExtensionsResult = {}  # type: ignore[typeddict-item]
     if data.get("SchemaExtensionsInfo") is not None:
         import capo_directory_service.types.schema_extensions_info
 
         out["schema_extensions_info"] = (
-            capo_directory_service.types.schema_extensions_info.deserialize_aws_json_1_1(
+            capo_directory_service.types.schema_extensions_info._deserialize_aws_json_1_1(
                 data["SchemaExtensionsInfo"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListSchemaExtensionsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListSchemaExtensionsResult:
+def _deserialize_cbor(data: dict) -> ListSchemaExtensionsResult:
     out: ListSchemaExtensionsResult = {}  # type: ignore[typeddict-item]
     if data.get("SchemaExtensionsInfo") is not None:
         import capo_directory_service.types.schema_extensions_info
 
         out["schema_extensions_info"] = (
-            capo_directory_service.types.schema_extensions_info.deserialize_cbor(
+            capo_directory_service.types.schema_extensions_info._deserialize_cbor(
                 data["SchemaExtensionsInfo"]
             )
         )

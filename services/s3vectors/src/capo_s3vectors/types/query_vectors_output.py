@@ -22,13 +22,13 @@ class QueryVectorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueryVectorsOutput:
+def _deserialize_json(data: dict) -> QueryVectorsOutput:
     out: QueryVectorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("vectors") is not None:
         import capo_s3vectors.types.query_vectors_output_list
 
         out["vectors"] = (
-            capo_s3vectors.types.query_vectors_output_list.deserialize_json(
+            capo_s3vectors.types.query_vectors_output_list._deserialize_json(
                 data["vectors"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> QueryVectorsOutput:
     if data.get("distanceMetric") is not None:
         import capo_s3vectors.types.distance_metric
 
-        out["distance_metric"] = capo_s3vectors.types.distance_metric.deserialize_json(
+        out["distance_metric"] = capo_s3vectors.types.distance_metric._deserialize_json(
             data["distanceMetric"]
         )
     if data.get("nextToken") is not None:

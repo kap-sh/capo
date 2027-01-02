@@ -16,7 +16,7 @@ class DeleteAppImageConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAppImageConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAppImageConfigRequest) -> dict:
     out: dict = {}
     if "app_image_config_name" in value:
         out["AppImageConfigName"] = value["app_image_config_name"]

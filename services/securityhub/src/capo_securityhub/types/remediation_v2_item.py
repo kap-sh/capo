@@ -48,58 +48,58 @@ class RemediationV2Item(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationV2Item:
+def _deserialize_json(data: dict) -> RemediationV2Item:
     out: RemediationV2Item = {}  # type: ignore[typeddict-item]
     if data.get("TargetUid") is not None:
         out["target_uid"] = data["TargetUid"]
     if data.get("Outcome") is not None:
         import capo_securityhub.types.remediation_outcome
 
-        out["outcome"] = capo_securityhub.types.remediation_outcome.deserialize_json(
+        out["outcome"] = capo_securityhub.types.remediation_outcome._deserialize_json(
             data["Outcome"]
         )
     if data.get("Priority") is not None:
         import capo_securityhub.types.remediation_priority
 
-        out["priority"] = capo_securityhub.types.remediation_priority.deserialize_json(
+        out["priority"] = capo_securityhub.types.remediation_priority._deserialize_json(
             data["Priority"]
         )
     if data.get("RemediationSummary") is not None:
         import capo_securityhub.types.remediation_summary_detail
 
         out["remediation_summary"] = (
-            capo_securityhub.types.remediation_summary_detail.deserialize_json(
+            capo_securityhub.types.remediation_summary_detail._deserialize_json(
                 data["RemediationSummary"]
             )
         )
     if data.get("Resource") is not None:
         import capo_securityhub.types.remediation_resource
 
-        out["resource"] = capo_securityhub.types.remediation_resource.deserialize_json(
+        out["resource"] = capo_securityhub.types.remediation_resource._deserialize_json(
             data["Resource"]
         )
     if data.get("Status") is not None:
         import capo_securityhub.types.remediation_status
 
-        out["status"] = capo_securityhub.types.remediation_status.deserialize_json(
+        out["status"] = capo_securityhub.types.remediation_status._deserialize_json(
             data["Status"]
         )
     if data.get("Trait") is not None:
         import capo_securityhub.types.remediation_trait
 
-        out["trait"] = capo_securityhub.types.remediation_trait.deserialize_json(
+        out["trait"] = capo_securityhub.types.remediation_trait._deserialize_json(
             data["Trait"]
         )
     if data.get("Guidance") is not None:
         import capo_securityhub.types.remediation_guidance
 
-        out["guidance"] = capo_securityhub.types.remediation_guidance.deserialize_json(
+        out["guidance"] = capo_securityhub.types.remediation_guidance._deserialize_json(
             data["Guidance"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

@@ -11,12 +11,12 @@ RegionStatuses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RegionStatuses:
+def _deserialize_json(data: list) -> RegionStatuses:
     import capo_observabilityadmin.types.region_status
 
     out: RegionStatuses = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_observabilityadmin.types.region_status.deserialize_json(item))
+        out.append(capo_observabilityadmin.types.region_status._deserialize_json(item))
     return out

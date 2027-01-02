@@ -19,13 +19,13 @@ class ScheduleItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ScheduleItem:
+def _deserialize_aws_json_1_0(data: dict) -> ScheduleItem:
     out: ScheduleItem = {}  # type: ignore[typeddict-item]
     if data.get("chargeDate") is not None:
         import capo_marketplace_agreement.types.timestamp
 
         out["charge_date"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.timestamp._deserialize_aws_json_1_0(
                 data["chargeDate"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduleItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ScheduleItem:
+def _deserialize_cbor(data: dict) -> ScheduleItem:
     out: ScheduleItem = {}  # type: ignore[typeddict-item]
     if data.get("chargeDate") is not None:
         import capo_marketplace_agreement.types.timestamp
 
         out["charge_date"] = (
-            capo_marketplace_agreement.types.timestamp.deserialize_cbor(
+            capo_marketplace_agreement.types.timestamp._deserialize_cbor(
                 data["chargeDate"]
             )
         )

@@ -24,13 +24,13 @@ class ListMonitoredResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMonitoredResourcesRequest) -> dict:
+def _serialize_json(value: ListMonitoredResourcesRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_devops_guru.types.list_monitored_resources_filters
 
         out["Filters"] = (
-            capo_devops_guru.types.list_monitored_resources_filters.serialize_json(
+            capo_devops_guru.types.list_monitored_resources_filters._serialize_json(
                 value["filters"]
             )
         )

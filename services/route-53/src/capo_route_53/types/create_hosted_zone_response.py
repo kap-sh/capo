@@ -29,13 +29,13 @@ class CreateHostedZoneResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateHostedZoneResponse:
+def _deserialize_xml(el: Element) -> CreateHostedZoneResponse:
     out: CreateHostedZoneResponse = {}  # type: ignore[typeddict-item]
     child_hosted_zone = el.find("HostedZone")
     if child_hosted_zone is not None:
         import capo_route_53.types.hosted_zone
 
-        out["hosted_zone"] = capo_route_53.types.hosted_zone.deserialize_xml(
+        out["hosted_zone"] = capo_route_53.types.hosted_zone._deserialize_xml(
             child_hosted_zone
         )
     else:
@@ -44,7 +44,7 @@ def deserialize_xml(el: Element) -> CreateHostedZoneResponse:
     if child_change_info is not None:
         import capo_route_53.types.change_info
 
-        out["change_info"] = capo_route_53.types.change_info.deserialize_xml(
+        out["change_info"] = capo_route_53.types.change_info._deserialize_xml(
             child_change_info
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_xml(el: Element) -> CreateHostedZoneResponse:
     if child_delegation_set is not None:
         import capo_route_53.types.delegation_set
 
-        out["delegation_set"] = capo_route_53.types.delegation_set.deserialize_xml(
+        out["delegation_set"] = capo_route_53.types.delegation_set._deserialize_xml(
             child_delegation_set
         )
     else:
@@ -62,5 +62,5 @@ def deserialize_xml(el: Element) -> CreateHostedZoneResponse:
     if child_vpc is not None:
         import capo_route_53.types.vpc
 
-        out["vpc"] = capo_route_53.types.vpc.deserialize_xml(child_vpc)
+        out["vpc"] = capo_route_53.types.vpc._deserialize_xml(child_vpc)
     return out

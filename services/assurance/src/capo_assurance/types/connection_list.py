@@ -11,7 +11,7 @@ ConnectionList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ConnectionList:
+def _deserialize_cbor(data: list) -> ConnectionList:
     import capo_assurance.types.environment_connection_summary
 
     out: ConnectionList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> ConnectionList:
         if item is None:
             continue
         out.append(
-            capo_assurance.types.environment_connection_summary.deserialize_cbor(item)
+            capo_assurance.types.environment_connection_summary._deserialize_cbor(item)
         )
     return out

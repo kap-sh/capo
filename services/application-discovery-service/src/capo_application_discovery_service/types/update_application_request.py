@@ -31,7 +31,7 @@ class UpdateApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
     out["configurationId"] = value["configuration_id"]
     if "name" in value:

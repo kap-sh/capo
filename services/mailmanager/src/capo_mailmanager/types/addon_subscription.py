@@ -28,7 +28,7 @@ class AddonSubscription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AddonSubscription:
+def _deserialize_aws_json_1_0(data: dict) -> AddonSubscription:
     out: AddonSubscription = {}  # type: ignore[typeddict-item]
     if data.get("AddonSubscriptionId") is not None:
         out["addon_subscription_id"] = data["AddonSubscriptionId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> AddonSubscription:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> AddonSubscription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AddonSubscription:
+def _deserialize_cbor(data: dict) -> AddonSubscription:
     out: AddonSubscription = {}  # type: ignore[typeddict-item]
     if data.get("AddonSubscriptionId") is not None:
         out["addon_subscription_id"] = data["AddonSubscriptionId"]
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> AddonSubscription:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedTimestamp"]
             )
         )

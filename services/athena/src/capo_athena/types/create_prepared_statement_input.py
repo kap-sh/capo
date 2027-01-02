@@ -23,7 +23,7 @@ class CreatePreparedStatementInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePreparedStatementInput) -> dict:
+def _serialize_json(value: CreatePreparedStatementInput) -> dict:
     out: dict = {}
     out["StatementName"] = value["statement_name"]
     out["QueryStatement"] = value["query_statement"]

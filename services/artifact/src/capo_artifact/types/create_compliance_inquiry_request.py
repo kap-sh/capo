@@ -30,12 +30,12 @@ class CreateComplianceInquiryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateComplianceInquiryRequest) -> dict:
+def _serialize_json(value: CreateComplianceInquiryRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_artifact.types.inquiry_content
 
-    out["inquiryContent"] = capo_artifact.types.inquiry_content.serialize_json(
+    out["inquiryContent"] = capo_artifact.types.inquiry_content._serialize_json(
         value["inquiry_content"]
     )
     if "client_token" in value:
@@ -43,17 +43,17 @@ def serialize_json(value: CreateComplianceInquiryRequest) -> dict:
     if "support_mode" in value:
         import capo_artifact.types.inquiry_support_mode
 
-        out["supportMode"] = capo_artifact.types.inquiry_support_mode.serialize_json(
+        out["supportMode"] = capo_artifact.types.inquiry_support_mode._serialize_json(
             value["support_mode"]
         )
     if "tags" in value:
         import capo_artifact.types.tags_map
 
-        out["tags"] = capo_artifact.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_artifact.types.tags_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateComplianceInquiryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateComplianceInquiryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

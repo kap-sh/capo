@@ -22,14 +22,14 @@ class ModifySamlPropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifySamlPropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifySamlPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     if "saml_properties" in value:
         import capo_workspaces.types.saml_properties
 
         out["SamlProperties"] = (
-            capo_workspaces.types.saml_properties.serialize_aws_json_1_1(
+            capo_workspaces.types.saml_properties._serialize_aws_json_1_1(
                 value["saml_properties"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: ModifySamlPropertiesRequest) -> dict:
         import capo_workspaces.types.deletable_saml_properties_list
 
         out["PropertiesToDelete"] = (
-            capo_workspaces.types.deletable_saml_properties_list.serialize_aws_json_1_1(
+            capo_workspaces.types.deletable_saml_properties_list._serialize_aws_json_1_1(
                 value["properties_to_delete"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_aws_json_1_1(value: ModifySamlPropertiesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifySamlPropertiesRequest) -> dict:
+def _serialize_cbor(value: ModifySamlPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     if "saml_properties" in value:
         import capo_workspaces.types.saml_properties
 
-        out["SamlProperties"] = capo_workspaces.types.saml_properties.serialize_cbor(
+        out["SamlProperties"] = capo_workspaces.types.saml_properties._serialize_cbor(
             value["saml_properties"]
         )
     if "properties_to_delete" in value:
         import capo_workspaces.types.deletable_saml_properties_list
 
         out["PropertiesToDelete"] = (
-            capo_workspaces.types.deletable_saml_properties_list.serialize_cbor(
+            capo_workspaces.types.deletable_saml_properties_list._serialize_cbor(
                 value["properties_to_delete"]
             )
         )

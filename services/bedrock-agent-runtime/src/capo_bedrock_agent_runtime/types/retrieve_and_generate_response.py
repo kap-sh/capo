@@ -27,7 +27,7 @@ class RetrieveAndGenerateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrieveAndGenerateResponse:
+def _deserialize_json(data: dict) -> RetrieveAndGenerateResponse:
     out: RetrieveAndGenerateResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> RetrieveAndGenerateResponse:
         import capo_bedrock_agent_runtime.types.retrieve_and_generate_output
 
         out["output"] = (
-            capo_bedrock_agent_runtime.types.retrieve_and_generate_output.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieve_and_generate_output._deserialize_json(
                 data["output"]
             )
         )
@@ -46,28 +46,28 @@ def deserialize_json(data: dict) -> RetrieveAndGenerateResponse:
     if data.get("citations") is not None:
         import capo_bedrock_agent_runtime.types.citations
 
-        out["citations"] = capo_bedrock_agent_runtime.types.citations.deserialize_json(
+        out["citations"] = capo_bedrock_agent_runtime.types.citations._deserialize_json(
             data["citations"]
         )
     if data.get("guardrailAction") is not None:
         import capo_bedrock_agent_runtime.types.guadrail_action
 
         out["guardrail_action"] = (
-            capo_bedrock_agent_runtime.types.guadrail_action.deserialize_json(
+            capo_bedrock_agent_runtime.types.guadrail_action._deserialize_json(
                 data["guardrailAction"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RetrieveAndGenerateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieveAndGenerateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "output" in value:
         out["output"] = "*** Sensitive Data Redacted ***"
     if "citations" in value:
         import capo_bedrock_agent_runtime.types.citations
 
-        out["citations"] = capo_bedrock_agent_runtime.types.citations.redact_sensitive(
+        out["citations"] = capo_bedrock_agent_runtime.types.citations._redact_sensitive(
             value["citations"]
         )
     return out

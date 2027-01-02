@@ -26,13 +26,13 @@ class ConnectionHttpParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionHttpParameters) -> dict:
+def _serialize_aws_json_1_1(value: ConnectionHttpParameters) -> dict:
     out: dict = {}
     if "header_parameters" in value:
         import capo_cloudwatch_events.types.connection_header_parameters_list
 
         out["HeaderParameters"] = (
-            capo_cloudwatch_events.types.connection_header_parameters_list.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_header_parameters_list._serialize_aws_json_1_1(
                 value["header_parameters"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ConnectionHttpParameters) -> dict:
         import capo_cloudwatch_events.types.connection_query_string_parameters_list
 
         out["QueryStringParameters"] = (
-            capo_cloudwatch_events.types.connection_query_string_parameters_list.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_query_string_parameters_list._serialize_aws_json_1_1(
                 value["query_string_parameters"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: ConnectionHttpParameters) -> dict:
         import capo_cloudwatch_events.types.connection_body_parameters_list
 
         out["BodyParameters"] = (
-            capo_cloudwatch_events.types.connection_body_parameters_list.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_body_parameters_list._serialize_aws_json_1_1(
                 value["body_parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectionHttpParameters:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionHttpParameters:
     out: ConnectionHttpParameters = {}  # type: ignore[typeddict-item]
     if data.get("HeaderParameters") is not None:
         import capo_cloudwatch_events.types.connection_header_parameters_list
 
         out["header_parameters"] = (
-            capo_cloudwatch_events.types.connection_header_parameters_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_header_parameters_list._deserialize_aws_json_1_1(
                 data["HeaderParameters"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionHttpParameters:
         import capo_cloudwatch_events.types.connection_query_string_parameters_list
 
         out["query_string_parameters"] = (
-            capo_cloudwatch_events.types.connection_query_string_parameters_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_query_string_parameters_list._deserialize_aws_json_1_1(
                 data["QueryStringParameters"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionHttpParameters:
         import capo_cloudwatch_events.types.connection_body_parameters_list
 
         out["body_parameters"] = (
-            capo_cloudwatch_events.types.connection_body_parameters_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_body_parameters_list._deserialize_aws_json_1_1(
                 data["BodyParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ConnectionHttpParameters) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionHttpParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "header_parameters" in value:
         import capo_cloudwatch_events.types.connection_header_parameters_list
 
         out["header_parameters"] = (
-            capo_cloudwatch_events.types.connection_header_parameters_list.redact_sensitive(
+            capo_cloudwatch_events.types.connection_header_parameters_list._redact_sensitive(
                 value["header_parameters"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: ConnectionHttpParameters) -> dict[str, Any]:
         import capo_cloudwatch_events.types.connection_query_string_parameters_list
 
         out["query_string_parameters"] = (
-            capo_cloudwatch_events.types.connection_query_string_parameters_list.redact_sensitive(
+            capo_cloudwatch_events.types.connection_query_string_parameters_list._redact_sensitive(
                 value["query_string_parameters"]
             )
         )
@@ -106,7 +106,7 @@ def redact_sensitive(value: ConnectionHttpParameters) -> dict[str, Any]:
         import capo_cloudwatch_events.types.connection_body_parameters_list
 
         out["body_parameters"] = (
-            capo_cloudwatch_events.types.connection_body_parameters_list.redact_sensitive(
+            capo_cloudwatch_events.types.connection_body_parameters_list._redact_sensitive(
                 value["body_parameters"]
             )
         )

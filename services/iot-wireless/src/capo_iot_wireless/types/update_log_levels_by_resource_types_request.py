@@ -25,19 +25,19 @@ class UpdateLogLevelsByResourceTypesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLogLevelsByResourceTypesRequest) -> dict:
+def _serialize_json(value: UpdateLogLevelsByResourceTypesRequest) -> dict:
     out: dict = {}
     if "default_log_level" in value:
         import capo_iot_wireless.types.log_level
 
-        out["DefaultLogLevel"] = capo_iot_wireless.types.log_level.serialize_json(
+        out["DefaultLogLevel"] = capo_iot_wireless.types.log_level._serialize_json(
             value["default_log_level"]
         )
     if "fuota_task_log_options" in value:
         import capo_iot_wireless.types.fuota_task_log_option_list
 
         out["FuotaTaskLogOptions"] = (
-            capo_iot_wireless.types.fuota_task_log_option_list.serialize_json(
+            capo_iot_wireless.types.fuota_task_log_option_list._serialize_json(
                 value["fuota_task_log_options"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateLogLevelsByResourceTypesRequest) -> dict:
         import capo_iot_wireless.types.wireless_device_log_option_list
 
         out["WirelessDeviceLogOptions"] = (
-            capo_iot_wireless.types.wireless_device_log_option_list.serialize_json(
+            capo_iot_wireless.types.wireless_device_log_option_list._serialize_json(
                 value["wireless_device_log_options"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: UpdateLogLevelsByResourceTypesRequest) -> dict:
         import capo_iot_wireless.types.wireless_gateway_log_option_list
 
         out["WirelessGatewayLogOptions"] = (
-            capo_iot_wireless.types.wireless_gateway_log_option_list.serialize_json(
+            capo_iot_wireless.types.wireless_gateway_log_option_list._serialize_json(
                 value["wireless_gateway_log_options"]
             )
         )

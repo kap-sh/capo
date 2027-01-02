@@ -49,13 +49,13 @@ class SearchTrainingPlanOfferingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchTrainingPlanOfferingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchTrainingPlanOfferingsRequest) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_sagemaker.types.reserved_capacity_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.reserved_capacity_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.reserved_capacity_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -68,13 +68,13 @@ def serialize_aws_json_1_1(value: SearchTrainingPlanOfferingsRequest) -> dict:
     if "start_time_after" in value:
         import capo_sagemaker.types.timestamp
 
-        out["StartTimeAfter"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["StartTimeAfter"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["start_time_after"]
         )
     if "end_time_before" in value:
         import capo_sagemaker.types.timestamp
 
-        out["EndTimeBefore"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["EndTimeBefore"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["end_time_before"]
         )
     if "duration_hours" in value:
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: SearchTrainingPlanOfferingsRequest) -> dict:
         import capo_sagemaker.types.sage_maker_resource_names
 
         out["TargetResources"] = (
-            capo_sagemaker.types.sage_maker_resource_names.serialize_aws_json_1_1(
+            capo_sagemaker.types.sage_maker_resource_names._serialize_aws_json_1_1(
                 value["target_resources"]
             )
         )

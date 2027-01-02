@@ -22,7 +22,7 @@ class ListAnomalousLogGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAnomalousLogGroupsResponse:
+def _deserialize_json(data: dict) -> ListAnomalousLogGroupsResponse:
     out: ListAnomalousLogGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("InsightId") is not None:
         out["insight_id"] = data["InsightId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ListAnomalousLogGroupsResponse:
         import capo_devops_guru.types.anomalous_log_groups
 
         out["anomalous_log_groups"] = (
-            capo_devops_guru.types.anomalous_log_groups.deserialize_json(
+            capo_devops_guru.types.anomalous_log_groups._deserialize_json(
                 data["AnomalousLogGroups"]
             )
         )

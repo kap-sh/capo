@@ -16,6 +16,6 @@ class DeleteCrossAccountAuthorizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCrossAccountAuthorizationRequest) -> dict:
+def _serialize_json(value: DeleteCrossAccountAuthorizationRequest) -> dict:
     out: dict = {}
     return out

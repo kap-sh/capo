@@ -34,31 +34,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConflictException":
-            raise capo_gamelift.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_gamelift.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_gamelift.errors.internal_service_exception.InternalServiceException.from_cbor(
+            raise capo_gamelift.errors.internal_service_exception.InternalServiceException._from_cbor(
                 data, message, response=response
             )
         case "InvalidFleetStatusException":
-            raise capo_gamelift.errors.invalid_fleet_status_exception.InvalidFleetStatusException.from_cbor(
+            raise capo_gamelift.errors.invalid_fleet_status_exception.InvalidFleetStatusException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_gamelift.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_gamelift.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_gamelift.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_gamelift.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_gamelift.errors.not_found_exception.NotFoundException.from_cbor(
+            raise capo_gamelift.errors.not_found_exception.NotFoundException._from_cbor(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_gamelift.errors.unauthorized_exception.UnauthorizedException.from_cbor(
+            raise capo_gamelift.errors.unauthorized_exception.UnauthorizedException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_response(
 ) -> (
     capo_gamelift.types.update_fleet_port_settings_output.UpdateFleetPortSettingsOutput
 ):
-    out: capo_gamelift.types.update_fleet_port_settings_output.UpdateFleetPortSettingsOutput = capo_gamelift.types.update_fleet_port_settings_output.deserialize_cbor(
+    out: capo_gamelift.types.update_fleet_port_settings_output.UpdateFleetPortSettingsOutput = capo_gamelift.types.update_fleet_port_settings_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -81,7 +81,7 @@ async def async_handle_response(
 ) -> (
     capo_gamelift.types.update_fleet_port_settings_output.UpdateFleetPortSettingsOutput
 ):
-    out: capo_gamelift.types.update_fleet_port_settings_output.UpdateFleetPortSettingsOutput = capo_gamelift.types.update_fleet_port_settings_output.deserialize_cbor(
+    out: capo_gamelift.types.update_fleet_port_settings_output.UpdateFleetPortSettingsOutput = capo_gamelift.types.update_fleet_port_settings_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -135,7 +135,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_gamelift.types.update_fleet_port_settings_input.serialize_cbor(input_)
+        capo_gamelift.types.update_fleet_port_settings_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

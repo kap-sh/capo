@@ -11,9 +11,9 @@ AttendeeIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttendeeIdList) -> list:
+def _serialize_json(value: AttendeeIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AttendeeIdList:
+def _deserialize_json(data: list) -> AttendeeIdList:
     return [item for item in data if item is not None]

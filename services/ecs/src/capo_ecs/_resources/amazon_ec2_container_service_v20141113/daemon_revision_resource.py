@@ -65,7 +65,7 @@ class DaemonRevisionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeDaemonRevisions")
         )
         input_: capo_ecs.types.describe_daemon_revisions_request.DescribeDaemonRevisionsRequest = {
@@ -127,7 +127,7 @@ class AsyncDaemonRevisionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeDaemonRevisions")
         )
         input_: capo_ecs.types.describe_daemon_revisions_request.DescribeDaemonRevisionsRequest = {

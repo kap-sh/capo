@@ -11,7 +11,7 @@ ECSServiceUtilizationMetrics: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ECSServiceUtilizationMetrics:
+def _deserialize_aws_json_1_0(data: list) -> ECSServiceUtilizationMetrics:
     import capo_compute_optimizer.types.ecs_service_utilization_metric
 
     out: ECSServiceUtilizationMetrics = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ECSServiceUtilizationMetrics:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.ecs_service_utilization_metric.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.ecs_service_utilization_metric._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> ECSServiceUtilizationMetrics:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ECSServiceUtilizationMetrics:
+def _deserialize_cbor(data: list) -> ECSServiceUtilizationMetrics:
     import capo_compute_optimizer.types.ecs_service_utilization_metric
 
     out: ECSServiceUtilizationMetrics = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ECSServiceUtilizationMetrics:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.ecs_service_utilization_metric.deserialize_cbor(
+            capo_compute_optimizer.types.ecs_service_utilization_metric._deserialize_cbor(
                 item
             )
         )

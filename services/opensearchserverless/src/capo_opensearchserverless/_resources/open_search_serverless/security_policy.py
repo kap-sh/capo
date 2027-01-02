@@ -77,7 +77,7 @@ class SecurityPolicy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.get_security_policy_request.GetSecurityPolicyRequest = {
@@ -143,7 +143,7 @@ class SecurityPolicy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.update_security_policy_request.UpdateSecurityPolicyRequest = {
@@ -206,7 +206,7 @@ class SecurityPolicy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.delete_security_policy_request.DeleteSecurityPolicyRequest = {
@@ -264,7 +264,7 @@ class SecurityPolicy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSecurityPolicies")
         )
         input_: capo_opensearchserverless.types.list_security_policies_request.ListSecurityPoliciesRequest = {
@@ -325,7 +325,7 @@ class AsyncSecurityPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.get_security_policy_request.GetSecurityPolicyRequest = {
@@ -392,7 +392,7 @@ class AsyncSecurityPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.update_security_policy_request.UpdateSecurityPolicyRequest = {
@@ -456,7 +456,7 @@ class AsyncSecurityPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.delete_security_policy_request.DeleteSecurityPolicyRequest = {
@@ -515,7 +515,7 @@ class AsyncSecurityPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSecurityPolicies")
         )
         input_: capo_opensearchserverless.types.list_security_policies_request.ListSecurityPoliciesRequest = {

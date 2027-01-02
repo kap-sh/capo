@@ -24,14 +24,14 @@ class Member(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Member:
+def _deserialize_json(data: dict) -> Member:
     out: Member = {}  # type: ignore[typeddict-item]
     if data.get("MemberId") is not None:
         out["member_id"] = data["MemberId"]
     if data.get("MemberType") is not None:
         import capo_chime.types.member_type
 
-        out["member_type"] = capo_chime.types.member_type.deserialize_json(
+        out["member_type"] = capo_chime.types.member_type._deserialize_json(
             data["MemberType"]
         )
     if data.get("Email") is not None:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> Member:
     return out
 
 
-def redact_sensitive(value: Member) -> dict[str, Any]:
+def _redact_sensitive(value: Member) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

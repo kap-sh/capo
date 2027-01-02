@@ -9,5 +9,5 @@ PoolARNs: TypeAlias = list["capo_storage_gateway.types.pool_arn.PoolARN"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PoolARNs) -> list:
+def _serialize_aws_json_1_1(value: PoolARNs) -> list:
     return list(value)

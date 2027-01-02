@@ -19,27 +19,27 @@ class ThingGroupProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThingGroupProperties) -> dict:
+def _serialize_json(value: ThingGroupProperties) -> dict:
     out: dict = {}
     if "thing_group_description" in value:
         out["thingGroupDescription"] = value["thing_group_description"]
     if "attribute_payload" in value:
         import capo_iot.types.attribute_payload
 
-        out["attributePayload"] = capo_iot.types.attribute_payload.serialize_json(
+        out["attributePayload"] = capo_iot.types.attribute_payload._serialize_json(
             value["attribute_payload"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ThingGroupProperties:
+def _deserialize_json(data: dict) -> ThingGroupProperties:
     out: ThingGroupProperties = {}  # type: ignore[typeddict-item]
     if data.get("thingGroupDescription") is not None:
         out["thing_group_description"] = data["thingGroupDescription"]
     if data.get("attributePayload") is not None:
         import capo_iot.types.attribute_payload
 
-        out["attribute_payload"] = capo_iot.types.attribute_payload.deserialize_json(
+        out["attribute_payload"] = capo_iot.types.attribute_payload._deserialize_json(
             data["attributePayload"]
         )
     return out

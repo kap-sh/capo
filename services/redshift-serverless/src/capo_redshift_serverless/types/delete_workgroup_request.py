@@ -14,7 +14,7 @@ class DeleteWorkgroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteWorkgroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteWorkgroupRequest) -> dict:
     out: dict = {}
     out["workgroupName"] = value["workgroup_name"]
     return out

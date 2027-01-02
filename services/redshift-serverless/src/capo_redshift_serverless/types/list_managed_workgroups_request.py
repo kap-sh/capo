@@ -21,7 +21,7 @@ class ListManagedWorkgroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListManagedWorkgroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListManagedWorkgroupsRequest) -> dict:
     out: dict = {}
     if "source_arn" in value:
         out["sourceArn"] = value["source_arn"]

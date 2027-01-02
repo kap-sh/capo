@@ -11,10 +11,10 @@ ListOfEndpointBatchItem: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfEndpointBatchItem) -> list:
+def _serialize_json(value: ListOfEndpointBatchItem) -> list:
     import capo_pinpoint.types.endpoint_batch_item
 
     out: list = []
     for item in value:
-        out.append(capo_pinpoint.types.endpoint_batch_item.serialize_json(item))
+        out.append(capo_pinpoint.types.endpoint_batch_item._serialize_json(item))
     return out

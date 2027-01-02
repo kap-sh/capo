@@ -52,19 +52,19 @@ class Filters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filters) -> dict:
+def _serialize_json(value: Filters) -> dict:
     out: dict = {}
     if "text_locales" in value:
         import capo_workdocs.types.text_locale_type_list
 
-        out["TextLocales"] = capo_workdocs.types.text_locale_type_list.serialize_json(
+        out["TextLocales"] = capo_workdocs.types.text_locale_type_list._serialize_json(
             value["text_locales"]
         )
     if "content_categories" in value:
         import capo_workdocs.types.search_content_category_type_list
 
         out["ContentCategories"] = (
-            capo_workdocs.types.search_content_category_type_list.serialize_json(
+            capo_workdocs.types.search_content_category_type_list._serialize_json(
                 value["content_categories"]
             )
         )
@@ -72,54 +72,56 @@ def serialize_json(value: Filters) -> dict:
         import capo_workdocs.types.search_resource_type_list
 
         out["ResourceTypes"] = (
-            capo_workdocs.types.search_resource_type_list.serialize_json(
+            capo_workdocs.types.search_resource_type_list._serialize_json(
                 value["resource_types"]
             )
         )
     if "labels" in value:
         import capo_workdocs.types.search_label_list
 
-        out["Labels"] = capo_workdocs.types.search_label_list.serialize_json(
+        out["Labels"] = capo_workdocs.types.search_label_list._serialize_json(
             value["labels"]
         )
     if "principals" in value:
         import capo_workdocs.types.search_principal_type_list
 
         out["Principals"] = (
-            capo_workdocs.types.search_principal_type_list.serialize_json(
+            capo_workdocs.types.search_principal_type_list._serialize_json(
                 value["principals"]
             )
         )
     if "ancestor_ids" in value:
         import capo_workdocs.types.search_ancestor_id_list
 
-        out["AncestorIds"] = capo_workdocs.types.search_ancestor_id_list.serialize_json(
-            value["ancestor_ids"]
+        out["AncestorIds"] = (
+            capo_workdocs.types.search_ancestor_id_list._serialize_json(
+                value["ancestor_ids"]
+            )
         )
     if "search_collection_types" in value:
         import capo_workdocs.types.search_collection_type_list
 
         out["SearchCollectionTypes"] = (
-            capo_workdocs.types.search_collection_type_list.serialize_json(
+            capo_workdocs.types.search_collection_type_list._serialize_json(
                 value["search_collection_types"]
             )
         )
     if "size_range" in value:
         import capo_workdocs.types.long_range_type
 
-        out["SizeRange"] = capo_workdocs.types.long_range_type.serialize_json(
+        out["SizeRange"] = capo_workdocs.types.long_range_type._serialize_json(
             value["size_range"]
         )
     if "created_range" in value:
         import capo_workdocs.types.date_range_type
 
-        out["CreatedRange"] = capo_workdocs.types.date_range_type.serialize_json(
+        out["CreatedRange"] = capo_workdocs.types.date_range_type._serialize_json(
             value["created_range"]
         )
     if "modified_range" in value:
         import capo_workdocs.types.date_range_type
 
-        out["ModifiedRange"] = capo_workdocs.types.date_range_type.serialize_json(
+        out["ModifiedRange"] = capo_workdocs.types.date_range_type._serialize_json(
             value["modified_range"]
         )
     return out

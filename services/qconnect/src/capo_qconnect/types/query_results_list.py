@@ -9,18 +9,18 @@ QueryResultsList: TypeAlias = list["capo_qconnect.types.result_data.ResultData"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueryResultsList:
+def _deserialize_json(data: list) -> QueryResultsList:
     import capo_qconnect.types.result_data
 
     out: QueryResultsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.result_data.deserialize_json(item))
+        out.append(capo_qconnect.types.result_data._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: QueryResultsList) -> list[Any]:
+def _redact_sensitive(value: QueryResultsList) -> list[Any]:
     import capo_qconnect.types.result_data
 
-    return [capo_qconnect.types.result_data.redact_sensitive(item) for item in value]
+    return [capo_qconnect.types.result_data._redact_sensitive(item) for item in value]

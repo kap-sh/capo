@@ -72,12 +72,12 @@ class JourneyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JourneyResponse:
+def _deserialize_json(data: dict) -> JourneyResponse:
     out: JourneyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Activities") is not None:
         import capo_pinpoint.types.map_of_activity
 
-        out["activities"] = capo_pinpoint.types.map_of_activity.deserialize_json(
+        out["activities"] = capo_pinpoint.types.map_of_activity._deserialize_json(
             data["Activities"]
         )
     if data.get("ApplicationId") is not None:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> JourneyResponse:
     if data.get("Limits") is not None:
         import capo_pinpoint.types.journey_limits
 
-        out["limits"] = capo_pinpoint.types.journey_limits.deserialize_json(
+        out["limits"] = capo_pinpoint.types.journey_limits._deserialize_json(
             data["Limits"]
         )
     if data.get("LocalTime") is not None:
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> JourneyResponse:
     if data.get("QuietTime") is not None:
         import capo_pinpoint.types.quiet_time
 
-        out["quiet_time"] = capo_pinpoint.types.quiet_time.deserialize_json(
+        out["quiet_time"] = capo_pinpoint.types.quiet_time._deserialize_json(
             data["QuietTime"]
         )
     if data.get("RefreshFrequency") is not None:
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> JourneyResponse:
     if data.get("Schedule") is not None:
         import capo_pinpoint.types.journey_schedule
 
-        out["schedule"] = capo_pinpoint.types.journey_schedule.deserialize_json(
+        out["schedule"] = capo_pinpoint.types.journey_schedule._deserialize_json(
             data["Schedule"]
         )
     if data.get("StartActivity") is not None:
@@ -117,17 +117,17 @@ def deserialize_json(data: dict) -> JourneyResponse:
     if data.get("StartCondition") is not None:
         import capo_pinpoint.types.start_condition
 
-        out["start_condition"] = capo_pinpoint.types.start_condition.deserialize_json(
+        out["start_condition"] = capo_pinpoint.types.start_condition._deserialize_json(
             data["StartCondition"]
         )
     if data.get("State") is not None:
         import capo_pinpoint.types.state
 
-        out["state"] = capo_pinpoint.types.state.deserialize_json(data["State"])
+        out["state"] = capo_pinpoint.types.state._deserialize_json(data["State"])
     if data.get("tags") is not None:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._deserialize_json(data["tags"])
     if data.get("WaitForQuietTime") is not None:
         out["wait_for_quiet_time"] = data["WaitForQuietTime"]
     if data.get("RefreshOnSegmentUpdate") is not None:
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> JourneyResponse:
         import capo_pinpoint.types.journey_channel_settings
 
         out["journey_channel_settings"] = (
-            capo_pinpoint.types.journey_channel_settings.deserialize_json(
+            capo_pinpoint.types.journey_channel_settings._deserialize_json(
                 data["JourneyChannelSettings"]
             )
         )
@@ -145,20 +145,20 @@ def deserialize_json(data: dict) -> JourneyResponse:
     if data.get("OpenHours") is not None:
         import capo_pinpoint.types.open_hours
 
-        out["open_hours"] = capo_pinpoint.types.open_hours.deserialize_json(
+        out["open_hours"] = capo_pinpoint.types.open_hours._deserialize_json(
             data["OpenHours"]
         )
     if data.get("ClosedDays") is not None:
         import capo_pinpoint.types.closed_days
 
-        out["closed_days"] = capo_pinpoint.types.closed_days.deserialize_json(
+        out["closed_days"] = capo_pinpoint.types.closed_days._deserialize_json(
             data["ClosedDays"]
         )
     if data.get("TimezoneEstimationMethods") is not None:
         import capo_pinpoint.types.list_of__timezone_estimation_methods_element
 
         out["timezone_estimation_methods"] = (
-            capo_pinpoint.types.list_of__timezone_estimation_methods_element.deserialize_json(
+            capo_pinpoint.types.list_of__timezone_estimation_methods_element._deserialize_json(
                 data["TimezoneEstimationMethods"]
             )
         )

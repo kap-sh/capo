@@ -61,7 +61,7 @@ class DescribeProjectOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeProjectOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeProjectOutput:
     out: DescribeProjectOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:
         out["project_arn"] = data["ProjectArn"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProjectOutput:
         import capo_sagemaker.types.service_catalog_provisioning_details
 
         out["service_catalog_provisioning_details"] = (
-            capo_sagemaker.types.service_catalog_provisioning_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.service_catalog_provisioning_details._deserialize_aws_json_1_1(
                 data["ServiceCatalogProvisioningDetails"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProjectOutput:
         import capo_sagemaker.types.service_catalog_provisioned_product_details
 
         out["service_catalog_provisioned_product_details"] = (
-            capo_sagemaker.types.service_catalog_provisioned_product_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.service_catalog_provisioned_product_details._deserialize_aws_json_1_1(
                 data["ServiceCatalogProvisionedProductDetails"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProjectOutput:
         import capo_sagemaker.types.project_status
 
         out["project_status"] = (
-            capo_sagemaker.types.project_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.project_status._deserialize_aws_json_1_1(
                 data["ProjectStatus"]
             )
         )
@@ -99,27 +99,27 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProjectOutput:
         import capo_sagemaker.types.template_provider_detail_list
 
         out["template_provider_details"] = (
-            capo_sagemaker.types.template_provider_detail_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.template_provider_detail_list._deserialize_aws_json_1_1(
                 data["TemplateProviderDetails"]
             )
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProjectOutput:
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProjectOutput:
         import capo_sagemaker.types.project_type
 
         out["project_type"] = (
-            capo_sagemaker.types.project_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.project_type._deserialize_aws_json_1_1(
                 data["ProjectType"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProjectOutput:
         import capo_sagemaker.types.project_config_details
 
         out["project_config_details"] = (
-            capo_sagemaker.types.project_config_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.project_config_details._deserialize_aws_json_1_1(
                 data["ProjectConfigDetails"]
             )
         )

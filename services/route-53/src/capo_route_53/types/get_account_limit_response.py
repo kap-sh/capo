@@ -20,13 +20,13 @@ class GetAccountLimitResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetAccountLimitResponse:
+def _deserialize_xml(el: Element) -> GetAccountLimitResponse:
     out: GetAccountLimitResponse = {}  # type: ignore[typeddict-item]
     child_limit = el.find("Limit")
     if child_limit is not None:
         import capo_route_53.types.account_limit
 
-        out["limit"] = capo_route_53.types.account_limit.deserialize_xml(child_limit)
+        out["limit"] = capo_route_53.types.account_limit._deserialize_xml(child_limit)
     else:
         raise DeserializationError("GetAccountLimitResponse.limit required")
     child_count = el.find("Count")

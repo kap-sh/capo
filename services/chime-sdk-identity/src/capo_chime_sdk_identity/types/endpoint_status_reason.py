@@ -9,5 +9,5 @@ EndpointStatusReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EndpointStatusReason:
+def _deserialize_json(data: str) -> EndpointStatusReason:
     return cast(EndpointStatusReason, data)

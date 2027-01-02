@@ -9,5 +9,5 @@ AchievabilityStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AchievabilityStatus:
+def _deserialize_json(data: str) -> AchievabilityStatus:
     return cast(AchievabilityStatus, data)

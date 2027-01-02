@@ -11,9 +11,9 @@ IntentFilterValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentFilterValues) -> list:
+def _serialize_json(value: IntentFilterValues) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IntentFilterValues:
+def _deserialize_json(data: list) -> IntentFilterValues:
     return [item for item in data if item is not None]

@@ -11,7 +11,7 @@ ContainerRecipeSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContainerRecipeSummaryList:
+def _deserialize_json(data: list) -> ContainerRecipeSummaryList:
     import capo_imagebuilder.types.container_recipe_summary
 
     out: ContainerRecipeSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ContainerRecipeSummaryList:
         if item is None:
             continue
         out.append(
-            capo_imagebuilder.types.container_recipe_summary.deserialize_json(item)
+            capo_imagebuilder.types.container_recipe_summary._deserialize_json(item)
         )
     return out

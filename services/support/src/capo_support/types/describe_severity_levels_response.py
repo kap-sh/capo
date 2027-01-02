@@ -16,13 +16,13 @@ class DescribeSeverityLevelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSeverityLevelsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSeverityLevelsResponse:
     out: DescribeSeverityLevelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("severityLevels") is not None:
         import capo_support.types.severity_levels_list
 
         out["severity_levels"] = (
-            capo_support.types.severity_levels_list.deserialize_aws_json_1_1(
+            capo_support.types.severity_levels_list._deserialize_aws_json_1_1(
                 data["severityLevels"]
             )
         )

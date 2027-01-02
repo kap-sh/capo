@@ -24,7 +24,7 @@ class ConnectionTrackingSpecificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConnectionTrackingSpecificationRequest) -> dict:
+def _serialize_aws_json_1_0(value: ConnectionTrackingSpecificationRequest) -> dict:
     out: dict = {}
     if "tcp_established_timeout" in value:
         out["TcpEstablishedTimeout"] = value["tcp_established_timeout"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: ConnectionTrackingSpecificationRequest) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionTrackingSpecificationRequest) -> dict:
+def _serialize_cbor(value: ConnectionTrackingSpecificationRequest) -> dict:
     out: dict = {}
     if "tcp_established_timeout" in value:
         out["TcpEstablishedTimeout"] = value["tcp_established_timeout"]

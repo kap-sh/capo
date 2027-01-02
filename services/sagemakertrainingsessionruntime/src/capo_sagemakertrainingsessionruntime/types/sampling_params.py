@@ -26,7 +26,7 @@ class SamplingParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SamplingParams) -> dict:
+def _serialize_json(value: SamplingParams) -> dict:
     out: dict = {}
     out["maxTokens"] = value["max_tokens"]
     out["temperature"] = (
@@ -54,7 +54,7 @@ def serialize_json(value: SamplingParams) -> dict:
         import capo_sagemakertrainingsessionruntime.types.stop_sequence_list
 
         out["stop"] = (
-            capo_sagemakertrainingsessionruntime.types.stop_sequence_list.serialize_json(
+            capo_sagemakertrainingsessionruntime.types.stop_sequence_list._serialize_json(
                 value["stop"]
             )
         )

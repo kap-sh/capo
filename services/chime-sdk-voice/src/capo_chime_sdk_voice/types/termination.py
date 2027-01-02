@@ -30,7 +30,7 @@ class Termination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Termination) -> dict:
+def _serialize_json(value: Termination) -> dict:
     out: dict = {}
     if "cps_limit" in value:
         out["CpsLimit"] = value["cps_limit"]
@@ -40,14 +40,14 @@ def serialize_json(value: Termination) -> dict:
         import capo_chime_sdk_voice.types.calling_region_list
 
         out["CallingRegions"] = (
-            capo_chime_sdk_voice.types.calling_region_list.serialize_json(
+            capo_chime_sdk_voice.types.calling_region_list._serialize_json(
                 value["calling_regions"]
             )
         )
     if "cidr_allowed_list" in value:
         import capo_chime_sdk_voice.types.string_list
 
-        out["CidrAllowedList"] = capo_chime_sdk_voice.types.string_list.serialize_json(
+        out["CidrAllowedList"] = capo_chime_sdk_voice.types.string_list._serialize_json(
             value["cidr_allowed_list"]
         )
     if "disabled" in value:
@@ -55,7 +55,7 @@ def serialize_json(value: Termination) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Termination:
+def _deserialize_json(data: dict) -> Termination:
     out: Termination = {}  # type: ignore[typeddict-item]
     if data.get("CpsLimit") is not None:
         out["cps_limit"] = data["CpsLimit"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> Termination:
         import capo_chime_sdk_voice.types.calling_region_list
 
         out["calling_regions"] = (
-            capo_chime_sdk_voice.types.calling_region_list.deserialize_json(
+            capo_chime_sdk_voice.types.calling_region_list._deserialize_json(
                 data["CallingRegions"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> Termination:
         import capo_chime_sdk_voice.types.string_list
 
         out["cidr_allowed_list"] = (
-            capo_chime_sdk_voice.types.string_list.deserialize_json(
+            capo_chime_sdk_voice.types.string_list._deserialize_json(
                 data["CidrAllowedList"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> Termination:
     return out
 
 
-def redact_sensitive(value: Termination) -> dict[str, Any]:
+def _redact_sensitive(value: Termination) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "default_phone_number" in value:
         out["default_phone_number"] = "*** Sensitive Data Redacted ***"

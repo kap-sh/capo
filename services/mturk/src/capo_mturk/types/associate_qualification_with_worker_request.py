@@ -23,7 +23,7 @@ class AssociateQualificationWithWorkerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateQualificationWithWorkerRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateQualificationWithWorkerRequest) -> dict:
     out: dict = {}
     out["QualificationTypeId"] = value["qualification_type_id"]
     out["WorkerId"] = value["worker_id"]

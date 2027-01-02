@@ -19,7 +19,7 @@ class Position(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Position:
+def _deserialize_query(el: Element) -> Position:
     out: Position = {}  # type: ignore[typeddict-item]
     child_line = el.find("Line")
     if child_line is not None:

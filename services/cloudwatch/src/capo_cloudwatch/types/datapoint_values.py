@@ -13,19 +13,19 @@ DatapointValues: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DatapointValues:
+def _deserialize_aws_json_1_0(data: list) -> DatapointValues:
     return [float(item) for item in data if item is not None]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DatapointValues:
+def _deserialize_query(el: Element) -> DatapointValues:
     out: DatapointValues = []
     for child in el.findall("member"):
         out.append(float(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DatapointValues:
+def _deserialize_query_flat(parent: Element, tag: str) -> DatapointValues:
     out: DatapointValues = []
     for child in parent.findall(tag):
         out.append(float(child.text or ""))
@@ -33,5 +33,5 @@ def deserialize_query_flat(parent: Element, tag: str) -> DatapointValues:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DatapointValues:
+def _deserialize_cbor(data: list) -> DatapointValues:
     return [float(item) for item in data if item is not None]

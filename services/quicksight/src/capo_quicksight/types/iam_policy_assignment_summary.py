@@ -21,7 +21,7 @@ class IAMPolicyAssignmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IAMPolicyAssignmentSummary:
+def _deserialize_json(data: dict) -> IAMPolicyAssignmentSummary:
     out: IAMPolicyAssignmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("AssignmentName") is not None:
         out["assignment_name"] = data["AssignmentName"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> IAMPolicyAssignmentSummary:
         import capo_quicksight.types.assignment_status
 
         out["assignment_status"] = (
-            capo_quicksight.types.assignment_status.deserialize_json(
+            capo_quicksight.types.assignment_status._deserialize_json(
                 data["AssignmentStatus"]
             )
         )

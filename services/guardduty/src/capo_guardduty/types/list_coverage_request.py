@@ -30,7 +30,7 @@ class ListCoverageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCoverageRequest) -> dict:
+def _serialize_json(value: ListCoverageRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -40,7 +40,7 @@ def serialize_json(value: ListCoverageRequest) -> dict:
         import capo_guardduty.types.coverage_filter_criteria
 
         out["filterCriteria"] = (
-            capo_guardduty.types.coverage_filter_criteria.serialize_json(
+            capo_guardduty.types.coverage_filter_criteria._serialize_json(
                 value["filter_criteria"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: ListCoverageRequest) -> dict:
         import capo_guardduty.types.coverage_sort_criteria
 
         out["sortCriteria"] = (
-            capo_guardduty.types.coverage_sort_criteria.serialize_json(
+            capo_guardduty.types.coverage_sort_criteria._serialize_json(
                 value["sort_criteria"]
             )
         )

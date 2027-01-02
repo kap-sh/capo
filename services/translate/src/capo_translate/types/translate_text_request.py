@@ -29,14 +29,14 @@ class TranslateTextRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TranslateTextRequest) -> dict:
+def _serialize_aws_json_1_1(value: TranslateTextRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     if "terminology_names" in value:
         import capo_translate.types.resource_name_list
 
         out["TerminologyNames"] = (
-            capo_translate.types.resource_name_list.serialize_aws_json_1_1(
+            capo_translate.types.resource_name_list._serialize_aws_json_1_1(
                 value["terminology_names"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: TranslateTextRequest) -> dict:
         import capo_translate.types.translation_settings
 
         out["Settings"] = (
-            capo_translate.types.translation_settings.serialize_aws_json_1_1(
+            capo_translate.types.translation_settings._serialize_aws_json_1_1(
                 value["settings"]
             )
         )
@@ -54,14 +54,14 @@ def serialize_aws_json_1_1(value: TranslateTextRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TranslateTextRequest) -> dict:
+def _serialize_cbor(value: TranslateTextRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     if "terminology_names" in value:
         import capo_translate.types.resource_name_list
 
         out["TerminologyNames"] = (
-            capo_translate.types.resource_name_list.serialize_cbor(
+            capo_translate.types.resource_name_list._serialize_cbor(
                 value["terminology_names"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_cbor(value: TranslateTextRequest) -> dict:
     if "settings" in value:
         import capo_translate.types.translation_settings
 
-        out["Settings"] = capo_translate.types.translation_settings.serialize_cbor(
+        out["Settings"] = capo_translate.types.translation_settings._serialize_cbor(
             value["settings"]
         )
     return out

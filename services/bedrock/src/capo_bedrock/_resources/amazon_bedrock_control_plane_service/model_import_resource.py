@@ -114,7 +114,7 @@ class ModelImportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateModelImportJob")
         )
         input_: capo_bedrock.types.create_model_import_job_request.CreateModelImportJobRequest = {
@@ -179,7 +179,7 @@ class ModelImportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteImportedModel")
         )
         input_: capo_bedrock.types.delete_imported_model_request.DeleteImportedModelRequest = {
@@ -228,7 +228,7 @@ class ModelImportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetImportedModel")
         )
         input_: capo_bedrock.types.get_imported_model_request.GetImportedModelRequest = {
@@ -277,7 +277,7 @@ class ModelImportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetModelImportJob")
         )
         input_: capo_bedrock.types.get_model_import_job_request.GetModelImportJobRequest = {
@@ -341,7 +341,7 @@ class ModelImportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListImportedModels")
         )
         input_: capo_bedrock.types.list_imported_models_request.ListImportedModelsRequest = {}
@@ -421,7 +421,7 @@ class ModelImportResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListModelImportJobs")
         )
         input_: capo_bedrock.types.list_model_import_jobs_request.ListModelImportJobsRequest = {}
@@ -513,7 +513,7 @@ class AsyncModelImportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateModelImportJob")
         )
         input_: capo_bedrock.types.create_model_import_job_request.CreateModelImportJobRequest = {
@@ -579,7 +579,7 @@ class AsyncModelImportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteImportedModel")
         )
         input_: capo_bedrock.types.delete_imported_model_request.DeleteImportedModelRequest = {
@@ -629,7 +629,7 @@ class AsyncModelImportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetImportedModel")
         )
         input_: capo_bedrock.types.get_imported_model_request.GetImportedModelRequest = {
@@ -679,7 +679,7 @@ class AsyncModelImportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetModelImportJob")
         )
         input_: capo_bedrock.types.get_model_import_job_request.GetModelImportJobRequest = {
@@ -744,7 +744,7 @@ class AsyncModelImportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListImportedModels")
         )
         input_: capo_bedrock.types.list_imported_models_request.ListImportedModelsRequest = {}
@@ -825,7 +825,7 @@ class AsyncModelImportResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListModelImportJobs")
         )
         input_: capo_bedrock.types.list_model_import_jobs_request.ListModelImportJobsRequest = {}

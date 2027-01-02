@@ -36,13 +36,13 @@ class StreamRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StreamRecord:
+def _deserialize_aws_json_1_0(data: dict) -> StreamRecord:
     out: StreamRecord = {}  # type: ignore[typeddict-item]
     if data.get("ApproximateCreationDateTime") is not None:
         import capo_dynamodb_streams.types.date
 
         out["approximate_creation_date_time"] = (
-            capo_dynamodb_streams.types.date.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.date._deserialize_aws_json_1_0(
                 data["ApproximateCreationDateTime"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> StreamRecord:
         import capo_dynamodb_streams.types.attribute_map
 
         out["keys"] = (
-            capo_dynamodb_streams.types.attribute_map.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.attribute_map._deserialize_aws_json_1_0(
                 data["Keys"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> StreamRecord:
         import capo_dynamodb_streams.types.attribute_map
 
         out["new_image"] = (
-            capo_dynamodb_streams.types.attribute_map.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.attribute_map._deserialize_aws_json_1_0(
                 data["NewImage"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> StreamRecord:
         import capo_dynamodb_streams.types.attribute_map
 
         out["old_image"] = (
-            capo_dynamodb_streams.types.attribute_map.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.attribute_map._deserialize_aws_json_1_0(
                 data["OldImage"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> StreamRecord:
         import capo_dynamodb_streams.types.stream_view_type
 
         out["stream_view_type"] = (
-            capo_dynamodb_streams.types.stream_view_type.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.stream_view_type._deserialize_aws_json_1_0(
                 data["StreamViewType"]
             )
         )

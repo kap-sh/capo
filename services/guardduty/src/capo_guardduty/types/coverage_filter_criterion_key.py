@@ -18,5 +18,5 @@ CoverageFilterCriterionKey: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageFilterCriterionKey) -> str:
+def _serialize_json(value: CoverageFilterCriterionKey) -> str:
     return value

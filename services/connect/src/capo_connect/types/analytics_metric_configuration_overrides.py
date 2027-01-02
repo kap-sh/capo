@@ -21,13 +21,13 @@ class AnalyticsMetricConfigurationOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsMetricConfigurationOverrides) -> dict:
+def _serialize_json(value: AnalyticsMetricConfigurationOverrides) -> dict:
     out: dict = {}
     if "sort_order" in value:
         import capo_connect.types.analytics_widget_sort_order
 
         out["SortOrder"] = (
-            capo_connect.types.analytics_widget_sort_order.serialize_json(
+            capo_connect.types.analytics_widget_sort_order._serialize_json(
                 value["sort_order"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AnalyticsMetricConfigurationOverrides) -> dict:
         import capo_connect.types.analytics_filter_search_criteria
 
         out["Filters"] = (
-            capo_connect.types.analytics_filter_search_criteria.serialize_json(
+            capo_connect.types.analytics_filter_search_criteria._serialize_json(
                 value["filters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsMetricConfigurationOverrides:
+def _deserialize_json(data: dict) -> AnalyticsMetricConfigurationOverrides:
     out: AnalyticsMetricConfigurationOverrides = {}  # type: ignore[typeddict-item]
     if data.get("SortOrder") is not None:
         import capo_connect.types.analytics_widget_sort_order
 
         out["sort_order"] = (
-            capo_connect.types.analytics_widget_sort_order.deserialize_json(
+            capo_connect.types.analytics_widget_sort_order._deserialize_json(
                 data["SortOrder"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AnalyticsMetricConfigurationOverrides:
         import capo_connect.types.analytics_filter_search_criteria
 
         out["filters"] = (
-            capo_connect.types.analytics_filter_search_criteria.deserialize_json(
+            capo_connect.types.analytics_filter_search_criteria._deserialize_json(
                 data["Filters"]
             )
         )

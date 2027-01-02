@@ -6,9 +6,9 @@ ExceptionLevel: TypeAlias = Literal["DEBUG",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExceptionLevel) -> str:
+def _serialize_json(value: ExceptionLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExceptionLevel:
+def _deserialize_json(data: str) -> ExceptionLevel:
     return cast(ExceptionLevel, data)

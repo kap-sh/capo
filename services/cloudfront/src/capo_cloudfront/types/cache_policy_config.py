@@ -30,7 +30,7 @@ class CachePolicyConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CachePolicyConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CachePolicyConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "comment" in value:
         SubElement(el, "Comment").text = str(value["comment"])
@@ -43,14 +43,14 @@ def serialize_xml(value: CachePolicyConfig, parent: Element, tag: str) -> None:
     if "parameters_in_cache_key_and_forwarded_to_origin" in value:
         import capo_cloudfront.types.parameters_in_cache_key_and_forwarded_to_origin
 
-        capo_cloudfront.types.parameters_in_cache_key_and_forwarded_to_origin.serialize_xml(
+        capo_cloudfront.types.parameters_in_cache_key_and_forwarded_to_origin._serialize_xml(
             value["parameters_in_cache_key_and_forwarded_to_origin"],
             el,
             "ParametersInCacheKeyAndForwardedToOrigin",
         )
 
 
-def deserialize_xml(el: Element) -> CachePolicyConfig:
+def _deserialize_xml(el: Element) -> CachePolicyConfig:
     out: CachePolicyConfig = {}  # type: ignore[typeddict-item]
     child_comment = el.find("Comment")
     if child_comment is not None:
@@ -78,7 +78,7 @@ def deserialize_xml(el: Element) -> CachePolicyConfig:
         import capo_cloudfront.types.parameters_in_cache_key_and_forwarded_to_origin
 
         out["parameters_in_cache_key_and_forwarded_to_origin"] = (
-            capo_cloudfront.types.parameters_in_cache_key_and_forwarded_to_origin.deserialize_xml(
+            capo_cloudfront.types.parameters_in_cache_key_and_forwarded_to_origin._deserialize_xml(
                 child_parameters_in_cache_key_and_forwarded_to_origin
             )
         )

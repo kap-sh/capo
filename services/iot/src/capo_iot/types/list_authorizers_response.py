@@ -17,12 +17,12 @@ class ListAuthorizersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAuthorizersResponse:
+def _deserialize_json(data: dict) -> ListAuthorizersResponse:
     out: ListAuthorizersResponse = {}  # type: ignore[typeddict-item]
     if data.get("authorizers") is not None:
         import capo_iot.types.authorizers
 
-        out["authorizers"] = capo_iot.types.authorizers.deserialize_json(
+        out["authorizers"] = capo_iot.types.authorizers._deserialize_json(
             data["authorizers"]
         )
     if data.get("nextMarker") is not None:

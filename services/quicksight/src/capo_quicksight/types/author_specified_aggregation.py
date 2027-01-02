@@ -19,9 +19,9 @@ AuthorSpecifiedAggregation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorSpecifiedAggregation) -> str:
+def _serialize_json(value: AuthorSpecifiedAggregation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AuthorSpecifiedAggregation:
+def _deserialize_json(data: str) -> AuthorSpecifiedAggregation:
     return cast(AuthorSpecifiedAggregation, data)

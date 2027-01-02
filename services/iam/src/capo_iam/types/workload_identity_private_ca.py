@@ -19,7 +19,7 @@ class WorkloadIdentityPrivateCa(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: WorkloadIdentityPrivateCa, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -29,7 +29,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}AccountId", str(value["account_id"])))
 
 
-def deserialize_query(el: Element) -> WorkloadIdentityPrivateCa:
+def _deserialize_query(el: Element) -> WorkloadIdentityPrivateCa:
     out: WorkloadIdentityPrivateCa = {}  # type: ignore[typeddict-item]
     child_certificate_authority_id = el.find("CertificateAuthorityId")
     if child_certificate_authority_id is not None:

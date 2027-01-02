@@ -26,7 +26,7 @@ class AwsRdsDbClusterMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbClusterMember) -> dict:
+def _serialize_json(value: AwsRdsDbClusterMember) -> dict:
     out: dict = {}
     if "is_cluster_writer" in value:
         out["IsClusterWriter"] = value["is_cluster_writer"]
@@ -41,7 +41,7 @@ def serialize_json(value: AwsRdsDbClusterMember) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbClusterMember:
+def _deserialize_json(data: dict) -> AwsRdsDbClusterMember:
     out: AwsRdsDbClusterMember = {}  # type: ignore[typeddict-item]
     if data.get("IsClusterWriter") is not None:
         out["is_cluster_writer"] = data["IsClusterWriter"]

@@ -15,7 +15,7 @@ transactionContextIdentityProviderMapType: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> transactionContextIdentityProviderMapType:
+def _deserialize_query(el: Element) -> transactionContextIdentityProviderMapType:
     out: transactionContextIdentityProviderMapType = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> transactionContextIdentityProviderMapType:
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> transactionContextIdentityProviderMapType:
     out: transactionContextIdentityProviderMapType = {}
@@ -43,7 +43,7 @@ def deserialize_query_flat(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: transactionContextIdentityProviderMapType,
 ) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

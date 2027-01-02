@@ -14,7 +14,7 @@ class DescribeModelInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeModelInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeModelInput) -> dict:
     out: dict = {}
     if "model_name" in value:
         out["ModelName"] = value["model_name"]

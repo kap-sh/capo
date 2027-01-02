@@ -16,7 +16,7 @@ class ListGiMinorVersionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListGiMinorVersionsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListGiMinorVersionsOutput:
     out: ListGiMinorVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListGiMinorVersionsOutput:
         import capo_odb.types.gi_minor_version_list
 
         out["gi_minor_versions"] = (
-            capo_odb.types.gi_minor_version_list.deserialize_aws_json_1_0(
+            capo_odb.types.gi_minor_version_list._deserialize_aws_json_1_0(
                 data["giMinorVersions"]
             )
         )

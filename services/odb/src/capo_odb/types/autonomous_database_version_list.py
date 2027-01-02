@@ -11,7 +11,7 @@ AutonomousDatabaseVersionList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AutonomousDatabaseVersionList:
+def _deserialize_aws_json_1_0(data: list) -> AutonomousDatabaseVersionList:
     import capo_odb.types.autonomous_database_version_summary
 
     out: AutonomousDatabaseVersionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AutonomousDatabaseVersionList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.autonomous_database_version_summary.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_version_summary._deserialize_aws_json_1_0(
                 item
             )
         )

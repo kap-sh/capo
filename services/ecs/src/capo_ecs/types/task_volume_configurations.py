@@ -11,12 +11,12 @@ TaskVolumeConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskVolumeConfigurations) -> list:
+def _serialize_aws_json_1_1(value: TaskVolumeConfigurations) -> list:
     import capo_ecs.types.task_volume_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_ecs.types.task_volume_configuration.serialize_aws_json_1_1(item)
+            capo_ecs.types.task_volume_configuration._serialize_aws_json_1_1(item)
         )
     return out

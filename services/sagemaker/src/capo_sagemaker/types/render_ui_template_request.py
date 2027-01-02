@@ -25,18 +25,18 @@ class RenderUiTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RenderUiTemplateRequest) -> dict:
+def _serialize_aws_json_1_1(value: RenderUiTemplateRequest) -> dict:
     out: dict = {}
     if "ui_template" in value:
         import capo_sagemaker.types.ui_template
 
-        out["UiTemplate"] = capo_sagemaker.types.ui_template.serialize_aws_json_1_1(
+        out["UiTemplate"] = capo_sagemaker.types.ui_template._serialize_aws_json_1_1(
             value["ui_template"]
         )
     if "task" in value:
         import capo_sagemaker.types.renderable_task
 
-        out["Task"] = capo_sagemaker.types.renderable_task.serialize_aws_json_1_1(
+        out["Task"] = capo_sagemaker.types.renderable_task._serialize_aws_json_1_1(
             value["task"]
         )
     if "role_arn" in value:

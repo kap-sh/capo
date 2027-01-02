@@ -15,26 +15,26 @@ class GetTokensFromRefreshTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetTokensFromRefreshTokenResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetTokensFromRefreshTokenResponse:
     out: GetTokensFromRefreshTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationResult") is not None:
         import capo_cognito_identity_provider.types.authentication_result_type
 
         out["authentication_result"] = (
-            capo_cognito_identity_provider.types.authentication_result_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.authentication_result_type._deserialize_aws_json_1_1(
                 data["AuthenticationResult"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetTokensFromRefreshTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetTokensFromRefreshTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_result" in value:
         import capo_cognito_identity_provider.types.authentication_result_type
 
         out["authentication_result"] = (
-            capo_cognito_identity_provider.types.authentication_result_type.redact_sensitive(
+            capo_cognito_identity_provider.types.authentication_result_type._redact_sensitive(
                 value["authentication_result"]
             )
         )

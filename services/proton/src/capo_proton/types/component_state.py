@@ -28,7 +28,7 @@ class ComponentState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ComponentState:
+def _deserialize_aws_json_1_0(data: dict) -> ComponentState:
     out: ComponentState = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:
         out["service_name"] = data["serviceName"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> ComponentState:
     return out
 
 
-def redact_sensitive(value: ComponentState) -> dict[str, Any]:
+def _redact_sensitive(value: ComponentState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service_spec" in value:
         out["service_spec"] = "*** Sensitive Data Redacted ***"

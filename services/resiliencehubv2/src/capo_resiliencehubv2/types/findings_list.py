@@ -11,12 +11,12 @@ FindingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingsList:
+def _deserialize_json(data: list) -> FindingsList:
     import capo_resiliencehubv2.types.finding_summary
 
     out: FindingsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehubv2.types.finding_summary.deserialize_json(item))
+        out.append(capo_resiliencehubv2.types.finding_summary._deserialize_json(item))
     return out

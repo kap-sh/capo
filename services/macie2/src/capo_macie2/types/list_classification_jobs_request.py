@@ -27,13 +27,13 @@ class ListClassificationJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListClassificationJobsRequest) -> dict:
+def _serialize_json(value: ListClassificationJobsRequest) -> dict:
     out: dict = {}
     if "filter_criteria" in value:
         import capo_macie2.types.list_jobs_filter_criteria
 
         out["filterCriteria"] = (
-            capo_macie2.types.list_jobs_filter_criteria.serialize_json(
+            capo_macie2.types.list_jobs_filter_criteria._serialize_json(
                 value["filter_criteria"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: ListClassificationJobsRequest) -> dict:
     if "sort_criteria" in value:
         import capo_macie2.types.list_jobs_sort_criteria
 
-        out["sortCriteria"] = capo_macie2.types.list_jobs_sort_criteria.serialize_json(
+        out["sortCriteria"] = capo_macie2.types.list_jobs_sort_criteria._serialize_json(
             value["sort_criteria"]
         )
     return out

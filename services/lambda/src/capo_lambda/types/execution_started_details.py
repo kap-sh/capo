@@ -19,12 +19,12 @@ class ExecutionStartedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionStartedDetails:
+def _deserialize_json(data: dict) -> ExecutionStartedDetails:
     out: ExecutionStartedDetails = {}  # type: ignore[typeddict-item]
     if data.get("Input") is not None:
         import capo_lambda.types.event_input
 
-        out["input"] = capo_lambda.types.event_input.deserialize_json(data["Input"])
+        out["input"] = capo_lambda.types.event_input._deserialize_json(data["Input"])
     else:
         raise DeserializationError("ExecutionStartedDetails.input required")
     if data.get("ExecutionTimeout") is not None:
@@ -34,10 +34,10 @@ def deserialize_json(data: dict) -> ExecutionStartedDetails:
     return out
 
 
-def redact_sensitive(value: ExecutionStartedDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ExecutionStartedDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         import capo_lambda.types.event_input
 
-        out["input"] = capo_lambda.types.event_input.redact_sensitive(value["input"])
+        out["input"] = capo_lambda.types.event_input._redact_sensitive(value["input"])
     return out

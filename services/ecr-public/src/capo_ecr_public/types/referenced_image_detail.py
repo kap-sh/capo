@@ -33,7 +33,7 @@ class ReferencedImageDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReferencedImageDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ReferencedImageDetail:
     out: ReferencedImageDetail = {}  # type: ignore[typeddict-item]
     if data.get("imageDigest") is not None:
         out["image_digest"] = data["imageDigest"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReferencedImageDetail:
         import capo_ecr_public.types.push_timestamp
 
         out["image_pushed_at"] = (
-            capo_ecr_public.types.push_timestamp.deserialize_aws_json_1_1(
+            capo_ecr_public.types.push_timestamp._deserialize_aws_json_1_1(
                 data["imagePushedAt"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReferencedImageDetail:
         import capo_ecr_public.types.image_status
 
         out["image_status"] = (
-            capo_ecr_public.types.image_status.deserialize_aws_json_1_1(
+            capo_ecr_public.types.image_status._deserialize_aws_json_1_1(
                 data["imageStatus"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReferencedImageDetail:
         import capo_ecr_public.types.timestamp
 
         out["scheduled_deletion_at"] = (
-            capo_ecr_public.types.timestamp.deserialize_aws_json_1_1(
+            capo_ecr_public.types.timestamp._deserialize_aws_json_1_1(
                 data["scheduledDeletionAt"]
             )
         )

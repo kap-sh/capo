@@ -34,7 +34,7 @@ class CreateBatchSegmentJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBatchSegmentJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateBatchSegmentJobRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     out["solutionVersionArn"] = value["solution_version_arn"]
@@ -45,14 +45,14 @@ def serialize_aws_json_1_1(value: CreateBatchSegmentJobRequest) -> dict:
     import capo_personalize.types.batch_segment_job_input
 
     out["jobInput"] = (
-        capo_personalize.types.batch_segment_job_input.serialize_aws_json_1_1(
+        capo_personalize.types.batch_segment_job_input._serialize_aws_json_1_1(
             value["job_input"]
         )
     )
     import capo_personalize.types.batch_segment_job_output
 
     out["jobOutput"] = (
-        capo_personalize.types.batch_segment_job_output.serialize_aws_json_1_1(
+        capo_personalize.types.batch_segment_job_output._serialize_aws_json_1_1(
             value["job_output"]
         )
     )
@@ -60,14 +60,14 @@ def serialize_aws_json_1_1(value: CreateBatchSegmentJobRequest) -> dict:
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_personalize.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateBatchSegmentJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBatchSegmentJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_personalize.types.tags._redact_sensitive(value["tags"])
     return out

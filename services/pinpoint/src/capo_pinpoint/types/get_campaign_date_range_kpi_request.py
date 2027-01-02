@@ -29,6 +29,6 @@ class GetCampaignDateRangeKpiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCampaignDateRangeKpiRequest) -> dict:
+def _serialize_json(value: GetCampaignDateRangeKpiRequest) -> dict:
     out: dict = {}
     return out

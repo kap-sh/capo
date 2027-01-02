@@ -16,23 +16,23 @@ class InvisibleFieldInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvisibleFieldInfo) -> dict:
+def _serialize_json(value: InvisibleFieldInfo) -> dict:
     out: dict = {}
     if "id" in value:
         import capo_connect.types.task_template_field_identifier
 
-        out["Id"] = capo_connect.types.task_template_field_identifier.serialize_json(
+        out["Id"] = capo_connect.types.task_template_field_identifier._serialize_json(
             value["id"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> InvisibleFieldInfo:
+def _deserialize_json(data: dict) -> InvisibleFieldInfo:
     out: InvisibleFieldInfo = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         import capo_connect.types.task_template_field_identifier
 
-        out["id"] = capo_connect.types.task_template_field_identifier.deserialize_json(
+        out["id"] = capo_connect.types.task_template_field_identifier._deserialize_json(
             data["Id"]
         )
     return out

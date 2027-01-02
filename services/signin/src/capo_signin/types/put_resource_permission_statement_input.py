@@ -36,7 +36,7 @@ class PutResourcePermissionStatementInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutResourcePermissionStatementInput) -> dict:
+def _serialize_json(value: PutResourcePermissionStatementInput) -> dict:
     out: dict = {}
     if "source_vpc" in value:
         out["sourceVpc"] = value["source_vpc"]

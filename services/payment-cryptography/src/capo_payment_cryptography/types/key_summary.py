@@ -36,7 +36,7 @@ class KeySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> KeySummary:
+def _deserialize_aws_json_1_0(data: dict) -> KeySummary:
     out: KeySummary = {}  # type: ignore[typeddict-item]
     if data.get("KeyArn") is not None:
         out["key_arn"] = data["KeyArn"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeySummary:
         import capo_payment_cryptography.types.key_state
 
         out["key_state"] = (
-            capo_payment_cryptography.types.key_state.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_state._deserialize_aws_json_1_0(
                 data["KeyState"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeySummary:
         import capo_payment_cryptography.types.key_attributes
 
         out["key_attributes"] = (
-            capo_payment_cryptography.types.key_attributes.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_attributes._deserialize_aws_json_1_0(
                 data["KeyAttributes"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeySummary:
         import capo_payment_cryptography.types.multi_region_key_type
 
         out["multi_region_key_type"] = (
-            capo_payment_cryptography.types.multi_region_key_type.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.multi_region_key_type._deserialize_aws_json_1_0(
                 data["MultiRegionKeyType"]
             )
         )

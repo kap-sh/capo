@@ -53,7 +53,7 @@ class Workflow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Workflow:
+def _deserialize_json(data: dict) -> Workflow:
     out: Workflow = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -68,13 +68,13 @@ def deserialize_json(data: dict) -> Workflow:
     if data.get("type") is not None:
         import capo_imagebuilder.types.workflow_type
 
-        out["type"] = capo_imagebuilder.types.workflow_type.deserialize_json(
+        out["type"] = capo_imagebuilder.types.workflow_type._deserialize_json(
             data["type"]
         )
     if data.get("state") is not None:
         import capo_imagebuilder.types.workflow_state
 
-        out["state"] = capo_imagebuilder.types.workflow_state.deserialize_json(
+        out["state"] = capo_imagebuilder.types.workflow_state._deserialize_json(
             data["state"]
         )
     if data.get("owner") is not None:
@@ -88,12 +88,12 @@ def deserialize_json(data: dict) -> Workflow:
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     if data.get("parameters") is not None:
         import capo_imagebuilder.types.workflow_parameter_detail_list
 
         out["parameters"] = (
-            capo_imagebuilder.types.workflow_parameter_detail_list.deserialize_json(
+            capo_imagebuilder.types.workflow_parameter_detail_list._deserialize_json(
                 data["parameters"]
             )
         )

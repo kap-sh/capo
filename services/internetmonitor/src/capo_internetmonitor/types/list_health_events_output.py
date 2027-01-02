@@ -16,13 +16,13 @@ class ListHealthEventsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListHealthEventsOutput:
+def _deserialize_json(data: dict) -> ListHealthEventsOutput:
     out: ListHealthEventsOutput = {}  # type: ignore[typeddict-item]
     if data.get("HealthEvents") is not None:
         import capo_internetmonitor.types.health_event_list
 
         out["health_events"] = (
-            capo_internetmonitor.types.health_event_list.deserialize_json(
+            capo_internetmonitor.types.health_event_list._deserialize_json(
                 data["HealthEvents"]
             )
         )

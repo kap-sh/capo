@@ -25,7 +25,7 @@ class IcebergRetentionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergRetentionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: IcebergRetentionConfiguration) -> dict:
     out: dict = {}
     if "snapshot_retention_period_in_days" in value:
         out["snapshotRetentionPeriodInDays"] = value[
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: IcebergRetentionConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IcebergRetentionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergRetentionConfiguration:
     out: IcebergRetentionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("snapshotRetentionPeriodInDays") is not None:
         out["snapshot_retention_period_in_days"] = data["snapshotRetentionPeriodInDays"]

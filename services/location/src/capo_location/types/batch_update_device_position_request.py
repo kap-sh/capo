@@ -17,23 +17,23 @@ class BatchUpdateDevicePositionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateDevicePositionRequest) -> dict:
+def _serialize_json(value: BatchUpdateDevicePositionRequest) -> dict:
     out: dict = {}
     import capo_location.types.device_position_update_list
 
-    out["Updates"] = capo_location.types.device_position_update_list.serialize_json(
+    out["Updates"] = capo_location.types.device_position_update_list._serialize_json(
         value["updates"]
     )
     return out
 
 
-def redact_sensitive(value: BatchUpdateDevicePositionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchUpdateDevicePositionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "updates" in value:
         import capo_location.types.device_position_update_list
 
         out["updates"] = (
-            capo_location.types.device_position_update_list.redact_sensitive(
+            capo_location.types.device_position_update_list._redact_sensitive(
                 value["updates"]
             )
         )

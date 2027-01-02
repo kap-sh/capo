@@ -17,34 +17,34 @@ class CreatePipelineInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePipelineInput) -> dict:
+def _serialize_aws_json_1_1(value: CreatePipelineInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.pipeline_declaration
 
     out["pipeline"] = (
-        capo_codepipeline.types.pipeline_declaration.serialize_aws_json_1_1(
+        capo_codepipeline.types.pipeline_declaration._serialize_aws_json_1_1(
             value["pipeline"]
         )
     )
     if "tags" in value:
         import capo_codepipeline.types.tag_list
 
-        out["tags"] = capo_codepipeline.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_codepipeline.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePipelineInput) -> dict:
+def _serialize_cbor(value: CreatePipelineInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.pipeline_declaration
 
-    out["pipeline"] = capo_codepipeline.types.pipeline_declaration.serialize_cbor(
+    out["pipeline"] = capo_codepipeline.types.pipeline_declaration._serialize_cbor(
         value["pipeline"]
     )
     if "tags" in value:
         import capo_codepipeline.types.tag_list
 
-        out["tags"] = capo_codepipeline.types.tag_list.serialize_cbor(value["tags"])
+        out["tags"] = capo_codepipeline.types.tag_list._serialize_cbor(value["tags"])
     return out

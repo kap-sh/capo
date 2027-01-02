@@ -10,5 +10,5 @@ ResourceCollectionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceCollectionType) -> str:
+def _serialize_json(value: ResourceCollectionType) -> str:
     return value

@@ -56,7 +56,7 @@ class DescribeResourceScanOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeResourceScanOutput:
+def _deserialize_query(el: Element) -> DescribeResourceScanOutput:
     out: DescribeResourceScanOutput = {}  # type: ignore[typeddict-item]
     child_resource_scan_id = el.find("ResourceScanId")
     if child_resource_scan_id is not None:
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> DescribeResourceScanOutput:
         import capo_cloudformation.types.resource_scan_status
 
         out["status"] = (
-            capo_cloudformation.types.resource_scan_status.deserialize_query(
+            capo_cloudformation.types.resource_scan_status._deserialize_query(
                 child_status
             )
         )
@@ -77,14 +77,14 @@ def deserialize_query(el: Element) -> DescribeResourceScanOutput:
     if child_start_time is not None:
         import capo_cloudformation.types.timestamp
 
-        out["start_time"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["start_time"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_start_time
         )
     child_end_time = el.find("EndTime")
     if child_end_time is not None:
         import capo_cloudformation.types.timestamp
 
-        out["end_time"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["end_time"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_end_time
         )
     child_percentage_completed = el.find("PercentageCompleted")
@@ -95,7 +95,7 @@ def deserialize_query(el: Element) -> DescribeResourceScanOutput:
         import capo_cloudformation.types.resource_types
 
         out["resource_types"] = (
-            capo_cloudformation.types.resource_types.deserialize_query(
+            capo_cloudformation.types.resource_types._deserialize_query(
                 child_resource_types
             )
         )
@@ -109,7 +109,7 @@ def deserialize_query(el: Element) -> DescribeResourceScanOutput:
     if child_scan_filters is not None:
         import capo_cloudformation.types.scan_filters
 
-        out["scan_filters"] = capo_cloudformation.types.scan_filters.deserialize_query(
+        out["scan_filters"] = capo_cloudformation.types.scan_filters._deserialize_query(
             child_scan_filters
         )
     return out

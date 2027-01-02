@@ -11,7 +11,7 @@ DisassociateClientDeviceFromCoreDeviceErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DisassociateClientDeviceFromCoreDeviceErrorList:
+def _deserialize_json(data: list) -> DisassociateClientDeviceFromCoreDeviceErrorList:
     import capo_greengrassv2.types.disassociate_client_device_from_core_device_error_entry
 
     out: DisassociateClientDeviceFromCoreDeviceErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DisassociateClientDeviceFromCoreDeviceErrorL
         if item is None:
             continue
         out.append(
-            capo_greengrassv2.types.disassociate_client_device_from_core_device_error_entry.deserialize_json(
+            capo_greengrassv2.types.disassociate_client_device_from_core_device_error_entry._deserialize_json(
                 item
             )
         )

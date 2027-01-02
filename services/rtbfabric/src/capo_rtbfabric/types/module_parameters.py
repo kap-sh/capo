@@ -34,7 +34,7 @@ ModuleParameters: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModuleParameters) -> dict:
+def _serialize_json(value: ModuleParameters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ModuleParameters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: ModuleParameters) -> dict:
         import capo_rtbfabric.types.no_bid_module_parameters
 
         return {
-            "noBid": capo_rtbfabric.types.no_bid_module_parameters.serialize_json(
+            "noBid": capo_rtbfabric.types.no_bid_module_parameters._serialize_json(
                 value["noBid"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: ModuleParameters) -> dict:
         import capo_rtbfabric.types.open_rtb_attribute_module_parameters
 
         return {
-            "openRtbAttribute": capo_rtbfabric.types.open_rtb_attribute_module_parameters.serialize_json(
+            "openRtbAttribute": capo_rtbfabric.types.open_rtb_attribute_module_parameters._serialize_json(
                 value["openRtbAttribute"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: ModuleParameters) -> dict:
         import capo_rtbfabric.types.rate_limiter_module_parameters
 
         return {
-            "rateLimiter": capo_rtbfabric.types.rate_limiter_module_parameters.serialize_json(
+            "rateLimiter": capo_rtbfabric.types.rate_limiter_module_parameters._serialize_json(
                 value["rateLimiter"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: ModuleParameters) -> dict:
         raise SerializationError("ModuleParameters: no variant present")
 
 
-def deserialize_json(data: dict) -> ModuleParameters:
+def _deserialize_json(data: dict) -> ModuleParameters:
     if data.get("noBid") is not None:
         import capo_rtbfabric.types.no_bid_module_parameters
 
         return {
-            "noBid": capo_rtbfabric.types.no_bid_module_parameters.deserialize_json(
+            "noBid": capo_rtbfabric.types.no_bid_module_parameters._deserialize_json(
                 data["noBid"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> ModuleParameters:
         import capo_rtbfabric.types.open_rtb_attribute_module_parameters
 
         return {
-            "openRtbAttribute": capo_rtbfabric.types.open_rtb_attribute_module_parameters.deserialize_json(
+            "openRtbAttribute": capo_rtbfabric.types.open_rtb_attribute_module_parameters._deserialize_json(
                 data["openRtbAttribute"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> ModuleParameters:
         import capo_rtbfabric.types.rate_limiter_module_parameters
 
         return {
-            "rateLimiter": capo_rtbfabric.types.rate_limiter_module_parameters.deserialize_json(
+            "rateLimiter": capo_rtbfabric.types.rate_limiter_module_parameters._deserialize_json(
                 data["rateLimiter"]
             )
         }

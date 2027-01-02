@@ -62,7 +62,7 @@ class TransformationJobProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TransformationJobProperties:
+def _deserialize_aws_json_1_0(data: dict) -> TransformationJobProperties:
     out: TransformationJobProperties = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransformationJobProperties:
         import capo_healthlake.types.transformation_job_status
 
         out["job_status"] = (
-            capo_healthlake.types.transformation_job_status.deserialize_aws_json_1_0(
+            capo_healthlake.types.transformation_job_status._deserialize_aws_json_1_0(
                 data["JobStatus"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransformationJobProperties:
         import capo_healthlake.types.transformation_input_data_config
 
         out["input_data_config"] = (
-            capo_healthlake.types.transformation_input_data_config.deserialize_aws_json_1_0(
+            capo_healthlake.types.transformation_input_data_config._deserialize_aws_json_1_0(
                 data["InputDataConfig"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransformationJobProperties:
         import capo_healthlake.types.transformation_output_data_config
 
         out["output_data_config"] = (
-            capo_healthlake.types.transformation_output_data_config.deserialize_aws_json_1_0(
+            capo_healthlake.types.transformation_output_data_config._deserialize_aws_json_1_0(
                 data["OutputDataConfig"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransformationJobProperties:
     if data.get("SubmitTime") is not None:
         import capo_healthlake.types.date_time
 
-        out["submit_time"] = capo_healthlake.types.date_time.deserialize_aws_json_1_0(
+        out["submit_time"] = capo_healthlake.types.date_time._deserialize_aws_json_1_0(
             data["SubmitTime"]
         )
     else:
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransformationJobProperties:
     if data.get("EndTime") is not None:
         import capo_healthlake.types.date_time
 
-        out["end_time"] = capo_healthlake.types.date_time.deserialize_aws_json_1_0(
+        out["end_time"] = capo_healthlake.types.date_time._deserialize_aws_json_1_0(
             data["EndTime"]
         )
     if data.get("DriftDetectionEnabled") is not None:
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransformationJobProperties:
         import capo_healthlake.types.transformation_job_progress_report
 
         out["job_progress_report"] = (
-            capo_healthlake.types.transformation_job_progress_report.deserialize_aws_json_1_0(
+            capo_healthlake.types.transformation_job_progress_report._deserialize_aws_json_1_0(
                 data["JobProgressReport"]
             )
         )

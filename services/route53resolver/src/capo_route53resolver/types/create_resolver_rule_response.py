@@ -14,13 +14,13 @@ class CreateResolverRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateResolverRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateResolverRuleResponse:
     out: CreateResolverRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResolverRule") is not None:
         import capo_route53resolver.types.resolver_rule
 
         out["resolver_rule"] = (
-            capo_route53resolver.types.resolver_rule.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_rule._deserialize_aws_json_1_1(
                 data["ResolverRule"]
             )
         )

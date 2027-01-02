@@ -19,13 +19,13 @@ class GrantFlowEntitlementsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrantFlowEntitlementsRequest) -> dict:
+def _serialize_json(value: GrantFlowEntitlementsRequest) -> dict:
     out: dict = {}
     if "entitlements" in value:
         import capo_mediaconnect.types.__list_of_grant_entitlement_request
 
         out["entitlements"] = (
-            capo_mediaconnect.types.__list_of_grant_entitlement_request.serialize_json(
+            capo_mediaconnect.types.__list_of_grant_entitlement_request._serialize_json(
                 value["entitlements"]
             )
         )

@@ -23,28 +23,28 @@ class CreateCertificateAuthorityReplicaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCertificateAuthorityReplicaRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCertificateAuthorityReplicaRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["ReplicaRegion"] = value["replica_region"]
     if "tags" in value:
         import capo_acm_pca.types.tag_list
 
-        out["Tags"] = capo_acm_pca.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_acm_pca.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateCertificateAuthorityReplicaRequest) -> dict:
+def _serialize_cbor(value: CreateCertificateAuthorityReplicaRequest) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     out["ReplicaRegion"] = value["replica_region"]
     if "tags" in value:
         import capo_acm_pca.types.tag_list
 
-        out["Tags"] = capo_acm_pca.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_acm_pca.types.tag_list._serialize_cbor(value["tags"])
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
     return out

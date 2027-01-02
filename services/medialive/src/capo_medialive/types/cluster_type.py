@@ -7,9 +7,9 @@ ClusterType: TypeAlias = Literal["ON_PREMISES",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterType) -> str:
+def _serialize_json(value: ClusterType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ClusterType:
+def _deserialize_json(data: str) -> ClusterType:
     return cast(ClusterType, data)

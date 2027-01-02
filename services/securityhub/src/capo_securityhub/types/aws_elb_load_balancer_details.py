@@ -74,19 +74,19 @@ class AwsElbLoadBalancerDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerDetails) -> dict:
+def _serialize_json(value: AwsElbLoadBalancerDetails) -> dict:
     out: dict = {}
     if "availability_zones" in value:
         import capo_securityhub.types.string_list
 
-        out["AvailabilityZones"] = capo_securityhub.types.string_list.serialize_json(
+        out["AvailabilityZones"] = capo_securityhub.types.string_list._serialize_json(
             value["availability_zones"]
         )
     if "backend_server_descriptions" in value:
         import capo_securityhub.types.aws_elb_load_balancer_backend_server_descriptions
 
         out["BackendServerDescriptions"] = (
-            capo_securityhub.types.aws_elb_load_balancer_backend_server_descriptions.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_backend_server_descriptions._serialize_json(
                 value["backend_server_descriptions"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: AwsElbLoadBalancerDetails) -> dict:
         import capo_securityhub.types.aws_elb_load_balancer_health_check
 
         out["HealthCheck"] = (
-            capo_securityhub.types.aws_elb_load_balancer_health_check.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_health_check._serialize_json(
                 value["health_check"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: AwsElbLoadBalancerDetails) -> dict:
         import capo_securityhub.types.aws_elb_load_balancer_instances
 
         out["Instances"] = (
-            capo_securityhub.types.aws_elb_load_balancer_instances.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_instances._serialize_json(
                 value["instances"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_json(value: AwsElbLoadBalancerDetails) -> dict:
         import capo_securityhub.types.aws_elb_load_balancer_listener_descriptions
 
         out["ListenerDescriptions"] = (
-            capo_securityhub.types.aws_elb_load_balancer_listener_descriptions.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_listener_descriptions._serialize_json(
                 value["listener_descriptions"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_json(value: AwsElbLoadBalancerDetails) -> dict:
         import capo_securityhub.types.aws_elb_load_balancer_attributes
 
         out["LoadBalancerAttributes"] = (
-            capo_securityhub.types.aws_elb_load_balancer_attributes.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_attributes._serialize_json(
                 value["load_balancer_attributes"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_json(value: AwsElbLoadBalancerDetails) -> dict:
         import capo_securityhub.types.aws_elb_load_balancer_policies
 
         out["Policies"] = (
-            capo_securityhub.types.aws_elb_load_balancer_policies.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_policies._serialize_json(
                 value["policies"]
             )
         )
@@ -145,21 +145,21 @@ def serialize_json(value: AwsElbLoadBalancerDetails) -> dict:
     if "security_groups" in value:
         import capo_securityhub.types.string_list
 
-        out["SecurityGroups"] = capo_securityhub.types.string_list.serialize_json(
+        out["SecurityGroups"] = capo_securityhub.types.string_list._serialize_json(
             value["security_groups"]
         )
     if "source_security_group" in value:
         import capo_securityhub.types.aws_elb_load_balancer_source_security_group
 
         out["SourceSecurityGroup"] = (
-            capo_securityhub.types.aws_elb_load_balancer_source_security_group.serialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_source_security_group._serialize_json(
                 value["source_security_group"]
             )
         )
     if "subnets" in value:
         import capo_securityhub.types.string_list
 
-        out["Subnets"] = capo_securityhub.types.string_list.serialize_json(
+        out["Subnets"] = capo_securityhub.types.string_list._serialize_json(
             value["subnets"]
         )
     if "vpc_id" in value:
@@ -167,19 +167,21 @@ def serialize_json(value: AwsElbLoadBalancerDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbLoadBalancerDetails:
+def _deserialize_json(data: dict) -> AwsElbLoadBalancerDetails:
     out: AwsElbLoadBalancerDetails = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZones") is not None:
         import capo_securityhub.types.string_list
 
-        out["availability_zones"] = capo_securityhub.types.string_list.deserialize_json(
-            data["AvailabilityZones"]
+        out["availability_zones"] = (
+            capo_securityhub.types.string_list._deserialize_json(
+                data["AvailabilityZones"]
+            )
         )
     if data.get("BackendServerDescriptions") is not None:
         import capo_securityhub.types.aws_elb_load_balancer_backend_server_descriptions
 
         out["backend_server_descriptions"] = (
-            capo_securityhub.types.aws_elb_load_balancer_backend_server_descriptions.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_backend_server_descriptions._deserialize_json(
                 data["BackendServerDescriptions"]
             )
         )
@@ -195,7 +197,7 @@ def deserialize_json(data: dict) -> AwsElbLoadBalancerDetails:
         import capo_securityhub.types.aws_elb_load_balancer_health_check
 
         out["health_check"] = (
-            capo_securityhub.types.aws_elb_load_balancer_health_check.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_health_check._deserialize_json(
                 data["HealthCheck"]
             )
         )
@@ -203,7 +205,7 @@ def deserialize_json(data: dict) -> AwsElbLoadBalancerDetails:
         import capo_securityhub.types.aws_elb_load_balancer_instances
 
         out["instances"] = (
-            capo_securityhub.types.aws_elb_load_balancer_instances.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_instances._deserialize_json(
                 data["Instances"]
             )
         )
@@ -211,7 +213,7 @@ def deserialize_json(data: dict) -> AwsElbLoadBalancerDetails:
         import capo_securityhub.types.aws_elb_load_balancer_listener_descriptions
 
         out["listener_descriptions"] = (
-            capo_securityhub.types.aws_elb_load_balancer_listener_descriptions.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_listener_descriptions._deserialize_json(
                 data["ListenerDescriptions"]
             )
         )
@@ -219,7 +221,7 @@ def deserialize_json(data: dict) -> AwsElbLoadBalancerDetails:
         import capo_securityhub.types.aws_elb_load_balancer_attributes
 
         out["load_balancer_attributes"] = (
-            capo_securityhub.types.aws_elb_load_balancer_attributes.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_attributes._deserialize_json(
                 data["LoadBalancerAttributes"]
             )
         )
@@ -229,7 +231,7 @@ def deserialize_json(data: dict) -> AwsElbLoadBalancerDetails:
         import capo_securityhub.types.aws_elb_load_balancer_policies
 
         out["policies"] = (
-            capo_securityhub.types.aws_elb_load_balancer_policies.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_policies._deserialize_json(
                 data["Policies"]
             )
         )
@@ -238,21 +240,21 @@ def deserialize_json(data: dict) -> AwsElbLoadBalancerDetails:
     if data.get("SecurityGroups") is not None:
         import capo_securityhub.types.string_list
 
-        out["security_groups"] = capo_securityhub.types.string_list.deserialize_json(
+        out["security_groups"] = capo_securityhub.types.string_list._deserialize_json(
             data["SecurityGroups"]
         )
     if data.get("SourceSecurityGroup") is not None:
         import capo_securityhub.types.aws_elb_load_balancer_source_security_group
 
         out["source_security_group"] = (
-            capo_securityhub.types.aws_elb_load_balancer_source_security_group.deserialize_json(
+            capo_securityhub.types.aws_elb_load_balancer_source_security_group._deserialize_json(
                 data["SourceSecurityGroup"]
             )
         )
     if data.get("Subnets") is not None:
         import capo_securityhub.types.string_list
 
-        out["subnets"] = capo_securityhub.types.string_list.deserialize_json(
+        out["subnets"] = capo_securityhub.types.string_list._deserialize_json(
             data["Subnets"]
         )
     if data.get("VpcId") is not None:

@@ -19,7 +19,7 @@ class PutFirewallRuleGroupPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutFirewallRuleGroupPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutFirewallRuleGroupPolicyRequest) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     out["FirewallRuleGroupPolicy"] = value["firewall_rule_group_policy"]

@@ -25,7 +25,7 @@ class JsonClassifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JsonClassifier:
+def _deserialize_aws_json_1_1(data: dict) -> JsonClassifier:
     out: JsonClassifier = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> JsonClassifier:
     if data.get("CreationTime") is not None:
         import capo_glue.types.timestamp
 
-        out["creation_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastUpdated") is not None:
         import capo_glue.types.timestamp
 
-        out["last_updated"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_updated"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastUpdated"]
         )
     if data.get("Version") is not None:

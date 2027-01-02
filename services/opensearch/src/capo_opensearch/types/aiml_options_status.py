@@ -16,18 +16,18 @@ class AIMLOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AIMLOptionsStatus:
+def _deserialize_json(data: dict) -> AIMLOptionsStatus:
     out: AIMLOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.aiml_options_output
 
-        out["options"] = capo_opensearch.types.aiml_options_output.deserialize_json(
+        out["options"] = capo_opensearch.types.aiml_options_output._deserialize_json(
             data["Options"]
         )
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     return out

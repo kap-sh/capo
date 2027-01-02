@@ -13,19 +13,19 @@ ManagedPrefixListSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ManagedPrefixListSet:
+def _deserialize_ec2_query(el: Element) -> ManagedPrefixListSet:
     import capo_ec2.types.managed_prefix_list
 
     out: ManagedPrefixListSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.managed_prefix_list.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.managed_prefix_list._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ManagedPrefixListSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ManagedPrefixListSet:
     import capo_ec2.types.managed_prefix_list
 
     out: ManagedPrefixListSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.managed_prefix_list.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.managed_prefix_list._deserialize_ec2_query(child))
     return out

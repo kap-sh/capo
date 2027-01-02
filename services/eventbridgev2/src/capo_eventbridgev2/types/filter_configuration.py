@@ -17,46 +17,46 @@ class FilterConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FilterConfiguration) -> dict:
+def _serialize_cbor(value: FilterConfiguration) -> dict:
     out: dict = {}
     if "language" in value:
         import capo_eventbridgev2.types.filter_language
 
-        out["Language"] = capo_eventbridgev2.types.filter_language.serialize_cbor(
+        out["Language"] = capo_eventbridgev2.types.filter_language._serialize_cbor(
             value["language"]
         )
     if "filters" in value:
         import capo_eventbridgev2.types.filter_list
 
-        out["Filters"] = capo_eventbridgev2.types.filter_list.serialize_cbor(
+        out["Filters"] = capo_eventbridgev2.types.filter_list._serialize_cbor(
             value["filters"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> FilterConfiguration:
+def _deserialize_cbor(data: dict) -> FilterConfiguration:
     out: FilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Language") is not None:
         import capo_eventbridgev2.types.filter_language
 
-        out["language"] = capo_eventbridgev2.types.filter_language.deserialize_cbor(
+        out["language"] = capo_eventbridgev2.types.filter_language._deserialize_cbor(
             data["Language"]
         )
     if data.get("Filters") is not None:
         import capo_eventbridgev2.types.filter_list
 
-        out["filters"] = capo_eventbridgev2.types.filter_list.deserialize_cbor(
+        out["filters"] = capo_eventbridgev2.types.filter_list._deserialize_cbor(
             data["Filters"]
         )
     return out
 
 
-def redact_sensitive(value: FilterConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: FilterConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         import capo_eventbridgev2.types.filter_list
 
-        out["filters"] = capo_eventbridgev2.types.filter_list.redact_sensitive(
+        out["filters"] = capo_eventbridgev2.types.filter_list._redact_sensitive(
             value["filters"]
         )
     return out

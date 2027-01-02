@@ -9,5 +9,5 @@ ExportFilterOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportFilterOperator) -> str:
+def _serialize_json(value: ExportFilterOperator) -> str:
     return value

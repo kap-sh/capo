@@ -26,7 +26,7 @@ class DescribeEntityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEntityRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEntityRequest) -> dict:
     out: dict = {}
     out["ConnectionName"] = value["connection_name"]
     if "catalog_id" in value:

@@ -21,13 +21,13 @@ class GetResourceLFTagsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceLFTagsResponse:
+def _deserialize_json(data: dict) -> GetResourceLFTagsResponse:
     out: GetResourceLFTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LFTagOnDatabase") is not None:
         import capo_lakeformation.types.lf_tags_list
 
         out["lf_tag_on_database"] = (
-            capo_lakeformation.types.lf_tags_list.deserialize_json(
+            capo_lakeformation.types.lf_tags_list._deserialize_json(
                 data["LFTagOnDatabase"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GetResourceLFTagsResponse:
         import capo_lakeformation.types.lf_tags_list
 
         out["lf_tags_on_table"] = (
-            capo_lakeformation.types.lf_tags_list.deserialize_json(
+            capo_lakeformation.types.lf_tags_list._deserialize_json(
                 data["LFTagsOnTable"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetResourceLFTagsResponse:
         import capo_lakeformation.types.column_lf_tags_list
 
         out["lf_tags_on_columns"] = (
-            capo_lakeformation.types.column_lf_tags_list.deserialize_json(
+            capo_lakeformation.types.column_lf_tags_list._deserialize_json(
                 data["LFTagsOnColumns"]
             )
         )

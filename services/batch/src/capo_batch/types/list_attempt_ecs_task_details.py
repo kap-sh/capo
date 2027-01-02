@@ -11,12 +11,12 @@ ListAttemptEcsTaskDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListAttemptEcsTaskDetails:
+def _deserialize_json(data: list) -> ListAttemptEcsTaskDetails:
     import capo_batch.types.attempt_ecs_task_details
 
     out: ListAttemptEcsTaskDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.attempt_ecs_task_details.deserialize_json(item))
+        out.append(capo_batch.types.attempt_ecs_task_details._deserialize_json(item))
     return out

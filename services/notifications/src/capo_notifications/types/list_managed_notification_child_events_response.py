@@ -17,7 +17,7 @@ class ListManagedNotificationChildEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedNotificationChildEventsResponse:
+def _deserialize_json(data: dict) -> ListManagedNotificationChildEventsResponse:
     out: ListManagedNotificationChildEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListManagedNotificationChildEventsResponse:
         import capo_notifications.types.managed_notification_child_events
 
         out["managed_notification_child_events"] = (
-            capo_notifications.types.managed_notification_child_events.deserialize_json(
+            capo_notifications.types.managed_notification_child_events._deserialize_json(
                 data["managedNotificationChildEvents"]
             )
         )

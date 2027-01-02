@@ -49,28 +49,28 @@ class CreateAnalyticsWidgetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnalyticsWidgetRequest) -> dict:
+def _serialize_json(value: CreateAnalyticsWidgetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_connect.types.analytics_widget_status
 
-    out["Status"] = capo_connect.types.analytics_widget_status.serialize_json(
+    out["Status"] = capo_connect.types.analytics_widget_status._serialize_json(
         value["status"]
     )
     out["Presentation"] = value["presentation"]
     import capo_connect.types.analytics_widget_metric_configuration
 
     out["MetricConfiguration"] = (
-        capo_connect.types.analytics_widget_metric_configuration.serialize_json(
+        capo_connect.types.analytics_widget_metric_configuration._serialize_json(
             value["metric_configuration"]
         )
     )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     if "template_type" in value:
         out["TemplateType"] = value["template_type"]
     if "template_version" in value:

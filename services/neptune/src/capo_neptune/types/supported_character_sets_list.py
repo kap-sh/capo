@@ -13,19 +13,19 @@ SupportedCharacterSetsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SupportedCharacterSetsList:
+def _deserialize_query(el: Element) -> SupportedCharacterSetsList:
     import capo_neptune.types.character_set
 
     out: SupportedCharacterSetsList = []
     for child in el.findall("CharacterSet"):
-        out.append(capo_neptune.types.character_set.deserialize_query(child))
+        out.append(capo_neptune.types.character_set._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SupportedCharacterSetsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SupportedCharacterSetsList:
     import capo_neptune.types.character_set
 
     out: SupportedCharacterSetsList = []
     for child in parent.findall(tag):
-        out.append(capo_neptune.types.character_set.deserialize_query(child))
+        out.append(capo_neptune.types.character_set._deserialize_query(child))
     return out

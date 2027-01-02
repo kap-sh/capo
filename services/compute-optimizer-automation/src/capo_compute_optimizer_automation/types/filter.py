@@ -17,13 +17,13 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Filter) -> dict:
+def _serialize_aws_json_1_0(value: Filter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_compute_optimizer_automation.types.filter_values
 
     out["values"] = (
-        capo_compute_optimizer_automation.types.filter_values.serialize_aws_json_1_0(
+        capo_compute_optimizer_automation.types.filter_values._serialize_aws_json_1_0(
             value["values"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Filter) -> dict:
+def _serialize_cbor(value: Filter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_compute_optimizer_automation.types.filter_values
 
     out["values"] = (
-        capo_compute_optimizer_automation.types.filter_values.serialize_cbor(
+        capo_compute_optimizer_automation.types.filter_values._serialize_cbor(
             value["values"]
         )
     )

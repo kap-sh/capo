@@ -17,7 +17,7 @@ class AssetFormInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssetFormInput) -> dict:
+def _serialize_aws_json_1_1(value: AssetFormInput) -> dict:
     out: dict = {}
     if "form_type_identifier" in value:
         out["FormTypeIdentifier"] = value["form_type_identifier"]

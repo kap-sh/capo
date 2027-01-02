@@ -9,24 +9,24 @@ ActionStateList: TypeAlias = list["capo_codepipeline.types.action_state.ActionSt
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ActionStateList:
+def _deserialize_aws_json_1_1(data: list) -> ActionStateList:
     import capo_codepipeline.types.action_state
 
     out: ActionStateList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codepipeline.types.action_state.deserialize_aws_json_1_1(item))
+        out.append(capo_codepipeline.types.action_state._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ActionStateList:
+def _deserialize_cbor(data: list) -> ActionStateList:
     import capo_codepipeline.types.action_state
 
     out: ActionStateList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codepipeline.types.action_state.deserialize_cbor(item))
+        out.append(capo_codepipeline.types.action_state._deserialize_cbor(item))
     return out

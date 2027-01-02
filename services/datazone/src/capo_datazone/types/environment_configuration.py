@@ -49,7 +49,7 @@ class EnvironmentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentConfiguration) -> dict:
+def _serialize_json(value: EnvironmentConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "id" in value:
@@ -60,33 +60,33 @@ def serialize_json(value: EnvironmentConfiguration) -> dict:
     if "deployment_mode" in value:
         import capo_datazone.types.deployment_mode
 
-        out["deploymentMode"] = capo_datazone.types.deployment_mode.serialize_json(
+        out["deploymentMode"] = capo_datazone.types.deployment_mode._serialize_json(
             value["deployment_mode"]
         )
     if "configuration_parameters" in value:
         import capo_datazone.types.environment_configuration_parameters_details
 
         out["configurationParameters"] = (
-            capo_datazone.types.environment_configuration_parameters_details.serialize_json(
+            capo_datazone.types.environment_configuration_parameters_details._serialize_json(
                 value["configuration_parameters"]
             )
         )
     if "aws_account" in value:
         import capo_datazone.types.aws_account
 
-        out["awsAccount"] = capo_datazone.types.aws_account.serialize_json(
+        out["awsAccount"] = capo_datazone.types.aws_account._serialize_json(
             value["aws_account"]
         )
     if "account_pools" in value:
         import capo_datazone.types.account_pool_list
 
-        out["accountPools"] = capo_datazone.types.account_pool_list.serialize_json(
+        out["accountPools"] = capo_datazone.types.account_pool_list._serialize_json(
             value["account_pools"]
         )
     if "aws_region" in value:
         import capo_datazone.types.region
 
-        out["awsRegion"] = capo_datazone.types.region.serialize_json(
+        out["awsRegion"] = capo_datazone.types.region._serialize_json(
             value["aws_region"]
         )
     if "deployment_order" in value:
@@ -94,7 +94,7 @@ def serialize_json(value: EnvironmentConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentConfiguration:
+def _deserialize_json(data: dict) -> EnvironmentConfiguration:
     out: EnvironmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -111,33 +111,33 @@ def deserialize_json(data: dict) -> EnvironmentConfiguration:
     if data.get("deploymentMode") is not None:
         import capo_datazone.types.deployment_mode
 
-        out["deployment_mode"] = capo_datazone.types.deployment_mode.deserialize_json(
+        out["deployment_mode"] = capo_datazone.types.deployment_mode._deserialize_json(
             data["deploymentMode"]
         )
     if data.get("configurationParameters") is not None:
         import capo_datazone.types.environment_configuration_parameters_details
 
         out["configuration_parameters"] = (
-            capo_datazone.types.environment_configuration_parameters_details.deserialize_json(
+            capo_datazone.types.environment_configuration_parameters_details._deserialize_json(
                 data["configurationParameters"]
             )
         )
     if data.get("awsAccount") is not None:
         import capo_datazone.types.aws_account
 
-        out["aws_account"] = capo_datazone.types.aws_account.deserialize_json(
+        out["aws_account"] = capo_datazone.types.aws_account._deserialize_json(
             data["awsAccount"]
         )
     if data.get("accountPools") is not None:
         import capo_datazone.types.account_pool_list
 
-        out["account_pools"] = capo_datazone.types.account_pool_list.deserialize_json(
+        out["account_pools"] = capo_datazone.types.account_pool_list._deserialize_json(
             data["accountPools"]
         )
     if data.get("awsRegion") is not None:
         import capo_datazone.types.region
 
-        out["aws_region"] = capo_datazone.types.region.deserialize_json(
+        out["aws_region"] = capo_datazone.types.region._deserialize_json(
             data["awsRegion"]
         )
     if data.get("deploymentOrder") is not None:
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> EnvironmentConfiguration:
     return out
 
 
-def redact_sensitive(value: EnvironmentConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

@@ -36,7 +36,7 @@ class CisScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CisScanConfiguration:
+def _deserialize_json(data: dict) -> CisScanConfiguration:
     out: CisScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scanConfigurationArn") is not None:
         out["scan_configuration_arn"] = data["scanConfigurationArn"]
@@ -50,24 +50,24 @@ def deserialize_json(data: dict) -> CisScanConfiguration:
         import capo_inspector2.types.cis_security_level
 
         out["security_level"] = (
-            capo_inspector2.types.cis_security_level.deserialize_json(
+            capo_inspector2.types.cis_security_level._deserialize_json(
                 data["securityLevel"]
             )
         )
     if data.get("schedule") is not None:
         import capo_inspector2.types.schedule
 
-        out["schedule"] = capo_inspector2.types.schedule.deserialize_json(
+        out["schedule"] = capo_inspector2.types.schedule._deserialize_json(
             data["schedule"]
         )
     if data.get("targets") is not None:
         import capo_inspector2.types.cis_targets
 
-        out["targets"] = capo_inspector2.types.cis_targets.deserialize_json(
+        out["targets"] = capo_inspector2.types.cis_targets._deserialize_json(
             data["targets"]
         )
     if data.get("tags") is not None:
         import capo_inspector2.types.cis_tag_map
 
-        out["tags"] = capo_inspector2.types.cis_tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_inspector2.types.cis_tag_map._deserialize_json(data["tags"])
     return out

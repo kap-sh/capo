@@ -25,6 +25,6 @@ class DescribeDashboardDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDashboardDefinitionRequest) -> dict:
+def _serialize_json(value: DescribeDashboardDefinitionRequest) -> dict:
     out: dict = {}
     return out

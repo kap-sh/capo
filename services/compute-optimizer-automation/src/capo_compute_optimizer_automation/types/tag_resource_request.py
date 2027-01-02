@@ -24,14 +24,14 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
+def _serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["ruleRevision"] = value["rule_revision"]
     import capo_compute_optimizer_automation.types.tag_list
 
     out["tags"] = (
-        capo_compute_optimizer_automation.types.tag_list.serialize_aws_json_1_0(
+        capo_compute_optimizer_automation.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     )
@@ -41,13 +41,13 @@ def serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagResourceRequest) -> dict:
+def _serialize_cbor(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["ruleRevision"] = value["rule_revision"]
     import capo_compute_optimizer_automation.types.tag_list
 
-    out["tags"] = capo_compute_optimizer_automation.types.tag_list.serialize_cbor(
+    out["tags"] = capo_compute_optimizer_automation.types.tag_list._serialize_cbor(
         value["tags"]
     )
     if "client_token" in value:

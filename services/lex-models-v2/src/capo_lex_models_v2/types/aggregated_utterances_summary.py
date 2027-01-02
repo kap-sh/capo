@@ -34,7 +34,7 @@ class AggregatedUtterancesSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AggregatedUtterancesSummary:
+def _deserialize_json(data: dict) -> AggregatedUtterancesSummary:
     out: AggregatedUtterancesSummary = {}  # type: ignore[typeddict-item]
     if data.get("utterance") is not None:
         out["utterance"] = data["utterance"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AggregatedUtterancesSummary:
         import capo_lex_models_v2.types.timestamp
 
         out["utterance_first_recorded_in_aggregation_duration"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["utteranceFirstRecordedInAggregationDuration"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AggregatedUtterancesSummary:
         import capo_lex_models_v2.types.timestamp
 
         out["utterance_last_recorded_in_aggregation_duration"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["utteranceLastRecordedInAggregationDuration"]
             )
         )

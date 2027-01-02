@@ -9,5 +9,5 @@ RecommendationSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RecommendationSeverity:
+def _deserialize_json(data: str) -> RecommendationSeverity:
     return cast(RecommendationSeverity, data)

@@ -29,7 +29,7 @@ class PutAssetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutAssetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutAssetResponse:
     out: PutAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -48,13 +48,13 @@ def deserialize_aws_json_1_1(data: dict) -> PutAssetResponse:
     if data.get("CreatedAt") is not None:
         import capo_glue.types.created_at
 
-        out["created_at"] = capo_glue.types.created_at.deserialize_aws_json_1_1(
+        out["created_at"] = capo_glue.types.created_at._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("Forms") is not None:
         import capo_glue.types.asset_form_map
 
-        out["forms"] = capo_glue.types.asset_form_map.deserialize_aws_json_1_1(
+        out["forms"] = capo_glue.types.asset_form_map._deserialize_aws_json_1_1(
             data["Forms"]
         )
     return out

@@ -10,9 +10,9 @@ CodeRemediationStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeRemediationStrategy) -> str:
+def _serialize_json(value: CodeRemediationStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CodeRemediationStrategy:
+def _deserialize_json(data: str) -> CodeRemediationStrategy:
     return cast(CodeRemediationStrategy, data)

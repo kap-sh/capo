@@ -36,14 +36,14 @@ class S3DataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3DataSourceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: S3DataSourceConfiguration) -> dict:
     out: dict = {}
     out["BucketName"] = value["bucket_name"]
     if "inclusion_prefixes" in value:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["InclusionPrefixes"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["inclusion_prefixes"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: S3DataSourceConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["InclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["inclusion_patterns"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: S3DataSourceConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclusion_patterns"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: S3DataSourceConfiguration) -> dict:
         import capo_kendra.types.documents_metadata_configuration
 
         out["DocumentsMetadataConfiguration"] = (
-            capo_kendra.types.documents_metadata_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.documents_metadata_configuration._serialize_aws_json_1_1(
                 value["documents_metadata_configuration"]
             )
         )
@@ -75,14 +75,14 @@ def serialize_aws_json_1_1(value: S3DataSourceConfiguration) -> dict:
         import capo_kendra.types.access_control_list_configuration
 
         out["AccessControlListConfiguration"] = (
-            capo_kendra.types.access_control_list_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.access_control_list_configuration._serialize_aws_json_1_1(
                 value["access_control_list_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3DataSourceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> S3DataSourceConfiguration:
     out: S3DataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DataSourceConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["inclusion_prefixes"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["InclusionPrefixes"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DataSourceConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["inclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["InclusionPatterns"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DataSourceConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExclusionPatterns"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DataSourceConfiguration:
         import capo_kendra.types.documents_metadata_configuration
 
         out["documents_metadata_configuration"] = (
-            capo_kendra.types.documents_metadata_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.documents_metadata_configuration._deserialize_aws_json_1_1(
                 data["DocumentsMetadataConfiguration"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DataSourceConfiguration:
         import capo_kendra.types.access_control_list_configuration
 
         out["access_control_list_configuration"] = (
-            capo_kendra.types.access_control_list_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.access_control_list_configuration._deserialize_aws_json_1_1(
                 data["AccessControlListConfiguration"]
             )
         )

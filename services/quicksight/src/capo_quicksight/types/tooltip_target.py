@@ -10,9 +10,9 @@ TooltipTarget: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TooltipTarget) -> str:
+def _serialize_json(value: TooltipTarget) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TooltipTarget:
+def _deserialize_json(data: str) -> TooltipTarget:
     return cast(TooltipTarget, data)

@@ -17,16 +17,16 @@ class DetectTextRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectTextRequest) -> dict:
+def _serialize_aws_json_1_1(value: DetectTextRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.image
 
-    out["Image"] = capo_rekognition.types.image.serialize_aws_json_1_1(value["image"])
+    out["Image"] = capo_rekognition.types.image._serialize_aws_json_1_1(value["image"])
     if "filters" in value:
         import capo_rekognition.types.detect_text_filters
 
         out["Filters"] = (
-            capo_rekognition.types.detect_text_filters.serialize_aws_json_1_1(
+            capo_rekognition.types.detect_text_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

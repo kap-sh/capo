@@ -19,38 +19,38 @@ class HealthMonitoring(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: HealthMonitoring) -> dict:
+def _serialize_aws_json_1_0(value: HealthMonitoring) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_pcs.types.health_monitoring_mode
 
-        out["mode"] = capo_pcs.types.health_monitoring_mode.serialize_aws_json_1_0(
+        out["mode"] = capo_pcs.types.health_monitoring_mode._serialize_aws_json_1_0(
             value["mode"]
         )
     if "repair_action" in value:
         import capo_pcs.types.health_monitoring_repair_action
 
         out["repairAction"] = (
-            capo_pcs.types.health_monitoring_repair_action.serialize_aws_json_1_0(
+            capo_pcs.types.health_monitoring_repair_action._serialize_aws_json_1_0(
                 value["repair_action"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> HealthMonitoring:
+def _deserialize_aws_json_1_0(data: dict) -> HealthMonitoring:
     out: HealthMonitoring = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         import capo_pcs.types.health_monitoring_mode
 
-        out["mode"] = capo_pcs.types.health_monitoring_mode.deserialize_aws_json_1_0(
+        out["mode"] = capo_pcs.types.health_monitoring_mode._deserialize_aws_json_1_0(
             data["mode"]
         )
     if data.get("repairAction") is not None:
         import capo_pcs.types.health_monitoring_repair_action
 
         out["repair_action"] = (
-            capo_pcs.types.health_monitoring_repair_action.deserialize_aws_json_1_0(
+            capo_pcs.types.health_monitoring_repair_action._deserialize_aws_json_1_0(
                 data["repairAction"]
             )
         )

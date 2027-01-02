@@ -9,9 +9,9 @@ QuotaShareInSharePreemptionState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuotaShareInSharePreemptionState) -> str:
+def _serialize_json(value: QuotaShareInSharePreemptionState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QuotaShareInSharePreemptionState:
+def _deserialize_json(data: str) -> QuotaShareInSharePreemptionState:
     return cast(QuotaShareInSharePreemptionState, data)

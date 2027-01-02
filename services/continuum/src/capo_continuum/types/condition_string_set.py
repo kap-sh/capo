@@ -11,9 +11,9 @@ ConditionStringSet: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionStringSet) -> list:
+def _serialize_json(value: ConditionStringSet) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ConditionStringSet:
+def _deserialize_json(data: list) -> ConditionStringSet:
     return [item for item in data if item is not None]

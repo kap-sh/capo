@@ -17,13 +17,13 @@ class ListObservabilityConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListObservabilityConfigurationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListObservabilityConfigurationsResponse:
     out: ListObservabilityConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ObservabilityConfigurationSummaryList") is not None:
         import capo_apprunner.types.observability_configuration_summary_list
 
         out["observability_configuration_summary_list"] = (
-            capo_apprunner.types.observability_configuration_summary_list.deserialize_aws_json_1_0(
+            capo_apprunner.types.observability_configuration_summary_list._deserialize_aws_json_1_0(
                 data["ObservabilityConfigurationSummaryList"]
             )
         )

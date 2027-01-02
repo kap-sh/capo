@@ -52,7 +52,7 @@ class LaunchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LaunchConfiguration:
+def _deserialize_json(data: dict) -> LaunchConfiguration:
     out: LaunchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:
         out["source_server_id"] = data["sourceServerID"]
@@ -73,14 +73,14 @@ def deserialize_json(data: dict) -> LaunchConfiguration:
     if data.get("licensing") is not None:
         import capo_mgn.types.licensing
 
-        out["licensing"] = capo_mgn.types.licensing.deserialize_json(data["licensing"])
+        out["licensing"] = capo_mgn.types.licensing._deserialize_json(data["licensing"])
     if data.get("bootMode") is not None:
         out["boot_mode"] = data["bootMode"]
     if data.get("postLaunchActions") is not None:
         import capo_mgn.types.post_launch_actions
 
         out["post_launch_actions"] = (
-            capo_mgn.types.post_launch_actions.deserialize_json(
+            capo_mgn.types.post_launch_actions._deserialize_json(
                 data["postLaunchActions"]
             )
         )

@@ -19,12 +19,12 @@ class ClusterTieredStorageConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterTieredStorageConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClusterTieredStorageConfig) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_sagemaker.types.cluster_config_mode
 
-        out["Mode"] = capo_sagemaker.types.cluster_config_mode.serialize_aws_json_1_1(
+        out["Mode"] = capo_sagemaker.types.cluster_config_mode._serialize_aws_json_1_1(
             value["mode"]
         )
     if "instance_memory_allocation_percentage" in value:
@@ -34,13 +34,15 @@ def serialize_aws_json_1_1(value: ClusterTieredStorageConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterTieredStorageConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterTieredStorageConfig:
     out: ClusterTieredStorageConfig = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_sagemaker.types.cluster_config_mode
 
-        out["mode"] = capo_sagemaker.types.cluster_config_mode.deserialize_aws_json_1_1(
-            data["Mode"]
+        out["mode"] = (
+            capo_sagemaker.types.cluster_config_mode._deserialize_aws_json_1_1(
+                data["Mode"]
+            )
         )
     if data.get("InstanceMemoryAllocationPercentage") is not None:
         out["instance_memory_allocation_percentage"] = data[

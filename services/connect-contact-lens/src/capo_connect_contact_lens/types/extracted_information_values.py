@@ -11,7 +11,7 @@ ExtractedInformationValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExtractedInformationValues:
+def _deserialize_json(data: list) -> ExtractedInformationValues:
     import capo_connect_contact_lens.types.extracted_information_value
 
     out: ExtractedInformationValues = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ExtractedInformationValues:
         if item is None:
             continue
         out.append(
-            capo_connect_contact_lens.types.extracted_information_value.deserialize_json(
+            capo_connect_contact_lens.types.extracted_information_value._deserialize_json(
                 item
             )
         )

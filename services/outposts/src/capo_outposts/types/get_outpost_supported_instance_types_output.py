@@ -17,13 +17,13 @@ class GetOutpostSupportedInstanceTypesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOutpostSupportedInstanceTypesOutput:
+def _deserialize_json(data: dict) -> GetOutpostSupportedInstanceTypesOutput:
     out: GetOutpostSupportedInstanceTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceTypes") is not None:
         import capo_outposts.types.instance_type_list_definition
 
         out["instance_types"] = (
-            capo_outposts.types.instance_type_list_definition.deserialize_json(
+            capo_outposts.types.instance_type_list_definition._deserialize_json(
                 data["InstanceTypes"]
             )
         )

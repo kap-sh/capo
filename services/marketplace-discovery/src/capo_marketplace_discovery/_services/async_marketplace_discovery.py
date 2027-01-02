@@ -165,7 +165,7 @@ class AsyncMarketplaceDiscoveryClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMarketplaceDiscoveryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -238,7 +238,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetOffer")
         )
         input_: capo_marketplace_discovery.types.batch_get_offer_input.BatchGetOfferInput = {
@@ -292,7 +292,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetProduct")
         )
         input_: capo_marketplace_discovery.types.batch_get_product_input.BatchGetProductInput = {
@@ -361,7 +361,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetListing")
         )
         input_: capo_marketplace_discovery.types.get_listing_input.GetListingInput = {
@@ -432,7 +432,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOffer")
         )
         input_: capo_marketplace_discovery.types.get_offer_input.GetOfferInput = {
@@ -497,7 +497,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOfferSet")
         )
         input_: capo_marketplace_discovery.types.get_offer_set_input.GetOfferSetInput = {
@@ -604,7 +604,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOfferTerms")
         )
         input_: capo_marketplace_discovery.types.get_offer_terms_input.GetOfferTermsInput = {
@@ -694,7 +694,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPrincipalOffer")
         )
         input_: capo_marketplace_discovery.types.get_principal_offer_input.GetPrincipalOfferInput = {
@@ -758,7 +758,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPrincipalOfferTerms")
         )
         input_: capo_marketplace_discovery.types.get_principal_offer_terms_input.GetPrincipalOfferTermsInput = {
@@ -861,7 +861,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProduct")
         )
         input_: capo_marketplace_discovery.types.get_product_input.GetProductInput = {
@@ -968,7 +968,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFulfillmentOptions")
         )
         input_: capo_marketplace_discovery.types.list_fulfillment_options_input.ListFulfillmentOptionsInput = {
@@ -1102,7 +1102,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListListingAttributes")
         )
         input_: capo_marketplace_discovery.types.list_listing_attributes_input.ListListingAttributesInput = {
@@ -1213,7 +1213,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPurchaseOptions")
         )
         input_: capo_marketplace_discovery.types.list_purchase_options_input.ListPurchaseOptionsInput = {}
@@ -1338,7 +1338,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchFacets")
         )
         input_: capo_marketplace_discovery.types.search_facets_input.SearchFacetsInput = {}
@@ -1465,7 +1465,7 @@ class AsyncMarketplaceDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchListings")
         )
         input_: capo_marketplace_discovery.types.search_listings_input.SearchListingsInput = {}

@@ -14,7 +14,7 @@ class MedicalCodingOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalCodingOutput:
+def _deserialize_json(data: dict) -> MedicalCodingOutput:
     out: MedicalCodingOutput = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:
         out["uri"] = data["uri"]

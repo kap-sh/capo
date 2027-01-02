@@ -16,7 +16,7 @@ class ItemPath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ItemPath:
+def _deserialize_json(data: dict) -> ItemPath:
     out: ItemPath = {}  # type: ignore[typeddict-item]
     if data.get("nestedItemPath") is not None:
         out["nested_item_path"] = data["nestedItemPath"]

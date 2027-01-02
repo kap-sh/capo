@@ -20,7 +20,7 @@ class VpcEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VpcEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> VpcEndpoint:
     out: VpcEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("vpcEndpointId") is not None:
         out["vpc_endpoint_id"] = data["vpcEndpointId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> VpcEndpoint:
         import capo_redshift_serverless.types.network_interface_list
 
         out["network_interfaces"] = (
-            capo_redshift_serverless.types.network_interface_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.network_interface_list._deserialize_aws_json_1_1(
                 data["networkInterfaces"]
             )
         )

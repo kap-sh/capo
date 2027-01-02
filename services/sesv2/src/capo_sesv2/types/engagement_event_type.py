@@ -10,9 +10,9 @@ EngagementEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EngagementEventType) -> str:
+def _serialize_json(value: EngagementEventType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EngagementEventType:
+def _deserialize_json(data: str) -> EngagementEventType:
     return cast(EngagementEventType, data)

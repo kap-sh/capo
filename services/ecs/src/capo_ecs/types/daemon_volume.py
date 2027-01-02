@@ -22,42 +22,42 @@ class DaemonVolume(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonVolume) -> dict:
+def _serialize_aws_json_1_1(value: DaemonVolume) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "host" in value:
         import capo_ecs.types.host_volume_properties
 
-        out["host"] = capo_ecs.types.host_volume_properties.serialize_aws_json_1_1(
+        out["host"] = capo_ecs.types.host_volume_properties._serialize_aws_json_1_1(
             value["host"]
         )
     if "log_driver_volume_configuration" in value:
         import capo_ecs.types.log_driver_volume_configuration
 
         out["logDriverVolumeConfiguration"] = (
-            capo_ecs.types.log_driver_volume_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.log_driver_volume_configuration._serialize_aws_json_1_1(
                 value["log_driver_volume_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DaemonVolume:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonVolume:
     out: DaemonVolume = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("host") is not None:
         import capo_ecs.types.host_volume_properties
 
-        out["host"] = capo_ecs.types.host_volume_properties.deserialize_aws_json_1_1(
+        out["host"] = capo_ecs.types.host_volume_properties._deserialize_aws_json_1_1(
             data["host"]
         )
     if data.get("logDriverVolumeConfiguration") is not None:
         import capo_ecs.types.log_driver_volume_configuration
 
         out["log_driver_volume_configuration"] = (
-            capo_ecs.types.log_driver_volume_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.log_driver_volume_configuration._deserialize_aws_json_1_1(
                 data["logDriverVolumeConfiguration"]
             )
         )

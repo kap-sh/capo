@@ -28,18 +28,18 @@ class CreateCustomMetricRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomMetricRequest) -> dict:
+def _serialize_json(value: CreateCustomMetricRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
     import capo_iot.types.custom_metric_type
 
-    out["metricType"] = capo_iot.types.custom_metric_type.serialize_json(
+    out["metricType"] = capo_iot.types.custom_metric_type._serialize_json(
         value["metric_type"]
     )
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     out["clientRequestToken"] = value["client_request_token"]
     return out

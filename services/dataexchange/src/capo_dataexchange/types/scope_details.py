@@ -26,13 +26,13 @@ class ScopeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeDetails) -> dict:
+def _serialize_json(value: ScopeDetails) -> dict:
     out: dict = {}
     if "lake_formation_tag_policies" in value:
         import capo_dataexchange.types.list_of_lake_formation_tag_policies
 
         out["LakeFormationTagPolicies"] = (
-            capo_dataexchange.types.list_of_lake_formation_tag_policies.serialize_json(
+            capo_dataexchange.types.list_of_lake_formation_tag_policies._serialize_json(
                 value["lake_formation_tag_policies"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: ScopeDetails) -> dict:
         import capo_dataexchange.types.list_of_redshift_data_shares
 
         out["RedshiftDataShares"] = (
-            capo_dataexchange.types.list_of_redshift_data_shares.serialize_json(
+            capo_dataexchange.types.list_of_redshift_data_shares._serialize_json(
                 value["redshift_data_shares"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: ScopeDetails) -> dict:
         import capo_dataexchange.types.list_of_s3_data_accesses
 
         out["S3DataAccesses"] = (
-            capo_dataexchange.types.list_of_s3_data_accesses.serialize_json(
+            capo_dataexchange.types.list_of_s3_data_accesses._serialize_json(
                 value["s3_data_accesses"]
             )
         )

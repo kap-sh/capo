@@ -10,5 +10,5 @@ RebootInputDeviceForce: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RebootInputDeviceForce) -> str:
+def _serialize_json(value: RebootInputDeviceForce) -> str:
     return value

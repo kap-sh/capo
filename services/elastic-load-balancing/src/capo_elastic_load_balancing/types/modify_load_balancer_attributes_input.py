@@ -19,13 +19,13 @@ class ModifyLoadBalancerAttributesInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyLoadBalancerAttributesInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}LoadBalancerName", str(value["load_balancer_name"])))
     import capo_elastic_load_balancing.types.load_balancer_attributes
 
-    capo_elastic_load_balancing.types.load_balancer_attributes.serialize_query(
+    capo_elastic_load_balancing.types.load_balancer_attributes._serialize_query(
         value["load_balancer_attributes"], pairs, f"{key_prefix}LoadBalancerAttributes"
     )

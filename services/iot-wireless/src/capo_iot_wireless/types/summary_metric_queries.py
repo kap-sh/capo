@@ -11,10 +11,10 @@ SummaryMetricQueries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SummaryMetricQueries) -> list:
+def _serialize_json(value: SummaryMetricQueries) -> list:
     import capo_iot_wireless.types.summary_metric_query
 
     out: list = []
     for item in value:
-        out.append(capo_iot_wireless.types.summary_metric_query.serialize_json(item))
+        out.append(capo_iot_wireless.types.summary_metric_query._serialize_json(item))
     return out

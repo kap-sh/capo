@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_lex_model_building_service.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_lex_model_building_service.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_lex_model_building_service.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_lex_model_building_service.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_lex_model_building_service.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_lex_model_building_service.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
 ) -> (
     capo_lex_model_building_service.types.get_migrations_response.GetMigrationsResponse
 ):
-    out: capo_lex_model_building_service.types.get_migrations_response.GetMigrationsResponse = capo_lex_model_building_service.types.get_migrations_response.deserialize_json(
+    out: capo_lex_model_building_service.types.get_migrations_response.GetMigrationsResponse = capo_lex_model_building_service.types.get_migrations_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> (
     capo_lex_model_building_service.types.get_migrations_response.GetMigrationsResponse
 ):
-    out: capo_lex_model_building_service.types.get_migrations_response.GetMigrationsResponse = capo_lex_model_building_service.types.get_migrations_response.deserialize_json(
+    out: capo_lex_model_building_service.types.get_migrations_response.GetMigrationsResponse = capo_lex_model_building_service.types.get_migrations_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -127,7 +127,7 @@ def build_request(
         params.append(
             (
                 "sortByAttribute",
-                capo_lex_model_building_service.types.migration_sort_attribute.serialize_json(
+                capo_lex_model_building_service.types.migration_sort_attribute._serialize_json(
                     input_["sort_by_attribute"]
                 ),
             )
@@ -136,7 +136,7 @@ def build_request(
         params.append(
             (
                 "sortByOrder",
-                capo_lex_model_building_service.types.sort_order.serialize_json(
+                capo_lex_model_building_service.types.sort_order._serialize_json(
                     input_["sort_by_order"]
                 ),
             )
@@ -147,7 +147,7 @@ def build_request(
         params.append(
             (
                 "migrationStatusEquals",
-                capo_lex_model_building_service.types.migration_status.serialize_json(
+                capo_lex_model_building_service.types.migration_status._serialize_json(
                     input_["migration_status_equals"]
                 ),
             )

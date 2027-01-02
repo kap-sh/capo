@@ -16,13 +16,13 @@ class InferenceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceConfig) -> dict:
+def _serialize_json(value: InferenceConfig) -> dict:
     out: dict = {}
     if "text_inference_config" in value:
         import capo_bedrock_agent_runtime.types.text_inference_config
 
         out["textInferenceConfig"] = (
-            capo_bedrock_agent_runtime.types.text_inference_config.serialize_json(
+            capo_bedrock_agent_runtime.types.text_inference_config._serialize_json(
                 value["text_inference_config"]
             )
         )

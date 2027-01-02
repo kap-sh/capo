@@ -54,7 +54,7 @@ class ToolConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolConfiguration) -> dict:
+def _serialize_json(value: ToolConfiguration) -> dict:
     out: dict = {}
     out["toolName"] = value["tool_name"]
     out["toolType"] = value["tool_type"]
@@ -67,14 +67,14 @@ def serialize_json(value: ToolConfiguration) -> dict:
     if "instruction" in value:
         import capo_qconnect.types.tool_instruction
 
-        out["instruction"] = capo_qconnect.types.tool_instruction.serialize_json(
+        out["instruction"] = capo_qconnect.types.tool_instruction._serialize_json(
             value["instruction"]
         )
     if "override_input_values" in value:
         import capo_qconnect.types.tool_override_input_value_list
 
         out["overrideInputValues"] = (
-            capo_qconnect.types.tool_override_input_value_list.serialize_json(
+            capo_qconnect.types.tool_override_input_value_list._serialize_json(
                 value["override_input_values"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: ToolConfiguration) -> dict:
         import capo_qconnect.types.tool_output_filter_list
 
         out["outputFilters"] = (
-            capo_qconnect.types.tool_output_filter_list.serialize_json(
+            capo_qconnect.types.tool_output_filter_list._serialize_json(
                 value["output_filters"]
             )
         )
@@ -93,21 +93,21 @@ def serialize_json(value: ToolConfiguration) -> dict:
     if "annotations" in value:
         import capo_qconnect.types.annotation
 
-        out["annotations"] = capo_qconnect.types.annotation.serialize_json(
+        out["annotations"] = capo_qconnect.types.annotation._serialize_json(
             value["annotations"]
         )
     if "user_interaction_configuration" in value:
         import capo_qconnect.types.user_interaction_configuration
 
         out["userInteractionConfiguration"] = (
-            capo_qconnect.types.user_interaction_configuration.serialize_json(
+            capo_qconnect.types.user_interaction_configuration._serialize_json(
                 value["user_interaction_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ToolConfiguration:
+def _deserialize_json(data: dict) -> ToolConfiguration:
     out: ToolConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("toolName") is not None:
         out["tool_name"] = data["toolName"]
@@ -126,14 +126,14 @@ def deserialize_json(data: dict) -> ToolConfiguration:
     if data.get("instruction") is not None:
         import capo_qconnect.types.tool_instruction
 
-        out["instruction"] = capo_qconnect.types.tool_instruction.deserialize_json(
+        out["instruction"] = capo_qconnect.types.tool_instruction._deserialize_json(
             data["instruction"]
         )
     if data.get("overrideInputValues") is not None:
         import capo_qconnect.types.tool_override_input_value_list
 
         out["override_input_values"] = (
-            capo_qconnect.types.tool_override_input_value_list.deserialize_json(
+            capo_qconnect.types.tool_override_input_value_list._deserialize_json(
                 data["overrideInputValues"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> ToolConfiguration:
         import capo_qconnect.types.tool_output_filter_list
 
         out["output_filters"] = (
-            capo_qconnect.types.tool_output_filter_list.deserialize_json(
+            capo_qconnect.types.tool_output_filter_list._deserialize_json(
                 data["outputFilters"]
             )
         )
@@ -152,21 +152,21 @@ def deserialize_json(data: dict) -> ToolConfiguration:
     if data.get("annotations") is not None:
         import capo_qconnect.types.annotation
 
-        out["annotations"] = capo_qconnect.types.annotation.deserialize_json(
+        out["annotations"] = capo_qconnect.types.annotation._deserialize_json(
             data["annotations"]
         )
     if data.get("userInteractionConfiguration") is not None:
         import capo_qconnect.types.user_interaction_configuration
 
         out["user_interaction_configuration"] = (
-            capo_qconnect.types.user_interaction_configuration.deserialize_json(
+            capo_qconnect.types.user_interaction_configuration._deserialize_json(
                 data["userInteractionConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ToolConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ToolConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

@@ -19,7 +19,9 @@ class DisassociateManagedNotificationAccountContactRequest(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateManagedNotificationAccountContactRequest) -> dict:
+def _serialize_json(
+    value: DisassociateManagedNotificationAccountContactRequest,
+) -> dict:
     out: dict = {}
     out["managedNotificationConfigurationArn"] = value[
         "managed_notification_configuration_arn"

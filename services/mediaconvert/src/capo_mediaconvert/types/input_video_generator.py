@@ -50,7 +50,7 @@ class InputVideoGenerator(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputVideoGenerator) -> dict:
+def _serialize_json(value: InputVideoGenerator) -> dict:
     out: dict = {}
     if "channels" in value:
         out["channels"] = value["channels"]
@@ -71,7 +71,7 @@ def serialize_json(value: InputVideoGenerator) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputVideoGenerator:
+def _deserialize_json(data: dict) -> InputVideoGenerator:
     out: InputVideoGenerator = {}  # type: ignore[typeddict-item]
     if data.get("channels") is not None:
         out["channels"] = data["channels"]

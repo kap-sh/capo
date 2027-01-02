@@ -16,7 +16,7 @@ class SimpleEmailPart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimpleEmailPart) -> dict:
+def _serialize_json(value: SimpleEmailPart) -> dict:
     out: dict = {}
     if "charset" in value:
         out["Charset"] = value["charset"]

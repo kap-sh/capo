@@ -23,16 +23,16 @@ class Step(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Step:
+def _deserialize_json(data: dict) -> Step:
     out: Step = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_securityagent.types.step_name
 
-        out["name"] = capo_securityagent.types.step_name.deserialize_json(data["name"])
+        out["name"] = capo_securityagent.types.step_name._deserialize_json(data["name"])
     if data.get("status") is not None:
         import capo_securityagent.types.step_status
 
-        out["status"] = capo_securityagent.types.step_status.deserialize_json(
+        out["status"] = capo_securityagent.types.step_status._deserialize_json(
             data["status"]
         )
     if data.get("createdAt") is not None:

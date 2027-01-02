@@ -35,7 +35,7 @@ class GetReferenceImportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetReferenceImportJobResponse:
+def _deserialize_json(data: dict) -> GetReferenceImportJobResponse:
     out: GetReferenceImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -76,8 +76,10 @@ def deserialize_json(data: dict) -> GetReferenceImportJobResponse:
     if data.get("sources") is not None:
         import capo_omics.types.import_reference_source_list
 
-        out["sources"] = capo_omics.types.import_reference_source_list.deserialize_json(
-            data["sources"]
+        out["sources"] = (
+            capo_omics.types.import_reference_source_list._deserialize_json(
+                data["sources"]
+            )
         )
     else:
         out["sources"] = []

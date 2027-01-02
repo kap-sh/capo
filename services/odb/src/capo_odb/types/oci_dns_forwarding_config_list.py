@@ -11,7 +11,7 @@ OciDnsForwardingConfigList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> OciDnsForwardingConfigList:
+def _deserialize_aws_json_1_0(data: list) -> OciDnsForwardingConfigList:
     import capo_odb.types.oci_dns_forwarding_config
 
     out: OciDnsForwardingConfigList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> OciDnsForwardingConfigList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.oci_dns_forwarding_config.deserialize_aws_json_1_0(item)
+            capo_odb.types.oci_dns_forwarding_config._deserialize_aws_json_1_0(item)
         )
     return out

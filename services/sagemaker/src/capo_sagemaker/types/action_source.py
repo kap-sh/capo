@@ -19,7 +19,7 @@ class ActionSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionSource) -> dict:
+def _serialize_aws_json_1_1(value: ActionSource) -> dict:
     out: dict = {}
     if "source_uri" in value:
         out["SourceUri"] = value["source_uri"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ActionSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionSource:
+def _deserialize_aws_json_1_1(data: dict) -> ActionSource:
     out: ActionSource = {}  # type: ignore[typeddict-item]
     if data.get("SourceUri") is not None:
         out["source_uri"] = data["SourceUri"]

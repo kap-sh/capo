@@ -30,7 +30,7 @@ class LaunchedInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LaunchedInstance:
+def _deserialize_json(data: dict) -> LaunchedInstance:
     out: LaunchedInstance = {}  # type: ignore[typeddict-item]
     if data.get("ec2InstanceID") is not None:
         out["ec2_instance_id"] = data["ec2InstanceID"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> LaunchedInstance:
         import capo_mgn.types.last_known_checks_list
 
         out["last_known_checks"] = (
-            capo_mgn.types.last_known_checks_list.deserialize_json(
+            capo_mgn.types.last_known_checks_list._deserialize_json(
                 data["lastKnownChecks"]
             )
         )

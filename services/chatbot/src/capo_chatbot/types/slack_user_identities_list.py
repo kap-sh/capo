@@ -11,12 +11,12 @@ SlackUserIdentitiesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SlackUserIdentitiesList:
+def _deserialize_json(data: list) -> SlackUserIdentitiesList:
     import capo_chatbot.types.slack_user_identity
 
     out: SlackUserIdentitiesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chatbot.types.slack_user_identity.deserialize_json(item))
+        out.append(capo_chatbot.types.slack_user_identity._deserialize_json(item))
     return out

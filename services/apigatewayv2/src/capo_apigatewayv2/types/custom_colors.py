@@ -36,7 +36,7 @@ class CustomColors(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomColors) -> dict:
+def _serialize_json(value: CustomColors) -> dict:
     out: dict = {}
     if "accent_color" in value:
         out["accentColor"] = value["accent_color"]
@@ -53,7 +53,7 @@ def serialize_json(value: CustomColors) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomColors:
+def _deserialize_json(data: dict) -> CustomColors:
     out: CustomColors = {}  # type: ignore[typeddict-item]
     if data.get("accentColor") is not None:
         out["accent_color"] = data["accentColor"]

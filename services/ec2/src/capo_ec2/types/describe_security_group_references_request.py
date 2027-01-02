@@ -17,7 +17,7 @@ class DescribeSecurityGroupReferencesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeSecurityGroupReferencesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -28,6 +28,6 @@ def serialize_ec2_query(
     if "group_id" in value:
         import capo_ec2.types.group_ids
 
-        capo_ec2.types.group_ids.serialize_ec2_query(
+        capo_ec2.types.group_ids._serialize_ec2_query(
             value["group_id"], pairs, f"{key_prefix}GroupId"
         )

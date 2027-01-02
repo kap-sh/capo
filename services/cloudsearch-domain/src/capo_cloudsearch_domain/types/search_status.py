@@ -17,7 +17,7 @@ class SearchStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchStatus:
+def _deserialize_json(data: dict) -> SearchStatus:
     out: SearchStatus = {}  # type: ignore[typeddict-item]
     if data.get("timems") is not None:
         out["timems"] = data["timems"]

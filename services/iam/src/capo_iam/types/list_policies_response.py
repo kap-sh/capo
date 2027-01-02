@@ -22,13 +22,13 @@ class ListPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListPoliciesResponse:
+def _deserialize_query(el: Element) -> ListPoliciesResponse:
     out: ListPoliciesResponse = {}  # type: ignore[typeddict-item]
     child_policies = el.find("Policies")
     if child_policies is not None:
         import capo_iam.types.policy_list_type
 
-        out["policies"] = capo_iam.types.policy_list_type.deserialize_query(
+        out["policies"] = capo_iam.types.policy_list_type._deserialize_query(
             child_policies
         )
     child_is_truncated = el.find("IsTruncated")

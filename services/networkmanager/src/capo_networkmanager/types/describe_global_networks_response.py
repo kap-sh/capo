@@ -19,13 +19,13 @@ class DescribeGlobalNetworksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeGlobalNetworksResponse:
+def _deserialize_json(data: dict) -> DescribeGlobalNetworksResponse:
     out: DescribeGlobalNetworksResponse = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworks") is not None:
         import capo_networkmanager.types.global_network_list
 
         out["global_networks"] = (
-            capo_networkmanager.types.global_network_list.deserialize_json(
+            capo_networkmanager.types.global_network_list._deserialize_json(
                 data["GlobalNetworks"]
             )
         )

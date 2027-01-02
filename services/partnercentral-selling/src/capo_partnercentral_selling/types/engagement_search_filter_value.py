@@ -39,7 +39,7 @@ EngagementSearchFilterValue: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementSearchFilterValue) -> dict:
+def _serialize_aws_json_1_0(value: EngagementSearchFilterValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EngagementSearchFilterValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: EngagementSearchFilterValue) -> dict:
         import capo_partnercentral_selling.types.engagement_search_filter_values
 
         return {
-            "StringListValue": capo_partnercentral_selling.types.engagement_search_filter_values.serialize_aws_json_1_0(
+            "StringListValue": capo_partnercentral_selling.types.engagement_search_filter_values._serialize_aws_json_1_0(
                 value["StringListValue"]
             )
         }
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: EngagementSearchFilterValue) -> dict:
         import capo_partnercentral_selling.types.date_time
 
         return {
-            "DateValue": capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+            "DateValue": capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
                 value["DateValue"]
             )
         }
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: EngagementSearchFilterValue) -> dict:
         raise SerializationError("EngagementSearchFilterValue: no variant present")
 
 
-def redact_sensitive(value: EngagementSearchFilterValue) -> dict[str, Any]:
+def _redact_sensitive(value: EngagementSearchFilterValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "StringValue" in value:
         out["StringValue"] = "*** Sensitive Data Redacted ***"
@@ -76,7 +76,7 @@ def redact_sensitive(value: EngagementSearchFilterValue) -> dict[str, Any]:
         import capo_partnercentral_selling.types.engagement_search_filter_values
 
         out["StringListValue"] = (
-            capo_partnercentral_selling.types.engagement_search_filter_values.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_filter_values._redact_sensitive(
                 value["StringListValue"]
             )
         )

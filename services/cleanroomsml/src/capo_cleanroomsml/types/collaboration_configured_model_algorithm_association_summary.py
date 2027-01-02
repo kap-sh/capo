@@ -39,7 +39,7 @@ class CollaborationConfiguredModelAlgorithmAssociationSummary(TypedDict, closed=
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> CollaborationConfiguredModelAlgorithmAssociationSummary:
     out: CollaborationConfiguredModelAlgorithmAssociationSummary = {}  # type: ignore[typeddict-item]

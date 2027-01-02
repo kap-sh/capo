@@ -11,7 +11,7 @@ WaypointOptimizationFailedConstraintList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WaypointOptimizationFailedConstraintList:
+def _deserialize_json(data: list) -> WaypointOptimizationFailedConstraintList:
     import capo_geo_routes.types.waypoint_optimization_failed_constraint
 
     out: WaypointOptimizationFailedConstraintList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> WaypointOptimizationFailedConstraintList:
         if item is None:
             continue
         out.append(
-            capo_geo_routes.types.waypoint_optimization_failed_constraint.deserialize_json(
+            capo_geo_routes.types.waypoint_optimization_failed_constraint._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationFailedConstraintList) -> list[Any]:
+def _redact_sensitive(value: WaypointOptimizationFailedConstraintList) -> list[Any]:
     import capo_geo_routes.types.waypoint_optimization_failed_constraint
 
     return [
-        capo_geo_routes.types.waypoint_optimization_failed_constraint.redact_sensitive(
+        capo_geo_routes.types.waypoint_optimization_failed_constraint._redact_sensitive(
             item
         )
         for item in value

@@ -19,19 +19,21 @@ class TargetFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetFilter) -> dict:
+def _serialize_aws_json_1_1(value: TargetFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_codepipeline.types.target_filter_name
 
-        out["name"] = capo_codepipeline.types.target_filter_name.serialize_aws_json_1_1(
-            value["name"]
+        out["name"] = (
+            capo_codepipeline.types.target_filter_name._serialize_aws_json_1_1(
+                value["name"]
+            )
         )
     if "values" in value:
         import capo_codepipeline.types.target_filter_value_list
 
         out["values"] = (
-            capo_codepipeline.types.target_filter_value_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.target_filter_value_list._serialize_aws_json_1_1(
                 value["values"]
             )
         )
@@ -39,18 +41,20 @@ def serialize_aws_json_1_1(value: TargetFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetFilter) -> dict:
+def _serialize_cbor(value: TargetFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_codepipeline.types.target_filter_name
 
-        out["name"] = capo_codepipeline.types.target_filter_name.serialize_cbor(
+        out["name"] = capo_codepipeline.types.target_filter_name._serialize_cbor(
             value["name"]
         )
     if "values" in value:
         import capo_codepipeline.types.target_filter_value_list
 
-        out["values"] = capo_codepipeline.types.target_filter_value_list.serialize_cbor(
-            value["values"]
+        out["values"] = (
+            capo_codepipeline.types.target_filter_value_list._serialize_cbor(
+                value["values"]
+            )
         )
     return out

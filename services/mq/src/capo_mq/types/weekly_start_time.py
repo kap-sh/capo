@@ -19,12 +19,12 @@ class WeeklyStartTime(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WeeklyStartTime) -> dict:
+def _serialize_json(value: WeeklyStartTime) -> dict:
     out: dict = {}
     if "day_of_week" in value:
         import capo_mq.types.day_of_week
 
-        out["dayOfWeek"] = capo_mq.types.day_of_week.serialize_json(
+        out["dayOfWeek"] = capo_mq.types.day_of_week._serialize_json(
             value["day_of_week"]
         )
     if "time_of_day" in value:
@@ -34,12 +34,12 @@ def serialize_json(value: WeeklyStartTime) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WeeklyStartTime:
+def _deserialize_json(data: dict) -> WeeklyStartTime:
     out: WeeklyStartTime = {}  # type: ignore[typeddict-item]
     if data.get("dayOfWeek") is not None:
         import capo_mq.types.day_of_week
 
-        out["day_of_week"] = capo_mq.types.day_of_week.deserialize_json(
+        out["day_of_week"] = capo_mq.types.day_of_week._deserialize_json(
             data["dayOfWeek"]
         )
     if data.get("timeOfDay") is not None:

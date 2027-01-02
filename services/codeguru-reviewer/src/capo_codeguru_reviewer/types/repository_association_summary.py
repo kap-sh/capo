@@ -45,7 +45,7 @@ class RepositoryAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RepositoryAssociationSummary:
+def _deserialize_json(data: dict) -> RepositoryAssociationSummary:
     out: RepositoryAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("AssociationArn") is not None:
         out["association_arn"] = data["AssociationArn"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> RepositoryAssociationSummary:
         import capo_codeguru_reviewer.types.time_stamp
 
         out["last_updated_time_stamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.deserialize_json(
+            capo_codeguru_reviewer.types.time_stamp._deserialize_json(
                 data["LastUpdatedTimeStamp"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> RepositoryAssociationSummary:
         import capo_codeguru_reviewer.types.provider_type
 
         out["provider_type"] = (
-            capo_codeguru_reviewer.types.provider_type.deserialize_json(
+            capo_codeguru_reviewer.types.provider_type._deserialize_json(
                 data["ProviderType"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> RepositoryAssociationSummary:
         import capo_codeguru_reviewer.types.repository_association_state
 
         out["state"] = (
-            capo_codeguru_reviewer.types.repository_association_state.deserialize_json(
+            capo_codeguru_reviewer.types.repository_association_state._deserialize_json(
                 data["State"]
             )
         )

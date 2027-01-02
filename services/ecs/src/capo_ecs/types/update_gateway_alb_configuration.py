@@ -37,13 +37,13 @@ class UpdateGatewayAlbConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGatewayAlbConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGatewayAlbConfiguration) -> dict:
     out: dict = {}
     if "network_configuration" in value:
         import capo_ecs.types.update_gateway_network_configuration
 
         out["networkConfiguration"] = (
-            capo_ecs.types.update_gateway_network_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.update_gateway_network_configuration._serialize_aws_json_1_1(
                 value["network_configuration"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: UpdateGatewayAlbConfiguration) -> dict:
         import capo_ecs.types.gateway_elb_access_log_configuration
 
         out["accessLogs"] = (
-            capo_ecs.types.gateway_elb_access_log_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_elb_access_log_configuration._serialize_aws_json_1_1(
                 value["access_logs"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: UpdateGatewayAlbConfiguration) -> dict:
         import capo_ecs.types.gateway_alb_desync_mitigation_mode
 
         out["httpDesync"] = (
-            capo_ecs.types.gateway_alb_desync_mitigation_mode.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_alb_desync_mitigation_mode._serialize_aws_json_1_1(
                 value["http_desync"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: UpdateGatewayAlbConfiguration) -> dict:
         import capo_ecs.types.gateway_alb_test_traffic_rules
 
         out["testTrafficRules"] = (
-            capo_ecs.types.gateway_alb_test_traffic_rules.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_alb_test_traffic_rules._serialize_aws_json_1_1(
                 value["test_traffic_rules"]
             )
         )

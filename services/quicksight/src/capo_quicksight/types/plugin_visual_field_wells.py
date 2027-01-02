@@ -11,16 +11,16 @@ PluginVisualFieldWells: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PluginVisualFieldWells) -> list:
+def _serialize_json(value: PluginVisualFieldWells) -> list:
     import capo_quicksight.types.plugin_visual_field_well
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.plugin_visual_field_well.serialize_json(item))
+        out.append(capo_quicksight.types.plugin_visual_field_well._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PluginVisualFieldWells:
+def _deserialize_json(data: list) -> PluginVisualFieldWells:
     import capo_quicksight.types.plugin_visual_field_well
 
     out: PluginVisualFieldWells = []
@@ -28,15 +28,15 @@ def deserialize_json(data: list) -> PluginVisualFieldWells:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.plugin_visual_field_well.deserialize_json(item)
+            capo_quicksight.types.plugin_visual_field_well._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: PluginVisualFieldWells) -> list[Any]:
+def _redact_sensitive(value: PluginVisualFieldWells) -> list[Any]:
     import capo_quicksight.types.plugin_visual_field_well
 
     return [
-        capo_quicksight.types.plugin_visual_field_well.redact_sensitive(item)
+        capo_quicksight.types.plugin_visual_field_well._redact_sensitive(item)
         for item in value
     ]

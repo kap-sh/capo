@@ -21,12 +21,12 @@ class AwsLogSourceResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLogSourceResource) -> dict:
+def _serialize_json(value: AwsLogSourceResource) -> dict:
     out: dict = {}
     if "source_name" in value:
         import capo_securitylake.types.aws_log_source_name
 
-        out["sourceName"] = capo_securitylake.types.aws_log_source_name.serialize_json(
+        out["sourceName"] = capo_securitylake.types.aws_log_source_name._serialize_json(
             value["source_name"]
         )
     if "source_version" in value:
@@ -34,13 +34,13 @@ def serialize_json(value: AwsLogSourceResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsLogSourceResource:
+def _deserialize_json(data: dict) -> AwsLogSourceResource:
     out: AwsLogSourceResource = {}  # type: ignore[typeddict-item]
     if data.get("sourceName") is not None:
         import capo_securitylake.types.aws_log_source_name
 
         out["source_name"] = (
-            capo_securitylake.types.aws_log_source_name.deserialize_json(
+            capo_securitylake.types.aws_log_source_name._deserialize_json(
                 data["sourceName"]
             )
         )

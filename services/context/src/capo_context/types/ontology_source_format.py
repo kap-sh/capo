@@ -7,9 +7,9 @@ OntologySourceFormat: TypeAlias = Literal["TURTLE",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologySourceFormat) -> str:
+def _serialize_cbor(value: OntologySourceFormat) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> OntologySourceFormat:
+def _deserialize_cbor(data: str) -> OntologySourceFormat:
     return cast(OntologySourceFormat, data)

@@ -88,7 +88,7 @@ class SnowflakeDestinationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
     out: SnowflakeDestinationDescription = {}  # type: ignore[typeddict-item]
     if data.get("AccountUrl") is not None:
         out["account_url"] = data["AccountUrl"]
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
         import capo_firehose.types.snowflake_role_configuration
 
         out["snowflake_role_configuration"] = (
-            capo_firehose.types.snowflake_role_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.snowflake_role_configuration._deserialize_aws_json_1_1(
                 data["SnowflakeRoleConfiguration"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
         import capo_firehose.types.snowflake_data_loading_option
 
         out["data_loading_option"] = (
-            capo_firehose.types.snowflake_data_loading_option.deserialize_aws_json_1_1(
+            capo_firehose.types.snowflake_data_loading_option._deserialize_aws_json_1_1(
                 data["DataLoadingOption"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
         import capo_firehose.types.snowflake_vpc_configuration
 
         out["snowflake_vpc_configuration"] = (
-            capo_firehose.types.snowflake_vpc_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.snowflake_vpc_configuration._deserialize_aws_json_1_1(
                 data["SnowflakeVpcConfiguration"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
         import capo_firehose.types.cloud_watch_logging_options
 
         out["cloud_watch_logging_options"] = (
-            capo_firehose.types.cloud_watch_logging_options.deserialize_aws_json_1_1(
+            capo_firehose.types.cloud_watch_logging_options._deserialize_aws_json_1_1(
                 data["CloudWatchLoggingOptions"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
         import capo_firehose.types.processing_configuration
 
         out["processing_configuration"] = (
-            capo_firehose.types.processing_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.processing_configuration._deserialize_aws_json_1_1(
                 data["ProcessingConfiguration"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
         import capo_firehose.types.snowflake_retry_options
 
         out["retry_options"] = (
-            capo_firehose.types.snowflake_retry_options.deserialize_aws_json_1_1(
+            capo_firehose.types.snowflake_retry_options._deserialize_aws_json_1_1(
                 data["RetryOptions"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
         import capo_firehose.types.snowflake_s3_backup_mode
 
         out["s3_backup_mode"] = (
-            capo_firehose.types.snowflake_s3_backup_mode.deserialize_aws_json_1_1(
+            capo_firehose.types.snowflake_s3_backup_mode._deserialize_aws_json_1_1(
                 data["S3BackupMode"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
         import capo_firehose.types.s3_destination_description
 
         out["s3_destination_description"] = (
-            capo_firehose.types.s3_destination_description.deserialize_aws_json_1_1(
+            capo_firehose.types.s3_destination_description._deserialize_aws_json_1_1(
                 data["S3DestinationDescription"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
         import capo_firehose.types.secrets_manager_configuration
 
         out["secrets_manager_configuration"] = (
-            capo_firehose.types.secrets_manager_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.secrets_manager_configuration._deserialize_aws_json_1_1(
                 data["SecretsManagerConfiguration"]
             )
         )
@@ -182,14 +182,14 @@ def deserialize_aws_json_1_1(data: dict) -> SnowflakeDestinationDescription:
         import capo_firehose.types.snowflake_buffering_hints
 
         out["buffering_hints"] = (
-            capo_firehose.types.snowflake_buffering_hints.deserialize_aws_json_1_1(
+            capo_firehose.types.snowflake_buffering_hints._deserialize_aws_json_1_1(
                 data["BufferingHints"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SnowflakeDestinationDescription) -> dict[str, Any]:
+def _redact_sensitive(value: SnowflakeDestinationDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_url" in value:
         out["account_url"] = "*** Sensitive Data Redacted ***"
@@ -205,7 +205,7 @@ def redact_sensitive(value: SnowflakeDestinationDescription) -> dict[str, Any]:
         import capo_firehose.types.snowflake_role_configuration
 
         out["snowflake_role_configuration"] = (
-            capo_firehose.types.snowflake_role_configuration.redact_sensitive(
+            capo_firehose.types.snowflake_role_configuration._redact_sensitive(
                 value["snowflake_role_configuration"]
             )
         )
@@ -217,7 +217,7 @@ def redact_sensitive(value: SnowflakeDestinationDescription) -> dict[str, Any]:
         import capo_firehose.types.snowflake_vpc_configuration
 
         out["snowflake_vpc_configuration"] = (
-            capo_firehose.types.snowflake_vpc_configuration.redact_sensitive(
+            capo_firehose.types.snowflake_vpc_configuration._redact_sensitive(
                 value["snowflake_vpc_configuration"]
             )
         )

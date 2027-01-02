@@ -57,16 +57,16 @@ class CreateAccountSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccountSubscriptionRequest) -> dict:
+def _serialize_json(value: CreateAccountSubscriptionRequest) -> dict:
     out: dict = {}
     if "edition" in value:
         import capo_quicksight.types.edition
 
-        out["Edition"] = capo_quicksight.types.edition.serialize_json(value["edition"])
+        out["Edition"] = capo_quicksight.types.edition._serialize_json(value["edition"])
     import capo_quicksight.types.authentication_method_option
 
     out["AuthenticationMethod"] = (
-        capo_quicksight.types.authentication_method_option.serialize_json(
+        capo_quicksight.types.authentication_method_option._serialize_json(
             value["authentication_method"]
         )
     )
@@ -81,37 +81,37 @@ def serialize_json(value: CreateAccountSubscriptionRequest) -> dict:
     if "admin_group" in value:
         import capo_quicksight.types.groups_list
 
-        out["AdminGroup"] = capo_quicksight.types.groups_list.serialize_json(
+        out["AdminGroup"] = capo_quicksight.types.groups_list._serialize_json(
             value["admin_group"]
         )
     if "author_group" in value:
         import capo_quicksight.types.groups_list
 
-        out["AuthorGroup"] = capo_quicksight.types.groups_list.serialize_json(
+        out["AuthorGroup"] = capo_quicksight.types.groups_list._serialize_json(
             value["author_group"]
         )
     if "reader_group" in value:
         import capo_quicksight.types.groups_list
 
-        out["ReaderGroup"] = capo_quicksight.types.groups_list.serialize_json(
+        out["ReaderGroup"] = capo_quicksight.types.groups_list._serialize_json(
             value["reader_group"]
         )
     if "admin_pro_group" in value:
         import capo_quicksight.types.groups_list
 
-        out["AdminProGroup"] = capo_quicksight.types.groups_list.serialize_json(
+        out["AdminProGroup"] = capo_quicksight.types.groups_list._serialize_json(
             value["admin_pro_group"]
         )
     if "author_pro_group" in value:
         import capo_quicksight.types.groups_list
 
-        out["AuthorProGroup"] = capo_quicksight.types.groups_list.serialize_json(
+        out["AuthorProGroup"] = capo_quicksight.types.groups_list._serialize_json(
             value["author_pro_group"]
         )
     if "reader_pro_group" in value:
         import capo_quicksight.types.groups_list
 
-        out["ReaderProGroup"] = capo_quicksight.types.groups_list.serialize_json(
+        out["ReaderProGroup"] = capo_quicksight.types.groups_list._serialize_json(
             value["reader_pro_group"]
         )
     if "first_name" in value:

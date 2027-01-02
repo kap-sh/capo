@@ -28,7 +28,7 @@ class BatchGetRecordResultDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetRecordResultDetail:
+def _deserialize_json(data: dict) -> BatchGetRecordResultDetail:
     out: BatchGetRecordResultDetail = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupName") is not None:
         out["feature_group_name"] = data["FeatureGroupName"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> BatchGetRecordResultDetail:
         import capo_sagemaker_featurestore_runtime.types.record
 
         out["record"] = (
-            capo_sagemaker_featurestore_runtime.types.record.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.record._deserialize_json(
                 data["Record"]
             )
         )

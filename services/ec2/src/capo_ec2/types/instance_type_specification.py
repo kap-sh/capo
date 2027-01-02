@@ -23,14 +23,14 @@ class InstanceTypeSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceTypeSpecification:
+def _deserialize_ec2_query(el: Element) -> InstanceTypeSpecification:
     out: InstanceTypeSpecification = {}  # type: ignore[typeddict-item]
     child_supported_instance_types = el.find("supportedInstanceTypeSet")
     if child_supported_instance_types is not None:
         import capo_ec2.types.supported_instance_type_set
 
         out["supported_instance_types"] = (
-            capo_ec2.types.supported_instance_type_set.deserialize_ec2_query(
+            capo_ec2.types.supported_instance_type_set._deserialize_ec2_query(
                 child_supported_instance_types
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> InstanceTypeSpecification:
         import capo_ec2.types.unsupported_instance_type_set
 
         out["unsupported_instance_types"] = (
-            capo_ec2.types.unsupported_instance_type_set.deserialize_ec2_query(
+            capo_ec2.types.unsupported_instance_type_set._deserialize_ec2_query(
                 child_unsupported_instance_types
             )
         )

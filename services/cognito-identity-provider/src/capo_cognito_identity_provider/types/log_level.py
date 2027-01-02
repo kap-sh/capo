@@ -9,9 +9,9 @@ LogLevel: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogLevel) -> str:
+def _serialize_aws_json_1_1(value: LogLevel) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LogLevel:
+def _deserialize_aws_json_1_1(data: str) -> LogLevel:
     return cast(LogLevel, data)

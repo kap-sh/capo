@@ -9,9 +9,9 @@ TimesList: TypeAlias = list["capo_dlm.types.time.Time"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimesList) -> list:
+def _serialize_json(value: TimesList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TimesList:
+def _deserialize_json(data: list) -> TimesList:
     return [item for item in data if item is not None]

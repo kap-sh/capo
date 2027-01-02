@@ -17,14 +17,14 @@ class ListInsightsClosedStatusFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInsightsClosedStatusFilter) -> dict:
+def _serialize_json(value: ListInsightsClosedStatusFilter) -> dict:
     out: dict = {}
     import capo_devops_guru.types.insight_type
 
-    out["Type"] = capo_devops_guru.types.insight_type.serialize_json(value["type"])
+    out["Type"] = capo_devops_guru.types.insight_type._serialize_json(value["type"])
     import capo_devops_guru.types.end_time_range
 
-    out["EndTimeRange"] = capo_devops_guru.types.end_time_range.serialize_json(
+    out["EndTimeRange"] = capo_devops_guru.types.end_time_range._serialize_json(
         value["end_time_range"]
     )
     return out

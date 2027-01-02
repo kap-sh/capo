@@ -27,13 +27,13 @@ class ListPublisherReportsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPublisherReportsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPublisherReportsRequest) -> dict:
     out: dict = {}
     if "report_type" in value:
         import capo_ecr_public.types.publisher_report_type
 
         out["reportType"] = (
-            capo_ecr_public.types.publisher_report_type.serialize_aws_json_1_1(
+            capo_ecr_public.types.publisher_report_type._serialize_aws_json_1_1(
                 value["report_type"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: ListPublisherReportsRequest) -> dict:
         import capo_ecr_public.types.publisher_report_granularity
 
         out["granularity"] = (
-            capo_ecr_public.types.publisher_report_granularity.serialize_aws_json_1_1(
+            capo_ecr_public.types.publisher_report_granularity._serialize_aws_json_1_1(
                 value["granularity"]
             )
         )

@@ -14,7 +14,7 @@ class DeleteKeyRequestListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKeyRequestListItem) -> dict:
+def _serialize_json(value: DeleteKeyRequestListItem) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     return out

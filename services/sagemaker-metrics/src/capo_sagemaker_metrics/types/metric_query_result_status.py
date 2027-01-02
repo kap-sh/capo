@@ -11,5 +11,5 @@ MetricQueryResultStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MetricQueryResultStatus:
+def _deserialize_json(data: str) -> MetricQueryResultStatus:
     return cast(MetricQueryResultStatus, data)

@@ -25,7 +25,7 @@ class UpdateSipRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSipRuleRequest) -> dict:
+def _serialize_json(value: UpdateSipRuleRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "disabled" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: UpdateSipRuleRequest) -> dict:
         import capo_chime_sdk_voice.types.sip_rule_target_application_list
 
         out["TargetApplications"] = (
-            capo_chime_sdk_voice.types.sip_rule_target_application_list.serialize_json(
+            capo_chime_sdk_voice.types.sip_rule_target_application_list._serialize_json(
                 value["target_applications"]
             )
         )

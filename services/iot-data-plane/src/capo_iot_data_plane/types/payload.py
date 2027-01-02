@@ -7,9 +7,9 @@ Payload: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Payload) -> str:
+def _serialize_json(value: Payload) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_json(data: str) -> Payload:
+def _deserialize_json(data: str) -> Payload:
     return base64.b64decode(data)

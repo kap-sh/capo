@@ -9,9 +9,9 @@ WordCloudWordScaling: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WordCloudWordScaling) -> str:
+def _serialize_json(value: WordCloudWordScaling) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WordCloudWordScaling:
+def _deserialize_json(data: str) -> WordCloudWordScaling:
     return cast(WordCloudWordScaling, data)

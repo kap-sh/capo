@@ -24,13 +24,13 @@ class ReloadTablesMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReloadTablesMessage) -> dict:
+def _serialize_aws_json_1_1(value: ReloadTablesMessage) -> dict:
     out: dict = {}
     out["ReplicationTaskArn"] = value["replication_task_arn"]
     import capo_database_migration_service.types.table_list_to_reload
 
     out["TablesToReload"] = (
-        capo_database_migration_service.types.table_list_to_reload.serialize_aws_json_1_1(
+        capo_database_migration_service.types.table_list_to_reload._serialize_aws_json_1_1(
             value["tables_to_reload"]
         )
     )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ReloadTablesMessage) -> dict:
         import capo_database_migration_service.types.reload_option_value
 
         out["ReloadOption"] = (
-            capo_database_migration_service.types.reload_option_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.reload_option_value._serialize_aws_json_1_1(
                 value["reload_option"]
             )
         )

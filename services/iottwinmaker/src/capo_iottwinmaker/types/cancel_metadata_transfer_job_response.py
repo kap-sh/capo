@@ -32,7 +32,7 @@ class CancelMetadataTransferJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelMetadataTransferJobResponse:
+def _deserialize_json(data: dict) -> CancelMetadataTransferJobResponse:
     out: CancelMetadataTransferJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("metadataTransferJobId") is not None:
         out["metadata_transfer_job_id"] = data["metadataTransferJobId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CancelMetadataTransferJobResponse:
     if data.get("updateDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["update_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["update_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["updateDateTime"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> CancelMetadataTransferJobResponse:
         import capo_iottwinmaker.types.metadata_transfer_job_status
 
         out["status"] = (
-            capo_iottwinmaker.types.metadata_transfer_job_status.deserialize_json(
+            capo_iottwinmaker.types.metadata_transfer_job_status._deserialize_json(
                 data["status"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> CancelMetadataTransferJobResponse:
         import capo_iottwinmaker.types.metadata_transfer_job_progress
 
         out["progress"] = (
-            capo_iottwinmaker.types.metadata_transfer_job_progress.deserialize_json(
+            capo_iottwinmaker.types.metadata_transfer_job_progress._deserialize_json(
                 data["progress"]
             )
         )

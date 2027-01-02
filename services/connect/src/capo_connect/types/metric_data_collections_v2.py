@@ -11,12 +11,12 @@ MetricDataCollectionsV2: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetricDataCollectionsV2:
+def _deserialize_json(data: list) -> MetricDataCollectionsV2:
     import capo_connect.types.metric_data_v2
 
     out: MetricDataCollectionsV2 = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.metric_data_v2.deserialize_json(item))
+        out.append(capo_connect.types.metric_data_v2._deserialize_json(item))
     return out

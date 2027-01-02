@@ -11,19 +11,19 @@ TrackList: TypeAlias = list["capo_redshift.types.maintenance_track.MaintenanceTr
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrackList:
+def _deserialize_query(el: Element) -> TrackList:
     import capo_redshift.types.maintenance_track
 
     out: TrackList = []
     for child in el.findall("MaintenanceTrack"):
-        out.append(capo_redshift.types.maintenance_track.deserialize_query(child))
+        out.append(capo_redshift.types.maintenance_track._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TrackList:
+def _deserialize_query_flat(parent: Element, tag: str) -> TrackList:
     import capo_redshift.types.maintenance_track
 
     out: TrackList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.maintenance_track.deserialize_query(child))
+        out.append(capo_redshift.types.maintenance_track._deserialize_query(child))
     return out

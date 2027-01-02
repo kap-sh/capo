@@ -17,12 +17,12 @@ class ResourceAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceAttribute) -> dict:
+def _serialize_aws_json_1_1(value: ResourceAttribute) -> dict:
     out: dict = {}
     import capo_migration_hub.types.resource_attribute_type
 
     out["Type"] = (
-        capo_migration_hub.types.resource_attribute_type.serialize_aws_json_1_1(
+        capo_migration_hub.types.resource_attribute_type._serialize_aws_json_1_1(
             value["type"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: ResourceAttribute) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceAttribute:
     out: ResourceAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_migration_hub.types.resource_attribute_type
 
         out["type"] = (
-            capo_migration_hub.types.resource_attribute_type.deserialize_aws_json_1_1(
+            capo_migration_hub.types.resource_attribute_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )

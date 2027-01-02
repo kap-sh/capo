@@ -9,24 +9,24 @@ MitigationList: TypeAlias = list["capo_shield.types.mitigation.Mitigation"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MitigationList:
+def _deserialize_aws_json_1_1(data: list) -> MitigationList:
     import capo_shield.types.mitigation
 
     out: MitigationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_shield.types.mitigation.deserialize_aws_json_1_1(item))
+        out.append(capo_shield.types.mitigation._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MitigationList:
+def _deserialize_cbor(data: list) -> MitigationList:
     import capo_shield.types.mitigation
 
     out: MitigationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_shield.types.mitigation.deserialize_cbor(item))
+        out.append(capo_shield.types.mitigation._deserialize_cbor(item))
     return out

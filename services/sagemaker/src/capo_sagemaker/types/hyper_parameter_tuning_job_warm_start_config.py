@@ -21,13 +21,13 @@ class HyperParameterTuningJobWarmStartConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperParameterTuningJobWarmStartConfig) -> dict:
+def _serialize_aws_json_1_1(value: HyperParameterTuningJobWarmStartConfig) -> dict:
     out: dict = {}
     if "parent_hyper_parameter_tuning_jobs" in value:
         import capo_sagemaker.types.parent_hyper_parameter_tuning_jobs
 
         out["ParentHyperParameterTuningJobs"] = (
-            capo_sagemaker.types.parent_hyper_parameter_tuning_jobs.serialize_aws_json_1_1(
+            capo_sagemaker.types.parent_hyper_parameter_tuning_jobs._serialize_aws_json_1_1(
                 value["parent_hyper_parameter_tuning_jobs"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: HyperParameterTuningJobWarmStartConfig) -> dic
         import capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_type
 
         out["WarmStartType"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_type._serialize_aws_json_1_1(
                 value["warm_start_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobWarmStartConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobWarmStartConfig:
     out: HyperParameterTuningJobWarmStartConfig = {}  # type: ignore[typeddict-item]
     if data.get("ParentHyperParameterTuningJobs") is not None:
         import capo_sagemaker.types.parent_hyper_parameter_tuning_jobs
 
         out["parent_hyper_parameter_tuning_jobs"] = (
-            capo_sagemaker.types.parent_hyper_parameter_tuning_jobs.deserialize_aws_json_1_1(
+            capo_sagemaker.types.parent_hyper_parameter_tuning_jobs._deserialize_aws_json_1_1(
                 data["ParentHyperParameterTuningJobs"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobWarmStartConf
         import capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_type
 
         out["warm_start_type"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_warm_start_type._deserialize_aws_json_1_1(
                 data["WarmStartType"]
             )
         )

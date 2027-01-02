@@ -27,7 +27,7 @@ class ConfirmDeviceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfirmDeviceRequest) -> dict:
+def _serialize_aws_json_1_1(value: ConfirmDeviceRequest) -> dict:
     out: dict = {}
     out["AccessToken"] = value["access_token"]
     out["DeviceKey"] = value["device_key"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ConfirmDeviceRequest) -> dict:
         import capo_cognito_identity_provider.types.device_secret_verifier_config_type
 
         out["DeviceSecretVerifierConfig"] = (
-            capo_cognito_identity_provider.types.device_secret_verifier_config_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.device_secret_verifier_config_type._serialize_aws_json_1_1(
                 value["device_secret_verifier_config"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ConfirmDeviceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ConfirmDeviceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ConfirmDeviceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"

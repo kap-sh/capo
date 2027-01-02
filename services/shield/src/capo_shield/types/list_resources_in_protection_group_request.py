@@ -20,7 +20,7 @@ class ListResourcesInProtectionGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourcesInProtectionGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListResourcesInProtectionGroupRequest) -> dict:
     out: dict = {}
     out["ProtectionGroupId"] = value["protection_group_id"]
     if "next_token" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ListResourcesInProtectionGroupRequest) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListResourcesInProtectionGroupRequest) -> dict:
+def _serialize_cbor(value: ListResourcesInProtectionGroupRequest) -> dict:
     out: dict = {}
     out["ProtectionGroupId"] = value["protection_group_id"]
     if "next_token" in value:

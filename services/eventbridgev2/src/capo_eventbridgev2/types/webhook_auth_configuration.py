@@ -36,7 +36,7 @@ WebhookAuthConfiguration: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookAuthConfiguration) -> dict:
+def _serialize_cbor(value: WebhookAuthConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"WebhookAuthConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_cbor(value: WebhookAuthConfiguration) -> dict:
         import capo_eventbridgev2.types.webhook_static_token_auth_configuration
 
         return {
-            "StaticTokenAuthConfiguration": capo_eventbridgev2.types.webhook_static_token_auth_configuration.serialize_cbor(
+            "StaticTokenAuthConfiguration": capo_eventbridgev2.types.webhook_static_token_auth_configuration._serialize_cbor(
                 value["StaticTokenAuthConfiguration"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_cbor(value: WebhookAuthConfiguration) -> dict:
         import capo_eventbridgev2.types.webhook_basic_http_auth_configuration
 
         return {
-            "BasicHttpAuthConfiguration": capo_eventbridgev2.types.webhook_basic_http_auth_configuration.serialize_cbor(
+            "BasicHttpAuthConfiguration": capo_eventbridgev2.types.webhook_basic_http_auth_configuration._serialize_cbor(
                 value["BasicHttpAuthConfiguration"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_cbor(value: WebhookAuthConfiguration) -> dict:
         import capo_eventbridgev2.types.webhook_hmac_auth_configuration
 
         return {
-            "HmacAuthConfiguration": capo_eventbridgev2.types.webhook_hmac_auth_configuration.serialize_cbor(
+            "HmacAuthConfiguration": capo_eventbridgev2.types.webhook_hmac_auth_configuration._serialize_cbor(
                 value["HmacAuthConfiguration"]
             )
         }
@@ -69,12 +69,12 @@ def serialize_cbor(value: WebhookAuthConfiguration) -> dict:
         raise SerializationError("WebhookAuthConfiguration: no variant present")
 
 
-def deserialize_cbor(data: dict) -> WebhookAuthConfiguration:
+def _deserialize_cbor(data: dict) -> WebhookAuthConfiguration:
     if data.get("StaticTokenAuthConfiguration") is not None:
         import capo_eventbridgev2.types.webhook_static_token_auth_configuration
 
         return {
-            "StaticTokenAuthConfiguration": capo_eventbridgev2.types.webhook_static_token_auth_configuration.deserialize_cbor(
+            "StaticTokenAuthConfiguration": capo_eventbridgev2.types.webhook_static_token_auth_configuration._deserialize_cbor(
                 data["StaticTokenAuthConfiguration"]
             )
         }
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> WebhookAuthConfiguration:
         import capo_eventbridgev2.types.webhook_basic_http_auth_configuration
 
         return {
-            "BasicHttpAuthConfiguration": capo_eventbridgev2.types.webhook_basic_http_auth_configuration.deserialize_cbor(
+            "BasicHttpAuthConfiguration": capo_eventbridgev2.types.webhook_basic_http_auth_configuration._deserialize_cbor(
                 data["BasicHttpAuthConfiguration"]
             )
         }
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> WebhookAuthConfiguration:
         import capo_eventbridgev2.types.webhook_hmac_auth_configuration
 
         return {
-            "HmacAuthConfiguration": capo_eventbridgev2.types.webhook_hmac_auth_configuration.deserialize_cbor(
+            "HmacAuthConfiguration": capo_eventbridgev2.types.webhook_hmac_auth_configuration._deserialize_cbor(
                 data["HmacAuthConfiguration"]
             )
         }
@@ -105,13 +105,13 @@ def deserialize_cbor(data: dict) -> WebhookAuthConfiguration:
         )
 
 
-def redact_sensitive(value: WebhookAuthConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: WebhookAuthConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "StaticTokenAuthConfiguration" in value:
         import capo_eventbridgev2.types.webhook_static_token_auth_configuration
 
         out["StaticTokenAuthConfiguration"] = (
-            capo_eventbridgev2.types.webhook_static_token_auth_configuration.redact_sensitive(
+            capo_eventbridgev2.types.webhook_static_token_auth_configuration._redact_sensitive(
                 value["StaticTokenAuthConfiguration"]
             )
         )
@@ -119,7 +119,7 @@ def redact_sensitive(value: WebhookAuthConfiguration) -> dict[str, Any]:
         import capo_eventbridgev2.types.webhook_basic_http_auth_configuration
 
         out["BasicHttpAuthConfiguration"] = (
-            capo_eventbridgev2.types.webhook_basic_http_auth_configuration.redact_sensitive(
+            capo_eventbridgev2.types.webhook_basic_http_auth_configuration._redact_sensitive(
                 value["BasicHttpAuthConfiguration"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: WebhookAuthConfiguration) -> dict[str, Any]:
         import capo_eventbridgev2.types.webhook_hmac_auth_configuration
 
         out["HmacAuthConfiguration"] = (
-            capo_eventbridgev2.types.webhook_hmac_auth_configuration.redact_sensitive(
+            capo_eventbridgev2.types.webhook_hmac_auth_configuration._redact_sensitive(
                 value["HmacAuthConfiguration"]
             )
         )

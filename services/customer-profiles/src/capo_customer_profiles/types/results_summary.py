@@ -24,7 +24,7 @@ class ResultsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResultsSummary:
+def _deserialize_json(data: dict) -> ResultsSummary:
     out: ResultsSummary = {}  # type: ignore[typeddict-item]
     if data.get("UpdatedRecords") is not None:
         out["updated_records"] = data["UpdatedRecords"]

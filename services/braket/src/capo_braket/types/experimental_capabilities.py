@@ -21,7 +21,7 @@ ExperimentalCapabilities: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExperimentalCapabilities) -> dict:
+def _serialize_json(value: ExperimentalCapabilities) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExperimentalCapabilities: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ExperimentalCapabilities) -> dict:
         raise SerializationError("ExperimentalCapabilities: no variant present")
 
 
-def deserialize_json(data: dict) -> ExperimentalCapabilities:
+def _deserialize_json(data: dict) -> ExperimentalCapabilities:
     if data.get("enabled") is not None:
         return {"enabled": data["enabled"]}
     else:

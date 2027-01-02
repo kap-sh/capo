@@ -21,14 +21,14 @@ class AzureConnectorConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AzureConnectorConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AzureConnectorConfiguration) -> dict:
     out: dict = {}
     out["tenantIdentifier"] = value["tenant_identifier"]
     out["clientIdentifier"] = value["client_identifier"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AzureConnectorConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AzureConnectorConfiguration:
     out: AzureConnectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("tenantIdentifier") is not None:
         out["tenant_identifier"] = data["tenantIdentifier"]

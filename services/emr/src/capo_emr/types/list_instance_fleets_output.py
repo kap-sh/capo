@@ -17,13 +17,13 @@ class ListInstanceFleetsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInstanceFleetsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListInstanceFleetsOutput:
     out: ListInstanceFleetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceFleets") is not None:
         import capo_emr.types.instance_fleet_list
 
         out["instance_fleets"] = (
-            capo_emr.types.instance_fleet_list.deserialize_aws_json_1_1(
+            capo_emr.types.instance_fleet_list._deserialize_aws_json_1_1(
                 data["InstanceFleets"]
             )
         )

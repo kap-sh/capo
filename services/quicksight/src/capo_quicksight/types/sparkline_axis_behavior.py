@@ -9,9 +9,9 @@ SparklineAxisBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SparklineAxisBehavior) -> str:
+def _serialize_json(value: SparklineAxisBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SparklineAxisBehavior:
+def _deserialize_json(data: str) -> SparklineAxisBehavior:
     return cast(SparklineAxisBehavior, data)

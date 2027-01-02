@@ -20,7 +20,7 @@ class DashEncryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashEncryption) -> dict:
+def _serialize_json(value: DashEncryption) -> dict:
     out: dict = {}
     if "key_rotation_interval_seconds" in value:
         out["keyRotationIntervalSeconds"] = value["key_rotation_interval_seconds"]
@@ -28,14 +28,14 @@ def serialize_json(value: DashEncryption) -> dict:
         import capo_mediapackage.types.speke_key_provider
 
         out["spekeKeyProvider"] = (
-            capo_mediapackage.types.speke_key_provider.serialize_json(
+            capo_mediapackage.types.speke_key_provider._serialize_json(
                 value["speke_key_provider"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DashEncryption:
+def _deserialize_json(data: dict) -> DashEncryption:
     out: DashEncryption = {}  # type: ignore[typeddict-item]
     if data.get("keyRotationIntervalSeconds") is not None:
         out["key_rotation_interval_seconds"] = data["keyRotationIntervalSeconds"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DashEncryption:
         import capo_mediapackage.types.speke_key_provider
 
         out["speke_key_provider"] = (
-            capo_mediapackage.types.speke_key_provider.deserialize_json(
+            capo_mediapackage.types.speke_key_provider._deserialize_json(
                 data["spekeKeyProvider"]
             )
         )

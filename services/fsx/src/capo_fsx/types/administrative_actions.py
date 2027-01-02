@@ -11,20 +11,20 @@ AdministrativeActions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AdministrativeActions:
+def _deserialize_aws_json_1_1(data: list) -> AdministrativeActions:
     import capo_fsx.types.administrative_action
 
     out: AdministrativeActions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fsx.types.administrative_action.deserialize_aws_json_1_1(item))
+        out.append(capo_fsx.types.administrative_action._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: AdministrativeActions) -> list[Any]:
+def _redact_sensitive(value: AdministrativeActions) -> list[Any]:
     import capo_fsx.types.administrative_action
 
     return [
-        capo_fsx.types.administrative_action.redact_sensitive(item) for item in value
+        capo_fsx.types.administrative_action._redact_sensitive(item) for item in value
     ]

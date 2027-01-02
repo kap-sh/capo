@@ -13,22 +13,22 @@ RuleSetFilter: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: RuleSetFilter) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: RuleSetFilter) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_mailmanager.types.rule_set_filter_key
 
-        out[capo_mailmanager.types.rule_set_filter_key.serialize_aws_json_1_0(key)] = (
+        out[capo_mailmanager.types.rule_set_filter_key._serialize_aws_json_1_0(key)] = (
             value
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: RuleSetFilter) -> dict:
+def _serialize_cbor(input_to_serialize: RuleSetFilter) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_mailmanager.types.rule_set_filter_key
 
-        out[capo_mailmanager.types.rule_set_filter_key.serialize_cbor(key)] = value
+        out[capo_mailmanager.types.rule_set_filter_key._serialize_cbor(key)] = value
     return out

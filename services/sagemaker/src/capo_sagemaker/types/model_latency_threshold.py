@@ -17,7 +17,7 @@ class ModelLatencyThreshold(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelLatencyThreshold) -> dict:
+def _serialize_aws_json_1_1(value: ModelLatencyThreshold) -> dict:
     out: dict = {}
     if "percentile" in value:
         out["Percentile"] = value["percentile"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: ModelLatencyThreshold) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelLatencyThreshold:
+def _deserialize_aws_json_1_1(data: dict) -> ModelLatencyThreshold:
     out: ModelLatencyThreshold = {}  # type: ignore[typeddict-item]
     if data.get("Percentile") is not None:
         out["percentile"] = data["Percentile"]

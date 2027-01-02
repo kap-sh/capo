@@ -347,7 +347,7 @@ class EKSClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[EKSClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -421,7 +421,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ActivateCertificateAuthority")
         )
         input_: capo_eks.types.activate_certificate_authority_request.ActivateCertificateAuthorityRequest = {
@@ -481,7 +481,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAccessPolicy")
         )
         input_: capo_eks.types.associate_access_policy_request.AssociateAccessPolicyRequest = {
@@ -539,7 +539,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateEncryptionConfig")
         )
         input_: capo_eks.types.associate_encryption_config_request.AssociateEncryptionConfigRequest = {
@@ -600,7 +600,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateIdentityProviderConfig")
         )
         input_: capo_eks.types.associate_identity_provider_config_request.AssociateIdentityProviderConfigRequest = {
@@ -662,7 +662,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelUpdate")
         )
         input_: capo_eks.types.cancel_update_request.CancelUpdateRequest = {
@@ -728,7 +728,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessEntry")
         )
         input_: capo_eks.types.create_access_entry_request.CreateAccessEntryRequest = {
@@ -814,7 +814,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAddon")
         )
         input_: capo_eks.types.create_addon_request.CreateAddonRequest = {
@@ -898,7 +898,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCapability")
         )
         input_: capo_eks.types.create_capability_request.CreateCapabilityRequest = {
@@ -961,7 +961,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCertificateAuthority")
         )
         input_: capo_eks.types.create_certificate_authority_request.CreateCertificateAuthorityRequest = {
@@ -1093,7 +1093,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_eks.types.create_cluster_request.CreateClusterRequest = {
@@ -1197,7 +1197,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEksAnywhereSubscription")
         )
         input_: capo_eks.types.create_eks_anywhere_subscription_request.CreateEksAnywhereSubscriptionRequest = {
@@ -1273,7 +1273,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFargateProfile")
         )
         input_: capo_eks.types.create_fargate_profile_request.CreateFargateProfileRequest = {
@@ -1385,7 +1385,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNodegroup")
         )
         input_: capo_eks.types.create_nodegroup_request.CreateNodegroupRequest = {
@@ -1493,7 +1493,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePodIdentityAssociation")
         )
         input_: capo_eks.types.create_pod_identity_association_request.CreatePodIdentityAssociationRequest = {
@@ -1558,7 +1558,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessEntry")
         )
         input_: capo_eks.types.delete_access_entry_request.DeleteAccessEntryRequest = {
@@ -1612,7 +1612,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAddon")
         )
         input_: capo_eks.types.delete_addon_request.DeleteAddonRequest = {
@@ -1666,7 +1666,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCapability")
         )
         input_: capo_eks.types.delete_capability_request.DeleteCapabilityRequest = {
@@ -1720,7 +1720,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCertificateAuthority")
         )
         input_: capo_eks.types.delete_certificate_authority_request.DeleteCertificateAuthorityRequest = {
@@ -1780,7 +1780,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_eks.types.delete_cluster_request.DeleteClusterRequest = {
@@ -1828,7 +1828,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEksAnywhereSubscription")
         )
         input_: capo_eks.types.delete_eks_anywhere_subscription_request.DeleteEksAnywhereSubscriptionRequest = {
@@ -1878,7 +1878,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFargateProfile")
         )
         input_: capo_eks.types.delete_fargate_profile_request.DeleteFargateProfileRequest = {
@@ -1931,7 +1931,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNodegroup")
         )
         input_: capo_eks.types.delete_nodegroup_request.DeleteNodegroupRequest = {
@@ -1982,7 +1982,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePodIdentityAssociation")
         )
         input_: capo_eks.types.delete_pod_identity_association_request.DeletePodIdentityAssociationRequest = {
@@ -2033,7 +2033,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterCluster")
         )
         input_: capo_eks.types.deregister_cluster_request.DeregisterClusterRequest = {
@@ -2082,7 +2082,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccessEntry")
         )
         input_: capo_eks.types.describe_access_entry_request.DescribeAccessEntryRequest = {
@@ -2134,7 +2134,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAddon")
         )
         input_: capo_eks.types.describe_addon_request.DescribeAddonRequest = {
@@ -2305,7 +2305,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAddonConfiguration")
         )
         input_: capo_eks.types.describe_addon_configuration_request.DescribeAddonConfigurationRequest = {
@@ -2369,7 +2369,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAddonVersions")
         )
         input_: capo_eks.types.describe_addon_versions_request.DescribeAddonVersionsRequest = {}
@@ -2465,7 +2465,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapability")
         )
         input_: capo_eks.types.describe_capability_request.DescribeCapabilityRequest = {
@@ -2515,7 +2515,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCertificateAuthority")
         )
         input_: capo_eks.types.describe_certificate_authority_request.DescribeCertificateAuthorityRequest = {
@@ -2570,7 +2570,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCluster")
         )
         input_: capo_eks.types.describe_cluster_request.DescribeClusterRequest = {
@@ -2758,7 +2758,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterVersions")
         )
         input_: capo_eks.types.describe_cluster_versions_request.DescribeClusterVersionsRequest = {}
@@ -2860,7 +2860,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEksAnywhereSubscription")
         )
         input_: capo_eks.types.describe_eks_anywhere_subscription_request.DescribeEksAnywhereSubscriptionRequest = {
@@ -2910,7 +2910,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFargateProfile")
         )
         input_: capo_eks.types.describe_fargate_profile_request.DescribeFargateProfileRequest = {
@@ -3078,7 +3078,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIdentityProviderConfig")
         )
         input_: capo_eks.types.describe_identity_provider_config_request.DescribeIdentityProviderConfigRequest = {
@@ -3129,7 +3129,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInsight")
         )
         input_: capo_eks.types.describe_insight_request.DescribeInsightRequest = {
@@ -3178,7 +3178,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInsightsRefresh")
         )
         input_: capo_eks.types.describe_insights_refresh_request.DescribeInsightsRefreshRequest = {
@@ -3229,7 +3229,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNodegroup")
         )
         input_: capo_eks.types.describe_nodegroup_request.DescribeNodegroupRequest = {
@@ -3394,7 +3394,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePodIdentityAssociation")
         )
         input_: capo_eks.types.describe_pod_identity_association_request.DescribePodIdentityAssociationRequest = {
@@ -3451,7 +3451,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUpdate")
         )
         input_: capo_eks.types.describe_update_request.DescribeUpdateRequest = {
@@ -3585,7 +3585,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateAccessPolicy")
         )
         input_: capo_eks.types.disassociate_access_policy_request.DisassociateAccessPolicyRequest = {
@@ -3642,7 +3642,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateIdentityProviderConfig")
         )
         input_: capo_eks.types.disassociate_identity_provider_config_request.DisassociateIdentityProviderConfigRequest = {
@@ -3702,7 +3702,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessEntries")
         )
         input_: capo_eks.types.list_access_entries_request.ListAccessEntriesRequest = {
@@ -3785,7 +3785,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessPolicies")
         )
         input_: capo_eks.types.list_access_policies_request.ListAccessPoliciesRequest = {}
@@ -3866,7 +3866,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAddons")
         )
         input_: capo_eks.types.list_addons_request.ListAddonsRequest = {
@@ -3951,7 +3951,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociatedAccessPolicies")
         )
         input_: capo_eks.types.list_associated_access_policies_request.ListAssociatedAccessPoliciesRequest = {
@@ -4036,7 +4036,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCapabilities")
         )
         input_: capo_eks.types.list_capabilities_request.ListCapabilitiesRequest = {
@@ -4120,7 +4120,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCertificateAuthorities")
         )
         input_: capo_eks.types.list_certificate_authorities_request.ListCertificateAuthoritiesRequest = {
@@ -4212,7 +4212,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_eks.types.list_clusters_request.ListClustersRequest = {}
@@ -4300,7 +4300,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEksAnywhereSubscriptions")
         )
         input_: capo_eks.types.list_eks_anywhere_subscriptions_request.ListEksAnywhereSubscriptionsRequest = {}
@@ -4386,7 +4386,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFargateProfiles")
         )
         input_: capo_eks.types.list_fargate_profiles_request.ListFargateProfilesRequest = {
@@ -4471,7 +4471,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentityProviderConfigs")
         )
         input_: capo_eks.types.list_identity_provider_configs_request.ListIdentityProviderConfigsRequest = {
@@ -4557,7 +4557,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInsights")
         )
         input_: capo_eks.types.list_insights_request.ListInsightsRequest = {
@@ -4646,7 +4646,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNodegroups")
         )
         input_: capo_eks.types.list_nodegroups_request.ListNodegroupsRequest = {
@@ -4734,7 +4734,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPodIdentityAssociations")
         )
         input_: capo_eks.types.list_pod_identity_associations_request.ListPodIdentityAssociationsRequest = {
@@ -4824,7 +4824,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_eks.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -4884,7 +4884,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUpdates")
         )
         input_: capo_eks.types.list_updates_request.ListUpdatesRequest = {"name": name}
@@ -4982,7 +4982,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterCluster")
         )
         input_: capo_eks.types.register_cluster_request.RegisterClusterRequest = {
@@ -5036,7 +5036,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartInsightsRefresh")
         )
         input_: capo_eks.types.start_insights_refresh_request.StartInsightsRefreshRequest = {
@@ -5084,7 +5084,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_eks.types.tag_resource_request.TagResourceRequest = {
@@ -5133,7 +5133,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_eks.types.untag_resource_request.UntagResourceRequest = {
@@ -5190,7 +5190,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessEntry")
         )
         input_: capo_eks.types.update_access_entry_request.UpdateAccessEntryRequest = {
@@ -5266,7 +5266,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAddon")
         )
         input_: capo_eks.types.update_addon_request.UpdateAddonRequest = {
@@ -5343,7 +5343,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCapability")
         )
         input_: capo_eks.types.update_capability_request.UpdateCapabilityRequest = {
@@ -5458,7 +5458,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClusterConfig")
         )
         input_: capo_eks.types.update_cluster_config_request.UpdateClusterConfigRequest = {
@@ -5551,7 +5551,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClusterVersion")
         )
         input_: capo_eks.types.update_cluster_version_request.UpdateClusterVersionRequest = {
@@ -5612,7 +5612,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEksAnywhereSubscription")
         )
         input_: capo_eks.types.update_eks_anywhere_subscription_request.UpdateEksAnywhereSubscriptionRequest = {
@@ -5696,7 +5696,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNodegroupConfig")
         )
         input_: capo_eks.types.update_nodegroup_config_request.UpdateNodegroupConfigRequest = {
@@ -5776,7 +5776,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNodegroupVersion")
         )
         input_: capo_eks.types.update_nodegroup_version_request.UpdateNodegroupVersionRequest = {
@@ -5854,7 +5854,7 @@ class EKSClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePodIdentityAssociation")
         )
         input_: capo_eks.types.update_pod_identity_association_request.UpdatePodIdentityAssociationRequest = {

@@ -20,11 +20,11 @@ class UpdatePositionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePositionRequest) -> dict:
+def _serialize_json(value: UpdatePositionRequest) -> dict:
     out: dict = {}
     import capo_iot_wireless.types.position_coordinate
 
-    out["Position"] = capo_iot_wireless.types.position_coordinate.serialize_json(
+    out["Position"] = capo_iot_wireless.types.position_coordinate._serialize_json(
         value["position"]
     )
     return out

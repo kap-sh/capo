@@ -9,9 +9,9 @@ LogFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogFormat) -> str:
+def _serialize_json(value: LogFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LogFormat:
+def _deserialize_json(data: str) -> LogFormat:
     return cast(LogFormat, data)

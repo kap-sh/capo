@@ -54,12 +54,12 @@ class PackageVersionDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageVersionDescription:
+def _deserialize_json(data: dict) -> PackageVersionDescription:
     out: PackageVersionDescription = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_codeartifact.types.package_format
 
-        out["format"] = capo_codeartifact.types.package_format.deserialize_json(
+        out["format"] = capo_codeartifact.types.package_format._deserialize_json(
             data["format"]
         )
     if data.get("namespace") is not None:
@@ -79,13 +79,13 @@ def deserialize_json(data: dict) -> PackageVersionDescription:
     if data.get("publishedTime") is not None:
         import capo_codeartifact.types.timestamp
 
-        out["published_time"] = capo_codeartifact.types.timestamp.deserialize_json(
+        out["published_time"] = capo_codeartifact.types.timestamp._deserialize_json(
             data["publishedTime"]
         )
     if data.get("licenses") is not None:
         import capo_codeartifact.types.license_info_list
 
-        out["licenses"] = capo_codeartifact.types.license_info_list.deserialize_json(
+        out["licenses"] = capo_codeartifact.types.license_info_list._deserialize_json(
             data["licenses"]
         )
     if data.get("revision") is not None:
@@ -93,13 +93,17 @@ def deserialize_json(data: dict) -> PackageVersionDescription:
     if data.get("status") is not None:
         import capo_codeartifact.types.package_version_status
 
-        out["status"] = capo_codeartifact.types.package_version_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_codeartifact.types.package_version_status._deserialize_json(
+                data["status"]
+            )
         )
     if data.get("origin") is not None:
         import capo_codeartifact.types.package_version_origin
 
-        out["origin"] = capo_codeartifact.types.package_version_origin.deserialize_json(
-            data["origin"]
+        out["origin"] = (
+            capo_codeartifact.types.package_version_origin._deserialize_json(
+                data["origin"]
+            )
         )
     return out

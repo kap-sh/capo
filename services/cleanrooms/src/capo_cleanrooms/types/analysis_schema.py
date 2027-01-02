@@ -14,23 +14,23 @@ class AnalysisSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisSchema) -> dict:
+def _serialize_json(value: AnalysisSchema) -> dict:
     out: dict = {}
     if "referenced_tables" in value:
         import capo_cleanrooms.types.query_tables
 
-        out["referencedTables"] = capo_cleanrooms.types.query_tables.serialize_json(
+        out["referencedTables"] = capo_cleanrooms.types.query_tables._serialize_json(
             value["referenced_tables"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalysisSchema:
+def _deserialize_json(data: dict) -> AnalysisSchema:
     out: AnalysisSchema = {}  # type: ignore[typeddict-item]
     if data.get("referencedTables") is not None:
         import capo_cleanrooms.types.query_tables
 
-        out["referenced_tables"] = capo_cleanrooms.types.query_tables.deserialize_json(
+        out["referenced_tables"] = capo_cleanrooms.types.query_tables._deserialize_json(
             data["referencedTables"]
         )
     return out

@@ -17,7 +17,7 @@ class UpdateGitLabSelfManagedIntegrationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGitLabSelfManagedIntegrationDetail) -> dict:
+def _serialize_json(value: UpdateGitLabSelfManagedIntegrationDetail) -> dict:
     out: dict = {}
     out["authCode"] = value["auth_code"]
     if "state_token" in value:
@@ -25,7 +25,9 @@ def serialize_json(value: UpdateGitLabSelfManagedIntegrationDetail) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateGitLabSelfManagedIntegrationDetail) -> dict[str, Any]:
+def _redact_sensitive(
+    value: UpdateGitLabSelfManagedIntegrationDetail,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_code" in value:
         out["auth_code"] = "*** Sensitive Data Redacted ***"

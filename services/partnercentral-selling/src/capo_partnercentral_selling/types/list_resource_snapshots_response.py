@@ -16,13 +16,13 @@ class ListResourceSnapshotsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListResourceSnapshotsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListResourceSnapshotsResponse:
     out: ListResourceSnapshotsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceSnapshotSummaries") is not None:
         import capo_partnercentral_selling.types.resource_snapshot_summary_list
 
         out["resource_snapshot_summaries"] = (
-            capo_partnercentral_selling.types.resource_snapshot_summary_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.resource_snapshot_summary_list._deserialize_aws_json_1_0(
                 data["ResourceSnapshotSummaries"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListResourceSnapshotsResponse:
     return out
 
 
-def redact_sensitive(value: ListResourceSnapshotsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListResourceSnapshotsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_snapshot_summaries" in value:
         import capo_partnercentral_selling.types.resource_snapshot_summary_list
 
         out["resource_snapshot_summaries"] = (
-            capo_partnercentral_selling.types.resource_snapshot_summary_list.redact_sensitive(
+            capo_partnercentral_selling.types.resource_snapshot_summary_list._redact_sensitive(
                 value["resource_snapshot_summaries"]
             )
         )

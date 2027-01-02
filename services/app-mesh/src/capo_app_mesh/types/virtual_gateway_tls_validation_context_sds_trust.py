@@ -14,13 +14,13 @@ class VirtualGatewayTlsValidationContextSdsTrust(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayTlsValidationContextSdsTrust) -> dict:
+def _serialize_json(value: VirtualGatewayTlsValidationContextSdsTrust) -> dict:
     out: dict = {}
     out["secretName"] = value["secret_name"]
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayTlsValidationContextSdsTrust:
+def _deserialize_json(data: dict) -> VirtualGatewayTlsValidationContextSdsTrust:
     out: VirtualGatewayTlsValidationContextSdsTrust = {}  # type: ignore[typeddict-item]
     if data.get("secretName") is not None:
         out["secret_name"] = data["secretName"]

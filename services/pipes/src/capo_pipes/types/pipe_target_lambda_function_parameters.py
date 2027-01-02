@@ -16,14 +16,14 @@ class PipeTargetLambdaFunctionParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetLambdaFunctionParameters) -> dict:
+def _serialize_json(value: PipeTargetLambdaFunctionParameters) -> dict:
     out: dict = {}
     if "invocation_type" in value:
         out["InvocationType"] = value["invocation_type"]
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetLambdaFunctionParameters:
+def _deserialize_json(data: dict) -> PipeTargetLambdaFunctionParameters:
     out: PipeTargetLambdaFunctionParameters = {}  # type: ignore[typeddict-item]
     if data.get("InvocationType") is not None:
         out["invocation_type"] = data["InvocationType"]

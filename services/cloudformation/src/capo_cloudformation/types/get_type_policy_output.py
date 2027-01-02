@@ -29,7 +29,7 @@ class GetTypePolicyOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetTypePolicyOutput:
+def _deserialize_query(el: Element) -> GetTypePolicyOutput:
     out: GetTypePolicyOutput = {}  # type: ignore[typeddict-item]
     child_policy_document = el.find("PolicyDocument")
     if child_policy_document is not None:
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> GetTypePolicyOutput:
     if child_updated_at is not None:
         import capo_cloudformation.types.timestamp
 
-        out["updated_at"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["updated_at"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_updated_at
         )
     return out

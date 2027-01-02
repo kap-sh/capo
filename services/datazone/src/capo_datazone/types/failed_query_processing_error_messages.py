@@ -6,5 +6,5 @@ FailedQueryProcessingErrorMessages: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailedQueryProcessingErrorMessages:
+def _deserialize_json(data: list) -> FailedQueryProcessingErrorMessages:
     return [item for item in data if item is not None]

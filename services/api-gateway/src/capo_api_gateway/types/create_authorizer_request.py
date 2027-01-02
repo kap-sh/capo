@@ -42,16 +42,16 @@ class CreateAuthorizerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAuthorizerRequest) -> dict:
+def _serialize_json(value: CreateAuthorizerRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_api_gateway.types.authorizer_type
 
-    out["type"] = capo_api_gateway.types.authorizer_type.serialize_json(value["type"])
+    out["type"] = capo_api_gateway.types.authorizer_type._serialize_json(value["type"])
     if "provider_ar_ns" in value:
         import capo_api_gateway.types.list_of_ar_ns
 
-        out["providerARNs"] = capo_api_gateway.types.list_of_ar_ns.serialize_json(
+        out["providerARNs"] = capo_api_gateway.types.list_of_ar_ns._serialize_json(
             value["provider_ar_ns"]
         )
     if "auth_type" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: CreateAuthorizerRequest) -> dict:
         import capo_api_gateway.types.jwt_configuration_input
 
         out["jwtConfiguration"] = (
-            capo_api_gateway.types.jwt_configuration_input.serialize_json(
+            capo_api_gateway.types.jwt_configuration_input._serialize_json(
                 value["jwt_configuration"]
             )
         )

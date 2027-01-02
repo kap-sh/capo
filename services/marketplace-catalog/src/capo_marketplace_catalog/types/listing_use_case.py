@@ -34,7 +34,7 @@ class ListingUseCase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingUseCase:
+def _deserialize_json(data: dict) -> ListingUseCase:
     out: ListingUseCase = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

@@ -45,7 +45,7 @@ Edge = TypedDict(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Edge:
+def _deserialize_cbor(data: dict) -> Edge:
     out: Edge = {}  # type: ignore[typeddict-item]
     if data.get("edgeId") is not None:
         out["edge_id"] = data["edgeId"]
@@ -56,20 +56,20 @@ def deserialize_cbor(data: dict) -> Edge:
     if data.get("edgeType") is not None:
         import capo_cloudwatchomni.types.edge_type
 
-        out["edge_type"] = capo_cloudwatchomni.types.edge_type.deserialize_cbor(
+        out["edge_type"] = capo_cloudwatchomni.types.edge_type._deserialize_cbor(
             data["edgeType"]
         )
     if data.get("operations") is not None:
         import capo_cloudwatchomni.types.string_set
 
-        out["operations"] = capo_cloudwatchomni.types.string_set.deserialize_cbor(
+        out["operations"] = capo_cloudwatchomni.types.string_set._deserialize_cbor(
             data["operations"]
         )
     if data.get("edgeProperties") is not None:
         import capo_cloudwatchomni.types.edge_properties
 
         out["edge_properties"] = (
-            capo_cloudwatchomni.types.edge_properties.deserialize_cbor(
+            capo_cloudwatchomni.types.edge_properties._deserialize_cbor(
                 data["edgeProperties"]
             )
         )
@@ -77,33 +77,33 @@ def deserialize_cbor(data: dict) -> Edge:
         import capo_cloudwatchomni.types.context_graph_attribute_map
 
         out["telemetry_attributes"] = (
-            capo_cloudwatchomni.types.context_graph_attribute_map.deserialize_cbor(
+            capo_cloudwatchomni.types.context_graph_attribute_map._deserialize_cbor(
                 data["telemetryAttributes"]
             )
         )
     if data.get("signalTypes") is not None:
         import capo_cloudwatchomni.types.signal_set
 
-        out["signal_types"] = capo_cloudwatchomni.types.signal_set.deserialize_cbor(
+        out["signal_types"] = capo_cloudwatchomni.types.signal_set._deserialize_cbor(
             data["signalTypes"]
         )
     if data.get("sources") is not None:
         import capo_cloudwatchomni.types.source_set
 
-        out["sources"] = capo_cloudwatchomni.types.source_set.deserialize_cbor(
+        out["sources"] = capo_cloudwatchomni.types.source_set._deserialize_cbor(
             data["sources"]
         )
     if data.get("metadata") is not None:
         import capo_cloudwatchomni.types.metadata
 
-        out["metadata"] = capo_cloudwatchomni.types.metadata.deserialize_cbor(
+        out["metadata"] = capo_cloudwatchomni.types.metadata._deserialize_cbor(
             data["metadata"]
         )
     if data.get("firstObservedAt") is not None:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["first_observed_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["firstObservedAt"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_cbor(data: dict) -> Edge:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["last_observed_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["lastObservedAt"]
             )
         )

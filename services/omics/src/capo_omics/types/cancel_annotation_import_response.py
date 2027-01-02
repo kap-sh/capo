@@ -8,6 +8,6 @@ class CancelAnnotationImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelAnnotationImportResponse:
+def _deserialize_json(data: dict) -> CancelAnnotationImportResponse:
     out: CancelAnnotationImportResponse = {}  # type: ignore[typeddict-item]
     return out

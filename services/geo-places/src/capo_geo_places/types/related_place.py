@@ -29,7 +29,7 @@ class RelatedPlace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RelatedPlace:
+def _deserialize_json(data: dict) -> RelatedPlace:
     out: RelatedPlace = {}  # type: ignore[typeddict-item]
     if data.get("PlaceId") is not None:
         out["place_id"] = data["PlaceId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> RelatedPlace:
     if data.get("PlaceType") is not None:
         import capo_geo_places.types.place_type
 
-        out["place_type"] = capo_geo_places.types.place_type.deserialize_json(
+        out["place_type"] = capo_geo_places.types.place_type._deserialize_json(
             data["PlaceType"]
         )
     else:
@@ -54,23 +54,27 @@ def deserialize_json(data: dict) -> RelatedPlace:
     if data.get("Address") is not None:
         import capo_geo_places.types.address
 
-        out["address"] = capo_geo_places.types.address.deserialize_json(data["Address"])
+        out["address"] = capo_geo_places.types.address._deserialize_json(
+            data["Address"]
+        )
     if data.get("Position") is not None:
         import capo_geo_places.types.position
 
-        out["position"] = capo_geo_places.types.position.deserialize_json(
+        out["position"] = capo_geo_places.types.position._deserialize_json(
             data["Position"]
         )
     if data.get("AccessPoints") is not None:
         import capo_geo_places.types.access_point_list
 
-        out["access_points"] = capo_geo_places.types.access_point_list.deserialize_json(
-            data["AccessPoints"]
+        out["access_points"] = (
+            capo_geo_places.types.access_point_list._deserialize_json(
+                data["AccessPoints"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: RelatedPlace) -> dict[str, Any]:
+def _redact_sensitive(value: RelatedPlace) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "place_id" in value:
         out["place_id"] = "*** Sensitive Data Redacted ***"
@@ -81,7 +85,7 @@ def redact_sensitive(value: RelatedPlace) -> dict[str, Any]:
     if "address" in value:
         import capo_geo_places.types.address
 
-        out["address"] = capo_geo_places.types.address.redact_sensitive(
+        out["address"] = capo_geo_places.types.address._redact_sensitive(
             value["address"]
         )
     if "position" in value:
@@ -89,7 +93,9 @@ def redact_sensitive(value: RelatedPlace) -> dict[str, Any]:
     if "access_points" in value:
         import capo_geo_places.types.access_point_list
 
-        out["access_points"] = capo_geo_places.types.access_point_list.redact_sensitive(
-            value["access_points"]
+        out["access_points"] = (
+            capo_geo_places.types.access_point_list._redact_sensitive(
+                value["access_points"]
+            )
         )
     return out

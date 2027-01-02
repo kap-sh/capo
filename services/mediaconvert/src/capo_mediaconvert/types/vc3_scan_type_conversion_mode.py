@@ -10,9 +10,9 @@ Vc3ScanTypeConversionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vc3ScanTypeConversionMode) -> str:
+def _serialize_json(value: Vc3ScanTypeConversionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vc3ScanTypeConversionMode:
+def _deserialize_json(data: str) -> Vc3ScanTypeConversionMode:
     return cast(Vc3ScanTypeConversionMode, data)

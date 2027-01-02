@@ -9,18 +9,18 @@ DirectorySize: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectorySize) -> str:
+def _serialize_aws_json_1_1(value: DirectorySize) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DirectorySize:
+def _deserialize_aws_json_1_1(data: str) -> DirectorySize:
     return cast(DirectorySize, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectorySize) -> str:
+def _serialize_cbor(value: DirectorySize) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> DirectorySize:
+def _deserialize_cbor(data: str) -> DirectorySize:
     return cast(DirectorySize, data)

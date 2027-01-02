@@ -16,13 +16,13 @@ class BatchDeleteClusterSnapshotsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BatchDeleteClusterSnapshotsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "identifiers" in value:
         import capo_redshift.types.delete_cluster_snapshot_message_list
 
-        capo_redshift.types.delete_cluster_snapshot_message_list.serialize_query(
+        capo_redshift.types.delete_cluster_snapshot_message_list._serialize_query(
             value["identifiers"], pairs, f"{key_prefix}Identifiers"
         )

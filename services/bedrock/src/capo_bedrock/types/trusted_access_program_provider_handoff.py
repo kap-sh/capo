@@ -22,7 +22,7 @@ class TrustedAccessProgramProviderHandoff(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrustedAccessProgramProviderHandoff:
+def _deserialize_json(data: dict) -> TrustedAccessProgramProviderHandoff:
     out: TrustedAccessProgramProviderHandoff = {}  # type: ignore[typeddict-item]
     if data.get("enrollmentUrl") is not None:
         out["enrollment_url"] = data["enrollmentUrl"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> TrustedAccessProgramProviderHandoff:
         import capo_bedrock.types.timestamp
 
         out["application_token_expires_at"] = (
-            capo_bedrock.types.timestamp.deserialize_json(
+            capo_bedrock.types.timestamp._deserialize_json(
                 data["applicationTokenExpiresAt"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> TrustedAccessProgramProviderHandoff:
     return out
 
 
-def redact_sensitive(value: TrustedAccessProgramProviderHandoff) -> dict[str, Any]:
+def _redact_sensitive(value: TrustedAccessProgramProviderHandoff) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "application_token" in value:
         out["application_token"] = "*** Sensitive Data Redacted ***"

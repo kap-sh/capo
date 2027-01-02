@@ -11,12 +11,14 @@ DataSourceSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataSourceSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> DataSourceSummaryList:
     import capo_kendra.types.data_source_summary
 
     out: DataSourceSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kendra.types.data_source_summary.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_kendra.types.data_source_summary._deserialize_aws_json_1_1(item)
+        )
     return out

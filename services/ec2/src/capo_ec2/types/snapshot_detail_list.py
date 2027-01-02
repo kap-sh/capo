@@ -11,25 +11,25 @@ SnapshotDetailList: TypeAlias = list["capo_ec2.types.snapshot_detail.SnapshotDet
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SnapshotDetailList:
+def _deserialize_ec2_query(el: Element) -> SnapshotDetailList:
     import capo_ec2.types.snapshot_detail
 
     out: SnapshotDetailList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.snapshot_detail.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.snapshot_detail._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SnapshotDetailList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SnapshotDetailList:
     import capo_ec2.types.snapshot_detail
 
     out: SnapshotDetailList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.snapshot_detail.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.snapshot_detail._deserialize_ec2_query(child))
     return out
 
 
-def redact_sensitive(value: SnapshotDetailList) -> list[Any]:
+def _redact_sensitive(value: SnapshotDetailList) -> list[Any]:
     import capo_ec2.types.snapshot_detail
 
-    return [capo_ec2.types.snapshot_detail.redact_sensitive(item) for item in value]
+    return [capo_ec2.types.snapshot_detail._redact_sensitive(item) for item in value]

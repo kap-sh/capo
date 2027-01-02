@@ -17,12 +17,14 @@ class ListWebhooksResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWebhooksResult:
+def _deserialize_json(data: dict) -> ListWebhooksResult:
     out: ListWebhooksResult = {}  # type: ignore[typeddict-item]
     if data.get("webhooks") is not None:
         import capo_amplify.types.webhooks
 
-        out["webhooks"] = capo_amplify.types.webhooks.deserialize_json(data["webhooks"])
+        out["webhooks"] = capo_amplify.types.webhooks._deserialize_json(
+            data["webhooks"]
+        )
     else:
         out["webhooks"] = []
     if data.get("nextToken") is not None:

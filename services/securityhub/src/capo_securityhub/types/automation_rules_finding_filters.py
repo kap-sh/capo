@@ -165,127 +165,131 @@ class AutomationRulesFindingFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationRulesFindingFilters) -> dict:
+def _serialize_json(value: AutomationRulesFindingFilters) -> dict:
     out: dict = {}
     if "product_arn" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["ProductArn"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["ProductArn"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["product_arn"]
         )
     if "aws_account_id" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["AwsAccountId"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["AwsAccountId"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["aws_account_id"]
         )
     if "id" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["Id"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["Id"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["id"]
         )
     if "generator_id" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["GeneratorId"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["GeneratorId"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["generator_id"]
         )
     if "type" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["Type"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["Type"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["type"]
         )
     if "first_observed_at" in value:
         import capo_securityhub.types.date_filter_list
 
-        out["FirstObservedAt"] = capo_securityhub.types.date_filter_list.serialize_json(
-            value["first_observed_at"]
+        out["FirstObservedAt"] = (
+            capo_securityhub.types.date_filter_list._serialize_json(
+                value["first_observed_at"]
+            )
         )
     if "last_observed_at" in value:
         import capo_securityhub.types.date_filter_list
 
-        out["LastObservedAt"] = capo_securityhub.types.date_filter_list.serialize_json(
+        out["LastObservedAt"] = capo_securityhub.types.date_filter_list._serialize_json(
             value["last_observed_at"]
         )
     if "created_at" in value:
         import capo_securityhub.types.date_filter_list
 
-        out["CreatedAt"] = capo_securityhub.types.date_filter_list.serialize_json(
+        out["CreatedAt"] = capo_securityhub.types.date_filter_list._serialize_json(
             value["created_at"]
         )
     if "updated_at" in value:
         import capo_securityhub.types.date_filter_list
 
-        out["UpdatedAt"] = capo_securityhub.types.date_filter_list.serialize_json(
+        out["UpdatedAt"] = capo_securityhub.types.date_filter_list._serialize_json(
             value["updated_at"]
         )
     if "confidence" in value:
         import capo_securityhub.types.number_filter_list
 
-        out["Confidence"] = capo_securityhub.types.number_filter_list.serialize_json(
+        out["Confidence"] = capo_securityhub.types.number_filter_list._serialize_json(
             value["confidence"]
         )
     if "criticality" in value:
         import capo_securityhub.types.number_filter_list
 
-        out["Criticality"] = capo_securityhub.types.number_filter_list.serialize_json(
+        out["Criticality"] = capo_securityhub.types.number_filter_list._serialize_json(
             value["criticality"]
         )
     if "title" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["Title"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["Title"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["title"]
         )
     if "description" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["Description"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["Description"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["description"]
         )
     if "source_url" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["SourceUrl"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["SourceUrl"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["source_url"]
         )
     if "product_name" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["ProductName"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["ProductName"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["product_name"]
         )
     if "company_name" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["CompanyName"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["CompanyName"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["company_name"]
         )
     if "severity_label" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["SeverityLabel"] = capo_securityhub.types.string_filter_list.serialize_json(
-            value["severity_label"]
+        out["SeverityLabel"] = (
+            capo_securityhub.types.string_filter_list._serialize_json(
+                value["severity_label"]
+            )
         )
     if "resource_type" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["ResourceType"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["ResourceType"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["resource_type"]
         )
     if "resource_id" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["ResourceId"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["ResourceId"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["resource_id"]
         )
     if "resource_partition" in value:
         import capo_securityhub.types.string_filter_list
 
         out["ResourcePartition"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["resource_partition"]
             )
         )
@@ -293,21 +297,21 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["ResourceRegion"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["resource_region"]
             )
         )
     if "resource_tags" in value:
         import capo_securityhub.types.map_filter_list
 
-        out["ResourceTags"] = capo_securityhub.types.map_filter_list.serialize_json(
+        out["ResourceTags"] = capo_securityhub.types.map_filter_list._serialize_json(
             value["resource_tags"]
         )
     if "resource_details_other" in value:
         import capo_securityhub.types.map_filter_list
 
         out["ResourceDetailsOther"] = (
-            capo_securityhub.types.map_filter_list.serialize_json(
+            capo_securityhub.types.map_filter_list._serialize_json(
                 value["resource_details_other"]
             )
         )
@@ -315,7 +319,7 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["ComplianceStatus"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["compliance_status"]
             )
         )
@@ -323,7 +327,7 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["ComplianceSecurityControlId"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["compliance_security_control_id"]
             )
         )
@@ -331,7 +335,7 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["ComplianceAssociatedStandardsId"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["compliance_associated_standards_id"]
             )
         )
@@ -339,7 +343,7 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["VerificationState"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["verification_state"]
             )
         )
@@ -347,21 +351,21 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["WorkflowStatus"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["workflow_status"]
             )
         )
     if "record_state" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["RecordState"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["RecordState"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["record_state"]
         )
     if "related_findings_product_arn" in value:
         import capo_securityhub.types.string_filter_list
 
         out["RelatedFindingsProductArn"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["related_findings_product_arn"]
             )
         )
@@ -369,33 +373,35 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["RelatedFindingsId"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["related_findings_id"]
             )
         )
     if "note_text" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["NoteText"] = capo_securityhub.types.string_filter_list.serialize_json(
+        out["NoteText"] = capo_securityhub.types.string_filter_list._serialize_json(
             value["note_text"]
         )
     if "note_updated_at" in value:
         import capo_securityhub.types.date_filter_list
 
-        out["NoteUpdatedAt"] = capo_securityhub.types.date_filter_list.serialize_json(
+        out["NoteUpdatedAt"] = capo_securityhub.types.date_filter_list._serialize_json(
             value["note_updated_at"]
         )
     if "note_updated_by" in value:
         import capo_securityhub.types.string_filter_list
 
-        out["NoteUpdatedBy"] = capo_securityhub.types.string_filter_list.serialize_json(
-            value["note_updated_by"]
+        out["NoteUpdatedBy"] = (
+            capo_securityhub.types.string_filter_list._serialize_json(
+                value["note_updated_by"]
+            )
         )
     if "user_defined_fields" in value:
         import capo_securityhub.types.map_filter_list
 
         out["UserDefinedFields"] = (
-            capo_securityhub.types.map_filter_list.serialize_json(
+            capo_securityhub.types.map_filter_list._serialize_json(
                 value["user_defined_fields"]
             )
         )
@@ -403,7 +409,7 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["ResourceApplicationArn"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["resource_application_arn"]
             )
         )
@@ -411,7 +417,7 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["ResourceApplicationName"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["resource_application_name"]
             )
         )
@@ -419,7 +425,7 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["AwsAccountName"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["aws_account_name"]
             )
         )
@@ -427,7 +433,7 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["ResourceProvider"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["resource_provider"]
             )
         )
@@ -435,7 +441,7 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["ResourceOwnerAccountId"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["resource_owner_account_id"]
             )
         )
@@ -443,54 +449,56 @@ def serialize_json(value: AutomationRulesFindingFilters) -> dict:
         import capo_securityhub.types.string_filter_list
 
         out["ResourceOwnerOrgId"] = (
-            capo_securityhub.types.string_filter_list.serialize_json(
+            capo_securityhub.types.string_filter_list._serialize_json(
                 value["resource_owner_org_id"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
+def _deserialize_json(data: dict) -> AutomationRulesFindingFilters:
     out: AutomationRulesFindingFilters = {}  # type: ignore[typeddict-item]
     if data.get("ProductArn") is not None:
         import capo_securityhub.types.string_filter_list
 
-        out["product_arn"] = capo_securityhub.types.string_filter_list.deserialize_json(
-            data["ProductArn"]
+        out["product_arn"] = (
+            capo_securityhub.types.string_filter_list._deserialize_json(
+                data["ProductArn"]
+            )
         )
     if data.get("AwsAccountId") is not None:
         import capo_securityhub.types.string_filter_list
 
         out["aws_account_id"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["AwsAccountId"]
             )
         )
     if data.get("Id") is not None:
         import capo_securityhub.types.string_filter_list
 
-        out["id"] = capo_securityhub.types.string_filter_list.deserialize_json(
+        out["id"] = capo_securityhub.types.string_filter_list._deserialize_json(
             data["Id"]
         )
     if data.get("GeneratorId") is not None:
         import capo_securityhub.types.string_filter_list
 
         out["generator_id"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["GeneratorId"]
             )
         )
     if data.get("Type") is not None:
         import capo_securityhub.types.string_filter_list
 
-        out["type"] = capo_securityhub.types.string_filter_list.deserialize_json(
+        out["type"] = capo_securityhub.types.string_filter_list._deserialize_json(
             data["Type"]
         )
     if data.get("FirstObservedAt") is not None:
         import capo_securityhub.types.date_filter_list
 
         out["first_observed_at"] = (
-            capo_securityhub.types.date_filter_list.deserialize_json(
+            capo_securityhub.types.date_filter_list._deserialize_json(
                 data["FirstObservedAt"]
             )
         )
@@ -498,57 +506,61 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.date_filter_list
 
         out["last_observed_at"] = (
-            capo_securityhub.types.date_filter_list.deserialize_json(
+            capo_securityhub.types.date_filter_list._deserialize_json(
                 data["LastObservedAt"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_securityhub.types.date_filter_list
 
-        out["created_at"] = capo_securityhub.types.date_filter_list.deserialize_json(
+        out["created_at"] = capo_securityhub.types.date_filter_list._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.date_filter_list
 
-        out["updated_at"] = capo_securityhub.types.date_filter_list.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.date_filter_list._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("Confidence") is not None:
         import capo_securityhub.types.number_filter_list
 
-        out["confidence"] = capo_securityhub.types.number_filter_list.deserialize_json(
+        out["confidence"] = capo_securityhub.types.number_filter_list._deserialize_json(
             data["Confidence"]
         )
     if data.get("Criticality") is not None:
         import capo_securityhub.types.number_filter_list
 
-        out["criticality"] = capo_securityhub.types.number_filter_list.deserialize_json(
-            data["Criticality"]
+        out["criticality"] = (
+            capo_securityhub.types.number_filter_list._deserialize_json(
+                data["Criticality"]
+            )
         )
     if data.get("Title") is not None:
         import capo_securityhub.types.string_filter_list
 
-        out["title"] = capo_securityhub.types.string_filter_list.deserialize_json(
+        out["title"] = capo_securityhub.types.string_filter_list._deserialize_json(
             data["Title"]
         )
     if data.get("Description") is not None:
         import capo_securityhub.types.string_filter_list
 
-        out["description"] = capo_securityhub.types.string_filter_list.deserialize_json(
-            data["Description"]
+        out["description"] = (
+            capo_securityhub.types.string_filter_list._deserialize_json(
+                data["Description"]
+            )
         )
     if data.get("SourceUrl") is not None:
         import capo_securityhub.types.string_filter_list
 
-        out["source_url"] = capo_securityhub.types.string_filter_list.deserialize_json(
+        out["source_url"] = capo_securityhub.types.string_filter_list._deserialize_json(
             data["SourceUrl"]
         )
     if data.get("ProductName") is not None:
         import capo_securityhub.types.string_filter_list
 
         out["product_name"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ProductName"]
             )
         )
@@ -556,7 +568,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["company_name"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["CompanyName"]
             )
         )
@@ -564,7 +576,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["severity_label"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["SeverityLabel"]
             )
         )
@@ -572,21 +584,23 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["resource_type"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ResourceType"]
             )
         )
     if data.get("ResourceId") is not None:
         import capo_securityhub.types.string_filter_list
 
-        out["resource_id"] = capo_securityhub.types.string_filter_list.deserialize_json(
-            data["ResourceId"]
+        out["resource_id"] = (
+            capo_securityhub.types.string_filter_list._deserialize_json(
+                data["ResourceId"]
+            )
         )
     if data.get("ResourcePartition") is not None:
         import capo_securityhub.types.string_filter_list
 
         out["resource_partition"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ResourcePartition"]
             )
         )
@@ -594,21 +608,21 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["resource_region"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ResourceRegion"]
             )
         )
     if data.get("ResourceTags") is not None:
         import capo_securityhub.types.map_filter_list
 
-        out["resource_tags"] = capo_securityhub.types.map_filter_list.deserialize_json(
+        out["resource_tags"] = capo_securityhub.types.map_filter_list._deserialize_json(
             data["ResourceTags"]
         )
     if data.get("ResourceDetailsOther") is not None:
         import capo_securityhub.types.map_filter_list
 
         out["resource_details_other"] = (
-            capo_securityhub.types.map_filter_list.deserialize_json(
+            capo_securityhub.types.map_filter_list._deserialize_json(
                 data["ResourceDetailsOther"]
             )
         )
@@ -616,7 +630,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["compliance_status"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ComplianceStatus"]
             )
         )
@@ -624,7 +638,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["compliance_security_control_id"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ComplianceSecurityControlId"]
             )
         )
@@ -632,7 +646,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["compliance_associated_standards_id"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ComplianceAssociatedStandardsId"]
             )
         )
@@ -640,7 +654,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["verification_state"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["VerificationState"]
             )
         )
@@ -648,7 +662,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["workflow_status"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["WorkflowStatus"]
             )
         )
@@ -656,7 +670,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["record_state"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["RecordState"]
             )
         )
@@ -664,7 +678,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["related_findings_product_arn"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["RelatedFindingsProductArn"]
             )
         )
@@ -672,21 +686,21 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["related_findings_id"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["RelatedFindingsId"]
             )
         )
     if data.get("NoteText") is not None:
         import capo_securityhub.types.string_filter_list
 
-        out["note_text"] = capo_securityhub.types.string_filter_list.deserialize_json(
+        out["note_text"] = capo_securityhub.types.string_filter_list._deserialize_json(
             data["NoteText"]
         )
     if data.get("NoteUpdatedAt") is not None:
         import capo_securityhub.types.date_filter_list
 
         out["note_updated_at"] = (
-            capo_securityhub.types.date_filter_list.deserialize_json(
+            capo_securityhub.types.date_filter_list._deserialize_json(
                 data["NoteUpdatedAt"]
             )
         )
@@ -694,7 +708,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["note_updated_by"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["NoteUpdatedBy"]
             )
         )
@@ -702,7 +716,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.map_filter_list
 
         out["user_defined_fields"] = (
-            capo_securityhub.types.map_filter_list.deserialize_json(
+            capo_securityhub.types.map_filter_list._deserialize_json(
                 data["UserDefinedFields"]
             )
         )
@@ -710,7 +724,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["resource_application_arn"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ResourceApplicationArn"]
             )
         )
@@ -718,7 +732,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["resource_application_name"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ResourceApplicationName"]
             )
         )
@@ -726,7 +740,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["aws_account_name"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["AwsAccountName"]
             )
         )
@@ -734,7 +748,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["resource_provider"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ResourceProvider"]
             )
         )
@@ -742,7 +756,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["resource_owner_account_id"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ResourceOwnerAccountId"]
             )
         )
@@ -750,7 +764,7 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFilters:
         import capo_securityhub.types.string_filter_list
 
         out["resource_owner_org_id"] = (
-            capo_securityhub.types.string_filter_list.deserialize_json(
+            capo_securityhub.types.string_filter_list._deserialize_json(
                 data["ResourceOwnerOrgId"]
             )
         )

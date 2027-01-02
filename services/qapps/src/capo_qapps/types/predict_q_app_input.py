@@ -19,12 +19,12 @@ class PredictQAppInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictQAppInput) -> dict:
+def _serialize_json(value: PredictQAppInput) -> dict:
     out: dict = {}
     if "options" in value:
         import capo_qapps.types.predict_q_app_input_options
 
-        out["options"] = capo_qapps.types.predict_q_app_input_options.serialize_json(
+        out["options"] = capo_qapps.types.predict_q_app_input_options._serialize_json(
             value["options"]
         )
     return out

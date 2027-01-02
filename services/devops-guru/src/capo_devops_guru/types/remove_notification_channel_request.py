@@ -14,6 +14,6 @@ class RemoveNotificationChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveNotificationChannelRequest) -> dict:
+def _serialize_json(value: RemoveNotificationChannelRequest) -> dict:
     out: dict = {}
     return out

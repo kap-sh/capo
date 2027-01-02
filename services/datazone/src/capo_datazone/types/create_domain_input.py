@@ -34,7 +34,7 @@ class CreateDomainInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainInput) -> dict:
+def _serialize_json(value: CreateDomainInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: CreateDomainInput) -> dict:
     if "single_sign_on" in value:
         import capo_datazone.types.single_sign_on
 
-        out["singleSignOn"] = capo_datazone.types.single_sign_on.serialize_json(
+        out["singleSignOn"] = capo_datazone.types.single_sign_on._serialize_json(
             value["single_sign_on"]
         )
     if "domain_execution_role" in value:
@@ -52,11 +52,11 @@ def serialize_json(value: CreateDomainInput) -> dict:
     if "tags" in value:
         import capo_datazone.types.tags
 
-        out["tags"] = capo_datazone.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_datazone.types.tags._serialize_json(value["tags"])
     if "domain_version" in value:
         import capo_datazone.types.domain_version
 
-        out["domainVersion"] = capo_datazone.types.domain_version.serialize_json(
+        out["domainVersion"] = capo_datazone.types.domain_version._serialize_json(
             value["domain_version"]
         )
     if "service_role" in value:

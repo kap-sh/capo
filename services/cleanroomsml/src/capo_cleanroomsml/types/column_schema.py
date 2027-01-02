@@ -17,18 +17,18 @@ class ColumnSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnSchema) -> dict:
+def _serialize_json(value: ColumnSchema) -> dict:
     out: dict = {}
     out["columnName"] = value["column_name"]
     import capo_cleanroomsml.types.column_type_list
 
-    out["columnTypes"] = capo_cleanroomsml.types.column_type_list.serialize_json(
+    out["columnTypes"] = capo_cleanroomsml.types.column_type_list._serialize_json(
         value["column_types"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnSchema:
+def _deserialize_json(data: dict) -> ColumnSchema:
     out: ColumnSchema = {}  # type: ignore[typeddict-item]
     if data.get("columnName") is not None:
         out["column_name"] = data["columnName"]
@@ -37,8 +37,10 @@ def deserialize_json(data: dict) -> ColumnSchema:
     if data.get("columnTypes") is not None:
         import capo_cleanroomsml.types.column_type_list
 
-        out["column_types"] = capo_cleanroomsml.types.column_type_list.deserialize_json(
-            data["columnTypes"]
+        out["column_types"] = (
+            capo_cleanroomsml.types.column_type_list._deserialize_json(
+                data["columnTypes"]
+            )
         )
     else:
         out["column_types"] = []

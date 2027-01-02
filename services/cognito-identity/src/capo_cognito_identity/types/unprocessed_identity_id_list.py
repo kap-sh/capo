@@ -11,7 +11,7 @@ UnprocessedIdentityIdList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UnprocessedIdentityIdList:
+def _deserialize_aws_json_1_1(data: list) -> UnprocessedIdentityIdList:
     import capo_cognito_identity.types.unprocessed_identity_id
 
     out: UnprocessedIdentityIdList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> UnprocessedIdentityIdList:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity.types.unprocessed_identity_id.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.unprocessed_identity_id._deserialize_aws_json_1_1(
                 item
             )
         )

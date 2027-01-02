@@ -22,7 +22,7 @@ class RecipeVersionErrorDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecipeVersionErrorDetail:
+def _deserialize_json(data: dict) -> RecipeVersionErrorDetail:
     out: RecipeVersionErrorDetail = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]

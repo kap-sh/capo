@@ -270,7 +270,7 @@ class AsyncElasticsearchServiceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncElasticsearchServiceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -340,7 +340,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptInboundCrossClusterSearchConnection"),
         )
@@ -390,7 +390,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTags")
         )
         input_: capo_elasticsearch_service.types.add_tags_request.AddTagsRequest = {
@@ -444,7 +444,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociatePackage")
         )
         input_: capo_elasticsearch_service.types.associate_package_request.AssociatePackageRequest = {
@@ -498,7 +498,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeVpcEndpointAccess")
         )
         input_: capo_elasticsearch_service.types.authorize_vpc_endpoint_access_request.AuthorizeVpcEndpointAccessRequest = {
@@ -551,7 +551,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelDomainConfigChange")
         )
         input_: capo_elasticsearch_service.types.cancel_domain_config_change_request.CancelDomainConfigChangeRequest = {
@@ -602,7 +602,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelElasticsearchServiceSoftwareUpdate"),
         )
@@ -738,11 +738,11 @@ class AsyncElasticsearchServiceClient:
         ) -> dict[str, Any]:
             import capo_elasticsearch_service.types.create_elasticsearch_domain_request
 
-            return capo_elasticsearch_service.types.create_elasticsearch_domain_request.redact_sensitive(
+            return capo_elasticsearch_service.types.create_elasticsearch_domain_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateElasticsearchDomain", redact_input=_redact_input),
         )
@@ -838,7 +838,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateOutboundCrossClusterSearchConnection"),
         )
@@ -903,7 +903,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePackage")
         )
         input_: capo_elasticsearch_service.types.create_package_request.CreatePackageRequest = {
@@ -964,7 +964,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcEndpoint")
         )
         input_: capo_elasticsearch_service.types.create_vpc_endpoint_request.CreateVpcEndpointRequest = {
@@ -1016,7 +1016,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteElasticsearchDomain")
         )
         input_: capo_elasticsearch_service.types.delete_elasticsearch_domain_request.DeleteElasticsearchDomainRequest = {
@@ -1058,7 +1058,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteElasticsearchServiceRole")
         )
 
@@ -1102,7 +1102,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteInboundCrossClusterSearchConnection"),
         )
@@ -1150,7 +1150,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteOutboundCrossClusterSearchConnection"),
         )
@@ -1204,7 +1204,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePackage")
         )
         input_: capo_elasticsearch_service.types.delete_package_request.DeletePackageRequest = {
@@ -1253,7 +1253,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcEndpoint")
         )
         input_: capo_elasticsearch_service.types.delete_vpc_endpoint_request.DeleteVpcEndpointRequest = {
@@ -1310,7 +1310,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomainAutoTunes")
         )
         input_: capo_elasticsearch_service.types.describe_domain_auto_tunes_request.DescribeDomainAutoTunesRequest = {
@@ -1391,7 +1391,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomainChangeProgress")
         )
         input_: capo_elasticsearch_service.types.describe_domain_change_progress_request.DescribeDomainChangeProgressRequest = {
@@ -1442,7 +1442,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeElasticsearchDomain")
         )
         input_: capo_elasticsearch_service.types.describe_elasticsearch_domain_request.DescribeElasticsearchDomainRequest = {
@@ -1491,7 +1491,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeElasticsearchDomainConfig")
         )
         input_: capo_elasticsearch_service.types.describe_elasticsearch_domain_config_request.DescribeElasticsearchDomainConfigRequest = {
@@ -1539,7 +1539,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeElasticsearchDomains")
         )
         input_: capo_elasticsearch_service.types.describe_elasticsearch_domains_request.DescribeElasticsearchDomainsRequest = {
@@ -1596,7 +1596,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeElasticsearchInstanceTypeLimits"),
         )
@@ -1657,7 +1657,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeInboundCrossClusterSearchConnections"),
         )
@@ -1747,7 +1747,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeOutboundCrossClusterSearchConnections"),
         )
@@ -1840,7 +1840,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePackages")
         )
         input_: capo_elasticsearch_service.types.describe_packages_request.DescribePackagesRequest = {}
@@ -1931,7 +1931,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeReservedElasticsearchInstanceOfferings"),
         )
@@ -2025,7 +2025,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedElasticsearchInstances")
         )
         input_: capo_elasticsearch_service.types.describe_reserved_elasticsearch_instances_request.DescribeReservedElasticsearchInstancesRequest = {}
@@ -2108,7 +2108,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcEndpoints")
         )
         input_: capo_elasticsearch_service.types.describe_vpc_endpoints_request.DescribeVpcEndpointsRequest = {
@@ -2161,7 +2161,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DissociatePackage")
         )
         input_: capo_elasticsearch_service.types.dissociate_package_request.DissociatePackageRequest = {
@@ -2211,7 +2211,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCompatibleElasticsearchVersions")
         )
         input_: capo_elasticsearch_service.types.get_compatible_elasticsearch_versions_request.GetCompatibleElasticsearchVersionsRequest = {}
@@ -2269,7 +2269,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPackageVersionHistory")
         )
         input_: capo_elasticsearch_service.types.get_package_version_history_request.GetPackageVersionHistoryRequest = {
@@ -2352,7 +2352,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUpgradeHistory")
         )
         input_: capo_elasticsearch_service.types.get_upgrade_history_request.GetUpgradeHistoryRequest = {
@@ -2429,7 +2429,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUpgradeStatus")
         )
         input_: capo_elasticsearch_service.types.get_upgrade_status_request.GetUpgradeStatusRequest = {
@@ -2478,7 +2478,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainNames")
         )
         input_: capo_elasticsearch_service.types.list_domain_names_request.ListDomainNamesRequest = {}
@@ -2536,7 +2536,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainsForPackage")
         )
         input_: capo_elasticsearch_service.types.list_domains_for_package_request.ListDomainsForPackageRequest = {
@@ -2627,7 +2627,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListElasticsearchInstanceTypes")
         )
         input_: capo_elasticsearch_service.types.list_elasticsearch_instance_types_request.ListElasticsearchInstanceTypesRequest = {
@@ -2717,7 +2717,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListElasticsearchVersions")
         )
         input_: capo_elasticsearch_service.types.list_elasticsearch_versions_request.ListElasticsearchVersionsRequest = {}
@@ -2801,7 +2801,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackagesForDomain")
         )
         input_: capo_elasticsearch_service.types.list_packages_for_domain_request.ListPackagesForDomainRequest = {
@@ -2880,7 +2880,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_elasticsearch_service.types.list_tags_request.ListTagsRequest = {
@@ -2933,7 +2933,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcEndpointAccess")
         )
         input_: capo_elasticsearch_service.types.list_vpc_endpoint_access_request.ListVpcEndpointAccessRequest = {
@@ -2985,7 +2985,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcEndpoints")
         )
         input_: capo_elasticsearch_service.types.list_vpc_endpoints_request.ListVpcEndpointsRequest = {}
@@ -3038,7 +3038,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcEndpointsForDomain")
         )
         input_: capo_elasticsearch_service.types.list_vpc_endpoints_for_domain_request.ListVpcEndpointsForDomainRequest = {
@@ -3097,7 +3097,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PurchaseReservedElasticsearchInstanceOffering"),
         )
@@ -3148,7 +3148,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RejectInboundCrossClusterSearchConnection"),
         )
@@ -3197,7 +3197,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTags")
         )
         input_: capo_elasticsearch_service.types.remove_tags_request.RemoveTagsRequest = {
@@ -3250,7 +3250,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeVpcEndpointAccess")
         )
         input_: capo_elasticsearch_service.types.revoke_vpc_endpoint_access_request.RevokeVpcEndpointAccessRequest = {
@@ -3300,7 +3300,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartElasticsearchServiceSoftwareUpdate"),
         )
@@ -3363,7 +3363,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClone")
         )
         input_: capo_elasticsearch_service.types.update_clone_request.UpdateCloneRequest = {
@@ -3499,11 +3499,11 @@ class AsyncElasticsearchServiceClient:
         ) -> dict[str, Any]:
             import capo_elasticsearch_service.types.update_elasticsearch_domain_config_request
 
-            return capo_elasticsearch_service.types.update_elasticsearch_domain_config_request.redact_sensitive(
+            return capo_elasticsearch_service.types.update_elasticsearch_domain_config_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateElasticsearchDomainConfig", redact_input=_redact_input
@@ -3608,7 +3608,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePackage")
         )
         input_: capo_elasticsearch_service.types.update_package_request.UpdatePackageRequest = {
@@ -3666,7 +3666,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVpcEndpoint")
         )
         input_: capo_elasticsearch_service.types.update_vpc_endpoint_request.UpdateVpcEndpointRequest = {
@@ -3727,7 +3727,7 @@ class AsyncElasticsearchServiceClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpgradeElasticsearchDomain")
         )
         input_: capo_elasticsearch_service.types.upgrade_elasticsearch_domain_request.UpgradeElasticsearchDomainRequest = {

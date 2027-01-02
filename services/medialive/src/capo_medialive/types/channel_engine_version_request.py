@@ -14,7 +14,7 @@ class ChannelEngineVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelEngineVersionRequest) -> dict:
+def _serialize_json(value: ChannelEngineVersionRequest) -> dict:
     out: dict = {}
     if "version" in value:
         out["version"] = value["version"]

@@ -11,24 +11,24 @@ ServiceLifecycleList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ServiceLifecycleList:
+def _deserialize_aws_json_1_1(data: list) -> ServiceLifecycleList:
     import capo_health.types.service_lifecycle
 
     out: ServiceLifecycleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_health.types.service_lifecycle.deserialize_aws_json_1_1(item))
+        out.append(capo_health.types.service_lifecycle._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ServiceLifecycleList:
+def _deserialize_cbor(data: list) -> ServiceLifecycleList:
     import capo_health.types.service_lifecycle
 
     out: ServiceLifecycleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_health.types.service_lifecycle.deserialize_cbor(item))
+        out.append(capo_health.types.service_lifecycle._deserialize_cbor(item))
     return out

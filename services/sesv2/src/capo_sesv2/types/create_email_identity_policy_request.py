@@ -20,7 +20,7 @@ class CreateEmailIdentityPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEmailIdentityPolicyRequest) -> dict:
+def _serialize_json(value: CreateEmailIdentityPolicyRequest) -> dict:
     out: dict = {}
     out["Policy"] = value["policy"]
     return out

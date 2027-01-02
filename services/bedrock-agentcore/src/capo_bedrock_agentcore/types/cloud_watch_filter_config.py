@@ -26,13 +26,13 @@ class CloudWatchFilterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchFilterConfig) -> dict:
+def _serialize_json(value: CloudWatchFilterConfig) -> dict:
     out: dict = {}
     if "session_ids" in value:
         import capo_bedrock_agentcore.types.evaluation_string_list
 
         out["sessionIds"] = (
-            capo_bedrock_agentcore.types.evaluation_string_list.serialize_json(
+            capo_bedrock_agentcore.types.evaluation_string_list._serialize_json(
                 value["session_ids"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: CloudWatchFilterConfig) -> dict:
         import capo_bedrock_agentcore.types.session_filter_config
 
         out["timeRange"] = (
-            capo_bedrock_agentcore.types.session_filter_config.serialize_json(
+            capo_bedrock_agentcore.types.session_filter_config._serialize_json(
                 value["time_range"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: CloudWatchFilterConfig) -> dict:
         import capo_bedrock_agentcore.types.session_trace_ids_list
 
         out["sessionTraceIds"] = (
-            capo_bedrock_agentcore.types.session_trace_ids_list.serialize_json(
+            capo_bedrock_agentcore.types.session_trace_ids_list._serialize_json(
                 value["session_trace_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchFilterConfig:
+def _deserialize_json(data: dict) -> CloudWatchFilterConfig:
     out: CloudWatchFilterConfig = {}  # type: ignore[typeddict-item]
     if data.get("sessionIds") is not None:
         import capo_bedrock_agentcore.types.evaluation_string_list
 
         out["session_ids"] = (
-            capo_bedrock_agentcore.types.evaluation_string_list.deserialize_json(
+            capo_bedrock_agentcore.types.evaluation_string_list._deserialize_json(
                 data["sessionIds"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> CloudWatchFilterConfig:
         import capo_bedrock_agentcore.types.session_filter_config
 
         out["time_range"] = (
-            capo_bedrock_agentcore.types.session_filter_config.deserialize_json(
+            capo_bedrock_agentcore.types.session_filter_config._deserialize_json(
                 data["timeRange"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> CloudWatchFilterConfig:
         import capo_bedrock_agentcore.types.session_trace_ids_list
 
         out["session_trace_ids"] = (
-            capo_bedrock_agentcore.types.session_trace_ids_list.deserialize_json(
+            capo_bedrock_agentcore.types.session_trace_ids_list._deserialize_json(
                 data["sessionTraceIds"]
             )
         )

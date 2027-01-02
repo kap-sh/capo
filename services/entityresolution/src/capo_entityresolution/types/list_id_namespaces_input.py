@@ -16,6 +16,6 @@ class ListIdNamespacesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIdNamespacesInput) -> dict:
+def _serialize_json(value: ListIdNamespacesInput) -> dict:
     out: dict = {}
     return out

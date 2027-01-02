@@ -13,7 +13,7 @@ VolumeToSizeMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VolumeToSizeMap:
+def _deserialize_json(data: dict) -> VolumeToSizeMap:
     out: VolumeToSizeMap = {}
     for key, value in data.items():
         if value is None:

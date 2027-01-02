@@ -32,7 +32,7 @@ class CreateAccessTokenInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessTokenInput) -> dict:
+def _serialize_json(value: CreateAccessTokenInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -40,7 +40,7 @@ def serialize_json(value: CreateAccessTokenInput) -> dict:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["expiresAt"] = (
-            capo_route53globalresolver.types.iso8601_time_string.serialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._serialize_json(
                 value["expires_at"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: CreateAccessTokenInput) -> dict:
     if "tags" in value:
         import capo_route53globalresolver.types.tags
 
-        out["tags"] = capo_route53globalresolver.types.tags.serialize_json(
+        out["tags"] = capo_route53globalresolver.types.tags._serialize_json(
             value["tags"]
         )
     return out

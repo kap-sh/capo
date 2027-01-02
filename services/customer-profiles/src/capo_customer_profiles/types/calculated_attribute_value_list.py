@@ -11,7 +11,7 @@ CalculatedAttributeValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CalculatedAttributeValueList:
+def _deserialize_json(data: list) -> CalculatedAttributeValueList:
     import capo_customer_profiles.types.calculated_attribute_value
 
     out: CalculatedAttributeValueList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CalculatedAttributeValueList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.calculated_attribute_value.deserialize_json(
+            capo_customer_profiles.types.calculated_attribute_value._deserialize_json(
                 item
             )
         )

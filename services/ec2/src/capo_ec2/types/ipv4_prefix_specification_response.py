@@ -16,7 +16,7 @@ class Ipv4PrefixSpecificationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Ipv4PrefixSpecificationResponse:
+def _deserialize_ec2_query(el: Element) -> Ipv4PrefixSpecificationResponse:
     out: Ipv4PrefixSpecificationResponse = {}  # type: ignore[typeddict-item]
     child_ipv4_prefix = el.find("ipv4Prefix")
     if child_ipv4_prefix is not None:

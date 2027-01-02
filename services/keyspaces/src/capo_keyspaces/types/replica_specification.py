@@ -24,7 +24,7 @@ class ReplicaSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaSpecification) -> dict:
+def _serialize_aws_json_1_0(value: ReplicaSpecification) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     if "read_capacity_units" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: ReplicaSpecification) -> dict:
         import capo_keyspaces.types.auto_scaling_settings
 
         out["readCapacityAutoScaling"] = (
-            capo_keyspaces.types.auto_scaling_settings.serialize_aws_json_1_0(
+            capo_keyspaces.types.auto_scaling_settings._serialize_aws_json_1_0(
                 value["read_capacity_auto_scaling"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: ReplicaSpecification) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReplicaSpecification) -> dict:
+def _serialize_cbor(value: ReplicaSpecification) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     if "read_capacity_units" in value:
@@ -50,7 +50,7 @@ def serialize_cbor(value: ReplicaSpecification) -> dict:
         import capo_keyspaces.types.auto_scaling_settings
 
         out["readCapacityAutoScaling"] = (
-            capo_keyspaces.types.auto_scaling_settings.serialize_cbor(
+            capo_keyspaces.types.auto_scaling_settings._serialize_cbor(
                 value["read_capacity_auto_scaling"]
             )
         )

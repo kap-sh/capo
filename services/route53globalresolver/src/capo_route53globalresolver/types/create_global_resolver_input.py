@@ -43,7 +43,7 @@ class CreateGlobalResolverInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGlobalResolverInput) -> dict:
+def _serialize_json(value: CreateGlobalResolverInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -53,7 +53,7 @@ def serialize_json(value: CreateGlobalResolverInput) -> dict:
         import capo_route53globalresolver.types.global_resolver_ip_address_type
 
         out["ipAddressType"] = (
-            capo_route53globalresolver.types.global_resolver_ip_address_type.serialize_json(
+            capo_route53globalresolver.types.global_resolver_ip_address_type._serialize_json(
                 value["ip_address_type"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: CreateGlobalResolverInput) -> dict:
         import capo_route53globalresolver.types.public_ip_status
 
         out["publicIpStatus"] = (
-            capo_route53globalresolver.types.public_ip_status.serialize_json(
+            capo_route53globalresolver.types.public_ip_status._serialize_json(
                 value["public_ip_status"]
             )
         )
@@ -70,13 +70,13 @@ def serialize_json(value: CreateGlobalResolverInput) -> dict:
         out["observabilityRegion"] = value["observability_region"]
     import capo_route53globalresolver.types.regions
 
-    out["regions"] = capo_route53globalresolver.types.regions.serialize_json(
+    out["regions"] = capo_route53globalresolver.types.regions._serialize_json(
         value["regions"]
     )
     if "tags" in value:
         import capo_route53globalresolver.types.tags
 
-        out["tags"] = capo_route53globalresolver.types.tags.serialize_json(
+        out["tags"] = capo_route53globalresolver.types.tags._serialize_json(
             value["tags"]
         )
     return out

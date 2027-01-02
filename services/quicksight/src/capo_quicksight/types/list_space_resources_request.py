@@ -17,6 +17,6 @@ class ListSpaceResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSpaceResourcesRequest) -> dict:
+def _serialize_json(value: ListSpaceResourcesRequest) -> dict:
     out: dict = {}
     return out

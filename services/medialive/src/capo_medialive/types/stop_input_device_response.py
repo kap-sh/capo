@@ -8,6 +8,6 @@ class StopInputDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopInputDeviceResponse:
+def _deserialize_json(data: dict) -> StopInputDeviceResponse:
     out: StopInputDeviceResponse = {}  # type: ignore[typeddict-item]
     return out

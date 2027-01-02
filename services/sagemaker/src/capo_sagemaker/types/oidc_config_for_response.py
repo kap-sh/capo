@@ -37,7 +37,7 @@ class OidcConfigForResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OidcConfigForResponse:
+def _deserialize_aws_json_1_1(data: dict) -> OidcConfigForResponse:
     out: OidcConfigForResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClientId") is not None:
         out["client_id"] = data["ClientId"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> OidcConfigForResponse:
         import capo_sagemaker.types.authentication_request_extra_params
 
         out["authentication_request_extra_params"] = (
-            capo_sagemaker.types.authentication_request_extra_params.deserialize_aws_json_1_1(
+            capo_sagemaker.types.authentication_request_extra_params._deserialize_aws_json_1_1(
                 data["AuthenticationRequestExtraParams"]
             )
         )

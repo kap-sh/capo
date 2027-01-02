@@ -31,13 +31,13 @@ class CreateSafetyRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSafetyRuleRequest) -> dict:
+def _serialize_json(value: CreateSafetyRuleRequest) -> dict:
     out: dict = {}
     if "assertion_rule" in value:
         import capo_route53_recovery_control_config.types.new_assertion_rule
 
         out["AssertionRule"] = (
-            capo_route53_recovery_control_config.types.new_assertion_rule.serialize_json(
+            capo_route53_recovery_control_config.types.new_assertion_rule._serialize_json(
                 value["assertion_rule"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: CreateSafetyRuleRequest) -> dict:
         import capo_route53_recovery_control_config.types.new_gating_rule
 
         out["GatingRule"] = (
-            capo_route53_recovery_control_config.types.new_gating_rule.serialize_json(
+            capo_route53_recovery_control_config.types.new_gating_rule._serialize_json(
                 value["gating_rule"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: CreateSafetyRuleRequest) -> dict:
         import capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s
 
         out["Tags"] = (
-            capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s.serialize_json(
+            capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s._serialize_json(
                 value["tags"]
             )
         )

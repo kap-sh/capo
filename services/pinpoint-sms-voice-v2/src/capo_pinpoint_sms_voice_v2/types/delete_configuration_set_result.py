@@ -39,7 +39,7 @@ class DeleteConfigurationSetResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteConfigurationSetResult:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteConfigurationSetResult:
     out: DeleteConfigurationSetResult = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSetArn") is not None:
         out["configuration_set_arn"] = data["ConfigurationSetArn"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteConfigurationSetResult:
         import capo_pinpoint_sms_voice_v2.types.event_destination_list
 
         out["event_destinations"] = (
-            capo_pinpoint_sms_voice_v2.types.event_destination_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.event_destination_list._deserialize_aws_json_1_0(
                 data["EventDestinations"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteConfigurationSetResult:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )

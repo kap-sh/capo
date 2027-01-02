@@ -17,7 +17,7 @@ class UpdateServiceSettingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateServiceSettingRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateServiceSettingRequest) -> dict:
     out: dict = {}
     out["SettingId"] = value["setting_id"]
     out["SettingValue"] = value["setting_value"]

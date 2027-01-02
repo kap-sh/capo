@@ -19,17 +19,17 @@ class WorkerCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerCapabilities) -> dict:
+def _serialize_json(value: WorkerCapabilities) -> dict:
     out: dict = {}
     import capo_deadline.types.worker_amount_capability_list
 
-    out["amounts"] = capo_deadline.types.worker_amount_capability_list.serialize_json(
+    out["amounts"] = capo_deadline.types.worker_amount_capability_list._serialize_json(
         value["amounts"]
     )
     import capo_deadline.types.worker_attribute_capability_list
 
     out["attributes"] = (
-        capo_deadline.types.worker_attribute_capability_list.serialize_json(
+        capo_deadline.types.worker_attribute_capability_list._serialize_json(
             value["attributes"]
         )
     )

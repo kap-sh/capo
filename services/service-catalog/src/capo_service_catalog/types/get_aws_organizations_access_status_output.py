@@ -14,13 +14,13 @@ class GetAWSOrganizationsAccessStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAWSOrganizationsAccessStatusOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetAWSOrganizationsAccessStatusOutput:
     out: GetAWSOrganizationsAccessStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("AccessStatus") is not None:
         import capo_service_catalog.types.access_status
 
         out["access_status"] = (
-            capo_service_catalog.types.access_status.deserialize_aws_json_1_1(
+            capo_service_catalog.types.access_status._deserialize_aws_json_1_1(
                 data["AccessStatus"]
             )
         )
@@ -28,13 +28,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetAWSOrganizationsAccessStatusOutpu
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAWSOrganizationsAccessStatusOutput:
+def _deserialize_cbor(data: dict) -> GetAWSOrganizationsAccessStatusOutput:
     out: GetAWSOrganizationsAccessStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("AccessStatus") is not None:
         import capo_service_catalog.types.access_status
 
         out["access_status"] = (
-            capo_service_catalog.types.access_status.deserialize_cbor(
+            capo_service_catalog.types.access_status._deserialize_cbor(
                 data["AccessStatus"]
             )
         )

@@ -21,13 +21,13 @@ class ListNetworksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNetworksOutput:
+def _deserialize_json(data: dict) -> ListNetworksOutput:
     out: ListNetworksOutput = {}  # type: ignore[typeddict-item]
     if data.get("Networks") is not None:
         import capo_managedblockchain.types.network_summary_list
 
         out["networks"] = (
-            capo_managedblockchain.types.network_summary_list.deserialize_json(
+            capo_managedblockchain.types.network_summary_list._deserialize_json(
                 data["Networks"]
             )
         )

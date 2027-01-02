@@ -11,12 +11,12 @@ RouteResponseNoticeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteResponseNoticeList:
+def _deserialize_json(data: list) -> RouteResponseNoticeList:
     import capo_geo_routes.types.route_response_notice
 
     out: RouteResponseNoticeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_routes.types.route_response_notice.deserialize_json(item))
+        out.append(capo_geo_routes.types.route_response_notice._deserialize_json(item))
     return out

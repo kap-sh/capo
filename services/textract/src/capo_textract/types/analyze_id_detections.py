@@ -22,7 +22,7 @@ class AnalyzeIDDetections(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AnalyzeIDDetections:
+def _deserialize_aws_json_1_1(data: dict) -> AnalyzeIDDetections:
     out: AnalyzeIDDetections = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnalyzeIDDetections:
         import capo_textract.types.normalized_value
 
         out["normalized_value"] = (
-            capo_textract.types.normalized_value.deserialize_aws_json_1_1(
+            capo_textract.types.normalized_value._deserialize_aws_json_1_1(
                 data["NormalizedValue"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> AnalyzeIDDetections:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AnalyzeIDDetections:
+def _deserialize_cbor(data: dict) -> AnalyzeIDDetections:
     out: AnalyzeIDDetections = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
@@ -51,8 +51,10 @@ def deserialize_cbor(data: dict) -> AnalyzeIDDetections:
     if data.get("NormalizedValue") is not None:
         import capo_textract.types.normalized_value
 
-        out["normalized_value"] = capo_textract.types.normalized_value.deserialize_cbor(
-            data["NormalizedValue"]
+        out["normalized_value"] = (
+            capo_textract.types.normalized_value._deserialize_cbor(
+                data["NormalizedValue"]
+            )
         )
     if data.get("Confidence") is not None:
         out["confidence"] = float(data["Confidence"])

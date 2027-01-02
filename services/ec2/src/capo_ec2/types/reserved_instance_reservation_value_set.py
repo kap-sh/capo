@@ -13,20 +13,20 @@ ReservedInstanceReservationValueSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservedInstanceReservationValueSet:
+def _deserialize_ec2_query(el: Element) -> ReservedInstanceReservationValueSet:
     import capo_ec2.types.reserved_instance_reservation_value
 
     out: ReservedInstanceReservationValueSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.reserved_instance_reservation_value.deserialize_ec2_query(
+            capo_ec2.types.reserved_instance_reservation_value._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> ReservedInstanceReservationValueSet:
     import capo_ec2.types.reserved_instance_reservation_value
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: ReservedInstanceReservationValueSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.reserved_instance_reservation_value.deserialize_ec2_query(
+            capo_ec2.types.reserved_instance_reservation_value._deserialize_ec2_query(
                 child
             )
         )

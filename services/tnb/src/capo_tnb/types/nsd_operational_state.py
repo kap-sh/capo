@@ -9,9 +9,9 @@ NsdOperationalState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NsdOperationalState) -> str:
+def _serialize_json(value: NsdOperationalState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NsdOperationalState:
+def _deserialize_json(data: str) -> NsdOperationalState:
     return cast(NsdOperationalState, data)

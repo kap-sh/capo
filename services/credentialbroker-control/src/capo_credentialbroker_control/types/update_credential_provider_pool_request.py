@@ -27,7 +27,7 @@ class UpdateCredentialProviderPoolRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCredentialProviderPoolRequest) -> dict:
+def _serialize_json(value: UpdateCredentialProviderPoolRequest) -> dict:
     out: dict = {}
     out["credentialProviderPoolIdentifier"] = value[
         "credential_provider_pool_identifier"
@@ -38,7 +38,7 @@ def serialize_json(value: UpdateCredentialProviderPoolRequest) -> dict:
         import capo_credentialbroker_control.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_credentialbroker_control.types.encryption_configuration.serialize_json(
+            capo_credentialbroker_control.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateCredentialProviderPoolRequest) -> dict:
         import capo_credentialbroker_control.types.identity_center_update
 
         out["identityCenterUpdate"] = (
-            capo_credentialbroker_control.types.identity_center_update.serialize_json(
+            capo_credentialbroker_control.types.identity_center_update._serialize_json(
                 value["identity_center_update"]
             )
         )

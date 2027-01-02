@@ -25,7 +25,7 @@ class ListUsageLimitsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUsageLimitsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListUsageLimitsRequest) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["resourceArn"] = value["resource_arn"]

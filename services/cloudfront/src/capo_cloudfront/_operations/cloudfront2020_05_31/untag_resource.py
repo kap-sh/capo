@@ -46,19 +46,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidTagging":
-            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging.from_xml(
+            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchResource":
-            raise capo_cloudfront.errors.no_such_resource.NoSuchResource.from_xml(
+            raise capo_cloudfront.errors.no_such_resource.NoSuchResource._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -111,7 +111,7 @@ def build_request(
         params.append(("Resource", input_["resource"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     payload_root = Element("_")
-    capo_cloudfront.types.tag_keys.serialize_xml(
+    capo_cloudfront.types.tag_keys._serialize_xml(
         input_["tag_keys"], payload_root, "TagKeys"
     )
     body: bytes | None = tostring(payload_root[0])

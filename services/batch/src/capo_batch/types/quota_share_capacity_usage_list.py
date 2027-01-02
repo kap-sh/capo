@@ -11,12 +11,12 @@ QuotaShareCapacityUsageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QuotaShareCapacityUsageList:
+def _deserialize_json(data: list) -> QuotaShareCapacityUsageList:
     import capo_batch.types.quota_share_capacity_usage
 
     out: QuotaShareCapacityUsageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.quota_share_capacity_usage.deserialize_json(item))
+        out.append(capo_batch.types.quota_share_capacity_usage._deserialize_json(item))
     return out

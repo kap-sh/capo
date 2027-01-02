@@ -11,7 +11,7 @@ CollectionDetails: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CollectionDetails:
+def _deserialize_aws_json_1_0(data: list) -> CollectionDetails:
     import capo_opensearchserverless.types.collection_detail
 
     out: CollectionDetails = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> CollectionDetails:
         if item is None:
             continue
         out.append(
-            capo_opensearchserverless.types.collection_detail.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_detail._deserialize_aws_json_1_0(
                 item
             )
         )

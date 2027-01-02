@@ -20,7 +20,7 @@ class LabelingJobOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelingJobOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: LabelingJobOutputConfig) -> dict:
     out: dict = {}
     if "s3_output_path" in value:
         out["S3OutputPath"] = value["s3_output_path"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: LabelingJobOutputConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LabelingJobOutputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> LabelingJobOutputConfig:
     out: LabelingJobOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputPath") is not None:
         out["s3_output_path"] = data["S3OutputPath"]

@@ -14,7 +14,7 @@ class GuardrailCrossRegionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailCrossRegionConfig) -> dict:
+def _serialize_json(value: GuardrailCrossRegionConfig) -> dict:
     out: dict = {}
     out["guardrailProfileIdentifier"] = value["guardrail_profile_identifier"]
     return out

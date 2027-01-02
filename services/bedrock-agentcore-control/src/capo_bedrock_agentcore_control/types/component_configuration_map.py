@@ -13,20 +13,20 @@ ComponentConfigurationMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ComponentConfigurationMap) -> dict:
+def _serialize_json(input_to_serialize: ComponentConfigurationMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_bedrock_agentcore_control.types.component_configuration
 
         out[key] = (
-            capo_bedrock_agentcore_control.types.component_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.component_configuration._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComponentConfigurationMap:
+def _deserialize_json(data: dict) -> ComponentConfigurationMap:
     out: ComponentConfigurationMap = {}
     for key, value in data.items():
         if value is None:
@@ -34,12 +34,12 @@ def deserialize_json(data: dict) -> ComponentConfigurationMap:
         import capo_bedrock_agentcore_control.types.component_configuration
 
         out[key] = (
-            capo_bedrock_agentcore_control.types.component_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.component_configuration._deserialize_json(
                 value
             )
         )
     return out
 
 
-def redact_sensitive(value: ComponentConfigurationMap) -> dict[str, Any]:
+def _redact_sensitive(value: ComponentConfigurationMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

@@ -40,7 +40,7 @@ class UpdateMetricRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMetricRequest) -> dict:
+def _serialize_json(value: UpdateMetricRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -53,7 +53,9 @@ def serialize_json(value: UpdateMetricRequest) -> dict:
     if "definition" in value:
         import capo_appmonetization.types.metric_definition
 
-        out["definition"] = capo_appmonetization.types.metric_definition.serialize_json(
-            value["definition"]
+        out["definition"] = (
+            capo_appmonetization.types.metric_definition._serialize_json(
+                value["definition"]
+            )
         )
     return out

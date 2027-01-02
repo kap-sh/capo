@@ -18,7 +18,7 @@ class ListMulticastGroupsByFuotaTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMulticastGroupsByFuotaTaskResponse:
+def _deserialize_json(data: dict) -> ListMulticastGroupsByFuotaTaskResponse:
     out: ListMulticastGroupsByFuotaTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ListMulticastGroupsByFuotaTaskResponse:
         import capo_iot_wireless.types.multicast_group_list_by_fuota_task
 
         out["multicast_group_list"] = (
-            capo_iot_wireless.types.multicast_group_list_by_fuota_task.deserialize_json(
+            capo_iot_wireless.types.multicast_group_list_by_fuota_task._deserialize_json(
                 data["MulticastGroupList"]
             )
         )

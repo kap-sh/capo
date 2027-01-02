@@ -19,20 +19,20 @@ class ContributionAnalysisDefault(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContributionAnalysisDefault) -> dict:
+def _serialize_json(value: ContributionAnalysisDefault) -> dict:
     out: dict = {}
     out["MeasureFieldId"] = value["measure_field_id"]
     import capo_quicksight.types.contributor_dimension_list
 
     out["ContributorDimensions"] = (
-        capo_quicksight.types.contributor_dimension_list.serialize_json(
+        capo_quicksight.types.contributor_dimension_list._serialize_json(
             value["contributor_dimensions"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ContributionAnalysisDefault:
+def _deserialize_json(data: dict) -> ContributionAnalysisDefault:
     out: ContributionAnalysisDefault = {}  # type: ignore[typeddict-item]
     if data.get("MeasureFieldId") is not None:
         out["measure_field_id"] = data["MeasureFieldId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ContributionAnalysisDefault:
         import capo_quicksight.types.contributor_dimension_list
 
         out["contributor_dimensions"] = (
-            capo_quicksight.types.contributor_dimension_list.deserialize_json(
+            capo_quicksight.types.contributor_dimension_list._deserialize_json(
                 data["ContributorDimensions"]
             )
         )

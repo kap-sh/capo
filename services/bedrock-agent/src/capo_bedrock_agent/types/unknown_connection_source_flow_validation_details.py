@@ -14,7 +14,7 @@ class UnknownConnectionSourceFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnknownConnectionSourceFlowValidationDetails:
+def _deserialize_json(data: dict) -> UnknownConnectionSourceFlowValidationDetails:
     out: UnknownConnectionSourceFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("connection") is not None:
         out["connection"] = data["connection"]

@@ -34,7 +34,7 @@ class ListImportsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImportsRequest) -> dict:
+def _serialize_json(value: ListImportsRequest) -> dict:
     out: dict = {}
     if "bot_id" in value:
         out["botId"] = value["bot_id"]
@@ -43,13 +43,13 @@ def serialize_json(value: ListImportsRequest) -> dict:
     if "sort_by" in value:
         import capo_lex_models_v2.types.import_sort_by
 
-        out["sortBy"] = capo_lex_models_v2.types.import_sort_by.serialize_json(
+        out["sortBy"] = capo_lex_models_v2.types.import_sort_by._serialize_json(
             value["sort_by"]
         )
     if "filters" in value:
         import capo_lex_models_v2.types.import_filters
 
-        out["filters"] = capo_lex_models_v2.types.import_filters.serialize_json(
+        out["filters"] = capo_lex_models_v2.types.import_filters._serialize_json(
             value["filters"]
         )
     if "max_results" in value:

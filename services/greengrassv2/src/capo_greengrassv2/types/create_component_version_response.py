@@ -32,7 +32,7 @@ class CreateComponentVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateComponentVersionResponse:
+def _deserialize_json(data: dict) -> CreateComponentVersionResponse:
     out: CreateComponentVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CreateComponentVersionResponse:
     if data.get("creationTimestamp") is not None:
         import capo_greengrassv2.types.timestamp
 
-        out["creation_timestamp"] = capo_greengrassv2.types.timestamp.deserialize_json(
+        out["creation_timestamp"] = capo_greengrassv2.types.timestamp._deserialize_json(
             data["creationTimestamp"]
         )
     else:
@@ -59,8 +59,10 @@ def deserialize_json(data: dict) -> CreateComponentVersionResponse:
     if data.get("status") is not None:
         import capo_greengrassv2.types.cloud_component_status
 
-        out["status"] = capo_greengrassv2.types.cloud_component_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_greengrassv2.types.cloud_component_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         raise DeserializationError("CreateComponentVersionResponse.status required")

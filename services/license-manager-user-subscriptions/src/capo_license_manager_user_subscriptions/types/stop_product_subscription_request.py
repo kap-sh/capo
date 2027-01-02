@@ -27,7 +27,7 @@ class StopProductSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopProductSubscriptionRequest) -> dict:
+def _serialize_json(value: StopProductSubscriptionRequest) -> dict:
     out: dict = {}
     if "username" in value:
         out["Username"] = value["username"]
@@ -35,7 +35,7 @@ def serialize_json(value: StopProductSubscriptionRequest) -> dict:
         import capo_license_manager_user_subscriptions.types.identity_provider
 
         out["IdentityProvider"] = (
-            capo_license_manager_user_subscriptions.types.identity_provider.serialize_json(
+            capo_license_manager_user_subscriptions.types.identity_provider._serialize_json(
                 value["identity_provider"]
             )
         )

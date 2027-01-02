@@ -27,13 +27,13 @@ class FileShareInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FileShareInfo:
+def _deserialize_aws_json_1_1(data: dict) -> FileShareInfo:
     out: FileShareInfo = {}  # type: ignore[typeddict-item]
     if data.get("FileShareType") is not None:
         import capo_storage_gateway.types.file_share_type
 
         out["file_share_type"] = (
-            capo_storage_gateway.types.file_share_type.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.file_share_type._deserialize_aws_json_1_1(
                 data["FileShareType"]
             )
         )

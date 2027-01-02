@@ -11,7 +11,7 @@ BusinessPlanHistoryEntryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BusinessPlanHistoryEntryList:
+def _deserialize_aws_json_1_0(data: list) -> BusinessPlanHistoryEntryList:
     import capo_partnercentral_account.types.business_plan_history_entry
 
     out: BusinessPlanHistoryEntryList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> BusinessPlanHistoryEntryList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_account.types.business_plan_history_entry.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_history_entry._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: BusinessPlanHistoryEntryList) -> list[Any]:
+def _redact_sensitive(value: BusinessPlanHistoryEntryList) -> list[Any]:
     import capo_partnercentral_account.types.business_plan_history_entry
 
     return [
-        capo_partnercentral_account.types.business_plan_history_entry.redact_sensitive(
+        capo_partnercentral_account.types.business_plan_history_entry._redact_sensitive(
             item
         )
         for item in value

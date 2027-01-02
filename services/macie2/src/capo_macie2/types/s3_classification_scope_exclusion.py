@@ -16,13 +16,13 @@ class S3ClassificationScopeExclusion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3ClassificationScopeExclusion:
+def _deserialize_json(data: dict) -> S3ClassificationScopeExclusion:
     out: S3ClassificationScopeExclusion = {}  # type: ignore[typeddict-item]
     if data.get("bucketNames") is not None:
         import capo_macie2.types.__list_of_s3_bucket_name
 
         out["bucket_names"] = (
-            capo_macie2.types.__list_of_s3_bucket_name.deserialize_json(
+            capo_macie2.types.__list_of_s3_bucket_name._deserialize_json(
                 data["bucketNames"]
             )
         )

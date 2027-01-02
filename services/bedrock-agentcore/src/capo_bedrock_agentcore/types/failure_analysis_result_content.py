@@ -14,13 +14,13 @@ class FailureAnalysisResultContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailureAnalysisResultContent:
+def _deserialize_json(data: dict) -> FailureAnalysisResultContent:
     out: FailureAnalysisResultContent = {}  # type: ignore[typeddict-item]
     if data.get("failures") is not None:
         import capo_bedrock_agentcore.types.failure_category_cluster_list
 
         out["failures"] = (
-            capo_bedrock_agentcore.types.failure_category_cluster_list.deserialize_json(
+            capo_bedrock_agentcore.types.failure_category_cluster_list._deserialize_json(
                 data["failures"]
             )
         )

@@ -21,13 +21,13 @@ class ForecastScenario(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForecastScenario) -> dict:
+def _serialize_json(value: ForecastScenario) -> dict:
     out: dict = {}
     if "what_if_point_scenario" in value:
         import capo_quicksight.types.what_if_point_scenario
 
         out["WhatIfPointScenario"] = (
-            capo_quicksight.types.what_if_point_scenario.serialize_json(
+            capo_quicksight.types.what_if_point_scenario._serialize_json(
                 value["what_if_point_scenario"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ForecastScenario) -> dict:
         import capo_quicksight.types.what_if_range_scenario
 
         out["WhatIfRangeScenario"] = (
-            capo_quicksight.types.what_if_range_scenario.serialize_json(
+            capo_quicksight.types.what_if_range_scenario._serialize_json(
                 value["what_if_range_scenario"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ForecastScenario:
+def _deserialize_json(data: dict) -> ForecastScenario:
     out: ForecastScenario = {}  # type: ignore[typeddict-item]
     if data.get("WhatIfPointScenario") is not None:
         import capo_quicksight.types.what_if_point_scenario
 
         out["what_if_point_scenario"] = (
-            capo_quicksight.types.what_if_point_scenario.deserialize_json(
+            capo_quicksight.types.what_if_point_scenario._deserialize_json(
                 data["WhatIfPointScenario"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ForecastScenario:
         import capo_quicksight.types.what_if_range_scenario
 
         out["what_if_range_scenario"] = (
-            capo_quicksight.types.what_if_range_scenario.deserialize_json(
+            capo_quicksight.types.what_if_range_scenario._deserialize_json(
                 data["WhatIfRangeScenario"]
             )
         )

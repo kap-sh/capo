@@ -21,13 +21,13 @@ class DashDvbSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashDvbSettings) -> dict:
+def _serialize_json(value: DashDvbSettings) -> dict:
     out: dict = {}
     if "font_download" in value:
         import capo_mediapackagev2.types.dash_dvb_font_download
 
         out["FontDownload"] = (
-            capo_mediapackagev2.types.dash_dvb_font_download.serialize_json(
+            capo_mediapackagev2.types.dash_dvb_font_download._serialize_json(
                 value["font_download"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: DashDvbSettings) -> dict:
         import capo_mediapackagev2.types.dash_dvb_error_metrics
 
         out["ErrorMetrics"] = (
-            capo_mediapackagev2.types.dash_dvb_error_metrics.serialize_json(
+            capo_mediapackagev2.types.dash_dvb_error_metrics._serialize_json(
                 value["error_metrics"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DashDvbSettings:
+def _deserialize_json(data: dict) -> DashDvbSettings:
     out: DashDvbSettings = {}  # type: ignore[typeddict-item]
     if data.get("FontDownload") is not None:
         import capo_mediapackagev2.types.dash_dvb_font_download
 
         out["font_download"] = (
-            capo_mediapackagev2.types.dash_dvb_font_download.deserialize_json(
+            capo_mediapackagev2.types.dash_dvb_font_download._deserialize_json(
                 data["FontDownload"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DashDvbSettings:
         import capo_mediapackagev2.types.dash_dvb_error_metrics
 
         out["error_metrics"] = (
-            capo_mediapackagev2.types.dash_dvb_error_metrics.deserialize_json(
+            capo_mediapackagev2.types.dash_dvb_error_metrics._deserialize_json(
                 data["ErrorMetrics"]
             )
         )

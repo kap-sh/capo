@@ -59,12 +59,12 @@ class DashboardVersionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardVersionDefinition) -> dict:
+def _serialize_json(value: DashboardVersionDefinition) -> dict:
     out: dict = {}
     import capo_quicksight.types.data_set_identifier_declaration_list
 
     out["DataSetIdentifierDeclarations"] = (
-        capo_quicksight.types.data_set_identifier_declaration_list.serialize_json(
+        capo_quicksight.types.data_set_identifier_declaration_list._serialize_json(
             value["data_set_identifier_declarations"]
         )
     )
@@ -72,21 +72,21 @@ def serialize_json(value: DashboardVersionDefinition) -> dict:
         import capo_quicksight.types.topic_identifier_declaration_list
 
         out["TopicIdentifierDeclarations"] = (
-            capo_quicksight.types.topic_identifier_declaration_list.serialize_json(
+            capo_quicksight.types.topic_identifier_declaration_list._serialize_json(
                 value["topic_identifier_declarations"]
             )
         )
     if "sheets" in value:
         import capo_quicksight.types.sheet_definition_list
 
-        out["Sheets"] = capo_quicksight.types.sheet_definition_list.serialize_json(
+        out["Sheets"] = capo_quicksight.types.sheet_definition_list._serialize_json(
             value["sheets"]
         )
     if "tooltip_sheets" in value:
         import capo_quicksight.types.tooltip_sheet_definition_list
 
         out["TooltipSheets"] = (
-            capo_quicksight.types.tooltip_sheet_definition_list.serialize_json(
+            capo_quicksight.types.tooltip_sheet_definition_list._serialize_json(
                 value["tooltip_sheets"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: DashboardVersionDefinition) -> dict:
         import capo_quicksight.types.calculated_fields
 
         out["CalculatedFields"] = (
-            capo_quicksight.types.calculated_fields.serialize_json(
+            capo_quicksight.types.calculated_fields._serialize_json(
                 value["calculated_fields"]
             )
         )
@@ -102,21 +102,21 @@ def serialize_json(value: DashboardVersionDefinition) -> dict:
         import capo_quicksight.types.parameter_declaration_list
 
         out["ParameterDeclarations"] = (
-            capo_quicksight.types.parameter_declaration_list.serialize_json(
+            capo_quicksight.types.parameter_declaration_list._serialize_json(
                 value["parameter_declarations"]
             )
         )
     if "filter_groups" in value:
         import capo_quicksight.types.filter_group_list
 
-        out["FilterGroups"] = capo_quicksight.types.filter_group_list.serialize_json(
+        out["FilterGroups"] = capo_quicksight.types.filter_group_list._serialize_json(
             value["filter_groups"]
         )
     if "column_configurations" in value:
         import capo_quicksight.types.column_configuration_list
 
         out["ColumnConfigurations"] = (
-            capo_quicksight.types.column_configuration_list.serialize_json(
+            capo_quicksight.types.column_configuration_list._serialize_json(
                 value["column_configurations"]
             )
         )
@@ -124,32 +124,32 @@ def serialize_json(value: DashboardVersionDefinition) -> dict:
         import capo_quicksight.types.analysis_defaults
 
         out["AnalysisDefaults"] = (
-            capo_quicksight.types.analysis_defaults.serialize_json(
+            capo_quicksight.types.analysis_defaults._serialize_json(
                 value["analysis_defaults"]
             )
         )
     if "options" in value:
         import capo_quicksight.types.asset_options
 
-        out["Options"] = capo_quicksight.types.asset_options.serialize_json(
+        out["Options"] = capo_quicksight.types.asset_options._serialize_json(
             value["options"]
         )
     if "static_files" in value:
         import capo_quicksight.types.static_file_list
 
-        out["StaticFiles"] = capo_quicksight.types.static_file_list.serialize_json(
+        out["StaticFiles"] = capo_quicksight.types.static_file_list._serialize_json(
             value["static_files"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DashboardVersionDefinition:
+def _deserialize_json(data: dict) -> DashboardVersionDefinition:
     out: DashboardVersionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("DataSetIdentifierDeclarations") is not None:
         import capo_quicksight.types.data_set_identifier_declaration_list
 
         out["data_set_identifier_declarations"] = (
-            capo_quicksight.types.data_set_identifier_declaration_list.deserialize_json(
+            capo_quicksight.types.data_set_identifier_declaration_list._deserialize_json(
                 data["DataSetIdentifierDeclarations"]
             )
         )
@@ -159,21 +159,21 @@ def deserialize_json(data: dict) -> DashboardVersionDefinition:
         import capo_quicksight.types.topic_identifier_declaration_list
 
         out["topic_identifier_declarations"] = (
-            capo_quicksight.types.topic_identifier_declaration_list.deserialize_json(
+            capo_quicksight.types.topic_identifier_declaration_list._deserialize_json(
                 data["TopicIdentifierDeclarations"]
             )
         )
     if data.get("Sheets") is not None:
         import capo_quicksight.types.sheet_definition_list
 
-        out["sheets"] = capo_quicksight.types.sheet_definition_list.deserialize_json(
+        out["sheets"] = capo_quicksight.types.sheet_definition_list._deserialize_json(
             data["Sheets"]
         )
     if data.get("TooltipSheets") is not None:
         import capo_quicksight.types.tooltip_sheet_definition_list
 
         out["tooltip_sheets"] = (
-            capo_quicksight.types.tooltip_sheet_definition_list.deserialize_json(
+            capo_quicksight.types.tooltip_sheet_definition_list._deserialize_json(
                 data["TooltipSheets"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> DashboardVersionDefinition:
         import capo_quicksight.types.calculated_fields
 
         out["calculated_fields"] = (
-            capo_quicksight.types.calculated_fields.deserialize_json(
+            capo_quicksight.types.calculated_fields._deserialize_json(
                 data["CalculatedFields"]
             )
         )
@@ -189,21 +189,23 @@ def deserialize_json(data: dict) -> DashboardVersionDefinition:
         import capo_quicksight.types.parameter_declaration_list
 
         out["parameter_declarations"] = (
-            capo_quicksight.types.parameter_declaration_list.deserialize_json(
+            capo_quicksight.types.parameter_declaration_list._deserialize_json(
                 data["ParameterDeclarations"]
             )
         )
     if data.get("FilterGroups") is not None:
         import capo_quicksight.types.filter_group_list
 
-        out["filter_groups"] = capo_quicksight.types.filter_group_list.deserialize_json(
-            data["FilterGroups"]
+        out["filter_groups"] = (
+            capo_quicksight.types.filter_group_list._deserialize_json(
+                data["FilterGroups"]
+            )
         )
     if data.get("ColumnConfigurations") is not None:
         import capo_quicksight.types.column_configuration_list
 
         out["column_configurations"] = (
-            capo_quicksight.types.column_configuration_list.deserialize_json(
+            capo_quicksight.types.column_configuration_list._deserialize_json(
                 data["ColumnConfigurations"]
             )
         )
@@ -211,38 +213,38 @@ def deserialize_json(data: dict) -> DashboardVersionDefinition:
         import capo_quicksight.types.analysis_defaults
 
         out["analysis_defaults"] = (
-            capo_quicksight.types.analysis_defaults.deserialize_json(
+            capo_quicksight.types.analysis_defaults._deserialize_json(
                 data["AnalysisDefaults"]
             )
         )
     if data.get("Options") is not None:
         import capo_quicksight.types.asset_options
 
-        out["options"] = capo_quicksight.types.asset_options.deserialize_json(
+        out["options"] = capo_quicksight.types.asset_options._deserialize_json(
             data["Options"]
         )
     if data.get("StaticFiles") is not None:
         import capo_quicksight.types.static_file_list
 
-        out["static_files"] = capo_quicksight.types.static_file_list.deserialize_json(
+        out["static_files"] = capo_quicksight.types.static_file_list._deserialize_json(
             data["StaticFiles"]
         )
     return out
 
 
-def redact_sensitive(value: DashboardVersionDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: DashboardVersionDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sheets" in value:
         import capo_quicksight.types.sheet_definition_list
 
-        out["sheets"] = capo_quicksight.types.sheet_definition_list.redact_sensitive(
+        out["sheets"] = capo_quicksight.types.sheet_definition_list._redact_sensitive(
             value["sheets"]
         )
     if "tooltip_sheets" in value:
         import capo_quicksight.types.tooltip_sheet_definition_list
 
         out["tooltip_sheets"] = (
-            capo_quicksight.types.tooltip_sheet_definition_list.redact_sensitive(
+            capo_quicksight.types.tooltip_sheet_definition_list._redact_sensitive(
                 value["tooltip_sheets"]
             )
         )
@@ -250,7 +252,7 @@ def redact_sensitive(value: DashboardVersionDefinition) -> dict[str, Any]:
         import capo_quicksight.types.calculated_fields
 
         out["calculated_fields"] = (
-            capo_quicksight.types.calculated_fields.redact_sensitive(
+            capo_quicksight.types.calculated_fields._redact_sensitive(
                 value["calculated_fields"]
             )
         )
@@ -258,21 +260,23 @@ def redact_sensitive(value: DashboardVersionDefinition) -> dict[str, Any]:
         import capo_quicksight.types.parameter_declaration_list
 
         out["parameter_declarations"] = (
-            capo_quicksight.types.parameter_declaration_list.redact_sensitive(
+            capo_quicksight.types.parameter_declaration_list._redact_sensitive(
                 value["parameter_declarations"]
             )
         )
     if "filter_groups" in value:
         import capo_quicksight.types.filter_group_list
 
-        out["filter_groups"] = capo_quicksight.types.filter_group_list.redact_sensitive(
-            value["filter_groups"]
+        out["filter_groups"] = (
+            capo_quicksight.types.filter_group_list._redact_sensitive(
+                value["filter_groups"]
+            )
         )
     if "column_configurations" in value:
         import capo_quicksight.types.column_configuration_list
 
         out["column_configurations"] = (
-            capo_quicksight.types.column_configuration_list.redact_sensitive(
+            capo_quicksight.types.column_configuration_list._redact_sensitive(
                 value["column_configurations"]
             )
         )

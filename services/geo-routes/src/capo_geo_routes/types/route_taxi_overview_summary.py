@@ -17,7 +17,7 @@ class RouteTaxiOverviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTaxiOverviewSummary:
+def _deserialize_json(data: dict) -> RouteTaxiOverviewSummary:
     out: RouteTaxiOverviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("Duration") is not None:
         out["duration"] = data["Duration"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> RouteTaxiOverviewSummary:
     return out
 
 
-def redact_sensitive(value: RouteTaxiOverviewSummary) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTaxiOverviewSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "duration" in value:
         out["duration"] = "*** Sensitive Data Redacted ***"

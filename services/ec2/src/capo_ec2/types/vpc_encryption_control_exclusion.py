@@ -21,14 +21,14 @@ class VpcEncryptionControlExclusion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusion:
+def _deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusion:
     out: VpcEncryptionControlExclusion = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.vpc_encryption_control_exclusion_state
 
         out["state"] = (
-            capo_ec2.types.vpc_encryption_control_exclusion_state.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusion_state._deserialize_ec2_query(
                 child_state
             )
         )

@@ -20,7 +20,7 @@ class CreateDataAccessorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataAccessorResponse:
+def _deserialize_json(data: dict) -> CreateDataAccessorResponse:
     out: CreateDataAccessorResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataAccessorId") is not None:
         out["data_accessor_id"] = data["dataAccessorId"]

@@ -30,35 +30,37 @@ class UpdateSolNetworkInstanceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSolNetworkInstanceInput) -> dict:
+def _serialize_json(value: UpdateSolNetworkInstanceInput) -> dict:
     out: dict = {}
     import capo_tnb.types.update_sol_network_type
 
-    out["updateType"] = capo_tnb.types.update_sol_network_type.serialize_json(
+    out["updateType"] = capo_tnb.types.update_sol_network_type._serialize_json(
         value["update_type"]
     )
     if "modify_vnf_info_data" in value:
         import capo_tnb.types.update_sol_network_modify
 
         out["modifyVnfInfoData"] = (
-            capo_tnb.types.update_sol_network_modify.serialize_json(
+            capo_tnb.types.update_sol_network_modify._serialize_json(
                 value["modify_vnf_info_data"]
             )
         )
     if "update_ns" in value:
         import capo_tnb.types.update_sol_network_service_data
 
-        out["updateNs"] = capo_tnb.types.update_sol_network_service_data.serialize_json(
-            value["update_ns"]
+        out["updateNs"] = (
+            capo_tnb.types.update_sol_network_service_data._serialize_json(
+                value["update_ns"]
+            )
         )
     if "tags" in value:
         import capo_tnb.types.tag_map
 
-        out["tags"] = capo_tnb.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_tnb.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: UpdateSolNetworkInstanceInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSolNetworkInstanceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

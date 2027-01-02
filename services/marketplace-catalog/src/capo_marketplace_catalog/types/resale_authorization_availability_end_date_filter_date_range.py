@@ -20,7 +20,7 @@ class ResaleAuthorizationAvailabilityEndDateFilterDateRange(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: ResaleAuthorizationAvailabilityEndDateFilterDateRange,
 ) -> dict:
     out: dict = {}

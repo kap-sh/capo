@@ -37,16 +37,18 @@ class ListServiceStatesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServiceStatesInput) -> dict:
+def _serialize_json(value: ListServiceStatesInput) -> dict:
     out: dict = {}
     import capo_application_signals.types._prelude.timestamp
 
-    out["StartTime"] = capo_application_signals.types._prelude.timestamp.serialize_json(
-        value["start_time"]
+    out["StartTime"] = (
+        capo_application_signals.types._prelude.timestamp._serialize_json(
+            value["start_time"]
+        )
     )
     import capo_application_signals.types._prelude.timestamp
 
-    out["EndTime"] = capo_application_signals.types._prelude.timestamp.serialize_json(
+    out["EndTime"] = capo_application_signals.types._prelude.timestamp._serialize_json(
         value["end_time"]
     )
     if "max_results" in value:
@@ -61,7 +63,7 @@ def serialize_json(value: ListServiceStatesInput) -> dict:
         import capo_application_signals.types.attribute_filters
 
         out["AttributeFilters"] = (
-            capo_application_signals.types.attribute_filters.serialize_json(
+            capo_application_signals.types.attribute_filters._serialize_json(
                 value["attribute_filters"]
             )
         )

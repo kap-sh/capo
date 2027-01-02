@@ -77,7 +77,7 @@ class VirtualEdgeNetworkGatewayRouteRibEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteRibEntry:
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteRibEntry:
     out: VirtualEdgeNetworkGatewayRouteRibEntry = {}  # type: ignore[typeddict-item]
     child_ipv4_destination_cidr_block = el.find("ipv4DestinationCidrBlock")
     if child_ipv4_destination_cidr_block is not None:
@@ -94,7 +94,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteRibEntry
         import capo_ec2.types.virtual_edge_network_gateway_route_target_type
 
         out["target_type"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_target_type.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_target_type._deserialize_ec2_query(
                 child_target_type
             )
         )
@@ -103,7 +103,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteRibEntry
         import capo_ec2.types.virtual_edge_network_gateway_route_target_list
 
         out["targets"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_target_list.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_target_list._deserialize_ec2_query(
                 child_targets
             )
         )
@@ -112,7 +112,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteRibEntry
         import capo_ec2.types.virtual_edge_network_gateway_route_announcement_target
 
         out["announcement_target"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_announcement_target.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_announcement_target._deserialize_ec2_query(
                 child_announcement_target
             )
         )
@@ -121,7 +121,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteRibEntry
         import capo_ec2.types.virtual_edge_network_gateway_route_border_scope
 
         out["border_scope"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_border_scope.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_border_scope._deserialize_ec2_query(
                 child_border_scope
             )
         )
@@ -130,7 +130,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteRibEntry
         import capo_ec2.types.virtual_edge_network_gateway_route_internet_scope
 
         out["internet_scope"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_internet_scope.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_internet_scope._deserialize_ec2_query(
                 child_internet_scope
             )
         )
@@ -145,7 +145,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteRibEntry
         import capo_ec2.types.virtual_edge_network_gateway_route_origin
 
         out["origin"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_origin.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_origin._deserialize_ec2_query(
                 child_origin
             )
         )
@@ -154,7 +154,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteRibEntry
         import capo_ec2.types.virtual_edge_network_gateway_route_status
 
         out["status"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_status.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_status._deserialize_ec2_query(
                 child_status
             )
         )
@@ -178,7 +178,7 @@ def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteRibEntry
         import capo_ec2.types.virtual_edge_network_gateway_route_filtered_reason
 
         out["filtered_reason"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_filtered_reason.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_filtered_reason._deserialize_ec2_query(
                 child_filtered_reason
             )
         )

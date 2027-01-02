@@ -35,22 +35,22 @@ class VastRequestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VastRequestConfiguration) -> dict:
+def _serialize_json(value: VastRequestConfiguration) -> dict:
     out: dict = {}
     import capo_mediatailor.types.runtime_type
 
-    out["Runtime"] = capo_mediatailor.types.runtime_type.serialize_json(
+    out["Runtime"] = capo_mediatailor.types.runtime_type._serialize_json(
         value["runtime"]
     )
     if "output" in value:
         import capo_mediatailor.types.__map_of__string
 
-        out["Output"] = capo_mediatailor.types.__map_of__string.serialize_json(
+        out["Output"] = capo_mediatailor.types.__map_of__string._serialize_json(
             value["output"]
         )
     import capo_mediatailor.types.method_type
 
-    out["MethodType"] = capo_mediatailor.types.method_type.serialize_json(
+    out["MethodType"] = capo_mediatailor.types.method_type._serialize_json(
         value["method_type"]
     )
     out["RequestTimeoutMilliseconds"] = value["request_timeout_milliseconds"]
@@ -60,26 +60,26 @@ def serialize_json(value: VastRequestConfiguration) -> dict:
     if "headers" in value:
         import capo_mediatailor.types.__map_of__string
 
-        out["Headers"] = capo_mediatailor.types.__map_of__string.serialize_json(
+        out["Headers"] = capo_mediatailor.types.__map_of__string._serialize_json(
             value["headers"]
         )
     if "cache" in value:
         import capo_mediatailor.types.http_request_cache_configuration
 
         out["Cache"] = (
-            capo_mediatailor.types.http_request_cache_configuration.serialize_json(
+            capo_mediatailor.types.http_request_cache_configuration._serialize_json(
                 value["cache"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VastRequestConfiguration:
+def _deserialize_json(data: dict) -> VastRequestConfiguration:
     out: VastRequestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Runtime") is not None:
         import capo_mediatailor.types.runtime_type
 
-        out["runtime"] = capo_mediatailor.types.runtime_type.deserialize_json(
+        out["runtime"] = capo_mediatailor.types.runtime_type._deserialize_json(
             data["Runtime"]
         )
     else:
@@ -91,13 +91,13 @@ def deserialize_json(data: dict) -> VastRequestConfiguration:
     if data.get("Output") is not None:
         import capo_mediatailor.types.__map_of__string
 
-        out["output"] = capo_mediatailor.types.__map_of__string.deserialize_json(
+        out["output"] = capo_mediatailor.types.__map_of__string._deserialize_json(
             data["Output"]
         )
     if data.get("MethodType") is not None:
         import capo_mediatailor.types.method_type
 
-        out["method_type"] = capo_mediatailor.types.method_type.deserialize_json(
+        out["method_type"] = capo_mediatailor.types.method_type._deserialize_json(
             data["MethodType"]
         )
     else:
@@ -119,14 +119,14 @@ def deserialize_json(data: dict) -> VastRequestConfiguration:
     if data.get("Headers") is not None:
         import capo_mediatailor.types.__map_of__string
 
-        out["headers"] = capo_mediatailor.types.__map_of__string.deserialize_json(
+        out["headers"] = capo_mediatailor.types.__map_of__string._deserialize_json(
             data["Headers"]
         )
     if data.get("Cache") is not None:
         import capo_mediatailor.types.http_request_cache_configuration
 
         out["cache"] = (
-            capo_mediatailor.types.http_request_cache_configuration.deserialize_json(
+            capo_mediatailor.types.http_request_cache_configuration._deserialize_json(
                 data["Cache"]
             )
         )

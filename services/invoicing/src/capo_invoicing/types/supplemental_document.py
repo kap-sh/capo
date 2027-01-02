@@ -29,13 +29,13 @@ class SupplementalDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SupplementalDocument:
+def _deserialize_aws_json_1_0(data: dict) -> SupplementalDocument:
     out: SupplementalDocument = {}  # type: ignore[typeddict-item]
     if data.get("DocumentType") is not None:
         import capo_invoicing.types.supplemental_document_type
 
         out["document_type"] = (
-            capo_invoicing.types.supplemental_document_type.deserialize_aws_json_1_0(
+            capo_invoicing.types.supplemental_document_type._deserialize_aws_json_1_0(
                 data["DocumentType"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> SupplementalDocument:
         import capo_invoicing.types._prelude.timestamp
 
         out["document_url_expiration_date"] = (
-            capo_invoicing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_invoicing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["DocumentUrlExpirationDate"]
             )
         )

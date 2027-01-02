@@ -27,11 +27,11 @@ class FlowConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowConnection) -> dict:
+def _serialize_json(value: FlowConnection) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.flow_connection_type
 
-    out["type"] = capo_bedrock_agent.types.flow_connection_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.flow_connection_type._serialize_json(
         value["type"]
     )
     out["name"] = value["name"]
@@ -41,19 +41,19 @@ def serialize_json(value: FlowConnection) -> dict:
         import capo_bedrock_agent.types.flow_connection_configuration
 
         out["configuration"] = (
-            capo_bedrock_agent.types.flow_connection_configuration.serialize_json(
+            capo_bedrock_agent.types.flow_connection_configuration._serialize_json(
                 value["configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FlowConnection:
+def _deserialize_json(data: dict) -> FlowConnection:
     out: FlowConnection = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.flow_connection_type
 
-        out["type"] = capo_bedrock_agent.types.flow_connection_type.deserialize_json(
+        out["type"] = capo_bedrock_agent.types.flow_connection_type._deserialize_json(
             data["type"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> FlowConnection:
         import capo_bedrock_agent.types.flow_connection_configuration
 
         out["configuration"] = (
-            capo_bedrock_agent.types.flow_connection_configuration.deserialize_json(
+            capo_bedrock_agent.types.flow_connection_configuration._deserialize_json(
                 data["configuration"]
             )
         )

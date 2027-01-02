@@ -19,19 +19,19 @@ class ProtectedJobParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobParameters) -> dict:
+def _serialize_json(value: ProtectedJobParameters) -> dict:
     out: dict = {}
     out["analysisTemplateArn"] = value["analysis_template_arn"]
     if "parameters" in value:
         import capo_cleanrooms.types.job_parameter_map
 
-        out["parameters"] = capo_cleanrooms.types.job_parameter_map.serialize_json(
+        out["parameters"] = capo_cleanrooms.types.job_parameter_map._serialize_json(
             value["parameters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProtectedJobParameters:
+def _deserialize_json(data: dict) -> ProtectedJobParameters:
     out: ProtectedJobParameters = {}  # type: ignore[typeddict-item]
     if data.get("analysisTemplateArn") is not None:
         out["analysis_template_arn"] = data["analysisTemplateArn"]
@@ -40,13 +40,13 @@ def deserialize_json(data: dict) -> ProtectedJobParameters:
     if data.get("parameters") is not None:
         import capo_cleanrooms.types.job_parameter_map
 
-        out["parameters"] = capo_cleanrooms.types.job_parameter_map.deserialize_json(
+        out["parameters"] = capo_cleanrooms.types.job_parameter_map._deserialize_json(
             data["parameters"]
         )
     return out
 
 
-def redact_sensitive(value: ProtectedJobParameters) -> dict[str, Any]:
+def _redact_sensitive(value: ProtectedJobParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

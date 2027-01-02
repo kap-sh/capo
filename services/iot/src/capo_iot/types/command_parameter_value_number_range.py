@@ -16,14 +16,14 @@ class CommandParameterValueNumberRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandParameterValueNumberRange) -> dict:
+def _serialize_json(value: CommandParameterValueNumberRange) -> dict:
     out: dict = {}
     out["min"] = value["min"]
     out["max"] = value["max"]
     return out
 
 
-def deserialize_json(data: dict) -> CommandParameterValueNumberRange:
+def _deserialize_json(data: dict) -> CommandParameterValueNumberRange:
     out: CommandParameterValueNumberRange = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

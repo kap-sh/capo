@@ -19,6 +19,6 @@ class GetSpeakerSearchTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSpeakerSearchTaskRequest) -> dict:
+def _serialize_json(value: GetSpeakerSearchTaskRequest) -> dict:
     out: dict = {}
     return out

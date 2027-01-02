@@ -22,6 +22,6 @@ class DescribeIAMPolicyAssignmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeIAMPolicyAssignmentRequest) -> dict:
+def _serialize_json(value: DescribeIAMPolicyAssignmentRequest) -> dict:
     out: dict = {}
     return out

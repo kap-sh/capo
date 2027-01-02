@@ -22,20 +22,20 @@ class IdentityProviderOAuthSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityProviderOAuthSetting) -> dict:
+def _serialize_aws_json_1_1(value: IdentityProviderOAuthSetting) -> dict:
     out: dict = {}
     if "data_source_name" in value:
         import capo_sagemaker.types.data_source_name
 
         out["DataSourceName"] = (
-            capo_sagemaker.types.data_source_name.serialize_aws_json_1_1(
+            capo_sagemaker.types.data_source_name._serialize_aws_json_1_1(
                 value["data_source_name"]
             )
         )
     if "status" in value:
         import capo_sagemaker.types.feature_status
 
-        out["Status"] = capo_sagemaker.types.feature_status.serialize_aws_json_1_1(
+        out["Status"] = capo_sagemaker.types.feature_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "secret_arn" in value:
@@ -43,20 +43,20 @@ def serialize_aws_json_1_1(value: IdentityProviderOAuthSetting) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IdentityProviderOAuthSetting:
+def _deserialize_aws_json_1_1(data: dict) -> IdentityProviderOAuthSetting:
     out: IdentityProviderOAuthSetting = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceName") is not None:
         import capo_sagemaker.types.data_source_name
 
         out["data_source_name"] = (
-            capo_sagemaker.types.data_source_name.deserialize_aws_json_1_1(
+            capo_sagemaker.types.data_source_name._deserialize_aws_json_1_1(
                 data["DataSourceName"]
             )
         )
     if data.get("Status") is not None:
         import capo_sagemaker.types.feature_status
 
-        out["status"] = capo_sagemaker.types.feature_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.feature_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("SecretArn") is not None:

@@ -106,7 +106,7 @@ class Domain:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_datazone.types.create_domain_input.CreateDomainInput = {
@@ -172,7 +172,7 @@ class Domain:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDomain")
         )
         input_: capo_datazone.types.get_domain_input.GetDomainInput = {
@@ -238,7 +238,7 @@ class Domain:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDomain")
         )
         input_: capo_datazone.types.update_domain_input.UpdateDomainInput = {
@@ -308,7 +308,7 @@ class Domain:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_datazone.types.delete_domain_input.DeleteDomainInput = {
@@ -380,9 +380,9 @@ class Domain:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_domains_output
 
-            return capo_datazone.types.list_domains_output.redact_sensitive(output)
+            return capo_datazone.types.list_domains_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListDomains", redact_output=_redact_output),
         )
@@ -467,7 +467,7 @@ class AsyncDomain:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_datazone.types.create_domain_input.CreateDomainInput = {
@@ -536,7 +536,7 @@ class AsyncDomain:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDomain")
         )
         input_: capo_datazone.types.get_domain_input.GetDomainInput = {
@@ -603,7 +603,7 @@ class AsyncDomain:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDomain")
         )
         input_: capo_datazone.types.update_domain_input.UpdateDomainInput = {
@@ -674,7 +674,7 @@ class AsyncDomain:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_datazone.types.delete_domain_input.DeleteDomainInput = {
@@ -747,9 +747,9 @@ class AsyncDomain:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_domains_output
 
-            return capo_datazone.types.list_domains_output.redact_sensitive(output)
+            return capo_datazone.types.list_domains_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListDomains", redact_output=_redact_output),
         )

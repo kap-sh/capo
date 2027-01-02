@@ -9,5 +9,5 @@ PublicAclIgnoreBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PublicAclIgnoreBehavior:
+def _deserialize_json(data: str) -> PublicAclIgnoreBehavior:
     return cast(PublicAclIgnoreBehavior, data)

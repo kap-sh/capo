@@ -22,19 +22,19 @@ class CreateEnvironmentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentInput) -> dict:
+def _serialize_json(value: CreateEnvironmentInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "configuration" in value:
         import capo_continuum.types.create_environment_configuration
 
         out["configuration"] = (
-            capo_continuum.types.create_environment_configuration.serialize_json(
+            capo_continuum.types.create_environment_configuration._serialize_json(
                 value["configuration"]
             )
         )
     if "tags" in value:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_continuum.types.tag_map._serialize_json(value["tags"])
     return out

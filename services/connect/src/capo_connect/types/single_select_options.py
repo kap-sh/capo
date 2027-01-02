@@ -11,9 +11,9 @@ SingleSelectOptions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingleSelectOptions) -> list:
+def _serialize_json(value: SingleSelectOptions) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SingleSelectOptions:
+def _deserialize_json(data: list) -> SingleSelectOptions:
     return [item for item in data if item is not None]

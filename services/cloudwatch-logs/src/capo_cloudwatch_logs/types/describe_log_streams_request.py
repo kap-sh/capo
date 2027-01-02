@@ -38,7 +38,7 @@ class DescribeLogStreamsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLogStreamsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeLogStreamsRequest) -> dict:
     out: dict = {}
     if "log_group_name" in value:
         out["logGroupName"] = value["log_group_name"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: DescribeLogStreamsRequest) -> dict:
     if "order_by" in value:
         import capo_cloudwatch_logs.types.order_by
 
-        out["orderBy"] = capo_cloudwatch_logs.types.order_by.serialize_aws_json_1_1(
+        out["orderBy"] = capo_cloudwatch_logs.types.order_by._serialize_aws_json_1_1(
             value["order_by"]
         )
     if "descending" in value:

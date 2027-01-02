@@ -16,13 +16,13 @@ class PutLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutLoggingConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutLoggingConfigurationResponse:
     out: PutLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("LoggingConfiguration") is not None:
         import capo_waf_regional.types.logging_configuration
 
         out["logging_configuration"] = (
-            capo_waf_regional.types.logging_configuration.deserialize_aws_json_1_1(
+            capo_waf_regional.types.logging_configuration._deserialize_aws_json_1_1(
                 data["LoggingConfiguration"]
             )
         )

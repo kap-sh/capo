@@ -32,7 +32,7 @@ class GetPaymentCredentialProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPaymentCredentialProviderResponse:
+def _deserialize_json(data: dict) -> GetPaymentCredentialProviderResponse:
     out: GetPaymentCredentialProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GetPaymentCredentialProviderResponse:
         import capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type
 
         out["credential_provider_vendor"] = (
-            capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.payment_credential_provider_vendor_type._deserialize_json(
                 data["credentialProviderVendor"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> GetPaymentCredentialProviderResponse:
         import capo_bedrock_agentcore_control.types.payment_provider_configuration_output
 
         out["provider_configuration_output"] = (
-            capo_bedrock_agentcore_control.types.payment_provider_configuration_output.deserialize_json(
+            capo_bedrock_agentcore_control.types.payment_provider_configuration_output._deserialize_json(
                 data["providerConfigurationOutput"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> GetPaymentCredentialProviderResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_time"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdTime"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> GetPaymentCredentialProviderResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedTime"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> GetPaymentCredentialProviderResponse:
     if data.get("tags") is not None:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._deserialize_json(
             data["tags"]
         )
     return out

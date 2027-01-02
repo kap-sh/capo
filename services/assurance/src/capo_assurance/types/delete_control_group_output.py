@@ -8,6 +8,6 @@ class DeleteControlGroupOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteControlGroupOutput:
+def _deserialize_cbor(data: dict) -> DeleteControlGroupOutput:
     out: DeleteControlGroupOutput = {}  # type: ignore[typeddict-item]
     return out

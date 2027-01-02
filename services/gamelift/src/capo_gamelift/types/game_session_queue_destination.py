@@ -14,14 +14,14 @@ class GameSessionQueueDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GameSessionQueueDestination) -> dict:
+def _serialize_aws_json_1_1(value: GameSessionQueueDestination) -> dict:
     out: dict = {}
     if "destination_arn" in value:
         out["DestinationArn"] = value["destination_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GameSessionQueueDestination:
+def _deserialize_aws_json_1_1(data: dict) -> GameSessionQueueDestination:
     out: GameSessionQueueDestination = {}  # type: ignore[typeddict-item]
     if data.get("DestinationArn") is not None:
         out["destination_arn"] = data["DestinationArn"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionQueueDestination:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GameSessionQueueDestination) -> dict:
+def _serialize_cbor(value: GameSessionQueueDestination) -> dict:
     out: dict = {}
     if "destination_arn" in value:
         out["DestinationArn"] = value["destination_arn"]
     return out
 
 
-def deserialize_cbor(data: dict) -> GameSessionQueueDestination:
+def _deserialize_cbor(data: dict) -> GameSessionQueueDestination:
     out: GameSessionQueueDestination = {}  # type: ignore[typeddict-item]
     if data.get("DestinationArn") is not None:
         out["destination_arn"] = data["DestinationArn"]

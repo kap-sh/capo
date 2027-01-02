@@ -10,9 +10,9 @@ NullFilterOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NullFilterOption) -> str:
+def _serialize_json(value: NullFilterOption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NullFilterOption:
+def _deserialize_json(data: str) -> NullFilterOption:
     return cast(NullFilterOption, data)

@@ -21,13 +21,13 @@ class ListReceiptRuleSetsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListReceiptRuleSetsResponse:
+def _deserialize_query(el: Element) -> ListReceiptRuleSetsResponse:
     out: ListReceiptRuleSetsResponse = {}  # type: ignore[typeddict-item]
     child_rule_sets = el.find("RuleSets")
     if child_rule_sets is not None:
         import capo_ses.types.receipt_rule_sets_lists
 
-        out["rule_sets"] = capo_ses.types.receipt_rule_sets_lists.deserialize_query(
+        out["rule_sets"] = capo_ses.types.receipt_rule_sets_lists._deserialize_query(
             child_rule_sets
         )
     child_next_token = el.find("NextToken")

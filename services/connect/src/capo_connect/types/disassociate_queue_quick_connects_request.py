@@ -20,11 +20,11 @@ class DisassociateQueueQuickConnectsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateQueueQuickConnectsRequest) -> dict:
+def _serialize_json(value: DisassociateQueueQuickConnectsRequest) -> dict:
     out: dict = {}
     import capo_connect.types.quick_connects_list
 
-    out["QuickConnectIds"] = capo_connect.types.quick_connects_list.serialize_json(
+    out["QuickConnectIds"] = capo_connect.types.quick_connects_list._serialize_json(
         value["quick_connect_ids"]
     )
     return out

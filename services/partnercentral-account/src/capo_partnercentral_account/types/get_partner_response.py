@@ -36,7 +36,7 @@ class GetPartnerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetPartnerResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetPartnerResponse:
     out: GetPartnerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPartnerResponse:
         import capo_partnercentral_account.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetPartnerResponse:
         import capo_partnercentral_account.types.partner_profile
 
         out["profile"] = (
-            capo_partnercentral_account.types.partner_profile.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.partner_profile._deserialize_aws_json_1_0(
                 data["Profile"]
             )
         )
@@ -80,14 +80,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetPartnerResponse:
         import capo_partnercentral_account.types.partner_domain_list
 
         out["aws_training_certification_email_domains"] = (
-            capo_partnercentral_account.types.partner_domain_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.partner_domain_list._deserialize_aws_json_1_0(
                 data["AwsTrainingCertificationEmailDomains"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetPartnerResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPartnerResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_name" in value:
         out["legal_name"] = "*** Sensitive Data Redacted ***"

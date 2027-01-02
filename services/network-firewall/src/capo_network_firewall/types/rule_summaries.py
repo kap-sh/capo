@@ -9,7 +9,7 @@ RuleSummaries: TypeAlias = list["capo_network_firewall.types.rule_summary.RuleSu
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RuleSummaries:
+def _deserialize_aws_json_1_0(data: list) -> RuleSummaries:
     import capo_network_firewall.types.rule_summary
 
     out: RuleSummaries = []
@@ -17,18 +17,18 @@ def deserialize_aws_json_1_0(data: list) -> RuleSummaries:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.rule_summary.deserialize_aws_json_1_0(item)
+            capo_network_firewall.types.rule_summary._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RuleSummaries:
+def _deserialize_cbor(data: list) -> RuleSummaries:
     import capo_network_firewall.types.rule_summary
 
     out: RuleSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_network_firewall.types.rule_summary.deserialize_cbor(item))
+        out.append(capo_network_firewall.types.rule_summary._deserialize_cbor(item))
     return out

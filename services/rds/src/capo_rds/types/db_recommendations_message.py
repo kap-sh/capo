@@ -21,14 +21,14 @@ class DBRecommendationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBRecommendationsMessage:
+def _deserialize_query(el: Element) -> DBRecommendationsMessage:
     out: DBRecommendationsMessage = {}  # type: ignore[typeddict-item]
     child_db_recommendations = el.find("DBRecommendations")
     if child_db_recommendations is not None:
         import capo_rds.types.db_recommendation_list
 
         out["db_recommendations"] = (
-            capo_rds.types.db_recommendation_list.deserialize_query(
+            capo_rds.types.db_recommendation_list._deserialize_query(
                 child_db_recommendations
             )
         )

@@ -39,7 +39,7 @@ class GetImportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetImportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetImportResponse:
     out: GetImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImportId") is not None:
         out["import_id"] = data["ImportId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetImportResponse:
         import capo_cloudtrail.types.import_destinations
 
         out["destinations"] = (
-            capo_cloudtrail.types.import_destinations.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.import_destinations._deserialize_aws_json_1_1(
                 data["Destinations"]
             )
         )
@@ -55,47 +55,47 @@ def deserialize_aws_json_1_1(data: dict) -> GetImportResponse:
         import capo_cloudtrail.types.import_source
 
         out["import_source"] = (
-            capo_cloudtrail.types.import_source.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.import_source._deserialize_aws_json_1_1(
                 data["ImportSource"]
             )
         )
     if data.get("StartEventTime") is not None:
         import capo_cloudtrail.types.date
 
-        out["start_event_time"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["start_event_time"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["StartEventTime"]
         )
     if data.get("EndEventTime") is not None:
         import capo_cloudtrail.types.date
 
-        out["end_event_time"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["end_event_time"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["EndEventTime"]
         )
     if data.get("ImportStatus") is not None:
         import capo_cloudtrail.types.import_status
 
         out["import_status"] = (
-            capo_cloudtrail.types.import_status.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.import_status._deserialize_aws_json_1_1(
                 data["ImportStatus"]
             )
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_cloudtrail.types.date
 
-        out["created_timestamp"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["created_timestamp"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["CreatedTimestamp"]
         )
     if data.get("UpdatedTimestamp") is not None:
         import capo_cloudtrail.types.date
 
-        out["updated_timestamp"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["updated_timestamp"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["UpdatedTimestamp"]
         )
     if data.get("ImportStatistics") is not None:
         import capo_cloudtrail.types.import_statistics
 
         out["import_statistics"] = (
-            capo_cloudtrail.types.import_statistics.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.import_statistics._deserialize_aws_json_1_1(
                 data["ImportStatistics"]
             )
         )

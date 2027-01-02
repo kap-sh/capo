@@ -22,7 +22,7 @@ class GetTableMetadataLocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTableMetadataLocationResponse:
+def _deserialize_json(data: dict) -> GetTableMetadataLocationResponse:
     out: GetTableMetadataLocationResponse = {}  # type: ignore[typeddict-item]
     if data.get("versionToken") is not None:
         out["version_token"] = data["versionToken"]

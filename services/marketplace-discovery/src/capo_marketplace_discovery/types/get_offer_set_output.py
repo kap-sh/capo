@@ -49,7 +49,7 @@ class GetOfferSetOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOfferSetOutput:
+def _deserialize_json(data: dict) -> GetOfferSetOutput:
     out: GetOfferSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("locale") is not None:
         out["locale"] = data["locale"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> GetOfferSetOutput:
         import capo_marketplace_discovery.types._prelude.timestamp
 
         out["available_from_time"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_discovery.types._prelude.timestamp._deserialize_json(
                 data["availableFromTime"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> GetOfferSetOutput:
         import capo_marketplace_discovery.types._prelude.timestamp
 
         out["expiration_time"] = (
-            capo_marketplace_discovery.types._prelude.timestamp.deserialize_json(
+            capo_marketplace_discovery.types._prelude.timestamp._deserialize_json(
                 data["expirationTime"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> GetOfferSetOutput:
         import capo_marketplace_discovery.types.seller_information
 
         out["seller_of_record"] = (
-            capo_marketplace_discovery.types.seller_information.deserialize_json(
+            capo_marketplace_discovery.types.seller_information._deserialize_json(
                 data["sellerOfRecord"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> GetOfferSetOutput:
         import capo_marketplace_discovery.types.purchase_option_badge_list
 
         out["badges"] = (
-            capo_marketplace_discovery.types.purchase_option_badge_list.deserialize_json(
+            capo_marketplace_discovery.types.purchase_option_badge_list._deserialize_json(
                 data["badges"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> GetOfferSetOutput:
         import capo_marketplace_discovery.types.offer_set_associated_entity_list
 
         out["associated_entities"] = (
-            capo_marketplace_discovery.types.offer_set_associated_entity_list.deserialize_json(
+            capo_marketplace_discovery.types.offer_set_associated_entity_list._deserialize_json(
                 data["associatedEntities"]
             )
         )

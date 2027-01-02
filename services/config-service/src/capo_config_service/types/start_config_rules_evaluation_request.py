@@ -16,13 +16,13 @@ class StartConfigRulesEvaluationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartConfigRulesEvaluationRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartConfigRulesEvaluationRequest) -> dict:
     out: dict = {}
     if "config_rule_names" in value:
         import capo_config_service.types.reevaluate_config_rule_names
 
         out["ConfigRuleNames"] = (
-            capo_config_service.types.reevaluate_config_rule_names.serialize_aws_json_1_1(
+            capo_config_service.types.reevaluate_config_rule_names._serialize_aws_json_1_1(
                 value["config_rule_names"]
             )
         )

@@ -17,14 +17,14 @@ class CapacityProviderVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderVolumeConfiguration) -> dict:
+def _serialize_json(value: CapacityProviderVolumeConfiguration) -> dict:
     out: dict = {}
     out["volumeName"] = value["volume_name"]
     out["mountPath"] = value["mount_path"]
     return out
 
 
-def deserialize_json(data: dict) -> CapacityProviderVolumeConfiguration:
+def _deserialize_json(data: dict) -> CapacityProviderVolumeConfiguration:
     out: CapacityProviderVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("volumeName") is not None:
         out["volume_name"] = data["volumeName"]

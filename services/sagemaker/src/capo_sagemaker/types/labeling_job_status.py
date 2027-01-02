@@ -13,9 +13,9 @@ LabelingJobStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelingJobStatus) -> str:
+def _serialize_aws_json_1_1(value: LabelingJobStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LabelingJobStatus:
+def _deserialize_aws_json_1_1(data: str) -> LabelingJobStatus:
     return cast(LabelingJobStatus, data)

@@ -11,7 +11,7 @@ DomainMaintenanceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainMaintenanceList:
+def _deserialize_json(data: list) -> DomainMaintenanceList:
     import capo_opensearch.types.domain_maintenance_details
 
     out: DomainMaintenanceList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DomainMaintenanceList:
         if item is None:
             continue
         out.append(
-            capo_opensearch.types.domain_maintenance_details.deserialize_json(item)
+            capo_opensearch.types.domain_maintenance_details._deserialize_json(item)
         )
     return out

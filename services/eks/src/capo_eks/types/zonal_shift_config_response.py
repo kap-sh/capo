@@ -14,7 +14,7 @@ class ZonalShiftConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ZonalShiftConfigResponse:
+def _deserialize_json(data: dict) -> ZonalShiftConfigResponse:
     out: ZonalShiftConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

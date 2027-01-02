@@ -11,18 +11,18 @@ ColumnLevelPermissionRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnLevelPermissionRuleList) -> list:
+def _serialize_json(value: ColumnLevelPermissionRuleList) -> list:
     import capo_quicksight.types.column_level_permission_rule
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.column_level_permission_rule.serialize_json(item)
+            capo_quicksight.types.column_level_permission_rule._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ColumnLevelPermissionRuleList:
+def _deserialize_json(data: list) -> ColumnLevelPermissionRuleList:
     import capo_quicksight.types.column_level_permission_rule
 
     out: ColumnLevelPermissionRuleList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> ColumnLevelPermissionRuleList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.column_level_permission_rule.deserialize_json(item)
+            capo_quicksight.types.column_level_permission_rule._deserialize_json(item)
         )
     return out

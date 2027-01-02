@@ -14,7 +14,7 @@ class CommonControlMappingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CommonControlMappingDetails:
+def _deserialize_json(data: dict) -> CommonControlMappingDetails:
     out: CommonControlMappingDetails = {}  # type: ignore[typeddict-item]
     if data.get("CommonControlArn") is not None:
         out["common_control_arn"] = data["CommonControlArn"]

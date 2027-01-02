@@ -20,13 +20,13 @@ class InstrumentationStatusEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstrumentationStatusEvent:
+def _deserialize_json(data: dict) -> InstrumentationStatusEvent:
     out: InstrumentationStatusEvent = {}  # type: ignore[typeddict-item]
     if data.get("Time") is not None:
         import capo_application_signals.types._prelude.timestamp
 
         out["time"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["Time"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> InstrumentationStatusEvent:
         import capo_application_signals.types.instrumentation_error_cause
 
         out["error_cause"] = (
-            capo_application_signals.types.instrumentation_error_cause.deserialize_json(
+            capo_application_signals.types.instrumentation_error_cause._deserialize_json(
                 data["ErrorCause"]
             )
         )

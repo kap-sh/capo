@@ -28,18 +28,18 @@ class CreateWorkerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkerRequest) -> dict:
+def _serialize_json(value: CreateWorkerRequest) -> dict:
     out: dict = {}
     if "host_properties" in value:
         import capo_deadline.types.host_properties_request
 
         out["hostProperties"] = (
-            capo_deadline.types.host_properties_request.serialize_json(
+            capo_deadline.types.host_properties_request._serialize_json(
                 value["host_properties"]
             )
         )
     if "tags" in value:
         import capo_deadline.types.tags
 
-        out["tags"] = capo_deadline.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_deadline.types.tags._serialize_json(value["tags"])
     return out

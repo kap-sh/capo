@@ -14,14 +14,14 @@ class AwsRoute53HostedZoneConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRoute53HostedZoneConfigDetails) -> dict:
+def _serialize_json(value: AwsRoute53HostedZoneConfigDetails) -> dict:
     out: dict = {}
     if "comment" in value:
         out["Comment"] = value["comment"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsRoute53HostedZoneConfigDetails:
+def _deserialize_json(data: dict) -> AwsRoute53HostedZoneConfigDetails:
     out: AwsRoute53HostedZoneConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("Comment") is not None:
         out["comment"] = data["Comment"]

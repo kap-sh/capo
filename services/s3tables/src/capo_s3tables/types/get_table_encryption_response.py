@@ -18,13 +18,13 @@ class GetTableEncryptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTableEncryptionResponse:
+def _deserialize_json(data: dict) -> GetTableEncryptionResponse:
     out: GetTableEncryptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("encryptionConfiguration") is not None:
         import capo_s3tables.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_s3tables.types.encryption_configuration.deserialize_json(
+            capo_s3tables.types.encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )

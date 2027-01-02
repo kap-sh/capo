@@ -22,7 +22,7 @@ class CreateConsumableResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConsumableResourceRequest) -> dict:
+def _serialize_json(value: CreateConsumableResourceRequest) -> dict:
     out: dict = {}
     if "consumable_resource_name" in value:
         out["consumableResourceName"] = value["consumable_resource_name"]
@@ -33,5 +33,5 @@ def serialize_json(value: CreateConsumableResourceRequest) -> dict:
     if "tags" in value:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._serialize_json(value["tags"])
     return out

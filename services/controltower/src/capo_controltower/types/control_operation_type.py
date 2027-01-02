@@ -11,9 +11,9 @@ ControlOperationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlOperationType) -> str:
+def _serialize_json(value: ControlOperationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ControlOperationType:
+def _deserialize_json(data: str) -> ControlOperationType:
     return cast(ControlOperationType, data)

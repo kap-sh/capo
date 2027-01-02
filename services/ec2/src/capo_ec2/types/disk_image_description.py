@@ -27,7 +27,7 @@ class DiskImageDescription(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DiskImageDescription:
+def _deserialize_ec2_query(el: Element) -> DiskImageDescription:
     out: DiskImageDescription = {}  # type: ignore[typeddict-item]
     child_checksum = el.find("checksum")
     if child_checksum is not None:
@@ -36,7 +36,7 @@ def deserialize_ec2_query(el: Element) -> DiskImageDescription:
     if child_format is not None:
         import capo_ec2.types.disk_image_format
 
-        out["format"] = capo_ec2.types.disk_image_format.deserialize_ec2_query(
+        out["format"] = capo_ec2.types.disk_image_format._deserialize_ec2_query(
             child_format
         )
     child_import_manifest_url = el.find("importManifestUrl")
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> DiskImageDescription:
     return out
 
 
-def redact_sensitive(value: DiskImageDescription) -> dict[str, Any]:
+def _redact_sensitive(value: DiskImageDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "import_manifest_url" in value:
         out["import_manifest_url"] = "*** Sensitive Data Redacted ***"

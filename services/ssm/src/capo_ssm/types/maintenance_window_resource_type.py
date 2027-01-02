@@ -9,9 +9,9 @@ MaintenanceWindowResourceType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceWindowResourceType) -> str:
+def _serialize_aws_json_1_1(value: MaintenanceWindowResourceType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MaintenanceWindowResourceType:
+def _deserialize_aws_json_1_1(data: str) -> MaintenanceWindowResourceType:
     return cast(MaintenanceWindowResourceType, data)

@@ -25,11 +25,11 @@ class PutPermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPermissionRequest) -> dict:
+def _serialize_json(value: PutPermissionRequest) -> dict:
     out: dict = {}
     import capo_codeguruprofiler.types.principals
 
-    out["principals"] = capo_codeguruprofiler.types.principals.serialize_json(
+    out["principals"] = capo_codeguruprofiler.types.principals._serialize_json(
         value["principals"]
     )
     if "revision_id" in value:

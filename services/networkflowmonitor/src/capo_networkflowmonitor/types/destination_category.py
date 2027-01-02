@@ -18,9 +18,9 @@ DestinationCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationCategory) -> str:
+def _serialize_json(value: DestinationCategory) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DestinationCategory:
+def _deserialize_json(data: str) -> DestinationCategory:
     return cast(DestinationCategory, data)

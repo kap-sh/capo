@@ -9,7 +9,7 @@ class MessageBasedTrigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MessageBasedTrigger:
+def _deserialize_json(data: dict) -> MessageBasedTrigger:
     out: MessageBasedTrigger = {}  # type: ignore[typeddict-item]
     if data.get("messageCount") is not None:
         out["message_count"] = data["messageCount"]

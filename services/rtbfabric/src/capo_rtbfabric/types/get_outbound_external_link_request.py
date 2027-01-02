@@ -17,6 +17,6 @@ class GetOutboundExternalLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOutboundExternalLinkRequest) -> dict:
+def _serialize_json(value: GetOutboundExternalLinkRequest) -> dict:
     out: dict = {}
     return out

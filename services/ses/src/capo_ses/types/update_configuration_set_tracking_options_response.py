@@ -10,6 +10,6 @@ class UpdateConfigurationSetTrackingOptionsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateConfigurationSetTrackingOptionsResponse:
+def _deserialize_query(el: Element) -> UpdateConfigurationSetTrackingOptionsResponse:
     out: UpdateConfigurationSetTrackingOptionsResponse = {}  # type: ignore[typeddict-item]
     return out

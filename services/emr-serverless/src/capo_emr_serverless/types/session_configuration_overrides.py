@@ -16,39 +16,39 @@ class SessionConfigurationOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionConfigurationOverrides) -> dict:
+def _serialize_json(value: SessionConfigurationOverrides) -> dict:
     out: dict = {}
     if "runtime_configuration" in value:
         import capo_emr_serverless.types.configuration_list
 
         out["runtimeConfiguration"] = (
-            capo_emr_serverless.types.configuration_list.serialize_json(
+            capo_emr_serverless.types.configuration_list._serialize_json(
                 value["runtime_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SessionConfigurationOverrides:
+def _deserialize_json(data: dict) -> SessionConfigurationOverrides:
     out: SessionConfigurationOverrides = {}  # type: ignore[typeddict-item]
     if data.get("runtimeConfiguration") is not None:
         import capo_emr_serverless.types.configuration_list
 
         out["runtime_configuration"] = (
-            capo_emr_serverless.types.configuration_list.deserialize_json(
+            capo_emr_serverless.types.configuration_list._deserialize_json(
                 data["runtimeConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SessionConfigurationOverrides) -> dict[str, Any]:
+def _redact_sensitive(value: SessionConfigurationOverrides) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "runtime_configuration" in value:
         import capo_emr_serverless.types.configuration_list
 
         out["runtime_configuration"] = (
-            capo_emr_serverless.types.configuration_list.redact_sensitive(
+            capo_emr_serverless.types.configuration_list._redact_sensitive(
                 value["runtime_configuration"]
             )
         )

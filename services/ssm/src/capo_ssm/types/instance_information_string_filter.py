@@ -17,13 +17,13 @@ class InstanceInformationStringFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceInformationStringFilter) -> dict:
+def _serialize_aws_json_1_1(value: InstanceInformationStringFilter) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_ssm.types.instance_information_filter_value_set
 
     out["Values"] = (
-        capo_ssm.types.instance_information_filter_value_set.serialize_aws_json_1_1(
+        capo_ssm.types.instance_information_filter_value_set._serialize_aws_json_1_1(
             value["values"]
         )
     )

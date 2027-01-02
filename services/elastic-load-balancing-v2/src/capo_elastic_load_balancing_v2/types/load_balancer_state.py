@@ -21,14 +21,14 @@ class LoadBalancerState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LoadBalancerState:
+def _deserialize_query(el: Element) -> LoadBalancerState:
     out: LoadBalancerState = {}  # type: ignore[typeddict-item]
     child_code = el.find("Code")
     if child_code is not None:
         import capo_elastic_load_balancing_v2.types.load_balancer_state_enum
 
         out["code"] = (
-            capo_elastic_load_balancing_v2.types.load_balancer_state_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.load_balancer_state_enum._deserialize_query(
                 child_code
             )
         )

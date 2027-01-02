@@ -21,7 +21,7 @@ class S3FilesVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3FilesVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: S3FilesVolumeConfiguration) -> dict:
     out: dict = {}
     out["fileSystemArn"] = value["file_system_arn"]
     if "root_directory" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: S3FilesVolumeConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3FilesVolumeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> S3FilesVolumeConfiguration:
     out: S3FilesVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fileSystemArn") is not None:
         out["file_system_arn"] = data["fileSystemArn"]

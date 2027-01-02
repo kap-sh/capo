@@ -17,12 +17,12 @@ class BatchGetStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetStepResponse:
+def _deserialize_json(data: dict) -> BatchGetStepResponse:
     out: BatchGetStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("steps") is not None:
         import capo_deadline.types.batch_get_step_items
 
-        out["steps"] = capo_deadline.types.batch_get_step_items.deserialize_json(
+        out["steps"] = capo_deadline.types.batch_get_step_items._deserialize_json(
             data["steps"]
         )
     else:
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> BatchGetStepResponse:
     if data.get("errors") is not None:
         import capo_deadline.types.batch_get_step_errors
 
-        out["errors"] = capo_deadline.types.batch_get_step_errors.deserialize_json(
+        out["errors"] = capo_deadline.types.batch_get_step_errors._deserialize_json(
             data["errors"]
         )
     else:
@@ -38,12 +38,12 @@ def deserialize_json(data: dict) -> BatchGetStepResponse:
     return out
 
 
-def redact_sensitive(value: BatchGetStepResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetStepResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "steps" in value:
         import capo_deadline.types.batch_get_step_items
 
-        out["steps"] = capo_deadline.types.batch_get_step_items.redact_sensitive(
+        out["steps"] = capo_deadline.types.batch_get_step_items._redact_sensitive(
             value["steps"]
         )
     return out

@@ -8,9 +8,9 @@ VpnStaticRouteSource: TypeAlias = Literal["Static",]
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> VpnStaticRouteSource:
+def _from_ec2_query_text(text: str) -> VpnStaticRouteSource:
     return cast(VpnStaticRouteSource, text)
 
 
-def deserialize_ec2_query(el: Element) -> VpnStaticRouteSource:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> VpnStaticRouteSource:
+    return _from_ec2_query_text(el.text or "")

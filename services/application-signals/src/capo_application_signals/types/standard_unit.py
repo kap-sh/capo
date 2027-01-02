@@ -34,9 +34,9 @@ StandardUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardUnit) -> str:
+def _serialize_json(value: StandardUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StandardUnit:
+def _deserialize_json(data: str) -> StandardUnit:
     return cast(StandardUnit, data)

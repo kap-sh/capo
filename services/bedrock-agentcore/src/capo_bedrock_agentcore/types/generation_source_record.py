@@ -23,12 +23,12 @@ GenerationSourceRecord: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerationSourceRecord:
+def _deserialize_json(data: dict) -> GenerationSourceRecord:
     if data.get("traceGeneration") is not None:
         import capo_bedrock_agentcore.types.trace_generation_record
 
         return {
-            "traceGeneration": capo_bedrock_agentcore.types.trace_generation_record.deserialize_json(
+            "traceGeneration": capo_bedrock_agentcore.types.trace_generation_record._deserialize_json(
                 data["traceGeneration"]
             )
         }

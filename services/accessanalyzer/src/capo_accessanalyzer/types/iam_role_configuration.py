@@ -16,14 +16,14 @@ class IamRoleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IamRoleConfiguration) -> dict:
+def _serialize_json(value: IamRoleConfiguration) -> dict:
     out: dict = {}
     if "trust_policy" in value:
         out["trustPolicy"] = value["trust_policy"]
     return out
 
 
-def deserialize_json(data: dict) -> IamRoleConfiguration:
+def _deserialize_json(data: dict) -> IamRoleConfiguration:
     out: IamRoleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("trustPolicy") is not None:
         out["trust_policy"] = data["trustPolicy"]

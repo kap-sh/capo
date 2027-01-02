@@ -21,7 +21,7 @@ RedshiftScopeUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftScopeUnion) -> dict:
+def _serialize_json(value: RedshiftScopeUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RedshiftScopeUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: RedshiftScopeUnion) -> dict:
         import capo_lakeformation.types.redshift_connect
 
         return {
-            "RedshiftConnect": capo_lakeformation.types.redshift_connect.serialize_json(
+            "RedshiftConnect": capo_lakeformation.types.redshift_connect._serialize_json(
                 value["RedshiftConnect"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: RedshiftScopeUnion) -> dict:
         raise SerializationError("RedshiftScopeUnion: no variant present")
 
 
-def deserialize_json(data: dict) -> RedshiftScopeUnion:
+def _deserialize_json(data: dict) -> RedshiftScopeUnion:
     if data.get("RedshiftConnect") is not None:
         import capo_lakeformation.types.redshift_connect
 
         return {
-            "RedshiftConnect": capo_lakeformation.types.redshift_connect.deserialize_json(
+            "RedshiftConnect": capo_lakeformation.types.redshift_connect._deserialize_json(
                 data["RedshiftConnect"]
             )
         }

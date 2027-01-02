@@ -46,7 +46,7 @@ class DescribeApplicationInstanceDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeApplicationInstanceDetailsResponse:
+def _deserialize_json(data: dict) -> DescribeApplicationInstanceDetailsResponse:
     out: DescribeApplicationInstanceDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,14 +57,16 @@ def deserialize_json(data: dict) -> DescribeApplicationInstanceDetailsResponse:
     if data.get("ManifestPayload") is not None:
         import capo_panorama.types.manifest_payload
 
-        out["manifest_payload"] = capo_panorama.types.manifest_payload.deserialize_json(
-            data["ManifestPayload"]
+        out["manifest_payload"] = (
+            capo_panorama.types.manifest_payload._deserialize_json(
+                data["ManifestPayload"]
+            )
         )
     if data.get("ManifestOverridesPayload") is not None:
         import capo_panorama.types.manifest_overrides_payload
 
         out["manifest_overrides_payload"] = (
-            capo_panorama.types.manifest_overrides_payload.deserialize_json(
+            capo_panorama.types.manifest_overrides_payload._deserialize_json(
                 data["ManifestOverridesPayload"]
             )
         )
@@ -75,7 +77,7 @@ def deserialize_json(data: dict) -> DescribeApplicationInstanceDetailsResponse:
     if data.get("CreatedTime") is not None:
         import capo_panorama.types.time_stamp
 
-        out["created_time"] = capo_panorama.types.time_stamp.deserialize_json(
+        out["created_time"] = capo_panorama.types.time_stamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("ApplicationInstanceId") is not None:

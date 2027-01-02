@@ -6,9 +6,9 @@ EvaluationReviewNotificationRecipientType: TypeAlias = Literal["USER_ID",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationReviewNotificationRecipientType) -> str:
+def _serialize_json(value: EvaluationReviewNotificationRecipientType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluationReviewNotificationRecipientType:
+def _deserialize_json(data: str) -> EvaluationReviewNotificationRecipientType:
     return cast(EvaluationReviewNotificationRecipientType, data)

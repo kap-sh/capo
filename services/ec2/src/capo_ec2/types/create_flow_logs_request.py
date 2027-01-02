@@ -61,7 +61,7 @@ class CreateFlowLogsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateFlowLogsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -88,25 +88,25 @@ def serialize_ec2_query(
     if "resource_ids" in value:
         import capo_ec2.types.flow_log_resource_ids
 
-        capo_ec2.types.flow_log_resource_ids.serialize_ec2_query(
+        capo_ec2.types.flow_log_resource_ids._serialize_ec2_query(
             value["resource_ids"], pairs, f"{key_prefix}ResourceId"
         )
     if "resource_type" in value:
         import capo_ec2.types.flow_logs_resource_type
 
-        capo_ec2.types.flow_logs_resource_type.serialize_ec2_query(
+        capo_ec2.types.flow_logs_resource_type._serialize_ec2_query(
             value["resource_type"], pairs, f"{key_prefix}ResourceType"
         )
     if "traffic_type" in value:
         import capo_ec2.types.traffic_type
 
-        capo_ec2.types.traffic_type.serialize_ec2_query(
+        capo_ec2.types.traffic_type._serialize_ec2_query(
             value["traffic_type"], pairs, f"{key_prefix}TrafficType"
         )
     if "log_destination_type" in value:
         import capo_ec2.types.log_destination_type
 
-        capo_ec2.types.log_destination_type.serialize_ec2_query(
+        capo_ec2.types.log_destination_type._serialize_ec2_query(
             value["log_destination_type"], pairs, f"{key_prefix}LogDestinationType"
         )
     if "log_destination" in value:
@@ -116,7 +116,7 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "max_aggregation_interval" in value:
@@ -129,13 +129,13 @@ def serialize_ec2_query(
     if "destination_options" in value:
         import capo_ec2.types.destination_options_request
 
-        capo_ec2.types.destination_options_request.serialize_ec2_query(
+        capo_ec2.types.destination_options_request._serialize_ec2_query(
             value["destination_options"], pairs, f"{key_prefix}DestinationOptions"
         )
     if "tag_field_specifications" in value:
         import capo_ec2.types.tag_field_specification_list_request
 
-        capo_ec2.types.tag_field_specification_list_request.serialize_ec2_query(
+        capo_ec2.types.tag_field_specification_list_request._serialize_ec2_query(
             value["tag_field_specifications"],
             pairs,
             f"{key_prefix}TagFieldSpecification",

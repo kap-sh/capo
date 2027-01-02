@@ -35,7 +35,7 @@ class ExportEarthObservationJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportEarthObservationJobOutput:
+def _deserialize_json(data: dict) -> ExportEarthObservationJobOutput:
     out: ExportEarthObservationJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ExportEarthObservationJobOutput:
         import capo_sagemaker_geospatial.types.output_config_input
 
         out["output_config"] = (
-            capo_sagemaker_geospatial.types.output_config_input.deserialize_json(
+            capo_sagemaker_geospatial.types.output_config_input._deserialize_json(
                 data["OutputConfig"]
             )
         )

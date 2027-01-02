@@ -24,29 +24,29 @@ class DataPathColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPathColor) -> dict:
+def _serialize_json(value: DataPathColor) -> dict:
     out: dict = {}
     import capo_quicksight.types.data_path_value
 
-    out["Element"] = capo_quicksight.types.data_path_value.serialize_json(
+    out["Element"] = capo_quicksight.types.data_path_value._serialize_json(
         value["element"]
     )
     out["Color"] = value["color"]
     if "time_granularity" in value:
         import capo_quicksight.types.time_granularity
 
-        out["TimeGranularity"] = capo_quicksight.types.time_granularity.serialize_json(
+        out["TimeGranularity"] = capo_quicksight.types.time_granularity._serialize_json(
             value["time_granularity"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataPathColor:
+def _deserialize_json(data: dict) -> DataPathColor:
     out: DataPathColor = {}  # type: ignore[typeddict-item]
     if data.get("Element") is not None:
         import capo_quicksight.types.data_path_value
 
-        out["element"] = capo_quicksight.types.data_path_value.deserialize_json(
+        out["element"] = capo_quicksight.types.data_path_value._deserialize_json(
             data["Element"]
         )
     else:
@@ -59,19 +59,19 @@ def deserialize_json(data: dict) -> DataPathColor:
         import capo_quicksight.types.time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataPathColor) -> dict[str, Any]:
+def _redact_sensitive(value: DataPathColor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "element" in value:
         import capo_quicksight.types.data_path_value
 
-        out["element"] = capo_quicksight.types.data_path_value.redact_sensitive(
+        out["element"] = capo_quicksight.types.data_path_value._redact_sensitive(
             value["element"]
         )
     return out

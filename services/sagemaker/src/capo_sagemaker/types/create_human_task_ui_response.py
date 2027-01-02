@@ -16,7 +16,7 @@ class CreateHumanTaskUiResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateHumanTaskUiResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateHumanTaskUiResponse:
     out: CreateHumanTaskUiResponse = {}  # type: ignore[typeddict-item]
     if data.get("HumanTaskUiArn") is not None:
         out["human_task_ui_arn"] = data["HumanTaskUiArn"]

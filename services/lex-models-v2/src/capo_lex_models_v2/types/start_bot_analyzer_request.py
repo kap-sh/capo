@@ -25,11 +25,11 @@ class StartBotAnalyzerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBotAnalyzerRequest) -> dict:
+def _serialize_json(value: StartBotAnalyzerRequest) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.analysis_scope
 
-    out["analysisScope"] = capo_lex_models_v2.types.analysis_scope.serialize_json(
+    out["analysisScope"] = capo_lex_models_v2.types.analysis_scope._serialize_json(
         value["analysis_scope"]
     )
     if "locale_id" in value:

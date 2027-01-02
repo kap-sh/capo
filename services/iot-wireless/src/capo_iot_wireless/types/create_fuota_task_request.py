@@ -47,7 +47,7 @@ class CreateFuotaTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFuotaTaskRequest) -> dict:
+def _serialize_json(value: CreateFuotaTaskRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -58,7 +58,7 @@ def serialize_json(value: CreateFuotaTaskRequest) -> dict:
     if "lo_ra_wan" in value:
         import capo_iot_wireless.types.lo_ra_wan_fuota_task
 
-        out["LoRaWAN"] = capo_iot_wireless.types.lo_ra_wan_fuota_task.serialize_json(
+        out["LoRaWAN"] = capo_iot_wireless.types.lo_ra_wan_fuota_task._serialize_json(
             value["lo_ra_wan"]
         )
     out["FirmwareUpdateImage"] = value["firmware_update_image"]
@@ -66,7 +66,7 @@ def serialize_json(value: CreateFuotaTaskRequest) -> dict:
     if "tags" in value:
         import capo_iot_wireless.types.tag_list
 
-        out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_iot_wireless.types.tag_list._serialize_json(value["tags"])
     if "redundancy_percent" in value:
         out["RedundancyPercent"] = value["redundancy_percent"]
     if "fragment_size_bytes" in value:

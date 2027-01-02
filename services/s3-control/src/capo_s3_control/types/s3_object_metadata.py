@@ -55,7 +55,7 @@ class S3ObjectMetadata(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3ObjectMetadata, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3ObjectMetadata, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "cache_control" in value:
         SubElement(el, "CacheControl").text = str(value["cache_control"])
@@ -68,7 +68,7 @@ def serialize_xml(value: S3ObjectMetadata, parent: Element, tag: str) -> None:
     if "user_metadata" in value:
         import capo_s3_control.types.s3_user_metadata
 
-        capo_s3_control.types.s3_user_metadata.serialize_xml(
+        capo_s3_control.types.s3_user_metadata._serialize_xml(
             value["user_metadata"], el, "UserMetadata"
         )
     if "content_length" in value:
@@ -80,7 +80,7 @@ def serialize_xml(value: S3ObjectMetadata, parent: Element, tag: str) -> None:
     if "http_expires_date" in value:
         import capo_s3_control.types.time_stamp
 
-        capo_s3_control.types.time_stamp.serialize_xml(
+        capo_s3_control.types.time_stamp._serialize_xml(
             value["http_expires_date"], el, "HttpExpiresDate"
         )
     SubElement(el, "RequesterCharged").text = (
@@ -89,12 +89,12 @@ def serialize_xml(value: S3ObjectMetadata, parent: Element, tag: str) -> None:
     if "sse_algorithm" in value:
         import capo_s3_control.types.s3_sse_algorithm
 
-        capo_s3_control.types.s3_sse_algorithm.serialize_xml(
+        capo_s3_control.types.s3_sse_algorithm._serialize_xml(
             value["sse_algorithm"], el, "SSEAlgorithm"
         )
 
 
-def deserialize_xml(el: Element) -> S3ObjectMetadata:
+def _deserialize_xml(el: Element) -> S3ObjectMetadata:
     out: S3ObjectMetadata = {}  # type: ignore[typeddict-item]
     child_cache_control = el.find("CacheControl")
     if child_cache_control is not None:
@@ -112,7 +112,7 @@ def deserialize_xml(el: Element) -> S3ObjectMetadata:
     if child_user_metadata is not None:
         import capo_s3_control.types.s3_user_metadata
 
-        out["user_metadata"] = capo_s3_control.types.s3_user_metadata.deserialize_xml(
+        out["user_metadata"] = capo_s3_control.types.s3_user_metadata._deserialize_xml(
             child_user_metadata
         )
     child_content_length = el.find("ContentLength")
@@ -128,7 +128,7 @@ def deserialize_xml(el: Element) -> S3ObjectMetadata:
     if child_http_expires_date is not None:
         import capo_s3_control.types.time_stamp
 
-        out["http_expires_date"] = capo_s3_control.types.time_stamp.deserialize_xml(
+        out["http_expires_date"] = capo_s3_control.types.time_stamp._deserialize_xml(
             child_http_expires_date
         )
     child_requester_charged = el.find("RequesterCharged")
@@ -142,7 +142,7 @@ def deserialize_xml(el: Element) -> S3ObjectMetadata:
     if child_sse_algorithm is not None:
         import capo_s3_control.types.s3_sse_algorithm
 
-        out["sse_algorithm"] = capo_s3_control.types.s3_sse_algorithm.deserialize_xml(
+        out["sse_algorithm"] = capo_s3_control.types.s3_sse_algorithm._deserialize_xml(
             child_sse_algorithm
         )
     return out

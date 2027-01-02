@@ -14,7 +14,7 @@ class UpdateServiceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateServiceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateServiceResponse:
     out: UpdateServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateServiceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateServiceResponse:
+def _deserialize_cbor(data: dict) -> UpdateServiceResponse:
     out: UpdateServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]

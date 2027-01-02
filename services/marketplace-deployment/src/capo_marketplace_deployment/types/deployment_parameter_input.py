@@ -17,14 +17,14 @@ class DeploymentParameterInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentParameterInput) -> dict:
+def _serialize_json(value: DeploymentParameterInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["secretString"] = value["secret_string"]
     return out
 
 
-def redact_sensitive(value: DeploymentParameterInput) -> dict[str, Any]:
+def _redact_sensitive(value: DeploymentParameterInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_string" in value:
         out["secret_string"] = "*** Sensitive Data Redacted ***"

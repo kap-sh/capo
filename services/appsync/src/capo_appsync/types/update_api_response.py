@@ -14,10 +14,10 @@ class UpdateApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateApiResponse:
+def _deserialize_json(data: dict) -> UpdateApiResponse:
     out: UpdateApiResponse = {}  # type: ignore[typeddict-item]
     if data.get("api") is not None:
         import capo_appsync.types.api
 
-        out["api"] = capo_appsync.types.api.deserialize_json(data["api"])
+        out["api"] = capo_appsync.types.api._deserialize_json(data["api"])
     return out

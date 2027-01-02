@@ -23,7 +23,7 @@ class FirehoseAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirehoseAction) -> dict:
+def _serialize_json(value: FirehoseAction) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["deliveryStreamName"] = value["delivery_stream_name"]
@@ -34,7 +34,7 @@ def serialize_json(value: FirehoseAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FirehoseAction:
+def _deserialize_json(data: dict) -> FirehoseAction:
     out: FirehoseAction = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

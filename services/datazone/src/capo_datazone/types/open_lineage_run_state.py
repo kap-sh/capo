@@ -13,5 +13,5 @@ OpenLineageRunState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OpenLineageRunState:
+def _deserialize_json(data: str) -> OpenLineageRunState:
     return cast(OpenLineageRunState, data)

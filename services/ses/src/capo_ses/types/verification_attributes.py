@@ -15,7 +15,7 @@ VerificationAttributes: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> VerificationAttributes:
+def _deserialize_query(el: Element) -> VerificationAttributes:
     out: VerificationAttributes = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -25,14 +25,14 @@ def deserialize_query(el: Element) -> VerificationAttributes:
         key = str(key_element.text or "")
         import capo_ses.types.identity_verification_attributes
 
-        value = capo_ses.types.identity_verification_attributes.deserialize_query(
+        value = capo_ses.types.identity_verification_attributes._deserialize_query(
             value_element
         )
         out[key] = value
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> VerificationAttributes:
+def _deserialize_query_flat(parent: Element, tag: str) -> VerificationAttributes:
     out: VerificationAttributes = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")
@@ -42,7 +42,7 @@ def deserialize_query_flat(parent: Element, tag: str) -> VerificationAttributes:
         key = str(key_element.text or "")
         import capo_ses.types.identity_verification_attributes
 
-        value = capo_ses.types.identity_verification_attributes.deserialize_query(
+        value = capo_ses.types.identity_verification_attributes._deserialize_query(
             value_element
         )
         out[key] = value

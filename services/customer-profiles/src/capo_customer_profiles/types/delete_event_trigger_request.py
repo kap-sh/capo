@@ -16,6 +16,6 @@ class DeleteEventTriggerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEventTriggerRequest) -> dict:
+def _serialize_json(value: DeleteEventTriggerRequest) -> dict:
     out: dict = {}
     return out

@@ -24,14 +24,14 @@ class DescribeWarmPoolAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeWarmPoolAnswer:
+def _deserialize_query(el: Element) -> DescribeWarmPoolAnswer:
     out: DescribeWarmPoolAnswer = {}  # type: ignore[typeddict-item]
     child_warm_pool_configuration = el.find("WarmPoolConfiguration")
     if child_warm_pool_configuration is not None:
         import capo_auto_scaling.types.warm_pool_configuration
 
         out["warm_pool_configuration"] = (
-            capo_auto_scaling.types.warm_pool_configuration.deserialize_query(
+            capo_auto_scaling.types.warm_pool_configuration._deserialize_query(
                 child_warm_pool_configuration
             )
         )
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> DescribeWarmPoolAnswer:
     if child_instances is not None:
         import capo_auto_scaling.types.instances
 
-        out["instances"] = capo_auto_scaling.types.instances.deserialize_query(
+        out["instances"] = capo_auto_scaling.types.instances._deserialize_query(
             child_instances
         )
     child_next_token = el.find("NextToken")

@@ -11,7 +11,7 @@ TensorDataMapList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TensorDataMapList:
+def _deserialize_json(data: list) -> TensorDataMapList:
     import capo_sagemakertrainingsessionruntime.types.tensor_data_map
 
     out: TensorDataMapList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TensorDataMapList:
         if item is None:
             continue
         out.append(
-            capo_sagemakertrainingsessionruntime.types.tensor_data_map.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.tensor_data_map._deserialize_json(
                 item
             )
         )

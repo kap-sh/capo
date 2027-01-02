@@ -11,7 +11,7 @@ LoRaWANPublicGatewayMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LoRaWANPublicGatewayMetadataList:
+def _deserialize_json(data: list) -> LoRaWANPublicGatewayMetadataList:
     import capo_iot_wireless.types.lo_ra_wan_public_gateway_metadata
 
     out: LoRaWANPublicGatewayMetadataList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> LoRaWANPublicGatewayMetadataList:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.lo_ra_wan_public_gateway_metadata.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_public_gateway_metadata._deserialize_json(
                 item
             )
         )

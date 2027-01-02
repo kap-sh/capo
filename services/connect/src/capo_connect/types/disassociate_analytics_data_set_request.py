@@ -20,7 +20,7 @@ class DisassociateAnalyticsDataSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateAnalyticsDataSetRequest) -> dict:
+def _serialize_json(value: DisassociateAnalyticsDataSetRequest) -> dict:
     out: dict = {}
     out["DataSetId"] = value["data_set_id"]
     if "target_account_id" in value:

@@ -28,14 +28,14 @@ class CreateProjectMembershipInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProjectMembershipInput) -> dict:
+def _serialize_json(value: CreateProjectMembershipInput) -> dict:
     out: dict = {}
     import capo_datazone.types.member
 
-    out["member"] = capo_datazone.types.member.serialize_json(value["member"])
+    out["member"] = capo_datazone.types.member._serialize_json(value["member"])
     import capo_datazone.types.user_designation
 
-    out["designation"] = capo_datazone.types.user_designation.serialize_json(
+    out["designation"] = capo_datazone.types.user_designation._serialize_json(
         value["designation"]
     )
     if "user_created_designation_id" in value:

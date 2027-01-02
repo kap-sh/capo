@@ -34,44 +34,44 @@ class CreateVoiceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVoiceInput) -> dict:
+def _serialize_json(value: CreateVoiceInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_polly.types.custom_voice_language_code
 
-    out["LanguageCode"] = capo_polly.types.custom_voice_language_code.serialize_json(
+    out["LanguageCode"] = capo_polly.types.custom_voice_language_code._serialize_json(
         value["language_code"]
     )
     out["TermsAccepted"] = value["terms_accepted"]
     import capo_polly.types.voice_creation_data
 
-    out["VoiceCreationData"] = capo_polly.types.voice_creation_data.serialize_json(
+    out["VoiceCreationData"] = capo_polly.types.voice_creation_data._serialize_json(
         value["voice_creation_data"]
     )
     if "customer_managed_encryption" in value:
         import capo_polly.types.customer_managed_encryption
 
         out["CustomerManagedEncryption"] = (
-            capo_polly.types.customer_managed_encryption.serialize_json(
+            capo_polly.types.customer_managed_encryption._serialize_json(
                 value["customer_managed_encryption"]
             )
         )
     if "tags" in value:
         import capo_polly.types.tag_map
 
-        out["Tags"] = capo_polly.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_polly.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateVoiceInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateVoiceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "voice_creation_data" in value:
         import capo_polly.types.voice_creation_data
 
         out["voice_creation_data"] = (
-            capo_polly.types.voice_creation_data.redact_sensitive(
+            capo_polly.types.voice_creation_data._redact_sensitive(
                 value["voice_creation_data"]
             )
         )

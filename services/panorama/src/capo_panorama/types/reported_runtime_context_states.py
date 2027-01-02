@@ -11,7 +11,7 @@ ReportedRuntimeContextStates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReportedRuntimeContextStates:
+def _deserialize_json(data: list) -> ReportedRuntimeContextStates:
     import capo_panorama.types.reported_runtime_context_state
 
     out: ReportedRuntimeContextStates = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ReportedRuntimeContextStates:
         if item is None:
             continue
         out.append(
-            capo_panorama.types.reported_runtime_context_state.deserialize_json(item)
+            capo_panorama.types.reported_runtime_context_state._deserialize_json(item)
         )
     return out

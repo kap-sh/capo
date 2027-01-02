@@ -16,7 +16,7 @@ class DescribeContextRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeContextRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeContextRequest) -> dict:
     out: dict = {}
     if "context_name" in value:
         out["ContextName"] = value["context_name"]

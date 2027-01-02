@@ -14,23 +14,23 @@ class Attribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Attribution:
+def _deserialize_json(data: dict) -> Attribution:
     out: Attribution = {}  # type: ignore[typeddict-item]
     if data.get("citations") is not None:
         import capo_bedrock_agent_runtime.types.citations
 
-        out["citations"] = capo_bedrock_agent_runtime.types.citations.deserialize_json(
+        out["citations"] = capo_bedrock_agent_runtime.types.citations._deserialize_json(
             data["citations"]
         )
     return out
 
 
-def redact_sensitive(value: Attribution) -> dict[str, Any]:
+def _redact_sensitive(value: Attribution) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "citations" in value:
         import capo_bedrock_agent_runtime.types.citations
 
-        out["citations"] = capo_bedrock_agent_runtime.types.citations.redact_sensitive(
+        out["citations"] = capo_bedrock_agent_runtime.types.citations._redact_sensitive(
             value["citations"]
         )
     return out

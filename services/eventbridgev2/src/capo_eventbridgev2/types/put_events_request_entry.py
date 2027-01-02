@@ -33,7 +33,7 @@ class PutEventsRequestEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutEventsRequestEntry) -> dict:
+def _serialize_cbor(value: PutEventsRequestEntry) -> dict:
     out: dict = {}
     out["Source"] = value["source"]
     out["DetailType"] = value["detail_type"]
@@ -43,26 +43,26 @@ def serialize_cbor(value: PutEventsRequestEntry) -> dict:
         import capo_eventbridgev2.types.put_events_resource_list
 
         out["Resources"] = (
-            capo_eventbridgev2.types.put_events_resource_list.serialize_cbor(
+            capo_eventbridgev2.types.put_events_resource_list._serialize_cbor(
                 value["resources"]
             )
         )
     if "time" in value:
         import capo_eventbridgev2.types.timestamp
 
-        out["Time"] = capo_eventbridgev2.types.timestamp.serialize_cbor(value["time"])
+        out["Time"] = capo_eventbridgev2.types.timestamp._serialize_cbor(value["time"])
     if "system_metadata" in value:
         import capo_eventbridgev2.types.put_events_system_metadata
 
         out["SystemMetadata"] = (
-            capo_eventbridgev2.types.put_events_system_metadata.serialize_cbor(
+            capo_eventbridgev2.types.put_events_system_metadata._serialize_cbor(
                 value["system_metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PutEventsRequestEntry) -> dict[str, Any]:
+def _redact_sensitive(value: PutEventsRequestEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "detail" in value:
         out["detail"] = "*** Sensitive Data Redacted ***"

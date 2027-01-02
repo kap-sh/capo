@@ -8,6 +8,6 @@ class UpdateGroupResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGroupResult:
+def _deserialize_json(data: dict) -> UpdateGroupResult:
     out: UpdateGroupResult = {}  # type: ignore[typeddict-item]
     return out

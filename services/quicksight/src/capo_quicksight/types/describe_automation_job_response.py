@@ -36,7 +36,7 @@ class DescribeAutomationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAutomationJobResponse:
+def _deserialize_json(data: dict) -> DescribeAutomationJobResponse:
     out: DescribeAutomationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -45,26 +45,26 @@ def deserialize_json(data: dict) -> DescribeAutomationJobResponse:
     if data.get("CreatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("StartedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["started_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["started_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["StartedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["ended_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["ended_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["EndedAt"]
         )
     if data.get("JobStatus") is not None:
         import capo_quicksight.types.automation_job_status
 
         out["job_status"] = (
-            capo_quicksight.types.automation_job_status.deserialize_json(
+            capo_quicksight.types.automation_job_status._deserialize_json(
                 data["JobStatus"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> DescribeAutomationJobResponse:
     return out
 
 
-def redact_sensitive(value: DescribeAutomationJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeAutomationJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_payload" in value:
         out["input_payload"] = "*** Sensitive Data Redacted ***"

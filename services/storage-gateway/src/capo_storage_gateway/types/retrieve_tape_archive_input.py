@@ -17,7 +17,7 @@ class RetrieveTapeArchiveInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetrieveTapeArchiveInput) -> dict:
+def _serialize_aws_json_1_1(value: RetrieveTapeArchiveInput) -> dict:
     out: dict = {}
     out["TapeARN"] = value["tape_arn"]
     out["GatewayARN"] = value["gateway_arn"]

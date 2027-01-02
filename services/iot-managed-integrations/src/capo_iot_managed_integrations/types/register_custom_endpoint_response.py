@@ -16,7 +16,7 @@ class RegisterCustomEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterCustomEndpointResponse:
+def _deserialize_json(data: dict) -> RegisterCustomEndpointResponse:
     out: RegisterCustomEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointAddress") is not None:
         out["endpoint_address"] = data["EndpointAddress"]

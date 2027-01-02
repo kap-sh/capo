@@ -13,13 +13,13 @@ SseConnectRouteDestinationFilterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: SseConnectRouteDestinationFilterMap) -> dict:
+def _serialize_json(input_to_serialize: SseConnectRouteDestinationFilterMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_networkmanager.types.sse_connect_route_filter_values
 
         out[key] = (
-            capo_networkmanager.types.sse_connect_route_filter_values.serialize_json(
+            capo_networkmanager.types.sse_connect_route_filter_values._serialize_json(
                 value
             )
         )

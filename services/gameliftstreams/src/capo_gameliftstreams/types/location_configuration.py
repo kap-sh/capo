@@ -39,7 +39,7 @@ class LocationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocationConfiguration) -> dict:
+def _serialize_json(value: LocationConfiguration) -> dict:
     out: dict = {}
     out["LocationName"] = value["location_name"]
     if "always_on_capacity" in value:
@@ -54,7 +54,7 @@ def serialize_json(value: LocationConfiguration) -> dict:
         import capo_gameliftstreams.types.vpc_transit_configuration
 
         out["VpcTransitConfiguration"] = (
-            capo_gameliftstreams.types.vpc_transit_configuration.serialize_json(
+            capo_gameliftstreams.types.vpc_transit_configuration._serialize_json(
                 value["vpc_transit_configuration"]
             )
         )

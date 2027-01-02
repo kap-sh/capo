@@ -22,13 +22,13 @@ class DescribeQPersonalizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeQPersonalizationConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeQPersonalizationConfigurationResponse:
     out: DescribeQPersonalizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("PersonalizationMode") is not None:
         import capo_quicksight.types.personalization_mode
 
         out["personalization_mode"] = (
-            capo_quicksight.types.personalization_mode.deserialize_json(
+            capo_quicksight.types.personalization_mode._deserialize_json(
                 data["PersonalizationMode"]
             )
         )

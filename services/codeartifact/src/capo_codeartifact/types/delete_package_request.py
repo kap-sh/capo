@@ -29,6 +29,6 @@ class DeletePackageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePackageRequest) -> dict:
+def _serialize_json(value: DeletePackageRequest) -> dict:
     out: dict = {}
     return out

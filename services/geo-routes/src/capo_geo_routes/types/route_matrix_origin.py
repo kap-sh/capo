@@ -19,29 +19,29 @@ class RouteMatrixOrigin(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixOrigin) -> dict:
+def _serialize_json(value: RouteMatrixOrigin) -> dict:
     out: dict = {}
     if "options" in value:
         import capo_geo_routes.types.route_matrix_origin_options
 
         out["Options"] = (
-            capo_geo_routes.types.route_matrix_origin_options.serialize_json(
+            capo_geo_routes.types.route_matrix_origin_options._serialize_json(
                 value["options"]
             )
         )
     import capo_geo_routes.types.position
 
-    out["Position"] = capo_geo_routes.types.position.serialize_json(value["position"])
+    out["Position"] = capo_geo_routes.types.position._serialize_json(value["position"])
     return out
 
 
-def redact_sensitive(value: RouteMatrixOrigin) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixOrigin) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "options" in value:
         import capo_geo_routes.types.route_matrix_origin_options
 
         out["options"] = (
-            capo_geo_routes.types.route_matrix_origin_options.redact_sensitive(
+            capo_geo_routes.types.route_matrix_origin_options._redact_sensitive(
                 value["options"]
             )
         )

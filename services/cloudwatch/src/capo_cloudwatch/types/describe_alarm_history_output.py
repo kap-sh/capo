@@ -21,13 +21,13 @@ class DescribeAlarmHistoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmHistoryOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeAlarmHistoryOutput:
     out: DescribeAlarmHistoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlarmHistoryItems") is not None:
         import capo_cloudwatch.types.alarm_history_items
 
         out["alarm_history_items"] = (
-            capo_cloudwatch.types.alarm_history_items.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.alarm_history_items._deserialize_aws_json_1_0(
                 data["AlarmHistoryItems"]
             )
         )
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmHistoryOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAlarmHistoryOutput:
+def _deserialize_query(el: Element) -> DescribeAlarmHistoryOutput:
     out: DescribeAlarmHistoryOutput = {}  # type: ignore[typeddict-item]
     child_alarm_history_items = el.find("AlarmHistoryItems")
     if child_alarm_history_items is not None:
         import capo_cloudwatch.types.alarm_history_items
 
         out["alarm_history_items"] = (
-            capo_cloudwatch.types.alarm_history_items.deserialize_query(
+            capo_cloudwatch.types.alarm_history_items._deserialize_query(
                 child_alarm_history_items
             )
         )
@@ -55,13 +55,13 @@ def deserialize_query(el: Element) -> DescribeAlarmHistoryOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAlarmHistoryOutput:
+def _deserialize_cbor(data: dict) -> DescribeAlarmHistoryOutput:
     out: DescribeAlarmHistoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlarmHistoryItems") is not None:
         import capo_cloudwatch.types.alarm_history_items
 
         out["alarm_history_items"] = (
-            capo_cloudwatch.types.alarm_history_items.deserialize_cbor(
+            capo_cloudwatch.types.alarm_history_items._deserialize_cbor(
                 data["AlarmHistoryItems"]
             )
         )

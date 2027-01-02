@@ -14,22 +14,22 @@ class CreateCertificateAuthorityReplicaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateCertificateAuthorityReplicaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateCertificateAuthorityReplicaResponse:
     out: CreateCertificateAuthorityReplicaResponse = {}  # type: ignore[typeddict-item]
     if data.get("Replica") is not None:
         import capo_acm_pca.types.replica
 
-        out["replica"] = capo_acm_pca.types.replica.deserialize_aws_json_1_1(
+        out["replica"] = capo_acm_pca.types.replica._deserialize_aws_json_1_1(
             data["Replica"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateCertificateAuthorityReplicaResponse:
+def _deserialize_cbor(data: dict) -> CreateCertificateAuthorityReplicaResponse:
     out: CreateCertificateAuthorityReplicaResponse = {}  # type: ignore[typeddict-item]
     if data.get("Replica") is not None:
         import capo_acm_pca.types.replica
 
-        out["replica"] = capo_acm_pca.types.replica.deserialize_cbor(data["Replica"])
+        out["replica"] = capo_acm_pca.types.replica._deserialize_cbor(data["Replica"])
     return out

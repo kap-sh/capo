@@ -20,14 +20,14 @@ class CreateFirewallRuleGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFirewallRuleGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFirewallRuleGroupRequest) -> dict:
     out: dict = {}
     out["CreatorRequestId"] = value["creator_request_id"]
     out["Name"] = value["name"]
     if "tags" in value:
         import capo_route53resolver.types.tag_list
 
-        out["Tags"] = capo_route53resolver.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_route53resolver.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

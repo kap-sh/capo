@@ -180,7 +180,7 @@ class TimestreamQueryClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[TimestreamQueryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -254,7 +254,7 @@ class TimestreamQueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelQuery"), discovers_endpoint=True
         )
         input_: capo_timestream_query.types.cancel_query_request.CancelQueryRequest = {
@@ -334,11 +334,11 @@ class TimestreamQueryClient:
         ) -> dict[str, Any]:
             import capo_timestream_query.types.create_scheduled_query_request
 
-            return capo_timestream_query.types.create_scheduled_query_request.redact_sensitive(
+            return capo_timestream_query.types.create_scheduled_query_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateScheduledQuery", redact_input=_redact_input),
             discovers_endpoint=True,
@@ -402,7 +402,7 @@ class TimestreamQueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteScheduledQuery"),
             discovers_endpoint=True,
@@ -446,7 +446,7 @@ class TimestreamQueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAccountSettings"),
             discovers_endpoint=True,
@@ -487,7 +487,7 @@ class TimestreamQueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpoints")
         )
         input_: capo_timestream_query.types.describe_endpoints_request.DescribeEndpointsRequest = {}
@@ -540,11 +540,11 @@ class TimestreamQueryClient:
         ) -> dict[str, Any]:
             import capo_timestream_query.types.describe_scheduled_query_response
 
-            return capo_timestream_query.types.describe_scheduled_query_response.redact_sensitive(
+            return capo_timestream_query.types.describe_scheduled_query_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeScheduledQuery", redact_output=_redact_output),
             discovers_endpoint=True,
@@ -609,11 +609,11 @@ class TimestreamQueryClient:
         ) -> dict[str, Any]:
             import capo_timestream_query.types.execute_scheduled_query_request
 
-            return capo_timestream_query.types.execute_scheduled_query_request.redact_sensitive(
+            return capo_timestream_query.types.execute_scheduled_query_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ExecuteScheduledQuery", redact_input=_redact_input),
             discovers_endpoint=True,
@@ -676,7 +676,7 @@ class TimestreamQueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListScheduledQueries"),
             discovers_endpoint=True,
@@ -762,7 +762,7 @@ class TimestreamQueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource"),
             discovers_endpoint=True,
@@ -854,7 +854,7 @@ class TimestreamQueryClient:
         ) -> dict[str, Any]:
             import capo_timestream_query.types.prepare_query_request
 
-            return capo_timestream_query.types.prepare_query_request.redact_sensitive(
+            return capo_timestream_query.types.prepare_query_request._redact_sensitive(
                 input_
             )
 
@@ -863,11 +863,11 @@ class TimestreamQueryClient:
         ) -> dict[str, Any]:
             import capo_timestream_query.types.prepare_query_response
 
-            return capo_timestream_query.types.prepare_query_response.redact_sensitive(
+            return capo_timestream_query.types.prepare_query_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PrepareQuery", redact_input=_redact_input, redact_output=_redact_output
@@ -945,9 +945,9 @@ class TimestreamQueryClient:
         ) -> dict[str, Any]:
             import capo_timestream_query.types.query_request
 
-            return capo_timestream_query.types.query_request.redact_sensitive(input_)
+            return capo_timestream_query.types.query_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("Query", redact_input=_redact_input),
             discovers_endpoint=True,
@@ -1045,7 +1045,7 @@ class TimestreamQueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource"), discovers_endpoint=True
         )
         input_: capo_timestream_query.types.tag_resource_request.TagResourceRequest = {
@@ -1096,7 +1096,7 @@ class TimestreamQueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource"), discovers_endpoint=True
         )
         input_: capo_timestream_query.types.untag_resource_request.UntagResourceRequest = {
@@ -1156,7 +1156,7 @@ class TimestreamQueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAccountSettings"),
             discovers_endpoint=True,
@@ -1212,7 +1212,7 @@ class TimestreamQueryClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateScheduledQuery"),
             discovers_endpoint=True,

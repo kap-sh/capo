@@ -11,7 +11,7 @@ DomainVerificationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainVerificationList:
+def _deserialize_json(data: list) -> DomainVerificationList:
     import capo_vpc_lattice.types.domain_verification_summary
 
     out: DomainVerificationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DomainVerificationList:
         if item is None:
             continue
         out.append(
-            capo_vpc_lattice.types.domain_verification_summary.deserialize_json(item)
+            capo_vpc_lattice.types.domain_verification_summary._deserialize_json(item)
         )
     return out

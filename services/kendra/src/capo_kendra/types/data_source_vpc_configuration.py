@@ -17,29 +17,29 @@ class DataSourceVpcConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataSourceVpcConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DataSourceVpcConfiguration) -> dict:
     out: dict = {}
     import capo_kendra.types.subnet_id_list
 
-    out["SubnetIds"] = capo_kendra.types.subnet_id_list.serialize_aws_json_1_1(
+    out["SubnetIds"] = capo_kendra.types.subnet_id_list._serialize_aws_json_1_1(
         value["subnet_ids"]
     )
     import capo_kendra.types.security_group_id_list
 
     out["SecurityGroupIds"] = (
-        capo_kendra.types.security_group_id_list.serialize_aws_json_1_1(
+        capo_kendra.types.security_group_id_list._serialize_aws_json_1_1(
             value["security_group_ids"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataSourceVpcConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DataSourceVpcConfiguration:
     out: DataSourceVpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SubnetIds") is not None:
         import capo_kendra.types.subnet_id_list
 
-        out["subnet_ids"] = capo_kendra.types.subnet_id_list.deserialize_aws_json_1_1(
+        out["subnet_ids"] = capo_kendra.types.subnet_id_list._deserialize_aws_json_1_1(
             data["SubnetIds"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataSourceVpcConfiguration:
         import capo_kendra.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_kendra.types.security_group_id_list.deserialize_aws_json_1_1(
+            capo_kendra.types.security_group_id_list._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )

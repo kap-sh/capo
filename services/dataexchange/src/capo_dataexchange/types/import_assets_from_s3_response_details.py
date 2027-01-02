@@ -21,13 +21,13 @@ class ImportAssetsFromS3ResponseDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportAssetsFromS3ResponseDetails:
+def _deserialize_json(data: dict) -> ImportAssetsFromS3ResponseDetails:
     out: ImportAssetsFromS3ResponseDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssetSources") is not None:
         import capo_dataexchange.types.list_of_asset_source_entry
 
         out["asset_sources"] = (
-            capo_dataexchange.types.list_of_asset_source_entry.deserialize_json(
+            capo_dataexchange.types.list_of_asset_source_entry._deserialize_json(
                 data["AssetSources"]
             )
         )

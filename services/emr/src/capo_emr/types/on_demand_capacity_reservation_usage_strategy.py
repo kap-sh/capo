@@ -8,9 +8,9 @@ OnDemandCapacityReservationUsageStrategy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnDemandCapacityReservationUsageStrategy) -> str:
+def _serialize_aws_json_1_1(value: OnDemandCapacityReservationUsageStrategy) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OnDemandCapacityReservationUsageStrategy:
+def _deserialize_aws_json_1_1(data: str) -> OnDemandCapacityReservationUsageStrategy:
     return cast(OnDemandCapacityReservationUsageStrategy, data)

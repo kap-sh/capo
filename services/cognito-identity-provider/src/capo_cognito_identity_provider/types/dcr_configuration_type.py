@@ -33,13 +33,13 @@ class DcrConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DcrConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: DcrConfigurationType) -> dict:
     out: dict = {}
     if "enable_status" in value:
         import capo_cognito_identity_provider.types.status_type
 
         out["EnableStatus"] = (
-            capo_cognito_identity_provider.types.status_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.status_type._serialize_aws_json_1_1(
                 value["enable_status"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: DcrConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.o_auth_flows_type
 
         out["AuthenticatedGrantTypes"] = (
-            capo_cognito_identity_provider.types.o_auth_flows_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.o_auth_flows_type._serialize_aws_json_1_1(
                 value["authenticated_grant_types"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: DcrConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.o_auth_flows_type
 
         out["OpenDcrGrantTypes"] = (
-            capo_cognito_identity_provider.types.o_auth_flows_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.o_auth_flows_type._serialize_aws_json_1_1(
                 value["open_dcr_grant_types"]
             )
         )
@@ -64,20 +64,20 @@ def serialize_aws_json_1_1(value: DcrConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.scope_list_type
 
         out["AllowedScopes"] = (
-            capo_cognito_identity_provider.types.scope_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.scope_list_type._serialize_aws_json_1_1(
                 value["allowed_scopes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DcrConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> DcrConfigurationType:
     out: DcrConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("EnableStatus") is not None:
         import capo_cognito_identity_provider.types.status_type
 
         out["enable_status"] = (
-            capo_cognito_identity_provider.types.status_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.status_type._deserialize_aws_json_1_1(
                 data["EnableStatus"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> DcrConfigurationType:
         import capo_cognito_identity_provider.types.o_auth_flows_type
 
         out["authenticated_grant_types"] = (
-            capo_cognito_identity_provider.types.o_auth_flows_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.o_auth_flows_type._deserialize_aws_json_1_1(
                 data["AuthenticatedGrantTypes"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> DcrConfigurationType:
         import capo_cognito_identity_provider.types.o_auth_flows_type
 
         out["open_dcr_grant_types"] = (
-            capo_cognito_identity_provider.types.o_auth_flows_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.o_auth_flows_type._deserialize_aws_json_1_1(
                 data["OpenDcrGrantTypes"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> DcrConfigurationType:
         import capo_cognito_identity_provider.types.scope_list_type
 
         out["allowed_scopes"] = (
-            capo_cognito_identity_provider.types.scope_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.scope_list_type._deserialize_aws_json_1_1(
                 data["AllowedScopes"]
             )
         )

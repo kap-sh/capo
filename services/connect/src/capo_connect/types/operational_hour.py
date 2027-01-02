@@ -16,18 +16,18 @@ class OperationalHour(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OperationalHour:
+def _deserialize_json(data: dict) -> OperationalHour:
     out: OperationalHour = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:
         import capo_connect.types.override_time_slice
 
-        out["start"] = capo_connect.types.override_time_slice.deserialize_json(
+        out["start"] = capo_connect.types.override_time_slice._deserialize_json(
             data["Start"]
         )
     if data.get("End") is not None:
         import capo_connect.types.override_time_slice
 
-        out["end"] = capo_connect.types.override_time_slice.deserialize_json(
+        out["end"] = capo_connect.types.override_time_slice._deserialize_json(
             data["End"]
         )
     return out

@@ -55,14 +55,14 @@ class AvailabilityZone(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AvailabilityZone:
+def _deserialize_ec2_query(el: Element) -> AvailabilityZone:
     out: AvailabilityZone = {}  # type: ignore[typeddict-item]
     child_opt_in_status = el.find("optInStatus")
     if child_opt_in_status is not None:
         import capo_ec2.types.availability_zone_opt_in_status
 
         out["opt_in_status"] = (
-            capo_ec2.types.availability_zone_opt_in_status.deserialize_ec2_query(
+            capo_ec2.types.availability_zone_opt_in_status._deserialize_ec2_query(
                 child_opt_in_status
             )
         )
@@ -71,7 +71,7 @@ def deserialize_ec2_query(el: Element) -> AvailabilityZone:
         import capo_ec2.types.availability_zone_message_list
 
         out["messages"] = (
-            capo_ec2.types.availability_zone_message_list.deserialize_ec2_query(
+            capo_ec2.types.availability_zone_message_list._deserialize_ec2_query(
                 child_messages
             )
         )
@@ -107,7 +107,7 @@ def deserialize_ec2_query(el: Element) -> AvailabilityZone:
         import capo_ec2.types.availability_zone_geography_list
 
         out["geography"] = (
-            capo_ec2.types.availability_zone_geography_list.deserialize_ec2_query(
+            capo_ec2.types.availability_zone_geography_list._deserialize_ec2_query(
                 child_geography
             )
         )
@@ -116,7 +116,7 @@ def deserialize_ec2_query(el: Element) -> AvailabilityZone:
         import capo_ec2.types.availability_zone_sub_geography_list
 
         out["sub_geography"] = (
-            capo_ec2.types.availability_zone_sub_geography_list.deserialize_ec2_query(
+            capo_ec2.types.availability_zone_sub_geography_list._deserialize_ec2_query(
                 child_sub_geography
             )
         )
@@ -124,7 +124,7 @@ def deserialize_ec2_query(el: Element) -> AvailabilityZone:
     if child_state is not None:
         import capo_ec2.types.availability_zone_state
 
-        out["state"] = capo_ec2.types.availability_zone_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.availability_zone_state._deserialize_ec2_query(
             child_state
         )
     return out

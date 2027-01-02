@@ -21,13 +21,13 @@ class DescribeApplicationStateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationStateResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeApplicationStateResult:
     out: DescribeApplicationStateResult = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationStatus") is not None:
         import capo_migration_hub.types.application_status
 
         out["application_status"] = (
-            capo_migration_hub.types.application_status.deserialize_aws_json_1_1(
+            capo_migration_hub.types.application_status._deserialize_aws_json_1_1(
                 data["ApplicationStatus"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationStateResult:
         import capo_migration_hub.types.update_date_time
 
         out["last_updated_time"] = (
-            capo_migration_hub.types.update_date_time.deserialize_aws_json_1_1(
+            capo_migration_hub.types.update_date_time._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )

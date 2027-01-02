@@ -11,7 +11,7 @@ LambdaFunctionRecommendations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> LambdaFunctionRecommendations:
+def _deserialize_aws_json_1_0(data: list) -> LambdaFunctionRecommendations:
     import capo_compute_optimizer.types.lambda_function_recommendation
 
     out: LambdaFunctionRecommendations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> LambdaFunctionRecommendations:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.lambda_function_recommendation.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.lambda_function_recommendation._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> LambdaFunctionRecommendations:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LambdaFunctionRecommendations:
+def _deserialize_cbor(data: list) -> LambdaFunctionRecommendations:
     import capo_compute_optimizer.types.lambda_function_recommendation
 
     out: LambdaFunctionRecommendations = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> LambdaFunctionRecommendations:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.lambda_function_recommendation.deserialize_cbor(
+            capo_compute_optimizer.types.lambda_function_recommendation._deserialize_cbor(
                 item
             )
         )

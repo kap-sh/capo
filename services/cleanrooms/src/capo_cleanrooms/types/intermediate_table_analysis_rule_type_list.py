@@ -11,7 +11,7 @@ IntermediateTableAnalysisRuleTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IntermediateTableAnalysisRuleTypeList:
+def _deserialize_json(data: list) -> IntermediateTableAnalysisRuleTypeList:
     import capo_cleanrooms.types.intermediate_table_analysis_rule_type
 
     out: IntermediateTableAnalysisRuleTypeList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> IntermediateTableAnalysisRuleTypeList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.intermediate_table_analysis_rule_type.deserialize_json(
+            capo_cleanrooms.types.intermediate_table_analysis_rule_type._deserialize_json(
                 item
             )
         )

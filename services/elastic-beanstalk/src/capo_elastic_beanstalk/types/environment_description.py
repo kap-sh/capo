@@ -104,7 +104,7 @@ class EnvironmentDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnvironmentDescription:
+def _deserialize_query(el: Element) -> EnvironmentDescription:
     out: EnvironmentDescription = {}  # type: ignore[typeddict-item]
     child_environment_name = el.find("EnvironmentName")
     if child_environment_name is not None:
@@ -141,7 +141,7 @@ def deserialize_query(el: Element) -> EnvironmentDescription:
         import capo_elastic_beanstalk.types.creation_date
 
         out["date_created"] = (
-            capo_elastic_beanstalk.types.creation_date.deserialize_query(
+            capo_elastic_beanstalk.types.creation_date._deserialize_query(
                 child_date_created
             )
         )
@@ -150,7 +150,7 @@ def deserialize_query(el: Element) -> EnvironmentDescription:
         import capo_elastic_beanstalk.types.update_date
 
         out["date_updated"] = (
-            capo_elastic_beanstalk.types.update_date.deserialize_query(
+            capo_elastic_beanstalk.types.update_date._deserialize_query(
                 child_date_updated
             )
         )
@@ -159,7 +159,7 @@ def deserialize_query(el: Element) -> EnvironmentDescription:
         import capo_elastic_beanstalk.types.environment_status
 
         out["status"] = (
-            capo_elastic_beanstalk.types.environment_status.deserialize_query(
+            capo_elastic_beanstalk.types.environment_status._deserialize_query(
                 child_status
             )
         )
@@ -173,7 +173,7 @@ def deserialize_query(el: Element) -> EnvironmentDescription:
         import capo_elastic_beanstalk.types.environment_health
 
         out["health"] = (
-            capo_elastic_beanstalk.types.environment_health.deserialize_query(
+            capo_elastic_beanstalk.types.environment_health._deserialize_query(
                 child_health
             )
         )
@@ -182,7 +182,7 @@ def deserialize_query(el: Element) -> EnvironmentDescription:
         import capo_elastic_beanstalk.types.environment_health_status
 
         out["health_status"] = (
-            capo_elastic_beanstalk.types.environment_health_status.deserialize_query(
+            capo_elastic_beanstalk.types.environment_health_status._deserialize_query(
                 child_health_status
             )
         )
@@ -191,7 +191,7 @@ def deserialize_query(el: Element) -> EnvironmentDescription:
         import capo_elastic_beanstalk.types.environment_resources_description
 
         out["resources"] = (
-            capo_elastic_beanstalk.types.environment_resources_description.deserialize_query(
+            capo_elastic_beanstalk.types.environment_resources_description._deserialize_query(
                 child_resources
             )
         )
@@ -199,7 +199,7 @@ def deserialize_query(el: Element) -> EnvironmentDescription:
     if child_tier is not None:
         import capo_elastic_beanstalk.types.environment_tier
 
-        out["tier"] = capo_elastic_beanstalk.types.environment_tier.deserialize_query(
+        out["tier"] = capo_elastic_beanstalk.types.environment_tier._deserialize_query(
             child_tier
         )
     child_environment_links = el.find("EnvironmentLinks")
@@ -207,7 +207,7 @@ def deserialize_query(el: Element) -> EnvironmentDescription:
         import capo_elastic_beanstalk.types.environment_links
 
         out["environment_links"] = (
-            capo_elastic_beanstalk.types.environment_links.deserialize_query(
+            capo_elastic_beanstalk.types.environment_links._deserialize_query(
                 child_environment_links
             )
         )

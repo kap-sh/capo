@@ -17,11 +17,11 @@ class WhatIfPointScenario(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatIfPointScenario) -> dict:
+def _serialize_json(value: WhatIfPointScenario) -> dict:
     out: dict = {}
     import capo_quicksight.types.timestamp
 
-    out["Date"] = capo_quicksight.types.timestamp.serialize_json(value["date"])
+    out["Date"] = capo_quicksight.types.timestamp._serialize_json(value["date"])
     out["Value"] = (
         "NaN"
         if value.get("value", 0) != value.get("value", 0)
@@ -34,12 +34,12 @@ def serialize_json(value: WhatIfPointScenario) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WhatIfPointScenario:
+def _deserialize_json(data: dict) -> WhatIfPointScenario:
     out: WhatIfPointScenario = {}  # type: ignore[typeddict-item]
     if data.get("Date") is not None:
         import capo_quicksight.types.timestamp
 
-        out["date"] = capo_quicksight.types.timestamp.deserialize_json(data["Date"])
+        out["date"] = capo_quicksight.types.timestamp._deserialize_json(data["Date"])
     else:
         import datetime
 

@@ -26,13 +26,13 @@ class DeploymentIoTJobConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentIoTJobConfiguration) -> dict:
+def _serialize_json(value: DeploymentIoTJobConfiguration) -> dict:
     out: dict = {}
     if "job_executions_rollout_config" in value:
         import capo_greengrassv2.types.io_t_job_executions_rollout_config
 
         out["jobExecutionsRolloutConfig"] = (
-            capo_greengrassv2.types.io_t_job_executions_rollout_config.serialize_json(
+            capo_greengrassv2.types.io_t_job_executions_rollout_config._serialize_json(
                 value["job_executions_rollout_config"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: DeploymentIoTJobConfiguration) -> dict:
         import capo_greengrassv2.types.io_t_job_abort_config
 
         out["abortConfig"] = (
-            capo_greengrassv2.types.io_t_job_abort_config.serialize_json(
+            capo_greengrassv2.types.io_t_job_abort_config._serialize_json(
                 value["abort_config"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: DeploymentIoTJobConfiguration) -> dict:
         import capo_greengrassv2.types.io_t_job_timeout_config
 
         out["timeoutConfig"] = (
-            capo_greengrassv2.types.io_t_job_timeout_config.serialize_json(
+            capo_greengrassv2.types.io_t_job_timeout_config._serialize_json(
                 value["timeout_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DeploymentIoTJobConfiguration:
+def _deserialize_json(data: dict) -> DeploymentIoTJobConfiguration:
     out: DeploymentIoTJobConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("jobExecutionsRolloutConfig") is not None:
         import capo_greengrassv2.types.io_t_job_executions_rollout_config
 
         out["job_executions_rollout_config"] = (
-            capo_greengrassv2.types.io_t_job_executions_rollout_config.deserialize_json(
+            capo_greengrassv2.types.io_t_job_executions_rollout_config._deserialize_json(
                 data["jobExecutionsRolloutConfig"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DeploymentIoTJobConfiguration:
         import capo_greengrassv2.types.io_t_job_abort_config
 
         out["abort_config"] = (
-            capo_greengrassv2.types.io_t_job_abort_config.deserialize_json(
+            capo_greengrassv2.types.io_t_job_abort_config._deserialize_json(
                 data["abortConfig"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DeploymentIoTJobConfiguration:
         import capo_greengrassv2.types.io_t_job_timeout_config
 
         out["timeout_config"] = (
-            capo_greengrassv2.types.io_t_job_timeout_config.deserialize_json(
+            capo_greengrassv2.types.io_t_job_timeout_config._deserialize_json(
                 data["timeoutConfig"]
             )
         )

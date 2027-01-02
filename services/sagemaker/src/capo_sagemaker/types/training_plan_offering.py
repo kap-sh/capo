@@ -51,7 +51,7 @@ class TrainingPlanOffering(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrainingPlanOffering:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingPlanOffering:
     out: TrainingPlanOffering = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanOfferingId") is not None:
         out["training_plan_offering_id"] = data["TrainingPlanOfferingId"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingPlanOffering:
         import capo_sagemaker.types.sage_maker_resource_names
 
         out["target_resources"] = (
-            capo_sagemaker.types.sage_maker_resource_names.deserialize_aws_json_1_1(
+            capo_sagemaker.types.sage_maker_resource_names._deserialize_aws_json_1_1(
                 data["TargetResources"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingPlanOffering:
         import capo_sagemaker.types.sage_maker_resource_names
 
         out["eligible_resources"] = (
-            capo_sagemaker.types.sage_maker_resource_names.deserialize_aws_json_1_1(
+            capo_sagemaker.types.sage_maker_resource_names._deserialize_aws_json_1_1(
                 data["EligibleResources"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingPlanOffering:
         import capo_sagemaker.types.timestamp
 
         out["requested_start_time_after"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["RequestedStartTimeAfter"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingPlanOffering:
         import capo_sagemaker.types.timestamp
 
         out["requested_end_time_before"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["RequestedEndTimeBefore"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingPlanOffering:
         import capo_sagemaker.types.reserved_capacity_offerings
 
         out["reserved_capacity_offerings"] = (
-            capo_sagemaker.types.reserved_capacity_offerings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.reserved_capacity_offerings._deserialize_aws_json_1_1(
                 data["ReservedCapacityOfferings"]
             )
         )

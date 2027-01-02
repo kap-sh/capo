@@ -31,12 +31,12 @@ class GetPackageVersionReadmeResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPackageVersionReadmeResult:
+def _deserialize_json(data: dict) -> GetPackageVersionReadmeResult:
     out: GetPackageVersionReadmeResult = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_codeartifact.types.package_format
 
-        out["format"] = capo_codeartifact.types.package_format.deserialize_json(
+        out["format"] = capo_codeartifact.types.package_format._deserialize_json(
             data["format"]
         )
     if data.get("namespace") is not None:

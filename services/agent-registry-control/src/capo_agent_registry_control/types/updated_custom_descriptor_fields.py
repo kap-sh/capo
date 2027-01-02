@@ -16,26 +16,26 @@ class UpdatedCustomDescriptorFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedCustomDescriptorFields) -> dict:
+def _serialize_json(value: UpdatedCustomDescriptorFields) -> dict:
     out: dict = {}
     if "data" in value:
         import capo_agent_registry_control.types.updated_descriptor_data
 
         out["data"] = (
-            capo_agent_registry_control.types.updated_descriptor_data.serialize_json(
+            capo_agent_registry_control.types.updated_descriptor_data._serialize_json(
                 value["data"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatedCustomDescriptorFields) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedCustomDescriptorFields) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         import capo_agent_registry_control.types.updated_descriptor_data
 
         out["data"] = (
-            capo_agent_registry_control.types.updated_descriptor_data.redact_sensitive(
+            capo_agent_registry_control.types.updated_descriptor_data._redact_sensitive(
                 value["data"]
             )
         )

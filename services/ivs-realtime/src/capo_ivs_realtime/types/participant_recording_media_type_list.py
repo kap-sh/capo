@@ -11,20 +11,20 @@ ParticipantRecordingMediaTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantRecordingMediaTypeList) -> list:
+def _serialize_json(value: ParticipantRecordingMediaTypeList) -> list:
     import capo_ivs_realtime.types.participant_recording_media_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_ivs_realtime.types.participant_recording_media_type.serialize_json(
+            capo_ivs_realtime.types.participant_recording_media_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ParticipantRecordingMediaTypeList:
+def _deserialize_json(data: list) -> ParticipantRecordingMediaTypeList:
     import capo_ivs_realtime.types.participant_recording_media_type
 
     out: ParticipantRecordingMediaTypeList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ParticipantRecordingMediaTypeList:
         if item is None:
             continue
         out.append(
-            capo_ivs_realtime.types.participant_recording_media_type.deserialize_json(
+            capo_ivs_realtime.types.participant_recording_media_type._deserialize_json(
                 item
             )
         )

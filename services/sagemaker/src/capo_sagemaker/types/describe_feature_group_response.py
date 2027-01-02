@@ -89,7 +89,7 @@ class DescribeFeatureGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeFeatureGroupResponse:
     out: DescribeFeatureGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupArn") is not None:
         out["feature_group_arn"] = data["FeatureGroupArn"]
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureGroupResponse:
         import capo_sagemaker.types.feature_definitions
 
         out["feature_definitions"] = (
-            capo_sagemaker.types.feature_definitions.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_definitions._deserialize_aws_json_1_1(
                 data["FeatureDefinitions"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureGroupResponse:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureGroupResponse:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureGroupResponse:
         import capo_sagemaker.types.online_store_config
 
         out["online_store_config"] = (
-            capo_sagemaker.types.online_store_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.online_store_config._deserialize_aws_json_1_1(
                 data["OnlineStoreConfig"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureGroupResponse:
         import capo_sagemaker.types.offline_store_config
 
         out["offline_store_config"] = (
-            capo_sagemaker.types.offline_store_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.offline_store_config._deserialize_aws_json_1_1(
                 data["OfflineStoreConfig"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureGroupResponse:
         import capo_sagemaker.types.throughput_config_description
 
         out["throughput_config"] = (
-            capo_sagemaker.types.throughput_config_description.deserialize_aws_json_1_1(
+            capo_sagemaker.types.throughput_config_description._deserialize_aws_json_1_1(
                 data["ThroughputConfig"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureGroupResponse:
         import capo_sagemaker.types.feature_group_status
 
         out["feature_group_status"] = (
-            capo_sagemaker.types.feature_group_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_group_status._deserialize_aws_json_1_1(
                 data["FeatureGroupStatus"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureGroupResponse:
         import capo_sagemaker.types.offline_store_status
 
         out["offline_store_status"] = (
-            capo_sagemaker.types.offline_store_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.offline_store_status._deserialize_aws_json_1_1(
                 data["OfflineStoreStatus"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeFeatureGroupResponse:
         import capo_sagemaker.types.last_update_status
 
         out["last_update_status"] = (
-            capo_sagemaker.types.last_update_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_update_status._deserialize_aws_json_1_1(
                 data["LastUpdateStatus"]
             )
         )

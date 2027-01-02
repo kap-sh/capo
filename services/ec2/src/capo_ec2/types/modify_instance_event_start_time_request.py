@@ -23,7 +23,7 @@ class ModifyInstanceEventStartTimeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyInstanceEventStartTimeRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -38,6 +38,6 @@ def serialize_ec2_query(
     if "not_before" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["not_before"], pairs, f"{key_prefix}NotBefore"
         )

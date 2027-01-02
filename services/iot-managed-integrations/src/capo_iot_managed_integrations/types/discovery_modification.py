@@ -10,5 +10,5 @@ DiscoveryModification: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DiscoveryModification:
+def _deserialize_json(data: str) -> DiscoveryModification:
     return cast(DiscoveryModification, data)

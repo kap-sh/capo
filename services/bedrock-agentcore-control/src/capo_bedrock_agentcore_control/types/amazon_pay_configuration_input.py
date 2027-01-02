@@ -36,7 +36,7 @@ class AmazonPayConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonPayConfigurationInput) -> dict:
+def _serialize_json(value: AmazonPayConfigurationInput) -> dict:
     out: dict = {}
     out["merchantId"] = value["merchant_id"]
     out["storeId"] = value["store_id"]
@@ -45,7 +45,7 @@ def serialize_json(value: AmazonPayConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["authorizationTokenSource"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._serialize_json(
                 value["authorization_token_source"]
             )
         )
@@ -53,28 +53,28 @@ def serialize_json(value: AmazonPayConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.secret_reference
 
         out["authorizationTokenConfig"] = (
-            capo_bedrock_agentcore_control.types.secret_reference.serialize_json(
+            capo_bedrock_agentcore_control.types.secret_reference._serialize_json(
                 value["authorization_token_config"]
             )
         )
     import capo_bedrock_agentcore_control.types.amazon_pay_environment_type
 
     out["environment"] = (
-        capo_bedrock_agentcore_control.types.amazon_pay_environment_type.serialize_json(
+        capo_bedrock_agentcore_control.types.amazon_pay_environment_type._serialize_json(
             value["environment"]
         )
     )
     import capo_bedrock_agentcore_control.types.amazon_pay_region_type
 
     out["amazonPayRegion"] = (
-        capo_bedrock_agentcore_control.types.amazon_pay_region_type.serialize_json(
+        capo_bedrock_agentcore_control.types.amazon_pay_region_type._serialize_json(
             value["amazon_pay_region"]
         )
     )
     return out
 
 
-def redact_sensitive(value: AmazonPayConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: AmazonPayConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_token" in value:
         out["authorization_token"] = "*** Sensitive Data Redacted ***"

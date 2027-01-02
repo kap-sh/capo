@@ -21,25 +21,25 @@ class JobSubmitPlugin(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: JobSubmitPlugin) -> dict:
+def _serialize_aws_json_1_0(value: JobSubmitPlugin) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_pcs.types.job_submit_plugin_type
 
-    out["type"] = capo_pcs.types.job_submit_plugin_type.serialize_aws_json_1_0(
+    out["type"] = capo_pcs.types.job_submit_plugin_type._serialize_aws_json_1_0(
         value["type"]
     )
     import capo_pcs.types.job_submit_script_source
 
     out["scriptSource"] = (
-        capo_pcs.types.job_submit_script_source.serialize_aws_json_1_0(
+        capo_pcs.types.job_submit_script_source._serialize_aws_json_1_0(
             value["script_source"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> JobSubmitPlugin:
+def _deserialize_aws_json_1_0(data: dict) -> JobSubmitPlugin:
     out: JobSubmitPlugin = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> JobSubmitPlugin:
     if data.get("type") is not None:
         import capo_pcs.types.job_submit_plugin_type
 
-        out["type"] = capo_pcs.types.job_submit_plugin_type.deserialize_aws_json_1_0(
+        out["type"] = capo_pcs.types.job_submit_plugin_type._deserialize_aws_json_1_0(
             data["type"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> JobSubmitPlugin:
         import capo_pcs.types.job_submit_script_source
 
         out["script_source"] = (
-            capo_pcs.types.job_submit_script_source.deserialize_aws_json_1_0(
+            capo_pcs.types.job_submit_script_source._deserialize_aws_json_1_0(
                 data["scriptSource"]
             )
         )

@@ -29,7 +29,7 @@ class MetricDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDefinitionRequest) -> dict:
+def _serialize_json(value: MetricDefinitionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "value_key" in value:
@@ -39,7 +39,7 @@ def serialize_json(value: MetricDefinitionRequest) -> dict:
     if "dimension_keys" in value:
         import capo_rum.types.dimension_keys_map
 
-        out["DimensionKeys"] = capo_rum.types.dimension_keys_map.serialize_json(
+        out["DimensionKeys"] = capo_rum.types.dimension_keys_map._serialize_json(
             value["dimension_keys"]
         )
     if "event_pattern" in value:
@@ -49,7 +49,7 @@ def serialize_json(value: MetricDefinitionRequest) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MetricDefinitionRequest:
+def _deserialize_json(data: dict) -> MetricDefinitionRequest:
     out: MetricDefinitionRequest = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> MetricDefinitionRequest:
     if data.get("DimensionKeys") is not None:
         import capo_rum.types.dimension_keys_map
 
-        out["dimension_keys"] = capo_rum.types.dimension_keys_map.deserialize_json(
+        out["dimension_keys"] = capo_rum.types.dimension_keys_map._deserialize_json(
             data["DimensionKeys"]
         )
     if data.get("EventPattern") is not None:

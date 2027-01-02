@@ -17,7 +17,7 @@ class PauseReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PauseReplicationRequest) -> dict:
+def _serialize_json(value: PauseReplicationRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     if "account_id" in value:

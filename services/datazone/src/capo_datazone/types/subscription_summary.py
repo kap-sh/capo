@@ -52,7 +52,7 @@ class SubscriptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubscriptionSummary:
+def _deserialize_json(data: dict) -> SubscriptionSummary:
     out: SubscriptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> SubscriptionSummary:
     if data.get("status") is not None:
         import capo_datazone.types.subscription_status
 
-        out["status"] = capo_datazone.types.subscription_status.deserialize_json(
+        out["status"] = capo_datazone.types.subscription_status._deserialize_json(
             data["status"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> SubscriptionSummary:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> SubscriptionSummary:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> SubscriptionSummary:
         import capo_datazone.types.subscribed_principal
 
         out["subscribed_principal"] = (
-            capo_datazone.types.subscribed_principal.deserialize_json(
+            capo_datazone.types.subscribed_principal._deserialize_json(
                 data["subscribedPrincipal"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> SubscriptionSummary:
         import capo_datazone.types.subscribed_listing
 
         out["subscribed_listing"] = (
-            capo_datazone.types.subscribed_listing.deserialize_json(
+            capo_datazone.types.subscribed_listing._deserialize_json(
                 data["subscribedListing"]
             )
         )
@@ -128,20 +128,20 @@ def deserialize_json(data: dict) -> SubscriptionSummary:
         import capo_datazone.types.subscribed_location
 
         out["default_subscribed_location"] = (
-            capo_datazone.types.subscribed_location.deserialize_json(
+            capo_datazone.types.subscribed_location._deserialize_json(
                 data["defaultSubscribedLocation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SubscriptionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: SubscriptionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subscribed_principal" in value:
         import capo_datazone.types.subscribed_principal
 
         out["subscribed_principal"] = (
-            capo_datazone.types.subscribed_principal.redact_sensitive(
+            capo_datazone.types.subscribed_principal._redact_sensitive(
                 value["subscribed_principal"]
             )
         )
@@ -149,7 +149,7 @@ def redact_sensitive(value: SubscriptionSummary) -> dict[str, Any]:
         import capo_datazone.types.subscribed_listing
 
         out["subscribed_listing"] = (
-            capo_datazone.types.subscribed_listing.redact_sensitive(
+            capo_datazone.types.subscribed_listing._redact_sensitive(
                 value["subscribed_listing"]
             )
         )

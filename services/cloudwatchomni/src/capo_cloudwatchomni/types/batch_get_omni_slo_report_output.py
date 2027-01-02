@@ -17,12 +17,12 @@ class BatchGetOmniSloReportOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetOmniSloReportOutput:
+def _deserialize_cbor(data: dict) -> BatchGetOmniSloReportOutput:
     out: BatchGetOmniSloReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("reports") is not None:
         import capo_cloudwatchomni.types.slo_report_list
 
-        out["reports"] = capo_cloudwatchomni.types.slo_report_list.deserialize_cbor(
+        out["reports"] = capo_cloudwatchomni.types.slo_report_list._deserialize_cbor(
             data["reports"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_cbor(data: dict) -> BatchGetOmniSloReportOutput:
         import capo_cloudwatchomni.types.slo_report_error_list
 
         out["errors"] = (
-            capo_cloudwatchomni.types.slo_report_error_list.deserialize_cbor(
+            capo_cloudwatchomni.types.slo_report_error_list._deserialize_cbor(
                 data["errors"]
             )
         )

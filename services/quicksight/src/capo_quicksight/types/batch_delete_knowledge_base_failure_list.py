@@ -11,7 +11,7 @@ BatchDeleteKnowledgeBaseFailureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeleteKnowledgeBaseFailureList:
+def _deserialize_json(data: list) -> BatchDeleteKnowledgeBaseFailureList:
     import capo_quicksight.types.batch_delete_knowledge_base_failure
 
     out: BatchDeleteKnowledgeBaseFailureList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchDeleteKnowledgeBaseFailureList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.batch_delete_knowledge_base_failure.deserialize_json(
+            capo_quicksight.types.batch_delete_knowledge_base_failure._deserialize_json(
                 item
             )
         )

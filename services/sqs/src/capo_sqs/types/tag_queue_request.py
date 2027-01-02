@@ -17,10 +17,10 @@ class TagQueueRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagQueueRequest) -> dict:
+def _serialize_aws_json_1_0(value: TagQueueRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     import capo_sqs.types.tag_map
 
-    out["Tags"] = capo_sqs.types.tag_map.serialize_aws_json_1_0(value["tags"])
+    out["Tags"] = capo_sqs.types.tag_map._serialize_aws_json_1_0(value["tags"])
     return out

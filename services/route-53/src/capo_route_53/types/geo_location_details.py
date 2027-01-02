@@ -43,7 +43,7 @@ class GeoLocationDetails(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GeoLocationDetails:
+def _deserialize_xml(el: Element) -> GeoLocationDetails:
     out: GeoLocationDetails = {}  # type: ignore[typeddict-item]
     child_continent_code = el.find("ContinentCode")
     if child_continent_code is not None:

@@ -17,13 +17,13 @@ class ListRetrievalInstructionVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRetrievalInstructionVersionsResponse:
+def _deserialize_json(data: dict) -> ListRetrievalInstructionVersionsResponse:
     out: ListRetrievalInstructionVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("retrievalInstructionVersionSummaries") is not None:
         import capo_bedrock_agent.types.retrieval_instruction_version_summaries
 
         out["retrieval_instruction_version_summaries"] = (
-            capo_bedrock_agent.types.retrieval_instruction_version_summaries.deserialize_json(
+            capo_bedrock_agent.types.retrieval_instruction_version_summaries._deserialize_json(
                 data["retrievalInstructionVersionSummaries"]
             )
         )

@@ -79,7 +79,7 @@ class RequestPhoneNumberResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RequestPhoneNumberResult:
+def _deserialize_aws_json_1_0(data: dict) -> RequestPhoneNumberResult:
     out: RequestPhoneNumberResult = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberArn") is not None:
         out["phone_number_arn"] = data["PhoneNumberArn"]
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> RequestPhoneNumberResult:
         import capo_pinpoint_sms_voice_v2.types.number_capability_list
 
         out["number_capabilities"] = (
-            capo_pinpoint_sms_voice_v2.types.number_capability_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.number_capability_list._deserialize_aws_json_1_0(
                 data["NumberCapabilities"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_0(data: dict) -> RequestPhoneNumberResult:
         import capo_pinpoint_sms_voice_v2.types.tag_list
 
         out["tags"] = (
-            capo_pinpoint_sms_voice_v2.types.tag_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.tag_list._deserialize_aws_json_1_0(
                 data["Tags"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_0(data: dict) -> RequestPhoneNumberResult:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )

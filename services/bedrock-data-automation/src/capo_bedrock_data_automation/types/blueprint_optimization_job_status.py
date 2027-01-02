@@ -13,5 +13,5 @@ BlueprintOptimizationJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BlueprintOptimizationJobStatus:
+def _deserialize_json(data: str) -> BlueprintOptimizationJobStatus:
     return cast(BlueprintOptimizationJobStatus, data)

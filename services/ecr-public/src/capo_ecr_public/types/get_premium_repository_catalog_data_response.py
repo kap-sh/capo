@@ -22,7 +22,7 @@ class GetPremiumRepositoryCatalogDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPremiumRepositoryCatalogDataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetPremiumRepositoryCatalogDataResponse:
     out: GetPremiumRepositoryCatalogDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPremiumRepositoryCatalogDataRespo
         import capo_ecr_public.types.repository_catalog_data
 
         out["catalog_data"] = (
-            capo_ecr_public.types.repository_catalog_data.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_catalog_data._deserialize_aws_json_1_1(
                 data["catalogData"]
             )
         )

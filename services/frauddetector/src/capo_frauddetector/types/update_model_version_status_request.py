@@ -25,19 +25,19 @@ class UpdateModelVersionStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateModelVersionStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateModelVersionStatusRequest) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     import capo_frauddetector.types.model_type_enum
 
-    out["modelType"] = capo_frauddetector.types.model_type_enum.serialize_aws_json_1_1(
+    out["modelType"] = capo_frauddetector.types.model_type_enum._serialize_aws_json_1_1(
         value["model_type"]
     )
     out["modelVersionNumber"] = value["model_version_number"]
     import capo_frauddetector.types.model_version_status
 
     out["status"] = (
-        capo_frauddetector.types.model_version_status.serialize_aws_json_1_1(
+        capo_frauddetector.types.model_version_status._serialize_aws_json_1_1(
             value["status"]
         )
     )

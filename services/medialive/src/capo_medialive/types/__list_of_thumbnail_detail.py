@@ -11,12 +11,12 @@ __listOfThumbnailDetail: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfThumbnailDetail:
+def _deserialize_json(data: list) -> __listOfThumbnailDetail:
     import capo_medialive.types.thumbnail_detail
 
     out: __listOfThumbnailDetail = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.thumbnail_detail.deserialize_json(item))
+        out.append(capo_medialive.types.thumbnail_detail._deserialize_json(item))
     return out

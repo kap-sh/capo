@@ -46,7 +46,7 @@ class DescribeClusterSnapshotsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeClusterSnapshotsMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -65,13 +65,13 @@ def serialize_query(
     if "start_time" in value:
         import capo_redshift.types.t_stamp
 
-        capo_redshift.types.t_stamp.serialize_query(
+        capo_redshift.types.t_stamp._serialize_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_redshift.types.t_stamp
 
-        capo_redshift.types.t_stamp.serialize_query(
+        capo_redshift.types.t_stamp._serialize_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
     if "max_records" in value:
@@ -83,13 +83,13 @@ def serialize_query(
     if "tag_keys" in value:
         import capo_redshift.types.tag_key_list
 
-        capo_redshift.types.tag_key_list.serialize_query(
+        capo_redshift.types.tag_key_list._serialize_query(
             value["tag_keys"], pairs, f"{key_prefix}TagKeys"
         )
     if "tag_values" in value:
         import capo_redshift.types.tag_value_list
 
-        capo_redshift.types.tag_value_list.serialize_query(
+        capo_redshift.types.tag_value_list._serialize_query(
             value["tag_values"], pairs, f"{key_prefix}TagValues"
         )
     if "cluster_exists" in value:
@@ -102,6 +102,6 @@ def serialize_query(
     if "sorting_entities" in value:
         import capo_redshift.types.snapshot_sorting_entity_list
 
-        capo_redshift.types.snapshot_sorting_entity_list.serialize_query(
+        capo_redshift.types.snapshot_sorting_entity_list._serialize_query(
             value["sorting_entities"], pairs, f"{key_prefix}SortingEntities"
         )

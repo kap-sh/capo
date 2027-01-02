@@ -31,13 +31,13 @@ class UpdateProductPageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateProductPageResponse:
+def _deserialize_json(data: dict) -> UpdateProductPageResponse:
     out: UpdateProductPageResponse = {}  # type: ignore[typeddict-item]
     if data.get("displayContent") is not None:
         import capo_apigatewayv2.types.display_content
 
         out["display_content"] = (
-            capo_apigatewayv2.types.display_content.deserialize_json(
+            capo_apigatewayv2.types.display_content._deserialize_json(
                 data["displayContent"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> UpdateProductPageResponse:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["last_modified"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["lastModified"]
             )
         )

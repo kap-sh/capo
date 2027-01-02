@@ -9,12 +9,12 @@ RouteList: TypeAlias = list["capo_app_mesh.types.route_ref.RouteRef"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteList:
+def _deserialize_json(data: list) -> RouteList:
     import capo_app_mesh.types.route_ref
 
     out: RouteList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_app_mesh.types.route_ref.deserialize_json(item))
+        out.append(capo_app_mesh.types.route_ref._deserialize_json(item))
     return out

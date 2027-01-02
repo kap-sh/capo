@@ -52,7 +52,7 @@ ExportKeyMaterial: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportKeyMaterial) -> dict:
+def _serialize_aws_json_1_0(value: ExportKeyMaterial) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExportKeyMaterial: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ExportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.export_tr31_key_block
 
         return {
-            "Tr31KeyBlock": capo_payment_cryptography.types.export_tr31_key_block.serialize_aws_json_1_0(
+            "Tr31KeyBlock": capo_payment_cryptography.types.export_tr31_key_block._serialize_aws_json_1_0(
                 value["Tr31KeyBlock"]
             )
         }
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: ExportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.export_tr34_key_block
 
         return {
-            "Tr34KeyBlock": capo_payment_cryptography.types.export_tr34_key_block.serialize_aws_json_1_0(
+            "Tr34KeyBlock": capo_payment_cryptography.types.export_tr34_key_block._serialize_aws_json_1_0(
                 value["Tr34KeyBlock"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_aws_json_1_0(value: ExportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.export_key_cryptogram
 
         return {
-            "KeyCryptogram": capo_payment_cryptography.types.export_key_cryptogram.serialize_aws_json_1_0(
+            "KeyCryptogram": capo_payment_cryptography.types.export_key_cryptogram._serialize_aws_json_1_0(
                 value["KeyCryptogram"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_aws_json_1_0(value: ExportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.export_diffie_hellman_tr31_key_block
 
         return {
-            "DiffieHellmanTr31KeyBlock": capo_payment_cryptography.types.export_diffie_hellman_tr31_key_block.serialize_aws_json_1_0(
+            "DiffieHellmanTr31KeyBlock": capo_payment_cryptography.types.export_diffie_hellman_tr31_key_block._serialize_aws_json_1_0(
                 value["DiffieHellmanTr31KeyBlock"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_aws_json_1_0(value: ExportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.export_as2805_key_cryptogram
 
         return {
-            "As2805KeyCryptogram": capo_payment_cryptography.types.export_as2805_key_cryptogram.serialize_aws_json_1_0(
+            "As2805KeyCryptogram": capo_payment_cryptography.types.export_as2805_key_cryptogram._serialize_aws_json_1_0(
                 value["As2805KeyCryptogram"]
             )
         }
@@ -101,13 +101,13 @@ def serialize_aws_json_1_0(value: ExportKeyMaterial) -> dict:
         raise SerializationError("ExportKeyMaterial: no variant present")
 
 
-def redact_sensitive(value: ExportKeyMaterial) -> dict[str, Any]:
+def _redact_sensitive(value: ExportKeyMaterial) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "Tr31KeyBlock" in value:
         import capo_payment_cryptography.types.export_tr31_key_block
 
         out["Tr31KeyBlock"] = (
-            capo_payment_cryptography.types.export_tr31_key_block.redact_sensitive(
+            capo_payment_cryptography.types.export_tr31_key_block._redact_sensitive(
                 value["Tr31KeyBlock"]
             )
         )
@@ -115,7 +115,7 @@ def redact_sensitive(value: ExportKeyMaterial) -> dict[str, Any]:
         import capo_payment_cryptography.types.export_tr34_key_block
 
         out["Tr34KeyBlock"] = (
-            capo_payment_cryptography.types.export_tr34_key_block.redact_sensitive(
+            capo_payment_cryptography.types.export_tr34_key_block._redact_sensitive(
                 value["Tr34KeyBlock"]
             )
         )
@@ -123,7 +123,7 @@ def redact_sensitive(value: ExportKeyMaterial) -> dict[str, Any]:
         import capo_payment_cryptography.types.export_diffie_hellman_tr31_key_block
 
         out["DiffieHellmanTr31KeyBlock"] = (
-            capo_payment_cryptography.types.export_diffie_hellman_tr31_key_block.redact_sensitive(
+            capo_payment_cryptography.types.export_diffie_hellman_tr31_key_block._redact_sensitive(
                 value["DiffieHellmanTr31KeyBlock"]
             )
         )

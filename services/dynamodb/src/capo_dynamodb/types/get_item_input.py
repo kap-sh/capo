@@ -39,17 +39,17 @@ class GetItemInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetItemInput) -> dict:
+def _serialize_aws_json_1_0(value: GetItemInput) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     import capo_dynamodb.types.key
 
-    out["Key"] = capo_dynamodb.types.key.serialize_aws_json_1_0(value["key"])
+    out["Key"] = capo_dynamodb.types.key._serialize_aws_json_1_0(value["key"])
     if "attributes_to_get" in value:
         import capo_dynamodb.types.attribute_name_list
 
         out["AttributesToGet"] = (
-            capo_dynamodb.types.attribute_name_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.attribute_name_list._serialize_aws_json_1_0(
                 value["attributes_to_get"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: GetItemInput) -> dict:
         import capo_dynamodb.types.return_consumed_capacity
 
         out["ReturnConsumedCapacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_consumed_capacity._serialize_aws_json_1_0(
                 value["return_consumed_capacity"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: GetItemInput) -> dict:
         import capo_dynamodb.types.expression_attribute_name_map
 
         out["ExpressionAttributeNames"] = (
-            capo_dynamodb.types.expression_attribute_name_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_name_map._serialize_aws_json_1_0(
                 value["expression_attribute_names"]
             )
         )

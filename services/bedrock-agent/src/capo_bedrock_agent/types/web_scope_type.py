@@ -9,9 +9,9 @@ WebScopeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebScopeType) -> str:
+def _serialize_json(value: WebScopeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WebScopeType:
+def _deserialize_json(data: str) -> WebScopeType:
     return cast(WebScopeType, data)

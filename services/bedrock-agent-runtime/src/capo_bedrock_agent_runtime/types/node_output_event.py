@@ -20,7 +20,7 @@ class NodeOutputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeOutputEvent:
+def _deserialize_json(data: dict) -> NodeOutputEvent:
     out: NodeOutputEvent = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:
         out["node_name"] = data["nodeName"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> NodeOutputEvent:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["timestamp"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["timestamp"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> NodeOutputEvent:
         import capo_bedrock_agent_runtime.types.node_output_fields
 
         out["fields"] = (
-            capo_bedrock_agent_runtime.types.node_output_fields.deserialize_json(
+            capo_bedrock_agent_runtime.types.node_output_fields._deserialize_json(
                 data["fields"]
             )
         )

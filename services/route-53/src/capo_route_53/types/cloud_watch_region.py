@@ -56,17 +56,17 @@ CloudWatchRegion: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: CloudWatchRegion) -> str:
+def _to_xml_text(value: CloudWatchRegion) -> str:
     return value
 
 
-def from_xml_text(text: str) -> CloudWatchRegion:
+def _from_xml_text(text: str) -> CloudWatchRegion:
     return cast(CloudWatchRegion, text)
 
 
-def serialize_xml(value: CloudWatchRegion, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: CloudWatchRegion, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> CloudWatchRegion:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> CloudWatchRegion:
+    return _from_xml_text(el.text or "")

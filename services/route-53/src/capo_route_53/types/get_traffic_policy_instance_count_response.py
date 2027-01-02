@@ -18,7 +18,7 @@ class GetTrafficPolicyInstanceCountResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetTrafficPolicyInstanceCountResponse:
+def _deserialize_xml(el: Element) -> GetTrafficPolicyInstanceCountResponse:
     out: GetTrafficPolicyInstanceCountResponse = {}  # type: ignore[typeddict-item]
     child_traffic_policy_instance_count = el.find("TrafficPolicyInstanceCount")
     if child_traffic_policy_instance_count is not None:

@@ -17,7 +17,7 @@ class GetPersistentAppUIPresignedURLOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPersistentAppUIPresignedURLOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetPersistentAppUIPresignedURLOutput:
     out: GetPersistentAppUIPresignedURLOutput = {}  # type: ignore[typeddict-item]
     if data.get("PresignedURLReady") is not None:
         out["presigned_url_ready"] = data["PresignedURLReady"]

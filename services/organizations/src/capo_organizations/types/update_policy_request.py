@@ -25,7 +25,7 @@ class UpdatePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdatePolicyRequest) -> dict:
     out: dict = {}
     out["PolicyId"] = value["policy_id"]
     if "name" in value:

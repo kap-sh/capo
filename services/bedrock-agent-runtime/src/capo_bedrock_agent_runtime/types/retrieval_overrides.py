@@ -18,13 +18,13 @@ class RetrievalOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalOverrides) -> dict:
+def _serialize_json(value: RetrievalOverrides) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_bedrock_agent_runtime.types.retrieval_filter
 
         out["filter"] = (
-            capo_bedrock_agent_runtime.types.retrieval_filter.serialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_filter._serialize_json(
                 value["filter"]
             )
         )
@@ -33,7 +33,7 @@ def serialize_json(value: RetrievalOverrides) -> dict:
     return out
 
 
-def redact_sensitive(value: RetrievalOverrides) -> dict[str, Any]:
+def _redact_sensitive(value: RetrievalOverrides) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:
         out["filter"] = "*** Sensitive Data Redacted ***"

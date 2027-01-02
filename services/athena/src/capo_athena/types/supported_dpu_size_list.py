@@ -9,5 +9,5 @@ SupportedDPUSizeList: TypeAlias = list["capo_athena.types.integer.Integer"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SupportedDPUSizeList:
+def _deserialize_json(data: list) -> SupportedDPUSizeList:
     return [item for item in data if item is not None]

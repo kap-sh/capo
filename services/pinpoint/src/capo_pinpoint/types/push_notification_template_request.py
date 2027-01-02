@@ -44,13 +44,13 @@ class PushNotificationTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PushNotificationTemplateRequest) -> dict:
+def _serialize_json(value: PushNotificationTemplateRequest) -> dict:
     out: dict = {}
     if "adm" in value:
         import capo_pinpoint.types.android_push_notification_template
 
         out["ADM"] = (
-            capo_pinpoint.types.android_push_notification_template.serialize_json(
+            capo_pinpoint.types.android_push_notification_template._serialize_json(
                 value["adm"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: PushNotificationTemplateRequest) -> dict:
         import capo_pinpoint.types.apns_push_notification_template
 
         out["APNS"] = (
-            capo_pinpoint.types.apns_push_notification_template.serialize_json(
+            capo_pinpoint.types.apns_push_notification_template._serialize_json(
                 value["apns"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: PushNotificationTemplateRequest) -> dict:
         import capo_pinpoint.types.android_push_notification_template
 
         out["Baidu"] = (
-            capo_pinpoint.types.android_push_notification_template.serialize_json(
+            capo_pinpoint.types.android_push_notification_template._serialize_json(
                 value["baidu"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: PushNotificationTemplateRequest) -> dict:
         import capo_pinpoint.types.default_push_notification_template
 
         out["Default"] = (
-            capo_pinpoint.types.default_push_notification_template.serialize_json(
+            capo_pinpoint.types.default_push_notification_template._serialize_json(
                 value["default"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: PushNotificationTemplateRequest) -> dict:
         import capo_pinpoint.types.android_push_notification_template
 
         out["GCM"] = (
-            capo_pinpoint.types.android_push_notification_template.serialize_json(
+            capo_pinpoint.types.android_push_notification_template._serialize_json(
                 value["gcm"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: PushNotificationTemplateRequest) -> dict:
     if "tags" in value:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._serialize_json(value["tags"])
     if "template_description" in value:
         out["TemplateDescription"] = value["template_description"]
     return out

@@ -25,7 +25,7 @@ class OrderableClusterOption(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OrderableClusterOption:
+def _deserialize_query(el: Element) -> OrderableClusterOption:
     out: OrderableClusterOption = {}  # type: ignore[typeddict-item]
     child_cluster_version = el.find("ClusterVersion")
     if child_cluster_version is not None:
@@ -41,7 +41,7 @@ def deserialize_query(el: Element) -> OrderableClusterOption:
         import capo_redshift.types.availability_zone_list
 
         out["availability_zones"] = (
-            capo_redshift.types.availability_zone_list.deserialize_query(
+            capo_redshift.types.availability_zone_list._deserialize_query(
                 child_availability_zones
             )
         )

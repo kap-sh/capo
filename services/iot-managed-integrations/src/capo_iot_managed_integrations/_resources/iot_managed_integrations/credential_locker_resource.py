@@ -93,11 +93,11 @@ class CredentialLockerResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_credential_locker_request
 
-            return capo_iot_managed_integrations.types.create_credential_locker_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_credential_locker_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCredentialLocker", redact_input=_redact_input),
         )
@@ -158,11 +158,11 @@ class CredentialLockerResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_credential_locker_response
 
-            return capo_iot_managed_integrations.types.get_credential_locker_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_credential_locker_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCredentialLocker", redact_output=_redact_output),
         )
@@ -211,7 +211,7 @@ class CredentialLockerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCredentialLocker")
         )
         input_: capo_iot_managed_integrations.types.delete_credential_locker_request.DeleteCredentialLockerRequest = {
@@ -271,11 +271,11 @@ class CredentialLockerResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_credential_lockers_response
 
-            return capo_iot_managed_integrations.types.list_credential_lockers_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_credential_lockers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCredentialLockers", redact_output=_redact_output),
         )
@@ -348,11 +348,11 @@ class AsyncCredentialLockerResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.create_credential_locker_request
 
-            return capo_iot_managed_integrations.types.create_credential_locker_request.redact_sensitive(
+            return capo_iot_managed_integrations.types.create_credential_locker_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCredentialLocker", redact_input=_redact_input),
         )
@@ -414,11 +414,11 @@ class AsyncCredentialLockerResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.get_credential_locker_response
 
-            return capo_iot_managed_integrations.types.get_credential_locker_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.get_credential_locker_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCredentialLocker", redact_output=_redact_output),
         )
@@ -468,7 +468,7 @@ class AsyncCredentialLockerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCredentialLocker")
         )
         input_: capo_iot_managed_integrations.types.delete_credential_locker_request.DeleteCredentialLockerRequest = {
@@ -529,11 +529,11 @@ class AsyncCredentialLockerResource:
         ) -> dict[str, Any]:
             import capo_iot_managed_integrations.types.list_credential_lockers_response
 
-            return capo_iot_managed_integrations.types.list_credential_lockers_response.redact_sensitive(
+            return capo_iot_managed_integrations.types.list_credential_lockers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListCredentialLockers", redact_output=_redact_output),
         )

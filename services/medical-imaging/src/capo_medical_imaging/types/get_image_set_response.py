@@ -51,7 +51,7 @@ class GetImageSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetImageSetResponse:
+def _deserialize_json(data: dict) -> GetImageSetResponse:
     out: GetImageSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("datastoreId") is not None:
         out["datastore_id"] = data["datastoreId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> GetImageSetResponse:
         import capo_medical_imaging.types.image_set_state
 
         out["image_set_state"] = (
-            capo_medical_imaging.types.image_set_state.deserialize_json(
+            capo_medical_imaging.types.image_set_state._deserialize_json(
                 data["imageSetState"]
             )
         )
@@ -83,26 +83,26 @@ def deserialize_json(data: dict) -> GetImageSetResponse:
         import capo_medical_imaging.types.image_set_workflow_status
 
         out["image_set_workflow_status"] = (
-            capo_medical_imaging.types.image_set_workflow_status.deserialize_json(
+            capo_medical_imaging.types.image_set_workflow_status._deserialize_json(
                 data["imageSetWorkflowStatus"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["created_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["created_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["updated_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["updated_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["updatedAt"]
         )
     if data.get("deletedAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["deleted_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["deleted_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["deletedAt"]
         )
     if data.get("message") is not None:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> GetImageSetResponse:
     if data.get("overrides") is not None:
         import capo_medical_imaging.types.overrides
 
-        out["overrides"] = capo_medical_imaging.types.overrides.deserialize_json(
+        out["overrides"] = capo_medical_imaging.types.overrides._deserialize_json(
             data["overrides"]
         )
     if data.get("isPrimary") is not None:
@@ -120,13 +120,13 @@ def deserialize_json(data: dict) -> GetImageSetResponse:
     if data.get("lastAccessedAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["last_accessed_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["last_accessed_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["lastAccessedAt"]
         )
     if data.get("storageTier") is not None:
         import capo_medical_imaging.types.storage_tier
 
-        out["storage_tier"] = capo_medical_imaging.types.storage_tier.deserialize_json(
+        out["storage_tier"] = capo_medical_imaging.types.storage_tier._deserialize_json(
             data["storageTier"]
         )
     return out

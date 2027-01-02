@@ -10,9 +10,9 @@ WebAuthnFactorConfigurationType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebAuthnFactorConfigurationType) -> str:
+def _serialize_aws_json_1_1(value: WebAuthnFactorConfigurationType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> WebAuthnFactorConfigurationType:
+def _deserialize_aws_json_1_1(data: str) -> WebAuthnFactorConfigurationType:
     return cast(WebAuthnFactorConfigurationType, data)

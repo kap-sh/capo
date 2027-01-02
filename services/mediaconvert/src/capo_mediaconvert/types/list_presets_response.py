@@ -17,14 +17,14 @@ class ListPresetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPresetsResponse:
+def _deserialize_json(data: dict) -> ListPresetsResponse:
     out: ListPresetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("presets") is not None:
         import capo_mediaconvert.types.__list_of_preset
 
-        out["presets"] = capo_mediaconvert.types.__list_of_preset.deserialize_json(
+        out["presets"] = capo_mediaconvert.types.__list_of_preset._deserialize_json(
             data["presets"]
         )
     return out

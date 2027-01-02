@@ -39,11 +39,11 @@ class StartDataQualityRulesetEvaluationRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartDataQualityRulesetEvaluationRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartDataQualityRulesetEvaluationRunRequest) -> dict:
     out: dict = {}
     import capo_glue.types.data_source
 
-    out["DataSource"] = capo_glue.types.data_source.serialize_aws_json_1_1(
+    out["DataSource"] = capo_glue.types.data_source._serialize_aws_json_1_1(
         value["data_source"]
     )
     out["Role"] = value["role"]
@@ -57,20 +57,20 @@ def serialize_aws_json_1_1(value: StartDataQualityRulesetEvaluationRunRequest) -
         import capo_glue.types.data_quality_evaluation_run_additional_run_options
 
         out["AdditionalRunOptions"] = (
-            capo_glue.types.data_quality_evaluation_run_additional_run_options.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_evaluation_run_additional_run_options._serialize_aws_json_1_1(
                 value["additional_run_options"]
             )
         )
     import capo_glue.types.ruleset_names
 
-    out["RulesetNames"] = capo_glue.types.ruleset_names.serialize_aws_json_1_1(
+    out["RulesetNames"] = capo_glue.types.ruleset_names._serialize_aws_json_1_1(
         value["ruleset_names"]
     )
     if "additional_data_sources" in value:
         import capo_glue.types.data_source_map
 
         out["AdditionalDataSources"] = (
-            capo_glue.types.data_source_map.serialize_aws_json_1_1(
+            capo_glue.types.data_source_map._serialize_aws_json_1_1(
                 value["additional_data_sources"]
             )
         )

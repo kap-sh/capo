@@ -19,12 +19,12 @@ class PushNotificationPreferences(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PushNotificationPreferences) -> dict:
+def _serialize_json(value: PushNotificationPreferences) -> dict:
     out: dict = {}
     import capo_chime_sdk_messaging.types.allow_notifications
 
     out["AllowNotifications"] = (
-        capo_chime_sdk_messaging.types.allow_notifications.serialize_json(
+        capo_chime_sdk_messaging.types.allow_notifications._serialize_json(
             value["allow_notifications"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_json(value: PushNotificationPreferences) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PushNotificationPreferences:
+def _deserialize_json(data: dict) -> PushNotificationPreferences:
     out: PushNotificationPreferences = {}  # type: ignore[typeddict-item]
     if data.get("AllowNotifications") is not None:
         import capo_chime_sdk_messaging.types.allow_notifications
 
         out["allow_notifications"] = (
-            capo_chime_sdk_messaging.types.allow_notifications.deserialize_json(
+            capo_chime_sdk_messaging.types.allow_notifications._deserialize_json(
                 data["AllowNotifications"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> PushNotificationPreferences:
     return out
 
 
-def redact_sensitive(value: PushNotificationPreferences) -> dict[str, Any]:
+def _redact_sensitive(value: PushNotificationPreferences) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_rule" in value:
         out["filter_rule"] = "*** Sensitive Data Redacted ***"

@@ -17,7 +17,7 @@ class ApplicationSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationSettings) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationSettings) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ApplicationSettings) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ApplicationSettings) -> dict:
+def _serialize_cbor(value: ApplicationSettings) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]

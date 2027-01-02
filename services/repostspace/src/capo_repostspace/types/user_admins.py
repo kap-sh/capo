@@ -9,5 +9,5 @@ UserAdmins: TypeAlias = list["capo_repostspace.types.admin_id.AdminId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserAdmins:
+def _deserialize_json(data: list) -> UserAdmins:
     return [item for item in data if item is not None]

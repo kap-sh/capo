@@ -16,6 +16,6 @@ class GetVoiceProfileDomainRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVoiceProfileDomainRequest) -> dict:
+def _serialize_json(value: GetVoiceProfileDomainRequest) -> dict:
     out: dict = {}
     return out

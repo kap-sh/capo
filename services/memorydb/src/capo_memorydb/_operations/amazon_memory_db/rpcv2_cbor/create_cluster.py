@@ -50,75 +50,75 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ACLNotFoundFault":
-            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "ClusterAlreadyExistsFault":
-            raise capo_memorydb.errors.cluster_already_exists_fault.ClusterAlreadyExistsFault.from_cbor(
+            raise capo_memorydb.errors.cluster_already_exists_fault.ClusterAlreadyExistsFault._from_cbor(
                 data, message, response=response
             )
         case "ClusterQuotaForCustomerExceededFault":
-            raise capo_memorydb.errors.cluster_quota_for_customer_exceeded_fault.ClusterQuotaForCustomerExceededFault.from_cbor(
+            raise capo_memorydb.errors.cluster_quota_for_customer_exceeded_fault.ClusterQuotaForCustomerExceededFault._from_cbor(
                 data, message, response=response
             )
         case "InsufficientClusterCapacityFault":
-            raise capo_memorydb.errors.insufficient_cluster_capacity_fault.InsufficientClusterCapacityFault.from_cbor(
+            raise capo_memorydb.errors.insufficient_cluster_capacity_fault.InsufficientClusterCapacityFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidACLStateFault":
-            raise capo_memorydb.errors.invalid_acl_state_fault.InvalidACLStateFault.from_cbor(
+            raise capo_memorydb.errors.invalid_acl_state_fault.InvalidACLStateFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidCredentialsException":
-            raise capo_memorydb.errors.invalid_credentials_exception.InvalidCredentialsException.from_cbor(
+            raise capo_memorydb.errors.invalid_credentials_exception.InvalidCredentialsException._from_cbor(
                 data, message, response=response
             )
         case "InvalidMultiRegionClusterStateFault":
-            raise capo_memorydb.errors.invalid_multi_region_cluster_state_fault.InvalidMultiRegionClusterStateFault.from_cbor(
+            raise capo_memorydb.errors.invalid_multi_region_cluster_state_fault.InvalidMultiRegionClusterStateFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "InvalidVPCNetworkStateFault":
-            raise capo_memorydb.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault.from_cbor(
+            raise capo_memorydb.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault._from_cbor(
                 data, message, response=response
             )
         case "MultiRegionClusterNotFoundFault":
-            raise capo_memorydb.errors.multi_region_cluster_not_found_fault.MultiRegionClusterNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.multi_region_cluster_not_found_fault.MultiRegionClusterNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "NodeQuotaForClusterExceededFault":
-            raise capo_memorydb.errors.node_quota_for_cluster_exceeded_fault.NodeQuotaForClusterExceededFault.from_cbor(
+            raise capo_memorydb.errors.node_quota_for_cluster_exceeded_fault.NodeQuotaForClusterExceededFault._from_cbor(
                 data, message, response=response
             )
         case "NodeQuotaForCustomerExceededFault":
-            raise capo_memorydb.errors.node_quota_for_customer_exceeded_fault.NodeQuotaForCustomerExceededFault.from_cbor(
+            raise capo_memorydb.errors.node_quota_for_customer_exceeded_fault.NodeQuotaForCustomerExceededFault._from_cbor(
                 data, message, response=response
             )
         case "ParameterGroupNotFoundFault":
-            raise capo_memorydb.errors.parameter_group_not_found_fault.ParameterGroupNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.parameter_group_not_found_fault.ParameterGroupNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "ShardsPerClusterQuotaExceededFault":
-            raise capo_memorydb.errors.shards_per_cluster_quota_exceeded_fault.ShardsPerClusterQuotaExceededFault.from_cbor(
+            raise capo_memorydb.errors.shards_per_cluster_quota_exceeded_fault.ShardsPerClusterQuotaExceededFault._from_cbor(
                 data, message, response=response
             )
         case "SubnetGroupNotFoundFault":
-            raise capo_memorydb.errors.subnet_group_not_found_fault.SubnetGroupNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.subnet_group_not_found_fault.SubnetGroupNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_cbor(
+            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -129,7 +129,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.create_cluster_response.CreateClusterResponse:
     out: capo_memorydb.types.create_cluster_response.CreateClusterResponse = (
-        capo_memorydb.types.create_cluster_response.deserialize_cbor(
+        capo_memorydb.types.create_cluster_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -140,7 +140,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.create_cluster_response.CreateClusterResponse:
     out: capo_memorydb.types.create_cluster_response.CreateClusterResponse = (
-        capo_memorydb.types.create_cluster_response.deserialize_cbor(
+        capo_memorydb.types.create_cluster_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -193,7 +193,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_memorydb.types.create_cluster_request.serialize_cbor(input_)
+        capo_memorydb.types.create_cluster_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

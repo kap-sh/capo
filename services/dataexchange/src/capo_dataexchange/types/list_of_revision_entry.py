@@ -11,12 +11,12 @@ ListOfRevisionEntry: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfRevisionEntry:
+def _deserialize_json(data: list) -> ListOfRevisionEntry:
     import capo_dataexchange.types.revision_entry
 
     out: ListOfRevisionEntry = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dataexchange.types.revision_entry.deserialize_json(item))
+        out.append(capo_dataexchange.types.revision_entry._deserialize_json(item))
     return out

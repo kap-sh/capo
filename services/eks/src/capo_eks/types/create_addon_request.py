@@ -42,7 +42,7 @@ class CreateAddonRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAddonRequest) -> dict:
+def _serialize_json(value: CreateAddonRequest) -> dict:
     out: dict = {}
     out["addonName"] = value["addon_name"]
     if "addon_version" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: CreateAddonRequest) -> dict:
     if "resolve_conflicts" in value:
         import capo_eks.types.resolve_conflicts
 
-        out["resolveConflicts"] = capo_eks.types.resolve_conflicts.serialize_json(
+        out["resolveConflicts"] = capo_eks.types.resolve_conflicts._serialize_json(
             value["resolve_conflicts"]
         )
     if "client_request_token" in value:
@@ -60,14 +60,14 @@ def serialize_json(value: CreateAddonRequest) -> dict:
     if "tags" in value:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_eks.types.tag_map._serialize_json(value["tags"])
     if "configuration_values" in value:
         out["configurationValues"] = value["configuration_values"]
     if "pod_identity_associations" in value:
         import capo_eks.types.addon_pod_identity_associations_list
 
         out["podIdentityAssociations"] = (
-            capo_eks.types.addon_pod_identity_associations_list.serialize_json(
+            capo_eks.types.addon_pod_identity_associations_list._serialize_json(
                 value["pod_identity_associations"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: CreateAddonRequest) -> dict:
         import capo_eks.types.addon_namespace_config_request
 
         out["namespaceConfig"] = (
-            capo_eks.types.addon_namespace_config_request.serialize_json(
+            capo_eks.types.addon_namespace_config_request._serialize_json(
                 value["namespace_config"]
             )
         )

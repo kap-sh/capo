@@ -26,7 +26,7 @@ class H265QvbrSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265QvbrSettings) -> dict:
+def _serialize_json(value: H265QvbrSettings) -> dict:
     out: dict = {}
     if "max_average_bitrate" in value:
         out["maxAverageBitrate"] = value["max_average_bitrate"]
@@ -46,7 +46,7 @@ def serialize_json(value: H265QvbrSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> H265QvbrSettings:
+def _deserialize_json(data: dict) -> H265QvbrSettings:
     out: H265QvbrSettings = {}  # type: ignore[typeddict-item]
     if data.get("maxAverageBitrate") is not None:
         out["max_average_bitrate"] = data["maxAverageBitrate"]

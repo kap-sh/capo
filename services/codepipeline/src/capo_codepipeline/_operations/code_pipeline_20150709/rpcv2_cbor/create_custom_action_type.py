@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConcurrentModificationException":
-            raise capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException.from_cbor(
+            raise capo_codepipeline.errors.concurrent_modification_exception.ConcurrentModificationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidTagsException":
-            raise capo_codepipeline.errors.invalid_tags_exception.InvalidTagsException.from_cbor(
+            raise capo_codepipeline.errors.invalid_tags_exception.InvalidTagsException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_codepipeline.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_codepipeline.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_codepipeline.errors.too_many_tags_exception.TooManyTagsException.from_cbor(
+            raise capo_codepipeline.errors.too_many_tags_exception.TooManyTagsException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput:
-    out: capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput = capo_codepipeline.types.create_custom_action_type_output.deserialize_cbor(
+    out: capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput = capo_codepipeline.types.create_custom_action_type_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -72,7 +72,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput:
-    out: capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput = capo_codepipeline.types.create_custom_action_type_output.deserialize_cbor(
+    out: capo_codepipeline.types.create_custom_action_type_output.CreateCustomActionTypeOutput = capo_codepipeline.types.create_custom_action_type_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -127,7 +127,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codepipeline.types.create_custom_action_type_input.serialize_cbor(input_)
+        capo_codepipeline.types.create_custom_action_type_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -16,7 +16,7 @@ class ResolveCaseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolveCaseResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ResolveCaseResponse:
     out: ResolveCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("initialCaseStatus") is not None:
         out["initial_case_status"] = data["initialCaseStatus"]

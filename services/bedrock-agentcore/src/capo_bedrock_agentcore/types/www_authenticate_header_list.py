@@ -11,5 +11,5 @@ WwwAuthenticateHeaderList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WwwAuthenticateHeaderList) -> list:
+def _serialize_json(value: WwwAuthenticateHeaderList) -> list:
     return list(value)

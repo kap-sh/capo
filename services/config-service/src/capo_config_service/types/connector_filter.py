@@ -21,13 +21,13 @@ class ConnectorFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectorFilter) -> dict:
+def _serialize_aws_json_1_1(value: ConnectorFilter) -> dict:
     out: dict = {}
     if "filter_name" in value:
         import capo_config_service.types.connector_filter_name
 
         out["filterName"] = (
-            capo_config_service.types.connector_filter_name.serialize_aws_json_1_1(
+            capo_config_service.types.connector_filter_name._serialize_aws_json_1_1(
                 value["filter_name"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ConnectorFilter) -> dict:
         import capo_config_service.types.filter_value_list
 
         out["filterValues"] = (
-            capo_config_service.types.filter_value_list.serialize_aws_json_1_1(
+            capo_config_service.types.filter_value_list._serialize_aws_json_1_1(
                 value["filter_values"]
             )
         )

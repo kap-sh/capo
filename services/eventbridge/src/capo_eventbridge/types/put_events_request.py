@@ -19,12 +19,12 @@ class PutEventsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutEventsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutEventsRequest) -> dict:
     out: dict = {}
     import capo_eventbridge.types.put_events_request_entry_list
 
     out["Entries"] = (
-        capo_eventbridge.types.put_events_request_entry_list.serialize_aws_json_1_1(
+        capo_eventbridge.types.put_events_request_entry_list._serialize_aws_json_1_1(
             value["entries"]
         )
     )

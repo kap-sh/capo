@@ -21,7 +21,7 @@ class SignupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SignupResponse:
+def _deserialize_json(data: dict) -> SignupResponse:
     out: SignupResponse = {}  # type: ignore[typeddict-item]
     if data.get("IAMUser") is not None:
         out["iam_user"] = data["IAMUser"]

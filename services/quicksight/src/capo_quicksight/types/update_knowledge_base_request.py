@@ -43,7 +43,7 @@ class UpdateKnowledgeBaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKnowledgeBaseRequest) -> dict:
+def _serialize_json(value: UpdateKnowledgeBaseRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -53,7 +53,7 @@ def serialize_json(value: UpdateKnowledgeBaseRequest) -> dict:
         import capo_quicksight.types.knowledge_base_configuration
 
         out["KnowledgeBaseConfiguration"] = (
-            capo_quicksight.types.knowledge_base_configuration.serialize_json(
+            capo_quicksight.types.knowledge_base_configuration._serialize_json(
                 value["knowledge_base_configuration"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: UpdateKnowledgeBaseRequest) -> dict:
         import capo_quicksight.types.media_extraction_configuration
 
         out["MediaExtractionConfiguration"] = (
-            capo_quicksight.types.media_extraction_configuration.serialize_json(
+            capo_quicksight.types.media_extraction_configuration._serialize_json(
                 value["media_extraction_configuration"]
             )
         )
@@ -73,14 +73,14 @@ def serialize_json(value: UpdateKnowledgeBaseRequest) -> dict:
         import capo_quicksight.types.access_control_configuration
 
         out["AccessControlConfiguration"] = (
-            capo_quicksight.types.access_control_configuration.serialize_json(
+            capo_quicksight.types.access_control_configuration._serialize_json(
                 value["access_control_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateKnowledgeBaseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateKnowledgeBaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base_configuration" in value:
         out["knowledge_base_configuration"] = "*** Sensitive Data Redacted ***"

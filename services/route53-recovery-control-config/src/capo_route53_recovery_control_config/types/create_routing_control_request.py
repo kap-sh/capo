@@ -29,7 +29,7 @@ class CreateRoutingControlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRoutingControlRequest) -> dict:
+def _serialize_json(value: CreateRoutingControlRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]

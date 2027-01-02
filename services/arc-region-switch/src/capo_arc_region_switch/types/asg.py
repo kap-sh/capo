@@ -21,7 +21,7 @@ class Asg(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Asg) -> dict:
+def _serialize_aws_json_1_0(value: Asg) -> dict:
     out: dict = {}
     if "cross_account_role" in value:
         out["crossAccountRole"] = value["cross_account_role"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: Asg) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Asg:
+def _deserialize_aws_json_1_0(data: dict) -> Asg:
     out: Asg = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountRole") is not None:
         out["cross_account_role"] = data["crossAccountRole"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> Asg:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Asg) -> dict:
+def _serialize_cbor(value: Asg) -> dict:
     out: dict = {}
     if "cross_account_role" in value:
         out["crossAccountRole"] = value["cross_account_role"]
@@ -55,7 +55,7 @@ def serialize_cbor(value: Asg) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Asg:
+def _deserialize_cbor(data: dict) -> Asg:
     out: Asg = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountRole") is not None:
         out["cross_account_role"] = data["crossAccountRole"]

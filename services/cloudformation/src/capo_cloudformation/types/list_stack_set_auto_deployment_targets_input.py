@@ -25,7 +25,7 @@ class ListStackSetAutoDeploymentTargetsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListStackSetAutoDeploymentTargetsInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -40,6 +40,6 @@ def serialize_query(
     if "call_as" in value:
         import capo_cloudformation.types.call_as
 
-        capo_cloudformation.types.call_as.serialize_query(
+        capo_cloudformation.types.call_as._serialize_query(
             value["call_as"], pairs, f"{key_prefix}CallAs"
         )

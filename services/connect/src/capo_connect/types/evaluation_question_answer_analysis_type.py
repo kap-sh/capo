@@ -10,5 +10,5 @@ EvaluationQuestionAnswerAnalysisType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EvaluationQuestionAnswerAnalysisType:
+def _deserialize_json(data: str) -> EvaluationQuestionAnswerAnalysisType:
     return cast(EvaluationQuestionAnswerAnalysisType, data)

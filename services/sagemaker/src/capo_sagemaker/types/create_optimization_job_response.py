@@ -16,7 +16,7 @@ class CreateOptimizationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateOptimizationJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateOptimizationJobResponse:
     out: CreateOptimizationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("OptimizationJobArn") is not None:
         out["optimization_job_arn"] = data["OptimizationJobArn"]

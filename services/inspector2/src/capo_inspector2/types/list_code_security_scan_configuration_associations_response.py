@@ -19,7 +19,7 @@ class ListCodeSecurityScanConfigurationAssociationsResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> ListCodeSecurityScanConfigurationAssociationsResponse:
     out: ListCodeSecurityScanConfigurationAssociationsResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_json(
         import capo_inspector2.types.code_security_scan_configuration_association_summaries
 
         out["associations"] = (
-            capo_inspector2.types.code_security_scan_configuration_association_summaries.deserialize_json(
+            capo_inspector2.types.code_security_scan_configuration_association_summaries._deserialize_json(
                 data["associations"]
             )
         )

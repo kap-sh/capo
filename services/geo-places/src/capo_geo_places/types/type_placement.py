@@ -9,5 +9,5 @@ TypePlacement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TypePlacement:
+def _deserialize_json(data: str) -> TypePlacement:
     return cast(TypePlacement, data)

@@ -20,17 +20,17 @@ class ByteContentDoc(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ByteContentDoc) -> dict:
+def _serialize_json(value: ByteContentDoc) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     out["contentType"] = value["content_type"]
     import capo_bedrock.types.byte_content_blob
 
-    out["data"] = capo_bedrock.types.byte_content_blob.serialize_json(value["data"])
+    out["data"] = capo_bedrock.types.byte_content_blob._serialize_json(value["data"])
     return out
 
 
-def deserialize_json(data: dict) -> ByteContentDoc:
+def _deserialize_json(data: dict) -> ByteContentDoc:
     out: ByteContentDoc = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ByteContentDoc:
     if data.get("data") is not None:
         import capo_bedrock.types.byte_content_blob
 
-        out["data"] = capo_bedrock.types.byte_content_blob.deserialize_json(
+        out["data"] = capo_bedrock.types.byte_content_blob._deserialize_json(
             data["data"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ByteContentDoc:
     return out
 
 
-def redact_sensitive(value: ByteContentDoc) -> dict[str, Any]:
+def _redact_sensitive(value: ByteContentDoc) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identifier" in value:
         out["identifier"] = "*** Sensitive Data Redacted ***"

@@ -10,9 +10,9 @@ StorageProfileOperatingSystemFamily: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageProfileOperatingSystemFamily) -> str:
+def _serialize_json(value: StorageProfileOperatingSystemFamily) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StorageProfileOperatingSystemFamily:
+def _deserialize_json(data: str) -> StorageProfileOperatingSystemFamily:
     return cast(StorageProfileOperatingSystemFamily, data)

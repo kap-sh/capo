@@ -22,14 +22,14 @@ class StopContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopContactRequest) -> dict:
+def _serialize_json(value: StopContactRequest) -> dict:
     out: dict = {}
     out["ContactId"] = value["contact_id"]
     out["InstanceId"] = value["instance_id"]
     if "disconnect_reason" in value:
         import capo_connect.types.disconnect_reason
 
-        out["DisconnectReason"] = capo_connect.types.disconnect_reason.serialize_json(
+        out["DisconnectReason"] = capo_connect.types.disconnect_reason._serialize_json(
             value["disconnect_reason"]
         )
     return out

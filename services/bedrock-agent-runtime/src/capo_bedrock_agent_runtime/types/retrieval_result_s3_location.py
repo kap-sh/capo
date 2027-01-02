@@ -9,7 +9,7 @@ class RetrievalResultS3Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievalResultS3Location:
+def _deserialize_json(data: dict) -> RetrievalResultS3Location:
     out: RetrievalResultS3Location = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:
         out["uri"] = data["uri"]

@@ -14,13 +14,13 @@ class EvaluationPrecomputedInferenceSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationPrecomputedInferenceSource) -> dict:
+def _serialize_json(value: EvaluationPrecomputedInferenceSource) -> dict:
     out: dict = {}
     out["inferenceSourceIdentifier"] = value["inference_source_identifier"]
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationPrecomputedInferenceSource:
+def _deserialize_json(data: dict) -> EvaluationPrecomputedInferenceSource:
     out: EvaluationPrecomputedInferenceSource = {}  # type: ignore[typeddict-item]
     if data.get("inferenceSourceIdentifier") is not None:
         out["inference_source_identifier"] = data["inferenceSourceIdentifier"]

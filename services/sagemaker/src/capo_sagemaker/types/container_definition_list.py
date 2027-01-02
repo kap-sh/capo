@@ -11,18 +11,18 @@ ContainerDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerDefinitionList) -> list:
+def _serialize_aws_json_1_1(value: ContainerDefinitionList) -> list:
     import capo_sagemaker.types.container_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.container_definition.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.container_definition._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ContainerDefinitionList:
+def _deserialize_aws_json_1_1(data: list) -> ContainerDefinitionList:
     import capo_sagemaker.types.container_definition
 
     out: ContainerDefinitionList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> ContainerDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.container_definition.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.container_definition._deserialize_aws_json_1_1(item)
         )
     return out

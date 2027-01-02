@@ -32,7 +32,7 @@ class JobStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobStep:
+def _deserialize_json(data: dict) -> JobStep:
     out: JobStep = {}  # type: ignore[typeddict-item]
     if data.get("stepNumber") is not None:
         out["step_number"] = data["stepNumber"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> JobStep:
     if data.get("stepCheckpointTime") is not None:
         import capo_m2.types.timestamp
 
-        out["step_checkpoint_time"] = capo_m2.types.timestamp.deserialize_json(
+        out["step_checkpoint_time"] = capo_m2.types.timestamp._deserialize_json(
             data["stepCheckpointTime"]
         )
     return out

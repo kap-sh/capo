@@ -17,14 +17,14 @@ class CreateDBClusterParameterGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateDBClusterParameterGroupResult:
+def _deserialize_query(el: Element) -> CreateDBClusterParameterGroupResult:
     out: CreateDBClusterParameterGroupResult = {}  # type: ignore[typeddict-item]
     child_db_cluster_parameter_group = el.find("DBClusterParameterGroup")
     if child_db_cluster_parameter_group is not None:
         import capo_rds.types.db_cluster_parameter_group
 
         out["db_cluster_parameter_group"] = (
-            capo_rds.types.db_cluster_parameter_group.deserialize_query(
+            capo_rds.types.db_cluster_parameter_group._deserialize_query(
                 child_db_cluster_parameter_group
             )
         )

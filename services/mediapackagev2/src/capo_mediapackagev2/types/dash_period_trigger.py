@@ -12,9 +12,9 @@ DashPeriodTrigger: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashPeriodTrigger) -> str:
+def _serialize_json(value: DashPeriodTrigger) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashPeriodTrigger:
+def _deserialize_json(data: str) -> DashPeriodTrigger:
     return cast(DashPeriodTrigger, data)

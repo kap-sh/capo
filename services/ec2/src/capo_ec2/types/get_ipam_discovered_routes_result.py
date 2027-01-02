@@ -21,14 +21,14 @@ class GetIpamDiscoveredRoutesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamDiscoveredRoutesResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamDiscoveredRoutesResult:
     out: GetIpamDiscoveredRoutesResult = {}  # type: ignore[typeddict-item]
     child_ipam_discovered_routes = el.find("ipamDiscoveredRouteSet")
     if child_ipam_discovered_routes is not None:
         import capo_ec2.types.ipam_discovered_route_set
 
         out["ipam_discovered_routes"] = (
-            capo_ec2.types.ipam_discovered_route_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_discovered_route_set._deserialize_ec2_query(
                 child_ipam_discovered_routes
             )
         )

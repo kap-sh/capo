@@ -31,7 +31,7 @@ class CreateAgentAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentAliasRequest) -> dict:
+def _serialize_json(value: CreateAgentAliasRequest) -> dict:
     out: dict = {}
     out["agentAliasName"] = value["agent_alias_name"]
     if "client_token" in value:
@@ -42,12 +42,12 @@ def serialize_json(value: CreateAgentAliasRequest) -> dict:
         import capo_bedrock_agent.types.agent_alias_routing_configuration
 
         out["routingConfiguration"] = (
-            capo_bedrock_agent.types.agent_alias_routing_configuration.serialize_json(
+            capo_bedrock_agent.types.agent_alias_routing_configuration._serialize_json(
                 value["routing_configuration"]
             )
         )
     if "tags" in value:
         import capo_bedrock_agent.types.tags_map
 
-        out["tags"] = capo_bedrock_agent.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock_agent.types.tags_map._serialize_json(value["tags"])
     return out

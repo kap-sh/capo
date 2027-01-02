@@ -23,25 +23,25 @@ class AccessScopePathRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AccessScopePathRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "source" in value:
         import capo_ec2.types.path_statement_request
 
-        capo_ec2.types.path_statement_request.serialize_ec2_query(
+        capo_ec2.types.path_statement_request._serialize_ec2_query(
             value["source"], pairs, f"{key_prefix}Source"
         )
     if "destination" in value:
         import capo_ec2.types.path_statement_request
 
-        capo_ec2.types.path_statement_request.serialize_ec2_query(
+        capo_ec2.types.path_statement_request._serialize_ec2_query(
             value["destination"], pairs, f"{key_prefix}Destination"
         )
     if "through_resources" in value:
         import capo_ec2.types.through_resources_statement_request_list
 
-        capo_ec2.types.through_resources_statement_request_list.serialize_ec2_query(
+        capo_ec2.types.through_resources_statement_request_list._serialize_ec2_query(
             value["through_resources"], pairs, f"{key_prefix}ThroughResource"
         )

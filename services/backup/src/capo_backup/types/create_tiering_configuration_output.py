@@ -20,7 +20,7 @@ class CreateTieringConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTieringConfigurationOutput:
+def _deserialize_json(data: dict) -> CreateTieringConfigurationOutput:
     out: CreateTieringConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("TieringConfigurationArn") is not None:
         out["tiering_configuration_arn"] = data["TieringConfigurationArn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> CreateTieringConfigurationOutput:
     if data.get("CreationTime") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_time"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     return out

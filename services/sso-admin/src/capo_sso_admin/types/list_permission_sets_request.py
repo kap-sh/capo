@@ -20,7 +20,7 @@ class ListPermissionSetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPermissionSetsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPermissionSetsRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     if "next_token" in value:

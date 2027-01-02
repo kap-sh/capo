@@ -11,7 +11,7 @@ WorkloadDeploymentPatternDataSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkloadDeploymentPatternDataSummaryList:
+def _deserialize_json(data: list) -> WorkloadDeploymentPatternDataSummaryList:
     import capo_launch_wizard.types.workload_deployment_pattern_data_summary
 
     out: WorkloadDeploymentPatternDataSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> WorkloadDeploymentPatternDataSummaryList:
         if item is None:
             continue
         out.append(
-            capo_launch_wizard.types.workload_deployment_pattern_data_summary.deserialize_json(
+            capo_launch_wizard.types.workload_deployment_pattern_data_summary._deserialize_json(
                 item
             )
         )

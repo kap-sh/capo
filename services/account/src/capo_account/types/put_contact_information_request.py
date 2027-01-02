@@ -17,11 +17,11 @@ class PutContactInformationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutContactInformationRequest) -> dict:
+def _serialize_json(value: PutContactInformationRequest) -> dict:
     out: dict = {}
     import capo_account.types.contact_information
 
-    out["ContactInformation"] = capo_account.types.contact_information.serialize_json(
+    out["ContactInformation"] = capo_account.types.contact_information._serialize_json(
         value["contact_information"]
     )
     if "account_id" in value:
@@ -29,13 +29,13 @@ def serialize_json(value: PutContactInformationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutContactInformationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutContactInformationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contact_information" in value:
         import capo_account.types.contact_information
 
         out["contact_information"] = (
-            capo_account.types.contact_information.redact_sensitive(
+            capo_account.types.contact_information._redact_sensitive(
                 value["contact_information"]
             )
         )

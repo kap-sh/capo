@@ -26,13 +26,13 @@ class TrafficRoutingConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrafficRoutingConfig) -> dict:
+def _serialize_aws_json_1_1(value: TrafficRoutingConfig) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_sagemaker.types.traffic_routing_config_type
 
         out["Type"] = (
-            capo_sagemaker.types.traffic_routing_config_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.traffic_routing_config_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -41,27 +41,27 @@ def serialize_aws_json_1_1(value: TrafficRoutingConfig) -> dict:
     if "canary_size" in value:
         import capo_sagemaker.types.capacity_size
 
-        out["CanarySize"] = capo_sagemaker.types.capacity_size.serialize_aws_json_1_1(
+        out["CanarySize"] = capo_sagemaker.types.capacity_size._serialize_aws_json_1_1(
             value["canary_size"]
         )
     if "linear_step_size" in value:
         import capo_sagemaker.types.capacity_size
 
         out["LinearStepSize"] = (
-            capo_sagemaker.types.capacity_size.serialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_size._serialize_aws_json_1_1(
                 value["linear_step_size"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrafficRoutingConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TrafficRoutingConfig:
     out: TrafficRoutingConfig = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_sagemaker.types.traffic_routing_config_type
 
         out["type"] = (
-            capo_sagemaker.types.traffic_routing_config_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.traffic_routing_config_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrafficRoutingConfig:
         import capo_sagemaker.types.capacity_size
 
         out["canary_size"] = (
-            capo_sagemaker.types.capacity_size.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_size._deserialize_aws_json_1_1(
                 data["CanarySize"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrafficRoutingConfig:
         import capo_sagemaker.types.capacity_size
 
         out["linear_step_size"] = (
-            capo_sagemaker.types.capacity_size.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_size._deserialize_aws_json_1_1(
                 data["LinearStepSize"]
             )
         )

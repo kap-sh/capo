@@ -17,13 +17,13 @@ class BatchDetectTargetedSentimentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDetectTargetedSentimentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDetectTargetedSentimentResponse:
     out: BatchDetectTargetedSentimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultList") is not None:
         import capo_comprehend.types.list_of_detect_targeted_sentiment_result
 
         out["result_list"] = (
-            capo_comprehend.types.list_of_detect_targeted_sentiment_result.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_detect_targeted_sentiment_result._deserialize_aws_json_1_1(
                 data["ResultList"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectTargetedSentimentResponse
         import capo_comprehend.types.batch_item_error_list
 
         out["error_list"] = (
-            capo_comprehend.types.batch_item_error_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.batch_item_error_list._deserialize_aws_json_1_1(
                 data["ErrorList"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDetectTargetedSentimentResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchDetectTargetedSentimentResponse:
+def _deserialize_cbor(data: dict) -> BatchDetectTargetedSentimentResponse:
     out: BatchDetectTargetedSentimentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResultList") is not None:
         import capo_comprehend.types.list_of_detect_targeted_sentiment_result
 
         out["result_list"] = (
-            capo_comprehend.types.list_of_detect_targeted_sentiment_result.deserialize_cbor(
+            capo_comprehend.types.list_of_detect_targeted_sentiment_result._deserialize_cbor(
                 data["ResultList"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> BatchDetectTargetedSentimentResponse:
         import capo_comprehend.types.batch_item_error_list
 
         out["error_list"] = (
-            capo_comprehend.types.batch_item_error_list.deserialize_cbor(
+            capo_comprehend.types.batch_item_error_list._deserialize_cbor(
                 data["ErrorList"]
             )
         )

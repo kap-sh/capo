@@ -20,12 +20,12 @@ class ExecutionContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionContext:
+def _deserialize_json(data: dict) -> ExecutionContext:
     out: ExecutionContext = {}  # type: ignore[typeddict-item]
     if data.get("contextType") is not None:
         import capo_securityagent.types.context_type
 
-        out["context_type"] = capo_securityagent.types.context_type.deserialize_json(
+        out["context_type"] = capo_securityagent.types.context_type._deserialize_json(
             data["contextType"]
         )
     if data.get("context") is not None:

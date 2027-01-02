@@ -14,12 +14,14 @@ class UpdateContextStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateContextStoreResponse:
+def _deserialize_json(data: dict) -> UpdateContextStoreResponse:
     out: UpdateContextStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContextStore") is not None:
         import capo_networkmanager.types.context_store
 
-        out["context_store"] = capo_networkmanager.types.context_store.deserialize_json(
-            data["ContextStore"]
+        out["context_store"] = (
+            capo_networkmanager.types.context_store._deserialize_json(
+                data["ContextStore"]
+            )
         )
     return out

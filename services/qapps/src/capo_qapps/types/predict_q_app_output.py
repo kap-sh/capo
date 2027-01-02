@@ -18,12 +18,12 @@ class PredictQAppOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PredictQAppOutput:
+def _deserialize_json(data: dict) -> PredictQAppOutput:
     out: PredictQAppOutput = {}  # type: ignore[typeddict-item]
     if data.get("app") is not None:
         import capo_qapps.types.predict_app_definition
 
-        out["app"] = capo_qapps.types.predict_app_definition.deserialize_json(
+        out["app"] = capo_qapps.types.predict_app_definition._deserialize_json(
             data["app"]
         )
     else:

@@ -58,31 +58,31 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "EntityAlreadyExists":
-            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "EntityLimitExceeded":
-            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded.from_xml(
+            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "EntitySizeLimitExceeded":
-            raise capo_cloudfront.errors.entity_size_limit_exceeded.EntitySizeLimitExceeded.from_xml(
+            raise capo_cloudfront.errors.entity_size_limit_exceeded.EntitySizeLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidTagging":
-            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging.from_xml(
+            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -96,7 +96,7 @@ def handle_response(
     out: capo_cloudfront.types.create_connection_function_result.CreateConnectionFunctionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["connection_function_summary"] = (
-            capo_cloudfront.types.connection_function_summary.deserialize_xml(
+            capo_cloudfront.types.connection_function_summary._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -114,7 +114,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.create_connection_function_result.CreateConnectionFunctionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["connection_function_summary"] = (
-            capo_cloudfront.types.connection_function_summary.deserialize_xml(
+            capo_cloudfront.types.connection_function_summary._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -176,15 +176,15 @@ def build_request(
     if "name" in input_:
         SubElement(root, "Name").text = input_["name"]
     if "connection_function_config" in input_:
-        capo_cloudfront.types.function_config.serialize_xml(
+        capo_cloudfront.types.function_config._serialize_xml(
             input_["connection_function_config"], root, "ConnectionFunctionConfig"
         )
     if "connection_function_code" in input_:
-        capo_cloudfront.types.function_blob.serialize_xml(
+        capo_cloudfront.types.function_blob._serialize_xml(
             input_["connection_function_code"], root, "ConnectionFunctionCode"
         )
     if "tags" in input_:
-        capo_cloudfront.types.tags.serialize_xml(input_["tags"], root, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

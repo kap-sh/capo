@@ -9,9 +9,9 @@ SslSecurityProtocolValue: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SslSecurityProtocolValue) -> str:
+def _serialize_aws_json_1_1(value: SslSecurityProtocolValue) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SslSecurityProtocolValue:
+def _deserialize_aws_json_1_1(data: str) -> SslSecurityProtocolValue:
     return cast(SslSecurityProtocolValue, data)

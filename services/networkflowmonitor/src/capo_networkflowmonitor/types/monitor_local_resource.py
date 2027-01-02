@@ -16,12 +16,12 @@ class MonitorLocalResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitorLocalResource) -> dict:
+def _serialize_json(value: MonitorLocalResource) -> dict:
     out: dict = {}
     import capo_networkflowmonitor.types.monitor_local_resource_type
 
     out["type"] = (
-        capo_networkflowmonitor.types.monitor_local_resource_type.serialize_json(
+        capo_networkflowmonitor.types.monitor_local_resource_type._serialize_json(
             value["type"]
         )
     )
@@ -29,13 +29,13 @@ def serialize_json(value: MonitorLocalResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MonitorLocalResource:
+def _deserialize_json(data: dict) -> MonitorLocalResource:
     out: MonitorLocalResource = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_networkflowmonitor.types.monitor_local_resource_type
 
         out["type"] = (
-            capo_networkflowmonitor.types.monitor_local_resource_type.deserialize_json(
+            capo_networkflowmonitor.types.monitor_local_resource_type._deserialize_json(
                 data["type"]
             )
         )

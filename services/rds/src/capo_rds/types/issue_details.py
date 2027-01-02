@@ -18,14 +18,14 @@ class IssueDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> IssueDetails:
+def _deserialize_query(el: Element) -> IssueDetails:
     out: IssueDetails = {}  # type: ignore[typeddict-item]
     child_performance_issue_details = el.find("PerformanceIssueDetails")
     if child_performance_issue_details is not None:
         import capo_rds.types.performance_issue_details
 
         out["performance_issue_details"] = (
-            capo_rds.types.performance_issue_details.deserialize_query(
+            capo_rds.types.performance_issue_details._deserialize_query(
                 child_performance_issue_details
             )
         )

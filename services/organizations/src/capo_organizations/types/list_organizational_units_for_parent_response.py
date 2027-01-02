@@ -19,13 +19,13 @@ class ListOrganizationalUnitsForParentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListOrganizationalUnitsForParentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListOrganizationalUnitsForParentResponse:
     out: ListOrganizationalUnitsForParentResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationalUnits") is not None:
         import capo_organizations.types.organizational_units
 
         out["organizational_units"] = (
-            capo_organizations.types.organizational_units.deserialize_aws_json_1_1(
+            capo_organizations.types.organizational_units._deserialize_aws_json_1_1(
                 data["OrganizationalUnits"]
             )
         )

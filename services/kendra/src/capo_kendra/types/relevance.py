@@ -30,7 +30,7 @@ class Relevance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Relevance) -> dict:
+def _serialize_aws_json_1_1(value: Relevance) -> dict:
     out: dict = {}
     if "freshness" in value:
         out["Freshness"] = value["freshness"]
@@ -41,21 +41,21 @@ def serialize_aws_json_1_1(value: Relevance) -> dict:
     if "rank_order" in value:
         import capo_kendra.types.order
 
-        out["RankOrder"] = capo_kendra.types.order.serialize_aws_json_1_1(
+        out["RankOrder"] = capo_kendra.types.order._serialize_aws_json_1_1(
             value["rank_order"]
         )
     if "value_importance_map" in value:
         import capo_kendra.types.value_importance_map
 
         out["ValueImportanceMap"] = (
-            capo_kendra.types.value_importance_map.serialize_aws_json_1_1(
+            capo_kendra.types.value_importance_map._serialize_aws_json_1_1(
                 value["value_importance_map"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Relevance:
+def _deserialize_aws_json_1_1(data: dict) -> Relevance:
     out: Relevance = {}  # type: ignore[typeddict-item]
     if data.get("Freshness") is not None:
         out["freshness"] = data["Freshness"]
@@ -66,14 +66,14 @@ def deserialize_aws_json_1_1(data: dict) -> Relevance:
     if data.get("RankOrder") is not None:
         import capo_kendra.types.order
 
-        out["rank_order"] = capo_kendra.types.order.deserialize_aws_json_1_1(
+        out["rank_order"] = capo_kendra.types.order._deserialize_aws_json_1_1(
             data["RankOrder"]
         )
     if data.get("ValueImportanceMap") is not None:
         import capo_kendra.types.value_importance_map
 
         out["value_importance_map"] = (
-            capo_kendra.types.value_importance_map.deserialize_aws_json_1_1(
+            capo_kendra.types.value_importance_map._deserialize_aws_json_1_1(
                 data["ValueImportanceMap"]
             )
         )

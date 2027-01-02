@@ -50,43 +50,43 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_sagemaker_gateway_runtime.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_sagemaker_gateway_runtime.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BadGatewayException":
-            raise capo_sagemaker_gateway_runtime.errors.bad_gateway_exception.BadGatewayException.from_json(
+            raise capo_sagemaker_gateway_runtime.errors.bad_gateway_exception.BadGatewayException._from_json(
                 data, message, response=response
             )
         case "GatewayTimeoutException":
-            raise capo_sagemaker_gateway_runtime.errors.gateway_timeout_exception.GatewayTimeoutException.from_json(
+            raise capo_sagemaker_gateway_runtime.errors.gateway_timeout_exception.GatewayTimeoutException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_sagemaker_gateway_runtime.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_sagemaker_gateway_runtime.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "InternalStreamFailure":
-            raise capo_sagemaker_gateway_runtime.errors.internal_stream_failure.InternalStreamFailure.from_json(
+            raise capo_sagemaker_gateway_runtime.errors.internal_stream_failure.InternalStreamFailure._from_json(
                 data, message, response=response
             )
         case "ModelStreamError":
-            raise capo_sagemaker_gateway_runtime.errors.model_stream_error.ModelStreamError.from_json(
+            raise capo_sagemaker_gateway_runtime.errors.model_stream_error.ModelStreamError._from_json(
                 data, message, response=response
             )
         case "PayloadTooLargeException":
-            raise capo_sagemaker_gateway_runtime.errors.payload_too_large_exception.PayloadTooLargeException.from_json(
+            raise capo_sagemaker_gateway_runtime.errors.payload_too_large_exception.PayloadTooLargeException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_sagemaker_gateway_runtime.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_sagemaker_gateway_runtime.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_sagemaker_gateway_runtime.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_sagemaker_gateway_runtime.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_sagemaker_gateway_runtime.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_sagemaker_gateway_runtime.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -98,7 +98,7 @@ def handle_response(
 ) -> capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_with_response_stream_output.InvokeGlobalInferenceGatewayWithResponseStreamOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_sagemaker_gateway_runtime.types.response_stream.deserialize_event_json,
+        capo_sagemaker_gateway_runtime.types.response_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -113,7 +113,7 @@ async def async_handle_response(
 ) -> capo_sagemaker_gateway_runtime.types.invoke_global_inference_gateway_with_response_stream_output.InvokeGlobalInferenceGatewayWithResponseStreamOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_sagemaker_gateway_runtime.types.response_stream.deserialize_event_json,
+        capo_sagemaker_gateway_runtime.types.response_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())

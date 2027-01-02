@@ -17,13 +17,13 @@ class BatchDeleteEvaluationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteEvaluationJobResponse:
+def _deserialize_json(data: dict) -> BatchDeleteEvaluationJobResponse:
     out: BatchDeleteEvaluationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_bedrock.types.batch_delete_evaluation_job_errors
 
         out["errors"] = (
-            capo_bedrock.types.batch_delete_evaluation_job_errors.deserialize_json(
+            capo_bedrock.types.batch_delete_evaluation_job_errors._deserialize_json(
                 data["errors"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchDeleteEvaluationJobResponse:
         import capo_bedrock.types.batch_delete_evaluation_job_items
 
         out["evaluation_jobs"] = (
-            capo_bedrock.types.batch_delete_evaluation_job_items.deserialize_json(
+            capo_bedrock.types.batch_delete_evaluation_job_items._deserialize_json(
                 data["evaluationJobs"]
             )
         )
@@ -42,13 +42,13 @@ def deserialize_json(data: dict) -> BatchDeleteEvaluationJobResponse:
     return out
 
 
-def redact_sensitive(value: BatchDeleteEvaluationJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchDeleteEvaluationJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "errors" in value:
         import capo_bedrock.types.batch_delete_evaluation_job_errors
 
         out["errors"] = (
-            capo_bedrock.types.batch_delete_evaluation_job_errors.redact_sensitive(
+            capo_bedrock.types.batch_delete_evaluation_job_errors._redact_sensitive(
                 value["errors"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: BatchDeleteEvaluationJobResponse) -> dict[str, Any]:
         import capo_bedrock.types.batch_delete_evaluation_job_items
 
         out["evaluation_jobs"] = (
-            capo_bedrock.types.batch_delete_evaluation_job_items.redact_sensitive(
+            capo_bedrock.types.batch_delete_evaluation_job_items._redact_sensitive(
                 value["evaluation_jobs"]
             )
         )

@@ -28,7 +28,7 @@ class ListDevicePositionsResponseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDevicePositionsResponseEntry:
+def _deserialize_json(data: dict) -> ListDevicePositionsResponseEntry:
     out: ListDevicePositionsResponseEntry = {}  # type: ignore[typeddict-item]
     if data.get("DeviceId") is not None:
         out["device_id"] = data["DeviceId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ListDevicePositionsResponseEntry:
     if data.get("SampleTime") is not None:
         import capo_location.types.timestamp
 
-        out["sample_time"] = capo_location.types.timestamp.deserialize_json(
+        out["sample_time"] = capo_location.types.timestamp._deserialize_json(
             data["SampleTime"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ListDevicePositionsResponseEntry:
     if data.get("Position") is not None:
         import capo_location.types.position
 
-        out["position"] = capo_location.types.position.deserialize_json(
+        out["position"] = capo_location.types.position._deserialize_json(
             data["Position"]
         )
     else:
@@ -57,21 +57,21 @@ def deserialize_json(data: dict) -> ListDevicePositionsResponseEntry:
     if data.get("Accuracy") is not None:
         import capo_location.types.positional_accuracy
 
-        out["accuracy"] = capo_location.types.positional_accuracy.deserialize_json(
+        out["accuracy"] = capo_location.types.positional_accuracy._deserialize_json(
             data["Accuracy"]
         )
     if data.get("PositionProperties") is not None:
         import capo_location.types.position_property_map
 
         out["position_properties"] = (
-            capo_location.types.position_property_map.deserialize_json(
+            capo_location.types.position_property_map._deserialize_json(
                 data["PositionProperties"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListDevicePositionsResponseEntry) -> dict[str, Any]:
+def _redact_sensitive(value: ListDevicePositionsResponseEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sample_time" in value:
         out["sample_time"] = "*** Sensitive Data Redacted ***"
@@ -80,7 +80,7 @@ def redact_sensitive(value: ListDevicePositionsResponseEntry) -> dict[str, Any]:
     if "accuracy" in value:
         import capo_location.types.positional_accuracy
 
-        out["accuracy"] = capo_location.types.positional_accuracy.redact_sensitive(
+        out["accuracy"] = capo_location.types.positional_accuracy._redact_sensitive(
             value["accuracy"]
         )
     if "position_properties" in value:

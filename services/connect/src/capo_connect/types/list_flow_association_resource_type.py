@@ -12,9 +12,9 @@ ListFlowAssociationResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFlowAssociationResourceType) -> str:
+def _serialize_json(value: ListFlowAssociationResourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ListFlowAssociationResourceType:
+def _deserialize_json(data: str) -> ListFlowAssociationResourceType:
     return cast(ListFlowAssociationResourceType, data)

@@ -15,5 +15,5 @@ ShareRequestStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ShareRequestStatus:
+def _deserialize_json(data: str) -> ShareRequestStatus:
     return cast(ShareRequestStatus, data)

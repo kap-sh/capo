@@ -11,14 +11,14 @@ class S3Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: S3Configuration) -> dict:
+def _serialize_aws_json_1_0(value: S3Configuration) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> S3Configuration:
+def _deserialize_aws_json_1_0(data: dict) -> S3Configuration:
     out: S3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]

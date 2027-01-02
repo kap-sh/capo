@@ -24,7 +24,7 @@ class BedrockGuardrailResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BedrockGuardrailResource:
+def _deserialize_json(data: dict) -> BedrockGuardrailResource:
     out: BedrockGuardrailResource = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> BedrockGuardrailResource:
         import capo_guardduty.types.guardrail_action
 
         out["guardrail_action"] = (
-            capo_guardduty.types.guardrail_action.deserialize_json(
+            capo_guardduty.types.guardrail_action._deserialize_json(
                 data["guardrailAction"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> BedrockGuardrailResource:
         import capo_guardduty.types.guardrail_source
 
         out["guardrail_source"] = (
-            capo_guardduty.types.guardrail_source.deserialize_json(
+            capo_guardduty.types.guardrail_source._deserialize_json(
                 data["guardrailSource"]
             )
         )

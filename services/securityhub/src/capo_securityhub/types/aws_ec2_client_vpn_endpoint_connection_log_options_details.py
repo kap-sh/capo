@@ -23,7 +23,7 @@ class AwsEc2ClientVpnEndpointConnectionLogOptionsDetails(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2ClientVpnEndpointConnectionLogOptionsDetails) -> dict:
+def _serialize_json(value: AwsEc2ClientVpnEndpointConnectionLogOptionsDetails) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -34,7 +34,7 @@ def serialize_json(value: AwsEc2ClientVpnEndpointConnectionLogOptionsDetails) ->
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointConnectionLogOptionsDetails:
+def _deserialize_json(data: dict) -> AwsEc2ClientVpnEndpointConnectionLogOptionsDetails:
     out: AwsEc2ClientVpnEndpointConnectionLogOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

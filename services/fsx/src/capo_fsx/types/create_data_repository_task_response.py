@@ -16,13 +16,13 @@ class CreateDataRepositoryTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDataRepositoryTaskResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDataRepositoryTaskResponse:
     out: CreateDataRepositoryTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataRepositoryTask") is not None:
         import capo_fsx.types.data_repository_task
 
         out["data_repository_task"] = (
-            capo_fsx.types.data_repository_task.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_task._deserialize_aws_json_1_1(
                 data["DataRepositoryTask"]
             )
         )

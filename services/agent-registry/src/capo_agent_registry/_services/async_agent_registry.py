@@ -142,7 +142,7 @@ class AsyncAgentRegistryClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAgentRegistryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -219,11 +219,11 @@ class AsyncAgentRegistryClient:
         ) -> dict[str, Any]:
             import capo_agent_registry.types.batch_get_discoverable_registry_record_response
 
-            return capo_agent_registry.types.batch_get_discoverable_registry_record_response.redact_sensitive(
+            return capo_agent_registry.types.batch_get_discoverable_registry_record_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchGetDiscoverableRegistryRecord", redact_output=_redact_output
@@ -290,11 +290,11 @@ class AsyncAgentRegistryClient:
         ) -> dict[str, Any]:
             import capo_agent_registry.types.list_discoverable_registry_records_response
 
-            return capo_agent_registry.types.list_discoverable_registry_records_response.redact_sensitive(
+            return capo_agent_registry.types.list_discoverable_registry_records_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDiscoverableRegistryRecords", redact_output=_redact_output
@@ -401,7 +401,7 @@ class AsyncAgentRegistryClient:
         ) -> dict[str, Any]:
             import capo_agent_registry.types.search_discoverable_registry_records_request
 
-            return capo_agent_registry.types.search_discoverable_registry_records_request.redact_sensitive(
+            return capo_agent_registry.types.search_discoverable_registry_records_request._redact_sensitive(
                 input_
             )
 
@@ -410,11 +410,11 @@ class AsyncAgentRegistryClient:
         ) -> dict[str, Any]:
             import capo_agent_registry.types.search_discoverable_registry_records_response
 
-            return capo_agent_registry.types.search_discoverable_registry_records_response.redact_sensitive(
+            return capo_agent_registry.types.search_discoverable_registry_records_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchDiscoverableRegistryRecords",

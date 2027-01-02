@@ -17,18 +17,18 @@ class Image(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Image) -> dict:
+def _serialize_aws_json_1_1(value: Image) -> dict:
     out: dict = {}
     if "bytes" in value:
         import capo_rekognition.types.image_blob
 
-        out["Bytes"] = capo_rekognition.types.image_blob.serialize_aws_json_1_1(
+        out["Bytes"] = capo_rekognition.types.image_blob._serialize_aws_json_1_1(
             value["bytes"]
         )
     if "s3_object" in value:
         import capo_rekognition.types.s3_object
 
-        out["S3Object"] = capo_rekognition.types.s3_object.serialize_aws_json_1_1(
+        out["S3Object"] = capo_rekognition.types.s3_object._serialize_aws_json_1_1(
             value["s3_object"]
         )
     return out

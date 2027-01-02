@@ -16,19 +16,19 @@ class UpdateResourceCollectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceCollectionRequest) -> dict:
+def _serialize_json(value: UpdateResourceCollectionRequest) -> dict:
     out: dict = {}
     import capo_devops_guru.types.update_resource_collection_action
 
     out["Action"] = (
-        capo_devops_guru.types.update_resource_collection_action.serialize_json(
+        capo_devops_guru.types.update_resource_collection_action._serialize_json(
             value["action"]
         )
     )
     import capo_devops_guru.types.update_resource_collection_filter
 
     out["ResourceCollection"] = (
-        capo_devops_guru.types.update_resource_collection_filter.serialize_json(
+        capo_devops_guru.types.update_resource_collection_filter._serialize_json(
             value["resource_collection"]
         )
     )

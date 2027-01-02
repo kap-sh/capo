@@ -20,7 +20,7 @@ class MaximumAllowedResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MaximumAllowedResources) -> dict:
+def _serialize_json(value: MaximumAllowedResources) -> dict:
     out: dict = {}
     out["cpu"] = value["cpu"]
     out["memory"] = value["memory"]
@@ -29,7 +29,7 @@ def serialize_json(value: MaximumAllowedResources) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MaximumAllowedResources:
+def _deserialize_json(data: dict) -> MaximumAllowedResources:
     out: MaximumAllowedResources = {}  # type: ignore[typeddict-item]
     if data.get("cpu") is not None:
         out["cpu"] = data["cpu"]

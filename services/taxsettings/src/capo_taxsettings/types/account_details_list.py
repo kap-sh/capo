@@ -11,16 +11,16 @@ AccountDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccountDetailsList:
+def _deserialize_json(data: list) -> AccountDetailsList:
     import capo_taxsettings.types.account_details
 
     out: AccountDetailsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_taxsettings.types.account_details.deserialize_json(item))
+        out.append(capo_taxsettings.types.account_details._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: AccountDetailsList) -> list[Any]:
+def _redact_sensitive(value: AccountDetailsList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

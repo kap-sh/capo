@@ -24,25 +24,25 @@ class ContentPolicyFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentPolicyFilter:
+def _deserialize_json(data: dict) -> ContentPolicyFilter:
     out: ContentPolicyFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_guardduty.types.content_policy_filter_type
 
-        out["type"] = capo_guardduty.types.content_policy_filter_type.deserialize_json(
+        out["type"] = capo_guardduty.types.content_policy_filter_type._deserialize_json(
             data["type"]
         )
     if data.get("confidence") is not None:
         import capo_guardduty.types.confidence_level
 
-        out["confidence"] = capo_guardduty.types.confidence_level.deserialize_json(
+        out["confidence"] = capo_guardduty.types.confidence_level._deserialize_json(
             data["confidence"]
         )
     if data.get("action") is not None:
         import capo_guardduty.types.content_policy_filter_action
 
         out["action"] = (
-            capo_guardduty.types.content_policy_filter_action.deserialize_json(
+            capo_guardduty.types.content_policy_filter_action._deserialize_json(
                 data["action"]
             )
         )

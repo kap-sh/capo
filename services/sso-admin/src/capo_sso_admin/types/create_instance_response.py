@@ -14,7 +14,7 @@ class CreateInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateInstanceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateInstanceResponse:
     out: CreateInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceArn") is not None:
         out["instance_arn"] = data["InstanceArn"]

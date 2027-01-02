@@ -14,7 +14,7 @@ class StopDeliveryStreamEncryptionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopDeliveryStreamEncryptionInput) -> dict:
+def _serialize_aws_json_1_1(value: StopDeliveryStreamEncryptionInput) -> dict:
     out: dict = {}
     out["DeliveryStreamName"] = value["delivery_stream_name"]
     return out

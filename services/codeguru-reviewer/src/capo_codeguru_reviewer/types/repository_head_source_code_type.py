@@ -14,13 +14,13 @@ class RepositoryHeadSourceCodeType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositoryHeadSourceCodeType) -> dict:
+def _serialize_json(value: RepositoryHeadSourceCodeType) -> dict:
     out: dict = {}
     out["BranchName"] = value["branch_name"]
     return out
 
 
-def deserialize_json(data: dict) -> RepositoryHeadSourceCodeType:
+def _deserialize_json(data: dict) -> RepositoryHeadSourceCodeType:
     out: RepositoryHeadSourceCodeType = {}  # type: ignore[typeddict-item]
     if data.get("BranchName") is not None:
         out["branch_name"] = data["BranchName"]

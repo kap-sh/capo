@@ -20,7 +20,7 @@ class Enrichment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Enrichment:
+def _deserialize_json(data: dict) -> Enrichment:
     out: Enrichment = {}  # type: ignore[typeddict-item]
     if data.get("countryName") is not None:
         out["country_name"] = data["countryName"]

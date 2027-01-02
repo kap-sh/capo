@@ -19,7 +19,7 @@ class ListCollaborationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCollaborationsOutput:
+def _deserialize_json(data: dict) -> ListCollaborationsOutput:
     out: ListCollaborationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListCollaborationsOutput:
         import capo_cleanrooms.types.collaboration_summary_list
 
         out["collaboration_list"] = (
-            capo_cleanrooms.types.collaboration_summary_list.deserialize_json(
+            capo_cleanrooms.types.collaboration_summary_list._deserialize_json(
                 data["collaborationList"]
             )
         )

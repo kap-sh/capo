@@ -16,26 +16,26 @@ class MemberLogPublishingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberLogPublishingConfiguration) -> dict:
+def _serialize_json(value: MemberLogPublishingConfiguration) -> dict:
     out: dict = {}
     if "fabric" in value:
         import capo_managedblockchain.types.member_fabric_log_publishing_configuration
 
         out["Fabric"] = (
-            capo_managedblockchain.types.member_fabric_log_publishing_configuration.serialize_json(
+            capo_managedblockchain.types.member_fabric_log_publishing_configuration._serialize_json(
                 value["fabric"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MemberLogPublishingConfiguration:
+def _deserialize_json(data: dict) -> MemberLogPublishingConfiguration:
     out: MemberLogPublishingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Fabric") is not None:
         import capo_managedblockchain.types.member_fabric_log_publishing_configuration
 
         out["fabric"] = (
-            capo_managedblockchain.types.member_fabric_log_publishing_configuration.deserialize_json(
+            capo_managedblockchain.types.member_fabric_log_publishing_configuration._deserialize_json(
                 data["Fabric"]
             )
         )

@@ -12,5 +12,5 @@ PostureStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PostureStatus:
+def _deserialize_json(data: str) -> PostureStatus:
     return cast(PostureStatus, data)

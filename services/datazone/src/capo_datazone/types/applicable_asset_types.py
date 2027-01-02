@@ -9,9 +9,9 @@ ApplicableAssetTypes: TypeAlias = list["capo_datazone.types.type_name.TypeName"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicableAssetTypes) -> list:
+def _serialize_json(value: ApplicableAssetTypes) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ApplicableAssetTypes:
+def _deserialize_json(data: list) -> ApplicableAssetTypes:
     return [item for item in data if item is not None]

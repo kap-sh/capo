@@ -36,23 +36,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_timestream_query.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_0(
+            raise capo_timestream_query.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_timestream_query.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_timestream_query.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidEndpointException":
-            raise capo_timestream_query.errors.invalid_endpoint_exception.InvalidEndpointException.from_aws_json_1_0(
+            raise capo_timestream_query.errors.invalid_endpoint_exception.InvalidEndpointException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_timestream_query.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_timestream_query.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_timestream_query.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_timestream_query.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_timestream_query.types.cancel_query_response.CancelQueryResponse:
     out: capo_timestream_query.types.cancel_query_response.CancelQueryResponse = (
-        capo_timestream_query.types.cancel_query_response.deserialize_aws_json_1_0(
+        capo_timestream_query.types.cancel_query_response._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_timestream_query.types.cancel_query_response.CancelQueryResponse:
     out: capo_timestream_query.types.cancel_query_response.CancelQueryResponse = (
-        capo_timestream_query.types.cancel_query_response.deserialize_aws_json_1_0(
+        capo_timestream_query.types.cancel_query_response._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -126,7 +126,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Timestream_20181101.CancelQuery"
     body: bytes | None = json.dumps(
-        capo_timestream_query.types.cancel_query_request.serialize_aws_json_1_0(input_),
+        capo_timestream_query.types.cancel_query_request._serialize_aws_json_1_0(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

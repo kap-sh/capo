@@ -28,7 +28,7 @@ class ImportPhoneNumberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportPhoneNumberRequest) -> dict:
+def _serialize_json(value: ImportPhoneNumberRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["SourcePhoneNumberArn"] = value["source_phone_number_arn"]
@@ -37,7 +37,7 @@ def serialize_json(value: ImportPhoneNumberRequest) -> dict:
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

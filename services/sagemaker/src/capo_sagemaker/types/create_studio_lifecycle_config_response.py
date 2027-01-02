@@ -16,7 +16,7 @@ class CreateStudioLifecycleConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateStudioLifecycleConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateStudioLifecycleConfigResponse:
     out: CreateStudioLifecycleConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("StudioLifecycleConfigArn") is not None:
         out["studio_lifecycle_config_arn"] = data["StudioLifecycleConfigArn"]

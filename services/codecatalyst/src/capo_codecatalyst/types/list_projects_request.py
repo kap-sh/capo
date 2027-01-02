@@ -23,7 +23,7 @@ class ListProjectsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProjectsRequest) -> dict:
+def _serialize_json(value: ListProjectsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -32,7 +32,7 @@ def serialize_json(value: ListProjectsRequest) -> dict:
     if "filters" in value:
         import capo_codecatalyst.types.project_list_filters
 
-        out["filters"] = capo_codecatalyst.types.project_list_filters.serialize_json(
+        out["filters"] = capo_codecatalyst.types.project_list_filters._serialize_json(
             value["filters"]
         )
     return out

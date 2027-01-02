@@ -33,7 +33,7 @@ class UpdateHoursOfOperationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateHoursOfOperationRequest) -> dict:
+def _serialize_json(value: UpdateHoursOfOperationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateHoursOfOperationRequest) -> dict:
         import capo_connect.types.hours_of_operation_config_list
 
         out["Config"] = (
-            capo_connect.types.hours_of_operation_config_list.serialize_json(
+            capo_connect.types.hours_of_operation_config_list._serialize_json(
                 value["config"]
             )
         )

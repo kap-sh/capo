@@ -27,12 +27,12 @@ class AssessmentFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentFinding:
+def _deserialize_json(data: dict) -> AssessmentFinding:
     out: AssessmentFinding = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_kafka.types.finding_category
 
-        out["category"] = capo_kafka.types.finding_category.deserialize_json(
+        out["category"] = capo_kafka.types.finding_category._deserialize_json(
             data["category"]
         )
     if data.get("findingId") is not None:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AssessmentFinding:
     if data.get("remediation") is not None:
         import capo_kafka.types.finding_remediation
 
-        out["remediation"] = capo_kafka.types.finding_remediation.deserialize_json(
+        out["remediation"] = capo_kafka.types.finding_remediation._deserialize_json(
             data["remediation"]
         )
     if data.get("resource") is not None:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> AssessmentFinding:
     if data.get("severity") is not None:
         import capo_kafka.types.finding_severity
 
-        out["severity"] = capo_kafka.types.finding_severity.deserialize_json(
+        out["severity"] = capo_kafka.types.finding_severity._deserialize_json(
             data["severity"]
         )
     return out

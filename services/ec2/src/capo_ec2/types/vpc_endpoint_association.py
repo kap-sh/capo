@@ -44,7 +44,7 @@ class VpcEndpointAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcEndpointAssociation:
+def _deserialize_ec2_query(el: Element) -> VpcEndpointAssociation:
     out: VpcEndpointAssociation = {}  # type: ignore[typeddict-item]
     child_id = el.find("id")
     if child_id is not None:
@@ -73,14 +73,14 @@ def deserialize_ec2_query(el: Element) -> VpcEndpointAssociation:
     if child_dns_entry is not None:
         import capo_ec2.types.dns_entry
 
-        out["dns_entry"] = capo_ec2.types.dns_entry.deserialize_ec2_query(
+        out["dns_entry"] = capo_ec2.types.dns_entry._deserialize_ec2_query(
             child_dns_entry
         )
     child_private_dns_entry = el.find("privateDnsEntry")
     if child_private_dns_entry is not None:
         import capo_ec2.types.dns_entry
 
-        out["private_dns_entry"] = capo_ec2.types.dns_entry.deserialize_ec2_query(
+        out["private_dns_entry"] = capo_ec2.types.dns_entry._deserialize_ec2_query(
             child_private_dns_entry
         )
     child_associated_resource_arn = el.find("associatedResourceArn")
@@ -95,5 +95,5 @@ def deserialize_ec2_query(el: Element) -> VpcEndpointAssociation:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

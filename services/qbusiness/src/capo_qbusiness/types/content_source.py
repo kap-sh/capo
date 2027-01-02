@@ -19,7 +19,7 @@ ContentSource: TypeAlias = ContentSourceRetrieverMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentSource) -> dict:
+def _serialize_json(value: ContentSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContentSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ContentSource) -> dict:
         import capo_qbusiness.types.retriever_content_source
 
         return {
-            "retriever": capo_qbusiness.types.retriever_content_source.serialize_json(
+            "retriever": capo_qbusiness.types.retriever_content_source._serialize_json(
                 value["retriever"]
             )
         }

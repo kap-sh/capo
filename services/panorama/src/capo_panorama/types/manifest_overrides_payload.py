@@ -21,7 +21,7 @@ ManifestOverridesPayload: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManifestOverridesPayload) -> dict:
+def _serialize_json(value: ManifestOverridesPayload) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ManifestOverridesPayload: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ManifestOverridesPayload) -> dict:
         raise SerializationError("ManifestOverridesPayload: no variant present")
 
 
-def deserialize_json(data: dict) -> ManifestOverridesPayload:
+def _deserialize_json(data: dict) -> ManifestOverridesPayload:
     if data.get("PayloadData") is not None:
         return {"PayloadData": data["PayloadData"]}
     else:

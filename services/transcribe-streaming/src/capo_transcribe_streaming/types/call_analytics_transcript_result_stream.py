@@ -79,7 +79,7 @@ CallAnalyticsTranscriptResultStream: TypeAlias = AnyIterator[
 ]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _CallAnalyticsTranscriptResultStream:
     headers = message.headers
@@ -90,7 +90,7 @@ def deserialize_event_json(
             case "BadRequestException":
                 import capo_transcribe_streaming.errors.bad_request_exception
 
-                data = capo_transcribe_streaming.errors.bad_request_exception.deserialize_event_json(
+                data = capo_transcribe_streaming.errors.bad_request_exception._deserialize_event_json(
                     message
                 )
                 raise capo_transcribe_streaming.errors.bad_request_exception.BadRequestException(
@@ -99,7 +99,7 @@ def deserialize_event_json(
             case "LimitExceededException":
                 import capo_transcribe_streaming.errors.limit_exceeded_exception
 
-                data = capo_transcribe_streaming.errors.limit_exceeded_exception.deserialize_event_json(
+                data = capo_transcribe_streaming.errors.limit_exceeded_exception._deserialize_event_json(
                     message
                 )
                 raise capo_transcribe_streaming.errors.limit_exceeded_exception.LimitExceededException(
@@ -108,7 +108,7 @@ def deserialize_event_json(
             case "InternalFailureException":
                 import capo_transcribe_streaming.errors.internal_failure_exception
 
-                data = capo_transcribe_streaming.errors.internal_failure_exception.deserialize_event_json(
+                data = capo_transcribe_streaming.errors.internal_failure_exception._deserialize_event_json(
                     message
                 )
                 raise capo_transcribe_streaming.errors.internal_failure_exception.InternalFailureException(
@@ -117,7 +117,7 @@ def deserialize_event_json(
             case "ConflictException":
                 import capo_transcribe_streaming.errors.conflict_exception
 
-                data = capo_transcribe_streaming.errors.conflict_exception.deserialize_event_json(
+                data = capo_transcribe_streaming.errors.conflict_exception._deserialize_event_json(
                     message
                 )
                 raise capo_transcribe_streaming.errors.conflict_exception.ConflictException(
@@ -126,7 +126,7 @@ def deserialize_event_json(
             case "ServiceUnavailableException":
                 import capo_transcribe_streaming.errors.service_unavailable_exception
 
-                data = capo_transcribe_streaming.errors.service_unavailable_exception.deserialize_event_json(
+                data = capo_transcribe_streaming.errors.service_unavailable_exception._deserialize_event_json(
                     message
                 )
                 raise capo_transcribe_streaming.errors.service_unavailable_exception.ServiceUnavailableException(
@@ -149,7 +149,7 @@ def deserialize_event_json(
             import capo_transcribe_streaming.types.utterance_event
 
             return {
-                "UtteranceEvent": capo_transcribe_streaming.types.utterance_event.deserialize_event_json(
+                "UtteranceEvent": capo_transcribe_streaming.types.utterance_event._deserialize_event_json(
                     message
                 )
             }
@@ -157,7 +157,7 @@ def deserialize_event_json(
             import capo_transcribe_streaming.types.category_event
 
             return {
-                "CategoryEvent": capo_transcribe_streaming.types.category_event.deserialize_event_json(
+                "CategoryEvent": capo_transcribe_streaming.types.category_event._deserialize_event_json(
                     message
                 )
             }

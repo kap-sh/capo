@@ -19,7 +19,7 @@ class S3StorageConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3StorageConfig) -> dict:
+def _serialize_aws_json_1_1(value: S3StorageConfig) -> dict:
     out: dict = {}
     if "s3_uri" in value:
         out["S3Uri"] = value["s3_uri"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: S3StorageConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3StorageConfig:
+def _deserialize_aws_json_1_1(data: dict) -> S3StorageConfig:
     out: S3StorageConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]

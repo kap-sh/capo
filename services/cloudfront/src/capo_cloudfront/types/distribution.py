@@ -47,7 +47,7 @@ class Distribution(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Distribution:
+def _deserialize_xml(el: Element) -> Distribution:
     out: Distribution = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -68,7 +68,7 @@ def deserialize_xml(el: Element) -> Distribution:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_xml(el: Element) -> Distribution:
         import capo_cloudfront.types.active_trusted_signers
 
         out["active_trusted_signers"] = (
-            capo_cloudfront.types.active_trusted_signers.deserialize_xml(
+            capo_cloudfront.types.active_trusted_signers._deserialize_xml(
                 child_active_trusted_signers
             )
         )
@@ -103,7 +103,7 @@ def deserialize_xml(el: Element) -> Distribution:
         import capo_cloudfront.types.active_trusted_key_groups
 
         out["active_trusted_key_groups"] = (
-            capo_cloudfront.types.active_trusted_key_groups.deserialize_xml(
+            capo_cloudfront.types.active_trusted_key_groups._deserialize_xml(
                 child_active_trusted_key_groups
             )
         )
@@ -112,7 +112,7 @@ def deserialize_xml(el: Element) -> Distribution:
         import capo_cloudfront.types.distribution_config
 
         out["distribution_config"] = (
-            capo_cloudfront.types.distribution_config.deserialize_xml(
+            capo_cloudfront.types.distribution_config._deserialize_xml(
                 child_distribution_config
             )
         )
@@ -123,20 +123,20 @@ def deserialize_xml(el: Element) -> Distribution:
         import capo_cloudfront.types.alias_icp_recordals
 
         out["alias_icp_recordals"] = (
-            capo_cloudfront.types.alias_icp_recordals.deserialize_xml(
+            capo_cloudfront.types.alias_icp_recordals._deserialize_xml(
                 child_alias_icp_recordals
             )
         )
     return out
 
 
-def redact_sensitive(value: Distribution) -> dict[str, Any]:
+def _redact_sensitive(value: Distribution) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distribution_config" in value:
         import capo_cloudfront.types.distribution_config
 
         out["distribution_config"] = (
-            capo_cloudfront.types.distribution_config.redact_sensitive(
+            capo_cloudfront.types.distribution_config._redact_sensitive(
                 value["distribution_config"]
             )
         )

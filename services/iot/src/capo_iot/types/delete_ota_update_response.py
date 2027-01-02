@@ -8,6 +8,6 @@ class DeleteOTAUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteOTAUpdateResponse:
+def _deserialize_json(data: dict) -> DeleteOTAUpdateResponse:
     out: DeleteOTAUpdateResponse = {}  # type: ignore[typeddict-item]
     return out

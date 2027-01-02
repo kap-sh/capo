@@ -17,13 +17,13 @@ class ListBillingViewSegmentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBillingViewSegmentsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListBillingViewSegmentsResponse:
     out: ListBillingViewSegmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_billing.types.billing_view_segments_list
 
         out["items"] = (
-            capo_billing.types.billing_view_segments_list.deserialize_aws_json_1_0(
+            capo_billing.types.billing_view_segments_list._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

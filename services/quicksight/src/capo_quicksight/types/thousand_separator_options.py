@@ -24,50 +24,52 @@ class ThousandSeparatorOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThousandSeparatorOptions) -> dict:
+def _serialize_json(value: ThousandSeparatorOptions) -> dict:
     out: dict = {}
     if "symbol" in value:
         import capo_quicksight.types.numeric_separator_symbol
 
-        out["Symbol"] = capo_quicksight.types.numeric_separator_symbol.serialize_json(
+        out["Symbol"] = capo_quicksight.types.numeric_separator_symbol._serialize_json(
             value["symbol"]
         )
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "grouping_style" in value:
         import capo_quicksight.types.digit_grouping_style
 
         out["GroupingStyle"] = (
-            capo_quicksight.types.digit_grouping_style.serialize_json(
+            capo_quicksight.types.digit_grouping_style._serialize_json(
                 value["grouping_style"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ThousandSeparatorOptions:
+def _deserialize_json(data: dict) -> ThousandSeparatorOptions:
     out: ThousandSeparatorOptions = {}  # type: ignore[typeddict-item]
     if data.get("Symbol") is not None:
         import capo_quicksight.types.numeric_separator_symbol
 
-        out["symbol"] = capo_quicksight.types.numeric_separator_symbol.deserialize_json(
-            data["Symbol"]
+        out["symbol"] = (
+            capo_quicksight.types.numeric_separator_symbol._deserialize_json(
+                data["Symbol"]
+            )
         )
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("GroupingStyle") is not None:
         import capo_quicksight.types.digit_grouping_style
 
         out["grouping_style"] = (
-            capo_quicksight.types.digit_grouping_style.deserialize_json(
+            capo_quicksight.types.digit_grouping_style._deserialize_json(
                 data["GroupingStyle"]
             )
         )

@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AcceleratorNotDisabledException":
-            raise capo_global_accelerator.errors.accelerator_not_disabled_exception.AcceleratorNotDisabledException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.accelerator_not_disabled_exception.AcceleratorNotDisabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AcceleratorNotFoundException":
-            raise capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.accelerator_not_found_exception.AcceleratorNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AssociatedListenerFoundException":
-            raise capo_global_accelerator.errors.associated_listener_found_exception.AssociatedListenerFoundException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.associated_listener_found_exception.AssociatedListenerFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceErrorException":
-            raise capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.internal_service_error_exception.InternalServiceErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_global_accelerator.errors.invalid_argument_exception.InvalidArgumentException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.invalid_argument_exception.InvalidArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TransactionInProgressException":
-            raise capo_global_accelerator.errors.transaction_in_progress_exception.TransactionInProgressException.from_aws_json_1_1(
+            raise capo_global_accelerator.errors.transaction_in_progress_exception.TransactionInProgressException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -110,7 +110,7 @@ def build_request(
         "GlobalAccelerator_V20180706.DeleteCustomRoutingAccelerator"
     )
     body: bytes | None = json.dumps(
-        capo_global_accelerator.types.delete_custom_routing_accelerator_request.serialize_aws_json_1_1(
+        capo_global_accelerator.types.delete_custom_routing_accelerator_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

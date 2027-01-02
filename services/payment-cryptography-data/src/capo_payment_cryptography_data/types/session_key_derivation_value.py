@@ -34,7 +34,7 @@ SessionKeyDerivationValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionKeyDerivationValue) -> dict:
+def _serialize_json(value: SessionKeyDerivationValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SessionKeyDerivationValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_json(value: SessionKeyDerivationValue) -> dict:
         raise SerializationError("SessionKeyDerivationValue: no variant present")
 
 
-def redact_sensitive(value: SessionKeyDerivationValue) -> dict[str, Any]:
+def _redact_sensitive(value: SessionKeyDerivationValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ApplicationCryptogram" in value:
         out["ApplicationCryptogram"] = "*** Sensitive Data Redacted ***"

@@ -16,26 +16,26 @@ class NetworkOptimizerConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkOptimizerConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: NetworkOptimizerConfiguration) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_appstream.types.network_optimizer_status
 
         out["Status"] = (
-            capo_appstream.types.network_optimizer_status.serialize_aws_json_1_1(
+            capo_appstream.types.network_optimizer_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NetworkOptimizerConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkOptimizerConfiguration:
     out: NetworkOptimizerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_appstream.types.network_optimizer_status
 
         out["status"] = (
-            capo_appstream.types.network_optimizer_status.deserialize_aws_json_1_1(
+            capo_appstream.types.network_optimizer_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -43,23 +43,23 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkOptimizerConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NetworkOptimizerConfiguration) -> dict:
+def _serialize_cbor(value: NetworkOptimizerConfiguration) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_appstream.types.network_optimizer_status
 
-        out["Status"] = capo_appstream.types.network_optimizer_status.serialize_cbor(
+        out["Status"] = capo_appstream.types.network_optimizer_status._serialize_cbor(
             value["status"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> NetworkOptimizerConfiguration:
+def _deserialize_cbor(data: dict) -> NetworkOptimizerConfiguration:
     out: NetworkOptimizerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_appstream.types.network_optimizer_status
 
-        out["status"] = capo_appstream.types.network_optimizer_status.deserialize_cbor(
+        out["status"] = capo_appstream.types.network_optimizer_status._deserialize_cbor(
             data["Status"]
         )
     return out

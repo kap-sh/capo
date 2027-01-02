@@ -29,7 +29,7 @@ class OAuthConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthConfig) -> dict:
+def _serialize_json(value: OAuthConfig) -> dict:
     out: dict = {}
     out["authUrl"] = value["auth_url"]
     out["tokenUrl"] = value["token_url"]
@@ -38,7 +38,7 @@ def serialize_json(value: OAuthConfig) -> dict:
     import capo_iot_managed_integrations.types.token_endpoint_authentication_scheme
 
     out["tokenEndpointAuthenticationScheme"] = (
-        capo_iot_managed_integrations.types.token_endpoint_authentication_scheme.serialize_json(
+        capo_iot_managed_integrations.types.token_endpoint_authentication_scheme._serialize_json(
             value["token_endpoint_authentication_scheme"]
         )
     )
@@ -48,14 +48,14 @@ def serialize_json(value: OAuthConfig) -> dict:
         import capo_iot_managed_integrations.types.proactive_refresh_token_renewal
 
         out["proactiveRefreshTokenRenewal"] = (
-            capo_iot_managed_integrations.types.proactive_refresh_token_renewal.serialize_json(
+            capo_iot_managed_integrations.types.proactive_refresh_token_renewal._serialize_json(
                 value["proactive_refresh_token_renewal"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OAuthConfig:
+def _deserialize_json(data: dict) -> OAuthConfig:
     out: OAuthConfig = {}  # type: ignore[typeddict-item]
     if data.get("authUrl") is not None:
         out["auth_url"] = data["authUrl"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> OAuthConfig:
         import capo_iot_managed_integrations.types.token_endpoint_authentication_scheme
 
         out["token_endpoint_authentication_scheme"] = (
-            capo_iot_managed_integrations.types.token_endpoint_authentication_scheme.deserialize_json(
+            capo_iot_managed_integrations.types.token_endpoint_authentication_scheme._deserialize_json(
                 data["tokenEndpointAuthenticationScheme"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> OAuthConfig:
         import capo_iot_managed_integrations.types.proactive_refresh_token_renewal
 
         out["proactive_refresh_token_renewal"] = (
-            capo_iot_managed_integrations.types.proactive_refresh_token_renewal.deserialize_json(
+            capo_iot_managed_integrations.types.proactive_refresh_token_renewal._deserialize_json(
                 data["proactiveRefreshTokenRenewal"]
             )
         )

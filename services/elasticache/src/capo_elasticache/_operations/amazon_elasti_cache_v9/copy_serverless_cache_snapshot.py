@@ -43,35 +43,35 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "InvalidServerlessCacheSnapshotStateFault":
-            raise capo_elasticache.errors.invalid_serverless_cache_snapshot_state_fault.InvalidServerlessCacheSnapshotStateFault.from_query(
+            raise capo_elasticache.errors.invalid_serverless_cache_snapshot_state_fault.InvalidServerlessCacheSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case "ServerlessCacheSnapshotAlreadyExistsFault":
-            raise capo_elasticache.errors.serverless_cache_snapshot_already_exists_fault.ServerlessCacheSnapshotAlreadyExistsFault.from_query(
+            raise capo_elasticache.errors.serverless_cache_snapshot_already_exists_fault.ServerlessCacheSnapshotAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "ServerlessCacheSnapshotNotFoundFault":
-            raise capo_elasticache.errors.serverless_cache_snapshot_not_found_fault.ServerlessCacheSnapshotNotFoundFault.from_query(
+            raise capo_elasticache.errors.serverless_cache_snapshot_not_found_fault.ServerlessCacheSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ServerlessCacheSnapshotQuotaExceededFault":
-            raise capo_elasticache.errors.serverless_cache_snapshot_quota_exceeded_fault.ServerlessCacheSnapshotQuotaExceededFault.from_query(
+            raise capo_elasticache.errors.serverless_cache_snapshot_quota_exceeded_fault.ServerlessCacheSnapshotQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_elasticache.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_query(
+            raise capo_elasticache.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_query(
+            raise capo_elasticache.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -83,7 +83,7 @@ def handle_response(
 ) -> capo_elasticache.types.copy_serverless_cache_snapshot_response.CopyServerlessCacheSnapshotResponse:
     root = fromstring(response.read())
     result = root.find("CopyServerlessCacheSnapshotResult")
-    out: capo_elasticache.types.copy_serverless_cache_snapshot_response.CopyServerlessCacheSnapshotResponse = capo_elasticache.types.copy_serverless_cache_snapshot_response.deserialize_query(
+    out: capo_elasticache.types.copy_serverless_cache_snapshot_response.CopyServerlessCacheSnapshotResponse = capo_elasticache.types.copy_serverless_cache_snapshot_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -94,7 +94,7 @@ async def async_handle_response(
 ) -> capo_elasticache.types.copy_serverless_cache_snapshot_response.CopyServerlessCacheSnapshotResponse:
     root = fromstring(await response.aread())
     result = root.find("CopyServerlessCacheSnapshotResult")
-    out: capo_elasticache.types.copy_serverless_cache_snapshot_response.CopyServerlessCacheSnapshotResponse = capo_elasticache.types.copy_serverless_cache_snapshot_response.deserialize_query(
+    out: capo_elasticache.types.copy_serverless_cache_snapshot_response.CopyServerlessCacheSnapshotResponse = capo_elasticache.types.copy_serverless_cache_snapshot_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -146,7 +146,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CopyServerlessCacheSnapshot"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.copy_serverless_cache_snapshot_request.serialize_query(
+    capo_elasticache.types.copy_serverless_cache_snapshot_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

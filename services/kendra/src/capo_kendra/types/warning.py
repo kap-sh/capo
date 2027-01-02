@@ -17,14 +17,14 @@ class Warning(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Warning:
+def _deserialize_aws_json_1_1(data: dict) -> Warning:
     out: Warning = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
     if data.get("Code") is not None:
         import capo_kendra.types.warning_code
 
-        out["code"] = capo_kendra.types.warning_code.deserialize_aws_json_1_1(
+        out["code"] = capo_kendra.types.warning_code._deserialize_aws_json_1_1(
             data["Code"]
         )
     return out

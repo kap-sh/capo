@@ -22,19 +22,19 @@ class CreateJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobRequest) -> dict:
+def _serialize_json(value: CreateJobRequest) -> dict:
     out: dict = {}
     if "asset_configuration" in value:
         import capo_dataexchange.types.asset_configuration
 
         out["AssetConfiguration"] = (
-            capo_dataexchange.types.asset_configuration.serialize_json(
+            capo_dataexchange.types.asset_configuration._serialize_json(
                 value["asset_configuration"]
             )
         )
     import capo_dataexchange.types.request_details
 
-    out["Details"] = capo_dataexchange.types.request_details.serialize_json(
+    out["Details"] = capo_dataexchange.types.request_details._serialize_json(
         value["details"]
     )
     out["Type"] = value["type"]

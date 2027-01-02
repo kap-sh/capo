@@ -17,26 +17,28 @@ class CreateHostOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateHostOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateHostOutput:
     out: CreateHostOutput = {}  # type: ignore[typeddict-item]
     if data.get("HostArn") is not None:
         out["host_arn"] = data["HostArn"]
     if data.get("Tags") is not None:
         import capo_codeconnections.types.tag_list
 
-        out["tags"] = capo_codeconnections.types.tag_list.deserialize_aws_json_1_0(
+        out["tags"] = capo_codeconnections.types.tag_list._deserialize_aws_json_1_0(
             data["Tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateHostOutput:
+def _deserialize_cbor(data: dict) -> CreateHostOutput:
     out: CreateHostOutput = {}  # type: ignore[typeddict-item]
     if data.get("HostArn") is not None:
         out["host_arn"] = data["HostArn"]
     if data.get("Tags") is not None:
         import capo_codeconnections.types.tag_list
 
-        out["tags"] = capo_codeconnections.types.tag_list.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_codeconnections.types.tag_list._deserialize_cbor(
+            data["Tags"]
+        )
     return out

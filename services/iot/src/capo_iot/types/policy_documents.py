@@ -9,5 +9,5 @@ PolicyDocuments: TypeAlias = list["capo_iot.types.policy_document.PolicyDocument
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyDocuments:
+def _deserialize_json(data: list) -> PolicyDocuments:
     return [item for item in data if item is not None]

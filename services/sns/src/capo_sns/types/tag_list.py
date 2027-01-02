@@ -11,26 +11,26 @@ TagList: TypeAlias = list["capo_sns.types.tag.Tag"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: TagList, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: TagList, pairs: list[tuple[str, str]], prefix: str) -> None:
     import capo_sns.types.tag
 
     if not value:
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_sns.types.tag.serialize_query(item, pairs, f"{prefix}.member.{n}")
+        capo_sns.types.tag._serialize_query(item, pairs, f"{prefix}.member.{n}")
 
 
-def deserialize_query(el: Element) -> TagList:
+def _deserialize_query(el: Element) -> TagList:
     import capo_sns.types.tag
 
     out: TagList = []
     for child in el.findall("member"):
-        out.append(capo_sns.types.tag.deserialize_query(child))
+        out.append(capo_sns.types.tag._deserialize_query(child))
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: TagList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_sns.types.tag
@@ -39,13 +39,13 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_sns.types.tag.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_sns.types.tag._serialize_query(item, pairs, f"{prefix}.{n}")
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TagList:
+def _deserialize_query_flat(parent: Element, tag: str) -> TagList:
     import capo_sns.types.tag
 
     out: TagList = []
     for child in parent.findall(tag):
-        out.append(capo_sns.types.tag.deserialize_query(child))
+        out.append(capo_sns.types.tag._deserialize_query(child))
     return out

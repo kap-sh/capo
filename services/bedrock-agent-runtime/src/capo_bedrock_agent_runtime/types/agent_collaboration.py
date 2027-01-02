@@ -10,5 +10,5 @@ AgentCollaboration: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentCollaboration) -> str:
+def _serialize_json(value: AgentCollaboration) -> str:
     return value

@@ -14,13 +14,13 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("TagList") is not None:
         import capo_database_migration_service.types.tag_list
 
         out["tag_list"] = (
-            capo_database_migration_service.types.tag_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.tag_list._deserialize_aws_json_1_1(
                 data["TagList"]
             )
         )

@@ -15,13 +15,13 @@ class DeletePackageResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePackageResult:
+def _deserialize_json(data: dict) -> DeletePackageResult:
     out: DeletePackageResult = {}  # type: ignore[typeddict-item]
     if data.get("deletedPackage") is not None:
         import capo_codeartifact.types.package_summary
 
         out["deleted_package"] = (
-            capo_codeartifact.types.package_summary.deserialize_json(
+            capo_codeartifact.types.package_summary._deserialize_json(
                 data["deletedPackage"]
             )
         )

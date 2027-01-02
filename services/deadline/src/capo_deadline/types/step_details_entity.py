@@ -36,7 +36,7 @@ class StepDetailsEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StepDetailsEntity:
+def _deserialize_json(data: dict) -> StepDetailsEntity:
     out: StepDetailsEntity = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> StepDetailsEntity:
     if data.get("dependencies") is not None:
         import capo_deadline.types.dependencies_list
 
-        out["dependencies"] = capo_deadline.types.dependencies_list.deserialize_json(
+        out["dependencies"] = capo_deadline.types.dependencies_list._deserialize_json(
             data["dependencies"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> StepDetailsEntity:
         import capo_deadline.types.openjd_extension_name_list
 
         out["extensions"] = (
-            capo_deadline.types.openjd_extension_name_list.deserialize_json(
+            capo_deadline.types.openjd_extension_name_list._deserialize_json(
                 data["extensions"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> StepDetailsEntity:
     return out
 
 
-def redact_sensitive(value: StepDetailsEntity) -> dict[str, Any]:
+def _redact_sensitive(value: StepDetailsEntity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template" in value:
         out["template"] = "*** Sensitive Data Redacted ***"

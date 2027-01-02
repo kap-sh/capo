@@ -19,7 +19,7 @@ class DescribeClusterEventRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeClusterEventRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeClusterEventRequest) -> dict:
     out: dict = {}
     if "event_id" in value:
         out["EventId"] = value["event_id"]

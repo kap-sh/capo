@@ -8,11 +8,11 @@ class HarnessDisabledMemoryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessDisabledMemoryConfiguration) -> dict:
+def _serialize_json(value: HarnessDisabledMemoryConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> HarnessDisabledMemoryConfiguration:
+def _deserialize_json(data: dict) -> HarnessDisabledMemoryConfiguration:
     out: HarnessDisabledMemoryConfiguration = {}  # type: ignore[typeddict-item]
     return out

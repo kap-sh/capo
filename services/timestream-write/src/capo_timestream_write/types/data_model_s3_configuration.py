@@ -17,7 +17,7 @@ class DataModelS3Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataModelS3Configuration) -> dict:
+def _serialize_aws_json_1_0(value: DataModelS3Configuration) -> dict:
     out: dict = {}
     if "bucket_name" in value:
         out["BucketName"] = value["bucket_name"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_0(value: DataModelS3Configuration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DataModelS3Configuration:
+def _deserialize_aws_json_1_0(data: dict) -> DataModelS3Configuration:
     out: DataModelS3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]

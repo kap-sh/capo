@@ -19,52 +19,52 @@ class TableAggregatedFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableAggregatedFieldWells) -> dict:
+def _serialize_json(value: TableAggregatedFieldWells) -> dict:
     out: dict = {}
     if "group_by" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["GroupBy"] = capo_quicksight.types.dimension_field_list.serialize_json(
+        out["GroupBy"] = capo_quicksight.types.dimension_field_list._serialize_json(
             value["group_by"]
         )
     if "values" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["Values"] = capo_quicksight.types.measure_field_list.serialize_json(
+        out["Values"] = capo_quicksight.types.measure_field_list._serialize_json(
             value["values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableAggregatedFieldWells:
+def _deserialize_json(data: dict) -> TableAggregatedFieldWells:
     out: TableAggregatedFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("GroupBy") is not None:
         import capo_quicksight.types.dimension_field_list
 
-        out["group_by"] = capo_quicksight.types.dimension_field_list.deserialize_json(
+        out["group_by"] = capo_quicksight.types.dimension_field_list._deserialize_json(
             data["GroupBy"]
         )
     if data.get("Values") is not None:
         import capo_quicksight.types.measure_field_list
 
-        out["values"] = capo_quicksight.types.measure_field_list.deserialize_json(
+        out["values"] = capo_quicksight.types.measure_field_list._deserialize_json(
             data["Values"]
         )
     return out
 
 
-def redact_sensitive(value: TableAggregatedFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: TableAggregatedFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "group_by" in value:
         import capo_quicksight.types.dimension_field_list
 
-        out["group_by"] = capo_quicksight.types.dimension_field_list.redact_sensitive(
+        out["group_by"] = capo_quicksight.types.dimension_field_list._redact_sensitive(
             value["group_by"]
         )
     if "values" in value:
         import capo_quicksight.types.measure_field_list
 
-        out["values"] = capo_quicksight.types.measure_field_list.redact_sensitive(
+        out["values"] = capo_quicksight.types.measure_field_list._redact_sensitive(
             value["values"]
         )
     return out

@@ -11,7 +11,7 @@ EventStreamSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EventStreamSummaryList:
+def _deserialize_json(data: list) -> EventStreamSummaryList:
     import capo_customer_profiles.types.event_stream_summary
 
     out: EventStreamSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EventStreamSummaryList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.event_stream_summary.deserialize_json(item)
+            capo_customer_profiles.types.event_stream_summary._deserialize_json(item)
         )
     return out

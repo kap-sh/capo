@@ -16,13 +16,13 @@ class GetMetricConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMetricConfigurationResponse:
+def _deserialize_json(data: dict) -> GetMetricConfigurationResponse:
     out: GetMetricConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("SummaryMetric") is not None:
         import capo_iot_wireless.types.summary_metric_configuration
 
         out["summary_metric"] = (
-            capo_iot_wireless.types.summary_metric_configuration.deserialize_json(
+            capo_iot_wireless.types.summary_metric_configuration._deserialize_json(
                 data["SummaryMetric"]
             )
         )

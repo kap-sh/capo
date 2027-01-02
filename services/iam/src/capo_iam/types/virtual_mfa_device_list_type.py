@@ -13,25 +13,25 @@ virtualMFADeviceListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> virtualMFADeviceListType:
+def _deserialize_query(el: Element) -> virtualMFADeviceListType:
     import capo_iam.types.virtual_mfa_device
 
     out: virtualMFADeviceListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.virtual_mfa_device.deserialize_query(child))
+        out.append(capo_iam.types.virtual_mfa_device._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> virtualMFADeviceListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> virtualMFADeviceListType:
     import capo_iam.types.virtual_mfa_device
 
     out: virtualMFADeviceListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.virtual_mfa_device.deserialize_query(child))
+        out.append(capo_iam.types.virtual_mfa_device._deserialize_query(child))
     return out
 
 
-def redact_sensitive(value: virtualMFADeviceListType) -> list[Any]:
+def _redact_sensitive(value: virtualMFADeviceListType) -> list[Any]:
     import capo_iam.types.virtual_mfa_device
 
-    return [capo_iam.types.virtual_mfa_device.redact_sensitive(item) for item in value]
+    return [capo_iam.types.virtual_mfa_device._redact_sensitive(item) for item in value]

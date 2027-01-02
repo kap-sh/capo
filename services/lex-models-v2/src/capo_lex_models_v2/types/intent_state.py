@@ -13,5 +13,5 @@ IntentState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IntentState:
+def _deserialize_json(data: str) -> IntentState:
     return cast(IntentState, data)

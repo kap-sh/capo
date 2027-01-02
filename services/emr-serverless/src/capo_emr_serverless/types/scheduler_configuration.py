@@ -11,7 +11,7 @@ class SchedulerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchedulerConfiguration) -> dict:
+def _serialize_json(value: SchedulerConfiguration) -> dict:
     out: dict = {}
     if "queue_timeout_minutes" in value:
         out["queueTimeoutMinutes"] = value["queue_timeout_minutes"]
@@ -20,7 +20,7 @@ def serialize_json(value: SchedulerConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SchedulerConfiguration:
+def _deserialize_json(data: dict) -> SchedulerConfiguration:
     out: SchedulerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("queueTimeoutMinutes") is not None:
         out["queue_timeout_minutes"] = data["queueTimeoutMinutes"]

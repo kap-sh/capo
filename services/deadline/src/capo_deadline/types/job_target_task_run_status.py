@@ -13,9 +13,9 @@ JobTargetTaskRunStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobTargetTaskRunStatus) -> str:
+def _serialize_json(value: JobTargetTaskRunStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JobTargetTaskRunStatus:
+def _deserialize_json(data: str) -> JobTargetTaskRunStatus:
     return cast(JobTargetTaskRunStatus, data)

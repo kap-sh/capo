@@ -16,6 +16,6 @@ class DeleteAssistantAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAssistantAssociationRequest) -> dict:
+def _serialize_json(value: DeleteAssistantAssociationRequest) -> dict:
     out: dict = {}
     return out

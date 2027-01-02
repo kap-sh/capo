@@ -12,5 +12,5 @@ AlarmType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AlarmType:
+def _deserialize_json(data: str) -> AlarmType:
     return cast(AlarmType, data)

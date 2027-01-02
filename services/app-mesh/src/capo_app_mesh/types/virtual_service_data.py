@@ -27,7 +27,7 @@ class VirtualServiceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VirtualServiceData:
+def _deserialize_json(data: dict) -> VirtualServiceData:
     out: VirtualServiceData = {}  # type: ignore[typeddict-item]
     if data.get("meshName") is not None:
         out["mesh_name"] = data["meshName"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> VirtualServiceData:
     if data.get("spec") is not None:
         import capo_app_mesh.types.virtual_service_spec
 
-        out["spec"] = capo_app_mesh.types.virtual_service_spec.deserialize_json(
+        out["spec"] = capo_app_mesh.types.virtual_service_spec._deserialize_json(
             data["spec"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> VirtualServiceData:
     if data.get("metadata") is not None:
         import capo_app_mesh.types.resource_metadata
 
-        out["metadata"] = capo_app_mesh.types.resource_metadata.deserialize_json(
+        out["metadata"] = capo_app_mesh.types.resource_metadata._deserialize_json(
             data["metadata"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> VirtualServiceData:
     if data.get("status") is not None:
         import capo_app_mesh.types.virtual_service_status
 
-        out["status"] = capo_app_mesh.types.virtual_service_status.deserialize_json(
+        out["status"] = capo_app_mesh.types.virtual_service_status._deserialize_json(
             data["status"]
         )
     else:

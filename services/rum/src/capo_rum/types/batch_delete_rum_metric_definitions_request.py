@@ -23,6 +23,6 @@ class BatchDeleteRumMetricDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteRumMetricDefinitionsRequest) -> dict:
+def _serialize_json(value: BatchDeleteRumMetricDefinitionsRequest) -> dict:
     out: dict = {}
     return out

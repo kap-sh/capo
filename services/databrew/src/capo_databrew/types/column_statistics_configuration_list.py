@@ -11,18 +11,18 @@ ColumnStatisticsConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnStatisticsConfigurationList) -> list:
+def _serialize_json(value: ColumnStatisticsConfigurationList) -> list:
     import capo_databrew.types.column_statistics_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_databrew.types.column_statistics_configuration.serialize_json(item)
+            capo_databrew.types.column_statistics_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ColumnStatisticsConfigurationList:
+def _deserialize_json(data: list) -> ColumnStatisticsConfigurationList:
     import capo_databrew.types.column_statistics_configuration
 
     out: ColumnStatisticsConfigurationList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> ColumnStatisticsConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_databrew.types.column_statistics_configuration.deserialize_json(item)
+            capo_databrew.types.column_statistics_configuration._deserialize_json(item)
         )
     return out

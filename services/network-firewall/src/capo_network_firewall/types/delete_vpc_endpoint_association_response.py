@@ -21,13 +21,13 @@ class DeleteVpcEndpointAssociationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteVpcEndpointAssociationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteVpcEndpointAssociationResponse:
     out: DeleteVpcEndpointAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointAssociation") is not None:
         import capo_network_firewall.types.vpc_endpoint_association
 
         out["vpc_endpoint_association"] = (
-            capo_network_firewall.types.vpc_endpoint_association.deserialize_aws_json_1_0(
+            capo_network_firewall.types.vpc_endpoint_association._deserialize_aws_json_1_0(
                 data["VpcEndpointAssociation"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteVpcEndpointAssociationResponse
         import capo_network_firewall.types.vpc_endpoint_association_status
 
         out["vpc_endpoint_association_status"] = (
-            capo_network_firewall.types.vpc_endpoint_association_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.vpc_endpoint_association_status._deserialize_aws_json_1_0(
                 data["VpcEndpointAssociationStatus"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteVpcEndpointAssociationResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteVpcEndpointAssociationResponse:
+def _deserialize_cbor(data: dict) -> DeleteVpcEndpointAssociationResponse:
     out: DeleteVpcEndpointAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointAssociation") is not None:
         import capo_network_firewall.types.vpc_endpoint_association
 
         out["vpc_endpoint_association"] = (
-            capo_network_firewall.types.vpc_endpoint_association.deserialize_cbor(
+            capo_network_firewall.types.vpc_endpoint_association._deserialize_cbor(
                 data["VpcEndpointAssociation"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> DeleteVpcEndpointAssociationResponse:
         import capo_network_firewall.types.vpc_endpoint_association_status
 
         out["vpc_endpoint_association_status"] = (
-            capo_network_firewall.types.vpc_endpoint_association_status.deserialize_cbor(
+            capo_network_firewall.types.vpc_endpoint_association_status._deserialize_cbor(
                 data["VpcEndpointAssociationStatus"]
             )
         )

@@ -11,7 +11,7 @@ __listOfRoutingControl: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfRoutingControl:
+def _deserialize_json(data: list) -> __listOfRoutingControl:
     import capo_route53_recovery_control_config.types.routing_control
 
     out: __listOfRoutingControl = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfRoutingControl:
         if item is None:
             continue
         out.append(
-            capo_route53_recovery_control_config.types.routing_control.deserialize_json(
+            capo_route53_recovery_control_config.types.routing_control._deserialize_json(
                 item
             )
         )

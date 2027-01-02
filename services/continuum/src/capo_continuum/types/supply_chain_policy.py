@@ -22,18 +22,18 @@ class SupplyChainPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupplyChainPolicy) -> dict:
+def _serialize_json(value: SupplyChainPolicy) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_continuum.types.rule_list
 
-    out["rules"] = capo_continuum.types.rule_list.serialize_json(value["rules"])
+    out["rules"] = capo_continuum.types.rule_list._serialize_json(value["rules"])
     return out
 
 
-def deserialize_json(data: dict) -> SupplyChainPolicy:
+def _deserialize_json(data: dict) -> SupplyChainPolicy:
     out: SupplyChainPolicy = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> SupplyChainPolicy:
     if data.get("rules") is not None:
         import capo_continuum.types.rule_list
 
-        out["rules"] = capo_continuum.types.rule_list.deserialize_json(data["rules"])
+        out["rules"] = capo_continuum.types.rule_list._deserialize_json(data["rules"])
     else:
         out["rules"] = []
     return out

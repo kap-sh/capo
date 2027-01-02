@@ -9,9 +9,9 @@ WafS3DeliveryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafS3DeliveryStatus) -> str:
+def _serialize_json(value: WafS3DeliveryStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WafS3DeliveryStatus:
+def _deserialize_json(data: str) -> WafS3DeliveryStatus:
     return cast(WafS3DeliveryStatus, data)

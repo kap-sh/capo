@@ -9,12 +9,12 @@ __listOfConfiguration: TypeAlias = list["capo_kafka.types.configuration.Configur
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfConfiguration:
+def _deserialize_json(data: list) -> __listOfConfiguration:
     import capo_kafka.types.configuration
 
     out: __listOfConfiguration = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kafka.types.configuration.deserialize_json(item))
+        out.append(capo_kafka.types.configuration._deserialize_json(item))
     return out

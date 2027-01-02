@@ -21,19 +21,21 @@ class BatchDeleteThreatModelsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteThreatModelsOutput:
+def _deserialize_json(data: dict) -> BatchDeleteThreatModelsOutput:
     out: BatchDeleteThreatModelsOutput = {}  # type: ignore[typeddict-item]
     if data.get("deleted") is not None:
         import capo_securityagent.types.threat_model_id_list
 
-        out["deleted"] = capo_securityagent.types.threat_model_id_list.deserialize_json(
-            data["deleted"]
+        out["deleted"] = (
+            capo_securityagent.types.threat_model_id_list._deserialize_json(
+                data["deleted"]
+            )
         )
     if data.get("failed") is not None:
         import capo_securityagent.types.delete_threat_model_failure_list
 
         out["failed"] = (
-            capo_securityagent.types.delete_threat_model_failure_list.deserialize_json(
+            capo_securityagent.types.delete_threat_model_failure_list._deserialize_json(
                 data["failed"]
             )
         )

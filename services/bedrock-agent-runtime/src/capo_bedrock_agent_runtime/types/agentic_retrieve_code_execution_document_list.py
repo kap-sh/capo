@@ -11,7 +11,7 @@ AgenticRetrieveCodeExecutionDocumentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgenticRetrieveCodeExecutionDocumentList:
+def _deserialize_json(data: list) -> AgenticRetrieveCodeExecutionDocumentList:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_document
 
     out: AgenticRetrieveCodeExecutionDocumentList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AgenticRetrieveCodeExecutionDocumentList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_document.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_document._deserialize_json(
                 item
             )
         )

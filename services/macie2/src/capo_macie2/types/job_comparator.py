@@ -16,9 +16,9 @@ JobComparator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobComparator) -> str:
+def _serialize_json(value: JobComparator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JobComparator:
+def _deserialize_json(data: str) -> JobComparator:
     return cast(JobComparator, data)

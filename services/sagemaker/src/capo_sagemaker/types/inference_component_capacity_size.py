@@ -19,13 +19,13 @@ class InferenceComponentCapacitySize(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentCapacitySize) -> dict:
+def _serialize_aws_json_1_1(value: InferenceComponentCapacitySize) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_sagemaker.types.inference_component_capacity_size_type
 
         out["Type"] = (
-            capo_sagemaker.types.inference_component_capacity_size_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_capacity_size_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: InferenceComponentCapacitySize) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferenceComponentCapacitySize:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceComponentCapacitySize:
     out: InferenceComponentCapacitySize = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_sagemaker.types.inference_component_capacity_size_type
 
         out["type"] = (
-            capo_sagemaker.types.inference_component_capacity_size_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_capacity_size_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )

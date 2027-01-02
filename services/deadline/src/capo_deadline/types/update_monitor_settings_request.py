@@ -17,9 +17,11 @@ class UpdateMonitorSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMonitorSettingsRequest) -> dict:
+def _serialize_json(value: UpdateMonitorSettingsRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.settings_map
 
-    out["settings"] = capo_deadline.types.settings_map.serialize_json(value["settings"])
+    out["settings"] = capo_deadline.types.settings_map._serialize_json(
+        value["settings"]
+    )
     return out

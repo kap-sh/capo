@@ -14,10 +14,10 @@ class TracingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TracingConfig) -> dict:
+def _serialize_json(value: TracingConfig) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_lambda.types.tracing_mode
 
-        out["Mode"] = capo_lambda.types.tracing_mode.serialize_json(value["mode"])
+        out["Mode"] = capo_lambda.types.tracing_mode._serialize_json(value["mode"])
     return out

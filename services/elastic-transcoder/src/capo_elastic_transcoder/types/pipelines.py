@@ -9,12 +9,12 @@ Pipelines: TypeAlias = list["capo_elastic_transcoder.types.pipeline.Pipeline"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Pipelines:
+def _deserialize_json(data: list) -> Pipelines:
     import capo_elastic_transcoder.types.pipeline
 
     out: Pipelines = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elastic_transcoder.types.pipeline.deserialize_json(item))
+        out.append(capo_elastic_transcoder.types.pipeline._deserialize_json(item))
     return out

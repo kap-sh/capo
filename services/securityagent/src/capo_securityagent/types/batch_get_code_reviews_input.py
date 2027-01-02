@@ -16,11 +16,11 @@ class BatchGetCodeReviewsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCodeReviewsInput) -> dict:
+def _serialize_json(value: BatchGetCodeReviewsInput) -> dict:
     out: dict = {}
     import capo_securityagent.types.code_review_id_list
 
-    out["codeReviewIds"] = capo_securityagent.types.code_review_id_list.serialize_json(
+    out["codeReviewIds"] = capo_securityagent.types.code_review_id_list._serialize_json(
         value["code_review_ids"]
     )
     out["agentSpaceId"] = value["agent_space_id"]

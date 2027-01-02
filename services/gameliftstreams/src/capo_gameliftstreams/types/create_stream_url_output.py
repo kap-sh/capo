@@ -80,7 +80,7 @@ class CreateStreamUrlOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateStreamUrlOutput:
+def _deserialize_json(data: dict) -> CreateStreamUrlOutput:
     out: CreateStreamUrlOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -93,14 +93,14 @@ def deserialize_json(data: dict) -> CreateStreamUrlOutput:
     if data.get("Status") is not None:
         import capo_gameliftstreams.types.stream_url_status
 
-        out["status"] = capo_gameliftstreams.types.stream_url_status.deserialize_json(
+        out["status"] = capo_gameliftstreams.types.stream_url_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusReason") is not None:
         import capo_gameliftstreams.types.stream_url_status_reason
 
         out["status_reason"] = (
-            capo_gameliftstreams.types.stream_url_status_reason.deserialize_json(
+            capo_gameliftstreams.types.stream_url_status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> CreateStreamUrlOutput:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["ExpiresAt"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> CreateStreamUrlOutput:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -131,13 +131,13 @@ def deserialize_json(data: dict) -> CreateStreamUrlOutput:
     if data.get("Protocol") is not None:
         import capo_gameliftstreams.types.protocol
 
-        out["protocol"] = capo_gameliftstreams.types.protocol.deserialize_json(
+        out["protocol"] = capo_gameliftstreams.types.protocol._deserialize_json(
             data["Protocol"]
         )
     if data.get("Locations") is not None:
         import capo_gameliftstreams.types.location_list
 
-        out["locations"] = capo_gameliftstreams.types.location_list.deserialize_json(
+        out["locations"] = capo_gameliftstreams.types.location_list._deserialize_json(
             data["Locations"]
         )
     if data.get("SessionLengthSeconds") is not None:
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> CreateStreamUrlOutput:
         import capo_gameliftstreams.types.game_launch_arg_list
 
         out["additional_launch_args"] = (
-            capo_gameliftstreams.types.game_launch_arg_list.deserialize_json(
+            capo_gameliftstreams.types.game_launch_arg_list._deserialize_json(
                 data["AdditionalLaunchArgs"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> CreateStreamUrlOutput:
         import capo_gameliftstreams.types.environment_variables
 
         out["additional_environment_variables"] = (
-            capo_gameliftstreams.types.environment_variables.deserialize_json(
+            capo_gameliftstreams.types.environment_variables._deserialize_json(
                 data["AdditionalEnvironmentVariables"]
             )
         )
@@ -166,14 +166,14 @@ def deserialize_json(data: dict) -> CreateStreamUrlOutput:
         import capo_gameliftstreams.types.display_configuration
 
         out["display_configuration"] = (
-            capo_gameliftstreams.types.display_configuration.deserialize_json(
+            capo_gameliftstreams.types.display_configuration._deserialize_json(
                 data["DisplayConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateStreamUrlOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateStreamUrlOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream_url" in value:
         out["stream_url"] = "*** Sensitive Data Redacted ***"

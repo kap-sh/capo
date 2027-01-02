@@ -22,14 +22,14 @@ class FeaturizationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeaturizationConfig) -> dict:
+def _serialize_aws_json_1_1(value: FeaturizationConfig) -> dict:
     out: dict = {}
     out["ForecastFrequency"] = value["forecast_frequency"]
     if "forecast_dimensions" in value:
         import capo_forecast.types.forecast_dimensions
 
         out["ForecastDimensions"] = (
-            capo_forecast.types.forecast_dimensions.serialize_aws_json_1_1(
+            capo_forecast.types.forecast_dimensions._serialize_aws_json_1_1(
                 value["forecast_dimensions"]
             )
         )
@@ -37,14 +37,14 @@ def serialize_aws_json_1_1(value: FeaturizationConfig) -> dict:
         import capo_forecast.types.featurizations
 
         out["Featurizations"] = (
-            capo_forecast.types.featurizations.serialize_aws_json_1_1(
+            capo_forecast.types.featurizations._serialize_aws_json_1_1(
                 value["featurizations"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FeaturizationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> FeaturizationConfig:
     out: FeaturizationConfig = {}  # type: ignore[typeddict-item]
     if data.get("ForecastFrequency") is not None:
         out["forecast_frequency"] = data["ForecastFrequency"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeaturizationConfig:
         import capo_forecast.types.forecast_dimensions
 
         out["forecast_dimensions"] = (
-            capo_forecast.types.forecast_dimensions.deserialize_aws_json_1_1(
+            capo_forecast.types.forecast_dimensions._deserialize_aws_json_1_1(
                 data["ForecastDimensions"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeaturizationConfig:
         import capo_forecast.types.featurizations
 
         out["featurizations"] = (
-            capo_forecast.types.featurizations.deserialize_aws_json_1_1(
+            capo_forecast.types.featurizations._deserialize_aws_json_1_1(
                 data["Featurizations"]
             )
         )

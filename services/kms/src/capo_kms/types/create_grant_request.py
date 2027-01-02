@@ -43,7 +43,7 @@ class CreateGrantRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGrantRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateGrantRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     if "grantee_principal" in value:
@@ -52,19 +52,19 @@ def serialize_aws_json_1_1(value: CreateGrantRequest) -> dict:
         out["RetiringPrincipal"] = value["retiring_principal"]
     import capo_kms.types.grant_operation_list
 
-    out["Operations"] = capo_kms.types.grant_operation_list.serialize_aws_json_1_1(
+    out["Operations"] = capo_kms.types.grant_operation_list._serialize_aws_json_1_1(
         value["operations"]
     )
     if "constraints" in value:
         import capo_kms.types.grant_constraints
 
-        out["Constraints"] = capo_kms.types.grant_constraints.serialize_aws_json_1_1(
+        out["Constraints"] = capo_kms.types.grant_constraints._serialize_aws_json_1_1(
             value["constraints"]
         )
     if "grant_tokens" in value:
         import capo_kms.types.grant_token_list
 
-        out["GrantTokens"] = capo_kms.types.grant_token_list.serialize_aws_json_1_1(
+        out["GrantTokens"] = capo_kms.types.grant_token_list._serialize_aws_json_1_1(
             value["grant_tokens"]
         )
     if "name" in value:

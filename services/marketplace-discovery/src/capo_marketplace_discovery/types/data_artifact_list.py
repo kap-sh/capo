@@ -11,7 +11,7 @@ DataArtifactList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataArtifactList:
+def _deserialize_json(data: list) -> DataArtifactList:
     import capo_marketplace_discovery.types.data_artifact
 
     out: DataArtifactList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DataArtifactList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.data_artifact.deserialize_json(item)
+            capo_marketplace_discovery.types.data_artifact._deserialize_json(item)
         )
     return out

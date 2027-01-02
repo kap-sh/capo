@@ -6,5 +6,5 @@ ProtectedJobType: TypeAlias = Literal["PYSPARK",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobType) -> str:
+def _serialize_json(value: ProtectedJobType) -> str:
     return value

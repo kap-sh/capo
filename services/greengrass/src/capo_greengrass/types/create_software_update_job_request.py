@@ -36,7 +36,7 @@ class CreateSoftwareUpdateJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSoftwareUpdateJobRequest) -> dict:
+def _serialize_json(value: CreateSoftwareUpdateJobRequest) -> dict:
     out: dict = {}
     if "s3_url_signer_role" in value:
         out["S3UrlSignerRole"] = value["s3_url_signer_role"]
@@ -44,7 +44,7 @@ def serialize_json(value: CreateSoftwareUpdateJobRequest) -> dict:
         import capo_greengrass.types.software_to_update
 
         out["SoftwareToUpdate"] = (
-            capo_greengrass.types.software_to_update.serialize_json(
+            capo_greengrass.types.software_to_update._serialize_json(
                 value["software_to_update"]
             )
         )
@@ -52,21 +52,21 @@ def serialize_json(value: CreateSoftwareUpdateJobRequest) -> dict:
         import capo_greengrass.types.update_agent_log_level
 
         out["UpdateAgentLogLevel"] = (
-            capo_greengrass.types.update_agent_log_level.serialize_json(
+            capo_greengrass.types.update_agent_log_level._serialize_json(
                 value["update_agent_log_level"]
             )
         )
     if "update_targets" in value:
         import capo_greengrass.types.update_targets
 
-        out["UpdateTargets"] = capo_greengrass.types.update_targets.serialize_json(
+        out["UpdateTargets"] = capo_greengrass.types.update_targets._serialize_json(
             value["update_targets"]
         )
     if "update_targets_architecture" in value:
         import capo_greengrass.types.update_targets_architecture
 
         out["UpdateTargetsArchitecture"] = (
-            capo_greengrass.types.update_targets_architecture.serialize_json(
+            capo_greengrass.types.update_targets_architecture._serialize_json(
                 value["update_targets_architecture"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: CreateSoftwareUpdateJobRequest) -> dict:
         import capo_greengrass.types.update_targets_operating_system
 
         out["UpdateTargetsOperatingSystem"] = (
-            capo_greengrass.types.update_targets_operating_system.serialize_json(
+            capo_greengrass.types.update_targets_operating_system._serialize_json(
                 value["update_targets_operating_system"]
             )
         )

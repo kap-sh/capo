@@ -26,7 +26,7 @@ class SeveritySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SeveritySummary:
+def _deserialize_aws_json_1_1(data: dict) -> SeveritySummary:
     out: SeveritySummary = {}  # type: ignore[typeddict-item]
     if data.get("CriticalCount") is not None:
         out["critical_count"] = data["CriticalCount"]

@@ -19,7 +19,7 @@ class InstanceIpv6Address(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: InstanceIpv6Address, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -34,7 +34,7 @@ def serialize_ec2_query(
         )
 
 
-def deserialize_ec2_query(el: Element) -> InstanceIpv6Address:
+def _deserialize_ec2_query(el: Element) -> InstanceIpv6Address:
     out: InstanceIpv6Address = {}  # type: ignore[typeddict-item]
     child_ipv6_address = el.find("ipv6Address")
     if child_ipv6_address is not None:

@@ -20,11 +20,11 @@ class RegisterKnowledgeBaseReplicaKeyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterKnowledgeBaseReplicaKeyRequest) -> dict:
+def _serialize_json(value: RegisterKnowledgeBaseReplicaKeyRequest) -> dict:
     out: dict = {}
     import capo_qconnect.types.replica_kms_key
 
-    out["replicaKmsKey"] = capo_qconnect.types.replica_kms_key.serialize_json(
+    out["replicaKmsKey"] = capo_qconnect.types.replica_kms_key._serialize_json(
         value["replica_kms_key"]
     )
     if "client_token" in value:

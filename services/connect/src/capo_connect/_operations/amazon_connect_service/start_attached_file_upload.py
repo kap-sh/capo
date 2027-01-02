@@ -40,27 +40,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_connect.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_connect.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_connect.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_connect.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_connect.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_connect.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceConflictException":
-            raise capo_connect.errors.resource_conflict_exception.ResourceConflictException.from_json(
+            raise capo_connect.errors.resource_conflict_exception.ResourceConflictException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_connect.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_connect.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_connect.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_connect.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -70,7 +70,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.start_attached_file_upload_response.StartAttachedFileUploadResponse:
-    out: capo_connect.types.start_attached_file_upload_response.StartAttachedFileUploadResponse = capo_connect.types.start_attached_file_upload_response.deserialize_json(
+    out: capo_connect.types.start_attached_file_upload_response.StartAttachedFileUploadResponse = capo_connect.types.start_attached_file_upload_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -79,7 +79,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.start_attached_file_upload_response.StartAttachedFileUploadResponse:
-    out: capo_connect.types.start_attached_file_upload_response.StartAttachedFileUploadResponse = capo_connect.types.start_attached_file_upload_response.deserialize_json(
+    out: capo_connect.types.start_attached_file_upload_response.StartAttachedFileUploadResponse = capo_connect.types.start_attached_file_upload_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -132,7 +132,7 @@ def build_request(
         params.append(("associatedResourceArn", input_["associated_resource_arn"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_connect.types.start_attached_file_upload_request.serialize_json(input_),
+        capo_connect.types.start_attached_file_upload_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

@@ -13,7 +13,7 @@ Behavior: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Behavior:
+def _deserialize_json(data: dict) -> Behavior:
     out: Behavior = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> Behavior:
         import capo_guardduty.types.anomaly_unusual_behavior_feature
 
         out[key] = (
-            capo_guardduty.types.anomaly_unusual_behavior_feature.deserialize_json(
+            capo_guardduty.types.anomaly_unusual_behavior_feature._deserialize_json(
                 value
             )
         )

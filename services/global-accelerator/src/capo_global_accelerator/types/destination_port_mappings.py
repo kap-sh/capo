@@ -11,7 +11,7 @@ DestinationPortMappings: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DestinationPortMappings:
+def _deserialize_aws_json_1_1(data: list) -> DestinationPortMappings:
     import capo_global_accelerator.types.destination_port_mapping
 
     out: DestinationPortMappings = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DestinationPortMappings:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.destination_port_mapping.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.destination_port_mapping._deserialize_aws_json_1_1(
                 item
             )
         )

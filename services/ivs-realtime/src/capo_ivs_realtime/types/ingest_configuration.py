@@ -53,7 +53,7 @@ class IngestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestConfiguration:
+def _deserialize_json(data: dict) -> IngestConfiguration:
     out: IngestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> IngestConfiguration:
         import capo_ivs_realtime.types.ingest_protocol
 
         out["ingest_protocol"] = (
-            capo_ivs_realtime.types.ingest_protocol.deserialize_json(
+            capo_ivs_realtime.types.ingest_protocol._deserialize_json(
                 data["ingestProtocol"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> IngestConfiguration:
         import capo_ivs_realtime.types.redundant_ingest_credentials
 
         out["redundant_ingest_credentials"] = (
-            capo_ivs_realtime.types.redundant_ingest_credentials.deserialize_json(
+            capo_ivs_realtime.types.redundant_ingest_credentials._deserialize_json(
                 data["redundantIngestCredentials"]
             )
         )
@@ -109,18 +109,18 @@ def deserialize_json(data: dict) -> IngestConfiguration:
         import capo_ivs_realtime.types.participant_attributes
 
         out["attributes"] = (
-            capo_ivs_realtime.types.participant_attributes.deserialize_json(
+            capo_ivs_realtime.types.participant_attributes._deserialize_json(
                 data["attributes"]
             )
         )
     if data.get("tags") is not None:
         import capo_ivs_realtime.types.tags
 
-        out["tags"] = capo_ivs_realtime.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs_realtime.types.tags._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: IngestConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: IngestConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream_key" in value:
         out["stream_key"] = "*** Sensitive Data Redacted ***"
@@ -128,7 +128,7 @@ def redact_sensitive(value: IngestConfiguration) -> dict[str, Any]:
         import capo_ivs_realtime.types.redundant_ingest_credentials
 
         out["redundant_ingest_credentials"] = (
-            capo_ivs_realtime.types.redundant_ingest_credentials.redact_sensitive(
+            capo_ivs_realtime.types.redundant_ingest_credentials._redact_sensitive(
                 value["redundant_ingest_credentials"]
             )
         )

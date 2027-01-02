@@ -14,7 +14,7 @@ class CreatePublishingDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePublishingDestinationResponse:
+def _deserialize_json(data: dict) -> CreatePublishingDestinationResponse:
     out: CreatePublishingDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinationId") is not None:
         out["destination_id"] = data["destinationId"]

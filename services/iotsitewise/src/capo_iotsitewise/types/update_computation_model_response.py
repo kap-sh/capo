@@ -18,13 +18,13 @@ class UpdateComputationModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateComputationModelResponse:
+def _deserialize_json(data: dict) -> UpdateComputationModelResponse:
     out: UpdateComputationModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("computationModelStatus") is not None:
         import capo_iotsitewise.types.computation_model_status
 
         out["computation_model_status"] = (
-            capo_iotsitewise.types.computation_model_status.deserialize_json(
+            capo_iotsitewise.types.computation_model_status._deserialize_json(
                 data["computationModelStatus"]
             )
         )

@@ -39,19 +39,19 @@ class GetNetworkAnalyzerConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNetworkAnalyzerConfigurationResponse:
+def _deserialize_json(data: dict) -> GetNetworkAnalyzerConfigurationResponse:
     out: GetNetworkAnalyzerConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TraceContent") is not None:
         import capo_iot_wireless.types.trace_content
 
-        out["trace_content"] = capo_iot_wireless.types.trace_content.deserialize_json(
+        out["trace_content"] = capo_iot_wireless.types.trace_content._deserialize_json(
             data["TraceContent"]
         )
     if data.get("WirelessDevices") is not None:
         import capo_iot_wireless.types.wireless_device_list
 
         out["wireless_devices"] = (
-            capo_iot_wireless.types.wireless_device_list.deserialize_json(
+            capo_iot_wireless.types.wireless_device_list._deserialize_json(
                 data["WirelessDevices"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GetNetworkAnalyzerConfigurationResponse:
         import capo_iot_wireless.types.wireless_gateway_list
 
         out["wireless_gateways"] = (
-            capo_iot_wireless.types.wireless_gateway_list.deserialize_json(
+            capo_iot_wireless.types.wireless_gateway_list._deserialize_json(
                 data["WirelessGateways"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> GetNetworkAnalyzerConfigurationResponse:
         import capo_iot_wireless.types.network_analyzer_multicast_group_list
 
         out["multicast_groups"] = (
-            capo_iot_wireless.types.network_analyzer_multicast_group_list.deserialize_json(
+            capo_iot_wireless.types.network_analyzer_multicast_group_list._deserialize_json(
                 data["MulticastGroups"]
             )
         )

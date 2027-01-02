@@ -20,7 +20,7 @@ class ListDbInstancesForClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDbInstancesForClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: ListDbInstancesForClusterInput) -> dict:
     out: dict = {}
     out["dbClusterId"] = value["db_cluster_id"]
     if "next_token" in value:

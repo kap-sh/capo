@@ -11,9 +11,9 @@ NetworkOrigin: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> NetworkOrigin:
+def _from_xml_text(text: str) -> NetworkOrigin:
     return cast(NetworkOrigin, text)
 
 
-def deserialize_xml(el: Element) -> NetworkOrigin:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> NetworkOrigin:
+    return _from_xml_text(el.text or "")

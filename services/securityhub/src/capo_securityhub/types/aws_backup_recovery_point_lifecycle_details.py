@@ -16,7 +16,7 @@ class AwsBackupRecoveryPointLifecycleDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBackupRecoveryPointLifecycleDetails) -> dict:
+def _serialize_json(value: AwsBackupRecoveryPointLifecycleDetails) -> dict:
     out: dict = {}
     if "delete_after_days" in value:
         out["DeleteAfterDays"] = value["delete_after_days"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsBackupRecoveryPointLifecycleDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsBackupRecoveryPointLifecycleDetails:
+def _deserialize_json(data: dict) -> AwsBackupRecoveryPointLifecycleDetails:
     out: AwsBackupRecoveryPointLifecycleDetails = {}  # type: ignore[typeddict-item]
     if data.get("DeleteAfterDays") is not None:
         out["delete_after_days"] = data["DeleteAfterDays"]

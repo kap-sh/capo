@@ -46,10 +46,10 @@ ExportableVolumeField: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportableVolumeField) -> str:
+def _serialize_aws_json_1_0(value: ExportableVolumeField) -> str:
     return value
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExportableVolumeField) -> str:
+def _serialize_cbor(value: ExportableVolumeField) -> str:
     return value

@@ -11,7 +11,7 @@ HarnessSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HarnessSummaries:
+def _deserialize_json(data: list) -> HarnessSummaries:
     import capo_bedrock_agentcore_control.types.harness_summary
 
     out: HarnessSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> HarnessSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.harness_summary.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.harness_summary._deserialize_json(item)
         )
     return out

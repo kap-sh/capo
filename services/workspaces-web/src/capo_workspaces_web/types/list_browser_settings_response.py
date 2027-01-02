@@ -21,13 +21,13 @@ class ListBrowserSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBrowserSettingsResponse:
+def _deserialize_json(data: dict) -> ListBrowserSettingsResponse:
     out: ListBrowserSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("browserSettings") is not None:
         import capo_workspaces_web.types.browser_settings_list
 
         out["browser_settings"] = (
-            capo_workspaces_web.types.browser_settings_list.deserialize_json(
+            capo_workspaces_web.types.browser_settings_list._deserialize_json(
                 data["browserSettings"]
             )
         )

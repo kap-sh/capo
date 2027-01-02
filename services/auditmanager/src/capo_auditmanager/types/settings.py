@@ -43,7 +43,7 @@ class Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Settings:
+def _deserialize_json(data: dict) -> Settings:
     out: Settings = {}  # type: ignore[typeddict-item]
     if data.get("isAwsOrgEnabled") is not None:
         out["is_aws_org_enabled"] = data["isAwsOrgEnabled"]
@@ -53,14 +53,14 @@ def deserialize_json(data: dict) -> Settings:
         import capo_auditmanager.types.assessment_reports_destination
 
         out["default_assessment_reports_destination"] = (
-            capo_auditmanager.types.assessment_reports_destination.deserialize_json(
+            capo_auditmanager.types.assessment_reports_destination._deserialize_json(
                 data["defaultAssessmentReportsDestination"]
             )
         )
     if data.get("defaultProcessOwners") is not None:
         import capo_auditmanager.types.roles
 
-        out["default_process_owners"] = capo_auditmanager.types.roles.deserialize_json(
+        out["default_process_owners"] = capo_auditmanager.types.roles._deserialize_json(
             data["defaultProcessOwners"]
         )
     if data.get("kmsKey") is not None:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> Settings:
         import capo_auditmanager.types.evidence_finder_enablement
 
         out["evidence_finder_enablement"] = (
-            capo_auditmanager.types.evidence_finder_enablement.deserialize_json(
+            capo_auditmanager.types.evidence_finder_enablement._deserialize_json(
                 data["evidenceFinderEnablement"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> Settings:
         import capo_auditmanager.types.deregistration_policy
 
         out["deregistration_policy"] = (
-            capo_auditmanager.types.deregistration_policy.deserialize_json(
+            capo_auditmanager.types.deregistration_policy._deserialize_json(
                 data["deregistrationPolicy"]
             )
         )
@@ -85,14 +85,14 @@ def deserialize_json(data: dict) -> Settings:
         import capo_auditmanager.types.default_export_destination
 
         out["default_export_destination"] = (
-            capo_auditmanager.types.default_export_destination.deserialize_json(
+            capo_auditmanager.types.default_export_destination._deserialize_json(
                 data["defaultExportDestination"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Settings) -> dict[str, Any]:
+def _redact_sensitive(value: Settings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sns_topic" in value:
         out["sns_topic"] = "*** Sensitive Data Redacted ***"

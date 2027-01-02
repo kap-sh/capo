@@ -19,13 +19,13 @@ class SendCisSessionTelemetryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendCisSessionTelemetryRequest) -> dict:
+def _serialize_json(value: SendCisSessionTelemetryRequest) -> dict:
     out: dict = {}
     out["scanJobId"] = value["scan_job_id"]
     out["sessionToken"] = value["session_token"]
     import capo_inspector2.types.cis_session_messages
 
-    out["messages"] = capo_inspector2.types.cis_session_messages.serialize_json(
+    out["messages"] = capo_inspector2.types.cis_session_messages._serialize_json(
         value["messages"]
     )
     return out

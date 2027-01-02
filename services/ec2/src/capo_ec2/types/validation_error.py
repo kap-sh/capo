@@ -18,7 +18,7 @@ class ValidationError(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ValidationError:
+def _deserialize_ec2_query(el: Element) -> ValidationError:
     out: ValidationError = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:

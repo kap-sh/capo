@@ -35,7 +35,7 @@ class UpdateLifecyclePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateLifecyclePolicyRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateLifecyclePolicyRequest) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["name"] = value["name"]

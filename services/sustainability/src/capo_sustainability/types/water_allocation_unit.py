@@ -7,5 +7,5 @@ WaterAllocationUnit: TypeAlias = Literal["m3",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> WaterAllocationUnit:
+def _deserialize_json(data: str) -> WaterAllocationUnit:
     return cast(WaterAllocationUnit, data)

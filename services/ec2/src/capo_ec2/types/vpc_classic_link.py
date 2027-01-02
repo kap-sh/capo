@@ -22,7 +22,7 @@ class VpcClassicLink(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcClassicLink:
+def _deserialize_ec2_query(el: Element) -> VpcClassicLink:
     out: VpcClassicLink = {}  # type: ignore[typeddict-item]
     child_classic_link_enabled = el.find("classicLinkEnabled")
     if child_classic_link_enabled is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> VpcClassicLink:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_vpc_id = el.find("vpcId")
     if child_vpc_id is not None:
         out["vpc_id"] = str(child_vpc_id.text or "")

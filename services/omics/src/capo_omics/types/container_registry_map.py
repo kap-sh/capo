@@ -21,39 +21,39 @@ class ContainerRegistryMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerRegistryMap) -> dict:
+def _serialize_json(value: ContainerRegistryMap) -> dict:
     out: dict = {}
     if "registry_mappings" in value:
         import capo_omics.types.registry_mappings_list
 
         out["registryMappings"] = (
-            capo_omics.types.registry_mappings_list.serialize_json(
+            capo_omics.types.registry_mappings_list._serialize_json(
                 value["registry_mappings"]
             )
         )
     if "image_mappings" in value:
         import capo_omics.types.image_mappings_list
 
-        out["imageMappings"] = capo_omics.types.image_mappings_list.serialize_json(
+        out["imageMappings"] = capo_omics.types.image_mappings_list._serialize_json(
             value["image_mappings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContainerRegistryMap:
+def _deserialize_json(data: dict) -> ContainerRegistryMap:
     out: ContainerRegistryMap = {}  # type: ignore[typeddict-item]
     if data.get("registryMappings") is not None:
         import capo_omics.types.registry_mappings_list
 
         out["registry_mappings"] = (
-            capo_omics.types.registry_mappings_list.deserialize_json(
+            capo_omics.types.registry_mappings_list._deserialize_json(
                 data["registryMappings"]
             )
         )
     if data.get("imageMappings") is not None:
         import capo_omics.types.image_mappings_list
 
-        out["image_mappings"] = capo_omics.types.image_mappings_list.deserialize_json(
+        out["image_mappings"] = capo_omics.types.image_mappings_list._deserialize_json(
             data["imageMappings"]
         )
     return out

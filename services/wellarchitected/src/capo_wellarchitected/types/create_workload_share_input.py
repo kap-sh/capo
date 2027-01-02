@@ -23,7 +23,7 @@ class CreateWorkloadShareInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkloadShareInput) -> dict:
+def _serialize_json(value: CreateWorkloadShareInput) -> dict:
     out: dict = {}
     if "shared_with" in value:
         out["SharedWith"] = value["shared_with"]
@@ -31,7 +31,7 @@ def serialize_json(value: CreateWorkloadShareInput) -> dict:
         import capo_wellarchitected.types.permission_type
 
         out["PermissionType"] = (
-            capo_wellarchitected.types.permission_type.serialize_json(
+            capo_wellarchitected.types.permission_type._serialize_json(
                 value["permission_type"]
             )
         )

@@ -11,7 +11,7 @@ ConnectorFileTransferResults: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConnectorFileTransferResults:
+def _deserialize_aws_json_1_1(data: list) -> ConnectorFileTransferResults:
     import capo_transfer.types.connector_file_transfer_result
 
     out: ConnectorFileTransferResults = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ConnectorFileTransferResults:
         if item is None:
             continue
         out.append(
-            capo_transfer.types.connector_file_transfer_result.deserialize_aws_json_1_1(
+            capo_transfer.types.connector_file_transfer_result._deserialize_aws_json_1_1(
                 item
             )
         )

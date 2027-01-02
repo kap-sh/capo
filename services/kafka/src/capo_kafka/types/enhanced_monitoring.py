@@ -12,9 +12,9 @@ EnhancedMonitoring: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnhancedMonitoring) -> str:
+def _serialize_json(value: EnhancedMonitoring) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EnhancedMonitoring:
+def _deserialize_json(data: str) -> EnhancedMonitoring:
     return cast(EnhancedMonitoring, data)

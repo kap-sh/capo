@@ -30,14 +30,14 @@ class DescribeAutomationStepExecutionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAutomationStepExecutionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAutomationStepExecutionsRequest) -> dict:
     out: dict = {}
     out["AutomationExecutionId"] = value["automation_execution_id"]
     if "filters" in value:
         import capo_ssm.types.step_execution_filter_list
 
         out["Filters"] = (
-            capo_ssm.types.step_execution_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.step_execution_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

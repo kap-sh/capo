@@ -11,9 +11,9 @@ Vc3Class: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vc3Class) -> str:
+def _serialize_json(value: Vc3Class) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vc3Class:
+def _deserialize_json(data: str) -> Vc3Class:
     return cast(Vc3Class, data)

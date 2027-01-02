@@ -28,13 +28,13 @@ class ViewSearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewSearchCriteria) -> dict:
+def _serialize_json(value: ViewSearchCriteria) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect.types.view_search_condition_list
 
         out["OrConditions"] = (
-            capo_connect.types.view_search_condition_list.serialize_json(
+            capo_connect.types.view_search_condition_list._serialize_json(
                 value["or_conditions"]
             )
         )
@@ -42,26 +42,26 @@ def serialize_json(value: ViewSearchCriteria) -> dict:
         import capo_connect.types.view_search_condition_list
 
         out["AndConditions"] = (
-            capo_connect.types.view_search_condition_list.serialize_json(
+            capo_connect.types.view_search_condition_list._serialize_json(
                 value["and_conditions"]
             )
         )
     if "string_condition" in value:
         import capo_connect.types.string_condition
 
-        out["StringCondition"] = capo_connect.types.string_condition.serialize_json(
+        out["StringCondition"] = capo_connect.types.string_condition._serialize_json(
             value["string_condition"]
         )
     if "view_type_condition" in value:
         import capo_connect.types.view_type
 
-        out["ViewTypeCondition"] = capo_connect.types.view_type.serialize_json(
+        out["ViewTypeCondition"] = capo_connect.types.view_type._serialize_json(
             value["view_type_condition"]
         )
     if "view_status_condition" in value:
         import capo_connect.types.view_status
 
-        out["ViewStatusCondition"] = capo_connect.types.view_status.serialize_json(
+        out["ViewStatusCondition"] = capo_connect.types.view_status._serialize_json(
             value["view_status_condition"]
         )
     return out

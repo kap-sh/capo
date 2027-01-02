@@ -40,11 +40,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "InvalidInstance":
-            raise capo_elastic_load_balancing.errors.invalid_end_point_exception.InvalidEndPointException.from_query(
+            raise capo_elastic_load_balancing.errors.invalid_end_point_exception.InvalidEndPointException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput:
     root = fromstring(response.read())
     result = root.find("DescribeInstanceHealthResult")
-    out: capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput = capo_elastic_load_balancing.types.describe_end_point_state_output.deserialize_query(
+    out: capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput = capo_elastic_load_balancing.types.describe_end_point_state_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -67,7 +67,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput:
     root = fromstring(await response.aread())
     result = root.find("DescribeInstanceHealthResult")
-    out: capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput = capo_elastic_load_balancing.types.describe_end_point_state_output.deserialize_query(
+    out: capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput = capo_elastic_load_balancing.types.describe_end_point_state_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeInstanceHealth"))
     pairs.append(("Version", "2012-06-01"))
-    capo_elastic_load_balancing.types.describe_end_point_state_input.serialize_query(
+    capo_elastic_load_balancing.types.describe_end_point_state_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

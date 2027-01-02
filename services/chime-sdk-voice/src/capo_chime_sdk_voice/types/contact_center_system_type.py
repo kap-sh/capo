@@ -11,9 +11,9 @@ ContactCenterSystemType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactCenterSystemType) -> str:
+def _serialize_json(value: ContactCenterSystemType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContactCenterSystemType:
+def _deserialize_json(data: str) -> ContactCenterSystemType:
     return cast(ContactCenterSystemType, data)

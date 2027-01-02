@@ -19,7 +19,7 @@ class DescribeUserResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeUserResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeUserResponse:
     out: DescribeUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServerId") is not None:
         out["server_id"] = data["ServerId"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeUserResponse:
     if data.get("User") is not None:
         import capo_transfer.types.described_user
 
-        out["user"] = capo_transfer.types.described_user.deserialize_aws_json_1_1(
+        out["user"] = capo_transfer.types.described_user._deserialize_aws_json_1_1(
             data["User"]
         )
     else:

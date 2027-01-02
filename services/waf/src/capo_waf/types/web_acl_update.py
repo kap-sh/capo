@@ -17,14 +17,16 @@ class WebACLUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebACLUpdate) -> dict:
+def _serialize_aws_json_1_1(value: WebACLUpdate) -> dict:
     out: dict = {}
     import capo_waf.types.change_action
 
-    out["Action"] = capo_waf.types.change_action.serialize_aws_json_1_1(value["action"])
+    out["Action"] = capo_waf.types.change_action._serialize_aws_json_1_1(
+        value["action"]
+    )
     import capo_waf.types.activated_rule
 
-    out["ActivatedRule"] = capo_waf.types.activated_rule.serialize_aws_json_1_1(
+    out["ActivatedRule"] = capo_waf.types.activated_rule._serialize_aws_json_1_1(
         value["activated_rule"]
     )
     return out

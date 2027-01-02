@@ -47,7 +47,7 @@ class SessionData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SessionData:
+def _deserialize_json(data: dict) -> SessionData:
     out: SessionData = {}  # type: ignore[typeddict-item]
     if data.get("sessionArn") is not None:
         out["session_arn"] = data["sessionArn"]
@@ -66,26 +66,26 @@ def deserialize_json(data: dict) -> SessionData:
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     if data.get("integrationConfiguration") is not None:
         import capo_qconnect.types.session_integration_configuration
 
         out["integration_configuration"] = (
-            capo_qconnect.types.session_integration_configuration.deserialize_json(
+            capo_qconnect.types.session_integration_configuration._deserialize_json(
                 data["integrationConfiguration"]
             )
         )
     if data.get("tagFilter") is not None:
         import capo_qconnect.types.tag_filter
 
-        out["tag_filter"] = capo_qconnect.types.tag_filter.deserialize_json(
+        out["tag_filter"] = capo_qconnect.types.tag_filter._deserialize_json(
             data["tagFilter"]
         )
     if data.get("aiAgentConfiguration") is not None:
         import capo_qconnect.types.ai_agent_configuration_map
 
         out["ai_agent_configuration"] = (
-            capo_qconnect.types.ai_agent_configuration_map.deserialize_json(
+            capo_qconnect.types.ai_agent_configuration_map._deserialize_json(
                 data["aiAgentConfiguration"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> SessionData:
         import capo_qconnect.types.orchestrator_configuration_list
 
         out["orchestrator_configuration_list"] = (
-            capo_qconnect.types.orchestrator_configuration_list.deserialize_json(
+            capo_qconnect.types.orchestrator_configuration_list._deserialize_json(
                 data["orchestratorConfigurationList"]
             )
         )

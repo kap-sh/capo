@@ -11,7 +11,7 @@ SecurityPolicySummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SecurityPolicySummaries:
+def _deserialize_aws_json_1_0(data: list) -> SecurityPolicySummaries:
     import capo_opensearchserverless.types.security_policy_summary
 
     out: SecurityPolicySummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> SecurityPolicySummaries:
         if item is None:
             continue
         out.append(
-            capo_opensearchserverless.types.security_policy_summary.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.security_policy_summary._deserialize_aws_json_1_0(
                 item
             )
         )

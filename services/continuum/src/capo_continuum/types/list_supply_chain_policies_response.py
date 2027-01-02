@@ -17,12 +17,12 @@ class ListSupplyChainPoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSupplyChainPoliciesResponse:
+def _deserialize_json(data: dict) -> ListSupplyChainPoliciesResponse:
     out: ListSupplyChainPoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("policies") is not None:
         import capo_continuum.types.policy_list
 
-        out["policies"] = capo_continuum.types.policy_list.deserialize_json(
+        out["policies"] = capo_continuum.types.policy_list._deserialize_json(
             data["policies"]
         )
     else:

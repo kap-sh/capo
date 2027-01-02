@@ -27,14 +27,14 @@ class DescribeConfigurationRevisionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeConfigurationRevisionResponse:
+def _deserialize_json(data: dict) -> DescribeConfigurationRevisionResponse:
     out: DescribeConfigurationRevisionResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("description") is not None:
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DescribeConfigurationRevisionResponse:
     if data.get("serverProperties") is not None:
         import capo_kafka.types.__blob
 
-        out["server_properties"] = capo_kafka.types.__blob.deserialize_json(
+        out["server_properties"] = capo_kafka.types.__blob._deserialize_json(
             data["serverProperties"]
         )
     return out

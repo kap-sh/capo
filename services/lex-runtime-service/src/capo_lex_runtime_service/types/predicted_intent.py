@@ -22,7 +22,7 @@ class PredictedIntent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PredictedIntent:
+def _deserialize_json(data: dict) -> PredictedIntent:
     out: PredictedIntent = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:
         out["intent_name"] = data["intentName"]
@@ -30,20 +30,20 @@ def deserialize_json(data: dict) -> PredictedIntent:
         import capo_lex_runtime_service.types.intent_confidence
 
         out["nlu_intent_confidence"] = (
-            capo_lex_runtime_service.types.intent_confidence.deserialize_json(
+            capo_lex_runtime_service.types.intent_confidence._deserialize_json(
                 data["nluIntentConfidence"]
             )
         )
     if data.get("slots") is not None:
         import capo_lex_runtime_service.types.string_map
 
-        out["slots"] = capo_lex_runtime_service.types.string_map.deserialize_json(
+        out["slots"] = capo_lex_runtime_service.types.string_map._deserialize_json(
             data["slots"]
         )
     return out
 
 
-def redact_sensitive(value: PredictedIntent) -> dict[str, Any]:
+def _redact_sensitive(value: PredictedIntent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "slots" in value:
         out["slots"] = "*** Sensitive Data Redacted ***"

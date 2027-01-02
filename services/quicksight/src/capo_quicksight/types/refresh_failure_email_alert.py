@@ -16,26 +16,26 @@ class RefreshFailureEmailAlert(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RefreshFailureEmailAlert) -> dict:
+def _serialize_json(value: RefreshFailureEmailAlert) -> dict:
     out: dict = {}
     if "alert_status" in value:
         import capo_quicksight.types.refresh_failure_alert_status
 
         out["AlertStatus"] = (
-            capo_quicksight.types.refresh_failure_alert_status.serialize_json(
+            capo_quicksight.types.refresh_failure_alert_status._serialize_json(
                 value["alert_status"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RefreshFailureEmailAlert:
+def _deserialize_json(data: dict) -> RefreshFailureEmailAlert:
     out: RefreshFailureEmailAlert = {}  # type: ignore[typeddict-item]
     if data.get("AlertStatus") is not None:
         import capo_quicksight.types.refresh_failure_alert_status
 
         out["alert_status"] = (
-            capo_quicksight.types.refresh_failure_alert_status.deserialize_json(
+            capo_quicksight.types.refresh_failure_alert_status._deserialize_json(
                 data["AlertStatus"]
             )
         )

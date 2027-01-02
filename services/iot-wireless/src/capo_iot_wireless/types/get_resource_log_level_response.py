@@ -13,12 +13,12 @@ class GetResourceLogLevelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceLogLevelResponse:
+def _deserialize_json(data: dict) -> GetResourceLogLevelResponse:
     out: GetResourceLogLevelResponse = {}  # type: ignore[typeddict-item]
     if data.get("LogLevel") is not None:
         import capo_iot_wireless.types.log_level
 
-        out["log_level"] = capo_iot_wireless.types.log_level.deserialize_json(
+        out["log_level"] = capo_iot_wireless.types.log_level._deserialize_json(
             data["LogLevel"]
         )
     return out

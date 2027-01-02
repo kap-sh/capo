@@ -31,13 +31,13 @@ class ResponseInspection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseInspection) -> dict:
+def _serialize_aws_json_1_1(value: ResponseInspection) -> dict:
     out: dict = {}
     if "status_code" in value:
         import capo_wafv2.types.response_inspection_status_code
 
         out["StatusCode"] = (
-            capo_wafv2.types.response_inspection_status_code.serialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_status_code._serialize_aws_json_1_1(
                 value["status_code"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: ResponseInspection) -> dict:
         import capo_wafv2.types.response_inspection_header
 
         out["Header"] = (
-            capo_wafv2.types.response_inspection_header.serialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_header._serialize_aws_json_1_1(
                 value["header"]
             )
         )
@@ -53,26 +53,26 @@ def serialize_aws_json_1_1(value: ResponseInspection) -> dict:
         import capo_wafv2.types.response_inspection_body_contains
 
         out["BodyContains"] = (
-            capo_wafv2.types.response_inspection_body_contains.serialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_body_contains._serialize_aws_json_1_1(
                 value["body_contains"]
             )
         )
     if "json" in value:
         import capo_wafv2.types.response_inspection_json
 
-        out["Json"] = capo_wafv2.types.response_inspection_json.serialize_aws_json_1_1(
+        out["Json"] = capo_wafv2.types.response_inspection_json._serialize_aws_json_1_1(
             value["json"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResponseInspection:
+def _deserialize_aws_json_1_1(data: dict) -> ResponseInspection:
     out: ResponseInspection = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:
         import capo_wafv2.types.response_inspection_status_code
 
         out["status_code"] = (
-            capo_wafv2.types.response_inspection_status_code.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_status_code._deserialize_aws_json_1_1(
                 data["StatusCode"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponseInspection:
         import capo_wafv2.types.response_inspection_header
 
         out["header"] = (
-            capo_wafv2.types.response_inspection_header.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_header._deserialize_aws_json_1_1(
                 data["Header"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponseInspection:
         import capo_wafv2.types.response_inspection_body_contains
 
         out["body_contains"] = (
-            capo_wafv2.types.response_inspection_body_contains.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_body_contains._deserialize_aws_json_1_1(
                 data["BodyContains"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResponseInspection:
         import capo_wafv2.types.response_inspection_json
 
         out["json"] = (
-            capo_wafv2.types.response_inspection_json.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection_json._deserialize_aws_json_1_1(
                 data["Json"]
             )
         )

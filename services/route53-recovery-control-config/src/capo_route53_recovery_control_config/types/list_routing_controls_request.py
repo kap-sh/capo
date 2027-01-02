@@ -23,6 +23,6 @@ class ListRoutingControlsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRoutingControlsRequest) -> dict:
+def _serialize_json(value: ListRoutingControlsRequest) -> dict:
     out: dict = {}
     return out

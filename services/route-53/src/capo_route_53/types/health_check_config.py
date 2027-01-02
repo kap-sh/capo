@@ -93,7 +93,7 @@ class HealthCheckConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: HealthCheckConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: HealthCheckConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "ip_address" in value:
         SubElement(el, "IPAddress").text = str(value["ip_address"])
@@ -101,7 +101,7 @@ def serialize_xml(value: HealthCheckConfig, parent: Element, tag: str) -> None:
         SubElement(el, "Port").text = str(value["port"])
     import capo_route_53.types.health_check_type
 
-    capo_route_53.types.health_check_type.serialize_xml(value["type"], el, "Type")
+    capo_route_53.types.health_check_type._serialize_xml(value["type"], el, "Type")
     if "resource_path" in value:
         SubElement(el, "ResourcePath").text = str(value["resource_path"])
     if "fully_qualified_domain_name" in value:
@@ -127,7 +127,7 @@ def serialize_xml(value: HealthCheckConfig, parent: Element, tag: str) -> None:
     if "child_health_checks" in value:
         import capo_route_53.types.child_health_check_list
 
-        capo_route_53.types.child_health_check_list.serialize_xml(
+        capo_route_53.types.child_health_check_list._serialize_xml(
             value["child_health_checks"], el, "ChildHealthChecks"
         )
     if "enable_sni" in value:
@@ -135,19 +135,19 @@ def serialize_xml(value: HealthCheckConfig, parent: Element, tag: str) -> None:
     if "regions" in value:
         import capo_route_53.types.health_check_region_list
 
-        capo_route_53.types.health_check_region_list.serialize_xml(
+        capo_route_53.types.health_check_region_list._serialize_xml(
             value["regions"], el, "Regions"
         )
     if "alarm_identifier" in value:
         import capo_route_53.types.alarm_identifier
 
-        capo_route_53.types.alarm_identifier.serialize_xml(
+        capo_route_53.types.alarm_identifier._serialize_xml(
             value["alarm_identifier"], el, "AlarmIdentifier"
         )
     if "insufficient_data_health_status" in value:
         import capo_route_53.types.insufficient_data_health_status
 
-        capo_route_53.types.insufficient_data_health_status.serialize_xml(
+        capo_route_53.types.insufficient_data_health_status._serialize_xml(
             value["insufficient_data_health_status"], el, "InsufficientDataHealthStatus"
         )
     if "routing_control_arn" in value:
@@ -155,7 +155,7 @@ def serialize_xml(value: HealthCheckConfig, parent: Element, tag: str) -> None:
     if "endpoint_type" in value:
         import capo_route_53.types.endpoint_type
 
-        capo_route_53.types.endpoint_type.serialize_xml(
+        capo_route_53.types.endpoint_type._serialize_xml(
             value["endpoint_type"], el, "EndpointType"
         )
     if "health_check_source_id" in value:
@@ -164,7 +164,7 @@ def serialize_xml(value: HealthCheckConfig, parent: Element, tag: str) -> None:
         )
 
 
-def deserialize_xml(el: Element) -> HealthCheckConfig:
+def _deserialize_xml(el: Element) -> HealthCheckConfig:
     out: HealthCheckConfig = {}  # type: ignore[typeddict-item]
     child_ip_address = el.find("IPAddress")
     if child_ip_address is not None:
@@ -176,7 +176,7 @@ def deserialize_xml(el: Element) -> HealthCheckConfig:
     if child_type is not None:
         import capo_route_53.types.health_check_type
 
-        out["type"] = capo_route_53.types.health_check_type.deserialize_xml(child_type)
+        out["type"] = capo_route_53.types.health_check_type._deserialize_xml(child_type)
     else:
         import typing
 
@@ -217,7 +217,7 @@ def deserialize_xml(el: Element) -> HealthCheckConfig:
         import capo_route_53.types.child_health_check_list
 
         out["child_health_checks"] = (
-            capo_route_53.types.child_health_check_list.deserialize_xml(
+            capo_route_53.types.child_health_check_list._deserialize_xml(
                 child_child_health_checks
             )
         )
@@ -228,14 +228,14 @@ def deserialize_xml(el: Element) -> HealthCheckConfig:
     if child_regions is not None:
         import capo_route_53.types.health_check_region_list
 
-        out["regions"] = capo_route_53.types.health_check_region_list.deserialize_xml(
+        out["regions"] = capo_route_53.types.health_check_region_list._deserialize_xml(
             child_regions
         )
     child_alarm_identifier = el.find("AlarmIdentifier")
     if child_alarm_identifier is not None:
         import capo_route_53.types.alarm_identifier
 
-        out["alarm_identifier"] = capo_route_53.types.alarm_identifier.deserialize_xml(
+        out["alarm_identifier"] = capo_route_53.types.alarm_identifier._deserialize_xml(
             child_alarm_identifier
         )
     child_insufficient_data_health_status = el.find("InsufficientDataHealthStatus")
@@ -243,7 +243,7 @@ def deserialize_xml(el: Element) -> HealthCheckConfig:
         import capo_route_53.types.insufficient_data_health_status
 
         out["insufficient_data_health_status"] = (
-            capo_route_53.types.insufficient_data_health_status.deserialize_xml(
+            capo_route_53.types.insufficient_data_health_status._deserialize_xml(
                 child_insufficient_data_health_status
             )
         )
@@ -254,7 +254,7 @@ def deserialize_xml(el: Element) -> HealthCheckConfig:
     if child_endpoint_type is not None:
         import capo_route_53.types.endpoint_type
 
-        out["endpoint_type"] = capo_route_53.types.endpoint_type.deserialize_xml(
+        out["endpoint_type"] = capo_route_53.types.endpoint_type._deserialize_xml(
             child_endpoint_type
         )
     child_health_check_source_id = el.find("HealthCheckSourceId")

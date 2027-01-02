@@ -21,7 +21,7 @@ class ApplicationStatusReason(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ApplicationStatusReason:
+def _deserialize_ec2_query(el: Element) -> ApplicationStatusReason:
     out: ApplicationStatusReason = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:

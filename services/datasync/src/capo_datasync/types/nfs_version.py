@@ -12,18 +12,18 @@ NfsVersion: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NfsVersion) -> str:
+def _serialize_aws_json_1_1(value: NfsVersion) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> NfsVersion:
+def _deserialize_aws_json_1_1(data: str) -> NfsVersion:
     return cast(NfsVersion, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NfsVersion) -> str:
+def _serialize_cbor(value: NfsVersion) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> NfsVersion:
+def _deserialize_cbor(data: str) -> NfsVersion:
     return cast(NfsVersion, data)

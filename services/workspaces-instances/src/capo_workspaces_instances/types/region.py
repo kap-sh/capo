@@ -14,7 +14,7 @@ class Region(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Region:
+def _deserialize_aws_json_1_0(data: dict) -> Region:
     out: Region = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_0(data: dict) -> Region:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Region:
+def _deserialize_cbor(data: dict) -> Region:
     out: Region = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]

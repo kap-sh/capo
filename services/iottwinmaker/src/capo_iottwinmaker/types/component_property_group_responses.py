@@ -13,7 +13,7 @@ ComponentPropertyGroupResponses: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentPropertyGroupResponses:
+def _deserialize_json(data: dict) -> ComponentPropertyGroupResponses:
     out: ComponentPropertyGroupResponses = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> ComponentPropertyGroupResponses:
         import capo_iottwinmaker.types.component_property_group_response
 
         out[key] = (
-            capo_iottwinmaker.types.component_property_group_response.deserialize_json(
+            capo_iottwinmaker.types.component_property_group_response._deserialize_json(
                 value
             )
         )

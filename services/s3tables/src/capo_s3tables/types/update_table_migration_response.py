@@ -20,7 +20,7 @@ class UpdateTableMigrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTableMigrationResponse:
+def _deserialize_json(data: dict) -> UpdateTableMigrationResponse:
     out: UpdateTableMigrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("migrationId") is not None:
         out["migration_id"] = data["migrationId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> UpdateTableMigrationResponse:
     if data.get("state") is not None:
         import capo_s3tables.types.migration_state
 
-        out["state"] = capo_s3tables.types.migration_state.deserialize_json(
+        out["state"] = capo_s3tables.types.migration_state._deserialize_json(
             data["state"]
         )
     else:

@@ -14,7 +14,7 @@ class CloudWatchLogsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchLogsConfiguration) -> dict:
+def _serialize_json(value: CloudWatchLogsConfiguration) -> dict:
     out: dict = {}
     if "spans_log_group_kms_key_id" in value:
         out["SpansLogGroupKmsKeyId"] = value["spans_log_group_kms_key_id"]

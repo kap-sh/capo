@@ -14,12 +14,12 @@ class GetBlobOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetBlobOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetBlobOutput:
     out: GetBlobOutput = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_codecommit.types.blob
 
-        out["content"] = capo_codecommit.types.blob.deserialize_aws_json_1_1(
+        out["content"] = capo_codecommit.types.blob._deserialize_aws_json_1_1(
             data["content"]
         )
     else:

@@ -184,11 +184,11 @@ class CampaignResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.create_campaign_request
 
-            return capo_partnercentral_marketing.types.create_campaign_request.redact_sensitive(
+            return capo_partnercentral_marketing.types.create_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCampaign", redact_input=_redact_input),
         )
@@ -283,11 +283,11 @@ class CampaignResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.get_campaign_response
 
-            return capo_partnercentral_marketing.types.get_campaign_response.redact_sensitive(
+            return capo_partnercentral_marketing.types.get_campaign_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCampaign", redact_output=_redact_output),
         )
@@ -405,11 +405,11 @@ class CampaignResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.update_campaign_request
 
-            return capo_partnercentral_marketing.types.update_campaign_request.redact_sensitive(
+            return capo_partnercentral_marketing.types.update_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCampaign", redact_input=_redact_input),
         )
@@ -497,7 +497,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCampaign")
         )
         input_: capo_partnercentral_marketing.types.delete_campaign_request.DeleteCampaignRequest = {
@@ -581,7 +581,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCampaigns")
         )
         input_: capo_partnercentral_marketing.types.list_campaigns_request.ListCampaignsRequest = {
@@ -655,7 +655,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchCreateCampaignAsset")
         )
         input_: capo_partnercentral_marketing.types.batch_create_campaign_asset_request.BatchCreateCampaignAssetRequest = {
@@ -711,7 +711,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeactivateCampaignAsset")
         )
         input_: capo_partnercentral_marketing.types.deactivate_campaign_asset_request.DeactivateCampaignAssetRequest = {
@@ -770,7 +770,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCampaignAsset")
         )
         input_: capo_partnercentral_marketing.types.delete_campaign_asset_request.DeleteCampaignAssetRequest = {
@@ -835,11 +835,11 @@ class CampaignResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.get_campaign_asset_response
 
-            return capo_partnercentral_marketing.types.get_campaign_asset_response.redact_sensitive(
+            return capo_partnercentral_marketing.types.get_campaign_asset_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCampaignAsset", redact_output=_redact_output),
         )
@@ -898,7 +898,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCampaignAssetActivationTask")
         )
         input_: capo_partnercentral_marketing.types.get_campaign_asset_activation_task_request.GetCampaignAssetActivationTaskRequest = {
@@ -952,7 +952,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCampaignAssetExportTask")
         )
         input_: capo_partnercentral_marketing.types.get_campaign_asset_export_task_request.GetCampaignAssetExportTaskRequest = {
@@ -1018,7 +1018,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCampaignAssets")
         )
         input_: capo_partnercentral_marketing.types.list_campaign_assets_request.ListCampaignAssetsRequest = {
@@ -1092,7 +1092,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartCampaignAssetActivationTask")
         )
         input_: capo_partnercentral_marketing.types.start_campaign_asset_activation_task_request.StartCampaignAssetActivationTaskRequest = {
@@ -1152,7 +1152,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartCampaignAssetExportTask")
         )
         input_: capo_partnercentral_marketing.types.start_campaign_asset_export_task_request.StartCampaignAssetExportTaskRequest = {
@@ -1261,11 +1261,11 @@ class CampaignResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.update_campaign_asset_request
 
-            return capo_partnercentral_marketing.types.update_campaign_asset_request.redact_sensitive(
+            return capo_partnercentral_marketing.types.update_campaign_asset_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCampaignAsset", redact_input=_redact_input),
         )
@@ -1398,11 +1398,11 @@ class AsyncCampaignResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.create_campaign_request
 
-            return capo_partnercentral_marketing.types.create_campaign_request.redact_sensitive(
+            return capo_partnercentral_marketing.types.create_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCampaign", redact_input=_redact_input),
         )
@@ -1498,11 +1498,11 @@ class AsyncCampaignResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.get_campaign_response
 
-            return capo_partnercentral_marketing.types.get_campaign_response.redact_sensitive(
+            return capo_partnercentral_marketing.types.get_campaign_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCampaign", redact_output=_redact_output),
         )
@@ -1621,11 +1621,11 @@ class AsyncCampaignResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.update_campaign_request
 
-            return capo_partnercentral_marketing.types.update_campaign_request.redact_sensitive(
+            return capo_partnercentral_marketing.types.update_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCampaign", redact_input=_redact_input),
         )
@@ -1714,7 +1714,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCampaign")
         )
         input_: capo_partnercentral_marketing.types.delete_campaign_request.DeleteCampaignRequest = {
@@ -1799,7 +1799,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCampaigns")
         )
         input_: capo_partnercentral_marketing.types.list_campaigns_request.ListCampaignsRequest = {
@@ -1874,7 +1874,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchCreateCampaignAsset")
         )
         input_: capo_partnercentral_marketing.types.batch_create_campaign_asset_request.BatchCreateCampaignAssetRequest = {
@@ -1931,7 +1931,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeactivateCampaignAsset")
         )
         input_: capo_partnercentral_marketing.types.deactivate_campaign_asset_request.DeactivateCampaignAssetRequest = {
@@ -1991,7 +1991,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCampaignAsset")
         )
         input_: capo_partnercentral_marketing.types.delete_campaign_asset_request.DeleteCampaignAssetRequest = {
@@ -2057,11 +2057,11 @@ class AsyncCampaignResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.get_campaign_asset_response
 
-            return capo_partnercentral_marketing.types.get_campaign_asset_response.redact_sensitive(
+            return capo_partnercentral_marketing.types.get_campaign_asset_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCampaignAsset", redact_output=_redact_output),
         )
@@ -2121,7 +2121,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCampaignAssetActivationTask")
         )
         input_: capo_partnercentral_marketing.types.get_campaign_asset_activation_task_request.GetCampaignAssetActivationTaskRequest = {
@@ -2176,7 +2176,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCampaignAssetExportTask")
         )
         input_: capo_partnercentral_marketing.types.get_campaign_asset_export_task_request.GetCampaignAssetExportTaskRequest = {
@@ -2243,7 +2243,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCampaignAssets")
         )
         input_: capo_partnercentral_marketing.types.list_campaign_assets_request.ListCampaignAssetsRequest = {
@@ -2318,7 +2318,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartCampaignAssetActivationTask")
         )
         input_: capo_partnercentral_marketing.types.start_campaign_asset_activation_task_request.StartCampaignAssetActivationTaskRequest = {
@@ -2379,7 +2379,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartCampaignAssetExportTask")
         )
         input_: capo_partnercentral_marketing.types.start_campaign_asset_export_task_request.StartCampaignAssetExportTaskRequest = {
@@ -2489,11 +2489,11 @@ class AsyncCampaignResource:
         ) -> dict[str, Any]:
             import capo_partnercentral_marketing.types.update_campaign_asset_request
 
-            return capo_partnercentral_marketing.types.update_campaign_asset_request.redact_sensitive(
+            return capo_partnercentral_marketing.types.update_campaign_asset_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCampaignAsset", redact_input=_redact_input),
         )

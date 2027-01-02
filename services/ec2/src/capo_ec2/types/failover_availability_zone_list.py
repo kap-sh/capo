@@ -13,18 +13,18 @@ FailoverAvailabilityZoneList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FailoverAvailabilityZoneList:
+def _deserialize_ec2_query(el: Element) -> FailoverAvailabilityZoneList:
     import capo_ec2.types.failover_availability_zone
 
     out: FailoverAvailabilityZoneList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.failover_availability_zone.deserialize_ec2_query(child)
+            capo_ec2.types.failover_availability_zone._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> FailoverAvailabilityZoneList:
     import capo_ec2.types.failover_availability_zone
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: FailoverAvailabilityZoneList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.failover_availability_zone.deserialize_ec2_query(child)
+            capo_ec2.types.failover_availability_zone._deserialize_ec2_query(child)
         )
     return out

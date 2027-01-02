@@ -19,18 +19,18 @@ class QualityMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QualityMetrics:
+def _deserialize_json(data: dict) -> QualityMetrics:
     out: QualityMetrics = {}  # type: ignore[typeddict-item]
     if data.get("Agent") is not None:
         import capo_connect.types.agent_quality_metrics
 
-        out["agent"] = capo_connect.types.agent_quality_metrics.deserialize_json(
+        out["agent"] = capo_connect.types.agent_quality_metrics._deserialize_json(
             data["Agent"]
         )
     if data.get("Customer") is not None:
         import capo_connect.types.customer_quality_metrics
 
-        out["customer"] = capo_connect.types.customer_quality_metrics.deserialize_json(
+        out["customer"] = capo_connect.types.customer_quality_metrics._deserialize_json(
             data["Customer"]
         )
     return out

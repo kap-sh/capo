@@ -21,7 +21,7 @@ class SubChannelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubChannelSummary:
+def _deserialize_json(data: dict) -> SubChannelSummary:
     out: SubChannelSummary = {}  # type: ignore[typeddict-item]
     if data.get("SubChannelId") is not None:
         out["sub_channel_id"] = data["SubChannelId"]

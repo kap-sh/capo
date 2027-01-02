@@ -16,13 +16,13 @@ class RecommendationData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecommendationData:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationData:
     out: RecommendationData = {}  # type: ignore[typeddict-item]
     if data.get("RdsEngine") is not None:
         import capo_database_migration_service.types.rds_recommendation
 
         out["rds_engine"] = (
-            capo_database_migration_service.types.rds_recommendation.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.rds_recommendation._deserialize_aws_json_1_1(
                 data["RdsEngine"]
             )
         )

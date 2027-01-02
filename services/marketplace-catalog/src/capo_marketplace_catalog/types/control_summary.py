@@ -23,12 +23,12 @@ ControlSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlSummary:
+def _deserialize_json(data: dict) -> ControlSummary:
     if data.get("ListingRecommendations") is not None:
         import capo_marketplace_catalog.types.listing_recommendations
 
         return {
-            "ListingRecommendations": capo_marketplace_catalog.types.listing_recommendations.deserialize_json(
+            "ListingRecommendations": capo_marketplace_catalog.types.listing_recommendations._deserialize_json(
                 data["ListingRecommendations"]
             )
         }

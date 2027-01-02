@@ -29,7 +29,7 @@ class CreateTopicReviewedAnswer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTopicReviewedAnswer) -> dict:
+def _serialize_json(value: CreateTopicReviewedAnswer) -> dict:
     out: dict = {}
     out["AnswerId"] = value["answer_id"]
     out["DatasetArn"] = value["dataset_arn"]
@@ -37,34 +37,34 @@ def serialize_json(value: CreateTopicReviewedAnswer) -> dict:
     if "mir" in value:
         import capo_quicksight.types.topic_ir
 
-        out["Mir"] = capo_quicksight.types.topic_ir.serialize_json(value["mir"])
+        out["Mir"] = capo_quicksight.types.topic_ir._serialize_json(value["mir"])
     if "primary_visual" in value:
         import capo_quicksight.types.topic_visual
 
-        out["PrimaryVisual"] = capo_quicksight.types.topic_visual.serialize_json(
+        out["PrimaryVisual"] = capo_quicksight.types.topic_visual._serialize_json(
             value["primary_visual"]
         )
     if "template" in value:
         import capo_quicksight.types.topic_template
 
-        out["Template"] = capo_quicksight.types.topic_template.serialize_json(
+        out["Template"] = capo_quicksight.types.topic_template._serialize_json(
             value["template"]
         )
     return out
 
 
-def redact_sensitive(value: CreateTopicReviewedAnswer) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTopicReviewedAnswer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "question" in value:
         out["question"] = "*** Sensitive Data Redacted ***"
     if "mir" in value:
         import capo_quicksight.types.topic_ir
 
-        out["mir"] = capo_quicksight.types.topic_ir.redact_sensitive(value["mir"])
+        out["mir"] = capo_quicksight.types.topic_ir._redact_sensitive(value["mir"])
     if "primary_visual" in value:
         import capo_quicksight.types.topic_visual
 
-        out["primary_visual"] = capo_quicksight.types.topic_visual.redact_sensitive(
+        out["primary_visual"] = capo_quicksight.types.topic_visual._redact_sensitive(
             value["primary_visual"]
         )
     return out

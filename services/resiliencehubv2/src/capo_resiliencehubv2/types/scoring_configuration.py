@@ -36,12 +36,12 @@ class ScoringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScoringConfiguration:
+def _deserialize_json(data: dict) -> ScoringConfiguration:
     out: ScoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.enablement_status
 
-        out["status"] = capo_resiliencehubv2.types.enablement_status.deserialize_json(
+        out["status"] = capo_resiliencehubv2.types.enablement_status._deserialize_json(
             data["status"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ScoringConfiguration:
         import capo_resiliencehubv2.types.scoring_configuration_scope
 
         out["scope"] = (
-            capo_resiliencehubv2.types.scoring_configuration_scope.deserialize_json(
+            capo_resiliencehubv2.types.scoring_configuration_scope._deserialize_json(
                 data["scope"]
             )
         )
@@ -62,21 +62,21 @@ def deserialize_json(data: dict) -> ScoringConfiguration:
         import capo_resiliencehubv2.types.scoring_configuration_source
 
         out["source"] = (
-            capo_resiliencehubv2.types.scoring_configuration_source.deserialize_json(
+            capo_resiliencehubv2.types.scoring_configuration_source._deserialize_json(
                 data["source"]
             )
         )
     if data.get("signals") is not None:
         import capo_resiliencehubv2.types.scoring_signals
 
-        out["signals"] = capo_resiliencehubv2.types.scoring_signals.deserialize_json(
+        out["signals"] = capo_resiliencehubv2.types.scoring_signals._deserialize_json(
             data["signals"]
         )
     if data.get("scoreThresholds") is not None:
         import capo_resiliencehubv2.types.score_thresholds
 
         out["score_thresholds"] = (
-            capo_resiliencehubv2.types.score_thresholds.deserialize_json(
+            capo_resiliencehubv2.types.score_thresholds._deserialize_json(
                 data["scoreThresholds"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> ScoringConfiguration:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

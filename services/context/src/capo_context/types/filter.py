@@ -27,32 +27,32 @@ class Filter(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Filter) -> dict:
+def _serialize_cbor(value: Filter) -> dict:
     out: dict = {}
     if "file_type" in value:
         out["fileType"] = value["file_type"]
     if "exclude_tags" in value:
         import capo_context.types.tag_set
 
-        out["excludeTags"] = capo_context.types.tag_set.serialize_cbor(
+        out["excludeTags"] = capo_context.types.tag_set._serialize_cbor(
             value["exclude_tags"]
         )
     if "include_tags" in value:
         import capo_context.types.tag_set
 
-        out["includeTags"] = capo_context.types.tag_set.serialize_cbor(
+        out["includeTags"] = capo_context.types.tag_set._serialize_cbor(
             value["include_tags"]
         )
     if "updated_after" in value:
         import capo_context.types._prelude.timestamp
 
-        out["updatedAfter"] = capo_context.types._prelude.timestamp.serialize_cbor(
+        out["updatedAfter"] = capo_context.types._prelude.timestamp._serialize_cbor(
             value["updated_after"]
         )
     if "created_after" in value:
         import capo_context.types._prelude.timestamp
 
-        out["createdAfter"] = capo_context.types._prelude.timestamp.serialize_cbor(
+        out["createdAfter"] = capo_context.types._prelude.timestamp._serialize_cbor(
             value["created_after"]
         )
     if "max_document_size_bytes" in value:
@@ -60,32 +60,32 @@ def serialize_cbor(value: Filter) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Filter:
+def _deserialize_cbor(data: dict) -> Filter:
     out: Filter = {}  # type: ignore[typeddict-item]
     if data.get("fileType") is not None:
         out["file_type"] = data["fileType"]
     if data.get("excludeTags") is not None:
         import capo_context.types.tag_set
 
-        out["exclude_tags"] = capo_context.types.tag_set.deserialize_cbor(
+        out["exclude_tags"] = capo_context.types.tag_set._deserialize_cbor(
             data["excludeTags"]
         )
     if data.get("includeTags") is not None:
         import capo_context.types.tag_set
 
-        out["include_tags"] = capo_context.types.tag_set.deserialize_cbor(
+        out["include_tags"] = capo_context.types.tag_set._deserialize_cbor(
             data["includeTags"]
         )
     if data.get("updatedAfter") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_after"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_after"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAfter"]
         )
     if data.get("createdAfter") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["created_after"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["created_after"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["createdAfter"]
         )
     if data.get("maxDocumentSizeBytes") is not None:

@@ -41,7 +41,7 @@ class Operation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Operation:
+def _deserialize_aws_json_1_1(data: dict) -> Operation:
     out: Operation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> Operation:
         import capo_servicediscovery.types.operation_type
 
         out["type"] = (
-            capo_servicediscovery.types.operation_type.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.operation_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> Operation:
         import capo_servicediscovery.types.operation_status
 
         out["status"] = (
-            capo_servicediscovery.types.operation_status.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.operation_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> Operation:
         import capo_servicediscovery.types.timestamp
 
         out["create_date"] = (
-            capo_servicediscovery.types.timestamp.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.timestamp._deserialize_aws_json_1_1(
                 data["CreateDate"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> Operation:
         import capo_servicediscovery.types.timestamp
 
         out["update_date"] = (
-            capo_servicediscovery.types.timestamp.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.timestamp._deserialize_aws_json_1_1(
                 data["UpdateDate"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> Operation:
         import capo_servicediscovery.types.operation_targets_map
 
         out["targets"] = (
-            capo_servicediscovery.types.operation_targets_map.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.operation_targets_map._deserialize_aws_json_1_1(
                 data["Targets"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> Operation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Operation:
+def _deserialize_cbor(data: dict) -> Operation:
     out: Operation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -104,13 +104,13 @@ def deserialize_cbor(data: dict) -> Operation:
     if data.get("Type") is not None:
         import capo_servicediscovery.types.operation_type
 
-        out["type"] = capo_servicediscovery.types.operation_type.deserialize_cbor(
+        out["type"] = capo_servicediscovery.types.operation_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Status") is not None:
         import capo_servicediscovery.types.operation_status
 
-        out["status"] = capo_servicediscovery.types.operation_status.deserialize_cbor(
+        out["status"] = capo_servicediscovery.types.operation_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("ErrorMessage") is not None:
@@ -120,20 +120,20 @@ def deserialize_cbor(data: dict) -> Operation:
     if data.get("CreateDate") is not None:
         import capo_servicediscovery.types.timestamp
 
-        out["create_date"] = capo_servicediscovery.types.timestamp.deserialize_cbor(
+        out["create_date"] = capo_servicediscovery.types.timestamp._deserialize_cbor(
             data["CreateDate"]
         )
     if data.get("UpdateDate") is not None:
         import capo_servicediscovery.types.timestamp
 
-        out["update_date"] = capo_servicediscovery.types.timestamp.deserialize_cbor(
+        out["update_date"] = capo_servicediscovery.types.timestamp._deserialize_cbor(
             data["UpdateDate"]
         )
     if data.get("Targets") is not None:
         import capo_servicediscovery.types.operation_targets_map
 
         out["targets"] = (
-            capo_servicediscovery.types.operation_targets_map.deserialize_cbor(
+            capo_servicediscovery.types.operation_targets_map._deserialize_cbor(
                 data["Targets"]
             )
         )

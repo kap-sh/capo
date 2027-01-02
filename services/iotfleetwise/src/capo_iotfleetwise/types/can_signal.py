@@ -35,7 +35,7 @@ class CanSignal(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CanSignal) -> dict:
+def _serialize_aws_json_1_0(value: CanSignal) -> dict:
     out: dict = {}
     out["messageId"] = value.get("message_id", 0)
     out["isBigEndian"] = value.get("is_big_endian", False)
@@ -66,14 +66,14 @@ def serialize_aws_json_1_0(value: CanSignal) -> dict:
         import capo_iotfleetwise.types.signal_value_type
 
         out["signalValueType"] = (
-            capo_iotfleetwise.types.signal_value_type.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_value_type._serialize_aws_json_1_0(
                 value["signal_value_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CanSignal:
+def _deserialize_aws_json_1_0(data: dict) -> CanSignal:
     out: CanSignal = {}  # type: ignore[typeddict-item]
     if data.get("messageId") is not None:
         out["message_id"] = data["messageId"]
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_0(data: dict) -> CanSignal:
         import capo_iotfleetwise.types.signal_value_type
 
         out["signal_value_type"] = (
-            capo_iotfleetwise.types.signal_value_type.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_value_type._deserialize_aws_json_1_0(
                 data["signalValueType"]
             )
         )

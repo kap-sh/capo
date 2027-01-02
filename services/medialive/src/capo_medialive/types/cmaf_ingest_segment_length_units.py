@@ -10,9 +10,9 @@ CmafIngestSegmentLengthUnits: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafIngestSegmentLengthUnits) -> str:
+def _serialize_json(value: CmafIngestSegmentLengthUnits) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafIngestSegmentLengthUnits:
+def _deserialize_json(data: str) -> CmafIngestSegmentLengthUnits:
     return cast(CmafIngestSegmentLengthUnits, data)

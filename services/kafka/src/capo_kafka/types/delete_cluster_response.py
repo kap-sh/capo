@@ -17,12 +17,12 @@ class DeleteClusterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteClusterResponse:
+def _deserialize_json(data: dict) -> DeleteClusterResponse:
     out: DeleteClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]
     if data.get("state") is not None:
         import capo_kafka.types.cluster_state
 
-        out["state"] = capo_kafka.types.cluster_state.deserialize_json(data["state"])
+        out["state"] = capo_kafka.types.cluster_state._deserialize_json(data["state"])
     return out

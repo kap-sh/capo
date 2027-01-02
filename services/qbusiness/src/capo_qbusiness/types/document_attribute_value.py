@@ -40,7 +40,7 @@ DocumentAttributeValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAttributeValue) -> dict:
+def _serialize_json(value: DocumentAttributeValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DocumentAttributeValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: DocumentAttributeValue) -> dict:
         import capo_qbusiness.types.document_attribute_string_list_value
 
         return {
-            "stringListValue": capo_qbusiness.types.document_attribute_string_list_value.serialize_json(
+            "stringListValue": capo_qbusiness.types.document_attribute_string_list_value._serialize_json(
                 value["stringListValue"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: DocumentAttributeValue) -> dict:
         import capo_qbusiness.types.timestamp
 
         return {
-            "dateValue": capo_qbusiness.types.timestamp.serialize_json(
+            "dateValue": capo_qbusiness.types.timestamp._serialize_json(
                 value["dateValue"]
             )
         }
@@ -69,14 +69,14 @@ def serialize_json(value: DocumentAttributeValue) -> dict:
         raise SerializationError("DocumentAttributeValue: no variant present")
 
 
-def deserialize_json(data: dict) -> DocumentAttributeValue:
+def _deserialize_json(data: dict) -> DocumentAttributeValue:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     elif data.get("stringListValue") is not None:
         import capo_qbusiness.types.document_attribute_string_list_value
 
         return {
-            "stringListValue": capo_qbusiness.types.document_attribute_string_list_value.deserialize_json(
+            "stringListValue": capo_qbusiness.types.document_attribute_string_list_value._deserialize_json(
                 data["stringListValue"]
             )
         }
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> DocumentAttributeValue:
         import capo_qbusiness.types.timestamp
 
         return {
-            "dateValue": capo_qbusiness.types.timestamp.deserialize_json(
+            "dateValue": capo_qbusiness.types.timestamp._deserialize_json(
                 data["dateValue"]
             )
         }

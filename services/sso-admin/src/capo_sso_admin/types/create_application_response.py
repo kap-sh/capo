@@ -22,7 +22,7 @@ class CreateApplicationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateApplicationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateApplicationResponse:
     out: CreateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArn") is not None:
         out["application_arn"] = data["ApplicationArn"]

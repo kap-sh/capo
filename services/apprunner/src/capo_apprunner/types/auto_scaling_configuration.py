@@ -56,7 +56,7 @@ class AutoScalingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutoScalingConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> AutoScalingConfiguration:
     out: AutoScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AutoScalingConfigurationArn") is not None:
         out["auto_scaling_configuration_arn"] = data["AutoScalingConfigurationArn"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingConfiguration:
         import capo_apprunner.types.auto_scaling_configuration_status
 
         out["status"] = (
-            capo_apprunner.types.auto_scaling_configuration_status.deserialize_aws_json_1_0(
+            capo_apprunner.types.auto_scaling_configuration_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -85,13 +85,13 @@ def deserialize_aws_json_1_0(data: dict) -> AutoScalingConfiguration:
     if data.get("CreatedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["created_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("DeletedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["deleted_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["deleted_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["DeletedAt"]
         )
     if data.get("HasAssociatedService") is not None:

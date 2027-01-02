@@ -9,9 +9,9 @@ RecursiveLoop: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecursiveLoop) -> str:
+def _serialize_json(value: RecursiveLoop) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RecursiveLoop:
+def _deserialize_json(data: str) -> RecursiveLoop:
     return cast(RecursiveLoop, data)

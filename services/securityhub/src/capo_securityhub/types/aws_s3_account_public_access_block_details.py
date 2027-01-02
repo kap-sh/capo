@@ -20,7 +20,7 @@ class AwsS3AccountPublicAccessBlockDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3AccountPublicAccessBlockDetails) -> dict:
+def _serialize_json(value: AwsS3AccountPublicAccessBlockDetails) -> dict:
     out: dict = {}
     if "block_public_acls" in value:
         out["BlockPublicAcls"] = value["block_public_acls"]
@@ -33,7 +33,7 @@ def serialize_json(value: AwsS3AccountPublicAccessBlockDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3AccountPublicAccessBlockDetails:
+def _deserialize_json(data: dict) -> AwsS3AccountPublicAccessBlockDetails:
     out: AwsS3AccountPublicAccessBlockDetails = {}  # type: ignore[typeddict-item]
     if data.get("BlockPublicAcls") is not None:
         out["block_public_acls"] = data["BlockPublicAcls"]

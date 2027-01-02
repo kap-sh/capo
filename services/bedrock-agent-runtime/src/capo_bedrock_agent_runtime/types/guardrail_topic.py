@@ -23,7 +23,7 @@ class GuardrailTopic(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailTopic:
+def _deserialize_json(data: dict) -> GuardrailTopic:
     out: GuardrailTopic = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> GuardrailTopic:
         import capo_bedrock_agent_runtime.types.guardrail_topic_type
 
         out["type"] = (
-            capo_bedrock_agent_runtime.types.guardrail_topic_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_topic_type._deserialize_json(
                 data["type"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GuardrailTopic:
         import capo_bedrock_agent_runtime.types.guardrail_topic_policy_action
 
         out["action"] = (
-            capo_bedrock_agent_runtime.types.guardrail_topic_policy_action.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_topic_policy_action._deserialize_json(
                 data["action"]
             )
         )

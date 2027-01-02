@@ -11,7 +11,7 @@ FirewallRuleDomains: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FirewallRuleDomains:
+def _deserialize_aws_json_1_1(data: list) -> FirewallRuleDomains:
     import capo_route53resolver.types.firewall_rule_domain
 
     out: FirewallRuleDomains = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FirewallRuleDomains:
         if item is None:
             continue
         out.append(
-            capo_route53resolver.types.firewall_rule_domain.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_domain._deserialize_aws_json_1_1(
                 item
             )
         )

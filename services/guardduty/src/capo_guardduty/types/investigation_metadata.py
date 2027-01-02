@@ -17,12 +17,12 @@ class InvestigationMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvestigationMetadata:
+def _deserialize_json(data: dict) -> InvestigationMetadata:
     out: InvestigationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
     if data.get("product") is not None:
         import capo_guardduty.types.product
 
-        out["product"] = capo_guardduty.types.product.deserialize_json(data["product"])
+        out["product"] = capo_guardduty.types.product._deserialize_json(data["product"])
     return out

@@ -9,9 +9,9 @@ ProcessingS3UploadMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingS3UploadMode) -> str:
+def _serialize_aws_json_1_1(value: ProcessingS3UploadMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ProcessingS3UploadMode:
+def _deserialize_aws_json_1_1(data: str) -> ProcessingS3UploadMode:
     return cast(ProcessingS3UploadMode, data)

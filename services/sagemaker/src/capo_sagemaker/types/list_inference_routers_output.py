@@ -19,13 +19,13 @@ class ListInferenceRoutersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInferenceRoutersOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListInferenceRoutersOutput:
     out: ListInferenceRoutersOutput = {}  # type: ignore[typeddict-item]
     if data.get("InferenceRouters") is not None:
         import capo_sagemaker.types.inference_router_summary_list
 
         out["inference_routers"] = (
-            capo_sagemaker.types.inference_router_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_router_summary_list._deserialize_aws_json_1_1(
                 data["InferenceRouters"]
             )
         )

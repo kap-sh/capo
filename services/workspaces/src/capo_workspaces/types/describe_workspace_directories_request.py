@@ -32,13 +32,13 @@ class DescribeWorkspaceDirectoriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspaceDirectoriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWorkspaceDirectoriesRequest) -> dict:
     out: dict = {}
     if "directory_ids" in value:
         import capo_workspaces.types.directory_id_list
 
         out["DirectoryIds"] = (
-            capo_workspaces.types.directory_id_list.serialize_aws_json_1_1(
+            capo_workspaces.types.directory_id_list._serialize_aws_json_1_1(
                 value["directory_ids"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: DescribeWorkspaceDirectoriesRequest) -> dict:
         import capo_workspaces.types.workspace_directory_name_list
 
         out["WorkspaceDirectoryNames"] = (
-            capo_workspaces.types.workspace_directory_name_list.serialize_aws_json_1_1(
+            capo_workspaces.types.workspace_directory_name_list._serialize_aws_json_1_1(
                 value["workspace_directory_names"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: DescribeWorkspaceDirectoriesRequest) -> dict:
         import capo_workspaces.types.describe_workspace_directories_filter_list
 
         out["Filters"] = (
-            capo_workspaces.types.describe_workspace_directories_filter_list.serialize_aws_json_1_1(
+            capo_workspaces.types.describe_workspace_directories_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -66,19 +66,19 @@ def serialize_aws_json_1_1(value: DescribeWorkspaceDirectoriesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspaceDirectoriesRequest) -> dict:
+def _serialize_cbor(value: DescribeWorkspaceDirectoriesRequest) -> dict:
     out: dict = {}
     if "directory_ids" in value:
         import capo_workspaces.types.directory_id_list
 
-        out["DirectoryIds"] = capo_workspaces.types.directory_id_list.serialize_cbor(
+        out["DirectoryIds"] = capo_workspaces.types.directory_id_list._serialize_cbor(
             value["directory_ids"]
         )
     if "workspace_directory_names" in value:
         import capo_workspaces.types.workspace_directory_name_list
 
         out["WorkspaceDirectoryNames"] = (
-            capo_workspaces.types.workspace_directory_name_list.serialize_cbor(
+            capo_workspaces.types.workspace_directory_name_list._serialize_cbor(
                 value["workspace_directory_names"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_cbor(value: DescribeWorkspaceDirectoriesRequest) -> dict:
         import capo_workspaces.types.describe_workspace_directories_filter_list
 
         out["Filters"] = (
-            capo_workspaces.types.describe_workspace_directories_filter_list.serialize_cbor(
+            capo_workspaces.types.describe_workspace_directories_filter_list._serialize_cbor(
                 value["filters"]
             )
         )

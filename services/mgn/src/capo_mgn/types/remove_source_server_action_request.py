@@ -20,7 +20,7 @@ class RemoveSourceServerActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveSourceServerActionRequest) -> dict:
+def _serialize_json(value: RemoveSourceServerActionRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     out["actionID"] = value["action_id"]

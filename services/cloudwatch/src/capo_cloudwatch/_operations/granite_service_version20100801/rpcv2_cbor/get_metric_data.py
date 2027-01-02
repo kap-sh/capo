@@ -33,7 +33,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidNextToken":
-            raise capo_cloudwatch.errors.invalid_next_token.InvalidNextToken.from_cbor(
+            raise capo_cloudwatch.errors.invalid_next_token.InvalidNextToken._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -44,7 +44,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.get_metric_data_output.GetMetricDataOutput:
     out: capo_cloudwatch.types.get_metric_data_output.GetMetricDataOutput = (
-        capo_cloudwatch.types.get_metric_data_output.deserialize_cbor(
+        capo_cloudwatch.types.get_metric_data_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -55,7 +55,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.get_metric_data_output.GetMetricDataOutput:
     out: capo_cloudwatch.types.get_metric_data_output.GetMetricDataOutput = (
-        capo_cloudwatch.types.get_metric_data_output.deserialize_cbor(
+        capo_cloudwatch.types.get_metric_data_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -111,7 +111,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_cloudwatch.types.get_metric_data_input.serialize_cbor(input_)
+        capo_cloudwatch.types.get_metric_data_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

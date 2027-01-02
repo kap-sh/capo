@@ -19,13 +19,13 @@ class ListPositionConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPositionConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListPositionConfigurationsResponse:
     out: ListPositionConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("PositionConfigurationList") is not None:
         import capo_iot_wireless.types.position_configuration_list
 
         out["position_configuration_list"] = (
-            capo_iot_wireless.types.position_configuration_list.deserialize_json(
+            capo_iot_wireless.types.position_configuration_list._deserialize_json(
                 data["PositionConfigurationList"]
             )
         )

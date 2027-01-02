@@ -52,7 +52,7 @@ class CreateKnowledgeBaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
+def _serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
     out: dict = {}
     out["KnowledgeBaseId"] = value["knowledge_base_id"]
     out["Name"] = value["name"]
@@ -60,7 +60,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
     import capo_quicksight.types.knowledge_base_configuration
 
     out["KnowledgeBaseConfiguration"] = (
-        capo_quicksight.types.knowledge_base_configuration.serialize_json(
+        capo_quicksight.types.knowledge_base_configuration._serialize_json(
             value["knowledge_base_configuration"]
         )
     )
@@ -70,7 +70,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_quicksight.types.resource_permission_list
 
         out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
+            capo_quicksight.types.resource_permission_list._serialize_json(
                 value["permissions"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_quicksight.types.media_extraction_configuration
 
         out["MediaExtractionConfiguration"] = (
-            capo_quicksight.types.media_extraction_configuration.serialize_json(
+            capo_quicksight.types.media_extraction_configuration._serialize_json(
                 value["media_extraction_configuration"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_quicksight.types.access_control_configuration
 
         out["AccessControlConfiguration"] = (
-            capo_quicksight.types.access_control_configuration.serialize_json(
+            capo_quicksight.types.access_control_configuration._serialize_json(
                 value["access_control_configuration"]
             )
         )
@@ -95,11 +95,11 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateKnowledgeBaseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateKnowledgeBaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base_configuration" in value:
         out["knowledge_base_configuration"] = "*** Sensitive Data Redacted ***"

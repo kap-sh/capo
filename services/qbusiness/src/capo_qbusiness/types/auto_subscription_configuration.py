@@ -21,31 +21,33 @@ class AutoSubscriptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoSubscriptionConfiguration) -> dict:
+def _serialize_json(value: AutoSubscriptionConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.auto_subscription_status
 
-    out["autoSubscribe"] = capo_qbusiness.types.auto_subscription_status.serialize_json(
-        value["auto_subscribe"]
+    out["autoSubscribe"] = (
+        capo_qbusiness.types.auto_subscription_status._serialize_json(
+            value["auto_subscribe"]
+        )
     )
     if "default_subscription_type" in value:
         import capo_qbusiness.types.subscription_type
 
         out["defaultSubscriptionType"] = (
-            capo_qbusiness.types.subscription_type.serialize_json(
+            capo_qbusiness.types.subscription_type._serialize_json(
                 value["default_subscription_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutoSubscriptionConfiguration:
+def _deserialize_json(data: dict) -> AutoSubscriptionConfiguration:
     out: AutoSubscriptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("autoSubscribe") is not None:
         import capo_qbusiness.types.auto_subscription_status
 
         out["auto_subscribe"] = (
-            capo_qbusiness.types.auto_subscription_status.deserialize_json(
+            capo_qbusiness.types.auto_subscription_status._deserialize_json(
                 data["autoSubscribe"]
             )
         )
@@ -59,7 +61,7 @@ def deserialize_json(data: dict) -> AutoSubscriptionConfiguration:
         import capo_qbusiness.types.subscription_type
 
         out["default_subscription_type"] = (
-            capo_qbusiness.types.subscription_type.deserialize_json(
+            capo_qbusiness.types.subscription_type._deserialize_json(
                 data["defaultSubscriptionType"]
             )
         )

@@ -30,12 +30,12 @@ class RestoreTestingPlanForList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreTestingPlanForList:
+def _deserialize_json(data: dict) -> RestoreTestingPlanForList:
     out: RestoreTestingPlanForList = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         import capo_backup.types._prelude.timestamp
 
-        out["creation_time"] = capo_backup.types._prelude.timestamp.deserialize_json(
+        out["creation_time"] = capo_backup.types._prelude.timestamp._deserialize_json(
             data["CreationTime"]
         )
     else:
@@ -48,15 +48,17 @@ def deserialize_json(data: dict) -> RestoreTestingPlanForList:
         import capo_backup.types._prelude.timestamp
 
         out["last_execution_time"] = (
-            capo_backup.types._prelude.timestamp.deserialize_json(
+            capo_backup.types._prelude.timestamp._deserialize_json(
                 data["LastExecutionTime"]
             )
         )
     if data.get("LastUpdateTime") is not None:
         import capo_backup.types._prelude.timestamp
 
-        out["last_update_time"] = capo_backup.types._prelude.timestamp.deserialize_json(
-            data["LastUpdateTime"]
+        out["last_update_time"] = (
+            capo_backup.types._prelude.timestamp._deserialize_json(
+                data["LastUpdateTime"]
+            )
         )
     if data.get("RestoreTestingPlanArn") is not None:
         out["restore_testing_plan_arn"] = data["RestoreTestingPlanArn"]

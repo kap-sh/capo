@@ -14,19 +14,19 @@ class ScheduleRunResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScheduleRunResult:
+def _deserialize_aws_json_1_1(data: dict) -> ScheduleRunResult:
     out: ScheduleRunResult = {}  # type: ignore[typeddict-item]
     if data.get("run") is not None:
         import capo_device_farm.types.run
 
-        out["run"] = capo_device_farm.types.run.deserialize_aws_json_1_1(data["run"])
+        out["run"] = capo_device_farm.types.run._deserialize_aws_json_1_1(data["run"])
     return out
 
 
-def redact_sensitive(value: ScheduleRunResult) -> dict[str, Any]:
+def _redact_sensitive(value: ScheduleRunResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "run" in value:
         import capo_device_farm.types.run
 
-        out["run"] = capo_device_farm.types.run.redact_sensitive(value["run"])
+        out["run"] = capo_device_farm.types.run._redact_sensitive(value["run"])
     return out

@@ -13,13 +13,13 @@ class DescribeCostCategoryDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCostCategoryDefinitionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCostCategoryDefinitionResponse:
     out: DescribeCostCategoryDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CostCategory") is not None:
         import capo_cost_explorer.types.cost_category
 
         out["cost_category"] = (
-            capo_cost_explorer.types.cost_category.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category._deserialize_aws_json_1_1(
                 data["CostCategory"]
             )
         )

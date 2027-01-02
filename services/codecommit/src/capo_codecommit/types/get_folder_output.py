@@ -33,7 +33,7 @@ class GetFolderOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetFolderOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetFolderOutput:
     out: GetFolderOutput = {}  # type: ignore[typeddict-item]
     if data.get("commitId") is not None:
         out["commit_id"] = data["commitId"]
@@ -48,20 +48,22 @@ def deserialize_aws_json_1_1(data: dict) -> GetFolderOutput:
     if data.get("subFolders") is not None:
         import capo_codecommit.types.folder_list
 
-        out["sub_folders"] = capo_codecommit.types.folder_list.deserialize_aws_json_1_1(
-            data["subFolders"]
+        out["sub_folders"] = (
+            capo_codecommit.types.folder_list._deserialize_aws_json_1_1(
+                data["subFolders"]
+            )
         )
     if data.get("files") is not None:
         import capo_codecommit.types.file_list
 
-        out["files"] = capo_codecommit.types.file_list.deserialize_aws_json_1_1(
+        out["files"] = capo_codecommit.types.file_list._deserialize_aws_json_1_1(
             data["files"]
         )
     if data.get("symbolicLinks") is not None:
         import capo_codecommit.types.symbolic_link_list
 
         out["symbolic_links"] = (
-            capo_codecommit.types.symbolic_link_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.symbolic_link_list._deserialize_aws_json_1_1(
                 data["symbolicLinks"]
             )
         )
@@ -69,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetFolderOutput:
         import capo_codecommit.types.sub_module_list
 
         out["sub_modules"] = (
-            capo_codecommit.types.sub_module_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.sub_module_list._deserialize_aws_json_1_1(
                 data["subModules"]
             )
         )

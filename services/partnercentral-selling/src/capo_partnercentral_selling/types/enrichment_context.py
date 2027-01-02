@@ -21,13 +21,13 @@ class EnrichmentContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EnrichmentContext:
+def _deserialize_aws_json_1_0(data: dict) -> EnrichmentContext:
     out: EnrichmentContext = {}  # type: ignore[typeddict-item]
     if data.get("ProspectingResultAws") is not None:
         import capo_partnercentral_selling.types.invitation_prospecting_result_aws
 
         out["prospecting_result_aws"] = (
-            capo_partnercentral_selling.types.invitation_prospecting_result_aws.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.invitation_prospecting_result_aws._deserialize_aws_json_1_0(
                 data["ProspectingResultAws"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_aws_json_1_0(data: dict) -> EnrichmentContext:
         import capo_partnercentral_selling.types.lead_insights
 
         out["lead_insights"] = (
-            capo_partnercentral_selling.types.lead_insights.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.lead_insights._deserialize_aws_json_1_0(
                 data["LeadInsights"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EnrichmentContext) -> dict[str, Any]:
+def _redact_sensitive(value: EnrichmentContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "prospecting_result_aws" in value:
         import capo_partnercentral_selling.types.invitation_prospecting_result_aws
 
         out["prospecting_result_aws"] = (
-            capo_partnercentral_selling.types.invitation_prospecting_result_aws.redact_sensitive(
+            capo_partnercentral_selling.types.invitation_prospecting_result_aws._redact_sensitive(
                 value["prospecting_result_aws"]
             )
         )

@@ -22,14 +22,14 @@ class DescribeSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSettingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSettingsRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "status" in value:
         import capo_directory_service.types.directory_configuration_status
 
         out["Status"] = (
-            capo_directory_service.types.directory_configuration_status.serialize_aws_json_1_1(
+            capo_directory_service.types.directory_configuration_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: DescribeSettingsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeSettingsRequest) -> dict:
+def _serialize_cbor(value: DescribeSettingsRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "status" in value:
         import capo_directory_service.types.directory_configuration_status
 
         out["Status"] = (
-            capo_directory_service.types.directory_configuration_status.serialize_cbor(
+            capo_directory_service.types.directory_configuration_status._serialize_cbor(
                 value["status"]
             )
         )

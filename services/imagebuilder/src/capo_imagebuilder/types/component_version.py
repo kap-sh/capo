@@ -47,7 +47,7 @@ class ComponentVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentVersion:
+def _deserialize_json(data: dict) -> ComponentVersion:
     out: ComponentVersion = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -60,21 +60,21 @@ def deserialize_json(data: dict) -> ComponentVersion:
     if data.get("platform") is not None:
         import capo_imagebuilder.types.platform
 
-        out["platform"] = capo_imagebuilder.types.platform.deserialize_json(
+        out["platform"] = capo_imagebuilder.types.platform._deserialize_json(
             data["platform"]
         )
     if data.get("supportedOsVersions") is not None:
         import capo_imagebuilder.types.os_version_list
 
         out["supported_os_versions"] = (
-            capo_imagebuilder.types.os_version_list.deserialize_json(
+            capo_imagebuilder.types.os_version_list._deserialize_json(
                 data["supportedOsVersions"]
             )
         )
     if data.get("type") is not None:
         import capo_imagebuilder.types.component_type
 
-        out["type"] = capo_imagebuilder.types.component_type.deserialize_json(
+        out["type"] = capo_imagebuilder.types.component_type._deserialize_json(
             data["type"]
         )
     if data.get("owner") is not None:
@@ -84,14 +84,14 @@ def deserialize_json(data: dict) -> ComponentVersion:
     if data.get("status") is not None:
         import capo_imagebuilder.types.component_status
 
-        out["status"] = capo_imagebuilder.types.component_status.deserialize_json(
+        out["status"] = capo_imagebuilder.types.component_status._deserialize_json(
             data["status"]
         )
     if data.get("productCodes") is not None:
         import capo_imagebuilder.types.product_code_list
 
         out["product_codes"] = (
-            capo_imagebuilder.types.product_code_list.deserialize_json(
+            capo_imagebuilder.types.product_code_list._deserialize_json(
                 data["productCodes"]
             )
         )

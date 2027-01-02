@@ -14,14 +14,14 @@ class AccountConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountConfiguration) -> dict:
+def _serialize_json(value: AccountConfiguration) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AccountConfiguration:
+def _deserialize_json(data: dict) -> AccountConfiguration:
     out: AccountConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]

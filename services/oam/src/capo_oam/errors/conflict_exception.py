@@ -13,7 +13,7 @@ class ConflictException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConflictException_:
+def _deserialize_json(data: dict) -> ConflictException_:
     out: ConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -43,10 +43,10 @@ class ConflictException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ConflictException":
-        out = deserialize_json(data)
+        out = _deserialize_json(data)
         if "x-amzn-ErrorType" in response.headers:
             out["amzn_error_type"] = response.headers["x-amzn-ErrorType"]
         return cls(out, message, response=response)

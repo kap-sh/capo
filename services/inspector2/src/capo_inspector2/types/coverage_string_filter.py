@@ -19,7 +19,7 @@ class CoverageStringFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageStringFilter) -> dict:
+def _serialize_json(value: CoverageStringFilter) -> dict:
     out: dict = {}
     out["comparison"] = value["comparison"]
     out["value"] = value["value"]

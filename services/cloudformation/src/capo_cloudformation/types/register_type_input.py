@@ -33,14 +33,14 @@ class RegisterTypeInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RegisterTypeInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "type" in value:
         import capo_cloudformation.types.registry_type
 
-        capo_cloudformation.types.registry_type.serialize_query(
+        capo_cloudformation.types.registry_type._serialize_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
     if "type_name" in value:
@@ -52,7 +52,7 @@ def serialize_query(
     if "logging_config" in value:
         import capo_cloudformation.types.logging_config
 
-        capo_cloudformation.types.logging_config.serialize_query(
+        capo_cloudformation.types.logging_config._serialize_query(
             value["logging_config"], pairs, f"{key_prefix}LoggingConfig"
         )
     if "execution_role_arn" in value:

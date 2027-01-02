@@ -21,7 +21,7 @@ class EvaluateOnExit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluateOnExit) -> dict:
+def _serialize_json(value: EvaluateOnExit) -> dict:
     out: dict = {}
     if "on_status_reason" in value:
         out["onStatusReason"] = value["on_status_reason"]
@@ -32,11 +32,11 @@ def serialize_json(value: EvaluateOnExit) -> dict:
     if "action" in value:
         import capo_batch.types.retry_action
 
-        out["action"] = capo_batch.types.retry_action.serialize_json(value["action"])
+        out["action"] = capo_batch.types.retry_action._serialize_json(value["action"])
     return out
 
 
-def deserialize_json(data: dict) -> EvaluateOnExit:
+def _deserialize_json(data: dict) -> EvaluateOnExit:
     out: EvaluateOnExit = {}  # type: ignore[typeddict-item]
     if data.get("onStatusReason") is not None:
         out["on_status_reason"] = data["onStatusReason"]
@@ -47,5 +47,5 @@ def deserialize_json(data: dict) -> EvaluateOnExit:
     if data.get("action") is not None:
         import capo_batch.types.retry_action
 
-        out["action"] = capo_batch.types.retry_action.deserialize_json(data["action"])
+        out["action"] = capo_batch.types.retry_action._deserialize_json(data["action"])
     return out

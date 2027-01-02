@@ -7,7 +7,7 @@ OntologyInductionDocumentContent: TypeAlias = bytes
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(
+def _serialize_cbor(
     value: OntologyInductionDocumentContent,
 ) -> OntologyInductionDocumentContent:
     return value

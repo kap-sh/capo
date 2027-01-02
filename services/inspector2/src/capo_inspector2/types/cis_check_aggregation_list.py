@@ -11,12 +11,12 @@ CisCheckAggregationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CisCheckAggregationList:
+def _deserialize_json(data: list) -> CisCheckAggregationList:
     import capo_inspector2.types.cis_check_aggregation
 
     out: CisCheckAggregationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.cis_check_aggregation.deserialize_json(item))
+        out.append(capo_inspector2.types.cis_check_aggregation._deserialize_json(item))
     return out

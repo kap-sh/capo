@@ -19,7 +19,7 @@ class RegisterMarketplaceModelEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterMarketplaceModelEndpointRequest) -> dict:
+def _serialize_json(value: RegisterMarketplaceModelEndpointRequest) -> dict:
     out: dict = {}
     out["modelSourceIdentifier"] = value["model_source_identifier"]
     return out

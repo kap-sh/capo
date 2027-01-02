@@ -11,12 +11,12 @@ ImportReadSetSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ImportReadSetSourceList:
+def _deserialize_json(data: list) -> ImportReadSetSourceList:
     import capo_omics.types.import_read_set_source_item
 
     out: ImportReadSetSourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.import_read_set_source_item.deserialize_json(item))
+        out.append(capo_omics.types.import_read_set_source_item._deserialize_json(item))
     return out

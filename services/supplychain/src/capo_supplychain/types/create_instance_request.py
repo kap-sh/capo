@@ -33,7 +33,7 @@ class CreateInstanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateInstanceRequest) -> dict:
+def _serialize_json(value: CreateInstanceRequest) -> dict:
     out: dict = {}
     if "instance_name" in value:
         out["instanceName"] = value["instance_name"]
@@ -46,7 +46,7 @@ def serialize_json(value: CreateInstanceRequest) -> dict:
     if "tags" in value:
         import capo_supplychain.types.tag_map
 
-        out["tags"] = capo_supplychain.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_supplychain.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

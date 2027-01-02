@@ -16,7 +16,7 @@ GroundTruthTurnInput: TypeAlias = GroundTruthTurnInputPromptMember | UnknownUnio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroundTruthTurnInput) -> dict:
+def _serialize_json(value: GroundTruthTurnInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GroundTruthTurnInput: cannot serialize unknown variant {value['$unknown']['name']!r}"

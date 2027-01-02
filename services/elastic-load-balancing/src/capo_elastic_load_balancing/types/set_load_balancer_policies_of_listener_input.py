@@ -24,7 +24,7 @@ class SetLoadBalancerPoliciesOfListenerInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SetLoadBalancerPoliciesOfListenerInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -34,6 +34,6 @@ def serialize_query(
     pairs.append((f"{key_prefix}LoadBalancerPort", str(value["load_balancer_port"])))
     import capo_elastic_load_balancing.types.policy_names
 
-    capo_elastic_load_balancing.types.policy_names.serialize_query(
+    capo_elastic_load_balancing.types.policy_names._serialize_query(
         value["policy_names"], pairs, f"{key_prefix}PolicyNames"
     )

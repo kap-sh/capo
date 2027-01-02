@@ -10,9 +10,9 @@ MarketingSource: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MarketingSource) -> str:
+def _serialize_aws_json_1_0(value: MarketingSource) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> MarketingSource:
+def _deserialize_aws_json_1_0(data: str) -> MarketingSource:
     return cast(MarketingSource, data)

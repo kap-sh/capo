@@ -16,13 +16,13 @@ class ListCheckDetailsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCheckDetailsOutput:
+def _deserialize_json(data: dict) -> ListCheckDetailsOutput:
     out: ListCheckDetailsOutput = {}  # type: ignore[typeddict-item]
     if data.get("CheckDetails") is not None:
         import capo_wellarchitected.types.check_details
 
         out["check_details"] = (
-            capo_wellarchitected.types.check_details.deserialize_json(
+            capo_wellarchitected.types.check_details._deserialize_json(
                 data["CheckDetails"]
             )
         )

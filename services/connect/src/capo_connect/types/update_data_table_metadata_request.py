@@ -31,14 +31,14 @@ class UpdateDataTableMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataTableMetadataRequest) -> dict:
+def _serialize_json(value: UpdateDataTableMetadataRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_connect.types.data_table_lock_level
 
-    out["ValueLockLevel"] = capo_connect.types.data_table_lock_level.serialize_json(
+    out["ValueLockLevel"] = capo_connect.types.data_table_lock_level._serialize_json(
         value["value_lock_level"]
     )
     out["TimeZone"] = value["time_zone"]

@@ -19,13 +19,13 @@ class GetTemporaryGlueFunctionCredentialsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTemporaryGlueFunctionCredentialsRequest) -> dict:
+def _serialize_json(value: GetTemporaryGlueFunctionCredentialsRequest) -> dict:
     out: dict = {}
     out["UserDefinedFunctionArn"] = value["user_defined_function_arn"]
     if "audit_context" in value:
         import capo_lakeformation.types.audit_context
 
-        out["AuditContext"] = capo_lakeformation.types.audit_context.serialize_json(
+        out["AuditContext"] = capo_lakeformation.types.audit_context._serialize_json(
             value["audit_context"]
         )
     return out

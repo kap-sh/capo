@@ -17,20 +17,20 @@ class VpcEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VpcEndpoint) -> dict:
+def _serialize_aws_json_1_0(value: VpcEndpoint) -> dict:
     out: dict = {}
     out["VpcId"] = value["vpc_id"]
     import capo_network_firewall.types.subnet_mappings
 
     out["SubnetMappings"] = (
-        capo_network_firewall.types.subnet_mappings.serialize_aws_json_1_0(
+        capo_network_firewall.types.subnet_mappings._serialize_aws_json_1_0(
             value["subnet_mappings"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> VpcEndpoint:
+def _deserialize_aws_json_1_0(data: dict) -> VpcEndpoint:
     out: VpcEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> VpcEndpoint:
         import capo_network_firewall.types.subnet_mappings
 
         out["subnet_mappings"] = (
-            capo_network_firewall.types.subnet_mappings.deserialize_aws_json_1_0(
+            capo_network_firewall.types.subnet_mappings._deserialize_aws_json_1_0(
                 data["SubnetMappings"]
             )
         )
@@ -50,18 +50,18 @@ def deserialize_aws_json_1_0(data: dict) -> VpcEndpoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VpcEndpoint) -> dict:
+def _serialize_cbor(value: VpcEndpoint) -> dict:
     out: dict = {}
     out["VpcId"] = value["vpc_id"]
     import capo_network_firewall.types.subnet_mappings
 
-    out["SubnetMappings"] = capo_network_firewall.types.subnet_mappings.serialize_cbor(
+    out["SubnetMappings"] = capo_network_firewall.types.subnet_mappings._serialize_cbor(
         value["subnet_mappings"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> VpcEndpoint:
+def _deserialize_cbor(data: dict) -> VpcEndpoint:
     out: VpcEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> VpcEndpoint:
         import capo_network_firewall.types.subnet_mappings
 
         out["subnet_mappings"] = (
-            capo_network_firewall.types.subnet_mappings.deserialize_cbor(
+            capo_network_firewall.types.subnet_mappings._deserialize_cbor(
                 data["SubnetMappings"]
             )
         )

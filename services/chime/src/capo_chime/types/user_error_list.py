@@ -9,12 +9,12 @@ UserErrorList: TypeAlias = list["capo_chime.types.user_error.UserError"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserErrorList:
+def _deserialize_json(data: list) -> UserErrorList:
     import capo_chime.types.user_error
 
     out: UserErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime.types.user_error.deserialize_json(item))
+        out.append(capo_chime.types.user_error._deserialize_json(item))
     return out

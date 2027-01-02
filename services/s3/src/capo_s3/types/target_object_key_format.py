@@ -21,36 +21,36 @@ class TargetObjectKeyFormat(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TargetObjectKeyFormat, parent: Element, tag: str) -> None:
+def _serialize_xml(value: TargetObjectKeyFormat, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "simple_prefix" in value:
         import capo_s3.types.simple_prefix
 
-        capo_s3.types.simple_prefix.serialize_xml(
+        capo_s3.types.simple_prefix._serialize_xml(
             value["simple_prefix"], el, "SimplePrefix"
         )
     if "partitioned_prefix" in value:
         import capo_s3.types.partitioned_prefix
 
-        capo_s3.types.partitioned_prefix.serialize_xml(
+        capo_s3.types.partitioned_prefix._serialize_xml(
             value["partitioned_prefix"], el, "PartitionedPrefix"
         )
 
 
-def deserialize_xml(el: Element) -> TargetObjectKeyFormat:
+def _deserialize_xml(el: Element) -> TargetObjectKeyFormat:
     out: TargetObjectKeyFormat = {}  # type: ignore[typeddict-item]
     child_simple_prefix = el.find("SimplePrefix")
     if child_simple_prefix is not None:
         import capo_s3.types.simple_prefix
 
-        out["simple_prefix"] = capo_s3.types.simple_prefix.deserialize_xml(
+        out["simple_prefix"] = capo_s3.types.simple_prefix._deserialize_xml(
             child_simple_prefix
         )
     child_partitioned_prefix = el.find("PartitionedPrefix")
     if child_partitioned_prefix is not None:
         import capo_s3.types.partitioned_prefix
 
-        out["partitioned_prefix"] = capo_s3.types.partitioned_prefix.deserialize_xml(
+        out["partitioned_prefix"] = capo_s3.types.partitioned_prefix._deserialize_xml(
             child_partitioned_prefix
         )
     return out

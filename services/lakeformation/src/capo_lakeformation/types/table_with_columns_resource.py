@@ -29,7 +29,7 @@ class TableWithColumnsResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableWithColumnsResource) -> dict:
+def _serialize_json(value: TableWithColumnsResource) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -38,19 +38,21 @@ def serialize_json(value: TableWithColumnsResource) -> dict:
     if "column_names" in value:
         import capo_lakeformation.types.column_names
 
-        out["ColumnNames"] = capo_lakeformation.types.column_names.serialize_json(
+        out["ColumnNames"] = capo_lakeformation.types.column_names._serialize_json(
             value["column_names"]
         )
     if "column_wildcard" in value:
         import capo_lakeformation.types.column_wildcard
 
-        out["ColumnWildcard"] = capo_lakeformation.types.column_wildcard.serialize_json(
-            value["column_wildcard"]
+        out["ColumnWildcard"] = (
+            capo_lakeformation.types.column_wildcard._serialize_json(
+                value["column_wildcard"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableWithColumnsResource:
+def _deserialize_json(data: dict) -> TableWithColumnsResource:
     out: TableWithColumnsResource = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -65,14 +67,14 @@ def deserialize_json(data: dict) -> TableWithColumnsResource:
     if data.get("ColumnNames") is not None:
         import capo_lakeformation.types.column_names
 
-        out["column_names"] = capo_lakeformation.types.column_names.deserialize_json(
+        out["column_names"] = capo_lakeformation.types.column_names._deserialize_json(
             data["ColumnNames"]
         )
     if data.get("ColumnWildcard") is not None:
         import capo_lakeformation.types.column_wildcard
 
         out["column_wildcard"] = (
-            capo_lakeformation.types.column_wildcard.deserialize_json(
+            capo_lakeformation.types.column_wildcard._deserialize_json(
                 data["ColumnWildcard"]
             )
         )

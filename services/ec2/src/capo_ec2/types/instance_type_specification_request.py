@@ -21,14 +21,14 @@ class InstanceTypeSpecificationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: InstanceTypeSpecificationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "supported_instance_types" in value:
         import capo_ec2.types.supported_instance_type_request_set
 
-        capo_ec2.types.supported_instance_type_request_set.serialize_ec2_query(
+        capo_ec2.types.supported_instance_type_request_set._serialize_ec2_query(
             value["supported_instance_types"],
             pairs,
             f"{key_prefix}SupportedInstanceType",
@@ -36,7 +36,7 @@ def serialize_ec2_query(
     if "unsupported_instance_types" in value:
         import capo_ec2.types.unsupported_instance_type_request_set
 
-        capo_ec2.types.unsupported_instance_type_request_set.serialize_ec2_query(
+        capo_ec2.types.unsupported_instance_type_request_set._serialize_ec2_query(
             value["unsupported_instance_types"],
             pairs,
             f"{key_prefix}UnsupportedInstanceType",

@@ -8,6 +8,6 @@ class DeleteWhatsAppFlowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWhatsAppFlowOutput:
+def _deserialize_json(data: dict) -> DeleteWhatsAppFlowOutput:
     out: DeleteWhatsAppFlowOutput = {}  # type: ignore[typeddict-item]
     return out

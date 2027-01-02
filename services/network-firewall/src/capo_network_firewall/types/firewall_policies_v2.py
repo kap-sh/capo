@@ -11,7 +11,7 @@ FirewallPoliciesV2: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> FirewallPoliciesV2:
+def _deserialize_aws_json_1_0(data: list) -> FirewallPoliciesV2:
     import capo_network_firewall.types.firewall_policy_v2_metadata
 
     out: FirewallPoliciesV2 = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> FirewallPoliciesV2:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.firewall_policy_v2_metadata.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_policy_v2_metadata._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> FirewallPoliciesV2:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> FirewallPoliciesV2:
+def _deserialize_cbor(data: list) -> FirewallPoliciesV2:
     import capo_network_firewall.types.firewall_policy_v2_metadata
 
     out: FirewallPoliciesV2 = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> FirewallPoliciesV2:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.firewall_policy_v2_metadata.deserialize_cbor(
+            capo_network_firewall.types.firewall_policy_v2_metadata._deserialize_cbor(
                 item
             )
         )

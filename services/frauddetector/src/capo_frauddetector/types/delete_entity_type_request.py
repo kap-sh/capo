@@ -14,7 +14,7 @@ class DeleteEntityTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteEntityTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteEntityTypeRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

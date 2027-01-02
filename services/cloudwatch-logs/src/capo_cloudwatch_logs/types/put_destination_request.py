@@ -23,7 +23,7 @@ class PutDestinationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutDestinationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutDestinationRequest) -> dict:
     out: dict = {}
     out["destinationName"] = value["destination_name"]
     out["targetArn"] = value["target_arn"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: PutDestinationRequest) -> dict:
     if "tags" in value:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

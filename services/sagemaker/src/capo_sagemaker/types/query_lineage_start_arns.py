@@ -11,5 +11,5 @@ QueryLineageStartArns: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryLineageStartArns) -> list:
+def _serialize_aws_json_1_1(value: QueryLineageStartArns) -> list:
     return list(value)

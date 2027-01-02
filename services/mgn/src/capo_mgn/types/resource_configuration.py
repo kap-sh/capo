@@ -14,12 +14,12 @@ class ResourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceConfiguration:
+def _deserialize_json(data: dict) -> ResourceConfiguration:
     out: ResourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("subnet") is not None:
         import capo_mgn.types.subnet_configuration
 
-        out["subnet"] = capo_mgn.types.subnet_configuration.deserialize_json(
+        out["subnet"] = capo_mgn.types.subnet_configuration._deserialize_json(
             data["subnet"]
         )
     return out

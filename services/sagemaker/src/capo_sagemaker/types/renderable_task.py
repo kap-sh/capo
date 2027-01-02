@@ -14,7 +14,7 @@ class RenderableTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RenderableTask) -> dict:
+def _serialize_aws_json_1_1(value: RenderableTask) -> dict:
     out: dict = {}
     if "input" in value:
         out["Input"] = value["input"]

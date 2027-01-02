@@ -33,7 +33,7 @@ class AwsEc2LaunchTemplateDataPlacementDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataPlacementDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataPlacementDetails) -> dict:
     out: dict = {}
     if "affinity" in value:
         out["Affinity"] = value["affinity"]
@@ -54,7 +54,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataPlacementDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataPlacementDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataPlacementDetails:
     out: AwsEc2LaunchTemplateDataPlacementDetails = {}  # type: ignore[typeddict-item]
     if data.get("Affinity") is not None:
         out["affinity"] = data["Affinity"]

@@ -463,7 +463,7 @@ class MediaLiveClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MediaLiveClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -538,7 +538,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptInputDeviceTransfer")
         )
         input_: capo_medialive.types.accept_input_device_transfer_request.AcceptInputDeviceTransferRequest = {
@@ -604,7 +604,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDelete")
         )
         input_: capo_medialive.types.batch_delete_request.BatchDeleteRequest = {}
@@ -668,7 +668,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchStart")
         )
         input_: capo_medialive.types.batch_start_request.BatchStartRequest = {}
@@ -728,7 +728,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchStop")
         )
         input_: capo_medialive.types.batch_stop_request.BatchStopRequest = {}
@@ -790,7 +790,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateSchedule")
         )
         input_: capo_medialive.types.batch_update_schedule_request.BatchUpdateScheduleRequest = {
@@ -847,7 +847,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelInputDeviceTransfer")
         )
         input_: capo_medialive.types.cancel_input_device_transfer_request.CancelInputDeviceTransferRequest = {
@@ -899,7 +899,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ClaimDevice")
         )
         input_: capo_medialive.types.claim_device_request.ClaimDeviceRequest = {}
@@ -1016,7 +1016,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChannel")
         )
         input_: capo_medialive.types.create_channel_request.CreateChannelRequest = {}
@@ -1118,7 +1118,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChannelPlacementGroup")
         )
         input_: capo_medialive.types.create_channel_placement_group_request.CreateChannelPlacementGroupRequest = {
@@ -1222,7 +1222,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCloudWatchAlarmTemplate")
         )
         input_: capo_medialive.types.create_cloud_watch_alarm_template_request.CreateCloudWatchAlarmTemplateRequest = {}
@@ -1310,7 +1310,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCloudWatchAlarmTemplateGroup")
         )
         input_: capo_medialive.types.create_cloud_watch_alarm_template_group_request.CreateCloudWatchAlarmTemplateGroupRequest = {}
@@ -1380,7 +1380,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_medialive.types.create_cluster_request.CreateClusterRequest = {}
@@ -1462,7 +1462,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventBridgeRuleTemplate")
         )
         input_: capo_medialive.types.create_event_bridge_rule_template_request.CreateEventBridgeRuleTemplateRequest = {}
@@ -1536,7 +1536,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventBridgeRuleTemplateGroup")
         )
         input_: capo_medialive.types.create_event_bridge_rule_template_group_request.CreateEventBridgeRuleTemplateGroupRequest = {}
@@ -1643,7 +1643,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInput")
         )
         input_: capo_medialive.types.create_input_request.CreateInputRequest = {}
@@ -1732,7 +1732,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInputSecurityGroup")
         )
         input_: capo_medialive.types.create_input_security_group_request.CreateInputSecurityGroupRequest = {}
@@ -1798,7 +1798,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMultiplex")
         )
         input_: capo_medialive.types.create_multiplex_request.CreateMultiplexRequest = {}
@@ -1867,7 +1867,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMultiplexProgram")
         )
         input_: capo_medialive.types.create_multiplex_program_request.CreateMultiplexProgramRequest = {
@@ -1937,7 +1937,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNetwork")
         )
         input_: capo_medialive.types.create_network_request.CreateNetworkRequest = {}
@@ -2009,7 +2009,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNode")
         )
         input_: capo_medialive.types.create_node_request.CreateNodeRequest = {
@@ -2083,7 +2083,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNodeRegistrationScript")
         )
         input_: capo_medialive.types.create_node_registration_script_request.CreateNodeRegistrationScriptRequest = {
@@ -2150,7 +2150,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePartnerInput")
         )
         input_: capo_medialive.types.create_partner_input_request.CreatePartnerInputRequest = {
@@ -2214,7 +2214,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSdiSource")
         )
         input_: capo_medialive.types.create_sdi_source_request.CreateSdiSourceRequest = {}
@@ -2294,7 +2294,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSignalMap")
         )
         input_: capo_medialive.types.create_signal_map_request.CreateSignalMapRequest = {}
@@ -2355,7 +2355,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTags")
         )
         input_: capo_medialive.types.create_tags_request.CreateTagsRequest = {
@@ -2409,7 +2409,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannel")
         )
         input_: capo_medialive.types.delete_channel_request.DeleteChannelRequest = {
@@ -2463,7 +2463,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannelPlacementGroup")
         )
         input_: capo_medialive.types.delete_channel_placement_group_request.DeleteChannelPlacementGroupRequest = {
@@ -2512,7 +2512,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCloudWatchAlarmTemplate")
         )
         input_: capo_medialive.types.delete_cloud_watch_alarm_template_request.DeleteCloudWatchAlarmTemplateRequest = {
@@ -2560,7 +2560,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCloudWatchAlarmTemplateGroup")
         )
         input_: capo_medialive.types.delete_cloud_watch_alarm_template_group_request.DeleteCloudWatchAlarmTemplateGroupRequest = {
@@ -2612,7 +2612,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_medialive.types.delete_cluster_request.DeleteClusterRequest = {
@@ -2660,7 +2660,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventBridgeRuleTemplate")
         )
         input_: capo_medialive.types.delete_event_bridge_rule_template_request.DeleteEventBridgeRuleTemplateRequest = {
@@ -2708,7 +2708,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventBridgeRuleTemplateGroup")
         )
         input_: capo_medialive.types.delete_event_bridge_rule_template_group_request.DeleteEventBridgeRuleTemplateGroupRequest = {
@@ -2760,7 +2760,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInput")
         )
         input_: capo_medialive.types.delete_input_request.DeleteInputRequest = {
@@ -2811,7 +2811,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInputSecurityGroup")
         )
         input_: capo_medialive.types.delete_input_security_group_request.DeleteInputSecurityGroupRequest = {
@@ -2863,7 +2863,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMultiplex")
         )
         input_: capo_medialive.types.delete_multiplex_request.DeleteMultiplexRequest = {
@@ -2917,7 +2917,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMultiplexProgram")
         )
         input_: capo_medialive.types.delete_multiplex_program_request.DeleteMultiplexProgramRequest = {
@@ -2970,7 +2970,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetwork")
         )
         input_: capo_medialive.types.delete_network_request.DeleteNetworkRequest = {
@@ -3024,7 +3024,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNode")
         )
         input_: capo_medialive.types.delete_node_request.DeleteNodeRequest = {
@@ -3077,7 +3077,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReservation")
         )
         input_: capo_medialive.types.delete_reservation_request.DeleteReservationRequest = {
@@ -3128,7 +3128,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchedule")
         )
         input_: capo_medialive.types.delete_schedule_request.DeleteScheduleRequest = {
@@ -3180,7 +3180,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSdiSource")
         )
         input_: capo_medialive.types.delete_sdi_source_request.DeleteSdiSourceRequest = {
@@ -3228,7 +3228,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSignalMap")
         )
         input_: capo_medialive.types.delete_signal_map_request.DeleteSignalMapRequest = {
@@ -3277,7 +3277,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTags")
         )
         input_: capo_medialive.types.delete_tags_request.DeleteTagsRequest = {
@@ -3323,7 +3323,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountConfiguration")
         )
         input_: capo_medialive.types.describe_account_configuration_request.DescribeAccountConfigurationRequest = {}
@@ -3372,7 +3372,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeChannel")
         )
         input_: capo_medialive.types.describe_channel_request.DescribeChannelRequest = {
@@ -3656,7 +3656,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeChannelPlacementGroup")
         )
         input_: capo_medialive.types.describe_channel_placement_group_request.DescribeChannelPlacementGroupRequest = {
@@ -3885,7 +3885,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCluster")
         )
         input_: capo_medialive.types.describe_cluster_request.DescribeClusterRequest = {
@@ -4049,7 +4049,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInput")
         )
         input_: capo_medialive.types.describe_input_request.DescribeInputRequest = {
@@ -4263,7 +4263,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInputDevice")
         )
         input_: capo_medialive.types.describe_input_device_request.DescribeInputDeviceRequest = {
@@ -4322,11 +4322,11 @@ class MediaLiveClient:
         ) -> dict[str, Any]:
             import capo_medialive.types.describe_input_device_thumbnail_response
 
-            return capo_medialive.types.describe_input_device_thumbnail_response.redact_sensitive(
+            return capo_medialive.types.describe_input_device_thumbnail_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeInputDeviceThumbnail", redact_output=_redact_output
@@ -4384,7 +4384,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInputSecurityGroup")
         )
         input_: capo_medialive.types.describe_input_security_group_request.DescribeInputSecurityGroupRequest = {
@@ -4435,7 +4435,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMultiplex")
         )
         input_: capo_medialive.types.describe_multiplex_request.DescribeMultiplexRequest = {
@@ -4707,7 +4707,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMultiplexProgram")
         )
         input_: capo_medialive.types.describe_multiplex_program_request.DescribeMultiplexProgramRequest = {
@@ -4759,7 +4759,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNetwork")
         )
         input_: capo_medialive.types.describe_network_request.DescribeNetworkRequest = {
@@ -4812,7 +4812,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNode")
         )
         input_: capo_medialive.types.describe_node_request.DescribeNodeRequest = {
@@ -4993,7 +4993,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOffering")
         )
         input_: capo_medialive.types.describe_offering_request.DescribeOfferingRequest = {
@@ -5046,7 +5046,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservation")
         )
         input_: capo_medialive.types.describe_reservation_request.DescribeReservationRequest = {
@@ -5099,7 +5099,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSchedule")
         )
         input_: capo_medialive.types.describe_schedule_request.DescribeScheduleRequest = {
@@ -5178,7 +5178,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSdiSource")
         )
         input_: capo_medialive.types.describe_sdi_source_request.DescribeSdiSourceRequest = {
@@ -5234,7 +5234,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeThumbnails")
         )
         input_: capo_medialive.types.describe_thumbnails_request.DescribeThumbnailsRequest = {
@@ -5287,7 +5287,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCloudWatchAlarmTemplate")
         )
         input_: capo_medialive.types.get_cloud_watch_alarm_template_request.GetCloudWatchAlarmTemplateRequest = {
@@ -5336,7 +5336,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCloudWatchAlarmTemplateGroup")
         )
         input_: capo_medialive.types.get_cloud_watch_alarm_template_group_request.GetCloudWatchAlarmTemplateGroupRequest = {
@@ -5385,7 +5385,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventBridgeRuleTemplate")
         )
         input_: capo_medialive.types.get_event_bridge_rule_template_request.GetEventBridgeRuleTemplateRequest = {
@@ -5434,7 +5434,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventBridgeRuleTemplateGroup")
         )
         input_: capo_medialive.types.get_event_bridge_rule_template_group_request.GetEventBridgeRuleTemplateGroupRequest = {
@@ -5483,7 +5483,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSignalMap")
         )
         input_: capo_medialive.types.get_signal_map_request.GetSignalMapRequest = {
@@ -5808,7 +5808,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAlerts")
         )
         input_: capo_medialive.types.list_alerts_request.ListAlertsRequest = {
@@ -5894,7 +5894,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannelPlacementGroups")
         )
         input_: capo_medialive.types.list_channel_placement_groups_request.ListChannelPlacementGroupsRequest = {
@@ -5970,7 +5970,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannels")
         )
         input_: capo_medialive.types.list_channels_request.ListChannelsRequest = {}
@@ -6050,7 +6050,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCloudWatchAlarmTemplateGroups")
         )
         input_: capo_medialive.types.list_cloud_watch_alarm_template_groups_request.ListCloudWatchAlarmTemplateGroupsRequest = {}
@@ -6142,7 +6142,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCloudWatchAlarmTemplates")
         )
         input_: capo_medialive.types.list_cloud_watch_alarm_templates_request.ListCloudWatchAlarmTemplatesRequest = {}
@@ -6237,7 +6237,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusterAlerts")
         )
         input_: capo_medialive.types.list_cluster_alerts_request.ListClusterAlertsRequest = {
@@ -6321,7 +6321,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_medialive.types.list_clusters_request.ListClustersRequest = {}
@@ -6401,7 +6401,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventBridgeRuleTemplateGroups")
         )
         input_: capo_medialive.types.list_event_bridge_rule_template_groups_request.ListEventBridgeRuleTemplateGroupsRequest = {}
@@ -6487,7 +6487,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventBridgeRuleTemplates")
         )
         input_: capo_medialive.types.list_event_bridge_rule_templates_request.ListEventBridgeRuleTemplatesRequest = {}
@@ -6569,7 +6569,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInputDevices")
         )
         input_: capo_medialive.types.list_input_devices_request.ListInputDevicesRequest = {}
@@ -6643,7 +6643,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInputDeviceTransfers")
         )
         input_: capo_medialive.types.list_input_device_transfers_request.ListInputDeviceTransfersRequest = {}
@@ -6719,7 +6719,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInputs")
         )
         input_: capo_medialive.types.list_inputs_request.ListInputsRequest = {}
@@ -6791,7 +6791,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInputSecurityGroups")
         )
         input_: capo_medialive.types.list_input_security_groups_request.ListInputSecurityGroupsRequest = {}
@@ -6872,7 +6872,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMultiplexAlerts")
         )
         input_: capo_medialive.types.list_multiplex_alerts_request.ListMultiplexAlertsRequest = {
@@ -6956,7 +6956,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMultiplexes")
         )
         input_: capo_medialive.types.list_multiplexes_request.ListMultiplexesRequest = {}
@@ -7035,7 +7035,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMultiplexPrograms")
         )
         input_: capo_medialive.types.list_multiplex_programs_request.ListMultiplexProgramsRequest = {
@@ -7115,7 +7115,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworks")
         )
         input_: capo_medialive.types.list_networks_request.ListNetworksRequest = {}
@@ -7195,7 +7195,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNodes")
         )
         input_: capo_medialive.types.list_nodes_request.ListNodesRequest = {
@@ -7295,7 +7295,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOfferings")
         )
         input_: capo_medialive.types.list_offerings_request.ListOfferingsRequest = {}
@@ -7427,7 +7427,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReservations")
         )
         input_: capo_medialive.types.list_reservations_request.ListReservationsRequest = {}
@@ -7535,7 +7535,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSdiSources")
         )
         input_: capo_medialive.types.list_sdi_sources_request.ListSdiSourcesRequest = {}
@@ -7617,7 +7617,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSignalMaps")
         )
         input_: capo_medialive.types.list_signal_maps_request.ListSignalMapsRequest = {}
@@ -7702,7 +7702,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_medialive.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -7748,7 +7748,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVersions")
         )
         input_: capo_medialive.types.list_versions_request.ListVersionsRequest = {}
@@ -7812,7 +7812,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseOffering")
         )
         input_: capo_medialive.types.purchase_offering_request.PurchaseOfferingRequest = {
@@ -7881,7 +7881,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootInputDevice")
         )
         input_: capo_medialive.types.reboot_input_device_request.RebootInputDeviceRequest = {
@@ -7936,7 +7936,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectInputDeviceTransfer")
         )
         input_: capo_medialive.types.reject_input_device_transfer_request.RejectInputDeviceTransferRequest = {
@@ -7992,7 +7992,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestartChannelPipelines")
         )
         input_: capo_medialive.types.restart_channel_pipelines_request.RestartChannelPipelinesRequest = {
@@ -8046,7 +8046,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartChannel")
         )
         input_: capo_medialive.types.start_channel_request.StartChannelRequest = {
@@ -8096,7 +8096,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDeleteMonitorDeployment")
         )
         input_: capo_medialive.types.start_delete_monitor_deployment_request.StartDeleteMonitorDeploymentRequest = {
@@ -8148,7 +8148,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartInputDevice")
         )
         input_: capo_medialive.types.start_input_device_request.StartInputDeviceRequest = {
@@ -8200,7 +8200,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartInputDeviceMaintenanceWindow")
         )
         input_: capo_medialive.types.start_input_device_maintenance_window_request.StartInputDeviceMaintenanceWindowRequest = {
@@ -8251,7 +8251,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMonitorDeployment")
         )
         input_: capo_medialive.types.start_monitor_deployment_request.StartMonitorDeploymentRequest = {
@@ -8305,7 +8305,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMultiplex")
         )
         input_: capo_medialive.types.start_multiplex_request.StartMultiplexRequest = {
@@ -8375,7 +8375,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartUpdateSignalMap")
         )
         input_: capo_medialive.types.start_update_signal_map_request.StartUpdateSignalMapRequest = {
@@ -8443,7 +8443,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopChannel")
         )
         input_: capo_medialive.types.stop_channel_request.StopChannelRequest = {
@@ -8495,7 +8495,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopInputDevice")
         )
         input_: capo_medialive.types.stop_input_device_request.StopInputDeviceRequest = {
@@ -8547,7 +8547,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopMultiplex")
         )
         input_: capo_medialive.types.stop_multiplex_request.StopMultiplexRequest = {
@@ -8606,7 +8606,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TransferInputDevice")
         )
         input_: capo_medialive.types.transfer_input_device_request.TransferInputDeviceRequest = {
@@ -8662,7 +8662,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountConfiguration")
         )
         input_: capo_medialive.types.update_account_configuration_request.UpdateAccountConfigurationRequest = {}
@@ -8771,7 +8771,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChannel")
         )
         input_: capo_medialive.types.update_channel_request.UpdateChannelRequest = {
@@ -8868,7 +8868,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChannelClass")
         )
         input_: capo_medialive.types.update_channel_class_request.UpdateChannelClassRequest = {
@@ -8932,7 +8932,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChannelPlacementGroup")
         )
         input_: capo_medialive.types.update_channel_placement_group_request.UpdateChannelPlacementGroupRequest = {
@@ -9029,7 +9029,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCloudWatchAlarmTemplate")
         )
         input_: capo_medialive.types.update_cloud_watch_alarm_template_request.UpdateCloudWatchAlarmTemplateRequest = {
@@ -9107,7 +9107,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCloudWatchAlarmTemplateGroup")
         )
         input_: capo_medialive.types.update_cloud_watch_alarm_template_group_request.UpdateCloudWatchAlarmTemplateGroupRequest = {
@@ -9166,7 +9166,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_medialive.types.update_cluster_request.UpdateClusterRequest = {
@@ -9238,7 +9238,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventBridgeRuleTemplate")
         )
         input_: capo_medialive.types.update_event_bridge_rule_template_request.UpdateEventBridgeRuleTemplateRequest = {
@@ -9302,7 +9302,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventBridgeRuleTemplateGroup")
         )
         input_: capo_medialive.types.update_event_bridge_rule_template_group_request.UpdateEventBridgeRuleTemplateGroupRequest = {
@@ -9398,7 +9398,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInput")
         )
         input_: capo_medialive.types.update_input_request.UpdateInputRequest = {
@@ -9488,7 +9488,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInputDevice")
         )
         input_: capo_medialive.types.update_input_device_request.UpdateInputDeviceRequest = {
@@ -9553,7 +9553,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInputSecurityGroup")
         )
         input_: capo_medialive.types.update_input_security_group_request.UpdateInputSecurityGroupRequest = {
@@ -9618,7 +9618,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMultiplex")
         )
         input_: capo_medialive.types.update_multiplex_request.UpdateMultiplexRequest = {
@@ -9682,7 +9682,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMultiplexProgram")
         )
         input_: capo_medialive.types.update_multiplex_program_request.UpdateMultiplexProgramRequest = {
@@ -9746,7 +9746,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNetwork")
         )
         input_: capo_medialive.types.update_network_request.UpdateNetworkRequest = {
@@ -9813,7 +9813,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNode")
         )
         input_: capo_medialive.types.update_node_request.UpdateNodeRequest = {
@@ -9878,7 +9878,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNodeState")
         )
         input_: capo_medialive.types.update_node_state_request.UpdateNodeStateRequest = {
@@ -9939,7 +9939,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReservation")
         )
         input_: capo_medialive.types.update_reservation_request.UpdateReservationRequest = {
@@ -10000,7 +10000,7 @@ class MediaLiveClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSdiSource")
         )
         input_: capo_medialive.types.update_sdi_source_request.UpdateSdiSourceRequest = {

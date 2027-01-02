@@ -12,37 +12,37 @@ QueryType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: QueryType) -> str:
+def _serialize_aws_json_1_0(value: QueryType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> QueryType:
+def _deserialize_aws_json_1_0(data: str) -> QueryType:
     return cast(QueryType, data)
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: QueryType) -> str:
+def _to_query_text(value: QueryType) -> str:
     return value
 
 
-def from_query_text(text: str) -> QueryType:
+def _from_query_text(text: str) -> QueryType:
     return cast(QueryType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: QueryType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> QueryType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> QueryType:
+    return _from_query_text(el.text or "")
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: QueryType) -> str:
+def _serialize_cbor(value: QueryType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> QueryType:
+def _deserialize_cbor(data: str) -> QueryType:
     return cast(QueryType, data)

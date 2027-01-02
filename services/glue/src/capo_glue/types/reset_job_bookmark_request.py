@@ -17,7 +17,7 @@ class ResetJobBookmarkRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResetJobBookmarkRequest) -> dict:
+def _serialize_aws_json_1_1(value: ResetJobBookmarkRequest) -> dict:
     out: dict = {}
     out["JobName"] = value["job_name"]
     if "run_id" in value:

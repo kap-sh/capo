@@ -34,7 +34,7 @@ class UpdateHostedZoneFeaturesRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateHostedZoneFeaturesRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -49,7 +49,7 @@ def serialize_xml(
     if "change_guardrails" in value:
         import capo_route_53.types.change_guardrails
 
-        capo_route_53.types.change_guardrails.serialize_xml(
+        capo_route_53.types.change_guardrails._serialize_xml(
             value["change_guardrails"], el, "ChangeGuardrails"
         )
     if "dry_run" in value:

@@ -8,6 +8,8 @@ class DeleteIdentityProviderConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteIdentityProviderConfigurationResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> DeleteIdentityProviderConfigurationResponse:
     out: DeleteIdentityProviderConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

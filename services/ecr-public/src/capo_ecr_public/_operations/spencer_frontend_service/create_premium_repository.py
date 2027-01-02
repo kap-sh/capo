@@ -41,35 +41,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterException":
-            raise capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagParameterException":
-            raise capo_ecr_public.errors.invalid_tag_parameter_exception.InvalidTagParameterException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.invalid_tag_parameter_exception.InvalidTagParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_ecr_public.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryAlreadyExistsException":
-            raise capo_ecr_public.errors.repository_already_exists_exception.RepositoryAlreadyExistsException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.repository_already_exists_exception.RepositoryAlreadyExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecr_public.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_ecr_public.errors.too_many_tags_exception.TooManyTagsException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.too_many_tags_exception.TooManyTagsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedCommandException":
-            raise capo_ecr_public.errors.unsupported_command_exception.UnsupportedCommandException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.unsupported_command_exception.UnsupportedCommandException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_ecr_public.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_ecr_public.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -79,7 +79,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ecr_public.types.create_premium_repository_response.CreatePremiumRepositoryResponse:
-    out: capo_ecr_public.types.create_premium_repository_response.CreatePremiumRepositoryResponse = capo_ecr_public.types.create_premium_repository_response.deserialize_aws_json_1_1(
+    out: capo_ecr_public.types.create_premium_repository_response.CreatePremiumRepositoryResponse = capo_ecr_public.types.create_premium_repository_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -88,7 +88,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ecr_public.types.create_premium_repository_response.CreatePremiumRepositoryResponse:
-    out: capo_ecr_public.types.create_premium_repository_response.CreatePremiumRepositoryResponse = capo_ecr_public.types.create_premium_repository_response.deserialize_aws_json_1_1(
+    out: capo_ecr_public.types.create_premium_repository_response.CreatePremiumRepositoryResponse = capo_ecr_public.types.create_premium_repository_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -139,7 +139,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SpencerFrontendService.CreatePremiumRepository"
     body: bytes | None = json.dumps(
-        capo_ecr_public.types.create_premium_repository_request.serialize_aws_json_1_1(
+        capo_ecr_public.types.create_premium_repository_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

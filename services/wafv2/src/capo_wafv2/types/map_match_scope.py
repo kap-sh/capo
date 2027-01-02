@@ -10,9 +10,9 @@ MapMatchScope: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MapMatchScope) -> str:
+def _serialize_aws_json_1_1(value: MapMatchScope) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MapMatchScope:
+def _deserialize_aws_json_1_1(data: str) -> MapMatchScope:
     return cast(MapMatchScope, data)

@@ -27,7 +27,7 @@ class FlowValidation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowValidation:
+def _deserialize_json(data: dict) -> FlowValidation:
     out: FlowValidation = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> FlowValidation:
         import capo_bedrock_agent.types.flow_validation_severity
 
         out["severity"] = (
-            capo_bedrock_agent.types.flow_validation_severity.deserialize_json(
+            capo_bedrock_agent.types.flow_validation_severity._deserialize_json(
                 data["severity"]
             )
         )
@@ -52,26 +52,26 @@ def deserialize_json(data: dict) -> FlowValidation:
         import capo_bedrock_agent.types.flow_validation_details
 
         out["details"] = (
-            capo_bedrock_agent.types.flow_validation_details.deserialize_json(
+            capo_bedrock_agent.types.flow_validation_details._deserialize_json(
                 data["details"]
             )
         )
     if data.get("type") is not None:
         import capo_bedrock_agent.types.flow_validation_type
 
-        out["type"] = capo_bedrock_agent.types.flow_validation_type.deserialize_json(
+        out["type"] = capo_bedrock_agent.types.flow_validation_type._deserialize_json(
             data["type"]
         )
     return out
 
 
-def redact_sensitive(value: FlowValidation) -> dict[str, Any]:
+def _redact_sensitive(value: FlowValidation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:
         import capo_bedrock_agent.types.flow_validation_details
 
         out["details"] = (
-            capo_bedrock_agent.types.flow_validation_details.redact_sensitive(
+            capo_bedrock_agent.types.flow_validation_details._redact_sensitive(
                 value["details"]
             )
         )

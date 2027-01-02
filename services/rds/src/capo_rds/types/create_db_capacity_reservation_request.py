@@ -45,7 +45,7 @@ class CreateDBCapacityReservationRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateDBCapacityReservationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -70,19 +70,19 @@ def serialize_query(
     if "availability_zones" in value:
         import capo_rds.types.availability_zones
 
-        capo_rds.types.availability_zones.serialize_query(
+        capo_rds.types.availability_zones._serialize_query(
             value["availability_zones"], pairs, f"{key_prefix}AvailabilityZones"
         )
     if "end_date" in value:
         import capo_rds.types.t_stamp
 
-        capo_rds.types.t_stamp.serialize_query(
+        capo_rds.types.t_stamp._serialize_query(
             value["end_date"], pairs, f"{key_prefix}EndDate"
         )
     if "start_date" in value:
         import capo_rds.types.t_stamp
 
-        capo_rds.types.t_stamp.serialize_query(
+        capo_rds.types.t_stamp._serialize_query(
             value["start_date"], pairs, f"{key_prefix}StartDate"
         )
     if "commitment_duration" in value:
@@ -94,6 +94,6 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )

@@ -21,7 +21,7 @@ AutomationExecution: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomationExecution:
+def _deserialize_json(data: dict) -> AutomationExecution:
     if data.get("ssmExecutionArn") is not None:
         return {"ssmExecutionArn": data["ssmExecutionArn"]}
     else:

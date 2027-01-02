@@ -103,7 +103,7 @@ class DbBackupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDbBackup")
         )
         input_: capo_timestream_influxdb.types.create_db_backup_input.CreateDbBackupInput = {
@@ -157,7 +157,7 @@ class DbBackupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDbBackup")
         )
         input_: capo_timestream_influxdb.types.get_db_backup_input.GetDbBackupInput = {
@@ -207,7 +207,7 @@ class DbBackupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDbBackup")
         )
         input_: capo_timestream_influxdb.types.delete_db_backup_input.DeleteDbBackupInput = {
@@ -266,7 +266,7 @@ class DbBackupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbBackups")
         )
         input_: capo_timestream_influxdb.types.list_db_backups_input.ListDbBackupsInput = {}
@@ -369,7 +369,7 @@ class DbBackupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreFromDbBackup")
         )
         input_: capo_timestream_influxdb.types.restore_from_db_backup_input.RestoreFromDbBackupInput = {
@@ -463,7 +463,7 @@ class AsyncDbBackupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDbBackup")
         )
         input_: capo_timestream_influxdb.types.create_db_backup_input.CreateDbBackupInput = {
@@ -518,7 +518,7 @@ class AsyncDbBackupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDbBackup")
         )
         input_: capo_timestream_influxdb.types.get_db_backup_input.GetDbBackupInput = {
@@ -569,7 +569,7 @@ class AsyncDbBackupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDbBackup")
         )
         input_: capo_timestream_influxdb.types.delete_db_backup_input.DeleteDbBackupInput = {
@@ -629,7 +629,7 @@ class AsyncDbBackupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbBackups")
         )
         input_: capo_timestream_influxdb.types.list_db_backups_input.ListDbBackupsInput = {}
@@ -733,7 +733,7 @@ class AsyncDbBackupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreFromDbBackup")
         )
         input_: capo_timestream_influxdb.types.restore_from_db_backup_input.RestoreFromDbBackupInput = {

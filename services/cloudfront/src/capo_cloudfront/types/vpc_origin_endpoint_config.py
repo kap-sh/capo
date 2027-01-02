@@ -37,7 +37,7 @@ class VpcOriginEndpointConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: VpcOriginEndpointConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: VpcOriginEndpointConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     SubElement(el, "Arn").text = str(value["arn"])
@@ -45,24 +45,24 @@ def serialize_xml(value: VpcOriginEndpointConfig, parent: Element, tag: str) -> 
     SubElement(el, "HTTPSPort").text = str(value["https_port"])
     import capo_cloudfront.types.origin_protocol_policy
 
-    capo_cloudfront.types.origin_protocol_policy.serialize_xml(
+    capo_cloudfront.types.origin_protocol_policy._serialize_xml(
         value["origin_protocol_policy"], el, "OriginProtocolPolicy"
     )
     if "origin_ssl_protocols" in value:
         import capo_cloudfront.types.origin_ssl_protocols
 
-        capo_cloudfront.types.origin_ssl_protocols.serialize_xml(
+        capo_cloudfront.types.origin_ssl_protocols._serialize_xml(
             value["origin_ssl_protocols"], el, "OriginSslProtocols"
         )
     if "ip_address_type" in value:
         import capo_cloudfront.types.vpc_ip_address_type
 
-        capo_cloudfront.types.vpc_ip_address_type.serialize_xml(
+        capo_cloudfront.types.vpc_ip_address_type._serialize_xml(
             value["ip_address_type"], el, "IpAddressType"
         )
 
 
-def deserialize_xml(el: Element) -> VpcOriginEndpointConfig:
+def _deserialize_xml(el: Element) -> VpcOriginEndpointConfig:
     out: VpcOriginEndpointConfig = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -89,7 +89,7 @@ def deserialize_xml(el: Element) -> VpcOriginEndpointConfig:
         import capo_cloudfront.types.origin_protocol_policy
 
         out["origin_protocol_policy"] = (
-            capo_cloudfront.types.origin_protocol_policy.deserialize_xml(
+            capo_cloudfront.types.origin_protocol_policy._deserialize_xml(
                 child_origin_protocol_policy
             )
         )
@@ -104,7 +104,7 @@ def deserialize_xml(el: Element) -> VpcOriginEndpointConfig:
         import capo_cloudfront.types.origin_ssl_protocols
 
         out["origin_ssl_protocols"] = (
-            capo_cloudfront.types.origin_ssl_protocols.deserialize_xml(
+            capo_cloudfront.types.origin_ssl_protocols._deserialize_xml(
                 child_origin_ssl_protocols
             )
         )
@@ -113,7 +113,7 @@ def deserialize_xml(el: Element) -> VpcOriginEndpointConfig:
         import capo_cloudfront.types.vpc_ip_address_type
 
         out["ip_address_type"] = (
-            capo_cloudfront.types.vpc_ip_address_type.deserialize_xml(
+            capo_cloudfront.types.vpc_ip_address_type._deserialize_xml(
                 child_ip_address_type
             )
         )

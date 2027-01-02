@@ -14,11 +14,11 @@ class BatchGetNamedQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetNamedQueryInput) -> dict:
+def _serialize_json(value: BatchGetNamedQueryInput) -> dict:
     out: dict = {}
     import capo_athena.types.named_query_id_list
 
-    out["NamedQueryIds"] = capo_athena.types.named_query_id_list.serialize_json(
+    out["NamedQueryIds"] = capo_athena.types.named_query_id_list._serialize_json(
         value["named_query_ids"]
     )
     return out

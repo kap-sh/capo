@@ -22,7 +22,7 @@ class ProjectDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProjectDetails) -> dict:
+def _serialize_aws_json_1_0(value: ProjectDetails) -> dict:
     out: dict = {}
     out["BusinessProblem"] = value["business_problem"]
     out["Title"] = value["title"]
@@ -30,14 +30,14 @@ def serialize_aws_json_1_0(value: ProjectDetails) -> dict:
     import capo_partnercentral_selling.types.expected_customer_spend_list
 
     out["ExpectedCustomerSpend"] = (
-        capo_partnercentral_selling.types.expected_customer_spend_list.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.expected_customer_spend_list._serialize_aws_json_1_0(
             value["expected_customer_spend"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ProjectDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ProjectDetails:
     out: ProjectDetails = {}  # type: ignore[typeddict-item]
     if data.get("BusinessProblem") is not None:
         out["business_problem"] = data["BusinessProblem"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProjectDetails:
         import capo_partnercentral_selling.types.expected_customer_spend_list
 
         out["expected_customer_spend"] = (
-            capo_partnercentral_selling.types.expected_customer_spend_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.expected_customer_spend_list._deserialize_aws_json_1_0(
                 data["ExpectedCustomerSpend"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProjectDetails:
     return out
 
 
-def redact_sensitive(value: ProjectDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ProjectDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "business_problem" in value:
         out["business_problem"] = "*** Sensitive Data Redacted ***"
@@ -72,7 +72,7 @@ def redact_sensitive(value: ProjectDetails) -> dict[str, Any]:
         import capo_partnercentral_selling.types.expected_customer_spend_list
 
         out["expected_customer_spend"] = (
-            capo_partnercentral_selling.types.expected_customer_spend_list.redact_sensitive(
+            capo_partnercentral_selling.types.expected_customer_spend_list._redact_sensitive(
                 value["expected_customer_spend"]
             )
         )

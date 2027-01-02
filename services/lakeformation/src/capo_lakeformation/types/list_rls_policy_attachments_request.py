@@ -28,18 +28,18 @@ class ListRLSPolicyAttachmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRLSPolicyAttachmentsRequest) -> dict:
+def _serialize_json(value: ListRLSPolicyAttachmentsRequest) -> dict:
     out: dict = {}
     if "resource" in value:
         import capo_lakeformation.types.resource
 
-        out["Resource"] = capo_lakeformation.types.resource.serialize_json(
+        out["Resource"] = capo_lakeformation.types.resource._serialize_json(
             value["resource"]
         )
     if "principal" in value:
         import capo_lakeformation.types.data_lake_principal
 
-        out["Principal"] = capo_lakeformation.types.data_lake_principal.serialize_json(
+        out["Principal"] = capo_lakeformation.types.data_lake_principal._serialize_json(
             value["principal"]
         )
     if "policy_name" in value:

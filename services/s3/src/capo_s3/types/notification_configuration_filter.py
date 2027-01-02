@@ -15,21 +15,21 @@ class NotificationConfigurationFilter(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: NotificationConfigurationFilter, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "key" in value:
         import capo_s3.types.s3_key_filter
 
-        capo_s3.types.s3_key_filter.serialize_xml(value["key"], el, "S3Key")
+        capo_s3.types.s3_key_filter._serialize_xml(value["key"], el, "S3Key")
 
 
-def deserialize_xml(el: Element) -> NotificationConfigurationFilter:
+def _deserialize_xml(el: Element) -> NotificationConfigurationFilter:
     out: NotificationConfigurationFilter = {}  # type: ignore[typeddict-item]
     child_key = el.find("S3Key")
     if child_key is not None:
         import capo_s3.types.s3_key_filter
 
-        out["key"] = capo_s3.types.s3_key_filter.deserialize_xml(child_key)
+        out["key"] = capo_s3.types.s3_key_filter._deserialize_xml(child_key)
     return out

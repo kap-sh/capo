@@ -14,7 +14,7 @@ class DeleteReplicationInstanceMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteReplicationInstanceMessage) -> dict:
+def _serialize_aws_json_1_1(value: DeleteReplicationInstanceMessage) -> dict:
     out: dict = {}
     out["ReplicationInstanceArn"] = value["replication_instance_arn"]
     return out

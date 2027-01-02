@@ -21,14 +21,14 @@ class DisassociateSubnetCidrBlockResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DisassociateSubnetCidrBlockResult:
+def _deserialize_ec2_query(el: Element) -> DisassociateSubnetCidrBlockResult:
     out: DisassociateSubnetCidrBlockResult = {}  # type: ignore[typeddict-item]
     child_ipv6_cidr_block_association = el.find("ipv6CidrBlockAssociation")
     if child_ipv6_cidr_block_association is not None:
         import capo_ec2.types.subnet_ipv6_cidr_block_association
 
         out["ipv6_cidr_block_association"] = (
-            capo_ec2.types.subnet_ipv6_cidr_block_association.deserialize_ec2_query(
+            capo_ec2.types.subnet_ipv6_cidr_block_association._deserialize_ec2_query(
                 child_ipv6_cidr_block_association
             )
         )

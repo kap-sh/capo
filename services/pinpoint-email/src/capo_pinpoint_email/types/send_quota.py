@@ -20,7 +20,7 @@ class SendQuota(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendQuota:
+def _deserialize_json(data: dict) -> SendQuota:
     out: SendQuota = {}  # type: ignore[typeddict-item]
     if data.get("Max24HourSend") is not None:
         out["max24_hour_send"] = float(data["Max24HourSend"])

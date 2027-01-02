@@ -18,7 +18,7 @@ class SubmitServiceJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubmitServiceJobResponse:
+def _deserialize_json(data: dict) -> SubmitServiceJobResponse:
     out: SubmitServiceJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]

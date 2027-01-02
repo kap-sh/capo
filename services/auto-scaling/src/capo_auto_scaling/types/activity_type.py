@@ -19,20 +19,20 @@ class ActivityType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ActivityType:
+def _deserialize_query(el: Element) -> ActivityType:
     out: ActivityType = {}  # type: ignore[typeddict-item]
     child_activity = el.find("Activity")
     if child_activity is not None:
         import capo_auto_scaling.types.activity
 
-        out["activity"] = capo_auto_scaling.types.activity.deserialize_query(
+        out["activity"] = capo_auto_scaling.types.activity._deserialize_query(
             child_activity
         )
     child_activities = el.find("Activities")
     if child_activities is not None:
         import capo_auto_scaling.types.activities
 
-        out["activities"] = capo_auto_scaling.types.activities.deserialize_query(
+        out["activities"] = capo_auto_scaling.types.activities._deserialize_query(
             child_activities
         )
     return out

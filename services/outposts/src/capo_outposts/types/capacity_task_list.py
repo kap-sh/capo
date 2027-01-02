@@ -11,12 +11,12 @@ CapacityTaskList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CapacityTaskList:
+def _deserialize_json(data: list) -> CapacityTaskList:
     import capo_outposts.types.capacity_task_summary
 
     out: CapacityTaskList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.capacity_task_summary.deserialize_json(item))
+        out.append(capo_outposts.types.capacity_task_summary._deserialize_json(item))
     return out

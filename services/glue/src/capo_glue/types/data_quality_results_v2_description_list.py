@@ -11,7 +11,7 @@ DataQualityResultsV2DescriptionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataQualityResultsV2DescriptionList:
+def _deserialize_aws_json_1_1(data: list) -> DataQualityResultsV2DescriptionList:
     import capo_glue.types.data_quality_results_v2_description
 
     out: DataQualityResultsV2DescriptionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DataQualityResultsV2DescriptionList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.data_quality_results_v2_description.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_results_v2_description._deserialize_aws_json_1_1(
                 item
             )
         )

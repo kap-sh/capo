@@ -23,7 +23,7 @@ class SessionMetadataShape(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionMetadataShape) -> dict:
+def _serialize_json(value: SessionMetadataShape) -> dict:
     out: dict = {}
     out["sessionId"] = value["session_id"]
     if "test_scenario_id" in value:
@@ -32,14 +32,14 @@ def serialize_json(value: SessionMetadataShape) -> dict:
         import capo_bedrock_agentcore.types.ground_truth_source
 
         out["groundTruth"] = (
-            capo_bedrock_agentcore.types.ground_truth_source.serialize_json(
+            capo_bedrock_agentcore.types.ground_truth_source._serialize_json(
                 value["ground_truth"]
             )
         )
     if "metadata" in value:
         import capo_bedrock_agentcore.types.string_map
 
-        out["metadata"] = capo_bedrock_agentcore.types.string_map.serialize_json(
+        out["metadata"] = capo_bedrock_agentcore.types.string_map._serialize_json(
             value["metadata"]
         )
     return out

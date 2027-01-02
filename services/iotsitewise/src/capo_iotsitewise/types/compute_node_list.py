@@ -9,29 +9,29 @@ ComputeNodeList: TypeAlias = list["capo_iotsitewise.types.compute_node.ComputeNo
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeNodeList) -> list:
+def _serialize_json(value: ComputeNodeList) -> list:
     import capo_iotsitewise.types.compute_node
 
     out: list = []
     for item in value:
-        out.append(capo_iotsitewise.types.compute_node.serialize_json(item))
+        out.append(capo_iotsitewise.types.compute_node._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ComputeNodeList:
+def _deserialize_json(data: list) -> ComputeNodeList:
     import capo_iotsitewise.types.compute_node
 
     out: ComputeNodeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.compute_node.deserialize_json(item))
+        out.append(capo_iotsitewise.types.compute_node._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ComputeNodeList) -> list[Any]:
+def _redact_sensitive(value: ComputeNodeList) -> list[Any]:
     import capo_iotsitewise.types.compute_node
 
     return [
-        capo_iotsitewise.types.compute_node.redact_sensitive(item) for item in value
+        capo_iotsitewise.types.compute_node._redact_sensitive(item) for item in value
     ]

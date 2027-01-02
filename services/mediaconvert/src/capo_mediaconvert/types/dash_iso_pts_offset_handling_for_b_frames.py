@@ -10,9 +10,9 @@ DashIsoPtsOffsetHandlingForBFrames: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoPtsOffsetHandlingForBFrames) -> str:
+def _serialize_json(value: DashIsoPtsOffsetHandlingForBFrames) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoPtsOffsetHandlingForBFrames:
+def _deserialize_json(data: str) -> DashIsoPtsOffsetHandlingForBFrames:
     return cast(DashIsoPtsOffsetHandlingForBFrames, data)

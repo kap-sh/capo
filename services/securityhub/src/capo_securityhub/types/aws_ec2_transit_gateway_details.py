@@ -54,7 +54,7 @@ class AwsEc2TransitGatewayDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2TransitGatewayDetails) -> dict:
+def _serialize_json(value: AwsEc2TransitGatewayDetails) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -70,7 +70,7 @@ def serialize_json(value: AwsEc2TransitGatewayDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["TransitGatewayCidrBlocks"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["transit_gateway_cidr_blocks"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: AwsEc2TransitGatewayDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2TransitGatewayDetails:
+def _deserialize_json(data: dict) -> AwsEc2TransitGatewayDetails:
     out: AwsEc2TransitGatewayDetails = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> AwsEc2TransitGatewayDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["transit_gateway_cidr_blocks"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["TransitGatewayCidrBlocks"]
             )
         )

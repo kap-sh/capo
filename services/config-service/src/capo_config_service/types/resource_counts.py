@@ -11,7 +11,7 @@ ResourceCounts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceCounts:
+def _deserialize_aws_json_1_1(data: list) -> ResourceCounts:
     import capo_config_service.types.resource_count
 
     out: ResourceCounts = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ResourceCounts:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.resource_count.deserialize_aws_json_1_1(item)
+            capo_config_service.types.resource_count._deserialize_aws_json_1_1(item)
         )
     return out

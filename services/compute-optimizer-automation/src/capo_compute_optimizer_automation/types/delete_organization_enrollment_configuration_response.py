@@ -8,7 +8,7 @@ class DeleteOrganizationEnrollmentConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> DeleteOrganizationEnrollmentConfigurationResponse:
     out: DeleteOrganizationEnrollmentConfigurationResponse = {}  # type: ignore[typeddict-item]
@@ -16,6 +16,6 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteOrganizationEnrollmentConfigurationResponse:
+def _deserialize_cbor(data: dict) -> DeleteOrganizationEnrollmentConfigurationResponse:
     out: DeleteOrganizationEnrollmentConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -35,13 +35,13 @@ class CreateSourceLocationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSourceLocationRequest) -> dict:
+def _serialize_json(value: CreateSourceLocationRequest) -> dict:
     out: dict = {}
     if "access_configuration" in value:
         import capo_mediatailor.types.access_configuration
 
         out["AccessConfiguration"] = (
-            capo_mediatailor.types.access_configuration.serialize_json(
+            capo_mediatailor.types.access_configuration._serialize_json(
                 value["access_configuration"]
             )
         )
@@ -49,27 +49,29 @@ def serialize_json(value: CreateSourceLocationRequest) -> dict:
         import capo_mediatailor.types.default_segment_delivery_configuration
 
         out["DefaultSegmentDeliveryConfiguration"] = (
-            capo_mediatailor.types.default_segment_delivery_configuration.serialize_json(
+            capo_mediatailor.types.default_segment_delivery_configuration._serialize_json(
                 value["default_segment_delivery_configuration"]
             )
         )
     import capo_mediatailor.types.http_configuration
 
-    out["HttpConfiguration"] = capo_mediatailor.types.http_configuration.serialize_json(
-        value["http_configuration"]
+    out["HttpConfiguration"] = (
+        capo_mediatailor.types.http_configuration._serialize_json(
+            value["http_configuration"]
+        )
     )
     if "segment_delivery_configurations" in value:
         import capo_mediatailor.types.__list_of_segment_delivery_configuration
 
         out["SegmentDeliveryConfigurations"] = (
-            capo_mediatailor.types.__list_of_segment_delivery_configuration.serialize_json(
+            capo_mediatailor.types.__list_of_segment_delivery_configuration._serialize_json(
                 value["segment_delivery_configurations"]
             )
         )
     if "tags" in value:
         import capo_mediatailor.types.__map_of__string
 
-        out["tags"] = capo_mediatailor.types.__map_of__string.serialize_json(
+        out["tags"] = capo_mediatailor.types.__map_of__string._serialize_json(
             value["tags"]
         )
     return out

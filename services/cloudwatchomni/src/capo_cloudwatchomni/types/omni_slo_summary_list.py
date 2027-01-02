@@ -11,12 +11,12 @@ OmniSloSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> OmniSloSummaryList:
+def _deserialize_cbor(data: list) -> OmniSloSummaryList:
     import capo_cloudwatchomni.types.omni_slo_summary
 
     out: OmniSloSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.omni_slo_summary.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.omni_slo_summary._deserialize_cbor(item))
     return out

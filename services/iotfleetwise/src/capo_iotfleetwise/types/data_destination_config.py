@@ -34,7 +34,7 @@ DataDestinationConfig: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataDestinationConfig) -> dict:
+def _serialize_aws_json_1_0(value: DataDestinationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DataDestinationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: DataDestinationConfig) -> dict:
         import capo_iotfleetwise.types.s3_config
 
         return {
-            "s3Config": capo_iotfleetwise.types.s3_config.serialize_aws_json_1_0(
+            "s3Config": capo_iotfleetwise.types.s3_config._serialize_aws_json_1_0(
                 value["s3Config"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: DataDestinationConfig) -> dict:
         import capo_iotfleetwise.types.timestream_config
 
         return {
-            "timestreamConfig": capo_iotfleetwise.types.timestream_config.serialize_aws_json_1_0(
+            "timestreamConfig": capo_iotfleetwise.types.timestream_config._serialize_aws_json_1_0(
                 value["timestreamConfig"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: DataDestinationConfig) -> dict:
         import capo_iotfleetwise.types.mqtt_topic_config
 
         return {
-            "mqttTopicConfig": capo_iotfleetwise.types.mqtt_topic_config.serialize_aws_json_1_0(
+            "mqttTopicConfig": capo_iotfleetwise.types.mqtt_topic_config._serialize_aws_json_1_0(
                 value["mqttTopicConfig"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_aws_json_1_0(value: DataDestinationConfig) -> dict:
         raise SerializationError("DataDestinationConfig: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> DataDestinationConfig:
+def _deserialize_aws_json_1_0(data: dict) -> DataDestinationConfig:
     if data.get("s3Config") is not None:
         import capo_iotfleetwise.types.s3_config
 
         return {
-            "s3Config": capo_iotfleetwise.types.s3_config.deserialize_aws_json_1_0(
+            "s3Config": capo_iotfleetwise.types.s3_config._deserialize_aws_json_1_0(
                 data["s3Config"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataDestinationConfig:
         import capo_iotfleetwise.types.timestream_config
 
         return {
-            "timestreamConfig": capo_iotfleetwise.types.timestream_config.deserialize_aws_json_1_0(
+            "timestreamConfig": capo_iotfleetwise.types.timestream_config._deserialize_aws_json_1_0(
                 data["timestreamConfig"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataDestinationConfig:
         import capo_iotfleetwise.types.mqtt_topic_config
 
         return {
-            "mqttTopicConfig": capo_iotfleetwise.types.mqtt_topic_config.deserialize_aws_json_1_0(
+            "mqttTopicConfig": capo_iotfleetwise.types.mqtt_topic_config._deserialize_aws_json_1_0(
                 data["mqttTopicConfig"]
             )
         }

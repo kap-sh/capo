@@ -34,14 +34,14 @@ class ResourceQuotas(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceQuotas:
+def _deserialize_query(el: Element) -> ResourceQuotas:
     out: ResourceQuotas = {}  # type: ignore[typeddict-item]
     child_application_quota = el.find("ApplicationQuota")
     if child_application_quota is not None:
         import capo_elastic_beanstalk.types.resource_quota
 
         out["application_quota"] = (
-            capo_elastic_beanstalk.types.resource_quota.deserialize_query(
+            capo_elastic_beanstalk.types.resource_quota._deserialize_query(
                 child_application_quota
             )
         )
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> ResourceQuotas:
         import capo_elastic_beanstalk.types.resource_quota
 
         out["application_version_quota"] = (
-            capo_elastic_beanstalk.types.resource_quota.deserialize_query(
+            capo_elastic_beanstalk.types.resource_quota._deserialize_query(
                 child_application_version_quota
             )
         )
@@ -59,7 +59,7 @@ def deserialize_query(el: Element) -> ResourceQuotas:
         import capo_elastic_beanstalk.types.resource_quota
 
         out["environment_quota"] = (
-            capo_elastic_beanstalk.types.resource_quota.deserialize_query(
+            capo_elastic_beanstalk.types.resource_quota._deserialize_query(
                 child_environment_quota
             )
         )
@@ -68,7 +68,7 @@ def deserialize_query(el: Element) -> ResourceQuotas:
         import capo_elastic_beanstalk.types.resource_quota
 
         out["configuration_template_quota"] = (
-            capo_elastic_beanstalk.types.resource_quota.deserialize_query(
+            capo_elastic_beanstalk.types.resource_quota._deserialize_query(
                 child_configuration_template_quota
             )
         )
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> ResourceQuotas:
         import capo_elastic_beanstalk.types.resource_quota
 
         out["custom_platform_quota"] = (
-            capo_elastic_beanstalk.types.resource_quota.deserialize_query(
+            capo_elastic_beanstalk.types.resource_quota._deserialize_query(
                 child_custom_platform_quota
             )
         )

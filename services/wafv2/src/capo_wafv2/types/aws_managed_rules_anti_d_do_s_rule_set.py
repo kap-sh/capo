@@ -23,12 +23,12 @@ class AWSManagedRulesAntiDDoSRuleSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AWSManagedRulesAntiDDoSRuleSet) -> dict:
+def _serialize_aws_json_1_1(value: AWSManagedRulesAntiDDoSRuleSet) -> dict:
     out: dict = {}
     import capo_wafv2.types.client_side_action_config
 
     out["ClientSideActionConfig"] = (
-        capo_wafv2.types.client_side_action_config.serialize_aws_json_1_1(
+        capo_wafv2.types.client_side_action_config._serialize_aws_json_1_1(
             value["client_side_action_config"]
         )
     )
@@ -36,20 +36,20 @@ def serialize_aws_json_1_1(value: AWSManagedRulesAntiDDoSRuleSet) -> dict:
         import capo_wafv2.types.sensitivity_to_act
 
         out["SensitivityToBlock"] = (
-            capo_wafv2.types.sensitivity_to_act.serialize_aws_json_1_1(
+            capo_wafv2.types.sensitivity_to_act._serialize_aws_json_1_1(
                 value["sensitivity_to_block"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AWSManagedRulesAntiDDoSRuleSet:
+def _deserialize_aws_json_1_1(data: dict) -> AWSManagedRulesAntiDDoSRuleSet:
     out: AWSManagedRulesAntiDDoSRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("ClientSideActionConfig") is not None:
         import capo_wafv2.types.client_side_action_config
 
         out["client_side_action_config"] = (
-            capo_wafv2.types.client_side_action_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.client_side_action_config._deserialize_aws_json_1_1(
                 data["ClientSideActionConfig"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> AWSManagedRulesAntiDDoSRuleSet:
         import capo_wafv2.types.sensitivity_to_act
 
         out["sensitivity_to_block"] = (
-            capo_wafv2.types.sensitivity_to_act.deserialize_aws_json_1_1(
+            capo_wafv2.types.sensitivity_to_act._deserialize_aws_json_1_1(
                 data["SensitivityToBlock"]
             )
         )

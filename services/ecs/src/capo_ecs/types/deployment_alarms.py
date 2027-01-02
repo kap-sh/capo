@@ -19,11 +19,11 @@ class DeploymentAlarms(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentAlarms) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentAlarms) -> dict:
     out: dict = {}
     import capo_ecs.types.string_list
 
-    out["alarmNames"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+    out["alarmNames"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
         value["alarm_names"]
     )
     out["rollback"] = value.get("rollback", False)
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: DeploymentAlarms) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeploymentAlarms:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentAlarms:
     out: DeploymentAlarms = {}  # type: ignore[typeddict-item]
     if data.get("alarmNames") is not None:
         import capo_ecs.types.string_list
 
-        out["alarm_names"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["alarm_names"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["alarmNames"]
         )
     else:

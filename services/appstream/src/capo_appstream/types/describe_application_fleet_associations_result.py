@@ -19,13 +19,13 @@ class DescribeApplicationFleetAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationFleetAssociationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeApplicationFleetAssociationsResult:
     out: DescribeApplicationFleetAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationFleetAssociations") is not None:
         import capo_appstream.types.application_fleet_association_list
 
         out["application_fleet_associations"] = (
-            capo_appstream.types.application_fleet_association_list.deserialize_aws_json_1_1(
+            capo_appstream.types.application_fleet_association_list._deserialize_aws_json_1_1(
                 data["ApplicationFleetAssociations"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeApplicationFleetAssociations
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeApplicationFleetAssociationsResult:
+def _deserialize_cbor(data: dict) -> DescribeApplicationFleetAssociationsResult:
     out: DescribeApplicationFleetAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationFleetAssociations") is not None:
         import capo_appstream.types.application_fleet_association_list
 
         out["application_fleet_associations"] = (
-            capo_appstream.types.application_fleet_association_list.deserialize_cbor(
+            capo_appstream.types.application_fleet_association_list._deserialize_cbor(
                 data["ApplicationFleetAssociations"]
             )
         )

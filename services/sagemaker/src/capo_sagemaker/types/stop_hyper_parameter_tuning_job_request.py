@@ -16,7 +16,7 @@ class StopHyperParameterTuningJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopHyperParameterTuningJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopHyperParameterTuningJobRequest) -> dict:
     out: dict = {}
     if "hyper_parameter_tuning_job_name" in value:
         out["HyperParameterTuningJobName"] = value["hyper_parameter_tuning_job_name"]

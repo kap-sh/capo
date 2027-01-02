@@ -26,13 +26,13 @@ class DescribeContinuousExportsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeContinuousExportsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeContinuousExportsRequest) -> dict:
     out: dict = {}
     if "export_ids" in value:
         import capo_application_discovery_service.types.continuous_export_ids
 
         out["exportIds"] = (
-            capo_application_discovery_service.types.continuous_export_ids.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.continuous_export_ids._serialize_aws_json_1_1(
                 value["export_ids"]
             )
         )

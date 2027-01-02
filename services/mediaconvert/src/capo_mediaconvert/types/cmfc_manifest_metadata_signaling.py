@@ -10,9 +10,9 @@ CmfcManifestMetadataSignaling: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmfcManifestMetadataSignaling) -> str:
+def _serialize_json(value: CmfcManifestMetadataSignaling) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmfcManifestMetadataSignaling:
+def _deserialize_json(data: str) -> CmfcManifestMetadataSignaling:
     return cast(CmfcManifestMetadataSignaling, data)

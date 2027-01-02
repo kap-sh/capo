@@ -14,7 +14,7 @@ class DeleteResolverRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteResolverRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteResolverRuleRequest) -> dict:
     out: dict = {}
     out["ResolverRuleId"] = value["resolver_rule_id"]
     return out

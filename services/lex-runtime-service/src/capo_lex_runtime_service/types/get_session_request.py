@@ -25,6 +25,6 @@ class GetSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSessionRequest) -> dict:
+def _serialize_json(value: GetSessionRequest) -> dict:
     out: dict = {}
     return out

@@ -23,7 +23,7 @@ class Cell(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Cell) -> dict:
+def _serialize_json(value: Cell) -> dict:
     out: dict = {}
     if "column" in value:
         out["Column"] = value["column"]
@@ -36,7 +36,7 @@ def serialize_json(value: Cell) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Cell:
+def _deserialize_json(data: dict) -> Cell:
     out: Cell = {}  # type: ignore[typeddict-item]
     if data.get("Column") is not None:
         out["column"] = data["Column"]

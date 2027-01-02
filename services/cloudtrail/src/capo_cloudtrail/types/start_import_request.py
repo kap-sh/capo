@@ -27,13 +27,13 @@ class StartImportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartImportRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartImportRequest) -> dict:
     out: dict = {}
     if "destinations" in value:
         import capo_cloudtrail.types.import_destinations
 
         out["Destinations"] = (
-            capo_cloudtrail.types.import_destinations.serialize_aws_json_1_1(
+            capo_cloudtrail.types.import_destinations._serialize_aws_json_1_1(
                 value["destinations"]
             )
         )
@@ -41,20 +41,20 @@ def serialize_aws_json_1_1(value: StartImportRequest) -> dict:
         import capo_cloudtrail.types.import_source
 
         out["ImportSource"] = (
-            capo_cloudtrail.types.import_source.serialize_aws_json_1_1(
+            capo_cloudtrail.types.import_source._serialize_aws_json_1_1(
                 value["import_source"]
             )
         )
     if "start_event_time" in value:
         import capo_cloudtrail.types.date
 
-        out["StartEventTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
+        out["StartEventTime"] = capo_cloudtrail.types.date._serialize_aws_json_1_1(
             value["start_event_time"]
         )
     if "end_event_time" in value:
         import capo_cloudtrail.types.date
 
-        out["EndEventTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
+        out["EndEventTime"] = capo_cloudtrail.types.date._serialize_aws_json_1_1(
             value["end_event_time"]
         )
     if "import_id" in value:

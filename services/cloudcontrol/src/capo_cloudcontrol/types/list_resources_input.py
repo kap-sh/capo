@@ -33,7 +33,7 @@ class ListResourcesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListResourcesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListResourcesInput) -> dict:
     out: dict = {}
     out["TypeName"] = value["type_name"]
     if "type_version_id" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: ListResourcesInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ListResourcesInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListResourcesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_model" in value:
         out["resource_model"] = "*** Sensitive Data Redacted ***"

@@ -14,7 +14,7 @@ class CreateExplainabilityExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateExplainabilityExportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateExplainabilityExportResponse:
     out: CreateExplainabilityExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExplainabilityExportArn") is not None:
         out["explainability_export_arn"] = data["ExplainabilityExportArn"]

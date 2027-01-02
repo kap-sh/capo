@@ -11,12 +11,14 @@ ResourceCatalogList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceCatalogList:
+def _deserialize_aws_json_1_1(data: list) -> ResourceCatalogList:
     import capo_sagemaker.types.resource_catalog
 
     out: ResourceCatalogList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.resource_catalog.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_sagemaker.types.resource_catalog._deserialize_aws_json_1_1(item)
+        )
     return out

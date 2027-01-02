@@ -11,12 +11,12 @@ RuntimeVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RuntimeVersionList:
+def _deserialize_json(data: list) -> RuntimeVersionList:
     import capo_synthetics.types.runtime_version
 
     out: RuntimeVersionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_synthetics.types.runtime_version.deserialize_json(item))
+        out.append(capo_synthetics.types.runtime_version._deserialize_json(item))
     return out

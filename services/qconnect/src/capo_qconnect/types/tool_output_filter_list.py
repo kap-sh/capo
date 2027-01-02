@@ -11,21 +11,21 @@ ToolOutputFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolOutputFilterList) -> list:
+def _serialize_json(value: ToolOutputFilterList) -> list:
     import capo_qconnect.types.tool_output_filter
 
     out: list = []
     for item in value:
-        out.append(capo_qconnect.types.tool_output_filter.serialize_json(item))
+        out.append(capo_qconnect.types.tool_output_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ToolOutputFilterList:
+def _deserialize_json(data: list) -> ToolOutputFilterList:
     import capo_qconnect.types.tool_output_filter
 
     out: ToolOutputFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.tool_output_filter.deserialize_json(item))
+        out.append(capo_qconnect.types.tool_output_filter._deserialize_json(item))
     return out

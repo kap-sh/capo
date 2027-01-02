@@ -16,7 +16,7 @@ class GetAgentContextRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAgentContextRequest) -> dict:
+def _serialize_cbor(value: GetAgentContextRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     return out

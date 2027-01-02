@@ -23,7 +23,7 @@ class DNISEmergencyCallingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DNISEmergencyCallingConfiguration) -> dict:
+def _serialize_json(value: DNISEmergencyCallingConfiguration) -> dict:
     out: dict = {}
     out["EmergencyPhoneNumber"] = value["emergency_phone_number"]
     if "test_phone_number" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: DNISEmergencyCallingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DNISEmergencyCallingConfiguration:
+def _deserialize_json(data: dict) -> DNISEmergencyCallingConfiguration:
     out: DNISEmergencyCallingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EmergencyPhoneNumber") is not None:
         out["emergency_phone_number"] = data["EmergencyPhoneNumber"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> DNISEmergencyCallingConfiguration:
     return out
 
 
-def redact_sensitive(value: DNISEmergencyCallingConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: DNISEmergencyCallingConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "emergency_phone_number" in value:
         out["emergency_phone_number"] = "*** Sensitive Data Redacted ***"

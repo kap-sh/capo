@@ -16,7 +16,7 @@ ImageInputSource: TypeAlias = ImageInputSourceBytesMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageInputSource) -> dict:
+def _serialize_json(value: ImageInputSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ImageInputSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -25,7 +25,7 @@ def serialize_json(value: ImageInputSource) -> dict:
         import capo_bedrock_agent_runtime.types._prelude.blob
 
         return {
-            "bytes": capo_bedrock_agent_runtime.types._prelude.blob.serialize_json(
+            "bytes": capo_bedrock_agent_runtime.types._prelude.blob._serialize_json(
                 value["bytes"]
             )
         }
@@ -33,12 +33,12 @@ def serialize_json(value: ImageInputSource) -> dict:
         raise SerializationError("ImageInputSource: no variant present")
 
 
-def deserialize_json(data: dict) -> ImageInputSource:
+def _deserialize_json(data: dict) -> ImageInputSource:
     if data.get("bytes") is not None:
         import capo_bedrock_agent_runtime.types._prelude.blob
 
         return {
-            "bytes": capo_bedrock_agent_runtime.types._prelude.blob.deserialize_json(
+            "bytes": capo_bedrock_agent_runtime.types._prelude.blob._deserialize_json(
                 data["bytes"]
             )
         }

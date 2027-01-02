@@ -11,19 +11,19 @@ ElasticGpuSet: TypeAlias = list["capo_ec2.types.elastic_gpus.ElasticGpus"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ElasticGpuSet:
+def _deserialize_ec2_query(el: Element) -> ElasticGpuSet:
     import capo_ec2.types.elastic_gpus
 
     out: ElasticGpuSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.elastic_gpus.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.elastic_gpus._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ElasticGpuSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ElasticGpuSet:
     import capo_ec2.types.elastic_gpus
 
     out: ElasticGpuSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.elastic_gpus.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.elastic_gpus._deserialize_ec2_query(child))
     return out

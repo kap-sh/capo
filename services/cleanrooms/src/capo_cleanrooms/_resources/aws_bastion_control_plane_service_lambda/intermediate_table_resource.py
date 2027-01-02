@@ -124,7 +124,7 @@ class IntermediateTableResource:
             import capo_cleanrooms.types.create_intermediate_table_input
 
             return (
-                capo_cleanrooms.types.create_intermediate_table_input.redact_sensitive(
+                capo_cleanrooms.types.create_intermediate_table_input._redact_sensitive(
                     input_
                 )
             )
@@ -134,13 +134,11 @@ class IntermediateTableResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.create_intermediate_table_output
 
-            return (
-                capo_cleanrooms.types.create_intermediate_table_output.redact_sensitive(
-                    output
-                )
+            return capo_cleanrooms.types.create_intermediate_table_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateIntermediateTable",
@@ -213,11 +211,13 @@ class IntermediateTableResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_intermediate_table_output
 
-            return capo_cleanrooms.types.get_intermediate_table_output.redact_sensitive(
-                output
+            return (
+                capo_cleanrooms.types.get_intermediate_table_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetIntermediateTable", redact_output=_redact_output),
         )
@@ -285,13 +285,11 @@ class IntermediateTableResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.update_intermediate_table_output
 
-            return (
-                capo_cleanrooms.types.update_intermediate_table_output.redact_sensitive(
-                    output
-                )
+            return capo_cleanrooms.types.update_intermediate_table_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateIntermediateTable", redact_output=_redact_output),
         )
@@ -351,7 +349,7 @@ class IntermediateTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIntermediateTable")
         )
         input_: capo_cleanrooms.types.delete_intermediate_table_input.DeleteIntermediateTableInput = {
@@ -407,7 +405,7 @@ class IntermediateTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIntermediateTables")
         )
         input_: capo_cleanrooms.types.list_intermediate_tables_input.ListIntermediateTablesInput = {
@@ -468,7 +466,7 @@ class IntermediateTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.create_intermediate_table_analysis_rule_input.CreateIntermediateTableAnalysisRuleInput = {
@@ -525,7 +523,7 @@ class IntermediateTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.delete_intermediate_table_analysis_rule_input.DeleteIntermediateTableAnalysisRuleInput = {
@@ -580,7 +578,7 @@ class IntermediateTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.get_intermediate_table_analysis_rule_input.GetIntermediateTableAnalysisRuleInput = {
@@ -639,7 +637,7 @@ class IntermediateTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIntermediateTableVersions")
         )
         input_: capo_cleanrooms.types.list_intermediate_table_versions_input.ListIntermediateTableVersionsInput = {
@@ -712,11 +710,11 @@ class IntermediateTableResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.populate_intermediate_table_input
 
-            return capo_cleanrooms.types.populate_intermediate_table_input.redact_sensitive(
+            return capo_cleanrooms.types.populate_intermediate_table_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PopulateIntermediateTable", redact_input=_redact_input),
         )
@@ -780,7 +778,7 @@ class IntermediateTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.update_intermediate_table_analysis_rule_input.UpdateIntermediateTableAnalysisRuleInput = {
@@ -860,7 +858,7 @@ class AsyncIntermediateTableResource:
             import capo_cleanrooms.types.create_intermediate_table_input
 
             return (
-                capo_cleanrooms.types.create_intermediate_table_input.redact_sensitive(
+                capo_cleanrooms.types.create_intermediate_table_input._redact_sensitive(
                     input_
                 )
             )
@@ -870,13 +868,11 @@ class AsyncIntermediateTableResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.create_intermediate_table_output
 
-            return (
-                capo_cleanrooms.types.create_intermediate_table_output.redact_sensitive(
-                    output
-                )
+            return capo_cleanrooms.types.create_intermediate_table_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateIntermediateTable",
@@ -950,11 +946,13 @@ class AsyncIntermediateTableResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.get_intermediate_table_output
 
-            return capo_cleanrooms.types.get_intermediate_table_output.redact_sensitive(
-                output
+            return (
+                capo_cleanrooms.types.get_intermediate_table_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetIntermediateTable", redact_output=_redact_output),
         )
@@ -1023,13 +1021,11 @@ class AsyncIntermediateTableResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.update_intermediate_table_output
 
-            return (
-                capo_cleanrooms.types.update_intermediate_table_output.redact_sensitive(
-                    output
-                )
+            return capo_cleanrooms.types.update_intermediate_table_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateIntermediateTable", redact_output=_redact_output),
         )
@@ -1090,7 +1086,7 @@ class AsyncIntermediateTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIntermediateTable")
         )
         input_: capo_cleanrooms.types.delete_intermediate_table_input.DeleteIntermediateTableInput = {
@@ -1147,7 +1143,7 @@ class AsyncIntermediateTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIntermediateTables")
         )
         input_: capo_cleanrooms.types.list_intermediate_tables_input.ListIntermediateTablesInput = {
@@ -1209,7 +1205,7 @@ class AsyncIntermediateTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.create_intermediate_table_analysis_rule_input.CreateIntermediateTableAnalysisRuleInput = {
@@ -1267,7 +1263,7 @@ class AsyncIntermediateTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.delete_intermediate_table_analysis_rule_input.DeleteIntermediateTableAnalysisRuleInput = {
@@ -1323,7 +1319,7 @@ class AsyncIntermediateTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.get_intermediate_table_analysis_rule_input.GetIntermediateTableAnalysisRuleInput = {
@@ -1383,7 +1379,7 @@ class AsyncIntermediateTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIntermediateTableVersions")
         )
         input_: capo_cleanrooms.types.list_intermediate_table_versions_input.ListIntermediateTableVersionsInput = {
@@ -1457,11 +1453,11 @@ class AsyncIntermediateTableResource:
         ) -> dict[str, Any]:
             import capo_cleanrooms.types.populate_intermediate_table_input
 
-            return capo_cleanrooms.types.populate_intermediate_table_input.redact_sensitive(
+            return capo_cleanrooms.types.populate_intermediate_table_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PopulateIntermediateTable", redact_input=_redact_input),
         )
@@ -1526,7 +1522,7 @@ class AsyncIntermediateTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateIntermediateTableAnalysisRule")
         )
         input_: capo_cleanrooms.types.update_intermediate_table_analysis_rule_input.UpdateIntermediateTableAnalysisRuleInput = {

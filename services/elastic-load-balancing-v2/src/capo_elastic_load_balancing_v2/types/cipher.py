@@ -21,7 +21,7 @@ class Cipher(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Cipher:
+def _deserialize_query(el: Element) -> Cipher:
     out: Cipher = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

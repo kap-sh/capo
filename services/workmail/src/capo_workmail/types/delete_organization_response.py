@@ -17,7 +17,7 @@ class DeleteOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteOrganizationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteOrganizationResponse:
     out: DeleteOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:
         out["organization_id"] = data["OrganizationId"]

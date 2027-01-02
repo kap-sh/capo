@@ -50,14 +50,14 @@ class Project(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Project:
+def _deserialize_json(data: dict) -> Project:
     out: Project = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
     if data.get("CreateDate") is not None:
         import capo_databrew.types.date
 
-        out["create_date"] = capo_databrew.types.date.deserialize_json(
+        out["create_date"] = capo_databrew.types.date._deserialize_json(
             data["CreateDate"]
         )
     if data.get("CreatedBy") is not None:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> Project:
     if data.get("LastModifiedDate") is not None:
         import capo_databrew.types.date
 
-        out["last_modified_date"] = capo_databrew.types.date.deserialize_json(
+        out["last_modified_date"] = capo_databrew.types.date._deserialize_json(
             data["LastModifiedDate"]
         )
     if data.get("LastModifiedBy") is not None:
@@ -85,11 +85,11 @@ def deserialize_json(data: dict) -> Project:
     if data.get("Sample") is not None:
         import capo_databrew.types.sample
 
-        out["sample"] = capo_databrew.types.sample.deserialize_json(data["Sample"])
+        out["sample"] = capo_databrew.types.sample._deserialize_json(data["Sample"])
     if data.get("Tags") is not None:
         import capo_databrew.types.tag_map
 
-        out["tags"] = capo_databrew.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_databrew.types.tag_map._deserialize_json(data["Tags"])
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]
     if data.get("OpenedBy") is not None:
@@ -97,5 +97,5 @@ def deserialize_json(data: dict) -> Project:
     if data.get("OpenDate") is not None:
         import capo_databrew.types.date
 
-        out["open_date"] = capo_databrew.types.date.deserialize_json(data["OpenDate"])
+        out["open_date"] = capo_databrew.types.date._deserialize_json(data["OpenDate"])
     return out

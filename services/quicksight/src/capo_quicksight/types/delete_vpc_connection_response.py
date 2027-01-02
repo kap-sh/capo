@@ -35,7 +35,7 @@ class DeleteVPCConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteVPCConnectionResponse:
+def _deserialize_json(data: dict) -> DeleteVPCConnectionResponse:
     out: DeleteVPCConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DeleteVPCConnectionResponse:
         import capo_quicksight.types.vpc_connection_resource_status
 
         out["deletion_status"] = (
-            capo_quicksight.types.vpc_connection_resource_status.deserialize_json(
+            capo_quicksight.types.vpc_connection_resource_status._deserialize_json(
                 data["DeletionStatus"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DeleteVPCConnectionResponse:
         import capo_quicksight.types.vpc_connection_availability_status
 
         out["availability_status"] = (
-            capo_quicksight.types.vpc_connection_availability_status.deserialize_json(
+            capo_quicksight.types.vpc_connection_availability_status._deserialize_json(
                 data["AvailabilityStatus"]
             )
         )

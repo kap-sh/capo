@@ -14,6 +14,6 @@ class GetTableBucketStorageClassRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableBucketStorageClassRequest) -> dict:
+def _serialize_json(value: GetTableBucketStorageClassRequest) -> dict:
     out: dict = {}
     return out

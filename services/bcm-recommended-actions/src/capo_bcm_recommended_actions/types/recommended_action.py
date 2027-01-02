@@ -33,7 +33,7 @@ class RecommendedAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
+def _deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
     out: RecommendedAction = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
         import capo_bcm_recommended_actions.types.action_type
 
         out["type"] = (
-            capo_bcm_recommended_actions.types.action_type.deserialize_aws_json_1_0(
+            capo_bcm_recommended_actions.types.action_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
         import capo_bcm_recommended_actions.types.severity
 
         out["severity"] = (
-            capo_bcm_recommended_actions.types.severity.deserialize_aws_json_1_0(
+            capo_bcm_recommended_actions.types.severity._deserialize_aws_json_1_0(
                 data["severity"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
         import capo_bcm_recommended_actions.types.feature
 
         out["feature"] = (
-            capo_bcm_recommended_actions.types.feature.deserialize_aws_json_1_0(
+            capo_bcm_recommended_actions.types.feature._deserialize_aws_json_1_0(
                 data["feature"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
         import capo_bcm_recommended_actions.types.context
 
         out["context"] = (
-            capo_bcm_recommended_actions.types.context.deserialize_aws_json_1_0(
+            capo_bcm_recommended_actions.types.context._deserialize_aws_json_1_0(
                 data["context"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendedAction:
         import capo_bcm_recommended_actions.types.next_steps
 
         out["next_steps"] = (
-            capo_bcm_recommended_actions.types.next_steps.deserialize_aws_json_1_0(
+            capo_bcm_recommended_actions.types.next_steps._deserialize_aws_json_1_0(
                 data["nextSteps"]
             )
         )

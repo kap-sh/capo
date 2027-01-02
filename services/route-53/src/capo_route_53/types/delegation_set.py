@@ -24,7 +24,7 @@ class DelegationSet(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DelegationSet:
+def _deserialize_xml(el: Element) -> DelegationSet:
     out: DelegationSet = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -37,7 +37,7 @@ def deserialize_xml(el: Element) -> DelegationSet:
         import capo_route_53.types.delegation_set_name_servers
 
         out["name_servers"] = (
-            capo_route_53.types.delegation_set_name_servers.deserialize_xml(
+            capo_route_53.types.delegation_set_name_servers._deserialize_xml(
                 child_name_servers
             )
         )

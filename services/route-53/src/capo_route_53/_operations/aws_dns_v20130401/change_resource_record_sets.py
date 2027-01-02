@@ -45,23 +45,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidChangeBatch":
-            raise capo_route_53.errors.invalid_change_batch.InvalidChangeBatch.from_xml(
+            raise capo_route_53.errors.invalid_change_batch.InvalidChangeBatch._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHealthCheck":
-            raise capo_route_53.errors.no_such_health_check.NoSuchHealthCheck.from_xml(
+            raise capo_route_53.errors.no_such_health_check.NoSuchHealthCheck._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case "PriorRequestNotComplete":
-            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete.from_xml(
+            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.change_resource_record_sets_response.ChangeResourceRecordSetsResponse:
-    out: capo_route_53.types.change_resource_record_sets_response.ChangeResourceRecordSetsResponse = capo_route_53.types.change_resource_record_sets_response.deserialize_xml(
+    out: capo_route_53.types.change_resource_record_sets_response.ChangeResourceRecordSetsResponse = capo_route_53.types.change_resource_record_sets_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -80,7 +80,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.change_resource_record_sets_response.ChangeResourceRecordSetsResponse:
-    out: capo_route_53.types.change_resource_record_sets_response.ChangeResourceRecordSetsResponse = capo_route_53.types.change_resource_record_sets_response.deserialize_xml(
+    out: capo_route_53.types.change_resource_record_sets_response.ChangeResourceRecordSetsResponse = capo_route_53.types.change_resource_record_sets_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -137,7 +137,7 @@ def build_request(
 
     root = Element("ChangeResourceRecordSetsRequest")
     if "change_batch" in input_:
-        capo_route_53.types.change_batch.serialize_xml(
+        capo_route_53.types.change_batch._serialize_xml(
             input_["change_batch"], root, "ChangeBatch"
         )
     body: bytes | None = tostring(root)

@@ -11,10 +11,10 @@ SectionNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SectionNameList) -> list:
+def _serialize_json(value: SectionNameList) -> list:
     import capo_connecthealth.types.base_section_name
 
     out: list = []
     for item in value:
-        out.append(capo_connecthealth.types.base_section_name.serialize_json(item))
+        out.append(capo_connecthealth.types.base_section_name._serialize_json(item))
     return out

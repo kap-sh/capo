@@ -21,7 +21,7 @@ class AuditorResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuditorResult:
+def _deserialize_json(data: dict) -> AuditorResult:
     out: AuditorResult = {}  # type: ignore[typeddict-item]
     if data.get("Auditor") is not None:
         out["auditor"] = data["Auditor"]
@@ -30,13 +30,13 @@ def deserialize_json(data: dict) -> AuditorResult:
     if data.get("Data") is not None:
         import capo_application_signals.types.data_map
 
-        out["data"] = capo_application_signals.types.data_map.deserialize_json(
+        out["data"] = capo_application_signals.types.data_map._deserialize_json(
             data["Data"]
         )
     if data.get("Severity") is not None:
         import capo_application_signals.types.severity
 
-        out["severity"] = capo_application_signals.types.severity.deserialize_json(
+        out["severity"] = capo_application_signals.types.severity._deserialize_json(
             data["Severity"]
         )
     return out

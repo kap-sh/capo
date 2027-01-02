@@ -24,7 +24,7 @@ class RdsDbInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RdsDbInstance:
+def _deserialize_json(data: dict) -> RdsDbInstance:
     out: RdsDbInstance = {}  # type: ignore[typeddict-item]
     if data.get("dbInstanceIdentifier") is not None:
         out["db_instance_identifier"] = data["dbInstanceIdentifier"]

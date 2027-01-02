@@ -32,7 +32,7 @@ class ProfileHistoryRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileHistoryRecord:
+def _deserialize_json(data: dict) -> ProfileHistoryRecord:
     out: ProfileHistoryRecord = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ProfileHistoryRecord:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -56,14 +56,14 @@ def deserialize_json(data: dict) -> ProfileHistoryRecord:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
     if data.get("ActionType") is not None:
         import capo_customer_profiles.types.action_type
 
-        out["action_type"] = capo_customer_profiles.types.action_type.deserialize_json(
+        out["action_type"] = capo_customer_profiles.types.action_type._deserialize_json(
             data["ActionType"]
         )
     else:

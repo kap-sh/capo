@@ -27,7 +27,7 @@ class GetMatchesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMatchesResponse:
+def _deserialize_json(data: dict) -> GetMatchesResponse:
     out: GetMatchesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GetMatchesResponse:
         import capo_customer_profiles.types.timestamp
 
         out["match_generation_date"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["MatchGenerationDate"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GetMatchesResponse:
     if data.get("Matches") is not None:
         import capo_customer_profiles.types.matches_list
 
-        out["matches"] = capo_customer_profiles.types.matches_list.deserialize_json(
+        out["matches"] = capo_customer_profiles.types.matches_list._deserialize_json(
             data["Matches"]
         )
     return out

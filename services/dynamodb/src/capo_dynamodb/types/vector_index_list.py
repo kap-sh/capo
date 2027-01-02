@@ -9,21 +9,21 @@ VectorIndexList: TypeAlias = list["capo_dynamodb.types.vector_index.VectorIndex"
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VectorIndexList) -> list:
+def _serialize_aws_json_1_0(value: VectorIndexList) -> list:
     import capo_dynamodb.types.vector_index
 
     out: list = []
     for item in value:
-        out.append(capo_dynamodb.types.vector_index.serialize_aws_json_1_0(item))
+        out.append(capo_dynamodb.types.vector_index._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> VectorIndexList:
+def _deserialize_aws_json_1_0(data: list) -> VectorIndexList:
     import capo_dynamodb.types.vector_index
 
     out: VectorIndexList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dynamodb.types.vector_index.deserialize_aws_json_1_0(item))
+        out.append(capo_dynamodb.types.vector_index._deserialize_aws_json_1_0(item))
     return out

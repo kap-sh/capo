@@ -17,30 +17,32 @@ class RuntimePlatform(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuntimePlatform) -> dict:
+def _serialize_aws_json_1_1(value: RuntimePlatform) -> dict:
     out: dict = {}
     if "cpu_architecture" in value:
         import capo_ecs.types.cpu_architecture
 
-        out["cpuArchitecture"] = capo_ecs.types.cpu_architecture.serialize_aws_json_1_1(
-            value["cpu_architecture"]
+        out["cpuArchitecture"] = (
+            capo_ecs.types.cpu_architecture._serialize_aws_json_1_1(
+                value["cpu_architecture"]
+            )
         )
     if "operating_system_family" in value:
         import capo_ecs.types.os_family
 
-        out["operatingSystemFamily"] = capo_ecs.types.os_family.serialize_aws_json_1_1(
+        out["operatingSystemFamily"] = capo_ecs.types.os_family._serialize_aws_json_1_1(
             value["operating_system_family"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RuntimePlatform:
+def _deserialize_aws_json_1_1(data: dict) -> RuntimePlatform:
     out: RuntimePlatform = {}  # type: ignore[typeddict-item]
     if data.get("cpuArchitecture") is not None:
         import capo_ecs.types.cpu_architecture
 
         out["cpu_architecture"] = (
-            capo_ecs.types.cpu_architecture.deserialize_aws_json_1_1(
+            capo_ecs.types.cpu_architecture._deserialize_aws_json_1_1(
                 data["cpuArchitecture"]
             )
         )
@@ -48,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuntimePlatform:
         import capo_ecs.types.os_family
 
         out["operating_system_family"] = (
-            capo_ecs.types.os_family.deserialize_aws_json_1_1(
+            capo_ecs.types.os_family._deserialize_aws_json_1_1(
                 data["operatingSystemFamily"]
             )
         )

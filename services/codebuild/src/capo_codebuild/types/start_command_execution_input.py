@@ -20,32 +20,32 @@ class StartCommandExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartCommandExecutionInput) -> dict:
+def _serialize_aws_json_1_1(value: StartCommandExecutionInput) -> dict:
     out: dict = {}
     out["sandboxId"] = value["sandbox_id"]
     out["command"] = value["command"]
     if "type" in value:
         import capo_codebuild.types.command_type
 
-        out["type"] = capo_codebuild.types.command_type.serialize_aws_json_1_1(
+        out["type"] = capo_codebuild.types.command_type._serialize_aws_json_1_1(
             value["type"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartCommandExecutionInput) -> dict:
+def _serialize_cbor(value: StartCommandExecutionInput) -> dict:
     out: dict = {}
     out["sandboxId"] = value["sandbox_id"]
     out["command"] = value["command"]
     if "type" in value:
         import capo_codebuild.types.command_type
 
-        out["type"] = capo_codebuild.types.command_type.serialize_cbor(value["type"])
+        out["type"] = capo_codebuild.types.command_type._serialize_cbor(value["type"])
     return out
 
 
-def redact_sensitive(value: StartCommandExecutionInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartCommandExecutionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "command" in value:
         out["command"] = "*** Sensitive Data Redacted ***"

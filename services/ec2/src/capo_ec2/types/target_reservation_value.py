@@ -21,14 +21,14 @@ class TargetReservationValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TargetReservationValue:
+def _deserialize_ec2_query(el: Element) -> TargetReservationValue:
     out: TargetReservationValue = {}  # type: ignore[typeddict-item]
     child_reservation_value = el.find("reservationValue")
     if child_reservation_value is not None:
         import capo_ec2.types.reservation_value
 
         out["reservation_value"] = (
-            capo_ec2.types.reservation_value.deserialize_ec2_query(
+            capo_ec2.types.reservation_value._deserialize_ec2_query(
                 child_reservation_value
             )
         )
@@ -37,7 +37,7 @@ def deserialize_ec2_query(el: Element) -> TargetReservationValue:
         import capo_ec2.types.target_configuration
 
         out["target_configuration"] = (
-            capo_ec2.types.target_configuration.deserialize_ec2_query(
+            capo_ec2.types.target_configuration._deserialize_ec2_query(
                 child_target_configuration
             )
         )

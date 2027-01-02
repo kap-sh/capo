@@ -11,7 +11,7 @@ BatchCreateVariableErrorList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchCreateVariableErrorList:
+def _deserialize_aws_json_1_1(data: list) -> BatchCreateVariableErrorList:
     import capo_frauddetector.types.batch_create_variable_error
 
     out: BatchCreateVariableErrorList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BatchCreateVariableErrorList:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.batch_create_variable_error.deserialize_aws_json_1_1(
+            capo_frauddetector.types.batch_create_variable_error._deserialize_aws_json_1_1(
                 item
             )
         )

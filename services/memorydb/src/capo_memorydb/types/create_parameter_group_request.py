@@ -21,7 +21,7 @@ class CreateParameterGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateParameterGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateParameterGroupRequest) -> dict:
     out: dict = {}
     out["ParameterGroupName"] = value["parameter_group_name"]
     out["Family"] = value["family"]
@@ -30,12 +30,14 @@ def serialize_aws_json_1_1(value: CreateParameterGroupRequest) -> dict:
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateParameterGroupRequest) -> dict:
+def _serialize_cbor(value: CreateParameterGroupRequest) -> dict:
     out: dict = {}
     out["ParameterGroupName"] = value["parameter_group_name"]
     out["Family"] = value["family"]
@@ -44,5 +46,5 @@ def serialize_cbor(value: CreateParameterGroupRequest) -> dict:
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_cbor(value["tags"])
     return out

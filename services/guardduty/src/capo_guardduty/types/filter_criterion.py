@@ -19,18 +19,18 @@ class FilterCriterion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterCriterion) -> dict:
+def _serialize_json(value: FilterCriterion) -> dict:
     out: dict = {}
     if "criterion_key" in value:
         import capo_guardduty.types.criterion_key
 
-        out["criterionKey"] = capo_guardduty.types.criterion_key.serialize_json(
+        out["criterionKey"] = capo_guardduty.types.criterion_key._serialize_json(
             value["criterion_key"]
         )
     if "filter_condition" in value:
         import capo_guardduty.types.filter_condition
 
-        out["filterCondition"] = capo_guardduty.types.filter_condition.serialize_json(
+        out["filterCondition"] = capo_guardduty.types.filter_condition._serialize_json(
             value["filter_condition"]
         )
     return out

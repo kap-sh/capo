@@ -14,14 +14,14 @@ class GetCallAnalyticsCategoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCallAnalyticsCategoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCallAnalyticsCategoryRequest) -> dict:
     out: dict = {}
     out["CategoryName"] = value["category_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetCallAnalyticsCategoryRequest) -> dict:
+def _serialize_cbor(value: GetCallAnalyticsCategoryRequest) -> dict:
     out: dict = {}
     out["CategoryName"] = value["category_name"]
     return out

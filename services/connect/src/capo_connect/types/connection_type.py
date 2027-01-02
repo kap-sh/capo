@@ -11,5 +11,5 @@ ConnectionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionType) -> str:
+def _serialize_json(value: ConnectionType) -> str:
     return value

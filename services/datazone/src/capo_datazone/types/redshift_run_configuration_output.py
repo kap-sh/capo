@@ -26,7 +26,7 @@ class RedshiftRunConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RedshiftRunConfigurationOutput:
+def _deserialize_json(data: dict) -> RedshiftRunConfigurationOutput:
     out: RedshiftRunConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> RedshiftRunConfigurationOutput:
         import capo_datazone.types.relational_filter_configurations
 
         out["relational_filter_configurations"] = (
-            capo_datazone.types.relational_filter_configurations.deserialize_json(
+            capo_datazone.types.relational_filter_configurations._deserialize_json(
                 data["relationalFilterConfigurations"]
             )
         )
@@ -48,15 +48,17 @@ def deserialize_json(data: dict) -> RedshiftRunConfigurationOutput:
         import capo_datazone.types.redshift_credential_configuration
 
         out["redshift_credential_configuration"] = (
-            capo_datazone.types.redshift_credential_configuration.deserialize_json(
+            capo_datazone.types.redshift_credential_configuration._deserialize_json(
                 data["redshiftCredentialConfiguration"]
             )
         )
     if data.get("redshiftStorage") is not None:
         import capo_datazone.types.redshift_storage
 
-        out["redshift_storage"] = capo_datazone.types.redshift_storage.deserialize_json(
-            data["redshiftStorage"]
+        out["redshift_storage"] = (
+            capo_datazone.types.redshift_storage._deserialize_json(
+                data["redshiftStorage"]
+            )
         )
     else:
         out["redshift_storage"] = {"$unknown": {"name": ""}}

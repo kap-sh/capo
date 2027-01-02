@@ -17,7 +17,7 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionConfiguration) -> dict:
+def _serialize_json(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     if "encrypted" in value:
         out["Encrypted"] = value["encrypted"]
@@ -26,7 +26,7 @@ def serialize_json(value: EncryptionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionConfiguration:
+def _deserialize_json(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Encrypted") is not None:
         out["encrypted"] = data["Encrypted"]

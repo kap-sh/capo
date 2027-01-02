@@ -17,14 +17,14 @@ class ListInvalidationsForDistributionTenantResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListInvalidationsForDistributionTenantResult:
+def _deserialize_xml(el: Element) -> ListInvalidationsForDistributionTenantResult:
     out: ListInvalidationsForDistributionTenantResult = {}  # type: ignore[typeddict-item]
     child_invalidation_list = el.find("InvalidationList")
     if child_invalidation_list is not None:
         import capo_cloudfront.types.invalidation_list
 
         out["invalidation_list"] = (
-            capo_cloudfront.types.invalidation_list.deserialize_xml(
+            capo_cloudfront.types.invalidation_list._deserialize_xml(
                 child_invalidation_list
             )
         )

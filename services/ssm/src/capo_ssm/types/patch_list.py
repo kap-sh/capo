@@ -9,12 +9,12 @@ PatchList: TypeAlias = list["capo_ssm.types.patch.Patch"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PatchList:
+def _deserialize_aws_json_1_1(data: list) -> PatchList:
     import capo_ssm.types.patch
 
     out: PatchList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.patch.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.patch._deserialize_aws_json_1_1(item))
     return out

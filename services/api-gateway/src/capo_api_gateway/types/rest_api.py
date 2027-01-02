@@ -72,7 +72,7 @@ class RestApi(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestApi:
+def _deserialize_json(data: dict) -> RestApi:
     out: RestApi = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> RestApi:
     if data.get("createdDate") is not None:
         import capo_api_gateway.types.timestamp
 
-        out["created_date"] = capo_api_gateway.types.timestamp.deserialize_json(
+        out["created_date"] = capo_api_gateway.types.timestamp._deserialize_json(
             data["createdDate"]
         )
     if data.get("version") is not None:
@@ -91,14 +91,14 @@ def deserialize_json(data: dict) -> RestApi:
     if data.get("warnings") is not None:
         import capo_api_gateway.types.list_of_string
 
-        out["warnings"] = capo_api_gateway.types.list_of_string.deserialize_json(
+        out["warnings"] = capo_api_gateway.types.list_of_string._deserialize_json(
             data["warnings"]
         )
     if data.get("binaryMediaTypes") is not None:
         import capo_api_gateway.types.list_of_string
 
         out["binary_media_types"] = (
-            capo_api_gateway.types.list_of_string.deserialize_json(
+            capo_api_gateway.types.list_of_string._deserialize_json(
                 data["binaryMediaTypes"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> RestApi:
         import capo_api_gateway.types.api_key_source_type
 
         out["api_key_source"] = (
-            capo_api_gateway.types.api_key_source_type.deserialize_json(
+            capo_api_gateway.types.api_key_source_type._deserialize_json(
                 data["apiKeySource"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> RestApi:
         import capo_api_gateway.types.endpoint_configuration
 
         out["endpoint_configuration"] = (
-            capo_api_gateway.types.endpoint_configuration.deserialize_json(
+            capo_api_gateway.types.endpoint_configuration._deserialize_json(
                 data["endpointConfiguration"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> RestApi:
     if data.get("tags") is not None:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._deserialize_json(
             data["tags"]
         )
     if data.get("disableExecuteApiEndpoint") is not None:
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> RestApi:
         import capo_api_gateway.types.security_policy
 
         out["security_policy"] = (
-            capo_api_gateway.types.security_policy.deserialize_json(
+            capo_api_gateway.types.security_policy._deserialize_json(
                 data["securityPolicy"]
             )
         )
@@ -146,14 +146,14 @@ def deserialize_json(data: dict) -> RestApi:
         import capo_api_gateway.types.endpoint_access_mode
 
         out["endpoint_access_mode"] = (
-            capo_api_gateway.types.endpoint_access_mode.deserialize_json(
+            capo_api_gateway.types.endpoint_access_mode._deserialize_json(
                 data["endpointAccessMode"]
             )
         )
     if data.get("apiStatus") is not None:
         import capo_api_gateway.types.api_status
 
-        out["api_status"] = capo_api_gateway.types.api_status.deserialize_json(
+        out["api_status"] = capo_api_gateway.types.api_status._deserialize_json(
             data["apiStatus"]
         )
     if data.get("apiStatusMessage") is not None:

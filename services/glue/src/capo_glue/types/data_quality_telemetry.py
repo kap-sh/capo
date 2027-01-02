@@ -29,7 +29,7 @@ class DataQualityTelemetry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityTelemetry) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityTelemetry) -> dict:
     out: dict = {}
     if "vcpu_hours" in value:
         out["VcpuHours"] = (
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: DataQualityTelemetry) -> dict:
         import capo_glue.types.data_quality_flags_enabled
 
         out["FlagsEnabled"] = (
-            capo_glue.types.data_quality_flags_enabled.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_flags_enabled._serialize_aws_json_1_1(
                 value["flags_enabled"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: DataQualityTelemetry) -> dict:
     if "engine" in value:
         import capo_glue.types.data_quality_engine
 
-        out["Engine"] = capo_glue.types.data_quality_engine.serialize_aws_json_1_1(
+        out["Engine"] = capo_glue.types.data_quality_engine._serialize_aws_json_1_1(
             value["engine"]
         )
     return out

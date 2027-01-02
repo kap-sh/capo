@@ -11,7 +11,7 @@ SoftwareSetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SoftwareSetList:
+def _deserialize_json(data: list) -> SoftwareSetList:
     import capo_workspaces_thin_client.types.software_set_summary
 
     out: SoftwareSetList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SoftwareSetList:
         if item is None:
             continue
         out.append(
-            capo_workspaces_thin_client.types.software_set_summary.deserialize_json(
+            capo_workspaces_thin_client.types.software_set_summary._deserialize_json(
                 item
             )
         )

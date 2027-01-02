@@ -22,7 +22,7 @@ class GetClassificationScopeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetClassificationScopeResponse:
+def _deserialize_json(data: dict) -> GetClassificationScopeResponse:
     out: GetClassificationScopeResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> GetClassificationScopeResponse:
     if data.get("s3") is not None:
         import capo_macie2.types.s3_classification_scope
 
-        out["s3"] = capo_macie2.types.s3_classification_scope.deserialize_json(
+        out["s3"] = capo_macie2.types.s3_classification_scope._deserialize_json(
             data["s3"]
         )
     return out

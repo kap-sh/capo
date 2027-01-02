@@ -33,33 +33,33 @@ class EncryptRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptRequest) -> dict:
+def _serialize_aws_json_1_1(value: EncryptRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     import capo_kms.types.plaintext_type
 
-    out["Plaintext"] = capo_kms.types.plaintext_type.serialize_aws_json_1_1(
+    out["Plaintext"] = capo_kms.types.plaintext_type._serialize_aws_json_1_1(
         value["plaintext"]
     )
     if "encryption_context" in value:
         import capo_kms.types.encryption_context_type
 
         out["EncryptionContext"] = (
-            capo_kms.types.encryption_context_type.serialize_aws_json_1_1(
+            capo_kms.types.encryption_context_type._serialize_aws_json_1_1(
                 value["encryption_context"]
             )
         )
     if "grant_tokens" in value:
         import capo_kms.types.grant_token_list
 
-        out["GrantTokens"] = capo_kms.types.grant_token_list.serialize_aws_json_1_1(
+        out["GrantTokens"] = capo_kms.types.grant_token_list._serialize_aws_json_1_1(
             value["grant_tokens"]
         )
     if "encryption_algorithm" in value:
         import capo_kms.types.encryption_algorithm_spec
 
         out["EncryptionAlgorithm"] = (
-            capo_kms.types.encryption_algorithm_spec.serialize_aws_json_1_1(
+            capo_kms.types.encryption_algorithm_spec._serialize_aws_json_1_1(
                 value["encryption_algorithm"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: EncryptRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: EncryptRequest) -> dict[str, Any]:
+def _redact_sensitive(value: EncryptRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "plaintext" in value:
         out["plaintext"] = "*** Sensitive Data Redacted ***"

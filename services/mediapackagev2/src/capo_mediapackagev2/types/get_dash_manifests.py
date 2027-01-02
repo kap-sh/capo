@@ -11,7 +11,7 @@ GetDashManifests: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GetDashManifests:
+def _deserialize_json(data: list) -> GetDashManifests:
     import capo_mediapackagev2.types.get_dash_manifest_configuration
 
     out: GetDashManifests = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GetDashManifests:
         if item is None:
             continue
         out.append(
-            capo_mediapackagev2.types.get_dash_manifest_configuration.deserialize_json(
+            capo_mediapackagev2.types.get_dash_manifest_configuration._deserialize_json(
                 item
             )
         )

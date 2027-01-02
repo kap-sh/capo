@@ -9,13 +9,13 @@ class IncludedProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncludedProperty) -> dict:
+def _serialize_json(value: IncludedProperty) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> IncludedProperty:
+def _deserialize_json(data: dict) -> IncludedProperty:
     out: IncludedProperty = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

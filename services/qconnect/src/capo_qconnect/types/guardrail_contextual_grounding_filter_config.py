@@ -17,7 +17,7 @@ class GuardrailContextualGroundingFilterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContextualGroundingFilterConfig) -> dict:
+def _serialize_json(value: GuardrailContextualGroundingFilterConfig) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["threshold"] = (
@@ -32,7 +32,7 @@ def serialize_json(value: GuardrailContextualGroundingFilterConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailContextualGroundingFilterConfig:
+def _deserialize_json(data: dict) -> GuardrailContextualGroundingFilterConfig:
     out: GuardrailContextualGroundingFilterConfig = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -45,7 +45,9 @@ def deserialize_json(data: dict) -> GuardrailContextualGroundingFilterConfig:
     return out
 
 
-def redact_sensitive(value: GuardrailContextualGroundingFilterConfig) -> dict[str, Any]:
+def _redact_sensitive(
+    value: GuardrailContextualGroundingFilterConfig,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "type" in value:
         out["type"] = "*** Sensitive Data Redacted ***"

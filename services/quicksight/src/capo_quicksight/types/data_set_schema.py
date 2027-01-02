@@ -16,26 +16,26 @@ class DataSetSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetSchema) -> dict:
+def _serialize_json(value: DataSetSchema) -> dict:
     out: dict = {}
     if "column_schema_list" in value:
         import capo_quicksight.types.column_schema_list
 
         out["ColumnSchemaList"] = (
-            capo_quicksight.types.column_schema_list.serialize_json(
+            capo_quicksight.types.column_schema_list._serialize_json(
                 value["column_schema_list"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataSetSchema:
+def _deserialize_json(data: dict) -> DataSetSchema:
     out: DataSetSchema = {}  # type: ignore[typeddict-item]
     if data.get("ColumnSchemaList") is not None:
         import capo_quicksight.types.column_schema_list
 
         out["column_schema_list"] = (
-            capo_quicksight.types.column_schema_list.deserialize_json(
+            capo_quicksight.types.column_schema_list._deserialize_json(
                 data["ColumnSchemaList"]
             )
         )

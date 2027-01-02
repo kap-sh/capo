@@ -16,13 +16,13 @@ class UpdatedHarnessMemoryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedHarnessMemoryConfiguration) -> dict:
+def _serialize_json(value: UpdatedHarnessMemoryConfiguration) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_bedrock_agentcore_control.types.harness_memory_configuration
 
         out["optionalValue"] = (
-            capo_bedrock_agentcore_control.types.harness_memory_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.harness_memory_configuration._serialize_json(
                 value["optional_value"]
             )
         )

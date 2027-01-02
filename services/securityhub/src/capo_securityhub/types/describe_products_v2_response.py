@@ -17,12 +17,12 @@ class DescribeProductsV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeProductsV2Response:
+def _deserialize_json(data: dict) -> DescribeProductsV2Response:
     out: DescribeProductsV2Response = {}  # type: ignore[typeddict-item]
     if data.get("ProductsV2") is not None:
         import capo_securityhub.types.products_v2_list
 
-        out["products_v2"] = capo_securityhub.types.products_v2_list.deserialize_json(
+        out["products_v2"] = capo_securityhub.types.products_v2_list._deserialize_json(
             data["ProductsV2"]
         )
     if data.get("NextToken") is not None:

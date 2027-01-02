@@ -9,9 +9,9 @@ TableBucketType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableBucketType) -> str:
+def _serialize_json(value: TableBucketType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TableBucketType:
+def _deserialize_json(data: str) -> TableBucketType:
     return cast(TableBucketType, data)

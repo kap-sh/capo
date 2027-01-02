@@ -26,13 +26,13 @@ class BatchGetRepositoriesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetRepositoriesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetRepositoriesOutput:
     out: BatchGetRepositoriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("repositories") is not None:
         import capo_codecommit.types.repository_metadata_list
 
         out["repositories"] = (
-            capo_codecommit.types.repository_metadata_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.repository_metadata_list._deserialize_aws_json_1_1(
                 data["repositories"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetRepositoriesOutput:
         import capo_codecommit.types.repository_not_found_list
 
         out["repositories_not_found"] = (
-            capo_codecommit.types.repository_not_found_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.repository_not_found_list._deserialize_aws_json_1_1(
                 data["repositoriesNotFound"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetRepositoriesOutput:
         import capo_codecommit.types.batch_get_repositories_errors_list
 
         out["errors"] = (
-            capo_codecommit.types.batch_get_repositories_errors_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.batch_get_repositories_errors_list._deserialize_aws_json_1_1(
                 data["errors"]
             )
         )

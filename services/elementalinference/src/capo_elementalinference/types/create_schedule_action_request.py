@@ -23,20 +23,20 @@ class CreateScheduleActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScheduleActionRequest) -> dict:
+def _serialize_json(value: CreateScheduleActionRequest) -> dict:
     out: dict = {}
     out["actionName"] = value["action_name"]
     import capo_elementalinference.types.schedule_action_start_configuration
 
     out["startConfiguration"] = (
-        capo_elementalinference.types.schedule_action_start_configuration.serialize_json(
+        capo_elementalinference.types.schedule_action_start_configuration._serialize_json(
             value["start_configuration"]
         )
     )
     import capo_elementalinference.types.schedule_action_operations
 
     out["operations"] = (
-        capo_elementalinference.types.schedule_action_operations.serialize_json(
+        capo_elementalinference.types.schedule_action_operations._serialize_json(
             value["operations"]
         )
     )

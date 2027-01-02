@@ -21,7 +21,7 @@ class ConnectorContainerImageScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorContainerImageScanConfiguration) -> dict:
+def _serialize_json(value: ConnectorContainerImageScanConfiguration) -> dict:
     out: dict = {}
     if "push_duration" in value:
         out["pushDuration"] = value["push_duration"]
@@ -30,7 +30,7 @@ def serialize_json(value: ConnectorContainerImageScanConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConnectorContainerImageScanConfiguration:
+def _deserialize_json(data: dict) -> ConnectorContainerImageScanConfiguration:
     out: ConnectorContainerImageScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("pushDuration") is not None:
         out["push_duration"] = data["pushDuration"]

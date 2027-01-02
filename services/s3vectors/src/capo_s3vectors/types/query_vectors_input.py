@@ -47,7 +47,7 @@ class QueryVectorsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryVectorsInput) -> dict:
+def _serialize_json(value: QueryVectorsInput) -> dict:
     out: dict = {}
     if "vector_bucket_name" in value:
         out["vectorBucketName"] = value["vector_bucket_name"]
@@ -59,7 +59,7 @@ def serialize_json(value: QueryVectorsInput) -> dict:
     if "query_vector" in value:
         import capo_s3vectors.types.vector_data
 
-        out["queryVector"] = capo_s3vectors.types.vector_data.serialize_json(
+        out["queryVector"] = capo_s3vectors.types.vector_data._serialize_json(
             value["query_vector"]
         )
     if "filter" in value:
@@ -67,7 +67,7 @@ def serialize_json(value: QueryVectorsInput) -> dict:
     if "query_mode" in value:
         import capo_s3vectors.types.index_mode
 
-        out["queryMode"] = capo_s3vectors.types.index_mode.serialize_json(
+        out["queryMode"] = capo_s3vectors.types.index_mode._serialize_json(
             value["query_mode"]
         )
     if "return_metadata" in value:
@@ -77,7 +77,7 @@ def serialize_json(value: QueryVectorsInput) -> dict:
     if "query_texts" in value:
         import capo_s3vectors.types.query_text_list
 
-        out["queryTexts"] = capo_s3vectors.types.query_text_list.serialize_json(
+        out["queryTexts"] = capo_s3vectors.types.query_text_list._serialize_json(
             value["query_texts"]
         )
     if "return_scores" in value:
@@ -87,12 +87,12 @@ def serialize_json(value: QueryVectorsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: QueryVectorsInput) -> dict[str, Any]:
+def _redact_sensitive(value: QueryVectorsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_texts" in value:
         import capo_s3vectors.types.query_text_list
 
-        out["query_texts"] = capo_s3vectors.types.query_text_list.redact_sensitive(
+        out["query_texts"] = capo_s3vectors.types.query_text_list._redact_sensitive(
             value["query_texts"]
         )
     return out

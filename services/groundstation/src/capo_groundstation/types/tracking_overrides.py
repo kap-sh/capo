@@ -16,26 +16,26 @@ class TrackingOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrackingOverrides) -> dict:
+def _serialize_json(value: TrackingOverrides) -> dict:
     out: dict = {}
     if "program_track_settings" in value:
         import capo_groundstation.types.program_track_settings
 
         out["programTrackSettings"] = (
-            capo_groundstation.types.program_track_settings.serialize_json(
+            capo_groundstation.types.program_track_settings._serialize_json(
                 value["program_track_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TrackingOverrides:
+def _deserialize_json(data: dict) -> TrackingOverrides:
     out: TrackingOverrides = {}  # type: ignore[typeddict-item]
     if data.get("programTrackSettings") is not None:
         import capo_groundstation.types.program_track_settings
 
         out["program_track_settings"] = (
-            capo_groundstation.types.program_track_settings.deserialize_json(
+            capo_groundstation.types.program_track_settings._deserialize_json(
                 data["programTrackSettings"]
             )
         )

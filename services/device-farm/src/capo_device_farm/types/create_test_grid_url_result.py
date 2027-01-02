@@ -17,20 +17,20 @@ class CreateTestGridUrlResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateTestGridUrlResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateTestGridUrlResult:
     out: CreateTestGridUrlResult = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]
     if data.get("expires") is not None:
         import capo_device_farm.types.date_time
 
-        out["expires"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["expires"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["expires"]
         )
     return out
 
 
-def redact_sensitive(value: CreateTestGridUrlResult) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTestGridUrlResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

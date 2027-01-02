@@ -16,6 +16,6 @@ class GetEventTriggerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEventTriggerRequest) -> dict:
+def _serialize_json(value: GetEventTriggerRequest) -> dict:
     out: dict = {}
     return out

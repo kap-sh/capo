@@ -19,18 +19,18 @@ class MonthlySetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonthlySetting) -> dict:
+def _serialize_aws_json_1_1(value: MonthlySetting) -> dict:
     out: dict = {}
     out["DayOfMonth"] = value["day_of_month"]
     import capo_ssm_contacts.types.hand_off_time
 
-    out["HandOffTime"] = capo_ssm_contacts.types.hand_off_time.serialize_aws_json_1_1(
+    out["HandOffTime"] = capo_ssm_contacts.types.hand_off_time._serialize_aws_json_1_1(
         value["hand_off_time"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonthlySetting:
+def _deserialize_aws_json_1_1(data: dict) -> MonthlySetting:
     out: MonthlySetting = {}  # type: ignore[typeddict-item]
     if data.get("DayOfMonth") is not None:
         out["day_of_month"] = data["DayOfMonth"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonthlySetting:
         import capo_ssm_contacts.types.hand_off_time
 
         out["hand_off_time"] = (
-            capo_ssm_contacts.types.hand_off_time.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.hand_off_time._deserialize_aws_json_1_1(
                 data["HandOffTime"]
             )
         )

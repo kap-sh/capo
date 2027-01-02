@@ -11,12 +11,12 @@ FindingSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingSummaryList:
+def _deserialize_json(data: list) -> FindingSummaryList:
     import capo_ssm_incidents.types.finding_summary
 
     out: FindingSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_incidents.types.finding_summary.deserialize_json(item))
+        out.append(capo_ssm_incidents.types.finding_summary._deserialize_json(item))
     return out

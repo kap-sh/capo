@@ -21,13 +21,13 @@ class SystemInstanceFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemInstanceFilter) -> dict:
+def _serialize_aws_json_1_1(value: SystemInstanceFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_iotthingsgraph.types.system_instance_filter_name
 
         out["name"] = (
-            capo_iotthingsgraph.types.system_instance_filter_name.serialize_aws_json_1_1(
+            capo_iotthingsgraph.types.system_instance_filter_name._serialize_aws_json_1_1(
                 value["name"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: SystemInstanceFilter) -> dict:
         import capo_iotthingsgraph.types.system_instance_filter_values
 
         out["value"] = (
-            capo_iotthingsgraph.types.system_instance_filter_values.serialize_aws_json_1_1(
+            capo_iotthingsgraph.types.system_instance_filter_values._serialize_aws_json_1_1(
                 value["value"]
             )
         )

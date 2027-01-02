@@ -14,6 +14,6 @@ class GetWirelessGatewayFirmwareInformationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWirelessGatewayFirmwareInformationRequest) -> dict:
+def _serialize_json(value: GetWirelessGatewayFirmwareInformationRequest) -> dict:
     out: dict = {}
     return out

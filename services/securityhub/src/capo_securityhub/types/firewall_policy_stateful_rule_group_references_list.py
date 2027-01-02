@@ -11,20 +11,20 @@ FirewallPolicyStatefulRuleGroupReferencesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirewallPolicyStatefulRuleGroupReferencesList) -> list:
+def _serialize_json(value: FirewallPolicyStatefulRuleGroupReferencesList) -> list:
     import capo_securityhub.types.firewall_policy_stateful_rule_group_references_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.firewall_policy_stateful_rule_group_references_details.serialize_json(
+            capo_securityhub.types.firewall_policy_stateful_rule_group_references_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> FirewallPolicyStatefulRuleGroupReferencesList:
+def _deserialize_json(data: list) -> FirewallPolicyStatefulRuleGroupReferencesList:
     import capo_securityhub.types.firewall_policy_stateful_rule_group_references_details
 
     out: FirewallPolicyStatefulRuleGroupReferencesList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> FirewallPolicyStatefulRuleGroupReferencesLis
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.firewall_policy_stateful_rule_group_references_details.deserialize_json(
+            capo_securityhub.types.firewall_policy_stateful_rule_group_references_details._deserialize_json(
                 item
             )
         )

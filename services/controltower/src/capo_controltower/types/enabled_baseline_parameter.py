@@ -16,7 +16,7 @@ class EnabledBaselineParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledBaselineParameter) -> dict:
+def _serialize_json(value: EnabledBaselineParameter) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]

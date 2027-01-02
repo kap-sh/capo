@@ -55,13 +55,13 @@ class Finding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Finding:
+def _deserialize_json(data: dict) -> Finding:
     out: Finding = {}  # type: ignore[typeddict-item]
     if data.get("createdAt") is not None:
         import capo_codeguru_security.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_codeguru_security.types._prelude.timestamp.deserialize_json(
+            capo_codeguru_security.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_codeguru_security.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_codeguru_security.types._prelude.timestamp.deserialize_json(
+            capo_codeguru_security.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -84,33 +84,33 @@ def deserialize_json(data: dict) -> Finding:
     if data.get("status") is not None:
         import capo_codeguru_security.types.status
 
-        out["status"] = capo_codeguru_security.types.status.deserialize_json(
+        out["status"] = capo_codeguru_security.types.status._deserialize_json(
             data["status"]
         )
     if data.get("resource") is not None:
         import capo_codeguru_security.types.resource
 
-        out["resource"] = capo_codeguru_security.types.resource.deserialize_json(
+        out["resource"] = capo_codeguru_security.types.resource._deserialize_json(
             data["resource"]
         )
     if data.get("vulnerability") is not None:
         import capo_codeguru_security.types.vulnerability
 
         out["vulnerability"] = (
-            capo_codeguru_security.types.vulnerability.deserialize_json(
+            capo_codeguru_security.types.vulnerability._deserialize_json(
                 data["vulnerability"]
             )
         )
     if data.get("severity") is not None:
         import capo_codeguru_security.types.severity
 
-        out["severity"] = capo_codeguru_security.types.severity.deserialize_json(
+        out["severity"] = capo_codeguru_security.types.severity._deserialize_json(
             data["severity"]
         )
     if data.get("remediation") is not None:
         import capo_codeguru_security.types.remediation
 
-        out["remediation"] = capo_codeguru_security.types.remediation.deserialize_json(
+        out["remediation"] = capo_codeguru_security.types.remediation._deserialize_json(
             data["remediation"]
         )
     if data.get("title") is not None:
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> Finding:
         import capo_codeguru_security.types.detector_tags
 
         out["detector_tags"] = (
-            capo_codeguru_security.types.detector_tags.deserialize_json(
+            capo_codeguru_security.types.detector_tags._deserialize_json(
                 data["detectorTags"]
             )
         )

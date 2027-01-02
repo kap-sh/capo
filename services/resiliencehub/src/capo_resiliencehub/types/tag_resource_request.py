@@ -17,15 +17,15 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagResourceRequest) -> dict:
+def _serialize_json(value: TagResourceRequest) -> dict:
     out: dict = {}
     import capo_resiliencehub.types.tag_map
 
-    out["tags"] = capo_resiliencehub.types.tag_map.serialize_json(value["tags"])
+    out["tags"] = capo_resiliencehub.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: TagResourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: TagResourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

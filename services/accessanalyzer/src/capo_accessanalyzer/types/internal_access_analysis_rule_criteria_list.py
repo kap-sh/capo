@@ -11,20 +11,20 @@ InternalAccessAnalysisRuleCriteriaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalAccessAnalysisRuleCriteriaList) -> list:
+def _serialize_json(value: InternalAccessAnalysisRuleCriteriaList) -> list:
     import capo_accessanalyzer.types.internal_access_analysis_rule_criteria
 
     out: list = []
     for item in value:
         out.append(
-            capo_accessanalyzer.types.internal_access_analysis_rule_criteria.serialize_json(
+            capo_accessanalyzer.types.internal_access_analysis_rule_criteria._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> InternalAccessAnalysisRuleCriteriaList:
+def _deserialize_json(data: list) -> InternalAccessAnalysisRuleCriteriaList:
     import capo_accessanalyzer.types.internal_access_analysis_rule_criteria
 
     out: InternalAccessAnalysisRuleCriteriaList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> InternalAccessAnalysisRuleCriteriaList:
         if item is None:
             continue
         out.append(
-            capo_accessanalyzer.types.internal_access_analysis_rule_criteria.deserialize_json(
+            capo_accessanalyzer.types.internal_access_analysis_rule_criteria._deserialize_json(
                 item
             )
         )

@@ -19,7 +19,7 @@ class NotifyParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotifyParameters) -> dict:
+def _serialize_json(value: NotifyParameters) -> dict:
     out: dict = {}
     if "notify_template_id" in value:
         out["notifyTemplateId"] = value["notify_template_id"]
@@ -28,7 +28,7 @@ def serialize_json(value: NotifyParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NotifyParameters:
+def _deserialize_json(data: dict) -> NotifyParameters:
     out: NotifyParameters = {}  # type: ignore[typeddict-item]
     if data.get("notifyTemplateId") is not None:
         out["notify_template_id"] = data["notifyTemplateId"]

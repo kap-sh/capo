@@ -30,13 +30,13 @@ class DetectEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectEntitiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetectEntitiesResponse:
     out: DetectEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehend.types.list_of_entities
 
         out["entities"] = (
-            capo_comprehend.types.list_of_entities.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_entities._deserialize_aws_json_1_1(
                 data["Entities"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetectEntitiesResponse:
         import capo_comprehend.types.document_metadata
 
         out["document_metadata"] = (
-            capo_comprehend.types.document_metadata.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_metadata._deserialize_aws_json_1_1(
                 data["DocumentMetadata"]
             )
         )
@@ -52,39 +52,39 @@ def deserialize_aws_json_1_1(data: dict) -> DetectEntitiesResponse:
         import capo_comprehend.types.list_of_document_type
 
         out["document_type"] = (
-            capo_comprehend.types.list_of_document_type.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_document_type._deserialize_aws_json_1_1(
                 data["DocumentType"]
             )
         )
     if data.get("Blocks") is not None:
         import capo_comprehend.types.list_of_blocks
 
-        out["blocks"] = capo_comprehend.types.list_of_blocks.deserialize_aws_json_1_1(
+        out["blocks"] = capo_comprehend.types.list_of_blocks._deserialize_aws_json_1_1(
             data["Blocks"]
         )
     if data.get("Errors") is not None:
         import capo_comprehend.types.list_of_errors
 
-        out["errors"] = capo_comprehend.types.list_of_errors.deserialize_aws_json_1_1(
+        out["errors"] = capo_comprehend.types.list_of_errors._deserialize_aws_json_1_1(
             data["Errors"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DetectEntitiesResponse:
+def _deserialize_cbor(data: dict) -> DetectEntitiesResponse:
     out: DetectEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehend.types.list_of_entities
 
-        out["entities"] = capo_comprehend.types.list_of_entities.deserialize_cbor(
+        out["entities"] = capo_comprehend.types.list_of_entities._deserialize_cbor(
             data["Entities"]
         )
     if data.get("DocumentMetadata") is not None:
         import capo_comprehend.types.document_metadata
 
         out["document_metadata"] = (
-            capo_comprehend.types.document_metadata.deserialize_cbor(
+            capo_comprehend.types.document_metadata._deserialize_cbor(
                 data["DocumentMetadata"]
             )
         )
@@ -92,20 +92,20 @@ def deserialize_cbor(data: dict) -> DetectEntitiesResponse:
         import capo_comprehend.types.list_of_document_type
 
         out["document_type"] = (
-            capo_comprehend.types.list_of_document_type.deserialize_cbor(
+            capo_comprehend.types.list_of_document_type._deserialize_cbor(
                 data["DocumentType"]
             )
         )
     if data.get("Blocks") is not None:
         import capo_comprehend.types.list_of_blocks
 
-        out["blocks"] = capo_comprehend.types.list_of_blocks.deserialize_cbor(
+        out["blocks"] = capo_comprehend.types.list_of_blocks._deserialize_cbor(
             data["Blocks"]
         )
     if data.get("Errors") is not None:
         import capo_comprehend.types.list_of_errors
 
-        out["errors"] = capo_comprehend.types.list_of_errors.deserialize_cbor(
+        out["errors"] = capo_comprehend.types.list_of_errors._deserialize_cbor(
             data["Errors"]
         )
     return out

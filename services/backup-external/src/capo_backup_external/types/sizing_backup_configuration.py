@@ -44,7 +44,7 @@ SizingBackupConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SizingBackupConfiguration) -> dict:
+def _serialize_json(value: SizingBackupConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SizingBackupConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -53,7 +53,7 @@ def serialize_json(value: SizingBackupConfiguration) -> dict:
         import capo_backup_external.types.sizing_standard_backup_configuration
 
         return {
-            "VmwareVm": capo_backup_external.types.sizing_standard_backup_configuration.serialize_json(
+            "VmwareVm": capo_backup_external.types.sizing_standard_backup_configuration._serialize_json(
                 value["VmwareVm"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: SizingBackupConfiguration) -> dict:
         import capo_backup_external.types.sizing_database_backup_configuration
 
         return {
-            "MssqlDatabase": capo_backup_external.types.sizing_database_backup_configuration.serialize_json(
+            "MssqlDatabase": capo_backup_external.types.sizing_database_backup_configuration._serialize_json(
                 value["MssqlDatabase"]
             )
         }
@@ -69,7 +69,7 @@ def serialize_json(value: SizingBackupConfiguration) -> dict:
         import capo_backup_external.types.sizing_database_backup_configuration
 
         return {
-            "OracleDatabase": capo_backup_external.types.sizing_database_backup_configuration.serialize_json(
+            "OracleDatabase": capo_backup_external.types.sizing_database_backup_configuration._serialize_json(
                 value["OracleDatabase"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: SizingBackupConfiguration) -> dict:
         import capo_backup_external.types.sizing_nas_backup_configuration
 
         return {
-            "Nas": capo_backup_external.types.sizing_nas_backup_configuration.serialize_json(
+            "Nas": capo_backup_external.types.sizing_nas_backup_configuration._serialize_json(
                 value["Nas"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_json(value: SizingBackupConfiguration) -> dict:
         import capo_backup_external.types.sizing_standard_backup_configuration
 
         return {
-            "PhysicalServer": capo_backup_external.types.sizing_standard_backup_configuration.serialize_json(
+            "PhysicalServer": capo_backup_external.types.sizing_standard_backup_configuration._serialize_json(
                 value["PhysicalServer"]
             )
         }

@@ -19,20 +19,20 @@ class BatchUpdatePartitionFailureEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchUpdatePartitionFailureEntry:
+def _deserialize_aws_json_1_1(data: dict) -> BatchUpdatePartitionFailureEntry:
     out: BatchUpdatePartitionFailureEntry = {}  # type: ignore[typeddict-item]
     if data.get("PartitionValueList") is not None:
         import capo_glue.types.bounded_partition_value_list
 
         out["partition_value_list"] = (
-            capo_glue.types.bounded_partition_value_list.deserialize_aws_json_1_1(
+            capo_glue.types.bounded_partition_value_list._deserialize_aws_json_1_1(
                 data["PartitionValueList"]
             )
         )
     if data.get("ErrorDetail") is not None:
         import capo_glue.types.error_detail
 
-        out["error_detail"] = capo_glue.types.error_detail.deserialize_aws_json_1_1(
+        out["error_detail"] = capo_glue.types.error_detail._deserialize_aws_json_1_1(
             data["ErrorDetail"]
         )
     return out

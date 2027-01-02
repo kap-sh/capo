@@ -72,11 +72,11 @@ class CreateContainerRecipeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContainerRecipeRequest) -> dict:
+def _serialize_json(value: CreateContainerRecipeRequest) -> dict:
     out: dict = {}
     import capo_imagebuilder.types.container_type
 
-    out["containerType"] = capo_imagebuilder.types.container_type.serialize_json(
+    out["containerType"] = capo_imagebuilder.types.container_type._serialize_json(
         value["container_type"]
     )
     out["name"] = value["name"]
@@ -87,7 +87,7 @@ def serialize_json(value: CreateContainerRecipeRequest) -> dict:
         import capo_imagebuilder.types.component_configuration_list
 
         out["components"] = (
-            capo_imagebuilder.types.component_configuration_list.serialize_json(
+            capo_imagebuilder.types.component_configuration_list._serialize_json(
                 value["components"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: CreateContainerRecipeRequest) -> dict:
         import capo_imagebuilder.types.instance_configuration
 
         out["instanceConfiguration"] = (
-            capo_imagebuilder.types.instance_configuration.serialize_json(
+            capo_imagebuilder.types.instance_configuration._serialize_json(
                 value["instance_configuration"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: CreateContainerRecipeRequest) -> dict:
     if "platform_override" in value:
         import capo_imagebuilder.types.platform
 
-        out["platformOverride"] = capo_imagebuilder.types.platform.serialize_json(
+        out["platformOverride"] = capo_imagebuilder.types.platform._serialize_json(
             value["platform_override"]
         )
     if "image_os_version_override" in value:
@@ -115,13 +115,13 @@ def serialize_json(value: CreateContainerRecipeRequest) -> dict:
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     if "working_directory" in value:
         out["workingDirectory"] = value["working_directory"]
     import capo_imagebuilder.types.target_container_repository
 
     out["targetRepository"] = (
-        capo_imagebuilder.types.target_container_repository.serialize_json(
+        capo_imagebuilder.types.target_container_repository._serialize_json(
             value["target_repository"]
         )
     )

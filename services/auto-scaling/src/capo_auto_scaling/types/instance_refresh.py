@@ -68,7 +68,7 @@ class InstanceRefresh(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InstanceRefresh:
+def _deserialize_query(el: Element) -> InstanceRefresh:
     out: InstanceRefresh = {}  # type: ignore[typeddict-item]
     child_instance_refresh_id = el.find("InstanceRefreshId")
     if child_instance_refresh_id is not None:
@@ -81,7 +81,7 @@ def deserialize_query(el: Element) -> InstanceRefresh:
         import capo_auto_scaling.types.instance_refresh_status
 
         out["status"] = (
-            capo_auto_scaling.types.instance_refresh_status.deserialize_query(
+            capo_auto_scaling.types.instance_refresh_status._deserialize_query(
                 child_status
             )
         )
@@ -92,14 +92,14 @@ def deserialize_query(el: Element) -> InstanceRefresh:
     if child_start_time is not None:
         import capo_auto_scaling.types.timestamp_type
 
-        out["start_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
+        out["start_time"] = capo_auto_scaling.types.timestamp_type._deserialize_query(
             child_start_time
         )
     child_end_time = el.find("EndTime")
     if child_end_time is not None:
         import capo_auto_scaling.types.timestamp_type
 
-        out["end_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
+        out["end_time"] = capo_auto_scaling.types.timestamp_type._deserialize_query(
             child_end_time
         )
     child_percentage_complete = el.find("PercentageComplete")
@@ -113,7 +113,7 @@ def deserialize_query(el: Element) -> InstanceRefresh:
         import capo_auto_scaling.types.instance_refresh_progress_details
 
         out["progress_details"] = (
-            capo_auto_scaling.types.instance_refresh_progress_details.deserialize_query(
+            capo_auto_scaling.types.instance_refresh_progress_details._deserialize_query(
                 child_progress_details
             )
         )
@@ -122,7 +122,7 @@ def deserialize_query(el: Element) -> InstanceRefresh:
         import capo_auto_scaling.types.refresh_preferences
 
         out["preferences"] = (
-            capo_auto_scaling.types.refresh_preferences.deserialize_query(
+            capo_auto_scaling.types.refresh_preferences._deserialize_query(
                 child_preferences
             )
         )
@@ -131,7 +131,7 @@ def deserialize_query(el: Element) -> InstanceRefresh:
         import capo_auto_scaling.types.desired_configuration
 
         out["desired_configuration"] = (
-            capo_auto_scaling.types.desired_configuration.deserialize_query(
+            capo_auto_scaling.types.desired_configuration._deserialize_query(
                 child_desired_configuration
             )
         )
@@ -140,7 +140,7 @@ def deserialize_query(el: Element) -> InstanceRefresh:
         import capo_auto_scaling.types.rollback_details
 
         out["rollback_details"] = (
-            capo_auto_scaling.types.rollback_details.deserialize_query(
+            capo_auto_scaling.types.rollback_details._deserialize_query(
                 child_rollback_details
             )
         )
@@ -148,7 +148,7 @@ def deserialize_query(el: Element) -> InstanceRefresh:
     if child_strategy is not None:
         import capo_auto_scaling.types.refresh_strategy
 
-        out["strategy"] = capo_auto_scaling.types.refresh_strategy.deserialize_query(
+        out["strategy"] = capo_auto_scaling.types.refresh_strategy._deserialize_query(
             child_strategy
         )
     return out

@@ -21,7 +21,7 @@ class DescribeFirewallPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeFirewallPolicyRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeFirewallPolicyRequest) -> dict:
     out: dict = {}
     if "firewall_policy_name" in value:
         out["FirewallPolicyName"] = value["firewall_policy_name"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: DescribeFirewallPolicyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeFirewallPolicyRequest) -> dict:
+def _serialize_cbor(value: DescribeFirewallPolicyRequest) -> dict:
     out: dict = {}
     if "firewall_policy_name" in value:
         out["FirewallPolicyName"] = value["firewall_policy_name"]

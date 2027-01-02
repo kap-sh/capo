@@ -11,12 +11,12 @@ __listOfNdiSourceInfo: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfNdiSourceInfo:
+def _deserialize_json(data: list) -> __listOfNdiSourceInfo:
     import capo_mediaconnect.types.ndi_source_info
 
     out: __listOfNdiSourceInfo = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconnect.types.ndi_source_info.deserialize_json(item))
+        out.append(capo_mediaconnect.types.ndi_source_info._deserialize_json(item))
     return out

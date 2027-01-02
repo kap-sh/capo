@@ -25,7 +25,9 @@ class UpdateDirectConnectGatewayAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDirectConnectGatewayAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: UpdateDirectConnectGatewayAssociationRequest,
+) -> dict:
     out: dict = {}
     if "association_id" in value:
         out["associationId"] = value["association_id"]
@@ -33,7 +35,7 @@ def serialize_aws_json_1_1(value: UpdateDirectConnectGatewayAssociationRequest) 
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["addAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_aws_json_1_1(
+            capo_direct_connect.types.route_filter_prefix_list._serialize_aws_json_1_1(
                 value["add_allowed_prefixes_to_direct_connect_gateway"]
             )
         )
@@ -41,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdateDirectConnectGatewayAssociationRequest) 
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["removeAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_aws_json_1_1(
+            capo_direct_connect.types.route_filter_prefix_list._serialize_aws_json_1_1(
                 value["remove_allowed_prefixes_to_direct_connect_gateway"]
             )
         )
@@ -49,7 +51,7 @@ def serialize_aws_json_1_1(value: UpdateDirectConnectGatewayAssociationRequest) 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateDirectConnectGatewayAssociationRequest) -> dict:
+def _serialize_cbor(value: UpdateDirectConnectGatewayAssociationRequest) -> dict:
     out: dict = {}
     if "association_id" in value:
         out["associationId"] = value["association_id"]
@@ -57,7 +59,7 @@ def serialize_cbor(value: UpdateDirectConnectGatewayAssociationRequest) -> dict:
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["addAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_cbor(
+            capo_direct_connect.types.route_filter_prefix_list._serialize_cbor(
                 value["add_allowed_prefixes_to_direct_connect_gateway"]
             )
         )
@@ -65,7 +67,7 @@ def serialize_cbor(value: UpdateDirectConnectGatewayAssociationRequest) -> dict:
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["removeAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_cbor(
+            capo_direct_connect.types.route_filter_prefix_list._serialize_cbor(
                 value["remove_allowed_prefixes_to_direct_connect_gateway"]
             )
         )

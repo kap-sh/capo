@@ -29,7 +29,7 @@ class NeuronDeviceInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NeuronDeviceInfo:
+def _deserialize_ec2_query(el: Element) -> NeuronDeviceInfo:
     out: NeuronDeviceInfo = {}  # type: ignore[typeddict-item]
     child_count = el.find("count")
     if child_count is not None:
@@ -41,15 +41,17 @@ def deserialize_ec2_query(el: Element) -> NeuronDeviceInfo:
     if child_core_info is not None:
         import capo_ec2.types.neuron_device_core_info
 
-        out["core_info"] = capo_ec2.types.neuron_device_core_info.deserialize_ec2_query(
-            child_core_info
+        out["core_info"] = (
+            capo_ec2.types.neuron_device_core_info._deserialize_ec2_query(
+                child_core_info
+            )
         )
     child_memory_info = el.find("memoryInfo")
     if child_memory_info is not None:
         import capo_ec2.types.neuron_device_memory_info
 
         out["memory_info"] = (
-            capo_ec2.types.neuron_device_memory_info.deserialize_ec2_query(
+            capo_ec2.types.neuron_device_memory_info._deserialize_ec2_query(
                 child_memory_info
             )
         )

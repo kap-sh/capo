@@ -21,7 +21,7 @@ class GuardrailAutomatedReasoningStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAutomatedReasoningStatement:
+def _deserialize_json(data: dict) -> GuardrailAutomatedReasoningStatement:
     out: GuardrailAutomatedReasoningStatement = {}  # type: ignore[typeddict-item]
     if data.get("logic") is not None:
         out["logic"] = data["logic"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> GuardrailAutomatedReasoningStatement:
     return out
 
 
-def redact_sensitive(value: GuardrailAutomatedReasoningStatement) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailAutomatedReasoningStatement) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logic" in value:
         out["logic"] = "*** Sensitive Data Redacted ***"

@@ -22,19 +22,19 @@ class OnPremiseConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnPremiseConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: OnPremiseConfiguration) -> dict:
     out: dict = {}
     out["HostUrl"] = value["host_url"]
     out["OrganizationName"] = value["organization_name"]
     import capo_kendra.types.s3_path
 
-    out["SslCertificateS3Path"] = capo_kendra.types.s3_path.serialize_aws_json_1_1(
+    out["SslCertificateS3Path"] = capo_kendra.types.s3_path._serialize_aws_json_1_1(
         value["ssl_certificate_s3_path"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OnPremiseConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OnPremiseConfiguration:
     out: OnPremiseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("HostUrl") is not None:
         out["host_url"] = data["HostUrl"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> OnPremiseConfiguration:
         import capo_kendra.types.s3_path
 
         out["ssl_certificate_s3_path"] = (
-            capo_kendra.types.s3_path.deserialize_aws_json_1_1(
+            capo_kendra.types.s3_path._deserialize_aws_json_1_1(
                 data["SslCertificateS3Path"]
             )
         )

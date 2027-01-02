@@ -17,31 +17,33 @@ class Authorization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Authorization) -> dict:
+def _serialize_json(value: Authorization) -> dict:
     out: dict = {}
     if "cognito_config" in value:
         import capo_apigatewayv2.types.cognito_config
 
-        out["cognitoConfig"] = capo_apigatewayv2.types.cognito_config.serialize_json(
+        out["cognitoConfig"] = capo_apigatewayv2.types.cognito_config._serialize_json(
             value["cognito_config"]
         )
     if "none" in value:
         import capo_apigatewayv2.types.none
 
-        out["none"] = capo_apigatewayv2.types.none.serialize_json(value["none"])
+        out["none"] = capo_apigatewayv2.types.none._serialize_json(value["none"])
     return out
 
 
-def deserialize_json(data: dict) -> Authorization:
+def _deserialize_json(data: dict) -> Authorization:
     out: Authorization = {}  # type: ignore[typeddict-item]
     if data.get("cognitoConfig") is not None:
         import capo_apigatewayv2.types.cognito_config
 
-        out["cognito_config"] = capo_apigatewayv2.types.cognito_config.deserialize_json(
-            data["cognitoConfig"]
+        out["cognito_config"] = (
+            capo_apigatewayv2.types.cognito_config._deserialize_json(
+                data["cognitoConfig"]
+            )
         )
     if data.get("none") is not None:
         import capo_apigatewayv2.types.none
 
-        out["none"] = capo_apigatewayv2.types.none.deserialize_json(data["none"])
+        out["none"] = capo_apigatewayv2.types.none._deserialize_json(data["none"])
     return out

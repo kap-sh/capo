@@ -11,12 +11,12 @@ LambdaFunctionRecommendationFindingReasonCode: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: str,
 ) -> LambdaFunctionRecommendationFindingReasonCode:
     return cast(LambdaFunctionRecommendationFindingReasonCode, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> LambdaFunctionRecommendationFindingReasonCode:
+def _deserialize_cbor(data: str) -> LambdaFunctionRecommendationFindingReasonCode:
     return cast(LambdaFunctionRecommendationFindingReasonCode, data)

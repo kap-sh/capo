@@ -14,25 +14,25 @@ class SelfManageResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfManageResources) -> dict:
+def _serialize_json(value: SelfManageResources) -> dict:
     out: dict = {}
     import capo_migrationhubstrategy.types.self_manage_target_destinations
 
     out["targetDestination"] = (
-        capo_migrationhubstrategy.types.self_manage_target_destinations.serialize_json(
+        capo_migrationhubstrategy.types.self_manage_target_destinations._serialize_json(
             value["target_destination"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SelfManageResources:
+def _deserialize_json(data: dict) -> SelfManageResources:
     out: SelfManageResources = {}  # type: ignore[typeddict-item]
     if data.get("targetDestination") is not None:
         import capo_migrationhubstrategy.types.self_manage_target_destinations
 
         out["target_destination"] = (
-            capo_migrationhubstrategy.types.self_manage_target_destinations.deserialize_json(
+            capo_migrationhubstrategy.types.self_manage_target_destinations._deserialize_json(
                 data["targetDestination"]
             )
         )

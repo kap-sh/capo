@@ -16,7 +16,7 @@ class CopyFpgaImageResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CopyFpgaImageResult:
+def _deserialize_ec2_query(el: Element) -> CopyFpgaImageResult:
     out: CopyFpgaImageResult = {}  # type: ignore[typeddict-item]
     child_fpga_image_id = el.find("fpgaImageId")
     if child_fpga_image_id is not None:

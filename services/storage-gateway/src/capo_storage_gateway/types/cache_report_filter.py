@@ -19,32 +19,32 @@ class CacheReportFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CacheReportFilter) -> dict:
+def _serialize_aws_json_1_1(value: CacheReportFilter) -> dict:
     out: dict = {}
     import capo_storage_gateway.types.cache_report_filter_name
 
     out["Name"] = (
-        capo_storage_gateway.types.cache_report_filter_name.serialize_aws_json_1_1(
+        capo_storage_gateway.types.cache_report_filter_name._serialize_aws_json_1_1(
             value["name"]
         )
     )
     import capo_storage_gateway.types.cache_report_filter_values
 
     out["Values"] = (
-        capo_storage_gateway.types.cache_report_filter_values.serialize_aws_json_1_1(
+        capo_storage_gateway.types.cache_report_filter_values._serialize_aws_json_1_1(
             value["values"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CacheReportFilter:
+def _deserialize_aws_json_1_1(data: dict) -> CacheReportFilter:
     out: CacheReportFilter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_storage_gateway.types.cache_report_filter_name
 
         out["name"] = (
-            capo_storage_gateway.types.cache_report_filter_name.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_report_filter_name._deserialize_aws_json_1_1(
                 data["Name"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> CacheReportFilter:
         import capo_storage_gateway.types.cache_report_filter_values
 
         out["values"] = (
-            capo_storage_gateway.types.cache_report_filter_values.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_report_filter_values._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )

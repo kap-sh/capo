@@ -19,32 +19,32 @@ class InputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputConfiguration) -> dict:
+def _serialize_json(value: InputConfiguration) -> dict:
     out: dict = {}
     if "s3_object" in value:
         import capo_bedrock_data_automation.types.s3_object
 
-        out["s3Object"] = capo_bedrock_data_automation.types.s3_object.serialize_json(
+        out["s3Object"] = capo_bedrock_data_automation.types.s3_object._serialize_json(
             value["s3_object"]
         )
     if "inline_payload" in value:
         import capo_bedrock_data_automation.types.inline_payload
 
         out["inlinePayload"] = (
-            capo_bedrock_data_automation.types.inline_payload.serialize_json(
+            capo_bedrock_data_automation.types.inline_payload._serialize_json(
                 value["inline_payload"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InputConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: InputConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_payload" in value:
         import capo_bedrock_data_automation.types.inline_payload
 
         out["inline_payload"] = (
-            capo_bedrock_data_automation.types.inline_payload.redact_sensitive(
+            capo_bedrock_data_automation.types.inline_payload._redact_sensitive(
                 value["inline_payload"]
             )
         )

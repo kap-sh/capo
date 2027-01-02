@@ -19,7 +19,7 @@ class DifferentialPrivacyTemplateParametersInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DifferentialPrivacyTemplateParametersInput) -> dict:
+def _serialize_json(value: DifferentialPrivacyTemplateParametersInput) -> dict:
     out: dict = {}
     out["epsilon"] = value["epsilon"]
     out["usersNoisePerQuery"] = value["users_noise_per_query"]

@@ -9,10 +9,10 @@ QueryFilters: TypeAlias = list["capo_rum.types.query_filter.QueryFilter"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryFilters) -> list:
+def _serialize_json(value: QueryFilters) -> list:
     import capo_rum.types.query_filter
 
     out: list = []
     for item in value:
-        out.append(capo_rum.types.query_filter.serialize_json(item))
+        out.append(capo_rum.types.query_filter._serialize_json(item))
     return out

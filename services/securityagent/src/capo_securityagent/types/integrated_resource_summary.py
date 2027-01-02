@@ -22,7 +22,7 @@ class IntegratedResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegratedResourceSummary:
+def _deserialize_json(data: dict) -> IntegratedResourceSummary:
     out: IntegratedResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> IntegratedResourceSummary:
         import capo_securityagent.types.integrated_resource_metadata
 
         out["resource"] = (
-            capo_securityagent.types.integrated_resource_metadata.deserialize_json(
+            capo_securityagent.types.integrated_resource_metadata._deserialize_json(
                 data["resource"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> IntegratedResourceSummary:
         import capo_securityagent.types.provider_resource_capabilities
 
         out["capabilities"] = (
-            capo_securityagent.types.provider_resource_capabilities.deserialize_json(
+            capo_securityagent.types.provider_resource_capabilities._deserialize_json(
                 data["capabilities"]
             )
         )

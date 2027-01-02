@@ -37,7 +37,7 @@ class CreateWorkflowResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateWorkflowResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateWorkflowResponse:
     out: CreateWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:
         out["workflow_arn"] = data["WorkflowArn"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateWorkflowResponse:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["created_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateWorkflowResponse:
         import capo_mwaa_serverless.types.workflow_status
 
         out["workflow_status"] = (
-            capo_mwaa_serverless.types.workflow_status.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.workflow_status._deserialize_aws_json_1_0(
                 data["WorkflowStatus"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateWorkflowResponse:
         import capo_mwaa_serverless.types.warning_messages
 
         out["warnings"] = (
-            capo_mwaa_serverless.types.warning_messages.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.warning_messages._deserialize_aws_json_1_0(
                 data["Warnings"]
             )
         )

@@ -16,13 +16,13 @@ class UpdateExperimentOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateExperimentOutput:
+def _deserialize_cbor(data: dict) -> UpdateExperimentOutput:
     out: UpdateExperimentOutput = {}  # type: ignore[typeddict-item]
     if data.get("experiment") is not None:
         import capo_cloudwatchomni.types.experiment_details
 
         out["experiment"] = (
-            capo_cloudwatchomni.types.experiment_details.deserialize_cbor(
+            capo_cloudwatchomni.types.experiment_details._deserialize_cbor(
                 data["experiment"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_cbor(data: dict) -> UpdateExperimentOutput:
     return out
 
 
-def redact_sensitive(value: UpdateExperimentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateExperimentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "experiment" in value:
         import capo_cloudwatchomni.types.experiment_details
 
         out["experiment"] = (
-            capo_cloudwatchomni.types.experiment_details.redact_sensitive(
+            capo_cloudwatchomni.types.experiment_details._redact_sensitive(
                 value["experiment"]
             )
         )

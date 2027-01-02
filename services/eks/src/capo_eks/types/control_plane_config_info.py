@@ -26,13 +26,13 @@ class ControlPlaneConfigInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ControlPlaneConfigInfo:
+def _deserialize_json(data: dict) -> ControlPlaneConfigInfo:
     out: ControlPlaneConfigInfo = {}  # type: ignore[typeddict-item]
     if data.get("kubeApiServerConfig") is not None:
         import capo_eks.types.kube_api_server_version_config
 
         out["kube_api_server_config"] = (
-            capo_eks.types.kube_api_server_version_config.deserialize_json(
+            capo_eks.types.kube_api_server_version_config._deserialize_json(
                 data["kubeApiServerConfig"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ControlPlaneConfigInfo:
         import capo_eks.types.kube_scheduler_version_config
 
         out["kube_scheduler_config"] = (
-            capo_eks.types.kube_scheduler_version_config.deserialize_json(
+            capo_eks.types.kube_scheduler_version_config._deserialize_json(
                 data["kubeSchedulerConfig"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ControlPlaneConfigInfo:
         import capo_eks.types.kube_controller_manager_version_config
 
         out["kube_controller_manager_config"] = (
-            capo_eks.types.kube_controller_manager_version_config.deserialize_json(
+            capo_eks.types.kube_controller_manager_version_config._deserialize_json(
                 data["kubeControllerManagerConfig"]
             )
         )

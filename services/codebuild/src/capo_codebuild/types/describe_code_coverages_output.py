@@ -17,7 +17,7 @@ class DescribeCodeCoveragesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCodeCoveragesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCodeCoveragesOutput:
     out: DescribeCodeCoveragesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCodeCoveragesOutput:
         import capo_codebuild.types.code_coverages
 
         out["code_coverages"] = (
-            capo_codebuild.types.code_coverages.deserialize_aws_json_1_1(
+            capo_codebuild.types.code_coverages._deserialize_aws_json_1_1(
                 data["codeCoverages"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCodeCoveragesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeCodeCoveragesOutput:
+def _deserialize_cbor(data: dict) -> DescribeCodeCoveragesOutput:
     out: DescribeCodeCoveragesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("codeCoverages") is not None:
         import capo_codebuild.types.code_coverages
 
-        out["code_coverages"] = capo_codebuild.types.code_coverages.deserialize_cbor(
+        out["code_coverages"] = capo_codebuild.types.code_coverages._deserialize_cbor(
             data["codeCoverages"]
         )
     return out

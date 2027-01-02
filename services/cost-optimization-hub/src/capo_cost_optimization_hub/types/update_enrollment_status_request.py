@@ -16,12 +16,12 @@ class UpdateEnrollmentStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateEnrollmentStatusRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateEnrollmentStatusRequest) -> dict:
     out: dict = {}
     import capo_cost_optimization_hub.types.enrollment_status
 
     out["status"] = (
-        capo_cost_optimization_hub.types.enrollment_status.serialize_aws_json_1_0(
+        capo_cost_optimization_hub.types.enrollment_status._serialize_aws_json_1_0(
             value["status"]
         )
     )

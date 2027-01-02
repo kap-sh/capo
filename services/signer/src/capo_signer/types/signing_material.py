@@ -14,13 +14,13 @@ class SigningMaterial(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigningMaterial) -> dict:
+def _serialize_json(value: SigningMaterial) -> dict:
     out: dict = {}
     out["certificateArn"] = value["certificate_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> SigningMaterial:
+def _deserialize_json(data: dict) -> SigningMaterial:
     out: SigningMaterial = {}  # type: ignore[typeddict-item]
     if data.get("certificateArn") is not None:
         out["certificate_arn"] = data["certificateArn"]

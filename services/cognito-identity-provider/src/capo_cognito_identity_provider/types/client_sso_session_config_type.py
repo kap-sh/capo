@@ -14,13 +14,13 @@ class ClientSSOSessionConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientSSOSessionConfigType) -> dict:
+def _serialize_aws_json_1_1(value: ClientSSOSessionConfigType) -> dict:
     out: dict = {}
     out["MaxValidityMinutes"] = value["max_validity_minutes"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClientSSOSessionConfigType:
+def _deserialize_aws_json_1_1(data: dict) -> ClientSSOSessionConfigType:
     out: ClientSSOSessionConfigType = {}  # type: ignore[typeddict-item]
     if data.get("MaxValidityMinutes") is not None:
         out["max_validity_minutes"] = data["MaxValidityMinutes"]

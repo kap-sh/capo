@@ -38,13 +38,13 @@ class CheckoutLicenseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CheckoutLicenseResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CheckoutLicenseResponse:
     out: CheckoutLicenseResponse = {}  # type: ignore[typeddict-item]
     if data.get("CheckoutType") is not None:
         import capo_license_manager.types.checkout_type
 
         out["checkout_type"] = (
-            capo_license_manager.types.checkout_type.deserialize_aws_json_1_1(
+            capo_license_manager.types.checkout_type._deserialize_aws_json_1_1(
                 data["CheckoutType"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> CheckoutLicenseResponse:
         import capo_license_manager.types.entitlement_data_list
 
         out["entitlements_allowed"] = (
-            capo_license_manager.types.entitlement_data_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.entitlement_data_list._deserialize_aws_json_1_1(
                 data["EntitlementsAllowed"]
             )
         )

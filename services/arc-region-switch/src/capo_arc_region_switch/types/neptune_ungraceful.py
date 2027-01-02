@@ -16,26 +16,26 @@ class NeptuneUngraceful(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NeptuneUngraceful) -> dict:
+def _serialize_aws_json_1_0(value: NeptuneUngraceful) -> dict:
     out: dict = {}
     if "ungraceful" in value:
         import capo_arc_region_switch.types.neptune_ungraceful_behavior
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.neptune_ungraceful_behavior.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.neptune_ungraceful_behavior._serialize_aws_json_1_0(
                 value["ungraceful"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NeptuneUngraceful:
+def _deserialize_aws_json_1_0(data: dict) -> NeptuneUngraceful:
     out: NeptuneUngraceful = {}  # type: ignore[typeddict-item]
     if data.get("ungraceful") is not None:
         import capo_arc_region_switch.types.neptune_ungraceful_behavior
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.neptune_ungraceful_behavior.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.neptune_ungraceful_behavior._deserialize_aws_json_1_0(
                 data["ungraceful"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_0(data: dict) -> NeptuneUngraceful:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NeptuneUngraceful) -> dict:
+def _serialize_cbor(value: NeptuneUngraceful) -> dict:
     out: dict = {}
     if "ungraceful" in value:
         import capo_arc_region_switch.types.neptune_ungraceful_behavior
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.neptune_ungraceful_behavior.serialize_cbor(
+            capo_arc_region_switch.types.neptune_ungraceful_behavior._serialize_cbor(
                 value["ungraceful"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> NeptuneUngraceful:
+def _deserialize_cbor(data: dict) -> NeptuneUngraceful:
     out: NeptuneUngraceful = {}  # type: ignore[typeddict-item]
     if data.get("ungraceful") is not None:
         import capo_arc_region_switch.types.neptune_ungraceful_behavior
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.neptune_ungraceful_behavior.deserialize_cbor(
+            capo_arc_region_switch.types.neptune_ungraceful_behavior._deserialize_cbor(
                 data["ungraceful"]
             )
         )

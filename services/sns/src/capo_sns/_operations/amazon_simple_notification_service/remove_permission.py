@@ -36,19 +36,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "AuthorizationError":
-            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException.from_query(
+            raise capo_sns.errors.authorization_error_exception.AuthorizationErrorException._from_query(
                 error_el, message, response=response
             )
         case "InternalError":
-            raise capo_sns.errors.internal_error_exception.InternalErrorException.from_query(
+            raise capo_sns.errors.internal_error_exception.InternalErrorException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameter":
-            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException.from_query(
+            raise capo_sns.errors.invalid_parameter_exception.InvalidParameterException._from_query(
                 error_el, message, response=response
             )
         case "NotFound":
-            raise capo_sns.errors.not_found_exception.NotFoundException.from_query(
+            raise capo_sns.errors.not_found_exception.NotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -101,7 +101,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RemovePermission"))
     pairs.append(("Version", "2010-03-31"))
-    capo_sns.types.remove_permission_input.serialize_query(input_, pairs, "")
+    capo_sns.types.remove_permission_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

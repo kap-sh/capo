@@ -16,7 +16,7 @@ class SuggestedMessageDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuggestedMessageDataDetails:
+def _deserialize_json(data: dict) -> SuggestedMessageDataDetails:
     out: SuggestedMessageDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("messageText") is not None:
         out["message_text"] = data["messageText"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> SuggestedMessageDataDetails:
     return out
 
 
-def redact_sensitive(value: SuggestedMessageDataDetails) -> dict[str, Any]:
+def _redact_sensitive(value: SuggestedMessageDataDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message_text" in value:
         out["message_text"] = "*** Sensitive Data Redacted ***"

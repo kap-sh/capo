@@ -19,7 +19,7 @@ class DescribeComputeQuotaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeComputeQuotaRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeComputeQuotaRequest) -> dict:
     out: dict = {}
     if "compute_quota_id" in value:
         out["ComputeQuotaId"] = value["compute_quota_id"]

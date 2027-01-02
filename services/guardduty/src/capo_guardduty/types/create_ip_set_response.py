@@ -14,7 +14,7 @@ class CreateIPSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateIPSetResponse:
+def _deserialize_json(data: dict) -> CreateIPSetResponse:
     out: CreateIPSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ipSetId") is not None:
         out["ip_set_id"] = data["ipSetId"]

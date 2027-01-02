@@ -20,7 +20,7 @@ class TestRunObservabilityAlarmSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRunObservabilityAlarmSummary:
+def _deserialize_json(data: dict) -> TestRunObservabilityAlarmSummary:
     out: TestRunObservabilityAlarmSummary = {}  # type: ignore[typeddict-item]
     if data.get("alarmArn") is not None:
         out["alarm_arn"] = data["alarmArn"]

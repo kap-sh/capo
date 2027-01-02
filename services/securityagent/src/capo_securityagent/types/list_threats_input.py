@@ -21,7 +21,7 @@ class ListThreatsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThreatsInput) -> dict:
+def _serialize_json(value: ListThreatsInput) -> dict:
     out: dict = {}
     out["threatJobId"] = value["threat_job_id"]
     out["agentSpaceId"] = value["agent_space_id"]

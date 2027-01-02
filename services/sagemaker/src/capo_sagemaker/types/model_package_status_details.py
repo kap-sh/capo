@@ -20,13 +20,13 @@ class ModelPackageStatusDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelPackageStatusDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ModelPackageStatusDetails:
     out: ModelPackageStatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("ValidationStatuses") is not None:
         import capo_sagemaker.types.model_package_status_item_list
 
         out["validation_statuses"] = (
-            capo_sagemaker.types.model_package_status_item_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_status_item_list._deserialize_aws_json_1_1(
                 data["ValidationStatuses"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageStatusDetails:
         import capo_sagemaker.types.model_package_status_item_list
 
         out["image_scan_statuses"] = (
-            capo_sagemaker.types.model_package_status_item_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_status_item_list._deserialize_aws_json_1_1(
                 data["ImageScanStatuses"]
             )
         )

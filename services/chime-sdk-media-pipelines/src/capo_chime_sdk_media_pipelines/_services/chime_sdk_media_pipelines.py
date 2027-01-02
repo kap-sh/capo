@@ -204,7 +204,7 @@ class ChimeSDKMediaPipelinesClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ChimeSDKMediaPipelinesClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -306,7 +306,7 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_capture_pipeline_request
 
-            return capo_chime_sdk_media_pipelines.types.create_media_capture_pipeline_request.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_capture_pipeline_request._redact_sensitive(
                 input_
             )
 
@@ -315,11 +315,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_capture_pipeline_response
 
-            return capo_chime_sdk_media_pipelines.types.create_media_capture_pipeline_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_capture_pipeline_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMediaCapturePipeline",
@@ -402,7 +402,7 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_concatenation_pipeline_request
 
-            return capo_chime_sdk_media_pipelines.types.create_media_concatenation_pipeline_request.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_concatenation_pipeline_request._redact_sensitive(
                 input_
             )
 
@@ -411,11 +411,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_concatenation_pipeline_response
 
-            return capo_chime_sdk_media_pipelines.types.create_media_concatenation_pipeline_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_concatenation_pipeline_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMediaConcatenationPipeline",
@@ -505,7 +505,7 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_request
 
-            return capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_request.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_request._redact_sensitive(
                 input_
             )
 
@@ -514,11 +514,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_response
 
-            return capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMediaInsightsPipeline",
@@ -613,7 +613,7 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_configuration_request
 
-            return capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_configuration_request.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -622,11 +622,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_configuration_response
 
-            return capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_configuration_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_insights_pipeline_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMediaInsightsPipelineConfiguration",
@@ -704,7 +704,7 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_live_connector_pipeline_request
 
-            return capo_chime_sdk_media_pipelines.types.create_media_live_connector_pipeline_request.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_live_connector_pipeline_request._redact_sensitive(
                 input_
             )
 
@@ -713,11 +713,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_live_connector_pipeline_response
 
-            return capo_chime_sdk_media_pipelines.types.create_media_live_connector_pipeline_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_live_connector_pipeline_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMediaLiveConnectorPipeline",
@@ -793,7 +793,7 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_pipeline_kinesis_video_stream_pool_request
 
-            return capo_chime_sdk_media_pipelines.types.create_media_pipeline_kinesis_video_stream_pool_request.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_pipeline_kinesis_video_stream_pool_request._redact_sensitive(
                 input_
             )
 
@@ -802,11 +802,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_pipeline_kinesis_video_stream_pool_response
 
-            return capo_chime_sdk_media_pipelines.types.create_media_pipeline_kinesis_video_stream_pool_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_pipeline_kinesis_video_stream_pool_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMediaPipelineKinesisVideoStreamPool",
@@ -882,7 +882,7 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_stream_pipeline_request
 
-            return capo_chime_sdk_media_pipelines.types.create_media_stream_pipeline_request.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_stream_pipeline_request._redact_sensitive(
                 input_
             )
 
@@ -891,11 +891,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.create_media_stream_pipeline_response
 
-            return capo_chime_sdk_media_pipelines.types.create_media_stream_pipeline_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.create_media_stream_pipeline_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMediaStreamPipeline",
@@ -955,7 +955,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMediaCapturePipeline")
         )
         input_: capo_chime_sdk_media_pipelines.types.delete_media_capture_pipeline_request.DeleteMediaCapturePipelineRequest = {
@@ -1005,7 +1005,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteMediaInsightsPipelineConfiguration"),
         )
@@ -1056,7 +1056,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMediaPipeline")
         )
         input_: capo_chime_sdk_media_pipelines.types.delete_media_pipeline_request.DeleteMediaPipelineRequest = {
@@ -1106,7 +1106,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteMediaPipelineKinesisVideoStreamPool"),
         )
@@ -1163,11 +1163,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.get_media_capture_pipeline_response
 
-            return capo_chime_sdk_media_pipelines.types.get_media_capture_pipeline_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.get_media_capture_pipeline_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMediaCapturePipeline", redact_output=_redact_output),
         )
@@ -1224,11 +1224,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.get_media_insights_pipeline_configuration_response
 
-            return capo_chime_sdk_media_pipelines.types.get_media_insights_pipeline_configuration_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.get_media_insights_pipeline_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetMediaInsightsPipelineConfiguration", redact_output=_redact_output
@@ -1287,11 +1287,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.get_media_pipeline_response
 
-            return capo_chime_sdk_media_pipelines.types.get_media_pipeline_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.get_media_pipeline_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMediaPipeline", redact_output=_redact_output),
         )
@@ -1348,11 +1348,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.get_media_pipeline_kinesis_video_stream_pool_response
 
-            return capo_chime_sdk_media_pipelines.types.get_media_pipeline_kinesis_video_stream_pool_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.get_media_pipeline_kinesis_video_stream_pool_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetMediaPipelineKinesisVideoStreamPool", redact_output=_redact_output
@@ -1408,7 +1408,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSpeakerSearchTask")
         )
         input_: capo_chime_sdk_media_pipelines.types.get_speaker_search_task_request.GetSpeakerSearchTaskRequest = {
@@ -1462,7 +1462,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVoiceToneAnalysisTask")
         )
         input_: capo_chime_sdk_media_pipelines.types.get_voice_tone_analysis_task_request.GetVoiceToneAnalysisTaskRequest = {
@@ -1520,7 +1520,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMediaCapturePipelines")
         )
         input_: capo_chime_sdk_media_pipelines.types.list_media_capture_pipelines_request.ListMediaCapturePipelinesRequest = {}
@@ -1608,11 +1608,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response
 
-            return capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListMediaInsightsPipelineConfigurations", redact_output=_redact_output
@@ -1703,11 +1703,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.list_media_pipeline_kinesis_video_stream_pools_response
 
-            return capo_chime_sdk_media_pipelines.types.list_media_pipeline_kinesis_video_stream_pools_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.list_media_pipeline_kinesis_video_stream_pools_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListMediaPipelineKinesisVideoStreamPools", redact_output=_redact_output
@@ -1793,7 +1793,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMediaPipelines")
         )
         input_: capo_chime_sdk_media_pipelines.types.list_media_pipelines_request.ListMediaPipelinesRequest = {}
@@ -1870,7 +1870,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_chime_sdk_media_pipelines.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1937,11 +1937,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.start_speaker_search_task_request
 
-            return capo_chime_sdk_media_pipelines.types.start_speaker_search_task_request.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.start_speaker_search_task_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartSpeakerSearchTask", redact_input=_redact_input),
         )
@@ -2017,11 +2017,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.start_voice_tone_analysis_task_request
 
-            return capo_chime_sdk_media_pipelines.types.start_voice_tone_analysis_task_request.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.start_voice_tone_analysis_task_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartVoiceToneAnalysisTask", redact_input=_redact_input),
         )
@@ -2082,7 +2082,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopSpeakerSearchTask")
         )
         input_: capo_chime_sdk_media_pipelines.types.stop_speaker_search_task_request.StopSpeakerSearchTaskRequest = {
@@ -2135,7 +2135,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopVoiceToneAnalysisTask")
         )
         input_: capo_chime_sdk_media_pipelines.types.stop_voice_tone_analysis_task_request.StopVoiceToneAnalysisTaskRequest = {
@@ -2191,7 +2191,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_chime_sdk_media_pipelines.types.tag_resource_request.TagResourceRequest = {
@@ -2245,7 +2245,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_chime_sdk_media_pipelines.types.untag_resource_request.UntagResourceRequest = {
@@ -2311,7 +2311,7 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.update_media_insights_pipeline_configuration_request
 
-            return capo_chime_sdk_media_pipelines.types.update_media_insights_pipeline_configuration_request.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.update_media_insights_pipeline_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -2320,11 +2320,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.update_media_insights_pipeline_configuration_response
 
-            return capo_chime_sdk_media_pipelines.types.update_media_insights_pipeline_configuration_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.update_media_insights_pipeline_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMediaInsightsPipelineConfiguration",
@@ -2385,7 +2385,7 @@ class ChimeSDKMediaPipelinesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMediaInsightsPipelineStatus")
         )
         input_: capo_chime_sdk_media_pipelines.types.update_media_insights_pipeline_status_request.UpdateMediaInsightsPipelineStatusRequest = {
@@ -2447,11 +2447,11 @@ class ChimeSDKMediaPipelinesClient:
         ) -> dict[str, Any]:
             import capo_chime_sdk_media_pipelines.types.update_media_pipeline_kinesis_video_stream_pool_response
 
-            return capo_chime_sdk_media_pipelines.types.update_media_pipeline_kinesis_video_stream_pool_response.redact_sensitive(
+            return capo_chime_sdk_media_pipelines.types.update_media_pipeline_kinesis_video_stream_pool_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMediaPipelineKinesisVideoStreamPool",

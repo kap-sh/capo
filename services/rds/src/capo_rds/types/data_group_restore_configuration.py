@@ -22,7 +22,7 @@ class DataGroupRestoreConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DataGroupRestoreConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,7 +32,7 @@ def serialize_query(
     if "additional_encryption_context" in value:
         import capo_rds.types.encryption_context_map
 
-        capo_rds.types.encryption_context_map.serialize_query(
+        capo_rds.types.encryption_context_map._serialize_query(
             value["additional_encryption_context"],
             pairs,
             f"{key_prefix}AdditionalEncryptionContext",

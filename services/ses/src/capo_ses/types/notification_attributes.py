@@ -15,7 +15,7 @@ NotificationAttributes: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NotificationAttributes:
+def _deserialize_query(el: Element) -> NotificationAttributes:
     out: NotificationAttributes = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -25,14 +25,14 @@ def deserialize_query(el: Element) -> NotificationAttributes:
         key = str(key_element.text or "")
         import capo_ses.types.identity_notification_attributes
 
-        value = capo_ses.types.identity_notification_attributes.deserialize_query(
+        value = capo_ses.types.identity_notification_attributes._deserialize_query(
             value_element
         )
         out[key] = value
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> NotificationAttributes:
+def _deserialize_query_flat(parent: Element, tag: str) -> NotificationAttributes:
     out: NotificationAttributes = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")
@@ -42,7 +42,7 @@ def deserialize_query_flat(parent: Element, tag: str) -> NotificationAttributes:
         key = str(key_element.text or "")
         import capo_ses.types.identity_notification_attributes
 
-        value = capo_ses.types.identity_notification_attributes.deserialize_query(
+        value = capo_ses.types.identity_notification_attributes._deserialize_query(
             value_element
         )
         out[key] = value

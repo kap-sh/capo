@@ -16,14 +16,14 @@ class RouteTollPaymentSite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTollPaymentSite:
+def _deserialize_json(data: dict) -> RouteTollPaymentSite:
     out: RouteTollPaymentSite = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Position") is not None:
         import capo_geo_routes.types.position23
 
-        out["position"] = capo_geo_routes.types.position23.deserialize_json(
+        out["position"] = capo_geo_routes.types.position23._deserialize_json(
             data["Position"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> RouteTollPaymentSite:
     return out
 
 
-def redact_sensitive(value: RouteTollPaymentSite) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTollPaymentSite) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "position" in value:
         out["position"] = "*** Sensitive Data Redacted ***"

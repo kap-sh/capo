@@ -23,6 +23,6 @@ class ListRecoveryPointsByResourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecoveryPointsByResourceInput) -> dict:
+def _serialize_json(value: ListRecoveryPointsByResourceInput) -> dict:
     out: dict = {}
     return out

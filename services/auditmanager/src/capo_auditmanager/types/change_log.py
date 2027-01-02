@@ -26,12 +26,12 @@ class ChangeLog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangeLog:
+def _deserialize_json(data: dict) -> ChangeLog:
     out: ChangeLog = {}  # type: ignore[typeddict-item]
     if data.get("objectType") is not None:
         import capo_auditmanager.types.object_type_enum
 
-        out["object_type"] = capo_auditmanager.types.object_type_enum.deserialize_json(
+        out["object_type"] = capo_auditmanager.types.object_type_enum._deserialize_json(
             data["objectType"]
         )
     if data.get("objectName") is not None:
@@ -39,13 +39,13 @@ def deserialize_json(data: dict) -> ChangeLog:
     if data.get("action") is not None:
         import capo_auditmanager.types.action_enum
 
-        out["action"] = capo_auditmanager.types.action_enum.deserialize_json(
+        out["action"] = capo_auditmanager.types.action_enum._deserialize_json(
             data["action"]
         )
     if data.get("createdAt") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["created_at"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["created_at"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:

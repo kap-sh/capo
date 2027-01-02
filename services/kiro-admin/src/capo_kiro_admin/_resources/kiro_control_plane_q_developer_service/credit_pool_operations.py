@@ -100,7 +100,7 @@ class CreditPoolOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCreditPurchases")
         )
         input_: capo_kiro_admin.types.list_credit_purchases_request.ListCreditPurchasesRequest = {}
@@ -184,7 +184,7 @@ class CreditPoolOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListUsageLimits")
         )
         input_: capo_kiro_admin.types.list_usage_limits_request.ListUsageLimitsRequest = {}
@@ -268,7 +268,7 @@ class CreditPoolOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SetUsageLimit")
         )
         input_: capo_kiro_admin.types.set_usage_limit_request.SetUsageLimitRequest = {
@@ -356,7 +356,7 @@ class AsyncCreditPoolOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCreditPurchases")
         )
         input_: capo_kiro_admin.types.list_credit_purchases_request.ListCreditPurchasesRequest = {}
@@ -442,7 +442,7 @@ class AsyncCreditPoolOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListUsageLimits")
         )
         input_: capo_kiro_admin.types.list_usage_limits_request.ListUsageLimitsRequest = {}
@@ -528,7 +528,7 @@ class AsyncCreditPoolOperations:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SetUsageLimit")
         )
         input_: capo_kiro_admin.types.set_usage_limit_request.SetUsageLimitRequest = {

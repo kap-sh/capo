@@ -14,7 +14,7 @@ class DescribeStreamProcessorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStreamProcessorRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeStreamProcessorRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out

@@ -16,7 +16,7 @@ class MemoryInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MemoryInfo:
+def _deserialize_ec2_query(el: Element) -> MemoryInfo:
     out: MemoryInfo = {}  # type: ignore[typeddict-item]
     child_size_in_mi_b = el.find("sizeInMiB")
     if child_size_in_mi_b is not None:

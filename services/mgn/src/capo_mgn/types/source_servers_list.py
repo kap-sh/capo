@@ -9,18 +9,18 @@ SourceServersList: TypeAlias = list["capo_mgn.types.source_server.SourceServer"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SourceServersList:
+def _deserialize_json(data: list) -> SourceServersList:
     import capo_mgn.types.source_server
 
     out: SourceServersList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mgn.types.source_server.deserialize_json(item))
+        out.append(capo_mgn.types.source_server._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SourceServersList) -> list[Any]:
+def _redact_sensitive(value: SourceServersList) -> list[Any]:
     import capo_mgn.types.source_server
 
-    return [capo_mgn.types.source_server.redact_sensitive(item) for item in value]
+    return [capo_mgn.types.source_server._redact_sensitive(item) for item in value]

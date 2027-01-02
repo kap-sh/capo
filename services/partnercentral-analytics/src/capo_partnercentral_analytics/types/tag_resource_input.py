@@ -20,13 +20,13 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagResourceInput) -> dict:
+def _serialize_json(value: TagResourceInput) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["catalog"] = value["catalog"]
     import capo_partnercentral_analytics.types.tag_map
 
-    out["tags"] = capo_partnercentral_analytics.types.tag_map.serialize_json(
+    out["tags"] = capo_partnercentral_analytics.types.tag_map._serialize_json(
         value["tags"]
     )
     return out

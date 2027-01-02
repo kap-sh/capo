@@ -17,27 +17,27 @@ class ScriptBootstrapActionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScriptBootstrapActionConfig) -> dict:
+def _serialize_aws_json_1_1(value: ScriptBootstrapActionConfig) -> dict:
     out: dict = {}
     if "path" in value:
         out["Path"] = value["path"]
     if "args" in value:
         import capo_emr.types.xml_string_list
 
-        out["Args"] = capo_emr.types.xml_string_list.serialize_aws_json_1_1(
+        out["Args"] = capo_emr.types.xml_string_list._serialize_aws_json_1_1(
             value["args"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScriptBootstrapActionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ScriptBootstrapActionConfig:
     out: ScriptBootstrapActionConfig = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:
         out["path"] = data["Path"]
     if data.get("Args") is not None:
         import capo_emr.types.xml_string_list
 
-        out["args"] = capo_emr.types.xml_string_list.deserialize_aws_json_1_1(
+        out["args"] = capo_emr.types.xml_string_list._deserialize_aws_json_1_1(
             data["Args"]
         )
     return out

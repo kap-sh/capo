@@ -27,7 +27,7 @@ class Engagement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Engagement:
+def _deserialize_aws_json_1_1(data: dict) -> Engagement:
     out: Engagement = {}  # type: ignore[typeddict-item]
     if data.get("EngagementArn") is not None:
         out["engagement_arn"] = data["EngagementArn"]
@@ -46,13 +46,13 @@ def deserialize_aws_json_1_1(data: dict) -> Engagement:
     if data.get("StartTime") is not None:
         import capo_ssm_contacts.types.date_time
 
-        out["start_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("StopTime") is not None:
         import capo_ssm_contacts.types.date_time
 
-        out["stop_time"] = capo_ssm_contacts.types.date_time.deserialize_aws_json_1_1(
+        out["stop_time"] = capo_ssm_contacts.types.date_time._deserialize_aws_json_1_1(
             data["StopTime"]
         )
     return out

@@ -11,5 +11,5 @@ BlueprintStageFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlueprintStageFilter) -> str:
+def _serialize_json(value: BlueprintStageFilter) -> str:
     return value

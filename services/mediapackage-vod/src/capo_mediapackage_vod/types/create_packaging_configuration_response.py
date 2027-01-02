@@ -30,28 +30,32 @@ class CreatePackagingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePackagingConfigurationResponse:
+def _deserialize_json(data: dict) -> CreatePackagingConfigurationResponse:
     out: CreatePackagingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("cmafPackage") is not None:
         import capo_mediapackage_vod.types.cmaf_package
 
-        out["cmaf_package"] = capo_mediapackage_vod.types.cmaf_package.deserialize_json(
-            data["cmafPackage"]
+        out["cmaf_package"] = (
+            capo_mediapackage_vod.types.cmaf_package._deserialize_json(
+                data["cmafPackage"]
+            )
         )
     if data.get("createdAt") is not None:
         out["created_at"] = data["createdAt"]
     if data.get("dashPackage") is not None:
         import capo_mediapackage_vod.types.dash_package
 
-        out["dash_package"] = capo_mediapackage_vod.types.dash_package.deserialize_json(
-            data["dashPackage"]
+        out["dash_package"] = (
+            capo_mediapackage_vod.types.dash_package._deserialize_json(
+                data["dashPackage"]
+            )
         )
     if data.get("hlsPackage") is not None:
         import capo_mediapackage_vod.types.hls_package
 
-        out["hls_package"] = capo_mediapackage_vod.types.hls_package.deserialize_json(
+        out["hls_package"] = capo_mediapackage_vod.types.hls_package._deserialize_json(
             data["hlsPackage"]
         )
     if data.get("id") is not None:
@@ -59,7 +63,7 @@ def deserialize_json(data: dict) -> CreatePackagingConfigurationResponse:
     if data.get("mssPackage") is not None:
         import capo_mediapackage_vod.types.mss_package
 
-        out["mss_package"] = capo_mediapackage_vod.types.mss_package.deserialize_json(
+        out["mss_package"] = capo_mediapackage_vod.types.mss_package._deserialize_json(
             data["mssPackage"]
         )
     if data.get("packagingGroupId") is not None:
@@ -67,5 +71,5 @@ def deserialize_json(data: dict) -> CreatePackagingConfigurationResponse:
     if data.get("tags") is not None:
         import capo_mediapackage_vod.types.tags
 
-        out["tags"] = capo_mediapackage_vod.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_mediapackage_vod.types.tags._deserialize_json(data["tags"])
     return out

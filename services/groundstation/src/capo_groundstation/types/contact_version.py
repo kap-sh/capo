@@ -34,27 +34,29 @@ class ContactVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactVersion:
+def _deserialize_json(data: dict) -> ContactVersion:
     out: ContactVersion = {}  # type: ignore[typeddict-item]
     if data.get("versionId") is not None:
         out["version_id"] = data["versionId"]
     if data.get("created") is not None:
         import capo_groundstation.types._prelude.timestamp
 
-        out["created"] = capo_groundstation.types._prelude.timestamp.deserialize_json(
+        out["created"] = capo_groundstation.types._prelude.timestamp._deserialize_json(
             data["created"]
         )
     if data.get("activated") is not None:
         import capo_groundstation.types._prelude.timestamp
 
-        out["activated"] = capo_groundstation.types._prelude.timestamp.deserialize_json(
-            data["activated"]
+        out["activated"] = (
+            capo_groundstation.types._prelude.timestamp._deserialize_json(
+                data["activated"]
+            )
         )
     if data.get("superseded") is not None:
         import capo_groundstation.types._prelude.timestamp
 
         out["superseded"] = (
-            capo_groundstation.types._prelude.timestamp.deserialize_json(
+            capo_groundstation.types._prelude.timestamp._deserialize_json(
                 data["superseded"]
             )
         )
@@ -62,21 +64,21 @@ def deserialize_json(data: dict) -> ContactVersion:
         import capo_groundstation.types._prelude.timestamp
 
         out["last_updated"] = (
-            capo_groundstation.types._prelude.timestamp.deserialize_json(
+            capo_groundstation.types._prelude.timestamp._deserialize_json(
                 data["lastUpdated"]
             )
         )
     if data.get("status") is not None:
         import capo_groundstation.types.version_status
 
-        out["status"] = capo_groundstation.types.version_status.deserialize_json(
+        out["status"] = capo_groundstation.types.version_status._deserialize_json(
             data["status"]
         )
     if data.get("failureCodes") is not None:
         import capo_groundstation.types.version_failure_reason_codes
 
         out["failure_codes"] = (
-            capo_groundstation.types.version_failure_reason_codes.deserialize_json(
+            capo_groundstation.types.version_failure_reason_codes._deserialize_json(
                 data["failureCodes"]
             )
         )

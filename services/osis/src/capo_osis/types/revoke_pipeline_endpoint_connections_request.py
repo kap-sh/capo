@@ -17,12 +17,12 @@ class RevokePipelineEndpointConnectionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokePipelineEndpointConnectionsRequest) -> dict:
+def _serialize_json(value: RevokePipelineEndpointConnectionsRequest) -> dict:
     out: dict = {}
     out["PipelineArn"] = value["pipeline_arn"]
     import capo_osis.types.pipeline_endpoint_ids_list
 
-    out["EndpointIds"] = capo_osis.types.pipeline_endpoint_ids_list.serialize_json(
+    out["EndpointIds"] = capo_osis.types.pipeline_endpoint_ids_list._serialize_json(
         value["endpoint_ids"]
     )
     return out

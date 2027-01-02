@@ -11,7 +11,7 @@ AssessmentEvidenceFolders: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssessmentEvidenceFolders:
+def _deserialize_json(data: list) -> AssessmentEvidenceFolders:
     import capo_auditmanager.types.assessment_evidence_folder
 
     out: AssessmentEvidenceFolders = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AssessmentEvidenceFolders:
         if item is None:
             continue
         out.append(
-            capo_auditmanager.types.assessment_evidence_folder.deserialize_json(item)
+            capo_auditmanager.types.assessment_evidence_folder._deserialize_json(item)
         )
     return out

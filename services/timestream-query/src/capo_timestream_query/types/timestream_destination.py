@@ -16,7 +16,7 @@ class TimestreamDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TimestreamDestination:
+def _deserialize_aws_json_1_0(data: dict) -> TimestreamDestination:
     out: TimestreamDestination = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]

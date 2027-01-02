@@ -17,12 +17,12 @@ class InterpolatedAssetPropertyValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InterpolatedAssetPropertyValue:
+def _deserialize_json(data: dict) -> InterpolatedAssetPropertyValue:
     out: InterpolatedAssetPropertyValue = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["timestamp"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["timestamp"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["timestamp"]
         )
     else:
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> InterpolatedAssetPropertyValue:
     if data.get("value") is not None:
         import capo_iotsitewise.types.variant
 
-        out["value"] = capo_iotsitewise.types.variant.deserialize_json(data["value"])
+        out["value"] = capo_iotsitewise.types.variant._deserialize_json(data["value"])
     else:
         raise DeserializationError("InterpolatedAssetPropertyValue.value required")
     return out

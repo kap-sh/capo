@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterCombinationException":
-            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotAvailableException":
-            raise capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException.from_aws_json_1_1(
+            raise capo_appstream.errors.resource_not_available_exception.ResourceNotAvailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.create_streaming_url_result.CreateStreamingURLResult:
     out: capo_appstream.types.create_streaming_url_result.CreateStreamingURLResult = (
-        capo_appstream.types.create_streaming_url_result.deserialize_aws_json_1_1(
+        capo_appstream.types.create_streaming_url_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.create_streaming_url_result.CreateStreamingURLResult:
     out: capo_appstream.types.create_streaming_url_result.CreateStreamingURLResult = (
-        capo_appstream.types.create_streaming_url_result.deserialize_aws_json_1_1(
+        capo_appstream.types.create_streaming_url_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -119,7 +119,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "PhotonAdminProxyService.CreateStreamingURL"
     body: bytes | None = json.dumps(
-        capo_appstream.types.create_streaming_url_request.serialize_aws_json_1_1(
+        capo_appstream.types.create_streaming_url_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

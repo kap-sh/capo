@@ -36,7 +36,7 @@ class Host(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Host:
+def _deserialize_aws_json_1_0(data: dict) -> Host:
     out: Host = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> Host:
         import capo_codeconnections.types.provider_type
 
         out["provider_type"] = (
-            capo_codeconnections.types.provider_type.deserialize_aws_json_1_0(
+            capo_codeconnections.types.provider_type._deserialize_aws_json_1_0(
                 data["ProviderType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> Host:
         import capo_codeconnections.types.vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_codeconnections.types.vpc_configuration.deserialize_aws_json_1_0(
+            capo_codeconnections.types.vpc_configuration._deserialize_aws_json_1_0(
                 data["VpcConfiguration"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> Host:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Host:
+def _deserialize_cbor(data: dict) -> Host:
     out: Host = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> Host:
         import capo_codeconnections.types.provider_type
 
         out["provider_type"] = (
-            capo_codeconnections.types.provider_type.deserialize_cbor(
+            capo_codeconnections.types.provider_type._deserialize_cbor(
                 data["ProviderType"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_cbor(data: dict) -> Host:
         import capo_codeconnections.types.vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_codeconnections.types.vpc_configuration.deserialize_cbor(
+            capo_codeconnections.types.vpc_configuration._deserialize_cbor(
                 data["VpcConfiguration"]
             )
         )

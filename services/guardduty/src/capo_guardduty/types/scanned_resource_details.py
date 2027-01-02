@@ -17,18 +17,18 @@ class ScannedResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScannedResourceDetails:
+def _deserialize_json(data: dict) -> ScannedResourceDetails:
     out: ScannedResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("ebsVolume") is not None:
         import capo_guardduty.types.volume_detail
 
-        out["ebs_volume"] = capo_guardduty.types.volume_detail.deserialize_json(
+        out["ebs_volume"] = capo_guardduty.types.volume_detail._deserialize_json(
             data["ebsVolume"]
         )
     if data.get("ebsSnapshot") is not None:
         import capo_guardduty.types.ebs_snapshot
 
-        out["ebs_snapshot"] = capo_guardduty.types.ebs_snapshot.deserialize_json(
+        out["ebs_snapshot"] = capo_guardduty.types.ebs_snapshot._deserialize_json(
             data["ebsSnapshot"]
         )
     return out

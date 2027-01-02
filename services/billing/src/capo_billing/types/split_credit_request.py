@@ -22,12 +22,12 @@ class SplitCreditRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SplitCreditRequest) -> dict:
+def _serialize_aws_json_1_0(value: SplitCreditRequest) -> dict:
     out: dict = {}
     out["creditId"] = value["credit_id"]
     import capo_billing.types.split_portions
 
-    out["portions"] = capo_billing.types.split_portions.serialize_aws_json_1_0(
+    out["portions"] = capo_billing.types.split_portions._serialize_aws_json_1_0(
         value["portions"]
     )
     if "client_token" in value:

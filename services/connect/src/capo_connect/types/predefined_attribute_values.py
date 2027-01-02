@@ -21,7 +21,7 @@ PredefinedAttributeValues: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredefinedAttributeValues) -> dict:
+def _serialize_json(value: PredefinedAttributeValues) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PredefinedAttributeValues: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: PredefinedAttributeValues) -> dict:
         import capo_connect.types.predefined_attribute_string_values_list
 
         return {
-            "StringList": capo_connect.types.predefined_attribute_string_values_list.serialize_json(
+            "StringList": capo_connect.types.predefined_attribute_string_values_list._serialize_json(
                 value["StringList"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: PredefinedAttributeValues) -> dict:
         raise SerializationError("PredefinedAttributeValues: no variant present")
 
 
-def deserialize_json(data: dict) -> PredefinedAttributeValues:
+def _deserialize_json(data: dict) -> PredefinedAttributeValues:
     if data.get("StringList") is not None:
         import capo_connect.types.predefined_attribute_string_values_list
 
         return {
-            "StringList": capo_connect.types.predefined_attribute_string_values_list.deserialize_json(
+            "StringList": capo_connect.types.predefined_attribute_string_values_list._deserialize_json(
                 data["StringList"]
             )
         }

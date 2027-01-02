@@ -11,7 +11,7 @@ IngestionDestinationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IngestionDestinationList:
+def _deserialize_json(data: list) -> IngestionDestinationList:
     import capo_appfabric.types.ingestion_destination_summary
 
     out: IngestionDestinationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> IngestionDestinationList:
         if item is None:
             continue
         out.append(
-            capo_appfabric.types.ingestion_destination_summary.deserialize_json(item)
+            capo_appfabric.types.ingestion_destination_summary._deserialize_json(item)
         )
     return out

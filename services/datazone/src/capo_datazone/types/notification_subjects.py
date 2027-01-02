@@ -6,5 +6,5 @@ NotificationSubjects: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationSubjects) -> list:
+def _serialize_json(value: NotificationSubjects) -> list:
     return list(value)

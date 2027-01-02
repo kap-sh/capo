@@ -32,7 +32,7 @@ class GraphSnapshotSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GraphSnapshotSummary:
+def _deserialize_json(data: dict) -> GraphSnapshotSummary:
     out: GraphSnapshotSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -52,14 +52,14 @@ def deserialize_json(data: dict) -> GraphSnapshotSummary:
         import capo_neptune_graph.types._prelude.timestamp
 
         out["snapshot_create_time"] = (
-            capo_neptune_graph.types._prelude.timestamp.deserialize_json(
+            capo_neptune_graph.types._prelude.timestamp._deserialize_json(
                 data["snapshotCreateTime"]
             )
         )
     if data.get("status") is not None:
         import capo_neptune_graph.types.snapshot_status
 
-        out["status"] = capo_neptune_graph.types.snapshot_status.deserialize_json(
+        out["status"] = capo_neptune_graph.types.snapshot_status._deserialize_json(
             data["status"]
         )
     if data.get("kmsKeyIdentifier") is not None:

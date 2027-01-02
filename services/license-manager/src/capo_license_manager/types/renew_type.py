@@ -10,9 +10,9 @@ RenewType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RenewType) -> str:
+def _serialize_aws_json_1_1(value: RenewType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RenewType:
+def _deserialize_aws_json_1_1(data: str) -> RenewType:
     return cast(RenewType, data)

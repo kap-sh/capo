@@ -27,7 +27,7 @@ HarnessReasoningContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessReasoningContentBlock) -> dict:
+def _serialize_json(value: HarnessReasoningContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessReasoningContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,7 +36,7 @@ def serialize_json(value: HarnessReasoningContentBlock) -> dict:
         import capo_bedrock_agentcore.types.harness_reasoning_text_block
 
         return {
-            "reasoningText": capo_bedrock_agentcore.types.harness_reasoning_text_block.serialize_json(
+            "reasoningText": capo_bedrock_agentcore.types.harness_reasoning_text_block._serialize_json(
                 value["reasoningText"]
             )
         }
@@ -44,7 +44,7 @@ def serialize_json(value: HarnessReasoningContentBlock) -> dict:
         import capo_bedrock_agentcore.types._prelude.blob
 
         return {
-            "redactedContent": capo_bedrock_agentcore.types._prelude.blob.serialize_json(
+            "redactedContent": capo_bedrock_agentcore.types._prelude.blob._serialize_json(
                 value["redactedContent"]
             )
         }

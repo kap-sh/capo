@@ -10,9 +10,9 @@ ConfigurableNotificationPriority: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurableNotificationPriority) -> str:
+def _serialize_json(value: ConfigurableNotificationPriority) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConfigurableNotificationPriority:
+def _deserialize_json(data: str) -> ConfigurableNotificationPriority:
     return cast(ConfigurableNotificationPriority, data)

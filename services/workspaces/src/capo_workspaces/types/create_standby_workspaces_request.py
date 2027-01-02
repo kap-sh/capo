@@ -19,13 +19,13 @@ class CreateStandbyWorkspacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateStandbyWorkspacesRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateStandbyWorkspacesRequest) -> dict:
     out: dict = {}
     out["PrimaryRegion"] = value["primary_region"]
     import capo_workspaces.types.standby_workspaces_list
 
     out["StandbyWorkspaces"] = (
-        capo_workspaces.types.standby_workspaces_list.serialize_aws_json_1_1(
+        capo_workspaces.types.standby_workspaces_list._serialize_aws_json_1_1(
             value["standby_workspaces"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: CreateStandbyWorkspacesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateStandbyWorkspacesRequest) -> dict:
+def _serialize_cbor(value: CreateStandbyWorkspacesRequest) -> dict:
     out: dict = {}
     out["PrimaryRegion"] = value["primary_region"]
     import capo_workspaces.types.standby_workspaces_list
 
     out["StandbyWorkspaces"] = (
-        capo_workspaces.types.standby_workspaces_list.serialize_cbor(
+        capo_workspaces.types.standby_workspaces_list._serialize_cbor(
             value["standby_workspaces"]
         )
     )

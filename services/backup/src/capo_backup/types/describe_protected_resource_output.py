@@ -38,7 +38,7 @@ class DescribeProtectedResourceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeProtectedResourceOutput:
+def _deserialize_json(data: dict) -> DescribeProtectedResourceOutput:
     out: DescribeProtectedResourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> DescribeProtectedResourceOutput:
     if data.get("LastBackupTime") is not None:
         import capo_backup.types.timestamp
 
-        out["last_backup_time"] = capo_backup.types.timestamp.deserialize_json(
+        out["last_backup_time"] = capo_backup.types.timestamp._deserialize_json(
             data["LastBackupTime"]
         )
     if data.get("ResourceName") is not None:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> DescribeProtectedResourceOutput:
         import capo_backup.types.timestamp
 
         out["latest_restore_job_creation_date"] = (
-            capo_backup.types.timestamp.deserialize_json(
+            capo_backup.types.timestamp._deserialize_json(
                 data["LatestRestoreJobCreationDate"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> DescribeProtectedResourceOutput:
         import capo_backup.types.timestamp
 
         out["latest_restore_recovery_point_creation_date"] = (
-            capo_backup.types.timestamp.deserialize_json(
+            capo_backup.types.timestamp._deserialize_json(
                 data["LatestRestoreRecoveryPointCreationDate"]
             )
         )

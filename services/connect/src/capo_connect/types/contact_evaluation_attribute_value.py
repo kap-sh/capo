@@ -14,7 +14,7 @@ class ContactEvaluationAttributeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactEvaluationAttributeValue) -> dict:
+def _serialize_json(value: ContactEvaluationAttributeValue) -> dict:
     out: dict = {}
     if "string_value" in value:
         out["StringValue"] = value["string_value"]

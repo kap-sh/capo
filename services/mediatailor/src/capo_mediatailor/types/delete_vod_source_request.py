@@ -16,6 +16,6 @@ class DeleteVodSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVodSourceRequest) -> dict:
+def _serialize_json(value: DeleteVodSourceRequest) -> dict:
     out: dict = {}
     return out

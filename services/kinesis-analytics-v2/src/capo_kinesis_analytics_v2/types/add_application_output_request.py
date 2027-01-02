@@ -22,13 +22,13 @@ class AddApplicationOutputRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddApplicationOutputRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddApplicationOutputRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     out["CurrentApplicationVersionId"] = value["current_application_version_id"]
     import capo_kinesis_analytics_v2.types.output
 
-    out["Output"] = capo_kinesis_analytics_v2.types.output.serialize_aws_json_1_1(
+    out["Output"] = capo_kinesis_analytics_v2.types.output._serialize_aws_json_1_1(
         value["output"]
     )
     return out

@@ -20,7 +20,7 @@ class AWSSessionCredentials(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AWSSessionCredentials:
+def _deserialize_aws_json_1_1(data: dict) -> AWSSessionCredentials:
     out: AWSSessionCredentials = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> AWSSessionCredentials:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AWSSessionCredentials:
+def _deserialize_cbor(data: dict) -> AWSSessionCredentials:
     out: AWSSessionCredentials = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]

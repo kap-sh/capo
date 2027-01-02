@@ -19,7 +19,7 @@ class ListTagsForResourceMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForResourceMessage) -> dict:
+def _serialize_aws_json_1_1(value: ListTagsForResourceMessage) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceArn"] = value["resource_arn"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ListTagsForResourceMessage) -> dict:
         import capo_database_migration_service.types.arn_list
 
         out["ResourceArnList"] = (
-            capo_database_migration_service.types.arn_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.arn_list._serialize_aws_json_1_1(
                 value["resource_arn_list"]
             )
         )

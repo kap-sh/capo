@@ -19,13 +19,13 @@ class NodegroupResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodegroupResources:
+def _deserialize_json(data: dict) -> NodegroupResources:
     out: NodegroupResources = {}  # type: ignore[typeddict-item]
     if data.get("autoScalingGroups") is not None:
         import capo_eks.types.auto_scaling_group_list
 
         out["auto_scaling_groups"] = (
-            capo_eks.types.auto_scaling_group_list.deserialize_json(
+            capo_eks.types.auto_scaling_group_list._deserialize_json(
                 data["autoScalingGroups"]
             )
         )

@@ -20,14 +20,14 @@ class ComputeConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeConfigRequest) -> dict:
+def _serialize_json(value: ComputeConfigRequest) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     if "node_pools" in value:
         import capo_eks.types.string_list
 
-        out["nodePools"] = capo_eks.types.string_list.serialize_json(
+        out["nodePools"] = capo_eks.types.string_list._serialize_json(
             value["node_pools"]
         )
     if "node_role_arn" in value:

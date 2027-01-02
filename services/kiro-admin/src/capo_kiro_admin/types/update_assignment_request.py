@@ -22,19 +22,19 @@ class UpdateAssignmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateAssignmentRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateAssignmentRequest) -> dict:
     out: dict = {}
     out["principalId"] = value["principal_id"]
     import capo_kiro_admin.types.principal_type
 
-    out["principalType"] = capo_kiro_admin.types.principal_type.serialize_aws_json_1_0(
+    out["principalType"] = capo_kiro_admin.types.principal_type._serialize_aws_json_1_0(
         value["principal_type"]
     )
     if "subscription_type" in value:
         import capo_kiro_admin.types.subscription_type
 
         out["subscriptionType"] = (
-            capo_kiro_admin.types.subscription_type.serialize_aws_json_1_0(
+            capo_kiro_admin.types.subscription_type._serialize_aws_json_1_0(
                 value["subscription_type"]
             )
         )
@@ -42,19 +42,19 @@ def serialize_aws_json_1_0(value: UpdateAssignmentRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAssignmentRequest) -> dict:
+def _serialize_cbor(value: UpdateAssignmentRequest) -> dict:
     out: dict = {}
     out["principalId"] = value["principal_id"]
     import capo_kiro_admin.types.principal_type
 
-    out["principalType"] = capo_kiro_admin.types.principal_type.serialize_cbor(
+    out["principalType"] = capo_kiro_admin.types.principal_type._serialize_cbor(
         value["principal_type"]
     )
     if "subscription_type" in value:
         import capo_kiro_admin.types.subscription_type
 
         out["subscriptionType"] = (
-            capo_kiro_admin.types.subscription_type.serialize_cbor(
+            capo_kiro_admin.types.subscription_type._serialize_cbor(
                 value["subscription_type"]
             )
         )

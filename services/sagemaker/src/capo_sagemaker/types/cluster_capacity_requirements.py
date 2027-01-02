@@ -19,32 +19,32 @@ class ClusterCapacityRequirements(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterCapacityRequirements) -> dict:
+def _serialize_aws_json_1_1(value: ClusterCapacityRequirements) -> dict:
     out: dict = {}
     if "spot" in value:
         import capo_sagemaker.types.cluster_spot_options
 
-        out["Spot"] = capo_sagemaker.types.cluster_spot_options.serialize_aws_json_1_1(
+        out["Spot"] = capo_sagemaker.types.cluster_spot_options._serialize_aws_json_1_1(
             value["spot"]
         )
     if "on_demand" in value:
         import capo_sagemaker.types.cluster_on_demand_options
 
         out["OnDemand"] = (
-            capo_sagemaker.types.cluster_on_demand_options.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_on_demand_options._serialize_aws_json_1_1(
                 value["on_demand"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClusterCapacityRequirements:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterCapacityRequirements:
     out: ClusterCapacityRequirements = {}  # type: ignore[typeddict-item]
     if data.get("Spot") is not None:
         import capo_sagemaker.types.cluster_spot_options
 
         out["spot"] = (
-            capo_sagemaker.types.cluster_spot_options.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_spot_options._deserialize_aws_json_1_1(
                 data["Spot"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterCapacityRequirements:
         import capo_sagemaker.types.cluster_on_demand_options
 
         out["on_demand"] = (
-            capo_sagemaker.types.cluster_on_demand_options.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_on_demand_options._deserialize_aws_json_1_1(
                 data["OnDemand"]
             )
         )

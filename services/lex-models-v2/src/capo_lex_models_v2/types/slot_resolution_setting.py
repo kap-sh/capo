@@ -16,25 +16,25 @@ class SlotResolutionSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotResolutionSetting) -> dict:
+def _serialize_json(value: SlotResolutionSetting) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.slot_resolution_strategy
 
     out["slotResolutionStrategy"] = (
-        capo_lex_models_v2.types.slot_resolution_strategy.serialize_json(
+        capo_lex_models_v2.types.slot_resolution_strategy._serialize_json(
             value["slot_resolution_strategy"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SlotResolutionSetting:
+def _deserialize_json(data: dict) -> SlotResolutionSetting:
     out: SlotResolutionSetting = {}  # type: ignore[typeddict-item]
     if data.get("slotResolutionStrategy") is not None:
         import capo_lex_models_v2.types.slot_resolution_strategy
 
         out["slot_resolution_strategy"] = (
-            capo_lex_models_v2.types.slot_resolution_strategy.deserialize_json(
+            capo_lex_models_v2.types.slot_resolution_strategy._deserialize_json(
                 data["slotResolutionStrategy"]
             )
         )

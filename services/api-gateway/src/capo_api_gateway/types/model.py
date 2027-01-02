@@ -22,7 +22,7 @@ class Model(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Model:
+def _deserialize_json(data: dict) -> Model:
     out: Model = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

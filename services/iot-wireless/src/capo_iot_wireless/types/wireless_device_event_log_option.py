@@ -15,27 +15,27 @@ class WirelessDeviceEventLogOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessDeviceEventLogOption) -> dict:
+def _serialize_json(value: WirelessDeviceEventLogOption) -> dict:
     out: dict = {}
     import capo_iot_wireless.types.wireless_device_event
 
-    out["Event"] = capo_iot_wireless.types.wireless_device_event.serialize_json(
+    out["Event"] = capo_iot_wireless.types.wireless_device_event._serialize_json(
         value["event"]
     )
     import capo_iot_wireless.types.log_level
 
-    out["LogLevel"] = capo_iot_wireless.types.log_level.serialize_json(
+    out["LogLevel"] = capo_iot_wireless.types.log_level._serialize_json(
         value["log_level"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> WirelessDeviceEventLogOption:
+def _deserialize_json(data: dict) -> WirelessDeviceEventLogOption:
     out: WirelessDeviceEventLogOption = {}  # type: ignore[typeddict-item]
     if data.get("Event") is not None:
         import capo_iot_wireless.types.wireless_device_event
 
-        out["event"] = capo_iot_wireless.types.wireless_device_event.deserialize_json(
+        out["event"] = capo_iot_wireless.types.wireless_device_event._deserialize_json(
             data["Event"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> WirelessDeviceEventLogOption:
     if data.get("LogLevel") is not None:
         import capo_iot_wireless.types.log_level
 
-        out["log_level"] = capo_iot_wireless.types.log_level.deserialize_json(
+        out["log_level"] = capo_iot_wireless.types.log_level._deserialize_json(
             data["LogLevel"]
         )
     else:

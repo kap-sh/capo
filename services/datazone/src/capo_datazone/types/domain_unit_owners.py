@@ -11,7 +11,7 @@ DomainUnitOwners: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainUnitOwners:
+def _deserialize_json(data: list) -> DomainUnitOwners:
     import capo_datazone.types.domain_unit_owner_properties
 
     out: DomainUnitOwners = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DomainUnitOwners:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.domain_unit_owner_properties.deserialize_json(item)
+            capo_datazone.types.domain_unit_owner_properties._deserialize_json(item)
         )
     return out

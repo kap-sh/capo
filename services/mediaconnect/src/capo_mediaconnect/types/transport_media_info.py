@@ -18,13 +18,13 @@ class TransportMediaInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransportMediaInfo:
+def _deserialize_json(data: dict) -> TransportMediaInfo:
     out: TransportMediaInfo = {}  # type: ignore[typeddict-item]
     if data.get("programs") is not None:
         import capo_mediaconnect.types.__list_of_transport_stream_program
 
         out["programs"] = (
-            capo_mediaconnect.types.__list_of_transport_stream_program.deserialize_json(
+            capo_mediaconnect.types.__list_of_transport_stream_program._deserialize_json(
                 data["programs"]
             )
         )

@@ -14,7 +14,7 @@ class GetMLTransformRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMLTransformRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetMLTransformRequest) -> dict:
     out: dict = {}
     out["TransformId"] = value["transform_id"]
     return out

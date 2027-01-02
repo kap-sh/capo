@@ -21,14 +21,14 @@ class DescribeTrustStoreRevocationsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeTrustStoreRevocationsOutput:
+def _deserialize_query(el: Element) -> DescribeTrustStoreRevocationsOutput:
     out: DescribeTrustStoreRevocationsOutput = {}  # type: ignore[typeddict-item]
     child_trust_store_revocations = el.find("TrustStoreRevocations")
     if child_trust_store_revocations is not None:
         import capo_elastic_load_balancing_v2.types.describe_trust_store_revocation_response
 
         out["trust_store_revocations"] = (
-            capo_elastic_load_balancing_v2.types.describe_trust_store_revocation_response.deserialize_query(
+            capo_elastic_load_balancing_v2.types.describe_trust_store_revocation_response._deserialize_query(
                 child_trust_store_revocations
             )
         )

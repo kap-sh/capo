@@ -14,14 +14,14 @@ class ContactCenterActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactCenterActivity) -> dict:
+def _serialize_json(value: ContactCenterActivity) -> dict:
     out: dict = {}
     if "next_activity" in value:
         out["NextActivity"] = value["next_activity"]
     return out
 
 
-def deserialize_json(data: dict) -> ContactCenterActivity:
+def _deserialize_json(data: dict) -> ContactCenterActivity:
     out: ContactCenterActivity = {}  # type: ignore[typeddict-item]
     if data.get("NextActivity") is not None:
         out["next_activity"] = data["NextActivity"]

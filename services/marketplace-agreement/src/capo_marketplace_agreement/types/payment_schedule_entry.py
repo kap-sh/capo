@@ -23,7 +23,7 @@ class PaymentScheduleEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PaymentScheduleEntry:
+def _deserialize_aws_json_1_0(data: dict) -> PaymentScheduleEntry:
     out: PaymentScheduleEntry = {}  # type: ignore[typeddict-item]
     if data.get("chargeDateOffset") is not None:
         out["charge_date_offset"] = data["chargeDateOffset"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentScheduleEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PaymentScheduleEntry:
+def _deserialize_cbor(data: dict) -> PaymentScheduleEntry:
     out: PaymentScheduleEntry = {}  # type: ignore[typeddict-item]
     if data.get("chargeDateOffset") is not None:
         out["charge_date_offset"] = data["chargeDateOffset"]

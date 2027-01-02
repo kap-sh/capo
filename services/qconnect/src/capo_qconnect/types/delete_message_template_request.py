@@ -17,6 +17,6 @@ class DeleteMessageTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMessageTemplateRequest) -> dict:
+def _serialize_json(value: DeleteMessageTemplateRequest) -> dict:
     out: dict = {}
     return out

@@ -20,13 +20,13 @@ class SearchAgentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchAgentsResponse:
+def _deserialize_json(data: dict) -> SearchAgentsResponse:
     out: SearchAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AgentSummaries") is not None:
         import capo_quicksight.types.agent_summary_list
 
         out["agent_summaries"] = (
-            capo_quicksight.types.agent_summary_list.deserialize_json(
+            capo_quicksight.types.agent_summary_list._deserialize_json(
                 data["AgentSummaries"]
             )
         )

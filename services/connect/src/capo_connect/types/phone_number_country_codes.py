@@ -11,10 +11,10 @@ PhoneNumberCountryCodes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhoneNumberCountryCodes) -> list:
+def _serialize_json(value: PhoneNumberCountryCodes) -> list:
     import capo_connect.types.phone_number_country_code
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.phone_number_country_code.serialize_json(item))
+        out.append(capo_connect.types.phone_number_country_code._serialize_json(item))
     return out

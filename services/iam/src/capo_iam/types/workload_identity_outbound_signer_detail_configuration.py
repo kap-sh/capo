@@ -33,13 +33,15 @@ WorkloadIdentityOutboundSignerDetailConfiguration: TypeAlias = (
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WorkloadIdentityOutboundSignerDetailConfiguration:
+def _deserialize_query(
+    el: Element,
+) -> WorkloadIdentityOutboundSignerDetailConfiguration:
     for child in el:
         if child.tag == "X509":
             import capo_iam.types.workload_identity_private_ca
 
             return {
-                "X509": capo_iam.types.workload_identity_private_ca.deserialize_query(
+                "X509": capo_iam.types.workload_identity_private_ca._deserialize_query(
                     child
                 )
             }
@@ -47,7 +49,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityOutboundSignerDetailConfig
             import capo_iam.types.workload_identity_jwt_signer_configuration
 
             return {
-                "Jwt": capo_iam.types.workload_identity_jwt_signer_configuration.deserialize_query(
+                "Jwt": capo_iam.types.workload_identity_jwt_signer_configuration._deserialize_query(
                     child
                 )
             }

@@ -13,23 +13,23 @@ DistributionTenantList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DistributionTenantList:
+def _deserialize_xml(el: Element) -> DistributionTenantList:
     import capo_cloudfront.types.distribution_tenant_summary
 
     out: DistributionTenantList = []
     for child in el.findall("DistributionTenantSummary"):
         out.append(
-            capo_cloudfront.types.distribution_tenant_summary.deserialize_xml(child)
+            capo_cloudfront.types.distribution_tenant_summary._deserialize_xml(child)
         )
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> DistributionTenantList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> DistributionTenantList:
     import capo_cloudfront.types.distribution_tenant_summary
 
     out: DistributionTenantList = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudfront.types.distribution_tenant_summary.deserialize_xml(child)
+            capo_cloudfront.types.distribution_tenant_summary._deserialize_xml(child)
         )
     return out

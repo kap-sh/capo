@@ -16,14 +16,14 @@ class StaticOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticOverride) -> dict:
+def _serialize_json(value: StaticOverride) -> dict:
     out: dict = {}
     out["bundleArn"] = value["bundle_arn"]
     out["bundleVersion"] = value["bundle_version"]
     return out
 
 
-def deserialize_json(data: dict) -> StaticOverride:
+def _deserialize_json(data: dict) -> StaticOverride:
     out: StaticOverride = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:
         out["bundle_arn"] = data["bundleArn"]

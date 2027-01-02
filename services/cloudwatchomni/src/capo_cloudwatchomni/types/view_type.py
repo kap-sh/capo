@@ -10,9 +10,9 @@ ViewType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ViewType) -> str:
+def _serialize_cbor(value: ViewType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ViewType:
+def _deserialize_cbor(data: str) -> ViewType:
     return cast(ViewType, data)

@@ -26,7 +26,7 @@ class ListMemoryExtractionJobsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMemoryExtractionJobsInput) -> dict:
+def _serialize_json(value: ListMemoryExtractionJobsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -34,7 +34,7 @@ def serialize_json(value: ListMemoryExtractionJobsInput) -> dict:
         import capo_bedrock_agentcore.types.extraction_job_filter_input
 
         out["filter"] = (
-            capo_bedrock_agentcore.types.extraction_job_filter_input.serialize_json(
+            capo_bedrock_agentcore.types.extraction_job_filter_input._serialize_json(
                 value["filter"]
             )
         )

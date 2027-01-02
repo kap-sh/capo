@@ -24,7 +24,7 @@ class ListProjectsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListProjectsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListProjectsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ListProjectsRequest) -> dict:
         import capo_textract.types.blueprint_filter
 
         out["BlueprintFilter"] = (
-            capo_textract.types.blueprint_filter.serialize_aws_json_1_1(
+            capo_textract.types.blueprint_filter._serialize_aws_json_1_1(
                 value["blueprint_filter"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ListProjectsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListProjectsRequest) -> dict:
+def _serialize_cbor(value: ListProjectsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -51,7 +51,7 @@ def serialize_cbor(value: ListProjectsRequest) -> dict:
     if "blueprint_filter" in value:
         import capo_textract.types.blueprint_filter
 
-        out["BlueprintFilter"] = capo_textract.types.blueprint_filter.serialize_cbor(
+        out["BlueprintFilter"] = capo_textract.types.blueprint_filter._serialize_cbor(
             value["blueprint_filter"]
         )
     return out

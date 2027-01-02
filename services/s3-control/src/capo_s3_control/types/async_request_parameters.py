@@ -28,7 +28,7 @@ class AsyncRequestParameters(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AsyncRequestParameters:
+def _deserialize_xml(el: Element) -> AsyncRequestParameters:
     out: AsyncRequestParameters = {}  # type: ignore[typeddict-item]
     child_create_multi_region_access_point_request = el.find(
         "CreateMultiRegionAccessPointRequest"
@@ -37,7 +37,7 @@ def deserialize_xml(el: Element) -> AsyncRequestParameters:
         import capo_s3_control.types.create_multi_region_access_point_input
 
         out["create_multi_region_access_point_request"] = (
-            capo_s3_control.types.create_multi_region_access_point_input.deserialize_xml(
+            capo_s3_control.types.create_multi_region_access_point_input._deserialize_xml(
                 child_create_multi_region_access_point_request
             )
         )
@@ -48,7 +48,7 @@ def deserialize_xml(el: Element) -> AsyncRequestParameters:
         import capo_s3_control.types.delete_multi_region_access_point_input
 
         out["delete_multi_region_access_point_request"] = (
-            capo_s3_control.types.delete_multi_region_access_point_input.deserialize_xml(
+            capo_s3_control.types.delete_multi_region_access_point_input._deserialize_xml(
                 child_delete_multi_region_access_point_request
             )
         )
@@ -59,7 +59,7 @@ def deserialize_xml(el: Element) -> AsyncRequestParameters:
         import capo_s3_control.types.put_multi_region_access_point_policy_input
 
         out["put_multi_region_access_point_policy_request"] = (
-            capo_s3_control.types.put_multi_region_access_point_policy_input.deserialize_xml(
+            capo_s3_control.types.put_multi_region_access_point_policy_input._deserialize_xml(
                 child_put_multi_region_access_point_policy_request
             )
         )

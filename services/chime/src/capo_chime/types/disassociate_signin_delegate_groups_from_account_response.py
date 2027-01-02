@@ -8,6 +8,8 @@ class DisassociateSigninDelegateGroupsFromAccountResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateSigninDelegateGroupsFromAccountResponse:
+def _deserialize_json(
+    data: dict,
+) -> DisassociateSigninDelegateGroupsFromAccountResponse:
     out: DisassociateSigninDelegateGroupsFromAccountResponse = {}  # type: ignore[typeddict-item]
     return out

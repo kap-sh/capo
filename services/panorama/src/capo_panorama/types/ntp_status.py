@@ -22,7 +22,7 @@ class NtpStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NtpStatus:
+def _deserialize_json(data: dict) -> NtpStatus:
     out: NtpStatus = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionStatus") is not None:
         out["connection_status"] = data["ConnectionStatus"]

@@ -16,23 +16,23 @@ class AwsApiGatewayEndpointConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiGatewayEndpointConfiguration) -> dict:
+def _serialize_json(value: AwsApiGatewayEndpointConfiguration) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Types"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Types"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["types"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsApiGatewayEndpointConfiguration:
+def _deserialize_json(data: dict) -> AwsApiGatewayEndpointConfiguration:
     out: AwsApiGatewayEndpointConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Types") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["types"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["types"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Types"]
         )
     return out

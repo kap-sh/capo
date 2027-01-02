@@ -37,13 +37,13 @@ class DescribeSavingsPlansRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSavingsPlansRequest) -> dict:
+def _serialize_json(value: DescribeSavingsPlansRequest) -> dict:
     out: dict = {}
     if "savings_plan_arns" in value:
         import capo_savingsplans.types.savings_plan_arn_list
 
         out["savingsPlanArns"] = (
-            capo_savingsplans.types.savings_plan_arn_list.serialize_json(
+            capo_savingsplans.types.savings_plan_arn_list._serialize_json(
                 value["savings_plan_arns"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: DescribeSavingsPlansRequest) -> dict:
         import capo_savingsplans.types.savings_plan_id_list
 
         out["savingsPlanIds"] = (
-            capo_savingsplans.types.savings_plan_id_list.serialize_json(
+            capo_savingsplans.types.savings_plan_id_list._serialize_json(
                 value["savings_plan_ids"]
             )
         )
@@ -62,14 +62,14 @@ def serialize_json(value: DescribeSavingsPlansRequest) -> dict:
     if "states" in value:
         import capo_savingsplans.types.savings_plan_state_list
 
-        out["states"] = capo_savingsplans.types.savings_plan_state_list.serialize_json(
+        out["states"] = capo_savingsplans.types.savings_plan_state_list._serialize_json(
             value["states"]
         )
     if "filters" in value:
         import capo_savingsplans.types.savings_plan_filter_list
 
         out["filters"] = (
-            capo_savingsplans.types.savings_plan_filter_list.serialize_json(
+            capo_savingsplans.types.savings_plan_filter_list._serialize_json(
                 value["filters"]
             )
         )

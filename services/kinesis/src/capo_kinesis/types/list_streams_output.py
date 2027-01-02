@@ -25,13 +25,13 @@ class ListStreamsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListStreamsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListStreamsOutput:
     out: ListStreamsOutput = {}  # type: ignore[typeddict-item]
     if data.get("StreamNames") is not None:
         import capo_kinesis.types.stream_name_list
 
         out["stream_names"] = (
-            capo_kinesis.types.stream_name_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.stream_name_list._deserialize_aws_json_1_1(
                 data["StreamNames"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListStreamsOutput:
         import capo_kinesis.types.stream_summary_list
 
         out["stream_summaries"] = (
-            capo_kinesis.types.stream_summary_list.deserialize_aws_json_1_1(
+            capo_kinesis.types.stream_summary_list._deserialize_aws_json_1_1(
                 data["StreamSummaries"]
             )
         )

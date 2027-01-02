@@ -22,7 +22,7 @@ class AccountToAdd(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountToAdd:
+def _deserialize_json(data: dict) -> AccountToAdd:
     out: AccountToAdd = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> AccountToAdd:
         import capo_networkflowmonitor.types.org_membership_status
 
         out["membership"] = (
-            capo_networkflowmonitor.types.org_membership_status.deserialize_json(
+            capo_networkflowmonitor.types.org_membership_status._deserialize_json(
                 data["membership"]
             )
         )

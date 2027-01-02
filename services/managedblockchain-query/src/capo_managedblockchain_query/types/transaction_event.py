@@ -50,7 +50,7 @@ TransactionEvent = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TransactionEvent:
+def _deserialize_json(data: dict) -> TransactionEvent:
     out: TransactionEvent = {}  # type: ignore[typeddict-item]
     if data.get("network") is not None:
         out["network"] = data["network"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> TransactionEvent:
         import capo_managedblockchain_query.types.blockchain_instant
 
         out["blockchain_instant"] = (
-            capo_managedblockchain_query.types.blockchain_instant.deserialize_json(
+            capo_managedblockchain_query.types.blockchain_instant._deserialize_json(
                 data["blockchainInstant"]
             )
         )

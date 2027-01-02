@@ -19,7 +19,7 @@ class EntityRecognizerDocuments(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityRecognizerDocuments) -> dict:
+def _serialize_aws_json_1_1(value: EntityRecognizerDocuments) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "test_s3_uri" in value:
@@ -27,13 +27,13 @@ def serialize_aws_json_1_1(value: EntityRecognizerDocuments) -> dict:
     if "input_format" in value:
         import capo_comprehend.types.input_format
 
-        out["InputFormat"] = capo_comprehend.types.input_format.serialize_aws_json_1_1(
+        out["InputFormat"] = capo_comprehend.types.input_format._serialize_aws_json_1_1(
             value["input_format"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerDocuments:
+def _deserialize_aws_json_1_1(data: dict) -> EntityRecognizerDocuments:
     out: EntityRecognizerDocuments = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerDocuments:
         import capo_comprehend.types.input_format
 
         out["input_format"] = (
-            capo_comprehend.types.input_format.deserialize_aws_json_1_1(
+            capo_comprehend.types.input_format._deserialize_aws_json_1_1(
                 data["InputFormat"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntityRecognizerDocuments:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityRecognizerDocuments) -> dict:
+def _serialize_cbor(value: EntityRecognizerDocuments) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "test_s3_uri" in value:
@@ -61,13 +61,13 @@ def serialize_cbor(value: EntityRecognizerDocuments) -> dict:
     if "input_format" in value:
         import capo_comprehend.types.input_format
 
-        out["InputFormat"] = capo_comprehend.types.input_format.serialize_cbor(
+        out["InputFormat"] = capo_comprehend.types.input_format._serialize_cbor(
             value["input_format"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> EntityRecognizerDocuments:
+def _deserialize_cbor(data: dict) -> EntityRecognizerDocuments:
     out: EntityRecognizerDocuments = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> EntityRecognizerDocuments:
     if data.get("InputFormat") is not None:
         import capo_comprehend.types.input_format
 
-        out["input_format"] = capo_comprehend.types.input_format.deserialize_cbor(
+        out["input_format"] = capo_comprehend.types.input_format._deserialize_cbor(
             data["InputFormat"]
         )
     return out

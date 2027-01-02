@@ -20,17 +20,17 @@ class SelectFromCollection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SelectFromCollection) -> dict:
+def _serialize_aws_json_1_1(value: SelectFromCollection) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     out["Index"] = value.get("index", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SelectFromCollection:
+def _deserialize_aws_json_1_1(data: dict) -> SelectFromCollection:
     out: SelectFromCollection = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> SelectFromCollection:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:

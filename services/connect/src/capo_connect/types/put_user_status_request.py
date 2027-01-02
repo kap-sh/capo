@@ -20,7 +20,7 @@ class PutUserStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutUserStatusRequest) -> dict:
+def _serialize_json(value: PutUserStatusRequest) -> dict:
     out: dict = {}
     out["AgentStatusId"] = value["agent_status_id"]
     return out

@@ -19,12 +19,12 @@ class KnowledgeBaseQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseQuery) -> dict:
+def _serialize_json(value: KnowledgeBaseQuery) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.knowledge_base_query_type
 
     out["type"] = (
-        capo_bedrock_agent_runtime.types.knowledge_base_query_type.serialize_json(
+        capo_bedrock_agent_runtime.types.knowledge_base_query_type._serialize_json(
             value.get("type", "TEXT")
         )
     )
@@ -32,7 +32,7 @@ def serialize_json(value: KnowledgeBaseQuery) -> dict:
     if "image" in value:
         import capo_bedrock_agent_runtime.types.input_image
 
-        out["image"] = capo_bedrock_agent_runtime.types.input_image.serialize_json(
+        out["image"] = capo_bedrock_agent_runtime.types.input_image._serialize_json(
             value["image"]
         )
     return out

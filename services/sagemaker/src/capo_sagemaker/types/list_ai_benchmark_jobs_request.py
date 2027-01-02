@@ -38,7 +38,7 @@ class ListAIBenchmarkJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAIBenchmarkJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAIBenchmarkJobsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: ListAIBenchmarkJobsRequest) -> dict:
         import capo_sagemaker.types.ai_benchmark_job_status
 
         out["StatusEquals"] = (
-            capo_sagemaker.types.ai_benchmark_job_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_job_status._serialize_aws_json_1_1(
                 value["status_equals"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: ListAIBenchmarkJobsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: ListAIBenchmarkJobsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -74,14 +74,14 @@ def serialize_aws_json_1_1(value: ListAIBenchmarkJobsRequest) -> dict:
         import capo_sagemaker.types.list_ai_benchmark_jobs_sort_by
 
         out["SortBy"] = (
-            capo_sagemaker.types.list_ai_benchmark_jobs_sort_by.serialize_aws_json_1_1(
+            capo_sagemaker.types.list_ai_benchmark_jobs_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     return out

@@ -17,7 +17,7 @@ class AttachmentDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AttachmentDetails:
+def _deserialize_aws_json_1_1(data: dict) -> AttachmentDetails:
     out: AttachmentDetails = {}  # type: ignore[typeddict-item]
     if data.get("attachmentId") is not None:
         out["attachment_id"] = data["attachmentId"]

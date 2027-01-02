@@ -34,20 +34,20 @@ class GetCurrentMetricDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCurrentMetricDataRequest) -> dict:
+def _serialize_json(value: GetCurrentMetricDataRequest) -> dict:
     out: dict = {}
     import capo_connect.types.filters
 
-    out["Filters"] = capo_connect.types.filters.serialize_json(value["filters"])
+    out["Filters"] = capo_connect.types.filters._serialize_json(value["filters"])
     if "groupings" in value:
         import capo_connect.types.groupings
 
-        out["Groupings"] = capo_connect.types.groupings.serialize_json(
+        out["Groupings"] = capo_connect.types.groupings._serialize_json(
             value["groupings"]
         )
     import capo_connect.types.current_metrics
 
-    out["CurrentMetrics"] = capo_connect.types.current_metrics.serialize_json(
+    out["CurrentMetrics"] = capo_connect.types.current_metrics._serialize_json(
         value["current_metrics"]
     )
     if "next_token" in value:
@@ -58,7 +58,7 @@ def serialize_json(value: GetCurrentMetricDataRequest) -> dict:
         import capo_connect.types.current_metric_sort_criteria_max_one
 
         out["SortCriteria"] = (
-            capo_connect.types.current_metric_sort_criteria_max_one.serialize_json(
+            capo_connect.types.current_metric_sort_criteria_max_one._serialize_json(
                 value["sort_criteria"]
             )
         )

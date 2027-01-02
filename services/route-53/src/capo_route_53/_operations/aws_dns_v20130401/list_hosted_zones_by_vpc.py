@@ -39,11 +39,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "InvalidPaginationToken":
-            raise capo_route_53.errors.invalid_pagination_token.InvalidPaginationToken.from_xml(
+            raise capo_route_53.errors.invalid_pagination_token.InvalidPaginationToken._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_hosted_zones_by_vpc_response.ListHostedZonesByVPCResponse:
-    out: capo_route_53.types.list_hosted_zones_by_vpc_response.ListHostedZonesByVPCResponse = capo_route_53.types.list_hosted_zones_by_vpc_response.deserialize_xml(
+    out: capo_route_53.types.list_hosted_zones_by_vpc_response.ListHostedZonesByVPCResponse = capo_route_53.types.list_hosted_zones_by_vpc_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -62,7 +62,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.list_hosted_zones_by_vpc_response.ListHostedZonesByVPCResponse:
-    out: capo_route_53.types.list_hosted_zones_by_vpc_response.ListHostedZonesByVPCResponse = capo_route_53.types.list_hosted_zones_by_vpc_response.deserialize_xml(
+    out: capo_route_53.types.list_hosted_zones_by_vpc_response.ListHostedZonesByVPCResponse = capo_route_53.types.list_hosted_zones_by_vpc_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
         params.append(
             (
                 "vpcregion",
-                capo_route_53.types.vpc_region.to_xml_text(input_["vpc_region"]),
+                capo_route_53.types.vpc_region._to_xml_text(input_["vpc_region"]),
             )
         )
     if "max_items" in input_:

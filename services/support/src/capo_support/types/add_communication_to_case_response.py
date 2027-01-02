@@ -14,7 +14,7 @@ class AddCommunicationToCaseResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AddCommunicationToCaseResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AddCommunicationToCaseResponse:
     out: AddCommunicationToCaseResponse = {}  # type: ignore[typeddict-item]
     if data.get("result") is not None:
         out["result"] = data["result"]

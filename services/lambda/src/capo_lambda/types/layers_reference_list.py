@@ -9,12 +9,12 @@ LayersReferenceList: TypeAlias = list["capo_lambda.types.layer.Layer"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LayersReferenceList:
+def _deserialize_json(data: list) -> LayersReferenceList:
     import capo_lambda.types.layer
 
     out: LayersReferenceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda.types.layer.deserialize_json(item))
+        out.append(capo_lambda.types.layer._deserialize_json(item))
     return out

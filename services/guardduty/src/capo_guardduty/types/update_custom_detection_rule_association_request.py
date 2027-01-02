@@ -20,12 +20,12 @@ class UpdateCustomDetectionRuleAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCustomDetectionRuleAssociationRequest) -> dict:
+def _serialize_json(value: UpdateCustomDetectionRuleAssociationRequest) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_guardduty.types.association_mode
 
-        out["mode"] = capo_guardduty.types.association_mode.serialize_json(
+        out["mode"] = capo_guardduty.types.association_mode._serialize_json(
             value["mode"]
         )
     return out

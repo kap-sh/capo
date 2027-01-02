@@ -11,18 +11,18 @@ GlobalSecondaryIndexList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GlobalSecondaryIndexList) -> list:
+def _serialize_aws_json_1_0(value: GlobalSecondaryIndexList) -> list:
     import capo_dynamodb.types.global_secondary_index
 
     out: list = []
     for item in value:
         out.append(
-            capo_dynamodb.types.global_secondary_index.serialize_aws_json_1_0(item)
+            capo_dynamodb.types.global_secondary_index._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> GlobalSecondaryIndexList:
+def _deserialize_aws_json_1_0(data: list) -> GlobalSecondaryIndexList:
     import capo_dynamodb.types.global_secondary_index
 
     out: GlobalSecondaryIndexList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_0(data: list) -> GlobalSecondaryIndexList:
         if item is None:
             continue
         out.append(
-            capo_dynamodb.types.global_secondary_index.deserialize_aws_json_1_0(item)
+            capo_dynamodb.types.global_secondary_index._deserialize_aws_json_1_0(item)
         )
     return out

@@ -9,12 +9,12 @@ RulesetItemList: TypeAlias = list["capo_databrew.types.ruleset_item.RulesetItem"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RulesetItemList:
+def _deserialize_json(data: list) -> RulesetItemList:
     import capo_databrew.types.ruleset_item
 
     out: RulesetItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_databrew.types.ruleset_item.deserialize_json(item))
+        out.append(capo_databrew.types.ruleset_item._deserialize_json(item))
     return out

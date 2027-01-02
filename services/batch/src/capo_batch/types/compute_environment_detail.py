@@ -60,7 +60,7 @@ class ComputeEnvironmentDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComputeEnvironmentDetail:
+def _deserialize_json(data: dict) -> ComputeEnvironmentDetail:
     out: ComputeEnvironmentDetail = {}  # type: ignore[typeddict-item]
     if data.get("computeEnvironmentName") is not None:
         out["compute_environment_name"] = data["computeEnvironmentName"]
@@ -73,25 +73,25 @@ def deserialize_json(data: dict) -> ComputeEnvironmentDetail:
     if data.get("tags") is not None:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._deserialize_json(data["tags"])
     if data.get("type") is not None:
         import capo_batch.types.ce_type
 
-        out["type"] = capo_batch.types.ce_type.deserialize_json(data["type"])
+        out["type"] = capo_batch.types.ce_type._deserialize_json(data["type"])
     if data.get("state") is not None:
         import capo_batch.types.ce_state
 
-        out["state"] = capo_batch.types.ce_state.deserialize_json(data["state"])
+        out["state"] = capo_batch.types.ce_state._deserialize_json(data["state"])
     if data.get("status") is not None:
         import capo_batch.types.ce_status
 
-        out["status"] = capo_batch.types.ce_status.deserialize_json(data["status"])
+        out["status"] = capo_batch.types.ce_status._deserialize_json(data["status"])
     if data.get("statusReason") is not None:
         out["status_reason"] = data["statusReason"]
     if data.get("computeResources") is not None:
         import capo_batch.types.compute_resource
 
-        out["compute_resources"] = capo_batch.types.compute_resource.deserialize_json(
+        out["compute_resources"] = capo_batch.types.compute_resource._deserialize_json(
             data["computeResources"]
         )
     if data.get("serviceRole") is not None:
@@ -99,20 +99,20 @@ def deserialize_json(data: dict) -> ComputeEnvironmentDetail:
     if data.get("updatePolicy") is not None:
         import capo_batch.types.update_policy
 
-        out["update_policy"] = capo_batch.types.update_policy.deserialize_json(
+        out["update_policy"] = capo_batch.types.update_policy._deserialize_json(
             data["updatePolicy"]
         )
     if data.get("eksConfiguration") is not None:
         import capo_batch.types.eks_configuration
 
-        out["eks_configuration"] = capo_batch.types.eks_configuration.deserialize_json(
+        out["eks_configuration"] = capo_batch.types.eks_configuration._deserialize_json(
             data["eksConfiguration"]
         )
     if data.get("containerOrchestrationType") is not None:
         import capo_batch.types.orchestration_type
 
         out["container_orchestration_type"] = (
-            capo_batch.types.orchestration_type.deserialize_json(
+            capo_batch.types.orchestration_type._deserialize_json(
                 data["containerOrchestrationType"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> ComputeEnvironmentDetail:
     if data.get("ecsSettings") is not None:
         import capo_batch.types.ecs_settings
 
-        out["ecs_settings"] = capo_batch.types.ecs_settings.deserialize_json(
+        out["ecs_settings"] = capo_batch.types.ecs_settings._deserialize_json(
             data["ecsSettings"]
         )
     return out

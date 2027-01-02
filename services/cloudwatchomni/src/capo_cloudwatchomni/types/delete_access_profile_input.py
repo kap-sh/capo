@@ -17,7 +17,7 @@ class DeleteAccessProfileInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAccessProfileInput) -> dict:
+def _serialize_cbor(value: DeleteAccessProfileInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["profileId"] = value["profile_id"]

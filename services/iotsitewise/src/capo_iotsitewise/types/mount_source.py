@@ -19,7 +19,7 @@ MountSource: TypeAlias = MountSourceS3AccessPointMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MountSource) -> dict:
+def _serialize_json(value: MountSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MountSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: MountSource) -> dict:
         import capo_iotsitewise.types.s3_access_point_source
 
         return {
-            "s3AccessPoint": capo_iotsitewise.types.s3_access_point_source.serialize_json(
+            "s3AccessPoint": capo_iotsitewise.types.s3_access_point_source._serialize_json(
                 value["s3AccessPoint"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: MountSource) -> dict:
         raise SerializationError("MountSource: no variant present")
 
 
-def deserialize_json(data: dict) -> MountSource:
+def _deserialize_json(data: dict) -> MountSource:
     if data.get("s3AccessPoint") is not None:
         import capo_iotsitewise.types.s3_access_point_source
 
         return {
-            "s3AccessPoint": capo_iotsitewise.types.s3_access_point_source.deserialize_json(
+            "s3AccessPoint": capo_iotsitewise.types.s3_access_point_source._deserialize_json(
                 data["s3AccessPoint"]
             )
         }

@@ -24,12 +24,12 @@ class GetMarketplaceResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMarketplaceResourceRequest) -> dict:
+def _serialize_json(value: GetMarketplaceResourceRequest) -> dict:
     out: dict = {}
     import capo_imagebuilder.types.marketplace_resource_type
 
     out["resourceType"] = (
-        capo_imagebuilder.types.marketplace_resource_type.serialize_json(
+        capo_imagebuilder.types.marketplace_resource_type._serialize_json(
             value["resource_type"]
         )
     )

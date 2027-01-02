@@ -27,7 +27,7 @@ class UpdateAccessControlApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAccessControlApplicationResponse:
+def _deserialize_json(data: dict) -> UpdateAccessControlApplicationResponse:
     out: UpdateAccessControlApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> UpdateAccessControlApplicationResponse:
         import capo_quicksight.types.access_control_application_status
 
         out["access_control_application_status"] = (
-            capo_quicksight.types.access_control_application_status.deserialize_json(
+            capo_quicksight.types.access_control_application_status._deserialize_json(
                 data["AccessControlApplicationStatus"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> UpdateAccessControlApplicationResponse:
         import capo_quicksight.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_quicksight.types._prelude.timestamp.deserialize_json(
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )

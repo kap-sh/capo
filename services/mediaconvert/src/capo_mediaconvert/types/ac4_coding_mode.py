@@ -11,9 +11,9 @@ Ac4CodingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac4CodingMode) -> str:
+def _serialize_json(value: Ac4CodingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ac4CodingMode:
+def _deserialize_json(data: str) -> Ac4CodingMode:
     return cast(Ac4CodingMode, data)

@@ -16,7 +16,7 @@ class ListOrganizationRecommendationAccountsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOrganizationRecommendationAccountsResponse:
+def _deserialize_json(data: dict) -> ListOrganizationRecommendationAccountsResponse:
     out: ListOrganizationRecommendationAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> ListOrganizationRecommendationAccountsRespon
         import capo_trustedadvisor.types.account_recommendation_lifecycle_summary_list
 
         out["account_recommendation_lifecycle_summaries"] = (
-            capo_trustedadvisor.types.account_recommendation_lifecycle_summary_list.deserialize_json(
+            capo_trustedadvisor.types.account_recommendation_lifecycle_summary_list._deserialize_json(
                 data["accountRecommendationLifecycleSummaries"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ListOrganizationRecommendationAccountsRespon
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListOrganizationRecommendationAccountsResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -41,7 +41,7 @@ def redact_sensitive(
         import capo_trustedadvisor.types.account_recommendation_lifecycle_summary_list
 
         out["account_recommendation_lifecycle_summaries"] = (
-            capo_trustedadvisor.types.account_recommendation_lifecycle_summary_list.redact_sensitive(
+            capo_trustedadvisor.types.account_recommendation_lifecycle_summary_list._redact_sensitive(
                 value["account_recommendation_lifecycle_summaries"]
             )
         )

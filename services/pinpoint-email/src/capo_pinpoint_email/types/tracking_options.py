@@ -16,13 +16,13 @@ class TrackingOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrackingOptions) -> dict:
+def _serialize_json(value: TrackingOptions) -> dict:
     out: dict = {}
     out["CustomRedirectDomain"] = value["custom_redirect_domain"]
     return out
 
 
-def deserialize_json(data: dict) -> TrackingOptions:
+def _deserialize_json(data: dict) -> TrackingOptions:
     out: TrackingOptions = {}  # type: ignore[typeddict-item]
     if data.get("CustomRedirectDomain") is not None:
         out["custom_redirect_domain"] = data["CustomRedirectDomain"]

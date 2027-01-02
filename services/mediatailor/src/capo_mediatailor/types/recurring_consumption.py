@@ -21,7 +21,7 @@ class RecurringConsumption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecurringConsumption) -> dict:
+def _serialize_json(value: RecurringConsumption) -> dict:
     out: dict = {}
     if "retrieved_ad_expiration_seconds" in value:
         out["RetrievedAdExpirationSeconds"] = value["retrieved_ad_expiration_seconds"]
@@ -29,14 +29,14 @@ def serialize_json(value: RecurringConsumption) -> dict:
         import capo_mediatailor.types.__list_of_avail_matching_criteria
 
         out["AvailMatchingCriteria"] = (
-            capo_mediatailor.types.__list_of_avail_matching_criteria.serialize_json(
+            capo_mediatailor.types.__list_of_avail_matching_criteria._serialize_json(
                 value["avail_matching_criteria"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecurringConsumption:
+def _deserialize_json(data: dict) -> RecurringConsumption:
     out: RecurringConsumption = {}  # type: ignore[typeddict-item]
     if data.get("RetrievedAdExpirationSeconds") is not None:
         out["retrieved_ad_expiration_seconds"] = data["RetrievedAdExpirationSeconds"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> RecurringConsumption:
         import capo_mediatailor.types.__list_of_avail_matching_criteria
 
         out["avail_matching_criteria"] = (
-            capo_mediatailor.types.__list_of_avail_matching_criteria.deserialize_json(
+            capo_mediatailor.types.__list_of_avail_matching_criteria._deserialize_json(
                 data["AvailMatchingCriteria"]
             )
         )

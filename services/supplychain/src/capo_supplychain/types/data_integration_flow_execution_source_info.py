@@ -24,13 +24,13 @@ class DataIntegrationFlowExecutionSourceInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataIntegrationFlowExecutionSourceInfo:
+def _deserialize_json(data: dict) -> DataIntegrationFlowExecutionSourceInfo:
     out: DataIntegrationFlowExecutionSourceInfo = {}  # type: ignore[typeddict-item]
     if data.get("sourceType") is not None:
         import capo_supplychain.types.data_integration_flow_source_type
 
         out["source_type"] = (
-            capo_supplychain.types.data_integration_flow_source_type.deserialize_json(
+            capo_supplychain.types.data_integration_flow_source_type._deserialize_json(
                 data["sourceType"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlowExecutionSourceInfo:
         import capo_supplychain.types.data_integration_flow_s3_source
 
         out["s3_source"] = (
-            capo_supplychain.types.data_integration_flow_s3_source.deserialize_json(
+            capo_supplychain.types.data_integration_flow_s3_source._deserialize_json(
                 data["s3Source"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlowExecutionSourceInfo:
         import capo_supplychain.types.data_integration_flow_dataset_source
 
         out["dataset_source"] = (
-            capo_supplychain.types.data_integration_flow_dataset_source.deserialize_json(
+            capo_supplychain.types.data_integration_flow_dataset_source._deserialize_json(
                 data["datasetSource"]
             )
         )

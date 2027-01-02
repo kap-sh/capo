@@ -9,5 +9,5 @@ Channels: TypeAlias = list["capo_notifications.types.channel_arn.ChannelArn"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Channels:
+def _deserialize_json(data: list) -> Channels:
     return [item for item in data if item is not None]

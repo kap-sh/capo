@@ -27,7 +27,7 @@ class StartCopyJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCopyJobInput) -> dict:
+def _serialize_json(value: StartCopyJobInput) -> dict:
     out: dict = {}
     out["RecoveryPointArn"] = value["recovery_point_arn"]
     out["SourceBackupVaultName"] = value["source_backup_vault_name"]
@@ -38,7 +38,7 @@ def serialize_json(value: StartCopyJobInput) -> dict:
     if "lifecycle" in value:
         import capo_backup.types.lifecycle
 
-        out["Lifecycle"] = capo_backup.types.lifecycle.serialize_json(
+        out["Lifecycle"] = capo_backup.types.lifecycle._serialize_json(
             value["lifecycle"]
         )
     return out

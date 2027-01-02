@@ -31,13 +31,13 @@ class ExchangedParticipantToken(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExchangedParticipantToken:
+def _deserialize_json(data: dict) -> ExchangedParticipantToken:
     out: ExchangedParticipantToken = {}  # type: ignore[typeddict-item]
     if data.get("capabilities") is not None:
         import capo_ivs_realtime.types.participant_token_capabilities
 
         out["capabilities"] = (
-            capo_ivs_realtime.types.participant_token_capabilities.deserialize_json(
+            capo_ivs_realtime.types.participant_token_capabilities._deserialize_json(
                 data["capabilities"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ExchangedParticipantToken:
         import capo_ivs_realtime.types.participant_token_attributes
 
         out["attributes"] = (
-            capo_ivs_realtime.types.participant_token_attributes.deserialize_json(
+            capo_ivs_realtime.types.participant_token_attributes._deserialize_json(
                 data["attributes"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ExchangedParticipantToken:
         import capo_ivs_realtime.types.participant_token_expiration_time
 
         out["expiration_time"] = (
-            capo_ivs_realtime.types.participant_token_expiration_time.deserialize_json(
+            capo_ivs_realtime.types.participant_token_expiration_time._deserialize_json(
                 data["expirationTime"]
             )
         )

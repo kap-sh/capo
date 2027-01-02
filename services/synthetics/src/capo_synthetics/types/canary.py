@@ -98,7 +98,7 @@ class Canary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Canary:
+def _deserialize_json(data: dict) -> Canary:
     out: Canary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> Canary:
     if data.get("Code") is not None:
         import capo_synthetics.types.canary_code_output
 
-        out["code"] = capo_synthetics.types.canary_code_output.deserialize_json(
+        out["code"] = capo_synthetics.types.canary_code_output._deserialize_json(
             data["Code"]
         )
     if data.get("ExecutionRoleArn") is not None:
@@ -115,14 +115,16 @@ def deserialize_json(data: dict) -> Canary:
     if data.get("Schedule") is not None:
         import capo_synthetics.types.canary_schedule_output
 
-        out["schedule"] = capo_synthetics.types.canary_schedule_output.deserialize_json(
-            data["Schedule"]
+        out["schedule"] = (
+            capo_synthetics.types.canary_schedule_output._deserialize_json(
+                data["Schedule"]
+            )
         )
     if data.get("RunConfig") is not None:
         import capo_synthetics.types.canary_run_config_output
 
         out["run_config"] = (
-            capo_synthetics.types.canary_run_config_output.deserialize_json(
+            capo_synthetics.types.canary_run_config_output._deserialize_json(
                 data["RunConfig"]
             )
         )
@@ -133,13 +135,13 @@ def deserialize_json(data: dict) -> Canary:
     if data.get("Status") is not None:
         import capo_synthetics.types.canary_status
 
-        out["status"] = capo_synthetics.types.canary_status.deserialize_json(
+        out["status"] = capo_synthetics.types.canary_status._deserialize_json(
             data["Status"]
         )
     if data.get("Timeline") is not None:
         import capo_synthetics.types.canary_timeline
 
-        out["timeline"] = capo_synthetics.types.canary_timeline.deserialize_json(
+        out["timeline"] = capo_synthetics.types.canary_timeline._deserialize_json(
             data["Timeline"]
         )
     if data.get("ArtifactS3Location") is not None:
@@ -151,14 +153,14 @@ def deserialize_json(data: dict) -> Canary:
     if data.get("VpcConfig") is not None:
         import capo_synthetics.types.vpc_config_output
 
-        out["vpc_config"] = capo_synthetics.types.vpc_config_output.deserialize_json(
+        out["vpc_config"] = capo_synthetics.types.vpc_config_output._deserialize_json(
             data["VpcConfig"]
         )
     if data.get("VisualReference") is not None:
         import capo_synthetics.types.visual_reference_output
 
         out["visual_reference"] = (
-            capo_synthetics.types.visual_reference_output.deserialize_json(
+            capo_synthetics.types.visual_reference_output._deserialize_json(
                 data["VisualReference"]
             )
         )
@@ -166,27 +168,29 @@ def deserialize_json(data: dict) -> Canary:
         import capo_synthetics.types.provisioned_resource_cleanup_setting
 
         out["provisioned_resource_cleanup"] = (
-            capo_synthetics.types.provisioned_resource_cleanup_setting.deserialize_json(
+            capo_synthetics.types.provisioned_resource_cleanup_setting._deserialize_json(
                 data["ProvisionedResourceCleanup"]
             )
         )
     if data.get("BrowserConfigs") is not None:
         import capo_synthetics.types.browser_configs
 
-        out["browser_configs"] = capo_synthetics.types.browser_configs.deserialize_json(
-            data["BrowserConfigs"]
+        out["browser_configs"] = (
+            capo_synthetics.types.browser_configs._deserialize_json(
+                data["BrowserConfigs"]
+            )
         )
     if data.get("EngineConfigs") is not None:
         import capo_synthetics.types.engine_configs
 
-        out["engine_configs"] = capo_synthetics.types.engine_configs.deserialize_json(
+        out["engine_configs"] = capo_synthetics.types.engine_configs._deserialize_json(
             data["EngineConfigs"]
         )
     if data.get("VisualReferences") is not None:
         import capo_synthetics.types.visual_references_output
 
         out["visual_references"] = (
-            capo_synthetics.types.visual_references_output.deserialize_json(
+            capo_synthetics.types.visual_references_output._deserialize_json(
                 data["VisualReferences"]
             )
         )
@@ -194,19 +198,19 @@ def deserialize_json(data: dict) -> Canary:
         import capo_synthetics.types.multi_location_config
 
         out["multi_location_config"] = (
-            capo_synthetics.types.multi_location_config.deserialize_json(
+            capo_synthetics.types.multi_location_config._deserialize_json(
                 data["MultiLocationConfig"]
             )
         )
     if data.get("Tags") is not None:
         import capo_synthetics.types.tag_map
 
-        out["tags"] = capo_synthetics.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_synthetics.types.tag_map._deserialize_json(data["Tags"])
     if data.get("ArtifactConfig") is not None:
         import capo_synthetics.types.artifact_config_output
 
         out["artifact_config"] = (
-            capo_synthetics.types.artifact_config_output.deserialize_json(
+            capo_synthetics.types.artifact_config_output._deserialize_json(
                 data["ArtifactConfig"]
             )
         )
@@ -216,7 +220,7 @@ def deserialize_json(data: dict) -> Canary:
         import capo_synthetics.types.dry_run_config_output
 
         out["dry_run_config"] = (
-            capo_synthetics.types.dry_run_config_output.deserialize_json(
+            capo_synthetics.types.dry_run_config_output._deserialize_json(
                 data["DryRunConfig"]
             )
         )

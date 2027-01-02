@@ -16,26 +16,26 @@ class GetAdminAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAdminAccountResponse:
+def _deserialize_json(data: dict) -> GetAdminAccountResponse:
     out: GetAdminAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("adminAccountDetails") is not None:
         import capo_network_security_manager.types.admin_account_details
 
         out["admin_account_details"] = (
-            capo_network_security_manager.types.admin_account_details.deserialize_json(
+            capo_network_security_manager.types.admin_account_details._deserialize_json(
                 data["adminAccountDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetAdminAccountResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAdminAccountResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_account_details" in value:
         import capo_network_security_manager.types.admin_account_details
 
         out["admin_account_details"] = (
-            capo_network_security_manager.types.admin_account_details.redact_sensitive(
+            capo_network_security_manager.types.admin_account_details._redact_sensitive(
                 value["admin_account_details"]
             )
         )

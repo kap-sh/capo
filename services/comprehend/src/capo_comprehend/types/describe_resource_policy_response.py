@@ -24,21 +24,23 @@ class DescribeResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeResourcePolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeResourcePolicyResponse:
     out: DescribeResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourcePolicy") is not None:
         out["resource_policy"] = data["ResourcePolicy"]
     if data.get("CreationTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["creation_time"] = capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
-            data["CreationTime"]
+        out["creation_time"] = (
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
+                data["CreationTime"]
+            )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_comprehend.types.timestamp
 
         out["last_modified_time"] = (
-            capo_comprehend.types.timestamp.deserialize_aws_json_1_1(
+            capo_comprehend.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -48,20 +50,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeResourcePolicyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeResourcePolicyResponse:
+def _deserialize_cbor(data: dict) -> DescribeResourcePolicyResponse:
     out: DescribeResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourcePolicy") is not None:
         out["resource_policy"] = data["ResourcePolicy"]
     if data.get("CreationTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["creation_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_comprehend.types.timestamp
 
-        out["last_modified_time"] = capo_comprehend.types.timestamp.deserialize_cbor(
+        out["last_modified_time"] = capo_comprehend.types.timestamp._deserialize_cbor(
             data["LastModifiedTime"]
         )
     if data.get("PolicyRevisionId") is not None:

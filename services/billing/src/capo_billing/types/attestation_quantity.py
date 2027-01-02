@@ -11,7 +11,7 @@ class AttestationQuantity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttestationQuantity) -> dict:
+def _serialize_aws_json_1_0(value: AttestationQuantity) -> dict:
     out: dict = {}
     out["attestationVolume"] = value["attestation_volume"]
     out["attestationUnit"] = value["attestation_unit"]

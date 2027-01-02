@@ -17,7 +17,7 @@ class StopInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopInstanceRequest) -> dict:
     out: dict = {}
     out["instanceName"] = value["instance_name"]
     if "force" in value:

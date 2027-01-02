@@ -33,7 +33,7 @@ class ArtifactRevision(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ArtifactRevision:
+def _deserialize_aws_json_1_1(data: dict) -> ArtifactRevision:
     out: ArtifactRevision = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactRevision:
     if data.get("created") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["created"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("revisionUrl") is not None:
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactRevision:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ArtifactRevision:
+def _deserialize_cbor(data: dict) -> ArtifactRevision:
     out: ArtifactRevision = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> ArtifactRevision:
     if data.get("created") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["created"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["created"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["created"]
         )
     if data.get("revisionUrl") is not None:

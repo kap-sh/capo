@@ -214,7 +214,7 @@ class AsyncKinesisVideoClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncKinesisVideoClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -299,7 +299,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSignalingChannel")
         )
         input_: capo_kinesis_video.types.create_signaling_channel_input.CreateSignalingChannelInput = {
@@ -373,7 +373,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStream")
         )
         input_: capo_kinesis_video.types.create_stream_input.CreateStreamInput = {
@@ -439,7 +439,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEdgeConfiguration")
         )
         input_: capo_kinesis_video.types.delete_edge_configuration_input.DeleteEdgeConfigurationInput = {}
@@ -494,7 +494,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSignalingChannel")
         )
         input_: capo_kinesis_video.types.delete_signaling_channel_input.DeleteSignalingChannelInput = {
@@ -549,7 +549,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStream")
         )
         input_: capo_kinesis_video.types.delete_stream_input.DeleteStreamInput = {
@@ -610,11 +610,11 @@ class AsyncKinesisVideoClient:
         ) -> dict[str, Any]:
             import capo_kinesis_video.types.describe_edge_configuration_output
 
-            return capo_kinesis_video.types.describe_edge_configuration_output.redact_sensitive(
+            return capo_kinesis_video.types.describe_edge_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeEdgeConfiguration", redact_output=_redact_output),
         )
@@ -670,7 +670,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImageGenerationConfiguration")
         )
         input_: capo_kinesis_video.types.describe_image_generation_configuration_input.DescribeImageGenerationConfigurationInput = {}
@@ -731,7 +731,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMappedResourceConfiguration")
         )
         input_: capo_kinesis_video.types.describe_mapped_resource_configuration_input.DescribeMappedResourceConfigurationInput = {}
@@ -822,7 +822,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMediaStorageConfiguration")
         )
         input_: capo_kinesis_video.types.describe_media_storage_configuration_input.DescribeMediaStorageConfigurationInput = {}
@@ -877,7 +877,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNotificationConfiguration")
         )
         input_: capo_kinesis_video.types.describe_notification_configuration_input.DescribeNotificationConfigurationInput = {}
@@ -934,7 +934,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSignalingChannel")
         )
         input_: capo_kinesis_video.types.describe_signaling_channel_input.DescribeSignalingChannelInput = {}
@@ -989,7 +989,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStream")
         )
         input_: capo_kinesis_video.types.describe_stream_input.DescribeStreamInput = {}
@@ -1044,7 +1044,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStreamStorageConfiguration")
         )
         input_: capo_kinesis_video.types.describe_stream_storage_configuration_input.DescribeStreamStorageConfigurationInput = {}
@@ -1101,7 +1101,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataEndpoint")
         )
         input_: capo_kinesis_video.types.get_data_endpoint_input.GetDataEndpointInput = {
@@ -1159,7 +1159,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSignalingChannelEndpoint")
         )
         input_: capo_kinesis_video.types.get_signaling_channel_endpoint_input.GetSignalingChannelEndpointInput = {
@@ -1222,11 +1222,11 @@ class AsyncKinesisVideoClient:
         ) -> dict[str, Any]:
             import capo_kinesis_video.types.list_edge_agent_configurations_output
 
-            return capo_kinesis_video.types.list_edge_agent_configurations_output.redact_sensitive(
+            return capo_kinesis_video.types.list_edge_agent_configurations_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEdgeAgentConfigurations", redact_output=_redact_output
@@ -1315,7 +1315,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSignalingChannels")
         )
         input_: capo_kinesis_video.types.list_signaling_channels_input.ListSignalingChannelsInput = {}
@@ -1402,7 +1402,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreams")
         )
         input_: capo_kinesis_video.types.list_streams_input.ListStreamsInput = {}
@@ -1485,7 +1485,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_kinesis_video.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -1543,7 +1543,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForStream")
         )
         input_: capo_kinesis_video.types.list_tags_for_stream_input.ListTagsForStreamInput = {}
@@ -1609,7 +1609,7 @@ class AsyncKinesisVideoClient:
         ) -> dict[str, Any]:
             import capo_kinesis_video.types.start_edge_configuration_update_input
 
-            return capo_kinesis_video.types.start_edge_configuration_update_input.redact_sensitive(
+            return capo_kinesis_video.types.start_edge_configuration_update_input._redact_sensitive(
                 input_
             )
 
@@ -1618,11 +1618,11 @@ class AsyncKinesisVideoClient:
         ) -> dict[str, Any]:
             import capo_kinesis_video.types.start_edge_configuration_update_output
 
-            return capo_kinesis_video.types.start_edge_configuration_update_output.redact_sensitive(
+            return capo_kinesis_video.types.start_edge_configuration_update_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartEdgeConfigurationUpdate",
@@ -1683,7 +1683,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_kinesis_video.types.tag_resource_input.TagResourceInput = {
@@ -1741,7 +1741,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagStream")
         )
         input_: capo_kinesis_video.types.tag_stream_input.TagStreamInput = {
@@ -1796,7 +1796,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_kinesis_video.types.untag_resource_input.UntagResourceInput = {
@@ -1853,7 +1853,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagStream")
         )
         input_: capo_kinesis_video.types.untag_stream_input.UntagStreamInput = {
@@ -1918,7 +1918,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataRetention")
         )
         input_: capo_kinesis_video.types.update_data_retention_input.UpdateDataRetentionInput = {
@@ -1983,7 +1983,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateImageGenerationConfiguration")
         )
         input_: capo_kinesis_video.types.update_image_generation_configuration_input.UpdateImageGenerationConfigurationInput = {}
@@ -2040,7 +2040,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMediaStorageConfiguration")
         )
         input_: capo_kinesis_video.types.update_media_storage_configuration_input.UpdateMediaStorageConfigurationInput = {
@@ -2100,7 +2100,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNotificationConfiguration")
         )
         input_: capo_kinesis_video.types.update_notification_configuration_input.UpdateNotificationConfigurationInput = {}
@@ -2161,7 +2161,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSignalingChannel")
         )
         input_: capo_kinesis_video.types.update_signaling_channel_input.UpdateSignalingChannelInput = {
@@ -2225,7 +2225,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStream")
         )
         input_: capo_kinesis_video.types.update_stream_input.UpdateStreamInput = {
@@ -2292,7 +2292,7 @@ class AsyncKinesisVideoClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStreamStorageConfiguration")
         )
         input_: capo_kinesis_video.types.update_stream_storage_configuration_input.UpdateStreamStorageConfigurationInput = {

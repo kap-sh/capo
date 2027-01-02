@@ -26,14 +26,14 @@ class AssociateVpcCidrBlockResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateVpcCidrBlockResult:
+def _deserialize_ec2_query(el: Element) -> AssociateVpcCidrBlockResult:
     out: AssociateVpcCidrBlockResult = {}  # type: ignore[typeddict-item]
     child_ipv6_cidr_block_association = el.find("ipv6CidrBlockAssociation")
     if child_ipv6_cidr_block_association is not None:
         import capo_ec2.types.vpc_ipv6_cidr_block_association
 
         out["ipv6_cidr_block_association"] = (
-            capo_ec2.types.vpc_ipv6_cidr_block_association.deserialize_ec2_query(
+            capo_ec2.types.vpc_ipv6_cidr_block_association._deserialize_ec2_query(
                 child_ipv6_cidr_block_association
             )
         )
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> AssociateVpcCidrBlockResult:
         import capo_ec2.types.vpc_cidr_block_association
 
         out["cidr_block_association"] = (
-            capo_ec2.types.vpc_cidr_block_association.deserialize_ec2_query(
+            capo_ec2.types.vpc_cidr_block_association._deserialize_ec2_query(
                 child_cidr_block_association
             )
         )

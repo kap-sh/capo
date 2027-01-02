@@ -21,13 +21,13 @@ class ListEndpointGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListEndpointGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListEndpointGroupsResponse:
     out: ListEndpointGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointGroups") is not None:
         import capo_global_accelerator.types.endpoint_groups
 
         out["endpoint_groups"] = (
-            capo_global_accelerator.types.endpoint_groups.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.endpoint_groups._deserialize_aws_json_1_1(
                 data["EndpointGroups"]
             )
         )

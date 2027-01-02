@@ -24,7 +24,7 @@ class AutoMLJobCompletionCriteria(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLJobCompletionCriteria) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLJobCompletionCriteria) -> dict:
     out: dict = {}
     if "max_candidates" in value:
         out["MaxCandidates"] = value["max_candidates"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: AutoMLJobCompletionCriteria) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLJobCompletionCriteria:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLJobCompletionCriteria:
     out: AutoMLJobCompletionCriteria = {}  # type: ignore[typeddict-item]
     if data.get("MaxCandidates") is not None:
         out["max_candidates"] = data["MaxCandidates"]

@@ -51,7 +51,7 @@ class CreateNetworkInsightsPathRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateNetworkInsightsPathRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -66,7 +66,7 @@ def serialize_ec2_query(
     if "protocol" in value:
         import capo_ec2.types.protocol
 
-        capo_ec2.types.protocol.serialize_ec2_query(
+        capo_ec2.types.protocol._serialize_ec2_query(
             value["protocol"], pairs, f"{key_prefix}Protocol"
         )
     if "destination_port" in value:
@@ -74,7 +74,7 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "dry_run" in value:
@@ -84,12 +84,12 @@ def serialize_ec2_query(
     if "filter_at_source" in value:
         import capo_ec2.types.path_request_filter
 
-        capo_ec2.types.path_request_filter.serialize_ec2_query(
+        capo_ec2.types.path_request_filter._serialize_ec2_query(
             value["filter_at_source"], pairs, f"{key_prefix}FilterAtSource"
         )
     if "filter_at_destination" in value:
         import capo_ec2.types.path_request_filter
 
-        capo_ec2.types.path_request_filter.serialize_ec2_query(
+        capo_ec2.types.path_request_filter._serialize_ec2_query(
             value["filter_at_destination"], pairs, f"{key_prefix}FilterAtDestination"
         )

@@ -35,7 +35,7 @@ class Execution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Execution:
+def _deserialize_json(data: dict) -> Execution:
     out: Execution = {}  # type: ignore[typeddict-item]
     if data.get("DurableExecutionArn") is not None:
         out["durable_execution_arn"] = data["DurableExecutionArn"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> Execution:
     if data.get("Status") is not None:
         import capo_lambda.types.execution_status
 
-        out["status"] = capo_lambda.types.execution_status.deserialize_json(
+        out["status"] = capo_lambda.types.execution_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -64,8 +64,10 @@ def deserialize_json(data: dict) -> Execution:
     if data.get("StartTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
-        out["start_timestamp"] = capo_lambda.types.execution_timestamp.deserialize_json(
-            data["StartTimestamp"]
+        out["start_timestamp"] = (
+            capo_lambda.types.execution_timestamp._deserialize_json(
+                data["StartTimestamp"]
+            )
         )
     else:
         import datetime
@@ -76,7 +78,7 @@ def deserialize_json(data: dict) -> Execution:
     if data.get("EndTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
-        out["end_timestamp"] = capo_lambda.types.execution_timestamp.deserialize_json(
+        out["end_timestamp"] = capo_lambda.types.execution_timestamp._deserialize_json(
             data["EndTimestamp"]
         )
     if data.get("KMSKeyArn") is not None:

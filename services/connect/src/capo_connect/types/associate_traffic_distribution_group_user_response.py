@@ -8,6 +8,6 @@ class AssociateTrafficDistributionGroupUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateTrafficDistributionGroupUserResponse:
+def _deserialize_json(data: dict) -> AssociateTrafficDistributionGroupUserResponse:
     out: AssociateTrafficDistributionGroupUserResponse = {}  # type: ignore[typeddict-item]
     return out

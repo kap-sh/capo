@@ -19,18 +19,20 @@ class CancelJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelJobsResponse:
+def _deserialize_json(data: dict) -> CancelJobsResponse:
     out: CancelJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("successful") is not None:
         import capo_batch.types.string_list
 
-        out["successful"] = capo_batch.types.string_list.deserialize_json(
+        out["successful"] = capo_batch.types.string_list._deserialize_json(
             data["successful"]
         )
     if data.get("errors") is not None:
         import capo_batch.types.cancel_jobs_error_detail_list
 
-        out["errors"] = capo_batch.types.cancel_jobs_error_detail_list.deserialize_json(
-            data["errors"]
+        out["errors"] = (
+            capo_batch.types.cancel_jobs_error_detail_list._deserialize_json(
+                data["errors"]
+            )
         )
     return out

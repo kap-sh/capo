@@ -19,12 +19,12 @@ class BreakEvenPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BreakEvenPoint:
+def _deserialize_json(data: dict) -> BreakEvenPoint:
     out: BreakEvenPoint = {}  # type: ignore[typeddict-item]
     if data.get("costPerPayer") is not None:
         import capo_appmonetization.types.price
 
-        out["cost_per_payer"] = capo_appmonetization.types.price.deserialize_json(
+        out["cost_per_payer"] = capo_appmonetization.types.price._deserialize_json(
             data["costPerPayer"]
         )
     else:

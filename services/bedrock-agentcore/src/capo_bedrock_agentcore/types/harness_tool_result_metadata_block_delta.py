@@ -14,7 +14,7 @@ class HarnessToolResultMetadataBlockDelta(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessToolResultMetadataBlockDelta:
+def _deserialize_json(data: dict) -> HarnessToolResultMetadataBlockDelta:
     out: HarnessToolResultMetadataBlockDelta = {}  # type: ignore[typeddict-item]
     if data.get("metadata") is not None:
         out["metadata"] = data["metadata"]
@@ -23,7 +23,7 @@ def deserialize_json(data: dict) -> HarnessToolResultMetadataBlockDelta:
     return out
 
 
-def redact_sensitive(value: HarnessToolResultMetadataBlockDelta) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessToolResultMetadataBlockDelta) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         out["metadata"] = "*** Sensitive Data Redacted ***"

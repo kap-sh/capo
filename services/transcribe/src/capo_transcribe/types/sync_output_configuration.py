@@ -14,13 +14,13 @@ class SyncOutputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SyncOutputConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SyncOutputConfiguration) -> dict:
     out: dict = {}
     out["OutputMediaFileUri"] = value["output_media_file_uri"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SyncOutputConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SyncOutputConfiguration:
     out: SyncOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("OutputMediaFileUri") is not None:
         out["output_media_file_uri"] = data["OutputMediaFileUri"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> SyncOutputConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SyncOutputConfiguration) -> dict:
+def _serialize_cbor(value: SyncOutputConfiguration) -> dict:
     out: dict = {}
     out["OutputMediaFileUri"] = value["output_media_file_uri"]
     return out
 
 
-def deserialize_cbor(data: dict) -> SyncOutputConfiguration:
+def _deserialize_cbor(data: dict) -> SyncOutputConfiguration:
     out: SyncOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("OutputMediaFileUri") is not None:
         out["output_media_file_uri"] = data["OutputMediaFileUri"]

@@ -11,12 +11,12 @@ PolicyAttachmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyAttachmentList:
+def _deserialize_json(data: list) -> PolicyAttachmentList:
     import capo_clouddirectory.types.policy_attachment
 
     out: PolicyAttachmentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_clouddirectory.types.policy_attachment.deserialize_json(item))
+        out.append(capo_clouddirectory.types.policy_attachment._deserialize_json(item))
     return out

@@ -11,21 +11,21 @@ GovernedActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GovernedActionList) -> list:
+def _serialize_json(value: GovernedActionList) -> list:
     import capo_quicksight.types.governed_action
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.governed_action.serialize_json(item))
+        out.append(capo_quicksight.types.governed_action._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> GovernedActionList:
+def _deserialize_json(data: list) -> GovernedActionList:
     import capo_quicksight.types.governed_action
 
     out: GovernedActionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.governed_action.deserialize_json(item))
+        out.append(capo_quicksight.types.governed_action._deserialize_json(item))
     return out

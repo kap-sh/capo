@@ -19,20 +19,20 @@ class SoftwareGroupByRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwareGroupByRule) -> dict:
+def _serialize_json(value: SoftwareGroupByRule) -> dict:
     out: dict = {}
     if "group_by_field" in value:
         import capo_securityhub.types.software_group_by_field
 
         out["GroupByField"] = (
-            capo_securityhub.types.software_group_by_field.serialize_json(
+            capo_securityhub.types.software_group_by_field._serialize_json(
                 value["group_by_field"]
             )
         )
     if "filters" in value:
         import capo_securityhub.types.software_filters
 
-        out["Filters"] = capo_securityhub.types.software_filters.serialize_json(
+        out["Filters"] = capo_securityhub.types.software_filters._serialize_json(
             value["filters"]
         )
     return out

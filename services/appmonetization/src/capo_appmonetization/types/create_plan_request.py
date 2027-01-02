@@ -23,11 +23,11 @@ class CreatePlanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePlanRequest) -> dict:
+def _serialize_json(value: CreatePlanRequest) -> dict:
     out: dict = {}
     import capo_appmonetization.types.plan_definition
 
-    out["definition"] = capo_appmonetization.types.plan_definition.serialize_json(
+    out["definition"] = capo_appmonetization.types.plan_definition._serialize_json(
         value["definition"]
     )
     if "client_token" in value:
@@ -35,5 +35,5 @@ def serialize_json(value: CreatePlanRequest) -> dict:
     if "tags" in value:
         import capo_appmonetization.types.tag_map
 
-        out["tags"] = capo_appmonetization.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_appmonetization.types.tag_map._serialize_json(value["tags"])
     return out

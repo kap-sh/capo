@@ -17,32 +17,32 @@ class RegistryRecordCredentialProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordCredentialProviderConfiguration) -> dict:
+def _serialize_json(value: RegistryRecordCredentialProviderConfiguration) -> dict:
     out: dict = {}
     import capo_agent_registry_control.types.registry_record_credential_provider_type
 
     out["credentialProviderType"] = (
-        capo_agent_registry_control.types.registry_record_credential_provider_type.serialize_json(
+        capo_agent_registry_control.types.registry_record_credential_provider_type._serialize_json(
             value["credential_provider_type"]
         )
     )
     import capo_agent_registry_control.types.registry_record_credential_provider_union
 
     out["credentialProvider"] = (
-        capo_agent_registry_control.types.registry_record_credential_provider_union.serialize_json(
+        capo_agent_registry_control.types.registry_record_credential_provider_union._serialize_json(
             value["credential_provider"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RegistryRecordCredentialProviderConfiguration:
+def _deserialize_json(data: dict) -> RegistryRecordCredentialProviderConfiguration:
     out: RegistryRecordCredentialProviderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviderType") is not None:
         import capo_agent_registry_control.types.registry_record_credential_provider_type
 
         out["credential_provider_type"] = (
-            capo_agent_registry_control.types.registry_record_credential_provider_type.deserialize_json(
+            capo_agent_registry_control.types.registry_record_credential_provider_type._deserialize_json(
                 data["credentialProviderType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> RegistryRecordCredentialProviderConfiguratio
         import capo_agent_registry_control.types.registry_record_credential_provider_union
 
         out["credential_provider"] = (
-            capo_agent_registry_control.types.registry_record_credential_provider_union.deserialize_json(
+            capo_agent_registry_control.types.registry_record_credential_provider_union._deserialize_json(
                 data["credentialProvider"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> RegistryRecordCredentialProviderConfiguratio
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: RegistryRecordCredentialProviderConfiguration,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -74,7 +74,7 @@ def redact_sensitive(
         import capo_agent_registry_control.types.registry_record_credential_provider_union
 
         out["credential_provider"] = (
-            capo_agent_registry_control.types.registry_record_credential_provider_union.redact_sensitive(
+            capo_agent_registry_control.types.registry_record_credential_provider_union._redact_sensitive(
                 value["credential_provider"]
             )
         )

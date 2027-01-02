@@ -27,21 +27,21 @@ class AudioOnlyHlsSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioOnlyHlsSettings) -> dict:
+def _serialize_json(value: AudioOnlyHlsSettings) -> dict:
     out: dict = {}
     if "audio_group_id" in value:
         out["audioGroupId"] = value["audio_group_id"]
     if "audio_only_image" in value:
         import capo_medialive.types.input_location
 
-        out["audioOnlyImage"] = capo_medialive.types.input_location.serialize_json(
+        out["audioOnlyImage"] = capo_medialive.types.input_location._serialize_json(
             value["audio_only_image"]
         )
     if "audio_track_type" in value:
         import capo_medialive.types.audio_only_hls_track_type
 
         out["audioTrackType"] = (
-            capo_medialive.types.audio_only_hls_track_type.serialize_json(
+            capo_medialive.types.audio_only_hls_track_type._serialize_json(
                 value["audio_track_type"]
             )
         )
@@ -49,28 +49,28 @@ def serialize_json(value: AudioOnlyHlsSettings) -> dict:
         import capo_medialive.types.audio_only_hls_segment_type
 
         out["segmentType"] = (
-            capo_medialive.types.audio_only_hls_segment_type.serialize_json(
+            capo_medialive.types.audio_only_hls_segment_type._serialize_json(
                 value["segment_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioOnlyHlsSettings:
+def _deserialize_json(data: dict) -> AudioOnlyHlsSettings:
     out: AudioOnlyHlsSettings = {}  # type: ignore[typeddict-item]
     if data.get("audioGroupId") is not None:
         out["audio_group_id"] = data["audioGroupId"]
     if data.get("audioOnlyImage") is not None:
         import capo_medialive.types.input_location
 
-        out["audio_only_image"] = capo_medialive.types.input_location.deserialize_json(
+        out["audio_only_image"] = capo_medialive.types.input_location._deserialize_json(
             data["audioOnlyImage"]
         )
     if data.get("audioTrackType") is not None:
         import capo_medialive.types.audio_only_hls_track_type
 
         out["audio_track_type"] = (
-            capo_medialive.types.audio_only_hls_track_type.deserialize_json(
+            capo_medialive.types.audio_only_hls_track_type._deserialize_json(
                 data["audioTrackType"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> AudioOnlyHlsSettings:
         import capo_medialive.types.audio_only_hls_segment_type
 
         out["segment_type"] = (
-            capo_medialive.types.audio_only_hls_segment_type.deserialize_json(
+            capo_medialive.types.audio_only_hls_segment_type._deserialize_json(
                 data["segmentType"]
             )
         )

@@ -17,18 +17,18 @@ class BatchGetImageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetImageResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetImageResponse:
     out: BatchGetImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("images") is not None:
         import capo_ecr.types.image_list
 
-        out["images"] = capo_ecr.types.image_list.deserialize_aws_json_1_1(
+        out["images"] = capo_ecr.types.image_list._deserialize_aws_json_1_1(
             data["images"]
         )
     if data.get("failures") is not None:
         import capo_ecr.types.image_failure_list
 
-        out["failures"] = capo_ecr.types.image_failure_list.deserialize_aws_json_1_1(
+        out["failures"] = capo_ecr.types.image_failure_list._deserialize_aws_json_1_1(
             data["failures"]
         )
     return out

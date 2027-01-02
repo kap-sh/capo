@@ -72,17 +72,17 @@ class ComputeResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeResource) -> dict:
+def _serialize_json(value: ComputeResource) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_batch.types.cr_type
 
-        out["type"] = capo_batch.types.cr_type.serialize_json(value["type"])
+        out["type"] = capo_batch.types.cr_type._serialize_json(value["type"])
     if "allocation_strategy" in value:
         import capo_batch.types.cr_allocation_strategy
 
         out["allocationStrategy"] = (
-            capo_batch.types.cr_allocation_strategy.serialize_json(
+            capo_batch.types.cr_allocation_strategy._serialize_json(
                 value["allocation_strategy"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: ComputeResource) -> dict:
     if "instance_types" in value:
         import capo_batch.types.string_list
 
-        out["instanceTypes"] = capo_batch.types.string_list.serialize_json(
+        out["instanceTypes"] = capo_batch.types.string_list._serialize_json(
             value["instance_types"]
         )
     if "image_id" in value:
@@ -103,11 +103,11 @@ def serialize_json(value: ComputeResource) -> dict:
     if "subnets" in value:
         import capo_batch.types.string_list
 
-        out["subnets"] = capo_batch.types.string_list.serialize_json(value["subnets"])
+        out["subnets"] = capo_batch.types.string_list._serialize_json(value["subnets"])
     if "security_group_ids" in value:
         import capo_batch.types.string_list
 
-        out["securityGroupIds"] = capo_batch.types.string_list.serialize_json(
+        out["securityGroupIds"] = capo_batch.types.string_list._serialize_json(
             value["security_group_ids"]
         )
     if "ec2_key_pair" in value:
@@ -117,7 +117,7 @@ def serialize_json(value: ComputeResource) -> dict:
     if "tags" in value:
         import capo_batch.types.tags_map
 
-        out["tags"] = capo_batch.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_batch.types.tags_map._serialize_json(value["tags"])
     if "placement_group" in value:
         out["placementGroup"] = value["placement_group"]
     if "bid_percentage" in value:
@@ -128,7 +128,7 @@ def serialize_json(value: ComputeResource) -> dict:
         import capo_batch.types.launch_template_specification
 
         out["launchTemplate"] = (
-            capo_batch.types.launch_template_specification.serialize_json(
+            capo_batch.types.launch_template_specification._serialize_json(
                 value["launch_template"]
             )
         )
@@ -136,44 +136,44 @@ def serialize_json(value: ComputeResource) -> dict:
         import capo_batch.types.ec2_configuration_list
 
         out["ec2Configuration"] = (
-            capo_batch.types.ec2_configuration_list.serialize_json(
+            capo_batch.types.ec2_configuration_list._serialize_json(
                 value["ec2_configuration"]
             )
         )
     if "scaling_policy" in value:
         import capo_batch.types.compute_scaling_policy
 
-        out["scalingPolicy"] = capo_batch.types.compute_scaling_policy.serialize_json(
+        out["scalingPolicy"] = capo_batch.types.compute_scaling_policy._serialize_json(
             value["scaling_policy"]
         )
     if "managed_instances_provider" in value:
         import capo_batch.types.managed_instances_provider
 
         out["managedInstancesProvider"] = (
-            capo_batch.types.managed_instances_provider.serialize_json(
+            capo_batch.types.managed_instances_provider._serialize_json(
                 value["managed_instances_provider"]
             )
         )
     if "capacity_tags" in value:
         import capo_batch.types.tagris_tags_map
 
-        out["capacityTags"] = capo_batch.types.tagris_tags_map.serialize_json(
+        out["capacityTags"] = capo_batch.types.tagris_tags_map._serialize_json(
             value["capacity_tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComputeResource:
+def _deserialize_json(data: dict) -> ComputeResource:
     out: ComputeResource = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_batch.types.cr_type
 
-        out["type"] = capo_batch.types.cr_type.deserialize_json(data["type"])
+        out["type"] = capo_batch.types.cr_type._deserialize_json(data["type"])
     if data.get("allocationStrategy") is not None:
         import capo_batch.types.cr_allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_batch.types.cr_allocation_strategy.deserialize_json(
+            capo_batch.types.cr_allocation_strategy._deserialize_json(
                 data["allocationStrategy"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> ComputeResource:
     if data.get("instanceTypes") is not None:
         import capo_batch.types.string_list
 
-        out["instance_types"] = capo_batch.types.string_list.deserialize_json(
+        out["instance_types"] = capo_batch.types.string_list._deserialize_json(
             data["instanceTypes"]
         )
     if data.get("imageId") is not None:
@@ -194,11 +194,11 @@ def deserialize_json(data: dict) -> ComputeResource:
     if data.get("subnets") is not None:
         import capo_batch.types.string_list
 
-        out["subnets"] = capo_batch.types.string_list.deserialize_json(data["subnets"])
+        out["subnets"] = capo_batch.types.string_list._deserialize_json(data["subnets"])
     if data.get("securityGroupIds") is not None:
         import capo_batch.types.string_list
 
-        out["security_group_ids"] = capo_batch.types.string_list.deserialize_json(
+        out["security_group_ids"] = capo_batch.types.string_list._deserialize_json(
             data["securityGroupIds"]
         )
     if data.get("ec2KeyPair") is not None:
@@ -208,7 +208,7 @@ def deserialize_json(data: dict) -> ComputeResource:
     if data.get("tags") is not None:
         import capo_batch.types.tags_map
 
-        out["tags"] = capo_batch.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_batch.types.tags_map._deserialize_json(data["tags"])
     if data.get("placementGroup") is not None:
         out["placement_group"] = data["placementGroup"]
     if data.get("bidPercentage") is not None:
@@ -219,7 +219,7 @@ def deserialize_json(data: dict) -> ComputeResource:
         import capo_batch.types.launch_template_specification
 
         out["launch_template"] = (
-            capo_batch.types.launch_template_specification.deserialize_json(
+            capo_batch.types.launch_template_specification._deserialize_json(
                 data["launchTemplate"]
             )
         )
@@ -227,7 +227,7 @@ def deserialize_json(data: dict) -> ComputeResource:
         import capo_batch.types.ec2_configuration_list
 
         out["ec2_configuration"] = (
-            capo_batch.types.ec2_configuration_list.deserialize_json(
+            capo_batch.types.ec2_configuration_list._deserialize_json(
                 data["ec2Configuration"]
             )
         )
@@ -235,7 +235,7 @@ def deserialize_json(data: dict) -> ComputeResource:
         import capo_batch.types.compute_scaling_policy
 
         out["scaling_policy"] = (
-            capo_batch.types.compute_scaling_policy.deserialize_json(
+            capo_batch.types.compute_scaling_policy._deserialize_json(
                 data["scalingPolicy"]
             )
         )
@@ -243,14 +243,14 @@ def deserialize_json(data: dict) -> ComputeResource:
         import capo_batch.types.managed_instances_provider
 
         out["managed_instances_provider"] = (
-            capo_batch.types.managed_instances_provider.deserialize_json(
+            capo_batch.types.managed_instances_provider._deserialize_json(
                 data["managedInstancesProvider"]
             )
         )
     if data.get("capacityTags") is not None:
         import capo_batch.types.tagris_tags_map
 
-        out["capacity_tags"] = capo_batch.types.tagris_tags_map.deserialize_json(
+        out["capacity_tags"] = capo_batch.types.tagris_tags_map._deserialize_json(
             data["capacityTags"]
         )
     return out

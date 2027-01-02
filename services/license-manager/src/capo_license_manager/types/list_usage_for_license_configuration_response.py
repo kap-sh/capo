@@ -19,13 +19,13 @@ class ListUsageForLicenseConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListUsageForLicenseConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListUsageForLicenseConfigurationResponse:
     out: ListUsageForLicenseConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseConfigurationUsageList") is not None:
         import capo_license_manager.types.license_configuration_usage_list
 
         out["license_configuration_usage_list"] = (
-            capo_license_manager.types.license_configuration_usage_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_configuration_usage_list._deserialize_aws_json_1_1(
                 data["LicenseConfigurationUsageList"]
             )
         )

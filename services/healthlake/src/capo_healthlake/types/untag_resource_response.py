@@ -8,6 +8,6 @@ class UntagResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UntagResourceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UntagResourceResponse:
     out: UntagResourceResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -23,24 +23,24 @@ class SidewalkDeviceMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SidewalkDeviceMetadata:
+def _deserialize_json(data: dict) -> SidewalkDeviceMetadata:
     out: SidewalkDeviceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Rssi") is not None:
         out["rssi"] = data["Rssi"]
     if data.get("BatteryLevel") is not None:
         import capo_iot_wireless.types.battery_level
 
-        out["battery_level"] = capo_iot_wireless.types.battery_level.deserialize_json(
+        out["battery_level"] = capo_iot_wireless.types.battery_level._deserialize_json(
             data["BatteryLevel"]
         )
     if data.get("Event") is not None:
         import capo_iot_wireless.types.event
 
-        out["event"] = capo_iot_wireless.types.event.deserialize_json(data["Event"])
+        out["event"] = capo_iot_wireless.types.event._deserialize_json(data["Event"])
     if data.get("DeviceState") is not None:
         import capo_iot_wireless.types.device_state
 
-        out["device_state"] = capo_iot_wireless.types.device_state.deserialize_json(
+        out["device_state"] = capo_iot_wireless.types.device_state._deserialize_json(
             data["DeviceState"]
         )
     return out

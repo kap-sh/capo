@@ -137,7 +137,7 @@ class DBEngineVersion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBEngineVersion:
+def _deserialize_query(el: Element) -> DBEngineVersion:
     out: DBEngineVersion = {}  # type: ignore[typeddict-item]
     child_engine = el.find("Engine")
     if child_engine is not None:
@@ -167,7 +167,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_rds.types.string_list
 
         out["database_installation_files"] = (
-            capo_rds.types.string_list.deserialize_query(
+            capo_rds.types.string_list._deserialize_query(
                 child_database_installation_files
             )
         )
@@ -196,7 +196,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
     if child_default_character_set is not None:
         import capo_rds.types.character_set
 
-        out["default_character_set"] = capo_rds.types.character_set.deserialize_query(
+        out["default_character_set"] = capo_rds.types.character_set._deserialize_query(
             child_default_character_set
         )
     child_failure_reason = el.find("FailureReason")
@@ -206,7 +206,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
     if child_image is not None:
         import capo_rds.types.custom_db_engine_version_ami
 
-        out["image"] = capo_rds.types.custom_db_engine_version_ami.deserialize_query(
+        out["image"] = capo_rds.types.custom_db_engine_version_ami._deserialize_query(
             child_image
         )
     child_db_engine_media_type = el.find("DBEngineMediaType")
@@ -219,13 +219,15 @@ def deserialize_query(el: Element) -> DBEngineVersion:
     if child_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["create_time"] = capo_rds.types.t_stamp.deserialize_query(child_create_time)
+        out["create_time"] = capo_rds.types.t_stamp._deserialize_query(
+            child_create_time
+        )
     child_supported_character_sets = el.find("SupportedCharacterSets")
     if child_supported_character_sets is not None:
         import capo_rds.types.supported_character_sets_list
 
         out["supported_character_sets"] = (
-            capo_rds.types.supported_character_sets_list.deserialize_query(
+            capo_rds.types.supported_character_sets_list._deserialize_query(
                 child_supported_character_sets
             )
         )
@@ -234,7 +236,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_rds.types.supported_character_sets_list
 
         out["supported_nchar_character_sets"] = (
-            capo_rds.types.supported_character_sets_list.deserialize_query(
+            capo_rds.types.supported_character_sets_list._deserialize_query(
                 child_supported_nchar_character_sets
             )
         )
@@ -243,7 +245,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_rds.types.valid_upgrade_target_list
 
         out["valid_upgrade_target"] = (
-            capo_rds.types.valid_upgrade_target_list.deserialize_query(
+            capo_rds.types.valid_upgrade_target_list._deserialize_query(
                 child_valid_upgrade_target
             )
         )
@@ -252,7 +254,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_rds.types.supported_timezones_list
 
         out["supported_timezones"] = (
-            capo_rds.types.supported_timezones_list.deserialize_query(
+            capo_rds.types.supported_timezones_list._deserialize_query(
                 child_supported_timezones
             )
         )
@@ -260,7 +262,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
     if child_exportable_log_types is not None:
         import capo_rds.types.log_type_list
 
-        out["exportable_log_types"] = capo_rds.types.log_type_list.deserialize_query(
+        out["exportable_log_types"] = capo_rds.types.log_type_list._deserialize_query(
             child_exportable_log_types
         )
     child_supports_log_exports_to_cloudwatch_logs = el.find(
@@ -280,7 +282,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_rds.types.engine_mode_list
 
         out["supported_engine_modes"] = (
-            capo_rds.types.engine_mode_list.deserialize_query(
+            capo_rds.types.engine_mode_list._deserialize_query(
                 child_supported_engine_modes
             )
         )
@@ -289,7 +291,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_rds.types.feature_name_list
 
         out["supported_feature_names"] = (
-            capo_rds.types.feature_name_list.deserialize_query(
+            capo_rds.types.feature_name_list._deserialize_query(
                 child_supported_feature_names
             )
         )
@@ -310,7 +312,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     child_supports_babelfish = el.find("SupportsBabelfish")
     if child_supports_babelfish is not None:
         out["supports_babelfish"] = (
@@ -335,7 +337,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_rds.types.ca_certificate_identifiers_list
 
         out["supported_ca_certificate_identifiers"] = (
-            capo_rds.types.ca_certificate_identifiers_list.deserialize_query(
+            capo_rds.types.ca_certificate_identifiers_list._deserialize_query(
                 child_supported_ca_certificate_identifiers
             )
         )
@@ -359,7 +361,7 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         import capo_rds.types.serverless_v2_features_support
 
         out["serverless_v2_features_support"] = (
-            capo_rds.types.serverless_v2_features_support.deserialize_query(
+            capo_rds.types.serverless_v2_features_support._deserialize_query(
                 child_serverless_v2_features_support
             )
         )

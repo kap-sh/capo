@@ -8,6 +8,6 @@ class DeleteAccessControlConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteAccessControlConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteAccessControlConfigurationResponse:
     out: DeleteAccessControlConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

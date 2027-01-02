@@ -32,7 +32,7 @@ EvaluationFormItemEnablementConditionOperand: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemEnablementConditionOperand) -> dict:
+def _serialize_json(value: EvaluationFormItemEnablementConditionOperand) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationFormItemEnablementConditionOperand: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: EvaluationFormItemEnablementConditionOperand) -> dict:
         import capo_connect.types.evaluation_form_item_enablement_expression
 
         return {
-            "Expression": capo_connect.types.evaluation_form_item_enablement_expression.serialize_json(
+            "Expression": capo_connect.types.evaluation_form_item_enablement_expression._serialize_json(
                 value["Expression"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: EvaluationFormItemEnablementConditionOperand) -> dict:
         import capo_connect.types.evaluation_form_item_enablement_condition
 
         return {
-            "Condition": capo_connect.types.evaluation_form_item_enablement_condition.serialize_json(
+            "Condition": capo_connect.types.evaluation_form_item_enablement_condition._serialize_json(
                 value["Condition"]
             )
         }
@@ -59,12 +59,12 @@ def serialize_json(value: EvaluationFormItemEnablementConditionOperand) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> EvaluationFormItemEnablementConditionOperand:
+def _deserialize_json(data: dict) -> EvaluationFormItemEnablementConditionOperand:
     if data.get("Expression") is not None:
         import capo_connect.types.evaluation_form_item_enablement_expression
 
         return {
-            "Expression": capo_connect.types.evaluation_form_item_enablement_expression.deserialize_json(
+            "Expression": capo_connect.types.evaluation_form_item_enablement_expression._deserialize_json(
                 data["Expression"]
             )
         }
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> EvaluationFormItemEnablementConditionOperand
         import capo_connect.types.evaluation_form_item_enablement_condition
 
         return {
-            "Condition": capo_connect.types.evaluation_form_item_enablement_condition.deserialize_json(
+            "Condition": capo_connect.types.evaluation_form_item_enablement_condition._deserialize_json(
                 data["Condition"]
             )
         }

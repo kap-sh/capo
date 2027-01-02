@@ -30,7 +30,7 @@ class ContactEvaluation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactEvaluation:
+def _deserialize_json(data: dict) -> ContactEvaluation:
     out: ContactEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("FormId") is not None:
         out["form_id"] = data["FormId"]
@@ -39,23 +39,23 @@ def deserialize_json(data: dict) -> ContactEvaluation:
     if data.get("Status") is not None:
         import capo_connect.types.status
 
-        out["status"] = capo_connect.types.status.deserialize_json(data["Status"])
+        out["status"] = capo_connect.types.status._deserialize_json(data["Status"])
     if data.get("StartTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["start_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["start_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["StartTimestamp"]
         )
     if data.get("EndTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["end_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["end_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["EndTimestamp"]
         )
     if data.get("DeleteTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["delete_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["delete_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["DeleteTimestamp"]
         )
     if data.get("ExportLocation") is not None:

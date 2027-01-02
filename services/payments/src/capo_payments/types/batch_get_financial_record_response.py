@@ -17,13 +17,13 @@ class BatchGetFinancialRecordResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchGetFinancialRecordResponse:
+def _deserialize_aws_json_1_0(data: dict) -> BatchGetFinancialRecordResponse:
     out: BatchGetFinancialRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("financialRecords") is not None:
         import capo_payments.types.financial_record_list
 
         out["financial_records"] = (
-            capo_payments.types.financial_record_list.deserialize_aws_json_1_0(
+            capo_payments.types.financial_record_list._deserialize_aws_json_1_0(
                 data["financialRecords"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetFinancialRecordResponse:
         import capo_payments.types.financial_record_error_list
 
         out["errors"] = (
-            capo_payments.types.financial_record_error_list.deserialize_aws_json_1_0(
+            capo_payments.types.financial_record_error_list._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )

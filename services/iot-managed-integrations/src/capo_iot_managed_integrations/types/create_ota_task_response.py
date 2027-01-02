@@ -22,7 +22,7 @@ class CreateOtaTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateOtaTaskResponse:
+def _deserialize_json(data: dict) -> CreateOtaTaskResponse:
     out: CreateOtaTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]

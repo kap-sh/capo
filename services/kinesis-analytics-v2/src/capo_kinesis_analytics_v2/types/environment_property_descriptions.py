@@ -16,13 +16,13 @@ class EnvironmentPropertyDescriptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EnvironmentPropertyDescriptions:
+def _deserialize_aws_json_1_1(data: dict) -> EnvironmentPropertyDescriptions:
     out: EnvironmentPropertyDescriptions = {}  # type: ignore[typeddict-item]
     if data.get("PropertyGroupDescriptions") is not None:
         import capo_kinesis_analytics_v2.types.property_groups
 
         out["property_group_descriptions"] = (
-            capo_kinesis_analytics_v2.types.property_groups.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.property_groups._deserialize_aws_json_1_1(
                 data["PropertyGroupDescriptions"]
             )
         )

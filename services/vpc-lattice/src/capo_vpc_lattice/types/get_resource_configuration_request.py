@@ -14,6 +14,6 @@ class GetResourceConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceConfigurationRequest) -> dict:
+def _serialize_json(value: GetResourceConfigurationRequest) -> dict:
     out: dict = {}
     return out

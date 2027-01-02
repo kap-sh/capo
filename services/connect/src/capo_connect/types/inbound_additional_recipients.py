@@ -20,13 +20,13 @@ class InboundAdditionalRecipients(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboundAdditionalRecipients) -> dict:
+def _serialize_json(value: InboundAdditionalRecipients) -> dict:
     out: dict = {}
     if "to_addresses" in value:
         import capo_connect.types.email_address_recipient_list
 
         out["ToAddresses"] = (
-            capo_connect.types.email_address_recipient_list.serialize_json(
+            capo_connect.types.email_address_recipient_list._serialize_json(
                 value["to_addresses"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_json(value: InboundAdditionalRecipients) -> dict:
         import capo_connect.types.email_address_recipient_list
 
         out["CcAddresses"] = (
-            capo_connect.types.email_address_recipient_list.serialize_json(
+            capo_connect.types.email_address_recipient_list._serialize_json(
                 value["cc_addresses"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InboundAdditionalRecipients) -> dict[str, Any]:
+def _redact_sensitive(value: InboundAdditionalRecipients) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "to_addresses" in value:
         import capo_connect.types.email_address_recipient_list
 
         out["to_addresses"] = (
-            capo_connect.types.email_address_recipient_list.redact_sensitive(
+            capo_connect.types.email_address_recipient_list._redact_sensitive(
                 value["to_addresses"]
             )
         )
@@ -55,7 +55,7 @@ def redact_sensitive(value: InboundAdditionalRecipients) -> dict[str, Any]:
         import capo_connect.types.email_address_recipient_list
 
         out["cc_addresses"] = (
-            capo_connect.types.email_address_recipient_list.redact_sensitive(
+            capo_connect.types.email_address_recipient_list._redact_sensitive(
                 value["cc_addresses"]
             )
         )

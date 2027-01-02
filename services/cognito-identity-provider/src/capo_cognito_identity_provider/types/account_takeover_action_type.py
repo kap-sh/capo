@@ -17,20 +17,20 @@ class AccountTakeoverActionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AccountTakeoverActionType) -> dict:
+def _serialize_aws_json_1_1(value: AccountTakeoverActionType) -> dict:
     out: dict = {}
     out["Notify"] = value.get("notify", False)
     import capo_cognito_identity_provider.types.account_takeover_event_action_type
 
     out["EventAction"] = (
-        capo_cognito_identity_provider.types.account_takeover_event_action_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.account_takeover_event_action_type._serialize_aws_json_1_1(
             value["event_action"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AccountTakeoverActionType:
+def _deserialize_aws_json_1_1(data: dict) -> AccountTakeoverActionType:
     out: AccountTakeoverActionType = {}  # type: ignore[typeddict-item]
     if data.get("Notify") is not None:
         out["notify"] = data["Notify"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> AccountTakeoverActionType:
         import capo_cognito_identity_provider.types.account_takeover_event_action_type
 
         out["event_action"] = (
-            capo_cognito_identity_provider.types.account_takeover_event_action_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.account_takeover_event_action_type._deserialize_aws_json_1_1(
                 data["EventAction"]
             )
         )

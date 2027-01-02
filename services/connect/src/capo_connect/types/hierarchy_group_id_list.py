@@ -11,5 +11,5 @@ HierarchyGroupIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyGroupIdList) -> list:
+def _serialize_json(value: HierarchyGroupIdList) -> list:
     return list(value)

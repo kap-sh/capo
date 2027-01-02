@@ -79,7 +79,7 @@ class GetMLInputChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMLInputChannelResponse:
+def _deserialize_json(data: dict) -> GetMLInputChannelResponse:
     out: GetMLInputChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("membershipIdentifier") is not None:
         out["membership_identifier"] = data["membershipIdentifier"]
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> GetMLInputChannelResponse:
         import capo_cleanroomsml.types.configured_model_algorithm_association_arn_list
 
         out["configured_model_algorithm_associations"] = (
-            capo_cleanroomsml.types.configured_model_algorithm_association_arn_list.deserialize_json(
+            capo_cleanroomsml.types.configured_model_algorithm_association_arn_list._deserialize_json(
                 data["configuredModelAlgorithmAssociations"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> GetMLInputChannelResponse:
         import capo_cleanroomsml.types.ml_input_channel_status
 
         out["status"] = (
-            capo_cleanroomsml.types.ml_input_channel_status.deserialize_json(
+            capo_cleanroomsml.types.ml_input_channel_status._deserialize_json(
                 data["status"]
             )
         )
@@ -124,8 +124,10 @@ def deserialize_json(data: dict) -> GetMLInputChannelResponse:
     if data.get("statusDetails") is not None:
         import capo_cleanroomsml.types.status_details
 
-        out["status_details"] = capo_cleanroomsml.types.status_details.deserialize_json(
-            data["statusDetails"]
+        out["status_details"] = (
+            capo_cleanroomsml.types.status_details._deserialize_json(
+                data["statusDetails"]
+            )
         )
     if data.get("retentionInDays") is not None:
         out["retention_in_days"] = data["retentionInDays"]
@@ -137,7 +139,7 @@ def deserialize_json(data: dict) -> GetMLInputChannelResponse:
         import capo_cleanroomsml.types.privacy_budgets
 
         out["privacy_budgets"] = (
-            capo_cleanroomsml.types.privacy_budgets.deserialize_json(
+            capo_cleanroomsml.types.privacy_budgets._deserialize_json(
                 data["privacyBudgets"]
             )
         )
@@ -147,7 +149,7 @@ def deserialize_json(data: dict) -> GetMLInputChannelResponse:
         import capo_cleanroomsml.types.synthetic_data_configuration
 
         out["synthetic_data_configuration"] = (
-            capo_cleanroomsml.types.synthetic_data_configuration.deserialize_json(
+            capo_cleanroomsml.types.synthetic_data_configuration._deserialize_json(
                 data["syntheticDataConfiguration"]
             )
         )
@@ -155,7 +157,7 @@ def deserialize_json(data: dict) -> GetMLInputChannelResponse:
         import capo_cleanroomsml.types.payer_configuration
 
         out["payer_configuration"] = (
-            capo_cleanroomsml.types.payer_configuration.deserialize_json(
+            capo_cleanroomsml.types.payer_configuration._deserialize_json(
                 data["payerConfiguration"]
             )
         )
@@ -186,7 +188,7 @@ def deserialize_json(data: dict) -> GetMLInputChannelResponse:
     if data.get("inputChannel") is not None:
         import capo_cleanroomsml.types.input_channel
 
-        out["input_channel"] = capo_cleanroomsml.types.input_channel.deserialize_json(
+        out["input_channel"] = capo_cleanroomsml.types.input_channel._deserialize_json(
             data["inputChannel"]
         )
     else:
@@ -202,16 +204,16 @@ def deserialize_json(data: dict) -> GetMLInputChannelResponse:
     if data.get("tags") is not None:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: GetMLInputChannelResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetMLInputChannelResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_channel" in value:
         import capo_cleanroomsml.types.input_channel
 
-        out["input_channel"] = capo_cleanroomsml.types.input_channel.redact_sensitive(
+        out["input_channel"] = capo_cleanroomsml.types.input_channel._redact_sensitive(
             value["input_channel"]
         )
     return out

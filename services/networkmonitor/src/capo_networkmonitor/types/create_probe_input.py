@@ -22,15 +22,15 @@ class CreateProbeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProbeInput) -> dict:
+def _serialize_json(value: CreateProbeInput) -> dict:
     out: dict = {}
     import capo_networkmonitor.types.probe_input
 
-    out["probe"] = capo_networkmonitor.types.probe_input.serialize_json(value["probe"])
+    out["probe"] = capo_networkmonitor.types.probe_input._serialize_json(value["probe"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "tags" in value:
         import capo_networkmonitor.types.tag_map
 
-        out["tags"] = capo_networkmonitor.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_networkmonitor.types.tag_map._serialize_json(value["tags"])
     return out

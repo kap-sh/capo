@@ -6,5 +6,5 @@ Reason: TypeAlias = Literal["AWS_THREAT_INTELLIGENCE",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Reason:
+def _deserialize_json(data: str) -> Reason:
     return cast(Reason, data)

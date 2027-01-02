@@ -14,21 +14,21 @@ class AdditionalNotes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalNotes) -> dict:
+def _serialize_json(value: AdditionalNotes) -> dict:
     out: dict = {}
     if "text" in value:
         out["Text"] = value["text"]
     return out
 
 
-def deserialize_json(data: dict) -> AdditionalNotes:
+def _deserialize_json(data: dict) -> AdditionalNotes:
     out: AdditionalNotes = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
     return out
 
 
-def redact_sensitive(value: AdditionalNotes) -> dict[str, Any]:
+def _redact_sensitive(value: AdditionalNotes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

@@ -16,7 +16,7 @@ class PermissionVersionsLimitExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PermissionVersionsLimitExceededException_:
+def _deserialize_json(data: dict) -> PermissionVersionsLimitExceededException_:
     out: PermissionVersionsLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -48,7 +48,7 @@ class PermissionVersionsLimitExceededException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "PermissionVersionsLimitExceededException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

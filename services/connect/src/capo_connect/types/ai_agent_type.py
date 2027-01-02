@@ -7,9 +7,9 @@ AIAgentType: TypeAlias = Literal["THIRD_PARTY",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIAgentType) -> str:
+def _serialize_json(value: AIAgentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AIAgentType:
+def _deserialize_json(data: str) -> AIAgentType:
     return cast(AIAgentType, data)

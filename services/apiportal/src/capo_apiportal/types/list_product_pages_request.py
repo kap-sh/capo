@@ -23,6 +23,6 @@ class ListProductPagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProductPagesRequest) -> dict:
+def _serialize_json(value: ListProductPagesRequest) -> dict:
     out: dict = {}
     return out

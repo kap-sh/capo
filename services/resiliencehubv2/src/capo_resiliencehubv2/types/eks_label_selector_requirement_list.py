@@ -11,20 +11,20 @@ EksLabelSelectorRequirementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksLabelSelectorRequirementList) -> list:
+def _serialize_json(value: EksLabelSelectorRequirementList) -> list:
     import capo_resiliencehubv2.types.eks_label_selector_requirement
 
     out: list = []
     for item in value:
         out.append(
-            capo_resiliencehubv2.types.eks_label_selector_requirement.serialize_json(
+            capo_resiliencehubv2.types.eks_label_selector_requirement._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> EksLabelSelectorRequirementList:
+def _deserialize_json(data: list) -> EksLabelSelectorRequirementList:
     import capo_resiliencehubv2.types.eks_label_selector_requirement
 
     out: EksLabelSelectorRequirementList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> EksLabelSelectorRequirementList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.eks_label_selector_requirement.deserialize_json(
+            capo_resiliencehubv2.types.eks_label_selector_requirement._deserialize_json(
                 item
             )
         )

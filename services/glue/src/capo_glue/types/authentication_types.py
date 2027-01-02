@@ -11,21 +11,21 @@ AuthenticationTypes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthenticationTypes) -> list:
+def _serialize_aws_json_1_1(value: AuthenticationTypes) -> list:
     import capo_glue.types.authentication_type
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.authentication_type.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.authentication_type._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AuthenticationTypes:
+def _deserialize_aws_json_1_1(data: list) -> AuthenticationTypes:
     import capo_glue.types.authentication_type
 
     out: AuthenticationTypes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.authentication_type.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.authentication_type._deserialize_aws_json_1_1(item))
     return out

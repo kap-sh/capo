@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "OperationInProgressException":
-            raise capo_cloudformation.errors.operation_in_progress_exception.OperationInProgressException.from_query(
+            raise capo_cloudformation.errors.operation_in_progress_exception.OperationInProgressException._from_query(
                 error_el, message, response=response
             )
         case "StackSetNotEmptyException":
-            raise capo_cloudformation.errors.stack_set_not_empty_exception.StackSetNotEmptyException.from_query(
+            raise capo_cloudformation.errors.stack_set_not_empty_exception.StackSetNotEmptyException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -109,7 +109,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteStackSet"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.delete_stack_set_input.serialize_query(input_, pairs, "")
+    capo_cloudformation.types.delete_stack_set_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

@@ -14,7 +14,7 @@ class GetLookupDataResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetLookupDataResponse:
+def _deserialize_cbor(data: dict) -> GetLookupDataResponse:
     out: GetLookupDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("rows") is not None:
         out["rows"] = data["rows"]
@@ -23,7 +23,7 @@ def deserialize_cbor(data: dict) -> GetLookupDataResponse:
     return out
 
 
-def redact_sensitive(value: GetLookupDataResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetLookupDataResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rows" in value:
         out["rows"] = "*** Sensitive Data Redacted ***"

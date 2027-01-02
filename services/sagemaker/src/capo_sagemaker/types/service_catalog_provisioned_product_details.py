@@ -21,7 +21,7 @@ class ServiceCatalogProvisionedProductDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceCatalogProvisionedProductDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceCatalogProvisionedProductDetails:
     out: ServiceCatalogProvisionedProductDetails = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductId") is not None:
         out["provisioned_product_id"] = data["ProvisionedProductId"]

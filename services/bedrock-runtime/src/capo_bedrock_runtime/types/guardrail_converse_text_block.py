@@ -18,21 +18,21 @@ class GuardrailConverseTextBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailConverseTextBlock) -> dict:
+def _serialize_json(value: GuardrailConverseTextBlock) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     if "qualifiers" in value:
         import capo_bedrock_runtime.types.guardrail_converse_content_qualifier_list
 
         out["qualifiers"] = (
-            capo_bedrock_runtime.types.guardrail_converse_content_qualifier_list.serialize_json(
+            capo_bedrock_runtime.types.guardrail_converse_content_qualifier_list._serialize_json(
                 value["qualifiers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailConverseTextBlock:
+def _deserialize_json(data: dict) -> GuardrailConverseTextBlock:
     out: GuardrailConverseTextBlock = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GuardrailConverseTextBlock:
         import capo_bedrock_runtime.types.guardrail_converse_content_qualifier_list
 
         out["qualifiers"] = (
-            capo_bedrock_runtime.types.guardrail_converse_content_qualifier_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_converse_content_qualifier_list._deserialize_json(
                 data["qualifiers"]
             )
         )

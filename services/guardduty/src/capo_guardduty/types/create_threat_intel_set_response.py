@@ -14,7 +14,7 @@ class CreateThreatIntelSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateThreatIntelSetResponse:
+def _deserialize_json(data: dict) -> CreateThreatIntelSetResponse:
     out: CreateThreatIntelSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("threatIntelSetId") is not None:
         out["threat_intel_set_id"] = data["threatIntelSetId"]

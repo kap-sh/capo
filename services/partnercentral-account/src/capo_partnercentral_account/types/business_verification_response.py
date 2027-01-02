@@ -26,13 +26,13 @@ class BusinessVerificationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BusinessVerificationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> BusinessVerificationResponse:
     out: BusinessVerificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("BusinessVerificationDetails") is not None:
         import capo_partnercentral_account.types.business_verification_details
 
         out["business_verification_details"] = (
-            capo_partnercentral_account.types.business_verification_details.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_verification_details._deserialize_aws_json_1_0(
                 data["BusinessVerificationDetails"]
             )
         )
@@ -46,20 +46,20 @@ def deserialize_aws_json_1_0(data: dict) -> BusinessVerificationResponse:
         import capo_partnercentral_account.types.date_time
 
         out["completion_url_expires_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["CompletionUrlExpiresAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BusinessVerificationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BusinessVerificationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "business_verification_details" in value:
         import capo_partnercentral_account.types.business_verification_details
 
         out["business_verification_details"] = (
-            capo_partnercentral_account.types.business_verification_details.redact_sensitive(
+            capo_partnercentral_account.types.business_verification_details._redact_sensitive(
                 value["business_verification_details"]
             )
         )

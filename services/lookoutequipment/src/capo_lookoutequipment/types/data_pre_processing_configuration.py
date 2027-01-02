@@ -16,26 +16,26 @@ class DataPreProcessingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DataPreProcessingConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: DataPreProcessingConfiguration) -> dict:
     out: dict = {}
     if "target_sampling_rate" in value:
         import capo_lookoutequipment.types.target_sampling_rate
 
         out["TargetSamplingRate"] = (
-            capo_lookoutequipment.types.target_sampling_rate.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.target_sampling_rate._serialize_aws_json_1_0(
                 value["target_sampling_rate"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DataPreProcessingConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> DataPreProcessingConfiguration:
     out: DataPreProcessingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TargetSamplingRate") is not None:
         import capo_lookoutequipment.types.target_sampling_rate
 
         out["target_sampling_rate"] = (
-            capo_lookoutequipment.types.target_sampling_rate.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.target_sampling_rate._deserialize_aws_json_1_0(
                 data["TargetSamplingRate"]
             )
         )

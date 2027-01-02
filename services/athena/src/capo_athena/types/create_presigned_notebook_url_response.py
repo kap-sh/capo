@@ -20,7 +20,7 @@ class CreatePresignedNotebookUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreatePresignedNotebookUrlResponse:
+def _deserialize_json(data: dict) -> CreatePresignedNotebookUrlResponse:
     out: CreatePresignedNotebookUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("NotebookUrl") is not None:
         out["notebook_url"] = data["NotebookUrl"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> CreatePresignedNotebookUrlResponse:
     return out
 
 
-def redact_sensitive(value: CreatePresignedNotebookUrlResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePresignedNotebookUrlResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_token" in value:
         out["auth_token"] = "*** Sensitive Data Redacted ***"

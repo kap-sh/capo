@@ -22,13 +22,13 @@ class ListDataQualityRulesetEvaluationRunsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataQualityRulesetEvaluationRunsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDataQualityRulesetEvaluationRunsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_glue.types.data_quality_ruleset_evaluation_run_filter
 
         out["Filter"] = (
-            capo_glue.types.data_quality_ruleset_evaluation_run_filter.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_ruleset_evaluation_run_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )

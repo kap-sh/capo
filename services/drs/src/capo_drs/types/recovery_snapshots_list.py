@@ -11,12 +11,12 @@ RecoverySnapshotsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecoverySnapshotsList:
+def _deserialize_json(data: list) -> RecoverySnapshotsList:
     import capo_drs.types.recovery_snapshot
 
     out: RecoverySnapshotsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_drs.types.recovery_snapshot.deserialize_json(item))
+        out.append(capo_drs.types.recovery_snapshot._deserialize_json(item))
     return out

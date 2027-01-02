@@ -22,7 +22,7 @@ class CampaignLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignLimits) -> dict:
+def _serialize_json(value: CampaignLimits) -> dict:
     out: dict = {}
     if "daily" in value:
         out["Daily"] = value["daily"]
@@ -37,7 +37,7 @@ def serialize_json(value: CampaignLimits) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CampaignLimits:
+def _deserialize_json(data: dict) -> CampaignLimits:
     out: CampaignLimits = {}  # type: ignore[typeddict-item]
     if data.get("Daily") is not None:
         out["daily"] = data["Daily"]

@@ -11,18 +11,18 @@ ArtifactSourceTypes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ArtifactSourceTypes) -> list:
+def _serialize_aws_json_1_1(value: ArtifactSourceTypes) -> list:
     import capo_sagemaker.types.artifact_source_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.artifact_source_type.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.artifact_source_type._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ArtifactSourceTypes:
+def _deserialize_aws_json_1_1(data: list) -> ArtifactSourceTypes:
     import capo_sagemaker.types.artifact_source_type
 
     out: ArtifactSourceTypes = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> ArtifactSourceTypes:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.artifact_source_type.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.artifact_source_type._deserialize_aws_json_1_1(item)
         )
     return out

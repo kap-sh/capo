@@ -17,12 +17,12 @@ class ListDeadLetterSourceQueuesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDeadLetterSourceQueuesResult:
+def _deserialize_aws_json_1_0(data: dict) -> ListDeadLetterSourceQueuesResult:
     out: ListDeadLetterSourceQueuesResult = {}  # type: ignore[typeddict-item]
     if data.get("queueUrls") is not None:
         import capo_sqs.types.queue_url_list
 
-        out["queue_urls"] = capo_sqs.types.queue_url_list.deserialize_aws_json_1_0(
+        out["queue_urls"] = capo_sqs.types.queue_url_list._deserialize_aws_json_1_0(
             data["queueUrls"]
         )
     else:

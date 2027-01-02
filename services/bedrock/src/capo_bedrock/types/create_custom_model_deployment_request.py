@@ -32,7 +32,7 @@ class CreateCustomModelDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomModelDeploymentRequest) -> dict:
+def _serialize_json(value: CreateCustomModelDeploymentRequest) -> dict:
     out: dict = {}
     out["modelDeploymentName"] = value["model_deployment_name"]
     out["modelArn"] = value["model_arn"]
@@ -41,7 +41,7 @@ def serialize_json(value: CreateCustomModelDeploymentRequest) -> dict:
     if "tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock.types.tag_list._serialize_json(value["tags"])
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     return out

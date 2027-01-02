@@ -17,12 +17,12 @@ class DescribeWorkspaceBundlesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceBundlesResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceBundlesResult:
     out: DescribeWorkspaceBundlesResult = {}  # type: ignore[typeddict-item]
     if data.get("Bundles") is not None:
         import capo_workspaces.types.bundle_list
 
-        out["bundles"] = capo_workspaces.types.bundle_list.deserialize_aws_json_1_1(
+        out["bundles"] = capo_workspaces.types.bundle_list._deserialize_aws_json_1_1(
             data["Bundles"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceBundlesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeWorkspaceBundlesResult:
+def _deserialize_cbor(data: dict) -> DescribeWorkspaceBundlesResult:
     out: DescribeWorkspaceBundlesResult = {}  # type: ignore[typeddict-item]
     if data.get("Bundles") is not None:
         import capo_workspaces.types.bundle_list
 
-        out["bundles"] = capo_workspaces.types.bundle_list.deserialize_cbor(
+        out["bundles"] = capo_workspaces.types.bundle_list._deserialize_cbor(
             data["Bundles"]
         )
     if data.get("NextToken") is not None:

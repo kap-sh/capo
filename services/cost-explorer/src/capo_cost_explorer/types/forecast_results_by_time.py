@@ -11,7 +11,7 @@ ForecastResultsByTime: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ForecastResultsByTime:
+def _deserialize_aws_json_1_1(data: list) -> ForecastResultsByTime:
     import capo_cost_explorer.types.forecast_result
 
     out: ForecastResultsByTime = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ForecastResultsByTime:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.forecast_result.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.forecast_result._deserialize_aws_json_1_1(item)
         )
     return out

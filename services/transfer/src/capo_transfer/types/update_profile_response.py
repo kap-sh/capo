@@ -14,7 +14,7 @@ class UpdateProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateProfileResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateProfileResponse:
     out: UpdateProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:
         out["profile_id"] = data["ProfileId"]

@@ -9,21 +9,21 @@ Policies: TypeAlias = list["capo_bedrock_agentcore_control.types.policy.Policy"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Policies:
+def _deserialize_json(data: list) -> Policies:
     import capo_bedrock_agentcore_control.types.policy
 
     out: Policies = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agentcore_control.types.policy.deserialize_json(item))
+        out.append(capo_bedrock_agentcore_control.types.policy._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: Policies) -> list[Any]:
+def _redact_sensitive(value: Policies) -> list[Any]:
     import capo_bedrock_agentcore_control.types.policy
 
     return [
-        capo_bedrock_agentcore_control.types.policy.redact_sensitive(item)
+        capo_bedrock_agentcore_control.types.policy._redact_sensitive(item)
         for item in value
     ]

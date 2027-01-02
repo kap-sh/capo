@@ -25,7 +25,7 @@ class DatabaseConnectionStringProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DatabaseConnectionStringProfile:
+def _deserialize_aws_json_1_0(data: dict) -> DatabaseConnectionStringProfile:
     out: DatabaseConnectionStringProfile = {}  # type: ignore[typeddict-item]
     if data.get("consumerGroup") is not None:
         out["consumer_group"] = data["consumerGroup"]

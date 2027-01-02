@@ -23,18 +23,18 @@ class AccessPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessPoint:
+def _deserialize_json(data: dict) -> AccessPoint:
     out: AccessPoint = {}  # type: ignore[typeddict-item]
     if data.get("Position") is not None:
         import capo_geo_places.types.position
 
-        out["position"] = capo_geo_places.types.position.deserialize_json(
+        out["position"] = capo_geo_places.types.position._deserialize_json(
             data["Position"]
         )
     if data.get("Type") is not None:
         import capo_geo_places.types.access_point_type
 
-        out["type"] = capo_geo_places.types.access_point_type.deserialize_json(
+        out["type"] = capo_geo_places.types.access_point_type._deserialize_json(
             data["Type"]
         )
     if data.get("Primary") is not None:
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AccessPoint:
     return out
 
 
-def redact_sensitive(value: AccessPoint) -> dict[str, Any]:
+def _redact_sensitive(value: AccessPoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "position" in value:
         out["position"] = "*** Sensitive Data Redacted ***"

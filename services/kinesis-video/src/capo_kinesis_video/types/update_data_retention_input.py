@@ -26,7 +26,7 @@ class UpdateDataRetentionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataRetentionInput) -> dict:
+def _serialize_json(value: UpdateDataRetentionInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -36,7 +36,7 @@ def serialize_json(value: UpdateDataRetentionInput) -> dict:
     import capo_kinesis_video.types.update_data_retention_operation
 
     out["Operation"] = (
-        capo_kinesis_video.types.update_data_retention_operation.serialize_json(
+        capo_kinesis_video.types.update_data_retention_operation._serialize_json(
             value["operation"]
         )
     )

@@ -31,7 +31,7 @@ class PutAlternateContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAlternateContactRequest) -> dict:
+def _serialize_json(value: PutAlternateContactRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Title"] = value["title"]
@@ -43,7 +43,7 @@ def serialize_json(value: PutAlternateContactRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutAlternateContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutAlternateContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

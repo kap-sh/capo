@@ -26,33 +26,33 @@ class PortInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PortInfo) -> dict:
+def _serialize_aws_json_1_1(value: PortInfo) -> dict:
     out: dict = {}
     out["fromPort"] = value.get("from_port", 0)
     out["toPort"] = value.get("to_port", 0)
     if "protocol" in value:
         import capo_lightsail.types.network_protocol
 
-        out["protocol"] = capo_lightsail.types.network_protocol.serialize_aws_json_1_1(
+        out["protocol"] = capo_lightsail.types.network_protocol._serialize_aws_json_1_1(
             value["protocol"]
         )
     if "cidrs" in value:
         import capo_lightsail.types.string_list
 
-        out["cidrs"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
+        out["cidrs"] = capo_lightsail.types.string_list._serialize_aws_json_1_1(
             value["cidrs"]
         )
     if "ipv6_cidrs" in value:
         import capo_lightsail.types.string_list
 
-        out["ipv6Cidrs"] = capo_lightsail.types.string_list.serialize_aws_json_1_1(
+        out["ipv6Cidrs"] = capo_lightsail.types.string_list._serialize_aws_json_1_1(
             value["ipv6_cidrs"]
         )
     if "cidr_list_aliases" in value:
         import capo_lightsail.types.string_list
 
         out["cidrListAliases"] = (
-            capo_lightsail.types.string_list.serialize_aws_json_1_1(
+            capo_lightsail.types.string_list._serialize_aws_json_1_1(
                 value["cidr_list_aliases"]
             )
         )

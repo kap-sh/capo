@@ -19,14 +19,14 @@ class DeleteAnalysisSchemeResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteAnalysisSchemeResponse:
+def _deserialize_query(el: Element) -> DeleteAnalysisSchemeResponse:
     out: DeleteAnalysisSchemeResponse = {}  # type: ignore[typeddict-item]
     child_analysis_scheme = el.find("AnalysisScheme")
     if child_analysis_scheme is not None:
         import capo_cloudsearch.types.analysis_scheme_status
 
         out["analysis_scheme"] = (
-            capo_cloudsearch.types.analysis_scheme_status.deserialize_query(
+            capo_cloudsearch.types.analysis_scheme_status._deserialize_query(
                 child_analysis_scheme
             )
         )

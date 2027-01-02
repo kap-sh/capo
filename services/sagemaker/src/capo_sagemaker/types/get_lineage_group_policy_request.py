@@ -16,7 +16,7 @@ class GetLineageGroupPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLineageGroupPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLineageGroupPolicyRequest) -> dict:
     out: dict = {}
     if "lineage_group_name" in value:
         out["LineageGroupName"] = value["lineage_group_name"]

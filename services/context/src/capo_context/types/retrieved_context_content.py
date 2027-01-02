@@ -22,13 +22,13 @@ class RetrievedContextContent(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RetrievedContextContent:
+def _deserialize_cbor(data: dict) -> RetrievedContextContent:
     out: RetrievedContextContent = {}  # type: ignore[typeddict-item]
     if data.get("byteContent") is not None:
         import capo_context.types.retrieved_byte_content
 
         out["byte_content"] = (
-            capo_context.types.retrieved_byte_content.deserialize_cbor(
+            capo_context.types.retrieved_byte_content._deserialize_cbor(
                 data["byteContent"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_cbor(data: dict) -> RetrievedContextContent:
     return out
 
 
-def redact_sensitive(value: RetrievedContextContent) -> dict[str, Any]:
+def _redact_sensitive(value: RetrievedContextContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "byte_content" in value:
         out["byte_content"] = "*** Sensitive Data Redacted ***"

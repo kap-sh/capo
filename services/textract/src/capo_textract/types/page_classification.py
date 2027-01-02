@@ -16,13 +16,15 @@ class PageClassification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PageClassification:
+def _deserialize_aws_json_1_1(data: dict) -> PageClassification:
     out: PageClassification = {}  # type: ignore[typeddict-item]
     if data.get("PageType") is not None:
         import capo_textract.types.prediction_list
 
-        out["page_type"] = capo_textract.types.prediction_list.deserialize_aws_json_1_1(
-            data["PageType"]
+        out["page_type"] = (
+            capo_textract.types.prediction_list._deserialize_aws_json_1_1(
+                data["PageType"]
+            )
         )
     else:
         out["page_type"] = []
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> PageClassification:
         import capo_textract.types.prediction_list
 
         out["page_number"] = (
-            capo_textract.types.prediction_list.deserialize_aws_json_1_1(
+            capo_textract.types.prediction_list._deserialize_aws_json_1_1(
                 data["PageNumber"]
             )
         )
@@ -40,12 +42,12 @@ def deserialize_aws_json_1_1(data: dict) -> PageClassification:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PageClassification:
+def _deserialize_cbor(data: dict) -> PageClassification:
     out: PageClassification = {}  # type: ignore[typeddict-item]
     if data.get("PageType") is not None:
         import capo_textract.types.prediction_list
 
-        out["page_type"] = capo_textract.types.prediction_list.deserialize_cbor(
+        out["page_type"] = capo_textract.types.prediction_list._deserialize_cbor(
             data["PageType"]
         )
     else:
@@ -53,7 +55,7 @@ def deserialize_cbor(data: dict) -> PageClassification:
     if data.get("PageNumber") is not None:
         import capo_textract.types.prediction_list
 
-        out["page_number"] = capo_textract.types.prediction_list.deserialize_cbor(
+        out["page_number"] = capo_textract.types.prediction_list._deserialize_cbor(
             data["PageNumber"]
         )
     else:

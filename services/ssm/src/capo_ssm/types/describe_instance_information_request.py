@@ -29,13 +29,13 @@ class DescribeInstanceInformationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInstanceInformationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeInstanceInformationRequest) -> dict:
     out: dict = {}
     if "instance_information_filter_list" in value:
         import capo_ssm.types.instance_information_filter_list
 
         out["InstanceInformationFilterList"] = (
-            capo_ssm.types.instance_information_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.instance_information_filter_list._serialize_aws_json_1_1(
                 value["instance_information_filter_list"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: DescribeInstanceInformationRequest) -> dict:
         import capo_ssm.types.instance_information_string_filter_list
 
         out["Filters"] = (
-            capo_ssm.types.instance_information_string_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.instance_information_string_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

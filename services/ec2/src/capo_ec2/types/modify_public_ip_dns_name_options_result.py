@@ -16,7 +16,7 @@ class ModifyPublicIpDnsNameOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyPublicIpDnsNameOptionsResult:
+def _deserialize_ec2_query(el: Element) -> ModifyPublicIpDnsNameOptionsResult:
     out: ModifyPublicIpDnsNameOptionsResult = {}  # type: ignore[typeddict-item]
     child_successful = el.find("successful")
     if child_successful is not None:

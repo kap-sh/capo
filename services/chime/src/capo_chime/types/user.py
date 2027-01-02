@@ -52,7 +52,7 @@ class User(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> User:
+def _deserialize_json(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:
         out["user_id"] = data["UserId"]
@@ -69,44 +69,48 @@ def deserialize_json(data: dict) -> User:
     if data.get("LicenseType") is not None:
         import capo_chime.types.license
 
-        out["license_type"] = capo_chime.types.license.deserialize_json(
+        out["license_type"] = capo_chime.types.license._deserialize_json(
             data["LicenseType"]
         )
     if data.get("UserType") is not None:
         import capo_chime.types.user_type
 
-        out["user_type"] = capo_chime.types.user_type.deserialize_json(data["UserType"])
+        out["user_type"] = capo_chime.types.user_type._deserialize_json(
+            data["UserType"]
+        )
     if data.get("UserRegistrationStatus") is not None:
         import capo_chime.types.registration_status
 
         out["user_registration_status"] = (
-            capo_chime.types.registration_status.deserialize_json(
+            capo_chime.types.registration_status._deserialize_json(
                 data["UserRegistrationStatus"]
             )
         )
     if data.get("UserInvitationStatus") is not None:
         import capo_chime.types.invite_status
 
-        out["user_invitation_status"] = capo_chime.types.invite_status.deserialize_json(
-            data["UserInvitationStatus"]
+        out["user_invitation_status"] = (
+            capo_chime.types.invite_status._deserialize_json(
+                data["UserInvitationStatus"]
+            )
         )
     if data.get("RegisteredOn") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["registered_on"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["registered_on"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["RegisteredOn"]
         )
     if data.get("InvitedOn") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["invited_on"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["invited_on"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["InvitedOn"]
         )
     if data.get("AlexaForBusinessMetadata") is not None:
         import capo_chime.types.alexa_for_business_metadata
 
         out["alexa_for_business_metadata"] = (
-            capo_chime.types.alexa_for_business_metadata.deserialize_json(
+            capo_chime.types.alexa_for_business_metadata._deserialize_json(
                 data["AlexaForBusinessMetadata"]
             )
         )
@@ -115,7 +119,7 @@ def deserialize_json(data: dict) -> User:
     return out
 
 
-def redact_sensitive(value: User) -> dict[str, Any]:
+def _redact_sensitive(value: User) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_email" in value:
         out["primary_email"] = "*** Sensitive Data Redacted ***"
@@ -127,7 +131,7 @@ def redact_sensitive(value: User) -> dict[str, Any]:
         import capo_chime.types.alexa_for_business_metadata
 
         out["alexa_for_business_metadata"] = (
-            capo_chime.types.alexa_for_business_metadata.redact_sensitive(
+            capo_chime.types.alexa_for_business_metadata._redact_sensitive(
                 value["alexa_for_business_metadata"]
             )
         )

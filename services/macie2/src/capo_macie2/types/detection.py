@@ -27,7 +27,7 @@ class Detection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Detection:
+def _deserialize_json(data: dict) -> Detection:
     out: Detection = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> Detection:
     if data.get("type") is not None:
         import capo_macie2.types.data_identifier_type
 
-        out["type"] = capo_macie2.types.data_identifier_type.deserialize_json(
+        out["type"] = capo_macie2.types.data_identifier_type._deserialize_json(
             data["type"]
         )
     return out

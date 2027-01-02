@@ -17,13 +17,13 @@ class RegisterCertificateWithoutCARequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterCertificateWithoutCARequest) -> dict:
+def _serialize_json(value: RegisterCertificateWithoutCARequest) -> dict:
     out: dict = {}
     out["certificatePem"] = value["certificate_pem"]
     if "status" in value:
         import capo_iot.types.certificate_status
 
-        out["status"] = capo_iot.types.certificate_status.serialize_json(
+        out["status"] = capo_iot.types.certificate_status._serialize_json(
             value["status"]
         )
     return out

@@ -19,12 +19,12 @@ class CreateCoreDefinitionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCoreDefinitionVersionRequest) -> dict:
+def _serialize_json(value: CreateCoreDefinitionVersionRequest) -> dict:
     out: dict = {}
     if "cores" in value:
         import capo_greengrass.types.__list_of_core
 
-        out["Cores"] = capo_greengrass.types.__list_of_core.serialize_json(
+        out["Cores"] = capo_greengrass.types.__list_of_core._serialize_json(
             value["cores"]
         )
     return out

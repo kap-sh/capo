@@ -8,6 +8,6 @@ class DeleteOneTimePriceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteOneTimePriceResponse:
+def _deserialize_json(data: dict) -> DeleteOneTimePriceResponse:
     out: DeleteOneTimePriceResponse = {}  # type: ignore[typeddict-item]
     return out

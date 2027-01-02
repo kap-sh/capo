@@ -14,6 +14,6 @@ class RejectInboundCrossClusterSearchConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectInboundCrossClusterSearchConnectionRequest) -> dict:
+def _serialize_json(value: RejectInboundCrossClusterSearchConnectionRequest) -> dict:
     out: dict = {}
     return out

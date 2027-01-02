@@ -16,23 +16,23 @@ class AddResourcePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddResourcePermissionsResponse:
+def _deserialize_json(data: dict) -> AddResourcePermissionsResponse:
     out: AddResourcePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ShareResults") is not None:
         import capo_workdocs.types.share_results_list
 
-        out["share_results"] = capo_workdocs.types.share_results_list.deserialize_json(
+        out["share_results"] = capo_workdocs.types.share_results_list._deserialize_json(
             data["ShareResults"]
         )
     return out
 
 
-def redact_sensitive(value: AddResourcePermissionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AddResourcePermissionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "share_results" in value:
         import capo_workdocs.types.share_results_list
 
-        out["share_results"] = capo_workdocs.types.share_results_list.redact_sensitive(
+        out["share_results"] = capo_workdocs.types.share_results_list._redact_sensitive(
             value["share_results"]
         )
     return out

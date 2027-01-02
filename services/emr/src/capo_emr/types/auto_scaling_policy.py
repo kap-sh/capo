@@ -17,18 +17,18 @@ class AutoScalingPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoScalingPolicy) -> dict:
+def _serialize_aws_json_1_1(value: AutoScalingPolicy) -> dict:
     out: dict = {}
     if "constraints" in value:
         import capo_emr.types.scaling_constraints
 
-        out["Constraints"] = capo_emr.types.scaling_constraints.serialize_aws_json_1_1(
+        out["Constraints"] = capo_emr.types.scaling_constraints._serialize_aws_json_1_1(
             value["constraints"]
         )
     if "rules" in value:
         import capo_emr.types.scaling_rule_list
 
-        out["Rules"] = capo_emr.types.scaling_rule_list.serialize_aws_json_1_1(
+        out["Rules"] = capo_emr.types.scaling_rule_list._serialize_aws_json_1_1(
             value["rules"]
         )
     return out

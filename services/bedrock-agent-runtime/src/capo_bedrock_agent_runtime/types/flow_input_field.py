@@ -19,7 +19,7 @@ class FlowInputField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowInputField:
+def _deserialize_json(data: dict) -> FlowInputField:
     out: FlowInputField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> FlowInputField:
         import capo_bedrock_agent_runtime.types.flow_execution_content
 
         out["content"] = (
-            capo_bedrock_agent_runtime.types.flow_execution_content.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_execution_content._deserialize_json(
                 data["content"]
             )
         )

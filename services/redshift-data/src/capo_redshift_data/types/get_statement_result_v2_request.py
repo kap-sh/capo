@@ -22,7 +22,7 @@ class GetStatementResultV2Request(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetStatementResultV2Request) -> dict:
+def _serialize_aws_json_1_1(value: GetStatementResultV2Request) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "next_token" in value:

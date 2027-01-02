@@ -16,6 +16,6 @@ class ListStagingAccountsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStagingAccountsRequest) -> dict:
+def _serialize_json(value: ListStagingAccountsRequest) -> dict:
     out: dict = {}
     return out

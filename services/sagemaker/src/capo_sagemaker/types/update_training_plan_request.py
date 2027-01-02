@@ -21,7 +21,7 @@ class UpdateTrainingPlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTrainingPlanRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTrainingPlanRequest) -> dict:
     out: dict = {}
     if "training_plan_arn" in value:
         out["TrainingPlanArn"] = value["training_plan_arn"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: UpdateTrainingPlanRequest) -> dict:
         import capo_sagemaker.types.sage_maker_resource_names
 
         out["TargetResources"] = (
-            capo_sagemaker.types.sage_maker_resource_names.serialize_aws_json_1_1(
+            capo_sagemaker.types.sage_maker_resource_names._serialize_aws_json_1_1(
                 value["target_resources"]
             )
         )

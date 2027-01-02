@@ -11,7 +11,7 @@ VoiceProfileSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VoiceProfileSummaryList:
+def _deserialize_json(data: list) -> VoiceProfileSummaryList:
     import capo_chime_sdk_voice.types.voice_profile_summary
 
     out: VoiceProfileSummaryList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> VoiceProfileSummaryList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_voice.types.voice_profile_summary.deserialize_json(item)
+            capo_chime_sdk_voice.types.voice_profile_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: VoiceProfileSummaryList) -> list[Any]:
+def _redact_sensitive(value: VoiceProfileSummaryList) -> list[Any]:
     import capo_chime_sdk_voice.types.voice_profile_summary
 
     return [
-        capo_chime_sdk_voice.types.voice_profile_summary.redact_sensitive(item)
+        capo_chime_sdk_voice.types.voice_profile_summary._redact_sensitive(item)
         for item in value
     ]

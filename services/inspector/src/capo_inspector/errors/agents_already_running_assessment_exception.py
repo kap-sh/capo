@@ -25,7 +25,7 @@ class AgentsAlreadyRunningAssessmentException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgentsAlreadyRunningAssessmentException_:
+def _deserialize_aws_json_1_1(data: dict) -> AgentsAlreadyRunningAssessmentException_:
     out: AgentsAlreadyRunningAssessmentException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgentsAlreadyRunningAssessmentExcept
         import capo_inspector.types.agent_already_running_assessment_list
 
         out["agents"] = (
-            capo_inspector.types.agent_already_running_assessment_list.deserialize_aws_json_1_1(
+            capo_inspector.types.agent_already_running_assessment_list._deserialize_aws_json_1_1(
                 data["agents"]
             )
         )
@@ -75,7 +75,7 @@ class AgentsAlreadyRunningAssessmentException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "AgentsAlreadyRunningAssessmentException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

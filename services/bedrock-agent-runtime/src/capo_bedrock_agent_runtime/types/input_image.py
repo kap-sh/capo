@@ -17,24 +17,24 @@ class InputImage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputImage) -> dict:
+def _serialize_json(value: InputImage) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.input_image_format
 
-    out["format"] = capo_bedrock_agent_runtime.types.input_image_format.serialize_json(
+    out["format"] = capo_bedrock_agent_runtime.types.input_image_format._serialize_json(
         value["format"]
     )
     import capo_bedrock_agent_runtime.types.byte_content_blob
 
     out["inlineContent"] = (
-        capo_bedrock_agent_runtime.types.byte_content_blob.serialize_json(
+        capo_bedrock_agent_runtime.types.byte_content_blob._serialize_json(
             value["inline_content"]
         )
     )
     return out
 
 
-def redact_sensitive(value: InputImage) -> dict[str, Any]:
+def _redact_sensitive(value: InputImage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inline_content" in value:
         out["inline_content"] = "*** Sensitive Data Redacted ***"

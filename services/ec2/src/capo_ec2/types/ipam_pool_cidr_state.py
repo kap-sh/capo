@@ -17,9 +17,9 @@ IpamPoolCidrState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> IpamPoolCidrState:
+def _from_ec2_query_text(text: str) -> IpamPoolCidrState:
     return cast(IpamPoolCidrState, text)
 
 
-def deserialize_ec2_query(el: Element) -> IpamPoolCidrState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> IpamPoolCidrState:
+    return _from_ec2_query_text(el.text or "")

@@ -20,7 +20,7 @@ class SqlServerParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SqlServerParameters) -> dict:
+def _serialize_json(value: SqlServerParameters) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
@@ -28,7 +28,7 @@ def serialize_json(value: SqlServerParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SqlServerParameters:
+def _deserialize_json(data: dict) -> SqlServerParameters:
     out: SqlServerParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

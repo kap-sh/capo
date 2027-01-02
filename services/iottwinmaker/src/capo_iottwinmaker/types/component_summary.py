@@ -39,7 +39,7 @@ class ComponentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComponentSummary:
+def _deserialize_json(data: dict) -> ComponentSummary:
     out: ComponentSummary = {}  # type: ignore[typeddict-item]
     if data.get("componentName") is not None:
         out["component_name"] = data["componentName"]
@@ -57,14 +57,14 @@ def deserialize_json(data: dict) -> ComponentSummary:
         import capo_iottwinmaker.types.component_property_group_responses
 
         out["property_groups"] = (
-            capo_iottwinmaker.types.component_property_group_responses.deserialize_json(
+            capo_iottwinmaker.types.component_property_group_responses._deserialize_json(
                 data["propertyGroups"]
             )
         )
     if data.get("status") is not None:
         import capo_iottwinmaker.types.status
 
-        out["status"] = capo_iottwinmaker.types.status.deserialize_json(data["status"])
+        out["status"] = capo_iottwinmaker.types.status._deserialize_json(data["status"])
     else:
         raise DeserializationError("ComponentSummary.status required")
     if data.get("syncSource") is not None:

@@ -17,7 +17,7 @@ class TensorBoardOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TensorBoardOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: TensorBoardOutputConfig) -> dict:
     out: dict = {}
     if "local_path" in value:
         out["LocalPath"] = value["local_path"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: TensorBoardOutputConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TensorBoardOutputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TensorBoardOutputConfig:
     out: TensorBoardOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("LocalPath") is not None:
         out["local_path"] = data["LocalPath"]

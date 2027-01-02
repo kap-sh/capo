@@ -11,7 +11,7 @@ ServiceOperations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceOperations:
+def _deserialize_json(data: list) -> ServiceOperations:
     import capo_application_signals.types.service_operation
 
     out: ServiceOperations = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ServiceOperations:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.service_operation.deserialize_json(item)
+            capo_application_signals.types.service_operation._deserialize_json(item)
         )
     return out

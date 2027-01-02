@@ -9,9 +9,9 @@ KeyLocation: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KeyLocation) -> str:
+def _serialize_aws_json_1_1(value: KeyLocation) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> KeyLocation:
+def _deserialize_aws_json_1_1(data: str) -> KeyLocation:
     return cast(KeyLocation, data)

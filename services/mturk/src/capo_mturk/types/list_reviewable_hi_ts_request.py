@@ -23,14 +23,14 @@ class ListReviewableHITsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReviewableHITsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListReviewableHITsRequest) -> dict:
     out: dict = {}
     if "hit_type_id" in value:
         out["HITTypeId"] = value["hit_type_id"]
     if "status" in value:
         import capo_mturk.types.reviewable_hit_status
 
-        out["Status"] = capo_mturk.types.reviewable_hit_status.serialize_aws_json_1_1(
+        out["Status"] = capo_mturk.types.reviewable_hit_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "next_token" in value:

@@ -19,7 +19,7 @@ class Ec2ScanModeState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Ec2ScanModeState:
+def _deserialize_json(data: dict) -> Ec2ScanModeState:
     out: Ec2ScanModeState = {}  # type: ignore[typeddict-item]
     if data.get("scanMode") is not None:
         out["scan_mode"] = data["scanMode"]

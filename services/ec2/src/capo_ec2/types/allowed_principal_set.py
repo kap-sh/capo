@@ -13,19 +13,19 @@ AllowedPrincipalSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AllowedPrincipalSet:
+def _deserialize_ec2_query(el: Element) -> AllowedPrincipalSet:
     import capo_ec2.types.allowed_principal
 
     out: AllowedPrincipalSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.allowed_principal.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.allowed_principal._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> AllowedPrincipalSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> AllowedPrincipalSet:
     import capo_ec2.types.allowed_principal
 
     out: AllowedPrincipalSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.allowed_principal.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.allowed_principal._deserialize_ec2_query(child))
     return out

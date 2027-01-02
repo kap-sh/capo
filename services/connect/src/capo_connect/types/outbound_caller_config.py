@@ -24,7 +24,7 @@ class OutboundCallerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutboundCallerConfig) -> dict:
+def _serialize_json(value: OutboundCallerConfig) -> dict:
     out: dict = {}
     if "outbound_caller_id_name" in value:
         out["OutboundCallerIdName"] = value["outbound_caller_id_name"]
@@ -35,7 +35,7 @@ def serialize_json(value: OutboundCallerConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OutboundCallerConfig:
+def _deserialize_json(data: dict) -> OutboundCallerConfig:
     out: OutboundCallerConfig = {}  # type: ignore[typeddict-item]
     if data.get("OutboundCallerIdName") is not None:
         out["outbound_caller_id_name"] = data["OutboundCallerIdName"]

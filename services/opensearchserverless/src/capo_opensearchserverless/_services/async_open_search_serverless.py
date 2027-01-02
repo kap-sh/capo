@@ -324,7 +324,7 @@ class AsyncOpenSearchServerlessClient:
         self.security_policy = AsyncSecurityPolicy(self)
         self.vpc_endpoint = AsyncVpcEndpoint(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncOpenSearchServerlessClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -399,7 +399,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCollection")
         )
         input_: capo_opensearchserverless.types.batch_get_collection_request.BatchGetCollectionRequest = {}
@@ -454,7 +454,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCollectionGroup")
         )
         input_: capo_opensearchserverless.types.batch_get_collection_group_request.BatchGetCollectionGroupRequest = {}
@@ -503,7 +503,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetEffectiveLifecyclePolicy")
         )
         input_: capo_opensearchserverless.types.batch_get_effective_lifecycle_policy_request.BatchGetEffectiveLifecyclePolicyRequest = {
@@ -550,7 +550,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetLifecyclePolicy")
         )
         input_: capo_opensearchserverless.types.batch_get_lifecycle_policy_request.BatchGetLifecyclePolicyRequest = {
@@ -597,7 +597,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.batch_get_vpc_endpoint_request.BatchGetVpcEndpointRequest = {
@@ -658,7 +658,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLifecyclePolicy")
         )
         input_: capo_opensearchserverless.types.create_lifecycle_policy_request.CreateLifecyclePolicyRequest = {
@@ -726,7 +726,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.create_security_policy_request.CreateSecurityPolicyRequest = {
@@ -776,7 +776,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSettings")
         )
         input_: capo_opensearchserverless.types.get_account_settings_request.GetAccountSettingsRequest = {}
@@ -816,7 +816,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPoliciesStats")
         )
         input_: capo_opensearchserverless.types.get_policies_stats_request.GetPoliciesStatsRequest = {}
@@ -862,7 +862,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_opensearchserverless.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -914,7 +914,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_opensearchserverless.types.tag_resource_request.TagResourceRequest = {
@@ -968,7 +968,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_opensearchserverless.types.untag_resource_request.UntagResourceRequest = {
@@ -1016,7 +1016,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountSettings")
         )
         input_: capo_opensearchserverless.types.update_account_settings_request.UpdateAccountSettingsRequest = {}
@@ -1084,7 +1084,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.update_vpc_endpoint_request.UpdateVpcEndpointRequest = {
@@ -1156,7 +1156,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessPolicy")
         )
         input_: capo_opensearchserverless.types.create_access_policy_request.CreateAccessPolicyRequest = {
@@ -1213,7 +1213,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessPolicy")
         )
         input_: capo_opensearchserverless.types.get_access_policy_request.GetAccessPolicyRequest = {
@@ -1279,7 +1279,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessPolicy")
         )
         input_: capo_opensearchserverless.types.update_access_policy_request.UpdateAccessPolicyRequest = {
@@ -1343,7 +1343,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessPolicy")
         )
         input_: capo_opensearchserverless.types.delete_access_policy_request.DeleteAccessPolicyRequest = {
@@ -1402,7 +1402,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessPolicies")
         )
         input_: capo_opensearchserverless.types.list_access_policies_request.ListAccessPoliciesRequest = {
@@ -1516,7 +1516,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCollection")
         )
         input_: capo_opensearchserverless.types.create_collection_request.CreateCollectionRequest = {
@@ -1600,7 +1600,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCollection")
         )
         input_: capo_opensearchserverless.types.update_collection_request.UpdateCollectionRequest = {
@@ -1664,7 +1664,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCollection")
         )
         input_: capo_opensearchserverless.types.delete_collection_request.DeleteCollectionRequest = {
@@ -1720,7 +1720,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollections")
         )
         input_: capo_opensearchserverless.types.list_collections_request.ListCollectionsRequest = {}
@@ -1815,7 +1815,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCollectionGroup")
         )
         input_: capo_opensearchserverless.types.create_collection_group_request.CreateCollectionGroupRequest = {
@@ -1886,7 +1886,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCollectionGroup")
         )
         input_: capo_opensearchserverless.types.update_collection_group_request.UpdateCollectionGroupRequest = {
@@ -1946,7 +1946,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCollectionGroup")
         )
         input_: capo_opensearchserverless.types.delete_collection_group_request.DeleteCollectionGroupRequest = {
@@ -1998,7 +1998,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollectionGroups")
         )
         input_: capo_opensearchserverless.types.list_collection_groups_request.ListCollectionGroupsRequest = {}
@@ -2075,7 +2075,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIndex")
         )
         input_: capo_opensearchserverless.types.create_index_request.CreateIndexRequest = {
@@ -2128,7 +2128,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIndex")
         )
         input_: capo_opensearchserverless.types.get_index_request.GetIndexRequest = {
@@ -2183,7 +2183,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIndex")
         )
         input_: capo_opensearchserverless.types.update_index_request.UpdateIndexRequest = {
@@ -2236,7 +2236,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIndex")
         )
         input_: capo_opensearchserverless.types.delete_index_request.DeleteIndexRequest = {
@@ -2303,7 +2303,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIngestionJob")
         )
         input_: capo_opensearchserverless.types.create_ingestion_job_request.CreateIngestionJobRequest = {
@@ -2363,7 +2363,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIngestionJob")
         )
         input_: capo_opensearchserverless.types.get_ingestion_job_request.GetIngestionJobRequest = {
@@ -2416,7 +2416,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIngestionJobs")
         )
         input_: capo_opensearchserverless.types.list_ingestion_jobs_request.ListIngestionJobsRequest = {
@@ -2499,7 +2499,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelIngestionJob")
         )
         input_: capo_opensearchserverless.types.cancel_ingestion_job_request.CancelIngestionJobRequest = {
@@ -2571,7 +2571,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIngestionStream")
         )
         input_: capo_opensearchserverless.types.create_ingestion_stream_request.CreateIngestionStreamRequest = {
@@ -2632,7 +2632,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIngestionStream")
         )
         input_: capo_opensearchserverless.types.get_ingestion_stream_request.GetIngestionStreamRequest = {
@@ -2688,7 +2688,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIngestionStream")
         )
         input_: capo_opensearchserverless.types.delete_ingestion_stream_request.DeleteIngestionStreamRequest = {
@@ -2744,7 +2744,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIngestionStreams")
         )
         input_: capo_opensearchserverless.types.list_ingestion_streams_request.ListIngestionStreamsRequest = {
@@ -2838,7 +2838,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLifecyclePolicy")
         )
         input_: capo_opensearchserverless.types.update_lifecycle_policy_request.UpdateLifecyclePolicyRequest = {
@@ -2902,7 +2902,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLifecyclePolicy")
         )
         input_: capo_opensearchserverless.types.delete_lifecycle_policy_request.DeleteLifecyclePolicyRequest = {
@@ -2961,7 +2961,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLifecyclePolicies")
         )
         input_: capo_opensearchserverless.types.list_lifecycle_policies_request.ListLifecyclePoliciesRequest = {
@@ -3064,7 +3064,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecurityConfig")
         )
         input_: capo_opensearchserverless.types.create_security_config_request.CreateSecurityConfigRequest = {
@@ -3124,7 +3124,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSecurityConfig")
         )
         input_: capo_opensearchserverless.types.get_security_config_request.GetSecurityConfigRequest = {
@@ -3195,7 +3195,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecurityConfig")
         )
         input_: capo_opensearchserverless.types.update_security_config_request.UpdateSecurityConfigRequest = {
@@ -3262,7 +3262,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecurityConfig")
         )
         input_: capo_opensearchserverless.types.delete_security_config_request.DeleteSecurityConfigRequest = {
@@ -3316,7 +3316,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityConfigs")
         )
         input_: capo_opensearchserverless.types.list_security_configs_request.ListSecurityConfigsRequest = {
@@ -3392,7 +3392,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.get_security_policy_request.GetSecurityPolicyRequest = {
@@ -3459,7 +3459,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.update_security_policy_request.UpdateSecurityPolicyRequest = {
@@ -3523,7 +3523,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.delete_security_policy_request.DeleteSecurityPolicyRequest = {
@@ -3582,7 +3582,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityPolicies")
         )
         input_: capo_opensearchserverless.types.list_security_policies_request.ListSecurityPoliciesRequest = {
@@ -3675,7 +3675,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.create_vpc_endpoint_request.CreateVpcEndpointRequest = {
@@ -3735,7 +3735,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.delete_vpc_endpoint_request.DeleteVpcEndpointRequest = {
@@ -3791,7 +3791,7 @@ class AsyncOpenSearchServerlessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcEndpoints")
         )
         input_: capo_opensearchserverless.types.list_vpc_endpoints_request.ListVpcEndpointsRequest = {}

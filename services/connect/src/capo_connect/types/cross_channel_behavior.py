@@ -14,22 +14,22 @@ class CrossChannelBehavior(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossChannelBehavior) -> dict:
+def _serialize_json(value: CrossChannelBehavior) -> dict:
     out: dict = {}
     import capo_connect.types.behavior_type
 
-    out["BehaviorType"] = capo_connect.types.behavior_type.serialize_json(
+    out["BehaviorType"] = capo_connect.types.behavior_type._serialize_json(
         value["behavior_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> CrossChannelBehavior:
+def _deserialize_json(data: dict) -> CrossChannelBehavior:
     out: CrossChannelBehavior = {}  # type: ignore[typeddict-item]
     if data.get("BehaviorType") is not None:
         import capo_connect.types.behavior_type
 
-        out["behavior_type"] = capo_connect.types.behavior_type.deserialize_json(
+        out["behavior_type"] = capo_connect.types.behavior_type._deserialize_json(
             data["BehaviorType"]
         )
     else:

@@ -16,26 +16,26 @@ class InTransitEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InTransitEncryptionConfiguration) -> dict:
+def _serialize_json(value: InTransitEncryptionConfiguration) -> dict:
     out: dict = {}
     if "tls_certificate_configuration" in value:
         import capo_emr_containers.types.tls_certificate_configuration
 
         out["tlsCertificateConfiguration"] = (
-            capo_emr_containers.types.tls_certificate_configuration.serialize_json(
+            capo_emr_containers.types.tls_certificate_configuration._serialize_json(
                 value["tls_certificate_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InTransitEncryptionConfiguration:
+def _deserialize_json(data: dict) -> InTransitEncryptionConfiguration:
     out: InTransitEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("tlsCertificateConfiguration") is not None:
         import capo_emr_containers.types.tls_certificate_configuration
 
         out["tls_certificate_configuration"] = (
-            capo_emr_containers.types.tls_certificate_configuration.deserialize_json(
+            capo_emr_containers.types.tls_certificate_configuration._deserialize_json(
                 data["tlsCertificateConfiguration"]
             )
         )

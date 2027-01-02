@@ -32,13 +32,13 @@ class CreateRemoteAccessSessionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRemoteAccessSessionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CreateRemoteAccessSessionConfiguration) -> dict:
     out: dict = {}
     if "auxiliary_apps" in value:
         import capo_device_farm.types.auxiliary_app_arn_list
 
         out["auxiliaryApps"] = (
-            capo_device_farm.types.auxiliary_app_arn_list.serialize_aws_json_1_1(
+            capo_device_farm.types.auxiliary_app_arn_list._serialize_aws_json_1_1(
                 value["auxiliary_apps"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: CreateRemoteAccessSessionConfiguration) -> dic
         import capo_device_farm.types.billing_method
 
         out["billingMethod"] = (
-            capo_device_farm.types.billing_method.serialize_aws_json_1_1(
+            capo_device_farm.types.billing_method._serialize_aws_json_1_1(
                 value["billing_method"]
             )
         )
@@ -54,21 +54,23 @@ def serialize_aws_json_1_1(value: CreateRemoteAccessSessionConfiguration) -> dic
         import capo_device_farm.types.amazon_resource_names
 
         out["vpceConfigurationArns"] = (
-            capo_device_farm.types.amazon_resource_names.serialize_aws_json_1_1(
+            capo_device_farm.types.amazon_resource_names._serialize_aws_json_1_1(
                 value["vpce_configuration_arns"]
             )
         )
     if "device_proxy" in value:
         import capo_device_farm.types.device_proxy
 
-        out["deviceProxy"] = capo_device_farm.types.device_proxy.serialize_aws_json_1_1(
-            value["device_proxy"]
+        out["deviceProxy"] = (
+            capo_device_farm.types.device_proxy._serialize_aws_json_1_1(
+                value["device_proxy"]
+            )
         )
     if "parameters" in value:
         import capo_device_farm.types.remote_access_parameters
 
         out["parameters"] = (
-            capo_device_farm.types.remote_access_parameters.serialize_aws_json_1_1(
+            capo_device_farm.types.remote_access_parameters._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )

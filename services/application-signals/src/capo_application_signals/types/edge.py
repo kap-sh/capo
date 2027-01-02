@@ -22,7 +22,7 @@ class Edge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Edge:
+def _deserialize_json(data: dict) -> Edge:
     out: Edge = {}  # type: ignore[typeddict-item]
     if data.get("SourceNodeId") is not None:
         out["source_node_id"] = data["SourceNodeId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> Edge:
         import capo_application_signals.types.connection_type
 
         out["connection_type"] = (
-            capo_application_signals.types.connection_type.deserialize_json(
+            capo_application_signals.types.connection_type._deserialize_json(
                 data["ConnectionType"]
             )
         )

@@ -30,13 +30,13 @@ class ExpressS3TablePublishStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpressS3TablePublishStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ExpressS3TablePublishStatus:
     out: ExpressS3TablePublishStatus = {}  # type: ignore[typeddict-item]
     if data.get("s3Tables") is not None:
         import capo_redshift_serverless.types.s3_table_name_list
 
         out["s3_tables"] = (
-            capo_redshift_serverless.types.s3_table_name_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.s3_table_name_list._deserialize_aws_json_1_1(
                 data["s3Tables"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressS3TablePublishStatus:
         import capo_redshift_serverless.types.s3_table_last_ingestion_time_map
 
         out["last_ingestion_times"] = (
-            capo_redshift_serverless.types.s3_table_last_ingestion_time_map.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.s3_table_last_ingestion_time_map._deserialize_aws_json_1_1(
                 data["lastIngestionTimes"]
             )
         )

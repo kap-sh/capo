@@ -16,18 +16,18 @@ class TrackingConfigurationOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrackingConfigurationOverrides) -> dict:
+def _serialize_json(value: TrackingConfigurationOverrides) -> dict:
     out: dict = {}
     if "open_tracking_enabled" in value:
         import capo_sesv2.types.feature_status
 
-        out["OpenTrackingEnabled"] = capo_sesv2.types.feature_status.serialize_json(
+        out["OpenTrackingEnabled"] = capo_sesv2.types.feature_status._serialize_json(
             value["open_tracking_enabled"]
         )
     if "click_tracking_enabled" in value:
         import capo_sesv2.types.feature_status
 
-        out["ClickTrackingEnabled"] = capo_sesv2.types.feature_status.serialize_json(
+        out["ClickTrackingEnabled"] = capo_sesv2.types.feature_status._serialize_json(
             value["click_tracking_enabled"]
         )
     return out

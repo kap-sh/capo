@@ -12,5 +12,5 @@ WafStatusReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> WafStatusReasonCode:
+def _deserialize_json(data: str) -> WafStatusReasonCode:
     return cast(WafStatusReasonCode, data)

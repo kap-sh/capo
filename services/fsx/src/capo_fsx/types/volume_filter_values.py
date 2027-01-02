@@ -11,5 +11,5 @@ VolumeFilterValues: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VolumeFilterValues) -> list:
+def _serialize_aws_json_1_1(value: VolumeFilterValues) -> list:
     return list(value)

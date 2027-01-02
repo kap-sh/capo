@@ -19,7 +19,7 @@ class PutBearerTokenAuthenticationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutBearerTokenAuthenticationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutBearerTokenAuthenticationRequest) -> dict:
     out: dict = {}
     out["logGroupIdentifier"] = value["log_group_identifier"]
     out["bearerTokenAuthenticationEnabled"] = value[

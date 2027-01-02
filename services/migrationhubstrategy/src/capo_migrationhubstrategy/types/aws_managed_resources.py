@@ -14,25 +14,25 @@ class AwsManagedResources(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsManagedResources) -> dict:
+def _serialize_json(value: AwsManagedResources) -> dict:
     out: dict = {}
     import capo_migrationhubstrategy.types.aws_managed_target_destinations
 
     out["targetDestination"] = (
-        capo_migrationhubstrategy.types.aws_managed_target_destinations.serialize_json(
+        capo_migrationhubstrategy.types.aws_managed_target_destinations._serialize_json(
             value["target_destination"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AwsManagedResources:
+def _deserialize_json(data: dict) -> AwsManagedResources:
     out: AwsManagedResources = {}  # type: ignore[typeddict-item]
     if data.get("targetDestination") is not None:
         import capo_migrationhubstrategy.types.aws_managed_target_destinations
 
         out["target_destination"] = (
-            capo_migrationhubstrategy.types.aws_managed_target_destinations.deserialize_json(
+            capo_migrationhubstrategy.types.aws_managed_target_destinations._deserialize_json(
                 data["targetDestination"]
             )
         )

@@ -10,9 +10,9 @@ RuleSource: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleSource) -> str:
+def _serialize_cbor(value: RuleSource) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RuleSource:
+def _deserialize_cbor(data: str) -> RuleSource:
     return cast(RuleSource, data)

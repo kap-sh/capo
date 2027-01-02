@@ -17,13 +17,13 @@ class BatchUpdateRecommendationStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateRecommendationStatusRequest) -> dict:
+def _serialize_json(value: BatchUpdateRecommendationStatusRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     import capo_resiliencehub.types.update_recommendation_status_request_entries
 
     out["requestEntries"] = (
-        capo_resiliencehub.types.update_recommendation_status_request_entries.serialize_json(
+        capo_resiliencehub.types.update_recommendation_status_request_entries._serialize_json(
             value["request_entries"]
         )
     )

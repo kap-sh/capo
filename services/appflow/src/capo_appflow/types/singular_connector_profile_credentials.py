@@ -14,13 +14,13 @@ class SingularConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingularConnectorProfileCredentials) -> dict:
+def _serialize_json(value: SingularConnectorProfileCredentials) -> dict:
     out: dict = {}
     out["apiKey"] = value["api_key"]
     return out
 
 
-def redact_sensitive(value: SingularConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: SingularConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:
         out["api_key"] = "*** Sensitive Data Redacted ***"

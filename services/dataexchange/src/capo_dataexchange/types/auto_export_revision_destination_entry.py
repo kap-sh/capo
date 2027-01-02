@@ -16,7 +16,7 @@ class AutoExportRevisionDestinationEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoExportRevisionDestinationEntry) -> dict:
+def _serialize_json(value: AutoExportRevisionDestinationEntry) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     if "key_pattern" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: AutoExportRevisionDestinationEntry) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutoExportRevisionDestinationEntry:
+def _deserialize_json(data: dict) -> AutoExportRevisionDestinationEntry:
     out: AutoExportRevisionDestinationEntry = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]

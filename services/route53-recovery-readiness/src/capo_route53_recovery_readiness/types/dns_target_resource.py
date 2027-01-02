@@ -29,7 +29,7 @@ class DNSTargetResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DNSTargetResource) -> dict:
+def _serialize_json(value: DNSTargetResource) -> dict:
     out: dict = {}
     if "domain_name" in value:
         out["domainName"] = value["domain_name"]
@@ -43,14 +43,14 @@ def serialize_json(value: DNSTargetResource) -> dict:
         import capo_route53_recovery_readiness.types.target_resource
 
         out["targetResource"] = (
-            capo_route53_recovery_readiness.types.target_resource.serialize_json(
+            capo_route53_recovery_readiness.types.target_resource._serialize_json(
                 value["target_resource"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DNSTargetResource:
+def _deserialize_json(data: dict) -> DNSTargetResource:
     out: DNSTargetResource = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> DNSTargetResource:
         import capo_route53_recovery_readiness.types.target_resource
 
         out["target_resource"] = (
-            capo_route53_recovery_readiness.types.target_resource.deserialize_json(
+            capo_route53_recovery_readiness.types.target_resource._deserialize_json(
                 data["targetResource"]
             )
         )

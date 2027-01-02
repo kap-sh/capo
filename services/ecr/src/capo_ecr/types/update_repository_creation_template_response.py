@@ -19,7 +19,7 @@ class UpdateRepositoryCreationTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateRepositoryCreationTemplateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateRepositoryCreationTemplateResponse:
     out: UpdateRepositoryCreationTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateRepositoryCreationTemplateResp
         import capo_ecr.types.repository_creation_template
 
         out["repository_creation_template"] = (
-            capo_ecr.types.repository_creation_template.deserialize_aws_json_1_1(
+            capo_ecr.types.repository_creation_template._deserialize_aws_json_1_1(
                 data["repositoryCreationTemplate"]
             )
         )

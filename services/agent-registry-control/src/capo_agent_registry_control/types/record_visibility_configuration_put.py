@@ -19,7 +19,7 @@ class RecordVisibilityConfigurationPut(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordVisibilityConfigurationPut) -> dict:
+def _serialize_json(value: RecordVisibilityConfigurationPut) -> dict:
     out: dict = {}
     out["document"] = value["document"]
     if "revision" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: RecordVisibilityConfigurationPut) -> dict:
     return out
 
 
-def redact_sensitive(value: RecordVisibilityConfigurationPut) -> dict[str, Any]:
+def _redact_sensitive(value: RecordVisibilityConfigurationPut) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document" in value:
         out["document"] = "*** Sensitive Data Redacted ***"

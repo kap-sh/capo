@@ -17,13 +17,13 @@ class GetReusableDelegationSetResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetReusableDelegationSetResponse:
+def _deserialize_xml(el: Element) -> GetReusableDelegationSetResponse:
     out: GetReusableDelegationSetResponse = {}  # type: ignore[typeddict-item]
     child_delegation_set = el.find("DelegationSet")
     if child_delegation_set is not None:
         import capo_route_53.types.delegation_set
 
-        out["delegation_set"] = capo_route_53.types.delegation_set.deserialize_xml(
+        out["delegation_set"] = capo_route_53.types.delegation_set._deserialize_xml(
             child_delegation_set
         )
     else:

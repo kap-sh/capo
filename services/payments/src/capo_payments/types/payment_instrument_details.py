@@ -58,16 +58,18 @@ PaymentInstrumentDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentDetails:
+def _deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentDetails:
     if data.get("card") is not None:
         import capo_payments.types.card
 
-        return {"card": capo_payments.types.card.deserialize_aws_json_1_0(data["card"])}
+        return {
+            "card": capo_payments.types.card._deserialize_aws_json_1_0(data["card"])
+        }
     elif data.get("usAchBankAccount") is not None:
         import capo_payments.types.us_ach_bank_account
 
         return {
-            "usAchBankAccount": capo_payments.types.us_ach_bank_account.deserialize_aws_json_1_0(
+            "usAchBankAccount": capo_payments.types.us_ach_bank_account._deserialize_aws_json_1_0(
                 data["usAchBankAccount"]
             )
         }
@@ -75,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentDetails:
         import capo_payments.types.sepa_bank_account
 
         return {
-            "sepaBankAccount": capo_payments.types.sepa_bank_account.deserialize_aws_json_1_0(
+            "sepaBankAccount": capo_payments.types.sepa_bank_account._deserialize_aws_json_1_0(
                 data["sepaBankAccount"]
             )
         }
@@ -83,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentDetails:
         import capo_payments.types.uk_bacs_bank_account
 
         return {
-            "ukBacsBankAccount": capo_payments.types.uk_bacs_bank_account.deserialize_aws_json_1_0(
+            "ukBacsBankAccount": capo_payments.types.uk_bacs_bank_account._deserialize_aws_json_1_0(
                 data["ukBacsBankAccount"]
             )
         }
@@ -91,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentDetails:
         import capo_payments.types.in_net_banking
 
         return {
-            "inNetBanking": capo_payments.types.in_net_banking.deserialize_aws_json_1_0(
+            "inNetBanking": capo_payments.types.in_net_banking._deserialize_aws_json_1_0(
                 data["inNetBanking"]
             )
         }
@@ -99,14 +101,14 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentDetails:
         import capo_payments.types.cn_bank_redirect
 
         return {
-            "cnBankRedirect": capo_payments.types.cn_bank_redirect.deserialize_aws_json_1_0(
+            "cnBankRedirect": capo_payments.types.cn_bank_redirect._deserialize_aws_json_1_0(
                 data["cnBankRedirect"]
             )
         }
     elif data.get("upi") is not None:
         import capo_payments.types.upi
 
-        return {"upi": capo_payments.types.upi.deserialize_aws_json_1_0(data["upi"])}
+        return {"upi": capo_payments.types.upi._deserialize_aws_json_1_0(data["upi"])}
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None
@@ -118,31 +120,33 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentInstrumentDetails:
         )
 
 
-def redact_sensitive(value: PaymentInstrumentDetails) -> dict[str, Any]:
+def _redact_sensitive(value: PaymentInstrumentDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "card" in value:
         import capo_payments.types.card
 
-        out["card"] = capo_payments.types.card.redact_sensitive(value["card"])
+        out["card"] = capo_payments.types.card._redact_sensitive(value["card"])
     if "usAchBankAccount" in value:
         import capo_payments.types.us_ach_bank_account
 
         out["usAchBankAccount"] = (
-            capo_payments.types.us_ach_bank_account.redact_sensitive(
+            capo_payments.types.us_ach_bank_account._redact_sensitive(
                 value["usAchBankAccount"]
             )
         )
     if "sepaBankAccount" in value:
         import capo_payments.types.sepa_bank_account
 
-        out["sepaBankAccount"] = capo_payments.types.sepa_bank_account.redact_sensitive(
-            value["sepaBankAccount"]
+        out["sepaBankAccount"] = (
+            capo_payments.types.sepa_bank_account._redact_sensitive(
+                value["sepaBankAccount"]
+            )
         )
     if "ukBacsBankAccount" in value:
         import capo_payments.types.uk_bacs_bank_account
 
         out["ukBacsBankAccount"] = (
-            capo_payments.types.uk_bacs_bank_account.redact_sensitive(
+            capo_payments.types.uk_bacs_bank_account._redact_sensitive(
                 value["ukBacsBankAccount"]
             )
         )

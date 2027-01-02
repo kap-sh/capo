@@ -19,13 +19,13 @@ class DescribeRecommendationExportJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeRecommendationExportJobsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeRecommendationExportJobsResponse:
     out: DescribeRecommendationExportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendationExportJobs") is not None:
         import capo_compute_optimizer.types.recommendation_export_jobs
 
         out["recommendation_export_jobs"] = (
-            capo_compute_optimizer.types.recommendation_export_jobs.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_export_jobs._deserialize_aws_json_1_0(
                 data["recommendationExportJobs"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRecommendationExportJobsResp
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeRecommendationExportJobsResponse:
+def _deserialize_cbor(data: dict) -> DescribeRecommendationExportJobsResponse:
     out: DescribeRecommendationExportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendationExportJobs") is not None:
         import capo_compute_optimizer.types.recommendation_export_jobs
 
         out["recommendation_export_jobs"] = (
-            capo_compute_optimizer.types.recommendation_export_jobs.deserialize_cbor(
+            capo_compute_optimizer.types.recommendation_export_jobs._deserialize_cbor(
                 data["recommendationExportJobs"]
             )
         )

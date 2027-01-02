@@ -11,7 +11,7 @@ ConnectorScanConfigurationItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectorScanConfigurationItemList:
+def _deserialize_json(data: list) -> ConnectorScanConfigurationItemList:
     import capo_inspector2.types.connector_scan_configuration_item
 
     out: ConnectorScanConfigurationItemList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConnectorScanConfigurationItemList:
         if item is None:
             continue
         out.append(
-            capo_inspector2.types.connector_scan_configuration_item.deserialize_json(
+            capo_inspector2.types.connector_scan_configuration_item._deserialize_json(
                 item
             )
         )

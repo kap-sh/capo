@@ -25,12 +25,12 @@ class UserPausedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserPausedDetails:
+def _deserialize_json(data: dict) -> UserPausedDetails:
     out: UserPausedDetails = {}  # type: ignore[typeddict-item]
     if data.get("jobExpiresAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["job_expires_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["job_expires_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["jobExpiresAt"]
         )
     if data.get("jobImminentExpirationHealthEventArn") is not None:
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> UserPausedDetails:
     if data.get("jobPausedAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["job_paused_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["job_paused_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["jobPausedAt"]
         )
     return out

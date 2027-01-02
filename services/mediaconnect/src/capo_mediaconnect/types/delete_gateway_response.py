@@ -9,7 +9,7 @@ class DeleteGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteGatewayResponse:
+def _deserialize_json(data: dict) -> DeleteGatewayResponse:
     out: DeleteGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayArn") is not None:
         out["gateway_arn"] = data["gatewayArn"]

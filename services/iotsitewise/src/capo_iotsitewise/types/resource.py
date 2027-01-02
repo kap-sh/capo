@@ -17,35 +17,35 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
+def _serialize_json(value: Resource) -> dict:
     out: dict = {}
     if "portal" in value:
         import capo_iotsitewise.types.portal_resource
 
-        out["portal"] = capo_iotsitewise.types.portal_resource.serialize_json(
+        out["portal"] = capo_iotsitewise.types.portal_resource._serialize_json(
             value["portal"]
         )
     if "project" in value:
         import capo_iotsitewise.types.project_resource
 
-        out["project"] = capo_iotsitewise.types.project_resource.serialize_json(
+        out["project"] = capo_iotsitewise.types.project_resource._serialize_json(
             value["project"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("portal") is not None:
         import capo_iotsitewise.types.portal_resource
 
-        out["portal"] = capo_iotsitewise.types.portal_resource.deserialize_json(
+        out["portal"] = capo_iotsitewise.types.portal_resource._deserialize_json(
             data["portal"]
         )
     if data.get("project") is not None:
         import capo_iotsitewise.types.project_resource
 
-        out["project"] = capo_iotsitewise.types.project_resource.deserialize_json(
+        out["project"] = capo_iotsitewise.types.project_resource._deserialize_json(
             data["project"]
         )
     return out

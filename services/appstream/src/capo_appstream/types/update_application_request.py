@@ -38,7 +38,7 @@ class UpdateApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -49,8 +49,10 @@ def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
     if "icon_s3_location" in value:
         import capo_appstream.types.s3_location
 
-        out["IconS3Location"] = capo_appstream.types.s3_location.serialize_aws_json_1_1(
-            value["icon_s3_location"]
+        out["IconS3Location"] = (
+            capo_appstream.types.s3_location._serialize_aws_json_1_1(
+                value["icon_s3_location"]
+            )
         )
     if "launch_path" in value:
         out["LaunchPath"] = value["launch_path"]
@@ -64,7 +66,7 @@ def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
         import capo_appstream.types.application_attributes
 
         out["AttributesToDelete"] = (
-            capo_appstream.types.application_attributes.serialize_aws_json_1_1(
+            capo_appstream.types.application_attributes._serialize_aws_json_1_1(
                 value["attributes_to_delete"]
             )
         )
@@ -72,7 +74,7 @@ def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateApplicationRequest) -> dict:
+def _serialize_cbor(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -83,7 +85,7 @@ def serialize_cbor(value: UpdateApplicationRequest) -> dict:
     if "icon_s3_location" in value:
         import capo_appstream.types.s3_location
 
-        out["IconS3Location"] = capo_appstream.types.s3_location.serialize_cbor(
+        out["IconS3Location"] = capo_appstream.types.s3_location._serialize_cbor(
             value["icon_s3_location"]
         )
     if "launch_path" in value:
@@ -98,7 +100,7 @@ def serialize_cbor(value: UpdateApplicationRequest) -> dict:
         import capo_appstream.types.application_attributes
 
         out["AttributesToDelete"] = (
-            capo_appstream.types.application_attributes.serialize_cbor(
+            capo_appstream.types.application_attributes._serialize_cbor(
                 value["attributes_to_delete"]
             )
         )

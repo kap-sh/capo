@@ -9,21 +9,21 @@ ArchitecturesList: TypeAlias = list["capo_lambda.types.architecture.Architecture
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchitecturesList) -> list:
+def _serialize_json(value: ArchitecturesList) -> list:
     import capo_lambda.types.architecture
 
     out: list = []
     for item in value:
-        out.append(capo_lambda.types.architecture.serialize_json(item))
+        out.append(capo_lambda.types.architecture._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ArchitecturesList:
+def _deserialize_json(data: list) -> ArchitecturesList:
     import capo_lambda.types.architecture
 
     out: ArchitecturesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda.types.architecture.deserialize_json(item))
+        out.append(capo_lambda.types.architecture._deserialize_json(item))
     return out

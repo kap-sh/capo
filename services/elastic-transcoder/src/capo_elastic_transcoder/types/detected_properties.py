@@ -28,7 +28,7 @@ class DetectedProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectedProperties) -> dict:
+def _serialize_json(value: DetectedProperties) -> dict:
     out: dict = {}
     if "width" in value:
         out["Width"] = value["width"]
@@ -43,7 +43,7 @@ def serialize_json(value: DetectedProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DetectedProperties:
+def _deserialize_json(data: dict) -> DetectedProperties:
     out: DetectedProperties = {}  # type: ignore[typeddict-item]
     if data.get("Width") is not None:
         out["width"] = data["Width"]

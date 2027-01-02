@@ -21,28 +21,28 @@ class MessageGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageGroup) -> dict:
+def _serialize_json(value: MessageGroup) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.message
 
-    out["message"] = capo_lex_models_v2.types.message.serialize_json(value["message"])
+    out["message"] = capo_lex_models_v2.types.message._serialize_json(value["message"])
     if "variations" in value:
         import capo_lex_models_v2.types.message_variations_list
 
         out["variations"] = (
-            capo_lex_models_v2.types.message_variations_list.serialize_json(
+            capo_lex_models_v2.types.message_variations_list._serialize_json(
                 value["variations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MessageGroup:
+def _deserialize_json(data: dict) -> MessageGroup:
     out: MessageGroup = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         import capo_lex_models_v2.types.message
 
-        out["message"] = capo_lex_models_v2.types.message.deserialize_json(
+        out["message"] = capo_lex_models_v2.types.message._deserialize_json(
             data["message"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> MessageGroup:
         import capo_lex_models_v2.types.message_variations_list
 
         out["variations"] = (
-            capo_lex_models_v2.types.message_variations_list.deserialize_json(
+            capo_lex_models_v2.types.message_variations_list._deserialize_json(
                 data["variations"]
             )
         )

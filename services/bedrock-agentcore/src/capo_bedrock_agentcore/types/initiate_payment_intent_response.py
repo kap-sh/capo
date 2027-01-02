@@ -34,7 +34,7 @@ class InitiatePaymentIntentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InitiatePaymentIntentResponse:
+def _deserialize_json(data: dict) -> InitiatePaymentIntentResponse:
     out: InitiatePaymentIntentResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentManagerArn") is not None:
         out["payment_manager_arn"] = data["paymentManagerArn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> InitiatePaymentIntentResponse:
     return out
 
 
-def redact_sensitive(value: InitiatePaymentIntentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InitiatePaymentIntentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "partner_intent_data" in value:
         out["partner_intent_data"] = "*** Sensitive Data Redacted ***"

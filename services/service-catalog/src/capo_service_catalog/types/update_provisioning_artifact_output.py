@@ -24,13 +24,13 @@ class UpdateProvisioningArtifactOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateProvisioningArtifactOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateProvisioningArtifactOutput:
     out: UpdateProvisioningArtifactOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisioningArtifactDetail") is not None:
         import capo_service_catalog.types.provisioning_artifact_detail
 
         out["provisioning_artifact_detail"] = (
-            capo_service_catalog.types.provisioning_artifact_detail.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_detail._deserialize_aws_json_1_1(
                 data["ProvisioningArtifactDetail"]
             )
         )
@@ -38,27 +38,27 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateProvisioningArtifactOutput:
         import capo_service_catalog.types.provisioning_artifact_info
 
         out["info"] = (
-            capo_service_catalog.types.provisioning_artifact_info.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_info._deserialize_aws_json_1_1(
                 data["Info"]
             )
         )
     if data.get("Status") is not None:
         import capo_service_catalog.types.status
 
-        out["status"] = capo_service_catalog.types.status.deserialize_aws_json_1_1(
+        out["status"] = capo_service_catalog.types.status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateProvisioningArtifactOutput:
+def _deserialize_cbor(data: dict) -> UpdateProvisioningArtifactOutput:
     out: UpdateProvisioningArtifactOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisioningArtifactDetail") is not None:
         import capo_service_catalog.types.provisioning_artifact_detail
 
         out["provisioning_artifact_detail"] = (
-            capo_service_catalog.types.provisioning_artifact_detail.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_detail._deserialize_cbor(
                 data["ProvisioningArtifactDetail"]
             )
         )
@@ -66,14 +66,14 @@ def deserialize_cbor(data: dict) -> UpdateProvisioningArtifactOutput:
         import capo_service_catalog.types.provisioning_artifact_info
 
         out["info"] = (
-            capo_service_catalog.types.provisioning_artifact_info.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_info._deserialize_cbor(
                 data["Info"]
             )
         )
     if data.get("Status") is not None:
         import capo_service_catalog.types.status
 
-        out["status"] = capo_service_catalog.types.status.deserialize_cbor(
+        out["status"] = capo_service_catalog.types.status._deserialize_cbor(
             data["Status"]
         )
     return out

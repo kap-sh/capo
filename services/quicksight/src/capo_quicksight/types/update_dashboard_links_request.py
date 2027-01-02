@@ -22,11 +22,11 @@ class UpdateDashboardLinksRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDashboardLinksRequest) -> dict:
+def _serialize_json(value: UpdateDashboardLinksRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.link_entity_arn_list
 
-    out["LinkEntities"] = capo_quicksight.types.link_entity_arn_list.serialize_json(
+    out["LinkEntities"] = capo_quicksight.types.link_entity_arn_list._serialize_json(
         value["link_entities"]
     )
     return out

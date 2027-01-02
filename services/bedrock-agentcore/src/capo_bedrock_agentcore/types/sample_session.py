@@ -23,7 +23,7 @@ class SampleSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SampleSession:
+def _deserialize_json(data: dict) -> SampleSession:
     out: SampleSession = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -39,20 +39,20 @@ def deserialize_json(data: dict) -> SampleSession:
         import capo_bedrock_agentcore.types.session_finding_list
 
         out["findings"] = (
-            capo_bedrock_agentcore.types.session_finding_list.deserialize_json(
+            capo_bedrock_agentcore.types.session_finding_list._deserialize_json(
                 data["findings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SampleSession) -> dict[str, Any]:
+def _redact_sensitive(value: SampleSession) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "findings" in value:
         import capo_bedrock_agentcore.types.session_finding_list
 
         out["findings"] = (
-            capo_bedrock_agentcore.types.session_finding_list.redact_sensitive(
+            capo_bedrock_agentcore.types.session_finding_list._redact_sensitive(
                 value["findings"]
             )
         )

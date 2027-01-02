@@ -22,7 +22,7 @@ class PurchaseScheduledInstancesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: PurchaseScheduledInstancesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,6 +33,6 @@ def serialize_ec2_query(
     if "purchase_requests" in value:
         import capo_ec2.types.purchase_request_set
 
-        capo_ec2.types.purchase_request_set.serialize_ec2_query(
+        capo_ec2.types.purchase_request_set._serialize_ec2_query(
             value["purchase_requests"], pairs, f"{key_prefix}PurchaseRequest"
         )

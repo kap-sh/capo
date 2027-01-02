@@ -44,7 +44,7 @@ class SchemaAttributeType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaAttributeType) -> dict:
+def _serialize_aws_json_1_1(value: SchemaAttributeType) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: SchemaAttributeType) -> dict:
         import capo_cognito_identity_provider.types.attribute_data_type
 
         out["AttributeDataType"] = (
-            capo_cognito_identity_provider.types.attribute_data_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attribute_data_type._serialize_aws_json_1_1(
                 value["attribute_data_type"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: SchemaAttributeType) -> dict:
         import capo_cognito_identity_provider.types.number_attribute_constraints_type
 
         out["NumberAttributeConstraints"] = (
-            capo_cognito_identity_provider.types.number_attribute_constraints_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.number_attribute_constraints_type._serialize_aws_json_1_1(
                 value["number_attribute_constraints"]
             )
         )
@@ -74,14 +74,14 @@ def serialize_aws_json_1_1(value: SchemaAttributeType) -> dict:
         import capo_cognito_identity_provider.types.string_attribute_constraints_type
 
         out["StringAttributeConstraints"] = (
-            capo_cognito_identity_provider.types.string_attribute_constraints_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.string_attribute_constraints_type._serialize_aws_json_1_1(
                 value["string_attribute_constraints"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SchemaAttributeType:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaAttributeType:
     out: SchemaAttributeType = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaAttributeType:
         import capo_cognito_identity_provider.types.attribute_data_type
 
         out["attribute_data_type"] = (
-            capo_cognito_identity_provider.types.attribute_data_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attribute_data_type._deserialize_aws_json_1_1(
                 data["AttributeDataType"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaAttributeType:
         import capo_cognito_identity_provider.types.number_attribute_constraints_type
 
         out["number_attribute_constraints"] = (
-            capo_cognito_identity_provider.types.number_attribute_constraints_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.number_attribute_constraints_type._deserialize_aws_json_1_1(
                 data["NumberAttributeConstraints"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> SchemaAttributeType:
         import capo_cognito_identity_provider.types.string_attribute_constraints_type
 
         out["string_attribute_constraints"] = (
-            capo_cognito_identity_provider.types.string_attribute_constraints_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.string_attribute_constraints_type._deserialize_aws_json_1_1(
                 data["StringAttributeConstraints"]
             )
         )

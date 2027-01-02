@@ -11,7 +11,7 @@ NetworkScopePrincipalList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkScopePrincipalList:
+def _deserialize_json(data: list) -> NetworkScopePrincipalList:
     import capo_networkmanager.types.network_scope_principal
 
     out: NetworkScopePrincipalList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> NetworkScopePrincipalList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.network_scope_principal.deserialize_json(item)
+            capo_networkmanager.types.network_scope_principal._deserialize_json(item)
         )
     return out

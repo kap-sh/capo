@@ -21,7 +21,7 @@ class DescribeDeclarativePoliciesReportsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeDeclarativePoliciesReportsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeDeclarativePoliciesReportsResult:
     out: DescribeDeclarativePoliciesReportsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> DescribeDeclarativePoliciesReportsResu
         import capo_ec2.types.declarative_policies_report_list
 
         out["reports"] = (
-            capo_ec2.types.declarative_policies_report_list.deserialize_ec2_query(
+            capo_ec2.types.declarative_policies_report_list._deserialize_ec2_query(
                 child_reports
             )
         )

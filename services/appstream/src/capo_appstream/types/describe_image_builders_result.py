@@ -19,13 +19,13 @@ class DescribeImageBuildersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageBuildersResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeImageBuildersResult:
     out: DescribeImageBuildersResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageBuilders") is not None:
         import capo_appstream.types.image_builder_list
 
         out["image_builders"] = (
-            capo_appstream.types.image_builder_list.deserialize_aws_json_1_1(
+            capo_appstream.types.image_builder_list._deserialize_aws_json_1_1(
                 data["ImageBuilders"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImageBuildersResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeImageBuildersResult:
+def _deserialize_cbor(data: dict) -> DescribeImageBuildersResult:
     out: DescribeImageBuildersResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageBuilders") is not None:
         import capo_appstream.types.image_builder_list
 
         out["image_builders"] = (
-            capo_appstream.types.image_builder_list.deserialize_cbor(
+            capo_appstream.types.image_builder_list._deserialize_cbor(
                 data["ImageBuilders"]
             )
         )

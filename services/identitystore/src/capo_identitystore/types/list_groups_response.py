@@ -17,12 +17,12 @@ class ListGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListGroupsResponse:
     out: ListGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Groups") is not None:
         import capo_identitystore.types.groups
 
-        out["groups"] = capo_identitystore.types.groups.deserialize_aws_json_1_1(
+        out["groups"] = capo_identitystore.types.groups._deserialize_aws_json_1_1(
             data["Groups"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListGroupsResponse:
     return out
 
 
-def redact_sensitive(value: ListGroupsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListGroupsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "groups" in value:
         import capo_identitystore.types.groups
 
-        out["groups"] = capo_identitystore.types.groups.redact_sensitive(
+        out["groups"] = capo_identitystore.types.groups._redact_sensitive(
             value["groups"]
         )
     return out

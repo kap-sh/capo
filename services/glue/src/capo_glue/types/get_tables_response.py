@@ -17,12 +17,12 @@ class GetTablesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetTablesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetTablesResponse:
     out: GetTablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TableList") is not None:
         import capo_glue.types.table_list
 
-        out["table_list"] = capo_glue.types.table_list.deserialize_aws_json_1_1(
+        out["table_list"] = capo_glue.types.table_list._deserialize_aws_json_1_1(
             data["TableList"]
         )
     if data.get("NextToken") is not None:

@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_config_service.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_config_service.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InsufficientPermissionsException":
-            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException.from_aws_json_1_1(
+            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MaxNumberOfConnectorsExceededException":
-            raise capo_config_service.errors.max_number_of_connectors_exceeded_exception.MaxNumberOfConnectorsExceededException.from_aws_json_1_1(
+            raise capo_config_service.errors.max_number_of_connectors_exceeded_exception.MaxNumberOfConnectorsExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_config_service.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_config_service.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_connector_response.PutConnectorResponse:
     out: capo_config_service.types.put_connector_response.PutConnectorResponse = (
-        capo_config_service.types.put_connector_response.deserialize_aws_json_1_1(
+        capo_config_service.types.put_connector_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_connector_response.PutConnectorResponse:
     out: capo_config_service.types.put_connector_response.PutConnectorResponse = (
-        capo_config_service.types.put_connector_response.deserialize_aws_json_1_1(
+        capo_config_service.types.put_connector_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -120,7 +120,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "StarlingDoveService.PutConnector"
     body: bytes | None = json.dumps(
-        capo_config_service.types.put_connector_request.serialize_aws_json_1_1(input_),
+        capo_config_service.types.put_connector_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

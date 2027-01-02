@@ -26,19 +26,19 @@ class TooltipOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TooltipOptions) -> dict:
+def _serialize_json(value: TooltipOptions) -> dict:
     out: dict = {}
     if "tooltip_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["TooltipVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["TooltipVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["tooltip_visibility"]
         )
     if "selected_tooltip_type" in value:
         import capo_quicksight.types.selected_tooltip_type
 
         out["SelectedTooltipType"] = (
-            capo_quicksight.types.selected_tooltip_type.serialize_json(
+            capo_quicksight.types.selected_tooltip_type._serialize_json(
                 value["selected_tooltip_type"]
             )
         )
@@ -46,32 +46,32 @@ def serialize_json(value: TooltipOptions) -> dict:
         import capo_quicksight.types.field_based_tooltip
 
         out["FieldBasedTooltip"] = (
-            capo_quicksight.types.field_based_tooltip.serialize_json(
+            capo_quicksight.types.field_based_tooltip._serialize_json(
                 value["field_based_tooltip"]
             )
         )
     if "sheet_tooltip" in value:
         import capo_quicksight.types.sheet_tooltip
 
-        out["SheetTooltip"] = capo_quicksight.types.sheet_tooltip.serialize_json(
+        out["SheetTooltip"] = capo_quicksight.types.sheet_tooltip._serialize_json(
             value["sheet_tooltip"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TooltipOptions:
+def _deserialize_json(data: dict) -> TooltipOptions:
     out: TooltipOptions = {}  # type: ignore[typeddict-item]
     if data.get("TooltipVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["tooltip_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["tooltip_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["TooltipVisibility"]
         )
     if data.get("SelectedTooltipType") is not None:
         import capo_quicksight.types.selected_tooltip_type
 
         out["selected_tooltip_type"] = (
-            capo_quicksight.types.selected_tooltip_type.deserialize_json(
+            capo_quicksight.types.selected_tooltip_type._deserialize_json(
                 data["SelectedTooltipType"]
             )
         )
@@ -79,14 +79,14 @@ def deserialize_json(data: dict) -> TooltipOptions:
         import capo_quicksight.types.field_based_tooltip
 
         out["field_based_tooltip"] = (
-            capo_quicksight.types.field_based_tooltip.deserialize_json(
+            capo_quicksight.types.field_based_tooltip._deserialize_json(
                 data["FieldBasedTooltip"]
             )
         )
     if data.get("SheetTooltip") is not None:
         import capo_quicksight.types.sheet_tooltip
 
-        out["sheet_tooltip"] = capo_quicksight.types.sheet_tooltip.deserialize_json(
+        out["sheet_tooltip"] = capo_quicksight.types.sheet_tooltip._deserialize_json(
             data["SheetTooltip"]
         )
     return out

@@ -14,7 +14,7 @@ class KafkaClusterClientAuthentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterClientAuthentication) -> dict:
+def _serialize_json(value: KafkaClusterClientAuthentication) -> dict:
     out: dict = {}
     out["authenticationType"] = value["authentication_type"]
     return out

@@ -15,5 +15,5 @@ KubernetesResourcesTypes: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> KubernetesResourcesTypes:
+def _deserialize_json(data: str) -> KubernetesResourcesTypes:
     return cast(KubernetesResourcesTypes, data)

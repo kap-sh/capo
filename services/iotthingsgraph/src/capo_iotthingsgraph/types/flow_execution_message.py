@@ -29,7 +29,7 @@ class FlowExecutionMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FlowExecutionMessage:
+def _deserialize_aws_json_1_1(data: dict) -> FlowExecutionMessage:
     out: FlowExecutionMessage = {}  # type: ignore[typeddict-item]
     if data.get("messageId") is not None:
         out["message_id"] = data["messageId"]
@@ -37,15 +37,17 @@ def deserialize_aws_json_1_1(data: dict) -> FlowExecutionMessage:
         import capo_iotthingsgraph.types.flow_execution_event_type
 
         out["event_type"] = (
-            capo_iotthingsgraph.types.flow_execution_event_type.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.flow_execution_event_type._deserialize_aws_json_1_1(
                 data["eventType"]
             )
         )
     if data.get("timestamp") is not None:
         import capo_iotthingsgraph.types.timestamp
 
-        out["timestamp"] = capo_iotthingsgraph.types.timestamp.deserialize_aws_json_1_1(
-            data["timestamp"]
+        out["timestamp"] = (
+            capo_iotthingsgraph.types.timestamp._deserialize_aws_json_1_1(
+                data["timestamp"]
+            )
         )
     if data.get("payload") is not None:
         out["payload"] = data["payload"]

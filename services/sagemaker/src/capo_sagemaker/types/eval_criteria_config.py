@@ -21,7 +21,7 @@ class EvalCriteriaConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvalCriteriaConfig) -> dict:
+def _serialize_aws_json_1_1(value: EvalCriteriaConfig) -> dict:
     out: dict = {}
     if "eval_criteria_arn" in value:
         out["EvalCriteriaArn"] = value["eval_criteria_arn"]
@@ -31,14 +31,14 @@ def serialize_aws_json_1_1(value: EvalCriteriaConfig) -> dict:
         import capo_sagemaker.types.model_monitor_sampling
 
         out["Sampling"] = (
-            capo_sagemaker.types.model_monitor_sampling.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_sampling._serialize_aws_json_1_1(
                 value["sampling"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EvalCriteriaConfig:
+def _deserialize_aws_json_1_1(data: dict) -> EvalCriteriaConfig:
     out: EvalCriteriaConfig = {}  # type: ignore[typeddict-item]
     if data.get("EvalCriteriaArn") is not None:
         out["eval_criteria_arn"] = data["EvalCriteriaArn"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvalCriteriaConfig:
         import capo_sagemaker.types.model_monitor_sampling
 
         out["sampling"] = (
-            capo_sagemaker.types.model_monitor_sampling.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_sampling._deserialize_aws_json_1_1(
                 data["Sampling"]
             )
         )

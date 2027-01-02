@@ -23,7 +23,7 @@ class DeleteResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteResourcePolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteResourcePolicyRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     out["PolicyId"] = value["policy_id"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: DeleteResourcePolicyRequest) -> dict:
     if "deletion_mode" in value:
         import capo_ssm.types.deletion_mode
 
-        out["DeletionMode"] = capo_ssm.types.deletion_mode.serialize_aws_json_1_1(
+        out["DeletionMode"] = capo_ssm.types.deletion_mode._serialize_aws_json_1_1(
             value["deletion_mode"]
         )
     return out

@@ -11,43 +11,43 @@ MetricAlarms: TypeAlias = list["capo_cloudwatch.types.metric_alarm.MetricAlarm"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> MetricAlarms:
+def _deserialize_aws_json_1_0(data: list) -> MetricAlarms:
     import capo_cloudwatch.types.metric_alarm
 
     out: MetricAlarms = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.metric_alarm.deserialize_aws_json_1_0(item))
+        out.append(capo_cloudwatch.types.metric_alarm._deserialize_aws_json_1_0(item))
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricAlarms:
+def _deserialize_query(el: Element) -> MetricAlarms:
     import capo_cloudwatch.types.metric_alarm
 
     out: MetricAlarms = []
     for child in el.findall("member"):
-        out.append(capo_cloudwatch.types.metric_alarm.deserialize_query(child))
+        out.append(capo_cloudwatch.types.metric_alarm._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> MetricAlarms:
+def _deserialize_query_flat(parent: Element, tag: str) -> MetricAlarms:
     import capo_cloudwatch.types.metric_alarm
 
     out: MetricAlarms = []
     for child in parent.findall(tag):
-        out.append(capo_cloudwatch.types.metric_alarm.deserialize_query(child))
+        out.append(capo_cloudwatch.types.metric_alarm._deserialize_query(child))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MetricAlarms:
+def _deserialize_cbor(data: list) -> MetricAlarms:
     import capo_cloudwatch.types.metric_alarm
 
     out: MetricAlarms = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.metric_alarm.deserialize_cbor(item))
+        out.append(capo_cloudwatch.types.metric_alarm._deserialize_cbor(item))
     return out

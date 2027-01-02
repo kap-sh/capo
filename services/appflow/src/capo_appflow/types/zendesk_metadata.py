@@ -14,12 +14,12 @@ class ZendeskMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ZendeskMetadata:
+def _deserialize_json(data: dict) -> ZendeskMetadata:
     out: ZendeskMetadata = {}  # type: ignore[typeddict-item]
     if data.get("oAuthScopes") is not None:
         import capo_appflow.types.o_auth_scope_list
 
-        out["o_auth_scopes"] = capo_appflow.types.o_auth_scope_list.deserialize_json(
+        out["o_auth_scopes"] = capo_appflow.types.o_auth_scope_list._deserialize_json(
             data["oAuthScopes"]
         )
     return out

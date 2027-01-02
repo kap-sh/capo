@@ -11,7 +11,7 @@ SlackChannelConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SlackChannelConfigurationList:
+def _deserialize_json(data: list) -> SlackChannelConfigurationList:
     import capo_chatbot.types.slack_channel_configuration
 
     out: SlackChannelConfigurationList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> SlackChannelConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_chatbot.types.slack_channel_configuration.deserialize_json(item)
+            capo_chatbot.types.slack_channel_configuration._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: SlackChannelConfigurationList) -> list[Any]:
+def _redact_sensitive(value: SlackChannelConfigurationList) -> list[Any]:
     import capo_chatbot.types.slack_channel_configuration
 
     return [
-        capo_chatbot.types.slack_channel_configuration.redact_sensitive(item)
+        capo_chatbot.types.slack_channel_configuration._redact_sensitive(item)
         for item in value
     ]

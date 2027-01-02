@@ -40,14 +40,14 @@ class UserByPermissionGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserByPermissionGroup:
+def _deserialize_json(data: dict) -> UserByPermissionGroup:
     out: UserByPermissionGroup = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:
         out["user_id"] = data["userId"]
     if data.get("status") is not None:
         import capo_finspace_data.types.user_status
 
-        out["status"] = capo_finspace_data.types.user_status.deserialize_json(
+        out["status"] = capo_finspace_data.types.user_status._deserialize_json(
             data["status"]
         )
     if data.get("firstName") is not None:
@@ -59,11 +59,11 @@ def deserialize_json(data: dict) -> UserByPermissionGroup:
     if data.get("type") is not None:
         import capo_finspace_data.types.user_type
 
-        out["type"] = capo_finspace_data.types.user_type.deserialize_json(data["type"])
+        out["type"] = capo_finspace_data.types.user_type._deserialize_json(data["type"])
     if data.get("apiAccess") is not None:
         import capo_finspace_data.types.api_access
 
-        out["api_access"] = capo_finspace_data.types.api_access.deserialize_json(
+        out["api_access"] = capo_finspace_data.types.api_access._deserialize_json(
             data["apiAccess"]
         )
     if data.get("apiAccessPrincipalArn") is not None:
@@ -72,14 +72,14 @@ def deserialize_json(data: dict) -> UserByPermissionGroup:
         import capo_finspace_data.types.permission_group_membership_status
 
         out["membership_status"] = (
-            capo_finspace_data.types.permission_group_membership_status.deserialize_json(
+            capo_finspace_data.types.permission_group_membership_status._deserialize_json(
                 data["membershipStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UserByPermissionGroup) -> dict[str, Any]:
+def _redact_sensitive(value: UserByPermissionGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "first_name" in value:
         out["first_name"] = "*** Sensitive Data Redacted ***"

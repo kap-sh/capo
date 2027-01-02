@@ -17,7 +17,7 @@ class CodeSigningCertificateChain(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSigningCertificateChain) -> dict:
+def _serialize_json(value: CodeSigningCertificateChain) -> dict:
     out: dict = {}
     if "certificate_name" in value:
         out["certificateName"] = value["certificate_name"]
@@ -26,7 +26,7 @@ def serialize_json(value: CodeSigningCertificateChain) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CodeSigningCertificateChain:
+def _deserialize_json(data: dict) -> CodeSigningCertificateChain:
     out: CodeSigningCertificateChain = {}  # type: ignore[typeddict-item]
     if data.get("certificateName") is not None:
         out["certificate_name"] = data["certificateName"]

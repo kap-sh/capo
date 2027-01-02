@@ -24,12 +24,12 @@ InvalidRequestExceptionReason: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidRequestExceptionReason:
+def _deserialize_json(data: dict) -> InvalidRequestExceptionReason:
     if data.get("AttachedFileInvalidRequestExceptionReason") is not None:
         import capo_connect.types.attached_file_invalid_request_exception_reason
 
         return {
-            "AttachedFileInvalidRequestExceptionReason": capo_connect.types.attached_file_invalid_request_exception_reason.deserialize_json(
+            "AttachedFileInvalidRequestExceptionReason": capo_connect.types.attached_file_invalid_request_exception_reason._deserialize_json(
                 data["AttachedFileInvalidRequestExceptionReason"]
             )
         }

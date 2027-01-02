@@ -28,7 +28,7 @@ class S3Storage(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: S3Storage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -41,7 +41,7 @@ def serialize_ec2_query(
     if "upload_policy" in value:
         import capo_ec2.types.secure_blob
 
-        capo_ec2.types.secure_blob.serialize_ec2_query(
+        capo_ec2.types.secure_blob._serialize_ec2_query(
             value["upload_policy"], pairs, f"{key_prefix}UploadPolicy"
         )
     if "upload_policy_signature" in value:
@@ -53,7 +53,7 @@ def serialize_ec2_query(
         )
 
 
-def deserialize_ec2_query(el: Element) -> S3Storage:
+def _deserialize_ec2_query(el: Element) -> S3Storage:
     out: S3Storage = {}  # type: ignore[typeddict-item]
     child_aws_access_key_id = el.find("AWSAccessKeyId")
     if child_aws_access_key_id is not None:
@@ -68,7 +68,7 @@ def deserialize_ec2_query(el: Element) -> S3Storage:
     if child_upload_policy is not None:
         import capo_ec2.types.secure_blob
 
-        out["upload_policy"] = capo_ec2.types.secure_blob.deserialize_ec2_query(
+        out["upload_policy"] = capo_ec2.types.secure_blob._deserialize_ec2_query(
             child_upload_policy
         )
     child_upload_policy_signature = el.find("uploadPolicySignature")
@@ -77,7 +77,7 @@ def deserialize_ec2_query(el: Element) -> S3Storage:
     return out
 
 
-def redact_sensitive(value: S3Storage) -> dict[str, Any]:
+def _redact_sensitive(value: S3Storage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "upload_policy" in value:
         out["upload_policy"] = "*** Sensitive Data Redacted ***"

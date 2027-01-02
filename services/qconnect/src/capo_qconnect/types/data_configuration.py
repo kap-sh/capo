@@ -19,20 +19,20 @@ class DataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataConfiguration) -> dict:
+def _serialize_json(value: DataConfiguration) -> dict:
     out: dict = {}
     out["contextFulfillmentTiming"] = value["context_fulfillment_timing"]
     import capo_qconnect.types.context_fulfillment_configuration
 
     out["contextFulfillmentConfiguration"] = (
-        capo_qconnect.types.context_fulfillment_configuration.serialize_json(
+        capo_qconnect.types.context_fulfillment_configuration._serialize_json(
             value["context_fulfillment_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DataConfiguration:
+def _deserialize_json(data: dict) -> DataConfiguration:
     out: DataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("contextFulfillmentTiming") is not None:
         out["context_fulfillment_timing"] = data["contextFulfillmentTiming"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DataConfiguration:
         import capo_qconnect.types.context_fulfillment_configuration
 
         out["context_fulfillment_configuration"] = (
-            capo_qconnect.types.context_fulfillment_configuration.deserialize_json(
+            capo_qconnect.types.context_fulfillment_configuration._deserialize_json(
                 data["contextFulfillmentConfiguration"]
             )
         )

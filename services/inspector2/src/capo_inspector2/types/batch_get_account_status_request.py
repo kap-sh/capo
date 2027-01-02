@@ -14,12 +14,12 @@ class BatchGetAccountStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAccountStatusRequest) -> dict:
+def _serialize_json(value: BatchGetAccountStatusRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_inspector2.types.account_id_set
 
-        out["accountIds"] = capo_inspector2.types.account_id_set.serialize_json(
+        out["accountIds"] = capo_inspector2.types.account_id_set._serialize_json(
             value["account_ids"]
         )
     return out

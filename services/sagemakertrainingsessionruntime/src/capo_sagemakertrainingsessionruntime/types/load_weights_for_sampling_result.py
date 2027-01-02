@@ -8,6 +8,6 @@ class LoadWeightsForSamplingResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoadWeightsForSamplingResult:
+def _deserialize_json(data: dict) -> LoadWeightsForSamplingResult:
     out: LoadWeightsForSamplingResult = {}  # type: ignore[typeddict-item]
     return out

@@ -11,20 +11,20 @@ SqlColumnMetadataList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SqlColumnMetadataList:
+def _deserialize_cbor(data: list) -> SqlColumnMetadataList:
     import capo_context.types.sql_column_metadata
 
     out: SqlColumnMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.sql_column_metadata.deserialize_cbor(item))
+        out.append(capo_context.types.sql_column_metadata._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: SqlColumnMetadataList) -> list[Any]:
+def _redact_sensitive(value: SqlColumnMetadataList) -> list[Any]:
     import capo_context.types.sql_column_metadata
 
     return [
-        capo_context.types.sql_column_metadata.redact_sensitive(item) for item in value
+        capo_context.types.sql_column_metadata._redact_sensitive(item) for item in value
     ]

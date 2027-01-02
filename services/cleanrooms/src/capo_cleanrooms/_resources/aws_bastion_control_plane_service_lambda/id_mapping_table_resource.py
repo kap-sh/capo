@@ -100,7 +100,7 @@ class IdMappingTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIdMappingTable")
         )
         input_: capo_cleanrooms.types.create_id_mapping_table_input.CreateIdMappingTableInput = {
@@ -159,7 +159,7 @@ class IdMappingTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIdMappingTable")
         )
         input_: capo_cleanrooms.types.get_id_mapping_table_input.GetIdMappingTableInput = {
@@ -217,7 +217,7 @@ class IdMappingTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateIdMappingTable")
         )
         input_: capo_cleanrooms.types.update_id_mapping_table_input.UpdateIdMappingTableInput = {
@@ -273,7 +273,7 @@ class IdMappingTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIdMappingTable")
         )
         input_: capo_cleanrooms.types.delete_id_mapping_table_input.DeleteIdMappingTableInput = {
@@ -331,7 +331,7 @@ class IdMappingTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIdMappingTables")
         )
         input_: capo_cleanrooms.types.list_id_mapping_tables_input.ListIdMappingTablesInput = {
@@ -390,7 +390,7 @@ class IdMappingTableResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PopulateIdMappingTable")
         )
         input_: capo_cleanrooms.types.populate_id_mapping_table_input.PopulateIdMappingTableInput = {
@@ -462,7 +462,7 @@ class AsyncIdMappingTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateIdMappingTable")
         )
         input_: capo_cleanrooms.types.create_id_mapping_table_input.CreateIdMappingTableInput = {
@@ -522,7 +522,7 @@ class AsyncIdMappingTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetIdMappingTable")
         )
         input_: capo_cleanrooms.types.get_id_mapping_table_input.GetIdMappingTableInput = {
@@ -581,7 +581,7 @@ class AsyncIdMappingTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateIdMappingTable")
         )
         input_: capo_cleanrooms.types.update_id_mapping_table_input.UpdateIdMappingTableInput = {
@@ -638,7 +638,7 @@ class AsyncIdMappingTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIdMappingTable")
         )
         input_: capo_cleanrooms.types.delete_id_mapping_table_input.DeleteIdMappingTableInput = {
@@ -697,7 +697,7 @@ class AsyncIdMappingTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListIdMappingTables")
         )
         input_: capo_cleanrooms.types.list_id_mapping_tables_input.ListIdMappingTablesInput = {
@@ -757,7 +757,7 @@ class AsyncIdMappingTableResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PopulateIdMappingTable")
         )
         input_: capo_cleanrooms.types.populate_id_mapping_table_input.PopulateIdMappingTableInput = {

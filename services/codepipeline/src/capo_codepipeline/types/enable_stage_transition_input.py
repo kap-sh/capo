@@ -20,14 +20,14 @@ class EnableStageTransitionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnableStageTransitionInput) -> dict:
+def _serialize_aws_json_1_1(value: EnableStageTransitionInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["stageName"] = value["stage_name"]
     import capo_codepipeline.types.stage_transition_type
 
     out["transitionType"] = (
-        capo_codepipeline.types.stage_transition_type.serialize_aws_json_1_1(
+        capo_codepipeline.types.stage_transition_type._serialize_aws_json_1_1(
             value["transition_type"]
         )
     )
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: EnableStageTransitionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnableStageTransitionInput) -> dict:
+def _serialize_cbor(value: EnableStageTransitionInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["stageName"] = value["stage_name"]
     import capo_codepipeline.types.stage_transition_type
 
     out["transitionType"] = (
-        capo_codepipeline.types.stage_transition_type.serialize_cbor(
+        capo_codepipeline.types.stage_transition_type._serialize_cbor(
             value["transition_type"]
         )
     )

@@ -14,25 +14,25 @@ class WeightedRoute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WeightedRoute) -> dict:
+def _serialize_json(value: WeightedRoute) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.target_traffic_split_entries
 
     out["trafficSplit"] = (
-        capo_bedrock_agentcore_control.types.target_traffic_split_entries.serialize_json(
+        capo_bedrock_agentcore_control.types.target_traffic_split_entries._serialize_json(
             value["traffic_split"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> WeightedRoute:
+def _deserialize_json(data: dict) -> WeightedRoute:
     out: WeightedRoute = {}  # type: ignore[typeddict-item]
     if data.get("trafficSplit") is not None:
         import capo_bedrock_agentcore_control.types.target_traffic_split_entries
 
         out["traffic_split"] = (
-            capo_bedrock_agentcore_control.types.target_traffic_split_entries.deserialize_json(
+            capo_bedrock_agentcore_control.types.target_traffic_split_entries._deserialize_json(
                 data["trafficSplit"]
             )
         )
@@ -41,13 +41,13 @@ def deserialize_json(data: dict) -> WeightedRoute:
     return out
 
 
-def redact_sensitive(value: WeightedRoute) -> dict[str, Any]:
+def _redact_sensitive(value: WeightedRoute) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "traffic_split" in value:
         import capo_bedrock_agentcore_control.types.target_traffic_split_entries
 
         out["traffic_split"] = (
-            capo_bedrock_agentcore_control.types.target_traffic_split_entries.redact_sensitive(
+            capo_bedrock_agentcore_control.types.target_traffic_split_entries._redact_sensitive(
                 value["traffic_split"]
             )
         )

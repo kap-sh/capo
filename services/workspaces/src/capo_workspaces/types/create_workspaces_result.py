@@ -19,13 +19,13 @@ class CreateWorkspacesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateWorkspacesResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateWorkspacesResult:
     out: CreateWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedRequests") is not None:
         import capo_workspaces.types.failed_create_workspace_requests
 
         out["failed_requests"] = (
-            capo_workspaces.types.failed_create_workspace_requests.deserialize_aws_json_1_1(
+            capo_workspaces.types.failed_create_workspace_requests._deserialize_aws_json_1_1(
                 data["FailedRequests"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkspacesResult:
         import capo_workspaces.types.workspace_list
 
         out["pending_requests"] = (
-            capo_workspaces.types.workspace_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_list._deserialize_aws_json_1_1(
                 data["PendingRequests"]
             )
         )
@@ -41,20 +41,22 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkspacesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateWorkspacesResult:
+def _deserialize_cbor(data: dict) -> CreateWorkspacesResult:
     out: CreateWorkspacesResult = {}  # type: ignore[typeddict-item]
     if data.get("FailedRequests") is not None:
         import capo_workspaces.types.failed_create_workspace_requests
 
         out["failed_requests"] = (
-            capo_workspaces.types.failed_create_workspace_requests.deserialize_cbor(
+            capo_workspaces.types.failed_create_workspace_requests._deserialize_cbor(
                 data["FailedRequests"]
             )
         )
     if data.get("PendingRequests") is not None:
         import capo_workspaces.types.workspace_list
 
-        out["pending_requests"] = capo_workspaces.types.workspace_list.deserialize_cbor(
-            data["PendingRequests"]
+        out["pending_requests"] = (
+            capo_workspaces.types.workspace_list._deserialize_cbor(
+                data["PendingRequests"]
+            )
         )
     return out

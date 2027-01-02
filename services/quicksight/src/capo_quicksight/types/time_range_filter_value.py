@@ -22,19 +22,19 @@ class TimeRangeFilterValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeRangeFilterValue) -> dict:
+def _serialize_json(value: TimeRangeFilterValue) -> dict:
     out: dict = {}
     if "static_value" in value:
         import capo_quicksight.types.timestamp
 
-        out["StaticValue"] = capo_quicksight.types.timestamp.serialize_json(
+        out["StaticValue"] = capo_quicksight.types.timestamp._serialize_json(
             value["static_value"]
         )
     if "rolling_date" in value:
         import capo_quicksight.types.rolling_date_configuration
 
         out["RollingDate"] = (
-            capo_quicksight.types.rolling_date_configuration.serialize_json(
+            capo_quicksight.types.rolling_date_configuration._serialize_json(
                 value["rolling_date"]
             )
         )
@@ -43,19 +43,19 @@ def serialize_json(value: TimeRangeFilterValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TimeRangeFilterValue:
+def _deserialize_json(data: dict) -> TimeRangeFilterValue:
     out: TimeRangeFilterValue = {}  # type: ignore[typeddict-item]
     if data.get("StaticValue") is not None:
         import capo_quicksight.types.timestamp
 
-        out["static_value"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["static_value"] = capo_quicksight.types.timestamp._deserialize_json(
             data["StaticValue"]
         )
     if data.get("RollingDate") is not None:
         import capo_quicksight.types.rolling_date_configuration
 
         out["rolling_date"] = (
-            capo_quicksight.types.rolling_date_configuration.deserialize_json(
+            capo_quicksight.types.rolling_date_configuration._deserialize_json(
                 data["RollingDate"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_json(data: dict) -> TimeRangeFilterValue:
     return out
 
 
-def redact_sensitive(value: TimeRangeFilterValue) -> dict[str, Any]:
+def _redact_sensitive(value: TimeRangeFilterValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rolling_date" in value:
         import capo_quicksight.types.rolling_date_configuration
 
         out["rolling_date"] = (
-            capo_quicksight.types.rolling_date_configuration.redact_sensitive(
+            capo_quicksight.types.rolling_date_configuration._redact_sensitive(
                 value["rolling_date"]
             )
         )

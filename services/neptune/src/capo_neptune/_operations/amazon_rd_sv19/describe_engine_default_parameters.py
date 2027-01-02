@@ -41,7 +41,7 @@ def handle_response(
 ) -> capo_neptune.types.describe_engine_default_parameters_result.DescribeEngineDefaultParametersResult:
     root = fromstring(response.read())
     result = root.find("DescribeEngineDefaultParametersResult")
-    out: capo_neptune.types.describe_engine_default_parameters_result.DescribeEngineDefaultParametersResult = capo_neptune.types.describe_engine_default_parameters_result.deserialize_query(
+    out: capo_neptune.types.describe_engine_default_parameters_result.DescribeEngineDefaultParametersResult = capo_neptune.types.describe_engine_default_parameters_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -52,7 +52,7 @@ async def async_handle_response(
 ) -> capo_neptune.types.describe_engine_default_parameters_result.DescribeEngineDefaultParametersResult:
     root = fromstring(await response.aread())
     result = root.find("DescribeEngineDefaultParametersResult")
-    out: capo_neptune.types.describe_engine_default_parameters_result.DescribeEngineDefaultParametersResult = capo_neptune.types.describe_engine_default_parameters_result.deserialize_query(
+    out: capo_neptune.types.describe_engine_default_parameters_result.DescribeEngineDefaultParametersResult = capo_neptune.types.describe_engine_default_parameters_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -104,7 +104,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeEngineDefaultParameters"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.describe_engine_default_parameters_message.serialize_query(
+    capo_neptune.types.describe_engine_default_parameters_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

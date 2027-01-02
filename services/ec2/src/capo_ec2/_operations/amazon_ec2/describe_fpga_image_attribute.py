@@ -41,7 +41,7 @@ def handle_response(
 ) -> (
     capo_ec2.types.describe_fpga_image_attribute_result.DescribeFpgaImageAttributeResult
 ):
-    out: capo_ec2.types.describe_fpga_image_attribute_result.DescribeFpgaImageAttributeResult = capo_ec2.types.describe_fpga_image_attribute_result.deserialize_ec2_query(
+    out: capo_ec2.types.describe_fpga_image_attribute_result.DescribeFpgaImageAttributeResult = capo_ec2.types.describe_fpga_image_attribute_result._deserialize_ec2_query(
         fromstring(response.read())
     )
     return out
@@ -52,7 +52,7 @@ async def async_handle_response(
 ) -> (
     capo_ec2.types.describe_fpga_image_attribute_result.DescribeFpgaImageAttributeResult
 ):
-    out: capo_ec2.types.describe_fpga_image_attribute_result.DescribeFpgaImageAttributeResult = capo_ec2.types.describe_fpga_image_attribute_result.deserialize_ec2_query(
+    out: capo_ec2.types.describe_fpga_image_attribute_result.DescribeFpgaImageAttributeResult = capo_ec2.types.describe_fpga_image_attribute_result._deserialize_ec2_query(
         fromstring(await response.aread())
     )
     return out
@@ -104,7 +104,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeFpgaImageAttribute"))
     pairs.append(("Version", "2016-11-15"))
-    capo_ec2.types.describe_fpga_image_attribute_request.serialize_ec2_query(
+    capo_ec2.types.describe_fpga_image_attribute_request._serialize_ec2_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

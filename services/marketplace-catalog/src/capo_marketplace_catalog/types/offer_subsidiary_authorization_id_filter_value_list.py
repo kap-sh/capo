@@ -11,5 +11,5 @@ OfferSubsidiaryAuthorizationIdFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferSubsidiaryAuthorizationIdFilterValueList) -> list:
+def _serialize_json(value: OfferSubsidiaryAuthorizationIdFilterValueList) -> list:
     return list(value)

@@ -33,7 +33,7 @@ class GetDocumentContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDocumentContentRequest) -> dict:
+def _serialize_json(value: GetDocumentContentRequest) -> dict:
     out: dict = {}
     if "media_id" in value:
         out["mediaId"] = value["media_id"]
@@ -41,7 +41,7 @@ def serialize_json(value: GetDocumentContentRequest) -> dict:
         import capo_bedrock_agent_runtime.types.document_output_format
 
         out["outputFormat"] = (
-            capo_bedrock_agent_runtime.types.document_output_format.serialize_json(
+            capo_bedrock_agent_runtime.types.document_output_format._serialize_json(
                 value["output_format"]
             )
         )
@@ -49,14 +49,14 @@ def serialize_json(value: GetDocumentContentRequest) -> dict:
         import capo_bedrock_agent_runtime.types.user_context
 
         out["userContext"] = (
-            capo_bedrock_agent_runtime.types.user_context.serialize_json(
+            capo_bedrock_agent_runtime.types.user_context._serialize_json(
                 value["user_context"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetDocumentContentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetDocumentContentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_context" in value:
         out["user_context"] = "*** Sensitive Data Redacted ***"

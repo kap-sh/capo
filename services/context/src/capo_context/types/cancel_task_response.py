@@ -56,7 +56,7 @@ class CancelTaskResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CancelTaskResponse:
+def _deserialize_cbor(data: dict) -> CancelTaskResponse:
     out: CancelTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> CancelTaskResponse:
     if data.get("type") is not None:
         import capo_context.types.task_type
 
-        out["type"] = capo_context.types.task_type.deserialize_cbor(data["type"])
+        out["type"] = capo_context.types.task_type._deserialize_cbor(data["type"])
     else:
         import typing
 
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> CancelTaskResponse:
     if data.get("status") is not None:
         import capo_context.types.task_status
 
-        out["status"] = capo_context.types.task_status.deserialize_cbor(data["status"])
+        out["status"] = capo_context.types.task_status._deserialize_cbor(data["status"])
     else:
         import typing
 
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> CancelTaskResponse:
     if data.get("createdAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["created_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     else:
@@ -101,7 +101,7 @@ def deserialize_cbor(data: dict) -> CancelTaskResponse:
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -112,7 +112,7 @@ def deserialize_cbor(data: dict) -> CancelTaskResponse:
         import capo_context.types.task_status_reason_code
 
         out["status_reason_code"] = (
-            capo_context.types.task_status_reason_code.deserialize_cbor(
+            capo_context.types.task_status_reason_code._deserialize_cbor(
                 data["statusReasonCode"]
             )
         )
@@ -121,14 +121,14 @@ def deserialize_cbor(data: dict) -> CancelTaskResponse:
     if data.get("statistics") is not None:
         import capo_context.types.task_statistics
 
-        out["statistics"] = capo_context.types.task_statistics.deserialize_cbor(
+        out["statistics"] = capo_context.types.task_statistics._deserialize_cbor(
             data["statistics"]
         )
     if data.get("inputConfiguration") is not None:
         import capo_context.types.task_input_configuration_summary
 
         out["input_configuration"] = (
-            capo_context.types.task_input_configuration_summary.deserialize_cbor(
+            capo_context.types.task_input_configuration_summary._deserialize_cbor(
                 data["inputConfiguration"]
             )
         )
@@ -137,13 +137,13 @@ def deserialize_cbor(data: dict) -> CancelTaskResponse:
     if data.get("outputs") is not None:
         import capo_context.types.task_output_list
 
-        out["outputs"] = capo_context.types.task_output_list.deserialize_cbor(
+        out["outputs"] = capo_context.types.task_output_list._deserialize_cbor(
             data["outputs"]
         )
     return out
 
 
-def redact_sensitive(value: CancelTaskResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CancelTaskResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -153,7 +153,7 @@ def redact_sensitive(value: CancelTaskResponse) -> dict[str, Any]:
         import capo_context.types.task_input_configuration_summary
 
         out["input_configuration"] = (
-            capo_context.types.task_input_configuration_summary.redact_sensitive(
+            capo_context.types.task_input_configuration_summary._redact_sensitive(
                 value["input_configuration"]
             )
         )

@@ -10,5 +10,5 @@ EventNotificationResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventNotificationResourceType) -> str:
+def _serialize_json(value: EventNotificationResourceType) -> str:
     return value

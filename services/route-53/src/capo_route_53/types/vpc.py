@@ -18,25 +18,25 @@ class VPC(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: VPC, parent: Element, tag: str) -> None:
+def _serialize_xml(value: VPC, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "vpc_region" in value:
         import capo_route_53.types.vpc_region
 
-        capo_route_53.types.vpc_region.serialize_xml(
+        capo_route_53.types.vpc_region._serialize_xml(
             value["vpc_region"], el, "VPCRegion"
         )
     if "vpc_id" in value:
         SubElement(el, "VPCId").text = str(value["vpc_id"])
 
 
-def deserialize_xml(el: Element) -> VPC:
+def _deserialize_xml(el: Element) -> VPC:
     out: VPC = {}  # type: ignore[typeddict-item]
     child_vpc_region = el.find("VPCRegion")
     if child_vpc_region is not None:
         import capo_route_53.types.vpc_region
 
-        out["vpc_region"] = capo_route_53.types.vpc_region.deserialize_xml(
+        out["vpc_region"] = capo_route_53.types.vpc_region._deserialize_xml(
             child_vpc_region
         )
     child_vpc_id = el.find("VPCId")

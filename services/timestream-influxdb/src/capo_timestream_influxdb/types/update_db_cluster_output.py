@@ -16,13 +16,13 @@ class UpdateDbClusterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateDbClusterOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateDbClusterOutput:
     out: UpdateDbClusterOutput = {}  # type: ignore[typeddict-item]
     if data.get("dbClusterStatus") is not None:
         import capo_timestream_influxdb.types.cluster_status
 
         out["db_cluster_status"] = (
-            capo_timestream_influxdb.types.cluster_status.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.cluster_status._deserialize_aws_json_1_0(
                 data["dbClusterStatus"]
             )
         )

@@ -24,7 +24,7 @@ class OpportunitySearchProject(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchProject:
+def _deserialize_aws_json_1_0(data: dict) -> OpportunitySearchProject:
     out: OpportunitySearchProject = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchProject:
         import capo_partnercentral_selling.types.apn_programs
 
         out["apn_programs"] = (
-            capo_partnercentral_selling.types.apn_programs.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.apn_programs._deserialize_aws_json_1_0(
                 data["ApnPrograms"]
             )
         )
@@ -40,14 +40,14 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchProject:
         import capo_partnercentral_selling.types.opportunity_search_expected_customer_spend_list
 
         out["expected_customer_spend"] = (
-            capo_partnercentral_selling.types.opportunity_search_expected_customer_spend_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_search_expected_customer_spend_list._deserialize_aws_json_1_0(
                 data["ExpectedCustomerSpend"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OpportunitySearchProject) -> dict[str, Any]:
+def _redact_sensitive(value: OpportunitySearchProject) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"
@@ -55,7 +55,7 @@ def redact_sensitive(value: OpportunitySearchProject) -> dict[str, Any]:
         import capo_partnercentral_selling.types.opportunity_search_expected_customer_spend_list
 
         out["expected_customer_spend"] = (
-            capo_partnercentral_selling.types.opportunity_search_expected_customer_spend_list.redact_sensitive(
+            capo_partnercentral_selling.types.opportunity_search_expected_customer_spend_list._redact_sensitive(
                 value["expected_customer_spend"]
             )
         )

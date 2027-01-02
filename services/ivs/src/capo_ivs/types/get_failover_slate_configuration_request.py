@@ -14,7 +14,7 @@ class GetFailoverSlateConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFailoverSlateConfigurationRequest) -> dict:
+def _serialize_json(value: GetFailoverSlateConfigurationRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

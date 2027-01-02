@@ -18,7 +18,7 @@ class ListServiceViewsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListServiceViewsOutput:
+def _deserialize_json(data: dict) -> ListServiceViewsOutput:
     out: ListServiceViewsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ListServiceViewsOutput:
         import capo_resource_explorer_2.types.service_view_arn_list
 
         out["service_views"] = (
-            capo_resource_explorer_2.types.service_view_arn_list.deserialize_json(
+            capo_resource_explorer_2.types.service_view_arn_list._deserialize_json(
                 data["ServiceViews"]
             )
         )

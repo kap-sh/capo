@@ -19,7 +19,7 @@ class NatRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NatRuleRequest) -> dict:
+def _serialize_json(value: NatRuleRequest) -> dict:
     out: dict = {}
     out["RuleNumber"] = value["rule_number"]
     out["MatchSourceCidr"] = value["match_source_cidr"]

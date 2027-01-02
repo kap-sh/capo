@@ -16,13 +16,13 @@ class BatchDeleteMemoryRecordsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteMemoryRecordsOutput:
+def _deserialize_json(data: dict) -> BatchDeleteMemoryRecordsOutput:
     out: BatchDeleteMemoryRecordsOutput = {}  # type: ignore[typeddict-item]
     if data.get("successfulRecords") is not None:
         import capo_bedrock_agentcore.types.memory_records_output_list
 
         out["successful_records"] = (
-            capo_bedrock_agentcore.types.memory_records_output_list.deserialize_json(
+            capo_bedrock_agentcore.types.memory_records_output_list._deserialize_json(
                 data["successfulRecords"]
             )
         )
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> BatchDeleteMemoryRecordsOutput:
         import capo_bedrock_agentcore.types.memory_records_output_list
 
         out["failed_records"] = (
-            capo_bedrock_agentcore.types.memory_records_output_list.deserialize_json(
+            capo_bedrock_agentcore.types.memory_records_output_list._deserialize_json(
                 data["failedRecords"]
             )
         )

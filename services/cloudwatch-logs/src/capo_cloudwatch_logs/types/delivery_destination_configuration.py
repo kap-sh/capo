@@ -14,13 +14,13 @@ class DeliveryDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeliveryDestinationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DeliveryDestinationConfiguration) -> dict:
     out: dict = {}
     out["destinationResourceArn"] = value["destination_resource_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeliveryDestinationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DeliveryDestinationConfiguration:
     out: DeliveryDestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationResourceArn") is not None:
         out["destination_resource_arn"] = data["destinationResourceArn"]

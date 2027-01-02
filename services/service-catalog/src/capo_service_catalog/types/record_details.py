@@ -9,7 +9,7 @@ RecordDetails: TypeAlias = list["capo_service_catalog.types.record_detail.Record
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RecordDetails:
+def _deserialize_aws_json_1_1(data: list) -> RecordDetails:
     import capo_service_catalog.types.record_detail
 
     out: RecordDetails = []
@@ -17,18 +17,18 @@ def deserialize_aws_json_1_1(data: list) -> RecordDetails:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.record_detail.deserialize_aws_json_1_1(item)
+            capo_service_catalog.types.record_detail._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RecordDetails:
+def _deserialize_cbor(data: list) -> RecordDetails:
     import capo_service_catalog.types.record_detail
 
     out: RecordDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_service_catalog.types.record_detail.deserialize_cbor(item))
+        out.append(capo_service_catalog.types.record_detail._deserialize_cbor(item))
     return out

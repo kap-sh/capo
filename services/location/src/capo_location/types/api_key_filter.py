@@ -14,7 +14,7 @@ class ApiKeyFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKeyFilter) -> dict:
+def _serialize_json(value: ApiKeyFilter) -> dict:
     out: dict = {}
     if "key_status" in value:
         out["KeyStatus"] = value["key_status"]

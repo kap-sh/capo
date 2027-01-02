@@ -28,19 +28,19 @@ class AnalyticsNumberFilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsNumberFilterCondition) -> dict:
+def _serialize_json(value: AnalyticsNumberFilterCondition) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_connect.types.analytics_number_condition_comparison
 
     out["Comparison"] = (
-        capo_connect.types.analytics_number_condition_comparison.serialize_json(
+        capo_connect.types.analytics_number_condition_comparison._serialize_json(
             value["comparison"]
         )
     )
     import capo_connect.types.analytics_widget_double_list
 
-    out["Values"] = capo_connect.types.analytics_widget_double_list.serialize_json(
+    out["Values"] = capo_connect.types.analytics_widget_double_list._serialize_json(
         value["values"]
     )
     if "filter_key_type" in value:
@@ -48,13 +48,13 @@ def serialize_json(value: AnalyticsNumberFilterCondition) -> dict:
     if "unit" in value:
         import capo_connect.types.analytics_widget_unit
 
-        out["Unit"] = capo_connect.types.analytics_widget_unit.serialize_json(
+        out["Unit"] = capo_connect.types.analytics_widget_unit._serialize_json(
             value["unit"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsNumberFilterCondition:
+def _deserialize_json(data: dict) -> AnalyticsNumberFilterCondition:
     out: AnalyticsNumberFilterCondition = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> AnalyticsNumberFilterCondition:
         import capo_connect.types.analytics_number_condition_comparison
 
         out["comparison"] = (
-            capo_connect.types.analytics_number_condition_comparison.deserialize_json(
+            capo_connect.types.analytics_number_condition_comparison._deserialize_json(
                 data["Comparison"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> AnalyticsNumberFilterCondition:
         import capo_connect.types.analytics_widget_double_list
 
         out["values"] = (
-            capo_connect.types.analytics_widget_double_list.deserialize_json(
+            capo_connect.types.analytics_widget_double_list._deserialize_json(
                 data["Values"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AnalyticsNumberFilterCondition:
     if data.get("Unit") is not None:
         import capo_connect.types.analytics_widget_unit
 
-        out["unit"] = capo_connect.types.analytics_widget_unit.deserialize_json(
+        out["unit"] = capo_connect.types.analytics_widget_unit._deserialize_json(
             data["Unit"]
         )
     return out

@@ -14,14 +14,14 @@ class AwsNetworkFirewallFirewallSubnetMappingsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsNetworkFirewallFirewallSubnetMappingsDetails) -> dict:
+def _serialize_json(value: AwsNetworkFirewallFirewallSubnetMappingsDetails) -> dict:
     out: dict = {}
     if "subnet_id" in value:
         out["SubnetId"] = value["subnet_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsNetworkFirewallFirewallSubnetMappingsDetails:
+def _deserialize_json(data: dict) -> AwsNetworkFirewallFirewallSubnetMappingsDetails:
     out: AwsNetworkFirewallFirewallSubnetMappingsDetails = {}  # type: ignore[typeddict-item]
     if data.get("SubnetId") is not None:
         out["subnet_id"] = data["SubnetId"]

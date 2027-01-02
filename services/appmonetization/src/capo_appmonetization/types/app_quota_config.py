@@ -26,7 +26,7 @@ AppQuotaConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppQuotaConfig) -> dict:
+def _serialize_json(value: AppQuotaConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AppQuotaConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,13 +35,13 @@ def serialize_json(value: AppQuotaConfig) -> dict:
         import capo_appmonetization.types.app_quota
 
         return {
-            "flat": capo_appmonetization.types.app_quota.serialize_json(value["flat"])
+            "flat": capo_appmonetization.types.app_quota._serialize_json(value["flat"])
         }
     elif "tiered" in value:
         import capo_appmonetization.types.app_tiered_quota
 
         return {
-            "tiered": capo_appmonetization.types.app_tiered_quota.serialize_json(
+            "tiered": capo_appmonetization.types.app_tiered_quota._serialize_json(
                 value["tiered"]
             )
         }
@@ -49,18 +49,18 @@ def serialize_json(value: AppQuotaConfig) -> dict:
         raise SerializationError("AppQuotaConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> AppQuotaConfig:
+def _deserialize_json(data: dict) -> AppQuotaConfig:
     if data.get("flat") is not None:
         import capo_appmonetization.types.app_quota
 
         return {
-            "flat": capo_appmonetization.types.app_quota.deserialize_json(data["flat"])
+            "flat": capo_appmonetization.types.app_quota._deserialize_json(data["flat"])
         }
     elif data.get("tiered") is not None:
         import capo_appmonetization.types.app_tiered_quota
 
         return {
-            "tiered": capo_appmonetization.types.app_tiered_quota.deserialize_json(
+            "tiered": capo_appmonetization.types.app_tiered_quota._deserialize_json(
                 data["tiered"]
             )
         }

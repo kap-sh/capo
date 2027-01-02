@@ -24,12 +24,12 @@ ServiceQuotaExceededExceptionReason: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceQuotaExceededExceptionReason:
+def _deserialize_json(data: dict) -> ServiceQuotaExceededExceptionReason:
     if data.get("AttachedFileServiceQuotaExceededExceptionReason") is not None:
         import capo_connect.types.attached_file_service_quota_exceeded_exception_reason
 
         return {
-            "AttachedFileServiceQuotaExceededExceptionReason": capo_connect.types.attached_file_service_quota_exceeded_exception_reason.deserialize_json(
+            "AttachedFileServiceQuotaExceededExceptionReason": capo_connect.types.attached_file_service_quota_exceeded_exception_reason._deserialize_json(
                 data["AttachedFileServiceQuotaExceededExceptionReason"]
             )
         }

@@ -11,30 +11,30 @@ ProfileRecommendations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileRecommendations) -> list:
+def _serialize_json(value: ProfileRecommendations) -> list:
     import capo_qconnect.types.profile_recommendation
 
     out: list = []
     for item in value:
-        out.append(capo_qconnect.types.profile_recommendation.serialize_json(item))
+        out.append(capo_qconnect.types.profile_recommendation._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ProfileRecommendations:
+def _deserialize_json(data: list) -> ProfileRecommendations:
     import capo_qconnect.types.profile_recommendation
 
     out: ProfileRecommendations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.profile_recommendation.deserialize_json(item))
+        out.append(capo_qconnect.types.profile_recommendation._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ProfileRecommendations) -> list[Any]:
+def _redact_sensitive(value: ProfileRecommendations) -> list[Any]:
     import capo_qconnect.types.profile_recommendation
 
     return [
-        capo_qconnect.types.profile_recommendation.redact_sensitive(item)
+        capo_qconnect.types.profile_recommendation._redact_sensitive(item)
         for item in value
     ]

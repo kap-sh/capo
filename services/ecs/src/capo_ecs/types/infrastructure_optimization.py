@@ -14,14 +14,14 @@ class InfrastructureOptimization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InfrastructureOptimization) -> dict:
+def _serialize_aws_json_1_1(value: InfrastructureOptimization) -> dict:
     out: dict = {}
     if "scale_in_after" in value:
         out["scaleInAfter"] = value["scale_in_after"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InfrastructureOptimization:
+def _deserialize_aws_json_1_1(data: dict) -> InfrastructureOptimization:
     out: InfrastructureOptimization = {}  # type: ignore[typeddict-item]
     if data.get("scaleInAfter") is not None:
         out["scale_in_after"] = data["scaleInAfter"]

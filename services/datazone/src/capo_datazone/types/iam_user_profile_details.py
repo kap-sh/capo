@@ -15,7 +15,7 @@ class IamUserProfileDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IamUserProfileDetails:
+def _deserialize_json(data: dict) -> IamUserProfileDetails:
     out: IamUserProfileDetails = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

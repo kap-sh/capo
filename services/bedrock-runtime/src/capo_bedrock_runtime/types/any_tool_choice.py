@@ -8,6 +8,6 @@ class AnyToolChoice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnyToolChoice) -> dict:
+def _serialize_json(value: AnyToolChoice) -> dict:
     out: dict = {}
     return out

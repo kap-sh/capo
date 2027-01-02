@@ -11,21 +11,21 @@ MetricFiltersV2List: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricFiltersV2List) -> list:
+def _serialize_json(value: MetricFiltersV2List) -> list:
     import capo_connect.types.metric_filter_v2
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.metric_filter_v2.serialize_json(item))
+        out.append(capo_connect.types.metric_filter_v2._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> MetricFiltersV2List:
+def _deserialize_json(data: list) -> MetricFiltersV2List:
     import capo_connect.types.metric_filter_v2
 
     out: MetricFiltersV2List = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.metric_filter_v2.deserialize_json(item))
+        out.append(capo_connect.types.metric_filter_v2._deserialize_json(item))
     return out

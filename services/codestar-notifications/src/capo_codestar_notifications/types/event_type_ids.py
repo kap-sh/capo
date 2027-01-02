@@ -11,5 +11,5 @@ EventTypeIds: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventTypeIds) -> list:
+def _serialize_json(value: EventTypeIds) -> list:
     return list(value)

@@ -17,6 +17,6 @@ class DeleteGlossaryTermInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGlossaryTermInput) -> dict:
+def _serialize_json(value: DeleteGlossaryTermInput) -> dict:
     out: dict = {}
     return out

@@ -29,7 +29,7 @@ class ReferenceDataSourceUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReferenceDataSourceUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ReferenceDataSourceUpdate) -> dict:
     out: dict = {}
     out["ReferenceId"] = value["reference_id"]
     if "table_name_update" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ReferenceDataSourceUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.s3_reference_data_source_update
 
         out["S3ReferenceDataSourceUpdate"] = (
-            capo_kinesis_analytics_v2.types.s3_reference_data_source_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_reference_data_source_update._serialize_aws_json_1_1(
                 value["s3_reference_data_source_update"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: ReferenceDataSourceUpdate) -> dict:
         import capo_kinesis_analytics_v2.types.source_schema
 
         out["ReferenceSchemaUpdate"] = (
-            capo_kinesis_analytics_v2.types.source_schema.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.source_schema._serialize_aws_json_1_1(
                 value["reference_schema_update"]
             )
         )

@@ -17,7 +17,7 @@ class DescribeSpeakerEnrollmentJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeSpeakerEnrollmentJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeSpeakerEnrollmentJobRequest) -> dict:
     out: dict = {}
     out["DomainId"] = value["domain_id"]
     out["JobId"] = value["job_id"]

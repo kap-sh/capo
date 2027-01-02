@@ -14,7 +14,7 @@ class DeleteDatasetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteDatasetRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteDatasetRequest) -> dict:
     out: dict = {}
     out["DatasetName"] = value["dataset_name"]
     return out

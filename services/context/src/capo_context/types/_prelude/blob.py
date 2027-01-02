@@ -2,5 +2,5 @@
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: bytes) -> bytes:
+def _deserialize_cbor(data: bytes) -> bytes:
     return data

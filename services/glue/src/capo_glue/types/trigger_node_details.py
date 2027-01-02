@@ -14,12 +14,12 @@ class TriggerNodeDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TriggerNodeDetails:
+def _deserialize_aws_json_1_1(data: dict) -> TriggerNodeDetails:
     out: TriggerNodeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Trigger") is not None:
         import capo_glue.types.trigger
 
-        out["trigger"] = capo_glue.types.trigger.deserialize_aws_json_1_1(
+        out["trigger"] = capo_glue.types.trigger._deserialize_aws_json_1_1(
             data["Trigger"]
         )
     return out

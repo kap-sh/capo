@@ -22,6 +22,6 @@ class ListScheduleGroupsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListScheduleGroupsInput) -> dict:
+def _serialize_json(value: ListScheduleGroupsInput) -> dict:
     out: dict = {}
     return out

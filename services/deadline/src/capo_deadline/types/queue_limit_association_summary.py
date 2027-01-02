@@ -34,7 +34,7 @@ class QueueLimitAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueueLimitAssociationSummary:
+def _deserialize_json(data: dict) -> QueueLimitAssociationSummary:
     out: QueueLimitAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("queueId") is not None:
         out["queue_id"] = data["queueId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> QueueLimitAssociationSummary:
         import capo_deadline.types.queue_limit_association_status
 
         out["status"] = (
-            capo_deadline.types.queue_limit_association_status.deserialize_json(
+            capo_deadline.types.queue_limit_association_status._deserialize_json(
                 data["status"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> QueueLimitAssociationSummary:
     if data.get("createdAt") is not None:
         import capo_deadline.types.created_at
 
-        out["created_at"] = capo_deadline.types.created_at.deserialize_json(
+        out["created_at"] = capo_deadline.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> QueueLimitAssociationSummary:
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:

@@ -19,7 +19,7 @@ class InstancePlacementConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstancePlacementConfig) -> dict:
+def _serialize_aws_json_1_1(value: InstancePlacementConfig) -> dict:
     out: dict = {}
     if "enable_multiple_jobs" in value:
         out["EnableMultipleJobs"] = value["enable_multiple_jobs"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: InstancePlacementConfig) -> dict:
         import capo_sagemaker.types.placement_specifications
 
         out["PlacementSpecifications"] = (
-            capo_sagemaker.types.placement_specifications.serialize_aws_json_1_1(
+            capo_sagemaker.types.placement_specifications._serialize_aws_json_1_1(
                 value["placement_specifications"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InstancePlacementConfig:
+def _deserialize_aws_json_1_1(data: dict) -> InstancePlacementConfig:
     out: InstancePlacementConfig = {}  # type: ignore[typeddict-item]
     if data.get("EnableMultipleJobs") is not None:
         out["enable_multiple_jobs"] = data["EnableMultipleJobs"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstancePlacementConfig:
         import capo_sagemaker.types.placement_specifications
 
         out["placement_specifications"] = (
-            capo_sagemaker.types.placement_specifications.deserialize_aws_json_1_1(
+            capo_sagemaker.types.placement_specifications._deserialize_aws_json_1_1(
                 data["PlacementSpecifications"]
             )
         )

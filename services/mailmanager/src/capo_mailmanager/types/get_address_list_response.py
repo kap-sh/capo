@@ -26,7 +26,7 @@ class GetAddressListResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetAddressListResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetAddressListResponse:
     out: GetAddressListResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddressListId") is not None:
         out["address_list_id"] = data["AddressListId"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetAddressListResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetAddressListResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetAddressListResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAddressListResponse:
+def _deserialize_cbor(data: dict) -> GetAddressListResponse:
     out: GetAddressListResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddressListId") is not None:
         out["address_list_id"] = data["AddressListId"]
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> GetAddressListResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedTimestamp"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_cbor(data: dict) -> GetAddressListResponse:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["LastUpdatedTimestamp"]
             )
         )

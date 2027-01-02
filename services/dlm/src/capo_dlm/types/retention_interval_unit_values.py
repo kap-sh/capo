@@ -11,9 +11,9 @@ RetentionIntervalUnitValues: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetentionIntervalUnitValues) -> str:
+def _serialize_json(value: RetentionIntervalUnitValues) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RetentionIntervalUnitValues:
+def _deserialize_json(data: str) -> RetentionIntervalUnitValues:
     return cast(RetentionIntervalUnitValues, data)

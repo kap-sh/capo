@@ -11,9 +11,9 @@ SharePointVersion: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SharePointVersion) -> str:
+def _serialize_aws_json_1_1(value: SharePointVersion) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SharePointVersion:
+def _deserialize_aws_json_1_1(data: str) -> SharePointVersion:
     return cast(SharePointVersion, data)

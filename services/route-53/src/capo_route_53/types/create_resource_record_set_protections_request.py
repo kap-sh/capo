@@ -19,12 +19,12 @@ class CreateResourceRecordSetProtectionsRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateResourceRecordSetProtectionsRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_route_53.types.resource_record_set_protection_config_batch
 
-    capo_route_53.types.resource_record_set_protection_config_batch.serialize_xml(
+    capo_route_53.types.resource_record_set_protection_config_batch._serialize_xml(
         value["protections"], el, "Protections"
     )

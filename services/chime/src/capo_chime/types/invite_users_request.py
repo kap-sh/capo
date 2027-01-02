@@ -20,26 +20,26 @@ class InviteUsersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InviteUsersRequest) -> dict:
+def _serialize_json(value: InviteUsersRequest) -> dict:
     out: dict = {}
     import capo_chime.types.user_email_list
 
-    out["UserEmailList"] = capo_chime.types.user_email_list.serialize_json(
+    out["UserEmailList"] = capo_chime.types.user_email_list._serialize_json(
         value["user_email_list"]
     )
     if "user_type" in value:
         import capo_chime.types.user_type
 
-        out["UserType"] = capo_chime.types.user_type.serialize_json(value["user_type"])
+        out["UserType"] = capo_chime.types.user_type._serialize_json(value["user_type"])
     return out
 
 
-def redact_sensitive(value: InviteUsersRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InviteUsersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_email_list" in value:
         import capo_chime.types.user_email_list
 
-        out["user_email_list"] = capo_chime.types.user_email_list.redact_sensitive(
+        out["user_email_list"] = capo_chime.types.user_email_list._redact_sensitive(
             value["user_email_list"]
         )
     return out

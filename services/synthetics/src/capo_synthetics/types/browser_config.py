@@ -14,23 +14,23 @@ class BrowserConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrowserConfig) -> dict:
+def _serialize_json(value: BrowserConfig) -> dict:
     out: dict = {}
     if "browser_type" in value:
         import capo_synthetics.types.browser_type
 
-        out["BrowserType"] = capo_synthetics.types.browser_type.serialize_json(
+        out["BrowserType"] = capo_synthetics.types.browser_type._serialize_json(
             value["browser_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BrowserConfig:
+def _deserialize_json(data: dict) -> BrowserConfig:
     out: BrowserConfig = {}  # type: ignore[typeddict-item]
     if data.get("BrowserType") is not None:
         import capo_synthetics.types.browser_type
 
-        out["browser_type"] = capo_synthetics.types.browser_type.deserialize_json(
+        out["browser_type"] = capo_synthetics.types.browser_type._deserialize_json(
             data["BrowserType"]
         )
     return out

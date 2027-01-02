@@ -31,7 +31,7 @@ class AlternateMedia(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlternateMedia) -> dict:
+def _serialize_json(value: AlternateMedia) -> dict:
     out: dict = {}
     if "source_location_name" in value:
         out["SourceLocationName"] = value["source_location_name"]
@@ -42,7 +42,7 @@ def serialize_json(value: AlternateMedia) -> dict:
     if "clip_range" in value:
         import capo_mediatailor.types.clip_range
 
-        out["ClipRange"] = capo_mediatailor.types.clip_range.serialize_json(
+        out["ClipRange"] = capo_mediatailor.types.clip_range._serialize_json(
             value["clip_range"]
         )
     if "scheduled_start_time_millis" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: AlternateMedia) -> dict:
     if "ad_breaks" in value:
         import capo_mediatailor.types.__list_of_ad_break
 
-        out["AdBreaks"] = capo_mediatailor.types.__list_of_ad_break.serialize_json(
+        out["AdBreaks"] = capo_mediatailor.types.__list_of_ad_break._serialize_json(
             value["ad_breaks"]
         )
     if "duration_millis" in value:
@@ -58,13 +58,13 @@ def serialize_json(value: AlternateMedia) -> dict:
     if "scte35_markers" in value:
         import capo_mediatailor.types.scte35_markers
 
-        out["Scte35Markers"] = capo_mediatailor.types.scte35_markers.serialize_json(
+        out["Scte35Markers"] = capo_mediatailor.types.scte35_markers._serialize_json(
             value["scte35_markers"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AlternateMedia:
+def _deserialize_json(data: dict) -> AlternateMedia:
     out: AlternateMedia = {}  # type: ignore[typeddict-item]
     if data.get("SourceLocationName") is not None:
         out["source_location_name"] = data["SourceLocationName"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> AlternateMedia:
     if data.get("ClipRange") is not None:
         import capo_mediatailor.types.clip_range
 
-        out["clip_range"] = capo_mediatailor.types.clip_range.deserialize_json(
+        out["clip_range"] = capo_mediatailor.types.clip_range._deserialize_json(
             data["ClipRange"]
         )
     if data.get("ScheduledStartTimeMillis") is not None:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> AlternateMedia:
     if data.get("AdBreaks") is not None:
         import capo_mediatailor.types.__list_of_ad_break
 
-        out["ad_breaks"] = capo_mediatailor.types.__list_of_ad_break.deserialize_json(
+        out["ad_breaks"] = capo_mediatailor.types.__list_of_ad_break._deserialize_json(
             data["AdBreaks"]
         )
     if data.get("DurationMillis") is not None:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> AlternateMedia:
     if data.get("Scte35Markers") is not None:
         import capo_mediatailor.types.scte35_markers
 
-        out["scte35_markers"] = capo_mediatailor.types.scte35_markers.deserialize_json(
+        out["scte35_markers"] = capo_mediatailor.types.scte35_markers._deserialize_json(
             data["Scte35Markers"]
         )
     return out

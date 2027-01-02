@@ -16,7 +16,7 @@ class HlsId3SegmentTaggingScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsId3SegmentTaggingScheduleActionSettings) -> dict:
+def _serialize_json(value: HlsId3SegmentTaggingScheduleActionSettings) -> dict:
     out: dict = {}
     if "tag" in value:
         out["tag"] = value["tag"]
@@ -25,7 +25,7 @@ def serialize_json(value: HlsId3SegmentTaggingScheduleActionSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HlsId3SegmentTaggingScheduleActionSettings:
+def _deserialize_json(data: dict) -> HlsId3SegmentTaggingScheduleActionSettings:
     out: HlsId3SegmentTaggingScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("tag") is not None:
         out["tag"] = data["tag"]

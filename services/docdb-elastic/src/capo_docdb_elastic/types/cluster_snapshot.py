@@ -36,12 +36,12 @@ class ClusterSnapshot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterSnapshot:
+def _deserialize_json(data: dict) -> ClusterSnapshot:
     out: ClusterSnapshot = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:
         import capo_docdb_elastic.types.string_list
 
-        out["subnet_ids"] = capo_docdb_elastic.types.string_list.deserialize_json(
+        out["subnet_ids"] = capo_docdb_elastic.types.string_list._deserialize_json(
             data["subnetIds"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ClusterSnapshot:
         import capo_docdb_elastic.types.string_list
 
         out["vpc_security_group_ids"] = (
-            capo_docdb_elastic.types.string_list.deserialize_json(
+            capo_docdb_elastic.types.string_list._deserialize_json(
                 data["vpcSecurityGroupIds"]
             )
         )

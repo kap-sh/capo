@@ -17,14 +17,14 @@ class CreateSnapshotCopyGrantResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateSnapshotCopyGrantResult:
+def _deserialize_query(el: Element) -> CreateSnapshotCopyGrantResult:
     out: CreateSnapshotCopyGrantResult = {}  # type: ignore[typeddict-item]
     child_snapshot_copy_grant = el.find("SnapshotCopyGrant")
     if child_snapshot_copy_grant is not None:
         import capo_redshift.types.snapshot_copy_grant
 
         out["snapshot_copy_grant"] = (
-            capo_redshift.types.snapshot_copy_grant.deserialize_query(
+            capo_redshift.types.snapshot_copy_grant._deserialize_query(
                 child_snapshot_copy_grant
             )
         )

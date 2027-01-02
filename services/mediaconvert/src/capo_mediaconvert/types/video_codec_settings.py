@@ -66,168 +66,170 @@ class VideoCodecSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoCodecSettings) -> dict:
+def _serialize_json(value: VideoCodecSettings) -> dict:
     out: dict = {}
     if "av1_settings" in value:
         import capo_mediaconvert.types.av1_settings
 
-        out["av1Settings"] = capo_mediaconvert.types.av1_settings.serialize_json(
+        out["av1Settings"] = capo_mediaconvert.types.av1_settings._serialize_json(
             value["av1_settings"]
         )
     if "avc_intra_settings" in value:
         import capo_mediaconvert.types.avc_intra_settings
 
         out["avcIntraSettings"] = (
-            capo_mediaconvert.types.avc_intra_settings.serialize_json(
+            capo_mediaconvert.types.avc_intra_settings._serialize_json(
                 value["avc_intra_settings"]
             )
         )
     if "codec" in value:
         import capo_mediaconvert.types.video_codec
 
-        out["codec"] = capo_mediaconvert.types.video_codec.serialize_json(
+        out["codec"] = capo_mediaconvert.types.video_codec._serialize_json(
             value["codec"]
         )
     if "frame_capture_settings" in value:
         import capo_mediaconvert.types.frame_capture_settings
 
         out["frameCaptureSettings"] = (
-            capo_mediaconvert.types.frame_capture_settings.serialize_json(
+            capo_mediaconvert.types.frame_capture_settings._serialize_json(
                 value["frame_capture_settings"]
             )
         )
     if "gif_settings" in value:
         import capo_mediaconvert.types.gif_settings
 
-        out["gifSettings"] = capo_mediaconvert.types.gif_settings.serialize_json(
+        out["gifSettings"] = capo_mediaconvert.types.gif_settings._serialize_json(
             value["gif_settings"]
         )
     if "h264_settings" in value:
         import capo_mediaconvert.types.h264_settings
 
-        out["h264Settings"] = capo_mediaconvert.types.h264_settings.serialize_json(
+        out["h264Settings"] = capo_mediaconvert.types.h264_settings._serialize_json(
             value["h264_settings"]
         )
     if "h265_settings" in value:
         import capo_mediaconvert.types.h265_settings
 
-        out["h265Settings"] = capo_mediaconvert.types.h265_settings.serialize_json(
+        out["h265Settings"] = capo_mediaconvert.types.h265_settings._serialize_json(
             value["h265_settings"]
         )
     if "mpeg2_settings" in value:
         import capo_mediaconvert.types.mpeg2_settings
 
-        out["mpeg2Settings"] = capo_mediaconvert.types.mpeg2_settings.serialize_json(
+        out["mpeg2Settings"] = capo_mediaconvert.types.mpeg2_settings._serialize_json(
             value["mpeg2_settings"]
         )
     if "passthrough_settings" in value:
         import capo_mediaconvert.types.passthrough_settings
 
         out["passthroughSettings"] = (
-            capo_mediaconvert.types.passthrough_settings.serialize_json(
+            capo_mediaconvert.types.passthrough_settings._serialize_json(
                 value["passthrough_settings"]
             )
         )
     if "prores_settings" in value:
         import capo_mediaconvert.types.prores_settings
 
-        out["proresSettings"] = capo_mediaconvert.types.prores_settings.serialize_json(
+        out["proresSettings"] = capo_mediaconvert.types.prores_settings._serialize_json(
             value["prores_settings"]
         )
     if "uncompressed_settings" in value:
         import capo_mediaconvert.types.uncompressed_settings
 
         out["uncompressedSettings"] = (
-            capo_mediaconvert.types.uncompressed_settings.serialize_json(
+            capo_mediaconvert.types.uncompressed_settings._serialize_json(
                 value["uncompressed_settings"]
             )
         )
     if "vc3_settings" in value:
         import capo_mediaconvert.types.vc3_settings
 
-        out["vc3Settings"] = capo_mediaconvert.types.vc3_settings.serialize_json(
+        out["vc3Settings"] = capo_mediaconvert.types.vc3_settings._serialize_json(
             value["vc3_settings"]
         )
     if "vp8_settings" in value:
         import capo_mediaconvert.types.vp8_settings
 
-        out["vp8Settings"] = capo_mediaconvert.types.vp8_settings.serialize_json(
+        out["vp8Settings"] = capo_mediaconvert.types.vp8_settings._serialize_json(
             value["vp8_settings"]
         )
     if "vp9_settings" in value:
         import capo_mediaconvert.types.vp9_settings
 
-        out["vp9Settings"] = capo_mediaconvert.types.vp9_settings.serialize_json(
+        out["vp9Settings"] = capo_mediaconvert.types.vp9_settings._serialize_json(
             value["vp9_settings"]
         )
     if "xavc_settings" in value:
         import capo_mediaconvert.types.xavc_settings
 
-        out["xavcSettings"] = capo_mediaconvert.types.xavc_settings.serialize_json(
+        out["xavcSettings"] = capo_mediaconvert.types.xavc_settings._serialize_json(
             value["xavc_settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoCodecSettings:
+def _deserialize_json(data: dict) -> VideoCodecSettings:
     out: VideoCodecSettings = {}  # type: ignore[typeddict-item]
     if data.get("av1Settings") is not None:
         import capo_mediaconvert.types.av1_settings
 
-        out["av1_settings"] = capo_mediaconvert.types.av1_settings.deserialize_json(
+        out["av1_settings"] = capo_mediaconvert.types.av1_settings._deserialize_json(
             data["av1Settings"]
         )
     if data.get("avcIntraSettings") is not None:
         import capo_mediaconvert.types.avc_intra_settings
 
         out["avc_intra_settings"] = (
-            capo_mediaconvert.types.avc_intra_settings.deserialize_json(
+            capo_mediaconvert.types.avc_intra_settings._deserialize_json(
                 data["avcIntraSettings"]
             )
         )
     if data.get("codec") is not None:
         import capo_mediaconvert.types.video_codec
 
-        out["codec"] = capo_mediaconvert.types.video_codec.deserialize_json(
+        out["codec"] = capo_mediaconvert.types.video_codec._deserialize_json(
             data["codec"]
         )
     if data.get("frameCaptureSettings") is not None:
         import capo_mediaconvert.types.frame_capture_settings
 
         out["frame_capture_settings"] = (
-            capo_mediaconvert.types.frame_capture_settings.deserialize_json(
+            capo_mediaconvert.types.frame_capture_settings._deserialize_json(
                 data["frameCaptureSettings"]
             )
         )
     if data.get("gifSettings") is not None:
         import capo_mediaconvert.types.gif_settings
 
-        out["gif_settings"] = capo_mediaconvert.types.gif_settings.deserialize_json(
+        out["gif_settings"] = capo_mediaconvert.types.gif_settings._deserialize_json(
             data["gifSettings"]
         )
     if data.get("h264Settings") is not None:
         import capo_mediaconvert.types.h264_settings
 
-        out["h264_settings"] = capo_mediaconvert.types.h264_settings.deserialize_json(
+        out["h264_settings"] = capo_mediaconvert.types.h264_settings._deserialize_json(
             data["h264Settings"]
         )
     if data.get("h265Settings") is not None:
         import capo_mediaconvert.types.h265_settings
 
-        out["h265_settings"] = capo_mediaconvert.types.h265_settings.deserialize_json(
+        out["h265_settings"] = capo_mediaconvert.types.h265_settings._deserialize_json(
             data["h265Settings"]
         )
     if data.get("mpeg2Settings") is not None:
         import capo_mediaconvert.types.mpeg2_settings
 
-        out["mpeg2_settings"] = capo_mediaconvert.types.mpeg2_settings.deserialize_json(
-            data["mpeg2Settings"]
+        out["mpeg2_settings"] = (
+            capo_mediaconvert.types.mpeg2_settings._deserialize_json(
+                data["mpeg2Settings"]
+            )
         )
     if data.get("passthroughSettings") is not None:
         import capo_mediaconvert.types.passthrough_settings
 
         out["passthrough_settings"] = (
-            capo_mediaconvert.types.passthrough_settings.deserialize_json(
+            capo_mediaconvert.types.passthrough_settings._deserialize_json(
                 data["passthroughSettings"]
             )
         )
@@ -235,7 +237,7 @@ def deserialize_json(data: dict) -> VideoCodecSettings:
         import capo_mediaconvert.types.prores_settings
 
         out["prores_settings"] = (
-            capo_mediaconvert.types.prores_settings.deserialize_json(
+            capo_mediaconvert.types.prores_settings._deserialize_json(
                 data["proresSettings"]
             )
         )
@@ -243,32 +245,32 @@ def deserialize_json(data: dict) -> VideoCodecSettings:
         import capo_mediaconvert.types.uncompressed_settings
 
         out["uncompressed_settings"] = (
-            capo_mediaconvert.types.uncompressed_settings.deserialize_json(
+            capo_mediaconvert.types.uncompressed_settings._deserialize_json(
                 data["uncompressedSettings"]
             )
         )
     if data.get("vc3Settings") is not None:
         import capo_mediaconvert.types.vc3_settings
 
-        out["vc3_settings"] = capo_mediaconvert.types.vc3_settings.deserialize_json(
+        out["vc3_settings"] = capo_mediaconvert.types.vc3_settings._deserialize_json(
             data["vc3Settings"]
         )
     if data.get("vp8Settings") is not None:
         import capo_mediaconvert.types.vp8_settings
 
-        out["vp8_settings"] = capo_mediaconvert.types.vp8_settings.deserialize_json(
+        out["vp8_settings"] = capo_mediaconvert.types.vp8_settings._deserialize_json(
             data["vp8Settings"]
         )
     if data.get("vp9Settings") is not None:
         import capo_mediaconvert.types.vp9_settings
 
-        out["vp9_settings"] = capo_mediaconvert.types.vp9_settings.deserialize_json(
+        out["vp9_settings"] = capo_mediaconvert.types.vp9_settings._deserialize_json(
             data["vp9Settings"]
         )
     if data.get("xavcSettings") is not None:
         import capo_mediaconvert.types.xavc_settings
 
-        out["xavc_settings"] = capo_mediaconvert.types.xavc_settings.deserialize_json(
+        out["xavc_settings"] = capo_mediaconvert.types.xavc_settings._deserialize_json(
             data["xavcSettings"]
         )
     return out

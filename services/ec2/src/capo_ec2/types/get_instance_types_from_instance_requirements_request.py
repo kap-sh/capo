@@ -37,7 +37,7 @@ class GetInstanceTypesFromInstanceRequirementsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetInstanceTypesFromInstanceRequirementsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -48,19 +48,19 @@ def serialize_ec2_query(
     if "architecture_types" in value:
         import capo_ec2.types.architecture_type_set
 
-        capo_ec2.types.architecture_type_set.serialize_ec2_query(
+        capo_ec2.types.architecture_type_set._serialize_ec2_query(
             value["architecture_types"], pairs, f"{key_prefix}ArchitectureType"
         )
     if "virtualization_types" in value:
         import capo_ec2.types.virtualization_type_set
 
-        capo_ec2.types.virtualization_type_set.serialize_ec2_query(
+        capo_ec2.types.virtualization_type_set._serialize_ec2_query(
             value["virtualization_types"], pairs, f"{key_prefix}VirtualizationType"
         )
     if "instance_requirements" in value:
         import capo_ec2.types.instance_requirements_request
 
-        capo_ec2.types.instance_requirements_request.serialize_ec2_query(
+        capo_ec2.types.instance_requirements_request._serialize_ec2_query(
             value["instance_requirements"], pairs, f"{key_prefix}InstanceRequirements"
         )
     if "max_results" in value:

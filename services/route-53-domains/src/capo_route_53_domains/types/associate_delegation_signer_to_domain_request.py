@@ -19,13 +19,13 @@ class AssociateDelegationSignerToDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateDelegationSignerToDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateDelegationSignerToDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     import capo_route_53_domains.types.dnssec_signing_attributes
 
     out["SigningAttributes"] = (
-        capo_route_53_domains.types.dnssec_signing_attributes.serialize_aws_json_1_1(
+        capo_route_53_domains.types.dnssec_signing_attributes._serialize_aws_json_1_1(
             value["signing_attributes"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: AssociateDelegationSignerToDomainRequest) -> d
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateDelegationSignerToDomainRequest) -> dict:
+def _serialize_cbor(value: AssociateDelegationSignerToDomainRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     import capo_route_53_domains.types.dnssec_signing_attributes
 
     out["SigningAttributes"] = (
-        capo_route_53_domains.types.dnssec_signing_attributes.serialize_cbor(
+        capo_route_53_domains.types.dnssec_signing_attributes._serialize_cbor(
             value["signing_attributes"]
         )
     )

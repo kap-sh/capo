@@ -14,13 +14,13 @@ class MicrosoftPurviewCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MicrosoftPurviewCredentials) -> dict:
+def _serialize_json(value: MicrosoftPurviewCredentials) -> dict:
     out: dict = {}
     out["SecretArn"] = value["secret_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> MicrosoftPurviewCredentials:
+def _deserialize_json(data: dict) -> MicrosoftPurviewCredentials:
     out: MicrosoftPurviewCredentials = {}  # type: ignore[typeddict-item]
     if data.get("SecretArn") is not None:
         out["secret_arn"] = data["SecretArn"]

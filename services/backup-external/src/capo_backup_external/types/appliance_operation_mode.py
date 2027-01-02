@@ -10,5 +10,5 @@ ApplianceOperationMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ApplianceOperationMode:
+def _deserialize_json(data: str) -> ApplianceOperationMode:
     return cast(ApplianceOperationMode, data)

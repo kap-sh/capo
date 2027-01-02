@@ -11,7 +11,7 @@ ConversationLevelSlotResolutionResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConversationLevelSlotResolutionResults:
+def _deserialize_json(data: list) -> ConversationLevelSlotResolutionResults:
     import capo_lex_models_v2.types.conversation_level_slot_resolution_result_item
 
     out: ConversationLevelSlotResolutionResults = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConversationLevelSlotResolutionResults:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.conversation_level_slot_resolution_result_item.deserialize_json(
+            capo_lex_models_v2.types.conversation_level_slot_resolution_result_item._deserialize_json(
                 item
             )
         )

@@ -20,21 +20,21 @@ class ApiGatewayTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiGatewayTargetConfiguration) -> dict:
+def _serialize_json(value: ApiGatewayTargetConfiguration) -> dict:
     out: dict = {}
     out["restApiId"] = value["rest_api_id"]
     out["stage"] = value["stage"]
     import capo_bedrock_agentcore_control.types.api_gateway_tool_configuration
 
     out["apiGatewayToolConfiguration"] = (
-        capo_bedrock_agentcore_control.types.api_gateway_tool_configuration.serialize_json(
+        capo_bedrock_agentcore_control.types.api_gateway_tool_configuration._serialize_json(
             value["api_gateway_tool_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ApiGatewayTargetConfiguration:
+def _deserialize_json(data: dict) -> ApiGatewayTargetConfiguration:
     out: ApiGatewayTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("restApiId") is not None:
         out["rest_api_id"] = data["restApiId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ApiGatewayTargetConfiguration:
         import capo_bedrock_agentcore_control.types.api_gateway_tool_configuration
 
         out["api_gateway_tool_configuration"] = (
-            capo_bedrock_agentcore_control.types.api_gateway_tool_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.api_gateway_tool_configuration._deserialize_json(
                 data["apiGatewayToolConfiguration"]
             )
         )

@@ -21,13 +21,13 @@ class ListEnvironmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnvironmentsResponse:
+def _deserialize_json(data: dict) -> ListEnvironmentsResponse:
     out: ListEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EnvironmentSummaryList") is not None:
         import capo_migration_hub_refactor_spaces.types.environment_summaries
 
         out["environment_summary_list"] = (
-            capo_migration_hub_refactor_spaces.types.environment_summaries.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.environment_summaries._deserialize_json(
                 data["EnvironmentSummaryList"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListEnvironmentsResponse:
     return out
 
 
-def redact_sensitive(value: ListEnvironmentsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListEnvironmentsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_summary_list" in value:
         import capo_migration_hub_refactor_spaces.types.environment_summaries
 
         out["environment_summary_list"] = (
-            capo_migration_hub_refactor_spaces.types.environment_summaries.redact_sensitive(
+            capo_migration_hub_refactor_spaces.types.environment_summaries._redact_sensitive(
                 value["environment_summary_list"]
             )
         )

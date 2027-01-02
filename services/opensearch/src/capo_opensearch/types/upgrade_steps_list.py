@@ -11,12 +11,12 @@ UpgradeStepsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UpgradeStepsList:
+def _deserialize_json(data: list) -> UpgradeStepsList:
     import capo_opensearch.types.upgrade_step_item
 
     out: UpgradeStepsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.upgrade_step_item.deserialize_json(item))
+        out.append(capo_opensearch.types.upgrade_step_item._deserialize_json(item))
     return out

@@ -29,7 +29,7 @@ class ReceiveQueueRecordsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReceiveQueueRecordsInput) -> dict:
+def _serialize_aws_json_1_1(value: ReceiveQueueRecordsInput) -> dict:
     out: dict = {}
     out["QueueARN"] = value["queue_arn"]
     if "limit" in value:

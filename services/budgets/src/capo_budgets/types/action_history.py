@@ -26,13 +26,13 @@ class ActionHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ActionHistory:
+def _deserialize_aws_json_1_1(data: dict) -> ActionHistory:
     out: ActionHistory = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_budgets.types.generic_timestamp
 
         out["timestamp"] = (
-            capo_budgets.types.generic_timestamp.deserialize_aws_json_1_1(
+            capo_budgets.types.generic_timestamp._deserialize_aws_json_1_1(
                 data["Timestamp"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionHistory:
     if data.get("Status") is not None:
         import capo_budgets.types.action_status
 
-        out["status"] = capo_budgets.types.action_status.deserialize_aws_json_1_1(
+        out["status"] = capo_budgets.types.action_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionHistory:
     if data.get("EventType") is not None:
         import capo_budgets.types.event_type
 
-        out["event_type"] = capo_budgets.types.event_type.deserialize_aws_json_1_1(
+        out["event_type"] = capo_budgets.types.event_type._deserialize_aws_json_1_1(
             data["EventType"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionHistory:
         import capo_budgets.types.action_history_details
 
         out["action_history_details"] = (
-            capo_budgets.types.action_history_details.deserialize_aws_json_1_1(
+            capo_budgets.types.action_history_details._deserialize_aws_json_1_1(
                 data["ActionHistoryDetails"]
             )
         )
@@ -73,13 +73,13 @@ def deserialize_aws_json_1_1(data: dict) -> ActionHistory:
     return out
 
 
-def redact_sensitive(value: ActionHistory) -> dict[str, Any]:
+def _redact_sensitive(value: ActionHistory) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action_history_details" in value:
         import capo_budgets.types.action_history_details
 
         out["action_history_details"] = (
-            capo_budgets.types.action_history_details.redact_sensitive(
+            capo_budgets.types.action_history_details._redact_sensitive(
                 value["action_history_details"]
             )
         )

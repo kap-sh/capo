@@ -13,12 +13,12 @@ MetadataInfoMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetadataInfoMap:
+def _deserialize_aws_json_1_1(data: dict) -> MetadataInfoMap:
     out: MetadataInfoMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_glue.types.metadata_info
 
-        out[key] = capo_glue.types.metadata_info.deserialize_aws_json_1_1(value)
+        out[key] = capo_glue.types.metadata_info._deserialize_aws_json_1_1(value)
     return out

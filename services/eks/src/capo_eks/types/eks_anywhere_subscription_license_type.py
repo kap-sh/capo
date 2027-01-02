@@ -6,9 +6,9 @@ EksAnywhereSubscriptionLicenseType: TypeAlias = Literal["Cluster",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksAnywhereSubscriptionLicenseType) -> str:
+def _serialize_json(value: EksAnywhereSubscriptionLicenseType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EksAnywhereSubscriptionLicenseType:
+def _deserialize_json(data: str) -> EksAnywhereSubscriptionLicenseType:
     return cast(EksAnywhereSubscriptionLicenseType, data)

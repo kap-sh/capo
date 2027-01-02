@@ -29,53 +29,53 @@ class EdiConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EdiConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: EdiConfiguration) -> dict:
     out: dict = {}
     if "capability_direction" in value:
         import capo_b2bi.types.capability_direction
 
         out["capabilityDirection"] = (
-            capo_b2bi.types.capability_direction.serialize_aws_json_1_0(
+            capo_b2bi.types.capability_direction._serialize_aws_json_1_0(
                 value["capability_direction"]
             )
         )
     import capo_b2bi.types.edi_type
 
-    out["type"] = capo_b2bi.types.edi_type.serialize_aws_json_1_0(value["type"])
+    out["type"] = capo_b2bi.types.edi_type._serialize_aws_json_1_0(value["type"])
     import capo_b2bi.types.s3_location
 
-    out["inputLocation"] = capo_b2bi.types.s3_location.serialize_aws_json_1_0(
+    out["inputLocation"] = capo_b2bi.types.s3_location._serialize_aws_json_1_0(
         value["input_location"]
     )
     import capo_b2bi.types.s3_location
 
-    out["outputLocation"] = capo_b2bi.types.s3_location.serialize_aws_json_1_0(
+    out["outputLocation"] = capo_b2bi.types.s3_location._serialize_aws_json_1_0(
         value["output_location"]
     )
     out["transformerId"] = value["transformer_id"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EdiConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> EdiConfiguration:
     out: EdiConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("capabilityDirection") is not None:
         import capo_b2bi.types.capability_direction
 
         out["capability_direction"] = (
-            capo_b2bi.types.capability_direction.deserialize_aws_json_1_0(
+            capo_b2bi.types.capability_direction._deserialize_aws_json_1_0(
                 data["capabilityDirection"]
             )
         )
     if data.get("type") is not None:
         import capo_b2bi.types.edi_type
 
-        out["type"] = capo_b2bi.types.edi_type.deserialize_aws_json_1_0(data["type"])
+        out["type"] = capo_b2bi.types.edi_type._deserialize_aws_json_1_0(data["type"])
     else:
         out["type"] = {"$unknown": {"name": ""}}
     if data.get("inputLocation") is not None:
         import capo_b2bi.types.s3_location
 
-        out["input_location"] = capo_b2bi.types.s3_location.deserialize_aws_json_1_0(
+        out["input_location"] = capo_b2bi.types.s3_location._deserialize_aws_json_1_0(
             data["inputLocation"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> EdiConfiguration:
     if data.get("outputLocation") is not None:
         import capo_b2bi.types.s3_location
 
-        out["output_location"] = capo_b2bi.types.s3_location.deserialize_aws_json_1_0(
+        out["output_location"] = capo_b2bi.types.s3_location._deserialize_aws_json_1_0(
             data["outputLocation"]
         )
     else:

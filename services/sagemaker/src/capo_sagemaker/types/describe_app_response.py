@@ -62,14 +62,14 @@ class DescribeAppResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAppResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAppResponse:
     out: DescribeAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppArn") is not None:
         out["app_arn"] = data["AppArn"]
     if data.get("AppType") is not None:
         import capo_sagemaker.types.app_type
 
-        out["app_type"] = capo_sagemaker.types.app_type.deserialize_aws_json_1_1(
+        out["app_type"] = capo_sagemaker.types.app_type._deserialize_aws_json_1_1(
             data["AppType"]
         )
     if data.get("AppName") is not None:
@@ -83,14 +83,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAppResponse:
     if data.get("Status") is not None:
         import capo_sagemaker.types.app_status
 
-        out["status"] = capo_sagemaker.types.app_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.app_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("EffectiveTrustedIdentityPropagationStatus") is not None:
         import capo_sagemaker.types.feature_status
 
         out["effective_trusted_identity_propagation_status"] = (
-            capo_sagemaker.types.feature_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.feature_status._deserialize_aws_json_1_1(
                 data["EffectiveTrustedIdentityPropagationStatus"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAppResponse:
         import capo_sagemaker.types.timestamp
 
         out["last_health_check_timestamp"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastHealthCheckTimestamp"]
             )
         )
@@ -108,14 +108,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAppResponse:
         import capo_sagemaker.types.timestamp
 
         out["last_user_activity_timestamp"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUserActivityTimestamp"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("FailureReason") is not None:
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAppResponse:
         import capo_sagemaker.types.resource_spec
 
         out["resource_spec"] = (
-            capo_sagemaker.types.resource_spec.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._deserialize_aws_json_1_1(
                 data["ResourceSpec"]
             )
         )

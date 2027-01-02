@@ -11,13 +11,13 @@ TagFilterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagFilterList) -> list:
+def _serialize_aws_json_1_1(value: TagFilterList) -> list:
     import capo_resource_groups_tagging_api.types.tag_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_resource_groups_tagging_api.types.tag_filter.serialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.tag_filter._serialize_aws_json_1_1(
                 item
             )
         )
@@ -25,12 +25,12 @@ def serialize_aws_json_1_1(value: TagFilterList) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagFilterList) -> list:
+def _serialize_cbor(value: TagFilterList) -> list:
     import capo_resource_groups_tagging_api.types.tag_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_resource_groups_tagging_api.types.tag_filter.serialize_cbor(item)
+            capo_resource_groups_tagging_api.types.tag_filter._serialize_cbor(item)
         )
     return out

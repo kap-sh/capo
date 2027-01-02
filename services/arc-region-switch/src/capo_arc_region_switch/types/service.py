@@ -28,7 +28,7 @@ class Service(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Service) -> dict:
+def _serialize_aws_json_1_0(value: Service) -> dict:
     out: dict = {}
     if "cross_account_role" in value:
         out["crossAccountRole"] = value["cross_account_role"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: Service) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Service:
+def _deserialize_aws_json_1_0(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountRole") is not None:
         out["cross_account_role"] = data["crossAccountRole"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Service) -> dict:
+def _serialize_cbor(value: Service) -> dict:
     out: dict = {}
     if "cross_account_role" in value:
         out["crossAccountRole"] = value["cross_account_role"]
@@ -68,7 +68,7 @@ def serialize_cbor(value: Service) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Service:
+def _deserialize_cbor(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountRole") is not None:
         out["cross_account_role"] = data["crossAccountRole"]

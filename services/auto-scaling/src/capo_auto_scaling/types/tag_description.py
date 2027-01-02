@@ -29,7 +29,7 @@ class TagDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TagDescription:
+def _deserialize_query(el: Element) -> TagDescription:
     out: TagDescription = {}  # type: ignore[typeddict-item]
     child_resource_id = el.find("ResourceId")
     if child_resource_id is not None:

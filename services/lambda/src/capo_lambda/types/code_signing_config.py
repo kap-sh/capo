@@ -35,7 +35,7 @@ class CodeSigningConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeSigningConfig:
+def _deserialize_json(data: dict) -> CodeSigningConfig:
     out: CodeSigningConfig = {}  # type: ignore[typeddict-item]
     if data.get("CodeSigningConfigId") is not None:
         out["code_signing_config_id"] = data["CodeSigningConfigId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> CodeSigningConfig:
         import capo_lambda.types.allowed_publishers
 
         out["allowed_publishers"] = (
-            capo_lambda.types.allowed_publishers.deserialize_json(
+            capo_lambda.types.allowed_publishers._deserialize_json(
                 data["AllowedPublishers"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CodeSigningConfig:
         import capo_lambda.types.code_signing_policies
 
         out["code_signing_policies"] = (
-            capo_lambda.types.code_signing_policies.deserialize_json(
+            capo_lambda.types.code_signing_policies._deserialize_json(
                 data["CodeSigningPolicies"]
             )
         )

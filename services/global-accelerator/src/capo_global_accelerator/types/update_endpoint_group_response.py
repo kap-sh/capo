@@ -16,13 +16,13 @@ class UpdateEndpointGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateEndpointGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateEndpointGroupResponse:
     out: UpdateEndpointGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointGroup") is not None:
         import capo_global_accelerator.types.endpoint_group
 
         out["endpoint_group"] = (
-            capo_global_accelerator.types.endpoint_group.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.endpoint_group._deserialize_aws_json_1_1(
                 data["EndpointGroup"]
             )
         )

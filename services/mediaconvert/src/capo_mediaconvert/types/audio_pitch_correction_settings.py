@@ -16,26 +16,26 @@ class AudioPitchCorrectionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioPitchCorrectionSettings) -> dict:
+def _serialize_json(value: AudioPitchCorrectionSettings) -> dict:
     out: dict = {}
     if "slow_pal_pitch_correction" in value:
         import capo_mediaconvert.types.slow_pal_pitch_correction
 
         out["slowPalPitchCorrection"] = (
-            capo_mediaconvert.types.slow_pal_pitch_correction.serialize_json(
+            capo_mediaconvert.types.slow_pal_pitch_correction._serialize_json(
                 value["slow_pal_pitch_correction"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioPitchCorrectionSettings:
+def _deserialize_json(data: dict) -> AudioPitchCorrectionSettings:
     out: AudioPitchCorrectionSettings = {}  # type: ignore[typeddict-item]
     if data.get("slowPalPitchCorrection") is not None:
         import capo_mediaconvert.types.slow_pal_pitch_correction
 
         out["slow_pal_pitch_correction"] = (
-            capo_mediaconvert.types.slow_pal_pitch_correction.deserialize_json(
+            capo_mediaconvert.types.slow_pal_pitch_correction._deserialize_json(
                 data["slowPalPitchCorrection"]
             )
         )

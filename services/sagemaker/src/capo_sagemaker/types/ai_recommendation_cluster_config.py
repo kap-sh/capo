@@ -36,7 +36,7 @@ class AIRecommendationClusterConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationClusterConfig) -> dict:
+def _serialize_aws_json_1_1(value: AIRecommendationClusterConfig) -> dict:
     out: dict = {}
     if "cluster_arn" in value:
         out["ClusterArn"] = value["cluster_arn"]
@@ -50,14 +50,14 @@ def serialize_aws_json_1_1(value: AIRecommendationClusterConfig) -> dict:
         import capo_sagemaker.types.ai_recommendation_compute_allowance
 
         out["ComputeAllowance"] = (
-            capo_sagemaker.types.ai_recommendation_compute_allowance.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_compute_allowance._serialize_aws_json_1_1(
                 value["compute_allowance"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationClusterConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationClusterConfig:
     out: AIRecommendationClusterConfig = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationClusterConfig:
         import capo_sagemaker.types.ai_recommendation_compute_allowance
 
         out["compute_allowance"] = (
-            capo_sagemaker.types.ai_recommendation_compute_allowance.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_compute_allowance._deserialize_aws_json_1_1(
                 data["ComputeAllowance"]
             )
         )

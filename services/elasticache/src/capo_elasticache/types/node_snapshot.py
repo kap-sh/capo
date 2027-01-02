@@ -32,7 +32,7 @@ class NodeSnapshot(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NodeSnapshot:
+def _deserialize_query(el: Element) -> NodeSnapshot:
     out: NodeSnapshot = {}  # type: ignore[typeddict-item]
     child_cache_cluster_id = el.find("CacheClusterId")
     if child_cache_cluster_id is not None:
@@ -48,7 +48,7 @@ def deserialize_query(el: Element) -> NodeSnapshot:
         import capo_elasticache.types.node_group_configuration
 
         out["node_group_configuration"] = (
-            capo_elasticache.types.node_group_configuration.deserialize_query(
+            capo_elasticache.types.node_group_configuration._deserialize_query(
                 child_node_group_configuration
             )
         )
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> NodeSnapshot:
         import capo_elasticache.types.t_stamp
 
         out["cache_node_create_time"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_cache_node_create_time
             )
         )
@@ -68,7 +68,7 @@ def deserialize_query(el: Element) -> NodeSnapshot:
     if child_snapshot_create_time is not None:
         import capo_elasticache.types.t_stamp
 
-        out["snapshot_create_time"] = capo_elasticache.types.t_stamp.deserialize_query(
+        out["snapshot_create_time"] = capo_elasticache.types.t_stamp._deserialize_query(
             child_snapshot_create_time
         )
     return out

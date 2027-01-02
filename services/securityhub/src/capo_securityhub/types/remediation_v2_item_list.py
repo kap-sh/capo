@@ -11,12 +11,12 @@ RemediationV2ItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RemediationV2ItemList:
+def _deserialize_json(data: list) -> RemediationV2ItemList:
     import capo_securityhub.types.remediation_v2_item
 
     out: RemediationV2ItemList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.remediation_v2_item.deserialize_json(item))
+        out.append(capo_securityhub.types.remediation_v2_item._deserialize_json(item))
     return out

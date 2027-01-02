@@ -14,25 +14,25 @@ class TrimString(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrimString) -> dict:
+def _serialize_aws_json_1_1(value: TrimString) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.trim_string_with_keys
 
     out["withKeys"] = (
-        capo_cloudwatch_logs.types.trim_string_with_keys.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.trim_string_with_keys._serialize_aws_json_1_1(
             value["with_keys"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrimString:
+def _deserialize_aws_json_1_1(data: dict) -> TrimString:
     out: TrimString = {}  # type: ignore[typeddict-item]
     if data.get("withKeys") is not None:
         import capo_cloudwatch_logs.types.trim_string_with_keys
 
         out["with_keys"] = (
-            capo_cloudwatch_logs.types.trim_string_with_keys.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.trim_string_with_keys._deserialize_aws_json_1_1(
                 data["withKeys"]
             )
         )

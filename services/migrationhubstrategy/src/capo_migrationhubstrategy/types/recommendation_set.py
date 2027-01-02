@@ -24,13 +24,13 @@ class RecommendationSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationSet:
+def _deserialize_json(data: dict) -> RecommendationSet:
     out: RecommendationSet = {}  # type: ignore[typeddict-item]
     if data.get("transformationTool") is not None:
         import capo_migrationhubstrategy.types.transformation_tool
 
         out["transformation_tool"] = (
-            capo_migrationhubstrategy.types.transformation_tool.deserialize_json(
+            capo_migrationhubstrategy.types.transformation_tool._deserialize_json(
                 data["transformationTool"]
             )
         )

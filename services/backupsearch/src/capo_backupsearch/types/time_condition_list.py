@@ -11,21 +11,21 @@ TimeConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeConditionList) -> list:
+def _serialize_json(value: TimeConditionList) -> list:
     import capo_backupsearch.types.time_condition
 
     out: list = []
     for item in value:
-        out.append(capo_backupsearch.types.time_condition.serialize_json(item))
+        out.append(capo_backupsearch.types.time_condition._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TimeConditionList:
+def _deserialize_json(data: list) -> TimeConditionList:
     import capo_backupsearch.types.time_condition
 
     out: TimeConditionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backupsearch.types.time_condition.deserialize_json(item))
+        out.append(capo_backupsearch.types.time_condition._deserialize_json(item))
     return out

@@ -6,9 +6,9 @@ IdMappingIncrementalRunType: TypeAlias = Literal["ON_DEMAND",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingIncrementalRunType) -> str:
+def _serialize_json(value: IdMappingIncrementalRunType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IdMappingIncrementalRunType:
+def _deserialize_json(data: str) -> IdMappingIncrementalRunType:
     return cast(IdMappingIncrementalRunType, data)

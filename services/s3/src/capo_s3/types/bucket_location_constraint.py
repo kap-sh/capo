@@ -47,17 +47,17 @@ BucketLocationConstraint: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: BucketLocationConstraint) -> str:
+def _to_xml_text(value: BucketLocationConstraint) -> str:
     return value
 
 
-def from_xml_text(text: str) -> BucketLocationConstraint:
+def _from_xml_text(text: str) -> BucketLocationConstraint:
     return cast(BucketLocationConstraint, text)
 
 
-def serialize_xml(value: BucketLocationConstraint, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: BucketLocationConstraint, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> BucketLocationConstraint:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> BucketLocationConstraint:
+    return _from_xml_text(el.text or "")

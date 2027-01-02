@@ -20,6 +20,6 @@ class GetSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSubscriptionRequest) -> dict:
+def _serialize_json(value: GetSubscriptionRequest) -> dict:
     out: dict = {}
     return out

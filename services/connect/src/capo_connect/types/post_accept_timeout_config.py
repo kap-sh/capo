@@ -14,13 +14,13 @@ class PostAcceptTimeoutConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PostAcceptTimeoutConfig) -> dict:
+def _serialize_json(value: PostAcceptTimeoutConfig) -> dict:
     out: dict = {}
     out["DurationInSeconds"] = value["duration_in_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> PostAcceptTimeoutConfig:
+def _deserialize_json(data: dict) -> PostAcceptTimeoutConfig:
     out: PostAcceptTimeoutConfig = {}  # type: ignore[typeddict-item]
     if data.get("DurationInSeconds") is not None:
         out["duration_in_seconds"] = data["DurationInSeconds"]
